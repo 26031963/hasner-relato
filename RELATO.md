@@ -1165,6 +1165,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:15 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: construtor_ab2 -> Codex, em espera pela janela das 06:00-07:30 -- causa lida no codigo: o segundo cadastro do teste trava o primeiro para numerar a matricula (app/colaboradores/models.py:436) e a pergunta de ordem le esse resto; o comando nao muda; diag_ab1 confirma na execucao
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
+- 07:39 colhido SELOS-LENTOS-CENSO-300 prova_nv1/r.rc (07:39 rc=0) -- selo test_codex_n_vagas de 375 s para 243 s, 57 casos e 88 mutantes, M1 e M2 mortos pelo motivo certo
+- 07:39 colhido SELOS-LENTOS-CENSO-300 perfil_n_vagas/r.rc (07:39 rc=0) -- e a medida de antes da cura, 375 s, usada pela prova_nv1
+- 07:39 DESPACHO SELOS-LENTOS-CENSO-300: host_nv1 -> vez da VM; inteira_nv1 -> pista; as duas faltavam (SUITE-ANTES-DO-OPUS); verdes = opus final
+- 07:37 colhido PISTA-PESO construtor_c11/r.rc (07:35 rc=0) -- diff lido inteiro, 3 arquivos, B1 e B2 no escopo; commit f954c6687 na copia, sem pouso; RED e mutantes ainda nao rodados pela sessao
+- 07:37 DESPACHO PISTA-PESO: prova_c11 (3 controles, 3 RED, 4 mutantes) e volta_c11 -> vez da VM; verif_c11 -> Codex, so com as duas verdes
 - 07:35 DESPACHO HJ-066: juncao j1 822f15e02 em copia (c1 sobre a ORFAS s1, 0 arquivo em comum, delta identico), sem pouso; inteira_j1 -> pista, so com o verificador em bloqueia 0
 - 07:34 colhido HJ-066 volta_c1/r.rc (07:33 rc=0) -- 20997 testes, 0 vermelhos, ruff 0 em 2606d54f9; falta o verif_c1 em cadeia
 - 07:24 o aviso de clear das 06:53 foi RESPONDIDA por clear_auto (07:23); o topo volta a AVISO desde 07:24 por pedido do hook de Stop (janela sem operador)
@@ -15511,6 +15516,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 07:36:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:92aba57ba0 (464 car., na trilha privada)
 
 **20/12 07:35:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7d91c82ec9 (2706 car., na trilha privada)
 

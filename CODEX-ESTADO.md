@@ -1,7 +1,140 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 07:35** · publicado em **20/12/2026 07:36** (UTC-3)
+> Ultima resposta processada: **20/12/2026 07:39** · publicado em **20/12/2026 07:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 07:39 · sessao 045b471fd8c2 · HJ-066 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: avaliar perda de navegacao e lacunas dos testes | onde: app/templates/core/dashboard_colaborador_v2.html:96
+
+# HJ-066 — Relatório de verificação
+
+A volta cumpre as alterações de HTML previstas no brief. O principal efeito funcional é a perda dos atalhos web para consultar o saldo individual de férias e os benefícios registrados. A confirmação e a recusa de férias continuam acessíveis. (`app/templates/core/dashboard_colaborador_v2.html:96`, `app/templates/core/dashboard_colaborador.html:134`, `app/templates/ferias/_meu_atendimento_ferias.html:8`)
+
+## 1. Caminhos do colaborador
+
+| Função | Situação depois do diff | Evidência |
+|---|---|---|
+| Consultar saldo de férias | Perdeu o atalho das duas dashboards. A URL direta continua autorizada ao titular. | `app/ferias/views.py:108` |
+| Solicitar férias | A rota de solicitação já estava ausente. Agendar exige `editar_ferias`. | `app/ferias/urls.py:7`, `app/ferias/views.py:289` |
+| Confirmar férias | Continua pelo Meu Atendimento. | `app/templates/ferias/_meu_atendimento_ferias.html:8` |
+| Recusar férias | Continua pelo Meu Atendimento. | `app/templates/ferias/_meu_atendimento_ferias.html:12` |
+| Consultar benefícios | Perdeu o atalho das duas dashboards. A URL direta continua autorizada ao titular. | `app/colaboradores/views.py:2067` |
+| Solicitar benefício | A rota e o formulário específico continuam disponíveis por URL direta. | `app/colaboradores/urls.py:74`, `app/templates/colaboradores/solicitar_beneficio.html:16` |
+
+### Caminhos que permanecem
+
+- **Meu Atendimento.** Ambas as dashboards conservam o link. A view busca os agendamentos do próprio colaborador com confirmação aguardando e entrega os formulários de resposta. (`app/templates/core/dashboard_colaborador.html:81`, `app/templates/core/dashboard_colaborador_v2.html:78`, `app/chamados/views.py:662`, `app/chamados/views.py:683`)
+
+- **Nova solicitação pelo Meu Atendimento.** A taxonomia contempla Benefícios e Férias. O botão depende da configuração `app_solicitacoes` da empresa, desligada por padrão. Abre um chamado, enquanto o formulário específico de benefício também registra uma `SolicitacaoBeneficio`. (`app/chamados/classificador.py:116`, `app/chamados/classificador.py:129`, `app/templates/chamados/meu_atendimento.html:48`, `app/chamados/services/solicitacoes_no_app.py:13`, `app/chamados/services/abertura.py:47`, `app/colaboradores/views.py:2149`)
+
+- **API autenticada.** Permanecem os endpoints de consulta de férias e benefícios. O POST de férias retorna 405. A existência de telas correspondentes no aplicativo instalado em produção está [nao verificado]. (`app/api/urls.py:95`, `app/api/urls.py:96`, `app/api/views.py:2145`, `app/api/views.py:2183`)
+
+- **Notificações.** O envio para confirmação de férias e o aviso de avaliação de benefício continuam produzindo endereços de destino. O service worker atual, ao receber um clique, focaliza uma janela existente ou abre `/`. (`app/ferias/views.py:962`, `app/colaboradores/views.py:2254`, `app/static/sw.js:102`)
+
+### Caminhos de gestão que permanecem
+
+- Navbar de gestão com Férias, Solicitações VA/VT e Benefícios VA/VT. O menu correspondente fica no ramo `user.is_staff`. (`app/templates/base.html:126`, `app/templates/base.html:254`, `app/templates/base.html:265`)
+- Aba Férias do painel do colaborador, que carrega a seção por JavaScript. (`app/templates/colaboradores/partials/painel_colaborador.html:43`, `app/templates/core/_drawer_generico.html:176`, `app/ferias/views.py:852`)
+- Painel de ausência derivada de férias, com link explícito para a gestão de férias, protegido pela permissão de visualizar ausências. (`app/templates/ponto/partials/painel_ausencia.html:140`, `app/ponto/services/ausencia.py:154`, `app/ponto/views.py:2079`)
+- Botões Cancelar na criação de período e no agendamento. (`app/templates/ferias/criar_periodo.html:28`, `app/templates/ferias/agendar.html:31`)
+- Retornos das operações de férias ao saldo. (`app/ferias/views.py:148`, `:242`, `:305`, `:331`, `:365`, `:368`, `:387`, `:435`, `:498`, `:722`, `:910`, `:911`, `:933`, `:934`, `:951`, `:960`, `:979`, `:1030`, `:1045`)
+- Notificação ao DP por férias recusadas. (`app/ferias/views.py:1012`)
+- Configurações de gestão com acesso à lista coletiva de benefícios. (`app/templates/core/config/hub.html:51`)
+
+### F1 — FILA — Consultas individuais sem atalho web
+
+**Contraexemplo concreto.** Um colaborador comum, sem permissão de gestão, que queira consultar o valor do seu VA pode entrar na dashboard, mas perdeu o link para Meus Benefícios. A view individual ainda permite seu acesso e apresenta os valores registrados. O mesmo ocorre com o saldo individual de férias. (`app/templates/base.html:265`, `app/templates/core/dashboard_colaborador_v2.html:96`, `app/colaboradores/views.py:2067`, `app/templates/colaboradores/beneficios_colaborador.html:29`, `app/ferias/views.py:108`, `app/templates/ferias/saldo.html:41`)
+
+Classifico como FILA porque a retirada dos atalhos foi expressamente determinada em D1. Uso real dessas consultas por colaboradores em produção [nao verificado].
+
+## 2. Dependências dos elementos retirados
+
+| Leitor | Resultado da verificação |
+|---|---|
+| Navbar | O comentário afirma que todas as funções do colaborador são acessíveis pelos cards. Ficou desatualizado quanto às consultas retiradas. `app/templates/base.html:266` |
+| JavaScript do relógio | Usa `hero-relogio` e `hero-data`, preservados. `app/templates/core/dashboard_colaborador_v2.html:135` |
+| PWA | Usa `indicador-conexao`, preservado nas duas versões. `app/static/pwa.js:185` |
+| CSS | Os seletores `.dashv2 > div` continuam encontrando os contêineres exteriores. `app/templates/core/dashboard_colaborador.html:5`, `app/templates/core/dashboard_colaborador_v2.html:5` |
+| Service worker | Opera por URL e modo de navegação, com fallback de cache. `app/static/sw.js:33`, `app/static/sw.js:45`, `app/static/sw.js:68` |
+| Testes anteriores | Localizam o link Justificar pelo conteúdo da âncora e pelo destino. Independem da posição dos cards retirados. `app/ponto/tests/test_envio_justificativa_unico.py:668`, `:717` |
+| Scanner de URLs | Lê a v1 e procura `fetch`, XHR, URLs literais e ações de formulários. Os links Django removidos dos cards escapavam desses padrões. `app/tools/check_frontend_urls.py:28`, `:33`, `:48` |
+
+Dependência posicional dos quatro cards em outro leitor, script ou ferramenta [nao verificado]. A busca estática não revelou referência desse tipo.
+
+Existência de dashboards antigas no cache de dispositivos reais [nao verificado]. O fallback permanece previsto em `app/static/sw.js:48`.
+
+## 3. Integridade do HTML
+
+| Decisão | Resultado |
+|---|---|
+| D1 | Os quatro cards foram retirados integralmente. A segunda linha do Financeiro da v2 também saiu. `app/templates/core/dashboard_colaborador.html:134`, `app/templates/core/dashboard_colaborador_v2.html:96` |
+| D2 | Financeiro e Holerites permanecem. A linha da v2 perdeu a margem inferior de 8px e recebeu o espaçador equivalente ao de Ausência. `app/templates/core/dashboard_colaborador_v2.html:92`, `:98`, `:100`, `:104` |
+| D3 | O diff fornecido preserva os demais cards, os contêineres externos e os modais de cadastro. `app/templates/core/dashboard_colaborador.html:155`, `:158`, `app/templates/core/dashboard_colaborador_v2.html:108`, `:111` |
+| D4 | As rotas e views continuam presentes na cópia. `app/ferias/urls.py:13`, `app/colaboradores/urls.py:73` |
+
+**Tags balanceadas.** A conferência de aninhamento das tags estruturais encontrou 90 pares na v1 e 77 na v2, sem fechamento incompatível ou abertura pendente. Os fechamentos do Financeiro e dos contêineres externos estão em `app/templates/core/dashboard_colaborador.html:152`, `:153`, `:155`, `:156` e `app/templates/core/dashboard_colaborador_v2.html:103`, `:105`, `:106`, `:108`, `:109`.
+
+A largura de Holerites conserva a distribuição em duas colunas por `flex:1;min-width:0` e pelo `box-sizing:border-box` global. A aparência efetivamente renderizada em navegador [nao verificado]. (`app/templates/core/dashboard_colaborador_v2.html:99`, `:100`, `:104`, `app/static/css/hasner-ponto.css:46`)
+
+A comparação independente byte a byte contra a main e a identidade Git do checkout estão [nao verificado]. A verificação do escopo do diff usa o anexo x_7 fornecido.
+
+## 4. Para quem cada dashboard é servida
+
+- **V2:** a rota `core:dashboard` escolhe a dashboard do colaborador quando `tem_acao(user, 'ver_dashboard_gestao')` é falso, após as guardas iniciais de autenticação, senha e comunicados. (`app/core/urls.py:17`, `app/core/views.py:137`, `:142`, `:156`, `:179`, `:269`)
+- **V1:** permanece como template diretamente renderizado pelos testes. A busca de referências encontrou a escolha da v2 na view e nenhuma seleção da v1 por rota. Outros consumidores externos [nao verificado]. (`app/core/views.py:269`, `app/ponto/tests/test_envio_justificativa_unico.py:668`, `app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:51`)
+- **Gestão:** usuários com `ver_dashboard_gestao` seguem pelo ramo de gestão. O perfil `supervisor_posto` é redirecionado à dashboard do supervisor. (`app/core/views.py:179`, `:224`, `:226`)
+- **URL legada:** `/colaborador/dashboard/` redireciona para a mesma `core:dashboard`. (`app/core/urls.py:18`)
+
+O universo de 719 pessoas elegíveis mencionado no brief está [nao verificado].
+
+## 5. Testes, RED e mutantes [nao verificado]
+
+T1 e T2 fazem GET real autenticado, verificam HTTP 200, confirmam o template v2 utilizado e extraem os links do HTML da resposta. T3 renderiza diretamente o template v1 com contexto mínimo. Os destinos esperados são obtidos por `reverse()`. (`app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:26`, `:29`, `:32`, `:34`, `:35`, `:48`, `:55`)
+
+| Execução | Placar fornecido | Motivo esperado no código |
+|---|---|---|
+| Controle | 35 testes, OK (`x_4_placar.txt:1`) | T1, T2 e T3 satisfeitos. | [nao verificado]
+| RED | 4 falhas, 2 em T1 e 2 em T3 (`x_4_placar.txt:2`) | Os dois destinos proibidos em cada versão. `app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:41`, `:55` |
+| M1 | 1 falha em T1 (`x_4_placar.txt:3`) | Retorno do link de férias na v2. `app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:41` |
+| M2 | 1 falha em T1 (`x_4_placar.txt:4`) | Retorno do link de benefícios na v2. `app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:41` |
+| M3 | 1 falha em T3 (`x_4_placar.txt:5`) | Retorno do link de férias na v1. `app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:55` |
+| M4 | 1 falha em T2 (`x_4_placar.txt:6`) | Remoção do link de Holerites. `app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:45` |
+
+O RED e os quatro mutantes apresentam exatamente os testes e as quantidades de falhas esperados. Os tracebacks com as asserções individuais de cada execução estão [nao verificado]. [nao verificado]
+
+A volta registra 20.997 testes, zero vermelhos, Ruff zero e `rc=0` para o hash informado. (`x_5_volta.txt:1`) [nao verificado]
+
+### F2 — FILA — Teste antigo de solicitação de férias sem mordida [nao verificado]
+
+**Contraexemplo concreto.** `test_solicitacao_duplicada_bloqueada` cria uma solicitação, faz POST para `/ferias/solicitar/` e verifica somente que continua existindo um registro. A URL não consta das rotas atuais. Uma resposta 404 satisfaz a mesma contagem esperada. (`app/ponto/tests/test_fluxos.py:150`, `:161`, `:168`, `app/ferias/urls.py:7`)
+
+É uma lacuna preexistente. A HJ-066 não modificou esse teste nem as rotas de férias, conforme x_7. [nao verificado]
+
+### F3 — FILA — Limite da proteção dos novos testes [nao verificado]
+
+**Contraexemplo concreto.** Um card restaurado com `href="{% url 'ferias:saldo_ferias' colaborador.id %}?origem=dashboard"` levaria novamente ao saldo. A comparação de igualdade entre o `href` extraído e o `reverse()` deixaria passar esse destino com query string. (`app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:27`, `:41`, `:55`)
+
+As quatro mutações fornecidas demonstram a mordida sobre os cards originais. A variante acima foi deduzida estaticamente. Sua execução [nao verificado].
+
+## 6. Classes de reprovação
+
+| Classe | Veredito |
+|---|---|
+| Segundo juiz | Nenhum introduzido. A seleção da dashboard continua perguntando a `tem_acao`. `app/core/views.py:179`, `app/colaboradores/mixins.py:322` |
+| Segundo escritor fora da porta | Nenhum introduzido pelo diff. A confirmação continua delegada ao serviço de férias. `app/ferias/views.py:1001`, `app/ferias/services.py:912` |
+| Relógio fora da borda | Nenhuma nova leitura de relógio de negócio. O teste usa `freeze_time`. `app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:13` |
+| Derivação paralela | Nenhuma introduzida. As alterações dos templates são estruturais. `app/templates/core/dashboard_colaborador_v2.html:96`, `app/templates/core/dashboard_colaborador.html:134` |
+| Selo sem mordida | Os novos testes matam os quatro mutantes previstos. Há as lacunas F2 e F3. `x_4_placar.txt:3`, `:4`, `:5`, `:6` | [nao verificado]
+| Campo com dois significados | Nenhuma mudança em campos de domínio no diff fornecido. `app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:16`, `app/templates/core/dashboard_colaborador_v2.html:96` |
+
+O GET de saldo já sincronizava os períodos aquisitivos. Existe também a rotina de sincronização de férias agendada no código. O efeito da redução de visitas ao saldo sobre a produção está [nao verificado]. (`app/ferias/views.py:118`, `:124`, `app/config/crons.py:483`)
+
+## Parecer final
+
+**BLOQUEIA 0 | FILA 3.** A retirada solicitada foi realizada e as funções de confirmação e recusa permanecem acessíveis. A conclusão considera o diff e o placar fornecidos, com as três pendências descritas acima. (`app/templates/core/dashboard_colaborador_v2.html:96`, `app/templates/ferias/_meu_atendimento_ferias.html:8`, `x_5_volta.txt:1`)
+
+Verificação realizada somente por leitura, sem execução da suíte ou alteração de arquivos. Banco, logs e comportamento efetivo em produção [nao verificado]. [nao verificado]
 
 ## 20/12 07:35 · sessao 935fb9325ae4 · PISTA-PESO · construtor · origem=Code
 
@@ -1664,18 +1797,4 @@ Nenhum arquivo foi criado, editado ou apagado.
 
 Nenhum arquivo alterado.
 
-## 20/12 06:31 · sessao 0d25663b6d14 · - · - · origem=Ronald (tmux)
-
-### E2, lavra e R6
-
-- **E2 — defeito do teste.** A fixture cria vínculo ativo sem células, e o regenerador adquire Empresa e Colaborador pelo nascimento. Os dois registros de trava são sentinelas sem trabalho em `on_commit`. O terceiro callback executa o E2. O teste deve continuar exigindo um único callback funcional e o teto de quatro consultas, excluindo especificamente os dois tipos de sentinela. O resultado após essa correção permanece [nao verificado]. `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:71-81,319-335`, `app/ponto/portas/celula.py:400-420,773-790`, `app/folha/export.py:582-618`, `app/chamados/services/trava_do_colaborador.py:34-84`.
-
-- **Lavra — defeito do teste por dependência da forma textual.** O ternário preserva a condição, o argumento mantém o default vazio e a trilha continua registrando o motivo. D2 pode restaurar o `if/else` em `ler_insumos`, conservando a consulta independente de `lavra_pos` para o nascimento posterior à demissão. `app/ponto/tests/test_contract_competencia_lavrada.py:123-133`, `app/ponto/portas/celula.py:238,385-395,426-435,608-616`.
-
-- **R6 — defeito do teste.** A releitura do vínculo entrega outra instância do mesmo colaborador. A identidade relevante é o PK. D4 conserva as asserções que verificam chamadas, datas e competências distintas. `app/ponto/tests/test_r6_dinheiro_acompanha_cadastro.py:89-106`, `app/ponto/portas/celula.py:355-365,414-420,624-629,1570-1581`.
-
-Essas três correções preservam as regras vigentes de competência e dinheiro. Eliminar as travas do nascimento ordinário para satisfazer a contagem do E2 reabriria a concorrência que motivou a releitura do desligamento. O custo adicional de aquisição das travas durante a escrita existe, porém seu impacto medido está [nao verificado]. `app/docs/LEIS.md:160-161`, `app/ponto/portas/celula.py:179-197,400-441`.
-
-O BACKLOG já destina a uma fila própria a concorrência da guarda da lavra e a empresa da instância na edição, enquanto a O10-D mantém aberta a fatia de tela. A O50 tem como primeiro objeto o gerador e reserva o passivo a ato posterior com DIFF e autorização própria. `app/docs/BACKLOG.md:2804-2805,1513`.
-
-_5497 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5498 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
