@@ -1,4 +1,4 @@
-PAREI: censo-O50-CELULA-APOS-DESLIGAMENTO | espera Codex
+PAREI: censo-O50-CELULA-APOS-DESLIGAMENTO | RESPONDIDA por brief corrigido (18:11) -- a recusa era de forma (DECISOES com parenteses no titulo e itens E); construtor_c17 relancado
 
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (18:02) -- (20/12 18:03) PRONTO PARA CLEAR, pedido pelo Ronald junto do RETOMA-VAGA. Vagas 1 e 2 cheias (construtor_rq8 da REABRIR, construtor_rd3 da BO-ROTULO-FILA-DO-LAUDO-J1). Destacados seguem sozinhos, com rc em arquivo. Na retomada, primeiro: (1) colher sondas_s4b da MAPA-TRAVAS e rodar as 6 sondas (s4a f1-f3 ja entregue) pelo --sonda, papel sonda, so leitura; (2) colher laco_f21f da INTERVALO (decide continuar/reduzir/redesenhar; sem construtor antes), verif_m7d da COMPETENCIA-PAGA (reaberto 18:01; verde = juncao com a DIA-FILA-ABANDONO, que tem verif_ab4 bloqueia 0), verif_c16 da O50, verif_dz7 da O38, verif_rq7 ja colhido; (3) ao colher a rq8: recorte com N3 (sem @freeze_time da classe em test_recobrar_questionario.py); (4) rearmar a espera unica
 
@@ -700,6 +700,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 18:06 DESPACHO REABRIR-QUESTIONARIO-DESTRUTIVO: recorte_rq8 (controle, RED8, N1-N3, M1-M14; M1-M3, M5, M7, M9 e M13 refeitos sobre o modulo novo; N3 tira o @freeze_time da classe, M14 = tag le acoes_disputa) + volta_rq8 -> pista; verif_rq8 abre pela cadeia so com os dois no esperado
 - 18:07 colhido BO-ROTULO-FILA-DO-LAUDO-J1 construtor_rd3/r.rc (18:06 rc=0): M6 nao equivalente (dois donos publicados trocam Hoje pela contagem); 1 teste novo, so teste; commit 1f21d22ec
 - 18:07 DESPACHO BO-ROTULO-FILA-DO-LAUDO-J1: recorte_rd3 (controle e M6) + volta_rd3 -> pista; verif_rd3 pela cadeia (pergunta 6: a foto sem dono agregado existe em prod?)
+- 18:11 colhido O50-CELULA-APOS-DESLIGAMENTO verif_c16/r.rc (18:03 rc=0): bloqueia 5, fila 2 (pauta com texto falso com vinculo; pauta viva sem prazo barra a entrega; C14 promovida sobrevive a retracao; dois horizontes de agora; consultas por dia na lista); LACO nao dispara (anterior verif_c15d em cadastro_tipo.py)
+- 18:11 DECIDIDO tecnico (PARADA 5): a D6 da c16 abre fabrica_da_celula.py e o template so para B1/B2 do verif_c16; o laudo diz que a cura exige o recorte
+- 18:11 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: B1-B5 do verif_c16 -> Codex construtor (construtor_c17, wt sobre 18d40bd32, vaga 1)
+- 18:11 DESPACHO O38: B1-B3 do verif_dz7 (recibo e avisos pelo estado final do clique; botao de lote do Copiloto le avisos) -> Codex construtor (construtor_dz8, wt sobre a83d10945, vaga 2)
 - 20:52 colhido UI-PILULA-HE-CENTRAL-SALDO volta_uh1/r.rc (20:50 rc=0): volta verde, 20951 testes; falta o recorte_uh1
 - 20:52 ROTULO-APLICADA-SEM-BATIDA: volta_ap1 verde (20954); falta o recorte_ap1 para o verif_ap1 abrir
 - 21:02 colhido PISTA-PESO dossie_sem_transbordo/r.rc (20:55 rc=0): verde, 0 perguntas de lei; amostra conferida em bin/suite.sh:496-654 e nos dois selos
@@ -16174,6 +16178,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 18:10:09 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:858cc80d51 (54 car., na trilha privada)
 
 **20/12 18:09:28 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:858cc80d51 (54 car., na trilha privada)
 
