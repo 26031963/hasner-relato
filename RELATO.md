@@ -1,7 +1,7 @@
 PAREI: ! CLEAR | RESPONDIDA por Ronald (08:13) -- aval COLHE-AUTO: a fila segue
 PAREI: censo-SELOS-LENTOS-CENSO-300 | RESPONDIDA por aval conferido (06:10) -- faltava o recibo da conferencia da ORDEM-VIVA-1912-1005; construtor_nv1 aberto na vaga 1
 
-PAREI: ! ABONO-LE-O-CATALOGO B3 | espera Ronald -- (20/12 05:32) pronta para pousar, opus final APROVADO, TXT igual em 10, 11 e 12; falta so `libera B3 ABONO-LE-O-CATALOGO`; com ele: rearme, commit do merge na copia e pouso_ja10b -- (05:51) a main andou para 464118b3a: juncao refeita em /home/ronald/wt-abono-ja11, arvore f746698c7; a inteira_ja11 e novo opus final vem antes do pouso
+RESPONDIDA por REARMA B3 ABONO-LE-O-CATALOGO (20/12 08:27:13 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! ABONO-LE-O-CATALOGO B3 | espera Ronald -- (20/12 05:32) pronta para pousar, opus final APROVADO, TXT igual em 10, 11 e 12; falta so `libera B3 ABONO-LE-O-CATALOGO`; com ele: rearme, commit do merge na copia e pouso_ja10b -- (05:51) a main andou para 464118b3a: juncao refeita em /home/ronald/wt-abono-ja11, arvore f746698c7; a inteira_ja11 e novo opus final vem antes do pouso
 PAREI: censo-ORFAS-FILA-DO-VERIFICADOR | RESPONDIDA por brief corrigido (05:52) -- faltava a linha do escritor; e app/core/observ.py:138, unico
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto depois do 0 em perguntas de lei); leitores e escritores em logs/VINCULO-DE-HOJE-FORA-DO-CENSO/construtor_pr2/brief.md
 
@@ -1166,6 +1166,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
 - 07:48 colhido INTERVALO-PRE-ASSINALADO-CONTRATO alcance_f20d2/r.rc (07:47 rc=0) -- B1 5 colabs/5 dias/228 min, B2 9 colabs/32 dias/4068 min, 12 distintos, 0 em competencia entregue; B3 a B7 zero, ainda sem prova de que o zero nao e vazio; 526 lacunas de dia sem projecao ou recusa
+- 08:28 colhido PIRAMIDE-DOS-JUIZES verif_p3b/r.rc (08:27 rc=124) -- prazo estourado sem laudo: 12 perguntas numa chamada, uma delas com 101 corpos; recorte_p3a e volta_p3b verdes seguem valendo
+- 08:28 DESPACHO PIRAMIDE-DOS-JUIZES: verif_p3b_c1 (camadas 1 a 51), verif_p3b_c2 (camadas 52 a 101), verif_p3b_c3 (arestas, selos e mutantes), verif_p3b_c4 (registro, leitores e custo) -> Codex; o verde exige as quatro partes
+- 08:26 retomada pelo HANDOFF (clear_auto), repetida: nenhum PAREI CLEAR aberto no topo; as 2 vagas do Codex ocupadas (BUG-ORFAO-COM-PAR construtor_or8, VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr4)
+- 08:26 colhido REABRIR-QUESTIONARIO-DESTRUTIVO construtor_rq4/r.rc (08:23 rc=0) -- B1, B2 e B4 curados, diff lido; commit 5baa1d52c na copia; M7 portado; recorte_rq4 (controle, RED e 13 mutantes) e volta_rq4 nas pistas; verif_rq4 abre sozinho com os dois no esperado
+- 08:26 DESPACHO REABRIR-QUESTIONARIO-DESTRUTIVO: verif_rq4 -> Codex, encadeado no recorte e na volta
 - 08:22 colhido VINCULO-DE-HOJE-FORA-DO-CENSO laco_pr3/r.rc (08:21 rc=0) -- LACO aplicado: DECIDIDO PELA LEI (PRINCIPIO 7b e PARADA 3 item c): reduzir | contestavel; ficam B1, B2, B3, B4, B6 e B7 na pr4; B5 (live-cell) sai para o esmeril
 - 08:22 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: pr4 -> Codex construtor (na fila da vaga); rf3, gv2 e rj2 nao esperam a pr4
 - 08:17 colhido REABRIR-QUESTIONARIO-DESTRUTIVO medida_b3/r.rc (08:14 rc=0) -- prod, so leitura: B2 sem caso hoje (0 perguntas em 38665); B3 com 45 perguntas validadas sem batida de 18 colabs, a espera da irma pendente; a decisao do B3 (aval de 20/10) segue contestavel com esse numero
@@ -15568,6 +15573,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 08:28:04 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:06beb50525 (3950 car., na trilha privada)
 
 **20/12 08:01:30 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a2005d174a (1537 car., na trilha privada)
 
