@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 19:50** · publicado em **20/12/2026 19:50** (UTC-3)
+> Ultima resposta processada: **20/12/2026 20:00** · publicado em **20/12/2026 20:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 20:00 · sessao 17a224e4802c · O38 · construtor · origem=Code
+
+RESUMO: verde | proximo: sessao conferir ruff e recorte M7 | onde: app/chamados/tests/test_validar_diz_o_desfecho.py:590
+
+**Cura:** `desfecho_final(*, p=p, recibos=recibos, irmas=irmas)` captura as três variáveis do laço. A única alteração está em `app/chamados/tests/test_validar_diz_o_desfecho.py:590`.
+
+**Mutante M7:** voltar a julgar pelo carimbo cru e aceitar o plantio registrado sem confirmar uma batida viva (`app/chamados/services/validacao.py:1301`, `:1323`, `:1326`).
+
+O teste preserva as verificações de `sem_plantio` após a retratação e `ja_materializada` após a trilha de encerramento, tanto para criação quanto para reaproveitamento (`app/chamados/tests/test_validar_diz_o_desfecho.py:596-610`). O anexo `x_3_placar.txt:3` registra as cinco falhas de M7. Sua edição literal está [nao verificado].
+
+**Prova local:** sintaxe Python conferida em memória e `git diff --check` verde. Ruff, selo, suíte e mutante aguardam certificação da sessão [nao verificado]. [nao verificado]
 
 ## 20/12 19:50 · sessao 9d9950986a6a · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1819,16 +1831,4 @@ MOTOR foi encerrada às 11:54 de 19/12 e incorporada à DIA, antes da janela (`a
 
 A medida_c15 e os passos de 20/12 continuam [nao verificado].
 
-## 20/12 19:05 · sessao c32d37847b57 · - · - · origem=Ronald (tmux)
-
-**Divergência conceitual do FIFO corrigida.** O V3 preserva a precedência e ordena por chegada dentro da classe. O desenho ainda depende de resolver a identificação dos pedidos e preservar as rotas vigentes. `app/docs/CORTES.md:638,821-822`.
-
-- Hoje a trava recebe somente `ESTEIRA_QUEM` como rótulo e PID. `bin/trava_teste.sh:23-42`. `suite` é genérico, e `--motivo` não chega à trava. `bin/suite.sh:207,887-894`. `pre-push` tem rótulo explícito. `bin/pre-push.sh:142`.
-- `CODEX_OBRA` identifica a obra no wrapper. Sua disponibilidade universal na trava permanece [nao verificado]. `bin/codex_pergunta.sh:145-146,1145-1149`. Existe leitor de identidade da worktree que pode ser reaproveitado quando o caminho chega como `DIR`. `bin/disjuntor.py:3325-3350`; `bin/suite.sh:889`.
-- A forma mínima é consultar o marcador vigente pelo juiz existente e extrair a precedência do campo `frase` do corte correspondente em `CORTES.json`. A lista de espinha também está escrita no campo `frase` do corte PISTA-2. `app/docs/BACKLOG.md:8-9`; `bin/hook_stop_fila1.py:247-287`; `app/docs/CORTES.json:1823,2971`. Classificação completa de chamadas genéricas permanece [nao verificado].
-- **Há regra posterior para pouso.** A inteira certificável com `--dir` sai exclusivamente pelas pistas, sem fallback para VM. Recorte de pouso, chamadas sem `--dir` e pre-push permanecem na VM. A precedência do V3 deve ordenar os pedidos legítimos da VM preservando essa rota. `app/docs/PROMPTS.md:3425,3453`; `bin/suite.sh:377-409,813-827`; `.claude/skills/suite-e-pistas/SKILL.md:18`.
-- Os REDs são cabíveis nos dois selos. A suficiência do escopo sem outro instrumento, incluindo identificação universal, atualização concorrente da fila, morte abrupta e cópias antigas, permanece [nao verificado]. `bin/tests/test_trava_teste.sh:101-136`; `bin/tests/test_handoff_sessao.sh:194-216`; `bin/suite.sh:37,104-109,888`; `bin/selo_espera_por_processo.sh:2-5`.
-- Confere a pétrea de `test_handoff_sessao.sh` por nomear `hook_stop_fila1`. Codex constrói a nova fatia, opus confere com APROVA-DIFF. `bin/tests/test_handoff_sessao.sh:208-216`; `bin/codex_pergunta.sh:338-359`; `CLAUDE.md:293-303`.
-- A dona segue ESMERIL-DA-FABRICA. `app/docs/BACKLOG.md:2985,3425,3428`. A ausência de sobreposição com `volta_a16c` permanece [nao verificado].
-
-_5908 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5909 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
