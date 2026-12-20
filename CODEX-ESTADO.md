@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 08:14** · publicado em **20/12/2026 08:15** (UTC-3)
+> Ultima resposta processada: **20/12/2026 08:17** · publicado em **20/12/2026 08:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 08:17 · sessao 3572285c9964 · - · - · origem=Ronald (tmux)
+
+- **B1 confirmado.** Na main, mudar dois selects rapidamente já podia perder a última seleção. A pr3 introduz a digitação como novo produtor da corrida. Classificação: bug no caminho da fatia. Invalidar respostas ao mudar qualquer filtro, antes do debounce, preservando foco e cursor. RED: iniciar busca com empresa A, segurar resposta, selecionar B e liberar A antes do próximo GET. Exigir seleção e recorte B. (`painel_situacional.html:161-198,238-257`; anexo x6).
+- **B2 confirmado.** A falha já existia ao trocar selects e agora alcança cada busca digitada. Classificação: bug no caminho da fatia. Validar status HTTP e estrutura do partial antes da substituição, identificar falha vigente e permitir repetir. RED: digitar outro termo, simular falha de rede ou HTTP 403/500 e verificar aviso, campo disponível e recuperação. (`painel_situacional.html:178-198`; anexo x6).
+- **B3 confirmado.** A praça é persistida em cada GET que a informa. Cancelamento no navegador deixa a escrita no servidor sem ordenação. A pr3 acrescenta escritas originadas pela digitação. Uma flag explícita de leitura nas consultas de busca elimina o novo produtor e preserva o contrato dos GETs anteriores. A corrida entre duas seleções explícitas permanece como saldo anterior. RED HTTP: gravar B, completar GET antigo com praça A, `q=silva` e flag de leitura, consultar sem praça e exigir B. (`app/colaboradores/views.py:2733-2737,2922-2923`, `app/colaboradores/models.py:212-216`, `painel_situacional.html:170-181`).
+
+O único escritor de `situacional_praca` encontrado é `views.py:2735`. O teste existente comprova leitura da preferência persistida, preparada diretamente no modelo (`app/core/tests/test_selo_placar_situacional.py:232-245`).
+
+As quatro hospedeiras compartilham o partial. A correção deve abranger também a definição inicial do dashboard (`app/templates/core/dashboard2.html:28-42`) e preservar a abertura por HTMX dos três modais (`botao_painel_situacional.html:29-41`).
+
+Testes dos contraexemplos e incidência em produção [nao verificado]. Nenhum arquivo alterado. [nao verificado]
+
+## 20/12 08:17 · sessao bb5cbae46cf8 · - · - · origem=Ronald (tmux)
+
+- **B4 — manter.** Confirmado. Já ocorria na main ao trocar selects. A pr3 introduz o mesmo defeito na busca digitada. Bug no caminho da fatia. Mover a atribuição do total da linha 94 para o `onerror` da linha 224, executado em cada montagem. RED: abrir 131 pessoas, buscar 60, segurar o lote e exigir o rótulo com total 60. (`app/templates/colaboradores/partials/painel_situacional.html:24-25,94,146-150,224,257`).
+- **B5 — encaminhar ao ESMERIL do live-cell.** Confirmado e preexistente. A atualização da linha ignora o filtro vigente. O agravamento pela pr3 permanece [nao verificado]. O caminho de correção fica na substituição da linha e na reaplicação do filtro após essa substituição. (`app/static/js/live-cell.js:34-52`, `app/templates/colaboradores/partials/painel_situacional.html:112-141`, `CLAUDE.md:167-169`).
+- **B6 — manter.** Confirmado. Enter já submetia os selects à hospedeira na main. A pr3 passa a enviar também `q`, afetando os filtros próprios de Vínculos e Chamados. Regressão criada. Interceptar o submit local e chamar a porta existente. RED: digitar, pressionar Enter e verificar URL hospedeira intacta, painel aberto e pesquisa aplicada. (`app/templates/colaboradores/partials/painel_situacional.html:238-259`, `app/colaboradores/views.py:38-52`, `app/chamados/views.py:761-769`).
+
+Os quatro hospedeiros convergem no mesmo partial, portanto as correções locais de B4 e B6 atendem aos quatro caminhos de abertura. Resultado no navegador após correção [nao verificado]. (`app/templates/core/dashboard2.html:13-26`, `app/templates/core/painel_operacional.html:139`, `app/templates/chamados/painel_gestao.html:17`, `app/templates/colaboradores/vincular.html:27`, `app/templates/colaboradores/partials/botao_painel_situacional.html:29-41`).
 
 ## 20/12 08:14 · sessao d4422bb8b5dc · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2327,29 +2347,4 @@ Dos 201 dias vivos, **115 estão abrangidos pela guarda vigente e 86 têm destin
 
 DECIDIDO PELA LEI app/docs/PROMPTS.md:2494 e app/docs/PROMPTS.md:1527: preservar a guarda vigente nos dois ramos e completar a publicação CxR da pausa com ambas as pontas acima de 180 minutos.
 
-## 20/12 07:50 · sessao 9679926039e5 · - · - · origem=Ronald (tmux)
-
-**B3, B4 e B5 ficam na obra por serem regressões da candidata**, independentemente do alcance zero. `CLAUDE.md:162-169`.
-
-- **B3:** a sonda depende de identidades escalares previamente lavradas. Ausência de produtores após pouso [nao verificado]. Curar `lastro.py::julgar`, `_texto_da_nota`, `marcos_inexistentes` e `dia_da_frota.py::_faltando`, consumindo identidade e testemunha existentes. `app/ponto/juiz_batida.py:267-278`, `app/ponto/services/lastro.py:64-81,100-118,184-225,347-395,445-467`, `app/relatorios/dia_da_frota.py:23-25`.
-- **B4:** o dry simula a versão 6, mesmo antes do pouso. Zero restringe-se às atas nominais entregues que atravessaram as guardas. Denominador das entregues ≥11 [nao verificado]. Curar a proteção compartilhada pelo juiz da entrega, conservando o rejulgamento legítimo por fato novo e as travas existentes. `app/ponto/services/cartorio.py:390-436,1062-1099,1425-1439,1512,1681`, `app/docs/LEIS.md:147,160`, `app/docs/CORTES.md:767`.
-- **B5:** zero no lote ordinário observado, condicionado à impressão diferente. Toques e fatos posteriores estão fora da medida. Publicação escalar deve ler `_regra_do_dia`/`versao_para`; emissão conserva seu piso próprio. Passado por mudança de regra pertence ao BACKFILL-UNICO. `app/ponto/services/cartorio.py:291-310,373-388,1418-1421,1685-1689,1714-1736`, `app/docs/BACKLOG.md:1101`.
-
-**Casos pela regra**, em minutos:
-
-- B3, 07–16, duração60 sem trilha, E07/S16. T480, I0, HE0, duas perguntas sem horário nominal. S12:40/E13:40 diante das respostas 12/13 conserva perguntas vivas e testemunhas reais. `app/docs/LEIS.md:79-82`, `app/ponto/tests/test_intervalo_regressoes_f20.py:274-305`.
-- B4, competência11 entregue, fixo07–16, pausa12–13, quatro batidas coincidentes. T480, I0, HE0 e fotografia entregue idêntica diante do bump. Exercitar também o ramo sem adesão. `app/docs/CORTES.md:767`, `app/ponto/services/cartorio.py:1498-1520,1664-1687`.
-- B5, 14/10 competência10, duração60, E07 e posterior S16. Gabarito pela regra T480, I0, HE0. Relavra por fato novo sob versão4, sem publicação escalar nova; valor histórico vigente [nao verificado]. `app/docs/LEIS.md:79-82,147`, `app/ponto/services/cartorio.py:162-165,1714-1736`.
-
-Preservar o estoque aberto relavrado sem forçar, estabilidade da segunda rodada, PKs das perguntas e retratação em competência entregue. `app/ponto/tests/test_intervalo_regressoes_f20.py:344-382,406-415`. Nenhuma dessas três curas necessita alterar o motor.
-
-## 20/12 07:48 · sessao 67366519b594 · - · - · origem=Ronald (tmux)
-
-- **ABONO-LE-O-CATALOGO:** o registro de 19/12 comprova arquivo comum com PAR-NAO-ADJACENTE. O diagnóstico histórico de 15/11 identifica o tratamento de ausência, atualmente em `_marcar_ausencias`, chamado pelo builder da grade. Alteração direta no casador [nao verificado]. (`app/docs/BACKLOG.md:1372`, `app/docs/RELATO-ARQUIVO.md:45755`, `app/escala/utils.py:1274`, `:1335`, `:1996`)
-- **O50-CELULA-APOS-DESLIGAMENTO:** registros de 17 e 19/12 identificam gerador, regeneração e juiz de desligamento pelas portas da célula. Cruzamento de função em `utils.py` [nao verificado]. (`app/docs/RELATO.md:10169`, `:10200`, `:1814`)
-- **INTERVALO-PRE-ASSINALADO-CONTRATO:** refatoração para `periodos_do_dia` autorizada em 18/12. Em 19/12 aparece alteração do previsto dentro do builder da grade. Há cruzamento se a cura da ata alterar esse builder. Alteração direta de `_match_marcos` [nao verificado]. (`app/docs/CORTES.md:794`, `app/docs/RELATO.md:1704`, `app/escala/utils.py:1405`, `:1784`)
-- **ENTRADA-DE-OBRA:** desde 19/12 15:57, a quarta pergunta manda incorporar à obra dona qualquer mudança que consuma juiz, célula ou entrada de juiz em unificação. A publicação da pausa em CxR precisa consumir o juiz de turno cuja entrada única pertence à DIA-DA-BATIDA-JUIZ-UNICO. Portanto, cabe como fatia dessa obra, conservando o escritor do motor determinado pelo aval de 27/10. (`app/docs/CORTES.md:842`, `:855`, `app/docs/BACKLOG.md:1929`, `app/ponto/motor_calculo_v2.py:970`, CORTES vivo `:520`)
-- **Exportada:** a L-113 de 07/10 foi delimitada em 25/11. Setembro continua na guarda específica. Comparação em memória, Pauta DP com os dois números se houver diferença; preservação do gravado e TXT. (`app/docs/LEIS.md:127`, `:160-161`, `app/ponto/services/fechamento.py:22-55`)
-- **RED:** casos 11:31 e 12:29 com mutantes das condições 90/15; controles 11:29, rajada e três selos existentes; teste contra o juiz, convergência, pausa integral, meia pausa real, L-084 externa e pausa deslocada em ambas as pernas. Certificação pela regra e DIFF financeiro conforme aval específico. (CORTES vivo `:674`, `:520`, PROMPTS vivo `:1984`, `app/docs/LEIS.md:138`, `:159`, `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:101`, `:175`, `:301`)
-
-_5523 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5525 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
