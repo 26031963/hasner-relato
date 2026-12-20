@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 11:47** · publicado em **20/12/2026 11:46** (UTC-3)
+> Ultima resposta processada: **20/12/2026 11:49** · publicado em **20/12/2026 11:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 11:49 · sessao 389bad8b57a6 · - · - · origem=Ronald (tmux)
+
+**B3 confirmado pelo código; recomendo manter o bloqueio e continuar com correção pontual.** O PRINCIPIO bloqueia bug provado no caminho da fatia, independentemente de ser anterior à volta (CLAUDE.md:162-167). B3 atinge diretamente as respostas das três ações alteradas pela g3 (app/templates/ponto/ausencias.html:292,314-345).
+
+- O perfil com visualização e sem edição é possível pelas permissões distintas e pelo quadro administrativo. A lista só exige visualização e exibe seleção, Aprovar e Cancelar (app/colaboradores/migrations/0038_acoes_classe2_residuais.py:8-9, app/colaboradores/mixins.py:322-330, app/core/views_quadro.py:43-45, app/ponto/views.py:2065-2070,2185-2189, app/templates/ponto/ausencias.html:117-124,151).
+- As três portas retornam 403 com `erro`. O middleware acrescenta `mensagem`, enquanto o tratador lê `msg` e o consumidor posterior exige texto (app/ponto/views.py:2360-2362,2415-2418,2455-2457, app/core/middleware.py:19-43, app/config/settings/base.py:62, app/templates/ponto/ausencias.html:212-216,314-317).
+- Cancelamento parcial é reproduzível sem concorrência. Lance A e B, cancele B, mantenha a lista sem filtro de status, selecione ambas e confirme Cancelar. A recebe a decisão, B conta como falha e o texto retornado é descartado pela tela (app/ponto/views.py:2248-2262,2461-2487, app/ponto/turnos.py:3474-3497, app/templates/ponto/ausencias.html:147-151,292).
+- Main já contém ambas as falhas, conforme os hunks de x_5 e x_6. O delta x_3 acrescenta recuperação de promessas rejeitadas, sem corrigir o consumo de JSON válido. Portanto B3 não nasce nem cresce funcionalmente na g3. Ocorrência concreta em produção [nao verificado].
+- B2 g2 e B3 g3 atingem o retorno da tela, com causas imediatas diferentes. B2 envolve exceção técnica e promessa rejeitada. B3 envolve promessa resolvida cujo resultado é lido incorretamente ou descartado (app/ponto/views.py:2385-2398, app/templates/ponto/ausencias.html:292,314-345).
+- O RED mínimo usa requisições reais Django, com permissão efetivamente limitada e com cancelamento parcial por registros produzidos pelas portas. Reutiliza o smoke existente e exige texto exato imediato, texto uma vez após GET, estado consumido, um POST e uma recarga. O arranjo precisaria transportar status HTTP e aceitar múltiplos IDs (app/ponto/tests/test_aviso_abono_portas_f2.py:468-569). Rejeição é acionada diretamente pelo smoke porque a barra só oferece Aprovar e Cancelar (app/templates/ponto/ausencias.html:117-124,336, app/ponto/tests/test_aviso_abono_portas_f2.py:550-552). Execução do RED [nao verificado].
+
+O gatilho formal de laço também merece registro. Os laudos g2 e g3 apresentam arquivos diferentes no `onde:` e redução de dois bloqueios para um, sem suites consecutivas vermelhas informadas. A condição automática da PARADA 3(c) não está satisfeita (CLAUDE.md:212-217). A comparação solicitada pode ser decidida pela lei viva.
+
+## 20/12 11:49 · sessao 1d483f425b08 · - · - · origem=Ronald (tmux)
+
+**O tratador existente basta.** O ponto comum é `toastLoteERecarregar`, que já concentra apresentação, persistência no histórico e recarga. Aprovar e rejeitar passam por ele, cancelar descarta o JSON válido. (`app/templates/ponto/ausencias.html:292`, `:314-345`)
+
+- O componente compartilhado `hxToast` adapta o `showToast` único. O tratador global de erros acompanha eventos HTMX, enquanto os lotes usam `fetch`. (`app/templates/core/_dialogo.html:26-87`, `:245`)
+- O middleware já normaliza as recusas HTTP acrescentando `mensagem`. O reparo mínimo seria consumir `msg`, `mensagem` e `erro` no tratador local, persistindo o mesmo texto mostrado, e fazer as três ações passarem por ele. (`app/core/middleware.py:19-44`, `app/templates/ponto/ausencias.html:314-345`)
+- Preservar a recarga imediata do cancelamento bem-sucedido, conforme D2 do brief fornecido. O erro do cancelamento deve ter a mesma recuperação das outras ações. (`app/templates/ponto/ausencias.html:292`)
+
+**RED por gesto real**
+
+1. Usuário autorizado a visualizar, sem permissão de edição, abre a lista e tenta cada ação. Capture a resposta HTTP 403 da própria porta. Verifique o texto exato da recusa no toast imediato e após a recarga, com consumo da chave. (`app/colaboradores/mixins.py:322-331`, `app/ponto/views.py:2360-2362`, `:2415-2418`, `:2455-2457`)
+2. Abra a lista com duas ausências aprovadas, selecione ambas, cancele B por outra operação e envie o lote A+B. Deve aparecer a mensagem real de resultado parcial, com uma cancelada e uma falha. (`app/ponto/views.py:2460-2487`)
+3. Estenda o smoke existente para transportar o status HTTP real e selecionar múltiplos IDs. A sonda hoje fabrica uma resposta HTTP 200 para o JSON e admite somente um ID. (`app/ponto/tests/test_aviso_abono_portas_f2.py:510-546`). Vermelho efetivamente executado [nao verificado].
+
+O PRINCIPIO distingue regressão criada de bug provado no caminho da fatia. B3 pertence ao caminho de tratamento diretamente tocado pelo D2, embora seja anterior. Recomendo continuar com esse conserto localizado. (`CLAUDE.md:162-170`, `app/templates/ponto/ausencias.html:292`, `:332`, `:345`)
+
+Os dois itens de fila permanecem fora do bloqueio. JSON `null` e falha de `history.replaceState` não têm ocorrência demonstrada [nao verificado]. A recuperação diante de indisponibilidade completa da navegação depende de conectividade e sessão, com ocorrência concreta [nao verificado]. (`app/templates/ponto/ausencias.html:314-321`, `app/static/sw.js:28-49`). O impacto em colaboradores e dias também é [nao verificado].
+
+## 20/12 11:49 · sessao f6b05b8225b1 · - · - · origem=Ronald (tmux)
+
+**CONTINUAR**, pelo critério do PRINCIPIO 7b. O tratamento do retorno do lote é parte da cadeia modificada pela fatia. Bug provado nesse caminho bloqueia independentemente de constituir regressão. A prova por porta de produção dispensa comprovação de ocorrência histórica em produção. CLAUDE.md:24-25, CLAUDE.md:162-170.
+
+Pesa contra continuar a literalidade do D2, que trata especificamente HTML e rede, preservando o sucesso do cancelamento. A correção deve limitar-se ao retorno da tela e conservar esse caminho de sucesso. LEIS.md:59-62.
+
+O disparo automático do LACO não ocorreu pelos resumos fornecidos, pois o arquivo mudou e os bloqueios caíram de dois para um. CLAUDE.md:211-218. A comparação expressamente pedida continua cabível.
+
+O corte de medição do impacto consta em CORTES.md:736, com registro ainda aberto em BACKLOG.md:2964. O dossiê original indica 14 colaboradores, mas a quantidade atingida pelo B3 é [nao verificado]. BACKLOG.md:2920.
+
+Os itens de fila sem produtor demonstrado ou fora da entrega obrigatória seguem ao ESMERIL. O pouso exige volta, revisão Codex, inteira, mutantes, censo, opus final e linha LEI-AKITA, conforme CLAUDE.md:58-60, CLAUDE.md:146-150 e CLAUDE.md:158-174. [nao verificado]
 
 ## 20/12 11:47 · sessao d8465808cea4 · O38 · verificador · origem=Code
 
@@ -1987,27 +2030,4 @@ Suite e certificação dos mutantes reservadas ao Code, conforme o brief. [nao v
 
 LEI-AKITA: origem=app/ponto/services/ausencia.py:518, testemunha=bin/atomicidade_da_porta.py, RED=bin/tests/test_atomicidade_da_porta.sh, quem-mais-le=app/ponto/services/ausencia.py:504, juizes novos=0, padrao=escritor unico.
 
-## 20/12 10:40 · sessao 3b1ed3a9690c · - · - · origem=Ronald (tmux)
-
-**ORFAS 2 — NAO ABRE, pergunta (1).** O risco estrutural existe, pois a autoria é resolvida antes do savepoint. Nenhum produtor real da falha foi encontrado nas portas examinadas. O cron resolve o ator sem consultar o banco. A batida, o login web e as portas autenticadas já resolvem o usuário antes dos atos auditados. `app/core/observ.py:17-32,110-137`, `app/api/views.py:392-398`, `app/core/views.py:42-68`, `app/config/settings/base.py:34-44`. Incidência em produção [nao verificado].
-
-**ORFAS 3 — NAO ABRE, pergunta (1).** O ramo da foto exige pergunta recém-criada. Os produtores reais executam dentro de transação externa e mantêm a trava do colaborador pelo PK, impedindo a concorrência apontada. `app/chamados/services/disputa_emissao.py:490-510,704-720,769-775,1173-1183,1434-1436`, `app/chamados/models.py:3287-3306`.
-
-A chamada adicional da fábrica está protegida no cartório, no consumidor de eventos e no backfill. O smoke recusa banco de produção. `app/chamados/services/fabrica_da_celula.py:160-176`, `app/ponto/services/cartorio.py:1073-1102,1180`, `app/chamados/reconciliador.py:1713-1718`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:467-475,538-539`, `app/chamados/management/commands/smoke_chamados.py:31-45`.
-
-Nenhum produtor real sem proteção identificado. Incidência e dinheiro errado [nao verificado].
-
-## 20/12 10:38 · sessao 3b66087a2ca2 · - · - · origem=Ronald (tmux)
-
-- **B1 — NÃO ABRE, P1/P3.** O fechamento conta colaboradores sem vínculo respondente em qualquer dia da competência. A tela de vinculação conta colaboradores ativos sem registro de escala marcado `ativa=True`. Cabe explicitar ambos os rótulos. `app/ponto/services/fechamento_lista.py:74-83`, `app/ponto/views.py:1204`, `app/colaboradores/views.py:56,79-101`, `app/templates/colaboradores/vincular.html:81`. Alcance [nao verificado].
-- **B2 — NÃO ABRE, P4.** A gaveta consome a autoridade do dia da batida cuja entrada a DIA ainda unifica. A medida de custo permanece pendente para essa obra. `app/colaboradores/services/drawer.py:50,74`, `app/ponto/turnos.py:3027-3056,3117-3130`, `app/docs/CORTES.md:779-783`. A sonda proposta foi enviada ao agente principal.
-- **B3 — NÃO ABRE, P1.** A presença de escala posicionável depende exclusivamente dos vínculos vencedores de cada dia. Se o personalizado sem blocos vence todos os dias, a grade fica ausente e o aviso é verdadeiro. O cenário acrescentaria cobertura. `app/colaboradores/services/drawer.py:81,130-143,180`, `app/escala/alimentacao.py:281-298`, `app/colaboradores/tests/test_drawer_caracterizacao.py:328-335`.
-- **B4 — NÃO ABRE, P1/P4.** Com janela invertida de 02/12 a 01/12 e vínculo vigente em 01/12, o lote devolve o vínculo e o singular devolve `None`. As portas produtivas usam a janela ordenada da competência. `app/escala/alimentacao.py:382-393`, `app/ponto/services/fechamento.py:145-151,861-866,1089`, `app/ponto/janelas.py:22-33,66-69`, `app/folha/export.py:47-51`, `app/ponto/services/fechamento_lista.py:74-83`, `app/folha/services/ranking_he.py:129-142`. A unificação dos carregadores pertence à VINCULO. `app/docs/BACKLOG.md:1953`.
-
-## 20/12 10:38 · sessao b017f95ccb81 · - · - · origem=Ronald (tmux)
-
-- **3.6 — NÃO ABRE, perguntas 1 e 3.** O retrato é gravado pela lavra (`app/folha/management/commands/lavrar_retrato_folha.py:63-76`). O sistema já detecta desatualização e exibe o aviso (`app/folha/retrato_folha.py:1530-1547`, `app/templates/folha/_retrato_barra.html:23`). O anexo x_3 mostra 1/8 retratos desatualizado, com 483 pessoas na foto, 66 com avisos em 29 dias e 263 pessoa-dias. A quantidade efetivamente afetada pela defasagem é [nao verificado].
-- **3.7 — NÃO ABRE, pergunta 2.** A sonda terminou sem registrar casos de folga regularizada ou vínculo ausente. A lista consulta o vínculo e o defeito atuais (`app/escala/services/cadastro_realidade.py:672-694`), enquanto a gaveta lê os avisos gravados (`app/folha/retrato_folha.py:1122-1128`). Dinheiro errado [nao verificado].
-- **3.4 e 3.5 — FALTA MEDIDA, pergunta 2.** No anexo x_4, `coexistencia()` cria grupos como `defaultdict(set)`, mas `registrar()` recebe um grupo e tenta indexá-lo por competência. O conserto é usar `defaultdict(lambda: defaultdict(set))`, como em `folga_regularizada()`. A sonda já chama os leitores reais. A coexistência de assinaturas possui causas distintas e o código unifica seus donos (`app/escala/services/cadastro_realidade.py:1285-1348`). A A11 agregada permanece deliberadamente quando a lavra antiga não identifica vínculo e mês (`app/escala/services/cadastro_realidade.py:1220-1232`). A duplicidade efetivamente incorreta permanece [nao verificado].
-
-_5600 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5603 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
