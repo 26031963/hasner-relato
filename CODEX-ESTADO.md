@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 05:24** · publicado em **20/12/2026 05:23** (UTC-3)
+> Ultima resposta processada: **20/12/2026 05:25** · publicado em **20/12/2026 05:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 05:25 · sessao 9d95e786f36e · - · - · origem=Ronald (tmux)
+
+Leitura concluída sem escrita. Os resultados individualizados e referências foram enviados ao agente principal, incluindo:
+
+- O261-F5C (1) curado na tarefa do dia pelo LU-02, (2) pendente de definição de destino, (3) relógio ainda interno, (5) escritores migrados parcialmente e tabelas duplicadas, (6) fila já lavrada com apresentação ainda incompleta, (7) divergência entre painel e fila ainda presente.
+- LENVIVOS (2) selo verifica chamado vivo e contagem, (3) falta alarme, (4) omissão histórica não verificada, (5) colaboradores sem batidas continuam excluídos.
+- ORFAS (1) seletor incompleto, (2) autoria fora do savepoint, (3) risco concorrente condicional com produtor efetivo não verificado.
+- PREVISTO (1–3) possibilidades remanescentes com alcance real por medir, (4) implementação protegida e teste de UPDATE ausente, (5) sonda existente sem resultado disponível, (6) guarda repetida, (7) PK fixo, (8) comentário desatualizado. [nao verificado]
+
+A abertura de PREVISTO (1–2) continua condicionada a caso real medido, conforme app/docs/CORTES.md:803. O restante deve passar pela ENTRADA-DE-OBRA, conforme CLAUDE.md:233–241 e app/docs/CORTES.md:854–855.
 
 ## 20/12 05:24 · sessao 3cb057a84a86 · - · - · origem=Ronald (tmux)
 
@@ -2397,211 +2408,4 @@ Existem tanto a porta quanto o comando:
 
 [truncado em 20000 de 29119 caracteres]
 
-## 20/12 04:17 · sessao 9698aaeef845 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: completar a ordem das travas no consumidor do outbox e certificar m1 | onde: app/chamados/reconciliador.py:1714
-
-## Entrega
-
-- [Diff completo da construção](/tmp/tmp.TRFQtIt48x/m1.diff)
-- [r.md com decisões, censo, REDs e mutantes](/tmp/tmp.TRFQtIt48x/r.md)
-- [Novo selo T1–T7](folha/tests/test_consumidores_competencia_paga.py)
-
-`py_compile` concluiu com rc 0 nos 12 arquivos Python alterados. O diff passou em `git diff --check` e os dez mutantes passaram individualmente na conferência de aplicação. Suíte, RED executado, morte dos mutantes e efeito em produção **[nao verificado]**. [nao verificado]
-
-## Decisões
-
-| D | Implementação |
-|---|---|
-| D1 | Sete consumidores passaram a consultar K10. Origem em `app/folha/services/competencia_paga.py:37`. |
-| D2 | Janela existente preservada. As derivações coincidem por inspeção em `app/ponto/janelas.py:72`, `app/folha/services/competencia_paga.py:29` e `app/ponto/services/dia_pago.py:748`. |
-| D3 | Cache por tripla, contadores `exportada` e `paga_fora` distintos. `app/chamados/services/cobranca_folha.py:63–72`. |
-| D4 | Anterior paga sai da lavra e corrente paga sai da central. `app/ponto/services/he_pendente_lavrado.py:344`, `app/ponto/services/gestao_he.py:477`. O texto “As competências corrente e anterior já foram entregues” exige revisão no próximo lote. `app/templates/relatorios/index.html:129`. |
-| D5 | Leitura e escrita consultam K10. Escrita toma Empresa antes do colaborador, verifica a ordem e conserva o SHARE do TXT. `app/ponto/services/ponta_pequena.py:58–64`, `app/ponto/portas/he.py:370–410`. |
-| D6 | Autoridade humana preservada. T7 exige aceitação em A. `app/ponto/portas/he.py:178–252`, `app/folha/tests/test_consumidores_competencia_paga.py:144–153`. |
-| D7 | K10 governa exclusivamente o alcance adicional, sob Empresa previamente travada. `app/ponto/management/commands/marcar_abandono_provisorio.py:78,96–102`. |
-| D8 | Fonte consultada sob Empresa no apply. Texto de A identifica pagamento externo e texto de B permanece igual. A identidade idempotente reconhece os dois prefixos pela mesma âncora. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:28–42,101–105,128–142`. |
-| D9 | Porta da batida e guarda monetária preservadas. `app/ponto/registro_batida.py:203–232`, `app/ponto/services/fechamento.py:39–53`. |
-| D10 | Juízes novos = 0. Escritores existentes em `app/folha/services/competencia_paga.py:101–144` e `app/folha/models.py:174–221`. |
-
-## Bloqueio D5
-
-O consumidor do outbox adquire Colaborador em `app/chamados/reconciliador.py:1714` e chama `decidir_eventos` em `:1718`. Falta adquirir Empresa antes de Colaborador.
-
-A chamada que chega nessa condição é recusada pela conferência de ordem existente quando precisa escrever uma decisão nova. A captura do consumidor mantém o evento pendente. `app/ponto/portas/he.py:394–410`, `app/chamados/reconciliador.py:1719–1730`.
-
-O outro chamador de produção é exclusivamente dry-run. `app/ponto/management/commands/recusar_ponta_pequena.py:95–100`.
-
-O censo completo, incluindo os chamadores de teste, consta no [r.md](/tmp/tmp.TRFQtIt48x/r.md). [nao verificado]
-
-### Selos existentes
-
-| Arquivo | Antes → depois |
-|---|---|
-| `app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py:157` | `empresas_exportadas_no_escopo` → `competencia_ja_paga` |
-| `app/chamados/tests/test_atalho_he_na_central.py:136–198` | Mock K6 → mock K10, preservando uma resposta lógica pela anterior |
-| `app/chamados/tests/test_atalho_he_na_central.py:285–305` | 2/3/4 consultas TXT → 2 TXT + 2 marca em cada cenário. Tetos de fotos e decisões preservados |
-| `app/ponto/tests/test_abandono_nucleo.py:130–152` | Espião K6 → espião K10, preservando as verificações da trava |
-| `app/ponto/tests/test_os6_ordem_trava_he_memoria.py:94–121` | Empresa antes de C na guarda → Empresa antes de C também na recusa fora da guarda |
-
-**Pendências fora de ARQUIVOS:**
-
-- `app/ponto/tests/test_atomicidade_porta_he.py:138–143` toma C antes da recusa concorrente. Precisa tomar Empresa anteriormente.
-- `app/ponto/tests/test_feriado_um_juiz_porta.py:716–741` encadeia decisão humana e recusa em outro dia. Ordem efetiva dos sentinelas da fixture **[nao verificado]**.
-- `app/ponto/tests/test_ponta_pequena_prazo_evento.py:344–380` espiona o antigo leitor K6 durante a prova da concorrência com TXT.
-- `app/chamados/tests/test_o261e_f5_alcance.py:539–544` injeta K6 na seleção da competência anterior.
-- `app/folha/tests/test_k6_competencia_entregue.py:234–255` protege a composição da guarda de célula. Pertence ao lote de K9.
-
-## RED-CERTO
-
-A=marca externa, B=TXT vigente, C=aberta, D=TXT revogado. As fixtures usam `marcar`, `desfazer`, `registrar` e `invalidar`. `app/folha/tests/test_consumidores_competencia_paga.py:38–53`.
-
-LEI-AKITA: origem=`app/folha/services/competencia_paga.py:37`; testemunhas=D1; RED=`app/folha/tests/test_consumidores_competencia_paga.py`; quem-mais-le=censo x_1; juízes novos=0; padrão=Single Writer Principle.
-
-### Mutantes
-
-Os blocos são independentes e aplicáveis à cura com `git apply --recount --unidiff-zero`. Os testes indicados devem falhar pelos motivos descritos. Execução **[nao verificado]**. [nao verificado]
-
-**N1 — Cobrança volta ao K6.** T1 deve falhar porque A volta a ser cobrável. `app/folha/tests/test_consumidores_competencia_paga.py:71–90`.
-
-```diff
-diff --git a/app/chamados/services/cobranca_folha.py b/app/chamados/services/cobranca_folha.py
---- a/app/chamados/services/cobranca_folha.py
-+++ b/app/chamados/services/cobranca_folha.py
-@@ -47 +47 @@
--    from folha.services.competencia_paga import competencia_ja_paga
-+    from folha.export import competencia_entregue
-@@ -68 +68 @@
--        cache[chave] = competencia_ja_paga(*chave, fonte=True)
-+        cache[chave] = 'exportacao' if competencia_entregue(*chave) else None
-```
-
-**N2 — Lavra volta ao K6.** T2 anterior deve falhar pela inclusão de A. `app/folha/tests/test_consumidores_competencia_paga.py:92–100`.
-
-```diff
-diff --git a/app/ponto/services/he_pendente_lavrado.py b/app/ponto/services/he_pendente_lavrado.py
---- a/app/ponto/services/he_pendente_lavrado.py
-+++ b/app/ponto/services/he_pendente_lavrado.py
-@@ -339 +339 @@
--    from folha.services.competencia_paga import competencia_ja_paga
-+    from folha.export import competencia_entregue
-@@ -344 +344 @@
--    if not competencia_ja_paga(empresa.pk, _fim_a.month, _fim_a.year):
-+    if not competencia_entregue(empresa.pk, _fim_a.month, _fim_a.year):
-```
-
-**N3 — Central volta ao K6.** T2 central deve falhar pela aparição de A no atalho. `app/folha/tests/test_consumidores_competencia_paga.py:102–120`.
-
-```diff
-diff --git a/app/ponto/services/gestao_he.py b/app/ponto/services/gestao_he.py
---- a/app/ponto/services/gestao_he.py
-+++ b/app/ponto/services/gestao_he.py
-@@ -465 +465 @@
--    from folha.services.competencia_paga import competencia_ja_paga
-+    from folha.export import competencia_entregue
-@@ -477 +477 @@
--            if indice == 0 and competencia_ja_paga(empresa.pk, mes, ano):
-+            if indice == 0 and competencia_entregue(empresa.pk, mes, ano):
-```
-
-**N4 — Leitura da ponta volta ao K6.** T3 deve falhar no motivo de A. `app/folha/tests/test_consumidores_competencia_paga.py:122–142`.
-
-```diff
-diff --git a/app/ponto/services/ponta_pequena.py b/app/ponto/services/ponta_pequena.py
---- a/app/ponto/services/ponta_pequena.py
-+++ b/app/ponto/services/ponta_pequena.py
-@@ -44 +44 @@
--    from folha.services.competencia_paga import competencia_ja_paga, tripla_da_competencia
-+    from chamados.services.vigia_fio import competencia_do_dia_entregue
-@@ -58,6 +58 @@
--    tripla = tripla_da_competencia(data, colaborador.empresa)
--    if memo is None:
--        memo = {}
--    if tripla not in memo:
--        memo[tripla] = competencia_ja_paga(*tripla)
--    if memo[tripla]:
-+    if competencia_do_dia_entregue(data, colaborador.empresa, memo):
-```
-
-**N5 — Porta escritora volta ao K6.** T3 e T7 devem falhar pela criação automática de decisão em A. `app/folha/tests/test_consumidores_competencia_paga.py:122–153`.
-
-```diff
-diff --git a/app/ponto/portas/he.py b/app/ponto/portas/he.py
---- a/app/ponto/portas/he.py
-+++ b/app/ponto/portas/he.py
-@@ -394 +394 @@
--    from folha.services.competencia_paga import competencia_ja_paga, tripla_da_competencia
-+    from chamados.services.vigia_fio import competencia_do_dia_entregue
-@@ -410 +410 @@
--    if competencia_ja_paga(*tripla_da_competencia(data, colaborador.empresa)):
-+    if competencia_do_dia_entregue(data, colaborador.empresa):
-```
-
-**N6 — Empresa volta a depender da guarda.** T4 deve falhar pela ausência da Empresa antes de Colaborador fora da guarda. `app/folha/tests/test_consumidores_competencia_paga.py:158–192`.
-
-```diff
-diff --git a/app/ponto/portas/he.py b/app/ponto/portas/he.py
---- a/app/ponto/portas/he.py
-+++ b/app/ponto/portas/he.py
-@@ -375,2 +375,4 @@
--
--        if not colaboradores_travados() and colaborador.empresa_id not in entregas_travadas():
-+        from ponto.services.fechamento import GUARDA_COMPETENCIA, competencia_do_fato
-+
-+        if (competencia_do_fato(colaborador, data) in GUARDA_COMPETENCIA
-+                and not colaboradores_travados() and colaborador.empresa_id not in entregas_travadas()):
-```
-
-**N7 — Abandono volta ao K6.** T5 deve falhar pela ausência indevidamente criada em A. `app/folha/tests/test_consumidores_competencia_paga.py:207–226`.
-
-```diff
-diff --git a/app/ponto/management/commands/marcar_abandono_provisorio.py b/app/ponto/management/commands/marcar_abandono_provisorio.py
---- a/app/ponto/management/commands/marcar_abandono_provisorio.py
-+++ b/app/ponto/management/commands/marcar_abandono_provisorio.py
-@@ -25 +25 @@
--        from folha.services.competencia_paga import competencia_ja_paga
-+        from folha.export import competencia_entregue
-@@ -100 +100 @@
--                    if competencia_ja_paga(colab.empresa_id, mes, ano):
-+                    if competencia_entregue(colab.empresa_id, mes, ano):
-```
-
-**N8 — Pauta volta ao K6.** T6 deve falhar pela ausência de cabeça DP em A. `app/folha/tests/test_consumidores_competencia_paga.py:239–284`.
-
-```diff
-diff --git a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
---- a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
-+++ b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
-@@ -92 +92 @@
--        from folha.services.competencia_paga import competencia_ja_paga
-+        from folha.export import competencia_entregue
-@@ -105 +105 @@
--                fonte = competencia_ja_paga(emp.pk, mes, ano, fonte=True)
-+                fonte = 'exportacao' if competencia_entregue(emp.pk, mes, ano) else None
-```
-
-**N9 — Marca somada em exportada.** T1 deve falhar no par de contadores. `app/folha/tests/test_consumidores_competencia_paga.py:88`.
-
-```diff
-diff --git a/app/chamados/services/cobranca_folha.py b/app/chamados/services/cobranca_folha.py
---- a/app/chamados/services/cobranca_folha.py
-+++ b/app/chamados/services/cobranca_folha.py
-@@ -70 +70 @@
--        _conta('exportada' if cache[chave] == 'exportacao' else 'paga_fora')
-+        _conta('exportada')
-```
-
-**N10 — Pauta externa afirma TXT.** T6 deve falhar no texto de A. `app/folha/tests/test_consumidores_competencia_paga.py:263–266`.
-
-```diff
-diff --git a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
---- a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
-+++ b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
-@@ -38 +38 @@
--        informacao = 'Competencia paga fora do sistema.'
-+        informacao = 'O TXT exportado NAO foi tocado (L-092).'
-```
-
-Os dez mutantes têm casos distinguíveis no selo novo. Certificação da morte de cada um **[nao verificado]**.
-
-_5437 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5438 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
