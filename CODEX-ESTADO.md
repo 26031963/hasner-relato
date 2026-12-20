@@ -1,7 +1,501 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 13:32** · publicado em **20/12/2026 13:32** (UTC-3)
+> Ultima resposta processada: **20/12/2026 13:33** · publicado em **20/12/2026 13:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 13:33 · sessao f20e5520e519 · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado | proximo: medir as duas candidatas com a sonda unica | onde: app/folha/fora_da_folha.py:141 e app/chamados/models.py:753
+
+## 1. RAIOX-DIAS-DERIVA-FILA
+
+### Já faz? Quanto afeta?
+
+| Item de x_1:750 | Situação na cópia | Impacto por competência |
+|---|---|---|
+| Docstring | Desatualizada. Diz que `colabs` contém somente furos, mas inclui HE sem decisão. `app/folha/fora_da_folha.py:199,249-260` | Contar colaboradores e dias de HE retida. [nao verificado] |
+| Relógio próprio | Persiste. `classificar_export` consulta a data corrente independentemente do `hoje` recebido pela segunda leitura. `app/folha/fora_da_folha.py:141-151,169`, `app/folha/export.py:1096,1433,1493` | Medir divergência na virada do dia pela função real `motivos_retencao_celula`. [nao verificado] |
+| Leitura repetida | Persiste no preview, Raio-X e PDF. São duas chamadas à mesma autoridade. `app/folha/views.py:361,632,924`, `app/folha/fora_da_folha.py:125,151,169` | Contar colaboradores com `furo_espelho` e seus dias retidos. [nao verificado] |
+| Legenda | Amarelo já significa outro dia retido. Vermelho ainda diz dia 100% em branco, embora o critério seja todos os marcos cobrados apagados. `app/folha/views.py:708,727`, `app/relatorios/furos.py:235-237` | Contar dias vermelhos com batida apurável na jornada. [nao verificado] |
+| Dublê | Persiste. O teste fornece duas datas e simula contagem de sete dias. `app/folha/tests/test_raiox_dias_deriva.py:40-46` | Lacuna de teste. Impacto em produção [nao verificado]. |
+
+### Origem, arquivos e veredito
+
+- Docstring, legenda e dublê cabem em correções pequenas de documentação, apresentação e teste. `app/folha/fora_da_folha.py:199`, `app/folha/views.py:727`, `app/folha/tests/test_raiox_dias_deriva.py:40-46`.
+- O relógio exige correção na autoridade do export. Já existe registro do mesmo defeito em **F5-RELOGIO-DO-EXPORT**. `app/docs/BACKLOG.md:1144`.
+- A repetição pode ser eliminada fazendo a classificação devolver os dias que julgou. Cadastro não resolve essa duplicação. `app/folha/export.py:1096`, `app/folha/fora_da_folha.py:169`.
+
+**Veredito: lista de ajustes pequenos e medição do relógio.** A abertura de obra depende do limiar de dez colaboradores ou de dinheiro incorretamente exportado, ambos [nao verificado].
+
+Se atingir o limiar, incorporar a correção do relógio ao escopo já registrado de F5-RELOGIO-DO-EXPORT, coordenando com RC1-6-EXPORT-FILTRO-NO-JUIZ. `app/docs/BACKLOG.md:806,1144`.
+
+## 2. O168-FILA-OPUS
+
+| Item de x_1:1624 | Situação na cópia | Veredito individual |
+|---|---|---|
+| 1. Pai legado pula gate | Persiste. A categoria `disputa_supervisao` limita o gate. BUG31 ainda pode proteger os demais pais. `app/chamados/models.py:753-773`, `app/chamados/reconciliador.py:442-459` | Medir exposição e possibilidade real de fechamento. |
+| 2. Conversa em dia trancado | Persiste. O juiz CSF usa `ignorar_tranca=True`. Existe encaminhamento para encerramento da competência. `app/ponto/supra_juiz.py:723-731`, `app/chamados/services/competencia_trancada.py:188-238` | Lista de passivo ao DP. |
+| 3. Texto sem `respondida_em` | **Curado na cópia.** Retenção, validação e recusa compartilham o juiz que exige instante e texto. `app/chamados/models.py:2110-2134`, `app/chamados/juizes.py:1745-1754`, `app/chamados/services/validacao.py:774,987` | Fecha. |
+| 4. Fix A rejeita justificativa pendente | Persiste como efeito possível da retratação CSF. `app/chamados/reconciliador.py:647-665`, `app/ponto/services/justificativa.py:453-482` | Medir e listar antes do `--executar`. |
+| 5. `pais_segurados_pela_conversa` | Removido, conforme x_1 e lápide atual. `app/chamados/juizes.py:2813` | Fecha. |
+| 6. Referência antiga | Sumiu do supra-juiz. Permanece nos registros de cortes. A referência funcional atual é `app/colaboradores/services/desligamento.py:285`. | Corrigir `app/docs/CORTES.md:587` e `app/docs/CORTES.json:1414`. |
+| 7. Aval sem linha em CORTES | Continua sem registro pelo identificador informado em `x_1_backlog.txt:1624`. Conteúdo literal do aval [nao verificado]. | Pendência documental. |
+| 8. Juiz sem linha própria | Registro canônico existe, mas a documentação contém apenas menção indireta. `app/core/juizes.py:317`, `app/docs/JUIZES.md:118` | Ajuste documental. |
+
+O estado efetivamente implantado em produção, além do informado em x_1, é [nao verificado].
+
+### Quanto afeta?
+
+| Item | Dado disponível | Medição necessária |
+|---|---|---|
+| 1 | [nao verificado] | Pais legados vivos, conversa protegida e `reconciliaria()` verdadeiro, descontando a retenção BUG31. `app/chamados/models.py:712-716`, `app/chamados/reconciliador.py:442-459` |
+| 2 | Quatro casos na frota v8 (`x_1_backlog.txt:1624`). Distribuição atual [nao verificado]. | Comparar `sem_veredito_entre` com e sem tranca e confirmar a competência trancada. `app/chamados/models.py:2102-2134`, `app/ponto/services/fechamento.py:1823` |
+| 4 | 345 julgadas retratáveis, conforme `x_1_backlog.txt:1624`. Colaboradores, dias e rejeições efetivas [nao verificado]. | Cruzar `pode_executar_csf` com `pendentes_do_vinculo` e `retencao_da_retratacao`. `app/ponto/supra_juiz.py:777`, `app/ponto/services/justificativa.py:453`, `app/chamados/reconciliador.py:442` |
+
+### Cabe na origem?
+
+- **Item 1:** identificar corretamente o pai legado na origem do gate. `app/chamados/models.py:753-773`.
+- **Item 2:** lista ao DP pela porta existente de competência trancada. `app/chamados/services/competencia_trancada.py:124-142,188-238`.
+- **Item 3:** a origem já rejeita os pares ilegais. `app/chamados/services/fio.py:2065-2083`.
+- **Item 4:** aviso de justificativas pendentes antes da execução. Eventual mudança de comportamento pertence à unidade de retratação. `app/chamados/reconciliador.py:562-665`.
+
+**Veredito: lista/aviso para 1, 2 e 4, baixa de 3 e 5, documentação para 6, 7 e 8.** O limiar para obra envolvendo os itens 1 e 4 permanece [nao verificado].
+
+## 3. Cruzamentos com obras vivas
+
+| Arquivo solicitado | RAIOX | O168 | Obras com possível conflito na cópia |
+|---|---|---|---|
+| `app/folha/export.py` | Direto | — | COMPETENCIA-PAGA-UM-JUIZ, RC1-6-EXPORT-FILTRO-NO-JUIZ. `app/docs/BACKLOG.md:2546,806` |
+| `app/folha/views.py` | Direto | — | RC1-6-EXPORT-FILTRO-NO-JUIZ. `app/docs/BACKLOG.md:806` |
+| `app/ponto/services/fechamento.py` | — | Consulta da tranca | COMPETENCIA-PAGA-UM-JUIZ, INTERVALO-PRE-ASSINALADO-CONTRATO. `app/docs/BACKLOG.md:2546`, `app/docs/RELATO.md:3056` |
+| `app/ponto/services/cartorio.py` | — | Consumidor do gate e da retratação CSF | DIA-DA-BATIDA-JUIZ-UNICO, ABONO-LE-O-CATALOGO. `app/ponto/services/cartorio.py:1139,1355-1365,1874`, `app/docs/RELATO.md:5141,1163` |
+
+Demais arquivos que tocaria, conforme o resultado da medição:
+
+- **RAIOX** — `app/folha/fora_da_folha.py` e `app/folha/tests/test_raiox_dias_deriva.py`.
+- **O168** — `app/chamados/models.py`, `app/chamados/reconciliador.py`, `app/ponto/services/justificativa.py`, `app/docs/CORTES.md`, `app/docs/CORTES.json` e `app/docs/JUIZES.md`. APP-MENSAGENS-MSG-0 também tem alterações registradas no reconciliador e no serviço de justificativa. `app/docs/RELATO.md:1289,1609`.
+
+A E4B-SCA-25-COBRANCA-INDEVIDA, relacionada à mesma unidade CSF, consta como pousada no registro da cópia. `app/docs/RELATO.md:2191`.
+
+## 4. Sonda única
+
+A sonda abaixo usa os juízes reais, agrupa pela competência da empresa e distingue exposição, divergência de relógio e justificativa potencialmente rejeitada. `app/ponto/services/passivo_s84.py:38-47`, `app/folha/export.py:879,1350`, `app/ponto/supra_juiz.py:777`.
+
+Destinada a `bin/sonda_leitura.sh <arquivo.py>`, conforme `bin/sonda_leitura.sh:4-11,239-240`.
+
+Adotei todo o estoque vivo para O168 e todas as competências com fechamento mensal para RAIOX, começando pelas mais recentes. O limite interno é de 450 segundos, com encerramento de emergência aos 495 segundos. Cobertura integral e duração real em produção [nao verificado]. Resultados parciais ficam identificados.
+
+```python
+import datetime as dt
+import logging
+import os
+import re
+import signal
+import threading
+from collections import Counter, defaultdict
+from functools import cache
+
+from django.db import connection
+from django.db.models import Q, Count
+from django.utils import timezone
+
+from chamados.models import ChamadoColaborador, DisputaSupervisao
+from chamados.catalogo.motor import VIVOS
+from chamados.catalogo.furo_modulos import FURO_MODULES
+from chamados.juizes import competencia_do_chamado, dia_do_fato
+from chamados.reconciliador import retencao_da_retratacao
+
+from escala.models import CelulaDia
+from escala.services.regeneracao import janelas_de_regeneracao
+
+from ponto.models import FechamentoMensal
+from ponto.services.fechamento import periodo_trancado
+from ponto.services.passivo_s84 import competencia_de
+from ponto.services.justificativa import pendentes_do_vinculo
+from ponto.supra_juiz import (
+    _carregar_conversas_csf, pode_executar_csf,
+)
+from ponto.turnos import batidas_do_dia_turno
+
+from folha.export import (
+    classificar_export, janela_competencia,
+    motivos_retencao_celula, competencia_entregue, partes_da_linha,
+)
+from relatorios.furos import furos_por_dia
+
+logging.disable(logging.CRITICAL)
+
+agora = timezone.now()
+hoje = timezone.localdate(agora)
+um_dia = dt.timedelta(days=1)
+
+totais = defaultdict(lambda: (set(), set(), set()))
+erros = Counter()
+progresso = Counter()
+falhas_globais = []
+etapa = "inicio"
+
+
+class Prazo(BaseException):
+    pass
+
+
+class SQLProibido(BaseException):
+    pass
+
+
+def somente_select(execute, sql, params, many, context):
+    if (
+        not re.match(r"^\s*SELECT\b", sql, re.I)
+        or re.search(
+            r"\bFOR\s+(UPDATE|NO\s+KEY\s+UPDATE|SHARE|KEY\s+SHARE)\b",
+            sql, re.I,
+        )
+    ):
+        raise SQLProibido()
+    return execute(sql, params, many, context)
+
+
+def prazo(*args):
+    raise Prazo()
+
+
+def prazo_duro():
+    print("PARCIAL prazo_duro", dict(progresso), flush=True)
+    os._exit(124)
+
+
+def erro(fase, cid, exc):
+    classe = type(exc).__name__
+    erros[(fase, cid, classe)] += 1
+    print("ERRO", fase, f"col{cid}", classe, flush=True)
+
+
+def marca(tipo, cid, comp, dias=(), objetos=()):
+    mes, ano = comp or (0, 0)
+    colabs, colab_dias, ids = totais[(tipo, ano, mes)]
+    colabs.add(cid)
+    colab_dias.update((cid, d) for d in dias if d is not None)
+    ids.update(objetos)
+
+
+@cache
+def trancada(emp_id, mes, ano):
+    return periodo_trancado(emp_id, mes, ano) is not None
+
+
+@cache
+def matriculas_txt(emp_id, mes, ano):
+    ed = competencia_entregue(emp_id, mes, ano, registro=True)
+    return {
+        p["matricula"]
+        for linha in (ed.conteudo if ed else "").splitlines()
+        if (p := partes_da_linha(linha)) and p["reg"] == "10"
+    }
+
+
+def consta_txt(c, comp):
+    mes, ano = comp
+    codigo = (c.codigo_dominio or "").strip()
+    return (
+        bool(codigo)
+        and codigo.zfill(10) in matriculas_txt(c.empresa_id, mes, ano)
+    )
+
+
+def medir_o168():
+    qs = ChamadoColaborador.objects.filter(
+        status_local__in=VIVOS
+    ).filter(
+        Q(disputa_origem__isnull=False)
+        | Q(categoria="disputa_supervisao")
+        | Q(modulo_origem__in=FURO_MODULES)
+    )
+    cids = list(
+        qs.order_by("colaborador_id")
+        .values_list("colaborador_id", flat=True).distinct()
+    )
+    progresso["O168_colabs_universo"] = len(cids)
+
+    for cid in cids:
+        try:
+            medir_o168_colab(qs, cid)
+        except (Exception, SQLProibido) as exc:
+            erro("O168", cid, exc)
+        progresso["O168_colabs_tentados"] += 1
+
+
+def medir_o168_colab(qs, cid):
+    chs = list(
+        qs.filter(colaborador_id=cid)
+        .select_related("colaborador__empresa", "celula")
+        .order_by("pk").distinct()
+    )
+    if not chs:
+        return
+
+    c = chs[0].colaborador
+    pais = set(
+        qs.filter(colaborador_id=cid, disputa_origem__isnull=False)
+        .values_list("pk", flat=True)
+    )
+    conversas = _carregar_conversas_csf(
+        [ch.pk for ch in chs], agora=agora
+    )
+    furos = [ch for ch in chs if ch.modulo_origem in FURO_MODULES]
+
+    js_por_ch = defaultdict(set)
+    for j, donos in pendentes_do_vinculo(furos).items():
+        for ch in donos:
+            js_por_ch[ch.pk].add(j.pk)
+
+    dias = {ch.pk: dia_do_fato(ch, fortes=True) for ch in furos}
+    celulas = {
+        cel.data: cel
+        for cel in CelulaDia.objects.filter(
+            colaborador_id=cid,
+            data__in={d for d in dias.values() if d is not None},
+        )
+    }
+    regen = cache(lambda: janelas_de_regeneracao(cid))
+
+    for ch in chs:
+        pend = conversas[ch.pk]
+        guarda = ch.tem_guarda_de_conversa_no_reconciliar()
+
+        if pend and (ch.pk in pais or guarda):
+            cc = competencia_do_chamado(ch)
+            comp = (cc.mes, cc.ano) if cc else None
+            dia = cc.dia if cc else None
+
+            if ch.pk in pais and not guarda:
+                marca("O1_pula_gate", cid, comp, [dia], [ch.pk])
+
+                if ch.reconciliaria(agora=agora):
+                    marca(
+                        "O1_gate_fecha", cid, comp, [dia], [ch.pk]
+                    )
+                    ret = retencao_da_retratacao(
+                        ch, via_reconciliar=True, agora=agora
+                    )
+                    if ret is None:
+                        marca(
+                            "O1_sem_retencao_BUG31",
+                            cid, comp, [dia], [ch.pk],
+                        )
+
+            if guarda and comp and trancada(c.empresa_id, *comp):
+                marca(
+                    "O2_pai_trancado_com_conversa",
+                    cid, comp, [dia], [ch.pk],
+                )
+                normais = DisputaSupervisao.sem_veredito_entre(
+                    pend, ignorar_tranca=False, agora=agora
+                )
+                if not normais:
+                    marca(
+                        "O2_so_respostas_trancadas",
+                        cid, comp, [dia], [ch.pk],
+                    )
+
+        if ch.pk not in dias or dias[ch.pk] is None:
+            continue
+
+        dia = dias[ch.pk]
+        comp = competencia_de(dia, c.empresa)
+        impedimentos = pode_executar_csf(
+            ch, celulas.get(dia), agora=agora,
+            janelas_regen=regen, motivos=True,
+            quando_aplicavel=True,
+        )
+
+        if (
+            impedimentos == ["CSF_COM_CONVERSA_PRESERVADO"]
+            and trancada(c.empresa_id, *comp)
+            and not DisputaSupervisao.sem_veredito_entre(
+                pend, ignorar_tranca=False, agora=agora
+            )
+        ):
+            marca(
+                "O2_CSF_so_conversa_trancada",
+                cid, comp, [dia], [ch.pk],
+            )
+
+        if impedimentos != []:
+            continue
+
+        marca("O4_CSF_elegivel", cid, comp, [dia], [ch.pk])
+
+        js = js_por_ch[ch.pk]
+        if not js:
+            continue
+
+        marca("O4_chamado_com_J_pendente", cid, comp, [dia], [ch.pk])
+        marca("O4_justificativas_pendentes", cid, comp, [dia], js)
+
+        if retencao_da_retratacao(
+            ch, via_reconciliar=True, agora=agora
+        ) is None:
+            marca("O4_FixA_exposicao", cid, comp, [dia], js)
+            if consta_txt(c, comp):
+                marca("O4_exposicao_em_TXT", cid, comp, [dia], js)
+
+            print(
+                "LISTA_O4", f"col{cid}", dia.isoformat(),
+                "ch", ch.pk, "just", sorted(js), flush=True,
+            )
+
+
+def classificar_lote(emp, mes, ano, fechs):
+    """Bisseção apenas em caso de falha, para isolar o colaborador."""
+    if not fechs:
+        return
+
+    try:
+        itens = {
+            i["colaborador_id"]: i
+            for i in classificar_export(
+                emp, mes, ano, fechamentos=fechs
+            )
+        }
+    except (Exception, SQLProibido) as exc:
+        if len(fechs) == 1:
+            erro("RAIOX_classificar", fechs[0].colaborador_id, exc)
+            progresso["RAIOX_tentados"] += 1
+            return
+        meio = len(fechs) // 2
+        yield from classificar_lote(emp, mes, ano, fechs[:meio])
+        yield from classificar_lote(emp, mes, ano, fechs[meio:])
+        return
+
+    for f in fechs:
+        if f.colaborador_id not in itens:
+            erro("RAIOX_item_ausente", f.colaborador_id, KeyError())
+            progresso["RAIOX_tentados"] += 1
+            continue
+        yield f, itens[f.colaborador_id]
+
+
+def medir_raiox():
+    grupos = list(
+        FechamentoMensal.objects
+        .values("colaborador__empresa_id", "mes", "ano")
+        .annotate(n=Count("pk"))
+        .order_by("-ano", "-mes", "colaborador__empresa_id")
+    )
+    progresso["RAIOX_universo"] = sum(g["n"] for g in grupos)
+
+    for g in grupos:
+        mes, ano = g["mes"], g["ano"]
+        fechs = list(
+            FechamentoMensal.objects.filter(
+                colaborador__empresa_id=g["colaborador__empresa_id"],
+                mes=mes, ano=ano,
+            ).select_related("colaborador__empresa").order_by("pk")
+        )
+        if not fechs:
+            continue
+
+        emp = fechs[0].colaborador.empresa
+        ini, fim = janela_competencia(emp, mes, ano)
+
+        for f, item in classificar_lote(emp, mes, ano, fechs):
+            try:
+                medir_raiox_item(f, item, ini, fim)
+            except (Exception, SQLProibido) as exc:
+                erro("RAIOX", f.colaborador_id, exc)
+            progresso["RAIOX_tentados"] += 1
+
+
+def medir_raiox_item(f, item, ini, fim):
+    c = f.colaborador
+    cid = c.pk
+    comp = (f.mes, f.ano)
+    motivo = item.get("motivo")
+
+    marca("R_universo", cid, comp)
+
+    if motivo == "he_sem_decisao":
+        marca(
+            "R_docstring_HE", cid, comp,
+            [dt.date.fromisoformat(d["data"])
+             for d in item["dias_he_sem_decisao"]],
+        )
+
+    borda = (
+        ini <= hoje <= fim
+        or ini <= hoje - um_dia <= fim
+    )
+    elegivel = (
+        item["status"] == "entra"
+        or motivo in ("furo_espelho", "nao_homologado", "he_sem_decisao")
+    )
+    if not elegivel or (motivo != "furo_espelho" and not borda):
+        return
+
+    motivos, dias = motivos_retencao_celula(
+        c, ini, fim, hoje=hoje, com_dias=True
+    )
+
+    if motivo == "furo_espelho":
+        marca(
+            "R_leitura_repetida", cid, comp,
+            [d["data"] for d in dias],
+        )
+        if dias:
+            retidos = {d["data"] for d in dias}
+            for dia, _, _, total in furos_por_dia(
+                c, dias[0]["data"], dias[-1]["data"]
+            ):
+                if total and dia in retidos and batidas_do_dia_turno(c, dia):
+                    marca("R_legenda", cid, comp, [dia])
+
+    if set(item.get("motivos_espelho", ())) != set(motivos):
+        marca(
+            "R_divergencia_atual", cid, comp,
+            [d["data"] for d in dias],
+        )
+
+    atual = {(d["data"], d["motivo"]) for d in dias}
+
+    for nome, outro_hoje, dia_limite in (
+        ("ontem", hoje - um_dia, hoje - um_dia),
+        ("amanha", hoje + um_dia, hoje),
+    ):
+        if not ini <= dia_limite <= fim:
+            continue
+
+        outros_motivos, outros_dias = motivos_retencao_celula(
+            c, ini, fim, hoje=outro_hoje, com_dias=True
+        )
+        outro = {(d["data"], d["motivo"]) for d in outros_dias}
+        delta = {d for d, _ in atual.symmetric_difference(outro)}
+
+        if delta:
+            marca("R_relogio_" + nome, cid, comp, delta)
+        if bool(motivos) != bool(outros_motivos):
+            marca("R_gate_furo_" + nome, cid, comp, delta)
+            if consta_txt(c, comp):
+                marca("R_gate_em_TXT_" + nome, cid, comp, delta)
+
+
+signal.signal(signal.SIGALRM, prazo)
+signal.alarm(450)
+vigia = threading.Timer(495, prazo_duro)
+vigia.daemon = True
+vigia.start()
+
+try:
+    with connection.execute_wrapper(somente_select):
+        for etapa, medir in (
+            ("O168", medir_o168),
+            ("RAIOX", medir_raiox),
+        ):
+            try:
+                medir()
+            except (Exception, SQLProibido)
+
+[truncado em 20000 de 21340 caracteres]
 
 ## 20/12 13:32 · sessao b547d27c4023 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -3025,100 +3519,4 @@ O universo deve partir dos cartões efetivamente carregados por `montar_chamados
 
 [truncado em 20000 de 21879 caracteres]
 
-## 20/12 12:34 · sessao 2ffe30b6af95 · COMPETENCIA-PAGA-UM-JUIZ · sonda · origem=Code
-
-RESUMO: achado | proximo: curar os tres bloqueios e repetir a certificacao | onde: CLAUDE.md:162
-
-## 1. A trilha cobre os escritores?
-
-**A cobertura é incompleta.** Existem portas de produção que alteram os campos investigados sem gravar o respectivo antes/depois.
-
-| Campo | Escritor | Trilha |
-|---|---|---|
-| Limite de HE | Django admin | Usa `ModelAdmin` convencional. O campo é editável. `app/colaboradores/admin.py:7-19` |
-| Dia de corte | Django admin | Mesma porta do limite de HE. `app/colaboradores/admin.py:7-19` |
-| Dia de corte | Tela de Empresa | Grava diretamente por `atualizar_empresa`, sem auditoria própria. `app/colaboradores/views.py:551-579`, `app/colaboradores/services/estrutura.py:18-22` |
-| Empresa do colaborador | Edição cadastral | Atribui `empresa_id` e grava por `salvar_inteiro`, sem trilha da mudança empresarial. `app/colaboradores/views.py:1432-1461`, `app/colaboradores/services/colaborador.py:152-160` |
-| Empresa do colaborador | Transferência de posto | Grava histórico com autor e observação explícita quando o CNPJ muda. `app/colaboradores/views.py:1515-1529`, `app/colaboradores/services/historico_vinculo.py:20-27` |
-
-O admin de Colaborador é somente leitura. `app/colaboradores/admin.py:48`, `app/core/admin.py:53-75`.
-
-Há ainda gravações integrais que podem repor valores cadastrais carregados anteriormente.
-
-- `vincular_posto` grava o colaborador inteiro, mas registra somente a mudança de posto. `app/colaboradores/views.py:370-379`.
-- A reativação também grava o colaborador inteiro e registra o evento de reativação. `app/colaboradores/services/colaborador.py:184-201`, `app/colaboradores/services/desligamento.py:315-338`.
-- `aplicar_janela_he_total` grava a Empresa inteira, mas sua auditoria enumera outros parâmetros da janela de HE, deixando fora o limite de decisão e o corte. `app/ponto/management/commands/aplicar_janela_he_total.py:34-35`, `:119-134`, `app/colaboradores/services/estrutura.py:18-22`.
-
-O texto da consulta da sonda, as tabelas selecionadas e a correspondência das palavras procuradas com as mensagens do Django admin e do `HistoricoVinculo` estão [nao verificado].
-
-**Consequência:** os resultados vazios da trilha não permitem concluir que houve zero alterações cadastrais.
-
-## 2. Medida dos três bloqueios
-
-### Medido no dado fornecido
-
-| Indicador | Quantidade |
-|---|---:|
-| Empresas ativas com limite HE de 15 minutos | 4 |
-| Empresas ativas com corte 21 | 4 |
-| Colaboradores ativos em empresas com limite positivo | 562 |
-| Mudanças encontradas na trilha em 120 dias | 0 |
-| Mensagens encontradas no admin em 120 dias | 0 |
-| Mudanças encontradas com evento pendente | 0 |
-| Recusas do sistema em 120 dias | 13.893 |
-| Registros de abandono provisório | 152 |
-| Colaboradores com esses registros | 9 |
-
-Fonte: dado raspado fornecido da `sonda.py`, hash `709a8f9dd758eb71`. Execução independente [nao verificado].
-
-### Tetos por bloqueio
-
-| Bloqueio | Teto das alterações encontradas pela sonda que poderiam coincidir com a janela | Teto real em 120 dias |
-|---|---:|---|
-| B1 — limite HE anterior à trava | 0 | [nao verificado] |
-| B2 — transferência entre empresas | 0 | [nao verificado] |
-| B3 — corte anterior à trava | 0 | [nao verificado] |
-
-Os tetos reais permanecem desconhecidos pelas lacunas de cobertura demonstradas no item 1.
-
-- **B1.** Os 562 colaboradores representam o universo atual informado pela sonda. As 13.893 recusas contam decisões realizadas. Uma decisão omitida pelo desvio da m4 pode ficar fora dessa contagem. `app/chamados/reconciliador.py:1721-1741`.
-- **B2.** Os 9 colaboradores são o teto de pessoas afetáveis dentro dos 152 registros existentes informados. O total histórico de candidatos e transferências concorrentes está [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:42-112`.
-- **B3.** Quatro empresas compõem o universo ativo atual informado. Uma alteração de corte pode afetar vários colaboradores na mesma execução da pauta. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101-129`.
-
-Existe uma limitação adicional na comparação histórica com o outbox. A cópia elimina eventos processados após sete dias. A reconstrução de todas as pendências dos últimos 120 dias está [nao verificado]. `app/chamados/reconciliador.py:1543`, `:1749`.
-
-O cruzamento com o outbox também não mede a simultaneidade das execuções do comando de abandono e do comando de pauta. `app/ponto/management/commands/marcar_abandono_provisorio.py:72-105`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101-118`.
-
-**Colaboradores e minutos afetados por competência pela função real:** [nao verificado].
-
-## 3. A m4 está em produção?
-
-Pelo registro da obra, ainda aguarda pouso. `app/docs/BACKLOG.md:2546`, `app/docs/CORTES.md:787`. O hash efetivamente implantado e o conteúdo atual da main estão [nao verificado]. A cópia disponibilizada não contém metadados Git acessíveis.
-
-A comparação possível é a seguinte.
-
-| Bloqueio | Caminho anterior documentado | M4 |
-|---|---|---|
-| B1 | O consumidor chama o decisor do evento, conforme a comparação k3–m4 fornecida em x_1. A proteção anterior considera a competência entregue pelo K6. `app/ponto/tests/test_ponta_pequena_na_borda.py:11-14` | Introduz o desvio pelo limite carregado durante a fábrica, podendo baixar o evento sem decidir a HE. `app/chamados/reconciliador.py:1716-1741` |
-| B2 | A main exigia quatro dias civis desde a entrada e marcava a partir do dia civil seguinte. `app/ponto/management/commands/marcar_abandono_provisorio.py:31-33`, `:93-97` | O alcance adicional consulta K10 usando o colaborador carregado antes das travas. `app/ponto/management/commands/marcar_abandono_provisorio.py:72-105` |
-| B3 | A pauta era destinada à competência exportada. `app/pautas/tests/test_f3_beco1_pauta_exportada.py:1-7`, `:75-80` | Passa a alcançar também pagamento externo, conservando o corte anterior à trava. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101-118` |
-
-A comparação independente com a main atual permanece [nao verificado]. O laudo fornecido sustenta uma regressão específica da m4 em B1 e a ampliação de janelas preexistentes em B2 e B3.
-
-## 4. Destino pelo corte
-
-**DECIDIDO PELA LEI L-001, L-099, L-123 E PRINCÍPIO 7b — CONTINUAR A CURA | contestável.** `app/docs/LEIS.md:59`, `:124`, `:146`, `CLAUDE.md:162-170`.
-
-Três fundamentos:
-
-- O corte exige impacto medido pela função real, em colaboradores e minutos por competência. A condição para redução permanece [nao verificado]. `app/docs/CORTES.md:736`.
-- Regressão criada pela volta e bug provado no caminho da fatia bloqueiam o pouso. O bug encontrado na própria fatia exige cura imediata. `CLAUDE.md:24-25`, `:162-167`. [nao verificado]
-- As três janelas decorrem da coerência temporal do código, portanto pertencem a ESTRUTURA pela L-099. `app/docs/LEIS.md:124`.
-
-A cura cabe nas portas existentes de trava e releitura, inclusive na aquisição ordenada de Empresa e Colaborador já implementada. `app/folha/export.py:599-618`, `app/ponto/services/fechamento.py:2323-2343`.
-
-**Veredito:** os três bloqueios permanecem. A saída sustentada pela lei é curá-los na própria volta e repetir a certificação. O teto observado de zero alterações na trilha é insuficiente para aplicar a redução à lista do DP. `CLAUDE.md:162-170`, `app/docs/CORTES.md:736`.
-
-Leitura exclusiva. Nenhum arquivo criado, editado ou apagado.
-
-_5641 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5642 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
