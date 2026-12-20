@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 05:37** · publicado em **20/12/2026 05:37** (UTC-3)
+> Ultima resposta processada: **20/12/2026 05:42** · publicado em **20/12/2026 05:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 05:42 · sessao cd914fff6fa2 · - · - · origem=Ronald (tmux)
+
+## B1 — ordem das travas
+
+**Bloqueia.** Na base, o Resolver toma Colaborador primeiro e recusa `tipo_dia='folga'`. O diff acrescenta Empresa antes de Colaborador para qualquer `trabalhou`, inclusive dia de trabalho. O ciclo específico com o Resolver nasce do diff. A ordem inversa da declaração de folga já existe na base. `app/ponto/services/veredito_celula.py:367,398`; x_3, hunk `-364/+418`.
+
+A cadeia é de produção:
+
+- Validação aceita folga sob trava do colaborador. `app/chamados/services/validacao.py:589-597,800`.
+- Declaração chama `lancar_folga`. `app/ponto/services/declarar_dia.py:179-194`.
+- A porta relavra células até hoje. `app/escala/folgas.py:306-311,349-360`.
+- Existindo cobrança viva no intervalo, a regeneração tenta adquirir Empresa. `app/ponto/portas/celula.py:270-280`.
+
+A classe já pode ocorrer na base contra a revisão de pares, que toma Empresa → Colaborador → Batida. `app/ponto/services/par_relampago_na_lista.py:172-186,405`; `app/ponto/views.py:3478-3494`.
+
+A regressão e o bug demonstrado no caminho da fatia bloqueiam pelo PRINCIPIO. `CLAUDE.md:163-167`. Ocorrência efetiva de deadlock [nao verificado].
+
+## B2 — aprovação e trancamento concorrentes
+
+**Bloqueia.** A classe é preexistente. `flip_tipo` consulta F6 antes de `anotar`, e o Resolver de trabalho da base já utiliza essa porta. A aplicação do mesmo caminho à folga nasce do diff. `app/ponto/services/flip_batida.py:41-54`; `app/ponto/services/veredito_celula.py:478-488`.
+
+As aprovações individual e em lote, assim como `trancar_periodo`, escrevem sem compartilhar as duas travas. São alcançadas por portas HTTP. `app/ponto/services/fechamento.py:1633-1671,1771-1796`; `app/ponto/urls.py:32-33`; `app/ponto/views.py:1388-1393,1541`.
+
+A leitura avulsa também não serializa a aprovação, pois usa `somente_leitura=True`, enquanto as travas do fechamento estão condicionadas a `grava`. `app/ponto/services/fechamento.py:2178-2187,1105-1139`.
+
+O risco alcança diretamente a nova escrita. Portanto, aplica-se a LEI-AKITA 6 e o PRINCIPIO. `CLAUDE.md:163-167`. Valor financeiro efetivamente alterado [nao verificado].
+
+## Entradas do Resolver
+
+| Entrada | Ordem |
+|---|---|
+| Avulso/lote `trabalhou` | Empresa → Colaborador → Batida na candidata. `app/ponto/views.py:3514-3519,3564-3572`; x_3, hunk `-364/+418`. |
+| `faltou` e `justificado` | Colaborador, depois ausência. A porta de ausência evita adquirir Empresa depois do dono, e o cartório adia a lavra correspondente. `app/ponto/services/veredito_celula.py:367,499-511`; `app/ponto/services/ausencia.py:84-94`; `app/ponto/services/cartorio.py:2430-2455`. |
+| Declaração interna de falta | Chama exclusivamente `faltou`. `app/ponto/services/declarar_dia.py:213-219`. |
+| Declaração interna de folga | Colaborador → possível Empresa, depois fechamento do fio. `app/ponto/services/declarar_dia.py:179-211`; `app/ponto/portas/celula.py:270-280`. |
+| F1a, no mesmo POST | Colaborador primeiro. A validação de hora delimita o ato e exclui o escape de folga. `app/ponto/views.py:3536-3555`; `app/ponto/services/veredito_celula.py:249-346`; `app/chamados/services/validacao.py:196-204,790-800`. |
+
+A autoridade existente documenta Empresa antes do dono e permite conferir a ordem registrada. `app/folha/export.py:599-665`. A ordem interna do fio é Colaborador → Disputa → Chamado → Pergunta. `app/chamados/models.py:3230-3308`.
+
+Continuar exige curar a inversão nas portas de declaração e regeneração, além de sincronizar a aprovação individual, em lote e a tranca antes da leitura decisória e escrita. Reduzir para clique avulso mantém os dois riscos. `app/ponto/portas/celula.py:270-280`; `app/ponto/services/fechamento.py:1633-1671,1771-1796`; `app/ponto/views.py:3564-3572`.
+
+## Lei do laço
+
+`app/docs/CORTES.md:744` exige medir colaboradores e minutos por competência antes da decisão. Menos de dez colaboradores e nenhuma exportada errada determinam saída em lista ao DP ou aviso. O dado fornecido identifica um golden, mas não mede o universo ou impacto [nao verificado].
+
+O corte posterior de `app/docs/CORTES.md:854-859` acrescenta a verificação de dependência de juiz em obra viva. O novo desenho consome o juiz do dia da batida e as autoridades de competência. As respectivas obras ainda estão vivas em `app/docs/BACKLOG.md:1929,2546`. Isso sustenta redesenhar em coordenação com suas obras donas, condicionado à medida exigida pelo corte anterior.
+
+A lei L-113 permite recálculo genérico fora da guarda e preserva TXT anterior e aviso ao DP. O escopo desta obra continua submetido à PARADA 2 quanto à escrita em exportada. `app/docs/LEIS.md:160-161`; `CLAUDE.md:189-192`.
+
+Consultas de leitura pendentes:
+
+- B1 — cruzar `chamados_que_falam_de_batida(colab, somente_vivos=True)` com o intervalo de regeneração. `app/ponto/services/cartorio.py:133-155`; `app/escala/folgas.py:306-311`. `pg_stat_database.deadlocks` informa quantidade agregada, sem identificar os atos históricos [nao verificado].
+- B2 — consultar `FechamentoMensal` aberto, `fechamento_lido`, `classificar_export` e C20 para os candidatos obtidos pelo mapa real de batidas. `app/ponto/services/fechamento.py:2178-2187`; `app/folha/export.py:879`; `app/chamados/juizes.py:1092`; `app/ponto/turnos.py:3027-3054`. O interleaving histórico requer log ou observação concorrente [nao verificado].
+
+## 20/12 05:42 · sessao 5e47ce5b7b9c · - · - · origem=Ronald (tmux)
+
+A lei sustenta redesenhar a candidata, com medição de impacto antes de autorizar nova construção. O corte posterior manda reduzir a lista ao DP se a medição comprovar menos de 10 colaboradores e nenhum dinheiro exportado incorreto. Esse limiar está [nao verificado] nos anexos. `app/docs/CORTES.md:744`, `CLAUDE.md:214-229`.
+
+- Os bloqueios se julgam individualmente. Regressão introduzida, bug reproduzível por porta de produção e entrega obrigatória descumprida bloqueiam mesmo sem incidente consumado em produção. `CLAUDE.md:162-171`.
+- A divergência do universo precisa consumir `dia_das_batidas`, autoridade cuja unificação possui obra viva. Deve-se conferir a absorção dessa dependência pela DIA-DA-BATIDA-JUIZ-UNICO antes de abrir nova construção. `app/docs/CORTES.md:778-783`, `:843`, `:854-859`.
+- O pedido original está registrado em `app/docs/BACKLOG.md:1159`. O aval original também explicita batidas não retratadas e não intocáveis, RED e idempotência em `app/docs/PROMPTS.md:1666`.
+- Guardas de competência precisam considerar a alteração da L-092 pela L-113. A lei distingue gravado protegido, recálculo fora da guarda, preservação da fotografia TXT e aviso ao DP. Não sustenta indistintamente novas recusas de negócio em toda competência entregue. `app/docs/LEIS.md:127`, `:160-161`, `app/docs/CORTES.md:726`.
+- O veto local sobre `CelulaDia.trabalha` e os universos divergentes violam a autoridade única e a coerência entre consumidores. `app/docs/LEIS.md:60`, `:97`, `:124`. A lei distingue ainda folga lançada pelo admin, que pertence à pessoa e sobrevive à troca de vínculo. `app/docs/CORTES.md:575`.
+
+A decisão de redesenho deriva das leis existentes L-001, L-002 e L-099, com o próximo passo condicionado pela medida exigida em `app/docs/CORTES.md:744`. Não há lacuna de lei demonstrada.
 
 ## 20/12 05:37 · sessao 4a292fcfd01a · FOLGA-TRABALHADA-RESOLVE · verificador · origem=Code
 
@@ -2251,223 +2317,4 @@ A certificação dos mutantes, da suíte e da cura cabe ao Code e ao opus verifi
 
 **LEI-AKITA** — origem=`app/chamados/reconciliador.py::consumir_eventos_celula`, testemunha=código real extraído por AST, RED=quatro harnesses do brief, quem-mais-le=censo D6, juízes novos=0, padrão=Single Writer Principle.
 
-## 20/12 04:38 · sessao c638637456fd · AVISO-ABONO-EM-DIA-TRABALHADO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | proximo: preservar a trilha do alerta anterior e tratar a falha parcial do lote | onde: app/ponto/views.py:2621
-
-## 1. Bloqueios
-
-### B1 — BLOQUEIA — O aviso de abono silencia uma recusa anteriormente registrada
-
-No terceiro atestado da competência, o alerta médico já produzia `tipo='aviso'`. Com a presença de uma batida apurável, o novo código passa a devolver `tipo='sucesso'`, eliminando o registro anterior da recusa crítica. O alerta médico continua presente na mensagem. (`app/ponto/views.py:2605`, `app/ponto/views.py:2621`, `app/core/respostas.py:158`)
-
-**Contraexemplo concreto:** o próprio RED cria dois atestados aprovados e lança o terceiro com batida. Ele exige que nenhuma recusa seja registrada. Retirando somente a batida, a mesma operação volta a registrar recusa crítica. O contador passa a depender da existência da batida, embora o alerta médico seja idêntico. (`app/ponto/tests/test_aviso_abono_portas_f2.py:137`, `app/core/recusa_critica.py:108`)
-
-O cenário tem produtor real: três lançamentos sucessivos pela porta administrativa podem criar os três atestados aprovados. (`app/ponto/views.py:2562`, `app/ponto/catalogo/ausencias.py:95`)
-
-A regra do aviso novo está satisfeita isoladamente. A preservação da trilha anterior precisa ser resolvida na coexistência dos dois avisos. (`app/ponto/views.py:2616`)
-
-### B2 — BLOQUEIA — Falha técnica no lote deixa aprovação parcial sem resposta utilizável
-
-A nova consulta pode levantar depois da aprovação do item corrente. O atomic desfaz esse item, mas a view deixa escapar a exceção e interrompe o lote. O JavaScript espera JSON e não possui tratamento para a rejeição da promessa. (`app/ponto/views.py:2385`, `app/ponto/views.py:2396`, `app/templates/ponto/ausencias.html:327`)
-
-**Contraexemplo concreto:** lote A, B, C. O aviso de A funciona, o de B levanta `RuntimeError`. A fica aprovada, B permanece pendente e C nem é processada. O próprio RED exige esse resultado no banco e aceita a exceção da requisição. (`app/ponto/tests/test_aviso_abono_portas_f2.py:296`)
-
-A rota real recebe os IDs selecionados. Uma resposta HTTP 500 em HTML interrompe `r.json()` antes do toast e da recarga. O DP permanece na lista anterior, sem saber que A foi aprovada. (`app/ponto/urls.py:54`, `app/templates/ponto/ausencias.html:320`, `app/config/settings/saas.py:14`)
-
-A ocorrência dessa falha técnica em produção é [nao verificado].
-
-## 2. Campos, escritores e leitores
-
-| Campo ou valor | Escritor ou origem | Leitor |
-|---|---|---|
-| `Ausencia.status` | `criar_ausencia`, `mudar_estado` | Juiz do aviso, aprovação e edição. `app/ponto/services/ausencia.py:630`, `:1158`, `:262` |
-| `tipo`, `data`, `data_fim` | Criação, edição e derivação no modelo | Juiz do aviso e cobertura da ausência. `app/ponto/services/ausencia.py:428`, `:805`, `:268`, `app/ponto/models.py:917` |
-| `efeito` | Cadastro `TipoAusencia`, pela porta `gravar_tipo_ausencia` | Propriedade `Ausencia.efeito`, que consulta o catálogo vigente. `app/ponto/services/ausencia.py:1987`, `app/ponto/models.py:855`, `app/ponto/catalogo/ausencias.py:293` |
-| `colaborador_id`, `colaborador`, `nome` | FK da ausência e cadastro do colaborador | Juiz, agrupamento do lote e mensagem. `app/ponto/services/ausencia.py:627`, `:276`, `app/colaboradores/services/colaborador.py:126`, `app/ponto/views.py:2390`, `:2408` |
-| `timestamp`, `tipo`, `retratada_em`, `aprovada` da batida | `registrar_batida`, `anotar`, `retratar_batida` | Universo apurável e geometria do turno. `app/ponto/registro_batida.py:221`, `:351`, `:398`, `app/ponto/turnos.py:2992` |
-| `data_turno` | Pareamento de turnos | `batidas_do_dia_turno`. `app/ponto/turnos.py:325`, `:330`, `:3436` |
-| `_antes_do_ato`, `minutos`, `dias_corridos` | Escritor da edição e modelo | Trilha da edição. `app/ponto/services/ausencia.py:803`, `:812`, `app/ponto/models.py:902`, `app/ponto/views.py:3014` |
-| `hora_ini`, `hora_fim`, `aprovado_por`, `aprovada_em` | `decidir` | Período aprovado e trilha. `app/ponto/services/ausencia.py:1292`, `:1304`, `:1312` |
-| `documento`, `documento_referencia` | Criação, anexação, reabertura e campo legado | Gate, limpeza do anexo e grupo da aprovação. `app/ponto/services/ausencia.py:633`, `:1206`, `:1542`, `app/ponto/views.py:2589`, `:2794` |
-| `datas_aviso_abono` | Serviço do Resolver, em memória | View do Resolver, agregação por data. `app/ponto/services/veredito_celula.py:540`, `app/ponto/views.py:3612` |
-| `ausenciaLote` | JavaScript após resposta JSON | `DOMContentLoaded`, que consome o estado. `app/templates/ponto/ausencias.html:316`, `:212` |
-
-O significado utilizado pelo **aviso** é dia do turno. A ausência fornece as datas de sua cobertura, e o juiz seleciona as batidas pela jornada que as reclama. Uma saída às 07h de D+1 pode pertencer ao turno de D. (`app/ponto/services/ausencia.py:275`, `app/ponto/turnos.py:2922`, `:3416`)
-
-O contador médico utiliza a cobertura dentro da competência empresarial. O significado de dia nesse contador já era próprio da cobertura da ausência. (`app/ponto/services/alertas_ausencia.py:45`)
-
-## 3. Respostas antes e depois
-
-O envelope deriva `ok=True` tanto para `sucesso` quanto para `aviso`. A resposta HTMX contém `msg` e `tipo`, com HTTP 204. Os tipos `erro` e `aviso` produzem recusa crítica, salvo lista explícita de recusas. (`app/core/respostas.py:154`, `:158`, `:168`, `app/core/recusa_critica.py:34`)
-
-### As quatro combinações de `lancar_ausencia`
-
-| Aviso anterior | Aviso abono | Antes | Depois | Recusa antes → depois |
-|---|---|---|---|---|
-| Ausente | Ausente | Sucesso | Sucesso | 0 → 0 |
-| Ausente | Presente | Sucesso | Sucesso + abono | 0 → 0 |
-| Presente | Ausente | Aviso anterior | Aviso anterior | 1 → 1 |
-| Presente | Presente | Aviso anterior | Sucesso + ambos | **1 → 0** |
-
-Fonte da comparação: x_1, hunk de `lancar_ausencia`, e `app/ponto/views.py:2616`, `:2621`, `app/core/respostas.py:158`. A última combinação é B1.
-
-### Demais portas
-
-| Porta | Antes → depois |
-|---|---|
-| Aprovação individual | Sucesso com `n` processados → mesmo sucesso, acrescido das datas dos irmãos. `app/ponto/views.py:2811`, `:2835` |
-| Aprovação em lote | Mesmo JSON, `ok`, `aprovadas`, `falhas`, `recusadas` e contagem textual de bloqueadas. Acrescenta aviso por colaborador. `app/ponto/views.py:2400`, `:2410` |
-| Edição de tipo/faixa | Sucesso → sucesso com aviso, quando aplicável. Preserva respostas de validação e `X-Campo-Erro`. `app/ponto/views.py:3024`, `:3035` |
-| Edição de período | Sucesso → sucesso com aviso. Preserva tratamento das três exceções previstas. `app/ponto/views.py:2862`, `:2868` |
-| Resolver avulso | Mesmo texto das ações, tipo e recusas. O novo campo é consumido internamente. `app/ponto/services/veredito_celula.py:541`, `app/ponto/views.py:3625` |
-| Resolver lote | Mesmos contadores de dias resolvidos e recusados, mais um texto consolidado. A lista explícita conserva somente as recusas reais. `app/ponto/views.py:3607`, `:3634`, `:3644` |
-| Rejeição e cancelamento | Respostas e escritores preservados. `app/ponto/views.py:2414`, `:2449`, `:2872`, `:2925` |
-
-**FILA 1 — Contrato anterior do contador de bloqueadas.** Um lote composto exclusivamente de uma falta com anexo, bloqueada pelo gate, devolve `ok=True`, `aprovadas=0` e nenhuma falha ou recusa. A mensagem informa a bloqueada, mas a tela apresenta sucesso. É comportamento anterior preservado pela fatia. (`app/ponto/views.py:2379`, `:2404`, `:2410`, `app/templates/ponto/ausencias.html:313`)
-
-## 4. Limites transacionais
-
-- **Lançamento sem INSS:** antes, o atomic próprio de `criar_ausencia` concluía a escrita. Agora, o atomic externo inclui o escritor e a consulta do aviso. Falha nessa consulta desfaz a ausência e a trilha gravada no banco. (`app/ponto/services/ausencia.py:475`, `:732`, `app/ponto/views.py:2559`, `:2580`)
-- **INSS:** preserva o atomic externo que reúne ausência e situação do colaborador, estendendo-o à consulta do aviso. (`app/ponto/views.py:2559`, `:2579`)
-- **Com anexo:** o rollback do banco é acompanhado pela limpeza do arquivo novo. A comparação usa o nome do documento que permaneceu gravado após o rollback. (`app/ponto/views.py:2581`, `:2589`, `app/ponto/services/ausencia.py:315`)
-- **Reabertura de rejeitada:** a porta segue devolvendo a linha reaberta, com estado inicial recalculado. Como o estado resultante é pendente, o juiz retorna vazio. O atomic externo passa a envolver também essa reabertura. (`app/ponto/services/ausencia.py:576`, `:1540`, `:1557`, `:262`)
-- **Aprovação individual:** continua uma transação de todos os irmãos. Uma falha no segundo aviso desfaz também a aprovação do primeiro. (`app/ponto/views.py:2789`, `:2807`, `app/ponto/tests/test_aviso_abono_portas_f2.py:224`)
-- **Aprovação em lote:** atomic por item. A falha técnica apresenta o resultado descrito em B2. Exceções de negócio tratadas continuam permitindo o processamento dos itens seguintes. (`app/ponto/views.py:2375`, `:2385`, `:2396`)
-- **Edição de tipo/faixa:** a trilha explícita, anteriormente posterior ao escritor, passa a integrar o mesmo atomic da edição e do aviso. Sua gravação continua sendo best-effort, com savepoint próprio. (`app/ponto/views.py:3002`, `:3013`, `app/core/observ.py:135`)
-- **Edição de período:** a nova consulta passa a integrar o ato que grava período e respectiva trilha. `RuntimeError` sobe depois do rollback. (`app/ponto/views.py:2860`, `:2863`, `app/ponto/services/ausencia.py:1312`)
-
-Os consumidores de ausência registrados com `on_commit` aguardam a conclusão do atomic externo e são descartados se houver rollback. (`app/ponto/signals.py:289`, `:311`)
-
-A limpeza após falha do aviso em reabertura com substituição de anexo antigo é coerente por inspeção. Execução específica desse cenário [nao verificado].
-
-## 5. Identidade do objeto devolvido
-
-**Conferido.**
-
-`_abrir_ato` relê a própria instância sob trava, incluindo `colaborador`. `editar_ausencia_registro` atribui `_antes_do_ato` nessa instância e devolve-a. A substituição de `a` preserva PK, campos e foto anterior. (`app/ponto/services/ausencia.py:97`, `:108`, `:803`, `:824`)
-
-`decidir` devolve a ausência por `_decidir_no_ato`. Na aprovação individual, `a` só recebe o resultado do irmão cujo PK coincide com o alvo original. O push posterior utiliza esse colaborador e esse tipo, com o total processado. (`app/ponto/services/ausencia.py:1281`, `:1328`, `app/ponto/views.py:2812`, `:2821`, `:2833`)
-
-A entrega efetiva do push é [nao verificado]. [nao verificado]
-
-### Contrato do dict do Resolver
-
-Todos os retornos antecipados sem `datas_aviso_abono` possuem `ok=False`. O retorno final possui a chave, inclusive para `faltou`, `trabalhou` e justificado sem aviso. O acesso por `r['datas_aviso_abono']` está dentro do ramo `r['ok']`. (`app/ponto/services/veredito_celula.py:364`, `:376`, `:383`, `:403`, `:409`, `:470`, `:480`, `:505`, `:515`, `:523`, `:545`, `app/ponto/views.py:3610`)
-
-O outro consumidor de produção localizado é `declarar_dia._escrever_falta`, que lê `ok` e `erros`. (`app/ponto/services/declarar_dia.py:213`)
-
-## 6. Tela, recarga e histórico
-
-No fluxo simples, há um toast imediato e outro após a recarga. O segundo é exibido uma vez por documento carregado, pois a chave é apagada antes da exibição. Um novo GET da mesma entrada não dispõe dessa chave. (`app/templates/ponto/ausencias.html:212`, `:314`)
-
-O estado da edição e o deep-link continuam sendo tratados pelo código anterior. A volta pelo histórico depois do consumo é coerente por inspeção. Comportamento efetivo de restauração de documento pelo navegador [nao verificado]. (`app/templates/ponto/ausencias.html:205`, `:218`, `:277`)
-
-A rejeição em lote passa pela mesma recuperação de toast. A barra atual oferece Aprovar e Cancelar, e não possui botão chamando `rejeitarLote`. Essa função permanece definida. (`app/templates/ponto/ausencias.html:117`, `:332`)
-
-O texto chega a `box.textContent`. Portanto, inclusive o nome do colaborador agregado no JSON é exibido como texto. As mensagens Django também passam por escape no template base. (`app/templates/core/_dialogo.html:37`, `app/templates/base.html:338`)
-
-**FILA 2 — Estado único para respostas concorrentes.** Se dois lotes distintos concluírem durante os 900 ms anteriores à recarga, a segunda resposta substitui `ausenciaLote` da primeira. A recarga preservará somente a última mensagem. O smoke testa uma única resposta e um único GET posterior. (`app/templates/ponto/ausencias.html:314`, `app/ponto/tests/test_aviso_abono_portas_f2.py:469`, `:490`, `:511`)
-
-## 7. REDs e mutantes
-
-O placar fornecido registra controle g2 verde com 1.404 testes e M10 morto. A volta registra 20.962 testes, zero vermelhos, zero fora da catraca e ruff zero. (`x_4_placar.txt:14`, `x_4_placar.txt:15`, `x_5_volta.txt:1`) [nao verificado]
-
-### Qualidade dos dados dos REDs
-
-| REDs em `app/ponto/tests/test_aviso_abono_portas_f2.py` | Verificação |
-|---|---|
-| `:115`, `:137`, `:148` | POST real de lançamento. Batidas pendentes e turno noturno têm produtores correspondentes em `app/ponto/services/triagem_batida.py:705` e `app/ponto/registro_batida.py:221`. |
-| `:161` | Fim aberto configurável pela porta real do cadastro. A fixture altera diretamente o cadastro. `app/ponto/views_tipos_ausencia.py:72`, `:86`. |
-| `:181` | POST real com upload. O mock injeta falha após verificar linha e arquivo existentes. |
-| `:204`, `:224` | Aprovação real, porém grupo legado montado diretamente por ORM. |
-| `:246`, `:296` | Aprovação real com pendências fabricadas diretamente. O segundo prova rollback corrente, com a lacuna de resposta de B2. |
-| `:323`, `:339`, `:349` | Edição real, incluindo alteração de tipo, faixa, estado e rollback da trilha. |
-| `:374`, `:384` | Período parcial pela porta real. A ausência aprovada por minutos é produzível por `app/ponto/views.py:2562`. |
-| `:415`, `:428` | Resolver real com banco, deduplicação, recusa real de sobreposição e contagem das chamadas ao juiz. |
-| `:449` | GET e POST reais no cliente Django. O Chromium recebe a resposta do POST interceptada, reproduz a recarga e verifica o consumo. |
-
-O teste adicional g2 verifica a composição das datas com escritor e juiz de datas simulados. O formatador é a função real extraída do serviço. (`app/ponto/tests/test_resolver_passa_na_frente.py:200`, `:233`, `:548`)
-
-**FILA 3 — Parte das fixtures não reproduz o estado produzido pelas portas atuais.**
-
-- `abono` sem documento nasce em `aguardando_documento` pelo cadastro semeado. A fixture o cria em `aguardando_decisao`, sem documento. O caminho real pode ser montado com anexo ou alteração válida do cadastro. (`app/ponto/migrations/0052_seed_tipoausencia.py:24`, `app/ponto/services/ausencia.py:1096`, `app/ponto/tests/test_aviso_abono_portas_f2.py:87`)
-- Os irmãos com `documento_referencia` representam o esquema legado. A submissão atual grava um único range. Existência desses irmãos pendentes no acervo atual [nao verificado]. (`app/ponto/views.py:2694`, `app/ponto/tests/test_aviso_abono_portas_f2.py:206`)
-- O RED fabrica férias pendentes. O produtor atual de férias materializa aprovadas, e a porta genérica recusa seu nascimento. Existência de férias pendentes legadas [nao verificado]. (`app/ponto/tests/test_aviso_abono_portas_f2.py:272`, `app/ponto/services/ausencia.py:423`, `:1615`)
-- A batida retratada do RED conserva `aprovada=True` por default, enquanto a porta de retratação grava também `aprovada=False`. Ainda assim, o teste morde corretamente a exclusão por `retratada_em`. (`app/ponto/tests/test_aviso_abono_portas_f2.py:120`, `app/ponto/models.py:68`, `app/ponto/registro_batida.py:398`, `app/ponto/turnos.py:3015`)
-
-### Mordida dos mutantes
-
-| Mutante | Falhas diferenciais no placar | Avaliação |
-|---|---:|---|
-| M1 | 5 | Lançamento e rollback com anexo. `x_4_placar.txt:3` |
-| M2 | 2 | Grupo individual e rollback do grupo. `x_4_placar.txt:9` |
-| M3 | 3 | Agregação do lote, rollback corrente e aviso apresentado. `x_4_placar.txt:4` |
-| M4 | 3 | Edição de tipo/faixa e rollback. `x_4_placar.txt:10` |
-| M5 | 2 | Período parcial e rollback. `x_4_placar.txt:5` |
-| M6 | 2 | Agregação do Resolver e sucesso parcial. `x_4_placar.txt:11` |
-| M7 | 1 | Precisamente o turno noturno. `x_4_placar.txt:6` |
-| M8 | 4 | Recusa indevida do aviso novo. Também reforça a perda da recusa anterior apontada em B1. `x_4_placar.txt:12` |
-| M9 | 1 | Precisamente o smoke de recarga. `x_4_placar.txt:7` |
-| M10 | 3 | Dois REDs de banco e o novo teste g2 de composição. `x_4_placar.txt:15` | [nao verificado]
-
-Os nomes das falhas correspondem às mordidas pretendidas. A asserção efetivamente atingida por cada execução é [nao verificado], pois o placar não fornece os tracebacks. Os três erros comuns de g1 desapareceram no controle g2. (`x_4_placar.txt:2`, `:14`)
-
-## 8. Custo e obra concorrente
-
-**FILA 4 — Recarregamento do histórico de batidas por dia.**
-
-Para cada ausência aprovada, abonadora e com cobertura de D dias, há D chamadas a `batidas_do_dia_turno`. Cada chamada recarrega o histórico apurável inteiro do colaborador. Se houver contexto no pad, carrega também células e vínculos. (`app/ponto/services/ausencia.py:276`, `app/ponto/turnos.py:3436`, `:1876`, `:3155`, `:3190`)
-
-Na carga principal, por chamada:
-
-- Uma consulta de batidas.
-- Com contexto, mais uma de células e uma de vínculos.
-- Eventualmente, outra consulta para vínculos geradores faltantes. (`app/ponto/turnos.py:3155`, `:3190`, `app/escala/alimentacao.py:54`, `:149`, `:156`)
-
-**Contraexemplo:** uma ausência abonadora de 30 dias, com batidas no pad de todos os dias, acrescenta 90 a 120 consultas somente nessas cargas. Um lote de dez ausências equivalentes pode acrescentar 900 a 1.200 consultas. Há ainda custo de processamento do histórico, cache de catálogo e savepoints. (`app/ponto/turnos.py:3219`, `app/ponto/catalogo/ausencias.py:267`, `app/ponto/views.py:2385`)
-
-Em pendentes e tipos que não abonam, o juiz encerra antes da geometria. No Resolver, nenhuma segunda carga de batidas é acrescentada pela agregação. (`app/ponto/services/ausencia.py:262`, `:270`, `app/ponto/views.py:3612`, `:3640`)
-
-Latência e número total de SQL medidos em produção [nao verificado].
-
-### ABONO-LE-O-CATALOGO
-
-Conflito textual direto com `ausencia.py` não aparece no diff de entrega fornecido. A fatia importa o juiz existente, cuja autoridade para o efeito é o catálogo vigente. (`x_1`, `app/ponto/services/ausencia.py:268`, `app/ponto/models.py:855`)
-
-A compatibilidade da junção com o diff concorrente, incluindo eventuais mudanças de contrato do escritor e do catálogo, é [nao verificado].
-
-## 9. Classes de reprovação anteriores
-
-| Classe | Resultado da leitura |
-|---|---|
-| Segundo juiz | Nenhum novo predicado de abono ou de batida. `app/ponto/services/ausencia.py:260`, `app/ponto/views.py:2580` |
-| Segundo escritor | As portas continuam delegando aos escritores existentes. `app/ponto/views.py:86`, `:2562`, `:3003` |
-| Relógio fora da borda | O juiz existente usa `timezone.localdate()` para ausência aberta. Chamadas atravessando a meia-noite podem observar tetos distintos. Caso concreto de produção e necessidade de instante comum ao conjunto [nao verificado]. `app/ponto/services/ausencia.py:273` |
-| Derivação paralela | Agregação de datas obtidas do juiz, sem reconstrução da regra de abono. `app/ponto/views.py:2390`, `:3612` |
-| Selo sem mordida | Mutantes apresentam falhas diferenciais. Permanecem as limitações de fixtures da FILA 3. `x_4_placar.txt:3`, `:15` |
-| Ordem de trava | Os novos atomics envolvem as portas, preservando sua ordem de aquisição. A trava de entrega precede a do colaborador quando aplicável. `app/ponto/services/ausencia.py:84`, `:108` |
-| Campo com dois significados | As novas datas representam cobertura de ausência com batidas do respectivo turno. `app/ponto/services/ausencia.py:275`, `app/ponto/turnos.py:3416` |
-
-**Competência exportada:** não identifiquei escrita nova de valores financeiros no diff. A invalidação de projeção permanece no escritor existente, que consul
-
-[truncado em 20000 de 20393 caracteres]
-
-## 20/12 04:35 · sessao 7dfc6a193f32 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
-
-RESUMO: achado | bloqueia 2 | proximo: Code conferir REDs e ordem das travas | onde: app/ponto/portas/celula.py:150,167
-
-A cura foi construída na cópia, com a decisão de nascimento compartilhada pelos três escritores. (`app/ponto/portas/celula.py:150,385,840,1599`)
-
-O [r.md completo](/tmp/tmp.xUEYIvabPX/r.md) contém as decisões D1–D8, os testes retirados, os REDs, os mutantes propostos e os módulos para certificação. [nao verificado]
-
-**Dois bloqueios identificados por inspeção**
-
-1. Atos compostos da main que chegam à escrita com o colaborador travado antes da entrega. A resolução depende das bordas reservadas pela D5. (`app/chamados/services/validacao.py:589`, `app/escala/services/cadastro_tipo.py:342`)
-2. Selos fora do inventário da volta que precisam atualizar a alimentação AST e a instrumentação da ordem das travas. (`app/ponto/tests/test_cadastro_futuro_c5.py:71`, `app/escala/tests/test_gerador_folgas.py:65`)
-
-**Verificação:** os 22 arquivos Python alterados passaram no `py_compile`. O `git diff --check` passou. ([r.md](/tmp/tmp.xUEYIvabPX/r.md:5)) [nao verificado]
-
-Suíte, execução dos REDs e mordida dos mutantes permanecem **[nao verificado]**, conforme o rito solicitado. [nao verificado]
-
-_5441 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5443 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
