@@ -911,6 +911,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 02:23 VINCULO-DE-HOJE-FORA-DO-CENSO: pouso_j3b lancado, destacado; espera o RED da lt2 contra a main e o ensaio de hoje. O comboio A4 + BO-ROTULO + UI-PILULA e refeito sobre a j3 (cb2)
 - 02:23 superado UI-PILULA-HE-CENTRAL-SALDO inteira_cb1/r.rc (02:23 rc=3): cancelada ainda na fila, a base mudou para a j3
 - 02:23 DESPACHO UI-PILULA-HE-CENTRAL-SALDO: inteira do comboio cb2 (921eb6f47 = j3 253d80a14 + A4 pb2 + BO-ROTULO rf2 + UI-PILULA uh1, 20 arquivos, delta igual ao das tres obras) -> pista
+- 02:29 DESPACHO BO-ROTULO-FILA-DO-VERIF-RF2: entrada de obra dos itens de fila do laudo verif_rf2 -> Codex leitura
+- 02:29 DESPACHO UI-PILULA-FILA-DO-VERIF-UH1: entrada de obra dos itens de fila do laudo verif_uh1 -> Codex leitura
+- 02:31 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_rf3/r.rc (02:30 rc=0): verde, 20949 testes, 0 vermelhos, ruff 0; o verificador da rf3 espera o recorte_rf3 (RED e mutantes)
+- 02:32 colhido UI-PILULA-FILA-DO-VERIF-UH1 entrada/r.rc (02:32 rc=0): itens 1, 2 e 4 sao saida simples; o item 3 (retrato de HE com erros) alcanca classificar_export e vai a medida antes do veredito -> Codex sonda (medida_erros)
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.

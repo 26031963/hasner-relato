@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:22** · publicado em **20/12/2026 02:22** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:32** · publicado em **20/12/2026 02:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:32 · sessao edd4b58fd0ad · UI-PILULA-FILA-DO-VERIF-UH1 · leitura · origem=Code
+
+RESUMO: achado | proximo: registrar saidas simples e medir fila 3 antes de fechar | onde: app/folha/export.py:1126
+
+**Nenhuma obra nova demonstrou passar pelos três critérios da ENTRADA-DE-OBRA.** A fila 3, porém, merece medição prioritária porque o retrato incompleto também influencia a classificação de quem entra no TXT. `CLAUDE.md:233–238`, `app/folha/export.py:1126–1147`
+
+## Grupo A — Contrato residual do contador
+
+### FILA 1 — `sem_retrato` e `recortes`
+
+- **JÁ FAZ?** A interface já consome `atalhos`. Os dois campos permanecem publicados, mas `recortes` ainda participa internamente da soma de `pendentes`. `app/ponto/services/gestao_he.py:513–526`
+- **QUANTO AFETA?** Sem efeito funcional demonstrado pela publicação excedente. Os testes continuam exigindo esses campos. A sonda deve comparar links, números e pares colaborador/dia antes e depois de eventual limpeza do contrato. Impacto numérico em produção [nao verificado]. `app/ponto/tests/test_tela_gestao_he_filtros.py:333–355`
+- **CABE NA ORIGEM?** Sim. Limpeza eventual do retorno de `pendentes_na_central`. Preservar a soma e migrar as asserções para os campos efetivamente consumidos. Aplicam-se a LEI-AKITA, itens 1 e 11, e ENTRADA-DE-OBRA. `CLAUDE.md:11–13,35–36,233–238`
+
+## Grupo B — Card de HE em Relatórios
+
+### FILA 2 — Selo agregado e título com destino individual
+
+- **JÁ FAZ?** Parcialmente. O comboio corrigiu os links individuais. O teste atual exige selo 3, título abrindo A com 1 dia e link de B com 2 dias. A divergência permanece no título. `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:108–128`
+- **QUANTO AFETA?** Supervisão e DP com `ver_relatorios` e alguma ação de HE. O efeito direto é de navegação e interpretação do número. A sonda deve contar colaboradores distintos e pares colaborador/dia pendentes fora do primeiro destino, por empresa e competência. Contagens reais e eventual repercussão financeira indireta [nao verificado]. `app/relatorios/views.py:21–24,39–51`, `app/templates/relatorios/index.html:115–131`
+- **CABE NA ORIGEM?** Sim. Exibir o agregado fora do link individual, com indicação explícita de seu universo. A lei L1 de UI e a LEI-AKITA 8 já exigem correspondência entre contador e universo. `app/docs/LEIS-UI.md:12–21`, `CLAUDE.md:29–30`
+
+### FILA 4 — Área clicável reduzida
+
+- **JÁ FAZ?** O título e as linhas com pendência possuem links. A descrição e o texto de ausência de pendências ficam fora deles. `app/templates/relatorios/index.html:115–133`
+- **QUANTO AFETA?** Os mesmos usuários da fila 2. A sonda deve testar o clique e o toque na descrição, no título e nas mensagens de zero, registrando o universo de colaboradores e dias dos destinos afetados. Frequência real de uso, prejuízo de navegação e geometria renderizada [nao verificado].
+- **CABE NA ORIGEM?** Sim. Ampliar a área do link principal, preservando os destinos específicos. A L4 de UI orienta a correspondência entre controle e ação. Obrigatoriedade de toda a superfície do card ser clicável [nao verificado]. `app/docs/LEIS-UI.md:39–54`, `app/templates/relatorios/index.html:115–133`
+
+## Grupo C — Retrato incompleto
+
+### FILA 3 — Zero sem aviso de erro
+
+- **JÁ FAZ?** A lavratura registra `erros` e exclui o colaborador cuja leitura falhou. A Gestão de HE já apresenta o aviso. Central e Relatórios ignoram esse campo, podendo transmitir uma situação de fila limpa. `app/ponto/services/he_pendente_lavrado.py:147–183`, `app/templates/ponto/gestao_he.html:57–58`, `app/ponto/services/gestao_he.py:483–493`
+
+- **QUANTO AFETA?** Além dos gestores que consultam os atalhos, existe um efeito possível sobre colaboradores elegíveis ao TXT. `classificar_export` extrai do mesmo retrato os dias que determinam a retenção individual. Um colaborador omitido pode escapar desse critério de retenção. `app/folha/export.py:1109–1147`
+
+- **Proteção existente.** A conferência do export mede os espelhos e atualiza o retrato antes de concluir o carimbo. O risco residual merece verificação quando uma lavratura parcial posterior substitui o retrato usado nessa conferência. Dinheiro errado efetivamente exportado [nao verificado]. `app/folha/porta_export.py:532–543,1377–1407`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:40–60,253–257`, `app/ponto/services/he_pendente_lavrado.py:238–258`
+
+- **CABE NA ORIGEM?** O aviso cabe no contador compartilhado, propagando a informação de erro já lavrada. A causa da falha de medição precisa ser identificada antes de decidir por validação de cadastro ou cura estrutural. Aplicam-se MENOS-E-MAIS, L-099 e L-097, emendada em 17/12 para retenção individual. `CLAUDE.md:175–179`, `app/docs/LEIS.md:117,124`
+
+**Sonda prioritária proposta para a fila 3**
+
+1. Ler os snapshots `he_pendente` por empresa e competência, identificando os que possuem `erros > 0`. `app/ponto/services/he_pendente_lavrado.py:29,238–258`
+2. Repetir a medição em leitura, identificando colaboradores cuja leitura falha, dias omitidos, minutos e decisões vigentes. O campo `erros` contém somente uma contagem e não identifica os colaboradores. `app/ponto/services/he_pendente_lavrado.py:147–183`
+3. Contar colaboradores distintos, pares colaborador/dia omitidos e, dentre eles, os dias acima do limite sem decisão. `app/folha/porta_export.py:205–242`
+4. Confrontar os casos com o TXT vigente e o carimbo da conferência. Se houver divergência financeira em competência exportada, encaminhar devido versus exportado ao DP, conforme L-092. `app/folha/export.py:1119–1137`, `app/docs/LEIS.md:127`
+
+Todos esses resultados de produção permanecem [nao verificado].
+
+## Vereditos e RED propostos
+
+| Item | Veredito | Sítio da origem | Quem mais lê | Caso RED proposto |
+|---|---|---|---|---|
+| 1 | **Sem efeito** | `app/ponto/services/gestao_he.py:513–522` | Testes de Central e Gestão de HE (`app/chamados/tests/test_atalho_he_na_central.py:171–175`) | A sem retrato e B com dois dias. Preservar travessão, total e links após retirada dos campos públicos residuais. |
+| 2 | **Saída simples** | `app/templates/relatorios/index.html:115–119` | Central consome os atalhos individuais (`app/templates/chamados/painel_gestao.html:108–112`) | A com 1 dia e B com 2. Agregado identificado como 3 e cada link abrindo seu próprio universo. |
+| 4 | **Saída simples**, junto da 2 | `app/templates/relatorios/index.html:115–133` | Mesmo card de Relatórios | Clicar na descrição e na mensagem de zero abre o destino anunciado. Links específicos permanecem independentes. |
+| 3 | **Saída simples para o aviso**, medição da retenção pendente | `app/ponto/services/gestao_he.py:484–493` | Gestão de HE, classificador do TXT e recusa de ponta pequena (`app/ponto/views.py:943–945`, `app/folha/export.py:1126–1137`, `app/ponto/management/commands/recusar_ponta_pequena.py:63–80`) | Lavratura com `colabs=[]`, `erros=1` exibe aviso nas duas origens. Caso adicional com colaborador elegível, dia acima do limite omitido e carimbo vigente verifica a retenção pela L-097. |
+
+REDs propostos, sem execução [nao verificado].
+
+## Linha proposta para `backlog.md`
+
+| Obra | Encaminhamento | Estado |
+|---|---|---|
+| UI-PILULA-FILA-DO-VERIF-UH1 | F1 sem efeito demonstrado. F2+F4 saída simples no card de Relatórios. F3 aviso de retrato incompleto e sonda prioritária sobre retenção individual no TXT. | ENTRADA-DE-OBRA lida. Abertura condicionada à medição da F3 conforme `CLAUDE.md:233–238`. Dinheiro exportado [nao verificado]. |
+
+Nenhum arquivo criado, editado ou apagado.
 
 ## 20/12 02:22 · sessao 3f424da91495 · VINCULO-DE-HOJE-FORA-DO-CENSO · sonda · origem=Code
 
@@ -1685,27 +1753,4 @@ O mesmo commit deve atualizar `claude_md_linhas.ref`, conforme `bin/tests/test_c
 
 Resultado dos selos completos e hash Git da cópia [nao verificado].
 
-## 20/12 01:21 · sessao f3215550911b · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
-
-RESUMO: achado 3 | proximo: Code certificar os modulos e revisar as tres familias D5 | onde: app/ponto/tests/test_porta_celula_dia.py:160
-
-**Cura entregue nos 14 arquivos autorizados.** `python3 -m py_compile` e `git diff --check` retornaram 0. Todas as asserções preexistentes foram preservadas na comparação AST.
-
-- [r.md — relato por teste, atos encerrados, D2 e módulos a rodar](/tmp/tmp.PVsfagVYNA/r.md) [nao verificado]
-- [Diff completo da frente B](/tmp/tmp.PVsfagVYNA/frente_b.diff)
-
-Os registros E/C das fixtures são encerrados pelo instrumento existente. Os casos que exigem commit real usam `TransactionTestCase`. Os testes concorrentes aguardam a segunda conexão antes da aquisição real das travas. (`app/chamados/tests/_ato_da_fixture.py:17-35`, `app/ponto/tests/test_o10b_editar_dia_troca.py:65-69`, `app/chamados/tests/test_e4c_f5_passivo_releitura.py:86-113`.)
-
-### Achados D5 preservados
-
-- Quatro POSTs de fase sujeitos à trava da matrícula anterior (`app/colaboradores/tests/test_fase_12x36_tela.py:127,168,223,263`).
-- O segundo colaborador do O207 (`app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:219`).
-- A abertura explícita da lavra depois de C já registrado (`app/ponto/tests/test_porta_celula_dia.py:160-178`).
-
-### Mutantes para certificação
-
-Restaurar os registros residuais das fixtures, inverter a ordem E/C ou recolocar o concorrente após a aquisição real das travas. Esses mutantes devem reproduzir as respectivas recusas dos grupos 1, 2 e 3. (`app/ponto/services/cadastro_futuro.py:49-67`, `app/chamados/services/passivo_validado.py:440-442`.)
-
-Suite, RED executado e morte dos mutantes **[nao verificado]**, conforme o rito solicitado. [nao verificado]
-
-_5356 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5357 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
