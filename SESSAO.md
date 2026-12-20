@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 11:27:22.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (21.1 MB). Acoes na janela: **341**.
+**Medido em 20/12/2026 11:31:53.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (21.1 MB). Acoes na janela: **343**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 11:27:26 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M; [ $r = 0 -o $r = 3 ]` |
+| 11:27:24 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' import datetime H=datetime.datetime.now().strftime('%H:%M'); O='VINCULO-DE-HOJE-FORA-DO-CENSO' r='app/docs/RELATO.md'; t=open(r,encoding='utf-8').read(); a='- 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta'; assert t.count(a)==1 open(r,'w',encoding='utf-8').write(t.replace(a,f"- {H} colhido {O} volta_pr ...` |
 | 11:27:18 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/VINCULO-DE-HOJE-FORA-DO-CENSO; cat $D/volta_pr5/r.rc; ls -la $D/volta_pr5 $D/verif_pr5 \| cut -c20-160; grep -hE '^(Ran [0-9]+ tests\|OK\|FAILED)($\| \|\()\|HOST (executa\|dispensa)\|AMBIENTE sha=\|certifica' $D/volta_pr5/*.{out,log} 2>/dev/null \| tail -8 \| cut -c1-250; tail -3 $D/verif_pr5/codex.out 2>/dev/null \| cut -c1-250; head -2 $D/PROXIMO.md \| cut -c1 ...` |
 | 11:23:53 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M; [ $r = 0 -o $r = 3 ]` |
 | 11:23:51 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' import datetime H=datetime.datetime.now().strftime('%H:%M'); O='ABSOLVIDA-PELA-FOLGA' r='app/docs/RELATO.md'; t=open(r,encoding='utf-8').read(); a='- 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta'; assert t.count(a)==1 n=(f"- {H} colhido {O} leitura_9/r.rc (11:22 rc=0): o dia declarado pela celula ou p ...` |
