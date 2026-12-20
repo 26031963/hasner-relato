@@ -1,7 +1,110 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 04:38** · publicado em **20/12/2026 04:38** (UTC-3)
+> Ultima resposta processada: **20/12/2026 04:40** · publicado em **20/12/2026 04:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 04:40 · sessao d485efedb32d · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar os dois harnesses com Django disponível e certificar os mutantes | onde: app/ponto/precedencia.py:43
+
+# COMPETENCIA-PAGA-UM-JUIZ — m3, construtor
+
+Base conferida: `8cba3b146b30e861be6e2a9a371198e336fdfb76`. Diff restrito aos quatro arquivos autorizados, com 10 linhas acrescentadas e 5 removidas.
+
+## D1–D5 — entrega
+
+| Decisão | Construção |
+|---|---|
+| D1 | Dublês atualizados para as interfaces de `consumir_eventos_celula` e `competencias_a_lavrar` (app/chamados/reconciliador.py:1677,1716–1727; app/ponto/services/he_pendente_lavrado.py:339–346). |
+| D2 | Todas as asserções preservadas, com identidade estrutural conferida por AST. |
+| D3 | Limite zero nas fixtures de relógio, CSF e turno (app/chamados/tests/test_os6_relogio_memoria.py:729; app/ponto/tests/test_e4b_c5_sem_banco.py:86; app/ponto/tests/test_os6_turno_aberto_saida.py:162). |
+| D4 | K10 injetado com a resposta de pagamento da fixture. K6 continua alimentando a guarda do TXT (app/chamados/tests/test_e4_backfill_porta_c3.py:198–207). |
+| D5 | Contagem do selo preservada em 87 (app/chamados/tests/test_e4c_f5_duble_conforme.py:33,41–47). |
+
+O backfill apresentou ainda uma deficiência de isolamento na execução individual. A transição real consulta `alcancado_pela_cascata` e o dublê deixava escapar o import de desligamento, que falhava por falta de `NAO_FECHADOS`. Foi acrescentado o dublê de ausência de cascata, seguindo o cenário da fixture (app/chamados/models.py:289; app/colaboradores/services/desligamento.py:18,123–128; app/chamados/tests/test_e4_backfill_porta_c3.py:555).
+
+## Asserções — antes e depois
+
+**Asserções tocadas: nenhuma.**
+
+| Harness | Antes | Depois |
+|---|---:|---:|
+| app/chamados/tests/test_os6_relogio_memoria.py:709 | 69 | 69 |
+| app/ponto/tests/test_e4b_c5_sem_banco.py:192 | 260 | 260 |
+| app/ponto/tests/test_os6_turno_aberto_saida.py:102 | 69 | 69 |
+| app/chamados/tests/test_e4_backfill_porta_c3.py:42 | 123 | 123 |
+
+A contagem geral inclui chamadas `assert_*` de mocks. O critério específico do selo de backfill permanece **87 → 87** (app/chamados/tests/test_e4c_f5_duble_conforme.py:41–47).
+
+## D6 — censo dos TestCase
+
+Nenhuma fixture de empresa criada nos módulos censados demonstrou a conjunção das três condições.
+
+O limite padrão é 15, porém a janela de HE nasce desligada e sem vigência. O espelho produz pontas somente quando a janela está ativa e vigente. Sem minutos de ponta, o serviço não chega à escrita da recusa (app/colaboradores/models.py:58–60,82–89,117–121; app/ponto/services/espelho.py:742–749,819; app/ponto/services/ponta_pequena.py:99–110).
+
+| Módulo | Cadastro da empresa | Consumo real |
+|---|---:|---:|
+| app/chamados/tests/test_c20_juiz3_outbox.py | :40 | :242 |
+| app/chamados/tests/test_jv3_reconciliar_vira_vigia.py | :44 | :145 |
+| app/chamados/tests/test_e2_celula_regenerada_reavalia.py | :46 | :302,311,357,360 |
+| app/chamados/tests/test_e4c_f5_guarda_reconciliador.py | :146 | :328–330 |
+| app/chamados/tests/test_orfas_nao_morre_na_guarda_da_porta.py | :51 | :152 |
+| app/chamados/tests/test_orfas_pelo_evento.py | :46 | :87,212,244,252,268,334 |
+| app/chamados/tests/test_raiz_disputa_acervo.py | :42–44 | :202 |
+| app/ponto/tests/test_bug114_fechador_de_dois_dias.py | :69–70 | :115 |
+| app/ponto/tests/test_bug115_lampada_do_marco.py | :45–46 | :202,219 |
+| app/ponto/tests/test_e4b_c12_conversa.py | :38 | :83 |
+| app/ponto/tests/test_e4b_c42_recalculo_regen.py | :29–30 | :94,108,122 |
+| app/ponto/tests/test_lastro_parte2_fecho_no_evento.py | :54–55 | :83,170,398–537 |
+| app/ponto/tests/test_lastro_parte3_fecho_na_pergunta.py | :59–60 | :116,123 |
+| app/ponto/tests/test_orfas_vigia.py | :37 | :97 |
+| app/ponto/tests/test_veredito_celula.py | :21 | :208 |
+| app/ponto/tests/test_o_outbox_celula.py | :28,758–759 | :173–517,796 |
+
+**Ressalva do último módulo.** `CobrancaIndevida36424Test` usa `Empresa.objects.get_or_create(pk=2)`. Se a empresa for criada pela fixture, aplicam-se os campos padrão. O cadastro da empresa caso já exista, sua eventual ponta elegível e o registro efetivo das travas são [nao verificado] (app/ponto/tests/test_o_outbox_celula.py:828–856,916–1001).
+
+## PROVA
+
+Execuções com `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest`, individualmente.
+
+| Harness | Base m2 | Após a cura |
+|---|---|---|
+| Relógio em memória | Erro na releitura | **17/17 OK** |
+| Backfill C3 | 4 erros em 41 testes | **41/41 OK** | [nao verificado]
+| E4B C5 | ImportError | ImportError |
+| OS6 turno aberto | ImportError | ImportError |
+
+Nos dois últimos, falta `django.db` no ambiente Python. A execução para durante a importação de `ponto.precedencia` (app/ponto/precedencia.py:43). Resultado funcional [nao verificado].
+
+- `python3 -m py_compile` dos quatro arquivos: rc 0.
+- `git diff --check`: rc 0.
+- Suíte Django, banco e comportamento em produção: [nao verificado]. [nao verificado]
+
+## RED-CERTO
+
+**Relógio.** RED observado sobre o harness original da base. O `SimpleNamespace` carecia de `select_related`, provocando `AttributeError` na releitura. O tratamento da falha encontrava depois um `TypeError` no dublê de `F` (app/chamados/reconciliador.py:1716,1735). Após a cura, passaram as asserções de instante, processamento e baixa (app/chamados/tests/test_os6_relogio_memoria.py:754–759).
+
+**Backfill.** Os quatro erros da execução individual foram eliminados pelo dublê de cascata (app/chamados/tests/test_e4_backfill_porta_c3.py:555,697,708,735,742).
+
+Foi executada também uma sonda da função real extraída de `competencias_a_lavrar`, usando os dublês do próprio backfill (app/chamados/tests/test_e4_backfill_porta_c3.py:198–207; app/ponto/services/he_pendente_lavrado.py:339–346).
+
+| Pagamento da anterior | Recorte obtido | Consulta K10 |
+|---|---|---|
+| Sim | 12/2026 | `(2, 11, 2026)` |
+| Não | 12/2026 e 11/2026 | `(2, 11, 2026)` |
+
+O apply com competência explícita pode prescindir dessa seleção. Por isso, o RED específico do K10 foi observado na sonda, mediante remoção do leitor injetado, que produziu `ImportError` (app/chamados/services/vigia_fio.py:576–581).
+
+### Mutantes para certificação pelo Code
+
+- **M3-N1:** restaurar o dublê de consulta do relógio sem `select_related`. O RED da base foi reproduzido (app/chamados/reconciliador.py:1716).
+- **M3-N2:** retirar `limite_decisao_he_min` da Empresa sintética de CSF. Deve falhar na condição de entrada da HE e impedir a baixa normal (app/chamados/reconciliador.py:1721,1728–1741). Execução [nao verificado].
+- **M3-N3:** retirar `limite_decisao_he_min` da Empresa sintética do turno aberto. Deve falhar na asserção de zero falhas (app/ponto/tests/test_os6_turno_aberto_saida.py:644). Execução [nao verificado].
+- **M3-N4:** retirar o leitor K10 injetado. A sonda observou `ImportError` na função extraída (app/ponto/services/he_pendente_lavrado.py:339).
+
+A certificação dos mutantes, da suíte e da cura cabe ao Code e ao opus verificador [nao verificado]. [nao verificado]
+
+**LEI-AKITA** — origem=`app/chamados/reconciliador.py::consumir_eventos_celula`, testemunha=código real extraído por AST, RED=quatro harnesses do brief, quem-mais-le=censo D6, juízes novos=0, padrão=Single Writer Principle.
 
 ## 20/12 04:38 · sessao c638637456fd · AVISO-ABONO-EM-DIA-TRABALHADO · verificador · origem=Code
 
@@ -1967,18 +2070,4 @@ Leitura da árvore fornecida, sem alteração de arquivos. Confirmação indepen
 
 **Destino:** nao abre. O registro histórico da MOTOR-LE-O-TURNO inclui a obra na fatia PAR, e o corte posterior destina a MOTOR inteira à DIA-DA-BATIDA-JUIZ-UNICO. A quarta pergunta da entrada de obra determina absorção pela dona do juiz ainda em unificação. `app/docs/BACKLOG.md:2553`, `app/docs/CORTES.md:842-848`, `app/docs/CORTES.md:854-857`
 
-## 20/12 03:51 · sessao 1da4dcb6c127 · - · - · origem=Ronald (tmux)
-
-- **O recálculo ainda é síncrono perante o request.** `/api/ponto/bater/` chama `api_bater_ponto` nas configurações normal e core, ambas chamam `registrar_batida`. A porta cria a Batida, agrega os dias de jornada e lavras de célula, e agenda `recalcular_por_evento._rodar` em `on_commit`. Em autocommit o callback executa imediatamente, sob travas Empresa → Colaborador, pela função `recalcular_fechamento_mes` (`app/config/urls.py:37`, `app/api/urls.py:67`, `app/config/urls_core.py:6`, `app/api/urls_core.py:14`, `app/api/views.py:659`, `app/api/views_core.py:648`, `app/ponto/registro_batida.py:221-230,267-277`, `app/ponto/services/fechamento.py:2254-2299,2323-2343`, `app/ponto/portas/celula.py:524`).
-
-- O request ainda executa checagens, dedup, julgamento de tipo, anomalias, geofence, foto, disputa, resolução de cobrança da entrada e resposta. Os signals executam núcleo/turnos, NOTIFY, cartório e reconciliador/adesão (`app/api/views.py:394-650,689-813`, `app/ponto/signals.py:19-57,97-171,245-276`). O cartório pode adiar lavra para `on_commit` quando a ordem da trava estaria invertida (`app/ponto/services/cartorio.py:2430-2456`).
-
-- O outbox de célula acorda rejunção, retratação, perguntas, premissa morta, órfãs, lastro, fábrica de perguntas e HE. O consumidor roda a cada minuto (`app/chamados/reconciliador.py:1654-1665,1699-1732,1772-1804`, `app/config/crons.py:429`). O mensal por fila existe para pedido financeiro explícito da **REGEN**, criado pela porta de célula e baixado junto à lavra/veto (`app/ponto/portas/celula.py:1525-1545`, `app/chamados/reconciliador.py:1744-1769`). Batida comum continua com callback próprio (`app/ponto/registro_batida.py:267-277`).
-
-- Depois de 28/10 entraram os custos de INSERT transacional do outbox, juiz do par, isolamento de S143, vetos de órfãs, identidade de pergunta sob trava e releitura do dono, carga correta de célula, atomic de fecho de não-protesto, prefetch de decisões e releitura E2 (`app/ponto/tests/test_selo_chokepoint_escrita.py:163-176,196-218,232-254,259-282,291-296`). Em 04/12 a RAZAO-DA-SOBRA reafirmou o escritor único chamado a cada alteração de batida/célula, pousada em 06/12 (`app/docs/RELATO.md:7636,2140`). E4B saiu em 06/12 com recálculo durável de REGEN (`app/docs/RELATO.md:481`). O317 de 18/12 eliminou duplicações no passivo exportado, deixando competência aberta e lavra de célula na segunda fatia (`app/docs/BACKLOG.md:1813`, `app/docs/RELATO.md:76-78`).
-
-- O selo atual mede 254/318 consultas nas fixtures de 1/3 chamados que fecham, 148/224 quando ficam, 32 para órfã vetada. O `TestCase` conta registros de callback (1 no caso simples, 3–4 nos casos complexos), sem executá-los (`app/ponto/tests/test_selo_chokepoint_escrita.py:218,254,277,291,296,301-319`). Esses valores não substituem a medida de latência real. O comando `medir_p95_juiz_unico` mede a porta na sombra dentro de transação com rollback e imprime `p95_ms`, excluindo a execução do callback e a latência HTTP (`app/ponto/management/commands/medir_p95_juiz_unico.py:16-43,67-99`).
-
-- O-OUTBOX está no ar, mas a própria obra do recalculo inline segue registrada (`app/docs/BACKLOG.md:821-822`). FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recebeu aval para fila assíncrona em 10/12 e encerrou sem pouso em 17/12 (`app/docs/BACKLOG.md:2633`). PAR-PELO-TURNO também encerrou sem pouso, delegando dupla lavra à O317 e concorrência da aprovação à RECALCULO-APAGA-APROVACAO, já pousada (`app/docs/BACKLOG.md:3360,3366`). Histórico Git indisponível nesta cópia [nao verificado].
-
-_5423 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5424 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
