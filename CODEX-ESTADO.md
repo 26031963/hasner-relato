@@ -1,7 +1,223 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 21:01** · publicado em **19/12/2026 21:01** (UTC-3)
+> Ultima resposta processada: **19/12/2026 21:07** · publicado em **19/12/2026 21:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 21:07 · sessao ebe31490cae8 · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code provar RED, mutantes e suite | onde: app/ponto/services/ausencia.py:1667
+
+## Decisoes
+
+- **D1.** Savepoint implantado abrangendo as leituras de Pauta e User e a chamada de `escrever`. O `except` permanece fora, preservando o registro da falha e o retorno booleano. `app/ponto/services/ausencia.py:1663-1704`.
+- **D2.** Nenhum outro caso diretamente destrutivo identificado nos tres escritores examinados. `criar_ausencia` possui atomic proprio, e a invalidacao do fechamento possui savepoints. `app/ponto/services/ausencia.py:499-516,1641-1659,1707-1773`; `app/ponto/services/fechamento.py:2054-2056`.
+  - Risco preexistente no julgamento de Ausencia pelos signals, cujo `engolir` pode operar sem savepoint proprio. `app/ponto/signals.py:102-113,179-188`.
+  - Falha da trilha na rejeicao provoca rollback deliberado. `app/ponto/services/ausencia.py:1761-1769`.
+- **D3.** A alteracao de producao esta restrita a `_pauta_de_ferias_recusada`. `app/ponto/services/ausencia.py:1663-1704`.
+
+## RED
+
+Os tres testes usam a classe `TransactionTestCase` existente, com Postgres e relogio congelado. O cenario parte de um agendamento com duas linhas ausentes do espelho e um atestado no segundo dia. `app/ponto/tests/test_abono_a4_portas.py:356-364,534-546`.
+
+| Teste | Prova esperada | [nao verificado]
+|---|---|
+| R1, linha 589 | Erro real no SELECT da Pauta. Preserva o dia aceito. |
+| R2, linha 592 | Erro real no SELECT do autor. Preserva o dia aceito. |
+| R3, linha 595 | Controle sem erro. Preserva o dia aceito e cria uma Pauta. |
+
+A injecao executa `SELECT 1 / 0` no Postgres, verifica uma ocorrencia e exige SQLSTATE `22012` na excecao entregue ao `registrar_engolido` real. `app/ponto/tests/test_abono_a4_portas.py:550-578`.
+
+A testemunha verifica o agendamento persistido, a linha aprovada do dia livre, a preservacao do atestado e a quantidade de Pautas. `app/ponto/tests/test_abono_a4_portas.py:580-587`.
+
+## Mutantes
+
+### M1 — Remove o savepoint
+
+R1 e R2 devem morrer pela perda da ausencia aceita, pois o erro de banco contamina a transacao do espelho. `app/ponto/tests/test_abono_a4_portas.py:582` [nao verificado].
+
+```diff
+diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -1663,41 +1663,39 @@
+ def _pauta_de_ferias_recusada(agendamento, recusadas):
+     """A1-ferias: o veto recusou dia de ferias -> UMA Pauta ao DP. -> bool (True = escreveu)."""
+     try:
+-        # O savepoint isola a falha da Pauta dos dias de ferias ja aceitos pelo espelho.
+-        with transaction.atomic():
+-            from django.contrib.auth.models import User
+-
+-            from pautas.models import Pauta
+-            from pautas.services import escrever
+-            colab = agendamento.periodo_aquisitivo.colaborador
+-            marcador = '[A1-FERIAS/AG#%s]' % agendamento.pk
+-            ja = Pauta.objects.filter(
+-                ancora_tipo='colab', ancora_id=str(colab.pk),
+-                destinatario_departamento='dp', texto__startswith=marcador,
+-                feito_em__isnull=True, cancelado_em__isnull=True)
+-            if ja.exists():
+-                return False
+-            autor = User.objects.filter(is_superuser=True, is_active=True).order_by('pk').first()
+-            if autor is None:
+-                from core.observ import registrar_engolido
+-                registrar_engolido('ferias.a1', 'pauta_sem_autor',
+-                                   RuntimeError('nenhum superuser ativo para assinar '
+-                                                'a Pauta do A1-ferias'))
+-                return False
+-            dias = ', '.join(d.strftime('%d/%m/%Y') for d, _m in recusadas[:5])
+-            if len(recusadas) > 5:
+-                dias += ' (+%d)' % (len(recusadas) - 5)
+-            escrever(autor_user=autor, destinatario_departamento='dp',
+-                     ancora_tipo='colab', ancora_id=str(colab.pk),
+-                     texto=('%s Ferias de %s (%s a %s): %d dia(s) NAO lancado(s) como '
+-                            'ferias porque o dia ja tem outro fato -- %s. %s O sistema '
+-                            'nao grava por cima: decidir qual fato vale e do DP.'
+-                            % (marcador, colab.nome,
+-                               agendamento.data_inicio.strftime('%d/%m/%Y'),
+-                               agendamento.data_fim.strftime('%d/%m/%Y'),
+-                               len(recusadas), dias, recusadas[0][1])),
+-                     remetente_informado='ti')
+-            return True
++        from django.contrib.auth.models import User
++
++        from pautas.models import Pauta
++        from pautas.services import escrever
++        colab = agendamento.periodo_aquisitivo.colaborador
++        marcador = '[A1-FERIAS/AG#%s]' % agendamento.pk
++        ja = Pauta.objects.filter(
++            ancora_tipo='colab', ancora_id=str(colab.pk),
++            destinatario_departamento='dp', texto__startswith=marcador,
++            feito_em__isnull=True, cancelado_em__isnull=True)
++        if ja.exists():
++            return False
++        autor = User.objects.filter(is_superuser=True, is_active=True).order_by('pk').first()
++        if autor is None:
++            from core.observ import registrar_engolido
++            registrar_engolido('ferias.a1', 'pauta_sem_autor',
++                               RuntimeError('nenhum superuser ativo para assinar '
++                                            'a Pauta do A1-ferias'))
++            return False
++        dias = ', '.join(d.strftime('%d/%m/%Y') for d, _m in recusadas[:5])
++        if len(recusadas) > 5:
++            dias += ' (+%d)' % (len(recusadas) - 5)
++        escrever(autor_user=autor, destinatario_departamento='dp',
++                 ancora_tipo='colab', ancora_id=str(colab.pk),
++                 texto=('%s Ferias de %s (%s a %s): %d dia(s) NAO lancado(s) como '
++                        'ferias porque o dia ja tem outro fato -- %s. %s O sistema '
++                        'nao grava por cima: decidir qual fato vale e do DP.'
++                        % (marcador, colab.nome,
++                           agendamento.data_inicio.strftime('%d/%m/%Y'),
++                           agendamento.data_fim.strftime('%d/%m/%Y'),
++                           len(recusadas), dias, recusadas[0][1])),
++                 remetente_informado='ti')
++        return True
+     except Exception as _e:
+         from core.observ import registrar_engolido
+         registrar_engolido('ferias.a1', 'pauta_ferias_recusada_falhou', _e)
+```
+
+### M2 — Engole a excecao dentro do savepoint
+
+R1 e R2 devem morrer na saida do savepoint abortado, propagando erro pelo `ag.save()`. `app/ponto/tests/test_abono_a4_portas.py:567` [nao verificado].
+
+```diff
+diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -1662,9 +1662,8 @@
+ 
+ def _pauta_de_ferias_recusada(agendamento, recusadas):
+     """A1-ferias: o veto recusou dia de ferias -> UMA Pauta ao DP. -> bool (True = escreveu)."""
+-    try:
+-        # O savepoint isola a falha da Pauta dos dias de ferias ja aceitos pelo espelho.
+-        with transaction.atomic():
++    with transaction.atomic():
++        try:
+             from django.contrib.auth.models import User
+ 
+             from pautas.models import Pauta
+@@ -1698,10 +1697,10 @@
+                                len(recusadas), dias, recusadas[0][1])),
+                      remetente_informado='ti')
+             return True
+-    except Exception as _e:
+-        from core.observ import registrar_engolido
+-        registrar_engolido('ferias.a1', 'pauta_ferias_recusada_falhou', _e)
+-        return False
++        except Exception as _e:
++            from core.observ import registrar_engolido
++            registrar_engolido('ferias.a1', 'pauta_ferias_recusada_falhou', _e)
++            return False
+ 
+ 
+ @transaction.atomic
+```
+
+### M3 — Deixa a leitura de User fora do savepoint
+
+R2 deve morrer pela perda da ausencia aceita. R1 deve continuar passando, pois sua leitura ainda esta protegida. `app/ponto/tests/test_abono_a4_portas.py:582,589-593` [nao verificado].
+
+```diff
+diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -1677,27 +1677,27 @@
+                 feito_em__isnull=True, cancelado_em__isnull=True)
+             if ja.exists():
+                 return False
+-            autor = User.objects.filter(is_superuser=True, is_active=True).order_by('pk').first()
+-            if autor is None:
+-                from core.observ import registrar_engolido
+-                registrar_engolido('ferias.a1', 'pauta_sem_autor',
+-                                   RuntimeError('nenhum superuser ativo para assinar '
+-                                                'a Pauta do A1-ferias'))
+-                return False
+-            dias = ', '.join(d.strftime('%d/%m/%Y') for d, _m in recusadas[:5])
+-            if len(recusadas) > 5:
+-                dias += ' (+%d)' % (len(recusadas) - 5)
+-            escrever(autor_user=autor, destinatario_departamento='dp',
+-                     ancora_tipo='colab', ancora_id=str(colab.pk),
+-                     texto=('%s Ferias de %s (%s a %s): %d dia(s) NAO lancado(s) como '
+-                            'ferias porque o dia ja tem outro fato -- %s. %s O sistema '
+-                            'nao grava por cima: decidir qual fato vale e do DP.'
+-                            % (marcador, colab.nome,
+-                               agendamento.data_inicio.strftime('%d/%m/%Y'),
+-                               agendamento.data_fim.strftime('%d/%m/%Y'),
+-                               len(recusadas), dias, recusadas[0][1])),
+-                     remetente_informado='ti')
+-            return True
++        autor = User.objects.filter(is_superuser=True, is_active=True).order_by('pk').first()
++        if autor is None:
++            from core.observ import registrar_engolido
++            registrar_engolido('ferias.a1', 'pauta_sem_autor',
++                               RuntimeError('nenhum superuser ativo para assinar '
++                                            'a Pauta do A1-ferias'))
++            return False
++        dias = ', '.join(d.strftime('%d/%m/%Y') for d, _m in recusadas[:5])
++        if len(recusadas) > 5:
++            dias += ' (+%d)' % (len(recusadas) - 5)
++        escrever(autor_user=autor, destinatario_departamento='dp',
++                 ancora_tipo='colab', ancora_id=str(colab.pk),
++                 texto=('%s Ferias de %s (%s a %s): %d dia(s) NAO lancado(s) como '
++                        'ferias porque o dia ja tem outro fato -- %s. %s O sistema '
++                        'nao grava por cima: decidir qual fato vale e do DP.'
++                        % (marcador, colab.nome,
++                           agendamento.data_inicio.strftime('%d/%m/%Y'),
++                           agendamento.data_fim.strftime('%d/%m/%Y'),
++                           len(recusadas), dias, recusadas[0][1])),
++                 remetente_informado='ti')
++        return True
+     except Exception as _e:
+         from core.observ import registrar_engolido
+         registrar_engolido('ferias.a1', 'pauta_ferias_recusada_falhou', _e)
+```
+
+## Verificacao
+
+- Sintaxe Python dos dois arquivos e dos tres mutantes conferida por AST.
+- Os tres diffs passaram em `patch --dry-run`.
+- R3 e o controle solicitado e deve passar tambem nos mutantes. `app/ponto/tests/test_abono_a4_portas.py:595-596` [nao verificado].
+- Suite, motivo efetivo dos RED, morte dos mutantes e comparacao historica com a base anterior a a9 [nao verificado]. Certificacao reservada ao Code e ao opus verificador. [nao verificado]
 
 ## 19/12 21:01 · sessao 4ff9ed04ea65 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
 
@@ -1713,96 +1929,4 @@ Nenhuma incompatibilidade adicional identificada no escopo do registro. O insumo
 
 Nenhum arquivo foi criado, editado ou apagado nesta conferência.
 
-## 19/12 20:19 · sessao d2e98ae154aa · PISTA-PESO · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o aval e o contrato de 5 linhas antes do construtor | onde: bin/suite.sh:589
-
-## DIVERGENCIAS
-
-**Nenhuma comprovada.** A V2 resolve as duas divergencias da V1, definindo a escolha sem estimativa e excluindo as rotas legitimas da VM do PRONTO. (x_1, x_2)
-
-## NOTAS
-
-### 1. Conferencia dos fatos
-
-| Afirmacao do aval | Conferencia |
-|---|---|
-| Limite de 1800 s | Confere. `bin/suite.sh:589`. |
-| Mensagem agregada na linha 606 | Confere literalmente. `bin/suite.sh:606`. |
-| 57 linhas de rota para a VM | Confere. x_3, 57 de 413 linhas, todas pelo motivo agregado. |
-| 52 esperadores da trava | Confere. x_3, secao trava da VM. |
-| PUBLICADOR-NUMA-PASSADA, volta_p5, desde 19:23 | Confere. x_3 registra 19:23:21. | [nao verificado]
-| Fatia da PISTA-PESO | Confere o nome canonico e o arquivo. `app/docs/BACKLOG.md:2919`. |
-
-Quantas das 57 rotas foram efetivamente causadas por saturacao permanece [nao verificado]. A mensagem agrega causas distintas. (`bin/suite.sh:504-547,606`)
-
-A correspondencia do HEAD com o hash informado esta [nao verificado]. A copia disponibilizada nao possui metadados Git acessiveis.
-
-### 2. Leis e cortes
-
-- **ROTA-PISTA3 e DESENHO-SEIS (2)** — a proibicao de alterar a estimativa pertencia ao corte da troca de host. A lei posterior admite espera com ambas cheias, e a V2 determina essa escolha expressamente. (`app/docs/PROMPTS.md:3253,3425-3426,3435`; x_1)
-- **TRES-B e CINCO** — preservados pela excecao expressa do PROIBIDO da V2. Pouso pela propria copia, certificador, rc 71 de infra e rc 1 de vermelho real, inclusive Chromium. (`app/docs/PROMPTS.md:3453,3462`; `bin/suite.sh:792-819`)
-- **PISTA-PESO** — compativel com o corte de admissao por peso. O pouso B tambem preve estimativa por peso, portanto as duas fatias precisarao ser conciliadas. (`app/docs/CORTES.md:801`; `app/docs/BACKLOG.md:2919`)
-- **PECA-E-PISTA** — continuam exigiveis a retencao da pre-opus, a retencao de obra nova da fila livre e o cancelamento da volta superada. (`app/docs/PROMPTS.md:3906`)
-- **ORDEM-VIVA** — autoriza a prioridade da PISTA-PESO quando houver passo andavel. (`app/docs/CORTES.md:829-830`)
-- **ENTRADA-DE-OBRA e L-117** — a V2 e decisao literal do Ronald dentro de obra existente. (`CLAUDE.md:233-239`; `app/docs/LEIS.md:140`; x_1)
-- **CONTRATO-DE-INSTRUMENTO** — o aval exige corretamente o contrato antes do construtor. Deve conter quem chama, quem espera, falha e limite, medida e quem desliga. Sua existencia no RELATO esta [nao verificado]. (`app/docs/PISTA.md:174-179`)
-- **CLAUSULA PETREA** — o aval autoriza expressamente a alteracao dos selos. O rito de mao unica e APROVA-DIFF continua exigivel. (`CLAUDE.md:293-305`; x_1)
-
-### 3. Comportamento da rota
-
-`_rp_estima` distingue as causas pelo diagnostico, mas devolve rc 1 para todas.
-
-| Causa | Codigo |
-|---|---|
-| Pista fora | `bin/suite.sh:503-504` |
-| Estado ilegivel | `bin/suite.sh:511,541` |
-| Fila sem medida | `bin/suite.sh:539` |
-| Estimativa acima do limite | `bin/suite.sh:544-547` |
-
-O objetivo cabe na rota do cliente, respeitado o PROIBIDO. A escolha inicial e a tentativa da segunda pista precisam consumir essas causas distintamente. (`bin/suite.sh:596-606,639-654`)
-
-Pontos para o construtor:
-
-- **Uma pista fora e outra cheia:** a pista viva permanece candidata, inclusive sem estimativa, pelas regras 3 e 5 de x_1.
-- **Estado ilegivel:** hoje a falta de amostra encerra a funcao antes da validacao das datas dos jobs rodando. A classificacao precisa respeitar essa borda. (`bin/suite.sh:539-541`)
-- **`--espera`:** atualmente reduz o teto da estimativa e chega a trava da VM. Pela V2, na rota comum, exceder o limite explicito inferior a 1800 s passa a devolver rc 75. (`bin/suite.sh:589-593,888`; x_1, regra 4)
-- **Job aceito:** `--espera` atualmente nao chega ao pedido remoto. Existem tres tentativas de coleta e keepalive SSH, sem teto total explicito no cliente. O teto interno do servidor esta [nao verificado]. Se a regra 4 exigir prazo real ate o inicio, inclusive sem amostra, a estimativa sozinha nao o garante. (`bin/suite.sh:665-669,688-735`)
-- **Pouso e ACORDA:** devem conservar a elegibilidade atual, inclusive rc 71 acima do limite. Aplicar-lhes indiscriminadamente as regras 2 a 4 feriria o PROIBIDO. (`bin/suite.sh:399-410,589-606,812-832`; x_1)
-- **Recusa sem ID:** a segunda pista tambem precisa ser considerada pela nova escolha. A causa de eventual recusa por saturacao do servidor esta [nao verificado]. (`bin/suite.sh:639-654,670-676`)
-
-### 4. Selos e chamadores
-
-Os dois selos nomeados no aval sao os corretos.
-
-| Selo | Assercao a mudar |
-|---|---|
-| `bin/tests/test_suite_rota_pista.sh:368-369` | Fila cheia vai a VM. |
-| `bin/tests/test_suite_rota_pista.sh:654-657` | Ambas cheias, uma trava e zero pedidos. |
-| `bin/tests/test_suite_pista_c16.sh:211-217,303` | Fila sem amostra vai a VM. |
-| `bin/tests/test_suite_pista_c16.sh:224-233,304,365-366` | 1800,5 s leva a VM. |
-
-A ancora do mutante da ACORDA tambem precisara acompanhar a mudanca da mensagem agregada. (`bin/tests/test_suite_rota_pista.sh:824-827`)
-
-Devem continuar passando os controles de pouso e ACORDA sem pista, fila sem medida ou acima do limite. (`bin/tests/test_suite_rota_pista.sh:692-713`; `bin/tests/test_suite_pouso_na_pista.sh:615-630,680-695`)
-
-**Chamadores comprovados:**
-
-- `bin/volta_intermediaria.sh:71-78` — volta, pre-opus e pouso. Repassa `VOLTA_ESPERA`, default 3600, e distingue rc 75 de rc 71 em `:89-94`.
-- `.claude/skills/suite-e-pistas/SKILL.md:12-24` — chamada canonica pelos agentes e humanos.
-- `bin/regua.sh:165` e `bin/pre-push.sh:142` — usuarios diretos da trava, corretamente ressalvados pelo aval.
-
-Dependencia obrigatoria de algum lancador operacional do transbordo para a VM [nao verificado]. O censo dos lancadores vivos em `logs/` tambem esta [nao verificado].
-
-### 5. PRONTO
-
-**Mensuravel quanto ao criterio. Parcialmente demonstravel pelas fontes atuais.** (x_1, x_3)
-
-- A contagem de aceites deve usar `ROTA PISTA: host=... job=... sha=...`, pois ha outras linhas `ROTA PISTA` de troca de host, coleta e termino. (`bin/suite.sh:644,678,737,793,808`)
-- A versao do roteador deve ser identificavel. O SHA impresso hoje pertence a arvore pedida para teste. (`bin/suite.sh:636-637,678`)
-- A espera media do pedido ao inicio e a composicao dos esperadores por motivo e versao estao [nao verificado] em x_3.
-- A medida de base de seis horas precisa ser complementada pela janela comparavel de duas horas. O PRONTO da obra-mae continua exigindo suas medidas proprias. (`app/docs/CORTES.md:801`; x_1, x_3)
-
-**Parecer final:** registrar a V2, cumprir o contrato e seguir para o RED. As notas delimitam a implementacao e a prova do PRONTO. (`app/docs/PISTA.md:174-179`; `CLAUDE.md:24-28`; x_1)
-
-_5255 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5256 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
