@@ -1,7 +1,127 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 10:18** · publicado em **20/12/2026 10:18** (UTC-3)
+> Ultima resposta processada: **20/12/2026 10:24** · publicado em **20/12/2026 10:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 10:24 · sessao 17e7c7a5feaa · LOTE-CONHECE-A-IRMA · sonda · origem=Code
+
+RESUMO: achado | proximo: RED pela porta do lote e cura do classificador | onde: app/chamados/services/validacao.py:1342
+
+## 1. Identidade da irmã
+
+**Sim quanto à identidade.** A sonda reproduz os cinco critérios de `metade_irma_do_intervalo`: PK distinto, mesma disputa, mesmo `data_evento`, motivo complementar e mesmo sufixo de `instancia_marco`. (anexo `mede.py:19–24`, `app/chamados/services/materializacao.py:137–162`)
+
+A diferença está na elegibilidade. O materializador procura perguntas de hora respondidas, ainda não materializadas, dentro do fato e fora de outro plantio em curso. A sonda procura batidas apuráveis já existentes, pelo elo `pergunta_origem`, e conta batidas candidatas. O elo também pode ser atribuído a uma batida reutilizada. (`app/chamados/services/materializacao.py:140–162`, `app/chamados/services/materializacao.py:1745–1749`)
+
+## 2. O plantio aceita?
+
+**Aceita quando a sequência fecha a paridade e as demais guardas permitem.** Uma irmã gravada com tipo complementar pode ser justamente a vizinha necessária para completar o intervalo. (`app/chamados/services/materializacao.py:96–129`)
+
+Exemplo sintético, pelo código:
+
+- Espelho: E 08:00, S 12:00, S 17:00.
+- Pergunta `intervalo_volta`, resposta 13:00.
+- Plantio E 13:00 produz E–S–E–S. As duas vizinhas imediatas são S, portanto a guarda de paridade permite. (`app/chamados/services/materializacao.py:1586–1588`)
+
+Há recusas possíveis mesmo com uma única irmã próxima:
+
+- Vizinha do outro lado, do mesmo tipo, dentro da janela de 12 horas, salvo preenchimento legítimo de furo. (`app/chamados/services/materializacao.py:96–129`, `app/chamados/services/materializacao.py:1586–1588`)
+- Colisão de tipo oposto ou impedimento de competência no escritor da batida. (`app/ponto/registro_batida.py:200–223`)
+- Reutilização de batida do mesmo tipo dentro de 20 minutos, inclusive com alteração do elo de origem. (`app/chamados/juizes.py:241–253`, `app/chamados/services/materializacao.py:1568–1581`, `app/chamados/services/materializacao.py:1745–1749`)
+
+A cura abre efetivamente a porta do lote. Quantas das 50 perguntas chegarão a gravar uma nova batida é [nao verificado].
+
+## 3. BRIEF — LOTE-CONHECE-A-IRMA
+
+**Medida:** 50 perguntas de 27 colaboradores na classe `so_uma_irma`, das quais 43 voltas e 7 saídas. Supera o limiar de 10 colaboradores. Restam 130 conflitos das demais classes. (saída fornecida do anexo `mede.py:24–33`)
+
+**perguntas de lei: 0** (`app/docs/BACKLOG.md:2928`)
+
+### ARQUIVOS
+
+| Arquivo | Trabalho |
+|---|---|
+| `app/chamados/services/validacao.py:1308` | Cura na classificação do conflito. |
+| `app/chamados/services/materializacao.py:137` | Reaproveitar a identidade existente da metade irmã. |
+| `app/chamados/services/validacao.py:1127`, `:1273` | Adequar os textos à exceção decidida. |
+| `app/templates/chamados/partials/_lote_preview.html:14`, `app/templates/chamados/painel_gestao.html:17` | Adequar a descrição do lote ao critério vigente. |
+| `app/chamados/tests/test_fila_validar_lote.py:73` | RED da classificação e prova pela porta. |
+| `app/chamados/tests/test_bug_par_projetado.py:175` | Regressão das guardas do par. |
+
+### LEITORES
+
+- Fila classificada e seleção das referências — `app/chamados/services/validacao.py:1382`.
+- Proposta, contador e prévia — `app/chamados/views_cobrar.py:306`, `:371`, `:384`.
+- Proposta no chat — `app/core/views_ia.py:140`.
+- Fila da mensageria — `app/api/views_mensageria.py:560`.
+- Reclassificação na entrada e sob a trava — `app/chamados/services/validacao.py:1184`, `:1205`.
+
+O comando CLI `validar_classe_a` consome outra classificação, `classificar_resposta_validacao`. (`app/chamados/management/commands/validar_classe_a.py:30–42`)
+
+### ESCRITORES
+
+- Executor comum do lote — `app/chamados/services/validacao.py:1144`.
+- Entradas HTTP, tela e chat — `app/chamados/views_cobrar.py:279`, `:405`, `app/core/views_ia.py:181`.
+- Validação — `app/chamados/services/acoes_disputa.py:13`, `app/chamados/services/validacao.py:165`.
+- Materialização — `app/chamados/services/materializacao.py:2098`, `:1503`.
+- Criação da batida e gravação do elo — `app/ponto/registro_batida.py:171`, `:330`, `app/chamados/services/materializacao.py:1745`.
+
+### DECISÕES
+
+- Só **exatamente uma irmã** sai do conflito. Duas ou mais mantêm o conflito. (`app/docs/BACKLOG.md:2928`)
+- Uma irmã acompanhada de outra batida próxima continua em B. (`app/docs/BACKLOG.md:2928`, `app/chamados/services/validacao.py:1342–1344`)
+- Preservar a janela inclusiva de ±60 minutos, o universo apurável e o instante derivado pelo slot. (`app/chamados/services/validacao.py:1264`, `:1333–1344`, `app/ponto/turnos.py:2992`)
+- Preservar envelope, resposta vigente e demais guardas de validação e escrita. (`app/chamados/services/validacao.py:1328–1340`, `:837–847`)
+
+### TESTES — respostas esperadas da regra [nao verificado]
+
+| Caso | Resultado esperado |
+|---|---|
+| Uma única batida, irmã pela identidade completa | A |
+| Uma irmã na borda de 60 minutos | A |
+| Uma irmã e outra batida próxima | B |
+| Duas irmãs gravadas candidatas | B |
+| Mesmo motivo complementar, outra pausa | B |
+| Motivo complementar, outra disputa ou outro `data_evento` | B |
+| Batida sem `pergunta_origem` | B |
+| Apenas batida retratada | A, cumpridos os demais critérios |
+
+Base da matriz: `app/docs/BACKLOG.md:2928`, `app/chamados/services/materializacao.py:140–162`, `app/ponto/turnos.py:2992–3023`.
+
+Provar também pela porta real:
+
+- Irmã única e paridade correta: validar, gravar a metade faltante e preservar a irmã.
+- Nova batida conflitante entre prévia e execução: recusar na reclassificação.
+- Irmã única, mas paridade ainda quebrada: a guarda recusa o plantio.
+
+(`app/chamados/services/validacao.py:1196–1226`, `app/chamados/services/materializacao.py:1583–1674`)
+
+### CONTRA-EXEMPLOS
+
+Uma irmã pelo elo pode estar gravada com tipo inadequado ou integrar uma sequência ainda quebrada. A exceção do lote admite a pergunta e o escritor conserva sua decisão de paridade. (`app/chamados/services/materializacao.py:1568–1674`)
+
+Testes executados e resultado RED/verde: [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=app/chamados/services/validacao.py:1342, testemunha=app/chamados/services/materializacao.py:140 + app/ponto/models.py:45, RED=app/chamados/tests/test_fila_validar_lote.py:73 (a construir), quem-mais-le=leitores acima, juizes novos=0, padrao=juiz unico. (`app/docs/GLOSSARIO.md:12`)
+
+## 4. Mesma disputa, outro marco
+
+**Conflito verdadeiro para a regra do lote.** Pertencer à mesma disputa é insuficiente para receber a exceção da irmã. A existência de uma duplicata física nesse caso é [nao verificado]. (`app/docs/BACKLOG.md:2928`, `app/chamados/services/materializacao.py:140–162`)
+
+Dois exemplos sintéticos:
+
+- Defeito do classificador: volta às 13:00, única batida próxima S 12:00 da saída da própria pausa.
+- Conflito mantido: volta às 13:00, batida próxima originada da saída de outra instância de pausa da mesma disputa.
+
+(`app/chamados/services/materializacao.py:154–162`)
+
+O caso real da sonda é uma `intervalo_saida` de outubro. PK, horários e instância da outra batida são [nao verificado].
+
+## 5. Dependência de obra viva
+
+**Sim.** O caminho de escrita consome `dia_do_turno_da_batida`, pela determinação da janela de colisão em `registrar_batida`. A obra **DIA-DA-BATIDA-JUIZ-UNICO** está registrada como aberta e unifica essa família de decisões. (`app/ponto/registro_batida.py:54–62`, `app/docs/BACKLOG.md:1929`, `app/docs/RELATO.md:454`)
+
+O classificador já consome `_slot_esperado`, cuja derivação de hora passa pelo plantio existente. (`app/chamados/services/validacao.py:1338`, `app/chamados/juizes.py:417–435`)
 
 ## 20/12 10:18 · sessao 43a7110d8060 · FILA-LIVRE · sonda · origem=Code
 
@@ -1081,206 +1201,4 @@ Mutantes do acusador a eliminar incluem trocar AND por OR, usar `>=180`, compara
 3. DIA resolve entrada única antes dos sítios do motor e integra após INTERVALO (`app/docs/CORTES.md:842-849`).
 4. ATA-PAUSA entra como fatia da DIA se consome a entrada ainda em unificação, conforme a regra expressa `app/docs/CORTES.md:854-855`. O BACKLOG registra ATA interrompida, com DIFF antigo inválido e classe L-084 externa somente registrada em `app/docs/BACKLOG.md:1941`.
 
-## 20/12 09:51 · sessao 484b1066b922 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o desenho e reconferir antes de abrir construtor | onde: bin/sombra.sh:77
-
-## 1. Conferência de E1 a E9
-
-A decisão de redesenhar está amparada pelo corte do LAÇO por classe. A construção permanece suspensa até a conferência do desenho corrigido. (`app/docs/CORTES.md:856-857`, `CLAUDE.md:162-167,214-219`).
-
-| Item | Veredito do desenho | Conferência da origem |
-|---|---|---|
-| E1 | **Vermelho** | Retirar a anotação de dentro da vez cura parte do bloqueio 4. Falta transportar o bruto entre processos, retirar a espera antes do repasse de sinais e tratar a abertura e o fechamento sob trava herdada. `bin/suite.sh:210-223,962-979`, `bin/sombra.sh:77-79`, `bin/sombra_trava.sh:21-38`. |
-| E2 | **Verde com correção de escopo** | Restituir o Bash direto cura os bloqueios 1 e 5, desde que a medida conte somente `LANCADO` e a chamada própria da ACORDA continue registrada na fatia a. `bin/acorda.py:196-229,258-261,270-300`, `bin/codex_admissao.py:295-305`. |
-| E3 | **Vermelho** | Eliminar intervalos temporais é correto. Um caminho declarado antecipadamente ainda pode apontar para recibo velho. Falta estabelecer quais portas efetivamente conhecem o recibo e sua identidade. `bin/registro_job.py:429,518,530-597,681`. |
-| E4 | **Verde na origem do bloqueio 3** | Retirar a escrita auxiliar elimina a segunda operação de disco fora do orçamento. A cobertura das perdas sem rastro continua indeterminada. `bin/registro_job.py:74-91,391-405,616-622`. |
-| E5 | **Verde condicionado** | O isolamento precisa alcançar todas as chamadas e os próprios erros de redirecionamento do Bash. O fallback para FD 2 pode reproduzir o bloqueio 6. `bin/volta_intermediaria.sh:38-57`, `bin/suite_impacto_host.sh:19-33`. |
-| E6 | **Vermelho** | A direção é correta. Faltam o bruto da volta composta, a distinção entre RC do transporte e do executor, e a aplicação da decisão também na API Python. `bin/volta_intermediaria.sh:38-63,117-150`, `bin/suite.sh:701-723,833-857`, `bin/registro_job.py:407-414,727-732`. |
-| E7 | **Vermelho** | A árvore tem dois componentes e a rota remota sai antes da medição VM. A obra também precisa seguir pelo caminho seletivo da volta. `bin/suite.sh:180-195,307-314,668-679,875-876,935-944`. |
-| E8 | **Verde condicionado** | Restaurar o contrato de montagem fecha o bloqueio 9. A prova deslocada precisa exercitar a porta verdadeira, com escritor presente e ausente. `bin/tests/test_suite_impacto_host_mundo.sh:163-218`, `bin/tests/test_registro_job.sh:606-615`. |
-| E9 | **Verde no desenho** | O recuperador existente atende ao caso local. Sua chamada deve anteceder a leitura da medida, dentro do orçamento desta. `bin/registro_job.py:365-389,616-648`. |
-
-Há ainda uma incompatibilidade com o princípio geral de x_1. A entrada `executa`, que permanece na fatia a, segura o nascimento do comando no pipe enquanto publica `rodando` e chama o recuperador. Também acrescenta tratadores de sinais. A retirada desse intermediário da ACORDA resolve apenas um dos seus produtores. O desenho precisa explicitar o encaixe da entrada usada pelos lançadores da sessão. (`bin/registro_job.py:429-518`, `x_3_contrato_atual.md:8-9`).
-
-## 2. E2, E3 e E4 perante o contrato e o aval
-
-### E2 — A ACORDA
-
-Cabe deslocar **o registro dos lançamentos efetuados pela ACORDA** para a fatia b.
-
-A frase que decide é:
-
-> a parte dependente (o lancador e o selo dele) sai da fatia a, espera e puxa a PETREA-CODEX-1212-0945.
-
-(`x_3_contrato_atual.md:14`).
-
-A condição de PRONTO 1 já está explicitamente subordinada à fatia b, em `x_3_contrato_atual.md:11`. O aval preserva o universo inteiro e proíbe mudar o fluxo ou a ordem dos jobs. (`app/docs/CORTES.md:756`).
-
-A chamada da própria ACORDA possui abertura e fechamento independentes do Bash que ela dispara. Sua retirada integral excederia a parte dependente identificada. (`bin/acorda.py:270-300`, `x_3_contrato_atual.md:7,13`).
-
-**Frase corrigida de E2:** restaurar `_executa` e sua chamada ao texto da main. Conservar o registro da passagem própria da ACORDA na fatia a. Os disparos ficam descobertos, um por evento `LANCADO`, até a entrega dependente da fatia b. (`bin/acorda.py:196-229,258-261,270-300`, `bin/rc_sem_colher.py:299-309`).
-
-### E3 — INDETERMINADO
-
-Cabe no contrato. A frase decisiva é:
-
-> Cobertura indeterminada impede declarar PRONTO.
-
-(`x_3_contrato_atual.md:10`).
-
-A mesma linha exige que `r.rc` novo sem registro que o aponte conte como DESCOBERTO. Portanto, INDETERMINADO cabe para associação ambígua ou identidade insuficiente. O recibo comprovadamente sem registro continua DESCOBERTO.
-
-**Frase corrigida de E3:** um recibo cobre a tentativa que comprovadamente o produziu, mediante identidade ou referência conhecida pelo dono no fechamento. Recibo sem vínculo conta como DESCOBERTO. Associação ambígua conta como INDETERMINADO. O horário serve para delimitar a janela da medida. (`x_3_contrato_atual.md:10`, `bin/registro_job.py:530-597`).
-
-### E4 — Arquivo de perdas
-
-A retirada cabe no corte. O contrato exige o comportamento do instrumento, sem exigir esse arquivo auxiliar.
-
-> Toda operacao tem prazo de 2 s, trava inclusa.
-
-(`x_3_contrato_atual.md:30`).
-
-O arquivo atual viola esse orçamento. Sua eliminação resolve a origem específica do bloqueio. (`bin/registro_job.py:74-91,391-405`).
-
-**Frase corrigida de E4:** abertura frustrada com rastro independente conta como DESCOBERTO. Perda sem rastro tem quantidade desconhecida e mantém a cobertura indeterminada. O aviso usa o canal admissível de E5. A medida declara o corte temporal utilizado e a impossibilidade de fechar o censo por si só. (`bin/registro_job.py:616-636`, `x_3_contrato_atual.md:10,30`).
-
-## 3. E1 — Onde termina a trava
-
-### Suite [nao verificado]
-
-O dono da vez é `trava_teste.sh`, que abre o FD 9, adquire o `flock`, executa o comando e marca a devolução da vez no EXIT. (`bin/trava_teste.sh:35-42`).
-
-O Bash de `--na-vez` conhece o bruto em `_NV_RC`. A suite exterior conhece o RC devolvido pela trava, já traduzido. São processos distintos. (`bin/suite.sh:210-223,936-946,962,991-998`).
-
-O fechamento cabe na suite exterior, depois de `_espera_rc` e da leitura de `_RCF`, em `bin/suite.sh:990-998`.
-
-O recorte precisa preservar a função de prontidão de `_RCF`. Atualmente, o laço de repasse de sinais termina quando esse arquivo recebe conteúdo. Antecipar sua escrita durante o `--na-vez` pode antecipar a saída do laço. (`bin/suite.sh:959-979`).
-
-Também é preciso retirar a anotação durável do executor em `bin/suite.sh:964-966`, situada depois do nascimento do filho e antes do repasse de TERM, INT e HUP. A identidade deve ser observada enquanto disponível. A publicação vem depois da vez.
-
-### Sombra
-
-O dono efetivo é o processo que realizou `exec 8>>...`, adquiriu o `flock` e definiu `SOMBRA_TRAVA_ID="$$-$t0"`. A marca `SOMBRA_TRAVA_HERDADA` faz os filhos reutilizarem a trava. (`bin/sombra_trava.sh:21-38`).
-
-| Caminho | Dono e ponto de fechamento |
-|---|---|
-| Sombra direta | O shell de `sombra.sh`, após a operação e a efetiva devolução da trava. Abrange as saídas de `falhou`, o `exit` de `--com-a-sombra` e o epílogo. `bin/sombra.sh:105,592-615,641-652`. |
-| `simular_folha foto` direto | O shell de `simular_folha.sh`, na saída após a foto e seu carimbo. `bin/simular_folha.sh:67-77`. |
-| `simular_folha par` | O shell do `par`, depois das duas fotos e da comparação. `bin/simular_folha.sh:96-101`. |
-| `diff_janela_he_total` | O shell do diff, depois da medição e do carimbo da trava. `bin/diff_janela_he_total.sh:17-22,30-42`. |
-
-O problema adicional está na **abertura** de `sombra.sh:77`. Os chamadores acima já possuem a trava quando entram em `--conferir` ou `--cobre-competencia`. Mover somente o fechamento conserva a escrita sob trava.
-
-Além disso, o pai tentar fechar um ID reservado pelo filho será recusado pela autoridade atual de `registro_job.py:273,297-299,344-359`.
-
-**Frase corrigida de E1:** abertura e fechamento do registro ficam fora da ocupação da trava operacional. A subporta entrega os fatos ao lançador que possui autoridade sobre sua tentativa. Na sombra herdada, a devolução depende do titular efetivo, preservando a posse durante toda a operação. O desenho do repasse e da autoridade das tentativas filhas precisa estar definido antes da construção. (`bin/sombra_trava.sh:4-7,21-38`, `bin/registro_job.py:297-299`).
-
-O repasse completo desses fatos pelos canais atuais, para todos os comandos admitidos por `--com-a-sombra`, está [nao verificado].
-
-## 4. E3 — Recibo disponível em cada porta
-
-| Porta | Fato conhecido no fechamento | Caminho até o registro |
-|---|---|---|
-| Suite VM | Bruto de `--na-vez`, RC final colhido em `_RCF`, árvore medida. `_RCF` é temporário e apagado. `bin/suite.sh:210-223,935-944,990-998`. | Fechamento do ID da suite exterior, em `bin/suite.sh:42-46`. Falta o repasse do bruto. |
-| Suite pista | ID aceito `host:id`, recibo de espera, RC observado, log e decisão da rota. `bin/suite.sh:711-724,735-759,833-857`. | Hoje `anota --pista` e `fecha`. Os IDs aceitos precisam chegar à conclusão mesmo após uma repetição. `bin/registro_job.py:315-333`. |
-| Volta inteira | `OUT.log`, `OUT.porque`, `OUT.fim` e RC composto. `bin/volta_intermediaria.sh:117-150`. | `_JOB_PROVA` pode apontar para `OUT.log` no fechamento. |
-| Volta somente host | Saída da bateria, RC recebido e RC traduzido. `bin/volta_intermediaria.sh:38-63`. | `_job_fecha`, com bruto capturado dentro de `_roda_host`. |
-| Sombra | RC da operação e, em `--rodar`, o caminho do `.out`. `bin/sombra.sh:615,636-652`. | `_job_fecha` atualmente aponta genericamente para a porta. `bin/sombra.sh:67-74`. |
-| Selos de host | RC da bateria e entregas temporárias do MUNDO. `bin/suite_impacto_host.sh:35-85,443-462`. | Fechamento do ID próprio. Os recibos temporários são removidos pela limpeza. `bin/suite_impacto_host.sh:399`. |
-| ACORDA | Recibo que destrava a etapa anterior, caminho do próximo lançador, geração e PID anunciado. `bin/acorda.py:95-114,243-261`. | Registro próprio da passagem. O disparo distinto será registrado na b. |
-| `executa` | RC colhido pelo `waitpid` e referências fornecidas pela sessão. `bin/registro_job.py:505-518,675-683`. | `fecha_porta` → `termina` → `_resultado` → publicação durável. `bin/registro_job.py:335-359,407-414`. |
-
-O `r.rc` da etapa é escrito pelo `lanca.sh` da sessão. As portas internas não recebem automaticamente esse caminho. (`bin/codex_pergunta.sh:101-103`).
-
-O contraexemplo decisivo é `executa --evidencia caminho/r.rc`. A referência pode ser declarada antes da execução e gravada depois, ainda apontando para um recibo deixado por tentativa anterior. (`bin/registro_job.py:429,518,681,713-714`).
-
-Permanecem indeterminados:
-
-- Recibos reutilizados cuja tentativa produtora não foi comprovada.
-- Rastros de pista ou vaga sem identidade suficiente para associação.
-- Perdas sem qualquer fonte independente observável.
-
-(`bin/registro_job.py:530-597,619-620`).
-
-Uma porta direta com estado final e decisão próprios pode ter cobertura pelo seu ID. Exigir universalmente um `r.rc` dessa porta introduziria uma condição impossível para chamadas como `suite --help`. (`bin/suite.sh:252`, `x_3_contrato_atual.md:7-10`).
-
-## 5. E8 — Retorno à main
-
-O produtor da montagem é o helper da árvore do executor. Ele mede a porta da candidata e entrega `.out`, `.rc` e `.sha256`. O leitor da candidata julga esses arquivos. (`bin/suite_impacto_host.sh:443-450`, `bin/tests/test_suite_impacto_host_mundo.sh:174-192`).
-
-### O retorno dos três arquivos
-
-| Arquivo | Volta ao texto anterior apresentado em x_6 | Precisa ficar |
-|---|---|---|
-| `bin/tests/test_suite_impacto_host_mundo.sh` | Retirar segunda variante, importação e inspeção do escritor, marca obrigatória, despacho exclusivo de R18 e chamadas cruzadas ao selo do registro. Linhas 19-24, 106-171, 193-218, 225-227, 408-413, 577-687. | Fotografia da porta, SHA, prova Git real, montagens, fronteira de escrita, RC e saída, teto, limpeza, recusas de entregas inválidas e execução real ao final. Linhas 7-12, 25-105, 113-135, 174-192, 414-426, 689-703. |
-| `bin/tests/test_suite_impacto.py` | Retirar a fixture acrescentada para o registro e o teste de JSON. Restaurar a cópia específica de `vizinhos_da_volta.py`. Linhas 89-91, 117-119, 999-1010. | Teste anterior de host vermelho, diagnóstico, RC, limpeza e demais testes de impacto. Linhas 992-997, 1012 em diante. |
-| `bin/tests/test_volta_intermediaria_rc.sh` | Restaurar `mktemp` com TMPDIR original. Retirar cópia/importação do escritor, guarda específica da sua pasta e contagem de 40 JSON. Linhas 11-37, 171-189. | Matriz anterior de vereditos, RCs e mutantes. Linhas 43-170. |
-
-A volta integral dos hunks desses arquivos está demonstrada pelo diff fornecido. Igualdade independente com o blob da main [nao verificado].
-
-**Condição de segurança da restauração:** qualquer fixture que conserve o escritor disponível precisa conservar o desvio da raiz de registro para o descartável. `raiz_padrao()` prefere a árvore viva quando a variável própria está ausente. (`bin/registro_job.py:59-68`). A prova deslocada fica nas fixtures isoladas do selo próprio. (`bin/tests/test_registro_job.sh:179-198,355-386`).
-
-## 6. Recortes para o brief do construtor
-
-O corte vigente determina que o brief leve os trechos recortados e diga **“comece daqui; explore so o que faltar”**. (`app/docs/CORTES.md:860`).
-
-Os recortes abaixo identificam o encaixe a corrigir após a reconferência.
-
-### Portas
-
-| Arquivo e linhas atuais | Trecho a mudar | Escritores e leitores |
-|---|---|---|
-| `bin/acorda.py:196-218,260` | `comando = [sys.executable, ...]`, `_executa(..., raiz, passo.sha)` | ACORDA escreve argv/GO. Titular lê e lança. Restaurar argv direto do Bash. |
-| `bin/acorda.py:270-300` | `RJ.abre_porta(...)`, `RJ.fecha_porta(...)` | ACORDA fornece fatos da própria passagem. Módulo publica. Adequar E5/E6 e conservar o ID pai. |
-| `bin/suite.sh:42-71` | `_job_fecha`, `_JOB_OBRA`, `abre`, `REGISTRO_SUITE_ID` | Suite exterior fornece declaração e decisão. Subporta herda identidade. |
-| `bin/suite.sh:210-223` | `_JOB_BRUTO=$_NV_RC`, `anota ... --bruto`, tradução 3→1 | Subporta fornece bruto. Suite exterior recebe os fatos após a vez. |
-| `bin/suite.sh:307-314` | `bash ... --somente-host`, `python3 ... vizinhos_da_volta.py` | Suite fornece obra e canal de aviso aos dois caminhos. |
-| `bin/suite.sh:701-723,833-876` | `_rp_executa`, `anota --pista`, `_JOB_BRUTO`, `_JOB_DECISAO` | Rota fornece identidade, bruto observado e decisão. Reiniciar fatos de cada pedido, conservando os IDs aceitos. |
-| `bin/suite.sh:935-998` | `_mede_arvore`, `_RCF`, `anota --executor`, `_espera_rc`, `exit "$_RC_RUN"` | Medidor fornece árvore. Filho fornece RC. Pai colhe fatos e publica depois da devolução da vez. |
-| `bin/volta_intermediaria.sh:19-63` | `_job_fecha`, `_JOB_OBRA`, `aviso_fd`, `_roda_host` | Host fornece saída e RC. Volta traduz e decide. Guardar o bruto antes do `case`. |
-| `bin/volta_intermediaria.sh:96-150` | Chamadas de suite, `testes_rc`, `rc_final`, `_JOB_PROVA` | Ruff e suite fornecem resultados. A volta decide o composto. Preservar `.log`, `.fim` e RC. |
-| `bin/suite_impacto_host.sh:19-33,313,399,459-462` | `REGISTRO_JOB_AVISO_FD:-2`, `abre`, decisão de bwrap e EXIT | Host fornece fatos à conclusão. Volta lê o diagnóstico operacional. |
-| `bin/sombra.sh:68-82,592-652` | `_job_fecha`, `abre`, `trap EXIT`, ramos com trava | Sombra fornece fatos. Titular da trava e dono da tentativa precisam ter o encaixe definido conforme seção 3. |
-
-O trecho original de liberação e os produtores de herança a considerar no desenho são `bin/sombra_trava.sh:21-39`, `bin/simular_folha.sh:67-77,96-101` e `bin/diff_janela_he_total.sh:17-42`.
-
-O caminho seletivo da obra atravessa `bin/vizinhos_da_volta.py:27-33` e `bin/suite_impacto.py:298-306`, com ambiente herdado.
-
-### Escritor único
-
-| Recorte de `bin/registro_job.py` | Trecho atual e destino |
-|---|---|
-| 32-56, 74-91 | `avisa`, `prazo`, `_abertura_perdida`. Eliminar a persistência auxiliar e garantir aviso admissível. |
-| 254-286 | `_referencia`, declaração da reserva. Receber os fatos autorizados da porta. |
-| 315-359 | `anota`, `_resultado`, `termina`. Colher bruto, referências e árvore na conclusão, preservando autoridade e idempotência. |
-| 391-414 | `abre_porta`, `fecha_porta`. Retirar perdas auxiliares e o preenchimento automático de bruto com RC final. |
-| 429-518 | `executa`, pipe de autorização, repasse de sinais e espera. Resolver a incompatibilidade com o princípio de observação de x_1. |
-| 525-614 | `_cobertura`, agrupamento por intervalos, `_perdas`. Retirar as inferências de identidade e o leitor do arquivo eliminado. |
-| 616-663 | `medida`. Recuperar primeiro, ler depois, contar as pendências e declarar o corte da janela. |
-| 675-732 | Argumentos e despachos CLI. Transportar os fatos do fechamento e exigir a decisão para qualquer causa declarada. |
-
-As portas são produtoras dos fatos. O módulo é escritor dos JSON por `_publica_novo` e `_publica`, reutilizando a publicação durável existente. Os leitores são `_le`, `recupera` e `medida`. (`bin/registro_job.py:199-245,374-389,625-648`, `bin/colher_rc.py:66-83`).
-
-### Duas correções adicionais do texto
-
-**E6.** A frase deve aplicar a exigência de decisão tanto à CLI quanto à API Python. Bruto ausente permanece `null`, inclusive quando a decisão da porta é conhecida. Em particular, a ausência comprovada de bwrap continua AMBIENTE com RC 1, enquanto o executor não nasceu. (`bin/registro_job.py:349-351,407-414,727-732`, `bin/suite_impacto_host.sh:313`).
-
-**E7.** A árvore compreende SHA e descrição da medição. O campo atual aceita exclusivamente SHA de 40 caracteres. A declaração deve aproveitar também a foto da pista e distinguir medida anterior à vez de execução reconferida. A obra deve vir do motivo válido, observando que `volta-inteira <base>` tem significado interno. (`bin/registro_job.py:286`, `bin/suite.sh:180-195,205-208,372-377,668-679`).
-
-Há outra omissão contratual na própria declaração. O aval exige comando, e a reserva atual não possui esse campo. A representação segura do comando precisa estar definida, preservando a exclusão de segredos e texto livre. (`app/docs/CORTES.md:756`, `bin/registro_job.py:269-286`, `x_3_contrato_atual.md:30`).
-
-## 7. Mordida dos REDs
-
-| RED | Lacuna do caso enunciado | Correção no selo existente |
-|---|---|---|
-| E1 | Pode passar se a disputa ocorrer fora da escrita bloqueante. R7 usa travas simuladas. | Usar as travas reais em mundo descartável, sincronização por condição observada e casos direto/herdado. Cobrar abertura, fechamento e devolução da vez. `bin/tests/test_registro_job.sh:200-228,454`. |
-| E2 | Igualdade do arquivo inteiro eliminaria o registro próprio da ACORDA. O teste atual verifica apenas o final do argv. | Cobrar argv completo do executor, Bash direto e registro próprio da passagem, inclusive com escritor indisponível. `bin/tests/test_registro_job.sh:263-294,496-532`. |
-| E3 | O relance isolado pode passar se a medida classificar tudo como descoberto. R16 omite dois eventos reais. | Cobrar caso positivo de vínculo único, recibo velho, relance, etapa preparada previamente e os três eventos do produtor. Contagens esperadas distintas. `bin/tests/test_registro_job.sh:552-584`, `bin/acorda.py:258-261`. |
-| E4 | Uma escrita indevida rápida passa pelo teste exclusivamente cronometricado. | Observar chamadas de escrita após expiração do orçamento e cobrar RC preservado, com e sem rastro independente. `bin/tests/test_registro_job.sh:100-117,535-549`. |
-| E5 | O caso atual utiliza FD válido. O RC isoladamente pode esconder saída adulterada. | Forçar indisponibilidade real do canal e conferir RC 1 e diagnóstico original. `bin/tests/test_registro_job.sh:240-246`. |
-| E6 | Os dois contraexemplos deixam passar causa sem decisão e bruto inventado em TERM. | Cobrar tradução 1→71, repetição antes do bruto, causa sem decisão, ausência de executor e preservação do RC operacional. `bin/tests/test_re
-
-[truncado em 20000 de 22338 caracteres]
-
-_5573 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5574 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
