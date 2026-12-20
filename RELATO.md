@@ -1308,6 +1308,14 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 11:09 colhido BO-ROTULO-FILA-DO-LAUDO-J1 construtor_rd1/r.rc (11:08 rc=0): a cura tambem muda a linha de dono unico, em que O que destrava ja segue a oferta vigente (test_os6_botao_do_dia_c5.py:66); nao segue assim
 - 11:09 colhido BO-ROTULO-FILA-DO-LAUDO-J1 recorte_rd1/r.rc (11:08 rc=9): superado, cancelado por mim; PRE-APROVADO (a); media a base porque o commit tinha sido recusado pela forma
 - 11:09 BO-ROTULO-FILA-DO-LAUDO-J1: correcao: os 187 e 348 contam linha sem rotulo por data, nao linha que mostra dono errado; a sonda_45 mede agora quantas tem mais de um dono; abaixo de 10 pessoas = fecha sem obra (ENTRADA-DE-OBRA)
+- 11:13 colhido Q-VIVAS-LEITORES-SEM-JUIZ volta_j1/r.rc (11:12 rc=1): 21084 testes, 1 vermelho, da propria obra (consultas em lote): quatro chamados corrigiveis somem da lista; repete no controle
+- 11:13 colhido Q-VIVAS-LEITORES-SEM-JUIZ recorte_j1/r.rc (11:13 rc=1): controle vermelho no mesmo teste; mutantes restantes cancelados por mim, nao provam nada sem controle verde; PRE-APROVADO (a)
+- 11:13 colhido Q-VIVAS-LEITORES-SEM-JUIZ verif_j1/r.rc (11:13 rc=3): nao aberto; diagnostico em diag_j1 decide se a falha e do lote ou da fixture
+- 11:15 colhido FILA-LIVRE roda_hj068_previsto/r.rc (11:14 rc=124): PREVISTO terminou: item 2 = 1 colaborador, item 3 = zero, abaixo do corte, nao abrem; item 1 = 14 candidatos so por coincidencia de dia, distancia em segundos a medir; HJ-068 estourou 30 min sem imprimir, refeita em 3 partes em roda_hj068_b
+- 11:15 colhido DIA-DA-BATIDA-JUIZ-UNICO laco_jan3/r.rc (11:14 rc=0): DECIDIDO PELA LEI LEI-AKITA 1, 5 e 6 e L-123: continuar | contestavel; o aviso passa a sair so depois do commit, nos dois emissores que o Resolver alcanca; impacto quantitativo do laco [nao verificado]; contrato da jan4 pronto no r.md
+- 11:15 DIA-DA-BATIDA-JUIZ-UNICO: jan4 espera o pouso da INTERVALO-PRE-ASSINALADO-CONTRATO (CORTES.md:847): a f21c reescreve o mesmo bloco do aviso em detectar_ausencias.py
+- 11:15 colhido ABSOLVIDA-PELA-FOLGA rastro_8/r.rc (11:14 rc=0): 7 de 7 casos lidos
+- 11:15 DESPACHO ABSOLVIDA-PELA-FOLGA: leitura_9 -> Codex, qual produtor entrega o dia errado e contrato da fatia
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -15731,6 +15739,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 11:14:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:97fdf7396f (264 car., na trilha privada)
 
 **20/12 11:13:43 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:0c000e7bce (216 car., na trilha privada)
 
