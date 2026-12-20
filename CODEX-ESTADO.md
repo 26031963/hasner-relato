@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 07:54** · publicado em **20/12/2026 07:54** (UTC-3)
+> Ultima resposta processada: **20/12/2026 07:55** · publicado em **20/12/2026 07:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 07:55 · sessao 57614293a6c7 · - · - · origem=Ronald (tmux)
+
+Censo estático concluído e enviado ao agente principal.
+
+- `chamado_destino`: nascimento/reuso e reapontamento, com `SET_NULL` na exclusão. `app/chamados/models.py:3657,3674,4303`; `app/chamados/services/fio.py:1258`.
+- `motivo`: nascimento da pergunta. `app/chamados/models.py:3020,3674`.
+- `materializada_em`: porta do carimbo e descarimbo em lote. `app/chamados/models.py:3796,4001,4107`.
+- `status_local`: transição e nascimento. `app/chamados/models.py:261,337,1037,1070,1196`.
+- Laços análogos no repasse consultam enquanto também escrevem. `app/chamados/services/disputa_emissao.py:1191–1237`.
+
+Leitores detalhados enviados por arquivo. Escritores dinâmicos externos e execução dos selos [nao verificado].
 
 ## 20/12 07:54 · sessao dac1c7435499 · - · - · origem=Ronald (tmux)
 
@@ -1302,24 +1314,4 @@ Leitura x_3 concluída. Encaminhei os scripts de A4, BO e PORTA-TRANCA, as refer
 
 A4 e BO permanecem parcialmente sem número. PORTA-TRANCA, DIAPAGO, JUIZ-NOVO e CORTES seguem as decisões fornecidas em x_4. Nenhum arquivo foi alterado e nenhuma sonda foi executada.
 
-## 20/12 07:27 · sessao 8eb13bb823b8 · - · - · origem=Ronald (tmux)
-
-**x_1 — triagem das sete linhas**
-
-| Linha | Estado | Corte e arquivos |
-|---|---|---|
-| HJ-066 | SEM NUMERO | ≥10 colaboradores efetivamente afetados, sem solução simples. Dois templates de dashboard. Cruza APP-MENSAGENS-MSG-0 (`app/docs/BACKLOG.md:2708,3450`). |
-| HJ-068 | SEM NUMERO | ≥10 colaboradores com divergência comprovada. `chamados/services/fio.py`, `chamados/views.py`, `modal_fio.html`. Ausência de cruzamento [nao verificado]. `app/docs/BACKLOG.md:3451`. |
-| HJ-071 | Decidida | “HJ-071 no app 15 colabs e 21 dias, espera o app ler a palavra do dia (AVAIS.md APP-DESENHA-A-PALAVRA-DO-DIA)”. `app/docs/AVAIS.md:9`, `app/docs/BACKLOG.md:3453`. |
-| HJ-073 | Decidida | 29/161 chamados, 23 colaboradores, cinco supervisores sem ato, 252 sem dia excluídos. Aguarda F0. `app/docs/BACKLOG.md:3454`. |
-| HJ-058 | SEM NUMERO | 3.842 arquivos anômalos informados, associação e origem [nao verificado]. Cura potencial `ponto/services/ausencia.py`, `ponto/views.py`, `api/views.py`. Origem obrigatória e guarda simples preferencial. `app/docs/BACKLOG.md:3459`. |
-| CLOCK | SEM NUMERO | Medir divergências causais em colaboradores e dias; candidatos contrafactuais não satisfazem sozinhos a entrada. Cura na propagação do instante aos juízes donos, conforme os nove caminhos do x_1. `app/docs/BACKLOG.md:3438`, `app/docs/CORTES.md:855`. |
-| LASTRO-GUARDA | Decidida | “LASTRO-GUARDA 0 de 26 tipos ativos sem faixa, 0 ausencias, nao vira obra”. Dado x_4, `app/ponto/services/ausencia.py:1989-2002`. |
-
-Entreguei ao agente principal os corpos das sondas, assinaturas conferidas, referências, campos, limites, medidas de exposição e critérios de corte. Nenhuma sonda foi executada em banco ou motor, e nenhum arquivo foi alterado.
-
-A medida HJ-058 depende do armazenamento verdadeiro montado somente para leitura. O invólucro padrão cria `/app/media` vazio (`bin/sonda_leitura.sh:203`). A ausência de arquivos nesse invólucro não representa produção.
-
-CLOCK exige SOMBRA com conexão somente leitura, chamadas `julgar_celula(apply_=False)` e demais leitores reais, sem executar as portas gravadoras. A prova de dinheiro exportado incorretamente permanece [nao verificado].
-
-_5513 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5514 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
