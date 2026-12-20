@@ -1,7 +1,124 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 14:55** · publicado em **20/12/2026 14:54** (UTC-3)
+> Ultima resposta processada: **20/12/2026 14:57** · publicado em **20/12/2026 14:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 14:57 · sessao 91893532af8f · BUG-ORFAO-COM-PAR · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: absorver como fatia da DIA-DA-BATIDA-JUIZ-UNICO e provar a corrida da emissão | onde: app/docs/CORTES.md:854-857
+
+## 1. Completude da sonda
+
+**Sim, pelo envelope recebido.** `completa=1`, zero erros, zero interrupções, 115,69 segundos. Foram consultadas 35.314 perguntas e medidas 7.918 vivas pelo C6. `app/chamados/juizes.py:936-977,1595-1679`.
+
+Dos 770 colaboradores consultados, 496 tiveram geometria medida. O motivo da exclusão dos outros 274 e a implementação de `sonda.py` estão [nao verificado].
+
+Qualquer erro ou estouro de prazo que interrompesse a cobertura invalidaria a afirmação de total completo e eventual conclusão de impacto zero ou abaixo do limiar. Os casos individualmente comprovados continuariam sendo um limite inferior. `CLAUDE.md:233-238`.
+
+## 2. Impacto
+
+Números das respectivas chaves do envelope.
+
+| Medida | Perguntas | Colabs | Colab-dias | Datas distintas |
+|---|---:|---:|---:|---:|
+| Indevida comprovada | **59** | **31** | **59** | 43 |
+| Candidata por PK único do contexto | 10 | 7 | 10 | 9 |
+| Ambíguas | 3.720 | 419 | 3.720 | 121 |
+| Dia contendo algum par, limite geométrico | 404 | 138 | 404 | 111 |
+
+A associação particular utiliza a identidade da entrada pelo C8. O contexto agregado fornece candidatos cuja identidade histórica permanece [nao verificado]. `app/chamados/juizes.py:2457-2465`, `app/chamados/services/disputa_emissao.py:261-293`.
+
+Há ainda uma cobrança cuja entrada está fechada, mas cujo dia contém outra entrada aberta. A sonda conservadora excluiu esse caso das 59 comprovadas. `app/ponto/turnos.py:1864-1880`.
+
+Os 10 candidatos são compatíveis com a decomposição das 3.720 ambíguas. A interseção individual dos conjuntos está [nao verificado]. Nenhuma dessas medidas foi somada.
+
+## 3. Nascimento nos últimos 14 dias
+
+Das 868 perguntas `orfao_14h` nascidas no período, 17 pertencem ao conjunto comprovado.
+
+| Cronologia das 17 | Perguntas |
+|---|---:|
+| Saída registrada antes do nascimento, demonstradas | 0 |
+| Saída registrada depois do nascimento | 2 |
+| Cronologia indeterminada | 15 |
+
+O zero é a quantidade demonstrada por exclusão das duas categorias informadas. A quantidade real que nasceu com a saída registrada está [nao verificado].
+
+A auditoria identifica o nascimento e `Batida.criado_em` permite comparar os registros. A ordem dos commits e a geometria no nascimento estão [nao verificado]. `app/chamados/models.py:3685-3699`, `app/ponto/models.py:27,84`.
+
+## 4. Porta existente
+
+**Uma das 59** recebe `encerra` pelo juiz existente, segundo o envelope. Seu encerramento efetivo na próxima passagem depende de evento disponível e releitura favorável [nao verificado]. `app/chamados/reconciliador.py:1372-1418,1464-1481`.
+
+Sobram **58 perguntas** sem esse veredito no corte medido.
+
+- 15 com célula e lâmpada acesa.
+- 43 com célula e lâmpada apagada.
+
+A quantidade adicional encerrável pelas demais portas está [nao verificado]. `app/chamados/reconciliador.py:1868-1880`.
+
+## 5. Entrada da obra
+
+Impacto comprovado por empresa e competência, conforme envelope e juiz K6. `app/folha/export.py:668-708`.
+
+| Empresa | Comp. | Colabs | Colab-dias | Minutos brutos dos pares | Entregue |
+|---|---|---:|---:|---:|---|
+| 2 | 09/26 | 14 | 24 | 6.136,43 | Sim |
+| 2 | 10/26 | 6 | 6 | 1.236,28 | Não |
+| 2 | 11/26 | 2 | 2 | 891,31 | Não |
+| 2 | 12/26 | 10 | 19 | 10.048,77 | Não |
+| 3 | 10/26 | 2 | 4 | 1.266,60 | Não |
+| 3 | 11/26 | 3 | 3 | 557,59 | Não |
+| 3 | 12/26 | 1 | 1 | 779,46 | Não |
+
+Dinheiro errado exportado [nao verificado]. Os minutos medem a extensão bruta dos pares.
+
+**DECIDIDO PELA LEI ENTRADA-DE-OBRA + LACO-MEDE-IMPACTO: vira fatia da DIA-DA-BATIDA-JUIZ-UNICO | contestavel.**
+
+- **Já faz?** Parcialmente, pois a porta da lâmpada alcança uma das comprovadas. `app/chamados/reconciliador.py:1372-1418`.
+- **Quanto afeta?** 31 colaboradores, dos quais 14 em competência entregue. Supera o limiar de dez. `CLAUDE.md:233-238`, `app/docs/CORTES.md:744`.
+- **Cabe na origem?** Sim, na alimentação histórica do pareador consumido pelo emissor. `app/ponto/utils_turno_orfao.py:20-31`.
+- **Depende de juiz em obra?** Sim. A entrada única pertence à DIA. `app/docs/BACKLOG.md:1929`, `app/docs/CORTES.md:854-857`.
+
+## 6. Contrato da fatia
+
+1. Emissor e consumidores de órfão utilizam a entrada histórica de `turnos_do_colab`. `app/ponto/turnos.py:1864-1880`.
+2. A cobrança respeita a identidade particular da entrada e a geometria julgada. `app/chamados/juizes.py:2457-2465`.
+3. Emissão e batida concorrentes garantem reavaliação após o último commit pela porta existente. `app/ponto/signals.py:245-257`, `app/chamados/signals.py:272-280`.
+4. Releitura serializada pelo colaborador, inclusive nos casos sem célula. `app/chamados/reconciliador.py:1699-1706,1868-1880`.
+5. Preservar resposta humana, teto temporal, competência entregue e disponibilidade da batida de chão. `app/chamados/reconciliador.py:1372-1418`, `CLAUDE.md:118-121`.
+
+**REDs exigidos**
+
+- Caso 52340, par noturno existente impede a emissão indevida. `app/docs/BACKLOG.md:3448`.
+- Outra entrada realmente aberta no mesmo dia conserva sua cobrança legítima. `app/ponto/utils_turno_orfao.py:31-42`.
+- Corrida com e sem célula, nas duas ordens de commit, termina sem a cobrança indevida viva. `app/chamados/reconciliador.py:726-738,1773-1798`.
+- Repetição da reavaliação preserva idempotência, resposta humana e competência entregue. `app/chamados/reconciliador.py:1426-1437`, `app/folha/export.py:668-708`.
+
+A reprodução concorrente e a suficiência das portas atuais para todos os casos residuais permanecem [nao verificado]. Esse é o bloqueio do PRONTO preventivo. O passivo segue para conferência do DP pela L-099. `CLAUDE.md:163-172`.
+
+Nenhum arquivo criado, editado ou apagado.
+
+## 20/12 14:57 · sessao 1fd02ae5f52c · O38 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: resolver conflito entre D5 e as assercoes existentes | onde: app/chamados/tests/test_validar_diz_o_desfecho.py:208
+
+**Parei conforme a regra expressa do brief.**
+
+O teste `test_RED_lote_conta_gravada_com_irma_recusada` exige simultaneamente: [nao verificado]
+
+- Uma pergunta validada.
+- `nao_gravados == []`.
+- `recusados == []`.
+- Uma batida criada e a irmã recusada por `COMPETENCIA_APROVADA`.
+
+`app/chamados/tests/test_validar_diz_o_desfecho.py:202–213`
+
+D5 exige apresentar essa recusa no recibo. O template atual somente apresenta motivos pelas duas listas que o teste exige vazias. `app/templates/chamados/partials/_lote_preview.html:7–9`
+
+Preservar ambas as asserções mediante uma chave adicional de avisos exigiria também alterar esse template, que está fora da lista autorizada.
+
+**Entrega interrompida nesse conflito.** Nenhum arquivo alterado. D1–D8, T1–T7, REDs e mutantes permanecem [nao verificado].
 
 ## 20/12 14:55 · sessao e51146cac1f0 · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
 
@@ -2416,192 +2533,4 @@ O saldo segue o destino previsto no PRINCIPIO. O pouso depende da cura do bloque
 
 Relatório exclusivamente por leitura. Confirmação independente do hash, execução de testes e alterações efetivas em produção [nao verificado]. [nao verificado]
 
-## 20/12 14:41 · sessao 00273a024d09 · Q-VIVAS-LEITORES-SEM-JUIZ · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code encaminhar a incompatibilidade D5 e certificar os REDs | onde: app/chamados/services/carga_pergunta_viva.py:143
-
-## 1. Entrega
-
-D1, D2, D3 e D8 implementadas nos quatro arquivos autorizados. D4 permanece bloqueada pela incompatibilidade prevista em D5.
-
-A sintaxe Python dos quatro arquivos passou na compilação em memória. O `git diff --check` passou. Suíte, REDs executados e mutantes executados [nao verificado]. [nao verificado]
-
-## 2. Conferência dos bloqueios
-
-| Bloqueio | Constatação | Resultado da construção |
-|---|---|---|
-| 1 | A seleção inicial excluía conversas sem destino, apesar da âncora existente em `fio.py:117-118`. | Curado em `janela_colab.py:74-94`. |
-| 2 | O caminho de correção perdia o parâmetro `hoje`. | Curado em `models.py:2700-2706`, `fio.py:226-237` e `janela_colab.py:103`. |
-| 3 | A falta e a materialização ainda recorriam a consultas avulsas. | Confirmado em `juizes.py:1667-1687` e `escala/servico_jornada.py:349-351`. Parada D5. |
-
-## 3. Impedimento de D5
-
-A carga existente representa a tranca por `(colaborador_id, data_evento)`. O juiz avulso distingue dois significados de `data_evento`.
-
-| Pergunta sem resposta e sem carimbo | C6 avulso | C6 com carga, estando o dia trancado |
-|---|---|---|
-| Pergunta de fato | Morta | Morta |
-| Conversa do mesmo colaborador, na mesma data civil | Viva | Morta |
-
-Fundamento:
-
-- `app/chamados/models.py:3443-3452` grava a data civil da conversa.
-- `app/chamados/juizes.py:346-350,1111-1114` exclui a conversa da tranca do dia de turno.
-- `app/chamados/services/carga_pergunta_viva.py:88,143-144` consulta a mesma chave para ambas.
-- `app/chamados/services/competencia_trancada.py:140-143` confirma expressamente a exclusão da conversa pela autoridade existente.
-
-A retirada dessa chave da carga também alteraria o resultado da pergunta de fato. O selo existente `test_RED_tranca_nao_le_o_dia_civil_da_conversa`, em `app/chamados/tests/test_e1_v9.py:421`, já documenta essa distinção.
-
-Há ainda o contrato de instante obrigatório da carga em `app/escala/servico_jornada.py:291-293` e `app/chamados/juizes.py:949-963`.
-
-Conforme D5, a integração integral da carga, a comparação D6 e o novo teste D7(e) ficam pendentes. [nao verificado]
-
-## 4. Decisões e implementação
-
-| Decisão | Arquivo:linha | Estado |
-|---|---|---|
-| D1 | [janela_colab.py:84](app/chamados/services/janela_colab.py:84) | Perguntas agrupadas pela âncora canônica `chamado_que_lista`. |
-| D2 | [janela_colab.py:74](app/chamados/services/janela_colab.py:74) | Exceção delimitada por `q_vivas` com destino explícito. |
-| D3 | [models.py:2700](app/chamados/models.py:2700), [fio.py:226](app/chamados/services/fio.py:226) | Propagação de `hoje` até o C6 da correção. |
-| D4 | `janela_colab.py:86-103` | Perguntas, decisões e tranca compartilhadas. Carga integral bloqueada. |
-| D5 | `carga_pergunta_viva.py:143-144` | Parada aplicada. | [nao verificado]
-| D6 | `carga_pergunta_viva.py:143-144` | Pendente pelo impedimento demonstrado. |
-| D7 | [test_c1_janela_colab.py:230](app/chamados/tests/test_c1_janela_colab.py:230) | Casos (a) a (d) escritos. Caso (e) pendente. |
-| D8 | [janela_colab.py:1](app/chamados/services/janela_colab.py:1) | Docstring corrigido. |
-
-## 5. Testes e motivo do RED [nao verificado]
-
-Todos em `app/chamados/tests/test_c1_janela_colab.py`.
-
-| Linha | Regra provada |
-|---|---|
-| 49 | Janela conforme configuração da empresa. |
-| 58 | Chamado antigo sem candidata fica fora. |
-| 67 | Arquivado dentro da janela fica fora. |
-| 74 | Isolamento por colaborador. |
-| 126 | Encerrado com pergunta morta vai para Arquivados. |
-| 139 | Pergunta viva preserva a inclusão e recebe `hoje`. |
-| 151 | Chamado antigo aberto permanece. |
-| 158 | Correção disponível, limite de reaberturas, eleição e universo da disputa. |
-| 188 | Chamado dentro da janela dispensa o C6. |
-| 196 | Igualdade de consultas nos lotes existentes de dois e dez chamados. |
-| **262** | **D7(a).** Conversa viva do container preserva o chamado fechado. |
-| **272** | **D7(b).** Conversa morta, com disputa fechada, deixa o chamado sair. |
-| **292** | **D7(c).** Conversa sem destino, sozinha, não cria uma candidata. |
-| **306** | **D7(d).** Correção varia com o `hoje` recebido. |
-
-O teste D7(a) percorre `acao_reabrir_disputa_admin`, com a recusa real da reabertura por premissa regularizada, e confere a conversa criada no cartão. Também verifica a inclusão com o limite de correções esgotado. Na base, a primeira inclusão da linha 266 falha porque a conversa não participa da triagem e impede a correção. [nao verificado]
-
-O D7(d) congela o relógio em 20/12/2026 e passa 20/01/2027 ao seletor. A asserção da linha 333 deve falhar na base porque o caminho da correção volta a julgar pela data do relógio.
-
-Esses são os motivos esperados por inspeção. A execução permanece [nao verificado].
-
-## 6. Mutantes propostos
-
-As referências de testes abaixo são de `test_c1_janela_colab.py`. Todas as mordidas são esperadas por inspeção [nao verificado]. [nao verificado]
-
-| Arquivo e linha | Troca literal | Teste que deve matar | [nao verificado]
-|---|---|---|
-| `janela_colab.py:79` | `if status in ENCERRADOS:` → `if False:` | 126 |
-| `janela_colab.py:94` | `if fio_vivo(ps, hoje=hoje)` → `if False` | 139 |
-| `janela_colab.py:79` | `if status in ENCERRADOS:` → `if True:` | 151 |
-| `janela_colab.py:103` | `d.permite_correcao_no_cartao(por_chamado[pk], hoje=hoje)` → `False` | 158 |
-| `janela_colab.py:103` | A mesma chamada → `True` | 172 |
-| `janela_colab.py:74` | `chamados.exclude(janela).filter` → `chamados.filter` | 188 |
-| `janela_colab.py:90` | Remover `.prefetch_related('decisoes')` | 228 |
-| `janela_colab.py:94` | `fio_vivo(ps, hoje=hoje)` → `fio_vivo(ps)` | 149 |
-| `janela_colab.py:100` | `disputas_do_chamado_em_lote(sem_acao, abertas_por_container=abertas_por_container)` → `{pk: por_chamado[pk][0].disputa for pk in sem_acao}` | 176 |
-| `janela_colab.py:86` | `list(perguntas.filter(` → `list(perguntas.filter(PerguntaDisputa.q_vivas(),` | 186 |
-| `janela_colab.py:88` | `Q(chamado_destino__isnull=True, disputa__chamado_id__in=encerrados)` → `Q(pk__in=[])` | 269 |
-| `janela_colab.py:94` | `if fio_vivo(ps, hoje=hoje)` → `if fio_vivo(ps, hoje=hoje) or any(p.conversa for p in ps)` | 289 |
-| `janela_colab.py:103` | Remover `, hoje=hoje` | 333 |
-| `models.py:2706` | Remover `, hoje=hoje` da chamada de `aguarda_o_colaborador` | 333 |
-| `fio.py:237` | Remover `, hoje=hoje` da chamada de `fio_vivo` | 333 |
-
-**Mutante da ampliação indevida de candidatas, D2.** Em `janela_colab.py:74-75`, substituir
-
-```python
-candidatas = chamados.exclude(janela).filter(pk__in=perguntas.filter(
-    PerguntaDisputa.q_vivas()).values('chamado_destino_id'))
-```
-
-por
-
-```python
-candidatas = chamados.exclude(janela).filter(
-    Q(pk__in=perguntas.filter(PerguntaDisputa.q_vivas()).values('chamado_destino_id')) |
-    Q(pk__in=perguntas.filter(
-        PerguntaDisputa.q_vivas(), chamado_destino__isnull=True
-    ).values('disputa__chamado_id')))
-```
-
-Deve morrer na asserção da linha 303.
-
-## 7. Contagem de consultas
-
-Estimativa estática, com empresa carregada, competência única sem tranca e uma avaliação do queryset devolvido.
-
-| Caso | Consultas esperadas |
-|---|---:|
-| Nenhuma candidata | 2 |
-| Candidatas somente em chamados não encerrados | 2 |
-| Encerrado com pergunta viva, degrau barato | 5 |
-| Encerrado morto, disputa fechada | 7 |
-| Encerrado corrigível por disputa própria | 6 |
-| D7(a), conversa viva | 5 |
-| D7(b), conversa morta e disputa fechada | 7 |
-| D7(c), sem candidata explícita | 2 |
-| D7(d), janeiro | 6 |
-| Lote existente de dois chamados | 7 |
-| Lote existente de dez chamados | 7 |
-
-Fundamento em `janela_colab.py:74-105`, `juizes.py:1197-1218`, `fio.py:140-182` e `models.py:5038`. Uma FK de empresa fria pode acrescentar uma consulta.
-
-No caso pendente D7(e), permanece o custo avulso da falta. Dois versus dez chamados, todos alcançando esse degrau, implicam pelo menos duas versus dez consultas de ausência, além das consultas de vínculo e turnos. `escala/servico_jornada.py:349-405`.
-
-Contagens executadas e custo das rotas completas [nao verificado].
-
-## 8. Leitores
-
-| Leitor | Efeito |
-|---|---|
-| `api/views.py:995` | Recebe o seletor com a proteção da conversa ancorada. |
-| `fio.py:462` | Preserva na lista do colaborador o chamado do contraexemplo. |
-| `views.py:233-240` | Preserva a porta de resposta no detalhe. |
-| `views_arquivar.py:207-209` | Arquivados continua sendo o complemento da lista. |
-| `auditar_invariantes_chamados.py:527-548` | Conserva a exigência de destino explícito para o I6. |
-| `relatorios_disputa.py:28` | Continua usando o parâmetro temporal padrão. |
-| `fio.py:602` | Continua usando o parâmetro temporal padrão. |
-| `api/views.py:2461` | Lê `consulta_do_app`, conforme a correção do docstring. |
-
-Ocorrência dos contraexemplos na produção e impacto quantitativo [nao verificado].
-
-`LEI-AKITA: origem=app/chamados/services/janela_colab.py:74, testemunha=chamados.juizes.pergunta_viva, RED=app/chamados/tests/test_c1_janela_colab.py:262, quem-mais-le=api/views.py, services/fio.py, views.py, views_arquivar.py, auditar_invariantes_chamados.py e relatorios_disputa.py, juizes novos=0, padrao=juiz unico`
-
-A certificação do Code e do opus permanece pendente.
-
-## 20/12 14:40 · sessao f51cffe932ba · - · - · origem=Ronald (tmux)
-
-**A janela concorrente continua aberta na main.** A emissão toma Colaborador antes de agregar a disputa e gerar perguntas, mas a criação da Batida não toma essa trava antes do INSERT. Uma releitura imediatamente anterior à pergunta apenas reduz a janela. `app/chamados/services/disputa_emissao.py:704-775`, `app/ponto/registro_batida.py:222-229`.
-
-A cura preventiva precisa passar o envelope corrente às duas vias da emissão. `perguntar_entradas_pendentes` atualmente recolhe PKs do contexto agregado, inclusive antigos, converte-os em dias, consulta `classificar_falta` e gera perguntas. `gerar_perguntas_disputa` já aceita envelope transitório. A prevenção deve preservar a distinção entre a entrada denunciada e outros fatos legítimos do mesmo motivo e dia. `app/chamados/services/disputa_emissao.py:261-306`, `:310-326`, `:358-457`.
-
-O registro de chão dispara a reavaliação depois dos receivers do núcleo e cartório. Ela tenta absolvição pela célula, reata órfãs e retrata chamados de premissa morta. Contudo, a absolvição faz uma consulta de existência antes de adquirir Colaborador. Uma pergunta ainda não nascida pode escapar dessa passada. `app/ponto/signals.py:245-257`, `app/chamados/reconciliador.py:726-738`, `:1848-1878`.
-
-O evento da célula também encerra órfãs pelo próprio marco, C6 e teto temporal. Sem célula, o juiz da lâmpada devolve `None`. A via `sem_turno_aberto` exige que a pergunta já esteja morta pelo C6. A cobertura automática universal da corrida e do passivo sem célula permanece [nao verificado]. `app/chamados/reconciliador.py:343-419`, `:1372-1418`, `:1426-1436`, `:1456-1512`, `app/chamados/juizes.py:1004-1033`, `:1650-1679`.
-
-REDs para a construção, ainda sem execução [nao verificado]:
-
-| Caso | Resultado exigido |
-|---|---|
-| Par noturno | A entrada fechada pela autoridade histórica não gera cobrança de órfão. `CLAUDE.md:133-140` |
-| Duas entradas no dia | A fechada não suprime B legitimamente aberta. `app/ponto/utils_turno_orfao.py:31-42` |
-| Saída antes do nascimento | Pausar emissão após leitura, confirmar saída em outra conexão, exigir prevenção ou convergência pela porta existente. A garantia integral está [nao verificado]. `app/ponto/registro_batida.py:222-229`, `app/chamados/reconciliador.py:726-738` |
-| Saída depois do nascimento | Exigir reavaliação pela ata e decisão correspondente da autoridade. `app/ponto/signals.py:245-257`, `app/chamados/reconciliador.py:1372-1418` |
-| Entrada retratada | Excluir do universo de apuração. `CLAUDE.md:133-140` |
-| Pergunta sem célula | Preservar pergunta cuja premissa particular segue sem testemunha e encaminhar passivo identificado ao DP. `app/chamados/juizes.py:1004-1033`, `:1678-1679` |
-| Competência exportada | Comparar pergunta, disputa, chamado, célula e decisões antes/depois. A tranca retira vitalidade pela leitura, sem absolver ou plantar batida. `app/chamados/juizes.py:1599-1613`, `CLAUDE.md:162-172` |
-
-Leitura integralmente sem escrita, dentro da quota de 19 comandos.
-
-_5691 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5693 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
