@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 17:37** · publicado em **20/12/2026 17:37** (UTC-3)
+> Ultima resposta processada: **20/12/2026 17:52** · publicado em **20/12/2026 17:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 17:52 · sessao 7fc4f8526930 · REABRIR-QUESTIONARIO-DESTRUTIVO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 5 | proximo: fechar a compatibilidade de imports e comprovar o RED do relogio | onde: app/chamados/templatetags/chamados_tags.py:265
+
+### 1. Bloqueios do laço anterior
+
+- **B1 fechado na origem.** No cenário T2/T1, A tem texto residual, mas a composta está pendente. Com A morta e B respondida, somente B entra nas corrigíveis. Se estiver apenas A, a contagem residual produz a recusa correta. `app/chamados/juizes.py:1967-1971`, `app/chamados/views.py:1492-1499`.
+- **B2 fechado no código.** O congelamento abrange a classe inteira. O teste exige prazo inicial e prazo renovado por igualdade. `app/chamados/tests/test_recobrar_questionario.py:39-43,96-105`.
+
+### 2. Bloqueios restantes
+
+**BLOQUEIA 1 — Regressão de deploy, classe incompatibilidade entre módulos.** Um worker antigo pode carregar `acoes_disputa` por POST nativo, devolver redirect e carregar posteriormente o módulo novo de tags. O import tardio de `pendentes_a_cobrar` encontra o módulo antigo sem esse símbolo e falha. A inversão do contrato da tag para retorno inteiro resolve a compatibilidade dos templates, mas o teste substitui somente a tag. Incidência efetiva em produção [nao verificado]. Lei do deploy e PRINCÍPIO. `bin/deploy.sh:2-14`, `app/chamados/views.py:1438-1440,1467`, `app/chamados/templatetags/chamados_tags.py:258,265`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:100-126`, `CLAUDE.md:162-167`.
+
+**BLOQUEIA 2 — Entrega obrigatória de prova, classe RED sem mordida evidenciada.** O placar não apresenta a falha de `test_MORDE_a_recobranca_renova_o_prazo` ao retirar o congelamento. A inteira verde demonstra o controle positivo. O vermelho específico exigido pelo laço permanece [nao verificado]. LEI-AKITA 5. `CLAUDE.md:22-23`, `app/chamados/tests/test_recobrar_questionario.py:42,99-105`, `x_4_placar.txt:1-18`.
+
+### 3. Leitores e legitimidade
+
+| Estado | Resultado do seletor novo |
+|---|---|
+| Resposta retirada pelo ato, coluna respondida | Excluída. |
+| Trilha vazia, coluna com par íntegro | Conservada pela síntese do passivo. |
+| Resposta sem ato correspondente | Conservada se vigente na redução. |
+| Ato vigente, texto presente, coluna sem instante | Passa pela composta. Produtor desse meio-par em produção [nao verificado]. |
+
+`app/chamados/models.py:4980-4998,5038-5075,5150-5163`, `app/chamados/juizes.py:1967-1971`.
+
+Modal, detalhe e POST da supervisão recebem o seletor corrigido. HTML e API do colaborador herdam a exclusão pela porta do domínio. A API devolve 400 quando falta resposta corrigível. `app/chamados/templatetags/chamados_tags.py:258-278`, `app/chamados/models.py:2781-2813`, `app/chamados/views.py:1375,1473-1479`, `app/api/views.py:2649-2661`.
+
+A inversão da rq7 preserva a recusa do C1 e exige contador zero, foto idêntica e atos intactos. O controle existente produz resposta posterior à reabertura e uma segunda reabertura legítima. `app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:241-264`, `app/chamados/tests/test_saida_noturna_c56_ancora.py:169-187`.
+
+### 4. Travas e escritores
+
+- Supervisão relê eleição, dono, pendentes e corrigíveis sob C→D→Ch. Colaborador relê fechamento, contador, disponibilidade e interseção das corrigíveis. `app/chamados/services/acoes_disputa.py:136-148`, `app/chamados/models.py:2788-2819`.
+- Resposta e atos são gravados pelo serviço de resposta. A retirada fotografa e limpa pelo escritor único. Materialização e via passam pelas portas do modelo. `app/chamados/services/disputa_emissao.py:1700-1740,1834-1892`, `app/chamados/models.py:3802,4067-4103`.
+- Situação cadastral é gravada pelo desligamento e consultada novamente pelo escritor de reabertura. A tranca é publicada pelo fechamento, com memo do juiz condicionado à aquisição da trava. `app/colaboradores/services/desligamento.py:230-250`, `app/chamados/services/disputa_emissao.py:1850-1855`, `app/ponto/services/fechamento.py:1771-1823`, `app/chamados/juizes.py:1234-1290`.
+- A recobrança de produção tem um chamador, dentro do `atomic`. O token é lido pelo envio e o prazo gravado pela sua porta. Censo exaustivo dos demais escritores cadastrais [nao verificado]. `app/chamados/views.py:1472-1499`, `app/chamados/fcm_utils.py:101-106`, `app/chamados/models.py:627-643`.
+
+### 5. Mordida e produção
+
+RED7, N1 e N2 apresentam falhas compatíveis com os contraexemplos de seleção e contagem residual. M1–M4 atingem precedência, vitalidade, cobrança e escritor zero. M5–M6 atingem carga e cache. M7–M9 atingem leitura composta e disputa preterida. M10–M12 atingem FCM e contrato de render. M13 atinge a preservação das corrigíveis. A causa exata de cada morte, especialmente os erros de M8, M11 e do RED integral, fica [nao verificado] sem as mutações literais e os tracebacks. `x_4_placar.txt:2-18`.
+
+Inteira fornecida: 20.970 testes, zero vermelhos, Ruff zero. `x_5_volta.txt:1`. [nao verificado]
+
+O controle da validada sem materialização reproduz o predicado das 45 perguntas em 18 colaboradores e prova a preservação seguida de reabertura legítima. A sonda encontrou zero divergências booleanas ato × coluna e 311 disputas mistas. Dano financeiro efetivo [nao verificado]. `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:387-411`, `mede.py:14-28` (anexo).
+
+### 6. Fila preservada do laço
+
+- **F1:** mensagem de disputa sem perguntas quando todas estão respondidas e protegidas. `app/chamados/views.py:1499`.
+- **F2:** residual de desligado com pergunta pendente viva. Produtor normal [nao verificado]. `app/chamados/services/acoes_disputa.py:114-118`.
+- **F3:** troca de uma corrigível por outra mantendo a quantidade anunciada. `app/chamados/views.py:1473-1478`.
+- **F4:** push enviado antes de eventual falha na gravação do prazo. Ocorrência [nao verificado]. `app/chamados/services/disputa_emissao.py:2015-2028`.
+- **F5:** reabertura integral anuncia notificação mesmo sem token. `app/chamados/views.py:1508-1521`, `app/chamados/fcm_utils.py:104-106`.
+
+Verificação somente por leitura. Excedi o teto solicitado de comandos durante o censo. Execução independente dos testes [nao verificado]. [nao verificado]
 
 ## 20/12 17:37 · sessao 9959d32c3a57 · MAPA-TRAVAS · leitura · origem=Code
 
@@ -1782,17 +1837,4 @@ Leitura concluída em três comandos, sem escrita.
 
 `CLAUDE.md` está na raiz da cópia. `app/docs/CLAUDE.md` não foi encontrado.
 
-## 20/12 17:06 · sessao 2486063561f5 · - · - · origem=Ronald (tmux)
-
-- **Autoridade:** `dia_encerrado` é o juiz único, cuja resposta resulta do turno vivo e da passagem do fim previsto. Sem previsto, não afirma encerramento. O carregador `dias_encerrados` resolve a janela usando o mesmo predicado e uma carga de turnos e vínculos por colaborador. `app/ponto/turnos.py:2001-2046`, `2074-2143`.
-- **Defeito confirmado:** `_furos_encerrados` consulta somente os dias presentes em `datas_falta`, exclui isentos e descarta os dias ainda sem encerramento afirmado. O próprio código registra a dívida. `app/ponto/services/fechamento.py:447-502`.
-- **Proposta:** usar o mapa de encerramento da janela inteira, compor o resultado diário de furo na origem e entregá-lo ao escritor. Preservar `coletar_furos` como lista filtrada para o backfill existente. `app/ponto/turnos.py:2094-2143`, `app/ponto/services/fechamento.py:684-696`.
-- **Escrita normal:** a assinatura é atualmente por colaborador, e a linha recebe `None` ou o resultado de pertinência à lista. Somente linhas já determinadas pela lavratura recebem o campo. A linha de ajuste é separada. A substituição é atômica. `app/ponto/services/dia_pago.py:160-185`, `372-396`.
-- **Autocorreção:** prevista pelo desenho de lavratura diária. A execução real da próxima corrida e a distribuição das 328 linhas entre estados temporários e estados dependentes de novos fatos permanecem [nao verificado]. `app/ponto/services/fechamento.py:481-485`, `app/ponto/turnos.py:2049-2058`.
-- **Vigia:** `lavratura_sem_furo` sinaliza qualquer linha diária nula, sustentado pela premissa atual de nulidade uniforme por competência. O contrato futuro precisa distinguir falta de apuração da resposta diária legítima `None`. `app/ponto/services/dia_pago.py:656-679`.
-- **Exportada:** `apurar_furo_da_exportada` altera somente linhas nulas existentes, atribui `True` ou `False`, grava carimbo e trilha. `retratar_exportada` escreve três campos da grade e pode criar a linha ausente. Ambas são portas históricas distintas. `app/ponto/services/dia_pago.py:491-570`, `682-774`.
-- **Dinheiro:** o campo de furo fica fora de rubricas e somatórios. A alteração isolada do contrato diário dispensa uma relavração extraordinária da competência entregue. `app/ponto/services/dia_pago.py:174-185`, `693-703`.
-
-Quatro comandos de leitura utilizados. Segundo call site exato e implementação do cron diário [nao verificado].
-
-_5819 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5820 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

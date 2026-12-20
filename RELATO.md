@@ -665,6 +665,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 17:46 retomada pelo "segue" do Ronald: CLEAR do topo RESPONDIDA; rc_sem_colher rc 3 so pelo O38 volta_dz7
 - 17:46 colhido O38 volta_dz7/r.rc (17:44 rc=0): 21011 testes, 0 vermelhos, ruff 0 sobre a83d10945; a cadeia_dz7 espera o recorte_dz6 (mutantes) e abre o verif_dz7 sozinha
 - 17:46 em voo, sem passo da sessao: MAPA-TRAVAS sondas_s3 (Codex leitura desde 17:31), recorte_c16 e recorte_m7c nos mutantes (abrem verif_c16 e verif_m7d), verif_f21f atras da volta da f21f; vagas de construtor 1 e 2 livres, quadro de travas das 17:11 vale; espera unica rearmada
+- 17:48 colhido REABRIR-QUESTIONARIO-DESTRUTIVO recorte_rq7/r.rc (17:47 rc=0): controle verde (197), RED vermelho (17), RED7, N1, N2 e M1 a M13 mortos; verif_rq7 aberto pela cadeia
+- 17:51 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_f21f/r.rc (17:50 rc=0): 21069 testes, 0 vermelhos, ruff 0 sobre 9b6b3c878; verif_f21f aberto pela cadeia no Codex
+- 17:53 superado MAPA-TRAVAS sondas_s3/r.rc (17:51 rc=124): estourou o teto de 20 min com as 6 sondas juntas; vira s4a (f1 a f3) e s4b (f4 a f6)
+- 17:53 DESPACHO MAPA-TRAVAS: texto das sondas f1 a f3 -> Codex leitura (logs/MAPA-TRAVAS/sondas_s4a) | f4 a f6 -> Codex leitura (logs/MAPA-TRAVAS/sondas_s4b); rodam depois pelo --sonda; nada se constroi
 - 20:52 colhido UI-PILULA-HE-CENTRAL-SALDO volta_uh1/r.rc (20:50 rc=0): volta verde, 20951 testes; falta o recorte_uh1
 - 20:52 ROTULO-APLICADA-SEM-BATIDA: volta_ap1 verde (20954); falta o recorte_ap1 para o verif_ap1 abrir
 - 21:02 colhido PISTA-PESO dossie_sem_transbordo/r.rc (20:55 rc=0): verde, 0 perguntas de lei; amostra conferida em bin/suite.sh:496-654 e nos dois selos
