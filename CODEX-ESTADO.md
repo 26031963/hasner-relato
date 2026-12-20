@@ -1,7 +1,151 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 14:20** · publicado em **20/12/2026 14:20** (UTC-3)
+> Ultima resposta processada: **20/12/2026 14:22** · publicado em **20/12/2026 14:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 14:22 · sessao 183e01936aba · BUG-ORFAO-COM-PAR · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: serializar os escritores de contexto e fechar a janela entre a descoberta das abertas e a retratação | onde: app/chamados/models.py:2602-2625
+
+## 1. B1 — verificação da cura
+
+**A agregação da or8 cura o contraexemplo original do x_10.** Antes de substituir a evidência corrente, recolhe os PKs históricos, os pendentes anteriores e a entrada sem saída anterior. A retratação passa a consumir a união dessas evidências. `app/chamados/services/disputa_emissao.py:595-634`, `app/chamados/reconciliador.py:1872-1893`.
+
+Refiz por leitura os seguintes cenários, considerando competência aberta e perguntas sem resposta.
+
+| Cenário | Resultado |
+|---|---|
+| A e B denunciadas, A fecha, emissão atrasada apresenta somente B | Histórico `{A,B}`, abertas `{B}`. A é retratada e B permanece viva. |
+| Três emissões sucessivas apresentando A, B e C | Após a terceira, histórico `{A,B}`, corrente `{C}`. As três evidências continuam disponíveis. |
+| Contexto inicialmente nulo | A agregação parte de `{}` e incorpora a evidência recebida. Uma evidência anteriormente perdida não pode ser recuperada. |
+| `merge_contexto=None` | A agregação conserva integralmente o contexto existente. |
+| `merge_contexto` sem `orfao_14h` | Os PKs anteriores são recolhidos e preservados, inclusive quando muda exclusivamente `entrada_sem_saida`. |
+| Disputa aberta primeiro por `gps_mock` | `motivos_atuais` recebe `orfao_14h` antes da condição que persiste o histórico. |
+
+Todos esses resultados decorrem de `app/chamados/services/disputa_emissao.py:587-634`, `:698-702`, `:766-805` e `app/chamados/reconciliador.py:1872-1893`.
+
+Os dois testes novos de agregação exercitam a disputa iniciada por `gps_mock`, a preservação de A após duas agregações adicionais de B e a substituição exclusiva de `entrada_sem_saida`. Exigem o carimbo de A, a vitalidade de B e a lista histórica deduplicada. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:751-830`.
+
+**A cura integral de B1 permanece bloqueada pelos escritores concorrentes descritos abaixo.**
+
+## 2. Escritores de contexto
+
+### A1 — BLOQUEIA. Uma anotação concorrente pode apagar a evidência preservada pela or8
+
+Censo dos chamadores das duas portas de `DisputaSupervisao`:
+
+| Chamador | Chave | Trava efetiva |
+|---|---|---|
+| Alerta diário | `ultimo_alerta_diario` | Consulta e gravação sem trava explícita. `app/ponto/management/commands/alertar_disputas_pendentes.py:33-48` |
+| Escalonamento N3 | `incidente_operacional` | Consulta e anotação fora do atomic do N2. `app/ponto/management/commands/escalonar_chamados_supervisao.py:132-162` |
+| Solicitação de correção web | `supervisao_omissa_escalado` | O ramo de limite atingido pode retornar antes de adquirir qualquer trava. `app/chamados/views.py:1365-1392`, `app/chamados/models.py:2774-2795` |
+
+Os dois comandos estão declarados na programação de produção. `app/config/crons.py:404`, `:799`.
+
+**Contraexemplo concreto:**
+
+1. O alerta diário carrega uma disputa aberta por `gps_mock`, ainda sem perguntas órfãs, e permanece com essa instância em memória. `app/ponto/management/commands/alertar_disputas_pendentes.py:33-42`.
+2. A API denuncia A e B. A emissão agrega as duas perguntas à mesma disputa. `app/api/views.py:439-440`, `:750-763`, `app/chamados/services/disputa_emissao.py:587-634`.
+3. A fecha. Uma emissão atrasada apresenta B e grava `entradas_denunciadas=[A,B]`. O callback ainda aguarda execução. `app/chamados/services/disputa_emissao.py:595-634`, `app/chamados/reconciliador.py:1967-1971`.
+4. O alerta retoma sua instância antiga e grava o JSON inteiro, acrescentando somente a data do alerta. Desaparecem a evidência corrente e a histórica. `app/chamados/models.py:2620-2625`.
+5. O callback encontra as perguntas vivas, mas nenhuma evidência. Retorna sem retratar A. Sem célula, sem chamado correspondente e com pai de `gps_mock`, as outras passagens podem conservar A viva. `app/chamados/reconciliador.py:1860-1883`, `:402-404`, `:1083-1087`, `:1149-1150`, `app/chamados/juizes.py:1678-1679`, `app/chamados/catalogo/premissa.py:46-68`.
+
+A perda é silenciosa. Os métodos modificam o dicionário da instância recebida e executam `save(update_fields=['contexto'])`, sem releitura. `app/chamados/models.py:2602-2607`, `:2620-2625`.
+
+**A perda de outras chaves já existia antes da obra.** O mesmo entrelaçamento podia apagar `entradas_pendentes`, `ultima_batida`, `qtd` ou o contexto de um motivo recém-agregado. A or8 acrescenta ao conjunto vulnerável a evidência necessária à cura de B1. `app/chamados/models.py:2602-2625`, `app/chamados/services/disputa_emissao.py:609-627`.
+
+### Demais escritores examinados
+
+| Escritor | Veredito |
+|---|---|
+| `perguntar_entradas_pendentes` | Preserva a chave pelo desempacotamento do dicionário. Seus chamadores de emissão e repasse operam sob as respectivas travas. `app/chamados/services/disputa_emissao.py:298-308`, `:719-734`, `:1226-1234`, `:1297-1299`, `:1487-1489` |
+| `gerar_perguntas_disputa` | Substitui o contexto de uma cópia transitória. `app/chamados/services/disputa_emissao.py:321-329` |
+| `remover_motivo` | Na retratação individual retorna antes de salvar o contexto. Na coletiva, relê o contexto sob trava. `app/chamados/models.py:2516-2539`, `:2561-2567` |
+| `aparar_motivo_respondido` | Apresenta a mesma vulnerabilidade de A1. Salva motivos e contexto inteiros da instância. `app/chamados/models.py:2431-2438` |
+
+Há um quarto caminho para A1 pelo upload de foto. O kernel comum das APIs relê a disputa, consulta a vitalidade das perguntas de foto e chama `aparar_motivo_respondido`. Uma agregação ocorrida entre a releitura e essa última escrita pode perder tanto `entradas_denunciadas` quanto o motivo recém-agregado. A validação anterior da foto tem atomic próprio, encerrado antes desse trecho. `app/api/views.py:829-855`, `app/api/views_core.py:808-834`, `app/api/foto_recebida.py:92-99`, `:117-129`.
+
+Agrupo esses caminhos em um bloqueio, pois compartilham o mesmo defeito de escrita do contexto.
+
+Ocorrência na frota [nao verificado].
+
+## 3. PK histórico e autorização da retratação
+
+### Guardas em histórico estável
+
+| Caso | Resultado por leitura |
+|---|---|
+| PK denunciado cuja batida foi retratada | A batida é excluída do histórico apurável. Seu dia resulta em `None`, portanto o PK não satisfaz a condição de retratação. `app/ponto/turnos.py:3014-3024`, `:3057-3061`, `app/chamados/reconciliador.py:1892-1893` |
+| PK de outro dia do turno | O dia precisa coincidir com `p.data_evento`. `app/chamados/reconciliador.py:1892-1893` |
+| Colaborador sem histórico apurável | O carregador retorna mapa vazio. Nenhum PK fornece dia válido. `app/ponto/turnos.py:3185-3193`, `:3057-3061` |
+| Outra entrada aberta no mesmo dia | O dia pertence a `dias_abertos` e veta a retratação. `app/chamados/reconciliador.py:1885-1893` |
+| Saída retratada que reabre a entrada | O PK volta ao conjunto das abertas e deixa de integrar `ids - abertas`. `app/ponto/utils_turno_orfao.py:9-16`, `app/chamados/reconciliador.py:1885-1893` |
+
+A evidência inválida isoladamente não autoriza retratação nesses quatro casos. A autoridade continua sendo o histórico apurável. `app/chamados/reconciliador.py:1885-1893`.
+
+### A2 — BLOQUEIA. Outra entrada pode abrir depois da última leitura das abertas
+
+O segundo ato da or8 repete a descoberta sob as travas de Empresa e Colaborador. Entretanto, a inserção da batida de chão pode ocorrer enquanto o reconciliador detém essas travas. A própria prova da corrida anterior demonstra a batida já gravada enquanto seu callback espera Colaborador. `app/chamados/reconciliador.py:1982-1992`, `app/ponto/registro_batida.py:222-229`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:494-503`.
+
+Contraexemplo por entrelaçamento:
+
+1. A entrada A, do dia D, foi denunciada e fechada. O segundo ato lê `abertas=set()`. `app/chamados/reconciliador.py:1885-1887`.
+2. Uma entrada retroativa B, posterior à saída de A e pertencente ao mesmo dia D, é inserida por outra requisição. A API admite marcações retroativas dentro de 48 horas. `app/api/hora_do_aparelho.py:63`, `:141-146`, `app/api/views.py:659-673`.
+3. A consulta dos dias recebe os PKs da evidência anterior e das abertas anteriormente lidas. B é uma nova PK, ausente desse conjunto. Mesmo que o histórico atualizado já contenha B, `dias_abertos` permanece vazio. `app/chamados/reconciliador.py:1888-1893`, `app/ponto/turnos.py:3057-3061`.
+4. A pergunta agora viva pela entrada B satisfaz a guarda de vitalidade. A retratação grava uma via terminal sem uma nova consulta das entradas abertas. `app/chamados/reconciliador.py:1916-1923`, `app/chamados/models.py:2561-2564`, `:3950-3956`.
+
+A geometria de duas entradas no mesmo dia, com a primeira fechada e a segunda aberta, está demonstrada pela fixture existente. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:260-274`.
+
+É uma janela herdada da or7 que a segunda descoberta da or8 reduz, mas ainda permite violar D3. Execução independente desse entrelaçamento e consequência monetária [nao verificado].
+
+### F1 — FILA. Crescimento da lista histórica sem limite funcional
+
+A lista é deduplicada e ordenada, mas não possui expiração ou remoção dos PKs que perderam utilidade. A retratação individual também não modifica o contexto. `app/chamados/services/disputa_emissao.py:599-605`, `:628-634`, `app/chamados/models.py:2561-2564`.
+
+Contraexemplo: uma disputa permanece aberta por `gps_mock` enquanto sucessivas entradas A, B, C e D são denunciadas e fechadas. Cada agregação acrescenta a evidência da emissão anterior. Mesmo as entradas posteriormente retratadas permanecem armazenadas. `app/chamados/services/disputa_emissao.py:587-634`.
+
+O crescimento é proporcional ao número de PKs distintos acumulados durante a vida da disputa. Volume efetivo na frota [nao verificado].
+
+## 7. RED7, mutantes e corridas
+
+O placar fornecido registra controle com 288 testes, teto com 25 testes e volta com 20.975 testes, zero vermelhos, zero fora da catraca e ruff zero. `x_4_placar.txt:1-2`, `x_5_volta.txt:1`. [nao verificado]
+
+### Mordida dos mutantes
+
+| Mutante | Verificação |
+|---|---|
+| M24 | Coerente. Substituir o histórico pelos PKs novos elimina A nos dois cenários de agregação. Os testes exigem sua retratação e a lista preservada. `x_4_placar.txt:12`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:783-788`, `:825-830` |
+| M25 | Coerente. Ignorar o histórico deixa somente B aberta como evidência corrente. A perde sua candidata à retratação. `x_4_placar.txt:13`, `app/chamados/reconciliador.py:1874-1893` |
+| M26 | Coerente. A ausência da trava de Empresa é detectada pelos três testes que exigem espera real nessa tabela. `x_4_placar.txt:14`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:597`, `:632`, `:671` |
+| M27 | Coerente. A candidata antiga sobrevive em memória enquanto a saída é retratada e a entrada reabre. O teste exige que a pergunta permaneça sem carimbo e viva. `x_4_placar.txt:15`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:633-644` |
+| M28 | Coerente. O controle negativo captura o SELECT de trava de Empresa mesmo com a entrada ainda aberta. A falha adicional na corrida inversa é compatível com uma segunda descoberta indevida. `x_4_placar.txt:16`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:535-553`, `:570-574` |
+| M29 | Coerente. O teste muda a empresa enquanto a conexão espera e exige a recusa registrada, com a pergunta preservada. `x_4_placar.txt:17`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:667-680` |
+
+Os seis mutantes morreram nos testes pertinentes segundo o placar. A asserção exata responsável por cada falha e os respectivos tracebacks estão [nao verificado]. [nao verificado]
+
+### RED7
+
+As cinco falhas registradas correspondem aos cinco testes novos. As duas de agregação atingem B1. Os três testes de Empresa exigem uma espera que a or7 ainda não implementava. `x_4_placar.txt:4`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:559-680`, `:751-830`.
+
+O erro adicional da corrida inversa é compatível com a referência à função `_candidatas_orfas_de_entradas_fechadas`, introduzida pela or8. Esse erro estrutural não constitui prova comportamental independente. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:526`, `:546-547`. A exceção efetivamente registrada [nao verificado].
+
+### Os testes podem passar sem exercer a corrida? [nao verificado]
+
+Quando executados, os testes exigem conexões com PIDs distintos, consultam `pg_blocking_pids`, identificam o bloqueador e conferem a tabela e o `FOR NO KEY UPDATE`. Uma execução meramente sequencial falha nessa conferência. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:437-469`.
+
+A corrida inversa ainda exige o evento `esperou` e o resultado `None` do emissor concorrente. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:535-557`.
+
+### F2 — FILA. Os testes negativos podem passar após falha interna posterior à espera [nao verificado]
+
+Contraexemplo: depois de adquirir Empresa, a releitura lança `RuntimeError`. O callback captura e registra a exceção, preservando a pergunta. Os testes de entrega concorrente e de saída retratada podem satisfazer suas asserções finais de ausência de escrita, embora a releitura ou a cerca não tenham concluído o julgamento. `app/chamados/reconciliador.py:1982-1997`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:592-606`, `:627-644`.
+
+A espera física está selada. A conclusão bem-sucedida do julgamento negativo merece também uma asserção de ausência de erro no callback. Os testes positivos de retratação reduzem essa lacuna. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:731-749`, `:781-788`.
+
+## Veredito da metade A
+
+A or8 demonstra a preservação da evidência pelo agregador, mas os escritores de contexto ainda conseguem apagá-la. A retratação também conserva uma janela em que uma entrada nova do mesmo dia pode escapar da última descoberta. Esses dois contraexemplos impedem o verde. `app/chamados/models.py:2602-2625`, `app/chamados/reconciliador.py:1885-1923`.
+
+Verificação exclusivamente por leitura da cópia e dos anexos. Reprodução independente dos testes, certificação do hash e incidência em produção [nao verificado]. [nao verificado]
 
 ## 20/12 14:20 · sessao de8fff3afddc · REABRIR-QUESTIONARIO-DESTRUTIVO · verificador · origem=Code
 
@@ -3427,81 +3571,4 @@ Instalação, barreira operacional, histórico efetivo, medições nas pistas e 
 
 **Conferência exclusivamente por leitura.** A janela `bin/pista.sh:219-367` excedeu o limite solicitado da dieta. Nenhum selo foi executado nesta verificação.
 
-## 20/12 12:41 · sessao 78b2ffab28e0 · ORFAS-VOLTOU · sonda · origem=Code
-
-RESUMO: nao abre | proximo: lista ao DP para triagem humana e preservacao das respostas na validacao existente | onde: CLAUDE.md:235-238
-
-## 1. Dispensa expressa de cobrança
-
-O conjunto `NAO_COBRAVEIS_DO_COLABORADOR` contém exclusivamente `FURO_PRE_ADOCAO`. A regra atribui a dívida ao sistema e dispensa a cobrança do colaborador. `app/ponto/supra_juiz.py:31–51`.
-
-| Protesto | Perguntas | Pessoas | Dias | Dispensa expressa |
-|---|---:|---:|---:|---|
-| `FURO_PRE_ADOCAO` | 74 | 5 | 23 | Sim |
-| `PREVISTO_COM_DIA_INDEFINIDO` | 107 | 31 | 40 | Não |
-| `BATIDA_ORFA_FORA_TOLERANCIA` | 4 | 1 | 1 | Não |
-| `FURO_COM_COBRANCA_MORTA` | 3 | 2 | 2 | Não |
-| `REALIZADO_INFLADO` | 3 | 3 | 3 | Não |
-| `REALIZADO_ZERO_COM_TURNO` | 2 | 1 | 1 | Não |
-| Nenhum | 11 | 9 | 10 | Sem protesto |
-
-Fonte das quantidades: `DADO RASPADO:3–19`. Classificação: `app/ponto/supra_juiz.py:31–51` e `app/ponto/services/furos_sem_cobranca.py:35`.
-
-O leitor da retenção exige um conjunto **não vazio, integralmente contido nos protestos dispensados**. O teste existente protege também o dia misto, com protesto dispensado e protesto cobravel. `app/folha/export.py:1416–1423` · `app/folha/tests/test_borda_celula.py:90–121`.
-
-**Resultado medido: 74 perguntas, cinco pessoas e 23 dias exclusivamente dispensados.** `DADO RASPADO:5,9,15`.
-
-## 2. Preservação das portas existentes
-
-### App e validação
-
-| Classe da pré-adoção | Perguntas | Pessoas | Dias |
-|---|---:|---:|---:|
-| Vivas e mudas | 70 | 4 | 22 |
-| Vivas e respondidas | 4 | 1 | 1 |
-| **Total** | **74** | **5** | **23** |
-
-Fonte: `DADO RASPADO:5,9,15`.
-
-A recusa indiscriminada no nascimento apresenta perda de funcionalidade:
-
-- O app lê as perguntas vivas pelo C6 e distribui entre pendências e histórico. `app/chamados/services/pergunta_no_app.py:45–79,106–118`.
-- As quatro respondidas possuem a destinação prevista para validação administrativa. A fila global seleciona perguntas vivas com resposta. `app/chamados/juizes.py:1745–1754,1971–1976`.
-- Sem pergunta, a tarefa do marco pode voltar a publicar `PERGUNTAR/SISTEMA`. `app/chamados/services/tarefa_do_dia.py:347–350`.
-
-A presença efetiva das 74 nas respectivas telas e a dispensa já vigente no instante do nascimento estão [nao verificado].
-
-### Porta administrativa
-
-A **Auditoria de Espelhos** lê o status lavrado do dia e os marcos da ata, independentemente da existência da pergunta. O veredito `furo` integra o conjunto que produz o status `irregular`. `app/relatorios/views.py:1571–1580` · `app/relatorios/furos.py:146–171` · `app/ponto/status_dia.py:68,147–155`.
-
-O supra-juiz determina expressamente que a pré-adoção permaneça como classe própria **no placar para triagem humana**. O comando existente publica os protestos, colaboradores e exemplos datados. `app/ponto/supra_juiz.py:364–388` · `app/ponto/management/commands/supra_juiz.py:193–208,236–258`.
-
-A publicação efetiva dos 23 dias nessas portas está [nao verificado].
-
-## 3. ENTRADA-DE-OBRA
-
-| Pergunta | Resultado |
-|---|---|
-| Já faz? | Parcialmente. A folha dispensa a retenção e o C2 veta a emissão, mas a pergunta ainda nasce órfã. `app/folha/export.py:1421–1423` · `app/chamados/tests/test_emissao_reata_orfa.py:183–195` |
-| Quanto afeta? | Cinco pessoas e 23 dias. Abaixo do limiar de dez pessoas. `DADO RASPADO:5,9,15` · `CLAUDE.md:235–237` |
-| Cabe na origem? | Existe escritor único com retorno regular de recusa. A preservação integral das portas pela recusa está [nao verificado]. `app/chamados/models.py:3467–3479` |
-| Depende de juiz em obra? | O nascimento consome a identidade do dia do fato. A DIA permanece responsável pela unificação dessa autoridade. `app/chamados/models.py:3534–3537` · `app/docs/CORTES.md:780,855` |
-
-Dinheiro errado já exportado nessa classe [nao verificado].
-
-### Endereços para a fila
-
-- Escritor do nascimento: `PerguntaDisputa._nascer`, com a inserção em `app/chamados/models.py:3668–3685`.
-- Teste que caracteriza a órfã de pré-adoção: `app/chamados/tests/test_emissao_reata_orfa.py:183–195`.
-- Arquivo comum às três frentes: `app/chamados/services/disputa_emissao.py`, emissão e reabertura nas linhas 471–498 e 1801–1839, com dívida do juiz do dia registrada em `app/ponto/tests/test_contract_no_batida_date.py:172–174`. A interseção efetiva das cópias em construção está [nao verificado].
-
-## 4. Decisão
-
-**Não abre a fatia de recusa no nascimento.** Mesmo tomando as 74 perguntas como candidatas, o universo alcança somente cinco pessoas. A saída prevista é a lista ao DP, preservando a destinação das quatro respondidas pela validação existente. `CLAUDE.md:235–238` · `DADO RASPADO:15` · `app/docs/CORTES.md:773–776`.
-
-A medida encerra a dúvida quantitativa deixada pelo x_1. A incidência da dispensa no instante do nascimento permanece [nao verificado].
-
-Leitura somente. Hash informado pelo envelope, sem confirmação independente por metadados Git [nao verificado]. Nenhum arquivo alterado.
-
-_5645 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5646 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
