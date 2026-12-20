@@ -834,6 +834,14 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 20:54 colhido DIA-DA-BATIDA-JUIZ-UNICO sonda_2012d/r.rc (20:53 rc=0): verde, 381/381 classificadas, D1 SAI da jan4 (0 parcial nas comp 10/11/12)
 - 20:54 colhido INTERVALO-PRE-ASSINALADO-CONTRATO roda_31/r.rc (20:53 rc=0): 0/31 -- i3 (f21f) 31 dias captura=erro "retorno diario inconsistente" (mede.py:663, defeito da sonda), main sem erro
 - 20:54 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: brief da jan4 sem D1 -> Codex leitura (contrato_jan4) | INTERVALO: causa da captura do i3 e mede.py corrigido -> Codex leitura (medida_31b)
+- 20:55 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO laco_mi7/r.rc (20:53 rc=0): DECIDIDO PELA LEI L-107, L-105, PRINCIPIO e MENOS-E-MAIS: instrumento | contestavel -- a classe modulo residente ja tratada (BUG 110/128/143, REABRIR); vai a EXCECAO-DE-IMPORT-TARDIO-VIRA-INSTRUMENTO (BACKLOG:1840); pouso da mi7 e mi8 seguram
+- 20:55 colhido COMPETENCIA-PAGA-UM-JUIZ laco_m9/r.rc (20:54 rc=0): REDESENHAR (m7d 4, m8 volta vermelha, m9 5 em celula.py): travas na origem (Empresa antes de vinculo/celula, transferencia origem+destino, publicador, pauta por identidade estavel); fronteira com ORDEM-CADASTRO-CELULA a acertar; alcance [nao verificado]
+- 20:55 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: contrato_m10 (cabe sem antecipar ORDEM-CADASTRO-CELULA? alcance; brief m10) -> Codex leitura | P14: dossie_import_tardio (pre-requisito, DEPENDENCIA-PUXA) -> Codex leitura
+- 20:56 colhido O38 laco_dz10/r.rc (20:55 rc=0): DECIDIDO PELA LEI PRINCIPIO 7b e ENTRADA-DE-OBRA: REDUZIR | contestavel -- fatia 1 so com B1-B3 do verif_dz10 e selos afetados; F3/F4 ao ESMERIL; fatia 2 segue registrada
+- 20:56 DESPACHO O38: construtor_dz11 (B1-B3, RED dos 3 cenarios, mutantes) -> Codex construtor (wt-codex-o38-195853 sobre b99c7abd9)
+- 20:57 colhido O38 construtor_dz11/r.rc (20:56 rc=2): PRE_CHECK do disjuntor, brief sem CENSO fechado (DECISOES/escritores com arquivo:linha); brief completado (censo_dos_briefs vazio), PAREI censo-O38 tirado do topo, relancado
+- 20:59 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO dossie_import_tardio/r.rc (20:58 rc=0): pronto -- PUXA P14 -> EXCECAO-DE-IMPORT-TARDIO-VIRA-INSTRUMENTO (BACKLOG:1840, pousa em ato proprio L-105; selo com deploy.sh e do opus); menor saida pela MENOS-E-MAIS = mi7 em dois pousos pelo deploy existente (fornecedores compativeis, depois consumidores); mi7 inteira segue segurada
+- 20:59 DESPACHO P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO: corte_mi7 (particao mi7a/mi7b hunk a hunk, prova das misturas, testes e REDs por pouso) -> Codex leitura
 - 20:52 colhido UI-PILULA-HE-CENTRAL-SALDO volta_uh1/r.rc (20:50 rc=0): volta verde, 20951 testes; falta o recorte_uh1
 - 20:52 ROTULO-APLICADA-SEM-BATIDA: volta_ap1 verde (20954); falta o recorte_ap1 para o verif_ap1 abrir
 - 21:02 colhido PISTA-PESO dossie_sem_transbordo/r.rc (20:55 rc=0): verde, 0 perguntas de lei; amostra conferida em bin/suite.sh:496-654 e nos dois selos
@@ -16308,6 +16316,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 20:56:04 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:f08a89fd04 (29 car., na trilha privada)
 
 **20/12 20:25:13 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8567942010 (466 car., na trilha privada)
 
