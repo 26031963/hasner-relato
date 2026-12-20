@@ -1366,6 +1366,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 12:11 colhido O38 construtor_dz3b/r.rc (12:11 rc=0): achado 3, os tres sao dubles de teste fora da lista; diff lido pela sessao e coerente com as D1 a D7; commit em copia 249db4c80; seis mutantes recuperados do jsonl e aplicaveis
 - 12:14 DESPACHO O38: dz3c -> Codex construtor, so os tres dubles (nenhuma assercao muda); recorte, volta e verificador depois
 - 12:14 PUXADA O38 -> vaga 2
+- 12:14 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_f21c/r.rc (12:14 rc=0): 21055 testes, 0 vermelhos, ruff 0; o verif_f21c espera o recorte_f21b
+- 12:14 colhido Q-VIVAS-LEITORES-SEM-JUIZ construtor_j2/r.rc (12:14 rc=0): verde, so a ordem da fixture muda; diff lido pela sessao; M1 a M10 aplicam e entrou o M11 (sem prefetch das decisoes)
+- 12:15 DESPACHO Q-VIVAS-LEITORES-SEM-JUIZ: recorte_j2 e volta_j2 -> pistas | verif_j2 -> Codex, encadeado
+- 12:17 PRE-APROVADO (a): cancelado na pista3 o job 1220120048_b6860595 (diag_j1b, da propria sessao); a causa ja foi confirmada no codigo e a j2 a cura
+- 12:17 superado Q-VIVAS-LEITORES-SEM-JUIZ diag_j1b/r.rc (12:17 rc=3): diagnostico dispensado pela j2
+- 12:17 vaga 1 do construtor livre sem obra pronta: ORFAS-FILA (itens 2 e 3) e COBPARC (teste 6bc7ceed3 no ja12) ja fechadas; as proximas dependem de medida na sombra (sonda_45, roda_hj068_b, roda_o261) ou do pouso da cj4 e da INTERVALO
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
