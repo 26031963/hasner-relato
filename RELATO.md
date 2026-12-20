@@ -890,6 +890,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 01:58 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 1
 - 02:00 colhido PISTA-PESO volta_c10/r.rc (01:59 rc=71): infra, sem veredito. test_codex_n_vagas.sh bateu no teto de 300 s com carga 11, ao lado do ensaio da sombra; a volta_cl1 passou os 142 selos com o mesmo teto (01:17). Mesma arvore d7c8be77d repetida em volta_c10b, na vez da VM.
 - 02:00 colhido PISTA-PESO verif_c10/r.rc (01:59 rc=3): nao aberto, porque a volta nao ficou verde; verif_c10b abre sozinho depois da volta_c10b
+- 02:03 colhido PIRAMIDE-DOS-JUIZES construtor_p3b/r.rc (02:02 rc=0): universo() le so o registro, 43 -> 42 arquivos. Conferido pela sessao: RED 13 falhas com o leitor antigo, 12 testes verdes com o novo, 4 mutantes mortos e 1 equivalente. Commit dd5616629 na copia, sem pouso.
+- 02:03 DESPACHO PIRAMIDE-DOS-JUIZES: volta_p3b na pista; com ela e o recorte_p3a no esperado, verif_p3b das duas fatias -> Codex verificador
+- 02:05 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: aval FURO-DIARIO-SEGUE-2012-0200 recebido (opcao (a)), conferencia antes de registrar -> Codex verificador (logs/avais/FURO-DIARIO-SEGUE-2012-0200/)
+- 02:06 colhido BUG-ORFAO-COM-PAR volta_or7/r.rc (02:05 rc=0): 20970 testes, 0 vermelhos, ruff 0, sha ddebbdc86; falta o recorte_or7, e o verif_or7 abre sozinho com os dois no esperado
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
@@ -15185,6 +15189,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 02:02:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:16c6b99a29 (1120 car., na trilha privada)
 
 **20/12 01:28:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9353f92e76 (1191 car., na trilha privada)
 
