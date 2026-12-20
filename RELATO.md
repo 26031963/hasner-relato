@@ -1166,6 +1166,8 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
 - 07:48 colhido INTERVALO-PRE-ASSINALADO-CONTRATO alcance_f20d2/r.rc (07:47 rc=0) -- B1 5 colabs/5 dias/228 min, B2 9 colabs/32 dias/4068 min, 12 distintos, 0 em competencia entregue; B3 a B7 zero, ainda sem prova de que o zero nao e vazio; 526 lacunas de dia sem projecao ou recusa
+- 08:22 colhido VINCULO-DE-HOJE-FORA-DO-CENSO laco_pr3/r.rc (08:21 rc=0) -- LACO aplicado: DECIDIDO PELA LEI (PRINCIPIO 7b e PARADA 3 item c): reduzir | contestavel; ficam B1, B2, B3, B4, B6 e B7 na pr4; B5 (live-cell) sai para o esmeril
+- 08:22 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: pr4 -> Codex construtor (na fila da vaga); rf3, gv2 e rj2 nao esperam a pr4
 - 08:17 colhido REABRIR-QUESTIONARIO-DESTRUTIVO medida_b3/r.rc (08:14 rc=0) -- prod, so leitura: B2 sem caso hoje (0 perguntas em 38665); B3 com 45 perguntas validadas sem batida de 18 colabs, a espera da irma pendente; a decisao do B3 (aval de 20/10) segue contestavel com esse numero
 - 08:17 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f21/r.rc (08:14 rc=0) -- 7 reparos, motor intacto; commit c7d61a5b9 na copia; recorte_f21 (17 casos), volta_f21 e mutantes antigos (recorte_f21v, 17 casos, 4 portados) nas pistas; verif_f21 abre com recorte e volta verdes
 - 08:17 PUXADA BUG-ORFAO-COM-PAR -> vaga 1 (construtor_or8)
