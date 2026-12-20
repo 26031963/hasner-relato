@@ -1,7 +1,70 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 04:18** · publicado em **20/12/2026 04:18** (UTC-3)
+> Ultima resposta processada: **20/12/2026 04:29** · publicado em **20/12/2026 04:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 04:29 · sessao ae9b0385626f · ENTRADA-DE-OBRA-1112-1620 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: seguir o rito da petrea | onde: CLAUDE.md:325
+
+### 1. Fidelidade aos cortes
+
+- **CASO-DE-ORIGEM — fiel.** Preserva as obras abrangidas, a linha obrigatória no PRONTO, o portão até o pouso, os três momentos de sondagem e a obrigação de voltar ao caso quando ele não melhora. `CLAUDE.md:46-49`, `x_3_aval_caso_de_origem.txt:1`. [nao verificado]
+- **FOLHA-ESTRATIFICA — fiel.** Preserva o juiz real, os atributos causais, a proibição de ID de colaborador, o universo inteiro da competência, FP e FN zerados e a conferência na competência anterior sem ajuste. `CLAUDE.md:259-262`, `x_2_aval_estratifica.txt:1`.
+
+A execução da implantação nas obras abertas nascidas de BO, exigida pelo segundo corte, permanece [nao verificado].
+
+### 2. Integridade do diff e das referências
+
+**Conferência exata.** Revertendo em memória exclusivamente os trechos declarados nos anexos, obtive os seguintes hashes de blob.
+
+| Arquivo | Base x_1 | Volta anterior x_5 | Cópia |
+|---|---|---|---|
+| `CLAUDE.md:46-262` | `c0a79b69b` | `13ce2f9b7` | `5ee3ffb5f` |
+| `bin/tests/claude_md_linhas.ref:1` | `d408abd5c` | `34a49343a` | `864eb3e35` |
+| `bin/tests/claude_md_regras.ref:1` | `d20145930` | `28ef8e649` | `4a26e5217` |
+
+Todos coincidem com os índices de `x_1_obra.diff` e `x_5_delta.diff`. A reconstrução confirma a preservação do texto e da ordem fora dos trechos autorizados.
+
+- **x_5:** oito linhas acrescentadas, zero retiradas. Os hashes das quatro linhas do CASO-DE-ORIGEM estão nas linhas 121, 649, 612 e 825 da referência. Os da estratificação estão nas linhas 205, 30, 181 e 565. `bin/tests/claude_md_linhas.ref`.
+- **x_1:** os 25 hashes acrescentados correspondem às linhas novas ou substituídas. Os três retirados correspondem exatamente às linhas antigas 217, 237 e 238 do CLAUDE.md, com prefixos `b02cc17a`, `570729b7` e `dbc81e96`. `x_1_obra.diff`, `CLAUDE.md:221-262`.
+- O multiconjunto completo de hashes do texto atual e das skills coincide integralmente com a referência, pelo algoritmo do próprio selo. `bin/tests/test_claude_md_regras_preservadas.sh:116-128`.
+- Os quatro nomes novos de x_5 estão registrados corretamente. O laudo anterior havia enumerado somente três, omitindo `CASO-DE-ORIGEM-1812-0825`. A referência atual inclui o identificador. `bin/tests/claude_md_regras.ref:18-19,77-78`.
+
+### 3. Certificação do cálculo
+
+A leitura normativa é inequívoca. FP e FN zerados qualificam o filtro de **QUANTO AFETA**. A certificação continua exigindo bateria de casos pela regra e propriedades fixas. `CLAUDE.md:39-58,249-262`, `app/docs/LEIS.md:138,159`.
+
+Usar a estratificação como certificado violaria a LEI-AKITA 13, a L-110 e a L-114.
+
+### 4. Compatibilidade com a lei viva
+
+- PARADA 2 e 3 preservam as exigências de `!` e o tratamento de lacunas de lei. `CLAUDE.md:193-207,235-242`.
+- PARADA 4 e 5 preservam a competência sobre desenho, liberação do B3 e decisão técnica. `.claude/skills/paradas-e-avais/SKILL.md:20-46`.
+- MENOS-E-MAIS, o limiar de dez colaboradores e os portões vigentes continuam aplicáveis. `CLAUDE.md:179-184,244-253`.
+- A L-117 está respeitada. Ambos os cortes possuem origem literal e registro. `app/docs/LEIS.md:140,534,547`.
+
+As inserções são legíveis e coerentes com as regras vizinhas.
+
+### 5. Leitores e selos
+
+| Leitor | Conferência |
+|---|---|
+| LEI-AKITA | Reproduzi o contador literal. **13 itens**. As novas linhas são continuação do item 13. `bin/tests/test_lei_akita.sh:44-47` |
+| Preservação do CLAUDE.md | Nomes e hashes conferidos. Índice e âncoras preservados. `bin/tests/test_claude_md_regras_preservadas.sh:54-128` |
+| Recorte RAIAS 3 e CODEX 2 | Âncoras textuais preservadas e inserções anteriores aos blocos recortados. `bin/tests/test_agente_no_modelo.sh:357-367`, `CLAUDE.md:266,299` |
+| Teto de construtores | Expressões e trechos procurados preservados. `bin/tests/test_teto_construtores_fonte_unica.sh:15-19,47-51` |
+| Stop e B3 | Leem o estado operacional, o RELATO e o diff do merge. Nenhuma quebra introduzida nas entradas examinadas. `bin/hook_stop_fila1.py:1754-1784`, `bin/disjuntor.py:2472-2505` |
+| Commit e push | Continuam delegando ao selo LEI-AKITA. `bin/commit_msg.sh:52-55`, `bin/pre-push.sh:38` |
+
+### Fila — 2 achados
+
+1. **Lacuna já identificada:** falta procedimento geral quando a estratificação não consegue zerar FP e FN. Destino pela PARADA 3 e L-117 quando ocorrer caso concreto. `x_2_aval_estratifica.txt:1`, `CLAUDE.md:197-207`.
+2. **Referência textual preexistente desatualizada:** o molde da fatia ainda declara 12 itens da LEI-AKITA. O contador correto exige 13. `bin/molde_fatia/LEIAME:50`, `bin/tests/test_lei_akita.sh:45-46`.
+
+Nenhum dos dois constitui regressão criada pela volta ou descumprimento textual do PRONTO desta fatia. `CLAUDE.md:166-174`.
+
+Suite completa, mutantes, commit efetivo e aprovação final da pétrea [nao verificado]. Os selos completos criam arquivos temporários, portanto a conferência limitou-se às verificações somente leitura. `bin/tests/test_claude_md_regras_preservadas.sh:135-138`.
 
 ## 20/12 04:18 · sessao 08b6e2547382 · ABSOLVIDA-PELA-FOLGA · leitura · origem=Code
 
@@ -1817,19 +1880,4 @@ Arquivos com sobreposição documentada:
 
 **Destino sugerido: nao abre**, pela quarta pergunta da entrada de obra, que determina fatia da dona quando o juiz está em unificação (app/docs/CORTES.md:854-855). Padrão *single source of truth / um juiz por pergunta* (app/docs/PLANO-PADROES.md:49).
 
-## 20/12 03:50 · sessao 5720244818f2 · - · - · origem=Ronald (tmux)
-
-**Já existe medida real da latência da rota.** O RELATO registra 7.197 POSTs bem-sucedidos pelo app, de 10 a 17/12, com p50 de 1,7 s, p95 de 20,9 s, máximo de 71 s e 1.627 acima de 5 s (23%). Em minutos com pelo menos 11 batidas, o p95 chega a 32,6 s. O relato declara superado o piso da entrada de obra. A quantidade de colaboradores distintos ainda está [nao verificado]. `app/docs/RELATO.md:9641`
-
-- A rota passa pelo core. O Gunicorn registra a duração em segundos decimais no campo `%(L)ss`, junto ao método, caminho, status, `colab`, `cli`, IP e user-agent. `Caddyfile:8-9`, `app/api/urls_core.py:14`, `app/gunicorn.core.conf.py:40-41`.
-- O arquivo `/app/logs/access-core.log` tem timestamp, saída também em stdout e retenção de sete dias, com rotação às 00:12. `app/gunicorn.core.conf.py:75-96`, `app/config/crons.py:388-395`, `app/core/management/commands/rotacionar_access_log.py:27-32`.
-- `abriu_e_nao_bateu` conta ausência de tentativa e recusas por colaborador. Não extrai duração. O placar de p95 existente mede a Central de Chamados. `app/ponto/services/abriu_nao_bateu.py:31-36,55-91`, `bin/placar_code.sh:425-445`. Vigia específico da latência da batida [nao verificado].
-- O medidor `medir_p95_juiz_unico` usa `registrar_batida`, mas dentro de atomic com rollback, sem drenar os callbacks. O selo do chokepoint conta inscrições de `on_commit`, sem executar os callbacks. Portanto ambos são insuficientes para medir a latência integral. `app/ponto/management/commands/medir_p95_juiz_unico.py:73-99`, `app/ponto/tests/test_selo_chokepoint_escrita.py:301-319`.
-
-**A causa da lentidão ainda precisa de medida.** Em produção, houve fila na trava de Empresa, com até oito batidas esperando e espera máxima de 14,3 s no pico das 07:00. `app/docs/RELATO.md:9935`. Em 15–16/12, 527 lentas tinham mensal inline compatível, mas também 77–84% das rápidas. `app/docs/RELATO.md:10891`. A decomposição v1 foi inflada pela execução repetida dos callbacks. Nas 22 amostras válidas da v2, cartório representou 48% do tempo e mensal 34%. As v3/v4 foram contaminadas pela trava segurada por um contêiner residual da própria v1. `app/docs/RELATO.md:10931,10947,10979-10981`.
-
-**Destino: medir antes.** Repetir a v4 sobre as 68 amostras e seus controles de 15–16/12, sem o contêiner residual. Medir `registrar_batida`, drenando uma vez cada callback de `recalcular_por_evento`, separando mensal, cartório, DiaPago, emissão e espera por trava. `app/docs/RELATO.md:10895,10955,10975-10981`, `app/ponto/services/fechamento.py:2254-2299`. Depois ampliar para os 527 lentos e controles rápidos, contabilizando colaboradores e dias distintos. A escala de segundos já é o critério descrito para enfileirar o mensal, originalmente medido em p95 de 243 ms. `app/ponto/services/fechamento.py:2211-2213`. Usar p95 de 1 s como interpretação operacional dessa escala e dez colaboradores como piso da entrada. `CLAUDE.md:233-238`. Quantificar também quantos POSTs acima de 5 s cruzariam esse corte após retirar o custo medido do mensal. Esse corte de 5 s é o utilizado pela medição histórica, sem SLA específico identificado. `app/docs/RELATO.md:9641`.
-
-Os resultados citados são as medidas registradas no RELATO. Os logs brutos e roteiros originais estão [nao verificado] neste checkout. Nenhum teste ou medição foi executado. [nao verificado]
-
-_5419 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5420 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
