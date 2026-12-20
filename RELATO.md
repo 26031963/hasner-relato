@@ -740,6 +740,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 18:32 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO verif_mi5/r.rc (18:31 rc=0): M2 reposto morreu (10 falhas), recorte_mi4 rc=0; verif_mi5 bloqueia 2, fila 1 (acoes_disputa.py:164 comunica resolucao total no parcial; push externo antes do commit no rollback); LACO nao dispara (verif_mi3 onde fio.py, 3 -> 2); construtor_mi6 espera vaga
 - 18:33 colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c17/r.rc (18:32 rc=0): B1-B5 curados em 9 arquivos (3 selos existentes adequados); commit 544f88914; recorte_c17 (controle, RED contra a c16, M10a M10b M11 M11p M12 M13l M13u M14) + volta_c17, verif_c17 em cadeia; vaga 1 livre
 - 18:33 DESPACHO P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO: construtor_mi6 -> Codex construtor (vaga 1) pelos 2 bloqueios do verif_mi5
+- 18:36 P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO construtor_mi6 lancado (vaga 1); decisao tecnica PARADA 5: B2 se cura na ordem da P14 (trilha antes do plantio), o push sem on_commit dos outros caminhos e classe anterior e vai a fila do r.md
+- 18:36 colhido INTERVALO-PRE-ASSINALADO-CONTRATO consolida_i4/r.rc (18:32 rc=0): DECIDIDO PELA LEI LACO-MEDE-IMPACTO-1712-1530: REDUZIR ESCOPO E COMPLETAR A MEDIDA ANTES DE ABRIR F21G OU ENCERRAR POR SAIDA SIMPLES | contestavel (pousar f21f vedado: defeitos no caminho; fechar exige <10 afetados e zero exportado, ambos [nao verificado]; i3 parou em 787/1352)
+- 18:36 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: sondas_i5 (i1c, i3c em lotes, censo de TXT) -> Codex leitura
 - 20:52 colhido UI-PILULA-HE-CENTRAL-SALDO volta_uh1/r.rc (20:50 rc=0): volta verde, 20951 testes; falta o recorte_uh1
 - 20:52 ROTULO-APLICADA-SEM-BATIDA: volta_ap1 verde (20954); falta o recorte_ap1 para o verif_ap1 abrir
 - 21:02 colhido PISTA-PESO dossie_sem_transbordo/r.rc (20:55 rc=0): verde, 0 perguntas de lei; amostra conferida em bin/suite.sh:496-654 e nos dois selos
