@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:50** · publicado em **20/12/2026 02:50** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:51** · publicado em **20/12/2026 02:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:51 · sessao d4af4b2b8866 · BO-ROTULO-FILA-DO-VERIF-RF2 · sonda · origem=Code
+
+RESUMO: achado | proximo: fechar a medicao da entrada e corrigir as opcoes na origem | onde: app/chamados/templatetags/chamados_tags.py:98
+
+## 1. Item 4 — Destinos recusados
+
+| Superfície | Chamados acervo | Colabs acervo | Chamados 30 dias | Colabs 30 dias |
+|---|---:|---:|---:|---:|
+| Detalhe | 39.307 | 993 | 6.513 | 501 |
+| Fio/modal/turno | 2.061 | 831 | 297 | 158 |
+
+Fonte dos quatro recortes: `mede.py:15-22` (anexo e saída raspada fornecida).
+
+**Direção do erro, válida para chamados e colabs:**
+
+- **Detalhe:** superestima a exposição ao ignorar perfil, permissão por área e abertura efetiva da tela. O `admin_ti` tem permissões adicionais de transição. `app/templates/chamados/detalhe_local.html:374-397`, `app/chamados/catalogo/motor.py:142-155`.
+- **Fio/modal:** superestima a exposição ao ignorar `pode_agir_map` e a exclusão do formulário no modo benefício. `app/templates/chamados/fio_colaborador.html:258-275`, `app/templates/chamados/partials/modal_fio.html:693-712`.
+- **Turno:** superestima ainda mais. A entrada normal seleciona somente chamados de `turno_aberto`, de colaboradores com turno aberto, em estados vivos. Dos três estados contados pela sonda, somente `registrado` pertence a esse conjunto. O número específico dessa superfície é [nao verificado]. `app/ponto/views.py:389-412`, `app/chamados/catalogo/motor.py:24-33`.
+- **Subestimação nas quatro contagens:** a sonda exclui o destino igual ao estado atual, embora a tela o ofereça e o motor o recuse. Também deixa de contar recusas adicionais por justificativa pendente e disputa viva. `mede.py:20`, `app/chamados/catalogo/motor.py:148-155`, `app/chamados/models.py:162-198`.
+- **Recorte de 30 dias:** pode superestimar o uso humano por incluir atualizações de sistema e subestimá-lo por omitir consultas ou mensagens sem atualização do chamado. `app/chamados/services/texto.py:30-36`, `app/chamados/services/nota.py:102-113`, `mede.py:17`.
+
+As contagens representam alcance potencial. Exposição efetiva e quantidade de dias afetados [nao verificado].
+
+## 2. GLPI
+
+| Período | Chamados | Colabs |
+|---|---:|---:|
+| Acervo | 0 | 0 |
+| Mexidos em 30 dias | 0 | 0 |
+
+Fonte: `mede.py:15-18` (anexo).
+
+- **Subestimação possível:** tickets externos sem ponteiro local ficam fora da consulta. A abertura no GLPI e a gravação do vínculo são operações distintas. `app/chamados/services/abertura.py:99-120`.
+- **Superestimação:** nenhuma expressa nos zeros observados. Existência e movimentação diretamente no GLPI [nao verificado].
+
+## 3. Item 5 — Falta a resposta do titular
+
+- **380 colabs.**
+- **3.653 pares distintos colab/dia do fato.**
+- **6 chamados sem dia.**
+- **3.685 chamados**, sendo 2.024 abertos, 978 em análise, 425 resolvidos e 258 fechados.
+
+Fonte: `mede.py:23-34` (anexo).
+
+**Direção do erro:**
+
+- Os 380 colabs representam a população elegível ao rótulo segundo a mesma regra de espera usada pela tela. Podem superestimar quem efetivamente o viu, pois a sonda percorre colaboradores sem exigir usuário vinculado ou acesso registrado. `app/chamados/services/fio.py:602-604`, `app/colaboradores/models.py:351`.
+- Subestimação frente ao universo de perguntas pendentes: a janela exclui silenciados e módulos internos, e a carga padrão exclui disputas fechadas. Esse recorte corresponde ao atendimento do colaborador. `app/chamados/services/janela_colab.py:49-73`, `app/chamados/services/fio.py:323-337`.
+- Os 3.653 pares podem **subestimar** os dias ao reduzir várias perguntas de datas distintas a um único dia por chamado e omitir os seis chamados sem data. Podem **superestimar** por atribuir datas de contexto fraco ou do chamado divergentes da pergunta. `app/chamados/juizes.py:59-142`, `app/chamados/services/fio.py:40-89`. A magnitude de cada desvio é [nao verificado].
+
+## 4. ENTRADA-DE-OBRA — decisão sobre o item 4
+
+- **Já faz?** A decisão de transição existe e funciona no motor. A apresentação oferece opções que ele recusa. Achado comprovado. `app/chamados/catalogo/motor.py:139-156`, `app/chamados/templatetags/chamados_tags.py:98-107`.
+- **Quanto afeta?** O alcance potencial supera dez colaboradores, mas os dias afetados e a exposição efetiva são [nao verificado]. `mede.py:15-22`, `CLAUDE.md:235-236`.
+- **Cabe na origem?** Sim. A correção é fazer os seletores consultarem a decisão existente, considerando o perfil. `app/chamados/models.py:133-140`.
+
+**Decisão:** correção localizada de tela, reutilizando o motor existente. A abertura formal de obra nova ainda carece da medição de colabs/dias exigida pela ENTRADA-DE-OBRA. `CLAUDE.md:233-238`.
 
 ## 20/12 02:50 · sessao 4cdff47837c1 · RAIZ-DA-DISPUTA-REAGE-A-REGEN · leitura · origem=Code
 
@@ -1500,16 +1558,4 @@ A redução por impacto inferior a dez colaboradores exige medida pela função 
 
 A cura mais restritiva da PARADA 5 pressupõe bug provado. A escolha de congelar esse indicador constitui decisão de negócio ainda pendente. `.claude/skills/paradas-e-avais/SKILL.md:38-46`, `app/docs/LEIS.md:140`.
 
-## 20/12 01:54 · sessao f651b441a735 · - · - · origem=Ronald (tmux)
-
-- **Bloqueia 1 pelo estado de dúvida.** O PRINCÍPIO julga por achado, abrange alteração de competência exportada independentemente de dinheiro errado, exige reprodução por porta de produção ou dado real e determina que dúvida bloqueia. A ENTRADA-DE-OBRA restringe a abertura de obras novas, sem revogar esse portão. `CLAUDE.md:158-170,233-238`.
-
-- A decisão x_6 sustenta o alcance instantâneo vazio das duas janelas, conforme x_5, cuja fonte original permanece [nao verificado]. Não demonstra a invariância desse alcance. Em 21/12/2026, a competência 21/11–20/12 vira anterior e a corrente passa a 21/12–20/01/2027. A corrente entra incondicionalmente no cron, a anterior entra enquanto estiver sem tranca. Nenhuma dessas escolhas consulta entrega. `app/ponto/janelas.py:22-45,72-84`, `app/escala/services/furos_diarios.py:67-77`. Estado após a virada e diferenças efetivas por colaborador/dia [nao verificado].
-
-- A prova de execução combinando exportação vigente, ausência de tranca e delta pelo cron permanece [nao verificado]. O teste específico da janela anterior usa `colabs=[]` e `PeriodoFechado`, certificando a seleção de janelas. `app/escala/tests/test_apurar_janela_anterior.py:13-26`. O teste de escrita do diff certifica preservação de PKs e exclusão de dias suspeitos, sem estabelecer a fronteira da entrega. `app/escala/tests/test_furos_diarios_vinculo_do_dia.py:109-119`.
-
-- O LAÇO dispara pela repetição do arquivo e da contagem de bloqueios. `CLAUDE.md:212-221`. O corte posterior LACO-MEDE-IMPACTO exige medida pelo juiz real antes da decisão, por competência, e reduz alcance inferior a dez colaboradores sem exportação errada a lista ou aviso. `app/docs/CORTES.md:744`. O corte de 19/12 amplia o LAÇO por classe e acrescenta a quarta pergunta de entrada, sobre dependência de juiz em processo de unificação, com aplicação imediata às obras vivas. `app/docs/CORTES.md:854-859`. O vínculo do dia já possui juiz declarado. `app/docs/CORTES.md:498`. Dependência atual de outra obra [nao verificado].
-
-- **Reduzir o escopo**, mantendo a fatia fd1 estacionada até resolver a fronteira e permitindo seguir as fatias independentes, observados seus portões. Lei escrita que responda autoriza decisão contestável, enquanto lacuna real exige pergunta com números, candidatas, duas opções e custos. `CLAUDE.md:193-203,212-228`. A cura mais restritiva por decisão técnica pressupõe bug provado. `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
-
-_5366 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5367 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

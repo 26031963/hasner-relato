@@ -936,6 +936,16 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 02:46 colhido BO-ROTULO-FILA-DO-VERIF-RF2 DOSSIE/r.rc (02:45 rc=0): item 5 com 0 pergunta de lei, resolvido e fechado tambem mostram a espera; item 4 so falta alcance; o movimento do GLPI fica fora (pergunta propria)
 - 02:46 PUXADA BO-ROTULO-FILA-DO-VERIF-RF2 -> vaga 1: item 5, status_display da API le a espera do titular; construtor_i5 -> Codex construtor (wt-codex-bo-rotulo-fila-do-verif-rf2-024700)
 - 02:47 DESPACHO BO-ROTULO-FILA-DO-VERIF-RF2: colabs do item 4, chamados GLPI e dia do fato do item 5 -> Codex sonda (medida_i4)
+- 02:48 colhido BO-ROTULO-FILA-DO-VERIF-C6 volta_rc3/r.rc (02:48 rc=0): 976f4e9fc, 20947 testes, 0 vermelhos; falta o recorte_rc3
+- 02:49 colhido SOBRAS-O169-E4C-F5 entrada/r.rc (02:48 rc=0): 4 das 7 linhas sao saida simples; O169-LIMIAR-15-DUPLO, DST-ESCRITOR-FORA-DA-PORTA e ENTRADA-DEPOIS-DA-EXPIRACAO pedem medida antes
+- 02:49 DESPACHO SOBRAS-O169-E4C-F5: texto das 3 sondas -> Codex leitura; depois Codex sonda
+- 02:50 colhido PISTA-PESO volta_st2/r.rc (02:49 rc=71): infra, sem veredito; test_codex_n_vagas.sh bateu de novo no teto de 300 s, com a carga indo de 4,7 a 12 durante a volta e sem o ensaio da sombra ao lado
+- 02:50 superado PISTA-PESO verif_st2/r.rc (02:49 rc=3): nao aberto, a volta nao ficou verde
+- 02:50 superado PISTA-PESO inteira_st2/r.rc (02:49 rc=3): nao aberta, a volta nao ficou verde
+- 02:50 PISTA-PESO: medida do selo sozinho na VM armada na fila da trava (mede_n_vagas); a arvore 48e1643e6 so repete a volta depois do numero
+- 02:51 colhido RAIZ-DA-DISPUTA-REAGE-A-REGEN entrada/r.rc (02:50 rc=0): lacuna existe no codigo (o marco de intervalo some e a celula segue acusando por outro motivo, chamados/juizes.py:1652 e reconciliador.py:817); alcance atual sem medida, as 66 sao de 03/12
+- 02:51 DESPACHO RAIZ-DA-DISPUTA-REAGE-A-REGEN: texto da sonda de alcance -> Codex leitura; depois Codex sonda; abaixo de 10 colabs e sem dinheiro exportado errado vira lista ao DP
+- 02:51 colhido BO-ROTULO-FILA-DO-VERIF-C6 recorte_rc3/r.rc (02:51 rc=0): controle 242 OK, RED 10 falhas, M1 a M4 mortos; verif_rc3 ja aberto pelo lancador
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
