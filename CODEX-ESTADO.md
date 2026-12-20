@@ -1,7 +1,307 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 10:26** · publicado em **20/12/2026 10:27** (UTC-3)
+> Ultima resposta processada: **20/12/2026 10:29** · publicado em **20/12/2026 10:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 10:29 · sessao 1713fbd32212 · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
+
+RESUMO: achado | proximo: conferir as entradas das duas donas apos o pouso e abrir o construtor da fatia | onde: app/docs/CORTES.md:855
+
+# FOLGA-TRABALHADA-RESOLVE — contrato da fatia
+
+**DECIDIDO PELA LEI L-001/L-002/L-007/L-099 e CORTES.md:744,855: redesenhar pelas autoridades existentes, com a nova ação exclusivamente avulsa | contestavel**
+
+A obra supera a ENTRADA-DE-OBRA. O sistema atualmente recusa `trabalhou` em folga, e a medida identifica 70 dias de 40 colaboradores, com repercussão financeira potencial nas cinco competências. `app/ponto/services/veredito_celula.py:400-401`, `x_2_medida.txt:23,73-77`, `CLAUDE.md:233-238`.
+
+As referências aos anexos usam a numeração das linhas a partir do início de seu conteúdo fornecido. A identidade Git da cópia está [nao verificado].
+
+## 1. Conferência da medida
+
+### Fase A — universo atingido
+
+| Competência | Folgas com par fora da ordem | Sem decisão humana | Protegidas | Proteção indeterminada |
+|---|---:|---:|---:|---:|
+| 08/2026 | 25 dias | 24 dias / 14 colabs | 25 | 0 |
+| 09/2026 | 17 dias | 17 dias / 12 colabs | 17 | 0 |
+| 10/2026 | 16 dias | 16 dias / 12 colabs | 0 | 1 |
+| 11/2026 | 8 dias | 8 dias / 6 colabs | 0 | 0 |
+| 12/2026 | 7 dias | 5 dias / 5 colabs | 0 | 0 |
+
+Fontes por competência: `x_2_medida.txt:5,9,13,17,21`.
+
+- A varredura encontrou 1.764 folgas com batida em 359 colaboradores. Dos 73 dias com par fora da ordem, 70 estavam sem decisão humana, envolvendo **40 colaboradores distintos**. `x_2_medida.txt:23`.
+- Todos os 73 dias estavam lavrados. A coluna `sem_veredito` registra ausência de lavratura, enquanto `sem_veredito_humano` identifica ausência de decisão humana. O predicado exato usado pela sonda para classificar a autoria está [nao verificado]. `x_2_medida.txt:5,9,13,17,21`.
+- Existem duas inversões intocáveis em setembro e duas em dezembro. Setembro tem os 17 dias entregues. Agosto tem os 25 trancados. A interseção individual dos estados com os 70 dias-alvo está [nao verificado]. `x_2_medida.txt:5,9,21`.
+
+### Fase B — significado das colunas
+
+| Coluna | Significado |
+|---|---|
+| `min_gravado` | Minutos da fotografia persistida do fechamento. |
+| `min_devido_atual` | Minutos derivados dos fatos atuais. |
+| `min_devido_ordenado` | Minutos da hipótese com os tipos das batidas-alvo ordenados. |
+| `delta_atual_gravado` | Devido atual menos gravado. |
+| `delta_ordenado_gravado` | Devido ordenado menos gravado. |
+| `delta_ordenado_atual` | Efeito incremental da ordenação simulada. |
+| `delta_abs_*` | Soma das diferenças individuais em módulo, expondo compensações ocultas pelo saldo líquido. |
+| `colabs_comparados` | Colaboradores efetivamente comparados naquele agrupamento. |
+| `colabs_delta_*` | Colaboradores com diferença na comparação indicada. |
+| `colabs_entregues_delta_*` | Subconjunto com diferença e competência entregue. |
+
+As identidades aritméticas conferem com os registros apresentados. As portas financeiras correspondentes são `valores_do_gravado`, `recalcular_fechamento_mes` com `calcular_devido=True` e `apurar_por_fatia`. A implementação da sonda de ordenação e seus argumentos efetivos estão [nao verificado]. `x_2_medida.txt:29-77`, `app/ponto/portas/regen_exportada.py:77-84`, `app/ponto/services/fechamento.py:167-231,648-676`.
+
+### Efeito nas horas trabalhadas
+
+Valores em minutos.
+
+| Comp. | Gravado | Atual | Ordenado | Ordenado − atual | Diferença absoluta | Colabs afetados | Entregues afetados |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 08 | 241.126,8 | 272.550,6 | 279.273,6 | +6.723,0 | 6.723,0 | 8 | 6 |
+| 09 | 265.234,8 | 293.502,0 | 297.300,6 | +3.798,6 | 3.798,6 | 7 | 7 |
+| 10 | 315.671,4 | 314.689,8 | 317.041,2 | +2.351,4 | 3.637,8 | 7 | 0 |
+| 11 | 298.932,6 | 298.932,6 | 299.474,4 | +541,8 | 541,8 | 1 | 0 |
+| 12 | 240.240,6 | 240.240,6 | 240.789,0 | +548,4 | 648,0 | 3 | 0 |
+
+Fonte: `x_2_medida.txt:73-77`.
+
+### Rubricas que mudam pela ordenação
+
+| Comp. | Empresa | Rubrica | Delta líquido (min) | Delta absoluto (min) | Colabs | Entregues |
+|---|---:|---:|---:|---:|---:|---:|
+| 08 | 2 | 25 | +540,0 | 640,8 | 4 | 4 |
+| 08 | 2 | 150 | +120,0 | 120,0 | 1 | 1 |
+| 08 | 2 | 200 | +1.306,2 | 1.407,0 | 5 | 5 |
+| 08 | 2 | 243 | −360,0 | 480,0 | 6 | 6 |
+| 08 | 3 | 243 | +120,0 | 120,0 | 1 | 0 |
+| 09 | 2 | 243 | +10,8 | 130,8 | 3 | 3 |
+| 09 | 3 | 243 | −60,0 | 60,0 | 1 | 1 |
+| 10 | 2 | 25 | −94,8 | 216,0 | 3 | 0 |
+| 10 | 2 | 200 | +129,0 | 129,0 | 2 | 0 |
+| 10 | 2 | 243 | −180,0 | 300,0 | 5 | 0 |
+| 10 | 3 | 200 | +126,6 | 126,6 | 1 | 0 |
+| 10 | 3 | 243 | −120,0 | 120,0 | 2 | 0 |
+| 11 | 2 | 200 | +249,0 | 255,0 | 3 | 0 |
+| 11 | 2 | 243 | −120,0 | 120,0 | 2 | 0 |
+| 11 | 3 | 200 | +98,4 | 98,4 | 1 | 0 |
+| 11 | 3 | 243 | −180,0 | 180,0 | 1 | 0 |
+| 12 | 2 | 243 | −49,8 | 49,8 | 1 | 0 |
+| 12 | 3 | 200 | −49,2 | 49,2 | 1 | 0 |
+
+Fonte: `x_2_medida.txt:29-72`.
+
+A rubrica 25 corresponde ao adicional noturno. A 150 está associada à HE50, a 200 à HE100 e à folga trabalhada, e a 243 à intrajornada. O cadastro efetivo de rubricas pode variar por empresa mediante a autoridade `_rubricas_map`. `app/folha/export.py:437-466,1154-1161`, `app/ponto/models.py:1015-1025`.
+
+A rubrica 8069 apresenta diferenças entre gravado e devido, mas sua coluna `delta_ordenado_atual` é zero nas cinco competências. É um controle importante para distinguir a divergência anterior do efeito específico desta obra. `x_2_medida.txt:29-72`, `app/folha/export.py:400-416`.
+
+Os identificadores individuais dos colaboradores afetados e a união dos colaboradores entre rubricas estão [nao verificado]. As contagens por rubrica podem conter o mesmo colaborador.
+
+**Conclusão financeira.** Há repercussão potencial por rubrica em competências entregues de agosto e setembro. O valor efetivamente pago, importado no Domínio ou devido em reais está [nao verificado]. A medida é suficiente para dimensionar a obra pela L-114. `x_2_medida.txt:29-47`, `app/docs/LEIS.md:159`.
+
+### Os três `FechamentoSemResposta`
+
+| Comp. | Tentadas | Comparadas | Sem gravado | Sem comparação | Dias-alvo medidos |
+|---|---:|---:|---:|---:|---:|
+| 08 | 40 | 37 | 3 | 3 | 24/24 |
+| 09 | 40 | 38 | 1 | 2 | 17/17 |
+| 10 | 40 | 37 | 3 | 3 | 16/16 |
+| 11 | 40 | 36 | 4 | 4 | 8/8 |
+| 12 | 40 | 33 | 5 | 7 | 5/5 |
+| **Total** | **200** | **181** | **16** | **19** | **70/70** |
+
+Fonte: `x_2_medida.txt:24-28`.
+
+O encerramento registra três falhas em `B_financeiro`, com zero erros internos e zero exceções observadas do motor. A diferença entre 19 unidades sem comparação e 16 sem gravado é compatível com essas três falhas. A atribuição exata aos meses e colaboradores está [nao verificado]. `x_2_medida.txt:78`.
+
+A porta financeira devolve um mapa por colaborador. Uma resposta pode faltar por ausência no universo, ausência de linha guardada, ausência de apuração ou falha capturada. A implementação da classe `FechamentoSemResposta` da sonda está [nao verificado]. Essas unidades devem permanecer indeterminadas na comparação financeira. `app/ponto/services/fechamento.py:746-767,1561-1569,1606-1609,2166-2174`.
+
+## 2. Destino dos cinco bloqueios
+
+| Bloqueio | Entrada da autoridade existente | O que sobra para a fatia | Desaparece pelo pouso? | [nao verificado]
+|---|---|---|---|
+| **B1 — ordem das travas** | `travar_entrega`, `exigir_entrega_travada` e o padrão Empresa → Colaborador → Batidas. `app/folha/export.py:599-665`, `app/ponto/services/par_relampago_na_lista.py:172-188`. | Consumir a entrada coordenada da dona, relendo empresa e jurisdição. A declaração de folga precisa compartilhar essa ordenação. `app/chamados/services/validacao.py:589-597`, `app/ponto/portas/celula.py:267-280`. | **Não demonstrado.** A cura da inversão permanece [nao verificado]. |
+| **B2 — aprovação/tranca concorrentes** | K6, F6, C20, K9 e a entrada contratada `competencia_ja_paga`. `app/folha/export.py:668-741`, `app/ponto/janelas.py:87-104`, `app/chamados/juizes.py:1092-1106`, `app/docs/BACKLOG.md:2546`. | Garantir que aprovação individual, lote, tranca e ato de correção compartilhem a serialização até o commit. `app/ponto/services/fechamento.py:1621-1661,1759-1811`. | **Não demonstrado.** Unificar o predicado de competência paga ainda exige provar a coordenação dos escritores. |
+| **B3 — FolgaDia × célula editada** | `grade_dia`, `folga_lancada_do_dia`, precedência A2 e status D4. `app/escala/utils.py:1228-1253`, `app/ponto/precedencia.py:244-271,416-471`, `app/ponto/status_dia.py:113-158`. | Usar a mesma natureza efetiva na oferta e no clique. Uma folga válida pode prevalecer sobre a célula de trabalho, conforme os testes existentes. `app/escala/tests/test_grade_folga_de_calendario_e_do_vinculo.py:70-104`. | **Não.** O vínculo entre oferta e ato pertence a esta fatia. |
+| **B4 — universos de paridade** | `batidas_apuraveis`, `dia_das_batidas` e `CargaDaJanela`. `app/ponto/turnos.py:2992-3054,3341-3361,3380-3383`. | Consumir o mesmo conjunto de PKs apuráveis, incluindo as órfãs atribuídas pelo juiz. A tela atualmente percorre as batidas dos turnos apresentados. `app/colaboradores/services/calendario.py:357-361,437-440,725-737`. | A dona resolve a entrada comum de atribuição. A igualdade da contagem ainda precisa do encaixe desta fatia. |
+| **B5 — promessa do lote** | POST avulso, formulário do Resolver e POST coletivo existentes. `app/ponto/views.py:3523,3564-3573`, `app/templates/ponto/partials/_veredito_dia.html:33-54`. | Dar a nova ação somente no avulso e recusar também sua execução mediante POST coletivo direto. | **Não.** A cura pertence integralmente a esta fatia. |
+
+A `DIA-DA-BATIDA-JUIZ-UNICO` também tem em andamento a atomicidade do Resolver, JAN2/JAN3. Sua homologação final permanece [nao verificado]. A fatia deve consumir essa entrega. `x_3_dia.md:1-7`, `app/docs/BACKLOG.md:1929`.
+
+**Condição de partida do construtor:** conferir particularmente B1 e B2 nas árvores resultantes dos pousos. Eventual saldo nessas autoridades deve ser curado na respectiva dona, pelo corte de entrada e laço por classe. `app/docs/CORTES.md:854-859`, `CLAUDE.md:163-167`.
+
+## 3. Menor desenho
+
+### Ato administrativo avulso
+
+1. O juiz existente `resolver_dia_oferecido` alimenta a oferta. Para folga efetiva com batidas apuráveis em quantidade par positiva, apresentar **“Trabalhou — as batidas valem na ordem”**. Preservar as demais ofertas existentes do Resolver. `app/docs/BACKLOG.md:1159`, `app/colaboradores/services/calendario.py:93-104,178-183`.
+
+2. No POST, a entrada transacional das donas relê natureza, vínculo, empresa, competência, universo apurável e jurisdição. A competência tem de ser obtida pela janela da empresa e pelo dia atribuído pelo juiz. `app/docs/LEIS.md:76-77,119`, `app/ponto/services/fechamento.py:1950-1981,2310-2331`.
+
+3. Em competência apta, ordenar cronologicamente as marcas pertencentes ao dia e aplicar `E,S,E,S...`. Chamar `flip_tipo` somente nas divergentes, com autor admin e motivo literal `folga trabalhada: tipos pela ordem, decisao do admin`. Preservar todas as PKs, horários e marcas retratadas. Recusar integralmente se for necessária a inversão de marca intocável. `app/docs/BACKLOG.md:1159`, `app/docs/PROMPTS.md:1666`, `app/ponto/services/flip_batida.py:10-61`, `app/ponto/services/veredito_celula.py:20,417-424`.
+
+4. Usar a geometria da dona para conferir a jornada corrigida e os dias vizinhos. A correção pode reorganizar os pares do dia-alvo, preservando a atribuição e a geometria dos dias estranhos ao ato. Conferir reclamantes, assinaturas de turnos e minutos, em conjunto com o mapa por PK. `app/ponto/turnos.py:3246-3278`, `app/docs/LEIS.md:119,124`.
+
+5. Lavrar pelo mesmo fio de `veredito_celula`, inclusive quando o par já estiver em ordem e faltar a decisão humana. Todos os flips, lavratura e efeitos financeiros autorizados pertencem à mesma unidade atômica. `app/ponto/services/veredito_celula.py:174-246,480-542`, `app/ponto/services/fechamento.py:2334-2357`, `app/docs/LEIS.md:65`.
+
+6. Preservar integralmente o comportamento do ramo de trabalho. A nova ação avulsa jamais poderá ser executada pelo POST coletivo, mesmo mediante uma lista de uma só data. `app/docs/BACKLOG.md:1159`, `app/ponto/views.py:3564-3573`.
+
+### Competência protegida
+
+As perguntas existentes têm escopos próprios.
+
+| Entrada | Pergunta respondida |
+|---|---|
+| K6 — `competencia_entregue` | Existe exportação vigente? |
+| F6 — `competencia_fechada` | O fechamento individual está aprovado ou exportado? |
+| C20 — `dia_da_pergunta_trancado` | O acervo da pergunta está trancado? |
+| K9 — `competencia_fechada_para_celula` | Há entrega ou holerite publicado que proteja a célula? | [nao verificado]
+| `competencia_ja_paga` | Autoridade contratada para entrega ou pagamento externo cadastrado. |
+
+`app/folha/export.py:668-741`, `app/ponto/janelas.py:87-104`, `app/chamados/juizes.py:1092-1106`, `app/docs/BACKLOG.md:2546`.
+
+Em competência entregue, fechada ou paga fora, a porta recusa com texto, preserva o gravado e encaminha o caso ao DP pela porta existente de Pauta. Exemplo de texto para o contrato:
+
+> Competência 09/2026 entregue. A correção das batidas foi encaminhada ao DP. O fechamento gravado foi preservado.
+
+A Pauta leva colaborador, dia, empresa, competência, motivo e os números gravado/devido quando disponíveis. O caso indeterminado deve ser identificado como tal. Repetição da recusa deve reaproveitar o encaminhamento existente. `app/pautas/services.py:113-123,175-212`, `app/chamados/services/fabrica_da_celula.py:253-287`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:198-222`.
+
+A recusa é específica deste ato administrativo. A L-113 disciplina o recálculo genérico fora da guarda, e a PARADA 2 protege intervenções no gravado exportado. `app/docs/LEIS.md:127,160-161`, `CLAUDE.md:189-203`.
+
+## 4. Arquivos, leitores, escritores e certificação
+
+### Arquivos da fatia
+
+| Arquivo | Alteração prevista |
+|---|---|
+| `app/ponto/services/veredito_celula.py:349-542` | Ramo da folga, consumo das entradas das donas e lavratura. |
+| `app/colaboradores/services/calendario.py:93-268` | Oferta pela natureza efetiva e pelo universo comum. |
+| `app/ponto/views.py:3514-3599` | Entrada avulsa, recusa no coletivo e resposta administrativa. |
+| `app/templates/ponto/partials/_veredito_dia.html:33-54` | Texto específico da nova ação. |
+| `app/templates/colaboradores/partials/_calendario_grade.html:154-160` | Excluir a nova ação da seleção coletiva. |
+| `app/ponto/tests/test_folga_trabalhada_resolve.py` | Novo módulo RED proposto, existência na cópia [nao verificado]. |
+
+### Autoridades consumidas
+
+- Alteração do tipo da batida por `flip_tipo`. `app/ponto/services/flip_batida.py:10-61`.
+- Ata pelo escritor canônico da célula. `app/escala/models.py:1979-1989`, `app/ponto/tests/test_selo_veredito_so_pela_porta.py:181-228`.
+- Atribuição e universo da batida pela dona DIA. `app/ponto/turnos.py:2992-3054`.
+- Competência, janela, travas e recálculo pela respectiva dona. `app/folha/export.py:599-741`, `app/ponto/services/fechamento.py:1950-1981,2310-2357`.
+- Encaminhamento ao DP por `pautas.services.escrever`. `app/pautas/services.py:175-212`.
+
+O censo de leitores precisa abranger especialmente a oferta avulsa, o atalho da competência corrente, a consulta plural e `tarefa_do_dia`, que consome a oferta. O atalho atual monta sua resposta com data, status e recusa de precedência. `app/colaboradores/services/calendario.py:186-268,897-901`, `app/chamados/services/tarefa_do_dia.py:758-774`.
+
+### Casos escritos pela regra antes do código
+
+| Caso | Resposta exigida | Fundamento |
+|---|---|---|
+| Folga com 08h E, 12h S, 13h S, 17h E | Dois flips, terceira e quarta marcas. Dois intervalos trabalhados somando 480 minutos, intervalo real de 60 minutos, previsto de folga zero. A decisão de HE segue sua autoridade própria. | `BACKLOG.md:1159`, `LEIS.md:65,117`, `PROMPTS.md:1666` |
+| Folga com E,S em ordem, sem decisão humana | Zero flips e veredito pelo fio existente. | `BACKLOG.md:1159` |
+| Folga com três apuráveis, sendo uma órfã | Recusa explicando quantidade ímpar. Oferta e ato usam as mesmas três PKs. | `LEIS.md:60,76`, `BACKLOG.md:1159` |
+| Duas apuráveis e uma retratada | Paridade dois. A retratada permanece íntegra e visível no universo cru. | `LEIS.md:76` |
+| Uma inversão necessária envolve marca manual ou aprovada | Recusa integral, com zero alterações do ato. | `PROMPTS.md:1666`, `app/ponto/services/veredito_celula.py:417-424` |
+| FolgaDia válida e célula editada para trabalho | Natureza efetiva conforme a precedência existente, igual na grade, oferta e clique. Controle oposto com calendário de vínculo alheio. | `app/escala/tests/test_grade_folga_de_calendario_e_do_vinculo.py:70-104` |
+| Turno atravessa meia-noite ou virada da competência | Pertence ao dia determinado pelo juiz. Conferir proteção de todas as competências envolvidas. | `LEIS.md:77,119` |
+| Correção absorveria uma batida do dia vizinho | Recusa integral, preservando a geometria alheia. | `LEIS.md:124`, `app/ponto/turnos.py:3246-3278` |
+| Declaração de folga concorrente | Ambas as portas observam a ordem global das travas. | `app/folha/export.py:599-665` |
+| Aprovação individual, coletiva ou tranca concorrente | Ordem serializável. Se a proteção vencer, recusa antes de qualquer flip. | `app/ponto/services/fechamento.py:1621-1661,1759-1811` |
+| Competência entregue, fechada ou paga fora | Texto de recusa, encaminhamento DP, batidas e gravado preservados. | `CLAUDE.md:189-203`, `BACKLOG.md:2546` |
+| Segundo flip falha ou lavratura falha | Rollback completo do ato. | `LEIS.md:65,124`, `x_3_dia.md:4-7` |
+| Repetição do clique | Nenhuma nova inversão, duplicação de decisão ou de encaminhamento DP. | `CLAUDE.md:39-43` |
+| POST coletivo com trabalho e folga, ou somente uma folga | A correção nova permanece exclusiva do ato avulso. | `app/ponto/views.py:3564-3573`, `app/templates/ponto/partials/_veredito_lote_barra.html:3-13` |
+| Trabalho incompleto | Comportamento anterior do Resolver preservado. | `BACKLOG.md:1159`, `app/ponto/tests/test_veredito_celula.py:52-74,113-125` |
+
+Nas referências abreviadas da tabela, `BACKLOG.md`, `LEIS.md` e `PROMPTS.md` pertencem a `app/docs/`.
+
+### Mutantes que os selos devem matar
+
+- Contar apenas as batidas exibidas, contar retratada ou aceitar ímpar.
+- Introduzir veto local exclusivamente por `CelulaDia.trabalha`.
+- Inverter marca intocável, alterar timestamp ou inserir uma batida.
+- Permitir que somente o primeiro flip seja confirmado.
+- Dispensar a releitura da competência sob trava ou desproteger a competência vizinha.
+- Ocultar o checkbox deixando o POST coletivo executar a nova ação.
+- Permitir respostas diferentes entre calendário e consulta plural.
+- Duplicar efeito na repetição e alterar o ramo de dia de trabalho.
+
+Contraexemplos e mutantes exigidos pelas L-002, L-007, L-025 e L-099 e pelo rito de revisão de mão única. `app/docs/LEIS.md:60,65,76,124`, `CLAUDE.md:22-29,171-174`.
+
+**PRONTO:** col502, dia 10/10, chamado #35892, resolvido em um clique na sombra, obedecidas as guardas da jurisdição. Os dados individuais atuais desse caso estão [nao verificado]. O aceite original permanece `app/docs/BACKLOG.md:1159`.
+
+### Linha do commit [nao verificado]
+
+```text
+LEI-AKITA: origem=veredito_celula/resolver_dia_oferecido, testemunha=grade_dia/A2/D4/dia_das_batidas/batidas_apuraveis/K6/F6/C20/K9/competencia_ja_paga, RED=test_folga_trabalhada_resolve, quem-mais-le=calendario_ofertas_plural/tarefa_do_dia/Resolver_avulso_e_lote, juizes novos=0, padrao=escritor unico
+```
+
+Linha proposta conforme `CLAUDE.md:58-65` e `app/docs/GLOSSARIO.md:12`. Sua realização deverá ser conferida no diff.
+
+## 5. Algum pedaço construível já?
+
+**Não há recorte funcional comprovadamente independente das duas donas.**
+
+A interseção conhecida está no Resolver, cuja atomicidade é objeto de JAN2/JAN3. `app/ponto/services/veredito_celula.py:480-542`, `x_3_dia.md:1-7`.
+
+Os demais candidatos a arquivos exclusivos são:
+
+- `app/templates/ponto/partials/_veredito_dia.html`
+- `app/templates/colaboradores/partials/_calendario_grade.html`
+- Novo `ap
+
+[truncado em 20000 de 21550 caracteres]
+
+## 20/12 10:29 · sessao 5e8d06a97666 · Q-VIVAS-LEITORES-SEM-JUIZ · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED-CERTO, mutantes, suite e custo do C6 | onde: app/chamados/services/janela_colab.py:88
+
+Implementada a mudança do seletor e escritos os seis testes solicitados. Sintaxe conferida em memória, sem executar a suíte ou gerar bytecode. (`app/chamados/services/janela_colab.py:48`, `app/chamados/tests/test_c1_janela_colab.py:123`.)
+
+### Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D1 | Janela corrente preservada. Candidatas consultadas somente fora dela. `janela_colab.py:64-80` |
+| D2 | Preserva chamado aberto, pergunta viva ou correção disponível. `janela_colab.py:81-112` |
+| D3 | Reutiliza a eleição do cartão e `permite_correcao_no_cartao`. `services/fio.py:161`, `models.py:2700`, `janela_colab.py:94-112` |
+| D4 | Relações, decisões e tranca carregadas em lote. `hoje` entregue ao C6. `janela_colab.py:62-89` |
+| D5 | Queryset filtrável e ordenado por `-criado_em`. `janela_colab.py:114` |
+| D6 | Docstrings e comentário atualizados. `janela_colab.py:1`, `48`, `70` |
+| D7 | Seis testes com relógio explícito e C6 real. `test_c1_janela_colab.py:123-209` | [nao verificado]
+
+### RED-CERTO e mutantes propostos
+
+As referências dos testes são de `app/chamados/tests/test_c1_janela_colab.py`. As trocas literais são em `app/chamados/services/janela_colab.py`.
+
+| Teste | Regra provada | Mutante a executar pelo Code | [nao verificado]
+|---|---|---|
+| A, linha 123 | Encerrado antigo, pergunta morta, sai para Arquivados. | L89, `com_pergunta.update(pk for pk, ps in por_chamado.items() if fio_vivo(ps, hoje=hoje))` → `com_pergunta.update(por_chamado)` |
+| B, linha 136 | Uma pergunta viva basta para preservar o chamado. | L89, `if fio_vivo(ps, hoje=hoje)` → `if False` |
+| C, linha 148 | Chamado ainda aberto permanece. | L81, `if p.chamado_destino.status_local not in ENCERRADOS:` → `if False:` |
+| D, linha 155 | Correção disponível preserva o chamado, respeitada a eleição e o limite. | L112, `if d.permite_correcao_no_cartao(por_cartao[pk])` → `if False` e, separadamente, `if True` |
+| E, linha 185 | Dentro da janela permanece sem consultar C6. | L80, `chamados.exclude(janela)` → `chamados.all()` |
+| F, linha 193 | Igualdade de consultas entre 2 e 10 chamados. | L75, `.prefetch_related('decisoes').order_by()` → `.order_by()` |
+
+Mutantes adicionais:
+
+- B, relógio: `fio_vivo(ps, hoje=hoje)` → `fio_vivo(ps)`. (`janela_colab.py:89`.)
+- D, eleição: substituir `disputas_do_chamado_em_lote(sem_acao, abertas_por_container=abertas_por_container)` por `{pk: por_chamado[pk][0].disputa for pk in sem_acao}`. (`janela_colab.py:96`.)
+- D, universo do cartão: `.exclude(pk__in=ja_lidas)` → `.filter(pk__in=[])`. (`janela_colab.py:108`.)
+
+**Motivo esperado do RED A na base:** a resposta concorda com a lâmpada da saída, portanto está morta pelo C6, mas permanece no pré-filtro `q_vivas`. O seletor original aceita diretamente seu destino. (`app/chamados/juizes.py:1632`, `app/chamados/models.py:4278`, `janela_colab.py:61` da base.) Execução do RED e dos mutantes [nao verificado].
+
+### Leitores
+
+| Leitor | Efeito |
+|---|---|
+| API v2 | Exclusão do chamado da lista. `app/api/views.py:995` |
+| Meu Atendimento | Exclusão do cartão. `app/chamados/services/fio.py:462` |
+| Detalhe | Guarda da lista passa a devolver falso para o chamado excluído. `app/chamados/views.py:233` |
+| Arquivados | Recebe o chamado pelo complemento. `app/chamados/views_arquivar.py:207` |
+| Auditoria I6 | Preserva a exceção das perguntas efetivamente vivas. `app/chamados/management/commands/auditar_invariantes_chamados.py:527-548` |
+
+### Achado de custo pendente
+
+O lote utiliza `tranca_da_consulta`, já empregado na leitura corrente do app. O teste F cobre a ampliação do número de chamados na mesma competência. O custo dos demais degraus do C6 ainda pode incluir consultas avulsas de falta e materialização, além das consultas de tranca por competência. (`app/chamados/services/pergunta_no_app.py:65`, `app/chamados/juizes.py:1168`, `1667-1688`.) Teto geral de consultas [nao verificado].
+
+Certificação funcional, RED, mutantes e suíte ficam pendentes do Code e do opus verificador. [nao verificado]
 
 ## 20/12 10:26 · sessao 8770f54338d1 · - · - · origem=Ronald (tmux)
 
@@ -1095,38 +1395,4 @@ Leitura somente. Nenhum arquivo foi criado, editado ou apagado. Houve sobreposi�
 
 Os REDs de E3 precisam cobrar reescrita byte a byte idêntica, tentativa aberta declarando o caminho e relance concorrente com registro frustrado. O R16 atual utiliza somente `LANCADO` e `job.out`. (`bin/tests/test_registro_job.sh:552-584`)
 
-## 20/12 09:55 · sessao 94877d40a04a · - · - · origem=Ronald (tmux)
-
-**E8 — verde no desenho**, condicionado à implementação integral de E5. As três fixtures restauradas pelos hunks de x_6 ficam sem o escritor adjacente: [nao verificado]
-
-| Selo | Localização da porta | Destino hipotético com escritor local |
-|---|---|---|
-| MUNDO | `$T/porta/` e `$T/git-montagem/` | `$T/logs/registro_jobs` |
-| Impacto | `self.root/porta/bin/` | `self.root/porta/logs/registro_jobs` |
-| Volta RC | `$T/<caso>/bin/` | `$T/<caso>/logs/registro_jobs` |
-
-Fundamento em `bin/tests/test_suite_impacto_host_mundo.sh:106-113,223-229`, `bin/tests/test_suite_impacto.py:74-119`, `bin/tests/test_volta_intermediaria_rc.sh:10-40` e `bin/registro_job.py:59-68`. A restauração do blob da main e a execução futura estão [nao verificado].
-
-**E5 — frase corrigida, verde:** todos os avisos, inclusive os emitidos pelo Bash quando o módulo está ausente, devem usar o descritor seguro ou `/dev/null`. Dois selos restaurados cobram diagnóstico exatamente igual ao original. `bin/tests/test_volta_intermediaria_rc.sh:83-90`, `bin/tests/test_suite_impacto.py:1025-1037`, `bin/volta_intermediaria.sh:33-36`, `bin/suite_impacto_host.sh:29-32`.
-
-**RED residual de E8:** a igualdade de decisão entre as variantes pode passar se ambas desativarem o registro. Cobrar também, na variante com escritor, o JSON terminado de `selos_host`, com o RC observado, e confirmar a execução da porta em ambas. `bin/tests/test_registro_job.sh:606-615`, `bin/tests/test_suite_impacto_host_mundo.sh:139-159`.
-
-Uma janela de leitura de 152 linhas excedeu a dieta por engano. Nenhum arquivo foi criado, alterado ou apagado.
-
-## 20/12 09:54 · sessao 71b6379dfcd3 · - · - · origem=Ronald (tmux)
-
-**E1 sombra — verde na unidade da tentativa, vermelho na herança incompleta.** A frase precisa abranger toda tentativa titular, incluindo aquisição negada e modos diretos sem trava. `--com-a-sombra` admite comando arbitrário, portanto `simular_folha par` e `diff_janela_he_total.sh` também podem receber a trava herdada e precisam dispensar abertura própria. O RED dos titulares isolados deixaria passar essa falha. (`bin/sombra.sh:606-630`, `bin/simular_folha.sh:67-101`, `bin/diff_janela_he_total.sh:17-22`).
-
-Os três titulares operacionais encontrados são:
-
-- `bin/sombra.sh:592,605,610,641`.
-- `bin/simular_folha.sh:67,96`.
-- `bin/diff_janela_he_total.sh:18`.
-
-Há aquisições breves para sondagem em `bin/handoff_sessao.sh:263-275` e `bin/disjuntor.py:435-454`. As fixtures adquirem a trava descartável em `bin/tests/test_disjuntor.sh:244,251,307,646` e `bin/tests/test_b3_solta_sozinho.sh:817-818`.
-
-Nenhum selo pétreo encontrado nomeia os dois scripts. A referência a `simular_folha.sh` pertence a `bin/tests/test_crons_na_documentacao.sh:18-23`, fora da definição de `bin/codex_pergunta.sh:345-358`.
-
-A devolução efetiva da trava exige que nenhum descendente conserve seu descritor. Fechar FD8 no titular sozinho não garante esse predicado para o comando arbitrário admitido por `--com-a-sombra`. (`bin/sombra_trava.sh:4-7,26-38`, `bin/sombra.sh:610-615`). Ocorrências externas à cópia [nao verificado].
-
-_5577 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5579 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
