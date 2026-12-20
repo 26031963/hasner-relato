@@ -1,6 +1,6 @@
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto depois do 0 em perguntas de lei); leitores e escritores em logs/VINCULO-DE-HOJE-FORA-DO-CENSO/construtor_pr2/brief.md
 
-AVISO: CLEAR devido desde 04:01
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (04:17) -- (20/12 04:16) era o AVISO de clear devido; fila retomada pelo HANDOFF-SESSAO.md
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (03:16) -- (20/12 03:15) PRONTO PARA CLEAR; marco: comboio cb2 no ar (f14753762, 03:14); jobs vivos todos destacados, com rc em arquivo. Proximo: (1) ROTULO-APLICADA construtor_ap3 pronto = commit, recorte M1 a M11, volta e verif_ap3; (2) VINCULO verif_pr2 verde = inteira, opus final e pouso; (3) inteira_cb3 verde = pouso da rc3, mao dupla; (4) inteira_a10b verde = opus final com digest novo; (5) sondas_run da SOBRAS e sonda_run da RAIZ = decidir pela ENTRADA-DE-OBRA; (6) vaga 2 de construtor livre
 PAREI: censo-FOLGA-TRABALHADA-RESOLVE | RESPONDIDA por censo fechado (00:10) -- brief da ft5 aceito pelo portao e construtor entregue
 
@@ -1031,6 +1031,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 04:03 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: leitura_c10 -> Codex (cada grupo e defeito de producao ou duble; continuar, reduzir escopo ou redesenhar pela lei viva); sem construtor novo ate a resposta
 - 04:06 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO construtor_mi4/r.rc (04:05 rc=0): os 3 bloqueios do verif_mi3 curados em 5 arquivos, diff lido inteiro; commit 1bd0066ef na copia; recorte_mi4 (controle, 2 REDs, 11 mutantes), volta_mi4 e verif_mi4 encadeados; vaga 1 livre
 - 04:07 DESPACHO ABSOLVIDA-PELA-FOLGA: dossie -> Codex leitura (a trava APP-MENSAGENS-MSG-0 caiu em 2327d979d; peneira: 63 dias reconheciveis de 08 a 12, 2 deles na 12); passando na entrada, o construtor vai a vaga 1, sem tocar competencia entregue
+- 04:15 colhido O50-CELULA-APOS-DESLIGAMENTO leitura_c10/r.rc (04:14 rc=0): REDUZIR ESCOPO; dos 60 vermelhos, 11 sao defeito de producao (10 de consulta por linha, 1 de recusa que escapa da tela) e o resto e fixture, duble ou instrumentacao; achado novo: editar_dia cria celula pos-demissao pelo Plano de Folgas (lido no codigo, reproducao [nao verificado])
+- 04:15 DECIDIDO PELA LEI LEI-AKITA 1 e 7 e MENOS-E-MAIS: O50 reduz, com uma decisao de nascimento nos tres escritores, e sai o preparo coletivo do atendimento | contestavel; recorte_c10 parado por mim (a arvore dele nao pousa mais), com o job 1220012715_ea65072e cancelado na pista
+- 04:15 PUXADA O50-CELULA-APOS-DESLIGAMENTO -> vaga 1: construtor_c11 sobre a main f14753762 mais so os arquivos que ficam; a ABSOLVIDA-PELA-FOLGA espera vaga com dossie
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0

@@ -1,7 +1,214 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 04:14** · publicado em **20/12/2026 04:15** (UTC-3)
+> Ultima resposta processada: **20/12/2026 04:17** · publicado em **20/12/2026 04:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 04:17 · sessao 9698aaeef845 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: completar a ordem das travas no consumidor do outbox e certificar m1 | onde: app/chamados/reconciliador.py:1714
+
+## Entrega
+
+- [Diff completo da construção](/tmp/tmp.TRFQtIt48x/m1.diff)
+- [r.md com decisões, censo, REDs e mutantes](/tmp/tmp.TRFQtIt48x/r.md)
+- [Novo selo T1–T7](folha/tests/test_consumidores_competencia_paga.py)
+
+`py_compile` concluiu com rc 0 nos 12 arquivos Python alterados. O diff passou em `git diff --check` e os dez mutantes passaram individualmente na conferência de aplicação. Suíte, RED executado, morte dos mutantes e efeito em produção **[nao verificado]**. [nao verificado]
+
+## Decisões
+
+| D | Implementação |
+|---|---|
+| D1 | Sete consumidores passaram a consultar K10. Origem em `app/folha/services/competencia_paga.py:37`. |
+| D2 | Janela existente preservada. As derivações coincidem por inspeção em `app/ponto/janelas.py:72`, `app/folha/services/competencia_paga.py:29` e `app/ponto/services/dia_pago.py:748`. |
+| D3 | Cache por tripla, contadores `exportada` e `paga_fora` distintos. `app/chamados/services/cobranca_folha.py:63–72`. |
+| D4 | Anterior paga sai da lavra e corrente paga sai da central. `app/ponto/services/he_pendente_lavrado.py:344`, `app/ponto/services/gestao_he.py:477`. O texto “As competências corrente e anterior já foram entregues” exige revisão no próximo lote. `app/templates/relatorios/index.html:129`. |
+| D5 | Leitura e escrita consultam K10. Escrita toma Empresa antes do colaborador, verifica a ordem e conserva o SHARE do TXT. `app/ponto/services/ponta_pequena.py:58–64`, `app/ponto/portas/he.py:370–410`. |
+| D6 | Autoridade humana preservada. T7 exige aceitação em A. `app/ponto/portas/he.py:178–252`, `app/folha/tests/test_consumidores_competencia_paga.py:144–153`. |
+| D7 | K10 governa exclusivamente o alcance adicional, sob Empresa previamente travada. `app/ponto/management/commands/marcar_abandono_provisorio.py:78,96–102`. |
+| D8 | Fonte consultada sob Empresa no apply. Texto de A identifica pagamento externo e texto de B permanece igual. A identidade idempotente reconhece os dois prefixos pela mesma âncora. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:28–42,101–105,128–142`. |
+| D9 | Porta da batida e guarda monetária preservadas. `app/ponto/registro_batida.py:203–232`, `app/ponto/services/fechamento.py:39–53`. |
+| D10 | Juízes novos = 0. Escritores existentes em `app/folha/services/competencia_paga.py:101–144` e `app/folha/models.py:174–221`. |
+
+## Bloqueio D5
+
+O consumidor do outbox adquire Colaborador em `app/chamados/reconciliador.py:1714` e chama `decidir_eventos` em `:1718`. Falta adquirir Empresa antes de Colaborador.
+
+A chamada que chega nessa condição é recusada pela conferência de ordem existente quando precisa escrever uma decisão nova. A captura do consumidor mantém o evento pendente. `app/ponto/portas/he.py:394–410`, `app/chamados/reconciliador.py:1719–1730`.
+
+O outro chamador de produção é exclusivamente dry-run. `app/ponto/management/commands/recusar_ponta_pequena.py:95–100`.
+
+O censo completo, incluindo os chamadores de teste, consta no [r.md](/tmp/tmp.TRFQtIt48x/r.md). [nao verificado]
+
+### Selos existentes
+
+| Arquivo | Antes → depois |
+|---|---|
+| `app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py:157` | `empresas_exportadas_no_escopo` → `competencia_ja_paga` |
+| `app/chamados/tests/test_atalho_he_na_central.py:136–198` | Mock K6 → mock K10, preservando uma resposta lógica pela anterior |
+| `app/chamados/tests/test_atalho_he_na_central.py:285–305` | 2/3/4 consultas TXT → 2 TXT + 2 marca em cada cenário. Tetos de fotos e decisões preservados |
+| `app/ponto/tests/test_abandono_nucleo.py:130–152` | Espião K6 → espião K10, preservando as verificações da trava |
+| `app/ponto/tests/test_os6_ordem_trava_he_memoria.py:94–121` | Empresa antes de C na guarda → Empresa antes de C também na recusa fora da guarda |
+
+**Pendências fora de ARQUIVOS:**
+
+- `app/ponto/tests/test_atomicidade_porta_he.py:138–143` toma C antes da recusa concorrente. Precisa tomar Empresa anteriormente.
+- `app/ponto/tests/test_feriado_um_juiz_porta.py:716–741` encadeia decisão humana e recusa em outro dia. Ordem efetiva dos sentinelas da fixture **[nao verificado]**.
+- `app/ponto/tests/test_ponta_pequena_prazo_evento.py:344–380` espiona o antigo leitor K6 durante a prova da concorrência com TXT.
+- `app/chamados/tests/test_o261e_f5_alcance.py:539–544` injeta K6 na seleção da competência anterior.
+- `app/folha/tests/test_k6_competencia_entregue.py:234–255` protege a composição da guarda de célula. Pertence ao lote de K9.
+
+## RED-CERTO
+
+A=marca externa, B=TXT vigente, C=aberta, D=TXT revogado. As fixtures usam `marcar`, `desfazer`, `registrar` e `invalidar`. `app/folha/tests/test_consumidores_competencia_paga.py:38–53`.
+
+LEI-AKITA: origem=`app/folha/services/competencia_paga.py:37`; testemunhas=D1; RED=`app/folha/tests/test_consumidores_competencia_paga.py`; quem-mais-le=censo x_1; juízes novos=0; padrão=Single Writer Principle.
+
+### Mutantes
+
+Os blocos são independentes e aplicáveis à cura com `git apply --recount --unidiff-zero`. Os testes indicados devem falhar pelos motivos descritos. Execução **[nao verificado]**. [nao verificado]
+
+**N1 — Cobrança volta ao K6.** T1 deve falhar porque A volta a ser cobrável. `app/folha/tests/test_consumidores_competencia_paga.py:71–90`.
+
+```diff
+diff --git a/app/chamados/services/cobranca_folha.py b/app/chamados/services/cobranca_folha.py
+--- a/app/chamados/services/cobranca_folha.py
++++ b/app/chamados/services/cobranca_folha.py
+@@ -47 +47 @@
+-    from folha.services.competencia_paga import competencia_ja_paga
++    from folha.export import competencia_entregue
+@@ -68 +68 @@
+-        cache[chave] = competencia_ja_paga(*chave, fonte=True)
++        cache[chave] = 'exportacao' if competencia_entregue(*chave) else None
+```
+
+**N2 — Lavra volta ao K6.** T2 anterior deve falhar pela inclusão de A. `app/folha/tests/test_consumidores_competencia_paga.py:92–100`.
+
+```diff
+diff --git a/app/ponto/services/he_pendente_lavrado.py b/app/ponto/services/he_pendente_lavrado.py
+--- a/app/ponto/services/he_pendente_lavrado.py
++++ b/app/ponto/services/he_pendente_lavrado.py
+@@ -339 +339 @@
+-    from folha.services.competencia_paga import competencia_ja_paga
++    from folha.export import competencia_entregue
+@@ -344 +344 @@
+-    if not competencia_ja_paga(empresa.pk, _fim_a.month, _fim_a.year):
++    if not competencia_entregue(empresa.pk, _fim_a.month, _fim_a.year):
+```
+
+**N3 — Central volta ao K6.** T2 central deve falhar pela aparição de A no atalho. `app/folha/tests/test_consumidores_competencia_paga.py:102–120`.
+
+```diff
+diff --git a/app/ponto/services/gestao_he.py b/app/ponto/services/gestao_he.py
+--- a/app/ponto/services/gestao_he.py
++++ b/app/ponto/services/gestao_he.py
+@@ -465 +465 @@
+-    from folha.services.competencia_paga import competencia_ja_paga
++    from folha.export import competencia_entregue
+@@ -477 +477 @@
+-            if indice == 0 and competencia_ja_paga(empresa.pk, mes, ano):
++            if indice == 0 and competencia_entregue(empresa.pk, mes, ano):
+```
+
+**N4 — Leitura da ponta volta ao K6.** T3 deve falhar no motivo de A. `app/folha/tests/test_consumidores_competencia_paga.py:122–142`.
+
+```diff
+diff --git a/app/ponto/services/ponta_pequena.py b/app/ponto/services/ponta_pequena.py
+--- a/app/ponto/services/ponta_pequena.py
++++ b/app/ponto/services/ponta_pequena.py
+@@ -44 +44 @@
+-    from folha.services.competencia_paga import competencia_ja_paga, tripla_da_competencia
++    from chamados.services.vigia_fio import competencia_do_dia_entregue
+@@ -58,6 +58 @@
+-    tripla = tripla_da_competencia(data, colaborador.empresa)
+-    if memo is None:
+-        memo = {}
+-    if tripla not in memo:
+-        memo[tripla] = competencia_ja_paga(*tripla)
+-    if memo[tripla]:
++    if competencia_do_dia_entregue(data, colaborador.empresa, memo):
+```
+
+**N5 — Porta escritora volta ao K6.** T3 e T7 devem falhar pela criação automática de decisão em A. `app/folha/tests/test_consumidores_competencia_paga.py:122–153`.
+
+```diff
+diff --git a/app/ponto/portas/he.py b/app/ponto/portas/he.py
+--- a/app/ponto/portas/he.py
++++ b/app/ponto/portas/he.py
+@@ -394 +394 @@
+-    from folha.services.competencia_paga import competencia_ja_paga, tripla_da_competencia
++    from chamados.services.vigia_fio import competencia_do_dia_entregue
+@@ -410 +410 @@
+-    if competencia_ja_paga(*tripla_da_competencia(data, colaborador.empresa)):
++    if competencia_do_dia_entregue(data, colaborador.empresa):
+```
+
+**N6 — Empresa volta a depender da guarda.** T4 deve falhar pela ausência da Empresa antes de Colaborador fora da guarda. `app/folha/tests/test_consumidores_competencia_paga.py:158–192`.
+
+```diff
+diff --git a/app/ponto/portas/he.py b/app/ponto/portas/he.py
+--- a/app/ponto/portas/he.py
++++ b/app/ponto/portas/he.py
+@@ -375,2 +375,4 @@
+-
+-        if not colaboradores_travados() and colaborador.empresa_id not in entregas_travadas():
++        from ponto.services.fechamento import GUARDA_COMPETENCIA, competencia_do_fato
++
++        if (competencia_do_fato(colaborador, data) in GUARDA_COMPETENCIA
++                and not colaboradores_travados() and colaborador.empresa_id not in entregas_travadas()):
+```
+
+**N7 — Abandono volta ao K6.** T5 deve falhar pela ausência indevidamente criada em A. `app/folha/tests/test_consumidores_competencia_paga.py:207–226`.
+
+```diff
+diff --git a/app/ponto/management/commands/marcar_abandono_provisorio.py b/app/ponto/management/commands/marcar_abandono_provisorio.py
+--- a/app/ponto/management/commands/marcar_abandono_provisorio.py
++++ b/app/ponto/management/commands/marcar_abandono_provisorio.py
+@@ -25 +25 @@
+-        from folha.services.competencia_paga import competencia_ja_paga
++        from folha.export import competencia_entregue
+@@ -100 +100 @@
+-                    if competencia_ja_paga(colab.empresa_id, mes, ano):
++                    if competencia_entregue(colab.empresa_id, mes, ano):
+```
+
+**N8 — Pauta volta ao K6.** T6 deve falhar pela ausência de cabeça DP em A. `app/folha/tests/test_consumidores_competencia_paga.py:239–284`.
+
+```diff
+diff --git a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+--- a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
++++ b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+@@ -92 +92 @@
+-        from folha.services.competencia_paga import competencia_ja_paga
++        from folha.export import competencia_entregue
+@@ -105 +105 @@
+-                fonte = competencia_ja_paga(emp.pk, mes, ano, fonte=True)
++                fonte = 'exportacao' if competencia_entregue(emp.pk, mes, ano) else None
+```
+
+**N9 — Marca somada em exportada.** T1 deve falhar no par de contadores. `app/folha/tests/test_consumidores_competencia_paga.py:88`.
+
+```diff
+diff --git a/app/chamados/services/cobranca_folha.py b/app/chamados/services/cobranca_folha.py
+--- a/app/chamados/services/cobranca_folha.py
++++ b/app/chamados/services/cobranca_folha.py
+@@ -70 +70 @@
+-        _conta('exportada' if cache[chave] == 'exportacao' else 'paga_fora')
++        _conta('exportada')
+```
+
+**N10 — Pauta externa afirma TXT.** T6 deve falhar no texto de A. `app/folha/tests/test_consumidores_competencia_paga.py:263–266`.
+
+```diff
+diff --git a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+--- a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
++++ b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+@@ -38 +38 @@
+-        informacao = 'Competencia paga fora do sistema.'
++        informacao = 'O TXT exportado NAO foi tocado (L-092).'
+```
+
+Os dez mutantes têm casos distinguíveis no selo novo. Certificação da morte de cada um **[nao verificado]**.
 
 ## 20/12 04:14 · sessao cf99954c29df · - · - · origem=Ronald (tmux)
 
@@ -1267,160 +1474,4 @@ Os resultados citados são as medidas registradas no RELATO. Os logs brutos e ro
 
 As rubricas diretamente expostas são `horas_atraso` e `horas_saida_antecipada`, reunidas no evento TXT 8069. Alterar a classificação da volta pode mudar ambas por efeito da L-084 e do rateio da L-093. (`app/ponto/motor_calculo_v2.py:2241-2263`, `:2470-2486`, `:1334-1344`, `app/folha/export.py:400-416`). Quantidade atual e dinheiro exportado [nao verificado].
 
-## 20/12 03:44 · sessao a61715eabdaa · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | proximo: provar a concorrencia F3 e medir o custo F2 na sombra | onde: app/ponto/registro_batida.py:208-229
-
-# F3 — Corrida entre julgamento e escrita
-
-## 1. Escritores do estado consultado pela F6
-
-A F6 lê `Empresa.dia_inicio_competencia` e `FechamentoMensal.status`. Recusa os estados `aprovado` e `exportado`. `app/ponto/janelas.py:48-63,109-116`.
-
-| Escritor | Trava utilizada |
-|---|---|
-| Aprovação individual pelo DP | UPDATE do mensal dentro de `atomic`, ou SAVE quando a competência já foi entregue. Trava implícita da linha. `app/ponto/services/fechamento.py:1645-1674` |
-| Aprovação coletiva | UPDATE dos mensais selecionados. Travas implícitas das linhas. `app/ponto/views.py:1385-1390`, `app/ponto/services/fechamento.py:1633-1642` |
-| Exportação do TXT | `atomic`, trava da linha de Empresa com `FOR NO KEY UPDATE`, seguida da aprovação dos mensais elegíveis. `app/folha/views.py:126-157,238-247`, `app/folha/export.py:599-619` |
-| Reabertura individual e coletiva | SAVE ou UPDATE dos mensais. `app/ponto/services/fechamento.py:1676-1688` |
-| Reabertura do período | SAVE de `PeriodoFechado`, seguido de UPDATE dos mensais aprovados. `app/ponto/services/fechamento.py:1803-1823` |
-| Recálculo mensal | Cria mensal `aberto`. Em determinado ramo, trava a linha do mensal e realiza SAVE integral. Os demais ramos atualizam os campos calculados. `app/ponto/services/fechamento.py:1192-1200,1390-1417` |
-| Restauração de mensal | `SELECT FOR UPDATE OF self`. O filtro dos campos restauráveis admite `status`, apesar do comentário da função. Uso efetivo para alterar esse campo [nao verificado]. `app/ponto/services/fechamento.py:1710-1762` |
-| Alteração do corte da empresa | SAVE de Empresa pela tela ou pelo admin Django, com trava implícita da linha. `app/colaboradores/views.py:554,578,593`, `app/colaboradores/services/estrutura.py:13-22`, `app/colaboradores/admin.py:7-19` |
-
-A transferência também pode alterar a empresa utilizada para determinar o corte. `app/colaboradores/views.py:1505-1520`.
-
-O trancamento escreve `PeriodoFechado`, enquanto a exportação registra `ExportacaoDominio`. Ambas são autoridades distintas do estado mensal consultado pela F6. `app/ponto/services/fechamento.py:1771-1800`, `app/folha/views.py:302-307`, `app/core/juizes.py:72-85`.
-
-O código admite o estado `exportado` no modelo. Escritor produtivo que atribua diretamente esse valor [nao verificado]. `app/ponto/models.py:403-415`.
-
-O advisory lock encontrado pertence à medição da porta do export. A entrega do TXT utiliza a trava de Empresa. `app/folha/porta_export.py:949-1002`, `app/folha/export.py:599-619`.
-
-## 2. Intercalações possíveis
-
-**A. Fechamento concorrente**
-
-1. Ato humano consulta F6 e encontra o mensal aberto. `app/ponto/registro_batida.py:202-214`.
-2. Outra transação aprova o mensal e confirma a alteração. `app/ponto/services/fechamento.py:1645-1674`.
-3. O ato humano continua pela verificação de colisão.
-4. O ato humano cria a batida sem consultar novamente F6. `app/ponto/registro_batida.py:216-234`.
-
-A exportação que aprova o mensal admite a mesma sequência. Sua trava de Empresa fica fora do protocolo da F6. `app/folha/views.py:155-157,238-243`.
-
-Há ainda colaboradores que podem entrar no TXT conservando o mensal aberto devido às travas de aprovação. Nessa condição, o estado lido pela F6 continua permitindo o ajuste mesmo depois da entrega. `app/folha/views.py:212-243`, `app/ponto/janelas.py:109-116`.
-
-**B. Remapeamento concorrente pelo chão**
-
-Contraexemplo estático com corte 21, novembro aprovado, dezembro aberto e colaborador ativo sem escala ou marcos que reclamem a saída.
-
-1. A tentativa humana de saída em 21/11 às 07h encontra o histórico vazio. T1 atribui à saída órfã o dia 21/11 e F6 libera dezembro. `app/ponto/turnos.py:289-305,1500-1506,1914-1919,3082-3099`, `app/ponto/janelas.py:107-116`.
-2. Chega uma entrada offline de 20/11 às 19h. A API permite gravá-la como fato de chão. `app/api/views.py:586-608,660-673`, `app/ponto/registro_batida.py:202-214`.
-3. O ajuste continua. As marcas distam 12 horas, fora do envelope da colisão S148. O escritor cria a saída. `app/ponto/registro_batida.py:124-155,225-229`.
-4. O novo julgamento encontra o par E→S e atribui a saída ao dia da entrada, 20/11, pertencente a novembro. `app/ponto/turnos.py:292-295,321-330,1424-1506,3109-3117`.
-
-A aprovação de exceção fornece uma porta humana que chega ao escritor sem dia forte. `app/ponto/services/triagem_batida.py:317-359`, `app/chamados/services/acoes_chamado.py:22-53`.
-
-A ressalva é importante. Com escala noturna, a saída órfã pode já pertencer à véspera antes da entrada offline. `app/ponto/tests/test_dia_batida_leitores_c10.py:204-216`.
-
-Execução concorrente dos dois contraexemplos e alteração de dinheiro exportado em produção [nao verificado].
-
-## 3. Anterioridade e efeito da jan1
-
-A existência da guarda anterior à jan1 está documentada. A versão imediatamente anterior, especificamente quanto às travas, [nao verificado]. `app/core/juizes.py:72-85`, `app/ponto/tests/test_ajuste_retroativo_folha_fechada.py:1-7`.
-
-A jan1 produz três efeitos distintos.
-
-- Amplia a proteção estática para as duas competências. `app/ponto/janelas.py:107-116`.
-- Quando as competências são distintas, inclui uma leitura adicional entre a consulta da primeira competência e a escrita. `app/ponto/janelas.py:111-116`.
-- Quando falta dia forte, introduz a dependência do histórico lido por T1 antes da F6, criando a possibilidade de envelhecimento desse julgamento. `app/ponto/registro_batida.py:208-229`, `app/ponto/turnos.py:3160-3224`.
-
-A duração comparativa das janelas [nao verificado].
-
-## 4. Leis existentes
-
-- **L-030:** batida de chão nunca é barrada em runtime. `app/docs/LEIS.md:78`, `CLAUDE.md:120-121`.
-- **LEIS-AGRUPA-87:** a tentativa sem PK recebe o dia pelo juiz existente. `app/docs/CORTES.md:720`.
-- **L-092, com as emendas posteriores:** proteção do gravado exportado, observadas as competências guardadas. `app/docs/LEIS.md:127,160-161`.
-- **PREVISTO-DOIS-INVALIDADORES:** a edição simultânea à primeira exportação ou transferência e as operações de aprovação e reabertura de exportada ficaram como saldo, aguardando caso real medido. O corte trata do mensal gravado. `app/docs/CORTES.md:795`, `app/docs/BACKLOG.md:1536-1537`.
-
-A classificação relevante para F6 é `fato_de_chao`. O plantio institucional de disputa utiliza `autoridade_humana=False, fato_de_chao=False` e continua sujeito à guarda. `app/ponto/registro_batida.py:202-214`, `app/chamados/services/materializacao.py:1690-1698`.
-
-## 5. Menor cura na origem
-
-**Desenho proposto para a corrida de estado.**
-
-1. Integrar os atos humanos e os escritores do estado mensal ao mesmo protocolo transacional, reaproveitando `travar_entrega`.
-2. Adquirir Empresa antes de Colaborador, ambos em ordem crescente de PK nos lotes.
-3. Reler empresa, corte, T1 e F6 sob as travas e mantê-las até o commit da escrita. [nao verificado]
-
-A ordem já possui implementação e conferência próprias. `app/folha/export.py:599-665`, `app/chamados/models.py:3239-3248,3304-3338`, `app/ponto/services/fechamento.py:1120-1136`.
-
-Travar somente o mensal é insuficiente quando ele ainda inexiste. `app/ponto/janelas.py:113-116`, `app/ponto/models.py:491-495`.
-
-**Risco de deadlock:** materialização e justificativa já chegam segurando Colaborador. Adquirir Empresa posteriormente pode produzir o ciclo Empresa esperando Colaborador e Colaborador esperando Empresa. `app/chamados/services/materializacao.py:2352-2362`, `app/ponto/services/justificativa.py:152-156`, `app/ponto/services/fechamento.py:1120-1136`.
-
-**Limite dessa cura:** o `NO KEY UPDATE` permite o `KEY SHARE` da FK de uma inserção concorrente. Portanto, a corrida geométrica exige também estabilizar o histórico durante o ato humano, preservando a entrada incondicional do chão. `app/chamados/models.py:3304`, `app/colaboradores/services/feriado_do_posto.py:321-326`, `app/ponto/registro_batida.py:202-229`.
-
-**Destino F3: medida antes de decidir a abertura de obra.** Há uma falha de atomicidade demonstrável pelo fluxo. A cura completa é transversal. O próximo passo é reproduzir as duas intercalações pelas portas reais na sombra e verificar os requisitos de entrada de obra. O impacto efetivo [nao verificado]. `CLAUDE.md:162-168,234-238`.
-
-# F2 — Custo da carga histórica
-
-## 6. Chamadores em lote
-
-Contagem das chamadas diretas de T1 relevantes à F6, por item que alcança a respectiva etapa.
-
-| Lote | T1 e dia forte |
-|---|---|
-| Passivo validado | Uma consulta na classificação quando falta `data_evento`, mais uma na reconferência do apply. O dia calculado agrupa o lote, mas não é repassado ao escritor. Somam-se as consultas do plantio abaixo. `app/chamados/services/passivo_validado.py:105-130,359-384,444-447,496-509,624-637` |
-| Materialização de hora | Zero chamadas novas com dia forte. Sem dia forte, duas por plantio avulso que chega à criação, pela testemunha tardia e pelo escritor. `app/chamados/services/materializacao.py:927-932,1684-1699`, `app/ponto/registro_batida.py:208-212` |
-| Materialização de intervalo | A contagem anterior pode aumentar pela testemunha interna, que consulta até dois slots e pode ser chamada novamente para a irmã. `app/chamados/services/materializacao.py:841-853,1021-1046,1956-1981,2177-2182` |
-| Materialização de âncora | Uma por tentativa que alcança a F6. O escritor omite `data_turno`. `app/chamados/services/materializacao.py:1814-1827` |
-| Materialização de escolha | Zero pela F6 da batida. `app/chamados/services/materializacao.py:2439-2452` |
-| Justificativas em lote | Uma por saída informada ainda sem batida gerada. O lote possui `j.data_turno`, mas omite o argumento. `app/ponto/views.py:1883-1903` |
-| Lavratura de folgas | Zero T1. Até duas consultas F6 por vínculo-mês candidato, com os dias administrativos. `app/escala/management/commands/lavrar_foto_folgas.py:85-93,103-124` |
-
-Deduplicação e recusas anteriores à F6 reduzem essas contagens. A colisão S148 pode acrescentar uma consulta T1 própria. O passivo também possui uma carga por grupo para conferir as batidas plantadas. `app/ponto/registro_batida.py:54-63,124-155,192-214`, `app/chamados/services/passivo_validado.py:639-641`.
-
-Uma conversa pode possuir `data_evento` civil sem possuir dia forte. A distinção está na própria autoridade do dia da pergunta. `app/chamados/juizes.py:346-350`.
-
-## 7. Pré-carga reaproveitável
-
-**Existe.** `_carregar_dias_das_batidas` aceita `batidas_lidas`, `celulas_lidas`, `escalas_ata` e a tentativa reapresentada em memória. `CargaDaJanela` já compartilha parte dessa alimentação entre julgamentos. `app/ponto/turnos.py:3144-3154,3160-3224,3305-3393`.
-
-A entrada singular `dia_do_turno_da_batida` ainda não recebe essa carga. `app/ponto/turnos.py:3074-3101`.
-
-O desenho candidato é reutilizar alimentação da mesma versão do histórico e executar o próprio T1 para a tentativa. Cada alteração do histórico exige atualizar a carga, particularmente entre metades do par. `app/ponto/turnos.py:3175-3195,3225-3243`.
-
-## 8. Medida que decide na sombra
-
-Executar os mesmos lotes e itens na base e na jan1, partindo da mesma foto. Instrumentar a função real `ponto.turnos._carregar_dias_das_batidas`, identificando especificamente as chamadas provenientes de `app/chamados/services/materializacao.py:931` e `app/ponto/registro_batida.py:211`.
-
-Contar por item e por lote:
-
-- Chamadas T1 da F6 e chamadas das demais autoridades.
-- SELECTs e linhas carregadas de batidas, células e vínculos.
-- Tempo total, mediana, p95 e máximo.
-- Quantidade de tentativas com dia forte, sem dia forte e deduplicadas.
-
-**Limites propostos para decidir a cura:**
-
-| Indicador | Limite |
-|---|---:|
-| Cargas adicionais com dia forte | 0 |
-| Cargas adicionais na lavratura de folgas | 0 |
-| Alimentações históricas por tentativa sobre a mesma foto | ≤ 1 |
-| SELECTs por alimentação histórica | ≤ 4 |
-
-O último limite tem precedente no teste que cobra uma leitura de batidas, uma de células e uma ou duas de vínculos. `app/ponto/tests/test_propositor_dia_do_juiz.py:159-166,209-222`.
-
-Orçamento temporal da frota, frequência das tentativas sem dia forte e custo efetivamente acrescentado [nao verificado].
-
-**Destino F2: medida antes de decidir.** A duplicação da carga está demonstrada. Existe também uma candidata a cura local nas justificativas: aproveitar o dia já produzido pelo turno. Deve-se conferir sua equivalência com T1, pois o argumento `data_turno` também participa do fechamento por evento. `app/ponto/views.py:1639-1682,1883-1903`, `app/ponto/registro_batida.py:225-233`.
-
----
-
-Hash independentemente confirmado, provas concorrentes executadas e medições de produção [nao verificado].
-
-A análise foi somente leitura. Uma janela do explorador em `app/chamados/services/passivo_validado.py:521-675` excedeu o limite solicitado sem justificativa prévia. Nenhum arquivo foi alterado.
-
-_5417 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5418 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
