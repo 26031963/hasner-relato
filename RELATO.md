@@ -1,6 +1,6 @@
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto depois do 0 em perguntas de lei); leitores e escritores em logs/VINCULO-DE-HOJE-FORA-DO-CENSO/construtor_pr2/brief.md
 
-AVISO: CLEAR devido desde 03:38
+AVISO: CLEAR devido desde 03:51
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (03:16) -- (20/12 03:15) PRONTO PARA CLEAR; marco: comboio cb2 no ar (f14753762, 03:14); jobs vivos todos destacados, com rc em arquivo. Proximo: (1) ROTULO-APLICADA construtor_ap3 pronto = commit, recorte M1 a M11, volta e verif_ap3; (2) VINCULO verif_pr2 verde = inteira, opus final e pouso; (3) inteira_cb3 verde = pouso da rc3, mao dupla; (4) inteira_a10b verde = opus final com digest novo; (5) sondas_run da SOBRAS e sonda_run da RAIZ = decidir pela ENTRADA-DE-OBRA; (6) vaga 2 de construtor livre
 PAREI: censo-FOLGA-TRABALHADA-RESOLVE | RESPONDIDA por censo fechado (00:10) -- brief da ft5 aceito pelo portao e construtor entregue
 
@@ -1020,6 +1020,8 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 03:47 aval Ronald RETOMA-VAGA (repetido) e retomada pelo HANDOFF (clear_auto): nenhum PAREI CLEAR aberto; 1 construtor vivo (DIA-DA-BATIDA construtor_jan2) e 1 vaga livre; toda prova que trava obra tem lancador vivo, e os verificadores encadeados saem dos recortes vivos
 - 03:47 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: leitura de entrada -> Codex
 - 03:47 DESPACHO MOTOR-PASSA-O-TURNO-A-VOLTA: leitura de entrada -> Codex
+- 03:51 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_jan2/r.rc (03:50 rc=0): o Resolver grava o dia inteiro ou nada; diff lido inteiro, 2 arquivos, commit 6907a7fc0 na copia; recorte_jan2 (5 mutantes novos e os 6 da jan1) e volta_jan2 na pista, verif_jan2 abre com os dois no esperado
+- 03:52 colhido MOTOR-PASSA-O-TURNO-A-VOLTA leitura_en1/r.rc (03:51 rc=0): a cura ainda falta no codigo, mas a obra nao abre; DECIDIDO PELA LEI CORTES.md MOTOR-VIRA-FATIA-V4-1912-1150: fatia da DIA-DA-BATIDA-JUIZ-UNICO | contestavel. Os 573 de 5.505 dias sao de 29/10; medir de novo em 10, 11 e 12 depois do pouso da INTERVALO, que mexe nos mesmos arquivos
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
