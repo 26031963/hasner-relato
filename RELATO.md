@@ -616,6 +616,24 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 16:49 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: f21f, a fixture do T4 passa ao turno partido sem celula (leitura_t4; 0 vinculos no motor partido na janela medida) -> Codex construtor
 - 16:49 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: m7d lida (1 linha de teste); commit, volta e verificador em cadeia -> pista e Codex
 - 16:49 DESPACHO PIRAMIDE-DOS-JUIZES: jp4 a032ea33c = jp3 sobre a main 72b4c4691, arvore igual a do merge provado; volta -> pista, tres verificadores -> Codex
+- 17:03 avais RETOMA-VAGA e COLHE-AUTO repetidos (17:00); colhido e despachado abaixo
+- 17:03 colhido MAPA-TRAVAS leitura_a6/r.rc (16:56 rc=0): achado, inversao entre Justificativa e Colaborador; entra na sintese
+- 17:03 colhido MAPA-TRAVAS leitura_a7/r.rc (17:02 rc=0): achado, inversao com ContadorPauta em pautas/services.py:367-376; entra na sintese
+- 17:03 colhido MAPA-TRAVAS leitura_b7/r.rc (16:53 rc=0): achado, ausencia.py:115-142 e justificativa.py:276-320; entra na sintese
+- 17:03 colhido MAPA-TRAVAS leitura_b8/r.rc (17:00 rc=0): achado, cadastro_futuro.py:54-66; entra na sintese
+- 17:03 colhido MAPA-TRAVAS leitura_c5/r.rc (16:56 rc=0): achado, ciclos de Colaborador com VinculoEscala e CelulaDia; entra na sintese
+- 17:03 colhido MAPA-TRAVAS leitura_c6/r.rc (17:01 rc=0): achado, colaboradores/models.py:429-439; entra na sintese
+- 17:03 DESPACHO MAPA-TRAVAS: a c4 estourou o teto (rc=124) e virou c7 e c8 -> Codex leitura; com as duas, sintese e contrato de ordem
+- 17:03 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f21f/r.rc (16:51 rc=0): diff lido, so a fixture do T4; assercoes iguais
+- 17:03 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: f21f 9b6b3c878 commitada em copia; volta -> pista; verificador das tres voltas em cadeia -> Codex
+- 17:03 colhido Q-VIVAS-LEITORES-SEM-JUIZ verif_j3c/r.rc (16:56 rc=0): bloqueia 0, fila 4; pedia a medida da frota refeita
+- 17:03 colhido Q-VIVAS-LEITORES-SEM-JUIZ impacto_j3c/r.rc (17:02 rc=0): saem 613 chamados encerrados de 164 pessoas, 0 entram, 0 perdem o anexo; p95 do seletor 10 -> 50 ms (logs/Q-VIVAS-LEITORES-SEM-JUIZ/impacto_j3c/direto.txt)
+- 17:03 DESPACHO Q-VIVAS-LEITORES-SEM-JUIZ: juncao ja14 ae4cd8da1 (ja13 + j3b, sem arquivo em comum), suite inteira -> pista
+- 17:03 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: censo da fatia 2 -> Codex leitura (logs/O50-CELULA-APOS-DESLIGAMENTO/censo_f2); a fatia 4 nao abre antes da 3, porque o adiamento que ela avisa nasce na 3
+- 17:03 vagas de construtor: 2 livres, nenhuma obra pronta. travada por: DIA, PILHA, EC141, ATA-X-TURNO, ABSOLVIDA e LOTE -> INTERVALO-PRE-ASSINALADO-CONTRATO; FOLGA-TRABALHADA e BECO -> INTERVALO-PRE-ASSINALADO-CONTRATO e COMPETENCIA-PAGA-UM-JUIZ; PUBLICADOR -> PISTA-PESO; LIMPEZA-3 e REGISTRO-LIMPO -> data 23/12 18:00; O50 fatia 2 -> censo_f2
+- 17:04 ABONO-LE-O-CATALOGO fechada: no ar em 72b4c4691; fila sem bloqueio no BACKLOG
+- 17:04 PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> dossie: esperava so a ABONO, e nenhuma obra em voo toca dia_pago.py; DESPACHO dossie -> Codex leitura
+- 17:04 PUXA PAR-NAO-ADJACENTE -> INTERVALO-PRE-ASSINALADO-CONTRATO: as duas mexem em escala/utils.py; DESPACHO dossie da volta 5 -> Codex leitura
 - 20:52 colhido UI-PILULA-HE-CENTRAL-SALDO volta_uh1/r.rc (20:50 rc=0): volta verde, 20951 testes; falta o recorte_uh1
 - 20:52 ROTULO-APLICADA-SEM-BATIDA: volta_ap1 verde (20954); falta o recorte_ap1 para o verif_ap1 abrir
 - 21:02 colhido PISTA-PESO dossie_sem_transbordo/r.rc (20:55 rc=0): verde, 0 perguntas de lei; amostra conferida em bin/suite.sh:496-654 e nos dois selos
