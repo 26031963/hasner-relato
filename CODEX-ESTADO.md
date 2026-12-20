@@ -1,7 +1,301 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 15:11** · publicado em **20/12/2026 15:12** (UTC-3)
+> Ultima resposta processada: **20/12/2026 15:17** · publicado em **20/12/2026 15:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 15:17 · sessao 3d0b048bb129 · O38 · construtor · origem=Code
+
+RESUMO: achado 0 | proximo: Code certificar RED-CERTO, mutantes e suite | onde: app/chamados/services/validacao.py:1262
+
+## Entrega
+
+D1–D8 implementadas nos nove arquivos autorizados. A checagem de sintaxe dos sete arquivos Python passou, assim como `git diff --check`. [nao verificado]
+
+Suíte, execução dos REDs, morte dos mutantes e comportamento em produção [nao verificado]. [nao verificado]
+
+### Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D1 | Retorno por PK em `desfechos`, incluindo o par. A chave adicional `validacoes` transporta a identidade do ato de validação. `app/chamados/services/validacao.py:711,834,905,985` |
+| D2 | Agrupamento pelo dono do erro e pela tradução da causa própria. Erros sem dono continuam contabilizados. `app/chamados/services/validacao.py:994` |
+| D3 | Mensagem própria e erros das irmãs disponíveis separadamente para os agregadores. Detalhe e fio recebem também o aviso nos retornos recusados. `app/chamados/services/acoes_disputa.py:34` |
+| D4 | Seleção original conservada e releitura final sob trava. A composta, C6 e L-130 determinam o recibo, incluindo a exclusão da validação desfeita ou substituída por outro ato. `app/chamados/views_cobrar.py:209,239` |
+| D5 | Contagem compartilhada com o inline. Irmã validada pelo par entra na contagem. `avisos` é opcional e tem três leitores. `app/chamados/services/validacao.py:1262,1339,1373`, `app/chamados/views_cobrar.py:306`, `app/templates/chamados/partials/_lote_preview.html:10`, `app/core/views_ia.py:206` |
+| D6 | Um toast apresenta contagem, avisos consolidados e motivos próprios. `app/templates/chamados/partials/_lista_chamados.html:170` |
+| D7 | A reprovação informa que a materialização foi desfeita, formulação válida para criação e reaproveitamento. `app/chamados/services/materializacao.py:609` |
+| D8 | Conferência por porta abaixo. |
+
+Para distinguir outro ato realizado no mesmo instante, utilizei a PK da linha devolvida pelo escritor e a fonte SQL existente da validação vigente. A decisão sobre a permanência da validação continua sendo da composta. `app/chamados/services/validacao.py:184,1248,1262`, `app/chamados/models.py:4182,5150`.
+
+### Compatibilidade D6
+
+- **Página da base com recibo novo:** apresenta a contagem corrigida e os avisos consolidados pelo handler já carregado. `app/templates/chamados/partials/_lista_chamados.html:156,168`.
+- **Página nova com recibo antigo:** apresenta contagem e motivos disponíveis. Uma entrada sem `desfecho` recebe aviso amarelo. Há controle específico desse comportamento em `app/chamados/tests/test_validar_diz_o_desfecho.py:538`.
+- Coexistência efetiva durante publicação e comportamento de páginas de versões anteriores à base [nao verificado].
+
+### D7 — leitores da frase
+
+O catálogo traduz tanto a frase antiga quanto a nova pelo ramo `OUTRO`, preservando o texto original. A busca textual encontrou as asserções existentes pelo prefixo `o juiz pos-plantio reprovou`, que foi conservado. `app/chamados/catalogo/recusa.py:95`, `app/chamados/tests/test_validar_diz_o_desfecho.py:579`.
+
+O cartão, o modal e o explicador apresentam o motivo persistido. O padrão de `flip_auto` procura a identificação da batida vizinha. `app/templates/chamados/partials/_card_atendimento.html:197`, `app/templates/chamados/partials/modal_fio.html:238`, `app/chamados/services/explicador.py:120`, `app/ponto/services/flip_auto.py:139`.
+
+A existência de registros históricos com essa frase em produção [nao verificado].
+
+### D8 — releitura sob trava
+
+| Porta | Conferência |
+|---|---|
+| Validação individual, detalhe e fio | A pergunta e a irmã são reconferidas sob a trava do plantio. `app/chamados/services/validacao.py:775`, `app/chamados/services/materializacao.py:2372` |
+| Aceite de folga | Executado dentro da trava da validação individual. O caminho de declaração reconfere a admissão na escrita. `app/chamados/services/validacao.py:561,601`, `app/ponto/services/declarar_dia.py:160` |
+| Par | Carimbo da irmã e materialização dentro do savepoint, sob o escopo de trava confirmado. `app/chamados/services/validacao.py:690,859` |
+| Inline | Reeleição da disputa e reconferência da pergunta antes da ação. A autorização de área continua na entrada da porta. `app/chamados/views_cobrar.py:157,222,226` |
+| Lote JSON, prévia e IA | Releitura da pergunta, validação vigente e classe A sob a trava do colaborador. `app/chamados/services/validacao.py:1332`, `app/chamados/views_cobrar.py:299,427`, `app/core/views_ia.py:181` |
+| Recusa da materialização | O materializador rele a pergunta sob a trava existente e o escritor reconfere os campos da recusa antes do save. `app/chamados/services/materializacao.py:2506,1926,1932` |
+
+## RED-CERTO
+
+Motivos esperados das falhas sobre a BASE. Resultados efetivos [nao verificado].
+
+| Teste | Falha esperada sobre a BASE | [nao verificado]
+|---|---|
+| T1 — `test_RED_o38_inline_conta_as_duas_metades_do_par` | Duas batidas e duas validações, porém `validadas=1`. `app/chamados/tests/test_bug_par_projetado.py:164` |
+| T2 — `test_RED_o38_lote_conta_as_duas_metades_na_classe_a` | A segunda metade fica fora da contagem. O teste exige classe A real para ambas antes do POST. `app/chamados/tests/test_bug_par_projetado.py:173` |
+| T3 — `test_RED_o38_inline_reune_a_mesma_irma_no_recibo_e_toast` | A mesma dona e sua causa aparecem repetidas no recibo e no JavaScript real. `app/chamados/tests/test_validar_diz_o_desfecho.py:387` |
+| T4 — `test_RED_o38_inline_rele_a_validacao_desfeita_entre_itens` | Contagem e lista acumuladas conservam a âncora reaberta. O segundo subcaso exige distinguir outro ato no mesmo instante. `app/chamados/tests/test_validar_diz_o_desfecho.py:406` |
+| T5 — `test_RED_o38_cada_irma_tem_a_propria_causa_em_todas_as_cascas` | Causa da primeira irmã atribuída à segunda ou avisos ausentes. Exercita inline, lote JSON, prévia, chat, detalhe e fio. `app/chamados/tests/test_validar_diz_o_desfecho.py:473` |
+| T5 — agrupamento | A BASE aplica a primeira causa ao conjunto inteiro. `app/chamados/tests/test_validar_diz_o_desfecho.py:524` |
+| T6 — `test_RED_o38_controle_sem_irma_preserva_recibos_e_textos` | O controle do serviço encontra `desfechos` ausente. Os demais subcasos exigem os recibos e textos anteriores. `app/chamados/tests/test_validar_diz_o_desfecho.py:538` |
+| T7 — `test_RED_o38_reprovacao_descreve_o_ato_criado_ou_reaproveitado` | A frase antiga presume criação. Exercita os dois caminhos com reprovação forçada do juiz. `app/chamados/tests/test_validar_diz_o_desfecho.py:579` |
+
+A fixture do par possui marcos S às 01:00 e E às 02:00, com batidas preexistentes às 18:30 e 06:30. A janela de conflito do lote é de 60 minutos. T2 exige que o classificador real confirme as duas referências. `app/chamados/tests/test_bug_par_projetado.py:69,77,88,177`, `app/chamados/services/validacao.py:1412,1490`. Admissibilidade executada [nao verificado].
+
+As asserções de listas vazias do teste que motivou a parada anterior foram preservadas e acompanhadas de uma asserção do novo aviso. `app/chamados/tests/test_validar_diz_o_desfecho.py:203`.
+
+## Mutantes propostos
+
+Patches independentes, sobre a cura, aplicáveis a partir da raiz da cópia. Execução [nao verificado].
+
+**M1 — T1.** Apaga a atribuição da validação à metade indireta. `app/chamados/services/validacao.py:714`.
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -713,3 +713,3 @@
+     if validacoes is not None and ato_irma is not None:
+-        validacoes[q.pk] = ato_irma
++        pass
+     return q
+```
+
+**M1b — D1, mapa do par.** Retira do mapa o desfecho da outra metade, cobrado em `app/chamados/tests/test_bug_par_projetado.py:149`.
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -711,3 +711,3 @@
+     if desfechos is not None:
+-        desfechos.update(resultado.desfechos)
++        desfechos[perg.pk] = resultado.desfechos[perg.pk]
+     if validacoes is not None and ato_irma is not None:
+```
+
+**M2 — T2.** Faz o lote perder a metade validada pelo par ao encontrar sua validação vigente. `app/chamados/services/validacao.py:1341`.
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -1339,6 +1339,7 @@
+                 # A segunda metade do par já pode ter sido validada por este
+                 # clique. A leitura final decide de quem é o ato vigente.
+                 motivos_recusa[ref] = 'Ja validada.'
++                recibos.pop(ref, None)
+                 continue
+             if classe_do_lote(perg)[0] != LOTE_A:
+                 motivos_recusa[ref] = _motivo_fora_de_a()
+```
+
+**M3 — T3.** Elimina a deduplicação pelo dono. `app/chamados/services/validacao.py:1003`.
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -1002,4 +1002,2 @@
+         dono = dono_do_erro(erro)
+-        if dono is not None and dono in donos:
+-            continue
+         donos.add(dono)
+```
+
+**M4 — T4.** Conserva no recibo o ato cuja validação foi desfeita. `app/chamados/services/validacao.py:1271`.
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -1270,3 +1270,3 @@
+         vigente = DecisaoPergunta.composta(perg).validada_em
+-        if vigente is not None and (ato is None or ato == (perg.ato_validacao_do_recibo, vigente)):
++        if True:
+             ficou[perg.pk] = (desfecho, motivo)
+```
+
+**M4b — T4, outro ato.** Apaga a conferência de autoria do ato vigente. `app/chamados/services/validacao.py:1271`.
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -1270,3 +1270,3 @@
+         vigente = DecisaoPergunta.composta(perg).validada_em
+-        if vigente is not None and (ato is None or ato == (perg.ato_validacao_do_recibo, vigente)):
++        if vigente is not None:
+             ficou[perg.pk] = (desfecho, motivo)
+```
+
+**M5 — T5.** Volta a traduzir todas as irmãs pela primeira causa. `app/chamados/services/validacao.py:1006`.
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -1005,3 +1005,3 @@
+         donos.add(dono)
+-        cod, txt, acao = traduzir_recusa(erro)
++        cod, txt, acao = traduzir_recusa(irmas[0])
+         chave = (cod, txt, acao)
+```
+
+**M5b — T5, principal recusada.** Oculta as irmãs no detalhe e no fio. `app/chamados/services/acoes_disputa.py:35`.
+
+```diff
+--- a/app/chamados/services/acoes_disputa.py
++++ b/app/chamados/services/acoes_disputa.py
+@@ -34,3 +34,3 @@
+     def responder(tipo, msg):
+-        irmas = aviso_das_irmas(r.get('irmas'))
++        irmas = aviso_das_irmas(r.get('irmas')) if r.get('ok') else ''
+         resposta = resp('aviso' if irmas and tipo == 'sucesso' else tipo, msg + irmas)
+```
+
+**M5c — T5, recibo do lote.** Suprime a chave opcional de avisos. `app/chamados/services/validacao.py:1373`.
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -1371,4 +1371,2 @@
+     aviso = aviso_das_irmas(irmas)
+-    if aviso:
+-        resultado['avisos'] = [aviso]
+     return resultado
+```
+
+**M5d — T5, JSON.** Apaga a apresentação dos avisos no JSON. `app/chamados/views_cobrar.py:306`.
+
+```diff
+--- a/app/chamados/views_cobrar.py
++++ b/app/chamados/views_cobrar.py
+@@ -304,4 +304,2 @@
+               'recusados': r['recusados'], 'nao_gravados': r['nao_gravados']}
+-    if r.get('avisos'):
+-        recibo['avisos'] = r['avisos']
+     return JsonResponse(recibo)
+```
+
+**M5e — T5, prévia.** Apaga os avisos da tela. `app/templates/chamados/partials/_lote_preview.html:10`.
+
+```diff
+--- a/app/templates/chamados/partials/_lote_preview.html
++++ b/app/templates/chamados/partials/_lote_preview.html
+@@ -8,4 +8,3 @@
+   <ul style="margin:0 0 8px 16px;padding:0;font-size:12px;">{% for x in resultado.recusados %}<li>#{{ x.ref }} — {{ x.motivo }}</li>{% endfor %}</ul>{% endif %}
+-  {% if resultado.nao_gravados %}<div style="color:#92400e;font-size:12px;">Validadas sem gravar o ponto ({{ resultado.nao_gravados|length }}): <ul>{% for x in resultado.nao_gravados %}<li>#{{ x.ref }} — {{ x.motivo }}</li>{% endfor %}</ul></div>{% endif %}{% if resultado.avisos %}
+-  <ul style="color:#92400e;margin:0 0 8px 16px;padding:0;font-size:12px;">{% for aviso in resultado.avisos %}<li>{{ aviso }}</li>{% endfor %}</ul>{% endif %}
++  {% if resultado.nao_gravados %}<div style="color:#92400e;font-size:12px;">Validadas sem gravar o ponto ({{ resultado.nao_gravados|length }}): <ul>{% for x in resultado.nao_gravados %}<li>#{{ x.ref }} — {{ x.motivo }}</li>{% endfor %}</ul></div>{% endif %}
+ </div>
+```
+
+**M5f — T5, IA.** Suprime os avisos da resposta ao usuário. `app/core/views_ia.py:206`.
+
+```diff
+--- a/app/core/views_ia.py
++++ b/app/core/views_ia.py
+@@ -205,3 +205,2 @@
+         return ' '.join(r['erros'])
+-    partes.extend(aviso.strip() for aviso in r.get('avisos', []))
+     partes.append('A lista atualizada esta em Chamados > Validar.')
+```
+
+**M6 — T6.** Apaga o mapa do retorno individual de sucesso. `app/chamados/services/validacao.py:986`.
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -985,3 +985,3 @@
+                  'msg': msg, 'erros': [], 'irmas': irmas,
+-                 'desfechos': desfechos, 'validacoes': validacoes}
++                 'validacoes': validacoes}
+     if reusos:
+```
+
+**M7 — T7.** Restaura a frase que presume criação. `app/chamados/services/materializacao.py:609`.
+
+```diff
+--- a/app/chamados/services/materializacao.py
++++ b/app/chamados/services/materializacao.py
+@@ -608,4 +608,4 @@
+     if not juiz_ok:
+-        return ('o juiz pos-plantio reprovou a materializacao '
+-                '(_pergunta_materializada_de_fato) e o ato foi desfeito no rollback')
++        return ('o juiz pos-plantio reprovou a batida criada '
++                '(_pergunta_materializada_de_fato) e ela foi desfeita no rollback')
+     return 'causa nao determinada'
+```
+
+## Ressalvas para a certificação
+
+- Os mutantes históricos `lote_entrada` e `lote_releitura` possuem âncoras textuais da implementação anterior. Os novos sítios de conferência estão em `app/chamados/services/validacao.py:1314,1262`. A reaplicação daqueles mutantes históricos depende de conferência pelo Code. `app/chamados/tests/e4c_f5_voltaD_mutantes.py:33,36`.
+- Houve sobreposições de leitura durante a inspeção de trechos truncados de `app/chamados/services/validacao.py:795`.
+- A reconferência do caso original 25092 e a medida completa de impacto em produção permanecem [nao verificado].
+
+**Construção entregue. Certificação pendente do Code e do opus verificador.**
+
+## 20/12 15:16 · sessao 3955cc6717e0 · MAPA-TRAVAS · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar o aval V2 e despachar a leitura pela ORDEM VIVA | onde: CLAUDE.md:233-238 [nao verificado]
+
+## 1. DIVERGÊNCIAS — zero
+
+As três divergências do x_2 foram integralmente corrigidas.
+
+| Divergência anterior | Correção no V2 | Conferência |
+|---|---|---|
+| Unidade da medida e percentuais | “As menções textuais a trava/transação subiram de 17/66 (25,8%) [...] para 322/553 (58,2%)” | **CURADA.** Ambos os agregados conferem pela soma dos dados de x_3. A classificação causal fica para a leitura. `CLAUDE.md:28-29`, x_1 e x_3. |
+| Impacto insuficiente | “Impacto real em colaboradores e dias, incluindo eventual dinheiro errado exportado, aplicando o critério da ENTRADA-DE-OBRA” | **CURADA.** Incorpora o critério de menos de dez colaboradores e ausência de dinheiro errado exportado. `CLAUDE.md:233-238`, x_1. |
+| Inventário restrito | “Inventariar todos os escritores envolvidos na ordem global registrada, incluindo chamados, colaboradores, escala, ponto e folha” | **CURADA.** Abrange o escopo registrado, inclusive o ciclo Colaborador × CelulaDia. `app/docs/BACKLOG.md:2215`, x_4 `BACKLOG.md:2216`. |
+
+## 2. Alcance da guarda
+
+**Continua NOTA**, conforme x_2. A guarda cobre portas de chamados, comprovadamente `DecisaoPergunta.registrar`, `DisputaSupervisao.remover_motivo` e a escrita em lote de perguntas. `app/chamados/models.py:5322-5329,2501,4093-4095`.
+
+Também alcança indiretamente portas de ponto. A frase do V2 permanece verdadeira, sem afirmação de exclusividade. `app/ponto/services/veredito_celula.py:261,371`, `app/chamados/services/trava_do_colaborador.py:112,148`.
+
+## 3. Compatibilidade do V2
+
+Nenhuma nova divergência identificada nos seguintes confrontos.
+
+- **Registro vivo:** preserva a sequência leitura → contrato → cura e a dependência da P4-SYNC-FERIADO. x_4 `BACKLOG.md:2215-2216`.
+- **ContadorPauta:** inclusão compatível com a ordem global registrada. x_4 `BACKLOG.md:908`.
+- **Lei escrita:** a eventual pergunta de lei depende de lacuna demonstrada e corte de Ronald. O V2 autoriza expressamente sua formulação. `CLAUDE.md:193-203`, `app/docs/LEIS.md:140`, x_1.
+- **ENTRADA-DE-OBRA:** a saída exigida incorpora também a quarta pergunta vigente e o critério de estratificação. `app/docs/CORTES.md:751,854-859`.
+- **ORDEM VIVA:** o despacho respeita as vagas disponíveis e a precedência reservada. `app/docs/BACKLOG.md:8-9,2024`, `app/docs/CORTES.md:830-831,870`.
+
+## 4. PRONTO e PROIBIDO
+
+**PRONTO cumprível pelo rito de leitura.** O wrapper permite receber sondas e anexos raspados e publicar a resposta em logs, mantendo o Codex em leitura. `.claude/skills/codex-e-agentes/SKILL.md:16-21`, `bin/codex_pergunta.sh:940-956,1158-1172`.
+
+A classificação causal, a distribuição por porta, o impacto real e a suficiência dos dados históricos para essas medidas permanecem [nao verificado]. São resultados exigidos da futura leitura.
+
+**PROIBIDO conforme.** Preserva a batida de chão, a zona inviolável e o motor. `CLAUDE.md:118-121`. Permanece a NOTA do x_2 sobre a implementação parcial da L-030. `app/docs/LEIS.md:78`.
+
+**Veredito: VERDE.** As três correções exigidas foram incorporadas. Nenhuma divergência impeditiva remanescente no aval V2. x_1, x_2, x_3 e x_4. [nao verificado]
 
 ## 20/12 15:11 · sessao 8bbfac423da6 · ABONO-LE-O-CATALOGO · verificador · origem=Code
 
@@ -2782,801 +3076,4 @@ try:
 
 [truncado em 20000 de 27909 caracteres]
 
-## 20/12 14:51 · sessao 47958e3bf9d9 · DIA-FILA-ABANDONO-COMPETENCIA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir REDs, mutantes e suite, seguido do opus verificador | onde: app/ponto/management/commands/marcar_abandono_provisorio.py:44
-
-Construção concluída e sintaxe conferida. A certificação comportamental permanece [nao verificado].
-
-## 1. Decisões executadas
-
-- **D1.** O comando trava a linha de `falta`, invalida o cache e consulta `em_aberto_permitido('falta')` antes da criação do bot e das travas de empresa e colaborador. A recusa vale também no dry-run. `app/ponto/management/commands/marcar_abandono_provisorio.py:37-49,57,98-101`
-- **D2.** Quando a linha estiver ausente, a consulta da trava retorna uma lista vazia e o catálogo continua respondendo pela duração. `app/ponto/management/commands/marcar_abandono_provisorio.py:44-47`; `app/ponto/catalogo/ausencias.py:193-205,278`
-- **D3.** A recusa pertence ao comando. A edição do tipo continua disponível pela porta existente. `app/ponto/management/commands/marcar_abandono_provisorio.py:44-49`; `app/ponto/views_tipos_ausencia.py:76-94`; `app/ponto/services/ausencia.py:1989-2002`
-- **D4.** O censo estático encontrou a porta de edição do tipo sem aquisição anterior de trava de empresa ou colaborador. O signal correspondente apenas invalida o catálogo. Os leitores do catálogo fazem consulta comum. Nenhum caminho inverso foi encontrado no censo. Impasse em execução concorrente [nao verificado]. `app/ponto/views_tipos_ausencia.py:57-94`; `app/ponto/services/ausencia.py:1989-2002`; `app/ponto/models.py:1281-1284`; `app/ponto/catalogo/ausencias.py:247-251`
-
-Mensagem da recusa, em `app/ponto/management/commands/marcar_abandono_provisorio.py:48-49`:
-
-> O tipo falta esta cadastrado com fim indeterminado. O lote nao roda. Corrija no cadastro de tipos de ausencia.
-
-## 2. Testes entregues [nao verificado]
-
-Todos os cinco testes usam `freeze_time`, comentário com a resposta da regra e `addCleanup(invalidar_cache)` pelo ajudante comum. `app/ponto/tests/test_abandono_nucleo.py:340-449`
-
-| Teste | Asserção exigida | Onde | [nao verificado]
-|---|---|---|
-| T1 | Recusa, zero ausências, zero chamadas à porta, à trava de empresa e à criação do bot | `app/ponto/tests/test_abandono_nucleo.py:355-372` |
-| T2 | Recusa, rejeitada com fim nulo, linha e trilha íntegras, zero chamadas à porta | `app/ponto/tests/test_abandono_nucleo.py:375-402` |
-| T3 | Recusa no dry-run | `app/ponto/tests/test_abandono_nucleo.py:405-410` |
-| T4 | Cache aquecido com `por_lei`, alteração por `QuerySet.update` e recusa pelo cadastro atualizado | `app/ponto/tests/test_abandono_nucleo.py:413-421` |
-| T5 | `FOR UPDATE` do tipo antecede a primeira trava de empresa e de colaborador | `app/ponto/tests/test_abandono_nucleo.py:424-449` |
-| T6 | Cobertura existente de criação e reabertura com duração definida | `app/ponto/tests/test_abandono_nucleo.py:242-249,323-337` |
-
-T5 captura também `FOR NO KEY UPDATE`, utilizado pelas travas existentes. O nome `ponto_tipoausencia` corresponde à declaração do modelo. `app/folha/export.py:610-611`; `app/chamados/models.py:3304`; `app/ponto/apps.py:5`; `app/ponto/migrations/0051_tipoausencia.py:13-31`
-
-## 3. RED-CERTO e mutantes
-
-Motivo previsto dos REDs na BASE, por leitura do código.
-
-- T1 e T2. A guarda pode autorizar 20/10 e alcançar a porta de criação ou reabertura mesmo com falta indeterminada. `app/ponto/management/commands/marcar_abandono_provisorio.py:25,130-141`; `app/ponto/services/ausencia.py:576`; `app/ponto/turnos.py:2922-2933`
-- T3 e T4. A BASE não possui a recusa cadastral exigida pelos testes. `app/ponto/management/commands/marcar_abandono_provisorio.py:38-57`
-- T5. A BASE não adquire a trava de `TipoAusencia`. `app/ponto/management/commands/marcar_abandono_provisorio.py:97-101`
-
-Execução dos REDs [nao verificado].
-
-| Mutante | Texto antes | Texto depois | Asserção que deve matá-lo |
-|---|---|---|---|
-| Sem recusa | `if em_aberto_permitido('falta'):` seguido de `raise CommandError(...)` | Suprimir o bloco inteiro | T1, T2, T3 e T4, `assertRaisesRegex`. Linhas 367, 396, 409 e 420 do teste | [nao verificado]
-| Sem invalidação | `invalidar_cache()` | Suprimir a chamada | T4, `assertRaisesRegex`. Linha 420 |
-| Sem trava | `TipoAusencia.objects.select_for_update().filter(...)` | `TipoAusencia.objects.filter(...)` | T5, `assertTrue(indices, ...)`. Linha 443 |
-| Recusa tardia | Bloco `if em_aberto_permitido(...)` antes do bot | Mover o bloco para depois de `travar_entrega(empresa_id)` | T1, `travar.assert_not_called()` e `buscar_bot.assert_not_called()`. Linhas 371-372 |
-| Recusa somente no apply | `if em_aberto_permitido('falta'):` | `if opts['apply'] and em_aberto_permitido('falta'):` | T3, `assertRaisesRegex`. Linha 409 |
-
-Originais dos mutantes em `app/ponto/management/commands/marcar_abandono_provisorio.py:44-49,98`. Asserções em `app/ponto/tests/test_abandono_nucleo.py:367-449`. Execução dos mutantes [nao verificado].
-
-## 4. Conferência
-
-- `python3 -m py_compile` com `PYTHONDONTWRITEBYTECODE=1` terminou com código **0**, usando prefixo temporário de bytecode posteriormente removido.
-- `git diff --check` passou. O diff contém exclusivamente os dois arquivos autorizados. [nao verificado]
-- Suite, confirmação dos REDs, eficácia dos mutantes, concorrência e comportamento em produção [nao verificado]. [nao verificado]
-
-**LEI-AKITA:** origem=app/ponto/management/commands/marcar_abandono_provisorio.py:44, testemunha=ponto.catalogo.ausencias.em_aberto_permitido (app/ponto/catalogo/ausencias.py:198), RED=T1-T5 (app/ponto/tests/test_abandono_nucleo.py:355-449), quem-mais-le=app/ponto/turnos.py:2922, app/folha/export.py:668, app/ponto/tests/test_lost_update_ausencia_c5.py:392 e test_lost_update_ausencia_c7.py:91, juizes novos=0, padrao=o mesmo da volta 1, conforme brief.
-
-Classificação MAO UNICA. Certificação e APROVA-DIFF pendentes [nao verificado].
-
-## 20/12 14:48 · sessao 79fcd495c4c5 · O38 · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: rodar a sonda de impacto na main antes da nova volta | onde: app/chamados/views_cobrar.py:230
-
-A sonda mede exposição atual ao B1 e ao B2. Para B2, separa as recusas identificadas pelas guardas anteriores à escrita das previstas pelo leitor de aplicação. O resultado posterior à escrita e a repetição efetiva dos avisos permanecem [nao verificado]. `app/chamados/services/materializacao.py:948–1047,2116–2288`
-
-A presença de cada função na main `4c2c73a30` está [nao verificado]. A cópia não disponibiliza o Git. Os imports abaixo estão referenciados na cópia, e a sonda acusa autoridades ausentes sem substituí-las por regras inventadas.
-
-```python
-import datetime as dt
-import json
-import logging
-import re
-import signal
-import time
-
-from collections import Counter, defaultdict
-from contextlib import redirect_stdout, redirect_stderr
-from unittest.mock import patch
-from zoneinfo import ZoneInfo
-
-# Python e Django externos a copia: [nao verificado].
-from django.db import connection
-from django.utils import timezone
-
-
-ANO = 2026
-MESES = (9, 10, 11, 12)
-TZ = ZoneInfo("America/Sao_Paulo")
-PRAZO = 420
-MAX_IDS_ERRO = 3000
-MAX_IDS = 50
-NV = "[nao verificado]"
-
-AGORA = timezone.now()
-HOJE = timezone.localdate(AGORA, TZ)
-INICIO = time.monotonic()
-
-
-class PrazoAtingido(BaseException):
-    pass
-
-
-class LimiteErros(BaseException):
-    pass
-
-
-class AutoridadeAusente(Exception):
-    pass
-
-
-def alarme(*args):
-    raise PrazoAtingido()
-
-
-class Descarte:
-    def write(self, texto):
-        return len(texto)
-
-    def flush(self):
-        return None
-
-
-erros_colab = Counter()
-erros_etapa = Counter()
-avisos_internos = Counter()
-cobertura = Counter()
-contexto = [0, "inicio"]
-faltas_main = set()
-bloqueios_sql = 0
-
-
-def erro(cid, etapa):
-    erros_colab[int(cid or 0)] += 1
-    erros_etapa[etapa] += 1
-    if len(erros_colab) >= MAX_IDS_ERRO:
-        raise LimiteErros()
-
-
-class LogSeguro(logging.Handler):
-    def emit(self, record):
-        cid, etapa = contexto
-        if record.levelno >= logging.ERROR or record.exc_info:
-            erro(cid, etapa)
-        elif record.levelno >= logging.WARNING:
-            avisos_internos[etapa] += 1
-
-
-raiz_logger = logging.getLogger()
-raiz_logger.handlers[:] = [LogSeguro()]
-raiz_logger.setLevel(logging.WARNING)
-
-for logger in logging.Logger.manager.loggerDict.values():
-    if isinstance(logger, logging.Logger):
-        logger.handlers.clear()
-        logger.propagate = True
-        logger.setLevel(logging.WARNING)
-
-
-def so_select(execute, sql, params, many, ctx):
-    global bloqueios_sql
-
-    if time.monotonic() - INICIO >= PRAZO:
-        raise PrazoAtingido()
-
-    texto = str(sql).lstrip()
-    if many or not re.match(r"SELECT\b", texto, re.IGNORECASE):
-        bloqueios_sql += 1
-        raise RuntimeError("SQL fora da sonda")
-
-    if re.search(
-        r"\bFOR\s+(UPDATE|SHARE|NO\s+KEY\s+UPDATE|KEY\s+SHARE)\b"
-        r"|pg_advisory",
-        texto,
-        re.IGNORECASE,
-    ):
-        bloqueios_sql += 1
-        raise RuntimeError("SQL de trava fora da sonda")
-
-    return execute(sql, params, many, ctx)
-
-
-def exigir(modulo, *nomes):
-    ausentes = {
-        modulo.__name__ + "." + nome
-        for nome in nomes
-        if not hasattr(modulo, nome)
-    }
-    faltas_main.update(ausentes)
-    if ausentes:
-        raise AutoridadeAusente()
-
-
-def etapa(cid, nome, funcao, *args):
-    contexto[:] = [cid, nome]
-    try:
-        retorno = funcao(*args)
-        cobertura[nome] += 1
-        return retorno
-    except Exception:
-        erro(cid, nome)
-        return None
-
-
-def nova_metrica():
-    return {
-        "registros": set(),
-        "perguntas": set(),
-        "disputas": set(),
-        "colabs": set(),
-        "dias": set(),
-        "avisos_projetados": 0,
-        "excedentes_projetados": 0,
-    }
-
-
-metricas = defaultdict(nova_metrica)
-colaboradores = {}
-minutos = {}
-universo = Counter()
-pares_por_dia = defaultdict(set)
-donas_b2 = {}
-auditoria = defaultdict(nova_metrica)
-formatos_auditoria = Counter()
-lote_civil = defaultdict(Counter)
-origem = {"pergunta": 25092, "encontrada": NV}
-fim_normal = False
-interrupcao = 0
-
-
-def competencia(c, dia):
-    if dia is None:
-        return "sem_dia"
-
-    fim = janelas.periodo_apuracao_atual(
-        dia, janelas.corte_da_empresa(c.empresa)
-    )[1]
-
-    if fim.year == ANO and fim.month in MESES:
-        return fim.strftime("%Y-%m")
-    return "fora"
-
-
-def registrar(classe, c, dia, registro, did, pids,
-              avisos=0, excedentes=0):
-    mes = competencia(c, dia)
-    m = metricas[(mes, classe)]
-    novo = registro not in m["registros"]
-
-    colaboradores[c.pk] = c
-    m["registros"].add(registro)
-    m["perguntas"].update(pids)
-    m["disputas"].add(did)
-    m["colabs"].add(c.pk)
-
-    if dia is not None:
-        m["dias"].add((c.pk, dia))
-
-    if novo:
-        m["avisos_projetados"] += avisos
-        m["excedentes_projetados"] += excedentes
-
-
-def composta(p):
-    return CM.DecisaoPergunta.composta(p)
-
-
-def dia_da(p):
-    return J._dia_de_turno_da_pergunta(p)
-
-
-def estado_aplicacao(d, p):
-    return M.estado_aplicacao_pergunta(d, p) or {}
-
-
-def principais_admitidas(vivas):
-    # Guardas reais anteriores ao carimbo da validacao.
-    # app/chamados/services/validacao.py:781-819
-    exigir(
-        V, "_resposta_de_hora", "_e_aceite_de_folga",
-        "entrega_que_barra_a_validacao",
-    )
-    exigir(M, "espera_declarado_x_gravado")
-    exigir(J, "motivo_implausivel_validacao")
-
-    admitidas = []
-
-    for p in vivas:
-        if p.encerrada_no_desligamento():
-            continue
-        if composta(p).validada_em is not None:
-            continue
-        if V._resposta_de_hora(p):
-            if M.espera_declarado_x_gravado(p):
-                continue
-        if J.motivo_implausivel_validacao(p):
-            continue
-        if V._e_aceite_de_folga(p):
-            universo["aceite_folga_porta_propria"] += 1
-            continue
-        if V.entrega_que_barra_a_validacao(p):
-            continue
-
-        admitidas.append(p)
-
-    return admitidas
-
-
-def cartao_alcancavel(d, perguntas):
-    # Mesmo seletor da porta inline.
-    # app/chamados/services/fio.py:161-183
-    # app/chamados/views_cobrar.py:169-177
-    donos = {}
-
-    if d.chamado_id:
-        donos[d.chamado_id] = d.chamado.colaborador_id
-
-    for p in perguntas:
-        if p.chamado_destino_id:
-            donos[p.chamado_destino_id] = (
-                p.chamado_destino.colaborador_id
-            )
-
-    eleitas = F.disputas_do_chamado_em_lote(list(donos))
-
-    return any(
-        eleita.pk == d.pk
-        and donos[chid] == d.colaborador_id
-        for chid, eleita in eleitas.items()
-    )
-
-
-def medir_b1(d, vivas, admitidas, estados, cartao):
-    # Funcao real, sem fornecer ts/tipo.
-    # Assim chama _validar_o_par (validacao.py:674).
-    exigir(M, "par_do_intervalo")
-    ids_vivas = {p.pk for p in vivas}
-    ids_admitidas = {p.pk for p in admitidas}
-    pares = set()
-
-    for p in vivas:
-        q, slot, impede = M.par_do_intervalo(d, p)
-
-        if q is None or slot is None or q.pk not in ids_vivas:
-            continue
-
-        par = tuple(sorted((p.pk, q.pk)))
-        pares.add(par)
-        dia = dia_da(p)
-
-        registrar(
-            "B1_par_admitido", d.colaborador,
-            dia, par, d.pk, par,
-        )
-
-        pares_por_dia[
-            (competencia(d.colaborador, dia),
-             d.colaborador_id, dia)
-        ].add(par)
-
-        if cartao:
-            registrar(
-                "B1_par_com_cartao", d.colaborador,
-                dia, par, d.pk, par,
-            )
-
-        if (
-            p.pk in ids_admitidas
-            and estados.get(p.pk) == "aplicavel"
-        ):
-            registrar(
-                "B1_par_testemunha_favoravel",
-                d.colaborador, dia, par, d.pk, par,
-            )
-
-    return pares
-
-
-def causa_catalogo(detalhe, estado):
-    # app/chamados/catalogo/recusa.py:95-106
-    codigo = R.traduzir_recusa(detalhe)[0]
-    return codigo if codigo != "OUTRO" else estado
-
-
-def recusa_atual(d, p):
-    """
-    -> (causa, nivel).
-
-    guarda: recusa identificada antes da escrita.
-    previsao: testemunha real de aplicacao.
-    terminal_possivel: pode sair da fila no primeiro ato.
-    incerta: falta testemunha suficiente em leitura.
-    """
-    exigir(
-        M, "_k6_que_barra", "_data_em_disputa",
-        "espera_na_escrita", "estado_aplicacao_pergunta",
-    )
-
-    # Ordem da unidade real.
-    # app/chamados/services/materializacao.py:2148-2186
-    k6 = M._k6_que_barra(d.colaborador, (p,))
-    if k6:
-        return k6[0], "guarda"
-
-    if M._data_em_disputa(p):
-        return "DATA_EM_DISPUTA", "guarda"
-
-    if M.espera_na_escrita(d, p):
-        return "espera_declarado_x_gravado", "guarda"
-
-    # Guarda de anuencia comum aos tres ramos.
-    # app/chamados/services/materializacao.py:1475-1502
-    if p.tipo_resposta in ("hora", "data_hora", "escolha"):
-        if not J.pergunta_respondida(composta(p)):
-            return "sem_anuencia", "guarda"
-
-    if p.tipo_resposta == "data_hora":
-        exigir(
-            M, "instante_da_resposta_data_hora",
-            "_recusa_ancora_do_slot", "_dia_do_plantio",
-        )
-
-        # app/chamados/services/materializacao.py:1804-1813
-        ts = M.instante_da_resposta_data_hora(p, [])
-        if ts is None:
-            return "data_hora_invalida", "guarda"
-
-        recusa = M._recusa_ancora_do_slot(
-            p, M._dia_do_plantio(p, ts), ts
-        )
-        if recusa:
-            return "ancora_recusada", "guarda"
-
-        # O reuso do chokepoint antecede F6.
-        # app/ponto/registro_batida.py:184-212
-        if janelas.competencia_fechada(d.colaborador, ts):
-            return "COMPETENCIA_APROVADA", "previsao"
-
-        return "data_hora_desfecho_incerto", "incerta"
-
-    if p.tipo_resposta != "hora":
-        # app/chamados/services/materializacao.py:1871-1891
-        return "fora_da_testemunha_hora", "incerta"
-
-    # O plantio de uma irma ja validada exige que a outra
-    # metade tambem esteja validada.
-    # app/chamados/services/materializacao.py:1957-1967
-    par_real = M.par_do_intervalo
-
-    def par_validado(*args, **kwargs):
-        kwargs["irma_validada"] = True
-        return par_real(*args, **kwargs)
-
-    with patch.object(M, "par_do_intervalo", par_validado):
-        leitura = estado_aplicacao(d, p)
-
-    estado = leitura.get("estado")
-    detalhe = leitura.get("detalhe", "")
-
-    if estado == "bloqueada_paridade":
-        # Absolvicao por identidade pode retirar a dona
-        # da proxima passagem.
-        # app/chamados/services/materializacao.py:1661-1686
-        exigir(J, "fato_do_marco_no_espelho")
-
-        if J.fato_do_marco_no_espelho(p) is True:
-            return "PARIDADE", "terminal_possivel"
-
-        return causa_catalogo(detalhe, estado), "previsao"
-
-    if estado in (
-        "bloqueada_data",
-        "bloqueada_competencia",
-        "bloqueada_competencia_entregue",
-        "bloqueada_sem_dia_do_fato",
-        "invalida",
-        "espera_declarado_x_gravado",
-    ):
-        return causa_catalogo(detalhe, estado), "previsao"
-
-    if estado in ("aplicavel", "ja_satisfeita"):
-        return estado, "favoravel"
-
-    return "desfecho_incerto", "incerta"
-
-
-def medir_b2(d, admitidas, estados, pares, cartao):
-    if not cartao or len(admitidas) < 2:
-        return
-
-    # Universo real do materializador, incluindo legado.
-    # app/chamados/services/materializacao.py:2401-2409
-    exigir(M, "perguntas_prontas_da_disputa")
-
-    universo["B2_disputas_com_multiplas_admitidas"] += 1
-
-    k = len(admitidas)
-    favoraveis = sum(
-        estados.get(p.pk) in (
-            "aplicavel", "ja_satisfeita", "carimbada"
-        )
-        for p in admitidas
-    )
-
-    participantes_par = {
-        pid for par in pares for pid in par
-    }
-    k_sem_par = sum(
-        p.pk not in participantes_par for p in admitidas
-    )
-
-    recusadas = []
-
-    for p in M.perguntas_prontas_da_disputa(d):
-        # Reconferencia feita pelo laco real.
-        # app/chamados/services/materializacao.py:2515-2521
-        if p.materializada_em is not None:
-            continue
-        if composta(p).validada_em is None:
-            continue
-
-        causa, nivel = recusa_atual(d, p)
-        dia = dia_da(p)
-
-        if nivel in ("incerta", "terminal_possivel"):
-            registrar(
-                "B2_" + nivel,
-                d.colaborador, dia, p.pk, d.pk, (p.pk,),
-            )
-            continue
-
-        if nivel == "favoravel":
-            continue
-
-        recusadas.append((p, causa, nivel))
-
-        # Uma passagem por principal, na mesma foto.
-        # app/chamados/services/validacao.py:878-879
-        # app/chamados/services/materializacao.py:2493-2521
-        registrar(
-            "B2_" + nivel,
-            d.colaborador, dia, p.pk, d.pk, (p.pk,),
-            avisos=k, excedentes=k-1,
-        )
-        registrar(
-            "B2_causa_" + nivel + "_" + causa,
-            d.colaborador, dia, p.pk, d.pk, (p.pk,),
-            avisos=k, excedentes=k-1,
-        )
-
-        donas_b2[p.pk] = (
-            p.pk, d.pk, d.colaborador_id,
-            dia.isoformat() if dia else None,
-            competencia(d.colaborador, dia),
-            causa, nivel, k, k-1,
-            favoraveis, k_sem_par,
-        )
-
-    # Causas diferentes na mesma disputa.
-    # Causa OUTRO sem discriminacao adicional nao prova
-    # identidade entre motivos tecnicos.
-    causas = {causa for _, causa, _ in recusadas}
-    causas_guardas = {
-        causa for _, causa, nivel in recusadas
-        if nivel == "guarda"
-    }
-
-    if len(causas) >= 2:
-        for p, _, _ in recusadas:
-            registrar(
-                "B2_disputa_causas_distintas",
-                d.colaborador, dia_da(p), d.pk,
-                d.pk, (p.pk,),
-            )
-
-    if len(causas_guardas) >= 2:
-        for p, _, nivel in recusadas:
-            if nivel == "guarda":
-                registrar(
-                    "B2_disputa_guardas_distintas",
-                    d.colaborador, dia_da(p), d.pk,
-                    d.pk, (p.pk,),
-                )
-
-
-def medir_disputa(d):
-    exigir(CM.DecisaoPergunta, "composta")
-    exigir(J, "pergunta_viva", "pergunta_respondida")
-    exigir(F, "disputas_do_chamado_em_lote")
-
-    perguntas = list(
-        d.perguntas.select_related(
-            "disputa__colaborador__empresa",
-            "celula", "chamado_destino",
-        ).prefetch_related("decisoes").order_by("pk")
-    )
-
-    universo["perguntas_em_disputas_abertas"] += len(perguntas)
-
-    # C6 e L-130, a selecao atual da porta inline.
-    # app/chamados/views_cobrar.py:177-181
-    vivas = [
-        p for p in perguntas
-        if J.pergunta_respondida(composta(p))
-        and J.pergunta_viva(p)
-    ]
-
-    universo["vivas_respondidas"] += len(vivas)
-    if len(vivas) < 2:
-        return
-
-    cartao = cartao_alcancavel(d, perguntas)
-    if not cartao:
-        universo["multiplas_sem_cartao_eleito"] += 1
-
-    admitidas = principais_admitidas(vivas)
-    estados = {
-        p.pk: estado_aplicacao(d, p).get("estado")
-        for p in admitidas
-    }
-
-    pares = etapa(
-        d.colaborador_id, "B1",
-        medir_b1, d, vivas, admitidas, estados, cartao,
-    )
-
-    if pares is not None:
-        etapa(
-            d.colaborador_id, "B2",
-            medir_b2, d, admitidas, estados, pares, cartao,
-        )
-
-
-def medir_exposicao():
-    # Le todas as irmas, inclusive de competencia anterior
-    # ou sem dia forte. A disputa pode abranger varios dias.
-    # app/chamados/services/validacao.py:915-920
-    qs = CM.DisputaSupervisao.objects.filter(
-        fechada_em__isnull=True,
-    ).select_related(
-        "colaborador__empresa", "chamado"
-    ).order_by("pk")
-
-    universo["disputas_abertas"] = qs.count()
-
-    for d in qs.iterator(chunk_size=50):
-        etapa(
-            d.colaborador_id, "disputa",
-            medir_disputa, d,
-        )
-
-
-# Escritores conferidos na copia.
-# app/chamados/services/validacao.py:898-913,923-927
-# app/chamados/services/validacao.py:573-577,606-611
-# app/chamados/views_cobrar.py:419-421
-RE_VALIDADA = re.compile(
-    r"^Pergunta \S+ validada por .+ \(erros=\d+\)"
-    r"(?:; hora implausivel confirmada: .*)?$",
-    re.DOTALL,
-)
-RE_FOLGA = re.compile(
-    r"^O199 colab=(\d+) dia=(\d{4}-\d{2}-\d{2}):"
-)
-RE_NAO_GRAVOU = re.compile(
-    r"^HX-LOG-VALIDACAO colab=(\d+) "
-    r"dia=(\d{4}-\d{2}-\d{2}|None):"
-)
-RE_LOTE = re.compile(
-    r"^lote por .+: (\d+) perguntas pedidas, "
-    r"(\d+) validadas, (\d+) recusadas$",
-    re.DOTALL,
-)
-
-ACOES = {
-    "val_perg_disp": RE_VALIDADA,
-    "val_perg_folga": RE_FOLGA,
-    "val_perg_folga_ja": RE_FOLGA,
-    "val_perg_nao_gravou": RE_NAO_GRAVOU,
-    "validou_lote_tela": RE_LOTE,
-}
-
-
-def medir_auditoria():
-    atos = Counter()
-
-    # Sem corte temporal do ato para atribuir competencia.
-    # Um ato posterior pode decidir um fato anterior.
-    qs = LogAuditoria.objects.filter(
-        modelo="PerguntaDisputa",
-        acao__in=ACOES,
-    ).values_list(
-        "acao", "objeto_id", "descricao", "criado_em",
-    ).order_by("pk")
-
-    for acao, pid, descricao, quando in qs.iterator(
-        chunk_size=500
-    ):
-        match = ACOES[acao].match(descricao or "")
-
-        if match is None:
-            formatos_auditoria[acao + "_outro_formato"] += 1
-            continue
-
-        formatos_auditoria[acao + "_casou"] += 1
-
-        if acao == "validou_lote_tela":
-            # Somente mes civil do ato.
-            # Este escritor nao grava as refs.
-            mes = timezone.localtime(quando, TZ).strftime(
-                "%Y-%m"
-            )
-
-            if mes in ("2026-10", "2026-11", "2026-12"):
-                pedidas, validadas, recusadas = map(
-                    int, match.groups()
-                )
-                lote_civil[mes]["cliques"] += 1
-                lote_civil[mes]["pedidas_recibo"] += pedidas
-                lote_civil[mes]["validadas_recibo"] += validadas
-                lote_civil[mes]["recusadas_recibo"] += recusadas
-            continue
-
-        if not pid:
-            formatos_auditoria[acao + "_sem_ref"] += 1
-            continue
-
-        cid_log = None
-        dia_log = None
-
-        if acao != "val_perg_disp":
-            cid_log = int(match.group(1))
-            texto_dia = match.group(2)
-            if texto_dia != "None":
-                dia_log = dt.date.fromisoformat(texto_dia)
-
-        atos[(acao, pid, cid_log, dia_log)] += 1
-
-    por_pid = defaultdict(list)
-    for (acao, pid, cid_log, dia_log), n in atos.items():
-        por_pid[pid].append((acao, cid_log, dia_log, n))
-
-    ids = sorted(por_pid)
-
-    for inicio in range(0, len(ids), 500):
-        lote = ids[inicio:inicio + 500]
-
-        perguntas = CM.PerguntaDisputa.objects.filter(
-            pk__in=lote
-        ).select_related("disputa__colaborador__empresa")
-
-        encontradas = set()
-
-        for p in perguntas:
-            encontradas.add(p.pk)
-            c = p.disputa.colaborador
-
-            for acao, cid_log, dia_log, n in por_pid[p.pk]:
-                if cid_log is not None and cid_log != c.pk:
-                    formatos_auditoria[
-                        acao + "_dono_divergente"
-                    ] += n
-                    continue
-
-                dia = (
-                    dia_da(p) if acao == "val_perg_disp"
-                    else dia_log
-                )
-                mes = competencia(c, dia)
-
-                m = auditoria[(mes, acao)]
-                m["perguntas"].add(p.pk)
-                m["colabs"].add(c.pk)
-                m["disputas"].add(p.disputa_id)
-                m["avisos_projetados"] += n  # linhas do log
-
-                if dia is not None:
-                    m["dias"].add((c.pk, dia))
-
-        for pid in set(lote) - encontradas:
-            for acao, _, _, n in por_pid[pid]:
-                formatos_auditoria[
-                    acao + "_sem_pergunta_atual"
-                ] += n
-
-
-def iso(instante):
-    return instante.isoformat() if instante else None
-
-
-def medir_origem():
-    p 
-
-[truncado em 20000 de 33816 caracteres]
-
-_5704 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5706 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
