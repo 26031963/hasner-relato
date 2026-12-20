@@ -1466,6 +1466,24 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 14:30 colhido BRIEF-CITA-A-LEI-DA-ESCRITA-2012-1425 r.rc (14:29 rc=0): conferencia VERMELHA, 6 divergencias (ordem da E1, E4B substituido, on_commit generalizado, modelo de brief nao achado, numeros, unidade da medida); nada registrado; texto corrigido em logs/avais/BRIEF-CITA-A-LEI-DA-ESCRITA-2012-1425/texto_corrigido.txt, volta ao Ronald
 - 14:30 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: laco_m5 -> Codex leitura (bloqueio na m4 e na m5, mesma classe); a m6 em voo termina, e a m7 so abre com a decisao
 - 14:30 colhido COMPETENCIA-PAGA-UM-JUIZ verif_m5/r.rc (14:29 rc=0): bloqueia 1, fila 10; B1 e B3 da m4 curados; novo: a pauta le o colaborador por pk depois de selecionar a celula, e a transferencia de empresa no meio mistura filiacao
+- 14:36 DESPACHO BRIEF-CITA-A-LEI-DA-ESCRITA-V2-2012-1435: conferencia -> Codex (logs/avais/BRIEF-CITA-A-LEI-DA-ESCRITA-V2-2012-1435/r.rc) | a V2 substitui a 1425; texto na skill so depois dela verde
+- 14:36 colhido REABRIR-QUESTIONARIO-DESTRUTIVO laco_rq5/r.rc (14:31 rc=0): DECIDIDO PELA LEI PRINCIPIO 7b: continuar, com a rq5 FORA do comboio; rq6 corrige a selecao pela composta e congela o arquivo de testes inteiro | contestavel
+- 14:36 colhido ABONO-LE-O-CATALOGO host_cj4_c/r.rc (14:32 rc=1): vermelho so no test_import_tardio_contra_o_ar, por 3 imports de simbolo novo da rq5; a cj5 sem ela passa nesse selo (6666 imports, 0 acusados)
+- 14:36 colhido SELOS-LENTOS-CENSO-300 insumo_final_cj4_c/r.rc (14:32 rc=1): consequencia do host da cj4; substituido pelo insumo_final_cj5
+- 14:36 DESPACHO SELOS-LENTOS-CENSO-300, ENTRADA-DE-OBRA-1112-1620, ABONO-LE-O-CATALOGO: comboio cj5 (arvore fc137d167) -> inteira na pista, bateria de host na VM, insumo do opus final
+- 14:36 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_m6/r.rc (14:30 rc=0): D1, D2 e D4 a D7 feitas; D3 feita nos tres atos autonomos, com os atos compostos listados em aberto; diff lido; commit, recorte (RED e 9 mutantes), volta e verificador em cadeia
+- 14:36 colhido O38 verif_dz4/r.rc (14:31 rc=0): bloqueia 2, fila 4; os tres da dz2 curados; novos no inline: metade do par fora da contagem e aviso repetido
+- 14:36 DESPACHO O38: laco_dz4 -> Codex leitura (bloqueio na dz2 e na dz4); sem construtor ate a decisao
+- 14:37 colhido BUG-ORFAO-COM-PAR laco_or8/r.rc (14:34 rc=0): DECIDIDO PELA LEI PRINCIPIO 7b e L-123: redesenhar; a cura volta ao emissor, sem contexto agregado e sem segunda descoberta; sem or9 sobre o desenho atual; dossie do redesenho antes de construtor | contestavel
+- 14:38 colhido BRIEF-CITA-A-LEI-DA-ESCRITA-V2-2012-1435 r.rc (14:37 rc=0): vermelho, 1 divergencia (a contagem 48/30 nao fecha com a fonte: 25 com bloqueio em 44 laudos com veredito); volta ao Ronald com a frase corrigida; nada registrado em CORTES nem na skill
+- 14:38 colhido COMPETENCIA-PAGA-UM-JUIZ laco_m5/r.rc (14:34 rc=0): DECIDIDO PELA LEI L-001, L-002 e L-123: continuar; m7 confere a filiacao por celula e trava os colaboradores candidatos na pauta; medida de impacto so de leitura junto | contestavel
+- 14:38 colhido BECO-FATIA-3-EXPORT-FORA sonda_2012/r.rc (14:36 rc=0): so a competencia 10 chegou inteira; nela 22 colabs mudam na retencao ou no informativo de rescisao e 2 TXT (866 e 993) perdem linha; passa na ENTRADA-DE-OBRA; 11 e 12 incompletas e TXT ja entregue [nao verificado]
+- 14:38 PUXADA REABRIR-QUESTIONARIO-DESTRUTIVO -> vaga 2 (construtor rq6 sobre a681d9437)
+- 14:38 DESPACHO BUG-ORFAO-COM-PAR: dossie_rd1 -> Codex leitura
+- 14:39 colhido DIA-FILA-ABANDONO-COMPETENCIA verif_ab3/r.rc (14:37 rc=0): bloqueia 1, fila 5; os dois da ab2 curados; novo: falta cadastrada com fim indeterminado escapa da guarda e alcanca competencia entregue
+- 14:39 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: laco_ab3 -> Codex sonda (cadastro vigente do tipo falta em producao, so leitura, e comparacao dos laudos); sem construtor ate a decisao
+- 14:40 colhido DIA-DA-BATIDA-JUIZ-UNICO sonda_2012/r.rc (14:39 rc=0): sem medida; parou na auditoria com 2999 erros, porque a porta da celula grava a mesma acao com outro texto (portas/celula.py:1719 e :1734) e a sonda contava essas linhas como erro
+- 14:40 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: sonda_2012b (filtro corrigido, linhas de outra porta contadas a parte) -> Codex sonda, depois da FILA-LIVRE e da bateria de host da cj5
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
