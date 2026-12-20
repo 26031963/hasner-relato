@@ -1,7 +1,230 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 17:11** · publicado em **20/12/2026 17:11** (UTC-3)
+> Ultima resposta processada: **20/12/2026 17:13** · publicado em **20/12/2026 17:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 17:13 · sessao 3d43e1a41f3e · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
+
+RESUMO: achado | proximo: encaminhar o julgamento monetario a DIA-DA-BATIDA-JUIZ-UNICO e selar a protecao da entrega antes de abrir a fatia 2 | onde: app/ponto/motor_calculo_v2.py:1621
+
+# O50-CELULA-APOS-DESLIGAMENTO — fatia 2/4
+
+**PAPEL: leitura**
+
+**PARECER: nenhuma das três opções demonstrou cumprir integralmente o contrato.** Existe um contraexemplo monetário mesmo quando `eh_dia_trabalho` permanece como está e apenas o previsto numérico passa a zero. `app/ponto/motor_calculo_v2.py:1612-1675`.
+
+## 1. Contrato de leitura
+
+O contrato vigente da função aritmética distingue três estados, e o leitor da célula preserva esses estados. `app/escala/models.py:1216-1243,1399-1402`.
+
+| Resposta | Significado vigente |
+|---|---|
+| `True` | Trabalho previsto. |
+| `False` | Folga prevista. |
+| `None` | Âncora desconhecida. |
+
+Fonte dos três significados: `app/escala/models.py:1401`.
+
+O desligamento efetivado é uma informação cadastral adicional. Sua autoridade existente é `esta_desligado`, e a classe posterior já é reconhecida por `_fora`. `app/colaboradores/services/desligamento.py:27-55`, `app/escala/services/leitor_celula.py:38-59`.
+
+### 1.1. Consumidores determinantes
+
+Considere o dia posterior à demissão efetivada, com vínculo vigente e célula antiga `trabalha=True`.
+
+| Consumidor | `True` | `False` | `None` | Efeito com e sem batida |
+|---|---|---|---|---|
+| `minutos_previstos_do_dia` | Calcula pelos marcos | Zero | Zero | Independente de batida. `app/escala/utils.py:2421-2456` |
+| `intervalo_declarado_do_dia` | Calcula intervalo | Zero | Zero | Independente de batida. `app/escala/utils.py:2373-2392` |
+| Motor, previsto do dia | Previsto calculado | Zero | Zero | Alimenta o cálculo monetário. `app/ponto/motor_calculo_v2.py:1375-1449` |
+| Motor, partição de períodos | Período comum | Período de FT, salvo intermitente | Período comum | Com período trabalhado, `False` pode criar FT. Sem período, esse ramo não cria FT. `app/ponto/motor_calculo_v2.py:2729-2778` |
+| Motor, banco semanal | Conta dia previsto | Exclui dia | Exclui dia | Altera a composição dos dias previstos, inclusive sem batida. `app/ponto/motor_calculo_v2.py:3743-3749` |
+| Calculador, alimentação | Trabalho | Folga | Trabalho | A conversão `is not False` ocorre independentemente de batida. `app/ponto/calculador/alimentacao.py:503-516,604-619` |
+| Calculador, regras de FT | Período ordinário | Candidato a FT | Trabalho pela alimentação anterior | Com minutos trabalhados, a rubrica depende de feriado, ciclo, escala certa e demais condições. Sem minutos, não nasce valor de FT. `app/ponto/calculador/regras.py:370-455,768-836` |
+| Regra auxiliar `folga_trabalhada_do_dia` | Sem FT | FT | Consulta a folga semanal | Exige realizado positivo. Chamador efetivo da regra auxiliar [nao verificado]. `app/ponto/calculador/regras.py:471-503` |
+
+### 1.2. Fechamento dos consumidores diretos adicionais
+
+A busca nominal identificou os sítios produtivos abaixo. Excluí da tabela as chamadas identificadas como pertencentes ao método homônimo de `TipoEscala`, cuja distinção pode ser observada em `app/escala/models.py:816,1469,1516`. A conferência integral das referências em testes e eventuais chamadas dinâmicas permanece [nao verificado].
+
+**Legenda:** T = `True`, F = `False`, N = `None`.
+
+| Sítio | T | F | N | Relação com a batida |
+|---|---|---|---|---|
+| `app/api/views.py:266-286,913-930` | Horários | Sem horários | Sem horários, âncora ausente | A resposta da escala independe da batida. |
+| `app/api/views_core.py:252-270` | Horários | Sem horários | Âncora ausente | Idem. |
+| `app/api/views.py:1550-1587` | Marcos se dentro do vínculo | Marcos vazios | Marcos vazios | Ramo de preenchimento sem batidas. Resultados existentes seguem `_por_data`. |
+| `app/colaboradores/views.py:296-301,2384-2396` | Marcos previstos | Sem marcos | Sem marcos | Leitura de agenda, independente de batida. |
+| `app/colaboradores/views.py:3045-3056` | Possível retorno após F | Folga inicial | Não caracteriza folga inicial | Universo de ativos, conforme `:3021-3022`. |
+| `app/ferias/management/commands/alertar_retornos.py:28-35` | Retorno | Folga inicial | Não caracteriza folga inicial | Universo de ativos. |
+| `app/escala/views.py:56-59` | Marcos | Marcos vazios | Marcos vazios | Rótulo final [nao verificado]. |
+| `app/escala/alimentacao.py:431` | Inclui a data | Exclui | Exclui | Efeito posterior com batida [nao verificado]. |
+| `app/escala/utils.py:802` | Atribui T | Atribui F | Atribui N | Corpo subsequente [nao verificado]. |
+| `app/escala/utils.py:1757` | Não reconhece folga | Reconhece folga | Não reconhece folga | Consequência integral [nao verificado]. |
+| `app/escala/utils.py:1906` | Sem flag de indefinição | Sem flag de indefinição | Flag de indefinição | Consequência integral [nao verificado]. |
+| `app/escala/regua_defesa.py:143,168` | Calculável, salvo defeito independente | Idem | Limbo | Resultado completo com batida [nao verificado]. |
+| `app/escala/regua_defesa.py:191` | Não conta folga | Conta folga | Não conta folga | Resultado agregado [nao verificado]. |
+| `app/escala/services/furos_diarios.py:321` | Não satisfaz o teste de indefinição | Idem | Satisfaz | Resultado final do diagnóstico [nao verificado]. |
+| `app/escala/services/fase_na_tela.py:68` | T | F | N | Transporta previsto cru. |
+| `app/escala/services/fase_na_tela.py:185,205-219` | Inclui plantão | Exclui | Exclui | T sem par pode contar furo previsto. F/N retiram essa ocorrência. |
+| `app/escala/services/impacto_troca.py:39-48` | Examina furo | Descarta | Descarta | T sem turno completo pode contar furo. |
+| `app/escala/services/escala_auto.py:144-155` | Candidato a proposta de folga | Descarta | Candidato em limbo | Depende do padrão de dias sem batida. |
+| `app/escala/services/previsto_cego.py:95-114` | Previsto zero pode virar `CAUSA_MARCOS` | Segue caminho de causa anterior | `CAUSA_FASE` | Zero novo pode alterar diagnóstico. |
+| `app/escala/views_plano_folgas.py:82-110` | Dia calculável | Folga projetada | Sem previsão | Independente de batida. |
+| `app/chamados/detector_anomalias.py:143-171` | Analisa desvio | `batida_em_folga` grave | OK | Com batida, F pode criar anomalia atualmente inexistente. |
+| `app/chamados/services/disputa_emissao.py:911-918` | Tem base | Sem base | Tem base | Com batida própria, já responde que há base. Sem batida, T/N mantêm base. |
+| `app/escala/servico_jornada.py:532-557` | Falta real | Improcedente | Ambíguo | Com batidas, decide saldo antes dessa consulta. |
+| `app/core/views.py:382-401` | Ausente hoje se sem entrada | Exclui | Exclui | Com entrada, pula a consulta de escala. |
+| `app/core/services/painel_op.py:34-35` | Previsto | Folga | Escala suspeita | Independente de batida. |
+| `app/core/services/painel_op.py:131-138` | Examina horário previsto | Exclui | Exclui | Independente de batida nessa condição. |
+| `app/ponto/portas/celula.py:977-987` | Marcos | Sem turno | `_NaoSei` | Insumo do dia vizinho de permuta. |
+| `app/ponto/portas/celula.py:998-1001` | Booleano T | Booleano F | Erro | Insumo de permuta. |
+| `app/ponto/portas/celula.py:1058-1067` | Pode ceder | Pode assumir | Erro | Desligados vetados antes, em `:1032-1040`. |
+| `app/ponto/precedencia.py:614-623` | Prossegue | Veta falta sem jornada | Prossegue como limbo | N conserva possibilidade de exigibilidade. |
+| `app/ponto/services/diagnostico_escala.py:153` | Atribui T | Atribui F | Atribui N | Efeito posterior [nao verificado]. |
+| `app/ponto/services/dia_pago.py:486` | Passa `is not False` | Toma outro ramo | Passa `is not False` | Efeito monetário integral [nao verificado]. |
+| `app/ponto/services/fechamento.py:968` | Inclui previsto se elegível | Exclui | Exclui | Composição da competência. |
+| `app/ponto/services/cartorio.py:2111-2112` | Examina marco para emissão | Não entra | Não entra | O veto ao desligado antecede esse sítio, em `:2089-2090`. |
+| `app/ponto/services/cartorio.py:2302-2305` | Prossegue | Barra | Barra | Consequência integral [nao verificado]. |
+| `app/ponto/services/espelho.py:234` | Inclui dia da semana | Exclui | Exclui | Efeito subsequente [nao verificado]. |
+| `app/ponto/services/faltas_de_hoje.py:40` | Habilita condição | Depende do limbo | Depende do limbo | Resultado integral [nao verificado]. |
+| `app/ponto/management/commands/censo_fase_12x36.py:179` | Conta previsto | Exclui | Exclui | Com turno real, F/N podem aumentar folga trabalhada na medida. |
+| `app/ponto/management/commands/vigia_plantio_overnight.py:37-55` | Sem achado nesse teste | Achado | Sem achado nesse teste | Exige batida materializada aprovada. |
+| `app/ponto/management/commands/detectar_ausencias.py:144-188` | Calculável, salvo defeito | Idem | Limbo | Passadas posteriores de emissão [nao verificado]. |
+| `app/ponto/management/commands/emitir_furo_retroativo.py:144-157` | Pode emitir mediante demais condições | Conta limbo e pula | Conta limbo e pula | Depende do furo elegível. |
+| `app/ponto/management/commands/diff_calculador.py:438` | Trabalho | Folga | Trabalho | Alimenta a medida monetária. |
+| `app/ponto/management/commands/processar_alertas_avancados.py:49` | Prossegue | Pula | Pula | Resultado integral [nao verificado]. |
+| `app/relatorios/furos.py:77-87` | Pula limbo | Pula limbo | Pode reconhecer limbo | Universo de ativos. |
+| `app/relatorios/management/commands/diff_extrato_parcial.py:53-69` | Inclui dia previsto | Exclui | Exclui | Previsto e batidas alimentam motor. |
+
+O fechamento nominal acima é mais abrangente que a verificação dos corpos. As linhas marcadas com `[nao verificado]` permanecem pendentes de leitura integral.
+
+## 2. Escolha
+
+### Opção A — devolver `False`
+
+**Reprovada.**
+
+Com par apurado, `False` pode transformar o período ordinário em folga trabalhada. A classificação posterior pode destiná-lo a FT, HE100 de feriado ou trabalho comum, conforme a régua aplicável. `app/ponto/motor_calculo_v2.py:2732-2753`, `app/ponto/calculador/regras.py:370-454`.
+
+Além disso, `False` pode criar a anomalia grave `batida_em_folga` na detecção de anomalias. `app/chamados/detector_anomalias.py:143-171`.
+
+Sem batida, o previsto fica zero e o ramo monetário de FT carece de realizado. `app/escala/utils.py:2431`, `app/ponto/calculador/regras.py:494-503`.
+
+### Opção B — devolver `None`
+
+**Reprovada.**
+
+Zera previsto e intervalo, mas a alimentação do calculador interpreta `None` como trabalho possível. Outros consumidores interpretam a mesma resposta como limbo, fase indefinida ou base de cobrança. `app/escala/utils.py:2381,2431`, `app/ponto/calculador/alimentacao.py:514`, `app/ponto/precedencia.py:614-623`, `app/escala/services/previsto_cego.py:106`, `app/chamados/services/disputa_emissao.py:918`.
+
+A alteração também alcança a composição dos dias previstos no cálculo semanal. `app/ponto/motor_calculo_v2.py:3743-3749`.
+
+### Opção C — conservar a função e zerar na autoridade dos minutos
+
+**É a candidata que conserva a semântica do vínculo, mas está reprovada para pouso isolado.** A autoridade numérica existente alimenta diretamente o motor, inclusive seu julgamento da janela de HE. `app/escala/models.py:1216-1243`, `app/ponto/motor_calculo_v2.py:1425,1612-1675`.
+
+#### Contraexemplo decisivo
+
+Caso de código a ser reproduzido por porta:
+
+- Dia posterior com célula `trabalha=True`, feriado e previsto originalmente positivo. `app/escala/models.py:1242`, `app/escala/utils.py:2431-2456`.
+- Par com minutos trabalhados, empresa sob janela de HE e ausência de autorização aplicável. `app/ponto/motor_calculo_v2.py:1612-1629`.
+- Com previsto positivo, o bloqueio de dia sem previsto retorna sem aplicar sua transformação. `app/ponto/motor_calculo_v2.py:1625`.
+- Com previsto zero, mantendo `True`, o feriado satisfaz a condição do bloqueio. Os minutos trabalhados e componentes de HE, intervalo e noturno podem passar à pendência da janela. `app/ponto/motor_calculo_v2.py:1621-1675`.
+
+A execução desse contraexemplo e sua ocorrência em produção estão [nao verificado]. O caminho causal está identificado no código.
+
+**Portanto, o zero numérico também pode mover dinheiro pela opção C**, mesmo sem criar FT pela resposta booleana. `app/ponto/motor_calculo_v2.py:1612-1675`.
+
+Quanto à falta sem batida, o zero reduz a soma de minutos de falta que consulta `_jornada_do_dia`. A preservação integral do veredito, contador e demais caminhos de cobrança está [nao verificado]. `app/ponto/motor_calculo_v2.py:1451-1468`.
+
+### 2.1. Sítio pertencente à DIA-DA-BATIDA-JUIZ-UNICO
+
+| Sítio | Pergunta que precisa ser resolvida pela dona |
+|---|---|
+| `app/ponto/motor_calculo_v2.py:2729-2753` | Como o período atribuído ao dia posterior entra na partição monetária sem adquirir significado de folga prevista? |
+| `app/ponto/motor_calculo_v2.py:1594-1675` | Como o previsto posterior zero conserva a classificação monetária anterior sob janela de HE? |
+| `app/ponto/motor_calculo_v2.py:3743-3749` | Como preservar a composição semanal aplicável? |
+| `app/ponto/calculador/alimentacao.py:514` e `app/ponto/calculador/regras.py:370-454` | Como o calculador recebe o mesmo julgamento sem interpretar o fato posterior como FT ou indefinição de escala? |
+
+O motor está em zona inviolável. Uma dependência de juiz ainda em unificação segue a obra dona. `CLAUDE.md:119`, `app/docs/CORTES.md:854-855`.
+
+### 2.2. O que sobra para a O50
+
+Existem dois contratos de leitura distintos ainda pertinentes à O50.
+
+- O leitor da célula já apresenta previsto zero nas classes posteriores. Sua classe DP/CURA precisa continuar respeitando a O66, inclusive quando existe batida apurável em outro dia. `app/escala/services/leitor_celula.py:26-31,38-59,514-521`, `app/chamados/tests/test_o66_classe_c_memoria.py:279,296`.
+- A célula excepcional posterior precisa ficar fora das assinaturas A8/A2. Hoje o esmeril lê diretamente `trabalha is False`, turno e quantidade de batidas. A resposta de `eh_dia_trabalho` por si só não modifica esse sítio. `app/ponto/services/esmeril_espelho.py:81-91,122-132,178`.
+
+A atribuição temporal do fato deve aproveitar o mapa de dias das batidas da autoridade existente. O uso da meia-noite civil por `_fora` pode confundir a saída do último turno noturno com fato posterior. `app/ponto/turnos.py:3341-3383`, `app/escala/services/leitor_celula.py:53-57`.
+
+A fatia 1 fornecida encaminha o fato atribuído ao juiz do dono pelo novo insumo em `cadastro_do_dia` e `dono_da_divergencia`. Seu pouso efetivo está [nao verificado]. `app/ponto/supra_juiz.py:162-224`, `app/ponto/management/commands/e6_oraculo.py:98-110`, anexo `x_3_fatia1.patch`.
+
+## 3. Competência entregue
+
+**Não existe guarda demonstrada que garanta igualdade integral das três saídas dinâmicas após a alteração pretendida.**
+
+| Saída | Guarda ou fonte existente | Resultado da conferência |
+|---|---|---|
+| Tela do espelho | `folha_manda` pode aplicar totais da folha ou da lavratura. | Proteção parcial. O serviço alimenta previsto e intervalo vivos e devolve dias e resultado apurados. `app/ponto/services/espelho.py:1211-1218,1295-1328,1369-1394`, `app/relatorios/cartao_pela_celula.py:353-396` |
+| PDF reemitido | Consulta o mesmo espelho com `periodo_exato=True`. | Herda a leitura dinâmica dos dias. O serviço soma previsto vivo nesse modo. `app/relatorios/pdf_espelho.py:239-259,289-323`, `app/ponto/services/espelho.py:1337-1345` |
+| Cartão, totais mensais | Fechamento gravado. | O previsto do cabeçalho pode permanecer protegido. A igualdade integral dos dias permanece [nao verificado]. `app/relatorios/cartao_pela_celula.py:110-114,325-328,353-396` |
+| TXT reemitido | Porta de exportação, classificação e recálculo em somente leitura. | Há nova montagem das linhas e novo conteúdo. Igualdade após a mudança do previsto vivo [nao verificado]. `app/folha/views.py:155-162,177-210,254-260,282-303` |
+| TXT original | Download de `ExportacaoDominio.conteudo`. | Preserva o conteúdo registrado. `app/folha/views.py:590-605` |
+
+A autoridade que deve responder pela condição de entrega já existe:
+
+- `competencia_entregue`, pela empresa, mês e ano do TXT vigente. `app/folha/export.py:668-700`.
+- `competencia_fechada_para_celula`, que também contempla holerite publicado. `app/folha/export.py:709-740`.
+- A competência de um dia corresponde à janela definida pelo corte da empresa, identificada pelo mês e ano do fim da janela. `app/ponto/janelas.py:22-45,66-75`.
+
+A proteção dos escritores por estado aprovado/exportado existe em outra porta. Sua existência não prova congelamento da leitura dinâmica. `app/ponto/janelas.py:87-104`, `app/ponto/services/espelho.py:1337-1345`.
+
+A L-113 permite recálculo fora da guarda especial. A restrição adicional desta obra é literal no aval x_2, itens 2 e 7 do texto fornecido, em conjunto com a preservação da versão entregue e do passivo. `app/docs/LEIS.md:160-161`, `app/docs/BACKLOG.md:1513`.
+
+### Evidência fornecida
+
+| Competência | Estado | Colaboradores | Dias | Previsto positivo posterior |
+|---|---|---:|---:|---:|
+| 10/2026 | Entregue | 1 | 1 | 660 min |
+| 10/2026 | Não entregue | 4 | 91 | 41.250 min |
+| 11/2026 | Não entregue | 4 | 76 | 38.550 min |
+| 12/2026 | Não entregue | 4 | 74 | 37.430 min |
+
+Transcrição de `x_1_censo.md`, seção 5. Execução independente e cobertura integral da sonda [nao verificado].
+
+A proteção precisa demonstrar igualdade do conteúdo das saídas reemitidas para o caso entregue, além da igualdade dos registros históricos. O espelho e o PDF ainda possuem caminhos vivos de previsto. `app/ponto/services/espelho.py:1337-1345`, `app/relatorios/pdf_espelho.py:239-259`.
+
+## 4. Ordem de pouso em relação à fatia 3 [nao verificado]
+
+**O pouso antecipado sem regressão está impedido pelo contrato monetário e pela ausência de prova de proteção integral da entrega.** `app/ponto/motor_calculo_v2.py:1612-1675`, `app/ponto/services/espelho.py:1337-1345`, `CLAUDE.md:162-167`.
+
+Os escritores vigentes demonstram ainda que mudar somente o leitor não materializa a regra de nascimento.
+
+| Escritor | Comportamento vigente |
+|---|---|
+| `regenerar_celulas_vinculo` | Pode estender até o horizonte da competência. Nos dias cobertos, consulta `eh_dia_trabalho_calculado`, cria célula ausente e reescreve DNA de célula gerada conforme o cálculo. `app/ponto/portas/celula.py:223-229,282-285,336-365` |
+| Regeneração fora da vigência | Pode converter célula gerada existente em F, alterar DNA e desfazer julgamento futuro nas condições da porta. `app/ponto/portas/celula.py:307-334` |
+| `gerar_celulas_periodo` | Consulta diretamente a função aritmética e materializa célula. `app/ponto/portas/celula.py:1465-1480` |
+| `editar_dia` | Aceita trabalho, folga e, sob condições, indefinição. Pode criar ou modificar célula. `app/ponto/portas/celula.py:705-725,749-753` |
+| Reversão | Restaura DNA e determina trabalho pelos marcos do alvo. `app/ponto/portas/celula.py:1350,1366-1370` |
+| Encerramento de vínculo | Vínculos futuros podem sobreviver ao desligamento. `app/colaboradores/services/vinculo.py:883-893` |
+| Cartório e fechamento | Possuem escritas de ata e do previsto mensal. `app/ponto/services/cartorio.py:781`, `app/ponto/services/fechamento.py:1243,1343,1426` |
+
+As duas portas de geração usam a função aritmética separada do leitor da célula. Alterar a leitura deixa essas escritas possíveis com as regras atuais. `app/escala/models.py:1242-1243,1399-1402`, `app/ponto/portas/celula.py:341-359,1465-1480`.
+
+Isso demonstra a necessidade da fatia 3 para o nascimento. A possibilidade de uma etapa intermediária independente depois de resolvido o contrato monetário permanece [nao verificado].
+
+## 5. Condição exata de abertura da fatia 2
+
+Em substituição ao brief do construtor, ficam os seguintes portões.
+
+**perguntas de lei: 0 para reconhecer o bloqueio atual.** A restrição de preservar entrega, passivo e julgamento da O66 consta do aval fornecido. A classificação monetária universal do fato posterior permanece [nao verificado]. `app/docs/BACKLOG.md:1513,1548`, anexo `x_2_aval.txt`, itens 2–4.
+
+### DECISOES:
+
+1. A DIA-DA-BATIDA-JUIZ-UNICO preci
+
+[truncado em 20000 de 25010 caracteres]
 
 ## 20/12 17:11 · sessao d6a7191a7535 · - · - · origem=Ronald (tmux)
 
@@ -1698,12 +1921,4 @@ Prefixos usados nas referências à tabela: `P=app/pautas/management/commands`, 
 
 **Lacunas.** A saída das leituras de `R:557–790,1260–1355,1426–1514,1540–1847`, `app/colaboradores/services/estrutura.py:104–130` e `app/ponto/portas/regen_exportada.py:59–95` ficou truncada. Atomic de `escrever` em S:175, implementação de trilha externa, SQL de FK e corpo posterior do cálculo de devido permanecem [nao verificado]. Quatro comandos utilizados.
 
-## 20/12 16:58 · sessao 2214d2b66e11 · - · - · origem=Ronald (tmux)
-
-Leitura parcial concluída em quatro comandos, com os resultados enviados para consolidação.
-
-A ordem explícita verificada é Colaborador → Disputa → Chamado → Pergunta (`app/chamados/models.py:3304`, `:3315`, `:3331`, `:3338`).
-
-Há decisões anteriores à trava em `arquivo.silenciar` e `contexto.renovar_contexto`, respectivamente em `app/chamados/services/arquivo.py:161-172` e `app/chamados/services/contexto.py:97-104`. A concorrência efetiva dessas portas em produção permanece [nao verificado].
-
-_5809 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5810 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
