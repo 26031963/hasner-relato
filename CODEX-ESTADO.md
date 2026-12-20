@@ -1,7 +1,343 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:55** · publicado em **20/12/2026 02:56** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:57** · publicado em **20/12/2026 02:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:57 · sessao c7293d6dde7a · RAIZ-DA-DISPUTA-REAGE-A-REGEN · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar sonda na sombra | onde: app/chamados/juizes.py:1403
+
+O C6 possui um caminho indireto para `get_user_sistema`, que executa `get_or_create`. A sonda evita esse caminho fornecendo o ID previamente consultado ao contexto de leitura `tranca_em_lote`. O juiz permanece o original. (`app/core/utils.py:17`, `app/chamados/juizes.py:1336`, `:1403`)
+
+## Sonda
+
+```python
+import logging
+from collections import Counter, defaultdict
+
+from django.contrib.auth.models import User
+from django.db import connection, transaction
+from django.utils import timezone
+
+from chamados.models import PerguntaDisputa
+from chamados.juizes import (
+    MARCO_DA_PERGUNTA,
+    pergunta_viva,
+    fato_do_marco_no_espelho,
+    tranca_em_lote,
+    tranca_da_consulta,
+)
+from chamados.services.fabrica_da_celula import (
+    motivos_pela_ata,
+    vencidos_no_instante,
+)
+from chamados.services.declaracao_texto import (
+    ESTADO_LIDO,
+    _marcos_faltantes,
+)
+from chamados.services.vigia_fio import competencia_do_dia_entregue
+from core.models import LogAuditoria
+from core.observ import engolidos
+from escala.models import CelulaDia
+from ponto.juiz_batida import periodos_do_dia
+
+
+GRUPOS = (
+    'nao_viva',
+    'viva_fora_do_recorte',
+    'viva_indevida',
+    'viva_indeterminada',
+    'indeterminado_juiz',
+)
+FORA = 'viva_fora_do_recorte'
+INCERTO = 'viva_indeterminada'
+INDEVIDA = 'viva_indevida'
+
+
+def marcos(dna):
+    # Contrato do DNA: gerar_celulas.py:73 e escala/models.py:1830.
+    if not isinstance(dna, dict) or 'marcos' not in dna:
+        return None
+    if dna['marcos'] is not None and not isinstance(dna['marcos'], dict):
+        return None
+    return CelulaDia.marcos_presentes(dna['marcos'])
+
+
+def classificar_viva(p, nascimentos, hoje, agora):
+    colab = p.disputa.colaborador
+    cel = p.celula
+
+    # A pergunta sem par possui testemunha própria.
+    # chamados/juizes.py:1027.
+    if p.origem_marco == 'batida_sem_par':
+        return FORA
+
+    # Conferência da célula efetivamente usada pelo C6.
+    # chamados/models.py:3010, escala/models.py:1994.
+    if (
+        cel is None
+        or cel.colaborador_id != colab.pk
+        or p.colaborador_id != colab.pk
+        or cel.data != p.data_evento
+    ):
+        return INCERTO
+
+    regen = cel.regenerada_em
+    if regen is None:
+        return INCERTO if cel.regeneracoes else FORA
+
+    # Nascimento real pela trilha. chamados/models.py:3693.
+    if len(nascimentos) != 1:
+        return INCERTO
+
+    nasceu = nascimentos[0]
+    if nasceu > regen:
+        return FORA
+    if nasceu == regen or nasceu < cel.gerada_em:
+        return INCERTO
+
+    if regen > agora or cel.origem != 'gerada':
+        return INCERTO
+    if cel.editada_em and cel.editada_em >= regen:
+        return INCERTO
+
+    antes = marcos(cel.dna_anterior)
+    atual = marcos(cel.dna)
+    if antes is None or atual is None:
+        return INCERTO
+
+    # O motivo cobre a mesma ponta de todas as pausas.
+    # chamados/juizes.py:996,1043; escala/models.py:1810.
+    tipo, _ = MARCO_DA_PERGUNTA[p.motivo]
+    chaves = {
+        k
+        for par in CelulaDia.PARES_PAUSA_DNA
+        for k in par
+        if CelulaDia.TIPO_DO_MARCO[k] == tipo
+    }
+    anteriores = {k for _, k, _ in antes if k in chaves}
+    atuais = {k for _, k, _ in atual if k in chaves}
+
+    if atuais:
+        return INCERTO if anteriores - atuais else FORA
+    if not anteriores:
+        return INCERTO
+
+    # Testemunha da nova lavra.
+    # escala/models.py:1903,1932,1938.
+    if (
+        not isinstance(cel.ata, dict)
+        or not cel.ata.get('lampadas')
+        or cel.veredito_via != 'cartorio'
+        or not cel.veredito
+        or not cel.julgada_em
+        or not cel.veredito_em
+        or cel.julgada_em < regen
+        or cel.veredito_em < regen
+    ):
+        return INCERTO
+
+    # Leitor real de alinhamento DNA/ata, sem cálculo de intervalo.
+    # ponto/juiz_batida.py:225.
+    leitura = periodos_do_dia(
+        cel, None,
+        com_intervalo=False,
+        conferir_tipo_nominal=True,
+    )
+    if (
+        leitura['desalinhado']
+        or leitura['nao_sei']
+        or not leitura['papeis']
+        or {x['chave'] for x in leitura['papeis']}
+           != {k for _, k, _ in atual}
+    ):
+        return INCERTO
+
+    if fato_do_marco_no_espelho(p) is not None:
+        return INCERTO
+
+    # Confirma que a ata é legível e que o motivo desapareceu.
+    # chamados/services/declaracao_texto.py:87.
+    estado, _ = _marcos_faltantes(colab, cel.data.isoformat())
+    if estado != ESTADO_LIDO:
+        return INCERTO
+
+    vencidos = vencidos_no_instante(colab, cel, hoje, agora)
+    if not vencidos:
+        return INCERTO
+
+    motivos = motivos_pela_ata(colab, cel.data, vencidos=vencidos)
+    if p.motivo in motivos:
+        return INCERTO
+
+    return INDEVIDA
+
+
+def sonda():
+    numeros = Counter()
+    colabs = defaultdict(set)
+    dias = defaultdict(set)
+    memo_competencia = {}
+
+    if connection.in_atomic_block or not connection.get_autocommit():
+        print('sonda_completa', 0)
+        return
+
+    with transaction.atomic():
+        with connection.cursor() as cur:
+            cur.execute(
+                'SET TRANSACTION ISOLATION LEVEL '
+                'REPEATABLE READ, READ ONLY'
+            )
+            cur.execute("SET LOCAL statement_timeout = '20s'")
+
+        sistema_pk = (
+            User.objects.filter(username='sistema')
+            .values_list('pk', flat=True).first()
+        )
+        if sistema_pk is None:
+            print('usuario_sistema_ausente', 1)
+            print('sonda_completa', 0)
+            return
+
+        agora = timezone.now()
+        hoje = timezone.localdate(agora)
+
+        base = (
+            PerguntaDisputa.objects.filter(
+                motivo__in=('intervalo_saida', 'intervalo_volta'),
+                conversa=False,
+                data_evento__isnull=False,
+                data_evento__lte=hoje,
+            )
+            .select_related(
+                'disputa__colaborador__empresa',
+                'celula__escala_geradora',
+                'chamado_destino',
+            )
+            .prefetch_related('decisoes')
+            .order_by('pk')
+        )
+
+        ultimo = 0
+        with tranca_em_lote(sistema_pk=sistema_pk):
+            while True:
+                lote = list(base.filter(pk__gt=ultimo)[:500])
+                if not lote:
+                    break
+                ultimo = lote[-1].pk
+
+                nascimentos = defaultdict(list)
+                trilha = (
+                    LogAuditoria.objects.filter(
+                        modelo='PerguntaDisputa',
+                        acao='pergunta_emitida',
+                        objeto_id__in=[p.pk for p in lote],
+                    )
+                    .order_by()
+                    .values_list('objeto_id', 'criado_em')
+                )
+                for pk, instante in trilha:
+                    nascimentos[pk].append(instante)
+
+                antes_tranca = engolidos()['total']
+                with tranca_da_consulta(lote):
+                    if engolidos()['total'] != antes_tranca:
+                        raise RuntimeError()
+
+                    for p in lote:
+                        c = p.disputa.colaborador
+                        entregue = competencia_do_dia_entregue(
+                            p.data_evento, c.empresa,
+                            memo=memo_competencia,
+                        )
+                        competencia = (
+                            'exportada' if entregue else 'aberta'
+                        )
+
+                        antes = engolidos()['total']
+                        viva = pergunta_viva(p, hoje=hoje, agora=agora)
+
+                        if engolidos()['total'] != antes:
+                            grupo = 'indeterminado_juiz'
+                        elif not viva:
+                            grupo = 'nao_viva'
+                        else:
+                            grupo = classificar_viva(
+                                p, nascimentos[p.pk], hoje, agora,
+                            )
+                            if engolidos()['total'] != antes:
+                                grupo = INCERTO
+
+                        for escopo in (competencia, 'total'):
+                            for classe in ('universo', grupo):
+                                chave = (escopo, classe)
+                                numeros[chave] += 1
+                                colabs[chave].add(c.pk)
+                                dias[chave].add((c.pk, p.data_evento))
+
+        # Detecta inclusive transação invalidada por erro
+        # eventualmente absorvido por um leitor.
+        with connection.cursor() as cur:
+            cur.execute('SELECT 1')
+
+        for escopo in ('aberta', 'exportada', 'total'):
+            if sum(numeros[escopo, g] for g in GRUPOS) != (
+                numeros[escopo, 'universo']
+            ):
+                raise RuntimeError()
+
+    print('competencia grupo perguntas colabs pares_colab_dia')
+    for escopo in ('aberta', 'exportada', 'total'):
+        for grupo in ('universo',) + GRUPOS:
+            chave = (escopo, grupo)
+            print(
+                escopo, grupo, numeros[chave],
+                len(colabs[chave]), len(dias[chave]),
+            )
+    print('sonda_completa', 1)
+
+
+nivel_anterior = logging.root.manager.disable
+logging.disable(logging.CRITICAL)
+try:
+    sonda()
+except Exception:
+    print('sonda_completa', 0)
+finally:
+    logging.disable(nivel_anterior)
+```
+
+## Conferência na cópia
+
+| Elemento | Autoridade conferida |
+|---|---|
+| Modelo, motivo, conversa, data, colaborador e FK da célula | `app/chamados/models.py:3005` |
+| Juiz real e assinatura com `hoje` e `agora` | `app/chamados/juizes.py:936` |
+| Carregamento antecipado de `decisoes` | `app/chamados/models.py:4852`, `:5038` |
+| Trilha de nascimento e seus campos | `app/chamados/models.py:3693`, `app/core/models.py:285` |
+| DNA anterior, regeneração e marcos | `app/escala/models.py:1830`, `:1876`, `:1884` |
+| Leitor de alinhamento da ata | `app/ponto/juiz_batida.py:225` |
+| Teto e motivos pela ata | `app/chamados/services/fabrica_da_celula.py:38`, `:52` |
+| Exportação vigente por empresa e competência | `app/chamados/services/vigia_fio.py:839`, `app/folha/export.py:668` |
+| Contador de falhas absorvidas | `app/core/observ.py:60` |
+
+A supressão temporária de logging protege a saída, pois o caminho do juiz pode registrar o texto de uma resposta pessoal. (`app/chamados/services/materializacao.py:583`)
+
+## Interpretação
+
+`viva_indevida` exige nascimento anterior à última regeneração, desaparecimento comprovado do marco nominal e testemunha suficiente da nova ata. Adotei uma medida conservadora, encaminhando perdas ambíguas de uma entre duas pausas e histórias sem DNA anterior suficiente para `viva_indeterminada`. (`app/chamados/juizes.py:1043`, `app/escala/models.py:1872`)
+
+As cinco partes são disjuntas por pergunta. A soma das perguntas corresponde ao universo. Os colaboradores e pares distintos são apurados por conjuntos em cada total, pois podem aparecer em várias partes. [nao verificado] quanto aos valores em produção.
+
+## Custo esperado
+
+- Três consultas básicas por lote de 500 perguntas, incluindo decisões e trilha de nascimento. (`app/chamados/models.py:5038`, `app/core/models.py:310`)
+- Uma consulta de tranca por empresa e competência presente no lote, mais até cinco consultas de toque humano. (`app/chamados/juizes.py:1133`, `:1448`)
+- Uma a duas consultas de exportação por empresa e competência distinta durante toda a sonda. (`app/folha/export.py:697`)
+- Consultas adicionais nos caminhos de testemunha e fallback do C6, que podem carregar o histórico de batidas do colaborador. (`app/chamados/juizes.py:1668`, `app/ponto/turnos.py:3140`)
+
+**Rodar na sombra primeiro.** O timeout limita cada consulta individualmente. A duração total, os volumes atuais e a execução efetiva da sonda permanecem [nao verificado].
 
 ## 20/12 02:55 · sessao 83606a4a3de4 · SOBRAS-O169-E4C-F5 · leitura · origem=Code
 
@@ -1422,72 +1758,4 @@ Erros em lotes anteriores, colaboradores e dias efetivamente afetados ou dinheir
 
 **4. ENTRADA-DE-OBRA (2): saída simples.** Zero retratos atualmente com erros e nenhum colaborador ou dia prejudicado demonstrado pela sonda. O impacto necessário para justificar obra não foi demonstrado. (`mede.py:14-20`, `CLAUDE.md:235-238`.)
 
-## 20/12 02:32 · sessao edd4b58fd0ad · UI-PILULA-FILA-DO-VERIF-UH1 · leitura · origem=Code
-
-RESUMO: achado | proximo: registrar saidas simples e medir fila 3 antes de fechar | onde: app/folha/export.py:1126
-
-**Nenhuma obra nova demonstrou passar pelos três critérios da ENTRADA-DE-OBRA.** A fila 3, porém, merece medição prioritária porque o retrato incompleto também influencia a classificação de quem entra no TXT. `CLAUDE.md:233–238`, `app/folha/export.py:1126–1147`
-
-## Grupo A — Contrato residual do contador
-
-### FILA 1 — `sem_retrato` e `recortes`
-
-- **JÁ FAZ?** A interface já consome `atalhos`. Os dois campos permanecem publicados, mas `recortes` ainda participa internamente da soma de `pendentes`. `app/ponto/services/gestao_he.py:513–526`
-- **QUANTO AFETA?** Sem efeito funcional demonstrado pela publicação excedente. Os testes continuam exigindo esses campos. A sonda deve comparar links, números e pares colaborador/dia antes e depois de eventual limpeza do contrato. Impacto numérico em produção [nao verificado]. `app/ponto/tests/test_tela_gestao_he_filtros.py:333–355`
-- **CABE NA ORIGEM?** Sim. Limpeza eventual do retorno de `pendentes_na_central`. Preservar a soma e migrar as asserções para os campos efetivamente consumidos. Aplicam-se a LEI-AKITA, itens 1 e 11, e ENTRADA-DE-OBRA. `CLAUDE.md:11–13,35–36,233–238`
-
-## Grupo B — Card de HE em Relatórios
-
-### FILA 2 — Selo agregado e título com destino individual
-
-- **JÁ FAZ?** Parcialmente. O comboio corrigiu os links individuais. O teste atual exige selo 3, título abrindo A com 1 dia e link de B com 2 dias. A divergência permanece no título. `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:108–128`
-- **QUANTO AFETA?** Supervisão e DP com `ver_relatorios` e alguma ação de HE. O efeito direto é de navegação e interpretação do número. A sonda deve contar colaboradores distintos e pares colaborador/dia pendentes fora do primeiro destino, por empresa e competência. Contagens reais e eventual repercussão financeira indireta [nao verificado]. `app/relatorios/views.py:21–24,39–51`, `app/templates/relatorios/index.html:115–131`
-- **CABE NA ORIGEM?** Sim. Exibir o agregado fora do link individual, com indicação explícita de seu universo. A lei L1 de UI e a LEI-AKITA 8 já exigem correspondência entre contador e universo. `app/docs/LEIS-UI.md:12–21`, `CLAUDE.md:29–30`
-
-### FILA 4 — Área clicável reduzida
-
-- **JÁ FAZ?** O título e as linhas com pendência possuem links. A descrição e o texto de ausência de pendências ficam fora deles. `app/templates/relatorios/index.html:115–133`
-- **QUANTO AFETA?** Os mesmos usuários da fila 2. A sonda deve testar o clique e o toque na descrição, no título e nas mensagens de zero, registrando o universo de colaboradores e dias dos destinos afetados. Frequência real de uso, prejuízo de navegação e geometria renderizada [nao verificado].
-- **CABE NA ORIGEM?** Sim. Ampliar a área do link principal, preservando os destinos específicos. A L4 de UI orienta a correspondência entre controle e ação. Obrigatoriedade de toda a superfície do card ser clicável [nao verificado]. `app/docs/LEIS-UI.md:39–54`, `app/templates/relatorios/index.html:115–133`
-
-## Grupo C — Retrato incompleto
-
-### FILA 3 — Zero sem aviso de erro
-
-- **JÁ FAZ?** A lavratura registra `erros` e exclui o colaborador cuja leitura falhou. A Gestão de HE já apresenta o aviso. Central e Relatórios ignoram esse campo, podendo transmitir uma situação de fila limpa. `app/ponto/services/he_pendente_lavrado.py:147–183`, `app/templates/ponto/gestao_he.html:57–58`, `app/ponto/services/gestao_he.py:483–493`
-
-- **QUANTO AFETA?** Além dos gestores que consultam os atalhos, existe um efeito possível sobre colaboradores elegíveis ao TXT. `classificar_export` extrai do mesmo retrato os dias que determinam a retenção individual. Um colaborador omitido pode escapar desse critério de retenção. `app/folha/export.py:1109–1147`
-
-- **Proteção existente.** A conferência do export mede os espelhos e atualiza o retrato antes de concluir o carimbo. O risco residual merece verificação quando uma lavratura parcial posterior substitui o retrato usado nessa conferência. Dinheiro errado efetivamente exportado [nao verificado]. `app/folha/porta_export.py:532–543,1377–1407`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:40–60,253–257`, `app/ponto/services/he_pendente_lavrado.py:238–258`
-
-- **CABE NA ORIGEM?** O aviso cabe no contador compartilhado, propagando a informação de erro já lavrada. A causa da falha de medição precisa ser identificada antes de decidir por validação de cadastro ou cura estrutural. Aplicam-se MENOS-E-MAIS, L-099 e L-097, emendada em 17/12 para retenção individual. `CLAUDE.md:175–179`, `app/docs/LEIS.md:117,124`
-
-**Sonda prioritária proposta para a fila 3**
-
-1. Ler os snapshots `he_pendente` por empresa e competência, identificando os que possuem `erros > 0`. `app/ponto/services/he_pendente_lavrado.py:29,238–258`
-2. Repetir a medição em leitura, identificando colaboradores cuja leitura falha, dias omitidos, minutos e decisões vigentes. O campo `erros` contém somente uma contagem e não identifica os colaboradores. `app/ponto/services/he_pendente_lavrado.py:147–183`
-3. Contar colaboradores distintos, pares colaborador/dia omitidos e, dentre eles, os dias acima do limite sem decisão. `app/folha/porta_export.py:205–242`
-4. Confrontar os casos com o TXT vigente e o carimbo da conferência. Se houver divergência financeira em competência exportada, encaminhar devido versus exportado ao DP, conforme L-092. `app/folha/export.py:1119–1137`, `app/docs/LEIS.md:127`
-
-Todos esses resultados de produção permanecem [nao verificado].
-
-## Vereditos e RED propostos
-
-| Item | Veredito | Sítio da origem | Quem mais lê | Caso RED proposto |
-|---|---|---|---|---|
-| 1 | **Sem efeito** | `app/ponto/services/gestao_he.py:513–522` | Testes de Central e Gestão de HE (`app/chamados/tests/test_atalho_he_na_central.py:171–175`) | A sem retrato e B com dois dias. Preservar travessão, total e links após retirada dos campos públicos residuais. |
-| 2 | **Saída simples** | `app/templates/relatorios/index.html:115–119` | Central consome os atalhos individuais (`app/templates/chamados/painel_gestao.html:108–112`) | A com 1 dia e B com 2. Agregado identificado como 3 e cada link abrindo seu próprio universo. |
-| 4 | **Saída simples**, junto da 2 | `app/templates/relatorios/index.html:115–133` | Mesmo card de Relatórios | Clicar na descrição e na mensagem de zero abre o destino anunciado. Links específicos permanecem independentes. |
-| 3 | **Saída simples para o aviso**, medição da retenção pendente | `app/ponto/services/gestao_he.py:484–493` | Gestão de HE, classificador do TXT e recusa de ponta pequena (`app/ponto/views.py:943–945`, `app/folha/export.py:1126–1137`, `app/ponto/management/commands/recusar_ponta_pequena.py:63–80`) | Lavratura com `colabs=[]`, `erros=1` exibe aviso nas duas origens. Caso adicional com colaborador elegível, dia acima do limite omitido e carimbo vigente verifica a retenção pela L-097. |
-
-REDs propostos, sem execução [nao verificado].
-
-## Linha proposta para `backlog.md`
-
-| Obra | Encaminhamento | Estado |
-|---|---|---|
-| UI-PILULA-FILA-DO-VERIF-UH1 | F1 sem efeito demonstrado. F2+F4 saída simples no card de Relatórios. F3 aviso de retrato incompleto e sonda prioritária sobre retenção individual no TXT. | ENTRADA-DE-OBRA lida. Abertura condicionada à medição da F3 conforme `CLAUDE.md:233–238`. Dinheiro exportado [nao verificado]. |
-
-Nenhum arquivo criado, editado ou apagado.
-
-_5376 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5377 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
