@@ -1199,6 +1199,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 09:20 colhido REABRIR-QUESTIONARIO-DESTRUTIVO construtor_rq5/r.rc (09:19 rc=3) -- inventario recusou por __pycache__ na copia; copia removida, nada aproveitado
 - 09:20 DESPACHO REABRIR-QUESTIONARIO-DESTRUTIVO: construtor_rq5b -> Codex, copia nova e brief que proibe bytecode
 - 09:20 DESPACHO PIRAMIDE-LOTE-POR-CAMADA-2012-0920: conferencia do aval -> Codex verificador; verde registra e emenda o ADR 0004, a P3 em curso nao espera. Literal: logs/AVAIS-2012/piramide_lote_por_camada_2012_0920.txt
+- 09:21 colhido ROTULO-APLICADA-SEM-BATIDA volta_ap4/r.rc (09:20 rc=0) -- 20966 testes, 0 vermelhos; o recorte segue na pista e o verif_ap4 abre sozinho
+- 09:22 colhido REABRIR-QUESTIONARIO-DESTRUTIVO construtor_rq5b/r.rc (09:22 rc=0) -- commit, recorte e volta seguem sozinhos; verif_rq5 encadeado
+- 09:24 colhido PIRAMIDE-LOTE-POR-CAMADA-2012-0920 r.rc (09:23 rc=0): conferencia VERMELHA, 5 divergencias, volta ao chat; nada registrado e ADR 0004 intacto. O lote de 35 esta no corte literal (CORTES.md:864), nao so no ADR; a guarda nao mede as camadas 0 e 3. Texto corrigido: logs/avais/PIRAMIDE-LOTE-POR-CAMADA-2012-0920/texto_corrigido.txt
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
