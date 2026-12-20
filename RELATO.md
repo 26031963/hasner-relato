@@ -1,6 +1,6 @@
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto depois do 0 em perguntas de lei); leitores e escritores em logs/VINCULO-DE-HOJE-FORA-DO-CENSO/construtor_pr2/brief.md
 
-AVISO: CLEAR devido desde 03:58
+AVISO: CLEAR devido desde 04:01
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (03:16) -- (20/12 03:15) PRONTO PARA CLEAR; marco: comboio cb2 no ar (f14753762, 03:14); jobs vivos todos destacados, com rc em arquivo. Proximo: (1) ROTULO-APLICADA construtor_ap3 pronto = commit, recorte M1 a M11, volta e verif_ap3; (2) VINCULO verif_pr2 verde = inteira, opus final e pouso; (3) inteira_cb3 verde = pouso da rc3, mao dupla; (4) inteira_a10b verde = opus final com digest novo; (5) sondas_run da SOBRAS e sonda_run da RAIZ = decidir pela ENTRADA-DE-OBRA; (6) vaga 2 de construtor livre
 PAREI: censo-FOLGA-TRABALHADA-RESOLVE | RESPONDIDA por censo fechado (00:10) -- brief da ft5 aceito pelo portao e construtor entregue
 
@@ -1027,6 +1027,8 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 03:58 PUXADA P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO -> construtor_mi4: os tres na mesma volta, sobre a mi3 9172a37dd
 - 04:01 colhido COMPETENCIA-PAGA-UM-JUIZ censo_consumidores/r.rc (03:58 rc=0): zero pergunta de lei; duas fatias -- migracao dos consumidores (pousa junto com o cadastro) e FURO4 (so com K6 e a guarda; espera a ABONO, que esta com export.py e ausencia.py)
 - 04:01 PUXADA COMPETENCIA-PAGA-UM-JUIZ -> vaga 2: construtor_m1 sobre a k4, seis leitores sem arquivo em comum com obra em voo; lote m2 (fio, disputa_emissao, fechamento, cartorio, export, celula, cadastro_realidade, previsto_cego, views_cobrar, esmeril_espelho) espera REABRIR, ABONO, O50 e INTERVALO; 1a tentativa recusada no portao (/health/ 0,075 s, p95 0,031 s), o lancador repete a cada 60 s
+- 04:03 colhido O50-CELULA-APOS-DESLIGAMENTO volta_c10/r.rc (04:01 rc=1): 60 vermelhos em 21002 testes, ruff 0; 24 sao a guarda EntregaNaoTravada (22 com a mesma mensagem), os demais sao imports e dubles, custo de consulta nos paineis, ordem de trava e vincular_folga; o verificador da c10 nao abre
+- 04:03 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: leitura_c10 -> Codex (cada grupo e defeito de producao ou duble; continuar, reduzir escopo ou redesenhar pela lei viva); sem construtor novo ate a resposta
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
@@ -15320,6 +15322,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 04:02:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4f292e441f (3834 car., na trilha privada)
 
 **20/12 03:38:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cfeaf18847 (2819 car., na trilha privada)
 
