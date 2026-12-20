@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 10:01** · publicado em **20/12/2026 10:02** (UTC-3)
+> Ultima resposta processada: **20/12/2026 10:09** · publicado em **20/12/2026 10:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 10:09 · sessao 340f3d2bb3e6 · - · - · origem=Ronald (tmux)
+
+Nenhum item das linhas 1367–2180 passou integralmente pelos seis critérios. [nao verificado] [nao verificado]
+
+**Falta contagem de colaboradores**
+
+- **Q-VIVAS-LEITORES-SEM-JUIZ** — a janela inclui chamados com perguntas selecionadas pelo prefiltro, sem consultar `pergunta_viva`. Contar pessoas com chamados indevidamente mantidos fora da janela. O número registrado é de perguntas. `app/docs/BACKLOG.md:1722`, `app/chamados/services/janela_colab.py:60`, `app/chamados/juizes.py:936`.
+- **DIA-FILA-HORA-DA-TENTATIVA-OFFLINE** — as APIs registram a hora da recepção como hora da tentativa. Contar colaboradores com saída órfã offline e divergência entre as duas horas. `app/docs/BACKLOG.md:1936`, `app/api/views.py:631`, `app/api/views_core.py:620`. Consumo efetivo desse campo aninhado pelo usuário [nao verificado].
+
+**Exclusões relevantes**
+
+- ORIGEM-DISPUTA-S84-RETRO já corrigida. `app/ponto/models.py:24`, `app/docs/RELATO.md:6657`.
+- V3-ALIMENTACAO-VAZIA precisa confirmar recusa efetiva pela lógica atual. `app/ponto/services/dia_pago.py:344`, `app/docs/BACKLOG.md:2093`.
+- A4-FILA-DO-OPUS e PORTA-CONFERE-TRAVA-C3 tiveram zero ocorrências elegíveis na medida. `app/docs/RELATO.md:1885`, `app/docs/RELATO.md:1886`.
+- PAR-NAO-ADJACENTE e FURO-APURADO-FALSE-EM-VEZ-DE-NONE aguardam ABONO-LE-O-CATALOGO. `app/docs/BACKLOG.md:1372`, `app/docs/BACKLOG.md:1854`.
+
+## 20/12 10:09 · sessao c84b13e814ce · - · - · origem=Ronald (tmux)
+
+**Nenhum item confirmado como elegível nas linhas 725–1366 do BACKLOG.** A triagem anterior dessa região também registrou ausência de obra pronta. `app/docs/RELATO.md:10067`, `app/docs/RELATO.md:10077`.
+
+### Falta contagem
+
+- **F1C4-3-NONE-LEITORES** — `app/docs/BACKLOG.md:1077`. Dois leitores continuam tratando `trabalha=None` como folga ou dia sem marca esperada, contrariando o juiz existente. Arquivos a tocar: `app/relatorios/dia_da_frota.py:50-52` e `app/ponto/services/dia_do_colab.py:136-138`. Leitores: `app/api/views_mensageria.py:1844,1992`, `app/colaboradores/services/ficha.py:281`. Fonte: célula consultada em `app/relatorios/dia_da_frota.py:38`; juiz em `app/chamados/juizes.py:502-517`. RED proposto: dia indeterminado com marco apagado não conta como folga nem informa ausência de marca prevista. Falta contar colaboradores distintos efetivamente afetados pelos dois leitores em competência aberta. Os 196 dias documentados pertencem à medição de outro leitor, e os 13 colaboradores somam três classes. `app/docs/RELATO-ARQUIVO.md:45749`.
+
+- **RECONCILIAR-SEM-GATILHO** — `app/docs/BACKLOG.md:938`. Registro de 112 chamados que fechariam, sem contagem de pessoas. O comando permanece como vigia em `app/config/crons.py:430`, consulta `reconciliaria()` em `app/chamados/management/commands/reconciliar_chamados.py:95`. Escritor existente `app/chamados/models.py:695`; gatilhos `app/chamados/signals.py:397-402` e `app/chamados/reconciliador.py:1848`. Falta medir pessoas distintas, identificar o evento omitido e confirmar os arquivos da cura. RED proposto: fato que regulariza a premissa deve fechar o chamado pela porta existente. Persistência do caminho específico [nao verificado].
+
+### Exclusões relevantes
+
+- **LOTE-AGRUPA-POR-DIA-E-RASGA-O-PAR-DA-MEIA-NOITE** — `app/docs/BACKLOG.md:1247`. Ainda agrupa por dia do evento em `app/chamados/services/passivo_validado.py:105-128,572-580`, mas a mesma porta atua em competência exportada (`:540-550`). Falta contagem de pessoas e delimitação segura da cura. `app/docs/RELATO.md:10077`.
+- **CONTRATO-20-E2-QUAL-ATO** — 16 cobranças, 10 pessoas, porém a atualização mantém dependência da O-OUTBOX e prevê atuação na porta de escala. `app/docs/BACKLOG.md:1234`, `app/docs/RELATO-ARQUIVO.md:49129`.
+- **BO-[nome]-DESTRAVA** — 398 dias, 63 pessoas, já pousada em `a2f671609`. `app/docs/RELATO.md:10101,11090`.
+- **COBPARC-FUROS-LEITOR-PARCIAL** — já no ar em `8946b97d6`. `app/docs/BACKLOG.md:933`.
+- **BUGPAR103-PAUTA-RELE-A-LINHA** — 44 pessoas no universo, ocorrência efetiva depende de concorrência durante comando avulso; saída simples registrada. `app/docs/BACKLOG.md:1061`, `app/docs/RELATO.md:10322`.
+- **ANALISAR-RELE-O-BANCO** — a implementação atual relê o estado dentro da trava antes de gravar. `app/chamados/models.py:788-807,893-902`.
 
 ## 20/12 10:01 · sessao 6072f112865b · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -1315,65 +1350,4 @@ Os RED precisam de contraprovas adicionais.
 
 Resultados de execução, cobertura real e equivalência sob carga [nao verificado].
 
-## 20/12 09:49 · sessao ed169f0264ac · - · - · origem=Ronald (tmux)
-
-## E1 — vermelho
-
-A retirada de `anota` elimina a escrita específica dentro da vez, mas as variáveis de `--na-vez` pertencem a outro processo Bash. O pai recebe somente o RC traduzido pelo mecanismo de `_RCF`. É necessário definir como os fatos chegam ao fechamento sem alterar o RC, a prontidão do arquivo ou o repasse dos sinais. `bin/suite.sh:197-223,936-998`, `bin/trava_teste.sh:35-42`.
-
-A anotação do PID após o nascimento do subshell também pode atrasar o repasse de sinais enquanto o executor já ocupa a vez. A identidade deve ser observada enquanto o processo existe, pois a coleta posterior pode encontrar o PID morto. `bin/suite.sh:962-979`, `bin/registro_job.py:315-325`.
-
-### Sombra
-
-- O dono efetivo é quem abriu o FD 8 e conseguiu o `flock`. A marca herdada evita adquirir novamente. `bin/sombra_trava.sh:21-39`.
-- Na chamada direta, o fechamento cabe depois da devolução efetiva da trava, inclusive nos caminhos de saída de `falhou`, `--com-a-sombra` e do epílogo. `bin/sombra.sh:79,105,610-615,649-652`.
-- Na chamada herdada, o filho já entra com a trava presa. Tanto a abertura quanto o fechamento atuais violam E1. Os produtores comprovados são `simular_folha` e `diff_janela_he_total`, além do comando arbitrário de `--com-a-sombra`. `bin/sombra.sh:77-79,610-615`, `bin/simular_folha.sh:67-76,96-101`, `bin/diff_janela_he_total.sh:17-22,41-42`.
-- O dono efetivo precisa receber os fatos das chamadas filhas. A autoridade atual impede o ancestral de fechar um registro reservado em nome do filho. `bin/registro_job.py:127-136,297-299,344-359`.
-
-**Frase corrigida** — A sombra reserva e conclui fora da ocupação da trava. Quando herdada, os fatos chegam ao dono efetivo, que publica após a devolução, com autoridade compatível com o registro. A costura deste caminho permanece [nao verificado].
-
-## E5 — condicionado
-
-O canal precisa ser independente das capturas em todos os chamadores. A volta captura stdout e stderr para julgar a expressão ancorada, e outros caminhos redirecionam a sua saída para arquivos. `bin/volta_intermediaria.sh:38-57,76-135`, `bin/suite.sh:307-317`, `bin/suite_impacto.py:290-306`.
-
-Sem canal válido, inclusive os diagnósticos do próprio Bash ao abrir um descritor inválido, falhas de inicialização do Python e mensagens das portas precisam ficar fora da saída julgada. `bin/suite_impacto_host.sh:15-33`, `bin/suite.sh:42-70`, `bin/volta_intermediaria.sh:19-36`, `bin/sombra.sh:68-82`.
-
-A prova atual usa descritor disponível. O RED precisa executar o caso de indisponibilidade real e conferir RC 1 e diagnóstico. `bin/tests/test_registro_job.sh:240-246`.
-
-## E6 — condicionado
-
-- Volta host, guardar RC bruto antes do `case`. Na volta composta, os fatos intermediários são `ruff_rc` e `testes_rc`. Um bruto único carece de demonstração. `bin/volta_intermediaria.sh:38-63,86-150`.
-- Suite, zerar bruto, causa, prova e decisão no início de `_rp_executa`. Preservar identidade de todos os pedidos aceitos. O retorno SSH pode ser normalizado de 255 para 0, portanto precisa ser distinguido do RC autenticado do executor. `bin/suite.sh:701-724,735-800,833-857`.
-- Sombra, colher RC do pipeline antes do `echo` em `--rodar`, preservando o RC final da porta. `bin/sombra.sh:644-652`.
-- A causa AMBIENTE comprovada na ausência de bwrap ou antes do nascimento da suite precisa de decisão explicitamente declarada, com bruto nulo. `bin/suite_impacto_host.sh:313`, `bin/suite.sh:887,927,932`.
-- Corrigir também a API Python `fecha_porta`, o fallback de `termina` e a CLI. Atualmente valores brutos ausentes podem ser substituídos pelo RC final ou anotação anterior. A exigência de decisão abrange somente RC zero. `bin/registro_job.py:344-353,407-414,727-732`.
-
-O RED deve incluir causa não verde sem decisão, sinal com bruto não observado e repetição de pista com falha antes da segunda coleta. R11 atualmente exige bruto zero no caso de TERM, e R13 depende da anotação que E1 retira. `bin/tests/test_registro_job.sh:420-433,479-493`.
-
-Nenhum selo executado. Resultado sob concorrência e carga [nao verificado].
-
-## 20/12 09:49 · sessao 6fc6110d21e3 · - · - · origem=Ronald (tmux)
-
-**E7 precisa de correção.** A suite mede dois fatos, `SHA_RUN` e `ARVORE_RUN`, e os reconfere sob a trava. O registro atualmente aceita somente SHA hexadecimal e seu fechamento não recebe árvore. A rota da pista também conhece o SHA da fotografia e termina antes da medição VM. (`bin/suite.sh:180-208,593-679,875-876,935-944`, `bin/registro_job.py:269-286,344-359,727-732`).
-
-Frase corrigida — Entregar no fechamento a árvore declarada pela medição existente, com SHA quando conhecido, e distinguir a execução efetivamente confirmada. Propagar a obra pela variável exclusiva do registro nos dois sentidos suite/volta, inclusive pelo seletor Python. Preservar `CODEX_OBRA` e os argumentos. (`bin/suite.sh:50-64,307-314`, `bin/vizinhos_da_volta.py:27-33`, `bin/suite_impacto.py:298-305`, `bin/volta_intermediaria.sh:27-42,100-109`, `bin/suite_impacto_host.sh:26`).
-
-O motivo interno `volta-inteira <base>` contém uma base, e tratá-la como identificador de obra é incorreto. (`bin/suite.sh:54-55,372-377`).
-
-**E8 fecha o bloqueio de compatibilidade**, desde que os três arquivos voltem às responsabilidades originais demonstradas pelo x_6.
-
-- `bin/tests/test_suite_impacto_host_mundo.sh` — reverter as duas variantes, a cópia do escritor, as verificações JSON, a marca adicional e o acoplamento com R18. Preservar a fotografia SHA, a montagem real, o teto, os controles de saída/RC/SHA e a propagação do RC na chamada manual. (`:6-12,16-218,225-227,408-426,567-687,689-703`).
-- `bin/tests/test_suite_impacto.py` — reverter a cópia de todos os módulos, a preparação exclusiva do registro e o teste adicional de JSON. Preservar as provas originais de decisão, diagnóstico, isolamento e limpeza. (`:89-91,117-119,992-1010,1059-1115`).
-- `bin/tests/test_volta_intermediaria_rc.sh` — restaurar o TMPDIR original e a fixture que copia somente a volta. Retirar a contagem obrigatória de 40 registros. Preservar a matriz de RC, diagnóstico, vereditos e mutantes. (`:11-37,43-170,171-189`).
-
-Com escritor copiado em alguma fixture, continuam necessários o destino descartável explícito, as dependências locais e a limpeza do ambiente de registro herdado. Seu destino padrão pode apontar para a árvore viva. (`bin/registro_job.py:59-68`, `bin/colher_rc.py:15-16,66-83`). Esses cuidados pertencem à prova do escritor em `bin/tests/test_registro_job.sh:179-198,355-386,606-615`.
-
-**REDs insuficientes.**
-
-- O R17 atual entra pela volta diretamente e substitui a suite por um dublê. Passaria com a transmissão suite→volta quebrada; também aceita árvore nula. (`bin/tests/test_registro_job.sh:589-603`). A prova deve usar a suite real, conferir cadeia de obra e IDs, árvore medida e `CODEX_OBRA` observado pelo job.
-- Aceitar uma entrega antiga sozinha também passaria com um leitor que sempre devolvesse zero. Preservar os casos negativos de saída, RC e SHA; preservar a prova do despacho manual e montagem real. (`bin/tests/test_suite_impacto_host_mundo.sh:174-192,631-703`, `app/docs/LEIS.md:99`).
-- Transferir a prova sem escritor para R18 com as portas e descartáveis existentes, exercitando o corpo da porta e conferindo o RC e a saída tanto verde quanto vermelha. O R18 atual depende do juiz da montagem ou de bwrap real, com timeout de 120 segundos. (`bin/tests/test_registro_job.sh:355-386,606-615`).
-
-A identidade byte a byte com a main fora dos hunks apresentados, a execução dos REDs e seus tempos sob carga estão [nao verificado].
-
-_5568 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5570 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
