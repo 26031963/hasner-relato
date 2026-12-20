@@ -1,7 +1,114 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 00:48** · publicado em **20/12/2026 00:48** (UTC-3)
+> Ultima resposta processada: **20/12/2026 00:54** · publicado em **20/12/2026 00:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 00:54 · sessao 901797dc6538 · O38 · construtor · origem=Code
+
+RESUMO: achado 4 | proximo: Code executar RED-CERTO e inteira | onde: app/chamados/tests/test_validar_diz_o_desfecho.py:163
+
+**Entrega:** [r.md](/tmp/tmp.GqZ7s7tPvN/r.md) · [Diff completo da cura](/tmp/tmp.GqZ7s7tPvN/cura.patch)
+
+- **D1:** completado o dublê de batida conforme o contrato do escritor, que sempre devolve `tipo` e `timestamp` quando retorna uma batida. (`app/ponto/registro_batida.py:185-230`, `app/chamados/tests/test_bug_par_sem_banco.py:227`)
+- **D2:** a reprodução isolada revelou um `ImportError` no ambiente simulado e, após suprir essa dependência, o `AttributeError` de `tipo`. Ambos corrigidos na fixture. A guarda continuou barrando setembro antes da batida. (`app/chamados/tests/test_e4_backfill_porta_c3.py:459`, `:555`, `:742`)
+- **D3:** a guarda identificada foi a disputa fechada. A regra C7 já existia antes da dz1. A âncora agora nasce em disputa própria. (`app/chamados/services/disputa_emissao.py:1930`, `app/chamados/models.py:2137`, `app/chamados/tests/test_validar_diz_o_desfecho.py:174`)
+- **D4:** o modal agora apresenta a proposta mesmo sem disputa, conservando a permissão e o formulário existentes. (`app/templates/chamados/partials/modal_fio.html:125`)
+- **D5–D6:** censo registrado no relatório. Asserções originais preservadas e duas verificações acrescentadas. (`app/chamados/tests/test_validar_diz_o_desfecho.py:175`, `:262`)
+
+**Mutante M7**, que restaura a dependência indevida da disputa. O RED correspondente é `test_RED_modal_aplica_declaracao_pela_porta_do_detalhe`, em `app/chamados/tests/test_validar_diz_o_desfecho.py:260`.
+
+```diff
+diff --git a/app/templates/chamados/partials/modal_fio.html b/app/templates/chamados/partials/modal_fio.html
+--- a/app/templates/chamados/partials/modal_fio.html
++++ b/app/templates/chamados/partials/modal_fio.html
+@@ -125 +125 @@
+-  {% if chamado.propostas_texto and pode_agir_map|get_dict:chamado.pk %}
++  {% if chamado.disputa_obj and chamado.propostas_texto and pode_agir_map|get_dict:chamado.pk %}
+```
+
+`py_compile` e `git diff --check` retornaram rc 0. M1–M6 aplicam na base e na árvore da cura. M7 também aplica na árvore da cura. Os respectivos sítios estão no [relatório](/tmp/tmp.GqZ7s7tPvN/r.md).
+
+Suíte, REDs completos e morte dos mutantes **[nao verificado]**. [nao verificado]
+
+## 20/12 00:54 · sessao 4c6a2ad31674 · BUG-ORFAO-COM-PAR · construtor · origem=Code
+
+RESUMO: verde | proximo: Code medir os callbacks no recorte e certificar os REDs | onde: app/ponto/tests/test_selo_chokepoint_escrita.py:310
+
+## D1 — Contagem de callbacks
+
+Todos os seis cenários têm **+1 registro previsto por leitura**. A sessão fará a medição no recorte.
+
+| Cenário | Antes | Depois | Justificativa |
+|---|---:|---:|---|
+| Sem pergunta | 1 | 2 | Uma entrada, mesmo sem pergunta. |
+| 3 perguntas | 1 | 2 | Uma chamada para as três perguntas. |
+| 1 furo fecha | 4 | 5 | A saída preparatória precede `_oc0`. |
+| 3 furos fecham | 4 | 5 | Uma entrada, três fechamentos. |
+| 1 furo fica | 3 | 4 | Uma entrada, chamado permanece vivo. |
+| 3 furos ficam | 4 | 5 | Uma entrada, uma varredura dos três chamados. |
+
+Justificativas registradas ao lado dos números em `app/ponto/tests/test_selo_chokepoint_escrita.py:310`.
+
+- Cada inserção passa pelo receiver em `app/ponto/signals.py:254`.
+- O segundo chamador de produção executa dentro de outro callback, que permanece na fila do `TestCase`. `app/chamados/signals.py:398`.
+- O registro novo é incondicional. Seu custo após commit inclui atomic próprio, trava do colaborador, consulta das órfãs e eventual retratação. `app/chamados/reconciliador.py:1960`, `:1973`.
+- A trava antecipada podia barrar o mensal por `ordem_travas`. `app/ponto/services/fechamento.py:1120`.
+
+O cenário da órfã de intervalo também recebe o registro adicional, mas possui somente o teto SQL de 32 consultas. `app/ponto/tests/test_selo_chokepoint_escrita.py:296`, `:410`.
+
+A comparação de callbacks continua exata, por `assertEqual`. `app/ponto/tests/test_selo_chokepoint_escrita.py:351`.
+
+## D2 — Tetos SQL
+
+`TETOS` integralmente preservado. `app/ponto/tests/test_selo_chokepoint_escrita.py:73`.
+
+## D3 — Transação simulada do OS6
+
+Escolhida a semântica de registro sem execução, equivalente ao recorte do `TestCase`. A fila descarta registros feitos dentro de um atomic simulado que sofre rollback. `app/ponto/tests/test_os6_turno_aberto_saida.py:139`, `:145`, `:157`, `:168`.
+
+O selo continua executando o reconciliador real extraído da produção e verificando religação, carimbo, fechamento e baixa do outbox. A execução pós-commit e a corrida pertencem aos testes da or6. `app/ponto/tests/test_os6_turno_aberto_saida.py:360`, `:379`, `:688`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:470`, `:518`, `:607`.
+
+As duas asserções de zero exceções permanecem intactas. `app/ponto/tests/test_os6_turno_aberto_saida.py:673`, `:674`.
+
+## D4 — Censo dos demais testes [nao verificado]
+
+| Arquivo e linha | Resultado da leitura |
+|---|---|
+| `app/chamados/tests/test_e4b_c4_orm.py:99`, `:115` | Conta callbacks da batida, comparando lote e avulso. Ambos recebem +1. |
+| `app/ponto/tests/test_juiz_unico_eventos.py:835`, `:846` | Conta callbacks do mensal. O simulador chama somente os receivers do núcleo e do cartório. |
+| `app/chamados/tests/test_e4b_c4v7_memoria.py:132` | Reconciliador substituído por `Mock`. |
+| `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:47`, `:318` | Inserção simulada sem receivers. Contagem específica da regeneração. |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:263` | Extrai somente o consumidor do outbox. |
+| `app/chamados/tests/test_os6_relogio_memoria.py:587` | Extrai funções de retratação diferentes da função alterada na or6. |
+
+Nenhuma alteração adicional indicada por essa leitura. Execução **[nao verificado]**.
+
+## D5 — Produção
+
+O diff contém exclusivamente os dois arquivos autorizados. Nenhum defeito adicional demonstrado nos caminhos examinados. Comportamento em execução **[nao verificado]**.
+
+## RED-CERTO — Mutante
+
+Duplicar o registro deve derrubar os seis cenários com contagem exata. Por exemplo, o cenário sem pergunta passa a registrar três callbacks, diante dos dois esperados. `app/ponto/tests/test_selo_chokepoint_escrita.py:311`, `:351`, `:386`.
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1973 +1973,2 @@
+     transaction.on_commit(_retratar_apos_commit)
++    transaction.on_commit(_retratar_apos_commit)
+```
+
+Aplicabilidade conferida com `git apply --check --recount --unidiff-zero`. A morte do mutante e o RED por ausência do registro ficam para certificação pelo Code. **[nao verificado]**.
+
+## Validação
+
+- `py_compile` executado pelo entry point `__main__`, interceptando a escrita de bytecode em memória. Dois arquivos compilados com sucesso.
+- `git diff --check` passou. [nao verificado]
+- Suite, REDs e opus final **[nao verificado]**. [nao verificado]
+
+**LEI-AKITA:** origem=app/ponto/tests/test_selo_chokepoint_escrita.py:310, testemunha=connection.run_on_commit, RED=app/ponto/tests/test_selo_chokepoint_escrita.py:351, quem-mais-le=app/ponto/signals.py:254 e app/chamados/signals.py:402, juizes novos=0, padrao=juiz unico.
 
 ## 20/12 00:48 · sessao 520cda117b7a · BUG-ORFAO-COM-PAR · construtor · origem=Code
 
@@ -2004,675 +2111,4 @@ A O66 mede `furo` e `cobrado` pela rota publicada pela porta da tarefa. O encami
 
 **Limite da conferência:** somente leitura dos anexos e da cópia. Identidade independente do hash Git, execução dos testes, DIFF financeiro e resultado em produção [nao verificado]. [nao verificado]
 
-## 19/12 23:25 · sessao 2d3687cc20b7 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code certificar RED-CERTO, mutantes e suite | onde: app/escala/views_plano_folgas.py:117
-
-Base `f4bdd6be81f05254d65d2e7a498525b083154986`.
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D1 | Preparo coletivo com `entrega=True`, seguido da aquisição das EC por PK. `app/escala/views_plano_folgas.py:120-124` |
-| D2 | Comparação dos donos antes e depois da aquisição da trava. `app/escala/views_plano_folgas.py:125` |
-| D3 | Ambas as views devolvem HTTP 409 com `erro: Atualize a página e tente novamente.` O tratamento envolve externamente o `atomic`. `app/escala/views_plano_folgas.py:130-136`, `:147`, `:195` |
-| D4 | Lista vazia aceita pelo preparo. A prévia continua condicionando a trava à confirmação recebida. `app/ponto/services/cadastro_futuro.py:24`, `app/escala/views_plano_folgas.py:167`, `:228` |
-| D5 | Digest, prévia e portas de gravação preservados. `app/escala/views_plano_folgas.py:140`, `:171-190`, `:242-269` |
-| D6 | Três REDs novos, cada um exercendo ambas as views sob o relógio congelado. `app/ponto/tests/test_o50_celula_apos_desligamento.py:34`, `:762`, `:805`, `:835` |
-
-O JavaScript já encaminha a resposta `erro` ao `hxToast`. `app/templates/escala/plano_folgas.html:207`, `:251`.
-
-O teste sem banco continua compatível porque fornece seu próprio dublê de `_travar_correcao` e o carregador remove os decoradores. `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:102`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:38`.
-
-## Verificação
-
-- As quatro fontes indicadas passaram pelo `py_compile`, executado via `runpy` com a escrita de bytecode interceptada.
-- Os três mutantes passaram individualmente pelo `git apply --check --recount --unidiff-zero`.
-- Suite, REDs e morte dos mutantes em execução [nao verificado]. [nao verificado]
-
-## Mutantes
-
-**M14 — EC travada antes do atendimento.**
-
-RED esperado em `test_MORDE_M14_plano_trava_atendimento_antes_da_ec`, na tentativa `NOWAIT` sobre a EC enquanto o escritor espera pelo chamado. `app/ponto/tests/test_o50_celula_apos_desligamento.py:795-799` [nao verificado].
-
-```diff
-diff --git a/app/escala/views_plano_folgas.py b/app/escala/views_plano_folgas.py
---- a/app/escala/views_plano_folgas.py
-+++ b/app/escala/views_plano_folgas.py
-@@ -121 +121 @@
--    preparar_regeneracao(set(donos.values()), entrega=True)
-+    preparar_regeneracao(set(donos.values()), entrega=True, atendimento=False)
-@@ -124,0 +125 @@
-+    preparar_regeneracao(set(donos.values()), entrega=True)
-```
-
-**M15 — Recusa engolida dentro do atomic.**
-
-RED esperado em `test_MORDE_M15_plano_recusa_preparo_com_rollback`, pela permanência da FolgaDia gravada como prova antes da recusa. `app/ponto/tests/test_o50_celula_apos_desligamento.py:823`, `:831` [nao verificado].
-
-```diff
-diff --git a/app/escala/views_plano_folgas.py b/app/escala/views_plano_folgas.py
---- a/app/escala/views_plano_folgas.py
-+++ b/app/escala/views_plano_folgas.py
-@@ -146,0 +147 @@
-+@transaction.atomic
-@@ -148 +148,0 @@
--@transaction.atomic
-@@ -194,0 +195 @@
-+@transaction.atomic
-@@ -196 +196,0 @@
--@transaction.atomic
-```
-
-**M16 — Dono não reconferido.**
-
-RED esperado em `test_MORDE_M16_plano_recusa_dono_trocado_antes_da_trava_da_ec`, pela ausência do conflito 409 após a troca do dono pela segunda conexão. `app/ponto/tests/test_o50_celula_apos_desligamento.py:864`, `:868` [nao verificado].
-
-```diff
-diff --git a/app/escala/views_plano_folgas.py b/app/escala/views_plano_folgas.py
---- a/app/escala/views_plano_folgas.py
-+++ b/app/escala/views_plano_folgas.py
-@@ -125,2 +124,0 @@
--    if any(ec.colaborador_id != donos[pk] for pk, ec in travados.items()):
--        raise UniversoMudouSobATrava('Dono do vínculo mudou durante o preparo da correção.')
-```
-
-## Diff entregue
-
-```diff
-diff --git a/app/escala/tests/test_atomicidade_plano_folgas.py b/app/escala/tests/test_atomicidade_plano_folgas.py
-index c2b3aa5c1..8b80ae2b9 100644
---- a/app/escala/tests/test_atomicidade_plano_folgas.py
-+++ b/app/escala/tests/test_atomicidade_plano_folgas.py
-@@ -26,6 +26,8 @@ class PlanoEmLoteAtomicidadeTest(TransactionTestCase):
-             if 'FOR NO KEY UPDATE' in sql:
-                 for tabela in tabelas:
-                     if f'FROM "{tabela}"' in sql:
-+                        if tabela == tabelas[-1] and tabela not in primeiras_travas:
-+                            self.assertIn(f'ORDER BY "{tabela}"."id" ASC', sql)
-                         primeiras_travas.setdefault(tabela, len(connection.savepoint_ids))
-             return execute(sql, params, many, context)
-
-@@ -42,7 +44,8 @@ class PlanoEmLoteAtomicidadeTest(TransactionTestCase):
-         self.assertTrue(connection.get_autocommit())
-         with connection.execute_wrapper(observar):
-             out = aplicar(pedido)
--        self.assertEqual(list(primeiras_travas.items()), list(zip(tabelas, (2, 2, 1))))
-+        # O preparo da c5 abre os blocos de E/C; a EC usa o atomic da view.
-+        self.assertEqual(list(primeiras_travas.items()), list(zip(tabelas, (1, 1, 0))))
-         self.assertEqual(out['gravadas'], 1)
-         self.assertTrue(FolgaDia.objects.filter(escala_colaborador=self.ec, data=self.ini).exists())
-         self.assertFalse(CelulaDia.objects.get(colaborador=self.colab, data=self.ini).trabalha)
-diff --git a/app/escala/views_plano_folgas.py b/app/escala/views_plano_folgas.py
-index f62c0fcc3..edfd758be 100644
---- a/app/escala/views_plano_folgas.py
-+++ b/app/escala/views_plano_folgas.py
-@@ -4,12 +4,14 @@ import calendar
- import datetime
- import json
- import re
-+from functools import wraps
- from django.contrib.auth.decorators import login_required, user_passes_test
- from django.db import transaction
- from django.http import JsonResponse
- from django.shortcuts import render
- from django.utils import timezone
- from django.utils.crypto import constant_time_compare, salted_hmac
-+from chamados.services.fio import UniversoMudouSobATrava
- from colaboradores.models import Posto
- from colaboradores.queries import empresas_visiveis
- from escala.alimentacao import q_vinculo_cobre_a_data, vinculo_cobre_a_data
-@@ -113,15 +115,26 @@ def _grid_ctx(emp_id, ano, mes, posto_id=None):
-
-
- def _travar_correcao(vinculos):
--    from chamados.models import PerguntaDisputa
--    from folha.export import travar_entrega
-+    from ponto.services.cadastro_futuro import preparar_regeneracao
-
--    with transaction.atomic(savepoint=False):
--        for empresa_id in sorted({ec.colaborador.empresa_id for ec in vinculos}):
--            travar_entrega(empresa_id)
--        for colab_id in sorted({ec.colaborador_id for ec in vinculos}):
--            PerguntaDisputa.trava_na_ordem(colab_id)
--        return EscalaColaborador.objects.select_for_update(no_key=True, of=('self',)).in_bulk([ec.pk for ec in vinculos])
-+    donos = {ec.pk: ec.colaborador_id for ec in vinculos}
-+    preparar_regeneracao(set(donos.values()), entrega=True)
-+    ecs_travadas = (EscalaColaborador.objects.select_for_update(no_key=True, of=('self',))
-+                   .filter(pk__in=donos).order_by('pk'))
-+    travados = {ec.pk: ec for ec in ecs_travadas}
-+    if any(ec.colaborador_id != donos[pk] for pk, ec in travados.items()):
-+        raise UniversoMudouSobATrava('Dono do vínculo mudou durante o preparo da correção.')
-+    return travados
-+
-+
-+def _conflito_na_correcao(view):
-+    @wraps(view)
-+    def responder(request):
-+        try:
-+            return view(request)
-+        except UniversoMudouSobATrava:
-+            return JsonResponse({'erro': 'Atualize a página e tente novamente.'}, status=409)
-+    return responder
-
-
- def _confirmacao(diff, usuario_id):
-@@ -131,6 +144,7 @@ def _confirmacao(diff, usuario_id):
-
- @login_required
- @user_passes_test(_staff_ed)
-+@_conflito_na_correcao
- @transaction.atomic
- def plano_folgas_toggle(request):
-     """Mostra e confirma a mudança de folga de uma célula."""
-@@ -178,6 +192,7 @@ def plano_folgas_toggle(request):
-
- @login_required
- @user_passes_test(_staff_ed)
-+@_conflito_na_correcao
- @transaction.atomic
- def plano_folgas_aplicar(request):
-     """Mostra e confirma o DIFF do rascunho em lote."""
-diff --git a/app/ponto/tests/test_o50_celula_apos_desligamento.py b/app/ponto/tests/test_o50_celula_apos_desligamento.py
-index a20e28ee7..5318fa1c4 100644
---- a/app/ponto/tests/test_o50_celula_apos_desligamento.py
-+++ b/app/ponto/tests/test_o50_celula_apos_desligamento.py
-@@ -1,5 +1,6 @@
- """O50: a vigência do vínculo e o desligamento efetivado limitam a escrita automática."""
- import datetime as dt
-+import json
- from concurrent.futures import ThreadPoolExecutor
- from threading import Event, get_ident
- from io import StringIO
-@@ -8,7 +9,7 @@ from unittest.mock import Mock, patch
-
- from django.contrib.auth.models import User
- from django.core.management import call_command
--from django.db import connection, connections, transaction
-+from django.db import OperationalError, connection, connections, transaction
- from django.test import RequestFactory, TransactionTestCase
- from django.test.utils import CaptureQueriesContext
- from freezegun import freeze_time
-@@ -735,3 +736,137 @@ class CelulaAposDesligamentoTest(TransactionTestCase):
-             self.assertEqual(regenerar_futuras_do_cadastro(ec, hoje=HOJE, recalculo=False), 1)
-             self.assertEqual(entregas_travadas(), set())
-             julgar.assert_not_called()
-+
-+    def _post_plano(self, ecs, *, lote, confirmacao=''):
-+        from escala.views_plano_folgas import plano_folgas_aplicar, plano_folgas_toggle
-+
-+        dados = {'ano': FIM.year, 'mes': FIM.month, 'confirmacao': confirmacao}
-+        mudancas = [{'ec': ec.pk, 'dia': FIM.day, 'tipo': 'FD'} for ec in ecs]
-+        if lote:
-+            request = RequestFactory().post('/escala/plano-folgas/aplicar/',
-+                                            dict(dados, mudancas=mudancas), content_type='application/json')
-+            view = plano_folgas_aplicar
-+        else:
-+            request = RequestFactory().post('/escala/plano-folgas/toggle/', dict(dados, **mudancas[0]))
-+            view = plano_folgas_toggle
-+        request.user = self.admin
-+        with patch('colaboradores.mixins.tem_acao', return_value=True):
-+            return view(request)
-+
-+    def _confirmar_plano(self, ecs, *, lote):
-+        previa = self._post_plano(ecs, lote=lote)
-+        self.assertEqual(previa.status_code, 200, previa.content)
-+        digest = json.loads(previa.content)['confirmacao']
-+        return lambda: self._post_plano(ecs, lote=lote, confirmacao=digest)
-+
-+    def test_MORDE_M14_plano_trava_atendimento_antes_da_ec(self):
-+        from chamados.models import PerguntaDisputa
-+        from escala.models import FolgaDia
-+
-+        for lote in (False, True):
-+            with self.subTest(lote=lote):
-+                ecs = [self._cadastro(situacao='ativo', demissao=None) for _ in range(2 if lote else 1)]
-+                for ec in ecs:
-+                    self._celula_futura(ec)
-+                ch = self._cobranca(ecs[-1], DIA_12)
-+                confirmar = self._confirmar_plano(ecs, lote=lote)
-+                pids = []
-+                pausa = Event()
-+                with ThreadPoolExecutor(max_workers=1) as pool:
-+                    with transaction.atomic():
-+                        PerguntaDisputa.trava_na_ordem([], chamados=[ch.pk])
-+                        with connection.cursor() as cursor:
-+                            cursor.execute('SELECT pg_backend_pid()')
-+                            pid = cursor.fetchone()[0]
-+                        futura = pool.submit(self._em_conexao, confirmar, pids)
-+                        bloqueou = False
-+                        for _ in range(200):
-+                            if futura.done():
-+                                break
-+                            if pids:
-+                                with connection.cursor() as cursor:
-+                                    cursor.execute('SELECT pg_blocking_pids(%s)', [pids[0]])
-+                                    bloqueou = pid in cursor.fetchone()[0]
-+                                if bloqueou:
-+                                    break
-+                            pausa.wait(0.02)
-+                        self.assertTrue(bloqueou, 'a confirmação avançou sem a trava do atendimento')
-+                        try:
-+                            with transaction.atomic():
-+                                list(EscalaColaborador.objects.select_for_update(no_key=True, nowait=True, of=('self',))
-+                                     .filter(pk__in=[ec.pk for ec in ecs]).order_by('pk'))
-+                        except OperationalError as exc:
-+                            self.fail(f'EC já travada enquanto a confirmação espera o chamado: {exc}')
-+                    resposta = futura.result(timeout=20)
-+                self.assertEqual(resposta.status_code, 200, resposta.content)
-+                self.assertNotIn('confirmacao', json.loads(resposta.content))
-+                self.assertEqual(FolgaDia.objects.filter(escala_colaborador__in=ecs, data=FIM, tipo='FD').count(), len(ecs))
-+
-+    def test_MORDE_M15_plano_recusa_preparo_com_rollback(self):
-+        from chamados.services.fio import UniversoMudouSobATrava
-+        from core.models import LogAuditoria
-+        from escala.models import FolgaDia
-+        from ponto.services import cadastro_futuro
-+
-+        preparar = cadastro_futuro.preparar_regeneracao
-+        for lote in (False, True):
-+            with self.subTest(lote=lote):
-+                ec = self._cadastro(situacao='ativo', demissao=None)
-+                self._celula_futura(ec)
-+                confirmar = self._confirmar_plano([ec], lote=lote)
-+                antes = list(self._celulas(ec).order_by('pk').values())
-+                logs = LogAuditoria.objects.count()
-+
-+                def recusar(ids, **kwargs):
-+                    preparar(ids, **kwargs)
-+                    # Escrita de prova dentro do ato, antes da recusa do preparo.
-+                    FolgaDia.objects.create(escala_colaborador=ec, data=FIM, tipo='FD')
-+                    raise UniversoMudouSobATrava('O50 c6: universo mudou')
-+
-+                with patch.object(cadastro_futuro, 'preparar_regeneracao', side_effect=recusar) as preparo:
-+                    resposta = confirmar()
-+                preparo.assert_called_once_with({ec.colaborador_id}, entrega=True)
-+                self.assertEqual(resposta.status_code, 409, resposta.content)
-+                self.assertIn('Atualize a página', json.loads(resposta.content)['erro'])
-+                self.assertFalse(FolgaDia.objects.filter(escala_colaborador=ec).exists())
-+                self.assertEqual(list(self._celulas(ec).order_by('pk').values()), antes)
-+                self.assertEqual(LogAuditoria.objects.count(), logs)
-+
-+    def test_MORDE_M16_plano_recusa_dono_trocado_antes_da_trava_da_ec(self):
-+        from escala.models import FolgaDia
-+
-+        tabela = connection.ops.quote_name(EscalaColaborador._meta.db_table)
-+        for lote in (False, True):
-+            with self.subTest(lote=lote):
-+                ec = self._cadastro(situacao='ativo', demissao=None)
-+                outro = self._cadastro(situacao='ativo', demissao=None, ativa=False,
-+                                       inicio=INI - dt.timedelta(days=2), fim=INI - dt.timedelta(days=1))
-+                self._celula_futura(ec)
-+                confirmar = self._confirmar_plano([ec], lote=lote)
-+                antes = list(self._celulas(ec).order_by('pk').values())
-+                chegou, liberar = Event(), Event()
-+
-+                def trocar_antes_da_trava(execute, sql, params, many, context):
-+                    if not chegou.is_set() and f'FROM {tabela}' in sql and 'FOR NO KEY UPDATE' in sql:
-+                        chegou.set()
-+                        if not liberar.wait(10):
-+                            raise RuntimeError('O50: trava da EC não foi liberada')
-+                    return execute(sql, params, many, context)
-+
-+                def escrever():
-+                    with connection.execute_wrapper(trocar_antes_da_trava):
-+                        return confirmar()
-+
-+                with ThreadPoolExecutor(max_workers=1) as pool:
-+                    futura = pool.submit(self._em_conexao, escrever)
-+                    try:
-+                        self.assertTrue(chegou.wait(10), 'confirmação não chegou à trava da EC')
-+                        EscalaColaborador.objects.filter(pk=ec.pk).update(colaborador_id=outro.colaborador_id)
-+                    finally:
-+                        liberar.set()
-+                    resposta = futura.result(timeout=20)
-+                self.assertEqual(resposta.status_code, 409, resposta.content)
-+                self.assertIn('Atualize a página', json.loads(resposta.content)['erro'])
-+                self.assertEqual(EscalaColaborador.objects.get(pk=ec.pk).colaborador_id, outro.colaborador_id)
-+                self.assertFalse(FolgaDia.objects.filter(escala_colaborador=ec).exists())
-+                self.assertEqual(list(self._celulas(ec).order_by('pk').values()), antes)
-```
-
-
-
-## 19/12 23:25 · sessao 0818141d4406 · BUG-ORFAO-COM-PAR · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: adequar selo F5 à trava previamente adquirida e medir tetos na pista | onde: app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:339
-
-A cura or4 está construída na cópia. A sintaxe passou em `python3 -m py_compile` e o diff passou em `git diff --check`. A suíte e a execução dos mutantes ficam [nao verificado]. [nao verificado]
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D1 | Transação curta, seguida de reata e premissa morta. `app/chamados/reconciliador.py:1961–1978` |
-| D2 | `savepoint=True` por padrão, dispensado exclusivamente na chamada interna do bloco curto. `app/chamados/reconciliador.py:680`, `:728`, `:1964` |
-| D3 | Aquisição condicional da trava, preservando a exigência. `app/chamados/reconciliador.py:734–736` |
-| D4 | Prefetch em lote somente das candidatas, depois da trava. `app/chamados/reconciliador.py:1904–1909` |
-| D5 | `_transacao_viva()` antes da saída do bloco quando houve escrita contabilizada, inclusive pelo E2. `app/chamados/reconciliador.py:1968–1969` |
-| D6 | Reata conserva sua consulta independente. `app/chamados/reconciliador.py:1970`, `:2087` |
-| D7 | Tetos aguardam medição. `app/ponto/tests/test_selo_chokepoint_escrita.py:110–297` |
-| D8 | Três testes novos com relógio congelado, incluindo a regressão de D5. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:523–631` |
-
-### Bloqueio encontrado
-
-O consumidor de EventoCelula já trava o colaborador antes de chamar E2 (`app/chamados/reconciliador.py:1706–1710`). O selo existente exige uma segunda consulta de trava dentro do atomic de E2 (`app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:335–343`).
-
-Essa exigência conflita diretamente com D3. Além disso, os mutantes AST desse selo procuram a expressão antiga `transaction.atomic()` e uma chamada incondicional de trava (`app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:70–110`).
-
-Solicitei autorização para incluir esse quarto arquivo. A execução que confirme o bloqueio está [nao verificado].
-
-### Isolamento de D2
-
-O INSERT acontece em `app/ponto/registro_batida.py:222–225`. A exceção de E2 atravessa seu atomic interno sem savepoint e alcança o atomic curto em `app/chamados/reconciliador.py:1961–1969`.
-
-- Em autocommit, o atomic curto desfaz a reconciliação. O INSERT anterior já foi confirmado.
-- Sob atomic externo, o atomic curto desfaz seu savepoint e preserva a transação da batida.
-- Nos dois casos, a exceção chega ao receiver, que a captura em `app/ponto/signals.py:252–257`.
-
-A chamada avulsa do consumidor conserva o savepoint próprio em `app/chamados/reconciliador.py:1786`. Comportamento em execução [nao verificado].
-
-## D7 — conta estática esperada
-
-| Caso | Teto atual | or4 esperado | Delta |
-|---|---:|---:|---:|
-| Sem pergunta | 26 | 28 | +2 |
-| 3 perguntas | 62 | 63 | +1 |
-| 1 furo fecha | 254 | 255 | +1 |
-| 3 furos fecham | 318 | 319 | +1 |
-| 1 furo FICA | 148 | 149 | +1 |
-| 3 furos FICAM | 224 | 225 | +1 |
-| Órfã de intervalo vetada | 32 | 34 | +2 |
-
-Fontes dos tetos: `app/ponto/tests/test_selo_chokepoint_escrita.py:110`, `:111`, `:218`, `:254`, `:277`, `:291`, `:296`. Todos os valores esperados estão [nao verificado].
-
-Os casos isolados de `_gravar_estado` e `reconciliar` têm delta esperado zero. O comparativo do gate conserva a expectativa de diferença de até 3 e 9 consultas. `app/ponto/tests/test_selo_chokepoint_escrita.py:417–459`, `:536–567`, `:569–578`. [nao verificado]
-
-**Justificativa C8 por comando SQL**
-
-- `SELECT ... FOR NO KEY UPDATE` do colaborador, +1 quando a trava está ausente. Serializa a emissão concorrente antes da primeira leitura de perguntas. `app/chamados/reconciliador.py:1962–1963`
-- `SELECT` das perguntas potencialmente retratáveis, +1 por reconciliação. Identifica perguntas cuja evidência histórica precisa ser examinada. `app/chamados/reconciliador.py:1871–1875`
-- `SAVEPOINT` e `RELEASE SAVEPOINT`, saldo esperado zero frente ao teto anterior. A fronteira de isolamento passa do E2 para o bloco curto. `app/chamados/reconciliador.py:728`, `:1961–1964`
-- `SELECT` das decisões, condicionado à existência de candidatas, em lote. `app/chamados/reconciliador.py:1904–1909`
-- `SELECT 1`, uma consulta quando há contador positivo de escrita, para detectar transação abortada. `app/chamados/reconciliador.py:794–798`, `:1968–1969`
-
-Os tetos permanecem pendentes da captura SQL na pista.
-
-## RED e mutantes
-
-Os cinco patches abaixo passaram em `git apply --check --recount --unidiff-zero` sobre a cópia resultante. A mordida efetiva está [nao verificado].
-
-### M12 — restaurar o atomic da função inteira
-
-Teste esperado: `test_erro_sql_na_premissa_morta_preserva_retratacao_ja_gravada`. [nao verificado]
-
-O erro SQL ocorre depois do carimbo. O teste exige que a materialização permaneça gravada após a reconciliação. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:536–567`
-
-```diff
-diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1934,1 +1934,2 @@
-+@transaction.atomic
- def reconciliar_chamados_colab(colab):
-```
-
-### M13 — retirar a fronteira protetora externa
-
-Teste esperado: `test_erro_sql_no_bloco_curto_preserva_batida_sob_atomic_externo`. [nao verificado]
-
-O SQL inválido alcança a transação externa, comprometendo a consulta posterior à batida. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:569–595`
-
-```diff
-diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1961,9 +1961,8 @@
--    with transaction.atomic():
--        if colab.pk not in colaboradores_travados():
--            PerguntaDisputa.trava_do_colaborador(colab)
--        n = retratar_perguntas_absolvidas_por_celula(colab, savepoint=False)
--        n += _retratar_orfas_de_entradas_fechadas(colab)
--        # A última leitura protege também os carimbos do E2 caso um juiz
--        # das órfãs engula um erro SQL e deixe a transação abortada.
--        if n:
--            _transacao_viva()
-+    if colab.pk not in colaboradores_travados():
-+        PerguntaDisputa.trava_do_colaborador(colab)
-+    n = retratar_perguntas_absolvidas_por_celula(colab, savepoint=False)
-+    n += _retratar_orfas_de_entradas_fechadas(colab)
-+    # A última leitura protege também os carimbos do E2 caso um juiz
-+    # das órfãs engula um erro SQL e deixe a transação abortada.
-+    if n:
-+        _transacao_viva()
-```
-
-### M14 — primeira leitura antes da trava
-
-Teste esperado: `test_erro_sql_no_bloco_curto_preserva_batida_sob_atomic_externo`, pela observação da trava na entrada do seletor E2. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:577–593`
-
-```diff
-diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1962,3 +1962,3 @@
-+        n = retratar_perguntas_absolvidas_por_celula(colab, savepoint=False)
-         if colab.pk not in colaboradores_travados():
-             PerguntaDisputa.trava_do_colaborador(colab)
--        n = retratar_perguntas_absolvidas_por_celula(colab, savepoint=False)
-```
-
-### M15 — retirar a guarda da transação abortada
-
-Teste esperado: `test_erro_sql_engolido_depois_de_carimbo_desfaz_bloco_curto`. O erro SQL engolido depois do primeiro carimbo deve produzir exceção e rollback. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:597–631`
-
-```diff
-diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1966,4 +1966,0 @@
--        # A última leitura protege também os carimbos do E2 caso um juiz
--        # das órfãs engula um erro SQL e deixe a transação abortada.
--        if n:
--            _transacao_viva()
-```
-
-### M16 — restaurar o savepoint redundante
-
-Teste esperado: `test_erro_sql_no_bloco_curto_preserva_batida_sob_atomic_externo`, pela contagem de savepoints ativos. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:577–593`
-
-```diff
-diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1964,1 +1964,1 @@
--        n = retratar_perguntas_absolvidas_por_celula(colab, savepoint=False)
-+        n = retratar_perguntas_absolvidas_por_celula(colab)
-```
-
-**M7 a M11 da or3:** os patches originais não estavam disponíveis na cópia. A aplicabilidade literal dos cinco fica [nao verificado]. Hunks que dependem do decorador antigo, do prefetch inicial ou da indentação antiga da chamada precisam ser conferidos contra `app/chamados/reconciliador.py:1875`, `:1909`, `:1934`, `:1961–1969`.
-
-## Diff entregue
-
-### Produção
-
-```diff
-diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -680 +680 @@
--def retratar_perguntas_absolvidas_por_celula(colab, *, agora=None, estrito=False):
-+def retratar_perguntas_absolvidas_por_celula(colab, *, agora=None, estrito=False, savepoint=True):
-@@ -709 +709 @@
--    from chamados.services.trava_do_colaborador import exigir_colaboradores_travados
-+    from chamados.services.trava_do_colaborador import colaboradores_travados, exigir_colaboradores_travados
-@@ -726,3 +726,5 @@
--    with transaction.atomic():
--        # Recusa barata ANTES da trava (contrato F5 v1 item (1): recusa antes da trava pode), DENTRO do savepoint do E2:
--        # erro de SQL aqui nao aborta a transacao de quem chamou (a batida sob atomic).
-+    # A batida ja abre o savepoint que isola E2 e a retratacao das orfas.
-+    # Chamadas avulsas conservam o savepoint proprio.
-+    with transaction.atomic(savepoint=savepoint):
-+        # Recusa barata antes da trava propria (F5 v1 item (1)), dentro da
-+        # fronteira que protege a transacao do chamador de um erro de SQL.
-@@ -732 +734,2 @@
--        PerguntaDisputa.trava_do_colaborador(_cid)
-+        if _cid not in colaboradores_travados():
-+            PerguntaDisputa.trava_do_colaborador(_cid)
-@@ -1856,0 +1860 @@
-+    from django.db.models import prefetch_related_objects
-@@ -1871 +1875 @@
--    ).select_related('disputa', 'celula').prefetch_related('decisoes').order_by('pk')
-+    ).select_related('disputa', 'celula').order_by('pk')
-@@ -1904,0 +1909 @@
-+    prefetch_related_objects(candidatas, 'decisoes')
-@@ -1929 +1933,0 @@
--@transaction.atomic
-@@ -1957,4 +1961,9 @@
--    if colab.pk not in colaboradores_travados():
--        PerguntaDisputa.trava_do_colaborador(colab)
--    n = retratar_perguntas_absolvidas_por_celula(colab)
--    n += _retratar_orfas_de_entradas_fechadas(colab)
-+    with transaction.atomic():
-+        if colab.pk not in colaboradores_travados():
-+            PerguntaDisputa.trava_do_colaborador(colab)
-+        n = retratar_perguntas_absolvidas_por_celula(colab, savepoint=False)
-+        n += _retratar_orfas_de_entradas_fechadas(colab)
-+        # A última leitura protege também os carimbos do E2 caso um juiz
-+        # das órfãs engula um erro SQL e deixe a transação abortada.
-+        if n:
-+            _transacao_viva()
-```
-
-### Testes [nao verificado]
-
-Os dois testes de `CorridaOrfaoComParTest` estão preservados em `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:399–520`.
-
-```diff
-diff --git a/app/ponto/tests/test_orfao_com_par_nao_pergunta.py b/app/ponto/tests/test_orfao_com_par_nao_pergunta.py
---- a/app/ponto/tests/test_orfao_com_par_nao_pergunta.py
-+++ b/app/ponto/tests/test_orfao_com_par_nao_pergunta.py
-@@ -3,0 +4 @@
-+import sys
-@@ -10 +11 @@
--from django.db import connection, connections, transaction
-+from django.db import DatabaseError, connection, connections, transaction
-@@ -519,0 +521,111 @@
-+
-+
-+@skipUnlessDBFeature('has_select_for_no_key_update')
-+@freeze_time('2026-10-22 17:00:00+00:00')
-+class TransacaoOrfaoComParTest(_CenarioOrfaoComPar, TransactionTestCase):
-+    def setUp(self):
-+        self.setUpTestData()
-+        super().setUp()
-+        self._escala()
-+
-+    def _emitir(self):
-+        disputa = criar_ou_atualizar_disputa(self.colab, ['orfao_14h'], self._contexto())
-+        self.assertIsNotNone(disputa)
-+        return disputa
-+
-+    def test_erro_sql_na_premissa_morta_preserva_retratacao_ja_gravada(self):
-+        from chamados import reconciliador
-+
-+        self._batida(DIA, 19, 'E')
-+        disputa = self._emitir()
-+        pergunta = disputa.perguntas.get(motivo='orfao_14h', data_evento=DIA)
-+        self.assertIsNone(pergunta.materializada_em)
-+        self._batida(VIRADA, 7, 'S')
-+        chamado, = ChamadoColaborador.objects.bulk_create([ChamadoColaborador(
-+            colaborador=self.colab, assunto='Outro chamado vivo', status_local='aberto',
-+        )])
-+        self.assertTrue(transaction.get_autocommit())
-+        real = reconciliador._veredito_premissa
-+        observacoes = []
-+
-+        def julgar(ch):
-+            if ch.pk != chamado.pk:
-+                return real(ch)
-+            observacoes.append(PerguntaDisputa.objects.filter(
-+                pk=pergunta.pk, materializada_em__isnull=False).exists())
-+            with connection.cursor() as cursor:
-+                cursor.execute('SELECT 1/0')
-+
-+        with patch.object(reconciliador, '_veredito_premissa', side_effect=julgar), \
-+                self.assertLogs('chamados.reconciliador', level='ERROR'):
-+            n = reconciliador.reconciliar_chamados_colab(self.colab)
-+
-+        self.assertEqual(observacoes, [True])
-+        self.assertGreaterEqual(n, 1)
-+        pergunta.refresh_from_db()
-+        self.assertIsNotNone(pergunta.materializada_em)
-+        self.assertEqual(pergunta.via_resolucao, PerguntaDisputa.VIA_MOTIVO_RETRATADO)
-+
-+    def test_erro_sql_no_bloco_curto_preserva_batida_sob_atomic_externo(self):
-+        from chamados import reconciliador
-+        from chamados.services.trava_do_colaborador import colaboradores_travados
-+        from ponto.registro_batida import registrar_batida
-+
-+        self._batida(DIA, 19, 'E')
-+        observacoes = []
-+
-+        def recusa(colab):
-+            observacoes.append((colab.pk in colaboradores_travados(),
-+                                sum(sid is not None for sid in connection.savepoint_ids)))
-+            with connection.cursor() as cursor:
-+                cursor.execute('SELECT 1/0')
-+
-+        with transaction.atomic():
-+            self.assertNotIn(self.colab.pk, colaboradores_travados())
-+            savepoints_antes = sum(sid is not None for sid in connection.savepoint_ids)
-+            with patch.object(reconciliador, 'qs_perguntas_absolviveis', side_effect=recusa), \
-+                    self.assertLogs('ponto.signals', level='ERROR'):
-+                batida, erro = registrar_batida(self.colab, instante(VIRADA, 7), 'S', 'app')
-+
-+            self.assertIsNone(erro)
-+            self.assertIsNotNone(batida)
-+            self.assertTrue(Batida.objects.filter(pk=batida.pk).exists())
-+            self.assertEqual(observacoes, [(True, savepoints_antes + 1)])
-+
-+        self.assertTrue(Batida.objects.filter(pk=batida.pk, retratada_em__isnull=True).exists())
-+
-+    def test_erro_sql_engolido_depois_de_carimbo_desfaz_bloco_curto(self):
-+        from chamados import juizes, reconciliador
-+
-+        self._batida(ANTERIOR, 19, 'E')
-+        self._batida(DIA, 19, 'E')
-+        disputa = self._emitir()
-+        primeira, segunda = disputa.perguntas.filter(motivo='orfao_14h').order_by('pk')
-+        self.assertEqual({primeira.data_evento, segunda.data_evento}, {ANTERIOR, DIA})
-+        self.assertIsNone(primeira.materializada_em)
-+        self.assertIsNone(segunda.materializada_em)
-+        self._batida(ANTERIOR + dt.timedelta(days=1), 7, 'S')
-+        self._batida(VIRADA, 7, 'S')
-+        self.assertEqual(self._abertas(), set())
-+        real = juizes.dia_da_pergunta_trancado
-+        erros = []
-+
-+        def julgar(p=None, **kw):
-+            if (p is not None and p.pk == segunda.pk
-+                    and sys._getframe(1).f_code.co_name == '_retratar_orfas_de_entradas_fechadas'):
-+                carimbou = PerguntaDisputa.objects.filter(pk=primeira.pk, materializada_em__isnull=False).exists()
-+                try:
-+                    with connection.cursor() as cursor:
-+                        cursor.execute('SELECT 1/0')
-+                except DatabaseError:
-+                    erros.append(carimbou)
-+                    return True
-+            return real(p, **kw)
-+
-+        self.assertTrue(transaction.get_autocommit())
-+        with patch.object(juizes, 'dia_da_pergunta_trancado', julgar), \
-+                self.assertRaises(DatabaseError):
-+            reconciliador.reconciliar_chamados_colab(self.colab)
-+
-+        self.assertEqual(erros, [True])
-+        self.assertFalse(disputa.perguntas.filter(materializada_em__isnull=False).exists())
-```
-
-LEI-AKITA: origem=app/chamados/reconciliador.py:1934, testemunha=pks_entradas_abertas (app/chamados/reconciliador.py:1895), RED=app/ponto/tests/test_orfao_com_par_nao_pergunta.py:536, quem-mais-le=app/ponto/signals.py:254 e app/chamados/signals.py:402 e app/chamados/reconciliador.py:1786, juizes novos=0, padrao=juiz unico.
-
-_5324 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5326 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
