@@ -1,8 +1,10 @@
+PAREI: censo-FOLGA-TRABALHADA-RESOLVE | espera Codex
+
 ESPERANDO: /home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/inteira_j3/lanca.sh | pid=1319871 | arquivo=/home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/inteira_j3/r.rc
 PAREI: censo-O50-CELULA-APOS-DESLIGAMENTO | RESPONDIDA por censo fechado (23:27) -- leitores e escritores dos itens 1 a 4 em logs/avais/O50-DIA-POS-DEMISSAO-V2-1912-2320/r.md
 lei: REENCAMINHA-FILA-VM-1912-2330 | RESPONDIDA por Ronald (23:43, aval RETIRA-REENCAMINHA-1912-2345: retirado inteiro, nada a construir) -- (19/12 23:38) conferencia do Codex vermelha, nada aplicado (logs/avais/REENCAMINHA-FILA-VM-1912-2330/r.md). O aval manda entrar no fim da fila da pista sem exigir vaga e proibe mexer no bin/suite.sh; com a estimativa das duas pistas acima de 1800 s, bin/suite.sh:606 devolve o job a VM. Medido 23:38: VM 27 esperando (22 recortes e a inteira a10 com na_pista no lancador, 4 sem), pista3 2 rodando e 20 na fila, pista 2 rodando e 14 na fila; a jm1 ja roda na pista desde 23:04. Opcao A: ampliar o alcance a toda a fila, tirando o job so quando a estimativa da pista couber em 1800 s; custo: a fila da VM desce aos poucos. Opcao B: nao ampliar e esperar o SEM-TRANSBORDO, cuja volta_st1 tambem espera a trava; custo: a VM segue presa ate la
 lei: PRIORIDADE-NA-PISTA-V2-1912-2345 | espera Ronald -- (19/12 23:50) conferencia do Codex vermelha em 5 pontos, nada aplicado (logs/avais/PRIORIDADE-NA-PISTA-V2-1912-2345/r.md): (1) a inteira da classe 1 passa na frente da cadeia SELOS-LENTOS, B3-SOLTA, ESMERIL, que a precedencia manda vir antes de todas; (2) LIMPEZA-3 e REGISTRO-LIMPO, que so andam com vaga ociosa, e as obras em PAREI subiriam para a classe 2; (3) subir para a classe 2 depois de 2 h nao garante vez se chegarem inteiras sem parar; (4) exigir recorte e verificador verdes sempre muda a PECA-E-PISTA, que so exige com pista cheia; (5) o contrato nao diz o resultado esperado, nem quando desligar, nem como a reversao chega as duas pistas. A conferencia indica a ordem no servidor da pista, depois da parte 3 da PISTA-PESO. Volta ao chat para a V3
-AVISO: CLEAR devido desde 23:42
+AVISO: CLEAR devido desde 00:01
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (23:39) -- (19/12 23:37) era o AVISO de clear devido; fila retomada pelo HANDOFF-SESSAO.md
 
 PAREI: ! CLEAR | RESPONDIDA por Ronald (22:46, segue) -- (19/12 22:45) PRONTO PARA CLEAR; marco: c4 da O50 colhida e commitada na copia, censo c5 colhido, voltas a10 e rf2 verdes, recorte or2 no esperado, volta_lt1 vermelha por relogio solto e construtor_lt2 no Codex; proximo: colher a conferencia do aval O50-DIA-POS-DEMISSAO-1912-2245 (logs/avais/O50-DIA-POS-DEMISSAO-1912-2245/r.rc) e so com o verde registrar a regra; depois decisao_c5 e dirigida_c4 para o construtor_c5, e construtor_lt2; todos os atos estao destacados com rc em arquivo
@@ -779,6 +781,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 23:55 PRE-APROVADO (a): recorte_c7 e volta_c7 da O50 cancelados antes de rodar, volta superada pela c8 (logs/O50-CELULA-APOS-DESLIGAMENTO/recorte_c7/CANCELADA.txt)
 - 23:55 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: c8, entrega travada antes do colaborador no Resolver e censo dos chamadores das duas portas -> Codex construtor (construtor_c8, base 2394296e0)
 - 23:56 colhido O50-CELULA-APOS-DESLIGAMENTO diff_c7/r.rc (23:56 rc=0): refeito com uma transacao por pessoa, 0 erro de trava, previsto igual em toda empresa e competencia, 0 nao desligado muda, 6 desligados mudam so em realizado ou classe do dia; 0 celula criada na base e na cura, coerente com a sonda_c4 (conferido 23:56): os 25 dias sao anteriores a janela do gerador e ja tem celula, 0 dentro dela
+- 00:04 colhido FOLGA-TRABALHADA-RESOLVE volta_ft3/r.rc (00:02 rc=1): 20970 testes, 7 vermelhos de uma linha so, veredito_celula.py:373 calcula a data civil sem perguntar a data_local; a guarda esta certa, a fonte nao. recorte_ft3 cancelado antes de terminar (superado).
+- 00:04 PUXADA FOLGA-TRABALHADA-RESOLVE -> vaga 2
+- 00:04 DESPACHO FOLGA-TRABALHADA-RESOLVE: ft4, a data civil vem do juiz existente e o sitio ganha registro -> Codex construtor
+- 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
+- 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
+- 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
 - 11:26 colhido MOTOR-LE-O-TURNO destino_casos/r.rc (11:25 rc=0): vermelho por lacuna, parte dos casos sem colab, dia ou minutos; a lista nao vai ao BACKLOG ate a sombra medir
@@ -15071,6 +15079,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 00:04:10 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:2d12f96a79 (50 car., na trilha privada)
 
 **19/12 23:55:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a11fad5875 (950 car., na trilha privada)
 
