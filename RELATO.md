@@ -1417,6 +1417,8 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 13:12 BECO-FATIA-3-EXPORT-FORA: travas antigas cairam (ATELA no ar; FOLHA-ONLINE e PAR encerradas); trava de hoje = INTERVALO e COMPETENCIA mudam app/folha/export.py (RAIAS 1). Adianta a ENTRADA-DE-OBRA, nunca medida.
 - 13:12 DESPACHO BECO-FATIA-3-EXPORT-FORA: entrada_2012 -> Codex
 - 13:12 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: efeito_2012 -> Codex
+- 13:17 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr7/r.rc (13:14 rc=0): diff lido inteiro; matricula e tres atalhos so com ficha, dois testes e a permissao do cenario; MAPA.md regenerado na copia; commit d6c16261a. Controle, RED, 4 mutantes, volta e verif_pr7 em cadeia.
+- 13:17 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr7 -> Codex, encadeado no recorte e na volta
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -15840,6 +15842,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 13:20:03 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:47b3238498 (3184 car., na trilha privada)
 
 **20/12 12:18:45 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a3e5c91db8 (315 car., na trilha privada)
 

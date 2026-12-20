@@ -1,7 +1,583 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 13:16** · publicado em **20/12/2026 13:15** (UTC-3)
+> Ultima resposta processada: **20/12/2026 13:19** · publicado em **20/12/2026 13:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 13:19 · sessao e121499f5244 · COBPARC-FUROS-LEITOR-PARCIAL · leitura · origem=Code
+
+RESUMO: achado | bloqueia 1 | proximo: medir a concordancia dos leitores apos o pouso e o frescor do gravado | onde: app/docs/BACKLOG.md:933
+
+## 1. Quem passou a cobrar a parcial [nao verificado]
+
+| Leitor atual | O que passou a considerar | Consumidor | [nao verificado]
+|---|---|---|
+| `apurar_colab` | Marcos exigíveis da parcial | `FuroDiario`, ranking e Quem Cobrar |
+| `preenchimento_espelho` | Dia parcial no denominador e no furo | Indicadores |
+| `preenchimento_marcos` | Marcos exigíveis e faltantes da parcial | Indicadores |
+| `classificar_causa` | Previstos e furos da parcial, distinguindo cadastro sem período | Fechamento, lista e Retrato |
+
+Referências respectivas:
+
+- `app/escala/services/furos_diarios.py:33–56,177–185`, `app/relatorios/views.py:1706`.
+- `app/inteligencia/calculadores.py:50–78,147–164`, `app/api/views_mensageria.py:613–622`.
+- `app/folha/causas.py:51–65,133–150`, `app/ponto/services/fechamento.py:1337–1342`, `app/ponto/services/fechamento_lista.py:135`, `app/folha/retrato_folha.py:1249–1269`.
+
+A autoridade continua sendo `ausencia_parcial_cobra_o_resto`. O cartório grava os carimbos e o leitor da célula os transporta. (`app/chamados/juizes.py:489–500`, `app/ponto/services/cartorio.py:805–813`, `app/escala/services/leitor_celula.py:558–565`)
+
+**A obra de 17/12 alcança especialmente o classificador da causa.** Os leitores de acompanhamento e indicadores já incorporavam a parcial. (`app/docs/RELATO.md:160`, `app/escala/tests/test_cobparc7_furos_le_o_resto.py:4–16`)
+
+Três pontos permanecem com o filtro de trabalho:
+
+- `simular_dia.dia_perfeito` — `app/ponto/services/simular_dia.py:11–23`.
+- `veredito_celula`, ramo `trabalhou` — `app/ponto/services/veredito_celula.py:349–401`.
+- `_data_furo_da_grade` — `app/chamados/services/disputa_emissao.py:87–94`.
+
+Seu efeito em produção está [nao verificado].
+
+## 2. O antes contra o depois
+
+| Competência | Dias parciais antes | Dias com furo omitido na causa |
+|---|---:|---:|
+| 10/2026 | 23 | 10 |
+| 11/2026 | 23 | 11 |
+| 12/2026 | 6 | 2 |
+| **Total** | **52** | **23** |
+
+Fonte: anexo x_2, `x1_medicao.txt:17–39`.
+
+A distinção decisiva hoje é que a parcial sem período declarado conta como cadastro. O classificador preserva seu diagnóstico sem contabilizá-la como furo de batida. (`app/folha/causas.py:141–150`, `app/folha/tests/test_causas.py:1171–1180`)
+
+Portanto, exigir simplesmente 23 furos recuperados seria um critério incorreto. A quantidade atual de parciais com período declarado e furo recuperado está [nao verificado].
+
+## 3. O que fecha e o que reabre
+
+**Fecha** quando:
+
+- Os dias parciais elegíveis, com período declarado e marco apagado, aparecem nos leitores correspondentes, respeitadas isenção, régua e ausência de previsão. (`app/escala/services/furos_diarios.py:23–56`, `app/folha/causas.py:47–65,133–150`)
+- A divergência restante do gravado é explicada pela defasagem da apuração, com concordância após a regravação. (`app/ponto/portas/celula.py:1877–1905`)
+- O `CausaExaustivaTest` passa. (`app/folha/tests/test_retrato_folha_quadros.py:316–379`)
+
+**Reabre** se um furo exigível da ata continuar omitido pelo cálculo atual, se houver acusação indevida em parcial dispensada, ou se persistir divergência no gravado depois de reapurado sobre os mesmos fatos. (`app/escala/tests/test_cobparc7_furos_le_o_resto.py:43–94`, `app/folha/tests/test_causas.py:1077–1124`)
+
+### Quem regrava
+
+- **FuroDiario:** `gravar_furos`, chamado pelo cron `apurar_furos_diarios`, encadeado ao término dos cartórios. Apura a competência corrente até ontem e a anterior quando destrancada. Também é chamado na reconciliação pós-vínculo. Outubro e demais janelas antigas podem exigir reprocessamento específico. (`app/ponto/portas/celula.py:1877–1905`, `app/config/crons.py:1645–1651`, `app/escala/services/furos_diarios.py:59–108`, `app/colaboradores/services/pos_vinculo.py:86–95`)
+- **Causa gravada:** `recalcular_fechamento_mes`, no recálculo solicitado pelo usuário ou disparado por evento. (`app/ponto/services/fechamento.py:1337–1342,1432–1434,2207–2284`, `app/ponto/views.py:1252–1278`)
+- **Indicadores:** `calcular_metricas`, às 04:07, materializa os snapshots. (`app/config/crons.py:435`, `app/inteligencia/metricas.py:36–60`)
+
+O horário da regravação efetivamente ocorrida em produção está [nao verificado].
+
+## 4. Sonda integral
+
+Salvar como `sonda_cobparc.py` e executar com `bin/sonda_leitura.sh sonda_cobparc.py`. A porta usa a role `leitor`, monta a árvore em leitura e executa o shell Django no schema `juliani`. (`bin/sonda_leitura.sh:4–16,141–142,235–240`)
+
+A pasta `logs/` está ausente da cópia. Exemplo de execução consultado somente no anexo x_2. [nao verificado quanto ao arquivo original]
+
+A sonda usa as empresas 2, 3 e 4 da medida anterior, as janelas reais de competência e os carimbos atuais das atas. Inclui antigos colaboradores com parcial lavrada. Para os indicadores, restringe apenas a alimentação do queryset ao colaborador examinado e executa os calculadores reais. (`app/ponto/janelas.py:66–83`, `app/inteligencia/calculadores.py:40–78,139–164`)
+
+Limita o processamento Python a 510 segundos. O tempo efetivo em produção, incluindo a inicialização do container, está [nao verificado]. Atas antigas sem carimbo de parcial permanecem fora do universo identificável por esta sonda. (`app/escala/services/leitor_celula.py:558–563`)
+
+```python
+"""COBPARC-FUROS-LEITOR-PARCIAL — remedição somente leitura.
+
+bin/sonda_leitura.sh sonda_cobparc.py
+
+Fontes:
+    chamados/juizes.py:489-500
+    escala/services/furos_diarios.py:18-57
+    inteligencia/calculadores.py:11-175
+    folha/causas.py:40-67,133-199
+    ponto/services/lastro.py:120-145
+    ponto/services/fechamento.py:1337-1342
+    bin/sonda_leitura.sh:235-240
+"""
+
+import datetime as dt
+import io
+import json
+import logging
+import signal
+import sys
+import time
+import unittest
+
+from collections import defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Colaborador, Empresa
+from colaboradores.queries import colaboradores_em_operacao
+from colaboradores.services.desligamento import esta_desligado
+from chamados.juizes import (
+    ausencia_parcial_cobra_o_resto,
+    dia_sem_trabalho,
+)
+from core.constants import isento_ponto
+from escala.alimentacao import (
+    vinculos_de_referencia,
+    vinculos_dos_dias,
+)
+from escala.models import CelulaDia, FuroDiario
+from escala.regua_defesa import rotulo_regua_para_espelho
+from escala.services.furos_diarios import apurar_colab
+from folha.causas import classificar_causa
+from folha.export import grade_do_fechamento
+from inteligencia.calculadores import (
+    preenchimento_espelho,
+    preenchimento_marcos,
+)
+from ponto.janelas import (
+    janela_atual,
+    janela_anterior,
+    janela_fechamento,
+)
+from ponto.models import FechamentoMensal
+from ponto.services.fechamento import competencia_trancada
+from ponto.services.lastro import marcos_apagados, marcos_pendentes
+from relatorios.furos import furos_por_dia, faltas_na_ata
+
+
+ANO = 2026
+MESES = (10, 11, 12)
+EMPRESAS = (2, 3, 4)
+PRAZO = 510
+
+HOJE = timezone.localdate()
+POUSO = timezone.make_aware(dt.datetime(2026, 12, 17, 9, 8)) [nao verificado]
+
+INICIO = time.monotonic()
+SAIDA = sys.stdout
+
+logging.disable(logging.CRITICAL)
+
+
+class PrazoExcedido(BaseException):
+    pass
+
+
+def alarme(*args):
+    raise PrazoExcedido()
+
+
+def emitir(obj):
+    print(json.dumps(obj, ensure_ascii=False, sort_keys=True),
+          file=SAIDA, flush=True)
+
+
+def conferir_leitura():
+    with connection.cursor() as cursor:
+        cursor.execute("""
+            SELECT current_user, current_schema(),
+                   current_setting('transaction_read_only')
+        """)
+        if cursor.fetchone() != ('leitor', 'juliani', 'on'):
+            raise RuntimeError('ambiente incorreto')
+
+        cursor.execute("""
+            SELECT set_config('statement_timeout', '15000', false),
+                   set_config('default_transaction_isolation',
+                              'repeatable read', false)
+        """)
+
+
+def comparar(calculo, gravado):
+    """Compara presença de furo, sem derivar a regra do sistema."""
+    if calculo and gravado:
+        return 'ambos'
+    if calculo:
+        return 'so_calculo'
+    if gravado:
+        return 'so_gravado'
+    return 'nenhum'
+
+
+def indicador(funcao, colaborador, data):
+    """Executa o calculador real, limitando sua alimentação.
+
+    A ausência de resposta de um colaborador elegível é erro:
+    os calculadores de produção podem omitir uma grade que falhou.
+    """
+    if esta_desligado(colaborador):
+        return None
+
+    manager = Colaborador.objects
+    filtro_original = manager.filter
+
+    def filtro_restrito(*args, **kwargs):
+        return filtro_original(*args, **kwargs).filter(
+            pk=colaborador.pk
+        )
+
+    with patch.object(manager, 'filter', filtro_restrito):
+        linhas = funcao(data, data)
+
+    respostas = [
+        linha for linha in linhas
+        if linha['escopo'] == 'colaborador'
+        and linha['escopo_id'] == colaborador.pk
+    ]
+    if len(respostas) != 1:
+        raise RuntimeError('indicador sem resposta')
+
+    return respostas[0]
+
+
+def selo_causa():
+    # Teste real de exaustividade da fonte e do mapa. [nao verificado]
+    # SimpleTestCase, sem banco.
+    from folha.tests.test_retrato_folha_quadros import (
+        CausaExaustivaTest,
+    )
+
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase( [nao verificado]
+        CausaExaustivaTest
+    )
+    resultado = unittest.TestResult()
+    suite.run(resultado) [nao verificado]
+
+    return {
+        'testes': resultado.testsRun, [nao verificado]
+        'falhas': len(resultado.failures),
+        'erros': len(resultado.errors),
+        'pulados': len(resultado.skipped),
+    }
+
+
+def janelas_cron(empresa):
+    atual = janela_atual(HOJE, empresa)
+    anterior = janela_anterior(HOJE, empresa)
+    fim_anterior = anterior[1]
+
+    janelas = [atual]
+    if not competencia_trancada(
+        empresa.pk, fim_anterior.month, fim_anterior.year
+    ):
+        janelas.append(anterior)
+
+    return janelas
+
+
+def descobrir():
+    """Universo: par colaborador/data com carimbo de parcial."""
+    universo = {mes: defaultdict(list) for mes in MESES}
+    empresas = {
+        e.pk: e
+        for e in Empresa.objects.filter(pk__in=EMPRESAS)
+    }
+
+    if set(empresas) != set(EMPRESAS):
+        raise RuntimeError('empresa ausente')
+
+    for mes in MESES:
+        for empresa in empresas.values():
+            ini, fim = janela_fechamento(mes, ANO, empresa)
+            ate = min(fim, HOJE - dt.timedelta(days=1))
+
+            if ate < ini:
+                continue
+
+            pares = CelulaDia.objects.filter(
+                colaborador__empresa_id=empresa.pk,
+                data__range=(ini, ate),
+                ata__cobertura_parcial=True,
+            ).order_by('colaborador_id', 'data').values_list(
+                'colaborador_id', 'data'
+            )
+
+            for cid, data in pares.iterator(chunk_size=500):
+                universo[mes][cid].append(data)
+
+    return universo
+
+
+def medir_colaborador(cid, mes, datas):
+    colab = Colaborador.objects.select_related(
+        'empresa', 'posto'
+    ).get(pk=cid)
+
+    empresa = colab.empresa
+    ini, fim = janela_fechamento(mes, ANO, empresa)
+    ate = min(fim, HOJE - dt.timedelta(days=1))
+
+    fechamento = FechamentoMensal.objects.filter(
+        colaborador_id=cid, mes=mes, ano=ANO
+    ).first()
+
+    # A mesma entrada mensal usada pelo escritor de causa.
+    grade = grade_do_fechamento(
+        fechamento or SimpleNamespace(
+            colaborador=colab, mes=mes, ano=ANO
+        )
+    )
+    dias_grade = {
+        dia['data']: dia for dia in grade['dias']
+    }
+
+    referencia = vinculos_de_referencia({
+        cid: (ini, fim)
+    })[cid]
+    regua = {
+        'classe': getattr(referencia, 'regua_classe', '') or ''
+    }
+
+    causa_mes = classificar_causa(grade, regua=regua)
+    causa_gravada = (
+        fechamento.causa_espelho if fechamento else None
+    )
+
+    comparavel = (
+        isinstance(causa_gravada, dict)
+        and 'dias_furo' in causa_gravada
+        and 'dias_previstos' in causa_gravada
+    )
+
+    mensal = {
+        'id': cid,
+        'data': fim.isoformat(),
+        'dias_previstos_calculo': causa_mes['dias_previstos'],
+        'dias_furo_calculo': causa_mes['dias_furo'],
+        'dias_previstos_gravado': (
+            causa_gravada['dias_previstos'] if comparavel else None
+        ),
+        'dias_furo_gravado': (
+            causa_gravada['dias_furo'] if comparavel else None
+        ),
+        'causa_hoje': causa_mes['causa'],
+        'causa_mudou': (
+            int(causa_gravada.get('causa') != causa_mes['causa'])
+            if comparavel else None
+        ),
+        'gravado_pre_pouso': (
+            int(fechamento.derivado_em < POUSO) [nao verificado]
+            if fechamento and fechamento.derivado_em else None
+        ),
+    }
+
+    calculados = {
+        data: (prev, fur, orfas)
+        for data, prev, fur, orfas in apurar_colab(
+            colab, ini, fim, hoje=HOJE
+        )
+    }
+
+    raio_x = {
+        data: len(faltas)
+        for data, _, faltas, _ in furos_por_dia(colab, ini, ate)
+    }
+
+    celulas = {
+        cel.data: cel for cel in CelulaDia.objects.filter(
+            colaborador_id=cid, data__in=datas
+        )
+    }
+
+    gravados = {
+        f.data: f for f in FuroDiario.objects.filter(
+            colaborador_id=cid, data__in=datas
+        )
+    }
+
+    donos = vinculos_dos_dias((cid, data) for data in datas)
+
+    janelas = janelas_cron(empresa)
+    em_operacao = colaboradores_em_operacao().filter(pk=cid).exists()
+    cron_inicio = min(j[0] for j in janelas)
+    cron_fim = max(j[1] for j in janelas)
+
+    tem_fd_na_janela = FuroDiario.objects.filter(
+        colaborador_id=cid,
+        data__range=(cron_inicio, cron_fim),
+    ).exists()
+
+    cron_pessoa = empresa.em_rollout and (
+        em_operacao or tem_fd_na_janela
+    )
+
+    linhas = []
+
+    for data in sorted(datas):
+        cel = celulas[data]
+        dia = dias_grade[data]
+        ata = cel.ata or {}
+
+        if not ausencia_parcial_cobra_o_resto(ata):
+            raise RuntimeError('carimbo divergente')
+
+        parcial_grade = ausencia_parcial_cobra_o_resto(dia)
+
+        periodo = ata.get('periodo_parcial')
+        if periodo == 'sem_periodo':
+            recorte = 'cadastro_sem_periodo'
+        elif periodo:
+            recorte = 'periodo_declarado'
+        else:
+            recorte = 'periodo_sem_carimbo'
+
+        # Consulta direta à ata, pela autoridade do lastro.
+        faltantes_ata = len(marcos_apagados(
+            cel, incluir_sem_par=True,
+            apenas_apagados=True,
+            somente_lavrado=True,
+        ))
+
+        # Leitura histórica realmente usada pelos relatórios.
+        faltantes_grade = len(faltas_na_ata(dia))
+
+        prev, fur, orfas = calculados.get(data, (0, 0, 0))
+        fd = gravados.get(data)
+        fd_fur = fd.marcos_furados if fd else 0
+
+        # Recorte de um dia real para isolar a contribuição
+        # da parcial ao classificador. A causa mensal acima
+        # foi calculada com a janela completa.
+        grade_dia = dict(
+            grade,
+            dias=[dia],
+            marcos=dia.get('marcos') or [],
+        )
+        causa_dia = classificar_causa(grade_dia, regua=regua)
+
+        espelho = indicador(preenchimento_espelho, colab, data)
+        marcos = indicador(preenchimento_marcos, colab, data)
+
+        ec = donos[(cid, data)]
+        veto = rotulo_regua_para_espelho(ec) is not None
+
+        cron_janela = any(
+            i <= data <= min(f, HOJE - dt.timedelta(days=1))
+            for i, f in janelas
+        )
+
+        linhas.append({
+            'id': cid,
+            'data': data.isoformat(),
+            'recorte': recorte,
+
+            'parcial_grade': int(parcial_grade),
+            'isento': int(isento_ponto(colab)),
+            'sem_ancora': int(bool(dia.get('sem_ancora'))),
+            'dia_sem_trabalho': int(dia_sem_trabalho(cel)),
+            'veto_regua': int(veto),
+            'pendentes': len(marcos_pendentes(cel)),
+            'ata_sem_lampadas': int(not ata.get('lampadas')),
+
+            'minutos_previstos': dia['minutos_previstos'],
+            'minutos_realizados': dia['minutos_realizados'],
+
+            'ata_n_missing': ata.get('n_missing'),
+            'ata_faltantes_lavrados': faltantes_ata,
+            'grade_faltantes': faltantes_grade,
+
+            'calculo_presente': int(data in calculados),
+            'calculo_previstos': prev,
+            'calculo_furados': fur,
+            'calculo_orfas': orfas,
+
+            'fd_presente': int(fd is not None),
+            'fd_previstos': fd.marcos_previstos if fd else None,
+            'fd_furados': fd_fur,
+            'fd_orfas': fd.orfas if fd else None,
+
+            'fd_pre_pouso': (
+                int(fd.avaliada_em < POUSO) if fd else None [nao verificado]
+            ),
+            'fd_anterior_ata': (
+                int(fd.avaliada_em < cel.julgada_em)
+                if fd and cel.julgada_em else None
+            ),
+            'cron_alcanca': int(cron_pessoa and cron_janela),
+
+            'raio_x_furados': raio_x.get(data, 0),
+
+            'indicador_dias_previstos': (
+                espelho['denominador'] if espelho else None
+            ),
+            'indicador_dias_furados': (
+                espelho['denominador'] - espelho['numerador']
+                if espelho else None
+            ),
+            'indicador_marcos_previstos': (
+                marcos['denominador'] if marcos else None
+            ),
+            'indicador_marcos_furados': (
+                marcos['detalhe']['faltantes'] if marcos else None
+            ),
+
+            'causa_dias_previstos': causa_dia['dias_previstos'],
+            'causa_dias_furo': causa_dia['dias_furo'],
+            'causa': causa_dia['causa'],
+
+            'calculo_x_fd': comparar(fur, fd_fur),
+            'calculo_x_ata': comparar(fur, faltantes_ata),
+            'causa_x_ata': comparar(
+                causa_dia['dias_furo'], faltantes_ata
+            ),
+            'quantidade_fd_diverge': int(
+                fd is not None and fur != fd_fur
+            ),
+
+            'previstos_fd_diverge': int(
+                fd is not None and prev != fd.marcos_previstos
+            ),
+        })
+
+    return linhas, mensal
+
+
+def resumo(linhas):
+    return {
+        'colaboradores': len({r['id'] for r in linhas}),
+        'dias': len(linhas),
+        'minutos_previstos': sum(
+            r['minutos_previstos'] for r in linhas
+        ),
+        'minutos_realizados': sum(
+            r['minutos_realizados'] for r in linhas
+        ),
+        'marcos_ata': sum(
+            r['ata_faltantes_lavrados'] for r in linhas
+        ),
+        'marcos_calculo': sum(
+            r['calculo_furados'] for r in linhas
+        ),
+        'marcos_fd': sum(r['fd_furados'] for r in linhas),
+        'dias_furo_causa': sum(
+            r['causa_dias_furo'] for r in linhas
+        ),
+        'ids': sorted({r['id'] for r in linhas}),
+        'pares': sorted(
+            [r['id'], r['data']] for r in linhas
+        ),
+    }
+
+
+def publicar_mes(mes, universo, linhas, mensais, erros, visitados,
+                 segundos):
+    emitir({
+        'competencia': f'{mes:02d}/{ANO}',
+        'universo_colaboradores': len(universo),
+        'universo_dias': sum(len(d) for d in universo.values()),
+        'medidos': resumo(linhas),
+        'colaboradores_com_erro': len(erros),
+        'erros': erros,
+        'ids_nao_processados': sorted(set(universo) - visitados),
+        'minutos_execucao': round(segundos / 60, 3),
+    })
+
+    for recorte in (
+        'periodo_declarado',
+        'cadastro_sem_periodo',
+        'periodo_sem_carimbo',
+    ):
+        grupo = [r for r in linhas if r['recorte'] == recorte]
+
+        
+
+[truncado em 20000 de 26060 caracteres]
 
 ## 20/12 13:16 · sessao 83855d28df1f · - · - · origem=Ronald (tmux)
 
@@ -1926,33 +2502,4 @@ Mudança mínima:
 
 [truncado em 20000 de 28317 caracteres]
 
-## 20/12 12:23 · sessao aba5af269c7c · - · - · origem=Ronald (tmux)
-
-**BLOQUEIA 2 confirmado.** O comando conserva a instância do colaborador anterior à transferência. A troca K6→K10 amplia o universo em que a falha pode ocorrer, mas a sequência de leitura e escrita já existia na k3, conforme o hunk de `x_3_mudou.patch` relativo a `marcar_abandono_provisorio.py:99`.
-
-- O comando lê C(A) e guarda a instância na lista de abandonos. Trava A, calcula a competência utilizando C(A) e passa a mesma instância à porta da ausência. `app/ponto/management/commands/marcar_abandono_provisorio.py:42`, `:72`, `:77`, `:99`, `:105`.
-- O cadastro pode confirmar a transferência para B antes ou depois da aquisição da trava A, desde que C ainda esteja livre. Tanto a edição direta quanto a transferência de posto usam `salvar_inteiro`, que trava C e confere a situação antes do save. `app/colaboradores/views.py:1432`, `:1461`, `:1516`, `:1517`, `app/colaboradores/services/colaborador.py:72`, `:90`, `:152`, `app/chamados/models.py:3304`.
-- A porta da ausência toma as travas pelos identificadores antigos e cria a falta vinculada ao PK do colaborador, agora em B. Não reconfirma sua empresa. `app/ponto/services/ausencia.py:84`, `:480`, `:674`, `:706`.
-- A falta nasce aguardando decisão. O desconto monetário imediato é [nao verificado]. O bloqueio caracteriza bug provado no caminho da fatia mediante produtor real de cadastro. `app/ponto/management/commands/marcar_abandono_provisorio.py:111`, `app/ponto/services/ausencia.py:173`.
-
-**Cura.** Após adquirir todas as empresas candidatas, tomar todos os colaboradores por PK crescente, usar `donos_relidos_sob_a_trava`, exigir precedência da empresa efetiva e reiniciar o ato inteiro se alguma empresa tiver mudado para outra ainda não travada. `app/chamados/models.py:3277`, `:3304`, `app/chamados/services/trava_do_colaborador.py:103`, `:138`, `app/folha/export.py:650`.
-
-O contexto existente `_colaborador_do_evento_travado` já toma Empresa→Colaborador e devolve C com E relida, repetindo em caso de transferência. É precedente para atos unitários. Seu `continue` dentro do atomic pode conservar travas quando aninhado num atomic externo, portanto precisa de adequação para ser reutilizado pelo abandono em lote. `app/ponto/services/fechamento.py:2322`, `:2334`, `:2342`.
-
-**RED proposto.** A e B com corte 21, A aberta, B marcada em outubro. Usar a fixture T5 com entrada em 20/10 às 00:50, turno de 19/10 e relógio em 23/10 às 00:50. Intercalar a transferência por `salvar_inteiro` em outra conexão após a materialização da lista de abandonos e antes de C ser travado. Executar o comando real com `--apply`. Hoje nascem faltas de 20–22/10. O resultado esperado após a cura é 21–22/10, preservado o veto do dia adicional 20/10. O teste deve usar `TransactionTestCase`, pois a fixture atual antecipa travas em `setUpTestData`. Execução [nao verificado]. `app/folha/tests/test_consumidores_competencia_paga.py:347`, `:362`, `:367`.
-
-**Sítios adicionais dos próximos consumidores.**
-
-- Encerramento humano do chamado consulta as vivas antes da trava C da escrita. O encerramento automático `reconciliar` relê as ancoradas após C, porém não serializa pagamento/corte por E. `app/chamados/models.py:142`, `:198`, `:231`, `:325`, `:397`, `:416`, `:695`, `:727`, `:798`.
-- Re-chaveamento no reuso consulta o veto antes de travar C. A porta de escrita relê a pergunta, mas não repete o veto de competência. `app/chamados/services/fio.py:1403`, `:1343`, `:1345`.
-- A cerca e as retenções consultam o PK da empresa no primeiro acesso ao memo. `app/chamados/services/fio.py:1702`, `:1731`, `:1821`. Não há prova universal de que todos os chamadores seguram E [nao verificado].
-- A conferência do estoque de decisões já relê pergunta, C e E sob C e exige E anterior. `app/chamados/models.py:5425`, `:5435`, `:5450`.
-- Regeneração de célula calcula janelas protegidas antes da trava E/C e usa-as depois. Edição e reversão consultam a guarda antes da escrita, sem reconferência de cadastro. `app/ponto/portas/celula.py:257`, `:283`, `:316`, `:342`, `:716`, `:735`, `:1354`, `:1374`.
-- O enumerador de competências da célula carrega empresa e corte, e hoje enumera apenas TXT e holerite. A migração precisa alcançar a marca externa nessa enumeração, preservando a composição K9. `app/ponto/management/commands/gerar_celulas.py:163`, `:170`, `:178`, `:185`, `app/folha/export.py:709`, `:730`.
-- O fechamento carrega C e E, calcula o intervalo antes da trava e, na guarda financeira, compara apenas `empresa_id` relido. Mudança do corte na mesma empresa permanece possível antes da trava. `app/ponto/services/fechamento.py:771`, `:782`, `:859`, `:1127`, `:1133`.
-- O exportador POST carrega empresa antes de travá-la e entrega essa instância à classificação e montagem. O regerador já relê corretamente a Empresa após adquirir E. `app/folha/views.py:145`, `:157`, `:209`, `:260`, `app/folha/management/commands/regerar_txt_dominio.py:67`, `:68`.
-- A pauta pago versus devido fotografa C e a âncora antes de adquirir C. Depois confere o hash gravado, sem reconfirmar o cadastro. Sua inclusão formal no lote seguinte [nao verificado]. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:102`, `:137`, `:166`, `:202`, `:208`.
-
-Nenhuma escrita ou execução de banco realizada.
-
-_5634 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5635 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
