@@ -1259,6 +1259,8 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 10:11 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: volta_f21c na pista, verif_f21c -> Codex, encadeado na volta e nos mutantes da f21b
 - 10:11 colhido FILA-LIVRE triagem_vaga2/r.rc (10:11 rc=0): bloco OBRAS varrido inteiro, nenhuma obra pronta para a vaga 2; tres com defeito vivo e sem contagem de colaboradores: Q-VIVAS-LEITORES-SEM-JUIZ (janela_colab.py:60), F1C4-3-NONE-LEITORES e LOTE-CONHECE-A-IRMA
 - 10:11 DESPACHO FILA-LIVRE: alcance_tres -> Codex sonda (leitura em prod), as tres contagens e o miolo do brief de quem passar na ENTRADA-DE-OBRA
+- 10:13 colhido FILA-LIVRE alcance_tres/r.rc (10:12 rc=4): erro meu na sonda (campo status no lugar de status_local), curado e relancado
+- 10:13 MEDIDO em prod, so leitura (logs/FILA-LIVRE/alcance_tres/direto.txt): Q-VIVAS-LEITORES-SEM-JUIZ: 774 chamados de 222 colaboradores ficam na lista so por pergunta que o juiz da por morta; LOTE-CONHECE-A-IRMA: 51 perguntas de 28 colaboradores fora do lote so pela metade irma gravada, 1 ambigua; F1C4-3-NONE-LEITORES: 30 dias de 1 colaborador na 12 e na 01
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
