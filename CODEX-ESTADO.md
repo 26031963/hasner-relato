@@ -1,7 +1,152 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 16:47** · publicado em **20/12/2026 16:46** (UTC-3)
+> Ultima resposta processada: **20/12/2026 16:48** · publicado em **20/12/2026 16:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 16:48 · sessao 5a9a0f6ca04f · MAPA-TRAVAS · leitura · origem=Code
+
+RESUMO: achado | próximo: completar as cadeias de escrita indireta e confrontar as ordens com as demais partes da MAPA-TRAVAS | onde: app/ponto/services/cartorio.py:1084, app/ponto/services/cartorio.py:2449
+
+## 1. Mapa das travas
+
+**Entrega parcial dentro do teto de oito comandos.** A leitura encontrou caminhos distintos para a lavra conforme as travas existentes no momento da chamada. A ordem global de todos os escritores ainda está [nao verificado].
+
+### Sequências de referência
+
+As sequências abaixo integram a tabela. As travas condicionais dependem do ramo efetivamente executado.
+
+| Referência | Entidades na ordem de aquisição |
+|---|---|
+| **J — julgamento ordinário com `reler_lote=True`** | Empresa (`select_for_update(no_key=True)`, `app/folha/export.py:612`) → Colaborador (`select_for_update(no_key=True)`, `app/chamados/models.py:3304`) → releitura das células (`app/ponto/services/cartorio.py:1101`) → escritas condicionais de CelulaDia e chamados durante o julgamento (`app/ponto/services/cartorio.py:1122`, `app/ponto/portas/celula.py:1564`). |
+| **I — julgamento unitário com ordem inversa detectada** | Colaborador previamente travado → julgamento ordinário sem adquirir Empresa, quando admitido (`app/ponto/services/cartorio.py:1067`, `1090`, `2449`). Se a lavra exigir a trava da entrega, retorna pelo `on_commit` para uma nova execução (`app/ponto/services/cartorio.py:2458`, `2468`, `2528`). |
+| **F — fechamento do fio** | Colaborador → DisputaSupervisao → ChamadoColaborador, por PK dentro de cada grupo (`app/chamados/models.py:3304`, `3315`, `3331`). A PerguntaDisputa é travada explicitamente quando informada (`app/chamados/models.py:3338`). Em `fechar_o_fio_do_dia`, a chamada inicial não informa `perguntas`, e o fechamento destas ocorre depois, por `fechar_por_admin` (`app/ponto/services/veredito_celula.py:200`, `218`). SQL terminal desse fechamento [nao verificado]. |
+| **P — pauta decorrente de fechamento recusado** | Após a transição do chamado, ContadorPauta do DP (`app/pautas/services.py:374`, `375`) → advisory transacional das âncoras ordenadas (`app/chamados/services/fecho_runtime.py:130`, `133`, `92`) → INSERT Pauta (`app/pautas/services.py:203`) → UPDATE do ContadorPauta já travado (`app/pautas/services.py:392`). |
+| **M — efeito mensal da lavra** | Após commit, Empresa → Colaborador → releitura do colaborador, repetindo a aquisição se a empresa mudou (`app/ponto/services/fechamento.py:2282`, `2324`, `2325`, `2326`). Em seguida, recálculo mensal, com `select_for_update` de FechamentoMensal no ramo indicado em `app/ponto/services/fechamento.py:1192`. Demais escritas terminais do mensal [nao verificado]. |
+
+Dentro de **J**, a ordem relativa entre CelulaDia e os escritores de chamados varia. Há fechos antes da lavra (`app/ponto/services/cartorio.py:1872`, `1900`) e fechos ou fabricação de perguntas depois da lavra (`app/ponto/services/cartorio.py:1137`, `1180`, `2235`, `2260`).
+
+### Tabela por porta de entrada
+
+| Porta | Entidades travadas na ordem real | Atomic onde | Relê cadastro sob trava? | Efeitos externos e outbox | Guarda usada | Cron ou pessoa |
+|---|---|---|---|---|---|---|
+| `julgar_celula` | **J** ou **I**, com CelulaDia por UPDATE e fechos/emissões condicionais. | `cartorio.py:1073`, `1091`, `2504`, `2516` | Parcial. Relê célula, conserva a instância de Colaborador recebida (`1100–1102`, `1122`). | EventoCelula e UPDATE juntos (`app/ponto/portas/celula.py:1563–1566`), efeito **M**, adiamento `on_commit` (`2458`). Push [nao verificado]. | Registro de C e Empresa, detecção da ordem inversa (`2449`), precedência (`1299`). | Serviço público, ambos (`app/ponto/signals.py:114`, `app/ponto/services/vigia_de_hora.py:183`). |
+| `julgar_colab` com `reler_lote=True` | **J**, podendo acrescentar **F** e **P**. Não possui a mesma proteção de **I** quando chamado diretamente com uma lista comum (`cartorio.py:1080`, `1090–1102`). | `cartorio.py:1073`, `1277` | Parcial (`1101`, `1337`). | Outbox e efeito **M** pela escrita de célula. Fechos em atomic (`1137`, `1872`, `1900`, `2004`, `2260`). | Registro de C/Empresa e precedência (`1075`, `1099`, `1299`). | Serviço público, ambos (`app/ponto/management/commands/processar_cartorio.py:69`, `app/escala/regua_defesa.py:690`). |
+| `julgar_colab` com `reler_lote=False`, padrão | Pode começar por UPDATE CelulaDia, por fecho de chamado, ou adquirir Empresa posteriormente quando necessário à competência (`cartorio.py:1016`, `1122`, `1422`, `1872`, `2235`). | Atomic da aquisição da Empresa, dos fechos e da escrita de célula (`1073`, `1137`, `app/ponto/portas/celula.py:1563`). | Não, quanto à seleção recebida. Insumos são consultados no corpo, sem aquisição inicial obrigatória de C (`1084`, `1337`). | Outbox, efeito **M** e **P** condicionais. | Precedência (`1299`). Guarda inicial obrigatória de C ausente neste ramo (`1084`). | Serviço público. Chamador concreto em `app/ponto/management/commands/celula_veredito_velho.py:172`. |
+| `aplicar_precedencia_na_celula` | UPDATE CelulaDia → INSERT EventoCelula (`cartorio.py:2408–2416`, `app/ponto/portas/celula.py:1852`, `1564–1566`). | Atomic do escritor de célula (`app/ponto/portas/celula.py:1563`). Na chamada unitária, savepoint em `cartorio.py:2516`. | Não como garantia própria. Lê `cel.colaborador` recebido (`2408`). | Outbox e efeito **M**, conforme campos escritos (`app/ponto/portas/celula.py:1562–1577`). | Sem conferência própria de C (`2407–2417`). | Serviço. Chamador produtivo localizado em `cartorio.py:2523`. |
+| Cron `processar_cartorio --apply` | **J**, fechos **F/P** e efeito **M** condicionais. | `cartorio.py:1073`, `1277`, por chamada de colaborador. | Parcial. Colaborador e seleção prévios à trava, células relidas (`app/ponto/management/commands/processar_cartorio.py:62–71`, `cartorio.py:1101`). | Outbox e efeito mensal. | `reler_lote=True` (`processar_cartorio.py:71`). | Cron declarado em `app/config/crons.py:671`. |
+| Cron `vigia_de_hora` | Advisory de sessão por empresa (`app/ponto/services/vigia_de_hora.py:146–149`) → **J** por unidade julgada. | Atomic da unidade em `cartorio.py:1073`; advisory liberado em `vigia_de_hora.py:189`. | Parcial. Filtros de desligamento, isenção e marcos anteriores ao julgamento (`vigia_de_hora.py:166–183`). | Outbox, efeito mensal e `_emitir_no_prazo` (`186`). Cadeia terminal deste último [nao verificado]. | Exclusão entre execuções do vigia e guardas de J. | Cron de dez em dez minutos (`app/config/crons.py:402`). |
+| Comando `lavrar_status_competencia` | UPDATE CelulaDia, quando o status falta e a impressão coincide (`cartorio.py:1009`, `1666–1668`, `app/ponto/portas/celula.py:1717`, `1564`). | Atomic da escrita da célula (`app/ponto/portas/celula.py:1563`). | Não sob trava inicial de C. Lê colaborador e células antes da chamada (`app/ponto/management/commands/lavrar_status_competencia.py:53–57`). | Alteração exclusiva de status não acorda consumidor (`app/ponto/portas/celula.py:1714–1717`). | Comparação de impressão, status ausente (`cartorio.py:1002–1011`, `1665`). | Comando registrado em `app/config/crons.py:1515`. Disparo efetivo [nao verificado]. |
+| Comando `celula_veredito_velho` | Sequência variável de `julgar_colab` sem releitura inicial. Pode acumular travas de células, chamados e Empresa dentro do atomic externo (`app/ponto/management/commands/celula_veredito_velho.py:155`, `172–173`). | Atomic externo em `155`. | Não quanto à seleção recebida (`168–173`). | Intercepta a lavra (`152`), chama recálculo da frota (`176`). Efeitos finais e rollback do comando [nao verificado]. | Ordena colaboradores por PK (`166`). | Comando. Execução produtiva [nao verificado]. |
+| Comando `rejulgar_ausencia_em_folga` | **J/I**, conforme contexto recebido. | `cartorio.py:2504–2508`. | Parcial, conforme J/I. | Outbox e M. | `forcar=True` (`app/ponto/management/commands/rejulgar_ausencia_em_folga.py:78`). | Comando. Cron [nao verificado]. |
+| Comando `curar_residuo_bug115` | **J/I**. | `cartorio.py:2504–2508`. | Parcial. Passa `ch.colaborador` (`app/ponto/management/commands/curar_residuo_bug115.py:146`). | Outbox e M. | `forcar=True` (`146`), guardas de J/I. | Comando. Cron [nao verificado]. |
+| `furos_sem_cobranca.cobrar`, via `cobrar_furos_sem_cobranca` | **J/I** por dia (`app/ponto/services/furos_sem_cobranca.py:128`). | Atomic do julgamento unitário. | Parcial. Seleção anterior à chamada [nao verificado]. | Outbox, M e emissões. | `forcar=True` (`128`), guardas de J/I. | Comando localizado em `app/ponto/management/commands/cobrar_furos_sem_cobranca.py:18`. |
+| `regua_defesa.rejulgar_furos_do_vinculo`, chamado por `desfazer_corroboracao` | **J** direto, usando `reler_lote=True`. Travas herdadas do escritor da régua [nao verificado]. | `cartorio.py:1073`, `1277`. | Parcial. Seleção dos furos pelo vínculo anterior à trava (`app/escala/regua_defesa.py:684–691`). | Outbox, M e cobranças. | `reler_lote=True` (`691`). | Pessoa, pela desfazenda da corroboração (`723`). |
+| `cobrar_dia`, pela view de cobrança | Trilha → **J/I** → eventual repasse de órfãos a disputa (`app/chamados/services/cobrar_dia.py:39–49`). Travas terminais do repasse [nao verificado]. | Atomic do julgamento. Atomic do repasse [nao verificado]. | Parcial. Consulta o dia novamente após a lavra e o repasse (`45`, `53`). | Outbox, M, repasse com `notificar=True` (`49`). Momento da notificação [nao verificado]. | Toque explícito `forcar=True, toque=True` (`41`). | Pessoa (`app/chamados/views_cobrar.py:347`). |
+| `reconciliar_apos_vinculo` | **J/I** (`app/colaboradores/services/pos_vinculo.py:80`). | Atomic da unidade. Contexto externo [nao verificado]. | Parcial. | Outbox e M. | `forcar=True` (`80`). | Pessoa e comando, chamadas em `app/ponto/views.py:3578`, `app/colaboradores/services/vinculo.py:373`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:238`. |
+| `_o_chao_do_dia_mudou`, reescrita de célula | Escritas anteriores da grade → **J/I** (`app/ponto/portas/celula.py:547`). Travas acumuladas anteriormente dependem do escritor. | A lavra integra a reescrita (`544–549`); atomic completo de cada origem [nao verificado]. | Parcial. | Rejuncão e reavaliação por `on_commit` (`619–626`). | Exclusão de decisões humanas em determinados ramos (`538–542`), guardas J/I. | Ambos [nao verificado quanto à enumeração completa das origens]. |
+| Signal `post_save` de Batida | INSERT/UPDATE Batida → **J/I** (`app/ponto/registro_batida.py:223`, `app/ponto/signals.py:167–171`). Trava de FK do INSERT e momento da validação [nao verificado]. | Atomic da unidade; pode herdar atomic do escritor. | Parcial. A instância vem do signal (`171`). | `engolir`, outbox e efeito mensal (`app/ponto/signals.py:102–114`, `app/ponto/registro_batida.py:239–241`). | Evita julgamento recursivo (`signals.py:104`). | Batida de chão e demais escritores de Batida (`signals.py:90–95`). |
+| Signal `post_delete` de Batida | DELETE anterior → **J/I** (`app/ponto/signals.py:174–176`). | Atomic herdado, se existir, e atomic da lavra. | Parcial. | `engolir`, outbox e M (`102–114`). | Evita recursão (`104`). | Origem exata [nao verificado]. |
+| Signal `post_save` de Ausencia | Escrita Ausencia anterior → **J/I**, conforme as travas do escritor (`app/ponto/signals.py:179–183`). | Atomic herdado e atomic da lavra. | Parcial. | `engolir`, outbox e M (`102–114`). | Registro de travas consultado pela unidade (`cartorio.py:2449`). | Origem humana/automática do save [nao verificado por porta]. |
+| Signal `post_delete` de Ausencia | DELETE anterior → **J/I** (`app/ponto/signals.py:186–188`). | Atomic herdado e atomic da lavra. | Parcial. | `engolir`, outbox e M. | Evita recursão (`104`). | Origem [nao verificado]. |
+| Signal `post_save` Justificativa | Escrita Justificativa → **J/I** (`app/ponto/signals.py:197–204`). | Pode abrir savepoint quando rejeição do DP (`108–112`, `202–204`). | Parcial. | `engolir`, outbox e M. | Evita recursão, isolamento condicional. | Pessoa ou automático (`201`). |
+| Signal de ChamadoColaborador | Escrita Chamado → **J/I** (`app/chamados/signals.py:234–241`). | Atomic herdado [nao verificado], atomic da lavra. | Parcial. | Outbox/M; demais efeitos do receiver [nao verificado]. | Guarda da unidade (`cartorio.py:2449`). | Signal disparado por escrita de chamado. |
+| `chamados.reconciliador` | **J/I** (`app/chamados/reconciliador.py:899`, `901`). Travas anteriores e posterior sequência do reconciliador [nao verificado]. | Atomic da unidade. | Parcial. | Outbox/M. | Guardas J/I. | Origem do chamador [nao verificado]. |
+| View `veredito_celula_view`, ação `trabalhou` | Colaborador → Batida, se flip (`app/ponto/services/flip_batida.py:23–24`), ou INSERT Batida (`app/ponto/registro_batida.py:223`) → recompute → **F** → CelulaDia, se lavra humana → fechos **P**. Julgamentos por signal podem intercalar-se (`app/ponto/services/veredito_celula.py:367`, `484`, `490`, `498`, `524`, `236`, `241`). | `veredito_celula.py:365`, por dia da view (`app/ponto/views.py:3566`). | Parcial. Empresa e situação relidas, célula e marcos consultados depois de C (`371`, `384`, `app/chamados/services/trava_do_colaborador.py:146–151`). | Outbox/M, trilha dentro do atomic (`532`). | `empresa_relida_na_instancia`, tranca do dia (`371–374`). | Pessoa (`app/ponto/views.py:3518`, `3567`). |
+| View `veredito_celula_view`, `faltou/justificado` | Colaborador → Ausencia existente (`select_for_update`, `app/ponto/services/ausencia.py:541`, `549`, `562`) ou criação → signal **I/J** → **F** → CelulaDia e **P** condicionais (`veredito_celula.py:367`, `505`, `524`). | `veredito_celula.py:365`, `ausencia.py:499`. | Parcial. Empresa/situação e marcos relidos. Ausência existente consultada sob trava (`ausencia.py:541–563`). | Outbox/M e trilha. | `empresa_relida_na_instancia`; `_travar_donos` reconhece C preexistente e evita adquirir Empresa depois dele (`ausencia.py:120–125`). | Pessoa (`app/ponto/views.py:3567`). |
+| Serviço público `veredito_celula` | Mesmas sequências dos dois ramos anteriores, conforme veredito (`349`, `385`, `499`). | `365`. | Parcial (`371`, `384`). | Outbox/M e trilha (`532`). | `empresa_relida_na_instancia`. Guarda de tranca e motivo condicionada a `motivo is not None` (`372–383`). | Chamador humano ou interno (`app/ponto/views.py:3567`, `app/ponto/services/declarar_dia.py:215`). |
+| View `veredito_celula_view`, ação de horário | Colaborador → escritores de validação, correção, recusa, encerramento ou justificativa (`veredito_celula.py:260`, `289`, `300`, `305`, `310`, `333`, `345`). Ordem terminal completa [nao verificado]. | `veredito_celula.py:259`. | Parcial. Relê Empresa/situação, pergunta e justificativa após C (`261`, `269`, `322`). | Nota no encerramento (`293`). Outros efeitos [nao verificado]. | `empresa_relida_na_instancia`, tranca e competência entregue (`261–267`), validação de pergunta viva (`278`). | Pessoa (`app/ponto/views.py:3535–3551`). |
+| Serviço público `resolver_horario` | Mesma sequência da ação de horário acima (`veredito_celula.py:249–346`). | `259`. | Parcial. | Conforme escritor despachado [nao verificado]. | Guardas em `261–279`, `322–329`. | Chamado pela view (`app/ponto/views.py:3551`). |
+| `fechar_o_fio_do_dia` | **F** → fechamento das perguntas → CelulaDia, se recebe veredito → transição dos chamados, eventualmente **P** (`veredito_celula.py:193`, `200`, `218`, `236`, `241`). | Atomic do chamador exigido pela trava (`app/chamados/models.py:3290`). | Parcial. Consulta candidatas após C e relê vivos após fechar perguntas (`195`, `199`, `208`, `240`), sem reler cadastro completo do colaborador. | Nota e lavra dentro do ato (`233–244`); outbox/M e P condicionais. | Trava explícita de C e `pergunta_viva` sob trava (`193`, `208`). | Serviço chamado pelo Resolver, declaração e validação (`524`, `app/ponto/services/declarar_dia.py:206`, `app/chamados/services/validacao.py:571`). |
+| `declarar_dia`, falta | Colaborador → Ausencia → sequência de veredito e **F/P** (`app/ponto/services/declarar_dia.py:215`). | `veredito_celula.py:365`. | Parcial. Pré-checagem do lote antes da escrita (`declarar_dia.py:160`); veredito relê Empresa/situação. | Outbox/M e trilha. | Guardas do veredito, com `motivo` omitido (`215–216`). | Serviço de declaração. Chamador HTTP/API de falta [nao verificado]. |
+| `declarar_dia`, folga | Colaborador → FolgaDia por `get_or_create` → relavra da grade → **F/P** (`declarar_dia.py:190–206`, `app/escala/folgas.py:356–360`). Trava FK do vínculo e travas da regeneração [nao verificado]. | `declarar_dia.py:188`, `app/escala/folgas.py:353`. | Parcial. Vínculo escolhido antes da trava (`declarar_dia.py:182`). | Escrita de folga e fecho do fio no mesmo atomic (`188–209`); efeitos da relavra condicionais. | Veto de precedência (`app/escala/folgas.py:354`), trava C e guardas do fio. | Serviço chamado pela validação (`app/chamados/services/validacao.py:596`). |
+| Validação de resposta indicando folga | Colaborador → Disputa → Chamado → carimbo de Pergunta → `fechar_o_fio_do_dia`, quando já folga. Caso contrário, carimbo seguido de `declarar_dia` e relavra (`app/chamados/services/validacao.py:555–571`, `589–604`). | `validacao.py:556`, `589`. | Parcial. Teste de folga anterior à aquisição de C (`555`). | Fecho e eventual P no ato; trilha em `572` ou `605`. | `trava_na_ordem`, universo de abertas (`560–562`, `592–594`). | Validação humana ou automática [nao verificado quanto aos chamadores desta função]. |
+
+Os nomes abreviados `cartorio.py` e `veredito_celula.py` na tabela remetem aos dois arquivos de `app/ponto/services/` definidos no escopo.
+
+## 2. Pares com ordem invertida
+
+### A. Empresa × Colaborador
+
+| Porta A | Porta B | Situação |
+|---|---|---|
+| `julgar_celula` ordinário, Empresa → Colaborador (`cartorio.py:1093–1100`). | `julgar_colab` direto, com Colaborador já adquirido pelo chamador ou por fecho anterior, seguido de aquisição tardia de Empresa (`cartorio.py:1080`, `1067–1076`, `1422`, `1872`). | Inversão condicional. O tratamento de `ordem_inversa` depende da seleção unitária. Confirmar os chamadores que mantêm C ao entrar no lote direto. Concorrência efetiva em produção [nao verificado]. |
+| `julgar_celula` ordinário, Empresa → Colaborador (`1093–1100`). | `veredito_celula` e `resolver_horario` começam por Colaborador (`veredito_celula.py:367`, `260`). | A sequência inversa completa C → Empresa não está demonstrada por essas duas portas. A lavra unitária detecta a situação (`cartorio.py:2449`), e a criação de ausência evita aquisição tardia de Empresa (`app/ponto/services/ausencia.py:122`). Demais subchamadas [nao verificado]. |
+
+### B. Colaborador × CelulaDia
+
+| Porta A | Porta B | Situação |
+|---|---|---|
+| `processar_cartorio`, Colaborador → UPDATE CelulaDia (`cartorio.py:1100`, `2235`, `app/ponto/portas/celula.py:1564`). | `celula_veredito_velho`, possível UPDATE CelulaDia → Colaborador em fechamento posterior à lavra, dentro do atomic externo (`app/ponto/management/commands/celula_veredito_velho.py:155`, `172`; `cartorio.py:1125–1139`, `2235`). | Caminho candidato à inversão. Depende de alcançar escrita de célula sem aquisição anterior de C e depois alcançar o fecho. Execução concorrente em produção [nao verificado]. |
+| `julgar_celula`, Colaborador → CelulaDia (`cartorio.py:1100`, `2235`). | Reescrita da grade → julgamento síncrono (`app/ponto/portas/celula.py:356`, `547`). | A reescrita pode anteceder o julgamento. Falta certificar a trava de C na entrada de cada reescritor e a duração do atomic. Inversão efetiva [nao verificado]. |
+
+### C. ContadorPauta × Pauta
+
+No agrupador do fechamento recusado, a ordem demonstrada é ContadorPauta → advisory por âncora → Pauta → atualização do contador já adquirido (`app/chamados/services/fecho_runtime.py:130–141`, `app/pautas/services.py:203–211`, `375`, `392`).
+
+O confronto com chamadores diretos de `escrever`, que faz INSERT Pauta antes de `lavrar` o contador, depende da leitura dos demais escritores de Pauta e das FKs. Uma inversão conflitante entre as mesma
+
+[truncado em 20000 de 30627 caracteres]
+
+## 20/12 16:48 · sessao f55f057c2b4c · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar teste e mutante | onde: app/ponto/tests/test_tela_gestao_he_filtros.py:397
+
+### D1 — Correção
+
+```diff
+diff --git a/app/ponto/tests/test_tela_gestao_he_filtros.py b/app/ponto/tests/test_tela_gestao_he_filtros.py
+--- a/app/ponto/tests/test_tela_gestao_he_filtros.py
++++ b/app/ponto/tests/test_tela_gestao_he_filtros.py
+@@ -394,5 +394,5 @@
+         ExportacaoDominio.registrar(self.emp, 8, 2026, self.admin, '08.txt', 'TXT\n')
+         relatorios = self.client.get(reverse('relatorios:index'))
+         self.assertContains(relatorios, f'href="{reverse("ponto:gestao_he")}"')
+-        self.assertContains(relatorios, 'As competências corrente e anterior já foram entregues.')
++        self.assertContains(relatorios, 'As competências corrente e anterior já foram pagas.')
+         self.assertNotContains(relatorios, 'Nenhum dia sem decisão')
+```
+
+Preservadas a exigência da frase completa e a asserção negativa da linha 398.
+
+### D2 — Censo literal
+
+Busca executada em `app/`:
+
+```bash
+rg -n -F 'As competências corrente e anterior já foram entregues.' .
+```
+
+- Antes da cura: uma ocorrência, `app/ponto/tests/test_tela_gestao_he_filtros.py:397`.
+- Depois da cura: zero ocorrências.
+
+### D3 — Prova
+
+- `ast.parse` com `PYTHONDONTWRITEBYTECODE=1`: OK.
+- `git diff --check`: OK.
+- Diff restrito a uma substituição na linha 397 de `app/ponto/tests/test_tela_gestao_he_filtros.py`.
+
+### Mutante de produção
+
+Restaurar a expressão antiga no template. Bloco conferido com `git apply --check`.
+
+```diff
+diff --git a/app/templates/relatorios/index.html b/app/templates/relatorios/index.html
+--- a/app/templates/relatorios/index.html
++++ b/app/templates/relatorios/index.html
+@@ -126,7 +126,7 @@
+             {% for recorte in he.recortes %}
+               {% if recorte.pendentes %}<br><b style="color:#b91c1c;">{{ recorte.pendentes }} dia(s) sem decisão</b> em {{ recorte.rotulo }}{% endif %}
+             {% endfor %}
+-          {% elif he.todas_pagas %}<br>As competências corrente e anterior já foram pagas.
++          {% elif he.todas_pagas %}<br>As competências corrente e anterior já foram entregues.
+           {% elif he.tem_retrato %}<br><b style="color:#166534;">Nenhum dia sem decisão</b> nos retratos das competências ainda não pagas.{% endif %}
+           {% if he and he.sem_retrato %}<br><span style="color:#92400e;">Não lavrado ainda:
+             {{ he.sem_retrato|join:", " }}</span> — isto não é zero pendência.{% endif %}
+```
+
+**Teste que deve cair:** `GestaoHEFiltrosTest.test_RED_relatorios_limita_o_zero_ao_retrato_da_competencia_nao_entregue`, na asserção literal da linha 397. [nao verificado]
+
+**Execução:** GREEN, morte do mutante e suíte inteira [nao verificado]. Certificação a cargo do Code e do verificador. [nao verificado]
 
 ## 20/12 16:47 · sessao 122b249c5be6 · MAPA-TRAVAS · leitura · origem=Code
 
@@ -1383,56 +1528,4 @@ Arquivos com sed a-l: alertar_disputas_pendentes, alertar_justificativas_sla, ap
 
 Sem sed: ausência_bloqueante_sem_fim, ausencias_sem_efeito_na_celula, batidas_retratadas_por_humano, bordas_realizado, carimbo_gravado, censo_col900, checklist_golive, diff_col900, diff_espelho_alimentacao, diff_passivo_s84, dna_x_batida_real, e6_oraculo, e6_piso_autopsia, esmeril_espelho, faltas_de_hoje_sem_cobranca, furos_sem_cobranca_viva, furos_vetados_por_regua, lavrar_abriu_nao_bateu, __init__. Todos foram incluídos na busca inicial rg, cobertura semântica incompleta.
 
-## 20/12 16:23 · sessao b4a8f8196e89 · - · - · origem=Ronald (tmux)
-
-**Fechamento — leitura parcial, com teto de três comandos atingido.** Referências `F` correspondem a `app/ponto/services/fechamento.py`.
-
-| Porta | Ordem das travas | Atomic | Releitura | Efeitos | Guarda | Origem |
-|---|---|---|---|---|---|---|
-| `recalcular_fechamento_mes` | Na competência guardada, Empresa (F:1127) → Colaborador (F:1132) → FechamentoMensal (F:1192 ou F:1198, F:1405). Fora desse ramo, mensal (F:1106,1192,1198,1405). FK [nao verificado]. | F:1104,1191 | Parcial: empresa_id (F:1133-1138), insumos carregados antes (F:771,840,859-877,890-901). | Pauta DP no mesmo atomic, conforme F:677-681. Ordem ContadorPauta [nao verificado]. | `ordem_travas`, `competencia_entregue`, `empresa_alterada` (F:1112-1138). | Serviço |
-| `recalcular_por_evento`, serializado | Empresa → Colaborador (F:2324-2325) → núcleo acima (F:2263). | F:2322 | Sim, quanto ao colaborador/empresa (F:2326-2328). | `on_commit` (F:2280-2287). | Repetição se empresa mudou (F:2327-2328). | Batida/célula (F:2217). |
-| `recalcular_por_evento`, comum | Núcleo acima (F:2249-2264). | F:1104 | Parcial no núcleo, competência derivada antes da trava usando objeto recebido (F:2249-2254). | `on_commit` (F:2284). | Núcleo; falha capturada (F:2273-2277). | HE (app/ponto/portas/he.py:250), folga aceita (app/chamados/services/validacao.py:636). |
-| `recalcular_por_evento`, `no_atomic_do_ato` | Núcleo (F:2228-2230). | Atomic do chamador [nao verificado]. | Competência do objeto recebido (F:2227). | Imediato, erro propagado (F:2230-2235). | Núcleo. | Serviço. |
-| `recalcular_na_revisao` | Empresa → Colaborador → Batida, segundo contrato documentado (F:2337-2340), depois mensal (F:2357). | Chamador (F:2335-2340). | Sim, F:2349-2350. | Mesmo atomic (F:2339-2340). | Competência exportada (F:2354). | Admin (F:2340). |
-| `invalidar_previsto` | UPDATE FechamentoMensal (F:2019). | F:2014. | Não demonstrada. | [nao verificado] | Guarda de competência sem atomicidade com primeira entrega TXT (F:2010,2017). | Signal de escala (app/escala/signals.py:137-151). |
-| `invalidar_fechamento` | UPDATE FechamentoMensal (F:2069). | F:2057,2060. | Competência calculada do objeto recebido (F:1976,2058). | Captura falha (F:2076-2080). | Guarda de competência (F:2061); sem atomicidade com primeira entrega (F:2041). | Serviço chamado por ausência, justificativa, célula e view. |
-| `restaurar_fechamento` | FechamentoMensal S4U `of=self` (F:1741) → UPDATE (F:1749). | F:1739 | [nao verificado] | [nao verificado] | [nao verificado] | Comandos. |
-| `reabrir_lote` | UPDATE FechamentoMensal (F:1666). | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | View (app/ponto/views.py:1449). |
-| `reabrir` | Save FechamentoMensal (F:1674). | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | Serviço. |
-| `_repor_previsto_da_regen` | UPDATE FechamentoMensal (F:1695). | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | Serviço interno. |
-| `aprovar_lote` / `aprovar` | Mensal referenciado (F:1646). Operação exata [nao verificado]. | F:1650 | [nao verificado] | [nao verificado] | [nao verificado] | Views (app/ponto/views.py:1388, app/folha/views.py:243). |
-| `trancar_periodo` | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | app/ponto/views.py:1393, F:1759. |
-| `reabrir_periodo` | UPDATE FechamentoMensal (F:1808-1811), outras travas [nao verificado]. | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | app/ponto/views.py:1569, F:1791. |
-| `apagar_em_ensaio` | DELETE FechamentoMensal (F:2181). | [nao verificado] | [nao verificado] | [nao verificado] | Banco de ensaio (F:2179-2180). | Comando. |
-
-A possível inconsistência principal é apurar com posto, escala, célula e corte carregados antes da trava, verificando somente se `empresa_id` permanece igual (F:771,840,859-895,1133-1138). Isso pode materializar horas divergentes (F:1215-1220). Ocorrência ou dinheiro efetivamente exportado por essa corrida [nao verificado].
-
-`exigir_colaboradores_travados` encontra Colaborador explicitamente adquirido em F:2325 e F:1132, este último apenas no ramo guardado. Para escritores que somente atualizam mensal (F:1666,1674,1741,2019,2069), a precondição não foi comprovada. A batida agenda o recálculo em `on_commit`, capturando inclusive falha no agendamento (F:2273-2287).
-
-Chamadas localizadas, com corpo parcial ou indisponível devido ao teto:
-
-- `app/ponto/views.py:1278,1388,1393,1449,1569,1797`; `app/folha/views.py:203,243`.
-- `app/ponto/portas/celula.py:132,1411,1577`; `app/ponto/portas/he.py:250,549`; `app/ponto/portas/regen_exportada.py:286`.
-- `app/ponto/registro_batida.py:276,419,446`; `app/escala/folgas.py:788,839`; `app/escala/signals.py:146`.
-- `app/chamados/reconciliador.py:1760`; `app/chamados/services/validacao.py:636,820`; `app/chamados/services/foto_e4b.py:78`.
-- `app/ponto/services/ausencia.py:273`; `app/ponto/services/justificativa.py:406,737`.
-- Comando principal `app/ponto/management/commands/recalcular_fechamento.py:121-132`, somente `--apply` escreve, e foto JSON posterior (133-146).
-- Demais comandos localizados em `app/ponto/management/commands/`: `aplicar_09_corte_b.py:230,249,296`, `aplicar_09_he_intra.py:147`, `lavrar_dias_pagos.py:108`, `folga_que_sumiu.py:70`, `apurar_furo_da_exportada.py:111`, `celula_veredito_velho.py:176`, `plano_b_no_dinheiro.py:110`, `diff_reclassificar_partido.py:194,256,285`, `medir_p95_juiz_unico.py:62`, `desvio_o68b.py:94,197`; `app/folha/management/commands/simular_folha.py:123,130`. Contextos adicionais, recorrência cron e ordem de travas anteriores à chamada [nao verificado].
-
-As lacunas não permitem comprovar inversão completa em produção neste recorte. Foram lidos trechos de `fechamento.py`, chamadas de views, registro de batida, portas HE/célula, signals e comando de recálculo. Os corpos restantes, a cadeia interna de Pauta/ContadorPauta, FKs e os atomic dos demais chamadores ficaram [nao verificado].
-
-## 20/12 16:23 · sessao 0882cd84b55d · - · - · origem=Ronald (tmux)
-
-Leitura de `app/ponto/services/ausencia.py` concluída em três comandos, com 17 portas de serviço identificadas e seus chamadores encaminhados à consolidação.
-
-Achados principais:
-
-- A Empresa é travada condicionalmente, antes do Colaborador, quando nenhum Colaborador está anteriormente travado. `app/ponto/services/ausencia.py:115-125`.
-- A alteração de uma ausência existente relê a linha sob `select_for_update(of=('self',))`, conferindo seu colaborador. `app/ponto/services/ausencia.py:128-142`.
-- A criação deriva `data_fim` antes das travas e posteriormente relê a admissibilidade do tipo sob `FOR SHARE`. `app/ponto/services/ausencia.py:462,499-509,541-563,91-103`.
-- O espelhamento de férias calcula a janela desejada antes de travar os donos. `app/ponto/services/ausencia.py:1608-1626`.
-- Backfill e reversão de origem das férias possuem caminhos próprios, sem aquisição explícita da trava de Colaborador. `app/ponto/services/ausencia.py:1935-1964,1983-1986`.
-
-A ordem integral dos chamadores externos, os bloqueios efetivos em produção e a aquisição efetiva das travas de FK permanecem [nao verificado].
-
-_5776 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5778 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
