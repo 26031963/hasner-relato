@@ -1535,6 +1535,16 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 14:59 colhido O50-CELULA-APOS-DESLIGAMENTO diff_c15/r.rc (14:58 rc=3): nao aberto, esperava o verificador
 - 14:59 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: verif_c15a, b, c, d -> Codex (as 21 perguntas em quatro partes); diff_c15b encadeado, so abre com bloqueia 0 nas quatro
 - 14:59 colhido BUG-ORFAO-COM-PAR medida_rd1/r.rc (14:57 rc=0): 59 perguntas com a saida ja registrada, 31 colabs, 59 dias; 14 colabs na comp 09 ja entregue (dinheiro errado exportado nao verificado); 1 das 59 a porta da lampada ja encerra. DECIDIDO PELA LEI ENTRADA-DE-OBRA (4): fatia k/N da DIA-DA-BATIDA-JUIZ-UNICO | contestavel. Contrato e REDs na secao 6 do laudo
+- 15:05 aval MAPA-TRAVAS-ABRE-2012-1510 recebido (logs/AVAIS-2012/mapa_travas_abre_2012_1510.txt): em conferencia no Codex antes de registrar; nada aberto ainda
+- 15:05 DESPACHO MAPA-TRAVAS: conferencia do aval -> Codex
+- 15:05 colhido BO-ROTULO-FILA-DO-LAUDO-J1 construtor_rd2/r.rc (15:02 rc=0): diff lido, so a linha com mais de um dono muda; commitada na copia em 2d284674b
+- 15:05 DESPACHO BO-ROTULO-FILA-DO-LAUDO-J1: recorte_rd2 e volta_rd2 -> pista | verif_rd2 -> Codex, encadeado; pouso so depois da cj5
+- 15:05 colhido FILA-LIVRE roda_hj068_b/r.rc (15:01 rc=1): partes 1 e 2 e o previsto completos; a parte 0 caiu porque as tres sondas criaram o arquivo de credencial ao mesmo tempo. Refeita sozinha em roda_hj068_c, na fila da trava
+- 15:07 colhido INTERVALO-PRE-ASSINALADO-CONTRATO laco_f21c/r.rc (15:04 rc=0): continuar. A impressao da ata sem a duracao cadastrada (D) e a resposta do intervalo recusada na batida (M) nascem da obra e se curam na f21d; a hora extra noturna do credito aberto (H) ja existe na main e se mede antes de qualquer toque no motor
+- 15:07 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: f21d (D, M e a prova da fila 1, sem motor) -> Codex construtor | medida de H, D e M nas competencias 10, 11 e 12 -> sombra, depois da bateria da cj5
+- 15:07 PUXADA INTERVALO-PRE-ASSINALADO-CONTRATO -> vaga 1; RC1-6-EXPORT-FILTRO-NO-JUIZ segue atras da INTERVALO e da COMPETENCIA-PAGA (folha/export.py em comum)
+- 15:07 colhido O50-CELULA-APOS-DESLIGAMENTO verif_c15b/r.rc (15:06 rc=0): bloqueia 3: regenerador sem trava x desligamento simultaneo, ordem das travas em lote, gerador ordinario em competencia entregue (este ja existia na base)
+- 15:07 colhido O50-CELULA-APOS-DESLIGAMENTO verif_c15c/r.rc (15:05 rc=0): bloqueia 3: celula pos-demissao pode virar folga trabalhada paga, pode tirar a folga legitima anterior da rubrica, e o aviso do wizard da motivo errado. O laco por classe abre com as partes a e d
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
