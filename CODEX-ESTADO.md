@@ -1,7 +1,338 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:40** · publicado em **20/12/2026 06:39** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:46** · publicado em **20/12/2026 06:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:46 · sessao bb35d9b06a6f · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: redesenhar | proximo: medir os sete bloqueios na sombra e fechar o contrato de consumo da decisao do juiz | onde: app/docs/CORTES.md:717,767
+
+## 1. Decisão do LAÇO
+
+**DECIDIDO PELA LEI-AKITA 1, 2 e 4 e pelo corte INTERVALO-REFATORA-NO-JUIZ-1812-1615: redesenhar o consumo da decisão existente | contestável.** A decisão técnica está fundamentada. A condição quantitativa exigida pelo LAÇO permanece [nao verificado]. `CLAUDE.md:10–19,212–218`, `app/docs/CORTES.md:717,767`.
+
+O LAÇO disparou corretamente. A f19 registrou cinco bloqueios e a f20d registrou sete, mantendo `app/ponto/calculador/regras.py` como primeiro arquivo do `onde:`. Fonte: `x_2_verif_f19.md:1`, `x_1_verif_f20d.md:1`, `CLAUDE.md:212–218`.
+
+A f20d fechou casos específicos da f19, mas deixou caminhos que continuam tomando decisões financeiras próprias ou aplicando parcialmente as fronteiras do cartório. `app/ponto/calculador/regras.py:846,891,911`, `app/ponto/services/cartorio.py:1435,1714`, `app/ponto/motor_calculo_v2.py:3891`.
+
+**Limite da comparação com a main:** a cópia não contém os metadados Git necessários para consultar integralmente `f147537622be`. O delta x_3 compara voltas da obra. As atribuições à main abaixo distinguem o comportamento histórico documentado daquilo que permanece [nao verificado].
+
+## 2. Julgamento dos sete bloqueios
+
+### B1 — Intra da folga trabalhada
+
+**CONFIRMA.**
+
+- **Produtor:** fechamento mensal, comercial 6x1, jornada cadastrada 07–15, sem intervalo declarado, célula de folga em feriado, batidas E17:00/S18:30/E22:00/S05:00 D+1. A montagem PR3 já contém essa geometria. O teste substitui a assinatura do esmeril para estabelecer a escala certa. `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:215–270,310–314`.
+- **Conta:** períodos de 90 e 420 minutos, vão de 210 minutos, T510, intra do motor 60. O ramo financeiro da folga recalcula a intra usando a pausa agregada e afirma zero. Retorna antes do consumo da valoração por período. `app/ponto/calculador/regras.py:802–853,891`.
+- **Main:** o cálculo agregado já existia na f19 e sobreviveu à f20d. Sua presença exata em `f147537622be` [nao verificado].
+- **PRINCÍPIO:** bloqueia por divergência financeira lavrável. O motor publica intra60 e a versão oráculo de `DiaPago` pode receber zero. A exportação continua consumindo a versão motor. Dinheiro efetivamente pago incorretamente [nao verificado]. `app/ponto/services/dia_pago.py:240,354–362`, `app/ponto/services/fechamento.py:1510–1543`.
+
+### B2 — HE multipar do 12x36
+
+**CONFIRMA.**
+
+- **Produtor:** 12x36 07–19, intervalo por duração60, flag falsa, janela de HE desligada, célula de trabalho. Variante do RED com E07:30/S17:30/E18:40/S21:10. `app/ponto/tests/test_intervalo_regressoes_f17.py:29–53`, `app/ponto/tests/test_intervalo_regressoes_f20.py:127–134`.
+- **Conta:** T600 + 150 = 750, déficit60, referência financeira720. O motor julga a HE de cada período e afirma zero. O oráculo e a releitura aplicam 750 − 720 = 30 ao agregado diário. `app/ponto/motor_calculo_v2.py:2195–2210`, `app/ponto/calculador/regras.py:903–916`, `app/ponto/calculador/periodo.py:880–889`.
+- **Main:** a HE por período é o comportamento histórico que o recorte da obra manda preservar. A divergência específica dos três leitores na main [nao verificado]. `app/docs/CORTES.md:713`, `app/docs/BACKLOG.md:2903`.
+- **PRINCÍPIO:** bloqueia pela HE50 afirmada indevidamente na versão oráculo. A releitura apresenta a mesma divergência, mas seu escritor monetário de produção permanece [nao verificado]. `app/ponto/services/dia_pago.py:354–362`, `app/ponto/calculador/periodo.py:775,880–889`.
+
+### B3 — Identidade escalar perdida pelos leitores do lastro
+
+**CONFIRMA.**
+
+- **Produtor:** cadastro 07–16, duração60, E07/S16, duas perguntas escalares. Posteriormente entram S12:40/E13:40, diante das respostas 12:00/13:00. As testemunhas existem e as perguntas continuam vivas pela divergência de 40 minutos. `app/ponto/tests/test_intervalo_regressoes_f17.py:218–243`, `app/ponto/tests/test_intervalo_regressoes_f20.py:274–298`.
+- **Defeito:** `marcos_acesos` reconhece as identidades. `_marcos_cobrados` elimina as duas porque `hora=None`. O vigia registra `sem_marco` e a nota de um fechamento bem-sucedido pode sair sem os horários que fundamentaram a decisão. `app/ponto/services/lastro.py:76–81,184–225,347–359,445–467,525`.
+- **Outro leitor:** o relatório diário da frota representa as faltas escalares como `S None` e `E None`. `app/relatorios/dia_da_frota.py:23–25,58–64`.
+- **Main:** o filtro por horário nominal é histórico. A incompatibilidade com as identidades escalares nasce da obra, que introduziu `intervalo_duracao` com `hora=None`. `app/ponto/juiz_batida.py:267–278`, `app/ponto/services/lastro.py:76–81`.
+- **PRINCÍPIO:** bloqueia por regressão de representação e perda silenciosa do fundamento da nota persistida. Dinheiro incorreto ou fechamento indevido de pergunta pelo contraexemplo apresentado [nao verificado]. `CLAUDE.md:162–167`, `app/ponto/services/lastro.py:463–467`.
+
+### B4 — Versão 6 relavra competência entregue
+
+**CONFIRMA.**
+
+- **Produtor:** competência 11 entregue, cadastro fixo 07–16, E07/S12/E13/S16, ata nominal completa anteriormente julgada. A mesma abertura existe no ramo sem adesão. `app/ponto/services/cartorio.py:1498–1520,1664–1687`.
+- **Defeito:** a versão 6 entra na impressão. A proteção da entrega está condicionada à presença de uma identidade especial anterior, de ponta sem par ou de identidade escalar nova. A ata nominal atravessa essas guardas e alcança `carimbar`. `app/ponto/services/cartorio.py:162–165,535,1435–1439,1681,1727,2275`.
+- **Main:** a relavratura de competências entregues pelo mecanismo de versão é anterior à obra e foi prevista pela O219 e pela L-113. O alcance específico do bump 6 nasce desta obra. `app/docs/BACKLOG.md:1374`, `app/docs/LEIS.md:160`, `app/ponto/services/cartorio.py:165`.
+- **PRINCÍPIO:** bloqueia por movimento de ata de competência entregue, contrariando o PRONTO específico da INTERVALO. A passagem chega ao escritor de impressão, `julgada_em` e insumos. Movimento do TXT ou de dinheiro já exportado [nao verificado]. `app/docs/CORTES.md:767`, `app/ponto/portas/celula.py:1827`.
+
+### B5 — Publicação escalar anterior ao horizonte
+
+**CONFIRMA.**
+
+- **Produtor:** dia 14/10, competência 10, cadastro 07–16, duração60, E07 seguida de inclusão posterior da S16. O fato novo modifica a impressão. `app/ponto/services/cartorio.py:390–436,1664–1687`.
+- **Conta:** presença540, desconto60, previsto480, duas identidades escalares novas. O dia responde pela versão 4 e pode receber publicação da regra escalar. `app/escala/utils.py:2495`, `app/ponto/juiz_batida.py:835–845`, `app/ponto/services/cartorio.py:1714–1736`.
+- **Main:** a publicação escalar pertence à obra. A f19 já utilizava o horizonte de emissão. A declaração posterior da versão 6 tornou explícita a incompatibilidade temporal. `x_3_delta_f20.patch`, `app/ponto/services/cartorio.py:162–165,1714`.
+- **PRINCÍPIO:** bloqueia por regressão temporal da ata e das perguntas. A L-124 permite rejulgar por fato novo usando a regra aplicável à competência. `app/docs/LEIS.md:147`, `app/ponto/services/cartorio.py:291–310`. Dano financeiro ou irreversibilidade efetiva [nao verificado].
+
+### B6 — HE comercial com previsto zero
+
+**CONFIRMA.**
+
+- **Produtor:** comercial 07–12, intervalo por duração300, dia de trabalho, janela desligada, E07/S13. A porta cadastral admite a igualdade entre duração e jornada. `app/escala/models.py:109,594–610,625–649`, `app/escala/services/cadastro_tipo.py:240–249`.
+- **Conta:** P = 300 − 300 = 0, presença360, desconto300, trabalhado60, déficit0. O motor mensal usa a referência comercial zero e afirma HE60. Oráculo e releitura afirmam HE0. `app/ponto/juiz_batida.py:262–264,342–367,920–945`, `app/ponto/motor_calculo_v2.py:3881–3905`, `app/ponto/calculador/regras.py:906`, `app/ponto/calculador/periodo.py:884`.
+- **Main:** a dedução escalar capaz de produzir esse previsto zero nasce da obra. O comportamento financeiro exato da main para essas mesmas batidas [nao verificado]. `x_5_previsto_c12.md`, `app/escala/utils.py:2495`.
+- **PRINCÍPIO:** bloqueia por atingir diretamente a HE do motor e o mensal que alimenta a folha. É o bloqueio financeiro mais direto entre os sete. `app/ponto/services/fechamento.py:1422–1430`. Pagamento efetivo [nao verificado].
+
+### B7 — Valoração anterior ao bloqueio L-097 reaparece
+
+**CONFIRMA.**
+
+- **Produtor:** mesmo cadastro do B6, em feriado, célula de trabalho, janela ativa, sem recorte de saída e sem autorização. O ramo de feriado fora da folga admite o bloqueio total. `app/ponto/motor_calculo_v2.py:1650–1693`.
+- **Conta:** a decisão inicial contém T60 e desconto300. O motor zera as rubricas e colapsa o segmento. A alimentação do oráculo conserva a decisão anterior e volta a valorá-la sobre zero minutos de presença. Resultado T−300. `app/ponto/motor_calculo_v2.py:1693–1712`, `app/ponto/calculador/alimentacao.py:106–108,168–175,581–589,635–646`, `app/ponto/calculador/periodo.py:354–358`.
+- **Main:** o bloqueio e o colapso são históricos. A incompatibilidade com a decisão escalar transportada nasce da obra. `app/ponto/motor_calculo_v2.py:1693–1712`, `app/ponto/calculador/alimentacao.py:635–646`.
+- **PRINCÍPIO:** bloqueia por corrupção potencial da rubrica trabalhada na versão oráculo. O modelo admite o número negativo e a porta pode inseri-lo se as demais rubricas passarem pela guarda de procedência. Persistência efetiva [nao verificado]. `app/ponto/models.py:331,386–391`, `app/ponto/services/dia_pago.py:343–391`.
+
+## 3. Causas comuns
+
+Identifico **quatro mecanismos causais, dos quais dois são compartilhados**.
+
+| Causa | Bloqueios | Evidência |
+|---|---|---|
+| Contrato financeiro consumido parcialmente, com derivações próprias nos leitores | 1, 2 e 6 | `app/ponto/calculador/regras.py:846,911`, `app/ponto/motor_calculo_v2.py:3891` |
+| Fronteiras temporais aplicadas parcialmente | 4 e 5 | `app/ponto/services/cartorio.py:1435,1714` |
+| Leitor que elimina a identidade escalar | 3 | `app/ponto/services/lastro.py:76–81` |
+| Valoração anterior ao bloqueio utilizada como contribuição pagável | 7 | `app/ponto/calculador/alimentacao.py:639` |
+
+**A derivação paralela sobrevivente é a primeira.** O exemplo mais explícito está em `do_dia`, que possui uma conta de déficit no ramo de folga e outra no caminho normal. A HE agregada do 12x36 constitui a segunda manifestação. `app/ponto/calculador/regras.py:846,891,911`.
+
+Isso contraria diretamente o corte que encerrou a cura de sítio em sítio e concentrou a decisão da pausa em `periodos_do_dia`. `app/docs/CORTES.md:767`, `CLAUDE.md:10–19`.
+
+## 4. Quanto afeta
+
+### Números disponíveis
+
+| Medida informada | Resultado | Relação com os sete bloqueios |
+|---|---:|---|
+| Pausa entre pares no 12x36, competências 10/11/12 | 14/19/11 dias, 4/7/6 colaboradores | Universo de outra obra B2, insuficiente para medir a divergência de HE deste laudo. `x_4_backlog.txt:1`, `app/docs/BACKLOG.md:2141` |
+| Medida original da INTERVALO | 207 dias/74 colaboradores e 93 dias/43 colaboradores | Classes da medida anterior, sem correspondência demonstrada com os atuais B1–B7. `app/docs/BACKLOG.md:2903` |
+| Mudança de previsto | 0/0/160 fechamentos modificados nas competências 10/11/12 | Mede a dedução cadastral da pausa. `x_5_previsto_c12.md`, seção 3 |
+| Magnitude da mudança de previsto em dezembro | −9.905 minutos | Agregado informado, ainda sem decomposição individual. `x_5_previsto_c12.md`, seção 7 |
+| Lacunas de previsto | 9/9/7 | Lacunas de 25 fechamentos, distintas dos sete bloqueios. `x_5_previsto_c12.md`, seção 3 |
+| R1 e R2 na decisão f8 | 365 dias R1, 27 pendentes, 2.853 dias R2 | Universos das respostas autorizadas. `x_7_laco_f8.md`, seção 4 |
+
+Incidência individual dos sete bloqueios nas competências 10, 11 e 12 **[nao verificado]**. Os dados anexados não fornecem as respectivas contagens.
+
+### Predicados de medição
+
+| B | Predicado discriminante | Minutos do contraexemplo |
+|---|---|---:|
+| 1 | Folga multipar, déficit valorado por período, divergência da intra afirmada no ramo de folga | 60 |
+| 2 | 12x36 efetivo, múltiplos períodos fechados, mesma base, referência e intra, divergência de HE pelo agregado | 30 |
+| 3 | Identidade escalar perdida no vigia, na nota ou no relatório | Minutos monetários inaplicáveis |
+| 4 | Ata nominal previamente lavrada e entregue que atravessa a guarda com impressão da versão 6 diferente | Minutos monetários inaplicáveis |
+| 5 | Versão inferior a 6, relavratura candidata que publica identidade escalar nova ou modificada | Minutos monetários inaplicáveis |
+| 6 | Comercial efetivo, dia de trabalho com P0, sem dobra, HE positiva no motor e zero no oráculo | 60 |
+| 7 | Par bloqueado, único período valorado, geometria colapsada, desconto positivo, T0 no motor e T negativo no oráculo | 300 |
+
+Referências dos predicados: `app/ponto/calculador/regras.py:802–916`, `app/ponto/motor_calculo_v2.py:1657–1712,2195,3891`, `app/ponto/services/lastro.py:76–81,347–359`, `app/ponto/services/cartorio.py:1681,1714,1727`.
+
+### Sonda única para a sombra
+
+A sonda abaixo utiliza a leitura devida do fechamento e a própria função de lavratura de `DiaPago`, interceptando em memória suas duas operações finais de persistência. Para o cartório, utiliza `julgar_colab(apply_=False)` com a seleção ordinária do cron. `app/ponto/services/fechamento.py:648–673,746,1389,1510–1543`, `app/ponto/services/dia_pago.py:354–395`, `app/ponto/management/commands/processar_cartorio.py:52–70`.
+
+Nos B3, B4 e B5, `minutos` significa **previsto cadastral dos dias atingidos**, contado uma vez por dia. Nos demais, significa magnitude da divergência financeira em minutos. Uma competência entregue é identificada pelo juiz existente. `app/escala/utils.py:2417`, `app/chamados/services/vigia_fio.py:839–858`.
+
+A comparação do cartório sem a versão 6 isola o efeito do bump. As perguntas candidatas e a lavratura simulada são medidas de alcance. A execução, a persistência efetiva e a comparação integral com o TXT entregue permanecem [nao verificado].
+
+Executar no Django shell da sombra, em PostgreSQL, com a cópia indicada no pedido. A sonda utiliza os pontos de observação específicos desta árvore. Execução [nao verificado].
+
+```python
+import copy
+import io
+import json
+import logging
+import sys
+
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import date
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from chamados.catalogo.furo_modulos import FURO_MODULES
+from chamados.juizes import dia_do_fato
+from chamados.models import ChamadoColaborador, FollowupChamado
+from chamados.services.painel import qs_na_fila
+from chamados.services.vigia_fio import competencia_do_dia_entregue
+from colaboradores.models import Colaborador
+from escala.models import CelulaDia
+from escala.utils import minutos_previstos_do_dia
+from ponto import motor_calculo_v2 as motor
+from ponto.calculador import alimentacao, regras
+from ponto.janelas import janela_atual
+from ponto.management.commands.detectar_ausencias import Command
+from ponto.models import DiaPago
+from ponto.services import cartorio, dia_pago, fechamento, lastro
+from relatorios.dia_da_frota import _faltando
+
+
+ANO = 2026
+MESES = (10, 11, 12)
+agora = timezone.localtime(timezone.now())
+hoje = timezone.localdate(agora)
+EPS = 1e-6
+
+achados = defaultdict(dict)
+lacunas = Counter()
+familias = {}
+entregas = {}
+universo = {}
+observados = set()
+
+
+def competencia(c, d):
+    fim = janela_atual(d, c.empresa)[1]
+    return fim.month if fim.year == ANO else None
+
+
+def diferente(a, b):
+    return abs(a - b) > EPS
+
+
+def registrar(b, c, d, minutos, *marcadores):
+    mes = competencia(c, d)
+    if mes not in MESES:
+        return
+
+    chave = (mes, c.pk, d)
+    item = achados[b].setdefault(chave, {
+        "minutos": minutos,
+        "entregue": bool(competencia_do_dia_entregue(
+            d, c.empresa, memo=entregas)),
+        "marcadores": set(),
+    })
+    item["marcadores"].update(marcadores)
+
+
+def registrar_ata(b, c, d, cel, *marcadores):
+    previsto = minutos_previstos_do_dia(
+        c, d, celulas={(c.pk, d): cel} if cel else {})
+    registrar(b, c, d, previsto, *marcadores)
+
+
+# Observa a classe efetiva que apurou cada período.
+apurar_real = fechamento.apurar_por_fatia
+
+
+def observar_fatia(c, ini, fim, batidas, escalas, celulas,
+                   montar_motor, **kwargs):
+    def montar(*args):
+        m = montar_motor(*args)
+        calcular_real = m.calcular_mes
+
+        def calcular(*a, **kw):
+            r = calcular_real(*a, **kw)
+            for p in r.periodos + r.periodos_ft:
+                familias[id(p)] = type(m)
+            return r
+
+        m.calcular_mes = calcular
+        return m
+
+    return apurar_real(
+        c, ini, fim, batidas, escalas, celulas, montar, **kwargs)
+
+
+def familia(ps, classe, excluir=None):
+    return bool(ps) and all(
+        id(p) in familias
+        and issubclass(familias[id(p)], classe)
+        and (excluir is None
+             or not issubclass(familias[id(p)], excluir))
+        for p in ps
+    )
+
+
+# Projeta as linhas pela porta real, sem DELETE nem INSERT.
+def projetar(c, mes, versao, argumentos, rubricas=None):
+    novas = []
+    with patch.object(
+        DiaPago.objects, "filter",
+        new=lambda *a, **kw: SimpleNamespace(delete=lambda: None)
+    ), patch.object(
+        DiaPago.objects, "bulk_create",
+        new=lambda linhas, **kw: novas.extend(linhas)
+    ):
+        dia_pago.lavrar(
+            c, mes, ANO, versao=versao,
+            rubricas=rubricas, **argumentos)
+    return {linha.data: linha for linha in novas if linha.data}
+
+
+def deficit(p):
+    decisao = p.decisao_intervalo or {}
+    return (decisao.get("valoracao") or decisao).get("deficit")
+
+
+def he_motor(linha):
+    return 60 * (linha.horas_extras_50 + linha.horas_extras_100)
+
+
+def he_oraculo(r):
+    if not {"horas_extras_50", "horas_extras_100"} <= r.valores.keys():
+        return None
+    return 60 * (r.valores["horas_extras_50"]
+                 + r.valores["horas_extras_100"])
+
+
+def medir_financeiro(l, f):
+    c, r, mes = l["colab"], l["resultado"], l["mes"]
+    ini, fim = l["_data_ini"], l["_data_fim"]
+    observados.add((mes, c.pk))
+
+    ins = alimentacao.insumos_do_calculador(
+        c, r, ini, fim, celulas=l["_cels_lote"])
+
+    entradas = {}
+    do_dia_real = regras.do_dia
+
+    def observar_dia(**kw):
+        entradas[kw["dia"]] = kw.copy()
+        return do_dia_real(**kw)
+
+    with patch.object(regras, "do_dia", new=observar_dia):
+        rubricas = alimentacao.rubricas_por_dia(
+            c, r, ini, fim, insumos=ins,
+            celulas=l["_cels_lote"],
+            certa_cache=l["_certa_cache"],
+            tipo_escala=l["tipo_escala"],
+            escala_colaborador=l["esc"],
+            feriados=l["feriados"],
+            particao_ft=(l["_particao_ft"]
+                         if l["feriado_classificado"] else None),
+            feriado_classificado=l["feriado_classificado"],
+            batidas_locais=[
+                timezone.localtime(b.timestamp) for b in l["batidas"]
+            ],
+            dias_com_ausencia_inteira=l["_dias_aus_inteira"])
+
+    args = dict(
+        periodos=r.periodos,
+        ft_certa=l["_ft_certa"],
+        ft_feriado=l["_ft_feriado"],
+        ft_sem_escala=l["_ft_sem_escala"],
+        orfaos_por_dia=l["_orfaos_por_dia"],
+        faltas_por_dia=l["_faltas_por_dia"],
+        atraso_por_dia=l["_atrasos_dia"],
+        credito_por_dia=l["_creditos_dia"],
+        reflexo_dsr=f.horas_reflexo_dsr,
+        banco=f.saldo_banco_horas,
+        abono_por_dia=l["_abono_dia"],
+        previsto_por_dia=l["_prev_dia_m"],
+        realizado_por_dia=l["_real_dia_m"],
+        dia_da_jornada=r.dia_da_jornada,
+        furos_do_motor=l["_furos_afirmaveis"],
+    )
+
+    M = projetar(c, mes, "motor", args)
+    try:
+        O = proje
+
+[truncado em 20000 de 40853 caracteres]
 
 ## 20/12 06:40 · sessao d7e82843a35a · - · - · origem=Ronald (tmux)
 
@@ -1806,152 +2137,4 @@ Preservaria os seguintes intervalos até existir uma prova equivalente por acont
 
 Outros lançamentos manuais, automações externas e a identidade das duas voltas que atingiram o teto são [nao verificado]. A economia efetiva das propostas permanece [nao verificado].
 
-## 20/12 06:04 · sessao 611abff9f316 · SELOS-LENTOS-CENSO-300 · censo · origem=Code
-
-RESUMO: achado | proximo: medir duracao por caso, mutante e lote, discriminando esperas e custo dos processos | onde: bin/tests/test_codex_n_vagas.sh:1279 e :1403
-
-## 1. Mapa dos casos e mutantes
-
-O selo declara **57 casos e 88 mutantes, totalizando 145 unidades**. São 78 tags de mutação distintas, distribuídas em 70 mutantes do wrapper, 13 de `codex_admissao.py` e 5 de `pausar.sh`. Cada mutante executa novamente seu caso inteiro e precisa produzir a falha específica esperada. (`bin/tests/test_codex_n_vagas.sh:112,1255-1258,1282-1369,1383-1411`)
-
-### Grupos de prova
-
-Na tabela, cada caso apresenta entre parênteses **número de mutantes / número de chamadas previstas ao wrapper por execução do caso**, considerando o percurso completo até o fim.
-
-| Grupo | Casos | Mutantes | Casos e chamadas previstas |
-|---|---:|---:|---|
-| Capacidade, configuração e reuso | 8 | 7 | `vagas_n` (3/9), `vagas_n_m6` (1/1), `teto` (1/5), `n_presas` (0/2), `n_mais_1` (1/5), `n_alem` (1/3), `reuso` (0/3), `vagas1` (0/2). `bin/tests/test_codex_n_vagas.sh:398-463,956-969` |
-| Portão por concorrência, saúde e legado | 8 | 16 | `carga` (1/2), `janela` (4/6), `health` (3/5), `health_lento` (4/5), `comum` (0/3), `estado_alheio` (1/2), `portao_vaga1` (1/3), `gemea_so` (2/4). `bin/tests/test_codex_n_vagas.sh:465-495,512-533,1029-1050` |
-| Provisionamento, meta-trava, pausa e censo | 6 | 5 | `vaga_io` (1/4), `provisao` (1/2), `meta_abre` (1/2), `meta_ocupada` (1/1), `pausa_espera` (1/2), `censo_sem_vaga` (0/1). `bin/tests/test_codex_n_vagas.sh:534-587` |
-| Afinidade de CPU | 1 | 4 | `cpuset` (4/4), incluindo leitura e verificador. `bin/tests/test_codex_n_vagas.sh:497-511` |
-| Trilha, projeção, histórico e resultados | 9 | 15 | `trilha` (4/5), `trilha_fecha` (2/2), `publica` (1/1), `estado_leitor` (0/0), `normaliza` (1/3), `fim_motivo` (1/3), `historico` (3/3), `registro_naoreg` (2/4), `fecho_meta` (1/2). `bin/tests/test_codex_n_vagas.sh:588-658,712-798` |
-| Leases, descritores e exclusividade da wt | 7 | 6 | `lease_dono_morto` (1/2), `lease_titular_morto` (1/3), `lease_fds` (0/2), `lease_legado` (0/2), `lease_pid` (0/1), `mesma_wt` (2/5), `gemea_n2` (2/2). `bin/tests/test_codex_n_vagas.sh:660-710,799-836,1052-1068` |
-| Espera, pausa e revalidação M5/M6 | 9 | 22 | `m5_slot` (4/1), `m5_gate_preso` (2/1), `m5_resposta` (2/2), `m6` (7/6), `m5_pz_meta` (1/0), `pz_seq10` (1/0), `pz_soltar_duplo` (1/0), `trava_quebrada` (3/3), `prazo_espera` (1/1). `bin/tests/test_codex_n_vagas.sh:868-955,970-1028,1227-1236` |
-| Morte de processos e proteção da wt | 8 | 12 | `mesma_wt_morte` (1/2), `vaga_inutil` (2/2), `fecho_sem_titular` (1/1), `go_morto` (1/1), `sigpipe` (2/1), `sigterm` (3/1), `coproc_morto` (1/1), `recusa_morte` (1/1). `bin/tests/test_codex_n_vagas.sh:1069-1226` |
-| Encadeamento | 1 | 1 | `enc_limpa` (1/1). Prova a recusa de armar a cadeia quando o hook deixa a wt suja. `bin/tests/test_codex_n_vagas.sh:1237-1254` |
-| **Total** | **57** | **88** | Contagem das listas em `bin/tests/test_codex_n_vagas.sh:1255-1258,1282-1369` |
-
-### Paralelismo
-
-- **Seis lotes paralelos**, cada um com cenário, repositório vivo e shims próprios. A distribuição é dinâmica, por `mkdir` exclusivo na fila de unidades. (`bin/tests/test_codex_n_vagas.sh:108-112,125-149,1275-1279,1417-1423`)
-- Dentro de cada lote, os casos são executados em série, seguidos dos mutantes em série. Um lote pode começar mutantes enquanto outro ainda executa um caso original. (`bin/tests/test_codex_n_vagas.sh:1279,1383-1411`)
-- Dentro dos casos há concorrência deliberada. `_prende` lança um wrapper em segundo plano e aguarda sua chegada ao Codex antes de prosseguir. `_bg` permite interferir na chamada enquanto ela está admitida. Os casos também criam detentores de travas e processos de leitura/escrita em FIFO. (`bin/tests/test_codex_n_vagas.sh:331-342,411-416,602-606,839-854`)
-- `pz_soltar_duplo` executa duas retiradas de pausa simultaneamente, ambas aguardando a meta. (`bin/tests/test_codex_n_vagas.sh:997-1008`)
-- `SO_CASOS` executa somente os casos selecionados, em série, sem mutantes, com veredito próprio. (`bin/tests/test_codex_n_vagas.sh:1259-1264`)
-
-## 2. Onde o tempo pode ir
-
-### 2.1. Volume de processos e operações repetidas
-
-Contagem estática dos percursos completos dos casos, ponderada pela tabela de mutantes. Saídas antecipadas e desvios provocados pela mutação podem alterar a quantidade efetivamente executada.
-
-| Operação | Originais | Mutantes | Total |
-|---|---:|---:|---:|
-| Wrapper via `_roda` | 85 | 175 | 260 |
-| Wrapper via `_prende` | 35 | 44 | 79 |
-| Wrapper via `_bg` | 19 | 62 | 81 |
-| Wrapper direto de leitura/verificador | 2 | 8 | 10 |
-| **Chamadas ao wrapper** | **141** | **289** | **430** |
-| Chamadas a `pausar.sh` | 10 | 19 | 29 |
-
-Fontes da contagem: corpos dos casos em `bin/tests/test_codex_n_vagas.sh:398-1254`, tabela de repetição em `bin/tests/test_codex_n_vagas.sh:1282-1369`.
-
-Outros custos identificáveis:
-
-- **Sete montagens de cenário**, considerando o pai e os seis lotes. Cada montagem cria um Git temporário, commits, arquivos de prova, shims e configuração. (`bin/tests/test_codex_n_vagas.sh:125-197,1417-1418`)
-- **Até 409 criações de worktrees** nos percursos contabilizados, descontadas as chamadas de leitura e as reutilizações explícitas de wt. A limpeza entre unidades conserva as worktrees existentes. Isso faz crescer a listagem consultada pelo wrapper dentro de cada lote. (`bin/tests/test_codex_n_vagas.sh:307-309,325,378-382,807-830,1087`; `bin/codex_pergunta.sh:714-716`)
-- Cada unidade concluída impõe uma limpeza adicional pelo executor da fila. São 145 chamadas de limpeza, além das internas aos casos. Cada limpeza republica a configuração mediante cinco comandos Git quando `_n 2` segue o percurso normal. Estas limpezas externas representam 725 chamadas Git previstas. (`bin/tests/test_codex_n_vagas.sh:183-193,378-382,1279,1403`)
-- Cada mutante restaura três arquivos e lança um Python para aplicar a alteração. São **264 comandos `cp` e 88 lançamentos de Python** previstos apenas na preparação das mutações. (`bin/tests/test_codex_n_vagas.sh:1388-1400`)
-- Há cópia explícita da árvore da wt no cenário de troca de inode de `m6`, uma vez no caso e até sete vezes em suas repetições mutantes. (`bin/tests/test_codex_n_vagas.sh:945-953,1288-1292,1345,1362`)
-- No ramo de leitura de `cpuset`, a primeira chamada que encontra a cópia por hash ausente executa `git archive | tar`, seguido de `chmod -R`. A cópia existente é reutilizada. (`bin/codex_pergunta.sh:928-938`; `bin/tests/test_codex_n_vagas.sh:502-508`)
-
-### 2.2. Custo interno de uma chamada ao wrapper
-
-Uma chamada construtora normal, bem-sucedida, com o primeiro slot livre, percorre aproximadamente **25 invocações Git e 28 lançamentos de Python**, além de comandos auxiliares de shell. A contagem segue os sítios abaixo.
-
-| Custo | Sítios |
-|---|---|
-| Git de identificação do repo, hash e configuração | `bin/codex_pergunta.sh:134,143,616` |
-| Git de registro, topologia e base da wt | `bin/codex_pergunta.sh:714-720,796` |
-| Três inventários da árvore, cada um com quatro consultas Git ordinárias, leitura dos arquivos e cálculo dos blobs | `bin/codex_pergunta.sh:360-425,799,1107,1199` |
-| Git adicional na projeção e revalidação | `bin/codex_pergunta.sh:807,1102,1110-1113` |
-| Pythons de fronteira, universo, censo, titular, projeção, trilha, abertura de arquivos, inventário e preparação do prompt | `bin/codex_pergunta.sh:191,218,248,574,599,619,729,754,799,807-809,836,854,870,900,908,1000,1018,1048,1072-1073,1107,1115,1138,1194-1199,1255` |
-
-Há ainda uma amplificação relevante:
-
-- **Todo Git e Python lançado pelo wrapper passa por um shim Bash**, que percorre os descritores em `/proc` e chama `readlink` para detectar herança indevida de vagas antes de executar o binário real. (`bin/tests/test_codex_n_vagas.sh:198-207,312-318`)
-- `codex_admissao.py` é carregado na consulta `--universo`, no titular e novamente por `importlib` na projeção de abertura. (`bin/codex_pergunta.sh:462-466,619,754,807`; `bin/codex_admissao.py:42-49,310-320`)
-- O `disjuntor.py --censo` do cenário sai pelo caminho falso antes do `exec(compile(...))` que carregaria o módulo real. O wrapper atual chama esse caminho CLI. (`bin/tests/test_codex_n_vagas.sh:136-148`; `bin/codex_pergunta.sh:729`)
-- O cenário prepara uma lista falsa de nomes, mas não copia `raspar_publico.py` para a raiz temporária. A tentativa de raspagem está no percurso do wrapper e tem fallback de pergunta retida. (`bin/tests/test_codex_n_vagas.sh:132-168,297,313`; `bin/codex_pergunta.sh:894-913`)
-
-O custo efetivo de inicialização de processos, Git, importações, descritores, E/S e concorrência pelos vCPU permanece **[nao verificado]**.
-
-### 2.3. Prazos de trava e de protocolo
-
-| Prazo | Onde pode ser consumido |
-|---|---|
-| **30 s** padrão da meta | Admissão, revalidação e fecho. `bin/tests/test_codex_n_vagas.sh:192`; `bin/codex_pergunta.sh:597,747,1099` |
-| **1 s** de meta | `meta_ocupada`, uma execução original e uma mutante. `bin/tests/test_codex_n_vagas.sh:558-565,1310` |
-| **2 s + 2 s** potenciais | Em `m6_meta`, a meta fica presa enquanto se espera o rc. Podem vencer sucessivamente a autorização e a tentativa de fecho. O caso tem sete mutantes. `bin/tests/test_codex_n_vagas.sh:927-929`; `bin/codex_pergunta.sh:597,1099` |
-| **2 s e 8 s** de meta | As duas fases de `fecho_meta`, repetidas pelo mutante correspondente. `bin/tests/test_codex_n_vagas.sh:773-797,1339` |
-| **30 s** | `pausar.sh`, publicação e retirada sob a meta. `bin/pausar.sh:23-30,53,88` |
-| **60 s** | Aquisição de trava pelos detentores artificiais dos casos. `bin/tests/test_codex_n_vagas.sh:411,560,569,776,789` |
-| **1 s por tentativa** | Esperas de gate, slot e resposta do construtor. `bin/codex_pergunta.sh:988-992,1007-1057` |
-| **2 s / 3 s** | Prazo forçado da resposta em `m5_resposta` e do slot em `prazo_espera`. `bin/tests/test_codex_n_vagas.sh:914-918,1227-1235` |
-| **20 s por leitura** | Resposta inicial do titular, `CONFERE` e prova de vida. `bin/codex_pergunta.sh:553-559,758,1104-1106` |
-| **30 s / 50 s** | Escalada de encerramento do executor e espera de RC após [nome]. `bin/codex_pergunta.sh:561-567,1140`; `bin/codex_admissao.py:139-145` |
-| **1929 s** | TIMEOUT padrão do construtor, empregado em orçamentos sucessivos de espera e execução. `bin/codex_pergunta.sh:151-165,1006,1056,1145` |
-| **75 s** | Trava de encadeamento `lanca.lock`. `bin/codex_pergunta.sh:658-675` |
-| **1800 s**, depois **20 s** e **60 s por comando de limpeza** | Guarda do selo, encerramento e limpeza de processos/temporários. `bin/tests/test_codex_n_vagas.sh:38,72-106` |
-| **300 s**, com escalada após **5 s** | Teto externo efetivo deste selo na suite host. `bin/suite_impacto_host.sh:18-36,47-52` |
-
-O wrapper também aguarda o RC após GO por um `read` sem prazo próprio. O titular supervisiona o executor pelo pipe e pelo pidfd. (`bin/codex_pergunta.sh:1153`; `bin/codex_admissao.py:148-163`)
-
-### 2.4. Esperas por estado, em laços
-
-Os valores abaixo são as pausas entre sondagens e seus limites nominais, aos quais se soma o tempo das próprias sondagens.
-
-| Espera | Frequência e limite | Fonte |
-|---|---|---|
-| Chegada ao Codex em `_prende` | 0,1 s × até 300. Até 79 entradas nos percursos contabilizados | `bin/tests/test_codex_n_vagas.sh:331-337` |
-| Saída em `_solta` | 0,1 s × até 300, para chamadas presas, inclusive na limpeza | `bin/tests/test_codex_n_vagas.sh:339-346` |
-| Liberação das vagas | 0,1 s × até 100, sondando todas as vagas e a legada. Uma verificação por limpeza, além das explícitas | `bin/tests/test_codex_n_vagas.sh:370-382` |
-| Soltura de shims e detentores artificiais | 0,1 s × até 1800 por retenção | `bin/tests/test_codex_n_vagas.sh:203,229,252,261,411,560,569` |
-| Aquisição de trava pelo cenário | 0,05 s × até 100 em `n_mais_1`, `meta_ocupada`, `pausa_espera`. Os dois subcasos de `fecho_meta` usam 0,1 s × 50 cada | `bin/tests/test_codex_n_vagas.sh:412,561,570,777,790` |
-| Chegada à espera da admissão | 0,05 s × até 200 em `pausa_espera` | `bin/tests/test_codex_n_vagas.sh:573-574` |
-| Liberação de vaga específica | 0,1 s × até 50 em `n_alem`, `reuso` e `portao_vaga1` | `bin/tests/test_codex_n_vagas.sh:435,442,530` |
-| Chegada a `abriu` | 0,1 s × até 150, nos cenários que invocam `_ate_abriu` | `bin/tests/test_codex_n_vagas.sh:849-852` |
-| Espera por rc | 0,1 s × 80, 100 ou 150, segundo a chamada de `_ate_rc` | `bin/tests/test_codex_n_vagas.sh:854,884,900,910,916` |
-| Encerramento em `_fim_bg` | Até 10 s por rc, mais 10 s após TERM se necessário, mais 10 s pelo lançador | `bin/tests/test_codex_n_vagas.sh:861-865` |
-| Transição do gate | 0,05 s × até 100 em `m5_slot`, repetido por quatro mutantes | `bin/tests/test_codex_n_vagas.sh:875-880,1282-1285,1294` |
-| Dois processos na fila da meta | 0,1 s × até 100 em `pz_soltar_duplo`, repetido por um mutante | `bin/tests/test_codex_n_vagas.sh:1002-1004,1297` |
-| Morte ou liberação das leases | Laços de 0,1 s, até 50 ou 100 iterações por ocorrência, nos cenários de morte de dono/titular e mesma wt | `bin/tests/test_codex_n_vagas.sh:664-667,675-680,823-834,1056-1067,1079,1212` |
-| Chegada às fases interceptadas | 0,1 s × até 150 em `_a_sem_titular`, `go_morto`, `sigterm`, `recusa_morte` | `bin/tests/test_codex_n_vagas.sh:1075,1129,1167,1208` |
-| Coproc colhido | 0,1 s × até 200, em `coproc_morto` e seu mutante | `bin/tests/test_codex_n_vagas.sh:1191,1367` |
-| Colheita final dos processos | 0,01 s entre rodadas de encerramento da guarda | `bin/tests/test_codex_n_vagas.sh:82-91` |
-
-A quantidade de iterações efetivamente consumidas por cada uma dessas esperas é **[nao verificado]**.
-
-## 3. Classificação das esperas fixas
-
-| Espera fixa | Ocorrências previstas | Parte da prova ou espera por estado? |
-|---|---|---|
-| **9 s**, curl falso | Uma no caso `health` e uma em cada repetição que alcança a consulta com `SONO_X=9`. Dos três mutantes, o de `portao` suprime essa consulta e o de prazo amplia o timeout para 20 s. | **Parte da prova temporal.** A consulta precisa durar mais que os 5 s permitidos. O marcador `acordou` distingue conclusão da consulta de interrupção pelo prazo. `bin/tests/test_codex_n_vagas.sh:291,477-486,1315,1322-1323`; `bin/codex_pergunta.sh:781` |
-| **20 s**, leitor de FIFO atrasado, com `timeout 45` | Uma em `trilha` e uma em cada um de seus quatro mutantes. | **Parte da prova temporal.** Demonstra que a abertura do FIFO recusa antes de 15 s, enquanto o leitor ainda não chegou. `bin/tests/test_codex_n_vagas.sh:598-610,1333-1336` |
-| **20 s**, escritor de FIFO atrasado, com `timeout 25` | Uma em `registro_naoreg` e uma em cada um de seus dois mutantes. | **Parte da prova temporal.** A abertura do registro precisa recusar antes de 15 s, sem aguardar o escritor. `bin/tests/test_codex_n_vagas.sh:755-769,1346-1347` |
-| **8 s**, detentor da meta | Uma em `fecho_meta` e uma em seu mutante. | **Parte da prova de vencimento da meta de 2 s.** O requisito é manter a trava até a recusa. O processo detentor pode ser coordenado pelo estado da chamada. `bin/tests/test_codex_n_vagas.sh:773-785,1339` |
-| **2 s**, detentor da meta | Uma em `fecho_meta` e uma em seu mutante. | **Parte do controle de espera bem-sucedida.** A soltura precisa ocorrer dentro dos 8 s de prazo. O instante da soltura pode ser coordenado pela chegada do fecho à trava. `bin/tests/test_codex_n_vagas.sh:786-797` |
-| **1,5 s** | Uma em `m5_gate_preso`, mais duas repetições mutantes. | **Espera por estado observável.** Interessa que o wrapper esteja aguardando o gate quando ocorre o pulso da pausa. `bin/tests/test_codex_n_vagas.sh:889-904,1284,1295` |
-| **1 s** | Uma em `m5_resposta`, mais duas repetições mutantes. | **Espera por estado observável.** Interessa que a chamada esteja na espera da trava da resposta antes da pausa. `bin/tests/test_codex_n_vagas.sh:905-919,1286-1287` |
-| **1 s + 1 s** | Duas em `m5_pz_meta` e duas no seu mutante. | **Espera por estado observável.** A prova é a publicação e retirada ordenadas pela meta. O próprio selo já possui uma sonda de descendente `flock` para cenário semelhante. `bin/tests/test_codex_n_vagas.sh:970-985,994-1004,1293` |
-| **1 s** no tratador TERM do Codex falso | Armado uma vez em `sigterm` e uma vez em cada um dos três mutantes correspondentes. Consumo depende da entrega do sinal. | **Parte da montagem da prova de ordem.** Cria intervalo entre TERM e morte, permitindo verificar que o wrapper aguardou o executor. A duração exata de 1 s não é uma asserção. `bin/tests/test_codex_n_vagas.sh:217,1161-1177,1355-1356,1358` |
-| **1,5 s** no titular artificial | Uma em `coproc_morto` e uma em seu mutante. | **Espera artificial, substituível por estado.** A prova é o coproc já colhido e seus descritores ausentes. O wrapper modificado pelo selo já aguarda `ADM_PID` desaparecer. `bin/tests/test_codex_n_vagas.sh:1184-1199,1367` |
-| **30 s** no Python de abertura segura de arquivo | Uma por abertura que alcance essa linha. Uma chamada construtora bem-sucedida ordinária tem nove dessas aberturas. | **Retenção artificial do descritor.** O wrapper recebe PID/fd/inode, reabre o descritor e mata o auxiliar com KILL. Os 30 s servem como limite de retenção e não são uma espera integral planejada. `bin/codex_pergunta.sh:206-225,854,870,1000,1018,1048,1072-1073,1194,1255` |
-
-As pausas fixas de 1,5 s e 1 s nos cenários M5 e nas duas fases de `m5_pz_meta` somam **11,5 segundos de trabalho serial distribuído entre unidades**, contando os originais e mutantes que percorrem essas linhas. (`bin/tests/test_codex_n_vagas.sh:894,908,974,980,1284-1287,1293,1295`)
-
-Todos os laços de sondagem da seção 2.4 aguardam um estado explícito. A preservação da prova exige conservar a condição observada e seu tratamento de falha. (`bin/tests/test_codex_n_vagas.sh:336-341,370-376,849-865,875-880,1002-1004,1191`)
-
-**O que somente a medição responde:** a contribuição de cada unidade para o caminho crítico dos seis lotes, quais mutantes consomem seus prazos integrais, quanto tempo os detentores artificiais permanecem vivos após a tentativa de encerramento, e quanto dos 257 s informados decorre de criação de processos, Git, E/S, sondagens ou disputa de CPU. As duas voltas que atingiram 300 s e a duração isolada informada permanecem **[nao verificado]**.
-
-_5487 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5488 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
