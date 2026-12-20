@@ -1,4 +1,4 @@
-AVISO: CLEAR devido desde 07:24
+AVISO: CLEAR devido desde 07:54
 PAREI: censo-SELOS-LENTOS-CENSO-300 | RESPONDIDA por aval conferido (06:10) -- faltava o recibo da conferencia da ORDEM-VIVA-1912-1005; construtor_nv1 aberto na vaga 1
 
 PAREI: ! ABONO-LE-O-CATALOGO B3 | espera Ronald -- (20/12 05:32) pronta para pousar, opus final APROVADO, TXT igual em 10, 11 e 12; falta so `libera B3 ABONO-LE-O-CATALOGO`; com ele: rearme, commit do merge na copia e pouso_ja10b -- (05:51) a main andou para 464118b3a: juncao refeita em /home/ronald/wt-abono-ja11, arvore f746698c7; a inteira_ja11 e novo opus final vem antes do pouso
@@ -1166,6 +1166,19 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
 - 07:48 colhido INTERVALO-PRE-ASSINALADO-CONTRATO alcance_f20d2/r.rc (07:47 rc=0) -- B1 5 colabs/5 dias/228 min, B2 9 colabs/32 dias/4068 min, 12 distintos, 0 em competencia entregue; B3 a B7 zero, ainda sem prova de que o zero nao e vazio; 526 lacunas de dia sem projecao ou recusa
+- 07:59 colhido REABRIR-QUESTIONARIO-DESTRUTIVO recorte_rq3/r.rc (07:58 rc=0) -- controle verde, RED vermelho, M1 a M8 mortos; verif_rq3 abriu sozinho no Codex
+- 07:58 vaga 2 livre sem obra pronta: cada obra viva espera rc ou pouso nomeado no PROXIMO dela; as linhas sem construtor estao na FILA-LIVRE (p1 e p2 no Codex, BO na sombra) e a FOLGA-TRABALHADA na run2; a primeira que passar na ENTRADA-DE-OBRA abre na vaga 2
+- 07:58 colhido FOLGA-TRABALHADA-RESOLVE impacto_run1/r.rc (07:57 rc=0) -- 70 dias de 40 colabs em folga com par fora da ordem e sem decisao humana (08 a 12); minutos NAO medidos: o alvo da fase B excluia dia com lavra automatica, e todos tem; run2 lancada com o alvo certo
+- 07:57 colhido PILHA-DA-BATIDA-RECALCULO-INLINE DOSSIE_v3/r.rc (07:56 rc=0) -- cura unica em disputa_emissao.py, menos 7041 consultas no minimo; arquivo em comum com a INTERVALO, construtor espera o pouso dela
+- 07:57 PUXA PILHA-DA-BATIDA-RECALCULO-INLINE -> INTERVALO-PRE-ASSINALADO-CONTRATO: mesmo arquivo; a vaga 2 segue pela FILA-LIVRE (p1, p2 e BO medindo)
+- 07:56 colhido FILA-LIVRE sonda_p3_a4/r.rc (07:56 rc=0) -- A4-HISTORICO fechada sem obra: textos coerentes com o estado; push duplo na PWA 5 a 7 colabs por competencia
+- 07:56 PILHA-DA-BATIDA cruza com a INTERVALO em disputa_emissao.py; a vaga 2 espera o dossie dizer se ha fatia sem arquivo em comum
+- 07:55 aval Ronald RETOMA-VAGA (repetido) e retomada pelo HANDOFF (clear_auto): nenhum PAREI de CLEAR aberto no topo; nenhum dos dois libera o B3 da ABONO
+- 07:55 PUXADA INTERVALO-PRE-ASSINALADO-CONTRATO -> vaga 1: construtor_f21 no Codex, 7 bloqueios, sem tocar o motor
+- 07:55 DESPACHO comboio cj1 (SELOS-LENTOS nv1 + ENTRADA-DE-OBRA cl2): host na vez da VM e inteira na pista, arvore 8644751d6
+- 07:55 colhido INTERVALO-PRE-ASSINALADO-CONTRATO contrato_f21/r.rc (07:52 rc=0) -- 12 colaboradores, so B1 e B2 com valor; 7 curas no consumo; veto no motor precisaria de ! e nao entra
+- 07:55 colhido ENTRADA-DE-OBRA-1112-1620 inteira_cl2b/r.rc (07:51 rc=0) -- 20944 testes verdes
+- 07:55 colhido FILA-LIVRE sondas_2012_p3/r.rc (07:51 rc=0) -- 4 de 7 ja decididas, 3 com sonda a conferir
 - 07:52 colhido ATA-X-TURNO-PAUSA lei_guarda/r.rc (07:50 rc=0) -- DECIDIDO PELA LEI RESPOSTAS-1711-1950 (CORTES.md): a guarda so poupa a batida ate 90 min do marco e a mais de 15 da dona, entao a retirada fica e sai do escopo | contestavel; 26 dias sao cadastro (L-084), 1 a esclarecer; sobra a pausa a mais de 3 h nas duas pontas fora da lista CxR (86 dias candidatos), porque o acusador autorizado em 27/10 nunca saiu da raia
 - 07:52 colhido PILHA-DA-BATIDA-RECALCULO-INLINE decomp_c6_sombra/r.rc (07:50 rc=0) -- 68 batidas, 43170 consultas, 23786 repetidas; o maior sitio e disputa_emissao.py:232, com 7851 (18,2%), 6277 repetidas; mensal 46,3 s, cartorio 30,6 s, resto 30,6 s de 110,2 s
 - 07:52 DESPACHO ATA-X-TURNO-PAUSA: cxr_da_pausa -> sonda de leitura | PILHA-DA-BATIDA-RECALCULO-INLINE: DOSSIE_v3 -> Codex leitura
