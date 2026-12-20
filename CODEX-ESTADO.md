@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 17:34** · publicado em **20/12/2026 17:34** (UTC-3)
+> Ultima resposta processada: **20/12/2026 17:35** · publicado em **20/12/2026 17:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 17:35 · sessao 39a645cba6e4 · - · - · origem=Ronald (tmux)
+
+F4 e F5 entregues ao agente principal com código autônomo, assinaturas, trilhas e limites dos universos mensuráveis.
+
+A normalização carece de trilha própria para medir concorrência histórica (`app/colaboradores/services/colaborador.py:164-172`, `app/colaboradores/services/estrutura.py:25-28`). Os lotes de atendimento guardam atos consumados, permitindo medir agrupamentos e interseções observáveis (`app/chamados/views_arquivar.py:146-159`, `app/chamados/models.py:2534-2568`). Esperas, deadlocks, transações abortadas e prejuízo financeiro efetivo permanecem [nao verificado].
+
+## 20/12 17:35 · sessao c102e39504b0 · - · - · origem=Ronald (tmux)
+
+F2 pode medir a geometria atual pelo mesmo juiz da regularização, com `CargaDaJanela.turnos()`, inclusive saídas distintas da gerada, justificativas pendentes com turno fechado e decisões DP coincidentes por justificativa e dia. A trilha `regul_retorno` identifica a passagem pela porta, mas não comprova que houve preenchimento naquele ato. A auditoria é best-effort. `app/ponto/turnos.py:3295-3361`, `app/ponto/services/regularizacao.py:59-66,87-104,141-153`, `app/core/auditoria.py:8-25`.
+
+F3 admite censo dos colaboradores atualmente com matrícula nula ou zero e interseção dos carimbos de atualização com o histórico de adição ao posto. O seletor da matrícula está incorporado ao escritor `Colaborador.save`, cuja execução é proibida. A elegibilidade histórica e a sobreposição das tentativas abortadas permanecem [nao verificado]. `app/colaboradores/models.py:415-439`, `app/colaboradores/views.py:708-718`, `app/colaboradores/services/colaborador.py:126-161`.
+
+A classificação da competência usa `competencia_do_dia_entregue(dia, empresa, memo=None)`. No caso de carimbos administrativos, são dias de eventos, sem prova de impacto na jornada ou no dinheiro. `app/chamados/services/vigia_fio.py:839-861`.
+
+Ambos os blocos completos foram encaminhados ao agente principal. Nenhuma sonda foi executada, nenhum arquivo foi alterado.
 
 ## 20/12 17:34 · sessao 6bcc8acef824 · - · - · origem=Ronald (tmux)
 
@@ -1756,60 +1772,4 @@ A guarda exigiria já existir a trava de Colaborador antes da chamada. Nas porta
 - `app/ferias/views.py`, `management/commands/pautas_de_ferias.py`, `management/commands/sincronizar_status_ferias.py` sofreram truncamento de saída do terceiro comando; referências das views são do índice `rg`, do anexo ou de chamadas comprovadas em S/M.
 - Restaram `urls.py`, `situacao.py`, `apps.py`, `management/commands/listar_ferias_com_batida.py`, `tripwire_status_ferias.py`, implementações de `criar_ausencia`, `apagar_ausencias_de_ferias`, `rejeitar_ausencias_de_ferias`, `travar_entrega`, `PerguntaDisputa.trava_na_ordem`, `invalidar_fechamento`, `pautas.services.escrever`, `_sync_ausencia`, triggers/migrations de FKs, demais arquivos e testes [nao verificado]. Não houve quarto comando.
 
-## 20/12 17:05 · sessao f7fbc3323d0b · - · - · origem=Ronald (tmux)
-
-### Evidência confirmada
-
-| Porta | Entidades e sequência | Atomic | Releitura | Efeitos externos | Guarda | Origem |
-|---|---|---|---|---|---|---|
-| `passe_livre` | Colaborador, chamada a `gravar` (app/colaboradores/views.py:164-184). Trava interna [nao verificado] | [nao verificado] | Não na view (app/colaboradores/views.py:164-184) | Auditoria após gravação (app/colaboradores/views.py:191-210). Outbox [nao verificado] | Motivo obrigatório (app/colaboradores/views.py:171-180). Guarda de trava [nao verificado] | Pessoa (app/colaboradores/views.py:152-161) |
-| `vincular_folga` | EscalaColaborador, chamada a `trocar_calendario_de_folga`, histórico, materialização de folgas (app/colaboradores/views.py:232-253). Travas internas [nao verificado] | [nao verificado] | Não na view (app/colaboradores/views.py:232-246) | Histórico e foto chamados após serviço (app/colaboradores/views.py:247-253) | Autorização `editar_escalas` (app/colaboradores/views.py:228-231). Guarda de trava [nao verificado] | Pessoa (app/colaboradores/views.py:228-231) |
-| `vincular_posto` | Colaborador via `salvar_inteiro`, seguido de HistoricoVinculo (app/colaboradores/views.py:377-379). FK e travas internas [nao verificado] | app/colaboradores/views.py:376 | Não na view. C e Posto lidos antes do atomic (app/colaboradores/views.py:350-376) | Histórico dentro do atomic (app/colaboradores/views.py:378-379). Outros efeitos [nao verificado] | Autorização `editar_postos` (app/colaboradores/views.py:344-347). Guarda de trava [nao verificado] | Pessoa (app/colaboradores/views.py:344-347) |
-| Admin `DeviceColaborador` | Campos incluem colaborador e posto (app/colaboradores/admin.py:75-97). Travas FK, momento e modo [nao verificado] | [nao verificado] | [nao verificado] | Signal candidato (app/colaboradores/signals.py:105-106), efeito [nao verificado] | [nao verificado] | Pessoa (app/colaboradores/admin.py:74-97) |
-
-ColaboradorAdmin e PostoAdmin são declarados `SoLeitura` (app/colaboradores/admin.py:33,48,65-71).
-
-### Guarda existente
-
-- `exigir_colaboradores_travados` confere os identificadores presentes no registro da transação e recusa os ausentes (app/chamados/services/trava_do_colaborador.py:92-100).
-- O registro deriva da fila `run_on_commit` da conexão, fica vazio fora de atomic e sua alimentação está reservada a `trava_na_ordem` após a aquisição (app/chamados/services/trava_do_colaborador.py:55-62,74-84).
-- `donos_relidos_sob_a_trava` exige o registro e relê o cadastro do proprietário com Empresa, conforme contrato documentado (app/chamados/services/trava_do_colaborador.py:103-118).
-- Aplicação sem mudança de comportamento exige que todos os proprietários já estejam registrados na mesma transação (app/chamados/services/trava_do_colaborador.py:92-100). Nos caminhos acima essa condição é [nao verificado].
-
-### Decisões antecipadas
-
-- `passe_livre` compara o estado de isenção antes da gravação, podendo registrar um valor anterior desatualizado (app/colaboradores/views.py:164-194).
-- `vincular_folga` escolhe vínculo ativo e calendário padrão antes da chamada ao escritor. Pode operar sobre vínculo ou calendário que mudou nesse intervalo (app/colaboradores/views.py:232-246).
-- `vincular_posto` captura o posto anterior antes do atomic. O valor anterior registrado no histórico pode estar desatualizado (app/colaboradores/views.py:350-379).
-
-Ordens invertidas e concorrência efetiva em produção [nao verificado].
-
-### Cobertura pendente
-
-Identificadas por `rg`, com corpos ainda [nao verificado] em app/colaboradores/views.py:
-
-- `vincular_escala`:428, `admitir_colaborador`:1211, `editar_colaborador`:1353, `transferir_posto`:1491, `reativar_colaborador`:1546, `desligar_colaborador`:1567.
-- `alterar_perfil`:1604, `resetar_senha`:1621, `resetar_onboarding`:1638, `disparar_onboarding`:1661, `disparar_onboarding_massa`:1681, `definir_senha_manual`:1703, `toggle_acesso`:1730.
-- `conta_bancaria`:1748, `lancar_beneficio`:1914, `lancar_beneficio_lote`:1965, `cancelar_beneficio`:2022, `solicitar_beneficio`:2120, `avaliar_solicitacao_beneficio`:2206.
-- `linhas_transporte`:2269, `remover_linha_transporte`:2301, `configuracao_va`:2310, `agenda_bloco_criar`:2422, `agenda_bloco_deletar`:2476, `agenda_enviar_aceite`:2501, `agenda_edit_dia_view`:2566, `colab_regularizar`:3119.
-
-Signals identificados com corpo [nao verificado]: app/colaboradores/signals.py:49-51,86-87,105-106.
-
-Serviços localizados e pendentes de leitura: app/colaboradores/services/colaborador.py, app/colaboradores/services/vinculo.py, app/colaboradores/services/desligamento.py.
-
-Dois comandos consumidos. A saída do segundo foi truncada, limitando a leitura verificável dos corpos.
-
-## 20/12 17:05 · sessao 4e38b6c4474b · - · - · origem=Ronald (tmux)
-
-Cadastro Empresa/Posto e feriado do posto entregues à consolidação, com dois comandos de leitura.
-
-Achados principais:
-
-- Concorrência na desativação de Posto, pois a contagem de colaboradores ativos precede a escrita (`app/colaboradores/views.py:947-960`).
-- Município anterior lido antes da aquisição da trava de escrita, com possibilidade de omitir regeneração em atualizações concorrentes (`app/colaboradores/services/estrutura.py:74-78,102-106`).
-- Marca de feriado serializa Posto com `FOR NO KEY UPDATE`, seguida de escrita de vínculo ou transição de chamado em segmentos atômicos distintos (`app/colaboradores/services/feriado_do_posto.py:325-374`).
-- Travas internas das regenerações, transições e notas, configuração dos comandos em produção e efeitos observados em produção [nao verificado].
-
-A lista de portas, referências, guardas e lacunas foi encaminhada ao agente principal. Nenhum arquivo foi alterado.
-
-_5815 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5817 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
