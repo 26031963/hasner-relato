@@ -1,7 +1,663 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 19:11** · publicado em **20/12/2026 19:11** (UTC-3)
+> Ultima resposta processada: **20/12/2026 19:12** · publicado em **20/12/2026 19:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 19:12 · sessao 366a416d18da · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: lacuna | chamadas=28+⌈U12/50⌉+Σ⌈Cm/50⌉ [nao verificado] | onde: bin/sonda_leitura.sh:227-240
+
+## 1. Onde roda e quantas chamadas
+
+A sonda posterior exige duas passagens sobre o mesmo retrato da sombra.
+
+| Passagem | Código | Finalidade |
+|---|---|---|
+| i3 | f21f `9b6b3c878` | Identificar os dias mistos e reproduzir a contraprova da publicação. |
+| Main | Cópia da main | Medir as cinco rubricas efetivamente calculadas pelo motor e conferir o TXT vigente. |
+
+A assinatura de `do_dia` na cópia disponível não contém `he_publicada`. A reprodução integral da i3 depende da árvore f21f, cuja disponibilidade está [nao verificado]. `app/ponto/calculador/regras.py:680-690`.
+
+A porta aceita a seleção de árvore por `SONDA_ARVORE`. `bin/sonda_leitura.sh:227-240`.
+
+```bash
+SONDA_ARVORE=<copia-f21f>/app bin/sonda_leitura.sh --sombra mede.py
+SONDA_ARVORE=<copia-main>/app bin/sonda_leitura.sh --sombra mede.py
+```
+
+Com fatias de 50 colaboradores:
+
+| Competência | Universo original | Chamadas i3 previstas |
+|---|---:|---:|
+| 10 | 698 | 14 |
+| 11 | 654 | 14 |
+| 12 | U12 [nao verificado] | ⌈U12/50⌉ |
+
+Os 18 dias e os 89 colaboradores alcançados em novembro estão individualmente [nao verificado]. É necessário repetir outubro e novembro integralmente. O filtro por `colaborador_ids` permite essa divisão. `app/ponto/services/fechamento.py:648-653,748-753`.
+
+A segunda passagem custa `Σ⌈Cm/50⌉` chamadas, onde `Cm` é a quantidade de colaboradores com dias mistos em cada competência. A duração real de cada fatia está [nao verificado]. Em caso de prazo, subdividir a faixa.
+
+A identidade dos 18 casos históricos depende da disponibilidade do retrato original da i3 [nao verificado].
+
+## 2. Script completo — sonda_destinos
+
+O mesmo script possui os modos `i3`, `main` e `total`. Os resultados dos lotes são transportados pela constante `ENTRADAS`, mediante as linhas `LOTE=` impressas. A seleção usa posições na lista ordenada por PK, com assinatura do universo para detectar alterações entre chamadas. `app/ponto/services/fechamento.py:563,748-753`.
+
+A contraprova mantém a comparação original entre a publicação observada e a chamada com `he_publicada=None`. A comparação adicional usa os minutos efetivamente calculados pela main, incluindo a dobra da folga-feriado. A equivalência da contraprova com a cura integral permanece [nao verificado]. `app/ponto/services/dia_pago.py:139-157,197-208,261-268`.
+
+```python
+import hashlib
+import inspect
+import io
+import json
+import logging
+import signal
+import sys
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import date
+from unittest.mock import patch
+
+
+# PARAMETROS DA CHAMADA
+MODO = "i3"  # i3 | main | total
+ANO = 2026
+MES = 10
+INICIO = 0
+TAMANHO = 50
+
+# Na primeira chamada pode ser None.
+# Nas seguintes, repetir o agora impresso no primeiro LOTE.
+AGORA_ISO = None
+
+# Colar aqui as linhas LOTE= das chamadas anteriores.
+ENTRADAS = r"""
+"""
+
+MESES = (10, 11, 12)
+NV = "[nao verificado]"
+EPS = 1e-7
+
+HE = {
+    "horas_extras_50": "minutos_extra_50",
+    "horas_extras_100": "minutos_extra_100",
+    "horas_extras_100_feriado": "minutos_extra_100_feriado",
+    "horas_extras_50_noturna": "minutos_extra_50_noturna",
+    "horas_extras_100_noturna": "minutos_extra_100_noturna",
+}
+
+
+class Prazo(BaseException):
+    pass
+
+
+def interromper(*_):
+    raise Prazo()
+
+
+def imprimir(rotulo, objeto):
+    print(
+        rotulo + json.dumps(
+            objeto, ensure_ascii=False, sort_keys=True
+        )
+    )
+
+
+def ler_lotes():
+    return [
+        json.loads(linha.strip()[5:])
+        for linha in ENTRADAS.splitlines()
+        if linha.strip().startswith("LOTE=")
+    ]
+
+
+def assinatura(ids):
+    return hashlib.sha256(
+        json.dumps(ids).encode()
+    ).hexdigest()
+
+
+def chave(caso):
+    return caso["mes"], caso["colab_id"], caso["data"]
+
+
+def diferenca(a, b):
+    if a is None or b is None:
+        return None
+    return a - b
+
+
+def medidas(horas):
+    if horas is None:
+        return {"h": NV, "min": NV}
+    return {
+        "h": round(horas, 8),
+        "min": round(horas * 60, 4),
+    }
+
+
+def cobertura(lotes, modo, mes):
+    selecionados = [
+        p for p in lotes
+        if p["modo"] == modo and p["mes"] == mes
+    ]
+
+    if not selecionados:
+        return 0, None
+
+    identidades = {
+        (p["universo"], p["assinatura"], p["agora"])
+        for p in selecionados
+    }
+
+    if len(identidades) != 1:
+        raise ValueError("universos divergentes")
+
+    n = selecionados[0]["universo"]
+    posicoes = set()
+
+    for p in selecionados:
+        if p["estado"] == "completo":
+            posicoes.update(range(p["inicio"], p["fim"]))
+
+    return len(posicoes), n
+
+
+def casos_i3(lotes, mes=None):
+    casos = {}
+
+    for p in lotes:
+        if p["modo"] != "i3" or p["estado"] != "completo":
+            continue
+        if mes is not None and p["mes"] != mes:
+            continue
+
+        for c in p["casos"]:
+            k = chave(c)
+            if k in casos and casos[k] != c:
+                raise ValueError("caso divergente entre lotes")
+            casos[k] = c
+
+    return casos
+
+
+def executar(lotes):
+    from django.db import connection, transaction
+    from django.utils import timezone
+
+    from colaboradores.models import Colaborador
+    from ponto.services import fechamento as F
+    from ponto.calculador import regras as R
+    from ponto.calculador.alimentacao import (
+        insumos_do_calculador,
+        rubricas_por_dia,
+    )
+    from ponto.models import DiaPago, FechamentoMensal
+    from ponto.services.dia_pago import dobra_da_folga_feriado
+    from folha.export import (
+        competencia_entregue,
+        classificar_export,
+        montar_linhas_export,
+        partes_da_linha,
+        hash_do_txt,
+        _rubricas_map,
+    )
+    from folha.services.vigia_txt import diff_de_linhas
+
+    agora = (
+        timezone.datetime.fromisoformat(AGORA_ISO)
+        if AGORA_ISO else timezone.now()
+    )
+
+    if lotes and any(
+        p["agora"] != agora.isoformat() for p in lotes
+    ):
+        raise ValueError("agora diferente")
+
+    pacote = {
+        "modo": MODO,
+        "ano": ANO,
+        "mes": MES,
+        "agora": agora.isoformat(),
+        "estado": "parcial_erro",
+        "universo": None,
+        "assinatura": None,
+        "inicio": INICIO,
+        "fim": INICIO,
+        "casos": [],
+        "apurados": 0,
+        "mensais_lidos": 0,
+        "sem_dia_atribuido": [],
+        "mensais": [],
+        "txt": [],
+    }
+
+    casos = {}
+    capturados = set()
+    alvos = defaultdict(set)
+
+    particionar_real = R.particionar_ft
+    do_dia_real = R.do_dia
+
+    def valores(resposta):
+        return {
+            r: (
+                float(resposta.valores[r])
+                if resposta is not None
+                and r not in resposta.nao_decide
+                and r in resposta.valores
+                else None
+            )
+            for r in HE
+        }
+
+    # Critério i3 original, fornecido no anexo x_1.
+    def capturar_i3(colab, resultado, particao, cache, l):
+        from ponto.calculador.alimentacao import (
+            periodos_bloqueados_do_motor,
+            tem_decisao_do_dia,
+        )
+
+        bloqueados = periodos_bloqueados_do_motor(resultado)
+        por_dia = defaultdict(list)
+        ini, fim = l["_data_ini"], l["_data_fim"]
+
+        for p in resultado.periodos:
+            if id(p) in bloqueados:
+                continue
+
+            d = resultado.dia_da_jornada.get(id(p))
+
+            if d is None:
+                pacote["sem_dia_atribuido"].append(colab.pk)
+            elif ini <= d <= fim:
+                por_dia[d].append(p)
+
+        mistos = {
+            d for d, ps in por_dia.items()
+            if {
+                tem_decisao_do_dia([p.decisao_intervalo])
+                for p in ps
+            } == {True, False}
+        }
+
+        respostas = {}
+
+        def observar_dia(**kw):
+            real = do_dia_real(**kw)
+            d = kw["dia"]
+
+            if d in mistos:
+                publicada = kw.get("he_publicada") is not None [nao verificado]
+
+                # Contraprova da i3, pelo mesmo consumidor.
+                sem_publicacao = (
+                    do_dia_real(**dict(kw, he_publicada=None))
+                    if publicada else real [nao verificado]
+                )
+
+                respostas[d] = (
+                    real, sem_publicacao, publicada [nao verificado]
+                )
+
+            return real
+
+        if mistos:
+            try:
+                with transaction.atomic():
+                    with patch.object(R, "do_dia", observar_dia):
+                        rubricas_por_dia(
+                            colab,
+                            resultado,
+                            ini,
+                            fim,
+                            insumos=insumos_do_calculador(
+                                colab, resultado, ini, fim,
+                                celulas=l["_cels_lote"],
+                            ),
+                            celulas=l["_cels_lote"],
+                            certa_cache=cache,
+                            tipo_escala=l["tipo_escala"],
+                            escala_colaborador=l["esc"],
+                            feriados=l["feriados"],
+                            particao_ft=(
+                                particao
+                                if l["feriado_classificado"]
+                                else None
+                            ),
+                            feriado_classificado=(
+                                l["feriado_classificado"]
+                            ),
+                            batidas_locais=[
+                                timezone.localtime(b.timestamp)
+                                for b in l["batidas"]
+                            ],
+                            dias_com_ausencia_inteira=(
+                                l["_dias_aus_inteira"]
+                            ),
+                        )
+            except Exception:
+                respostas.clear()
+
+        for d in sorted(mistos):
+            resposta = respostas.get(d)
+
+            if resposta is None:
+                real = sem = None
+                publicada = None [nao verificado]
+            else:
+                real, sem, publicada = resposta [nao verificado]
+
+            cel = l["_cels_lote"].get((colab.pk, d))
+            vr, vs = valores(real), valores(sem)
+
+            c = {
+                "mes": MES,
+                "colab_id": colab.pk,
+                "empresa_id": colab.empresa_id,
+                "data": d.isoformat(),
+                "escala_id": (
+                    cel.escala_geradora_id if cel else None
+                ),
+                "publicacao_capturada": publicada, [nao verificado]
+                "regra_real_h": vr,
+                "regra_sem_publicacao_h": vs,
+                "delta_publicacao_min": {
+                    r: (
+                        60 * (vr[r] - vs[r])
+                        if publicada [nao verificado]
+                        and vr[r] is not None
+                        and vs[r] is not None
+                        else None
+                    )
+                    for r in HE
+                },
+                "contribuicao_sem_decisao_min": {
+                    r: sum(
+                        float(getattr(p, atributo) or 0)
+                        for p in por_dia[d]
+                        if not tem_decisao_do_dia(
+                            [p.decisao_intervalo]
+                        )
+                    )
+                    for r, atributo in HE.items()
+                },
+            }
+            casos[chave(c)] = c
+
+    # MAIN: leitura dos valores diários provenientes do motor.
+    # dia_pago.py:197-208,261-268.
+    def capturar_main(colab, resultado, particao, l):
+        mapa = resultado.dia_da_jornada
+
+        por_dia = defaultdict(
+            lambda: {r: 0.0 for r in HE}
+        )
+        sem_dia = False
+
+        for p in resultado.periodos:
+            d = mapa.get(id(p))
+
+            if d is None:
+                sem_dia = True
+                continue
+
+            for r, atributo in HE.items():
+                por_dia[d][r] += float(
+                    getattr(p, atributo) or 0
+                )
+
+        for f in particao[1]:
+            if mapa.get(id(f[0])) is None:
+                sem_dia = True
+
+        if not sem_dia:
+            for f, he, noturna in dobra_da_folga_feriado(
+                particao[1], mapa
+            ):
+                d = mapa[id(f[0])]
+                por_dia[d]["horas_extras_100"] += he
+                por_dia[d]["horas_extras_100_feriado"] += he
+                por_dia[d]["horas_extras_100_noturna"] += noturna
+
+        if sem_dia:
+            pacote["sem_dia_atribuido"].append(colab.pk)
+
+        for d in sorted(alvos[colab.pk]):
+            dentro = l["_data_ini"] <= d <= l["_data_fim"]
+            c = {
+                "mes": MES,
+                "colab_id": colab.pk,
+                "empresa_id": colab.empresa_id,
+                "data": d.isoformat(),
+                "main_h": {
+                    r: (
+                        por_dia[d][r] / 60
+                        if dentro and not sem_dia
+                        else None
+                    )
+                    for r in HE
+                },
+            }
+            casos[chave(c)] = c
+
+    def capturar(colab, resultado, contexto, cache, **kwargs):
+        particao = particionar_real(
+            colab, resultado, contexto, cache, **kwargs
+        )
+
+        frame = sys._getframe(1)
+
+        if frame.f_code is F.recalcular_fechamento_mes.__code__:
+            if MODO == "i3":
+                capturar_i3(
+                    colab, resultado, particao,
+                    cache, frame.f_locals,
+                )
+            else:
+                capturar_main(
+                    colab, resultado, particao, frame.f_locals
+                )
+
+            capturados.add(colab.pk)
+
+        return particao
+
+    def conferir_gravado(leitura):
+        ids = {c["colab_id"] for c in casos.values()}
+
+        fotos = defaultdict(dict)
+
+        for f in DiaPago.objects.filter(
+            ano=ANO,
+            mes=MES,
+            tipo="dia",
+            colaborador_id__in=ids,
+            versao__in=("motor", "oraculo"),
+        ).values("colaborador_id", "data", "versao", *HE):
+            k = (
+                MES, f["colaborador_id"], f["data"].isoformat()
+            )
+            fotos[k][f["versao"]] = {
+                r: float(f[r]) for r in HE
+            }
+
+        for k, c in casos.items():
+            motor = fotos[k].get("motor", {})
+            oraculo = fotos[k].get("oraculo", {})
+
+            c["motor_gravado_h"] = motor
+            c["oraculo_gravado_h"] = oraculo
+            c["delta_gravado_oraculo_motor_min"] = {
+                r: (
+                    60 * (oraculo[r] - motor[r])
+                    if r in oraculo and r in motor
+                    else None
+                )
+                for r in HE
+            }
+
+        for f in FechamentoMensal.objects.filter(
+            ano=ANO, mes=MES, colaborador_id__in=ids
+        ).values("colaborador_id", *HE):
+            mensal = leitura.get(f["colaborador_id"])
+
+            if mensal is None:
+                continue
+
+            pacote["mensais"].append({
+                "colab_id": f["colaborador_id"],
+                "delta_lido_gravado_min": {
+                    r: 60 * (
+                        float(getattr(mensal, r)) - float(f[r])
+                    )
+                    for r in HE
+                },
+            })
+
+    def matriculas(linhas):
+        presentes = set()
+        for linha in linhas:
+            p = partes_da_linha(linha)
+            if p and p["reg"] == "10":
+                presentes.add(p["matricula"])
+        return presentes
+
+    # export.py:802-856 e vigia_txt.py:120-193.
+    def comparar_txt(empresa, registro, fechs, colabs):
+        itens = classificar_export(
+            empresa, MES, ANO, fechamentos=fechs
+        )
+        linhas, _ = montar_linhas_export(
+            empresa, MES, ANO, itens=itens,
+            fechamentos=fechs,
+        )
+
+        diff = diff_de_linhas(
+            registro.conteudo, linhas, itens=itens
+        )
+
+        antigas = matriculas(
+            (registro.conteudo or "").splitlines()
+        )
+        atuais = matriculas(linhas)
+
+        codigos = Counter(
+            (codigo or "").strip().zfill(10)
+            for codigo in Colaborador.objects.filter(
+                empresa_id=empresa.pk
+            ).values_list("codigo_dominio", flat=True)
+        )
+
+        tipos = defaultdict(set)
+        for rubrica in _rubricas_map(empresa).values():
+            tipos[rubrica.codigo_fopag.zfill(4)].add(
+                rubrica.tipo
+            )
+
+        saida = {}
+
+        for c in colabs:
+            mat = (c.codigo_dominio or "").strip().zfill(10)
+
+            if not c.codigo_dominio or codigos[mat] != 1:
+                saida[c.pk] = {"estado": "matricula_indeterminada"}
+                continue
+
+            if diff["desconhecidas"] or diff["datas_sem_dono"]:
+                saida[c.pk] = {"estado": "layout_indeterminado"}
+                continue
+
+            movimentos = []
+
+            for x in diff["valor_moveu"]:
+                if x["matricula"] != mat:
+                    continue
+
+                v, h = x["valor_vigente"], x["valor_hoje"]
+                r = x["rubrica"]
+
+                movimentos.append({
+                    "rubrica_txt": r,
+                    "vigente_cru": v,
+                    "hoje_cru": h,
+                    "delta_cru": h - v,
+                    "vigente_h": v / 100
+                    if tipos[r] == {"horas"} else None,
+                    "hoje_h": h / 100
+                    if tipos[r] == {"horas"} else None,
+                    "delta_min": (h - v) * 0.6
+                    if tipos[r] == {"horas"} else None,
+                })
+
+            porta = next(
+                (
+                    x["lado"] for x in diff["porta_moveu"]
+                    if x["matricula"] == mat
+                ),
+                None,
+            )
+
+            datas_moveu = any(
+                x["matricula"] == mat
+                for x in diff["datas_por_chave"]
+            )
+
+            if porta:
+                estado = "porta_moveu"
+            elif mat in antigas and mat in atuais:
+                estado = (
+                    "moveu" if movimentos or datas_moveu
+                    else "igual"
+                )
+            else:
+                estado = "ausente_dos_dois_txt"
+
+            saida[c.pk] = {
+                "estado": estado,
+                "porta": porta,
+                "valores": movimentos,
+                "datas_moveu": datas_moveu,
+            }
+
+        return saida
+
+    def conferir_txt(leitura):
+        grupos = defaultdict(list)
+        ids = {c["colab_id"] for c in casos.values()}
+
+        for c in Colaborador.objects.filter(
+            pk__in=ids
+        ).select_related("empresa"):
+            grupos[c.empresa_id].append(c)
+
+        for empresa_id, colabs in grupos.items():
+            empresa = colabs[0].empresa
+            reg = competencia_entregue(
+                empresa_id, MES, ANO, registro=True
+            )
+
+            resultados = {
+                c.pk: {
+                    "mes": MES,
+                    "colab_id": c.pk,
+                    "entregue": reg is not None,
+                    "exportacao_id": reg.pk if reg else None,
+                    "gravado": {"estado": "nao_entregue"},
+                    "recalculado": {"estado": "nao_entregue"},
+                }
+                for c in colabs
+            }
+
+            if reg is not None:
+                valido = (
+                    bool(reg.conteudo or not reg.total_linhas)
+                    and (
+                        not reg.hash_sha256
+                        or hash_do_txt(reg.conteudo or "")
+                  
+
+[truncado em 20000 de 32416 caracteres]
 
 ## 20/12 19:11 · sessao 6bb598fe41b3 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -724,13 +1380,4 @@ O encaminhamento ao DP sem alterar gravado é compatível com o precedente FOLHA
 
 Ressalva de redação sobre “nada da obra foi ao ar”. Houve o merge `3d8438278`, posteriormente reconhecido como pouso falso, contendo checklist e script de sombra. As curas c1–c3 ficaram fora da main. `app/docs/RELATO.md:8737,2561`. A identidade financeira efetiva e ausência de diferenças em TXT permanecem [nao verificado].
 
-## 20/12 19:02 · sessao 41fbe6a113c5 · - · - · origem=Ronald (tmux)
-
-- DIA jan4, NOTURNO, TOLERANCIA e marco esperado da VINCULO têm a dependência da INTERVALO documentada. A remoção dessa trava confere. A DIA ainda deve concluir a sonda, rebase e registro da catraca. `x_4_proximo_dia.md:1-7`, `BACKLOG.md:1850,1929,2143`, `RELATO.md:1733-1734,1838,10930,11077`.
-- FURO4 continua esperando ABONO. APOSENTA-ORACULO continua esperando TOLERANCIA. `RELATO.md:1662`, `BACKLOG.md:2925`.
-- EC141 e a fatia de fechamento da DIA compartilham `fechamento.py` com COMPETENCIA-PAGA-UM-JUIZ. A trava específica pelas candidatas atuais permanece [nao verificado]. `RELATO.md:10754,3419`, `CORTES.md:842-844`.
-- A EC141 conserva condições próprias de motor/exportação e a pergunta de lei registrada. A trava anterior da B3 caiu com o pouso de 19/12. `BACKLOG.md:2025`, `RELATO.md:395,1711,1715`. [nao verificado]
-
-Os PROXIMO das demais obras estão ausentes dos anexos e da cópia examinada. A exclusividade das travas atuais permanece [nao verificado].
-
-_5900 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5901 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
