@@ -1329,6 +1329,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 11:33 superado VINCULO-DE-HOJE-FORA-DO-CENSO verif_pr4/r.rc (11:33 rc=3): nao aberto porque a volta da pr4 ficou vermelha; quem julga a pr1 a pr5 e o verif_pr5
 - 11:36 colhido BO-ROTULO-FILA-DO-VERIF-RF2 construtor_i7/r.rc (11:35 rc=0): uma carga so para lista, rotulo e correcao no GET do app; quatro arquivos, os do brief; i7 70abc8e5c commitada na copia; prova ainda por rodar
 - 11:36 DESPACHO BO-ROTULO-FILA-DO-VERIF-RF2: recorte_i7 (controle, RED e 4 mutantes) e volta_i7 -> pistas | verif_i7 -> Codex, encadeado nos dois
+- 11:38 colhido O38 recorte_dz2/r.rc (11:38 rc=0): controle verde (277 testes), RED com 8 falhas e 9 mutantes mortos; verif_dz2 no Codex
+- 11:39 colhido VINCULO-DE-HOJE-FORA-DO-CENSO verif_pr5/r.rc (11:39 rc=0): bloqueia 4, fila 7; as quatro recusas da pr5 conferem; abertos: praca mostrada sem gravacao confirmada, escolha perdida ao fechar e reabrir, volta pela aba Pendencias sem o recorte, destino depois de regularizar para quem nao ve o dashboard de gestao
+- 11:39 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: laco_pr5 (compara os laudos da pr3 e da pr5) -> Codex; sem construtor novo ate a decisao
+- 11:41 colhido AVISO-ABONO-EM-DIA-TRABALHADO recorte_g3/r.rc (11:40 rc=0): controle verde (61 testes), RED com 7 falhas e 7 mutantes mortos; verif_g3 no Codex
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel

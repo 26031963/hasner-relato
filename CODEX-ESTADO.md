@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 11:39** · publicado em **20/12/2026 11:39** (UTC-3)
+> Ultima resposta processada: **20/12/2026 11:42** · publicado em **20/12/2026 11:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 11:42 · sessao 5f8918b19334 · - · - · origem=Ronald (tmux)
+
+**B1 e B2 confirmados, ambos permanecem bloqueantes.**
+
+- B1 nasce na pr4. A gravação da praça B pode falhar enquanto a consulta independente confirma visualmente B, mantendo A persistida. O erro da gravação é absorvido pela fila. Regressão e divergência silenciosa da preferência. `app/templates/colaboradores/partials/painel_situacional.html:174-217`, `app/colaboradores/views.py:2733-2738`.
+- B2 tem antecedente na main, cujo timer procura a raiz quando dispara. A reabertura podia fazê-lo ler outra seleção. Na pr4, ele explicitamente abandona a escolha quando encontra a raiz desconectada. A abertura também pode ler A antes de concluir a gravação de B. Regressão e bug no caminho da fatia. `x_5_telas_da_main.txt`, `app/templates/colaboradores/partials/painel_situacional.html:174-195`, `app/templates/core/dashboard2.html:13-28`, `app/templates/colaboradores/partials/botao_painel_situacional.html:38-46`.
+
+A origem comum é a gestão da preferência acoplada à consulta, agora repartida em duas requisições e desacoplada da reabertura. B2 também envolve a reaplicação dos filtros de retorno capturados uma vez. `app/colaboradores/views.py:2733-2738`, `app/templates/core/_posicao_volta.html:41,106-109`.
+
+**Redesenhar a escrita da praça.** Uma escolha explícita dispara imediatamente uma gravação pela porta existente. Enquanto aguarda confirmação, impede outra alteração e reabertura concorrente. Após resposta válida, aplica o recorte confirmado e libera consultas. Em falha, mantém o aviso e recupera a preferência antes de confirmar o valor. Consome o retorno contextual uma vez. Elimina `filaPraca` e `pracaPendente`. `app/templates/colaboradores/partials/painel_situacional.html:157-218`, `app/colaboradores/views.py:2733-2738`, `app/templates/core/_posicao_volta.html:106-109`.
+
+Pesam contra a espera temporária, a ambiguidade de falha após commit e alterações feitas por outras abas. A preferência é um JSON por usuário e sua alteração usa leitura seguida de salvamento. `app/colaboradores/models.py:197-216`. Latência e incidência em produção [nao verificado].
+
+**REDs:** interceptar somente a gravação de B, digitar antes de 250 ms e exigir que B nunca apareça confirmada sem escrita. Escolher B, fechar e reabrir antes do debounce e durante a resposta pendente, exigindo convergência da tela e preferência confirmada. Repetir nas quatro hospedeiras. A prova atual exercita uma gravação e reexecuta URLs posteriormente. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:134-167,439-459`.
+
+**Fila obrigatória:** F4 integra a própria cura da escrita. `praca_id=²` pode ser persistido antes da conversão inválida e comprometer as aberturas posteriores. Validar antes de gravar e garantir que a volta seja consulta. `app/colaboradores/views.py:2733-2738`, `app/colaboradores/services/situacional.py:22-23`, `app/colaboradores/queries.py:90-94`.
+
+A parte da F3 relativa à praça omitida também permite mistura silenciosa concreta entre tela A e lote B. Fixar a praça efetivamente aplicada, inclusive vazia, na query dos lotes. `app/colaboradores/views.py:2858,2887-2893,2923-2924`, `app/templates/colaboradores/partials/painel_situacional.html:336`.
+
+Impacto em colaboradores e minutos por competência [nao verificado], conforme exigência de `app/docs/CORTES.md:744`. Execução dos REDs [nao verificado].
 
 ## 20/12 11:39 · sessao 4f22cd0d4291 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
 
@@ -1673,20 +1694,4 @@ Certificação funcional, RED, mutantes e suíte ficam pendentes do Code e do op
 
 Formato da linha LEI-AKITA em `CLAUDE.md:59`, padrão `escritor unico` em `app/docs/GLOSSARIO.md:12`.
 
-## 20/12 10:25 · sessao 1d793215def2 · - · - · origem=Ronald (tmux)
-
-**B3 — natureza do dia.** A grade já consulta `folga_lancada_do_dia`, que distingue folga manual da pessoa e folga de calendário do vínculo. Uma folga válida pode prevalecer mesmo com `CelulaDia.trabalha=True`. O calendário e o Resolver devem consumir a mesma natureza efetiva, preservando A2 e D4. `app/ponto/precedencia.py:46,244-271,416-471`, `app/escala/utils.py:1228-1253`, `app/ponto/status_dia.py:113-158`.
-
-A resposta já está escrita nos testes de ambos os builders, inclusive calendário alheio, folga manual de vínculo antigo e duas candidatas. `app/escala/tests/test_grade_folga_de_calendario_e_do_vinculo.py:10-25,70-104`. O pouso da DIA uniformiza atribuição e entrada do pareador. A equivalência da natureza usada pela oferta e pelo ato continua exigência desta fatia. `app/docs/CORTES.md:778-783,842-845`.
-
-**B4 — universo da paridade.** Consumir `batidas_apuraveis` junto do mapa `dia_das_batidas`, por PK. A marca reclamada pertence ao dia do turno, a sem reclamante recebe o dia civil pelo próprio juiz. `CargaDaJanela` oferece o mapa e os turnos do mesmo histórico e instante. `app/ponto/turnos.py:2992-3054,3105-3114,3341-3361,3380-3383`.
-
-A contagem atual da tela inclui apenas marcas dos turnos. `batidas_do_dia_turno` também restringe seu universo aos turnos. O contrato precisa incluir as apuráveis sem reclamante, contar cada PK uma vez e excluir retratadas pelo filtro oficial. `app/colaboradores/services/calendario.py:357-361,437-440,725-737`, `app/ponto/turnos.py:3416-3444`.
-
-A dona da DIA entrega a autoridade comum de geometria. A mesma paridade na oferta e no clique permanece responsabilidade desta fatia. A validação deve abranger reclamantes, mudança de data e assinatura dos turnos vizinhos, além dos minutos devidos. `app/ponto/turnos.py:3246-3278`, `app/docs/CORTES.md:842-843`.
-
-**Leitores que merecem selo de igualdade.** A oferta avulsa, o atalho da competência corrente, a consulta plural e a tarefa que consome essa consulta. O atalho atual alimenta somente status, data e recusa. `app/colaboradores/services/calendario.py:186-218,221-268,897-901`, `app/chamados/services/tarefa_do_dia.py:758-774`.
-
-**Construção antecipada.** A disjunção completa de arquivos com ambas as donas permanece [nao verificado]. A candidata a peça independente é um teste dedicado novo da fatia. Alterar o Resolver antes de JAN3 concluir conflita com a responsabilidade de atomicidade registrada em x_3. Na cópia atual, uma recusa de flip pode coexistir com outras escritas porque o rollback ocorre somente quando há erros e nenhuma ação. `app/ponto/services/veredito_celula.py:480-487,511-513`.
-
-_5594 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5595 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
