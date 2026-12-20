@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 06:58:40.** Transcript: `eabdf49e-31ea-456b-8be4-ac67ee396b79.jsonl` (2.5 MB). Acoes na janela: **36**.
+**Medido em 20/12/2026 07:03:29.** Transcript: `eabdf49e-31ea-456b-8be4-ac67ee396b79.jsonl` (2.5 MB). Acoes na janela: **38**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:03:18 | Bash | Espera o próximo resultado das obras em voo | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 07:03:09 | Bash |  | `cd /home/ronald/saas-hasner; date; J=/tmp/claude-1001/s/762704901094/scratchpad/juiz.txt echo "== espera"; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bkzo0cg9f.output echo "== juiz"; python3 bin/rc_sem_colher.py \| tee $J grep -oE '^RC SEM (COLHER\|PROXIMA) [^ ]+ [^ ]+\.rc' $J \| awk '{print $4"/"$5}' \| while read f; do d=logs/ ...` |
 | 06:57:55 | Bash | Espera o próximo resultado das obras em voo | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 06:57:53 | Bash |  | `cd /home/ronald/saas-hasner; O=ORFAS-FILA-DO-VERIFICADOR; D=logs/$O/pouso_s1 setsid bash $PWD/$D/lanca.sh > $D/setsid.out 2>&1 </dev/null & cd /home/ronald/saas-hasner; python3 - "$(date +%H:%M)" <<'PY' import sys,pathlib h=sys.argv[1]; o='ORFAS-FILA-DO-VERIFICADOR' p=pathlib.Path('app/docs/RELATO.md'); L=p.read_text().split('\n') i=[k for k,x in enumerate(L) if f'DESPACHO {o}: inteira_s1 (695b484 ...` |
 | 06:57:45 | Bash |  | `cd /home/ronald/saas-hasner; R=$PWD; O=ORFAS-FILA-DO-VERIFICADOR; A=logs/$O; D=$A/pouso_s1; mkdir -p $D; S=695b4842510270a85265c289c044aa174ec11476; B=464118b3a9b25803794a14d77755f54f929984c6; W=/home/ronald/wt-codex-orfas-fila-do-verificador-055110 git show -s --format=%B $S; TX=$(git rev-parse $S^{tree}); git diff --name-only $B $S \| LC_ALL=C sort > $D/esperados.txt python3 bin/mao_unica.py --h ...` |
