@@ -1,7 +1,170 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:14** · publicado em **20/12/2026 02:14** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:15** · publicado em **20/12/2026 02:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:15 · sessao 252bed7fbc24 · UI-PILULA-HE-CENTRAL-SALDO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: liberar a volta e registrar a fila | onde: app/ponto/services/gestao_he.py:514
+
+## 1. Escritores e leitores
+
+O escritor de todo o resumo é `pendentes_na_central`. A Central recebe o resultado em `he_central` e Relatórios em `he`. `app/ponto/services/gestao_he.py:459`, `app/chamados/views.py:800`, `app/relatorios/views.py:51`
+
+| Campo | Escritor (`gestao_he.py`) | Leitor |
+|---|---|---|
+| `pendentes` | :520 | `templates/relatorios/index.html:118,128` |
+| `recortes` | :513,522 | Soma interna em :520 e testes | [nao verificado]
+| `atalhos` | :517,525 | `templates/chamados/painel_gestao.html:108`, `templates/relatorios/index.html:129` |
+| `url` | :516–517 | `templates/chamados/painel_gestao.html:109`, `templates/relatorios/index.html:115,130,131` |
+| `sem_retrato` | :514,521 | Testes | [nao verificado]
+| `todas_entregues` | :524 | `templates/relatorios/index.html:127` |
+| `tem_retrato` | :474,485,523 | `templates/relatorios/index.html:128` |
+| `mostrar_empresa` | :526 | Ambos os templates, respectivamente :112 e :131 |
+
+**FILA 1 — Campos residuais.** `sem_retrato` perdeu seu leitor de interface e `recortes` perdeu o consumidor externo de produção identificado. Permanecem testes que exigem ambos. Exemplo: empresa A sem retrato e B com dois dias pendentes. A interface inteira pode ser construída pelos atalhos, mas o serviço ainda publica as duas estruturas adicionais. `app/ponto/services/gestao_he.py:513–525`, `app/ponto/tests/test_tela_gestao_he_filtros.py:329,332,368`
+
+## 2. Universo do número anunciado e do destino
+
+Para cada atalho individual, a igualdade é demonstrável pelo código.
+
+| Dimensão | Resultado |
+|---|---|
+| Empresa | O serviço publica o PK que a tela procura. `gestao_he.py:516`, `ponto/views.py:930` |
+| Competência | Mês e ano publicados explicitamente e lidos pelos sanitizadores. `gestao_he.py:516`, `ponto/views.py:937–938` |
+| Dias | Ambos percorrem `colabs[].dias[]` do mesmo retrato. `gestao_he.py:487–493,302–305` |
+| Situação do colaborador | Ambos preservam as pessoas presentes no retrato. O enriquecimento consulta cadastro por PK, independentemente da situação atual. `gestao_he.py:61–66,286–305` |
+| Decisão revogada | Ambos consultam exclusivamente decisões vigentes. `gestao_he.py:92–95,272,491` |
+| Relavra parcial | Ambos leem o retrato atualizado pelo mesmo `ler`. `he_pendente_lavrado.py:303–319` |
+
+O produtor do lote seleciona colaboradores ativos. Se col01 for desligado após a lavratura, seu dia continua nos dois números enquanto permanecer no retrato. `app/ponto/services/he_pendente_lavrado.py:156–183`
+
+**FILA 2 — Divergência entre o selo agregado e o destino do título.** O próprio teste constrói A com um dia e B com dois. O selo mostra três e o título abre A, cuja tela mostra um. Também é possível o primeiro atalho ser zero e uma competência posterior ter pendências. Isso decorre da combinação expressamente prevista em D3. Os links individuais correspondem aos seus números. `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:115–128`, `app/templates/relatorios/index.html:115–119`, `app/ponto/services/gestao_he.py:506–517`
+
+**FILA 3 — Retrato incompleto sem aviso nos atalhos.** Contraexemplo produzido pelo caminho real de lavratura:
+
+- Um colaborador levanta exceção durante a medição e fica fora do retrato. `app/ponto/services/he_pendente_lavrado.py:147–163`
+- O retrato corrente termina com `colabs=[]`, `erros=1`, e é publicado. `app/ponto/services/he_pendente_lavrado.py:181–183,228–235`
+- A Central anuncia zero e Relatórios informa ausência de dias sem decisão nos retratos. O destino mostra zero acompanhado do aviso de um colaborador que não pôde ser lido. `app/ponto/services/gestao_he.py:484–487`, `app/templates/chamados/painel_gestao.html:112`, `app/templates/relatorios/index.html:128`, `app/templates/ponto/gestao_he.html:57–58`
+
+A omissão precede a volta. O produtor está configurado com `--apply`. A existência de retratos parciais na produção efetiva permanece [nao verificado]. `app/config/crons.py:1696`, `app/ponto/management/commands/lavrar_he_pendente.py:43–45`
+
+## 3. Estados do dia
+
+| Estado | Conta como sem decisão no atalho e no destino? |
+|---|---|
+| `sem_decisao` | Sim |
+| `autorizado` | Não |
+| `nao` | Não |
+| Decisão revogada | Sim, pela ausência de decisão vigente |
+
+O modelo armazena os dois estados de decisão. O acessor acrescenta `sem_decisao` quando falta uma linha vigente. Ambos os consumidores comparam exatamente com `sem_decisao`. `app/ponto/models.py:1315–1319,1339–1340`, `app/ponto/services/gestao_he.py:98–107,305,493`
+
+Duas pontas de oito minutos constituem um dia com 16 minutos, contado uma vez nos dois leitores. `app/ponto/services/he_pendente_lavrado.py:60–73,98–109`
+
+## 4. Permissões
+
+As três telas usam o mesmo juiz de ação, cujo resultado é verdadeiro quando pelo menos uma das ações é concedida. `app/colaboradores/mixins.py:322–331`
+
+| Pessoa | Destino HE | Central | Relatórios |
+|---|---|---|---|
+| Staff sem ações de HE, com `ver_relatorios` | 404 | Sem pílula | Sem card |
+| Staff com `ver_folha` e `ver_relatorios` | Abre para leitura | Pílula | Card |
+| Staff com `autorizar_he` e `ver_relatorios` | Abre para decidir | Pílula | Card |
+| Staff com ação de HE, sem `ver_relatorios` | Abre | Pílula | Redireciona ao dashboard |
+
+Fundamento: `app/ponto/views.py:922–924,983`, `app/chamados/views.py:38–41,758–760,795–805`, `app/relatorios/views.py:21–24,39–42`.
+
+Quem perde o atalho era o gestor sem ações de HE na Central ou o titular de `ver_relatorios` sem ações de HE em Relatórios. O destino já recusava essas pessoas. A retirada é a correção D4. Em condições estáveis, desaparece essa classe de clique com 404. `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:146–161`
+
+Quantas pessoas reais perdem o atalho [nao verificado]. O anexo não fornece a distribuição das permissões das 26 pessoas mencionadas.
+
+## 5. Recorte de empresas
+
+As duas origens e o destino consultam `empresas_visiveis()`. Essa função seleciona empresas ativas, exclui CNPJ de diagnóstico e ordena pela razão social. Seu recorte é global dentro do cadastro consultado, sem parâmetro de pessoa. `app/colaboradores/queries.py:78–87`, `app/chamados/views.py:800`, `app/relatorios/views.py:51`, `app/ponto/views.py:925–932`
+
+Em condições estáveis, toda empresa publicada pelo serviço pertence à lista aceita pelo destino. Restrições adicionais por pessoa em produção [nao verificado]. [nao verificado]
+
+## 6. Segurança do acesso a `correntes`
+
+O acesso de `app/ponto/services/gestao_he.py:515` está protegido por duas condições. Com destaques, o lado direito do `or` não é avaliado. Sem destaques, a ausência da chave em `correntes` provoca `continue` antes do acesso. `app/ponto/services/gestao_he.py:508–515`
+
+| Caso | Resultado |
+|---|---|
+| Corrente sem retrato | Atalho com `pendentes=None` |
+| Somente anterior aberta com pendência | Atalho da anterior |
+| Somente anterior aberta e zerada | Competência omitida |
+| Corrente entregue e anterior entregue | Lista sem atalhos, `todas_entregues=True` |
+| Lista de empresas vazia | Lista sem atalhos, `todas_entregues=False` |
+
+Fundamento: `app/ponto/services/gestao_he.py:477–527`. A lista de competências sempre começa pela corrente, e a anterior depende do K6. `app/ponto/services/he_pendente_lavrado.py:330–346`
+
+Não há contraexemplo de `KeyError` nesse acesso.
+
+## 7. HTML
+
+- As âncoras da Central são independentes. Em Relatórios, a âncora do título fecha antes dos links de recorte. `app/templates/chamados/painel_gestao.html:108–119`, `app/templates/relatorios/index.html:115–132`
+- O endereço nasce de `reverse` e `urlencode`. Os templates usam interpolação normal, com autoescape do Django e sem `safe`. Os testes recuperam os endereços com `unescape` e seguem os links. `app/ponto/services/gestao_he.py:505–517`, `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:58–75`
+- Central, Relatórios e destino estendem literalmente `base.html`. Mesmo que o processador entregue `base_app.html` em `base_tpl`, esses templates continuam na casca administrativa. `app/templates/chamados/painel_gestao.html:1`, `app/templates/relatorios/index.html:1`, `app/templates/ponto/gestao_he.html:1`, `app/core/context_processors.py:210`
+
+**FILA 4 — Área clicável reduzida em Relatórios.** Antes, a âncora envolvia o card inteiro (anexo `x_3_brief.md`, `app/templates/relatorios/index.html:113–135`). Agora, tocar na descrição ou em “Nenhum dia sem decisão” não navega. Ícone, título e linhas de pendência são clicáveis. É uma consequência da divisão de destinos autorizada por D3, com redução demonstrável da área de toque. `app/templates/relatorios/index.html:114–134`
+
+No celular, a grade possui largura mínima de 260px por card e as pílulas da Central admitem quebra de linha. A geometria efetivamente renderizada e a usabilidade por toque estão [nao verificado]. `app/templates/relatorios/index.html:100`, `app/templates/chamados/painel_gestao.html:94`
+
+## 8. Custo
+
+**Zero consultas adicionais no contador de HE.** O diff substitui o acesso ao mapa em memória e acrescenta a construção dos endereços. `app/ponto/services/gestao_he.py:491–517`
+
+O teste existente verifica o orçamento SQL por empresa: [nao verificado]
+
+| Cenário do teste | K6 | Retratos | Decisões | Total | [nao verificado]
+|---|---:|---:|---:|---:|
+| Sem registro de exportação | 2 | 2 | 2 | 6 |
+| Corrente entregue | 3 | 1 | 1 | 5 |
+| Corrente entregue e anterior com TXT revogado | 4 | 1 | 1 | 6 |
+
+`app/chamados/tests/test_atalho_he_na_central.py:279–309`
+
+- **Central:** acrescenta uma chamada a `tem_acao` somente na página cheia. Superuser acrescenta zero consultas. Para outros usuários, a estimativa com o backend padrão do Django é zero com cache aquecido ou duas consultas com cache frio [nao verificado]. `app/chamados/views.py:777–800`, `app/colaboradores/mixins.py:328–331`
+- **Relatórios:** acrescenta uma chamada ao mesmo juiz já consultado por `_requer_staff`. Estimativa de zero consultas incrementais pelo reaproveitamento do cache de permissões [nao verificado]. `app/relatorios/views.py:24,41`
+- Sem permissão de HE, ambas economizam a consulta das empresas e todo o custo do contador. `app/chamados/views.py:796–800`, `app/relatorios/views.py:41–51`
+
+## 9. RED, mutantes e classes de reprovação
+
+O placar informa controle verde com 205 testes, RED com nove falhas e os seis mutantes mortos. A volta informa 20.951 testes, zero vermelhos, zero fora da catraca e Ruff zero. `x_4_placar.txt:1–8`, `x_5_volta.txt:1` [nao verificado]
+
+| Mutante | Motivo de morte compatível com o teste e o placar | [nao verificado]
+|---|---|
+| M1 | A leitura manual deixa de chamar o acessor exigido pelo teste de revogação. `test_atalho_he_abre_o_que_anuncia.py:210,214` | [nao verificado]
+| M2 | A Central perde a marca introduzida exclusivamente na URL do serviço. `test_atalho_he_abre_o_que_anuncia.py:133–144` |
+| M3 | Os links genéricos perdem empresa/competência, quebrando a correspondência e os endereços esperados. `test_atalho_he_abre_o_que_anuncia.py:97,124–128,192` |
+| M4 | A ausência das guardas permite chamar indevidamente o contador. `test_atalho_he_abre_o_que_anuncia.py:150,159,167–168` |
+| M5 | O card desaparece após falha do contador e perde a mensagem obrigatória. `test_atalho_he_abre_o_que_anuncia.py:172` |
+| M6 | O zero de novembro nomeia A em vez de B. `test_atalho_he_abre_o_que_anuncia.py:186–189` |
+
+As falhas nominais são compatíveis com as mutações. A asserção efetivamente registrada em cada execução, inclusive no RED, permanece **[nao verificado]**, pois o placar omite os tracebacks.
+
+O RED também contém duas falhas estruturais dos testes existentes de Relatórios, que passam a exigir a nova estrutura do card. Essas falhas isoladas não demonstram a divergência antiga de competência. `app/relatorios/tests/test_index_enxuto.py:89–122`
+
+### Testes existentes alterados [nao verificado]
+
+- Central: mudou somente o cenário, concedendo `ver_folha` ao usuário. Preservou as três asserções de falha do contador. `app/chamados/tests/test_atalho_he_na_central.py:263–277`
+- Relatórios: mudou asserções e cenário. Retirou a exigência de link único, passou a fornecer atalhos e acrescentou a comparação dos três endereços. O teste de competências entregues ganhou uma asserção de endereço. Alterações coerentes com D3. `app/relatorios/tests/test_index_enxuto.py:89–122`
+
+### Classes que já reprovaram obras
+
+| Classe | Veredicto |
+|---|---|
+| Segundo juiz | Curado o acesso duplicado ao estado. Permissão e competência continuam delegadas aos respectivos juízes. `gestao_he.py:493`, `he_pendente_lavrado.py:339–346`, `colaboradores/mixins.py:322` |
+| Segundo escritor fora da porta | Nenhuma escrita nova de decisão ou dinheiro no caminho produtivo. A escrita direta da revogação pertence à fixture do teste. `gestao_he.py:459–527`, `test_atalho_he_abre_o_que_anuncia.py:197–206` | [nao verificado]
+| Relógio fora da borda | A volta preserva a captura de hoje na view e seu repasse ao serviço. `chamados/views.py:800`, `relatorios/views.py:46–51` |
+| Derivação paralela | Endereços produzidos uma vez por atalho. A soma do contador e a soma da tela usam o mesmo acessor e predicado. `gestao_he.py:305,493,516–517` |
+| Selo sem mordida | Os seis mutantes têm falha registrada. O teste de delegação do M1 utiliza uma espionagem deliberada da chamada ao acessor. `x_4_placar.txt:3–8`, `test_atalho_he_abre_o_que_anuncia.py:207–214` | [nao verificado]
+| Campo com dois significados | `None` significa retrato ausente e zero significa nenhum dia sem decisão no retrato lido. Permissão e falha do contador possuem respostas distintas em Relatórios. `gestao_he.py:483–486`, `relatorios/views.py:41–42,58–59` |
+
+**Parecer:** nenhum bloqueador demonstrado na volta. A igualdade dos números individuais está sustentada pelo código. Permanecem os quatro pontos classificados como FILA.
+
+Verificação somente por leitura. A cópia não possui metadados Git acessíveis, portanto a confirmação independente do HEAD permanece [nao verificado]. Nenhum arquivo foi criado ou alterado.
 
 ## 20/12 02:14 · sessao f182c1f00063 · BO-ROTULO-FILA-DO-VERIF-C6 · verificador · origem=Code
 
@@ -1485,87 +1648,4 @@ Sintaxe dos 46 arquivos alterados aprovada pelo `py_compile`. O censo estático 
 
 Quatro arquivos da frente paralela precisam receber as assinaturas novas. As causas dos grupos 21 e 22, a suíte e a execução dos mutantes continuam [nao verificado]. [nao verificado]
 
-## 20/12 01:04 · sessao d966294c69ac · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: Code executar teste, RED e M5 | onde: app/ponto/tests/test_vinculo_de_referencia_em_lote.py:107
-
-- **D1:** comentário corrigido conforme o significado do mapa em `app/ponto/services/fechamento_lista.py:83`. Alteração em `app/ponto/views.py:1198-1200`.
-- **D2:** célula gerada pela porta real, dois vínculos cobrindo o último dia, precedência sem geradora escolhendo A e referências singular e em lote exigindo B. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:107-132`.
-- **D3:** asserções existentes preservadas. A janela invertida permanece fora desta volta. `app/escala/alimentacao.py:382-393`.
-
-Sintaxe conferida com `python3 -m py_compile`, rc 0, nos dois arquivos alterados. `git diff --check` passou. Suite, RED e morte do mutante [nao verificado]. [nao verificado]
-
-## M5
-
-Ao omitir `celulas`, a precedência escolhe A (`app/escala/alimentacao.py:283-298`). A falha esperada é na asserção do lote em `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:132`, no teste `test_RED_lote_respeita_geradora_encerrada_com_vigencia_sobreposta`.
-
-Aplicabilidade conferida com `git apply --check --recount --unidiff-zero`, rc 0.
-
-```diff
-diff --git a/app/escala/alimentacao.py b/app/escala/alimentacao.py
---- a/app/escala/alimentacao.py
-+++ b/app/escala/alimentacao.py
-@@ -370 +370 @@
--    return {(cid, d): vinculo_do_dia(cid, d, _escs.get(cid, []), celulas=_cels) for cid, d in _pares}
-+    return {(cid, d): vinculo_do_dia(cid, d, _escs.get(cid, [])) for cid, d in _pares}
-```
-
-## Diff da entrega
-
-```diff
-diff --git a/app/ponto/tests/test_vinculo_de_referencia_em_lote.py b/app/ponto/tests/test_vinculo_de_referencia_em_lote.py
-index ac872a202..c65c7120a 100644
---- a/app/ponto/tests/test_vinculo_de_referencia_em_lote.py
-+++ b/app/ponto/tests/test_vinculo_de_referencia_em_lote.py
-@@ -104,6 +104,33 @@ class VinculoDeReferenciaEmLoteTest(TestCase):
-             self.assertEqual([lote[c.pk].tipo_escala.tipo_ciclo for c in (unico, troca, encerrado)],
-                              ['12x36', '12x36', '12x36'])
- 
-+    def test_RED_lote_respeita_geradora_encerrada_com_vigencia_sobreposta(self):
-+        from escala.alimentacao import (celulas_do_periodo, escalas_do_periodo,
-+                                        vinculo_cobre_a_data, vinculo_do_dia, vinculos_de_referencia)
-+        from ponto.services.fechamento import vinculo_de_referencia
-+
-+        ini, fim = JANELA_11
-+        colab = self._colab(0, self.posto11)
-+        # A celula nasce de B enquanto ele esta ativo. A passa a cobrir o
-+        # mesmo dia depois do encerramento de B, com inicio distinto.
-+        encerrado = self._vinculo(colab, self.te12, fim, fim, encerrado=True)
-+        ativo = EscalaColaborador.objects.create(
-+            colaborador=colab, posto=colab.posto, tipo_escala=self.te5,
-+            data_inicio=ini, ativa=True, data_ancora_colaborador=ini)
-+
-+        celulas = celulas_do_periodo([colab.pk], ini, fim)
-+        self.assertEqual(celulas[colab.pk, fim].escala_geradora_id, encerrado.pk)
-+        escalas = escalas_do_periodo(colab.pk, ini, fim,
-+                                     mais={c.escala_geradora_id for c in celulas.values()})
-+        self.assertCountEqual([ec for ec in escalas if vinculo_cobre_a_data(ec, fim)],
-+                              [ativo, encerrado])
-+        # Sem o carimbo da celula, a precedencia escolheria o ativo.
-+        self.assertEqual(vinculo_do_dia(colab.pk, fim, escalas, celulas={}), ativo)
-+
-+        singular = vinculo_de_referencia(colab.pk, ini, fim, escalas, celulas)
-+        self.assertEqual(singular, encerrado)
-+        self.assertEqual(vinculos_de_referencia({colab.pk: JANELA_11}), {colab.pk: encerrado})
-+
-     def _dupla_com_troca_posterior(self, indice):
-         # A troca de 11/09 ocorre fora da competencia do corte 11, mas
-         # dentro da janela default 21. O primeiro tambem tem o fim orfao.
-diff --git a/app/ponto/views.py b/app/ponto/views.py
-index a4968e5d8..a012f2040 100644
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -1196,8 +1196,8 @@ def fechamento_mensal(request):
-         pode_aprovar, n_sem_ancora = False, None
-     sem_calculo = sum(1 for r in resumos if not r['fechamento'])
-     # 31/07 PERF: era 1 EXISTS por colaborador dentro do laco (465 queries
--    # na J.A). O conjunto de quem TEM escala ativa ja e derivavel de _esc_lbl,
--    # montado numa query so la em cima.
-+    # na J.A). _esc_lbl guarda o vinculo de referencia da competencia,
-+    # e a chave falta quando nenhum dia da janela tem vinculo que responda.
-     sem_escala = sum(1 for r in resumos if r['colaborador'].pk not in _esc_lbl)
-     return render(request, 'ponto/fechamento.html', {
-         'empresas': empresas,
-```
-
-_5353 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5354 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
