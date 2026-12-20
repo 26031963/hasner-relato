@@ -779,6 +779,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 23:55 PRE-APROVADO (a): recorte_c7 e volta_c7 da O50 cancelados antes de rodar, volta superada pela c8 (logs/O50-CELULA-APOS-DESLIGAMENTO/recorte_c7/CANCELADA.txt)
 - 23:55 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: c8, entrega travada antes do colaborador no Resolver e censo dos chamadores das duas portas -> Codex construtor (construtor_c8, base 2394296e0)
 - 23:56 colhido O50-CELULA-APOS-DESLIGAMENTO diff_c7/r.rc (23:56 rc=0): refeito com uma transacao por pessoa, 0 erro de trava, previsto igual em toda empresa e competencia, 0 nao desligado muda, 6 desligados mudam so em realizado ou classe do dia; 0 celula criada na base e na cura, coerente com a sonda_c4 (conferido 23:56): os 25 dias sao anteriores a janela do gerador e ja tem celula, 0 dentro dela
+- 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
 - 11:26 colhido MOTOR-LE-O-TURNO destino_casos/r.rc (11:25 rc=0): vermelho por lacuna, parte dos casos sem colab, dia ou minutos; a lista nao vai ao BACKLOG ate a sombra medir
 - 11:26 DESPACHO MOTOR-LE-O-TURNO: script da sonda nominal -> Codex leitura, depois da volta_j1 da B3 (sonda_destinos)
