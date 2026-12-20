@@ -1338,6 +1338,15 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 11:46 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga livre
 - 11:47 colhido AVISO-ABONO-EM-DIA-TRABALHADO verif_g3/r.rc (11:46 rc=0): bloqueia 1, fila 2; os dois bloqueios da g2 resolvidos; aberto: as respostas JSON de erro do lote na tela de ausencias
 - 11:47 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: laco_g3 (compara os laudos da g2 e da g3) -> Codex; sem construtor novo ate a decisao
+- 11:50 colhido O38 verif_dz2/r.rc (11:47 rc=0): bloqueia 3, fila 8; frase de validada para resposta reaberta no meio, conta de pendentes do inline e aviso da irma que a tela deixou de mostrar; primeiro laudo da fatia, sem laco
+- 11:50 DESPACHO O38: construtor_dz3 -> Codex construtor, sobre a juncao em copia 8f9344a3a (dz2 + rq5)
+- 11:50 PUXADA O38 -> vaga livre
+- 11:50 O38: F1 (trilha diz criada para ancora reaproveitada), F3 (titulo mistura desfechos) e F6 vao ao ESMERIL
+- 11:52 colhido ABONO-LE-O-CATALOGO host_cj4/r.rc (11:50 rc=71): infra; o selo test_hook_stop_borda parou no teto de 300 s, com carga perto de 11 na VM; os cinco arquivos dele que conferi sao iguais aos da nv1, que fechou 142 verdes; bateria inteira repetida em host_cj4_b, mesmo teto
+- 11:53 colhido AVISO-ABONO-EM-DIA-TRABALHADO laco_g3/r.rc (11:50 rc=0): continuar; a resposta dos lotes se perde na tela, no caminho que a g3 mexeu
+- 11:53 DECIDIDO PELA LEI LEI-AKITA 6 e PRINCIPIO: AVISO-ABONO-EM-DIA-TRABALHADO cura na tela, pelo tratador que ja existe | contestavel; os 2 itens de fila do verif_g3 vao ao ESMERIL
+- 11:53 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: construtor_g4 -> Codex construtor, na fila da vaga (as 2 ocupadas: VINCULO pr6 e O38 dz3)
+- 11:53 superado SELOS-LENTOS-CENSO-300 insumo_final_cj4/r.rc (11:53 rc=9): parado por mim, esperava o host_cj4; refeito em insumo_final_cj4_b
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -15761,6 +15770,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 11:52:40 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:031ddba09d (5890 car., na trilha privada)
 
 **20/12 11:14:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:97fdf7396f (264 car., na trilha privada)
 

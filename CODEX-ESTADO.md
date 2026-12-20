@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 11:50** · publicado em **20/12/2026 11:51** (UTC-3)
+> Ultima resposta processada: **20/12/2026 11:52** · publicado em **20/12/2026 11:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 11:52 · sessao 9ac24526993b · O38 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: autorizar ajuste do duble de recusa | onde: app/chamados/tests/test_fio_le_o_juiz.py:251
+
+A D6 exige corrigir um arquivo fora da lista autorizada. O dublê de `_materializar_uma` retorna implicitamente `None`, incompatível com a leitura direta de `resultado.desfechos` exigida pela decisão. `app/chamados/tests/test_fio_le_o_juiz.py:251` e `app/chamados/services/validacao.py:857`.
+
+Parei conforme a D8. Nenhum arquivo alterado. Cura, REDs e mutantes pendentes [nao verificado].
 
 ## 20/12 11:50 · sessao d3cb7108dc06 · AVISO-ABONO-EM-DIA-TRABALHADO · leitura · origem=Code
 
@@ -1891,188 +1899,4 @@ A fábrica evita emitir pergunta sobre célula que absolve. A fixture anterior c
 
 **Veredito final:** B1 do x_8 resolvido no banco. A volta ainda bloqueia pela possibilidade de notificar um chamado que desaparece com o rollback. Os antigos F2, F3 e F4 permanecem com seus destinos próprios. `app/ponto/services/veredito_celula.py:512-519`, `app/ponto/management/commands/detectar_ausencias.py:790-799`.
 
-## 20/12 10:42 · sessao e0dca416b2eb · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: abrir BO-3.3 e medir coexistencia | onde: app/folha/retrato_folha.py:586
-
-**Uma das duas vagas pode ser ocupada pelo item BO-3.3.** A segunda fica livre. A decisão aplica as três perguntas de `CLAUDE.md:233-238` e a quarta do corte fornecido no anexo x_2.
-
-## A. BO-ROTULO-FILA-DO-LAUDO-J1
-
-| Item | Veredito | Pergunta decisiva e prova |
-|---|---|---|
-| 3.1 — `ec_id` | **NAO ABRE** | **P1.** Dado sem leitor. `_vinculos` grava a chave no dicionário, mas a lista, o predicado da proposta, o HTML e o PDF não a consomem. `app/escala/services/cadastro_realidade.py:928,990-1006,1155,1434-1449`; `app/templates/escala/cadastro_x_realidade.html:28-31`. |
-| 3.2 — data inválida | **NAO ABRE** | **P1.** Existe fragilidade em `fromisoformat`, porém o produtor entrega data ISO ou `None`. Nenhum produtor real de valor inválido identificado. `app/escala/services/cadastro_realidade.py:1136-1138`; `app/ponto/services/esmeril_espelho.py:268-298`. |
-| 3.3 — rótulo por data | **ABRE** | **P1–P4.** Há informação publicada cuja apresentação depende indevidamente da existência de aviso cadastral. O defeito está nos leitores da foto, com alcance acima do corte. `app/folha/retrato_folha.py:581-608,1122-1128,1194-1205`. |
-| 3.6 — frescor | **NAO ABRE** | **P1/P3.** O retrato é uma publicação periódica e a tela já avisa quando detecta desatualização. `app/folha/management/commands/lavrar_retrato_folha.py:63-79`; `app/folha/retrato_folha.py:1530-1547`; `app/templates/folha/_retrato_barra.html:20-23`. |
-| 3.7 — folga regularizada | **NAO ABRE** | **P1/P2.** A lista consulta o cadastro atual e a gaveta consome a publicação gravada. A sonda completou sem registrar casos. `app/escala/services/cadastro_realidade.py:672-694`; `app/folha/retrato_folha.py:1122-1128`; anexo x_3, bloco 3.7. |
-
-### Alcance efetivamente medido
-
-| Item | Competência | Pessoas | Dias distintos | Pessoa-dias |
-|---|---|---:|---:|---:|
-| 3.1 | 10/2026 | 9 | 12 | 13 |
-| 3.1 | 11/2026 | 145 | 31 | 975 |
-| 3.1 | 12/2026 | 227 | 29 | 1.430 |
-| 3.3 | 11/2026 | 187 | 31 | 698 |
-| 3.3 | 12/2026 | 348 | 29 | 1.508 |
-
-Fonte dos números: anexo `x_3_sonda_bo.txt:11-23`.
-
-- **3.1:** as 532 pessoas com `ec_id`, das quais 275 sem assinatura datada, constituem alcance do campo transportado. A chave é dispensável para os consumidores identificados. `app/escala/services/cadastro_realidade.py:928,1155,1383-1386`; anexo `x_3_sonda_bo.txt:9-10`.
-- **3.2:** a lavra 185973 foi carregada integralmente, com 366 colaboradores na lavra e 594 linhas publicadas. Nenhuma falha observada nessa execução. Anexo `x_3_sonda_bo.txt:3-7`. [nao verificado]
-- **3.3:** a medida demonstra ausência do rótulo específico por data. O resumo efetivo usa `_rotulo_do_dono_publicado`, enquanto a gaveta usa também `_rotulos_dos_dias_publicados`. A quantidade de divergências efetivas de dono na tela é [nao verificado]. `app/folha/retrato_folha.py:604-630,665,1123,1192-1205`.
-- **3.6:** um dos oito retratos está desatualizado, o PK 14, empresa 2, competência 12/2026. Contém 483 colaboradores, 66 com avisos, 29 dias e 263 pessoa-dias de aviso. Quantos mudaram desde a publicação é [nao verificado]. Anexo `x_3_sonda_bo.txt:27-35`.
-
-**Dinheiro errado já exportado:** [nao verificado]. Os conjuntos `ids_comp_entregue` vazios são resultados da consulta de competência entregue, conforme o anexo x_4, e não constituem comparação de valores monetários.
-
-### 3.4 e 3.5 — FALTA MEDIDA (P2)
-
-O `TypeError` decorre de `coexistencia()` usar `defaultdict(set)`, enquanto `registrar()` espera um dicionário indexado por competência. Recebe um `set` e tenta indexá-lo. Anexo x_4, funções `coexistencia` e `registrar`; anexo `x_3_sonda_bo.txt:24-25`.
-
-**Conserto da sonda existente**, dentro de `coexistencia()`:
-
-```python
-grupos = defaultdict(lambda: defaultdict(set))
-```
-
-Substituir também o laço final de impressão dos grupos por:
-
-```python
-for nome, grupo in sorted(grupos.items()):
-    for (ano, mes), pares in sorted(grupo.items()):
-        ids = {cid for cid, _, _ in pares}
-        print(nome, ano, mes, sorted(ids), len(ids),
-              len({d for _, d, _ in pares}),
-              len({(cid, d) for cid, d, _ in pares}))
-```
-
-O restante do x_4 já chama `lista`, `dias_na_lista` e `vinculos_dos_dias`, com conexão somente leitura.
-
-- **3.4:** coexistência de assinaturas pode ser legítima. O sistema já unifica o dono e exclui C14 quando encontra vínculo e A11 quando o juiz responde outro dono. Alterar esse julgamento pertence às obras vivas, pela P4. `app/escala/services/cadastro_realidade.py:1285-1348`.
-- **3.5:** a lavra antiga conserva deliberadamente a A11 agregada quando falta identificação do vínculo ou mês medido. A sonda corrigida mede coexistência. A identidade do evento agregado permanece [nao verificado]. `app/escala/services/cadastro_realidade.py:1134-1138,1220-1232`.
-
-## B. JA12-FILA-DOS-LAUDOS
-
-| Item | Veredito | Pergunta decisiva e prova |
-|---|---|---|
-| 1 — Sem escala | **NAO ABRE** | **P1/P3.** O número está correto segundo sua pergunta. Cabe explicitar o rótulo. `app/ponto/services/fechamento_lista.py:74-83`; `app/ponto/views.py:1201-1204`. |
-| 2 — custo da gaveta | **NAO ABRE** | **P4.** O carregamento consome a autoridade do dia da batida, cuja entrada está sendo unificada pela DIA. Medir o custo para a dona. `app/colaboradores/services/drawer.py:46-81`; `app/ponto/turnos.py:3117-3130`; `app/docs/CORTES.md:779-783`. |
-| 3 — teste de sobreposição | **NAO ABRE** | **P1.** A gaveta já determina se existe escala posicionável pelos vínculos vencedores dos dias. O cenário faltante acrescenta cobertura. `app/colaboradores/services/drawer.py:81,130-143,180`; `app/escala/alimentacao.py:280-299`. |
-| 4 — dois carregadores | **NAO ABRE** | **P1/P4.** Existe contraexemplo fora das janelas produzidas pelas portas reais. A consolidação pertence à VINCULO. `app/escala/alimentacao.py:373-393`; `app/ponto/services/fechamento.py:133-151`; `app/docs/BACKLOG.md:1953`. |
-
-**B1 — os dois números têm significados diferentes.**
-
-- Fechamento conta pessoas sem vínculo respondente em nenhum dia da competência. Sugestão de rótulo **Sem vínculo na competência**. `app/ponto/services/fechamento_lista.py:74-83`; `app/templates/ponto/fechamento.html:79,219`.
-- Vinculação de colaboradores conta ausência de escala marcada `ativa=True`. Sugestão **Sem cadastro de escala ativo**. `app/colaboradores/views.py:39-56,79-101`; `app/templates/colaboradores/vincular.html:77-82`.
-
-Uma escala encerrada que cobriu um dia da competência pode ser contada pela segunda tela e ficar fora do contador da primeira. Alcance em produção [nao verificado]. Mesmas fontes acima.
-
-**B4 — contraexemplo**
-
-Janela invertida de 02/12/2026 a 01/12/2026, com vínculo respondente em 01/12. O carregador em lote consulta primeiro o dia final e devolve o vínculo. O singular encerra imediatamente e devolve `None`. `app/escala/alimentacao.py:382-393`; `app/ponto/services/fechamento.py:145-151`.
-
-Os chamadores produtivos obtêm janelas ordenadas pela competência. Nenhum produtor de janela invertida identificado. `app/ponto/services/fechamento_lista.py:74-83`; `app/folha/services/ranking_he.py:129-142`; `app/folha/export.py:47-51`; `app/ponto/janelas.py:21-33,65-69`.
-
-### B2 — sonda pendente para a obra dona
-
-Mede PK, quantidade de dias com marcações, quantidade de marcações e duração em milissegundos. Chama o serviço real da gaveta usado pela porta em `app/colaboradores/views.py:3106-3114`.
-
-```python
-import datetime as dt
-import logging
-from time import perf_counter_ns
-
-from django.contrib.auth import get_user_model
-from django.db import connection
-from colaboradores.mixins import get_colaboradores_visiveis
-from colaboradores.services.drawer import contexto_drawer
-from ponto.turnos import marcacoes_cruas_por_dia
-
-logging.disable(logging.CRITICAL)
-
-with connection.cursor() as c:
-    c.execute("SET default_transaction_read_only = on")
-    c.execute("SET statement_timeout = '30s'")
-
-u = get_user_model().objects.filter(
-    is_active=True, is_superuser=True
-).first()
-
-for colab in get_colaboradores_visiveis(u).iterator(chunk_size=100):
-    try:
-        t = perf_counter_ns()
-        contexto_drawer(colab, u)
-        ms = (perf_counter_ns() - t) // 1_000_000
-        dias = marcacoes_cruas_por_dia(
-            colab, dt.date.min + dt.timedelta(days=2),
-            dt.date.max - dt.timedelta(days=1),
-        )
-        print(colab.pk, len(dias), sum(map(len, dias.values())), ms)
-    except Exception:
-        print("falha", colab.pk, 1)
-```
-
-Quantidade de colaboradores afetados e latência na produção [nao verificado].
-
-## C. ORFAS-FILA-DO-VERIFICADOR
-
-**2 — NAO ABRE (P1).** Nenhum produtor real identificado da falha alegada. A resolução da autoria antecede o savepoint, mas as portas examinadas já resolvem o usuário anteriormente. Cron e shell usam o ator do processo, sem consulta de autenticação. `app/core/observ.py:17-32,110-152`; `app/api/views.py:392-398`; `app/core/views.py:42-68`.
-
-**3 — NAO ABRE (P1).** Nenhum produtor real desprotegido identificado. A foto de exceção exige pergunta recém-criada. Os produtores `criar_ou_atualizar_disputa` e `criar_disputa_a_partir_de_chamados_orfaos` mantêm transação externa e trava pelo PK do colaborador. `app/chamados/services/disputa_emissao.py:490-510,704-720,769-775,1173-1183,1434-1436`; `app/chamados/models.py:3287-3306`.
-
-A fábrica da célula também está protegida pelos caminhos do cartório, reconciliador e backfill. `app/chamados/services/fabrica_da_celula.py:160-176`; `app/ponto/services/cartorio.py:1073-1102,1180`; `app/chamados/reconciliador.py:1713-1718`; `app/chamados/management/commands/backfill_fio_morto_e4b.py:467-475`.
-
-Incidência em produção, pessoas, dias e dinheiro dos dois itens [nao verificado].
-
-## Contrato da obra que abre — BO-3.3
-
-**Origem do defeito.** Os formatadores de dono e ação por data condicionam sua resposta à existência de um aviso cadastral, embora a publicação já contenha fio, dono, ação e data. `app/folha/retrato_folha.py:581-630`; `app/folha/portas_retencao.py:405-415`.
-
-**ENTRADA-DE-OBRA**
-
-1. A apresentação omite informação já publicada. `app/folha/retrato_folha.py:586-587,1194-1205`.
-2. Alcance de 187 e 348 pessoas nas respectivas competências. Anexo `x_3_sonda_bo.txt:18-22`.
-3. Validação cadastral ou aviso na origem não resolve a condição indevida do leitor. `app/folha/retrato_folha.py:586,608`.
-4. A cura cabe exclusivamente na formatação da publicação gravada. Os dados necessários estão disponíveis sem nova consulta ao juiz C19, ao motor ou ao juiz da competência. `app/folha/retrato_folha.py:589-601`; `app/folha/portas_retencao.py:477-480`. Escopo específico da fatia BO ap4 [nao verificado].
-
-**Censo de leitores**
-
-- Resumo web, PDF e raio-X por `desenho_do_led`. `app/folha/views_retrato.py:287,444,536`.
-- Gaveta por `portas_e_dias_da_linha` e `o_que_fazer`. `app/colaboradores/views.py:1088-1093`.
-- Apresentação dos rótulos datados. `app/templates/folha/_retrato_o_que_fazer.html:92-96`.
-
-**Censo de escritores**
-
-- Publicação por `publicacao_da_retencao`. `app/folha/portas_retencao.py:365-415`.
-- Composição das linhas do retrato. `app/folha/retrato_folha.py:1318-1355`.
-- Gravação por `lavrar_retrato_folha`. `app/folha/management/commands/lavrar_retrato_folha.py:77-79`.
-
-**Arquivos previstos para a construção**
-
-- `app/folha/retrato_folha.py`
-- `app/folha/tests/test_dono_cadastral_do_dia.py`
-- `app/folha/tests/test_retrato_folha_quadros.py`
-
-**RED pela regra vigente**
-
-| Caso | Resposta exigida |
-|---|---|
-| Dois dias publicados, com donos distintos, sem aviso cadastral | Resumo apresenta ambos os donos e suas contagens; gaveta apresenta as ações dos respectivos dias. | [nao verificado]
-| Dia publicado pertencente ao colaborador, sem aviso | Rótulo datado de Colab e resposta no app. | [nao verificado]
-| Foto legada, sem publicação datada | Conserva a informação agregada disponível. |
-| Usuário sem acesso à porta publicada | Conserva a indicação de dono e respeita a autorização do destino. | [nao verificado]
-
-Fundamento dos RED: `app/docs/LEIS.md:60`; `app/docs/CORTES.md:809`; `app/folha/retrato_folha.py:1101-1128`.
-
-**Padrão:** Single Source of Truth, fonte única. `app/docs/GLOSSARIO.md:11`.
-
-**Rito:** mão única, por tocar `folha/`. `CLAUDE.md:159-160`.
-
-**Perguntas de lei:** 0. O corte existente já determina a leitura da mesma resposta publicada. `app/docs/CORTES.md:809`.
-
----
-
-Leitura concluída sem alterações de arquivo. A identidade Git da cópia é [nao verificado], pois o diretório do hash informado não contém metadados Git acessíveis.
-
-_5604 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5605 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
