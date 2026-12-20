@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 00:27** · publicado em **20/12/2026 00:27** (UTC-3)
+> Ultima resposta processada: **20/12/2026 00:37** · publicado em **20/12/2026 00:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 00:37 · sessao ac77d7da60f9 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar a volta intermediaria | onde: bin/suite.sh:875
+
+**Cura aplicada.** A linha 876 voltou a ser idêntica à da main, incluindo o comentário. A decisão do registro é marcada na linha anterior somente quando `_RP_VM` está vazio. [nao verificado]
+
+```diff
+-  [ -n "$_RP_VM" ] || { _JOB_DECISAO=(--decidido); exit "$_rp"; }   # o rc da rota encerra a suite; so ROTA VM segue para a trava [nao verificado]
++  [ -n "$_RP_VM" ] || _JOB_DECISAO=(--decidido)
++  [ -n "$_RP_VM" ] || exit "$_rp"   # o rc da rota encerra a suite; so ROTA VM segue para a trava [nao verificado]
+```
+
+## D3 — Censo das âncoras
+
+| Selo (em `bin/tests/`) | Arquivo alvo | Âncoras conferidas | Âncoras perdidas após cura |
+|---|---|---|---|
+| `test_suite_pouso_na_pista.sh:1034–1215` | `suite.sh` | 55 chamadas, todas com ocorrência única | 0 | [nao verificado]
+| `test_suite_rota_pista.sh:750–860` | `suite.sh` | 47 chamadas, todas com ocorrência única | 0 | [nao verificado]
+| `test_suite_pista_c16.sh:340–423` | `suite.sh` | 14 chamadas, todas com ocorrência única | 0 | [nao verificado]
+| `test_suite_motivo.sh:296–382` | `suite.sh` | 33 chamadas e 3 âncoras fixas | 0 | [nao verificado]
+| `test_rm_com_guarda.sh:200–429` | `suite.sh` | 14 verificações de contagem | 0 | [nao verificado]
+| `test_volta_intermediaria_rc.sh:112–167` | `volta_intermediaria.sh` | 3 linhas exatas | 0 |
+| `test_registro_job.sh:246,367` | `sombra.sh` | 2 substituições de caminho | 0 |
+| `test_registro_job.sh:365` | `suite_impacto_host.sh` | 1 substituição de caminho | 0 |
+| `test_suite_impacto_host_mundo.sh:112` | `suite_impacto_host.sh` | 1 linha exata | 0 |
+
+O censo dos demais arquivos do diff encontrou chamadas funcionais, sem mutantes textuais sobre esses alvos:
+
+- `acorda.py` (`test_acorda.sh:119`, `test_colher_rc.sh:118`).
+- `registro_job.py` (`test_registro_job.sh:50,503`).
+- `test_registro_job.sh` (`test_suite_impacto_host_mundo.sh:640`).
+- `test_suite_impacto.py` (`test_suite_impacto.sh:4`).
+- `test_suite_impacto_host_mundo.sh` (`test_registro_job.sh:613`).
+- `test_volta_intermediaria_rc.sh` (nenhum leitor textual localizado no censo).
+
+## D4 — Leitores literais
+
+| Selo | Conferência | Âncoras perdidas |
+|---|---|---|
+| `test_suite_sh.sh:71–96` | 11 verificações literais e regex satisfeitas | 0 |
+| `test_suite_motivo.sh:263` | `SUITE_ARVORE_MEDIDA` presente | 0 |
+| `test_rm_com_guarda.sh:229,399` | Definição única da limpeza e presença de `_espera_rc` | 0 |
+| `test_suite_impacto.py:1179` | Mensagem de recusa presente | 0 |
+| `test_pista_certifica.sh:66` | Leitura indireta de `_FLAG_SO` por `bin/pista_certifica.sh:87` | 0 |
+| `test_recursos_sourced.sh:31–42` | Guardas textuais de execução satisfeitas em `suite.sh` | 0 | [nao verificado]
+| `test_cpuset_de_teste.sh:26–30` | Nenhum cpuset literal irregular em `suite.sh` | 0 | [nao verificado]
+
+Observação fora do escopo D4. O delimitador `exit $?` usado por `test_ensaio_de_dinheiro_sincroniza_lavra.sh:17` desapareceu de `sombra.sh:615`. A ordem entre `lavra_de_prod` e `"$@"` continua satisfeita em `sombra.sh:614–615`.
+
+## Prova
+
+- `bash -n bin/suite.sh` retornou **0**.
+- As três referências à âncora perdida voltaram de zero para uma ocorrência (`test_suite_pouso_na_pista.sh:1139`, `test_suite_rota_pista.sh:753,755`).
+- Mutante correspondente à regressão: substituir novamente a linha 876 pela saída agrupada com `_JOB_DECISAO`.
+- Diff da construção restrito a `bin/suite.sh:875–876`.
+- Selos, RED executado e suite inteira: [nao verificado], conforme instrução de execução pela sessão. [nao verificado]
+
+LEI-AKITA: origem=bin/suite.sh:875, testemunha=bin/suite.sh:876, RED=bin/tests/test_suite_pouso_na_pista.sh:1139, quem-mais-le=bin/tests/test_suite_rota_pista.sh:753,755, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
 
 ## 20/12 00:27 · sessao b89c5ebc9c45 · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
 
@@ -2746,26 +2805,4 @@ Sob transação externa, esses callbacks já aguardavam o commit do chamador. O 
 
 Os dois testes de `CorridaOrfaoComParTest` verificam espera pela trava e desfecho das perguntas. Falhas engolidas, momento dos callbacks, equivalência dos lotes e custo SQL depois das reduções permanecem [nao verificado]. [nao verificado]
 
-## 19/12 23:14 · sessao dcdf176cc2d2 · - · - · origem=Ronald (tmux)
-
-Contagem estática esperada, assumindo base igual ao teto e caminho normal. A captura em banco é [nao verificado].
-
-| Cenário do selo | SAVEPOINT/RELEASE | Trava C | SELECT perguntas | Prefetch decisões | Total esperado/teto |
-|---|---:|---:|---:|---:|---:|
-| Sem pergunta (:380) | +2 | +1 | +1 | 0 | 30/26 |
-| 3 perguntas (:394) | +2 | 0 | +1 | +1 | 66/62 |
-| 1 furo fecha (:491) | +2 | 0 | +1 | 0 | 257/254 |
-| 3 furos fecham (:496) | +2 | 0 | +1 | 0 | 321/318 |
-| 1 furo fica (:526) | +2 | 0 | +1 | +1 | 152/148 |
-| 3 furos ficam (:531) | +2 | 0 | +1 | +1 | 228/224 |
-| Órfã intervalo vetada (:404) | +2 | +1 | +1 | 0 | 36/32 |
-
-Referências dos tetos e cenários: `app/ponto/tests/test_selo_chokepoint_escrita.py:110-111,218,254,277,291,296,322,362-414,462-534`. Origem dos custos: `app/chamados/reconciliador.py:1867-1888,1929,1957-1961`. Lock anterior em cenários com chamados: `app/chamados/models.py:1155-1165,3293-3306`, `app/chamados/services/trava_do_colaborador.py:32-41,55-62,74-84`.
-
-No intervalo vetado, sai o SELECT simples de chamado de `app/chamados/reconciliador.py:1147`, entra o SELECT de Colaborador+Empresa+subquery de status em `app/chamados/reconciliador.py:1141-1145`. Delta líquido zero. Nenhuma outra remoção esperada. A empresa já vem da fixture (`app/ponto/tests/test_selo_chokepoint_escrita.py:334-336`) e o veto encerra antes das consultas caras de competência (`app/chamados/reconciliador.py:1083-1087,1149-1154`).
-
-Nos FICA, o julgamento emite motivo `orfao_14h` pelo marco final S (`app/ponto/services/cartorio.py:1169-1174`, `app/chamados/services/declaracao_texto.py:43-48`), com contexto que traz somente data (`app/chamados/services/fabrica_da_celula.py:169-176`). A pergunta nasce datada e sem atos de resposta/validação/materialização fornecidos (`app/chamados/services/disputa_emissao.py:474-482`, `app/chamados/models.py:3674-3687`), e permanece viva pela célula acusatória (`app/chamados/juizes.py:1650-1653`). Espera-se prefetch novo da decisão, seguido de retorno sem evidência de PK (`app/chamados/reconciliador.py:1871-1888`). Presença efetiva de perguntas nessas execuções [nao verificado].
-
-A redução mais localizada elimina o prefetch antecipado em `app/chamados/reconciliador.py:1871` e chama `prefetch_related_objects(candidatas, 'decisoes')` após a recusa em `:1900-1901`, antes de `:1909`. Poupa +1 nos três cenários com candidatos SQL que não trazem evidência histórica. O prefetch em lote continua disponível sob a trava para `DecisaoPergunta.composta`.
-
-_5321 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5322 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
