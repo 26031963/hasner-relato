@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 20:05** · publicado em **20/12/2026 20:05** (UTC-3)
+> Ultima resposta processada: **20/12/2026 20:07** · publicado em **20/12/2026 20:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 20:07 · sessao 22237258d3dd · BO-ROTULO-FILA-DO-LAUDO-J1 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão certificar RED, mutante e volta | onde: app/folha/retrato_folha.py:1158
+
+### Cura
+
+- **D1:** a gaveta publica `Colab · não sei agora (autoridade sem resposta)` quando o C19 informa desconhecimento. Mapeamento único do envelope vigente. `app/folha/retrato_folha.py:1155-1162`.
+- **D2:** RED escrito com foto canônica mista, perda das lâmpadas, falha da autoridade do calendário e abertura pela URL real. Exige o rótulo no resumo e no HTML, a ausência da negativa certa e a integridade da foto. `app/folha/tests/test_dono_cadastral_do_dia.py:519-543`.
+
+### D3 — Mutante
+
+Remover o tratamento de `nao_sei`, fazendo o desconhecimento cair em `sem_acao_exigivel`. Falha esperada na asserção do rótulo em `app/folha/tests/test_dono_cadastral_do_dia.py:539`.
+
+```diff
+diff --git a/app/folha/retrato_folha.py b/app/folha/retrato_folha.py
+--- a/app/folha/retrato_folha.py
++++ b/app/folha/retrato_folha.py
+@@ -1155,8 +1155,6 @@
+                     porta = porta_da_tarefa(carga.tarefa(colab, data))
+                     if porta and porta['rota'] == 'porta_app':
+                         rotulo = 'Responder no app'
+-                    elif porta and porta['nao_sei']:
+-                        rotulo = 'não sei agora (autoridade sem resposta)'
+                     else:
+                         rotulo = ROTULOS_DO_BOTAO_DA_DATA['sem_acao_exigivel']
+                     dias[data.isoformat()]['rotulo'] = rotulo
+```
+
+### D4 — Fila
+
+- Duplicação de carga C19 na gaveta. `app/folha/retrato_folha.py:1120,1153`, `app/folha/portas_retencao.py:298`.
+- Divergência da contagem de donos no recorte temporal. `app/folha/retrato_folha.py:622-629,1492-1498`.
+
+### Prova
+
+Sintaxe Python aprovada por compilação em memória dos dois arquivos alterados. RED, morte do mutante e suíte [nao verificado]. [nao verificado]
 
 ## 20/12 20:05 · sessao fdfd3541c5fc · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -2254,174 +2291,4 @@ Codex constrói, opus final confere com APROVA-DIFF, em mão única. Pouso próp
 - A atribuição de diferenças mensais exportadas aos dias mistos permanece [nao verificado].
 - A integridade do conteúdo pode ser conferida com `hash_do_txt`. A saída deve conter somente IDs, valores e estados, mantendo matrículas, conteúdo integral e mensagens de exceções em memória. `app/folha/services/vigia_txt.py:315-323`, `app/folha/export.py:568-579`.
 
-## 20/12 19:07 · sessao 9eaae351095f · ENTRADA-COM-APETITE · leitura · origem=Code
-
-RESUMO: confere | proximo: conferir a lista integral das 24 h no vivo e registrar o V2 como fatia | onde: app/docs/BACKLOG.md:2964
-
-## 1. As duas divergências da conferencia_a1
-
-**O V2 cura as duas divergências de redação.**
-
-- **Item (5).** O teto passa a limitar expressamente as escolhas do LAÇO previstas no item (c). A compatibilidade exige incorporar a emenda aos dois blocos do CLAUDE.md. `x_1_aval.txt:5`, `CLAUDE.md:214-219`.
-- **Item (6).** O universo agora tem critério temporal e independe da raia PRODUTO. A O50 está expressamente incluída. `x_1_aval.txt:6`, `app/docs/BACKLOG.md:1513`.
-
-O universo é legível no vivo pelo RELATO e pelos registros dos passos em `logs/<OBRA>/`. O instrumento existente já utiliza a janela de 24 horas, o mtime dos recibos e as marcas de colheita. `bin/rc_sem_colher.py:11-34`.
-
-### Universo encontrado na cópia
-
-Adotei a janela de **19/12 19:05 a 20/12 19:05**, pelo horário do V2. O último registro cronológico correspondente disponível é de 19/12 às 19:59. `x_1_aval.txt:1`, `app/docs/RELATO.md:1910-1911`.
-
-**Produto — oito obras com passos comprovados na janela:**
-
-| Obra | Passo mais recente em 19/12 | Prova |
-|---|---|---|
-| BO-ROTULO-FILA-DO-VERIF-C6 | 19:16 — cadeia rc2 largada | `RELATO.md:1879` |
-| FOLGA-TRABALHADA-RESOLVE | 19:25 — recorte ft1 | `RELATO.md:1893` |
-| BUG-ORFAO-COM-PAR | 19:27 — volta or2 largada | `RELATO.md:1883` |
-| COMPETENCIA-PAGA-UM-JUIZ | 19:40 — volta k3/verificador s3 em voo | `RELATO.md:1894` |
-| VINCULO-DE-HOJE-FORA-DO-CENSO | 19:40 — cadeia rf2 em voo | `RELATO.md:1895` |
-| DIA-DA-BATIDA-JUIZ-UNICO | 19:47 — construtor jan1 | `RELATO.md:1902` |
-| P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO | 19:50 — construtor mi1 | `RELATO.md:1904` |
-| O50-CELULA-APOS-DESLIGAMENTO | 19:57 — construtor c3 | `RELATO.md:1909` |
-
-**Produto — outras sete obras com cadeia registrada no topo às 19:49 de 19/12.** A data individual do passo mais novo permanece [nao verificado]. `app/docs/RELATO.md:1`.
-
-| Obra | Cadeia | BACKLOG |
-|---|---|---|
-| INTERVALO-PRE-ASSINALADO-CONTRATO | f20d | `:2923` |
-| ABONO-LE-O-CATALOGO | a9 | `:2326` |
-| APP-MENSAGENS-MSG-0 | d3 | `:2708` |
-| A4-PUSH-E-BOTAO-DA-ESPERA | pb2 | `:3485` | [nao verificado]
-| UI-PILULA-HE-CENTRAL-SALDO | uh1 | `:2293` |
-| ROTULO-APLICADA-SEM-BATIDA | ap1 | `:2520` | [nao verificado]
-| REABRIR-QUESTIONARIO-DESTRUTIVO | rq1 | `:3331` |
-
-**Instrumentos:**
-
-| Obra | Último registro em 19/12 | Prova |
-|---|---|---|
-| ESMERIL-DA-FABRICA | 19:08 — construtor a13, volta armada depois | `RELATO.md:1876-1880` |
-| PIRAMIDE-DOS-JUIZES | 19:59 — despacho do dossiê P3 | `RELATO.md:1910-1911` |
-
-Ambas pertencem à raia INSTRUMENTO. `app/docs/BACKLOG.md:9`.
-
-A MOTOR foi encerrada em 19/12 às 11:54, antes da janela, e absorvida pela DIA. `app/docs/BACKLOG.md:2553`, `app/docs/RELATO.md:1568`.
-
-**Resultado:** 15 obras de produto identificadas, oito com passo datado na janela. A cópia carece de `logs/`, caminho excluído pelo `.gitignore:53-54`. A exaustividade do universo e os passos de 20/12 estão [nao verificado].
-
-## 2. Conferência das citações
-
-| Citação | Veredito |
-|---|---|
-| ENTRADA-DE-OBRA-1112-1620 | Confere. `CLAUDE.md:233-238` |
-| ENTRADA-E-LACO-POR-CLASSE-1912-1600 | Confere. Quarta pergunta e gatilho por classe preservados. `app/docs/CORTES.md:854-857` |
-| LACO-MEDE-IMPACTO-1712-1530 | Confere. Medição pela função real, em colaboradores e minutos por competência. `app/docs/CORTES.md:744` |
-| FOLHA-ESTRATIFICA-1712-1845 | Confere. Estratificação aplicável à abertura, LAÇO e BO. `app/docs/CORTES.md:751` |
-| MOTOR-879-AO-DP-1812-2320 | Confere. Caso único, encaminhamento ao DP e inclusão na bateria v3. `app/docs/CORTES.md:804` |
-| O50, medida_c15 | Obra aberta e construtor comprovados. Os números 4/2/1 constam do anexo. A medida independente está [nao verificado]. `app/docs/BACKLOG.md:1513`, `app/docs/RELATO.md:1909`, `x_1_aval.txt:1` |
-| INTERVALO, encerramento às 18:29 | Os números e o encerramento constam do anexo. Confirmação independente [nao verificado]. `app/docs/BACKLOG.md:2923`, `x_1_aval.txt:1` |
-
-## 3. Lei viva e redação final proposta
-
-- **L-117:** autoriza o corte literal do Ronald. `app/docs/LEIS.md:140`.
-- **PARADA 2:** continuam exigíveis os avais `!` para os atos ali enumerados. `CLAUDE.md:189-192`.
-- **PRINCIPIO:** a redução ou o encerramento pelo teto permanece sujeito aos bloqueios obrigatórios, ao PRONTO da fatia e aos portões de pouso. `CLAUDE.md:158-174`. [nao verificado]
-
-### ENTRADA-DE-OBRA — substituir CLAUDE.md:233-238
-
-Redação proposta com base nos três cortes anteriores e no V2. `app/docs/CORTES.md:744,751,854-857`, `x_1_aval.txt:1-6`.
-
-```text
-     ENTRADA-DE-OBRA (corte Ronald ENTRADA-DE-OBRA-1112-1620, complemento da MENOS-E-MAIS do PRINCIPIO,
-     emendado por LACO-MEDE-IMPACTO-1712-1530, FOLHA-ESTRATIFICA-1712-1845,
-     ENTRADA-E-LACO-POR-CLASSE-1912-1600 e ENTRADA-COM-APETITE-V2-2012-1905):
-     nenhuma obra nova abre -- inclusive a que nasce de aval do chat, BO ou LACO --
-     sem o Codex responder, com arquivo:linha:
-     (1) JA FAZ OU E PRODUCAO? Se o caso e cadastro, decisao do admin ou pendencia
-     do DP, e o sistema nao erra para a classe, nao e obra.
-     (2) QUANTO AFETA? Colabs e dias medidos pela funcao real, e minutos por comp.
-     A resposta e por estratificacao: afetados pelo rotulo do juiz real; filtro so
-     com atributo de causa (nunca id de colab); filtro testado no universo inteiro
-     da comp ate falso positivo e falso negativo zerados, e conferido na comp
-     anterior sem ajuste. Vale para toda abertura, LACO e BO. Abaixo de 10 colabs
-     e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP.
-     (3) CABE EM SAIDA QUE JA EXISTE? Lista ao DP, porta do admin, validacao de
-     cadastro, aviso simples ou caso na bateria do motor v3; cabendo, e isso.
-     (4) DEPENDE DE JUIZ EM OBRA? A obra muda ou consome juiz, celula ou entrada
-     de juiz que outra obra viva ainda esta unificando? Se sim, nao abre:
-     vira fatia k/N da dona.
-     (5) APETITE: toda obra nasce com o teto escrito no contrato (quantas fatias
-     ou voltas ela vale); sem teto escrito, nao abre. Dentro do teto, o LACO
-     decide pela lei viva entre continuar, reduzir escopo ou redesenhar.
-     Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar
-     pela saida do item (3), sujeitos ao PRINCIPIO e a PARADA 2.
-     Passou pelas perguntas = obra; senao, registra a saida no RELATO e no [nao verificado]
-     BACKLOG e fecha.
-     (6) Vale ja: toda obra de produto com passo na esteira (construtor, recorte,
-     volta ou verificador) nas ultimas 24 h, esteja ou nao na raia PRODUTO,
-     passa uma vez pelos itens (1), (3) e (5) na proxima colheita de verificador
-     dela, a comecar pela O50-CELULA-APOS-DESLIGAMENTO. Obra aberta sem passo
-     nas 24 h passa pelas perguntas quando ganhar vaga. Uma linha no RELATO
-     por obra revista, com o teto e o destino. (historia: LAPIDES.md#lap-83)
-```
-
-### LEI-PELO-CODEX, item (c) — substituir CLAUDE.md:212-218
-
-Redação proposta, mantendo os dois gatilhos originais e incorporando a classe, a medida de impacto e o teto. `CLAUDE.md:212-218`, `app/docs/CORTES.md:744,751,856-857`, `x_1_aval.txt:5`.
-
-```text
-     na colheita de todo verificador, se o arquivo do `onde:` da primeira linha `RESUMO` for o mesmo do verificador
-     anterior da mesma obra e a contagem de bloqueios nao tiver caido, ou se os mesmos testes falharem na suite inteira [nao verificado]
-     em duas voltas seguidas da mesma obra (LACO-SUITE-1112-0820, `corte Ronald`), o Code despacha ali mesmo Codex leitura pelo [nao verificado]
-     mesmo rito para decidir pela lei viva e pelos laudos, nos limites da ENTRADA-DE-OBRA item (5), e a obra fica
-     sem construtor novo ate o Code conferir e aplicar a decisao e registrar uma linha no RELATO por disparo; arquivo ou
-     contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara o gatilho por arquivo.
-     Dispara tambem por CLASSE: na colheita de verificador com bloqueio, se o anterior da mesma obra tambem
-     bloqueou, o Code despacha Codex leitura para comparar os dois laudos e responder "mesma classe? sim/nao",
-     com o trecho de cada laudo; sim = mesmo rito antes de qualquer construtor novo, mesmo com arquivo diferente.
-     O gatilho por CLASSE vale ja para toda obra viva, na proxima colheita de verificador dela.
-     Toda decisao do LACO responde antes a pergunta (2) da ENTRADA-DE-OBRA.
-     Abaixo do limite ali escrito, reduz a lista ao DP ou aviso. Vale tambem para obra aberta antes de 11/12
-     que nunca passou pela ENTRADA-DE-OBRA, na proxima colheita dela. [nao verificado]
-     Dentro do teto escrito no contrato, o LACO decide pela lei viva e pelos laudos entre continuar, reduzir
-     escopo ou redesenhar. Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar pela
-     saida do item (3) da ENTRADA-DE-OBRA. A condicao usa a colheita existente, sem script, instrumento
-     ou juiz novo. Registro: lei escrita que responde = `DECIDIDO PELA LEI <L-NNN ou
-```
-
-A continuação do registro permanece literalmente a partir de `CLAUDE.md:219`.
-
-### Selo e LAPIDES
-
-Conferi os hashes das linhas que a proposta modifica:
-
-| CLAUDE.md | Linha em `bin/tests/claude_md_linhas.ref` |
-|---|---:|
-| 215 | 415 |
-| 217-218 | 591, 599 |
-| 233-238 | 364, 602, 821, 198, 317, 772 |
-
-O rito correto é:
-
-1. Arquivar literalmente a redação anterior de ENTRADA-DE-OBRA e do item (c) em `app/docs/LAPIDES.md`, propondo a LAPIDE 83, com o ponteiro correspondente. `CLAUDE.md:313-315`, `app/docs/LAPIDES.md:1013`.
-2. Preservar as demais linhas e atualizar, no mesmo commit, a referência de linhas pelo comando previsto no selo, `bash bin/tests/test_claude_md_regras_preservadas.sh --escrever-linhas`. `bin/tests/test_claude_md_regras_preservadas.sh:116-138`.
-3. Incorporar os nomes de cortes acrescentados à referência de regras. `bin/tests/test_claude_md_regras_preservadas.sh:7-11,149-150`.
-4. Aplicar o rito pétreo, com Codex construtor, opus final completo e `APROVA-DIFF`. `CLAUDE.md:293-305`, `app/docs/CORTES.md:859`.
-
-## 4. Registro
-
-| Local | Registro |
-|---|---|
-| `app/docs/BACKLOG.md:2964` | Nova fatia da ENTRADA-DE-OBRA-1112-1620 |
-| `app/docs/CORTES.json:3009-3013` | Novo registro do V2, seguindo o precedente da emenda por classe |
-| `bin/gerar_cortes.py:114-136` | Escritor que gera CORTES.md e a tabela SEUS CORTES no RELATO |
-| `app/docs/LEIS.md:140,571` | Índice do corte pela L-117, sem novo L-NNN |
-| `app/docs/RELATO.md` | Uma linha por obra revista, com teto e destino. `x_1_aval.txt:9` |
-
-A edição manual de CORTES.md é vedada pelo próprio arquivo. `app/docs/CORTES.md:3`.
-
-**Parecer final:** V2 coerente com a lei viva, apto ao registro pela obra dona. A única pendência factual é a conferência integral do universo das 24 horas, [nao verificado] diante da ausência dos logs atualizados.
-
-Nenhum arquivo criado, editado ou apagado.
-
-_5912 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5913 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
