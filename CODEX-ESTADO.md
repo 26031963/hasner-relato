@@ -1,7 +1,189 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 21:49** · publicado em **19/12/2026 21:49** (UTC-3)
+> Ultima resposta processada: **19/12/2026 21:50** · publicado em **19/12/2026 21:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 21:50 · sessao 6b3a71c284b5 · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 5 | proximo: corrigir a leitura concorrente do desligamento e preservar o julgamento do fato pos-demissao | onde: app/ponto/portas/celula.py:1455
+
+## 1. BLOQUEIA
+
+### B1 — As duas portas podem decidir com o cadastro anterior ao desligamento
+
+O gerador materializa todos os vínculos com seus colaboradores antes de percorrer os dias. A decisão posterior utiliza esses mesmos objetos, sem releitura sob trava do colaborador. `app/ponto/portas/celula.py:1450-1483`
+
+**Contraexemplo concreto**
+
+1. O gerador carrega um colaborador ativo, sem demissão, com vínculo iniciado no dia 15.
+2. O DP efetiva retroativamente a demissão no dia 10.
+3. O encerramento recusa fechar o vínculo iniciado no dia 15, pois produziria uma vigência impossível.
+4. O gerador prossegue com a fotografia anterior e cria a célula do dia 16.
+
+A sequência é admitida pelos caminhos de escrita em `app/ponto/portas/celula.py:1455-1490`, `app/colaboradores/services/desligamento.py:230-232` e `app/colaboradores/services/vinculo.py:650-669`.
+
+O regenerador apresenta a mesma exposição. Mesmo quando adquire a trava do colaborador por existir cobrança viva, limpa somente o cache das cobranças. O objeto `ec.colaborador` continua sendo aquele recebido do chamador. A propagação de template é um chamador que carrega antecipadamente os colaboradores. `app/ponto/portas/celula.py:278-290,353` e `app/escala/services/cadastro_tipo.py:342-356`
+
+O produtor automático está registrado na agenda. A ocorrência dessa intercalação em produção está [nao verificado]. `app/config/crons.py:467`
+
+### B2 — Batida posterior à demissão perde o julgamento destinado ao DP
+
+O leitor distingue expressamente pós-demissão sem batida apurável (`POS_DEMISSAO_CURA`) de pós-demissão com batida apurável (`POS_DEMISSAO_DP`). A segunda classe conserva a exigibilidade da falta de batida. `app/escala/services/leitor_celula.py:25-31,45-59`
+
+**Contraexemplo concreto**
+
+Colaborador ainda ativo registra uma entrada no dia 15, antes da efetivação retroativa da demissão no dia 10. Seu vínculo começa no dia 15 e permanece vigente pela recusa de encerramento. A célula desse dia ainda está ausente. Antes da O50, o gerador poderia constituí-la e permitir o julgamento do furo parcial. Depois da O50, ambas as portas vetam seu nascimento. `app/ponto/registro_batida.py:218-229`, `app/colaboradores/services/vinculo.py:883-891`, `app/ponto/portas/celula.py:353,1482`
+
+O efeito é demonstrável pelos consumidores:
+
+- O cartório avulso retorna imediatamente quando falta a célula. `app/ponto/services/cartorio.py:2427-2429`
+- O cartório diário seleciona exclusivamente células existentes. `app/ponto/management/commands/processar_cartorio.py:51-68`
+- A pauta de batida sem vínculo exclui desligados. `app/escala/services/previsto_cego.py:138-155`
+- O selo anterior exige `FURO_PARCIAL` para a classe pós-demissão com batida apurável. `app/chamados/tests/test_o66_classe_c_memoria.py:296-304`
+
+Perde-se a lavratura desse fato no caminho automático registrado em `app/config/crons.py:671`. A ocorrência nominal em produção e seu efeito monetário estão [nao verificado].
+
+## 2. Censo dos escritores
+
+| Caminho | Passagem pela O50 |
+|---|---|
+| Cron `gerar_celulas` | Ambas as portas. `app/ponto/management/commands/gerar_celulas.py:323,349` |
+| Signals de vigência e âncora | Regenerador. `app/escala/signals.py:73,125` |
+| Alteração de template | Regenerador e suplemento futuro. `app/escala/services/cadastro_tipo.py:354,372` |
+| Vinculação, encerramento e alteração de cadastro | Regenerador e suplemento futuro. `app/colaboradores/services/vinculo.py:352-364,690,943,992` |
+| Calendário de folgas, feriado e correção futura | Regenerador. `app/escala/folgas.py:231,308,408` e `app/ponto/services/cadastro_futuro.py:65,95` |
+| Ajuste automático de escala | Regenerador. `app/escala/services/escala_auto_executor.py:107,147` |
+| Correção pontual e competência exportada | Regenerador. `app/ponto/portas/celula.py:1312` e `app/ponto/portas/regen_exportada.py:279` |
+| Resolver dia e curar resíduo BUG115 | Gerador. `app/ponto/services/veredito_celula.py:517` e `app/ponto/management/commands/curar_residuo_bug115.py:138` |
+| Edição humana, troca e permuta | Por fora das duas portas. `app/ponto/portas/celula.py:764,916,1249` |
+| Reversão de regeneração | Por fora. Pode restaurar `trabalha` e DNA anteriores. `app/ponto/portas/celula.py:1364-1382` |
+| Lavratura, precedência e carimbo de insumos | Por fora. Escrevem sobre célula existente. `app/ponto/portas/celula.py:1751,1856,1871,1892` |
+
+O ramo fora da vigência pode continuar reescrevendo células posteriores à demissão, conforme a exceção expressa de D4. `app/ponto/portas/celula.py:295-345`
+
+## 3. FILA
+
+### F1 — Contrato de data e estado possui semânticas diferentes
+
+**Escritores identificados**
+
+- Agendamento grava a data prevista, mantendo a situação anterior. `app/colaboradores/services/desligamento.py:191-205`
+- Efetivação grava situação desligada e data da demissão. `app/colaboradores/services/desligamento.py:224-232`
+- Reativação limpa a data e grava situação ativa. `app/colaboradores/services/desligamento.py:322-327`
+- Afastamento e reversão de afastamento escrevem situação pela porta própria. `app/ponto/views.py:2565` e `app/ponto/management/commands/reverter_situacao_afastado.py:73`
+- O cadastro pelo Django Admin é somente leitura. `app/colaboradores/admin.py:48`
+
+**Leitores**
+
+| Leitor | Significado utilizado |
+|---|---|
+| O50 e leitor da célula | Data inclusiva da saída efetivada. `app/ponto/portas/celula.py:140-147`, `app/escala/services/leitor_celula.py:45-65` |
+| Executor agendado | Data prevista para consumação do ato. `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:34-45` |
+| Folha e rescisão | Limite da janela e encaminhamento das verbas à rescisão. `app/folha/export.py:54-60,1442-1443`, `app/folha/services/rescisao.py:12-16` |
+| Disponibilidade para substituição | Data programada que inviabiliza a cobertura solicitada. `app/ponto/utils.py:190-200` |
+| API e emissão de cobranças | Estado efetivado. `app/api/views_core.py:392-395`, `app/ponto/services/cartorio.py:2076` |
+
+**Contraexemplo:** ativo com demissão agendada para dia 30 continua autorizado a gerar dia 31 pela O50. Para uma janela terminada dia 31, `sai_pela_rescisao` já responde verdadeiro. `app/ponto/portas/celula.py:140-147`, `app/folha/export.py:54-60`
+
+A data também pode ser uma string em memória. O veredito do desligamento entrega ISO, `_agendar` passa esse valor a `gravar`, que o atribui diretamente ao objeto. `_efetivar`, por sua vez, converte explicitamente para `date`. `app/colaboradores/services/desligamento.py:94,196-201,224`, `app/colaboradores/services/colaborador.py:134-136`
+
+Se esse objeto agendado chegar à auxiliar sem releitura, a comparação `date <= str` falha antes da consulta ao juiz. Chamador em produção que faça essa passagem específica [nao verificado]. `app/ponto/portas/celula.py:143`
+
+### F2 — Apuração continua derivando previsto pela vigência
+
+**Contraexemplo:** desligado dia 10, vínculo cobrindo dia 12, escala de 480 minutos e célula ausente.
+
+- O juiz do vínculo ainda encontra cobertura. `app/escala/alimentacao.py:296-298`
+- `eh_dia_trabalho` e `marcos_do_dia` consultam a aritmética e o template quando falta célula. `app/escala/models.py:1242-1243,1282`
+- O juiz do previsto pode responder 480 minutos, consumidos pelo motor. `app/escala/utils.py:2421-2436`, `app/ponto/motor_calculo_v2.py:1424-1427`
+- O leitor lavrado responde `fora_vinculo`, com previsto e realizado zerados. `app/escala/services/leitor_celula.py:518-523`
+
+No fechamento, os dias previstos ainda alimentam o motor pela escala, inclusive sem célula. `app/ponto/services/fechamento.py:966-977`
+
+Há divergência demonstrável entre os insumos da apuração e a grade. Valor incorreto efetivamente exportado [nao verificado].
+
+A retenção ordinária da folha já dispensa desligados. O informativo da rescisão termina na data da demissão. `app/folha/export.py:1386-1407,1442-1443`
+
+### F3 — Correções de cadastro deixam de alcançar o passivo coberto
+
+**Contraexemplo:** célula do dia 18 com DNA de 480 minutos, demissão dia 10 e vínculo ainda vigente. Uma correção do template para 360 minutos anteriormente alcançaria essa célula pelo regenerador. Agora retorna antes de montar o DNA. `app/escala/services/cadastro_tipo.py:342-356`, `app/ponto/portas/celula.py:353-377`
+
+O desligamento retroativo que encerra normalmente a vigência conserva a cura das futuras pelo ramo fora da vigência. Entretanto, se outro vínculo recusado continuar cobrindo o dia, `_outro_vinculo_cobre` impede a neutralização da célula antiga. `app/colaboradores/services/vinculo.py:687-692`, `app/ponto/portas/celula.py:317-337`, `app/ponto/management/commands/gerar_celulas.py:285-287`
+
+Existe ainda a exceção expressa de `rejulgar`. Uma célula posterior à demissão, existente e coberta, pode entrar em `_tocadas` pela saída do defeito de folgas e voltar ao cartório. `app/escala/folgas.py:251-260,308`, `app/ponto/portas/celula.py:403-412,550-564`
+
+A preservação do passivo tem, portanto, o alcance delimitado por D4 e D5. Seu tratamento definitivo permanece pendente. `app/ponto/portas/celula.py:351-355`
+
+### F4 — Contadores e consumidores do retorno
+
+A contagem de `barrados` permanece anterior ao veto da demissão. O selo exige nove dias barrados entre 12 e 20, mesmo sem criação de células. `app/ponto/portas/celula.py:346-355`, `app/ponto/tests/test_o50_celula_apos_desligamento.py:181-194`
+
+O significado de `puladas` muda para células existentes posteriores à demissão. Uma célula editada no dia 12 anteriormente incrementava `puladas`; agora sai antes desse contador. `app/ponto/portas/celula.py:1482,1493-1495`
+
+O consumidor identificado dessa contagem é a saída do comando. `app/ponto/management/commands/gerar_celulas.py:349-357`
+
+A regeneração explícita em exportada também pode planejar um dia coberto, receber zero alterações e prosseguir com recálculo e retrato. `app/ponto/portas/regen_exportada.py:246-292`
+
+Efeito monetário indevido desse retorno em exportada [nao verificado].
+
+### F5 — Selos com cobertura insuficiente
+
+O teste anterior `test_MORDE_desligado_sai_pela_data_do_vinculo_nao_pela_situacao` perdeu poder discriminatório. Ele estabelece `data_fim == data_demissao`. A guarda O50 pode mascarar uma regressão na guarda de vigência posterior, mantendo o teste verde. `app/ponto/tests/test_sem_celula_11_afastado_tem_celula.py:66-72`
+
+Os casos novos de readmissão usam a mesma instância atualizada pela reativação. O teste de passivo também parte de um cadastro já desligado. Nenhum desses casos exercita a intercalação de B1 ou o fato de B2. `app/ponto/tests/test_o50_celula_apos_desligamento.py:90-113,135-141`
+
+## 4. Ordem dos atos
+
+| Ato | Ordem conferida |
+|---|---|
+| Desligamento imediato | Relê o dono sob trava, grava situação e data, encerra vínculos. `app/colaboradores/services/desligamento.py:158-184,230-232` |
+| Desligamento agendado | Executor relê o dono e consuma a intenção vencida pelo mesmo caminho. `app/colaboradores/services/desligamento.py:159-169` |
+| Suplemento do encerramento | Atualiza a vigência, consulta novamente os vínculos e regenera. `app/colaboradores/services/vinculo.py:669,687-692` |
+| Reativação | Atribui ativo e data nula na própria instância, salva pela porta exclusiva. `app/colaboradores/services/desligamento.py:322-327`, `app/colaboradores/services/colaborador.py:184-200` |
+| Revinculação posterior | A tela consulta novamente o colaborador e o executor cria o vínculo. `app/colaboradores/views.py:441,478`, `app/colaboradores/services/vinculo.py:317-329` |
+
+Os caminhos sequenciais acima apresentam a ordem correta. A garantia universal de atualização em memória falha na intercalação demonstrada em B1. `app/ponto/portas/celula.py:353,1455-1483`
+
+## 5. RED e mutantes
+
+O placar fornecido registra controle verde, RED com 22 falhas e seis mutantes mortos. A volta c3 registra `20950` testes, zero vermelhos e ruff zero. `x_4_placar.txt:2-9`, `x_5_volta.txt:1` [nao verificado]
+
+| Prova | Conferência do motivo |
+|---|---|
+| RED | Seis falhas a/b/c, compatíveis com nascimento indevido nas duas portas. `app/ponto/tests/test_o50_celula_apos_desligamento.py:75-88` |
+| M1 | Três falhas a/b/c e oito do passivo no regenerador. Motivo compatível. `app/ponto/tests/test_o50_celula_apos_desligamento.py:75-113` |
+| M2 | Três falhas a/b/c, dois enriquecimentos do passivo e falha do lote. Motivo compatível. `app/ponto/tests/test_o50_celula_apos_desligamento.py:75-113,166-179` |
+| M3 | A perda do dia 10 é cobrada pela igualdade das datas. Os dois erros do noturno são compatíveis com o `.get()` da célula ausente. `app/ponto/tests/test_o50_celula_apos_desligamento.py:86,159` |
+| M4 | As duas falhas comportamentais são compatíveis com a exigência de geração sem data de demissão. Os cinco erros adicionais exigem conferência do traceback. `app/ponto/tests/test_o50_celula_apos_desligamento.py:127-131` |
+| M5 | Duas falhas compatíveis com o aviso agendado ainda ativo. `app/ponto/tests/test_o50_celula_apos_desligamento.py:121-125` |
+| M6 | Dez falhas concentradas na comparação integral do passivo. Motivo compatível. `app/ponto/tests/test_o50_celula_apos_desligamento.py:90-113` |
+
+Os tracebacks individuais e a repetição dos mutantes na c3 estão [nao verificado].
+
+A cura c3 inclui a função real na lista do carregador AST, preservando sua execução. `app/ponto/tests/test_cadastro_futuro_c5.py:71-73,89-113`
+
+### Selos anteriores
+
+- Fora da vigência, continua exigida a neutralização da célula existente. `app/escala/tests/test_selo_celula_alem_do_vinculo.py:70-102`
+- D1 da bateria de desligados prepara a célula antes do desligamento. D2/D3 verificam ausência com vínculo encerrado. `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:753-778`
+- O selo de retenção cria diretamente a célula posterior à saída, conservando sua capacidade de testar o leitor. `app/folha/tests/test_lei_desligado_nao_trava.py:73-77`
+- O selo da classe pós-demissão conserva sua fixture de passivo existente. `app/chamados/tests/test_o66_classe_c_memoria.py:279-304`
+
+## 6. Classes de reprovação
+
+| Classe | Resultado |
+|---|---|
+| Segundo juiz | A auxiliar consulta a autoridade registrada de desligamento. `app/ponto/portas/celula.py:140-147`, `app/core/juizes.py:283` |
+| Derivação paralela | F2, pela divergência entre previsto aritmético e grade lavrada. |
+| Ordem de trava | B1, pela leitura anterior à trava sem atualização do colaborador. |
+| Import circular | A importação nova ocorre dentro da auxiliar. `app/ponto/portas/celula.py:145` |
+| Consulta por dia no laço | O gerador carrega o colaborador em lote e o juiz usa o mapa em memória. `app/ponto/portas/celula.py:1450,1470-1483`, `app/colaboradores/services/desligamento.py:36-41` |
+| Selo sem mordida | F5, pela sobreposição entre o fim do vínculo e o corte da demissão. |
+| Órfão | A marcação de cobranças continua ligada às reescritas efetivas. O fato sem célula de B2 fica sem julgamento. `app/ponto/portas/celula.py:388`, `app/ponto/services/cartorio.py:2427-2429` |
+
+**Conclusão:** a volta certifica os selos executados. Permanecem os dois bloqueios identificados por leitura dos caminhos de produção e as cinco filas acima. A ocorrência nominal, frequência e impacto financeiro em produção estão [nao verificado].
+
+Nenhum arquivo foi criado, editado ou apagado. A correspondência Git da cópia com o hash informado está [nao verificado]. O hash certificado consta do dado fornecido em `x_5_volta.txt:1`.
 
 ## 19/12 21:49 · sessao 9dadaec63f3d · BO-ROTULO-FILA-DO-VERIF-C6 · construtor · origem=Code
 
@@ -1867,71 +2049,4 @@ A linha 18 contém a continuidade do rc 71 e a regra protegida de pouso. A linha
 
 Os levantamentos internos, leitores de saída, âncoras de mutantes e chamadores dos selos foram enviados à consolidação. [nao verificado]
 
-## 19/12 20:50 · sessao 327f7bb9af2d · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/colaboradores/services/drawer.py:74
-
-**Entrega:** diff nos dois arquivos autorizados. `python3 -m py_compile` e `git diff --check` retornaram zero. Suite e REDs [nao verificado]. [nao verificado]
-
-## Decisões
-
-- **D1** — Selos preservados. Diff restrito aos dois arquivos do brief.
-- **D2** — Uma chamada ao juiz das marcações cruas, com recorte histórico e mapa por PK. Presença preservada. `app/colaboradores/services/drawer.py:50`, `:73–75`.
-- **D3** — PK ausente ou dia sem dono resulta em `'-'`. Ordem de substituição mantém precedência. `app/colaboradores/services/drawer.py:86–91`.
-- **D4** — Carga conjunta dos vínculos. O teste compara duas e seis batidas, em diferentes dias, e exige uma chamada por autoridade. Contagem efetiva [nao verificado]. `app/colaboradores/services/drawer.py:78`, `app/colaboradores/tests/test_drawer_caracterizacao.py:362–412`.
-- **D5** — Grade restrita às duas competências, inclusive quando uma marca pertence a dia exterior à janela. `app/colaboradores/services/drawer.py:67–81`, `:130–143`, `app/colaboradores/tests/test_drawer_caracterizacao.py:337–360`.
-- **D6** — REDs da retratada na madrugada da troca e da saída sem turno reclamante, incluindo ausência de PK no mapa. `app/colaboradores/tests/test_drawer_caracterizacao.py:192–239`.
-
-## Mutantes
-
-Os três blocos passaram em `git apply --check --recount --unidiff-zero` contra o arquivo novo. Falhas dos testes esperadas [nao verificado]. [nao verificado]
-
-### M1 — Início da grade pelo vínculo ativo
-
-Teste que deve falhar `test_RED_troca_escala_grade_comeca_no_vinculo_anterior`, na asserção do início histórico. `app/colaboradores/tests/test_drawer_caracterizacao.py:145`.
-
-```diff
-diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
---- a/app/colaboradores/services/drawer.py
-+++ b/app/colaboradores/services/drawer.py
-@@ -136 +136,4 @@
--        _ini = min(_hoje, min(dia for (_, dia), v in vinculos_grade.items() if v is not None))
-+        if esc:
-+            _ini = min(_hoje, max(_ini, esc.data_inicio))
-+        else:
-+            _ini = min(_hoje, min(dia for (_, dia), v in vinculos_grade.items() if v is not None))
-```
-
-### M2 — Posto da batida pelo posto de hoje
-
-Teste que deve falhar `test_RED_batidas_antes_e_depois_da_troca_mostram_seus_postos`, na comparação dos postos históricos. `app/colaboradores/tests/test_drawer_caracterizacao.py:165`.
-
-```diff
-diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
---- a/app/colaboradores/services/drawer.py
-+++ b/app/colaboradores/services/drawer.py
-@@ -91 +91 @@
--            posto_b = vinculo.posto.nome if vinculo else '-'
-+            posto_b = posto_nome or '-'
-```
-
-### M3 — Dia civil da batida
-
-Testes que devem falhar: [nao verificado]
-
-- `test_RED_batida_retratada_da_madrugada_mostra_posto_do_turno_anterior` — a saída retratada recebe o posto novo. `app/colaboradores/tests/test_drawer_caracterizacao.py:210`.
-- `test_RED_saida_sem_turno_ouve_o_dia_publicado` — a PK ausente do mapa recebe um posto por derivação civil. `app/colaboradores/tests/test_drawer_caracterizacao.py:239`.
-- `test_RED_batida_da_madrugada_da_troca_mostra_posto_do_turno` — a saída viva recebe o posto novo. `app/colaboradores/tests/test_drawer_caracterizacao.py:187`.
-
-```diff
-diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
---- a/app/colaboradores/services/drawer.py
-+++ b/app/colaboradores/services/drawer.py
-@@ -86 +86 @@
--        dia = dias_das_marcas.get(b.pk)
-+        dia = local.date()
-```
-
-A certificação permanece a cargo do Code e do opus verificador.
-
-_5269 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5270 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
