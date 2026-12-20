@@ -1,4 +1,5 @@
-PAREI: ! ABONO-LE-O-CATALOGO B3 | espera Ronald -- (20/12 05:32) pronta para pousar, opus final APROVADO, TXT igual em 10, 11 e 12; falta so `libera B3 ABONO-LE-O-CATALOGO`; com ele: rearme, commit do merge na copia e pouso_ja10b
+PAREI: ! ABONO-LE-O-CATALOGO B3 | espera Ronald -- (20/12 05:32) pronta para pousar, opus final APROVADO, TXT igual em 10, 11 e 12; falta so `libera B3 ABONO-LE-O-CATALOGO`; com ele: rearme, commit do merge na copia e pouso_ja10b -- (05:51) a main andou para 464118b3a: juncao refeita em /home/ronald/wt-abono-ja11, arvore f746698c7; a inteira_ja11 e novo opus final vem antes do pouso
+PAREI: censo-ORFAS-FILA-DO-VERIFICADOR | RESPONDIDA por brief corrigido (05:52) -- faltava a linha do escritor; e app/core/observ.py:138, unico
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto depois do 0 em perguntas de lei); leitores e escritores em logs/VINCULO-DE-HOJE-FORA-DO-CENSO/construtor_pr2/brief.md
 
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (05:18) -- (20/12 04:43) era o AVISO de clear devido; fila retomada pelo HANDOFF-SESSAO.md
@@ -1125,6 +1126,15 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 05:46 DESPACHO FOLGA-TRABALHADA-RESOLVE: roteiro de leitura do impacto em colabs e minutos por comp (impacto_roteiro) -> Codex leitura; depois a sessao confere e roda na sombra; sem construtor ate la
 - 05:48 colhido FILA-LIVRE entrada_2012_p3/r.rc (05:45 rc=0): JUIZ-NOVO-SEM-FRASE e CORTES-RECEBIDO baixados (os dois selos rc=0 nesta arvore); PORTA-DE-[nome] espera censo dos emissores; DIAPAGO-ABONADOS espera JUSTIFICATIVA-PAGA-O-PERIODO
 - 05:48 colhido FILA-LIVRE entrada_2012_p1/r.rc (05:46 rc=0): medida em prod, so leitura (logs/FILA-LIVRE/medida_p1p3/sonda.out): LASTRO-GUARDA 0 de 26 tipos ativos sem faixa, 0 ausencias, nao vira obra; HJ-071 no app 15 colabs e 21 dias, espera o app ler a palavra do dia (AVAIS.md APP-DESENHA-A-PALAVRA-DO-DIA); push duplo ao DP so no caminho web (ponto/views.py), divisao web x app dos 153 colabs [nao verificado]
+- 05:51 colhido FILA-LIVRE entrada_2012_p2/r.rc (05:46 rc=0): LASTRO-BORDAS com 0 ausencias de tipo sem faixa em prod (logs/FILA-LIVRE/medida_p2/sonda.out), nao abre; ORFAS item 1 procede e vira obra; os demais seguem a ordem do laudo
+- 05:51 colhido BO-ROTULO-FILA-DO-VERIF-C6 inteira_cb3/r.rc (05:48 rc=0): 20994 testes OK
+- 05:51 colhido BO-ROTULO-FILA-DO-VERIF-C6 pouso_cb3/r.rc (05:49 rc=0): rc3 NO AR 464118b3a, 4 arquivos, mao dupla; 11 superusuarios ativos, 0 fora do perfil gestor; fila 4 do verif_rc3 sem bloqueio
+- 05:51 DESPACHO ABONO-LE-O-CATALOGO: inteira da juncao ja11 -> pista; pouso segue preso no B3
+- 05:51 PUXADA ORFAS-FILA-DO-VERIFICADOR -> vaga 1: seletor da auditoria (construtor_s1); DESPACHO ORFAS-FILA-DO-VERIFICADOR: construtor_s1 -> Codex
+- 05:52 colhido ORFAS-FILA-DO-VERIFICADOR construtor_s1/r.rc (05:51 rc=2): recusa do censo antes de chamar o Codex; brief corrigido e relancado 05:51
+- 05:52 DESPACHO A4-PUSH-FILA-DO-VERIF-PB2: dossie de mao unica (push duplo ao DP no envio web, textos de espera a mao) -> Codex leitura
+- 05:52 vaga 2 livre; a ORDEM VIVA esta travada por: fila das pistas (SELOS, ESMERIL, PISTA-PESO, PIRAMIDE, INTERVALO, DIA, COMPETENCIA), data 23/12 (REGISTRO-LIMPO, LIMPEZA-3), INTERVALO (EC141), `!` do motor (VAO)
+- 05:54 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_jan3/r.rc (05:53 rc=1): 20913 testes, 6 vermelhos, todos da catraca derivacoes_de_dia que desceu de 47 para 46; fora dela 0 (a jan2 tinha 1, curado), ruff limpo; o registro do numero entra no rebase; verif_jan3 abre sozinho com o recorte_jan3 no esperado
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
@@ -15418,6 +15428,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 05:51:12 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:2b6ed15bd1 (51 car., na trilha privada)
 
 **20/12 05:04:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7e70f9b692 (4812 car., na trilha privada)
 
