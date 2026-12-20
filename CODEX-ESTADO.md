@@ -1,7 +1,253 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 11:13** · publicado em **20/12/2026 11:13** (UTC-3)
+> Ultima resposta processada: **20/12/2026 11:14** · publicado em **20/12/2026 11:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 11:14 · sessao ce736e85a442 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: continuar | proximo: fechar a atomicidade dos efeitos do Resolver na origem da emissao e completar os RED | onde: app/ponto/management/commands/detectar_ausencias.py:790
+
+## 1. Classe dos dois bloqueios
+
+Sim. A classe é **violação da atomicidade do ato composto**. A jan3 generalizou o rollback das escritas no banco, mas deixou escapar efeitos externos do mesmo ato. `app/ponto/services/veredito_celula.py:490-528`, `app/ponto/management/commands/detectar_ausencias.py:790-799`.
+
+**DECIDIDO PELA LEI — CONTINUAR | contestavel.** A LEI-AKITA 1, 5 e 6 exige cura na origem, RED e tratamento do bug no caminho. A L-123 exige fechar a classe. Existe mecanismo transacional já utilizado no código para essa finalidade. `CLAUDE.md:10-24`, `app/docs/LEIS.md:146`, `app/colaboradores/services/desligamento.py:267`.
+
+Há uma ressalva quanto ao rito. O corte LACO-MEDE-IMPACTO exige medir colaboradores e minutos por competência. Os anexos não fornecem essa medida, e o próprio BACKLOG registra ausência de trilha dos pushes de atos desfeitos. Impacto quantitativo [nao verificado]. A decisão técnica de continuar está fundamentada na regressão e no portão obrigatório da fatia. A conferência quantitativa do rito permanece pendente. `app/docs/CORTES.md:736,770-776`, `app/docs/BACKLOG.md:2248`, `CLAUDE.md:162-167`.
+
+## 2. Main versus jan3
+
+**O push síncrono já existe na main. A jan3 cria uma manifestação regressiva específica desse defeito, pois agora pode desaparecer o chamado cuja URL já foi enviada.** As duas conclusões decorrem da comparação do mesmo percurso, invertendo o x_4 fornecido. `app/ponto/management/commands/detectar_ausencias.py:790-799`, `app/ponto/services/veredito_celula.py:512-528`.
+
+### Alcançabilidade pela produção
+
+O contraexemplo deve ter estas condições, além das duas competências indicadas no laudo.
+
+1. Colaborador ativo, com adesão anterior por batidas apuráveis, escala semanal trabalhando em 19 e 20/11/2026 e célula de 19/11 ainda sem cobrança. O cartório considera o histórico de adesão, e a escala semanal permite trabalho nos dois dias consecutivos. `app/ponto/services/cartorio.py:1426-1435`, `app/escala/models.py:966-970`.
+2. Em 21/11/2026, às 12h locais, o DP usa Resolver para declarar trabalhado o plantão de 20/11, 19h–07h. A URL, a view e a porta produtiva existem. `app/ponto/urls.py:58`, `app/ponto/views.py:3601-3617,3653-3665`.
+3. A porta entra no `atomic`, trava o colaborador, simula e materializa a entrada de 20/11. A entrada pertence à competência aberta. `app/ponto/services/veredito_celula.py:365-385,428-470,490-497`, `app/ponto/janelas.py:108-116`.
+4. O `post_save` da batida alcança o cartório e inclui o julgamento da véspera. `app/ponto/registro_batida.py:225-234`, `app/ponto/signals.py:97-139,167-172`.
+5. **O julgamento pode ocorrer dentro da transação do Resolver.** Existe um ramo que posterga julgamento por ordem de trava, mas a primeira lavra ordinária, sem a condição de inversão, segue pela transação aninhada síncrona. O RED deve demonstrar expressamente que entrou nesse ramo. `app/ponto/services/cartorio.py:1081-1086,2430-2456,2488-2494`.
+6. A célula de 19/11 pode receber `FURO_SEM_COBRANCA`. O cartório admite dia passado dentro do horizonte de emissão. O emissor também aceita data anterior ao dia corrente, observadas suas demais guardas. `app/ponto/supra_juiz.py:364-422`, `app/ponto/services/cartorio.py:2055-2128,2406-2429`, `app/ponto/management/commands/detectar_ausencias.py:681-726`.
+7. A escala semanal entra no ramo de envio à supervisão. O chamado nasce pela porta produtiva e seu PK entra na URL entregue ao push. `app/ponto/management/commands/detectar_ausencias.py:590-605,705-726,749-752,790-799`.
+8. A saída de 21/11 encontra dezembro exportado e recebe a recusa da F6. `app/ponto/janelas.py:108-116`, `app/ponto/services/veredito_celula.py:490-499`.
+
+### Resultado comparado
+
+| Estado | Main, pela inversão do x_4 | Jan3 |
+|---|---|---|
+| Entrada de 20/11 | Gravada | Desfeita |
+| Saída de 21/11 | Recusada | Recusada |
+| Chamado nascido em 19/11 | A criação sobrevive ao ato | Criação desfeita |
+| Envio externo síncrono | Pode ocorrer | Pode ocorrer |
+| Fechamento administrativo de 20/11 | Prossegue | Interrompido pela recusa |
+
+Fonte da comparação. `app/ponto/services/veredito_celula.py:490-540`, `app/ponto/management/commands/detectar_ausencias.py:790-799`, `app/chamados/push_utils.py:39-47`, lado anterior do x_4 fornecido.
+
+A main já possui outros caminhos de rollback capazes de expor a deficiência do push síncrono. A ocorrência específica acima decorre do rollback acrescentado pela jan3. `app/ponto/services/veredito_celula.py:365,520-528`, `app/docs/BACKLOG.md:2248`.
+
+Execução do contraexemplo, destinatários e entrega efetiva em produção [nao verificado].
+
+## 3. Censo dos efeitos externos
+
+### 3.1. Alcançados pelo Resolver
+
+O censo encontra um segundo percurso de push que precisa entrar na cura. [nao verificado]
+
+| Efeito | Sítio | Fronteira |
+|---|---|---|
+| WebPush à supervisão | `app/ponto/management/commands/detectar_ausencias.py:790-799` | Síncrono |
+| WebPush ao colaborador pelo repasse de órfãos | `app/ponto/management/commands/detectar_ausencias.py:804-831`, `app/chamados/services/disputa_emissao.py:1148,1174,1457-1458,2074-2082` | Síncrono |
+| FCM ao colaborador pelo mesmo repasse | `app/chamados/services/disputa_emissao.py:2082`, `app/chamados/fcm_utils.py:85` | Síncrono |
+| Notificação PostgreSQL da batida | `app/ponto/signals.py:51-57`, `app/ponto/realtime.py:24-43` | Pela conexão da transação |
+| Consumidor de ausência | `app/ponto/signals.py:290-311` | `on_commit` |
+| Recalcular fechamento | `app/ponto/services/fechamento.py:2294-2296` | `on_commit` |
+| Julgamento postergado por ordem de trava | `app/ponto/services/cartorio.py:2430-2456` | `on_commit`, no ramo específico |
+
+A fábrica ordinária da célula silencia WebPush e FCM de disputa. O repasse direto do detector pode chamar a emissão com `notificar=True`. Portanto, existem dois sítios emissores a proteger na fatia. `app/chamados/services/fabrica_da_celula.py:180-222`, `app/chamados/services/disputa_emissao.py:1148,1457-1458,2054-2086`.
+
+O `pg_notify` usa a conexão do ato. Sua entrega está subordinada à transação PostgreSQL. Execução dessa propriedade na cópia [nao verificado]. `app/ponto/realtime.py:35-43`.
+
+Quanto aos outros tipos:
+
+- **Arquivo:** o Resolver não fornece foto nem documento aos escritores que chama. `app/ponto/services/veredito_celula.py:492-508`.
+- **E-mail e HTTP além dos transportes de push:** caminho alcançável pelo Resolver [nao verificado]. [nao verificado]
+- **Notas, auditoria, chamados, perguntas, eventos e outbox:** são escritas do ato no banco. `app/ponto/services/veredito_celula.py:224-243`, `app/ponto/nucleo.py:59-68`.
+
+### 3.2. Demais efeitos comprovadamente dentro de atos transacionais
+
+| Efeito | Sítio | Proteção |
+|---|---|---|
+| Push ao DP em regularização | `app/ponto/utils.py:9-77,81-157` | Síncrono dentro de `atomic` |
+| Emissão de disputa nova ou agregada | `app/chamados/services/disputa_emissao.py:718-782` | WebPush e FCM síncronos |
+| Repasse e âncora | `app/chamados/services/disputa_emissao.py:1174,1458,1492,1560,2074-2082` | WebPush e FCM síncronos |
+| Recobrança | `app/chamados/views.py:1468-1486`, `app/chamados/services/disputa_emissao.py:2023-2034` | FCM síncrono |
+| Envio de holerite | `app/holerite/servicos.py:38-51,107-155` | Push síncrono, com recibo |
+| Foto de batida | `app/ponto/registro_batida.py:350-384,457-472` | Escrita em storage dentro do ato |
+| Documento de ausência | `app/ponto/services/ausencia.py:318-356,475-492,688-721` | Compensação da falha do ato próprio |
+| Carta de permuta | `app/ponto/portas/carta_permuta.py:27-40` | Compensação por exceção |
+| Arquivos de holerite | `app/holerite/motor.py:406-409,427,481-507` | Storage síncrono, com possibilidade de orfandade registrada no código |
+| Arquivo de reversão de vínculos de ausência | `app/ponto/services/ausencia.py:1897-1929` | Escrita e compensação explícita |
+
+O rollback exterior de um ato que já terminou seu `atomic` interno merece prova própria nos caminhos com compensação de storage. Essa garantia [nao verificado]. `app/ponto/services/ausencia.py:475-492`.
+
+### 3.3. Censo nominal dos chamadores de `chamados/push_utils.py`
+
+Legenda:
+
+- **C** — agendado por `on_commit`.
+- **S** — chamada síncrona. A existência de transação exterior depende do caminho chamador.
+- **A** — chamada síncrona dentro de transação confirmada acima.
+
+#### `push_supervisao` [nao verificado]
+
+| Chamador | Forma |
+|---|---|
+| `app/chamados/views.py:1399` | S |
+| `app/chamados/services/acoes_disputa.py:296` | S, após atomic próprio |
+| `app/chamados/services/abertura.py:77` | S |
+| `app/api/views.py:2158` | S |
+| `app/ponto/views.py:3287` | S |
+| `app/ponto/services/geofence.py:333` | S |
+| `app/ponto/services/triagem_batida.py:386` | S, após atomic próprio |
+| `app/ponto/management/commands/processar_alertas_turno.py:361` | S |
+| `app/ponto/management/commands/alertar_disputas_pendentes.py:103` | S |
+| `app/ponto/management/commands/detectar_ausencias.py:792` | **A pelo Resolver**, S no cron quando em autocommit |
+
+#### `push_dp` e `push_colaborador` [nao verificado]
+
+| Arquivo e chamadas | Forma |
+|---|---|
+| `app/chamados/views_regularizacao.py:175,213` | S |
+| `app/chamados/views.py:1027,1109,1133,1145,1400` | S |
+| `app/chamados/services/fio.py:954,1002` | S |
+| `app/chamados/services/acoes_disputa.py:157` | S |
+| `app/chamados/services/acoes_chamado.py:74,117,162,312` | S |
+| `app/chamados/services/disputa_emissao.py:2074` | A |
+| `app/chamados/services/abertura.py:84` | S |
+| `app/chamados/services/cobranca.py:112` | S, com recibo |
+| `app/api/views_mensageria.py:519` | S, com recibo |
+| `app/api/views.py:2165,2411,2809` | S |
+| `app/api/views_core.py:960,1095` | S |
+| `app/ponto/views.py:325,2784` | S |
+| `app/ponto/views.py:1943,1982,2888,2899,2959,2970` | C |
+| `app/ponto/services/justificativa.py:269,493` | S |
+| `app/ponto/services/triagem_batida.py:297` | S |
+| `app/ponto/services/ausencia.py:986,1431` | S |
+| `app/ponto/services/cobertura.py:165` | S |
+| `app/ponto/utils.py:70,149` | A |
+| `app/colaboradores/views.py:2155,2250,2546` | S |
+| `app/colaboradores/services/desligamento.py:267` | C |
+| `app/colaboradores/services/vinculo.py:460-464` | C |
+| `app/ferias/views.py:963,1010` | S |
+| `app/chamados/management/commands/alertar_chamados_sla.py:48` | S |
+| `app/inteligencia/management/commands/gerar_alertas.py:16` | S |
+| `app/ponto/management/commands/alertar_justificativas_sla.py:32` | S |
+| `app/ponto/management/commands/tripwire_tipo_batida.py:73` | S |
+| `app/ponto/management/commands/escalonar_chamados_supervisao.py:99,115,173,189` | S |
+| `app/ponto/management/commands/flip_automatico.py:89` | S |
+| `app/ponto/management/commands/alertar_disputas_pendentes.py:59` | S |
+| `app/ferias/management/commands/alertar_retornos.py:45` | S |
+| `app/ferias/management/commands/alertar_ferias_vencendo.py:50,57,64,85` | S |
+
+O vigia também substitui as três portas por dublês para suprimir efeitos. Essa supressão precisa continuar funcionando. `app/ponto/services/vigia_de_hora.py:153-156`.
+
+### 3.4. Outros transportes e fronteiras
+
+- FCM adicional em `app/chamados/services/validacao.py:1052`, `app/chamados/services/acoes_disputa.py:163,307`, `app/chamados/services/acoes_chamado.py:320`, `app/chamados/services/fio.py:961,1010`, `app/chamados/views.py:1506`, `app/chamados/views_regularizacao.py:182`, `app/ponto/services/justificativa.py:276,500`, `app/ferias/views.py:970`. Chamadas síncronas; eventual transação exterior [nao verificado].
+- FCM com recibo em `app/chamados/views_cobrar.py:44,123`, `app/api/views.py:1907`, `app/ponto/services/cobertura.py:176`, `app/holerite/views.py:1762`, `app/holerite/servicos.py:38-51`.
+- WebPush direto e FCM em crons. `app/ponto/management/commands/processar_alertas_turno.py:267,288`, `app/ponto/management/commands/processar_alertas_avancados.py:225,260`.
+- HTTP GLPI síncrono pela porta de abertura. Alcance pelo Resolver [nao verificado]. `app/chamados/services/abertura.py:99-117`, `app/chamados/glpi_client.py:61-103`.
+- Outros arquivos em portas distintas, com rollback exterior [nao verificado]. `app/relatorios/services.py:92`, `app/relatorios/lote_espelho.py:253-258`, `app/core/views.py:1049`.
+- Envio de e-mail dentro de ato transacional [nao verificado].
+
+O censo nominal dos chamadores das portas de push está fechado pela busca na cópia. A exaustividade de efeitos por chamadores indiretos, configurações externas e transações envolvendo outras aplicações [nao verificado]. [nao verificado]
+
+## 4. Cura na origem
+
+**Definição única — todo aviso cuja causa é uma escrita reversível nasce como callback `transaction.on_commit` no emissor que decide avisar.**
+
+A razão é que as portas de transporte também atendem operações que precisam do recibo síncrono. A fronteira da emissão conhece a causa do aviso, sua transação e sua política de silêncio. `app/chamados/push_utils.py:12-61,114-118`, `app/chamados/services/disputa_emissao.py:2054-2086`.
+
+Há precedente explícito no repositório.
+
+- Desligamento. `app/colaboradores/services/desligamento.py:267`.
+- Vínculo. `app/colaboradores/services/vinculo.py:460-464`.
+- Rejeição de justificativa em lote. `app/ponto/views.py:1943,1982`.
+- Aprovação e rejeição de ausência. `app/ponto/views.py:2888-2899,2959-2970`.
+
+A consequência esperada da mesma definição em cada contexto é:
+
+| Contexto | Comportamento contratual |
+|---|---|
+| Autocommit | Envio imediato |
+| Atomic exterior | Envio após o commit exterior | [nao verificado]
+| Savepoint confirmado | Callback continua subordinado à transação exterior |
+| Savepoint desfeito | Callback descartado |
+| Cron | Imediato em autocommit, adiado quando o cron estiver em transação |
+
+Precedentes no código. `app/colaboradores/services/desligamento.py:267`, `app/colaboradores/services/vinculo.py:460-464`, `app/ponto/tests/test_guarda_f6_dia_julgado.py:302-310,379-385`. Execução de toda a matriz [nao verificado].
+
+**Retornos lidos:** sim. `push_dp` e `push_supervisao` descartam os recibos internos. `push_colaborador` devolve um dicionário consumido pela cobrança e pela API de mensageria. `app/chamados/push_utils.py:64-118`, `app/chamados/services/cobranca.py:98-121`, `app/api/views_mensageria.py:519-533`.
+
+Por isso, a próxima volta deve proteger as emissões alcançadas pelo Resolver, conservando o contrato dos transportes e dos chamadores que exigem confirmação real de entrega. Em especial, o emissor de disputa deve avaliar `_PUSH_SILENCIADO` antes do registro do callback. `app/chamados/services/disputa_emissao.py:2042-2086`.
+
+O protocolo durável de entrega tem obra dona já registrada, O-OUTBOX-PUSH-ANTES-DO-COMMIT. A proteção do rollback desta fatia cabe na infraestrutura existente de `on_commit`; durabilidade, recuperação após morte do processo e migração pertencem à obra registrada. `app/docs/BACKLOG.md:2248`, `app/docs/PLANO-PADROES.md:10,15-23`.
+
+## 5. Destino de N1, N2 e N3
+
+| Achado | Destino | Aplicação do PRINCIPIO |
+|---|---|---|
+| **N1 — restauração da instância** | Mesma volta | A restauração introduzida cobre apenas um retorno que desfaz o dia. A outra recusa explícita permanece no mesmo ato. A view reutiliza a instância. A dúvida sobre o produtor completo exige prova. `app/ponto/services/veredito_celula.py:512-528`, `app/ponto/views.py:3653-3661`, `CLAUDE.md:162-167`. |
+| **N2 — mutante da consulta por tentativa** | Mesma volta quanto à prova | A volta introduziu a consulta na testemunha e perdeu o caso que exercitava esse ramo. Completar a prova obrigatória. A existência de defeito produtivo nesse ramo depende do acervo legado. `app/chamados/services/materializacao.py:925-934`, `app/ponto/tests/test_guarda_f6_dia_julgado.py:244-271`, `CLAUDE.md:162-174`. |
+| **N3 — fixture que contorna a fábrica** | Mesma volta | A prova exigida é por porta de produção ou dado real. A fixture fabrica pergunta em estado no qual a fábrica se abstém. A correção é indispensável ao novo RED transacional. `app/ponto/tests/test_guarda_f6_dia_julgado.py:73-93,328-354`, `app/chamados/services/fabrica_da_celula.py:87-107`, `CLAUDE.md:165-167`. |
+
+**N1.** A porta permite reset administrativo de onboarding mesmo para colaborador com adesão anterior. O gerador pula vínculo histórico inativo. A combinação completa de pergunta viva sem célula, vínculo inativo e onboarding alterado [nao verificado]. `app/colaboradores/views.py:1636-1654`, `app/core/credenciais.py:150-182`, `app/ponto/portas/celula.py:1460-1469`.
+
+**N2.** O produtor atual veda pergunta de hora sem dia do turno. Existe referência histórica à conversa de hora anterior a essa guarda, mas a existência desse dado no acervo fornecido [nao verificado]. A prova unitária do ramo legado deve ser identificada como tal. `app/chamados/services/disputa_emissao.py:451-479`, `app/chamados/models.py:3436-3440`, `app/chamados/tests/test_plantio_noturno_mais1.py:198-208`.
+
+**N3.** Separar o cenário de onboarding do cenário de fio vivo. O primeiro pode provar a restauração da primeira batida. O segundo precisa nascer de adesão anterior e julgamento real. `app/colaboradores/signals.py:86-102`, `app/ponto/services/cartorio.py:1426-1435,1523-1525`, `app/chamados/services/fabrica_da_celula.py:105-121`.
+
+## 6. Cruzamento com obras vivas
+
+O x_5 fornecido identifica duas interseções.
+
+| Hash | Arquivo em comum |
+|---|---|
+| `64b6ef179` | `app/ponto/management/commands/detectar_ausencias.py` |
+| `ffb0e9590` | `app/ponto/services/veredito_celula.py` |
+
+Fonte: anexo x_5 fornecido. Identidade nominal dessas obras, conteúdo dos respectivos diffs e conflito de hunks [nao verificado].
+
+**Há ordem obrigatória por interseção de arquivos.** A regra de raias usa arquivo em comum como critério de construção simultânea. Adicionalmente, o corte vigente manda a DIA construir apenas em arquivos que a INTERVALO não toca e pousar depois dela. `.claude/skills/raias-e-pouso/SKILL.md:36-45`, `app/docs/CORTES.md:837`.
+
+O Code deve determinar qual árvore entra primeiro pela ordem viva e pelas dependências reais, e reaplicar a volta sobre essa base antes de certificar. A identidade dos dois hashes impede fixar aqui uma precedência nominal entre eles [nao verificado]. `CLAUDE.md:208-211`, `.claude/skills/raias-e-pouso/SKILL.md:41-45`.
+
+## 7. Contrato da próxima volta
+
+**PAPEL:** construir em cópia, após conferência do cruzamento e da decisão. `CLAUDE.md:33-34,215-219`.
+
+**ARQUIVOS:**
+
+- `app/ponto/management/commands/detectar_ausencias.py`
+- `app/chamados/services/disputa_emissao.py`
+- `app/ponto/services/veredito_celula.py`
+- `app/ponto/tests/test_guarda_f6_dia_julgado.py`
+- `app/core/tests/test_medida_turno_do_par.py`, exclusivamente para a conferência do decréscimo real da catraca apontado nos dois laudos.
+
+Sítios de origem e de prova. `app/ponto/management/commands/detectar_ausencias.py:790-831`, `app/chamados/services/disputa_emissao.py:2054-2086`, `app/ponto/services/veredito_celula.py:512-528`, `app/ponto/tests/test_guarda_f6_dia_julgado.py:278-471`, `app/core/tests/test_medida_turno_do_par.py:131-132,229,287`.
+
+### Decisões
+
+**D1.** A unidade reversível continua sendo o dia do Resolver. Toda recusa desfaz as escritas daquele dia e devolve `acoes=[]`. Conservar a independência dos dias do lote. `app/ponto/services/veredito_celula.py:512-528`, `app/ponto/views.py:3653-3685`.
+
+**D2.** O aviso do detector à supervisão é registrado por `on_commit` no momento da decisão de emitir. Capturar destinatário, texto e URL correspondentes ao chamado nascido. A proteção contra falha de envio deve funcionar dentro do callback. `app/ponto/management/commands/detectar_ausencias.py:790-799`.
+
+**D3.** Aplicar a mesma decisão de commit ao emissor de disputa, abrangendo WebPush e FCM. Conservar silêncio, previsão de push suprimido e textos vigentes. `app/chamados/services/disputa_emissao.py:2042-2086`.
+
+**D4.** Restaurar os campos de onboard
+
+[truncado em 20000 de 27321 caracteres]
 
 ## 20/12 11:13 · sessao 291b8f9a9a48 · - · - · origem=Ronald (tmux)
 
@@ -1221,33 +1467,4 @@ Ordenação pelo efeito potencial para o usuário. [nao verificado]
 
 **Próximo passo:** leitura de alcance da Q-VIVAS-LEITORES-SEM-JUIZ, seguida da F1C4-3-NONE-LEITORES. Ambas conservam defeito observável no código desta cópia. `app/chamados/services/janela_colab.py:63`, `app/relatorios/dia_da_frota.py:50`
 
-## 20/12 10:10 · sessao 21e8802e175a · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: verde | proximo: validacao pelo Code | onde: app/ponto/services/cartorio.py:1680
-
-### Antes e depois
-
-```diff
-# cartorio.py:1675
-- insumos = (bj, getattr(cob, 'status', None), lista, cel.dna)
-+ insumos = (bj, getattr(cob, 'status', None), lista)
-
-# cartorio.py:1680
-- imp = impressao_insumos(*insumos, regra=_regra_do_dia(data), isento=_isento, **detalhes)
-+ imp = impressao_insumos(*insumos, cel.dna, regra=_regra_do_dia(data), isento=_isento, **detalhes)
-
-# cartorio.py:1693
-- imprimir = partial(impressao_insumos, *insumos, isento=_isento, **detalhes)
-+ imprimir = partial(impressao_insumos, *insumos, cel.dna, isento=_isento, **detalhes)
-```
-
-O hash permanece igual para os mesmos insumos, pois `cel.dna` continua sendo o quarto argumento posicional e a função de hash permanece intacta. (`cartorio.py:507`, `:594`)
-
-### RED e prova
-
-- O leitor AST volta a encontrar `cel.dna` explicitamente na chamada. (`escala/tests/test_d3_guarda_da_linha_celula.py:113`)
-- Mutante descrito: devolver `cel.dna` à tupla e retirá-lo das duas chamadas, restaurando a violação original. (`cartorio.py:1675`, `:1680`, `:1693`)
-- Sintaxe validada por compilação em memória, sem geração de bytecode. Diff restrito às três linhas indicadas.
-- Suite e mutante [nao verificado], conforme o brief. Nenhum teste novo. [nao verificado]
-
-_5590 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5591 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
