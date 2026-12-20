@@ -1574,6 +1574,8 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 15:24 recebido aval PIRAMIDE-LOTE-POR-CAMADA-V3-2012-1525 (substitui o V2; literal em logs/AVAIS-2012/piramide_lote_por_camada_v3_2012_1525.txt). DESPACHO PIRAMIDE-DOS-JUIZES: conferencia do aval -> Codex verificador; CORTES e ADR 0004 so mudam com ela verde
 - 15:25 colhido COMPETENCIA-PAGA-UM-JUIZ recorte_m6/r.rc: rc=0 controle verde, RED vermelho e mutantes mortos 15:25:10
 - 15:25 superado COMPETENCIA-PAGA-UM-JUIZ verif_m6/r.rc (15:25 rc=3): nao abriu porque a volta_m6 tem 1 vermelho, a frase da tela, que a m7b cura; o verificador da m7b cobre m6 e m7
+- 15:26 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO recorte_mi5/r.rc (15:25 rc=0): controle verde, RED vermelho e mutantes mortos; volta_mi5 e verif_mi5 seguem em cadeia
+- 15:28 retomada pelo HANDOFF, repetida: o PAREI CLEAR do topo ja esta RESPONDIDA (10:03); juiz rc_sem_colher rc=0, nada novo a colher; seguem vivas a11 (host e pouso armado), m7b, volta_mi5, f21d, laco_c15, as quatro leituras da MAPA-TRAVAS e a conferencia da V3 da PIRAMIDE; as 2 vagas de construtor ocupadas; espera unica rearmada
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -15997,6 +15999,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 15:29:54 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:3b6e6bac37 (3964 car., na trilha privada)
 
 **20/12 14:43:47 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:dfdbb24c8e (2206 car., na trilha privada)
 
