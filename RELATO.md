@@ -1165,6 +1165,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:15 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: construtor_ab2 -> Codex, em espera pela janela das 06:00-07:30 -- causa lida no codigo: o segundo cadastro do teste trava o primeiro para numerar a matricula (app/colaboradores/models.py:436) e a pergunta de ordem le esse resto; o comando nao muda; diag_ab1 confirma na execucao
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
+- 06:57 colhido ORFAS-FILA-DO-VERIFICADOR verif_s1/r.rc (06:56 rc=0) -- bloqueia 0, fila 2, os dois fechados pela medida: 0 verbo vazio em 1107815 linhas; a consulta nova leva 87 a 107 ms por abertura da tela (verif_s1/triagem.md)
+- 06:58 DESPACHO ORFAS-FILA-DO-VERIFICADOR: pouso_s1 destacado, so abre com inteira_s1 verde, ensaio do dia e main igual a base; merge e deploy no mesmo ato, revert se o deploy recusar
+- 06:57 DESPACHO ORFAS-FILA-DO-VERIFICADOR: inteira_s1 (695b48425, direto sobre a main) -> pista; verde = pouso (mao dupla)
 - 06:54 o aviso de clear das 06:47 foi RESPONDIDA por clear_auto (06:50); o topo volta a AVISO desde 06:53 por pedido do hook de Stop (janela sem operador)
 - 06:53 vagas de construtor: 2 livres, nenhum brief pronto. travada por: SELOS-LENTOS, ESMERIL, PISTA-PESO, PIRAMIDE, INTERVALO, DIA, COMPETENCIA e O50 = fila da trava e das pistas; EC141 = INTERVALO; VAO = `!` do motor; REGISTRO-LIMPO e LIMPEZA-3 = data 23/12 18:00; ABONO = inteira_ja11, opus final e B3 do Ronald
 - 06:53 colhido ORFAS-FILA-DO-VERIFICADOR recorte_s1/r.rc (06:53 rc=0) -- rc=0 controle verde, RED vermelho e mutantes mortos 06:53:15; verif_s1 aberto em cadeia no Codex
