@@ -1,7 +1,289 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:33** · publicado em **20/12/2026 06:33** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:35** · publicado em **20/12/2026 06:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:35 · sessao 72fe5e3a326c · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: bloqueia 7 | fila 1 | proximo: corrigir os leitores residuais, a guarda da versão 6 e a valoração após bloqueio de HE | onde: app/ponto/calculador/regras.py:846, app/ponto/services/cartorio.py:1435, app/ponto/calculador/alimentacao.py:639
+
+O placar fornecido registra 21.042 testes verdes e Ruff sem ocorrências. Os contraexemplos abaixo são de leitura do código e revelam casos adicionais aos cobertos pelos REDs. `x_5_volta.txt:1`. [nao verificado]
+
+## 1. Os oito bloqueios da f19
+
+Todos os valores das contas estão em minutos.
+
+| Item de x_8 | Resultado | Conferência |
+|---|---|---|
+| B1 — déficit por período | Parcialmente curado. **Bloqueios 1 e 2 abaixo.** | 12x36: T650, I60, limite720, HE0. Comercial: T560, I0, limite540, HE20. `app/ponto/tests/test_intervalo_regressoes_f20.py:127` e `:136`. |
+| B2 — duas pausas | Curado nos casos exigidos. | P550, declarado170, I130, limite680. T680 gera HE0 e T710 gera HE30. `app/ponto/tests/test_intervalo_regressoes_f20.py:144` e `:159`. |
+| B3 — leitores da ata | Parcialmente curado. **Bloqueio 3 abaixo.** | Duas batidas externas e duas faltas escalares produzem 4 previstos e 2 furados. Os leitores principais recebem as identidades. `app/ponto/services/lastro.py:139`, `app/relatorios/furos.py:60`. |
+| B4 — estoque pulado | Parcialmente curado. **Bloqueio 5 abaixo.** | Versão 6 invalida a impressão 5. O RED verifica duas perguntas e fotografia estável na segunda passada. `app/ponto/tests/test_intervalo_regressoes_f20.py:344`. |
+| B5 — ata escalar entregue | Curado no caso literal da retratação das duas únicas batidas. **Bloqueio 4 em outra classe entregue.** | A guarda compartilhada protege as duas identidades existentes, inclusive no ramo sem adesão. `app/ponto/services/cartorio.py:1435`, `:1512`, `:1681`. |
+| Fila 3 — virada comercial | Curado no caso exigido. | T610, P660, I0, referência480, HE130, repartida em 120/10. `app/ponto/tests/test_intervalo_regressoes_f20.py:175`. |
+| Fila 4 — dobra composta | Curado no caso exigido. | T390, I45, HE100345, sendo 255 diurnos e 90 noturnos. `app/ponto/tests/test_intervalo_regressoes_f20.py:188`. |
+| Fila 6 — esmeril | Curado na origem. | Três dias de P240, T300, HE60, com vínculo encerrado no terceiro dia. A apuração por fatia continua alcançando os três dias. `app/ponto/services/esmeril_espelho.py:209`, `app/ponto/tests/test_esmeril_espelho.py:199`. |
+
+## 2. Bloqueios
+
+### BLOQUEIO 1 — A folga trabalhada ainda possui um segundo cálculo de déficit
+
+O próprio caso PR3 da bateria de feriado oferece o produtor necessário. `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:310`.
+
+- Primeiro período 17:00–18:30, T90.
+- Segundo período 22:00–05:00, T420.
+- Vão210, T510, déficit do motor 60.
+- A dobra publicada pelo motor é 510 − 60 = 450. [nao verificado]
+
+O oráculo soma o vão210 como pausa e entra no ramo de folga trabalhada. Ali continua recalculando a intra pelo agregado, ignorando a valoração dos períodos.
+
+`I = max(0, 60 − 210) = 0`.
+
+A cura de D1 somente é aplicada posteriormente, no caminho normal de `do_dia`. `app/ponto/calculador/nucleo.py:147`, `app/ponto/calculador/regras.py:844`, `:891`.
+
+O `DiaPago motor` recebe 60 de intra e o `DiaPago oraculo` recebe zero. A lavratura substitui o campo pela rubrica do oráculo. `app/ponto/services/dia_pago.py:240`, `:361`.
+
+**Cura necessária** — consumir a valoração publicada também no ramo de folga, preservando a partição financeira existente. Execução do contraexemplo no hash [nao verificado]. [nao verificado]
+
+### BLOQUEIO 2 — O excesso do 12x36 multipar continua divergente
+
+Variante do RED B1, conservando a montagem e alterando somente a última saída para 21:10. `app/ponto/tests/test_intervalo_regressoes_f20.py:127`.
+
+| Grandeza | Conta |
+|---|---:|
+| Primeiro período | 600 |
+| Segundo período | 150 |
+| Trabalhado | 750 |
+| Déficit | 60 |
+| Referência conservada | 720 |
+| HE do motor | 0 + 0 |
+| HE do oráculo e da releitura | 750 − 720 = 30 |
+
+O motor compara cada período separadamente com sua jornada de referência. Os dois leitores posteriores comparam a soma diária com uma única referência. `app/ponto/motor_calculo_v2.py:2195`, `app/ponto/calculador/regras.py:911`, `app/ponto/calculador/periodo.py:880`.
+
+O RED original termina em T650, abaixo do limite720, e por isso ambas as formas produzem zero. A divergência aparece ao atravessar o limite diário e alcança a coluna lavrada de HE50. `app/ponto/tests/test_intervalo_regressoes_f20.py:134`, `app/ponto/services/dia_pago.py:361`.
+
+A execução da variante [nao verificado].
+
+### BLOQUEIO 3 — O lastro continua perdendo a identidade escalar
+
+O RED de divergência fornece um chamado vivo com duas identidades escalares e testemunhas reais de S12:40/E13:40. `app/ponto/tests/test_intervalo_regressoes_f20.py:287`.
+
+Nesse estado existem:
+
+- Dois marcos cobrados.
+- Dois marcos com testemunha.
+- Respostas divergentes em 40 minutos.
+- Perguntas que devem continuar vivas.
+
+`marcos_acesos` reconhece a prova positiva. Entretanto, `_marcos_cobrados` descarta ambas as identidades porque `hora=None`. O vigia `julgar` recebe lista vazia e contabiliza o chamado como `sem_marco`, omitindo o lastro existente. `app/ponto/services/lastro.py:76`, `:210`, `:347`, `:359`.
+
+A mesma perda alcança a nota persistida quando o fechamento por marco é bem-sucedido. `_texto_da_nota` percorre a lista vazia e produz uma confirmação de batida com o trecho horário em branco. `app/ponto/services/lastro.py:444`, `:455`, `:463`, `:525`.
+
+O relatório diário da frota ainda apresenta `S None` e `E None`. A contagem é recuperada, mas os motivos da pausa desaparecem da representação. `app/relatorios/dia_da_frota.py:23`, `:64`.
+
+A cura de B3 precisa completar esses leitores do lastro. Ocorrências na frota [nao verificado].
+
+### BLOQUEIO 4 — A versão 6 movimenta ata de competência entregue
+
+Contraexemplo concreto. Dia de competência 11 entregue, jornada fixa 07–16, batidas E07/S12/E13/S16, ata normal completa na versão 5.
+
+A mudança para versão 6 modifica a impressão de todos os dias alcançados pelo horizonte. `app/ponto/services/cartorio.py:162`, `:291`, `:535`.
+
+Essa ata tem:
+
+- Zero `batida_sem_par`.
+- Zero `marcos_intervalo_faltantes`.
+- Zero `marcos_intervalo_acesos`.
+
+Logo, `_proteger_ata_entregue` devolve falso e a guarda da impressão também deixa passar, pois a versão mudou. A consulta posterior da entrega está condicionada à produção de uma identidade escalar. `app/ponto/services/cartorio.py:1435`, `:1681`, `:1728`.
+
+O caminho chega a `carimbar`, que grava nova impressão, novo `julgada_em` e novo `insumos_em`. `app/ponto/services/cartorio.py:2275`, `app/ponto/portas/celula.py:1827`.
+
+O ramo sem adesão apresenta a mesma abertura quando sua ata anterior não contém identidades especiais. `app/ponto/services/cartorio.py:1505`, `:1512`, `:1572`.
+
+Isso viola a condição expressa de competência exportada intocada. `app/docs/CORTES.md:767`.
+
+### BLOQUEIO 5 — A publicação escalar ultrapassa o horizonte da versão 6
+
+A declaração da versão 6 começa na competência 11. A decisão de publicar a nova identidade usa o horizonte de emissão, cujo piso é competência 09. `app/ponto/services/cartorio.py:165`, `:331`, `:373`, `:1714`.
+
+Considere o dia 14/10, em competência 10, com escala 07–16 e duração60. Uma batida de saída acrescentada posteriormente completa E07/S16.
+
+A batida nova altera a impressão. O dia continua respondendo pela versão 4, mas pode receber as duas faltas escalares e as respectivas perguntas da regra nova.
+
+A conta é P480, presença540, desconto60, duas identidades que passam de ausentes a lavradas. `app/ponto/juiz_batida.py:262`, `:835`, `app/ponto/services/cartorio.py:1725`, `:2281`.
+
+O controle de competência anterior ao horizonte mantém as batidas e a impressão antigas. Ele demonstra estabilidade do estoque intacto, deixando descoberta a relavratura com fato novo. `app/ponto/tests/test_intervalo_regressoes_f20.py:377`.
+
+A execução e o número de dias alcançados [nao verificado].
+
+### BLOQUEIO 6 — O motor comercial ainda pode afirmar HE de dia sem previsto
+
+Os dois leitores corrigidos na f20d respeitam o previsto zero. O leitor mensal do motor continua usando incondicionalmente `base_he_comercial`. `app/ponto/calculador/periodo.py:884`, `app/ponto/calculador/regras.py:906`, `app/ponto/motor_calculo_v2.py:3891`.
+
+Há uma forma de produzir a divergência dentro de uma vigência válida.
+
+Cadastro comercial 07–12, duração de intervalo300, dia de trabalho, sem janela de HE, com E07/S13.
+
+- Previsto = 300 − 300 = 0.
+- Presença = 360.
+- Desconto julgado = 300.
+- Trabalhado = 60.
+- Déficit = 0.
+- Referência comercial = 300 − 300 = 0.
+- Motor mensal afirma HE60.
+- Oráculo e releitura afirmam HE0.
+
+`app/escala/utils.py:2495`, `app/ponto/juiz_batida.py:262`, `:355`, `:943`, `app/ponto/motor_calculo_v2.py:3891`.
+
+O cadastro admite duração igual à jornada. O campo aceita o valor, a porta recebe a duração numérica e a validação de piso testa o mínimo. `app/escala/models.py:109`, `:594`, `app/escala/services/cadastro_tipo.py:246`.
+
+Esse caso alcança uma decisão nova da obra sobre previsto zero. A execução ORM [nao verificado].
+
+### BLOQUEIO 7 — A decisão anterior ao bloqueio de HE reaparece no oráculo
+
+Use a montagem anterior em feriado, com célula de trabalho, janela de HE ativa, sem recorte de saída e sem autorização.
+
+Há inicialmente T60, desconto300 e I0. A guarda L-097 encontra previsto zero e bloqueia o par. Ela zera as rubricas e colapsa a saída efetiva sobre a entrada. Conserva, entretanto, a decisão de pausa anterior ao bloqueio. `app/ponto/motor_calculo_v2.py:1657`, `:1693`, `:1705`.
+
+O oráculo:
+
+1. Recolhe a decisão do período antes de verificar o segmento colapsado.
+2. Reintroduz o dia no universo por estar na lista de bloqueados.
+3. Revalora o período determinado com a geometria colapsada e o desconto anterior.
+
+`app/ponto/calculador/alimentacao.py:106`, `:168`, `:581`, `:639`.
+
+Resultado da nova valoração:
+
+\[
+T = 0 - 300 = -300
+\]
+
+`periodo_do_dia` devolve esse valor diretamente e `do_dia` o utiliza na rubrica de trabalhadas. `app/ponto/calculador/periodo.py:354`, `app/ponto/calculador/regras.py:730`, `:864`.
+
+O motor conserva T0 e o oráculo produz T−300 para a lavratura. A execução ORM e a persistência efetiva dessa linha [nao verificado].
+
+## 3. Conferência das classes financeiras
+
+| Classe | Déficit, limite e HE | Resultado |
+|---|---|---|
+| Multipar comercial do RED | I0, limite540, HE20 | Coincidem. `app/ponto/tests/test_intervalo_regressoes_f20.py:136`. |
+| Multipar 12x36 do RED | I60, limite720, HE0 | Coincidem nesse caso. Divergência ao ultrapassar o limite, conforme bloqueio 2. `app/ponto/tests/test_intervalo_regressoes_f20.py:127`. |
+| Folga multipar | T510, I60 no motor e I0 no oráculo | Bloqueio 1. `app/ponto/calculador/regras.py:846`. |
+| Duas pausas | I130, limite680, HE0 ou 30 | Coincidem nos quatro REDs. `app/ponto/tests/test_intervalo_regressoes_f20.py:159`. |
+| Virada comercial | I0, limite480, HE130 | Coincidem no HPD testado. `app/ponto/tests/test_intervalo_regressoes_f20.py:175`. |
+| Turno aberto composto com dobra | I45, HE100345 | Motor, oráculo e releitura conservam o resultado publicado. `app/ponto/tests/test_intervalo_regressoes_f20.py:188`, `app/ponto/calculador/periodo.py:631`. |
+
+A lavratura é exercitada expressamente para a intra nos dois REDs D1. Nos demais casos, a passagem até a coluna gravada foi conferida pelo consumidor `rubricas_por_dia` e pela porta `lavrar`. Conferência individual das linhas gravadas para todas as classes [nao verificado]. `app/ponto/tests/test_intervalo_regressoes_f20.py:117`, `app/ponto/services/fechamento.py:1510`, `app/ponto/services/dia_pago.py:354`.
+
+## 4. Desconto das pausas
+
+A função compartilhada conserva a conta anterior do previsto para pausas fixas. O declarado e a referência comercial passam a consumir o desconto integral. `app/escala/utils.py:2361`, `:2408`, `:2495`, `app/ponto/juiz_batida.py:939`.
+
+| Caso | Base | f20 |
+|---|---|---|
+| Span720, duas pausas85 | P550, declarado85 | P550, declarado170 |
+| Span720, uma pausa60 cruzando meia-noite | P660, declarado60 | P660, declarado60 |
+| Span300, pausa fixa300 | P300, declarado0 | P300, declarado0 |
+| Span300, primeira pausa180 e segunda150 | P120, declarado180 | P120, declarado180 |
+| Span300, duração60 | P300 | P240, declarado60 |
+| Span240, duração60 | P240 | P240 |
+| Span300, duração maior que300 | P300 | P300 |
+| Span300, duração300 | P300 | P0, declarado300 |
+
+As contas das pausas fixas decorrem da guarda estrita `0 < intr < restante`. Para a duração, a guarda aceita `nominal <= bruto`, acima de 240 minutos. A última linha origina os bloqueios 6 e 7. `app/escala/utils.py:2361`, `app/ponto/juiz_batida.py:262`.
+
+Na virada comercial permanece a referência480. O que pode mudar é a parcela de intervalo reposta ao limite, agora integral. `app/ponto/juiz_batida.py:920`, `app/ponto/motor_calculo_v2.py:2130`.
+
+## 5. Dobra composta e totais mensais
+
+O pulo do laço mensal conserva os sete campos da HE porque o escritor já os reapurou nas parcelas fechadas e publicou os créditos no portador. `app/ponto/motor_calculo_v2.py:2062`, `:2075`, `:3827`.
+
+No caso D4:
+
+- T = 300 + 90 = 390.
+- HE = 255 + 90 = 345.
+- Banco semanal retira 345 de HE e os 45 de intra já pagos.
+- DSR exclui a dobra e seus contadores são reiniciados antes da reapuração.
+
+`app/ponto/motor_calculo_v2.py:3856`, `:3930`, `:3946`, `:3974`.
+
+Não encontrei duplicação monetária nesse caminho. A parcela creditada fica representada pelo portador na lista mensal, enquanto a composição conserva suas bordas para os leitores. `app/ponto/motor_calculo_v2.py:3153`, `:3162`, `app/ponto/calculador/alimentacao.py:110`.
+
+## 6. Cartório, entrega e testemunha
+
+**Ordem das travas.** O fluxo unitário reconhece as três identidades especiais, adia a lavra em ordem inversa e retoma depois do commit. A seleção relida toma Empresa antes de Colaborador. O caso literal B5 conserva a fotografia entregue. `app/ponto/services/cartorio.py:1062`, `:1084`, `:2515`, `app/ponto/tests/test_intervalo_regressoes_f20.py:406`.
+
+**Idempotência.** O RED do estoque verifica fotografia e PKs das perguntas na segunda rodada. A estabilidade de toda a frota após a versão 6 permanece [nao verificado]. `app/ponto/tests/test_intervalo_regressoes_f20.py:344`.
+
+**Testemunha positiva.** A publicação exige quatro batidas atribuídas, um turno fechado, uma pausa reconhecida e correspondência exata dos quatro instantes. `app/ponto/juiz_batida.py:298`.
+
+| Caso | Resultado |
+|---|---|
+| Resposta12:00, batida12:00 | Concordância. |
+| Resposta12:00, batida12:40 | Discordância de 40 minutos, pergunta viva. |
+| Ausência de batida | Fato falso, concordância indecidível. |
+| Duas pausas reconhecidas | Testemunha escalar indecidível, respostas vivas. |
+
+`app/chamados/juizes.py:1064`, `:1552`, `:1579`, `app/ponto/tests/test_intervalo_regressoes_f20.py:274`, `:287`, `:298`, `:305`.
+
+Não encontrei fechamento incorreto pela testemunha positiva nesses casos. Os efeitos da ausência de testemunha sobre outros estados do fio permanecem [nao verificado].
+
+## 7. REDs, mutantes e asserções
+
+Os REDs financeiros principais reutilizam cadastro ORM, batidas e apuração por fatia. O RED do esmeril usa o serviço real de encerramento de vínculo. `app/ponto/tests/test_intervalo_regressoes_f17.py:29`, `:65`, `app/ponto/tests/test_esmeril_espelho.py:199`.
+
+Há três montagens deliberadamente artificiais previstas no brief:
+
+- D2 da f20d fornece a decisão diretamente ao leitor puro.
+- D7 simula a regra anterior.
+- D7 das duas guardas altera a fotografia para representar estoque incompleto.
+
+`app/ponto/tests/test_intervalo_regressoes_f20.py:34`, `:324`, `:364`.
+
+O placar informa a morte de todos os mutantes. A correspondência por nomes de testes é coerente com os sítios alterados, com as seguintes ressalvas. `x_4_placar.txt:4–20`. [nao verificado]
+
+- M1 e M1b cobrem a derivação de déficit no caminho normal. A folga do bloqueio 1 permanece descoberta. `app/ponto/calculador/regras.py:846`.
+- M2–M5 cobrem os quatro casos financeiros exigidos. `app/ponto/tests/test_intervalo_regressoes_f20.py:159`, `:175`, `:188`.
+- M6–M7 e M11–M12 cobrem falta, publicação e concordância. O vigia e a nota do bloqueio 3 ficam descobertos. `app/ponto/tests/test_intervalo_regressoes_f20.py:231`, `:274`.
+- M8, M8a, M8b e M9 cobrem impressão, guardas e retratação. Os bloqueios 4 e 5 sobrevivem fora dessas montagens. `app/ponto/tests/test_intervalo_regressoes_f20.py:344`, `:357`, `:406`.
+- M10 cobre o portão do último dia. M13 e M14 cobrem os dois leitores corrigidos do previsto zero. `app/ponto/tests/test_esmeril_espelho.py:199`, `app/ponto/tests/test_intervalo_regressoes_f20.py:34`, `app/ponto/tests/test_o280_bateria_da_lei.py:3970`.
+
+As pilhas individuais das falhas estão ausentes, inclusive o `ERROR` de M7. Certificação do motivo exato de cada morte [nao verificado].
+
+As alterações esperadas de O219, C7, D14, das fixtures de feriado e do registro de composição estão presentes. `app/ponto/tests/test_o219_versao_da_regra.py:79`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:64`, `app/ponto/tests/test_intervalo_regressoes_f17.py:177`, `app/ponto/tests/test_feriado_um_juiz.py:1086`, `app/core/tests/test_medida_turno_do_par.py:31`.
+
+A comparação integral das asserções antigas com os dois briefs permanece [nao verificado], pois os anexos não incluem o diff dos testes e a cópia não contém metadados Git. [nao verificado]
+
+## 8. A10 e os demais dias sem previsto
+
+A cura alcança exatamente os dois leitores que substituíam o previsto pela referência comercial. `app/ponto/calculador/periodo.py:884`, `app/ponto/calculador/regras.py:906`.
+
+| Situação | Resultado da leitura |
+|---|---|
+| A10, T720, P0, referência480 | HE0 e censo1 na releitura. `app/ponto/tests/test_o280_bateria_da_lei.py:3970`. |
+| Folga trabalhada | A partição de folga precede a conta de excesso. Permanece o defeito de intra do bloqueio 1. `app/ponto/calculador/regras.py:802`, `:846`. |
+| Feriado sem previsto | A dobra segue sua classificação própria. Existe a falha pós-bloqueio do item 7. `app/ponto/calculador/regras.py:918`. |
+| Fora da vigência | O fechamento possui a apuração específica das horas órfãs. `app/ponto/services/fechamento.py:1056`, `:1079`. |
+| Célula sem marcos | `marcos_do_dia` pode usar o template, pelo contrato existente. A existência de célula vazia por si só não afirma P0. `app/escala/models.py:1245`, `:1279`. |
+| Dia com previsto480, T720, referência480 | HE240 continua afirmada. `app/ponto/tests/test_intervalo_regressoes_f20.py:34`. |
+| Dia com previsto660, referência480, T610 | HE130 continua afirmada. `app/ponto/tests/test_intervalo_regressoes_f20.py:175`. |
+
+O outro leitor da referência é o motor mensal comercial. O bloqueio 6 demonstra sua divergência em dia de trabalho com previsto zero. `app/ponto/motor_calculo_v2.py:3881`.
+
+## 9. Classes de reprovação e fila
+
+- **Segundo juiz e derivação paralela.** Permanecem nos cálculos de intra da folga e de HE multipar. Bloqueios 1 e 2. `app/ponto/calculador/regras.py:846`, `:911`.
+- **Segundo escritor e fronteira temporal.** A versão 6 alcança lavraturas entregues e a publicação escalar usa horizonte diferente. Bloqueios 4 e 5. `app/ponto/services/cartorio.py:1435`, `:1714`.
+- **Default fora do juiz.** A referência comercial pode afirmar excesso apesar do previsto zero no motor mensal. Bloqueio 6. `app/ponto/motor_calculo_v2.py:3891`.
+- **Campo com dois significados.** A decisão financeira anterior ao bloqueio continua sendo tratada como contribuição pagável. Bloqueio 7. `app/ponto/calculador/alimentacao.py:639`.
+- **Órfão e selo sem mordida.** O leitor de lastro perde as identidades escalares, fora das asserções de D5 e D12. Bloqueio 3. `app/ponto/services/lastro.py:347`, `:445`.
+
+**FILA 1 — F7c.** Continua a divergência autorizada de geometria conservada, T360 no motor contra T300 na releitura. A procura por chamada de produção de `reler` encontrou sua definição, sem identificar
+
+[truncado em 20000 de 20632 caracteres]
 
 ## 20/12 06:33 · sessao fa6e58df1356 · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
 
@@ -2429,26 +2711,4 @@ Nenhuma execução de teste. Resultados dinâmicos [nao verificado]. [nao verifi
 
 As referências completas, títulos, corpos, URLs, destinatários e condições foram encaminhados ao agente principal. Contagem de entregas e incidência produtiva [nao verificado]. A cópia não contém `.git`, portanto a identificação independente do HEAD permanece [nao verificado].
 
-## 20/12 05:55 · sessao d78a76aa1733 · - · - · origem=Ronald (tmux)
-
-**Censo ESPERA.** Três consumidores diretos de produção encontrados: `app/ponto/services/dia_decidido.py:479,674` e `app/ponto/services/ausencia.py:987`. O mapa é a apresentação curta da espera (`dia_decidido.py:144-149`).
-
-**Escritas manuais confirmadas:**
-
-- Confirmação do envio PWA, com frase de documento/prazo ou aprovação pelo DP. Responde ao dono da espera e também acusa o recebimento. O ramo de documento exige prazo preenchido. `app/ponto/views.py:2704-2706`.
-- Reversão de rejeição afirma que o anexo já existe quando volta ao DP. Tipos dispensados de documento voltam à decisão mesmo sem anexo. Responde à mesma pergunta de ESPERA, acrescida de afirmação documental falsa. `app/ponto/views.py:2741-2744`, `app/ponto/services/ausencia.py:1099-1105,1543`.
-- Descrição persistida da ausência materializada afirma “Aguarda aprovacao do DP.” Para ATESTADO, sem anexo, a autoridade determina espera do documento. Responde à mesma pergunta. `app/chamados/services/materializacao.py:1064-1095`, `app/chamados/models.py:4676-4679`, `app/ponto/services/ausencia.py:1099-1105`.
-- Rodapé do painel escreve “Aguardando o documento” quando a ausência está aberta e não pode ser aprovada. Responde à mesma pergunta. `app/templates/ponto/partials/painel_ausencia.html:319-341`, `app/ponto/models.py:716-746`.
-- Badge `Pendente` agrupa estados abertos. Responde à pergunta aberto/encerrado, sem identificar o dono. `app/templates/ponto/ausencias.html:179-182`.
-- Push suplementar da PWA anuncia chegada, tipo e período. Não expressa a espera. `app/ponto/views.py:2697-2701`.
-- Cobrança informa ação e prazo, pauta informa decisão requerida após vencimento, vigia informa idade da fila. São perguntas distintas. `app/ponto/services/ausencia.py:1430-1440,1465-1479`, `app/ponto/services/vigia_ausencia.py:222-232`.
-
-O modelo também possui rótulos longos semanticamente coerentes com ESPERA, consumidos pelas telas e API, com selo deliberado para ambas as cascas e ambos os donos. `app/ponto/models.py:706-709`, `app/ponto/tests/test_a4_espelho_ausencia_aberta.py:88-121`.
-
-O Histórico tem link na mesma aba, com formulário no painel e retorno à lista. Perda real em navegador [nao verificado]. `app/templates/ponto/partials/painel_ausencia.html:148-174,258`, `app/templates/ponto/historico_atestados.html:52`.
-
-**Selos pertinentes:** `app/ponto/tests/test_push_diz_a_espera.py:21-71` testa literais, idempotência e legado, sem mutar ESPERA. A técnica exigida já existe em `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:52-55,131-149`. Materialização precisa provar estado e descrição (`app/chamados/tests/test_declara_falta.py:37-74`), reversão precisa provar texto com tipo sem documento obrigatório (`app/ponto/tests/test_reverter_rejeicao.py:51-67`). Painel precisa provar leitura da autoridade e preservação da navegação (`app/ponto/tests/test_drawer_ausencia_no_molde.py:137-143,227-228`). A docstring antiga do PDF permanece em `app/relatorios/tests/test_a4_pdf_espera_da_ausencia.py:4-11`; os testes já exigem as palavras corretas em `:36-47`.
-
-A execução dos testes e a identidade Git do HEAD estão [nao verificado]. A cópia não tem metadados `.git` acessíveis [nao verificado]. Nenhum arquivo foi criado, editado ou apagado. [nao verificado]
-
-_5481 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5482 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
