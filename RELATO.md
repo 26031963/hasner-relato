@@ -1244,6 +1244,21 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 10:00 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: recorte_ab3 e volta_ab3 -> pista | verif_ab3 -> Codex, encadeado
 - 10:01 colhido ABONO-LE-O-CATALOGO pouso_ja12/r.rc (10:01 rc=0): comboio ja12 no ar (4c2c73a30, 64 arquivos), migration 0082 aplicada no juliani, tres cascas recarregadas, rotas provadas; smoke de tela em prod ainda nao feito
 - 10:01 colhido ESMERIL-DA-FABRICA contrato_a16c/r.rc (10:01 rc=0): vermelho em dois pontos (sombra com descendente em segundo plano; comando pode levar segredo no nome do programa); E3 e E6 verdes, E7 verde com frase corrigida; as frases corrigidas estao no laudo
+- 10:06 colhido SELOS-LENTOS-CENSO-300 host_cj1/r.rc (10:04 rc=9): superado; encerrada por mim, a main andou e a cj1 nao pousa mais
+- 10:06 colhido SELOS-LENTOS-CENSO-300 inteira_cj1/r.rc (10:04 rc=9): superado, mesmo motivo
+- 10:06 DESPACHO comboio cj2 (main 4c2c73a30 + SELOS-LENTOS nv1 + ENTRADA-DE-OBRA cl2), arvore 66d1f9226, mesmo diff da cj1: host na vez da VM, inteira pela rota da suite
+- 10:06 colhido ABONO-LE-O-CATALOGO smoke_ja12/r.rc (10:05 rc=0): smoke so de leitura em prod: lista do fechamento (707 pessoas em 11/2026, 12/2026 e 01/2027) e ranking de HE respondem; vinculos_de_referencia custa 0,2 s; a lista toda levou 6 a 11 s, com cerca de 3,6 s no classificar_export, que ja existia. Clique em tela nao feito
+- 10:06 DECIDIDO (PARADA 5) ESMERIL-DA-FABRICA: as frases corrigidas do contrato_a16c entram literais no brief (D1 a D4), sem 4a conferencia; o verificador confere no diff
+- 10:06 PUXADA ESMERIL-DA-FABRICA -> vaga 1
+- 10:06 DESPACHO ESMERIL-DA-FABRICA: construtor_a16 -> Codex | DESPACHO FILA-LIVRE: triagem da vaga 2 -> Codex leitura
+- 10:06 prompts RETOMA-VAGA e retomada pelo HANDOFF recebidos de novo; nenhum dos dois responde a frase corrigida do aval PIRAMIDE-LOTE-POR-CAMADA-V2, que segue sem registro
+- 10:09 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_f21b/r.rc (10:09 rc=1): vermelha em 4 de 21055 (eram 60 na f21), todos do mesmo selo, escala/tests/test_d3_guarda_da_linha_celula.py; causa: cel.dna saiu da chamada da impressao para uma variavel (cartorio.py:1680); cura no codigo, selo intocado
+- 10:09 PUXADA INTERVALO-PRE-ASSINALADO-CONTRATO -> vaga 2
+- 10:09 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: construtor_f21c -> Codex; os mutantes da f21b seguem rodando
+- 10:11 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f21c/r.rc (10:10 rc=0): 3 linhas, diff lido, commit 64b6ef179 na copia
+- 10:11 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: volta_f21c na pista, verif_f21c -> Codex, encadeado na volta e nos mutantes da f21b
+- 10:11 colhido FILA-LIVRE triagem_vaga2/r.rc (10:11 rc=0): bloco OBRAS varrido inteiro, nenhuma obra pronta para a vaga 2; tres com defeito vivo e sem contagem de colaboradores: Q-VIVAS-LEITORES-SEM-JUIZ (janela_colab.py:60), F1C4-3-NONE-LEITORES e LOTE-CONHECE-A-IRMA
+- 10:11 DESPACHO FILA-LIVRE: alcance_tres -> Codex sonda (leitura em prod), as tres contagens e o miolo do brief de quem passar na ENTRADA-DE-OBRA
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
