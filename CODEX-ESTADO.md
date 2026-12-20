@@ -1,7 +1,214 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 11:43** · publicado em **20/12/2026 11:43** (UTC-3)
+> Ultima resposta processada: **20/12/2026 11:45** · publicado em **20/12/2026 11:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 11:45 · sessao b213a5b53650 · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
+
+RESUMO: redesenhar | proximo: unificar a gravacao e a confirmacao da praca, completar a volta | onde: app/templates/colaboradores/partials/painel_situacional.html:185
+
+**DECIDIDO PELA LEI CLAUDE.md:162-178 e app/docs/CORTES.md:854-859: redesenhar | contestavel.**
+
+O laço dispara pela classe dos defeitos. A contagem caiu de sete para quatro, mas persistem as falhas de preferência e de volta. O corte de 19/12 prevê expressamente essa situação. `app/docs/CORTES.md:856-857`.
+
+Impacto em colaboradores e minutos por competência, exigido pelo corte de medição do laço, [nao verificado]. `app/docs/CORTES.md:744`.
+
+## 1. Julgamento dos quatro bloqueios
+
+### B1 — Praça apresentada sem gravação confirmada
+
+**Confirma. Fica.**
+
+A pr4 inicia a gravação de B pela `filaPraca`. Se houve digitação durante o debounce, inicia também uma consulta independente. O tratamento do resultado passa a acompanhar exclusivamente essa segunda requisição. A falha da gravação pode desaparecer no `catch` vazio. `app/templates/colaboradores/partials/painel_situacional.html:174-217`.
+
+Na main, a digitação filtrava localmente. Trocar um select disparava um GET e uma falha podia ficar silenciosa, conforme x_5. A confirmação de B por uma segunda consulta independente nasce na pr4. O escritor da view da main [nao verificado]. O escritor incondicional da pr3 consta no delta x_3, em `app/colaboradores/views.py:2733-2738`.
+
+**PRINCÍPIO 7b:** regressão da volta e bug no caminho da fatia. A preferência persistida pode divergir silenciosamente da praça apresentada. `CLAUDE.md:162-167`.
+
+### B2 — Fechar e reabrir perde a escolha
+
+**Confirma. Fica.**
+
+Na main, o timer procurava a raiz existente quando disparava. Fechar e reabrir podia fazê-lo encontrar os valores da nova abertura, conforme x_5. Na pr4, a intenção fica associada à raiz antiga e é abandonada quando esta se desconecta. `app/templates/colaboradores/partials/painel_situacional.html:174-179`.
+
+Existe ainda a corrida entre a gravação em andamento e a leitura da reabertura. Os dois caminhos de abertura operam independentemente dessa gravação. `app/templates/core/dashboard2.html:13-28`, `app/templates/colaboradores/partials/botao_painel_situacional.html:38-46`.
+
+O modal também conserva os filtros do retorno durante toda a vida da página, podendo reaplicar A depois da escolha de B. `app/templates/core/_posicao_volta.html:41,106-109`.
+
+**PRINCÍPIO 7b:** bug no caminho da fatia, com novo mecanismo de perda da escolha introduzido pela pr4. `CLAUDE.md:163-167`.
+
+### B3 — Volta pela aba Pendências
+
+**Confirma. Fica.**
+
+O clique de Pendências conserva a URL da main, sem o recorte situacional, conforme x_5. A pr3 tornou a busca um recorte HTTP. A pr4 transportou esse recorte pelo clique de Saúde e deixou Pendências com o caminho anterior. `app/templates/colaboradores/partials/pendencias_disputa.html:9-10`, `app/templates/colaboradores/partials/_ps_linha.html:4`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:3-7`.
+
+**PRINCÍPIO 7b:** bug no caminho da fatia e entrega incompleta da volta decidida em x_4. `CLAUDE.md:163-164`.
+
+### B4 — Destino após regularização sem contexto
+
+**Confirma. Fica.**
+
+A main gravava pela mesma função canônica e redirecionava diretamente ao situacional. `x_6_regularizacao_da_main.txt:3128-3160`.
+
+A pr4 passou a escolher o dashboard como destino padrão. O dashboard de gestão exige uma permissão distinta da regularização e da visualização do situacional. `app/colaboradores/views.py:3125,3151-3158`, `app/core/views.py:179,224-270`.
+
+**PRINCÍPIO 7b:** regressão de destino introduzida pela pr4, alcançável por uma combinação válida de permissões. `app/colaboradores/mixins.py:322-331`, `CLAUDE.md:163-167`.
+
+A pr5 acrescentou o registro das quatro recusas explícitas. A origem dos quatro bloqueios acima está nas fatias anteriores. `app/colaboradores/views.py:3121-3158`.
+
+## 2. São as mesmas causas?
+
+| Bloqueio atual | Relação com a pr3 |
+|---|---|
+| B1 | B2 e B3 anteriores. Falha de consulta e persistência da preferência, agora com duas requisições independentes. |
+| B2 | B1, B3 e fila 2 anteriores. A intenção mais recente perde-se no ciclo de substituição e abertura. |
+| B3 | B7 anterior, parcialmente corrigido. |
+| B4 | B7 anterior, com um defeito novo produzido pela escolha do destino padrão. |
+
+`app/templates/colaboradores/partials/painel_situacional.html:174-217`, `app/templates/colaboradores/partials/pendencias_disputa.html:10`, `app/colaboradores/views.py:3157-3158`.
+
+A mistura entre leitura do recorte e gravação da preferência é a origem histórica comum de B1 e B2. A falha atual resulta da tentativa de administrar essa mistura com uma fila paralela de gravações, uma consulta independente e aberturas que não aguardam a confirmação. `app/colaboradores/views.py:2733-2738`, `app/templates/colaboradores/partials/painel_situacional.html:157-195`.
+
+**Há uma só origem de correção para os dois bloqueios de praça.**
+
+## 3. Desenho sustentado pela lei
+
+A decisão anterior de reduzir foi adequada para retirar live-cell. A decisão atual deve redesenhar a operação de escolha da praça, preservando a busca SQL, o juiz de busca e os lotes. `app/docs/LEIS.md:59-62,65`, `app/colaboradores/services/situacional.py:16-26`.
+
+A saída mais simples é uma operação única por escolha explícita:
+
+1. A mudança da praça envia imediatamente a gravação ao servidor.
+2. Enquanto aguarda confirmação, impede novas alterações concorrentes dos filtros e a reabertura.
+3. O servidor valida a praça, grava pelo `PreferenciaUI.set_pref` existente e devolve o recorte correspondente.
+4. O navegador aplica a lista após receber uma resposta válida.
+5. Em falha, apresenta aviso e recupera a preferência efetiva antes de confirmar outra praça.
+6. Digitação, lotes e volta permanecem consultas.
+
+`app/templates/colaboradores/partials/painel_situacional.html:157-218`, `app/colaboradores/views.py:2733-2738,2853-2859`, `app/colaboradores/models.py:205-216`.
+
+É possível aproveitar a mesma URL com POST para a escolha explícita e GET para as consultas. Isso elimina a capacidade de escrita dos envelopes de retorno, usando o escritor existente. `app/colaboradores/views.py:2733-2738`, `app/colaboradores/urls.py:81`.
+
+**O que pesa contra:**
+
+- A espera temporária pela confirmação impede interações concorrentes. A montagem filtrada calcula o universo vivo antes de devolver as primeiras 30 linhas. `app/colaboradores/views.py:2831-2837`.
+- Uma falha de rede depois da gravação pode deixar o resultado incerto. A recuperação precisa consultar a preferência efetivamente persistida. `app/colaboradores/models.py:205-216`.
+- A mudança para POST exige migrar o contrato de escrita por GET exercitado pelos testes atuais. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:51-65`.
+- A concorrência entre abas continua possível. A preferência é um JSON por usuário, alterado por leitura seguida de salvamento. `app/colaboradores/models.py:212-216`.
+
+Latência e incidência dessas situações em produção [nao verificado].
+
+## 4. Menor cura e RED por bloqueio
+
+Os REDs seguintes são determinados pela leitura das portas existentes. Execução no navegador e execução dos testes [nao verificado]. [nao verificado]
+
+### B1 — Confirmar a gravação
+
+**Mudanças:**
+
+- Eliminar `filaPraca` e `pracaPendente`. A escolha explícita inicia uma única operação cuja resposta governa tanto a confirmação quanto a lista. `app/templates/colaboradores/partials/painel_situacional.html:157-218`.
+- Validar a escolha antes do escritor, usando a fonte das praças ofertadas pelo próprio painel. `app/colaboradores/views.py:2733-2738,2881`, `app/colaboradores/queries.py:90-94`.
+
+**RED:** preferência A, escolher B, falhar exclusivamente a gravação antes de alcançar o servidor e tentar digitar `silva`. Exigir que B não apareça como aplicada, que o aviso permaneça e que a preferência continue A. Repetir a escolha com resposta válida e exigir B na lista e na preferência. [nao verificado]
+
+O smoke atual testa uma gravação bem-sucedida e reexecuta as URLs posteriormente. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:434-459`.
+
+### B2 — Coordenar abertura e encerramento
+
+**Mudanças:**
+
+- Retirar a gravação do debounce e impedir reabertura que dispute com uma seleção ainda sem confirmação. `app/templates/colaboradores/partials/painel_situacional.html:168-195`.
+- Coordenar as duas portas existentes de abertura e fechamento. Consumir os filtros do retorno na primeira abertura correspondente. `app/templates/core/dashboard2.html:13-28`, `app/templates/colaboradores/partials/botao_painel_situacional.html:38-50`, `app/templates/core/_posicao_volta.html:41,106-109`.
+
+**RED:** escolher B e fechar/reabrir antes dos 250 ms. Repetir segurando a resposta da gravação enquanto se tenta reabrir. Após confirmação, exigir B persistida e B apresentada. Repetir numa página recebida por volta contextual com praça A.
+
+### B3 — Transportar o recorte pelo clique de Pendências
+
+**Mudanças:**
+
+- Usar no clique de Pendências o mesmo recorte aplicado e marcador que Saúde envia. `app/templates/colaboradores/partials/pendencias_disputa.html:9-10`, `app/templates/colaboradores/partials/_ps_linha.html:4`.
+- Corrigir a contenção HTML da raiz. Há três fechamentos excedentes antes das abas. Sem essa correção, copiar `closest('[data-ps-root]')` para Pendências pode encontrar nenhuma raiz. `app/templates/colaboradores/partials/painel_situacional.html:2,341-356`.
+- Reutilizar o envelope e o mecanismo de reabertura existentes. `app/templates/colaboradores/partials/_drawer_diagnostico.html:3-7`, `app/templates/core/_posicao_volta.html:145-164`.
+
+**RED:** aplicar `silva`, abrir Pendências, clicar numa pessoa com disputa, clicar em **abrir chamado** e depois **Voltar**. Exigir a busca, praça, empresa, período e diagnóstico restaurados. Exercitar também uma pessoa presente somente em Pendências.
+
+O teste atual percorre a linha de Saúde. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:482-543`.
+
+### B4 — Destino acessível
+
+**Mudanças:**
+
+- Trocar o padrão de `resposta_acao` para `reverse('core:painel_operacional')`. `app/colaboradores/views.py:3157-3158`.
+- Fazer o botão comum consumir a permissão situacional existente, atualmente guardado por `is_staff` ou `is_superuser`. Aproveitar o marcador de retorno para abrir o modal independentemente de uma abertura anterior guardada em localStorage. `app/templates/colaboradores/partials/botao_painel_situacional.html:2,38-50`, `app/templates/core/_posicao_volta.html:145-164`.
+
+**RED:** usuário com `regularizar_batida` e `ver_painel_situacional`, sem `ver_dashboard_gestao`, executar:
+
+```http
+POST /colaboradores/colab/<cid>/regularizar/
+```
+
+Enviar categoria `falha_sistema`, um item válido de data e horários, sem `contexto_volta`. Exigir exatamente uma regularização, redirecionamento à casca operacional e possibilidade de abrir o situacional. Repetir sem permissão situacional e conferir o encaminhamento existente ao dashboard. `app/colaboradores/urls.py:87`, `app/colaboradores/views.py:3125,3151-3158`, `app/core/views.py:619-620`.
+
+O teste atual emprega superuser e exige dashboard como padrão. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:23-24,96-116`.
+
+### Conferência das quatro hospedeiras
+
+| Hospedeira | Porta conferida |
+|---|---|
+| Dashboard | Fetch próprio. `app/templates/core/dashboard2.html:13-26`. |
+| Painel operacional | Modal comum. `app/templates/core/painel_operacional.html:139`. |
+| Central de Chamados | Modal comum. `app/templates/chamados/painel_gestao.html:17`. |
+| Vínculos | Modal comum. `app/templates/colaboradores/vincular.html:27`. |
+
+Os três modais convergem em `app/templates/colaboradores/partials/botao_painel_situacional.html:29-50`. Os quatro REDs devem alcançar essas portas, aproveitando os smokes existentes.
+
+## 5. Qual destino os juízes existentes respondem?
+
+**A origem válida do envelope, quando existir. Na ausência dela, o painel operacional.**
+
+O juiz `destino_volta` já decide a validade do destino e recompõe os filtros. `resposta_acao` já o consome. `app/core/respostas.py:80-120,174-178`, `app/docs/CORTES.md:727`.
+
+O painel operacional resolve a autorização pela permissão `ver_painel_situacional`. Quando autorizada, entrega uma página completa com o modal. Quando recusada, encaminha ao dashboard. `app/core/views.py:617-620,675-677`, `app/templates/core/painel_operacional.html:1,139`.
+
+A própria regularização avulsa possui produtor de URL sem envelope em Cadastro x Realidade. `app/escala/services/cadastro_realidade.py:891-900`, `app/templates/escala/cadastro_x_realidade.html:31`.
+
+### Papéis semeados no código
+
+| Papel | Regularizar | Dashboard de gestão |
+|---|---|---|
+| Supervisão | Sim | Sim |
+| TI | Sim | Sim |
+| DP | Não | Sim |
+| Superuser | Sim | Sim |
+
+`app/colaboradores/mixins.py:322-331,354-387`.
+
+**Nenhum papel semeado possui regularização sem dashboard de gestão.** Entretanto, o Quadro de Setores permite revogar individualmente a permissão de dashboard, conservando as demais. O contraexemplo do laudo é alcançável pela configuração existente. `app/core/views_quadro.py:13-29,40-55`.
+
+Distribuição efetiva dessas permissões em produção [nao verificado].
+
+## 6. Fila da pr5 obrigatória antes do pouso [nao verificado]
+
+| Fila | Decisão |
+|---|---|
+| F1 — Exceções e recusas adicionais | ESMERIL. Caminhos anteriores às quatro recusas explícitas. `app/colaboradores/views.py:3107-3156`. |
+| F2 — Inicialização pela imagem | ESMERIL. Falha efetiva da inicialização e CSP de produção [nao verificado]. `app/templates/colaboradores/partials/painel_situacional.html:245,259`. |
+| F3 — Continuidade dos lotes | **Obrigatória parcialmente**, quanto à praça efetivamente aplicada. `app/colaboradores/views.py:2858,2887-2893,2923-2924`. |
+| F4 — Envelope escritor | **Obrigatória**, integra a cura da persistência. `app/colaboradores/views.py:2733-2738,3100-3103`. |
+| F5 — Mordida dos testes | **Obrigatória quanto aos bloqueios mantidos**. A ampliação geral dos selos segue ao ESMERIL. `CLAUDE.md:163-174`. | [nao verificado]
+| F6 — Live-cell | ESMERIL, conforme x_4. `app/static/js/live-cell.js:48-51,58-82`. |
+| F7 — Plataforma | ESMERIL. Derivações anteriores à volta. `app/colaboradores/services/situacional.py:39-44,171-185`. |
+
+Há duas curas adicionais diretamente necessárias:
+
+- **F3:** fixar a praça aplicada, inclusive vazia, na URL da sentinela. RED HTTP: abrir A com mais de 30 pessoas, gravar B e solicitar a URL do lote original. O lote deve continuar trazendo exclusivamente A. `app/colaboradores/views.py:2858,2887-2893,2923-2938`.
+- **F4:** `praca_id=²` passa por `isdigit()`, pode ser persistido e depois falha em `int()`. RED HTTP: gravar A, enviar essa escolha inválida, exigir recusa e conferir que a abertura seguinte recupera A. Repetir com envelope adulterado contendo praça B sem `somente_recorte=1`, exigindo ausência de escrita pela volta. `app/colaboradores/views.py:2733-2738`, `app/colaboradores/services/situacional.py:22-23`.
+
+O saldo de paginação por offset, placar lavrado e plataforma pode seguir pelo ESMERIL. `CLAUDE.md:168-170`.
+
+**Destino final da decisão:** redesenhar somente a operação da praça, completar as duas portas de retorno e fechar as partes obrigatórias das filas 3, 4 e 5. A busca central permanece aproveitável. `app/docs/LEIS.md:59-62`, `app/colaboradores/services/situacional.py:16-26`.
+
+Nenhum arquivo foi criado, editado ou apagado. Reprodução efetiva dos REDs, impacto financeiro e ocorrência dos casos em produção [nao verificado].
 
 ## 20/12 11:43 · sessao c0f99f4d5233 · - · - · origem=Ronald (tmux)
 
@@ -1653,59 +1860,4 @@ Os demais candidatos a arquivos exclusivos são:
 
 [truncado em 20000 de 21550 caracteres]
 
-## 20/12 10:29 · sessao 5e8d06a97666 · Q-VIVAS-LEITORES-SEM-JUIZ · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED-CERTO, mutantes, suite e custo do C6 | onde: app/chamados/services/janela_colab.py:88
-
-Implementada a mudança do seletor e escritos os seis testes solicitados. Sintaxe conferida em memória, sem executar a suíte ou gerar bytecode. (`app/chamados/services/janela_colab.py:48`, `app/chamados/tests/test_c1_janela_colab.py:123`.)
-
-### Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D1 | Janela corrente preservada. Candidatas consultadas somente fora dela. `janela_colab.py:64-80` |
-| D2 | Preserva chamado aberto, pergunta viva ou correção disponível. `janela_colab.py:81-112` |
-| D3 | Reutiliza a eleição do cartão e `permite_correcao_no_cartao`. `services/fio.py:161`, `models.py:2700`, `janela_colab.py:94-112` |
-| D4 | Relações, decisões e tranca carregadas em lote. `hoje` entregue ao C6. `janela_colab.py:62-89` |
-| D5 | Queryset filtrável e ordenado por `-criado_em`. `janela_colab.py:114` |
-| D6 | Docstrings e comentário atualizados. `janela_colab.py:1`, `48`, `70` |
-| D7 | Seis testes com relógio explícito e C6 real. `test_c1_janela_colab.py:123-209` | [nao verificado]
-
-### RED-CERTO e mutantes propostos
-
-As referências dos testes são de `app/chamados/tests/test_c1_janela_colab.py`. As trocas literais são em `app/chamados/services/janela_colab.py`.
-
-| Teste | Regra provada | Mutante a executar pelo Code | [nao verificado]
-|---|---|---|
-| A, linha 123 | Encerrado antigo, pergunta morta, sai para Arquivados. | L89, `com_pergunta.update(pk for pk, ps in por_chamado.items() if fio_vivo(ps, hoje=hoje))` → `com_pergunta.update(por_chamado)` |
-| B, linha 136 | Uma pergunta viva basta para preservar o chamado. | L89, `if fio_vivo(ps, hoje=hoje)` → `if False` |
-| C, linha 148 | Chamado ainda aberto permanece. | L81, `if p.chamado_destino.status_local not in ENCERRADOS:` → `if False:` |
-| D, linha 155 | Correção disponível preserva o chamado, respeitada a eleição e o limite. | L112, `if d.permite_correcao_no_cartao(por_cartao[pk])` → `if False` e, separadamente, `if True` |
-| E, linha 185 | Dentro da janela permanece sem consultar C6. | L80, `chamados.exclude(janela)` → `chamados.all()` |
-| F, linha 193 | Igualdade de consultas entre 2 e 10 chamados. | L75, `.prefetch_related('decisoes').order_by()` → `.order_by()` |
-
-Mutantes adicionais:
-
-- B, relógio: `fio_vivo(ps, hoje=hoje)` → `fio_vivo(ps)`. (`janela_colab.py:89`.)
-- D, eleição: substituir `disputas_do_chamado_em_lote(sem_acao, abertas_por_container=abertas_por_container)` por `{pk: por_chamado[pk][0].disputa for pk in sem_acao}`. (`janela_colab.py:96`.)
-- D, universo do cartão: `.exclude(pk__in=ja_lidas)` → `.filter(pk__in=[])`. (`janela_colab.py:108`.)
-
-**Motivo esperado do RED A na base:** a resposta concorda com a lâmpada da saída, portanto está morta pelo C6, mas permanece no pré-filtro `q_vivas`. O seletor original aceita diretamente seu destino. (`app/chamados/juizes.py:1632`, `app/chamados/models.py:4278`, `janela_colab.py:61` da base.) Execução do RED e dos mutantes [nao verificado].
-
-### Leitores
-
-| Leitor | Efeito |
-|---|---|
-| API v2 | Exclusão do chamado da lista. `app/api/views.py:995` |
-| Meu Atendimento | Exclusão do cartão. `app/chamados/services/fio.py:462` |
-| Detalhe | Guarda da lista passa a devolver falso para o chamado excluído. `app/chamados/views.py:233` |
-| Arquivados | Recebe o chamado pelo complemento. `app/chamados/views_arquivar.py:207` |
-| Auditoria I6 | Preserva a exceção das perguntas efetivamente vivas. `app/chamados/management/commands/auditar_invariantes_chamados.py:527-548` |
-
-### Achado de custo pendente
-
-O lote utiliza `tranca_da_consulta`, já empregado na leitura corrente do app. O teste F cobre a ampliação do número de chamados na mesma competência. O custo dos demais degraus do C6 ainda pode incluir consultas avulsas de falta e materialização, além das consultas de tranca por competência. (`app/chamados/services/pergunta_no_app.py:65`, `app/chamados/juizes.py:1168`, `1667-1688`.) Teto geral de consultas [nao verificado].
-
-Certificação funcional, RED, mutantes e suíte ficam pendentes do Code e do opus verificador. [nao verificado]
-
-_5597 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5598 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
