@@ -1135,6 +1135,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 05:52 DESPACHO A4-PUSH-FILA-DO-VERIF-PB2: dossie de mao unica (push duplo ao DP no envio web, textos de espera a mao) -> Codex leitura
 - 05:52 vaga 2 livre; a ORDEM VIVA esta travada por: fila das pistas (SELOS, ESMERIL, PISTA-PESO, PIRAMIDE, INTERVALO, DIA, COMPETENCIA), data 23/12 (REGISTRO-LIMPO, LIMPEZA-3), INTERVALO (EC141), `!` do motor (VAO)
 - 05:54 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_jan3/r.rc (05:53 rc=1): 20913 testes, 6 vermelhos, todos da catraca derivacoes_de_dia que desceu de 47 para 46; fora dela 0 (a jan2 tinha 1, curado), ruff limpo; o registro do numero entra no rebase; verif_jan3 abre sozinho com o recorte_jan3 no esperado
+- 05:56 colhido ORFAS-FILA-DO-VERIFICADOR construtor_s1/r.rc (05:55 rc=0): o filtro de acao da auditoria le os verbos da trilha; diff lido inteiro, 2 arquivos, commit na copia; recorte_s1 (RED e 5 mutantes), volta_s1 e verif_s1 em cadeia; as 2 vagas de construtor livres
+- 05:58 colhido SELOS-LENTOS-CENSO-300 censo_n_vagas/r.rc (05:57 rc=124): o censo estourou o prazo do papel, sem resposta; refeito em dois pedidos paralelos (censo_n_vagas_a itens 1 a 3, censo_n_vagas_b itens 4 a 6)
+- 05:58 DESPACHO HJ-066: tirar os cards de Ferias e Beneficios das duas dashboards do colab (aval CASO-0711-HJ003-E-ATA-1111 item 4; 719 pessoas elegiveis) -> Codex construtor
+- 05:58 PUXADA HJ-066 -> vaga 1
+- 06:00 colhido HJ-066 construtor_c1/r.rc (05:58 rc=2): a copia nao existia quando o construtor foi lancado, Codex nao chamado; copia criada e construtor relancado 05:58
+- 06:00 colhido FOLGA-TRABALHADA-RESOLVE impacto_roteiro/r.rc (05:58 rc=0): roteiro lido inteiro e ensaiado na sombra com 3 pessoas, 4 s e 0 erro; o caso-prova (col 502, 10/10) hoje e dia de trabalho na celula, regenerada 2 vezes, e nao entra na conta de folga; medida completa das 721 pessoas na fila da trava (impacto_run1)
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
@@ -15428,6 +15434,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 05:58:38 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:b7fb8992f4 (2406 car., na trilha privada)
 
 **20/12 05:51:12 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:2b6ed15bd1 (51 car., na trilha privada)
 
