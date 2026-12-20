@@ -1,7 +1,173 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 12:39** · publicado em **20/12/2026 12:39** (UTC-3)
+> Ultima resposta processada: **20/12/2026 12:41** · publicado em **20/12/2026 12:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 12:41 · sessao 52cb0abe9bad · PISTA-PESO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 1 | proximo: completar D1 e corrigir a proteção da volta | onde: bin/pista.sh:113
+
+## BLOQUEIO — 3
+
+### B1. A classificação anterior ao lançamento continua incompleta
+
+**Fechado para os dois caminhos específicos da c10.** Bytes inválidos no SSH e no `nproc` agora resultam em rc 71. O placar confirma os dois mutantes mortos pelos motivos esperados. `bin/pista_roda.sh:78-93`, `bin/pista.sh:85-93`, `x_b_placar.txt:7-9`.
+
+D1, entretanto, exige cobertura de toda exceção comum anterior ao lançamento. Restam dois contraexemplos:
+
+- Um `LABELS` contendo byte NUL passa pela extração dos labels, mas provoca `ValueError` no `Popen`, antes de executar Docker. O tratamento externo conserva a reserva. `bin/pista_roda.sh:61,95-98,149-154`.
+- Uma falha na abertura de `roda.out`, após a publicação do pedido, encerra o executor sem rc e deixa a cabeça da fila ocupada. O selo já dispõe de mecanismo para suspender o executor antes dessa abertura. `bin/pista_roda.sh:119-139`, `bin/tests/test_pista_admissao.sh:377-389`.
+
+**Correção mínima:** tratar a validação dos argumentos e as falhas comprovadamente anteriores ao envio, incluindo a abertura de `roda.out`, concluindo com rc 71. Execução desses contraexemplos [nao verificado].
+
+### B2. A volta ainda admite reutilização imediata de ID
+
+**Aberto.** Considere este histórico legítimo:
+
+| Campo | Valor |
+|---|---|
+| ID | `1220075800_12345678` |
+| Fim | `2025-12-20 07:58:00` |
+| Relógio durante a volta | `2026-12-20 07:57:59` |
+
+`segundo_id()` atribui 2025 ao recibo. A igualdade dos segundos também é falsa. A volta passa. Um segundo depois, o predecessor pode gerar exatamente o ID restaurado e devolver seu recibo anterior. `bin/pista.sh:127-131,321-328`, `x_5_servidor_atual.sh:24-33`.
+
+O mesmo defeito ocorre com retrocesso do relógio antes da gravação do `fim`. A comparação pode atribuir ao ID o ano anterior indevidamente. `bin/pista.sh:127-131`.
+
+**Correção mínima:** proteger a publicação do predecessor contra diretório existente. A garantia permanente de exclusividade é incompatível com restaurar integralmente seu `mkdir -p` e conservar os recibos consultáveis. `x_5_servidor_atual.sh:24-33`.
+
+### B3. Histórico com `fim` ilegível impede indefinidamente a volta
+
+**Regressão da c11.** Um recibo legado com rc válido e `fim` truncado, por exemplo `2026-12-20 07:`, provoca `ValueError` em `fromisoformat()`. Toda tentativa posterior de volta termina em 71, independentemente do relógio. O predecessor escreve rc antes de gravar `fim`, permitindo esse estado intermediário. `bin/pista.sh:108-110,127,325,361-364`, `x_6_roda_atual.sh:8`, `x_2_so_c11.patch:14-35`.
+
+**Correção mínima:** tratar explicitamente a data indeterminada, associando sua recuperação à proteção contra colisões na publicação. Ocorrência desse histórico nas pistas [nao verificado].
+
+## Decisões da c11
+
+| Decisão | Julgamento | Evidência |
+|---|---|---|
+| D1 | Parcial | Corrige decodificação. Permanecem os caminhos do B1. `bin/pista_roda.sh:92-98,119-126` |
+| D2 | Parcial | Corrige a colisão corrente e a antecipação ordinária. Permanecem B2 e B3. `bin/pista.sh:113-131,321-328` |
+| D3 | Cumprida | Alterações de produção restritas à classificação anterior ao lançamento e à guarda da volta. `x_2_so_c11.patch` — hunks de `bin/pista.sh:87,110,297` e `bin/pista_roda.sh:80` |
+| D4 | Cumprida | Os casos exigidos exercitam as portas instaladas. `bin/tests/test_pista_admissao.sh:700-791,821-859` |
+| D5 | Cumprida no relatório fornecido | Quatro mutações específicas, com falhas correspondentes no placar. `x_9_entrega_c11.md:27-32`, `x_b_placar.txt:7-10`. Existência física de `r.md` [nao verificado]. |
+
+## Segurança da captura ampla
+
+A captura acrescentada pela c11 termina antes do `Popen` do container da suite. O `wait`, o `inspect` e a confirmação do término continuam fora dela. Portanto, a ampliação examinada conserva a reserva diante de lançamento inconclusivo. `bin/pista_roda.sh:75-105,149-154`.
+
+O retorno explícito 130 permanece quando a preparação termina e o marcador de cancelamento está presente. As exceções anteriormente não tratadas passam a produzir 71 conforme D1. Não identifiquei conversão de um rc terminal anteriormente produzido pela c10. `bin/pista_roda.sh:78-98`, `x_2_so_c11.patch` — hunk de `bin/pista_roda.sh:80`.
+
+## Casos de calendário e integridade da recusa
+
+| Situação | Resultado |
+|---|---|
+| Virada ordinária dezembro/janeiro | Tratada, inclusive ID de janeiro antecipado em dezembro. `bin/pista.sh:118-131` |
+| 29 de fevereiro | A base bissexta 2000 permite interpretar o ID. Em ano comum, uma colisão às 23:59:59 de 28/02 pode gerar um ID sintético de 29/02 e prolongar a recusa até março. `bin/pista.sh:120,173-180,325` |
+| `fim` ausente ou vazio | Usa o mtime do diretório. A confiabilidade desse ano diante de alterações históricas [nao verificado]. `bin/pista.sh:108-110` |
+| `fim` malformado ou ilegível | Recusa persistente, conforme B3. `bin/pista.sh:127,361-364` |
+| Relógio recuado | A inferência pelo `fim` pode subestimar o ano do ID. A `ordem` monotônica também pode conservar um instante futuro. `bin/pista.sh:118-131,181` |
+
+**A recusa preserva os recibos.** Todas as verificações precedem os renames. A entrada permanece fechada. Pode haver criação do diretório de arquivo, caso esteja ausente. `bin/pista.sh:309-328`.
+
+## Validade dos selos
+
+- **16:** exercita a porta nova e o predecessor restaurado. Contudo, a primeira recusa pode ser satisfeita pelo ID corrente do pedido antigo. A segunda pode ser satisfeita pela igualdade do ID novo. Isoladamente, o caso aceita uma implementação que só confira igualdade. `bin/tests/test_pista_admissao.sh:772-791`.
+- **18:** exercita realmente os dois erros de decodificação, exige rc 71, ausência de peso e conclusão de outro pedido. Os mutantes confirmam a sensibilidade às duas correções. `bin/tests/test_pista_admissao.sh:41-61,845-859`, `x_b_placar.txt:7,9`.
+- **23:** supre a lacuna do 16 quanto ao ID adiantado. Na primeira tentativa, nenhum ID coincide com o segundo corrente. Também verifica a aceitação depois da virada. `bin/tests/test_pista_admissao.sh:996-1026`, `x_b_placar.txt:5,8`.
+
+Os três controles passaram segundo o placar recebido. Execução independente e estabilidade sob carga [nao verificado]. `x_b_placar.txt:1-4`.
+
+## FILA — 1
+
+**F9. Corrida na nova testemunha do caso16.** O teste espera apenas a existência de `rc`. O predecessor cria esse arquivo por redirecionamento antes de escrever seu conteúdo. Sob carga, o leitor pode encontrar o arquivo ainda vazio. [nao verificado]
+
+**Correção mínima:** aguardar o conteúdo `1` antes de chamar `espera`. `bin/tests/test_pista_admissao.sh:789-790`, `x_6_roda_atual.sh:8`. Oscilação efetivamente observada nesse caminho [nao verificado].
+
+## Veredito do diff inteiro
+
+Além dos caminhos anteriores ao lançamento e das falhas da proteção da volta, nenhum outro bloqueio identificado por leitura. A conferência ponderada, a decisão FIFO e a reserva continuam na mesma exclusão. `bin/pista.sh:196-204`, `bin/pista_roda.sh:127-139`.
+
+Instalação, barreira operacional, histórico efetivo, medições nas pistas e inteira dos 23 casos [nao verificado].
+
+**Conferência exclusivamente por leitura.** A janela `bin/pista.sh:219-367` excedeu o limite solicitado da dieta. Nenhum selo foi executado nesta verificação.
+
+## 20/12 12:41 · sessao 78b2ffab28e0 · ORFAS-VOLTOU · sonda · origem=Code
+
+RESUMO: nao abre | proximo: lista ao DP para triagem humana e preservacao das respostas na validacao existente | onde: CLAUDE.md:235-238
+
+## 1. Dispensa expressa de cobrança
+
+O conjunto `NAO_COBRAVEIS_DO_COLABORADOR` contém exclusivamente `FURO_PRE_ADOCAO`. A regra atribui a dívida ao sistema e dispensa a cobrança do colaborador. `app/ponto/supra_juiz.py:31–51`.
+
+| Protesto | Perguntas | Pessoas | Dias | Dispensa expressa |
+|---|---:|---:|---:|---|
+| `FURO_PRE_ADOCAO` | 74 | 5 | 23 | Sim |
+| `PREVISTO_COM_DIA_INDEFINIDO` | 107 | 31 | 40 | Não |
+| `BATIDA_ORFA_FORA_TOLERANCIA` | 4 | 1 | 1 | Não |
+| `FURO_COM_COBRANCA_MORTA` | 3 | 2 | 2 | Não |
+| `REALIZADO_INFLADO` | 3 | 3 | 3 | Não |
+| `REALIZADO_ZERO_COM_TURNO` | 2 | 1 | 1 | Não |
+| Nenhum | 11 | 9 | 10 | Sem protesto |
+
+Fonte das quantidades: `DADO RASPADO:3–19`. Classificação: `app/ponto/supra_juiz.py:31–51` e `app/ponto/services/furos_sem_cobranca.py:35`.
+
+O leitor da retenção exige um conjunto **não vazio, integralmente contido nos protestos dispensados**. O teste existente protege também o dia misto, com protesto dispensado e protesto cobravel. `app/folha/export.py:1416–1423` · `app/folha/tests/test_borda_celula.py:90–121`.
+
+**Resultado medido: 74 perguntas, cinco pessoas e 23 dias exclusivamente dispensados.** `DADO RASPADO:5,9,15`.
+
+## 2. Preservação das portas existentes
+
+### App e validação
+
+| Classe da pré-adoção | Perguntas | Pessoas | Dias |
+|---|---:|---:|---:|
+| Vivas e mudas | 70 | 4 | 22 |
+| Vivas e respondidas | 4 | 1 | 1 |
+| **Total** | **74** | **5** | **23** |
+
+Fonte: `DADO RASPADO:5,9,15`.
+
+A recusa indiscriminada no nascimento apresenta perda de funcionalidade:
+
+- O app lê as perguntas vivas pelo C6 e distribui entre pendências e histórico. `app/chamados/services/pergunta_no_app.py:45–79,106–118`.
+- As quatro respondidas possuem a destinação prevista para validação administrativa. A fila global seleciona perguntas vivas com resposta. `app/chamados/juizes.py:1745–1754,1971–1976`.
+- Sem pergunta, a tarefa do marco pode voltar a publicar `PERGUNTAR/SISTEMA`. `app/chamados/services/tarefa_do_dia.py:347–350`.
+
+A presença efetiva das 74 nas respectivas telas e a dispensa já vigente no instante do nascimento estão [nao verificado].
+
+### Porta administrativa
+
+A **Auditoria de Espelhos** lê o status lavrado do dia e os marcos da ata, independentemente da existência da pergunta. O veredito `furo` integra o conjunto que produz o status `irregular`. `app/relatorios/views.py:1571–1580` · `app/relatorios/furos.py:146–171` · `app/ponto/status_dia.py:68,147–155`.
+
+O supra-juiz determina expressamente que a pré-adoção permaneça como classe própria **no placar para triagem humana**. O comando existente publica os protestos, colaboradores e exemplos datados. `app/ponto/supra_juiz.py:364–388` · `app/ponto/management/commands/supra_juiz.py:193–208,236–258`.
+
+A publicação efetiva dos 23 dias nessas portas está [nao verificado].
+
+## 3. ENTRADA-DE-OBRA
+
+| Pergunta | Resultado |
+|---|---|
+| Já faz? | Parcialmente. A folha dispensa a retenção e o C2 veta a emissão, mas a pergunta ainda nasce órfã. `app/folha/export.py:1421–1423` · `app/chamados/tests/test_emissao_reata_orfa.py:183–195` |
+| Quanto afeta? | Cinco pessoas e 23 dias. Abaixo do limiar de dez pessoas. `DADO RASPADO:5,9,15` · `CLAUDE.md:235–237` |
+| Cabe na origem? | Existe escritor único com retorno regular de recusa. A preservação integral das portas pela recusa está [nao verificado]. `app/chamados/models.py:3467–3479` |
+| Depende de juiz em obra? | O nascimento consome a identidade do dia do fato. A DIA permanece responsável pela unificação dessa autoridade. `app/chamados/models.py:3534–3537` · `app/docs/CORTES.md:780,855` |
+
+Dinheiro errado já exportado nessa classe [nao verificado].
+
+### Endereços para a fila
+
+- Escritor do nascimento: `PerguntaDisputa._nascer`, com a inserção em `app/chamados/models.py:3668–3685`.
+- Teste que caracteriza a órfã de pré-adoção: `app/chamados/tests/test_emissao_reata_orfa.py:183–195`.
+- Arquivo comum às três frentes: `app/chamados/services/disputa_emissao.py`, emissão e reabertura nas linhas 471–498 e 1801–1839, com dívida do juiz do dia registrada em `app/ponto/tests/test_contract_no_batida_date.py:172–174`. A interseção efetiva das cópias em construção está [nao verificado].
+
+## 4. Decisão
+
+**Não abre a fatia de recusa no nascimento.** Mesmo tomando as 74 perguntas como candidatas, o universo alcança somente cinco pessoas. A saída prevista é a lista ao DP, preservando a destinação das quatro respondidas pela validação existente. `CLAUDE.md:235–238` · `DADO RASPADO:15` · `app/docs/CORTES.md:773–776`.
+
+A medida encerra a dúvida quantitativa deixada pelo x_1. A incidência da dispensa no instante do nascimento permanece [nao verificado].
+
+Leitura somente. Hash informado pelo envelope, sem confirmação independente por metadados Git [nao verificado]. Nenhum arquivo alterado.
 
 ## 20/12 12:39 · sessao 0118640a79c5 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
 
@@ -1702,257 +1868,4 @@ Contagem de consultas idêntica por inspeção do fluxo. Medição comparativa d
 
 **BLOQUEIA 0 · FILA 0.** Nenhum contraexemplo de regressão demonstrado no diff entregue. `x_1_diff.patch:1-10`, `x_4_volta.txt:1`.
 
-## 20/12 12:05 · sessao 3dddcb6a027b · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: achado 0 | proximo: Code executar RED-CERTO, mutantes e suite, seguido do opus verificador | onde: app/colaboradores/views.py:2750
-
-## PR6 — Cura construída
-
-- **D1–D2.** A preferência passa a ser gravada exclusivamente pelo POST autorizado. A validação consulta `pracas_visiveis` e é compartilhada pela tela e pelos lotes. GET com praça inválida, inclusive na preferência legada, apresenta todas as praças e preserva a preferência armazenada. POST inválido responde 400. A porta permanece fora do censo de recusas, conforme seu critério de inclusão. `app/colaboradores/views.py:2716`, `:2749`, `:2940`; `app/core/tests/test_contrato_recusa_critica.py:83`.
-- **D3–D5.** Removidas a fila, a praça pendente e o parâmetro de consulta auxiliar. A escolha envia imediatamente o POST com CSRF e os filtros atuais. O formulário aguarda a confirmação. Em falha, recupera a praça da lista aplicada e apresenta aviso. Adotei prazo de 15 segundos com `AbortController`. `app/templates/colaboradores/partials/painel_situacional.html:157`, `:187`, `:195`, `:219`.
-- **D6.** As duas portas consomem os filtros do envelope uma vez. A reabertura contextual do modal também funciona pelo marcador de diagnóstico. `app/templates/core/_posicao_volta.html:42`, `:118`; `app/templates/core/dashboard2.html:23`; `app/templates/colaboradores/partials/botao_painel_situacional.html:67`.
-- **D7.** A sentinela transporta a praça efetivamente aplicada, inclusive vazia. `app/colaboradores/views.py:2875`, `:2910`, `:2980`.
-- **D8.** Saúde e Pendências compartilham a montagem da URL do diagnóstico. Corrigidos os três fechamentos excedentes. A alteração adicional em `_ps_linha.html` foi necessária para migrar o segundo consumidor dessa URL. `app/templates/core/_posicao_volta.html:47`; `app/templates/colaboradores/partials/_ps_linha.html:4`; `app/templates/colaboradores/partials/pendencias_disputa.html:10`; `app/templates/colaboradores/partials/painel_situacional.html:361`.
-- **D9.** O destino padrão da regularização é o painel operacional. Seu juiz encaminha ao dashboard quando falta a permissão situacional. `app/colaboradores/views.py:3173`; `app/core/views.py:617`.
-
-### Quem ganha e quem perde o botão
-
-| Situação | Resultado | Fonte |
-|---|---|---|
-| Supervisão, DP e TI sem `is_staff`, com a permissão semeada | Ganham | `app/colaboradores/mixins.py:354` |
-| Supervisão, DP e TI com `is_staff` e a permissão | Conservam | `app/colaboradores/mixins.py:354` |
-| Gestor regional, supervisor de posto e demais usuários staff sem a permissão | Perdem | `app/core/credenciais.py:132` |
-| Usuários de outros setores com autorização individual | Ganham se anteriormente excluídos pelo requisito staff | `app/colaboradores/mixins.py:322` |
-| Superuser | Conserva | `app/colaboradores/mixins.py:326` |
-
-O botão consulta `perms.colaboradores.rbac_ver_painel_situacional`. `app/templates/colaboradores/partials/botao_painel_situacional.html:2`.
-
-Distribuição efetiva dos usuários em produção [nao verificado].
-
-## RED-CERTO — Mutantes
-
-Os sete patches passaram por `git apply --check`, individualmente, sobre a cópia construída. A execução dos testes na base e nos mutantes permanece [nao verificado]. [nao verificado]
-
-### M1 — Transferir a escrita novamente ao GET
-
-**Teste:** `test_post_confirma_praca_e_get_inclusive_da_volta_nao_escreve`. O RED esperado é a alteração da preferência A pela leitura de B. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:67`.
-
-```diff
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -2750,6 +2750,7 @@
-     if request.method == 'POST':
-         if f_praca is None:
-             return HttpResponse('Praça inválida.', status=400)
-+    if request.method == 'GET' and 'praca_id' in filtros and f_praca is not None:
-         PreferenciaUI.set_pref(request.user, 'situacional_praca', f_praca)
-     f_praca = f_praca or ''
-     f_periodo = filtros.get('periodo', '7d')
-```
-
-### M2 — Eliminar a recusa da praça inválida
-
-**Teste:** `test_praca_invalida_recusada_no_post_e_neutra_nas_leituras`. O RED esperado é a ausência do HTTP 400 e a perda da preferência válida. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:104`.
-
-```diff
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -2748,8 +2748,6 @@
-     pracas = pracas_visiveis()
-     f_praca = _praca_situacional(request, filtros, pracas)
-     if request.method == 'POST':
--        if f_praca is None:
--            return HttpResponse('Praça inválida.', status=400)
-         PreferenciaUI.set_pref(request.user, 'situacional_praca', f_praca)
-     f_praca = f_praca or ''
-     f_periodo = filtros.get('periodo', '7d')
-```
-
-### M3 — Eliminar a recuperação do select após falha
-
-**Teste:** `test_falha_so_da_gravacao_preserva_praca_aviso_e_busca_ate_confirmar`. O RED esperado é encontrar B no select após a falha da gravação. O cenário também cobre falhas de rede, HTTP, prazo e perda da resposta após a escrita. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:673`.
-
-```diff
-diff --git a/app/templates/colaboradores/partials/painel_situacional.html b/app/templates/colaboradores/partials/painel_situacional.html
---- a/app/templates/colaboradores/partials/painel_situacional.html
-+++ b/app/templates/colaboradores/partials/painel_situacional.html
-@@ -219,7 +219,6 @@
-         if(pedido!==pedidoPainel||!root.isConnected||corpo.hasAttribute('data-ps-carregando')||(!gravar&&e.name==='AbortError'))return;
-         var aviso=root.querySelector('[data-ps-erro]');
-         if(gravar){
--          qc.elements.praca_id.value=new URLSearchParams(root.dataset.voltaFiltros).get('praca_id');
-           aviso.textContent='Não foi possível confirmar a praça. Tente novamente.';
-         }
-         aviso.hidden=false;
-```
-
-### M4 — Eliminar a identificação da gravação em andamento
-
-**Teste:** `test_fechar_e_reabrir_durante_gravacao_e_depois_da_confirmacao_nas_duas_portas`. O RED esperado é uma leitura concorrente durante a gravação. O cenário abrange também a abertura por envelope com praça A e preferência B. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:699`.
-
-```diff
-diff --git a/app/templates/colaboradores/partials/painel_situacional.html b/app/templates/colaboradores/partials/painel_situacional.html
---- a/app/templates/colaboradores/partials/painel_situacional.html
-+++ b/app/templates/colaboradores/partials/painel_situacional.html
-@@ -184,7 +184,6 @@
-       var opcoes={signal:ctl.signal};
-       if(gravar){
-         guardarFoco();
--        root.setAttribute('data-ps-gravando','');
-         qc.inert=true;
-         opcoes.method='POST';
-         opcoes.headers={'X-CSRFToken':qc.elements.csrfmiddlewaretoken.value};
-```
-
-### M5 — Omitir a praça aplicada da sentinela [nao verificado]
-
-**Teste:** `test_sentinela_conserva_praca_confirmada_inclusive_todas`. O RED esperado é o lote original consultar a preferência B e devolver um universo diferente do inicial. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:137`.
-
-```diff
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -2907,7 +2907,6 @@
-     ultimo venceria: a partir do terceiro lote a tabela repetiria linhas."""
-     qs = filtros.copy()
-     qs.pop('offset', None)
--    qs['praca_id'] = f_praca
-     return qs.urlencode()
- 
- 
-```
-
-### M6 — Retirar o envelope do clique de Pendências
-
-**Teste:** `test_voltar_de_pendencias_reabre_diagnostico_inclusive_fora_da_saude`. O RED esperado é a ausência do recorte e marcador no destino do diagnóstico. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:784`.
-
-```diff
-diff --git a/app/templates/colaboradores/partials/pendencias_disputa.html b/app/templates/colaboradores/partials/pendencias_disputa.html
---- a/app/templates/colaboradores/partials/pendencias_disputa.html
-+++ b/app/templates/colaboradores/partials/pendencias_disputa.html
-@@ -7,7 +7,7 @@
-   <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-top:1px solid #f1f5f9;cursor:pointer;"
-        onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'"
-        data-volta-reabrir="diagnostico-{{ it.colaborador_id }}"
--       onclick="abrirDiagnosticoSituacional(this,'{{ it.nome|escapejs }}',{{ it.colaborador_id }})">
-+       onclick="abrirDrawer('{{ it.nome|escapejs }}', '/colaboradores/colab/{{ it.colaborador_id }}/diagnostico-drawer/')">
-     <span style="color:#0f172a;font-weight:600;">{{ it.nome|truncatechars:42 }}</span>
-     <span style="color:var(--hx-slate-500);white-space:nowrap;">{{ it.dias }}d</span>
-   </div>
-```
-
-### M7 — Restaurar o destino e a autorização anteriores
-
-**Testes:** `test_regularizar_sem_dashboard_de_gestao_e_botao_pela_acao_situacional` e `test_botao_abre_painel_para_usuario_sem_staff_nem_dashboard_de_gestao`. Os REDs esperados são o destino incorreto e a ausência do botão para o usuário autorizado. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:219`; `app/core/tests/test_smoke_clique_painel_situacional_busca.py:743`.
-
-```diff
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -3170,7 +3170,7 @@
-         if reg is None:
-             from chamados.services.trilha_reabertura import MENSAGEM_VINCULO_ENCERRADO
-             return recusar(HttpResponseBadRequest, MENSAGEM_VINCULO_ENCERRADO, colab)
--        return resposta_acao(request, ok=True, volta_padrao=reverse('core:painel_operacional'),
-+        return resposta_acao(request, ok=True, volta_padrao=reverse('core:dashboard'),
-                              somente_redirect=True)
-     return render(request, 'colaboradores/partials/_form_regularizar.html', {
-         'colab': colab,
-diff --git a/app/templates/colaboradores/partials/botao_painel_situacional.html b/app/templates/colaboradores/partials/botao_painel_situacional.html
---- a/app/templates/colaboradores/partials/botao_painel_situacional.html
-+++ b/app/templates/colaboradores/partials/botao_painel_situacional.html
-@@ -1,5 +1,5 @@
- {# S115 — Botao Painel Situacional + Modal Fullscreen #}
--{% if perms.colaboradores.rbac_ver_painel_situacional %}
-+{% if request.user.is_superuser or request.user.is_staff %}
- <button id="btn-painel-sit" type="button" onclick="abrirPainelSit()" class="hx-stat-fx" style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;cursor:pointer;line-height:1;text-decoration:none;" title="Painel Situacional">
-   &#x1F4CA; Painel Situacional
- </button>
-```
-
-## Conferência da entrega
-
-- Sintaxe Python conferida por `ast.parse`, rc 0 nos três arquivos Python alterados. `app/colaboradores/views.py:2716`; `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:67`; `app/core/tests/test_smoke_clique_painel_situacional_busca.py:469`.
-- Os quatro testes de recusa da PR5 foram preservados. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:260`.
-- O adaptador do smoke passa a entregar respostas produzidas pelo Django Client conforme o método HTTP observado e reexecuta as operações para conferir a preferência persistida. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:57`, `:545`.
-- `git diff --check` e verificação de aplicabilidade dos sete mutantes retornaram rc 0. Execução da suite, Chromium, REDs e morte dos mutantes [nao verificado]. [nao verificado]
-
-**LEI-AKITA** — origem=app/colaboradores/views.py:2750, testemunha=app/colaboradores/models.py:205, RED=app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:67 e app/core/tests/test_smoke_clique_painel_situacional_busca.py:673, quem-mais-le=app/colaboradores/views.py:2940 e app/templates/core/_posicao_volta.html:118, juizes novos=0, padrao=escritor unico.
-
-## 20/12 11:58 · sessao 05500e7b43fd · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO e mutantes | onde: app/templates/ponto/ausencias.html:317
-
-## Entrega
-
-- **D1:** leitura de `msg`, `mensagem` e `erro`, nessa ordem. O texto escolhido alimenta o toast e o histórico. Campos vazios acionam `falhaLoteERecarregar`. (`app/templates/ponto/ausencias.html:317-326`)
-- **D2:** cancelamento com `ok === true` recarrega imediatamente. Os demais resultados passam pelo tratador compartilhado. (`app/templates/ponto/ausencias.html:292-295`)
-- **D3:** a cura está restrita ao consumidor JSON. As decisões, contagens e mensagens continuam nas portas existentes. (`app/ponto/views.py:2359-2487`)
-
-## REDs
-
-Todos em `app/ponto/tests/test_aviso_abono_portas_f2.py`.
-
-| Teste | Resultado esperado na base | [nao verificado]
-|---|---|
-| `test_RED_recusa_de_permissao_das_tres_acoes_mostra_texto_e_recarrega` (:500) | Vermelho. Aprovação e rejeição perdem o texto do 403. Cancelamento descarta a resposta. |
-| `test_RED_cancelamento_parcial_mostra_resultado_real_antes_e_depois_do_get` (:534) | Vermelho. O cancelamento parcial recarrega silenciosamente. |
-| `test_cancelamento_inteiro_recarrega_sem_toast_novo` (:555) | Verde por caracterização. | [nao verificado]
-| `test_RED_lote_respeita_ordem_dos_campos_e_texto_de_falha` (:578) | Vermelho. Exercita adicionalmente a precedência e a ausência de texto com respostas sintéticas. |
-
-O smoke transporta corpo, status HTTP e Content-Type da resposta, além dos múltiplos IDs selecionados. As asserções anteriores de recuperação foram preservadas. (`app/ponto/tests/test_aviso_abono_portas_f2.py:596-656`)
-
-## Mutantes
-
-### M1 — Retira `mensagem` e `erro` da leitura
-
-Morte esperada pelo RED de permissão e pelo RED da ordem dos campos, na comparação do toast recuperado (`app/ponto/tests/test_aviso_abono_portas_f2.py:607`).
-
-```diff
-diff --git a/app/templates/ponto/ausencias.html b/app/templates/ponto/ausencias.html
---- a/app/templates/ponto/ausencias.html
-+++ b/app/templates/ponto/ausencias.html
-@@ -318 +318 @@
--  var msg = d.msg || d.mensagem || d.erro;
-+  var msg = d.msg;
-```
-
-### M2 — Restaura a recarga cega do cancelamento
-
-Morte esperada pelo RED do cancelamento parcial e pelo cenário de cancelamento do RED de permissão (`app/ponto/tests/test_aviso_abono_portas_f2.py:523-524`, `:552-553`, `:607`).
-
-```diff
-diff --git a/app/templates/ponto/ausencias.html b/app/templates/ponto/ausencias.html
---- a/app/templates/ponto/ausencias.html
-+++ b/app/templates/ponto/ausencias.html
-@@ -292,4 +292 @@
--    }).then(function (r) { return r.json(); }).then(function (d) {
--      if (d.ok === true) location.reload();
--      else toastLoteERecarregar(d);
--    }, falhaLoteERecarregar);
-+    }).then(function (r) { return r.json(); }).then(function () { location.reload(); }, falhaLoteERecarregar);
-```
-
-### M3 — Retira o texto do histórico
-
-Morte esperada pelos REDs de permissão e cancelamento parcial. O toast imediato sobrevive, mas a contagem do texto no documento recarregado falha (`app/ponto/tests/test_aviso_abono_portas_f2.py:607`).
-
-```diff
-diff --git a/app/templates/ponto/ausencias.html b/app/templates/ponto/ausencias.html
---- a/app/templates/ponto/ausencias.html
-+++ b/app/templates/ponto/ausencias.html
-@@ -321 +321 @@
--  history.replaceState({...history.state, ausenciaLote: {msg: msg, tipo: d.ok ? 'sucesso' : 'erro'}}, '');
-+  history.replaceState({...history.state, ausenciaLote: {tipo: d.ok ? 'sucesso' : 'erro'}}, '');
-```
-
-## Prova
-
-- Sintaxe Python conferida com `ast.parse`, retorno 0, usando `PYTHONDONTWRITEBYTECODE=1`. (`app/ponto/tests/test_aviso_abono_portas_f2.py:1`)
-- Execução dos REDs, caracterização, Chromium, aplicação e morte dos mutantes, suite e ocorrência em produção [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/templates/ponto/ausencias.html::toastLoteERecarregar, testemunha=app/ponto/views.py:2359-2487 e app/core/middleware.py:19-40, RED=app/ponto/tests/test_aviso_abono_portas_f2.py:500-593, quem-mais-le=app/templates/ponto/ausencias.html:212-216 e :284-350, juizes novos=0, padrao=fonte unica
-
-_5625 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5627 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
