@@ -1,7 +1,117 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 10:11** · publicado em **20/12/2026 10:12** (UTC-3)
+> Ultima resposta processada: **20/12/2026 10:18** · publicado em **20/12/2026 10:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 10:18 · sessao 43a7110d8060 · FILA-LIVRE · sonda · origem=Code
+
+RESUMO: achado | proximo: abrir A com guarda das acoes, fechar B pela medida e refinar C | onde: app/chamados/services/janela_colab.py:61
+
+Base da medida de 20/12/2026 é o `mede.py` transcrito no anexo. As referências a `x_1/mede.py` seguem a numeração dessa transcrição. Hash da cópia e execução em produção [nao verificado].
+
+## A — Q-VIVAS-LEITORES-SEM-JUIZ
+
+**Alcance medido: 774 chamados de 222 colaboradores.** (`x_1/mede.py:16-38`, saída A do anexo.)
+
+### A contagem confere?
+
+Sim, para a exceção da janela. O script reproduz os filtros de colaborador, destino da pergunta, janela corrente, silêncio e módulos internos. A diferença é justamente consultar `pergunta_viva` para identificar as perguntas mortas que o SQL generoso deixou passar. (`app/chamados/services/janela_colab.py:61-74`, `x_1/mede.py:17-35`.)
+
+O contrato de `q_vivas` declara expressamente que o conjunto SQL contém todas as vivas e pode incluir mortas. (`app/chamados/models.py:4243-4250`.)
+
+### O que chega à tela
+
+| Leitor | Comportamento atual |
+|---|---|
+| API v2 | Inclui o chamado no JSON mesmo sem perguntas vivas. `app/api/views.py:995`, `1085-1155`. |
+| Meu Atendimento | Mantém o cartão, ordenando os que têm pergunta viva primeiro. `app/chamados/services/fio.py:462`, `677-680`. |
+| Detalhe | Calcula se aguarda resposta do titular, sem retirar o chamado. `app/chamados/views.py:223-240`. |
+
+Pela distribuição dos estados fornecida, são 558 cartões com rótulo «Encerrado», 202 «Em apuracao» e 14 «Com o DP», considerando o rótulo pelo status. (`app/chamados/services/verbos.py:114-122`, saída A do anexo.)
+
+No PWA, uma pergunta morta de disputa aberta pode aparecer como histórico, com o respectivo desfecho. A renderização efetiva do aplicativo nativo [nao verificado]. (`app/templates/chamados/partials/_card_atendimento.html:184-199`.)
+
+### Esconder perde ação?
+
+**Pode perder.**
+
+- Responder diretamente à pergunta morta já é recusado pelas duas portas. (`app/chamados/views.py:1280-1287`, `app/api/views.py:2568-2575`.)
+- Solicitar correção é outra ação. Uma disputa aberta, abaixo do limite de duas correções, pode oferecer esse botão mesmo quando nenhuma pergunta aguarda resposta. O conjunto corrigível inclui respostas sem carimbo de materialização, ainda que mortas pelo C6. (`app/chamados/models.py:2700-2706`, `app/chamados/juizes.py:1694-1698`, `1962-1968`.)
+- O chamado aberto pode oferecer declaração de horário, motivo de ausência ou resposta textual independentemente de uma pergunta viva. (`app/templates/chamados/partials/_card_atendimento.html:215-231`, `431-441`.)
+- O drawer Arquivados recupera os chamados retirados da lista, mas seu link leva ao detalhe. A equivalência das ações de correção e declaração nesse percurso [nao verificado]. (`app/chamados/views_arquivar.py:207-220`, `app/templates/chamados/partials/_meus_arquivados.html:28-38`.)
+
+Portanto, os 774 são chamados cuja **inclusão pela exceção da janela** depende de perguntas mortas. A quantidade que pode sair sem perda de ação [nao verificado].
+
+### ENTRADA-DE-OBRA
+
+- **(1) Já faz? Não.** A seleção continua usando o pré-filtro generoso. (`app/chamados/services/janela_colab.py:61-69`.)
+- **(2) Quanto afeta? Passa.** 222 colaboradores atingidos no seletor. Dias dos fatos e dinheiro errado exportado [nao verificado]. (`x_1/mede.py:34-38`.)
+- **(3) Cabe na origem? Passa.** O defeito está na exceção do seletor de leitura. Aviso ou validação cadastral não corrigem essa seleção. (`app/chamados/services/janela_colab.py:54-74`.)
+
+### Miolo do brief
+
+- **Arquivo central:** `app/chamados/services/janela_colab.py:49-74`. Refinar a exceção pelo C6 existente.
+- **Leitores:** `app/api/views.py:995`, `app/chamados/services/fio.py:462`, `app/chamados/views.py:233`, `app/chamados/views_arquivar.py:207`.
+- **Escritores e portas a conferir:** nascimento da pergunta em `app/chamados/models.py:3424`, resposta em `app/chamados/services/disputa_emissao.py:1701`, correção em `app/chamados/models.py:2731` e `app/chamados/services/disputa_emissao.py:1801`, declaração e mensagem em `app/chamados/views.py:1082`.
+- **Decisão:** a pergunta viva preserva a exceção à janela. A mudança de seleção deve preservar as ações autorizadas pelas portas existentes. (`app/chamados/services/janela_colab.py:55-69`, `app/chamados/models.py:2700-2706`.)
+- **RED:** chamado encerrado fora da janela, disputa fechada, única pergunta aceita por `q_vivas` e morta pelo C6. Esperado: sai da lista de trabalho e aparece no Arquivados. (`app/chamados/models.py:4243-4250`, `app/chamados/views_arquivar.py:207-209`.)
+- **Contra-exemplo:** chamado antigo com pergunta efetivamente viva permanece na lista. Disputa aberta com resposta corrigível sem materialização conserva a ação de correção. (`app/chamados/services/janela_colab.py:55-60`, `app/chamados/juizes.py:1962-1968`.)
+
+## B — F1C4-3-NONE-LEITORES
+
+**Alcance medido: 30 dias de um colaborador ativo**, de 21/11 a 20/12 inclusive. São 29 células com veredito `indefinida` e uma com veredito nulo. A sequência completa decorre da unicidade de colaborador/data. (`x_1/mede.py:40-45`, `app/escala/models.py:1994`, saída B do anexo.)
+
+| Leitor | O que entrega hoje |
+|---|---|
+| Dia da frota | Soma a célula em `folga` e pula a classificação do veredito, inclusive `indefinida`. `app/relatorios/dia_da_frota.py:49-58`. |
+| Dia do colaborador | Entrega `trabalha=null`, mas produz a frase «Dia sem trabalho previsto: nenhuma marca era esperada», salvo recusa anterior. `app/ponto/services/dia_do_colab.py:95-106`, `123-138`. |
+
+Os 30 dias pertencem ao universo dos dois leitores. A passagem pelos filtros opcionais de empresa e ciclo da frota, a existência de `f.recusa` e o conteúdo efetivamente exibido ao usuário [nao verificado]. (`app/relatorios/dia_da_frota.py:37-48`, `app/ponto/services/dia_do_colab.py:124-125`.)
+
+A decisão existente estabelece `None` como indeterminado. O juiz também considera o tipo de dia lavrado na ata e a cobertura parcial. Essas informações não vieram na medida. (`app/escala/models.py:1844-1846`, `app/chamados/juizes.py:502-517`.)
+
+### ENTRADA-DE-OBRA
+
+- **(1) Já faz? Não.** Os dois leitores usam `if not cel.trabalha`. (`app/relatorios/dia_da_frota.py:50`, `app/ponto/services/dia_do_colab.py:136`.)
+- **(2) Quanto afeta? Não passa.** Um colaborador, 30 dias. Dinheiro errado exportado [nao verificado]. (`x_1/mede.py:42-45`.)
+- **(3) Cabe na origem?** Cabe conferir o cadastro deste colaborador e usar o juiz vigente. A causa cadastral concreta [nao verificado]. (`app/chamados/juizes.py:502-517`.)
+
+**Destino: lista ao DP, sem abrir obra pela medida atual.** (`CLAUDE.md:233-238`.)
+
+## C — LOTE-CONHECE-A-IRMA
+
+**Alcance medido: 2.526 perguntas na fila, 180 em conflito, 51 com uma única batida de outra pergunta da mesma disputa, em 28 colaboradores. Uma candidata ambígua.** (`x_1/mede.py:47-62`, saída C do anexo.)
+
+### A identidade está provada?
+
+O script consulta o juiz real `classe_do_lote`, recupera o slot real e as batidas apuráveis dentro de 60 minutos. Depois exige `pergunta_origem` diferente da própria pergunta e pertencente à mesma disputa. (`app/chamados/services/validacao.py:1338-1344`, `app/ponto/turnos.py:2992-3024`, `x_1/mede.py:49-59`.)
+
+**Há uma lacuna na medida.** O significado da metade irmã inclui mesmo dia do turno e motivo complementar. O código atual também distingue a instância da pausa. O script não confere esses campos. (`app/chamados/services/materializacao.py:137-161`, `x_1/mede.py:57`.)
+
+Assim, os 28 colaboradores são candidatos à correção. A quantidade que satisfaz integralmente a identidade da irmã [nao verificado].
+
+A decisão escrita cobre a multiplicidade: exatamente uma irmã sai do conflito, duas ou mais mantêm `b_conversa`. O único caso ambíguo contado ainda precisa da conferência de identidade. (`app/docs/BACKLOG.md:2928`, `app/docs/PROMPTS.md:2569`.)
+
+### ENTRADA-DE-OBRA
+
+- **(1) Já faz? Não.** Qualquer batida apurável próxima provoca conflito, inclusive a da irmã. (`app/chamados/services/validacao.py:1341-1344`.)
+- **(2) Quanto afeta? Pendente.** São 28 colaboradores candidatos. O alcance pelo conceito completo de irmã e dinheiro errado exportado [nao verificado]. (`x_1/mede.py:57-62`.)
+- **(3) Cabe na origem? Passa.** A correção pertence ao classificador existente. (`app/docs/BACKLOG.md:2928`.)
+
+### Miolo do brief, condicionado à confirmação do alcance
+
+- **Arquivo central:** `app/chamados/services/validacao.py:1308-1344`, identidade da irmã em `app/chamados/services/materializacao.py:137-161`.
+- **Leitores:** fila classificada em `app/chamados/services/validacao.py:1382`, prévia em `app/chamados/views_cobrar.py:384` e mensageria em `app/api/views_mensageria.py:560`.
+- **Escritores:** lote reclassifica sob trava antes de validar (`app/chamados/services/validacao.py:1196-1208`). Plantio grava o elo de origem pela porta de batida (`app/chamados/services/materializacao.py:1745-1749`).
+- **Decisão:** excluir do conflito exatamente uma batida identificada como metade irmã. Manter o conflito das demais batidas. (`app/docs/BACKLOG.md:2928`.)
+- **RED:** resposta horária dentro da tolerância, com slot válido, cuja única batida próxima foi plantada pela metade complementar da mesma pausa, disputa e dia. Esperado `LOTE_A`. (`app/chamados/services/validacao.py:1328-1344`, `app/docs/PROMPTS.md:2569`.)
+- **Contra-exemplo:** duas irmãs gravadas, ou batida próxima sem elo, ou de outro dia/motivo. Esperado `LOTE_B`. (`app/docs/BACKLOG.md:2928`, `app/chamados/services/materializacao.py:140-161`.)
+
+---
+
+**Fecho da sonda:** A passa nas três perguntas para a fatia de leitura, B fica abaixo do limiar e C depende da medida pela identidade completa. (`CLAUDE.md:233-238`, `x_1/mede.py:35-62`.)
+
+O corte de 19/12 acrescenta uma quarta pergunta de dependência de juiz em obra viva. Sua conferência [nao verificado]. (`app/docs/CORTES.md:855`.)
 
 ## 20/12 10:11 · sessao deab98146be8 · FILA-LIVRE · leitura · origem=Code
 
@@ -1173,36 +1283,4 @@ Há outra omissão contratual na própria declaração. O aval exige comando, e 
 
 [truncado em 20000 de 22338 caracteres]
 
-## 20/12 09:50 · sessao 3c87e2b01b86 · DIA-FILA-ABANDONO-COMPETENCIA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: revisar D1 para abranger o fim derivado na reabertura | onde: app/ponto/models.py:917
-
-**D5 acionada.** Existe um caminho adicional em que a porta altera uma ausência existente e ultrapassa o intervalo previsto por D1.
-
-- A porta seleciona a rejeitada pelo colaborador, tipo e data inicial. `app/ponto/services/ausencia.py:516-576`
-- A reabertura chama `mudar_estado`, que inclui `data_fim` entre os campos gravados. `app/ponto/services/ausencia.py:1550`, `:1171-1175`
-- O modelo deriva `data_fim` quando o fim está nulo, `dias_corridos > 1` e o tipo possui duração determinada. `app/ponto/models.py:917-922`
-- O comando existente de cura dessas inconsistências exclui expressamente as rejeitadas. `app/ponto/management/commands/curar_ausencia_sem_fim.py:29-31`
-
-### Reprodução deduzida por leitura
-
-Considere o cenário T1 com uma diferença na linha preexistente.
-
-| Campo | Valor |
-|---|---|
-| Data | 20/10/2026 |
-| Status | rejeitada |
-| Data fim | NULL |
-| Dias corridos | 2 |
-
-Com corte 21, D1 examinaria somente 20/10. A reabertura derivaria e gravaria o fim em 21/10, alcançando a competência 11 entregue. `app/ponto/janelas.py:36-45`, `app/ponto/models.py:917-922`
-
-A existência dessa combinação no acervo de produção está [nao verificado].
-
-### Entrega
-
-O próximo brief precisa contemplar também o fim que a porta derivará de `dias_corridos`, utilizando a autoridade existente em `app/ponto/services/ausencia.py:245-257`, e acrescentar um RED para essa condição.
-
-Interrompi a construção conforme D5. Nenhum arquivo foi alterado. D1–D4, T1–T7, sintaxe, REDs e mutantes permanecem pendentes [nao verificado].
-
-_5572 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5573 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
