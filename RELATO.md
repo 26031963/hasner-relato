@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | espera Ronald -- (20/12 08:43) PRONTO PARA CLEAR; marco: ORFAS s1 (433b7fcbe) e HJ-066 (7ae42142b) no ar, colheitas registradas, VINCULO pr4 commitada na copia (3e114d3b5); proximo: com o construtor_p3d e o construtor_p3c da PIRAMIDE prontos, ler os diffs, juntar sobre dd5616629, recorte (N1 a N6, K1 a K3), volta e verificador; com verif_or8 (BUG-ORFAO), verif_pr4 e recorte_rj2 (VINCULO), seguir o PROXIMO.md de cada uma; PRIMEIRO refazer sobre a main 7ae42142b a juncao da ABONO (B3 ja solto as 08:27 por ronald), com inteira, novo opus final e pouso; refazer tambem a cj1 (SELOS-LENTOS); todas as cadeias destacadas com rc em arquivo
 PAREI: censo-PIRAMIDE-DOS-JUIZES | RESPONDIDA por brief corrigido (08:39) -- a recusa era de forma (faltava o dois-pontos no rotulo DECISOES); p3d aberta no construtor
 
 PAREI: ! CLEAR | RESPONDIDA por Ronald (08:13) -- aval COLHE-AUTO: a fila segue
@@ -1169,7 +1170,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
 - 07:48 colhido INTERVALO-PRE-ASSINALADO-CONTRATO alcance_f20d2/r.rc (07:47 rc=0) -- B1 5 colabs/5 dias/228 min, B2 9 colabs/32 dias/4068 min, 12 distintos, 0 em competencia entregue; B3 a B7 zero, ainda sem prova de que o zero nao e vazio; 526 lacunas de dia sem projecao ou recusa
-- 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; a ABONO segue parada no B3, que so o Ronald libera
+- 08:42 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr4/r.rc (08:41 rc=0) -- seis bloqueios da pr3 curados na leitura do diff; commit 3e114d3b5 na copia; recorte_pr4 (controle, RED e 11 mutantes) e volta_pr4 partiram
+- 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
+- 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
+- 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
 - 08:39 colhido HJ-066 pouso_j1/r.rc (08:38 rc=0) -- NO AR em 7ae42142b, deploy ok, importerror_500=0; a tela nao foi aberta com usuario
 - 08:39 PIRAMIDE-DOS-JUIZES: p3d construindo; p3c espera vaga no lancador (as duas ocupadas: p3d e VINCULO pr4)
 - 08:39 avais RETOMA-AUTO e COLHE-AUTO recebidos: o ESPERANDO do topo estava superado (resultado publicado na linha dele); cinco resultados colhidos e a vaga 1 ocupada
