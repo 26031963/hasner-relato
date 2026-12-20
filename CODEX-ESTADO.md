@@ -1,7 +1,428 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 11:45** · publicado em **20/12/2026 11:45** (UTC-3)
+> Ultima resposta processada: **20/12/2026 11:47** · publicado em **20/12/2026 11:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 11:47 · sessao d8465808cea4 · O38 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 8 | proximo: corrigir a testemunha do inline e o desfecho sem plantio | onde: app/chamados/views_cobrar.py:227
+
+## 1. Censo das portas
+
+Censo dos chamadores de produção na cópia examinada.
+
+| Autoridade chamada | Chamador | Consumo do retorno |
+|---|---|---|
+| `validar_pergunta` | app/chamados/services/acoes_disputa.py:21 | Lê `estado`, `ok`, `msg`, `irmas`. |
+| Idem | app/chamados/services/acoes_disputa.py:460 | Correção administrativa lê `ok`, `erros`, `msg`. |
+| Idem | app/chamados/services/declaracao_texto.py:747 | Propaga `ok`, `estado`, `msg`, `erros`, `desfecho`. |
+| Idem | app/ponto/services/veredito_celula.py:310 | Converte para a tupla própria da grade. |
+| Idem | app/api/foto_recebida.py:96 | Conta `ok`. |
+| Idem | app/chamados/management/commands/validar_classe_a.py:132 | Conta `ok` e `estado`. |
+| `acao_validar_pergunta` | app/chamados/views.py:534 | Recebe a resposta HTTP. |
+| Idem | app/chamados/services/fio.py:891 | Recebe a resposta HTTP. |
+| Idem | app/chamados/views_cobrar.py:226 | Recebe o dicionário. |
+| Idem | app/chamados/services/validacao.py:1253 | Recebe o dicionário. |
+| `materializar_perguntas_validadas_da_disputa` | app/chamados/services/validacao.py:878 | Consome erros, reusos e desfechos. |
+| Idem | app/chamados/services/fio.py:952 | Consome contadores e erros. |
+| Idem | app/chamados/services/acoes_disputa.py:166 | Consome contadores e erros. |
+| Idem | app/chamados/management/commands/backfill_fio_morto_e4b.py:235 | Descarta o retorno. |
+| `_materializar_uma` | app/chamados/services/validacao.py:686 | Confere os carimbos do par e recolhe o mapa. |
+| Idem | app/chamados/services/validacao.py:856 | Recolhe o mapa. |
+| Idem | app/chamados/services/materializacao.py:1977 | Testa valor booleano e recolhe o mapa. |
+| Idem | app/chamados/services/materializacao.py:2513 | Testa valor booleano e agrega o mapa. |
+| Idem | app/chamados/services/passivo_validado.py:633 | Testa valor booleano. |
+
+São 19 sítios de chamada. O reexport pelo módulo `models` também permanece disponível em app/chamados/models.py:5590.
+
+Nenhum desses consumidores exige identidade com `True` ou `False`, desempacota diretamente o novo `Resultado(int)` ou o serializa. As comparações booleanas continuam funcionando. A casca tem deliberadamente dois tipos de retorno, definidos pelo retorno do callback injetado. app/chamados/services/acoes_disputa.py:34; app/chamados/services/materializacao.py:2128.
+
+A correção da grade desempacota a tupla de **outra função**, `acao_corrigir_resposta`, cujo contrato permanece preservado. app/ponto/services/veredito_celula.py:305.
+
+## 2. Correspondência entre desfecho e escrita
+
+| Entrada | Resultado efetivo |
+|---|---|
+| Par do intervalo gravado pela irmã | O laço conserva o desfecho anteriormente recolhido e pula a pergunta já materializada. app/chamados/services/materializacao.py:2505 |
+| Irmã puxada pela principal | O mapa da irmã é incorporado após o savepoint bem-sucedido. app/chamados/services/materializacao.py:1977,1993 |
+| Savepoint desfeito | `_validar_o_par` descarta o resultado e os relatos locais. A recusa por competência recebe desfecho próprio. app/chamados/services/validacao.py:683 |
+| Batida encontrada durante a corrida | O escritor devolve a existente sem a marca de criação. O materializador registra reaproveitamento. app/ponto/registro_batida.py:193; app/chamados/services/materializacao.py:1692,1735 |
+| `data_hora` | Classifica criação ou reaproveitamento pela marca do escritor. Continua sujeito à aprovação pelo juiz do lastro. app/chamados/services/materializacao.py:1867,2213 |
+| `escolha` | Pode resolver a pergunta sem criar batida. app/chamados/services/materializacao.py:1871 |
+| `declara_falta` | Pode criar ausência pelo escritor próprio. Resposta sem correspondência no mapa resolve sem criar ausência. app/chamados/services/materializacao.py:1065 |
+| Aceite de folga | Folga nova e folga existente retornam `resolvida_sem_batida`. A recusa anterior ou durante a escrita retorna `recusada`. app/chamados/services/validacao.py:543,577,595,625,642 |
+| Competência aprovada | F6 recusa a criação administrativa. Para uma declaração de hora sem resolução terminal, a validação pode ser devolvida. app/ponto/registro_batida.py:205; app/chamados/services/validacao.py:296 |
+| Competência entregue | K6 continua sendo consultado nas metades do intervalo, inclusive na reconferência posterior ao ato. app/chamados/services/validacao.py:815,859 |
+| Espera do aval 163 | A espera antecipada recusa antes do carimbo. A espera tardia desfaz o plantio e preserva o motivo que sustenta a espera. app/chamados/services/validacao.py:796; app/chamados/services/materializacao.py:2191,2286 |
+| Disputa fechada | O detalhe recusa. O fio admite a pergunta viva, reconferida sob trava, com `sem_reabrir=True`. A grade também transmite esse parâmetro. app/chamados/views.py:527; app/chamados/services/fio.py:871; app/ponto/services/veredito_celula.py:314 |
+
+Nenhuma alteração nova no escritor de batidas ou no veto de competência aparece no delta fornecido. A integridade financeira efetiva da produção permanece [nao verificado].
+
+**FILA F1 — A âncora reaproveitada ainda produz trilha de criação.** Uma âncora `data_hora` confirmada no instante de uma entrada já existente pode receber `batida_reaproveitada`, enquanto a ocorrência anexada ao chamado afirma que a batida foi criada. O produtor de âncoras existe em produção. app/chamados/services/disputa_emissao.py:1546; app/ponto/registro_batida.py:193; app/chamados/services/materializacao.py:1833,1867.
+
+## 3. `sem_plantio`
+
+O valor é o fallback quando a pergunta não aparece em nenhum mapa de desfechos e seu carimbo de materialização estava vazio na fotografia anterior à validação. app/chamados/services/validacao.py:822,881.
+
+Pode surgir quando:
+
+- Outro ato materializa a pergunta antes de ela ser selecionada pelo laço. app/chamados/services/materializacao.py:2392,2505.
+- A pergunta deixa de ter validação vigente antes da reconferência do laço. app/chamados/services/materializacao.py:2510.
+- O escopo do plantio muda, provocando a saída da iteração sem publicação de desfecho. Nesse caso há um erro associado. app/chamados/services/materializacao.py:2497.
+
+**BLOQUEIA B1 — O fallback pode afirmar uma validação que já foi desfeita.**
+
+Contraexemplo pelo código:
+
+1. O detalhe valida uma pergunta de escolha. O primeiro `atomic` registra a validação, e o plantio da escolha fica para o laço posterior. app/chamados/services/validacao.py:824,852,878.
+2. Entre os dois atos, a supervisão reabre o questionário. Uma pergunta respondida com `materializada_em=None` continua corrigível. A reabertura retira resposta e validação. app/chamados/views.py:1467; app/chamados/juizes.py:1698,1966; app/chamados/services/disputa_emissao.py:1832,1891.
+3. O laço da primeira requisição já não seleciona a pergunta. O desfecho cai em `sem_plantio`. A releitura de `validada_em` ocorre, mas o resultado final pode continuar `ok=True`, com “Pergunta validada.” app/chamados/services/materializacao.py:2397; app/chamados/services/validacao.py:882,883,951.
+
+A janela concorrente está demonstrada pela separação das transações. Sua ocorrência concreta em produção está [nao verificado].
+
+## 4. Mudança da condição de recusa
+
+Há uma regressão possível no outro sentido, incluída em B1.
+
+Considere uma escolha respondida e uma irmã cuja competência aprovada impede o plantio. Entre a validação da escolha e o início do laço, outro ato da disputa materializa a escolha. O primeiro ato encontra somente a irmã recusada. Pela condição anterior, o carimbo final da escolha tornava falso o último termo da recusa. Pela nova condição, `sem_plantio` com erros verdadeiros devolve `nao_gravou`, podendo atribuir à escolha o erro da irmã. app/chamados/services/validacao.py:878–924; x_7_delta.patch.
+
+Uma pergunta adicional ainda viva pode manter a disputa aberta durante essa sequência. app/chamados/models.py:2137.
+
+O caminho inverso, com desfecho de sucesso preservado e carimbo posteriormente retirado, depende da intervenção concorrente efetivamente admissível naquele estado [nao verificado].
+
+## 5. Mensagem de reuso
+
+- A descoberta inicial de batida existente conserva a mensagem. A descoberta pelo dedup do escritor passa também a produzi-la. app/chamados/services/materializacao.py:1570,1735.
+- A recusa pelo escritor, incluindo competência ou colisão, sai antes da mensagem. Para disputa administrativa, o escritor devolve `None` com o conflito. app/ponto/registro_batida.py:210,220; app/chamados/services/materializacao.py:1698–1734.
+- Uma batida devolvida por chave exata pode estar retratada. A mensagem de reuso é inserida antes dessa verificação. app/ponto/registro_batida.py:200; app/chamados/services/materializacao.py:1735–1743.
+- A reprovação posterior pelo juiz ou pelo carimbo desfaz a escrita, mas a lista Python de avisos não participa do rollback. app/chamados/services/materializacao.py:2213,2258,2277.
+
+**FILA F2 — Reuso prematuro.** Uma batida reaproveitada posteriormente reprovada pode deixar uma mensagem afirmando que a pendência foi encerrada. O `finally` transfere o aviso para `reusos` mesmo quando `_materializou` é falso. Uma validação bem-sucedida de outra pergunta da disputa pode propagar esse aviso contraditório. app/chamados/services/materializacao.py:2275–2292; app/chamados/services/validacao.py:954.
+
+O consumidor do prefixo `__REUSO__` é `_materializar_uma`. Os consumidores subsequentes recebem o texto sem o prefixo, pela lista `reusos`. app/chamados/services/materializacao.py:2277–2281.
+
+## 6. Lote, inline e consumidores de tela
+
+O lote continua contando pela validação composta efetivamente existente. O inline passou a contar pelo `ok` retornado. Ambos usam `desfecho` para identificar ausência de criação de batida. app/chamados/services/validacao.py:1260; app/chamados/views_cobrar.py:227.
+
+**BLOQUEIA B2 — O inline conta uma validação efetiva como pendente.**
+
+Uma âncora `data_hora` em competência aprovada pode conservar sua validação e receber `ok=False`, `desfecho='recusada'`. O inline seleciona perguntas vivas respondidas sem restringir o tipo a `hora`. Depois do ato, incrementa `pendentes` por diferença aritmética, embora a validação tenha ficado e o C6 retire a pergunta da fila de validação. app/chamados/services/disputa_emissao.py:1546; app/chamados/services/validacao.py:196,910,924; app/chamados/views_cobrar.py:174,227–234; app/chamados/juizes.py:1605.
+
+**BLOQUEIA B3 — A interface inline perdeu o aviso da irmã recusada.**
+
+O novo RED do inline exige simultaneamente uma validação bem-sucedida e a presença do aviso da irmã. O JSON satisfaz essa exigência. O JavaScript, ao receber `ok=True`, apresenta somente `validadas` e `pendentes`, descartando todos os avisos. Antes, o retorno `aviso` levava o leitor ao ramo que mostrava o motivo. A cura regrediu a testemunha visível nesse cenário. app/chamados/tests/test_validar_diz_o_desfecho.py:193; app/chamados/views_cobrar.py:227–234; app/templates/chamados/partials/_lista_chamados.html:156,167; x_7_delta.patch.
+
+| Leitor do front | Campos efetivamente consumidos |
+|---|---|
+| Preview do lote | `validadas`, `recusados`, `nao_gravados`, incluindo motivo. app/templates/chamados/partials/_lote_preview.html:6–9 |
+| Inline | `validadas`, `pendentes`, `avisos` apenas no ramo de falha. Não apresenta `nao_gravados`. app/templates/chamados/partials/_lista_chamados.html:150–168 |
+| Copiloto | `validadas`, `recusados`. Recebe `nao_gravados` da API, sem apresentá-lo. app/chamados/views_cobrar.py:285; app/templates/core/_copiloto.html:254–256 |
+
+**FILA F3 — O título mistura resultados distintos.** “Validadas sem gravar o ponto” é literalmente aplicável à ausência de batida nova naquele toque, mas reúne recusa, reaproveitamento e resolução legítima sem batida. A pergunta já materializada pode inclusive ter sido absorvida por ausência. app/templates/chamados/partials/_lote_preview.html:9; app/chamados/services/validacao.py:946–949; app/chamados/tests/test_e4c_f5_h4_resposta_apos_absorcao.py:575.
+
+A premissa sobre escolha no lote precisa de ressalva. `classe_do_lote` exclui escolhas da classe A. Elas podem chegar ao `nao_gravados` do inline, mas não ao lote normal por essa classificação. app/chamados/services/validacao.py:1250,1365–1371.
+
+## 7. Permissões de aplicar declaração pelo fio
+
+| Guarda | Detalhe | Fio/modal |
+|---|---|---|
+| Gestor | `_is_gestor` | `_is_gestor` |
+| Departamento dono | `pode_agir_chamado` | `pode_agir_chamado` |
+| Identidade do chamado | PK de chamado local | PK e colaborador do fio |
+| Disputa aberta | A aplicação de texto não exige | A aplicação de texto não exige |
+
+Referências: app/chamados/views.py:389,443,511,693,903; app/chamados/services/fio.py:824–836; app/chamados/utils.py:68.
+
+As duas portas chegam à mesma aplicação, que reconfere sob trava a proposta, o fato e o followup. app/chamados/services/acoes_disputa.py:57; app/chamados/services/declaracao_texto.py:680–701.
+
+O detalhe possui adicionalmente `ticket_id_glpi__isnull=True`, ausente do fio. Um chamado GLPI de módulo elegível, com a proposta aceita, seria alcançável pelo fio e recusado pelo detalhe. A existência desse produtor específico está [nao verificado]. app/chamados/views.py:393; app/chamados/services/fio.py:830.
+
+## 8. Escape, dados pessoais e deploy [nao verificado]
+
+Os novos textos de template usam interpolação Django normal. O toast utiliza `textContent`. Não encontrei inserção HTML crua nos trechos alterados. app/templates/chamados/partials/_lote_preview.html:9; app/templates/chamados/partials/modal_fio.html:493; app/templates/core/_dialogo.html:37.
+
+**FILA F4 — O motivo pode expor conteúdo cru e traduzir incorretamente a causa.** O catálogo preserva texto desconhecido integralmente. O materializador inclui conteúdo da exceção na lista de erros, e a nova apresentação do lote imprime o motivo. Uma exceção contendo dado pessoal poderia aparecer na tela. Ocorrência concreta com dado pessoal [nao verificado]. app/chamados/catalogo/recusa.py:95–105; app/chamados/services/materializacao.py:2270; app/templates/chamados/partials/_lote_preview.html:9.
+
+A mesma regra de catálogo contém outro contraexemplo preciso. A recusa genérica de uma pergunta `hora` por reprovação do juiz contém `nao gerou batida`. O catálogo casa essa expressão com `NAO_GERA_BATIDA` e explica que a resposta escolhe posto. A grade e a aplicação de texto passam a receber essa tradução. app/chamados/services/materializacao.py:2220; app/chamados/catalogo/recusa.py:60; app/ponto/services/veredito_celula.py:317; app/chamados/services/declaracao_texto.py:750. A reprodução existente força a reprovação por dublê do juiz. app/chamados/tests/test_hx_materializa_depois_julga.py:28.
+
+Compatibilidade durante o deploy: [nao verificado]
+
+- Template novo com processo antigo pode exibir `falta validar:  (PK)`, pois o contexto antigo não contém `marco`. app/templates/chamados/partials/modal_fio.html:493; x_7_delta.patch.
+- Processo novo com template antigo conserva a frase antiga e omite a apresentação detalhada do motivo do lote. x_7_delta.patch.
+- Formulário novo do modal com processo antigo envia uma ação que cai em “Nada a fazer.” app/chamados/services/fio.py:1028; x_7_delta.patch.
+
+A estratégia real de publicação simultânea dos arquivos está [nao verificado].
+
+## 9. RED, mutantes, voltaB e h4
+
+### Força dos testes adaptados [nao verificado]
+
+- **voltaB:** mantém a prova de que a resposta composta chega à casca correta. O dublê ganhou o retorno exigido pelo inline. O teste nunca provava a escrita efetiva da batida. app/chamados/tests/test_e4c_f5_voltaB_sitios.py:176.
+- **h4:** conserva a prova do horário corrigido, da validação composta, do ato de absorção e da trilha. A frase nova é compatível com a existência anterior do carimbo de absorção. app/chamados/tests/test_e4c_f5_h4_resposta_apos_absorcao.py:560–590.
+
+**FILA F5 — Estados artificiais em dois componentes dos REDs.**
+
+| Teste | Conferência do estado | [nao verificado]
+|---|---|
+| Hora grava / escolha aceita | Tipos e motivos admissíveis pelo catálogo. app/chamados/catalogo/perguntas.py:88; app/chamados/tests/test_validar_diz_o_desfecho.py:106 |
+| Reuso da irmã | Produção admite disputa agregada e batida existente. O teste comprova também o vínculo da origem. app/chamados/services/disputa_emissao.py:580; app/chamados/tests/test_validar_diz_o_desfecho.py:124 |
+| Lote / inline | O cenário de irmã validada e recusada é compatível com C7. Entretanto, a âncora do segundo cenário nasce artificialmente com data do fato e chamado de categoria `Ausencia`. A porta real exige `ancora_limbo` e cria conversa com a data da emissão. app/chamados/tests/test_validar_diz_o_desfecho.py:57,181; app/chamados/services/disputa_emissao.py:1483,1547; app/chamados/models.py:3443 |
+| Competência / declaração | A recusa F6 e a devolução da validação são caminhos reais. app/ponto/registro_batida.py:205; app/chamados/services/validacao.py:296 |
+| Modal aplica declaração | Há produtor de texto livre pelo app e produtor de chamado anterior ao repasse para a disputa. app/api/views.py:970; app/ponto/management/commands/detectar_ausencias.py:705,818 |
+| Modal lista duas PKs | A terceira pergunta usa `sem_posto` como `escolha/Confirma`. O catálogo produz `posto_dropdown`, cuja resposta exige ID entre as opções. app/chamados/tests/test_validar_diz_o_desfecho.py:285; app/chamados/catalogo/perguntas.py:36; app/chamados/services/disputa_emissao.py:1626 |
+
+Assim, a prova da âncora da classe A nas condições exatas da porta real e a prova do terceiro estado do último teste têm lacunas. [nao verificado]
+
+O fechamento após o primeiro lote obedece ao C7 existente. Uma pergunta que conserva validação deixa de ser viva mesmo quando não materializada. A recusa de `responder_automaticamente` em disputa fechada também preexistia à O38. app/chamados/models.py:2137; app/chamados/juizes.py:1605; app/chamados/services/disputa_emissao.py:1929; x_7_delta.patch.
+
+### Placar fornecido
+
+| Mutante | Falha registrada | Avaliação |
+|---|---|---|
+| M1 | Hora/escolha e controle h4 | Coerente com regressão das frases. |
+| M2 | Reuso da irmã | Coerente com apropriação indevida da mensagem. |
+| M3 | Lote e inline | Coerente com contagem pelo tipo do aviso. |
+| M4 | Competência/declaração | Coerente com tradução da recusa. |
+| M5 | Modal aplica declaração | Coerente com regressão da porta. |
+| M6 | Lista das duas PKs | Coerente com regressão do conteúdo apresentado. |
+| M7 | Reuso e controle das três portas | Coerente com regressão de reuso. |
+| M8 | Competência/declaração | Coerente com regressão dessa mensagem. |
+| M9 | Modal aplica declaração | Coerente com regressão do formulário ou da porta. |
+
+Fonte das falhas: x_4_placar.txt:3–11. Correspondência exata de cada mudança mutante com a asserção que falhou [nao verificado].
+
+**FILA F6 — Certificação dos mutantes incompleta para conferência independente.** O mutante denominado M7 pelo construtor da dz2 restaura a exigência de disputa no template. Entretanto, no placar, M7 derruba os testes de reuso e M9 derruba o teste do modal. Os patches efetivamente executados e as mensagens de falha não foram fornecidos. x_2_construtor.md; x_4_placar.txt:9–11. [nao verificado]
+
+O placar informa controle verde de 277 testes, RED com oito falhas e todos os nove mutantes mortos. A volta informa 20.989 testes, zero vermelhos, zero fora da catraca e Ruff verde. x_4_placar.txt:1–11; x_5_volta.txt:1. Execuções e causas exatas das falhas [nao verificado]. [nao verificado]
+
+## 10. Juízes e desenho do retorno
+
+- **Segundo juiz:** o mapa registra o resultado da execução do escritor existente, sem redefinir K6, F6, C6 ou C7. app/chamados/services/materializacao.py:1692,2213,2258.
+- **Derivação paralela:** a distinção criação/reaproveitamento usa `criada_neste_toque`, emitida pelo chokepoint. app/ponto/registro_batida.py:226; app/chamados/services/materializacao.py:1692.
+- **Dois significados:** `ok` a
+
+[truncado em 20000 de 25117 caracteres]
+
+## 20/12 11:46 · sessao f0c9c057fb28 · AVISO-ABONO-EM-DIA-TRABALHADO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 2 | proximo: tratar as respostas JSON de erro e preservar o retorno do lote | onde: app/templates/ponto/ausencias.html:314
+
+## 1. Os bloqueios de x_8
+
+**B1 — RESOLVIDO.** Refiz o contraexemplo do terceiro atestado da competência.
+
+- Sem batida, o terceiro lançamento produz o alerta médico e uma linha de recusa do tipo `aviso`.
+- Com batida apurável, produz o mesmo alerta médico, acrescenta o aviso de abono à tela e grava exatamente uma linha com o motivo anterior.
+- O motivo é capturado antes de acrescentar o aviso de abono. O envelope respeita a lista explícita de recusas.
+
+(`app/ponto/views.py:2605-2624`, `app/core/respostas.py:158-160`)
+
+**B2 — RESOLVIDO no cenário definido pelo brief.** Refiz o contraexemplo do lote A, B, C.
+
+1. A é aprovada e sua transação termina.
+2. B é aprovada dentro do atomic, mas a consulta do aviso levanta `RuntimeError`. B sofre rollback.
+3. C permanece pendente, pois a exceção interrompe o lote.
+4. Recebendo HTTP 500 em HTML, o JavaScript entra no tratador de falha, apresenta o aviso de possível gravação parcial e solicita a recarga.
+
+(`app/ponto/views.py:2385-2398`, `app/templates/ponto/ausencias.html:314-332`, `app/ponto/tests/test_aviso_abono_portas_f2.py:311-329`)
+
+A ocorrência dessa exceção técnica em produção é [nao verificado].
+
+## 2. As quatro combinações de `lancar_ausencia`
+
+Para a tabela, S significa `Ausencia lancada para <nome>.`, A representa o conjunto dos alertas anteriores e B representa o texto informativo do abono.
+
+| Alerta anterior | Aviso de abono | Main | Código novo | Linhas de recusa main → novo |
+|---|---|---|---|---|
+| Não | Não | Sucesso, S | Sucesso, S | 0 → 0 |
+| Não | Sim | Sucesso, S | Sucesso, S + B | 0 → 0 |
+| Sim | Não | Aviso, S + A | Aviso, S + A | 1 → 1, motivo S + A |
+| Sim | Sim | Aviso, S + A | Aviso, S + A + B | 1 → 1, motivo S + A |
+
+Comparação com a main pelo hunk fornecido de `app/ponto/views.py:2601` e código novo em `app/ponto/views.py:2616-2624`. A semântica das recusas está em `app/core/respostas.py:154-160`.
+
+Mesmo quando existem dois alertas anteriores, a lista explícita contém uma única recusa, com os dois motivos concatenados, preservando o comportamento da main. (`app/ponto/views.py:2598-2624`)
+
+Para os leitores das linhas:
+
+- Porta, usuário, objeto, tipo e motivo têm a mesma origem. `colab` e `dia` continuam ausentes neste lançamento específico. (`app/core/recusa_critica.py:70-85`)
+- O parser continua recebendo o mesmo formato. A contagem por usuário, porta e data local da linha permanece equivalente. (`app/core/recusa_critica.py:45-49`, `:108-123`)
+- O consumidor específico do Resolver continua filtrando sua própria porta. (`app/core/recusa_critica.py:126-130`, `app/api/views_mensageria.py:1886`)
+
+A igualdade dos registros efetivamente produzidos em produção é [nao verificado].
+
+## 3. Respostas das três ações em lote
+
+### Comportamento da tela
+
+| Resultado do pedido | Aprovar | Rejeitar | Cancelar |
+|---|---|---|---|
+| HTTP 500 HTML | Toast de falha, recarga em 900 ms | Igual | Igual |
+| HTTP 403 HTML | Toast de falha, recarga em 900 ms | Igual | Igual |
+| HTTP 403 JSON da própria view | Toast de erro sem o texto da recusa, recarga | Igual | Recarga imediata, sem mensagem |
+| Redirecionamento ao login com HTML | Toast de falha, tentativa de recarga | Igual | Igual |
+| POST interrompido pela rede | Toast de falha, tentativa de recarga | Igual | Igual |
+| JSON normal com `ok=false` | Toast de erro com `msg`, recarga | Igual | Recarga imediata, sem mensagem |
+| JSON normal com `ok=true` | Toast de sucesso com `msg`, recarga | Igual | Recarga imediata |
+
+Fontes: `app/ponto/views.py:2359-2487`, `app/templates/ponto/ausencias.html:284-345`, `app/templates/core/_dialogo.html:26-45`, `:245`.
+
+A barra da tela possui botões de aprovação e cancelamento. O RED chama diretamente a função de rejeição, que existe nesse template. (`app/templates/ponto/ausencias.html:117-124`, `:336`, `app/ponto/tests/test_aviso_abono_portas_f2.py:550-552`)
+
+### O que fica gravado
+
+- **Aprovação:** cada item concluído permanece aprovado. Exceção dentro do atomic novo desfaz o item corrente. (`app/ponto/views.py:2385-2398`)
+- **Rejeição:** cada item concluído permanece rejeitado, com o motivo acrescentado à descrição quando fornecido. A decisão é atômica por item. (`app/ponto/views.py:2427-2439`, `app/ponto/services/ausencia.py:1235-1282`)
+- **Cancelamento:** cada item concluído fica rejeitado, preservando o documento, com descrição e carimbos da decisão. Uma exceção posterior ao término de `decidir` pode encontrar o item corrente já gravado. (`app/ponto/views.py:2461-2479`, `app/ponto/services/ausencia.py:1285-1328`)
+- **403 produzido pelo gate de permissão, CSRF recusado ou autenticação interceptada antes da view:** nenhum item do pedido é decidido. (`app/ponto/views.py:2360-2364`, `:2415-2418`, `:2455-2457`, `app/core/views.py:1210-1219`, `app/config/settings/base.py:59-60`)
+- **Falha de rede ou HTTP 500 genérico:** o código da tela desconhece quantos itens chegaram a ser processados. A mensagem de possível gravação parcial é adequada a essa incerteza. (`app/templates/ponto/ausencias.html:320-321`)
+
+### B3 — BLOQUEIA — Respostas JSON de erro ficam sem comunicação utilizável
+
+Há produtor real de um JSON que o tratador não sabe apresentar.
+
+**Contraexemplo 1:** usuário com `ver_ausencias`, sem `editar_ausencias`, abre a lista, seleciona uma ausência e pede aprovação. A lista possui gate de visualização separado e oferece checkbox e botão de aprovação. (`app/ponto/views.py:2065-2070`, `:2185-2189`, `app/templates/ponto/ausencias.html:117-124`, `:151`)
+
+A view devolve HTTP 403 com:
+
+```json
+{"ok": false, "erro": "Acesso negado."}
+```
+
+(`app/ponto/views.py:2360-2362`)
+
+O middleware acrescenta `mensagem`, enquanto o tratador lê exclusivamente `msg`. O toast recebe `undefined` e o estado persistido também fica sem texto utilizável. Após a recarga, a condição `lote.msg` impede sua exibição. (`app/core/middleware.py:18-41`, `app/templates/ponto/ausencias.html:314-317`, `:212-216`)
+
+A mesma resposta é produzida pelas portas de rejeição e cancelamento. As permissões podem ser alteradas pela porta administrativa real. (`app/ponto/views.py:2415-2418`, `:2455-2457`, `app/core/views_quadro.py:43-45`)
+
+**Contraexemplo 2:** selecionar A e B para cancelamento, com A válida e B já rejeitada por outra operação. A é cancelada e o servidor devolve `ok=false`, `canceladas=1`, `falhas=1`. O texto explica a falha parcial, mas o JavaScript descarta a resposta inteira e recarrega silenciosamente. (`app/ponto/views.py:2460-2487`, `app/templates/ponto/ausencias.html:292`)
+
+Os dois caminhos já apresentavam essa deficiência na main, conforme os hunks de `app/templates/ponto/ausencias.html:283` e `:313` em x_1. Classifico o conjunto como um bloqueio novo no laudo pelo critério de bug demonstrável com produtor em porta real. O brief específico de B2 cobre HTML e falha de rede. A ocorrência concreta dessas recusas em produção é [nao verificado].
+
+### FILA 1 — O tratador de falha não cobre exceções do próprio tratador de sucesso
+
+O segundo argumento de `.then(toastLoteERecarregar, falhaLoteERecarregar)` trata a rejeição da promessa anterior. Uma exceção levantada dentro de `toastLoteERecarregar` produz outra promessa rejeitada, sem tratamento posterior. (`app/templates/ponto/ausencias.html:314-332`, `:345`)
+
+**Contraexemplo:** receber JSON válido contendo `null`. A leitura de `d.msg` levanta antes do agendamento da recarga. Uma exceção de `history.replaceState` também interromperia o caminho antes de `setTimeout`. As três views normais devolvem objetos JSON, de modo que produtor real de `null` ou ocorrência da exceção do navegador em produção é [nao verificado]. (`app/ponto/views.py:2410`, `:2444`, `:2486`, `app/templates/ponto/ausencias.html:314-317`)
+
+### FILA 2 — A mensagem genérica pressupõe que o GET seguinte será utilizável
+
+**Contraexemplo:** uma sessão de staff é invalidada por outro login. O POST pode receber HTML de login ou uma recusa CSRF. O toast genérico aparece, mas a recarga da lista pode levar ao dashboard e depois ao login. Nesse caso, o lote foi barrado antes de decidir qualquer item e a lista ainda não está disponível para conferência. (`app/core/signals.py:46-53`, `app/ponto/views.py:2185-2189`, `app/core/views.py:137-138`, `:1210-1219`, `app/templates/ponto/ausencias.html:320-321`)
+
+Com a rede inteiramente indisponível, o service worker tenta a navegação pela rede e recorre ao cache ou a um erro de rede. Portanto, chamar `location.reload()` não garante uma lista atualizada. (`app/static/sw.js:28-49`)
+
+O texto genérico atende ao D2 do brief, mas sua instrução de conferir a lista depende de autenticação e conectividade. A apresentação efetiva nesses cenários é [nao verificado].
+
+## 4. Recarga e histórico
+
+No caminho normal de aprovação, rejeição e falha tratada:
+
+1. O toast imediato é apresentado.
+2. `history.replaceState` grava `ausenciaLote` na entrada corrente.
+3. O GET posterior carrega o template.
+4. O `DOMContentLoaded` apaga a chave antes de apresentar o toast recuperado.
+
+Assim, há duas apresentações durante o fluxo completo, uma imediata e uma após a recarga. A apresentação recuperada acontece uma vez por estado consumido. (`app/templates/ponto/ausencias.html:204-216`, `:314-321`)
+
+O estado `ausenciaEditada` é consumido separadamente, e o deep-link `_abrir_volta` continua sendo interpretado. (`app/templates/ponto/ausencias.html:205-221`)
+
+`replaceState` opera na entrada corrente do histórico. Depois do consumo, voltar a uma entrada já processada não encontra `ausenciaLote` para reapresentar. Para documentos restaurados pelo BFCache, existe ainda o `pageshow` que solicita nova recarga. (`app/templates/ponto/ausencias.html:214-216`, `app/static/pwa.js:431`, `app/templates/base.html:20`)
+
+O smoke testa a chave consumida e a recarga. Ele desabilita `pwa.js` e não executa uma navegação de ida e volta pelo histórico. Restauração efetiva pelo navegador, inclusive após redirecionamento ao login, [nao verificado]. (`app/ponto/tests/test_aviso_abono_portas_f2.py:468-487`, `:551-569`)
+
+## 5. Escritores, origens e leitores
+
+### Dados persistidos
+
+| Campo ou valor | Escritor ou origem | Leitores relevantes |
+|---|---|---|
+| `status` | `criar_ausencia` e `mudar_estado` | Gate, decisões, aviso. `app/ponto/services/ausencia.py:627-631`, `:1158-1177`, `:262` |
+| `tipo`, `data`, `data_fim`, `dias_corridos`, `minutos` | Criação, edição e derivação do modelo | Cobertura, aviso, folha e auditoria. `app/ponto/services/ausencia.py:627`, `:803-824`, `:275`, `app/ponto/models.py:883-929` |
+| `efeito`, `fim`, `medico` | Cadastro de `TipoAusencia` | Catálogo vigente, aviso e alerta médico. `app/ponto/views_tipos_ausencia.py:72-86`, `app/ponto/services/ausencia.py:1987`, `:268`, `app/ponto/models.py:855`, `app/ponto/services/alertas_ausencia.py:48` |
+| `colaborador`, `colaborador_id`, `nome` | Criação da ausência e cadastro do colaborador | Consulta de batidas, agrupamento por colaborador, texto. `app/ponto/services/ausencia.py:627`, `:276`, `app/colaboradores/services/colaborador.py:126`, `app/ponto/views.py:2390`, `:2409` |
+| `timestamp`, `tipo`, `aprovada`, `retratada_em` da batida | `registrar_batida`, triagem e retratação | Universo apurável e pareamento. `app/ponto/registro_batida.py:221`, `:398`, `app/ponto/services/triagem_batida.py:725`, `app/ponto/turnos.py:2992-3025` |
+| `data_turno` | Geometria do turno | `batidas_do_dia_turno`. `app/ponto/turnos.py:330`, `:1177`, `:3436` |
+| `situacao` | Porta de cadastro do colaborador | Lançamento INSS. `app/colaboradores/services/colaborador.py:126`, `app/ponto/views.py:2579`, `:2601` |
+| `documento`, `documento_referencia` | Criação, anexação, reabertura e vínculo legado | Gate, limpeza e grupo de irmãos. `app/ponto/services/ausencia.py:635`, `:1190`, `:1525`, `:921`, `app/ponto/views.py:2589`, `:2797-2800` |
+| `hora_ini`, `hora_fim`, `aprovado_por`, `aprovada_em`, `descricao` | `decidir` e `_decidir_no_ato` | Período aprovado, trilha, fechamento. `app/ponto/services/ausencia.py:1278-1328` |
+| `_antes_do_ato` | Escritor edita ou cancela | Auditoria da view. `app/ponto/services/ausencia.py:803`, `:1272`, `app/ponto/views.py:2476`, `:3015` |
+
+### Valores transitórios
+
+| Valor | Produtor | Consumidor |
+|---|---|---|
+| `ids`, `motivo` | Seleção da tela e pergunta de rejeição | Views dos lotes. `app/templates/ponto/ausencias.html:310-345`, `app/ponto/views.py:2366`, `:2421-2422`, `:2459` |
+| `ok`, contadores, `msg` | Views dos lotes | Tratadores JavaScript. `app/ponto/views.py:2410`, `:2444`, `:2486`, `app/templates/ponto/ausencias.html:314` |
+| `_avisos`, `_recusas`, `tipo` | Lançamento | Envelope e logger. `app/ponto/views.py:2616-2624`, `app/core/respostas.py:158-160` |
+| `datas_aviso_abono` | Serviço do veredito | Agregação da view. `app/ponto/services/veredito_celula.py:540-546`, `app/ponto/views.py:3615`, `:3643` |
+| `ausenciaLote` | Tratador JavaScript | Consumidor no DOMContentLoaded. `app/templates/ponto/ausencias.html:316`, `:212-216` |
+
+Todos os retornos antecipados do serviço do Resolver sem a chave nova possuem `ok=False`. A view acessa a chave dentro do ramo de sucesso. O outro consumidor localizado, `_escrever_falta`, lê `ok` e `erros`. (`app/ponto/services/veredito_celula.py:364`, `:376`, `:383`, `:403`, `:409`, `:470`, `:480`, `:505`, `:515`, `:523`, `:545`, `app/ponto/views.py:3613-3615`, `app/ponto/services/declarar_dia.py:213-218`)
+
+### Significado de dia
+
+Existem três eixos distintos, preservados no código.
+
+- **Aviso de abono:** dia da jornada. Entrada em D às 19h e saída em D+1 às 07h identificam o mesmo turno de D. (`app/ponto/services/ausencia.py:275-276`, `app/ponto/turnos.py:3416-3444`, `app/ponto/tests/test_aviso_abono_portas_f2.py:163-174`)
+- **Alerta médico:** datas da cobertura da ausência dentro da competência da empresa. (`app/ponto/services/alertas_ausencia.py:36-54`, `app/ponto/janelas.py:72-75`)
+- **Contador de recusas:** data local da linha de log, representando o dia da tentativa. (`app/core/recusa_critica.py:108-123`)
+
+Não identifiquei troca desses significados pela fatia.
+
+## 6. REDs e mutantes
+
+### Estados montados pelos REDs
+
+| RED em `app/ponto/tests/test_aviso_abono_portas_f2.py` | Conferência do produtor |
+|---|---|
+| `:116` — pendentes, retratadas e reabertura | Batida pendente tem produtor real na triagem. A fixture de retratação possui a limitação já registrada na FILA 3 de x_8. `app/ponto/services/triagem_batida.py:725`, `app/ponto/registro_batida.py:398` |
+| `:138` — coexistência médico/abono | O terceiro atestado aprovado pode nascer pelo lançamento administrativo. `app/ponto/views.py:2562-2569` |
+| `:163` — turno noturno | O escritor recebe os timestamps de entrada e saída, e o juiz os atribui ao turno. `app/ponto/registro_batida.py:221`, `app/ponto/turnos.py:3416` |
+| `:176` — fim aberto ou fechado | A duração do tipo é configurável pela porta real do cadastro. `app/ponto/views_tipos_ausencia.py:72-86` |
+| `:196` — rollback com anexo | POST real de lançamento. O mock injeta falha após a persistência inicial. `app/ponto/views.py:2562-2589` |
+| `:219`, `:239` — irmãos e rollback | Porta real de aprovação com grupo legado montado por ORM, limitação registrada na FILA 3 de x_8. `app/ponto/views.py:2797-2814` |
+| `:261`, `:311` — lote e rollback corrente | POST real com pendências artificiais, abrangidas pela FILA 3 de x_8. `app/ponto/services/ausencia.py:1096-1104` |
+| `:338`, `:354`, `:364` — edição | Porta real modifica tipo, período e minutos, e inclui trilha no atomic. `app/ponto/views.py:3004-3022` |
+| `:389`, `:399` — período parcial | Ausência aprovada por minutos tem produtor administrativo. `app/ponto/views.py:2562-2569`, `:2860-2865` |
+| `:430`, `:443` — Resolver | O cenário usa células que o gerador pode produzir, POST real, deduplicação e recusa pela porta de ausências. `app/ponto/portas/celula.py:1468`, `app/ponto/views.py:3610-3618`, `app/ponto/services/veredito_celula.py:506-515` |
+| `:475` — sobrevivência do toast | GET e POST reais do cliente Django. O Chromium recebe a resposta do POST por interceptação. `app/ponto/tests/test_aviso_abono_portas_f2.py:475-487`, `:547` |
+| `:489`, `:492` — HTTP 500 e rede | HTML 500 fabricado e POST efetivamente recusado pela interceptação Chromium. O GET posterior é servido com HTML fornecido pelo teste. `app/ponto/tests/test_aviso_abono_portas_f2.py:541-546`, `:575-579`, `app/core/tests/smoke_feriado_chromium.js:181-203` |
+
+O teste de composição adicional simula o resultado do juiz e verifica a união das datas e a ausência de recusas. Sua finalidade é testar a composição do retorno. (`app/ponto/tests/test_resolver_passa_na_frente.py:548-560`)
+
+Os REDs novos de navegador provam a recuperação diante de falha do POST, com GET posterior disponível. Falha simultânea do POST e do GET, sessão expirada, 403 JSON e restauração pelo histórico são [nao verificado].
+
+### Mordida dos mutantes de g3
+
+Avaliei os patches fornecidos em x_2 contra as asserções e os resultados de x_4.
+
+| Mutante | Motivo da morte esperado pela leitura | Placar |
+|---|---|---|
+| M1 | Com batida, muda o tipo para sucesso e viola `self.toast(..., tipo='aviso')`. A recusa explícita ainda existe nesse mutante. `app/ponto/tests/test_aviso_abono_portas_f2.py:151` | 1 falha, `x_4_placar.txt:3` |
+| M2 | O motivo vazio recai no `msg` completo, contaminando a linha com B. A comparação exata do logger detecta. `app/core/respostas.py:159`, `app/ponto/tests/test_aviso_abono_portas_f2.py:156-160` | 1 falha, `x_4_placar.txt:4` |
+| M3 | Abono isolado cria recusa explícita indevida. O mock exige zero chamadas. `app/ponto/tests/test_aviso_abono_portas_f2.py:124-127` | 1 falha, `x_4_placar.txt:5` |
+| M4 | Retira a recuperação de aprovação. Os dois cenários perdem toast e recarga. `app/ponto/tests/test_aviso_abono_portas_f2.py:495-508` | 2 falhas, `x_4_placar.txt:6` |
+| M5 | Mesmo defeito na rejeição. `app/ponto/tests/test_aviso_abono_portas_f2.py:498-508` | 2 falhas, `x_4_placar.txt:7` |
+| M6 | Mesmo defeito no cancelamento. `app/ponto/tests/test_aviso_abono_portas_f2.py:498-508` | 2 falhas, `x_4_placar.txt:8` |
+| M7 | Preserva apenas o toast imediato. Falha a exigência do documento recarregado nas três ações e nos dois cenários. `app/ponto/tests/test_aviso_abono_portas_f2.py:502-508` | 6 falhas, `x_4_placar.txt:9` |
+
+As quantidades e nomes das falhas correspondem às mordidas esperadas. A asserção ou erro exato atingido em cada execução é [nao verificado], pois o placar não contém tracebacks.
+
+O controle registra 61 testes verdes. O RED registra sete falhas nos cenários médico e de navegador. (`x_4_placar.txt:1-2`) [nao verificado]
+
+## 7. Classes de reprovação anteriores
+
+| Classe | Resultado |
+|---|---|
+| Segundo juiz | O diff chama o juiz existente de abono com batidas, que consulta o catálogo e a geometria de turno. `app/ponto/services/ausencia.py:260-276` |
+| Segundo escritor | As decisões continuam passando por `decidir` e `mudar_estado`. A edição continua passando por `editar_ausencia_registro`. `app/ponto/views.py:86-90`, `:3004`, `app/ponto/services/ausencia.py:1132`, `:1236` |
+| Relógio fora da borda | O teto de ausência aberta continua dependente de `timezone.localdate()` no juiz existente. Um lote atravessando a meia-noite pode consultar tetos distintos. Consequência concreta em produção [nao verificado]. `app/ponto/services/ausencia.py:273` |
+| Derivação paralela | A view agrega as datas já decididas pelo juiz. O conjunto do Resolver e o agrupamento por colaborador do lote não refazem o julgamento. `app/ponto/views.py:2388-2394`, `:3615`, `:3643` |
+| Selo sem mordida | Os sete mutantes apresentam resultado diferencial compatível. Permanecem as limitações de fixtures e a falta de traceback descritas acima. `x_4_placar.txt:3-9` |
+| Ordem de trava | Os atomics novos envolvem as portas anteriores. `_abrir_ato` conserva a aquisição dos donos e a releitura da ausência sob
+
+[truncado em 20000 de 21633 caracteres]
 
 ## 20/12 11:45 · sessao b213a5b53650 · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
 
@@ -1589,275 +2010,4 @@ Nenhum produtor real sem proteção identificado. Incidência e dinheiro errado 
 - **3.7 — NÃO ABRE, pergunta 2.** A sonda terminou sem registrar casos de folga regularizada ou vínculo ausente. A lista consulta o vínculo e o defeito atuais (`app/escala/services/cadastro_realidade.py:672-694`), enquanto a gaveta lê os avisos gravados (`app/folha/retrato_folha.py:1122-1128`). Dinheiro errado [nao verificado].
 - **3.4 e 3.5 — FALTA MEDIDA, pergunta 2.** No anexo x_4, `coexistencia()` cria grupos como `defaultdict(set)`, mas `registrar()` recebe um grupo e tenta indexá-lo por competência. O conserto é usar `defaultdict(lambda: defaultdict(set))`, como em `folga_regularizada()`. A sonda já chama os leitores reais. A coexistência de assinaturas possui causas distintas e o código unifica seus donos (`app/escala/services/cadastro_realidade.py:1285-1348`). A A11 agregada permanece deliberadamente quando a lavra antiga não identifica vínculo e mês (`app/escala/services/cadastro_realidade.py:1220-1232`). A duplicidade efetivamente incorreta permanece [nao verificado].
 
-## 20/12 10:33 · sessao c432481cd083 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: achado 0 | proximo: Code executar REDs, mutantes e suite, depois opus conferir diff | onde: bin/tests/test_registro_job.sh:963
-
-Construção entregue nos 12 arquivos previstos no brief.
-
-O [r.md completo](</tmp/tmp.n4r1hOY5gB/r.md>) contém a tabela D1–D8 e E1–E10, os 24 REDs individualizados, as trocas literais dos mutantes e a conferência das âncoras.
-
-## Principais REDs e mutantes
-
-| RED | Regra | Mutação proposta |
-|---|---|---|
-| R13 | Devolução da vez antes da publicação | Trocar `_BRF="${_RCF}.bruto"` por `_BRF="$_RCF"`. `bin/suite.sh:978` |
-| R16 | Recibo identifica a própria tentativa | Apagar `env.pop(ID_ENV, None)`. `bin/registro_job.py:598` |
-| R17 | Obra e árvore declaradas | Trocar `--sha "${SHA_RUN:-}"` por `--sha ""`. `bin/suite.sh:69` |
-| R19 | Exec recusado tem bruto null | Trocar `if falha == b'E':` por `if False:`. `bin/registro_job.py:694` |
-| R20 | Preservação do bruto anterior à tradução | Trocar `_JOB_BRUTO=$_HOST_BRUTO` por `_JOB_BRUTO=$_host_rc`. `bin/volta_intermediaria.sh:65` |
-| R21 | Escrita após devolução da sombra | Trocar `exec 8>&-` por `:`. `bin/sombra.sh:620` |
-| R22 | Descendente vivo conserva a posse | Trocar `exec 8>&-` por `flock -u 8; exec 8>&-`. `bin/sombra.sh:620` |
-| R23 | Repasse dos três sinais | Trocar `pkill "-$_S" -P` por `pkill -TERM -P`. `bin/suite.sh:994` |
-| R24 | Reinício do bruto a cada pedido | Retirar `_JOB_BRUTO=''` da inicialização da tentativa. `bin/suite.sh:724` |
-
-**Conferência realizada:** `bash -n`, sintaxe Python por AST, `git diff --check` e igualdade byte a byte dos três selos de D6.
-
-Execução dos REDs, mutantes, suite e efeito em produção [nao verificado], conforme o rito solicitado. A certificação permanece com o Code e o opus. [nao verificado]
-
-## 20/12 10:29 · sessao 1713fbd32212 · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
-
-RESUMO: achado | proximo: conferir as entradas das duas donas apos o pouso e abrir o construtor da fatia | onde: app/docs/CORTES.md:855
-
-# FOLGA-TRABALHADA-RESOLVE — contrato da fatia
-
-**DECIDIDO PELA LEI L-001/L-002/L-007/L-099 e CORTES.md:744,855: redesenhar pelas autoridades existentes, com a nova ação exclusivamente avulsa | contestavel**
-
-A obra supera a ENTRADA-DE-OBRA. O sistema atualmente recusa `trabalhou` em folga, e a medida identifica 70 dias de 40 colaboradores, com repercussão financeira potencial nas cinco competências. `app/ponto/services/veredito_celula.py:400-401`, `x_2_medida.txt:23,73-77`, `CLAUDE.md:233-238`.
-
-As referências aos anexos usam a numeração das linhas a partir do início de seu conteúdo fornecido. A identidade Git da cópia está [nao verificado].
-
-## 1. Conferência da medida
-
-### Fase A — universo atingido
-
-| Competência | Folgas com par fora da ordem | Sem decisão humana | Protegidas | Proteção indeterminada |
-|---|---:|---:|---:|---:|
-| 08/2026 | 25 dias | 24 dias / 14 colabs | 25 | 0 |
-| 09/2026 | 17 dias | 17 dias / 12 colabs | 17 | 0 |
-| 10/2026 | 16 dias | 16 dias / 12 colabs | 0 | 1 |
-| 11/2026 | 8 dias | 8 dias / 6 colabs | 0 | 0 |
-| 12/2026 | 7 dias | 5 dias / 5 colabs | 0 | 0 |
-
-Fontes por competência: `x_2_medida.txt:5,9,13,17,21`.
-
-- A varredura encontrou 1.764 folgas com batida em 359 colaboradores. Dos 73 dias com par fora da ordem, 70 estavam sem decisão humana, envolvendo **40 colaboradores distintos**. `x_2_medida.txt:23`.
-- Todos os 73 dias estavam lavrados. A coluna `sem_veredito` registra ausência de lavratura, enquanto `sem_veredito_humano` identifica ausência de decisão humana. O predicado exato usado pela sonda para classificar a autoria está [nao verificado]. `x_2_medida.txt:5,9,13,17,21`.
-- Existem duas inversões intocáveis em setembro e duas em dezembro. Setembro tem os 17 dias entregues. Agosto tem os 25 trancados. A interseção individual dos estados com os 70 dias-alvo está [nao verificado]. `x_2_medida.txt:5,9,21`.
-
-### Fase B — significado das colunas
-
-| Coluna | Significado |
-|---|---|
-| `min_gravado` | Minutos da fotografia persistida do fechamento. |
-| `min_devido_atual` | Minutos derivados dos fatos atuais. |
-| `min_devido_ordenado` | Minutos da hipótese com os tipos das batidas-alvo ordenados. |
-| `delta_atual_gravado` | Devido atual menos gravado. |
-| `delta_ordenado_gravado` | Devido ordenado menos gravado. |
-| `delta_ordenado_atual` | Efeito incremental da ordenação simulada. |
-| `delta_abs_*` | Soma das diferenças individuais em módulo, expondo compensações ocultas pelo saldo líquido. |
-| `colabs_comparados` | Colaboradores efetivamente comparados naquele agrupamento. |
-| `colabs_delta_*` | Colaboradores com diferença na comparação indicada. |
-| `colabs_entregues_delta_*` | Subconjunto com diferença e competência entregue. |
-
-As identidades aritméticas conferem com os registros apresentados. As portas financeiras correspondentes são `valores_do_gravado`, `recalcular_fechamento_mes` com `calcular_devido=True` e `apurar_por_fatia`. A implementação da sonda de ordenação e seus argumentos efetivos estão [nao verificado]. `x_2_medida.txt:29-77`, `app/ponto/portas/regen_exportada.py:77-84`, `app/ponto/services/fechamento.py:167-231,648-676`.
-
-### Efeito nas horas trabalhadas
-
-Valores em minutos.
-
-| Comp. | Gravado | Atual | Ordenado | Ordenado − atual | Diferença absoluta | Colabs afetados | Entregues afetados |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 08 | 241.126,8 | 272.550,6 | 279.273,6 | +6.723,0 | 6.723,0 | 8 | 6 |
-| 09 | 265.234,8 | 293.502,0 | 297.300,6 | +3.798,6 | 3.798,6 | 7 | 7 |
-| 10 | 315.671,4 | 314.689,8 | 317.041,2 | +2.351,4 | 3.637,8 | 7 | 0 |
-| 11 | 298.932,6 | 298.932,6 | 299.474,4 | +541,8 | 541,8 | 1 | 0 |
-| 12 | 240.240,6 | 240.240,6 | 240.789,0 | +548,4 | 648,0 | 3 | 0 |
-
-Fonte: `x_2_medida.txt:73-77`.
-
-### Rubricas que mudam pela ordenação
-
-| Comp. | Empresa | Rubrica | Delta líquido (min) | Delta absoluto (min) | Colabs | Entregues |
-|---|---:|---:|---:|---:|---:|---:|
-| 08 | 2 | 25 | +540,0 | 640,8 | 4 | 4 |
-| 08 | 2 | 150 | +120,0 | 120,0 | 1 | 1 |
-| 08 | 2 | 200 | +1.306,2 | 1.407,0 | 5 | 5 |
-| 08 | 2 | 243 | −360,0 | 480,0 | 6 | 6 |
-| 08 | 3 | 243 | +120,0 | 120,0 | 1 | 0 |
-| 09 | 2 | 243 | +10,8 | 130,8 | 3 | 3 |
-| 09 | 3 | 243 | −60,0 | 60,0 | 1 | 1 |
-| 10 | 2 | 25 | −94,8 | 216,0 | 3 | 0 |
-| 10 | 2 | 200 | +129,0 | 129,0 | 2 | 0 |
-| 10 | 2 | 243 | −180,0 | 300,0 | 5 | 0 |
-| 10 | 3 | 200 | +126,6 | 126,6 | 1 | 0 |
-| 10 | 3 | 243 | −120,0 | 120,0 | 2 | 0 |
-| 11 | 2 | 200 | +249,0 | 255,0 | 3 | 0 |
-| 11 | 2 | 243 | −120,0 | 120,0 | 2 | 0 |
-| 11 | 3 | 200 | +98,4 | 98,4 | 1 | 0 |
-| 11 | 3 | 243 | −180,0 | 180,0 | 1 | 0 |
-| 12 | 2 | 243 | −49,8 | 49,8 | 1 | 0 |
-| 12 | 3 | 200 | −49,2 | 49,2 | 1 | 0 |
-
-Fonte: `x_2_medida.txt:29-72`.
-
-A rubrica 25 corresponde ao adicional noturno. A 150 está associada à HE50, a 200 à HE100 e à folga trabalhada, e a 243 à intrajornada. O cadastro efetivo de rubricas pode variar por empresa mediante a autoridade `_rubricas_map`. `app/folha/export.py:437-466,1154-1161`, `app/ponto/models.py:1015-1025`.
-
-A rubrica 8069 apresenta diferenças entre gravado e devido, mas sua coluna `delta_ordenado_atual` é zero nas cinco competências. É um controle importante para distinguir a divergência anterior do efeito específico desta obra. `x_2_medida.txt:29-72`, `app/folha/export.py:400-416`.
-
-Os identificadores individuais dos colaboradores afetados e a união dos colaboradores entre rubricas estão [nao verificado]. As contagens por rubrica podem conter o mesmo colaborador.
-
-**Conclusão financeira.** Há repercussão potencial por rubrica em competências entregues de agosto e setembro. O valor efetivamente pago, importado no Domínio ou devido em reais está [nao verificado]. A medida é suficiente para dimensionar a obra pela L-114. `x_2_medida.txt:29-47`, `app/docs/LEIS.md:159`.
-
-### Os três `FechamentoSemResposta`
-
-| Comp. | Tentadas | Comparadas | Sem gravado | Sem comparação | Dias-alvo medidos |
-|---|---:|---:|---:|---:|---:|
-| 08 | 40 | 37 | 3 | 3 | 24/24 |
-| 09 | 40 | 38 | 1 | 2 | 17/17 |
-| 10 | 40 | 37 | 3 | 3 | 16/16 |
-| 11 | 40 | 36 | 4 | 4 | 8/8 |
-| 12 | 40 | 33 | 5 | 7 | 5/5 |
-| **Total** | **200** | **181** | **16** | **19** | **70/70** |
-
-Fonte: `x_2_medida.txt:24-28`.
-
-O encerramento registra três falhas em `B_financeiro`, com zero erros internos e zero exceções observadas do motor. A diferença entre 19 unidades sem comparação e 16 sem gravado é compatível com essas três falhas. A atribuição exata aos meses e colaboradores está [nao verificado]. `x_2_medida.txt:78`.
-
-A porta financeira devolve um mapa por colaborador. Uma resposta pode faltar por ausência no universo, ausência de linha guardada, ausência de apuração ou falha capturada. A implementação da classe `FechamentoSemResposta` da sonda está [nao verificado]. Essas unidades devem permanecer indeterminadas na comparação financeira. `app/ponto/services/fechamento.py:746-767,1561-1569,1606-1609,2166-2174`.
-
-## 2. Destino dos cinco bloqueios
-
-| Bloqueio | Entrada da autoridade existente | O que sobra para a fatia | Desaparece pelo pouso? | [nao verificado]
-|---|---|---|---|
-| **B1 — ordem das travas** | `travar_entrega`, `exigir_entrega_travada` e o padrão Empresa → Colaborador → Batidas. `app/folha/export.py:599-665`, `app/ponto/services/par_relampago_na_lista.py:172-188`. | Consumir a entrada coordenada da dona, relendo empresa e jurisdição. A declaração de folga precisa compartilhar essa ordenação. `app/chamados/services/validacao.py:589-597`, `app/ponto/portas/celula.py:267-280`. | **Não demonstrado.** A cura da inversão permanece [nao verificado]. |
-| **B2 — aprovação/tranca concorrentes** | K6, F6, C20, K9 e a entrada contratada `competencia_ja_paga`. `app/folha/export.py:668-741`, `app/ponto/janelas.py:87-104`, `app/chamados/juizes.py:1092-1106`, `app/docs/BACKLOG.md:2546`. | Garantir que aprovação individual, lote, tranca e ato de correção compartilhem a serialização até o commit. `app/ponto/services/fechamento.py:1621-1661,1759-1811`. | **Não demonstrado.** Unificar o predicado de competência paga ainda exige provar a coordenação dos escritores. |
-| **B3 — FolgaDia × célula editada** | `grade_dia`, `folga_lancada_do_dia`, precedência A2 e status D4. `app/escala/utils.py:1228-1253`, `app/ponto/precedencia.py:244-271,416-471`, `app/ponto/status_dia.py:113-158`. | Usar a mesma natureza efetiva na oferta e no clique. Uma folga válida pode prevalecer sobre a célula de trabalho, conforme os testes existentes. `app/escala/tests/test_grade_folga_de_calendario_e_do_vinculo.py:70-104`. | **Não.** O vínculo entre oferta e ato pertence a esta fatia. |
-| **B4 — universos de paridade** | `batidas_apuraveis`, `dia_das_batidas` e `CargaDaJanela`. `app/ponto/turnos.py:2992-3054,3341-3361,3380-3383`. | Consumir o mesmo conjunto de PKs apuráveis, incluindo as órfãs atribuídas pelo juiz. A tela atualmente percorre as batidas dos turnos apresentados. `app/colaboradores/services/calendario.py:357-361,437-440,725-737`. | A dona resolve a entrada comum de atribuição. A igualdade da contagem ainda precisa do encaixe desta fatia. |
-| **B5 — promessa do lote** | POST avulso, formulário do Resolver e POST coletivo existentes. `app/ponto/views.py:3523,3564-3573`, `app/templates/ponto/partials/_veredito_dia.html:33-54`. | Dar a nova ação somente no avulso e recusar também sua execução mediante POST coletivo direto. | **Não.** A cura pertence integralmente a esta fatia. |
-
-A `DIA-DA-BATIDA-JUIZ-UNICO` também tem em andamento a atomicidade do Resolver, JAN2/JAN3. Sua homologação final permanece [nao verificado]. A fatia deve consumir essa entrega. `x_3_dia.md:1-7`, `app/docs/BACKLOG.md:1929`.
-
-**Condição de partida do construtor:** conferir particularmente B1 e B2 nas árvores resultantes dos pousos. Eventual saldo nessas autoridades deve ser curado na respectiva dona, pelo corte de entrada e laço por classe. `app/docs/CORTES.md:854-859`, `CLAUDE.md:163-167`.
-
-## 3. Menor desenho
-
-### Ato administrativo avulso
-
-1. O juiz existente `resolver_dia_oferecido` alimenta a oferta. Para folga efetiva com batidas apuráveis em quantidade par positiva, apresentar **“Trabalhou — as batidas valem na ordem”**. Preservar as demais ofertas existentes do Resolver. `app/docs/BACKLOG.md:1159`, `app/colaboradores/services/calendario.py:93-104,178-183`.
-
-2. No POST, a entrada transacional das donas relê natureza, vínculo, empresa, competência, universo apurável e jurisdição. A competência tem de ser obtida pela janela da empresa e pelo dia atribuído pelo juiz. `app/docs/LEIS.md:76-77,119`, `app/ponto/services/fechamento.py:1950-1981,2310-2331`.
-
-3. Em competência apta, ordenar cronologicamente as marcas pertencentes ao dia e aplicar `E,S,E,S...`. Chamar `flip_tipo` somente nas divergentes, com autor admin e motivo literal `folga trabalhada: tipos pela ordem, decisao do admin`. Preservar todas as PKs, horários e marcas retratadas. Recusar integralmente se for necessária a inversão de marca intocável. `app/docs/BACKLOG.md:1159`, `app/docs/PROMPTS.md:1666`, `app/ponto/services/flip_batida.py:10-61`, `app/ponto/services/veredito_celula.py:20,417-424`.
-
-4. Usar a geometria da dona para conferir a jornada corrigida e os dias vizinhos. A correção pode reorganizar os pares do dia-alvo, preservando a atribuição e a geometria dos dias estranhos ao ato. Conferir reclamantes, assinaturas de turnos e minutos, em conjunto com o mapa por PK. `app/ponto/turnos.py:3246-3278`, `app/docs/LEIS.md:119,124`.
-
-5. Lavrar pelo mesmo fio de `veredito_celula`, inclusive quando o par já estiver em ordem e faltar a decisão humana. Todos os flips, lavratura e efeitos financeiros autorizados pertencem à mesma unidade atômica. `app/ponto/services/veredito_celula.py:174-246,480-542`, `app/ponto/services/fechamento.py:2334-2357`, `app/docs/LEIS.md:65`.
-
-6. Preservar integralmente o comportamento do ramo de trabalho. A nova ação avulsa jamais poderá ser executada pelo POST coletivo, mesmo mediante uma lista de uma só data. `app/docs/BACKLOG.md:1159`, `app/ponto/views.py:3564-3573`.
-
-### Competência protegida
-
-As perguntas existentes têm escopos próprios.
-
-| Entrada | Pergunta respondida |
-|---|---|
-| K6 — `competencia_entregue` | Existe exportação vigente? |
-| F6 — `competencia_fechada` | O fechamento individual está aprovado ou exportado? |
-| C20 — `dia_da_pergunta_trancado` | O acervo da pergunta está trancado? |
-| K9 — `competencia_fechada_para_celula` | Há entrega ou holerite publicado que proteja a célula? | [nao verificado]
-| `competencia_ja_paga` | Autoridade contratada para entrega ou pagamento externo cadastrado. |
-
-`app/folha/export.py:668-741`, `app/ponto/janelas.py:87-104`, `app/chamados/juizes.py:1092-1106`, `app/docs/BACKLOG.md:2546`.
-
-Em competência entregue, fechada ou paga fora, a porta recusa com texto, preserva o gravado e encaminha o caso ao DP pela porta existente de Pauta. Exemplo de texto para o contrato:
-
-> Competência 09/2026 entregue. A correção das batidas foi encaminhada ao DP. O fechamento gravado foi preservado.
-
-A Pauta leva colaborador, dia, empresa, competência, motivo e os números gravado/devido quando disponíveis. O caso indeterminado deve ser identificado como tal. Repetição da recusa deve reaproveitar o encaminhamento existente. `app/pautas/services.py:113-123,175-212`, `app/chamados/services/fabrica_da_celula.py:253-287`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:198-222`.
-
-A recusa é específica deste ato administrativo. A L-113 disciplina o recálculo genérico fora da guarda, e a PARADA 2 protege intervenções no gravado exportado. `app/docs/LEIS.md:127,160-161`, `CLAUDE.md:189-203`.
-
-## 4. Arquivos, leitores, escritores e certificação
-
-### Arquivos da fatia
-
-| Arquivo | Alteração prevista |
-|---|---|
-| `app/ponto/services/veredito_celula.py:349-542` | Ramo da folga, consumo das entradas das donas e lavratura. |
-| `app/colaboradores/services/calendario.py:93-268` | Oferta pela natureza efetiva e pelo universo comum. |
-| `app/ponto/views.py:3514-3599` | Entrada avulsa, recusa no coletivo e resposta administrativa. |
-| `app/templates/ponto/partials/_veredito_dia.html:33-54` | Texto específico da nova ação. |
-| `app/templates/colaboradores/partials/_calendario_grade.html:154-160` | Excluir a nova ação da seleção coletiva. |
-| `app/ponto/tests/test_folga_trabalhada_resolve.py` | Novo módulo RED proposto, existência na cópia [nao verificado]. |
-
-### Autoridades consumidas
-
-- Alteração do tipo da batida por `flip_tipo`. `app/ponto/services/flip_batida.py:10-61`.
-- Ata pelo escritor canônico da célula. `app/escala/models.py:1979-1989`, `app/ponto/tests/test_selo_veredito_so_pela_porta.py:181-228`.
-- Atribuição e universo da batida pela dona DIA. `app/ponto/turnos.py:2992-3054`.
-- Competência, janela, travas e recálculo pela respectiva dona. `app/folha/export.py:599-741`, `app/ponto/services/fechamento.py:1950-1981,2310-2357`.
-- Encaminhamento ao DP por `pautas.services.escrever`. `app/pautas/services.py:175-212`.
-
-O censo de leitores precisa abranger especialmente a oferta avulsa, o atalho da competência corrente, a consulta plural e `tarefa_do_dia`, que consome a oferta. O atalho atual monta sua resposta com data, status e recusa de precedência. `app/colaboradores/services/calendario.py:186-268,897-901`, `app/chamados/services/tarefa_do_dia.py:758-774`.
-
-### Casos escritos pela regra antes do código
-
-| Caso | Resposta exigida | Fundamento |
-|---|---|---|
-| Folga com 08h E, 12h S, 13h S, 17h E | Dois flips, terceira e quarta marcas. Dois intervalos trabalhados somando 480 minutos, intervalo real de 60 minutos, previsto de folga zero. A decisão de HE segue sua autoridade própria. | `BACKLOG.md:1159`, `LEIS.md:65,117`, `PROMPTS.md:1666` |
-| Folga com E,S em ordem, sem decisão humana | Zero flips e veredito pelo fio existente. | `BACKLOG.md:1159` |
-| Folga com três apuráveis, sendo uma órfã | Recusa explicando quantidade ímpar. Oferta e ato usam as mesmas três PKs. | `LEIS.md:60,76`, `BACKLOG.md:1159` |
-| Duas apuráveis e uma retratada | Paridade dois. A retratada permanece íntegra e visível no universo cru. | `LEIS.md:76` |
-| Uma inversão necessária envolve marca manual ou aprovada | Recusa integral, com zero alterações do ato. | `PROMPTS.md:1666`, `app/ponto/services/veredito_celula.py:417-424` |
-| FolgaDia válida e célula editada para trabalho | Natureza efetiva conforme a precedência existente, igual na grade, oferta e clique. Controle oposto com calendário de vínculo alheio. | `app/escala/tests/test_grade_folga_de_calendario_e_do_vinculo.py:70-104` |
-| Turno atravessa meia-noite ou virada da competência | Pertence ao dia determinado pelo juiz. Conferir proteção de todas as competências envolvidas. | `LEIS.md:77,119` |
-| Correção absorveria uma batida do dia vizinho | Recusa integral, preservando a geometria alheia. | `LEIS.md:124`, `app/ponto/turnos.py:3246-3278` |
-| Declaração de folga concorrente | Ambas as portas observam a ordem global das travas. | `app/folha/export.py:599-665` |
-| Aprovação individual, coletiva ou tranca concorrente | Ordem serializável. Se a proteção vencer, recusa antes de qualquer flip. | `app/ponto/services/fechamento.py:1621-1661,1759-1811` |
-| Competência entregue, fechada ou paga fora | Texto de recusa, encaminhamento DP, batidas e gravado preservados. | `CLAUDE.md:189-203`, `BACKLOG.md:2546` |
-| Segundo flip falha ou lavratura falha | Rollback completo do ato. | `LEIS.md:65,124`, `x_3_dia.md:4-7` |
-| Repetição do clique | Nenhuma nova inversão, duplicação de decisão ou de encaminhamento DP. | `CLAUDE.md:39-43` |
-| POST coletivo com trabalho e folga, ou somente uma folga | A correção nova permanece exclusiva do ato avulso. | `app/ponto/views.py:3564-3573`, `app/templates/ponto/partials/_veredito_lote_barra.html:3-13` |
-| Trabalho incompleto | Comportamento anterior do Resolver preservado. | `BACKLOG.md:1159`, `app/ponto/tests/test_veredito_celula.py:52-74,113-125` |
-
-Nas referências abreviadas da tabela, `BACKLOG.md`, `LEIS.md` e `PROMPTS.md` pertencem a `app/docs/`.
-
-### Mutantes que os selos devem matar
-
-- Contar apenas as batidas exibidas, contar retratada ou aceitar ímpar.
-- Introduzir veto local exclusivamente por `CelulaDia.trabalha`.
-- Inverter marca intocável, alterar timestamp ou inserir uma batida.
-- Permitir que somente o primeiro flip seja confirmado.
-- Dispensar a releitura da competência sob trava ou desproteger a competência vizinha.
-- Ocultar o checkbox deixando o POST coletivo executar a nova ação.
-- Permitir respostas diferentes entre calendário e consulta plural.
-- Duplicar efeito na repetição e alterar o ramo de dia de trabalho.
-
-Contraexemplos e mutantes exigidos pelas L-002, L-007, L-025 e L-099 e pelo rito de revisão de mão única. `app/docs/LEIS.md:60,65,76,124`, `CLAUDE.md:22-29,171-174`.
-
-**PRONTO:** col502, dia 10/10, chamado #35892, resolvido em um clique na sombra, obedecidas as guardas da jurisdição. Os dados individuais atuais desse caso estão [nao verificado]. O aceite original permanece `app/docs/BACKLOG.md:1159`.
-
-### Linha do commit [nao verificado]
-
-```text
-LEI-AKITA: origem=veredito_celula/resolver_dia_oferecido, testemunha=grade_dia/A2/D4/dia_das_batidas/batidas_apuraveis/K6/F6/C20/K9/competencia_ja_paga, RED=test_folga_trabalhada_resolve, quem-mais-le=calendario_ofertas_plural/tarefa_do_dia/Resolver_avulso_e_lote, juizes novos=0, padrao=escritor unico
-```
-
-Linha proposta conforme `CLAUDE.md:58-65` e `app/docs/GLOSSARIO.md:12`. Sua realização deverá ser conferida no diff.
-
-## 5. Algum pedaço construível já?
-
-**Não há recorte funcional comprovadamente independente das duas donas.**
-
-A interseção conhecida está no Resolver, cuja atomicidade é objeto de JAN2/JAN3. `app/ponto/services/veredito_celula.py:480-542`, `x_3_dia.md:1-7`.
-
-Os demais candidatos a arquivos exclusivos são:
-
-- `app/templates/ponto/partials/_veredito_dia.html`
-- `app/templates/colaboradores/partials/_calendario_grade.html`
-- Novo `ap
-
-[truncado em 20000 de 21550 caracteres]
-
-_5598 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5600 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

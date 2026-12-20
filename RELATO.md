@@ -1333,6 +1333,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 11:39 colhido VINCULO-DE-HOJE-FORA-DO-CENSO verif_pr5/r.rc (11:39 rc=0): bloqueia 4, fila 7; as quatro recusas da pr5 conferem; abertos: praca mostrada sem gravacao confirmada, escolha perdida ao fechar e reabrir, volta pela aba Pendencias sem o recorte, destino depois de regularizar para quem nao ve o dashboard de gestao
 - 11:39 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: laco_pr5 (compara os laudos da pr3 e da pr5) -> Codex; sem construtor novo ate a decisao
 - 11:41 colhido AVISO-ABONO-EM-DIA-TRABALHADO recorte_g3/r.rc (11:40 rc=0): controle verde (61 testes), RED com 7 falhas e 7 mutantes mortos; verif_g3 no Codex
+- 11:46 colhido VINCULO-DE-HOJE-FORA-DO-CENSO laco_pr5/r.rc (11:45 rc=0): DECIDIDO PELA LEI CLAUDE.md:162-178 e CORTES.md:854-859: redesenhar so a gravacao da praca (uma operacao confirmada pelo servidor) e completar as duas voltas; a busca fica | contestavel
+- 11:46 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: construtor_pr6 -> Codex construtor, base pr5, 8 arquivos, nenhum em comum com obra em voo
+- 11:46 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga livre
+- 11:47 colhido AVISO-ABONO-EM-DIA-TRABALHADO verif_g3/r.rc (11:46 rc=0): bloqueia 1, fila 2; os dois bloqueios da g2 resolvidos; aberto: as respostas JSON de erro do lote na tela de ausencias
+- 11:47 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: laco_g3 (compara os laudos da g2 e da g3) -> Codex; sem construtor novo ate a decisao
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
