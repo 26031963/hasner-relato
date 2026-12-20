@@ -1,7 +1,273 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:37** · publicado em **20/12/2026 02:38** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:45** · publicado em **20/12/2026 02:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:45 · sessao d883df70724c · BO-ROTULO-FILA-DO-VERIF-RF2 · censo · origem=Code
+
+RESUMO: achado | proximo: completar alcance por dia do fato e decidir o movimento GLPI | onde: app/api/views.py:1116
+
+# Dossiê BO-ROTULO-FILA-DO-VERIF-RF2
+
+## 1. Mapa
+
+### Item 5 — Rótulo contextual na API
+
+**Já faz parcialmente.** A cópia cb2 já consome o vocabulário compartilhado. O mapa literal mencionado em `medida.md` foi substituído por `rotulo_para_pessoa`. Persiste a omissão do contexto da pergunta. `app/api/views.py:988,1113-1116`.
+
+Consequentemente, a divergência textual adicional dos 8.787 chamados relatada no anexo não pode ser atribuída à implementação atual. A equivalência entre a produção sondada e cb2 é [nao verificado].
+
+| Caminho | Autoridade consultada |
+|---|---|
+| Detalhe local e GLPI | `app/chamados/views.py:223-240,291,584` |
+| Meu Atendimento | `app/chamados/views.py:601-604` |
+| Carga das perguntas por chamado | `app/chamados/services/fio.py:298-349` |
+| Pergunta esperando texto | `app/chamados/services/fio.py:226-252` |
+| Vitalidade C6 | `app/chamados/juizes.py:1595-1687,1707-1720` |
+| Apresentação do rótulo | `app/chamados/services/verbos.py:162-167` |
+| API | `app/api/views.py:989-1013,1090,1116` |
+
+A API já carrega dois universos:
+
+- `perguntas_do_fio`, produzido pela mesma carga dos detalhes web, utilizado pela disponibilidade de correção. `app/api/views.py:1005,1151`.
+- `perguntas_por_chamado`, produzido da partição `pendentes + historico`, restringido a disputas abertas e agrupado pela âncora canônica. Suas perguntas já passaram pelo C6. `app/api/views.py:1006-1013`, `app/chamados/services/pergunta_no_app.py:65-79,106-118`.
+
+**Por que o predicado ficou de fora?** O comentário registra a preocupação com as consultas à tranca e ao dia da pergunta. Essa preocupação possui fundamento no caminho frio do C6, que consulta competência, toque administrativo, classificação de falta e, conforme o caso, testemunha de materialização. `app/api/views.py:1114-1115`, `app/chamados/juizes.py:1092-1120,1595-1687`.
+
+#### Contagem de consultas
+
+| Alternativa | Consultas adicionais do rótulo |
+|---|---:|
+| Implementação atual | 0 |
+| Chamar `aguarda_o_colaborador` sobre `perguntas_do_fio` ainda frias | Variável, podendo crescer por pergunta. |
+| Chamar a mesma função sobre as instâncias já julgadas por `consulta_do_app`, com memo válido | 0, pela leitura estática do caminho. |
+
+Fundamento: `app/chamados/juizes.py:936-976`, `app/chamados/models.py:5024-5056,5150-5163`, `app/chamados/services/pergunta_no_app.py:50-79`.
+
+A carga das decisões já usa prefetch. O selo existente de memoização exige zero consultas na segunda e terceira avaliações da mesma pergunta. Outro selo exige exatamente **10 consultas para uma ou cinco perguntas**, no cenário de competência trancada e memo frio. `app/chamados/tests/test_selo_memo_pergunta_viva.py:170-181`, `app/chamados/tests/test_e3_v4_orm.py:86-99`.
+
+Há uma diferença importante de universo. O fio carrega perguntas das disputas abertas eleitas por container. A consulta do app parte das perguntas vivas do colaborador, inclusive de disputas que podem ficar fora daquela eleição. `app/chamados/services/fio.py:137-183,260-349`, `app/chamados/services/pergunta_no_app.py:50-79`.
+
+**Encaixe proposto:** usar a identidade das perguntas do cartão web e aproveitar as instâncias correspondentes já julgadas pela consulta do app. Assim, o predicado continua sendo `aguarda_o_colaborador`, com expectativa de **0 → 0 consultas adicionais** em uma mesma fotografia de leitura. A contagem integral do GET antes/depois e a equivalência em execução são [nao verificado].
+
+#### Resolvido e fechado
+
+**DECIDIDO PELA LEI: devem mostrar a espera quando existe pergunta viva, sem resposta, no universo visível do titular.**
+
+A pergunta tem vida própria, julgada pelo C6. O corte FIO-LE-O-JUIZ determina que sua vitalidade depende do fato. A disputa fechada possui tratamento específico e suas perguntas ficam fora do fio do colaborador. `app/docs/CORTES.md:530,536`, `app/chamados/services/fio.py:321-344`.
+
+O web já aplica essa regra:
+
+- O rótulo contextual prevalece sobre qualquer `status_local`. `app/chamados/services/verbos.py:162-167`.
+- Os dois detalhes apresentam a espera e o link de resposta ao titular. `app/templates/chamados/detalhe.html:38-51`, `app/templates/chamados/detalhe_local.html:45-58`.
+- Meu Atendimento apresenta o formulário pela vitalidade da pergunta. O selo existente cobre inclusive destino cancelado com pergunta viva. `app/templates/chamados/partials/_card_atendimento.html:84-91`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:366-393`.
+
+Portanto, os **425 resolvidos e 258 fechados, totalizando 683 chamados**, entram no alcance da cura contextual, conforme a medição fornecida em `medida.md`, item 5 (referência `mede.py:22-32`).
+
+A autorização para responder ao questionário tem porta própria, independente do campo `pode_responder` do chamado. `app/api/views.py:1122,2540-2594`.
+
+### Item 4 — Movimento oferecido e recusado
+
+**Já faz no servidor.** `pode_transicionar` delega a geometria de estados ao motor. O seletor compartilha apenas os nomes dos movimentos. `app/chamados/models.py:133-165`, `app/chamados/templatetags/chamados_tags.py:98-108`.
+
+O caminho local atravessa:
+
+1. Perfil e autorização por área. `app/colaboradores/mixins.py:154-179`, `app/chamados/utils.py:68-81`.
+2. Resposta livre do detalhe ou resposta rápida do fio/modal. `app/chamados/services/acoes_chamado.py:292-339`, `app/chamados/services/fio.py:980-1005`.
+3. `transicionar_com_pauta`. `app/chamados/services/fecho_runtime.py:146-190`.
+4. Matriz humana, guardas do model e escritor único. `app/chamados/catalogo/motor.py:100-108,140-155`, `app/chamados/models.py:143-289`.
+
+As guardas adicionais incluem justificativa pendente, disputa viva, pergunta ancorada viva e premissa do furo ainda irregular. A oferta obtida apenas da matriz resolve a divergência de estado/perfil, preservando a necessidade dessas guardas. `app/chamados/models.py:168-231`.
+
+A mensagem pode ser gravada antes de a transição ser recusada. `app/chamados/services/acoes_chamado.py:297-337`, `app/chamados/services/fio.py:990-1002`.
+
+**GLPI:** o formulário anuncia quatro movimentos. Seu POST consome `conteudo` e chama exclusivamente `adicionar_followup`, cuja requisição ao GLPI contém comentário. Há ainda uma divergência de identidade a cobrir no RED: o formulário passa o PK local, enquanto a rota recebe `ticket_id`. `app/templates/chamados/detalhe.html:127-140`, `app/chamados/urls.py:13`, `app/chamados/views.py:304-339`, `app/chamados/glpi_client.py:219-230`.
+
+## 2. Censo fechado
+
+### Produtores e consumidores de `status_display`
+
+| Papel | Arquivo e linha |
+|---|---|
+| Produtor de chamados v2 | `app/api/views.py:1116` |
+| Produtor de ausências | `app/api/views.py:1846` |
+| Produtor de histórico de justificativas | `app/api/views.py:2019` |
+| Produtor de férias | `app/api/views.py:2171` |
+| Produtor de benefícios | `app/api/views.py:2204` |
+| Consumidor, teste dos sete estados e mutação do vocabulário | `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:72-90` |
+| Consumidor, contrato AST do serializador | `app/folha/tests/test_os6_botao_do_dia_c6.py:300-325` |
+| Consumidor, contrato de ausências | `app/api/tests/test_a4_ausencia_aberta_api.py:92-103` |
+
+A varredura por `status_display`, `statusDisplay` e `StatusDisplay`, incluindo arquivos ocultos e ignorados, encontrou esses produtores e consumidores diretos. O contrato HTTP dos chamados está em `app/api/urls.py:73`. A v1 retorna 410 e redirecionamento informativo para a v2. `app/api/views.py:867-872`.
+
+Código-fonte nativo Android/iOS e contrato OpenAPI contendo esse campo não foram encontrados na cópia. Existe referência a repositório nativo separado. O consumo efetivo e a apresentação do campo nos clientes distribuídos são [nao verificado]. `app/docs/[nome]-IOS-PASSO6.md:383-386`.
+
+### Todos os seletores `novo_status`
+
+| Arquivo | Destinos fixos atuais | Condição de apresentação |
+|---|---|---|
+| `app/templates/chamados/detalhe_local.html:374-404` | 4 | Gestor autorizado pela área |
+| `app/templates/chamados/detalhe.html:122-145` | 4 | Gestor, chamado diferente de fechado |
+| `app/templates/chamados/fio_colaborador.html:256-280` | 3 | Local, diferente de fechado, área autorizada |
+| `app/templates/chamados/partials/modal_fio.html:693-719` | 3 | Local, diferente de fechado, área autorizada e fora do modo benefício |
+| `app/templates/chamados/partials/painel_chamado_turno.html:64-86` | 3 | Diferente de fechado, em painel restrito a gestor |
+
+Os quatro destinos são `em_analise`, `resolvido`, `fechado`, `aberto`. Os seletores de três omitem `aberto`. Todos consomem `opcao_mover`. `app/chamados/services/verbos.py:125-146`, `app/chamados/templatetags/chamados_tags.py:98-108`.
+
+Existem ainda dois exemplares históricos em fixtures:
+
+- `app/chamados/tests/fixtures/rota_b_legacy/detalhe_local.html:393-398`.
+- `app/chamados/tests/fixtures/rota_b_legacy/modal_fio.html:696-701`.
+
+O selo atual fixa os conjuntos e a ordem dos cinco seletores e inspeciona o DOM após JavaScript, inclusive GLPI disponível/indisponível, Central, turnos abertos e modo benefício. Precisará acompanhar a mudança da regra de oferta. `app/chamados/tests/test_bo_rotulo_encerrado.py:72-80,136-143,369-417`.
+
+### Demais arquivos de contratos lidos
+
+| Arquivo | Contrato relevante |
+|---|---|
+| `app/api/tests/test_chamados_v2_destino.py:55-81` | Destino, fallback para pai e correção em terminal |
+| `app/api/tests/test_api_chamado_anexo_pendente.py:42-54` | Oferta de anexo |
+| `app/api/tests/test_f2_teto_consultas_app.py:48-61` | Teto de consultas das perguntas |
+| `app/chamados/tests/test_e3_v4_orm.py:42-99` | Partição C6 e custo |
+| `app/chamados/tests/e3_mutantes.py:44-51` | Mutações que retiram C6 ou respondidas da API |
+| `app/chamados/tests/test_e3_leitores_fio_disputa.py:149-170` | Disponibilidade de correção |
+| `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:395-479,552-566,728-737` | Eleição, titularidade, disputa externa e ordem |
+| `app/chamados/tests/test_c1_janela_colab.py:1-7` | Janela única |
+| `app/chamados/tests/test_c2_endpoints_janela.py:59-84` | Contrato AST da janela |
+| `app/chamados/tests/test_o318_dia_misto_projecao_por_marco.py:235-248` | Projeção compartilhada |
+| `app/chamados/tests/test_rotulo_do_estado_um_nome.py:144-164,350-447` | Rótulo contextual, destino e porta |
+| `app/chamados/tests/test_e3_item1b.py:90-103` | Instante sem texto |
+| `app/chamados/tests/test_f6_u7b_aguardando_so_vivas.py:25-42` | Pergunta morta |
+| `app/chamados/tests/test_motor_invariantes.py:27-35` | Paridade model/motor |
+| `app/chamados/tests/test_transicoes.py:57-92` | Matriz humana |
+| `app/chamados/tests/test_paridade_fio_modal_f8.py:38-54` | POST efetivo nos gêmeos |
+| `app/folha/tests/test_os6_botao_do_dia_c2.py:98-103` | Disponibilidade do formulário |
+| `app/ponto/tests/test_contract_no_batida_date.py:151-152` | Data usada para ordenação |
+
+## 3. Leis herdadas
+
+| Lei | Obrigação nesta obra |
+|---|---|
+| L-001, L-002 | Cura na origem e leitura da mesma autoridade. `CLAUDE.md:11-16` |
+| L-003 | Medição pela autoridade real. `CLAUDE.md:28-29` |
+| L-007 | Escritor único e trilha do ato. `CLAUDE.md:23-26` |
+| LEIS-UI L2 | Oferta e ação consultam a mesma função. `app/docs/LEIS-UI.md:23-27` |
+| LEIS-UI L4 | Sem ação disponível, sem controle que a prometa. `app/docs/LEIS-UI.md:39-54` |
+| LEIS-UI L7 | Vocabulário compartilhado. `app/docs/LEIS-UI.md:77-85` |
+| L-130 | Resposta exige instante e texto não vazio. `app/docs/LEIS.md:153` |
+| FIO-LE-O-JUIZ | Vida pelo C6, com tratamento distinto entre acervo administrativo e fio do titular. `app/docs/CORTES.md:530,536` |
+| Âncora única | Destino primeiro, container na ausência de destino. `app/chamados/services/fio.py:98-119` |
+| Tranca C7 | Tranca viva cala a pergunta, ressalvado toque humano posterior. `app/chamados/juizes.py:1092-1120,1220-1227` |
+| Entrada de obra | Necessidade da cura, colaboradores e dias medidos e insuficiência da saída simples. `CLAUDE.md:233-239` |
+
+## 4. Contrato de entrada e alcance
+
+| Dimensão | Item 5 | Item 4 |
+|---|---|---|
+| Fonte | C6, espera do titular, âncora e janela. `app/chamados/services/fio.py:98-119,226-252` | Motor, perfil efetivo e autorização contextual. `app/chamados/models.py:133-165`, `app/chamados/utils.py:68-81` |
+| Unidade | Chamado distinto, colaborador distinto e par colaborador/dia do fato | Chamado, gestor, superfície e destino oferecido/recusado |
+| Universo | Chamados visíveis do colaborador, com perguntas ancoradas. `app/chamados/services/janela_colab.py:43-73` | Seletores efetivamente renderizados, conforme condições do censo |
+| Exclusões | Silenciados, módulos internos, chamados fora da janela sem exceção de pergunta e perguntas de disputas fechadas. `app/chamados/services/janela_colab.py:29-73`, `app/chamados/services/fio.py:321-325` | Destinos ausentes na superfície, áreas sem autorização e controles suprimidos |
+
+**Medição fornecida:**
+
+- Item 5 — 380 de 501 colaboradores, 3.687 de 8.787 chamados, incluindo 683 resolvidos/fechados. Os 3.434 pares medidos utilizam criação, e o total por dia do fato permanece [nao verificado]. `medida.md`, item 5 (referência `mede.py:22-32`).
+- Item 4 — 39.306 de 45.031 chamados com divergência potencial para gestor comum. A sonda exclui o próprio estado e inclui acervo que pode ficar fora dos seletores. Colaboradores distintos, dias, cliques recusados e alcance GLPI [nao verificado]. `medida.md`, item 4 (referência `mede.py:17-19`).
+
+O dia deve ser obtido por `dia_do_fato`, com ausência de data declarada quando indeterminável. `app/chamados/juizes.py:90-139`.
+
+Dinheiro errado já exportado [nao verificado].
+
+**Entrada:** item 5 ultrapassa o limiar de dez colaboradores. Ambos permanecem condicionados à medição exigida pela lei de entrada. `CLAUDE.md:233-239`.
+
+## 5. Matriz RED — resposta da regra antes do código
+
+### Item 5
+
+| RED | Caso | Resposta esperada pela lei |
+|---|---|---|
+| 5.1 | Aberto ou em análise, pergunta viva sem resposta | `Falta a sua resposta`. `app/chamados/services/verbos.py:162-167` |
+| 5.2 | Resolvido ou fechado, mesma pergunta | `Falta a sua resposta`, com código de estado preservado. `app/chamados/services/fio.py:602-604`, `app/chamados/services/verbos.py:162-167` |
+| 5.3 | Viva com instante e texto | Rótulo normal do estado. `app/chamados/juizes.py:1745-1755` |
+| 5.4 | Viva com instante e texto vazio, ou texto sem instante | Espera contextual. `app/chamados/services/fio.py:240-252` |
+| 5.5 | Duas vivas, apenas uma respondida | Espera até a última resposta. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:350-364` |
+| 5.6 | Morta, validada ou absolvida pelo C6 | Rótulo normal. `app/chamados/juizes.py:1595-1665` |
+| 5.7 | Trancada sem toque / após toque, ainda viva | Primeiro sem espera, segundo com espera. `app/chamados/juizes.py:1092-1120,1220-1227` |
+| 5.8 | Destino distinto do container | Espera somente no cartão de destino. `app/chamados/services/fio.py:98-119` |
+| 5.9 | Pergunta sem destino | Espera no container. `app/chamados/services/fio.py:117-119` |
+| 5.10 | Pergunta viva de disputa fechada | Fora da espera do titular. `app/chamados/services/fio.py:321-325` |
+| 5.11 | Disputas concorrentes ou eleição externa | Rótulo conforme o universo real do cartão e titularidade preservada. `app/chamados/services/fio.py:137-183,260-349` |
+| 5.12 | Uma e cinco perguntas, mesma fotografia | Acréscimo de zero consultas pela reutilização do memo válido. `app/chamados/tests/test_selo_memo_pergunta_viva.py:170-181` |
+
+### Item 4
+
+A matriz geométrica esperada para gestor comum, considerando os destinos do detalhe local, é a seguinte. `app/chamados/catalogo/motor.py:100-108,140-155`.
+
+| RED | Origem | Destinos permitidos |
+|---|---|---|
+| 4.1 | Aberto | Em análise, resolvido, fechado |
+| 4.2 | Em análise | Resolvido, fechado, aberto |
+| 4.3 | Resolvido | Em análise, fechado |
+| 4.4 | Fechado | Nenhum |
+| 4.5 | Cancelado ou superado | Nenhum |
+| 4.6 | Registrado | Em análise, fechado |
+
+Para fio, modal e painel de turno, aplicar a interseção com os três destinos dessas superfícies. `app/templates/chamados/fio_colaborador.html:269-274`, `app/templates/chamados/partials/modal_fio.html:707-712`, `app/templates/chamados/partials/painel_chamado_turno.html:75-79`.
+
+| RED | Caso | Resposta esperada pela lei |
+|---|---|---|
+| 4.7 | [nome] em fechado | Destinos distintos permitidos pela matriz, sujeitos às guardas. `app/chamados/catalogo/motor.py:148-155` |
+| 4.8 | Mesmo estado, inclusive admin TI | Opção ausente. POST direto recusado. `app/chamados/catalogo/motor.py:148-149` |
+| 4.9 | Gestor de outra área | Movimento indisponível. `app/chamados/utils.py:68-81`, `app/docs/LEIS-UI.md:39-54` |
+| 4.10 | Justificativa pendente, disputa viva ou furo irregular | Recusa pela guarda existente. `app/chamados/models.py:168-231` |
+| 4.11 | Movimento permitido e premissas satisfeitas | POST efetivamente altera o estado pela porta canônica. `app/chamados/services/fecho_runtime.py:146-190` |
+| 4.12 | Assumir apuração | Continua em `COBRANCA`. Manual deve ensinar esse resultado. `app/chamados/catalogo/motor.py:29`, `app/templates/core/manual.html:209-210` |
+| 4.13 | GLPI com PK local diferente do ID externo | Comentário chega ao ticket correto. Qualquer movimento anunciado possui efeito autorizado. `app/chamados/urls.py:13`, `app/chamados/glpi_client.py:219-230`, `app/docs/LEIS-UI.md:39-54` |
+
+Execução dos REDs [nao verificado].
+
+## 6. Padrões
+
+- **Item 5 — Single Source of Truth / Aggregate Root**, associado a **Identity Map** para aproveitar as instâncias já julgadas. `app/docs/GLOSSARIO.md:11,31`, `app/docs/PLANO-PADROES.md:44-49`.
+- **Item 4 — Policy Enforcement Point / Policy Decision Point**, com **Single Writer Principle** no movimento efetivo. `app/docs/GLOSSARIO.md:12,33`.
+
+## 7. Arquivos que o construtor tocaria
+
+**Item 5:**
+
+- `app/api/views.py:989-1013,1116`.
+- `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:72-90`.
+- `app/folha/tests/test_os6_botao_do_dia_c6.py:300-325`, cujo ambiente AST precisa fornecer qualquer nova dependência do serializador.
+- Selo de consultas específico do GET v2, seguindo `app/chamados/tests/test_e3_v4_orm.py:86-99`.
+
+**Item 4:**
+
+- `app/chamados/templatetags/chamados_tags.py:98-108`.
+- Os cinco templates enumerados no censo.
+- `app/chamados/views.py:304-339,377-386`, pela porta GLPI e preparação do painel de turno.
+- `app/templates/core/manual.html:209-210`.
+- `app/chamados/tests/test_bo_rotulo_encerrado.py:72-80,136-143,404-417`.
+
+A necessidade de alterar o cliente GLPI depende da decisão abaixo.
+
+**Fatias sem arquivo em comum: sim.** O item 5 consegue consumir o serviço existente pela API. O item 4 concentra a oferta dos movimentos nos templates, tag e portas web. O teste compartilhado do vocabulário pode conservar sua prova do manual se os quatro nomes continuarem documentados com as condições corretas. `app/api/views.py:1005,1116`, `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:159-173`.
+
+## 8. Perguntas de lei
+
+**Item 5: 0. Item 4 local: 0.**
+
+**Item 4 GLPI: 1**, caso se mantenha o requisito do anexo de efetivar o movimento anunciado.
+
+1. **O movimento do chamado GLPI deve existir como transição local, transição também no ticket externo, ou a superfície deve oferecer somente comentários?**
+
+   Leis candidatas lidas:
+
+   - LEIS-UI L2 e L4 determinam que a oferta corresponda à ação real. Resolvem a retirada do controle inoperante, mas não instituem uma ação de alteração externa. `app/docs/LEIS-UI.md:23-54`.
+   - L-007 determina escritor único para o estado local. Não define a coordenação com um segundo sistema. `CLAUDE.md:23-26`.
+   - O motor define os estados e movimentos locais. O cliente GLPI possui vocabulário próprio de seis estados externos. `app/chamados/catalogo/motor.py:19-32,100-108`, `app/chamados/glpi_client.py:126-153`.
+   - O backlog registro BO-ROTULO-GLPI-SELETOR-MORTO assinala aval próprio para a mudança da oferta. `ap
+
+[truncado em 20000 de 20822 caracteres]
 
 ## 20/12 02:37 · sessao 3b31fda9a4ed · BO-ROTULO-FILA-DO-VERIF-RF2 · sonda · origem=Code
 
@@ -1863,22 +2129,4 @@ A escrita de `codigo_dominio` e `matricula_nexti` em `views.py:1331` pertence à
 
 É possível sondar proximidade entre atos registrados e retornos declarados de valor A→B→A em campos com trilhas suficientes. A janela efetiva de concorrência e a reversão silenciosa de `codigo_dominio` continuam retrospectivamente indeterminadas. `app/colaboradores/models.py:311-314,380-381`, `app/colaboradores/views.py:1451-1464`.
 
-## 20/12 01:34 · sessao 4cd94890a646 · - · - · origem=Ronald (tmux)
-
-**VETO-ATO-HUMANO-MOSTRA-E-TRILHA continua aberto.** Desde o anexo, a reabertura passou a aceitar assinatura explícita, que também permite ultrapassar o veto. A assinatura registra autor e motivo humano, mas o veto ultrapassado segue ausente da trilha. `app/chamados/models.py:1442-1445,1473-1478,1492-1498,1544-1558,327-337`.
-
-O juiz real permanece `ChamadoColaborador._veto_da_regua`, que consulta o dia forte, o vínculo e a régua atual. `app/chamados/models.py:1227-1246`, `app/chamados/juizes.py:90-132`, `app/ponto/services/furos_vetados.py:21-47`.
-
-A trilha permite contar três grupos de reaberturas comprovadamente humanas.
-
-- Transições de encerrado para vivo com `via='admin'`. `app/chamados/models.py:143-164,231,499-503`, `app/chamados/catalogo/motor.py:24-31,88-96`.
-- Reaberturas assinadas, com autor e motivo. `app/chamados/models.py:327-337,1547`, `app/chamados/services/trilha_reabertura.py:29-42`.
-- Reaberturas de competência bem-sucedidas. `app/chamados/services/competencia_trancada.py:51,294-301`.
-
-Desarquivamentos sem assinatura e reaberturas administrativas de disputa não possuem trilha que identifique inequivocamente a transição do chamado. O desarquivamento pode apenas levantar o véu, e a nota de disputa administrativa é registrada mesmo quando `ch.reabrir()` não retorna sucesso. `app/chamados/views_arquivar.py:77-101`, `app/chamados/services/arquivo.py:121-138,194-212`, `app/chamados/services/acoes_disputa.py:275-293`.
-
-A contagem de reaberturas efetivamente vetadas no instante histórico permanece [nao verificado]. A régua muda com avaliações e ações de cadastro. Existe trilha parcial das mudanças de escore, excluindo o carimbo de avaliação, insuficiente para reconstruir integralmente todos os insumos históricos do juiz. `app/colaboradores/services/vinculo.py:1078,1081-1119`, `app/escala/regua_defesa.py:659-665,717-720,763-765`.
-
-Encaminhei ao agente principal a sonda para contar os atos comprováveis, os dias e colaboradores vetados pela régua atual, os respectivos chamados ainda vivos e o vigia global, com os grupos ambíguos separados. Nenhuma contagem de produção foi executada [nao verificado].
-
-_5360 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5361 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
