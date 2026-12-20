@@ -1,7 +1,140 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 09:51** · publicado em **20/12/2026 09:52** (UTC-3)
+> Ultima resposta processada: **20/12/2026 09:54** · publicado em **20/12/2026 09:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 09:54 · sessao 71b6379dfcd3 · - · - · origem=Ronald (tmux)
+
+**E1 sombra — verde na unidade da tentativa, vermelho na herança incompleta.** A frase precisa abranger toda tentativa titular, incluindo aquisição negada e modos diretos sem trava. `--com-a-sombra` admite comando arbitrário, portanto `simular_folha par` e `diff_janela_he_total.sh` também podem receber a trava herdada e precisam dispensar abertura própria. O RED dos titulares isolados deixaria passar essa falha. (`bin/sombra.sh:606-630`, `bin/simular_folha.sh:67-101`, `bin/diff_janela_he_total.sh:17-22`).
+
+Os três titulares operacionais encontrados são:
+
+- `bin/sombra.sh:592,605,610,641`.
+- `bin/simular_folha.sh:67,96`.
+- `bin/diff_janela_he_total.sh:18`.
+
+Há aquisições breves para sondagem em `bin/handoff_sessao.sh:263-275` e `bin/disjuntor.py:435-454`. As fixtures adquirem a trava descartável em `bin/tests/test_disjuntor.sh:244,251,307,646` e `bin/tests/test_b3_solta_sozinho.sh:817-818`.
+
+Nenhum selo pétreo encontrado nomeia os dois scripts. A referência a `simular_folha.sh` pertence a `bin/tests/test_crons_na_documentacao.sh:18-23`, fora da definição de `bin/codex_pergunta.sh:345-358`.
+
+A devolução efetiva da trava exige que nenhum descendente conserve seu descritor. Fechar FD8 no titular sozinho não garante esse predicado para o comando arbitrário admitido por `--com-a-sombra`. (`bin/sombra_trava.sh:4-7,26-38`, `bin/sombra.sh:610-615`). Ocorrências externas à cópia [nao verificado].
+
+## 20/12 09:54 · sessao 44b833cc8cb7 · - · - · origem=Ronald (tmux)
+
+## Motor e limite da alteração
+
+- `MotorBase.calcular_mes` reúne os turnos do juiz em `self._turnos_juiz_calc`, resolve os marcos pelo vínculo ou template e publica a lista existente. O ponto apropriado para a acusação fica imediatamente antes da publicação, em `app/ponto/motor_calculo_v2.py:2656-2658,2979-2983,3010-3015`.
+- Reaproveitar `_cadastro_nao_descreve`, que exige ambas as distâncias absolutas estritamente maiores que 180 minutos, e `intervalos_do_turno`, que retorna os pares reconhecidos pelo juiz com piso de 15 minutos. `app/ponto/motor_calculo_v2.py:2184-2202`, `app/ponto/turnos.py:485-529`.
+- Ler todas as pausas por `EscalaColaborador.pausas_do_dia` e materializar os instantes por `cadeia_do_dia`, incluindo a madrugada seguinte. A célula existente sem marcos de pausa devolve coleção vazia. `app/escala/models.py:1313-1355`, `app/escala/utils.py:331-364`.
+- Deduplicar a causa `l084_pausa` por dia do turno, reiniciando o estado a cada cálculo, conforme o padrão existente. Preservar outras causas. `app/ponto/motor_calculo_v2.py:1796-1812,2534-2536,2658`.
+- A raia antiga precisa restringir a acusação ao dia elegível na fatia. O fechamento fornece batidas com pad de um dia dos dois lados e concatena a lista entre fatias. Sem essa restrição, o laço antigo pode acusar o vizinho da competência. `app/ponto/services/fechamento.py:317-318,393-430`, `app/ponto/motor_calculo_v2.py:2713-2716`.
+
+## Neutralidade financeira
+
+A busca de todas as referências à coleção no motor encontrou sua declaração, três escritores, reinicialização e publicação. As propriedades financeiras somam campos de `periodos` e `periodos_ft`. `app/ponto/motor_calculo_v2.py:309,315-391,1803-1812,1854-1856,2242-2257,2536,3013`.
+
+A acusação pode usar apenas o predicado comum. `_janela_do_dia` desativa a janela ao reconhecer L-084 e `aplicar_tolerancia` devolve pontualidade zero. `app/ponto/motor_calculo_v2.py:1790-1813,2241-2258`.
+
+Os caminhos financeiros existentes são:
+
+- Períodos e intervalos reconhecidos pela ata. `app/ponto/motor_calculo_v2.py:664-751`.
+- Cálculo por período, desconto da pausa, intrajornada e trabalhado. `app/ponto/motor_calculo_v2.py:2742-2744,3053-3096`.
+- Noturno e HE noturna. `app/ponto/motor_calculo_v2.py:1114-1147,3101`.
+- Zona 5 e pontualidade. `app/ponto/motor_calculo_v2.py:3353-3371`.
+- Subclasses recebem o resultado do `super()` e recalculam rubricas nos próprios períodos, preservando a referência CxR. `app/ponto/motor_calculo_v2.py:2950-2956,3220-3252,3608-3633`.
+
+A igualdade efetiva depende de DIFF de períodos, intervalos, minutos, atraso, intrajornada, noturno, rubricas e gravado exportado. [nao verificado]
+
+## Casos e raia antiga
+
+- L-084 externa continua protegida por seu produtor atual. `app/ponto/motor_calculo_v2.py:1790-1813`.
+- Pausa pré-assinalada sem batida e meia pausa realmente ausente ficam sem acusação específica, pois a regra lê o par real reconhecido. Uma ponta órfã na ata com par inteiro reconhecido continua elegível. `app/ponto/turnos.py:525-529,739-747`.
+- Dois pares devem ser comparados às pausas declaradas completas, evitando acusar a segunda contra a primeira. `app/escala/models.py:290-317,1313-1355`.
+- Meia-noite pela cadeia do dia. `app/escala/utils.py:331-364`.
+- Sem marco de pausa, motivo CADASTRO. `app/docs/PROMPTS.md:2095`, `app/escala/models.py:1344-1355`.
+- Desligado é escopado pela competência. O universo inclui desligados cuja demissão ocorreu a partir do início da janela da empresa. `app/ponto/services/fechamento.py:520-534,555-566`.
+- O bloco da raia que reescreve órfãs e lâmpadas fica fora. O papel já entra no alinhamento pela origem e a guarda vigente permanece nos dois ramos. `app/escala/utils.py:450-487,515-521,617-688`.
+- A alimentação com papel já existe para o pareamento dos períodos em `turnos_via_autoridade`. `app/ponto/motor_calculo_v2.py:542-554`. A outra entrada `_turnos_do_juiz` ainda chama `turnos_de_batidas` sem papel. `app/ponto/motor_calculo_v2.py:970-985`, `app/ponto/turnos.py:1526-1544`. A cura pertence à DIA, conforme `app/docs/BACKLOG.md:2553`.
+
+A L-115 também expõe uma pausa posicional pela função `_borda_posicional`, consumida por `realizado_dos_turnos`. A incidência dessa forma entre os 54 AUSENTE permanece [nao verificado]. `app/ponto/turnos.py:621-682,708-715`.
+
+## 20/12 09:54 · sessao 9f6f3f2724dd · - · - · origem=Ronald (tmux)
+
+## Leitores e efeitos
+
+| Leitor | Tratamento de `l084_pausa` |
+|---|---|
+| Lavra CxR | Aceita a causa, porém elimina os quatro campos de detalhes da pausa pela allowlist atual. Deduplica apenas registros idênticos. `app/ponto/services/cxr_na_lista.py:29-44`, `:79-110`. |
+| Contagem `l084_sem_causa` | É o balde de causas vazias. Acrescentar uma linha explicitamente denominada `l084_pausa` preserva sua contagem. `app/ponto/services/cxr_na_lista.py:119-129`. |
+| C12 | Produz texto de entrada/saída com valores ausentes para uma linha que contém exclusivamente os dados da pausa. Aproveitar os hunks de allowlist e formatação de x_3. `app/escala/services/cadastro_realidade.py:447-466`. |
+| Tela e PDF CxR | Imprimem o detalhe produzido pelo serviço. C12 escolhe a porta de regularização ou cadastro conforme o dono. `app/templates/escala/cadastro_x_realidade.html:31`, `app/escala/services/cadastro_realidade.py:844-848`, `:891-905`, `:1435-1444`. |
+| E6 | Transforma a pertinência do dia à lista em dono CADASTRO no ramo residual. BATIDA, paridade, folga indefinida, ausência de vínculo e fase conservam precedência. `app/ponto/management/commands/e6_oraculo.py:98-110`, `:162-195`. |
+| Espelho | A tradução para pendências de HE exige causa contendo `janela de HE`. A lista de dias acima do teto exige causa exatamente `chegada fora da janela de HE`. A causa proposta passa por ambos os filtros sem gerar pendência. `app/ponto/janela_he.py:356-367`, `app/ponto/services/espelho.py:762-764`, `:1320-1322`. |
+| Retenção | Lê protestos, veredito e lâmpadas da célula, incluindo a isenção L-033 da pausa. `app/folha/export.py:1325-1353`, `:1422-1429`, `:1482-1488`. |
+| Retenção HE | Lê pendências próprias de HE e limite de decisão. A nova causa fica fora por construção do filtro anterior. `app/folha/porta_export.py:181-229`, `app/folha/export.py:1109-1144`. |
+| Sinais | Receivers de batida, ausência e justificativa chamam o cartório após eventos próprios. `app/ponto/signals.py:97-114`, `:167-204`. Não encontrei disparo por publicação CxR `[nao verificado]`. Sinais C13 de par relâmpago leem snapshot próprio. `app/ponto/services/par_relampago_na_lista.py:302-378`. |
+| Vigia de pausa | Consulta a mesma função `nao_retem_pela_pausa` da retenção. `app/folha/services/vigia_pausa.py:48-74`. |
+| Vigia do fio | A presença de novo dia com dono BATIDA/CADASTRO pode mudar o balde de diagnóstico para `fio_do_admin`, mantendo a fonte da lista. `app/escala/services/cadastro_realidade.py:1365-1387`, `app/chamados/services/vigia_fio.py:185-216`, `:252-279`. |
+| Vigia do export | Atualiza retrato HE com pendências da medição e guarda de competência entregue. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:29-60`. |
+| Pauta de discordantes | Um dia já discordante, ativo e sem fio que muda de ESTRUTURA para CADASTRO pode gerar Pauta DP pelo caminho existente. `app/ponto/management/commands/pautas_discordantes.py:72-86`, `:116-134`, `app/ponto/services/pautas_dos_discordantes.py:46-98`, `:147-165`, `:201-213`. |
+
+## Efeito sobre a razão da sobra
+
+`app/escala/utils.py:1028-1058`, `:2231` consulta `cxr_lavrado` para classificar uma sobra. O classificador distingue miolo e sobra de turno fechado. A nova pertinência do dia pode trocar o rótulo externo `PERIODO_ADICIONAL` por `PERIODO_FORA_ESCALA_CADASTRO`. `app/escala/orfa_classe.py:91-119`. Este comportamento por pertinência já é testado em `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:834-862`.
+
+A razão pode chegar à ata em julgamento posterior, ao texto do espelho, PDF e calendário. `app/ponto/services/cartorio.py:807-810`, `app/escala/services/leitor_celula.py:247-275`, `app/ponto/services/espelho.py:775-782`, `app/colaboradores/services/calendario.py:746`, `app/relatorios/pdf_espelho.py:594`, `app/templates/ponto/espelho.html:267`.
+
+O supra-juiz usa a razão no detalhe de um código cujo predicado depende de horas realizadas e existência de órfãs. `app/ponto/supra_juiz.py:565-586`. A razão que alimenta ponta faltante é especificamente `SAIDA_SEM_ENTRADA`, ramo independente da CxR. `app/escala/orfa_classe.py:48-55`. Os marcos faltantes e protestos comandam a emissão de perguntas. `app/ponto/services/cartorio.py:1657`, `:1739-1750`, `:2141-2177`.
+
+A identificação do turno aberto utiliza instante da batida vinculada à sobra. `app/ponto/juiz_dia_aberto.py:12-23`, `app/escala/services/leitor_celula.py:278-327`. Uma alteração exclusiva na razão não muda essa identificação.
+
+A conveniência de distinguir a causa de pausa na classificação de uma sobra externa demanda RED e medição. Aval para mudar o classificador vigente `[nao verificado]`. Excluir globalmente essa causa de `cxr_lavrado` alteraria a leitura do E6.
+
+## Contadores, deduplicação e sonda
+
+- `app/ponto/management/commands/diff_janela_he.py:58-71`, `:130-134` conta a lista inteira com rótulo de dias retirados da janela pela L-084. Serve o filtro de x_3 para `l084_pausa`.
+- `app/ponto/management/commands/diff_reclassificar_partido.py:204-229`, `:315-329` tem o mesmo problema, contando toda a lista como dias que deixaram de gerar pontualidade. A raia omitiu esse consumidor.
+- `app/ponto/services/fechamento.py:120-124` concatena listas das fatias. Dedupe de x_3 por instância precisa de RED de duplicação entre fatias.
+- `app/ponto/services/cxr_na_lista.py:27`, `:47-79` permite `medir(agora=..., competencias=4)`, cobrindo uma janela maior que as duas competências usuais. O comando `app/ponto/management/commands/lavrar_cxr_do_motor.py:23-43` é dry por padrão.
+- `app/ponto/services/cxr_na_lista.py:142-162` grava exclusivamente `MetricaSnapshot` quando chamada a lavra. `app/config/crons.py:1915-1935` posiciona a lavra existente após cartório e vigia pareador, antes do selo export.
+- O medidor inclui batidas de colaboradores desligados através de `_base_manager`, sem filtro de situação. `app/ponto/services/cxr_na_lista.py:68-79`. Desligados não retêm folha. `app/folha/export.py:1376-1407`.
+
+DIFF de frota, imutabilidade efetiva de rubricas, incidência das novas razões, perguntas, retenções e pautas na população x_1 `[nao verificado]`.
+
+## 20/12 09:54 · sessao 3ed2e80d38a6 · - · - · origem=Ronald (tmux)
+
+**Recorte da raia**
+
+- Aproveitar o acusador da pausa, os deltas assinados, a causa `l084_pausa`, a deduplicação por dia e a comparação com todas as pausas declaradas. O aval está em `app/docs/CORTES.md:518`.
+- Adaptar a obtenção dos marcos à autoridade existente `EscalaColaborador.pausas_do_dia` (`app/escala/models.py:1313-1355`) e a cronologia a `cadeia_do_dia` (`app/escala/utils.py:354-364`).
+- Descartar a reconciliação das lâmpadas e órfãs do trecho METADE PAUSA. A guarda vigente atua nos dois ramos e preserva a exceção cumulativa de 90/15 minutos (`app/escala/utils.py:515-521,594-605,669-688`, `app/docs/CORTES.md:672`).
+- Preservar o casador. A autoridade declarada da ocupação é `_match_marcos` (`app/core/juizes.py:222`). A leitura do papel do par já chegou à fonte (`app/escala/utils.py:450-487,617-659`).
+- A alimentação pelo papel da ata já existe no pareador financeiro (`app/ponto/motor_calculo_v2.py:528-554`) e em `turnos_do_colab` (`app/ponto/turnos.py:1905`). Ainda falta em `_turnos_do_juiz` (`app/ponto/motor_calculo_v2.py:970-985`, `app/ponto/turnos.py:1526-1544`). Este trecho pertence à entrada única da DIA.
+- O hunk antigo de atualização das linhas da catraca perdeu validade. Hoje ela compara contagens de ocorrências (`app/core/tests/test_medida_turno_do_par.py:250-257,535-550`).
+
+**RED e respostas**
+
+| Caso | Resposta | Fonte |
+|---|---|---|
+| Ambas as pontas >180 | Acusa, independentemente da ocupação | `CORTES.md:518` |
+| Uma ponta longe ou exatamente 180 | Sem causa nova | `LEIS.md:118`, `motor_calculo_v2.py:2186` |
+| Pausa abaixo do piso | Sem causa nova. A geometria continua pelo casador | `turnos.py:525-549`, `utils.py:453-469` |
+| Meia pausa órfã, par completo pelo juiz | Acusa se ambas distâncias excederem 180 | `CORTES.md:518` |
+| Meia pausa realmente ausente | Segue pergunta legítima, furo exclusivamente de intervalo pagável | `LEIS.md:83` |
+| Dois pares | Verifica ambos contra todas as pausas cadastradas, dedupe da causa por dia | `models.py:1313-1355`, x3 acusador |
+| Meia-noite | Instantes absolutos pela cadeia, dia do turno | `utils.py:331-364` |
+| Célula existente sem marco de pausa | Sem comparando válido, motivo de CADASTRO | `models.py:1344-1355`, `PROMPTS.md:2095` |
+| Desligamento atual | Histórico apurável segue elegível | `turnos.py:2327-2351` |
+| Exportada 09/2026 | Medida em memória, gravado preservado | `LEIS.md:160-161` |
+
+Mutantes do acusador a eliminar incluem trocar AND por OR, usar `>=180`, comparar apenas a primeira pausa declarada, trocar `all` por `any`, usar a data civil ou HH:MM e manter dedupe entre colaboradores. Os controles antigos de ocupação seguem pelos testes `app/escala/tests/test_cirineu_nao_desfaz_o_papel.py:30-70,95-114` e pelo corte `app/docs/CORTES.md:672`. Execução dos RED e DIFF [nao verificado].
+
+**Ordem**
+
+1. INTERVALO pousa sozinha, concentrando a decisão de intervalo em `periodos_do_dia` (`app/docs/CORTES.md:794,845`). A alteração de previsto no builder está registrada em `app/docs/RELATO.md:1704`.
+2. Respeitar ABONO nos arquivos compartilhados antes de alterações concorrentes em turnos/ausência. `app/docs/BACKLOG.md:1372,2326`, `app/escala/utils.py:1274-1313`, `app/ponto/turnos.py:2867-2890`, `app/ponto/services/ausencia.py:1989`. Ordem absoluta entre ABONO e INTERVALO [nao verificado].
+3. DIA resolve entrada única antes dos sítios do motor e integra após INTERVALO (`app/docs/CORTES.md:842-849`).
+4. ATA-PAUSA entra como fatia da DIA se consome a entrada ainda em unificação, conforme a regra expressa `app/docs/CORTES.md:854-855`. O BACKLOG registra ATA interrompida, com DIFF antigo inválido e classe L-084 externa somente registrada em `app/docs/BACKLOG.md:1941`.
 
 ## 20/12 09:51 · sessao 484b1066b922 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -1580,457 +1713,4 @@ diff --git a/app/core/juizes.py b/app/core/juizes.py
 -     ('chamado', 'a cobranca do dia cala porque a celula lavrada diz que o dia nao e de trabalho?')),
 ```
 
-## 20/12 09:00 · sessao 5695ea5bebde · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certifica RED e mutantes K4/K5, seguido de opus verificador | onde: bin/tests/test_juiz_novo_tem_corte.sh:110
-
-## Cura
-
-- Base acrescida exclusivamente das duas autoridades anteriores à trava, com justificativa histórica no selo. `bin/tests/juizes_antes_da_trava.txt:39-40`, `bin/tests/test_juiz_novo_tem_corte.sh:16-18`.
-- `MotorBase.calcular_periodo` permanece sujeito ao corte existente. `app/docs/CORTES.json:603-605`, `bin/tests/test_juiz_novo_tem_corte.sh:61-65`.
-- Nome simples de método exige unicidade no registro inteiro. O casamento literal exige o nome completo. `bin/tests/test_juiz_novo_tem_corte.sh:47-65`.
-
-## Prova
-
-Saída integral do selo, rc=0 (`bin/tests/test_juiz_novo_tem_corte.sh:110`).
-
-```text
-juiz_novo: OK (90 autoridades; novas sem corte: 0)
-```
-
-`bash -n` e `git diff --check` passaram. O diff contém exclusivamente os dois arquivos autorizados. Os arquivos temporários foram removidos. `bin/tests/test_juiz_novo_tem_corte.sh:84-85`.
-
-## RED-CERTO
-
-Antes da cura, o selo acusou:
-
-```text
-FALHA: MORDE: nome simples unico (esperado 0 juiz novo sem corte)
-```
-
-`bin/tests/test_juiz_novo_tem_corte.sh:104`.
-
-| Caso | Resultado exigido | Linha do selo |
-|---|---|---:|
-| Juiz novo sem corte | Vermelho | 103 |
-| Nome simples único | Verde | 104 | [nao verificado]
-| Nome simples repetido | Vermelho | 105 |
-| Nome qualificado com nome simples repetido | Verde | 106 | [nao verificado]
-| Corte de nome parcialmente coincidente | Vermelho | 107 |
-
-Os casos utilizam a mesma verificação do selo, com base e cortes temporários. `bin/tests/test_juiz_novo_tem_corte.sh:86-95`.
-
-Certificação dos RED, execução dos mutantes e suíte pelo Code [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=bin/tests/juizes_antes_da_trava.txt, testemunha=core.mapa.contrato::referencias_juizes, RED=bin/tests/test_juiz_novo_tem_corte.sh, quem-mais-le=bin/regua.sh:138-145, juizes novos=0, padrao=Architecture Conformance Test
-
-## Mutantes
-
-Ambos passaram em `git apply --check --recount --unidiff-zero`. Execução [nao verificado].
-
-### K4
-
-Remove a exigência de unicidade do nome simples. Deve derrubar o caso de nome repetido. `bin/tests/test_juiz_novo_tem_corte.sh:105`.
-
-```diff
-diff --git a/bin/tests/test_juiz_novo_tem_corte.sh b/bin/tests/test_juiz_novo_tem_corte.sh
---- a/bin/tests/test_juiz_novo_tem_corte.sh
-+++ b/bin/tests/test_juiz_novo_tem_corte.sh
-@@ -64 +63,0 @@
--       [ "$(printf '%s\n' "$registro" | grep -Eic "(::|\.)${simples}$")" -eq 1 ] &&
-```
-
-### K5
-
-Permite casar apenas o começo do nome. Deve derrubar o caso `calcular_periodo_x`. `bin/tests/test_juiz_novo_tem_corte.sh:107`.
-
-```diff
-diff --git a/bin/tests/test_juiz_novo_tem_corte.sh b/bin/tests/test_juiz_novo_tem_corte.sh
---- a/bin/tests/test_juiz_novo_tem_corte.sh
-+++ b/bin/tests/test_juiz_novo_tem_corte.sh
-@@ -48 +48 @@
--  grep -qiF "corte Ronald: juiz $1 nasce" "$2"
-+  grep -qiF "corte Ronald: juiz $1" "$2"
-```
-
-## 20/12 08:58 · sessao 1ef606e9685c · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: achado 2 | proximo: Code certificar RED e mutantes, seguido do opus verificador | onde: app/core/juizes.py:2014
-
-## Entrega P3d
-
-- **D1:** seis perguntas reclassificadas para a camada 2, conforme os laudos. `app/core/juizes.py:1525,1536,1540,1541,1543,1614`.
-- **D2:** percurso pelas auxiliares, com término em caso de recursão e conservação do caminho testemunha. `app/core/management/commands/gerar_diagrama.py:940-953`.
-- **D3:** resolução de métodos por instância, incluindo as quatro arestas omitidas no laudo. `app/core/management/commands/gerar_diagrama.py:879-929`.
-- **D4:** passivo nominal de incertezas com catraca bidirecional. `app/core/juizes.py:2024`, `app/core/management/commands/gerar_diagrama.py:1116-1120`.
-- **D5:** propagação de apelidos, reexportações encadeadas e exclusão de expressões inúteis. `app/core/management/commands/gerar_diagrama.py:622-670,682-770`.
-- **D6:** 148 composições adicionais declaradas e uma aresta proibida registrada no passivo. `app/core/juizes.py:1700-2019`.
-- **D7:** referências do passivo em campos separados. O leitor `mao_unica._registro` devolveu um registro idêntico ao da base. `app/core/juizes.py:2000-2029`, `bin/mao_unica.py:84-142`.
-
-## Medição
-
-Censo executado em Python puro, sobre 1.083 fontes, comparando a base fornecida com a cópia construída. `app/core/management/commands/gerar_diagrama.py:825-969`.
-
-| Medida | Antes | Depois |
-|---|---:|---:|
-| Perguntas camada 1 | 59 | 53 |
-| Perguntas camada 2 | 42 | 48 |
-| Não classificadas | 2 | 2 |
-| Autoridades distintas | 90 | 90 |
-| Arestas | 26 | 175 |
-| Composições declaradas | 26 | 174 |
-| Incertezas por autoridade-alvo e sítio | 248 | 147 |
-| Ciclos | 0 | 0 |
-| Tempo do censo | 3,634 s | 7,999 s |
-
-O novo censo também individualiza 214 sítios Python de incerteza, incluindo despachos dinâmicos sem alvo identificável. Um deles pertence diretamente ao corpo de uma autoridade. `app/core/management/commands/gerar_diagrama.py:906-953`.
-
-## Passivo encontrado
-
-- **Aresta proibida:** `cobranca_orfa` alcança estaticamente `periodos_do_dia`. O argumento `fortes=True` encerra esse ramo antes da consulta à batida, justificando conservar a camada 1 e registrar a ocorrência nominalmente. `app/escala/services/regeneracao.py:138,151`, `app/chamados/juizes.py:131-134`, `app/core/juizes.py:2014-2020`.
-- **Incerteza:** `EscalaColaborador.marcos_do_dia` consulta o método homônimo do template. A ambiguidade permanece explícita. `app/escala/models.py:335,1245,1280`, `app/core/juizes.py:2024-2029`.
-
-**D3 — particularidade da implementação:** `TipoEscala` também define `eh_dia_trabalho` e `marcos_do_dia`. A resolução dos quatro sítios do laudo utiliza os contratos de retorno dos carregadores de vínculo. `app/escala/models.py:335,952`, `app/escala/alimentacao.py:240`, `app/core/management/commands/gerar_diagrama.py:879-900`.
-
-## Prova entregue
-
-- `python3 -m py_compile` retornou rc 0 para os três arquivos da entrega.
-- O censo retornou diferenças vazias nas catracas de arestas, incertezas e recálculo. `app/core/management/commands/gerar_diagrama.py:971,1053,1116`.
-- `git apply --check --recount --unidiff-zero` aceitou os mutantes abaixo individualmente.
-- Certificação da suite, RED semântico e execução dos mutantes: **[nao verificado]**, conforme o rito solicitado. [nao verificado]
-
-## Mutantes pedidos
-
-### N1
-
-Suprime a entrada nas auxiliares. As asserções de destino e de caminho devem falhar. `app/core/tests/test_piramide_dos_juizes.py:373,387`. Execução [nao verificado].
-
-```diff
-diff --git a/app/core/management/commands/gerar_diagrama.py b/app/core/management/commands/gerar_diagrama.py
---- a/app/core/management/commands/gerar_diagrama.py
-+++ b/app/core/management/commands/gerar_diagrama.py
-@@ -952 +952 @@
--                    fila.append((destino, trajeto))
-+                    continue
-```
-
-### N2
-
-Suprime a resolução do método único por instância. `test_N2_metodo_unico_por_instancia_e_homonimo` deve acusar a aresta ausente. `app/core/tests/test_piramide_dos_juizes.py:395`. Execução [nao verificado].
-
-```diff
-diff --git a/app/core/management/commands/gerar_diagrama.py b/app/core/management/commands/gerar_diagrama.py
---- a/app/core/management/commands/gerar_diagrama.py
-+++ b/app/core/management/commands/gerar_diagrama.py
-@@ -920,5 +919,0 @@
--                if len(classes) == 1:
--                    arq, classe, _ = next(iter(classes))
--                    metodo = arq + '::' + classe + '.' + simbolo
--                    if metodo in candidatos:
--                        alvo = metodo
-```
-
-### N3
-
-Silencia incertezas novas, preservando a detecção das mortas. A asserção das ocorrências novas deve falhar. `app/core/tests/test_piramide_dos_juizes.py:414`. Execução [nao verificado].
-
-```diff
-diff --git a/app/core/management/commands/gerar_diagrama.py b/app/core/management/commands/gerar_diagrama.py
---- a/app/core/management/commands/gerar_diagrama.py
-+++ b/app/core/management/commands/gerar_diagrama.py
-@@ -1120 +1120,2 @@
--    return diferenca_catraca(atuais, [p[:-1] for p in passivo])
-+    _, mortas = diferenca_catraca(atuais, [p[:-1] for p in passivo])
-+    return [], mortas
-```
-
-### N4
-
-Suprime a propagação do apelido atribuído. O ensaio da aresta ascendente e do ciclo deve perder uma dependência. `app/core/tests/test_piramide_dos_juizes.py:440`. Execução [nao verificado].
-
-```diff
-diff --git a/app/core/management/commands/gerar_diagrama.py b/app/core/management/commands/gerar_diagrama.py
---- a/app/core/management/commands/gerar_diagrama.py
-+++ b/app/core/management/commands/gerar_diagrama.py
-@@ -626 +626 @@
--            locais[nome] = caminho
-+            continue
-```
-
-### N5
-
-Admite imports de dentro de funções na resolução das reexportações. Os controles de reexportação e ciclo fictício devem acusar a alteração. `app/core/tests/test_piramide_dos_juizes.py:452,464`. Execução [nao verificado].
-
-```diff
-diff --git a/app/core/management/commands/gerar_diagrama.py b/app/core/management/commands/gerar_diagrama.py
---- a/app/core/management/commands/gerar_diagrama.py
-+++ b/app/core/management/commands/gerar_diagrama.py
-@@ -635 +635 @@
--    nos = list(_nos_lexicais(arv.body))
-+    nos = list(ast.walk(arv))
-```
-
-### N6
-
-Volta a contabilizar nomes soltos como leituras. O controle de respondedor órfão deve falhar. `app/core/tests/test_piramide_dos_juizes.py:478`. Execução [nao verificado].
-
-```diff
-diff --git a/app/core/management/commands/gerar_diagrama.py b/app/core/management/commands/gerar_diagrama.py
---- a/app/core/management/commands/gerar_diagrama.py
-+++ b/app/core/management/commands/gerar_diagrama.py
-@@ -682,2 +682 @@
--    inutil = {id(filho) for no in ast.walk(arv) if isinstance(no, ast.Expr)
--              and isinstance(no.value, (ast.Name, ast.Attribute)) for filho in ast.walk(no.value)}
-+    inutil = set()
-```
-
-## Mutantes complementares de D1 e D7
-
-### N7
-
-Reverte a classificação da pergunta nº 1. Asserção correspondente em `app/core/tests/test_piramide_dos_juizes.py:97`. Execução [nao verificado].
-
-```diff
-diff --git a/app/core/juizes.py b/app/core/juizes.py
---- a/app/core/juizes.py
-+++ b/app/core/juizes.py
-@@ -1525 +1525 @@
--    ('celula/precedencia', 'o dia e de trabalho para o vinculo?', 2),
-+    ('celula/precedencia', 'o dia e de trabalho para o vinculo?', 1),
-```
-
-### N8
-
-Reúne arquivo e função na referência do passivo FE05, restaurando o formato anterior. Asserção correspondente em `app/core/tests/test_piramide_dos_juizes.py:134`. Execução [nao verificado].
-
-```diff
-diff --git a/app/core/juizes.py b/app/core/juizes.py
---- a/app/core/juizes.py
-+++ b/app/core/juizes.py
-@@ -2001 +2001 @@
--    ('FE05: qual ciclo permite oferecer agendamento?', 'ferias/models.py', 'PeriodoAquisitivo.pode_agendar',
-+    ('FE05: qual ciclo permite oferecer agendamento?', 'ferias/models.py::PeriodoAquisitivo.pode_agendar',
-```
-
-## Fila fora desta fatia
-
-- Equivalências semânticas do selo de recálculo. `app/core/management/commands/gerar_diagrama.py:1037-1086`.
-- Encolhimento da lista de não classificadas. `app/core/juizes.py:1638-1643`.
-- Retirada de `status_do_dia_lavrado`. `app/core/juizes.py:2009-2012`.
-
-**Entrega:** três arquivos modificados, zero juiz novo e zero arquivo gerado na árvore. `app/core/juizes.py:1523`, `app/core/management/commands/gerar_diagrama.py:825`, `app/core/tests/test_piramide_dos_juizes.py:373`.
-
-## 20/12 08:47 · sessao cb35f46fd1a9 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: regularizar as tres autoridades historicas e certificar RED/mutantes pelo Code | onde: bin/tests/test_juiz_novo_tem_corte.sh:45-51
-
-## Cura entregue
-
-- `referencias_juizes()` lê o valor final de `JUIZES` por `runpy.run_path`. A gramática AST anterior foi removida. `app/core/mapa/contrato.py:158-179`.
-- `universo()` utiliza a função pública. A leitura de portas permanece byte a byte igual à da base. `app/core/mapa/contrato.py:182-199`.
-- O selo de host consulta a mesma função com Python puro e encerra com erro se a leitura falhar ou vier vazia. `bin/tests/test_juiz_novo_tem_corte.sh:28-36`.
-
-## Comparação com a main
-
-| Leitura | Autoridades distintas |
-|---|---:|
-| Valor de `JUIZES` na main | 90 |
-| Valor de `JUIZES` na cópia | 90 |
-| Regex antigo na main | 87 |
-| Regex antigo na cópia | 89 |
-
-**Zero juízes novos.** A comparação dos valores completos confirmou igualdade, com 103 perguntas em ambas as versões. O universo contém 75 arquivos, sendo 42 de juízes e 39 de portas. `app/core/juizes.py:190,750,1072,1219,1339`, `app/core/mapa/contrato.py:158-199`.
-
-A regex antiga omitia três autoridades devido ao dígito no caminho.
-
-- `ponto/motor_calculo_v2.py::CICLOS_FERIADO_SIMPLES` — `app/core/juizes.py:322`.
-- `ponto/motor_calculo_v2.py::MotorBase.aplicar_tolerancia` — `app/core/juizes.py:225`.
-- `ponto/motor_calculo_v2.py::MotorBase.calcular_periodo` — `app/core/juizes.py:1221`.
-
-A limitação da regex já estava registrada em `app/docs/LEIS.md:170`.
-
-Os dois falsos positivos do passivo desapareceram da leitura.
-
-- `ferias/models.py::PeriodoAquisitivo.pode_agendar` — `app/core/juizes.py:1704`.
-- `holerite/views.py::_filtrar_universal` — `app/core/juizes.py:1707`.
-
-## Prova executada
-
-Saída integral do selo na cópia.
-
-```text
-  FALHA: juiz NOVO sem corte: ponto/motor_calculo_v2.py::CICLOS_FERIADO_SIMPLES -- falta a frase 'corte Ronald: juiz CICLOS_FERIADO_SIMPLES nasce' no CORTES.md
-  FALHA: juiz NOVO sem corte: ponto/motor_calculo_v2.py::MotorBase.aplicar_tolerancia -- falta a frase 'corte Ronald: juiz MotorBase.aplicar_tolerancia nasce' no CORTES.md
-  FALHA: juiz NOVO sem corte: ponto/motor_calculo_v2.py::MotorBase.calcular_periodo -- falta a frase 'corte Ronald: juiz MotorBase.calcular_periodo nasce' no CORTES.md
-juiz_novo: 3 FALHA(S)
-```
-
-`rc=1`. O bloqueio restante decorre das três autoridades históricas ausentes da base e das frases exigidas. `bin/tests/test_juiz_novo_tem_corte.sh:45-51`.
-
-Em uma prova temporária, acrescentei exclusivamente essas três referências à **cópia descartável da base**. O selo apresentou:
-
-```text
-juiz_novo: OK (90 autoridades; novas sem corte: 0)
-```
-
-`rc=0`. `bin/tests/test_juiz_novo_tem_corte.sh:64-70`.
-
-- `python3 -m py_compile` e `bash -n` passaram nos arquivos alterados.
-- A base `juizes_antes_da_trava.txt` foi conferida byte a byte contra o HEAD.
-- `git diff --check` passou. O diff contém exclusivamente os três arquivos autorizados e nenhum arquivo gerado. [nao verificado]
-
-## RED-CERTO
-
-| Caso | Teste em `app/core/tests/test_selo_mapa_contrato.py` |
-|---|---|
-| Família reescrita | `:116` |
-| Pergunta repetida | `:124` |
-| Alteração por `globals()` | `:131` |
-| Atualizações do registro | `:139` |
-| Expansão `**` | `:152` |
-| Expressões calculadas | `:164` |
-| Referência inválida | `:180` |
-| Família inválida | `:186` |
-| Registro ausente | `:190` |
-| Registro vazio | `:197` |
-| Passivo externo ao registro | `:99` |
-| Controle integral contra o registro importado | `:78` |
-
-A substituição dos nove casos do antigo teste de forma desconhecida ficou assim. [nao verificado]
-
-| Escrita anteriormente recusada | Novo teste | [nao verificado]
-|---|---|
-| `update`, atribuição de pergunta e `\|=` | `:139` |
-| `criar_registro()`, `criar_familia()`, referência variável e chave variável | `:164` |
-| Expansão de famílias e expansão de perguntas | `:152` |
-
-Certificação do motivo do RED e execução dos mutantes pelo Code [nao verificado]. A suíte não foi executada. [nao verificado]
-
-## LEI-AKITA
-
-- Origem — `app/core/mapa/contrato.py:182`.
-- Testemunha — `app/core/tests/test_selo_mapa_contrato.py:78-86`.
-- Demais leitores — `app/core/mapa/contrato.py:202`, `bin/gerar_mapa.py:30`, `bin/placar_code.sh:271`, `bin/tests/test_juiz_novo_tem_corte.sh:28`, `bin/regua.sh:138-145`.
-- Padrão — Architecture Conformance Test.
-
-## Mutantes
-
-Os três patches passaram em `git apply --check --recount --unidiff-zero`. Sua execução permanece a cargo do Code.
-
-### K1
-
-Aceita texto sem `::`. O subcaso `nova.py` deve derrubar o teste da referência inválida. `app/core/tests/test_selo_mapa_contrato.py:180-184`.
-
-```diff
-diff --git a/app/core/mapa/contrato.py b/app/core/mapa/contrato.py
---- a/app/core/mapa/contrato.py
-+++ b/app/core/mapa/contrato.py
-@@ -173 +173 @@
--                    or not re.fullmatch(r'[^:\s]+\.py::[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*', ref)):
-+                    or ('::' in ref and not re.fullmatch(r'[^:\s]+\.py::[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*', ref))):
-```
-
-### K2
-
-Permite registro vazio. Deve derrubar `test_MORDE_registro_vazio_acusa_erro`. `app/core/tests/test_selo_mapa_contrato.py:197-201`.
-
-```diff
-diff --git a/app/core/mapa/contrato.py b/app/core/mapa/contrato.py
---- a/app/core/mapa/contrato.py
-+++ b/app/core/mapa/contrato.py
-@@ -177,2 +176,0 @@
--    if not referencias:
--        raise ValueError('core/juizes.py: JUIZES vazio')
-```
-
-### K3
-
-Restaura a leitura por regex do arquivo inteiro. Para certificar este mutante isoladamente, reproduzir a prova temporária com as três referências históricas incluídas somente na base descartável. O vermelho esperado são as duas referências do passivo. `app/core/juizes.py:1704-1709`, `bin/tests/test_juiz_novo_tem_corte.sh:45-51`.
-
-```diff
-diff --git a/bin/tests/test_juiz_novo_tem_corte.sh b/bin/tests/test_juiz_novo_tem_corte.sh
---- a/bin/tests/test_juiz_novo_tem_corte.sh
-+++ b/bin/tests/test_juiz_novo_tem_corte.sh
-@@ -28,9 +28,2 @@
--if ! AGORA="$(cd "$R/app" && PYTHONDONTWRITEBYTECODE=1 python3 -c \
--    'from core.mapa.contrato import referencias_juizes; print("\n".join(referencias_juizes()))' | sort -u)"; then
--  echo "juiz_novo: falhou a leitura do registro JUIZES"
--  exit 1
--fi
--if [ -z "$AGORA" ]; then
--  echo "juiz_novo: leitura do registro JUIZES veio vazia"
--  exit 1
--fi
-+AGORA="$(grep -oE "'[a-z_/]+\.py::[A-Za-z_][A-Za-z_0-9.]*'" "$R/app/core/juizes.py" \
-+         | tr -d "'" | sort -u)"
-```
-
-## 20/12 08:43 · sessao a5c975240550 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 1 | proximo: aceitar D1-D3 e registrar a pendencia do rotulo | onde: app/templates/ponto/fechamento.html:79
-
-## 1. Filas da rj1
-
-- **FILA 1 — Parcial.** D1 foi integralmente cumprida. O comentário descreve corretamente o contador. Resta a ambiguidade apontada na rj1 nas duas exibições de “Sem escala”. Contraexemplo: em 05/10, um vínculo iniciado em 15/10 já fornece referência para a competência encerrada em 20/10. (`app/ponto/views.py:1199-1201`, `app/templates/ponto/fechamento.html:79`, `:219`, `app/escala/alimentacao.py:222-224`)
-- **FILA 2 — Fechada.** O novo teste demonstra respostas distintas com e sem a geradora da célula. (`app/ponto/tests/test_vinculo_de_referencia_em_lote.py:122-132`)
-
-A fila 3 permanece aberta, fora do escopo desta volta conforme D3. Uma janela invertida de 21/10 a 20/10 ainda pode produzir respostas diferentes no lote e no singular. (`app/escala/alimentacao.py:382-383`, `app/ponto/services/fechamento.py:145-151`)
-
-## 2. O selo novo
-
-**Separa efetivamente as duas regras.**
-
-| Condição | Resposta exigida | Prova |
-|---|---|---|
-| Geradora da célula | B encerrado | `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:122` |
-| Ambos cobrem o dia | A e B | Mesmo arquivo, `:125-126` |
-| Sem geradora | A ativo | Mesmo arquivo, `:128` |
-| Referência singular | B encerrado | Mesmo arquivo, `:131` |
-| Referência em lote | B encerrado | Mesmo arquivo, `:132` |
-
-A criação de A pelo ORM preserva a geradora nesta montagem.
-
-- B nasce pela porta real, com a geradora conferida antes do encerramento. (`app/ponto/tests/test_vinculo_de_referencia_em_lote.py:54-62`, `app/ponto/portas/celula.py:1468-1471`)
-- Os sinais de regeneração por vigência e âncora retornam quando `created=True`. O encerramento de B altera somente `ativa`, preservando a vigência. (`app/escala/signals.py:54-59`, `:111-116`)
-- O outro sinal recompõe turnos materializados. (`app/ponto/signals.py:65-86`, `app/ponto/nucleo.py:61-71`)
-- A célula é recarregada do banco após a criação de A. Se sua geradora mudar, a asserção falha imediatamente. (`app/escala/alimentacao.py:75-80`, `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:121-122`)
-
-A sobreposição satisfaz as restrições declaradas no modelo, pois os inícios são distintos e ambas as vigências são válidas. (`app/escala/models.py:1151`, `:1184-1190`)
-
-## 3. Comentário do mapa
-
-**Correto para todos os caminhos de montagem encontrados.** Tanto a página inicial quanto o endpoint de lotes chamam `montar_resumos`, que carrega a janela de cada empresa e conserva somente referências diferentes de `None`. O caminho com empresa selecionada e o caminho Todas compartilham essa montagem. (`app/ponto/views.py:1106`, `:1174`, `app/ponto/services/fechamento_lista.py:76-87`)
-
-## 4. Delta executável
-
-O delta fornecido acrescenta um teste e substitui duas linhas de comentário. Nenhuma alteração executável de produção ou retirada de asserção aparece nele. (`x_7_delta.patch:1`, `app/ponto/views.py:1198-1201`, `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:107-132`)
-
-A identidade Git independente da cópia ficou [nao verificado].
-
-## 5. RED e mutantes
-
-| Mutante | Resultado registrado | Asserção discriminante |
-|---|---|---|
-| M1 | Morre na lista (`x_4_placar.txt:3`) | Mapa histórico e ausência de referência (`app/ponto/tests/test_vinculo_de_referencia_em_lote.py:163`, `:175`) |
-| M2 | Morre no ranking (`x_4_placar.txt:4`) | IDs dos integrantes (`app/ponto/tests/test_vinculo_de_referencia_em_lote.py:198`) |
-| M3 | Morre no lote, lista e ranking (`x_4_placar.txt:5`) | Referência anterior ao fim órfão (`app/ponto/tests/test_vinculo_de_referencia_em_lote.py:84-94`, `:139`, `:163`, `:198`) |
-| M4 | Morre no teste de paridade (`x_4_placar.txt:6`) | Última referência respondida (`app/ponto/tests/test_vinculo_de_referencia_em_lote.py:81-94`) |
-| M5 | Morre exclusivamente no teste novo (`x_4_placar.txt:7`) | B esperado no lote (`app/ponto/tests/test_vinculo_de_referencia_em_lote.py:132`) |
-
-**M5 tem mordida comprovável pelo código.** Retirar `celulas=_cels` faz o juiz aplicar a precedência, escolhendo A. O teste exige B. (`app/escala/alimentacao.py:281-298`, `:370`, `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:128-132`)
-
-O RED registra cinco falhas e dois erros, incluindo os leitores comportamentais e as guardas estruturais esperadas. (`x_4_placar.txt:2`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:348-370`)
-
-Os patches de M1–M4, as linhas exatas das falhas durante a execução e a causa dos dois erros do RED ficaram [nao verificado].
-
-## 6. Volta e veredito
-
-- Controle: 132 testes, OK. (`x_4_placar.txt:1`) [nao verificado]
-- Volta: 20.949 testes, zero vermelhos, zero fora da catraca e Ruff zero. (`x_5_volta.txt:1`) [nao verificado]
-- Autoridade diária preservada. (`app/core/juizes.py:1339-1340`, `app/escala/alimentacao.py:370`)
-
-**D1, D2 e D3 atendidas. Nenhum bloqueio demonstrado pelo delta.** (`x_7_delta.patch:1`, `x_4_placar.txt:7`, `x_5_volta.txt:1`)
-
-Efeitos efetivos em produção [nao verificado].
-
-_5554 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5558 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
