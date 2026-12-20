@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 21:58** · publicado em **19/12/2026 21:58** (UTC-3)
+> Ultima resposta processada: **19/12/2026 22:00** · publicado em **19/12/2026 21:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 22:00 · sessao cb3281ccb898 · - · - · origem=Ronald (tmux)
+
+**LACUNA REAL sobre o nascimento da célula pós-demissão com batida.** A lei determina o destino do fato, mas deixa indefinido o universo de nascimento das células que permitiriam julgá-lo. A pergunta deve seguir o rito de `CLAUDE.md:193–203`.
+
+| Candidata | Lei favorável | Limite ou contradição |
+|---|---|---|
+| (a) Nunca nasce | O50 manda corrigir o gerador antes do passivo. `app/docs/BACKLOG.md:1513`, `app/docs/PROMPTS.md:3959` | Perde a lavratura da batida que a decisão O66 destina ao DP. `app/docs/PROMPTS.md:3551`, `app/ponto/services/cartorio.py:2427–2429` |
+| (b) Nasce somente no dia com batida apurável própria | LU-13 ressalva célula com batida. O66 preserva julgamento de `FURO_PARCIAL` para DP. `app/docs/CORTES.md:610`, `app/docs/PROMPTS.md:3551`, `app/chamados/tests/test_o66_classe_c_memoria.py:296–304` | LU-13 é direção para remoção, o selo prepara uma célula existente. Fazer o previsto depender da marca enfrenta L-110. `CLAUDE.md:39–43` |
+| (c) Nasce em todos os dias cobertos da pessoa DP | T4.2 classifica a pessoa inteira. Selo O66 preserva exigibilidade do dia com batida distante. `app/escala/services/leitor_celula.py:38–59`, `app/chamados/tests/test_o66_classe_c_memoria.py:279–294` | A classificação responde pela exigibilidade de fatos existentes. O nascimento de células em dias vazios contraria a finalidade da O50. `app/docs/PROMPTS.md:3959` |
+
+A soberania da célula determina a fonte dos leitores, e o escritor único determina onde decidir. Nenhum dos dois define essa exceção de nascimento. `CLAUDE.md:14–16,26–28,125–140`. LU-14 trata remoção com trilha, e o contrato detalhado da O50 foi retirado. `app/docs/CORTES.md:611`, `app/docs/PROMPTS.md:2421`.
+
+As opções submetíveis são **(b)**, com custo de apurar a atribuição da marca por dia em lote e definir a natureza da célula que sustenta o julgamento, e **(c)**, com custo de admitir novas células, previsões e possíveis furos também nos dias sem marca própria. A opção (a), tal como implementada, perde o julgamento de B2. `app/ponto/services/cartorio.py:2427–2429`, `app/ponto/management/commands/processar_cartorio.py:47–71`.
+
+A pauta O143 não recupera o fato, pois exclui desligados e exige ausência de cobertura de vínculo. `app/escala/services/previsto_cego.py:138–156`. O leitor T4.2 continua mostrando `fora_vinculo`, previsto e realizado zerados em ambas as classes pós-D, inclusive com célula existente. `app/escala/services/leitor_celula.py:518–523`. A retenção de folha permanece dispensada pela lei própria. `app/docs/BACKLOG.md:743`.
+
+**B2 bloqueia o pouso.** A regressão criada pela volta e o bug reproduzível pelas portas são bloqueios expressos, independentemente de frequência nominal em produção. `CLAUDE.md:162–170`. Ocorrência e impacto monetário reais [nao verificado]. [nao verificado]
 
 ## 19/12 21:58 · sessao d4d5166b15f2 · PISTA-PESO · construtor · origem=Code
 
@@ -1862,270 +1880,4 @@ Segundo juiz, segundo escritor, derivação paralela, campo com dois significado
 
 **Veredito:** permanece bloqueante a regressão transacional do espelho na leitura best-effort da Pauta. `app/ponto/services/ausencia.py:1586,1676-1702`.
 
-## 19/12 20:55 · sessao 2e34cddef989 · PISTA-PESO · leitura · origem=Code
-
-RESUMO: verde | proximo: construir os RED da V4 e seguir o rito da petrea | onde: bin/suite.sh:496-654
-
-O aval fecha a escolha e a segunda tentativa nas rotas comuns. A separação necessária é entre **pista viva** e **pista elegível pelo limite de espera**. Hoje essas duas perguntas recebem a mesma resposta de `_rp_estima`. `bin/suite.sh:496-549,596,641`, `x_1_aval_v4.txt:3-7`.
-
-A conferência abaixo usa os arquivos da cópia fornecida. A correspondência independente do HEAD com `a49e05ccb2b03c7d53e789ff1ef61cd9e53c8f68` está [nao verificado], pois a cópia não apresenta metadados Git acessíveis.
-
-## 1. Mapa curto do caminho de um job
-
-| Etapa | Função ou trecho | Comportamento e rc |
-|---|---|---|
-| Entrada | `bin/suite.sh:191-220` | Lê argumentos, inclusive `--espera` em segundos. Argumento inválido sai 2. |
-| Seleção efetiva | `bin/suite.sh:255-347` | Resolve volta, labels e motivo. Inteira sem motivo permitido sai 2. |
-| Pré-rota | `bin/suite.sh:349-365` | `--seco` sai 0. Cópia sem `app/` sai 71. Cópia recusada pela guarda sai 2. |
-| Classificação | `bin/suite.sh:813-832` | Identifica inteira certificável de pouso, recorte, volta e pre-opus. Pouso pela raiz errada sai 3. |
-| Guardas de compatibilidade | `_rota_pista`, `bin/suite.sh:551-588` | Impedimentos da cópia produzem queda de rota. Pouso sujo sai 3, ACORDA suja sai 71. |
-| Medição de cada pista | `_rp_estima`, `bin/suite.sh:496-549` | Escreve `vaga` ou estimativa numérica pelo terceiro argumento. Hoje rc 0 significa elegível e rc 1 agrega todas as causas de inelegibilidade. |
-| Escolha | `_rota_pista`, `bin/suite.sh:589-606` | Percorre `pista3`, `pista`. Primeira vaga vence. Entre cheias elegíveis, menor estimativa vence. Sem candidata, chama `_rota_vm`. |
-| Foto | `bin/suite.sh:607-636` | Usa HEAD ou foto temporária de `app/`, publica `refs/pista/<sha>`. Falha encaminha pela queda de rota. |
-| Pedido | `_pede_pista`, `bin/suite.sh:417-430` | SSH com timeout de 60 s. ACORDA confere SHA, geração e pausa sob flock. |
-| Aceite | `_rp_executa`, `bin/suite.sh:659-679` | ID de dez dígitos mais prefixo do SHA significa aceite, inclusive com rc SSH diferente de zero. Sem ID grava `_RP_SEM_ID` e retorna 71. |
-| Segunda tentativa | `_rota_pista`, `bin/suite.sh:637-654` | Reconsulta a outra pista com `_rp_estima`. Hoje só tenta se elegível pelo limite. Também trata a recuperação de infra específica do pouso. |
-| Coleta | `_rp_executa`, `bin/suite.sh:688-788` | `espera` e `log` no host do aceite, até três tentativas de transporte. Infra devolve 71. |
-| Resultado | `bin/suite.sh:790-810` | Verde certificado do pouso sai 0, vermelho real sai 1. Nas comuns, rc remoto 3 e 75 viram 1, demais seguem o rc apurado. |
-| Queda na VM | `_rota_vm`, `bin/suite.sh:399-410,824-832` | Comum imprime `ROTA VM`, marca `_RP_VM=1` e libera o caminho da trava. Pouso retorna 71. ACORDA registra interrupção e termina 71 antes da trava. |
-| Trava | `bin/suite.sh:886-897,942-943` | Executa pela `trava_teste.sh`, repassando `ESPERA`. |
-| Vez na trava | `bin/trava_teste.sh:22-38` | Default 3600 s. Vencimento de `flock -w` sai 75. |
-
-### Onde está o transbordo
-
-A sequência atual é esta. `bin/suite.sh:539-547,589-606,641-650`.
-
-1. Sem duração histórica positiva, `_rp_estima` retorna 1.
-2. Estimativa acima do limite retorna 1.
-3. `_rota_pista` descarta toda pista que retornou 1.
-4. Sem candidata restante, encaminha à VM.
-5. Na segunda tentativa reaplica o mesmo critério.
-
-A V4 muda os passos 3 a 5 nas rotas comuns, preservando a medição histórica e o critério protegido de pouso e ACORDA. `x_1_aval_v4.txt:3-7`. [nao verificado]
-
----
-
-## 2. Censo de escritores e leitores
-
-### 2.1 Funções, variáveis e rc
-
-**M** = muda pela V4. **I** = fica igual. **D** = depende da forma escolhida pelo construtor.
-
-| Elemento | Escritor ou definição | Leitores e chamadas | Situação |
-|---|---|---|---|
-| `_rp_estima` | `bin/suite.sh:496-549` | `bin/suite.sh:596,641` | **M**. Os leitores comuns precisam distinguir viva, vaga, medida e ocupação. O critério protegido fica. |
-| `espera_dobro` / `estimativa` | Nameref em `bin/suite.sh:498`, atribuições em 515 e 543 | `bin/suite.sh:596-603,641` | **M**. O resultado precisa permitir escolha comum mesmo sem medida positiva. A representação adicional depende da construção. |
-| `n_rod`, `n_fila` | `bin/suite.sh:499,509-510` | `bin/suite.sh:514-516,539,543,546` | **M**. A soma passa a decidir entre cheias quando faltar medida. |
-| `id_fim`, `ini_rod` | `bin/suite.sh:500,507-509` | `bin/suite.sh:520-523,540-542` | **M** quanto ao momento de conferir `ini_rod` na comum. Universo histórico igual. |
-| `ping`, `agora_txt`, `agora`, `est` | `bin/suite.sh:501-505` | `bin/suite.sh:504,506-513,542,546` | **I**. Continuam fontes da saúde, estado e relógio da pista. |
-| `_rp_ts` | `bin/suite.sh:431-434` | `bin/suite.sh:503,534-535,540` | Função **I**, momento da leitura da data de rodando **M** na comum. |
-| `di`, `df`, `dd`, `d_max`, `rest`, `espera_s` | `bin/suite.sh:519-545` | `bin/suite.sh:536-547` | Fórmula **I**. Uso do limite **M** na comum. |
-| `hosts`, `host`, `candidato`, `melhor` | `bin/suite.sh:552-553,594-604,639-647` | `bin/suite.sh:595-606,637-654` | **M**. Nova ordem de decisão, com empate preservado em pista3. |
-| `lim` | `bin/suite.sh:589-593` | `bin/suite.sh:596,641,497,516,546-547` | **M** na comum. **I** em pouso e ACORDA. |
-| `ESPERA` | `bin/suite.sh:191,205-206` | `bin/suite.sh:352,589-593,888` | Parse, seco e repasse à trava **I**. Efeito sobre escolha comum **M**. |
-| `_rota_pista` | `bin/suite.sh:551-654` | `bin/suite.sh:825` | **M**, escritor da decisão de rota. |
-| `_rota_vm` | `bin/suite.sh:399-410` | `bin/suite.sh:554-555,558,562,567,569,574,584,586,588,606,614-615,634,636,650,824` | **M** nos motivos produzidos por 606 e 650. Demais guardas e rc **I**. |
-| `_RP_VM` | Inicialização em `bin/suite.sh:395`, marca em 408 | `bin/suite.sh:827` | **I**. Continua autorizando a passagem para o trecho da VM. |
-| `_RP_SEM_ID` | `bin/suite.sh:396,664,673` | `bin/suite.sh:638,643,649-650,674` | **M**. Os motivos das duas pistas precisam sobreviver ao segundo pedido. |
-| `_RP_REFAZ_INFRA` | `bin/suite.sh:396,664,768,773,795,804` | `bin/suite.sh:638,651` | **I**. Recuperação específica do pouso. |
-| `_RP_POUSO` | `bin/suite.sh:396,814` | `bin/suite.sh:402,470,578,680,689,726,735,745,751,757,768,772,775,790,803,817,824` | **I**. |
-| `_rp_executa` | `bin/suite.sh:659-810` | `bin/suite.sh:637,647` | Pedido, aceite, coleta e veredito **I**. A conservação dos motivos é **D**, conforme a implementação do chamador. |
-| `_pede_pista` | `bin/suite.sh:417-430` | `bin/suite.sh:669` | **I**. |
-| `_RP_SSH` | `bin/suite.sh:394` | `bin/suite.sh:429,501,505,523,690,716,758,761` | **I**. |
-| `_rota_infra` / rc 71 | `bin/suite.sh:403,410` | `bin/suite.sh:413,571,652,674,682,694,698,702,709,718-721,739,741,743-748,753,769,773,776,782,785,795,805,830` | **I**. |
-| rc 75 da trava | `bin/trava_teste.sh:35-38` | `bin/suite.sh:888,942-943`, `bin/volta_intermediaria.sh:89-103` | **I**. Diminui a possibilidade de alcançá-lo por saturação da pista comum. |
-| rc 3/75 remoto | `bin/suite.sh:807-809` | `bin/tests/test_suite_rota_pista.sh:444-445,805` | Tradução para 1 **I**. |
-
-O aval não determina novas assinaturas, nomes de variáveis ou números de rc internos para representar pista viva sem medida. A exigência é distinguir as causas hoje agregadas em rc 1. `bin/suite.sh:504-547`, `x_1_aval_v4.txt:3-5`.
-
-### 2.2 Escritores das saídas
-
-| Saída | Escritor | Situação |
-|---|---|---|
-| `ROTA ESTIMATIVA: ... pista fora (ping...)` | `bin/suite.sh:504` | **I** quanto à causa. |
-| `ROTA ESTIMATIVA: ... pista fora (estado...)` | `bin/suite.sh:505` | **I** quanto à causa. |
-| `ROTA ESTIMATIVA: ... estado da pista ilegivel` | `bin/suite.sh:511` | **I** quanto à causa. |
-| `ROTA ESTIMATIVA: ... ha vaga` | `bin/suite.sh:516` | **M** na condição de emissão para data inválida. |
-| `ROTA ESTIMATIVA: ... fila da pista sem medida` | `bin/suite.sh:539` | Diagnóstico **I**, efeito sobre rota comum **M**. |
-| `ROTA ESTIMATIVA: ... data ilegivel` | `bin/suite.sh:541` | **M** no momento e universo da conferência comum. |
-| `ROTA ESTIMATIVA: ... D=... restante_em_voo=...` | `bin/suite.sh:546` | Medição **I**, apresentação do limite na comum **D**. |
-| `ROTA ESTIMATIVA: ... acima do limite` | `bin/suite.sh:547` | **I** na protegida, **M** como motivo impeditivo na comum. |
-| `ROTA VM: <motivo>` | `bin/suite.sh:406` | **M** no conteúdo das quedas por escolha e recusa. |
-| `ROTA PISTA: host=... -> host=... (...)` | `bin/suite.sh:644` | Formato **I**, universo de segundas tentativas **M**. |
-| `ROTA PISTA: host=... job=... sha=...` | `bin/suite.sh:678` | **I**, prova do aceite. |
-| `ROTA PISTA: coleta ...` | `bin/suite.sh:737` | **I**, pouso. |
-| `ROTA PISTA: fim ...` | `bin/suite.sh:793,801,808` | **I**, término. |
-| `ACORDA: rota interrompida (...)` | `bin/suite.sh:401` | **I**. |
-| `ERRO-INFRA PISTA` | `bin/suite.sh:410` | **I**. |
-
-A linha 673 atualmente guarda apenas a recusa do pedido que acabou de ocorrer. O reset da linha 664 explica por que a segunda recusa pode apagar a primeira na mensagem final. `bin/suite.sh:649-650,664,673`.
-
-### 2.3 Chamadores operacionais
-
-| Chamador | Classificação | Situação |
-|---|---|---|
-| `bin/volta_intermediaria.sh:71` | Volta comum com `--dir`, inclusive volta que se torna inteira | Chamada **I**, comportamento **M**. |
-| `bin/volta_intermediaria.sh:76-78` | Inteira pre-opus comum ou inteira de pouso pela própria cópia | Chamada **I**, somente pre-opus comum muda. |
-| `bin/volta_intermediaria.sh:85-104` | Leitor do rc da suite | **I**. Mantém classificação de sem vez, vermelho e infra. |
-| `bin/acorda.py:238-244` | Lançador com `ACORDA_GERACAO` e SHA | **I**. |
-| `bin/acorda.py:5-14,81-82,94-105` | Encadeamento pelo rc, incluindo pre-opus de ACORDA | **I**. |
-| `bin/rc_sem_colher.py:76-86,314-315` | Leitor indireto de rc consumido pelo encadeamento | **I**. |
-| `bin/suite_impacto.py:302-306` e `bin/suite.sh:269` | Volta com `--somente-host` | **I**, fora da escolha da pista. |
-| `bin/regua.sh:165` | Trava direta | **I**. |
-| `bin/pre-push.sh:142,149-150` | Trava direta, inclusive rc 75 | **I**. |
-| `bin/sombra.sh:587-591,620-623` | Trava própria | **I**. |
-| `bin/molde_fatia/rodar.sh:40` | Trava direta, espera de 5400 s | **I**. |
-| `.claude/skills/suite-e-pistas/SKILL.md:12-19` | Comando canônico e documentação das rotas | **M** na descrição da escolha comum. |
-| `CLAUDE.md:85,101,146-150` | Remissão à skill e volta intermediária | **I**. |
-
-Pre-opus é rota comum quando chega à escolha sem `ACORDA_GERACAO`. Pre-opus de ACORDA é protegido. Recorte com motivo de pouso segue hoje pela VM. A inteira certificável de pouso usa a pista e jamais alcança a trava. `bin/suite.sh:399-410,417-425,813-832`.
-
-### 2.4 Chamadores e leitores nos selos
-
-| Arquivo | Chamadas ou leituras | Situação |
-|---|---|---|
-| `bin/tests/test_suite_rota_pista.sh` | Comuns 188,208,223,232,240,249,280,304,323,593,647,654. VM 257-269,356. Pouso 333,348,529. ACORDA 697. | **M** nos casos de transbordo e motivos. Demais provas **I**. |
-| `bin/tests/test_suite_pista_c16.sh` | Lançador em 177-180. Pre-opus comum em 207,211,225. Demais modos predominantemente pouso. | **M** em 210-217,224-229,303-304,354,366. |
-| `bin/tests/test_suite_pouso_na_pista.sh` | Pouso 357,363,804. Comuns 591,601,873. Guardas VM 837,855,870. | **I**. |
-| `bin/tests/test_suite_impacto.py` | Executor dublê 682-689, voltas 1049,1086, seco 1095. Leitor `ROTA VM` em 1090. | **I**. |
-| `bin/tests/test_acorda.sh` | Pre-opus ACORDA 424-425, leitura de término 476, recusa 480-492. | **I**. |
-| `bin/tests/test_suite_motivo.sh` | Parse 82,126,194-195. Viva/VM 157-161,218. Compatibilidade 228,237,240,246,258. Na vez 272-280. | **I**. |
-| `bin/tests/test_rm_com_guarda.sh` | VM 145-166,253,313,324,332,339. Limpa-montagens 171,243,246,300,303,307. Na vez 346. | **I**. |
-| `bin/tests/test_volta_intermediaria_rc.sh` | Dublê de suite 20-28, provas de rc 39-89. | **I**. |
-| `bin/tests/test_suite_sh.sh` | Leitura do comando canônico e da estrutura da suite 39-96. | **I**. |
-| `bin/tests/test_trava_teste.sh` | Leitura do comportamento de `--espera` 120,133. | **I**. |
-| `bin/tests/test_pista_certifica.sh` | Cópia da suite para leitura da lista de flags 65-66. | **I**. |
-
-Leitores literais adicionais das saídas, incluindo âncoras de mutantes, precisam ser considerados no diff:
-
-- `bin/tests/test_suite_rota_pista.sh:197,215,225,227,294,307,309,341,358,369,424,447,537-538,564,574,588,594,655,704,751,824-839`.
-- `bin/tests/test_suite_pista_c16.sh:215-216,257-258,267,273,342-354,365-376,392-405,422,432`.
-- `bin/tests/test_suite_pouso_na_pista.sh:378,381,392,428,480,500,582,593,623,637,654,661,701,706,766,777,824,940,944,952,958,965,1034,1087-1106,1139-1162,1177-1183`.
-
-Leitores documentais do contrato de coleta ficam em `bin/pista_certifica.sh:4,21-23`, `bin/gerar_inventario.py:12-15` e `.claude/skills/suite-e-pistas/SKILL.md:46`.
-
-O censo lexical no universo solicitado não revelou outro consumidor operacional da linha `ROTA VM` por saturação. Lançadores e leitores de logs externos a esse universo estão [nao verificado].
-
----
-
-## 3. Leis herdadas
-
-| Lei | Obrigação nesta fatia | Fonte |
-|---|---|---|
-| LEI-AKITA | Curar a classe na origem, RED adversarial, escritor único, medir o universo e seguir o aval literal | `CLAUDE.md:8-45` |
-| ROTA-PISTA3 | Ordem preferencial e preservação da coleta no host do aceite | `app/docs/PROMPTS.md:3253` |
-| ROTA-PISTA-PRIMEIRO | Prioridade da vaga, possibilidade de espera com ambas cheias | `app/docs/PROMPTS.md:3425-3426` |
-| DESENHO-SEIS, item 2 | Escolha dinâmica, tentativa na outra pista, vermelho real e atualização da skill | `app/docs/PROMPTS.md:3435` |
-| ROTA-E-COLHEITA | ACORDA sem VM | `app/docs/PROMPTS.md:3431` |
-| TRES-B | Inteira de pouso pela própria cópia, certificação na pista | `app/docs/PROMPTS.md:3453` |
-| CINCO, item 5 | Vermelho real, inclusive Chromium, sai 1 sem repetir | `app/docs/PROMPTS.md:3462` |
-| PECA-E-PISTA | Conduta de lançamento de pre-opus, obra nova e cancelamento da volta superada | `app/docs/PROMPTS.md:3906`, `app/docs/BACKLOG.md:3389` |
-| PISTA-PESO | Admissão por peso, parallel de certificação, medidas da obra-mãe | `app/docs/CORTES.md:801` |
-| Pouso B de PISTA-PESO | Estimativa por peso, posterior a esta fatia | `app/docs/BACKLOG.md:2919` |
-| ORDEM-VIVA | Precedência da PISTA-PESO quando houver passo andável | `app/docs/CORTES.md:829-830` |
-| ENTRADA-DE-OBRA | A fatia pertence à obra dona registrada | `CLAUDE.md:233-238`, `app/docs/CORTES.md:854-855` |
-| AGENTE-NAO-ESPERA | Sessão livre enquanto o job espera | `app/docs/PISTA.md:63-66`, `.claude/skills/raias-e-pouso/SKILL.md:58-63` |
-| CONTRATO-DE-INSTRUMENTO | Cinco campos no RELATO e verificação do contrato | `app/docs/PISTA.md:174-179` |
-| Efeito real | Evidência depois do pouso | `.claude/skills/raias-e-pouso/SKILL.md:67-72` |
-| L-117 | Lei nova exige corte Ronald | `app/docs/LEIS.md:140` |
-| Cláusula pétrea | Mão única, opus final completo, APROVA-DIFF | `CLAUDE.md:293-305` |
-
----
-
-## 4. Contrato de entrada
-
-### 4.1 O que a escolha recebe
-
-| Dado | Fonte | Unidade e universo | Exclusões |
-|---|---|---|---|
-| Saúde e relógio | `ssh <host> ping` | Data convertida em segundos epoch do próprio host | rc diferente de zero, ping ilegível ou data não convertida. `bin/suite.sh:501-504` |
-| Estado | `ssh <host> estado` | Linhas do estado de cada pista | Falha da consulta torna a pista fora. `bin/suite.sh:505` |
-| Rodando | Linhas `ID rodando desde DATA` | Quantidade de jobs | Linha fora da forma reconhecida torna o estado ilegível. `bin/suite.sh:508-511` |
-| Fila | Linhas `ID na fila` | Quantidade de jobs | Jobs terminados ficam fora da ocupação. `bin/suite.sh:507-510` |
-| Histórico | Linhas `ID fim rc=N` | Últimos até cinco IDs, conforme a ordem recebida | Sem filtro por obra, SHA, peso ou rc do job. `bin/suite.sh:507,518-523` |
-| Duração histórica | Recibo de `espera ID` | Segundos entre início e fim | Recibo ambíguo, datas inválidas, campos duplicados, fim anterior ao início. `bin/suite.sh:524-538` |
-| Estimativa | Relógio, rodando, fila e histórico | Segundos, representados internamente em meias unidades | Ausência de duração máxima positiva torna a fila sem medida. `bin/suite.sh:539-547` |
-
-Linhas brancas do estado são ignoradas. A contagem atual considera as linhas reconhecidas, sem deduplicação de IDs. `bin/suite.sh:506-513`.
-
-A fórmula herdada é:
-
-- Ocupação = rodando + fila.
-- Vaga imediata = ocupação menor que 2.
-- D = maior duração válida entre os últimos até cinco jobs terminados.
-- R = soma do restante estimado dos jobs rodando.
-- Espera estimada = `(R + fila × D) / 2`.
-
-`bin/suite.sh:514-546`.
-
-A V4 conserva essa fórmula nesta fatia. Entre cheias, a ocupação passa a ser o critério quando pelo menos uma estiver sem medida. A estimativa por peso pertence ao pouso B. `x_1_aval_v4.txt:4,10`, `app/docs/BACKLOG.md:2919`.
-
-### 4.2 A classe especial da data inválida
-
-Há três situações diferentes escondidas na categoria **data que não converte**:
-
-| Estado | Hoje | V4 comum |
-|---|---|---|
-| Data tem forma aceita, ocupação < 2 | Retorna vaga antes de converter | Fora |
-| Data tem forma aceita, cheia sem histórico válido | Retorna sem medida antes de converter | Fora |
-| Data tem forma aceita, cheia com histórico válido | Descobre data inválida e retorna 1 | Fora antes da escolha |
-
-`bin/suite.sh:431-434,508-516,539-541`, `x_1_aval_v4.txt:3`.
-
-Essas três variantes precisam de provas próprias.
-
-### 4.3 Universo da mudança
-
-Recorte efetivo, volta recortada, volta inteira e pre-opus inteira com `--dir` que passam pelas guardas de compatibilidade e chegam a `_rota_pista`. `bin/suite.sh:331-337,551-588,821-825`.
-
-Continuam as exclusões por `EXTRA`, `REGUA_DB`, ambiente Git incompatível, raiz Git inválida, repositório diferente, status ilegível, montagem recusada, ignorados em `app/`, submódulo, checkout esparso e falhas de foto/ref. `bin/suite.sh:554-588,614-636`.
-
-A admissão real pelo daemon da pista e sua implementação em produção estão [nao verificado].
-
----
-
-## 5. Matriz fechada de decisões
-
-### 5.1 Convenções
-
-| Símbolo | Estado |
-|---|---|
-| F | Fora por ping ou estado |
-| I | Estado com linha ilegível |
-| D | Data de rodando com forma reconhecida, porém não conversível |
-| V | Vaga válida |
-| M | Cheia com estimativa válida |
-| S | Cheia sem medida |
-
-A distinção decorre de `bin/suite.sh:501-547` e `x_1_aval_v4.txt:3-4`.
-
-Na matriz:
-
-- **B** significa nenhuma pista elegível. Na comum resulta em VM, no pouso resulta em rc 71 e na ACORDA resulta em rc 71, ambos sem trava. `bin/suite.sh:399-410,606,824-832`.
-- **d3/d2** significa que a data inválida escapou pela vaga imediata no código atual. `bin/suite.sh:508-516`.
-- **m3/m2** significa estimativa dentro do limite atual. `bin/suite.sh:547,589-593`.
-- **Emin** escolhe a menor estimativa, com empate em pista3.
-- **Nmin** escolhe a menor ocupação, com empate em pista3. `x_1_aval_v4.txt:4`.
-- **R** identifica RED de decisão.
-- **Rm** identifica RED de motivo da `ROTA VM`.
-- **—** indica nenhum selo específico localizado no censo dos casos de `bin/tests/test_suite_rota_pista.sh:361-407,631-714`, `bin/tests/test_suite_pista_c16.sh:206-267`, `bin/tests/test_suite_pouso_na_pista.sh:615-695` e `bin/tests/test_acorda.sh:409-492`.
-
-Referências abreviadas exclusivamente nas tabelas:
-
-- **RP** = `bin/tests/test_suite_rota_pista.sh`.
-- **C16** = `bin/tests/test_suite_pista_c16.sh`.
-- **PP** = `bin/tests/test_suite_pouso_na_pista.sh`.
-- **AC** = `bin/tests/test_acorda.sh`.
-
-### 5.2 Cruzamento com `--espera`
-
-Cada linha da matriz seguinte é executável nas três rotas com os seguintes grupos de entrada.
-
-| Entrada | Hoje, todas as rotas | V4 comum | V4 pouso e ACORDA | [nao verificado]
-|---|---|---|---|
-| Flag ausente | Limite 1800 s | Escolha sem limite de estimativa | Limite 1800 s |
-| `--espera 0` | Limite 0 s | Escolha sem 
-
-[truncado em 20000 de 39091 caracteres]
-
-_5272 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5273 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
