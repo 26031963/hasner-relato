@@ -1,7 +1,103 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 12:32** · publicado em **20/12/2026 12:32** (UTC-3)
+> Ultima resposta processada: **20/12/2026 12:34** · publicado em **20/12/2026 12:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 12:34 · sessao 2ffe30b6af95 · COMPETENCIA-PAGA-UM-JUIZ · sonda · origem=Code
+
+RESUMO: achado | proximo: curar os tres bloqueios e repetir a certificacao | onde: CLAUDE.md:162
+
+## 1. A trilha cobre os escritores?
+
+**A cobertura é incompleta.** Existem portas de produção que alteram os campos investigados sem gravar o respectivo antes/depois.
+
+| Campo | Escritor | Trilha |
+|---|---|---|
+| Limite de HE | Django admin | Usa `ModelAdmin` convencional. O campo é editável. `app/colaboradores/admin.py:7-19` |
+| Dia de corte | Django admin | Mesma porta do limite de HE. `app/colaboradores/admin.py:7-19` |
+| Dia de corte | Tela de Empresa | Grava diretamente por `atualizar_empresa`, sem auditoria própria. `app/colaboradores/views.py:551-579`, `app/colaboradores/services/estrutura.py:18-22` |
+| Empresa do colaborador | Edição cadastral | Atribui `empresa_id` e grava por `salvar_inteiro`, sem trilha da mudança empresarial. `app/colaboradores/views.py:1432-1461`, `app/colaboradores/services/colaborador.py:152-160` |
+| Empresa do colaborador | Transferência de posto | Grava histórico com autor e observação explícita quando o CNPJ muda. `app/colaboradores/views.py:1515-1529`, `app/colaboradores/services/historico_vinculo.py:20-27` |
+
+O admin de Colaborador é somente leitura. `app/colaboradores/admin.py:48`, `app/core/admin.py:53-75`.
+
+Há ainda gravações integrais que podem repor valores cadastrais carregados anteriormente.
+
+- `vincular_posto` grava o colaborador inteiro, mas registra somente a mudança de posto. `app/colaboradores/views.py:370-379`.
+- A reativação também grava o colaborador inteiro e registra o evento de reativação. `app/colaboradores/services/colaborador.py:184-201`, `app/colaboradores/services/desligamento.py:315-338`.
+- `aplicar_janela_he_total` grava a Empresa inteira, mas sua auditoria enumera outros parâmetros da janela de HE, deixando fora o limite de decisão e o corte. `app/ponto/management/commands/aplicar_janela_he_total.py:34-35`, `:119-134`, `app/colaboradores/services/estrutura.py:18-22`.
+
+O texto da consulta da sonda, as tabelas selecionadas e a correspondência das palavras procuradas com as mensagens do Django admin e do `HistoricoVinculo` estão [nao verificado].
+
+**Consequência:** os resultados vazios da trilha não permitem concluir que houve zero alterações cadastrais.
+
+## 2. Medida dos três bloqueios
+
+### Medido no dado fornecido
+
+| Indicador | Quantidade |
+|---|---:|
+| Empresas ativas com limite HE de 15 minutos | 4 |
+| Empresas ativas com corte 21 | 4 |
+| Colaboradores ativos em empresas com limite positivo | 562 |
+| Mudanças encontradas na trilha em 120 dias | 0 |
+| Mensagens encontradas no admin em 120 dias | 0 |
+| Mudanças encontradas com evento pendente | 0 |
+| Recusas do sistema em 120 dias | 13.893 |
+| Registros de abandono provisório | 152 |
+| Colaboradores com esses registros | 9 |
+
+Fonte: dado raspado fornecido da `sonda.py`, hash `709a8f9dd758eb71`. Execução independente [nao verificado].
+
+### Tetos por bloqueio
+
+| Bloqueio | Teto das alterações encontradas pela sonda que poderiam coincidir com a janela | Teto real em 120 dias |
+|---|---:|---|
+| B1 — limite HE anterior à trava | 0 | [nao verificado] |
+| B2 — transferência entre empresas | 0 | [nao verificado] |
+| B3 — corte anterior à trava | 0 | [nao verificado] |
+
+Os tetos reais permanecem desconhecidos pelas lacunas de cobertura demonstradas no item 1.
+
+- **B1.** Os 562 colaboradores representam o universo atual informado pela sonda. As 13.893 recusas contam decisões realizadas. Uma decisão omitida pelo desvio da m4 pode ficar fora dessa contagem. `app/chamados/reconciliador.py:1721-1741`.
+- **B2.** Os 9 colaboradores são o teto de pessoas afetáveis dentro dos 152 registros existentes informados. O total histórico de candidatos e transferências concorrentes está [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:42-112`.
+- **B3.** Quatro empresas compõem o universo ativo atual informado. Uma alteração de corte pode afetar vários colaboradores na mesma execução da pauta. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101-129`.
+
+Existe uma limitação adicional na comparação histórica com o outbox. A cópia elimina eventos processados após sete dias. A reconstrução de todas as pendências dos últimos 120 dias está [nao verificado]. `app/chamados/reconciliador.py:1543`, `:1749`.
+
+O cruzamento com o outbox também não mede a simultaneidade das execuções do comando de abandono e do comando de pauta. `app/ponto/management/commands/marcar_abandono_provisorio.py:72-105`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101-118`.
+
+**Colaboradores e minutos afetados por competência pela função real:** [nao verificado].
+
+## 3. A m4 está em produção?
+
+Pelo registro da obra, ainda aguarda pouso. `app/docs/BACKLOG.md:2546`, `app/docs/CORTES.md:787`. O hash efetivamente implantado e o conteúdo atual da main estão [nao verificado]. A cópia disponibilizada não contém metadados Git acessíveis.
+
+A comparação possível é a seguinte.
+
+| Bloqueio | Caminho anterior documentado | M4 |
+|---|---|---|
+| B1 | O consumidor chama o decisor do evento, conforme a comparação k3–m4 fornecida em x_1. A proteção anterior considera a competência entregue pelo K6. `app/ponto/tests/test_ponta_pequena_na_borda.py:11-14` | Introduz o desvio pelo limite carregado durante a fábrica, podendo baixar o evento sem decidir a HE. `app/chamados/reconciliador.py:1716-1741` |
+| B2 | A main exigia quatro dias civis desde a entrada e marcava a partir do dia civil seguinte. `app/ponto/management/commands/marcar_abandono_provisorio.py:31-33`, `:93-97` | O alcance adicional consulta K10 usando o colaborador carregado antes das travas. `app/ponto/management/commands/marcar_abandono_provisorio.py:72-105` |
+| B3 | A pauta era destinada à competência exportada. `app/pautas/tests/test_f3_beco1_pauta_exportada.py:1-7`, `:75-80` | Passa a alcançar também pagamento externo, conservando o corte anterior à trava. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101-118` |
+
+A comparação independente com a main atual permanece [nao verificado]. O laudo fornecido sustenta uma regressão específica da m4 em B1 e a ampliação de janelas preexistentes em B2 e B3.
+
+## 4. Destino pelo corte
+
+**DECIDIDO PELA LEI L-001, L-099, L-123 E PRINCÍPIO 7b — CONTINUAR A CURA | contestável.** `app/docs/LEIS.md:59`, `:124`, `:146`, `CLAUDE.md:162-170`.
+
+Três fundamentos:
+
+- O corte exige impacto medido pela função real, em colaboradores e minutos por competência. A condição para redução permanece [nao verificado]. `app/docs/CORTES.md:736`.
+- Regressão criada pela volta e bug provado no caminho da fatia bloqueiam o pouso. O bug encontrado na própria fatia exige cura imediata. `CLAUDE.md:24-25`, `:162-167`. [nao verificado]
+- As três janelas decorrem da coerência temporal do código, portanto pertencem a ESTRUTURA pela L-099. `app/docs/LEIS.md:124`.
+
+A cura cabe nas portas existentes de trava e releitura, inclusive na aquisição ordenada de Empresa e Colaborador já implementada. `app/folha/export.py:599-618`, `app/ponto/services/fechamento.py:2323-2343`.
+
+**Veredito:** os três bloqueios permanecem. A saída sustentada pela lei é curá-los na própria volta e repetir a certificação. O teto observado de zero alterações na trilha é insuficiente para aplicar a redução à lista do DP. `CLAUDE.md:162-170`, `app/docs/CORTES.md:736`.
+
+Leitura exclusiva. Nenhum arquivo criado, editado ou apagado.
 
 ## 20/12 12:32 · sessao 437cf10b1028 · - · - · origem=Ronald (tmux)
 
@@ -1491,22 +1587,4 @@ Identidade dos HEADs por Git, execução dos testes e ocorrência dos contraexem
 
 O gatilho formal de laço também merece registro. Os laudos g2 e g3 apresentam arquivos diferentes no `onde:` e redução de dois bloqueios para um, sem suites consecutivas vermelhas informadas. A condição automática da PARADA 3(c) não está satisfeita (CLAUDE.md:212-217). A comparação solicitada pode ser decidida pela lei viva.
 
-## 20/12 11:49 · sessao 1d483f425b08 · - · - · origem=Ronald (tmux)
-
-**O tratador existente basta.** O ponto comum é `toastLoteERecarregar`, que já concentra apresentação, persistência no histórico e recarga. Aprovar e rejeitar passam por ele, cancelar descarta o JSON válido. (`app/templates/ponto/ausencias.html:292`, `:314-345`)
-
-- O componente compartilhado `hxToast` adapta o `showToast` único. O tratador global de erros acompanha eventos HTMX, enquanto os lotes usam `fetch`. (`app/templates/core/_dialogo.html:26-87`, `:245`)
-- O middleware já normaliza as recusas HTTP acrescentando `mensagem`. O reparo mínimo seria consumir `msg`, `mensagem` e `erro` no tratador local, persistindo o mesmo texto mostrado, e fazer as três ações passarem por ele. (`app/core/middleware.py:19-44`, `app/templates/ponto/ausencias.html:314-345`)
-- Preservar a recarga imediata do cancelamento bem-sucedido, conforme D2 do brief fornecido. O erro do cancelamento deve ter a mesma recuperação das outras ações. (`app/templates/ponto/ausencias.html:292`)
-
-**RED por gesto real**
-
-1. Usuário autorizado a visualizar, sem permissão de edição, abre a lista e tenta cada ação. Capture a resposta HTTP 403 da própria porta. Verifique o texto exato da recusa no toast imediato e após a recarga, com consumo da chave. (`app/colaboradores/mixins.py:322-331`, `app/ponto/views.py:2360-2362`, `:2415-2418`, `:2455-2457`)
-2. Abra a lista com duas ausências aprovadas, selecione ambas, cancele B por outra operação e envie o lote A+B. Deve aparecer a mensagem real de resultado parcial, com uma cancelada e uma falha. (`app/ponto/views.py:2460-2487`)
-3. Estenda o smoke existente para transportar o status HTTP real e selecionar múltiplos IDs. A sonda hoje fabrica uma resposta HTTP 200 para o JSON e admite somente um ID. (`app/ponto/tests/test_aviso_abono_portas_f2.py:510-546`). Vermelho efetivamente executado [nao verificado].
-
-O PRINCIPIO distingue regressão criada de bug provado no caminho da fatia. B3 pertence ao caminho de tratamento diretamente tocado pelo D2, embora seja anterior. Recomendo continuar com esse conserto localizado. (`CLAUDE.md:162-170`, `app/templates/ponto/ausencias.html:292`, `:332`, `:345`)
-
-Os dois itens de fila permanecem fora do bloqueio. JSON `null` e falha de `history.replaceState` não têm ocorrência demonstrada [nao verificado]. A recuperação diante de indisponibilidade completa da navegação depende de conectividade e sessão, com ocorrência concreta [nao verificado]. (`app/templates/ponto/ausencias.html:314-321`, `app/static/sw.js:28-49`). O impacto em colaboradores e dias também é [nao verificado].
-
-_5621 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5622 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
