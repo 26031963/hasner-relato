@@ -1,7 +1,126 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 09:00** · publicado em **20/12/2026 09:00** (UTC-3)
+> Ultima resposta processada: **20/12/2026 09:06** · publicado em **20/12/2026 09:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 09:06 · sessao d6177e180782 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certifica RED e mutantes K3/K6/K7/N9, seguido de opus verificador | onde: bin/tests/test_juiz_novo_tem_corte.sh:118
+
+## Cura
+
+- A base passa a encolher exclusivamente por edição deliberada. Cada autoridade ausente do registro gera uma falha com instrução para retirar sua linha no mesmo commit. `bin/tests/test_juiz_novo_tem_corte.sh:15-16,72-82`.
+- Os ensaios sintéticos conferem as falhas e a integridade do conteúdo da base. `bin/tests/test_juiz_novo_tem_corte.sh:87-115`.
+- A composição da prontidão foi declarada, respeitando as camadas 2 e 1. `app/core/juizes.py:1605,1588,1939-1940`.
+
+## Prova
+
+Selo executado na cópia, rc=0. `bin/tests/test_juiz_novo_tem_corte.sh:118`.
+
+```text
+juiz_novo: OK (90 autoridades; novas sem corte: 0)
+```
+
+Censo em Python puro. `app/core/management/commands/gerar_diagrama.py:825-1121`.
+
+```text
+autoridades: 90
+autoridades ausentes do universo AST: []
+fontes ilegiveis: []
+erros de camadas/composicoes: []
+arestas: ([], [])
+ciclos: ([], [])
+incertezas: ([], [])
+recalculo: ([], [])
+sem chamador: ([], [])
+```
+
+A composição encontrada pelo censo percorre `app/folha/export.py:1276`, `app/folha/causas.py:62` e `app/ponto/supra_juiz.py:91`. Na base, a diferença de arestas continha exclusivamente essa composição.
+
+```text
+bash -n: OK
+py_compile: OK (app/core/juizes.py)
+git diff --check: OK
+```
+
+O diff contém exclusivamente os dois arquivos autorizados. Os temporários foram removidos. `app/core/juizes.py:1939-1940`, `bin/tests/test_juiz_novo_tem_corte.sh:85-86`.
+
+## RED-CERTO
+
+| Caso | Resultado exigido | Selo |
+|---|---|---|
+| Autoridade saiu do registro | 1 falha | `bin/tests/test_juiz_novo_tem_corte.sh:114` |
+| Saída junto com entrada sem corte | 2 falhas | `bin/tests/test_juiz_novo_tem_corte.sh:115` |
+| Reescrita da base sintética | Falha na comparação | `bin/tests/test_juiz_novo_tem_corte.sh:101-103` |
+| Composição ausente | Diferença de arestas | `app/core/tests/test_piramide_dos_juizes.py:51-61` |
+
+A leitura pela expressão regular antiga retornou 87 autoridades e deixou duas autoridades da base ausentes. `bin/tests/juizes_antes_da_trava.txt:39-40`.
+
+Certificação dos RED, execução dos mutantes e suíte pelo Code [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=bin/tests/test_juiz_novo_tem_corte.sh:72 e app/core/juizes.py:1939, testemunha=core.mapa.contrato::referencias_juizes (app/core/mapa/contrato.py:158), RED=bin/tests/test_juiz_novo_tem_corte.sh:114-115 e app/core/tests/test_piramide_dos_juizes.py:51, quem-mais-le=bin/regua.sh:138-145 e app/core/management/commands/gerar_diagrama.py:971, juizes novos=0, padrao=Architecture Conformance Test
+
+## Mutantes
+
+Os quatro patches passaram em `git apply --check --recount --unidiff-zero`. Execução dos mutantes [nao verificado].
+
+### K3
+
+Restaura a expressão regular antiga. O selo inteiro deve ficar vermelho pelas autoridades ausentes. `bin/tests/test_juiz_novo_tem_corte.sh:72-82`.
+
+```diff
+diff --git a/bin/tests/test_juiz_novo_tem_corte.sh b/bin/tests/test_juiz_novo_tem_corte.sh
+--- a/bin/tests/test_juiz_novo_tem_corte.sh
++++ b/bin/tests/test_juiz_novo_tem_corte.sh
+@@ -32,5 +32,2 @@
+-if ! AGORA="$(cd "$R/app" && PYTHONDONTWRITEBYTECODE=1 python3 -c \
+-    'from core.mapa.contrato import referencias_juizes; print("\n".join(referencias_juizes()))' | sort -u)"; then
+-  echo "juiz_novo: falhou a leitura do registro JUIZES"
+-  exit 1
+-fi
++AGORA="$(grep -oE "'[a-z_/]+\.py::[A-Za-z_][A-Za-z_0-9.]*'" "$R/app/core/juizes.py" \
++         | tr -d "'" | sort -u)"
+```
+
+### K6
+
+Retira a contagem de falhas por autoridade ausente. Deve derrubar os dois casos novos. `bin/tests/test_juiz_novo_tem_corte.sh:114-115`.
+
+```diff
+diff --git a/bin/tests/test_juiz_novo_tem_corte.sh b/bin/tests/test_juiz_novo_tem_corte.sh
+--- a/bin/tests/test_juiz_novo_tem_corte.sh
++++ b/bin/tests/test_juiz_novo_tem_corte.sh
+@@ -77 +77 @@
+-    _falha "juiz da base ausente do registro: $j -- se a saida foi deliberada, tire a linha de juizes_antes_da_trava.txt no mesmo commit" [nao verificado]
++    echo "juiz da base ausente do registro: $j -- se a saida foi deliberada, tire a linha de juizes_antes_da_trava.txt no mesmo commit" [nao verificado]
+```
+
+### K7
+
+Restaura a reescrita da base. Deve derrubar a comparação do conteúdo nos dois casos novos. `bin/tests/test_juiz_novo_tem_corte.sh:101-103,114-115`.
+
+```diff
+diff --git a/bin/tests/test_juiz_novo_tem_corte.sh b/bin/tests/test_juiz_novo_tem_corte.sh
+--- a/bin/tests/test_juiz_novo_tem_corte.sh
++++ b/bin/tests/test_juiz_novo_tem_corte.sh
+@@ -78,0 +79,3 @@
++  if [ -n "$sumiram" ]; then
++    printf '%s\n' "$registro" > "$base"
++  fi
+```
+
+### N9
+
+Remove a composição nova. Deve derrubar `test_selo_1_camadas_composicoes_e_matriz` pela aresta sem declaração. `app/core/tests/test_piramide_dos_juizes.py:51-61`.
+
+```diff
+diff --git a/app/core/juizes.py b/app/core/juizes.py
+--- a/app/core/juizes.py
++++ b/app/core/juizes.py
+@@ -1939,2 +1938,0 @@
+-    (('fechamento', 'quanto da competencia esta cumprido (prontidao)?'),
+-     ('chamado', 'a cobranca do dia cala porque a celula lavrada diz que o dia nao e de trabalho?')),
+```
 
 ## 20/12 09:00 · sessao 5695ea5bebde · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -2001,200 +2120,4 @@ Os limiares são propostos [nao verificado], fundamentados em L-002 e L-099. `ap
 
 **Resultado de produção:** colaboradores, dias, competências exportadas e divergências [nao verificado].
 
-## 20/12 08:06 · sessao 21714ce9a2b4 · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar sonda na sombra e colher casos reais | onde: app/ponto/services/fechamento.py:2019-2031,2069-2081
-
-## 1. Sonda PREVISTO-FILA-DO-OPUS
-
-**Impacto em produção [nao medido].** Os dois mensais mencionados no aval pertencem ao defeito já tratado pelos invalidadores. O saldo dos itens (1) e (2) permanece condicionado a caso real medido. `app/docs/CORTES.md:803`
-
-O script consulta os juízes reais de competência, entrega, guarda, tranca e prontidão. As coincidências temporais do item (1) são candidatas à investigação de concorrência. `app/ponto/services/fechamento.py:1835,1932,1962,2025-2031`, `app/folha/export.py:668,1201,1271-1277`
-
-```python
-# SOMBRA — leitura de fechamento_lido e prontidao.
-import datetime as dt
-import traceback
-from copy import copy
-from collections import defaultdict
-from django.db import connection, transaction
-from django.db.models import Q
-from django.utils import timezone
-from core.models import LogAuditoria
-from colaboradores.models import HistoricoVinculo
-from ponto.models import FechamentoMensal, PeriodoFechado
-from ponto.services.fechamento import (
-    empresas_com_competencia_guardada, competencias_do_fato,
-    periodo_trancado, fechamento_lido,
-)
-from folha.models import ExportacaoDominio
-from folha.export import (
-    competencia_entregue, janela_competencia,
-    grade_do_fechamento, prontidao,
-)
-
-def dia(t):
-    return timezone.localtime(t).date()
-
-def sondar(bloco):
-    conta = defaultdict(set)
-    cache = {}
-    qs = FechamentoMensal.objects.select_related(
-        'colaborador__empresa').order_by()
-    if bloco in (1, 3):
-        qs = qs.filter(Q(previsto_em__isnull=False) |
-                       Q(derivado_em__isnull=False))
-
-    for f in qs.iterator(chunk_size=200):
-        c = f.colaborador
-        m, a, e = f.mes, f.ano, c.empresa_id
-        if not e:
-            continue
-        k = (e, m, a)
-        if k not in cache:
-            cache[k] = (
-                competencia_entregue(e, m, a, registro=True),
-                bool(empresas_com_competencia_guardada(
-                    m, a, empresa_id=e)),
-                bool(periodo_trancado(e, m, a)),
-                ExportacaoDominio.objects.filter(
-                    empresa_id=e, mes=m, ano=a
-                ).order_by('gerado_em', 'pk').values_list(
-                    'gerado_em', flat=True).first(),
-            )
-        txt, guarda, tranca, primeira = cache[k]
-
-        def marcar(rotulo, dias=None):
-            if dias is None:
-                ini, fim = janela_competencia(c.empresa, m, a)
-                if (m, a) not in competencias_do_fato(c, ini, fim):
-                    raise ValueError('janela')
-                dias = (ini + dt.timedelta(days=i)
-                        for i in range((fim-ini).days + 1))
-            chave = (rotulo, a, m, int(bool(txt)),
-                     int(guarda), int(tranca))
-            conta[chave].update((c.pk, d) for d in dias)
-
-        # (1) Coincidencias de atos registrados.
-        # fechamento.py:2019-2031; export.py:599-618
-        if bloco == 1:
-            edicoes = {
-                dia(t) for t in LogAuditoria.objects.filter(
-                    Q(modelo='FechamentoMensal', objeto_id=f.pk) |
-                    Q(modelo='Colaborador', objeto_id=c.pk),
-                    acao='editar'
-                ).values_list('criado_em', flat=True)
-                .iterator(chunk_size=500)
-            }
-            if primeira and dia(primeira) in edicoes:
-                marcar('1_edicao_primeiro_TXT', [dia(primeira)])
-            transferencias = {
-                dia(t) for t in HistoricoVinculo.objects.filter(
-                    colaborador_id=c.pk, motivo='transferencia'
-                ).values_list('criado_em', flat=True)
-                .iterator(chunk_size=500)
-            }
-            if edicoes & transferencias:
-                marcar('1_edicao_transferencia',
-                       edicoes & transferencias)
-
-        # (2) Atos posteriores ao TXT vigente.
-        # fechamento.py:1633-1687,1803-1823; views.py:1479,1571
-        elif bloco == 2 and txt:
-            if f.aprovado_em and f.aprovado_em > txt.gerado_em:
-                marcar('2_aprovacao_candidata')
-            if LogAuditoria.objects.filter(
-                modelo='FechamentoMensal', objeto_id=f.pk,
-                acao='reabrir_fech_colab',
-                criado_em__gt=txt.gerado_em
-            ).exists():
-                marcar('2_reabertura_colab')
-            periodos = PeriodoFechado.objects.filter(
-                empresa_id=e, mes=m, ano=a
-            ).values_list('pk', flat=True)
-            if LogAuditoria.objects.filter(
-                modelo='PeriodoFechado', objeto_id__in=periodos,
-                acao='editar', criado_em__gt=txt.gerado_em,
-                valor_antes__status='fechado',
-                valor_depois__status='aberto'
-            ).exists():
-                marcar('2_reabertura_periodo_alcance')
-
-        # (3) Competencias com historia de guarda (LEIS.md:161).
-        # export.py:1221-1277
-        elif (bloco == 3 and (m, a) in ((9, 2026), (10, 2026))
-              and primeira and not guarda):
-            vivo = fechamento_lido(c, m, a)
-            if vivo is None:
-                marcar('3_sem_leitura')
-                continue
-            campos = ('minutos_previstos', 'dias_previstos')
-            previsto = f.previsto_em and any(
-                getattr(f, x) != getattr(vivo, x) for x in campos)
-            derivado = f.derivado_em and any(
-                getattr(f, x) != getattr(vivo, x)
-                for x in campos + ('minutos_realizados',
-                                    'minutos_abonados'))
-            livre = copy(f)
-            livre.previsto_em = None
-            pront = f.previsto_em and prontidao(f) != prontidao(livre)
-            if previsto or derivado or pront:
-                dias = [d['data'] for d in
-                        grade_do_fechamento(f)['dias']]
-                if previsto:
-                    marcar('3_previsto_diverge', dias)
-                if derivado:
-                    marcar('3_derivado_diverge', dias)
-                if pront:
-                    marcar('3_prontidao_diverge', dias)
-
-    for chave, pares in sorted(conta.items()):
-        print(chave, 'colabs', len({c for c, d in pares}),
-              'dias', len({d for c, d in pares}),
-              'colab_dias', len(pares))
-    print('bloco', bloco, 'baldes', len(conta), 'completa 1')
-
-for bloco in (1, 2, 3):
-    try:
-        with transaction.atomic():
-            with connection.cursor() as cur:
-                cur.execute('SET TRANSACTION READ ONLY')
-                cur.execute("SET LOCAL statement_timeout = '30s'")
-            sondar(bloco)
-    except Exception as exc:
-        t = traceback.extract_tb(exc.__traceback__)[-1]
-        print('bloco', bloco, type(exc).__name__,
-              t.filename, t.lineno)
-print('FIM')
-```
-
-A chave da saída contém rótulo, ano, mês, exportada, guardada e trancada, respectivamente. O item (1) conta dias dos atos registrados. Os itens (2) e (3) contam dias da janela ou grade alcançada. A execução do script permanece [nao verificado].
-
-## 2. O que a conta não vê
-
-- Ordem efetiva das transações concorrentes, empresa anterior e sobreposição dos commits. [nao medido] [nao verificado]
-- Aprovação automática durante a exportação, indistinguível pelo carimbo isolado. `app/ponto/services/fechamento.py:1633-1643`
-- Colaboradores efetivamente aprovados no instante da reabertura coletiva. [nao medido]
-- Dia exato da divergência mensal e prova de que ela nasceu na saída da guarda. [nao medido]
-- DIFF histórico, conteúdo dos TXT, reversões e arquivos de `/app/media` e `/app/logs`. [nao medido]
-
-## 3. Corte
-
-| Resultado confirmado | Destino |
-|---|---|
-| Zero casos reais | Manter registrado, sem construtor. `app/docs/CORTES.md:803` |
-| 1–9 colaboradores, nenhuma exportada errada | Aviso ou lista ao DP. `app/docs/CORTES.md:744,799-800` |
-| Erro comprovadamente cadastral | Cadastro. Limite numérico específico [nao verificado]. |
-| ≥10 colaboradores ou alguma exportada errada | Submeter à entrada de obra com impacto medido. `app/docs/CORTES.md:744,803` |
-
-**Arquivos prováveis da cura:**
-
-| Item | Arquivos |
-|---|---|
-| (1) Concorrência | `app/ponto/services/fechamento.py:2019-2081`, `app/folha/export.py:599-618`, `app/colaboradores/views.py:1491-1517` e teste. |
-| (2) Atos em guardada | `app/ponto/services/fechamento.py:1633-1687,1803-1823`, `app/ponto/views.py:1459-1573` e teste. |
-| (3) Saída da guarda | `app/ponto/services/fechamento.py:37-44,2027-2031`, `app/folha/export.py:1221-1277`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:158-173`. |
-
-A decisão de construir permanece pendente da medição. `app/docs/CORTES.md:803`
-
-_5538 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5539 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
