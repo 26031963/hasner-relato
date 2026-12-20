@@ -1,7 +1,137 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 07:55** · publicado em **20/12/2026 07:56** (UTC-3)
+> Ultima resposta processada: **20/12/2026 07:56** · publicado em **20/12/2026 07:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 07:56 · sessao b4fafb04c59d · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: achado | proximo: RED de contagem e paridade da leitura de destinos ocupados | onde: app/chamados/services/disputa_emissao.py:230
+
+## 1. Onde estão as consultas
+
+Os maiores sítios de x_1, por cadeia de chamada:
+
+| Cadeia | Consultas | Repetidas |
+|---|---:|---:|
+| Órfãs → reatar → derivar → `exists` (`disputa_emissao.py:232`) | 7.851 | 6.277 |
+| Órfãs → reatar → derivar → dia da célula (`juizes.py:103`) | 2.571 | 2.357 |
+| Órfãs → reatar → derivar → chamados vivos (`disputa_emissao.py:206`) | 810 | 775 |
+| Mensal → rubricas → intervalo → escala (`escala/utils.py:2341`) | 1.119 | 1.119 |
+| Mensal → rubricas → previsto → escala (`escala/utils.py:2341`) | 1.119 | 1.110 |
+
+A cadeia do derivador concentra **9.409 das 23.786 consultas repetidas (39,6%)**. `x_1_placar.txt:4–5`
+
+| Fase | Tempo | Participação |
+|---|---:|---:|
+| Mensal | 46,26 s | 41,99% |
+| Cartório | 30,59 s | 27,77% |
+| Resto | 30,57 s | 27,76% |
+| Emissão | 1,51 s | 1,37% |
+| DiaPago | 0,98 s | 0,89% |
+| Trava Empresa | 0,25 s | 0,22% |
+| Push mock | 0 s | 0% | [nao verificado]
+| Total | 110,16 s | 100% |
+
+Fonte: `x_1_placar.txt:1`. Tempo individual dos sítios SQL e economia em segundos [nao verificado].
+
+## 2. O que o derivador lê
+
+- Uma consulta inicial aos chamados do colaborador em `VIVOS`, excluindo `disputa_supervisao`. `app/chamados/services/disputa_emissao.py:202–206`
+- Por chamado compatível com o motivo, consulta a existência de pergunta com aquele destino, mesmo motivo e `materializada_em IS NULL`, inclusive de outra disputa. `app/chamados/services/disputa_emissao.py:215–233`
+- Somente após passar essa guarda, consulta o dia do fato. Pode ler célula, batida, disputa, perguntas e histórico. `app/chamados/juizes.py:51–87,102–174`
+- Havendo múltiplos candidatos, consulta os turnos abertos para desempatar. `app/chamados/services/disputa_emissao.py:131–167,239–248`
+
+A guarda de existência pode ser alimentada de uma vez por chamada. A leitura da célula também admite alimentação conjunta dos chamados. Existe `dias_do_fato` para leitura em lote, cuja avaliação antecipada exigiria conferir a paridade das exceções e dos degraus percorridos. `app/chamados/juizes.py:177–238`
+
+Preservar a ordem **motivo → ocupação → dia → desempate**, inclusive a ausência de consulta de ocupação quando nenhum motivo casa. Uma escrita concorrente pode alterar a fotografia observada entre consultas. O derivador não adquire trava própria, e a equivalência diante de escritas concorrentes e falhas SQL intercaladas está [nao verificado]. `app/chamados/services/disputa_emissao.py:195–258`
+
+## 3. Quem chama e onde repete
+
+- Batida → reconciliador → órfãs → `reatar_pergunta_orfa`: uma derivação por pergunta selecionada naquela passagem. **810 derivações medidas, média de 11,91 por batida.** `app/ponto/signals.py:245–255` · `app/chamados/reconciliador.py:1868–1878,1966–2023` · `x_1_placar.txt:4`
+- `gerar_perguntas_disputa`: deriva por motivo e pode chamar o reatamento após criar a pergunta órfã. `app/chamados/services/disputa_emissao.py:434–436,472–498`
+
+O conjunto de chamados vivos é relido para cada pergunta, inclusive perguntas da mesma disputa. Quantas vezes a mesma pergunta ou disputa foi visitada nas 68 batidas [nao verificado].
+
+**Há escritas entre derivações:** reapontamento, materialização e reemissão podem modificar destino, carimbo e estado. A costura relê sob trava. `app/chamados/reconciliador.py:1174–1237,2085–2137` · `app/chamados/services/fio.py:1023–1053,1174–1183,1252–1261`
+
+## 4. Primeira fatia única
+
+`app/chamados/services/disputa_emissao.py::_derivar_chamado_destino`
+
+Na primeira passagem elegível, ler de uma vez os IDs dos chamados vivos ocupados por perguntas com:
+
+- `chamado_destino_id` pertencente aos chamados carregados.
+- `motivo` igual ao solicitado.
+- `materializada_em IS NULL`.
+
+Usar pertencimento ao conjunto local de IDs para a guarda da linha 230. Conservar a consulta ao dia e o desempate atuais. `app/chamados/services/disputa_emissao.py:202–258`
+
+**Economia esperada:** 7.851 − 810 = **pelo menos 7.041 consultas** na cadeia das órfãs, aproximadamente 103,5 por batida e 16,3% do total de x_1. A conta pressupõe até uma consulta de ocupação por derivação. Economia efetivamente obtida [nao verificado]. `x_1_placar.txt:1,4`
+
+A candidata supera em quantidade de consultas a fatia de 272 releituras de DNA investigada em x_2. `app/escala/utils.py:1545–1546` · `x_1_placar.txt:1`
+
+## 5. Censo
+
+### Escritores
+
+| Campo | Escritores localizados |
+|---|---|
+| `chamado_destino` | Nascimento/reuso e reapontamento. `app/chamados/models.py:3657–3685` · `app/chamados/services/fio.py:1258–1261`. Exclusão com `SET_NULL` em `models.py:4303–4308`. |
+| `motivo` | Nascimento. `app/chamados/models.py:3020,3674`. |
+| `materializada_em` | Escrita do carimbo e descarimbo em lote. `app/chamados/models.py:3796–3800,4105–4107`. |
+| `status_local` | Nascimento e `_gravar_estado`. `app/chamados/models.py:261,337,1196`. |
+
+Guardas estáticas dos escritores existentes em `app/core/tests/test_contract_escritores_estado.py:61,85–95,203` e `app/chamados/tests/test_selo_status_so_pelas_portas.py:28–48,340–363,411–462`.
+
+### Leitores
+
+Inventário dos principais sítios explícitos dos campos da fatia:
+
+- Costura, dedup e emissão — `app/chamados/models.py:394,1600,1700,3716,4028–4037` · `app/chamados/services/disputa_emissao.py:232,860,1196,1235,1500–1502,2216–2217` · `app/chamados/services/fio.py:81,178–181,288–290,2577,2658–2662`.
+- Julgamento, reconciliação e materialização — `app/chamados/juizes.py:273,300,735,769–800,916–931,1582,1698,2329,2645` · `app/chamados/reconciliador.py:735,747,807,1361,1970,2022` · `app/chamados/services/materializacao.py:151–152,1138,1300,1800,1880,1922,2373,2402`.
+- Validação e Cartório — `app/chamados/services/validacao.py:254,462,561,687,1305` · `app/ponto/services/cartorio.py:152,1631,1969,1989`.
+- Fila, apresentação e signals — `app/chamados/services/fila.py:126` · `app/chamados/services/painel.py:67,155,189,213–224` · `app/chamados/signals.py:76,200,216,319,388`.
+
+O inventário existente das leituras de carimbo cru registra expressamente o derivador como leitura para dedup. `app/chamados/tests/test_contract_leitores_vitalidade.py:115,364`. Fechamento exaustivo de todos os consumidores dos quatro campos, inclusive leituras dinâmicas [nao verificado].
+
+### Laços semelhantes
+
+- `app/chamados/services/disputa_emissao.py:1191–1237` — consulta perguntas por chamado em dois laços, com possibilidade de escrita entre eles.
+- `app/ponto/management/commands/reconciliar_fantasmas.py:167,196–201` — consulta por chamado, com filtro adicional de disputa aberta.
+- `app/ponto/services/cartorio.py:152,1631,1969,1989` — alimentação conjunta já existente.
+
+## 6. REDs e mutantes
+
+**RED de volume:** oito chamados compatíveis, em dias distintos, um único destino correto. Capturar SQL e exigir uma consulta de ocupação, com retorno exato `(chamado, dia)`. Hoje o código executa oito. `app/chamados/services/disputa_emissao.py:206–239` · fixture em `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:47–56`.
+
+| Caso de paridade | Mutante individual |
+|---|---|
+| Pergunta viva já pendurada, inclusive de outra disputa | Retirar guarda de destino ou acrescentar filtro de disputa |
+| Dois motivos pendurados no mesmo chamado, terceiro livre | Retirar filtro de motivo |
+| Pergunta materializada libera destino | Retirar filtro de carimbo nulo |
+| Chamado terminal, de outro colaborador ou `disputa_supervisao` | Retirar cada filtro isoladamente |
+| Categoria incompatível | Retirar teste de pertencimento ao motivo | [nao verificado]
+| Dois candidatos do mesmo dia | Escolher o primeiro sem desempatar |
+| Chamado sem dia, candidato único | Exigir dia do chamado |
+| Data da pergunta diferente do contexto | Inverter prioridade |
+| Candidato ocupado ou incompatível cujo juiz de dia levantaria exceção | Antecipar avaliação do dia |
+
+Base: `app/chamados/services/disputa_emissao.py:195–258`. Controles existentes em `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:97–143`, `test_selo_desempate_destino.py:86–127` e `test_selo_derivacao_pela_data_da_pergunta.py:80–108`.
+
+Execução dos REDs e mutantes [nao verificado].
+
+## 7. Arquivos e cruzamentos
+
+Arquivos candidatos:
+
+- `app/chamados/services/disputa_emissao.py:230`
+- `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:47`
+
+Pelo filtro exato de caminho de x_3, `disputa_emissao.py` cruza, entre outras, as famílias `diff-abono-*`, `diff-ramo2-*`, `wt-codex-bug-orfao-com-par-*`, `wt-orfpar-rec-*`, `wt-codex-intervalo-pre-assinalado-contrato-*`, `wt-intervalo-*`, `wt-codex-p14-*`, `wt-p14-*`, `wt-codex-reabrir-questionario-*` e `wt-reabrir-rec-*`. A lista integral corresponde às entradas desse caminho em `x_3_copias_que_tocam.txt`. Obra viva, sobreposição de hunks e cruzamento do arquivo de teste [nao verificado]. [nao verificado]
+
+**Perguntas de lei: 0.**
+
+Leitura concluída sem alteração de arquivos.
 
 ## 20/12 07:55 · sessao 57614293a6c7 · - · - · origem=Ronald (tmux)
 
@@ -1308,10 +1438,4 @@ P2 concluída e encaminhada à consolidação, com sondas para CARTA, O261, LENV
 
 As sondas não foram executadas contra produção [nao verificado]. Nenhum arquivo foi criado, modificado ou apagado.
 
-## 20/12 07:28 · sessao 2d216d00e63b · - · - · origem=Ronald (tmux)
-
-Leitura x_3 concluída. Encaminhei os scripts de A4, BO e PORTA-TRANCA, as referências das autoridades, os cortes por incidência e as limitações de cada medida.
-
-A4 e BO permanecem parcialmente sem número. PORTA-TRANCA, DIAPAGO, JUIZ-NOVO e CORTES seguem as decisões fornecidas em x_4. Nenhum arquivo foi alterado e nenhuma sonda foi executada.
-
-_5514 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5515 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
