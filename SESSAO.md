@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 10:46:05.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (17.4 MB). Acoes na janela: **288**.
+**Medido em 20/12/2026 10:51:23.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (17.4 MB). Acoes na janela: **289**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 10:48:58 | Bash |  | `cd /home/ronald/saas-hasner; r=0; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py \|\| r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M; [ $r =  ...` |
 | 10:43:55 | Bash |  | `cd /home/ronald/saas-hasner; python3 - "$(date +%H:%M)" <<'E' import sys,re H=sys.argv[1] def ler(p): return open(p,encoding='utf-8').read() def gravar(p,s): open(p,'w',encoding='utf-8').write(s) def topo(o,l): p=f'logs/{o}/PROXIMO.md'; gravar(p,l+'\n'+ler(p)) p='app/docs/RELATO.md'; s=ler(p) a='- 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta' as ...` |
 | 10:43:31 | Bash |  | `cd /home/ronald/saas-hasner; O=$PWD/logs/ESMERIL-DA-FABRICA; A11=acab1f73960a8dedf7ba6fa3489cac026baa9820 echo "== inteira antiga"; grep -l 'wt-codex-esmeril-da-fabrica-045941' $O/*/*.{sh,txt} 2>/dev/null; git -C /home/ronald/wt-codex-esmeril-da-fabrica-045941 log --oneline -1; for d in $(grep -l 'wt-codex-esmeril-da-fabrica-045941' $O/*/*.{sh,txt} 2>/dev/null \| xargs -n1 dirname \| sort -u); do  ...` |
 | 10:43:18 | Bash |  | `cd /home/ronald/saas-hasner; V=logs/ESMERIL-DA-FABRICA/volta_a16; ls -la $V \| cut -c25-; cat $V/lanca.sh; cat $V/carga_inicio 2>/dev/null; pgrep -af 'esmeril-da-fabrica\|volta_a16\|verif_a16' \| cut -c1-180; cat /tmp/juliani_db_test.lock.quem; git merge-tree --write-tree acab1f73960a8dedf7ba6fa3489cac026baa9820 f1f3df2b42c71891fb79e18852464a6dde9ccb65 \| head -3` |
