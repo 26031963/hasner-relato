@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 09:25:44.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (5.3 MB). Acoes na janela: **109**.
+**Medido em 20/12/2026 09:30:24.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (5.4 MB). Acoes na janela: **112**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 09:29:42 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 09:29:35 | Bash |  | `cd /home/ronald/saas-hasner; head -12 logs/VAO-DA-JORNADA-JUIZ/PROXIMO.md \| cut -c1-900; grep -n "^\| VAO-DA-JORNADA-JUIZ" app/docs/BACKLOG.md \| cut -c1-1500; ls -dt logs/VAO-DA-JORNADA-JUIZ/*/ \| head -8; echo; ls -dt logs/BUG-ORFAO*/*/ \| head -6; head -2 logs/BUG-ORFAO*/PROXIMO.md \| cut -c1-500; ssh pista estado > /tmp/claude-1001/s/528684031423/scratchpad/pista.txt 2>&1; awk '/na fila/' /tm ...` |
+| 09:29:24 | Bash |  | `cd /home/ronald/saas-hasner; python3 bin/codex_vagas_estado.py 2>&1 \| tail -8 \| cut -c1-300; for o in SELOS-LENTOS-CENSO-300 B3-SOLTA-INSTAVEL ESMERIL-DA-FABRICA PISTA-PESO PUBLICADOR-NUMA-PASSADA CUSTO-DE-COORDENACAO-TURNOS-1012-0235 LIMPEZA-3-ORIGEM-1212-2010 REGISTRO-LIMPO DIA-DA-BATIDA-JUIZ-UNICO COMPETENCIA-PAGA-UM-JUIZ VAO-DA-JORNADA-JUIZ EC141-JORNADA-42H-1012-1110 BUG-ORFAO VINCULO-DE-HO ...` |
 | 09:24:17 | Bash | Ajusta a citação do texto corrigido e espera a próxima colheita | `cd /home/ronald/saas-hasner; sed -i 's/(CORTES.md:864, "1o lote = as 35 fatias")/(CORTES.md, "1o lote = as 35 fatias que a leitura contou")/' logs/avais/PIRAMIDE-LOTE-POR-CAMADA-2012-0920/texto_corrigido.txt M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \|  ...` |
 | 09:24:09 | Bash | Grava o recibo vermelho, o texto corrigido e a linha no RELATO | `cd /home/ronald/saas-hasner; I=PIRAMIDE-LOTE-POR-CAMADA-2012-0920; grep -n "1o lote = as 35" app/docs/CORTES.md \| cut -c1-420; grep -n "classe\\|camada" app/core/management/commands/gerar_diagrama.py \| head -3; git show 700e2c9b8:app/core/juizes.py \| sed -n '2002,2031p' python3 bin/disjuntor.py --grava-confere $I; echo "confere rc=$?" cat > logs/avais/$I/texto_corrigido.txt <<'EOF' aval Ronald: ...` |
 | 09:23:57 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/avais/PIRAMIDE-LOTE-POR-CAMADA-2012-0920/r.md` |
