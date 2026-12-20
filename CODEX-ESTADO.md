@@ -1,7 +1,211 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 13:57** · publicado em **20/12/2026 13:58** (UTC-3)
+> Ultima resposta processada: **20/12/2026 14:20** · publicado em **20/12/2026 14:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 14:20 · sessao de8fff3afddc · REABRIR-QUESTIONARIO-DESTRUTIVO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 5 | proximo: corrigir a selecao de respostas pela leitura composta e restaurar a cobertura do relogio | onde: app/chamados/juizes.py:1965
+
+A volta fornecida registra 20.967 testes, zero vermelhos, zero ocorrências fora da catraca e Ruff verde. O controle dos 183 testes também passou. A verificação independente da execução está [nao verificado]. `x_5_volta.txt:1`, `x_4_placar.txt:1` [nao verificado]
+
+## 1. B1, B2 e B4 da volta anterior
+
+**B1 — FECHADO na origem.**
+
+1. O template da volta anterior passava `com_pendentes=True` a uma tag cuja assinatura em produção desconhecia esse argumento.
+2. Os dois templates voltaram à chamada histórica com um argumento.
+3. A tag nova publica a existência de pendentes no contexto e devolve um inteiro.
+4. A tag antiga também devolve inteiro. A variável ausente deixa o template novo mostrar o rótulo antigo.
+
+O teste novo exercita as duas telas, com contagens zero e um, exige HTTP 200, campos ocultos e texto correspondente. `app/chamados/templatetags/chamados_tags.py:263`, `app/templates/chamados/detalhe_local.html:324`, `app/templates/chamados/partials/modal_fio.html:405`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:100`
+
+**B2 — FECHADO para o contraexemplo original.**
+
+1. A supervisão registra REABERTURA em T2.
+2. O colaborador responde pela API normal com relógio recuado para T1. A coluna recebe texto e instante T1.
+3. A redução ordena os atos cronologicamente. A REABERTURA T2 elimina o instante da resposta vigente.
+4. Agora tanto a carga do modal quanto a leitura do banco entregam a composta ao C21.
+5. Encontrada a pendente viva, o seletor devolve queryset vazio.
+6. O POST aceita zero retiradas e recobra uma pergunta. A eventual irmã respondida permanece intacta.
+
+Os dois contraexemplos anteriores estão cobertos por GET e POST reais, incluindo a comparação das fotos completas das perguntas e seus atos. `app/api/views.py:2576`, `app/chamados/models.py:5066`, `app/chamados/services/acoes_disputa.py:105-133`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:87-99`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:247-285`
+
+Há uma divergência residual no seletor de **retirada**, demonstrada no item 4.
+
+**B4 — FECHADO para a recobrança.**
+
+1. O logout limpa o token.
+2. `push_fcm_colaborador` devolve `ok=False`. [nao verificado]
+3. `recobrar_questionario` conserva `enviou=False`.
+4. O prazo é renovado e a nota e a auditoria informam cobrança sem aviso.
+5. O POST utiliza diretamente o resultado do serviço.
+
+A atribuição incondicional de sucesso foi eliminada. `app/api/views.py:2414`, `app/chamados/fcm_utils.py:104`, `app/chamados/services/disputa_emissao.py:2015-2040`, `app/chamados/views.py:1483-1491`
+
+## 2. Deploy [nao verificado]
+
+Resultados para uma resposta corrigível e uma eventual pendente viva, considerando os formulários imediatamente anteriores à obra, fornecidos em x_1.
+
+| Estado | Template novo + processo antigo | Template antigo + processo novo |
+|---|---|---|
+| Só respondida corrigível | Anuncia uma retirada. POST reabre uma. | Anuncia uma retirada. POST reabre uma. |
+| Mista | Anuncia uma retirada, com confirmação. POST antigo retira a resposta. | Anuncia zero, com rótulo antigo. POST novo recobra a pendente. |
+| Só pendente viva | Anuncia zero, com rótulo antigo. POST recobra. | Anuncia zero, com rótulo antigo. POST recobra. |
+| Só pendente morta | Modal oferece Reabrir. POST recusa a cobrança. | Modal oferece Reabrir. POST recusa a cobrança. |
+
+Fontes para o processo anterior, `app/chamados/templatetags/chamados_tags.py:252` e `app/chamados/views.py:1474` nas versões contidas em x_1. Fontes para o processo novo, `app/chamados/services/acoes_disputa.py:121`, `app/chamados/views.py:1473-1497`.
+
+A janela com processo antigo conserva o comportamento anterior na disputa mista. Essa é a consequência do fallback solicitado em D1. A existência da janela de processos simultâneos está documentada em `bin/deploy.sh:4-14`.
+
+**Contexto e vazamento.** A tag escreve `reabrir_tem_pendentes` em toda chamada, inclusive quando encontra a contagem no cache. O botão de cada cartão lê a variável após a própria chamada. O cache é indexado pelo PK da disputa e pertence ao contexto do render. Portanto, um cartão sem pendentes sobrescreve o `True` de um cartão anterior. `app/chamados/templatetags/chamados_tags.py:267-278`, `app/templates/chamados/partials/modal_fio.html:405-413`, `app/templates/chamados/detalhe_local.html:324-332`
+
+O selo de deploy simula a tag antiga em um GET. A execução integral de um processo antigo durante o deploy está [nao verificado]. `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:100-126`
+
+## 3. Anúncio x POST
+
+| Estado | Anúncio e efeito efetivo | Fonte |
+|---|---|---|
+| Só respondidas corrigíveis | Anuncia N, confirma e retira N, com foto e autoria. | `app/chamados/views.py:1473-1481`, `app/chamados/services/disputa_emissao.py:1871-1892` |
+| Mista | Zero retiradas, cobrança, preservação integral das respostas. | `app/chamados/services/acoes_disputa.py:129-133`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:166` |
+| Só pendentes vivas | Cobra, renova prazo e registra trilha. | `app/chamados/services/disputa_emissao.py:2008-2040` |
+| Só pendentes mortas | Modal oferece Reabrir. POST avisa que nenhuma está viva. | `app/templates/chamados/partials/modal_fio.html:405-413`, `app/chamados/views.py:1492-1497` |
+| Tela velha, disputa ou contagem alterada | Recusa e pede recarga. | `app/chamados/services/acoes_disputa.py:142-148`, `app/chamados/views.py:1473-1476` |
+| Dono desligado, resposta ainda selecionável | Anuncia retirada, escritor devolve zero, POST avisa. | `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:216` |
+| Ato pendente vivo, coluna respondida | Anuncia cobrança e preserva respostas. | `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:247-285` |
+| Ato pendente morto, coluna respondida | Pode anunciar retirada indevida. | `app/chamados/juizes.py:1694-1698`, `app/chamados/juizes.py:1962-1968` |
+
+**F1 — FILA. Anúncio de operação sem efeito.** Uma disputa aberta contendo apenas uma pendente morta oferece Reabrir no modal. O POST recusa corretamente. No detalhe, o filtro de perguntas vivas pode ocultar o formulário. Se a disputa contém apenas respostas protegidas por materialização, a mensagem de fallback pode ainda dizer que nenhuma pergunta foi cadastrada. `app/chamados/tests/test_reabrir_pendente_pelo_juiz.py:78-83`, `app/chamados/services/acoes_chamado.py:358-368`, `app/templates/chamados/detalhe_local.html:321`, `app/chamados/views.py:1497`
+
+**F2 — FILA. Dono desligado residual.** O teste reproduz a divergência entre anúncio de uma retirada e escrita de zero por atualização direta do cadastro. O desligamento normal encerra perguntas e disputas. A ocorrência desse residual pela porta normal está [nao verificado]. `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:216`, `app/colaboradores/services/desligamento.py:230-250`
+
+**F3 — FILA. Tela velha com mesma quantidade.** Se A deixa de ser corrigível e B passa a sê-lo, mantendo N=1 e a disputa eleita, a comparação aceita o formulário antigo e retira B. O contrato vigente verifica quantidade e disputa, sem identificar individualmente as respostas anunciadas. `app/templates/chamados/partials/modal_fio.html:409-410`, `app/chamados/views.py:1470-1478`
+
+## 4. Zero pendentes pela composta e seleção pela coluna
+
+**B1 NOVO — BLOQUEIA. O seletor pode retirar uma resposta que o próprio C21, pela leitura composta, considera inexistente como resposta vigente.**
+
+Contraexemplo pela composição de portas reais:
+
+1. Produzir a divergência T2/T1 do teste novo sobre uma pergunta A, sem materialização e de uma competência ainda aberta. A coluna fica respondida e o ato fica pendente. `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:87-99`
+2. A mesma disputa contém uma irmã B de outra competência, respondida e aguardando validação. A emissão permite agregar perguntas de diferentes dias à disputa aberta. `app/chamados/services/disputa_emissao.py:1244-1246`, `app/chamados/services/disputa_emissao.py:1290-1307`
+3. Trancar a competência de A. O C6 passa a considerá-la morta apenas por leitura da tranca. O encerrador da competência conserva as colunas da pergunta. `app/ponto/services/fechamento.py:1779-1799`, `app/chamados/juizes.py:1605-1606`, `app/chamados/services/competencia_trancada.py:131-152`
+4. B conserva a disputa aberta por ser resposta sem veredito em competência aberta. `app/chamados/models.py:2132-2146`, `app/chamados/services/competencia_trancada.py:173-183`
+5. `pendentes_a_cobrar` devolve zero. A não é viva e B está respondida. `app/chamados/services/acoes_disputa.py:116-118`
+6. `perguntas_corrigiveis` inclui A pelo instante e texto da coluna. A ausência de materialização satisfaz `pergunta_sem_lastro_ou_viva`, mesmo morta. B também entra. `app/chamados/juizes.py:1694-1698`, `app/chamados/juizes.py:1962-1968`
+7. O formulário pode anunciar duas retiradas. O escritor registra nova foto da resposta de A e limpa ambas as perguntas, embora a composta já considere A pendente. `app/chamados/views.py:1473-1478`, `app/chamados/services/disputa_emissao.py:1871-1892`
+
+O defeito está na seleção da resposta a retirar. A correção da precedência da cobrança cobre o caso vivo, mas o caso morto continua selecionado pela coluna.
+
+A direção inversa, ato respondido e coluna não respondida, exige texto presente com instante da coluna ausente. A porta normal veta esse par. Produtor atual dessa direção [nao verificado]. `app/chamados/models.py:5156-5163`, `app/chamados/services/fio.py:2071-2089`
+
+A execução do contraexemplo completo, alteração de dinheiro ou de uma exportação vigente e ocorrência no estoque real estão [nao verificado]. O x_9 informa zero divergências booleanas na fotografia fornecida. `mede.py:14-19`
+
+## 5. Chamadores e atomicidade da recobrança
+
+O único chamador de produção localizado de `recobrar_questionario` é a view do Reabrir. Ela lê os dois campos do retorno. O teste direto do serviço lê `pendentes`, e os testes novos verificam o retorno completo. O dublê C45 também incorpora a função real. `app/chamados/views.py:1483-1491`, `app/chamados/tests/test_recobrar_questionario.py:127-141`, `app/chamados/tests/test_recobrar_questionario.py:211-215`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:366-369`
+
+Na versão anterior, a view já condicionava a chamada à existência de pendentes. Nenhum chamador de produção localizado dependia de prazo, nota ou aviso com zero pendentes. O retorno antecipado está antes de todos esses efeitos. `app/chamados/views.py:1483` na versão anterior de x_1, `app/chamados/services/disputa_emissao.py:2008-2010`
+
+**F4 — FILA. Push externo antes do commit.** Um FCM aceito pode ser seguido por falha na gravação do prazo ou por exceção no render HTMX. A transação é desfeita e o aviso externo já foi enviado. O render ocorre dentro do `atomic`, pois `_responder` é avaliado antes da saída do bloco. `app/chamados/fcm_utils.py:85-87`, `app/chamados/services/disputa_emissao.py:2016-2039`, `app/chamados/views.py:1441-1448`, `app/chamados/views.py:1469-1491`, `app/core/respostas.py:190`
+
+O risco de rollback após push já existia na ordem anterior. A mudança amplia a janela para incluir falha na gravação do prazo. O teste M12 verifica a precedência do envio, sem exercitar rollback. A ocorrência real dessa falha está [nao verificado]. `app/chamados/services/disputa_emissao.py:2004` na versão anterior contida em x_1, `app/chamados/tests/test_recobrar_questionario.py:119-145`
+
+## 6. Os quatro resultados do envio
+
+| Resultado | Retorno | Mensagem, nota e auditoria |
+|---|---|---|
+| Sem token | `push=False` | Cobrança registrada, prazo renovado sem aviso | [nao verificado]
+| FCM recusado | `push=False` | Mesma informação | [nao verificado]
+| Exceção no envio | `push=False` | Mesma informação | [nao verificado]
+| FCM aceito | `push=True` | Aviso reenviado e prazo renovado | [nao verificado]
+
+Os quatro casos usam a mesma quantidade devolvida pelo serviço. O teste exige prazo de vinte minutos, autoria da nota, auditoria e mensagem coerentes. `app/chamados/services/disputa_emissao.py:2008-2040`, `app/chamados/views.py:1484-1491`, `app/chamados/tests/test_recobrar_questionario.py:140-175`
+
+O resultado positivo comprova aceitação do envio pelo FCM. A recepção física no aparelho permanece [nao verificado]. `app/chamados/fcm_utils.py:85-87`
+
+**F5 — FILA. A reabertura integral ainda afirma notificação sem conferir o retorno.** Com somente uma resposta corrigível e colaborador sem token, o POST reabre, recebe `ok=False` do FCM e informa que o colaborador foi notificado. É o outro ramo da view, anterior à obra e fora da alteração de recobrança pedida em D5. `app/chamados/views.py:1505-1521`, `app/chamados/fcm_utils.py:104-105`
+
+## 7. B3 e o dado de produção
+
+**B3 — ENCERRADO pelo aval de 20/10 quanto à precedência da cobrança.** A obra determina preservar as respostas enquanto houver pendente a cobrar. `app/docs/BACKLOG.md:3331`
+
+O teste novo prova a volta da validada sem materialização para a seleção de retirada: [nao verificado]
+
+- Confirma validação composta e `materializada_em=None`.
+- Acrescenta irmã pendente, cobra com zero retiradas e compara a foto da validada.
+- A irmã responde pela API.
+- O modal passa a anunciar duas retiradas.
+- O POST retira ambas e o teste confere o texto, a validação original e a autoria da foto da primeira. [nao verificado]
+
+`app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:287-311`
+
+A fixture prepara a validação pela porta interna `_carimbar_validacao`. O teste comprova o comportamento posterior do Reabrir sobre esse estado. A produção da falha de materialização pela porta completa de validação está [nao verificado] nesse teste. `app/chamados/tests/_ato_da_fixture.py:47-51`
+
+O x_9 informa:
+
+- 38.665 perguntas em 521 disputas abertas. `mede.py:10-18`
+- Zero divergências booleanas entre ato e coluna. `mede.py:14-19`
+- 311 disputas mistas. `mede.py:21-27`
+- 45 perguntas validadas sem materialização, em 18 disputas de 18 colaboradores, com irmã pendente viva. `mede.py:21-28`
+
+Esses números estabelecem a presença dos estados medidos na saída fornecida. O futuro retorno das 45 ao Reabrir, a existência de lastro material apesar da ausência do carimbo e os efeitos efetivos de uma retirada estão [nao verificado].
+
+## 8. Custo do ramo do banco
+
+O modal completo e o parcial usam `com_explicacao=True`. A carga agrupa as perguntas por disputa, complementa as disputas eleitas cujo universo falta e entrega a lista à tag. O anúncio é calculado uma vez por disputa durante aquele render. `app/chamados/views.py:924`, `app/chamados/services/fio.py:322-349`, `app/chamados/services/fio.py:486-505`, `app/chamados/services/fio.py:712`, `app/chamados/templatetags/chamados_tags.py:267-278`
+
+O ramo do banco é utilizado pelo detalhe, uma vez para seu formulário, e pelo POST. Nenhuma chamada de produção por pergunta ao novo carregador foi localizada. No detalhe já existe uma carga anterior do universo da disputa, que o anúncio ainda busca novamente. `app/chamados/services/acoes_chamado.py:359`, `app/templates/chamados/detalhe_local.html:324`, `app/chamados/services/acoes_disputa.py:129-130`, `app/chamados/services/disputa_emissao.py:2008`
+
+| Situação | Volta anterior | Volta atual |
+|---|---:|---:|
+| Carga avulsa, disputa vazia | 1 consulta | 1 consulta |
+| Carga avulsa, coluna com pendentes | 2 consultas | 2 consultas |
+| Carga avulsa, disputa não vazia, toda respondida na coluna | 1 consulta | 2 consultas |
+| Cobrança comum, chamadas ao carregador no POST | 3 | 2 |
+| Anúncio do modal com universo carregado | 0 consultas de carga | 0 consultas de carga |
+
+A conta é das consultas de perguntas e prefetch de decisões. O C6 pode consultar outros relacionamentos e fatos por pergunta no caminho avulso. `app/chamados/services/acoes_disputa.py:114-118`, `app/chamados/models.py:5038`, `app/chamados/juizes.py:1599-1614`, `app/chamados/juizes.py:1666-1687`
+
+O teto permanece 1238. O M5 derruba o teste de teto, e o teste HTTP exige zero consultas durante o anúncio carregado. O total absoluto medido na execução fornecida está [nao verificado]. `app/chamados/tests/test_selo_teto_modal.py:88-97`, `app/chamados/tests/test_selo_teto_modal.py:187`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:349-366`, `x_4_placar.txt:7`
+
+## 9. RED, mutantes e dublês
+
+Todos os 13 mutantes constam como mortos no placar. `x_4_placar.txt:3-15`
+
+| Mutante | Mordida compatível com a finalidade | Testemunha |
+|---|---|---|
+| M1 | Disputa mista preserva respostas | `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:166` |
+| M2 | Morta não entra na cobrança | `app/chamados/tests/test_reabrir_pendente_pelo_juiz.py:71-83` |
+| M3 | Contagem da cobrança exclui mortas | `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:204` |
+| M4 | Escritor zero recusa | `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:216` |
+| M5 | Reuso da carga e teto | `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:362-366` |
+| M6 | Universo inclui perguntas de outro destino | `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:406` |
+| M7 | C21 recebe leitura composta | `app/chamados/tests/test_e4c_f5_selo_chamada.py:189-193` |
+| M8 | Preterida é carregada sem recarregar disputa | `app/folha/tests/test_os6_botao_do_dia_c2.py:329-350` |
+| M9 | Os dois REDs HTTP de divergência ato x coluna | `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:247-285` |
+| M10 | Ausência de token e recusa FCM | `app/chamados/tests/test_recobrar_questionario.py:164-168` |
+| M11 | Incompatibilidade da assinatura da tag | `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:100-126` |
+| M12 | Nota inexistente no instante do envio | `app/chamados/tests/test_recobrar_questionario.py:142` |
+| M13 | Validada sem materialização retorna à seleção | `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:299-311` |
+
+Para M9–M13, os patches fornecidos permitem conferir a relação causal esperada entre a mutação e as asserções. Para M11, o argumento acrescentado à chamada é inválido pela própria assinatura atual. Para M12, a comparação `[(False, False)]` identifica diretamente a ordem invertida. `app/chamados/templatetags/chamados_tags.py:263`, `app/chamados/tests/test_recobrar_questionario.py:142`
+
+Os patches de M1–M8 desta execução e os tracebacks individuais estão [nao verificado].
+
+O RED apresenta seis falhas e seis erros. Os quatro erros de deploy, os dois testes HTTP de divergência e os quatro casos de envio correspondem aos contratos acrescentados. Os dois erros adicionais C55 são compatíveis com a exigência do novo campo no contexto. A causa precisa de cada erro está [nao verificado]. `x_4_placar.txt:2`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:520-522`
+
+### Dublês alterados
+
+- **C45.** A composta continua sendo uma projeção de identidade no dublê. A segunda porta passa a utilizar fixture independente. Perde-se a sequência anterior colaborador → supervisão sobre o mesmo universo, embora haja cobertura nova da cobrança mista. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:360`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:456-470`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:166-178`
+- **OS6.** O quinto elemento do dublê agora representa o universo por disputa. O teste da preterida recupera a prova da ausência de reconsulta. `app/folha/tests/test_os6_botao_do_dia_c2.py:61-71`, `app/folha/tests/test_os6_botao_do_dia_c2.py:329-350`
+- **FCM.** Os dublês de sucesso passaram a retornar `{'ok': True}`. O teste novo de envio conserva a função real e substitui o transporte, permitindo verificar ausência de token e resultado recusado. `app/chamados/tests/test_recobrar_questionario.py:100-103`, `app/chamados/tests/test_recobrar_questionario.py:119-143`
+
+**B2 NOVO — BLOQUEIA. Baixa indevida do arquivo na lista de relógio solto.**
+
+O arquivo
+
+[truncado em 20000 de 22736 caracteres]
 
 ## 20/12 13:57 · sessao 9ad65abc199b · AVISO-ABONO-EM-DIA-TRABALHADO · verificador · origem=Code
 
@@ -3300,66 +3504,4 @@ A medida encerra a dúvida quantitativa deixada pelo x_1. A incidência da dispe
 
 Leitura somente. Hash informado pelo envelope, sem confirmação independente por metadados Git [nao verificado]. Nenhum arquivo alterado.
 
-## 20/12 12:39 · sessao 0118640a79c5 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO e opus verificar a juncao B2 | onde: app/chamados/reconciliador.py:1725
-
-## 1. Cura da m5
-
-- **B1 — Outbox.** Todo colaborador presente passa pela porta existente `_colaborador_do_evento_travado`. O decisor recebe o cadastro relido sob as travas Empresa → Colaborador. A fábrica conserva seu atomic separado. `app/chamados/reconciliador.py:1715`, `:1725`, `:1730`.
-- **D2 — Desaparecimento do colaborador.** `ExitStack` permite capturar exclusivamente `Colaborador.DoesNotExist` durante a entrada na porta. A baixa normal é preservada. Exceções durante a decisão seguem para o tratamento de falha existente. `app/chamados/reconciliador.py:1724`, `:1726`, `:1731`, `:1744`.
-- **B3 — Pauta.** A Empresa é relida imediatamente após `travar_entrega`. Empresa desativada é descartada. Fonte, janela, dias e pautas utilizam a instância relida. O modo seco continua sem trava. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:103`, `:105`, `:108`, `:120`, `:152`.
-- **D6 — T9 existente.** Retirada a exigência de ausência da trava no limite zero. Permanecem as exigências de zero consulta ao espelho, zero decisão e baixa do evento. `app/folha/tests/test_consumidores_competencia_paga.py:306`.
-
-## 2. Testemunhas e RED esperado
-
-Os casos novos utilizam `TransactionTestCase`, confirmação em outra conexão e conferência de PIDs PostgreSQL distintos. Os casos de HE registram as batidas pela porta real, lavram a célula pelo cartório e exigem nove minutos medidos pelo leitor real. `app/folha/tests/test_consumidores_competencia_paga.py:60`, `:318`, `:330`, `:335`, `:340`.
-
-| Teste | Resultado esperado na BASE | Linha da cura | [nao verificado]
-|---|---|---|
-| T9a — 0 → 15 | Zero decisões devido ao limite antigo. Esperada uma recusa NAO, sistema, nove minutos e baixa normal. `app/folha/tests/test_consumidores_competencia_paga.py:381` | `app/chamados/reconciliador.py:1725` |
-| T9b — 15 → 0 | Controle inverso. A BASE já relê o limite quando inicialmente positivo. Esperado verde na BASE e vermelho no mutante M2. `app/folha/tests/test_consumidores_competencia_paga.py:386` | `app/chamados/reconciliador.py:1730` |
-| T9c — transferência A → B | A BASE trava A, relê B e chega à recusa sem a trava exigida de B. Esperada decisão efetiva sob B, com ordem registrada. `app/folha/tests/test_consumidores_competencia_paga.py:391` | `app/chamados/reconciliador.py:1725` |
-| T6b — corte 21 → 15 | A janela antiga inclui indevidamente 18/10 em outubro. O controle exige cabeça e filha em novembro quando pago. `app/folha/tests/test_consumidores_competencia_paga.py:633` | `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:105` |
-| T6c — desativação | A BASE continua consultando a fonte da Empresa desativada. O teste exige ausência dessa consulta na execução de escrita e zero pauta. `app/folha/tests/test_consumidores_competencia_paga.py:650` | `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:106` |
-
-T6b e T6c reutilizam a montagem do beco da fixture existente. O comando, o predicado do beco e os escritores cadastrais e da pauta são reais. A produção integral do beco desde seu nascimento permanece [nao verificado]. `app/escala/tests/test_f3_beco1_folga_na_lista.py:91`, `app/folha/tests/test_consumidores_competencia_paga.py:584`, `:607`.
-
-## 3. Mutantes para o Code
-
-| Mutante | Arquivo e linha | Original → mutado | Teste que deve cair | [nao verificado]
-|---|---|---|---|
-| M1 | `app/chamados/reconciliador.py:1722` | `if colab is not None` → `if colab is not None and colab.empresa.limite_decisao_he_min` | T9a |
-| M2 | `app/chamados/reconciliador.py:1730` | `decidir_eventos(atual, lote, agora)` → `decidir_eventos(colab, lote, agora)` | T9b, T9c |
-| M3 | `app/chamados/reconciliador.py:1725` | Porta composta → atomic com trava da Empresa do objeto anterior à fábrica, trava do dono e releitura simples do colaborador | T9c |
-| M4 | `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:105` | `emp = Empresa.objects.get(pk=emp.pk)` → `pass` | T6b |
-| M5 | `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:106` | Remover `if not emp.ativa: continue` | T6c |
-| M6 | `app/chamados/reconciliador.py:1723` | Captura específica durante a entrada na porta → captura genérica envolvendo também `decidir_eventos`, com `pass` | T10, que exige evento pendente após falha da recusa |
-
-Mortes dos mutantes e REDs executados [nao verificado].
-
-## 4. B2 — leitura de x_3
-
-**A junção com K10 fecha a corrupção pela Empresa antiga, com uma ressalva de execução.**
-
-O x_3 trava as empresas candidatas, depois os colaboradores, relê o cadastro e confere se a Empresa efetiva pertence ao conjunto travado. Com K10 no leitor das competências do intervalo, a falta fica protegida pela Empresa efetiva. `app/ponto/management/commands/marcar_abandono_provisorio.py:79`, `:90`, `:100`, `:117` (numeração de x_3).
-
-Quando B ficou fora do conjunto inicial, o x_3 adia integralmente aquele colaborador. Para satisfazer também o resultado na mesma execução proposto em x_1, seção 6, falta reiniciar o ato com a Empresa B incluída na aquisição ordenada. `app/ponto/management/commands/marcar_abandono_provisorio.py:100` (x_3).
-
-A junção também precisa importar `competencia_ja_paga` de `folha.services.competencia_paga` e utilizá-la em cada chave do intervalo. `app/ponto/management/commands/marcar_abandono_provisorio.py:38`, `:117` (x_3).
-
-## 5. Compatibilidade dos testes existentes [nao verificado]
-
-Foram necessários três ajustes adicionais nos dublês antigos do consumidor para representar a porta composta. Suas asserções foram preservadas.
-
-- `app/chamados/tests/test_os6_relogio_memoria.py:750`
-- `app/ponto/tests/test_e4b_c5_sem_banco.py:247`
-- `app/ponto/tests/test_os6_turno_aberto_saida.py:520`
-
-## 6. Validação
-
-`python3 -m py_compile` concluído com sucesso nos seis arquivos alterados. `git diff --check` concluído sem apontamentos.
-
-Suíte Django, REDs executados, mutantes e comportamento em produção [nao verificado]. A certificação cabe ao Code e ao opus verificador. [nao verificado]
-
-_5644 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5645 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
