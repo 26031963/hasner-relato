@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:18** · publicado em **20/12/2026 18:19** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:20** · publicado em **20/12/2026 18:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:20 · sessao 66d882c8a3e5 · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
+
+RESUMO: vermelho | proximo: confirmar cobertura da i1 e apurar dinheiro exportado | onde: app/docs/CORTES.md:717
+
+**S1 — execução completa**, uma execução, sem erro reportado no dado raspado. `mede.py:217-240` (anexo).
+
+| Competência | Colabs distintos afetados | Dia-colab afetados | Colabs em entregue |
+|---|---:|---:|---:|
+| 10 | 0/0 | 0/0 | 0/0 |
+| 11 | 0/0 | 0/0 | 0/0 |
+| 12 | 0/0 | 0/0 | 0/0 |
+| Total deduplicado | 0/0 | 0/0 | 0/0 |
+
+Fonte: saída S1 fornecida, `mede.py:261-271`.
+
+**O que os zeros respondem**
+
+- `entregues`, `fora_horizonte`, `alvos`: universo filtrado vazio. `mede.py:118-168`.
+- `julgados`, `guarda_examinada`, `sem_guarda_examinada`: nenhuma célula submetida ao julgamento. `mede.py:170-178`.
+- `pulos_legados` e suas duas variantes: nenhuma reprodução observada. `mede.py:180-186`.
+- `afetados` e suas subdivisões: nenhuma alteração de DNA demonstrada. `mede.py:188-206`.
+- `trilha_inconclusiva`, `trilha_sem_contraexemplo`: nenhuma trilha examinada. `mede.py:188-206`.
+- Delta financeiro em minutos ou reais: [nao verificado].
+
+**Limites da sonda**
+
+- **Subestima:** exclui impressões com separador, células sem reescrita posterior ao julgamento e competências fora do recorte. `mede.py:118-150`, `app/ponto/services/cartorio.py:595-608`.
+- **Pode superestimar:** uma diferença de DNA com versão e marcos iguais pode ser contabilizada como afetação sem demonstrar mudança no veredito ou nas rubricas. `mede.py:194-204`.
+
+**Decisão do LAÇO:** zero afetados no universo filtrado. A cobertura desse universo e a ausência de dinheiro errado exportado permanecem [nao verificado]. A condição para saída simples ainda não está demonstrada. `CLAUDE.md:233-238`, `app/docs/CORTES.md:717`.
 
 ## 20/12 18:18 · sessao 7da6cd29048f · MAPA-TRAVAS · leitura · origem=Code
 
@@ -2491,226 +2522,4 @@ def medir():
 
 [truncado em 20000 de 51474 caracteres]
 
-## 20/12 18:02 · sessao bab5ba938e6c · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: reduzir | proximo: medir o impacto e fechar as tres guardas de origem antes de abrir a f21g | onde: app/docs/CORTES.md:717
-
-## 1. Julgamento dos três bloqueios da f21f
-
-Os três bloqueios se sustentam pela leitura do código. Dois são regressões introduzidas entre f21c e f21f. O terceiro já aparecia como suspeita na f21c e ganhou demonstração pela porta real na f21f.
-
-### A. Proteção legada da ata entregue — CONFIRMADO
-
-**Contraexemplo, passo a passo**
-
-1. Uma célula ordinária recebe uma ata versão 6 com impressão legada. Essa impressão contém `dna_versao` e marcos, mas omite a identidade integral do DNA. `app/ponto/services/cartorio.py:518-523`.
-2. Uma regeneração autorizada modifica o DNA, conservando as pontas horárias. O gerador inclui dimensões como vínculo, tipo de escala e ciclo. `app/ponto/management/commands/gerar_celulas.py:104-112`.
-3. A porta `reverter_regeneracao_dia` restaura o DNA anterior e a geradora, conserva a impressão e registra a regeneração. Existe chamador de produção com autorização expressa para a reversão. `app/ponto/portas/celula.py:1341-1373` e `app/ponto/management/commands/aplicar_col900.py:173-189`.
-4. A reversão chama a relavratura com `forcar=True`. `app/ponto/portas/celula.py:547,1393-1396`.
-5. O carimbo composto distingue os dois DNAs. Entretanto, a guarda reproduz o carimbo legado, que coincide justamente porque omite os campos alterados. `app/ponto/services/cartorio.py:596-608,1480-1486`.
-6. Confirmada a entrega, o cartório pula a relavratura autorizada. `app/ponto/services/cartorio.py:1489-1494,1742-1746`.
-
-**Origem:** regressão da f21f. Na f21c, a igualdade da impressão fazia a proteção ordinária devolver `False`, permitindo a lavra forçada. O delta fornecido modifica essa condição e acrescenta a reprodução legada. `x_4_delta_f21c_f21f.patch`, hunk de `cartorio.py:1437` na versão anterior.
-
-**Enquadramento no PRINCÍPIO:** regressão criada pela volta e bug no caminho da fatia demonstrado por porta de produção. `CLAUDE.md:162-167`.
-
-Alteração financeira efetiva, violação do TXT exportado e equivalência com a main [nao verificado]. O efeito demonstrado é impedir uma relavratura expressamente autorizada.
-
-### B. Reconciliador subordinado à ata escalar antiga — CONFIRMADO
-
-**Contraexemplo, passo a passo**
-
-1. Cadastro comercial 07:00–12:00, batidas E07:00/S11:50 e duração60. A presença290 permite desconto60 e publicação das duas faltas escalares. O T1 atravessa a lavra ordinária. `app/ponto/tests/test_intervalo_identidade_f21d.py:77-101`.
-2. O administrador altera a duração para295 pela porta `salvar_tipo`. A alteração é persistida. O T1 demonstra que modificar a duração pode conservar DNA e impressão anteriores até nova lavra. `app/escala/services/cadastro_tipo.py:309-355` e `app/ponto/tests/test_intervalo_identidade_f21d.py:88-93`.
-3. Para os fatos atuais, duração295 diante de presença290 produz desconto zero. A ata antiga ainda contém as duas faltas. `app/ponto/juiz_batida.py:262-273,844-854`.
-4. O reconciliador lê a ata antiga, substitui `furo[dt]` pelas identidades escalares anteriores e retira o dia de `avaliado_limpo`. `app/ponto/management/commands/reconciliar_grade.py:193-201`.
-5. Se houver cobrança órfã, pode relavrá-la contra essas identidades. Se houver cobrança viva, pode conservá-la. A presença dos escalares impede consultar a lei que autorizaria sua retratação. `app/ponto/management/commands/reconciliar_grade.py:228-247,308-337`.
-
-Há outras duas manifestações da mesma origem.
-
-- Uma falta nominal externa pode desaparecer quando `furo[dt]` é substituído integralmente. `app/ponto/management/commands/reconciliar_grade.py:200,468-502`.
-- Uma mudança de isenção pela porta administrativa pode deixar a ata escalar anterior diante de um colaborador agora isento. O ramo escalar conta CREATE antes da guarda de isenção. `app/colaboradores/views.py:154-184` e `app/ponto/management/commands/reconciliar_grade.py:242-250`.
-
-O CREATE desse ramo é contagem, sem criação efetiva de chamado nessa passagem. `app/ponto/management/commands/reconciliar_grade.py:242-247`.
-
-**Origem:** a sobreposição da ata antiga e a inibição da retratação são introduzidas pelo delta f21c → f21f. A janela efetiva entre a alteração cadastral e a relavratura na frota permanece [nao verificado].
-
-**Enquadramento no PRINCÍPIO:** regressão da volta, com possibilidade de conservação ou mistura silenciosa de identidades de cobrança. `CLAUDE.md:162-167`.
-
-Existe uma dificuldade importante para a cura. `classificar_falta` também pode considerar completo um dia com falta escalar legítima, pois sua leitura nominal trabalha com os marcos externos. Retirar isoladamente o ramo novo pode voltar a retratar cobranças corretas. `app/escala/servico_jornada.py:420-487`.
-
-### C. Publicação financeira mista — CONFIRMADO
-
-Este é o contraexemplo mais diretamente demonstrado por um teste existente. [nao verificado]
-
-1. O cadastro contém duas vigências sobrepostas, comercial e partido, sem célula geradora. As quatro batidas são E07:00/S12:00/E15:00/S19:00. `app/ponto/tests/test_intervalo_identidade_f21d.py:437-459`.
-2. A apuração real utiliza os dois motores. Sem geradora, ambas as fatias recebem as batidas. `app/ponto/services/fechamento.py:297-334` e `app/ponto/tests/test_intervalo_identidade_f21d.py:460-468`.
-3. O resultado possui períodos normais com decisão e períodos normais sem decisão. Estes últimos contribuem HE50 positiva. `app/ponto/tests/test_intervalo_identidade_f21d.py:469-478`.
-4. `tem_decisao_do_dia` verifica a existência de alguma decisão relevante. Ativada a publicação, `rubricas_por_dia` soma as cinco rubricas de todos os períodos normais sobreviventes. `app/ponto/calculador/alimentacao.py:59-64,612-619,720-731`.
-5. `do_dia` substitui as rubricas e retira suas indicações de ausência de autoridade. O fechamento pode lavrar essa resposta na versão oráculo. `app/ponto/calculador/regras.py:905-919` e `app/ponto/services/fechamento.py:1504-1542`.
-
-**Origem:** a duplicação das fatias sem geradora é histórica, registrada na O69. A publicação financeira mista já existia na f21c. O delta da f21f acrescenta a demonstração pelo teste, sem alterar os consumidores financeiros. `app/docs/BACKLOG.md:1552` e `app/ponto/tests/test_intervalo_identidade_f21d.py:437-478`.
-
-**Enquadramento no PRINCÍPIO:** mistura silenciosa de procedências financeiras e bug provado no caminho da fatia pela porta de produção. `CLAUDE.md:162-167`.
-
-O fechamento possui versões motor e oráculo, e a exportação utiliza a versão motor. Dinheiro efetivamente exportado errado por esse contraexemplo [nao verificado]. `app/ponto/services/fechamento.py:1504-1542`.
-
-O texto integral de D8 está ausente dos anexos recebidos. A incompatibilidade com a condição descrita no x_1 é demonstrável pelo código. A conferência literal independente de D8 permanece [nao verificado].
-
-## 2. Comparação com os bloqueios da f21c
-
-| Bloqueio atual | Mesma classe causal de bloqueio anterior? | Fundamentação |
-|---|---|---|
-| Proteção legada | **SIM** | O x_3 descrevia «duração alterada sem invalidar a impressão». O x_1 descreve «compatibilidade legada aceita alteração de outros insumos como se fosse somente duração». Nos dois casos, a impressão usada como prova omite insumo relevante. `app/ponto/services/cartorio.py:518-523,596-608,1486`. |
-| Reconciliador | **NÃO** | O x_3 descrevia «leitor residual na materialização da pergunta», que perdia o tipo da identidade escalar. O x_1 descreve a prevalência da ata antiga sobre fatos atuais. A identidade agora sobrevive, mas ganha autoridade indevida sobre a cobrança vigente. `app/chamados/services/materializacao.py:556-562` e `app/ponto/management/commands/reconciliar_grade.py:193-201,308-309`. |
-| Publicação mista | **NÃO** | O bloqueio financeiro do x_2 era «HE noturna no portador aberto comercial», situado no escritor do motor. A mistura era sua **FILA 1**, descrita como «HE publicada soma todos os períodos normais sobreviventes». A f21f comprova essa segunda classe pela composição real. `app/ponto/motor_calculo_v2.py:1148-1153,3899-3908` e `app/ponto/tests/test_intervalo_identidade_f21d.py:437-478`. |
-
-Portanto, há reincidência causal na impressão, regressão na migração do reconciliador e promoção de uma fila financeira a bloqueio demonstrado.
-
-A comparação integral com a main permanece [nao verificado]. O delta fornecido compara f21c com f21f.
-
-## 3. Quanto afeta — LACO-MEDE-IMPACTO
-
-| Classe | Colaboradores | Dias |
-|---|---:|---:|
-| Proteção legada | [nao verificado] | [nao verificado] |
-| Reconciliação de cobranças escalares antigas | [nao verificado] | [nao verificado] |
-| Publicação financeira mista | [nao verificado] | [nao verificado] |
-
-A O69 registra **zero casos de duplicação sem célula e 303 sobreposições com célula**, medidos em 17/12. Esse número tem universo e data próprios. `app/docs/BACKLOG.md:1552`.
-
-### Contagem somente leitura que responderia
-
-Executar nas competências 10, 11 e 12, pela função real, conforme L-003 e o corte LACO-MEDE-IMPACTO. `app/docs/LEIS.md:61` e `app/docs/CORTES.md:717,767`.
-
-| Classe | Universo e função |
-|---|---|
-| Legada | Células ordinárias com impressão legada, competência entregue, DNA livre e reescrita posterior à lavra. Conferir o DNA anterior pela trilha da reversão. Chamar `julgar_celula(..., apply_=False, forcar=True)` e identificar a reprodução que indevidamente autoriza o pulo. Contar colaboradores e pares colaborador/data distintos. `app/ponto/services/cartorio.py:2533-2624` e `app/ponto/portas/celula.py:1381-1386`. |
-| Reconciliador | Mesmo universo e janela do comando. Confrontar atas com faltas escalares contra `periodos_do_dia`, `classificar_falta`, cobertura e isenção atuais. Contar cobranças vivas conservadas indevidamente, órfãs e CREATE falso. `app/ponto/management/commands/reconciliar_grade.py:73-115,186-208,410-429`, `app/escala/servico_jornada.py:420` e `app/ponto/services/cartorio.py:1773-1800`. |
-| Financeira | Usar a captura existente do fechamento em modo leitura e agrupar o resultado de `apurar_por_fatia` pelo dia da jornada. Excluir os bloqueados pela função real. Contar dias com períodos normais simultaneamente dotados e desprovidos de decisão relevante. Confrontar as rubricas e somar o delta em minutos. `app/ponto/management/commands/diff_calculador.py:50-57,137-158` e `app/ponto/calculador/alimentacao.py:45-64,720-731`. |
-
-Para a competência entregue, utilizar a leitura existente do espelho e confrontar o gravado, sem regravação. `app/ponto/services/espelho.py:1031,1224` e `app/docs/LEIS.md:127`.
-
-**Abaixo de 10 colaboradores e sem dinheiro errado exportado**, a lei manda reduzir a obra a correção de cadastro, lista ao DP ou aviso simples. A partir de 10, segue o rito do laço. `CLAUDE.md:233-238` e `app/docs/CORTES.md:717`.
-
-Isso exige medir também o problema original da obra, incluindo col1023 de 06/11 e os sete casos citados pelo corte da refatoração. O resultado atual desses casos está [nao verificado]. `app/docs/CORTES.md:728,767`.
-
-## 4. Decisão pela lei viva
-
-**DECIDIDO PELA LEI — REDUZIR O ESCOPO | contestável.** `CLAUDE.md:162-180,212-238` e `app/docs/CORTES.md:717,767`.
-
-É a direção técnica sustentada pelos contraexemplos, condicionada à medida de impacto exigida antes da abertura de novo construtor.
-
-| Caminho | A favor | Contra |
-|---|---|---|
-| Continuar integralmente | D e M da f21c tiveram curas substantivas. | A correção da impressão abriu outra exceção incompleta, e a migração de leitores escalares criou uma regra concorrente de cobrança. `app/ponto/services/cartorio.py:1486` e `app/ponto/management/commands/reconciliar_grade.py:193-201`. |
-| **Reduzir** | Preserva o julgamento da pausa, sua identidade e os consumidores homogêneos, fechando as três fronteiras demonstradas. | Exige conservar os REDs financeiros e as cobranças escalares legítimas. Retirar simplesmente as alterações dos leitores voltaria a quebrar esses contratos. `app/ponto/tests/test_intervalo_identidade_f21d.py:77-108,256-285,370-400`. |
-| Redesenhar | Teria fundamento se a autoridade declarada fosse incapaz de responder à família. | O corte vigente já definiu o redesenho para `periodos_do_dia`. Os três achados concentram-se em compatibilidade e consumo de respostas existentes. `app/docs/CORTES.md:767` e `app/ponto/juiz_batida.py:342-361,844-854`. |
-
-### O que fica
-
-- A decisão da pausa no juiz declarado e o motor consumindo sua resposta. `app/docs/CORTES.md:767`.
-- A invalidação da impressão por duração, com proteção entregue corrigida. `app/ponto/services/cartorio.py:596-608,1476-1494`.
-- A identidade escalar até a materialização e a conservação das rubricas quando a cobertura da decisão é integral. `app/chamados/services/materializacao.py:556-562` e `app/ponto/calculador/alimentacao.py:720-731`.
-
-### O que sai
-
-- A publicação de HE como se houvesse decisão integral em dia misto. A eventual composição financeira parcial fica sujeita a fatia própria, com impacto medido. `app/ponto/calculador/alimentacao.py:720-731` e `CLAUDE.md:168-180,233-238`.
-- A ampliação do reconciliador como autoridade autônoma sobre faltas escalares. Fica a compatibilidade mínima com o julgamento vigente. Qualquer ampliação estrutural adicional passa pela ENTRADA-DE-OBRA. `app/docs/JUIZES.md:137` e `CLAUDE.md:233-238`.
-- A cura histórica da duplicação sem célula permanece na O69, que exige caso medido para reabrir. `app/docs/BACKLOG.md:1552`.
-
-**MENOS-E-MAIS:** as três curas cabem em guardas e autoridades existentes. A sobreposição cadastral deve ter seu dono identificado antes de justificar mecanismo financeiro adicional. `CLAUDE.md:175-180` e `app/docs/LEIS.md:124`.
-
-## 5. Menor conjunto de mudanças e REDs
-
-As falhas abaixo são previstas pela leitura, com execução dos novos REDs [nao verificado].
-
-### A. Proteção legada
-
-**Cura na origem**
-
-Subordinar as reproduções legadas, inclusive de versões anteriores, à evidência existente de reescrita posterior à lavra. O cartório já utiliza os carimbos `regenerada_em` e `editada_em` confrontados com `julgada_em`. `app/ponto/services/cartorio.py:1478-1486,2574-2584`.
-
-Preservar a proteção da fotografia quando os insumos comuns estão comprovadamente iguais, além das guardas especiais existentes. `app/ponto/services/cartorio.py:1467-1494`.
-
-**RED**
-
-Combinar R1 e R4. Produzir carimbo legado na ida da regeneração, conservar os mesmos marcos com DNA distinto, entregar a competência, executar reversão autorizada e exigir avanço de `julgada_em` e impressão correspondente ao DNA restaurado. `app/ponto/tests/test_intervalo_identidade_f21d.py:124-151,173-194`.
-
-**Outros leitores da classe**
-
-- Lavra sem adesão. `app/ponto/services/cartorio.py:1562-1571`.
-- Lavra ordinária e idempotência. `app/ponto/services/cartorio.py:1728-1751`.
-- Proteção especial posterior. `app/ponto/services/cartorio.py:1789-1793`.
-- Escritor do carimbo. `app/ponto/portas/celula.py:1827-1831`.
-
-### B. Reconciliador
-
-**Cura na origem**
-
-1. Subordinar a identidade escalar ao julgamento vigente da cobrança.
-2. Conservar as faltas nominais externas que continuem devidas.
-3. Aplicar as guardas de cobertura e isenção antes da relavratura e da contagem CREATE.
-4. Fazer a retratação consumir a mesma autoridade de cobrança.
-
-`app/ponto/management/commands/reconciliar_grade.py:193-201,227-267,308-337,468-502` e `app/docs/JUIZES.md:137`.
-
-A retirada isolada do bypass quebraria a cobrança escalar legítima. `app/escala/servico_jornada.py:420-487`.
-
-**RED**
-
-Executar a alteração inversa do T1, duração60 para295, e chamar `reconciliar_grade --apply` antes da relavratura explícita. Exigir extinção da cobrança indevida e zero CREATE falso. O controle mantém as duas identidades do T3 enquanto legítimas. `app/ponto/tests/test_intervalo_identidade_f21d.py:77-108,305-354`.
-
-Acrescentar o adversarial com falta nominal externa e o de isenção, ambos passando pelo comando real. `app/ponto/management/commands/reconciliar_grade.py:200,242-250,468-502`.
-
-**Censo dos leitores encontrados da identidade escalar**
-
-| Leitor | Onde |
-|---|---|
-| Juízes do chamado | `app/chamados/juizes.py:570,618,1029,1071,1562,2114` |
-| Materialização | `app/chamados/services/materializacao.py:556-562` |
-| Lastro | `app/ponto/services/lastro.py:95,157,201` |
-| Emissão | `app/chamados/services/disputa_emissao.py:990` |
-| Cartório | `app/ponto/services/cartorio.py:1469,1748,1787,1800,1867,2259,2270,2441,2582` |
-| Regeneração e órfãs | `app/ponto/management/commands/gerar_celulas.py:260` e `app/escala/services/regeneracao.py:198` |
-| Badge e espelho | `app/escala/utils.py:1172,1194-1204` |
-| Texto de retratação | `app/ponto/supra_juiz.py:148` |
-| Exportação | `app/folha/export.py:1335` |
-
-O badge merece o adversarial de coexistência de falta nominal externa com cobrança escalar antiga, pois pode recorrer ao primeiro chamado disponível. `app/escala/utils.py:1194-1204`.
-
-A exaustividade dos leitores transitivos permanece [nao verificado].
-
-### C. Publicação financeira mista
-
-**Cura na origem**
-
-- Exigir cobertura integral dos períodos normais sobreviventes antes de afirmar `he_publicada`. Preservar o zero do bloqueio total e a régua diária existente quando a publicação integral estiver ausente. `app/ponto/calculador/alimentacao.py:612-619,720-731`.
-- Subordinar à mesma cobertura as substituições de valoração e déficit que podem perder a parcela sem decisão. `app/ponto/calculador/alimentacao.py:646-674,756-759` e `app/ponto/calculador/regras.py:815-834`.
-- Corrigir o outro consumidor da mesma classe, `reler`, que também usa a condição existencial e conserva a HE de todos os normais. `app/ponto/calculador/periodo.py:622-637,821-844,891-896`.
-
-**RED**
-
-Inverter o teste `test_T4_ACHADO_sobreposicao_sem_celula_publica_he_mista`, exigindo `he_publicada is None` no dia misto. Conferir trabalhado, déficit e rubricas reais, preservando os controles de cobertura integral, ausência integral de decisão e bloqueio total. `app/ponto/tests/test_intervalo_identidade_f21d.py:370-400,437-478` e `app/ponto/tests/test_intervalo_regressoes_f21.py:133-145`.
-
-**Outros leitores da classe**
-
-- `reler`, com a mesma condição existencial. `app/ponto/calculador/periodo.py:637`.
-- `do_dia`, consumidor das cinco rubricas. `app/ponto/calculador/regras.py:905-919`.
-- Fechamento e medidor. `app/ponto/services/fechamento.py:1517` e `app/ponto/management/commands/diff_calculador.py:466,482,578`.
-
-## 6. As cinco filas do x_1
-
-| Fila | Obrigatoriedade antes do pouso | [nao verificado]
-|---|---|
-| 1. HE noturna do crédito aberto | Cura no motor condicionada ao recorte autorizado e à comprovação do caso pela porta real. Se o caminho financeiro mantido pela obra agravar o erro, bloqueia. `app/ponto/motor_calculo_v2.py:1148-1153,3899-3908` e `CLAUDE.md:162-167`. |
-| 2. Duplicação sem geradora | **Fila O69.** O defeito histórico tem condição expressa de reabertura mediante caso medido. `app/docs/BACKLOG.md:1552`. |
-| 3. Partido reduzido a um período | Antes de pousar, demonstrar conservação da geometria com ata concorde. O T4 atual usa o cenário sem célula. Há antecedente na O281, mas equivalência com a main [nao verificado]. `app/ponto/tests/test_intervalo_identidade_f21d.py:423-435` e `app/docs/BACKLOG.md:1764`. |
-| 4. Identidade do bloqueio | Exige esclarecer a dúvida sobre os dois produtores possíveis, colisão no mesmo minuto e divergência de fuso. Caso produtivo [nao verificado]. `app/ponto/calculador/alimentacao.py:45-56` e `app/ponto/motor_calculo_v2.py:1693-1712`. |
-| 5. Significado de `extra_min` | A mudança semântica existe. O diagnóstico ainda descreve a conta diária anterior. Deve ser coerente com a publicação mantida pela fatia. `app/ponto/calculador/regras.py:903-921` e `app/ponto/management/commands/diff_calculador.py:556-575`. |
-
-Uma correção adicional ao x_2 é necessária quanto à fila 5. O exemplo B2 com HE igual a zero não entra no relatório `--abrir-he50`, pois esse leitor exige HE50 positiva. A ocorrência de uma explicação incorreta efetivamente exibida em caso positi
-
-[truncado em 20000 de 21059 caracteres]
-
-_5853 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5854 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
