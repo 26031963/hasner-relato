@@ -714,6 +714,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 22:52 colhido BUG-ORFAO-COM-PAR verif_or2/r.rc (22:51 rc=0): bloqueia 2 (saida gravada durante a emissao; as duas APIs devolvem motivo que a emissao ja retirou) e 7 itens de fila; 1o laudo da obra, sem repeticao de bloqueio. O segundo conferi no codigo; o primeiro vai com prova exigida no brief.
 - 22:52 PUXADA BUG-ORFAO-COM-PAR -> vaga de construtor; DESPACHO BUG-ORFAO-COM-PAR: construtor_or3 -> Codex construtor
 - 22:57 colhido O50-DIA-POS-DEMISSAO-V2-pre r.rc (22:52 rc=0): as 3 divergencias resolvidas, 1 nova so na frase do IMPACTO, trocada pelo texto que a conferencia propos; nada registrado, espera o aval do Ronald (logs/avais/O50-DIA-POS-DEMISSAO-V2-pre/texto_para_aval.txt)
+- 23:05 colhido VINCULO-DE-HOJE-FORA-DO-CENSO recorte_lt2/r.rc (23:04 rc=0): controle verde (43 testes), RED com 2 falhas e 2 de 2 mutantes mortos; o verif_lt2 abre sozinho quando a volta_lt2 fechar verde. Sessao retomada pelo clear_auto; os PAREI ! CLEAR do topo ja estavam respondidos.
+- 23:09 colhido BUG-ORFAO-COM-PAR construtor_or3/r.rc (23:08 rc=0): a reconciliacao da batida espera a emissao e retira a pergunta da entrada ja fechada; as duas APIs devolvem so o motivo emitido; 5 arquivos, commit e3a105760 na copia.
+- 23:09 DESPACHO BUG-ORFAO-COM-PAR: controle, RED, 5 mutantes e o teto de consultas por batida (rc proprio) -> pistas; a volta_or3 so parte com o teto medido, porque a trava nova acrescenta consultas e o teto de hoje tem folga zero
+- 23:09 DESPACHO BUG-ORFAO-COM-PAR: conta das consultas que a or3 acrescenta por batida e como reduzir -> Codex leitura (a pista3 estima mais de 5 h de fila)
+- 23:09 DESPACHO PETREA-WRAPPER-SALDO: as tres perguntas da ENTRADA-DE-OBRA para cada item do saldo -> Codex leitura
 - 20:26 colhido SEM-TRANSBORDO-VM-V2-1912-2025 r.rc (20:24 rc=0): conferencia vermelha, 5 divergencias na regra de escolha; devolvido ao chat, nada registrado
 - 20:26 colhido HAIKU-INSUMO-WKGOV-V2-pre r.rc (20:24 rc=0): texto corrigido verde, 0 divergencias; nada registrado, espera o aval
 - 20:26 colhido PIRAMIDE-DOS-JUIZES construtor_p3a/r.rc (20:24 rc=0): guarda entregue, 3 arquivos, 101 de 103 perguntas classificadas, 26 arestas, passivo 3 (FE05, HL31, status_do_dia_lavrado); testes ainda nao rodados
