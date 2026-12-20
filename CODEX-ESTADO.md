@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 07:27** · publicado em **20/12/2026 07:27** (UTC-3)
+> Ultima resposta processada: **20/12/2026 07:29** · publicado em **20/12/2026 07:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 07:29 · sessao 278b79866c8f · - · - · origem=Ronald (tmux)
+
+P2 concluída e encaminhada à consolidação, com sondas para CARTA, O261, LENVIVOS, ORFAS, PREVISTO e CRON.
+
+- LASTRO-BORDAS já decidida em x_4, com incidência zero.
+- ORFAS (1) já autorizada para obra em x_4. Os itens restantes aguardam evidência.
+- O261 (7) contém decisão anterior F5C-3 (b), expressamente registrada em `app/docs/RELATO-ARQUIVO.md:48310`.
+- PREVISTO exige distinguir divergência de exportação de dano financeiro atribuível à concorrência. `app/folha/services/vigia_txt.py:120-202`
+- CRON exige os arquivos reais de logs para medir incidência histórica. `bin/sonda_leitura.sh:204`
+
+As sondas não foram executadas contra produção [nao verificado]. Nenhum arquivo foi criado, modificado ou apagado.
+
+## 20/12 07:28 · sessao 2d216d00e63b · - · - · origem=Ronald (tmux)
+
+Leitura x_3 concluída. Encaminhei os scripts de A4, BO e PORTA-TRANCA, as referências das autoridades, os cortes por incidência e as limitações de cada medida.
+
+A4 e BO permanecem parcialmente sem número. PORTA-TRANCA, DIAPAGO, JUIZ-NOVO e CORTES seguem as decisões fornecidas em x_4. Nenhum arquivo foi alterado e nenhuma sonda foi executada.
 
 ## 20/12 07:27 · sessao 8eb13bb823b8 · - · - · origem=Ronald (tmux)
 
@@ -1965,252 +1983,4 @@ new file mode 100644
 
 [truncado em 20000 de 22993 caracteres]
 
-## 20/12 06:21 · sessao f6020568c5ab · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 2 | proximo: corrigir D1, rodar M1, M2 e bateria integral na vez da VM | onde: bin/tests/test_codex_n_vagas.sh:213
-
-## 1. Equivalência dos três shims — D1
-
-| Shim | Base | Árvore atual |
-|---|---|---|
-| Git | Um `readlink` por descritor | Um `readlink -z` para todos |
-| Python3 | Um `readlink` por descritor | Um `readlink -z` para todos |
-| Docker | Um `readlink` por descritor | Um `readlink -z` para todos |
-
-Os três preservam os padrões `*construtor.vaga*` e `*/vagas/vaga.*`, o prefixo da linha gravada e o arquivo de destino. (`bin/tests/test_codex_n_vagas.sh:210–219`, `:296–304`, diff x_1)
-
-| Condição do descritor | Resultado |
-|---|---|
-| Alvo estável correspondente ao filtro | Ambos acusam. |
-| Descritor desaparecido | Ambos descartam o descritor e podem acusar os seguintes. |
-| Link com alvo inexistente | Ambos leem o destino textual, quando disponível. |
-| Espaço ou quebra de linha interna | Ambos preservam o conteúdo. |
-| Quebras de linha finais | O novo laço reproduz a remoção feita pela substituição de comando antiga. |
-| Pipe interno, com `lastpipe` desabilitado | A enumeração anterior ao pipe preserva os descritores do shim. |
-
-Referências da comparação acima: `bin/tests/test_codex_n_vagas.sh:212–217`, `:298–303`, diff x_1.
-
-### BLOQUEIO 1 — `lastpipe` esconde descritor herdado
-
-Com a opção Bash `lastpipe` ativa, o último elemento do pipeline pode executar no próprio shim. O descritor 0 passa temporariamente a apontar para o pipe enquanto `readlink` consulta `/proc/$$/fd/0`. (`bin/tests/test_codex_n_vagas.sh:213`, `:299`)
-
-Reproduzi a perda com o arquivo existente `bin/codex_vagas.conf`, aberto somente para leitura. A leitura antiga mostrou seu caminho, a nova mostrou `pipe:[...]`, e o caminho original reapareceu após o pipeline. Reprodução do efeito usando um arquivo de vaga já provisionado:
-
-```bash
-bash -O lastpipe -c '
-  exec 0<"$1"
-  readlink /proc/$$/fd/0
-  fds=(/proc/$$/fd/*)
-  readlink -z -- "${fds[@]}" 2>/dev/null |
-    while IFS= read -r -d "" l; do
-      printf "%q\n" "$l"
-    done
-' _ "$VV/vaga.1"
-```
-
-Se a vaga estiver exclusivamente no fd 0, o filtro antigo acusa o vazamento e o novo pode perdê-lo. A sonda precisa manter os descritores originais do shim durante a leitura. (`bin/tests/test_codex_n_vagas.sh:212–217`, `:298–303`)
-
-A ativação de `lastpipe` na VM é [nao verificado].
-
-### BLOQUEIO 2 — limite de argumentos permite falso verde [nao verificado]
-
-A chamada única introduz um limite agregado de argumentos. Se `exec` falhar por `E2BIG`, nenhum descritor será examinado, o consumidor receberá EOF e o shim continuará. O caso antigo ainda conseguia consultar cada descritor individualmente. (`bin/tests/test_codex_n_vagas.sh:213–219`, `:299–306`, diff x_1)
-
-Reprodução isolada, somente leitura:
-
-- Abrir um arquivo existente e duplicar seu descritor nos fds 10 a 6009.
-- Limitar a pilha do processo de reprodução a 512 KiB.
-- Executar uma leitura individual e, em seguida, a leitura agregada da árvore atual.
-
-Resultado observado na cópia, com `bin/codex_vagas.conf` como alvo:
-
-```text
-antigo fd10: .../bin/codex_vagas.conf
-descritores: 6004
-registros recebidos da leitura agregada: 0
-PIPESTATUS: 126 0 0
-```
-
-Com um arquivo de vaga como alvo, essa falha elimina a testemunha que `lease_fds` procura. O caso considera verde a ausência dos arquivos `fd_vaga.*`. (`bin/tests/test_codex_n_vagas.sh:715`)
-
-A quantidade máxima de descritores herdados na VM é [nao verificado].
-
-Os dois bloqueios são regressões reproduzíveis da sonda introduzida nesta volta. A ocorrência durante a bateria normal permanece [nao verificado].
-
-## 2. Escopo e identidade do cache — D2
-
-**Conforme no fluxo atual.**
-
-- Cada lote inicia outro Bash, cria seu próprio diretório temporário, inicializa seu próprio repositório e declara seu próprio cache. (`bin/tests/test_codex_n_vagas.sh:111–125`, `:149`, `:183`, `:1439`)
-- A chave é `":$1"`, preservando o conteúdo integral recebido. Conteúdo vazio, conteúdo composto por espaços e conteúdos com valores distintos têm entradas próprias. (`bin/tests/test_codex_n_vagas.sh:185–193`)
-- O conteúdo vazio gera a árvore sem `bin/codex_vagas.conf`. (`bin/tests/test_codex_n_vagas.sh:188–192`)
-- Cada publicação continua executando `commit-tree` e `update-ref`. (`bin/tests/test_codex_n_vagas.sh:195`)
-
-O cache depende da permanência de `$T/vivo` durante o lote. As chamadas atuais respeitam essa condição. O identificador armazenado pressupõe que o objeto continua disponível nesse repositório. (`bin/tests/test_codex_n_vagas.sh:125`, `:149`, `:183–195`)
-
-Não encontrei chamada de `_conf` em subshell. Os casos e mutantes executam suas funções no shell do respectivo lote, enquanto os subshells do wrapper são lançados por `_roda`, `_prende` e `_bg`. (`bin/tests/test_codex_n_vagas.sh:344–355`, `:860–865`, `:1282`, `:1300`, `:1424`)
-
-Uma futura chamada em subshell herdaria uma cópia do cache, publicaria no mesmo repositório e perderia as novas entradas ao terminar. (`bin/tests/test_codex_n_vagas.sh:183–195`)
-
-## 3. Falhas Git em `_conf`
-
-A premissa de que a falha antiga derrubava automaticamente o caso não procede. O selo usa `set -uo pipefail`, e as chamadas intermediárias de Git já careciam de tratamento explícito de erro. (`bin/tests/test_codex_n_vagas.sh:25`, `:184–195`, diff x_1)
-
-Na versão atual:
-
-- Um identificador vazio pode ser atribuído ao cache.
-- A leitura seguinte interpreta esse valor como ausência e refaz a árvore.
-- `commit-tree` e `update-ref` continuam sujeitos a falha. [nao verificado]
-- Diversos chamadores prosseguem sem verificar o retorno de `_conf`.
-
-(`bin/tests/test_codex_n_vagas.sh:186–195`, `:402`, `:471–474`)
-
-**Fila 1 — tratamento de falhas de publicação.** A ausência de verificação explícita já existia na base. Convém impedir que uma publicação malograda deixe o caso prosseguir com a referência anterior. (`bin/tests/test_codex_n_vagas.sh:195`, `:402`, `:471–474`)
-
-## 4. Inventário e custo — D3
-
-O diff fornecido contém três regiões modificadas, correspondentes ao cache e aos três shims. Nenhuma delas altera casos, tabela de mutantes, mensagens de falha ou prazos existentes. (`bin/tests/test_codex_n_vagas.sh:183–195`, `:210–219`, `:296–304`, diff x_1)
-
-| Item | Árvore conferida |
-|---|---:|
-| Casos distintos | 57 |
-| Mutantes | 88 |
-| Lotes | 6 |
-| Teto do selo na bateria de host | 300 s |
-
-(`bin/tests/test_codex_n_vagas.sh:111–112`, `:1276–1279`, `:1303–1390`, `bin/suite_impacto_host.sh:19`, `bin/tests/test_suite_impacto.py:965`)
-
-A cópia disponibilizada não contém `.git`. A comparação independente, byte a byte, contra o commit-base informado permanece [nao verificado]. A comparação possível foi feita pelo diff fornecido e pelo código presente. [nao verificado]
-
-### Contagem estática de processos externos
-
-| Operação | Base | Atual |
-|---|---:|---:|
-| `readlink` por shim com D descritores | D | 1 |
-| Git por conf não vazio, árvore já armazenada | 5 | 2 |
-| Git por conf vazio, árvore já armazenada | 3 | 2 |
-| Comandos externos fixos por `_limpa_vagas`, com cache preenchido | 10 | 7 |
-
-O último cálculo considera quatro `rm`, um `mkdir` e a publicação de N=2. Os comandos variáveis de espera e soltura ficam fora dessa contagem. (`bin/tests/test_codex_n_vagas.sh:184–201`, `:212–217`, `:298–303`, `:360–369`, `:391–402`)
-
-Medição dinâmica da redução de processos e do tempo integral sob carga [nao verificado].
-
-## 5. Quem lê os resultados
-
-| Dado | Leitor e contrato |
-|---|---|
-| `fd_vaga.*` | `lease_fds` reprova pela existência de qualquer arquivo. A ordenação e a deduplicação servem ao diagnóstico. (`bin/tests/test_codex_n_vagas.sh:715`) |
-| Limpeza de `fd_vaga.*` | `_limpa_vagas` remove os registros do cenário. (`bin/tests/test_codex_n_vagas.sh:402`) |
-| Conf publicado | Wrapper lê o blob de `refs/heads/main`, extrai N e prazo da meta e valida os valores. (`bin/codex_pergunta.sh:615–624`) |
-| N na autorização | Wrapper relê N sob a meta. (`bin/codex_pergunta.sh:1094–1106`) |
-| Conf no orquestrador | `acorda.py` também lê o blob de main e exige um único N válido. (`bin/acorda.py:162–166`) |
-| Veredito do selo | Pai confere resultados, identidade das unidades, inventário e mortes dos mutantes. (`bin/tests/test_codex_n_vagas.sh:1437–1471`) |
-| Resultado da bateria | Executor de host decide pelo retorno do selo e distingue timeout. (`bin/suite_impacto_host.sh:47–67`) |
-| Resultado da volta | `_roda_host` interpreta o retorno e o diagnóstico da bateria. (`bin/volta_intermediaria.sh:16–28`) |
-
-Nenhum leitor de `fd_vaga.*` exige quantidade ou ordem de linhas. A gravação anterior ao `exec` é importante para testemunhar os descritores do shim. O pipeline atual continua síncrono, ressalvadas as perdas demonstradas nos dois bloqueios. (`bin/tests/test_codex_n_vagas.sh:213–219`, `:299–306`, `:715`)
-
-## 6. Mordida dos mutantes
-
-**M1:** injeta vazamentos reais nos três shims, usando os fds 0 e 9. A falha relatada corresponde exatamente à asserção de `lease_fds`. (`bin/tests/test_codex_n_vagas.sh:715`, mutante M1 do anexo x_2)
-
-**M2:** força uma chave constante. A árvore inicial N=2 passa a ser reutilizada em publicações inválidas e no cenário sem conf, contrariando as recusas exigidas. (`bin/tests/test_codex_n_vagas.sh:185–198`, `:468–479`, mutante M2 do anexo x_2)
-
-Os REDs relatados são coerentes com as respectivas mutações. Reexecução independente na VM [nao verificado].
-
-**Fila 2 — granularidade da prova de equivalência.**
-
-- M1 ainda morre se apenas um dos três shims detectar o vazamento. Também pode morrer pelo fd 9 enquanto perde o fd 0, como no bloqueio 1. (`bin/tests/test_codex_n_vagas.sh:715`, mutante M1 do anexo x_2)
-- M1 injeta caminhos de vagas numeradas. Uma regressão limitada ao padrão `construtor.vaga` poderia sobreviver. (`bin/tests/test_codex_n_vagas.sh:216`, `:302`, mutante M1 do anexo x_2)
-- Uma normalização indevida de espaços na chave poderia sobreviver aos casos atuais, cujos conteúdos são produzidos em formatos fixos. (`bin/tests/test_codex_n_vagas.sh:197`, `:468–474`)
-
-## 7. Classes históricas de reprovação — D4 e MAO UNICA
-
-| Classe | Veredito nesta volta |
-|---|---|
-| Selo sem mordida | **Bloqueia.** Há duas condições reproduzíveis de perda da testemunha. (`bin/tests/test_codex_n_vagas.sh:213`, `:299`, `:715`) |
-| Desligamento por ambiente | **Bloqueio 1.** `_env` mantém a sonda habilitada, porém `lastpipe` pode prejudicar sua observação. (`bin/tests/test_codex_n_vagas.sh:213`, `:299`, `:338`) |
-| Corrida entre processos | **Bloqueio 1.** A leitura pode coincidir com a substituição temporária do fd 0. (`bin/tests/test_codex_n_vagas.sh:213`, `:299`) |
-| Segundo escritor | Nenhum novo publicador de main ou arquivo de testemunha identificado no diff. (`bin/tests/test_codex_n_vagas.sh:195`, `:216`, `:302`) |
-| Comparação por forma | O cache utiliza conteúdo integral, e a prova final conserva a conferência dos resultados e identidades das unidades. (`bin/tests/test_codex_n_vagas.sh:185–193`, `:1453–1466`) |
-
-## Conferência final
-
-- `bash -n` passou na cópia. (`bin/tests/test_codex_n_vagas.sh:1`)
-- Nenhum arquivo foi criado, editado ou apagado durante esta verificação.
-- Bateria integral, M1 e M2 aguardam a vez da VM [nao verificado].
-
-O bloqueio decorre exclusivamente das duas perdas de observação introduzidas em D1. (`bin/tests/test_codex_n_vagas.sh:213`, `:299`)
-
-## 20/12 06:15 · sessao 24b2a4549a56 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code conferir os REDs e medir o selo integral | onde: bin/tests/test_codex_n_vagas.sh:183
-
-## SELOS-LENTOS-CENSO-300 — nv1
-
-### Decisões implementadas
-
-- **D1.** Os três shims enumeram os descritores do próprio processo antes do pipe e executam um único `readlink -z`. Preservam o filtro, o formato e os arquivos de registro. A leitura consome todos os resultados disponíveis, inclusive quando um descritor desaparece. (`bin/tests/test_codex_n_vagas.sh:210`, `:296`)
-- **D2.** Cache associativo indexado pelo conteúdo integral do conf, com prefixo que admite conteúdo vazio. Cada publicação executa `commit-tree` e `update-ref`. (`bin/tests/test_codex_n_vagas.sh:183-195`)
-- **D3.** Conferência contra a base confirmou 57 casos distintos, 88 mutantes distintos e seis lotes. Casos, tabela e veredito são idênticos byte a byte. Teto de 300 s preservado. (`bin/tests/test_codex_n_vagas.sh:111-112`, `:419`, `bin/suite_impacto_host.sh:19`)
-- **D4.** A sonda mantém sua habilitação em todas as chamadas do wrapper pelo `_env`. Nenhuma opção de desligamento introduzida. (`bin/tests/test_codex_n_vagas.sh:338`)
-
-### Contagem de processos
-
-Contagem estática das chamadas externas.
-
-| Operação | Base | Final |
-|---|---:|---:|
-| `readlink` por shim, com D descritores enumerados | D | 1 |
-| Git por `_conf` não vazio, com árvore em cache | 5 | 2 |
-| Git por `_conf` vazio, com árvore em cache | 3 | 2 |
-| Comandos externos fixos por `_limpa_vagas` | 10 | 7 |
-
-A sonda passa de D substituições de comando para um pipe com dois processos, o `readlink` e o shell que filtra os resultados. (`bin/tests/test_codex_n_vagas.sh:212-217`, `:298-303`)
-
-Cada limpeza executa quatro `rm`, um `mkdir` e a publicação de N=2, cuja árvore já foi armazenada pela publicação inicial. Os comandos variáveis de soltura e espera permanecem idênticos. (`bin/tests/test_codex_n_vagas.sh:198`, `:201`, `:360-369`, `:391-402`)
-
-Contagem dinâmica de processos pelo `strace` bloqueada pelo sandbox. Tempo integral sob carga [nao verificado].
-
-### Provas executadas
-
-- `bash -n` e `git diff --check` passaram. Único arquivo modificado: `bin/tests/test_codex_n_vagas.sh:183`. Temporários das execuções removidos.
-- `SO_CASOS='lease_fds vagas_n teto vagas1'` retornou **rc 3, zero falhas**, conforme o contrato da rodada isolada. (`bin/tests/test_codex_n_vagas.sh:1280-1284`)
-- Bateria integral [nao verificado].
-
-### M1 — descritor de vaga chega aos shims
-
-Injeta descritores de duas vagas nos três shims, imediatamente antes da asserção existente.
-
-Resultado observado: **rc 1, uma falha**, com `lease_fds: git/docker/python3 viram fd de vaga`, registrando ambas as vagas para cada shim. (`bin/tests/test_codex_n_vagas.sh:715`)
-
-```diff
-diff --git a/bin/tests/test_codex_n_vagas.sh b/bin/tests/test_codex_n_vagas.sh
---- a/bin/tests/test_codex_n_vagas.sh
-+++ b/bin/tests/test_codex_n_vagas.sh
-@@ -714,0 +715,3 @@
-+  for l in git python3 docker; do
-+    SHIM_FD="$T/fd_vaga" TESTE_DOCKER_ARGV="$T/docker_argv" "$T/fakebin/$l" --version 0<"$VV/vaga.1" 9<"$VV/vaga.2" >/dev/null
-+  done
-```
-
-### M2 — cache ignora o conteúdo
-
-Substitui a chave integral por uma constante, fazendo as publicações reutilizarem indevidamente a primeira árvore.
-
-Resultado observado: **rc 1, 33 falhas** em `vagas_n`, incluindo `FALHA: vagas_n/'0': rc=0 (esperado 2)` e falhas no conf ausente. (`bin/tests/test_codex_n_vagas.sh:468-479`)
-
-```diff
-diff --git a/bin/tests/test_codex_n_vagas.sh b/bin/tests/test_codex_n_vagas.sh
---- a/bin/tests/test_codex_n_vagas.sh
-+++ b/bin/tests/test_codex_n_vagas.sh
-@@ -185 +185 @@
--  local b tb tr c chave=":$1"
-+  local b tb tr c chave=":constante"
-```
-
-Ambos passaram em `git apply --check --recount --unidiff-zero`, foram executados e tiveram suas alterações revertidas na cópia. A certificação integral cabe ao Code e ao opus verificador. (`bin/tests/test_codex_n_vagas.sh:1442`)
-
-**LEI-AKITA:** origem=bin/tests/test_codex_n_vagas.sh:183, testemunha=veredito do próprio selo, RED=M1 e M2, quem-mais-le=bin/suite_impacto_host.sh:47, juizes novos=0, padrao=n/a (instrumento).
-
-_5494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5496 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
