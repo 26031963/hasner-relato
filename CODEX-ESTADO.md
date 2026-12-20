@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 01:29** · publicado em **20/12/2026 01:30** (UTC-3)
+> Ultima resposta processada: **20/12/2026 01:32** · publicado em **20/12/2026 01:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 01:32 · sessao ee7860bbed84 · ENTRADA-DE-OBRA-1112-1620 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code confere RED e opus final confere APROVA-DIFF | onde: CLAUDE.md:46 [nao verificado]
+
+[Relatório r.md com o diff completo e as linhas exatas alteradas](/tmp/tmp.EI09bMrdoe/r.md).
+
+- Os dois textos foram inseridos literalmente. A LEI-AKITA conserva os 13 itens. `CLAUDE.md:46-49,259-262`
+- O extrator reconheceu os quatro nomes, inclusive `CASO-DE-ORIGEM-1812-0825`. `bin/tests/claude_md_regras.ref:18-19,77-78`
+- `claude_md_linhas.ref` permanece reservado à sessão. `bin/tests/test_claude_md_regras_preservadas.sh:116-138`
+
+**Mutantes para o Code:** apagar individualmente cada bloco inserido, preservando suas referências. O RED esperado acusa a falta dos respectivos nomes. `bin/tests/test_claude_md_regras_preservadas.sh:66-73`
+
+Suite e execução dos mutantes [nao verificado], conforme a PROVA. [nao verificado]
 
 ## 20/12 01:29 · sessao 8fc41a444958 · ENTRADA-DE-OBRA-1112-1620 · leitura · origem=Code
 
@@ -1468,106 +1482,4 @@ RESUMO: verde | fila 0 | proximo: repetir a sonda de leitura | onde: app/chamado
 
 4. **Zero colaboradores com demissão vencida sem desligamento.** Quem estiver nessa condição escapa do juiz `esta_desligado`, que consulta exclusivamente a situação gravada (`app/colaboradores/services/desligamento.py:39-46`). O predicado literal da sonda está [nao verificado].
 
-## 20/12 00:13 · sessao e0b660be459c · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code conferir RED, mutantes e suite | onde: app/ponto/tests/test_o50_celula_apos_desligamento.py:377
-
-**Construção entregue.** Sintaxe dos dez arquivos conferida com `python3 -m py_compile`, rc 0. Execução da suite e mordida dos mutantes [nao verificado]. [nao verificado]
-
-### Decisões
-
-- **D1:** preservado `preparar_regeneracao(..., entrega=True)` (`app/ponto/services/veredito_celula.py:371`).
-- **D2:** atualizados os dublês e a asserção da preparação. Reforçada a ordem Empresa → Colaborador no teste da entrega (`app/ponto/tests/test_resolver_passa_na_frente.py:180`, `app/chamados/tests/test_porta_confere_trava_entrega.py:201`).
-- **D3:** `declarar_dia.py` dispensou alteração. A porta do chat chama o escritor sem trava prévia (`app/core/views_ia.py:787`, `app/ponto/services/declarar_dia.py:167`). O caminho da validação de pergunta declara exclusivamente folga (`app/chamados/services/validacao.py:598`).
-- **D4:** dependência encontrada. O pós-vínculo reutiliza a instância original (`app/ponto/views.py:3576`) e a grade consulta sua situação (`app/escala/services/leitor_celula.py:50`). Preservada a atualização de Empresa e situação a partir do dono relido (`app/ponto/services/veredito_celula.py:379`).
-- **D5:** acrescentado teste de dois dias de falta pelo escritor real, exigindo ambos gravados, zero recusas e entrega registrada antes do dono (`app/ponto/tests/test_o50_celula_apos_desligamento.py:377`).
-
-`LEI-AKITA: origem=app/ponto/services/veredito_celula.py::veredito_celula, testemunha=preparar_regeneracao, RED=app/ponto/tests/test_o50_celula_apos_desligamento.py, quem-mais-le=views.py e declarar_dia.py, juizes novos=0, padrao=Single Source of Truth`
-
-### Mutantes
-
-Todos conferidos individualmente com `git apply --check --recount --unidiff-zero`. Os resultados abaixo são as mordidas esperadas [nao verificado].
-
-**c8_01** — suprime a geração da célula necessária. Deve cair na asserção de sucesso (`app/ponto/tests/test_o50_celula_apos_desligamento.py:246`).
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -529,2 +528,0 @@
--            from ponto.portas.celula import gerar_celulas_periodo
--            gerar_celulas_periodo(data, data, hoje=timezone.localdate(_agora_do_ato), colaborador_id=colaborador.pk)
-```
-
-**c8_02** — suprime a recusa e o rollback quando a célula continua ausente (`app/ponto/tests/test_o50_celula_apos_desligamento.py:269`).
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -532,4 +531,0 @@
--            if cel is None:
--                transaction.set_rollback(True)
--                return {'ok': False, 'veredito': veredito, 'acoes': [],
--                        'erros': ['Dia sem célula para registrar a decisão. Confira o vínculo de escala.']}
-```
-
-**c8_03** — remove o veto à geração pós-desligamento em competência exportada (`app/ponto/tests/test_o50_celula_apos_desligamento.py:280`).
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1597,2 +1596,0 @@
--            if any(a <= d <= z for a, z, _m, _a in exp):
--                continue
-```
-
-**c8_04** — omite a trava da entrega na preparação do ato. Deve cair na conferência da ordem (`app/ponto/tests/test_o50_celula_apos_desligamento.py:301`).
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -371 +371 @@
--            dono = preparar_regeneracao([colaborador.pk], entrega=True)[colaborador.pk]
-+            dono = preparar_regeneracao([colaborador.pk], entrega=False)[colaborador.pk]
-```
-
-**c8_05** — suprime a conferência da Empresa original contra a relida. Deve cair no subcaso da troca anterior ao `in_bulk` (`app/ponto/tests/test_o50_celula_apos_desligamento.py:341`).
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -375,3 +374,0 @@
--        if dono.empresa_id != empresa_id:
--            transaction.set_rollback(True)
--            return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': ['O colaborador mudou de empresa.']}
-```
-
-**D5 — c8_06** — retira a preparação da entrega especificamente da declaração interna de falta, que omite `motivo`. Deve cair na comprovação dos dois atos com a entrega na ordem correta (`app/ponto/tests/test_o50_celula_apos_desligamento.py:377`).
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -371 +371 @@
--            dono = preparar_regeneracao([colaborador.pk], entrega=True)[colaborador.pk]
-+            dono = preparar_regeneracao([colaborador.pk], entrega=motivo is not None)[colaborador.pk]
-```
-
-**Mutante adicional D4** — suprime a atualização da instância entregue pelo chamador. Deve cair na conferência do corte atualizado (`app/chamados/tests/test_porta_confere_trava_entrega.py:204`).
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -379,2 +378,0 @@
--        colaborador.empresa = dono.empresa
--        colaborador.situacao = dono.situacao
-```
-
-Certificação comportamental pendente do Code e do opus verificador [nao verificado].
-
-_5338 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5339 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
