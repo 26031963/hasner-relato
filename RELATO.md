@@ -1,4 +1,4 @@
-PAREI: censo-FOLGA-TRABALHADA-RESOLVE | espera Codex
+PAREI: censo-FOLGA-TRABALHADA-RESOLVE | RESPONDIDA por censo fechado (00:10) -- brief da ft5 aceito pelo portao e construtor entregue
 
 ESPERANDO: /home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/inteira_j3/lanca.sh | pid=1319871 | arquivo=/home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/inteira_j3/r.rc
 PAREI: censo-O50-CELULA-APOS-DESLIGAMENTO | RESPONDIDA por censo fechado (23:27) -- leitores e escritores dos itens 1 a 4 em logs/avais/O50-DIA-POS-DEMISSAO-V2-1912-2320/r.md
@@ -788,6 +788,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 00:06 colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c8/r.rc (00:05 rc=0): o Resolver abre por preparar_regeneracao, commit na copia; REDs nao executados; falta duble de teste fora do escopo.
 - 00:06 DESPACHO FOLGA-TRABALHADA-RESOLVE: ft5, dias da competencia extraidos de janelas.competencia_fechada, catraca fica 47 -> Codex construtor
 - 00:06 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: c9, dubles sem banco e falta declarada em lote -> Codex construtor
+- 00:10 colhido FOLGA-TRABALHADA-RESOLVE construtor_ft5/r.rc (00:09 rc=0): diff lido inteiro, dias_da_competencia extraida de competencia_fechada sem mudar a resposta, catraca segue 47; commit 7f0ad1362 na copia, nada provado em suite ainda.
+- 00:10 DESPACHO FOLGA-TRABALHADA-RESOLVE: recorte_ft5 (controle, RED e 5 mutantes, com os 3 modulos que ficaram vermelhos na ft3) e volta_ft5 -> pistas | verif_ft5 -> Codex verificador, abre sozinho com os dois no esperado
+- 00:14 colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c9/r.rc (00:13 rc=0): diff lido inteiro; a instancia que a view reutiliza volta a receber empresa e situacao relidas, dubles e falta em lote com caso proprio; commit cb09caf50 na copia, nada provado em suite ainda.
+- 00:14 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: recorte_c9 (controle com os 24 modulos vermelhos da c4, dois RED e 41 mutantes, 6 filas) e volta_c9 -> pistas | diff_c9 do previsto -> sombra | verif_c9 -> Codex verificador, abre sozinho com recorte e volta no esperado
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
