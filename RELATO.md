@@ -1208,6 +1208,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 09:33 DESPACHO PIRAMIDE-DOS-JUIZES: conferencia do aval PIRAMIDE-LOTE-POR-CAMADA-V2-2012-0935 (substitui o 0920) -> Codex verificador; CORTES e ADR so mudam com ela verde
 - 09:34 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_pr4/r.rc (09:33 rc=1): 1 falha em 20991; colab_regularizar entrou no censo das portas de acao critica e recusa sem gravar usuario e motivo. A pr4 nao esta no comboio ja12
 - 09:34 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: construtor_pr5 (as 4 recusas gravam a trilha) -> Codex construtor
+- 09:36 colhido PIRAMIDE-LOTE-POR-CAMADA-V2-2012-0935 r.rc (09:36 rc=0): conferencia VERMELHA, 1 divergencia (as 35 fichas ficam no lote sem prova; NK28 e CO45 nao comprovadas); as 5 do 0920 resolvidas; devolvido ao Ronald com a frase corrigida em logs/avais/PIRAMIDE-LOTE-POR-CAMADA-V2-2012-0935/texto_corrigido.txt; CORTES e ADR intactos
+- 09:38 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr5/r.rc (09:37 rc=0): as 4 recusas gravam a trilha, status e texto iguais; commit 195673c08 na copia, sem pouso
+- 09:38 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr5 -> Codex, encadeado no recorte e na volta da pr5; o verif_pr4 nao abre (volta vermelha)
+- 09:39 colhido DIA-FILA-ABANDONO-COMPETENCIA recorte_ab2/r.rc (09:39 rc=0): controle 29 verdes, RED vermelho, 6 mutantes mortos; verif_ab2 aberto em cadeia
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel

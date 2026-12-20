@@ -1,7 +1,230 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 09:37** · publicado em **20/12/2026 09:38** (UTC-3)
+> Ultima resposta processada: **20/12/2026 09:40** · publicado em **20/12/2026 09:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 09:40 · sessao 1c877e9c7376 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 10 | fila 4 | proximo: corrigir a cobertura da ACORDA, a compatibilidade do R18 com o executor anterior e os demais bloqueios de instrumento | onde: bin/registro_job.py:579
+
+## 1. Bloqueios
+
+### 1 — BLOQUEIA — A cura da cobertura introduziu DESCOBERTO em disparos legítimos
+
+A ACORDA escreve **três linhas por lançamento**: `SHA_PLANO`, `RESERVADO` e `LANCADO`. A medida ignora a coluna do evento e consome um registro distinto para cada uma dessas linhas.
+
+Contraexemplo: um lançamento regularmente registrado, com abertura no mesmo segundo das três linhas, deixa pelo menos duas linhas descobertas. O R16 usa exclusivamente linhas sintéticas `LANCADO`, deixando escapar o produtor real. `bin/acorda.py:258-261`, `bin/registro_job.py:579-597`, `bin/tests/test_registro_job.sh:563-567`.
+
+### 2 — BLOQUEIA — A identidade da tentativa continua insuficiente para medir cobertura
+
+O cruzamento utiliza caminhos e intervalos temporais. Ainda admite os seguintes casos:
+
+- Uma tentativa posterior pode cobrir a última linha anterior do mesmo lançador, cujo limite superior é infinito.
+- Um recibo antigo com mtime dentro do intervalo pode ser coberto por outra tentativa.
+- Uma etapa preparada com `lanca.sh` antes da abertura pode continuar descoberta mesmo quando o lançamento posterior tem registro completo.
+
+A geração, o evento e o PID registrados pela ACORDA permitem identificar a origem do disparo, mas são descartados nesse cruzamento. `bin/acorda.py:110-114`, `bin/registro_job.py:530-548`, `bin/registro_job.py:579-597`.
+
+### 3 — BLOQUEIA — O arquivo de perdas pode perder contagens e ultrapassar o prazo
+
+`_abertura_perdida` realiza `mkdir`, `open` e `write` depois de sair do orçamento de abertura. `O_NONBLOCK` não impõe prazo de escrita em arquivo regular. Uma abertura que já consumiu seu prazo pode ficar esperando novamente pela operação de disco. `bin/registro_job.py:74-91`, `bin/registro_job.py:391-405`, `bin/registro_job.py:429-439`.
+
+Além disso, o retorno de `os.write` é descartado. Com espaço disponível para apenas parte da linha, a escrita parcial pode ser aceita silenciosamente. A próxima tentativa pode completar a mesma linha física e `_perdas` contará as duas como uma. O cron da ACORDA constitui produtor repetido desse caminho. `bin/registro_job.py:85-89`, `bin/registro_job.py:600-614`, `app/config/crons.py:346`.
+
+### 4 — BLOQUEIA — A espera do registro altera a ocupação de travas reais
+
+A espera sob a trava da suite continua presente. O `--na-vez` anota o RC antes da limpeza e antes de devolver a vez. Com a trava do registro presa, uma segunda suite com `--espera 1` pode receber 75 quando, na base, teria recebido a vez. `bin/suite.sh:210-223`, `bin/trava_teste.sh:35-42`.
+
+A classe também alcança a sombra. O descritor da trava permanece aberto até o término do shell. O novo fechamento do registro ocorre dentro desse intervalo. Uma segunda operação da sombra pode esgotar sua espera durante o fechamento da primeira. `bin/sombra.sh:68-79`, `bin/sombra.sh:592,605,610,641`, `bin/sombra_trava.sh:21-38`.
+
+### 5 — BLOQUEIA — A ACORDA ainda anuncia o lançamento antes de o lançador nascer
+
+A validação por importação corrige o exemplo do módulo com erro de sintaxe. A execução efetiva continua dependendo de uma segunda abertura do arquivo, da inicialização de outro Python e da criação do filho. O titular anuncia o PID do intermediário antes dessas operações terminarem. `bin/acorda.py:196-229`, `bin/codex_admissao.py:295-302`, `bin/registro_job.py:429-488`.
+
+Contraexemplo: TERM recebido pelo intermediário durante a reserva, antes de instalar os tratadores e realizar o fork. O lançador Bash pode jamais nascer, embora a ACORDA já tenha recebido o PID e escrito `LANCADO`. A trilha antiga interpreta esse evento como consumo. `bin/acorda.py:260-261`, `bin/registro_job.py:429-463`, `bin/rc_sem_colher.py:299-305`.
+
+### 6 — BLOQUEIA — A regressão de stderr da volta permanece no caminho de recuperação
+
+Quando a duplicação do descritor de aviso funciona, a separação do diagnóstico está correta. Quando falha, `_roda_host` volta a reunir stderr e stdout do instrumento no texto que julga.
+
+Contraexemplo: o descritor adicional não pode ser alocado, o registro está indisponível e o primeiro selo devolve 1. O aviso antecede `SELOS HOST: test_... vermelho`. A expressão ancorada no início deixa de reconhecer o vermelho e a volta devolve 71. `bin/volta_intermediaria.sh:38-55`, `bin/suite_impacto_host.sh:27-33`.
+
+### 7 — BLOQUEIA — A classe do RC bruto incorreto permanece
+
+A correção do B9 anterior é válida para o Docker que devolve 3: se a anotação falhar, o fechamento poderá guardar `rc_executor=null`. `bin/suite.sh:42-46,210-216`, `bin/registro_job.py:344-353`.
+
+Há outros caminhos com tradução já efetuada:
+
+- `volta --somente-host` pode receber 1 da bateria, traduzi-lo para 71 em `_roda_host` e gravar 71 como RC bruto. `bin/volta_intermediaria.sh:42-62`.
+- Na suite de pouso, uma primeira pista pode ter RC bruto 0 e certificação recusada. A segunda tentativa pode falhar antes da nova atribuição de `_JOB_BRUTO`. O fechamento conserva o bruto da primeira tentativa. `bin/suite.sh:680-698,716-717,833-842`.
+
+Também falta condicionar causas não verdes à decisão correspondente. O fechamento CLI exige `--decidido` apenas para zero. Durante uma repetição da rota, a causa da tentativa anterior permanece disponível até a substituição posterior. `bin/suite.sh:452,683-695,833-834`, `bin/registro_job.py:727-732`.
+
+### 8 — BLOQUEIA — A declaração da tentativa segue incompleta
+
+A suite mede a árvore efetiva e a transmite ao executor, mas nunca entrega essa árvore ao registro. Isso permanece fora da cura D6, independentemente da dispensa dos recursos nulos em D9. `bin/suite.sh:64,934-944`, `bin/registro_job.py:280-286`.
+
+Outro caminho restante: `suite --volta --motivo 'pre-opus OBRA'`, com `CODEX_OBRA=OUTRA`, abre a suite como OBRA e chama `volta --somente-host` sem transmitir o motivo. Essa volta abre como OUTRA e entrega OUTRA à bateria filha. `bin/suite.sh:54-55,307-310`, `bin/volta_intermediaria.sh:27-42`.
+
+### 9 — BLOQUEIA — R18 exige uma entrega que o executor anterior não produz
+
+A direção **executora nova → candidata antiga** foi corrigida pela variante sem escritor.
+
+A direção inversa permanece problemática. A volta pode utilizar a porta instalada, que executa o helper da própria árvore do executor sobre a candidata. O helper da base produzia a prova de montagem sem a nova linha `git_montagem sem escritor: OK`. Tanto o leitor atualizado quanto R18 exigem essa linha para aceitar a entrega.
+
+Contraexemplo: medir uma candidata a15 pelo executor ainda na main anterior ao pouso. Uma montagem verde da base será rejeitada pelo leitor novo. `bin/volta_intermediaria.sh:107-111`, `bin/suite_impacto_host.sh:443-450`, `bin/tests/test_suite_impacto_host_mundo.sh:174-196`, `bin/tests/test_registro_job.sh:606-615`, `x_1_diff.patch` — comportamento anterior do helper apresentado no anexo.
+
+A versão efetivamente instalada no executor da prova a15 é [nao verificado].
+
+### 10 — BLOQUEIA — A medida deixou de realizar a recuperação contratada
+
+`medida` conta recuperáveis, mas não chama `recupera`. Uma tentativa local com dono, executor e grupo comprovadamente mortos permanece aberta caso a próxima operação seja apenas uma medição.
+
+O contrato exige recuperação na abertura seguinte **e na medida**. A dispensa D9 trata registros externos, enquanto este contraexemplo utiliza a entrada local `executa`. `bin/registro_job.py:365-389,429,616-662`, `x_2_contrato.md:23`.
+
+## 2. Resposta à volta a15
+
+**A correção específica da âncora está presente.**
+
+| Caminho | RC e decisão no trecho corrigido |
+|---|---|
+| Pouso certificado | Conserva o RC da rota e declara a decisão. `bin/suite.sh:841-843,875-876` |
+| Recorte | Conserva o RC calculado, inclusive a tradução remota de 3 e 75. `bin/suite.sh:855-857,875-876` |
+| Infra da rota | Conserva o RC da recusa. Uma falha de limpeza sai antes da marcação. `bin/suite.sh:452-455,874-876` |
+| ROTA VM | Segue para a trava com `_JOB_DECISAO` ainda vazia. `bin/suite.sh:437-450,875-883` |
+
+Os caminhos anteriores que marcam `_JOB_DECISAO` encerram a porta. A passagem normal para a trava não herda essa marca. O encerramento VM declara sua decisão após colher o RC. `bin/suite.sh:137-138,222-223,252,396-397,995-998`.
+
+A âncora restaurada aparece uma vez em `bin/suite.sh:876`. Ela atende aos mutantes de `bin/tests/test_suite_rota_pista.sh:753,755` e `bin/tests/test_suite_pouso_na_pista.sh:1139`.
+
+Também permanecem os trechos examinados da limpeza, tradução do RC, repasse de sinais e veredito da volta. `bin/tests/test_rm_com_guarda.sh:209,262,270,370,383,391`, `bin/tests/test_suite_motivo.sh:316`, `bin/tests/test_volta_intermediaria_rc.sh:113,160,166`.
+
+Nenhuma outra âncora perdida foi identificada nessa busca. A execução de todos os mutantes e a comparação direta com a árvore a14 ficam [nao verificado].
+
+## 3. Resposta à volta a14
+
+| Pergunta | Resultado |
+|---|---|
+| Prova avulsa sem escritor | Presente. Duas fixtures independentes e RC composto. `bin/tests/test_suite_impacto_host_mundo.sh:23,163-171,214-218` |
+| Bateria com MUNDO completo | R18 utiliza o juiz existente, sem preparar outro bwrap. `bin/tests/test_registro_job.sh:609-614`, `bin/tests/test_suite_impacto_host_mundo.sh:200-204` |
+| Bateria dispensada integralmente | O seletor não chega a executar nenhum dos selos de host. `bin/suite_impacto.py:298-306` |
+| Bateria parcial que contém R18 sem a entrega de montagem | R18 fica vermelho. Se MUNDO existir, recusa a entrega ausente. Se não existir, tenta a prova avulsa. A medição é condicionada à presença do selo mundo. `bin/suite_impacto_host.sh:397,443-450`, `bin/tests/test_registro_job.sh:609-615` |
+| SHA dos dois leitores | Ambos conferem a porta da própria candidata. A fotografia do produtor é feita da porta passada pelo executor. `bin/tests/test_suite_impacto_host_mundo.sh:7-12,188-202,597-600`, `bin/suite_impacto_host.sh:447` |
+| Teto de 120 segundos | Continua sendo compartilhado pelas duas variantes. A duração real sob carga está [nao verificado]. `bin/suite_impacto_host.sh:445-447` |
+
+Mover a preparação para depois de `--julgar-git-montagem` é correto para o leitor, que precisa somente dos três arquivos entregues. Os caminhos de prova real continuam preparando bwrap e descartável. As verificações de montagem permanecem no selo. `bin/tests/test_suite_impacto_host_mundo.sh:54-105,174-218`.
+
+O bloqueio 9 permanece decisivo para essa volta.
+
+## 4. Resposta à volta a13
+
+| Bloqueio anterior | Conferência atual |
+|---|---|
+| B1 — Pétrea | **Fechado no texto da candidata.** A coleta passou para `BIN.glob('*.py')`. Os selos modificados foram examinados pelo conjunto de nomes da lista fechada. `bin/tests/test_suite_impacto.py:117-119`, `bin/codex_pergunta.sh:345-358` |
+| B2 — Cópia antiga | **Fechado naquela direção.** A prova aceita ausência do escritor. A direção inversa apresenta o bloqueio 9. `bin/tests/test_suite_impacto_host_mundo.sh:107-111,137-171` |
+| B3 — Verde por TERM | **Corrigido no exemplo.** As quatro portas exigem declaração para zero. A classe de RC e causa anterior permanece no bloqueio 7. `bin/registro_job.py:727-732`, `bin/tests/test_registro_job.sh:420-470` |
+| B5 — ACORDA | **Corrigido para importação inválida.** O lançamento posterior ainda tem a janela do bloqueio 5. `bin/acorda.py:201-229` |
+| B6 — Abertura perdida | **Parcial.** Existe arquivo de perdas, com as falhas do bloqueio 3. `bin/registro_job.py:74-91,600-614` |
+| B7 — Cobertura | **Reprovado.** A tentativa deixou de ser reutilizada em linhas sucessivas, mas o produtor real escreve três eventos por lançamento. Bloqueios 1 e 2. `bin/acorda.py:258-261`, `bin/registro_job.py:579-597` |
+| B9 — Bruto traduzido | **Fechado para a tradução 3→1 da suite.** A classe permanece na volta e na repetição de pista. Bloqueio 7. `bin/registro_job.py:349-351`, `bin/volta_intermediaria.sh:42-62` |
+| B10 — Declaração | **Fechado para a chamada direta da volta à bateria.** Árvore da suite e outro caminho de herança da obra permanecem incompletos. Bloqueio 8. `bin/tests/test_registro_job.sh:587-603`, `bin/suite.sh:307-310,934-944` |
+
+D9 autorizou deixar de fora a recuperação de externos, os recursos nulos e a retenção. A espera do instrumento possui produtores reais capazes de mudar o resultado de jobs concorrentes, conforme o bloqueio 4. `bin/trava_teste.sh:35-42`, `bin/sombra_trava.sh:26-36`.
+
+## 5. Preservação dos jobs
+
+| Porta | Conferência |
+|---|---|
+| Suite | Comando Docker e sequência imagem → trava → run preservados. Introduz anotação antes do repasse de sinais e dentro da vez. `bin/suite.sh:925-979` |
+| Volta | A decisão composta foi preservada. O tratamento do stderr ainda possui a regressão do bloqueio 6. `bin/volta_intermediaria.sh:38-55,117-153` |
+| ACORDA | Conserva GO, mas muda o processo anunciado pelo titular e o momento em que o lançador nasce. `bin/acorda.py:196-229` |
+| Sombra | Conserva o comando e seu RC no caminho normal. Acrescenta fechamento durante a ocupação da trava. `bin/sombra.sh:605-615,649-652` |
+| Selos de host | Conserva os comandos principais e os tetos. A prova Git incorporou uma nova condição de aceitação, com o bloqueio 9. `bin/suite_impacto_host.sh:35-85,443-458` |
+
+**Falhas específicas**
+
+- Pasta sem escrita, ENOSPC e trava presa possuem tratamento por exceção. A publicação pode ter criado o JSON antes da falha final de fsync. O arquivo de perdas acrescenta o problema do bloqueio 3. `bin/registro_job.py:199-215,391-405`.
+- Python ausente nas portas Bash permite continuar após aviso. A entrada `executa` depende do Python para alcançar seu fallback. `bin/suite.sh:64-71`, `bin/registro_job.py:1,429-441`.
+- TERM e INT no intermediário passam por tratadores novos. Um sinal dirigido ao grupo pelo titular pode atingir o filho diretamente e também pelo repasse. `bin/codex_admissao.py:142-145`, `bin/registro_job.py:446-488`.
+- RC 75 direto é preservado no caminho normal. A disputa pela trava pode mudar o RC de outro job. `bin/tests/test_registro_job.sh:60-68,100-117`, `bin/trava_teste.sh:35-38`.
+- A reexecução normal `--na-vez` conserva o ID. `bin/suite.sh:62-71,210-216,936-944`.
+
+Equivalência integral sob ENOSPC real, TERM, INT e carga concorrente [nao verificado].
+
+## 6. Escritor, verdade e reconciliação
+
+Identifiquei somente o módulo como escritor de produção da pasta. A publicação reutiliza `colher_rc._publica`. As reservas iguais são serializadas por trava estável e link exclusivo. O vínculo pai-filho é armazenado como ID, sem adquirir a trava do pai. `bin/registro_job.py:99-116,199-215,242-245,269-295`, `bin/colher_rc.py:66-83`.
+
+Não identifiquei ciclo envolvendo duas travas de registros. A permanência de travas operacionais enquanto se escreve o registro é o bloqueio 4. `bin/registro_job.py:374-389`, `bin/suite.sh:212-213`, `bin/sombra.sh:71-72`.
+
+| Situação | Resultado |
+|---|---|
+| Dono morto, executor vivo | Aberto, DONO MORTO |
+| PID reciclado | Identidade anterior morta pelo starttime |
+| Máquina reiniciada | Identidade anterior morta pelo boot |
+| Dono, executor e grupo locais comprovadamente mortos | Recuperável, SEM CAUSA e `rc_job=null` |
+| Executor externo ou identidade incerta | Permanece aberto |
+| Reserva órfã comprovadamente não nascida | Recuperável |
+
+`bin/registro_job.py:138-192,361-389,643-648`.
+
+O recuperador escreve apenas SEM CAUSA. A porta fornece as demais classificações. Os problemas restantes de integridade entre causa, bruto e decisão estão no bloqueio 7. `bin/registro_job.py:335-359,384-386,727-732`.
+
+## 7. Medida e contrato x_2
+
+Para os JSON legíveis dentro da janela, a soma por tipo fecha assim:
+
+`verde + CODIGO + AMBIENTE + SUPERADO + SEM CAUSA + sem_final` [nao verificado]
+
+DONO MORTO é subconjunto de `sem_final`. DESCOBERTO inclui novamente DONO MORTO, pistas descobertas e linhas de perdas. Os ilegíveis são contados antes do filtro temporal. Esses números não são parcelas disjuntas do universo. `bin/registro_job.py:625-662`.
+
+`CLOCK_REALTIME_COARSE` ainda admite dois casos de borda:
+
+- Reserva efetuada depois do corte pode receber o instante do tick anterior e ficar fora da janela.
+- Recibo anterior à reserva, situado no mesmo tick, pode satisfazer o intervalo inclusivo.
+
+Um recibo copiado com mtime antigo também fica fora da busca. `bin/registro_job.py:282,530-546,636`.
+
+### Conferência das exigências
+
+| Exigência de x_2 | Resultado |
+|---|---|
+| Universo da fatia a | Todas as portas possuem chamadas ao instrumento. Cobertura efetiva reprovada pelos bloqueios 1–3 e 5. |
+| ID exclusivo, pai e publicação durável | Implementados. `bin/registro_job.py:269-295` |
+| Conclusão idempotente | Implementada com recusa da conclusão divergente. `bin/registro_job.py:344-359` |
+| Identidades de dono e executor | Presentes. Container permanece `None`. A reconciliação externa está declaradamente adiada. `bin/registro_job.py:302-313,365-372` |
+| Recuperação na medida | Bloqueio 10. `bin/registro_job.py:616-662` |
+| Prazo e job preservado | Bloqueios 3–6. |
+| Numerador e denominador | Implementados, inclusive SEM CAUSA. `bin/registro_job.py:649-662` |
+| Referência histórica | 393/942 e ressalva da comparabilidade presentes. `bin/registro_job.py:663` |
+| Wrapper e leitor Stop | Declarados para fatia b. `x_2_contrato.md:15-16` |
+| Primeiro efeito real, percentual superior a 42%, APROVA-DIFF e reversão operacional | [nao verificado] |
+
+## 8. Aviso de abertura indisponível e chamadores que copiam portas
+
+Sem o módulo ao lado, perde-se o registro. A abertura sequer alcança `_abertura_perdida`. Nas portas Bash o RC do corpo tende a ser preservado, com acréscimo de stderr. `bin/suite.sh:64-71`, `bin/volta_intermediaria.sh:31-36`, `bin/sombra.sh:77-82`, `bin/suite_impacto_host.sh:27-33`.
+
+| Chamador | Consequência |
+|---|---|
+| `test_suite_motivo.sh:54` | Aviso adicional. RC e verificações de diagnóstico continuam. Sem registro. `bin/tests/test_suite_motivo.sh:82,112` |
+| `test_suite_rota_pista.sh:41` | Aviso no stderr separado. Sem registro. `bin/tests/test_suite_rota_pista.sh:165,351` |
+| `test_rm_com_guarda.sh:114` | A maioria das chamadas descarta a saída. Sem registro. `bin/tests/test_rm_com_guarda.sh:151,184-186` |
+| `test_suite_pista_c16.sh:172` | Aviso na saída combinada. O selo julga RC e trechos. Sem registro. `bin/tests/test_suite_pista_c16.sh:180-200` |
+| `test_acorda.sh:359` | Aviso em `suite.out`. RC colhido separadamente. Sem registro da suite copiada. `bin/tests/test_acorda.sh:424-428` |
+| `test_suite_pouso_na_pista.sh:971,976,998,1018` | Aviso separado do stdout. Sem registro. `bin/tests/test_suite_pouso_na_pista.sh:357-358` |
+| `test_volta_intermediaria_rc.sh:21-22` | Agora copia o escritor e exige 40 registros. Sua ausência reprova a fixture. `bin/tests/test_volta_intermediaria_rc.sh:171-187` |
+| `test_suite_impacto.py:117-119` | Agora copia os módulos e fornece raiz descartável. `bin/tests/test_suite_impacto.py:89-91,999-1010` |
+| `test_suite_impacto_host_mundo.sh:107-111` | A montagem possui variante com escritor e variante sem escritor. A última aceita o aviso. `bin/tests/test_suite_impacto_host_mundo.sh:132-171` |
+| `test_sombra_captura_teste.sh:15` e `test_sombra_bloco_falhou_rc.sh:15` | Extraem funções. A abertura geral da porta fica fora da prova. `bin/tests/test_sombra_captura_teste.sh:36-43`, `bin/tests/test_sombra_bloco_falhou_rc.sh:29-35` |
+| `test_pista_certifica.sh:66` | Usa a suite como fonte da definição de flags. `bin/pista_certifica.sh:87` |
+
+A distinção entre **“não abriu” e “não houve job”** segue impossível em todos os casos. A própria docstring declara que perdas sem linha persistida ficam somente no stderr. A medida não lê esse stderr nem publica um indicador de cobertura indeterminada. `bin/registro_job.py:600-662`.
+
+## 9. Pétrea e selos existentes
+
+O diff fornecido não altera diretamente item da JUIZ-FECHADA. A varredura dos módulos eliminou os nomes que haviam tornado `test_suite_impacto.py`
+
+[truncado em 20000 de 24584 caracteres]
 
 ## 20/12 09:37 · sessao ba45306b5d25 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -1961,25 +2184,4 @@ A eventual interseção de gv2 com `colaboradores/views.py` ou com o diagnóstic
 
 Nenhum arquivo criado, editado ou apagado.
 
-## 20/12 08:18 · sessao 7be2cf303d12 · - · - · origem=Ronald (tmux)
-
-**B7 confirmado.** A ida ao diagnóstico usa GET sem recorte (`app/templates/colaboradores/partials/_ps_linha.html:4`). O link de chamado empacota página pai e filtros do calendário, sem busca situacional (`app/templates/colaboradores/partials/_drawer_diagnostico.html:3-13`, `app/colaboradores/services/calendario.py:956-967`). A captura de volta atende formulários com `contexto_volta` (`app/templates/core/_posicao_volta.html:55-109`).
-
-A main também perde a busca local ao voltar pelo chamado. A pr3 acrescenta um produtor efetivo do recorte HTTP, tornando a conservação desse parâmetro parte do caminho da fatia. Portanto, cabe a classificação de bug nesse caminho (`CLAUDE.md:162-168`). Reprodução no navegador [nao verificado].
-
-**Cura proposta**
-
-- Transportar o recorte aplicado da raiz no GET do diagnóstico e incorporá-lo, juntamente com `_abrir_volta`, pelo `envelope_volta` existente (`app/templates/colaboradores/partials/painel_situacional.html:2`, `_ps_linha.html:4`, `_drawer_diagnostico.html:3`, `app/core/templatetags/nav_extras.py:60-87`).
-- Incluir `contexto_volta` no formulário de regularização e usar `destino_volta` na resposta de sucesso (`app/templates/colaboradores/partials/_form_regularizar.html:2-4`, `app/colaboradores/views.py:3146`, `app/core/respostas.py:80-121`).
-
-RED proposto nas quatro hospedeiras. Buscar `silva`, aguardar aplicação, abrir uma linha com disputa, clicar em abrir chamado e depois Voltar. Exigir recorte, campo e IDs restaurados. Repetir pela pílula do calendário e pela regularização válida, exigindo redirecionamento à hospedeira. O teste existente cobre filtros do calendário (`app/colaboradores/tests/test_volta_calendario_chamado.py:137-153`). Execução [nao verificado].
-
-**Irmãs.** As origens identificadas são independentes da busca situacional.
-
-- rf: `app/ponto/management/commands/reconciliar_fantasmas.py:171-194`.
-- gv: `app/colaboradores/services/drawer.py:17-39,102-135`.
-- rj: `app/ponto/services/fechamento_lista.py:54-77`, `app/folha/services/ranking_he.py:94-136`.
-
-O histórico confirma os objetivos separados (`app/docs/RELATO.md:1780-1790`). Nenhuma dependência funcional da pr3 aparece nesses caminhos. Os diffs específicos de rf3, gv2 e rj2, sua interseção completa e sua prontidão para junção permanecem [nao verificado].
-
-_5545 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5546 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
