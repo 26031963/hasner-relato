@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 11:08** · publicado em **20/12/2026 11:08** (UTC-3)
+> Ultima resposta processada: **20/12/2026 11:13** · publicado em **20/12/2026 11:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 11:13 · sessao 291b8f9a9a48 · - · - · origem=Ronald (tmux)
+
+**Contraexemplo confirmado por leitura estática.** O push síncrono já existe na main. A jan3 cria a regressão específica em que o envio contém a URL de um chamado eliminado pelo rollback. Na main, a cláusula anterior `if erros and not acoes` conserva a entrada aceita e o chamado de 19/11. Na jan3, `if erros` desfaz ambos. `app/ponto/services/veredito_celula.py:490-540`, anexo x_4, `app/ponto/management/commands/detectar_ausencias.py:705-725,790-799`.
+
+A primeira lavra de uma célula ordinária, sem ata de batida sem par, segue dentro da transação do Resolver mesmo com a trava do colaborador adquirida. O cartório posterga casos específicos de ordem inversa, mas executa a lavra ordinária em `atomic` aninhado. Aceita dia passado dentro do horizonte. `app/ponto/services/cartorio.py:324,366-380,1055-1113,2430-2456,2488-2494`.
+
+**N1:** recomendo corrigir na mesma volta. Há dois rollbacks explícitos, mas a restituição da instância ocorre apenas no primeiro. Um cenário possível por produtores reais combina um trecho histórico inativo sem célula, batida de app, pergunta datada `foto_ausente` emitida pelo cron, reset administrativo de onboarding e preenchimento do marco faltante pelo Resolver. A execução dessa combinação [nao verificado]. `app/ponto/services/veredito_celula.py:512-528`, `app/ponto/portas/celula.py:1460-1473`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:194-204,223-245`, `app/ponto/management/commands/marcar_foto_ausente_retro.py:94-104`, `app/core/credenciais.py:150-182`.
+
+**N2:** a consulta por tentativa perdeu a mordida no teste da testemunha. A conversa de hora usada anteriormente não nasce pelo emissor atual, e ocorrência no acervo [nao verificado]. O mutante literal é trocar `dia = dia_do_turno_da_batida(colaborador, tentativa=(t, tipo))` por `dia = None`. A prova exige observar o juiz chamado e a mensagem específica da competência. `app/chamados/services/materializacao.py:927-934`, `app/chamados/services/disputa_emissao.py:451-479`, `app/ponto/tests/test_guarda_f6_dia_julgado.py:244-271`.
+
+**N3:** completar a prova exigida na mesma volta por meio da fábrica, com adesão anterior. A fixture atual contorna o produtor que exclui células `nunca_bateu`. `CLAUDE.md:162-174`, `app/chamados/services/fabrica_da_celula.py:87-106`, `app/ponto/tests/test_guarda_f6_dia_julgado.py:73-93,328-354`.
+
+O RED do push deve observar o transporte real substituído por mock, sem substituir a porta que agenda callbacks, e usar commit real, rollback exterior, savepoint recusado e controle fora do `atomic`. O transporte está em `app/chamados/push_utils.py:39-47`. Execução e entrega em produção [nao verificado].
+
+## 20/12 11:12 · sessao 109868979171 · - · - · origem=Ronald (tmux)
+
+**CONTINUAR.** A cura transacional pode ser concluída com uma proteção comum na porta de envio, preservando o retorno síncrono nos chamadores que leem a confirmação de entrega. Isso aplica a L-001, a L-007 e o PRINCIPIO (app/docs/LEIS.md:59,65; CLAUDE.md:162-180).
+
+- **N1 — mesma volta.** A restauração incompleta diz respeito à mesma garantia do ato recusado. O segundo rollback já existia, mas a instância continua reutilizada no lote. A inexistência de produtor para esse caso permanece [nao verificado]. O PRINCIPIO determina que dúvida bloqueia. (app/ponto/services/veredito_celula.py:512-528; app/ponto/views.py:3653-3661; CLAUDE.md:162-168).
+- **N2 — completar a prova na mesma volta.** A perda da mordida afeta o comportamento acrescentado pelo próprio diff. A conversa de hora não tem produtor atual encontrado, mas o modelo admite estoque legado sem data. A prova local do ramo deve ser distinguida do RED pela porta produtiva. (app/chamados/services/disputa_emissao.py:451-469,1547-1554; app/chamados/services/acoes_disputa.py:278-282; app/chamados/models.py:3026-3029,3424-3440; CLAUDE.md:21-22,164-176).
+- **N3 — mesma volta.** Corrigir o produtor da fixture é condição da prova do rollback. O RED do push exige adesão anterior e julgamento real, respeitando a fábrica. (app/chamados/services/fabrica_da_celula.py:87-89,106-107,180-184; CLAUDE.md:21-22,164-176).
+
+**Ressalvas de lei e ordem**
+
+- O BACKLOG já registra a classe `O-OUTBOX-PUSH-ANTES-DO-COMMIT`, como futura fatia com migration, sem trilha da incidência de pushes de atos desfeitos. A proteção por `on_commit` fecha a regressão desta volta. A entrega durável por tabela e consumidor pertence ao contrato da O-OUTBOX. (app/docs/BACKLOG.md:2248; app/docs/PLANO-PADROES.md:10,16-23).
+- O padrão aplicável à porta de push é **Single Writer Principle**, denominado escritor único no glossário. (app/docs/GLOSSARIO.md:12).
+- O corte LACO-MEDE-IMPACTO exige medir quantos colaboradores e minutos por competência foram afetados. Esses valores estão [nao verificado]. O dado fornecido não autoriza concluir que o impacto fica abaixo de dez colaboradores. (app/docs/CORTES.md:736).
+- A DIA pode construir em arquivos que INTERVALO não toca e pousa depois dela. Os hashes do x_5 não identificam nominalmente suas obras ou os trechos concorrentes [nao verificado]. (app/docs/CORTES.md:834-841; app/docs/BACKLOG.md:1929).
+- Os arquivos `onde:` dos dois laudos são diferentes. O gatilho literal pela repetição do arquivo não foi satisfeito, embora a repetição das falhas da catraca seja relatada. A reiteração efetiva das execuções permanece [nao verificado]. (CLAUDE.md:213-219).
+- Perguntas de lei: zero. A fonte única, a restauração do ato e a prova têm orientação suficiente na lei escrita. O nascimento de chamado mesmo em competência exportada é expressamente permitido pela L-113. (app/docs/LEIS.md:59,65,140,146,160; CLAUDE.md:195-203).
+
+**Cuidado com o contrato de retorno.** A confirmação do transporte é lida pela cobrança e pela API de mensageria. A cobrança encerra seu `atomic` local antes do toque. (app/chamados/services/cobranca.py:99-121,172-207; app/api/views_mensageria.py:511-532). O julgamento silencia a emissão de disputa mediante ContextVar. A decisão de silenciamento deve ocorrer durante o agendamento, quando esse contexto ainda está ativo. (app/chamados/services/fabrica_da_celula.py:219-220; app/chamados/services/disputa_emissao.py:2054-2063).
+
+## 20/12 11:11 · sessao d91ccc10e940 · - · - · origem=Ronald (tmux)
+
+**Censo confirmado para o Resolver.**
+
+- Push à supervisão síncrono em `app/ponto/management/commands/detectar_ausencias.py:790-799`.
+- WebPush e FCM ao colaborador também são alcançáveis pelo repasse direto do detector, com `notificar=True`, dentro da transação de emissão. `app/ponto/management/commands/detectar_ausencias.py:804-830`, `app/chamados/services/disputa_emissao.py:1148,1174,1243,1330,1457-1458,2074-2082`.
+- A fábrica ordinária da célula silencia ambos esses drivers. `app/chamados/services/fabrica_da_celula.py:220-222`, `app/chamados/services/disputa_emissao.py:2054-2063`.
+- `pg_notify` utiliza a conexão do ato, fora de `on_commit`. `app/ponto/signals.py:51-57`, `app/ponto/realtime.py:24-43`.
+- Consumidor da ausência e fechamento mensal são agendados por `on_commit`. `app/ponto/signals.py:290-311`, `app/ponto/services/fechamento.py:2294-2296`.
+- O Resolver não fornece arquivos aos escritores. `app/ponto/services/veredito_celula.py:492-508`.
+- Envio efetivo, e-mail e outros HTTP dessa rota em produção [nao verificado].
+
+**A cura deve abranger as duas origens dos avisos**, no detector e em `_enviar_push_disputa_colab`, conservando a decisão de silêncio antes de registrar o callback. Alterar indiscriminadamente as portas de transporte quebraria o recibo consumido em `app/api/views_mensageria.py:519-533` e `app/chamados/services/cobranca.py:112-119`. O padrão existente é `transaction.on_commit(partial(...), robust=True)` em `app/colaboradores/services/desligamento.py:267` e `app/colaboradores/services/vinculo.py:460-464`.
+
+O censo dos chamadores, demais efeitos transacionais e classificações de pós-atomic foi encaminhado ao agente principal. A execução dos contraexemplos permanece [nao verificado].
 
 ## 20/12 11:08 · sessao 60cc209fb01d · BO-ROTULO-FILA-DO-LAUDO-J1 · construtor · origem=Code
 
@@ -1201,95 +1250,4 @@ O hash permanece igual para os mesmos insumos, pois `cel.dna` continua sendo o q
 - Sintaxe validada por compilação em memória, sem geração de bytecode. Diff restrito às três linhas indicadas.
 - Suite e mutante [nao verificado], conforme o brief. Nenhum teste novo. [nao verificado]
 
-## 20/12 10:09 · sessao 340f3d2bb3e6 · - · - · origem=Ronald (tmux)
-
-Nenhum item das linhas 1367–2180 passou integralmente pelos seis critérios. [nao verificado] [nao verificado]
-
-**Falta contagem de colaboradores**
-
-- **Q-VIVAS-LEITORES-SEM-JUIZ** — a janela inclui chamados com perguntas selecionadas pelo prefiltro, sem consultar `pergunta_viva`. Contar pessoas com chamados indevidamente mantidos fora da janela. O número registrado é de perguntas. `app/docs/BACKLOG.md:1722`, `app/chamados/services/janela_colab.py:60`, `app/chamados/juizes.py:936`.
-- **DIA-FILA-HORA-DA-TENTATIVA-OFFLINE** — as APIs registram a hora da recepção como hora da tentativa. Contar colaboradores com saída órfã offline e divergência entre as duas horas. `app/docs/BACKLOG.md:1936`, `app/api/views.py:631`, `app/api/views_core.py:620`. Consumo efetivo desse campo aninhado pelo usuário [nao verificado].
-
-**Exclusões relevantes**
-
-- ORIGEM-DISPUTA-S84-RETRO já corrigida. `app/ponto/models.py:24`, `app/docs/RELATO.md:6657`.
-- V3-ALIMENTACAO-VAZIA precisa confirmar recusa efetiva pela lógica atual. `app/ponto/services/dia_pago.py:344`, `app/docs/BACKLOG.md:2093`.
-- A4-FILA-DO-OPUS e PORTA-CONFERE-TRAVA-C3 tiveram zero ocorrências elegíveis na medida. `app/docs/RELATO.md:1885`, `app/docs/RELATO.md:1886`.
-- PAR-NAO-ADJACENTE e FURO-APURADO-FALSE-EM-VEZ-DE-NONE aguardam ABONO-LE-O-CATALOGO. `app/docs/BACKLOG.md:1372`, `app/docs/BACKLOG.md:1854`.
-
-## 20/12 10:09 · sessao c84b13e814ce · - · - · origem=Ronald (tmux)
-
-**Nenhum item confirmado como elegível nas linhas 725–1366 do BACKLOG.** A triagem anterior dessa região também registrou ausência de obra pronta. `app/docs/RELATO.md:10067`, `app/docs/RELATO.md:10077`.
-
-### Falta contagem
-
-- **F1C4-3-NONE-LEITORES** — `app/docs/BACKLOG.md:1077`. Dois leitores continuam tratando `trabalha=None` como folga ou dia sem marca esperada, contrariando o juiz existente. Arquivos a tocar: `app/relatorios/dia_da_frota.py:50-52` e `app/ponto/services/dia_do_colab.py:136-138`. Leitores: `app/api/views_mensageria.py:1844,1992`, `app/colaboradores/services/ficha.py:281`. Fonte: célula consultada em `app/relatorios/dia_da_frota.py:38`; juiz em `app/chamados/juizes.py:502-517`. RED proposto: dia indeterminado com marco apagado não conta como folga nem informa ausência de marca prevista. Falta contar colaboradores distintos efetivamente afetados pelos dois leitores em competência aberta. Os 196 dias documentados pertencem à medição de outro leitor, e os 13 colaboradores somam três classes. `app/docs/RELATO-ARQUIVO.md:45749`.
-
-- **RECONCILIAR-SEM-GATILHO** — `app/docs/BACKLOG.md:938`. Registro de 112 chamados que fechariam, sem contagem de pessoas. O comando permanece como vigia em `app/config/crons.py:430`, consulta `reconciliaria()` em `app/chamados/management/commands/reconciliar_chamados.py:95`. Escritor existente `app/chamados/models.py:695`; gatilhos `app/chamados/signals.py:397-402` e `app/chamados/reconciliador.py:1848`. Falta medir pessoas distintas, identificar o evento omitido e confirmar os arquivos da cura. RED proposto: fato que regulariza a premissa deve fechar o chamado pela porta existente. Persistência do caminho específico [nao verificado].
-
-### Exclusões relevantes
-
-- **LOTE-AGRUPA-POR-DIA-E-RASGA-O-PAR-DA-MEIA-NOITE** — `app/docs/BACKLOG.md:1247`. Ainda agrupa por dia do evento em `app/chamados/services/passivo_validado.py:105-128,572-580`, mas a mesma porta atua em competência exportada (`:540-550`). Falta contagem de pessoas e delimitação segura da cura. `app/docs/RELATO.md:10077`.
-- **CONTRATO-20-E2-QUAL-ATO** — 16 cobranças, 10 pessoas, porém a atualização mantém dependência da O-OUTBOX e prevê atuação na porta de escala. `app/docs/BACKLOG.md:1234`, `app/docs/RELATO-ARQUIVO.md:49129`.
-- **BO-[nome]-DESTRAVA** — 398 dias, 63 pessoas, já pousada em `a2f671609`. `app/docs/RELATO.md:10101,11090`.
-- **COBPARC-FUROS-LEITOR-PARCIAL** — já no ar em `8946b97d6`. `app/docs/BACKLOG.md:933`.
-- **BUGPAR103-PAUTA-RELE-A-LINHA** — 44 pessoas no universo, ocorrência efetiva depende de concorrência durante comando avulso; saída simples registrada. `app/docs/BACKLOG.md:1061`, `app/docs/RELATO.md:10322`.
-- **ANALISAR-RELE-O-BANCO** — a implementação atual relê o estado dentro da trava antes de gravar. `app/chamados/models.py:788-807,893-902`.
-
-## 20/12 10:01 · sessao 6072f112865b · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: vermelho | proximo: corrigir E1 sombra e comando, completar os REDs e reconferir | onde: bin/sombra.sh:606-615
-
-## 1. E1 SOMBRA — Vermelho
-
-**Universo completo? Não.** `--com-a-sombra` aceita um comando que deixa descendentes em segundo plano. O titular pode sair normalmente e apagar a pasta temporária antes que uma chamada herdada termine, perdendo seu registro mesmo com escritor disponível. (`bin/sombra.sh:606-615`, `bin/sombra_trava.sh:4-7,21-38`).
-
-**Escritor único? Sim.** Os temporários guardam fatos por tentativa. A publicação do registro permanece sob autoridade do módulo. (`bin/registro_job.py:269-312,344-359`).
-
-**Encaixe nos três titulares? Sim.** Há pontos para preparar antes da aquisição e concluir no EXIT, preservando o rc, inclusive sob `set -e` no diff. (`bin/sombra.sh:592-615,637-652`, `bin/simular_folha.sh:67-77,96-101`, `bin/diff_janela_he_total.sh:12-42`).
-
-**Frase corrigida.** Cada chamada guarda id, declaração e identidade completos. O titular devolve seu descritor, preserva a pasta enquanto ela puder receber fatos e publica pelo módulo após a devolução efetiva da posse. Os fatos concluídos posteriormente ficam para o recuperador existente, sem espera operacional. (`bin/sombra_trava.sh:21-38`, `bin/registro_job.py:297-309,365-389`).
-
-## 2. E3 RECIBO — Verde [nao verificado]
-
-**Sim.** O id escrito pelo produtor fecha o contraexemplo de x_5. A remoção do id herdado precisa alcançar toda execução sem reserva utilizável, inclusive falhas de pipe, fork e publicação de `rodando`. (`bin/registro_job.py:438-445,466-474,485-507`).
-
-**Não.** Nenhum leitor operacional encontrado quebra com o sufixo. Os leitores extraem o primeiro token ou o rc numérico. (`bin/acorda.py:82-83`, `bin/rc_sem_colher.py:219-222,313-315`, `bin/rito.py:41-47`).
-
-**Frase corrigida.** Recibo leva exclusivamente o id da própria tentativa. Ausência de id ou `job=` vazio significa DESCOBERTO. (`bin/registro_job.py:438-445,485-507`).
-
-## 3. E6 — Verde [nao verificado]
-
-**Sim.** Um pipe exclusivo de erro, com close-on-exec e a ponta de escrita fechada no pai, distingue a falha de `execvpe` dos retornos legítimos 126 e 127. (`bin/registro_job.py:417-427,481-518`).
-
-**Frase corrigida.** Falha comprovada de exec grava bruto nulo, AMBIENTE e diagnóstico fixo seguro. Execução nascida conserva seu bruto, inclusive 126 e 127. EOF isolado não prova nascimento quando o filho morre antes do exec. (`bin/registro_job.py:417-427,481-489`).
-
-## 4. E7 ÁRVORE — Verde com frase corrigida [nao verificado]
-
-**Não**, literalmente. O aval inclui a árvore na declaração imutável. A medição efetiva ocorre posteriormente e pode ser refeita na vez. (`app/docs/CORTES.md:756`, `bin/suite.sh:180-209,934-944`).
-
-**Frase mínima.** A declaração imutável contém a árvore exigida, identificada pelo caminho relativo solicitado ou null. A árvore observada, com SHA ou null e descrição, integra os fatos do fechamento, gravados uma vez. (`app/docs/CORTES.md:756`, `bin/suite.sh:235-241,180-195`).
-
-## 5. COMANDO — Vermelho
-
-**Sim.** O próprio nome do programa pode conter um segredo. `executa` aceita um primeiro token arbitrário e realiza a reserva antes de tentar executá-lo. Gravar esse token ou seu basename permitiria o vazamento. (`bin/registro_job.py:423-439,710-714`).
-
-**Frase corrigida.** Cada porta declara seu nome fixo e as opções próprias efetivamente consumidas pelo parser. `executa` grava um rótulo fixo de programa reconhecido, ou `opaco`, e a contagem de argumentos. (`bin/suite.sh:236-254`, `bin/registro_job.py:710-714`).
-
-## 6. REDs ainda furados
-
-**Sim.** Completar os casos existentes:
-
-| RED | Regra quebrada que poderia passar |
-|---|---|
-| E1 sombra | Descendente conserva FD 8 e termina depois do EXIT normal do titular. Cobrar publicação posterior sem perda do fato. `bin/sombra.sh:606-615`, `bin/sombra_trava.sh:21-38` |
-| E3 | B herda o id de A antes de falhar a abertura. Cobrar também recibos que nomeiam registro aberto ou ilegível, ambos INDETERMINADO. `bin/registro_job.py:224-239,438-445,485-507` |
-| E6 | Falha de execução 126 continua confundida com retorno legítimo 126. Acrescentar esse par ao caso 127. `bin/registro_job.py:424-427` |
-| E7 | Declaração alterada durante o fechamento. Comparar a declaração na reserva e após o término. `bin/tests/test_registro_job.sh:82-97`, `bin/registro_job.py:344-359` |
-| Comando | Segredo gravado pelo primeiro token, enquanto os argumentos seguintes são omitidos. Exercitar também o nome do executável como segredo. `bin/registro_job.py:423,710-714` |
-
-**Decisão:** dois bloqueios de desenho, E1 sombra e comando, exigem correção do código a construir. (`bin/sombra.sh:606-615`, `bin/registro_job.py:710-714`).
-
-Execução dos REDs e incidência em produção [nao verificado]. Nenhum arquivo foi escrito.
-
-_5587 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5590 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -1305,6 +1305,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 10:59 DESPACHO BO-ROTULO-FILA-DO-LAUDO-J1: construtor_rd1 -> Codex | sonda dos itens 4 e 5, corrigida -> Codex
 - 11:07 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_jan3/r.rc (11:06 rc=0): bloqueia 1 | fila 3: o dia recusado se desfaz no banco, mas o push do chamado sai antes do commit (detectar_ausencias.py:790-799) e avisa de chamado que deixa de existir
 - 11:07 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: laco_jan3 (2o bloqueio seguido, jan1 e jan3) -> Codex leitura decide continuar, reduzir ou redesenhar; sem construtor ate conferir
+- 11:09 colhido BO-ROTULO-FILA-DO-LAUDO-J1 construtor_rd1/r.rc (11:08 rc=0): a cura tambem muda a linha de dono unico, em que O que destrava ja segue a oferta vigente (test_os6_botao_do_dia_c5.py:66); nao segue assim
+- 11:09 colhido BO-ROTULO-FILA-DO-LAUDO-J1 recorte_rd1/r.rc (11:08 rc=9): superado, cancelado por mim; PRE-APROVADO (a); media a base porque o commit tinha sido recusado pela forma
+- 11:09 BO-ROTULO-FILA-DO-LAUDO-J1: correcao: os 187 e 348 contam linha sem rotulo por data, nao linha que mostra dono errado; a sonda_45 mede agora quantas tem mais de um dono; abaixo de 10 pessoas = fecha sem obra (ENTRADA-DE-OBRA)
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -15728,6 +15731,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 11:13:43 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:0c000e7bce (216 car., na trilha privada)
 
 **20/12 10:37:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:332cd26bda (324 car., na trilha privada)
 
