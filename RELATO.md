@@ -1177,6 +1177,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 08:57 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 1 (construtor_p3e)
 - 08:57 colhido VINCULO-DE-HOJE-FORA-DO-CENSO verif_rj2/r.rc (08:43 rc=0) -- bloqueia 0, fila 1: o rotulo "Sem escala" da lista do fechamento (fechamento.html:79 e :219) fica ambiguo quando o vinculo comeca no meio da competencia
 - 08:57 COMBOIO ABONO + VINCULO: copia wt-comboio-abono-vinculo-ja12 (ca7a924ab, arvore 039574cfd) sobre a main 7ae42142b, com a a10, rf3, gv2, rj2 e o teste 6bc7ceed3; nenhum arquivo em comum entre as duas obras; digest da ABONO igual ao ja aprovado (d663e1c937fa); ruff verde; inteira so pela pista
+- 08:58 colhido COMPETENCIA-PAGA-UM-JUIZ volta_m4/r.rc (08:56 rc=0) -- 20988 testes sem vermelho; o verificador espera so o recorte_m2, que roda na pista
+- 08:58 DESPACHO ABONO-LE-O-CATALOGO e VINCULO-DE-HOJE-FORA-DO-CENSO: leitura final do comboio ja12 -> opus verificador, um por obra; a inteira espera lugar na pista
+- 08:59 colhido PIRAMIDE-DOS-JUIZES construtor_p3d/r.rc (08:58 rc=0) -- commit b8134a471 na copia; o censo segue as auxiliares (26 para 175 arestas, 0 ciclo); 1 aresta proibida no passivo, com a prova; RED e mutantes N1 a N8 ainda por rodar
+- 08:59 pouso do comboio ja12 armado e destacado: so faz o merge com os dois laudos finais aprovados e a inteira verde
+- 09:00 conferencia de vaga: 1 de 2 ocupada (p3e); as obras do topo estao travadas por suite na pista, data de 23/12 ou pre-requisito nomeado no PROXIMO de cada uma; UI-RETRATO-CORRECOES ja pousada em 12/10
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel

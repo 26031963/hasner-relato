@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 08:58** · publicado em **20/12/2026 08:59** (UTC-3)
+> Ultima resposta processada: **20/12/2026 09:00** · publicado em **20/12/2026 09:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 09:00 · sessao 5695ea5bebde · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certifica RED e mutantes K4/K5, seguido de opus verificador | onde: bin/tests/test_juiz_novo_tem_corte.sh:110
+
+## Cura
+
+- Base acrescida exclusivamente das duas autoridades anteriores à trava, com justificativa histórica no selo. `bin/tests/juizes_antes_da_trava.txt:39-40`, `bin/tests/test_juiz_novo_tem_corte.sh:16-18`.
+- `MotorBase.calcular_periodo` permanece sujeito ao corte existente. `app/docs/CORTES.json:603-605`, `bin/tests/test_juiz_novo_tem_corte.sh:61-65`.
+- Nome simples de método exige unicidade no registro inteiro. O casamento literal exige o nome completo. `bin/tests/test_juiz_novo_tem_corte.sh:47-65`.
+
+## Prova
+
+Saída integral do selo, rc=0 (`bin/tests/test_juiz_novo_tem_corte.sh:110`).
+
+```text
+juiz_novo: OK (90 autoridades; novas sem corte: 0)
+```
+
+`bash -n` e `git diff --check` passaram. O diff contém exclusivamente os dois arquivos autorizados. Os arquivos temporários foram removidos. `bin/tests/test_juiz_novo_tem_corte.sh:84-85`.
+
+## RED-CERTO
+
+Antes da cura, o selo acusou:
+
+```text
+FALHA: MORDE: nome simples unico (esperado 0 juiz novo sem corte)
+```
+
+`bin/tests/test_juiz_novo_tem_corte.sh:104`.
+
+| Caso | Resultado exigido | Linha do selo |
+|---|---|---:|
+| Juiz novo sem corte | Vermelho | 103 |
+| Nome simples único | Verde | 104 | [nao verificado]
+| Nome simples repetido | Vermelho | 105 |
+| Nome qualificado com nome simples repetido | Verde | 106 | [nao verificado]
+| Corte de nome parcialmente coincidente | Vermelho | 107 |
+
+Os casos utilizam a mesma verificação do selo, com base e cortes temporários. `bin/tests/test_juiz_novo_tem_corte.sh:86-95`.
+
+Certificação dos RED, execução dos mutantes e suíte pelo Code [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=bin/tests/juizes_antes_da_trava.txt, testemunha=core.mapa.contrato::referencias_juizes, RED=bin/tests/test_juiz_novo_tem_corte.sh, quem-mais-le=bin/regua.sh:138-145, juizes novos=0, padrao=Architecture Conformance Test
+
+## Mutantes
+
+Ambos passaram em `git apply --check --recount --unidiff-zero`. Execução [nao verificado].
+
+### K4
+
+Remove a exigência de unicidade do nome simples. Deve derrubar o caso de nome repetido. `bin/tests/test_juiz_novo_tem_corte.sh:105`.
+
+```diff
+diff --git a/bin/tests/test_juiz_novo_tem_corte.sh b/bin/tests/test_juiz_novo_tem_corte.sh
+--- a/bin/tests/test_juiz_novo_tem_corte.sh
++++ b/bin/tests/test_juiz_novo_tem_corte.sh
+@@ -64 +63,0 @@
+-       [ "$(printf '%s\n' "$registro" | grep -Eic "(::|\.)${simples}$")" -eq 1 ] &&
+```
+
+### K5
+
+Permite casar apenas o começo do nome. Deve derrubar o caso `calcular_periodo_x`. `bin/tests/test_juiz_novo_tem_corte.sh:107`.
+
+```diff
+diff --git a/bin/tests/test_juiz_novo_tem_corte.sh b/bin/tests/test_juiz_novo_tem_corte.sh
+--- a/bin/tests/test_juiz_novo_tem_corte.sh
++++ b/bin/tests/test_juiz_novo_tem_corte.sh
+@@ -48 +48 @@
+-  grep -qiF "corte Ronald: juiz $1 nasce" "$2"
++  grep -qiF "corte Ronald: juiz $1" "$2"
+```
 
 ## 20/12 08:58 · sessao 1ef606e9685c · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -2124,130 +2197,4 @@ A chave da saída contém rótulo, ano, mês, exportada, guardada e trancada, re
 
 A decisão de construir permanece pendente da medição. `app/docs/CORTES.md:803`
 
-## 20/12 08:05 · sessao 490ecca25363 · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar sonda HJ-068 | onde: app/chamados/services/fio.py:448-470
-
-## 1. Sonda HJ-068
-
-Os três itens têm evidência no código. A quantidade de colaboradores atingidos em produção permanece [nao verificado]. `app/chamados/services/fio.py:448-470`, `app/chamados/views.py:929-932,983`, `app/templates/chamados/partials/modal_fio.html:69-76`
-
-A sonda utiliza o juiz da fila, a partição por verbo, o dia do fato e a autoridade da exportação vigente. `app/chamados/services/painel.py:158-190`, `app/chamados/services/verbos.py:30-62`, `app/chamados/juizes.py:177-237`, `app/folha/export.py:668-707`
-
-```python
-# SOMBRA — HJ-068, itens 2.1, 2.2 e 2.3
-from collections import defaultdict
-from functools import lru_cache
-import traceback
-
-try:
-    from django.utils import timezone
-    from django.db import connection, transaction
-    from colaboradores.models import Colaborador
-    from chamados.models import ChamadoColaborador
-    from chamados.catalogo.motor import ENCERRADOS
-    from chamados.services.fio import montar_chamados_fio
-    from chamados.services.painel import qs_na_fila, qs_vivos
-    from chamados.services.verbos import particionar_verbos
-    from chamados.juizes import dias_do_fato
-    from ponto.janelas import janela_atual
-    from folha.export import competencia_entregue
-
-    exportada = lru_cache(None)(competencia_entregue)
-    dados = defaultdict(set)
-    agora = timezone.now()
-    tags = ('2.1', '2.2', '2.3_lista', '2.3_acionaveis',
-            '2.3_parcial', 'divergencia_juizes')
-
-    with transaction.atomic():
-        with connection.cursor() as c:
-            c.execute("SET TRANSACTION READ ONLY")
-            c.execute("SET LOCAL statement_timeout = '30s'")
-
-        universo = ChamadoColaborador.objects.order_by()
-        cols = Colaborador.objects.filter(
-            pk__in=universo.values('colaborador_id')
-        ).select_related('empresa').order_by('pk')
-
-        for col in cols.iterator(chunk_size=100):
-            base = universo.filter(colaborador=col)
-            fio = montar_chamados_fio(col, so_janela=False)
-            ids = {ch.pk for ch in fio}
-            fila = set(qs_na_fila(_base=base, agora=agora)
-                       .values_list('pk', flat=True).iterator(chunk_size=500))
-            mapa = particionar_verbos(qs_vivos(_base=base), agora=agora)['mapa']
-            verbos = {pk for pk, v in mapa.items()
-                      if v in ('validar', 'cobrar', 'decidir')}
-            casos = {
-                '2.1': ids - fila,
-                '2.2': {ch.pk for ch in fio if ch.status_local in ENCERRADOS},
-                '2.3_lista': ids ^ fila if len(ids) != len(fila) else set(),
-                '2.3_acionaveis': fila - ids,
-                '2.3_parcial': fila,
-                'divergencia_juizes': fila ^ verbos,
-            }
-            afetados = set().union(*casos.values())
-            dias = dias_do_fato(base.filter(pk__in=afetados)
-                               .iterator(chunk_size=500))
-
-            for item, pks in casos.items():
-                for pk in pks:
-                    dia = dias.get(pk)
-                    comp, exp = 'sem_dia', '[nao medido]'
-                    if dia:
-                        _, fim = janela_atual(dia, col.empresa)
-                        comp = fim.strftime('%Y-%m')
-                        exp = int(exportada(col.empresa_id, fim.month, fim.year))
-                    dados[item, comp, exp].add((col.pk, pk, dia))
-
-    for item in tags:
-        total = set()
-        for (tag, comp, exp), linhas in sorted(
-                dados.items(), key=lambda x: str(x[0])):
-            if tag != item:
-                continue
-            total.update(linhas)
-            print(item, comp, 'exportada', exp,
-                  'chamados', len(linhas),
-                  'colabs', len({c for c, _, d in linhas}),
-                  'dias', len({d for c, _, d in linhas if d}),
-                  'colab_dia', len({(c, d) for c, _, d in linhas if d}))
-        print(item, 'colabs_total', len({c for c, _, d in total}),
-              'colab_dia_total', len({(c, d) for c, _, d in total if d}))
-    print('HJ-068 completa 1')
-
-except Exception as e:
-    t = traceback.extract_tb(e.__traceback__)[-1]
-    print('HJ-068', type(e).__name__, t.filename, t.lineno)
-```
-
-A composição dispensa `com_explicacao=True`, pois esse parâmetro acrescenta explicações aos cartões e preserva o universo de IDs. `app/chamados/services/fio.py:448-470,543-567,675-680`
-
-`2.3_parcial` mede a exposição potencial à ausência do contador após renderização parcial. `app/chamados/services/fio.py:724-753`, `app/templates/chamados/partials/modal_fio.html:15-20`
-
-## 2. O que a conta não vê
-
-- Aberturas reais do modal e atos omitidos pelo administrador. [nao medido]
-- Evidências em mídia e logs. [nao medido]
-- Prejuízo financeiro ou necessidade efetiva de ajuste pelo DP. [nao verificado]
-- Competência dos chamados sem dia do fato. `app/chamados/juizes.py:237`
-- Empresa histórica de eventuais colaboradores transferidos. [nao verificado]
-
-## 3. Corte proposto
-
-| Saída | Número |
-|---|---|
-| Obra | ≥1 colaborador atingido por 2.1, 2.2 ou 2.3. Fila 2, somente tela. `app/docs/BACKLOG.md:3451` |
-| Aviso | ≥1 chamado afetado sem dia do fato ou em competência exportada. Corte proposto [nao verificado]. |
-| Cadastro | ≥1 causa cadastral comprovada. [nao verificado] |
-| Lista ao DP | ≥1 caso com necessidade comprovada de ato ou ajuste. [nao verificado] |
-
-**Cura estimada em três arquivos**, derivando lista e contador da mesma autoridade, conforme L-002. `app/docs/LEIS.md:60`
-
-- `app/chamados/services/fio.py:448`
-- `app/chamados/views.py:929`
-- `app/templates/chamados/partials/modal_fio.html:69`
-
-**Sonda entregue, execução em produção pendente.** [nao verificado]
-
-_5537 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5538 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
