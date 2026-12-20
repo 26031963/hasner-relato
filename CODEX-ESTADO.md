@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 14:48** · publicado em **20/12/2026 14:48** (UTC-3)
+> Ultima resposta processada: **20/12/2026 14:51** · publicado em **20/12/2026 14:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 14:51 · sessao 47958e3bf9d9 · DIA-FILA-ABANDONO-COMPETENCIA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir REDs, mutantes e suite, seguido do opus verificador | onde: app/ponto/management/commands/marcar_abandono_provisorio.py:44
+
+Construção concluída e sintaxe conferida. A certificação comportamental permanece [nao verificado].
+
+## 1. Decisões executadas
+
+- **D1.** O comando trava a linha de `falta`, invalida o cache e consulta `em_aberto_permitido('falta')` antes da criação do bot e das travas de empresa e colaborador. A recusa vale também no dry-run. `app/ponto/management/commands/marcar_abandono_provisorio.py:37-49,57,98-101`
+- **D2.** Quando a linha estiver ausente, a consulta da trava retorna uma lista vazia e o catálogo continua respondendo pela duração. `app/ponto/management/commands/marcar_abandono_provisorio.py:44-47`; `app/ponto/catalogo/ausencias.py:193-205,278`
+- **D3.** A recusa pertence ao comando. A edição do tipo continua disponível pela porta existente. `app/ponto/management/commands/marcar_abandono_provisorio.py:44-49`; `app/ponto/views_tipos_ausencia.py:76-94`; `app/ponto/services/ausencia.py:1989-2002`
+- **D4.** O censo estático encontrou a porta de edição do tipo sem aquisição anterior de trava de empresa ou colaborador. O signal correspondente apenas invalida o catálogo. Os leitores do catálogo fazem consulta comum. Nenhum caminho inverso foi encontrado no censo. Impasse em execução concorrente [nao verificado]. `app/ponto/views_tipos_ausencia.py:57-94`; `app/ponto/services/ausencia.py:1989-2002`; `app/ponto/models.py:1281-1284`; `app/ponto/catalogo/ausencias.py:247-251`
+
+Mensagem da recusa, em `app/ponto/management/commands/marcar_abandono_provisorio.py:48-49`:
+
+> O tipo falta esta cadastrado com fim indeterminado. O lote nao roda. Corrija no cadastro de tipos de ausencia.
+
+## 2. Testes entregues [nao verificado]
+
+Todos os cinco testes usam `freeze_time`, comentário com a resposta da regra e `addCleanup(invalidar_cache)` pelo ajudante comum. `app/ponto/tests/test_abandono_nucleo.py:340-449`
+
+| Teste | Asserção exigida | Onde | [nao verificado]
+|---|---|---|
+| T1 | Recusa, zero ausências, zero chamadas à porta, à trava de empresa e à criação do bot | `app/ponto/tests/test_abandono_nucleo.py:355-372` |
+| T2 | Recusa, rejeitada com fim nulo, linha e trilha íntegras, zero chamadas à porta | `app/ponto/tests/test_abandono_nucleo.py:375-402` |
+| T3 | Recusa no dry-run | `app/ponto/tests/test_abandono_nucleo.py:405-410` |
+| T4 | Cache aquecido com `por_lei`, alteração por `QuerySet.update` e recusa pelo cadastro atualizado | `app/ponto/tests/test_abandono_nucleo.py:413-421` |
+| T5 | `FOR UPDATE` do tipo antecede a primeira trava de empresa e de colaborador | `app/ponto/tests/test_abandono_nucleo.py:424-449` |
+| T6 | Cobertura existente de criação e reabertura com duração definida | `app/ponto/tests/test_abandono_nucleo.py:242-249,323-337` |
+
+T5 captura também `FOR NO KEY UPDATE`, utilizado pelas travas existentes. O nome `ponto_tipoausencia` corresponde à declaração do modelo. `app/folha/export.py:610-611`; `app/chamados/models.py:3304`; `app/ponto/apps.py:5`; `app/ponto/migrations/0051_tipoausencia.py:13-31`
+
+## 3. RED-CERTO e mutantes
+
+Motivo previsto dos REDs na BASE, por leitura do código.
+
+- T1 e T2. A guarda pode autorizar 20/10 e alcançar a porta de criação ou reabertura mesmo com falta indeterminada. `app/ponto/management/commands/marcar_abandono_provisorio.py:25,130-141`; `app/ponto/services/ausencia.py:576`; `app/ponto/turnos.py:2922-2933`
+- T3 e T4. A BASE não possui a recusa cadastral exigida pelos testes. `app/ponto/management/commands/marcar_abandono_provisorio.py:38-57`
+- T5. A BASE não adquire a trava de `TipoAusencia`. `app/ponto/management/commands/marcar_abandono_provisorio.py:97-101`
+
+Execução dos REDs [nao verificado].
+
+| Mutante | Texto antes | Texto depois | Asserção que deve matá-lo |
+|---|---|---|---|
+| Sem recusa | `if em_aberto_permitido('falta'):` seguido de `raise CommandError(...)` | Suprimir o bloco inteiro | T1, T2, T3 e T4, `assertRaisesRegex`. Linhas 367, 396, 409 e 420 do teste | [nao verificado]
+| Sem invalidação | `invalidar_cache()` | Suprimir a chamada | T4, `assertRaisesRegex`. Linha 420 |
+| Sem trava | `TipoAusencia.objects.select_for_update().filter(...)` | `TipoAusencia.objects.filter(...)` | T5, `assertTrue(indices, ...)`. Linha 443 |
+| Recusa tardia | Bloco `if em_aberto_permitido(...)` antes do bot | Mover o bloco para depois de `travar_entrega(empresa_id)` | T1, `travar.assert_not_called()` e `buscar_bot.assert_not_called()`. Linhas 371-372 |
+| Recusa somente no apply | `if em_aberto_permitido('falta'):` | `if opts['apply'] and em_aberto_permitido('falta'):` | T3, `assertRaisesRegex`. Linha 409 |
+
+Originais dos mutantes em `app/ponto/management/commands/marcar_abandono_provisorio.py:44-49,98`. Asserções em `app/ponto/tests/test_abandono_nucleo.py:367-449`. Execução dos mutantes [nao verificado].
+
+## 4. Conferência
+
+- `python3 -m py_compile` com `PYTHONDONTWRITEBYTECODE=1` terminou com código **0**, usando prefixo temporário de bytecode posteriormente removido.
+- `git diff --check` passou. O diff contém exclusivamente os dois arquivos autorizados. [nao verificado]
+- Suite, confirmação dos REDs, eficácia dos mutantes, concorrência e comportamento em produção [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=app/ponto/management/commands/marcar_abandono_provisorio.py:44, testemunha=ponto.catalogo.ausencias.em_aberto_permitido (app/ponto/catalogo/ausencias.py:198), RED=T1-T5 (app/ponto/tests/test_abandono_nucleo.py:355-449), quem-mais-le=app/ponto/turnos.py:2922, app/folha/export.py:668, app/ponto/tests/test_lost_update_ausencia_c5.py:392 e test_lost_update_ausencia_c7.py:91, juizes novos=0, padrao=o mesmo da volta 1, conforme brief.
+
+Classificação MAO UNICA. Certificação e APROVA-DIFF pendentes [nao verificado].
 
 ## 20/12 14:48 · sessao 79fcd495c4c5 · O38 · leitura · origem=Code
 
@@ -1941,11 +2003,4 @@ O anexo x_5 registra 21.003 testes verdes e ruff zero para o hash informado. Con
 
 [truncado em 20000 de 28931 caracteres]
 
-## 20/12 14:37 · sessao bc0dda6c4706 · - · - · origem=Ronald (tmux)
-
-- **Base:** a cópia não contém metadados Git acessíveis. A comparação direta com a main e com o hash informado em x_3 está [nao verificado]. O laudo dz2 comprova que a contagem por ação já existia naquela volta, sem demonstrar o comportamento do par na main. Quanto a B2, a dz2 omitia os avisos no sucesso e a dz4 pode repeti-los. (x_2, §6; `app/chamados/views_cobrar.py:230–244`).
-- **Bloqueio:** ambos impedem o pouso pela prova de defeito no caminho da fatia e pelo descumprimento da entrega de motivo e contagem correta. (`CLAUDE.md:162–167`, `app/docs/BACKLOG.md:1499`).
-- **Impacto:** medir colaboradores e competências distintos, pares conjuntamente validados cuja contagem diverge das PKs relidas e irmãs recusadas repetidamente no mesmo clique. A elegibilidade vem dos juízes existentes. (`app/chamados/views_cobrar.py:177–179`, `:230–244`, `app/chamados/models.py:3026`, `app/docs/CORTES.md:736`, `:743`). Sem dados de cliques e estados históricos, frequência, minutos e quantidade afetada [nao verificado]. As 105 perguntas censadas no BACKLOG não medem B1 ou B2. (`app/docs/BACKLOG.md:1499`).
-- O corte `ENTRADA-E-LACO-POR-CLASSE-1912-1600` não foi localizado na cópia. Seu conteúdo está [nao verificado].
-
-_5685 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5686 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
