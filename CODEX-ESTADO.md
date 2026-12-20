@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 22:51** · publicado em **19/12/2026 22:51** (UTC-3)
+> Ultima resposta processada: **19/12/2026 22:52** · publicado em **19/12/2026 22:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 22:52 · sessao 1b1e11e4f29a · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: delimitar o IMPACTO no x_1 antes do aval | onde: app/docs/CORTES.md:736
+
+**As três divergências da x_6 foram resolvidas.** O vermelho restante está no alcance atribuído à medição.
+
+## DIVERGÊNCIA
+
+### 1. IMPACTO mistura o universo da opção (b) com o alcance da obra corrigida
+
+Os 25 dias de uma pessoa correspondem ao recorte da opção (b) reportado no x_3. O item 2 agora abrange também dias sem batida e sem célula, nos quais o previsto aritmético pode ser positivo. A sonda não fornece o impacto dessa mudança em minutos por competência. (app/escala/utils.py:2421-2436; app/docs/CORTES.md:736)
+
+O x_3 também reporta quatro dias com batida sem vínculo antes da competência corrente e um nela. Sua inclusão no universo do item 1 permanece [nao verificado].
+
+**Texto corrigido mínimo**
+
+> IMPACTO DA OPÇÃO (b), no recorte medido pela sonda_c4: 1 colab, 25 dias antes da competência corrente e 0 nela, todos já com célula. Impacto do item 2 em colabs e minutos por competência e alcance dos casos sem vínculo: [nao verificado].
+
+## NOTAS
+
+### 1. Conferência das três divergências anteriores
+
+| Divergência da x_6 | Resultado |
+|---|---|
+| Previsto já seria zero | **Resolvida.** O item 2 reconhece corretamente que zerá-lo é trabalho da obra. `app/escala/utils.py:2421-2436` |
+| Supressão indevida do furo da O66 | **Resolvida.** O item 3 preserva expressamente o julgamento do passivo. `app/chamados/tests/test_o66_classe_c_memoria.py:279-304` |
+| Encaminhamento ao DP já garantido | **Resolvida.** O item 4 estabelece essa garantia como entrega da obra. `app/escala/services/previsto_cego.py:138-156` |
+
+### 2. Compatibilidade com leis, cortes e zonas invioláveis
+
+**Confere.** A opção (b) exige o aval literal de Ronald para o nascimento excepcional. O previsto da célula nova pode permanecer independente do realizado, conforme a LEI-AKITA 13. (CLAUDE.md:39-43; app/docs/LEIS.md:140)
+
+O dia da batida está corretamente definido pelo juiz existente, incluindo a cauda noturna e a marca órfã. (app/ponto/turnos.py:3027-3032; app/docs/LEIS.md:119)
+
+Continuam aplicáveis:
+
+- Preservação das células editadas e exportadas, retirada com trilha e `!` próprio para o passivo. (app/docs/CORTES.md:610-611; app/docs/PROMPTS.md:3959)
+- Proibição de alterar vínculo ou demissão automaticamente. O cadastro errado pertence ao DP. (app/docs/PROMPTS.md:3551)
+- Certificação pela regra e medição do impacto financeiro conforme DINHEIRO 1. (CLAUDE.md:39-45; .claude/skills/dinheiro-e-exportacao/SKILL.md:20-28)
+
+### 3. Item 2 cabe na obra sem tocar o motor?
+
+**Sim.**
+
+O motor consulta `minutos_previstos_do_dia` e aceita expressamente zero como resposta do juiz. (app/ponto/motor_calculo_v2.py:1411-1425,1445-1449)
+
+A cura precisa alcançar a autoridade da escala também no dia sem célula. A grade e o fechamento consultam `eh_dia_trabalho` diretamente. Alterar somente o retorno de `minutos_previstos_do_dia` seria insuficiente. (app/escala/models.py:1235-1243; app/escala/utils.py:1746-1787; app/ponto/services/fechamento.py:965-970)
+
+### 4. Itens 2 e 3 são compatíveis para o passivo da O66?
+
+**Sim, pela ressalva explícita do passivo no item 2.**
+
+Essa ressalva precisa preservar os insumos do julgamento existente. O teste da O66 utiliza célula de trabalho com 480 minutos previstos e exige `furo` e `FURO_PARCIAL`. Zerar indiscriminadamente o previsto desse julgamento pode mudar o veredito. (app/chamados/tests/test_o66_classe_c_memoria.py:134-154,296-304; app/ponto/supra_juiz.py:462-501)
+
+O furo lavrado pode coexistir com a ausência de cobrança ao colaborador, pois o cartório exclui desligados dos portões de emissão. (app/ponto/services/cartorio.py:2075-2076,2141)
+
+### 5. Item 4 cabe na porta existente?
+
+**Sim, sem mecanismo novo de pauta.**
+
+O caminho existente é:
+
+`medir_batida_sem_vinculo` → `_encaminhar_ao_dp` → `pauta_cadastro_sem_turno` → `pautas.services.escrever`.
+
+(app/escala/services/previsto_cego.py:170-176; app/escala/management/commands/lavrar_previsto_cego.py:60-86; app/chamados/services/fabrica_da_celula.py:370-396; app/pautas/services.py:176-212)
+
+A construção precisa tratar três condições dessa porta:
+
+- A seleção exclui desligados, dias cobertos por vínculo e competências entregues ou trancadas. (app/escala/services/previsto_cego.py:126-156)
+- O texto atual da pauta afirma ausência de vínculo. A lista C14 também retira casos quando encontra cobertura. Ambos precisam representar corretamente o fato pós-demissão. (app/chamados/services/fabrica_da_celula.py:308-310; app/escala/services/cadastro_realidade.py:1342-1343)
+- A entrega possui deduplicação por colaborador, inclusive para pauta anteriormente encerrada. Essa autoridade deve ser respeitada. (app/chamados/services/fabrica_da_celula.py:333-352)
+
+**Nota sobre a c4:** as duas portas ainda vetam o nascimento pós-desligamento. A próxima volta precisa incorporar a opção (b) preservando a releitura sob trava introduzida na c4. (app/ponto/portas/celula.py:291-292,364-370,1476,1503-1509; x_5)
+
+Execução dos testes, identificação independente do hash, implementação da sonda e impacto financeiro efetivo [nao verificado]. [nao verificado]
 
 ## 19/12 22:51 · sessao d654022fa106 · BUG-ORFAO-COM-PAR · verificador · origem=Code
 
@@ -2015,22 +2091,4 @@ T4.2 `_fora(colab)` conserva a classe de toda a pessoa conforme presença de mar
 
 Nenhum arquivo foi escrito. Duas janelas de leitura em `turnos.py` excederam o limite aproximado por erro de seleção, já informado ao agente principal.
 
-## 19/12 22:00 · sessao cb3281ccb898 · - · - · origem=Ronald (tmux)
-
-**LACUNA REAL sobre o nascimento da célula pós-demissão com batida.** A lei determina o destino do fato, mas deixa indefinido o universo de nascimento das células que permitiriam julgá-lo. A pergunta deve seguir o rito de `CLAUDE.md:193–203`.
-
-| Candidata | Lei favorável | Limite ou contradição |
-|---|---|---|
-| (a) Nunca nasce | O50 manda corrigir o gerador antes do passivo. `app/docs/BACKLOG.md:1513`, `app/docs/PROMPTS.md:3959` | Perde a lavratura da batida que a decisão O66 destina ao DP. `app/docs/PROMPTS.md:3551`, `app/ponto/services/cartorio.py:2427–2429` |
-| (b) Nasce somente no dia com batida apurável própria | LU-13 ressalva célula com batida. O66 preserva julgamento de `FURO_PARCIAL` para DP. `app/docs/CORTES.md:610`, `app/docs/PROMPTS.md:3551`, `app/chamados/tests/test_o66_classe_c_memoria.py:296–304` | LU-13 é direção para remoção, o selo prepara uma célula existente. Fazer o previsto depender da marca enfrenta L-110. `CLAUDE.md:39–43` |
-| (c) Nasce em todos os dias cobertos da pessoa DP | T4.2 classifica a pessoa inteira. Selo O66 preserva exigibilidade do dia com batida distante. `app/escala/services/leitor_celula.py:38–59`, `app/chamados/tests/test_o66_classe_c_memoria.py:279–294` | A classificação responde pela exigibilidade de fatos existentes. O nascimento de células em dias vazios contraria a finalidade da O50. `app/docs/PROMPTS.md:3959` |
-
-A soberania da célula determina a fonte dos leitores, e o escritor único determina onde decidir. Nenhum dos dois define essa exceção de nascimento. `CLAUDE.md:14–16,26–28,125–140`. LU-14 trata remoção com trilha, e o contrato detalhado da O50 foi retirado. `app/docs/CORTES.md:611`, `app/docs/PROMPTS.md:2421`.
-
-As opções submetíveis são **(b)**, com custo de apurar a atribuição da marca por dia em lote e definir a natureza da célula que sustenta o julgamento, e **(c)**, com custo de admitir novas células, previsões e possíveis furos também nos dias sem marca própria. A opção (a), tal como implementada, perde o julgamento de B2. `app/ponto/services/cartorio.py:2427–2429`, `app/ponto/management/commands/processar_cartorio.py:47–71`.
-
-A pauta O143 não recupera o fato, pois exclui desligados e exige ausência de cobertura de vínculo. `app/escala/services/previsto_cego.py:138–156`. O leitor T4.2 continua mostrando `fora_vinculo`, previsto e realizado zerados em ambas as classes pós-D, inclusive com célula existente. `app/escala/services/leitor_celula.py:518–523`. A retenção de folha permanece dispensada pela lei própria. `app/docs/BACKLOG.md:743`.
-
-**B2 bloqueia o pouso.** A regressão criada pela volta e o bug reproduzível pelas portas são bloqueios expressos, independentemente de frequência nominal em produção. `CLAUDE.md:162–170`. Ocorrência e impacto monetário reais [nao verificado]. [nao verificado]
-
-_5292 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5293 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
