@@ -1,7 +1,253 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:43** · publicado em **20/12/2026 18:43** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:44** · publicado em **20/12/2026 18:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:44 · sessao 610dcdb73c34 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: diverge | proximo: devolver ao chat a premissa sobre dinheiro exportado, corrigir a referencia das travas e obter a lista por colab-dia | onde: app/docs/RELATO.md:633
+
+## 1. Conferência do corte
+
+| Referência | Resultado |
+|---|---|
+| CORTES.md:794 | **Confere.** Decisão da pausa no juiz e consumo pelo motor em um único sítio. |
+| CORTES.md:804 | **Confere.** Precedente do col879 destinado ao DP e à bateria da v3. |
+| CORTES.md:842 | **Confere.** O item (3) está precisamente em CORTES.md:845. |
+| BACKLOG.md:9 | **Confere.** A INTERVALO encabeça a raia PRODUTO, seguida pela DIA. |
+| RELATO.md:633 | **Diverge.** A linha trata da CRON-NAO-CABE-SOMBRA-87-MIN. O inventário citado de obras travadas está [nao verificado]. |
+
+O molde de encerramento da MOTOR confere. Encerramento sem pouso, preservação das cópias, transferência dos REDs para a DIA e lista ao DP antes do export da comp 12. `app/docs/CORTES.md:843-848`, `app/docs/BACKLOG.md:2553`.
+
+### Números da medida
+
+| Item | Conferência |
+|---|---|
+| i1 = 0 | Confere, com cobertura incompleta. `x_2_proximo_intervalo.md:2`, `x_3_consolida_i4.md:9`. |
+| i2 = 0/558 | Confere pelo x_3. O x_2 registra somente a saída simples. `x_2_proximo_intervalo.md:2`, `x_3_consolida_i4.md:10`. |
+| i3 = 13 colabs/18 dias | Confere como exposição a dias mistos. `x_2_proximo_intervalo.md:2`, `x_3_consolida_i4.md:11`. |
+| Zero em competência entregue | Confere para os casos observados. `x_2_proximo_intervalo.md:2`. |
+| Três bloqueios da f21f | Confere. `x_2_proximo_intervalo.md:4`. |
+| Dois bloqueios criados pela própria obra | [nao verificado]. |
+| Zero dinheiro errado exportado | **[nao verificado].** O x_3 informa zero comparações efetivas de TXT. |
+
+A divergência material é a premissa financeira. O TXT é montado a partir do fechamento mensal, e existe comparação específica do conteúdo entregue com o devido. `app/folha/export.py:802-856`, `app/folha/services/vigia_txt.py:120-130`.
+
+## 2. Obras travadas
+
+A cópia permite identificar as seguintes dependências documentadas. A classificação integral das travas vigentes em 20/12 permanece [nao verificado].
+
+| Obra | Dependência documentada | Arquivo comum |
+|---|---|---|
+| DIA-DA-BATIDA-JUIZ-UNICO, jan4 | INTERVALO | `app/core/tests/test_medida_turno_do_par.py`. `RELATO.md:1838,1919`, `x_4_proximo_dia.md:1-4`. |
+| NOTURNO-NAO-APURADO | INTERVALO | `app/ponto/motor_calculo_v2.py`. `RELATO.md:10930,11077`. |
+| TOLERANCIA-SEM-LEITOR | INTERVALO | `app/ponto/motor_calculo_v2.py`. `BACKLOG.md:1850`, `RELATO.md:2777`. |
+| VINCULO-DE-HOJE-FORA-DO-CENSO, fatia do marco esperado | INTERVALO | `app/chamados/juizes.py`. `RELATO.md:1733-1734`. |
+
+**Com sobreposição documentada de escopo com a COMPETENCIA-PAGA-UM-JUIZ:**
+
+- **EC141-JORNADA-42H-1012-1110** — `app/ponto/services/fechamento.py`. O cálculo nasce na apuração compartilhada, também prevista na integração da COMPETENCIA. `RELATO.md:10754,3419`. A sobreposição das candidatas atuais está [nao verificado].
+- **DIA-DA-BATIDA-JUIZ-UNICO, fatia posterior da entrada única** — `app/ponto/services/fechamento.py`. `CORTES.md:842`, `RELATO.md:3419`. O cruzamento específico da jan4 está [nao verificado].
+
+Há ainda a APOSENTA-ORACULO, que espera INTERVALO e TOLERANCIA, e a FURO4 da COMPETENCIA, que espera INTERVALO e ABONO. `BACKLOG.md:2925`, `RELATO.md:1662`.
+
+## 3. Onde gravar pelo molde existente
+
+| Registro | Local confirmado |
+|---|---|
+| Lista do DP da MOTOR | `logs/MOTOR-LE-O-TURNO/lista_dp.md`. Foram registrados 30 dias de 14 colabs, sete dias na comp 12. `app/docs/RELATO.md:1602`. |
+| Caso col879 na bateria v3 | `app/docs/BACKLOG.md:1767`, com o texto apontado para `logs/MOTOR-LE-O-TURNO/desenho_1n_dp/r.md`. |
+| Bateria executável da lei | `app/ponto/tests/test_o280_bateria_da_lei.py:2-11`. A inclusão executável do caso específico de 16/10 está [nao verificado]. |
+| Encerramento da INTERVALO | `app/docs/BACKLOG.md:2923`. |
+| Fonte do corte | `app/docs/CORTES.json`, conforme o precedente em :2985. |
+| Escritor | `bin/gerar_cortes.py:23-32,114-137`, que gera o CORTES.md e atualiza a tabela no RELATO. |
+
+O formato exato das colunas da lista da MOTOR está [nao verificado]. Para a INTERVALO já existe exigência expressa de escala, colabs, dias e horas por competência. `app/docs/CORTES.md:810`.
+
+O corte também deve constar no índice de atos do LEIS.md, seguindo o precedente da MOTOR, sem numerar lei nova. `app/docs/LEIS.md:570`, `bin/tests/test_leis_indice.sh:2-5`.
+
+## 4. «Não respondem» e lei viva
+
+| Candidata | Conferência |
+|---|---|
+| CAMINHO-DO-20-1912-1020 | Correto, substituído. `CORTES.md:836,842`. |
+| ORDEM-VIVA-1912-1005 | Correto, substituída. `CORTES.md:817,826`. |
+| ENTRADA-E-LACO-POR-CLASSE-1912-1600 | Correto. Disciplina entrada e disparo do laço. `CORTES.md:854-859`. |
+| RETOMA-VAGA-1912-1411 e RETOMA-VAGA | Correto. Disciplinam despacho das obras andáveis. `PROMPTS.md:4054,4064`. |
+| LEITURA-LONGA-V2-1912-1945 | Correto. Disciplina leituras e ocupação de vagas. `CORTES.md:868-872`. |
+
+**L-117 e PARADA 2:** o encerramento por corte literal do Ronald cabe na autoridade existente. Preservar as cópias e exigir `!` para os atos listados também confere. `LEIS.md:140`, `CLAUDE.md:189-211`.
+
+**DINHEIRO:** a lista ao DP é compatível com a lei viva. A ausência de dinheiro errado exportado permanece [nao verificado]. O encaminhamento de cadastro à origem segue MENOS-E-MAIS. `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-38`, `CLAUDE.md:175-180`.
+
+**Limiar de dez:** o Ronald pode encerrar expressamente esta obra por corte. O encerramento por aplicação ordinária da ENTRADA-DE-OBRA ainda carece de medida conclusiva, conforme o consolida_i4. `CLAUDE.md:208-211,233-238`, `CORTES.md:744`.
+
+### A lista dos 13 colabs/18 dias
+
+O `medir_i3/r.md` está ausente da cópia. A existência dos IDs associados a cada dia nesse laudo está [nao verificado].
+
+Os anexos apresentam os agregados e não individualizam os 18 dias. Também falta estabelecer o impacto financeiro efetivo de cada caso e o destino dos casos anteriores B1/B2, historicamente registrados com 207 dias/74 colabs e 93 dias/43 colabs. `x_3_consolida_i4.md:9-13`, `app/docs/BACKLOG.md:2923`.
+
+**Conclusão:** a decisão de encerrar sem pouso tem amparo como corte de obra. A conferência deve voltar ao chat pelas lacunas factuais antes do registro definitivo. Nenhum arquivo foi criado, editado ou apagado. [nao verificado]
+
+## 20/12 18:44 · sessao a8dd3aa97f6a · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/chamados/services/validacao.py:814
+
+## Cura construída
+
+- **D1.** O aviso parcial comunica a existência de pendência nos dois canais. O fechamento conserva os textos de resolução total. Os chamadores continuam usando `avisar_regularizacao`. `app/chamados/services/acoes_disputa.py:164-190,222`, `app/chamados/services/fio.py:960`.
+- **D2.** A trilha do motivo precede o carimbo e o plantio, dentro do mesmo atomic. `evento_kw=None` provoca a recusa antes da escrita da batida. `app/chamados/services/validacao.py:757,814-842,870-874`.
+- **D2, devolução.** Escolhi remover a linha de aceite da tentativa quando `devolvida` é `True` ou `None`. O rollback por competência entregue também desfaz a trilha. `app/chamados/services/validacao.py:876-885`.
+- **D2, descrição.** O formato da descrição, a autoria, o IP e os campos antes/depois foram preservados. A contagem `erros_proprios` agora corresponde ao instante anterior ao plantio, quando está vazia. `app/chamados/services/validacao.py:754,819-831`.
+- **D3.** Os caminhos remanescentes estão registrados na fila abaixo.
+- **D4.** Acrescentei quatro testes e corrigi a extração da função no teste sem banco, conservando os asserts existentes. `app/chamados/tests/test_implausivel_exige_motivo.py:353-495`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:254-266`.
+- **D5.** O diff contempla quatro arquivos autorizados. As novas operações de trilha não introduzem captura de exceção. `app/chamados/services/validacao.py:814-838,883-885`.
+
+## RED-CERTO
+
+| Teste | RED deduzido da base | [nao verificado]
+|---|---|
+| `test_RED_regularizar_detalhe_avisa_parcial_e_total` | Os asserts dos dois canais recebem mensagens de resolução total no cenário parcial. M1. `app/chamados/tests/test_implausivel_exige_motivo.py:353-383` |
+| `test_RED_regularizar_modal_avisa_parcial_e_total` | Mesmo contraexemplo pela porta do modal. M1. `app/chamados/tests/test_implausivel_exige_motivo.py:353-385` |
+| `test_RED_trilha_irregistravel_recusa_antes_do_plantio_e_do_push` | O escritor real é chamado antes de `evento_kw=None`. O dublê do julgamento síncrono observa a batida dentro da transação e aciona o push de supervisão. Os asserts de ausência de chamadas falham. M2. `app/chamados/tests/test_implausivel_exige_motivo.py:427-467` |
+| `test_RED_trilha_antecede_plantio_e_some_na_devolucao` | Na base, a trilha está ausente quando o materializador é chamado. Com M3, a trilha permanece após a devolução e falha o assert final. `app/chamados/tests/test_implausivel_exige_motivo.py:469-495` |
+
+O teste de push usa o plantio real e um dublê do julgamento do cartório para reproduzir a emissão síncrona. O controle positivo exige a batida materializada e a chamada ao push. A reprodução dos critérios reais de elegibilidade da célula nesse teste permanece [nao verificado]. `app/chamados/tests/test_implausivel_exige_motivo.py:436-467`.
+
+A extração sem banco agora consulta a declaração com valor padrão e produz falha explícita caso `avisar_regularizacao` esteja ausente. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:254-266`.
+
+## fila
+
+Emissões externas anteriores a possíveis rollbacks, identificadas pela leitura do código.
+
+- Plantio, julgamento síncrono e emissão de cobrança antes do veto tardio K6. `app/ponto/registro_batida.py:223`, `app/ponto/signals.py:97-113,167-172`, `app/ponto/services/cartorio.py:2154-2166`, `app/ponto/management/commands/detectar_ausencias.py:788-799`, `app/chamados/services/validacao.py:876-878`.
+- Plantio de par seguido de `_ParDesfeito` ou reprovação da irmã ou principal. `app/chamados/services/validacao.py:683-689`, `app/chamados/services/materializacao.py:1699-1729,1951-1983`.
+- Plantio unitário seguido de reprovação pelo juiz de lastro. `app/chamados/services/materializacao.py:2183-2206`.
+- Transação externa da validação pelo fio, envolvendo o ato de plantio e sua resposta. `app/chamados/services/fio.py:878-891`.
+
+O envio externo utiliza `webpush` diretamente. `app/chamados/push_utils.py:34-46,89-111`. Incidência efetiva em produção [nao verificado].
+
+## Prova
+
+`python3 -m py_compile` retornou **rc 0** nos cinco arquivos indicados. `git diff --check` retornou **rc 0**. Os três mutantes passaram pela conferência de aplicabilidade com `git apply --check --recount` e pela compilação de sintaxe.
+
+Execução da suite, REDs e morte dos mutantes [nao verificado], reservadas ao Code conforme o rito solicitado. [nao verificado]
+
+## Mutantes
+
+### M1 — volta a comunicar resolução total no parcial
+
+```diff
+diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
+--- a/app/chamados/services/acoes_disputa.py
++++ b/app/chamados/services/acoes_disputa.py
+@@ -171,7 +171,7 @@
+         corpo_fcm = 'Supervisao resolveu sua disputa #%s.' % d.pk
+     else:
+         titulo_web = titulo_fcm = 'Situacao parcialmente regularizada'
+-        corpo_fcm = 'Supervisao regularizou parte da sua disputa #%s; ainda ha pendencia.' % d.pk
++        corpo_fcm = 'Supervisao resolveu sua disputa #%s.' % d.pk
+     try:
+         from chamados.push_utils import push_colaborador [nao verificado]
+         if fechada:
+```
+
+### M2 — posterga a trilha para depois do plantio
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -811,30 +811,6 @@
+         _entregue = entrega_que_barra_a_validacao(perg)
+         if _entregue:
+             return _recusa_da_entrega(_entregue, perg, autor)
+-        if imp:
+-            # O motivo integra o aceite. Registre-o antes do carimbo e do plantio,
+-            # cujo post_save pode emitir uma notificacao imediatamente.
+-            from core.observ import evento_kw, ip_da_requisicao
+-            req = request or _req_para_trilha(autor)
+-            usuario = getattr(req, 'user', None)
+-            descricao = ('Pergunta %s validada por %s (erros=%s); hora implausivel confirmada: '
+-                         'respondida=%s, prevista=%s, diferenca=%d min, motivo=%s' % (
+-                             perg.motivo, getattr(autor, 'username', autor), len(erros_proprios),
+-                             imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
+-            trilha = evento_kw(
+-                acao='val_perg_disp', modelo='PerguntaDisputa', objeto_id=perg.pk, descricao=descricao,
+-                usuario=usuario if getattr(usuario, 'is_authenticated', False) else None,
+-                ip=ip_da_requisicao(req),
+-                valor_antes={'hora_prevista': imp['esperada'], 'hora_respondida': imp['resp'],
+-                             'delta_min': imp['delta_min']},
+-                valor_depois={'hora_respondida': imp['resp'], 'hora_prevista': imp['esperada'],
+-                              'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel},
+-            )
+-            if trilha is None:
+-                transaction.set_rollback(True)
+-                return {'ok': False, 'estado': 'implausivel_sem_motivo',
+-                        'msg': 'Nada foi validado: o motivo nao pode ser registrado. Escreva de novo e confirme.',
+-                        'erros': [], 'implausivel': imp}
+         if somente_pergunta:
+             escopo_do_plantio.enter_context(preservar_irmas_no_plantio(perg))
+         # O261 RECUSA-FALA: a devolução compara o desfecho com a foto anterior ao carimbo.
+@@ -880,13 +856,35 @@
+                 devolvida = devolver_validacao_recusada(perg, autor, antes=antes_do_ato, request=request,
+                                                         origem='validacao recusada pela porta',
+                                                         reabrir=not sem_reabrir)
+-                if imp and devolvida is not False:
+-                    # A devolucao (inclusive a recusa repetida) retira o aceite desta tentativa.
+-                    trilha.delete()
+         if (somente_pergunta and not entregue_depois_do_ato
+                 and not perguntas_prontas_da_disputa(perg.disputa).exists()):
+             _fechar_disputa_se_quitada(perg.disputa, autor,
+                                       n_mat=int(perg.materializada_em is not None) + int(par is not None))
++        if imp and not entregue_depois_do_ato:
++            # Mutante: registra o motivo depois do plantio.
++            from core.observ import evento_kw, ip_da_requisicao
++            req = request or _req_para_trilha(autor)
++            usuario = getattr(req, 'user', None)
++            descricao = ('Pergunta %s validada por %s (erros=%s); hora implausivel confirmada: '
++                         'respondida=%s, prevista=%s, diferenca=%d min, motivo=%s' % (
++                             perg.motivo, getattr(autor, 'username', autor), len(erros_proprios),
++                             imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
++            trilha = evento_kw(
++                acao='val_perg_disp', modelo='PerguntaDisputa', objeto_id=perg.pk, descricao=descricao,
++                usuario=usuario if getattr(usuario, 'is_authenticated', False) else None,
++                ip=ip_da_requisicao(req),
++                valor_antes={'hora_prevista': imp['esperada'], 'hora_respondida': imp['resp'],
++                             'delta_min': imp['delta_min']},
++                valor_depois={'hora_respondida': imp['resp'], 'hora_prevista': imp['esperada'],
++                              'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel},
++            )
++            if trilha is None:
++                transaction.set_rollback(True)
++                return {'ok': False, 'estado': 'implausivel_sem_motivo',
++                        'msg': 'Nada foi validado: o motivo nao pode ser registrado. Escreva de novo e confirme.',
++                        'erros': [], 'implausivel': imp}
++            if devolvida is not False:
++                trilha.delete()
+     if entregue_depois_do_ato:
+         # O rollback desfaz o carimbo e a trava adquirida no ato.
+         with transaction.atomic():
+```
+
+### M3 — conserva indevidamente a trilha de aceite na devolução
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -880,9 +880,6 @@
+                 devolvida = devolver_validacao_recusada(perg, autor, antes=antes_do_ato, request=request,
+                                                         origem='validacao recusada pela porta',
+                                                         reabrir=not sem_reabrir)
+-                if imp and devolvida is not False:
+-                    # A devolucao (inclusive a recusa repetida) retira o aceite desta tentativa.
+-                    trilha.delete()
+         if (somente_pergunta and not entregue_depois_do_ato
+                 and not perguntas_prontas_da_disputa(perg.disputa).exists()):
+             _fechar_disputa_se_quitada(perg.disputa, autor,
+```
 
 ## 20/12 18:43 · sessao 097023cab564 · - · - · origem=Ronald (tmux)
 
@@ -2322,286 +2568,4 @@ Fonte: saída S1 fornecida, `mede.py:261-271`.
 
 **Decisão do LAÇO:** zero afetados no universo filtrado. A cobertura desse universo e a ausência de dinheiro errado exportado permanecem [nao verificado]. A condição para saída simples ainda não está demonstrada. `CLAUDE.md:233-238`, `app/docs/CORTES.md:717`.
 
-## 20/12 18:18 · sessao 7da6cd29048f · MAPA-TRAVAS · leitura · origem=Code
-
-RESUMO: achado — 2 obras, 3 fatias com saída simples e f6 dependente de uma medida | proximo: contratar f1 e f4-credenciais e medir a igualdade exata dos contadores da f6 | onde: CLAUDE.md:233-238, app/pautas/services.py:382-398
-
-## 1. Resultado da ENTRADA-DE-OBRA
-
-| Fatia | Decisão | Número decisivo |
-|---|---|---|
-| f1 — Vínculo, folga e célula | **OBRA** | 15 colabs e 106 dia-colab com mudança contrafactual de A2 |
-| f2 — Regularização | **SAÍDA SIMPLES — aviso** | 0 colabs no universo auditado |
-| f3 — Matrícula | **SAÍDA SIMPLES — aviso cadastral** | 0/1.016 colabs atualmente sem matrícula |
-| f4 — Normalização | **SAÍDA SIMPLES — aviso cadastral** | 0 candidatos à normalização |
-| f4 — Credenciais | **OBRA** | 220 desligados alcançáveis pelo reset padrão, com 702 dia-colab associados |
-| f5 — Lotes de atendimento | **SAÍDA SIMPLES — aviso** | 0 colabs e 0 coortes de múltiplos donos no recorte |
-| f6 — ContadorPauta | **MEDIDA PENDENTE** | 0/4 contadores certamente divergentes por excesso. Divergência exata [nao verificado] |
-
-Fonte dos números: anexos x_1 a x_6 fornecidos. Critério decisório: `CLAUDE.md:233-238`.
-
-**Ressalva da conferência.** Os anexos contêm os laudos com os números consolidados e referências ao `mede.py`. A saída bruta integral e o código das sondas não estão disponíveis. Foi possível conferir a coerência aritmética e os seletores de negócio na cópia. A recontagem independente dos universos e a identidade Git do hash informado permanecem [nao verificado].
-
-O corte exige alcance medido em colaboradores e dias. Para f1, adoto o impacto contrafactual medido. Para f4-credenciais, o alcance direto do escritor existente quando executado. A quantidade de vítimas de concorrência efetivamente ocorrida permanece [nao verificado]. `CLAUDE.md:233-238`.
-
-## 2. Conferência por fatia
-
-### f1 — Vínculo, folga e célula
-
-**1. JÁ FAZ? Parcialmente.**
-
-Já existe produtor único do DNA e julgamento da célula. A regeneração adquire Empresa e Colaborador condicionalmente à presença de cobrança, enquanto a edição humana adquire Colaborador e CelulaDia antes da escrita. A regeneração ainda pode decidir sobre vínculo ultrapassado e sobrescrever o DNA de uma edição concorrente. `app/ponto/management/commands/gerar_celulas.py:73-90`, `app/ponto/portas/celula.py:267-282,341-357,726-741`.
-
-**2. QUANTO AFETA?**
-
-| Medida | Colabs | Dia-colab |
-|---|---:|---:|
-| Examinados | 723 | 55.165 |
-| Geradora sem cobertura | 160 | 3.807 |
-| Juiz sem dono | 156 | 4.760 |
-| Dono diferente sem célula | 10 | 160 |
-| DNA comparável | 693 | 50.623 |
-| DNA divergente até hoje | 17 | 186 |
-| DNA divergente futuro | 2 | 22 |
-| Previsto mudaria | 17 | 119 |
-| A2 mudaria | **15** | **106** |
-
-Todos os recortes informados têm zero colabs e zero dias em competência entregue. Delta absoluto de previsto de 70.120 minutos. Fonte: x_1, referências `mede.py:220-248`.
-
-Conferência dos contadores:
-
-- 49.468 + 1.155 = 50.623 dias comparáveis. Restam 4.542 dias excluídos da comparação.
-- 186 + 22 = 208 dias divergentes. Os colaboradores do passado e do futuro podem coincidir.
-- Os 106 dias com A2 alterado pertencem ao universo de 208 dias divergentes.
-- Edição × regeneração registrou somente 3 colabs e 3 dias coincidentes. Nas reescritas com alteração cadastral, houve 5/282 colabs e 47/7.598 dias com DNA divergente.
-
-Fonte: x_1, referências `mede.py:220-248,260-318`.
-
-A comparação financeira teve universo vazio. Dinheiro errado efetivamente exportado [nao verificado]. x_1, referência `mede.py:323-399`.
-
-**Limites.** A sonda superestima possível dano ao incluir divergência histórica legitimamente irretroativa e coincidência por dia civil. Subestima ao excluir células editadas, ausentes e dias sem DNA comparável. A alteração de A2 inclui mudança em `era_dia_previsto`. `app/ponto/management/commands/tripwire_celulas.py:1-7`, `app/ponto/portas/celula.py:341-357`, x_1, referências `mede.py:208-215,220-228,260-318`.
-
-**3. CABE NA ORIGEM? Sim.**
-
-A aquisição antecipada e a releitura cabem nas portas existentes. É necessário alcançar também os chamadores que já escreveram vínculo ou travaram célula antes da regeneração. `app/colaboradores/services/vinculo.py:313-425`, `app/ponto/services/cadastro_futuro.py:30-66`.
-
-**DECISÃO — OBRA**, pelo alcance contrafactual de 15 colabs e 106 dias, associado à lacuna estrutural demonstrada. `CLAUDE.md:233-238`, `app/ponto/portas/celula.py:267-357`, x_1.
-
-### f2 — Regularização de turno
-
-**1. JÁ FAZ? Parcialmente.** Utiliza o pareador oficial, mas decide antes do atomic e escreve Justificativa antes de tratar ausências e chamados. A aprovação do DP já oferece o molde de aquisição antecipada dos donos. `app/ponto/services/regularizacao.py:52-66,87-135`, `app/ponto/services/justificativa.py:319-335`.
-
-**2. QUANTO AFETA?** Zero atos auditados, justificativas, colaboradores e dia-colab. Zero em entregue e zero justificativas comparadas nos dois TXT. O universo começa em 21/09/2026 e está vazio. x_2, referência `mede.py:25-78`.
-
-A sonda subestima atos sem auditoria e estados posteriormente modificados. A auditoria admite falha sem desfazer o negócio. Uma coincidência temporal, caso existisse, poderia superestimar concorrência. `app/core/observ.py:94-154`, `app/ponto/services/regularizacao.py:98-121,143-151`.
-
-**3. CABE NA ORIGEM? Sim.** Existe a aquisição antecipada utilizada pela aprovação, reaproveitável caso apareça alcance suficiente. `app/ponto/services/justificativa.py:319-335`.
-
-**DECISÃO — SAÍDA SIMPLES, aviso de universo auditado vazio.** Número decisivo: **0 colabs observados**. Dano fora da auditoria e dinheiro errado exportado [nao verificado]. `CLAUDE.md:233-238`, x_2.
-
-### f3 — Matrícula
-
-**1. JÁ FAZ? Parcialmente.** O `save()` trava e relê a maior matrícula. Entretanto, a edição integral pode adquirir primeiro o colaborador editado, e uma gravação parcial pode deixar a matrícula calculada fora de `update_fields`. Sem atomic externo, a trava interna pode terminar antes do `save` principal. `app/colaboradores/models.py:419-439`, `app/colaboradores/services/colaborador.py:126-160`.
-
-**2. QUANTO AFETA?**
-
-| Medida | Colabs | Dia-colab |
-|---|---:|---:|
-| Matrícula ausente atual | **0/1.016** | — |
-| Atos com trilha | 538 | 624 |
-| Última atualização | 532 | 532 |
-| Edição genérica | 171 | 176 |
-| Adição ao posto | 20 | 21 |
-| Transferência | 80 | 100 |
-| Adição × transferência no mesmo dia | 0/99 | 0/121 |
-| Adição × edição no mesmo dia | 0/190 | 0/197 |
-| Adição × última atualização no mesmo dia | 1/537 | 1/552 |
-
-Zero colabs e zero dias em entregue. Fonte: x_3, referências `mede.py:89-139`.
-
-Os denominadores diários conciliam: 21 + 100 = 121, 21 + 176 = 197 e 21 + 532 − 1 = 552. Os universos de colaboradores são uniões de distintos. Os 538 colaboradores com trilha medem atividade cadastral. x_3, referências `mede.py:103-134`.
-
-A sonda subestima matrículas historicamente ausentes e transações abortadas. Superestima conflito ao utilizar edição genérica e coincidência civil. O TXT utiliza `codigo_dominio`. `app/folha/export.py:838-850`, x_3, referências `mede.py:37-84,118-139`.
-
-**3. CABE NA ORIGEM? Sim.** A geração da matrícula já está concentrada no escritor de Colaborador. `app/colaboradores/models.py:427-439`.
-
-**DECISÃO — SAÍDA SIMPLES, aviso cadastral sem pendências atuais.** Número decisivo: **0/1.016**. Dano histórico e dinheiro errado exportado [nao verificado]. `CLAUDE.md:233-238`, x_3.
-
-### f4 — Normalização e credenciais
-
-Há dois resultados distintos nesta fatia.
-
-**1. JÁ FAZ? Parcialmente.**
-
-- Normalização já valida identificadores, mas escreve Colaborador antes de Empresa. `app/colaboradores/management/commands/normalizar_identificadores.py:89-112`.
-- Credenciais já possui porta central. O reset grava User integralmente antes de atualizar Colaborador. O desligamento adquire Colaborador antes de bloquear User. `app/core/credenciais.py:47-80`, `app/colaboradores/services/desligamento.py:158,230-232`.
-
-**2. QUANTO AFETA?**
-
-| População | Colabs | Dia-colab |
-|---|---:|---:|
-| CPF candidato | 0 | 0 |
-| CNPJ candidato | 0 | 0 |
-| Mesmo par C-E | 0 | 0 |
-| Reset padrão | 264 | 3.819 |
-| Reset force | 1.016 | 54.034 |
-| Desligados no padrão | **220** | **702** |
-| Desligados no force | 443 | 9.076 |
-
-Zero colabs e dias em entregue. Reset consumado, desligamento consumado e coincidências também aparecem zerados no recorte. Fonte: x_4.
-
-O padrão está contido no force. Os 220 desligados do padrão estão contidos nos 443 do force. Os dias são associados às populações selecionadas. A notação «planejados/inválidos 0/1.016 e 0/7» é ambígua quanto à rotulagem dos denominadores. Quantidade independente de identificadores inválidos [nao verificado]. `app/colaboradores/management/commands/regerar_senhas_iniciais.py:21-48`, x_4.
-
-A execução com aplicação alcançaria todos os candidatos aptos. O objeto utilizado pode ter sido carregado antes de um desligamento, e o `save()` integral permite repor estado antigo de acesso. A sonda mede exposição direta à porta escritora. Vítimas consumadas [nao verificado]. `app/colaboradores/management/commands/regerar_senhas_iniciais.py:64-70`, `app/core/credenciais.py:53-57`.
-
-**3. CABE NA ORIGEM? Sim.** A ordem e a releitura cabem na própria porta de credenciais, compartilhada pelos chamadores. `app/core/credenciais.py:47-149`.
-
-**DECISÃO:**
-
-- **Normalização — SAÍDA SIMPLES**, aviso cadastral pelos **0 candidatos**.
-- **Credenciais — OBRA**, pelo alcance direto de **220 desligados no reset padrão**, com 702 dias associados. O risco decorre da ordem e da escrita integral, independentemente da política de seleção dos desligados.
-
-`CLAUDE.md:233-238`, x_4, `app/core/credenciais.py:47-64`.
-
-### f5 — Lotes de atendimento
-
-**1. JÁ FAZ? Parcialmente.** Arquivamento e revalidação adquirem travas por item. Os atomics externos podem conservar as travas anteriores enquanto o próximo dono é adquirido. A ordem coletiva já existe na porta de atendimento. `app/chamados/views_arquivar.py:146-159`, `app/chamados/services/arquivo.py:170-175`, `app/colaboradores/services/estrutura.py:66-78`, `app/colaboradores/signals.py:71-82`, `app/chamados/models.py:3277-3306`.
-
-**2. QUANTO AFETA?** Zero colabs, zero dia-colab, zero coortes com múltiplos colaboradores, zero interseções com desligamento e zero em entregue na janela medida. x_5.
-
-O acervo integral contém uma revalidação com carimbo utilizável fora da janela. O contador 0/1 corresponde às revalidações sem carimbo utilizável. x_5.
-
-A sonda subestima transações abortadas e fatos sem trilha recuperável. Coortes reconstruídas por dia civil podem superestimar simultaneidade. `app/core/observ.py:94-139`, `app/chamados/juizes.py:177-236`.
-
-**3. CABE NA ORIGEM? Sim.** `trava_na_ordem` já permite adquirir o conjunto aplicado pelo lote. `app/chamados/models.py:3277-3306`.
-
-**DECISÃO — SAÍDA SIMPLES, aviso.** Número decisivo: **0 colabs e 0 coortes de múltiplos donos**. Deadlocks efetivos e dinheiro errado exportado [nao verificado]. `CLAUDE.md:233-238`, x_5.
-
-### f6 — ORDEM-GLOBAL-CONTADORPAUTA
-
-**1. JÁ FAZ? Parcialmente.** E4B adquire antecipadamente o contador do DP. As portas comuns escrevem Pauta antes de `lavrar`, que calcula os totais antes de atualizar ContadorPauta. `app/chamados/services/fecho_runtime.py:130-142`, `app/pautas/services.py:203-211,295-299,382-398`.
-
-A identidade do contador na cobertura foi confirmada na cópia. Os dois ramos alcançam **supervisão**, um seguindo Pauta → contador → atendimento e o outro atendimento → Pauta → contador. `app/ponto/services/cobertura.py:244-249,312-347`.
-
-**2. QUANTO AFETA?**
-
-| Recorte | Colabs | Dia-colab | Colabs/dias em entregue |
-|---|---:|---:|---:|
-| 920 pautas vivas | 145 | 46 | 24/46 |
-| Contadores certamente divergentes | 0 | 0 | 0/0 |
-| E4B, 34 pautas | 12 | 34 | 12/34 |
-| E4B × outras, mesmo contador/dia | 17 | 34 | 12/34 |
-| E4B × outras, mesmo contador no intervalo | 88 | 34 | 12/34 |
-| Donos comuns no intervalo | 3 | 0 | 0/0 |
-| Cruzamentos de cobertura | 0 | 0 | 0/0 |
-
-Fonte: x_6.
-
-**O problema da medida está identificado.**
-
-- 0/4 contadores certamente divergentes significa zero excessos detectados pelo limite superior.
-- Os excessos mínimos de 0/919 e 0/64 não demonstram igualdade com os predicados reais.
-- Os 17 e 88 colaboradores são uniões de populações. Somente três donos são comuns no intervalo.
-- Das 920 pautas, 728 ficaram sem colaborador identificável e 874 sem dia-colab.
-
-x_6, `app/pautas/services.py:382-398`, `app/pautas/models.py:27-41,57-64`.
-
-**3. CABE NA ORIGEM? Sim.** A porta `travar_contador` já existe. Os destinatários e os donos do atendimento podem ser adquiridos na ordem existente, e os COUNTs calculados sob a proteção correspondente. `app/pautas/services.py:367-398`, `app/ponto/services/cobertura.py:312-347`.
-
-#### A única medida que falta
-
-**DIFF exato do contador contra seu universo real, com alcance por destinatário divergente.**
-
-Em uma única fotografia consistente, mediante transação somente leitura:
-
-1. Enumerar os contadores existentes e os destinatários das pautas vivas.
-2. Para cada destinatário, contar as pautas vivas com `lido_em IS NULL` e as pautas vivas com prazo anterior à data local.
-3. Comparar ambos os resultados com `nao_lidas` e `atrasadas` gravados.
-4. Nos destinatários divergentes, medir as pautas e os colabs/dia-colab identificáveis, inclusive em competência entregue.
-
-Esses são os predicados reais de `app/pautas/services.py:382-398`, `app/pautas/models.py:57-64`, com classificação de entrega em `app/folha/export.py:668-707`.
-
-O comando `lavrar_pautas` em dry-run retorna zero sem calcular essa divergência. A aplicação escreve. A virada do dia também pode produzir divergência temporária de atrasadas. `app/pautas/management/commands/lavrar_pautas.py:1-9,42-52`.
-
-**Decisão:** se o DIFF exato for zero, cabe aviso. Se houver divergência, aplica-se o corte de dez ao alcance identificado do contador errado, considerando eventual dinheiro errado exportado. O prejuízo individual causado pela concorrência permanece [nao verificado]. `CLAUDE.md:233-238`.
-
-Com os números atuais, **a f6 continua pendente dessa única medida**.
-
-## 3. Contratos mínimos das obras aprovadas
-
-### ORDEM-CADASTRO-CELULA — f1
-
-**O que muda e onde**
-
-- Na origem dos atos, adquirir Empresa quando requerida a proteção da entrega, depois todos os Colaboradores envolvidos por PK, antes de escrever vínculo ou célula. Reutilizar as portas existentes. `app/folha/export.py:599-618`, `app/chamados/models.py:3239-3249,3277-3306`.
-- Relêr colaborador, vínculo, vigência, célula e condições necessárias à decisão. Usar os objetos relidos na regeneração. `app/chamados/services/trava_do_colaborador.py:103-123`, `app/ponto/portas/celula.py:267-357`.
-- Alcançar a origem da propagação em lote, a criação e alteração de vínculos, a folga e o cadastro futuro. `app/escala/services/cadastro_tipo.py:342-372`, `app/colaboradores/services/vinculo.py:313-425`, `app/escala/folgas.py:173-234,308-314`, `app/ponto/services/cadastro_futuro.py:30-66`.
-
-A guarda condicionada à cobrança precisa deixar de determinar a proteção de Colaborador. O encaixe de Empresa precisa ocorrer nos chamadores, pois adquirir C antecipadamente pode alterar a fronteira da lavra. `app/ponto/portas/celula.py:267-282`, `app/ponto/services/cartorio.py:2444-2458`.
-
-**RED a escrever**
-
-- Regeneração sem cobrança × edição humana, com barreira depois da leitura. A edição deve conservar seu DNA.
-- Vínculo futuro com aceite × desligamento ou edição da célula futura.
-- Foto mensal de folgas × plano com cobrança viva.
-- Propagação de template em lote × alteração de cadastro de um dos donos.
-
-Mutantes devem restaurar a trava condicional, o objeto anterior à releitura e a aquisição intercalada de donos. `app/ponto/portas/celula.py:267-357,726-741`, `app/colaboradores/services/vinculo.py:313-425`, `app/escala/services/cadastro_tipo.py:342-372`.
-
-**Quem mais lê:** produtor do DNA, cartório, fechamento e reconciliação pós-vínculo. A cobertura de x_8 acrescenta `pos_vinculo.py`, `regua_defesa.py` e o gerador ao exame das fronteiras transacionais. `app/ponto/management/commands/gerar_celulas.py:73-90`, `app/ponto/portas/celula.py:519-547`, `app/colaboradores/services/pos_vinculo.py:80`, `app/escala/regua_defesa.py:717-723`.
-
-### ORDEM-CREDENCIAL — f4
-
-**O que muda e onde**
-
-- Atomizar reset e senha temporária na porta existente, adquirir Colaborador antes de User, reler ambos e gravar somente os campos do ato. `app/core/credenciais.py:47-80`.
-- No comando em lote, adquirir todos os colaboradores por PK antes da primeira escrita e reconfirmar a seleção sob a proteção. `app/colaboradores/management/commands/regerar_senhas_iniciais.py:21-48,64-70`.
-- Cobrir os escritores da mesma credencial que alteram acesso, perfil ou a troca obrigatória de senha. A troca pelo próprio dono também possui gravações separadas de User e Colaborador. `app/core/credenciais.py:84-149,207-231`, `app/api/views_core.py:1230-1238`, `app/api/views.py:2895-2903`, `app/core/views.py:292-305`.
-
-**RED a escrever**
-
-- Carregar uma instância de credencial ativa, efetivar o desligamento pela porta real e executar reset a partir da instância antiga. O acesso deve conservar o estado de desligamento.
-- Reset individual × desligamento e reset em lote × desligamento, com duas conexões e verificação do término e estado final.
-- Troca pelo próprio dono × reset, verificando que senha e flag de troca obrigatória correspondem ao ato vencedor.
-
-Mutantes devem restaurar `User → Colaborador`, gravação integral e aquisição de Colaborador por iteração. `app/core/credenciais.py:47-124,207-231`, `app/colaboradores/services/desligamento.py:157-184,230-232`.
-
-**Quem mais lê:** telas de cadastro, diagnóstico de login, autenticação do aplicativo e web, reativação e auditoria de credenciais. `app/colaboradores/views.py:1614,1631,1723,1738`, `app/colaboradores/management/commands/diagnostico_login.py:32-34`, `app/api/views.py:121,240`, `app/api/views_core.py:175,224`, `app/colaboradores/services/desligamento.py:315-330`.
-
-## 4. Ordem e dependências
-
-**F1 e F4 são independentes por código nos contratos delimitados.** Ambas reutilizam a aquisição de Colaborador que já existe. A correção de credenciais pode avançar em paralelo. `app/chamados/models.py:3277-3306`, `app/core/credenciais.py:47-149`, `app/ponto/portas/celula.py:267-357`.
-
-F1 tem precedência de entrega por desbloquear **P4-SYNC-FERIADO**, dependência expressamente registrada em `app/docs/BACKLOG.md:2214-2215`.
-
-A quarta pergunta do corte posterior também exige conferir se alguma entrada de juiz alcançada pela f1 está em unificação na DIA-DA-BATIDA-JUIZ-UNICO. A f1 usa o cartório existente e seu contrato trata da serialização e releitura. A coincidência integral com entradas ainda em construção permanece [nao verificado]. `app/docs/CORTES.md:854-855`, `app/docs/BACKLOG.md:1929`, `app/ponto/portas/celula.py:530-547`.
-
-## 5. Fechamento
-
-A cobertura x_8 examinou 24 famílias, com zero certificadas até a última trava de todos os ramos. Esse dado impede declarar encerrado o censo universal, cuja certificação permanece [nao verificado].
-
-Os dois contratos propostos realizam a ordenação e a releitura pelas portas existentes. Os resultados cadastrais e os universos vazios ficam com seus avisos. A única medição adicional requerida para decidir a f6 é a comparação exata dos contadores. `CLAUDE.md:175-180,233-238`, `app/pautas/services.py:382-398`.
-
-**Zero leis novas necessárias.** Os contratos utilizam as proteções existentes, conforme a L-117. `app/docs/LEIS.md:140`.
-
-Nenhum arquivo criado, editado ou apagado nesta leitura.
-
-## 20/12 18:17 · sessao ef21752e59f8 · - · - · origem=Ronald (tmux)
-
-**f2 — SAÍDA SIMPLES, aviso.** O pareador existe, mas a regularização julga antes do atomic e escreve Justificativa antes do atendimento. A aprovação DP já oferece a ordem correta. `app/ponto/services/regularizacao.py:52-135`, `app/ponto/services/justificativa.py:281-335`. O número decisivo é zero colaboradores, zero dias e zero entregues no universo auditado. `x_2_sonda_f2.md`, `mede.py:25-78`. A auditoria pode falhar, de modo que alcance histórico e dano financeiro permanecem [nao verificado].
-
-**f3 — SAÍDA SIMPLES, aviso cadastral.** Zero matrículas ausentes dentre 1.016 colaboradores. Os 538 colaboradores/624 dias de atos representam exposição. O máximo cruzamento diário é 1/537 colaboradores, 1/552 dias. `x_3_sonda_f3.md`, `mede.py:99-139`. A alocação já trava e relê a maior matrícula, embora sua transação interna termine antes do `super().save()` quando inexiste atomic externo. Saves parciais podem omitir a matrícula calculada. `app/colaboradores/models.py:427-439`, `app/colaboradores/services/colaborador.py:126-160`. O TXT usa `codigo_dominio`. `app/folha/export.py:841`.
-
-**f4 — OBRA para credenciais, saída simples para normalização.** A normalização tem zero candidatos CPF/CNPJ e zero pares C–E no dado fornecido. A geração padrão alcançaria 264 colaboradores, 220 deles desligados, e a forçada 1.016, incluindo 443 desligados. Os 702 dias do conjunto padrão desligado representam células existentes. Zero atos concorrentes auditados e zero competência entregue. `x_4_sonda_f4.md`, `app/colaboradores/management/commands/regerar_senhas_iniciais.py:21-70`. A obra se justifica pelo universo direto medido de 220 colaboradores, com dano consumado [nao verificado]. O reset integral de User pode restaurar estado antigo de acesso e inverte a precedência do desligamento. `app/core/credenciais.py:47-80`, `app/colaboradores/services/desligamento.py:157-184,230-232`.
-
-**ORDEM-CREDENCIAL:** adquirir C pela porta existente, reler cadastro/User, escrever campos específicos de User e flag do colaborador no mesmo atomic. No lote adquirir todos C por PK antes da primeira escrita e reconfirmar seleção. `app/chamados/models.py:3239-3306`, `app/core/credenciais.py:47-149`, `app/colaboradores/management/commands/regerar_senhas_iniciais.py:64-70`.
-
-A troca do próprio dono também separa a escrita User da flag C e precisa da mesma porta. `app/core/credenciais.py:207-231`, `app/api/views_core.py:1230-1238`, `app/api/views.py:2895-2903`, `app/core/views.py:292-305`. A tela de usuários de sistema aceita User staff vinculado a C, exigindo conferir essa condição. `app/core/views_usuarios.py:325-353`.
-
-RED principal: carregar C/User ativo, desligar e então resetar a partir da instância antiga. O acesso deve continuar bloqueado e senha/flag corresponderem ao reset. RED concorrente em duas transações, incluindo lote multidono, deve verificar conclusão e ordem de aquisição, matando o retorno de User → C. Preservar os testes de trilha e segredo. `app/core/tests/test_bug116_credencial_deixa_trilha.py:65-124`.
-
-F4 pode avançar independentemente de F1, pois reutiliza a trava C já existente. F1 tem prioridade pela dependência registrada de P4. `app/chamados/models.py:3239-3306`, `app/docs/BACKLOG.md:2214-2215`.
-
-As saídas simples seguem `CLAUDE.md:233-238`. Recontagem independente das sondas permanece [nao verificado], pois o dado entregue contém os laudos e tabelas, sem os arquivos integrais de saída ou os scripts `mede.py`. Nenhum arquivo foi criado, editado ou apagado.
-
-_5871 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5873 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
