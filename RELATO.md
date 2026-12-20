@@ -1165,6 +1165,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:15 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: construtor_ab2 -> Codex, em espera pela janela das 06:00-07:30 -- causa lida no codigo: o segundo cadastro do teste trava o primeiro para numerar a matricula (app/colaboradores/models.py:436) e a pergunta de ordem le esse resto; o comando nao muda; diag_ab1 confirma na execucao
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
+- 07:20 PUXADA PISTA-PESO -> vaga 1 (construtor_c11)
+- 07:20 colhido PISTA-PESO verif_c10c/r.rc (07:18 rc=0) -- bloqueia 2 (eram 6 na c6), fila 8, os dois procedentes: falha de leitura antes do lancamento prende o peso (pista_roda.sh:83) e a volta deixa id que o servidor antigo reutiliza (pista.sh:151); fila no saldo, logs/PISTA-PESO/verif_c10c/triagem.md; DESPACHO PISTA-PESO: construtor_c11 -> Codex
+- 07:18 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_m4/r.rc (07:17 rc=0) -- 3 linhas na fixture, nenhuma assercao mexida, commit b8b805ee6 na copia; DESPACHO COMPETENCIA-PAGA-UM-JUIZ: volta_m4 -> pista; verif_m4 -> Codex, com a volta verde e o recorte_m2 no esperado
 - 07:14 PUXADA COMPETENCIA-PAGA-UM-JUIZ -> vaga 1 (construtor_m4)
 - 07:14 colhido COMPETENCIA-PAGA-UM-JUIZ volta_m3/r.rc (07:13 rc=1) -- 20988 testes, 1 vermelho, ruff 0; os outros 10 da m2 sairam; a causa e de fixture (o vigia em modo seco deixa o dono travado sem a Empresa; em producao quem grava trava a Empresa antes, reconciliador.py:1723); DESPACHO COMPETENCIA-PAGA-UM-JUIZ: construtor_m4 -> Codex
 - 07:12 colhido PISTA-PESO inteira_c10b/r.rc (07:12 rc=0) -- 20944 testes verdes em d7c8be77d; DESPACHO PISTA-PESO: verif_c10c -> Codex, aberto pela propria cadeia; depois opus final
@@ -15498,6 +15501,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 07:20:23 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6c82eaf56f (36 car., na trilha privada)
+
+**20/12 07:19:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:698b688fd5 (5316 car., na trilha privada)
 
 **20/12 06:35:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a18b76424e (1305 car., na trilha privada)
 
