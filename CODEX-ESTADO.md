@@ -1,7 +1,143 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:50** · publicado em **20/12/2026 06:51** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:56** · publicado em **20/12/2026 06:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:56 · sessao f0b4cfc54b99 · ORFAS-FILA-DO-VERIFICADOR · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: tratar acao vazia e medir consulta DISTINCT | onde: app/core/views.py:728
+
+## 1. Escritores, leitores e significado de `LogAuditoria.acao`
+
+**Escritor operacional:** `evento` recebe o verbo livre e o grava diretamente. `evento_kw` e `registrar_log` delegam a escrita à mesma porta. (`app/core/observ.py:94,138-162`, `app/core/auditoria.py:19-22`)
+
+Há três escritores históricos em migrations, todos gravando `editar`. O contrato do escritor único exclui migrations e testes expressamente. (`app/ponto/migrations/0057_a4_backfill_pendente.py:44-45`, `app/ponto/migrations/0058_a4_relogio_recomeca.py:43-44`, `app/ponto/migrations/0059_a4_d0_no_primeiro_dia_do_cron.py:37-38`, `app/core/tests/test_contract_trilha.py:23,57-59`)
+
+Exemplos de produtores dos verbos livres mencionados no brief
+
+- `veredito_celula` — `app/ponto/portas/celula.py:1734`.
+- `anexar_foto_batida` — `app/ponto/registro_batida.py:454,464`.
+- `pergunta_emitida` — `app/chamados/models.py:3693`.
+
+**Censo dos leitores localizados**
+
+| Finalidade | Onde |
+|---|---|
+| Seletor, filtro e apresentação da auditoria | `app/core/views.py:705-706,728-734`, `app/templates/core/log_auditoria.html:25-26,56-68` |
+| Tranca e vigência de perguntas | `app/chamados/juizes.py:303,1475-1479`, `app/chamados/services/carga_pergunta_viva.py:106-107` |
+| Deduplicação de atos e recusas | `app/chamados/models.py:455-458,1273,1300,3649`, `app/chamados/reconciliador.py:509,529` |
+| Histórico, abertura e cobrança | `app/chamados/services/historico.py:86-95`, `app/chamados/views.py:619-625`, `app/chamados/services/verbos.py:304`, `app/chamados/services/trilha_reabertura.py:67-68` |
+| Retração, flip e decisões sobre batidas | `app/ponto/services/retratar_humano.py:47,81,103,234`, `app/ponto/services/flip_batida.py:87,101`, `app/ponto/services/par_relampago_na_lista.py:30-56`, `app/ponto/portas/celula.py:1198-1216` |
+| Regeneração, folgas e vínculo | `app/escala/services/regeneracao.py:58-59`, `app/escala/folgas.py:550-551`, `app/colaboradores/views.py:320-325` |
+| Veredito, fechamento e férias | `app/ponto/services/veredito_celula.py:116`, `app/ponto/services/fechamento.py:73`, `app/ferias/services.py:215-217` |
+| Contadores e vigias | `app/core/portas_da_tela.py:179-181`, `app/core/intake_conversa.py:116`, `app/chamados/services/vigia_loop.py:28-29,114` |
+| Canal, materialização e notificações | `app/chamados/canal.py:35`, `app/chamados/services/materializacao.py:2553-2554`, `app/api/views.py:1900-1903` |
+
+**O significado exige contexto.** `ACOES` declara sete escolhas, enquanto o escritor aceita verbos livres de até 64 caracteres. (`app/core/models.py:286-296`, `app/core/observ.py:138-152`)
+
+O exemplo mais relevante é `veredito_celula`, usado tanto na lavra quanto no ato administrativo. O juiz da tranca distingue esses atos pela assinatura em `valor_depois`, verificando `via` ou a presença de `acoes`. A obra apenas apresenta o identificador comum no seletor. (`app/ponto/portas/celula.py:1734-1738`, `app/ponto/services/veredito_celula.py:532-534`, `app/chamados/juizes.py:1475-1479`, `app/core/views.py:728-734`)
+
+## 2. Seletor e casos de borda
+
+| Caso | Resultado na cópia | Onde |
+|---|---|---|
+| Trilha vazia, sem GET | Somente “Todas as ações” | `app/core/views.py:728-734`, `app/templates/core/log_auditoria.html:24-27` |
+| Verbo conhecido | Código com rótulo de `ACOES` | `app/core/views.py:733-734` |
+| Verbo desconhecido | Próprio verbo como rótulo, uma vez por valor distinto | `app/core/views.py:728-734` |
+| Verbo vazio gravado | Uma opção adicional sem texto, com `value=""` | `app/core/views.py:728-734`, `app/templates/core/log_auditoria.html:24-26` |
+| GET com verbo ausente da trilha | Opção acrescentada ao final e selecionada, zero registros | `app/core/views.py:705-706,731-734`, `app/templates/core/log_auditoria.html:26` |
+
+As sete opções fixas da main deixam de aparecer quando estão ausentes da trilha e do GET. A ordenação passa a ser pelo código do verbo. Ambos os comportamentos decorrem de D1. (`x_7_delta.patch`, `app/core/models.py:286-294`, `app/core/views.py:729-734`)
+
+### FILA 1 — Verbo vazio colide com o filtro universal
+
+**Contraexemplo:** uma trilha contendo `evento('', 'CelulaDia', 1, estrito=True)` produz a opção “Todas as ações” e outra opção vazia, ambas com `value=""`. Ao selecionar a segunda, o GET vazio vira `None` e a consulta devolve todos os registros. (`app/core/observ.py:138-152`, `app/core/models.py:296`, `app/core/views.py:695,705-706,734`, `app/templates/core/log_auditoria.html:24-26`)
+
+O cenário é demonstrável estaticamente. Existência de linhas vazias ou de produtor operacional que envie esse verbo em produção: **[nao verificado]**.
+
+Destino da fila: definir o tratamento do verbo vazio e acrescentar teste para a colisão. [nao verificado]
+
+## 3. Consulta adicional e índices
+
+A obra acrescenta uma consulta equivalente a:
+
+```sql
+SELECT DISTINCT acao
+FROM core_logauditoria
+ORDER BY acao;
+```
+
+Ela percorre o universo da trilha independentemente dos filtros da página e do limite de 500 registros. (`app/core/views.py:701-730`)
+
+Os índices declarados são:
+
+- `(modelo, objeto_id)`.
+- `(usuario, criado_em)`.
+
+Nenhum contém `acao`. A consulta anterior de modelos distintos dispõe do primeiro índice, cujo prefixo é `modelo`. (`app/core/models.py:313-316`, `app/core/migrations/0002_log_auditoria.py:34`)
+
+### FILA 2 — Custo da nova consulta global
+
+**Contraexemplo:** uma trilha com 100 mil linhas de `veredito_celula` e uma pesquisa por data sem resultados. A página continua pedindo os valores distintos de toda a coluna `acao`, mesmo apresentando zero registros. (`app/core/views.py:711-729`)
+
+Há trabalho adicional comprovado pela consulta introduzida. O plano escolhido pelo PostgreSQL, os índices efetivamente existentes em produção e a duração da consulta são **[nao verificado]**.
+
+O brief relata mais de 100 mil linhas de verbos livres, porém o anexo não apresenta a saída tabular da sonda. (`x_3_brief.md:11`)
+
+Destino da fila: medir `EXPLAIN ANALYZE` e decidir sobre índice em `acao` com o resultado.
+
+## 4. Escape do GET no HTML
+
+**Sim.** O GET fornece uma string que entra nos pares de opções. O template Django interpola `cod` em atributo entre aspas e `label` no conteúdo, com o autoescape padrão. (`app/core/views.py:695,731-734`, `app/config/settings/base.py:71-87`, `app/templates/core/log_auditoria.html:26`)
+
+Por exemplo, um verbo contendo `<`, `>` e `"` será apresentado como texto escapado. Execução de teste específico de escape: **[nao verificado]**. [nao verificado]
+
+## 5. Outras telas, exports e APIs
+
+Localizei uma única rota para o seletor geral da auditoria, utilizada também pelos atalhos de relatórios, configuração e navegação. (`app/core/urls.py:32`, `app/templates/relatorios/index.html:237`, `app/templates/core/config/hub.html:16`, `app/templates/base.html:210`)
+
+Existem outras projeções da trilha:
+
+- API de histórico da mensageria combina eventos de estado da auditoria com followups e carimbos de perguntas. (`app/api/urls.py:57`, `app/api/views_mensageria.py:2208-2215`, `app/chamados/services/historico.py:80-117`)
+- Fotografia E4B inclui os registros da auditoria dos objetos fotografados. (`app/chamados/services/foto_e4b.py:258-262,321-334`)
+- Censo das portas conta verbos exclusivos associados ao uso humano. (`app/core/portas_da_tela.py:176-184`)
+
+Não localizei outro catálogo geral concorrente de ações da auditoria. A existência de consumidores externos à cópia é **[nao verificado]**.
+
+## 6. RED e mutantes
+
+O placar fornecido é coerente com os mecanismos de falha dos testes. [nao verificado]
+
+| Execução | Falhas em x_4 | Motivo previsto pelo código |
+|---|---|---|
+| Controle | 0 | Os cinco contratos passam. `x_4_placar.txt:1` |
+| RED | T1, T3, T4 | A lista fixa omite verbos livres e o verbo ausente pedido no GET. `app/core/tests/test_auditoria_seletor_de_acao.py:34,47,56` |
+| M1 | T1, T3, T4 | Restaura diretamente o comportamento da base. Mesmas asserções do RED. `app/core/tests/test_auditoria_seletor_de_acao.py:34,47,56` |
+| M2 | T1, T3 | A ordenação implícita por `criado_em` interfere no `DISTINCT`. A fixture garante instantes diferentes, fazendo falhar a contagem unitária da opção. `app/core/models.py:312`, `app/core/tests/test_auditoria_seletor_de_acao.py:19-25,34-35,47-48` |
+| M3 | T4 | Retira a inclusão do verbo solicitado quando ausente da trilha. `app/core/tests/test_auditoria_seletor_de_acao.py:55-57` |
+| M4 | T2, T3 | Troca `Criacao` por `criar`. T3 também exige o par com o rótulo original. `app/core/tests/test_auditoria_seletor_de_acao.py:41-43,52` |
+| M5 | T5 | Retira a guarda de permissão e viola o redirecionamento esperado. `app/core/views.py:684-685`, `app/core/tests/test_auditoria_seletor_de_acao.py:61-64` |
+
+O placar identifica exatamente os testes esperados para cada mutação (`x_4_placar.txt:2-7`). Os tracebacks e a asserção efetivamente atingida em cada execução são **[nao verificado]**. [nao verificado]
+
+### Classes de reprovação
+
+| Classe | Resultado |
+|---|---|
+| Segundo juiz | A permissão continua delegada a `tem_acao`. `app/core/views.py:684`, `app/colaboradores/mixins.py:322-331` |
+| Segundo escritor fora da porta | As alterações da view são de leitura. Os eventos da fixture passam por `evento`. `app/core/views.py:728-734`, `app/core/tests/test_auditoria_seletor_de_acao.py:19-26` |
+| Relógio fora da borda | A nova implementação dispensa leitura do relógio. A fixture usa o instante já gravado para garantir diferença temporal. `app/core/views.py:728-734`, `app/core/tests/test_auditoria_seletor_de_acao.py:23-25` |
+| Derivação paralela | Os verbos vêm da trilha e os rótulos de `ACOES`. `app/core/views.py:729,733-734` |
+| Selo sem mordida | RED e cinco mutantes mortos segundo o placar fornecido. `x_4_placar.txt:2-7` |
+| Campo com dois significados | A ambiguidade introduzida pelo valor vazio está na FILA 1. `app/core/views.py:695,734`, `app/templates/core/log_auditoria.html:24-26` |
+
+## Veredito
+
+A volta fornecida registra **20.999 testes, zero vermelhos e ruff 0**, no hash solicitado. (`x_5_volta.txt:1`) [nao verificado]
+
+A implementação atende D1–D4. Permanecem dois itens de fila, sem bloqueio demonstrado pelos critérios da obra. Os filtros, a guarda e o limite de 500 permanecem presentes no código. (`app/core/views.py:684-734`)
+
+A certificação do hash diretamente pelo Git é **[nao verificado]**, pois a cópia disponibilizada não contém o repositório Git. A comparação com a main foi feita pelo diff fornecido em `x_7_delta.patch`.
 
 ## 20/12 06:50 · sessao 7e9f3523cc1f · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
@@ -1935,149 +2071,4 @@ escritores: `app/escala/folgas.py:564-569`, `app/ponto/portas/celula.py:345-356,
 
 perguntas de lei: 0 (L-128, anexo x_2:101-103).
 
-## 20/12 06:06 · sessao 44b66752a01b · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 7 | proximo: corrigir a busca no navegador e resolver a regressao de termos curtos | onde: app/templates/colaboradores/partials/painel_situacional.html:57
-
-## 1. Mesmo conjunto, ordem e paginação
-
-**No servidor, sim, enquanto o recorte e os dados permanecerem estáveis.** As duas portas usam `colaboradores_em_operacao`, `filtrar_recorte` e ordenação por `nome, pk`. A plataforma passa pelo mesmo predicado. O período altera a janela das informações apresentadas. (`app/colaboradores/views.py:2758-2759,2814-2836,2935-2956`, `app/colaboradores/services/situacional.py:39-66,171-179`).
-
-**BLOQUEIA 1 — segundo juiz da busca no navegador.**
-
-O servidor encontra os 131 colaboradores do teste com `q=silva jose`. O JavaScript exige que `silva jose` seja um trecho literal de `data-nome`, que contém o nome original em minúsculas. Reprova os 131, inclusive após a chegada dos lotes. O resultado entregue pelo servidor fica invisível ao usuário. (`app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:55-58,113-114`, `app/templates/colaboradores/partials/_ps_linha.html:1`, `app/templates/colaboradores/partials/painel_situacional.html:46-58,117-122,129-143`).
-
-**FILA 1 — o recorte pode mudar entre lotes.**
-
-Contraexemplo: abrir a tela sem `praca_id`, com preferência gravada A, e mudar a preferência para B em outra aba antes do lote de offset 30. A sentinela não transporta a praça efetiva, e o lote consulta novamente a preferência. Entrega as linhas de B a partir da posição 30. (`app/colaboradores/views.py:2733-2737,2886-2892,2922-2923`, `app/templates/colaboradores/partials/painel_situacional.html:306`).
-
-Uma inclusão ou exclusão antes da posição 30 também pode provocar repetição ou salto. A data de operação é recalculada por requisição, inclusive independentemente do `agora` capturado pela view. A garantia de continuidade não atravessa uma mudança de dia ou de universo. (`app/colaboradores/queries.py:62-65`, `app/colaboradores/views.py:2748,2927,2947-2963`).
-
-Ocorrência em produção [nao verificado].
-
-## 2. Aviso dos cortados e rollout
-
-A antecipação dos filtros não modifica o aviso dos cortados. Ele continua consultando separadamente todos os ativos da empresa selecionada sem vínculo vigente, independentemente da praça e da busca. O aviso de empresa fora do rollout é calculado antes de `filtrar_recorte`. (`app/colaboradores/views.py:2740-2746,2759-2782`).
-
-Por exemplo, um colaborador sem escala da praça B continua aparecendo no aviso quando a praça A está selecionada. Essa semântica já existia no código anterior apresentado em `x_7_delta.patch`. (`app/colaboradores/views.py:2773-2782`, `app/templates/colaboradores/partials/painel_situacional.html:3-12`).
-
-## 3. Topo, próximo offset e restantes
-
-No caminho filtrado, os três valores do servidor são coerentes sob dados estáveis. `total_ativos` e `total_linhas` resultam das mesmas linhas materializadas, e os lotes contam o queryset ou os IDs recortados por plataforma. (`app/colaboradores/services/situacional.py:212-237`, `app/colaboradores/views.py:2835-2859,2947-2963`).
-
-**FILA 2 — o total lavrado controla a paginação viva.**
-
-Contraexemplo: placar lavrado com 30 colaboradores. Um novo colaborador entra em operação antes da próxima lavratura. A tela recebe 30 linhas e nenhuma sentinela. O colaborador excedente não será carregado. (`app/colaboradores/views.py:2819-2829,2856-2859`).
-
-Existe produtor cadastrado a cada cinco minutos, com `--apply`. Sua execução efetiva em produção [nao verificado]. (`app/config/crons.py:405-410`, `app/core/management/commands/lavrar_placar_situacional.py:105-106`).
-
-**FILA 3 — contadores de plataforma cobrem apenas a primeira página no caminho do placar.**
-
-Com 131 colaboradores usando `app`, a tela coberta pode apresentar total 131 e cartão APP 30. `by_plat` vem da montagem das primeiras 30 pessoas e alimenta diretamente os cartões. O caminho filtrado calcula sobre todas as linhas. (`app/colaboradores/views.py:2820-2835,2689-2696`, `app/colaboradores/services/situacional.py:225-228`).
-
-**FILA 4 — plataforma possui dois significados.**
-
-Um colaborador com device `apk` e token mais recente `app` passa pelo recorte HTTP `plataforma=apk`, mas aparece como `app` na linha e nos contadores. O filtro de plataforma do navegador lê a plataforma exibida. (`app/colaboradores/services/situacional.py:39-44,185,228`, `app/colaboradores/views.py:3196-3209`, `app/templates/colaboradores/partials/painel_situacional.html:56`).
-
-Além disso, dois devices ativos com o mesmo `ultimo_login` e plataformas diferentes deixam indeterminada a escolha do primeiro device. (`app/colaboradores/services/situacional.py:29-36`).
-
-**FILA 5 — total do paginador pode ficar desatualizado no navegador.**
-
-Contraexemplo: carregar um universo de 131 e depois filtrar para 60. O script que atribui `__psTotalServidor` é protegido por `__pfWired`, que impede sua execução numa nova renderização. O paginador pode continuar anunciando 131 enquanto carrega as 60 linhas. (`app/templates/colaboradores/partials/painel_situacional.html:23-25,96,149-152,180-184,217`).
-
-## 4. Quem escreve e lê os parâmetros
-
-| Parâmetro | Escritor e leitor |
-|---|---|
-| `empresa_id` | Select, serialização do formulário e ambas as views. `painel_situacional.html:238-242,172`, `views.py:2738,2924` |
-| `praca_id` | Select e JS, incluindo valor vazio explícito. A tela grava `situacional_praca`; ambas consultam a preferência quando o parâmetro está ausente. `painel_situacional.html:244-248,174`, `views.py:2733-2737,2922-2923`, `models.py:205-216` |
-| `q` | A URL alimenta ambas as views. O campo visível tem `id="ps-q"`, mas carece de `name="q"`. A busca digitada é aplicada localmente. `views.py:2739,2925`, `painel_situacional.html:46-57,250-251` | [nao verificado]
-| `plataforma` | Ambas as views recebem o parâmetro HTTP. Os cartões escrevem `st.plats` em localStorage e filtram por `data-plat`. `views.py:2730,2921`, `painel_situacional.html:26-28,56,209-213` |
-| `periodo` | Select e ambas as views, com default `7d`. `painel_situacional.html:233-237`, `views.py:2729,2748-2754,2920,2927-2933` |
-
-Caminhos nesta tabela relativos a `app/colaboradores/` para Python e `app/templates/colaboradores/partials/` para HTML.
-
-**O pedido dos lotes não transporta todos os filtros efetivos.** Transporta os parâmetros do GET original, removendo somente `offset`. A busca digitada e a plataforma escolhida pelos cartões ficam no navegador. A praça derivada da preferência pode ficar ausente da URL. São manifestações do BLOQUEIA 1 e das FILAS 1 e 4. (`app/colaboradores/views.py:2886-2892`, `app/templates/colaboradores/partials/painel_situacional.html:172-174,250-251,306`, `app/templates/colaboradores/partials/_ps_lote.html:12`).
-
-## 5. Outros leitores
-
-Na cópia examinada, os dois leitores HTTP do recorte SQL são `painel_situacional` e `painel_situacional_linhas`. O lavrador monta o universo global e o agrupa por empresa. (`app/colaboradores/views.py:2759,2936`, `app/core/management/commands/lavrar_placar_situacional.py:54-61`).
-
-O serviço de chamados possui empresa, praça e busca sobre `ChamadoColaborador`, pertencente a outro painel. O atualizador de células do situacional consulta um colaborador por PK. (`app/chamados/services/painel.py:96-130`, `app/colaboradores/painel_cell.py:74-81`).
-
-A duplicação comprovada da busca do situacional está no JavaScript, conforme BLOQUEIA 1.
-
-## 6. Entradas inválidas
-
-| Entrada | Resultado das portas |
-|---|---|
-| `empresa_id=abc` | Ambas ignoram o filtro. |
-| `praca_id=abc` | Ambas ignoram o filtro SQL. A tela persiste `abc`. |
-| `empresa_id=١` | Ambas convertem para ID 1. |
-| `q=++` (dois espaços codificados) | Ambas fazem `strip()` e deixam o universo sem filtro de busca. |
-
-(`app/colaboradores/services/situacional.py:20-26`, `app/colaboradores/views.py:2733-2744,2922-2936`).
-
-**FILA 6 — `isdigit()` aceita caracteres que `int()` rejeita.**
-
-`praca_id=²` provoca `ValueError` nas duas portas. A tela grava esse valor antes da conversão, de modo que um GET posterior sem praça explícita volta a encontrar o valor inválido. O lote não escreve a preferência. Situação equivalente de conversão ocorre para `empresa_id=²`. (`app/colaboradores/views.py:2734-2744,2922-2936`, `app/colaboradores/services/situacional.py:20-23`, `app/colaboradores/models.py:212-216`).
-
-Status HTTP observado em produção [nao verificado].
-
-## 7. RED, mutantes e volta
-
-O controle passou com 76 testes. O RED e os seis mutantes registraram falhas. A volta informa 20.979 testes, zero vermelhos e Ruff zero. (`x_4_placar.txt:1-8`, `x_5_volta.txt:1`). [nao verificado]
-
-| Execução | Conferência da mordida |
-|---|---|
-| RED | Compatível com a busca manual, pela falha do censo, nome sem acento, CPF mascarado e composição. `x_4_placar.txt:2`, `app/core/tests/test_contract_busca.py:69-74`, `app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:103-117` |
-| M1 | Falham matrícula, nome e censo, entre outros. O retorno literal dos três `icontains` preservaria a busca por matrícula. A alteração exata [nao verificado]. `x_4_placar.txt:3` |
-| M2 | Falha a composição de empresa, praça e busca. Qual restrição foi retirada [nao verificado]. `x_4_placar.txt:4` |
-| M3 | Falha o teste que exige 403 e nenhuma consulta à tabela de colaboradores. Compatível com quebra da autorização. `x_4_placar.txt:5`, `app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:119-125` |
-| M4 | Falha a composição. Distinguir sua mutação da M2 [nao verificado]. `x_4_placar.txt:6` |
-| M5 | Falham gate e composição. Compatível com substituir o queryset operacional pelos resultados integrais do juiz. `x_4_placar.txt:7`, `app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:103-117` |
-| M6 | Falham CPF cru e mascarado, matrícula, nome e censo. Compatível com busca manual somente pelo nome. `x_4_placar.txt:8` |
-
-**FILA 7 — há lacunas concretas nos selos.**
-
-- O caso CPF tem um resultado. `_assert_recorte` só solicita lotes a partir de 30 resultados. Um lote que falhasse exclusivamente na busca por CPF inteiro sobreviveria a esse teste. (`app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:89-96,108-111`).
-- Os testes extraem IDs do HTML, antes da execução do segundo filtro. Portanto, aceitam o contraexemplo do BLOQUEIA 1. (`app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:76-96`).
-- O selo anterior de integração verifica presença do listener e dos atributos HTML, sem conferir quais nomes o JavaScript aprova. (`app/colaboradores/tests/test_selo_lotes_x_paginador.py:69-98`).
-
-Os diffs individuais dos mutantes e as asserções exatas que falharam [nao verificado]. O placar sozinho não certifica o motivo de cada morte.
-
-## 8. O recorte por PK
-
-O filtro é uma interseção. O queryset operacional recebido continua sendo a base, e `pk__in` restringe essa base aos resultados do juiz. O colaborador sem vínculo vigente permanece excluído. (`app/colaboradores/services/situacional.py:16-26`, `app/colaboradores/queries.py:50-65`).
-
-| Termo | Juiz e portas HTTP |
-|---|---|
-| Somente espaços | O juiz direto não encontra nome nem matrícula numérica contendo espaços. Ambas as portas removem os espaços e dispensam a busca. |
-| `col204` | O juiz consulta exclusivamente o PK 204. As portas exigem também pertencimento ao recorte operacional. |
-| CPF inteiro | Igualdade com o CPF cru ou mascarado. Ambas usam o mesmo resultado. |
-| Termo sem correspondência | Queryset vazio nas duas portas. |
-
-(`app/core/busca.py:48-76,129-149`, `app/colaboradores/models.py:302,319`, `app/colaboradores/views.py:2739,2925`, `app/colaboradores/services/situacional.py:24-26`).
-
-O limite de 20 candidatos do formatador `_colab` não se aplica ao painel, que chama diretamente `qs_colaborador`. (`app/core/busca.py:152-156`, `app/colaboradores/services/situacional.py:25`).
-
-## 9. Outras diferenças de resultado
-
-**BLOQUEIA 2 — regressão de termos curtos e conectivos.**
-
-Contraexemplo sintético: colaborador operacional chamado `ALVO DA [nome]`.
-
-- Antes, `q=da` encontrava o colaborador pelo `nome__icontains`, e o filtro JavaScript também o aprovava.
-- Agora, `palavras_do_nome('da')` devolve uma lista vazia. O juiz procura somente matrícula contendo `da`, devolvendo zero resultados para esse colaborador.
-
-O mesmo ocorre com uma única letra, como `q=a`. Essa perda ultrapassa as mudanças explicitadas na pergunta. (`x_7_delta.patch`, hunk de `views.py` a partir da antiga linha 2779, `app/core/busca.py:56,63-65,139-146`, `app/templates/colaboradores/partials/painel_situacional.html:57`).
-
-O campo promete busca por nome, CPF e matrícula. Na interação normal, o navegador consulta exclusivamente `data-nome`. A promessa de busca por CPF e matrícula continua sem cumprimento, conforme BLOQUEIA 1. (`app/templates/colaboradores/partials/painel_situacional.html:46-57,250-251`, `app/templates/colaboradores/partials/_ps_linha.html:1`).
-
-## 10. Censo
-
-**Confere.** As oito ocorrências restantes de `nome__icontains` em `views.py` estão nas linhas 46, 49, 683, 1160, 1831, 1833, 1840 e 1842. O contrato contabiliza também as ocorrências em nomes de campos relacionados. `situacional.py` utiliza `qs_colaborador` e não contém ocorrência da expressão censada. (`app/colaboradores/views.py:46,49,683,1160,1831,1833,1840,1842`, `app/core/tests/test_contract_busca.py:37-45,61`, `app/colaboradores/services/situacional.py:16-26`).
-
-A migração SQL está correta. Os dois bloqueios recaem sobre o comportamento da busca oferecido ao usuário. As sete filas cobrem condições de paginação, contadores, parâmetros inválidos e lacunas de prova, com ocorrência efetiva em produção [nao verificado].
-
-_5489 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5490 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
