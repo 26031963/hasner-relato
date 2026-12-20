@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 12:16** · publicado em **20/12/2026 12:15** (UTC-3)
+> Ultima resposta processada: **20/12/2026 12:22** · publicado em **20/12/2026 12:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 12:22 · sessao 41fb6a83e53f · - · - · origem=Ronald (tmux)
+
+**BLOQUEIA 1 confirmado, com regressão específica da m4.**
+
+- A fábrica recebe `colab` com Empresa materializada em `app/chamados/reconciliador.py:1714-1718`. Ela usa o PK recebido e carrega outras instâncias de Colaborador e Empresa pelas células, sem atualizar a instância original. `app/chamados/services/fabrica_da_celula.py:290-304`.
+- O admin pode salvar o limite de HE, pois somente o regime trabalhista é readonly. `app/colaboradores/admin.py:7-19`. O `save` delega ao ORM. `app/colaboradores/models.py:172-175`.
+- A fábrica trava Colaborador, cuja linha é distinta da Empresa. `app/chamados/models.py:3301-3306`. O UPDATE cadastral da Empresa conflita fisicamente com o `select_for_update(no_key=True)` da mesma linha empregado por `travar_entrega`. `app/folha/export.py:611-618`.
+- Com limite 0→15 confirmado durante a fábrica, o consumidor ainda usa zero, pula o atomic da HE e baixa o evento. `app/chamados/reconciliador.py:1721-1727`, `:1733-1741`.
+- A base, pelo trecho removido de x_3, carregava Colaborador sem `select_related` e chamava `decidir_eventos` imediatamente após a fábrica. A leitura lazy do limite ocorria então. `app/ponto/services/ponta_pequena.py:115-123`. Existia a janela após essa leitura, mas a m4 introduziu o descarte pela fotografia anterior à aquisição da trava.
+- Bloqueia por regressão e bug comprovável no caminho produtivo da fatia. `CLAUDE.md:162-167`. O limite decide se a ponta demanda intervenção humana, sem alterar o dinheiro. `app/colaboradores/models.py:82-89`.
+
+**Cura existente.** `_colaborador_do_evento_travado` já oferece a ordem Empresa–Colaborador, releitura conjunta, conferência da empresa e retomada quando houve transferência. `app/ponto/services/fechamento.py:2322-2343`. É usado pelo efeito financeiro serializado pós-commit. `app/ponto/services/fechamento.py:2261-2276`, `:2291-2296`.
+
+Reutilizar esse contexto no atomic separado da HE para todo colaborador presente, inclusive limite zero, antes dos atalhos de `decidir_eventos`. `app/chamados/reconciliador.py:1721-1727`, `app/ponto/services/ponta_pequena.py:49-66`, `:94-123`. Preservar o comportamento para colaborador desaparecido. A mudança de empresa exige retomar em transação própria, nunca tomar outra Empresa depois de Colaborador. `app/folha/export.py:650-665`.
+
+**RED:** estender T9 com janela de HE vigente, ponta real de nove minutos e competência aberta. Após a leitura da Empresa com limite zero, durante a fábrica, outro ator confirma o POST cadastral alterando o limite para 15. Após a conclusão da fábrica, exigir decisão `NAO`, origem sistema, nove minutos, e baixa normal. Hoje a decisão falta. A prova de limite zero estável deve continuar exigindo ausência de decisão e espelho, com a ordem de trava corrigida. `app/folha/tests/test_consumidores_competencia_paga.py:252`, `app/chamados/reconciliador.py:1721-1741`. Execução [nao verificado].
+
+**Demais sítios encontrados.**
+
+| Sítio | Situação |
+|---|---|
+| `app/ponto/management/commands/lavrar_he_pendente.py:31-38`, `app/ponto/services/he_pendente_lavrado.py:192-209` | Empresa, corte e limite anteriores aos atos individuais de revisão. |
+| `app/ponto/portas/he.py:151-167`, `:517-528`, `:549-558` | Revogação recebe limite anterior, trava Colaborador e adquire Empresa somente pela guarda antiga. |
+| `app/ponto/services/he_pendente_lavrado.py:224-230` | Publicação trava retrato, empregando Empresa e janela anteriores. |
+| `app/ponto/management/commands/recusar_ponta_pequena.py:56-64`, `:79-100`, `app/ponto/portas/he.py:379`, `:394-416` | Vigia seco utiliza Empresa e limite anteriores à trava do Colaborador e da decisão. Efeito de leitura. |
+| `app/folha/views.py:145`, `:157-158`, `:167-183` | Exportação carrega Empresa antes de travá-la e entrega a instância original ao portão. |
+| `app/ponto/portas/celula.py:255-257`, `:264-286` | Consulta competências antes de travar Empresa e Colaborador. |
+| `app/ponto/services/fechamento.py:771-791`, `:1111-1138`, `:1141` | Materializa colaboradores e Empresas antes das travas. Confirma apenas FK, usando cadastro e resultado anteriores. |
+| `app/folha/management/commands/regerar_txt_dominio.py:64-76`, `:91` | Controle correto: trava Empresa e depois carrega a instância. |
+
+Central de HE e seleção de competências são leituras sem aquisição de trava própria. `app/ponto/services/gestao_he.py:469-494`, `app/ponto/services/he_pendente_lavrado.py:330-346`. A cobrança materializa seleção e cache antes do envio, também sem trava nessa seleção. `app/chamados/services/cobranca_folha.py:62-68`, `app/chamados/views_cobrar.py:91-97`, `:116`.
+
+**Classe:** k3 e m4 compartilham a família de incoerência temporal de leitura, mas a causa concreta de k3 era a eleição TXT mediante segunda consulta de acervo. Essa causa foi curada pela materialização única. `app/folha/models.py:234-270`, `app/folha/export.py:700`, `app/folha/services/competencia_paga.py:59`. A m4 introduz a decisão cadastral anterior à trava. `app/chamados/reconciliador.py:1721`. Os arquivos dos dois resumos são distintos, portanto o gatilho literal de arquivo idêntico da PARADA 3(c) não se satisfaz. `CLAUDE.md:212-218`, anexos x_1 e x_2, primeira linha.
+
+Minha recomendação é continuar a obra com a cura da classe pelas portas existentes, condicionada à verificação dos bloqueios restantes e sem migração pela metade. `app/docs/LEIS.md:59-60`, `app/docs/BACKLOG.md:2546`, `CLAUDE.md:162-170`. Ocorrência produtiva, quantidade de colaboradores e minutos efetivamente afetados [nao verificado]. Nenhuma escrita de arquivo realizada.
 
 ## 20/12 12:16 · sessao 2e5a124de724 · O38 · construtor · origem=Code
 
@@ -1638,136 +1674,4 @@ Gravação de dinheiro errado, alteração de competência exportada e ocorrênc
 
 Nenhum arquivo foi criado, editado ou apagado. O laudo foi entregue nesta resposta.
 
-## 20/12 11:35 · sessao 24935d3db2b0 · BO-ROTULO-FILA-DO-VERIF-RF2 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED, mutantes e suite | onde: app/api/views.py:1006
-
-# r.md — BO-ROTULO-FILA-DO-VERIF-RF2 — i7
-
-Cura implementada na cópia da base `0b47af4c609db0b0a42680bb84547a47e8bc83fb`, com fotografia compartilhada para lista, rótulo e disponibilidade de correção. `app/api/views.py:1006-1018,1095-1122`.
-
-## 1. Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D1 | União das perguntas do fio com o universo da consulta do app. A eleição pelo destino também aproveita a carga. `app/chamados/services/fio.py:347-360,380` |
-| D2 | Parâmetros opcionais, consultas originais preservadas nos caminhos sem fotografia e retorno de cinco elementos. `app/chamados/services/fio.py:361-381`, `app/chamados/services/pergunta_no_app.py:45-83` |
-| D3 | O serializador recebe diretamente as instâncias compartilhadas, eliminando `perguntas_julgadas` e a substituição por PK. `app/api/views.py:1006-1018,1095` |
-| D4 | C6 em lote sobre toda a união. Correção avaliada antes da espera do rótulo. `app/chamados/services/pergunta_no_app.py:64-67`, `app/api/views.py:1095-1096,1122` |
-| D5 | Preservados o recorte do fio, a ordem, a partição e o predicado de correção. Paridade em execução [nao verificado]. `app/chamados/services/fio.py:365-381`, `app/chamados/services/pergunta_no_app.py:64-83,110`, `app/chamados/models.py:2700-2706` |
-| D6 | Alterações restritas aos quatro arquivos autorizados, conforme `git status`. `app/api/views.py:1006`, `app/chamados/services/fio.py:306`, `app/chamados/services/pergunta_no_app.py:45`, `app/api/tests/test_rotulo_da_espera_no_app.py:204` |
-
-**Limite da fotografia:** cartões O318 também possuem uma leitura por domínio de fatos para a projeção dos marcos. Essa leitura continua em `app/api/views.py:1066` e `app/chamados/services/declaracao_texto.py:612-621`. A contagem global de leituras nesses cartões está [nao verificado].
-
-## 2. RED-CERTO
-
-| Teste | Asserção e motivo esperado do RED | [nao verificado]
-|---|---|
-| T1 — resposta concorrente | O POST ocorre imediatamente após a primeira carga. O GET em curso conserva a pergunta pendente, a espera e a correção indisponível. O seguinte mostra a resposta e libera a correção. A base mistura as fotografias. `app/api/tests/test_rotulo_da_espera_no_app.py:265-309` |
-| T1 — nascimento | A reabertura administrativa real cria uma pergunta. Lista e cobrança passam a mostrá-la juntas no GET seguinte. A base pode anunciar a espera com lista vazia. `app/api/tests/test_rotulo_da_espera_no_app.py:311-335` |
-| T2 | Cada pergunta recebe um julgamento frio por GET. A reabertura real da competência produz a mudança conjunta dos três campos no GET seguinte. A base julga novamente a morta. `app/api/tests/test_rotulo_da_espera_no_app.py:337-378` |
-| T3 | Igualdade de consultas entre uma e cinco perguntas datadas, nos cenários de vivas e mortas. Também exige correção avaliada antes do rótulo. `app/api/tests/test_rotulo_da_espera_no_app.py:204-263` |
-| T4 | Fotografia coerente após pedido de correção pela porta real. `app/api/tests/test_rotulo_da_espera_no_app.py:396-417` |
-| T5 | Caracterização dos leitores tradicionais. Espera 3 consultas para o fio com container, 4 com eleição adicional pelo destino e 2 para a consulta do app. Os números são derivados por leitura da base, com medição em execução [nao verificado]. `app/api/tests/test_rotulo_da_espera_no_app.py:380-394` |
-
-### Asserção trocada em T4
-
-A asserção anterior exigia `resposta_colab == 'Confirmo.'`. Agora exige `resposta_colab == ''`, `respondida_em is None`, rótulo de espera e correção indisponível. A correção pedida antes da carga já devolveu a pergunta à fila quando a fotografia é obtida. `app/api/tests/test_rotulo_da_espera_no_app.py:396-417`.
-
-R1–R9, titular gestor e OS6 foram preservados. `app/api/tests/test_rotulo_da_espera_no_app.py:103-188,419`, `app/folha/tests/test_os6_botao_do_dia_c6.py:300-326`.
-
-## 3. LEI-AKITA
-
-- **Origem:** `app/chamados/services/fio.py:306`.
-- **Testemunha:** `app/chamados/juizes.py:936`.
-- **RED:** `app/api/tests/test_rotulo_da_espera_no_app.py:285,311,337`.
-- **Demais leitores:** `app/chamados/views.py:235`, `app/chamados/models.py:2725`, `app/chamados/services/fio.py:453,503`, `app/chamados/juizes.py:1886`, `app/colaboradores/services/ficha.py:166`, `app/api/views.py:2467`, `app/chamados/services/aviso_pendencia.py:9`, `app/chamados/services/cobranca.py:48`.
-- **Juízes novos:** 0. `app/chamados/services/pergunta_no_app.py:65-67`.
-- **Padrão:** Single Source of Truth. `app/api/views.py:1006-1010`.
-
-## 4. Comando dos testes para o Code [nao verificado]
-
-A partir de `app/`:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
-  api.tests.test_rotulo_da_espera_no_app \
-  chamados.tests.test_contract_pergunta_viva \
-  chamados.tests.test_e3_degrau_dono_e_porta \
-  folha.tests.test_os6_botao_do_dia \
-  folha.tests.test_os6_botao_do_dia_c2 \
-  folha.tests.test_os6_botao_do_dia_c3 \
-  folha.tests.test_os6_botao_do_dia_c4 \
-  folha.tests.test_os6_botao_do_dia_c5 \
-  folha.tests.test_os6_botao_do_dia_c6
-```
-
-Suite, motivos observados dos REDs e morte dos mutantes [nao verificado]. [nao verificado]
-
-## 5. Mutantes
-
-Os quatro blocos passaram individualmente por `git apply --check --recount --unidiff-zero` contra a árvore entregue.
-
-### M1 — Restaurar duas cargas
-
-Volta a consultar o app antes da carga do fio. T1 e T4 devem detectar a incoerência. `app/api/tests/test_rotulo_da_espera_no_app.py:285-335,396-417`.
-
-```diff
-diff --git a/app/api/views.py b/app/api/views.py
---- a/app/api/views.py
-+++ b/app/api/views.py
-@@ -990,0 +991 @@
-+    consulta = consulta_do_app(colab)
-@@ -1010 +1010,0 @@
--    consulta = consulta_do_app(colab, perguntas_carregadas=perguntas_carregadas)
-```
-
-### M2 — Julgar a morta novamente
-
-Descarta o memo das perguntas julgadas mortas, provocando novo julgamento frio quando a correção ou a espera as consulta. T2 e T3 devem falhar. `app/api/tests/test_rotulo_da_espera_no_app.py:252-263,337-378`.
-
-```diff
-diff --git a/app/chamados/services/pergunta_no_app.py b/app/chamados/services/pergunta_no_app.py
---- a/app/chamados/services/pergunta_no_app.py
-+++ b/app/chamados/services/pergunta_no_app.py
-@@ -66,0 +67,3 @@
-+    for p in perguntas:
-+        if p not in vivas:
-+            p.__dict__.pop('_pv_memo', None)
-```
-
-### M3 — Retirar as perguntas de disputa não eleita
-
-Suprime a inclusão do universo do app na união. R9 deve falhar pela ausência da pergunta não eleita no payload. `app/api/tests/test_rotulo_da_espera_no_app.py:179-188`.
-
-```diff
-diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -348 +347,0 @@
--        _alvo_q |= Q(disputa__colaborador_id=colaborador_id) & PerguntaDisputa.q_vivas()
-```
-
-### M4 — Retirar as mortas da eleita
-
-Aplica indevidamente o pré-filtro de vitalidade ao universo completo do fio. R6 deve falhar porque a morta excluída pelo SQL deixa de passar pelo C6. `app/api/tests/test_rotulo_da_espera_no_app.py:144-157`.
-
-```diff
-diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -347,0 +348 @@
-+        _alvo_q &= PerguntaDisputa.q_vivas()
-```
-
-## 6. Verificação local e entrega
-
-- `python3 -m py_compile`: código de saída 0 nos quatro arquivos alterados, com cache direcionado ao diretório temporário e removido em seguida.
-- `git diff --check`: código de saída 0.
-- `git status`: somente os quatro arquivos autorizados.
-- Busca por bytecode em `app/api/` e `app/chamados/`: resultado vazio.
-- Desvio de procedimento: houve janelas de leitura ligeiramente superiores à dieta, inclusive `app/api/views.py:1041-1170` e `app/chamados/services/fio.py:220-350`. Uma chamada auxiliar que importava apenas `sys` também ocorreu sem a variável de ambiente solicitada.
-
-**Construção entregue. Certificação pelo Code e pelo opus verificador pendente** [nao verificado].
-
-_5612 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5613 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

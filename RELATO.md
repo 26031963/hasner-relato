@@ -1372,6 +1372,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 12:17 PRE-APROVADO (a): cancelado na pista3 o job 1220120048_b6860595 (diag_j1b, da propria sessao); a causa ja foi confirmada no codigo e a j2 a cura
 - 12:17 superado Q-VIVAS-LEITORES-SEM-JUIZ diag_j1b/r.rc (12:17 rc=3): diagnostico dispensado pela j2
 - 12:17 vaga 1 do construtor livre sem obra pronta: ORFAS-FILA (itens 2 e 3) e COBPARC (teste 6bc7ceed3 no ja12) ja fechadas; as proximas dependem de medida na sombra (sonda_45, roda_hj068_b, roda_o261) ou do pouso da cj4 e da INTERVALO
+- 12:18 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: laco_m4 (compara os laudos k3 e m4, confere os 3 bloqueios e lista os sitios da classe) -> Codex
+- 12:15 colhido COMPETENCIA-PAGA-UM-JUIZ verif_m4/r.rc (12:15 rc=0): bloqueia 3, fila 7; os tres usam cadastro lido antes da trava (limite de HE, empresa do colaborador, dia de corte); o verificador anterior tambem bloqueou, entao a leitura compara antes de construtor novo
+- 12:18 DESPACHO O38: commit dz3 (afcf9e23b), recorte_dz3 com M1 a M6, volta_dz3 e verif_dz3 -> pistas e Codex, em cadeia
+- 12:16 colhido O38 construtor_dz3c/r.rc (12:16 rc=0): os tres dubles seguem o contrato da unidade de plantio; diff lido, so os tres arquivos e nenhuma assercao mudada
+- 12:19 DESPACHO ORFAS-VOLTOU: entrada_2012 (repete a medida de 18/12 em leitura, mede os nascimentos depois da fatia 2 e decide a proxima fatia) -> Codex
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -15795,6 +15800,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 12:18:45 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a3e5c91db8 (315 car., na trilha privada)
 
 **20/12 12:08:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:884482bed1 (455 car., na trilha privada)
 
