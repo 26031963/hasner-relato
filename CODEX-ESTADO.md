@@ -1,7 +1,898 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:02** · publicado em **20/12/2026 18:01** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:03** · publicado em **20/12/2026 18:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:03 · sessao 6ef462c2e300 · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code confirmar o hash do ar e executar RED-CERTO | onde: app/chamados/templatetags/chamados_tags.py:12
+
+### D1 — Cura na origem
+
+Extraí os dois seletores para `chamados.services.reabrir_questionario`, módulo inexistente na base. A comparação por AST confirmou que ambos conservaram integralmente seus corpos.
+
+O anúncio, a recobrança e a releitura sob a trava consultam esse mesmo módulo.
+
+- `app/chamados/services/reabrir_questionario.py:8,24`
+- `app/chamados/templatetags/chamados_tags.py:259,268`
+- `app/chamados/services/acoes_disputa.py:118`
+- `app/chamados/services/disputa_emissao.py:2008`
+
+### D2 — Censo
+
+O hash literal `52c5cb23938` não está disponível na cópia. Usei a referência local `main`, `52c5cb239f`, e o ancestral comum `90bcd7bdb`. Ambas as comparações encontraram os mesmos três imports problemáticos. A correspondência com o hash efetivamente publicado permanece [nao verificado].
+
+| Import na base ed8173d1d | Símbolo ausente | Cura |
+|---|---|---|
+| `chamados_tags.py:258` | `respostas_que_o_reabrir_retira` | `chamados_tags.py:259` |
+| `chamados_tags.py:265` | `pendentes_a_cobrar` | `chamados_tags.py:268` |
+| `disputa_emissao.py:2007` | `pendentes_a_cobrar` | `disputa_emissao.py:2008` |
+
+Os três sítios foram tratados.
+
+### D3 — RED e mutante
+
+Novo teste `test_RED_tags_novas_com_acoes_disputa_do_worker_antigo`, em `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:131`.
+
+O teste simula a superfície de símbolos do serviço antigo em `sys.modules`, carrega as tags novas e verifica HTTP 200 e os campos `disputa_anunciada` e `corrigiveis_anunciadas` no modal e no detalhe, com contagens 1 e 0. O relógio está congelado pela classe (`:97,134-167`). [nao verificado]
+
+**Mutante:** substituir a linha `app/chamados/templatetags/chamados_tags.py:12`
+
+```python
+from chamados.services import reabrir_questionario
+```
+
+por
+
+```python
+from chamados.services import acoes_disputa as reabrir_questionario
+```
+
+Mordida esperada no HTTP por `AttributeError` no acesso a `pendentes_a_cobrar` (`chamados_tags.py:268`).
+
+### D4 — Preservação do contrato
+
+As asserções existentes foram preservadas. Três testes tiveram seus pontos de instrumentação atualizados para acompanhar a extração dos seletores (`test_e4c_f5_voltaC3_reabrir.py:117`, `test_reabrir_cobra_so_a_pendente.py:439,460`, `test_saida_noturna_c45_sem_banco.py:345-373`). [nao verificado]
+
+### Provas locais
+
+| Prova | Resultado |
+|---|---|
+| RED isolado sobre ed8173d1d | `ImportError` em `pendentes_a_cobrar` |
+| Controle isolado após cura | Passou nos estados respondida, mista e pendente, com contagem anunciada igual à releitura | [nao verificado]
+| Mutante isolado | `AttributeError` no símbolo ausente |
+| `py_compile` | 8 arquivos compilados, sem gravação de bytecode |
+| `git diff --check` | Passou | [nao verificado]
+
+Os ensaios isolados exercitaram os corpos reais em memória (`chamados_tags.py:252-278`, `acoes_disputa.py:106-118`, `reabrir_questionario.py:8-36`).
+
+**except/fallback novos no diff: 0, esperado 0**
+
+### Pendências de certificação
+
+- RED-CERTO via HTTP e suíte completa [nao verificado]. [nao verificado]
+- O teste sem banco parou na importação de `django.template` (`test_saida_noturna_c45_sem_banco.py:10`). [nao verificado]
+- Mordida do congelamento da recobrança da rq7 [nao verificado] (`test_recobrar_questionario.py:42,96`).
+
+LEI-AKITA: origem=app/chamados/templatetags/chamados_tags.py:265 (base), testemunha=app/chamados/services/reabrir_questionario.py:8,24, RED=chamados.tests.test_e4d_contrato_rota_b_deploy:131, quem-mais-le=censo D2, juizes novos=0, padrao=juiz unico.
+
+## 20/12 18:03 · sessao 1f0434e8319c · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 2 | proximo: corrigir a entrega ao DP, a revalidacao da C14 e o custo dos leitores | onde: app/chamados/services/fabrica_da_celula.py:386
+
+## 1. Achados bloqueantes
+
+### B1 — BLOQUEIA — Pauta com informação falsa
+
+Contraexemplo: desligado em 06/10, vínculo vigente em 07/10 e batida apurável em 07/10.
+
+- A lavra inclui corretamente o dia e o juiz responde CADASTRO. `app/escala/services/previsto_cego.py:152-160`
+- A C14 apresenta corretamente o motivo posterior ao desligamento. `app/escala/services/cadastro_realidade.py:757-760`
+- A pauta afirma que nenhum vínculo cobre esse dia, embora exista vínculo. `app/chamados/services/fabrica_da_celula.py:308-311,392`
+
+O próprio cenário de T4 admite essa falsidade, porque verifica a existência da pauta e seu prazo, sem conferir seu texto. `app/escala/tests/test_o143_batida_sem_vinculo.py:240-250,283-318`
+
+Há uma segunda manifestação na tela. O agrupador da C14 conserva o rótulo “Batida sem vínculo”, apresentado no tooltip, mesmo quando todas as ocorrências têm vínculo. `app/escala/services/cadastro_realidade.py:136,1263`; `app/templates/escala/cadastro_x_realidade.html:20`
+
+**É bloqueio desta fatia.** A ampliação introduz um quadro produtivo em que a entrega obrigatória comunica ao DP um diagnóstico falso. A D6 exclui a fábrica da construção autorizada, portanto a correção exige ajustar esse recorte. `app/escala/management/commands/lavrar_previsto_cego.py:75-83`; `CLAUDE.md:162-169`
+
+O dado fornecido registra 25 dias posteriores com vínculo nas competências 10 e 11. Quantos receberiam a pauta falsa, considerando pautas preexistentes, [nao verificado].
+
+### B2 — BLOQUEIA — Pauta preexistente pode impedir a entrega com prazo
+
+Contraexemplo:
+
+1. Enquanto ativo, o colaborador tem um dia passado sem turno e recebe uma pauta cadastral sem prazo pela fábrica. `app/chamados/services/fabrica_da_celula.py:203-207,370`
+2. O desligamento é efetivado e existe batida posterior. `app/colaboradores/services/desligamento.py:230-232`; `app/escala/services/previsto_cego.py:139-160`
+3. A O143 tenta entregar a nova ocorrência com prazo. `app/escala/management/commands/lavrar_previsto_cego.py:80-83`
+4. A pauta antiga viva impede a entrega. Nenhum prazo é acrescentado à pauta existente. `app/chamados/services/fabrica_da_celula.py:333-349,382-397`
+
+O produtor da pauta sem prazo existe em produção, e o campo `prazo` admite nulo. `app/chamados/services/fabrica_da_celula.py:206`; `app/pautas/models.py:90`
+
+A guarda antiga está selada para ocorrências ordinárias pelo teste que exige conservar as pautas dos dois textos. A nova obrigação precisa contemplar o fato posterior, preservando a idempotência da porta. `app/escala/tests/test_o143_batida_sem_vinculo.py:178-192`
+
+T8 cobre duas lavras começando sem pauta preexistente. O quadro acima continua descoberto. `app/escala/tests/test_o143_batida_sem_vinculo.py:386-397`
+
+### B3 — BLOQUEIA — C14 promovida a posterior pode sobreviver à retração
+
+Contraexemplo concreto:
+
+1. Pessoa ativa, sem vínculo, com batida em 07/10. A lavra grava C14 ordinária, sem `data_desligamento`. `app/escala/services/previsto_cego.py:162-168`
+2. O DP efetiva desligamento retroativo em 06/10. `app/colaboradores/services/desligamento.py:57-103,230-232`
+3. Antes da próxima lavra, a lista transforma a assinatura em posterior ao desligamento, acrescentando a data e o detalhe somente ao dicionário da resposta. `app/escala/services/cadastro_realidade.py:1357-1360`
+4. O DP retrata a única batida pela porta existente. `app/ponto/views.py:3450-3460`; `app/ponto/services/retratar_humano.py:159-195`
+5. Na próxima leitura, a assinatura volta a nascer da lavra ordinária, sem `data_desligamento`. O carregador deixa de fornecer o fato posterior. Como ainda inexiste vínculo, a condição de retirada é falsa e a C14 permanece. `app/escala/services/cadastro_realidade.py:800-807,1355-1366`
+
+A lista volta a apresentar uma ocorrência sem batida apurável. T6 cobre a retração de uma C14 originalmente lavrada como posterior, deixando descoberta a transição acima. `app/escala/tests/test_o143_batida_sem_vinculo.py:353-366`
+
+### B4 — BLOQUEIA — O fato posterior usa horizontes temporais diferentes
+
+A lavra nominal consulta batidas com `ate=agora`. O carregador unitário consulta `dia_das_batidas` sem esse limite. O `agora` recebido por `InsumosDoDono` não chega à nova leitura. `app/escala/services/previsto_cego.py:149`; `app/ponto/supra_juiz.py:233-239`; `app/ponto/management/commands/e6_oraculo.py:186-199`
+
+Contraexemplo:
+
+- Enquanto ativo, o colaborador registra uma batida às 08h e tem regularização externa confirmada para outra batida às 16h do mesmo dia.
+- Às 09h, efetiva-se desligamento retroativo ao dia anterior. A lavra inclui a batida das 08h.
+- Às 10h, retrata-se essa batida. A medida nominal exclui a das 16h pelo horizonte temporal. O carregador da lista encontra a das 16h e conserva a C14.
+
+Existe produtor para o cenário. A regularização externa aceita data e hora, materializa o timestamp informado e utiliza `registrar_batida`, cujo caminho de gravação admite esse instante. `app/chamados/views_regularizacao.py:91-134,220-221`; `app/chamados/services/regularizacao_ext.py:61-73`; `app/ponto/registro_batida.py:171-230`
+
+A diferença entre os horizontes está explícita na autoridade de carga. `app/ponto/turnos.py:3027-3053,3158-3160,3380-3383`
+
+A ocorrência desse quadro na frota está [nao verificado]. O defeito de composição temporal é demonstrável pelo código.
+
+### B5 — BLOQUEIA — D5 cumprida na medida nominal, violada nas novas leituras por dia
+
+O carregador unitário acrescenta consulta ao colaborador em todo dia com vínculo. Para o desligado posterior, acrescenta ainda a consulta de existência de batida e a carga histórica usada para atribuir seu dia. `app/ponto/supra_juiz.py:203-211,226-239`; `app/escala/services/leitor_celula.py:44-54`
+
+A lista utiliza esse carregador em cada chave `(colaborador, dia)`. Seu cache evita repetir a pergunta do mesmo dia, mas dias distintos repetem as consultas. `app/escala/services/cadastro_realidade.py:1319-1325,1351-1357`
+
+O selo de D5 mede `medir()`. A construção da lista por `lista()` ficou fora da comparação de consultas. O acréscimo de consultas individuais viola a cláusula literal da D5. `app/escala/tests/test_o143_batida_sem_vinculo.py:523-563`
+
+## 2. Decisões D1–D7
+
+| Decisão | Parecer |
+|---|---|
+| D1 | Cumprida na lavra nominal. Inclui desligados efetivados, inclusive isentos e de empresa inativa, pela batida atribuída a dia estritamente posterior. `app/escala/services/previsto_cego.py:139-160,179-185` |
+| D2 | Cumprida quanto à seleção da competência e à preservação direta do acervo. O ramo posterior utiliza as três competências, independentemente de entrega ou tranca. `app/escala/services/previsto_cego.py:130-167`; `app/escala/tests/test_o143_batida_sem_vinculo.py:320-351` |
+| D3 | Cumprida na autoridade do dono. Há divergência na alimentação temporal, B4. `app/ponto/management/commands/e6_oraculo.py:101-115`; `app/ponto/supra_juiz.py:226-244` |
+| D4 | Parcial. Funciona para a C14 posterior originalmente lavrada, inclusive com vínculo. Falha nas transições de B3 e B4. `app/escala/services/cadastro_realidade.py:1355-1366` |
+| D5 | Cumprida no ramo nominal selado. Falha nas novas consultas individuais, B5. `app/ponto/supra_juiz.py:203-244`; `app/escala/tests/test_o143_batida_sem_vinculo.py:544-563` |
+| D6 | O diff fornecido respeita os arquivos de produção autorizados e adapta os dois dublês. A fábrica excluída apresenta os impedimentos B1 e B2. `app/chamados/services/fabrica_da_celula.py:386-397` |
+| D7 | Cumprida. O desligado do teste antigo carece de data de demissão, portanto continua excluído. As asserções existentes foram preservadas. `app/escala/tests/test_o143_batida_sem_vinculo.py:220-235` |
+
+Para quem segue ativo, em férias ou com desligamento apenas agendado, a seleção ordinária conserva as guardas e o juiz recebe os insumos anteriores. Muda o custo da leitura unitária quando existe vínculo. `app/escala/services/previsto_cego.py:137-138,162-168`; `app/colaboradores/services/desligamento.py:27-41,94-101`; `app/ponto/supra_juiz.py:203-211`
+
+## 3. Contrato dos campos
+
+| Campo | Escritor e leitor | Significado |
+|---|---|---|
+| `data_desligamento_com_batida` | `_insumos_do_vinculo` escreve. `dono_da_divergencia` e `um_dono_por_dia` leem. `app/ponto/supra_juiz.py:239`; `app/ponto/management/commands/e6_oraculo.py:101`; `app/escala/services/cadastro_realidade.py:1357` | Data de demissão, tipo `date`, presente quando existe fato atribuído a dia posterior. |
+| `data_desligamento` | Medida nominal escreve no item. O comando grava o snapshot. A lista lê e atualiza a assinatura em memória. `app/escala/services/previsto_cego.py:159-160`; `app/escala/management/commands/lavrar_previsto_cego.py:49-53`; `app/escala/services/cadastro_realidade.py:800-807,1359` | A mesma data, serializada em ISO. |
+| `dono` | Juiz responde, lavra grava, lista converte em `dono_do_dia` e reconsulta o juiz. `app/ponto/management/commands/e6_oraculo.py:101-115`; `app/escala/services/previsto_cego.py:158-160`; `app/escala/services/cadastro_realidade.py:803,1353-1366,1211-1219` | Responsabilidade pela divergência daquele dia. |
+| `detalhe` | `_detalhe_c14` produz, lista atualiza, HTML e PDF leem. `app/escala/services/cadastro_realidade.py:757-760,1360,1461-1465`; `app/templates/escala/cadastro_x_realidade.html:31` | Descrição da ocorrência, com as duas datas quando posterior. |
+| `o_que_se_repete` | A composição da lista escreve. HTML e PDF leem. `app/escala/services/cadastro_realidade.py:1212-1219,1461`; `app/templates/escala/cadastro_x_realidade.html:31` | Rótulo da assinatura. O agrupador conserva o rótulo antigo, B1. |
+
+O dia relevante é o atribuído pelo turno, com dia civil local para a marca sem turno reclamante. A demissão é uma data civil e a comparação é exclusiva (`dia > data_demissao`). O último turno iniciado no dia da demissão fica fora. `app/ponto/turnos.py:3027-3053,3105-3114`; `app/escala/services/previsto_cego.py:156`
+
+O significado dos campos é compatível. A inconsistência comprovada está no horizonte temporal do fato e na revalidação de assinaturas antigas, B3 e B4. `app/ponto/supra_juiz.py:226-244`; `app/escala/services/cadastro_realidade.py:1355-1366`
+
+## 4. Os dois caminhos de pós-demissão
+
+Com fotografia idêntica do colaborador e das batidas, os predicados têm a seguinte equivalência:
+
+| Quadro | `_fora(...).apos_demissao` | Ramo nominal |
+|---|---|---|
+| Desligado, dia posterior, com ata | Verdadeiro | Verdadeiro |
+| Desligado, dia posterior, sem veredito ou sem célula | Verdadeiro | Verdadeiro |
+| Dia igual à demissão | Falso | Falso |
+| Demissão agendada, pessoa ativa | Falso | Falso |
+| Readmitido/reativado | Falso | Falso |
+| Desligado sem data | Falso | Falso |
+
+Fontes: `app/escala/services/leitor_celula.py:29-32,38-67`; `app/ponto/supra_juiz.py:226-232`; `app/colaboradores/services/desligamento.py:315-326`.
+
+Embora `_fora` diferencie CURA e DP pela existência de batida após a meia-noite civil, ambas as classes respondem verdadeiro a `apos_demissao`. A ata interfere na borda da demissão e da admissão. O fato específico exigido pela O50 depende depois do mapa de dias atribuídos. `app/escala/services/leitor_celula.py:29-32,51-65`; `app/ponto/supra_juiz.py:233-239`
+
+**A classe 8 foi curada quanto à autoridade do dono.** Os dois consumidores chamam `dono_da_divergencia`, que recebe o novo insumo e responde CADASTRO. A duplicação do predicado de pós-demissão permanece, mas a divergência concreta encontrada decorre do horizonte da batida, B4. `app/escala/services/previsto_cego.py:158`; `app/ponto/management/commands/e6_oraculo.py:101-115,186-199`; `app/escala/services/cadastro_realidade.py:1353`
+
+## 5. Censo dos chamadores
+
+| Chamador produtivo | Efeito |
+|---|---|
+| Cartório, dois ramos | Usa `cadastro_do_dia` com default `para_dono=False`; classificação e protestos conservados. `app/ponto/services/cartorio.py:1336,1392-1394` |
+| `emitir_furo_retroativo` | Mesma classificação. `app/ponto/management/commands/emitir_furo_retroativo.py:79,106-115` |
+| Comando `supra_juiz` | Mesma classificação. `app/ponto/management/commands/supra_juiz.py:155,193-204` |
+| C5 e C11 | Recebem carregador ampliado. Seus universos excluem desligados. `app/escala/services/cadastro_realidade.py:172,202,240,539,592` |
+| `InsumosDoDono` | Aceita `**kw` com o campo novo. Posterior com fato tem prioridade sobre paridade, batida fora de turno e estrutura. `app/ponto/management/commands/e6_oraculo.py:101-115,186-199` |
+| E6 | Pode mudar dono, contadores e coluna do CSV diagnóstico. `app/ponto/management/commands/e6_oraculo.py:382-385,405,448-455` |
+| `pautas_discordantes` | A consulta preliminar conserva os argumentos antigos. A final usa o juiz ampliado; universo produtivo seleciona ativos. `app/ponto/management/commands/pautas_discordantes.py:102-118`; `app/ponto/services/pautas_dos_discordantes.py:79-84` |
+| Retenção | Pergunta somente pelo defeito de folga. Resposta preservada. `app/folha/portas_retencao.py:378-389` |
+| Teto / C9 | Pode publicar CADASTRO para ocorrência posterior alcançada. `app/ponto/services/teto_na_lista.py:72-86,113` |
+| CXR / C12 | Pode mudar o dono do item já publicado pelo motor. `app/ponto/services/cxr_na_lista.py:99-103,145` |
+| Censo de fase 12x36 | Pode mudar o dono dos dias alcançados. `app/ponto/management/commands/censo_fase_12x36.py:288-290` |
+| Férias com batida | Pode mudar o dono exibido no relatório. `app/ferias/management/commands/listar_ferias_com_batida.py:53-64` |
+| O143 | O novo universo lê o juiz; guarda ordinária preservada. `app/escala/services/previsto_cego.py:152-168` |
+| `um_dono_por_dia` | Atualiza C14 e demais assinaturas do mesmo dia quando exige nova resposta. Pode conservar A11 quando o juiz passa a responder CADASTRO. `app/escala/services/cadastro_realidade.py:1328-1366` |
+
+O argumento novo de `classificar_dia` permite receber o dicionário ampliado, sem alterar seus protestos. `app/ponto/supra_juiz.py:255-261,298-305`
+
+**Dinheiro e exportação:** os caminhos examinados alteram diagnósticos, a lista e seus relatórios. O PDF da lista e o CSV do E6 podem mudar de conteúdo. O selo T5 compara integralmente fechamento, exportação TXT e células antes e depois da lavra. Alteração monetária ou do TXT entregue na frota [nao verificado]. `app/escala/views.py:756-765`; `app/ponto/management/commands/e6_oraculo.py:405,454-455`; `app/escala/tests/test_o143_batida_sem_vinculo.py:320-339`
+
+Os fechadores que consomem a lista selecionam C7 e C8, respectivamente. O vigia do fio também lê seus dias e donos. `app/escala/management/commands/fechar_avisos_regua_na_lista.py:27-35`; `app/ponto/management/commands/fechar_chamados_vinculo_na_lista.py:31-40`; `app/chamados/services/vigia_fio.py:192-207`
+
+## 6. Consultas e alcance na frota
+
+### Medida nominal
+
+A carga histórica, as células e os vínculos são carregados por empresa. O ramo posterior reaproveita os mapas em memória e evita consultar folga por vínculo/mês. `app/ponto/turnos.py:3304-3355`; `app/ponto/supra_juiz.py:240-244`
+
+O selo novo compara um e sete colaboradores desligados com vínculo 6x1. M8 demonstra sensibilidade à consulta individual de folga. `app/escala/tests/test_o143_batida_sem_vinculo.py:544-563`; `x_4_placar.txt:10`
+
+### Carregador unitário e lista
+
+| Acréscimo | Consultas por dia |
+|---|---:|
+| Colaborador, quando havia vínculo | 1 |
+| Existência de batida posterior pelo T4.2 | 1, quando ainda não consultada |
+| Histórico apurável, células históricas e vínculos do mapa atribuído | 3, com possível consulta adicional de geradoras |
+
+Fontes: `app/ponto/supra_juiz.py:203-239`; `app/escala/services/leitor_celula.py:44-54`; `app/ponto/turnos.py:3158,3202,3215`; `app/escala/alimentacao.py:149-161`.
+
+O dado de x_7 informa:
+
+| Competência | Pessoas por competência | Dias posteriores | Dias com vínculo |
+|---|---:|---:|---:|
+| 10 | 4 | 21 | 18 |
+| 11 | 2 | 8 | 7 |
+| 12 | 1 | 1 | 0 |
+| Soma | 7 | 30 | 25 |
+
+A soma representa exposições por competência. A sonda está incompleta, conforme x_7, seção 1. Confirmação independente [nao verificado].
+
+Se os mesmos 30 dias forem reconsultados individualmente, a comparação com os mesmos dias perguntados pela BASE acrescenta aproximadamente **140 a 175 consultas somente nas operações enumeradas acima**. O custo da construção das novas linhas, dos demais leitores e das consultas na frota inteira está [nao verificado]. `app/escala/services/cadastro_realidade.py:1319-1357`; `app/ponto/supra_juiz.py:203-244`
+
+## 7. C14 e pauta — demais quadros
+
+- **Continua desligado e possui fato atual no mesmo dia:** a C14 posterior lavrada permanece, inclusive com vínculo e célula sem veredito. `app/escala/services/cadastro_realidade.py:1355-1366`
+- **Continua desligado, mas o fato foi retratado ou deixou de pertencer àquele dia:** a retirada é adequada para assinatura originalmente posterior. B3 e B4 demonstram exceções na transição e no horizonte temporal. `app/ponto/supra_juiz.py:233-239`; `app/escala/services/cadastro_realidade.py:1361-1363`
+- **Demissão desfeita:** a C14 originalmente posterior some. Uma assinatura originalmente ordinária pode continuar como ordinária se inexiste vínculo; poderá ser novamente elegível pela regra antiga. `app/colaboradores/services/desligamento.py:315-326`; `app/escala/services/cadastro_realidade.py:1361-1363`; `app/escala/services/previsto_cego.py:137-138,162-168`
+
+Desaparecimento indevido, em fotografia estável, de C14 posterior originalmente lavrada e com batida atual válida [nao verificado].
+
+**F1 — FILA — Pauta residual após desfazer demissão ou retratar batida.** A C14 pode sair e a pauta continuar viva. A próxima lavra com lista vazia retorna sem atuar sobre pautas anteriores. A D4 exige a retirada imediata da C14 e a D6 conserva a fábrica existente. `app/escala/management/commands/lavrar_previsto_cego.py:60-65`; `app/escala/services/cadastro_realidade.py:1361-1363`
+
+## 8. Selos, RED e mutantes
+
+O placar fornecido informa controle de 306 testes verdes, RED com 11 falhas e oito mutantes com `FAIL`. A volta informa 21.089 testes verdes e Ruff zero. `x_4_placar.txt:1-10`; `x_5_volta.txt:1` [nao verificado]
+
+### RED e testes [nao verificado]
+
+| Teste | Asserção que deve falhar na BASE | [nao verificado]
+|---|---|
+| T1 | Lista posterior vazia pela exclusão do desligado. `app/escala/tests/test_o143_batida_sem_vinculo.py:252-259` |
+| T2 | Isento excluído. `app/escala/tests/test_o143_batida_sem_vinculo.py:261-269` |
+| T3 | Empresa inativa excluída. `app/escala/tests/test_o143_batida_sem_vinculo.py:271-281` |
+| T4/T4b | Ausência da chamada esperada ao juiz para o fato posterior com vínculo. Controle ativo conserva BATIDA. `app/escala/tests/test_o143_batida_sem_vinculo.py:283-318` |
+| T5/T5b | Fato posterior ausente da medida em entregue. `app/escala/tests/test_o143_batida_sem_vinculo.py:320-339` |
+| Complementar T5 | Tranca elimina as competências. `app/escala/tests/test_o143_batida_sem_vinculo.py:341-351` |
+| T6 | Ocorrência positiva inicial ausente. `app/escala/tests/test_o143_batida_sem_vinculo.py:353-366` |
+| T7 | Controle positivo ausente. O teste também protege saída noturna e limite das três competências. `app/escala/tests/test_o143_batida_sem_vinculo.py:368-384` |
+| T8 | Ocorrências posteriores ausentes. `app/escala/tests/test_o143_batida_sem_vinculo.py:386-397` |
+| T9 | C14 inicial ausente, antes mesmo de desfazer a demissão. `app/escala/tests/test_o143_batida_sem_vinculo.py:399-406` |
+| D5 | Primeira ocorrência nominal posterior ausente. `app/escala/tests/test_o143_batida_sem_vinculo.py:544-563` |
+
+### Mutantes
+
+| Mutante | Falha informada e correspondência com o selo |
+|---|---|
+| M1 | 11 falhas. Exclusão do desligado, coerente com T1 e demais ocorrências positivas. `app/escala/tests/test_o143_batida_sem_vinculo.py:252-259` |
+| M2 | 2 falhas. T2 e T3 atingem as duas barreiras restauradas. `app/escala/tests/test_o14
+
+[truncado em 20000 de 24171 caracteres]
+
+## 20/12 18:02 · sessao 5c74e892cb7e · MAPA-TRAVAS · leitura · origem=Code
+
+RESUMO: achado | proximo: executar as sondas f4 a f6 e aplicar o criterio de ENTRADA-DE-OBRA | onde: CLAUDE.md:233-238
+
+# MAPA-TRAVAS — Sondas de entrada de obra
+
+Hash informado: `72b4c4691afdf64a6b251ba2bb031d450b4493fe`. Identidade Git independente [nao verificado].
+
+**Condições das três sondas**
+
+- Janela histórica de 21/09/2026 até o instante da execução. A seleção de candidatos atuais e a fotografia dos contadores abrangem o cadastro integral pertinente.
+- O envelope inicia o Django no tenant configurado. Cada sonda percorre todas as empresas desse tenant. `bin/sonda_leitura.sh:234-241`.
+- As competências são identificadas pelo corte efetivo da empresa, usando `janela_atual(data, empresa=None)` e `competencia_entregue(empresa_id, mes, ano, registro=False, *, exportacoes=None)`. `app/ponto/janelas.py:72-75`, `app/folha/export.py:668-707`.
+- Configuração proposta de custo de execução de 235 segundos, com timeout SQL de 30 segundos e rollback obrigatório. Tempo efetivo na frota [nao verificado]. O indicador `sonda completa = 1/1` certifica que a execução chegou ao fim da medição.
+- Todos os resultados de produção permanecem [nao verificado].
+
+## Fatia 4 — Normalização e credenciais
+
+SONDA f4:
+```python
+from collections import defaultdict, Counter
+from datetime import date, datetime, time
+from functools import lru_cache
+import logging
+import signal
+import sys
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Colaborador, Empresa
+from colaboradores.management.commands.normalizar_identificadores import (
+    Command as Normalizar,
+)
+from colaboradores.management.commands.regerar_senhas_iniciais import (
+    Command as Senhas,
+)
+from colaboradores.services.desligamento import esta_desligado
+from core.models import LogAuditoria
+from core.observ import ator_do_processo
+from escala.models import CelulaDia
+from ponto.models import FechamentoMensal
+from ponto.janelas import janela_atual
+from folha.export import competencia_entregue
+
+
+class SaidaNula:
+    def write(self, s):
+        return len(s)
+
+    def flush(self):
+        pass
+
+    def isatty(self):
+        return False
+
+
+def ler_dry_run(cls, opcoes, extrair):
+    comando = cls(
+        stdout=SaidaNula(),
+        stderr=SaidaNula(),
+        no_color=True,
+    )
+    codigo = comando.handle.__func__.__code__
+    achado = []
+
+    def perfil(frame, evento, arg):
+        if evento == 'return' and frame.f_code is codigo:
+            achado.append(extrair(frame.f_locals))
+
+    anterior = sys.getprofile()
+    sys.setprofile(perfil)
+    try:
+        comando.handle(**opcoes)
+    finally:
+        sys.setprofile(anterior)
+
+    return achado[0]
+
+
+def medir():
+    linhas = []
+
+    def conta(rotulo, n, universo):
+        linhas.append(f'f4 {rotulo} = {n}/{universo}')
+
+    inicio = date(2026, 9, 21)
+    agora = timezone.now()
+    hoje = timezone.localdate(agora)
+    desde = timezone.make_aware(datetime.combine(inicio, time.min))
+
+    empresas = Empresa.objects.in_bulk()
+    donos = dict(
+        Colaborador.objects.order_by().values_list('pk', 'empresa_id')
+    )
+    todos = set(donos)
+
+    # Selecao REAL, ramo dry-run.
+    # app/colaboradores/management/commands/normalizar_identificadores.py:26-97
+    cpfs, cnpjs, err_c, err_e = ler_dry_run(
+        Normalizar,
+        {'dry_run': True},
+        lambda l: (
+            {r[0] for r in l['plano_colab']},
+            {r[0] for r in l['plano_emp']},
+            len(l['erros_colab']),
+            len(l['erros_emp']),
+        ),
+    )
+
+    # Selecao REAL, apply=False.
+    # app/colaboradores/management/commands/regerar_senhas_iniciais.py:21-62
+    def senhas(force):
+        return ler_dry_run(
+            Senhas,
+            {'force': force, 'matricula': None, 'apply': False},
+            lambda l: (
+                {r[0].pk for r in l.get('ok', ())},
+                l['total'],
+            ),
+        )
+
+    padrao, alvo_padrao = senhas(False)
+    forca, alvo_forca = senhas(True)
+
+    dono_cnpj = {c for c, e in donos.items() if e in cnpjs}
+    inversao = cpfs & dono_cnpj
+
+    conta('CPF planejado, colaboradores atuais', len(cpfs), len(todos))
+    conta('CPF invalido, colaboradores atuais', err_c, len(todos))
+    conta('CNPJ planejado, empresas atuais', len(cnpjs), len(empresas))
+    conta('CNPJ invalido, empresas atuais', err_e, len(empresas))
+
+    conta(
+        'senhas modo padrao aptos, alvos do comando',
+        len(padrao), alvo_padrao,
+    )
+    conta(
+        'senhas modo force aptos, alvos do comando',
+        len(forca), alvo_forca,
+    )
+
+    # Juiz de desligamento.
+    # app/colaboradores/services/desligamento.py:27-54
+    grupos = {
+        'CPF candidato': cpfs,
+        'empresa CNPJ candidata': dono_cnpj,
+        'mesmo par C-E candidato': inversao,
+        'senha padrao apta': padrao,
+        'senha force apta': forca,
+        'senha padrao apta e ja desligado': esta_desligado(lote=padrao),
+        'senha force apta e ja desligado': esta_desligado(lote=forca),
+        'CPF ou senha padrao candidata': cpfs | padrao,
+        'CPF ou senha force candidata': cpfs | forca,
+    }
+
+    @lru_cache(None)
+    def entregue(e, mes, ano):
+        # app/folha/export.py:668-707
+        return competencia_entregue(e, mes, ano)
+
+    @lru_cache(None)
+    def exportada_dia(e, d):
+        # app/ponto/janelas.py:72-75
+        _, fim = janela_atual(d, empresas[e])
+        return entregue(e, fim.month, fim.year)
+
+    rotulos_por_c = defaultdict(list)
+    for nome, grupo in grupos.items():
+        for c in grupo:
+            rotulos_por_c[c].append(nome)
+
+    dias = Counter()
+    exp = Counter()
+    colabs_exp = defaultdict(set)
+    total_dias = 0
+
+    # CelulaDia: app/escala/models.py:1841-1846,1994.
+    celulas = CelulaDia.objects.filter(
+        data__range=(inicio, hoje)
+    ).order_by().values_list('colaborador_id', 'data')
+
+    for c, d in celulas.iterator(chunk_size=5000):
+        total_dias += 1
+        rotulos = rotulos_por_c.get(c, ())
+        if not rotulos:
+            continue
+
+        exportada = exportada_dia(donos[c], d)
+        for nome in rotulos:
+            dias[nome] += 1
+            if exportada:
+                exp[nome] += 1
+                colabs_exp[nome].add(c)
+
+    for nome, grupo in grupos.items():
+        conta(nome + ' colab distintos atuais', len(grupo), len(todos))
+        conta(
+            nome + ' dia-colab de celulas existentes na janela',
+            dias[nome], total_dias,
+        )
+        conta(
+            nome + ' dia-colab em competencia entregue',
+            exp[nome], dias[nome],
+        )
+        conta(
+            nome + ' colabs com celulas em competencia entregue',
+            len(colabs_exp[nome]), len(grupo),
+        )
+
+    # Trilha: app/core/models.py:285-314.
+    trilha = LogAuditoria.objects.filter(
+        criado_em__gte=desde,
+        criado_em__lte=agora,
+    )
+
+    # Ator: app/core/observ.py:22-32.
+    # Reset: app/core/credenciais.py:47-64.
+    rst = list(trilha.filter(
+        modelo='User',
+        acao='reset_senha_adm',
+        ator=ator_do_processo(
+            ['manage.py', 'regerar_senhas_iniciais']
+        ),
+        valor_depois__mecanismo='cpf',
+    ).order_by().values_list(
+        'valor_depois__colaborador_id', 'criado_em',
+    ))
+
+    # Desligamento consumado.
+    # app/colaboradores/services/desligamento.py:260-267
+    off = list(trilha.filter(
+        modelo='Colaborador',
+        acao='editar',
+        valor_depois__situacao='desligado',
+        valor_depois__has_key='efetivado_em',
+    ).order_by().values_list('objeto_id', 'criado_em'))
+
+    def dia_pares(registros):
+        return {
+            (c, timezone.localdate(t))
+            for c, t in registros if isinstance(c, int)
+        }
+
+    r, o = dia_pares(rst), dia_pares(off)
+    uniao = r | o
+
+    cr = {c for c, _ in r}
+    co = {c for c, _ in o}
+    coinc = cr & co
+
+    conta(
+        'registros reset do comando com dono identificado',
+        sum(isinstance(c, int) for c, _ in rst), len(rst),
+    )
+    conta(
+        'registros desligamento com dono identificado',
+        sum(isinstance(c, int) for c, _ in off), len(off),
+    )
+
+    def historia(nome, pares, base):
+        cs = {c for c, _ in pares}
+        conhecidos = {(c, d) for c, d in pares if c in donos}
+        e = {
+            (c, d) for c, d in conhecidos
+            if exportada_dia(donos[c], d)
+        }
+
+        conta(
+            nome + ' colabs distintos',
+            len(cs), len({c for c, _ in base}),
+        )
+        conta(nome + ' dia-colab de acao', len(pares), len(base))
+        conta(
+            nome + ' dia-colab com empresa atual conhecida',
+            len(conhecidos), len(pares),
+        )
+        conta(
+            nome + ' dia-colab em competencia entregue',
+            len(e), len(conhecidos),
+        )
+        conta(
+            nome + ' colabs com acao em competencia entregue',
+            len({c for c, _ in e}), len(cs),
+        )
+
+    historia('reset comando', r, uniao)
+    historia('desligamento consumado', o, uniao)
+
+    historia(
+        'mesmo dono nas duas portas durante o intervalo integral',
+        {(c, d) for c, d in uniao if c in coinc},
+        uniao,
+    )
+    historia(
+        'mesmo dono e mesmo dia de registro nas duas portas',
+        r & o, uniao,
+    )
+
+    conta(
+        'candidatos atuais padrao com desligamento na janela',
+        len(padrao & co), len(padrao),
+    )
+    conta(
+        'candidatos atuais force com desligamento na janela',
+        len(forca & co), len(forca),
+    )
+
+    # Ultimo carimbo mensal preservado.
+    # app/ponto/models.py:469
+    # app/ponto/services/fechamento.py:1384,1434,2069
+    f = list(FechamentoMensal.objects.filter(
+        colaborador_id__in=inversao,
+        derivado_em__range=(desde, agora),
+    ).order_by().values_list(
+        'colaborador_id', 'derivado_em', 'mes', 'ano',
+    ))
+
+    fp = {(c, timezone.localdate(t)) for c, t, _, _ in f}
+    fe = {
+        (c, timezone.localdate(t))
+        for c, t, m, a in f if entregue(donos[c], m, a)
+    }
+
+    conta(
+        'pares C-E candidatos atuais com ultima derivacao mensal, colabs',
+        len({c for c, _ in fp}), len(inversao),
+    )
+    conta(
+        'carimbos mensais, dia-colab distintos',
+        len(fp), len(f),
+    )
+    conta(
+        'dia-colab de carimbo mensal com competencia entregue',
+        len(fe), len(fp),
+    )
+    conta(
+        'colabs de carimbo mensal com competencia entregue',
+        len({c for c, _ in fe}), len({c for c, _ in fp}),
+    )
+
+    return linhas
+
+
+def limite(*args):
+    raise TimeoutError()
+
+
+antigo = signal.signal(signal.SIGALRM, limite)
+nivel = logging.root.manager.disable
+logging.disable(logging.CRITICAL)
+signal.alarm(235)
+
+try:
+    with transaction.atomic():
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    'SET TRANSACTION ISOLATION LEVEL '
+                    'REPEATABLE READ, READ ONLY'
+                )
+                cursor.execute("SET LOCAL statement_timeout = '30s'")
+
+            linhas = medir()
+        finally:
+            transaction.set_rollback(True)
+
+    for linha in linhas:
+        print(linha)
+
+    print('f4 sonda completa = 1/1')
+except Exception:
+    print('f4 sonda completa = 0/1')
+finally:
+    signal.alarm(0)
+    signal.signal(signal.SIGALRM, antigo)
+    logging.disable(nivel)
+```
+
+### Autoridades conferidas
+
+| Função e assinatura | Autoridade |
+|---|---|
+| `Normalizar.handle(self, *args, **opts)` | `app/colaboradores/management/commands/normalizar_identificadores.py:26-97` |
+| `Senhas.handle(self, *args, **opts)` | `app/colaboradores/management/commands/regerar_senhas_iniciais.py:21-62` |
+| `esta_desligado(colaborador=None, *, lote=None, filtro=False, relacao='')` | `app/colaboradores/services/desligamento.py:27-54` |
+| `ator_do_processo(argv=None)` | `app/core/observ.py:22-32` |
+| `janela_atual(data, empresa=None)` | `app/ponto/janelas.py:72-75` |
+| `competencia_entregue(empresa_id, mes, ano, registro=False, *, exportacoes=None)` | `app/folha/export.py:668-707` |
+
+A instrumentação do retorno dos dois dry-runs recolhe os conjuntos produzidos pelos próprios comandos. É necessária porque as seleções estão dentro de `handle` e a apresentação dos comandos inclui dados pessoais. Toda essa apresentação é descartada. `app/colaboradores/management/commands/normalizar_identificadores.py:31-97`, `app/colaboradores/management/commands/regerar_senhas_iniciais.py:38-62`.
+
+### Respostas da ENTRADA-DE-OBRA
+
+| Pergunta | O que os números respondem |
+|---|---|
+| **Já faz?** | Os candidatos, erros de identificador e aptos dos dois modos de senha medem o universo que as validações atuais dos comandos alcançam. A normalização veta sua execução quando encontra identificadores inválidos. `app/colaboradores/management/commands/normalizar_identificadores.py:89-112`, `app/colaboradores/management/commands/regerar_senhas_iniciais.py:21-70`. |
+| **Quanto afeta?** | O par C-E candidato delimita a população atual da primeira inversão. A interseção histórica reset/desligamento mede donos comuns registrados, por intervalo integral e dia civil. Os dia-colab das células e sua parcela entregue medem exposição. Dano efetivo e dinheiro errado [nao verificado]. |
+| **Cabe na origem?** | A ordenação do ato pode ser tratada na entrada dos próprios comandos, antes das escritas dos identificadores e das credenciais. `app/colaboradores/management/commands/normalizar_identificadores.py:106-112`, `app/colaboradores/management/commands/regerar_senhas_iniciais.py:64-70`, `app/core/credenciais.py:55-57`. |
+
+**Limite da corrida:** colaboradores com reset e desligamento registrados no mesmo intervalo são o universo observável de coincidência entre as duas portas. A trilha de reset é best effort. A população real de transações abortadas permanece [nao verificado]. `app/core/credenciais.py:58-64`, `app/core/auditoria.py:8-25`, `app/colaboradores/services/desligamento.py:260-267`.
+
+A normalização escreve sem trilha individual específica do comando. O cruzamento entre candidatos atuais e `derivado_em` do mensal é uma medida de exposição, pois o carimbo guarda a última derivação e pode ser zerado. `app/colaboradores/services/colaborador.py:164-173`, `app/colaboradores/services/estrutura.py:25-28`, `app/ponto/services/fechamento.py:1384,1434,2069`.
+
+Custo previsto de uma passagem integral pelo cadastro para normalização, duas seleções de senha, uma leitura projetada das células do intervalo e consultas de entrega cacheadas por competência. Tempo efetivo [nao verificado].
+
+## Fatia 5 — Lotes de atendimento
+
+SONDA f5:
+```python
+from collections import defaultdict
+from datetime import date, datetime, time
+from functools import lru_cache
+import logging
+import signal
+
+from django.db import connection, transaction
+from django.utils import timezone
+from django.utils.dateparse import parse_datetime
+
+from core.models import LogAuditoria
+from chamados.models import (
+    ChamadoColaborador,
+    DisputaSupervisao,
+    PerguntaDisputa,
+    DecisaoPergunta,
+)
+from chamados.catalogo.motor import EVENTO_VIA
+from chamados.juizes import dias_do_fato, _dia_de_turno_da_pergunta
+from colaboradores.models import Colaborador
+from ponto.janelas import janela_atual
+from folha.export import competencia_entregue
+
+
+def medir():
+    linhas = []
+
+    def emitir(rotulo, n, universo):
+        linhas.append(f'f5 {rotulo} = {n}/{universo}')
+
+    inicio = timezone.make_aware(
+        datetime.combine(date(2026, 9, 21), time.min)
+    )
+    fim = timezone.now()
+
+    logs = LogAuditoria.objects.filter(
+        criado_em__gte=inicio,
+        criado_em__lt=fim,
+    ).order_by()
+
+    grupos_a = defaultdict(set)
+    grupos_r = defaultdict(set)
+
+    arquivo, reval, deslig = set(), set(), set()
+
+    # Registro do arquivo em lote.
+    # app/chamados/views_arquivar.py:121-159
+    # app/chamados/services/arquivo.py:121-139,164-175
+    ar = logs.filter(
+        modelo='ChamadoColaborador',
+        acao='arquivar_chamado',
+        valor_depois__lote='arquivar_lote',
+    ).values_list(
+        'objeto_id', 'criado_em', 'usuario_id', 'valor_depois'
+    )
+
+    total_ar = 0
+    atribuiveis = 0
+
+    for chid, ts, ator, foto in ar.iterator(chunk_size=2000):
+        total_ar += 1
+        cid = foto.get('colaborador_id')
+
+        if not isinstance(cid, int):
+            continue
+
+        atribuiveis += 1
+        dia = timezone.localdate(ts)
+        arquivo.add((cid, dia, chid, ts))
+
+        grupos_a[(
+            ator,
+            foto.get('silenciado_ate'),
+            foto.get('corte_dias'),
+        )].add(cid)
+
+    emitir(
+        'registros de arquivo com colaborador identificado',
+        atribuiveis, total_ar,
+    )
+
+    # Registro da revalidacao de posto.
+    # app/colaboradores/signals.py:71-82
+    # app/chamados/models.py:2516-2550,2565-2571
+    ds = DisputaSupervisao.objects.filter(
+        contexto__revalidacoes__contains=[
+            {'evento': 'posto_reativado'}
+        ],
+    ).order_by().values_list(
+        'pk', 'colaborador_id', 'contexto'
+    )
+
+    registros_r, sem_data_r = 0, 0
+
+    for did, cid, contexto in ds.iterator(chunk_size=1000):
+        for item in contexto.get('revalidacoes', []):
+            if item.get('evento') != 'posto_reativado':
+                continue
+
+            registros_r += 1
+            bruto = item.get('em')
+
+            try:
+                ts = parse_datetime(bruto) if isinstance(bruto, str) else None
+            except ValueError:
+                ts = None
+
+            if ts is None or timezone.is_naive(ts):
+                sem_data_r += 1
+                continue
+
+            if inicio <= ts < fim:
+                dia = timezone.localdate(ts)
+                reval.add((cid, dia, did, ts))
+
+                if item.get('posto_id') is not None:
+                    grupos_r[(item['posto_id'], dia)].add(cid)
+
+    emitir(
+        'revalidacoes sem carimbo temporal utilizavel, acervo integral',
+        sem_data_r, registros_r,
+    )
+
+    # Desligamento consumado.
+    # app/colaboradores/services/desligamento.py:260-267
+    dl = logs.filter(
+        modelo='Colaborador',
+        acao='editar',
+        valor_depois__situacao='desligado',
+        valor_depois__has_key='efetivado_em',
+    ).values_list('objeto_id', 'criado_em')
+
+    for cid, ts in dl.iterator(chunk_size=2000):
+        if cid is not None:
+            deslig.add((cid, timezone.localdate(ts), cid, ts))
+
+    # Dia do fato pelo juiz real em lote.
+    # app/chamados/juizes.py:177-236
+    ids_a = {x[2] for x in arquivo}
+
+    chs = list(
+        ChamadoColaborador.objects.filter(
+            pk__in=ids_a
+        ).select_related('celula')
+    )
+
+    dias_ch = dias_do_fato(chs)
+    donos_ch = {ch.pk: ch.colaborador_id for ch in chs}
+
+    def fatos_a(rows):
+        return {
+            (cid, dias_ch[chid])
+            for cid, _, chid, _ in rows
+            if donos_ch.get(chid) == cid
+            and dias_ch.get(chid) is not None
+        }
+
+    # Retratacoes persistidas pela revalidacao.
+    # app/chamados/models.py:2554-2563,4816-4857
+    # Dia real da pergunta: app/chamados/juizes.py:346-350
+    dias_r = defaultdict(set)
+
+    decisoes = DecisaoPergunta.objects.filter(
+        ato=DecisaoPergunta.RETRATACAO,
+        ato_em__gte=inicio,
+        ato_em__lt=fim,
+        ato_motivo__startswith=(
+            'posto_reativado: motivo posto_desativado removido'
+        ),
+    ).select_related('pergunta').order_by()
+
+    for dec in decisoes.iterator(chunk_size=1000):
+        p = dec.pergunta
+        dia = _dia_de_turno_da_pergunta(p)
+
+        if dia is not None:
+            dias_r[(p.disputa_id, dec.ato_em)].add(
+                (p.colaborador_id, dia)
+            )
+
+    def fatos_r(rows):
+        return {
+            f for _, _, did, ts in rows
+            for f in dias_r[(did, ts)]
+        }
+
+    # Perguntas encerradas especificamente pelo desligamento.
+    # app/colaboradores/services/desligamento.py:235-246
+    ids_pd = set(logs.filter(
+        model
+
+[truncado em 20000 de 51474 caracteres]
 
 ## 20/12 18:02 · sessao bab5ba938e6c · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1574,36 +2465,4 @@ Fatia 1 conferida e encaminhada ao agente principal, com sonda autônoma, funç�
 
 A ocorrência de deadlock, o dinheiro incorreto efetivamente exportado e o tempo de execução na frota permanecem [nao verificado]. Nenhuma sonda foi executada.
 
-## 20/12 17:35 · sessao 39a645cba6e4 · - · - · origem=Ronald (tmux)
-
-F4 e F5 entregues ao agente principal com código autônomo, assinaturas, trilhas e limites dos universos mensuráveis.
-
-A normalização carece de trilha própria para medir concorrência histórica (`app/colaboradores/services/colaborador.py:164-172`, `app/colaboradores/services/estrutura.py:25-28`). Os lotes de atendimento guardam atos consumados, permitindo medir agrupamentos e interseções observáveis (`app/chamados/views_arquivar.py:146-159`, `app/chamados/models.py:2534-2568`). Esperas, deadlocks, transações abortadas e prejuízo financeiro efetivo permanecem [nao verificado].
-
-## 20/12 17:35 · sessao c102e39504b0 · - · - · origem=Ronald (tmux)
-
-F2 pode medir a geometria atual pelo mesmo juiz da regularização, com `CargaDaJanela.turnos()`, inclusive saídas distintas da gerada, justificativas pendentes com turno fechado e decisões DP coincidentes por justificativa e dia. A trilha `regul_retorno` identifica a passagem pela porta, mas não comprova que houve preenchimento naquele ato. A auditoria é best-effort. `app/ponto/turnos.py:3295-3361`, `app/ponto/services/regularizacao.py:59-66,87-104,141-153`, `app/core/auditoria.py:8-25`.
-
-F3 admite censo dos colaboradores atualmente com matrícula nula ou zero e interseção dos carimbos de atualização com o histórico de adição ao posto. O seletor da matrícula está incorporado ao escritor `Colaborador.save`, cuja execução é proibida. A elegibilidade histórica e a sobreposição das tentativas abortadas permanecem [nao verificado]. `app/colaboradores/models.py:415-439`, `app/colaboradores/views.py:708-718`, `app/colaboradores/services/colaborador.py:126-161`.
-
-A classificação da competência usa `competencia_do_dia_entregue(dia, empresa, memo=None)`. No caso de carimbos administrativos, são dias de eventos, sem prova de impacto na jornada ou no dinheiro. `app/chamados/services/vigia_fio.py:839-861`.
-
-Ambos os blocos completos foram encaminhados ao agente principal. Nenhuma sonda foi executada, nenhum arquivo foi alterado.
-
-## 20/12 17:34 · sessao 6bcc8acef824 · - · - · origem=Ronald (tmux)
-
-**Cobertura parcial das cinco famílias de ponto.** Foram usados quatro comandos de leitura. As cadeias pendentes seguem identificadas abaixo.
-
-| Escritor | Sequência demonstrada | Inversão | Releitura | Situação |
-|---|---|---|---|---|
-| `ponto/portas/celula.py` | REGEN com cobrança E → C → CD UPDATE/INSERT. Sem cobrança, CD → C pela marcação de órfã. `:267-285,346-373`, `ponto/management/commands/gerar_celulas.py:264`, `chamados/services/contexto.py:103`. Lavra CD UPDATE → EventoCelula INSERT `:1563-1566`, efeito mensal após commit `ponto/services/fechamento.py:2282-2284,2324-2330`. | C/CD já consta na síntese. | CD relida `:285`; V reutilizado `:341-357`. | Chamadores de carimbos e signals integrais [nao verificado]. Fatia 1. |
-| `ponto/services/cartorio.py` | Cron E → C → CD UPDATE, relendo seleção `:1073-1102`, `processar_cartorio.py:61-71`. Comando de relavra conserva atomic externo `celula_veredito_velho.py:155-175`, podendo escrever CD e chegar depois às aquisições de E/C `cartorio.py:1418-1422,1761,2206-2262`. | Ramos candidatos CD → E/C, pares já constantes na síntese. Ocorrência da combinação [nao verificado]. | Relê CD no cron e V `:1333-1338`, conserva C recebido `:1054`. | Cadeias de fábrica e cluster `:1170-1180` abertas. Fatia nova de cartório. |
-| `ponto/services/cobertura.py` | Ordem INSERT → Pta UPDATE → CP UPDATE → transição de Ch/C; sem substituto, transição → Pta INSERT → CP. `:298,312-347`, `pautas/services.py:203-211,295-299,390-395`. FKs da ordem `ponto/models.py:1096,1102,1108,1125,1143`. | CP/C e Pta/Ch já constantes na síntese. | Cadastro selecionado anteriormente `:280-301`. | Identidade do contador e universo completo [nao verificado]. Fatia 6. |
-| `ponto/services/fechamento.py` | Ramo guardado E → C `:1104-1138`. Exportada FM FOR UPDATE `:1192` → FM SAVE `:1385` → DiaPago DELETE/INSERT `ponto/services/dia_pago.py:393-395` → publicação `:1548,613-625`. Restauração FM FOR UPDATE OF self → UPDATE → publicação `:1741-1751`. | FM/CP permanece candidato, terminal `_pauta_da_competencia` [nao verificado]. | Confere empresa `:1133-1138`; callback relê C e reconfirma empresa `:2324-2330`. | Fatia nova financeira. |
-| `ponto/management/commands/` | Gerador conserva atomic `gerar_celulas.py:345-354`. Flip usa atomic por batida `flip_automatico.py:66-83`; porta atual C → Batida FOR UPDATE OF self → SAVE `registro_batida.py:347-380`. Alertas avançados C antes de chamado `processar_alertas_avancados.py:100-130`. | C/Batida no sentido contrário sobre mesma linha [nao verificado]. | Batida relida `registro_batida.py:348,358-364`. | Lista x_b5 ausente, cascatas de comandos abertas. Fatias 1 e 5 e nova de cartório. |
-
-Concorrência estrutural com cron demonstrada em `app/config/crons.py:398,404,467,671,756`, e com efeitos de batida em `app/ponto/registro_batida.py:267-277`, `app/ponto/signals.py:97-114,168-171`. Simultaneidade em produção [nao verificado].
-
-**Nenhum par novo confirmado neste bloco.** Cinco famílias parcialmente conferidas, cinco ainda abertas quanto à última trava. A FK efetiva e seu instante no banco implantado [nao verificado].
-
-_5834 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5837 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
