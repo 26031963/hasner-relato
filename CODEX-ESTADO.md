@@ -1,7 +1,88 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 11:49** · publicado em **20/12/2026 11:49** (UTC-3)
+> Ultima resposta processada: **20/12/2026 11:50** · publicado em **20/12/2026 11:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 11:50 · sessao d3cb7108dc06 · AVISO-ABONO-EM-DIA-TRABALHADO · leitura · origem=Code
+
+RESUMO: continuar | proximo: fechar o retorno JSON das três ações pelo tratador existente | onde: app/templates/ponto/ausencias.html:314
+
+## 1. Bloqueio da g3
+
+**B3 confirmado. Deve bloquear o pouso.** (`CLAUDE.md:162-167`) [nao verificado]
+
+| Gesto | Comportamento confirmado |
+|---|---|
+| Usuário autorizado a visualizar, sem permissão de edição, seleciona e pede aprovação | A porta devolve 403 com `erro`; o middleware acrescenta `mensagem`; a tela lê exclusivamente `msg`. `app/ponto/views.py:2360-2362`, `app/core/middleware.py:18-41`, `app/templates/ponto/ausencias.html:314-317` |
+| O mesmo usuário pede cancelamento | A tela descarta o JSON e recarrega silenciosamente. `app/templates/ponto/ausencias.html:284-293` |
+| DP seleciona A válida e B já rejeitada e confirma cancelamento | A é cancelada, B conta como falha e a mensagem do resultado parcial é descartada. `app/ponto/views.py:2460-2487`, `app/templates/ponto/ausencias.html:292` |
+
+**A main já apresenta os dois defeitos.** Nos anexos x_5 e x_6, aprovação e rejeição leem somente `d.msg`, enquanto cancelamento descarta a resposta inteira. O delta x_3 acrescenta tratamento de promessa rejeitada. B3 antecede a g3 e permanece funcionalmente equivalente nas situações demonstradas. (`app/templates/ponto/ausencias.html:292`, `:314-345`)
+
+Há produtores em portas reais. As permissões são distintas, podem ser administradas pelo quadro e a lista oferece seleção e ações a quem possui somente visualização. (`app/colaboradores/migrations/0038_acoes_classe2_residuais.py:8-9`, `app/core/views_quadro.py:43-45`, `app/ponto/views.py:2185-2189`, `app/templates/ponto/ausencias.html:117-124`, `:151`)
+
+Ocorrências efetivas, usuários atingidos e frequência em produção são [nao verificado].
+
+O PRINCIPIO estabelece dois critérios independentes, regressão criada pela volta e bug provado no caminho da fatia. B3 satisfaz o segundo. A cadeia de resposta das ações é precisamente a que D2 modificou. A LEI-AKITA 6 manda curar o bug provado nesse caminho, e a emenda vigente admite prova pela porta de produção. (`CLAUDE.md:24-25`, `:162-168`, `app/docs/BACKLOG.md:3376`)
+
+## 2. Comparação com a g2
+
+As causas imediatas são distintas.
+
+- **B1 da g2:** perda da recusa crítica anterior. A g3 preserva o motivo original antes de acrescentar o aviso de abono. (`app/ponto/views.py:2616-2624`, `app/core/respostas.py:158-160`)
+- **B2 da g2:** exceção técnica interrompe o lote e rejeita a promessa antes de chegar ao toast. A g3 acrescenta a recuperação. (`app/ponto/views.py:2385-2398`, `app/templates/ponto/ausencias.html:320-332`)
+- **B3 da g3:** a promessa resolve com JSON, mas o consumidor perde seu conteúdo. (`app/templates/ponto/ausencias.html:292`, `:314-317`)
+
+B2 e B3 convergem no mesmo tratador da tela, o que favorece uma única correção localizada. (`app/templates/ponto/ausencias.html:314-345`)
+
+Pelos resumos fornecidos, o disparo automático da PARADA 3(c) sequer ocorreu. Os bloqueios caíram de dois para um e o arquivo do `onde:` mudou. Repetição de vermelhos na inteira [nao verificado]. (`CLAUDE.md:212-217`)
+
+## 3. Caminho
+
+**DECIDIDO PELA LEI LEI-AKITA 6 e PRINCIPIO 7b: CONTINUAR | contestavel.** (`CLAUDE.md:24-25`, `:162-168`)
+
+A entrega de aviso permanece no escopo registrado da fatia 2. O conserto restante cabe no tratamento da resposta da tela, preservando as decisões e contagens das portas existentes. (`app/docs/BACKLOG.md:2920`, `app/ponto/views.py:2385-2411`, `:2427-2487`)
+
+As três ações devem passar pelo `toastLoteERecarregar`, que já existe e concentra toast, histórico e recarga. A casa também possui `showToast`, com o adaptador `hxToast`, e tratamento global de erros HTMX. Os lotes usam `fetch`, portanto os eventos HTMX não recebem suas respostas. (`app/templates/ponto/ausencias.html:314-345`, `app/templates/core/_dialogo.html:26-87`, `:245`)
+
+**O que pesa contra continuar:** B3 é anterior à obra, e D2 delimita a recuperação originalmente pedida a HTML e rede, preservando o sucesso do cancelamento. Isso restringe a cura ao consumidor compartilhado. (`app/docs/LEIS.md:59-62`, `app/templates/ponto/ausencias.html:292`)
+
+O corte de medição do impacto também merece registro. O dossiê original menciona 14 colaboradores para o aviso de abono. O impacto específico de B3 em colaboradores, dias e minutos é [nao verificado]. (`app/docs/CORTES.md:736`, `app/docs/BACKLOG.md:2920`)
+
+## 4. Menor conjunto de mudanças
+
+Dois arquivos bastam pela leitura.
+
+| Arquivo | Mudança |
+|---|---|
+| `app/templates/ponto/ausencias.html:314-322` | Consumir os campos existentes do contrato JSON, `msg`, `mensagem` e `erro`. Usar o mesmo texto no toast imediato e no histórico, respeitando `ok`. |
+| `app/templates/ponto/ausencias.html:284-293` | Encaminhar a resposta do cancelamento ao tratador comum. Preservar a recarga imediata no sucesso e apresentar o resultado quando houver falha. |
+| `app/ponto/tests/test_aviso_abono_portas_f2.py:468-580` | Ampliar o smoke existente para transportar status HTTP real e múltiplos IDs. Hoje o arranjo admite um ID e fabrica a resposta JSON com status 200. |
+
+A origem da deficiência está no consumidor. As portas já fornecem os motivos e os contadores, e o middleware já fornece `mensagem` para as recusas. (`app/ponto/views.py:2360-2362`, `:2410-2411`, `:2480-2487`, `app/core/middleware.py:18-41`)
+
+### REDs que faltam
+
+**RED 1 — Recusa de permissão.** Com usuário que tenha `ver_ausencias` sem `editar_ausencias`, abrir a lista, selecionar uma ausência e confirmar Aprovar ou Cancelar. Para rejeição, chamar a função pelo arranjo existente do smoke, pois a barra oferece somente Aprovar e Cancelar. (`app/templates/ponto/ausencias.html:117-124`, `:336`, `app/ponto/tests/test_aviso_abono_portas_f2.py:550-552`)
+
+Exigir a resposta real 403, toast de erro com `Acesso negado.`, uma recarga, o mesmo texto no documento recarregado e consumo de `ausenciaLote`. Hoje a aprovação perde o texto e o cancelamento descarta a resposta. (`app/ponto/views.py:2360-2362`, `:2415-2418`, `:2455-2457`, `app/templates/ponto/ausencias.html:212-216`, `:292`, `:314-317`)
+
+**RED 2 — Cancelamento parcial.** Lançar A e B por portas reais, abrir a lista, cancelar B por outra operação, selecionar A+B no documento anterior e confirmar Cancelar. Exigir A cancelada, B preservada, `ok=false`, `canceladas=1`, `falhas=1` e apresentação do `msg` real antes e depois da recarga. Hoje o texto é descartado. (`app/ponto/views.py:2562-2569`, `:2460-2487`, `app/templates/ponto/ausencias.html:292`)
+
+São vermelhos previstos por inspeção. Execução efetiva [nao verificado].
+
+Depois da cura, seguir os portões de mão única, com prova dos REDs, mutantes, censo, verificação Codex, inteira da junção e opus final. (`CLAUDE.md:146-150`, `:158-174`)
+
+## 5. Fila de x_1
+
+**Nenhum dos dois itens demonstrou obrigação adicional antes do pouso.** [nao verificado]
+
+- **FILA 1 → ESMERIL.** O problema de exceções dentro do próprio tratador existe na cadeia da promessa. Porém, as três portas devolvem objetos JSON. Produtor real de `null` ou falha efetiva de `history.replaceState` [nao verificado]. (`app/ponto/views.py:2410`, `:2444`, `:2486`, `app/templates/ponto/ausencias.html:314-345`)
+- **FILA 2 → ESMERIL.** A tentativa de recarga está implementada. Sessão invalidada ou indisponibilidade total da rede podem impedir o GET atualizado. A violação demonstrada do contrato D2 nesses cenários permanece [nao verificado]. (`app/templates/ponto/ausencias.html:317-321`, `app/core/signals.py:46-53`, `app/static/sw.js:28-49`)
+
+A destinação segue o PRINCIPIO vigente para os achados restantes. (`CLAUDE.md:166-170`)
+
+Identidade dos HEADs por Git, execução dos testes e ocorrência dos contraexemplos em produção permanecem [nao verificado]. [nao verificado]
 
 ## 20/12 11:49 · sessao 389bad8b57a6 · - · - · origem=Ronald (tmux)
 
@@ -1994,40 +2075,4 @@ Fundamento dos RED: `app/docs/LEIS.md:60`; `app/docs/CORTES.md:809`; `app/folha/
 
 Leitura concluída sem alterações de arquivo. A identidade Git da cópia é [nao verificado], pois o diretório do hash informado não contém metadados Git acessíveis.
 
-## 20/12 10:40 · sessao 27f46fc1c1d7 · ABONO-LE-O-CATALOGO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: app/ponto/services/ausencia.py:518
-
-| Decisão | Entrega | Arquivo:linha |
-|---|---|---|
-| D1 | Adicionado `@transaction.atomic(savepoint=False)` | `app/ponto/services/ausencia.py:518` |
-| D2 | Preservadas transação externa, ordem das travas e tratamento de exceções. | `app/ponto/services/ausencia.py:499-515` |
-| D3 | A exceção atravessa o `with` antes da captura e é relançada. | `app/ponto/services/ausencia.py:504-514` |
-| D4 | Teste existente cobre a continuidade da transação após cinco recusas, inclusive com gravação de Pauta. | `app/ponto/tests/test_hj091_ferias_derivadas.py:459-473` |
-| D5 | Varredor e selo preservados. | `bin/atomicidade_da_porta.py:74`, `bin/tests/test_atomicidade_da_porta.sh:28` |
-
-**Chamadores conferidos**
-
-- `espelhar_ferias` captura a recusa dentro da própria transação e continua o processamento. `app/ponto/services/ausencia.py:1589`, `1653-1662`.
-- `veredito_celula` captura `AusenciaInvalida` dentro do atomic externo. `app/ponto/services/veredito_celula.py:365`, `509`.
-- A porta do copiloto captura a recusa e determina rollback. `app/core/views_ia.py:998-1005`.
-
-**Varredor**
-
-- Antes, rc 1 — `total=65 sob_atomic=64 arquivos=27 VIOLACAO=1`.
-- Depois, rc 0 — `total=65 sob_atomic=65 arquivos=27 VIOLACAO=0`.
-
-Sintaxe conferida com `compile()` em memória. Diff de uma linha em `app/ponto/services/ausencia.py:518`.
-
-**Mutantes**
-
-| Troca literal | Quem mata |
-|---|---|
-| `@transaction.atomic(savepoint=False)` → remoção da linha | `bin/tests/test_atomicidade_da_porta.sh:28`. RED observado pelo varredor na base. |
-| `with transaction.atomic():` → `with transaction.atomic(savepoint=False):` em `app/ponto/services/ausencia.py:499` | `test_espelho_sobre_linha_sem_origem_nao_duplica_nem_da_por_criada`, em `app/ponto/tests/test_hj091_ferias_derivadas.py:459`. A primeira recusa comprometeria a transação do espelho. Execução do mutante [nao verificado]. |
-
-Suite e certificação dos mutantes reservadas ao Code, conforme o brief. [nao verificado] [nao verificado]
-
-LEI-AKITA: origem=app/ponto/services/ausencia.py:518, testemunha=bin/atomicidade_da_porta.py, RED=bin/tests/test_atomicidade_da_porta.sh, quem-mais-le=app/ponto/services/ausencia.py:504, juizes novos=0, padrao=escritor unico.
-
-_5603 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5604 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
