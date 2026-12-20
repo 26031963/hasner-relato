@@ -1,7 +1,398 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 22:52** · publicado em **19/12/2026 22:53** (UTC-3)
+> Ultima resposta processada: **19/12/2026 23:08** · publicado em **19/12/2026 23:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 23:08 · sessao dde7d8beeb68 · BUG-ORFAO-COM-PAR · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code conferir RED, M7–M10 e teto SQL | onde: app/ponto/tests/test_selo_chokepoint_escrita.py:387
+
+## D1 — Corrida
+
+A reconciliação precisava de correção.
+
+- **Emissão primeiro.** A emissão trava o colaborador e relê as entradas. A saída pode ser inserida durante esse ato. Sem célula, o cartório retorna antes da trava e a reconciliação pode consultar as perguntas antes de o emissor confirmar sua transação. `app/chamados/services/disputa_emissao.py:707-759`, `app/ponto/registro_batida.py:223`, `app/ponto/services/cartorio.py:2428`, `app/chamados/reconciliador.py:726-735`.
+- **Saída primeiro.** Quando a saída está confirmada antes da releitura da emissão, o PK desaparece do conjunto de abertas. Se a saída ainda estiver numa transação pendente, a nova trava serializa a releitura com seu commit. `app/chamados/reconciliador.py:1957`, `app/chamados/services/disputa_emissao.py:759-783`.
+
+A cura adquire a trava existente antes das consultas do reconciliador e retrata individualmente a pergunta cuja entrada perdeu a premissa. Utiliza o conjunto de PKs da autoridade histórica, o dia do turno e a porta existente `remover_motivo`. `app/chamados/reconciliador.py:1848-1960`, `app/chamados/models.py:2494-2565`.
+
+## D2 — Batida de chão
+
+A aquisição ocorre no `post_save`, depois do INSERT, dentro de uma unidade atômica própria. A exceção da reconciliação continua sendo capturada pelo receiver. `app/ponto/registro_batida.py:223`, `app/ponto/signals.py:245-257`, `app/chamados/reconciliador.py:1929`.
+
+**Espera circular.** Nos caminhos examinados, emissão e reconciliação entram pelo Colaborador antes das entidades de atendimento. O cartório possui tratamento explícito para a ordem inversa Colaborador → Empresa, adiando a lavra que exige a trava da entrega. Não identifiquei ciclo entre essas portas por inspeção. Confirmação concorrente em PostgreSQL [nao verificado]. `app/chamados/models.py:3230-3343`, `app/ponto/services/cartorio.py:1055-1091`, `:2432-2457`.
+
+**Achado pendente.** A nova serialização acrescenta trabalho SQL ao caminho da batida. Existe um selo com teto de 26 consultas no caso sem pergunta. O custo efetivo da alteração e sua compatibilidade com o teto precisam ser medidos pelo Code. `app/chamados/reconciliador.py:1867`, `:1929`, `:1957`, `app/ponto/tests/test_selo_chokepoint_escrita.py:110`, `:387`.
+
+## D3 — Motivos
+
+O emissor entrega `motivos_da_emissao` na própria instância retornada. As duas APIs usam essa lista para o JSON e o aviso. Quando o retorno é `None`, ambas usam uma lista vazia. `app/chamados/services/disputa_emissao.py:822-823`, `app/api/views.py:749-814`, `app/api/views_core.py:738-803`.
+
+O contrato de retorno continua sendo disputa ou `None`, inclusive para triagem, fábrica e comando retroativo. `app/ponto/services/triagem_batida.py:747`, `app/chamados/services/fabrica_da_celula.py:174-176`, `app/ponto/management/commands/marcar_foto_ausente_retro.py:96-106`.
+
+## D4 — Escopo
+
+O diff contém exclusivamente os cinco arquivos autorizados. F1 a F7 continuam na fila.
+
+## D5 — Selos e RED esperado
+
+| Selo | Motivo esperado do RED |
+|---|---|
+| Emissão antes da saída | Reconciliação passa antes do commit do emissor. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:455` |
+| Saída antes da emissão | Emissão consegue avançar enquanto a saída ainda está pendente de commit. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:499` |
+| API principal | JSON inclui `orfao_14h` já retirado. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:211` |
+| API gêmea | Mesmo defeito. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:216` |
+| Disputa agregada | Motivos históricos podem contaminar a resposta do ato. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:221` |
+| Aviso sem disputa, ambas as APIs | `aviso_do_dia` recebe a lista anterior à emissão. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:226`, `:231` |
+
+`python3 -m py_compile` passou nos cinco arquivos. `git diff --check` passou. Aplicabilidade textual dos quatro mutantes conferida com `git apply --check --recount --unidiff-zero`. [nao verificado]
+
+Suíte, RED observado e morte dos mutantes [nao verificado], conforme solicitado. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/disputa_emissao.py, testemunha=pks_entradas_abertas, RED=app/ponto/tests/test_orfao_com_par_nao_pergunta.py, quem-mais-le=APIs/triagem/fábrica/comando retroativo, juizes novos=0, padrao=juiz unico
+
+## Mutantes
+
+**M7 — Suprime a aquisição inicial da trava.** Devem cair os dois testes de `CorridaOrfaoComParTest`. Morte observada [nao verificado]. [nao verificado]
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1957 +1957 @@
+-    if colab.pk not in colaboradores_travados():
++    if colab.pk in colaboradores_travados():
+```
+
+**M8 — API principal devolve a lista anterior.** Deve cair `test_api_principal_devolve_e_avisa_so_motivos_da_emissao`. Morte observada [nao verificado].
+
+```diff
+diff --git a/app/api/views.py b/app/api/views.py
+--- a/app/api/views.py
++++ b/app/api/views.py
+@@ -814 +814 @@
+-        'motivos_disputa': motivos_emitidos,
++        'motivos_disputa': motivos_anomalia if em_disputa else [],
+```
+
+**M9 — API gêmea devolve a lista anterior.** Deve cair `test_api_gemea_devolve_e_avisa_so_motivos_da_emissao`. Morte observada [nao verificado].
+
+```diff
+diff --git a/app/api/views_core.py b/app/api/views_core.py
+--- a/app/api/views_core.py
++++ b/app/api/views_core.py
+@@ -803 +803 @@
+-        'motivos_disputa': motivos_emitidos,
++        'motivos_disputa': motivos_anomalia if em_disputa else [],
+```
+
+**M10 — Avisos recebem a lista anterior.** Devem cair os selos de aviso das duas APIs, inclusive os casos sem disputa. Morte observada [nao verificado].
+
+```diff
+diff --git a/app/api/views.py b/app/api/views.py
+--- a/app/api/views.py
++++ b/app/api/views.py
+@@ -804 +804 @@
+-    _aviso = aviso_do_dia(colab, motivos_emitidos)
++    _aviso = aviso_do_dia(colab, motivos_anomalia)
+diff --git a/app/api/views_core.py b/app/api/views_core.py
+--- a/app/api/views_core.py
++++ b/app/api/views_core.py
+@@ -793 +793 @@
+-    _aviso = aviso_do_dia(colab, motivos_emitidos)
++    _aviso = aviso_do_dia(colab, motivos_anomalia)
+```
+
+## Diff da cura
+
+```diff
+diff --git a/app/api/views.py b/app/api/views.py
+index cb9a63ddf..bf43751e2 100644
+--- a/app/api/views.py
++++ b/app/api/views.py
+@@ -748,0 +749 @@ def api_bater_ponto(request):
++    motivos_emitidos = []
+@@ -760,0 +762,2 @@ def api_bater_ponto(request):
++        if em_disputa:
++            motivos_emitidos = disputa.motivos_da_emissao
+@@ -801 +804 @@ def api_bater_ponto(request):
+-    _aviso = aviso_do_dia(colab, motivos_anomalia)
++    _aviso = aviso_do_dia(colab, motivos_emitidos)
+@@ -811 +814 @@ def api_bater_ponto(request):
+-        'motivos_disputa': motivos_anomalia if em_disputa else [],
++        'motivos_disputa': motivos_emitidos,
+diff --git a/app/api/views_core.py b/app/api/views_core.py
+index 7fc7d3a62..229576a50 100644
+--- a/app/api/views_core.py
++++ b/app/api/views_core.py
+@@ -737,0 +738 @@ def api_bater_ponto(request):
++    motivos_emitidos = []
+@@ -749,0 +751,2 @@ def api_bater_ponto(request):
++        if em_disputa:
++            motivos_emitidos = disputa.motivos_da_emissao
+@@ -790 +793 @@ def api_bater_ponto(request):
+-    _aviso = aviso_do_dia(colab, motivos_anomalia)
++    _aviso = aviso_do_dia(colab, motivos_emitidos)
+@@ -800 +803 @@ def api_bater_ponto(request):
+-        'motivos_disputa': motivos_anomalia if em_disputa else [],
++        'motivos_disputa': motivos_emitidos,
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+index f2fc417c5..2fcd83b96 100644
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1847,0 +1848,82 @@ def _retratar_cobrancas_das_celulas_do_lote(colab, lote, agora):
++def _retratar_orfas_de_entradas_fechadas(colab):
++    """Retira a pergunta do dia cuja entrada denunciada perdeu a premissa.
++
++    O contexto agregado pode listar vários dias. O PK e o dia do turno
++    identificam a evidência, inclusive para a pergunta que nasceu sem célula.
++    A chamada ocorre sob a mesma trava que protege a releitura na emissão.
++    """
++    from functools import partial
++
++    from django.utils import timezone
++    from chamados.juizes import dia_da_pergunta_trancado, pergunta_respondida
++    from chamados.models import DecisaoPergunta, PerguntaDisputa
++    from chamados.services.fio import executar_sob_cerca
++    from chamados.services.materializacao import pergunta_em_voo
++    from core.utils import get_user_sistema
++    from ponto.models import Batida
++    from ponto.turnos import dias_das_batidas_identificadas
++    from ponto.utils_turno_orfao import pks_entradas_abertas
++
++    perguntas = PerguntaDisputa.objects.filter(
++        disputa__colaborador=colab, disputa__fechada_em__isnull=True,
++        motivo='orfao_14h', conversa=False, data_evento__isnull=False,
++        materializada_em__isnull=True, validada_em__isnull=True,
++    ).select_related('disputa', 'celula').prefetch_related('decisoes').order_by('pk')
++    evidencias = []
++    pks = set()
++    for p in perguntas:
++        ctx = p.disputa.contexto or {}
++        sse = ctx.get('saida_sem_entrada')
++        if sse and (not sse.get('data') or sse['data'] == p.data_evento.isoformat()):
++            continue
++        pendentes = (ctx.get('orfao_14h') or {}).get('entradas_pendentes') or []
++        ids = {e['pk'] for e in pendentes if (e or {}).get('pk')}
++        entrada_id = (ctx.get('entrada_sem_saida') or {}).get('entrada_id')
++        if entrada_id:
++            ids.add(entrada_id)
++        if ids:
++            evidencias.append((p, ids))
++            pks.update(ids)
++    if not evidencias:
++        return 0
++
++    agora = timezone.now()
++    abertas = pks_entradas_abertas(colab, agora=agora)
++    if not (pks - abertas):
++        return 0
++    dias = dias_das_batidas_identificadas(Batida.objects.filter(colaborador=colab, pk__in=pks | abertas))
++    dias_abertos = {dias.get(pk) for pk in abertas}
++    if None in dias_abertos:
++        return 0
++    candidatas = [p for p, ids in evidencias if p.data_evento not in dias_abertos
++                  and any(dias.get(pk) == p.data_evento for pk in ids - abertas)]
++    if not candidatas:
++        return 0
++
++    PerguntaDisputa.trava_na_ordem(colab, abertas_do_colaborador=True, perguntas=candidatas,
++                                   chamados=[p.chamado_destino_id for p in candidatas])
++    user = get_user_sistema()
++    disputas = {}
++    n = 0
++    for p in candidatas:
++        if (pergunta_em_voo(p.pk) or pergunta_respondida(DecisaoPergunta.composta(p))
++                or dia_da_pergunta_trancado(p)):
++            continue
++        gravou, vetadas = executar_sob_cerca(partial(
++            p.disputa.remover_motivo, p.motivo, user, evento='entrada_fechada',
++            resolucao='A entrada denunciada foi fechada pelo histórico de batidas.',
++            pergunta=p, agora=agora))
++        if gravou and not vetadas:
++            n += 1
++            disputas[p.disputa_id] = p.disputa
++    for disputa in disputas.values():
++        try:
++            with transaction.atomic():
++                if disputa.fechada_em is None and disputa.pode_fechar():
++                    disputa.fechar(user, resolucao='A entrada denunciada foi fechada pelo histórico de batidas.')
++        except Exception:
++            _log.exception('entrada fechada: fechar disputa=%s falhou', disputa.pk)
++    return n
++
++
++@transaction.atomic
+@@ -1867,0 +1950,9 @@ def reconciliar_chamados_colab(colab):
++    from chamados.models import PerguntaDisputa
++    from chamados.services.trava_do_colaborador import colaboradores_travados
++
++    # O INSERT da batida já ocorreu. A emissão pode ter lido a entrada ainda
++    # aberta e estar criando perguntas invisíveis até o commit dela. Mesmo [nao verificado]
++    # quando o cartório não tem célula para julgar, espere o dono antes da
++    # primeira leitura de perguntas e chamados.
++    if colab.pk not in colaboradores_travados():
++        PerguntaDisputa.trava_do_colaborador(colab)
+@@ -1868,0 +1960 @@ def reconciliar_chamados_colab(colab):
++    n += _retratar_orfas_de_entradas_fechadas(colab)
+diff --git a/app/chamados/services/disputa_emissao.py b/app/chamados/services/disputa_emissao.py
+index 07f857204..131f78d74 100644
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -743 +743,2 @@ def criar_ou_atualizar_disputa(colaborador, motivos, contexto, origem='varredura
+-    Retorna a DisputaSupervisao (nova ou atualizada).
++    Retorna a DisputaSupervisao (nova ou atualizada), com motivos_da_emissao
++    em memória para os leitores deste ato, ou None.
+@@ -820,0 +822 @@ def criar_ou_atualizar_disputa(colaborador, motivos, contexto, origem='varredura
++    disputa.motivos_da_emissao = motivos_lista
+diff --git a/app/ponto/tests/test_orfao_com_par_nao_pergunta.py b/app/ponto/tests/test_orfao_com_par_nao_pergunta.py
+index 050081dda..4efc09b78 100644
+--- a/app/ponto/tests/test_orfao_com_par_nao_pergunta.py
++++ b/app/ponto/tests/test_orfao_com_par_nao_pergunta.py
+@@ -2,0 +3,2 @@ import datetime as dt
++import json
++from concurrent.futures import ThreadPoolExecutor
+@@ -3,0 +6 @@ from copy import deepcopy
++from threading import Event
+@@ -7 +10,2 @@ from django.contrib.auth.models import User
+-from django.test import TestCase
++from django.db import connection, connections, transaction
++from django.test import TestCase, TransactionTestCase, skipUnlessDBFeature
+@@ -10 +14 @@ from freezegun import freeze_time
+-from rest_framework.test import APIClient
++from rest_framework.test import APIClient, APIRequestFactory, force_authenticate
+@@ -38,2 +42 @@ def instante(dia, hora):
+-@freeze_time('2026-10-22 17:00:00+00:00')
+-class OrfaoComParTest(TestCase):
++class _CenarioOrfaoComPar:
+@@ -110,0 +114,3 @@ class OrfaoComParTest(TestCase):
++
++@freeze_time('2026-10-22 17:00:00+00:00')
++class OrfaoComParTest(_CenarioOrfaoComPar, TestCase):
+@@ -162,0 +169,67 @@ class OrfaoComParTest(TestCase):
++    def _saida_offline(self, view, *, sem_foto, motivo_anterior=None):
++        from ponto.services.aviso_da_batida import aviso_do_dia
++
++        self._escala()
++        entrada = self._batida(DIA, 19, 'E')
++        self.assertEqual(self._contexto()['orfao_14h']['entradas_pendentes'][0]['pk'], entrada.pk)
++        if motivo_anterior:
++            anterior = criar_ou_atualizar_disputa(self.colab, [motivo_anterior], {})
++            self.assertIsNotNone(anterior)
++        saida = instante(VIRADA, 7)
++        dados = {'tipo': 'S', 'latitude': '-23.31', 'longitude': '-51.16',
++                 'timestamp_dispositivo': saida.isoformat()}
++        if not sem_foto:
++            dados['device_id'] = 'orfao-com-par'
++        req = APIRequestFactory().post('/api/ponto/bater/', dados, format='multipart')
++        force_authenticate(req, user=self.colab.usuario)
++        with patch('chamados.models.criar_ou_atualizar_disputa', wraps=criar_ou_atualizar_disputa) as emitir, \
++                patch('ponto.services.aviso_da_batida.aviso_do_dia', wraps=aviso_do_dia) as aviso:
++            resposta = view(req)
++        self.assertEqual(resposta.status_code, 200, resposta.data)
++        self.assertTrue(Batida.objects.filter(colaborador=self.colab, tipo='S', timestamp=saida).exists())
++        self.assertEqual(self._abertas(), set())
++        emitir.assert_called_once()
++        self.assertIn('orfao_14h', emitir.call_args.args[1])
++        self.assertEqual(emitir.call_args.args[2]['orfao_14h']['entradas_pendentes'][0]['pk'], entrada.pk)
++        esperados = ['foto_ausente'] if sem_foto else []
++        corpo = json.loads(resposta.render().content)
++        self.assertEqual(corpo['em_disputa'], sem_foto)
++        self.assertEqual(corpo['motivos_disputa'], esperados)
++        aviso.assert_called_once_with(self.colab, esperados)
++        self.assertEqual(corpo['aviso'], '')
++        if sem_foto:
++            self.assertIn('foto_ausente', emitir.call_args.args[1])
++            if motivo_anterior:
++                anterior.refresh_from_db()
++                self.assertCountEqual(anterior.motivos, [motivo_anterior, 'foto_ausente'])
++                self.assertCountEqual(self._perguntas(), [(motivo_anterior, VIRADA), ('foto_ausente', DIA)])
++            else:
++                self.assertEqual(self._perguntas(), [('foto_ausente', DIA)])
++        else:
++            self._sem_disputa()
++
++    def test_api_principal_devolve_e_avisa_so_motivos_da_emissao(self):
++        from api.views import api_bater_ponto
++
++        self._saida_offline(api_bater_ponto, sem_foto=True)
++
++    def test_api_gemea_devolve_e_avisa_so_motivos_da_emissao(self):
++        from api.views_core import api_bater_ponto
++
++        self._saida_offline(api_bater_ponto, sem_foto=True)
++
++    def test_api_em_disputa_agregada_devolve_so_motivos_do_ato(self):
++        from api.views import api_bater_ponto
++
++        self._saida_offline(api_bater_ponto, sem_foto=True, motivo_anterior='gps_mock')
++
++    def test_api_principal_sem_disputa_avisa_sem_orfao(self):
++        from api.views import api_bater_ponto
++
++        self._saida_offline(api_bater_ponto, sem_foto=False)
++
++    def test_api_gemea_sem_disputa_avisa_sem_orfao(self):
++        from api.views_core import api_bater_ponto
++
++        self._saida_offline(api_bater_ponto, sem_foto=False)
++
+@@ -320,0 +394,126 @@ class OrfaoComParTest(TestCase):
++
++
++@skipUnlessDBFeature('has_select_for_no_key_update')
++@freeze_time('2026-10-22 17:00:00+00:00')
++class CorridaOrfaoComParTest(_CenarioOrfaoComPar, TransactionTestCase):
++    def setUp(self):
++        self.setUpTestData()
++        super().setUp()
++        self._escala()
++        self.entrada = self._batida(DIA, 19, 'E')
++        self.contexto = self._contexto()
++        self.assertEqual(self.contexto['orfao_14h']['entradas_pendentes'][0]['pk'], self.entrada.pk)
++        # Sem célula, o cartório retorna antes da trava. A reconciliação da
++        # batida precisa serializar também esse caminho.
++        self.assertFalse(CelulaDia.objects.filter(colaborador=self.colab, data__lte=VIRADA).exists())
++
++    def _emitir(self, colab):
++        return criar_ou_atualizar_disputa(colab, ['orfao_14h'], self.contexto)
++
++    def _registrar_saida(self, colab):
++        from ponto.registro_batida import registrar_batida
++
++        batida, erro = registrar_batida(colab, instante(VIRADA, 7), 'S', 'app')
++        self.assertIsNone(erro)
++        self.assertIsNotNone(batida)
++        return batida.pk
++
++    def _em_outra_conexao(self, ato, pids, pronta):
++        try:
++            with connection.cursor() as cur:
++                cur.execute("SET lock_timeout = '15s'")
++                cur.execute('SELECT pg_backend_pid()')
++                pids.append(cur.fetchone()[0])
++            pronta.set()
++            with push_disputa_silenciado(): [nao verificado]
++                return ato(Colaborador.objects.get(pk=self.colab.pk))
++        finally:
++            connections.close_all()
++
++    def _esperar_trava(self, pid, terminou):
++        # O relógio de negócio está congelado. Event.wait limita a espera
++        # real e pg_blocking_pids identifica quem possui a trava.
++        with connection.cursor() as cur:
++            cur.execute('SELECT pg_backend_pid()')
++            dono = cur.fetchone()[0]
++            self.assertNotEqual(pid, dono)
++            for _ in range(1000):
++                if terminou.is_set():
++                    self.fail('O ato passou pela reconciliação antes do commit concorrente') [nao verificado]
++                cur.execute('SELECT pg_stat_clear_snapshot()')
++                cur.execute('SELECT pg_blocking_pids(pid), query FROM pg_stat_activity WHERE pid = %s', [pid])
++                linha = cur.fetchone()
++                self.assertIsNotNone(linha, 'A outra conexão terminou sem esp
+
+[truncado em 20000 de 23474 caracteres]
 
 ## 19/12 22:52 · sessao 1b1e11e4f29a · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
 
@@ -2071,24 +2462,4 @@ Travar C por pessoa ou por lotes menores dentro do mesmo atomic mantém as linha
 
 O modo existente é `NO KEY UPDATE`, compatível com o KEY SHARE da FK. A inserção da batida permanece pela porta de chão, mas os receivers síncronos, a lavra e a anotação da foto podem aguardar C ou a entrega. O custo potencial é o restante do atomic externo. Duração efetiva e impacto na latência [nao verificado]. `app/chamados/models.py:3304`, `app/colaboradores/services/feriado_do_posto.py:321-326`, `app/ponto/models.py:27`, `app/ponto/registro_batida.py:222-230,346-380,453-464`, `app/ponto/signals.py:97-114,167-171,246-273`, `app/ponto/services/cartorio.py:1055-1093`, `CLAUDE.md:120-121`, `app/docs/LEIS.md:78`.
 
-## 19/12 22:00 · sessao 252080e590b2 · - · - · origem=Ronald (tmux)
-
-**B2 bloqueia o pouso.** É produzível por portas normais: [nao verificado]
-
-1. No dia 14, depois do cron das 05:50, vincular pessoa ativa a uma EC iniciada no dia 15, sem célula anterior. A criação ignora os signals de regeneração, o trecho passado só regenera quando `data_inicio <= hoje`, e o suplemento futuro seleciona exclusivamente células existentes. `app/colaboradores/views.py:464-478`, `app/colaboradores/services/vinculo.py:317-330,352-366`, `app/escala/signals.py:54-55,111-112`, `app/ponto/services/cadastro_futuro.py:23-29,52-67`, `app/config/crons.py:467`.
-2. No dia 15, antes do cron, registrar entrada própria. A API aceita o ativo, grava pela porta única e aciona o cartório, que retorna sem célula. `app/api/urls.py:67`, `app/api/views.py:408-418,659-673`, `app/ponto/registro_batida.py:218-230`, `app/ponto/signals.py:168-171`, `app/ponto/services/cartorio.py:2427-2429`.
-3. Efetivar então a demissão retroativa ao dia 10 pela UI. O juiz admite a data, o executor grava o desligamento, e o encerramento recusa a EC iniciada no dia 15. `app/colaboradores/views.py:1563-1576`, `app/colaboradores/services/desligamento.py:57-101,158-184,230-232`, `app/colaboradores/services/vinculo.py:650-669,687-699,883-893`.
-4. O cron anterior à O50 criaria a célula coberta, enquanto a c3 sai antes do nascimento. O cartório diário só recebe células existentes. `app/ponto/portas/celula.py:1477-1490`, `app/ponto/management/commands/gerar_celulas.py:337-353`, `app/ponto/management/commands/processar_cartorio.py:47-71`, `x_3_diff_da_obra.patch`.
-5. Perde-se a lavratura do `FURO_PARCIAL` exigida pelo selo O66. O cartório conserva o julgamento para desligados, com emissão de cobranças vedada. `app/chamados/tests/test_o66_classe_c_memoria.py:296-304`, `app/ponto/services/cartorio.py:1619-1625,1731-1738,2029-2030,2141`.
-
-O PRINCÍPIO considera suficiente reprodução por porta de produção ou dado real, e regressão criada pela volta bloqueia. Ocorrência efetiva e efeito monetário em produção [nao verificado]. `CLAUDE.md:162-170`.
-
-**Autoridade da jornada:** `batidas_do_dia_turno(colab, dia) -> tuple`, que lê `turnos_do_colab` pelo `data_turno` e exclui retratadas. A forma em lote existente é `CargaDaJanela(colaboradores, ini, fim, *, dias_anteriores=0).turnos(colab, *, ate=None)`, agrupando as marcas dos turnos por dia em memória. `app/ponto/turnos.py:3416-3444,3304-3327,3341-3361`.
-
-Para a marca órfã sem turno reclamante, a autoridade de apresentação é `dia_das_batidas(colab, ini, fim, *, batida_reapresentada=None)`, com fallback civil. Sua forma em lote é `CargaDaJanela.dia_das_batidas(colab, *, ate=None)`. `app/ponto/turnos.py:3027-3054,3380-3383`. O universo vem de `batidas_apuraveis(colab, ini=None, fim=None, *, batidas=None)`. `app/ponto/turnos.py:2992-3024`.
-
-T4.2 `_fora(colab)` conserva a classe de toda a pessoa conforme presença de marca apurável a partir da meia-noite civil de D+1. Até a cauda de D pode acionar essa classe. Para (c), a alimentação em lote deve morar na própria autoridade, preservando sua semântica. O selo O66 exige julgamento de célula existente mesmo quando a batida é distante. `app/escala/services/leitor_celula.py:38-67`, `app/chamados/tests/test_o66_classe_c_memoria.py:279-294`.
-
-Nenhum arquivo foi escrito. Duas janelas de leitura em `turnos.py` excederam o limite aproximado por erro de seleção, já informado ao agente principal.
-
-_5293 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5294 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
