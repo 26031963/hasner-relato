@@ -1,7 +1,223 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 12:34** · publicado em **20/12/2026 12:34** (UTC-3)
+> Ultima resposta processada: **20/12/2026 12:34** · publicado em **20/12/2026 12:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 12:34 · sessao 35c15b8a7f10 · ROTULO-APLICADA-SEM-BATIDA · leitura · origem=Code
+
+RESUMO: reduzir | proximo: medir por classe e recortar ao rotulo e ao resumo comprovavel | onde: app/chamados/services/materializacao.py:973
+
+## 1. Conferência dos cinco bloqueios
+
+Os cinco achados têm fundamento no código. A distinção decisiva é entre os defeitos introduzidos pela apresentação nova e os defeitos anteriores que essa apresentação tornou mais evidentes. O delta da ap4 acrescenta exclusivamente a declaração do leitor C20 no selo estrutural. (`app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:379`, anexo x_3)
+
+### B1 — Contradição entre encerramento e área de ação
+
+**Confirmado.**
+
+1. Uma pergunta muda pertence a uma disputa aberta. A competência do seu dia é trancada. O C6 considera a pergunta morta, mas seu estado continua `PENDENTE`. (`app/chamados/juizes.py:1603-1610`, `app/chamados/models.py:3714-3722`)
+2. O explicador produz `resolvida`, `sem_resposta=True` e «Nada a fazer». (`app/chamados/services/explicador.py:105-113`)
+3. O C7 permite fechar a disputa, e o desenlace contabiliza o encerramento sem resposta. (`app/chamados/models.py:2137-2146`, `app/chamados/services/desenlace.py:70-82`)
+4. O carregador conserva todas as perguntas da disputa aberta na área de ação. O filtro de vitalidade é aplicado às perguntas de disputas fechadas. (`app/chamados/services/fio.py:330-347`)
+5. A área de ação imprime «Aguardando resposta do colaborador». (`app/templates/chamados/partials/modal_fio.html:356-358`)
+
+Na variante respondida, a escolha sem validação retorna `None` na testemunha de aplicação. A guarda permite Validar, e a disputa aberta permite Rejeitar. (`app/chamados/services/materializacao.py:972-976`, `app/chamados/services/fio.py:380-386`, `app/templates/chamados/partials/modal_fio.html:285-338`)
+
+O RED atual procura uma grafia diferente daquela exibida pela área de ação. (`app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:333-347`)
+
+**Origem:** a espera e os formulários já existiam na main. A contradição explícita com o encerramento individual foi introduzida pela volta 3. A main também admitia a contradição entre «Tudo validado e gravado» e a espera. (`app/chamados/services/desenlace.py:63-104`, `app/chamados/services/explicador.py:105-124`, anexo x_5)
+
+**Princípio 7b:** regressão de apresentação e bug no caminho da fatia pela porta real do modal. A existência dos botões, isoladamente, não prova uma escrita proibida, pois a O44 admite o toque administrativo sobre o dia arquivado. (`CLAUDE.md:163-169`, `app/chamados/views.py:924,962`, `app/docs/BACKLOG.md:1505`)
+
+### B2 — Promessa de encaminhamento à Pauta do DP
+
+**Confirmado.**
+
+1. Uma disputa possui uma resposta sem veredito de 29/09 e uma pergunta viva de 22/10.
+2. Tranca-se a competência 10, cujo corte é dia 21. A competência do chamado-container segue o fato mais recente, permanecendo na competência 11. (`app/chamados/juizes.py:2642-2677`)
+3. `competencia_trancada.medir` encontra a primeira pergunta pela data e inclui sua resposta em `decidir_pelo_dp`. (`app/chamados/services/competencia_trancada.py:101-139`)
+4. A segunda pergunta impede o fechamento da disputa. O contador `acoes` soma encerramentos de chamados, perguntas e disputas, deixando de fora `decidir_pelo_dp`. (`app/chamados/services/competencia_trancada.py:174-184`)
+5. Sem outros encerramentos, `acoes=0`. O disparo retorna antes da publicação. (`app/chamados/services/competencia_trancada.py:188-193,305-312`)
+6. Apesar disso, o explicador afirma que a decisão vai para a Pauta. (`app/chamados/services/explicador.py:119-124`)
+
+Mesmo com ações positivas, uma Pauta anterior viva pode ser devolvida sem atualização, e a ausência de superusuário ativo impede a publicação. (`app/chamados/services/competencia_trancada.py:241-261`)
+
+**Origem:** a lacuna do publicador já existia na main pelo mesmo gesto de trancar. A promessa textual foi trazida pela volta 3. (`app/chamados/services/competencia_trancada.py:188-261`, `app/chamados/services/explicador.py:119-124`, anexo x_5)
+
+**Princípio 7b:** bloqueia como regressão de apresentação e promessa descumprida no escopo ampliado. A publicação individual é alheia à entrega original registrada para o rótulo. (`CLAUDE.md:163-169`, `app/docs/BACKLOG.md:2520`)
+
+### B3 — Consultas adicionais por pergunta trancada
+
+**Confirmado por inspeção estática.**
+
+1. A leitura de `p.estado` passa pelo C6. (`app/chamados/models.py:3714-3722`)
+2. O C6 consulta a tranca e memoriza o veredito de vitalidade. (`app/chamados/juizes.py:968-981,1603-1610`)
+3. O explicador consulta o C20 novamente nas perguntas mudas encerradas e nas respondidas. (`app/chamados/services/explicador.py:105-124`)
+4. A procura pelo toque administrativo memoriza o resultado positivo. A ausência de toque pode repetir as consultas. (`app/chamados/juizes.py:1382-1418`)
+5. As leituras adicionais percorrem as trilhas, a célula e o chamado vinculado. O acréscimo estático é de duas a cinco consultas por pergunta no cenário descrito. (`app/chamados/juizes.py:1450-1507`)
+
+O teste de cinco consultas utiliza perguntas já validadas e deixa esses ramos descobertos. (`app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:210-224`)
+
+**Origem:** regressão introduzida pela volta 3. A ap4 apenas regularizou a declaração do consumidor. (`app/chamados/services/explicador.py:109,119`, `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:379`)
+
+**Princípio 7b:** regressão de desempenho criada pela volta, no caminho de renderização da fatia. O SQL efetivamente capturado e seu impacto em produção estão [nao verificado]. (`CLAUDE.md:163-169`)
+
+### B4 — Pergunta carimbada sem resposta contabilizada como resposta
+
+**Confirmado.**
+
+1. A calibração da âncora aciona `remover_motivo` numa disputa que possui outro motivo. (`app/escala/signals.py:156-182`)
+2. A pergunta muda recebe o carimbo de `VIA_MOTIVO_RETRATADO`, preservando a resposta vazia. (`app/chamados/models.py:2549-2569,3974-3984`)
+3. A propriedade `estado` retorna `RESOLVIDA`, e o juiz de materialização aceita a via de identidade. (`app/chamados/models.py:3714-3722`, `app/chamados/juizes.py:776-789`)
+4. O explicador atribui `prova_batida=False`. (`app/chamados/services/explicador.py:139-155`)
+5. Se a outra pergunta estiver resolvida e C7 permitir fechar, o desenlace contabiliza a muda carimbada como «sem prova de batida desta resposta». (`app/chamados/models.py:2137-2146`, `app/chamados/services/desenlace.py:72-80`)
+
+O teste da calibração demonstra o produtor real da pergunta muda retratada. Para reproduzir também a frase agregada, é necessário que o motivo restante permita o fechamento pelo C7. (`app/escala/tests/test_signal_ancora.py:38-73`)
+
+**Origem:** o produtor e a resolução por identidade já existiam na main. A categoria incorreta nasceu com a obra, nas primeiras voltas, e permaneceu após a cura parcial da volta 3. (`app/chamados/services/explicador.py:105-155`, `app/chamados/services/desenlace.py:72-80`, anexos x_4, x_2 e x_5)
+
+**Princípio 7b:** bug de apresentação provado no caminho da fatia. (`CLAUDE.md:163-169`)
+
+### B5 — Pendência administrativa oculta batida comprovável
+
+**Confirmado.**
+
+1. Uma resposta de 13h sem régua identificável entra na derivação pelo motivo. (`app/chamados/tests/test_hx_tipo_pelo_marco.py:124-136`)
+2. O materializador pode plantar a batida e registrar a pendência de conferência do tipo. (`app/chamados/services/materializacao.py:729-744,1554-1562,1746-1750`)
+3. A batida vinculada viva pode ser reconhecida pelo ramo `slot_vinculada`. (`app/chamados/juizes.py:816-821`)
+4. O explicador retorna antecipadamente `pendencia_admin`, afirmando que o sistema não plantou a batida. (`app/chamados/services/explicador.py:132-138`)
+5. Se C7 permitir fechar, a ausência da chave `prova_batida` faz o desenlace contabilizar o item entre aqueles sem prova. (`app/chamados/services/desenlace.py:67-80`)
+
+**Origem:** a mensagem antecipada e incorreta já existia na main. A contagem incorreta no resumo nasceu com a obra. (`app/chamados/services/explicador.py:132-146`, `app/chamados/services/desenlace.py:67-80`, anexo x_5)
+
+**Princípio 7b:** bug no caminho da fatia, enquanto a fatia se comprometer a informar a prova de gravação. (`CLAUDE.md:163-169`)
+
+## 2. Enquadramento consolidado pelo PRINCÍPIO
+
+| Bloqueio | Origem do defeito apresentado na ap4 | Enquadramento |
+|---|---|---|
+| B1 | Volta 3 sobre área de ação preexistente | Regressão e bug no caminho do modal. `explicador.py:105-124`, `fio.py:330-347` |
+| B2 | Publicador preexistente, promessa nova na volta 3 | Regressão de apresentação e entrega prometida sem garantia. `competencia_trancada.py:188-261`, `explicador.py:119-124` | [nao verificado]
+| B3 | Volta 3 | Regressão de consultas. `explicador.py:109,119`, `juizes.py:1382-1418` |
+| B4 | Primeiras voltas da obra | Bug no caminho do resumo. `desenlace.py:72-80` |
+| B5 | Mensagem antiga, contagem nova | Bug no caminho do resumo. `explicador.py:132-146`, `desenlace.py:67-80` |
+
+Dinheiro errado gravado, alteração de competência exportada, corrupção silenciosa de dados ou efeito financeiro decorrente desses cinco achados estão [nao verificado].
+
+A última volta regularizou o selo estrutural, mas manteve os cinco comportamentos. (`app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:379`, anexo x_3)
+
+## 3. Classe comum e fonte única
+
+**Classe:** apresentação que atribui à resposta, à batida ou ao encerramento consequências que a autoridade consultada não demonstrou. (`app/chamados/services/explicador.py:98-155`, `app/chamados/services/desenlace.py:63-104`, `app/docs/LEIS.md:60`)
+
+Essa classe explica os bloqueios semânticos da ap1, da ap2 e os B1, B2, B4 e B5 da ap4. B3 é a regressão de custo causada pela ampliação da leitura. A falha efetiva de publicação de B2 pertence ainda ao produtor da Pauta. (`app/chamados/services/explicador.py:105-155`, `app/chamados/services/competencia_trancada.py:188-261`, `app/chamados/juizes.py:1382-1418`)
+
+A fonte única de **apresentação por pergunta** já existe em `explicador.explicar_pergunta`. O agregador `por_que_nao_fecha` reúne os itens, consulta C7 e é consumido pelo resumo e pela gaveta. (`app/chamados/services/explicador.py:98-209`, `app/chamados/services/desenlace.py:63-106`, `app/templates/chamados/partials/modal_fio.html:477-489`)
+
+O fio já possui cache por disputa e compartilha as instâncias das perguntas. A área de ação, entretanto, continua consumindo separadamente a resposta vigente e a testemunha de aplicação. (`app/chamados/services/fio.py:558-599`)
+
+Para a cura integral dessa classe, a área de ação pode consumir a mesma explicação por `pergunta_id`, preservando as autoridades existentes:
+
+- C6 para vitalidade.
+- C7 para possibilidade de fechamento.
+- C20 para arquivamento pela tranca.
+- Juiz detalhado da materialização para prova de batida.
+- Guarda existente para possibilidade de validar.
+
+`app/core/juizes.py:300-314`, `app/chamados/juizes.py:754-895`, `app/chamados/services/fio.py:380-386`.
+
+## 4. Decisão de laço — REDUZIR
+
+O laço está caracterizado. A ap2 apresenta um bloqueio em `explicador.py`. A ap4 apresenta cinco, no mesmo arquivo. A condição está prevista no item (c) da LEI-PELO-CODEX. (`CLAUDE.md:210-218`, anexos x_1 e x_2)
+
+A origem registrada é suficientemente medida para justificar a cura do rótulo: **361 perguntas de 88 colaboradores**. O próprio BACKLOG registra que passou pela pergunta 2 da ENTRADA-DE-OBRA e falta responder à pergunta 3. (`app/docs/BACKLOG.md:2520`)
+
+| Caminho | O que sustenta | O que pesa contra |
+|---|---|---|
+| CONTINUAR | Aproveita a classificação de prova e os testes das primeiras voltas. | Exige harmonizar a área de ação, garantir a publicação da Pauta e corrigir o custo do C20. `explicador.py:105-155`, `competencia_trancada.py:188-261` | [nao verificado]
+| REDUZIR | Preserva a correção do defeito medido e a afirmação honesta de gravação no resumo. | Deixa a harmonização integral da área de ação e os defeitos do publicador para suas obras donas. `materializacao.py:948-976`, `BACKLOG.md:1499,2140,2520,3331` | [nao verificado]
+| REDESENHAR | Permite organizar os três leitores em torno da explicação existente. | Amplia o trabalho para uma classe cuja incidência ainda precisa ser medida e envolve arquivos compartilhados. `fio.py:558-599`, `modal_fio.html:159-358,477-489` |
+
+### O que fica para pousar
+
+- O retorno `carimbada` da testemunha já existente. (`app/chamados/services/materializacao.py:948-976`)
+- A classificação dos ramos que efetivamente fornecem prova de batida. (`app/chamados/juizes.py:752`)
+- Um resumo conservador, que afirma gravação somente quando os itens possuem prova positiva. Nos demais casos, informa a possibilidade de fechamento dada pelo C7. (`app/chamados/services/desenlace.py:63-104`)
+- A correção de B4 e B5 na linguagem que permanecer nesse resumo. (`app/chamados/services/explicador.py:132-155`, `app/chamados/services/desenlace.py:72-80`)
+
+A simples troca de `aplicada` por `carimbada` seria insuficiente para resolver a afirmação incorreta visível no resumo. O template atual sequer imprime diretamente esses dois literais. (`app/templates/chamados/partials/modal_fio.html:237-283`, `app/chamados/services/desenlace.py:102-104`)
+
+### O que sai e para onde
+
+| Saldo | Destino sustentado pelo código e registro |
+|---|---|
+| B1 — Cobrança e ações oferecidas para pergunta encerrada | O38 quanto à comunicação da ação administrativa e REABRIR-QUESTIONARIO-DESTRUTIVO quanto à cobrança exclusivamente da pendente. `app/docs/BACKLOG.md:1499,3331` |
+| B2 — Garantia de publicação individual | Família da porta de competência. PORTA-CONFERE-TRAVA-C3 já registra outra interrupção do mesmo publicador. É candidata a receber esse caso. `app/docs/BACKLOG.md:2140`, `app/chamados/services/competencia_trancada.py:188-261` |
+| B3 — Acréscimo de consultas | Sai pela retirada da ampliação da volta 3. Eventual saldo de custo anterior pertence à EXPLICADOR-EM-LOTE. `app/chamados/services/explicador.py:109,119`, `app/docs/BACKLOG.md:2231` |
+
+O encaixe preciso do saldo de B1 e B2 nessas obras deve considerar suas medidas próprias. [nao verificado]
+
+**Condição da decisão:** LACO-MEDE-IMPACTO exige a medida por função real antes da decisão definitiva entre os três caminhos. Os 88 colaboradores sustentam o recorte original, mas a distribuição entre B1–B5 é desconhecida. A redução acima é o desenho candidato sustentado pela evidência disponível. (`app/docs/CORTES.md:736`, `CLAUDE.md:233-238`)
+
+O corte ENTRADA-E-LACO-POR-CLASSE-1912-1600 não foi localizado no CORTES da cópia. Seu teor literal está [nao verificado].
+
+## 5. Menor conjunto de mudanças e REDs
+
+| Arquivo | Mudança proposta |
+|---|---|
+| `app/chamados/services/materializacao.py:948-976` | Preservar `carimbada` e as precedências existentes. |
+| `app/chamados/juizes.py:752` | Preservar a classificação dos ramos com testemunha de batida. |
+| `app/chamados/services/explicador.py:98-128` | Retirar os ramos acrescentados pela volta 3 sobre mudas encerradas, tranca e promessa da Pauta. |
+| `app/chamados/services/explicador.py:132-155` | Aproveitar uma consulta ao juiz detalhado também quando houver pendência administrativa. Preservar simultaneamente a prova da batida e a necessidade de conferência. |
+| `app/chamados/services/desenlace.py:63-104` | Retirar as categorias ampliadas e as promessas de detalhe correspondentes. Manter as recusas e falhas existentes, a afirmação positiva condicionada à prova e uma frase neutra de fechamento nos demais casos. |
+| `app/templates/chamados/partials/modal_fio.html:480-486` | Retirar o hunk da obra que amplia a gaveta. |
+| `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:379` | Retirar a declaração do consumidor C20, junto com a chamada retirada. |
+
+As expectativas de teste da testemunha `carimbada` permanecem em `app/chamados/tests/test_estado_aplicacao.py:72-78`, `app/chamados/tests/test_bug_par_projetado.py:1165-1173,1210-1220` e `app/chamados/tests/test_e4c_f5_voltaC_sitios.py:120-123`.
+
+### REDs dos bloqueios que permanecem no recorte
+
+| Bloqueio | Teste que deve ficar vermelho na ap4 | [nao verificado]
+|---|---|
+| B4 | Calibrar a âncora pelo produtor real, mantendo outro motivo já resolvido. Exigir C7 favorável, ausência de resposta pela leitura composta, preservação do carimbo e ausência da afirmação «desta resposta» no resumo. Base da fixture em `app/escala/tests/test_signal_ancora.py:38-73`. |
+| B5 | Validar pelo fluxo real a resposta sem régua identificável. Exigir batida vinculada viva, testemunha positiva, pendência preservada e explicação que reconheça a batida juntamente com a conferência necessária. Base da fixture em `app/chamados/tests/test_hx_tipo_pelo_marco.py:124-136`. |
+
+A mordida original de `carimbada` já está expressa no teste da pergunta carimbada sem nenhuma batida. (`app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:226-230`)
+
+Para os saldos encaminhados às respectivas obras:
+
+- **B1:** estender o teste ao HTML integral da pergunta, abrangendo a segunda grafia da espera e os formulários efetivamente oferecidos. (`app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:333-347`)
+- **B2:** passar pela porta de trancar e exigir o ID da resposta no conteúdo da Pauta publicada, inclusive no cenário do container misto. (`app/chamados/tests/test_competencia_trancada.py:140-162`)
+- **B3:** comparar o SQL antes e depois do render com uma e várias perguntas trancadas, mudas e respondidas. (`app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:210-224`)
+
+A execução desses REDs está [nao verificado].
+
+## 6. Arquivos compartilhados
+
+| Arquivo | Situação |
+|---|---|
+| `app/chamados/services/fio.py` | Consumidor das testemunhas e da explicação, também responsável pela área de ação. Ausente do diff fornecido da obra. Uma cura integral de B1 alcançaria suas linhas 330–386 e 558–599. |
+| `app/templates/chamados/partials/modal_fio.html` | Alterado diretamente pela obra nas linhas 480–486. Contém também a área de validação, rejeição e histórico de respostas nas linhas 206–220 e 285–358. |
+
+A O38 tem o fio e os avisos da validação em seu escopo. A REABRIR-QUESTIONARIO-DESTRUTIVO tem a preservação das respostas e a cobrança exclusivamente da pendente. (`app/docs/BACKLOG.md:1499,3331`)
+
+**Sim, a redução pode evitar os dois arquivos no diff final contra a main.** A testemunha permanece em `materializacao.py`, sua classificação em `juizes.py`, e o resumo honesto em `explicador.py` e `desenlace.py`. O hunk novo do template sai do recorte. (`app/chamados/services/materializacao.py:948-976`, `app/chamados/juizes.py:752`, `app/chamados/services/explicador.py:139-155`, `app/chamados/services/desenlace.py:63-104`, anexo x_5)
+
+Os diffs efetivos em construção das outras duas obras estão [nao verificado].
+
+## 7. Medida faltante por função real
+
+A L-003 exige medir pela função real, e LACO-MEDE-IMPACTO exige o impacto antes da decisão definitiva. (`app/docs/LEIS.md:61`, `app/docs/CORTES.md:736`)
+
+O universo deve partir dos cartões efetivamente carregados por `montar_chamados_fio(com_explicacao=True)`, usando o explicador e o desenlace reais. Contar colaboradores distintos e perguntas distintas por competência, deduplicando a mesma pergunta quando sua disputa aparece em vários cartões. (`app/chamados/services/fio.py:558-573,661-664`)
+
+| Bloqueio | Leitura exata |
+|---|---|
+| B1 | Cruzar o item de `por_que_nao_fecha` com `pergunta_viva`, `dia_da_pergunta_trancado`, `RespostaParaTela`, `pode_validar_pergunta_no_fio` e o HTML renderizado. Contar perguntas declaradas encerradas que ainda exibem espera ou ações divergentes. Separar mudas, respondidas e dias tocados pelo admin. `app/chamados/services/fio.py:330-386,578-599` |
+| B2 | Por empresa e competência trancada, chamar `competencia_trancada.medir`. Cruzar os IDs de `decidir_pelo_dp` com o conteúdo das Pautas vivas da competência. Separar `acoes=0`, Pauta anterior e ausência de assinante ativo. `app/chamados/services/competencia_trancada.py:66-184,241-261` |
+| B3 | Contar as perguntas efetivamente explic
+
+[truncado em 20000 de 21879 caracteres]
 
 ## 20/12 12:34 · sessao 2ffe30b6af95 · COMPETENCIA-PAGA-UM-JUIZ · sonda · origem=Code
 
@@ -1574,17 +1790,4 @@ A destinação segue o PRINCIPIO vigente para os achados restantes. (`CLAUDE.md:
 
 Identidade dos HEADs por Git, execução dos testes e ocorrência dos contraexemplos em produção permanecem [nao verificado]. [nao verificado]
 
-## 20/12 11:49 · sessao 389bad8b57a6 · - · - · origem=Ronald (tmux)
-
-**B3 confirmado pelo código; recomendo manter o bloqueio e continuar com correção pontual.** O PRINCIPIO bloqueia bug provado no caminho da fatia, independentemente de ser anterior à volta (CLAUDE.md:162-167). B3 atinge diretamente as respostas das três ações alteradas pela g3 (app/templates/ponto/ausencias.html:292,314-345).
-
-- O perfil com visualização e sem edição é possível pelas permissões distintas e pelo quadro administrativo. A lista só exige visualização e exibe seleção, Aprovar e Cancelar (app/colaboradores/migrations/0038_acoes_classe2_residuais.py:8-9, app/colaboradores/mixins.py:322-330, app/core/views_quadro.py:43-45, app/ponto/views.py:2065-2070,2185-2189, app/templates/ponto/ausencias.html:117-124,151).
-- As três portas retornam 403 com `erro`. O middleware acrescenta `mensagem`, enquanto o tratador lê `msg` e o consumidor posterior exige texto (app/ponto/views.py:2360-2362,2415-2418,2455-2457, app/core/middleware.py:19-43, app/config/settings/base.py:62, app/templates/ponto/ausencias.html:212-216,314-317).
-- Cancelamento parcial é reproduzível sem concorrência. Lance A e B, cancele B, mantenha a lista sem filtro de status, selecione ambas e confirme Cancelar. A recebe a decisão, B conta como falha e o texto retornado é descartado pela tela (app/ponto/views.py:2248-2262,2461-2487, app/ponto/turnos.py:3474-3497, app/templates/ponto/ausencias.html:147-151,292).
-- Main já contém ambas as falhas, conforme os hunks de x_5 e x_6. O delta x_3 acrescenta recuperação de promessas rejeitadas, sem corrigir o consumo de JSON válido. Portanto B3 não nasce nem cresce funcionalmente na g3. Ocorrência concreta em produção [nao verificado].
-- B2 g2 e B3 g3 atingem o retorno da tela, com causas imediatas diferentes. B2 envolve exceção técnica e promessa rejeitada. B3 envolve promessa resolvida cujo resultado é lido incorretamente ou descartado (app/ponto/views.py:2385-2398, app/templates/ponto/ausencias.html:292,314-345).
-- O RED mínimo usa requisições reais Django, com permissão efetivamente limitada e com cancelamento parcial por registros produzidos pelas portas. Reutiliza o smoke existente e exige texto exato imediato, texto uma vez após GET, estado consumido, um POST e uma recarga. O arranjo precisaria transportar status HTTP e aceitar múltiplos IDs (app/ponto/tests/test_aviso_abono_portas_f2.py:468-569). Rejeição é acionada diretamente pelo smoke porque a barra só oferece Aprovar e Cancelar (app/templates/ponto/ausencias.html:117-124,336, app/ponto/tests/test_aviso_abono_portas_f2.py:550-552). Execução do RED [nao verificado].
-
-O gatilho formal de laço também merece registro. Os laudos g2 e g3 apresentam arquivos diferentes no `onde:` e redução de dois bloqueios para um, sem suites consecutivas vermelhas informadas. A condição automática da PARADA 3(c) não está satisfeita (CLAUDE.md:212-217). A comparação solicitada pode ser decidida pela lei viva.
-
-_5622 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5623 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
