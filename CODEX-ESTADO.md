@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:41** · publicado em **20/12/2026 18:41** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:43** · publicado em **20/12/2026 18:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:43 · sessao 097023cab564 · - · - · origem=Ronald (tmux)
+
+Sonda TXT entregue em três partes ao agente principal. A comparação usa a apuração devida em leitura e a montagem real do TXT, com identificação das divergências por colaborador, rubrica, porta e datas. `app/ponto/services/fechamento.py:648-675`, `app/folha/export.py:802-857`, `app/folha/services/vigia_txt.py:120-197`.
+
+Os donos dos dias localizados são consultados pelo juiz existente. A atribuição causal de divergências mensais sem localização diária permanece [nao verificado]. `app/ponto/management/commands/e6_oraculo.py:114-195`.
+
+Nenhuma sonda executada. Resultados de produção e duração efetiva [nao verificado].
 
 ## 20/12 18:41 · sessao 5a62feb83726 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -2596,23 +2604,4 @@ F4 pode avançar independentemente de F1, pois reutiliza a trava C já existente
 
 As saídas simples seguem `CLAUDE.md:233-238`. Recontagem independente das sondas permanece [nao verificado], pois o dado entregue contém os laudos e tabelas, sem os arquivos integrais de saída ou os scripts `mede.py`. Nenhum arquivo foi criado, editado ou apagado.
 
-## 20/12 18:16 · sessao 88a31fcf57d9 · - · - · origem=Ronald (tmux)
-
-**F5 — SAÍDA SIMPLES, aviso.** Zero colaboradores, zero dia-colab, zero competência entregue no universo observado. O arquivamento adquire travas por item dentro do atomic, e a revalidação faz o mesmo pelo signal. A aquisição coletiva já existe na origem. A única revalidação do acervo ocorreu fora da janela da sonda. `app/chamados/views_arquivar.py:146-159`, `app/chamados/services/arquivo.py:170-175`, `app/colaboradores/signals.py:71-82`, `app/chamados/models.py:2516-2524,3277-3306`. Dano histórico e dinheiro errado exportado [nao verificado].
-
-**F6 — falta uma medida decisória.** Os zero contadores certamente divergentes de quatro medem somente excesso sobre pautas vivas. Os 17 e 88 colaboradores representam uniões, com apenas três donos comuns e zero dia-colab comum. Dano efetivo [nao verificado].
-
-Medir, numa fotografia consistente somente leitura, a divergência exata por destinatário entre:
-
-- `nao_lidas` gravadas e pautas vivas com `lido_em IS NULL`.
-- `atrasadas` gravadas e pautas vivas com prazo anterior à data local.
-
-Contar os destinatários divergentes e o alcance identificável em colaboradores, dia-colab e competência entregue. Os colaboradores vinculados ao destinatário constituem alcance do contador errado, enquanto o prejuízo individual permanece [nao verificado]. `app/pautas/services.py:382-398`, `app/pautas/models.py:57-64`, `app/folha/export.py:668-707`.
-
-**Atenção:** o comando `lavrar_pautas` em dry-run retorna zero sem calcular divergências. O `--apply` escreve. A medição exige consultas de leitura com os predicados acima. A virada do dia também explica divergência temporária de atrasadas. `app/pautas/management/commands/lavrar_pautas.py:1-9,42-52`.
-
-A identidade do contador na cobertura foi confirmada na cópia. Os dois ramos usam **supervisao**, com ordem invertida CP → atendimento e atendimento → CP. O E4B trava separadamente o contador **dp**. `app/ponto/services/cobertura.py:244-249,312-347`, `app/chamados/services/fecho_runtime.py:130-142`.
-
-As tabelas fornecidas permitem conferir a coerência dos números relatados. Recontagem independente das saídas integrais e do `mede.py` [nao verificado].
-
-_5870 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5871 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
