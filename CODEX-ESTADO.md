@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 07:23** · publicado em **20/12/2026 07:24** (UTC-3)
+> Ultima resposta processada: **20/12/2026 07:27** · publicado em **20/12/2026 07:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 07:27 · sessao 8eb13bb823b8 · - · - · origem=Ronald (tmux)
+
+**x_1 — triagem das sete linhas**
+
+| Linha | Estado | Corte e arquivos |
+|---|---|---|
+| HJ-066 | SEM NUMERO | ≥10 colaboradores efetivamente afetados, sem solução simples. Dois templates de dashboard. Cruza APP-MENSAGENS-MSG-0 (`app/docs/BACKLOG.md:2708,3450`). |
+| HJ-068 | SEM NUMERO | ≥10 colaboradores com divergência comprovada. `chamados/services/fio.py`, `chamados/views.py`, `modal_fio.html`. Ausência de cruzamento [nao verificado]. `app/docs/BACKLOG.md:3451`. |
+| HJ-071 | Decidida | “HJ-071 no app 15 colabs e 21 dias, espera o app ler a palavra do dia (AVAIS.md APP-DESENHA-A-PALAVRA-DO-DIA)”. `app/docs/AVAIS.md:9`, `app/docs/BACKLOG.md:3453`. |
+| HJ-073 | Decidida | 29/161 chamados, 23 colaboradores, cinco supervisores sem ato, 252 sem dia excluídos. Aguarda F0. `app/docs/BACKLOG.md:3454`. |
+| HJ-058 | SEM NUMERO | 3.842 arquivos anômalos informados, associação e origem [nao verificado]. Cura potencial `ponto/services/ausencia.py`, `ponto/views.py`, `api/views.py`. Origem obrigatória e guarda simples preferencial. `app/docs/BACKLOG.md:3459`. |
+| CLOCK | SEM NUMERO | Medir divergências causais em colaboradores e dias; candidatos contrafactuais não satisfazem sozinhos a entrada. Cura na propagação do instante aos juízes donos, conforme os nove caminhos do x_1. `app/docs/BACKLOG.md:3438`, `app/docs/CORTES.md:855`. |
+| LASTRO-GUARDA | Decidida | “LASTRO-GUARDA 0 de 26 tipos ativos sem faixa, 0 ausencias, nao vira obra”. Dado x_4, `app/ponto/services/ausencia.py:1989-2002`. |
+
+Entreguei ao agente principal os corpos das sondas, assinaturas conferidas, referências, campos, limites, medidas de exposição e critérios de corte. Nenhuma sonda foi executada em banco ou motor, e nenhum arquivo foi alterado.
+
+A medida HJ-058 depende do armazenamento verdadeiro montado somente para leitura. O invólucro padrão cria `/app/media` vazio (`bin/sonda_leitura.sh:203`). A ausência de arquivos nesse invólucro não representa produção.
+
+CLOCK exige SOMBRA com conexão somente leitura, chamadas `julgar_celula(apply_=False)` e demais leitores reais, sem executar as portas gravadoras. A prova de dinheiro exportado incorretamente permanece [nao verificado].
 
 ## 20/12 07:23 · sessao a70dee1bc50c · PISTA-PESO · verificador · origem=Code
 
@@ -2193,82 +2213,4 @@ Ambos passaram em `git apply --check --recount --unidiff-zero`, foram executados
 
 **LEI-AKITA:** origem=bin/tests/test_codex_n_vagas.sh:183, testemunha=veredito do próprio selo, RED=M1 e M2, quem-mais-le=bin/suite_impacto_host.sh:47, juizes novos=0, padrao=n/a (instrumento).
 
-## 20/12 06:10 · sessao 61c3bfd85f70 · CLOCK-INJECTION-RESTO · leitura · origem=Code
-
-RESUMO: achado | proximo: medir os universos atingidos e injetar o relogio desde as bordas | onde: app/escala/folgas.py:561, app/colaboradores/services/vinculo.py:99, app/ponto/services/cartorio.py:2414
-
-## 1. Triagem dos sítios
-
-Os casos abaixo são entradas concretas deduzidas do código. A incidência e o prejuízo efetivo em produção estão [nao verificado].
-
-- **`aplicar_folgas_em_lote` — SEM EFEITO.** O default que lê o relógio permanece (`app/escala/folgas.py:444,449`). O único chamador de produção, a confirmação do Plano de Folgas, injeta `agora` e `hoje` derivados do mesmo instante (`app/escala/views_plano_folgas.py:236-247`). Nenhum chamador de produção omite o argumento. O efeito residual no cartório está descrito abaixo.
-
-- **`reparentar_folga` — ACHADO.** Permanece o default (`app/escala/folgas.py:520,561`). Omitem o dia o command `reparentar_folgas --apply` a cada item e o signal de criação/alteração de vigência do vínculo, pelo wrapper (`app/escala/management/commands/reparentar_folgas.py:26-34`, `app/escala/signals.py:185-204`, `app/escala/folgas.py:578-590`). A relavra também consulta o relógio (`app/escala/folgas.py:295`). Exemplo: empresa com corte 21, command iniciado em 20/10 às 23h59, folga manual de 20/10 presa no vínculo encerrado em 19/10, destino 12x36 com âncora 20/10 e célula gerada de trabalho. Após 00h00, a competência mudou e a migração entra em `so_rejulgar`, sem regenerar aquela célula. A leitura anterior à virada regeneraria o dia (`app/escala/folgas.py:299-314,564-574`, `app/escala/models.py:1388-1397,1441-1467`, `app/ponto/janelas.py:23-75`). Grava FK e pode deixar grade, ata e dinheiro divergentes (`app/ponto/portas/celula.py:345-364,465-470,572-581`).
-
-- **`recusa_ancora_futura` — ACHADO.** Permanece o default (`app/escala/models.py:1085,1112-1119`). Omitem `hoje` o `julgar_vinculo`, que já leu o dia para o piso, e `corrigir_escala_retroativa`, que lê o dia na projeção e novamente na regeneração (`app/colaboradores/services/vinculo.py:99,162-165`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:67,185-189,227`). Exemplo: Salvar vínculo às 23h59 de 20/12, colaborador ativo com posto, 12x36, início 20/12 e âncora 21/12. Após 00h00, `max(hoje,data_inicio)` admite a âncora que seria recusada no instante inicial. Grava cadastro e permite regeneração, com efeito potencial no dinheiro (`app/colaboradores/services/vinculo.py:313-330,355-371`).
-
-- **`escala_auto_executor` — ACHADO.** Permanecem os defaults de `inicio_do_efeito`, `aplicar_no_vinculo` e `desfazer` (`app/escala/services/escala_auto_executor.py:24-31,87-111,118-150`). O command `ajustar_escalas_auto` omite `hoje` na aplicação e no desfazimento. O DRY da mesma execução também lê o dia internamente, por vínculo (`app/escala/management/commands/ajustar_escalas_auto.py:39,58,95`, `app/escala/services/escala_auto.py:76-82,163-182`). Exemplo: empresa corte 21, 6x1 ativo elegível à proposta automática A7, `--apply --so-automaticas` com aval válido, DRY em 20/12 às 23h59 e aplicação em 21/12 às 00h00. O início calculado passa de 21/12 para 21/01. Vínculos do mesmo lote podem receber competências distintas (`app/escala/services/escala_auto.py:89-100`, `app/escala/services/escala_auto_executor.py:29-31,98-108`). Grava template, vínculo, células e histórico, alterando o previsto futuro (`app/escala/services/cadastro_tipo.py:425-448`, `app/escala/services/escala_auto_executor.py:103-113`).
-
-- **`furos_diarios.apurar_colab` — SEM EFEITO do default.** Permanece `hoje=None` (`app/escala/services/furos_diarios.py:18-26`). Ambos os chamadores de produção injetam o dia. `apurar` usa seu relógio e `pos_vinculo` transmite `hoje+1`, incluindo o dia corrente deliberadamente (`app/escala/services/furos_diarios.py:65-67,98`, `app/colaboradores/services/pos_vinculo.py:62-89`). Há, contudo, **efeito no fluxo de `apurar`**. A seleção de colaboradores lê outro relógio (`app/escala/services/furos_diarios.py:81`, `app/colaboradores/queries.py:62-64`). Às 23h59 de 20/12, com vínculo terminando nesse dia e ata de trabalho com furo em 19/12, a seleção executada após 00h00 pode excluir o colaborador ativo que ainda não possui `FuroDiario`. A apuração deixa de gravá-lo (`app/escala/services/furos_diarios.py:88-108`). Afeta dado gravado e leitores operacionais (`app/ponto/portas/celula.py:1893-1904`, `app/ponto/services/deslogados.py:94-101`).
-
-- **`vinculo.julgar_vinculo` — ACHADO.** Na cópia, a leitura é incondicional, sem parâmetro de relógio (`app/colaboradores/services/vinculo.py:90,99`). Chamadores: POST do vínculo, cuja leitura começa no juiz; régua de realocação, que já recebe ou obtém `hoje`; prévia e confirmação do chat, que recebem as datas da proposta; censo `--curar`, que já capturou o relógio na abertura do command (`app/colaboradores/views.py:466-478`, `app/escala/regua_defesa.py:307-314`, `app/escala/views.py:706,731-741`, `app/colaboradores/services/troca_pelo_chat.py:58,72-75`, `app/core/views_ia.py:957-975,1017-1034`, `app/ponto/management/commands/censo_fase_12x36.py:65-69,269,427-428`). O mesmo julgamento lê novamente na recusa da âncora e no impacto da troca. A entrada 12x36 descrita acima demonstra mudança de aceite. O executor ainda captura outro dia (`app/colaboradores/services/vinculo.py:162-171,224`, `app/escala/services/impacto_troca.py:22-42`). Efeito sobre cadastro e possível dinheiro.
-
-- **`_copiar_folga_padrao` — ACHADO.** Leitura interna incondicional, sem parâmetro (`app/colaboradores/services/vinculo.py:180-195`). Os dois chamadores estão no executor, que já possui `_hoje` (`app/colaboradores/services/vinculo.py:224,314,330`). Exemplo: Salvar vínculo 6x1 sem folga semanal fixa às 23h59 de 30/11, calendário padrão indicando folga em 30/11 e sem lançamento manual. A cópia às 00h00 de 01/12 fotografa dezembro e janeiro, quando o relógio inicial determinaria novembro e dezembro. Pode omitir a folga de 30/11. Grava `FolgaDia`, modifica o trabalho previsto e pode repercutir no dinheiro (`app/escala/folgas.py:194-213,231-234`, `app/escala/models.py:1393-1397,1430-1467`, `app/ponto/portas/celula.py:567-581`).
-
-- **`pos_vinculo.reconciliar_apos_vinculo` — ACHADO.** Leitura interna incondicional (`app/colaboradores/services/pos_vinculo.py:56,62-63`). Chamam o executor do vínculo, que já possui `_hoje`, a correção retroativa, que já leu o dia duas vezes, e Resolver dia, cujos vereditos capturam `agora` após a trava (`app/colaboradores/services/vinculo.py:224,373-374`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:67,227,238`, `app/ponto/views.py:3566-3578`, `app/ponto/services/veredito_celula.py:365-377`). Exemplo: correção retroativa iniciada às 23h59 de 20/12, vínculo sem fim e célula de trabalho de 21/12, turno 00h–06h, sem batidas. Se a regeneração terminar às 06h30 de 21/12, o pós-vínculo inclui e julga um dia adicional, podendo gravar seu `FuroDiario`. Com o relógio inicial esse dia estaria fora do ato (`app/colaboradores/services/pos_vinculo.py:62-92`, `app/ponto/services/cartorio.py:2460-2465`, `app/escala/services/furos_diarios.py:24-56`). Grava ata, cobrança, furos e trilha.
-
-- **`cartorio.julgar_celula` — ACHADO.** Permanece `agora=None` com leitura interna (`app/ponto/services/cartorio.py:2406,2414-2415`). Omitem o relógio os signals de batida, ausência e justificativa, que julgam por dia e, na ausência, já calculam um teto civil (`app/ponto/signals.py:97-114,149-204`); o signal de chamado, que obtém o dia do fato (`app/chamados/signals.py:202-241`); Cobrar dia, que já leu `localdate` (`app/chamados/services/cobrar_dia.py:27-41`); a reescrita da célula, que já recebe `hoje` da regeneração/edição (`app/ponto/portas/celula.py:480-547,745-784`); o pós-vínculo, que já possui `hoje` (`app/colaboradores/services/pos_vinculo.py:62,80`); `cobrar_furos_sem_cobranca`, cujo `medir` já leu o dia (`app/ponto/services/furos_sem_cobranca.py:53,128`, `app/ponto/management/commands/cobrar_furos_sem_cobranca.py:18-30`); `rejulgar_ausencia_em_folga`, que leu o dia da janela (`app/ponto/management/commands/rejulgar_ausencia_em_folga.py:49-78`); e `curar_residuo_bug115`, que já possui `hoje` no command (`app/ponto/management/commands/curar_residuo_bug115.py:74,135-146`). A omissão em `_ctx_c2` é um ramo sem chamador de produção identificado, pois o chamador existente fornece o callback que captura e injeta `agora` (`app/chamados/reconciliador.py:895-901,1194`). **Caso concreto:** feriado cadastrado, célula de folga, vínculo vigente de 08h–18h, competência não lavrada e admin autorizado solicita Tornar dia de trabalho às 17h59min59s. A view injeta seu instante na edição, mas o rabo o perde. Às 18h00min01s o cartório admite julgamento que o instante original adiaria (`app/ponto/views.py:3640-3652`, `app/ponto/portas/celula.py:745-784,547`, `app/ponto/services/cartorio.py:2460-2465,2491`). Grava veredito, ata e insumos antes do recálculo mensal (`app/ponto/services/cartorio.py:2192-2227`, `app/ponto/portas/celula.py:572-581`).
-
-### Outro relógio dentro do próprio cartório
-
-Mesmo recebendo `agora`, o portão de afastamento consulta `afastado_na_batida(c)` sem dia, que acaba em `datetime.date.today()` (`app/ponto/services/cartorio.py:1585-1588`, `app/ponto/services/afastado_avisa.py:20-43`, `app/ponto/turnos.py:2857-2864`). Colaborador com situação ativa, ausência de afastamento encerrada em D, furo anterior elegível à cobrança. A lavra iniciada antes da virada de D pode emitir o chamado após a virada, quando o relógio do afastamento muda. O portão decide emissão e gravação de cobrança (`app/ponto/services/cartorio.py:2073-2121,2142-2169`). O fuso efetivo do processo de produção está [nao verificado].
-
-## 2. Grupos com efeito
-
-### A. Migração de folga
-
-- **JA FAZ?** A regeneração já exige `hoje`, assim como a regeneração de futuras do cadastro. O Plano de Folgas injeta o relógio na borda (`app/ponto/portas/celula.py:140-169`, `app/ponto/services/cadastro_futuro.py:37-63`, `app/escala/views_plano_folgas.py:236-247`).
-- **QUANTO AFETA?** Consultar `LogAuditoria` com ação `folga_migrada_de_vinculo` ao redor da virada do corte da empresa. Cruzar a migração com `FolgaDia`, vínculo de destino, `CelulaDia` gerada, resultado de `eh_dia_trabalho_calculado`, `DiaPago` e `FechamentoMensal`. Contar células divergentes e diferenças de rubricas, respeitando a guarda de lavra (`app/core/models.py:294-306`, `app/escala/folgas.py:564-574`, `app/escala/models.py:1430-1467`, `app/ponto/models.py:315-350,403-449`). Quantidade [nao verificado].
-- **CABE NA ORIGEM?** Sim. Propagar o dia da operação de migração até o wrapper, signal e relavra. Arquivos `app/escala/folgas.py:295,520,578`, `app/escala/signals.py:185`, `app/escala/management/commands/reparentar_folgas.py:26`, `app/escala/views.py:651`.
-
-### B. Cadastro do vínculo, âncora, cópia e pós-vínculo
-
-- **JA FAZ?** O piso recebe dia explícito. O executor já reutiliza `_hoje` na regeneração e no suplemento de futuras. O pós-vínculo já injeta seu dia na apuração de furos (`app/colaboradores/services/vinculo.py:64-80,224,355-366`, `app/colaboradores/services/pos_vinculo.py:89-92`).
-- **QUANTO AFETA?** Consultar três universos:
-  - Criações e edições de vínculo próximas da meia-noite, em `HistoricoVinculo` e `LogAuditoria`. Comparar início, âncora, piso e impacto para D e D+1. Selecionar especialmente âncora D+1 com início até D (`app/colaboradores/models.py:565-584`, `app/colaboradores/services/vinculo.py:29-44,397-410`, `app/escala/models.py:1112-1119`).
-  - Vínculos com calendário padrão copiado na virada mensal. Comparar calendário, fotografia e folgas manuais nos meses envolvidos, cruzando divergências com células e pagamentos (`app/escala/folgas.py:94-121,194-213`).
-  - Auditoria `pos_vinculo` próxima da meia-noite, cruzada com janela reconciliada, decisões humanas e `FuroDiario` do dia adicional (`app/colaboradores/services/pos_vinculo.py:62-100`, `app/ponto/services/veredito_celula.py:532-534`).
-
-  Quantidades, recusas ocorridas e instante inicial dos atos históricos [nao verificado].
-
-- **CABE NA ORIGEM?** Sim. Um relógio por POST, confirmação do chat, consulta da régua ou execução do command, propagado até julgamento, executor, impacto, cópia, regeneração e pós-vínculo. Arquivos `app/colaboradores/views.py:466`, `app/colaboradores/services/vinculo.py:90,180,199`, `app/colaboradores/services/troca_pelo_chat.py:58,72`, `app/core/views_ia.py:965,1028`, `app/escala/regua_defesa.py:307`, `app/escala/services/impacto_troca.py:22`, `app/escala/models.py:1085`, `app/escala/folgas.py:162,295`, `app/ponto/management/commands/censo_fase_12x36.py:67,427`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:67,185,227`, `app/colaboradores/services/pos_vinculo.py:56`, `app/ponto/views.py:3566`, `app/ponto/services/veredito_celula.py:369`.
-
-### C. Escala automática
-
-- **JA FAZ?** Dentro de uma aplicação, o executor já transmite o mesmo `hoje` à definição do início, troca de vínculo e regeneração de futuras (`app/escala/services/escala_auto_executor.py:98-111`).
-- **QUANTO AFETA?** Consultar `HistoricoVinculo` dos ajustes automáticos, agrupando por aval, empresa e data local de criação. Cruzar vigência efetivamente gravada com o início da próxima competência para D e D+1. Comparar também as propostas automáticas elegíveis nas duas datas e as células dos intervalos de vigência divergentes (`app/escala/services/escala_auto_executor.py:24-31,109-113`, `app/escala/services/escala_auto.py:163-192`, `app/colaboradores/models.py:548-584`). Instante inicial do command e quantidade atingida [nao verificado].
-- **CABE NA ORIGEM?** Sim. Relógio único no `handle`, transmitido ao DRY, seleção do universo, aplicação e desfazimento. Arquivos `app/escala/management/commands/ajustar_escalas_auto.py:31,39,58,95`, `app/escala/services/escala_auto.py:76,163`, `app/escala/services/escala_auto_executor.py:24,87,118`, `app/colaboradores/queries.py:50`.
-
-### D. Universo da apuração de furos
-
-- **JA FAZ?** `apurar_colab` recebe o dia em todos os caminhos existentes. A seleção de colaboradores ainda possui relógio próprio (`app/escala/services/furos_diarios.py:65-98`, `app/colaboradores/queries.py:62`).
-- **QUANTO AFETA?** Comparar os universos de colaboradores em operação para D e D+1. Selecionar vínculos que deixam de cobrir a data na virada, cruzando suas atas de trabalho e furos com a ausência ou divergência de `FuroDiario` (`app/escala/alimentacao.py:227-237`, `app/escala/services/furos_diarios.py:35-56,81-108`). Quantidade [nao verificado].
-- **CABE NA ORIGEM?** Sim. O command captura o dia e o propaga para todas as empresas, incluindo a seleção do universo. Arquivos `app/escala/management/commands/apurar_furos_diarios.py:6-12`, `app/escala/services/furos_diarios.py:59,81`, `app/colaboradores/queries.py:50`.
-
-### E. Cartório
-
-- **JA FAZ?** A vigia de hora injeta `agora`. O cartório preserva o instante no adiamento por `on_commit`, transmite-o ao julgamento e à fábrica de perguntas. O juiz de encerramento verifica o turno (`app/ponto/services/vigia_de_hora.py:141-183`, `app/ponto/services/cartorio.py:2441,2491,1171,1338-1342`). O command do cartório ainda captura `hoje` e `agora` separadamente (`app/ponto/management/commands/processar_cartorio.py:40-41`).
-- **QUANTO AFETA?** Cruzar `CelulaDia.editada_em`, `regenerada_em` e `julgada_em`, auditoria das edições, batidas e horários de término previsto. Selecionar atos atravessando o término do turno ou a meia-noite. Cruzar atas/vereditos, chamados emitidos e `DiaPago` da mesma data. Para afastamentos, selecionar mudanças de cobertura em D/D+1 e cruzar com furos elegíveis à emissão, sem chamado vivo (`app/ponto/portas/celula.py:745-765,1817-1838`, `app/escala/servico_jornada.py:97-102`, `app/ponto/turnos.py:2839-2864`, `app/ponto/services/cartorio.py:2073-2121`, `app/escala/services/leitor_celula.py:525-547`). Quantidade e diferença financeira [nao verificado].
-- **CABE NA ORIGEM?** Sim. Propagar `agora` da operação original pelos escritores e signals até a lavra, usando o mesmo instante para o portão de afastamento. Arquivos `app/ponto/services/cartorio.py:1585,2406`, `app/ponto/services/afastado_avisa.py:20`, `app/ponto/signals.py:97`, `app/chamados/signals.py:202`, `app/ponto/registro_batida.py:171`, `app/api/views.py:503,659`, `app/ponto/portas/celula.py:480,663`, `app/colaboradores/services/pos_vinculo.py:56`, `app/chamados/services/cobrar_dia.py:16`, `app/ponto/services/furos_sem_cobranca.py:117`, `app/ponto/management/commands/cobrar_furos_sem_cobranca.py:18`, `app/ponto/management/commands/rejulgar_ausencia_em_folga.py:49`, `app/ponto/management/commands/curar_residuo_bug115.py:74`, `app/ponto/management/commands/processar_cartorio.py:40`.
-
-## 3. Fecho
-
-A cura cabe na L-128. Piso de cadastro, fotografia mensal e competência têm semântica civil expressa. Encerramento de jornada já possui juiz próprio (`app/colaboradores/services/vinculo.py:64-80,180-195`, `app/ponto/janelas.py:23-75`, `app/ponto/turnos.py:2001-2092`, anexo x_2:101-103).
-
-leitores: `app/escala/folgas.py:295,449,561,574`; `app/escala/models.py:1112`; `app/colaboradores/services/vinculo.py:99,162,171,192,224`; `app/escala/services/impacto_troca.py:28`; `app/colaboradores/services/pos_vinculo.py:62,80,89`; `app/escala/services/escala_auto.py:81,171`; `app/escala/services/escala_auto_executor.py:29,98,127`; `app/escala/services/furos_diarios.py:25,66,81`; `app/colaboradores/queries.py:62`; `app/ponto/services/cartorio.py:1588,2414`; `app/ponto/turnos.py:2862`; `app/escala/services/leitor_celula.py:525`; `app/folha/export.py:338`.
-
-escritores: `app/escala/folgas.py:209-213,564-569`; `app/colaboradores/services/vinculo.py:191,313-330,380,402-409`; `app/colaboradores/management/commands/corrigir_escala_retroativa.py:192-215`; `app/escala/services/cadastro_tipo.py:425-448`; `app/escala/services/escala_auto_executor.py:103-113`; `app/colaboradores/services/pos_vinculo.py:80,92,99`; `app/ponto/portas/celula.py:345-356,745-756,1817-1838,1893-1904`; `app/ponto/services/cartorio.py:2192-2227`; `app/ponto/services/dia_pago.py:394-395`.
-
-perguntas de lei: 0 (anexo x_2:97-103).
-
-_5493 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
