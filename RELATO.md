@@ -836,6 +836,18 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 00:56 colhido VINCULO-DE-HOJE-FORA-DO-CENSO verif_rf2/r.rc (00:56 rc=0): bloqueia 0, fila 5; filas 2, 3 e 5 (selo sem mordida e orfaos do diff) vao a cura rf3 pela L-111; filas 1 e 4 ao BACKLOG no pouso
 - 00:57 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_rf3)
 - 00:57 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: rf3, duas assercoes negativas ganham mordida, caso do dia posterior sem dono e quatro restos do diff -> Codex construtor | recorte e volta rf3 -> pista
+- 01:02 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_rf3/r.rc (01:00 rc=0): so testes e texto do help; commit abfc5e87c na copia; recorte_rf3 e volta_rf3 na pista, verif_rf3 abre com os dois no esperado
+- 01:02 colhido VINCULO-DE-HOJE-FORA-DO-CENSO verif_rj1/r.rc (00:55 rc=0): bloqueia 0, fila 3; filas 1 (comentario) e 2 (selo) vao a cura rj2 pela L-111; fila 3 (janela invertida, fora das portas) e o rotulo da pilula Sem escala ao BACKLOG no pouso
+- 01:02 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 2 (construtor_rj2)
+- 01:02 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: rj2, comentario do contador e caso da celula contra a precedencia -> Codex construtor | recorte e volta rj2 -> pista
+- 01:04 colhido O50-CELULA-APOS-DESLIGAMENTO leitura_c9/r.rc (01:01 rc=0): 19 grupos de teste seguem vermelhos na c9, 2 deles por codigo de producao (relogio lido em servico e segunda selecao da folga lancada), conferidos no codigo
+- 01:04 PRE-APROVADO (a) O50-CELULA-APOS-DESLIGAMENTO: recorte_c9 superado pela c10, 6 jobs da pista3 cancelados (1220001448, 1220001510, 1220001530, 1220001552, 1220001618, 1220001636); volta_c9 fica, para a lista real de vermelhos
+- 01:04 PUXADA O50-CELULA-APOS-DESLIGAMENTO -> vaga (construtor_c10a); construtor_c10b espera vaga
+- 01:04 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: c10a producao, selos e dubles -> Codex construtor | c10b fixtures dos grupos 1 a 3 -> Codex construtor | juncao das duas, recorte e volta -> pista
+- 01:05 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_rj2/r.rc (01:04 rc=0): comentario e caso novo; commit 7d8be0385 na copia; recorte_rj2 e volta_rj2 na pista, verif_rj2 abre com os dois no esperado
+- 01:05 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO volta_mi2/r.rc (01:04 rc=1): 20965 testes, 4 vermelhos, os mesmos 4 da volta_rq2 da REABRIR; nenhum da obra; a cura e a juncao com a rq3 (8f4a23f0c)
+- 01:06 P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO: juncao mi3 9172a37dd (mi2 + rq3, sem conflito, delta da obra igual); volta_mi3 parte com a volta_rq3 verde e verif_mi3 com ela e o recorte_mi2 no esperado
+- 01:06 PUXADA O50-CELULA-APOS-DESLIGAMENTO -> vaga (construtor_c10b)
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
