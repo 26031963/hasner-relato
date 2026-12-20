@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 20:47** · publicado em **20/12/2026 20:47** (UTC-3)
+> Ultima resposta processada: **20/12/2026 20:53** · publicado em **20/12/2026 20:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 20:53 · sessao a5d2810a5abf · DIA-DA-BATIDA-JUIZ-UNICO · sonda · origem=Code
+
+RESUMO: verde | proximo: retirar D1 da jan4 | onde: app/chamados/juizes.py:1473-1484
+
+## JSON integral
+
+Transcrição da saída fornecida de `aud.py` (`f065a5a8836c70d3`). Execução independente [nao verificado]. A cópia consultada não contém `aud.py` e não há acesso ao banco de produção.
+
+```json
+{"D1_jan4":"sai","amostra_x2_presente":1,"auditorias_lidas":665332,"auditorias_por_motivo_pendente":{"b":0,"c":0,"celula_posterior_ao_ato":0,"e":0,"sem_celula":0},"avisos_internos_por_etapa":{},"candidatos_classificados":381,"candidatos_encontrados":381,"candidatos_esperados":381,"candidatos_pendentes":0,"colabs_com_erro":0,"competencias":{"2026-10":{"D1_atos_auditados_somados_x2":311,"D1_parcial_somados_x2":0,"exportacoes_comprovadamente_erradas":null,"medidas_381":{"D1_atos_auditados":{"colabs":0,"dias_em_exportada_hoje":0,"dias_fato":0,"dias_referencia":0,"registros":0,"sem_dia_forte":0},"D1_parcial":{"colabs":0,"dias_com_minutos_medidos":0,"dias_em_exportada_hoje":0,"dias_fato":0,"dias_referencia":0,"dias_sem_medida_minutos":0,"minutos_previstos_medidos":0,"registros":0,"sem_dia_forte":0}},"minutos_efetivamente_corrigidos":null,"universo_limite_superior":{"colab_dias_calendario":30480,"colabs_existentes":1016}},"2026-11":{"D1_atos_auditados_somados_x2":203,"D1_parcial_somados_x2":0,"exportacoes_comprovadamente_erradas":null,"medidas_381":{"D1_atos_auditados":{"colabs":0,"dias_em_exportada_hoje":0,"dias_fato":0,"dias_referencia":0,"registros":0,"sem_dia_forte":0},"D1_parcial":{"colabs":0,"dias_com_minutos_medidos":0,"dias_em_exportada_hoje":0,"dias_fato":0,"dias_referencia":0,"dias_sem_medida_minutos":0,"minutos_previstos_medidos":0,"registros":0,"sem_dia_forte":0}},"minutos_efetivamente_corrigidos":null,"universo_limite_superior":{"colab_dias_calendario":31496,"colabs_existentes":1016}},"2026-12":{"D1_atos_auditados_somados_x2":16,"D1_parcial_somados_x2":0,"exportacoes_comprovadamente_erradas":null,"medidas_381":{"D1_atos_auditados":{"colabs":0,"dias_em_exportada_hoje":0,"dias_fato":0,"dias_referencia":0,"registros":0,"sem_dia_forte":0},"D1_parcial":{"colabs":0,"dias_com_minutos_medidos":0,"dias_em_exportada_hoje":0,"dias_fato":0,"dias_referencia":0,"dias_sem_medida_minutos":0,"minutos_previstos_medidos":0,"registros":0,"sem_dia_forte":0}},"minutos_efetivamente_corrigidos":null,"universo_limite_superior":{"colab_dias_calendario":30480,"colabs_existentes":1016}}},"completa":1,"coorte_compativel_x2":1,"data_consulta":"2026-12-20","desfechos_candidatos":{"fora_competencia":381},"erros_por_etapa":{},"erros_quantidade":0,"formas_descricao":[{"forma":"aaaaaaaa aaaaaa aa 9999-99-99: aaaaaaaa #9999 aaaaa","pks":[24742,24956,32603],"quantidade":7},{"forma":"aaaaaaaa aaaaaa aa 9999-99-99: aaaaaaaa #9999 aaaaa; aaaaaaa #99999 aaaaaaaaa","pks":[24683,24684,24685],"quantidade":4},{"forma":"aaaaaaaa aaaaaa aa 9999-99-99: aaaaaaaa #9999 aaaaa; aaaaaaaa #99999 aaaaaaa (aa","pks":[39095,39099,39102],"quantidade":9},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: a aaa aa aaaaaa aaaaaaaa, aaaa a aaaaaaaa","pks":[34703,34704,34705],"quantidade":175},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: a aaa aa aaaaaa aaaaaaaa, aaaa a aaaaaaaa; aaa","pks":[34797,34800,34801],"quantidade":17},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: aaa aa aaaaaaaa, aaaa a aaaaaaaa","pks":[22189,22190,22191],"quantidade":72},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: aaa aa aaaaaaaa, aaaa a aaaaaaaa; aaaaaaa #999","pks":[24400,24410,24412],"quantidade":5},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: aaa aa aaaaaaaa, aaaa a aaaaaaaa; aaaaaaaa #99","pks":[32732,32793,32794],"quantidade":9},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: aaaa #99999 a->a (99:99)","pks":[24716,36429,78982],"quantidade":3},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: aaaa #99999 a->a (99:99); aaaa #99999 a->a (99","pks":[22194,24389,32486],"quantidade":5},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: aaaa #99999 a->a (99:99); aaaaaaaa #9999 aaaaa","pks":[34799],"quantidade":1},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: aaaa #99999 a->a (99:99); aaaaaaaaaaaa a 99/99","pks":[18701,22186,24384],"quantidade":5},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: aaaaaaaaaaaa a 99/99 99:99","pks":[22296,24354,24356],"quantidade":11},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: aaaaaaaaaaaa a 99/99 99:99; aaaaaaa #99999 aaa","pks":[24465,32451,36398],"quantidade":4},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: aaaaaaaaaaaa a 99/99 99:99; aaaaaaaa #9999 aaa","pks":[36313],"quantidade":1},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: aaaaaaaaaaaa a 99/99 99:99; aaaaaaaa #99999 aa","pks":[36251],"quantidade":1},{"forma":"aaaaaaaa aaaaaaaaa aa 9999-99-99: aaaaaaaaaaaa a 99/99 99:99; aaaaaaaaaaaa a 99/","pks":[23741,24382,24385],"quantidade":45},{"forma":"aaaaaaaa aaaaaaaaaaa aa 9999-99-99: aaaaaaaa #9999 aaaaa","pks":[32387,32388],"quantidade":2},{"forma":"aaaaaaaa aaaaaaaaaaa aa 9999-99-99: aaaaaaaa #9999 aaaaa_aaaaaaaaaaaaa","pks":[39123,392148],"quantidade":2},{"forma":"aaaaaaaa aaaaaaaaaaa aa 9999-99-99: aaaaaaaa #9999 aaaaa_aaaaaaaaaaaaa; aaaaaaa ","pks":[35808],"quantidade":1},{"forma":"aaaaaaaa aaaaaaaaaaa aa 9999-99-99: aaaaaaaa #9999 aaaaa_aaaaaaaaaaaaa; aaaaaaaa","pks":[22219],"quantidade":1},{"forma":"aaaaaaaa aaaaaaaaaaa aa 9999-99-99: aaaaaaaa #9999 aaaaaaaa","pks":[475052],"quantidade":1}],"grupos_chaves_valor_depois":[{"chaves":["acoes","erros","veredito"],"quantidade":381}],"interrupcao":0,"pk_por_motivo":{"b":[],"c":[],"celula_posterior_ao_ato":[],"e":[],"sem_celula":[]},"segundos":6.48,"universo_colabs":1016,"varredura_auditoria_completa":1}
+```
+
+## 1. Classificação das 381 auditorias
+
+Segundo o JSON fornecido:
+
+- **381/381 classificadas (100%)**.
+- 381 com desfecho `fora_competencia`.
+- Zero pendências e zero erros.
+- 22 formas mascaradas, discriminadas integralmente em `formas_descricao`, com respectivas quantidades e PKs amostrais.
+- Todas as 381 possuem as chaves `acoes`, `erros` e `veredito`.
+
+Fonte dos números: dado raspado fornecido. Reprodução independente [nao verificado].
+
+A recuperação da identidade pelo vínculo da célula é compatível com o leitor canônico em `app/chamados/juizes.py:1473-1484` e com os campos de `app/escala/models.py:1839-1843` e `app/escala/models.py:1860`.
+
+A identidade integral da coorte original de x_2 permanece [nao verificado].
+
+## 2. D1 consolidado por competência
+
+| Competência | Atos auditados | Atos adicionais das 381 | Parciais encontrados |
+|---|---:|---:|---:|
+| 10/2026 | 311 | 0 | 0 |
+| 11/2026 | 203 | 0 | 0 |
+| 12/2026 | 16 | 0 | 0 |
+| **Total** | **530** | **0** | **0** |
+
+Fonte: `competencias` do JSON fornecido. Reprodução independente [nao verificado].
+
+A competência segue o período de apuração definido em `app/ponto/janelas.py:22-45`. O critério de parcial utiliza a coexistência de ações e erros registrados em `app/ponto/services/veredito_celula.py:487-536`.
+
+## 3. Decisão da jan4
+
+**D1 SAI da jan4.**
+
+O dado fornecido apresenta `completa=1`, 381 candidatos classificados e zero parciais nas três competências. Satisfaz integralmente o critério de saída estabelecido no anexo x_1. Validação independente em produção [nao verificado].
+
+## 20/12 20:52 · sessao d3becabca405 · - · - · origem=Ronald (tmux)
+
+**REDESENHAR**, concentrando a serialização nas origens dos atos e coordenando a ordem transversal com a MAPA-TRAVAS. O corte vigente atribui expressamente a essa obra o inventário de travas, a releitura cadastral e os ciclos envolvendo células. A construção permanece condicionada à conclusão desse inventário. `app/docs/CORTES.md:906-908`
+
+- Preservar o pagamento por cadastro, com trilha e reversibilidade, conforme `app/docs/CORTES.md:652`.
+- Preservar K9/K10 como composição das autoridades existentes. `app/docs/CORTES.md:498`, `app/folha/services/competencia_paga.py:52-69`.
+- B1, B2, B3 e B5 são defeitos estruturais. B4 também contém um defeito estrutural na inferência de identidade. A resolução de casos legados sem identidade demonstrável cabe à lista do admin, pela L-099. `app/docs/LEIS.md:124`.
+- O limiar que autorizaria reduzir por impacto exige medida pela função real, estratificada por causa e competência. Quantidade atual de afetados, minutos e valores exportados incorretamente [nao verificado]. `app/docs/CORTES.md:752`, `app/docs/CORTES.md:759`.
+- Conferir o teto contratual antes do próximo construtor, conforme o corte de apetite vigente. Teto desta obra [nao verificado]. `app/docs/CORTES.md:922`.
+- Preservar o recálculo autorizado pela L-113 e a proteção específica da GUARDA, sem expansão da trava monetária. `app/docs/LEIS.md:160-161`.
+
+## 20/12 20:52 · sessao 54c593f0e8e8 · - · - · origem=Ronald (tmux)
+
+**REDESENHAR** a implementação da serialização na obra existente, preservando os juízes de pagamento. O gatilho do laço exige decisão registrada antes de novo construtor (`CLAUDE.md:212-220`).
+
+- Falhas demonstradas nas portas produtivas, regressões e mistura silenciosa bloqueiam o pouso (`CLAUDE.md:162-170`). [nao verificado]
+- A MENOS-E-MAIS exige tratamento do cadastro na origem e aviso simples. Mecanismo novo para casuísmo exige corte Ronald com custo explícito (`CLAUDE.md:175-180`).
+- A ENTRADA-DE-OBRA exige comprovar cálculo atual, quantidade afetada e possibilidade de solução na origem (`CLAUDE.md:233-237`). Colaboradores e dias afetados em produção [nao verificado].
+
+A aquisição ordenada das travas precisa ser resolvida nas bordas dos atos existentes. A identificação das filhas legadas exige prova histórica ou resolução administrativa explícita dos casos sem identidade demonstrável (`app/ponto/portas/celula.py:272-293`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:155-178`, `CLAUDE.md:175-180`).
 
 ## 20/12 20:47 · sessao deb6d63de2a9 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -3270,313 +3338,4 @@ A catraca após a jan3 permanece [nao verificado].
 
 A construção pode avançar nos arquivos comprovadamente livres de sobreposição. Arquivos tocados pela INTERVALO e todo pouso da DIA aguardam seu pouso, conforme `app/docs/CORTES.md:845`. A relação exata dos arquivos compartilhados permanece [nao verificado].
 
-## 20/12 19:26 · sessao f31483e88d86 · REABRIR-QUESTIONARIO-DESTRUTIVO · leitura · origem=Code
-
-RESUMO: achado | proximo: encerrar pela cobranca existente, sem rq9 | onde: app/templates/chamados/partials/modal_fio.html:389
-
-## 1. Mesma classe? SIM.
-
-- **RQ7:** “Um worker antigo pode carregar `acoes_disputa` por POST nativo [...] e carregar posteriormente o módulo novo de tags.” A incompatibilidade manifestava-se por símbolo ausente no módulo residente. Anexo `x_1_verif_rq7.md`, `app/chamados/templatetags/chamados_tags.py:265`.
-- **RQ8:** “A view nova pode, portanto, encontrar o serviço antigo já carregado.” A incompatibilidade manifesta-se pelo comportamento antigo de `recobrar_questionario`. Anexo `x_2_verif_rq8.md`, `app/chamados/models.py:5594-5600`, `app/chamados/views.py:1483-1484`.
-
-A classe comum é **incompatibilidade de contratos entre código recém-carregado e módulos de versão anterior residentes no mesmo processo**. A diferença entre símbolo ausente e comportamento divergente é uma manifestação dessa classe. `bin/deploy.sh:4-14`.
-
-O segundo bloqueio do rq7, relativo à prova RED do relógio, pertence a outra classe e foi dado como fechado pelo rq8. Anexo `x_2_verif_rq8.md`, `app/chamados/tests/test_recobrar_questionario.py:96-105`.
-
-## 2. Censo da classe
-
-A cópia carece de metadados Git. O diff exato contra a base de produção e sua exaustividade permanecem [nao verificado]. O censo dos contratos identificáveis no código entregue é o seguinte.
-
-| Chamador novo | Módulo potencialmente antigo | Contrato em risco |
-|---|---|---|
-| Modal e detalhe | `chamados_tags` | Contagem e anúncio da cobrança. `app/templates/chamados/partials/modal_fio.html:405-412`, `app/templates/chamados/detalhe_local.html:324-332` |
-| `chamados_tags` | `acoes_disputa` | Import dos seletores, corrigido pela extração do rq8. `app/chamados/templatetags/chamados_tags.py:12,259,268` |
-| `views` | `acoes_disputa` | Conjunto autorizado de respostas corrigíveis. `app/chamados/views.py:1467-1479` |
-| `views` | `disputa_emissao` | Vitalidade das pendentes cobradas. `app/chamados/views.py:1483-1484` |
-| `views` | `juizes` e `models` | Escritor da reabertura e contagem residual pela composta. `app/chamados/views.py:1466,1493-1496` |
-| `acoes_disputa` | `reabrir_questionario` | Precedência da cobrança sobre a retirada. `app/chamados/services/acoes_disputa.py:118` |
-| `disputa_emissao` | `reabrir_questionario` | Seleção das pendentes vivas. `app/chamados/services/disputa_emissao.py:2008` |
-| `reabrir_questionario` | `juizes` e `models` | Resposta vigente, vitalidade e conjunto corrigível. `app/chamados/services/reabrir_questionario.py:14-36` |
-| Porta do colaborador | `juizes` e `disputa_emissao` | Seleção e retirada efetiva das respostas. `app/chamados/models.py:2770-2813` |
-
-Os consumidores HTML e API da porta do colaborador também integram o alcance da mudança de seleção. `app/chamados/views.py:1375`, `app/api/views.py:2649`.
-
-### Como o deploy realmente funciona [nao verificado]
-
-**O HUP substitui processos inteiros.** O master permanece, cada worker termina a requisição em voo e um worker novo importa o código do disco. O script verifica a saída dos PIDs antigos antes da prova de rota. `bin/deploy.sh:298-310,330-350`.
-
-Existe, contudo, uma janela de exposição durante a publicação dos arquivos no bind-mount. Um processo anterior pode importar pela primeira vez um módulo cujo arquivo já mudou. O próprio deploy documenta ocorrência histórica dessa classe no BUG 110. `bin/deploy.sh:4-14`.
-
-O rq8 tem fundamento técnico nessa janela. Os modelos importam `disputa_emissao` durante sua carga, enquanto a view é importada pelo URLconf. `app/chamados/models.py:5594-5600`, `app/chamados/urls.py:2,21`, `app/config/urls.py:28`.
-
-**O contraexemplo específico do rq8 ocorreu em produção? [nao verificado].**
-
-O teste da porta real cobre a recusa quando existe somente pergunta morta. A reprodução dessa mesma porta com o serviço antigo residente permanece [nao verificado]. `app/chamados/tests/test_reabrir_pendente_pelo_juiz.py:78-83`.
-
-Portanto, o HUP sozinho é insuficiente para demonstrar a impossibilidade do contraexemplo. A prova exigida pela LEI-AKITA 6 permanece pendente, e a dúvida bloqueia o pouso. `CLAUDE.md:162-167`. [nao verificado]
-
-## 3. ENTRADA-COM-APETITE-V2
-
-Os cortes `ENTRADA-COM-APETITE-V2-2012-1905` e `ENTRADA-E-LACO-POR-CLASSE-1912-1600` não foram localizados na cópia. Seus textos literais estão [nao verificado]. Aplico as perguntas fornecidas e a lei de entrada disponível em `CLAUDE.md:233-237`.
-
-### (1) JÁ FAZ OU É PRODUÇÃO?
-
-**O sistema já oferece a operação pretendida.** O histórico das respostas retiradas é preservado pelo escritor de reabertura, e existe uma operação própria de cobrança com trilha. `app/chamados/services/disputa_emissao.py:1834-1892`, `app/chamados/views_cobrar.py:24-59`.
-
-O dado raspado informa 311 disputas mistas, zero divergências booleanas ato × coluna e 45 perguntas validadas sem materialização, em 18 colaboradores. Anexos rq7 e rq8, referência `mede.py:14-28`. Incidência de reabertura destrutiva, dano financeiro e minutos afetados por competência [nao verificado].
-
-### (3) CABE EM SAÍDA QUE JÁ EXISTE?
-
-**SIM.**
-
-O modal já oferece **“Cobrar resposta (não apaga nada)”**, precisamente para a disputa que aguarda resposta. O comentário do próprio template registra a finalidade dessa operação e o caso histórico que motivou sua inclusão. `app/templates/chamados/partials/modal_fio.html:376-390`.
-
-A porta envia o push, aplica o limite diário e registra a ocorrência com o autor. `app/chamados/views_cobrar.py:24-59`.
-
-Essa saída atende à necessidade operacional de cobrar preservando respostas. A equivalência integral com a recobrança do rq8 é limitada, pois esta também renova o SLA e seleciona pendentes vivas no servidor. `app/chamados/services/disputa_emissao.py:2008-2036`.
-
-### (5) Teto de fatias
-
-O teto numérico estabelecido pelo novo corte está [nao verificado].
-
-Minha decisão para esta obra é **zero fatias adicionais**. A saída operacional existente satisfaz o objetivo registrado no BACKLOG, permitindo encerrar a tentativa de construção após rq8. `app/docs/BACKLOG.md:3331`, `CLAUDE.md:233-237`.
-
-## 4. Decisão pela lei viva
-
-**DECIDIDO PELA LEI — ENTRADA-DE-OBRA e MENOS-E-MAIS: encerrar pela saída existente | contestável.** `CLAUDE.md:176-180,233-237`.
-
-A orientação ao DP deve indicar o botão de cobrança existente quando houver resposta pendente. A reabertura permanece destinada à correção das respostas. `app/templates/chamados/partials/modal_fio.html:376-413`.
-
-A obra pode terminar por essa saída operacional, evitando publicar a cópia rq8 com a incompatibilidade ainda em dúvida. `CLAUDE.md:162-170,233-237`.
-
-O universo de 18 colaboradores supera o limiar de dez da lei de entrada anterior. A decisão se sustenta na existência da saída simples, enquanto o impacto efetivamente atribuível ao defeito permanece [nao verificado]. `app/docs/CORTES.md:736`, `CLAUDE.md:233-237`.
-
-**Limites da leitura:** a presença dos dois cortes recentes, o diff integral, o hash efetivamente instalado em produção e a incidência específica do rq8 permanecem [nao verificado]. Foram feitas 20 chamadas de terminal, algumas agrupando comandos. A contagem individual dos comandos agrupados ultrapassa o teto solicitado.
-
-## 20/12 19:26 · sessao 86b518700297 · ENTRADA-DE-OBRA-1112-1620 · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code regravar claude_md_linhas.ref, rodar o selo e colher opus final com APROVA-DIFF | onde: CLAUDE.md:255 [nao verificado]
-
-## Entrega
-
-| Arquivo | Linhas alteradas |
-|---|---|
-| CLAUDE.md | 219, 221–234, 255–289 |
-| app/docs/LAPIDES.md | 1019–1060 |
-| bin/tests/claude_md_regras.ref | 62, 141 |
-
-Lápide 83 criada com os dois trechos anteriores. A seção 0 conserva literalmente seus 13 itens. (CLAUDE.md:8–78, LAPIDES.md:1021–1060)
-
-## Ressalvas D1/D2 preservadas
-
-- Sistema que já calcula certo vira aviso ou cadastro. `CLAUDE.md:262`
-- Nome FOLHA-ESTRATIFICA e limite explícito de `nao obra`. `CLAUDE.md:264,269`
-- Proibição de mecanismo quando cadastro ou aviso resolvem. `CLAUDE.md:272`
-- Vigência da pergunta (4) para toda obra viva na próxima colheita. `CLAUDE.md:276`
-- Fechamento da entrada como obra independente. `CLAUDE.md:283`
-- Identificação do corte por CLASSE, registro por disparo e preservação dos gatilhos por arquivo e suíte. `CLAUDE.md:218,222–227` [nao verificado]
-
-CASO-DE-ORIGEM permanece literal em `CLAUDE.md:46–49`.
-
-## Prova
-
-Conferência estática realizada. O extrator identificou dois nomes novos, ambos acrescentados em ordem. `bin/tests/claude_md_regras.ref:62,141`
-
-Mutante proposto: retirar o nome ENTRADA-COM-APETITE-V2-2012-1905 do CLAUDE.md mantendo a referência. O selo deve acusar nome ausente. `bin/tests/test_claude_md_regras_preservadas.sh:64–68` — execução [nao verificado].
-
-Suíte e RED pendentes conforme o brief. A certificação cabe ao Code e ao opus final. [nao verificado]
-
-## Diff
-
-```diff
---- a/CLAUDE.md
-+++ b/CLAUDE.md
-@@ -219 +219 @@
--     mesmo rito para decidir pela lei viva e pelos laudos entre continuar, reduzir escopo ou redesenhar, e a obra fica
-+     mesmo rito para decidir pela lei viva e pelos laudos, nos limites da ENTRADA-DE-OBRA item (5), e a obra fica
-@@ -221,8 +221,14 @@
--     contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara o gatilho por arquivo; dispara
--     tambem por CLASSE (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600): na colheita de verificador com bloqueio, se o
--     verificador anterior da mesma obra tambem bloqueou, o Code despacha Codex leitura que compara os dois laudos e
--     responde "mesma classe? sim/nao", com o trecho de cada laudo; sim = o mesmo rito (continuar, reduzir escopo ou
--     redesenhar, pela lei viva e pelos laudos) antes de qualquer construtor novo, mesmo com arquivo diferente, com uma
--     linha no RELATO por disparo; os gatilhos por arquivo e o da suite seguem como estao; vale ja para toda obra viva, na [nao verificado]
--     proxima colheita de verificador dela; os gatilhos usam a colheita
--     existente, sem script, instrumento ou juiz novo. Registro: lei escrita que responde = `DECIDIDO PELA LEI <L-NNN ou
-+     contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara o gatilho por arquivo.
-+     Dispara tambem por CLASSE (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600): na colheita de verificador
-+     com bloqueio, se o anterior da mesma obra tambem bloqueou, o Code despacha Codex leitura para comparar
-+     os dois laudos e responder "mesma classe? sim/nao",
-+     com o trecho de cada laudo; sim = mesmo rito antes de qualquer construtor novo, mesmo com arquivo diferente.
-+     Uma linha no RELATO por disparo; os gatilhos por arquivo e o da suite seguem como estao. [nao verificado]
-+     O gatilho por CLASSE vale ja para toda obra viva, na proxima colheita de verificador dela.
-+     Toda decisao do LACO responde antes a pergunta (2) da ENTRADA-DE-OBRA.
-+     Abaixo do limite ali escrito, reduz a lista ao DP ou aviso. Vale tambem para obra aberta antes de 11/12
-+     que nunca passou pela ENTRADA-DE-OBRA, na proxima colheita dela. [nao verificado]
-+     Dentro do teto escrito no contrato, o LACO decide pela lei viva e pelos laudos entre continuar, reduzir
-+     escopo ou redesenhar. Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar pela
-+     saida do item (3) da ENTRADA-DE-OBRA. A condicao usa a colheita existente, sem script, instrumento
-+     ou juiz novo. Registro: lei escrita que responde = `DECIDIDO PELA LEI <L-NNN ou
-@@ -249,14 +255,35 @@
--     ENTRADA-DE-OBRA (corte Ronald ENTRADA-DE-OBRA-1112-1620, complemento da MENOS-E-MAIS do PRINCIPIO): nenhuma obra nova
--     abre -- inclusive a que nasce de aval do chat, BO ou LACO -- sem o Codex responder, com arquivo:linha: (1) JA FAZ? se o
--     sistema ja calcula certo, nao e obra: vira aviso ou cadastro; (2) QUANTO AFETA? colabs e dias medidos; abaixo de 10
--     colabs e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra; (3) CABE NA ORIGEM? se
--     validacao de cadastro ou aviso simples resolvem, e isso, nunca mecanismo.
--     (4) DEPENDE DE JUIZ EM OBRA (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600)? a obra muda ou consome juiz, celula
--     ou entrada de juiz que outra obra viva ainda esta unificando? se sim, nao abre: vira fatia k/N da dona. A pergunta
--     (4) vale ja tambem para toda obra viva, na proxima colheita de verificador dela.
--     Passou nas quatro = obra; senao, registra o destino definido pelas perguntas no RELATO e no BACKLOG e fecha a [nao verificado]
--     entrada como obra independente.
--     FOLHA-ESTRATIFICA (corte Ronald FOLHA-ESTRATIFICA-1712-1845). Em toda abertura, LACO e BO, QUANTO AFETA se
--     responde por estratificacao, com afetados pelo rotulo do juiz real e filtro so por atributo de causa (nunca id
--     de colab), testado no universo inteiro da comp ate falso positivo e falso negativo zerados e conferido na
--     comp anterior sem ajuste.
-+     ENTRADA-DE-OBRA (corte Ronald ENTRADA-DE-OBRA-1112-1620, complemento da MENOS-E-MAIS do PRINCIPIO,
-+     emendado por LACO-MEDE-IMPACTO-1712-1530, FOLHA-ESTRATIFICA-1712-1845,
-+     ENTRADA-E-LACO-POR-CLASSE-1912-1600 e ENTRADA-COM-APETITE-V2-2012-1905):
-+     nenhuma obra nova abre -- inclusive a que nasce de aval do chat, BO ou LACO --
-+     sem o Codex responder, com arquivo:linha:
-+     (1) JA FAZ OU E PRODUCAO? Se o caso e cadastro, decisao do admin ou pendencia
-+     do DP, e o sistema nao erra para a classe, nao e obra.
-+     Se o sistema ja calcula certo, nao e obra: vira aviso ou cadastro.
-+     (2) QUANTO AFETA? Colabs e dias medidos pela funcao real, e minutos por comp.
-+     FOLHA-ESTRATIFICA (corte Ronald FOLHA-ESTRATIFICA-1712-1845).
-+     A resposta e por estratificacao: afetados pelo rotulo do juiz real; filtro so
-+     com atributo de causa (nunca id de colab); filtro testado no universo inteiro
-+     da comp ate falso positivo e falso negativo zerados, e conferido na comp
-+     anterior sem ajuste. Vale para toda abertura, LACO e BO. Abaixo de 10 colabs
-+     e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra.
-+     (3) CABE EM SAIDA QUE JA EXISTE? Lista ao DP, porta do admin, validacao de
-+     cadastro, aviso simples ou caso na bateria do motor v3; cabendo, e isso.
-+     Se validacao de cadastro ou aviso simples resolvem, e isso, nunca mecanismo.
-+     (4) DEPENDE DE JUIZ EM OBRA? A obra muda ou consome juiz, celula ou entrada
-+     de juiz que outra obra viva ainda esta unificando? Se sim, nao abre:
-+     vira fatia k/N da dona.
-+     A pergunta (4) vale ja tambem para toda obra viva, na proxima colheita de verificador dela.
-+     (5) APETITE: toda obra nasce com o teto escrito no contrato (quantas fatias
-+     ou voltas ela vale); sem teto escrito, nao abre. Dentro do teto, o LACO
-+     decide pela lei viva entre continuar, reduzir escopo ou redesenhar.
-+     Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar
-+     pela saida do item (3), sujeitos ao PRINCIPIO e a PARADA 2.
-+     Passou pelas perguntas = obra; senao, registra a saida no RELATO e no [nao verificado]
-+     BACKLOG e fecha a entrada como obra independente.
-+     (6) Vale ja: toda obra de produto com passo na esteira (construtor, recorte,
-+     volta ou verificador) nas ultimas 24 h, esteja ou nao na raia PRODUTO,
-+     passa uma vez pelos itens (1), (3) e (5) na proxima colheita de verificador
-+     dela, a comecar pela O50-CELULA-APOS-DESLIGAMENTO. Obra aberta sem passo
-+     nas 24 h passa pelas perguntas quando ganhar vaga. Uma linha no RELATO
-+     por obra revista, com o teto e o destino. (historia: LAPIDES.md#lap-83)
-```
-
-````diff
---- a/app/docs/LAPIDES.md
-+++ b/app/docs/LAPIDES.md
-@@ -1018,0 +1019,42 @@
-+
-+<a id="lap-83"></a>
-+## LAPIDE 83 — ENTRADA-COM-APETITE-V2-2012-1905
-+
-+Redacao anterior dos dois trechos substituidos em CLAUDE.md na base `fb03c6029871e827baff71ba07c48cf23ee32f51`.
-+
-+ENTRADA-DE-OBRA (CLAUDE.md:249-262):
-+
-+```text
-+     ENTRADA-DE-OBRA (corte Ronald ENTRADA-DE-OBRA-1112-1620, complemento da MENOS-E-MAIS do PRINCIPIO): nenhuma obra nova
-+     abre -- inclusive a que nasce de aval do chat, BO ou LACO -- sem o Codex responder, com arquivo:linha: (1) JA FAZ? se o
-+     sistema ja calcula certo, nao e obra: vira aviso ou cadastro; (2) QUANTO AFETA? colabs e dias medidos; abaixo de 10
-+     colabs e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra; (3) CABE NA ORIGEM? se
-+     validacao de cadastro ou aviso simples resolvem, e isso, nunca mecanismo.
-+     (4) DEPENDE DE JUIZ EM OBRA (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600)? a obra muda ou consome juiz, celula
-+     ou entrada de juiz que outra obra viva ainda esta unificando? se sim, nao abre: vira fatia k/N da dona. A pergunta
-+     (4) vale ja tambem para toda obra viva, na proxima colheita de verificador dela.
-+     Passou nas quatro = obra; senao, registra o destino definido pelas perguntas no RELATO e no BACKLOG e fecha a [nao verificado]
-+     entrada como obra independente.
-+     FOLHA-ESTRATIFICA (corte Ronald FOLHA-ESTRATIFICA-1712-1845). Em toda abertura, LACO e BO, QUANTO AFETA se
-+     responde por estratificacao, com afetados pelo rotulo do juiz real e filtro so por atributo de causa (nunca id
-+     de colab), testado no universo inteiro da comp ate falso positivo e falso negativo zerados e conferido na
-+     comp anterior sem ajuste.
-+```
-+
-+LEI-PELO-CODEX, item (c), ate o Registro (CLAUDE.md:216-228):
-+
-+```text
-+     na colheita de todo verificador, se o arquivo do `onde:` da primeira linha `RESUMO` for o mesmo do verificador
-+     anterior da mesma obra e a contagem de bloqueios nao tiver caido, ou se os mesmos testes falharem na suite inteira [nao verificado]
-+     em duas voltas seguidas da mesma obra (LACO-SUITE-1112-0820, `corte Ronald`), o Code despacha ali mesmo Codex leitura pelo [nao verificado]
-+     mesmo rito para decidir pela lei viva e pelos laudos entre continuar, reduzir escopo ou redesenhar, e a obra fica
-+     sem construtor novo ate o Code conferir e aplicar a decisao e registrar uma linha no RELATO por disparo; arquivo ou
-+     contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara o gatilho por arquivo; dispara
-+     tambem por CLASSE (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600): na colheita de verificador com bloqueio, se o
-+     verificador anterior da mesma obra tambem bloqueou, o Code despacha Codex leitura que compara os dois laudos e
-+     responde "mesma classe? sim/nao", com o trecho de cada laudo; sim = o mesmo rito (continuar, reduzir escopo ou
-+     redesenhar, pela lei viva e pelos laudos) antes de qualquer construtor novo, mesmo com arquivo diferente, com uma
-+     linha no RELATO por disparo; os gatilhos por arquivo e o da suite seguem como estao; vale ja para toda obra viva, na [nao verificado]
-+     proxima colheita de verificador dela; os gatilhos usam a colheita
-+     existente, sem script, instrumento ou juiz novo.
-+```
-````
-
-```diff
---- a/bin/tests/claude_md_regras.ref
-+++ b/bin/tests/claude_md_regras.ref
-@@ -61,0 +62 @@
-+ENTRADA-COM-APETITE-V2-2012-1905
-@@ -139,0 +141 @@
-+O50-CELULA-APOS-DESLIGAMENTO
-```
-
-LEI-AKITA: origem=CLAUDE.md ENTRADA-DE-OBRA e LEI-PELO-CODEX (c), testemunha=bin/tests/claude_md_regras.ref, RED=bin/tests/test_claude_md_regras_preservadas.sh, quem-mais-le=a sessao, juizes novos=0, padrao=n/a (instrumento)
-
-## 20/12 19:18 · sessao 0567b1d1ceda · REABRIR-QUESTIONARIO-DESTRUTIVO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 5 | proximo: fechar a compatibilidade semântica da recobrança no deploy | onde: app/chamados/views.py:1483
-
-### 1. Bloqueios da volta 7
-
-- **Import tardio fechado na origem.** A tag nova encontra os seletores no módulo novo, mesmo com `acoes_disputa` antigo em memória. `app/chamados/templatetags/chamados_tags.py:12,259,268`.
-- **Relógio fechado.** N3 registra a falha específica exigida. Retirar o congelamento faz o prazo inicial divergir da igualdade exigida antes do POST. `app/chamados/tests/test_recobrar_questionario.py:42,67,96-105`, `x_4_placar.txt:5`.
-
-### 2. BLOQUEIA 1 — Regressão de deploy, incompatibilidade semântica [nao verificado]
-
-`disputa_emissao` entra em memória durante a importação dos modelos. A view nova pode, portanto, encontrar o serviço antigo já carregado. `app/chamados/models.py:5594-5600`, `bin/deploy.sh:2-14`.
-
-Contraexemplo concreto:
-
-- Uma pergunta pendente perde a vitalidade pela tranca, permanecendo aberta a disputa cujo pai está fora da competência. `app/chamados/services/competencia_trancada.py:131-152,175-183`.
-- O formulário anteriormente anunciado com zero corrigíveis passa pela guarda. A view nova chama incondicionalmente `recobrar_questionario`. `app/chamados/views.py:1473-1484`.
-- O serviço antigo conta a pendente morta, renova o prazo, registra cobrança e tenta enviar push. A view antiga recusava antes dessa chamada. `app/chamados/services/disputa_emissao.py:2007-2036` e `app/chamados/views.py:1479-1490` (base, x_1).
-
-O teste existente `test_MORDE_so_a_morta_nao_cobra_ninguem` fornece o contraexemplo da porta. Falta exercitá-lo com o serviço antigo residente. `app/chamados/tests/test_reabrir_pendente_pelo_juiz.py:78-83`.
-
-**Lei:** regressão de deploy, PRINCÍPIO e LEI-AKITA 6. `CLAUDE.md:25-26,162-167`. Incidência efetiva [nao verificado]. [nao verificado]
-
-### 3. Extração e compatibilidade inversa
-
-- Os dois corpos foram preservados integralmente conforme o delta. `app/chamados/services/reabrir_questionario.py:8-36`, x_7.
-- O censo da cópia encontrou os consumidores migrados e nenhuma referência residual aos dois seletores em `acoes_disputa`. `app/chamados/services/acoes_disputa.py:118`, `app/chamados/services/disputa_emissao.py:2008`, `app/chamados/templatetags/chamados_tags.py:259,268`.
-- Templates antigos continuam aceitando o filtro e a tag inteira. Anúncio antigo de uma retirada diante de pendente viva recebe recusa pela contagem divergente na porta nova. `app/chamados/templatetags/chamados_tags.py:252-278`, `app/chamados/views.py:1473-1477`.
-- Caso a rq7 estivesse residente, suas tags e seu serviço antigo ainda importariam os símbolos removidos de `acoes_disputa`, produzindo `ImportError` (x_7). Presença da rq7 no ar [nao verificado].
-- Os imports internos do módulo novo pedem autoridades existentes na base apresentada. `app/chamados/services/reabrir_questionario.py:14-15,29-30`, `app/chamados/models.py:5584-5585`. Censo independente contra o hash exato do ar [nao verificado].
-
-### 4. Mordida
-
-- **M14 e RED8:** os quatro erros do teste alvo são compatíveis, respectivamente, com atributo ausente e import ausente. M14 também quebra a versão homogênea. A causa literal dos erros permanece [nao verificado] sem traceback. `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:131-167`, `x_4_placar.txt:2,19`.
-- A instrumentação dos três testes preserva as asserções. A carga, identidade das instâncias, consultas, contagem, resposta e fotos continuam conferidas. `app/chamados/tests/test_e4c_f5_voltaC3_reabrir.py:117-124`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:434-483`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:345-373,516-529`.
-- Inteira fornecida com 20.971 testes, zero vermelhos e Ruff zero. `x_5_volta.txt:1`. [nao verificado]
-
-### 5. Fila preservada
-
-| FILA | Contraexemplo |
-|---|---|
-| F1 | Todas respondidas e protegidas recebem mensagem de disputa vazia. `app/chamados/views.py:1499` |
-| F2 | Desligado residual com pendente viva ainda pode ser cobrado. Produtor [nao verificado]. `app/chamados/services/reabrir_questionario.py:14-21` |
-| F3 | A sai e B entra nas corrigíveis, mantendo n=1. `app/chamados/views.py:1473-1479` |
-| F4 | Push sai antes de falhar a gravação do prazo. `app/chamados/services/disputa_emissao.py:2015-2026` |
-| F5 | Reabertura integral sem token anuncia colaborador notificado. `app/chamados/views.py:1508-1521`, `app/chamados/fcm_utils.py:104-106` |
-
-Produção fornecida mantém B2=0 e B3=45 em 18 colaboradores. Dano efetivo [nao verificado]. `mede.py:14-28` (anexo).
-
-Verificação somente por leitura. A cópia carece de metadados Git, portanto a confirmação independente da base e a execução dos testes permanecem [nao verificado]. [nao verificado]
-
-_5922 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5925 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
