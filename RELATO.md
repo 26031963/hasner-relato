@@ -1,3 +1,5 @@
+PAREI: censo-PIRAMIDE-DOS-JUIZES | RESPONDIDA por brief corrigido (08:39) -- a recusa era de forma (faltava o dois-pontos no rotulo DECISOES); p3d aberta no construtor
+
 PAREI: ! CLEAR | RESPONDIDA por Ronald (08:13) -- aval COLHE-AUTO: a fila segue
 PAREI: censo-SELOS-LENTOS-CENSO-300 | RESPONDIDA por aval conferido (06:10) -- faltava o recibo da conferencia da ORDEM-VIVA-1912-1005; construtor_nv1 aberto na vaga 1
 
@@ -10,7 +12,8 @@ PAREI: ! CLEAR | RESPONDIDA por clear_auto (04:17) -- (20/12 04:16) era o AVISO 
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (03:16) -- (20/12 03:15) PRONTO PARA CLEAR; marco: comboio cb2 no ar (f14753762, 03:14); jobs vivos todos destacados, com rc em arquivo. Proximo: (1) ROTULO-APLICADA construtor_ap3 pronto = commit, recorte M1 a M11, volta e verif_ap3; (2) VINCULO verif_pr2 verde = inteira, opus final e pouso; (3) inteira_cb3 verde = pouso da rc3, mao dupla; (4) inteira_a10b verde = opus final com digest novo; (5) sondas_run da SOBRAS e sonda_run da RAIZ = decidir pela ENTRADA-DE-OBRA; (6) vaga 2 de construtor livre
 PAREI: censo-FOLGA-TRABALHADA-RESOLVE | RESPONDIDA por censo fechado (00:10) -- brief da ft5 aceito pelo portao e construtor entregue
 
-ESPERANDO: /home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/recorte_pr3/lanca.sh | pid=79596 | arquivo=/home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/verif_pr3/r.rc
+ESPERANDO: /home/ronald/saas-hasner/logs/PIRAMIDE-DOS-JUIZES/construtor_p3d/lanca.sh | pid=3117256 | arquivo=/home/ronald/saas-hasner/logs/PIRAMIDE-DOS-JUIZES/construtor_p3d/r.rc
+ESPERANDO: /home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/recorte_pr3/lanca.sh | pid=79596 | arquivo=/home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/verif_pr3/r.rc -- SUPERADO por RETOMA-AUTO (08:39): o produtor terminou sozinho; recorte_pr3 rc=0 08:06 (controle verde, RED vermelho, mutantes mortos), volta_pr3 rc=0 08:04 (20982 testes, 0 vermelhos), verif_pr3 rc=0 08:14 (bloqueia 7, fila 10), ja colhido 08:14; LACO reduziu a fatia e a pr4 esta no construtor
 lei: FURO-DIARIO-NA-ENTREGA-2012-0155 | RESPONDIDA por Ronald (02:14, aval FURO-DIARIO-SEGUE-V2-2012-0215, opcao (a1): fica como hoje, nada a construir) -- (20/12 02:09) aval FURO-DIARIO-SEGUE-2012-0200 (opcao (a)) recebido e NAO registrado: conferencia vermelha (logs/avais/FURO-DIARIO-SEGUE-2012-0200/r.md), conferida no codigo. A opcao (a) escrita aqui estava errada em 'ate trancar, nada a construir': a tranca so para o cron na competencia anterior (furos_diarios.py:67-71); o cron na corrente e o pos-vinculo (pos_vinculo.py:89-93) escrevem mesmo trancada. Falta decidir: (a1) fica o comportamento de hoje, nada a construir e a fd1 volta a fila de pouso; (a2) a tranca para toda reapuracao: guarda nova em gravar_furos, com RED e mutantes, e a fd1 espera. Recomendacao: (a1). (20/12 01:56) depois que o TXT da competencia e entregue, o indicador de furos diarios (FuroDiario) continua sendo reapurado pelo cron e pelo pos-vinculo, ou congela? Numeros (medida_j3): 7 empresas, 0 entregues sem tranca hoje; 3 de 7 competencias com TXT estao entregues sem tranca (empresas 2, 3 e 4, 09/2026); 6.941 linhas na competencia anterior e 6.502 na corrente. (a) segue reapurando ate trancar: nada a construir e a fd1 volta a fila de pouso; custo: ranking e pauta de deslogados podem mudar depois da entrega. (b) congela com TXT vigente: guarda em gravar_furos, RED e mutantes, e a fd1 espera; custo: o indicador pode divergir da ata corrigida depois. Nao respondem: L-092 e L-113 (fechamento e TXT), L-052 (celula), L-099 (coerencia, sem prazo), L-121 (reconstrucao no pouso), K6 e K9 (definem entrega e a guarda da celula). Estaciona so a fatia fd1. Recomendacao: (a), pelo sentido da L-113
 PAREI: censo-O50-CELULA-APOS-DESLIGAMENTO | RESPONDIDA por censo fechado (23:27) -- leitores e escritores dos itens 1 a 4 em logs/avais/O50-DIA-POS-DEMISSAO-V2-1912-2320/r.md
 lei: REENCAMINHA-FILA-VM-1912-2330 | RESPONDIDA por Ronald (23:43, aval RETIRA-REENCAMINHA-1912-2345: retirado inteiro, nada a construir) -- (19/12 23:38) conferencia do Codex vermelha, nada aplicado (logs/avais/REENCAMINHA-FILA-VM-1912-2330/r.md). O aval manda entrar no fim da fila da pista sem exigir vaga e proibe mexer no bin/suite.sh; com a estimativa das duas pistas acima de 1800 s, bin/suite.sh:606 devolve o job a VM. Medido 23:38: VM 27 esperando (22 recortes e a inteira a10 com na_pista no lancador, 4 sem), pista3 2 rodando e 20 na fila, pista 2 rodando e 14 na fila; a jm1 ja roda na pista desde 23:04. Opcao A: ampliar o alcance a toda a fila, tirando o job so quando a estimativa da pista couber em 1800 s; custo: a fila da VM desce aos poucos. Opcao B: nao ampliar e esperar o SEM-TRANSBORDO, cuja volta_st1 tambem espera a trava; custo: a VM segue presa ate la
@@ -1166,6 +1169,20 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
 - 07:48 colhido INTERVALO-PRE-ASSINALADO-CONTRATO alcance_f20d2/r.rc (07:47 rc=0) -- B1 5 colabs/5 dias/228 min, B2 9 colabs/32 dias/4068 min, 12 distintos, 0 em competencia entregue; B3 a B7 zero, ainda sem prova de que o zero nao e vazio; 526 lacunas de dia sem projecao ou recusa
+- 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; a ABONO segue parada no B3, que so o Ronald libera
+- 08:39 colhido HJ-066 pouso_j1/r.rc (08:38 rc=0) -- NO AR em 7ae42142b, deploy ok, importerror_500=0; a tela nao foi aberta com usuario
+- 08:39 PIRAMIDE-DOS-JUIZES: p3d construindo; p3c espera vaga no lancador (as duas ocupadas: p3d e VINCULO pr4)
+- 08:39 avais RETOMA-AUTO e COLHE-AUTO recebidos: o ESPERANDO do topo estava superado (resultado publicado na linha dele); cinco resultados colhidos e a vaga 1 ocupada
+- 08:39 colhido BUG-ORFAO-COM-PAR construtor_or8/r.rc (08:28 rc=0) -- B1 e B2 do laudo da or7 curados na leitura do diff; achado D2 (duas portas de anotacao salvam o JSON inteiro) vai perguntado ao verificador; commit 9d84b29d5 na copia; recorte_or8 (controle, teto, dois RED e 13 mutantes) e volta_or8 em curso
+- 08:39 DESPACHO BUG-ORFAO-COM-PAR: verif_or8 -> Codex, encadeado no recorte e na volta
+- 08:39 colhido ORFAS-FILA-DO-VERIFICADOR pouso_s1/r.rc (08:32 rc=0) -- NO AR em 433b7fcbe; o codigo novo esta no saas_core e o /health/ responde 200; a tela nao foi aberta com usuario
+- 08:39 colhido DIA-FILA-ABANDONO-COMPETENCIA volta_ab2/r.rc (08:35 rc=0) -- 20994 testes, 0 vermelhos; falta recorte_ab2, e o verif_ab2 abre em cadeia
+- 08:39 colhido PIRAMIDE-DOS-JUIZES verif_p3b_c1/r.rc (08:33 rc=0) -- bloqueia 5: perguntas 1, 11, 15, 16 e 18 sao de juiz composto e estavam na camada 1
+- 08:39 colhido PIRAMIDE-DOS-JUIZES verif_p3b_c2/r.rc (08:32 rc=0) -- bloqueia 1: a pergunta 84 tem o mesmo erro
+- 08:39 colhido PIRAMIDE-DOS-JUIZES verif_p3b_c3/r.rc (08:34 rc=0) -- bloqueia 2, fila 6: quatro arestas reais escapam da guarda e a incerteza se cala
+- 08:39 colhido PIRAMIDE-DOS-JUIZES verif_p3b_c4/r.rc (08:35 rc=0) -- bloqueia 3, fila 3: o selo de juiz novo acusa dois juizes que nao existem e o leitor do mapa diverge do registro
+- 08:39 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 1
+- 08:39 DESPACHO PIRAMIDE-DOS-JUIZES: p3d (camadas e arestas), p3c (um so leitor do registro) -> Codex construtor, sem arquivo em comum
 - 08:28 colhido PIRAMIDE-DOS-JUIZES verif_p3b/r.rc (08:27 rc=124) -- prazo estourado sem laudo: 12 perguntas numa chamada, uma delas com 101 corpos; recorte_p3a e volta_p3b verdes seguem valendo
 - 08:28 DESPACHO PIRAMIDE-DOS-JUIZES: verif_p3b_c1 (camadas 1 a 51), verif_p3b_c2 (camadas 52 a 101), verif_p3b_c3 (arestas, selos e mutantes), verif_p3b_c4 (registro, leitores e custo) -> Codex; o verde exige as quatro partes
 - 08:26 retomada pelo HANDOFF (clear_auto), repetida: nenhum PAREI CLEAR aberto no topo; as 2 vagas do Codex ocupadas (BUG-ORFAO-COM-PAR construtor_or8, VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr4)
@@ -15573,6 +15590,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 08:38:37 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:659bc92065 (45 car., na trilha privada)
+
+**20/12 08:38:22 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:659bc92065 (45 car., na trilha privada)
 
 **20/12 08:28:04 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:06beb50525 (3950 car., na trilha privada)
 
