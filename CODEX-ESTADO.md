@@ -1,7 +1,217 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 21:17** · publicado em **19/12/2026 21:17** (UTC-3)
+> Ultima resposta processada: **19/12/2026 21:21** · publicado em **19/12/2026 21:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 21:21 · sessao b447efa191fd · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar o aval e reencaminhar M6 e M11 quando houver vaga elegivel | onde: bin/trava_teste.sh:35-42, app/docs/CORTES.md:830
+
+## DIVERGENCIAS — 0
+
+Nenhuma falsidade ou violacao de lei demonstrada. O aval respeita a precedencia da ORDEM VIVA ao proibir alteracoes nela e preserva a obrigatoriedade dos mutantes (x_1, PROIBIDO; `app/docs/CORTES.md:747,830`).
+
+## NOTAS
+
+### 1. Conferencia dos fatos
+
+| Afirmacao do aval | Conferencia |
+|---|---|
+| Verificador ainda fechado | Confere. Diretorio contendo apenas `q.md` de 16:44 (x_2). |
+| Espera pelo recorte | Confere. `lanca.sh` espera as tres filas, monta o placar e julga o recorte antes de chamar o Codex (x_2). |
+| Dois jobs esperando a trava | Confere no retrato fornecido. M6 e M11 correspondem aos processos da trava 423029 e 1608133. O titular informado e 2596532, da PISTA-PESO (x_2). |
+| Esperas de 52 e 11 minutos | Confere por arredondamento. As idades de 54:22 e 13:04 as 21:18:12 correspondem a aproximadamente 52 e 11 minutos as 21:16 (x_2). |
+| Transbordo pela linha 606 | Confere. A mensagem literal dos dois logs coincide com `bin/suite.sh:606`. A rota prossegue para a trava em `bin/suite.sh:821-827,886-896`. |
+| SEM-TRANSBORDO ainda sem cura | O transbordo continua demonstrado (x_2; `bin/suite.sh:606`). Estado individual da obra SEM-TRANSBORDO-VM-V4-1912-2045 [nao verificado]. |
+| Volta verde desde 17:59 | Confere. `rc=0`, 21.042 testes, zero vermelhos, zero fora da catraca e ruff=0, as 17:59:45 (x_2). | [nao verificado]
+| DIA depende da INTERVALO | Confere. A DIA pode construir em arquivos que a INTERVALO nao toca, ficando o restante e o pouso dependentes dela (x_3; `app/docs/CORTES.md:845`). |
+
+O historico completo de abertura do verificador antes da medicao permanece [nao verificado].
+
+### 2. Compatibilidade com leis e cortes
+
+- **L-074:** preservada. O novo pedido passa pela rota normal da suite, mantendo a trava da VM e o rc do processo (`app/docs/LEIS.md:103`; `bin/suite.sh:827,886-896,937-943`).
+- **LEI-AKITA 6 e 9:** o desbloqueio operacional cabe no escopo literal do aval (`CLAUDE.md:24-32`; x_1, OBJETIVO e PROIBIDO).
+- **PECA-E-PISTA:** as regras 2 e 3 tratam da inteira de pre-opus e de obra nova. A regra 4 trata de volta superada. O presente aval traz autorizacao expressa para reencaminhar suites em espera da volta vigente (x_1; x_4; `app/docs/PROMPTS.md:3906`; `.claude/skills/paradas-e-avais/SKILL.md:52-53`).
+- **ORDEM VIVA:** vaga elegivel exige respeitar a precedencia de SELOS-LENTOS, B3-SOLTA, ESMERIL e PISTA-PESO quando tiverem passo andavel. INTERVALO permanece primeira na raia de produto (`app/docs/CORTES.md:830`; `app/docs/BACKLOG.md:8-9,2024`). A disponibilidade atual desses passos [nao verificado].
+- **MUTANTE-SO-NO-FIM:** o PROXIMO apresenta f20d na cadeia que segue para DIFF, inteira e opus final, coerente com o corte de 17/12 (x_2; `app/docs/CORTES.md:747`).
+- **REAPONTA-SEM-PAR:** a omissao e pertinente ao objeto deste aval. O corte anterior trata da retirada da dependencia da PAR (`app/docs/CORTES.md:740`).
+
+### 3. Encerramento e novo pedido
+
+**Distincao entre espera e execucao**
+
+- Espera: `flock -w` antes de adquirir a trava. Esgotado o prazo, devolve 75 (`bin/trava_teste.sh:35-39`).
+- Execucao: depois do flock, publica o titular em `.quem` e chama o comando (`bin/trava_teste.sh:40-42`). O modo `--na-vez` confere a arvore antes de executar os testes (`bin/suite.sh:161-174`).
+
+A presenca de `--na-vez` no argv da trava, isoladamente, e insuficiente para provar que a suite comecou. A confirmacao da espera precisa ocorrer imediatamente antes do encerramento, incluindo o grupo de processos criado por `setsid` (x_2, comum.sh e processos; `bin/suite.sh:898-924`).
+
+**Preservacao do veredito e do universo**
+
+O `na_pista` espera o processo, captura `RC=$?` e exige o marcador final `OK` ou `FAILED`. Sem esse marcador, espera 30 segundos e repete a mesma chamada, ate 40 tentativas (x_2, comum.sh).
+
+Encerrar uma tentativa comprovadamente em espera preserva o mesmo caso para o novo pedido. O placar final enumera os 20 casos explicitamente, espera rc 0 para controle e rc 1 para os demais. Resultado ausente entra em `ruim`, impedindo o verde (x_2, lanca.sh). [nao verificado]
+
+A implementacao da gravacao individual dos `.v` no `fila.sh` [nao verificado].
+
+RED2 deve ser preservado. O `ROTA FOTO` registrado em x_2 corresponde a um pedido ja aceito pela pista (`bin/suite.sh:670-679`).
+
+**Se a vaga desaparecer durante o reenvio**
+
+A rota mede novamente as pistas. Pode encontrar outra vaga, aceitar uma fila com estimativa dentro do limite ou retornar a espera da VM (`bin/suite.sh:514-547,595-606,821-827`). Os selos contemplam esses caminhos (`bin/tests/test_suite_rota_pista.sh:654-663`; `bin/tests/test_suite_pista_c16.sh:212-229`).
+
+Existe uma janela entre medir e pedir. A vaga imediata exige menos de dois jobs entre rodando e fila, mas a medicao e o pedido sao operacoes distintas (`bin/suite.sh:505-516,669`). A reserva atomica dessa vaga [nao verificado].
+
+Na medicao fornecida, nenhuma pista possui vaga imediata: pista3 tem 2 rodando e 19 na fila, pista tem 2 rodando e 4 na fila (x_2, estados das pistas). Portanto, naquele instante, aplica-se a condicao **“sem vaga, ficam onde estao”** de x_1.
+
+### 4. PRONTO
+
+Cumprivel, condicionado aos resultados e a disponibilidade das vagas:
+
+- `recorte_f20d/r.rc` e produzido apos a colheita dos 20 casos (x_2, lanca.sh).
+- `verif_f20d/r.rc` e produzido pela cadeia subsequente. Se o recorte ou a volta falharem, recebe rc 3 com `nao aberto`. Com ambos no esperado, a chamada do Codex ainda pode aguardar admissao (x_2, lanca.sh).
+- O PROXIMO deve registrar agora a dependencia pelo recorte e avancar conforme os resultados forem colhidos (x_2, PROXIMO e lanca.sh).
+
+A conclusao verde efetiva do recorte e do verificador permanece [nao verificado]. A identidade Git da copia tambem permanece [nao verificado], pois o diretorio fornecido nao possui metadados Git acessiveis. [nao verificado]
+
+## 19/12 21:20 · sessao 9097750d0c39 · VINCULO-DE-HOJE-FORA-DO-CENSO · sonda · origem=Code
+
+RESUMO: verde | proximo: encerrar leitura | onde: saida da sonda [nao verificado]
+
+1. `entregue=False trancada=False` — 7 empresas (saída da sonda).
+2. Entregues sem tranca — nenhuma listada. Criações, exclusões, alterações e divergências entre velho e novo — [nao verificado].
+3. Linhas do estoque cuja atualização seria bloqueada — [nao verificado].
+
+## 19/12 21:20 · sessao e27576ee5496 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code executar RED-CERTO e medir as duas variantes no host | onde: bin/tests/test_registro_job.sh:606
+
+## Decisões implementadas
+
+- **D1** — A medição executa as duas variantes em fixtures independentes. O sucesso da variante sem escritor emite `git_montagem sem escritor: OK`. Ambas precisam passar. `bin/tests/test_suite_impacto_host_mundo.sh:23`, `:163`, `:214`.
+- **D2** — R18 consome a entrega quando `SELOS_MUNDO_DIR` está presente, inclusive vazio. Avulso, executa a prova real. `bin/tests/test_registro_job.sh:606`.
+- **D3** — `_julgar_git_montagem` permanece como juiz único de saída, rc, SHA-256 e linha de sucesso. `bin/tests/test_suite_impacto_host_mundo.sh:174`.
+- **D4** — O executor conserva o teto de 120 segundos e o isolamento existente. `bin/suite_impacto_host.sh:443`, `:450`.
+- **D5** — Contratos acrescentados para falha individual das variantes, candidata sem escritor, linha ausente ou parcial, entrega ausente, rc inválido e SHA divergente. `bin/tests/test_suite_impacto_host_mundo.sh:625`, `:651`.
+- **D6** — Conferidos os dois selos na base e na cura pelo reconhecedor original da JUIZ-FECHADA. Ambos retornaram falso. `bin/codex_pergunta.sh:345`.
+
+## Provas executadas
+
+- `bash -n` nos dois selos e `git diff --check` passaram.
+- Contratos pontuais de variantes, `_leitor_git` e `_leitor_r18` passaram. `bin/tests/test_suite_impacto_host_mundo.sh:595`.
+- R18 com entregas sintéticas válidas e inválidas retornou os resultados esperados. `bin/tests/test_registro_job.sh:609`.
+- A criação real de namespace foi recusada pelo sandbox com `bwrap: No permissions to create new namespace`. Prova real avulsa e duração das duas variantes [nao verificado].
+- Bateria completa, `git_ok` e `git_falhou` pelo executor [nao verificado]. `bin/tests/test_suite_impacto_host_mundo.sh:592`.
+
+## Mutantes RED-CERTO
+
+Todos os blocos passaram por `git apply --check --recount --unidiff-zero` sobre a cura. Execução dos mutantes [nao verificado].
+
+**M1 — Aceitar entrega sem a linha da variante.** Devem cair `sem_marca` de `_leitor_git` e `_leitor_r18`. `bin/tests/test_suite_impacto_host_mundo.sh:654`.
+
+```diff
+--- a/bin/tests/test_suite_impacto_host_mundo.sh
++++ b/bin/tests/test_suite_impacto_host_mundo.sh
+@@ -193,4 +192,0 @@
+-    if ! grep -Fxq -- 'git_montagem sem escritor: OK' "$mundo/git_montagem.out"; then
+-        echo 'git_montagem sem escritor: prova indisponivel'
+-        return 1
+-    fi
+```
+
+**M2 — Aceitar linha parcial.** Deve cair `marca_parcial`. `bin/tests/test_suite_impacto_host_mundo.sh:657`.
+
+```diff
+--- a/bin/tests/test_suite_impacto_host_mundo.sh
++++ b/bin/tests/test_suite_impacto_host_mundo.sh
+@@ -193 +193 @@
+-    if ! grep -Fxq -- 'git_montagem sem escritor: OK' "$mundo/git_montagem.out"; then
++    if ! grep -Fq -- 'git_montagem sem escritor: OK' "$mundo/git_montagem.out"; then
+```
+
+**M3 — Ignorar falha da variante normal.** Deve cair `normal_falhou`. `bin/tests/test_suite_impacto_host_mundo.sh:626`.
+
+```diff
+--- a/bin/tests/test_suite_impacto_host_mundo.sh
++++ b/bin/tests/test_suite_impacto_host_mundo.sh
+@@ -165 +165 @@
+-    _git_na_montagem "$porta_provada" "$registro_job" || rc=$?
++    _git_na_montagem "$porta_provada" "$registro_job" || true
+```
+
+**M4 — Ignorar falha da variante sem escritor e emitir sucesso indevido.** Deve cair `sem_escritor_falhou`. `bin/tests/test_suite_impacto_host_mundo.sh:627`.
+
+```diff
+--- a/bin/tests/test_suite_impacto_host_mundo.sh
++++ b/bin/tests/test_suite_impacto_host_mundo.sh
+@@ -166 +166 @@
+-    if _git_na_montagem "$porta_provada" ''; then
++    if _git_na_montagem "$porta_provada" '' || true; then
+```
+
+**M5 — Suprimir a segunda variante quando a candidata já está sem escritor.** Deve cair `candidata_sem_escritor`. `bin/tests/test_suite_impacto_host_mundo.sh:630`.
+
+```diff
+--- a/bin/tests/test_suite_impacto_host_mundo.sh
++++ b/bin/tests/test_suite_impacto_host_mundo.sh
+@@ -165,0 +166 @@
++    [[ -e $registro_job ]] || return "$rc"
+```
+
+**M6 — Suprimir a linha de sucesso.** Deve cair `variantes_ok`. `bin/tests/test_suite_impacto_host_mundo.sh:625`.
+
+```diff
+--- a/bin/tests/test_suite_impacto_host_mundo.sh
++++ b/bin/tests/test_suite_impacto_host_mundo.sh
+@@ -167 +167 @@
+-        echo 'git_montagem sem escritor: OK' || return 1
++        :
+```
+
+**M7 — Aceitar entrega ausente.** Devem cair `mundo_vazio`, `mundo_ausente` e `saida_ausente`. `bin/tests/test_suite_impacto_host_mundo.sh:659`.
+
+```diff
+--- a/bin/tests/test_suite_impacto_host_mundo.sh
++++ b/bin/tests/test_suite_impacto_host_mundo.sh
+@@ -178 +178 @@
+-        return 1
++        return 0
+```
+
+**M8 — Voltar à prova real quando a variável está presente e vazia.** Deve cair `mundo_vazio`. `bin/tests/test_suite_impacto_host_mundo.sh:659`.
+
+```diff
+--- a/bin/tests/test_registro_job.sh
++++ b/bin/tests/test_registro_job.sh
+@@ -609 +609 @@
+-    if 'SELOS_MUNDO_DIR' in os.environ:
++    if os.environ.get('SELOS_MUNDO_DIR'):
+```
+
+**M9 — Remover a entrada do juiz usada pelo R18.** Deve cair `_leitor_r18 ok`. `bin/tests/test_suite_impacto_host_mundo.sh:652`.
+
+```diff
+--- a/bin/tests/test_suite_impacto_host_mundo.sh
++++ b/bin/tests/test_suite_impacto_host_mundo.sh
+@@ -200,5 +199,0 @@
+-if [[ ${1:-} == --julgar-git-montagem ]]; then
+-    [[ $# == 2 ]] || exit 1
+-    _julgar_git_montagem "$2" "$R/bin/suite_impacto_host.sh"
+-    exit $?
+-fi
+```
+
+**M10 — Dispensar o julgamento da entrega pelo R18.** Devem cair, entre outros, `rc_1` e `sha_diferente` de `_leitor_r18`. `bin/tests/test_suite_impacto_host_mundo.sh:666`, `:683`.
+
+```diff
+--- a/bin/tests/test_registro_job.sh
++++ b/bin/tests/test_registro_job.sh
+@@ -610 +610 @@
+-        args = ['--julgar-git-montagem', os.environ['SELOS_MUNDO_DIR']]
++        return
+```
+
+A certificação pelo Code e pelo opus verificador permanece pendente [nao verificado].
 
 ## 19/12 21:17 · sessao fb69244e80c9 · PISTA-PESO · construtor · origem=Code
 
@@ -1630,152 +1840,4 @@ Não foi localizado outro selo de transbordo por saturação comum mediante busc
 
 Os mutantes existentes de ID/rc SSH, host, repetição do vermelho e queda após aceite permanecem em `bin/tests/test_suite_rota_pista.sh:753-756,806-809,830-858` e `bin/tests/test_suite_pista_c16.sh:341-350,388-405`. Nenhum selo foi executado, conforme a restrição de somente leitura.
 
-## 19/12 20:49 · sessao 42ee7d7eeb1f · - · - · origem=Ronald (tmux)
-
-**Leis herdadas:** LEI-AKITA 1–11 e 13, `CLAUDE.md:8-45`; ROTA-PISTA3, ROTA-PISTA-PRIMEIRO e DESENHO-SEIS, `app/docs/PROMPTS.md:3253,3425-3426,3435`; proteção de pouso, ACORDA e vermelho real, `app/docs/PROMPTS.md:3431,3453,3462`; PECA-E-PISTA e cancelamento de volta superada, `app/docs/PROMPTS.md:3906`, `app/docs/BACKLOG.md:3389`; PISTA-PESO, `app/docs/CORTES.md:801`, `app/docs/BACKLOG.md:2919`; precedência, `app/docs/CORTES.md:829-830`; ENTRADA-DE-OBRA, `CLAUDE.md:233-238`, `app/docs/CORTES.md:854-855`; espera em fundo, `app/docs/PISTA.md:63-66`, `.claude/skills/raias-e-pouso/SKILL.md:58-63`; contrato e efeito real, `app/docs/PISTA.md:174-179`, `.claude/skills/raias-e-pouso/SKILL.md:67-72`; pétrea, `CLAUDE.md:293-305`.
-
-**Contrato de entrada:** ping e estado do próprio host, timestamps em segundos epoch, ocupação em quantidade de jobs rodando + fila. Linhas vazias são ignoradas. Linhas não reconhecidas derrubam a elegibilidade. Histórico dos últimos até cinco IDs terminados conforme a ordem retornada pelo estado, sem filtro por obra, SHA, peso ou rc. Só mede recibo inequívoco e datas conversíveis, fim ≥ início. Duração máxima positiva em segundos. Estimativa conservada em meias unidades de segundo. `bin/suite.sh:433-452,496-547,589-606`. Guardas de elegibilidade da cópia permanecem nas rotas comuns. `bin/suite.sh:552-588,607-636,813-832`.
-
-**Perguntas de lei: 0 = abre.** O reforço de ROTA-PISTA-PRIMEIRO admite espera ou VM quando ambas cheias, e o aval V4 fecha a escolha. `app/docs/PROMPTS.md:3426`; `x_1`. Pouso, ACORDA, vermelho real, admissão e conduta de lançamento possuem regras específicas preservadas. `app/docs/PROMPTS.md:3431,3453,3462,3906`, `app/docs/CORTES.md:801`; `x_1`. A espera de 30 minutos do comboio trata da prontidão da outra raia. `app/docs/PISTA.md:33-44`. A espera sem prazo vedada na B3 trata de um lançador específico. `app/docs/CORTES.md:805`. O V4 define expressamente ausência de teto na fila comum. `x_1`. Formato das mensagens, reconsulta e obtenção das métricas são decisões técnicas conforme `.claude/skills/paradas-e-avais/SKILL.md:40-46`. Lacunas de evidência não constituem perguntas de lei. `CLAUDE.md:193-203,219-221`.
-
-Informações consolidadas e enviadas ao agente principal. Nenhum arquivo alterado.
-
-## 19/12 20:47 · sessao f56a95a7d182 · HAIKU-OPERADOR · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o aval V2 | onde: app/ponto/views.py:1585
-
-## DIVERGÊNCIA (0)
-
-A V2 corrige a divergência apontada na V1. As condições de acesso e a oferta de turnos das últimas 48 horas conferem com o código. Anexo x_3, `app/ponto/views.py:1585-1614`.
-
-## NOTAS
-
-- **HAIKU-OPERADOR:** nome, linha 2917, aval de 18/12, raia PRODUTO, estado registrado e espera pelo 20/20 conferem. `app/docs/BACKLOG.md:2917`, `app/docs/CORTES.md:355`, `app/docs/PROMPTS.md:4019`.
-- **Insumo:** caminho, data de 19/12, 24 OPs, 9 casos, 30 perguntas e plano de homologação conferem pelas contagens do anexo x_2. Autoria e conteúdo integral [nao verificado].
-- **MSG-0:** pouso em 19/12 às 14:12, commit `e3b107e69`, deploy às 14:12:41 e 21 arquivos conferem. `app/docs/RELATO.md:1649`, `app/docs/BACKLOG.md:2708`, anexo x_2. Confirmação efetiva no aplicativo [nao verificado].
-- **Justificar:** ambos os dashboards do colaborador apontam para `abrir_justificativa`. O V2 é o template padrão. `app/templates/core/dashboard_colaborador.html:97`, `app/templates/core/dashboard_colaborador_v2.html:82`, `app/core/views.py:269`.
-- **Precisão do formulário:** a justificativa pendente habilita o acesso à tela, mas seu dia não é incluído automaticamente na lista. Se não houver opções, aparece o aviso com link para Abrir chamado. Dias com turno aberto aparecem uma única vez. `app/ponto/views.py:1585-1614`, `app/templates/ponto/justificativa_form.html:17-36`, `app/ponto/tests/test_envio_justificativa_unico.py:648-663`.
-- **Avisos/Chamados:** o novo layout pertence à MSG-2 (web-view) e à MSG-3 (Android/iOS). A porta única pertence à MSG-1. O corte permanece registrado, com implantação futura. `app/docs/BACKLOG.md:2708-2709`, `app/docs/CORTES.md:811-816`.
-- **RELATO:4:** a linha correspondente na cópia trata da PIRÂMIDE-DOS-JUIZES. O anexo x_2 não apresenta o topo atualizado. A localização viva da pergunta sobre a V1 fica [nao verificado].
-
-## Leis e cortes
-
-Nenhuma incompatibilidade identificada no escopo do registro. O aval preserva o desenho original da HAIKU-OPERADOR, a ordem da fila e a moratória até 20/20. `app/docs/CORTES.md:797`, `app/docs/LEIS.md:140`, `CLAUDE.md:31`.
-
-## PRONTO × PROIBIDO
-
-**Cumprível integralmente.**
-
-- Acrescentar somente o ponteiro e a data à linha existente. `app/docs/BACKLOG.md:2917`, anexo x_1.
-- Criar o `PROXIMO.md` informativo. Sua ausência consta do anexo x_2, e a linha proposta não arma execução automática. `bin/acorda.py:44-58`.
-- Registrar no PROMPTS e no RELATO, marcando a pergunta anterior como respondida pela V2 quando localizada. `CLAUDE.md:271-275`, `.claude/skills/paradas-e-avais/SKILL.md:52-54`.
-- Manter o pacote no caminho já existente, ignorado pelo Git, e incluir os registros documentais no próximo marco. Anexo x_2, `.gitignore:53`, `app/docs/LEIS.md:134`.
-
-## 19/12 20:47 · sessao 3dae9ee28297 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | proximo: resolver o alcance da escrita em competencia entregue | onde: app/escala/services/furos_diarios.py:76
-
-## 1. Dono do dia
-
-A correção consulta a autoridade declarada. `vinculos_dos_dias` carrega inclusive as geradoras que estão fora da janela e delega a escolha a `vinculo_do_dia`. `app/escala/alimentacao.py:362-370`.
-
-No cenário dos testes: [nao verificado]
-
-| Dia | Dono |
-|---|---|
-| 03 e 04/08 | Vínculo anterior |
-| 05 a 07/08 | Vínculo atual |
-
-A premissa confere os IDs das geradoras efetivamente gravadas. `app/escala/tests/test_furos_diarios_vinculo_do_dia.py:83-89`.
-
-**FILA 1 — Órfão de vínculo com ata positiva.** Contraexemplo: célula de 05/08 cuja geradora encerrou em 04/08. A juíza devolve `None`, mesmo existindo outro vínculo vigente. A grade pode continuar apresentando a ata como trabalho. `app/escala/alimentacao.py:281-298`, `app/escala/services/leitor_celula.py:515-553`.
-
-Se o vínculo ativo estiver suspeito, antes o furo desaparecia. Depois, o dia sem dono passa pelo veto e pode ganhar FuroDiario. A passagem está expressamente autorizada pela D2, mas merece prova específica para a geradora fora da vigência, cuja responsabilidade é de cadastro. `x_7_delta.patch:26-28`, `app/escala/services/furos_diarios.py:50-56`, `app/escala/tests/test_escala_vigente_pergunta_a_celula.py:80-86`.
-
-O teste existente cobre 12/08 sem vínculo cadastrado. O caso com geradora inválida e vínculo atual suspeito permanece sem prova dedicada. `app/escala/tests/test_hx_furos_diarios_celula.py:13-30`.
-
-Dias e colaboradores efetivamente sem dono em produção: [nao verificado].
-
-## 2. Escritores e leitores
-
-| Papel | Sítio |
-|---|---|
-| Escritor único | `app/ponto/portas/celula.py:1877` |
-| Chamador do cron | `app/escala/services/furos_diarios.py:98` |
-| Chamador pós-vínculo | `app/colaboradores/services/pos_vinculo.py:89-93` |
-| Ranking agregado | `app/escala/services/furos_diarios.py:132` |
-| Ranking por colaborador | `app/escala/services/furos_diarios.py:177` |
-| Quem cobrar | `app/relatorios/views.py:1704-1713` |
-| Relatório de pendências | `app/relatorios/views_pend.py:23-26` |
-| Auditoria A4 | `app/chamados/management/commands/auditar_invariantes_chamados.py:1411-1430` |
-| Lista de deslogados | `app/ponto/services/deslogados.py:92-102` |
-
-**FILA 2 — Classe `apurado` esconde cadastro suspeito.** Contraexemplo: vínculo atual suspeito e dois dias confiáveis do anterior. O colaborador passa a ter classe `apurado`. A classificação da régua atual fica reservada a quem não possui apuração. O relatório de pendências cadastrais pula justamente a classe `apurado`. `app/escala/services/furos_diarios.py:277-282`, `:300-314`, `app/relatorios/pendencias.py:123-133`.
-
-O campo passa a representar também apuração parcial de uma janela com cadastro suspeito. O brief exclui a revisão desse sítio desta fatia. `x_3_brief.md:15`.
-
-**FILA 3 — Ranking por template continua atribuindo o passado ao ativo.** Os furos recuperados de 03 e 04/08 serão agrupados pelo template atual, caso os vínculos tenham templates distintos. Dívida declarada no selo. `app/escala/services/furos_diarios.py:119`, `:155-159`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:221`.
-
-**FILA 4 — Deslogados ficou fora do censo do construtor.** Dois plantões confiáveis inteiramente furados, anteriores à troca para vínculo suspeito, podem agora tornar o colaborador candidato à lista. Satisfeitas as demais condições, o comando encadeado lavra o retrato e abre pauta de supervisão. `app/ponto/services/deslogados.py:105-186`, `app/ponto/management/commands/lavrar_deslogados.py:69-82`, `app/ponto/services/pautas_dos_deslogados.py:63-83`, `app/config/crons.py:1680-1682`.
-
-A necessidade de alterar esse comportamento permanece [nao verificado].
-
-## 3. O próximo cron e a competência exportada
-
-Considerando a ata positiva de cinco dias dos testes: [nao verificado]
-
-| Régua suspeita | Antes do diff | Depois do diff |
-|---|---|---|
-| Atual | Apaga os cinco dias | Mantém ou cria 03 e 04; apaga 05 a 07 |
-| Anterior | Grava os cinco dias | Apaga 03 e 04; mantém ou cria 05 a 07 |
-
-`x_7_delta.patch:26-28`, `app/escala/services/furos_diarios.py:36-56`, `app/ponto/portas/celula.py:1890-1904`.
-
-**BLOQUEIA 1 — Alteração de FuroDiario em competência entregue.**
-
-Contraexemplo concreto de código:
-
-- Empresa com corte 21, cron em 22/08 e competência de agosto já exportada, ainda sem tranca. A entrega e a tranca possuem predicados independentes. `app/ponto/janelas.py:22-45`, `app/ponto/services/fechamento.py:1844-1851`, `app/folha/models.py:174-188`.
-- O cron inclui a competência anterior porque consulta somente `competencia_trancada`. `app/escala/services/furos_diarios.py:72-77`.
-- Nesse estado, o diff permite criar os furos confiáveis de 03 e 04/08 ou apagar os suspeitos de 03 e 04/08, conforme o cenário. A porta executa a alteração. `app/escala/services/furos_diarios.py:98-108`, `app/ponto/portas/celula.py:1892-1904`.
-
-Classifico como bloqueio pelo critério explícito de alcance da escrita em competência exportada. O conteúdo do TXT é produzido pela apuração do fechamento, e a retenção consulta o espelho. `app/folha/views.py:203-210`, `app/folha/export.py:1096-1101`. Alteração efetiva de dinheiro ou do TXT já entregue: [nao verificado].
-
-O dado fornecido contém apenas as contagens da sombra de outubro, novembro e dezembro. PKs, datas individuais, estado das exportações e estoque a apagar ou criar: [nao verificado]. `x_3_brief.md:9`.
-
-## 4. Busca do dono
-
-Acesso por chave em `donos[(colab.pk, dt_)]` é seguro para a grade real. A carga inclui cada data que passa pelos mesmos limites usados no laço, e o carregador devolve uma entrada para cada par solicitado, inclusive com valor `None`. `app/escala/services/furos_diarios.py:36-50`, `app/escala/alimentacao.py:362-370`.
-
-Nenhum `KeyError` demonstrado nesse caminho.
-
-## 5. Portas e mutantes
-
-Os cinco testes usam objetos reais, geração pela porta e lavra delegada à porta da célula. A ata e os valores da régua são preparados pela fixture. O teste de persistência chama `apurar(empresa)` e atravessa `gravar_furos`. As duas medições de SQL executam as funções reais por `wraps`. `app/escala/tests/test_furos_diarios_vinculo_do_dia.py:37-81`, `:109-144`, `app/escala/models.py:1979-1989`.
-
-| Mutante | Mordida semântica conferida por leitura |
-|---|---|
-| M1 | Atual suspeito elimina indevidamente 03 e 04 |
-| M2 | Vínculo único suspeito devolve cinco linhas |
-| M3 | Anterior suspeito elimina indevidamente 05 a 07 |
-
-`app/escala/tests/test_furos_diarios_vinculo_do_dia.py:91-107`.
-
-O placar fornecido registra controle verde e morte dos três mutantes pelos testes esperados. `x_4_placar.txt:1-5`. Tracebacks e asserções exatas das falhas em execução: [nao verificado]. [nao verificado]
-
-A volta fornecida registra 20.949 testes, zero vermelhos, zero fora da catraca e Ruff zero. `x_5_volta.txt:1`. [nao verificado]
-
-## 6. Classes recorrentes de reprovação
-
-| Classe | Veredito |
-|---|---|
-| Segundo juiz | Nenhum novo no diff. `app/escala/alimentacao.py:370` |
-| Derivação paralela | Contagem continua delegada. `app/escala/services/furos_diarios.py:12-16` |
-| Relógio fora da borda | Teto de ontem preservado no cron. Pós-vínculo inclui hoje pela borda explícita existente. `app/escala/services/furos_diarios.py:26`, `:108`, `app/colaboradores/services/pos_vinculo.py:62-63`, `:89` |
-| Selo sem mordida | Selo estrutural acusa M1 e os testes comportamentais acusam M1, M2 e M3. `x_4_placar.txt:3-5`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:362-371` |
-| Órfão | FILA 1 |
-| Campo com dois significados | FILA 2 |
-
-**Condição para liberar:** resolver a escrita sobre competências entregues e certificar sua fronteira com a autoridade `competencia_entregue`. `app/folha/export.py:668`, `app/escala/services/furos_diarios.py:76`.
-
-_5264 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5267 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
