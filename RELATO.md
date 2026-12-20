@@ -1088,6 +1088,13 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 05:17: colhido ATA-X-TURNO-PAUSA DOSSIE/r.rc (05:14 rc=0): mapa de 6 degraus, censo e 10 casos pela regra; mecanismo da guarda [nome] conferido em escala/utils.py:583-604; a parte dele nos 201 dias nao esta provada, sonda logs/ATA-X-TURNO-PAUSA/decomp mede por degrau antes do brief
 - 05:18: RETOMA-VAGA e retomada pelo HANDOFF recebidos de novo; 2 vagas de construtor livres desde 05:12, as obras do topo esperam prova em curso; puxando do bloco OBRAS o que tem passo livre
 - 05:18: colhido BO-ROTULO-FILA-DO-VERIF-RF2 recorte_i5/r.rc (05:17 rc=0): recorte no esperado, verif_i5 aberto no Codex
+- 05:19: DESPACHO FILA-LIVRE: entrada de 21 linhas do BACKLOG sem construtor (ja faz, quanto afeta, cabe na origem) -> Codex leitura, logs/FILA-LIVRE/entrada_2012; sem isso nenhuma abre construtor (ENTRADA-DE-OBRA)
+- 05:20: colhido ROTULO-APLICADA-SEM-BATIDA volta_ap3/r.rc (05:18 rc=1): 20966 testes, 2 vermelhos da obra, o selo da tranca nao conhece o explicador como leitor do juiz
+- 05:20: PUXADA ROTULO-APLICADA-SEM-BATIDA -> vaga 1: construtor_ap4 declara o papel do explicador no selo, sem tocar producao
+- 05:21: O50 c13, mutantes em memoria do E4B: 55 de 55 mortos; 1 sem ancora na main (cartorio.py), fora da obra, foi ao BACKLOG como E4B-MUTANTES-ANCORA-VELHA
+- 05:22: colhido VINCULO-DE-HOJE-FORA-DO-CENSO verif_rf3/r.rc (05:22 rc=0): bloqueia 0, fila 1 so de texto (docstring de test_fantasmas_catalogo_premissa.py:4-6 e TICKETS.md:170); recorte_rf3 no esperado; abfc5e87c pronta para a juncao, que leva a docstring
+- 05:23: colhido BO-ROTULO-FILA-DO-VERIF-RF2 verif_i5/r.rc (05:22 rc=0): 2 bloqueios no laudo, 1 procede (a correcao passou a ler instancia anterior a do fio, app/api/views.py:1156); o do gestor titular nao e regressao (o GET so lista chamado proprio; quem desliga a espera e chamados/views.py:223) e vai a fila com mais 2
+- 05:23: PUXADA BO-ROTULO-FILA-DO-VERIF-RF2 -> vaga 2: construtor_i6 devolve a porta de correcao as perguntas do fio
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
