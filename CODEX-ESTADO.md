@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 04:13** · publicado em **20/12/2026 04:13** (UTC-3)
+> Ultima resposta processada: **20/12/2026 04:14** · publicado em **20/12/2026 04:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 04:14 · sessao cf99954c29df · - · - · origem=Ronald (tmux)
+
+Sonda e referências transmitidas ao agente principal. A consulta usa a autoridade T1 em lote, o seletor e gerador reais de absolvição, a trilha de emissão e o juiz de competência, com transação somente leitura e limite de relógio.
+
+A criação da pergunta depende da trilha `pergunta_emitida`, que pode faltar. `app/chamados/models.py:3687-3700`, `app/core/models.py:296-307`.
+
+As duas ocorrências de dezembro representam dois colaboradores e dois dias no anexo. Identidade das perguntas, nascimento e origem permanecem [nao verificado].
+
+Nenhuma execução em produção ou escrita de arquivo foi realizada. A execução da sonda permanece [nao verificado].
 
 ## 20/12 04:13 · sessao 7423ecc3b446 · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
 
@@ -1413,32 +1423,4 @@ Hash independentemente confirmado, provas concorrentes executadas e medições d
 
 A análise foi somente leitura. Uma janela do explorador em `app/chamados/services/passivo_validado.py:521-675` excedeu o limite solicitado sem justificativa prévia. Nenhum arquivo foi alterado.
 
-## 20/12 03:42 · sessao cf796a6972fa · - · - · origem=Ronald (tmux)
-
-### F3 — História, lei e remapeamento
-
-**Anterioridade.** A guarda de ajuste já existia em julho e foi registrada como F6 em setembro. A existência da corrida na versão imediatamente anterior à jan1 permanece [nao verificado]. A cópia documenta a guarda histórica e sua fronteira com K4 em `app/ponto/tests/test_ajuste_retroativo_folha_fechada.py:1-7`, `app/core/juizes.py:72-85`.
-
-A jan1 amplia a proteção estática para as competências julgada e física. Também introduz, quando falta dia forte, uma janela entre a leitura do histórico por T1 e o INSERT. A duração comparativa dessa janela [nao verificado]. `app/ponto/janelas.py:107-116`, `app/ponto/registro_batida.py:208-229`.
-
-**Contraexemplo estático da corrida geométrica.**
-
-1. Colaborador ativo sem escala ou DNA, novembro aprovado e dezembro aberto. Uma tentativa de S em 21/11 às 07h, sem E anterior, recebe dia 21/11. A F6 libera dezembro. `app/ponto/turnos.py:289-305,1500-1506,1914-1919`, `app/ponto/janelas.py:107-116`.
-2. Entra uma E offline de 20/11 às 19h. O chão passa pela porta de escrita com `autoridade_humana=False`. `app/api/views.py:586-608,660-673`, `app/ponto/registro_batida.py:202-214`.
-3. O ajuste prossegue. Como as batidas distam 12 horas, não há colisão S148 que provoque novo julgamento. `app/ponto/registro_batida.py:124-155,215-229`.
-4. O novo pareamento fecha E→S e atribui ambas ao dia da entrada, novembro. `app/ponto/turnos.py:292-295,321-330,1424-1506,3109-3117`.
-
-O ajuste pode nascer pelo produtor de anuência e pela aprovação de exceção sem dia forte. `app/ponto/services/triagem_batida.py:317-359`, `app/chamados/services/acoes_chamado.py:22-53`. Execução concorrente e ocorrência em produção [nao verificado].
-
-Com escala noturna da véspera, uma S órfã pode já pertencer ao dia anterior. O exemplo exige ausência de marcos que reclamem a tentativa. `app/ponto/turnos.py:301-305`, `app/ponto/tests/test_dia_batida_leitores_c10.py:204-216`.
-
-**Leis.**
-
-- L-030 protege o chão. Ajuste institucional segue F6, mesmo com `autoridade_humana=False`, quando `fato_de_chao=False`. `app/docs/LEIS.md:78`, `CLAUDE.md:120-121`, `app/ponto/tests/test_ajuste_retroativo_folha_fechada.py:56-69`.
-- T1 responde inclusive por tentativa sem PK, conforme corte de 06/12. `app/docs/CORTES.md:720`.
-- L-113 alterou L-092. A proteção do gravado pela DINHEIRO 2 restringe-se às competências guardadas. `app/docs/LEIS.md:127,160-161`.
-- O corte PREVISTO-DOIS-INVALIDADORES explicitamente deixa a corrida de edição simultânea à primeira exportação no saldo, sem construtor até caso real medido. O objeto daquele corte é a proteção do mensal invalidado, e sua extensão à corrida T1/F6/Batida [nao verificado]. `app/docs/CORTES.md:795`, `app/docs/BACKLOG.md:1536-1537`.
-
-**Destino.** A corrida de transição de estado deve ter medida antes de abrir nova obra. A corrida geométrica é demonstrável estaticamente pelas portas da fatia e merece prova concorrente pelas portas de produção para decidir a cura atual. `CLAUDE.md:162-168,234-238`, `app/ponto/registro_batida.py:208-229`.
-
-_5416 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5417 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
