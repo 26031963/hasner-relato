@@ -1,7 +1,102 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 23:26** · publicado em **19/12/2026 23:26** (UTC-3)
+> Ultima resposta processada: **19/12/2026 23:31** · publicado em **19/12/2026 23:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 23:31 · sessao d2b7270de40a · BUG-ORFAO-COM-PAR · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code conferir F5 e mutantes M12–M17 | onde: app/chamados/reconciliador.py:734
+
+### Decisões
+
+- **D1.** Com candidatas, `savepoint=True` sempre executa a trava do colaborador. Com `savepoint=False`, consulta `colaboradores_travados()` antes de decidir. A exigência da trava permanece incondicional. `app/chamados/reconciliador.py:728–739`.
+- **D2.** Alteradas exclusivamente as duas âncoras AST do F5. Os três mutantes preservam suas respectivas transformações e todas as asserções. `app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:72–112`.
+- **D3.** A busca estática encontrou somente as duas âncoras quebradas do F5. O mutante textual `e1_sem_avanco` continua aplicável. `app/chamados/tests/e4c_f5_volta3_mutantes.py:105–108`. Nenhum outro leitor identificado exige alteração. [Execução não verificada.]
+- **D4.** Preservados o bloco curto, o savepoint compartilhado, o prefetch sob demanda e `_transacao_viva()`. `app/chamados/reconciliador.py:790,1909,1961–1978`.
+
+### Diff entregue
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -731,7 +731,7 @@
+         if not qs_perguntas_absolviveis(colab, **corte).exists():
+             return 0
+         _user = get_user_sistema()
+-        if _cid not in colaboradores_travados():
++        if savepoint or _cid not in colaboradores_travados():
+             PerguntaDisputa.trava_do_colaborador(_cid)
+         exigir_colaboradores_travados((_cid,), 'retratar_perguntas_absolvidas_por_celula')
+         frescas = list(qs_perguntas_absolviveis(colab, **corte)
+diff --git a/app/chamados/tests/test_e4c_f5_guarda_reconciliador.py b/app/chamados/tests/test_e4c_f5_guarda_reconciliador.py
+--- a/app/chamados/tests/test_e4c_f5_guarda_reconciliador.py
++++ b/app/chamados/tests/test_e4c_f5_guarda_reconciliador.py
+@@ -71,14 +71,15 @@
+ 
+ def _atomic_do_e2(funcao):
+     atomic = next(no for no in ast.walk(funcao) if isinstance(no, ast.With)
+-                  and ast.unparse(no.items[0].context_expr) == 'transaction.atomic()')
++                  and ast.unparse(no.items[0].context_expr) == 'transaction.atomic(savepoint=savepoint)')
+     _i_trava(atomic)
+     return atomic
+ 
+ 
+ def _i_trava(atomic):
+     # Ancora pelo CONTEUDO, nunca pela posicao (a volta 1 do Codex achou o tag quebrado por um `_user` inserido antes).
+-    i, = [k for k, no in enumerate(atomic.body) if ast.unparse(no) == 'PerguntaDisputa.trava_do_colaborador(_cid)']
++    i, = [k for k, no in enumerate(atomic.body) if isinstance(no, ast.If) and len(no.body) == 1
++          and ast.unparse(no.body[0]) == 'PerguntaDisputa.trava_do_colaborador(_cid)']
+     assert ast.unparse(atomic.body[i + 2].targets[0]) == 'frescas'
+     return i
+ 
+```
+
+### M17 — dispensar a trava também com `savepoint=True`
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -734 +734 @@
+-        if savepoint or _cid not in colaboradores_travados():
++        if _cid not in colaboradores_travados():
+```
+
+Aplicabilidade conferida com `git apply --check --recount --unidiff-zero` sobre o resultado.
+
+**RED esperado** em `GuardaReconciliadorTest`:
+
+- `test_A2_evento_celula_absolveu_entrega_coluna_nula_e_resposta_none` (`app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:370`).
+- `test_A2_evento_celula_absolveu_exclui_validada_apos_selecao` (`app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:376`).
+
+O consumidor já tomou a trava. M17 dispensa a nova aquisição no atomic do E2, fazendo a releitura preceder o SELECT de trava nesse atomic. A asserção exige a ordem `['trava', 'releitura']`. `app/chamados/reconciliador.py:1707,1786`; `app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:337–343`. [RED não executado.]
+
+### M12–M16 da or4
+
+O conteúdo original dos cinco patches não foi localizado na cópia. A correspondência entre números e mutantes permanece [não verificada].
+
+Pelos pontos de alteração da or4, permanecem disponíveis as âncoras da transação longa, do savepoint duplicado, do prefetch antecipado e da retirada de `_transacao_viva()`. `app/chamados/reconciliador.py:728,1872–1909,1961–1978`.
+
+Para o mutante que restaura a trava redundante no bloco curto, segue a reescrita aplicável sobre a or5.
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -734 +734 @@
+-        if savepoint or _cid not in colaboradores_travados():
++        if True:
+```
+
+Aplicabilidade conferida. Numeração original [não verificada].
+
+### Verificação estática
+
+- `py_compile` executado com o mesmo ponto de entrada de `python3 -m py_compile`, interceptando a gravação de bytecode para respeitar a proibição. Sintaxe válida nos três arquivos autorizados.
+- As três transformações AST do F5 foram aplicadas em memória e compiladas, tanto sobre a or5 quanto sobre M17. [nao verificado]
+- `git diff --check` sem ocorrências.
+- Suíte e RED de comportamento [não verificados], conforme o rito solicitado. [nao verificado]
 
 ## 19/12 23:26 · sessao 924db10fa506 · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
 
@@ -2496,14 +2591,4 @@ A cauda de cobrança órfã merece atenção específica. Ela pode chegar a `ren
 
 [truncado em 20000 de 29440 caracteres]
 
-## 19/12 22:41 · sessao a24caf70123a · - · - · origem=Ronald (tmux)
-
-**Escolha A**, com preparação coletiva na origem das escritas. O regenerador também pode converter uma célula futura existente de folga para trabalho, por exemplo na exclusão de feriado. Se o desligamento retroativo recusar o fechamento de sua EC, a célula permanece exposta à corrida. Isso impede devolver integralmente as bordas exclusivamente futuras ao comportamento da c3. `app/core/views_config.py:185-204`, `app/core/signals.py:39-43`, `app/ponto/services/cadastro_futuro.py:89-105`, `app/escala/models.py:1515-1553`, `app/ponto/portas/celula.py:364-383`, `app/colaboradores/services/vinculo.py:669-726`.
-
-**Correção importante do censo:** `marcar_trabalha_em_feriado` já possui `@transaction.atomic`. A chamada direta de `sincronizar_feriado_admin --apply` ocorre dentro dessa transação. A alegada regressão por falta de atomic está refutada pela cópia. Cabe um teste real do comando com `--apply`, fora da transação artificial de `TestCase`. `app/colaboradores/services/vinculo.py:929-930,961-964`, `app/colaboradores/tests/test_feriado_admin_pelo_cargo.py:207`.
-
-A preparação de A deve alcançar os donos transitivos do atendimento pela autoridade já existente, conferir a composição sob trava e repetir a transação exterior se houver crescimento. `app/chamados/services/disputa_emissao.py:1050-1120`, `app/colaboradores/services/desligamento.py:154-184`.
-
-O contrato detalhado das bordas, arquivos, testes reais e mutantes foi encaminhado ao agente principal. Execução, impacto em produção e duração das travas [nao verificado]. Nenhum arquivo alterado. [nao verificado]
-
-_5307 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5308 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
