@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 14:57** · publicado em **20/12/2026 14:57** (UTC-3)
+> Ultima resposta processada: **20/12/2026 15:00** · publicado em **20/12/2026 14:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 15:00 · sessao a614493a15cb · - · - · origem=Ronald (tmux)
+
+M confirma regressão da identidade escalar, mesma classe de B3. A perda ocorre em `app/chamados/juizes.py:616`, e a recusa se completa em `app/chamados/services/materializacao.py:556–591,746–755`. A correção precisa impedir a comparação nominal do marco escalar, pois recuperar o tipo sozinho ainda produziria divergência e recusa.
+
+O censo encontrou três filtros que exigem hora e um quarto leitor que exige horas ordenáveis:
+
+- `entrada_de_marco`, `app/chamados/juizes.py:616,644`.
+- `motivo_retratacao`, `app/ponto/supra_juiz.py:148–159`.
+- `_marcar_cobrancas_orfas`, `app/ponto/management/commands/gerar_celulas.py:259–264`.
+- `_relavrar_orfa`, `app/ponto/management/commands/reconciliar_grade.py:443–448`, cuja ordenação de duas horas `None` levanta `TypeError`.
+
+Duas projeções aceitam valores `None`, mas perdem a identidade completa (`app/escala/utils.py:1166–1172`, `app/escala/services/regeneracao.py:196`).
+
+Censo, proposta de sonda para a main e guardas da emissão, validação e materialização enviados ao agente principal. O x8 anunciado não consta do dado fornecido. Comportamento exato dessa função na main [nao verificado].
+
+Total de 17 comandos de leitura. Nenhum arquivo alterado.
+
+## 20/12 14:58 · sessao a11fe9e7ddda · - · - · origem=Ronald (tmux)
+
+**H confirma o defeito do split publicado.** A produção do contraexemplo de parcela única determinada exige passar pelas guardas da composição e permanece [nao verificado]. `app/ponto/juiz_batida.py:1176-1291`.
+
+- O crédito histórico pode sobreviver mesmo quando a composição retorna `conservar_main=True`. O comercial reapura HE diária, atribui ao último período e retorna sem split se esse portador não tiver saída. `app/ponto/motor_calculo_v2.py:3159-3175,3830-3837,3891-3908,1150-1151`.
+- O contraexemplo mais adequado ao RED pela porta real é o comercial 16–22, duração60, E16/S17/E18/E23:30. A geometria análoga já consta no teste de borda posicional, com primeira parcela paga e segunda creditada. A nova geometria precisa ser confirmada pelo teste. `app/ponto/tests/test_intervalo_he_parcela_f12.py:111-125`, `app/ponto/turnos.py:393-440,621-658`.
+- Crédito e retorno prematuro do split existem no motor da main fornecido em x7. O restante do override comercial foi truncado no anexo, portanto a igualdade integral da reapuração mensal é [nao verificado].
+- O split pode ser gravado incorretamente em motor e oráculo, mas o TXT emite HE integral por faixa e adicional noturno integral. O defeito isolado de split não altera os eventos de pagamento. `app/ponto/services/fechamento.py:1218-1221,1423-1426`, `app/ponto/calculador/alimentacao.py:722-731`, `app/folha/export.py:441-460`.
+- A fila de mistura exige distinguir fatias. Nas famílias contínuas, `_consumir_intervalo` sempre publica uma decisão, inclusive para período aberto e antes de retornar. A mistura com `None` dentro de uma única fatia contínua fica impedida por essa guarda. `app/ponto/motor_calculo_v2.py:2267-2310,3711-3727`. Mistura efetiva entre diferentes famílias [nao verificado].
+
+Foram utilizados 21 comandos de leitura. Nenhum arquivo alterado.
+
+## 20/12 14:58 · sessao 91928ed257fb · - · - · origem=Ronald (tmux)
+
+**D confirmado.** O caso 295→60 minutos é alcançável pela edição real do cadastro e pelo cartório normal de competência aberta. Com 290 minutos de presença, a guarda inicial rejeita o desconto de 295 e aceita 60 após a edição. A alteração preserva o DNA e a impressão, de modo que o cartório pula a célula antes da nova consulta ao juiz. `app/escala/services/cadastro_tipo.py:240,282,309`, `app/ponto/juiz_batida.py:262,342,840`, `app/ponto/management/commands/gerar_celulas.py:104`, `app/ponto/portas/celula.py:349`, `app/ponto/services/cartorio.py:515,1698,1724`.
+
+A mesma lacuna alcança `intervalo_livre`, `tipo_base` e `tipo_ciclo`, insumos da pergunta escalar. A flag `intervalo_indenizavel` também fica fora da impressão e participa das respostas financeiras do juiz. `app/ponto/services/cartorio.py:515,1725`, `app/ponto/juiz_batida.py:258,326,566,870`.
+
+A classe compartilhada é B4, insuficiência dos insumos para reconhecer corretamente uma fotografia já lavrada. O mecanismo histórico da impressão antecede a publicação escalar, cuja consequência nasce nesta obra. `app/ponto/services/cartorio.py:507,1442,1727`, `x_3_laco_f20d.md`, seção B4.
+
+A medição histórica exata exige prova do instante da alteração da duração. O campo não integra o DNA, e a edição que mantém o DNA não produz regeneração. A trilha completa de alterações da duração permanece [nao verificado]. `app/escala/models.py:109`, `app/escala/services/cadastro_tipo.py:309–352`, `app/ponto/portas/celula.py:349–365`.
+
+RED pela edição cadastral de 295 para 60 e lavra ordinária, exigindo duas identidades sem hora e impressão atualizada. Mutante que retire a duração dos insumos deve restaurar o pulo e falhar nesse RED. A proteção da fotografia entregue exige controle próprio quando apenas a versão muda. `app/ponto/services/cartorio.py:1432,1698,1724–1751`.
+
+Utilizados 17 comandos de leitura. Nenhum arquivo alterado.
 
 ## 20/12 14:57 · sessao 91893532af8f · BUG-ORFAO-COM-PAR · sonda · origem=Code
 
@@ -2404,133 +2447,4 @@ O RED da exportada incide sobre a cura da cobrança indevida. A lei L-113 contin
 - Consultar tranca K4 pela função `competencia_trancada`, entrega K6 por `competencia_entregue`, veto F6 pela função `janelas.competencia_fechada`, considerando o slot real e dia do turno. `app/ponto/services/fechamento.py:1844–1852`, `app/folha/export.py:668–706`, `app/ponto/janelas.py:87–103`, `app/chamados/juizes.py:346,367`.
 - A cópia não dispõe do repositório Git. Disponibilidade dos símbolos na main e resultados produtivos [nao verificado].
 
-## 20/12 14:43 · sessao 38efaf9df979 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar teste e mutante | onde: app/chamados/tests/test_saida_noturna_c45_sem_banco.py:253
-
-- **D1 cumprida.** O teste extrai `avisar_regularizacao` da fonte via `funcao(...)`, fornece `logger` e `motivos` e injeta a função real no ambiente de `acao_regularizar_disputa`. (`app/chamados/tests/test_saida_noturna_c45_sem_banco.py:253`)
-- **D2 cumprida.** Os dois dublês existentes passam a ter referências no `setUp`, permitindo conferir exatamente uma chamada de cada push. (`app/chamados/tests/test_saida_noturna_c45_sem_banco.py:84`, `:136`, `:262`)
-- **D3 cumprida.** Todos os asserts anteriores foram preservados. O diff contém somente o arquivo autorizado. (`app/chamados/tests/test_saida_noturna_c45_sem_banco.py:258`)
-
-Sintaxe conferida com `python3 -m py_compile`, rc 0. `git diff --check` passou. [nao verificado]
-
-**Mutante RED-CERTO**
-
-```diff
-diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
---- a/app/chamados/services/acoes_disputa.py
-+++ b/app/chamados/services/acoes_disputa.py
-@@ -212 +211,0 @@
--    avisar_regularizacao(ch, d, resultado)
-```
-
-Aplicabilidade conferida com `git apply --check --recount --unidiff-zero`, rc 0.
-
-Falha esperada do mutante no `assert_called_once()` do primeiro push (`app/chamados/tests/test_saida_noturna_c45_sem_banco.py:262`), por ausência da chamada ao aviso.
-
-Suite e morte efetiva do mutante [nao verificado]. Certificação a cargo do Code e do opus verificador. [nao verificado]
-
-## 20/12 14:43 · sessao 16dc464e071e · - · - · origem=Ronald (tmux)
-
-- **N1 — bloqueia enquanto houver dúvida.** A mensagem de reprovação afirma criação e rollback inclusive no reaproveitamento de batida. O motivo pode persistir no registro e no fio. `app/chamados/services/materializacao.py:609–610,1778,1867–1868,2215–2226,2287–2288,1926–1940`. O teste força a reprovação e conserva a batida preexistente. Alcance natural [nao verificado]. `app/chamados/tests/test_validar_diz_o_desfecho.py:383–402`, `CLAUDE.md:162–167`.
-- **N3 — bloqueia enquanto houver dúvida.** A página carregada conserva seu handler, e a nova interpreta item sem `desfecho` como falta de gravação. `app/templates/chamados/partials/_lista_chamados.html:149–153,168–177`. O HUP permite workers anteriores drenando. `bin/deploy.sh:331–348`. Formato efetivo do recibo antigo e coexistência em produção [nao verificado]. `CLAUDE.md:162–167`.
-
-## 20/12 14:43 · sessao 284fb777a9f0 · DIA-FILA-ABANDONO-COMPETENCIA · sonda · origem=Code
-
-RESUMO: continuar | proximo: recusar o lote se o tipo falta admitir fim indeterminado | onde: app/ponto/management/commands/marcar_abandono_provisorio.py:36
-
-## 1. O bloqueio procede?
-
-**Sim, no código.** A guarda reduz o fim indeterminado ao próprio dia, tanto na criação quanto na reabertura. O consumidor de cobertura interpreta essa mesma ausência como vigente nos dias posteriores. `app/ponto/management/commands/marcar_abandono_provisorio.py:24,120-139`; `app/ponto/turnos.py:2922-2938`
-
-O dado raspado informa:
-
-| Indicador | Produção |
-|---|---:|
-| Fim vigente de `falta` | `por_lei` |
-| Faltas com `data_fim` nulo | 848 |
-| Colaboradores envolvidos | 201 |
-| Aguardando decisão | 86 |
-| Aprovadas | 560 |
-| Rejeitadas | 202 |
-| Edições auditadas de efeito de tipo | 3 |
-
-Fonte: dado raspado fornecido. Confirmação independente [nao verificado].
-
-As 848 linhas têm fim nulo gravado. Pelo catálogo vigente fornecido, sua cobertura é de um único dia. Na reabertura, o modelo pode derivar um fim maior quando `dias_corridos > 1`. A distribuição desse campo nas 848 linhas permanece [nao verificado]. `app/ponto/turnos.py:2927-2933`; `app/ponto/models.py:917-923`
-
-Uma edição para `indeterminado` poderia alterar a interpretação desse acervo inteiro. O alcance efetivo sobre competências entregues e dinheiro permanece [nao verificado]. `app/ponto/turnos.py:2619-2623,2929-2930`
-
-## 2. PRINCIPIO (7b) — existe produtor?
-
-**Bug com produtor em porta de produção demonstrado estaticamente.**
-
-- A rota de edição existe e exige autenticação e permissão de edição de ausências. `app/ponto/urls.py:86`; `app/ponto/views_tipos_ausencia.py:19-20,55-60`
-- O POST aceita expressamente `indeterminado`, inclusive para o cadastro existente de código `falta`. `app/ponto/views_tipos_ausencia.py:76-86`
-- A porta de escrita atribui os campos recebidos e salva o tipo. `app/ponto/services/ausencia.py:1989-2002`
-- O catálogo vigente incorpora esse valor e inclui o tipo no conjunto de ausências em aberto. `app/ponto/catalogo/ausencias.py:249-251,430-435`
-
-Uma configuração indeterminada é, portanto, alcançável pela porta real. O PRINCIPIO determina que reprodução por porta de produção constitui prova para o portão e que a dúvida bloqueia. `CLAUDE.md:162-167`
-
-As três edições auditadas são da ação `tipo_ausencia_efeito`. Alteração histórica de `fim`, autoria, datas e execução do abandono sob configuração indeterminada permanecem [nao verificado].
-
-## 3. Mesma classe dos bloqueios da ab2?
-
-| Bloqueio anterior | Comparação com ab3 |
-|---|---|
-| **ab2, bloqueio 1.** “A porta pode reabrir uma ausência preexistente cujo intervalo é maior que esse dia.” | **Sim.** A ab3 ainda pode autorizar pela competência de um intervalo menor que o efetivamente escrito. Agora o intervalo pode ser indeterminado, inclusive na criação. `app/ponto/services/ausencia.py:576,1547-1557`; `app/ponto/management/commands/marcar_abandono_provisorio.py:24,120` |
-| **ab2, bloqueio 2.** “A instância de `Colaborador` é carregada antes das travas de empresa e permanece na lista `abandonos`.” | **Não.** Era autorização pela empresa desatualizada. A ab3 releu a empresa sob trava e excluiu quem mudou para empresa ainda não travada. `app/ponto/management/commands/marcar_abandono_provisorio.py:86-105` |
-
-Trechos dos laudos fornecidos, x_2 seção 1 e x_1 seção 1.
-
-A condição literal de LACO por laudos consecutivos não disparou: o arquivo do `onde:` coincide, porém a contagem caiu de dois para um. Repetição de falhas da suite inteira [nao verificado]. `CLAUDE.md:212-218` [nao verificado]
-
-## 4. Caminho escolhido
-
-**CONTINUAR**, com uma recusa simples na origem do lançamento automático. A proteção de competência entregue permanece obrigatória. `CLAUDE.md:162-167,175-180,233-238`; `app/docs/BACKLOG.md:1931`
-
-**CADASTRO** tem fundamento parcial escrito:
-
-- O corte HX-FIM-SEPARADO declara as categorias de duração e manda classificar os 17 tipos. `app/docs/TICKETS.md:511`
-- A migration correspondente declara expressamente `'falta': 'por_lei'`. `app/ponto/migrations/0062_fim_dos_17_tipos.py:26`
-- O catálogo congelado repete a declaração. `app/ponto/catalogo/ausencias.py:88`
-
-Pesa contra transformar essa classificação em proibição permanente de edição: o próprio código define o catálogo congelado como semente e a tabela como autoridade vigente. Uma regra escrita que proíba especificamente reclassificar `falta` para `indeterminado` fica [nao verificado]. `app/ponto/catalogo/ausencias.py:234-244`; `app/ponto/models.py:567-575`
-
-**REDUZIR** deixaria uma porta demonstrada capaz de alcançar competência entregue. O destino de saldo previsto no PRINCIPIO exige ausência demonstrada de produtor para essa hipótese. `CLAUDE.md:162-170`
-
-A recusa local atende ao MENOS-E-MAIS preservando a autoridade do cadastro e restringindo o comando ao intervalo finito que consegue proteger. Seu custo é recusar o lote inteiro nessa configuração, inclusive quando as competências atualmente envolvidas estiverem abertas. `CLAUDE.md:175-180`; `app/ponto/services/fechamento.py:1973-1988`
-
-## 5. Menor cura
-
-| Arquivo:linha | Mudança |
-|---|---|
-| `app/ponto/management/commands/marcar_abandono_provisorio.py:36-45` | Antes da criação do bot, conferir pela autoridade existente `em_aberto_permitido('falta')`. Se verdadeiro, recusar a execução com mensagem indicando o cadastro incompatível com o lote. |
-| `app/ponto/catalogo/ausencias.py:198,257-281` | Reutilizar a consulta e a invalidação de cache existentes. Como a edição de tipos pode ocorrer independentemente das travas atuais, proteger a leitura com trava da linha de `TipoAusencia` durante a transação do comando. |
-| `app/ponto/tests/test_abandono_nucleo.py:249-333` | Acrescentar os dois REDs abaixo, configurando o tipo pela porta existente. |
-
-A trava da linha e a atualização do cache são necessárias para que uma edição concorrente não desminta a conferência durante o lote. A porta de edição salva essa mesma linha e o catálogo possui TTL de 60 segundos. `app/ponto/services/ausencia.py:1997-2002`; `app/ponto/catalogo/ausencias.py:257-281`. Prova concorrente [nao verificado].
-
-**Leitores afetados:** a criação e reabertura pelo comando, a cobertura de ausência e os consumidores textuais do lote. `app/ponto/management/commands/marcar_abandono_provisorio.py:131-159`; `app/ponto/turnos.py:2611-2623`; `app/ponto/tests/test_lost_update_ausencia_c5.py:392-406`; `app/ponto/tests/test_lost_update_ausencia_c7.py:91-93`
-
-**RED de criação:** tipo alterado pela porta para `indeterminado`, turno aberto em 19/10, competência 10 aberta, 11 entregue, execução em 24/10. Exigir zero ausências criadas, zero chamadas à porta e recusa explícita. Na ab3, a guarda permite a criação de 20/10. `app/ponto/tests/test_abandono_nucleo.py:99-115`; `app/ponto/management/commands/marcar_abandono_provisorio.py:120-139`
-
-**RED de reabertura:** mesma fotografia, com rejeitada de 20/10 e `data_fim=None`. Exigir linha e trilha intactas, status rejeitado e zero chamadas à porta. Na ab3, o fim vira o próprio dia e a reabertura é permitida. `app/ponto/tests/test_abandono_nucleo.py:264-310`; `app/ponto/management/commands/marcar_abandono_provisorio.py:24,120-139`; `app/ponto/services/ausencia.py:1542-1557`
-
-Vermelhos deduzidos pela leitura. Execução [nao verificado].
-
-## 6. As cinco filas
-
-| Fila | Obrigatória antes do pouso? | Motivo | [nao verificado]
-|---|---|---|
-| 1 — Fotografia temporal | Não | Comportamento preexistente, sem escape da guarda de entrega demonstrado por esse achado. `app/ponto/management/commands/marcar_abandono_provisorio.py:41-82` |
-| 2 — Lacunas dos selos | **Somente os selos do bloqueio atual** | Os demais casos têm proteção existente ou constituem saldo de cobertura. `app/ponto/tests/test_abandono_nucleo.py:418-442`; `app/folha/tests/test_k6_competencia_entregue.py:65-78` |
-| 3 — Chamado de origem | Não | Associação incorreta possível em comportamento preexistente. Ocorrência e mistura efetiva de dados [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:109-113` |
-| 4 — Impasse de travas | Não | Segundo x_1, preexistente à ab3. Execução concorrente e regressão causada pela volta [nao verificado]. `app/escala/services/cadastro_tipo.py:342-356`; `app/ponto/portas/celula.py:267-279` |
-| 5 — Maior fim conservador | Não | Decisão expressa D1 do brief, selada por T1c. `app/ponto/tests/test_abandono_nucleo.py:313-318` |
-
-O saldo segue o destino previsto no PRINCIPIO. O pouso depende da cura do bloqueio atual e dos demais portões já estabelecidos. `CLAUDE.md:168-174` [nao verificado]
-
-Relatório exclusivamente por leitura. Confirmação independente do hash, execução de testes e alterações efetivas em produção [nao verificado]. [nao verificado]
-
-_5693 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5696 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -1521,6 +1521,20 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 14:53 colhido BUG-ORFAO-COM-PAR sonda_rd1_escreve/r.rc (14:52 rc=0): script lido inteiro, so SELECT e papel leitor; a obra vira fatia da DIA-DA-BATIDA-JUIZ-UNICO, e a medida diz o tamanho
 - 14:53 DESPACHO BUG-ORFAO-COM-PAR: medida_rd1 -> Codex sonda
 - 14:53 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_f21c_a/r.rc (14:53 rc=0): os sete bloqueios curados; bloqueia 1 novo (hora extra noturna zero no periodo aberto com credito, motor_calculo_v2.py:1148), ocorrencia real nao medida; decide junto com a metade b
+- 14:56 colhido REABRIR-QUESTIONARIO-DESTRUTIVO construtor_rq7/r.rc (14:55 rc=0): so dois testes; commit na copia ed8173d1d; recorte (RED sobre a base e sobre a rq5, M1 a M13, N1 e N2), volta e verif_rq7 em cadeia
+- 14:56 colhido O38 medida_dz4/r.rc (14:54 rc=0): medida PARCIAL (537 erros, 247 de 542 disputas); contagem do par 3 colabs, aviso repetido 9 colabs; nao prova menos de 10
+- 14:56 DECIDIDO PELA LEI PRINCIPIO 7b: O38 continua, dz5 so com contagem e avisos por pergunta relida, mais a frase da batida reaproveitada e o deploy | contestavel
+- 14:56 PUXADA O38 -> vaga 2 (construtor_dz5, sobre ee680e409)
+- 14:56 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_f21c_b/r.rc (14:55 rc=0): bloqueia 2 (duracao do cadastro fora da impressao, cartorio.py:515; volta do intervalo sem hora cai no marco nominal, juizes.py:615), fila 2; com a metade a sao 3 bloqueios
+- 14:56 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: laco_f21c -> Codex leitura (os 3 bloqueios contra os 7 da f20d, e script de impacto); o da HE noturna ja existe igual na main
+- 14:59 colhido ABONO-LE-O-CATALOGO inteira_cj5/r.rc (14:55 rc=73): suite inteira do comboio cj5 VERDE, 21078 testes, 0 vermelhos (job 1220143308_d1afad9b, oom=0). O 73 e o mesmo erro do meu lancador na cj4: ele compara a arvore toda e a pista testa so app/. app/ identico, 6dec6e0cd nos dois; os 4 arquivos diferentes (CLAUDE.md, 2 .ref e test_codex_n_vagas.sh) sao da bateria de host, que espera a trava. O insumo_final_cj5 vai sair rc=1 so por causa disso: conferir host, digest e arvore
+- 14:59 colhido O38 construtor_dz5/r.rc (14:57 rc=0): parou sem gravar nada; o teste do lote exige recusados e nao_gravados vazios e a D5 pedia o aviso da irma no recibo. Encaixe tecnico (PARADA 5): chave opcional `avisos`, lida pela tela do lote, pelo JSON e pelo chat; nenhuma afirmacao muda
+- 14:59 PUXADA O38 -> vaga 2
+- 14:59 DESPACHO O38: construtor_dz6 -> Codex, mesma base, com o template do lote e core/views_ia.py na lista
+- 14:59 colhido O50-CELULA-APOS-DESLIGAMENTO verif_c15/r.rc (14:58 rc=124): estourou o teto com 21 perguntas, sem laudo
+- 14:59 colhido O50-CELULA-APOS-DESLIGAMENTO diff_c15/r.rc (14:58 rc=3): nao aberto, esperava o verificador
+- 14:59 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: verif_c15a, b, c, d -> Codex (as 21 perguntas em quatro partes); diff_c15b encadeado, so abre com bloqueia 0 nas quatro
+- 14:59 colhido BUG-ORFAO-COM-PAR medida_rd1/r.rc (14:57 rc=0): 59 perguntas com a saida ja registrada, 31 colabs, 59 dias; 14 colabs na comp 09 ja entregue (dinheiro errado exportado nao verificado); 1 das 59 a porta da lampada ja encerra. DECIDIDO PELA LEI ENTRADA-DE-OBRA (4): fatia k/N da DIA-DA-BATIDA-JUIZ-UNICO | contestavel. Contrato e REDs na secao 6 do laudo
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
