@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:56** · publicado em **20/12/2026 06:57** (UTC-3)
+> Ultima resposta processada: **20/12/2026 07:17** · publicado em **20/12/2026 07:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 07:17 · sessao 3cdc760dfcf8 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutante e suite, seguido da verificacao opus | onde: app/ponto/tests/test_ponta_pequena_na_borda.py:39
+
+### D1 — Cura
+
+Adicionado `travar_entrega(cls.emp.pk)` em `setUpTestData`, seguindo o padrão da fixture irmã. A Empresa fica travada antes da execução do vigia.
+
+- Alteração em `app/ponto/tests/test_ponta_pequena_na_borda.py:36-39`.
+- Padrão existente em `app/ponto/tests/test_ponta_pequena_prazo_evento.py:65-68`.
+
+### D2 — Escopo e produção
+
+O diff contém somente três linhas adicionadas à fixture. Todas as asserções foram preservadas (`app/ponto/tests/test_ponta_pequena_na_borda.py:36-39`).
+
+Os chamadores de produção conferidos respeitam o contrato.
+
+- Consumidor adquire Empresa, depois dono, e chama a decisão (`app/chamados/reconciliador.py:1722-1727`).
+- Vigia chama a porta exclusivamente com `dry_run=True` (`app/ponto/management/commands/recusar_ponta_pequena.py:99-100`).
+
+### D3 — Quem mais faz seco seguido de escrita
+
+Encontrado um outro teste, `ConsumidoresCompetenciaPagaTest.test_T3_ponta_leitura_dry_e_escrita_concordam`. [nao verificado]
+
+- Executa seco e escrita nas linhas 133-135 e novamente nas linhas 143-144.
+- Sua fixture já chama `export.travar_entrega(cls.emp.pk)` na linha 67, garantindo a precedência da Empresa.
+
+Todas essas referências estão em `app/folha/tests/test_consumidores_competencia_paga.py`.
+
+O `VigiaDoComandoTest` executa a sequência inversa, decisão seguida de vigia (`app/ponto/tests/test_o214_ponta_pequena.py:547-548`).
+
+### RED-CERTO
+
+- **RED observado:** `EntregaNaoTravada`, conforme anexo `x_1_vermelho_m3.txt:9720-9723`.
+- **Mutante:** remover a chamada `travar_entrega(cls.emp.pk)` em `app/ponto/tests/test_ponta_pequena_na_borda.py:39`. Espera-se reproduzir a exceção na decisão da linha 90. Execução do mutante [nao verificado].
+- **Sintaxe:** `python3 -m py_compile` retornou código 0 para o arquivo alterado.
+- **Suite Django:** [nao verificado], conforme instrução de não executá-la. [nao verificado]
+
+LEI-AKITA: origem=fixture `CompetenciaAnteriorNaoEntregueTest` (linha 35), testemunha=`app/folha/export.py:650`, RED=`x_1_vermelho_m3.txt:9723`, quem-mais-le=D3, juizes novos=0, padrao=Single Writer Principle.
+
+Certificação funcional pendente do Code e do opus verificador.
 
 ## 20/12 06:56 · sessao f0b4cfc54b99 · ORFAS-FILA-DO-VERIFICADOR · verificador · origem=Code
 
@@ -2053,22 +2095,4 @@ escritores: `app/colaboradores/services/vinculo.py:191,313,317,380,402-409`, `ap
 
 perguntas de lei: 0 (`x_2:101-103`, `app/colaboradores/services/vinculo.py:65,182-195`, `app/colaboradores/services/pos_vinculo.py:63,89`).
 
-## 20/12 06:07 · sessao 1c4a161646c8 · - · - · origem=Ronald (tmux)
-
-- **`aplicar_folgas_em_lote` — SEM EFEITO no default.** Permanece `hoje=None` com leitura interna (`app/escala/folgas.py:444,449`). O único chamador de produção injeta o mesmo `agora` e `hoje` obtidos na confirmação do Plano (`app/escala/views_plano_folgas.py:236-247`).
-
-- **`reparentar_folga` — efeito sobre dado e possível dinheiro.** Permanece default interno (`app/escala/folgas.py:520,561`). O comando `reparentar_folgas --apply` omite o dia a cada migração (`app/escala/management/commands/reparentar_folgas.py:26-34`). O signal também omite, pelo wrapper que percorre as folgas (`app/escala/signals.py:185-204`, `app/escala/folgas.py:578-590`). Caso concreto reproduzível pelo comando, empresa corte 21, execução iniciado dia 20/10 às 23h59, folga manual de 20/10 presa em EC encerrada dia 19, EC de destino 12x36, âncora 20/10, célula gerada trabalho, competência não lavrada. Às 00h00 de 21/10, o segundo item passa a `so_rejulgar=True`, sem mês que saiu do defeito, e a célula permanece sem relavra. A leitura posterior em `relavrar_celulas_da_foto` também pode incluir D+1 (`app/escala/folgas.py:295-314,564-574`, `app/ponto/janelas.py:23-75`, `app/escala/models.py:1388-1397,1441-1467`). A FK migra, mas a regeneração que atualizaria DNA, ata e acionaria recálculo mensal pode faltar (`app/ponto/portas/celula.py:345-364,465-470,537-544,572-581,1400-1412`).
-
-- **`recusa_ancora_futura` — efeito sobre cadastro e possível dinheiro.** Permanece default interno (`app/escala/models.py:1085,1112-1119`). `julgar_vinculo` omite data mesmo tendo lido o relógio para o piso (`app/colaboradores/services/vinculo.py:99,162-165`). O comando `corrigir_escala_retroativa` também omite, depois de ler o dia para projetar e antes de relê-lo na regeneração (`app/colaboradores/management/commands/corrigir_escala_retroativa.py:67,185-189,227-243`). Caso concreto, 20/10 às 23h59, colaborador ativo com posto, template 12x36, início 20/10 e âncora 21/10. Às 00h00, durante Salvar ou `--apply`, `max(hoje,data_inicio)` passa a permitir a âncora antes recusada. A porta pode gravar o vínculo e regenerar as células (`app/colaboradores/services/vinculo.py:298-326,355-371`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:192-243`).
-
-**Grupo reparentar.** JA FAZ? A regeneração e a seleção de futuras já exigem `hoje`, o Plano já injeta (`app/ponto/portas/celula.py:140-169`, `app/ponto/services/cadastro_futuro.py:37-63`, `app/escala/views_plano_folgas.py:236-247`). QUANTO AFETA? Consultar `LogAuditoria` das migrações próximas da meia-noite do corte, cruzar antes/depois com `FolgaDia`, vigência, células geradas, DNA e rubricas de `DiaPago` e `FechamentoMensal`, aplicando a guarda de lavra. Contar candidatos e diferenças de rubricas (`app/core/models.py:294-306`, `app/escala/folgas.py:564-574`, `app/escala/models.py:1740-1762`, `app/ponto/models.py:315-350,403-449`). Incidência real [nao verificado]. CABE NA ORIGEM? Sim, injetar no comando e no caminho de salvamento do vínculo, propagando pelo signal, wrapper e relavra. Arquivos `app/escala/folgas.py:231,358,440,461,572`, `app/escala/views.py:651`, `app/escala/signals.py:185`, `app/escala/management/commands/reparentar_folgas.py:22`.
-
-**Grupo âncora.** JA FAZ? O piso exige dia explícito e o executor reutiliza dia para fechar vigências e regenerar (`app/colaboradores/services/vinculo.py:64-80,224,248-278,355-371`). QUANTO AFETA? Consultar auditoria de criar/editar vínculo perto da meia-noite, snapshots de âncora/início, selecionar âncora D+1 e início ≤ D, cruzar células e dinheiro da competência (`app/colaboradores/services/vinculo.py:397-410`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:198-215`). Horário da borda e recusas efetivas [nao verificado]. CABE NA ORIGEM? Sim, propagar dia desde as portas existentes, incluindo `app/colaboradores/views.py:466-478`, `app/colaboradores/services/troca_pelo_chat.py:58,72-75`, `app/escala/regua_defesa.py:307-314`, `app/ponto/management/commands/censo_fase_12x36.py:427-428`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:67,185,227`, `app/colaboradores/services/vinculo.py:99,162,224`, `app/escala/models.py:1085`.
-
-leitores: `app/escala/folgas.py:295,449,561,574`, `app/escala/models.py:1112`, `app/colaboradores/services/vinculo.py:99,162`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:67,185,227`.
-
-escritores: `app/escala/folgas.py:564-569`, `app/ponto/portas/celula.py:345-356,544,572-581,1412`, `app/colaboradores/services/vinculo.py:313,317`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:196-215`, `app/core/observ.py:153`.
-
-perguntas de lei: 0 (L-128, anexo x_2:101-103).
-
-_5490 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5491 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
