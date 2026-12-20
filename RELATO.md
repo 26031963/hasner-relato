@@ -1289,6 +1289,16 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 10:37 PUXADA ABONO-LE-O-CATALOGO -> vaga 1
 - 10:38 colhido BUG-ORFAO-COM-PAR volta_or8/r.rc (10:37 rc=0): volta verde (rc=0 9d84b29d56958db1a9c919b46a20142fc8b049e3 testes=20975 vermelhos=0 fora_da_catraca=0 ruff=0 10:37:16); verif_or8 segue em cadeia
 - 10:38 colhido ROTULO-APLICADA-SEM-BATIDA verif_ap3/r.rc (10:38 rc=3): superado pela ap4, que segue em cadeia (rc=3 nao aberto: recorte ou volta fora do esperado 10:38:33)
+- 10:42 colhido ABONO-LE-O-CATALOGO construtor_a11/r.rc (10:40 rc=0): uma linha, a funcao que trava declara a transacao; selo de atomicidade rc 1 na main e rc 0 na copia (65 de 65); commit acab1f739 na copia
+- 10:42 comboio cj4 = cj3 + a11 (arvore 4483c9e55, sem commit), substitui cj2 e cj3, cujas arvores levam o selo vermelho da main. recorte_a11 e volta_a11 na pista; verdes, saem juntos o verif_a11 e a inteira_cj4
+- 10:42 DESPACHO ABONO-LE-O-CATALOGO: verif_a11 -> Codex, encadeado no recorte e na volta
+- 10:43 colhido SELOS-LENTOS-CENSO-300 inteira_cj2/r.rc (10:42 rc=9): superado pela inteira_cj4; PRE-APROVADO (a), suite cancelada por mim antes de rodar
+- 10:43 colhido REABRIR-QUESTIONARIO-DESTRUTIVO inteira_cj3/r.rc (10:42 rc=9): superado pela inteira_cj4; PRE-APROVADO (a), suite cancelada por mim antes de rodar
+- 10:43 host_cj2 encerrada por mim ainda na fila da trava e trocada pela logs/ABONO-LE-O-CATALOGO/host_cj4, na arvore que pousa
+- 10:43 colhido SELOS-LENTOS-CENSO-300 host_cj2/r.rc (10:43 rc=9): superado pela host_cj4 da ABONO
+- 10:43 colhido ESMERIL-DA-FABRICA volta_a16/r.rc (10:43 rc=9): superado pela volta_a16b; encerrada por mim ainda na fila da trava, porque a base dela era a main com o selo de atomicidade vermelho
+- 10:43 colhido ESMERIL-DA-FABRICA verif_a16/r.rc (10:43 rc=9): superado pelo verif_a16b, que abre em cadeia
+- 10:43 DESPACHO ESMERIL-DA-FABRICA: verif_a16b -> Codex, encadeado na volta_a16b (a16 recomposta sobre a a11, commit ec586de40)
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
