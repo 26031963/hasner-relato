@@ -1,6 +1,6 @@
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto depois do 0 em perguntas de lei); leitores e escritores em logs/VINCULO-DE-HOJE-FORA-DO-CENSO/construtor_pr2/brief.md
 
-AVISO: CLEAR devido desde 03:32
+AVISO: CLEAR devido desde 03:38
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (03:16) -- (20/12 03:15) PRONTO PARA CLEAR; marco: comboio cb2 no ar (f14753762, 03:14); jobs vivos todos destacados, com rc em arquivo. Proximo: (1) ROTULO-APLICADA construtor_ap3 pronto = commit, recorte M1 a M11, volta e verif_ap3; (2) VINCULO verif_pr2 verde = inteira, opus final e pouso; (3) inteira_cb3 verde = pouso da rc3, mao dupla; (4) inteira_a10b verde = opus final com digest novo; (5) sondas_run da SOBRAS e sonda_run da RAIZ = decidir pela ENTRADA-DE-OBRA; (6) vaga 2 de construtor livre
 PAREI: censo-FOLGA-TRABALHADA-RESOLVE | RESPONDIDA por censo fechado (00:10) -- brief da ft5 aceito pelo portao e construtor entregue
 
@@ -1011,6 +1011,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 03:38 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_jan1/r.rc (03:36 rc=0): bloqueia 1, fila 4. veredito_celula so desfaz quando nada foi gravado; entrada aceita com saida recusada carimba o dia incompleto. Conferido no codigo pela sessao, sem execucao; recorte_jan1 verde, 6 mutantes mortos
 - 03:38 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: construtor_jan2 (Resolver grava o dia inteiro ou nada + F1 do laudo) -> Codex construtor. Fila: F2 custo do lote e F3 corrida entre julgamento e escrita, por medir; F4 catraca no rebase
 - 03:38 PUXADA DIA-DA-BATIDA-JUIZ-UNICO -> vaga Codex livre
+- 03:39 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: leitura_f2f3 (corrida entre a F6 e a escrita; custo do historico no lote) -> Codex leitura
+- 03:41 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_rj2/r.rc (03:40 rc=0): 20949 testes, 0 vermelhos, ruff limpo, commit 7d8be0385; a rj2 espera recorte e verificador, e entra na proxima juncao
+- 03:43 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_k4/r.rc (03:42 rc=0): vigencia numa leitura so, 0014 confere esquema, reversao trava antes de ler. Diff lido pela sessao, commit 6d5093b9c na copia; recorte (12 mutantes) e volta na pista, verif_k4 em cadeia
+- 03:43 PUXA COMPETENCIA-PAGA-UM-JUIZ cadastro -> migracao dos consumidores: o cadastro so pousa com ela. DESPACHO COMPETENCIA-PAGA-UM-JUIZ: censo_consumidores sobre a k4 -> Codex censo
+- 03:43 vaga 2 do construtor livre: VAO-DA-JORNADA-JUIZ travada por 20/20; EC141 travada pela INTERVALO; as demais da ORDEM VIVA esperam prova na pista ou data; o brief da migracao sai do censo
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
@@ -15304,6 +15309,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 03:38:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cfeaf18847 (2819 car., na trilha privada)
 
 **20/12 03:37:37 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:bcc6acc007 (6480 car., na trilha privada)
 
