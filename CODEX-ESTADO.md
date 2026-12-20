@@ -1,7 +1,109 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 00:09** · publicado em **20/12/2026 00:09** (UTC-3)
+> Ultima resposta processada: **20/12/2026 00:13** · publicado em **20/12/2026 00:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 00:13 · sessao e0b660be459c · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code conferir RED, mutantes e suite | onde: app/ponto/tests/test_o50_celula_apos_desligamento.py:377
+
+**Construção entregue.** Sintaxe dos dez arquivos conferida com `python3 -m py_compile`, rc 0. Execução da suite e mordida dos mutantes [nao verificado]. [nao verificado]
+
+### Decisões
+
+- **D1:** preservado `preparar_regeneracao(..., entrega=True)` (`app/ponto/services/veredito_celula.py:371`).
+- **D2:** atualizados os dublês e a asserção da preparação. Reforçada a ordem Empresa → Colaborador no teste da entrega (`app/ponto/tests/test_resolver_passa_na_frente.py:180`, `app/chamados/tests/test_porta_confere_trava_entrega.py:201`).
+- **D3:** `declarar_dia.py` dispensou alteração. A porta do chat chama o escritor sem trava prévia (`app/core/views_ia.py:787`, `app/ponto/services/declarar_dia.py:167`). O caminho da validação de pergunta declara exclusivamente folga (`app/chamados/services/validacao.py:598`).
+- **D4:** dependência encontrada. O pós-vínculo reutiliza a instância original (`app/ponto/views.py:3576`) e a grade consulta sua situação (`app/escala/services/leitor_celula.py:50`). Preservada a atualização de Empresa e situação a partir do dono relido (`app/ponto/services/veredito_celula.py:379`).
+- **D5:** acrescentado teste de dois dias de falta pelo escritor real, exigindo ambos gravados, zero recusas e entrega registrada antes do dono (`app/ponto/tests/test_o50_celula_apos_desligamento.py:377`).
+
+`LEI-AKITA: origem=app/ponto/services/veredito_celula.py::veredito_celula, testemunha=preparar_regeneracao, RED=app/ponto/tests/test_o50_celula_apos_desligamento.py, quem-mais-le=views.py e declarar_dia.py, juizes novos=0, padrao=Single Source of Truth`
+
+### Mutantes
+
+Todos conferidos individualmente com `git apply --check --recount --unidiff-zero`. Os resultados abaixo são as mordidas esperadas [nao verificado].
+
+**c8_01** — suprime a geração da célula necessária. Deve cair na asserção de sucesso (`app/ponto/tests/test_o50_celula_apos_desligamento.py:246`).
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -529,2 +528,0 @@
+-            from ponto.portas.celula import gerar_celulas_periodo
+-            gerar_celulas_periodo(data, data, hoje=timezone.localdate(_agora_do_ato), colaborador_id=colaborador.pk)
+```
+
+**c8_02** — suprime a recusa e o rollback quando a célula continua ausente (`app/ponto/tests/test_o50_celula_apos_desligamento.py:269`).
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -532,4 +531,0 @@
+-            if cel is None:
+-                transaction.set_rollback(True)
+-                return {'ok': False, 'veredito': veredito, 'acoes': [],
+-                        'erros': ['Dia sem célula para registrar a decisão. Confira o vínculo de escala.']}
+```
+
+**c8_03** — remove o veto à geração pós-desligamento em competência exportada (`app/ponto/tests/test_o50_celula_apos_desligamento.py:280`).
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1597,2 +1596,0 @@
+-            if any(a <= d <= z for a, z, _m, _a in exp):
+-                continue
+```
+
+**c8_04** — omite a trava da entrega na preparação do ato. Deve cair na conferência da ordem (`app/ponto/tests/test_o50_celula_apos_desligamento.py:301`).
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -371 +371 @@
+-            dono = preparar_regeneracao([colaborador.pk], entrega=True)[colaborador.pk]
++            dono = preparar_regeneracao([colaborador.pk], entrega=False)[colaborador.pk]
+```
+
+**c8_05** — suprime a conferência da Empresa original contra a relida. Deve cair no subcaso da troca anterior ao `in_bulk` (`app/ponto/tests/test_o50_celula_apos_desligamento.py:341`).
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -375,3 +374,0 @@
+-        if dono.empresa_id != empresa_id:
+-            transaction.set_rollback(True)
+-            return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': ['O colaborador mudou de empresa.']}
+```
+
+**D5 — c8_06** — retira a preparação da entrega especificamente da declaração interna de falta, que omite `motivo`. Deve cair na comprovação dos dois atos com a entrega na ordem correta (`app/ponto/tests/test_o50_celula_apos_desligamento.py:377`).
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -371 +371 @@
+-            dono = preparar_regeneracao([colaborador.pk], entrega=True)[colaborador.pk]
++            dono = preparar_regeneracao([colaborador.pk], entrega=motivo is not None)[colaborador.pk]
+```
+
+**Mutante adicional D4** — suprime a atualização da instância entregue pelo chamador. Deve cair na conferência do corte atualizado (`app/chamados/tests/test_porta_confere_trava_entrega.py:204`).
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -379,2 +378,0 @@
+-        colaborador.empresa = dono.empresa
+-        colaborador.situacao = dono.situacao
+```
+
+Certificação comportamental pendente do Code e do opus verificador [nao verificado].
 
 ## 20/12 00:09 · sessao 414fcdf5fbd2 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
 
@@ -2685,18 +2787,4 @@ Execução dos testes, estado instalado do hook e frequência dos defeitos em pr
 
 - O C8 exige justificar por escrito o motivo legítimo do aumento, junto ao número do teto. Em dúvida, retirar a consulta. Após as reduções, a trava nova de quem chega sem C travado pode permanecer com justificativa de serialização antes da primeira leitura de perguntas, inclusive sem célula. Medida exata após o diff candidato [nao verificado]. `PLANO_PISCADA.md:8-15`, `app/ponto/tests/test_selo_chokepoint_escrita.py:54-57`, `app/ponto/tests/test_selo_chokepoint_escrita.py:343-354`, `app/chamados/reconciliador.py:1953-1961`.
 
-## 19/12 23:12 · sessao b11c84bf16b4 · - · - · origem=Ronald (tmux)
-
-**Regex repetidas.** Permanecem três famílias de padrões repetidos entre as proibições e a classificação pétrea. A diferença entre `$` e `\Z` também permite divergência diante de uma quebra de linha final. A duplicação específica apontada no w3 [nao verificado]. O despacho já lê os padrões do wrapper e executa o JUIZ-FECHADA. `bin/codex_pergunta.sh:330-357`, `bin/disjuntor.py:4097-4131`, `bin/mao_unica.py:155-170`.
-
-Censo da cópia via `rg --files --hidden --no-ignore -0`: 1 `CLAUDE.md`, 18 arquivos em `.claude/`, 4 `.gitignore` e zero nomes que materializem a divergência. **Fecha sem obra**, eventual alinhamento cabe nos padrões existentes. `bin/codex_pergunta.sh:330-357`.
-
-**Nomes crus na encadeada.** O inventário emite nomes delimitados por tabulação e quebra de linha, o leitor separa esses campos e o hook recebe caminhos separados por espaços. `bin/codex_pergunta.sh:375-384`, `bin/codex_pergunta.sh:423`, `bin/codex_pergunta.sh:682-692`, `bin/commit_so_o_declarado.sh:28-49`.
-
-Dos 4.875 caminhos listados em `app/` e `bin/`, zero apresentam espaços, tabulações, quebras de linha, metacaracteres de pathspec ou bytes UTF-8 inválidos. Um contém acentos, sujeito à representação com aspas pelo Git. Configuração efetiva e ocorrência na encadeada [nao verificado]. `app/docs/MAPA/README.md:16`.
-
-Existem dois casos de newline sob `models/`, dois nomes com bytes inválidos no teste do digest e um nome com tabulação no teste de mão única. Nenhum é teste da encadeada. `bin/tests/test_codex_pergunta.sh:521-524`, `bin/tests/test_wrapper2_lista_fechada.sh:171`, `bin/tests/test_mao_unica.sh:131`.
-
-**Fecha sem obra independente.** A saída simples cabe antes do `git add` da encadeada, recusando caminhos que a representação existente não comporta. `bin/codex_pergunta.sh:679-692`, `bin/codex_pergunta.sh:1262-1265`.
-
-_5318 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5319 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
