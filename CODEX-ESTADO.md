@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 21:14** · publicado em **19/12/2026 21:15** (UTC-3)
+> Ultima resposta processada: **19/12/2026 21:17** · publicado em **19/12/2026 21:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 21:17 · sessao fb69244e80c9 · PISTA-PESO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certifica RED-CERTO e opus verifica APROVA-DIFF | onde: bin/tests/test_suite_rota_pista.sh:1011
+
+Entrega completa no [r.md](/tmp/tmp.zqjGRfSqVm/r.md:1), com as decisões D1–D10, os casos do aval e os 13 mutantes em blocos `diff`.
+
+- Sintaxe dos três scripts: rc 0.
+- RED antes da cura: ambos os selos retornaram rc 1.
+- Após a cura: ambos retornaram rc 0.
+- M1–M13: RED observado em todos, com os diffs conferidos por `patch --dry-run`. [Provas](/tmp/tmp.zqjGRfSqVm/r.md:31)
+
+Certificação formal pelo Code/opus e condição PRONTO em produção [nao verificado].
 
 ## 19/12 21:14 · sessao 87bfb9d6468e · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
 
@@ -1765,96 +1778,4 @@ A volta fornecida registra 20.949 testes, zero vermelhos, zero fora da catraca e
 
 **Condição para liberar:** resolver a escrita sobre competências entregues e certificar sua fronteira com a autoridade `competencia_entregue`. `app/folha/export.py:668`, `app/escala/services/furos_diarios.py:76`.
 
-## 19/12 20:47 · sessao aa27f89be9c6 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | proximo: comprovar a montagem dos RED pelos produtores e medir consultas | onde: app/ponto/services/justificativa.py:228
-
-### 1. Chamadores e retorno
-
-| Chamador | Tratamento do retorno |
-|---|---|
-| Aprovação individual | Descarta o retorno. `app/ponto/services/justificativa.py:408` |
-| Aprovação em lote | Descarta o retorno e incrementa a quantidade de justificativas aprovadas. `app/ponto/views.py:1826-1827` |
-| Materialização | Soma o inteiro à cascata e publica o total na auditoria e na mensagem. `app/ponto/services/justificativa.py:754-763` |
-
-O Resolver transmite a mensagem da materialização. Nenhum dos três chamadores reduz o inteiro a booleano. `app/ponto/services/veredito_celula.py:345-346`
-
-### 2. Alcance do encerramento
-
-O novo alcance compreende cobranças vivas `turno_aberto` e `batida_ausente`, do mesmo colaborador, dia canônico e justificativa, independentemente do módulo e estado da origem. `app/ponto/services/justificativa.py:16-26,224-232` e `app/chamados/catalogo/modulos.py:83`
-
-- Outro dia, outra justificativa e envelope posterior ficam fora pelo filtro do laço.
-- Irmã respondida sem consumo e justificativa alheia pendente continuam protegidas pela unidade de retratação. `app/chamados/reconciliador.py:442-468,591-606`
-- A justificativa aprovada regulariza a premissa antes da inspeção dos marcos faltantes. Portanto, uma cobrança que ainda nomeia outra batida pode encerrar. Essa precedência já existe no juiz e na grade, que dispensa os marcos faltantes do dia justificado. `app/chamados/models.py:1367-1389` e `app/escala/utils.py:1382-1387`
-
-**FILA 1 — Divergência de data na cascata preexistente.** O controle de R7 possui célula em D+1 e contexto em D. Se submetido à materialização de D, entraria na cascata pelo contexto, embora esteja corretamente excluído do novo laço pelo dia canônico. A existência desse formato em produção é [nao verificado]. `app/ponto/tests/test_aprovacao_alcanca_cobranca_viva.py:54-68` e `app/ponto/services/justificativa.py:235-247,742-754`
-
-### 3. Duplicação e instância velha
-
-A consulta do laço ocorre após a retratação da origem e seleciona somente vivos. Caso um signal encerre outro chamado depois de carregada a consulta, `reconciliar` relê seu estado no banco antes de decidir. O motor recusa nova retratação de terminal. `app/ponto/services/justificativa.py:22-26,224-232`, `app/chamados/models.py:727-730,788-808` e `app/chamados/catalogo/motor.py:111`
-
-A cascata também relê o estado antes de encerrar. `app/chamados/models.py:1830-1846`
-
-**FILA 2 — Tentativa redundante sobre a origem retida.** Uma origem `batida_ausente`, viva, apontando para J e retida por J2 pendente, recebe uma tentativa como origem e outra no laço. Ambas retornam falso. A auditoria deduplica a retenção, porém as consultas se repetem. `app/ponto/services/justificativa.py:225-231` e `app/chamados/reconciliador.py:591-596,509-513`
-
-### 4. Travas
-
-A ordem permanece Colaborador → Disputas abertas → Chamados → Justificativa na entrada das três portas. A trava inicial já abrange todos os vivos, incluindo os novos alvos do laço. `app/ponto/services/justificativa.py:281-335,689-691` e `app/ponto/views.py:1781-1784`
-
-A retratação reutiliza o mesmo universo de travas antes de consultar a retenção. A rejeição de justificativas pendentes trava essas linhas depois dos chamados. `app/chamados/reconciliador.py:578-593,662-664` e `app/ponto/services/justificativa.py:478-484,572`
-
-Deadlock novo demonstrado [nao verificado].
-
-### 5. Folha
-
-O abono já decorre do status aprovado da justificativa. O fechamento mensal consome `datas_justificadas`, e a grade preserva batidas reais. `app/ponto/services/fechamento.py:897-902` e `app/escala/utils.py:1382-1387`
-
-O encerramento pode disparar julgamento da célula e, pela lavra, recálculo mensal. `app/chamados/signals.py:233-241` e `app/ponto/portas/celula.py:1557-1577`
-
-A retratação conserva a cerca sobre escritas de perguntas de competências entregues. A proteção específica do recálculo mensal depende de `GUARDA_COMPETENCIA`. `app/chamados/reconciliador.py:599-603` e `app/ponto/services/fechamento.py:39-53,1106-1131`
-
-Alteração efetiva de dinheiro ou competência exportada [nao verificado].
-
-### 6. Custo no lote
-
-| Situação da justificativa | Consultas adicionais |
-|---|---|
-| Sem origem | Zero. `app/ponto/services/justificativa.py:209-210` |
-| Origem envelope | Zero consultas de seleção adicionais frente ao HEAD. `x_1_diff.patch`, primeiro hunk |
-| Outra origem, sem cobrança elegível | Uma consulta de seleção, com célula carregada junto. `app/ponto/services/justificativa.py:22-26,228-231` |
-| Outra origem, com cobrança elegível | Uma consulta de seleção mais as consultas de cada retratação. `app/chamados/reconciliador.py:578-599` |
-
-Chamados sem data forte podem provocar consultas adicionais no juiz do dia. O total SQL por justificativa permanece [nao verificado]. `app/chamados/juizes.py:131-141`
-
-### 7. RED e mutantes
-
-**FILA 3 — Proveniência das montagens.** R1 e R5 injetam deliberadamente célula em D e contexto em D+1 para escapar da cascata. R7 cria diretamente uma justificativa com origem GPS e liga manualmente as cobranças. Os POSTs e a função observada são reais. A produção desses formatos pelos emissores permanece [nao verificado]. `app/ponto/tests/test_materializar_saida_caracterizacao.py:199-229,249-273,305-324` e `app/ponto/tests/test_aprovacao_alcanca_cobranca_viva.py:54-68`
-
-R6 tem respaldo no caminho de reenvio que conserva a origem histórica e liga a nova cobrança. O teste anterior R13 já exercita esse caminho pelo envio real. `app/ponto/services/justificativa.py:128-183` e `app/ponto/tests/test_envio_justificativa_unico.py:387-428`
-
-| Mutante | Falha esperada compatível com x_4 |
-|---|---|
-| M1 | Tipo booleano ou quantidade incorreta. `app/ponto/tests/test_materializar_saida_caracterizacao.py:271-273,323-324` |
-| M2 | R1/R5, total reduzido a um. `app/ponto/tests/test_materializar_saida_caracterizacao.py:323,424` |
-| M3 | R3/R7, tentativa retida contabilizada. `app/ponto/tests/test_materializar_saida_caracterizacao.py:380` |
-| M4 | R2, cobrança sobrevivente ao envelope terminal. `app/ponto/tests/test_materializar_saida_caracterizacao.py:347-361` |
-| M5/M6 | R4, total da cascata incorreto. `app/ponto/tests/test_materializar_saida_caracterizacao.py:397` |
-| M7 | R6/R7, cobrança permanece viva. `app/ponto/tests/test_aprovacao_alcanca_cobranca_viva.py:26-104` |
-| M8 | R7, origem GPS permanece viva ou falta a trilha de retenção. `app/ponto/tests/test_aprovacao_alcanca_cobranca_viva.py:85-104` |
-
-O placar fornecido é compatível com essas previsões. A asserção exata que falhou em cada execução, particularmente o `ERROR` de M8, permanece [nao verificado].
-
-### 8. Classes de reprovação
-
-| Classe | Veredito |
-|---|---|
-| Segundo juiz | A seleção reutiliza catálogo e juiz do dia. `app/ponto/services/justificativa.py:16-26` |
-| Segundo escritor | Retratação delegada ao escritor existente. `app/chamados/reconciliador.py:647-670` |
-| Relógio fora da borda | Testes congelam o instante antes do fim do turno. `app/ponto/tests/test_materializar_saida_caracterizacao.py:171-194` |
-| Derivação paralela | Contagem proveniente do retorno de cada retratação. `app/ponto/services/justificativa.py:224-232` |
-| Selo sem mordida | x_4 informa oito mutantes mortos. Motivos exatos [nao verificado]. |
-| Campo com dois significados | Origem histórica e ponteiro de resposta conservam papéis distintos. A divergência entre data canônica e contexto consta na FILA 1. `app/ponto/services/justificativa.py:163-183,228-229,242-243` |
-
-**Volta informada:** 20.954 testes, zero vermelhos, zero fora da catraca e ruff zero (`x_5_volta.txt:1`). Execução independente [nao verificado]. [nao verificado]
-
-_5263 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5264 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
