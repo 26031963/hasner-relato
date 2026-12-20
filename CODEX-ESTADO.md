@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:50** · publicado em **20/12/2026 18:51** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:55** · publicado em **20/12/2026 18:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:55 · sessao e0693fb13ab3 · BO-ROTULO-FILA-DO-LAUDO-J1 · sonda · origem=Code
+
+RESUMO: nao existe | sem_dono_gravado=0 | 2+_donos=0 | onde: app/folha/retrato_folha.py:1374
+
+## 1. Saída literal da sonda
+
+Transcrição do dado fornecido. Execução independente em PROD [nao verificado].
+
+```text
+retrato pk=1 comp=09/2026 lavrado=20/10 09:39 bloqueadas=1
+retrato pk=3 comp=09/2026 lavrado=20/10 09:39 bloqueadas=219
+retrato pk=5 comp=09/2026 lavrado=20/10 09:39 bloqueadas=46
+retrato pk=7 comp=09/2026 lavrado=20/10 09:39 bloqueadas=9
+retrato pk=2 comp=10/2026 lavrado=20/11 09:46 bloqueadas=3
+retrato pk=4 comp=10/2026 lavrado=20/11 09:46 bloqueadas=174
+retrato pk=6 comp=10/2026 lavrado=20/11 09:46 bloqueadas=26
+retrato pk=8 comp=10/2026 lavrado=20/11 09:46 bloqueadas=9
+retrato pk=9 comp=11/2026 lavrado=20/12 11:04 bloqueadas=3
+retrato pk=10 comp=11/2026 lavrado=20/12 11:04 bloqueadas=194
+retrato pk=11 comp=11/2026 lavrado=20/12 11:04 bloqueadas=42
+retrato pk=12 comp=11/2026 lavrado=20/12 11:04 bloqueadas=9
+retrato pk=13 comp=12/2026 lavrado=20/12 11:04 bloqueadas=1
+retrato pk=14 comp=12/2026 lavrado=20/12 11:04 bloqueadas=357
+retrato pk=15 comp=12/2026 lavrado=20/12 11:04 bloqueadas=66
+retrato pk=16 comp=12/2026 lavrado=20/12 11:04 bloqueadas=10
+TOTAL bloqueadas=1169
+rd4 sonda completa = 1/1
+```
+
+Os contadores omitidos valem zero, pois a sonda imprime somente as chaves incrementadas (`sonda.py:15-30`, anexo).
+
+- `sem_dono_gravado=0`
+- `sem_dono_gravado_e_2+_donos_diarios=0`
+- `dono_ninguem_e_2+_donos_diarios=0`
+
+## 2. Invariante da lavra
+
+**Sim. Toda linha bloqueada produzida pelo lavrador recebe um `dono` pertencente a `FIOS_GRAVADOS`.**
+
+- `_balde` exclui quem entra e os motivos de módulo próprio. São as mesmas exclusões de `_fio_cru` (`app/folha/retrato_folha.py:126-132`, `:415-419`).
+- Para bloqueados, `_fio_cru` retorna `admin`, um fio do mapa `FIO_DA_LETRA` ou `ninguem`. Todos pertencem a `FIOS_GRAVADOS` (`app/folha/retrato_folha.py:215-218`, `:417-419`).
+- `montar_linhas` calcula `_fio` e grava incondicionalmente `'dono': _fio` (`app/folha/retrato_folha.py:1352`, `:1374`).
+- O comando persiste essas linhas por `update_or_create` (`app/folha/management/commands/lavrar_retrato_folha.py:65`, `:77-79`).
+
+## 3. Veredito
+
+**Não existe na foto de PROD fornecida o estado do teste**, que constrói uma linha sem fio agregado e com dois donos diários (`app/folha/tests/test_dono_cadastral_do_dia.py:50-61`, `sonda.py:20-30`, anexo).
+
+O caminho legado de `fio_da_linha` tem zero ocorrências entre as 1.169 linhas bloqueadas examinadas (`app/folha/retrato_folha.py:489-492`, `sonda.py:20-30`, anexo).
+
+Para a L-111, fica demonstrada a ausência do caso legado sustentado pelo teste. A guarda antecipada está efetivamente em `app/folha/retrato_folha.py:643-644` e também pode receber `hoje` derivado de um `ninguem` gravado (`:531-537`). Sua ausência de execução em geral permanece [nao verificado].
 
 ## 20/12 18:50 · sessao 9b7b5d6fe346 · BO-ROTULO-FILA-DO-LAUDO-J1 · verificador · origem=Code
 
@@ -3446,19 +3498,4 @@ A fundamentação está no campo `lavrado_em`, no predicado de vencimento e na f
 
 [truncado em 20000 de 21653 caracteres]
 
-## 20/12 18:25 · sessao 4b9e0c460cc2 · - · - · origem=Ronald (tmux)
-
-**Dono confirmado: ESMERIL-DA-FABRICA.** Está na raia INSTRUMENTO vigente (`app/docs/BACKLOG.md:9`). TRAVA-SEM-DUPLICATA e TRAVA-HIST-E-ESTADO têm destino explícito `runner (ESMERIL)` e citam o próprio `bin/trava_teste.sh` (`app/docs/BACKLOG.md:3425,3428`). TRAVA-MENOS-FILA trata da redução e medição da espera (`app/docs/BACKLOG.md:973`).
-
-Os “não respondem” conferem, com ressalvas:
-
-- O182 curada em 04/10 institui a porta única da suite (`app/docs/BACKLOG.md:1637`).
-- Os avais anteriores do orquestrador foram substituídos (`app/docs/PROMPTS.md:3925,3931–3934`). O contrato antigo tinha uma fatia denominada “vez, falha e morte”, cujo conteúdo integral está [nao verificado] (`app/docs/RELATO.md:7268`).
-- RUNNER-ORQUESTRADOR disciplina despacho de etapas e acionamento da sessão (`app/docs/CORTES.md:762–764`).
-- DIAL regula vagas Codex; ESTOQUE-PARADO destina saldos ao orquestrador; ACORDA-FATIA2 foi encerrada (`app/docs/CORTES.md:798,795`, `app/docs/BACKLOG.md:2409`).
-
-**Restrição de encaixe:** o corte da fatia REGISTRO DO JOB proíbe mudar fluxo ou ordem dos jobs (`app/docs/CORTES.md:756`). A cura da ordem da VM exige fatia própria, preservando a exclusividade da VM durante a bateria de selos de host da ESMERIL (`app/docs/CORTES.md:862`).
-
-O diretório `logs/ESMERIL-DA-FABRICA` está ausente da cópia. Contratos integrais e sobreposição com a volta_a16c estão [nao verificado].
-
-_5877 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5878 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
