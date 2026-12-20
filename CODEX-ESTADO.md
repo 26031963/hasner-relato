@@ -1,7 +1,154 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 22:32** · publicado em **19/12/2026 22:33** (UTC-3)
+> Ultima resposta processada: **19/12/2026 22:35** · publicado em **19/12/2026 22:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 22:35 · sessao 169829426f07 · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
+
+RESUMO: bloqueia 3 | proximo: corrigir bordas transacionais, recusas novas e carregadores AST | onde: app/ponto/portas/celula.py:277
+
+As referências ao código da cópia usam a numeração da base c3. As alterações posteriores são identificadas pelas posições de destino do diff x_1. Os três bloqueios correspondem à ordem das travas, às recusas introduzidas pela c4 e à incompatibilidade dos testes existentes. Ocorrências nominais em produção, execução dos testes e impasses efetivos [nao verificado]. [nao verificado]
+
+## 1. Censo fechado das bordas
+
+Convenções para a leitura das sequências:
+
+- **E** = entrega da empresa.
+- **C** = Colaborador.
+- **D, Ch, P** = disputa, chamado e pergunta.
+- **EC** = EscalaColaborador.
+- **CD** = CelulaDia.
+
+A aquisição coletiva de C por PK crescente está disponível em `app/chamados/models.py:3277-3306`. A exigência de E anterior ao primeiro C está em `app/folha/export.py:630-665`.
+
+### 1.1. Chamadores com atomic anterior à porta
+
+| Chamador e fronteira | Sequência na c4 | Classe |
+|---|---|---|
+| Cron `gerar_celulas` | E de todas as empresas do lote → C coletivo → regeneração de hoje → geração do período. `app/ponto/management/commands/gerar_celulas.py:345`, x_1 destino :367-379 | **CERTA** |
+| Resolver dia | C adquirido antes da eventual criação da célula ausente pelo gerador. `app/ponto/services/veredito_celula.py:365-367,514-522` | **CERTA** |
+| Cadastro de tipo pelo wizard e pelo LIMBO | Grava TipoEscala → percorre ECs ativas regenerando passado → percorre todos os vínculos para suplemento futuro. A primeira passagem ordena por colaborador, a segunda pode adquirir outros donos em ordem de início da vigência. `app/escala/services/cadastro_tipo.py:142,309-330,342-372`, `app/escala/models.py:1150` | **ENTREGA TARDIA / VARIOS DONOS** |
+| Cadastro de tipo pelo Django Admin | Atomic → grava TipoEscala → suplemento futuro, adquirindo C individualmente. `app/escala/services/cadastro_tipo.py:376-383`, `app/escala/admin.py:28` | **VARIOS DONOS** |
+| Passivo validado em exportada | C → D → Ch → P → plantio de batidas e carimbos → regeneração exportada. Pode necessitar E nesse último passo. `app/chamados/services/passivo_validado.py:431-449,535-551,619-652`, `app/chamados/services/materializacao.py:2347-2356` | **ENTREGA TARDIA** |
+| Execução de vínculo | Atomic do executor → E → C → fechamento das EC anteriores → suplementos → atualização ou criação da EC → signals → fotos → regeneração explícita. `app/colaboradores/services/vinculo.py:198,226-330,352-366`, x_1 destino :241 | **CERTA** |
+| Fechamento de vigência | C coletivo dos vínculos alcançados → UPDATE EC → trilha → suplemento futuro. `app/colaboradores/services/vinculo.py:666-692`, x_1 destino :689-696 | **CERTA**, quando a borda exterior já respeita a ordem |
+| Reabertura de vigência | C → UPDATE EC → trilha → suplemento futuro. `app/colaboradores/services/vinculo.py:755-779`, x_1 destino :785-789 | **CERTA** |
+| Encerramento de vínculo | E → C → SAVE EC → signal de vigência → regeneração passada e futura. `app/colaboradores/services/vinculo.py:863-880`, `app/escala/signals.py:54-83`, x_1 destino :903 | **CERTA** |
+| Desligamento efetivo, imediato ou agendado | C coletivo → D → Ch → P → grava desligamento e acesso → fecha ECs → suplemento futuro. `app/colaboradores/services/desligamento.py:154-184,224-232`, `app/colaboradores/services/vinculo.py:883-893` | **CERTA** |
+| Reversão do snapshot por recusa da escala | C → ECs por PK → CDs que referenciam ECs removidas → exclusão/restauração → suplemento futuro → resolução do chamado. `app/colaboradores/services/vinculo.py:1053-1071`, x_1 destino :1090-1100, `app/chamados/services/acoes_chamado.py:142-155` | **CERTA**, com ressalva sobre a cauda do atendimento abaixo |
+| `escala_auto_executor.aplicar_no_vinculo` | Cria template derivado → C no fechamento da EC antiga → atualização EC → suplemento → cria EC nova → regeneração futura. `app/escala/services/escala_auto_executor.py:101-107`, `app/colaboradores/services/vinculo.py:1145-1154` | **CERTA** |
+| `escala_auto_executor.desfazer` | C → ECs e CDs, quando exclui o trecho inteiro, ou C → fechamento EC, quando conserva parte dele → regeneração futura. `app/escala/services/escala_auto_executor.py:143-148`, `app/colaboradores/services/vinculo.py:1163-1184`, x_1 destino :1209-1214 | **CERTA** |
+| Troca individual do calendário de folga | C → SAVE EC → trava EC → alcance das CDs futuras → foto e regeneração. `app/colaboradores/services/vinculo.py:486-495`, `app/escala/folgas.py:667-690`, x_1 destino :504-508, :679-681 | **CERTA** |
+| Foto mensal de folgas, isolada | E → C → EC → DELETE/INSERT FolgaDia → regeneração passada → suplemento futuro. `app/escala/folgas.py:173-176,194-234,305-314`, x_1 destino :178-183 | **CERTA** |
+| Sincronização individual da foto futura | C → EC → CDs futuras → foto FolgaDia → regeneração. `app/escala/folgas.py:667-690`, x_1 destino :679-681 | **CERTA** |
+| Aplicação do calendário a todos os vínculos de um tipo | Atomic único → para cada EC, C → SAVE EC → suplemento → fotos mensais → regeneração passada. A aquisição inicial de C vem da troca de calendário, antes da tentativa de preparar E pela foto mensal. `app/escala/views.py:627-659`, x_1 destinos `vinculo.py:504-508`, `folgas.py:178-183` | **ENTREGA TARDIA / VARIOS DONOS** |
+| Edição da definição do calendário | Grava calendário e tamanhos → sincroniza individualmente as ECs vinculadas → C → EC → CD. O queryset segue `-data_inicio`. `app/escala/folgas.py:627-650,667-690`, `app/escala/models.py:1150` | **VARIOS DONOS** |
+| Plano de Folgas, individual e lote | E em ordem → Cs ordenados → ECs → fotografia da folha → FolgaDia → editar/regenerar CD → conclusão. `app/escala/views_plano_folgas.py:115-124,134-176,181-254`, `app/escala/folgas.py:387-419` | **CERTA** |
+| Declaração de folga pela supervisão/chat | C → FolgaDia → regeneração passada e eventual rejulgamento do mês → suplemento → fechamento do fio. `app/ponto/services/declarar_dia.py:188-209`, `app/escala/folgas.py:353-360,298-314` | **ENTREGA TARDIA** |
+| Aceite de resposta de folga | C → D/Ch/P do ato de plantio → carimbo da pergunta → declaração de folga → FolgaDia → regeneração. `app/chamados/services/validacao.py:756-800,589-618`, `app/chamados/services/materializacao.py:2347-2356` | **ENTREGA TARDIA** |
+| Marca de feriado do posto | Atomic por vínculo → trava Posto → E → C → grava EC → regeneração passada e futura. `app/colaboradores/services/feriado_do_posto.py:363-374`, `app/colaboradores/services/vinculo.py:928-952`, x_1 destino :961 | **CERTA** |
+| Alteração do município do posto | Atomic → grava Posto → percorre vínculos por colaborador/PK → regeneração de hoje e suplemento futuro. Uma cobrança posterior pode exigir E depois do C anterior. `app/colaboradores/services/estrutura.py:66-79,98-107`, `app/colaboradores/services/vinculo.py:989-998` | **ENTREGA TARDIA** |
+| Cadastro, importação e exclusão de feriado | Grava Feriado → signal → agrupa CDs por geradora → suplemento por geradora → C individual → CD. O agrupamento não ordena os donos por PK. `app/core/views_config.py:40-85,126-148,184-204`, `app/core/signals.py:28-43`, `app/ponto/services/cadastro_futuro.py:82-97`, `app/escala/models.py:1995` | **VARIOS DONOS** |
+| Reparentamento de folga manual | Atomic → SAVE FolgaDia → auditoria → regenerar/rejulgar. Quando chamado por signal depois de gravar EC, depende do preparo do escritor dessa EC. `app/escala/folgas.py:562-574`, `app/escala/signals.py:185-207` | **INVERTIDA**, se a EC já foi escrita sem C. Isoladamente, C antecede CD na c4 |
+| Ensaio `diff_col900` | Atomic de toda a comparação → empresas na ordem recebida → regenerações na ordem do arquivo → rollback final. `app/ponto/services/diff_frota.py:60-98`, `app/ponto/management/commands/diff_col900.py:59-81` | **ENTREGA TARDIA / VARIOS DONOS** |
+
+Na exclusão de feriado, a view não declara atomic próprio. A extensão efetiva da transação interna do ORM durante `post_delete` [nao verificado]. O ponto de propagação multicolaborador é o mesmo do cadastro e da importação. `app/core/views_config.py:184-204`, `app/core/signals.py:39-43`.
+
+### 1.2. Signals de vigência e âncora
+
+Os dois signals entram **depois da escrita da EC**. Na base, o regenerador só adquiria C se encontrasse cobrança viva. Na c4, adquire C mesmo sem cobrança. `app/escala/signals.py:34-83,86-134`, `app/ponto/portas/celula.py:277-290`, x_1 destino :274-303.
+
+| Escritor da EC | Situação |
+|---|---|
+| `executar_vinculo`, inclusive cópia do calendário padrão | Antecipado pela c4. **CERTA**. `app/colaboradores/services/vinculo.py:180-198,226-330`, x_1 destino :241 |
+| `encerrar_vinculo`, incluindo tela de desvinculação e cura de vínculo de desligado | Antecipado pela c4. **CERTA**. `app/escala/views.py:504`, `app/colaboradores/management/commands/fechar_vinculo_de_desligado.py:57`, x_1 destino `vinculo.py:903` |
+| `corrigir_vinculo_retroativo` | SAVE de EC com âncora e vigência antes do preparo. **INVERTIDA se executado sob atomic exterior**. Seu comando identificado grava o cadastro sem atomic exterior explícito. `app/colaboradores/services/vinculo.py:1012-1018`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:194-243` |
+
+Os signals de vigência e âncora ignoram criação. O signal de reparentamento alcança também a criação de EC. `app/escala/signals.py:54-55,111-112,196-204`.
+
+### 1.3. Chamadores expressamente examinados fora do atomic exterior
+
+| Chamador | Resultado |
+|---|---|
+| `corrigir_escala_retroativa` | Cadastro e trilha precedem a regeneração explícita. Não há atomic comum que desfaça o conjunto. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:158-162,194-243` |
+| `curar_residuo_bug115` | Chama diretamente `gerar_celulas_periodo`, que tem atomic próprio. A c4 adquire C antes de escrever CD. **CERTA**. `app/ponto/management/commands/curar_residuo_bug115.py:100-101,123,133-147`, x_1 destino `celula.py:1472-1481` |
+| `aplicar_col900` | Regeneração individual por dia, sem atomic exterior comum à frota. `app/ponto/management/commands/aplicar_col900.py:227-241` |
+| `censo_fase_12x36 --curar` | Chama `executar_vinculo` por segmento. O atomic é o do executor, contemplado no censo acima. `app/ponto/management/commands/censo_fase_12x36.py:401-434` |
+| `sincronizar_feriado_admin --apply` | Invoca diretamente `marcar_trabalha_em_feriado`. A c4 introduziu um helper que exige transação aberta nesse caminho. `app/colaboradores/management/commands/sincronizar_feriado_admin.py:70-74`, x_1 destino `vinculo.py:961` |
+
+### 1.4. Ressalva sobre a ordem canônica completa
+
+As classificações CERTA da tabela certificam a posição de E e C perante EC/CD na entrada das portas.
+
+Existe uma inversão adicional, preservada pela c4, que as quatro classes solicitadas não representam integralmente. O regenerador pode adquirir a trava de **Chamado depois de escrever CD**:
+
+1. Escreve a célula. `app/ponto/portas/celula.py:364-372`.
+2. Marca cobranças órfãs. `app/ponto/portas/celula.py:388`.
+3. Chama `renovar_contexto`. `app/ponto/management/commands/gerar_celulas.py:252-265`.
+4. Adquire a trava de escrita do chamado. `app/chamados/services/contexto.py:101-104`, `app/chamados/models.py:529-540`.
+
+Também há fechos posteriores à lavra pelo cartório. `app/ponto/services/cartorio.py:1120-1138,2488-2494`. Portanto, a certificação integral da ordem E → C → D → Ch → P → EC → CD ainda exige esse preparo.
+
+## 2. O que piorou com a c4
+
+A diferença central é verificável no diff. A c3 tomava E e C condicionalmente. A c4 toma C sempre e recusa E ausente ou tardia quando há cobrança viva, inclusive quando ela aparece durante a espera por C. `app/ponto/portas/celula.py:277-290`, x_1 destino :274-303, `app/folha/export.py:650-665`.
+
+### 2.1. Bordas preexistentes agravadas
+
+| Borda | Agravamento e efeito para a pessoa |
+|---|---|
+| **Cadastro de tipo** | Antes, uma EC sem cobrança podia passar sem C. Agora ela registra C mesmo com zero células alteradas, fazendo a cobrança do colaborador seguinte exigir uma E que ainda não foi adquirida. O erro da propagação passada é capturado e a futura prossegue. O wizard pode anunciar sucesso mantendo parte do passado sem regenerar. `app/escala/services/cadastro_tipo.py:325-330,342-372`, `app/escala/views_wizard.py:108-126`, x_1 destino `celula.py:283-301`. O caminho pelo LIMBO também pode concluir o chamado. `app/chamados/services/limbo_folgas.py:84-98`. Repetição automática desse ato [nao verificado]. |
+| **Passivo validado** | O plantio já tomava C antes de E. A c3 ainda podia tomar a entrega tardiamente. Na c4, `EntregaNaoTravada` escapa dos tratamentos de `RegenRecusada` e desfaz o par corrente. Pares já confirmados sobrevivem e a cauda de fechamento das disputas fica interrompida. O operador recebe erro do comando antes do relatório final e precisa repetir manualmente. `app/chamados/services/passivo_validado.py:431-466,484-491,547-553`, `app/chamados/management/commands/materializar_passivo_validado.py:108-129`, `app/config/crons.py:950-955`. |
+| **Declaração de folga** | A supervisão já adquiria C antes da regeneração. Com cobrança viva, a c4 pode recusar onde a c3 prosseguia. O atomic do dia desfaz a folga e o fechamento do fio. O chat informa o dia recusado na resposta do lote. `app/ponto/services/declarar_dia.py:165-176,188-210`, `app/core/views_ia.py:787-798`. |
+| **Aceite de resposta de folga** | A c4 pode recusar depois do carimbo da validação. O código desfaz o carimbo juntamente com a declaração e devolve “Nao declarei folga [...] A pergunta fica como esta”. A casca apresenta aviso ao admin. A pergunta permanece para decisão manual. `app/chamados/services/validacao.py:589-628`, `app/chamados/services/acoes_disputa.py:60-66`. |
+| **Município do posto** | A passagem pelos donos já era individual, embora em PK crescente. O primeiro C adquirido pela c4 pode impedir a preparação da E necessária a uma cobrança de outro dono. A exceção sobe pelo serviço e a alteração do município volta com o atomic. A view não tem tradução específica dessa exceção. `app/colaboradores/services/vinculo.py:989-998`, `app/colaboradores/services/estrutura.py:66-79,98-107`, `app/colaboradores/views.py:927-935`. |
+| **Signals após EC** | A base invertia EC e C quando havia cobrança. A c4 torna a aquisição de C incondicional, ampliando o caminho invertido aos atos sem cobrança. Os signals capturam falhas do passado e seguem para o suplemento futuro. Uma falha engolida pode deixar cadastro e passado divergentes. `app/escala/signals.py:69-83,123-134`, x_1 destino `celula.py:274-303`. |
+| **Ensaio `diff_col900`** | As aquisições individuais condicionais da c3 passam a ser incondicionais. A nova recusa pode interromper o ensaio antes do relatório. A transação do ensaio é desfeita. `app/ponto/services/diff_frota.py:72-98`, `app/ponto/management/commands/diff_col900.py:59-81`. |
+
+### 2.2. Bordas criadas pela aquisição incondicional da c4
+
+**Aplicação de calendário em lote.** É uma regressão especialmente direta. Mesmo o primeiro colaborador pode falhar:
+
+- A troca de calendário já adquire C, pela nova antecipação. `app/colaboradores/services/vinculo.py:486-493`, x_1 destino :504-508.
+- A foto mensal encontra C registrado e pula a aquisição de E. x_1 destino `app/escala/folgas.py:178-183`.
+- A regeneração passada encontra cobrança viva e exige E anterior a C. x_1 destino `app/ponto/portas/celula.py:283-301`.
+
+A exceção desfaz o lote abrangido pelo atomic de `app/escala/views.py:642-657`. A função deixa de devolver seu JSON de sucesso. A apresentação exata do erro HTTP no navegador [nao verificado].
+
+**Edição de calendário, feriados e futuro do cadastro de tipo.** As passagens exclusivamente futuras da base não tinham a nova aquisição incondicional de C. Agora acumulam donos na ordem da enumeração dos vínculos ou células, podendo contrariar PK crescente. `app/escala/folgas.py:649-650`, `app/ponto/services/cadastro_futuro.py:82-97`, `app/escala/services/cadastro_tipo.py:369-372`, x_1 destino `cadastro_futuro.py:34-40`.
+
+Um possível impasse interrompe a transação correspondente. Ocorrência, resposta HTTP efetiva e frequência [nao verificado]. A importação de feriados possui tratamento explícito que devolveria “Erro ao importar”. `app/core/views_config.py:176-181`.
+
+### 2.3. Regressão adicional fora do atomic anterior
+
+**`sincronizar_feriado_admin --apply` fica diretamente quebrado.**
+
+O helper novo é chamado antes do SAVE de EC, mas o comando não abre atomic nesse trecho. `travar_entrega` exige transação aberta e lança `TransactionManagementError`. `app/colaboradores/management/commands/sincronizar_feriado_admin.py:70-74`, `app/folha/export.py:599-610`, x_1 destino `app/colaboradores/services/vinculo.py:961`.
+
+A primeira mudança necessária pode abortar o comando antes do SAVE. É ato sob ordem, conforme `app/config/crons.py:1519`.
+
+**Correção retroativa e regeneração individual.** Uma cobrança surgida durante a espera por C agora pode provocar recusa mesmo sem C previamente adquirido pelo chamador. Na correção retroativa, o cadastro já pode estar gravado. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:194-243`, x_1 destino `app/ponto/portas/celula.py:291-301`.
+
+O comando de correção retroativa é manual, segundo `app/config/crons.py:1521`. O cron de geração, por sua vez, possui nova preparação coletiva e execução diária às 05:50. `app/config/crons.py:467`, x_1 destino `app/ponto/management/commands/gerar_celulas.py:367-385`.
+
+## 3. Cura mínima
+
+O preparo deve ocorrer no primeiro atomic que conserva as travas até a escrita final. Travas adquiridas individualmente dentro de savepoints continuam pertencendo à transação exterior. `app/chamados/services/trava_do_colaborador.py:32-41`.
+
+| Borda | Sítio preciso da antecipação |
+|---|---|
+| Cadastro de tipo, wizard e LIMBO | `app/escala/services/cadastro_tipo.py:309`, antes de `tipo.save()`. Reunir a união dos donos alcançados pelo passado e futuro, adquirir todas as E em PK crescente e chamar `PerguntaDisputa.trava_na_ordem` uma vez para todos os Cs. |
+| Cadastro de tipo pelo Admin | `app/escala/services/cadastro_tipo.py:378-383`, antes do SAVE. Preparar coletivamente os Cs do suplemento futuro. |
+| Passivo validado | `app/chamados/services/passivo_validado.py:431-437`, antes de `travar_o_ato_do_plantio`. Adquirir E da empresa do par e conservar a aquisição existente de C/D/Ch/P. Conferir a empresa relida antes do plantio. |
+| Passivo validado em ensaio | `app/chamados/management/commands/materializar_passivo_validado.py:99-107`. Como o ensaio tem atomic exterior, preparar todas as empresas e donos do recorte antes do primeiro par. |
+| Declaração de folga | `app/ponto/services/declarar_dia.py:188-190`. Preparar E antes da chamada que hoje trava C. |
+| Aceite da folga | `app/chamados/services/validacao.py:756-759`, antes de `travar_o_ato_do_plantio`. Também antecipar E nas bordas que já chegam com C, como o fio e validação inline. `app/chamados/services/fio.py:870-882`, `app/chamados/views_cobrar.py:214-226`. O lote classe A possui seleção própria de respostas horárias. `app/chamados/services/validacao.py:1308-1344`. |
+| Aplicação de calendário em lote | `app/escala/views.py:642-643`, antes da primeira troca. Preparar todas as E e todos os Cs de `ecs` coletivamente. |
+| Edição da definição do calendário | `app/escala/folgas.py:627-628`, antes do primeiro SAVE. Usar aquisição coletiva dos donos das ECs ligadas ao calendário. O alcance é futuro. |
+| Feriados | `app/ponto/services/cadastro_futuro.py:93-95`, antes da primeira regeneração individual, adquirindo coletivamente os Cs de `por_geradora`. Na importação, antecipar o conjunto completo antes da primeira criação em `app/core/views_config.py:126-144`, pois vários signals compartilham a mesma transação. |
+| Município | `app/colaboradores/services/estrutura.py:74-77,102-103`, antes da escrita do posto nos dois escritores do município. Reunir os donos das ECs do posto e pr
+
+[truncado em 20000 de 29067 caracteres]
 
 ## 19/12 22:32 · sessao ee90f38ddd3c · - · - · origem=Ronald (tmux)
 
@@ -1929,135 +2076,4 @@ RESUMO: verde | proximo: encerrar leitura | onde: saida da sonda [nao verificado
 2. Entregues sem tranca — nenhuma listada. Criações, exclusões, alterações e divergências entre velho e novo — [nao verificado].
 3. Linhas do estoque cuja atualização seria bloqueada — [nao verificado].
 
-## 19/12 21:20 · sessao e27576ee5496 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code executar RED-CERTO e medir as duas variantes no host | onde: bin/tests/test_registro_job.sh:606
-
-## Decisões implementadas
-
-- **D1** — A medição executa as duas variantes em fixtures independentes. O sucesso da variante sem escritor emite `git_montagem sem escritor: OK`. Ambas precisam passar. `bin/tests/test_suite_impacto_host_mundo.sh:23`, `:163`, `:214`.
-- **D2** — R18 consome a entrega quando `SELOS_MUNDO_DIR` está presente, inclusive vazio. Avulso, executa a prova real. `bin/tests/test_registro_job.sh:606`.
-- **D3** — `_julgar_git_montagem` permanece como juiz único de saída, rc, SHA-256 e linha de sucesso. `bin/tests/test_suite_impacto_host_mundo.sh:174`.
-- **D4** — O executor conserva o teto de 120 segundos e o isolamento existente. `bin/suite_impacto_host.sh:443`, `:450`.
-- **D5** — Contratos acrescentados para falha individual das variantes, candidata sem escritor, linha ausente ou parcial, entrega ausente, rc inválido e SHA divergente. `bin/tests/test_suite_impacto_host_mundo.sh:625`, `:651`.
-- **D6** — Conferidos os dois selos na base e na cura pelo reconhecedor original da JUIZ-FECHADA. Ambos retornaram falso. `bin/codex_pergunta.sh:345`.
-
-## Provas executadas
-
-- `bash -n` nos dois selos e `git diff --check` passaram.
-- Contratos pontuais de variantes, `_leitor_git` e `_leitor_r18` passaram. `bin/tests/test_suite_impacto_host_mundo.sh:595`.
-- R18 com entregas sintéticas válidas e inválidas retornou os resultados esperados. `bin/tests/test_registro_job.sh:609`.
-- A criação real de namespace foi recusada pelo sandbox com `bwrap: No permissions to create new namespace`. Prova real avulsa e duração das duas variantes [nao verificado].
-- Bateria completa, `git_ok` e `git_falhou` pelo executor [nao verificado]. `bin/tests/test_suite_impacto_host_mundo.sh:592`.
-
-## Mutantes RED-CERTO
-
-Todos os blocos passaram por `git apply --check --recount --unidiff-zero` sobre a cura. Execução dos mutantes [nao verificado].
-
-**M1 — Aceitar entrega sem a linha da variante.** Devem cair `sem_marca` de `_leitor_git` e `_leitor_r18`. `bin/tests/test_suite_impacto_host_mundo.sh:654`.
-
-```diff
---- a/bin/tests/test_suite_impacto_host_mundo.sh
-+++ b/bin/tests/test_suite_impacto_host_mundo.sh
-@@ -193,4 +192,0 @@
--    if ! grep -Fxq -- 'git_montagem sem escritor: OK' "$mundo/git_montagem.out"; then
--        echo 'git_montagem sem escritor: prova indisponivel'
--        return 1
--    fi
-```
-
-**M2 — Aceitar linha parcial.** Deve cair `marca_parcial`. `bin/tests/test_suite_impacto_host_mundo.sh:657`.
-
-```diff
---- a/bin/tests/test_suite_impacto_host_mundo.sh
-+++ b/bin/tests/test_suite_impacto_host_mundo.sh
-@@ -193 +193 @@
--    if ! grep -Fxq -- 'git_montagem sem escritor: OK' "$mundo/git_montagem.out"; then
-+    if ! grep -Fq -- 'git_montagem sem escritor: OK' "$mundo/git_montagem.out"; then
-```
-
-**M3 — Ignorar falha da variante normal.** Deve cair `normal_falhou`. `bin/tests/test_suite_impacto_host_mundo.sh:626`.
-
-```diff
---- a/bin/tests/test_suite_impacto_host_mundo.sh
-+++ b/bin/tests/test_suite_impacto_host_mundo.sh
-@@ -165 +165 @@
--    _git_na_montagem "$porta_provada" "$registro_job" || rc=$?
-+    _git_na_montagem "$porta_provada" "$registro_job" || true
-```
-
-**M4 — Ignorar falha da variante sem escritor e emitir sucesso indevido.** Deve cair `sem_escritor_falhou`. `bin/tests/test_suite_impacto_host_mundo.sh:627`.
-
-```diff
---- a/bin/tests/test_suite_impacto_host_mundo.sh
-+++ b/bin/tests/test_suite_impacto_host_mundo.sh
-@@ -166 +166 @@
--    if _git_na_montagem "$porta_provada" ''; then
-+    if _git_na_montagem "$porta_provada" '' || true; then
-```
-
-**M5 — Suprimir a segunda variante quando a candidata já está sem escritor.** Deve cair `candidata_sem_escritor`. `bin/tests/test_suite_impacto_host_mundo.sh:630`.
-
-```diff
---- a/bin/tests/test_suite_impacto_host_mundo.sh
-+++ b/bin/tests/test_suite_impacto_host_mundo.sh
-@@ -165,0 +166 @@
-+    [[ -e $registro_job ]] || return "$rc"
-```
-
-**M6 — Suprimir a linha de sucesso.** Deve cair `variantes_ok`. `bin/tests/test_suite_impacto_host_mundo.sh:625`.
-
-```diff
---- a/bin/tests/test_suite_impacto_host_mundo.sh
-+++ b/bin/tests/test_suite_impacto_host_mundo.sh
-@@ -167 +167 @@
--        echo 'git_montagem sem escritor: OK' || return 1
-+        :
-```
-
-**M7 — Aceitar entrega ausente.** Devem cair `mundo_vazio`, `mundo_ausente` e `saida_ausente`. `bin/tests/test_suite_impacto_host_mundo.sh:659`.
-
-```diff
---- a/bin/tests/test_suite_impacto_host_mundo.sh
-+++ b/bin/tests/test_suite_impacto_host_mundo.sh
-@@ -178 +178 @@
--        return 1
-+        return 0
-```
-
-**M8 — Voltar à prova real quando a variável está presente e vazia.** Deve cair `mundo_vazio`. `bin/tests/test_suite_impacto_host_mundo.sh:659`.
-
-```diff
---- a/bin/tests/test_registro_job.sh
-+++ b/bin/tests/test_registro_job.sh
-@@ -609 +609 @@
--    if 'SELOS_MUNDO_DIR' in os.environ:
-+    if os.environ.get('SELOS_MUNDO_DIR'):
-```
-
-**M9 — Remover a entrada do juiz usada pelo R18.** Deve cair `_leitor_r18 ok`. `bin/tests/test_suite_impacto_host_mundo.sh:652`.
-
-```diff
---- a/bin/tests/test_suite_impacto_host_mundo.sh
-+++ b/bin/tests/test_suite_impacto_host_mundo.sh
-@@ -200,5 +199,0 @@
--if [[ ${1:-} == --julgar-git-montagem ]]; then
--    [[ $# == 2 ]] || exit 1
--    _julgar_git_montagem "$2" "$R/bin/suite_impacto_host.sh"
--    exit $?
--fi
-```
-
-**M10 — Dispensar o julgamento da entrega pelo R18.** Devem cair, entre outros, `rc_1` e `sha_diferente` de `_leitor_r18`. `bin/tests/test_suite_impacto_host_mundo.sh:666`, `:683`.
-
-```diff
---- a/bin/tests/test_registro_job.sh
-+++ b/bin/tests/test_registro_job.sh
-@@ -610 +610 @@
--        args = ['--julgar-git-montagem', os.environ['SELOS_MUNDO_DIR']]
-+        return
-```
-
-A certificação pelo Code e pelo opus verificador permanece pendente [nao verificado].
-
-_5284 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5285 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
