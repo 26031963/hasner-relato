@@ -1,7 +1,309 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 16:36** · publicado em **20/12/2026 16:36** (UTC-3)
+> Ultima resposta processada: **20/12/2026 16:42** · publicado em **20/12/2026 16:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 16:42 · sessao bc0b7b96dd19 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado | proximo: corrigir a fixture do T4 e encaminhar o defeito financeiro ja registrado ao dono do motor | onde: app/docs/BACKLOG.md:2328
+
+## 1. Por que a célula transforma dois períodos em um?
+
+A causa apresentada na D4 do construtor confere com a implementação atual.
+
+1. A fixture configura uma escala `turno_partido`, com marcos 07:00, 12:00, 15:00 e 19:00. O `save()` deriva o modo de intervalo fixo pela presença dos dois horários internos. `app/ponto/tests/test_intervalo_identidade_f21d.py:423`, `app/escala/models.py:241`, `app/escala/models.py:928`
+
+2. O vão de 180 minutos supera o limite de 120 minutos que caracteriza o turno partido. A escolha de `MotorTurnoPartido` é coerente com esse cadastro. `app/escala/servico_jornada.py:114`, `app/escala/servico_jornada.py:155`, `app/ponto/motor_calculo_v2.py:4151`
+
+3. O motor declara `AUT_INTRA_MAX_S = 0` e `AUT_MARCOS_INTERVALO = False`. Retira os marcos internos da geometria entregue ao pareador, tanto do template quanto do DNA. `app/ponto/motor_calculo_v2.py:3384`, `app/ponto/motor_calculo_v2.py:528`
+
+4. Entretanto, o fechamento entrega também os papéis publicados pela ata. `app/ponto/services/fechamento.py:404`, `app/ponto/motor_calculo_v2.py:553`
+
+5. As duas luzes internas acesas recebem o papel `Xi`, independentemente do teto de duração. `app/ponto/turnos.py:1841`
+
+6. O pareador transforma `Xi` em `_intra_dur=True`, `_intra_ata=True` e `_intra_declarado=True`. As batidas internas são consumidas pelo turno corrente. `app/ponto/turnos.py:1305`, `app/ponto/turnos.py:1378`
+
+O resultado é:
+
+| Batida | Com ata concorde | Sem célula |
+|---|---|---|
+| 07:00 E | Abre | Abre P1 |
+| 12:00 S | Interna `Xi` | Fecha P1 |
+| 15:00 E | Interna `Xi` | Abre P2 |
+| 19:00 S | Fecha | Fecha P2 |
+
+Essa diferença decorre diretamente da prioridade do papel da ata e da desativação da inferência de pausa por duração no Partido. `app/ponto/turnos.py:394`, `app/ponto/turnos.py:1305`, `app/ponto/turnos.py:1389`, `app/ponto/turnos.py:1409`
+
+O adaptador entrega um período por turno pareado. A exclusão do Partido em `_periodos_pelo_marco` acontece depois desse pareamento e, portanto, conserva o período já fundido. `app/ponto/adaptador_motor.py:36`, `app/ponto/motor_calculo_v2.py:583`, `app/ponto/motor_calculo_v2.py:614`
+
+O `1 != 2` do traceback fornecido é compatível com essa cadeia. A execução independente do teste permanece [nao verificado]. [nao verificado]
+
+## 2. Origem histórica
+
+Há evidência documental de que esse mecanismo antecede a obra.
+
+- A R2b registra a introdução da cura `7b8329a1`, em 27/09, para uma noite contínua cuja pausa de 181 minutos excedia o teto de 180 minutos. `app/docs/BACKLOG.md:1267`
+- O relato histórico atribui àquela cura a publicação dos papéis `Xi`, comparando-a com `7b8329a1~1`. `app/docs/RELATO-ARQUIVO.md:5576`
+- O próprio Partido já descreve expressamente a exceção em seu comentário de implementação: *“marco de intervalo declarado segue absorvendo”*. `app/ponto/motor_calculo_v2.py:3397`
+
+**Há ainda um registro específico do defeito financeiro anterior**, datado de 26/11:
+
+> pausa Xi dentro do periodo do Partido conta como trabalhado
+
+O item `PAUSA-INTERNA-NO-PARTIDO` registra inclusive um RED anterior e a decisão de manter somente o registro porque a sonda encontrara zero colaboradores nessa família. `app/docs/BACKLOG.md:2328`
+
+A R2b foi motivada pela jornada contínua. Sua implementação atual aplica a absorção por `Xi` também ao Partido. O texto do corte apresentado no registro da R2b carece de decisão expressa sobre essa segunda família. `app/docs/BACKLOG.md:1267`, `app/ponto/turnos.py:1569`, `app/ponto/turnos.py:1841`
+
+**Limite da prova histórica:** a cópia disponibilizada não possui metadados Git. A comparação direta com a BASE `5140f952b0851c62ee9f7da728ddbd1a40c54fcd`, o conteúdo exato do commit `7b8329a1b2` e a identidade do hash atual permanecem [nao verificado].
+
+## 3. Qual lei determina a quantidade de períodos?
+
+Encontrei as seguintes candidatas.
+
+| Fonte | Texto | Questão que permanece |
+|---|---|---|
+| L-091 | “o motor e a geometria saem do DESENHO (vao entre blocos, cruza a meia-noite, jornada)” | Define o regime. Falta resolver a precedência da ata sobre a divisão dos blocos. `app/docs/LEIS.md:126` |
+| L-087 | “o papel (E/S) sai da ata contra o DNA congelado” | Define a autoridade do papel. Falta definir se os marcos internos do Partido são bordas ou pausa. `app/docs/LEIS.md:121` |
+| R2b | “ata com `hii` E `hfi` acesos = o par E a pausa, o teto NAO se aplica” | Resolve a pausa declarada no caso da noite contínua. Falta explicitar o conflito com o desenho partido. `app/docs/BACKLOG.md:1267` |
+| L-032 | “o intervalo CADASTRADO sempre sai da jornada” | Determina o desconto financeiro, sem determinar a quantidade de períodos. `app/docs/LEIS.md:82` |
+| L-131 | “todo o deficit de intra indenizada vai no periodo apos o ultimo vao reconhecido” | Determina o destinatário da indenização depois do reconhecimento dos períodos. `app/docs/LEIS.md:154` |
+| Corte JUIZ-EH-TURNO-PARTIDO-ASSINADO | “juiz eh_turno_partido nasce” | Autoriza o juiz que identifica o regime. `app/docs/CORTES.md:422` |
+
+Há uma contradição dentro da própria documentação do motor. A classe declara “Cada par E→S é independente” e “NÃO funde períodos do mesmo dia”, enquanto o método de montagem admite absorção da pausa declarada. `app/ponto/motor_calculo_v2.py:3388`, `app/ponto/motor_calculo_v2.py:3397`
+
+**Não encontrei lei escrita que resolva expressamente essa colisão.** O veredito normativo de um ou dois períodos quando o Partido possui ata concorde permanece [nao verificado].
+
+## 4. Dinheiro
+
+Considerando o dia da fixture, em horário diurno, sem feriado, com a régua `relogio` utilizada por padrão. `app/ponto/tests/test_intervalo_regressoes_f17.py:70`, `app/ponto/motor_calculo_v2.py:4119`
+
+O previsto líquido é:
+
+**720 − 180 = 540 minutos.**
+
+O juiz do previsto desconta integralmente a pausa fixa cadastrada. `app/escala/utils.py:2365`, `app/escala/utils.py:2499`
+
+O ponto financeiro decisivo é que `MotorTurnoPartido.calcular_periodo` grava a duração entre as pontas efetivas como tempo trabalhado. A pausa reconhecida entra no segmento e no cálculo noturno, mas a duração trabalhada permanece bruta. `app/ponto/motor_calculo_v2.py:3412`, `app/ponto/motor_calculo_v2.py:3417`
+
+### Resultado do motor, calculado estaticamente
+
+| Rubrica | Um período absorvido | Dois períodos | Diferença |
+|---|---:|---:|---:|
+| Trabalhadas | 720 min | 300 + 240 = 540 min | +180 min |
+| HE 50% | 120 min | 0 | +120 min |
+| HE 100% normal | 60 min | 0 | +60 min |
+| HE 100% feriado | 0 | 0 | 0 |
+| Noturnas, relógio e legais | 0 | 0 | 0 |
+| HE noturnas | 0 | 0 | 0 |
+| Intrajornada indenizada | 0 | 0 | 0 |
+
+Fundamentos da conta:
+
+- **Trabalhadas:** `19 − 07 = 12 h`, contra `12 − 07 + 19 − 15 = 9 h`. `app/ponto/motor_calculo_v2.py:3412`, `app/ponto/motor_calculo_v2.py:3417`
+- **HE:** `720 − 540 = 180 min`, distribuídos em 120 a 50% e 60 a 100%. Com dois períodos, `540 − 540 = 0`. `app/ponto/motor_calculo_v2.py:3463`, `app/ponto/motor_calculo_v2.py:3627`, `app/ponto/motor_calculo_v2.py:3641`
+- **Noturno:** todos os horários estão fora de 22:00–05:00. `app/ponto/motor_calculo_v2.py:82`, `app/ponto/motor_calculo_v2.py:1114`
+- **Intrajornada:** com um período, o laço de indenização do Partido ignora o dia. Com dois, o vão reconhecido de 180 minutos satisfaz o mínimo cadastrado de 180 minutos. `app/ponto/motor_calculo_v2.py:3474`, `app/ponto/motor_calculo_v2.py:3486`, `app/ponto/motor_calculo_v2.py:3500`, `app/ponto/juiz_batida.py:180`
+- **Interjornada:** os dois períodos pertencem ao mesmo dia de jornada. A guarda de 11 horas encontrada pertence à permuta de turnos. Não identifiquei rubrica de indenização de interjornada nesse caminho de cálculo. `app/ponto/motor_calculo_v2.py:3463`, `app/ponto/portas/celula.py:1070`, `app/folha/export.py:455`
+
+Existe também uma divergência potencial com o calculador. Sem decisão publicada e com a pausa absorvida sem desconto, ele recebe 720 minutos trabalhados e zero de pausa efetivamente descontada. Sua regra histórica pode então calcular 180 minutos de intra indenizada e zero de HE, porque o limite passa a 720. `app/ponto/calculador/alimentacao.py:35`, `app/ponto/calculador/regras.py:823`, `app/ponto/calculador/regras.py:903`, `app/ponto/calculador/regras.py:921`
+
+São valores derivados por leitura, cuja confirmação executada permanece [nao verificado].
+
+### Existe pagamento errado hoje?
+
+A sonda fornecida, na janela de 21/09/2026 a 20/12/2026, informa:
+
+| Motor | Vínculos |
+|---|---:|
+| Motor12x36ComEscala | 646 |
+| MotorComercial | 315 |
+| MotorIntermitente | 11 |
+| MotorTurnoPartido e PartidoNoturno | 0 |
+
+**Colaboradores alcançados pelo mecanismo específico do Partido nessa janela = 0**, segundo o dado fornecido.
+
+Valores efetivamente pagos, exportados ou afetados fora da janela da sonda estão [nao verificado]. O precedente de novembro também ficou somente registrado pelo alcance zero. `app/docs/BACKLOG.md:2328`
+
+## 5. O que T4 protege e qual fixture usar?
+
+O contrato exercitado pelo T4 contém duas situações:
+
+- Quando existe decisão válida de intervalo, `he_publicada` deve conter a soma integral dos períodos normais do dia.
+- Quando nenhum período possui decisão, `he_publicada` deve ser `None`.
+
+O consumidor implementa essa distinção ao reunir os períodos normais e somar suas cinco rubricas de HE. `app/ponto/calculador/alimentacao.py:611`, `app/ponto/calculador/alimentacao.py:720`
+
+A asserção de dois períodos é importante porque obriga o teste a exercitar uma publicação composta. `app/ponto/tests/test_intervalo_identidade_f21d.py:370`
+
+A bateria já possui também um cenário de decisões mistas, que exige a contribuição de todos os períodos, inclusive daqueles sem decisão própria. `app/ponto/tests/test_intervalo_identidade_f21d.py:466`, `app/ponto/tests/test_intervalo_identidade_f21d.py:477`
+
+Quanto à produção observada:
+
+- `Motor12x36ComEscala` herda o cálculo que consome e grava a decisão.
+- `MotorComercial` consome essa decisão diretamente.
+- `MotorIntermitente` herda o cálculo do 12x36, inclusive a resposta de conservação destinada à família fora da fatia.
+
+`app/ponto/motor_calculo_v2.py:3350`, `app/ponto/motor_calculo_v2.py:3712`, `app/ponto/motor_calculo_v2.py:4030`, `app/ponto/motor_calculo_v2.py:4059`, `app/ponto/juiz_batida.py:1079`
+
+Uma decisão conservada pode ser insuficiente para autorizar a publicação financeira. A lista de períodos com decisão, porém, contém os períodos cujo campo `decisao_intervalo` foi preenchido. `app/ponto/calculador/alimentacao.py:59`, `app/ponto/calculador/alimentacao.py:134`
+
+Ocorrência real de dois períodos com `decisao_intervalo=None` entre os colaboradores da sonda está [nao verificado].
+
+### Fixture proposta
+
+Usar o Partido **sem célula**, caminho já suportado pela fixture compartilhada. `app/ponto/tests/test_intervalo_regressoes_f17.py:29`, `app/ponto/tests/test_intervalo_regressoes_f17.py:70`
+
+Em `test_intervalo_identidade_f21d.py`:
+
+1. Preparar com `sem_celula=True`.
+2. Conservar o vínculo partido, horários internos e quatro batidas originais.
+3. Suprimir a atualização do DNA e a emissão da ata nesse cenário.
+4. Em `conferir_publicacao`, alimentar `{}` quando `self.cel` for `None`.
+5. Conservar as asserções de dois períodos, ausência de FT, ausência de decisões e `he_publicada is None`.
+
+Os dois sítios da alteração seriam `app/ponto/tests/test_intervalo_identidade_f21d.py:376` e `app/ponto/tests/test_intervalo_identidade_f21d.py:423`.
+
+Essa fixture exercita a ramificação sem ata documentada pelo próprio pareador. Os parâmetros do Partido impedem a absorção por duração. `app/ponto/motor_calculo_v2.py:542`, `app/ponto/turnos.py:394`
+
+A passagem do teste após essa alteração permanece [nao verificado]. [nao verificado]
+
+## 6. Veredito e encaminhamento
+
+**Classificação recomendada: (b), defeito anterior documentado, com alcance zero na produção medida.** A origem está na combinação da absorção por `Xi` com o cálculo bruto do período partido. O registro específico do defeito financeiro já existe desde novembro. `app/ponto/turnos.py:1305`, `app/ponto/motor_calculo_v2.py:3417`, `app/docs/BACKLOG.md:2328`
+
+A classificação cronológica perante a BASE exata permanece [nao verificado]. O material disponível sustenta a anterioridade histórica do mecanismo e do relato do defeito.
+
+Para a conclusão desta obra, cabe também o encaminhamento descrito em **(a)** quanto à fixture, pois a família escolhida pelo T4 tem zero representantes na produção medida.
+
+| Arquivo | Encaminhamento |
+|---|---|
+| `app/ponto/tests/test_intervalo_identidade_f21d.py:423` | Corrigir a fixture conforme descrito, preservando integralmente a asserção. |
+| `app/docs/BACKLOG.md:2328` | Complementar o registro existente com o cenário 720/540, a nova sonda de zero colaboradores e a pergunta sobre a geometria do Partido. |
+| `app/ponto/turnos.py:1841` | Sítio da decisão de absorção a examinar após resposta da lei. |
+| `app/ponto/motor_calculo_v2.py:3417` | Sítio do defeito financeiro. Eventual alteração depende de aval explícito do Ronald. |
+| `app/ponto/calculador/alimentacao.py:720` | Manter o contrato de publicação integral de HE protegido pelo T4. |
+
+A pergunta ao Ronald fica delimitada:
+
+> Em turno partido com vão cadastrado superior a 120 minutos e `hii`/`hfi` acesos na ata, devem existir dois períodos independentes ou um período com pausa descontada?
+
+As duas respostas precisam preservar os 540 minutos efetivamente trabalhados neste exemplo. A determinação dos períodos ainda carece de corte específico. `app/escala/utils.py:2499`, `app/docs/BACKLOG.md:1267`, `app/docs/LEIS.md:126`
+
+**Execução:** somente leitura. Nenhum arquivo foi criado, editado ou apagado. Uma janela inicial de leitura excedeu as aproximadamente 120 linhas pedidas.
+
+## 20/12 16:41 · sessao 7244149ecc6d · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
+
+RESUMO: achado | proximo: continuar com a cura da asserção literal | onde: app/ponto/tests/test_tela_gestao_he_filtros.py:397
+
+## 1. Causa dos dois vermelhos
+
+| Volta | Causa |
+|---|---|
+| m6 | A asserção da linha 392 esperava “ainda não entregues”, enquanto a tela passou a dizer “ainda não pagas”. Diagnóstico sustentado pelo diff x_1 e pela localização da falha em x_2. | [nao verificado]
+| m7c | A linha 392 foi corrigida, mas a linha 397 continuou esperando “já foram entregues”. A tela diz “já foram pagas”. Falha confirmada pelo traceback de x_2 e por `app/templates/relatorios/index.html:129`. |
+
+**Mesma origem nas duas voltas.** A migração de K6 para K10 alterou o vocabulário do produto, e a atualização das asserções ficou incompleta. Os dois vermelhos apresentados têm causa textual. (`app/ponto/services/gestao_he.py:475–478`, `app/templates/relatorios/index.html:129–130`).
+
+O traceback completo de m6 está [nao verificado].
+
+### Conferência de todas as asserções até o fim do método
+
+Arquivo `app/ponto/tests/test_tela_gestao_he_filtros.py`.
+
+| Linha | Asserção | Conferência |
+|---|---|---|
+| 387 | Total de um dia sem decisão na Gestão de HE | Compatível com o retrato de 9 minutos preparado nas linhas 378–381. |
+| 389 | Link para Gestão de HE | Presente em `app/templates/relatorios/index.html:113`. |
+| 390 | Ausência de “no que já foi lavrado.” | Compatível com `app/templates/relatorios/index.html:130`. |
+| 392 | “nos retratos das competências ainda não pagas.” | Correspondência literal em `app/templates/relatorios/index.html:130`. |
+| 396 | Link para Gestão de HE após a segunda exportação | Presente em `app/templates/relatorios/index.html:113`. |
+| 397 | “As competências corrente e anterior já foram entregues.” | **Vermelho.** A linha 129 do template emprega “pagas”. |
+| 398 | Ausência de “Nenhum dia sem decisão” | Compatível. O ramo `todas_pagas` da linha 129 exclui o `elif` da linha 130. |
+
+**Terceira falha textual previsível: nenhuma.** A linha 398 é a última asserção do método e está coerente com o template. Sua aprovação em execução permanece [nao verificado]. (`app/ponto/tests/test_tela_gestao_he_filtros.py:398`, `app/templates/relatorios/index.html:129–130`).
+
+## 2. A frase nova diz a verdade?
+
+Sim, nos três casos, conforme o significado de pagamento estabelecido pelo K10.
+
+| Situação | K10 | Efeito sobre o card |
+|---|---|---|
+| TXT vigente | Paga, fonte `exportacao` | Competência excluída da leitura. |
+| Marca externa ativa | Paga, fonte `paga_fora_do_sistema` | Competência excluída da leitura. |
+| Nenhum dos dois | Ainda não paga | Competência elegível para leitura do retrato. |
+
+Fundamento em `app/folha/services/competencia_paga.py:52–69`, `app/ponto/services/he_pendente_lavrado.py:341–346` e `app/ponto/services/gestao_he.py:475–497`.
+
+A declaração de que ambas foram pagas exige empresas visíveis e ausência de competências elegíveis. Retrato ausente recebe aviso próprio. (`app/ponto/services/gestao_he.py:495–519`, `app/templates/relatorios/index.html:129–132`).
+
+Já existe teste que exercita pagamento externo, TXT vigente, ausência de pagamento, TXT revogado e desfazimento da marca, inclusive para a corrente e a anterior. (`app/folha/tests/test_consumidores_competencia_paga.py:44–59`, `:119–147`).
+
+### Lei viva
+
+- **L-002:** tela e contador devem ler a mesma autoridade. `app/docs/LEIS.md:60`.
+- **CORTE-LU2-06-PAGA:** a competência 10/2026 das empresas 2, 3 e 4, paga externamente, deve ser tratada como paga pelo sistema. `app/docs/CORTES.md:636`.
+- **COMPETENCIA-PAGA-UM-JUIZ:** paga significa exportação vigente **ou** marca de pagamento externo. A obra exige migração integral. `app/docs/BACKLOG.md:2546`.
+
+Consequentemente, as duas frases corretas são as que já estão na tela. A redação decorre da definição da lei, embora a lei não prescreva literalmente as frases do card. (`app/docs/BACKLOG.md:2546`, `app/templates/relatorios/index.html:129–130`).
+
+## 3. Censo dos resíduos
+
+### Asserção que ficaria vermelha
+
+Encontrei uma ocorrência da expectativa literal antiga ainda exigida por teste. [nao verificado]
+
+- `app/ponto/tests/test_tela_gestao_he_filtros.py:397`.
+
+### Terminologia antiga em testes relacionados [nao verificado]
+
+| Arquivo e linha | Resíduo |
+|---|---|
+| `app/ponto/tests/test_tela_gestao_he_filtros.py:373,391` | Nome do método e mensagem diagnóstica empregam “entregue”. |
+| `app/relatorios/tests/test_index_enxuto.py:109` | Nome antigo do teste. As asserções das linhas 114–119 já acompanham K10. |
+| `app/chamados/tests/test_atalho_he_na_central.py:130,137,182,186,301,305,401` | Nomenclatura de entrega nos cenários de seleção. |
+| `app/ponto/tests/test_retrato_he_competencia_anterior.py:2,7–8,25–36` | Descrição do universo ainda baseada em exportação. |
+| `app/ponto/tests/test_foto_x_vivo.py:2,6,9,50` | Descrição anterior à ampliação para pagamento externo. |
+| `app/ponto/tests/test_ponta_pequena_na_borda.py:7–15,83–112` | Documentação antiga de K6. A asserção da linha 107 já emprega `competencia paga`. |
+| `app/escala/tests/test_f3_beco1_folga_na_lista.py:9,162–173` | Descrição antiga do juiz e dos cenários. |
+
+Esses resíduos incluem nomes e mensagens diagnósticas de casos que efetivamente utilizam TXT. Sua presença, isoladamente, não demonstra uma nova falha de execução. (`app/chamados/tests/test_atalho_he_na_central.py:298–305`, `app/ponto/tests/test_retrato_he_competencia_anterior.py:25–36`).
+
+### Textos de produto e operação
+
+- `app/templates/relatorios/index.html:112,129–130` — terminologia corrigida.
+- `app/templates/chamados/painel_gestao.html:108–119` — utiliza os atalhos e números preparados pelo serviço, sem repetir a frase antiga.
+- `app/ponto/management/commands/lavrar_he_pendente.py:22` — ajuda do comando ainda descreve a anterior como “enquanto nao exportada”.
+- `app/ponto/management/commands/recusar_ponta_pequena.py:34,55` — mesma descrição antiga.
+- `app/chamados/services/vigia_fio.py:487–488` e `app/escala/services/cadastro_realidade.py:122` — comentários desatualizados sobre a seleção das competências.
+- `app/ponto/management/commands/marcar_abandono_provisorio.py:100–101,122` — conta competências pagas pelo K10, mas imprime “competencia entregue”. A expectativa correspondente permanece em `app/ponto/tests/test_abandono_nucleo.py:114`.
+- `app/chamados/views_cobrar.py:95,109–114` — a prévia exclui pagamentos externos pelo consumidor K10, mas a resposta JSON omite a contagem específica `paga_fora`, produzida em `app/chamados/services/cobranca_folha.py:68–70`. Seu impacto visual está [nao verificado].
+
+As referências a exportação em `app/templates/ponto/gestao_he_periodo_previa.html:31–35` e `app/templates/escala/plano_folgas.html:169–170` correspondem a consultas específicas sobre exportação e guarda. Suas fontes são `app/ponto/services/fechamento.py:1894–1916` e `app/escala/folgas.py:745–755`.
+
+Nenhuma outra ocorrência literal da frase antiga ou de `todas_entregues` foi localizada nos templates e JS pesquisados. Exaustividade semântica para textos com outras formulações em toda a cópia [nao verificado].
+
+## 4. Decisão do LAÇO
+
+**DECIDIDO PELA LEI L-001/L-002/L-110: continuar com a cura do teste | contestável.** (`app/docs/LEIS.md:59–60,138`, `CLAUDE.md:212–219`).
+
+### Alteração exata proposta
+
+`app/ponto/tests/test_tela_gestao_he_filtros.py:397`
+
+```diff
+-        self.assertContains(relatorios, 'As competências corrente e anterior já foram entregues.')
++        self.assertContains(relatorios, 'As competências corrente e anterior já foram pagas.')
+```
+
+A asserção continua exigindo a frase completa, inclusive a identificação de ambas as competências. A verificação negativa da linha 398 continua exigindo a ausência da mensagem de zero pendências. (`app/ponto/tests/test_tela_gestao_he_filtros.py:397–398`).
+
+A redução de escopo contrariaria a migração integral estabelecida no `app/docs/BACKLOG.md:2546`. O redesenho carece de defeito demonstrado nos dois vermelhos fornecidos, pois a seleção já consulta K10. (`app/ponto/services/gestao_he.py:475–478`).
+
+**Quanto afeta:** a fixture reproduz uma empresa, um colaborador e nove minutos. (`app/ponto/tests/test_tela_gestao_he_filtros.py:378–385`). O impacto real em colaboradores e minutos por competência, exigido pelo corte LACO-MEDE-IMPACTO, permanece [nao verificado]. (`app/docs/CORTES.md:736`).
+
+**Próximo passo:** corrigir a linha 397, executar o método inteiro e, após aprovação, repetir a suíte. O verde efetivo deverá ser comprovado pela execução. (`CLAUDE.md:212–219`). [nao verificado]
+
+Leitura concluída sem alteração de arquivos. Suíte posterior à cura e estado de produção [nao verificado]. [nao verificado]
 
 ## 20/12 16:36 · sessao 14b333c7a67b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -915,122 +1217,4 @@ O geofence decide pelo posto e raio antes da trava de Colaborador, com esses val
 
 A ocorrência simultânea em produção e o impacto financeiro permanecem [nao verificado].
 
-## 20/12 16:23 · sessao 8cc5634875e4 · - · - · origem=Ronald (tmux)
-
-Relato de `cartorio.py` enviado ao agente principal, com referências, portas identificadas, ordens condicionais de trava e lacunas. Consumi os três comandos atribuídos.
-
-A releitura de células está comprovada sob a trava do colaborador, mas o objeto `Colaborador` recebido permanece em uso (`app/ponto/services/cartorio.py:1054`, `1096-1122`, `2211`). A proteção contra inversão Empresa → Colaborador existe na lavra unitária (`app/ponto/services/cartorio.py:2444-2470`, `2528-2532`). A abrangência dessa proteção nos chamadores com `reler_lote=False` permanece [nao verificado].
-
-## 20/12 16:08 · sessao 2f4d987ca152 · MAPA-TRAVAS · leitura · origem=Code
-
-RESUMO: achado | proximo: consolidar as ordens das seis partes e cruzar os bloqueios por porta | onde: app/folha/views.py:145-157, app/pautas/services.py:295-395, app/colaboradores/fcm.py:50-62
-
-# MAPA-TRAVAS — Leitura de folha
-
-**Hash informado:** `4c2c73a300a90d77f6fb5e2a9665cf974fbfa660`. A identificação independente pelo Git ficou [nao verificado], pois a cópia não contém repositório Git.
-
-## 1. Inventário de escritores
-
-A leitura encontrou três ordens relevantes:
-
-- **Empresa → FechamentoMensal**, na exportação. `app/folha/views.py:157,243`.
-- **Pauta → ContadorPauta**, no pré-fechamento. `app/pautas/services.py:295,390-395`.
-- **Colaborador → Holerite**, condicionalmente, quando o envio de uma notificação encontra um token FCM inválido. `app/colaboradores/services/colaborador.py:164-174`, `app/holerite/servicos.py:110-129`.
-
-### Convenções
-
-- `C` = Colaborador. `E` = Empresa.
-- `SFU` = `select_for_update`.
-- `NK` = `select_for_update(no_key=True)`.
-- As referências iniciadas por `folha/`, `ponto/`, `holerite/` e demais apps são relativas a `app/`.
-- As FKs identificadas pelo modelo estão assinaladas na sequência. O momento exato e a ordem física da aquisição das respectivas travas pelo PostgreSQL em produção permanecem [nao verificado].
-
-### 1.1. Exportação, lavra e medição
-
-| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda | Cron ou pessoa |
-|---|---|---|---|---|---|---|
-| `gerar_dominio_txt` | E NK (`folha/export.py:612`) → eventual MetricaSnapshot do pedido SFU (`folha/porta_export.py:1056`) → FechamentoMensal UPDATE em lote (`folha/views.py:243`, `ponto/services/fechamento.py:1627-1630`) → ExportacaoDominio INSERT, FK E (`folha/models.py:77,182`) | `folha/views.py:126,173` | **Parcial.** E carregada antes (`:145`). Colaboradores e fechamentos consultados depois da trava E (`:204-210`), sem trava individual C | Disparo de job por `on_commit` (`folha/porta_export.py:1461`). Auditoria dentro da transação (`folha/views.py:245,291`) | Carimbo verde, integração, estado aberto e layout (`folha/views.py:158-170,239,279`) | Pessoa |
-| `regerar_txt_dominio --aplicar` | E NK (`folha/export.py:612`) → ExportacaoDominio INSERT, FK E → ExportacaoDominio anterior UPDATE, FK para substituto (`folha/management/commands/regerar_txt_dominio.py:67,123,127`, `folha/models.py:77,94,162,182`) | Comando `:65` | **Parcial.** Relê E em `:68`. Monta TXT sem trava C (`:90`) | Arquivos anterior e novo escritos dentro da transação (`:82-84,103-105`) | Usuário, motivo, identidade do TXT vigente e layout (`:53-59,90-115`) | Pessoa, comando |
-| `lavrar_retrato_folha --apply` | RetratoFolha `update_or_create`, FK E (`folha/management/commands/lavrar_retrato_folha.py:77`, `folha/models.py:343`) | ORM implícito. Limites físicos [nao verificado] | **Não.** Montagem em `:65`, escrita em `:77` | Saída do comando (`:69-71`) | `--apply` (`:72`) | Cron encadeado (`config/crons.py:1774-1776`), também manual |
-| `selo_leitores_no_mesmo_numero` | Advisory de sessão por schema/competência/E (`folha/porta_export.py:949-1002`) → MetricaSnapshot pedido SFU (`:1056,1131`), commit dessa fase → medição → E NK condicional → MetricaSnapshot retrato HE SFU, ou advisory transacional se ausente → MetricaSnapshot pedido SFU → carimbo `update_or_create` → UPDATE pedido (`relatorios/management/commands/selo_leitores_no_mesmo_numero.py:43-60,198-201,254-257`, `ponto/services/he_pendente_lavrado.py:275-282`, `folha/porta_export.py:1270,795,1068`) | Atomics da porta e atomic final do comando `:255` | **Parcial.** Resultado medido antes da trava E (`:254-257`). Relavra HE relendo decisões sob trava do retrato (`ponto/services/he_pendente_lavrado.py:287-310`) | Log de recusa (`folha/porta_export.py:1282`, `core/recusa_critica.py:70-84`) | Advisory, estado/tentativa e competência entregue (`folha/porta_export.py:1056-1059,1270-1271`, comando `:44`) | Cron (`config/crons.py:1933`), manual ou filho do clique |
-| Serviço `travar_entrega` | E NK (`folha/export.py:611-614`) | Requer atomic do chamador (`:599-611`) | **Não.** Consulta a linha para travá-la (`:612-614`) | Sentinela na conexão (`:618`) | `exigir_entrega_travada` verifica aquisição e precedência quando solicitada (`:650-666`) | Serviço |
-| Serviço `abrir_a_porta` | MetricaSnapshot pedido, via vigilância ou criação (`folha/porta_export.py:1448-1461,1056,1109`) | Atomics dos serviços chamados | **Parcial.** Estado do pedido conferido sob trava (`:1056-1059`) | `on_commit` (`:1461`) → subprocesso (`:1490-1494`) | Estado/tentativa | Clique |
-| Serviço `pedir` | MetricaSnapshot INSERT ou mudança de estado com SFU e UPDATE (`folha/porta_export.py:1108-1110,1056-1068`) | `:1108,1055` | **Sim**, para o estado do pedido. Cadastro [nao verificado] | Disparo pelo chamador (`:1461`) | Estado/UUID (`:1056-1059`) | Serviço |
-| Serviço `assumir` | Advisory mantido pelo chamador → MetricaSnapshot pedido SFU, ou cunhagem da linha (`folha/porta_export.py:1206-1236,1131,1157-1193`) | `:1055,1157` | **Sim**, para o pedido (`:1140,1056-1059`) | Log nas recusas (`:1082`) | Tentativa, estado e exclusão da medição concorrente (`:1206-1236`) | Job |
-| Serviço `concluir` | MetricaSnapshot pedido SFU → MetricaSnapshot carimbo `update_or_create` → UPDATE pedido (`folha/porta_export.py:1270-1277,795,1068`) | `:1269` | **Parcial.** Confere tentativa atual. Resultado já medido (`:1257-1277`) | Log de recusa (`:1282`) | Estado/tentativa (`:1270-1271`) | Job |
-| Serviço `lavrar` | MetricaSnapshot carimbo `update_or_create` (`folha/porta_export.py:784-819`) | Chamador ou ORM | **Não.** Recebe resultado `r` (`:784`) | [nao verificado] | Dados da tentativa recebida (`:784-819`) | Serviço |
-| Serviço `encerrar` | MetricaSnapshot pedido SFU → UPDATE (`folha/porta_export.py:1285-1289,1056-1068`) | `:1055` | **Sim**, estado do pedido | Log de recusa (`:1082`) | Estado/tentativa (`:1056-1059`) | Job |
-| Serviço `vigiar` | MetricaSnapshot pedido SFU → UPDATE condicional (`folha/porta_export.py:1333-1340,1056-1068`) | `:1055` | **Parcial.** Estado conferido na escrita. Diagnóstico de vida anterior (`:1313-1340`) | Log (`:1082`) | Estado/tentativa | Job ou clique |
-| Serviço `vigiar_abertos` | MetricaSnapshot pedidos, um por mudança de estado (`folha/porta_export.py:1341-1353,1056-1068`) | `:1055`, por mudança | **Parcial.** Confirma estado de cada pedido | Log (`:1082`) | Estado/tentativa | Job |
-| Serviço `falhar_ao_assumir` | MetricaSnapshot pedido ou tentativa própria, conforme caminho (`folha/porta_export.py:1292-1311,1183-1193`) | `:1055,1157` | **Parcial** | Recusa/log (`:1073-1082`) | Estado/tentativa | Job |
-| `ExportacaoDominio.registrar` | ExportacaoDominio INSERT, FK E e usuário (`folha/models.py:77,81,182`) | Do chamador | **Não.** Recebe conteúdo montado (`:174-187`) | [nao verificado] | Hash do conteúdo (`:176-187`) | Serviço público |
-| `ExportacaoDominio.invalidar` | ExportacaoDominio UPDATE e FK para substituto (`folha/models.py:94-96,162`) | Do chamador | **Não.** Instância anterior (`:162`) | Auditoria síncrona (`:163`) | [nao verificado] guarda de trava | Serviço público |
-
-**Observação importante:** MetricaSnapshot possui `escopo_id` inteiro. Sua escrita não prova aquisição de uma FK para Empresa. `inteligencia/models.py:89,104`.
-
-### 1.2. Pré-fechamento e recálculo
-
-| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda | Cron ou pessoa |
-|---|---|---|---|---|---|---|
-| `pre_fechamento --apply` | Quando encerra: Pauta UPDATE (`pautas/services.py:295`) → ContadorPauta `get_or_create`/UPDATE (`:390-395`). Quando cria: Pauta INSERT (`:203-207`) → ContadorPauta (`:390-395`). Cada pauta em transação distinta. Âncora de competência textual (`pautas/models.py:84-88`) | `pautas/services.py:278` para encerrar, `:175` para criar | **Não.** Empresa, bloqueios e gavetas lidos previamente (`folha/management/commands/pre_fechamento.py:45-60,94-112`) | LogAuditoria síncrono dentro do atomic, antes do contador (`pautas/services.py:209,298,407-411`, `core/observ.py:139-152`) | `--apply`, existência de pauta do dia, autor, estado da pauta (`folha/management/commands/pre_fechamento.py:62-66,94-112`, `pautas/services.py:292`) | Cron 05:35 (`config/crons.py:447`) |
-| `simular_folha --recalcular` | Na competência guardada: E NK → C NK (`ponto/services/fechamento.py:1127,1132`, `chamados/models.py:3304`). Depois FechamentoMensal SFU/get_or_create ou get_or_create comum→ SAVE/UPDATE (`ponto/services/fechamento.py:1192-1200,1385,1405`), FK C (`ponto/models.py:410-412`) → DiaPago DELETE/INSERT, FK C (`ponto/services/dia_pago.py:393-395`, `ponto/models.py:320`). Condicionalmente Pauta cabeça INSERT → ContadorPauta → filhas INSERT, FK cabeça (`chamados/services/passivo_validado.py:257-263`, `pautas/services.py:203-211,390-395`) | Por colaborador (`ponto/services/fechamento.py:1104-1105`) | **Parcial.** Relê `empresa_id` no ramo guardado (`:1133-1138`). Cadastro, células, vínculos e cálculo anteriores (`:840-880,991-994`). Faltas consultadas no atomic (`:1160`) | Pauta e auditoria síncronas (`:1548`, `pautas/services.py:209`) | Banco de ensaio (`folha/management/commands/simular_folha.py:109-111`, `ponto/registro_batida.py:473-485`). Guarda de entrega da competência 09/2026 (`ponto/services/fechamento.py:39,1111-1138`) | Pessoa/script de ensaio |
-| Serviço `instantaneo(recalcular=True)` | Mesma sequência do recálculo acima (`folha/management/commands/simular_folha.py:94-123`) | Por colaborador (`ponto/services/fechamento.py:1104-1105`) | **Parcial**, conforme ramo | Mesmas chamadas do recálculo (`ponto/services/fechamento.py:1548`) | Restrição a ensaio (`folha/management/commands/simular_folha.py:109-111`) | Serviço público |
-
-Na competência diferente da guardada, a sequência do recálculo começa pelo FechamentoMensal, sem a aquisição explícita E → C daquele ramo. `ponto/services/fechamento.py:39,1106-1138,1192-1200`.
-
-### 1.3. Cadastro utilizado pela folha e PDFs
-
-| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda | Cron ou pessoa |
-|---|---|---|---|---|---|---|
-| `lista_rubricas` POST | RubricaDominio `update_or_create` ou DELETE, FK E opcional na criação (`folha/views.py:33-60`, `folha/rubricas.py:27-39`, `folha/models.py:50-61`) | ORM implícito na vinculação | **Não.** E e catálogo lidos antes (`folha/views.py:43-44`, `folha/rubricas.py:23-26`) | Resposta HTTP | Permissão e campos obrigatórios (`folha/views.py:36`, `folha/rubricas.py:20-22`) | Pessoa |
-| Serviço `vincular_evento` | RubricaDominio `update_or_create`, FKs E e catálogo (`folha/rubricas.py:27-31`, `folha/models.py:50-61`) | ORM implícito | **Não** (`folha/rubricas.py:23-26`) | [nao verificado] | Evento e código obrigatórios (`:20-22`) | Serviço |
-| Serviço `desvincular_evento` | RubricaDominio DELETE (`folha/rubricas.py:35-40`). Trava do pai [nao verificado] | Sem atomic explícito | **Não** | [nao verificado] | [nao verificado] guarda de trava | Serviço |
-| `nova_integracao` | EmpresaIntegracao INSERT, FK E (`folha/views.py:502-520`, `folha/services/integracao.py:17-18`, `folha/models.py:233`) | Sem atomic explícito | **Não** | Resposta HTTP | Campos obrigatórios e duplicidade (`folha/views.py:513-517`) | Pessoa |
-| `editar_integracao` | EmpresaIntegracao UPDATE (`folha/services/integracao.py:21-25`) | Sem atomic explícito | **Não.** Instância anterior (`folha/views.py:528`) | Resposta HTTP | Permissão (`:524`) | Pessoa |
-| `excluir_integracao` | EmpresaIntegracao DELETE (`folha/services/integracao.py:28-29`) | Sem atomic explícito | **Não.** Instância anterior (`folha/views.py:542`) | Resposta HTTP | Permissão (`:538`) | Pessoa |
-| Serviço `integracao.criar` | EmpresaIntegracao INSERT, FK E (`folha/services/integracao.py:10-18`, `folha/models.py:233`) | Sem atomic explícito | **Não** | [nao verificado] | Duplicidade (`:14`) | Serviço |
-| Serviço `integracao.atualizar` | EmpresaIntegracao SAVE (`folha/services/integracao.py:21-25`) | Sem atomic explícito | **Não** | [nao verificado] | [nao verificado] guarda de trava | Serviço |
-| Serviço `integracao.excluir` | EmpresaIntegracao DELETE (`folha/services/integracao.py:28-29`) | Sem atomic explícito | **Não** | [nao verificado] | [nao verificado] guarda de trava | Serviço |
-| `importar_catalogo_rubricas` | RubricaCatalogo `get_or_create`, modelo sem FK E (`folha/catalogo_rubricas.py:39-43`, `folha/models.py:261-281`) | ORM implícito | **Não se aplica** a C/E | [nao verificado] | Identidade do catálogo (`folha/catalogo_rubricas.py:39-43`) | Comando |
-| `views_rescisao.pdf` POST | RegistroPDFAuditavel INSERT (`relatorios/pdf_base.py:92-104`). Identificação C por inteiro (`relatorios/models.py:45-50`) | [nao verificado] | **Não.** C, E e período lidos antes (`folha/views_rescisao.py:90-102`, `folha/services/rescisao.py:12-16`) | Geração síncrona do PDF (`relatorios/services.py:101-115`) | Data e ação (`folha/views_rescisao.py:88-98`) | Pessoa |
-
-### 1.4. Holerite
-
-O aplicativo `holerite/` tem rota própria em `config/urls.py:33`, imediatamente antes de `folha/` em `:34`. Incluído nesta parte porque o escopo o nomeou expressamente.
-
-**Achado relevante:** a cadeia de notificação pode escrever diretamente Colaborador durante uma operação de holerite.
-
-A cadeia é `holerite/servicos.py:24-45` → `chamados/fcm_utils.py:83-105,30-45` → `colaboradores/fcm.py:33-67` → `colaboradores/services/colaborador.py:164-174`.
-
-| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda | Cron ou pessoa |
-|---|---|---|---|---|---|---|
-| `validar_e_enviar` view | Envio pequeno: eventual C UPDATE por token inválido → Holerite UPDATE (`holerite/servicos.py:110-129`, `colaboradores/services/colaborador.py:164-174`). Envio grande: EnvioHolerite INSERT, FK E → UPDATE Envio (`holerite/views.py:637-644`, `holerite/models.py:244-245`) | Serviço `holerite/servicos.py:144-156` no envio pequeno | **Não.** Seleção dos destinatários anterior (`holerite/views.py:552-582`) | FCM/WebPush síncronos no atomic pequeno. Popen no grande (`holerite/servicos.py:37-41`, `holerite/views.py:652-677`) | Estado, autorização e corte quantitativo (`holerite/views.py:604-644`) | Pessoa, DP |
-| Serviço `validar_e_enviar` | Em cada destinatário: eventual C UPDATE → Holerite UPDATE. Mantém aquisições anteriores até o fim do lote (`holerite/servicos.py:110-129,144-156`) | `:144` | **Não** | FCM/WebPush dentro (`:37-41`) | Estado do holerite (`:92-109`) | Serviço |
-| Serviço `enviar` | Eventual C UPDATE → Holerite UPDATE (`holerite/servicos.py:110-129`, `colaboradores/services/colaborador.py:164-174`) | Sem atomic próprio (`holerite/servicos.py:76-142`) | **Não** | Push síncrono (`:37-45`) | Aviso, visto e intervalo de reenvio (`:92-109`) | Serviço |
-| `reenviar_filtro` | Mesma sequência condicional C → Holerite. No lote grande, EnvioHolerite INSERT/FK E (`holerite/views.py:733-747,637-644`) | Sem atomic próprio de `enviar` (`holerite/servicos.py:76-142`) | **Não** | Push ou Popen (`holerite/views.py:652-677,733-747`) | Visto e intervalo (`holerite/servicos.py:103-109`) | Pessoa |
-| `enviar_holerites_em_lote` | EnvioHolerite UPDATE → updates de progresso → eventual C UPDATE → Holerite UPDATE → EnvioHolerite UPDATE final (`holerite/management/commands/enviar_holerites_em_lote.py:42-81`) | Sem atomic global explícito | **Não** | Push síncrono (`:42-81`) | Estado do envio (`:47-50`) | Job disparado pelo DP (`config/crons.py:1492`) |
-| `avisar_lote` | Eventual C UPDATE → Holerite UPDATE → LoteHolerite UPDATE (`holerite/views.py:1760-1777`) | Sem atomic explícito | **Não** | FCM síncrono (`:1763-1764`) | `avisado_em`/`forcar` (`:1754-1756`) | Pessoa |
-| `lembrar_holerites --apply` | Eventual C UPDATE → Holerite UPDATE (`holerite/management/commands/lembrar_holerites.py:74-104`) | Sem atomic explícito | **Não** | Push síncrono (`:94`) | Dias, teto, assinatura e token (`:74-85`) | Manual até definição de horário (`config/crons.py:1495`) |
-| `upload_holerite` | Holerite antigo DELETE, com relação de assinatura → Holerite INSERT, FKs C e E folha (`holerite/views.py:1190-1202`, `holerite/models.py:104-106,119-123,193-195`) | Sem atomic explícito de conjunto | **Não.** C e E lidos em `holerite/views.py:1166` | Arquivo e trilha síncronos (`:1184-1202`) | Disputa, autorização e existência de ciência (`:1143-1146,1173-1182`) | Pessoa |
-| `upload_lote_v2` | LoteHolerite INSERT, FK E, ou UPDATE → UPDATE PID (`holerite/views.py:1707-1732`, `holerite/models.py:12-15`) | Sem atomic explícito | **Não** | Popen (`holerite/views.py:1638-1670,1731`) | Estado publicado (`:1704-1706`) | Pessoa |
-| `processar_lote_holerite` | Lote SFU → UPDATE e commit → motor de publicação → Lote SFU → UPDATE final (`holerite/management/commands/processar_lote_holerite.py:53-69,91-94,124-147`) | `:53,124`, mais atomic do motor | **Parcial.** Estado do lote relido sob trava. Cadastro C/E anterior ao motor | Progresso fora (`:71-83`), evento após (`:149`) | Estado e PID (`:55-62`) | Job DP (`config/crons.py:1490`) |
-| Serviço `motor.processar`, publicação | Lote INSERT/UPDATE, FK E → Holerite UPDATE de anexo → Holerite INSERT, FKs C/E/Lote → Lote UPDATE (`holerite/motor.py:424-433,469-485,503-511`, `holerite/models.py:12-15,104-106,119-123,171-173`) | `holerite/motor.py:409` | **Parcial.** Mapa CNPJ relido sem trava (`:451`). Casamento de C anterior (`:334`) | Arquivos dentro da transação (`:405-409,481,507`) | Ciência (`:440-448`) | Serviço/job |
-| `backfill_empresa_folha --apply` | Holerite UPDATE, FK E (`holerite/management/commands/backfill_empresa_folha.py:56-57`, `holerite/models.py:119-123`) | Por holerite (`:55`) | **Não** (`:34-49`) | Trilha dentro (`:58-60`) | Empresa folha inicialmente nula (`:35`) | Manual (`config/crons.py:1494`) |
-| `ver_holerite` | Holerite UPDATE de visto (`holerite/views.py:1296,1325-1357`) | Sem atomic explícito | **Não** | Entrega do documento (`:1325-1357`) | Titularidade e visto condicional (`:1296,1325-1357`) | Pessoa |
-| `api_holerite_download` | Holerite UPDATE de visto (`api/views.py:1196,1225-1235`, `holerite/views.py:1296`) | Sem atomic explícito identificado | **Não** | Entrega do documento | Titularidade/entrega (`api/views.py:1196-1235`) | Pessoa, API |
-| `confirmar_ciencia` | AssinaturaHolerite `get_or_create`, FK Holerite (`holerite/views.py:1508-1550`, `holerite/models.py:193-195`) | ORM implícito | **Não** | [nao verificado] | Titularidade, entrega e idempotência (`:1508-1550`) | Pessoa |
-| `api_holerite_ciencia` | AssinaturaHolerite `get_or_create`, FK Holerite (`api/views.py:1239-1292`, `holerite/models.py:193-195`) | ORM implícito | **Não** | [nao verificado] | Titularidade, entrega e idempotência (`api/views.py:1239-1292`) | Pessoa, API |
-| `estado_envio` | EnvioHolerite UPDATE quando detectado job morto (`holerite/views.py:689,723-728`) | Sem atomic explícito identificado | **Não** | Resposta HTTP | Estado do job (`:723-728`) | Pessoa, polling |
-| `estado_lote` | LoteHolerite UPDATE quando detectado job morto (`holerite/views.py:1609,1627-1633`) | Sem atomic explícito identificado | **Não** | Resposta HTTP | Estado do job (`:1627-1633`) | Pessoa, polling |
-
-## 2. Pares de portas com ordem invertida
-
-**Nenhum par com inversão inequívoca entre duas entidades-alvo foi comprovado nesta parte.** Os pares que merecem cruzamento com as demais partes são os seguintes.
-
-| Par | Sequência da primeira | Sequência da segunda | Conclusão e alcance simultâneo |
-|---|---|---|---|
-| Exportação × job de medição | E → MetricaSnapshot pedido (`folha/views.py:157-158`, `folha/porta_export.py:1056`) | MetricaSnapshot pedido, commit → E → retrato HE → pedido → carimbo (`relatorios/management/commands/selo_leitores_no_mesmo_numero.py:43-60,254-257`) | A primeira aquisição do pedido pelo job termina antes da aquisição de E. Inversão E/MetricaSnapshot não demonstrada. Ambas possuem entrada configurada no código.
-
-[truncado em 20000 de 34890 caracteres]
-
-_5772 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5774 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
