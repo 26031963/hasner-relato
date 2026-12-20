@@ -1,7 +1,270 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 15:45** · publicado em **20/12/2026 15:45** (UTC-3)
+> Ultima resposta processada: **20/12/2026 15:46** · publicado em **20/12/2026 15:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 15:46 · sessao e4f7fc86066a · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+RESUMO: achado 0 | proximo: Code executar RED-CERTO e Opus verificar | onde: app/folha/tests/test_consumidores_competencia_paga.py:712
+
+## 1. Entrega D1–D7
+
+A construção da m7 está na cópia, sobre a base `33b432fead46989f3e0f8d008cc56bdd522f7cf3`. A certificação funcional permanece [nao verificado].
+
+| Decisão | Implementação |
+|---|---|
+| D1 | Cada célula conserva a empresa esperada. A carga confere existência, filiação e situação ativa por célula. `app/escala/services/cadastro_realidade.py:548–560` |
+| D2 | Empresa travada e relida, candidatos travados em ordem crescente, donos relidos e predicado executado novamente com os donos elegíveis. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104–131` |
+| D3 | Reatador conserva a origem das perguntas, adquire Empresa → Colaborador → Chamado e reconfirma cadastro, fila, dia e pergunta no beco aberto. `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:70–137` |
+| D4 | Asserção atualizada para “nos retratos das competências ainda não pagas.” A busca encontrou a frase correta no card e no teste. `app/templates/relatorios/index.html:130`, `app/ponto/tests/test_tela_gestao_he_filtros.py:392` |
+| D5 | As três escritas possuem releitura protegida, conforme a tabela abaixo. |
+| D6 | Alterações produtivas concentradas nos três arquivos autorizados. `app/escala/services/cadastro_realidade.py:501`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:124`, `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:112` |
+| D7 | Seis arquivos de testes tiveram seus dublês adequados. A comparação por AST confirmou a preservação das asserções existentes, com a alteração textual expressamente solicitada em D4. | [nao verificado]
+
+### D5 — Cadastro protegido por escrita
+
+| Escrita | Releitura sob trava | Local da escrita |
+|---|---|---|
+| Cabeça da pauta | Empresa em `:107`, colaboradores em `:128`, beco definitivo em `:131` | `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:162` |
+| Filhas da pauta | As mesmas travas do atomic iniciado em `:104` | `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:167` |
+| Reatar ao limbo | Empresa e colaborador em `:115–117`, fila em `:118`, beco aberto em `:128–131` | `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:137` |
+
+O manifesto da reata continua sendo gravado antes da primeira escrita. `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:102`
+
+O reatador distingue a mudança de cadastro da saída do dia ou pergunta do beco aberto. `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:124–135`
+
+## 2. LEI-AKITA e consumidores
+
+- Origem comum em `app/escala/services/cadastro_realidade.py:501`.
+- Pauta DP pela entrada `dias_folga_nao_definida_sem_porta`. `app/escala/services/cadastro_realidade.py:492`.
+- Admin e reatador pela entrada `_folga_nao_definida_sem_porta`. `app/escala/services/cadastro_realidade.py:626`, `:1118`, `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:54`.
+- Autoridades reutilizadas, `donos_relidos_sob_a_trava` e K10. `app/chamados/services/trava_do_colaborador.py:103`, `app/folha/services/competencia_paga.py:23`.
+- K10 é consultado também para a competência corrente da lista aberta, pois o universo do cron inclui a corrente mesmo quando paga. `app/ponto/services/he_pendente_lavrado.py:341–346`, `app/escala/services/cadastro_realidade.py:649`.
+- A carga continua em lote, com consultas por janela e conjunto de colaboradores. `app/escala/services/cadastro_realidade.py:539–587`.
+
+**Juízes novos: 0.** Resultado do selo F5 de consultas constantes (`app/escala/tests/test_f3_beco1_folga_na_lista.py:404`) [nao verificado].
+
+## 3. RED-CERTO — testemunhas entregues
+
+Todos os casos estão em `PautaFolgaCadastroConcorrenteTest`. Os motivos abaixo são os REDs esperados pela leitura estática. Execução sobre a base e sobre a cura [nao verificado].
+
+| Teste | Motivo esperado do RED sobre a base | [nao verificado]
+|---|---|
+| T6d — transferência entre células e colaboradores | A base pode criar a pauta de A após carregar C em B. Exige zero cabeças, filhas e arquivos de reversão. `app/folha/tests/test_consumidores_competencia_paga.py:706–722` |
+| T6e — controle B/novembro pago | Controle positivo. Exige a cabeça e a filha na competência correta de B e ambas as travas ausentes no dry. Esperado verde também na base. `app/folha/tests/test_consumidores_competencia_paga.py:724–742` |
+| T6f — transferência após releitura | A base permite ao escritor obter C. A testemunha exige o PID do escritor bloqueado pelo consumidor antes da cabeça e da filha. `app/folha/tests/test_consumidores_competencia_paga.py:744–794` |
+| T6f — releitura definitiva | A lista inicial fica obsoleta quando a fixture perde o protesto entre a seleção e a trava. Exige ausência de pauta. `app/folha/tests/test_consumidores_competencia_paga.py:796–815` |
+| T6g — transferência | A seleção anterior permite tentar a reata. Exige destino original e motivo de cadastro alterado. `app/folha/tests/test_consumidores_competencia_paga.py:843` |
+| T6g — pagamento da anterior | Exige destino original e contagem de saída do beco aberto após a marca. `app/folha/tests/test_consumidores_competencia_paga.py:849` |
+| T6g — pagamento da corrente | Exercita a competência corrente mantida pelo universo do cron. Exige o mesmo descarte após pagamento. `app/folha/tests/test_consumidores_competencia_paga.py:854` |
+| T6h — lista do admin | A base carrega C pela PK depois da transferência. Exige sua exclusão da lista da antiga empresa. `app/folha/tests/test_consumidores_competencia_paga.py:860` |
+| T6h — lote multiempresa | Exige a comparação com a empresa da própria célula, mesmo quando B também integra o lote. `app/folha/tests/test_consumidores_competencia_paga.py:878` |
+| T6h — inativação | Exige a exclusão do colaborador afastado antes da alimentação das portas. `app/folha/tests/test_consumidores_competencia_paga.py:896` |
+
+A intercalação de T6d acontece após a materialização do `QuerySet` de células, usando o escritor cadastral real em outra conexão. `app/folha/tests/test_consumidores_competencia_paga.py:62–78`, `:665–704`.
+
+Em T6h, outubro de A é inicialmente confirmado fora da lista aberta e depois reaberto para produzir a intercalação pelo leitor real do admin. A competência paga já ficaria excluída da seleção inicial desse leitor. `app/folha/tests/test_consumidores_competencia_paga.py:864–875`.
+
+## 4. Censo dos dublês
+
+### Adequados
+
+| Arquivo | Mudança |
+|---|---|
+| `app/chamados/tests/test_e3_r3_c11_sem_banco.py:235–249` | Empresa, situação, dono do pai e releitura protegida. |
+| `app/chamados/tests/test_e3_r3_c6_sem_banco.py:295`, `:375–376` | Filiação e situação do colaborador e origem empresarial das assinaturas. |
+| `app/chamados/tests/test_e3_r3_c5_sem_banco.py:159` | Filiação e situação. |
+| `app/chamados/tests/test_e3_degrau_dono_e_porta.py:507` | Filiação e situação. |
+| `app/chamados/tests/test_e3_volta7_sem_banco.py:36–37` | Adequação local do colaborador fornecido pelo apoio. |
+| `app/folha/tests/test_os6_fio_unico_sem_banco.py:21` | Filiação e situação. |
+
+No C11, permanecem `agora.call_count == 1`, duas consultas da fila e as asserções do mesmo instante. `app/chamados/tests/test_e3_r3_c11_sem_banco.py:254–257`.
+
+### Outros encontrados por grep
+
+Os seguintes substituem `colabs_nunca_bateu`, cujo corpo fica fora de D1. Sem quebra prevista estaticamente:
+
+- `app/chamados/tests/test_e3_r3_c4_sem_banco.py:158`
+- `app/chamados/tests/test_e3_r3_c14_sem_banco.py:394`
+- `app/chamados/tests/test_e3_r3_c15_sem_banco.py:86`
+- `app/chamados/tests/test_e3_r3_c16_sem_banco.py:72`
+- `app/chamados/tests/test_e3_r3_c17_sem_banco.py:74`
+- `app/chamados/tests/test_e4a2_c5_memoria.py:83`
+- `app/chamados/tests/test_e4a2_matriz_memoria.py:172`
+- `app/chamados/tests/test_e3_r3_c5_sem_banco.py:105`, `:248`
+- `app/chamados/tests/test_e3_r3_c6_sem_banco.py:258`
+
+As referências à projeção do diff também ficam fora da alteração do corpo comum, sem quebra prevista. `app/chamados/tests/test_e3_portas_v6_sem_banco.py:133`, `app/chamados/tests/test_e3_r3_c6_sem_banco.py:218`.
+
+Execução dos dublês e completude dinâmica do censo [nao verificado].
+
+## 5. Oito mutantes de produção
+
+Cada diff é independente, aplicável sobre a cura m7. Os oito passaram por `git apply --check` e `ast.parse`. A morte por asserção permanece [nao verificado].
+
+### M1 — Remove a conferência de filiação
+
+Morde T6h, lista do admin. `app/folha/tests/test_consumidores_competencia_paga.py:860`.
+
+```diff
+diff --git a/app/escala/services/cadastro_realidade.py b/app/escala/services/cadastro_realidade.py
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -554,5 +554,5 @@
+         c.pk: c for c in Colaborador.objects.filter(pk__in={v[0] for v in cels.values()}).select_related('empresa')}
+     cels = {pk: (cid, d, jan, eid) for pk, (cid, d, jan, eid) in cels.items()
+-            if cid in col and col[cid].empresa_id == eid and col[cid].situacao == 'ativo'}
++            if cid in col and col[cid].situacao == 'ativo'}
+     if not cels:
+         return []
+```
+
+### M2 — Confere a empresa contra o lote inteiro
+
+Morde T6h, multiempresa. `app/folha/tests/test_consumidores_competencia_paga.py:878`.
+
+```diff
+diff --git a/app/escala/services/cadastro_realidade.py b/app/escala/services/cadastro_realidade.py
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -554,5 +554,5 @@
+         c.pk: c for c in Colaborador.objects.filter(pk__in={v[0] for v in cels.values()}).select_related('empresa')}
+     cels = {pk: (cid, d, jan, eid) for pk, (cid, d, jan, eid) in cels.items()
+-            if cid in col and col[cid].empresa_id == eid and col[cid].situacao == 'ativo'}
++            if cid in col and col[cid].empresa_id in {emp.pk for emp, _ini, _fim in janelas} and col[cid].situacao == 'ativo'}
+     if not cels:
+         return []
+```
+
+### M3 — Remove a conferência de atividade
+
+Morde T6h, inativação. `app/folha/tests/test_consumidores_competencia_paga.py:896`.
+
+```diff
+diff --git a/app/escala/services/cadastro_realidade.py b/app/escala/services/cadastro_realidade.py
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -554,5 +554,5 @@
+         c.pk: c for c in Colaborador.objects.filter(pk__in={v[0] for v in cels.values()}).select_related('empresa')}
+     cels = {pk: (cid, d, jan, eid) for pk, (cid, d, jan, eid) in cels.items()
+-            if cid in col and col[cid].empresa_id == eid and col[cid].situacao == 'ativo'}
++            if cid in col and col[cid].empresa_id == eid}
+     if not cels:
+         return []
+```
+
+### M4 — Retira trava e releitura do colaborador na pauta
+
+Morde T6f, pela ausência de espera comprovada do PID. `app/folha/tests/test_consumidores_competencia_paga.py:791`.
+
+```diff
+diff --git a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+--- a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
++++ b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+@@ -122,12 +122,4 @@
+                 ini, fim = janela_fechamento(mes, ano, emp)
+                 dias = dias_folga_nao_definida_sem_porta(emp, ini, fim, hoje, agora=agora)
+-                if dias and not o['dry']:
+-                    # A primeira lista fornece candidatos; a decisao usa os donos e o beco relidos sob E -> C.
+-                    cids = sorted({cid for cid, _a in dias})
+-                    PerguntaDisputa.trava_na_ordem(cids)
+-                    donos = donos_relidos_sob_a_trava(cids, 'pauta_folga_nao_definida_exportada')
+-                    donos = {cid: c for cid, c in donos.items()
+-                             if c.empresa_id == emp.pk and c.situacao == 'ativo'}
+-                    dias = dias_folga_nao_definida_sem_porta(emp, ini, fim, hoje, agora=agora, donos=donos)
+                 if not dias:
+                     self.stdout.write('empresa %s: 0 dia(s)' % emp.pk)
+```
+
+### M5 — Conserva a decisão inicial apesar da mudança do dia
+
+Morde T6f, releitura definitiva. `app/folha/tests/test_consumidores_competencia_paga.py:796`.
+
+```diff
+diff --git a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+--- a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
++++ b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+@@ -129,5 +129,5 @@
+                     donos = {cid: c for cid, c in donos.items()
+                              if c.empresa_id == emp.pk and c.situacao == 'ativo'}
+-                    dias = dias_folga_nao_definida_sem_porta(emp, ini, fim, hoje, agora=agora, donos=donos)
++                    dias = [(cid, a) for cid, a in dias if cid in donos]
+                 if not dias:
+                     self.stdout.write('empresa %s: 0 dia(s)' % emp.pk)
+```
+
+### M6 — Reatador segue o colaborador transferido para B
+
+Morde T6g, transferência. `app/folha/tests/test_consumidores_competencia_paga.py:843`.
+
+```diff
+diff --git a/app/chamados/management/commands/reatar_beco_folga_ao_limbo.py b/app/chamados/management/commands/reatar_beco_folga_ao_limbo.py
+--- a/app/chamados/management/commands/reatar_beco_folga_ao_limbo.py
++++ b/app/chamados/management/commands/reatar_beco_folga_ao_limbo.py
+@@ -122,9 +122,9 @@
+                     continue
+                 dono = donos[cid]
+-                if pai.colaborador_id != cid or dono.empresa_id != empresa_id or dono.situacao != 'ativo':
++                if pai.colaborador_id != cid or dono.situacao != 'ativo':
+                     k = 'cadastro mudou antes da costura (empresa ou situacao)'
+                     cont[k] = cont.get(k, 0) + len(ps)
+                     continue
+-                beco_relido = _folga_nao_definida_sem_porta([empresa_id], agora=agora, donos=donos)
++                beco_relido = _folga_nao_definida_sem_porta([dono.empresa_id], agora=agora, donos=donos)
+                 ainda_no_beco = {(p, a['data']) for a in beco_relido.get(cid, ()) if a['pai_limbo'] == pai_pk
+                                  for p in a['perguntas']}
+```
+
+### M7 — Reatador utiliza as perguntas da seleção anterior
+
+Morde T6g, pagamento entre seleção e atomic. `app/folha/tests/test_consumidores_competencia_paga.py:849`.
+
+```diff
+diff --git a/app/chamados/management/commands/reatar_beco_folga_ao_limbo.py b/app/chamados/management/commands/reatar_beco_folga_ao_limbo.py
+--- a/app/chamados/management/commands/reatar_beco_folga_ao_limbo.py
++++ b/app/chamados/management/commands/reatar_beco_folga_ao_limbo.py
+@@ -129,5 +129,5 @@
+                 ainda_no_beco = {(p, a['data']) for a in beco_relido.get(cid, ()) if a['pai_limbo'] == pai_pk
+                                  for p in a['perguntas']}
+-                confirmadas = [p for p in ps if (p, dias_por_pergunta[p]) in ainda_no_beco]
++                confirmadas = ps
+                 if len(confirmadas) != len(ps):
+                     k = 'dia ou pergunta saiu do beco da competencia aberta antes da costura'
+```
+
+### M8 — Admite competência corrente paga no universo aberto
+
+Morde T6g, pagamento da corrente. `app/folha/tests/test_consumidores_competencia_paga.py:854`.
+
+```diff
+diff --git a/app/escala/services/cadastro_realidade.py b/app/escala/services/cadastro_realidade.py
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -647,6 +647,4 @@
+     for emp in emps.order_by('pk'):
+         for mes, ano in competencias_a_lavrar(emp, hoje):
+-            if competencia_ja_paga(emp.pk, mes, ano):
+-                continue
+             ini, fim = janela_fechamento(mes, ano, emp)
+             fim = _fim_ate_ontem(fim, hoje)
+```
+
+## 6. Conferência da entrega
+
+| Conferência | Resultado |
+|---|---|
+| HEAD | Confirmado por `git rev-parse HEAD`. |
+| Arquivos modificados | 11, conforme `git diff --stat`. |
+| Sintaxe | `ast.parse` aprovado nos 11 arquivos modificados. |
+| Asserções existentes | Comparação AST aprovada, com a única troca expressamente solicitada em `app/ponto/tests/test_tela_gestao_he_filtros.py:392`. |
+| Diff | `git diff --check` aprovado. |
+| Mutantes | Oito diffs conferidos estruturalmente com `git apply --check`. |
+| REDs, verdes, mortes e suíte | [nao verificado]. | [nao verificado]
+| Incidência em produção | [nao verificado]. |
+
+Ressalva de execução da dieta de leitura. Houve janelas excedentes em `app/folha/tests/test_os6_fio_unico_sem_banco.py:1` e `app/chamados/tests/test_e3_r3_c6_sem_banco.py:270`, além de releituras após saídas truncadas.
+
+A entrega está disponível na cópia para o rito RED-CERTO do Code e a verificação do Opus. A certificação permanece pendente.
 
 ## 20/12 15:45 · sessao 602464e21e9c · - · - · origem=Ronald (tmux)
 
@@ -1215,17 +1478,4 @@ A cópia apresenta O50 na linha 1513 do BACKLOG, com redação de 17/12. O anexo
 
 Leitura limitada a 17 comandos, sem alterações de arquivos.
 
-## 20/12 15:24 · sessao f6dd77d5069f · - · - · origem=Ronald (tmux)
-
-**Classes confirmadas**
-
-- **Fotografia concorrente do regenerador — bB1.** A dispensa de C permite escrever pela fotografia anterior ao desligamento efetivado. Cura obrigatória na O50, demonstrando preservação integral da célula quando o desligamento acontece depois da leitura preliminar. `app/ponto/portas/celula.py:350-443,500-523`; `app/colaboradores/services/desligamento.py:156-184,230-232`.
-- **Inversão de travas — bB2=dB2.** Tanto o calendário contra o cron quanto o template contra a edição humana admitem inversão. A preparação deve compreender o ato exterior inteiro. O precedente x3 referente à O10-D era um defeito na observação da ordem pelo teste. Aqui existe uma inversão executável. `app/escala/views.py:627-655`; `app/colaboradores/services/vinculo.py:490-496`; `app/ponto/management/commands/gerar_celulas.py:350-374`; `app/escala/services/cadastro_tipo.py:324-374`; `app/ponto/services/cadastro_futuro.py:30-40,59-65`.
-- **Guarda ordinária da competência exportada — bB3.** Confirma-se a escrita ordinária sem consulta à lavra. O segundo laço protege especificamente os nascimentos pós-demissão. A origem anterior à obra consta do anexo, comparação direta com a main [nao verificado]. A cura geral pertence à fatia da guarda ordinária, relacionada à O10-B-FILA. Registro específico desse gerador [nao verificado]. `app/ponto/portas/celula.py:157-161,1653-1709`; `app/docs/BACKLOG.md:2804`.
-- **Geradora apagada com DNA órfão — dB3.** Existe dona exata já cadastrada, SETNULL-ORFA-DNA. O defeito é anterior, mas a preservação O50 impede que a regeneração subsequente restaure a consistência. A proteção imediata da O50 deve recusar a exclusão da geradora do passivo até que a dona implemente sua porta. O contraexemplo de desfazer exige histórico válido, prazo de sete dias, vínculo antigo inativo encerrado na véspera do início do novo, e novo ainda futuro quando o desligamento é efetivado. Essas guardas são compatíveis com o caso. `app/escala/services/escala_auto_executor.py:127-148`; `app/colaboradores/services/vinculo.py:893-903,1081-1093,1190-1204`; `app/ponto/portas/celula.py:428-443`; `app/docs/BACKLOG.md:2867`.
-
-O histórico registrado de SETNULL-ORFA-DNA informa zero geradoras nulas na sonda de 13/11 e uma divergência passada entre geradora e DNA. A ocorrência contemporânea dos quatro defeitos em produção está [nao verificado]. `app/docs/BACKLOG.md:2867`.
-
-Nenhum arquivo alterado.
-
-_5739 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5740 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
