@@ -1,7 +1,274 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 15:55** · publicado em **20/12/2026 15:56** (UTC-3)
+> Ultima resposta processada: **20/12/2026 15:57** · publicado em **20/12/2026 15:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 15:57 · sessao 5378b1f9fabb · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e os 8 mutantes, seguido do opus verificador | onde: app/escala/services/previsto_cego.py:117
+
+## 1. Construção
+
+Implementada a fatia 1/4 da O50. A medida nominal encaminha a batida posterior ao desligamento pela O143, e o juiz existente decide seu dono. `app/escala/services/previsto_cego.py:139-160`, `app/ponto/management/commands/e6_oraculo.py:99-103`.
+
+**LEI-AKITA**
+
+- Origem — `app/escala/services/previsto_cego.py:117`.
+- Testemunha — `app/ponto/management/commands/e6_oraculo.py:53`.
+- RED — `app/escala/tests/test_o143_batida_sem_vinculo.py:252`.
+- Juízes novos = 0. Padrão Single Source of Truth. `app/ponto/supra_juiz.py:214-252`.
+
+## 2. Decisões
+
+| Decisão | Construção |
+|---|---|
+| D1 | Universo ampliado pelo `esta_desligado`, utilizando `CargaDaJanela.dia_das_batidas` e o limite posterior à demissão. `app/escala/services/previsto_cego.py:139-160,179-185`. |
+| D2 | Desligados alcançam as três competências, inclusive entregues e trancadas. A seleção ordinária conserva suas guardas. `app/escala/services/previsto_cego.py:130-167`. |
+| D3 | O carregador entrega `data_desligamento_com_batida` ao juiz, inclusive quando existe vínculo. Os consumidores leem o retorno do juiz. `app/ponto/supra_juiz.py:214-252`, `app/ponto/management/commands/e6_oraculo.py:101,186-199`. |
+| D4 | C14 reconsulta o fato, conserva a ocorrência posterior válida e retira a ocorrência retratada ou com desligamento desfeito. A descrição utiliza as duas datas. `app/escala/services/cadastro_realidade.py:757-760,1353-1366`. |
+| D5 | Uma carga nominal por empresa. Os dias atribuídos são fornecidos em memória ao carregador, dispensando consulta individual de folga nesse ramo. Contagem SQL efetiva [nao verificado]. `app/escala/services/previsto_cego.py:145-158`, `app/ponto/supra_juiz.py:230-244`. |
+| D6 | Construção nos quatro arquivos de produção autorizados e no arquivo de testes solicitado. Dois dublês adicionais ajustados, relacionados abaixo. | [nao verificado]
+| D7 | Conservado o teste existente de exclusão do desligado sem data de demissão, dos isentos, da empresa inativa e dos dois ramos de afastamento. `app/escala/tests/test_o143_batida_sem_vinculo.py:220-235`. |
+
+### Saldo identificado
+
+A C14 apresenta o motivo verdadeiro, inclusive no rótulo da assinatura. `app/escala/services/cadastro_realidade.py:757-760,1212-1213`.
+
+O texto da pauta existente ainda declara ausência de vínculo. A fábrica está expressamente fora do recorte D6. `app/chamados/services/fabrica_da_celula.py:308-311,392`.
+
+O carregador unitário passou a ler o colaborador também quando encontra vínculo, para identificar o desligamento. O custo adicional desse leitor está [nao verificado]. `app/ponto/supra_juiz.py:194-211`. A medida nominal utiliza a carga em lote.
+
+## 3. RED-CERTO
+
+Todos os testes novos estão em `app/escala/tests/test_o143_batida_sem_vinculo.py`. Os motivos abaixo são derivados da leitura da BASE. Execução dos vermelhos e verdes [nao verificado].
+
+| Teste | Falha esperada sobre a BASE | [nao verificado]
+|---|---|
+| T1 — linha 252 | A exclusão do desligado impede o nascimento da C14 e da pauta. |
+| T2 — linha 261 | O filtro de isenção exclui o desligado com batida posterior. |
+| T3 — linha 271 | O filtro de empresa ativa impede a seleção nominal. |
+| T4/T4b — linha 283 | O desligado com vínculo fica fora da medida. O juiz também carece do insumo posterior. O controle ativo exige BATIDA e ausência de C14. |
+| T5/T5b — linha 320 | A competência entregue impede o encaminhamento. O selo compara integralmente fechamento, TXT e células antes e depois. |
+| T5 complementar — linha 341 | Todas as três competências trancadas impedem a medida nominal na BASE. |
+| T6 — linha 353 | O controle positivo posterior fica excluído. O selo também verifica a batida previamente retratada e a retração posterior à lavra. |
+| T7 — linha 368 | A ocorrência positiva posterior fica excluída. O selo exige ausência de C14 para a saída do último turno noturno e para a ocorrência fora das três competências. |
+| T8 — linha 386 | As duas ocorrências posteriores ficam excluídas. O selo exige uma única pauta com prazo após duas lavras. |
+| T9 — linha 399 | A C14 inicial sequer nasce, impossibilitando verificar sua retirada após desfazer a demissão. |
+| D5 — linha 544 | A primeira medida nominal fica vazia. Após a cura, o teste compara o número de consultas com um e sete desligados cobertos por vínculo 6x1. | [nao verificado]
+
+T4b e T5b são controles incorporados aos testes positivos. O vermelho isolado desses controles [nao verificado]. [nao verificado]
+
+## 4. Censo dos leitores
+
+| Leitor | Consequência |
+|---|---|
+| `app/ponto/services/cartorio.py:1336,1394` | Continua recebendo os insumos usuais do classificador. |
+| `app/ponto/management/commands/emitir_furo_retroativo.py:79,115` | Mantém a classificação existente. |
+| `app/ponto/management/commands/supra_juiz.py:155,204` | Mantém a classificação existente. |
+| `app/escala/services/cadastro_realidade.py:202,240,592` | C5 e C11 recebem o carregador preparado para o juiz. Seus universos excluem desligados pelas guardas das linhas 172 e 539. |
+| `app/ponto/management/commands/e6_oraculo.py:186-199,381` | O fato posterior alcançado pelo oráculo passa a ter dono CADASTRO. |
+| `app/ponto/management/commands/pautas_discordantes.py:102,118` | A consulta preliminar permanece com seus insumos atuais. A resposta final lê `InsumosDoDono`. O universo produtivo seleciona ativos em `app/ponto/services/pautas_dos_discordantes.py:79`. |
+| `app/folha/portas_retencao.py:378` | A pergunta parcial sobre folga indefinida conserva sua resposta. |
+| `app/ponto/services/teto_na_lista.py:72,86` | A resposta muda para CADASTRO quando o item alcança o fato posterior. |
+| `app/ponto/services/cxr_na_lista.py:99,103` | Mesma consequência sobre os dias publicados pelo motor que alcançarem o fato posterior. |
+| `app/ponto/management/commands/censo_fase_12x36.py:288-290` | Utiliza a resposta do juiz ampliado para ocorrências elegíveis. |
+| `app/ferias/management/commands/listar_ferias_com_batida.py:53-57` | Utiliza a resposta do juiz ampliado para ocorrências elegíveis. |
+| `app/escala/services/previsto_cego.py:158,167` | Medida nominal lê o juiz. A ocorrência ordinária conserva a chamada anterior. |
+| `app/escala/services/cadastro_realidade.py:1353-1366` | Reconsulta dono e fato para conservar ou retirar a C14. |
+
+A compatibilidade do `**kw` está prevista na assinatura de `dono_da_divergencia` e do classificador, preservando os protestos da O66. `app/ponto/management/commands/e6_oraculo.py:53-55`, `app/ponto/supra_juiz.py:255-261,298-305`.
+
+**Dublês ajustados, asserções preservadas**
+
+- `app/ponto/tests/test_e6_janela_declarada_nao_e_divergencia.py:197-204` — fornece a leitura simulada do colaborador. As comparações do dicionário inteiro permanecem.
+- `app/chamados/tests/test_o66_classe_c_memoria.py:110-112` — fornece o mapa atribuído das batidas apuráveis do fixture.
+
+## 5. Mutantes
+
+Cada diff abaixo é independente, aplicável sobre a construção entregue. O conteúdo dos oito mutantes passou por `ast.parse` em memória. A aplicação e a morte de cada mutante [nao verificado]. [nao verificado]
+
+### M1 — Restaurar a exclusão do desligado
+
+Queda esperada em T1 e T8. `app/escala/tests/test_o143_batida_sem_vinculo.py:252,386`.
+
+```diff
+diff --git a/app/escala/services/previsto_cego.py b/app/escala/services/previsto_cego.py
+--- a/app/escala/services/previsto_cego.py
++++ b/app/escala/services/previsto_cego.py
+@@ -136,8 +136,7 @@
+                     .values_list('colaborador_id', flat=True))
+     aptos = [c for c in colabs if abertas and not esta_desligado(c)
+              and c.situacao != SITUACAO_AFASTADO and c.pk not in afastados]
+-    desligados = [c for c in colabs if esta_desligado(c) and c.data_demissao is not None
+-                  and c.data_demissao < hoje and c.pk not in afastados]
++    desligados = []
+     universo = sorted(aptos + desligados, key=lambda c: c.pk)
+     if not universo:
+         return []
+```
+
+### M2 — Restaurar as barreiras de isenção e empresa inativa
+
+Queda esperada em T2 e T3. `app/escala/tests/test_o143_batida_sem_vinculo.py:261,271`.
+
+```diff
+diff --git a/app/escala/services/previsto_cego.py b/app/escala/services/previsto_cego.py
+--- a/app/escala/services/previsto_cego.py
++++ b/app/escala/services/previsto_cego.py
+@@ -176,12 +176,12 @@
+     from colaboradores.services.desligamento import esta_desligado
+     from ponto import janelas
+
+-    empresas = Empresa.objects.all() if nominal else Empresa.objects.filter(ativa=True)
++    empresas = Empresa.objects.filter(ativa=True)
+     for emp in empresas.order_by('pk'):
+         ini, fim = janelas.janela_atual(hoje, emp)
+         filtro = Q(isento_ponto=False) if emp.ativa else Q(pk__in=[])
+         if nominal:
+-            filtro |= esta_desligado(filtro=True)
++            filtro |= esta_desligado(filtro=True) & Q(isento_ponto=False)
+         colabs = list(Colaborador.objects.filter(filtro, empresa_id=emp.pk).order_by('pk'))
+         yield emp, ini, fim, colabs
+
+```
+
+### M3 — Retirar o fato coberto por vínculo vigente
+
+Queda esperada em T4. `app/escala/tests/test_o143_batida_sem_vinculo.py:283`.
+
+```diff
+diff --git a/app/escala/services/previsto_cego.py b/app/escala/services/previsto_cego.py
+--- a/app/escala/services/previsto_cego.py
++++ b/app/escala/services/previsto_cego.py
+@@ -154,6 +154,8 @@
+                                         para_dono=True, dias_batidas=por_dia)
+             for dia, marcas in sorted(por_dia.items()):
+                 if not terceira[0] <= dia <= min(hoje, corrente[1]) or dia <= colab.data_demissao:
++                    continue
++                if carga.vinculo(colab, dia) is not None:
+                     continue
+                 dono = dono_da_divergencia(marcas, False, **cadastro(dia))
+                 itens.append({'colaborador': colab.pk, 'empresa': empresa.pk, 'dia': dia.isoformat(),
+```
+
+### M4 — Escrever CADASTRO fixo no lugar da resposta do juiz
+
+Queda esperada em T4 pela ausência da chamada. O teste também substitui temporariamente o retorno do juiz por BATIDA e exige que medida e lista leiam essa resposta. `app/escala/tests/test_o143_batida_sem_vinculo.py:295-318`.
+
+```diff
+diff --git a/app/escala/services/previsto_cego.py b/app/escala/services/previsto_cego.py
+--- a/app/escala/services/previsto_cego.py
++++ b/app/escala/services/previsto_cego.py
+@@ -155,7 +155,7 @@
+             for dia, marcas in sorted(por_dia.items()):
+                 if not terceira[0] <= dia <= min(hoje, corrente[1]) or dia <= colab.data_demissao:
+                     continue
+-                dono = dono_da_divergencia(marcas, False, **cadastro(dia))
++                dono = 'CADASTRO'
+                 itens.append({'colaborador': colab.pk, 'empresa': empresa.pk, 'dia': dia.isoformat(),
+                               'dono': dono, 'data_desligamento': colab.data_demissao.isoformat()})
+             continue
+```
+
+### M5 — Restaurar a barreira da competência entregue ou trancada
+
+Queda esperada em T5 e seu complementar. `app/escala/tests/test_o143_batida_sem_vinculo.py:320,341`.
+
+```diff
+diff --git a/app/escala/services/previsto_cego.py b/app/escala/services/previsto_cego.py
+--- a/app/escala/services/previsto_cego.py
++++ b/app/escala/services/previsto_cego.py
+@@ -154,6 +154,8 @@
+                                         para_dono=True, dias_batidas=por_dia)
+             for dia, marcas in sorted(por_dia.items()):
+                 if not terceira[0] <= dia <= min(hoje, corrente[1]) or dia <= colab.data_demissao:
++                    continue
++                if not any(ini <= dia <= fim for ini, fim in abertas):
+                     continue
+                 dono = dono_da_divergencia(marcas, False, **cadastro(dia))
+                 itens.append({'colaborador': colab.pk, 'empresa': empresa.pk, 'dia': dia.isoformat(),
+```
+
+### M6 — Voltar ao dia civil da batida
+
+Queda esperada em T7 pela inclusão indevida da saída do último turno. `app/escala/tests/test_o143_batida_sem_vinculo.py:368`.
+
+```diff
+diff --git a/app/escala/services/previsto_cego.py b/app/escala/services/previsto_cego.py
+--- a/app/escala/services/previsto_cego.py
++++ b/app/escala/services/previsto_cego.py
+@@ -122,7 +122,7 @@
+     from ponto.services.afastado_avisa import SITUACAO_AFASTADO
+     from ponto.services.fechamento import competencia_trancada
+     from ponto.supra_juiz import cadastro_do_dia
+-    from ponto.turnos import CargaDaJanela, afastamentos_no_dia
++    from ponto.turnos import CargaDaJanela, afastamentos_no_dia, batidas_apuraveis, data_local
+
+     um_dia = _dt.timedelta(days=1)
+     anterior = janela_atual(corrente[0] - um_dia, empresa)
+@@ -146,7 +146,10 @@
+     itens = []
+     for colab in universo:
+         por_dia = {}
+-        for pk, dia in carga.dia_das_batidas(colab, ate=agora).items():
++        dias = carga.dia_das_batidas(colab, ate=agora)
++        if esta_desligado(colab):
++            dias = {b.pk: data_local(b.timestamp) for b in batidas_apuraveis(colab).filter(timestamp__lte=agora)}
++        for pk, dia in dias.items():
+             por_dia.setdefault(dia, []).append(pk)
+         if esta_desligado(colab):
+             cadastro = cadastro_do_dia(colab, carga.vinculos_de(colab.pk),
+```
+
+### M7 — Conservar a C14 posterior obsoleta
+
+Queda esperada em T6 e T9, nos casos sem vínculo. `app/escala/tests/test_o143_batida_sem_vinculo.py:353,399`.
+
+```diff
+diff --git a/app/escala/services/cadastro_realidade.py b/app/escala/services/cadastro_realidade.py
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -1358,7 +1358,7 @@
+                 if demissao is not None:
+                     a['data_desligamento'] = demissao.isoformat()
+                     a['detalhe'] = _detalhe_c14(dia, demissao)
+-                elif a.get('data_desligamento') or not cadastro['sem_vinculo_no_dia']:
++                elif not cadastro['sem_vinculo_no_dia']:
+                     cad[cid].remove(a)
+                     continue
+             if a['codigo'] == 'A11' and dono is not None and dono != 'CADASTRO':
+```
+
+### M8 — Restaurar a consulta de folga por vínculo no ramo nominal posterior
+
+Queda esperada na comparação do número de consultas. `app/escala/tests/test_o143_batida_sem_vinculo.py:544`.
+
+```diff
+diff --git a/app/ponto/supra_juiz.py b/app/ponto/supra_juiz.py
+--- a/app/ponto/supra_juiz.py
++++ b/app/ponto/supra_juiz.py
+@@ -240,6 +240,8 @@
+             if dias_batidas is not None:
+                 # A lavra nominal ja tem o fato atribuido. Este insumo precede
+                 # folga e paridade no juiz, sem consultar folga por vinculo/mes.
++                if ec is not None:
++                    ec.defeito_folga_nao_definida(data)
+                 return dict(insumos, sem_vinculo_no_dia=ec is None)
+     if ec is None:
+         return dict(insumos, folga_nao_definida=False, sem_vinculo_no_dia=True,
+```
+
+A idempotência coberta por T8 pertence à fábrica existente, cuja guarda de reentrega está fora da construção autorizada. `app/chamados/services/fabrica_da_celula.py:382-387`. Mutação específica dessa guarda [nao verificado].
+
+## 6. Prova realizada e pendências
+
+**Conferência sintática concluída.** `ast.parse` passou nos sete arquivos editados e nos oito mutantes construídos em memória. Foi utilizado `PYTHONDONTWRITEBYTECODE=1`. [nao verificado]
+
+- RED sobre a BASE, verdes, execução dos mutantes e suíte [nao verificado]. [nao verificado]
+- Número efetivo de consultas e invariância efetiva do acervo entregue [nao verificado].
+- Reprodução dos dados de produção e DIFF de frota [nao verificado].
+
+A certificação permanece com o Code e o opus verificador.
 
 ## 20/12 15:55 · sessao 60743d668bd2 · O38 · construtor · origem=Code
 
@@ -1075,58 +1342,4 @@ Texto fundamentado no anexo x_1 e no ADR 0004:24,61.
 
 **Aval conferido verde para registro.** [nao verificado]
 
-## 20/12 15:31 · sessao 2b90807282de · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: ampliar ARQUIVOS para os quatro dublês restantes | onde: app/chamados/tests/test_e3_r3_c5_sem_banco.py:159
-
-**Construção interrompida pela D6.** O censo ampliado revelou quatro testes sem banco, fora da lista autorizada, que executam o corpo real atingido pela D1. [nao verificado]
-
-## 1. Arquivos adicionais necessários
-
-| Arquivo | Dublê que precisa de adequação |
-|---|---|
-| `app/chamados/tests/test_e3_r3_c5_sem_banco.py:159` | Colaborador sem filiação e situação. A asserção da linha 207 exige a inclusão no beco. |
-| `app/chamados/tests/test_e3_degrau_dono_e_porta.py:507` | Colaborador representado exclusivamente por PK. Executa o predicado real na linha 532. |
-| `app/chamados/tests/test_e3_volta7_sem_banco.py:54` | Usa colaborador sintético sem filiação e situação, fornecido por `app/chamados/tests/e3_volta7_apoio.py:50`. A adequação pode ser local ao teste. |
-| `app/folha/tests/test_os6_fio_unico_sem_banco.py:21` | Colaborador sem `empresa_id` e situação. A testemunha exige uma chamada à autoridade na linha 148 e a inclusão no C11 na linha 236. |
-
-A conferência cadastral exigida pela D1 alcança esses quatro dublês. A quebra em execução permanece [nao verificado].
-
-## 2. Demais dublês sem banco localizados
-
-Os seguintes substituem `colabs_nunca_bateu`, cujo corpo fica fora da cura. Sem quebra prevista pela leitura estática.
-
-- `app/chamados/tests/test_e3_r3_c4_sem_banco.py:158`
-- `app/chamados/tests/test_e3_r3_c14_sem_banco.py:394`
-- `app/chamados/tests/test_e3_r3_c15_sem_banco.py:86`
-- `app/chamados/tests/test_e3_r3_c16_sem_banco.py:72`
-- `app/chamados/tests/test_e3_r3_c17_sem_banco.py:74`
-- `app/chamados/tests/test_e4a2_c5_memoria.py:83`
-- `app/chamados/tests/test_e4a2_matriz_memoria.py:172`
-
-Os dois dublês já autorizados permanecem pendentes de adequação em `app/chamados/tests/test_e3_r3_c11_sem_banco.py:245` e `app/chamados/tests/test_e3_r3_c6_sem_banco.py:295`.
-
-## 3. Decisões
-
-| Decisão | Situação na base |
-|---|---|
-| D1 | Pendente. `app/escala/services/cadastro_realidade.py:542` e `:545`. |
-| D2 | Pendente. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:121`. |
-| D3 | Pendente. `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:112` e `:118`. |
-| D4 | Asserção antiga localizada em `app/ponto/tests/test_tela_gestao_he_filtros.py:392`. O texto correto está em `app/templates/relatorios/index.html:130`. Nenhuma outra ocorrência da frase antiga encontrada no grep. |
-| D5 | Cadastro da Empresa relido sob trava na pauta, linhas 104–105. Colaborador ainda sem releitura protegida antes das escritas das linhas 152 e 157. Reatador ainda sem reconferência cadastral antes da linha 118. |
-| D6 | Parada acionada pelos quatro arquivos adicionais. |
-| D7 | Asserções preservadas integralmente. Nenhuma edição realizada. |
-
-## 4. Entrega e verificação
-
-- HEAD confirmado em `33b432fead46989f3e0f8d008cc56bdd522f7cf3`.
-- Árvore limpa, conforme `git status --short`.
-- `ast.parse` aprovado nos sete arquivos autorizados e nos cinco arquivos envolvidos nos bloqueios adicionais.
-- T6d–T6h, RED-CERTO, mutantes e selo F5 pendentes [nao verificado].
-
-Duas janelas de leitura excederam o limite solicitado, em `app/folha/tests/test_consumidores_competencia_paga.py:527` e `app/chamados/tests/test_e3_r3_c6_sem_banco.py:270`.
-
-**Nenhum arquivo alterado.** A retomada precisa incluir os quatro arquivos da seção 1, autorizando exclusivamente a adequação dos dublês, com suas asserções preservadas.
-
-_5745 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5746 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
