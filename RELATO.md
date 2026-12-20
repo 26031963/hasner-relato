@@ -1,3 +1,5 @@
+PAREI: censo-DIA-FILA-ABANDONO-COMPETENCIA | espera Codex
+
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (08:57) -- (20/12 08:43) PRONTO PARA CLEAR; marco: ORFAS s1 (433b7fcbe) e HJ-066 (7ae42142b) no ar, colheitas registradas, VINCULO pr4 commitada na copia (3e114d3b5); proximo: com o construtor_p3d e o construtor_p3c da PIRAMIDE prontos, ler os diffs, juntar sobre dd5616629, recorte (N1 a N6, K1 a K3), volta e verificador; com verif_or8 (BUG-ORFAO), verif_pr4 e recorte_rj2 (VINCULO), seguir o PROXIMO.md de cada uma; PRIMEIRO refazer sobre a main 7ae42142b a juncao da ABONO (B3 ja solto as 08:27 por ronald), com inteira, novo opus final e pouso; refazer tambem a cj1 (SELOS-LENTOS); todas as cadeias destacadas com rc em arquivo
 PAREI: censo-PIRAMIDE-DOS-JUIZES | RESPONDIDA por brief corrigido (08:39) -- a recusa era de forma (faltava o dois-pontos no rotulo DECISOES); p3d aberta no construtor
 
@@ -1215,6 +1217,20 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 09:41 colhido ESMERIL-DA-FABRICA verif_a15b/r.rc (09:40 rc=0): bloqueia 10, fila 4; o laudo anterior (a11) tambem tinha 10; sem construtor novo ate a decisao do LACO
 - 09:41 DESPACHO ESMERIL-DA-FABRICA: laco_a15b (mesma classe? continuar, reduzir ou redesenhar) -> Codex leitura
 - 09:45 colhido BO-ROTULO-FILA-DO-VERIF-RF2 recorte_i6/r.rc (09:45 rc=0): controle 223 verdes, RED vermelho, 7 mutantes mortos; verif_i6 aberto em cadeia
+- 09:47 colhido ESMERIL-DA-FABRICA laco_a15b/r.rc (09:46 rc=0): mesma classe, sim; os 10 bloqueios confirmados no codigo
+- 09:47 DECIDIDO PELA LEI PRINCIPIO 7b, PARADA 3 e ENTRADA-E-LACO-POR-CLASSE-1912-1600: ESMERIL-DA-FABRICA registro do job redesenha | contestavel -- o registro sai do caminho do job (travas, lancamento da ACORDA, stderr); universo e PRONTO do aval nao mudam; desenho em logs/ESMERIL-DA-FABRICA/contrato_a16/x_1_desenho.md
+- 09:47 DESPACHO ESMERIL-DA-FABRICA: contrato_a16 (conferencia do desenho) -> Codex leitura; construtor so depois dela
+- 09:48 colhido DIA-FILA-ABANDONO-COMPETENCIA verif_ab2/r.rc (09:46 rc=0): bloqueia 2, fila 3; a reabertura de falta longa alcanca competencia entregue, e a empresa pode mudar entre a selecao e a trava
+- 09:48 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: construtor_ab3 (intervalo inteiro e releitura sob a trava) -> Codex; PUXADA DIA-FILA-ABANDONO-COMPETENCIA -> vaga do construtor
+- 09:48 DIA-FILA-ABANDONO-COMPETENCIA: construtor_ab3 recusado por forma (lista numerada do brief lida como pergunta de lei); brief corrigido e relancado
+- 09:48 colhido SELOS-LENTOS-CENSO-300 host_nv1/r.rc (09:47 rc=0): 142 selos verdes na e90303660; a main andou, entao a arvore que pousa e a juncao nova, depois do ja12
+- 09:49 colhido ABSOLVIDA-PELA-FOLGA rastro_7/r.rc (09:48 rc=1): defeito da sonda, campo criado_em nao existe na disputa (e aberta_em); sem numero; rastro_8 relancado na fila da sombra
+- 09:49 DIA-FILA-ABANDONO-COMPETENCIA: construtor_ab3 relancado, censo do brief fechado pelo juiz do disjuntor
+- 09:50 colhido ATA-X-TURNO-PAUSA cxr_da_pausa/r.rc (09:50 rc=0): 54 dos 86 dias de pausa longe nao saem na lista CADASTRO x REALIDADE (18 colabs; 39 dias em competencia aberta, 15 na 09 exportada); passa na entrada
+- 09:50 DESPACHO ATA-X-TURNO-PAUSA: contrato_acusador (so a acusacao l084_pausa, sob o aval ATA-PAUSA-NO-MOTOR e a condicao literal dele) -> Codex leitura
+- 09:51 colhido BO-ROTULO-FILA-DO-VERIF-RF2 verif_i6/r.rc (09:50 rc=0): bloqueia 2, fila 2, no mesmo sitio e com a mesma contagem da i5
+- 09:51 DESPACHO BO-ROTULO-FILA-DO-VERIF-RF2: laco_i6 (continuar, reduzir ou redesenhar) -> Codex leitura; sem construtor ate a resposta
+- 09:51 colhido DIA-FILA-ABANDONO-COMPETENCIA construtor_ab3/r.rc (09:50 rc=0): parou pela decisao D5, sem escrever; a porta tambem deriva o fim de dias_corridos; brief corrigido e relancado
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -15638,6 +15654,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 09:48:49 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:2c5f2dc28d (55 car., na trilha privada)
+
+**20/12 09:48:37 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:2c5f2dc28d (55 car., na trilha privada)
 
 **20/12 09:06:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:726ded588d (634 car., na trilha privada)
 

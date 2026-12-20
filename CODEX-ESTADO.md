@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 09:50** · publicado em **20/12/2026 09:50** (UTC-3)
+> Ultima resposta processada: **20/12/2026 09:50** · publicado em **20/12/2026 09:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 09:50 · sessao 3c87e2b01b86 · DIA-FILA-ABANDONO-COMPETENCIA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: revisar D1 para abranger o fim derivado na reabertura | onde: app/ponto/models.py:917
+
+**D5 acionada.** Existe um caminho adicional em que a porta altera uma ausência existente e ultrapassa o intervalo previsto por D1.
+
+- A porta seleciona a rejeitada pelo colaborador, tipo e data inicial. `app/ponto/services/ausencia.py:516-576`
+- A reabertura chama `mudar_estado`, que inclui `data_fim` entre os campos gravados. `app/ponto/services/ausencia.py:1550`, `:1171-1175`
+- O modelo deriva `data_fim` quando o fim está nulo, `dias_corridos > 1` e o tipo possui duração determinada. `app/ponto/models.py:917-922`
+- O comando existente de cura dessas inconsistências exclui expressamente as rejeitadas. `app/ponto/management/commands/curar_ausencia_sem_fim.py:29-31`
+
+### Reprodução deduzida por leitura
+
+Considere o cenário T1 com uma diferença na linha preexistente.
+
+| Campo | Valor |
+|---|---|
+| Data | 20/10/2026 |
+| Status | rejeitada |
+| Data fim | NULL |
+| Dias corridos | 2 |
+
+Com corte 21, D1 examinaria somente 20/10. A reabertura derivaria e gravaria o fim em 21/10, alcançando a competência 11 entregue. `app/ponto/janelas.py:36-45`, `app/ponto/models.py:917-922`
+
+A existência dessa combinação no acervo de produção está [nao verificado].
+
+### Entrega
+
+O próximo brief precisa contemplar também o fim que a porta derivará de `dias_corridos`, utilizando a autoridade existente em `app/ponto/services/ausencia.py:245-257`, e acrescentar um RED para essa condição.
+
+Interrompi a construção conforme D5. Nenhum arquivo foi alterado. D1–D4, T1–T7, sintaxe, REDs e mutantes permanecem pendentes [nao verificado].
 
 ## 20/12 09:50 · sessao 6d2882dfaae5 · BO-ROTULO-FILA-DO-VERIF-RF2 · verificador · origem=Code
 
@@ -1856,134 +1888,4 @@ Incluí uma alteração adicional no executor de Chromium existente para o Enter
 - `git diff --check`: rc 0.
 - Suite, REDs, mutantes e comportamento no navegador [nao verificado]. [nao verificado]
 
-## 20/12 08:35 · sessao 2b7f74294839 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 3 | proximo: corrigir a leitura do registro nos selos e no mapa | onde: bin/tests/test_juiz_novo_tem_corte.sh:26, app/core/mapa/contrato.py:167
-
-## 6. Compatibilidade dos leitores
-
-**BLOQUEIA 1 — regressão no selo de host JUIZ-NOVO.**
-
-A expressão regular do selo recolhe referências do arquivo inteiro. As duas referências acrescentadas ao passivo, `PeriodoAquisitivo.pode_agendar` e `_filtrar_universal`, passam a ser consideradas juízes novos, embora estejam fora de `JUIZES`. Nenhuma consta da linha de base nem possui a frase de nascimento exigida. A consequência é falha na régua, que executa os selos de host antes da suíte. `app/core/juizes.py:1704-1709`, `bin/tests/test_juiz_novo_tem_corte.sh:26-45`, `bin/regua.sh:138-145`.
-
-O formato canônico de `JUIZES` permanece compatível com `_registro`. As cinco atribuições originais foram preservadas e as estruturas novas não introduzem usos AST do nome `JUIZES`. `app/core/juizes.py:190,750,1072,1219,1339,1523-1718`, `bin/mao_unica.py:84-142`.
-
-Os demais leitores examinados preservam sua entrada:
-
-- Gerador do mapa de juízes, API e contratos de família consultam o registro importado. `bin/gerar_mapa_juizes.py:40-66`, `app/api/views_mensageria.py:1462-1475`, `app/ponto/tests/test_contract_juiz_celula.py:66`.
-- Os leitores AST da autoridade de turno continuam encontrando as declarações originais. `app/core/medida_turno_do_par.py:246-257`, `bin/esmeril_turno_censo.py:200-224`.
-
-**FILA 1 — teste de compatibilidade sem execução demonstrada.** O teste novo pula quando `bin/mao_unica.py` está ausente. O placar monta `app/`, e a certificação P3a registra um skip. Existe caminho para executá-lo na árvore completa, mas nenhuma execução efetiva desse teste foi demonstrada. `app/core/tests/test_piramide_dos_juizes.py:80-87`, `bin/placar_code.sh:140`, `bin/suite.sh:893`, `x_4_placar_p3a.txt:1`.
-
-## 7. Comportamento antigo e contadores
-
-O modo padrão de `le_o_juiz` preserva a resolução anterior de imports, aliases, relativos e reexports. `classificar_pendente` e `cobertura` continuam chamando esse modo. `app/core/management/commands/gerar_diagrama.py:522-599,967-988,1092-1165`.
-
-Os contadores derivados de `PENDENTES`, `SEM_JUIZ` e `PROIBIDOS` preservam suas fontes e fórmulas. A própria volta conjunta passou com 20.965 testes. `app/core/juizes.py:1511-1517`, `app/core/placar_registro.py:15-17`, `app/core/management/commands/gerar_diagrama.py:1153-1164`, `x_9_volta.txt:1`.
-
-| Estrutura nova | Leitor |
-|---|---|
-| `CAMADAS_PIRAMIDE`, `NAO_CLASSIFICADAS_PIRAMIDE`, `COMPOSICOES_PIRAMIDE` | `conferir_arestas`, pelo selo 1 e controle do ADR. `app/core/tests/test_piramide_dos_juizes.py:49-57,89-95` |
-| `PASSIVO_ARESTAS_PIRAMIDE` | Selo 1. `app/core/tests/test_piramide_dos_juizes.py:57` |
-| `PASSIVO_CICLOS_PIRAMIDE` | Selo 2. `app/core/tests/test_piramide_dos_juizes.py:59-62` |
-| `PASSIVO_RECALCULO_PIRAMIDE` | Selo 3. `app/core/tests/test_piramide_dos_juizes.py:64-68` |
-| `PASSIVO_SEM_CHAMADOR_PIRAMIDE` | Selo 4. `app/core/tests/test_piramide_dos_juizes.py:70-78` |
-
-A exceção à preservação dos contadores é justamente o leitor de host do achado 1. `bin/tests/test_juiz_novo_tem_corte.sh:26-45`.
-
-## 9. Custo do censo
-
-Conferi na cópia **797 fontes Python e 286 templates**, pelos mesmos critérios usados pelas funções de coleta. `app/core/management/commands/gerar_diagrama.py:43,435-449,800-812`.
-
-| Operação da P3a | Custo por execução |
-|---|---|
-| Coleta da fonte | Uma leitura de cada arquivo, 1.083 leituras. `app/core/management/commands/gerar_diagrama.py:435-449,800-812` |
-| Censo de autoridades | 797 análises AST e uma varredura de cada template. `app/core/management/commands/gerar_diagrama.py:754-797` |
-| Selo de recálculo | Mais 797 análises AST e outra varredura dos templates. `app/core/management/commands/gerar_diagrama.py:909-932` |
-| Selos de arestas, ciclos e leitores | Reutilizam o grafo obtido no `setUpClass`. `app/core/tests/test_piramide_dos_juizes.py:42-78` |
-
-São **1.594 análises AST integrais** acrescentadas pela P3a, além dos reexports, controles pontuais e mutantes. Os reexports possuem cache por texto do `__init__.py`. `app/core/management/commands/gerar_diagrama.py:500-519`, `app/core/tests/test_piramide_dos_juizes.py:97-119`.
-
-Em `gerar_diagrama`, o censo novo não é invocado. Permanecem as oito varreduras antigas de `chamadores` e a coleta da cobertura. A execução normal acrescenta a cobertura com leitores, totalizando dez passagens de leitura das fontes Python. Com `--check`, são nove. `app/core/management/commands/gerar_diagrama.py:45-55,119-130,209-215,1098-1107,1291-1323`.
-
-Tempo incremental isolado da P3a [nao verificado]. O placar fornecido mede os testes antigos e novos conjuntamente. `x_4_placar_p3a.txt:1`. [nao verificado]
-
-## 10. Classes de regressão
-
-| Classe | Resultado nesta parte da verificação |
-|---|---|
-| Segundo juiz | Nenhuma autoridade nova inscrita. O selo de host produz dois falsos juízes, conforme achado 1. `app/core/juizes.py:1703-1710`, `bin/tests/test_juiz_novo_tem_corte.sh:26` |
-| Segundo escritor | Nenhuma escrita de domínio acrescentada pelo diff. `x_1_diff.patch:1` |
-| Relógio fora da borda | Nenhum relógio de domínio acrescentado pelo diff. `x_1_diff.patch:1` |
-| Derivação paralela | Confirmada entre os dois leitores AST do registro. Achados 2 e 3 abaixo. `bin/mao_unica.py:84-142`, `app/core/mapa/contrato.py:167-194` |
-| Selo sem mordida | Confirmado no mutante `desempacota`. Fila 2 abaixo. `x_5_placar_p3b.txt:8` |
-| Campo com dois significados | A referência `arquivo::função` representa tanto autoridade inscrita quanto descrição do passivo. O mapa foi corrigido para a escrita atual, mas o selo de host ainda confunde os significados. `app/core/juizes.py:190-364,1703-1710` |
-
-**FILA 2 — o mutante `desempacota` não é equivalente.**
-
-Contraexemplo concreto:
-
-```python
-JUIZES = {**{}}
-```
-
-Com a guarda original, ocorre `ValueError`. Com `or None in no.keys` substituído por `or False`, a projeção percorre o dicionário vazio e termina sem erro. Os casos existentes com `**outras_familias` e `**outras_perguntas` continuam falhando por validações posteriores, razão pela qual o mutante sobrevive. `app/core/mapa/contrato.py:161-194`, `app/core/tests/test_selo_mapa_contrato.py:113-129`, `x_5_placar_p3b.txt:8`.
-
-## 11. P3b — universo e consumidores
-
-| Consumidor | O que recebe |
-|---|---|
-| `sem_contrato()` | Arquivos declarados, lista dos que têm inscrição incompleta e total do universo. `app/core/mapa/contrato.py:219-223` |
-| Selo do mapa | Diferença nos dois sentidos entre arquivos sem contrato e passivo nominal. `app/core/tests/test_selo_mapa_contrato.py:44-61` |
-| `bin/gerar_mapa.py` | Papéis dos arquivos, inscrições e contagens do mapa publicado. `bin/gerar_mapa.py:28-42,87-88` |
-| Placar | Numerador e denominador de `mapa_sem_contrato`, fora do TOTAL do Code. `bin/placar_code.sh:267-272` |
-
-Conferi as 103 referências declaradas, correspondentes a 90 autoridades distintas, e a existência dos 75 arquivos atuais.
-
-| Universo | Antes da P3b | Depois |
-|---|---:|---:|
-| Arquivos de juiz | 43 | 42 |
-| Arquivos de porta | 39 | 39 |
-| União | 76 | 75 |
-
-A diferença é exclusivamente `holerite/views.py`. `app/core/juizes.py:190-364,750-765,1072,1219-1235,1339-1342,1707`, `app/core/portas.py:99`, `app/core/mapa/contrato.py:203-216`.
-
-### BLOQUEIA 2 — hipótese de sobrescrita confirmada
-
-Contraexemplo usando formas canônicas e arquivos existentes:
-
-```python
-JUIZES = {'f': {'q': 'core/feriados.py::eh_feriado'}}
-JUIZES['f'] = {'q': 'core/respostas.py::destino_volta'}
-```
-
-`mao_unica._registro` conserva exclusivamente a segunda família. O leitor do mapa produz ambas as referências, conservando uma autoridade que já foi substituída. O mesmo defeito ocorre com uma pergunta repetida dentro do dicionário literal. `bin/mao_unica.py:80,130,137`, `app/core/mapa/contrato.py:190-191`.
-
-**Hoje não existe essa sobrescrita.** As famílias e perguntas das cinco declarações atuais são distintas. Trata-se de escrita futura admitida pelo leitor canônico, com resultado incorreto demonstrável no caminho do mapa. `app/core/juizes.py:190-364,750-765,1072,1219-1235,1339-1342`.
-
-### BLOQUEIA 3 — forma desconhecida pode alterar o universo silenciosamente
-
-```python
-JUIZES = {'f': {'q': 'core/feriados.py::eh_feriado'}}
-globals()['JUIZES'] = {'f': {'q': 'core/respostas.py::destino_volta'}}
-```
-
-O leitor novo conserva a primeira referência e não levanta erro, pois sua guarda final procura apenas nós `ast.Name` chamados `JUIZES`. Já `_registro` recusa `globals`. Isso contraria a obrigação D2 do brief P3b. `app/core/mapa/contrato.py:173-194`, `bin/mao_unica.py:57-58,95-96`, `x_8_brief_p3b.md` [linha não verificada].
-
-Nenhuma das formas legítimas atualmente utilizadas é recusada pelo leitor novo. As duas falhas acima demonstram que a gramática e a semântica do registro foram derivadas novamente com diferenças. `app/core/mapa/contrato.py:161-194`, `bin/mao_unica.py:60-142`.
-
-**FILA 3 — diagnóstico perdido no placar.** Quando `universo()` levanta o `ValueError` previsto, o subprocesso do placar descarta stderr e pode imprimir `mapa_sem_contrato=` com numerador e denominador vazios. `bin/placar_code.sh:271-272`.
-
-## 12. `holerite/views.py`
-
-A retirada do universo está correta. O arquivo aparece nos pendentes de smoke de portas e no novo passivo HL31. Sua referência a `_filtrar_universal` não é uma inscrição em `JUIZES`, e o arquivo não consta de `PORTAS`. `app/core/juizes.py:1135-1142,1707-1709`, `app/core/portas.py:99`.
-
-A metade que lê as portas permanece igual. `app/core/mapa/contrato.py:211-216`, `x_1_diff.patch` [linha não verificada].
-
-A divergência de negócio HL31 continua sendo o passivo autorizado da P4. O CSV usa igualdade individual de estado, enquanto o filtro universal consulta `BADGE_ESTADOS`. `app/holerite/views.py:397-413,1079`.
-
-**Veredito:** a volta conjunta certifica zero vermelhos na suíte informada. O bloqueio do selo de host e as duas divergências de projeção permanecem demonstráveis pela leitura do código. `x_9_volta.txt:1`, `bin/tests/test_juiz_novo_tem_corte.sh:26-45`, `app/core/mapa/contrato.py:167-194`. 
-
-Nenhum arquivo foi criado, editado ou apagado. A execução efetiva dos selos de host nesta árvore e as medições de produção permanecem [nao verificado].
-
-_5552 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5553 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
