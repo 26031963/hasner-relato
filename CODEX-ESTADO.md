@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 11:52** · publicado em **20/12/2026 11:52** (UTC-3)
+> Ultima resposta processada: **20/12/2026 11:58** · publicado em **20/12/2026 11:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 11:58 · sessao 05500e7b43fd · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e mutantes | onde: app/templates/ponto/ausencias.html:317
+
+## Entrega
+
+- **D1:** leitura de `msg`, `mensagem` e `erro`, nessa ordem. O texto escolhido alimenta o toast e o histórico. Campos vazios acionam `falhaLoteERecarregar`. (`app/templates/ponto/ausencias.html:317-326`)
+- **D2:** cancelamento com `ok === true` recarrega imediatamente. Os demais resultados passam pelo tratador compartilhado. (`app/templates/ponto/ausencias.html:292-295`)
+- **D3:** a cura está restrita ao consumidor JSON. As decisões, contagens e mensagens continuam nas portas existentes. (`app/ponto/views.py:2359-2487`)
+
+## REDs
+
+Todos em `app/ponto/tests/test_aviso_abono_portas_f2.py`.
+
+| Teste | Resultado esperado na base | [nao verificado]
+|---|---|
+| `test_RED_recusa_de_permissao_das_tres_acoes_mostra_texto_e_recarrega` (:500) | Vermelho. Aprovação e rejeição perdem o texto do 403. Cancelamento descarta a resposta. |
+| `test_RED_cancelamento_parcial_mostra_resultado_real_antes_e_depois_do_get` (:534) | Vermelho. O cancelamento parcial recarrega silenciosamente. |
+| `test_cancelamento_inteiro_recarrega_sem_toast_novo` (:555) | Verde por caracterização. | [nao verificado]
+| `test_RED_lote_respeita_ordem_dos_campos_e_texto_de_falha` (:578) | Vermelho. Exercita adicionalmente a precedência e a ausência de texto com respostas sintéticas. |
+
+O smoke transporta corpo, status HTTP e Content-Type da resposta, além dos múltiplos IDs selecionados. As asserções anteriores de recuperação foram preservadas. (`app/ponto/tests/test_aviso_abono_portas_f2.py:596-656`)
+
+## Mutantes
+
+### M1 — Retira `mensagem` e `erro` da leitura
+
+Morte esperada pelo RED de permissão e pelo RED da ordem dos campos, na comparação do toast recuperado (`app/ponto/tests/test_aviso_abono_portas_f2.py:607`).
+
+```diff
+diff --git a/app/templates/ponto/ausencias.html b/app/templates/ponto/ausencias.html
+--- a/app/templates/ponto/ausencias.html
++++ b/app/templates/ponto/ausencias.html
+@@ -318 +318 @@
+-  var msg = d.msg || d.mensagem || d.erro;
++  var msg = d.msg;
+```
+
+### M2 — Restaura a recarga cega do cancelamento
+
+Morte esperada pelo RED do cancelamento parcial e pelo cenário de cancelamento do RED de permissão (`app/ponto/tests/test_aviso_abono_portas_f2.py:523-524`, `:552-553`, `:607`).
+
+```diff
+diff --git a/app/templates/ponto/ausencias.html b/app/templates/ponto/ausencias.html
+--- a/app/templates/ponto/ausencias.html
++++ b/app/templates/ponto/ausencias.html
+@@ -292,4 +292 @@
+-    }).then(function (r) { return r.json(); }).then(function (d) {
+-      if (d.ok === true) location.reload();
+-      else toastLoteERecarregar(d);
+-    }, falhaLoteERecarregar);
++    }).then(function (r) { return r.json(); }).then(function () { location.reload(); }, falhaLoteERecarregar);
+```
+
+### M3 — Retira o texto do histórico
+
+Morte esperada pelos REDs de permissão e cancelamento parcial. O toast imediato sobrevive, mas a contagem do texto no documento recarregado falha (`app/ponto/tests/test_aviso_abono_portas_f2.py:607`).
+
+```diff
+diff --git a/app/templates/ponto/ausencias.html b/app/templates/ponto/ausencias.html
+--- a/app/templates/ponto/ausencias.html
++++ b/app/templates/ponto/ausencias.html
+@@ -321 +321 @@
+-  history.replaceState({...history.state, ausenciaLote: {msg: msg, tipo: d.ok ? 'sucesso' : 'erro'}}, '');
++  history.replaceState({...history.state, ausenciaLote: {tipo: d.ok ? 'sucesso' : 'erro'}}, '');
+```
+
+## Prova
+
+- Sintaxe Python conferida com `ast.parse`, retorno 0, usando `PYTHONDONTWRITEBYTECODE=1`. (`app/ponto/tests/test_aviso_abono_portas_f2.py:1`)
+- Execução dos REDs, caracterização, Chromium, aplicação e morte dos mutantes, suite e ocorrência em produção [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/templates/ponto/ausencias.html::toastLoteERecarregar, testemunha=app/ponto/views.py:2359-2487 e app/core/middleware.py:19-40, RED=app/ponto/tests/test_aviso_abono_portas_f2.py:500-593, quem-mais-le=app/templates/ponto/ausencias.html:212-216 e :284-350, juizes novos=0, padrao=fonte unica
 
 ## 20/12 11:52 · sessao 9ac24526993b · O38 · construtor · origem=Code
 
@@ -1721,182 +1795,4 @@ Nenhuma expectativa de teste existente foi alterada. [nao verificado]
 
 A certificação permanece com o Code e o opus verificador.
 
-## 20/12 11:06 · sessao 1535e4a99460 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | proximo: tornar os pushes dependentes do commit e completar a prova do rollback | onde: app/ponto/management/commands/detectar_ausencias.py:790-799
-
-O x_7 fecha o **B1 do x_8 quanto à gravação parcial no banco**. Mas ainda existe um efeito externo que pode sobreviver ao dia desfeito. `app/ponto/services/veredito_celula.py:512-519`, `app/ponto/management/commands/detectar_ausencias.py:790-799`.
-
-## Achados
-
-### B1 — BLOQUEIA — Push de chamado desfeito pelo rollback [nao verificado]
-
-O escritor da batida dispara o cartório durante o `post_save`. O cartório pode emitir uma cobrança pela porta `detectar_ausencias._abrir_chamado`, que chama `push_supervisao` sincronicamente, antes do commit. `app/ponto/signals.py:129-139,167-172`, `app/ponto/services/cartorio.py:2107-2128`, `app/ponto/management/commands/detectar_ausencias.py:790-799`.
-
-**Contraexemplo concreto pela leitura do código:**
-
-1. Colaborador com adesão anterior, escala semanal com trabalho em 19 e 20/11, célula de 19/11 ainda sem cobrança e turno de 20/11 das 19h às 07h. Novembro aberto e dezembro exportado. `app/escala/models.py:966-970`, `app/ponto/portas/celula.py:1472-1474`.
-2. O Resolver aceita a entrada de 20/11. O signal julga também a véspera, que pode receber `FURO_SEM_COBRANCA`. `app/ponto/services/veredito_celula.py:490-497`, `app/ponto/signals.py:129-139`, `app/ponto/supra_juiz.py:364-422`.
-3. O emissor abre o chamado de 19/11 e envia o push com a URL desse chamado. A escala semanal entra no ramo que envia push à supervisão. `app/ponto/management/commands/detectar_ausencias.py:590-597,705-726,790-799`.
-4. A saída de 21/11 é recusada pela F6. O novo rollback elimina a batida e o chamado recém-criado, mas o envio externo já ocorreu. `app/ponto/janelas.py:108-116`, `app/ponto/services/veredito_celula.py:512-517`, `app/chamados/push_utils.py:39-47`.
-
-A existência do caminho síncrono está provada pelo código. A entrega efetiva de push nesse cenário em produção [nao verificado]. [nao verificado]
-
-O RED atual verifica callbacks descartados e registros restaurados, porém não observa envios síncronos. Além disso, já prepara um chamado vivo no dia recusado, o que restringe a emissão de uma cobrança nova. `app/ponto/tests/test_guarda_f6_dia_julgado.py:345-385`, `app/ponto/services/cartorio.py:2146-2158`.
-
-### N1 — FILA — Restauração incompleta da instância em outros caminhos de rollback
-
-A restauração de onboarding ocorre exclusivamente no ramo `if erros`. Existe outro rollback explícito, quando havia pergunta aberta e a geração da célula não conseguiu produzi-la. `app/ponto/services/veredito_celula.py:512-528`.
-
-**Contraexemplo:** primeira batida aceita, onboarding ativado, pergunta datada sem célula e geração impossível por vínculo histórico inativo. O gerador pula esse vínculo para datas passadas. A recusa desfaz o banco, mas deixa a instância alterada para o próximo dia do lote. `app/ponto/services/veredito_celula.py:520-528`, `app/ponto/portas/celula.py:1465-1469`, `app/ponto/views.py:3653-3661`.
-
-A ocorrência desse conjunto de condições pelo produtor em produção [nao verificado].
-
-### N2 — FILA — Perda de cobertura da tentativa sem dia forte na testemunha
-
-O teste reescrito passou a fornecer `data_turno=DIA`. Continua provando a dupla proteção da F6, mas deixou de exercitar a consulta por tentativa de `_competencia_que_barra`. `app/ponto/tests/test_guarda_f6_dia_julgado.py:244-271`, `app/chamados/services/materializacao.py:925-934`.
-
-**Contraexemplo de mutante:** retirar somente a consulta T1 de `materializacao.py:930-931`. O novo teste da pergunta datada continuaria passando por esse trecho com o dia preenchido. A morte desse mutante pela suíte restante [nao verificado]. [nao verificado]
-
-### N3 — FILA — Fixture do fio nos RED do Resolver ainda contorna a fábrica
-
-O helper utilizado pelo Resolver cria uma disputa diretamente e chama o emissor inferior, mesmo quando o colaborador nunca bateu. O cartório classifica esse estado como `nunca_bateu`, e a fábrica de produção exclui essas células da emissão. `app/ponto/tests/test_guarda_f6_dia_julgado.py:73-93,328-354`, `app/ponto/services/cartorio.py:1432-1435,1523-1525`, `app/chamados/services/fabrica_da_celula.py:87-89,106-107`.
-
-**Contraexemplo:** o primeiro RED exige pergunta viva antes da primeira batida da vida do colaborador. A fábrica ordinária abstém-se de produzir essa pergunta. A geometria do plantão e a recusa da F6 continuam reais. `app/ponto/tests/test_guarda_f6_dia_julgado.py:345-365`.
-
-Convém completar a prova com adesão anterior e fio emitido pelo julgamento. A ocorrência da configuração atual por outra porta produtiva [nao verificado].
-
-## 1. Retornos e exceções do ato
-
-| Caminho | Resultado da conferência |
-|---|---|
-| Veredito inválido | Recusa anterior ao `atomic`. `app/ponto/services/veredito_celula.py:362-365` |
-| Competência trancada ou motivo ausente | Recusa anterior aos escritores do dia. `app/ponto/services/veredito_celula.py:374-385` |
-| Dia sem trabalho, sem marcos ou ambíguo | Recusa durante a simulação, anterior aos escritores. `app/ponto/services/veredito_celula.py:402-470` |
-| Flip alcança outro dia trancado | Recusa anterior ao primeiro flip. `app/ponto/services/veredito_celula.py:474-481` |
-| Flip recusado | Acumula erro e desfaz o ato inteiro. `app/ponto/services/veredito_celula.py:486-488,512-517` |
-| Batida recusada ou exceção no escritor | Acumula erro e desfaz o ato inteiro. `app/ponto/services/veredito_celula.py:490-499,512-517` |
-| Justificado sem tipo | Recusa anterior à criação da ausência. `app/ponto/services/veredito_celula.py:501-504` |
-| `AusenciaInvalida`, inclusive faltou | Desfaz o ato inteiro. `app/ponto/services/veredito_celula.py:505-517` |
-| Geração de célula sem resultado | Rollback explícito, com a ressalva N1. `app/ponto/services/veredito_celula.py:520-528` |
-| Exceção no recompute, fechamento do fio, lavra ou consulta do aviso | A exceção atravessa o `atomic`, desfazendo suas escritas. `app/ponto/services/veredito_celula.py:519-547` |
-
-Os escritores internos também estão abrangidos pelo rollback exterior. `flip_tipo`, `anotar`, `criar_ausencia`, a reabertura da ausência e `recompute_turnos` usam seus próprios blocos transacionais. A saída bem-sucedida desses blocos continua subordinada à transação do Resolver. `app/ponto/services/flip_batida.py:20-28`, `app/ponto/registro_batida.py:350-393`, `app/ponto/services/ausencia.py:338-356,475-492,705-721`, `app/ponto/nucleo.py:59-68`.
-
-Há uma distinção preservada da base. Uma batida aceita com conflito S148 pode retornar simultaneamente batida e texto de conflito. O Resolver considera essa escrita aceita. `app/ponto/registro_batida.py:216-234`, `app/ponto/services/veredito_celula.py:492-497`.
-
-**Conclusão:** nenhuma rota de erro de negócio examinada conserva a escrita do dia. O bloqueio anterior de fechamento parcial está corrigido. `app/ponto/services/veredito_celula.py:512-528`.
-
-## 2. Transação exterior e lote
-
-O `set_rollback(True)` age dentro do `atomic` próprio do Resolver. Havendo transação exterior saudável, desfaz o savepoint daquele dia. Os trabalhos anteriores permanecem subordinados ao commit exterior. `app/ponto/services/veredito_celula.py:365,516`, `app/chamados/services/trava_do_colaborador.py:35-42`.
-
-- A tela chama a porta individualmente para cada dia e continua após uma recusa retornada. `app/ponto/views.py:3653-3665`.
-- `declarar_dia` transforma a recusa de `faltou` em `ValueError` e trata a falha individualmente no lote. `app/ponto/services/declarar_dia.py:164-176,213-219`.
-- O teste do lote conserva as duas batidas do dia bom e elimina as do recusado. `app/ponto/tests/test_guarda_f6_dia_julgado.py:434-452`.
-
-Um comando chamando a porta dentro de transação exterior segue a mesma estrutura transacional. Execução específica por comando [nao verificado].
-
-A tela ainda executa a reconciliação do intervalo completo quando pelo menos um dia é aceito. Essa reconciliação pode relavrar o dia recusado pelo cartório, conforme os fatos que permaneceram gravados. `app/ponto/views.py:3664-3665`, `app/colaboradores/services/pos_vinculo.py:65-96`.
-
-## 3. Efeitos fora do banco
-
-| Efeito | Conferência |
-|---|---|
-| Push | **B1.** Existe envio síncrono antes do rollback. `app/ponto/management/commands/detectar_ausencias.py:790-799` |
-| Notificação PostgreSQL | Emitida pela conexão do ato, mediante `pg_notify`. `app/ponto/realtime.py:35-39` |
-| Recalcular fechamento | Agendado por `on_commit`. `app/ponto/services/fechamento.py:2294-2296` |
-| Consumidor de ausência | Agendado por `on_commit`. `app/ponto/signals.py:290-311` |
-| Núcleo e outbox | Escritas na mesma transação. `app/ponto/nucleo.py:59-68` |
-| Arquivo de foto ou documento | Os argumentos do Resolver não fornecem arquivos aos escritores. `app/ponto/services/veredito_celula.py:492-508` |
-| Log de recusa | Permanece intencionalmente depois da devolução do erro à tela. `app/core/respostas.py:158-160`, `app/core/recusa_critica.py:70-86` |
-| Contexto mensal da batida | Restaurado em `finally`. `app/ponto/registro_batida.py:30-38` |
-| Memória do cartório | Atas e vereditos temporários descartados ao terminar o julgamento. `app/ponto/services/cartorio.py:1263-1266` |
-
-A estampa da trava acompanha os savepoints. Se a trava já pertencia à transação exterior, permanece válida. O memo de toque guarda somente respostas positivas, e a recusa nova ocorre antes da assinatura administrativa que poderia produzi-las. `app/chamados/services/trava_do_colaborador.py:35-84`, `app/chamados/juizes.py:1386-1413,1472-1481`, `app/ponto/services/veredito_celula.py:512-540`.
-
-A restauração contempla os dois campos de onboarding alteráveis pelo signal e pelo `save`. Esse `save` também normaliza CPF e pode preencher matrícula ausente. Colaborador de produção com esses valores inconsistentes [nao verificado]. `app/colaboradores/signals.py:86-101`, `app/colaboradores/models.py:420-439`.
-
-## 4. Ordem do recompute
-
-No ato aceito, o recompute final continua depois dos flips e das novas batidas, antes da geração da célula e do fechamento do fio. A mudança de posição atravessa somente a checagem de erros. `app/ponto/services/veredito_celula.py:483-530`, anexo x_7.
-
-O controle positivo verifica batidas, onboarding, callbacks, veredito administrativo, pergunta materializada e chamado encerrado. `app/ponto/tests/test_guarda_f6_dia_julgado.py:415-432`.
-
-## 5. Sucesso parcial legítimo
-
-A gravação parcial dentro de um dia passa a ser recusada integralmente, conforme D1. O lote de dias mantém o sucesso parcial e o toast de aviso. `app/ponto/services/veredito_celula.py:512-517`, `app/ponto/views.py:3671-3685`.
-
-O aviso de abono com batidas apuráveis permanece em `acoes` no ato aceito. `app/ponto/services/veredito_celula.py:542-548`, `app/ponto/tests/test_veredito_view.py:110-125`.
-
-O plantão atravessando competência exportada fica dependente da resolução da recusa indicada pela F6. A tela apresenta o motivo e conserva o fio anterior, conforme o RED. `app/ponto/janelas.py:115-116`, `app/ponto/tests/test_guarda_f6_dia_julgado.py:367-381`.
-
-## 6. Mordida dos testes reescritos [nao verificado]
-
-- A exceção agora nasce pela solicitação real de anuência. O teste conserva as asserções de ausência de anotação, anexo, push, fechamento e nova batida. `app/ponto/tests/test_guarda_f6_dia_julgado.py:208-241`.
-- A pergunta datada conserva as asserções de recusa da testemunha e do escritor. `app/ponto/tests/test_guarda_f6_dia_julgado.py:244-271`.
-- A tentativa sem dia declarado continua coberta diretamente no chokepoint, inclusive para origem de disputa. `app/ponto/tests/test_guarda_f6_dia_julgado.py:115-180`, `app/ponto/tests/test_ajuste_retroativo_folha_fechada.py:56-64`.
-- A materialização real de âncora ainda exercita um escritor sem `data_turno` explícito. Seu controle positivo verifica a batida criada no instante declarado. `app/chamados/services/materializacao.py:1814-1824`, `app/chamados/tests/test_fio_ancora.py:100-128`.
-
-A cobertura da tentativa sem dia forte especificamente na testemunha de materialização tem a lacuna N2.
-
-## 7. RED, mutantes e vermelho da volta
-
-O x_4 informa 292 testes verdes no controle e quatro falhas no RED. Os quatro correspondem às regressões bancárias esperadas. `app/ponto/tests/test_guarda_f6_dia_julgado.py:366,405,439,465`.
-
-| Mutante | Mordida esperada conferida no teste | [nao verificado]
-|---|---|
-| M1 | Entrada ou flip sobrevivente. Linha 366 ou 405. |
-| M2 | Escrita sobrevive ao retorno de erro. Linha 366. |
-| M3 | `acoes` contém operações desfeitas. Linha 367. |
-| M4 | Batida nova permanece após flip recusado. Linhas 464-467. |
-| M5 | Instância reutilizada conserva onboarding verdadeiro. Linha 385. |
-| J1 | Guarda desconhecida perde a recusa obrigatória. Linhas 162-173. |
-| J2 | Dezembro exportado passa a admitir saída. Linhas 126-133. |
-| J3 | Novembro aprovado deixa de barrar a marca de dezembro. Linhas 115-124, 261-263. |
-| J4 | Consulta por tentativa deixa de funcionar corretamente. Linhas 135-146. |
-| J5 | Batida de chão passa a sofrer a guarda. Linhas 184-194. |
-| J6 | Aprovação de exceção alcança efeitos indevidos. Linhas 228-241. |
-| T1 | Turno continua aberto às 09h locais. Linha 250. |
-| T2 | Retirada da proteção do dia julgado permite a aplicação. Linha 261. |
-
-Todas as linhas da tabela pertencem a `app/ponto/tests/test_guarda_f6_dia_julgado.py`. A correspondência dos mutantes J segue a descrição da volta anterior. Os patches individuais de J1–J6 e os tracebacks efetivos das mortes [nao verificado].
-
-M4 usa recusa simulada do flip. Prova o tratamento da recusa pelo Resolver, com a outra escrita real. `app/ponto/tests/test_guarda_f6_dia_julgado.py:454-467`.
-
-**J3 conserva a mordida correta:** o teste datado exige recusa pelo novembro aprovado, enquanto dezembro está aberto. O mutante relatado que elimina o dia julgado da F6 viola essa asserção. `app/ponto/tests/test_guarda_f6_dia_julgado.py:258-268`, `app/ponto/janelas.py:108-116`.
-
-**Vermelho de x_5:** os seis testes listados são compatíveis com o descompasso F4 já registrado no x_8. O registro ainda exige 47 derivações, B1=44 e a ocorrência removida do propositor. `app/core/tests/test_medida_turno_do_par.py:131-132,229,287`.
-
-As cinco falhas da catraca decorrem dessa divergência. O sexto teste chama a mesma `_catraca`. `app/core/tests/test_medida_turno_do_par.py:480-486,518-550,625-633,768-775,899-906`, `app/chamados/tests/test_e3_c8c_sem_banco.py:153-164`.
-
-Não há outro vermelho informado em x_5. A confirmação independente dos tracebacks e da medição [nao verificado].
-
-## 8. Classes de reprovação e competência exportada
-
-- **Segundo juiz e derivação paralela:** a simulação continua delegada ao juiz existente. `app/ponto/services/veredito_celula.py:397-401,452-469`.
-- **Segundo escritor:** flip, batida e ausência continuam pelas respectivas portas. `app/ponto/services/veredito_celula.py:486-508`.
-- **Relógio:** a captura do instante permanece depois da trava. `app/ponto/services/veredito_celula.py:365-370`.
-- **Selo sem mordida:** quatro RED bancários e cinco mutantes M discriminam a mudança, com as lacunas apontadas neste laudo. `app/ponto/tests/test_guarda_f6_dia_julgado.py:345-471`.
-- **Ordem de trava:** o colaborador continua travado antes dos escritores. `app/ponto/services/veredito_celula.py:365-367`, `app/ponto/services/flip_batida.py:20-28`.
-- **Campo com dois significados:** os argumentos de dia do turno permanecem iguais à base. `app/ponto/services/veredito_celula.py:492-494`.
-
-Nenhuma alteração de competência exportada decorrente do novo rollback foi identificada pelo código. Valores efetivamente exportados em produção [nao verificado].
-
-## 9. Por que a pergunta falhava às 09h
-
-A margem de expiração do turno aberto é de quatro horas após o fim previsto. Para a jornada 19h–07h, às 09h a entrada ainda pertence a um turno vivo. Às 12h ele já expirou. `app/ponto/turnos.py:1965-2001`.
-
-O nascimento do chamado provoca o julgamento da célula. Com o turno ainda aberto, o classificador não acusa o furo parcial naquele ramo. `app/chamados/signals.py:233-241`, `app/ponto/services/cartorio.py:1731-1738`, `app/ponto/supra_juiz.py:489-501`.
-
-O degrau que explica o vermelho é a absolvição da célula pelo C6. Os valores deduzidos são `veredito='concorde'` e `marcos_pendentes=[]`. A captura desses valores na execução anterior [nao verificado]. `app/escala/models.py:1782-1786`, `app/ponto/services/lastro.py:150-162`, `app/chamados/juizes.py:1649-1665`.
-
-A fábrica evita emitir pergunta sobre célula que absolve. A fixture anterior chamava o emissor inferior diretamente e construía a pergunta mesmo nesse estado. A correção passa a recuperar a pergunta produzida pelo próprio julgamento depois da expiração. `app/chamados/services/fabrica_da_celula.py:120-121`, `app/ponto/tests/test_guarda_f6_dia_julgado.py:80-93,244-253`.
-
-**O conserto temporal é correto.** A falha anterior é explicável pela preparação artificial da fixture. Defeito correspondente em produção [nao verificado].
-
----
-
-**Veredito final:** B1 do x_8 resolvido no banco. A volta ainda bloqueia pela possibilidade de notificar um chamado que desaparece com o rollback. Os antigos F2, F3 e F4 permanecem com seus destinos próprios. `app/ponto/services/veredito_celula.py:512-519`, `app/ponto/management/commands/detectar_ausencias.py:790-799`.
-
-_5605 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5606 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

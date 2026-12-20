@@ -1347,6 +1347,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 11:53 DECIDIDO PELA LEI LEI-AKITA 6 e PRINCIPIO: AVISO-ABONO-EM-DIA-TRABALHADO cura na tela, pelo tratador que ja existe | contestavel; os 2 itens de fila do verif_g3 vao ao ESMERIL
 - 11:53 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: construtor_g4 -> Codex construtor, na fila da vaga (as 2 ocupadas: VINCULO pr6 e O38 dz3)
 - 11:53 superado SELOS-LENTOS-CENSO-300 insumo_final_cj4/r.rc (11:53 rc=9): parado por mim, esperava o host_cj4; refeito em insumo_final_cj4_b
+- 11:53 colhido O38 construtor_dz3/r.rc (11:52 rc=0): parou sem alterar nada; o brief meu deixou fora da lista um duble que devolve vazio (test_fio_le_o_juiz.py:251); censo dos dubles refeito
+- 11:53 DESPACHO O38: construtor_dz3b -> Codex construtor, na fila da vaga, com os quatro testes que faltavam na lista
+- 11:55 colhido BO-ROTULO-FILA-DO-VERIF-RF2 recorte_i7/r.rc (11:55 rc=0): controle, RED e mutantes pelo rc do recorte; volta_i7 e verif_i7 seguem em cadeia
+- 11:58 colhido AVISO-ABONO-EM-DIA-TRABALHADO construtor_g4/r.rc (11:58 rc=0): a tela mostra o texto da porta nas tres acoes do lote; diff lido, dois arquivos
+- 11:58 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: recorte_g4 e volta_g4 na pista; verif_g4 -> Codex, encadeado nos dois
+- 11:59 colhido DIA-FILA-ABANDONO-COMPETENCIA volta_ab3/r.rc (11:58 rc=0): 21003 testes, 0 vermelhos, ruff limpo; recorte_ab3 ainda na fila, verif_ab3 depois dele
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
