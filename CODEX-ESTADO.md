@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 00:05** · publicado em **20/12/2026 00:05** (UTC-3)
+> Ultima resposta processada: **20/12/2026 00:09** · publicado em **20/12/2026 00:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 00:09 · sessao 414fcdf5fbd2 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code conferir RED, mutantes e suite | onde: app/ponto/janelas.py:87
+
+**Construído.**
+
+- D1. `dias_da_competencia` devolve a tupla original, consumida por `competencia_fechada` (`app/ponto/janelas.py:87–105`).
+- D2. A guarda da folga consome essa função (`app/ponto/services/veredito_celula.py:373`).
+- D3. Os dois registros acompanham a extração. Pela leitura do detector, permanece 47 (`app/core/tests/test_medida_turno_do_par.py:131,213,271`; `app/ponto/tests/test_contract_no_batida_date.py:258`).
+- D4. Testes de competência civil preservados integralmente (`app/ponto/tests/test_folga_trabalhada_resolve.py:262,272`).
+
+**Prova:** cinco arquivos passaram pelo `py_compile`, executado via `runpy` com gravação de bytecode interceptada. Suite e RED em execução [nao verificado]. [nao verificado]
+
+**Mutante M1**, conferido com `git apply --check --recount --unidiff-zero`:
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -373 +373 @@
+-    dias_envolvidos = sorted({dia for b in batidas for dia in dias_da_competencia(b.timestamp, data)})
++    dias_envolvidos = [data]
+```
+
+RED esperado nos dois testes de competência civil, pois M1 omite o dia da saída (`app/ponto/tests/test_folga_trabalhada_resolve.py:262,272`).
+
+M2–M5 conservam as âncoras de vínculo, mapa de dias, ordem das travas e oferta da tela (`app/ponto/services/veredito_celula.py:384,398,424,430`; `app/colaboradores/services/calendario.py:797`). Aplicabilidade dos patches literais da volta 3 [nao verificado].
+
+LEI-AKITA: origem=app/ponto/janelas.py::competencia_fechada, testemunha=dias_da_competencia, RED=core.tests.test_medida_turno_do_par e ponto.tests.test_contract_no_batida_date, quem-mais-le=app/chamados/services/materializacao.py:928, app/ponto/registro_batida.py:208, app/ponto/services/flip_batida.py:48, app/ponto/services/veredito_celula.py:381, juizes novos=0, padrao=Single Source of Truth.
 
 ## 20/12 00:05 · sessao daca64bc9271 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
 
@@ -2669,18 +2699,4 @@ Existem dois casos de newline sob `models/`, dois nomes com bytes inválidos no 
 
 **Fecha sem obra independente.** A saída simples cabe antes do `git add` da encadeada, recusando caminhos que a representação existente não comporta. `bin/codex_pergunta.sh:679-692`, `bin/codex_pergunta.sh:1262-1265`.
 
-## 19/12 23:12 · sessao 2d9ccf8d8d5c · - · - · origem=Ronald (tmux)
-
-- O novo `atomic` cobre todas as quatro etapas da reconciliação. Em autocommit, a batida antecede essa transação, enquanto a reconciliação passa a confirmar integralmente. Dentro de transação do chamador, o novo savepoint isola suas alterações. O receiver captura exceções e ainda tenta fechar a adesão. `app/chamados/reconciliador.py:1929-1970`, `app/ponto/registro_batida.py:222-230`, `app/ponto/signals.py:245-276`.
-
-- Erros SQL engolidos em `reatar_pergunta_orfa` ou `retratar_premissa_morta_colab` podem abortar toda a transação nova, inclusive alterações anteriores. A proteção `SELECT 1` existente cobre exclusivamente o lote de absolvição por célula. O comentário documenta que um commit de transação abortada pode devolver sucesso silencioso, com risco de contador incorreto. `app/chamados/reconciliador.py:2082-2088`, `2144-2147`, `1995-2015`, `782-795`. Ocorrência efetiva [nao verificado].
-
-- Os callbacks de fechamento de beco, reconciliação do pai e retomada de regularizações confirmadas passam a esperar o commit da reconciliação inteira em autocommit. Sob transação externa, já aguardavam seu commit. `app/chamados/signals.py:252-265`, `383-403`, `132-156`. A emissão do evento da pergunta é síncrona e participa da transação. `app/chamados/signals.py:269-285`.
-
-- O consumidor em lote de EventoCelula chama os auxiliares diretamente, sob sua própria transação por colaborador. Portanto o decorador novo e a etapa nova não entram nesse caminho. `app/chamados/reconciliador.py:1691-1707`, `1772-1804`.
-
-- Os lotes do Resolver e da regularização externa já abrem transação e tomam as travas. Cada batida produz uma chamada indireta pelo receiver, agora sob savepoint próprio. A trava permanece até o fim do lote. Eliminar esse savepoint traz risco de contaminar a transação do chamador em caso de erro, situação explicitamente documentada para outro receiver. `app/ponto/services/veredito_celula.py:349-367`, `488-498`, `app/chamados/services/regularizacao_ext.py:61-72`, `104-115`, `127-194`, `app/chamados/services/trava_do_colaborador.py:32-39`, `app/chamados/signals.py:116-129`.
-
-- A nova etapa captura falhas do fechamento da disputa fora de seu savepoint. Falhas antes disso podem propagar e desfazer toda a reconciliação. `app/chamados/reconciliador.py:1903-1926`, `app/chamados/services/fio.py:1739-1767`. Efeitos em produção [nao verificado].
-
-_5317 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5318 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
