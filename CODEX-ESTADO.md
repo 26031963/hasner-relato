@@ -1,7 +1,160 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 20:26** · publicado em **20/12/2026 20:26** (UTC-3)
+> Ultima resposta processada: **20/12/2026 20:31** · publicado em **20/12/2026 20:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 20:31 · sessao 1b499bac1e47 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado | proximo: lista ao DP e completar a medida dos 31 dias pendentes | onde: x_1_total.txt:271, x_5_sonda_destinos.md:332
+
+## 1. Explicação da lacuna 12/43
+
+**A lacuna é de medição da sonda.** Os 43 dias foram individualizados nas duas árvores, mas a i3 deixou de capturar a resposta da regra em 31 deles. `x_1_total.txt:271`
+
+| Competência | Cobertura i3 | Dias mistos | Comparáveis | Publicação nula | Regra real e sem publicação nulas | Dias só na main |
+|---|---:|---:|---:|---:|---:|---:|
+| 2026-10 | 698/698 | 16 | 0 | 16 | 16 | 0 |
+| 2026-11 | 654/654 | 13 | 4 | 9 | 9 | 0 |
+| 2026-12 | 603/603 | 14 | 8 | 6 | 6 | 0 |
+| **Total** | **1955/1955** | **43** | **12** | **31** | **31** | **0** |
+
+Fonte da tabela: `x_3_lotes_i3.txt:1-41`, `x_2_main.txt:4,12,20`, `x_1_total.txt:253-271`.
+
+### Onde a sonda perde a medida
+
+- `observar_dia` registra a resposta real e a contraprova com `he_publicada=None`. `x_5_sonda_destinos.md:279-296`
+- O `except Exception: respostas.clear()` pode apagar todas as capturas daquele colaborador na competência, permitindo que a apuração prossiga. `x_5_sonda_destinos.md:298-333`
+- Quando `respostas.get(d)` devolve `None`, a sonda atribui `None` à publicação e às duas respostas da regra. `x_5_sonda_destinos.md:335-345`
+- A consolidação depende de valores numéricos em `regra_sem_publicacao_h` e `main_h`. Sem eles, produz `PENDENTE_DE_MEDIDA`. `x_5_sonda_destinos.md:35`, função `consolidar`.
+
+A causa concreta da ausência de cada captura, seja exceção ou dia não visitado pelo consumidor, permanece [nao verificado].
+
+Os 31 dias podem ter destino determinável mediante uma captura completa. Sua impossibilidade de destinação permanece [nao verificado].
+
+## 2. LISTA AO DP
+
+### Rubricas com diferença medida
+
+Delta positivo significa `regra_sem_publicacao_h − main_h`. A coluna h+min está arredondada ao minuto mais próximo. A equivalência dessa contraprova com a cura integral permanece [nao verificado]. `x_5_sonda_destinos.md:39`
+
+| Colab ID | Data | Competência | Rubrica | Delta (min) | h+min | Estado | Fonte |
+|---:|---|---|---|---:|---|---|---|
+| 174 | 2026-11-14 | 2026-11 | HE50 | +32,9277 | 0h33 | nao_entregue | `x_1_total.txt:94` |
+| 382 | 2026-12-18 | 2026-12 | HE50 | +117,9199 | 1h58 | nao_entregue | `x_1_total.txt:159` |
+| 474 | 2026-12-17 | 2026-12 | HE50 | +84,9439 | 1h25 | nao_entregue | `x_1_total.txt:164` |
+| 474 | 2026-12-18 | 2026-12 | HE50 | +85,4946 | 1h25 | nao_entregue | `x_1_total.txt:169` |
+| 627 | 2026-12-17 | 2026-12 | HE50 | +120,0000 | 2h00 | nao_entregue | `x_1_total.txt:174` |
+| 627 | 2026-12-17 | 2026-12 | HE100 | +530,1094 | 8h50 | nao_entregue | `x_1_total.txt:175` |
+| 922 | 2026-10-25 | 2026-11 | HE100 | +319,4984 | 5h19 | nao_entregue | `x_1_total.txt:135` |
+| 922 | 2026-10-27 | 2026-11 | HE100 | +457,8244 | 7h38 | nao_entregue | `x_1_total.txt:140` |
+| 922 | 2026-12-15 | 2026-12 | HE100 | +360,8350 | 6h01 | nao_entregue | `x_1_total.txt:185` |
+| 922 | 2026-12-18 | 2026-12 | HE50 | +120,0000 | 2h00 | nao_entregue | `x_1_total.txt:189` |
+| 922 | 2026-12-18 | 2026-12 | HE100 | +173,8702 | 2h54 | nao_entregue | `x_1_total.txt:190` |
+
+**Destino: `DP_CONFERIR_RUBRICA` — 11 diferenças, 9 dias, 5 colaboradores distintos.** `x_1_total.txt:94-218`
+
+### Totais medidos por competência e rubrica
+
+| Competência | HE50 | HE100 | HE100 feriado | HE50 noturna | HE100 noturna |
+|---|---:|---:|---:|---:|---:|
+| 2026-10 | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] |
+| 2026-11 | 32,9277 min (0h33) | 777,3228 min (12h57) | 0 | 0 | 0 |
+| 2026-12 | 528,3585 min (8h48) | 1064,8146 min (17h45) | 0 | 0 | 0 |
+| **Total medido** | **561,2862 min (9h21)** | **1842,1373 min (30h42)** | **0** | **0** | **0** |
+
+Fonte: `x_1_total.txt:256-270`.
+
+| Competência | HE50 + HE100 | h+min |
+|---|---:|---:|
+| 2026-10 | [nao verificado] | [nao verificado] |
+| 2026-11 | 810,2505 min | 13h30 |
+| 2026-12 | 1593,1731 min | 26h33 |
+| **Total medido** | **2403,4235 min** | **40h03** |
+
+Fonte: `x_1_total.txt:256-270`. A diferença de 0,0001 min na soma das competências decorre do arredondamento independente dos totais. `x_5_sonda_destinos.md:35`, função `consolidar`.
+
+### Pendências de medida para o DP
+
+Nas 31 linhas abaixo, as cinco rubricas têm delta em minutos e h+min [nao verificado]. O destino informado pela sonda é `PENDENTE_DE_MEDIDA`. `x_1_total.txt:4-218`
+
+| Colab ID | Data | Competência | Rubrica | Estado | Fonte |
+|---:|---|---|---|---|---|
+| 277 | 2026-10-02 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:4-8` |
+| 277 | 2026-10-18 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:9-13` |
+| 384 | 2026-09-26 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:14-18` |
+| 439 | 2026-10-10 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:19-23` |
+| 516 | 2026-09-22 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:24-28` |
+| 820 | 2026-10-05 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:29-33` |
+| 879 | 2026-10-16 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:34-38` |
+| 922 | 2026-09-26 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:39-43` |
+| 932 | 2026-10-07 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:44-48` |
+| 932 | 2026-10-09 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:49-53` |
+| 932 | 2026-10-15 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:54-58` |
+| 932 | 2026-10-17 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:59-63` |
+| 932 | 2026-10-19 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:64-68` |
+| 944 | 2026-10-11 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:69-73` |
+| 949 | 2026-10-16 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:74-78` |
+| 962 | 2026-10-11 | 2026-10 | 5 HE | nao_entregue | `x_1_total.txt:79-83` |
+| 81 | 2026-11-11 | 2026-11 | 5 HE | nao_entregue | `x_1_total.txt:84-88` |
+| 130 | 2026-10-29 | 2026-11 | 5 HE | nao_entregue | `x_1_total.txt:89-93` |
+| 220 | 2026-11-10 | 2026-11 | 5 HE | nao_entregue | `x_1_total.txt:104-108` |
+| 250 | 2026-11-06 | 2026-11 | 5 HE | nao_entregue | `x_1_total.txt:109-113` |
+| 515 | 2026-10-27 | 2026-11 | 5 HE | nao_entregue | `x_1_total.txt:114-118` |
+| 788 | 2026-11-02 | 2026-11 | 5 HE | nao_entregue | `x_1_total.txt:119-123` |
+| 820 | 2026-10-28 | 2026-11 | 5 HE | nao_entregue | `x_1_total.txt:124-128` |
+| 820 | 2026-11-03 | 2026-11 | 5 HE | nao_entregue | `x_1_total.txt:129-133` |
+| 1011 | 2026-11-03 | 2026-11 | 5 HE | nao_entregue | `x_1_total.txt:144-148` |
+| 250 | 2026-12-18 | 2026-12 | 5 HE | nao_entregue | `x_1_total.txt:149-153` |
+| 282 | 2026-12-08 | 2026-12 | 5 HE | nao_entregue | `x_1_total.txt:154-158` |
+| 865 | 2026-12-13 | 2026-12 | 5 HE | nao_entregue | `x_1_total.txt:179-183` |
+| 1052 | 2026-12-12 | 2026-12 | 5 HE | nao_entregue | `x_1_total.txt:199-203` |
+| 1102 | 2026-12-18 | 2026-12 | 5 HE | nao_entregue | `x_1_total.txt:209-213` |
+| 1105 | 2026-12-18 | 2026-12 | 5 HE | nao_entregue | `x_1_total.txt:214-218` |
+
+### Dias comparados com delta zero
+
+| Colab ID | Data | Competência | Rubrica | Delta | Estado | Fonte |
+|---:|---|---|---|---|---|---|
+| 219 | 2026-11-13 | 2026-11 | 5 HE | 0 min (0h00) | nao_entregue | `x_1_total.txt:99-103` |
+| 992 | 2026-12-18 | 2026-12 | 5 HE | 0 min (0h00) | nao_entregue | `x_1_total.txt:194-198` |
+| 1069 | 2026-12-08 | 2026-12 | 5 HE | 0 min (0h00) | nao_entregue | `x_1_total.txt:204-208` |
+
+Conferência de cobertura da lista: **9 dias com diferença + 31 pendentes + 3 com delta zero = 43 dias.** `x_1_total.txt:271`
+
+### Achados adicionais dos lotes
+
+Há divergências mensais entre fechamento lido e gravado na passagem main que merecem conferência própria.
+
+| Colab ID | Competência | Rubrica | Delta mensal (min) | Estado |
+|---:|---|---|---:|---|
+| 384 | 2026-10 | HE100/feriado | +441,6 | nao_entregue |
+| 944 | 2026-10 | HE100/feriado | +422,4 | nao_entregue |
+| 962 | 2026-10 | HE100/feriado | +439,8 | nao_entregue |
+
+Fonte: `x_2_main.txt:4`. A atribuição desses minutos aos dias mistos está [nao verificado].
+
+O ID 282, em 08/12, também apresenta divergência entre oráculo e motor gravados de **158,9319 min de HE100 e 120 min de HE50**, embora sua contraprova permaneça pendente. `x_2_main.txt:20`, `x_3_lotes_i3.txt:32`.
+
+### Conferência da entrega
+
+**Confirmado nos anexos:** todos os 43 dias e os 34 pares colaborador/competência apresentam `entregue=false`, `exportacao_id=null` e estado `nao_entregue`. `x_1_total.txt:219-252`, `x_2_main.txt:4,12,20`
+
+O juiz de entrega verifica a existência de exportação vigente por empresa e competência. Exportações históricas revogadas e pagamentos efetivamente realizados permanecem [nao verificado]. `app/folha/export.py:668-686,700-706`
+
+## 3. O corte x_4 é contrariado?
+
+| Critério | Resultado |
+|---|---|
+| Diferença em competência entregue | Zero casos identificados. `x_1_total.txt:219-252` |
+| 10 ou mais colaboradores com diferença pela contraprova | Cinco identificados, com nove dias afetados. `x_1_total.txt:94-218` |
+| Impacto financeiro dos 31 dias restantes | [nao verificado] |
+| Dinheiro efetivamente pago incorretamente | [nao verificado] |
+
+A ENTRADA-DE-OBRA, item 2, encaminha ao DP os casos abaixo de dez colaboradores e sem dinheiro errado já exportado. `CLAUDE.md:233-238`
+
+**Nenhum número da contraprova disponível contraria o encerramento determinado pelo x_4.** A ressalva é que a medida incompleta impede certificar o impacto integral abaixo do limite de dez colaboradores. `x_1_total.txt:271`, `x_4_confere_encerra2.md:63,85`
+
+O encaminhamento sustentado pelos dados é manter o encerramento sem pouso, encaminhar as diferenças medidas ao DP e registrar os 31 dias pendentes. `x_4_confere_encerra2.md:63,77-85` [nao verificado]
 
 ## 20/12 20:26 · sessao 164d5e63809f · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
 
@@ -2531,13 +2684,4 @@ O selo de handoff é pétreo porque nomeia `hook_stop_fila1`. O selo de trava at
 
 Codex constrói, opus final confere com APROVA-DIFF, em mão única. Pouso próprio de instrumento. `CLAUDE.md:297-303`, `app/docs/LEIS.md:133`.
 
-## 20/12 19:08 · sessao 916b7994dbc6 · - · - · origem=Ronald (tmux)
-
-- A sonda de identificação deve executar na sombra com a árvore f21f, pela configuração `SONDA_ARVORE=<copia>/app`. A comparação com a main requer execução adicional usando o código da main. `bin/sonda_leitura.sh:227-240`.
-- O envelope aceita somente `[--sombra] <arquivo.py>`. A faixa de colaboradores deve ser parametrizada no próprio Python. `bin/sonda_leitura.sh:56-70`.
-- Recomendo repetir integralmente outubro e novembro em faixas ordenadas por PK, pois os IDs dos 89 colaboradores originalmente processados estão [nao verificado]. A ordenação da autoridade na cópia usa nome. `app/ponto/services/fechamento.py:563`.
-- Com lotes de 50, a previsão para identificar os casos é `28 + ceil(N12/50)` chamadas. Universo de dezembro, duração de cada lote e chamadas adicionais de comparação na main [nao verificado].
-- Colunas propostas para a lista DP incluem escala, ID colaborador, data, competência, rubrica, main em horas/minutos, regra em horas/minutos, diferença em minutos, competência entregue, comparação TXT e destino. `app/docs/RELATO.md:1554,1602`, `app/docs/BACKLOG.md:2553`. Colunas exatas do molde [nao verificado].
-- A lista original e a identidade Git estão [nao verificado], pois `logs/` e `.git` estão ausentes da cópia. O registro do encerramento V2 também está [nao verificado] na cópia, cujo BACKLOG ainda registra o estado de 19/12. `app/docs/BACKLOG.md:2923`.
-
-_5915 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5916 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
