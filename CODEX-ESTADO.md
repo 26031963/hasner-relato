@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:14** · publicado em **20/12/2026 18:14** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:16** · publicado em **20/12/2026 18:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:16 · sessao 88a31fcf57d9 · - · - · origem=Ronald (tmux)
+
+**F5 — SAÍDA SIMPLES, aviso.** Zero colaboradores, zero dia-colab, zero competência entregue no universo observado. O arquivamento adquire travas por item dentro do atomic, e a revalidação faz o mesmo pelo signal. A aquisição coletiva já existe na origem. A única revalidação do acervo ocorreu fora da janela da sonda. `app/chamados/views_arquivar.py:146-159`, `app/chamados/services/arquivo.py:170-175`, `app/colaboradores/signals.py:71-82`, `app/chamados/models.py:2516-2524,3277-3306`. Dano histórico e dinheiro errado exportado [nao verificado].
+
+**F6 — falta uma medida decisória.** Os zero contadores certamente divergentes de quatro medem somente excesso sobre pautas vivas. Os 17 e 88 colaboradores representam uniões, com apenas três donos comuns e zero dia-colab comum. Dano efetivo [nao verificado].
+
+Medir, numa fotografia consistente somente leitura, a divergência exata por destinatário entre:
+
+- `nao_lidas` gravadas e pautas vivas com `lido_em IS NULL`.
+- `atrasadas` gravadas e pautas vivas com prazo anterior à data local.
+
+Contar os destinatários divergentes e o alcance identificável em colaboradores, dia-colab e competência entregue. Os colaboradores vinculados ao destinatário constituem alcance do contador errado, enquanto o prejuízo individual permanece [nao verificado]. `app/pautas/services.py:382-398`, `app/pautas/models.py:57-64`, `app/folha/export.py:668-707`.
+
+**Atenção:** o comando `lavrar_pautas` em dry-run retorna zero sem calcular divergências. O `--apply` escreve. A medição exige consultas de leitura com os predicados acima. A virada do dia também explica divergência temporária de atrasadas. `app/pautas/management/commands/lavrar_pautas.py:1-9,42-52`.
+
+A identidade do contador na cobertura foi confirmada na cópia. Os dois ramos usam **supervisao**, com ordem invertida CP → atendimento e atendimento → CP. O E4B trava separadamente o contador **dp**. `app/ponto/services/cobertura.py:244-249,312-347`, `app/chamados/services/fecho_runtime.py:130-142`.
+
+As tabelas fornecidas permitem conferir a coerência dos números relatados. Recontagem independente das saídas integrais e do `mede.py` [nao verificado].
+
+## 20/12 18:16 · sessao 84f2ddbcbdbc · - · - · origem=Ronald (tmux)
+
+**F1 — OBRA: ORDEM-CADASTRO-CELULA.** Passa nas três perguntas pelo alcance contrafactual medido de 15 colaboradores e 106 dia-colab com alteração A2. Dano efetivo atribuível à corrida [nao verificado]. `CLAUDE.md:233-238`, `mede.py:220-248` (referência do anexo x_1).
+
+- **Já faz?** Parcialmente. A regeneração trava C/E apenas quando encontra cobrança, usa vínculo recebido e células lidas sem trava. Pode sobrescrever o DNA de uma edição concorrente. `app/ponto/portas/celula.py:267-282,341-357,726-741`.
+- **Quanto afeta?** 723 colaboradores, 55.165 dias examinados. 50.623 dias comparáveis, 4.542 excluídos. 186 divergentes até hoje + 22 futuros = 208. A2 mudaria em 106 dias de 15 colaboradores, previsto em 119 dias, com delta absoluto de 70.120 minutos. Zero dias em entregue, comparação financeira com universo vazio. `mede.py:220-248,323-399` (anexo x_1). A comprovação independente do universo e dos números permanece [nao verificado].
+- **Cabe na origem?** Sim. E antes de C quando requerida a proteção da entrega, todos os C do ato antes de V/CD, releitura de vínculo, cadastro e células sob proteção. A antecipação precisa começar nos chamadores que já escrevem V ou travam CD. `app/colaboradores/services/vinculo.py:313-425`, `app/ponto/services/cadastro_futuro.py:30-66`, `app/escala/services/cadastro_tipo.py:342-372`.
+
+**RED mínimo:** REGEN sem cobrança × edição humana, vínculo futuro com aceite × desligamento, plano × foto mensal com cobrança e propagação de template em lote. Preservar o DNA humano e a ordem julgamento→dinheiro, detectar mutantes que restauram aquisição condicional ou releitura anterior à trava. `app/ponto/portas/celula.py:267-357,519-547,726-741`.
+
+**Limites:** divergência histórica pode ser irretroatividade legítima. Coincidência por dia civil mede exposição. A sonda exclui células editadas e ausentes. `app/ponto/management/commands/tripwire_celulas.py:1-7`, `mede.py:57-64,140-144,260-318` (anexo x_1).
+
+**Dependência:** P4-SYNC-FERIADO espera esta entrega. A porta usa os leitores de DNA e cartório existentes. A eventual sobreposição da entrada do cartório com a DIA-DA-BATIDA-JUIZ-UNICO viva exige a quarta pergunta antes de abrir construtor. `app/docs/BACKLOG.md:1929,2214-2215`, `app/docs/CORTES.md:854-855`, `app/ponto/portas/celula.py:530-547`.
 
 ## 20/12 18:14 · sessao 14c20919d728 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -3195,43 +3228,4 @@ def medir():
 
 [truncado em 20000 de 37727 caracteres]
 
-## 20/12 17:59 · sessao a1f7404fc89a · - · - · origem=Ronald (tmux)
-
-**Publicação financeira mista confirmada.** O teste atual passa por `apurar_por_fatia`, com quatro batidas e dois vínculos sobrepostos, sem célula. Demonstra contribuição positiva de HE50 de períodos sem decisão escalar. A expectativa presente consagra o defeito. `app/ponto/tests/test_intervalo_identidade_f21d.py:437-478`.
-
-A publicação ativada por qualquer decisão relevante soma indistintamente todos os períodos normais sobreviventes. O consumidor substitui as rubricas e remove a declaração de ausência de autoridade. `app/ponto/calculador/alimentacao.py:59-64,612-619,720-731`; `app/ponto/calculador/regras.py:905-919`.
-
-**Classe bloqueante:** mistura silenciosa de procedência e bug provado pela porta de produção no caminho da fatia. A gravação de dinheiro exportado errado permanece [nao verificado]. O fechamento grava o oráculo separadamente, enquanto a exportação lê a versão motor. `app/ponto/services/fechamento.py:1504-1542`; `app/ponto/services/dia_pago.py:354-366,394-395`.
-
-A classe já aparecia como FILA 1 em x_2, seção 3. A f21f acrescentou a prova pela composição real. A duplicação histórica em fatias sobrepostas é anterior e a O69 registrava zero casos produtivos em 17/12, com 303 sobreposições todas com célula. O alcance atual permanece [nao verificado]. `app/docs/BACKLOG.md:1552`.
-
-**Cura mínima:** exigir autoridade integral dos períodos normais sobreviventes antes da publicação das cinco rubricas. Preservar o zero do dia integralmente bloqueado e o caminho anterior em dia misto. Subordinar à mesma condição os caminhos de substituição da valoração diária, inclusive a decisão isolada que elimina a contribuição de outro período. `app/ponto/calculador/alimentacao.py:646-674,720-759`.
-
-O leitor residual `reler` emprega o mesmo predicado existencial e conserva a HE de todos os períodos normais, inclusive diante de decisão proveniente de FT. Precisa consumir a mesma condição de cobertura. `app/ponto/calculador/periodo.py:622-637,821-844,891-906`.
-
-O RED deve inverter a expectativa do teste existente, exigir ausência da publicação parcial e aferir rubricas, trabalhado e déficit pela porta real. Deve preservar os controles de publicação homogênea, ausência integral de decisão e bloqueio total. `app/ponto/tests/test_intervalo_identidade_f21d.py:370-400,437-478`.
-
-**Medida:** aproveitar a captura já existente do fechamento em modo leitura em `diff_calculador.py:50-57,137-158`. Contar colaboradores e dias distintos cujo resultado composto, excluídos os bloqueados identificados por `periodos_bloqueados_do_motor`, tenha simultaneamente períodos normais com e sem autoridade relevante. Somar minutos das cinco rubricas e confrontar o consumidor real. O comando pula competências guardadas (`diff_calculador.py:119-125`), cujo estoque pode ser examinado pela autoridade de leitura do espelho (`espelho.py:1031,1224`) e confrontação com o gravado. Resultado atual [nao verificado].
-
-Abaixo de dez colaboradores e sem dinheiro errado exportado, reduzir a lista ao DP ou aviso. `app/docs/CORTES.md:717`. A O69 determina aguardar caso medido antes de reabrir o defeito histórico de sobreposição. `app/docs/BACKLOG.md:1552`.
-
-## 20/12 17:59 · sessao fa28898f2340 · - · - · origem=Ronald (tmux)
-
-**Reconciliador — bloqueio confirmado por regressão da f21f.** O delta x_4 introduz a substituição de faltas vigentes pela identidade escalar antiga e impede a consulta à autoridade da retratação. `app/ponto/management/commands/reconciliar_grade.py:193-201,308-309`.
-
-O contraexemplo aproveita o T1 existente:
-
-1. Cadastro 07:00–12:00, batidas E07:00/S11:50, duração60. A lavra publica duas faltas escalares. `app/ponto/tests/test_intervalo_identidade_f21d.py:77-101`.
-2. `salvar_tipo` altera a duração para295, acima da presença290. A duração muda sem alterar o DNA, como demonstrado no sentido inverso pelo T1. `app/escala/services/cadastro_tipo.py:309-355`; `app/ponto/tests/test_intervalo_identidade_f21d.py:88-93`.
-3. Antes da nova lavra, o reconciliador pode consumir as duas faltas antigas, apesar de o juiz atual determinar desconto zero. `app/ponto/juiz_batida.py:262-273,844-854`; `app/ponto/management/commands/reconciliar_grade.py:193-201`.
-4. Com chamado vivo, mantém ou relavra a cobrança antiga. Sem chamado vivo, conta CREATE antes da isenção e da autoridade de cobrança. `app/ponto/management/commands/reconciliar_grade.py:228-267,308-337`.
-
-A ocorrência e a duração dessa janela em produção permanecem [nao verificado].
-
-**Cuidado na cura:** `classificar_falta` também absolve dias nominalmente completos com uma falta escalar legítima. Retirar isoladamente o bypass voltaria a retratar cobranças legítimas. A identidade escalar precisa acompanhar o julgamento vigente, subordinada às guardas existentes. `app/escala/servico_jornada.py:420-487`.
-
-O RED deve executar a edição inversa do T1 e chamar o reconciliador real antes da relavra explícita, exigindo a extinção da cobrança agora indevida. O T3 deve continuar comprovando a conservação das duas identidades enquanto legítimas. `app/ponto/tests/test_intervalo_identidade_f21d.py:77-108,305-354`.
-
-Contagem somente leitura pelo mesmo universo de `reconciliar_grade` e sua carga de grade e células, confrontando as faltas antigas com `periodos_do_dia`, `classificar_falta`, isenção e cobertura atuais. Contar colaboradores distintos e pares colaborador/data divergentes, discriminando chamados vivos, órfãs e CREATE falso. A incidência permanece [nao verificado]. `app/ponto/management/commands/reconciliar_grade.py:73-115,186-208,410-429`; `app/ponto/services/cartorio.py:1773-1800`.
-
-_5849 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5851 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
