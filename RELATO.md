@@ -1192,6 +1192,13 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 09:06 PUXADA INTERVALO-PRE-ASSINALADO-CONTRATO -> vaga livre (construtor_f21b)
 - 09:07 colhido PIRAMIDE-DOS-JUIZES construtor_p3f/r.rc (09:06 rc=0) -- selo de host: controle verde, RED provado, K3 a K7 mortos, base intacta
 - 09:07 DESPACHO PIRAMIDE-DOS-JUIZES: verif_jp3 em tres partes -> Codex, encadeado no recorte e na volta da jp3
+- 09:16 colhido REABRIR-QUESTIONARIO-DESTRUTIVO volta_rq4/r.rc (09:15 rc=1) -- 20967 testes, 2 vermelhos: duble do contexto que nao aceita chave, e arquivo curado ainda na lista sem relogio
+- 09:16 DESPACHO REABRIR-QUESTIONARIO-DESTRUTIVO: construtor_rq5 -> Codex (so os dois arquivos de teste); verif_rq5 -> Codex, encadeado
+- 09:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f21b/r.rc (09:18 rc=0) -- diff lido, so os tres arquivos; a ligacao dos 26 FAIL ainda depende da volta
+- 09:19 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: verif_f21b -> Codex, encadeado no recorte e na volta
+- 09:20 colhido REABRIR-QUESTIONARIO-DESTRUTIVO construtor_rq5/r.rc (09:19 rc=3) -- inventario recusou por __pycache__ na copia; copia removida, nada aproveitado
+- 09:20 DESPACHO REABRIR-QUESTIONARIO-DESTRUTIVO: construtor_rq5b -> Codex, copia nova e brief que proibe bytecode
+- 09:20 DESPACHO PIRAMIDE-LOTE-POR-CAMADA-2012-0920: conferencia do aval -> Codex verificador; verde registra e emenda o ADR 0004, a P3 em curso nao espera. Literal: logs/AVAIS-2012/piramide_lote_por_camada_2012_0920.txt
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel

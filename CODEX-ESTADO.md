@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 09:18** · publicado em **20/12/2026 09:19** (UTC-3)
+> Ultima resposta processada: **20/12/2026 09:19** · publicado em **20/12/2026 09:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 09:19 · sessao 413c2fee07cb · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar os dois testes e o mutante em Django | onde: app/chamados/tests/test_saida_noturna_c45_sem_banco.py:520
+
+**Correções**
+
+- D1 — `Context()` real, retorno `1` preservado e asserção de `reabrir_tem_pendentes is False`. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:520-522`.
+- D2 — Removida exclusivamente a linha de `test_recobrar_questionario.py`. `app/core/tests/testes_sem_relogio.txt:127`.
+- D3 — Diff restrito aos dois arquivos autorizados.
+
+**Conta do c55:** duas perguntas respondidas, zero pendentes a cobrar e uma resposta corrigível, tanto na competência entregue quanto na aberta. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:406,477,497-522` e `app/chamados/services/acoes_disputa.py:116-133`.
+
+**Provas**
+
+- RED original reproduzido nas duas condições do c55.
+- `py_compile` passou, com gravação de bytecode suprimida. [nao verificado]
+- Varredor do selo executado em memória. Antes, um curado. Depois, zero curados e zero novos.
+- Execução completa impedida pela ausência de `django.template` e `django.test` no sandbox. [nao verificado]
+
+**Mutantes**
+
+- Apagar a atribuição em `app/chamados/templatetags/chamados_tags.py:277` deve provocar `KeyError` na nova asserção. [nao verificado]
+- Repor a linha removida da lista reproduziu a diferença que o selo reprova em `app/core/tests/test_selo_teste_sem_relogio.py:74`.
+
+Certificação pendente pelo Code e pelo opus verificador.
 
 ## 20/12 09:18 · sessao 439edc0c3725 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1803,221 +1829,4 @@ Os números abaixo são transcritos da saída fornecida.
 - **B3:** 45 perguntas, 18 disputas, 18 colaboradores, pelo predicado medido. `mede.py:21-28`.
 - Efeito destrutivo efetivo de uma reabertura, perda de respostas ou alteração de validações: [nao verificado].
 
-## 20/12 08:13 · sessao aed2f471d88e · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
-
-RESUMO: bloqueia 7 | fila 10 | proximo: corrigir a troca do painel, a submissao do campo e a volta do recorte antes de liberar | onde: app/templates/colaboradores/partials/painel_situacional.html:161
-
-## 1. Quem escreve, quem lê e qual definição vence
-
-Há quatro telas hospedeiras e duas formas principais de abertura.
-
-| Hospedeira | Abertura |
-|---|---|
-| Dashboard | `fetch` em `app/templates/core/dashboard2.html:13-26`. |
-| Painel operacional | Modal em `app/templates/core/painel_operacional.html:139`. |
-| Central de chamados | Mesmo modal em `app/templates/chamados/painel_gestao.html:17`. |
-| Vínculos | Mesmo modal em `app/templates/colaboradores/vincular.html:27`. |
-
-Os três últimos incluem `botao_painel_situacional.html`, que dispara o GET por HTMX ao abrir. Existe ainda a abertura direta do partial pelo redirecionamento após regularização. (`app/templates/colaboradores/partials/botao_painel_situacional.html:29-41`, `app/colaboradores/views.py:3146`).
-
-**Ordem de carregamento no dashboard:**
-
-1. A definição antiga de `filtrarPainelAninhado` entra no cabeçalho. (`app/templates/base.html:89`, `app/templates/core/dashboard2.html:28-42`).
-2. O `DOMContentLoaded` abre o painel. (`app/templates/core/dashboard2.html:44-49`).
-3. O partial instala sua própria definição pelo `onerror` da imagem. Essa definição prevalece e possui debounce de 250 ms e cancelamento. (`app/templates/colaboradores/partials/painel_situacional.html:161-198,224`).
-
-Nos modais, a definição funcional também nasce pelo `onerror` do partial. Nas renderizações posteriores, `__pfWired` impede nova instalação. (`app/templates/colaboradores/partials/painel_situacional.html:24-25,224`).
-
-**O caminho da busca fica assim:**
-
-- O campo `ps-q`, agora com `name="q"`, chama a porta JavaScript.
-- A porta serializa o formulário e faz GET.
-- A view lê `q`, aplica `strip()` e chama `filtrar_recorte`.
-- O serviço restringe o universo operacional pelos PKs de `qs_colaborador`.
-- As linhas retornam em HTML. O filtro local aplica empresa, plataforma e sinais, e o paginador determina sua visibilidade.
-
-(`app/templates/colaboradores/partials/painel_situacional.html:42-74,123-141,161-198,257`, `app/colaboradores/views.py:2739,2758-2759`, `app/colaboradores/services/situacional.py:16-26`).
-
-**FILA 1 — segunda porta JavaScript durante a inicialização.** Antes da execução do `onerror`, o dashboard ainda possui a implementação antiga, sem debounce nem proteção contra respostas superadas. O smoke espera a primeira linha ter `data-filtered` antes de digitar, deixando esse intervalo fora da prova. Ocorrência prática [nao verificado]. (`app/templates/core/dashboard2.html:28-42`, `app/templates/colaboradores/partials/painel_situacional.html:224`, `app/core/tests/test_smoke_clique_painel_situacional_busca.py:83-94`).
-
-## 2. Digitação, concorrência e falhas
-
-| Sequência | Resultado conferido |
-|---|---|
-| Digitação contínua, com intervalo inferior a 250 ms | O timer anterior é substituído. |
-| Digitação nova enquanto a resposta anterior chega, antes do próximo GET | O texto mais recente é preservado. |
-| Resposta anterior depois do início de outro GET | O número do pedido impede a substituição. |
-| Foco e cursor no campo durante a resposta | São capturados na chegada e restaurados após a substituição. |
-| Lote antigo depois da troca do painel | Sua sentinela pertence à árvore removida. |
-
-(`app/templates/colaboradores/partials/painel_situacional.html:161-198,313`, `app/core/tests/test_smoke_clique_painel_situacional_busca.py:101-125,235-245`).
-
-**BLOQUEIA 1 — resposta anterior apaga uma seleção mais recente.**
-
-Contraexemplo:
-
-1. Digitar `silva` com empresa A selecionada.
-2. Após o GET sair, selecionar empresa B.
-3. A resposta de A chega antes dos 250 ms do novo pedido.
-4. A substituição restaura o select com A.
-5. O timer seguinte lê A novamente e envia A ao servidor.
-
-O texto da busca é preservado, mas os valores atuais dos selects não são. A mesma corrida ocorre com praça e período. O contador de pedidos somente avança quando o timer dispara. (`app/templates/colaboradores/partials/painel_situacional.html:163-190,238-257`).
-
-**BLOQUEIA 2 — erro de busca deixa recorte incorreto ou destrói a interface.**
-
-- Erro de rede: digitar `silva`, perder a conexão e permanecer com as linhas da busca anterior sob o texto novo. O `catch` vazio encerra a tentativa silenciosamente.
-- HTTP 403 ou 500: o corpo do erro é convertido em texto e colocado no lugar do painel. Uma resposta sem `ps-q` elimina o campo e a possibilidade de repetir a busca pela mesma interface.
-
-(`app/templates/colaboradores/partials/painel_situacional.html:178-198`, `app/colaboradores/views.py:2726-2728`).
-
-**BLOQUEIA 3 — cancelamento do navegador não protege a preferência de praça.**
-
-Contraexemplo: pedido com praça A aguarda processamento, o usuário seleciona B e o segundo pedido grava B. Se o primeiro ainda alcançar `set_pref` depois, poderá gravar A. A resposta antiga será descartada pelo navegador, mas a abertura seguinte sem praça explícita recuperará A.
-
-A busca digitada passou a produzir GETs que transportam e potencialmente escrevem essa preferência. A ordem efetiva das requisições em produção [nao verificado]. (`app/templates/colaboradores/partials/painel_situacional.html:170-181`, `app/colaboradores/views.py:2733-2737`, `app/colaboradores/models.py:212-216`).
-
-**FILA 2 — fechar e reabrir deixa pedidos e estado da abertura anterior.**
-
-Fechar o modal apenas altera `display` e localStorage. Um timer pendente pode executar com o painel fechado ou encontrar a raiz de uma abertura subsequente. Reabrir dispara outro GET, que normalmente limpa a busca. Após uma volta contextual, pode restaurar novamente o termo antigo, pois `filtrosPainel` permanece capturado no JavaScript. O comportamento desejado de persistência ao fechar voluntariamente [nao verificado]. (`app/templates/colaboradores/partials/botao_painel_situacional.html:38-50`, `app/templates/colaboradores/partials/painel_situacional.html:163-165`, `app/templates/core/_posicao_volta.html:41,106-109`).
-
-## 3. Filtros, cartões e paginador
-
-Os filtros de empresa, plataforma e sinais são reaplicados às linhas novas. A escolha dos cartões permanece em `localStorage`, na chave `painel_situacional_cards_v1`. O `__pfWired` mantém uma instalação dos listeners. O limite de dois filtros pelo FIFO também permanece. (`app/templates/colaboradores/partials/painel_situacional.html:24-74,200-224`).
-
-Os números dos cartões no caminho filtrado são calculados sobre o recorte do servidor antes dos filtros locais. Os cartões ativos são reaplicados após a troca. (`app/colaboradores/views.py:2835-2851`, `app/colaboradores/services/situacional.py:212-237`, `app/templates/colaboradores/partials/painel_situacional.html:58-73,224`).
-
-**BLOQUEIA 4 — total do paginador antigo sobrevive à busca nova.**
-
-Contraexemplo: abrir com 131 pessoas e digitar um termo que encontre 60. Enquanto chegam os lotes, o paginador pode anunciar que está carregando 131.
-
-`__psTotalServidor` é atribuído dentro da instalação única. O HTML novo contém o total correto, mas sua atribuição fica atrás de `__pfWired`. A posição `__psPage` também permanece em memória, sendo apenas ajustada ao tamanho disponível. Este é o item 5 de x_10, agora com produtor direto no campo de busca. (`app/templates/colaboradores/partials/painel_situacional.html:24-25,71-75,94,134-150,224,257`).
-
-**BLOQUEIA 5 — segundo escritor das linhas escapa do filtro e do paginador.**
-
-Contraexemplo: após uma busca, uma linha visível inicia atualização por live-cell. Antes da resposta, o usuário seleciona um cartão que reprova a linha. Quando o GET termina, live-cell substitui a linha inteira por HTML novo, sem `data-filtered` e sem o `display:none` aplicado anteriormente. A linha reaparece indevidamente. [nao verificado]
-
-O produtor está em cada linha, e a troca do painel chama `LiveCell.scan()`. A substituição feita por live-cell não passa pelo listener de lotes nem reaplica o filtro. (`app/templates/colaboradores/partials/_ps_linha.html:1-4`, `app/templates/colaboradores/partials/painel_situacional.html:112-121,334`, `app/static/js/live-cell.js:34-52,65-82`).
-
-**FILA 3 — plataforma continua com dois significados.**
-
-Um colaborador com device ativo `apk` e token mais recente `app` pertence ao recorte HTTP `plataforma=apk`, mas é apresentado como `app`. Além disso, o formulário da busca não transporta `plataforma` HTTP, portanto uma busca sobre um recorte recebido por essa URL elimina essa restrição. Os cartões locais continuam armazenados separadamente.
-
-(`app/colaboradores/services/situacional.py:29-44,171-185`, `app/colaboradores/views.py:3196-3207`, `app/templates/colaboradores/partials/painel_situacional.html:55,170,238-259`). Produtor normal do parâmetro HTTP `plataforma` [nao verificado].
-
-## 4. Mesmo conjunto, ordem e lotes
-
-**Confere sob universo e dados estáveis, para o caminho da busca digitada.** Tela e lote usam o mesmo gate operacional, o mesmo `filtrar_recorte` e ordenação `nome, pk`. A tela entrega 30 linhas e o lote fatia de 100 em 100. A query string da busca segue para cada sentinela. (`app/colaboradores/views.py:2758-2759,2814-2836,2856-2858,2886-2892,2935-2963`, `app/templates/colaboradores/partials/_ps_lote.html:11-12`).
-
-Os testes HTTP comparam os IDs concatenados e sua ordem, incluindo os offsets 30 e 130. (`app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:80-106`).
-
-**FILA 4 — continuidade entre lotes ainda depende de dados mutáveis.** A busca digitada fecha a parte da praça omitida, porque envia `praca_id` inclusive vazio. Permanecem a abertura inicial sem praça explícita e a paginação por offset.
-
-Contraexemplo: após as primeiras 30 linhas, inserir uma pessoa que ordene antes delas. O lote de offset 30 poderá repetir a antiga trigésima pessoa. Uma exclusão naquela faixa produz o salto inverso. A passagem da meia-noite também pode alterar o gate operacional. (`app/templates/colaboradores/partials/painel_situacional.html:170-172`, `app/colaboradores/views.py:2886-2892,2922-2937,2954-2956`, `app/colaboradores/queries.py:62-65`).
-
-**FILA 5 — total lavrado ainda determina a sentinela da abertura coberta.** Com placar lavrado de 30 pessoas e uma 31ª entrando posteriormente em operação, a abertura entrega 30 linhas e nenhuma sentinela. A busca digitada utiliza o caminho vivo, inclusive quando apagada, porque o formulário envia `periodo`. (`app/colaboradores/views.py:2802-2829,2856-2859`, `app/templates/colaboradores/partials/painel_situacional.html:170,240-243`).
-
-**FILA 6 — contador de plataforma ainda é parcial na abertura coberta.** Com 131 colaboradores APP, o cartão pode mostrar 30, pois `by_plat` é produzido pelas primeiras 30 linhas. O caminho da busca digitada calcula os contadores sobre todas as linhas encontradas. (`app/colaboradores/views.py:2689-2696,2820-2836`, `app/colaboradores/services/situacional.py:225-228`).
-
-## 5. Termos completos e incompletos
-
-As duas portas executam o mesmo tratamento de `q`. A regra de admissibilidade usa as funções do próprio juiz de busca. (`app/colaboradores/views.py:2739,2925`, `app/colaboradores/services/situacional.py:18-26`).
-
-| Termo | Resultado nas duas portas |
-|---|---|
-| Vazio ou somente espaços | Universo sem restrição de busca. |
-| `a`, `da`, `de`, `!` | Universo sem restrição de busca. |
-| `col204` | Somente PK 204, se pertencer ao universo operacional. |
-| `9` | Busca pela matrícula contendo 9. |
-| `da 9` | O dígito ativa a busca, mas a matrícula é comparada com o termo inteiro. Resultado vazio para matrículas numéricas. |
-| `da 12` | Procura a palavra `12` no nome ou o termo inteiro na matrícula. |
-| CPF mascarado incompleto | Busca pelos fragmentos como palavras do nome ou pelo termo inteiro na matrícula. |
-| CPF com 11 dígitos | Igualdade pelo CPF cru ou mascarado. |
-
-(`app/core/busca.py:48-76,129-149`, `app/colaboradores/models.py:302,319`, `app/colaboradores/services/situacional.py:24-26`).
-
-O CPF incompleto, portanto, pode resultar em zero pessoas até o CPF completo ser digitado. Isso decorre da regra do juiz. O limite de 20 resultados do formatador `_colab` não se aplica ao painel. (`app/core/busca.py:133-156`).
-
-**FILA 7 — permanece a conversão insegura dos IDs.** `praca_id=²` passa em `isdigit()` e falha em `int()`. A tela consegue gravar o valor antes da falha. Um GET posterior sem praça explícita volta a recuperá-lo. O select normal somente oferece identificadores válidos. (`app/colaboradores/views.py:2733-2744`, `app/colaboradores/services/situacional.py:20-23`, `app/templates/colaboradores/partials/painel_situacional.html:245-256`).
-
-## 6. Volta e tecla Enter
-
-Para a volta por formulário com `contexto_volta`, a cadeia transporta corretamente a **busca já aplicada pelo servidor**: [nao verificado]
-
-- O partial publica `f_q` em `data-volta-filtros`.
-- `_posicao_volta` copia esse recorte para `_filtros_painel_volta`.
-- O destino de volta incorpora os filtros na URL.
-- O dashboard os usa para abrir o painel. Nos modais, são anexados ao GET pelo `htmx:configRequest`.
-
-(`app/templates/colaboradores/partials/painel_situacional.html:2`, `app/templates/core/_posicao_volta.html:67-77,98-109`, `app/core/respostas.py:97-114`, `app/templates/core/dashboard2.html:19-21`).
-
-Durante uma resposta pendente, o campo pode conter `silva jose` e `data-volta-filtros` ainda conter `silva`. Uma ação nesse intervalo transportará o recorte das linhas anteriores. (`app/templates/colaboradores/partials/painel_situacional.html:181-190`, `app/templates/core/_posicao_volta.html:77`).
-
-**BLOQUEIA 6 — Enter submete a busca à página hospedeira.**
-
-O formulário possui `method="get"`, sem `action` e sem interceptação de submit. Com Enter no campo de busca, a submissão nativa leva `q` à URL da página inteira.
-
-Em Vínculos e na Central de Chamados, esse parâmetro possui leitores próprios. O termo digitado para o situacional passa a filtrar a tela hospedeira. No dashboard, o mecanismo de abertura procura `_filtros_painel_volta`, deixando de receber o termo enviado como `q`.
-
-(`app/templates/colaboradores/partials/painel_situacional.html:238-259`, `app/colaboradores/views.py:38-52`, `app/chamados/views.py:761-769`, `app/templates/core/dashboard2.html:19-20`).
-
-**BLOQUEIA 7 — a volta por outras portas perde a busca recém-criada.**
-
-Contraexemplo: buscar `silva`, abrir uma linha com disputa, clicar em **abrir chamado** no diagnóstico e depois usar Voltar. O link do diagnóstico monta o envelope a partir da página pai e dos filtros do calendário. Esses filtros não incluem a busca situacional, e o clique no link não passa pela captura de formulário de `_posicao_volta`.
-
-(`app/templates/colaboradores/partials/_ps_linha.html:4`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:3-13`, `app/core/templatetags/nav_extras.py:60-87,90-107`, `app/colaboradores/services/calendario.py:956-967`, `app/templates/core/_posicao_volta.html:98-109`).
-
-A regularização também possui caminho de volta próprio. Seu formulário não transporta `contexto_volta`, e o sucesso redireciona diretamente ao partial situacional, sem `q`. Nessa abertura direta, falta a casca que carrega HTMX, deixando indisponível o carregamento progressivo dos lotes. (`app/templates/colaboradores/partials/_form_regularizar.html:2-26`, `app/colaboradores/views.py:3146,2852`, `app/templates/base.html:19`, `app/templates/colaboradores/partials/painel_situacional.html:1,313`).
-
-## 7. Pedidos e consultas
-
-Para uma busca estabilizada, com `N` resultados e HTMX disponível:
-
-| Pedidos | Quantidade |
-|---|---:|
-| Tela situacional | 1 |
-| Disponibilidade | 1 |
-| Pendências de disputa | 1 |
-| Lotes | `ceil(max(N − 30, 0) / 100)` |
-
-Exemplo com 131 resultados: **cinco pedidos**, sendo três pedidos de tela/abas e dois lotes. (`app/templates/colaboradores/partials/painel_situacional.html:163-198,313,326,330`, `app/colaboradores/views.py:2815,2914,2958-2963`).
-
-Cada pausa superior a 250 ms pode produzir novo GET principal. O `onchange` do formulário também pode provocar outro pedido quando o campo perde o foco. (`app/templates/colaboradores/partials/painel_situacional.html:161-198,238,257`).
-
-Quanto ao SQL:
-
-- A subquery do juiz integra o queryset principal e não demanda uma consulta independente. (`app/colaboradores/services/situacional.py:24-25`).
-- A montagem normal de um recorte não vazio possui uma leitura dos colaboradores, oito leituras auxiliares explícitas e quatro cargas de turno, podendo haver carga suplementar de vínculos. (`app/colaboradores/services/situacional.py:95-168`, `app/ponto/turnos.py:2406-2444`, `app/escala/alimentacao.py:150-161`).
-- Isso representa 13 consultas explícitas da montagem no caso comum. Na tela, acrescentam-se preferência, empresas e praças. No lote sem plataforma HTTP, acrescenta-se `count()`. (`app/colaboradores/views.py:2733-2737,2846,2880,2954-2956`, `app/colaboradores/queries.py:78-94`).
-- O total SQL efetivamente executado por requisição, incluindo autorização, middleware e demais chamadas, permanece [nao verificado].
-
-**FILA 8 — busca repete trabalho de abas sem relação com o termo.**
-
-Mesmo uma matrícula que retorna uma única pessoa causa novas consultas de disponibilidade e pendências de disputa. Ambas são recarregadas por `hx-trigger="load"`, ainda que suas abas estejam ocultas e nenhuma receba `q`. (`app/templates/colaboradores/partials/painel_situacional.html:324-330`, `app/colaboradores/views.py:2980-3025,3154-3159`).
-
-Na abertura inicial sem busca, a pr3 não acrescenta GET nem consulta obrigatória do juiz. Ao limpar uma busca, o `periodo` explícito mantém a tela no caminho de montagem viva. (`app/colaboradores/services/situacional.py:24`, `app/colaboradores/views.py:2802-2808`, `app/templates/colaboradores/partials/painel_situacional.html:170,240-243`).
-
-## 8. RED, mutantes e mordida
-
-O dado fornecido registra controle com 86 testes verdes, RED com 11 falhas, todos os cinco mutantes mortos e volta com 20.982 testes verdes e Ruff zero. (`x_4_placar.txt:1-7`, `x_5_volta.txt:1`). [nao verificado]
-
-| Execução | Conferência |
-|---|---|
-| RED | As falhas de busca visível, corrida e termos curtos são compatíveis com a base anterior. (`x_4_placar.txt:2`). |
-| M1 | As falhas são compatíveis com retirar `name="q"`, perdendo os recortes e a restauração do foco. (`x_4_placar.txt:3`, `app/core/tests/test_smoke_clique_painel_situacional_busca.py:218-224`). |
-| M2 | As falhas são compatíveis com restaurar a comparação literal por `data-nome`. (`x_4_placar.txt:4`, `app/core/tests/test_smoke_clique_painel_situacional_busca.py:218-219`). |
-| M3 | As duas falhas de corrida são compatíveis com deixar de preservar a segunda digitação. (`x_4_placar.txt:5`, `app/core/tests/test_smoke_clique_painel_situacional_busca.py:109-112,235-236`). |
-| M4 | As três falhas são compatíveis com voltar a filtrar `da`, `a` e `de`. (`x_4_placar.txt:6`, `app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:119-124`). |
-| M5 | O placar mostra falhas dos smokes, sem registrar falha do contrato de juízes indicada pelo construtor. (`x_4_placar.txt:7`, `app/core/tests/test_contract_juiz_tela.py:34-38`). |
-
-Os diffs individuais dos mutantes e as asserções que efetivamente falharam [nao verificado]. A morte de M5 pelo motivo declarado para D5 permanece [nao verificado].
-
-**FILA 9 — selos ainda permitem regressões concretas.**
-
-- Remover o cancelamento ou a comparação entre números de pedidos pode sobreviver à corrida existente. O teste libera a primeira resposta e exige sua entrega antes da segunda. (`app/core/tests/test_smoke_clique_painel_situacional_busca.py:101-119`).
-- Um lote que erre exclusivamente na busca de CPF passa pelo teste HTTP de CPF. O caso possui uma pessoa e não solicita lote. (`app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:89-97,108-111`).
-- O total do paginador é verificado no texto do HTML, permitindo que seu valor em `window` permaneça errado. (`app/colaboradores/tests/test_lote_situacional_mesm
-
-[truncado em 20000 de 23790 caracteres]
-
-_5540 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5541 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
