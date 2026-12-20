@@ -725,6 +725,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 23:18 colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c5/r.rc (23:17 rc=0): preparo coletivo das travas nas bordas do censo, 32 arquivos, commit na copia conforme logs/O50-CELULA-APOS-DESLIGAMENTO/dirigida_c5/sha; 1 borda aberta, o Plano de Folgas, fora da lista de arquivos; testes e mutantes ainda sem execucao
 - 23:18 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: c6, a borda do Plano de Folgas no mesmo preparo -> Codex construtor; testes dirigidos da c5, 250 modulos -> pista
 - 23:18 PUXADA O50-CELULA-APOS-DESLIGAMENTO -> vaga livre (construtor_c6)
+- 23:21 DESPACHO O50-DIA-POS-DEMISSAO-V2-1912-2320: conferencia do aval do Ronald, opcao (b) mais os itens 2 a 4 -> Codex verificador (logs/avais/O50-DIA-POS-DEMISSAO-V2-1912-2320/r.rc); so depois do verde entra em PROMPTS, CORTES e no topo
+- 23:21 colhido COMPETENCIA-PAGA-UM-JUIZ volta_k3/r.rc (23:21 rc=0): 20966 testes, 0 vermelho, ruff limpo, 78fb94fce; seguem verif_k3 e verif_s3
+- 23:23 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_rf2/r.rc (23:22 rc=0): 20948 testes, 0 vermelho, ruff limpo, b0b13dfa9
 - 23:09 DESPACHO PETREA-WRAPPER-SALDO: as tres perguntas da ENTRADA-DE-OBRA para cada item do saldo -> Codex leitura
 - 23:13 colhido PETREA-WRAPPER-SALDO entrada/r.rc (23:13 rc=0): nenhum dos 9 itens vira obra; defeitos menores seguem no codigo, com 0 caso no repositorio nos que o censo alcancou (a arvore viva tem 4 pastas vazias em .claude/, que o git nao versiona); fechada sem obra no BACKLOG, com a lista e a correcao de cada um em logs/PETREA-WRAPPER-SALDO/entrada/r.md
 - 20:26 colhido SEM-TRANSBORDO-VM-V2-1912-2025 r.rc (20:24 rc=0): conferencia vermelha, 5 divergencias na regra de escolha; devolvido ao chat, nada registrado
