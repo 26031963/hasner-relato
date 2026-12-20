@@ -1,7 +1,213 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 14:32** · publicado em **20/12/2026 14:32** (UTC-3)
+> Ultima resposta processada: **20/12/2026 14:34** · publicado em **20/12/2026 14:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 14:34 · sessao ef1e49e9facb · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
+
+RESUMO: continuar | proximo: medir o impacto e fechar a filiacao empresarial sob trava | onde: app/escala/services/cadastro_realidade.py:545
+
+## 1. O bloqueio da m5 procede?
+
+**SIM.** A m5 protege o cadastro da empresa, mas deixa a filiação empresarial do colaborador mudar entre duas consultas do predicado do beco. (`app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:103–121`, `app/escala/services/cadastro_realidade.py:538–552`)
+
+### Intercalação
+
+Considere A com corte 21 e outubro pago exclusivamente por marca, B com corte 15 e novembro aberto, e C com um beco válido em 18/10.
+
+| Passo | Pauta | Escritor cadastral |
+|---|---|---|
+| 1 | Trava A com `FOR NO KEY UPDATE`, relê Empresa e consulta K10 para outubro. | |
+| 2 | Seleciona a célula de C enquanto ele pertence a A. Conserva PK, dia e janela. | |
+| 3 | Continua segurando A. | `salvar_inteiro` trava C, altera `empresa_id` para B e confirma a transação. |
+| 4 | Carrega C exclusivamente pelo PK. Recebe C pertencente a B. | |
+| 5 | A tarefa do dia consulta a competência pela empresa atual de C. A janela do beco continua sendo a de A. | |
+| 6 | Se o restante do predicado permanecer verdadeiro, escreve a pauta ancorada em A/outubro. | |
+
+Travas e leituras de cada lado:
+
+- Passos 1–2: `app/folha/export.py:599–618`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104–121`, `app/escala/services/cadastro_realidade.py:538–542`.
+- Passo 3: `app/colaboradores/views.py:1432`, `:1457–1464`, `app/colaboradores/services/colaborador.py:72–91`, `:152–160`.
+- Passos 4–5: `app/escala/services/cadastro_realidade.py:545–560`, `app/chamados/services/tarefa_do_dia.py:608–624`.
+- Passo 6: `app/escala/services/cadastro_realidade.py:579–608`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:125–158`.
+
+A trava de A protege alterações na própria linha de Empresa. A transferência modifica a linha de C e pode confirmar enquanto A permanece travada. (`app/folha/export.py:611–618`, `app/colaboradores/services/colaborador.py:84–91`, `:152–160`)
+
+### O que sai errado?
+
+| Objeto | Efeito |
+|---|---|
+| Pauta | Cabeça e filha contendo colaborador e dia atribuídos à empresa e competência indevidas. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:131–158` |
+| Dinheiro | Nenhuma escrita monetária direta por esse gesto. `app/pautas/services.py:175–212` |
+| Exportada | Nenhuma alteração direta do TXT. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:149–160` |
+| Célula | O predicado consulta a célula e suas autoridades. `app/escala/services/cadastro_realidade.py:538–608` |
+| Efeito financeiro posterior por atuação do DP | [nao verificado] |
+
+**A pauta errada permanece.** A reexecução encontra a cabeça existente pela âncora e considera o ato idempotente, inclusive quando a pauta já foi feita. A reversão explícita cancela as pautas registradas no manifesto, preservando a trilha, e pula as já feitas pelo destinatário. (`app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:55–73`, `:140–148`, `app/pautas/services.py:303–321`)
+
+A reprodução concorrente integral permanece [nao verificado].
+
+## 2. Origem e classificação pelo PRINCÍPIO (7b)
+
+**O alcance cresce com a obra.**
+
+O laudo m4 e sua leitura comparada registram a existência anterior da pauta de folga para competências exportadas. A obra amplia essa entrada mediante K10, incluindo competências exclusivamente marcadas como pagas fora do sistema. (`app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:108–121`, `app/folha/services/competencia_paga.py:52–68`, anexo x_3, seção 2)
+
+Há duas situações:
+
+- A com TXT vigente. O mecanismo é compatível com uma janela preexistente. A identidade exata dessa intercalação na main está [nao verificado].
+- A somente marcada. O caminho da pauta passa a alcançar esse universo pela obra. (`app/folha/services/competencia_paga.py:64–68`)
+
+**BLOQUEIA pelo PRINCÍPIO (7b)** por mistura silenciosa de dados e defeito no caminho da fatia com escritor cadastral de produção identificado. Mesmo uma confirmação posterior de que parte da janela existia na main manteria aplicável esse ramo do portão. (`CLAUDE.md:162–167`, `app/colaboradores/views.py:1432`, `:1461`)
+
+## 3. QUANTO AFETA — LACO-MEDE-IMPACTO
+
+A ocorrência depende da combinação de cinco condições.
+
+- A competência de origem estar paga.
+- Existir célula candidata ao beco.
+- Ocorrer transferência empresarial no intervalo das leituras.
+- O predicado continuar verdadeiro com o cadastro relido.
+- Ainda existir possibilidade de escrever a pauta daquela âncora.
+
+(`app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:108–148`, `app/escala/services/cadastro_realidade.py:538–597`)
+
+A medida somente de leitura deve percorrer as competências pela janela existente, consultar K10 e executar `dias_folga_nao_definida_sem_porta` ou o próprio comando em modo seco. (`app/ponto/janelas.py:48–72`, `app/folha/services/competencia_paga.py:23–35`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:120–150`)
+
+| Medida por empresa e competência | Resultado disponível |
+|---|---|
+| Colaboradores distintos com beco nas competências pagas por TXT | [nao verificado] |
+| Colaboradores distintos com beco nas competências somente marcadas | [nao verificado] |
+| Pares colaborador-dia nos dois universos | [nao verificado] |
+| Pautas existentes com filiação empresarial divergente | [nao verificado] |
+| Transferências ocorridas durante a janela crítica | [nao verificado] |
+| Minutos efetivamente afetados | [nao verificado] |
+
+O predicado entrega colaboradores e dias. A escrita da pauta não altera minutos gravados diretamente. A medida de minutos associados aos dias exigiria consultar a lavratura existente. (`app/escala/services/cadastro_realidade.py:597–608`, `app/pautas/services.py:175–212`, `app/docs/LEIS.md:115`)
+
+Uma contagem cadastral atual mede exposição. A incidência histórica da corrida depende de evidência temporal da transferência e da execução da pauta, indisponível neste pedido. [nao verificado]
+
+Os números 1.134 e 620 mencionados no aval pertencem à medida prevista para a obra. A quantificação deste defeito específico continua [nao verificado]. (`app/docs/CORTES.md:636`)
+
+O limite de redução exige menos de dez colaboradores e nenhuma exportada errada. Essa condição permanece sem prova. (`app/docs/CORTES.md:736`, `CLAUDE.md:233–238`)
+
+## 4. Mesma classe dos bloqueios da m4?
+
+**SIM.** A classe comum é a alimentação cadastral da decisão de escrita sem garantir sua consistência sob as travas pertinentes. (`app/docs/LEIS.md:146`)
+
+| Laudo | Trecho determinante |
+|---|---|
+| m4, B1 | “O consumidor usa o zero anteriormente carregado, pula a HE e baixa o evento.” `app/chamados/reconciliador.py:1721` na m4, conforme x_2 |
+| m4, B2 | “A consulta K10 e a criação da ausência continuam usando essa instância.” `app/ponto/management/commands/marcar_abandono_provisorio.py:99–105` |
+| m4, B3 | “A pauta toma a trava e utiliza o corte antigo.” `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104–117` na m4, conforme x_2 |
+| m5, bloqueio novo | “A segunda consulta carrega C já pertencente a B. A janela conservada continua sendo a de A.” `app/escala/services/cadastro_realidade.py:545–552` |
+
+B1 e B3 foram tratados na m5. O bloqueio novo é especialmente próximo de B2, pois ambos misturam a competência de uma empresa com a filiação atual do colaborador em outra. (`app/chamados/reconciliador.py:1722–1730`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104–121`, `app/ponto/management/commands/marcar_abandono_provisorio.py:99–105`)
+
+O gatilho literal da PARADA 3(c) presente nesta cópia usa repetição do arquivo sem queda dos bloqueios ou repetição dos testes vermelhos. Os anexos mostram arquivos diferentes e queda de três para um bloqueio. O corte `ENTRADA-E-LACO-POR-CLASSE-1912-1600` não foi localizado nesta cópia, portanto seu teor literal está [nao verificado]. (`CLAUDE.md:212–219`, anexos x_1 e x_2) [nao verificado]
+
+## 5. Caminho
+
+**DECIDIDO PELA LEI L-001, L-002 e L-123 — CONTINUAR | contestável, condicionado à medida do impacto.** (`app/docs/LEIS.md:59–60`, `:146`, `app/docs/CORTES.md:736`)
+
+A origem do defeito é identificável. Já existem a autoridade de pagamento, a autoridade da janela e as portas de trava e releitura necessárias à cura. (`app/folha/services/competencia_paga.py:23–68`, `app/ponto/janelas.py:48–72`, `app/chamados/services/trava_do_colaborador.py:103–123`)
+
+A próxima intervenção deve fechar a classe inteira nos consumidores alcançados pela obra, incorporando o censo abaixo à junção e aos lotes restantes. O BACKLOG exige a migração integral no pouso. (`app/docs/BACKLOG.md:2546`)
+
+**O que pesa contra continuar**
+
+- A repetição da classe após duas curas pontuais. (`app/escala/services/cadastro_realidade.py:538–552`, `app/ponto/management/commands/marcar_abandono_provisorio.py:72–105`)
+- O custo de manter a precedência de travas nas operações em lote. (`app/folha/export.py:650–665`)
+- A existência de consumidores reservados para outros lotes e obras. (anexo x_4, D8, `app/docs/BACKLOG.md:2546`)
+- Impacto produtivo ainda [nao verificado].
+
+Se a medida exigida demonstrar o enquadramento abaixo do limite, a saída prevista pela lei é reduzir os casos residuais a cadastro, aviso ou lista ao DP. (`app/docs/CORTES.md:736`, `CLAUDE.md:233–238`)
+
+## 6. Menor cura na origem
+
+### Mudanças necessárias
+
+1. Em `app/escala/services/cadastro_realidade.py:538–545`, conservar a empresa esperada de cada célula na primeira carga. A segunda carga deve conferir filiação e atividade. Em lote multiempresa, a comparação precisa ser por célula e empresa esperada.
+
+2. No caminho de escrita da pauta, adquirir as travas dos colaboradores candidatos em ordem crescente, depois da trava da Empresa e antes da carga definitiva. Reutilizar `PerguntaDisputa.trava_na_ordem` e `donos_relidos_sob_a_trava`. (`app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:103–121`, `app/chamados/models.py:3239`, `:3301–3306`, `app/chamados/services/trava_do_colaborador.py:103–123`)
+
+3. Excluir os colaboradores que já tenham mudado de empresa ou deixado de estar ativos antes da aquisição. Manter as travas dos restantes até a confirmação das pautas. A guarda de precedência já existe em `app/folha/export.py:650–665`.
+
+Filtrar somente a segunda consulta elimina a intercalação exata denunciada. Ainda seria possível transferir o colaborador após aquela consulta e antes da escrita. A trava dos donos fecha também essa variante. (`app/escala/services/cadastro_realidade.py:545–552`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:121–158`)
+
+### Quem mais lê o mesmo predicado
+
+| Consumidor | Consequência |
+|---|---|
+| Pauta DP | Filiação confirmada sob trava até a escrita. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:121–158` |
+| Lista C11 do admin | Beneficia-se da conferência de filiação na segunda carga. Continua sendo leitura. `app/escala/services/cadastro_realidade.py:612–641`, `:1099–1105` |
+| Reatar beco ao limbo | Beneficia-se da mesma conferência, mas precisa reconferir filiação e competência na fronteira de sua própria escrita. `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:54–118` |
+
+### RED proposto — T6d
+
+Ampliar `PautaFolgaCadastroConcorrenteTest`, reutilizando as duas conexões e a confirmação de PIDs da testemunha existente. (`app/folha/tests/test_consumidores_competencia_paga.py:60–78`, `:584–605`)
+
+- A, corte 21, outubro pago somente por marca.
+- B, corte 15, novembro aberto.
+- C em A com beco válido em 18/10, confirmado primeiro pelo predicado real.
+- Intercalar o escritor cadastral **imediatamente depois da materialização das células em 538–542 e antes da carga dos colaboradores em 545**.
+- Confirmar a transferência A→B na segunda conexão.
+- Executar o comando real e exigir zero cabeça, zero filha e nenhum manifesto de reversão produzido nesse caso.
+- Controle com B/novembro pago, exigindo a pauta na competência correta.
+
+A asserção de ausência da pauta de A é a mordida sobre `app/escala/services/cadastro_realidade.py:545–552` e `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:149–158`.
+
+Uma segunda variante deve tentar transferir C depois de sua releitura protegida e antes da escrita da pauta, comprovando que o escritor espera a liberação da trava de C. (`app/colaboradores/services/colaborador.py:84–91`)
+
+Execução do RED e produção integral do beco pelas portas reais [nao verificado].
+
+## 7. Censo dos sítios ainda descobertos pela m5 e pelo brief m6
+
+### Escritas e decisões anteriores à trava
+
+| Sítio | Achado |
+|---|---|
+| **Abandono B2** | C anterior à trava determina K10 e a falta. Reservado à junção e explicitamente fora de m6. `app/ponto/management/commands/marcar_abandono_provisorio.py:42–78`, `:96–112` |
+| **Pauta de folga** | Novo bloqueio confirmado. `app/escala/services/cadastro_realidade.py:538–552` |
+| **Reatar beco ao limbo** | Seleciona o beco nas competências abertas e depois trava C e Chamado, reconferindo somente o pai na fila. `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:54–118` |
+| Lavrador de HE | Seleciona competência e cadastro antes da apuração. Janela, limite e candidatos antecedem as travas de decisão e retrato. `app/ponto/management/commands/lavrar_he_pendente.py:31–38`, `app/ponto/services/he_pendente_lavrado.py:192–235`, `:268–283` |
+| Revogação de recusa automática | Recebe limite e minutos externos, trava o dono e utiliza os valores recebidos. `app/ponto/portas/he.py:517–563` |
+| Relavra parcial de HE | Utiliza empresa e janela recebidas antes da trava do retrato. `app/ponto/services/he_pendente_lavrado.py:286–301` |
+| Cartório | Escolhe E pelo C recebido, toma E→C e relê células. Consultas posteriores utilizam a empresa da instância anterior. D8 reserva esse arquivo. `app/ponto/services/cartorio.py:1055–1113`, `:1296–1313`, `:1409–1417` |
+| Encerramento humano de chamado | Consulta competência antes da trava de C na escrita de estado. D8 reserva esse arquivo. `app/chamados/models.py:180–203`, `:325–337`, `:397–416` |
+| Reuso do fio | Veto anterior à aquisição da trava pela porta de escrita. D8 reserva esse arquivo. `app/chamados/services/fio.py:1339–1345`, `:1391–1414` |
+
+Os sítios do cartório e do fio precisam entrar na conferência da junção. O próprio corte da competência paga condiciona o pouso à passagem da espinha por `chamados/models.py` e `fio.py`. (`app/docs/CORTES.md:636`, `app/docs/BACKLOG.md:2546`)
+
+### Sítios adjacentes identificados
+
+| Sítio | Achado |
+|---|---|
+| Selo de leitores de HE | Examina ativação antes da trava E e conserva a instância anterior na apuração e lavra. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:29–60` |
+| Pauta pago versus devido | Fotografa empresa e competência antes da trava C. A conferência posterior protege o gravado. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:102–137`, `:163–168`, `:198–208` |
+| Vigia seco da ponta pequena | Carrega empresa, limite e colaboradores antes da consulta seca. `app/ponto/management/commands/recusar_ponta_pequena.py:56–100` |
+| Aplicação COL900 | Prepara a reversão pela resposta de K9 antes do ato. A m6 reconfere a escrita da célula, mas a intercalação exata da preparação permanece [nao verificado]. `app/ponto/management/commands/aplicar_col900.py:56–89` |
+| Outras guardas do fio | Memoizam empresa e veredito no escopo. Precedência das travas em todos os chamadores [nao verificado]. `app/chamados/services/fio.py:1702–1736`, `:1810–1825` |
+
+A cobrança, a central de HE e a seleção de competências ainda apresentam leituras cadastrais sujeitas a mudanças concorrentes. São leitores ou seletores de operações posteriores. (`app/chamados/services/cobranca_folha.py:62–70`, `app/ponto/services/gestao_he.py:469–494`, `app/ponto/services/he_pendente_lavrado.py:330–346`)
+
+O m6 declara cobertura da regeneração, edição e reversão de célula, universo de competências protegidas, exportação pela tela e fechamento em lote. A cura efetiva desses caminhos permanece [nao verificado], pois o anexo x_4 descreve construção em voo.
+
+Exaustividade para além dos consumidores localizados [nao verificado].
+
+## 8. FILAS 8, 9 e 10
+
+| Fila | Obrigatória antes do pouso? | [nao verificado]
+|---|---|
+| **8 — aquisição tardia de Empresa** | Permanece em fila pela evidência disponível. A porta admite inversão sob atomic ancestral, mas os chamadores de produção identificados chegam pelo consumidor ordinário ou efeito pós-commit. Chamador produtivo com C previamente travado [nao verificado]. `app/ponto/services/fechamento.py:2261–2343`, `app/chamados/management/commands/consumir_eventos_celula.py:17–31` |
+| **9 — espera de empresas com limite zero** | Obrigatória a conferência da regressão antes do pouso. A aquisição adicional é comprovada e necessária à cura de B1. A degradação efetiva da drenagem permanece [nao verificado]. Os contadores existentes permitem medir pendentes, idade e mortos. `app/chamados/reconciliador.py:1544–1576`, `:1696`, `:1725`, `:1749`, `app/chamados/management/commands/consumir_eventos_celula.py:32–38` |
+| **10 — dublês residuais** | **Sim, quanto aos resíduos comprovadamente órfãos da volta.** O PRINCÍPIO determina sua retirada no mesmo marco. Preservar as asserções e os dublês que ainda tenham uso. `CLAUDE.md:168`, `app/chamados/tests/test_os6_relogio_memoria.py:749–750`, `app/ponto/tests/test_e4b_c5_sem_banco.py:243–248`, `app/ponto/tests/test_os6_turno_aberto_saida.py:468`, `:520` |
+
+Caso a junção introduza um chamador real que concretize a FILA 8, ela passa ao portão de bloqueio. A FILA 9 exige a mesma classificação se for demonstrada regressão de drenagem. (`CLAUDE.md:162–174`)
+
+**Conclusão:** manter o bloqueio da m5, medir o alcance, fechar a filiação empresarial na origem e levar os demais sítios da classe à certificação da obra inteira. (`CLAUDE.md:162–174`, `app/docs/CORTES.md:736`, `app/docs/BACKLOG.md:2546`)
+
+Leitura exclusivamente estática, sem alterações de arquivos. Hash independente, execução dos testes e impacto em produção [nao verificado]. Um dos explorers excedeu a janela de 120 linhas numa leitura de `app/escala/services/cadastro_realidade.py:492–642`, sem justificativa prévia, em desacordo com a dieta solicitada.
 
 ## 20/12 14:32 · sessao be8a20b52521 · - · - · origem=Ronald (tmux)
 
@@ -2840,20 +3046,4 @@ def medir_d2_d3_chamados(c):
 
 [truncado em 20000 de 34723 caracteres]
 
-## 20/12 13:28 · sessao 92124da36322 · - · - · origem=Ronald (tmux)
-
-**RAIOX-DIAS-DERIVA-FILA: medir, sem abrir obra própria por enquanto.**
-
-| Item | Situação na cópia |
-|---|---|
-| Docstring | Desatualizada. Afirma que `colabs` contém apenas furos, mas inclui HE sem decisão. `app/folha/fora_da_folha.py:199`, `:249-260`, `:294-298`. |
-| Relógio | Persiste. `classificar_export` calcula sua própria data, enquanto a segunda leitura recebe `hoje` da borda. `app/folha/fora_da_folha.py:141-151`, `:169`; `app/folha/export.py:1096`, `:1433`, `:1493`. |
-| Leitura repetida | Persiste no preview e PDF. A classificação e a leitura de datas consultam o mesmo juiz duas vezes. `app/folha/views.py:361`, `:924`; `app/folha/fora_da_folha.py:125`, `:151`, `:169`. |
-| Legenda | Ainda diz “dia 100% em branco” quando o critério contabiliza marcos nominais apagados. `app/folha/views.py:708`, `:727`; `app/relatorios/furos.py:235-237`. |
-| Dublê | Persiste. Duas datas e retorno mockado de sete dias provam delegação, mas não consistência da contagem. `app/folha/tests/test_raiox_dias_deriva.py:40-46`. |
-
-**Medição:** colaboradores e dias afetados [nao verificado]. Por competência, usar `classificar_export`, seguido de `motivos_retencao_celula` com `com_dias=True` e `hoje` explícito em dois dias consecutivos. Comparar datas, motivos e mudança de retenção. A diferença temporal possível está em `app/folha/export.py:1474`, `:1481`. Contar duplicações pelas pessoas e dias retornados em `dias_que_seguram`. Para a legenda, cruzar dias vermelhos de `furos_por_dia` com `batidas_do_dia_turno`, autoridade do dia da jornada. `app/ponto/turnos.py:3416-3444`.
-
-**Origem e veredito:** cadastro não resolve os itens. Docstring, legenda e dublê comportam ajustes de texto/teste. A repetição é problema de custo e consistência temporal. A correção do relógio tocaria `folha/export.py` e `folha/fora_da_folha.py`, com testes e possíveis chamadores de `folha/views.py`. Está registrada também em F5-RELOGIO-DO-EXPORT (`app/docs/BACKLOG.md:1144`). Coordenar com COMPETENCIA-PAGA-UM-JUIZ (`:2546`), RC1-6-EXPORT-FILTRO-NO-JUIZ (`:806`) e ABONO-LE-O-CATALOGO (`:2326`, `:3488-3489`). Nenhum dinheiro exportado incorretamente foi demonstrado [nao verificado].
-
-_5659 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5660 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

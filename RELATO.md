@@ -1460,6 +1460,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 14:26 colhido BUG-ORFAO-COM-PAR verif_or8_b/r.rc (14:24 rc=0): bloqueia 2, fila 10; inversao de travas na declaracao de folga e o mesmo contexto sobrescrito
 - 14:26 colhido VINCULO-DE-HOJE-FORA-DO-CENSO recorte_pr7/r.rc (14:15 rc=0): controle 146 verde, RED vermelho, mutantes do placar mortos
 - 14:26 superado PIRAMIDE-DOS-JUIZES verif_jp3_c/r.rc (14:19 rc=3): nao abriu; a jp3 sera recomposta depois da cj4
+- 14:30 DESPACHO Q-VIVAS-LEITORES-SEM-JUIZ: construtor_j3 -> Codex
+- 14:30 PUXADA Q-VIVAS-LEITORES-SEM-JUIZ -> vaga 2
+- 14:30 colhido Q-VIVAS-LEITORES-SEM-JUIZ verif_j2/r.rc (14:29 rc=0): bloqueia 3, fila 4; conversa viva sem destino perde a porta, hoje nao chega a correcao, consultas crescem nos degraus caros; 1o laudo da obra, sem laco; a medida 774/558 x 613 nao fecha e se refaz na j3
+- 14:30 colhido BRIEF-CITA-A-LEI-DA-ESCRITA-2012-1425 r.rc (14:29 rc=0): conferencia VERMELHA, 6 divergencias (ordem da E1, E4B substituido, on_commit generalizado, modelo de brief nao achado, numeros, unidade da medida); nada registrado; texto corrigido em logs/avais/BRIEF-CITA-A-LEI-DA-ESCRITA-2012-1425/texto_corrigido.txt, volta ao Ronald
+- 14:30 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: laco_m5 -> Codex leitura (bloqueio na m4 e na m5, mesma classe); a m6 em voo termina, e a m7 so abre com a decisao
+- 14:30 colhido COMPETENCIA-PAGA-UM-JUIZ verif_m5/r.rc (14:29 rc=0): bloqueia 1, fila 10; B1 e B3 da m4 curados; novo: a pauta le o colaborador por pk depois de selecionar a celula, e a transferencia de empresa no meio mistura filiacao
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
