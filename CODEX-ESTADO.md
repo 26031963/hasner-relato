@@ -1,7 +1,188 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 14:22** · publicado em **20/12/2026 14:22** (UTC-3)
+> Ultima resposta processada: **20/12/2026 14:24** · publicado em **20/12/2026 14:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 14:24 · sessao a85536e47e8b · BUG-ORFAO-COM-PAR · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 10 | proximo: corrigir a inversão de travas na declaração de folga e impedir a sobrescrita concorrente da evidência histórica | onde: app/ponto/services/declarar_dia.py:190
+
+## 4. B2 — entrega concorrente e ordem de travas
+
+A corrida original com a entrega do TXT está curada no caminho direto. O segundo ato adquire Empresa, depois Colaborador, relê as candidatas e executa a retratação pela cerca de competência. `app/chamados/reconciliador.py:1981-1995`, `app/chamados/services/fio.py:1711-1765`.
+
+A prova concorrente verifica a espera pela Empresa e a preservação integral da pergunta, da disputa e das decisões após a entrega. O mutante M26 morreu nesse cenário. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:559-606`, `x_4_placar.txt` — M26.
+
+### B-OR8-1 — BLOQUEIA. A declaração de folga conserva a ordem inversa
+
+Existe um produtor de produção que adquire Colaborador e posteriormente solicita Empresa. A or8 acrescenta um novo participante capaz de fechar esse ciclo.
+
+Contraexemplo concreto, com duas conexões e o mesmo colaborador:
+
+1. A retratação encontra uma candidata e termina seu primeiro atomic, liberando Colaborador. `app/chamados/reconciliador.py:1967-1973`.
+2. Um administrador aceita uma resposta de folga relativa a outro dia, ainda com chamado de batida vivo. A validação toma Colaborador. `app/chamados/services/validacao.py:590-597`, `:799-800`.
+3. A retratação toma Empresa e fica esperando Colaborador. `app/chamados/reconciliador.py:1982-1985`.
+4. A declaração prossegue por `_escrever_folga`, `lancar_folga` e `relavrar_celulas_da_foto`. Conserva a trava original do colaborador. `app/ponto/services/declarar_dia.py:179-193`, `app/escala/folgas.py:353-359`, `:308`.
+5. A regeneração encontra a cobrança viva e solicita Empresa sem conferir se Colaborador já está travado. A segunda conexão passa a esperar pela primeira. `app/ponto/portas/celula.py:267-279`, `app/ponto/services/cartorio.py:133-156`.
+
+Forma-se o ciclo Empresa → Colaborador → Empresa. Ambas as portas utilizam travas de linha reais. `app/folha/export.py:612-614`, `app/chamados/models.py:3290-3297`.
+
+Se a retratação for abortada, o callback registra a exceção e abandona a tentativa. Se a declaração for abortada, o dia pode retornar recusado. `app/chamados/reconciliador.py:1997-1998`, `app/ponto/services/declarar_dia.py:164-173`.
+
+Deadlock efetivamente ocorrido em produção [nao verificado].
+
+### Censo dos caminhos que adquirem ambas as travas
+
+| Caminho | Ordem encontrada |
+|---|---|
+| Retratação da or8 | Empresa → Colaborador. `app/chamados/reconciliador.py:1983-1985` |
+| Mensal guardado | Empresa → Colaborador, com conferência explícita de precedência. `app/ponto/services/fechamento.py:1115-1137` |
+| Mensal por evento | Empresa → Colaborador. `app/ponto/services/fechamento.py:2334-2341` |
+| Ausência | Empresa → Colaborador. Evita adquirir Empresa quando já existe dono travado. `app/ponto/services/ausencia.py:85-94` |
+| HE | Mesma precaução da ausência. `app/ponto/portas/he.py:155-167` |
+| Revisão de batida | Empresas ordenadas → Colaborador → Batidas. `app/ponto/services/par_relampago_na_lista.py:172-187` |
+| REGEN de exportada | Empresa → Colaborador. `app/ponto/portas/regen_exportada.py:146-150` |
+| Plano de Folgas | Todas as Empresas → todos os Colaboradores. `app/escala/views_plano_folgas.py:115-124` |
+| Regeneração de célula | Empresa → Colaborador localmente. Admite inversão quando chamada sob Colaborador, conforme B-OR8-1. `app/ponto/portas/celula.py:267-279` |
+| Cartório | Empresa → Colaborador. O ato unitário dispõe de tratamento da ordem inversa. `app/ponto/services/cartorio.py:1055-1091`, `:2432-2453` |
+| Backfill E4B | Empresas ordenadas antes dos colaboradores. `app/chamados/management/commands/backfill_fio_morto_e4b.py:467-475` |
+| TXT e regeração do TXT | Empresa adquirida antes da entrega. `app/folha/views.py:157`, `:300`, `app/folha/management/commands/regerar_txt_dominio.py:67`, `:123` |
+
+A ausência de outras inversões em todas as composições indiretas está [nao verificado].
+
+### Callback e transações externas
+
+| Produtor | Comportamento |
+|---|---|
+| Batida avulsa | Callback executado em autocommit, com seus próprios atos. `app/chamados/reconciliador.py:1967-2001` |
+| Veredito em lote | As marcas são plantadas dentro do atomic do veredito. A retratação aguarda o commit exterior. `app/ponto/services/veredito_celula.py:365-371`, `:490-499` |
+| Regularização externa | Os donos são travados no topo do lote. O callback aguarda seu commit. `app/chamados/services/regularizacao_ext.py:104-115`, `:165-211` |
+| Consumidor de EventoCelula | Executa etapas específicas de reconciliação. A retratação por PK fechado não integra essas etapas diretamente. `app/chamados/reconciliador.py:1701-1718`, `:1772-1802` |
+| Backfill E4B | O medidor recusa o callback desconhecido e desfaz a tentativa correspondente. `app/chamados/services/foto_e4b.py:55-92`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:545-576` |
+
+Se o atomic exterior já possui Colaborador, o `on_commit` normal libera essa trava antes da execução do callback. Em uma execução manual antecipada, os dois atomics internos seriam savepoints e Colaborador continuaria retido quando o segundo solicitasse Empresa. O callback não possui a proteção explícita que o cartório usa contra essa execução antecipada. `app/chamados/reconciliador.py:1967-2001`, `app/ponto/services/cartorio.py:2437-2444`.
+
+Produtor de produção que execute manualmente esse callback dentro do atomic [nao verificado].
+
+## 5. Releitura entre os dois atos
+
+O segundo ato descarta as candidatas anteriores e repete a descoberta com o colaborador relido e o relógio capturado sob ambas as travas. `app/chamados/reconciliador.py:1971-1992`.
+
+| Alteração entre os atos | Tratamento |
+|---|---|
+| Saída retratada, entrada reaberta | O conjunto das abertas é recalculado. |
+| Outra entrada aberta no mesmo dia | O dia permanece fora das candidatas. |
+| Contexto agregado ou pergunta alterada | Nova consulta das perguntas e do contexto. |
+| Resposta, materialização ou validação | Conferência da sequência de decisões e do C6 antes da escrita. |
+| Célula, vínculo ou dia atribuído à batida | Nova carga histórica. |
+| Competência entregue | A cerca consulta K6 sob Empresa. |
+| Empresa alterada | Log e retorno, sem retratação. |
+
+`app/chamados/reconciliador.py:1861-1893`, `:1907-1925`, `:1981-1992`, `app/ponto/turnos.py:3158-3231`.
+
+Os testes de saída retratada e transferência de empresa exercitam especificamente alterações ocorridas durante a espera pela segunda trava. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:608-681`.
+
+### Instância antiga e casos extremos
+
+- A instância antiga `colab` ainda é utilizada para localizar a Empresa, adquirir Colaborador e identificar o dono nos logs. A descoberta e a retratação efetivas do segundo ato recebem `relido`. A porta de trava extrai o PK da instância. `app/chamados/reconciliador.py:1981-1998`, `app/chamados/models.py:3275-3297`.
+- Empresa nula é incompatível com o campo cadastral normal. Caso esse valor chegasse à porta, `travar_entrega` levantaria `Empresa.DoesNotExist`, capturada pelo callback. `app/colaboradores/models.py:321`, `app/folha/export.py:612-615`, `app/chamados/reconciliador.py:1997-1998`.
+- Colaborador apagado entre os atos produz ausência na consulta de Empresa ou na releitura do dono. Ambas interrompem o callback. A FK da pergunta também protege a exclusão normal de um colaborador que ainda tenha perguntas. `app/chamados/reconciliador.py:1981-1985`, `app/chamados/services/trava_do_colaborador.py:135-140`, `app/chamados/models.py:3036`.
+
+A releitura completa ocorre depois da aquisição das travas. Ainda existe uma janela posterior à descoberta durante a qual a porta de batida pode inserir uma marca de chão, pois o INSERT não adquire essas mesmas travas. A demonstração de retratação indevida por essa janela específica está [nao verificado]. `app/ponto/registro_batida.py:222-229`, `app/chamados/reconciliador.py:1991-1992`.
+
+### B-OR8-2 — BLOQUEIA. Um escritor externo consegue apagar a evidência preservada
+
+O achado D2 do construtor é confirmado pelo código. O alerta diário carrega disputas e chama `renovar_contexto`, que grava o JSON integral da instância anteriormente carregada. O comando está cadastrado no cron. `app/ponto/management/commands/alertar_disputas_pendentes.py:34-48`, `app/chamados/models.py:2620-2625`, `app/config/crons.py:799`.
+
+Contraexemplo concreto:
+
+1. O alerta carrega uma disputa originalmente por `gps_mock`, cuja evidência contém somente B.
+2. Uma emissão agrega A e B e cria a pergunta sobre A.
+3. A saída fecha A. Outra emissão conserva A em `entradas_denunciadas` e passa a apresentar somente B.
+4. O alerta grava `ultimo_alerta_diario` utilizando sua instância anterior. A evidência de A desaparece do JSON.
+5. O callback relê somente B, que permanece aberta, e retorna sem retratar A.
+
+`app/chamados/services/disputa_emissao.py:595-631`, `app/chamados/models.py:2620-2625`, `app/chamados/reconciliador.py:1872-1887`.
+
+A escrita perde informação recém-persistida sem avisar. A segunda descoberta também fica sujeita a essa perda. O defeito da porta genérica passa a atingir a nova evidência que sustenta D1. Ocorrência do entrelaçamento na frota [nao verificado].
+
+## 6. Custo real
+
+Considere `H` uma carga histórica. Para histórico não vazio, são três SELECTs básicos, respectivamente batidas, células e vínculos, com possibilidade de um quarto para vínculos geradores faltantes. `app/ponto/turnos.py:3158-3214`, `app/escala/alimentacao.py:54-72`, `:146-159`.
+
+| Caminho do callback | SELECTs de descoberta e aquisição |
+|---|---:|
+| Sem evidência | 2 |
+| Evidência com todas as entradas abertas | 2 + H |
+| Evidência fechada, porém sem candidata | 3 + H + H |
+| Primeira descoberta com candidata | 3 + H + H |
+| Segundo ato, empresa divergente | +4 |
+| Segundo ato, descoberta integral repetida | +6 + H + H |
+
+`app/chamados/reconciliador.py:1861-1893`, `:1967-1995`, `app/folha/export.py:612-614`, `app/chamados/services/trava_do_colaborador.py:135-140`.
+
+Com histórias não vazias nos dois atos, a descoberta integral custa **21 a 25 SELECTs de carga e aquisição**, dos quais **12 a 14 são adicionais à or7**. Acrescenta também um segundo par BEGIN/COMMIT. A execução dos carimbos, decisões, cercas, travas de Disputa/Chamado/Pergunta e fechamento possui custo adicional. `app/chamados/reconciliador.py:1907-1933`, `:1967-1995`.
+
+### F5 — FILA, agravada na or8
+
+Contraexemplo: A já foi fechada e retratada, B continua aberta e sua pergunta permanece viva. A lista histórica conserva A. Uma batida posterior pode pagar duas cargas históricas para concluir que B ainda precisa ser cobrada. Na or7, com o envelope contendo somente B, a descoberta retornava após a carga das entradas abertas. `app/chamados/reconciliador.py:1874-1893`, `x_9_delta_or8.patch` — alteração da descoberta.
+
+Portanto, o delta sem candidata é zero para a mesma ramificação, porém a população que alcança as ramificações mais caras aumentou. O custo SQL medido ponta a ponta em produção está [nao verificado].
+
+### O selo de chokepoint
+
+O selo conserva sua mordida sobre:
+
+- Teto de SQL executado durante `registrar_batida`.
+- Contagem exata dos callbacks registrados.
+- Resultado funcional dos cenários de fechamento.
+
+`app/ponto/tests/test_selo_chokepoint_escrita.py:301-361`, `:389-424`, `:497-539`.
+
+O `TestCase` conserva os callbacks pendentes. Assim, a contagem mede registros, enquanto o trabalho dos dois atos pós-commit fica fora do teto capturado. O teste novo verifica ausência de trava de Empresa sem candidata, mas não estabelece teto para as consultas do callback. `app/ponto/tests/test_selo_chokepoint_escrita.py:301-312`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:570-574`.
+
+Contraexemplo à generalização do selo: duplicar uma carga histórica dentro do segundo ato conservaria a quantidade registrada de callbacks. `app/chamados/reconciliador.py:1991-2001`.
+
+## 8. Fila herdada da or7
+
+| Achado | Situação na or8 e contraexemplo |
+|---|---|
+| F1 — FILA | Permanece. A saída registrada como E e interpretada como S pela ata ainda pode receber tratamento distinto na triagem web. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:129-145`, `app/ponto/services/triagem_batida.py:135-204`. |
+| F2 — FILA | Permanece. Lista vazia, data antiga e `entrada_sem_saida` aberta em outro dia podem conservar a apresentação inconsistente. Produtor da combinação [nao verificado]. `app/chamados/services/disputa_emissao.py:760-800`. |
+| F3 — FILA | Agravada. A testemunha histórica continua compartilhada entre perguntas de diferentes ocorrências. `app/chamados/reconciliador.py:1872-1893`. |
+| F4 — FILA | Permanece. A descoberta das abertas utiliza `ate=agora`, enquanto a atribuição dos dias recarrega a história sem esse corte. Marca futura pode participar somente da segunda leitura. `app/ponto/utils_turno_orfao.py:16`, `app/ponto/turnos.py:3057-3061`. |
+| F5 — FILA | Agravada pelo segundo ato e pela ampliação da evidência histórica. Contraexemplo demonstrado no item 6. `app/chamados/reconciliador.py:1874-1893`, `:1981-1992`. |
+| F6 — FILA | Permanece. Uma justificativa pendente relativa a A pode silenciar a cobrança de B, ainda aberta e sem justificativa. `app/ponto/utils_turno_orfao.py:48-64`, `app/chamados/detector_anomalias.py:33-36`. |
+| F7 — FILA | Permanece. O push enviado durante a emissão pode sobreviver à retratação posterior. A espera adicional por Empresa prolonga a janela possível. `app/chamados/services/disputa_emissao.py:833-835`, `app/chamados/reconciliador.py:1983-1995`. |
+| F8 — FILA | Agravada. Além da exceção já tratada, a mudança de Empresa causa abandono da tentativa. Sem novo evento, a pergunta pode permanecer viva. `app/chamados/reconciliador.py:1986-1989`, `:1997-1998`. |
+| F9 — FILA | Parcialmente melhorada. Os novos mutantes cobrem agregação, aquisição da Empresa e repetição da descoberta. A disputa da trava com declaração de folga e o escritor concorrente de contexto ficam descobertos. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:559-681`, `:751-829`, `x_4_placar.txt` — M24 a M29. |
+| F10 — FILA | Permanece. Um veredito ou regularização já sob Colaborador pode receber `ordem_travas` ao solicitar o mensal guardado no atomic exterior. `app/ponto/services/fechamento.py:1115-1125`, `app/ponto/services/veredito_celula.py:365-371`, `app/chamados/services/regularizacao_ext.py:104-115`. |
+
+### F3 — alcance adicional da evidência antiga
+
+Há um contraexemplo de estado que merece selo próprio. A foi encerrada e retratada. B sustenta a disputa aberta. Posteriormente, a fábrica emite nova pergunta sobre o marco de saída do dia de A, com sua célula acusando. O histórico de A permanece disponível para a retratação da pergunta nova, mesmo que ela tenha nascido exclusivamente da ata. `app/chamados/services/fabrica_da_celula.py:139-175`, `app/chamados/models.py:3394-3404`, `app/chamados/reconciliador.py:1874-1924`.
+
+A seleção associa a evidência por dia, e `carimbar_identidade` produz via terminal. A reprodução integral, pela lavra real, de uma nova cobrança legítima indevidamente retirada nesse cenário está [nao verificado]. `app/chamados/juizes.py:1607-1608`, `:1650-1653`, `app/chamados/models.py:3950-3983`.
+
+### Classes históricas de reprovação
+
+| Classe | Resultado |
+|---|---|
+| Segundo juiz | F1 e risco adicional de autoridade em F3. |
+| Segundo escritor fora da porta | **B-OR8-2**, atualização concorrente do JSON. |
+| Relógio fora da borda | F4. O segundo ato usa relógio novo sob as travas, mas conserva a diferença de cortes históricos. |
+| Derivação paralela | F1 e F3. |
+| Selo sem mordida | F9. O contador de registros possui mordida, com alcance limitado sobre o custo pós-commit. | [nao verificado]
+| Ordem de trava | **B-OR8-1**, ciclo com declaração de folga. |
+| Campo com dois significados | F3. A chave histórica separa a apresentação da evidência, mas ainda associa a evidência ao dia da disputa agregada. |
+
+`app/chamados/reconciliador.py:1861-1924`, `:1967-2001`, `app/ponto/services/declarar_dia.py:190-193`, `app/chamados/models.py:2620-2625`.
+
+## Veredito
+
+A or8 resolve o entrelaçamento original da entrega concorrente, mas introduz uma possibilidade concreta de deadlock com a declaração de folga. A conservação da evidência histórica também continua vulnerável à escrita concorrente do alerta diário. `app/chamados/reconciliador.py:1983-1992`, `app/ponto/portas/celula.py:267-279`, `app/chamados/models.py:2620-2625`.
+
+O placar fornecido registra 20.975 testes, zero vermelhos, zero fora da catraca e ruff zero. Execução independente dos contraexemplos e incidência em produção [nao verificado]. `x_5_volta.txt:1`. [nao verificado]
 
 ## 20/12 14:22 · sessao 183e01936aba · BUG-ORFAO-COM-PAR · verificador · origem=Code
 
@@ -3482,93 +3663,4 @@ O corte ENTRADA-E-LACO-POR-CLASSE está presente nesta cópia e determina o enca
 
 Leitura realizada sem alteração de arquivos e sem subagentes. A identificação do hash pelo Git, a execução independente da sonda e os resultados de testes permanecem [nao verificado]. [nao verificado]
 
-## 20/12 12:41 · sessao 52cb0abe9bad · PISTA-PESO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 1 | proximo: completar D1 e corrigir a proteção da volta | onde: bin/pista.sh:113
-
-## BLOQUEIO — 3
-
-### B1. A classificação anterior ao lançamento continua incompleta
-
-**Fechado para os dois caminhos específicos da c10.** Bytes inválidos no SSH e no `nproc` agora resultam em rc 71. O placar confirma os dois mutantes mortos pelos motivos esperados. `bin/pista_roda.sh:78-93`, `bin/pista.sh:85-93`, `x_b_placar.txt:7-9`.
-
-D1, entretanto, exige cobertura de toda exceção comum anterior ao lançamento. Restam dois contraexemplos:
-
-- Um `LABELS` contendo byte NUL passa pela extração dos labels, mas provoca `ValueError` no `Popen`, antes de executar Docker. O tratamento externo conserva a reserva. `bin/pista_roda.sh:61,95-98,149-154`.
-- Uma falha na abertura de `roda.out`, após a publicação do pedido, encerra o executor sem rc e deixa a cabeça da fila ocupada. O selo já dispõe de mecanismo para suspender o executor antes dessa abertura. `bin/pista_roda.sh:119-139`, `bin/tests/test_pista_admissao.sh:377-389`.
-
-**Correção mínima:** tratar a validação dos argumentos e as falhas comprovadamente anteriores ao envio, incluindo a abertura de `roda.out`, concluindo com rc 71. Execução desses contraexemplos [nao verificado].
-
-### B2. A volta ainda admite reutilização imediata de ID
-
-**Aberto.** Considere este histórico legítimo:
-
-| Campo | Valor |
-|---|---|
-| ID | `1220075800_12345678` |
-| Fim | `2025-12-20 07:58:00` |
-| Relógio durante a volta | `2026-12-20 07:57:59` |
-
-`segundo_id()` atribui 2025 ao recibo. A igualdade dos segundos também é falsa. A volta passa. Um segundo depois, o predecessor pode gerar exatamente o ID restaurado e devolver seu recibo anterior. `bin/pista.sh:127-131,321-328`, `x_5_servidor_atual.sh:24-33`.
-
-O mesmo defeito ocorre com retrocesso do relógio antes da gravação do `fim`. A comparação pode atribuir ao ID o ano anterior indevidamente. `bin/pista.sh:127-131`.
-
-**Correção mínima:** proteger a publicação do predecessor contra diretório existente. A garantia permanente de exclusividade é incompatível com restaurar integralmente seu `mkdir -p` e conservar os recibos consultáveis. `x_5_servidor_atual.sh:24-33`.
-
-### B3. Histórico com `fim` ilegível impede indefinidamente a volta
-
-**Regressão da c11.** Um recibo legado com rc válido e `fim` truncado, por exemplo `2026-12-20 07:`, provoca `ValueError` em `fromisoformat()`. Toda tentativa posterior de volta termina em 71, independentemente do relógio. O predecessor escreve rc antes de gravar `fim`, permitindo esse estado intermediário. `bin/pista.sh:108-110,127,325,361-364`, `x_6_roda_atual.sh:8`, `x_2_so_c11.patch:14-35`.
-
-**Correção mínima:** tratar explicitamente a data indeterminada, associando sua recuperação à proteção contra colisões na publicação. Ocorrência desse histórico nas pistas [nao verificado].
-
-## Decisões da c11
-
-| Decisão | Julgamento | Evidência |
-|---|---|---|
-| D1 | Parcial | Corrige decodificação. Permanecem os caminhos do B1. `bin/pista_roda.sh:92-98,119-126` |
-| D2 | Parcial | Corrige a colisão corrente e a antecipação ordinária. Permanecem B2 e B3. `bin/pista.sh:113-131,321-328` |
-| D3 | Cumprida | Alterações de produção restritas à classificação anterior ao lançamento e à guarda da volta. `x_2_so_c11.patch` — hunks de `bin/pista.sh:87,110,297` e `bin/pista_roda.sh:80` |
-| D4 | Cumprida | Os casos exigidos exercitam as portas instaladas. `bin/tests/test_pista_admissao.sh:700-791,821-859` |
-| D5 | Cumprida no relatório fornecido | Quatro mutações específicas, com falhas correspondentes no placar. `x_9_entrega_c11.md:27-32`, `x_b_placar.txt:7-10`. Existência física de `r.md` [nao verificado]. |
-
-## Segurança da captura ampla
-
-A captura acrescentada pela c11 termina antes do `Popen` do container da suite. O `wait`, o `inspect` e a confirmação do término continuam fora dela. Portanto, a ampliação examinada conserva a reserva diante de lançamento inconclusivo. `bin/pista_roda.sh:75-105,149-154`.
-
-O retorno explícito 130 permanece quando a preparação termina e o marcador de cancelamento está presente. As exceções anteriormente não tratadas passam a produzir 71 conforme D1. Não identifiquei conversão de um rc terminal anteriormente produzido pela c10. `bin/pista_roda.sh:78-98`, `x_2_so_c11.patch` — hunk de `bin/pista_roda.sh:80`.
-
-## Casos de calendário e integridade da recusa
-
-| Situação | Resultado |
-|---|---|
-| Virada ordinária dezembro/janeiro | Tratada, inclusive ID de janeiro antecipado em dezembro. `bin/pista.sh:118-131` |
-| 29 de fevereiro | A base bissexta 2000 permite interpretar o ID. Em ano comum, uma colisão às 23:59:59 de 28/02 pode gerar um ID sintético de 29/02 e prolongar a recusa até março. `bin/pista.sh:120,173-180,325` |
-| `fim` ausente ou vazio | Usa o mtime do diretório. A confiabilidade desse ano diante de alterações históricas [nao verificado]. `bin/pista.sh:108-110` |
-| `fim` malformado ou ilegível | Recusa persistente, conforme B3. `bin/pista.sh:127,361-364` |
-| Relógio recuado | A inferência pelo `fim` pode subestimar o ano do ID. A `ordem` monotônica também pode conservar um instante futuro. `bin/pista.sh:118-131,181` |
-
-**A recusa preserva os recibos.** Todas as verificações precedem os renames. A entrada permanece fechada. Pode haver criação do diretório de arquivo, caso esteja ausente. `bin/pista.sh:309-328`.
-
-## Validade dos selos
-
-- **16:** exercita a porta nova e o predecessor restaurado. Contudo, a primeira recusa pode ser satisfeita pelo ID corrente do pedido antigo. A segunda pode ser satisfeita pela igualdade do ID novo. Isoladamente, o caso aceita uma implementação que só confira igualdade. `bin/tests/test_pista_admissao.sh:772-791`.
-- **18:** exercita realmente os dois erros de decodificação, exige rc 71, ausência de peso e conclusão de outro pedido. Os mutantes confirmam a sensibilidade às duas correções. `bin/tests/test_pista_admissao.sh:41-61,845-859`, `x_b_placar.txt:7,9`.
-- **23:** supre a lacuna do 16 quanto ao ID adiantado. Na primeira tentativa, nenhum ID coincide com o segundo corrente. Também verifica a aceitação depois da virada. `bin/tests/test_pista_admissao.sh:996-1026`, `x_b_placar.txt:5,8`.
-
-Os três controles passaram segundo o placar recebido. Execução independente e estabilidade sob carga [nao verificado]. `x_b_placar.txt:1-4`.
-
-## FILA — 1
-
-**F9. Corrida na nova testemunha do caso16.** O teste espera apenas a existência de `rc`. O predecessor cria esse arquivo por redirecionamento antes de escrever seu conteúdo. Sob carga, o leitor pode encontrar o arquivo ainda vazio. [nao verificado]
-
-**Correção mínima:** aguardar o conteúdo `1` antes de chamar `espera`. `bin/tests/test_pista_admissao.sh:789-790`, `x_6_roda_atual.sh:8`. Oscilação efetivamente observada nesse caminho [nao verificado].
-
-## Veredito do diff inteiro
-
-Além dos caminhos anteriores ao lançamento e das falhas da proteção da volta, nenhum outro bloqueio identificado por leitura. A conferência ponderada, a decisão FIFO e a reserva continuam na mesma exclusão. `bin/pista.sh:196-204`, `bin/pista_roda.sh:127-139`.
-
-Instalação, barreira operacional, histórico efetivo, medições nas pistas e inteira dos 23 casos [nao verificado].
-
-**Conferência exclusivamente por leitura.** A janela `bin/pista.sh:219-367` excedeu o limite solicitado da dieta. Nenhum selo foi executado nesta verificação.
-
-_5646 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5647 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
