@@ -855,6 +855,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 01:15 PISTA-PESO: st2 48e1643e6 sobre a main 2327d979d, codigo igual ao da st1 e lista regravada pelo comando do proprio selo (3 linhas por 3); volta_st2 na vez da VM, verif_st2 e inteira_st2 em cadeia, depois opus final com APROVA-DIFF
 - 01:18 colhido ENTRADA-DE-OBRA-1112-1620 volta_cl1/r.rc (01:17 rc=0): volta verde, 142 selos de host; verif_cl1 e inteira_cl1 abertos pela cadeia sobre ef0d3e3dd; petrea, depois opus final com APROVA-DIFF e pouso
 - 01:21 colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c10a/r.rc (01:20 rc=0): 46 arquivos; o bloqueio dele e a juncao, 4 arquivos de teste da c10b precisam das assinaturas novas; juntar quando a c10b fechar
+- 01:21 colhido ENTRADA-DE-OBRA-1112-1620 verif_cl1/r.rc (01:21 rc=0): bloqueia 0, fila 2; triagem dos 2 itens antes do opus final, que espera a inteira_cl1
+- 01:22 colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c10b/r.rc (01:21 rc=0): 14 arquivos de teste, 3 achados de fixture em aberto; junta com a c10a na copia de recorte_c10, sem arquivo em comum
+- 01:25 O50-CELULA-APOS-DESLIGAMENTO: PRE-APROVADO (a), volta_c9 (job 1220001423_cb09caf5) cancelada na fila, superada pela c10; recorte_c10 (controle, RED, RED7, RED10, 44 mutantes) e volta_c10 pedidos, verificador abre em cadeia; ruff pegou 17 erros antes da volta, curados (log logs/O50-CELULA-APOS-DESLIGAMENTO/recorte_c10/ruff.log)
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
@@ -15150,6 +15153,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 01:25:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:54ae2ee2f1 (5794 car., na trilha privada)
+
+**20/12 01:24:41 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:e2902a465e (741 car., na trilha privada)
 
 **20/12 00:54:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1ea6ad3fa3 (259 car., na trilha privada)
 
