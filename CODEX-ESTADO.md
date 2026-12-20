@@ -1,7 +1,96 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 09:57** · publicado em **20/12/2026 09:57** (UTC-3)
+> Ultima resposta processada: **20/12/2026 09:59** · publicado em **20/12/2026 09:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 09:59 · sessao f4bff7ca4865 · DIA-FILA-ABANDONO-COMPETENCIA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutantes e suite, seguido do opus verificador | onde: app/ponto/management/commands/marcar_abandono_provisorio.py:17
+
+**Verde de sintaxe.** Certificação comportamental [nao verificado]. [nao verificado]
+
+## 1. Decisões implementadas
+
+| Decisão | Implementação |
+|---|---|
+| D1 | Consulta única das rejeitadas por colaborador, maior fim por data inicial e derivação canônica quando o fim é nulo. `app/ponto/management/commands/marcar_abandono_provisorio.py:17-26` |
+| D1 | Consulta K6 para todas as competências do intervalo, com cache por empresa, mês e ano. Qualquer entrega impede a chamada à porta e incrementa o contador. `app/ponto/management/commands/marcar_abandono_provisorio.py:120-131` |
+| D2 | Empresas travadas em ordem crescente, seguida da trava coletiva dos colaboradores e releitura pelo mesmo queryset de elegibilidade. `app/ponto/management/commands/marcar_abandono_provisorio.py:86-98` |
+| D3 | Empresa relida fora do conjunto travado adia o candidato e imprime a mensagem de cadastro alterado. `app/ponto/management/commands/marcar_abandono_provisorio.py:100-105` |
+| D4 | Preservados o intervalo candidato, a porta canônica, os contadores existentes e o rollback do dry-run. `app/ponto/management/commands/marcar_abandono_provisorio.py:116-159` |
+
+**D5 — conferência da porta.** A leitura de `garantir_ausencia` identifica `_reabrir` como caminho de alteração da ausência existente. Os retornos por sobreposição devolvem a linha existente sem salvá-la. A transição da rejeitada persiste também o `data_fim` derivado, justificando expressamente T1b. `app/ponto/services/ausencia.py:576`, `:589-599`, `:754-763`, `:1165-1175`.
+
+## 2. Testes entregues [nao verificado]
+
+Resultados esperados por inspeção estática. Execução [nao verificado].
+
+| Teste | Resposta exigida | Local | [nao verificado]
+|---|---|---|
+| T1 | Rejeitada, trilha e acervo intactos. Quatro dias ignorados e zero criações. | `app/ponto/tests/test_abandono_nucleo.py:298` |
+| T1b | Mesma proteção com `data_fim=None` e `dias_corridos=2`. | `app/ponto/tests/test_abandono_nucleo.py:304` |
+| T1c, adicional | Protege o maior fim entre duas rejeitadas do mesmo dia. | `app/ponto/tests/test_abandono_nucleo.py:313` |
+| T2 | Reabre a linha original e cria somente as faltas de 22 e 23/10. | `app/ponto/tests/test_abandono_nucleo.py:321` |
+| T3 | Transferência para empresa fora das travas, zero faltas e mensagem de adiamento. | `app/ponto/tests/test_abandono_nucleo.py:369` |
+| T4 entregue | Empresa nova já travada, zero faltas e oito dias ignorados. | `app/ponto/tests/test_abandono_nucleo.py:408` |
+| T4 aberta | Ambos os candidatos recebem as quatro faltas esperadas. | `app/ponto/tests/test_abandono_nucleo.py:413` |
+| T5 | Desligamento entre seleção e trava impede a escrita. | `app/ponto/tests/test_abandono_nucleo.py:418` |
+| T6 | Corte 3, janeiro de 2027 entregue. Somente 03, 04 e 05/01 recebem faltas. | `app/ponto/tests/test_abandono_nucleo.py:430` |
+| T7 | Comparação da linha inteira do contador. | `app/ponto/tests/test_abandono_nucleo.py:127`, `:158`, `:171`, `:202`, `:237` |
+
+A simulação de mudança cadastral chama a trava original e grava pela porta `salvar_inteiro`, com instância recém-lida e `ato_da_fixture`. `app/ponto/tests/test_abandono_nucleo.py:342-366`.
+
+## 3. RED-CERTO — motivo esperado na BASE
+
+- **T1.** A competência 10 permite a reabertura que alcança a competência 11 entregue. Falha esperada na igualdade das linhas e na ausência de chamadas à porta. `app/ponto/tests/test_abandono_nucleo.py:290-292`.
+- **T1b.** O salvamento da reabertura deriva e persiste o fim em 21/10. Falha esperada na igualdade das linhas. `app/ponto/services/ausencia.py:1175`, `app/ponto/models.py:917-922`, `app/ponto/tests/test_abandono_nucleo.py:290`.
+- **T3.** A instância antiga autoriza faltas pela empresa anterior. Falha esperada na inexistência de ausências. `app/ponto/tests/test_abandono_nucleo.py:379`.
+
+T1c, T4 entregue e T5 também têm RED comportamental esperado. T2, T4 aberta e T6 são controles das respostas que precisam ser preservadas. `app/ponto/tests/test_abandono_nucleo.py:313`, `:321`, `:408`, `:413`, `:418`, `:430`.
+
+RED executado [nao verificado].
+
+## 4. Mutantes para o Code
+
+Cada mutante abaixo deve ser aplicado individualmente. Morte efetiva [nao verificado]. [nao verificado]
+
+| Mutante | Antes → depois | Asserção esperada que o mata |
+|---|---|---|
+| M1 — olhar somente o dia | `fim = fins_rejeitadas.get(dia, dia)` → `fim = dia` | T1, igualdade das linhas. `app/ponto/tests/test_abandono_nucleo.py:290` |
+| M2 — ignorar dias corridos | `fim = data_fim or derivar_data_fim(...) or data` → `fim = data_fim or data` | T1b, igualdade das linhas. `app/ponto/tests/test_abandono_nucleo.py:290` |
+| M3 — primeira competência | `competencias_do_fato(colab, dia, fim)` → `competencias_do_fato(colab, dia, fim)[:1]` | T1, igualdade das linhas. `app/ponto/tests/test_abandono_nucleo.py:290` |
+| M4 — ausência de releitura | `colab = relidos.get(anterior.pk)` → `colab = anterior` | T3, zero ausências. `app/ponto/tests/test_abandono_nucleo.py:379` |
+| M5 — releitura sem elegibilidade | `ativos.filter(pk__in=colab_ids)` → `Colaborador.objects.filter(pk__in=colab_ids)` | T5, zero ausências. `app/ponto/tests/test_abandono_nucleo.py:426` |
+| M6 — seguir com empresa não travada | Remover o bloco `if colab.empresa_id not in empresas_travadas:` incluindo seu `continue`. | T3, mensagem obrigatória e contador zero. `app/ponto/tests/test_abandono_nucleo.py:380-382` |
+| M7 — inverter travas | Mover `PerguntaDisputa.trava_na_ordem(colab_ids)` para antes do laço de empresas. | Precedência das travas. `app/ponto/tests/test_abandono_nucleo.py:235-236` |
+| M8 — perder maior fim | `.order_by()` → `.order_by('pk')` e `fins[data] = max(fins.get(data, data), fim)` → `fins[data] = fim` | T1c, preservação das rejeitadas. `app/ponto/tests/test_abandono_nucleo.py:290`, `:313` |
+| M9 — consulta por dia | Mover `fins_rejeitadas = _fins_das_faltas_rejeitadas(colab)` para dentro do laço de datas. | Cardinalidade exata de uma consulta. `app/ponto/tests/test_abandono_nucleo.py:293` |
+| M10 — trava individual | `PerguntaDisputa.trava_na_ordem(colab_ids)` → chamar a porta individualmente para cada PK. | Primeira chamada contém o lote completo. `app/ponto/tests/test_abandono_nucleo.py:233` |
+| M11 — contador incorreto | Na impressão, `{ignorados_entregue}` → `{ignorados_entregue * 10}` | T7, linha inteira. `app/ponto/tests/test_abandono_nucleo.py:127` |
+| M12 — impedir reabertura aberta | `if any(entregues[chave] for chave in chaves):` → acrescentar `or len(chaves) > 1`. | T2, status reaberto. `app/ponto/tests/test_abandono_nucleo.py:327` |
+| M13 — adiar toda transferência | Acrescentar `or colab.empresa_id != anterior.empresa_id` à condição de D3. | T4 aberta, datas esperadas. `app/ponto/tests/test_abandono_nucleo.py:404` |
+| M14 — ano fixo | `(colab.empresa_id, mes, ano)` → `(colab.empresa_id, mes, 2026)` | T6, igualdade das datas. `app/ponto/tests/test_abandono_nucleo.py:441` |
+| M15 — corte fixo | Inserir `colab.empresa.dia_inicio_competencia = 21` antes da derivação das competências. | T6, igualdade das datas. `app/ponto/tests/test_abandono_nucleo.py:441` |
+
+## 5. LEI-AKITA
+
+- Origem: `app/ponto/management/commands/marcar_abandono_provisorio.py:120`.
+- Testemunhas: `app/folha/export.py:668` e `app/ponto/services/fechamento.py:1962`.
+- Escritor canônico da ausência: `app/ponto/services/ausencia.py:754`.
+- Autoridades de trava: `app/folha/export.py:599` e `app/chamados/models.py:3239`.
+- Juízes novos: zero. `app/ponto/management/commands/marcar_abandono_provisorio.py:24`, `:121-131`.
+- Padrão: o mesmo da volta 1, conforme o brief.
+
+## 6. Prova e pendências
+
+`PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile` executado nos dois arquivos autorizados. **RC 0**, com cache temporário removido e nenhuma saída na busca por bytecode nos diretórios dos arquivos.
+
+- [marcar_abandono_provisorio.py](ponto/management/commands/marcar_abandono_provisorio.py)
+- [test_abandono_nucleo.py](ponto/tests/test_abandono_nucleo.py)
+
+Suite, RED na BASE, morte dos mutantes, confirmação independente do hash e impacto em produção [nao verificado]. [nao verificado]
+
+A certificação permanece com o Code e o opus verificador.
 
 ## 20/12 09:57 · sessao 1d99933b1c5d · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -1800,81 +1889,4 @@ diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
 
 O verde do resumo refere-se à construção e às verificações estáticas realizadas. [nao verificado]
 
-## 20/12 09:36 · sessao 911f52b471e6 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a permanencia incondicional das 35 fichas no lote | onde: app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:52
-
-## DIVERGENCIA — 1 restante
-
-O V2 define o lote como **“TODA violacao comprovada da matriz”**, mas determina que **“as 35 continuam dentro dele”**. A segunda determinação dispensa a comprovação individual exigida pela primeira e pelo ADR. (Anexo x_1; ADR 0004:52.)
-
-Há evidência concreta:
-
-- **NK28:** o leitor atual consulta `estado_da_porta` e formata sua resposta. A permanência do recálculo histórico está [nao verificado]. (`app/folha/porta_export.py:1428-1429`; anexo x_3, achados de triagem.)
-- **CO45:** o CSV seleciona uma competência, enquanto a consulta pessoal percorre todas. A equivalência das perguntas exige demonstração antes da migração. (`app/colaboradores/views.py:2044-2046,2072`; ADR 0004:52.)
-
-O próprio laudo das 35 identifica a coluna R como conjunto de candidatos à guarda. O V2 também deixou de exigir expressamente o motivo individual de permanência ou saída. (Anexo x_3, §3; anexo x_1.)
-
-**Frase corretiva**, substituindo “as 35 continuam dentro dele, sem prioridade propria”:
-
-> As 35 fichas anteriores entram obrigatoriamente na reconciliacao do censo, sem prioridade propria; permanecem no lote as que tiverem violacao comprovada, com motivo e prova registrados por ficha para permanencia, saida ou lacuna [nao verificado].
-
-## Conferência das cinco divergências do 0920
-
-| Divergência do x_5 | Resultado | Fundamentação |
-|---|---|---|
-| 1. Substituição do corte literal | Resolvida | “Substitui expressamente o item do primeiro lote” e PRONTO exige CORTES e ADR atualizados. (`app/docs/CORTES.md:864`; anexo x_1.) |
-| 2. Cobertura insuficiente da P3 | Resolvida | “Complementar o censo com as perguntas e os consumidores que ela nao cobre”. A complementação alcança precisamente os limites identificados na guarda. (`app/core/management/commands/gerar_diagrama.py:979-986,1066-1104`; anexo x_1.) |
-| 3. Classificação insuficiente | Parcialmente resolvida | “Entra na lista como lacuna a classificar no dossie da propria fatia” impede a exclusão silenciosa por falta de camada. Falta reconciliar individualmente as 35, conforme a divergência acima. (Anexos x_1 e x_5, divergência 3.) |
-| 4. Atribuição da violação | Resolvida por autonomia técnica | A ordenação recebe critério definido no aval. A atribuição operacional compete à sessão pela PARADA 5. (`ADR 0004:24,26,61`; `.claude/skills/paradas-e-avais/SKILL.md:40-46`.) |
-| 5. PRONTO inexequível pela guarda | Resolvida | O V2 exige extração após o pouso, censo complementar, totais comprovados e lacunas explícitas. Existe caminho de execução em leitura com essas condições. (Anexo x_1; `app/core/management/commands/gerar_diagrama.py:956-1122`.) |
-
-## NOTAS
-
-### 1. Atribuição da violação
-
-É encaixe técnico. A PARADA 5 atribui ao Code a decisão de “ordem e encaixe na fila por DEPENDENCIA DE CODIGO”, registrada em uma linha no RELATO. (`.claude/skills/paradas-e-avais/SKILL.md:40-46`.)
-
-O ADR já estabelece três critérios:
-
-- A unidade é a **pergunta respondida, com a função que a responde**. (ADR 0004:24.)
-- Na matriz, a linha representa quem lê e a coluna quem é lido. (ADR 0004:26-35.)
-- A migração ocorre uma pergunta por vez, da base para cima. (ADR 0004:61.)
-
-A sessão pode adotar a regra proposta no x_5, atribuindo a aresta à origem leitora e o recálculo à pergunta cuja resposta foi duplicada. A escolha específica permanece técnica e deve ser registrada no RELATO. (Anexo x_5, divergência 4; PARADA 5, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.)
-
-### 2. Lacunas e lista ordenada
-
-Os dois requisitos são conciliáveis. Uma organização possível da lista, pela PARADA 5, é:
-
-- Camadas 0, 1, 2 e 3, em ordem ascendente.
-- Ao final do documento, lacunas sem camada demonstrada, identificadas como pendentes de classificação.
-- Após a classificação no dossiê, inserção da pergunta na posição correspondente antes da sua migração.
-
-Essa posição documental preserva a ordem das perguntas classificadas. A posição operacional da lacuna permanece [nao verificado] até a classificação. (Anexo x_1; ADR 0004:61; `.claude/skills/fila-e-dossie/SKILL.md:32-35`.)
-
-### 3. Conferência dos fatos citados
-
-| Fato | Conferência |
-|---|---|
-| CORTES.md:864 | Confere. “1o lote = as 35 fatias que a leitura contou (34 fichas de dinheiro e a HL31)”. (`app/docs/CORTES.md:864`.) |
-| ADR:61 | Confere. Primeiro lote de 35, uma pergunta por vez, da base para cima. (ADR 0004:61.) |
-| RELATO:475 | O conteúdo existe. A resposta pela opção B também consta do registro vivo. (Anexo x_2, RELATO:475 e 46; `app/docs/RELATO.md:431`.) |
-| Registro com camadas 1 e 2 | Confere. A guarda admite exclusivamente essas duas classificações. (`app/core/juizes.py:1523-1635`; `app/core/management/commands/gerar_diagrama.py:979`.) |
-| Duas não classificadas | Confere. Uso humano/smoke da porta e horas do PAR. (`app/core/juizes.py:1638-1643`.) |
-| Dois padrões nominais de recálculo | Confere. FE05 e HL31. (`app/core/management/commands/gerar_diagrama.py:1031-1032,1066-1089`.) |
-| NE2 fora dos detectores | Confere. O limite `max(hoje, data_inicio) if data_inicio else hoje` aparece na autoridade e na função de tela. (`app/escala/models.py:1113`; `app/escala/services/fase_na_tela.py:25`.) |
-| P3 construída em cópia | Confere pelo anexo x_2, RELATO:1182-1194. Pouso [nao verificado]. | [nao verificado]
-| Atalho v11.2 autorizado às 00:39 | [nao verificado]. |
-
-### 4. Compatibilidade e execução
-
-- A ampliação do lote preserva a autoridade única, a camada aberta e a migração da base para cima. (`app/docs/LEIS.md:60,139-140`; ADR 0004:19-24,61.)
-- O censo e o registro documental são executáveis respeitando os proibidos do aval. Os atos protegidos continuam exigindo `!` quando uma futura fatia os alcançar. (Anexo x_1; `CLAUDE.md:190-192`.)
-- As fatias que dependerem de juiz em unificação por outra obra viva seguem para a respectiva dona. (`app/docs/CORTES.md:854-855`.)
-- No registro, cabe sincronizar também o BACKLOG, cuja descrição ainda menciona o lote de 35. (`app/docs/BACKLOG.md:2402`; anexo x_2, BACKLOG:2404.)
-- Os totais exaustivos por camada e o impacto em produção permanecem [nao verificado].
-
-**Conclusão:** corrigida a permanência incondicional das 35, os demais pontos do V2 são compatíveis com o ADR, as leis e o rito da obra. (Anexo x_1; ADR 0004:24,52,61; `.claude/skills/paradas-e-avais/SKILL.md:40-46`.)
-
-_5563 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5564 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
