@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 15:31** · publicado em **20/12/2026 15:30** (UTC-3)
+> Ultima resposta processada: **20/12/2026 15:31** · publicado em **20/12/2026 15:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 15:31 · sessao f3e649a5f78f · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar o V3 e aguardar o pouso da P3 para concluir a medida | onde: app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:61
+
+## DIVERGENCIAS — 0
+
+A divergência restante do V2 foi curada pela incorporação literal da frase corretiva do anexo x_2.
+
+> as 35 fichas anteriores entram obrigatoriamente na reconciliacao do censo, sem prioridade propria; permanecem no lote as que tiverem violacao comprovada, com motivo e prova registrados por ficha para permanencia, saida ou lacuna [nao verificado].
+
+Isso resolve os casos NK28 e CO45, cuja permanência exige comprovação individual. (`app/folha/porta_export.py:1428-1429`; `app/colaboradores/views.py:2044-2046,2072`; anexos x_1 e x_2.)
+
+### 1. As cinco divergências do 0920
+
+| Divergência | Resultado | Prova |
+|---|---|---|
+| Substituição do corte literal | Resolvida | O V3 substitui expressamente o item do primeiro lote. Anexo x_1; `app/docs/CORTES.md:864`. |
+| Cobertura insuficiente da P3 | Resolvida | Exige censo complementar das camadas 0 e 3 e dos recálculos adicionais, inclusive NE2. Anexo x_1; `app/core/management/commands/gerar_diagrama.py:979,1066-1089`. |
+| Classificação insuficiente | Resolvida integralmente | Reconciliação obrigatória das 35 fichas e inclusão explícita das lacunas de classificação. Anexo x_1; `app/core/juizes.py:1638-1643`. |
+| Atribuição da violação | Resolvida por autonomia técnica | Mantida a conclusão do V2. `.claude/skills/paradas-e-avais/SKILL.md:40-46`; ADR 0004:24,26,61. |
+| PRONTO inexequível pela guarda | Resolvida | Extração após o pouso, complementação pelo código, totais comprovados e lacunas explícitas. Anexo x_1; `app/core/management/commands/gerar_diagrama.py:956-1122`. |
+
+### 2. Compatibilidade do V3
+
+Nenhuma afirmação falsa nova identificada nos pontos verificáveis.
+
+- **Lei escrita:** preserva a autoridade única e respeita a substituição por corte literal. (`app/docs/LEIS.md:60,140`.)
+- **Corte e ADR:** preserva a camada aberta, a matriz e os selos. A substituição autorizada alcança o item do lote. (Anexo x_1; ADR 0004:19-40,61,66-73.)
+- **ORDEM VIVA:** preserva a precedência das demais obras e a posição da PIRAMIDE na raia INSTRUMENTO. (`app/docs/BACKLOG.md:8-9`; `app/docs/CORTES.md:829-830`.) Alterações posteriores da ordem [nao verificado].
+- **Coerência interna:** a inclusão obrigatória das 35 na reconciliação é compatível com a permanência condicionada à prova. (Anexo x_1.)
+
+## NOTAS
+
+### 3. Referências por linha
+
+| Referência do V3 | Conferência na cópia | Linha viva, segundo x_4 |
+|---|---|---|
+| RELATO:479 | 431, lei da P1 | 479. A resposta expressa pela opção B está na linha 50. |
+| CORTES.md:864 | 864, frase literal das 35 fatias | 867, início do corte. A linha do item seria 868 pela continuidade, mas seu conteúdo vivo está [nao verificado]. |
+| ADR 0004:61 | 61, primeiro lote de 35 | 61, confirmado literalmente. |
+
+As referências conferem quanto ao conteúdo demonstrado. (Anexo x_4; `app/docs/RELATO.md:2,431`; `app/docs/CORTES.md:863-864`; ADR 0004:61.)
+
+### 4. Cumprimento do PRONTO
+
+**Cabe já**
+
+- Registrar o V3 em CORTES, ADR e BACKLOG.
+- Preparar a reconciliação das 35 fichas e a leitura complementar pelo código e inventário P0/P2. (Anexo x_1; ADR 0004:5,61-63.)
+
+**Depende do pouso da P3** [nao verificado]
+
+- Extrair os achados da guarda na versão pousada.
+- Consolidar a reconciliação e publicar os totais comprovados por camada, as lacunas e a lista ordenada da P4. (Anexo x_1.)
+
+O levantamento é cumprível em somente leitura, seguido das publicações documentais previstas no aval. A P4 permanece fechada até a medida, respeitando o rito de passagem entre etapas. (Anexo x_1; `.claude/skills/paradas-e-avais/SKILL.md:47-50`.)
+
+Pouso da P3, totais definitivos, impacto em produção e autorização do atalho v11.2 às 00:39 [nao verificado]. [nao verificado]
+
+### 5. Texto exato para substituir o item do ADR 0004:61
+
+> - 1o lote da P4 (aval Ronald: PIRAMIDE-LOTE-POR-CAMADA-V3-2012-1525) = toda violacao comprovada da matriz, nas quatro camadas, uma pergunta por vez, da base para cima. As 35 fichas anteriores entram obrigatoriamente na reconciliacao do censo, sem prioridade propria; permanecem no lote as que tiverem violacao comprovada, com motivo e prova registrados por ficha para permanencia, saida ou lacuna [nao verificado]. Pergunta sem camada demonstrada entra na lista como lacuna a classificar no dossie da propria fatia.
+
+Texto fundamentado no anexo x_1 e no ADR 0004:24,61.
+
+**Outro registro a acompanhar:** `app/docs/BACKLOG.md:2402` na cópia, linha **2404** no vivo, que ainda contém “P1 e P2 fechadas (ADR 0004, lote de 35)”. (Anexo x_4.)
+
+**Aval conferido verde para registro.** [nao verificado]
 
 ## 20/12 15:31 · sessao 2b90807282de · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
 
@@ -921,28 +990,4 @@ Folha concluída em leitura. As portas com travas de entidades do escopo e suas 
 
 Dados de bloqueios e dinheiro efetivamente afetado por cada porta em produção permanecem [nao verificado].
 
-## 20/12 15:20 · sessao 34161990c5ca · - · - · origem=Ronald (tmux)
-
-Classificação de 17 a 14/12: **58 laudos**, sendo 18 com causa demonstrável de concorrência ou fronteira transacional, 17 de infraestrutura e 23 com mera menção, defeito de outra natureza ou evidência insuficiente [nao verificado].
-
-Identifiquei 19 defeitos nos 18 laudos, antes da deduplicação com os laudos de 13/12. Distribuição:
-
-- Ordem invertida: 4.
-- Cadastro ou estado anterior à trava: 4.
-- Efeito fora da transação: 2.
-- Trava ausente: 5.
-- Outra causa concorrente ou transacional: 4.
-
-A guarda poderia impedir um caso de escrita sem Colaborador travado. Nos outros 18, sua utilização isolada não assegura a cura. A guarda verifica o conjunto registrado na transação, conforme `app/chamados/services/trava_do_colaborador.py:92-100`. Doze defeitos envolvem ordem entre entidades ou proteção compartilhada.
-
-Confirmações relevantes no hash:
-
-- Invalidação do fechamento e previsto continua com corrida entre consulta da guarda e `UPDATE`. `app/ponto/services/fechamento.py:2007-2079`.
-- Os ciclos do admin de Justificativa são específicos da candidata. O admin atual é somente leitura. `app/ponto/admin.py:19-23`, `app/core/admin.py:59-66`.
-- Passivo validado continua adquirindo Colaborador antes da REGEN, cujo regenerador pode pedir Empresa. `app/chamados/services/passivo_validado.py:430-449`, `:544-551`, `app/ponto/portas/celula.py:272-278`.
-- O espelho de férias agora adquire os donos. `app/ponto/services/ausencia.py:1618-1622`.
-- Aprovação, reabertura e restauração do fechamento continuam sem adquirir a trava de Empresa nas próprias portas. `app/ponto/services/fechamento.py:1621-1676`, `:1738-1751`.
-
-Inventário individual e referências enviados ao agente principal. Nenhuma escrita ou consulta à produção executada.
-
-_5726 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5727 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
