@@ -1419,6 +1419,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 13:12 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: efeito_2012 -> Codex
 - 13:17 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr7/r.rc (13:14 rc=0): diff lido inteiro; matricula e tres atalhos so com ficha, dois testes e a permissao do cenario; MAPA.md regenerado na copia; commit d6c16261a. Controle, RED, 4 mutantes, volta e verif_pr7 em cadeia.
 - 13:17 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr7 -> Codex, encadeado no recorte e na volta
+- 13:20 colhido ABONO-LE-O-CATALOGO host_cj4_b/r.rc (13:15 rc=71): sem veredito; test_censo_antes_da_vaga.sh bateu no teto de 420 s com a bateria de host da i7 rodando ao lado, fora da trava (carga 14). Nenhum teto mudou e nenhum selo foi pulado; host_cj4_c repete, na frente da fila da VM.
+- 13:20 superado SELOS-LENTOS-CENSO-300 insumo_final_cj4_b/r.rc (13:15 rc=1): o host parou no teto; insumo_final_cj4_c espera a host_cj4_c.
+- 13:20 PRE-APROVADO (a): parei as voltas i7 (VERIF-RF2) e pr7 (VINCULO), minhas, ainda na bateria de host; voltam em serie pela trava, atras da cj4. O vm_so_minha.sh passa a enxergar bateria de host aberta por suite.sh --volta.
+- 13:21 colhido COBPARC-FUROS-LEITOR-PARCIAL efeito_2012/r.rc (13:19 rc=0): quem cobra o dia parcial listado com arquivo:linha, criterio de fecha e reabre escrito; 52 dias parciais medidos antes da cura (10, 11 e 12/2026), 23 com furo omitido na causa.
+- 13:21 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: sonda_2012 -> Codex, leitura em producao
+- 13:21 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: impacto_jan3 -> Codex (a medida que faltou ao laco da jan3)
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -15842,6 +15848,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 13:20:16 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:3908dc0050 (3114 car., na trilha privada)
 
 **20/12 13:20:03 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:47b3238498 (3184 car., na trilha privada)
 
