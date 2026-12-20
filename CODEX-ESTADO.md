@@ -1,7 +1,102 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 19:26** · publicado em **20/12/2026 19:27** (UTC-3)
+> Ultima resposta processada: **20/12/2026 19:34** · publicado em **20/12/2026 19:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 19:34 · sessao 13f04e3dde5a · DIA-DA-BATIDA-JUIZ-UNICO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: completar a auditoria e medir o delta da jan3 | onde: app/docs/CORTES.md:744
+
+## 1. Cobertura da sonda
+
+**Incompleta.** O envelope informa `completa=0`, apesar de registrar cobertura de 1.016/1.016 colaboradores nas etapas D1, D2_D3, D3_D6, D7 e minutos.
+
+- 381 erros na etapa de auditoria. D1 e a medida de materialização parcial de D4 ficam inconclusivos.
+- 664.183 avisos de auditoria de outra porta.
+- Tempo de 138,76 segundos, sem interrupção e sem erro atribuído a colaborador.
+
+Fonte dos números: envelope fornecido. Linhas correspondentes de `sonda.py` [nao verificado].
+
+## 2. Impacto por competência
+
+Cada célula apresenta **colaboradores / dias de fato / minutos previstos / registros sem dia forte**. `?` significa [nao verificado]. Os números são do envelope e as referências identificam o comportamento correspondente no código.
+
+| Medida | 10/2026 | 11/2026 | 12/2026 |
+|---|---:|---:|---:|
+| **D1 — células existentes** | 607/17.634/?/0 | 623/18.424/?/0 | 629/17.976/?/0 |
+| D1 — atos auditados | 65/207/?/0 | 28/135/?/0 | 5/13/?/0 |
+| D1 — parcial encontrado¹ | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| D1 — guarda mista na virada | 0/0/?/0 | 0/0/?/0 | 0/0/?/0 |
+| **D2 — chamados persistidos** | 508/5.009/?/0 | 533/4.126/?/0 | 496/4.007/?/0 |
+| **D3 — disputas com fato** | 525/4.941/?/0 | 566/4.965/?/0 | 527/5.454/?/0 |
+| D3 — disputas abertas no período | 235/0/?/1.769 | 235/0/?/1.104 | 165/0/?/828 |
+| D3 — órfãos regularizáveis hoje | 176/682/?/3 | 265/1.080/?/3 | 367/1.958/?/3 |
+| D3 — perguntas sem dia forte | 0/0/?/0 | 1/0/?/1 | 0/0/?/0 |
+| **D4 — materialização parcial encontrada¹** | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| **D5 — efeito produtivo direto** | 0 | 0 | 0 |
+| **D6 — perguntas de hora** | 510/4.625/?/0 | 547/4.461/?/0 | 491/4.408/?/0 |
+| D6 — tentativa julgada | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| D6 — mudou veto | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| **D7 — turno aberto** | 181/451/182.786/0 | 184/396/175.528/0 | 325/647/310.381/0 |
+| D7 — completo hoje | 34/105/44.052/0 | 19/31/12.648/0 | 16/36/14.600/0 |
+| D7 — janela do reconciliador | 189/829/?/0 | 189/729/?/0 | 325/1.077/?/0 |
+| D7 — janela vetada hoje | 35/169/?/0 | 18/49/?/0 | 17/56/?/0 |
+
+¹ Zero encontrado na auditoria incompleta. A quantidade verdadeira permanece [nao verificado].
+
+**Interpretação por item**
+
+- **D1.** Células e atos auditados constituem exposição. O defeito existe no código, que admite ações acompanhadas de erros, mas sua incidência produtiva permanece inconclusiva. `app/ponto/services/veredito_celula.py:490-535`.
+- **D2.** Chamados persistidos constituem exposição. Avisos enviados e endereços enviados de atos desfeitos [nao verificado]. `app/ponto/management/commands/detectar_ausencias.py:790-799`.
+- **D3.** Há acervo efetivamente regularizável pelo predicado da fábrica, acima de dez colaboradores nas três competências. As disputas abertas têm respectivamente 1.208, 720 e 560 dias de referência, sem atribuição forte nessa medida. Entre os órfãos há três colaboradores e três registros sem competência forte no conjunto das três coortes. Incidência de push indevido [nao verificado]. `app/chamados/services/disputa_emissao.py:845-893`, `app/chamados/juizes.py:90-100`.
+- **D4.** Universo potencial de 12 colaboradores em cada competência, com 360, 372 e 360 colaborador-dias de calendário. Alteração de instância sobrevivente ao rollback [nao verificado]. `app/colaboradores/signals.py:86-102`, `app/colaboradores/services/colaborador.py:126-135`.
+- **D5.** Zero efeito direto informado. A fábrica produtiva já existe. `app/chamados/services/fabrica_da_celula.py:180-222`.
+- **D6.** Todos os demais contadores específicos de perguntas de hora sem dia forte, alcance de F6, tentativa sem dia e mudança de resposta estão zerados nas três competências. Nenhum caso elegível encontrado nessa etapa completa. `app/chamados/services/materializacao.py:913-934`, `app/ponto/janelas.py:87-104`.
+- **D7.** Turnos abertos, completude e vetos atuais são estados observados. A diferença produzida pelo coletor da jan3 permanece [nao verificado]. `app/ponto/propositor.py:341-369`, `app/chamados/reconciliador.py:84-116`.
+
+Os minutos apresentados medem jornada prevista dos dias envolvidos. Minutos efetivamente corrigidos e exportações comprovadamente erradas são `null` nas três competências. O campo `dias_em_exportada_hoje` está zerado em todas as medidas fornecidas. A existência de erro histórico de exportação permanece [nao verificado]. `app/escala/utils.py:2395`.
+
+## 3. Decisão pelo LACO-MEDE-IMPACTO
+
+O corte exige impacto efetivo de pelo menos dez colaboradores ou exportação errada. `app/docs/CORTES.md:744`.
+
+| Item | Destino |
+|---|---|
+| **D1** | **Pendente.** Completar a auditoria. Preservar a atomicidade por dia da jan3. `app/ponto/services/veredito_celula.py:511-535` |
+| **D2** | **Sai da contagem da jan4.** `on_commit` como condição da jan3. Defeito histórico destinado à O-OUTBOX. `app/docs/BACKLOG.md:2248` |
+| **D3** | **Sai da contagem da jan4 como defeito de push.** Proteção dos dois transportes como condição da jan3. Acervo regularizável encaminhado à porta existente, com os casos sem âncora em aviso ao DP. `app/chamados/services/disputa_emissao.py:888,1457,2074-2082` |
+| **D4** | **Condição da jan3.** Restaurar a instância nos dois retornos com rollback. Impacto histórico inconclusivo. `app/ponto/services/veredito_celula.py:511-522` |
+| **D5** | **Sai como item produtivo.** Continua como prova obrigatória da jan3. `app/chamados/services/fabrica_da_celula.py:219-222` |
+| **D6** | **Sai como cura autônoma da jan4 pelo acervo encontrado.** Manter a prova do ramo legado na jan3. `app/chamados/services/materializacao.py:913-934` |
+| **D7** | **Fica como conferência estrutural obrigatória.** Decisão sobre cura adicional condicionada ao delta do coletor. `app/docs/CORTES.md:778-784` |
+
+## 4. Escopo final da jan4
+
+**Nenhuma cura autônoma autorizada quantitativamente pelo envelope neste momento.** D1 aguarda auditoria válida. D7 aguarda a comparação do coletor. O fechamento definitivo aguarda a verificação de exportações. `app/docs/CORTES.md:744`.
+
+### Condições da jan3
+
+Casos RED propostos, com execução [nao verificado].
+
+- **D1** — `app/ponto/services/veredito_celula.py:490-535`. RED: primeiro marco gravado, segundo recusado. Teste: rollback integral do dia e preservação dos demais dias do lote em `app/ponto/tests/test_veredito_view.py:194`.
+- **D2** — `app/ponto/management/commands/detectar_ausencias.py:790-799`. RED: chamado criado e ato externo desfeito. Teste: nenhum push no rollback, envio após commit.
+- **D3** — `app/chamados/services/disputa_emissao.py:2054-2086`. RED: repasse desfeito após emissão. Teste: zero WebPush e FCM no rollback, ambos após commit, preservando o silêncio da fábrica.
+- **D4** — `app/ponto/services/veredito_celula.py:511-522`. RED: sinal completa onboarding, ato desfeito e mesma instância reutilizada. Teste: banco e instância restaurados nos dois retornos.
+- **D5** — `app/chamados/services/fabrica_da_celula.py:180-222`. RED: produtor real convocado num dia julgado. Teste: exercer a fábrica e verificar sua abstenção pelo predicado real.
+- **D6** — `app/chamados/services/materializacao.py:924`. RED: pergunta legada sem dia declarado na virada da competência. Teste: juiz pela tentativa, competência correta e recusa quando o dia permanecer desconhecido.
+
+### D7 — conferência estrutural
+
+- **Arquivo:** `app/ponto/propositor.py:341-369`.
+- **RED:** turno atravessando meia-noite com marcas pertencentes a dias distintos pelo juiz.
+- **Teste:** ampliar `app/chamados/tests/test_turno_aberto_veto_posicional.py:49-58`, preservando veto de dia completo e cobrança de furo real.
+- **Catraca esperada:** derivações 47 → 46, pareadores 9 → 9, ocorrência-alvo 1 → 0 e igualdade de ambos os `id_restante` com o envelope. Conferir também registro dos sítios e suas ocorrências. `app/core/tests/test_medida_turno_do_par.py:518-547`.
+
+A catraca após a jan3 permanece [nao verificado].
+
+### Dependência da INTERVALO
+
+A construção pode avançar nos arquivos comprovadamente livres de sobreposição. Arquivos tocados pela INTERVALO e todo pouso da DIA aguardam seu pouso, conforme `app/docs/CORTES.md:845`. A relação exata dos arquivos compartilhados permanece [nao verificado].
 
 ## 20/12 19:26 · sessao f31483e88d86 · REABRIR-QUESTIONARIO-DESTRUTIVO · leitura · origem=Code
 
@@ -1626,92 +1721,4 @@ A medida_c15 e os passos de 20/12 continuam [nao verificado].
 - Registrar V2 como fatia da ENTRADA-DE-OBRA-1112-1620, em `app/docs/BACKLOG.md:2964` e `app/docs/CORTES.json`, seguindo o precedente de `app/docs/CORTES.json:3009-3013`. O escritor `bin/gerar_cortes.py:114-136` gera CORTES.md e SEUS CORTES no RELATO. A edição manual de CORTES.md é vedada em `app/docs/CORTES.md:3`.
 - Indexar como corte de obra, sem novo L-NNN, seguindo `app/docs/LEIS.md:140,571`.
 
-## 20/12 19:04 · sessao e5ed7ec2f219 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: confere | proximo: registrar encerramento sem pouso e despachar a sonda posterior | onde: app/docs/BACKLOG.md:2923
-
-## 1. Conferência do V2
-
-As três divergências foram atendidas no desenho do corte.
-
-| Divergência | Conferência |
-|---|---|
-| Cobertura 11/12 | Corrigida como tarefa posterior ao encerramento. Os 565 faltantes de 654 permanecem [nao verificado]. `x_1_aval.txt:2` |
-| IDs dos 18 dias | A sonda nominal passou a ser entrega expressa. Confirmados 13 colabs/18 dias mistos no agregado. IDs [nao verificado]. `x_3_proximo_intervalo.md:4` | [nao verificado]
-| RELATO:633 | Referência indevida retirada. O V2 remete à seção 2 da conferência anterior. `app/docs/RELATO.md:633`, `x_1_aval.txt:3` |
-
-As referências novas conferem.
-
-| Referência | Conteúdo confirmado |
-|---|---|
-| `CORTES.md:794` | Decisão da pausa no juiz, consumo pelo motor em um único sítio. |
-| `CORTES.md:804` | Precedente col879, lista ao DP e caso na bateria v3. |
-| `CORTES.md:842-848` | Molde MOTOR encerrada sem pouso, preservação das cópias e lista posterior. O item substituído está na linha 845. | [nao verificado]
-| `BACKLOG.md:9` | INTERVALO encabeça PRODUTO, seguida pela DIA. |
-| `CORTES.md:751`, item (3) | TXT entregue encaminhado ao DP, cadastro ao admin e motor à obra dona. |
-
-**Ressalva factual.** Houve o pouso falso `3d8438278`, contendo checklist e instrumento de sombra. As curas ficaram fora da main. A frase do V2 sobre ausência de pouso confere quanto às curas da obra. A identidade efetiva do gravado e do TXT permanece [nao verificado]. `app/docs/RELATO.md:2561,8737`.
-
-Os três bloqueios da f21f constam do anexo. As duas regressões específicas e a contagem superior a 70 fatias permanecem [nao verificado]. `x_3_proximo_intervalo.md:6`.
-
-## 2. Travas
-
-**Soltam-se da INTERVALO**
-
-| Obra | Evidência |
-|---|---|
-| DIA jan4 | `x_4_proximo_dia.md:1-4`, `BACKLOG.md:1929` |
-| NOTURNO-NAO-APURADO | `BACKLOG.md:2143`, `RELATO.md:10930,11077` |
-| TOLERANCIA-SEM-LEITOR | `BACKLOG.md:1850` |
-| VINCULO, fatia do marco esperado | `RELATO.md:1733-1734`, `BACKLOG.md:1953` |
-
-A jan4 conserva seus passos próprios de medida, rebase, F4 e catraca. `x_4_proximo_dia.md:1-7`.
-
-**Seguem com outras dependências documentadas**
-
-| Obra | Outra dependência |
-|---|---|
-| EC141 | COMPETENCIA, pela sobreposição em `fechamento.py`. Trava específica atual [nao verificado]. `RELATO.md:10754,3419` |
-| DIA, fatia de fechamento | COMPETENCIA, pela entrada da apuração compartilhada. Trava específica atual [nao verificado]. `CORTES.md:842-844`, `RELATO.md:3419` |
-| FURO4 | ABONO. `RELATO.md:1662` |
-| APOSENTA-ORACULO | TOLERANCIA. `BACKLOG.md:2925` |
-
-A lei aberta da EC141 permanece pendente. `RELATO.md:395`. Os PROXIMO individuais das demais obras estão [nao verificado].
-
-## 3. «Não respondem» e lei viva
-
-| Candidata | Conferência |
-|---|---|
-| CAMINHO-DO-20 | Substituído. `CORTES.md:836,842` |
-| ORDEM-VIVA-1005 | Substituída. `CORTES.md:817,826` |
-| ENTRADA-E-LACO-POR-CLASSE | Disciplina abertura e disparo do laço. `CORTES.md:854-859` |
-| RETOMA-VAGA e RETOMA-VAGA-1912-1411 | Disciplinam despacho. `PROMPTS.md:4054,4064` |
-| LEITURA-LONGA-V2 | Cumprido. `CORTES.md:868-872` |
-
-**Lei viva confere.** O encerramento por corte literal cabe na autoridade sobre ordem e escopo. As proibições respeitam L-117 e PARADA 2. `CLAUDE.md:189-192,208-211`, `LEIS.md:140`.
-
-O envio ao DP sem alterar gravado respeita DINHEIRO e L-113. O V2 dispensa a medida como condição de encerramento por decisão expressa do Ronald. `CORTES.md:744,751`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-44`.
-
-## 4. Registro do PRONTO
-
-**(a) BACKLOG.** Na linha `2923`, antepor data, corte V2, ENCERRADA SEM POUSO, fonte da sonda, destino de cada caso e histórico preservado, seguindo `BACKLOG.md:2553`. Retirar a INTERVALO da raia da linha 9 e atualizar a linha da ordem `2024`. [nao verificado]
-
-Para o leitor automático reconhecer o encerramento, iniciar a célula de estado com **FECHADA** (ENCERRADA SEM POUSO). A gramática terminal do hook não inclui ENCERRADA. `bin/hook_stop_fila1.py:60-67,174-176`.
-
-**(b) Sonda.** Reutilizar `medir_i3`, mantendo o critério original. Script e ambiente original [nao verificado]. A porta existente é `bin/sonda_leitura.sh:4-15,93-97`, para main em PROD somente leitura ou ensaio na sombra com `--sombra`.
-
-- Individualizar os 18 dias, completar a comp 11 e medir a 12 pelo juiz existente. `x_1_aval.txt:2`, `app/ponto/juiz_batida.py:225-235`.
-- A fonte do TXT efetivamente entregue é `ExportacaoDominio.conteudo`. `app/folha/models.py:75-86`.
-- Reutilizar a comparação do vigia TXT e a leitura de fechamento recalculado. `app/folha/services/vigia_txt.py:120-193,207-255`, `app/folha/management/commands/simular_folha.py:122-134`.
-
-**(c) Lista DP.** Molde `logs/MOTOR-LE-O-TURNO/lista_dp.md`, com 30 dias de 14 colabs, sete dias na comp 12. `RELATO.md:1602`, `BACKLOG.md:2553`.
-
-Destino proposto por analogia `logs/INTERVALO-PRE-ASSINALADO-CONTRATO/lista_dp.md` — escala, ID do colab, dia, competência, rubrica, horas/minutos, diferença e destino. `CORTES.md:810`, `RELATO.md:1554`. Colunas exatas do arquivo da MOTOR [nao verificado]. Incluir o destino da F7c e da regressão B3 recebidas da MOTOR. `BACKLOG.md:2553`.
-
-**(d) Bateria v3.** Registrar o padrão na linha `V3-BATERIA-DE-CASOS-PELA-REGRA`, `BACKLOG.md:1767`, onde consta o precedente col879, com referência a `logs/MOTOR-LE-O-TURNO/desenho_1n_dp/r.md`. O molde executável está em `app/ponto/tests/test_o280_bateria_da_lei.py:2-11`. Nesta etapa cabe o registro documental do caso pela regra.
-
-**(e) Corte.** Novo objeto em `app/docs/CORTES.json`, campos `id`, `quando`, `frase`, `estado`, `fatia` e `onde`, seguindo as linhas 2985-2991. O escritor é `bin/gerar_cortes.py:114-137`, que gera CORTES.md e atualiza a tabela do RELATO. Indexar também o ato em LEIS.md, conforme `LEIS.md:570` e `bin/tests/test_leis_indice.sh:5`.
-
-**Veredito:** o V2 sustenta o encerramento imediato. Os resultados nominais, financeiros e as travas específicas sem fonte disponível conservam a marca [nao verificado].
-
-_5905 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5906 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
