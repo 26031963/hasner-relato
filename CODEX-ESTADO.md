@@ -1,7 +1,186 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 03:58** · publicado em **20/12/2026 04:00** (UTC-3)
+> Ultima resposta processada: **20/12/2026 04:05** · publicado em **20/12/2026 04:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 04:05 · sessao c68a71ed0b80 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code comprovar REDs, mutantes e suite | onde: app/chamados/services/validacao.py:864
+
+### Entrega
+
+Diff disponível na cópia de trabalho, restrito aos cinco arquivos solicitados.
+
+- **D1:** despacho compartilhado da declaração, com a permissão conferida antes da execução pelo fio. `acoes_disputa.py:13`, `fio.py:824-836`, `views.py:511-513`.
+- **D2:** aviso centralizado, condicionado à materialização ou ao fechamento da disputa. `acoes_disputa.py:164-180,212`, `fio.py:959-960`.
+- **D3:** falha da trilha provoca rollback do ato e devolve a mensagem solicitada. `validacao.py:864-895`.
+- **D4:** autoria, IP e conteúdo preservados segundo `core/auditoria.py:18-23` e `core/observ.py:35-41`. A validação comum conserva seu registro em `validacao.py:907-911`. Na trilha implausível, a contagem de erros corresponde ao ato dentro do atomic.
+- **D5:** a decisão de desfazer decorre do retorno `None` do escritor. `validacao.py:882-884`, `core/observ.py:153-161`.
+- **D6:** leitura composta preservada em `validacao.py:775-786`.
+
+`py_compile` dos cinco arquivos retornou rc 0. `git diff --check` retornou rc 0. Os seis mutantes passaram em `git apply --check --recount --unidiff-zero`.
+
+Suite, REDs e morte dos mutantes em execução [nao verificado]. [nao verificado]
+
+### REDs previstos na base
+
+| Teste | Motivo do RED | [nao verificado]
+|---|---|
+| T1 — declaração no modal | A ação cai em “Nada a fazer.” e a pergunta permanece sem resposta. Base `fio.py:824-825,1025`. Teste `test_implausivel_exige_motivo.py:257`. | [nao verificado]
+| T2 — permissão | O usuário DP entra no modal por ser staff. O POST recebe “Nada a fazer.” em vez da recusa de permissão. Base `views.py:38-41,904-908`, `utils.py:58-71`, `fio.py:824-825`. Teste `test_implausivel_exige_motivo.py:266`. | [nao verificado]
+| T3 — regularização | Os pushes são chamados mesmo com zero materializações. Base `fio.py:959-976`, `acoes_disputa.py:187-200`. Testes `test_implausivel_exige_motivo.py:347,350`. | [nao verificado]
+| T4 — motivo irregistrável | A trilha falha depois do atomic, deixando o aceite gravado. Base `validacao.py:866-896`, `core/auditoria.py:16-28`. Testes `test_implausivel_exige_motivo.py:359,377`. |
+| T5 — relógio | Todos os casos pertencem à classe congelada em `test_implausivel_exige_motivo.py:27`. |
+
+O controle positivo de T3 utiliza uma pergunta validada e ainda pendente de materialização, passando pela regularização real. `test_implausivel_exige_motivo.py:326-345`.
+
+### Mutantes
+
+**M6 — retirar o despacho da declaração do fio.** Morto esperado por T1, linha 257.
+
+```diff
+diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
+--- a/app/chamados/services/fio.py
++++ b/app/chamados/services/fio.py
+@@ -825 +825 @@
+-                'reabrir_disputa_admin', 'recusar_pergunta', 'corrigir_resposta', 'aplicar_declaracao_texto'):
++                'reabrir_disputa_admin', 'recusar_pergunta', 'corrigir_resposta'):
+@@ -834,3 +833,0 @@
+-        if acao == 'aplicar_declaracao_texto':
+-            from chamados.services.acoes_disputa import acao_aplicar_declaracao_texto
+-            return acao_aplicar_declaracao_texto(request, ch, _resp_parcial)
+```
+
+**M7 — emitir aviso incondicionalmente.** Morto esperado por T3, linhas 347 e 350.
+
+```diff
+diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
+--- a/app/chamados/services/acoes_disputa.py
++++ b/app/chamados/services/acoes_disputa.py
+@@ -165,2 +164,0 @@
+-    if not (resultado['materializadas'] > 0 or resultado['disputa_fechada']):
+-        return
+```
+
+**M8 — devolver recusa sem desfazer o ato.** Morto esperado pela comparação de `_foto` em T4, linha 354.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -884 +883,0 @@
+-                transaction.set_rollback(True)
+```
+
+**M9 — restaurar a trilha posterior ao atomic por `registrar_log`.** Morto esperado pela recusa exigida em T4, linhas 368-369 e 384-385.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -757 +756,0 @@
+-    trilha_nao_gravada = False
+@@ -864,21 +862,0 @@
+-        if imp and devolvida is False and not entregue_depois_do_ato:
+-            # O motivo integra o aceite: a trilha e o carimbo devem ficar juntos.
+-            from core.observ import evento_kw, ip_da_requisicao
+-            req = request or _req_para_trilha(autor)
+-            usuario = getattr(req, 'user', None)
+-            descricao = ('Pergunta %s validada por %s (erros=%s); hora implausivel confirmada: '
+-                         'respondida=%s, prevista=%s, diferenca=%d min, motivo=%s' % (
+-                             perg.motivo, getattr(autor, 'username', autor), len(erros_proprios),
+-                             imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
+-            trilha = evento_kw(
+-                acao='val_perg_disp', modelo='PerguntaDisputa', objeto_id=perg.pk, descricao=descricao,
+-                usuario=usuario if getattr(usuario, 'is_authenticated', False) else None,
+-                ip=ip_da_requisicao(req),
+-                valor_antes={'hora_prevista': imp['esperada'], 'hora_respondida': imp['resp'],
+-                             'delta_min': imp['delta_min']},
+-                valor_depois={'hora_respondida': imp['resp'], 'hora_prevista': imp['esperada'],
+-                              'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel},
+-            )
+-            if trilha is None:
+-                trilha_nao_gravada = True
+-                transaction.set_rollback(True)
+@@ -891,5 +868,0 @@
+-    if trilha_nao_gravada:
+-        perg.refresh_from_db()
+-        return {'ok': False, 'estado': 'implausivel_sem_motivo',
+-                'msg': 'Nada foi validado: o motivo nao pode ser registrado. Escreva de novo e confirme.',
+-                'erros': [], 'implausivel': imp}
+@@ -907 +880 @@
+-    if not devolvida and not imp:
++    if not devolvida:
+@@ -909,0 +883,11 @@
++        valores = {}
++        if imp:
++            descricao += ('; hora implausivel confirmada: respondida=%s, prevista=%s, '
++                          'diferenca=%d min, motivo=%s' % (
++                              imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
++            valores = {
++                'valor_antes': {'hora_prevista': imp['esperada'], 'hora_respondida': imp['resp'],
++                                'delta_min': imp['delta_min']},
++                'valor_depois': {'hora_respondida': imp['resp'], 'hora_prevista': imp['esperada'],
++                                 'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel},
++            }
+@@ -911 +895 @@
+-                      'PerguntaDisputa', perg.pk, descricao)
++                      'PerguntaDisputa', perg.pk, descricao, **valores)
+```
+
+**M10 — dispensar a permissão na declaração.** Morto esperado por T2, linha 266.
+
+```diff
+diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
+--- a/app/chamados/services/fio.py
++++ b/app/chamados/services/fio.py
+@@ -832 +832 @@
+-        if not pode_agir_chamado(request.user, ch):
++        if acao != 'aplicar_declaracao_texto' and not pode_agir_chamado(request.user, ch):
+```
+
+**M11 — suprimir sempre o aviso.** Morto esperado pelos controles positivos de T3, linhas 342-345.
+
+```diff
+diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
+--- a/app/chamados/services/acoes_disputa.py
++++ b/app/chamados/services/acoes_disputa.py
+@@ -165,2 +165 @@
+-    if not (resultado['materializadas'] > 0 or resultado['disputa_fechada']):
+-        return
++    return
+```
+
+LEI-AKITA: origem=app/chamados/services/validacao.py:705, testemunha=app/core/observ.py:94, RED=T1–T4, quem-mais-le=acoes_disputa.py:19/declaracao_texto.py:747/validacao.py:lote/ponto/services/veredito_celula.py:310, juizes novos=0, padrao=escritor unico.
+
+## 20/12 04:05 · sessao decc3591591a · - · - · origem=Ronald (tmux)
+
+### Os quatro vermelhos de vincular folga
+
+Classificação provável: **fixture RBAC desatualizada**. A classe usa `TransactionTestCase`, cria o setor e associa o usuário ao grupo, dependendo das permissões previamente existentes (`app/colaboradores/tests/test_vincular_folga_view.py:16-38`). O catálogo `rbac_editar_escalas` nasce numa migração de dados (`app/colaboradores/migrations/0034_catalogo_acoes_rbac.py:8-9,30-44`). A semeadura do grupo tolera permissões ausentes (`app/colaboradores/mixins.py:390-397`).
+
+O `POST /colaboradores/<cid>/vincular/folga/` exige essa permissão antes de consultar o vínculo ou preparar regeneração (`app/colaboradores/urls.py:17`, `app/colaboradores/views.py:220-248`). Uma resposta 403 explica os quatro resultados, inclusive a recusa esperada de 400 quando inexiste vínculo. O status efetivamente obtido foi raspado e está [nao verificado].
+
+Cura na fixture: garantir explicitamente a permissão do grupo, seguindo `app/colaboradores/tests/test_tem_acao.py:10-22`. Preservar as quatro verificações de `app/colaboradores/tests/test_vincular_folga_view.py:60-106`.
+
+### Outros dublês
+
+| Quantidade | Grupo | Evidência |
+|---:|---|---|
+| 5 | Importação de `candidatos_pos_desligamento` | O módulo falso omite a função presente em produção. `app/ponto/tests/test_cadastro_futuro_sem_banco.py:463-475`, `app/ponto/tests/test_cadastro_futuro_c3.py:296-313`, `app/ponto/tests/test_cadastro_futuro_c4.py:24-29`, `app/ponto/tests/test_cadastro_futuro_c5b.py:250-282`, `app/ponto/portas/celula.py:159-166`. |
+| 2 | Importação de `UniversoMudouSobATrava` | O módulo falso de `fio` fornece apenas `data_do_fato_de`. A classe real existe. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:103-135`, `app/chamados/services/fio.py:2567`. |
+| 1 | Importação de `_competencias_exportadas` | O módulo falso fornece somente `montar_dna`. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:269-291`, `app/ponto/management/commands/gerar_celulas.py:135`. |
+| 1 | `SimpleNamespace.ativa` | O vínculo falso omite `ativa`, campo real requerido na consulta. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:342`, `app/escala/models.py:1013`, `app/escala/services/cadastro_tipo.py:316-318,340-346`. |
+
+### Reincidência documentada no x4
+
+Três testes identificáveis pelos nomes fornecidos no anexo: [nao verificado]
+
+- `test_post_grava_calendario_e_materializa` (`app/colaboradores/tests/test_vincular_folga_view.py:60`).
+- `test_vazio_volta_ao_padrao_do_template` (`app/colaboradores/tests/test_vincular_folga_view.py:72`).
+- `test_template_invalida_as_competencias_tocadas_sem_recalcular_no_commit` (`app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:324`).
+
+Os dois primeiros aparecem no grupo 1 do x4. O terceiro aparece no grupo 7, então por outro atributo ausente no dublê. A execução real integral anterior permanece [nao verificado], conforme o próprio x4.
 
 ## 20/12 03:58 · sessao 4a6d7cd025f4 · COMPETENCIA-PAGA-UM-JUIZ · censo · origem=Code
 
@@ -1537,116 +1716,4 @@ Hash conferido independentemente [nao verificado]. A cópia disponibilizada não
 
 Nenhuma execução de banco realizada [nao verificado]. O pouso continua condicionado à correção do achado bloqueante e à migração integral dos consumidores. `app/folha/services/competencia_paga.py:49`, `app/docs/PROMPTS.md:2328`.
 
-## 20/12 03:26 · sessao 67e68df93b2c · APP-MENSAGENS · leitura · origem=Code
-
-RESUMO: achado | proximo: medir e esperar MSG-1, apos E4C D05 e RAIZ F1 | onde: app/docs/BACKLOG.md:2709
-
-## 1. JÁ FAZ?
-
-**MSG-0 já entrega parte da infraestrutura necessária à MSG-1.**
-
-- `enviar_justificativa_colaborador` seleciona a cobrança pelo dia do fato, grava a justificativa e estabelece o vínculo. Na ausência de cobrança, abre o envelope `justificativa_colab`. `app/ponto/services/justificativa.py:16-186`
-- WEB e API consomem esse mesmo escritor. `app/ponto/views.py:1642`, `app/api/views.py:1938`
-- A aprovação encerra a origem elegível. A contagem d3 considera encerramentos efetivos, preservando a origem anteriormente encerrada e descontando retenções. `app/ponto/services/justificativa.py:189-248`, `:397-409`, `:741-763`
-
-**MSG-1 ainda falta.** A abertura WEB e a abertura API seguem caminhos distintos, criam chamados independentes e carecem da associação pelo dia do fato. O aviso de perguntas pendentes já existe, mas apenas informa o colaborador. `app/chamados/services/abertura.py:19-65`, `app/chamados/views.py:165-208`, `app/api/views.py:2057-2139`
-
-### Pré-requisitos
-
-| Obra | Situação encontrada |
-|---|---|
-| E4C D05 | Exigência por pergunta e `aguarda_admin` implementados. O contrato completo de exigibilidade aditiva ainda carece de confirmação de pouso. `app/chamados/services/tarefa_do_dia.py:502-535`, `app/api/views.py:2457-2493`, `app/docs/BACKLOG.md:2669` |
-| RAIZ F1 | Pendente. A abertura ainda procura disputa aberta ou cria outra. A matriz F1 aguarda aval. `app/chamados/services/disputa_emissao.py:580-621`, `app/docs/BACKLOG.md:2614`, `:2620` |
-| MSG-1 | Registrada depois de E4C D05 e RAIZ F1. `app/docs/BACKLOG.md:2709` |
-| MSG-2 | Depende expressamente da porta única MSG-1. `app/docs/CORTES.md:815` |
-
-**MSG-2 deve esperar MSG-1.**
-
-## 2. QUANTO AFETA?
-
-O dado histórico registra 579 chamados, dos quais 339 com cobrança viva, e uma base posterior de 664. Quantidade de colaboradores distintos, correspondência pelo dia do fato e saldo atual de mensagens desvinculadas [nao verificado]. `app/docs/BACKLOG.md:2708`
-
-### Sonda proposta, exclusivamente de leitura
-
-| Etapa | Fonte e filtro |
-|---|---|
-| Universo | `ChamadoColaborador`, `modulo_origem='chamados'`, `criado_em__date` a partir de 23/07/2026. `app/chamados/models.py:41-87`, `app/chamados/rotulos.py:14-36` |
-| Dia | Chamar `dia_do_fato(chamado, estruturado=True)`. Separar chamados sem data estruturada. `app/chamados/juizes.py:90-142` |
-| Cobrança | Chamar `cobranca_da_justificativa(colaborador, dia)`. O seletor usa os módulos `turno_aberto` e `batida_ausente`, estados `VIVOS` e o juiz real de eleição. `app/ponto/services/justificativa.py:16-44`, `app/chamados/juizes.py:2467-2481` |
-| Vínculo | Conferir os ponteiros `Justificativa.chamado_origem` e `ChamadoColaborador.justificativa_relacionada`. `app/ponto/models.py:178-182`, `app/chamados/models.py:83-87` |
-| Resultado | Contar chamados distintos, colaboradores distintos e pares colaborador-dia com cobrança elegível e vínculo ausente. Declarar separadamente os casos indeterminados. [nao verificado] |
-
-**Limite da sonda:** o módulo é uma aproximação da origem WEB, pois a abertura pode remapear a categoria. Além disso, inexiste nas estruturas consultadas um vínculo genérico mensagem–cobrança. A reconstrução exata dos 579 chamados históricos fica [nao verificado]. `app/chamados/services/abertura.py:28-33`, `app/chamados/models.py:50-87`
-
-**Contador:** `mensagem_sem_cobranca_ligada` consta do corte e do BACKLOG. Nenhuma implementação foi localizada na pesquisa literal do código. `app/docs/CORTES.md:815`, `app/docs/BACKLOG.md:2708`
-
-Resultado da sonda [nao verificado].
-
-## 3. CABE NA ORIGEM?
-
-Sim. A associação da mensagem à cobrança, a eleição do dia e a gravação da resposta cabem na porta do servidor. Já existem o seletor de cobrança, a projeção de perguntas pendentes e a escrita de respostas. `app/ponto/services/justificativa.py:16-44`, `app/chamados/services/pergunta_no_app.py:45-118`, `app/chamados/views.py:1082-1165`
-
-A tela é necessária para apresentar **Avisos**, oferecer respostas prontas, mostrar férias somente para leitura, reorganizar os atalhos e apresentar a pergunta “E sobre isto?”. `app/docs/CORTES.md:811-815`
-
-O beco do aceite de agenda também evidencia uma ação que precisa ser efetivada pelo servidor. `app/docs/BACKLOG.md:2710`
-
-## 4. Mapa das telas afetadas
-
-| Tela ou ícone | Rota, leitor e escritor |
-|---|---|
-| Dashboard | `/`, `core.views.dashboard`, lê projeção e pendências. Renderiza `dashboard_colaborador_v2.html`. `app/core/urls.py:17-18`, `app/core/views.py:230-269` |
-| Chamados / Responder DP | `/chamados/meu-atendimento/`, `meu_atendimento`, lê solicitações, perguntas, justificativas e férias. Grava auditoria de abertura. `app/chamados/urls.py:17`, `app/chamados/views.py:594-679`, `app/templates/chamados/meu_atendimento.html:45-145` |
-| Nova solicitação | `/chamados/abrir/`, `abrir_chamado`, escreve por `abrir_chamado_local`. `app/chamados/urls.py:11`, `app/chamados/views.py:147-219`, `app/templates/chamados/form_abertura.html:19-124` |
-| Respostas | Rotas `disputa/responder/` e `local/<id>/responder/`, escrevem respostas, notas e declarações. `app/chamados/urls.py:18`, `:45`, `app/chamados/views.py:1082-1165`, `:1269-1323` |
-| Justificar | `/ponto/justificativa/abrir/`, lê dias de cobrança e escreve pelo serviço MSG-0. `app/ponto/urls.py:37`, `app/ponto/views.py:1578-1652`, `app/templates/ponto/justificativa_form.html:3` |
-| Ausência / Atestado | `/ponto/ausencias/submeter/`, formulário próprio, escreve ausência e chamado associado. `app/ponto/urls.py:66`, `app/ponto/views.py:2616-2715`, `app/templates/ponto/submeter_ausencia.html:8-66` |
-| Férias | `/ferias/<cid>/saldo/`, lê períodos e agendamentos e sincroniza estado. A confirmação e recusa pelo colaborador são escritas reais. `app/ferias/urls.py:13`, `:26`, `app/ferias/views.py:108-129`, `:983-1022`, `app/templates/ferias/_meu_atendimento_ferias.html:1-18` |
-
-Os dois templates de dashboard contêm os rótulos que o corte afeta. `app/templates/core/dashboard_colaborador_v2.html:78-112`, `app/templates/core/dashboard_colaborador.html:82-161`
-
-A linha de férias somente para leitura exige atenção ao GET de saldo, que atualmente sincroniza estados, e à porta de confirmação/recusa do colaborador. `app/ferias/models.py:152-158`, `app/ferias/services.py:367-399`, `:912-931`
-
-### Testes diretamente relacionados [nao verificado]
-
-- Chamados e Responder DP — `app/core/tests/test_dashboard_badge.py:38-115`.
-- Justificar nos dois dashboards — `app/ponto/tests/test_envio_justificativa_unico.py:639-674`.
-- Mesma tela de atendimento na WEB e no app — `app/chamados/tests/test_meu_atendimento_caracterizacao.py:41-53`.
-- Solicitações e abas — `app/chamados/tests/test_solicitacoes_no_app.py:29-49`.
-- Atestado WEB/API — `app/ponto/tests/test_chamado_ausencia_colab.py:35-71`.
-- Confirmação e recusa de férias — `app/ferias/test_confirmacao_agendamento.py:67-85`.
-
-Execução dos testes [nao verificado]. [nao verificado]
-
-## 5. Houve aval posterior para construir?
-
-**Nenhum localizado.**
-
-- O aval original autoriza exclusivamente MSG-0. `app/docs/PROMPTS.md:2105`
-- O corte de 19/12 determina somente registro, sem construtor. `app/docs/CORTES.md:811-816`
-- A liberação posterior trata da contagem do encerramento da MSG-0. `app/docs/CORTES.md:851-853`
-- MSG-1..4 permanecem registradas para MEDIR. `app/docs/BACKLOG.md:2709`
-
-## 6. Decisão proposta
-
-**MEDIR PRIMEIRO E ESPERAR OS PRÉ-REQUISITOS.**
-
-- **L-001, L-002 e L-007:** cura na origem, mesma autoridade para os leitores e escritor único. Reaproveitar a porta existente como fundamento da MSG-1. `app/docs/LEIS.md:59-65`
-- **L-003 e ENTRADA-DE-OBRA:** medir pela função real. O limiar de dez colaboradores e a condição relativa a dinheiro exportado ainda carecem de resultado [nao verificado]. `app/docs/LEIS.md:61`, `CLAUDE.md:233-238`
-- **Quarta pergunta da entrada:** corte posterior determina que alteração de juiz em unificação pertença à obra dona. A eleição da raiz deve ser resolvida na RAIZ F1. `app/docs/CORTES.md:854-855`
-- **L-004:** observar o escopo literal do aval, mantendo MSG-2 registrada até autorização de construção. `app/docs/LEIS.md:62`, `app/docs/CORTES.md:811-816`
-
-Ordem proposta: confirmar D05, concluir RAIZ F1, medir e completar MSG-1 mediante aval próprio, depois abrir MSG-2 consumindo a porta pronta. `app/docs/BACKLOG.md:2709`
-
-Nenhum arquivo criado, editado ou apagado.
-
-## 20/12 03:24 · sessao ea883cefb755 · - · - · origem=Ronald (tmux)
-
-O ícone **Avisos** e o botão **Atestado** dentro de Mensagens não foram encontrados no fluxo atual do colaborador. O atestado está acessível pelo ícone independente Ausência/Solicitar Ausência (`app/templates/core/dashboard_colaborador_v2.html:87-91`, `app/templates/core/dashboard_colaborador.html:109-116`), com formulário próprio (`app/templates/ponto/submeter_ausencia.html:8-66`).
-
-A abertura de chamados também redireciona ao detalhe local, que aceita resposta livre (`app/chamados/views.py:211,389-402,581-585`, `app/templates/chamados/detalhe_local.html:384-409`). Essa é outra entrada a considerar na centralização da MSG-1.
-
-As escritas de férias pelo colaborador confirmadas são confirmar e recusar o agendamento próprio (`app/ferias/views.py:983-1022`, `app/ferias/test_confirmacao_agendamento.py:67-85`). Criar período, agendar e cancelar já exigem permissão administrativa (`app/ferias/views.py:134-136,289-291,349-351`). A sugestão de férias pelo colaborador carece de porta atual identificada [não verificado].
-
-A pesquisa no código não localizou `mensagem_sem_cobranca_ligada` nem “E sobre isto?” [não verificado]. Nenhuma escrita ou teste executado. [nao verificado]
-
-_5409 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5411 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
