@@ -1059,6 +1059,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 04:49 colhido AVISO-ABONO-EM-DIA-TRABALHADO construtor_g3/r.rc (04:48 rc=0) -- g3 commitada na copia (ffb0e9590): a recusa dos alertas anteriores volta a ser gravada com o motivo original, e o lote com 500 ou rede caida avisa e recarrega. Recorte (RED e 7 mutantes) e volta lancados, verif_g3 em cadeia
 - 04:49 PUXADA DIA-DA-BATIDA-JUIZ-UNICO -> vaga 2 (construtor_jan3, desde 04:48); vagas 2 de 2 com a O50 c12
 - 04:51 colhido VINCULO-DE-HOJE-FORA-DO-CENSO recorte_gv2/r.rc (04:51 rc=0) -- controle verde (198 testes), RED com 12 falhas, M1 a M3 mortos; volta_gv2 ja verde (20950 testes, 12259c9c3); verif_gv2 aberto sozinho
+- 04:58: colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c12/r.rc (04:52 rc=0): commit 4157a0756 na copia; 4 modulos sem banco vermelhos na c12 e verdes na main (logs/O50-CELULA-APOS-DESLIGAMENTO/sem_banco_c12). Decisao tecnica (PARADA 5): o regenerador so trava o dono com cobranca viva ou celula a nascer, como a main; nos demais casos rele sem trava.
+- 04:58: PUXADA O50-CELULA-APOS-DESLIGAMENTO -> vaga 1 (construtor_c13, desde 04:57)
+- 04:58: colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_jan3/r.rc (04:54 rc=0): a fixture perguntava as 9h com o turno vivo ate as 11h; so o teste mudou. recorte, volta e verif jan3 lancados.
+- 04:58: superado DIA-DA-BATIDA-JUIZ-UNICO recorte_jan2/r.rc (04:58 rc=1)
+- 04:58: superado DIA-DA-BATIDA-JUIZ-UNICO verif_jan2/r.rc (04:58 rc=3)
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
