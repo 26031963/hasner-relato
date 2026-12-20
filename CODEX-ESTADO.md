@@ -1,7 +1,225 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 01:00** · publicado em **20/12/2026 01:00** (UTC-3)
+> Ultima resposta processada: **20/12/2026 01:01** · publicado em **20/12/2026 01:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 01:01 · sessao 5c6f87cd8672 · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
+
+RESUMO: achado | seguem vermelhos 19 grupos | producao 2 | proximo: curar contratos de preparo, fixtures e selos numa volta | onde: app/ponto/services/cadastro_futuro.py:26-38,49-87
+
+## 1. Resultado da leitura da c9
+
+A contagem reúne 19 grupos com falha ainda demonstrável pela leitura, incluindo um grupo com parte dos testes cuja causa foi removida na c9. Outros três grupos têm resultado indeterminado. Os dois grupos de produção correspondem a infrações estruturais dos contratos existentes de relógio e de folga lançada. Incidência efetiva em produção [nao verificado]. [nao verificado]
+
+A execução integral na c9 e a execução na base `90bcd7bdb` estão [nao verificado]. A cópia disponibilizada não contém o histórico Git.
+
+### Grupo 1 — Entrega exigida depois de um ato anterior
+
+**Segue vermelho em parte. Causa predominante nas fixtures.**
+
+O preparo exige Empresa antes de Colaborador. A cada aquisição, o registro permanece na fila de `on_commit` até terminar a transação. O `TestCase` mantém aberta uma transação que atravessa atos que, em produção, teriam commits independentes. O próprio repositório documenta essa diferença e fornece um mecanismo de encerramento de ato de fixture. (`app/ponto/services/cadastro_futuro.py:49-67`, `app/folha/export.py:650-665`, `app/chamados/services/trava_do_colaborador.py:32-84`, `app/chamados/tests/_ato_da_fixture.py:1-29`.)
+
+**Testes que conservam a causa:** [nao verificado]
+
+| Arquivo em `app/` | Testes do x1 | Evidência na c9 | [nao verificado]
+|---|---|---|
+| `chamados/tests/test_a27_recusa_com_dono.py` | `test_lote_classe_a_reverte_so_o_item_cuja_consulta_do_lote_falha` | Atendimento preparado anteriormente, linhas 220-239, 278-288 e 441-465. |
+| `chamados/tests/test_bug_par_projetado.py` | `test_RED_6_lote_trava_colaborador_disputa_e_chamados_antes_da_batida`, `test_9_lote_trava_as_quatro_antes_da_batida` | Validação antecede o lote, linhas 426-434 e 776-785. |
+| `chamados/tests/test_o330_plantio_nao_abre_turno.py` | Os seis testes vermelhos de `ReparoNaoAbreTurnoTest` | Criação de dois colaboradores e preparação anterior ao lote, linhas 56-88 e 125-128. |
+| `colaboradores/tests/test_feriado_por_posto.py` | `test_A3_ajustar_marca_muda_PELA_PORTA_e_desfazer_nasce_pela_nova` | Atos sucessivos na mesma transação de teste, linhas 803-813. |
+| `colaboradores/tests/test_vincular_folga_view.py` | `test_post_grava_calendario_e_materializa`, `test_vazio_volta_ao_padrao_do_template` | A troca de calendário precede materialização, `app/colaboradores/views.py:248-253`, `app/colaboradores/services/vinculo.py:492`. |
+| `escala/tests/test_termometro_camada3.py` | `test_realocar_para_destino_pela_porta_unica` | Segundo colaborador criado antes da realocação, linhas 89-100. |
+| `escala/tests/test_vigencia_um_escritor.py` | `test_a_porta_humana_RECUSA_com_mensagem` | Dois donos no ato da fixture, linhas 102-117. |
+| `ponto/tests/test_declarar_dia.py` | `test_MORDE_a_folga_declarada_fecha_o_chamado_do_dia` | Preparação anterior ao declarar, linhas 161-175. A folga continua entrando por `app/ponto/services/declarar_dia.py:179-212`. |
+
+Os onze `setUpClass` de `P1MatrizTrocaNaMeiaNoite`, `Adversariais`, `Bordas`, `EditarDiaContrato`, `FixtureDoCadastro`, `Golden`, `AtomicidadeETravas`, `FixtureDaPermuta`, `NadaSaiAntesDoCommit`, `PermutaEfetiva` e `RegrasDaLei` têm a mesma causa. A fixture compartilhada cria quatro colaboradores e depois regenera o passado, mantendo registros anteriores de C. (`app/ponto/tests/test_o10b_editar_dia_troca.py:87-93`, `app/ponto/tests/test_o10d_permuta_reciproca.py:54`, `app/colaboradores/models.py:427-438`.)
+
+**Causa removida pela mudança da c9, resultado integral ainda [nao verificado]:**
+
+A c9 passou a preparar E antes de C na geração inicial de período passado quando ainda não existe C registrado. (`app/ponto/portas/celula.py:1524-1526`.)
+
+- `HistoricoVinculoTest`: os dois vermelhos.
+- `PosVinculoTest`: os dois vermelhos.
+- `PortaAncoraTest`: os dois vermelhos.
+- `TemplateRegeneraCelulasTest`: os dois vermelhos.
+- `VinculoRegeneraCelulasTest`: `test_trocar_template_pela_porta_regenera_passado`.
+
+Essas classes utilizam a preparação compartilhada de `app/colaboradores/tests/test_vinculo_regenera_celulas.py:20-26`.
+
+Também têm a causa original removida pela geração antecipada:
+
+- `test_MORDE_com_data_fim_declarada_regenera` — `app/escala/tests/test_e4_regenerar_recusa_sem_vigencia.py:36-41`.
+- `test_stale_gritado_e_zerado_pos_regen` — `app/escala/tests/test_celula_dia.py:323-333`.
+- Os quatro erros de `CausasParciaisComAtaTest` que passam pelo signal de vigência — `app/folha/tests/test_causas.py:474-479,601-605,799-813`.
+- `test_MORDE_corrigido_o_cadastro_pela_porta_o_par_sai_da_lista` — `app/ponto/tests/test_col129_teto_vira_lista.py:184-198`.
+- `test_RED_R5_competencias_10_e_11_entregues_sob_trava` — `app/ponto/tests/test_abandono_nucleo.py:55-78,128-153`. O comando já adquire E antes das consultas de entrega em `app/ponto/management/commands/marcar_abandono_provisorio.py:73-99`.
+
+**Indeterminados dentro deste grupo:**
+
+- Os quatro testes de `FaseMarcadaNoCalendario`. [nao verificado]
+- `test_MORDE_caso_2_sem_batida_no_trecho_a_data_declarada_vale_igual`.
+- Os dois testes de `FuroSemPremissaTest`. [nao verificado]
+- `test_falha_apos_reescrita_desfaz_segmento_e_a_mesma_lista_pode_ser_retomada`.
+- `test_ela_repassa_a_abertura_da_lavra_porque_o_uso_e_competencia_exportada`.
+
+A existência de C anterior, o caminho da fixture e o dia utilizado na regeneração determinam se a nova preparação do gerador resolve o erro. (`app/colaboradores/tests/test_fase_12x36_tela.py:46-70`, `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:83-90`, `app/escala/tests/test_bug135_furo_sem_premissa.py:45-65`, `app/escala/tests/test_cura_de_fase_virada_data.py:59-73,169-198`, `app/ponto/tests/test_porta_celula_dia.py:160-178`.)
+
+**Cura:** reproduzir as fronteiras dos atos mediante `TransactionTestCase` ou preparação de fixture com encerramento dos registros pertencentes ao próprio ato. Conservar as asserções de ordem E/C, rollback, plantio e aplicação. (`app/chamados/tests/_ato_da_fixture.py:15-29`.)
+
+A existência de uma falha equivalente nas portas humanas de produção deste grupo está [nao verificado].
+
+### Grupo 2 — Universo ampliado depois da trava do colaborador
+
+**Segue vermelho. Teste/fixture.** [nao verificado]
+
+São os 14 blocos:
+
+- `CelulaDiaTest`: paridade, idempotência e editada/passado imutáveis.
+- `ChokepointFase2Test`: os três herdados e `test_juiz_le_celula_editada`.
+- `DnaContratoTest`: os três herdados, backfill, DNA congelado e vocabulário/conteúdo.
+- `TripwireCelulasTest.test_feriado_relampago`.
+
+A fixture cria dois colaboradores sem matrícula explícita. O segundo `save` registra a trava do primeiro para calcular a matrícula. A geração posterior alcança ambos e encontra universo parcialmente travado. A c9 mantém essa recusa. (`app/escala/tests/test_celula_dia.py:34-49,400-407`, `app/colaboradores/models.py:427-438`, `app/ponto/services/cadastro_futuro.py:63-67`.)
+
+**Cura:** preparar a fixture com atos concluídos e conservar os contratos de paridade, imutabilidade, idempotência e DNA. Arquivo `app/escala/tests/test_celula_dia.py`.
+
+### Grupo 3 — Concorrência instrumentada na fronteira antiga
+
+**Segue vermelho. Teste que descreve a forma antiga.** [nao verificado]
+
+Os sete testes são: [nao verificado]
+
+- `GuardaPlantioS144ConcorrenteTest.test_RED_passivo_foto_velha_recusa_escopo_e_mesa_valida_mesmo_pk`.
+- `PassivoReleituraTest.test_RED_batida_fora_do_slot_muda_a_classe_com_TS_igual`.
+- `test_RED_conferencia_da_avulsa_recusa_o_grupo_sem_DATA_EM_DISPUTA`.
+- `test_RED_corte_da_empresa_muda_a_competencia_com_dia_e_TS_iguais`.
+- `test_RED_data_evento_muda_o_dia_com_TS_e_competencia_iguais`.
+- `test_RED_marco_fixo_muda_o_TS_com_dia_e_competencia_iguais`.
+- `test_RED_slot_do_contexto_muda_o_dia_e_a_competencia_sem_data_evento`.
+
+O lote prepara E/C/D/Ch/P antes de `travar_o_ato_do_plantio`. Os testes interceptam essa segunda operação e esperam outra conexão concluir a alteração. A outra conexão encontra as linhas já travadas. Essa configuração explica os timeouts fornecidos no x1. (`app/chamados/services/passivo_validado.py:430-442`, `app/ponto/services/cadastro_futuro.py:44-87`, `app/chamados/tests/test_e4c_f5_passivo_releitura.py:49-102`, `app/chamados/tests/test_e4c_f5_guarda_plantio_s144.py:99-112,317-338`.)
+
+**Cura:** posicionar o concorrente depois da fotografia inicial e antes da aquisição real, mantendo a segunda conexão, as mutações, a recusa por escopo alterado e os controles de ausência de gravação e validação posterior do mesmo PK. Os testes continuam exercitando as travas reais. (`app/chamados/tests/test_e4c_f5_passivo_releitura.py:49-102`, `app/chamados/tests/test_e4c_f5_guarda_plantio_s144.py:317-338`.)
+
+A atribuição desses timeouts simplesmente à carga está [nao verificado].
+
+## 2. Testes sem banco e fixtures quebradas [nao verificado]
+
+| Grupo | Testes | Causa na c9 e cura | [nao verificado]
+|---|---|---|
+| **4 — Passivo sem banco** | Os cinco vermelhos de `DiaDoPassivoValidadoTest` | Seguem vermelhos. Dublês omitem `entregas_travadas`, `PerguntaDisputa` e a classe de exceção usada pelo `except`. Reconstituir o preparo e a exceção no ambiente AST. `app/chamados/tests/test_dia_batida_c1.py:16-30,44-90`, `app/chamados/tests/e4_apoio.py:52-77`, `app/chamados/services/passivo_validado.py:441,460,522`. |
+| **5 — Plano de folgas sem banco** | L1, L2 e L3 de `EscalaNaoDescreveC5Test` | Seguem vermelhos. O teste substitui módulos de travas e `_travar_correcao`. A c9 prepara o universo coletivo na view. Reconstituir a transação simulada e os dublês de E/C. `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:50,78-81,100`, `app/escala/views_plano_folgas.py:117-126`, `app/escala/folgas.py:440,469`. |
+| **6 — Município sem banco** | `test_atomic_definir_municipio_desfaz_update`, `test_atomic_municipio_desfaz_save` | Seguem vermelhos. O dublê substitui `colaboradores.models` por módulo que contém somente `Posto`. Acrescentar Posto ao módulo preparado, preservando Colaborador. `app/ponto/tests/test_cadastro_futuro_c3.py:182-218`, `app/ponto/services/cadastro_futuro.py:20`, `app/colaboradores/services/estrutura.py:86,125`. |
+| **7 — Mensal sem banco** | `test_template_invalida_as_competencias_tocadas_sem_recalcular_no_commit` | Segue vermelho. Dublê de `cadastro_futuro` omite `preparar_regeneracao`. Completar o dublê. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:372-389`, `app/escala/services/cadastro_tipo.py:312-318`. |
+| **8 — Resolver hora sem banco** | Os doze vermelhos de `ResolverHoraTest` | Seguem vermelhos. Falta `colaboradores_travados` no dublê da trava. Completar preparo e registro coerentes. `app/ponto/tests/test_resolver_f1a.py:115-116`, `app/chamados/services/validacao.py:759-764`, `app/chamados/services/trava_do_colaborador.py:55`. |
+| **9 — Importação de patch** | `FormaDaPortaTest.test_reparar_none_recusa_sem_escrever` | Segue vermelho. `patch` é chamado e não importado. `app/ponto/tests/test_cadastro_futuro_c5e.py:18,250`. |
+| **10 — Fixture O317** | Os 17 blocos de `O317B2LavraUnicaTest`, R1 a R13 | Seguem vermelhos. Chamada de `setUpTestData` sobre fixture que fornece `setUp` de `TransactionTestCase`. Extrair preparação reutilizável entre as duas classes. `app/chamados/tests/test_o317_b1_lavra_unica.py:43-58`, `app/chamados/tests/test_o317_passivo_pela_porta.py:41-64`. |
+| **11 — CPF da fixture O199** | `test_MORDE_C5_aceite_desfaz_carimbo_e_folga_se_fecho_falha` | Segue vermelho. Sufixo alfanumérico deixa dez dígitos após normalização. Usar identificador sintético numérico único. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:82,305`, `app/colaboradores/models.py:418`, `app/core/identifiers.py:39-43`. |
+
+### Mordidas que devem permanecer
+
+- **Grupo 4:** corte de competência, overnight, dia forte, primeira entrada exportada e distinção dry/apply. (`app/chamados/tests/test_dia_batida_c1.py:161-252,296-310,426-460`.)
+- **Grupo 5:** recálculo e pauta DP, conservação do TXT e confirmação do calendário sem foto. (`app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:149-191`.)
+- **Grupo 6:** falha após a escrita desfaz a alteração do município. (`app/ponto/tests/test_cadastro_futuro_c3.py:75-107,182-218`.)
+- **Grupo 7:** invalidação das duas competências tocadas, preservação da vizinha e ausência de recálculo no commit. (`app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:383-389`.)
+- **Grupo 8:** irmã correta, horários declarados, implausibilidade, rollback de resposta/nota/log, identidade dos pares, competência overnight, idempotência e batida retratada. (`app/ponto/tests/test_resolver_f1a.py:261-507`.)
+- **Grupo 9:** recusa de `hoje=None` antes de classificar/escrever, com controle positivo. (`app/ponto/tests/test_cadastro_futuro_c5e.py:241-252`.)
+- **Grupo 10:** lavra única, retrato, pauta, hash, vizinha, rollback, recuperação do oráculo e alterações de corte, feriado e CCT. (`app/chamados/tests/test_o317_b1_lavra_unica.py:139-646`.)
+- **Grupo 11:** reversão do carimbo de aceite e da folga quando o fechamento falha. (`app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:307-317`.)
+
+## 3. Demais vermelhos determinísticos
+
+### Grupo 12 — Contagem de callbacks do E2
+
+**Segue vermelho. Teste da forma anterior.** [nao verificado]
+
+`CustoDoE2SemFalta.test_custo_do_E2_sem_falta_aberta_e_medido` espera um callback. A preparação acrescentou dois sentinelas de trava na fila usada pelo teste. (`app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:329-335`, `app/folha/export.py:616-618`, `app/chamados/services/trava_do_colaborador.py:74-84`.)
+
+**Contrato:** distinguir os sentinelas pelo tipo, exigir um callback funcional do E2 e conservar seu teto de quatro consultas. O custo efetivo na c9 está [nao verificado]. O agendamento mensal também precisa permanecer observável. (`app/ponto/portas/celula.py:680-697,1471-1482`.)
+
+### Grupo 13 — Primeira consulta do gerador de fotos
+
+**Segue vermelho. Testes da forma anterior.** [nao verificado]
+
+- `test_materializa_e_carrega_provenance`.
+- `test_sincronizar_foto_futura_trava_o_vinculo_e_grava_a_foto`.
+
+O preparo agora consulta e trava o dono antes de travar o vínculo. A asserção da primeira consulta ficou incompatível com a ordem introduzida. (`app/escala/tests/test_gerador_folgas.py:42-68,94-102`, `app/escala/folgas.py:175-180,710-715`, `app/ponto/services/cadastro_futuro.py:39-70`.)
+
+**Cura:** exigir E quando aplicável, C antes de EC, e EC antes da escrita da foto. Conservar as verificações de procedência, materialização e trava das células.
+
+### Grupo 14 — Catraca do ativo
+
+**Segue vermelho. Detector da forma anterior.**
+
+`test_guarda_estrutural_da_arvore_sem_sitio_novo_nem_lista_velha`.
+
+A leitura `ativa=True` permanece em `_propagar_regeneracao_template`, agora através de `qs`. O scanner reconhece a raiz do modelo e seus aliases, mas perde a raiz do queryset. (`app/escala/services/cadastro_tipo.py:340-346`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:127,278-291,350-355`.)
+
+**Cura:** recuperar a detecção do sítio explicitando a consulta equivalente no código ou fazendo o detector acompanhar o queryset. A retirada da exceção permanece condicionada à cura real do sítio.
+
+### Grupo 15 — Leituras de relógio acima do teto
+
+**Segue vermelho. Produção da obra, infração estrutural.**
+
+Abrange `CatracaDoRelogioNoInteriorTest.test_catraca_so_encolhe` e os mutantes:
+
+- `test_a_catraca_MORDE_anotacao_sem_valor_nao_apaga`
+- `test_a_catraca_MORDE_apelido_por_desempacotamento`
+- `test_a_catraca_MORDE_escopo_de_comprehension_e_lambda`
+- `test_a_catraca_MORDE_leitura_dentro_do_alvo`
+- `test_a_catraca_MORDE_leitura_nova_com_apelido`
+- `test_a_catraca_MORDE_nome_atribuido_ao_relogio`
+- `test_a_catraca_MORDE_none_por_variavel`
+- `test_a_catraca_MORDE_none_posicional`
+- `test_a_catraca_MORDE_valor_resolvido_antes_do_alvo`
+- `test_a_catraca_MORDE_value_none`
+- `test_a_catraca_MORDE_walrus_none_no_argumento`
+- `test_def_class_import_redefinem_o_nome`
+
+Os mutantes exigem que o censo encontre exclusivamente o furo que cada teste introduz. Os nove excedentes reais contaminam essas comparações. (`app/ponto/tests/test_cadastro_futuro_c5e.py:601-611,629-651,695-704`.)
+
+#### Inventário sítio a sítio
+
+| Sítio na c9 | Classificação |
+|---|---|
+| `app/colaboradores/services/estrutura.py:85` — `atualizar_posto` | Leitura deslocada de `_evento_do_municipio`. |
+| `app/colaboradores/services/estrutura.py:124` — `definir_municipio_posto` | Outra materialização da leitura deslocada. |
+| `app/colaboradores/services/vinculo.py:887` — `encerrar_vinculo` | Leitura para preparar E/reparentamento. |
+| `app/colaboradores/services/vinculo.py:1039` — `criar_trecho_retroativo` | Leitura para o novo preparo. |
+| `app/colaboradores/services/vinculo.py:1053` — `corrigir_vinculo_retroativo` | Leitura para o novo preparo. |
+| `app/escala/folgas.py:176` — `gerar_foto_folgas` | Leitura ligada ao preparo. |
+| `app/escala/folgas.py:356` — `lancar_folga` | Fallback de relógio interior. |
+| `app/escala/folgas.py:438` — `alterar_folga` | Fallback de relógio interior. |
+| `app/escala/folgas.py:615` — `reparentar_folgas_do_colaborador` | Fallback de relógio interior. |
+| `app/colaboradores/services/pos_vinculo.py:62` — `reconciliar_apos_vinculo` | Leitura já admitida, teto 1. O excedente é injetado pelo mutante. |
+| `app/colaboradores/services/vinculo.py:614` — `fechar_vigencia` | Leitura introduzida pelo próprio teste mutante. |
+
+O teto antigo de `_evento_do_municipio` permanece em `app/ponto/tests/test_cadastro_futuro_c5e.py:353`. As injeções em `fechar_vigencia` e `reconciliar_apos_vinculo` estão nas linhas 629-651 e 695-704 do mesmo arquivo. A origem histórica exata contra a base está [nao verificado].
+
+**Portas humanas e consequências possíveis:**
+
+- A vinculação de folgas escolhe os meses por um dia e o materializador lê novamente o relógio para preparar e relavrar. Na virada do mês, os dois recortes podem divergir. (`app/colaboradores/views.py:248-253`, `app/escala/folgas.py:176-180,299-318`.)
+- O encerramento de vínculo calcula o dia do fim na tela e o serviço lê outro dia para determinar o preparo. (`app/escala/views.py:504`, `app/colaboradores/services/vinculo.py:887-889`.)
+- A correção retroativa fixa o dia na borda, mas os escritores e signals podem reler durante o ato. (`app/colaboradores/management/commands/corrigir_escala_retroativa.py:196-219,232-238`, `app/colaboradores/services/vinculo.py:1039-1055`, `app/escala/signals.py:66,112`.)
+
+Uma manifestação concreta em produção está [nao verificado].
+
+**Cura:** descer o mesmo `hoje` desde a borda até os escritores e leitores. Retirar os sítios desaparecidos do teto e reduzir o total na mesma volta, conforme `app/ponto/tests/test_cadastro_futuro_c5e.py:608-611`.
+
+### Grupo 16 — Segunda seleção da folga lançada
+
+**Segue vermelho. Produção da obra, infração estrutural.**
+
+`CatracaFolgaLancadaUmJuizTest.test_so_encolhe` acusa dois sítios dentro de `preparar_regeneracao`, a leitura da origem e o filtro de FolgaDia manual. Ambos permanecem na c9. (`app/ponto/services/cadastro_futuro.py:26-38`, `app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:86-108,139-181`.)
+
+A consulta dimensiona a necessidade de travar E antes de C devido ao possível reparentamento. Os escritores de vínculo a alcançam em `app/colaboradores/services/vinculo.py:888-889,1040-1041,1054-1055,1189,1209`. O signal e a porta que migram a folga estão em `app/escala/signals.py:176-193` e `app/escala/folgas.py:592-626`.
+
+**Cura:** reaproveitar a autoridade de carregamento e julgamento da folga lançada, preservando todas as candidatas, inclusive as presas em vínculos anteriores. O carregador e o predicado existentes estão em `app/ponto/precedencia.py:226-271`. Preservar a consulta coletiva, o recorte e a necessidade de E.
+
+O x1 demonstra a violação do selo. Folga migrada incorretamente ou entrega alcançada
+
+[truncado em 20000 de 29220 caracteres]
 
 ## 20/12 01:00 · sessao 4ae63f4e064e · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -1633,281 +1851,4 @@ A conferência x_6 trata do reencaminhamento rejeitado. Seus números pertencem 
 
 Identidade Git da cópia [nao verificado], por ausência de metadados `.git`. Conferência realizada somente em leitura.
 
-## 19/12 23:47 · sessao 6de87c9cc425 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code conferir RED-CERTO, mutantes e DIFF por empresa e competencia | onde: app/ponto/portas/celula.py:169
-
-**O50-CELULA-APOS-DESLIGAMENTO c7 construída.** Base conferida em `3834e5757d30f7898ecd6f0ab33dfdc7af25f1fa`.
-
-O achado é de evidência. Os patches anteriores M1–M16 não estavam disponíveis para conferir sua aplicabilidade.
-
-## Entrega por decisão
-
-| Decisão | Implementação |
-|---|---|
-| D1 | Nascimento pela batida apurável atribuída ao dia pelo juiz existente, com alimentação em lote. O comando inclui desligados sem vínculo elegível. `app/ponto/portas/celula.py:150`, `:169`, `:341`, `app/ponto/management/commands/gerar_celulas.py:360` |
-| D2 | Célula com `trabalha=False`, DNA sem vínculo e sem marcos. Guarda da competência lavrada e preparo sob trava. `app/ponto/portas/celula.py:337`, `:349`, `:1526`, `:1594` |
-| D3 | Dia posterior sem célula responde falso em `eh_dia_trabalho`, sem marcos em `marcos_do_dia` e zero em minutos previstos. Grade e fechamento consomem essas autoridades. `app/escala/models.py:1243`, `:1283`, `app/escala/utils.py:1695`, `:2405`, `app/ponto/services/fechamento.py:966` |
-| D4 | Guarda do passivo antecede inclusive o ramo que corrigia células além da vigência. `app/ponto/portas/celula.py:341` |
-| D5 | Preservados os vetos de cobrança e a classe T4.2. O leitor transporta o realizado lavrado da classe DP. `app/ponto/services/cartorio.py:2076`, `:2141`, `app/chamados/services/fabrica_da_celula.py:112`, `app/escala/services/leitor_celula.py:521` |
-| D6 | C14 alcança também o desligado com vínculo e competências anteriores ou entregues. Reutilização da pauta O143, inclusive deduplicação e prazo. `app/escala/services/previsto_cego.py:139`, `:159`, `app/escala/services/cadastro_realidade.py:1353`, `app/chamados/services/fabrica_da_celula.py:326`, `:394`, `app/escala/management/commands/lavrar_previsto_cego.py:81` |
-| D7 | A asserção da O143 passa de somente o controle para controle e desligado com batida posterior à demissão efetivada, pelo item 4 do aval. `app/escala/tests/test_o143_batida_sem_vinculo.py:220` |
-| D8 | O diff observado contém exclusivamente arquivos autorizados no brief. |
-
-## Casos e RED esperado
-
-Abreviações nesta tabela:
-
-- **P** corresponde a `app/ponto/tests/test_o50_celula_apos_desligamento.py`.
-- **E** corresponde a `app/escala/tests/test_o143_batida_sem_vinculo.py`.
-
-| Caso | Teste | Motivo esperado do RED e mutante | [nao verificado]
-|---|---|---|
-| 1 | P:96 | Célula excepcional ausente ou com trabalho previsto. M17, M18 |
-| 2 | P:117 | Dia sem vínculo fica sem célula. M17, M29 |
-| 3 | P:136 | Controle positivo ausente ou nascimento indevido pela saída de madrugada. M17, M23 |
-| 4 | P:151 | Controle positivo ausente ou nascimento pela retratada. M17, M24 |
-| 5 | P:162 | Controle positivo ausente ou nascimento futuro. M17, M25 |
-| 6 | P:171 | Vínculo vivo devolve trabalho e marcos previstos. M19 |
-| 7 | P:187, E:268 | Nascimento indevido em exportada, ausência do controle positivo ou encaminhamento ausente. M17, M22, M26 |
-| 8 | P:206 | Passivo fora da vigência reescrito. M20 |
-| 9 | P:224 | Realizado zerado ou veto da fábrica removido. M21, M30 |
-| 10 | E:239 | C14 ausente, retirada pelo vínculo ou pauta duplicada. M22, M27, M28 |
-| 11 | P:251 | Controle ativo comparado à nova regra do desligado. M17, M18 |
-
-Execução dos REDs e morte dos mutantes **[nao verificado]**, conforme o rito que reserva a certificação ao Code.
-
-## Diff entregue
-
-O diff está na cópia de construção.
-
-```text
-11 files changed, 421 insertions(+), 40 deletions(-)
-```
-
-Sintaxe dos 11 arquivos conferida pelo módulo `py_compile`, com a escrita de bytecode suprimida para respeitar a proibição do wrapper. `git diff --check` passou. [nao verificado]
-
-## Mutantes
-
-Cada patch abaixo foi conferido individualmente com `git apply --check --recount --unidiff-zero` sobre o resultado da construção. As mortes indicadas são expectativas para o Code.
-
-### M17 — D1, suprimir o nascimento excepcional
-
-Cai `test_c7_01_batida_propria_com_vinculo` (P:96).
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -183 +183 @@
--    return por_colab
-+    return {}
-```
-
-### M18 — D2, nascer como trabalho previsto
-
-Cai `test_c7_01_batida_propria_com_vinculo` (P:96).
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -349 +349 @@
--                    CelulaDia.objects.create(colaborador_id=dono_id, data=d, trabalha=False,
-+                    CelulaDia.objects.create(colaborador_id=dono_id, data=d, trabalha=True,
-@@ -1600 +1600 @@
--                colaborador_id=cid, data=d, trabalha=False, origem='gerada',
-+                colaborador_id=cid, data=d, trabalha=True, origem='gerada',
-```
-
-### M19 — D3, restaurar o previsto pelo template vivo
-
-Cai `test_c7_06_previsto_zero_sem_celula_e_sem_batida` (P:171).
-
-```diff
-diff --git a/app/escala/models.py b/app/escala/models.py
---- a/app/escala/models.py
-+++ b/app/escala/models.py
-@@ -1244 +1244 @@
--        if _dia_apos_desligamento(self.colaborador, data):
-+        if False:
-@@ -1284 +1284 @@
--        if cel is None and _dia_apos_desligamento(self.colaborador, data):
-+        if False:
-```
-
-### M20 — D4, permitir reescrita do passivo
-
-Cai `test_c7_08_passivo_fora_da_vigencia_intacto` (P:206).
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -341 +341 @@
--            if _dia_apos_desligamento(ec.colaborador, d):
-+            if _dia_apos_desligamento(ec.colaborador, d) and d not in existentes:
-```
-
-### M21 — D5, apagar o realizado da classe DP
-
-Cai `test_c7_09_sem_cobranca_e_realizado_preservado` (P:224).
-
-```diff
-diff --git a/app/escala/services/leitor_celula.py b/app/escala/services/leitor_celula.py
---- a/app/escala/services/leitor_celula.py
-+++ b/app/escala/services/leitor_celula.py
-@@ -521,2 +520,0 @@
--            if classe_vinculo == ClasseVinculo.POS_DEMISSAO_DP:
--                base['minutos_realizados'] = int(ata.get('minutos_realizados') or 0)
-```
-
-### M22 — D6, excluir desligados da O143
-
-Cai `test_c7_10_c14_e_pauta_com_e_sem_vinculo_em_duas_rodadas` (E:239).
-
-```diff
-diff --git a/app/escala/services/previsto_cego.py b/app/escala/services/previsto_cego.py
---- a/app/escala/services/previsto_cego.py
-+++ b/app/escala/services/previsto_cego.py
-@@ -139 +139 @@
--    desligados = [c for c in colabs if _dia_apos_desligamento(c, hoje)]
-+    desligados = []
-```
-
-### M23 — D1, atribuir a batida pelo dia civil
-
-Cai `test_c7_03_saida_noturna_pertence_a_demissao` (P:136).
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -170 +170 @@
--    from ponto.turnos import dias_das_batidas_identificadas
-+    from ponto.turnos import data_local, dias_das_batidas_identificadas
-@@ -180 +180 @@
--        dia = mapa.get(b.pk)
-+        dia = data_local(b.timestamp)
-```
-
-### M24 — D1, admitir batida retratada
-
-Cai `test_c7_04_retratada_nao_faz_nascer` (P:151).
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -151 +151,2 @@
--    from ponto.turnos import batidas_apuraveis, janela_com_pad
-+    from ponto.models import Batida
-+    from ponto.turnos import janela_com_pad
-@@ -154,3 +155,3 @@
--    return batidas_apuraveis(
--        None, timezone.make_aware(datetime.datetime.combine(lo, datetime.time.min)),
--        timezone.make_aware(datetime.datetime.combine(min(hoje, hi), datetime.time.max)))
-+    return Batida.objects.filter(
-+        timestamp__gte=timezone.make_aware(datetime.datetime.combine(lo, datetime.time.min)),
-+        timestamp__lte=timezone.make_aware(datetime.datetime.combine(min(hoje, hi), datetime.time.max)))
-@@ -170 +171 @@
--    from ponto.turnos import dias_das_batidas_identificadas
-+    from ponto.turnos import data_local, dias_das_batidas_identificadas
-@@ -180 +181 @@
--        dia = mapa.get(b.pk)
-+        dia = mapa.get(b.pk) or data_local(b.timestamp)
-```
-
-### M25 — D1, admitir nascimento futuro
-
-Cai `test_c7_05_futuro_nao_faz_nascer` (P:162).
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -156 +156 @@
--        timezone.make_aware(datetime.datetime.combine(min(hoje, hi), datetime.time.max)))
-+        timezone.make_aware(datetime.datetime.combine(hi, datetime.time.max)))
-@@ -172 +171,0 @@
--    fim = min(fim, hoje)
-```
-
-### M26 — D2, apagar a guarda da exportada
-
-Cai `test_c7_07_exportada_nao_ganha_celula` (P:187).
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -343 +343 @@
--                if any(a <= d <= z for a, z, _m, _a in exp_pos):
-+                if False:
-@@ -1597 +1597 @@
--            if any(a <= d <= z for a, z, _m, _a in exp):
-+            if False:
-```
-
-### M27 — D6, deixar o vínculo retirar a C14
-
-Cai `test_c7_10_c14_e_pauta_com_e_sem_vinculo_em_duas_rodadas` (E:239).
-
-```diff
-diff --git a/app/escala/services/cadastro_realidade.py b/app/escala/services/cadastro_realidade.py
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -1338 +1338 @@
--            pos_demissao = tem_c14 and _dia_apos_desligamento(col[cid], dia)
-+            pos_demissao = False
-```
-
-### M28 — D6, retirar a nova pauta da deduplicação
-
-Cai `test_c7_10_c14_e_pauta_com_e_sem_vinculo_em_duas_rodadas` (E:239), na segunda rodada.
-
-```diff
-diff --git a/app/chamados/services/fabrica_da_celula.py b/app/chamados/services/fabrica_da_celula.py
---- a/app/chamados/services/fabrica_da_celula.py
-+++ b/app/chamados/services/fabrica_da_celula.py
-@@ -330 +330 @@
--                            for texto in (PAUTA_BATIDA_SEM_VINCULO, PAUTA_BATIDA_POS_DEMISSAO))
-+                            for texto in (PAUTA_BATIDA_SEM_VINCULO,))
-```
-
-### M29 — D1, retirar do comando quem ficou sem vínculo
-
-Cai `test_c7_02_batida_propria_sem_vinculo` (P:117).
-
-```diff
-diff --git a/app/ponto/management/commands/gerar_celulas.py b/app/ponto/management/commands/gerar_celulas.py
---- a/app/ponto/management/commands/gerar_celulas.py
-+++ b/app/ponto/management/commands/gerar_celulas.py
-@@ -360,3 +359,0 @@
--            if ini <= hoje:
--                from ponto.portas.celula import candidatos_pos_desligamento
--                ids.update(candidatos_pos_desligamento(ini, fim, hoje).values_list('pk', flat=True))
-```
-
-### M30 — D5, retirar o veto da fábrica ao desligado
-
-Cai `test_c7_09_sem_cobranca_e_realizado_preservado` (P:224), na prova do veto sobre o passivo.
-
-```diff
-diff --git a/app/chamados/services/fabrica_da_celula.py b/app/chamados/services/fabrica_da_celula.py
---- a/app/chamados/services/fabrica_da_celula.py
-+++ b/app/chamados/services/fabrica_da_celula.py
-@@ -112 +112 @@
--    if dia_sem_trabalho(cel) or getattr(colab, 'situacao', '') != 'ativo':
-+    if dia_sem_trabalho(cel):
-```
-
-## Pendências de certificação
-
-- **M1–M16** — aplicabilidade individual **[nao verificado]**. Identifiquei os testes M14, M15 e M16 em `app/ponto/tests/test_o50_celula_apos_desligamento.py:951`, `:994`, `:1024`, mas seus patches anteriores não estavam disponíveis.
-- **Code** — RED-CERTO, morte dos mutantes, suíte e preservação do veredito exigido pela O66 **[nao verificado]**. [nao verificado]
-- **DIFF** — impacto do previsto por empresa e competência antes do pouso **[nao verificado]**. [nao verificado]
-
-Nenhuma suíte executada. Construção e testes entregues na cópia autorizada. [nao verificado]
-
-_5332 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5333 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
