@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 01:04** · publicado em **20/12/2026 01:04** (UTC-3)
+> Ultima resposta processada: **20/12/2026 01:21** · publicado em **20/12/2026 01:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 01:21 · sessao 9663b1fe8e2b · ENTRADA-DE-OBRA-1112-1620 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: seguir rito da petrea | onde: CLAUDE.md:217–254
+
+### 1. Fidelidade aos cortes
+
+**Conforme.**
+
+- **Gatilho por classe:** preserva a comparação entre verificadores consecutivos da mesma obra, os trechos dos dois laudos, o rito decisório e o registro por disparo. Vale inclusive com arquivos diferentes. (x_2_aval.txt:3–6; CLAUDE.md:217–224)
+- **Quarta pergunta:** preserva juiz, célula ou entrada de juiz em unificação, destino como fatia k/N da dona e aplicação às obras vivas na próxima colheita. (x_2_aval.txt:2–4; CLAUDE.md:245–254)
+- **Medida de impacto:** coincide integralmente com a frase corrigida no laudo, incluindo as condições cumulativas das obras antigas e do limite de 10 colaboradores. (x_3_laudo_impacto.md:9; app/docs/CORTES.md:736; CLAUDE.md:240–243)
+
+### 2. Integridade do diff
+
+**Conforme.** A reversão das alterações em memória reproduziu os três hashes anteriores informados no anexo x_1 (`c0a79b69b`, `d408abd5c`, `d20145930`). O restante do texto está preservado, inclusive sua ordem.
+
+Os SHA-256 calculados das três linhas substituídas correspondem exatamente às três retiradas da referência.
+
+| CLAUDE.md anterior | Hash retirado (prefixo) |
+|---|---|
+| 217 | `b02cc17a42ef` |
+| 237 | `570729b7cb09` |
+| 238 | `dbc81e96618b` |
+
+A comparação do multiconjunto completo de linhas encontrou **zero diferenças**, e a conferência dos nomes de regras encontrou zero ausências. Os três novos nomes estão registrados. (bin/tests/test_claude_md_regras_preservadas.sh:54–56,116–129; bin/tests/claude_md_regras.ref:61,115–116)
+
+### 3. Compatibilidade
+
+- PARADA 2 e 3, MENOS-E-MAIS e L-117 preservadas. (CLAUDE.md:175–180,189–203,224–235)
+- PARADA 4, PARADA 5 e B3 continuam aplicáveis. A redução de escopo respeita expressamente os bloqueios e portões vigentes. (CLAUDE.md:243; .claude/skills/paradas-e-avais/SKILL.md:20–46)
+- A skill de verificação remete ao LACO em seus próprios termos. Os bloqueios do PRINCIPIO 7b continuam soberanos. (CLAUDE.md:158–170; .claude/skills/cura-e-selos/SKILL.md:42–57)
+
+### 4. Consumidores
+
+| Consumidor | Conferência |
+|---|---|
+| Selo de preservação | Referências conferidas por hash. `bin/tests/test_claude_md_regras_preservadas.sh:122–150` |
+| Selos com recortes por âncora | Âncoras preservadas. `bin/tests/test_agente_no_modelo.sh:359–369,433–440`; `bin/tests/test_lei_akita.sh:44–47`; `bin/tests/test_suite_sh.sh:22–33` |
+| Hook Stop | Lê BACKLOG e RELATO. `bin/hook_stop_fila1.py:1754–1784` |
+| Wrapper e disjuntor | Tratam o arquivo por conteúdo integral e caminho. `bin/codex_pergunta.sh:274–301,357–358`; `bin/disjuntor.py:3098–3105` |
+| Publicação do RELATO | Mantém o arquivo integral na raspagem. `bin/relato.sh:226–246` |
+
+Nenhuma quebra identificada nesses leitores por inspeção estática.
+
+### Fila — 2 achados preexistentes
+
+1. **FOLHA-ESTRATIFICA:** falta incorporar a estratificação exigida para a pergunta (2). O encerramento da medição está registrado. (app/docs/CORTES.md:743; app/docs/BACKLOG.md:2634; CLAUDE.md:247–248)
+2. **CASO-DE-ORIGEM:** falta incorporar o portão do caso de origem e sua sonda no LACO, pelo corte próprio. (app/docs/CORTES.md:747; CLAUDE.md:39–44,212–243)
+
+**Limites:** execução integral dos selos, hash do commit e cumprimento efetivo dos ritos de pouso [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
+
+## 20/12 01:20 · sessao 3a01dfd705c9 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: integrar assinaturas com a frente de fixtures e certificar REDs | onde: app/escala/tests/test_vigencia_um_escritor.py:106
+
+- [Relatório r.md com censo e mutantes K7, K8 e K9](/tmp/tmp.RwunLf3Pzm/r.md)
+- [Diff completo](/tmp/tmp.RwunLf3Pzm/o50.diff)
+
+Sintaxe dos 46 arquivos alterados aprovada pelo `py_compile`. O censo estático encontrou 35 leituras de relógio e 21 entradas na catraca de folga, sem divergências dos respectivos tetos.
+
+Quatro arquivos da frente paralela precisam receber as assinaturas novas. As causas dos grupos 21 e 22, a suíte e a execução dos mutantes continuam [nao verificado]. [nao verificado]
 
 ## 20/12 01:04 · sessao d966294c69ac · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -1467,350 +1529,4 @@ Preservados os 47 registrados em `app/core/tests/test_medida_turno_do_par.py:131
 
 Parei conforme D3, sem alterações. Diff, compilação e mutante M1 pendentes. M2–M5 [nao verificado].
 
-## 20/12 00:05 · sessao 69df5e11a736 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code executar RED-CERTO e ajustar dublê fora do escopo | onde: app/ponto/tests/test_resolver_passa_na_frente.py:171
-
-## Cura construída
-
-O Resolver agora chama `preparar_regeneracao(entrega=True)` na abertura do ato. A autoridade existente trava Empresa, colaborador, disputa, chamado e pergunta nessa ordem. `app/ponto/services/veredito_celula.py:365`, `app/ponto/services/cadastro_futuro.py:51–87`.
-
-A troca concorrente de Empresa resulta em recusa com rollback, usando a instância relida sob a trava. `app/ponto/services/veredito_celula.py:369–379`.
-
-### Alcance do ato inteiro
-
-| Escritor | Efeito da cura | Referência |
-|---|---|---|
-| `criar_ausencia` | Recebe Empresa e colaborador previamente travados. | `app/ponto/services/ausencia.py:84–94` |
-| `registrar_batida` | Executa a materialização sob as travas preparadas. | `app/ponto/services/veredito_celula.py:500` |
-| `recompute_turnos` | Executa dentro do mesmo ato. | `app/ponto/services/veredito_celula.py:508` |
-| `gerar_celulas_periodo` | Recebe a entrega exigida pela c7. | `app/ponto/services/veredito_celula.py:527`, `app/ponto/portas/celula.py:1525` |
-
-## Censo dos chamadores
-
-As conclusões abaixo decorrem da leitura estática.
-
-| Chamador | Empresa antes do colaborador |
-|---|---|
-| `veredito_celula.py:527` | **Curado**, preparação na linha 371. |
-| `ponto/management/commands/gerar_celulas.py:374` | Sim, preparação na linha 371. |
-| `ponto/management/commands/gerar_celulas.py:328` | Sim, mesma preparação do lote na linha 371. |
-| `colaboradores/services/vinculo.py:362` | Sim, linha 213. |
-| `colaboradores/services/vinculo.py:969` | Sim, linha 950, quando alcança até hoje. |
-| `colaboradores/services/vinculo.py:1025` | Sim, linha 1016, quando algum vínculo cobre hoje. |
-| `colaboradores/management/commands/corrigir_escala_retroativa.py:235` | Sim, linha 199, conforme alcance ou autorização de lavra. |
-| `escala/services/cadastro_tipo.py:358` | Sim, linhas 318 e 342, conforme alcance passado. |
-| `escala/signals.py:70` e `:117` | Preparação nos escritores de vigência e âncora em `colaboradores/services/vinculo.py:213`, `:888` e `:1054`. |
-| `escala/folgas.py:312` | Sim, para alcance passado ou mês corrente, linhas 177, 358, 440, 469 e 580. |
-| `escala/folgas.py:416` e `:422` | Sim, preparação do Plano em `escala/views_plano_folgas.py:121`. |
-| `escala/services/escala_auto_executor.py:107` e `:147` | Alcance futuro. Entrega preparada quando o reparentamento alcança o passado, em `colaboradores/services/vinculo.py:1189` e `:1208`. |
-| `ponto/services/cadastro_futuro.py:153` | Alcance futuro. Entrega preparada na linha 140 quando há `apesar_da_lavra`. |
-| `ponto/portas/regen_exportada.py:283` | Sim, linha 220, e preparação do plantio em `chamados/services/passivo_validado.py:414` e `:441`. |
-| `ponto/portas/celula.py:1368` | Delegação da porta de dia. O ensaio de DIFF prepara entrega em `ponto/services/diff_frota.py:78`. |
-
-Chamadas independentes examinadas em `ponto/management/commands/curar_residuo_bug115.py:138` e `ponto/management/commands/aplicar_col900.py:236`.
-
-Nenhuma outra correção de chamador de produção foi identificada nesse censo estático. A certificação do alcance fica pendente do verificador. [não verificado em execução]
-
-## RED-CERTO
-
-Os cinco testes novos usam o POST real do Resolver e a classe `TransactionTestCase` com relógio congelado. `app/ponto/tests/test_o50_celula_apos_desligamento.py:35`, `:223`.
-
-| Teste | Mutante a aplicar | Resultado esperado do RED | [nao verificado]
-|---|---|---|
-| `test_c8_01` — linha 246 | Trocar `entrega=True` por `entrega=False` | `EntregaNaoTravada` ao gerar a célula. |
-| `test_c8_02` — linha 269 | Apagar o rollback da recusa por célula ausente | O retrato persistido diverge. |
-| `test_c8_03` — linha 280 | Remover o veto da competência exportada em `ponto/portas/celula.py:1597` | A célula nasce indevidamente e o retrato diverge. |
-| `test_c8_04` — linha 301 | Restaurar a aquisição inicial somente do colaborador | O registro real da ordem acusa Empresa ausente ou tardia. |
-| `test_c8_05` — linha 341 | Apagar a comparação da Empresa original ou a tradução de `UniversoMudouSobATrava` | Uma das duas janelas concorrentes deixa de produzir a recusa exigida. |
-
-Os resultados dos REDs e mutantes estão **[não verificado]**, conforme a proibição de executar a suíte. [nao verificado]
-
-## Bloqueio fora dos ARQUIVOS
-
-O teste preexistente `app/ponto/tests/test_resolver_passa_na_frente.py:171` substitui `chamados.services.fio` por um módulo artificial que não oferece `UniversoMudouSobATrava`. O mesmo ambiente precisará representar a autoridade `preparar_regeneracao`.
-
-O ajuste desse dublê cai fora dos quatro arquivos autorizados. A incompatibilidade foi encontrada por leitura estática. [não verificado em execução]
-
-## Prova e diff
-
-- Sintaxe dos dois arquivos alterados conferida pelo módulo `py_compile`, executado com a gravação de bytecode interceptada para respeitar a restrição.
-- `git diff --check` sem apontamentos.
-- Suíte e mutantes pendentes de execução pelo Code. [nao verificado]
-
-Diff integral entregue na cópia de trabalho, com **185 inserções e 4 remoções** em dois arquivos.
-
-- [veredito_celula.py](/home/ronald/wt-codex-o50-celula-apos-desligamento-235543/app/ponto/services/veredito_celula.py:365)
-- [test_o50_celula_apos_desligamento.py](/home/ronald/wt-codex-o50-celula-apos-desligamento-235543/app/ponto/tests/test_o50_celula_apos_desligamento.py:206)
-
-Diff da cura de produção:
-
-```diff
-@@
--    from chamados.services.trava_do_colaborador import empresa_relida_na_instancia
-+    from chamados.services.fio import UniversoMudouSobATrava
-+    from ponto.services.cadastro_futuro import preparar_regeneracao
-@@
-     with transaction.atomic():
--        from chamados.models import PerguntaDisputa as _PD_ordem
--        _PD_ordem.trava_do_colaborador(colaborador.pk)
-+        # A ausência, as batidas e a geração de célula podem alcançar a lavra.
-+        # Prepara Empresa -> Colaborador -> Disputa -> Chamado -> Pergunta no ato inteiro.
-+        empresa_id = colaborador.empresa_id
-+        try:
-+            dono = preparar_regeneracao([colaborador.pk], entrega=True)[colaborador.pk]
-+        except UniversoMudouSobATrava as exc:
-+            transaction.set_rollback(True)
-+            return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': [str(exc)]}
-+        if dono.empresa_id != empresa_id:
-+            transaction.set_rollback(True)
-+            return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': ['O colaborador mudou de empresa.']}
-+        colaborador = dono
-@@
--        empresa_relida_na_instancia(colaborador, 'veredito_celula')
-```
-
-Certificação funcional pendente do Code e do opus verificador.
-
-## 19/12 23:57 · sessao 4aaa4cf828a7 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/colaboradores/services/situacional.py:16
-
-## Entrega
-
-- Recorte único por empresa, praça, nome, CPF e matrícula, consumido pela tela e pelo lote. `app/colaboradores/services/situacional.py:16`, `app/colaboradores/views.py:2759`, `app/colaboradores/views.py:2936`.
-- Ordem conferida nas duas portas: `nome`, `pk`. Paginação de 30 na tela e 100 no lote. `app/colaboradores/views.py:2814`, `app/colaboradores/views.py:2914`, `app/colaboradores/views.py:2937`.
-- Gate de rollout, cortados, preferência de praça e guarda de ação preservados. `app/colaboradores/views.py:2735`, `app/colaboradores/views.py:2743`, `app/colaboradores/views.py:2765`, `app/colaboradores/views.py:2910`.
-
-## RED-CERTO
-
-Os três testes usam a porta HTTP real, com relógio congelado na classe inteira. `app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:17`.
-
-| Caso | Mutante proposto | Falha esperada [nao verificado] |
-|---|---|---|
-| Matrícula | No lote, passar `f_q=''` ao recorte comum e restaurar a busca antiga por nome e CPF. | O primeiro lote perde as 100 linhas esperadas. Teste em `app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:96`. |
-| Empresa e praça | No lote, passar `f_praca=''` ao recorte comum. | O colaborador da outra praça aparece no último lote. Teste em `app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:100`. |
-| Guarda | Mover a guarda do lote de `views.py:2910` para depois de `views.py:2956`. | O HTTP ainda devolve 403, mas a captura detecta consulta a Colaborador. Teste em `app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:105`. |
-
-O terceiro caso sela a guarda já existente na base (`app/colaboradores/views.py:2918` da base). A mordida depende do mutante descrito e permanece [nao verificado].
-
-## Prova
-
-`py_compile` compilou os três arquivos do diff com sucesso. Executei a rotina CLI do módulo via `runpy`, com `PYTHONDONTWRITEBYTECODE=1` e a escrita do bytecode interceptada em memória, respeitando a proibição de gerar arquivos `.pyc`. [nao verificado]
-
-Suite, RED executado e mutantes ficam para certificação pelo Code e pelo opus. [nao verificado] [nao verificado]
-
-LEI-AKITA: origem=app/colaboradores/services/situacional.py:16, testemunha=o recorte único, RED=app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:96, quem-mais-le=views.py:2759 e :2936, situacional.py:49 e :80, painel_cell.py:75, juizes novos=0, padrao=Single Source of Truth
-
-## Diff
-
-```diff
-diff --git a/app/colaboradores/services/situacional.py b/app/colaboradores/services/situacional.py
-index 399613485..d7e2d7d0c 100644
---- a/app/colaboradores/services/situacional.py
-+++ b/app/colaboradores/services/situacional.py
-@@ -13,6 +13,21 @@ dois nomes, e o template exibia os dois como se fossem medidas diferentes.
- """
- 
- 
-+def filtrar_recorte(colabs_qs, *, f_empresa, f_praca, f_q):
-+    """Aplica os filtros SQL de empresa, praça e busca da tela e dos lotes."""
-+    from django.db.models import Q
-+
-+    if f_empresa.isdigit():
-+        colabs_qs = colabs_qs.filter(empresa_id=int(f_empresa))
-+    if f_praca.isdigit():
-+        colabs_qs = colabs_qs.filter(posto__praca_id=int(f_praca))
-+    if f_q:
-+        colabs_qs = colabs_qs.filter(
-+            Q(nome__icontains=f_q) | Q(cpf__icontains=f_q) | Q(matricula_hasner__icontains=f_q)
-+        )
-+    return colabs_qs
-+
-+
- def _devices_map(ids):
-     """{colaborador_id: DeviceColaborador} -- o device ATIVO mais recente de cada um. 1 query."""
-     from colaboradores.models import DeviceColaborador
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
-index e690272fe..f1639ca0f 100644
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -2754,9 +2754,9 @@ def painel_situacional(request):
-         corte = agora - timedelta(days=7)
-
-     from colaboradores.queries import colaboradores_em_operacao, pracas_visiveis
-+    from colaboradores.services.situacional import filtrar_recorte, montar_situacional
-     colabs_qs = colaboradores_em_operacao().select_related('empresa', 'posto', 'usuario')
--    if f_empresa.isdigit():
--        colabs_qs = colabs_qs.filter(empresa_id=int(f_empresa))
-+    colabs_qs = filtrar_recorte(colabs_qs, f_empresa=f_empresa, f_praca=f_praca, f_q=f_q)
-     # CORTADOS-PAINEL-0708 (BO Ronald 04/08 "colabs somem do filtro"): o gate
-     # em_operacao exige ESCALA VIGENTE hoje — legitimo ("novos entram ao
-     # ganhar escala"), mas a tela precisa DIZER quem cortou e por que, nunca
-@@ -2779,13 +2779,6 @@ def painel_situacional(request):
-                 'pk': _c.pk, 'nome': _c.nome,
-                 'motivo': 'vigencia encerrada' if _teve else 'nunca teve escala',
-             })
--    if f_praca.isdigit():
--        colabs_qs = colabs_qs.filter(posto__praca_id=int(f_praca))
--    if f_q:
--        from django.db.models import Q
--        colabs_qs = colabs_qs.filter(
--            Q(nome__icontains=f_q) | Q(cpf__icontains=f_q) | Q(matricula_hasner__icontains=f_q)
--        )
-
-     # S3 fatia 1 parte 2 (02/09, corte Ronald) — A BIFURCACAO.
-     #
-@@ -2806,7 +2799,6 @@ def painel_situacional(request):
-     # Coberto -> SELECT no placar, e a tela diz a hora ("atualizado HH:MM").
-     # Nao coberto -> soma viva de sempre, sem carimbo de hora, batendo com a
-     # lista. O topo SEMPRE fala do mesmo universo que a lista embaixo dele.
--    from colaboradores.services.situacional import montar_situacional
-     _recorte_coberto = not (f_praca or f_plataforma or f_q
-                             or request.GET.get('periodo', ''))
-     placar = None
-@@ -2913,7 +2905,7 @@ def painel_situacional_linhas(request):
-     from django.utils import timezone as _tz_l
-     from colaboradores.models import PreferenciaUI
-     from colaboradores.queries import colaboradores_em_operacao
--    from colaboradores.services.situacional import ids_do_recorte, montar_situacional
-+    from colaboradores.services.situacional import filtrar_recorte, ids_do_recorte, montar_situacional
-
-     if not tem_acao(request.user, 'ver_painel_situacional'):
-         from django.http import HttpResponseForbidden
-@@ -2941,13 +2933,7 @@ def painel_situacional_linhas(request):
-         corte = agora - _dt_l.timedelta(days=7)
-
-     qs = colaboradores_em_operacao().select_related('empresa', 'posto', 'usuario')
--    if f_empresa.isdigit():
--        qs = qs.filter(empresa_id=int(f_empresa))
--    if f_praca.isdigit():
--        qs = qs.filter(posto__praca_id=int(f_praca))
--    if f_q:
--        from django.db.models import Q as _Ql
--        qs = qs.filter(_Ql(nome__icontains=f_q) | _Ql(cpf__icontains=f_q))
-+    qs = filtrar_recorte(qs, f_empresa=f_empresa, f_praca=f_praca, f_q=f_q)
-     qs = qs.order_by('nome', 'pk')
-
-     if f_plataforma:
-diff --git a/app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py b/app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py
-new file mode 100644
-index 000000000..6dad10c05
---- /dev/null
-+++ b/app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py
-@@ -0,0 +1,111 @@
-+"""A primeira página e os lotes do situacional entregam o mesmo recorte."""
-+import datetime
-+import re
-+
-+from django.contrib.auth.models import Permission, User
-+from django.db import connection
-+from django.test import TestCase
-+from django.test.utils import CaptureQueriesContext
-+from django.urls import reverse
-+from django.utils import timezone
-+from freezegun import freeze_time
-+
-+from colaboradores.models import Colaborador, Empresa, Posto, Praca
-+from escala.models import EscalaColaborador, TipoEscala
-+
-+
-+@freeze_time('2026-12-19 15:00:00')  # 12:00 local
-+class LoteSituacionalMesmoRecorteTest(TestCase):
-+    @classmethod
-+    def setUpTestData(cls):
-+        hoje = timezone.localdate()
-+        cls.empresa = Empresa.objects.create(
-+            razao_social='EMPRESA RECORTE', cnpj='45723174000114',
-+            ativa=True, em_rollout=True)
-+        outra_empresa = Empresa.objects.create(
-+            razao_social='OUTRA EMPRESA RECORTE', cnpj='12345678000195',
-+            ativa=True, em_rollout=True)
-+        cls.praca = Praca.objects.create(nome='PRACA RECORTE', cidade='Londrina', estado='PR')
-+        outra_praca = Praca.objects.create(nome='OUTRA PRACA RECORTE', cidade='Maringá', estado='PR')
-+        posto = Posto.objects.create(nome='POSTO RECORTE', empresa=cls.empresa, praca=cls.praca)
-+        posto_outra_praca = Posto.objects.create(
-+            nome='POSTO OUTRA PRACA', empresa=cls.empresa, praca=outra_praca)
-+        posto_outra_empresa = Posto.objects.create(
-+            nome='POSTO OUTRA EMPRESA', empresa=outra_empresa, praca=cls.praca)
-+        escala = TipoEscala.objects.create(
-+            codigo='RECORTE_12X36', descricao='RECORTE', tipo_ciclo='12x36',
-+            hora_inicio=datetime.time(7), hora_fim=datetime.time(19),
-+            minutos_jornada=720)
-+
-+        def criar(numero, posto, nome, matricula, cpf=None):
-+            cpf = cpf or str([cpf] + numero)
-+            usuario = User.objects.create_user(username=cpf)
-+            colab = Colaborador.objects.create(
-+                cpf=cpf, nome=nome, matricula_hasner=matricula, empresa=posto.empresa,
-+                posto=posto, usuario=usuario, onboarding_completo=True, situacao='ativo')
-+            EscalaColaborador.objects.create(
-+                colaborador=colab, posto=posto, tipo_escala=escala,
-+                data_inicio=hoje - datetime.timedelta(days=30),
-+                data_ancora_colaborador=hoje, ativa=True)
-+            return colab
-+
-+        # Matrículas com o termo 87321, nomes em ordem inversa à de criação.
-+        cls.alvos = [
-+            criar(i, posto, f'ALVO {i:03d}', 87321000 + i)
-+            for i in reversed(range(131))
-+        ]
-+        cls.fora_praca = criar(131, posto_outra_praca, 'ZZ OUTRA PRACA', 87321131)
-+        cls.fora_empresa = criar(132, posto_outra_empresa, 'ZZ OUTRA EMPRESA', 87321132)
-+        # O termo 7321 também casa por nome ou CPF; o último não casa por nada.
-+        cls.por_nome = criar(133, posto, 'ALVO 7321', 900133)
-+        cls.por_cpf = criar(134, posto, 'ALVO CPF', 900134, cpf='[cpf]')
-+        criar(135, posto, 'FORA DA BUSCA', 900135)
-+
-+        cls.leitor = User.objects.create_user(username='leitor-recorte')
-+        cls.leitor.user_permissions.add(Permission.objects.get(
-+            content_type__app_label='colaboradores', codename='rbac_ver_painel_situacional'))
-+        cls.staff = User.objects.create_user(username='staff-recorte', is_staff=True)
-+        cls.staff.user_permissions.add(Permission.objects.get(
-+            content_type__app_label='colaboradores', codename='rbac_ver_dashboard_gestao'))
-+        cls.url_tela = reverse('colaboradores:painel_situacional')
-+        cls.url_lote = reverse('colaboradores:painel_situacional_linhas')
-+
-+    def _ids(self, resposta):
-+        self.assertEqual(resposta.status_code, 200)
-+        return [int(pk) for pk in re.findall(r'id="ps-row-(\d+)"', resposta.content.decode())]
-+
-+    def _assert_recorte(self, filtros, colabs):
-+        esperados = [c.pk for c in sorted(colabs, key=lambda c: (c.nome, c.pk))]
-+        self.client.force_login(self.leitor)
-+        tela = self.client.get(self.url_tela, filtros)
-+        ids = self._ids(tela)
-+        self.assertEqual(ids, esperados[:30])
-+        self.assertEqual(tela.context['total_ativos'], len(esperados))
-+        self.assertContains(tela, f'__psTotalServidor={len(esperados)};')
-+
-+        resposta = tela
-+        for offset in range(30, len(esperados), 100):
-+            self.assertEqual(resposta.context['proximo_offset'], offset)
-+            resposta = self.client.get(self.url_lote, {**filtros, 'offset': offset})
-+            lote = self._ids(resposta)
-+            self.assertEqual(lote, esperados[offset:offset + 100])
-+            ids.extend(lote)
-+        self.assertIsNone(resposta.context['proximo_offset'])
-+        self.assertEqual(ids, esperados)
-+
-+    def test_busca_so_por_matricula_entrega_todas_as_linhas_uma_vez(self):
-+        self._assert_recorte(
-+            {'q': '87321'}, [*self.alvos, self.fora_praca, self.fora_empresa])
-+
-+    def test_empresa_praca_e_busca_compoem_o_mesmo_recorte(self):
-+        self._assert_recorte(
-+            {'empresa_id': self.empresa.pk, 'praca_id': self.praca.pk, 'q': '7321'},
-+            [*self.alvos, self.por_nome, self.por_cpf])
-+
-+    def test_lote_recusa_sem_acao_antes_de_consultar_colaborador(self):
-+        self.client.force_login(self.staff)
-+        with CaptureQueriesContext(connection) as consultas:
-+            resposta = self.client.get(self.url_lote, {'offset': 'invalido'})
-+        self.assertNotContains(resposta, 'class="ps-row"', status_code=403)
-+        tabela = connection.ops.quote_name(Colaborador._meta.db_table)
-+        self.assertEqual([q['sql'] for q in consultas if tabela in q['sql']], [])
-```
-
-
-_5334 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5336 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
