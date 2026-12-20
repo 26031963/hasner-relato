@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 07:29** · publicado em **20/12/2026 07:29** (UTC-3)
+> Ultima resposta processada: **20/12/2026 07:35** · publicado em **20/12/2026 07:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 07:35 · sessao 935fb9325ae4 · - · - · origem=Ronald (tmux)
+
+RESUMO: verde | proximo: Code conferir RED-CERTO e suite com opus verificador | onde: bin/tests/test_pista_admissao.sh:700
+
+## PISTA-PESO c11 — entrega do construtor
+
+**D1 — B1.** O preparo, a montagem dos argumentos e a abertura do log tratam qualquer `Exception` comum como infraestrutura 71 antes do `Popen`. Respostas inválidas de `nproc` produzem a recusa por capacidade inconclusiva. O terminal publica o rc e libera o peso. Após o lançamento, a dúvida conserva a reserva. (`bin/pista_roda.sh:75-118,130-151`, `bin/pista.sh:73-93,144-149`)
+
+**D2 — B2.** A volta confere os IDs das duas raízes sob a trava, antes de mover qualquer recibo. IDs no segundo corrente ou adiantados provocam recusa com rc 71. (`bin/pista.sh:296-328`)
+
+A virada do ano foi resolvida com os campos existentes:
+
+- Pedidos novos usam a ocorrência anual mais próxima de `ordem`, distinguindo a virada nos dois sentidos. (`bin/pista.sh:113-124`)
+- Legados usam o ano do `fim`. Um ID de dezembro cujo término ocorreu em janeiro é atribuído ao ano anterior. (`bin/pista.sh:108-110,125-131`)
+- A igualdade com o segundo corrente provoca recusa inclusive para IDs de outro ano. (`bin/pista.sh:325-326`)
+
+Uma repetição anual futura ou um retrocesso do relógio após a restauração constitui limitação do predecessor fornecido. (`x_2_servidor_antigo.sh:24-27`)
+
+## D3/D4 — Cobertura
+
+- **Caso16:** recusa a volta com ID adiantado e corrente, confirma inventário preservado, aceita a volta no segundo seguinte e executa outro pedido do mesmo SHA, com ID próprio e recibo rc 1. O recibo anterior conserva rc 0. (`bin/tests/test_pista_admissao.sh:700-791`)
+- **Caso18:** injeta bytes inválidos no SSH e no `nproc` após o aceite. Exige rc 71, peso em voo zero, peso em fila zero e execução posterior bem-sucedida. (`bin/tests/test_pista_admissao.sh:821-859`)
+- **Caso23:** exercita janeiro antecipado em dezembro e a aceitação da volta com histórico de dezembro após a virada. (`bin/tests/test_pista_admissao.sh:996-1026`)
+
+Uma tentativa do caso16 atingiu o limite de espera pelo log do predecessor. O uso direto de `basename` nesse caso eliminou o custo das centenas de chamadas ao dublê Python. A repetição passou. (`bin/tests/test_pista_admissao.sh:714,741`)
+
+## D5 — Mutantes exercitados
+
+| Decisão | Mutação exata | RED observado |
+|---|---|---|
+| D1 preparo | `bin/pista_roda.sh:92` — trocar `except Exception as e:` por `except (OSError, Recusa, subprocess.CalledProcessError, TypeError) as e:` | Caso18, rc 1, `ssh_bytes: falha anterior ao run prendeu pedido`. |
+| D1 nproc | `bin/pista.sh:90` — trocar `except Exception:` por `except (OSError, subprocess.SubprocessError):` | Caso18, rc 1, `nproc_bytes: falha anterior ao run prendeu pedido`. |
+| D2 recusa | `bin/pista.sh:326` — trocar `raise Recusa(f"pista: id ainda reutilizavel na volta: {d.name}")` por `pass` | Caso16, rc 1, volta indevidamente aceita. |
+| D2 virada | `bin/pista.sh:129` — trocar `if segundo > fim.strftime("%m%d%H%M%S"):` por `if False:` | Caso23, rc 1, dezembro anterior impediu a volta em janeiro. |
+
+Os quatro mutantes falharam pelo motivo correspondente à regra removida. (`bin/tests/test_pista_admissao.sh:775,848,1025`)
+
+## Prova local
+
+`bash -n` individual retornou rc 0 nos três arquivos. (`bin/pista.sh:1`, `bin/pista_roda.sh:1`, `bin/tests/test_pista_admissao.sh:1`)
+
+Execução dos casos selecionados com os dublês locais, rc 0:
+
+```text
+OK caso16
+OK caso18
+OK caso23
+```
+
+(`bin/tests/test_pista_admissao.sh:137-155,700,821,996,1029-1042`)
+
+LEI-AKITA: origem=bin/pista_roda.sh:suite e bin/pista.sh:main, testemunha=recibo rc da pista, RED=casos 16, 18 e 23, quem-mais-le=bin/suite.sh:670-678,732 e bin/pista_certifica.sh:74, juizes novos=0, padrao=n/a (instrumento)
+
+Relatório gravado em [r.md](/tmp/tmp.SglOZUfPcj/r.md).
+
+Certificação pelo Code e opus, suite inteira, execução real nas pistas e identidade Git da base [nao verificado]. [nao verificado]
 
 ## 20/12 07:29 · sessao 278b79866c8f · - · - · origem=Ronald (tmux)
 
@@ -1621,366 +1678,4 @@ Essas três correções preservam as regras vigentes de competência e dinheiro.
 
 O BACKLOG já destina a uma fila própria a concorrência da guarda da lavra e a empresa da instância na edição, enquanto a O10-D mantém aberta a fatia de tela. A O50 tem como primeiro objeto o gerador e reserva o passivo a ato posterior com DIFF e autorização própria. `app/docs/BACKLOG.md:2804-2805,1513`.
 
-## 20/12 06:26 · sessao 656b184f40f4 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/core/tests/test_smoke_clique_painel_situacional_busca.py:207
-
-**Construção concluída na cópia**, sobre a base `9a17b298bea3e9ad96396414280e10bf7ce81ec9`.
-
-- D1–D2. A busca envia `q` ao servidor. A definição instalada pelo partial prevalece sobre a do dashboard, carregada anteriormente no cabeçalho. O filtro local por nome saiu. `app/templates/colaboradores/partials/painel_situacional.html:161,224,257`, `app/templates/core/dashboard2.html:28`.
-- D3. O texto, o foco e o cursor são capturados antes da substituição do painel. Respostas superadas são descartadas e as sentinelas dos lotes pertencem ao painel substituído. `app/templates/colaboradores/partials/painel_situacional.html:180,313`.
-- D4. Termos incompletos usam `palavras_do_nome` e `_so_digitos` do próprio juiz. `app/colaboradores/services/situacional.py:18,24`.
-- D5. A linha registrada em `app/core/juizes.py:793`, os cartões e o paginador foram preservados. `app/templates/colaboradores/partials/painel_situacional.html:45`.
-
-**Prova de construção.** `python3 -m py_compile` passou nos três arquivos Python. `git diff --check` não apontou erros. Suite, REDs e mutantes aguardam execução pelo Code. A tentativa adicional de verificar a sintaxe JavaScript encontrou `node` ausente no ambiente. [nao verificado] [nao verificado]
-
-## RED-CERTO
-
-| Decisão | Mutante | Teste que deve matá-lo | [nao verificado]
-|---|---|---|
-| D1 | Retirar `name="q"` | Busca por matrícula, CPF e nome deixa de entregar o recorte esperado. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:207` |
-| D2 | Restaurar `_qi`, `q` e a comparação com `data-nome` | As linhas encontradas pelo servidor ficam invisíveis. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:218` |
-| D3 | Retirar a atribuição `novaBusca.value=texto` | A primeira resposta apaga a segunda etapa digitada. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:226` |
-| D4 | Restaurar `if f_q:` | `da`, `a` e `de` cortam indevidamente o universo. `app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:119` |
-| D5 | Apagar a linha `_selEmp/_emp` | Selo existente do registro de juízes. `app/core/tests/test_contract_juiz_tela.py:34` |
-
-Resultados esperados dos REDs e mutantes **[nao verificado]**.
-
-LEI-AKITA: origem=app/templates/colaboradores/partials/painel_situacional.html, testemunha=core.busca.qs_colaborador, RED=app/core/tests/test_smoke_clique_painel_situacional_busca.py, quem-mais-le=app/colaboradores/views.py:2759,2936 e app/templates/core/_posicao_volta.html:67,77 e app/templates/core/dashboard2.html:20, juizes novos=0, padrao=Single Source of Truth
-
-## Diff
-
-Quatro arquivos na cópia, incluindo o novo smoke. **279 inserções e 11 exclusões.**
-
-```diff
-diff --git a/app/colaboradores/services/situacional.py b/app/colaboradores/services/situacional.py
---- a/app/colaboradores/services/situacional.py
-+++ b/app/colaboradores/services/situacional.py
-@@ -15,13 +15,13 @@
-
- def filtrar_recorte(colabs_qs, *, f_empresa, f_praca, f_q):
-     """Aplica os filtros SQL de empresa, praça e busca da tela e dos lotes."""
--    from core.busca import qs_colaborador
-+    from core.busca import _so_digitos, palavras_do_nome, qs_colaborador
-
-     if f_empresa.isdigit():
-         colabs_qs = colabs_qs.filter(empresa_id=int(f_empresa))
-     if f_praca.isdigit():
-         colabs_qs = colabs_qs.filter(posto__praca_id=int(f_praca))
--    if f_q:
-+    if f_q and (palavras_do_nome(f_q) or _so_digitos(f_q)):
-         colabs_qs = colabs_qs.filter(pk__in=qs_colaborador(f_q).order_by().values('pk'))
-     return colabs_qs
-diff --git a/app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py b/app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py
---- a/app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py
-+++ b/app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py
-@@ -60,7 +60,7 @@
-         # O termo 7321 casa por nome ou matrícula; CPF exige o número inteiro.
-         cls.por_nome = criar(133, posto, 'ALVO 7321', 900133)
-         cls.por_cpf = criar(134, posto, 'ALVO CPF', 900134, cpf='[cpf]')
--        criar(135, posto, 'FORA DA BUSCA', 900135)
-+        cls.fora_busca = criar(135, posto, 'FORA DA BUSCA', 900135)
-         # Casa por nome e cairia no último lote, mas está sem escala vigente.
-         criar(136, posto, 'ZZ ALVO JOSÉ SEM ESCALA', 900136, com_escala=False)
-
-@@ -116,6 +116,22 @@
-     def test_busca_preserva_o_gate_de_operacao_na_tela_e_no_lote(self):
-         self._assert_recorte({'q': 'jose alvo'}, self.alvos)
-
-+    def test_termo_em_edicao_so_filtra_com_palavra_de_busca_ou_digito(self):
-+        universo = [*self.alvos, self.fora_praca, self.fora_empresa,
-+                    self.por_nome, self.por_cpf, self.fora_busca]
-+        for filtros in ({}, {'q': 'da'}, {'q': 'a'}, {'q': 'de'}):
-+            with self.subTest(filtros=filtros):
-+                self._assert_recorte(filtros, universo)
-+
-+        # Um só dígito ainda busca por matrícula.
-+        alvos = [c for c in self.alvos if '9' in str(c.matricula_hasner)]
-+        esperados = sorted([*alvos, self.por_nome, self.por_cpf, self.fora_busca],
-+                           key=lambda c: (c.nome, c.pk))
-+        self._assert_recorte({'q': '9'}, esperados)
-+        # O recorte cabe na primeira página, mas a porta do lote também filtra.
-+        lote = self.client.get(self.url_lote, {'q': '9', 'offset': 0})
-+        self.assertEqual(self._ids(lote), [c.pk for c in esperados])
-+
-     def test_lote_recusa_sem_acao_antes_de_consultar_colaborador(self):
-         self.client.force_login(self.staff)
-         with CaptureQueriesContext(connection) as consultas:
-diff --git a/app/templates/colaboradores/partials/painel_situacional.html b/app/templates/colaboradores/partials/painel_situacional.html
---- a/app/templates/colaboradores/partials/painel_situacional.html
-+++ b/app/templates/colaboradores/partials/painel_situacional.html
-@@ -43,7 +43,6 @@
-     var st=getSt();
-     st=window.__psFifo(st); setSt(st);
-     var _selEmp=document.querySelector("select[name='empresa_id']");var _emp=(_selEmp&&_selEmp.value)?(_selEmp.options[_selEmp.selectedIndex].text||"").trim().toLowerCase():"";
--    var _qi=document.getElementById('ps-q');var q=_qi?_qi.value.trim().toLowerCase():'';
-     var tab=document.getElementById('tab-saude');
-     if(tab){ Array.prototype.forEach.call(tab.querySelectorAll('tr.ps-row'),function(r){
-       var ok=true;
-@@ -54,7 +53,6 @@
-       if(st.l24==1&&r.getAttribute('data-l24')!=='1')ok=false;
-       if(st.geo==1&&r.getAttribute('data-geo')!=='vermelho')ok=false;
-       if(st.plats&&st.plats.length&&st.plats.indexOf(r.getAttribute('data-plat'))===-1)ok=false;
--      if(q&&(r.getAttribute('data-nome')||'').indexOf(q)===-1)ok=false;
-       r.setAttribute('data-filtered',ok?'0':'1');
-     }); }
-     var any=!!(st.push||st.login||st.leds.length); [nao verificado]
-@@ -159,28 +157,37 @@
-     window.__psPage+=d;
-     window.__psPaginar();
-   };
-+  var pedidoPainel=0;
-   /*PS_FILTER_PORT*/ window.filtrarPainelAninhado=function(){
-     if(window.__psTimer)clearTimeout(window.__psTimer);
-     window.__psTimer=setTimeout(function(){
-       var root=document.querySelector('[data-ps-root]');
--      var corpo=root?root.parentElement:document.getElementById('painel-aninhado-corpo');
--      if(!corpo)return;
--      var qc=corpo.querySelector('form');
-+      if(!root)return;
-+      var corpo=root.parentElement;
-+      var qc=root.querySelector('form');
-       var params=new URLSearchParams();
--      var foco=null,ss=null,se=null,ae=document.activeElement;
-       if(qc){
-         qc.querySelectorAll('select, input').forEach(function(el){ if(el.name&&el.value!=='')params.set(el.name,el.value); });
-         /* sticky praca: '' TEM que ir no GET (ausente = servidor recarrega a pref gravada e o select 'pula' de volta) */
-         var _prSel=qc.querySelector("select[name='praca_id']"); params.set('praca_id', _prSel?_prSel.value:'');
--        if(ae&&ae.name&&qc.contains(ae)){ foco=ae.name; try{ss=ae.selectionStart;se=ae.selectionEnd;}catch(e){} }
-       }
-+      var pedido=++pedidoPainel;
-       if(window.__psCtl){try{window.__psCtl.abort();}catch(e){}}
-       window.__psCtl=(window.AbortController?new AbortController():null);
-       var opt=window.__psCtl?{signal:window.__psCtl.signal}:{};
-       fetch('/colaboradores/painel-situacional/?'+params.toString(),opt)
-         .then(function(r){return r.text();})
-         .then(function(h){
-+          if(pedido!==pedidoPainel||!root.isConnected)return;
-+          // A pessoa pode ter continuado digitando enquanto este GET respondia.
-+          var foco=null,ss=null,se=null,ae=document.activeElement;
-+          if(ae&&ae.name&&qc&&qc.contains(ae)){ foco=ae.name; try{ss=ae.selectionStart;se=ae.selectionEnd;}catch(e){} }
-+          var busca=root.querySelector('#ps-q');
-+          var texto=busca?busca.value:null;
-+          // Os lotes antigos têm como alvo sentinelas deste root, removido na troca.
-           corpo.innerHTML=h;
-+          var novaBusca=corpo.querySelector('#ps-q');
-+          if(novaBusca&&texto!==null)novaBusca.value=texto;
-           if(window.htmx)try{htmx.process(corpo);}catch(e){}
-           if(foco){ var nf=null; var f2=corpo.querySelector('form');
-             if(f2)Array.prototype.some.call(f2.querySelectorAll('select, input'),function(el){ if(el.name===foco){nf=el;return true;} return false; });
-@@ -247,7 +254,7 @@
-       <option value="{{ pr.pk }}" {% if f_praca == pr.pk|stringformat:"s" %}selected{% endif %}>{{ pr.nome }}</option>
-       {% endfor %}
-     </select>
--    <input type="search" id="ps-q" value="{{ f_q }}" autocomplete="off" oninput="if(window.__painelFiltroApply)window.__painelFiltroApply()" placeholder="Buscar por nome/CPF/matricula"
-+    <input type="search" id="ps-q" name="q" value="{{ f_q }}" autocomplete="off" oninput="if(window.filtrarPainelAninhado)filtrarPainelAninhado()" placeholder="Buscar por nome/CPF/matricula"
-       style="padding:5px 10px;border-radius:6px;border:1px solid #cbd5e1;font-size:12px;flex:1;min-width:200px;">
-   </form>
-   <!-- Abas -->
-diff --git a/app/core/tests/test_smoke_clique_painel_situacional_busca.py b/app/core/tests/test_smoke_clique_painel_situacional_busca.py
-new file mode 100644
---- /dev/null
-+++ b/app/core/tests/test_smoke_clique_painel_situacional_busca.py
-@@ -0,0 +1,245 @@
-+"""Busca digitada no situacional, nas duas portas de abertura do painel."""
-+import json
-+from datetime import time, timedelta
-+from pathlib import Path
-+from tempfile import TemporaryDirectory
-+from urllib.parse import urlencode
-+
-+from django.contrib.auth.models import User
-+from django.templatetags.static import static
-+from django.test import TestCase, override_settings
-+from django.urls import reverse
-+from django.utils import timezone
-+from django.utils.html import json_script
-+from django.utils.translation import override
-+from freezegun import freeze_time
-+
-+from colaboradores.models import Colaborador, Empresa, Posto, Praca
-+from core.tests.smoke_processo import PRAZO_SMOKE_CHROMIUM_S, executa_com_prazo
-+from core.tests.test_smoke_chromium import chromium, renderiza
-+from core.tests.test_smoke_clique_feriado_vira_trabalho import CHROMIUM_JS, CSP_FICHA
-+from escala.models import EscalaColaborador, TipoEscala
-+
-+
-+SONDA = r"""
-+<script>
-+const {termos, corrida, urlTela, urlLote} = JSON.parse(document.getElementById('busca-smoke').textContent);
-+const registra = medidas => window.smokeRegistra(JSON.stringify({pronto: true, ...medidas}));
-+const raiz = () => document.querySelector('[data-ps-root]');
-+const campo = () => raiz()?.querySelector('#ps-q');
-+const recorte = () => new URLSearchParams(raiz()?.dataset.voltaFiltros).get('q');
-+const linhas = () => [...(raiz()?.querySelectorAll('#tab-saude tr.ps-row') ?? [])];
-+const ids = () => linhas().map(linha => linha.id);
-+const visiveis = () => linhas().filter(linha => linha.getClientRects().length &&
-+  getComputedStyle(linha).visibility === 'visible').map(linha => linha.id);
-+const espera = async (condicao, prazo = 5000) => {
-+  const fim = performance.now() + prazo;
-+  while (!condicao() && performance.now() < fim) {
-+    await new Promise(resolve => setTimeout(resolve, 15));
-+  }
-+  return Boolean(condicao());
-+};
-+const digita = texto => {
-+  const input = campo();
-+  input.focus();
-+  input.value = texto;
-+  input.setSelectionRange(texto.length, texto.length);
-+  input.dispatchEvent(new Event('input', {bubbles: true}));
-+};
-+
-+// As respostas são GETs reais do Client interceptados pelo CDP. Na corrida,
-+// seguramos a entrega de dois fetches e o onload do lote, sem forjar HTML.
-+let soltaPrimeira, soltaSegunda, soltaLote, alvoLote, statusLote, loteComLinhas;
-+const pedidos = [];
-+const fetchReal = window.fetch.bind(window);
-+window.fetch = async (url, opcoes) => {
-+  const rota = new URL(url, location.href);
-+  const q = rota.searchParams.get('q') || '';
-+  if (rota.pathname === urlTela) pedidos.push(q); [nao verificado]
-+  const resposta = await fetchReal(url, opcoes);
-+  if (corrida && rota.pathname === urlTela) {
-+    if (q === termos[0] && !soltaPrimeira) {
-+      await resposta.clone().text();
-+      await new Promise(resolve => {soltaPrimeira = resolve;});
-+    }
-+    if (q === termos[1]) await new Promise(resolve => {soltaSegunda = resolve;});
-+  }
-+  return resposta;
-+};
-+document.body.addEventListener('htmx:beforeSend', evento => {
-+  const detalhe = evento.detail;
-+  const rota = new URL(detalhe.pathInfo.finalRequestPath, location.href);
-+  if (!corrida || rota.pathname !== urlLote || rota.searchParams.get('q') !== termos[0]) return;
-+  const xhr = detalhe.xhr;
-+  const onload = xhr.onload;
-+  alvoLote = detalhe.target;
-+  xhr.onload = evento => {
-+    statusLote = xhr.status;
-+    loteComLinhas = xhr.responseText.includes('class="ps-row"');
-+    soltaLote = () => onload.call(xhr, evento);
-+  };
-+});
-+
-+window.addEventListener('load', async () => {
-+  const botao = document.getElementById('btn-painel-sit');
-+  if (botao) botao.click(); // No dashboard, o painel abre por DOMContentLoaded.
-+  const pronta = () => campo() && linhas()[0]?.hasAttribute('data-filtered');
-+  if (!await espera(pronta)) return registra({motivo: 'Painel não abriu com linhas filtráveis'});
-+
-+  if (!corrida) {
-+    const medidas = [];
-+    for (const termo of termos) {
-+      const anterior = raiz();
-+      digita(termo);
-+      const trocou = await espera(() => raiz() !== anterior && recorte() === termo && pronta());
-+      medidas.push({termo, trocou, recorte: recorte(), ids: ids(), visiveis: visiveis(), [nao verificado]
-+        texto: campo().value, foco: document.activeElement === campo()});
-+    }
-+    return registra({medidas, pedidos});
-+  }
-+
-+  digita(termos[0]);
-+  if (!await espera(() => soltaPrimeira)) return registra({motivo: 'Primeiro GET da busca ausente', pedidos});
-+  // A segunda etapa é escrita no mesmo campo, enquanto a primeira resposta espera.
-+  digita(termos[1]);
-+  soltaPrimeira();
-+  if (!await espera(() => recorte() === termos[0] && pronta())) {
-+    return registra({motivo: 'Primeiro recorte não foi entregue', pedidos});
-+  }
-+  const aposPrimeira = {texto: campo().value, foco: document.activeElement === campo(),
-+    cursor: campo().selectionStart};
-+  if (aposPrimeira.texto !== termos[1]) {
-+    return registra({aposPrimeira, pedidos, motivo: 'A primeira resposta apagou a segunda etapa da digitação'});
-+  }
-+  if (!await espera(() => soltaSegunda && soltaLote)) {
-+    return registra({aposPrimeira, pedidos, motivo: 'Segundo GET ou lote antigo ausente'});
-+  }
-+  // O lote da busca anterior já respondeu, porém ainda não executou o swap.
-+  soltaSegunda();
-+  if (!await espera(() => recorte() === termos[1] && pronta())) {
-+    return registra({aposPrimeira, pedidos, motivo: 'Recorte final não foi entregue'});
-+  }
-+  soltaLote();
-+  registra({aposPrimeira, pedidos, statusLote, loteComLinhas, loteDesligado: !alvoLote.isConnected,
-+    texto: campo().value, foco: document.activeElement === campo(), recorte: recorte(),
-+    ids: ids(), visiveis: visiveis()});
-+});
-+</script>
-+"""
-+
-+
-+@freeze_time('2026-12-19 15:00:00Z')
-+@override_settings(STATIC_ROOT=Path(__file__).resolve().parents[2] / 'static')
-+class SmokeCliquePainelSituacionalBuscaTest(TestCase):
-+    ABERTURAS = ('core:dashboard', 'core:painel_operacional')
-+
-+    @classmethod
-+    def setUpTestData(cls):
-+        cls.admin = User.objects.create(username='admin-smoke-situacional', is_staff=True, is_superuser=True)
-+        empresa = Empresa.objects.create(razao_social='Empresa smoke situacional', ativa=True, em_rollout=True)
-+        praca = Praca.objects.create(nome='Praca smoke situacional', cidade='Londrina', estado='PR')
-+        cls.posto = Posto.objects.create(nome='Posto smoke situacional', empresa=empresa, praca=praca)
-+        cls.escala = TipoEscala.objects.create(
-+            codigo='SMOKE_SIT_12X36', descricao='Smoke situacional', tipo_ciclo='12x36',
-+            hora_inicio=time(7), hora_fim=time(19), minutos_jornada=720)
-+        cls.alvo = cls._criar(1, 'JOSÉ DA [nome]', 81751)
-+        cls.homonima = cls._criar(2, '[nome] [nome]', 81752)
-+        cls.outra = cls._criar(3, 'ANA [nome]', 81753)
-+
-+    @classmethod
-+    def _criar(cls, numero, nome, matricula):
-+        cpf = str([cpf] + numero)
-+        usuario = User.objects.create_user(username=cpf)
-+        colab = Colaborador.objects.create(
-+            cpf=cpf, nome=nome, matricula_hasner=matricula, empresa=cls.posto.empresa,
-+            posto=cls.posto, usuario=usuario, onboarding_completo=True, situacao='ativo')
-+        hoje = timezone.localdate()
-+        EscalaColaborador.objects.create(
-+            colaborador=colab, posto=cls.posto, tipo_escala=cls.escala,
-+            data_inicio=hoje - timedelta(days=30), data_ancora_colaborador=hoje, ativa=True)
-+        return colab
-+
-+    def _medir(self, abertura, termos, *, corrida=False):
-+        navegador = chromium()
-+        self.assertIsNotNone(navegador, 'Chromium é obrigatório para medir a busca digitada')
-+        self.client.force_login(self.admin)
-+        url_tela = reverse('colaboradores:painel_situacional')
-+        url_lote = reverse('colaboradores:painel_situacional_linhas')
-+        pagina = self.client.get(reverse(abertura))
-+        self.assertEqual(pagina.status_code, 200)
-+        urls = [url_tela, reverse('colaboradores:disponibilidade'), reverse('colaboradores:pendencias_disputa')]
-+        for termo in dict.fromkeys([*termos, '']):
-+            params = [('periodo', '7d')]
-+            if termo:
-+                params.append(('q', termo))
-+            params.append(('praca_id', ''))
-+            qs = urlencode(params)
-+            urls.append(f'{url_tela}?{qs}')
-+            if corrida:
-+                urls.append(f'{url_lote}?{qs}&offset=30')
-+        if corrida:
-+            urls.extend([f'{url_lote}?&offset=30', f'{url_lote}?offset=30'])
-+        respostas = {}
-+        with override('pt-br'):
-+            for url in urls:
-+                resposta = self.client.get(url)
-+                self.assertEqual(resposta.status_code, 200, url)
-+                respostas[url] = resposta.content.decode()
-+
-+        html = pagina.content.decode().replace(f'src="{static("pwa.js")}"', '', 1)
-+        html = html.replace('<head>', '<head>' + CSP_FICHA, 1)
-+        sonda = json_script({'termos': termos, 'corrida': corrida, 'urlTela': url_tela,
-+                             'urlLote': url_lote}, 'busca-smoke') + SONDA
-+        with TemporaryDirectory(prefix='smoke-situacional-busca-') as destino:
-+            caminho = renderiza(html, destino, sonda=sonda)
-+            respostas_path = Path(destino) / 'respostas.json'
-+            respostas_path.write_text(json.dumps(respostas), encoding='utf-8')
-+            processo = executa_com_prazo(
-+                ['node', str(CHROMIUM_JS), navegador, caminho, '1366'
-
-[truncado em 20000 de 22993 caracteres]
-
-_5496 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5497 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
