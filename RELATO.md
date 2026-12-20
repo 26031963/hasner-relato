@@ -669,6 +669,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 17:51 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_f21f/r.rc (17:50 rc=0): 21069 testes, 0 vermelhos, ruff 0 sobre 9b6b3c878; verif_f21f aberto pela cadeia no Codex
 - 17:53 superado MAPA-TRAVAS sondas_s3/r.rc (17:51 rc=124): estourou o teto de 20 min com as 6 sondas juntas; vira s4a (f1 a f3) e s4b (f4 a f6)
 - 17:53 DESPACHO MAPA-TRAVAS: texto das sondas f1 a f3 -> Codex leitura (logs/MAPA-TRAVAS/sondas_s4a) | f4 a f6 -> Codex leitura (logs/MAPA-TRAVAS/sondas_s4b); rodam depois pelo --sonda; nada se constroi
+- 17:55 colhido REABRIR-QUESTIONARIO-DESTRUTIVO verif_rq7/r.rc (17:52 rc=0): bloqueia 2, fila 5 -- (1) import tardio de pendentes_a_cobrar na tag do modal (chamados_tags.py:265) quebra worker antigo na janela do deploy (o ar 52c5cb239 nao tem o simbolo); (2) falta o vermelho do test_MORDE_a_recobranca_renova_o_prazo sem o congelamento; LACO nao dispara (onde: anterior em juizes.py, verif_rq5)
+- 17:55 DESPACHO REABRIR-QUESTIONARIO-DESTRUTIVO: compatibilidade do import tardio + RED do worker antigo -> Codex construtor (construtor_rq8, wt 175437 sobre ed8173d1d) | RED do relogio = mutante N3 (sem o @freeze_time da classe) no recorte_rq8 -> sessao
+- 17:55 PUXADA REABRIR-QUESTIONARIO-DESTRUTIVO -> vaga de construtor
+- 17:56 colhido O50-CELULA-APOS-DESLIGAMENTO recorte_c16/r.rc (17:55 rc=0): controle verde (306), RED vermelho (11), M1 a M8 mortos; com a volta_c16 verde (17:19), verif_c16 aberto pela cadeia no Codex
+- 17:57 superado O38 verif_dz6/r.rc (17:55 rc=3): a dz7 substitui a dz6 (so o teste mudou); o recorte_dz6 deu controle verde, RED vermelho e mutantes mortos (17:55) e vale para a dz7; verif_dz7 aberto pela cadeia_dz7 no Codex
 - 20:52 colhido UI-PILULA-HE-CENTRAL-SALDO volta_uh1/r.rc (20:50 rc=0): volta verde, 20951 testes; falta o recorte_uh1
 - 20:52 ROTULO-APLICADA-SEM-BATIDA: volta_ap1 verde (20954); falta o recorte_ap1 para o verif_ap1 abrir
 - 21:02 colhido PISTA-PESO dossie_sem_transbordo/r.rc (20:55 rc=0): verde, 0 perguntas de lei; amostra conferida em bin/suite.sh:496-654 e nos dois selos
@@ -16143,6 +16148,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 17:52:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:702483e7ef (133 car., na trilha privada)
 
 **20/12 16:47:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ae39431303 (632 car., na trilha privada)
 
