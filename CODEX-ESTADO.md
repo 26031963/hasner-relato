@@ -1,7 +1,101 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 21:07** · publicado em **19/12/2026 21:07** (UTC-3)
+> Ultima resposta processada: **19/12/2026 21:10** · publicado em **19/12/2026 21:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 21:10 · sessao b77ccc638abd · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: vermelho 1 | proximo: levar a prova real do R18 para a medicao de MUNDO existente | onde: bin/tests/test_registro_job.sh:606
+
+## 1. O R18 já executa dentro de um bwrap?
+
+**Sim.** A cadeia da volta relatada é:
+
+- `volta_intermediaria.sh` → `suite.sh --volta`. `bin/volta_intermediaria.sh:102`
+- `suite.sh` → `vizinhos_da_volta.py` → `suite_impacto.executar(host=True)`. `bin/suite.sh:314`, `bin/vizinhos_da_volta.py:33`
+- `executar()` → `volta_intermediaria.sh --somente-host` → `_roda_host()` → `suite_impacto_host.sh`. `bin/suite_impacto.py:300-306`, `bin/volta_intermediaria.sh:38-59`
+- `isolamento()` → `selos_host()` → `timeout` → `bash test_registro_job.sh`. `bin/suite_impacto_host.sh:452-458`, `bin/suite_impacto_host.sh:35-67`
+- R18 → `test_suite_impacto_host_mundo.sh --prova-git-montagem` → `_git_na_montagem()` → segundo bwrap real. `bin/tests/test_registro_job.sh:606-615`, `bin/tests/test_suite_impacto_host_mundo.sh:189-194`, `bin/tests/test_suite_impacto_host_mundo.sh:132`
+
+O bwrap externo usa:
+
+```text
+--die-with-parent --unshare-net --unshare-pid
+--ro-bind / / --proc /proc --dev /dev
+--tmpfs /tmp --tmpfs /run
+--chdir "$copia" --setenv TMPDIR /tmp
+--unsetenv VOLTA_PORQUE --unsetenv SUITE_IMPACTO_VOLTA
+```
+
+Acrescenta as montagens da candidata, do Git, das worktrees registradas e do MUNDO somente leitura. `bin/suite_impacto_host.sh:208-239`, `bin/suite_impacto_host.sh:321-393`, `bin/suite_impacto_host.sh:450`
+
+## 2. A ausência de `registro_job.py` também reprovaria?
+
+**Pela lógica do código, não.**
+
+- **Esperado pelo R18:** copiar a porta sem instalar o escritor ao seu lado. A fixture simula a indisponibilidade do escritor usando a porta atual. `bin/tests/test_registro_job.sh:607-614`
+- **Esperado pela porta:** a abertura falha, emite o aviso, esvazia `_JOB_ID` e prossegue. `bin/suite_impacto_host.sh:16-33`
+- **Esperado pela prova:** as verificações do registro são condicionadas a `tem_registro == 1`. O resultado final exige montagem verde e um selo aprovado. `bin/tests/test_suite_impacto_host_mundo.sh:113-116`, `bin/tests/test_suite_impacto_host_mundo.sh:141-164`
+- **Defeito observado:** a tentativa de criar o namespace interno falha e impede o cumprimento dessa última asserção. `bin/tests/test_suite_impacto_host_mundo.sh:132`, `bin/tests/test_suite_impacto_host_mundo.sh:164`
+
+O resultado avulso do R18, com criação de namespaces disponível, é [nao verificado].
+
+## 3. Outros selos que exercitam bwrap
+
+| Selo | Tratamento |
+|---|---|
+| `test_suite_impacto_host_mundo.sh` | Abre bwrap real avulso. Na bateria, consome `SELOS_MUNDO_DIR` e julga saída, rc e SHA-256 da prova realizada previamente no host. `bin/tests/test_suite_impacto_host_mundo.sh:570-575`, `bin/tests/test_suite_impacto_host_mundo.sh:166-185` |
+| `test_suite_impacto.sh` | Chama o teste Python, que instala um dublê de bwrap no PATH. `bin/tests/test_suite_impacto.sh:4`, `bin/tests/test_suite_impacto.py:92-104` |
+| `test_registro_job.sh` | R7 simula bwrap indisponível. R11, R12 e R17 utilizam as fixtures com dublê. R18 escapa desse padrão e chama o real. `bin/tests/test_registro_job.sh:248-254`, `bin/tests/test_registro_job.sh:377-386`, `bin/tests/test_registro_job.sh:420-447`, `bin/tests/test_registro_job.sh:587-615` |
+
+O próprio `test_suite_impacto_host_mundo.sh` também usa um dublê para seus testes de contrato. `DENTRO_BWRAP=1` é uma marca desse dublê. O executor real entrega `SELOS_MUNDO_DIR`. `bin/tests/test_suite_impacto_host_mundo.sh:250-264`, `bin/suite_impacto_host.sh:450`
+
+## 4. A classe do defeito
+
+A classe é **prova que depende de recurso do host e tenta medi-lo novamente dentro do isolamento**. Já existe tratamento para essa classe em seis selos. `bin/suite_impacto_host.sh:394-450`
+
+- `test_ensaio_fora_do_postgres_de_prod.sh:39-42`
+- `test_publicacao_sem_nome.sh:38-45`
+- `test_cpuset_de_teste.sh:52-68`
+- `test_inventario_pessoal_no_commit.sh:38-54`
+- `test_prepush_testa_o_commit.sh:84-106`
+- `test_suite_impacto_host_mundo.sh:570-575`
+
+O caminho equivalente de `test_suite_impacto_host_mundo.sh` já está adaptado. R18 contorna esse despacho ao chamar diretamente `--prova-git-montagem`. `bin/tests/test_registro_job.sh:612-614`, `bin/tests/test_suite_impacto_host_mundo.sh:189-194`
+
+Outros casos efetivamente verdes avulsos e vermelhos na bateria são [nao verificado]. O anexo registra R1–R17 verdes.
+
+## 5. Cura na origem
+
+**Reaproveitar a medição de montagem que já existe.**
+
+- Em `bin/tests/test_suite_impacto_host_mundo.sh:189-194`, incluir na prova realizada no host a variante sem escritor, em fixture descartável própria, fazendo o rc da medição depender também dela.
+- Em `bin/tests/test_registro_job.sh:606-615`, fazer R18 consumir, quando presente `SELOS_MUNDO_DIR`, a evidência dessa variante, com validação de rc, saída e hash pela lógica de `_julgar_git_montagem()`. Avulso, continua executando a prova real. `bin/tests/test_suite_impacto_host_mundo.sh:166-185`
+- O transporte existente já entrega `git_montagem.rc`, `git_montagem.out` e `git_montagem.sha256` somente leitura. O sítio de medição é `bin/suite_impacto_host.sh:443-450`.
+
+É indispensável que a evidência identifique a execução sem escritor. O resultado verde atual pode corresponder exclusivamente à variante com registro. `bin/tests/test_suite_impacto_host_mundo.sh:113-164`
+
+**Prova da correção:**
+
+- Avulso: `bash bin/tests/test_registro_job.sh R18`. `bin/tests/test_registro_job.sh:617-620`
+- Dentro do bwrap: bateria normal por `bin/suite_impacto_host.sh <copia>`. `bin/suite_impacto_host.sh:452-458`
+- Os casos `git_ok`, `git_falhou` e `_leitor_git` existentes devem também cobrar a evidência da variante sem escritor. `bin/tests/test_suite_impacto_host_mundo.sh:566-567`, `bin/tests/test_suite_impacto_host_mundo.sh:591-624`
+
+A medição usa o helper da árvore do executor. A disponibilidade da versão corrigida nesse executor é [nao verificado]. `bin/suite_impacto_host.sh:446-447`
+
+Se a correção ficar restrita à forma do R18, cabe reutilizar o dublê de `portas_verdes()` para provar que a ausência do escritor preserva o veredito do selo. Perde-se a prova de integração com namespaces reais, worktrees registradas e montagens somente leitura especificamente nessa variante. `bin/tests/test_registro_job.sh:355-386`, `bin/tests/test_suite_impacto_host_mundo.sh:61-110`
+
+## 6. Pétrea
+
+| Arquivo | Pétrea pelo texto da cópia |
+|---|---|
+| `bin/tests/test_registro_job.sh` | Não |
+| `bin/tests/test_suite_impacto_host_mundo.sh` | Não |
+| `bin/suite_impacto_host.sh` | Não |
+
+A lista fechada e sua expressão de reconhecimento foram conferidas contra esses arquivos. Nenhum deles satisfaz o juiz pelo conteúdo atual. `bin/codex_pergunta.sh:345-358`
+
+O juiz considera também o conteúdo da base, inclusive de arquivos apagados. A classificação pela base é [nao verificado]. `bin/codex_pergunta.sh:406-410`
 
 ## 19/12 21:07 · sessao ebe31490cae8 · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -1898,35 +1992,4 @@ Dependência obrigatória de algum lançador operacional do transbordo por satur
 
 **Parecer:** o objetivo tem amparo na lei viva. O vermelho decorre das decisões de rota ainda incompletas diante da proibição de regras adicionais e do contrato obrigatório antes do construtor. (`app/docs/PISTA.md:174-179`; x_1).
 
-## 19/12 20:22 · sessao 51d86821c23d · HAIKU-OPERADOR · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a frase do item 2 e reconferir | onde: app/ponto/views.py:1585-1614
-
-## DIVERGÊNCIA (1)
-
-- O aval afirma que o ícone Justificar **só oferece dia com cobrança viva**. O formulário oferece também turnos abertos das últimas 48 horas, sem exigir cobrança viva para cada turno listado. A existência de uma justificativa pendente também permite acessar o formulário. `app/ponto/views.py:1585-1614`, `app/templates/ponto/justificativa_form.html:28-36`.
-
-## NOTAS
-
-- **HAIKU-OPERADOR:** obra, linha 2917, aval de 18/12, estado registrado e espera pelo 20/20 conferem. `app/docs/BACKLOG.md:2917`, `app/docs/CORTES.md:355`, `app/docs/PROMPTS.md:4019`.
-- **Insumo:** caminho, data de 19/12, 24 OPs, 9 casos, 30 perguntas e plano de homologação conferem pelas contagens do anexo x_2. Autoria e conteúdo integral [nao verificado].
-- **MSG-0:** pouso às 14:12, commit `e3b107e69`, 21 arquivos e deploy às 14:12:41 conferem. Anexo x_2, RELATO vivo:1658, `app/docs/RELATO.md:1649`. Confirmação efetiva no aplicativo [nao verificado].
-- **Ícone Justificar:** ambos os dashboards do colaborador apontam para `abrir_justificativa`. Sem cobrança viva nem justificativa pendente, encaminha para Abrir chamado. `app/templates/core/dashboard_colaborador.html:97-106`, `app/templates/core/dashboard_colaborador_v2.html:82-85`, `app/ponto/views.py:1585-1588`.
-- **Avisos/Chamados:** pertencem à MSG-2 (web-view) e MSG-3 (Android/iOS). O corte está registrado e a implantação permanece futura. `app/docs/BACKLOG.md:2708-2709`, `app/docs/CORTES.md:811-816`. O anexo x_2 confirma que OP07 e OP23 originalmente descrevem essa mudança como decidida e ainda não implantada.
-
-## Leis e cortes
-
-Nenhuma incompatibilidade adicional identificada no escopo do registro. O insumo candidato respeita o aval original da HAIKU-OPERADOR e a moratória de lei até 20/20. `app/docs/CORTES.md:797`, `app/docs/LEIS.md:140`, `CLAUDE.md:31`.
-
-## PRONTO × PROIBIDO
-
-**Cumprível**, após corrigir a divergência.
-
-- Acrescentar somente ponteiro e data à linha existente, preservando o estado registrado. `app/docs/BACKLOG.md:2917`, anexo x_1.
-- Criar o `PROXIMO.md` informativo. Sua ausência consta da listagem do anexo x_2. A linha proposta não arma execução automática. `bin/acorda.py:44-58`.
-- Registrar o aval no PROMPTS e o despacho no RELATO. `CLAUDE.md:271-275`.
-- O pacote já está em diretório ignorado pelo Git. Os registros documentais devem acompanhar o próximo marco, conforme L-106. Anexo x_2, `.gitignore:53`, `app/docs/LEIS.md:134`.
-
-Nenhum arquivo foi criado, editado ou apagado nesta conferência.
-
-_5256 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5257 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
