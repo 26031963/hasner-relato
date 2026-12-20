@@ -907,6 +907,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 02:19 colhido FURO-DIARIO-SEGUE-V2-2012-0215 r.rc (02:18 rc=0): conferencia verde, 0 divergencia; registrado em PROMPTS e CORTES, a lei do topo desce RESPONDIDA. Nota da conferencia: Resolver dia (ponto/views.py:3565) e corrigir_escala_retroativa tambem reapuram, pela mesma porta
 - 02:19 VINCULO-DE-HOJE-FORA-DO-CENSO: a fd1 volta a fila de pouso na juncao j3 (253d80a14, inteira verde, main igual a base); antes do pouso faltam as filas 13 (tempo do cron) e 16 (RED da lt2 contra a main) da triagem
 - 02:19 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: tempo do cron com a fd1 -> Codex sonda (medida_cron_fd1) | RED da lt2 contra a main -> pista (red_lt2_main)
+- 02:23 colhido VINCULO-DE-HOJE-FORA-DO-CENSO medida_cron_fd1/r.rc (02:22 rc=0): a fd1 acrescenta de 8,2 a 9,8 s ao cron de 69 s (1198 chamadas, tres voltas); o vermelho do laudo e so por nao achar o mede.py na copia dele, e a sessao escreveu e conhece a sonda
+- 02:23 VINCULO-DE-HOJE-FORA-DO-CENSO: pouso_j3b lancado, destacado; espera o RED da lt2 contra a main e o ensaio de hoje. O comboio A4 + BO-ROTULO + UI-PILULA e refeito sobre a j3 (cb2)
+- 02:23 superado UI-PILULA-HE-CENTRAL-SALDO inteira_cb1/r.rc (02:23 rc=3): cancelada ainda na fila, a base mudou para a j3
+- 02:23 DESPACHO UI-PILULA-HE-CENTRAL-SALDO: inteira do comboio cb2 (921eb6f47 = j3 253d80a14 + A4 pb2 + BO-ROTULO rf2 + UI-PILULA uh1, 20 arquivos, delta igual ao das tres obras) -> pista
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
@@ -15202,6 +15206,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 02:23:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:c5290aa256 (2472 car., na trilha privada)
 
 **20/12 02:02:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:16c6b99a29 (1120 car., na trilha privada)
 
