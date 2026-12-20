@@ -1,4 +1,4 @@
-AVISO: CLEAR devido desde 06:28
+AVISO: CLEAR devido desde 06:36
 PAREI: censo-SELOS-LENTOS-CENSO-300 | RESPONDIDA por aval conferido (06:10) -- faltava o recibo da conferencia da ORDEM-VIVA-1912-1005; construtor_nv1 aberto na vaga 1
 
 PAREI: ! ABONO-LE-O-CATALOGO B3 | espera Ronald -- (20/12 05:32) pronta para pousar, opus final APROVADO, TXT igual em 10, 11 e 12; falta so `libera B3 ABONO-LE-O-CATALOGO`; com ele: rearme, commit do merge na copia e pouso_ja10b -- (05:51) a main andou para 464118b3a: juncao refeita em /home/ronald/wt-abono-ja11, arvore f746698c7; a inteira_ja11 e novo opus final vem antes do pouso
@@ -1165,6 +1165,16 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:15 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: construtor_ab2 -> Codex, em espera pela janela das 06:00-07:30 -- causa lida no codigo: o segundo cadastro do teste trava o primeiro para numerar a matricula (app/colaboradores/models.py:436) e a pergunta de ordem le esse resto; o comando nao muda; diag_ab1 confirma na execucao
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
+- 06:38 INTERVALO-PRE-ASSINALADO-CONTRATO, conferencia do verif_f20d por leitura no bf1747f89 (nada executado): confirmados no trecho B1 (regras.py:843-849 recalcula a pausa na folga), B2 (motor_calculo_v2.py:2195-2204 limita por periodo, regras.py:911 pela soma do dia), B3 (lastro.py:77-81 descarta marco sem hora), B4 (cartorio.py:1435-1439 so consulta a entrega com identidade especial na ata) e B5 (cartorio.py:1714 usa o piso de emissao 2026-09, a versao 6 comeca em 2026-11); em parte B6 (motor_calculo_v2.py:3891 sem teste de previsto zero; guarda anterior [nao verificado]) e B7 (alimentacao.py:635-648 revalora o par; o -300 [nao verificado]); alcance na frota [nao verificado]
+- 06:37 colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c14/r.rc (06:36 rc=0) -- diff lido contra o brief; commit 94227648c na copia, sem pouso; RED, mutantes e volta nao rodados
+- 06:37 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: construtor_c15 (escopo reduzido, base 94227648c) -> Codex construtor, em laco pela vaga
+- 06:37 colhido COMPETENCIA-PAGA-UM-JUIZ suspeitos_m2/r.rc (06:36 rc=1) -- so informa sobre a m2, superada pela m3; 11 testes vermelhos em 849, em recorte_m2/suspeitos.log; conferir contra a volta_m3
+- 06:37 PUXADA DIA-FILA-ABANDONO-COMPETENCIA -> vaga 1 (construtor_ab2, aberto 06:36)
+- 06:36 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_f20d/r.rc (06:35 rc=0) -- bloqueia 7, fila 1; laudo lido inteiro, bloqueios ainda nao conferidos no codigo por mim
+- 06:36 LACO INTERVALO-PRE-ASSINALADO-CONTRATO: mesmo arquivo na frente do onde (app/ponto/calculador/regras.py) e 5 bloqueios na f19 contra 7 na f20d; nenhum construtor novo antes da decisao
+- 06:36 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: laco_f20d (continuar, reduzir ou redesenhar, com script de alcance por bloqueio) -> Codex leitura
+- 06:35 colhido O50-CELULA-APOS-DESLIGAMENTO laco_c13/r.rc (06:33 rc=0) -- reduzir escopo; conferidos no arquivo: celula.py:140-195 e 850-892 da c13, export.py:582-618, trava_do_colaborador.py:32-84, cartorio.py:2425-2458, as travas da main e BACKLOG 1513, 2804 e 2805
+- 06:35 DECIDIDO PELA LEI LEI-AKITA 1, 6 e 9 e PARADA 3(c): O50 reduz o escopo | contestavel -- editar_dia, troca e permuta deixam de tomar a trava da entrega (na main nenhum dos tres toma; entrou em celula.py:874, 1041 e 1330); ficam a trava do dono com releitura, o veto ao nascimento, a trava da entrega nos dois escritores automaticos e as curas dos 10 vermelhos. Sai: concorrencia da edicao com a entrega -> O10-B-FILA (BACKLOG:2804); protocolo da permuta -> O10-D (BACKLOG:2805). Alcance ja medido: 108 colabs em 11/11, acima do corte de 10; minutos por competencia [nao verificado], saem do DIFF antes do pouso. Reversao: voltar entrega=True nos tres sitios
 - 06:21 retomada pelo HANDOFF-SESSAO.md (clear_auto): nenhum CLEAR aberto no topo, nenhum rc sem colher; vaga 1 = VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr3; vaga 2 fechada pelo portao ate 07:30, com DIA-FILA-ABANDONO-COMPETENCIA construtor_ab2 em espera; verif_nv1 da SELOS-LENTOS-CENSO-300 no Codex
 - 06:29 colhido O50-CELULA-APOS-DESLIGAMENTO volta_c11/r.rc (06:28 rc=1) -- 42 testes vermelhos em 21043, ruff 9; os 9 testes vermelhos da c13 estao todos entre eles; CORRIGE a linha das 06:24, que so comparou com a c10
 - 06:29 LACO-SUITE O50-CELULA-APOS-DESLIGAMENTO: mesmos testes vermelhos na c11 e na c13 (a c12 nao teve volta); nenhum construtor novo, e o diff da c14, aberta 06:26, nao se usa antes da decisao
@@ -15469,6 +15479,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 06:35:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a18b76424e (1305 car., na trilha privada)
 
 **20/12 06:07:32 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d471256291 (48 car., na trilha privada)
 
