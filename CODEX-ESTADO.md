@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 22:40** · publicado em **19/12/2026 22:41** (UTC-3)
+> Ultima resposta processada: **19/12/2026 22:41** · publicado em **19/12/2026 22:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 22:41 · sessao a24caf70123a · - · - · origem=Ronald (tmux)
+
+**Escolha A**, com preparação coletiva na origem das escritas. O regenerador também pode converter uma célula futura existente de folga para trabalho, por exemplo na exclusão de feriado. Se o desligamento retroativo recusar o fechamento de sua EC, a célula permanece exposta à corrida. Isso impede devolver integralmente as bordas exclusivamente futuras ao comportamento da c3. `app/core/views_config.py:185-204`, `app/core/signals.py:39-43`, `app/ponto/services/cadastro_futuro.py:89-105`, `app/escala/models.py:1515-1553`, `app/ponto/portas/celula.py:364-383`, `app/colaboradores/services/vinculo.py:669-726`.
+
+**Correção importante do censo:** `marcar_trabalha_em_feriado` já possui `@transaction.atomic`. A chamada direta de `sincronizar_feriado_admin --apply` ocorre dentro dessa transação. A alegada regressão por falta de atomic está refutada pela cópia. Cabe um teste real do comando com `--apply`, fora da transação artificial de `TestCase`. `app/colaboradores/services/vinculo.py:929-930,961-964`, `app/colaboradores/tests/test_feriado_admin_pelo_cargo.py:207`.
+
+A preparação de A deve alcançar os donos transitivos do atendimento pela autoridade já existente, conferir a composição sob trava e repetir a transação exterior se houver crescimento. `app/chamados/services/disputa_emissao.py:1050-1120`, `app/colaboradores/services/desligamento.py:154-184`.
+
+O contrato detalhado das bordas, arquivos, testes reais e mutantes foi encaminhado ao agente principal. Execução, impacto em produção e duração das travas [nao verificado]. Nenhum arquivo alterado. [nao verificado]
 
 ## 19/12 22:40 · sessao c690dc4921b1 · - · - · origem=Ronald (tmux)
 
@@ -1904,139 +1914,4 @@ Aplicabilidade conferida com `git apply --check --recount --unidiff-zero`.
 
 **Assert que deve matar M4:** `assertNotContains` do identificador `fio-pergunta-<pk>`, no subteste HX `gerir_c6` (`test_reabrir_recusado_nao_mostra_o_fio.py:150`). RED efetivo [nao verificado].
 
-## 19/12 21:25 · sessao 6a22664995c9 · ROTULO-APLICADA-SEM-BATIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/chamados/services/desenlace.py:71
-
-[Diff completo da volta 2](/tmp/tmp.yYs4gzAVMi/rotulo-aplicada-sem-batida-volta2.patch) [nao verificado]
-
-## Decisões implementadas
-
-- **D1.** Frase única de falta de prova, inclusive quando acompanhada de recusa ou validação sem gravação. `app/chamados/services/desenlace.py:70-89`, `app/chamados/services/explicador.py:128`.
-- **D2.** O modal exibe dia, pergunta e motivo dos itens encerrados sem prova ou com recusa, em tom neutro e sem botão. `app/templates/chamados/partials/modal_fio.html:480-487`.
-- **D3.** Disputa vazia apresenta “Nenhuma pergunta nesta disputa.” com a ação de fechamento existente. `app/chamados/services/desenlace.py:91-93`.
-- **D4.** O produtor continua consumindo o juiz existente e a testemunha de aplicação. `app/chamados/services/explicador.py:122-137`.
-- **D5.** Testes com relógio congelado, produtor real e renderização do modal. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:82-98,206-305`.
-
-As expectativas anteriores foram ajustadas às novas frases, preservando as asserções de prova, recusa e consultas. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:110-204`, `app/chamados/tests/test_desenlace.py:40-45`.
-
-## RED previsto
-
-Referências em `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py`.
-
-| Teste | Linha | Falha esperada sem a regra | [nao verificado]
-|---|---:|---|
-| `test_RED_motivo_retratado_nao_nega_batida_viva_da_pergunta` | 206 | Resumo nega a batida vinculada que permaneceu viva |
-| `test_RED_modal_mostra_motivo_da_celula_e_recusa_e_oculta_prova` | 232 | Motivos encerrados ausentes do HTML |
-| `test_RED_modal_mostra_item_legado_sem_chave_prova` | 253 | Item legado oculto |
-| `test_RED_escolha_confirmada_sem_prova_com_motivo_no_modal` | 267 | Motivo e frase incorretos ou ocultos |
-| `test_MORDE_lampada_espelho_prova_batida_vinculada` | 284 | `prova_batida=False` sob M7 |
-| `test_RED_disputa_sem_perguntas_nao_afirma_gravacao` | 301 | Resumo afirma gravação |
-
-O caso B1 semeia a batida vinculada e executa a porta real `remover_motivo`. O teste da lâmpada exercita o ramo existente do juiz. Suas execuções estão pendentes de certificação pelo Code. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:206-230,284-299`.
-
-## Mutantes da volta 2
-
-**M5 — Restaurar a afirmação de ausência de batida.** Deve falhar o teste da batida viva após retratação do motivo, linha 206. [nao verificado]
-
-```diff
-diff --git a/app/chamados/services/desenlace.py b/app/chamados/services/desenlace.py
---- a/app/chamados/services/desenlace.py
-+++ b/app/chamados/services/desenlace.py
-@@ -71,1 +71,1 @@
--            _parte_sem_prova = '%d sem prova de batida desta resposta (motivo por pergunta abaixo)' % _sem_prova
-+            _parte_sem_prova = '%d sem batida desta resposta (motivo por pergunta abaixo)' % _sem_prova
-```
-
-**M6 — Ocultar novamente todos os itens resolvidos.** Devem falhar os testes de modal das linhas 232, 253 e 267. [nao verificado]
-
-```diff
-diff --git a/app/templates/chamados/partials/modal_fio.html b/app/templates/chamados/partials/modal_fio.html
---- a/app/templates/chamados/partials/modal_fio.html
-+++ b/app/templates/chamados/partials/modal_fio.html
-@@ -480,1 +480,1 @@
--          {% for it in chamado.explicacao.itens %}{% if it.estado != 'resolvida' or not it.prova_batida or it.gravou == False %}
-+          {% for it in chamado.explicacao.itens %}{% if it.estado != 'resolvida' %}
-```
-
-**M7 — Retirar a prova por lâmpada.** Deve falhar o teste da linha 284. [nao verificado]
-
-```diff
-diff --git a/app/chamados/juizes.py b/app/chamados/juizes.py
---- a/app/chamados/juizes.py
-+++ b/app/chamados/juizes.py
-@@ -752,1 +752,1 @@
--RAMOS_COM_BATIDA = frozenset({'slot', 'slot_vinculada', 'lampada_espelho'})
-+RAMOS_COM_BATIDA = frozenset({'slot', 'slot_vinculada'})
-```
-
-**M8 — Restaurar a afirmação de gravação para disputa vazia.** Deve falhar o teste da linha 301. [nao verificado]
-
-```diff
-diff --git a/app/chamados/services/desenlace.py b/app/chamados/services/desenlace.py
---- a/app/chamados/services/desenlace.py
-+++ b/app/chamados/services/desenlace.py
-@@ -92,1 +92,1 @@
--                    'estado': 'Tudo validado e gravado.' if _itens else 'Nenhuma pergunta nesta disputa.',
-+                    'estado': 'Tudo validado e gravado.',
-```
-
-## Mutantes da volta 1
-
-Os blocos originais de M1–M4 não vieram no anexo. Sua aplicabilidade literal está [nao verificado]. Os sítios de M1 e M4 continuam presentes. M2 e M3 precisam acompanhar a renomeação de `_outras` para `_sem_prova`. Seguem as quatro reconstruções conforme os mecanismos descritos no laudo.
-
-**M1 — Considerar todo veredito verdadeiro como prova.** Deve falhar `test_RED_celula_absolveu_sem_batida_e_outra_via`, linha 110.
-
-```diff
-diff --git a/app/chamados/services/explicador.py b/app/chamados/services/explicador.py
---- a/app/chamados/services/explicador.py
-+++ b/app/chamados/services/explicador.py
-@@ -124,1 +124,1 @@
--        prova_batida = ramo in RAMOS_COM_BATIDA
-+        prova_batida = ramo in RAMOS_COM_BATIDA or veredito
-```
-
-**M2 — Suprimir a contagem sem prova.** Deve falhar `test_RED_uma_batida_e_uma_outra_via`, linha 120.
-
-```diff
-diff --git a/app/chamados/services/desenlace.py b/app/chamados/services/desenlace.py
---- a/app/chamados/services/desenlace.py
-+++ b/app/chamados/services/desenlace.py
-@@ -70,1 +70,1 @@
--            _sem_prova = sum(1 for i in _itens if i.get('gravou') is not False and not i.get('prova_batida'))
-+            _sem_prova = 0
-```
-
-**M3 — Contabilizar novamente os itens com `gravou=False`.** Devem falhar `test_RED_recusa_e_outra_via_contam_uma_vez_cada` e `test_RED_validada_sem_gravar_e_outra_via`, linhas 151 e 164.
-
-```diff
-diff --git a/app/chamados/services/desenlace.py b/app/chamados/services/desenlace.py
---- a/app/chamados/services/desenlace.py
-+++ b/app/chamados/services/desenlace.py
-@@ -70,1 +70,1 @@
--            _sem_prova = sum(1 for i in _itens if i.get('gravou') is not False and not i.get('prova_batida'))
-+            _sem_prova = sum(1 for i in _itens if not i.get('prova_batida'))
-```
-
-**M4 — Restaurar `aplicada` pelo mero carimbo.** Deve falhar `test_RED_testemunha_diz_carimbada_mesmo_sem_batida`, linha 200. [nao verificado]
-
-```diff
-diff --git a/app/chamados/services/materializacao.py b/app/chamados/services/materializacao.py
---- a/app/chamados/services/materializacao.py
-+++ b/app/chamados/services/materializacao.py
-@@ -975,1 +975,1 @@
--        return {'estado': 'carimbada', 'detalhe': ''}
-+        return {'estado': 'aplicada', 'detalhe': ''} [nao verificado]
-```
-
-## Conferências
-
-- `python3 -m py_compile` retornou 0 para os cinco arquivos Python nomeados no brief, com bytecode direcionado ao diretório temporário.
-- `git diff --check` retornou 0.
-- Os oito blocos acima passaram individualmente em `git apply --check --recount --unidiff-zero`.
-- O selo do modal mede consultas, com teto de 1238. A alteração lê somente chaves dos dicionários existentes. Delta estático de consultas igual a zero. Medição executada [nao verificado]. `app/chamados/tests/test_selo_teto_modal.py:81-97,155-163,187`, `app/templates/chamados/partials/modal_fio.html:480-487`.
-- RED, morte dos mutantes, renderização executada e suite [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/desenlace.py e explicador.py, testemunha=chamados/juizes.py::_decisao_materializacao_de_fato, RED=app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py, quem-mais-le=modal_fio.html, juizes novos=0, padrao=Single Source of Truth
-
-_5287 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5288 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
