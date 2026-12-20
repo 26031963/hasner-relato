@@ -1299,6 +1299,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 10:43 colhido ESMERIL-DA-FABRICA volta_a16/r.rc (10:43 rc=9): superado pela volta_a16b; encerrada por mim ainda na fila da trava, porque a base dela era a main com o selo de atomicidade vermelho
 - 10:43 colhido ESMERIL-DA-FABRICA verif_a16/r.rc (10:43 rc=9): superado pelo verif_a16b, que abre em cadeia
 - 10:43 DESPACHO ESMERIL-DA-FABRICA: verif_a16b -> Codex, encadeado na volta_a16b (a16 recomposta sobre a a11, commit ec586de40)
+- 10:58 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_jan3/r.rc (10:58 rc=0): controle verde (292 testes), RED vermelho e 13 mutantes mortos; o verif_jan3 ja abriu no Codex
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
