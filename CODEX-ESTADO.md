@@ -1,7 +1,379 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 04:17** · publicado em **20/12/2026 04:17** (UTC-3)
+> Ultima resposta processada: **20/12/2026 04:18** · publicado em **20/12/2026 04:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 04:18 · sessao 08b6e2547382 · ABSOLVIDA-PELA-FOLGA · leitura · origem=Code
+
+RESUMO: achado | proximo: fatia de DIA-DA-BATIDA-JUIZ-UNICO | onde: app/chamados/services/disputa_emissao.py:392 e app/chamados/services/fio.py:2168
+
+## 1. JA FAZ?
+
+**Existe escritor único, mas ainda existe uma entrada capaz de entregar ao escritor o dia errado.** `orfao_14h` pertence à família MARCO. Essa família recebe o dia indicado pelo produtor, mesmo quando a indicação veio de uma data civil. `app/chamados/catalogo/motivos.py:34-35`, `app/chamados/services/fio.py:2138-2179`.
+
+O mecanismo que permite o defeito é o seguinte.
+
+1. O emissor prefere `contexto[motivo]['data']`. Consulta o juiz da batida como alternativa quando falta essa data. `app/chamados/services/disputa_emissao.py:392-413`.
+2. O nascimento de uma pergunta MARCO dispensa a derivação automática de `batida_origem_id`. `app/chamados/models.py:4405-4422`.
+3. `dia_do_turno_da_celula` aceita o dia recebido. A função pressupõe que ele veio de uma célula. `app/ponto/turnos.py:3099-3104`.
+4. A porta permite o nascimento sem chamado-destino. Com destino, também admite determinadas diferenças D/D+1. `app/chamados/models.py:3539-3550`, `app/chamados/juizes.py:2556-2558`, `app/chamados/juizes.py:2584-2612`.
+5. A pergunta recebe a célula do dia assim obtido. O C6 pode absolver pela célula da folga, e o reconciliador grava `celula_absolveu`. `app/chamados/models.py:3553-3557`, `app/chamados/juizes.py:1641-1665`, `app/chamados/reconciliador.py:749-754`.
+
+### Censo dos produtores
+
+| Produtor | Dia que entrega à porta | Fonte |
+|---|---|---|
+| App, API e kernel gêmeo | Dia do turno pelo T1 da batida, com identificação da entrada aberta | `app/api/views.py:620-650,737-759`, `app/api/views_core.py:609-639,726-748` |
+| Web/PWA | Dia do turno pelo T1 após registrar | `app/ponto/services/triagem_batida.py:739-756` |
+| Detector de anomalias | Dia do turno da entrada aberta. A antiga derivação do dia da saída esperada foi substituída | `app/chamados/detector_anomalias.py:29-53`, `app/escala/servico_jornada.py:495-510` |
+| Entradas pendentes | T1 pela PK da batida. O contexto auxiliar ainda contém data civil para apresentação | `app/chamados/services/disputa_emissao.py:276-303`, `app/ponto/utils_turno_orfao.py:31-42` |
+| Fábrica da célula | Dia da célula | `app/chamados/services/fabrica_da_celula.py:165-176,294-304` |
+| Cron turno aberto | `tm.data_turno` | `app/ponto/management/commands/processar_alertas_turno.py:316-385` |
+| Cron avançado | Dia consultado do TurnoMaterializado | `app/ponto/management/commands/processar_alertas_avancados.py:57-63,134-137,192` |
+| Detector de ausências | `data_ref`, entregue ao repasse | `app/ponto/management/commands/detectar_ausencias.py:705-724,818,830` |
+| Repasse com entrada identificada | Dia do turno pelo T1 | `app/chamados/services/disputa_emissao.py:1348-1382` |
+| Repasse pela ata | Dia declarado pelo chamado e marcos da célula | `app/chamados/services/disputa_emissao.py:1221-1233,1320-1340` |
+| **Repasse órfão sem origem** | Pode extrair dia civil de timestamp do contexto | `app/chamados/services/disputa_emissao.py:1393-1412`, `app/chamados/data_evento.py:16-36` |
+| **Emissão genérica** | Aceita data do contexto como dia do turno | `app/chamados/services/disputa_emissao.py:392-413,451-479` |
+| Declaração do colaborador e admin | Dia da célula do marco faltante | `app/chamados/services/declaracao_texto.py:397-404,709-710` |
+| Par de intervalo | Reutiliza perguntas existentes, identificadas pelo mesmo dia | `app/chamados/services/materializacao.py:139-160,1951-1972`, `app/chamados/services/validacao.py:670-688` |
+| BUG-PAR-103 | Desfaz estado de perguntas existentes, preservando sua data | `app/chamados/management/commands/bug_par_103.py:38-113` |
+| Reatamento de órfã existente | Data a linha se o campo estiver vazio. Para linha já datada existe o re-chaveamento | `app/chamados/services/fio.py:1192-1204,1313-1382` |
+| Conversa/reabertura administrativa/âncora ausente | Dia civil, por semântica própria da conversa | `app/chamados/models.py:3443-3451`, `app/chamados/services/acoes_disputa.py:278`, `app/chamados/services/disputa_emissao.py:466,1547` |
+
+O detector legado de intervalo ainda possui derivação civil do instante do marco, mas está declarado como vigia. Sua participação em nascimento atual de perguntas [nao verificado]. `app/ponto/management/commands/detectar_intervalo_ausente.py:78-100`.
+
+### As curas posteriores a 12/11
+
+| Cura | Pouso registrado | Alcance | [nao verificado]
+|---|---|---|
+| DIA c25 | 10/12 15:54:06 | Ramo E das APIs. `app/docs/RELATO.md:2835,2844` |
+| DIA a32 | 12/12 22:00 | Evolução do juiz do turno. `app/docs/RELATO.md:6055` |
+| SAIDA-NOTURNA | 13/12 18:24 | Texto do marco noturno e decisão de fato ocupado. `app/docs/RELATO.md:7447-7448`, `app/docs/BACKLOG.md:2624` |
+| DIA f21 | 19/12 03:31:33 | Unificação do dia da batida. `app/docs/RELATO.md:1119` |
+| MSG-0 c22 | 19/12 14:12:41 | Escritor da justificativa e encerramento da cobrança ligada. `app/docs/RELATO.md:1649`, `app/docs/CORTES.md:851-852` |
+
+**Conclusão sobre pergunta nova:** a garantia continua incompleta na emissão genérica. Um contexto legado ou incoerente com D+1 pode chegar à porta como marco, inclusive sem chamado-destino. `app/chamados/services/disputa_emissao.py:392-413,451-479`, `app/chamados/services/fio.py:2168-2173`.
+
+O repasse órfão possui guardas que recusam a folga já conhecida. Assim, a ocorrência efetiva de um novo caso após f21 ou MSG-0 permanece [nao verificado]. `app/chamados/services/disputa_emissao.py:907-918,1393-1404`.
+
+**As duas de dezembro:** x3 comprova dois colaboradores e dois dias reconhecíveis na competência 12. Os IDs das perguntas, suas datas de nascimento e suas portas de origem permanecem [nao verificado]. `x_3_medida.txt:1` (anexo).
+
+## 2. QUANTO AFETA?
+
+Medida de 19/12 fornecida no anexo:
+
+| Competência | Colabs | Dias reconhecíveis | Sem prova | Destino |
+|---|---:|---:|---:|---|
+| 07/2026 | 0 | 0 | 0 | Sem caso |
+| 08/2026 | 11 | 13 | 9 | Lista para ! |
+| 09/2026 | 15 | 18 | 43 | Lista para ! |
+| 10/2026 | 14 | 14 | 120 | Estoque aberto |
+| 11/2026 | 16 | 16 | 278 | Estoque aberto |
+| 12/2026 | 2 | 2 | 43 | Estoque aberto |
+| **Total** | — | **63** | **493** | **556** |
+
+Fonte `x_3_medida.txt:1-6` (anexo), com a situação de 08 e 09 determinada pelo pedido. Situação individual das demais competências [nao verificado].
+
+São **31 dias reconhecíveis nas entregues e 32 nas demais**. Os 493 sem prova permanecem candidatos à investigação. A unidade da medida antiga de 66 perguntas e a unidade de dias da medida atual impedem comparação direta. `app/docs/BACKLOG.md:2741`, `x_3_medida.txt:1-6`.
+
+### Sonda SELECT-only
+
+A data real de nascimento vem da trilha `pergunta_emitida`, gravada no nascimento efetivo da pergunta. A trilha é best-effort. Sua ausência produz coorte desconhecida. `app/chamados/models.py:3687-3700`, `app/core/models.py:296-307`, `app/core/auditoria.py:18-29`.
+
+A função `perguntas_absolvidas_pela_celula` julga candidatas atuais do seletor, que exclui materializadas. Para o estoque histórico, a evidência é o carimbo gravado, acompanhado da resposta projetada no instante do carimbo. Isso permite medir ambos os estados. `app/chamados/reconciliador.py:798-860`, `app/chamados/models.py:5023-5065,5150-5162`.
+
+O código abaixo percorre o universo de `orfao_14h` das competências 07 a 12, sem amostragem, respeitando as bordas da competência, com interrupção declarada pelo relógio. Execução [nao verificado].
+
+```python
+import signal, time, logging
+from collections import defaultdict
+
+inicio = time.monotonic()
+baldes = defaultdict(list)
+total, lidas = '[nao verificado]', 0
+status = 'COMPLETA'
+
+class Prazo(BaseException):
+    pass
+
+def parar(*_):
+    raise Prazo()
+
+old = signal.signal(signal.SIGALRM, parar)
+signal.setitimer(signal.ITIMER_REAL, 75)
+logging.disable(logging.CRITICAL)
+
+try:
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    from django.db import connection, transaction
+    from django.db.models import Exists, OuterRef
+    from django.contrib.auth.models import User
+    from django.utils import timezone
+    from chamados.models import PerguntaDisputa as P, DecisaoPergunta as A
+    from chamados.juizes import (
+        _dia_de_turno_da_pergunta, pergunta_viva,
+        pergunta_respondida, texto_vazio, tranca_da_consulta,
+    )
+    from chamados.reconciliador import (
+        qs_perguntas_absolviveis, perguntas_absolvidas_pela_celula,
+    )
+    from chamados.management.commands.migrar_data_evento_dia_do_turno import (
+        _fonte_viva, _Fora,
+    )
+    from chamados.services.vigia_fio import competencia_do_dia_entregue
+    from core.models import LogAuditoria
+    from core.observ import engolidos
+    from ponto.turnos import _carregar_dias_das_batidas
+    from ponto.janelas import janela_atual
+
+    TZ = ZoneInfo('America/Sao_Paulo')
+    um = dt.timedelta(days=1)
+    NV = '[nao verificado]'
+    marcos = [
+        (dt.datetime(2026,12,10,15,54,6,tzinfo=TZ), 1),
+        (dt.datetime(2026,12,12,22,0,tzinfo=TZ), 60),
+        (dt.datetime(2026,12,13,18,24,tzinfo=TZ), 60),
+        (dt.datetime(2026,12,19,3,31,33,tzinfo=TZ), 1),
+        (dt.datetime(2026,12,19,14,12,41,tzinfo=TZ), 1),
+    ]
+    alvo = {f'{m:02d}/2026' for m in range(7,13)}
+
+    def nascimento(logs):
+        if len(logs) != 1:
+            return (NV,) * (1 + len(marcos)), None
+        d, destino = logs[0]
+        d = d.astimezone(TZ)
+        coorte = tuple(
+            'antes' if d < m else
+            'depois' if d >= m + dt.timedelta(seconds=s)
+            else 'fronteira'
+            for m, s in marcos
+        )
+        return (d.date().isoformat(), *coorte), destino
+
+    def resposta(p, corte=None):
+        x = A.composta(p, agora=corte)
+        if pergunta_respondida(x):
+            return 'respondida'
+        if x.respondida_em is not None or not texto_vazio(x.resposta_colab):
+            return 'par_incompleto'
+        return 'sem_resposta'
+
+    memo = {}
+
+    def comp(d, c):
+        if d is None:
+            return NV, NV
+        _, fim = janela_atual(d, c.empresa)
+        return fim.strftime('%m/%Y'), competencia_do_dia_entregue(
+            d, c.empresa, memo
+        )
+
+    def localizar(p, c, turnos, dias):
+        fontes = [
+            (b, t) for t in turnos for b in t.batidas
+            if (b.pk == p.batida_origem_id if p.batida_origem_id
+                else b.pergunta_origem_id == p.pk)
+        ]
+        if not fontes and not p.batida_origem_id:
+            try:
+                r = _fonte_viva(p, c, turnos)
+            except _Fora:
+                r = None
+            fontes = [r] if r else []
+        if len(fontes) != 1:
+            return None, 'sem_prova'
+        b, t = fontes[0]
+        d = dias.get(b.pk)
+        if d is None or d != t.data_turno:
+            return None, 'sem_prova'
+        if t.entrada is not None and t.saida is None:
+            return d, 'aberto'
+        if t.entrada is not None and t.saida is not None:
+            return d, 'fechado'
+        return d, 'sem_par'
+
+    with transaction.atomic():
+        with connection.cursor() as cur:
+            cur.execute(
+                'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY'
+            )
+            cur.execute("SET LOCAL statement_timeout = '5000ms'")
+
+        agora = timezone.now()
+        sistema_pk = User.objects.values_list('pk', flat=True).get(
+            username='sistema'
+        )
+        elig = qs_perguntas_absolviveis(
+            OuterRef('disputa__colaborador_id'), agora=agora
+        ).filter(pk=OuterRef('pk'))
+
+        q = P.objects.filter(
+            motivo='orfao_14h', tipo_resposta='hora', conversa=False,
+            data_evento__range=(dt.date(2026,6,1), dt.date(2026,12,28)),
+        ).annotate(elegivel=Exists(elig))
+
+        total = q.count()
+        cids = list(q.order_by().values_list(
+            'disputa__colaborador_id', flat=True
+        ).distinct().order_by('disputa__colaborador_id'))
+
+        for i in range(0, len(cids), 8):
+            ids = cids[i:i+8]
+            falhas = engolidos()['total']
+            ps = list(q.filter(disputa__colaborador_id__in=ids)
+                .select_related(
+                    'disputa__colaborador__empresa', 'celula',
+                    'chamado_destino',
+                ).prefetch_related('decisoes').order_by('pk'))
+
+            logs = defaultdict(list)
+            for pk, criado, destino in LogAuditoria.objects.filter(
+                acao='pergunta_emitida', modelo='PerguntaDisputa',
+                objeto_id__in=[p.pk for p in ps],
+            ).values_list(
+                'objeto_id', 'criado_em',
+                'valor_depois__destino_no_nascimento',
+            ):
+                logs[pk].append((criado, destino))
+
+            mapa = _carregar_dias_das_batidas(
+                ids, min(p.data_evento for p in ps)-2*um,
+                max(p.data_evento for p in ps)+um, ate=agora,
+            )
+            grupos = defaultdict(list)
+            for p in ps:
+                grupos[p.disputa.colaborador_id].append(p)
+
+            linhas = []
+            for cid, grupo in grupos.items():
+                c = grupo[0].disputa.colaborador
+                ts, dias = mapa.get(cid, ([], {}))
+
+                with tranca_da_consulta(
+                    grupo, memo_inicial={('sistema',): sistema_pk}
+                ):
+                    absolvidas = {
+                        p.pk for p in perguntas_absolvidas_pela_celula(
+                            c, [p for p in grupo if p.elegivel],
+                            agora=agora, estrito=True,
+                        )
+                    }
+                    for p in grupo:
+                        V = _dia_de_turno_da_pergunta(p)
+                        D, estado_turno = localizar(p, c, ts, dias)
+                        cv, cd = comp(V, c), comp(D, c)
+                        if cv[0] not in alvo and cd[0] not in alvo:
+                            continue
+
+                        carimbo = (
+                            p.via_resolucao == P.VIA_CELULA_ABSOLVEU
+                            and p.materializada_em is not None
+                        )
+                        coorte, destino = nascimento(logs[p.pk])
+                        k = (
+                            cv, cd, coorte, carimbo,
+                            resposta(p, p.materializada_em)
+                                if carimbo else 'sem_carimbo',
+                            resposta(p, agora),
+                            (p.pk in absolvidas) if p.elegivel
+                                else 'fora_seletor',
+                            pergunta_viva(p, agora=agora),
+                            (V-D).days if D is not None else NV,
+                            estado_turno,
+                            p.celula.trabalha
+                                if p.celula_id and p.celula.data == V else NV,
+                            p.disputa.fechada_em is not None,
+                        )
+                        linhas.append((k, (p.pk, cid, V, D, destino)))
+
+            if engolidos()['total'] != falhas:
+                raise RuntimeError('juiz indeterminado')
+
+            for k, linha in linhas:
+                baldes[k].append(linha)
+            lidas += len(ps)
+
+except Prazo:
+    status = 'PAREI: teto de relogio, parcial'
+except Exception:
+    status = 'PAREI: erro de consulta ou juiz, parcial'
+finally:
+    signal.setitimer(signal.ITIMER_REAL, 0)
+    try:
+        signal.setitimer(
+            signal.ITIMER_REAL, max(0.001, 79-time.monotonic()+inicio)
+        )
+        for k, rows in sorted(baldes.items(), key=lambda z: str(z[0])):
+            print(
+                k,
+                'perguntas', len(rows),
+                'colabs', len({c for _,c,_,_,_ in rows}),
+                'dias_gravados', len({(c,v) for _,c,v,_,_ in rows}),
+                'dias_turno_provados',
+                len({(c,d) for _,c,_,d,_ in rows if d is not None}),
+                'ids', [(p,c,dest) for p,c,_,_,dest in rows],
+                flush=True,
+            )
+    except Prazo:
+        status = 'PAREI: teto de relogio, impressao parcial'
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
+        print(status, 'lidas', lidas, 'universo', total,
+              'segundos', round(time.monotonic()-inicio, 1))
+        print('FIM')
+```
+
+**Leitura da chave de saída**, pela ordem utilizada na sonda (`app/chamados/models.py:3013-3052,3093,3171,4311`, `app/chamados/juizes.py:1595-1665`):
+
+- Competência gravada e entregue, competência do turno e entregue.
+- Data de nascimento e coortes c25, a32, SAIDA, f21, MSG-0.
+- Carimbo `celula_absolveu`, resposta no carimbo e resposta atual.
+- Absolvição pelo seletor e juiz atuais, vitalidade atual.
+- Diferença entre dia gravado e dia do turno, estado do turno, trabalho na célula gravada, disputa fechada.
+
+O balde da classe procurada tem carimbo verdadeiro, `sem_resposta` no carimbo, diferença **1** e turno `aberto`. A condição atual de folga e o fechamento da disputa aparecem separadamente. O estado histórico do cadastro permanece [nao verificado]. `app/chamados/services/fio.py:1313-1332`, `app/chamados/reconciliador.py:749-772`.
+
+#### Proveniência dos campos
+
+| Campo ou autoridade | Arquivo:linha |
+|---|---|
+| `motivo`, `data_evento`, `conversa`, `batida_origem_id`, `tipo_resposta` | `app/chamados/models.py:3020-3045` |
+| `resposta_colab`, `respondida_em`, `validada_em` | `app/chamados/models.py:3050-3052` |
+| `celula_id`, `disputa_id`, `colaborador_id` | `app/chamados/models.py:3013-3038` |
+| `via_resolucao`, `VIA_CELULA_ABSOLVEU`, `materializada_em` | `app/chamados/models.py:3093,3171,4311` |
+| `chamado_destino_id` | `app/chamados/models.py:4303` |
+| Dono da disputa, fechamento | `app/chamados/models.py:1970,1991` |
+| Batida, instante, pergunta de origem | `app/ponto/models.py:27-45` |
+| Célula, dia, trabalha, veredito | `app/escala/models.py:1843-1844,1930` |
+| Turno, entrada, saída e dia | `app/ponto/turnos.py:43,323-330` |
+| T1 real em lote | `app/ponto/turnos.py:3070-3097,3140-3236` |
+| Reconhecimento pela saída esperada e fonte única | `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:83-127` |
+| Competência e entregue | `app/ponto/janelas.py:22-76`, `app/chamados/services/vigia_fio.py:839-861` |
+| Empresa e corte | `app/colaboradores/models.py:46,321` |
+| Trilha de nascimento e destino original | `app/chamados/models.py:3693-3698`, `app/core/models.py:296-307` |
+| Juiz da resposta e projeção temporal | `app/chamados/juizes.py:1745-1755`, `app/chamados/models.py:5023-5065` |
+| Tranca e usuário sistema | `app/chamados/juizes.py:1308-1332,1399-1405`, `app/core/utils.py:6-18` |
+
+A sonda contabiliza dias distintos dentro de cada balde. Para confrontar os 63 dias de x3, a consolidação por competência deve fazer união dos pares `(colaborador_id, D)`. Somar distintos dos baldes pode duplicar dias. `x_3_medida.txt:1-6`, [nao verificado] em execução.
+
+## 3. CABE NA ORIGEM?
+
+**Sim. A cura de nascimento cabe na resolução do dia pelo escritor único.** A atribuição já está centralizada em `gravar_dia_do_fato`. A garantia semântica precisa estar presente antes do dedup e da seleção da célula, em `dia_do_turno_da_linha` e nas entradas que lhe entregam a identidade do fato. `app/chamados/services/fio.py:1072-1083,2138-2179`, `app/chamados/models.py:3531-3565`.
+
+O leitor `_dia_de_turno_da_pergunta` simplesmente devolve o campo gravado para perguntas de fato. Corrigir esse leitor isoladamente deixaria a chave, a célula e a identidade divergentes. `app/chamados/juizes.py:346-350`, `app/chamados/models.py:3345-3417`.
+
+### Estoque em competência aberta
+
+Existem tanto a porta quanto o comando:
+
+- `rechavear_data_evento` preserva PK, resposta, validação e carimbo. Troca o dia e a FK da célula, relavra e registra trilha. `app/chamados/services/fio.py:1313-1382`.
+- `migrar_data_evento_dia_do_turno` é o gatilho que classifica o acervo, mede efeito, aplica pela porta e guarda reversão. `app/chama
+
+[truncado em 20000 de 29119 caracteres]
 
 ## 20/12 04:17 · sessao 9698aaeef845 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
 
@@ -1460,18 +1832,4 @@ Arquivos com sobreposição documentada:
 
 Os resultados citados são as medidas registradas no RELATO. Os logs brutos e roteiros originais estão [nao verificado] neste checkout. Nenhum teste ou medição foi executado. [nao verificado]
 
-## 20/12 03:50 · sessao a4fea4089d60 · - · - · origem=Ronald (tmux)
-
-**Achado confirmado no código.** `cumpriu_a_volta_do_intervalo` continua recebendo somente a entrada e a saída do período, construindo a lista dessas duas batidas e consultando o alinhamento. (`app/escala/regua_defesa.py:454`, `:479-490`).
-
-- `MotorComercial` e `Motor12x36ComEscala` passam pelo mesmo julgador, que chama a função com o par do período. (`app/ponto/motor_calculo_v2.py:2370-2374`, `:3600`, `:3856`).
-- O outro chamador de produção é `pontualidade_do_dia`, que também pergunta por período. (`app/ponto/calculador/regras.py:219-262`).
-- O alinhamento por papéis exige pelo menos quatro batidas quando não recebe o turno. A chamada atual cai no alinhamento por custo. (`app/escala/utils.py:490-503`, `:617-630`, `:660-668`).
-- A ata já entrega o turno ao alinhamento, e o motor já guarda os turnos do juiz na instância. (`app/escala/utils.py:1849-1851`, `app/ponto/motor_calculo_v2.py:2651-2657`).
-- O teste de equivalência declara expressamente o resíduo desta obra e compara somente a entrada inicial do turno. (`app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:232-238`, `:294-299`).
-
-**Medição pendente.** Os 573 dias são históricos (`app/docs/RELATO-ARQUIVO.md:49202`). A porta real para medir geometria é `autoridade_do_periodo` (`app/ponto/services/espelho.py:1031-1050`). Para medir dinheiro, `recalcular_fechamento_mes(mes, 2026, somente_leitura=True, retornar_objeto=True, calcular_devido=True)` (`app/ponto/services/fechamento.py:648-672`), sobre `universo_da_competencia` (`:505-550`), com janela por empresa (`app/ponto/janelas.py:66-69`).
-
-As rubricas diretamente expostas são `horas_atraso` e `horas_saida_antecipada`, reunidas no evento TXT 8069. Alterar a classificação da volta pode mudar ambas por efeito da L-084 e do rateio da L-093. (`app/ponto/motor_calculo_v2.py:2241-2263`, `:2470-2486`, `:1334-1344`, `app/folha/export.py:400-416`). Quantidade atual e dinheiro exportado [nao verificado].
-
-_5418 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5419 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
