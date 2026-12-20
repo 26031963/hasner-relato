@@ -1,6 +1,6 @@
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto depois do 0 em perguntas de lei); leitores e escritores em logs/VINCULO-DE-HOJE-FORA-DO-CENSO/construtor_pr2/brief.md
 
-AVISO: CLEAR devido desde 02:45
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (03:16) -- (20/12 03:15) PRONTO PARA CLEAR; marco: comboio cb2 no ar (f14753762, 03:14); jobs vivos todos destacados, com rc em arquivo. Proximo: (1) ROTULO-APLICADA construtor_ap3 pronto = commit, recorte M1 a M11, volta e verif_ap3; (2) VINCULO verif_pr2 verde = inteira, opus final e pouso; (3) inteira_cb3 verde = pouso da rc3, mao dupla; (4) inteira_a10b verde = opus final com digest novo; (5) sondas_run da SOBRAS e sonda_run da RAIZ = decidir pela ENTRADA-DE-OBRA; (6) vaga 2 de construtor livre
 PAREI: censo-FOLGA-TRABALHADA-RESOLVE | RESPONDIDA por censo fechado (00:10) -- brief da ft5 aceito pelo portao e construtor entregue
 
 ESPERANDO: /home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/recorte_pr2/lanca.sh | pid=852811 | arquivo=/home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/verif_pr2/r.rc
@@ -980,6 +980,8 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 03:08 PUXADA ROTULO-APLICADA-SEM-BATIDA -> vaga 1: construtor_ap3
 - 03:10 colhido UI-PILULA-HE-CENTRAL-SALDO inteira_cb2/r.rc (03:09 rc=0): 20991 testes OK na arvore 42d455eed da juncao cb2 (uh1, A4 pb2, BO-ROTULO rf2); main com a mesma arvore da base
 - 03:10 UI-PILULA-HE-CENTRAL-SALDO: opus final da cb2 no ar (um laudo para as tres partes, como na jm1); pouso_cb2 pronto, so abre com APROVADO desta arvore
+- 03:14 UI-PILULA-HE-CENTRAL-SALDO: opus final da cb2 APROVADO, bloqueia 0, fila 19 (9 BO-ROTULO, 4 UI, 6 A4) em logs/UI-PILULA-HE-CENTRAL-SALDO/final/laudo_cb2.md; merge f14753762, deploy em curso (pouso_cb2)
+- 03:15 colhido UI-PILULA-HE-CENTRAL-SALDO pouso_cb2/r.rc (03:14 rc=0): NO AR f14753762, deploy ok 03:14:34, tres rotas provadas; leva uh1, A4-PUSH-E-BOTAO-DA-ESPERA pb2 e BO-ROTULO-FILA-DO-VERIF-C6 rf2
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
@@ -15275,6 +15277,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 03:13:52 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:66950fdfb7 (686 car., na trilha privada)
 
 **20/12 03:02:09 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:db4fc648d4 (55 car., na trilha privada)
 
