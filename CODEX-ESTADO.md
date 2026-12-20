@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 00:56** · publicado em **20/12/2026 00:57** (UTC-3)
+> Ultima resposta processada: **20/12/2026 00:58** · publicado em **20/12/2026 00:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 00:58 · sessao 55fd25c84d25 · - · - · origem=Ronald (tmux)
+
+**Três causas comprovadas nas falhas de trava.**
+
+1. **Registro de atos anteriores retido pelo TestCase.** `ponto/services/cadastro_futuro.py:49-67` exige que Empresa esteja registrada antes do primeiro Colaborador. A fila mantém os registros até o fim da transação (`chamados/services/trava_do_colaborador.py:35-85`, `folha/export.py:599-665`). O próprio repositório documenta a diferença entre TestCase e produção sem `ATOMIC_REQUESTS` em `chamados/tests/_ato_da_fixture.py:1-29`.
+
+   A c9 remove a causa quando a fixture gera inicialmente células passadas de um único colaborador, pois agora o gerador prepara E antes de C (`ponto/portas/celula.py:1524-1526`). Exemplos são a base compartilhada `colaboradores/tests/test_vinculo_regenera_celulas.py:21-26`, `escala/tests/test_e4_regenerar_recusa_sem_vigencia.py:36-41`, `folha/tests/test_causas.py:601-605,799-813`, `ponto/tests/test_col129_teto_vira_lista.py:184-198`, `ponto/tests/test_abandono_nucleo.py:55-73`, `escala/tests/test_celula_dia.py:323-333`. Resultado integral dos testes [nao verificado].
+
+   Nos demais atos que já chegam com C, a trava continua recusando. Preservar o contrato de rollback, aplicação e ordem de cada teste, usando atos reais com commit ou o padrão de encerramento do ato da fixture já documentado, sem alterar os verificadores de produção. [nao verificado]
+
+2. **Universo crescente depois de C.** Os 14 blocos de `CelulaDiaTest`, `ChokepointFase2Test`, `DnaContratoTest` e `TripwireCelulasTest.test_feriado_relampago` seguem vermelhos por leitura. As fixtures criam múltiplos colaboradores sem matrícula explícita (`escala/tests/test_celula_dia.py:34-47,400-407`). A atribuição da matrícula registra C do maior colaborador (`colaboradores/models.py:426-438`). A preparação do gerador ainda recusa universo que mistura dono anteriormente travado com novo dono (`ponto/services/cadastro_futuro.py:64-67`). A cura acompanha a fronteira real do ato em `escala/tests/test_celula_dia.py`, preservando idempotência, DNA, paridade e o papel do vigia.
+
+3. **Gancho concorrente na fronteira antiga.** Os sete timeouts de `PassivoReleituraTest` e `GuardaPlantioS144ConcorrenteTest` seguem vermelhos. O passivo prepara E/C/D/Ch/P antes do gancho `travar_o_ato_do_plantio` (`chamados/services/passivo_validado.py:430-442`). Os testes interceptam esse gancho e esperam o commit na segunda conexão (`chamados/tests/test_e4c_f5_passivo_releitura.py:49-102`, `chamados/tests/test_e4c_f5_guarda_plantio_s144.py:99-112,317-338`). O timeout de quatro segundos decorre dessa espera circular. Os dois arquivos de teste devem interpor a alteração depois da foto e antes da primeira aquisição real, conservando mutantes de comparação, segundo PID, recusa do escopo, ausência de batida e validação posterior do mesmo PK.
+
+Nos rastros atribuídos a esses três grupos, uma falha remanescente da mesma ordem em produção não ficou comprovada [nao verificado]. `marcar_abandono_provisorio.py:75-99` já adquire E antes de K6. `colaboradores/views.py:220-253` realiza a mudança do calendário e as fotos em atos próprios. `colaboradores/services/feriado_do_posto.py:325-374` separa atos de marca, retratação e propagação. As recusas de c5 nesses testes são compatíveis com a retenção do registro pelo TestCase.
+
+## 20/12 00:57 · sessao 83436fd2b6ce · - · - · origem=Ronald (tmux)
+
+### Grupos examinados
+
+| Grupo | Situação estática na c9 | Causa |
+|---|---|---|
+| Catraca de relógio, incluindo todos os mutantes de `CatracaDoRelogioNoInteriorTest` | Vermelho | Nove leituras excedentes persistem. As mutações esperam exclusivamente a infração introduzida pelo teste. `ponto/tests/test_cadastro_futuro_c5e.py:601-611,629-651,695-704`. |
+| Catraca da folga lançada | Vermelho | Consulta direta de `FolgaDia` para dimensionar o preparo das travas. `ponto/services/cadastro_futuro.py:26-38`. |
+| Catraca do vínculo ativo | Vermelho | A leitura permanece, mas passou pelo queryset `qs`, que o censo não reconhece como alias do modelo. `escala/services/cadastro_tipo.py:340-346`, `escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:278-291,350-355`. |
+| Custo E2 | Vermelho | O teste conta três callbacks como se todos fossem eventos. Dois registram travas. `chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:329-335`, `folha/export.py:618`, `chamados/services/trava_do_colaborador.py:84`, `ponto/portas/celula.py:697`. |
+| Guarda estrutural da lavra | Vermelho | Busca textual por `if apesar_da_lavra:`. A condição agora é ternária. `ponto/tests/test_contract_competencia_lavrada.py:123-133`, `ponto/portas/celula.py:329,337-338,520-528`. |
+| Gerador de fotos, os dois testes | Vermelho | A primeira consulta agora prepara os colaboradores e antecede a trava do vínculo. `escala/tests/test_gerador_folgas.py:42-68,94-102`, `ponto/services/cadastro_futuro.py:39-70`, `escala/folgas.py:175-180,710-715`. |
+
+### Sítios do relógio
+
+- `colaboradores/services/estrutura.py:85,124` deslocaram e duplicaram a leitura de `_evento_do_municipio`, cujo teto antigo permanece em `ponto/tests/test_cadastro_futuro_c5e.py:353`.
+- `colaboradores/services/vinculo.py:887,1039,1053` leem para o preparo de regeneração.
+- `escala/folgas.py:176,356,438,615` leem para o preparo das fotos, alterações e reparentamento.
+- `colaboradores/services/pos_vinculo.py:62` conserva sua leitura autorizada. A segunda leitura pertence ao mutante do selo em `ponto/tests/test_cadastro_futuro_c5e.py:695-704`.
+- A leitura de `fechar_vigencia` denunciada nos mutantes também é inserida pelo próprio selo, em `ponto/tests/test_cadastro_futuro_c5e.py:629-651`.
+
+A correção consiste em descer o dia da borda e diminuir o teto correspondente aos sítios efetivamente removidos. A atribuição histórica exata de cada leitura à base é [nao verificado].
+
+### Contratos a conservar
+
+- Folga lançada: recorrer ao carregador `ponto/precedencia.py:226-241` e ao predicado de folga manual `:254-271`, preservando todas as candidatas do alcance. A consulta detectada dimensiona travas, portanto um efeito funcional incorreto por essa duplicação é [nao verificado].
+- Vínculo ativo: conservar a detecção da leitura ainda existente, explicitando sua raiz no modelo ou fortalecendo o reconhecimento do queryset, sem ampliar a lista de exceções.
+- E2: distinguir os sentinelas e exigir exatamente um callback funcional, conservando o teto de quatro consultas do E2. Custo efetivo na c9 [nao verificado].
+- Lavra: verificar o default fechado, abertura motivada e trilha, preservando a proibição adicional pós-desligamento.
+- Fotos: verificar Empresa, quando aplicável, Colaborador e vínculo na ordem, além da gravação da foto, sua procedência e a trava das células antes da relavra.
+
+As referências dos chamadores de produção, testes afetados por eventuais mudanças de assinatura e propostas de cura foram enviadas ao agente principal. Nenhum arquivo foi alterado. [nao verificado]
 
 ## 20/12 00:56 · sessao e8dfac708753 · - · - · origem=Ronald (tmux)
 
@@ -1825,247 +1874,4 @@ A conferência x_6 trata do aval anterior de reencaminhamento da VM, rejeitado e
 
 A identidade Git da cópia permanece [nao verificado], pois ela foi fornecida sem metadados do repositório. Conferência realizada somente em leitura.
 
-## 19/12 23:38 · sessao 8d25e11c8f00 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 8 | proximo: liberar a volta e registrar as filas | onde: app/colaboradores/views.py:2918
-
-## 1. Chamadores e tratamento da recusa
-
-O dashboard abre a tela por `fetch`. O modal utiliza HTMX. Ambos recebem a primeira sentinela, que dispara automaticamente o lote após 150 ms. Cada lote substitui a própria sentinela pelas linhas recebidas e pela próxima sentinela. (app/templates/core/dashboard2.html:19-23, app/templates/colaboradores/partials/botao_painel_situacional.html:30-41, app/templates/colaboradores/partials/painel_situacional.html:306, app/templates/colaboradores/partials/_ps_lote.html:11-12)
-
-**F01 — FILA. Tratamento de interrupção do carregamento.**
-
-- **403:** as linhas existentes permanecem, a sentinela continua indicando carregamento e o toast informa “Não deu: Sessão expirada ou página velha. Recarregue (F5).” A mensagem específica da recusa RBAC é ignorada pelo tratamento global do 403. (app/templates/core/_dialogo.html:56-73)
-- **302:** o lote redireciona ao login, cuja resposta é uma página HTML completa. Existe possibilidade de inserção dessa página dentro da tabela pelo `outerHTML`. Resultado visual no navegador [nao verificado]. (app/colaboradores/views.py:2903, app/templates/login.html:2-139, app/templates/colaboradores/partials/_ps_lote.html:12)
-
-Contraexemplo: permissão revogada entre dois lotes ou sessão expirada durante o carregamento.
-
-Chamador nativo direto do lote [nao verificado]. A casca web e a do app incluem o mesmo tratamento de erros HTMX. (app/templates/base.html:405, app/templates/base_app.html:145)
-
-## 2. Paridade de autorização
-
-A tela e o lote consultam exatamente `tem_acao(user, 'ver_painel_situacional')`, com a mesma mensagem de recusa. (app/colaboradores/views.py:2726-2728,2918-2920)
-
-| Usuário | Tela | Lote |
-|---|---|---|
-| Staff sem ação | 403 | 403 |
-| Staff com ação | Autorizado | Autorizado |
-| Superusuário | Autorizado | Autorizado |
-| Gestor | Conforme ação | Conforme ação |
-| Supervisor | Conforme ação | Conforme ação |
-| Colaborador | Conforme ação | Conforme ação |
-| Anônimo | Login | Login |
-
-O juiz considera autenticação, superusuário e permissões efetivas. (app/colaboradores/mixins.py:322-331, app/colaboradores/views.py:2716,2903)
-
-Nenhum usuário que satisfaz a guarda da tela perde autorização no lote pela alteração de x_7. A quantidade de usuários efetivamente afetados em produção [nao verificado].
-
-**F02 — FILA. A entrada visual ainda julga por staff.** O leitor autorizado sem staff, reproduzido na fixture nova, recebe 200 nas duas rotas, mas não recebe o botão do modal nem o painel aninhado do dashboard. (app/colaboradores/tests/test_lote_situacional_exige_acao.py:41-43,61-68, app/templates/colaboradores/partials/botao_painel_situacional.html:2, app/templates/core/dashboard2.html:84)
-
-## 3. Recorte
-
-O universo básico é compartilhado: colaboradores ativos, empresa ativa em rollout, usuário operacional e vínculo vigente. Ambas as rotas aplicam empresa, praça, período, plataforma e ordenação por nome e PK. O predicado de plataforma também é compartilhado. (app/colaboradores/queries.py:25-29,50-63, app/colaboradores/views.py:2730-2824,2927-2970, app/colaboradores/services/situacional.py:26-53,159)
-
-**F03 — FILA. Busca divergente.** A tela pesquisa nome, CPF e matrícula. O lote pesquisa somente nome e CPF. Contraexemplo: 31 colaboradores que correspondam à busca exclusivamente pela matrícula. A tela apresenta os primeiros 30, mas o lote perde o restante. (app/colaboradores/views.py:2784-2787,2947-2949)
-
-**F04 — FILA. Praça persistida pode mudar durante o carregamento.** A sentinela transporta a query string original. Quando `praca_id` está ausente, cada lote relê a preferência. Contraexemplo: abrir na praça A e alterar a preferência para B em outra aba antes do próximo lote. O lote passa a paginar B dentro da tela de A. (app/colaboradores/views.py:2733-2737,2895-2900,2930-2931, app/colaboradores/models.py:205-216)
-
-Alterar empresa ou praça na URL solicita outro recorte do mesmo universo autorizado, disponível também pelo GET da tela. Não identifiquei ampliação da autorização por esses parâmetros. (app/colaboradores/views.py:2753-2787,2943-2950)
-
-## 4. Outras rotas
-
-A célula `/live-cell/colab-status/<id>/` devolve o mesmo partial de linha e exige a mesma ação. Os painéis operacional, lote operacional e TV também exigem essa ação. (app/core/urls.py:16, app/core/live_cell.py:23-33, app/colaboradores/painel_cell.py:74-81, app/core/views.py:594,619,747)
-
-**F05 — FILA. Célula viva com universo mais amplo.** O renderizador procura diretamente pelo PK, sem o censo operacional. Contraexemplo: colaborador desligado ou sem vínculo vigente, acessível pela célula a um leitor autorizado, embora excluído da tela e do lote. (app/colaboradores/painel_cell.py:76-81, app/colaboradores/queries.py:25-29,50-63)
-
-**F06 — FILA. Derivação paralela da linha viva.** O montador da célula usa janela fixa de 14 horas e não entrega `estado_app`. Contraexemplo: colaborador com dispositivo ativo e batida há dois dias aparece com estado correspondente à atividade no painel de sete dias e pode passar a “sem device ativo” após o refresh da célula. (app/colaboradores/painel_cell.py:27-71, app/colaboradores/services/situacional.py:176-180, app/templates/colaboradores/partials/_ps_linha.html:12, app/static/js/live-cell.js:38-51)
-
-Outra rota que devolva o mesmo partial com autorização RBAC mais frouxa [nao verificado].
-
-## 5. Semente
-
-A migration 0035 cria a permissão e a atribui aos grupos existentes de TI e supervisão. Grupos novos recebem `SEMEIA_PADRAO` pelo signal de criação. (app/colaboradores/migrations/0035_catalogo_acoes_rbac_2.py:12-38, app/colaboradores/signals.py:25-31)
-
-**F07 — FILA. Divergência da semente DP.** A migration 0035 não atribui a ação ao grupo DP existente, enquanto `SEMEIA_PADRAO` a inclui para novos grupos DP. Contraexemplo: dois grupos DP, um anterior à migration e outro criado posteriormente, sem ajustes manuais de permissões. (app/colaboradores/migrations/0035_catalogo_acoes_rbac_2.py:18-20, app/colaboradores/mixins.py:363-365)
-
-Permissões efetivamente instaladas e atribuídas em produção [nao verificado].
-
-## 6. RED, mutantes e volta
-
-| Prova | Resultado informado | Motivo esperado pelo código |
-|---|---|---|
-| Controle | 43 verdes | Guardas equivalentes |
-| RED e M1 | 2 falhas cada | Staff indevidamente aceito e leitor sem staff indevidamente recusado |
-| M2 | 1 falha | Staff sem ação indevidamente aceito |
-
-O placar é compatível com as asserções previstas. (x_4_placar.txt:1-4, app/colaboradores/tests/test_lote_situacional_exige_acao.py:57,67)
-
-Os tracebacks e valores efetivamente obtidos em cada falha [nao verificado].
-
-A volta informa 20.953 testes, zero vermelhos e ruff zero, no hash solicitado. (x_5_volta.txt:1) [nao verificado]
-
-O delta fornecido não altera os dois testes existentes. Ambos já utilizam superusuário. (x_7_delta.patch:1, app/colaboradores/tests/test_selo_lotes_x_paginador.py:38, app/core/tests/test_selo_placar_situacional.py:159)
-
-**F08 — FILA. Mordida incompleta do selo antigo de paginação.** `test_lote_progressivo_nao_repete_nem_pula` só verifica interseção quando os dois conjuntos são não vazios. Contraexemplo: um lote parcialmente truncado, com linhas distintas das primeiras 30, passa nessa asserção. (app/core/tests/test_selo_placar_situacional.py:246-261)
-
-## 7. Relógio da lt2 e classes de reprovação
-
-O congelamento abrange a classe inteira. A fixture continua criando vínculo ativo, iniciado 30 dias antes, sem término, satisfazendo o juiz de vigência e o censo operacional. (app/colaboradores/tests/test_lote_situacional_exige_acao.py:15-36, app/escala/models.py:1012, app/escala/alimentacao.py:227-235, app/colaboradores/queries.py:60-63)
-
-A sessão permanece válida no mesmo instante congelado. O signal de sessão única preserva a chave da sessão atual. A asserção de HTTP 200 exige ainda a presença efetiva da linha. (app/core/signals.py:46-53, app/core/views.py:26-37, app/colaboradores/tests/test_lote_situacional_exige_acao.py:61-68)
-
-- **Segundo juiz:** a volta reutiliza o juiz existente. (app/colaboradores/mixins.py:322, app/colaboradores/views.py:2918)
-- **Segundo escritor:** o lote consulta e renderiza dados. (app/colaboradores/views.py:2936-2978)
-- **Relógio:** a lt2 preserva as asserções e satisfaz o varredor. A execução isolada do mutante do relógio [nao verificado]. (app/core/tests/test_selo_teste_sem_relogio.py:28-45,67-70)
-- **Derivação paralela e selo sem mordida:** F03, F06 e F08 são anteriores à alteração descrita pelo delta. (x_7_delta.patch:1, app/colaboradores/painel_cell.py:11-81)
-- **Campo com dois significados:** nenhuma alteração de campo consta no delta. (x_7_delta.patch:1)
-
-**Veredito:** o delta fornecido sana a divergência de autorização e preserva a prova HTTP. Os oito achados ficam em fila. Ocorrência concreta desses achados em produção e confirmação independente do hash via Git [nao verificado].
-
-## 19/12 23:37 · sessao faada604013b · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver o aval ao chat para corrigir a rota, a precedência e o contrato de relançamento | onde: bin/suite.sh:589-650, app/docs/CORTES.md:830
-
-## DIVERGÊNCIAS
-
-**1. O objetivo é inexequível pela porta atual da suite, dentro do próprio PROIBIDO.** Com as duas pistas cheias e sem estimativa elegível, repetir a chamada devolve o job à trava da VM. O aval exige ingresso na fila independentemente dessa condição e proíbe alterar justamente o código que a impõe. `bin/suite.sh:539-547,589-606,821-827`.
-
-**2. Um precedente está incorretamente caracterizado.** CANCELA-PUSH-AUDITORIA-1112-1540 cancelou o pre-push que estava **rodando e segurando a trava**. A FOLHA era quem esperava. O push somente voltaria mediante novo pedido do Ronald. Portanto, aquele corte não é precedente de retirar da fila e reenviar o mesmo job. `app/docs/PROMPTS.md:3757`.
-
-**3. A ordem cronológica absoluta contraria a precedência vigente.** O objetivo de x_1 manda reencaminhar do mais antigo para o mais novo. A ORDEM-VIVA reserva a primeira vaga elegível à cadeia SELOS-LENTOS, B3-SOLTA, ESMERIL e PISTA-PESO quando houver passo andável. O aval precisa preservar expressamente essa precedência. A existência de um passo prioritário andável às 23:33 permanece [nao verificado]. `app/docs/CORTES.md:828-831`, `app/docs/BACKLOG.md:2024`.
-
-**4. O contrato de relançamento universal não está garantido.** O reencaminhador atual encerra o `flock`, deixando o novo pedido a cargo do lançador original. A suite devolve 75 e termina. Estender esse mecanismo a todas as cadeias sem comprovar o relançamento descumpre a exigência de x_1 de cancelar somente com novo pedido e preservar os mutantes. `bin/trava_teste.sh:35-42`, `bin/suite.sh:912,937-943`, x_3, `reencaminha.sh` e `na_pista`.
-
-## NOTAS
-
-### 1. Conferência dos fatos e precedentes
-
-| Afirmação de x_1 | Conferência |
-|---|---|
-| Pista com 2 rodando e 21 na fila | Confere no retrato de x_2. |
-| Pista3 com 2 rodando e 10 na fila | x_2 mostra 2 rodando e **8 na fila**. |
-| VM com 29 esperando | x_2 enumera **28 esperando**, além de um titular. |
-| VM com 28 esperando às 21:45 | [nao verificado]. |
-| Fila quase parada | [nao verificado]. Falta a série histórica. |
-| Baterias de host segurando a trava | x_2 identifica o titular `volta-sozinha:2596542`, da ENTRADA-DE-OBRA, desde 22:43:35. A etapa efetivamente executada [nao verificado]. |
-| Inteira jm1 esperando desde 20:48 | Ausente das 28 cadeias de espera de x_2. Em x_3, o SHA esperado começa por `52625835`, mesmo prefixo do job `1219225033_52625835`, rodando na pista desde 23:04:10. A identidade completa desse job [nao verificado]. |
-
-As medições de x_1 são de 23:27. O retrato de x_2 é de 23:33:05. As diferenças de contagem estão demonstradas, mas os números exatos às 23:27 permanecem [nao verificado].
-
-**Demais precedentes:**
-
-- TRAVA-E-SITIO-1911, item 2, confere historicamente. Retirou da fila a suite LOTE7 c7 para dar precedência à F1 B1. Seu item 2 foi posteriormente substituído pelo PISTA-2-EM-USO-1611, que expressamente mandava levar LOTE7 da espera da VM à pista. `app/docs/CORTES.md:637-638`, `app/docs/BACKLOG.md:891`.
-- DESENHO-SEIS-0312-1750, item 2, sustenta a preferência pela pista3. A escolha por menor número de jobs em fila é uma regra adicional de x_1. Hoje, o desempate favorece pista3 quando as estimativas são iguais. `app/docs/PROMPTS.md:3425-3426,3435`, `bin/suite.sh:553,595-605`.
-- INTERVALO-SAI-DA-VM tem precedente verde para reencaminhamento restrito, condicionado à vaga imediata. A implementação fornecida conserva essa condição. A trilha das 22:36 registra `novo pedido: M1.log`, sem comprovar a rota de aceite. x_3, x_4 e x_5. [nao verificado]
-
-### 2. Compatibilidade com as regras vigentes
-
-| Regra | Conferência |
-|---|---|
-| L-074 | Encerrar somente o `flock` em espera preserva a exclusividade. O rc 75 significa ausência de execução e deve ser conservado como tal. `app/docs/LEIS.md:103`, `bin/trava_teste.sh:18-42`. |
-| LEI-AKITA 1, 8 e 9 | Simular vaga ou adulterar estimativas para contornar a rota feriria a origem, a medição na fonte e o escopo literal. `CLAUDE.md:11-13,29-32`. |
-| PECA-E-PISTA, regras 2 e 3 | A inteira de pre-opus somente pode entrar, com pista cheia, depois do recorte e verificador verdes. Obra nova da fila livre continua sujeita ao impedimento de lançamento. A expressão «que a pista pode rodar» precisa respeitar esses requisitos, conforme o próprio PROIBIDO. A situação individual dos portões [nao verificado]. x_6, `app/docs/PROMPTS.md:3906`, `app/docs/BACKLOG.md:3389`. |
-| PECA-E-PISTA, regra 4 | Cancelamento de volta declarada superada continua tendo autorização própria. x_6. |
-| MUTANTE-SO-NO-FIM | Nenhum mutante exigido pode desaparecer do portão final. `app/docs/CORTES.md:747`. |
-| SEM-TRANSBORDO V4 | x_1 tem vigência temporária até o pouso de x_7. A V4 usa menor estimativa quando ambas as pistas cheias têm medida e menor ocupação quando pelo menos uma está sem medida. Enfileirar sempre pela menor contagem é diferente dessa escolha. x_1, OBJETIVO e QUEM DESLIGA; x_7, ESCOLHA. | [nao verificado]
-
-O CONTRATO apresenta os cinco campos exigidos. O campo QUEM ESPERA, entretanto, depende da transferência efetiva para a pista e da continuidade do lançador original, conforme as divergências 1 e 4. `app/docs/PISTA.md:174-180`.
-
-### 3. Quem relança depois do rc 75
-
-O `flock` encerrado faz `trava_teste.sh` sair 75. O subshell da suite recolhe esse rc e o processo externo termina com ele. A própria suite encerra nessa tentativa. `bin/trava_teste.sh:35-39`, `bin/suite.sh:912,937-943`.
-
-**Grupo A — laço demonstrado no material fornecido**
-
-- `wt-intervalo-rec-f20d-a` — cadeia `fila.sh → lanca.sh` de `recorte_f20d`. O `na_pista` fornecido em x_3 repete até **40 tentativas totais**, incluindo a primeira. Recolhe `RC=$?`, procura o marcador final `OK` ou `FAILED` e, na ausência dele, espera 30 segundos antes de repetir. O número de tentativas já consumidas pelo processo vivo [nao verificado].
-
-A confirmação anterior também documenta esse mecanismo para o recorte f20d. A associação efetiva de cada processo vivo ao corpo completo do `fila.sh` permanece [nao verificado]. x_3 e x_4.
-
-**Grupo B — sem laço comprovado**
-
-As seguintes 23 cadeias têm `fila.sh → lanca.sh` em x_2, mas seus corpos não foram fornecidos.
-
-| Recorte | Cópias `wt-` |
-|---|---|
-| ap2 | `rotulo-rec-ap2-3`, `rotulo-rec-ap2-1` |
-| k1 | `comp-rec-k1-b` |
-| dz1 | `o38-rec-dz1-a`, `o38-rec-dz1-b` |
-| mi2 | `p14-rec-mi2-a` |
-| rq2 | `reabrir-rec-rq2-a` |
-| gv2 | `vinculo-rec-gv2-a`, `vinculo-rec-gv2-b` |
-| uh1 | `pilhe-rec-uh1-M6`, `pilhe-rec-uh1-M1`, `pilhe-rec-uh1-RED` |
-| pb2 | `a4push-rec-pb2-M2`, `a4push-rec-pb2-M1` |
-| p3a | `piramide-rec-p3a-b` |
-| rc3 | `rotrc-rec-rc3-M4`, `rotrc-rec-rc3-controle`, `rotrc-rec-rc3-RED`, `rotrc-rec-rc3-M3`, `rotrc-rec-rc3-M1` |
-| lt1 | `vinclt-rec-lt1-controle`, `vinclt-rec-lt1-M2` |
-| jan1 | `dia-rec-jan1-b` |
-
-As outras quatro cadeias apresentam diretamente `lanca.sh → lanca.sh`, com `--volta`, em x_2.
-
-- `wt-codex-o38-214433`
-- `wt-codex-p14-confirmar-implausivel-sem-motivo-214831`
-- `wt-codex-piramide-dos-juizes-200627`
-- `wt-codex-bo-rotulo-fila-do-verif-c6-214600`
-
-Para todos os 27 jobs do grupo B, a existência do laço, quem efetivamente repete e quantas vezes [nao verificado]. O `comum.sh` do recorte or3 prova a existência de um molde semelhante em outra obra, sem demonstrar sua adoção por esses lançadores. x_3.
-
-**Consequência da ausência de repetição.** O job fica sem veredito de teste. Tratar 75 como vermelho de mutante ou RED válido violaria L-074. A gravação efetiva dos resultados individuais pelos lançadores do grupo B [nao verificado]. `app/docs/LEIS.md:103`, `bin/suite.sh:33-35`, `bin/volta_intermediaria.sh:87-98`.
-
-**jm1:** seu `lanca.sh` chama explicitamente `na_pista`, importado do recorte lc1. O corpo dessa versão específica da função não foi fornecido. Se for o mesmo molde demonstrado, serão até 40 tentativas; caso esgote retornando falha, seu lançador gravará rc 71. x_3.
-
-### 4. Caminhos para pedir novamente com as pistas cheias
-
-A rota atual calcula, para cada pista, a estimativa:
-
-`(tempo restante dos jobs rodando + quantidade na fila × maior duração medida) / 2`
-
-Usa até cinco recibos terminados. Sem medida válida ou acima do limite, a pista é inelegível. Entre pistas elegíveis, uma vaga imediata vence a estimativa e, na ausência de vaga, vence a menor estimativa. `bin/suite.sh:496-547,589-606`.
-
-| Caminho | Resultado |
-|---|---|
-| Repetir a suite original | Pode entrar na fila se a estimativa couber no limite. Se nenhuma pista for elegível, volta à VM. `bin/suite.sh:595-606`. |
-| `--espera`, inclusive `VOLTA_ESPERA` | Somente reduz o teto de 1.800 s da estimativa. Um valor maior mantém esse teto. `bin/suite.sh:589-593`, `bin/volta_intermediaria.sh:70-78`. |
-| Variáveis de ambiente | `_RP_SSH`, `_RP_VM` e `_RP_POUSO` são inicializadas pelo script. Os hosts e o limite são locais à função. `REGUA_DB` e certos `GIT_*` provocam rota VM. `ACORDA_GERACAO` impõe restrições próprias. Nenhum deles oferece a opção exigida. `bin/suite.sh:394-429,551-558,589-594,829-832`. |
-| Opção de forçar pista | O conjunto de opções aceitas está fechado no parser. `--parallel` muda o paralelismo. `--seco` termina sem execução. `--na-vez` é a porta interna da VM. `bin/suite.sh:161-214,349-355,886-896`. |
-| Chamar `_rota_pista` | Passa pela mesma estimativa e pelo mesmo limite. `bin/suite.sh:551-606`. |
-| Chamar `_rp_executa` diretamente | A função contém pedido e coleta, porém depende do estado interno da suite, da seleção de labels e do SHA preparado anteriormente. Não há opção pública para invocá-la isoladamente. Extrair essa função para outro lançador contornaria as guardas da rota e exigiria preservar a preparação da foto, os argumentos e o vínculo com o lançador original. `bin/suite.sh:551-588,607-669,821-827`. |
-| `ssh <host> ping` e `estado` | Medem relógio, disponibilidade e estado. Não removem o limite nem constituem reserva da vaga. `bin/suite.sh:501-516,595-606`. |
-| Pedido SSH direto | O protocolo existente admite `pede <sha> [--parallel N] --only <labels>`. Existe precedente de uso direto por `refs/pista` e `ssh pista pede`. A coleta manual precisa usar o id recebido e executar `espera` e `log` no host do aceite. Isso, sozinho, não entrega o novo rc ao lançador que já recebeu 75, nem preserva automaticamente todas as provas da suite. A garantia de ingresso no fim da fila pelo servidor [nao verificado]. `app/docs/PROMPTS.md:3434`, `bin/suite.sh:607-679,716-809`. |
-| Interceptar o SSH pelo `PATH` | Tecnicamente demonstrado pelos selos com SSH simulado. Forçar uma resposta artificial de vaga ou estimativa adulteraria a medida de origem. `bin/tests/test_suite_rota_pista.sh:50-55,165,186`, `CLAUDE.md:29-30`. |
-
-Os selos confirmam expressamente o impedimento atual. Fila sem medida e estimativa de 1.800,5 s devem cair na trava, sem emissão de `pede`. `bin/tests/test_suite_pista_c16.sh:210-233`, `bin/tests/test_suite_rota_pista.sh:654-663`.
-
-A recusa inicial também possui uma segunda tentativa na outra pista **se elegível**. Depois do aceite, a coleta segue pelo host que aceitou e a falha de infraestrutura segue seu próprio rc. `bin/suite.sh:638-656,670-679,741-809`.
-
-**Conclusão:** existe caminho normal para enfileirar em pista cheia dentro da estimativa aceita. Para enfileirar independentemente da estimativa, preservando integralmente a foto, o pedido, a coleta e o veredito do lançador original, nenhuma porta suportada foi demonstrada neste hash. `bin/suite.sh:589-650,659-809`.
-
-### 5. Recusas por motivos diferentes de fila e baterias de host
-
-Dos 28 jobs de x_2, 24 exibem `--only` e quatro `--volta`, todos com `--dir`.
-
-Os motivos de recusa possíveis incluem:
-
-- `REGUA_DB`, variáveis `GIT_*` incompatíveis e flags extras depois de `--`. `bin/suite.sh:554-558`.
-- Cópia sem HEAD válido, raiz incorreta, repositório diferente ou falha de status. `bin/suite.sh:559-569`.
-- Montagem recusada, fonte ignorada em `app/`, submódulo ou checkout esparso. `bin/suite.sh:574-588`.
-- Falha na foto Git ou na publicação de `refs/pista`. `bin/suite.sh:611-636`.
-
-A aplicação individual desses motivos aos jobs de x_2 [nao verificado]. Os argv estão cortados e faltam os ambientes, estados das cópias e linhas `ROTA VM`.
-
-**Baterias de host:** nenhuma das 28 cadeias mostra diretamente uma bateria de selos de host. As quatro chamadas `--volta` podem executar a bateria antes de chegar à rota da suite, conforme o diff. O `flock` filho da chamada `--na-vez` apresentado em x_2 pertence à espera pela execução Django. `bin/suite.sh:257-285,886-896`, `bin/volta_intermediaria.sh:16-33`.
-
-O titular da ENTRADA-DE-OBRA permanece com etapa efetiva [nao verificado].
-
-### 6. PRONTO
-
-**Inexequível como compromisso garantido pelo mecanismo descrito.**
-
-Com a rota atual, uma nova tentativa pode voltar à mesma trava exclusivamente por causa da fila. O reencaminhador pode repetir esse ciclo até o lançador esgotar suas tentativas. `bin/suite.sh:606,827`, x_3.
-
-Além disso, o reencaminhador atual procura o log mais recente de todo o recorte. Seu critério não comprova que esse log pertence ao job retirado, nem exige especificamente um novo id aceito pela pista. x_3, `reencaminha.sh`, laço `for i in $(seq 60)`.
-
-A condição de PRONTO precisa de uma porta de ingresso efetivamente compatível com o objetivo, comprovação do relançamento de cada cadeia e preservação da precedência e dos portões. A simples contagem antes/depois não comprova esses requisitos. `bin/suite.sh:589-650`, `app/docs/CORTES.md:830`, x_6.
-
-A identidade Git da cópia e qualquer execução posterior ao retrato fornecido permanecem [nao verificado].
-
-_5329 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5331 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
