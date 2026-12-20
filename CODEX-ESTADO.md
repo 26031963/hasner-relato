@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:49** · publicado em **20/12/2026 18:49** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:50** · publicado em **20/12/2026 18:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:50 · sessao 9b7b5d6fe346 · BO-ROTULO-FILA-DO-LAUDO-J1 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: resolver a equivalência do M6 e a ação vigente do Colab | onde: app/folha/retrato_folha.py:643
+
+### Achados
+
+**BLOQUEIA 1 — Entrega obrigatória D1, LEI-AKITA 5 e L-111.** O M6 é equivalente no universo produzido pela lavra atual:
+
+- Zero ou um dono publicado conserva `Hoje`. [nao verificado]
+- Dois donos publicados impedem o fio agregado `ninguem`. A presença de outro fio muda o grupo antes da gravação. [nao verificado]
+
+`app/folha/retrato_folha.py:534-537,645-648,1374`, `app/folha/fora_da_folha.py:109-116,277-293`.
+
+O teste novo fabrica uma linha com publicações diárias, mas sem dono agregado. A lavra sempre grava essa chave. O teste mata M6 pelo caminho legado, cuja ocorrência nesse formato em produção está [nao verificado]. `app/folha/tests/test_dono_cadastral_do_dia.py:46-61`, `app/folha/retrato_folha.py:489-492,1374`.
+
+O retorno antecipado é executável, porém redundante nas fotos canônicas. Confirmada a ausência dessa combinação no acervo histórico, cabe retirar a guarda redundante e o teste que a sustenta, seguindo a finalidade da L-111. `app/docs/CONDUTAS.md:15-18`.
+
+**BLOQUEIA 2 — Regressão de apresentação, LEI-AKITA 6.** Contraexemplo: foto com um dia Admin e outro Colab. O colaborador responde depois da lavra. A gaveta continua afirmando `Colab · Responder no app`, pois consulta o fio gravado e acrescenta essa ação incondicionalmente. O leitor vigente consulta somente datas com verbo administrativo. `app/folha/retrato_folha.py:595-600`, `app/folha/portas_retencao.py:247-256,294`, `app/chamados/services/tarefa_do_dia.py:811-813,870-877`. Reprodução em produção [nao verificado].
+
+**FILA 1 — Apresentação.** Na gaveta, `Admin (2)\nColab (1)` perde a quebra visual porque o texto está num `span` comum. `app/templates/folha/_retrato_o_que_fazer.html:38`.
+
+**FILA 2 — Clareza do recorte temporal.** Selecionar somente um dos três dias pode mostrar saldo de um dia ao lado de `Admin (2)\nColab (1)`. A contagem de donos considera a competência inteira. `app/folha/retrato_folha.py:622-627,1483-1485`.
+
+### Conferência restante
+
+- **Preservação:** dono único, foto inteiramente legada e caminho cadastral conservam os rótulos anteriores. A mudança de posição do bloco cadastral conserva suas operações e os estados anteriores. Equivalência integral dos HTMLs [nao verificado]. `app/folha/retrato_folha.py:587-648,1137-1158`.
+- **Juízes:** ambos os formatadores usam `_datas_por_dono`. Filtro, LED, quadro e raio-X continuam classificando a pessoa pelo dono agregado. Uma linha `Admin (2)\nColab (1)` pertence ao grupo Colab conforme a prioridade existente. `app/folha/retrato_folha.py:587,645,705,778,822,958`, `app/folha/fora_da_folha.py:109-116`.
+- **Leitores:** resumo e raio-X passam o rótulo ao `title` do LED. PDF recebe a string multilinha. A aparência efetiva desses três leitores [nao verificado]. Export, Haiku e JavaScript não apresentaram consumidores adicionais do formatador no censo. `app/templates/core/_led.html:17`, `app/templates/folha/_retrato_lista.html:47`, `app/templates/folha/_retrato_raiox.html:67`, `app/folha/views_retrato.py:444-454`, `app/folha/haiku_export.py:1`.
+- **Ação Admin:** sem permissão, destino desaparecido ou formulário indisponível, o caminho novo conserva o dono publicado e apresenta o estado da oferta, sem recuperar o botão gravado. `app/folha/retrato_folha.py:595-600`, `app/folha/portas_retencao.py:139-146`.
+- **RED e mutantes:** M1, M2, M2b, M3, M4, M5 e M7 têm falhas compatíveis com as respectivas asserções. O novo M6 tem a ressalva do primeiro bloqueio. Os placares não incluem os tracebacks completos. `x_7_placar_rd2.txt:2`, `x_4_placar.txt:2`. Motivo exato de cada falha executada [nao verificado].
+- **Testes:** nenhuma asserção foi removida na volta 3. A expectativa antiga alterada na obra conserva as provas de filtro, porta e contador. `app/folha/tests/test_retrato_porta_pelo_motivo.py:435-442`. Novos except/fallback no diff: 0.
+- **Deploy:** escritores e formato gravado preservados. Processos antigos podem continuar mostrando os rótulos anteriores até o reload. `app/folha/management/commands/lavrar_retrato_folha.py:77`, `bin/deploy.sh:4-8`.
+
+O placar fornecido registra 21.082 testes e zero vermelhos (`x_5_volta.txt:1`). Não executei testes nem escrevi arquivos. A confirmação independente do hash [nao verificado]. [nao verificado]
+
+**Ressalva da verificação:** ultrapassei o limite de leitura em seis chamadas de comando.
 
 ## 20/12 18:49 · sessao 567c46cd4fc6 · ENTRADA-COM-APETITE · leitura · origem=Code
 
@@ -3424,26 +3461,4 @@ Os “não respondem” conferem, com ressalvas:
 
 O diretório `logs/ESMERIL-DA-FABRICA` está ausente da cópia. Contratos integrais e sobreposição com a volta_a16c estão [nao verificado].
 
-## 20/12 18:24 · sessao 2332dc682444 · - · - · origem=Ronald (tmux)
-
-### Sobreposição — item 3
-
-- A cópia fornecida não contém `logs/ESMERIL-DA-FABRICA/`, nem metadados Git. A leitura do `sha`, do `lanca.sh` e do diff testado pela `volta_a16c` é [nao verificado].
-- O BACKLOG registra os contratos das etapas 3, 4 e 5, mas não enumera seus arquivos. O RELATO informa que sete itens dependem da a13. `app/docs/BACKLOG.md:2985`, `app/docs/RELATO.md:1891`, `app/docs/RELATO.md:1902`.
-- A eventual sobreposição com `bin/trava_teste.sh` ou `bin/tests/test_trava_teste.sh` permanece [nao verificado].
-
-### Histórico — item 5
-
-- O contrato anterior previa histórico de pedido, início, fim, obra, chamador e rc. `app/docs/RELATO-ARQUIVO.md:48147`.
-- Há registro anterior de que `trava_teste.hist` não existia no main. `app/docs/RELATO-ARQUIVO.md:55046`.
-- O histórico está ausente da cópia fornecida. A própria regra de medição manda declarar essa lacuna. Repetição da ultrapassagem de 18:18 [nao verificado]. `app/docs/RELATO.md:12712`.
-
-### Ressalvas sobre as regras vigentes
-
-- A exclusividade da ESMERIL na VM termina com a bateria de selos de host. `app/docs/CORTES.md:862`, `app/docs/LEIS.md:573`.
-- O fallback de lateral à VM prevê entrada atrás da espinha. `app/docs/CORTES.md:638`.
-- A ORDEM VIVA possui precedência de despacho para determinadas obras na primeira vaga de Codex, volta ou pista. `app/docs/CORTES.md:830`.
-- A decisão explícita por ordem de chegada sem ultrapassagem refere-se à PISTA-PESO. `app/docs/RELATO.md:11799`, `app/docs/RELATO.md:11844`.
-- A L-074 determina um run por vez e veredito pelo rc. `app/docs/LEIS.md:103`.
-
-_5876 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5877 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
