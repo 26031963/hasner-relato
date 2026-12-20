@@ -1,7 +1,207 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 15:00** · publicado em **20/12/2026 14:59** (UTC-3)
+> Ultima resposta processada: **20/12/2026 15:02** · publicado em **20/12/2026 15:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 15:02 · sessao a83371d03cc5 · BO-ROTULO-FILA-DO-LAUDO-J1 · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code conferir RED-CERTO, mutantes e suite | onde: app/folha/retrato_folha.py:581
+
+## 1. Entrega
+
+Cura construída sobre a base `acab1f73960a8dedf7ba6fa3489cac026baa9820`, nos quatro arquivos autorizados. Sintaxe e `git diff --check` aprovados. Suite, RED e mutantes [nao verificado].
+
+A linha com múltiplos donos publicados passa a apresentar as contagens por dono e o encaminhamento por data. A gaveta usa a oferta vigente para apresentar a ação. (`app/folha/retrato_folha.py:581–649`).
+
+LEI-AKITA: origem=app/folha/retrato_folha.py:581, testemunha=tarefas_retencao gravada e oferta vigente da gaveta, RED=app/folha/tests/test_dono_cadastral_do_dia.py:420, quem-mais-le=resumo, PDF, raio-X e gaveta, juizes novos=0, padrao=fonte única
+
+## 2. Decisões
+
+| Decisão | Implementação | Evidência |
+|---|---|---|
+| D1 | Contagem compartilhada de datas distintas por dono. | `app/folha/retrato_folha.py:587`, `:612`, `:645` |
+| D2 | Preservação do caminho cadastral, do dono único e da foto legada. | `app/folha/retrato_folha.py:587`, `:602`, `:631`, `:1152` |
+| D3 | Rótulo agregado com os donos e respectivas contagens. | `app/folha/retrato_folha.py:646`, `:683` |
+| D4 | Ação vigente por data, estado informado pelo leitor e resposta no app. Sem oferta fornecida, leitura da ação gravada. | `app/folha/retrato_folha.py:595–608`, `:1214` |
+| D5 | Dono diário, deduplicação do texto e preservação da negativa de acesso. | `app/folha/retrato_folha.py:600`, `:1127`, `:1150–1157` |
+| D6 | Preservação dos rótulos de Hoje e das linhas que entram na folha ou seguem para módulo próprio. | `app/folha/retrato_folha.py:617`, `:643` |
+| D7 | Alterações restritas à apresentação dos dados já carregados. | `app/folha/retrato_folha.py:581–649`, `:1150–1157`, `:1212–1227` |
+| D8 | Uma única expectativa existente alterada. | `app/folha/tests/test_retrato_porta_pelo_motivo.py:439` |
+| D9 | Três testes novos com datas fixas. | `app/folha/tests/test_dono_cadastral_do_dia.py:420`, `:452`, `app/folha/tests/test_retrato_folha_quadros.py:114` |
+
+Na união de linhas parcialmente legadas, a condição nova considera os donos dos registros datados publicados. O caminho cadastral conserva a contagem histórica das partes legadas. Essa interpretação de D1 e D2 está coberta em `app/folha/tests/test_retrato_folha_quadros.py:165–168`.
+
+## 3. RED-CERTO
+
+Os motivos abaixo foram identificados por leitura da BASE. A execução permanece [nao verificado].
+
+| Teste novo | RED esperado na BASE | [nao verificado]
+|---|---|
+| `test_dono_unico_em_dois_dias_e_misto_sem_aviso_nos_quatro_leitores` — `app/folha/tests/test_dono_cadastral_do_dia.py:420` | Depois da inclusão do dia Colab, falta `Admin (2)\nColab (1)` nos leitores e faltam os rótulos diários. |
+| `test_misto_sem_aviso_le_estado_vigente_e_preserva_dono_sem_acesso` — `app/folha/tests/test_dono_cadastral_do_dia.py:452` | O estado da ação negada ou indisponível omite o dono publicado. |
+| `test_misto_com_sem_porta_preserva_legado_e_le_a_mesma_contagem` — `app/folha/tests/test_retrato_folha_quadros.py:114` | A linha publicada conserva o rótulo agregado `Colab`, omitindo Admin e Sem porta. |
+
+O primeiro teste também cobra os quatro leitores antes da inclusão do segundo dono. O terceiro cobra a preservação da foto legada e a dependência dos dois formatadores em relação ao mesmo ajudante. (`app/folha/tests/test_dono_cadastral_do_dia.py:427–429`, `app/folha/tests/test_retrato_folha_quadros.py:120–134`, `:161–168`).
+
+## 4. Os dez testes da volta 1 [nao verificado]
+
+Compatibilidade avaliada por leitura. Resultado da execução [nao verificado].
+
+| Arquivo e linha | Motivo da compatibilidade ou alteração |
+|---|---|
+| `app/folha/tests/test_retrato_porta_pelo_motivo.py:294` | Um dia Admin. Conserva o texto agregado do cartão. |
+| `app/folha/tests/test_retrato_porta_pelo_motivo.py:313` | Dias com o mesmo encaminhamento de vínculo, conforme a fixture em `:197`. |
+| `app/folha/tests/test_retrato_porta_pelo_motivo.py:316` | Um dia com encaminhamento ao editor, conforme `:205`. |
+| `app/folha/tests/test_retrato_porta_pelo_motivo.py:344` | Duas ações distintas do mesmo dono Admin. Conserva a união dos textos dos botões. |
+| `app/folha/tests/test_retrato_porta_pelo_motivo.py:411` | Um dia Admin com encaminhamento à ausência. |
+| `app/folha/tests/test_retrato_porta_pelo_motivo.py:439` | **Alterado** de `Admin` para `Admin (1)\nSem leitura (1)`, conforme D8. |
+| `app/folha/tests/test_os6_botao_do_dia_c3.py:85` | Um dia Admin sem verbo. Conserva `retrato sem verbo por data`. |
+| `app/folha/tests/test_os6_botao_do_dia_c3.py:277` | Uma publicação Admin com cartão e calendário. Conserva o texto agregado. |
+| `app/folha/tests/test_os6_botao_do_dia_c5.py:66` | Um dia Admin cuja oferta desapareceu. Conserva a ausência dos textos das ações indisponíveis. |
+| `app/folha/tests/test_haiku_fora_da_folha.py:604` | A fixture retém um único dia da pessoa, conforme `:423–477`. Conserva as frases do fio nas transições em `:615`, `:619` e `:642`. |
+
+Nenhum dos outros nove apresentou necessidade de alteração por leitura.
+
+## 5. Mutantes propostos
+
+Todos os mutantes estão pendentes de execução pelo Code.
+
+### M1. Condição por qualquer dia publicado [nao verificado]
+
+Em `app/folha/retrato_folha.py:587`:
+
+**Antes**
+
+```python
+if not avisos and len(_datas_por_dono(linha)) <= 1:
+```
+
+**Depois**
+
+```python
+if not avisos and not any(
+    r.get('data') for r in linha.get('tarefas_retencao') or ()
+):
+```
+
+Asserção que deve matar o mutante em `app/folha/tests/test_dono_cadastral_do_dia.py:428`:
+
+```python
+self.assertEqual(self._resumo(resposta)['destrava'], 'Validar no fio')
+```
+
+### M2. Condição nova sempre falsa
+
+Em `app/folha/retrato_folha.py:587`:
+
+**Antes**
+
+```python
+if not avisos and len(_datas_por_dono(linha)) <= 1:
+```
+
+**Depois**
+
+```python
+if not avisos:
+```
+
+A igualdade dos rótulos diários em `app/folha/tests/test_dono_cadastral_do_dia.py:446` deve matar o mutante.
+
+Para o formatador agregado, mutar `app/folha/retrato_folha.py:646`:
+
+**Antes**
+
+```python
+if len(por_dono) > 1:
+```
+
+**Depois**
+
+```python
+if len(por_dono) > 1 and avisos_cadastrais_da_linha(linha):
+```
+
+A expectativa `Admin (2)\nColab (1)` em `app/folha/tests/test_dono_cadastral_do_dia.py:441` deve matar esse mutante.
+
+### M3. Ação gravada em vez da vigente
+
+Em `app/folha/retrato_folha.py:597`:
+
+**Antes**
+
+```python
+texto_das_portas(p for p in portas_visiveis if p.get('data') == data)
+```
+
+**Depois**
+
+```python
+texto_das_portas_gravadas([registro]) or DESTRAVA.get(fio, '')
+```
+
+Asserção que deve matar o mutante em `app/folha/tests/test_dono_cadastral_do_dia.py:479`:
+
+```python
+self.assertNotIn('Validar no fio', self._resumo(resposta)['destrava'])
+```
+
+### M4. Contagem própria no formatador diário
+
+Em `app/folha/retrato_folha.py:587`:
+
+**Antes**
+
+```python
+if not avisos and len(_datas_por_dono(linha)) <= 1:
+```
+
+**Depois**
+
+```python
+nomes = {
+    ROTULO_DO_DIA_SEM_ACAO.get(r.get('fio'))
+    or ROTULO_DO_DONO.get(r.get('dono'), '')
+    for parte in linha.get('linhas_gravadas') or (linha,)
+    for r in parte.get('tarefas_retencao') or ()
+    if r.get('data')
+}
+if not avisos and len(nomes - {''}) <= 1:
+```
+
+Asserção que deve matar o mutante em `app/folha/tests/test_retrato_folha_quadros.py:163`, dentro do controle do ajudante compartilhado:
+
+```python
+self.assertEqual(rf._rotulos_dos_dias_publicados(linha), {})
+```
+
+### M5. Dono repetido
+
+Em `app/folha/retrato_folha.py:600`:
+
+**Antes**
+
+```python
+' · '.join(dict.fromkeys(filter(None, (dono, acao, *estado.split(' · ')))))
+```
+
+**Depois**
+
+```python
+' · '.join(filter(None, (dono, acao, *estado.split(' · '))))
+```
+
+A igualdade em `app/folha/tests/test_retrato_folha_quadros.py:154` deve matar o mutante, pois exige `Sem porta` uma única vez.
+
+## 6. Verificação e pendências
+
+- Sintaxe dos quatro arquivos aprovada mediante `compile()` em memória, com `PYTHONDONTWRITEBYTECODE=1`.
+- `git diff --check` concluído com código zero.
+- Os escritores permanecem na BASE. (`app/folha/portas_retencao.py:367`, `app/folha/retrato_folha.py:1300`, `app/folha/management/commands/lavrar_retrato_folha.py:77`).
+- Algumas janelas iniciais de leitura excederam o limite solicitado de aproximadamente 120 linhas.
+- Execução da suite, comprovação dos REDs, morte dos mutantes, equivalência integral dos HTMLs e efeito sobre os 113 colaboradores da sonda [nao verificado]. [nao verificado]
+
+A certificação da obra cabe ao Code e ao opus verificador.
 
 ## 20/12 15:00 · sessao a614493a15cb · - · - · origem=Ronald (tmux)
 
@@ -2439,12 +2639,4 @@ O RED da exportada incide sobre a cura da cobrança indevida. A lei L-113 contin
 - A quantidade de avisos efetivamente repetidos e as reprovações posteriores à escrita permanecem [nao verificado]. `app/chamados/services/materializacao.py:2210–2288`.
 - A tranca da competência pode ser consultada por `dia_da_pergunta_trancado(colaborador=c,dia=dia)` e a tranca efetiva da pergunta por `dia_da_pergunta_trancado(p)`. `app/chamados/juizes.py:1096–1117`.
 
-## 20/12 14:44 · sessao 9aa8cae09e73 · - · - · origem=Ronald (tmux)
-
-- A trilha `val_perg_disp` associa o ato registrado à pergunta por PK, sem identificar a porta. Inline, lote, detalhe e fio usam a mesma autoridade. Contar por competência atual do fato, com linhas de outros formatos e perguntas sem dia apuradas separadamente. `app/chamados/services/validacao.py:898–913`, `app/chamados/views_cobrar.py:233,291,417`, `app/chamados/views.py:534`, `app/chamados/services/fio.py:891`.
-- `validou_lote_tela` registra as contagens declaradas pelo clique da prévia, sem referências das perguntas. Permite contagem por mês civil do ato. Competência e quantidade real de validações distintas [nao verificado]. `app/chamados/views_cobrar.py:419–421`.
-- Pergunta 25092: consultar `p.estado`, `DecisaoPergunta.composta(p)`, carimbos persistidos e `Batida.pergunta_origem_id`. Para reaproveitamento, usar `_decisao_materializacao_de_fato` e `RAMOS_COM_BATIDA`. `app/chamados/models.py:3703–3723,5150–5163`, `app/ponto/models.py:45–49`, `app/chamados/juizes.py:752–755,807–889`.
-- Consultar tranca K4 pela função `competencia_trancada`, entrega K6 por `competencia_entregue`, veto F6 pela função `janelas.competencia_fechada`, considerando o slot real e dia do turno. `app/ponto/services/fechamento.py:1844–1852`, `app/folha/export.py:668–706`, `app/ponto/janelas.py:87–103`, `app/chamados/juizes.py:346,367`.
-- A cópia não dispõe do repositório Git. Disponibilidade dos símbolos na main e resultados produtivos [nao verificado].
-
-_5696 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5697 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
