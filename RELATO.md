@@ -858,6 +858,14 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 01:21 colhido ENTRADA-DE-OBRA-1112-1620 verif_cl1/r.rc (01:21 rc=0): bloqueia 0, fila 2; triagem dos 2 itens antes do opus final, que espera a inteira_cl1
 - 01:22 colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c10b/r.rc (01:21 rc=0): 14 arquivos de teste, 3 achados de fixture em aberto; junta com a c10a na copia de recorte_c10, sem arquivo em comum
 - 01:25 O50-CELULA-APOS-DESLIGAMENTO: PRE-APROVADO (a), volta_c9 (job 1220001423_cb09caf5) cancelada na fila, superada pela c10; recorte_c10 (controle, RED, RED7, RED10, 44 mutantes) e volta_c10 pedidos, verificador abre em cadeia; ruff pegou 17 erros antes da volta, curados (log logs/O50-CELULA-APOS-DESLIGAMENTO/recorte_c10/ruff.log)
+- 01:27 ENTRADA-DE-OBRA-1112-1620: verif_cl1 com 0 bloqueio e 2 itens de fila, os dois preexistentes (frases dos cortes FOLHA-ESTRATIFICA-1712-1845 e CASO-DE-ORIGEM-1812-0825 ainda fora do CLAUDE.md); viram a fatia seguinte da mesma obra, sobre a cl1
+- 01:27 DESPACHO ENTRADA-DE-OBRA-1112-1620: conferencia da frase da estratificacao -> Codex leitura (logs/ENTRADA-DE-OBRA-1112-1620/confere_estratifica); depois o construtor do texto -> Codex; a do CASO-DE-ORIGEM ja tem conferencia verde
+- 01:28 SELOS-GRAVAM-NA-RAIZ: fecha sem pouso, ja feito na main desde 13/12 pela SELOS-DE-HOST-VERMELHOS-NO-MAIN; os 142 selos da pasta passaram na montagem real da volta_cl1. A candidata 90f709f8a conflita com a main e fica de subsidio
+- 01:28 B3-SOLTA-INSTAVEL: FEITA, 1o efeito medido: o selo passou dentro do teto na volta_cl1 (bateria fechada 19/12 23:39, 142 selos verdes, logs/ENTRADA-DE-OBRA-1112-1620/volta_cl1/volta.porque), com selo e disjuntor iguais aos do pouso 90bcd7bdb
+- 01:29 DESPACHO FILA-LIVRE le_2012_c: dano ocorrido de CDV-D3-SAVE-INTEGRAL (92 pessoas expostas em 90 d) e de VETO-ATO-HUMANO-MOSTRA-E-TRILHA, com a sonda escrita -> Codex leitura; a sessao confere os campos antes de rodar
+- 01:30 colhido ENTRADA-DE-OBRA-1112-1620 confere_estratifica/r.rc (01:29 rc=0): verde; a frase da estratificacao mede impacto, nao certifica calculo; os avais de 18/12 encerraram so aquela obra, a regra geral vale. O corte nao diz o que fazer quando o filtro nao zera: anotado, sem preencher
+- 01:30 PUXADA ENTRADA-DE-OBRA-1112-1620 cl2 (CASO-DE-ORIGEM e FOLHA-ESTRATIFICA no CLAUDE.md, sobre a cl1) -> vaga de construtor do Codex; a sessao regrava claude_md_linhas.ref depois da entrega
+- 01:31 colhido FOLGA-TRABALHADA-RESOLVE volta_ft5/r.rc (01:31 rc=0): volta verde na pista3, 20970 testes, 0 vermelhos (7f0ad1362); os 7 vermelhos da ft3 sairam. Falta o recorte_ft5, e o verif_ft5 abre sozinho
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
@@ -15153,6 +15161,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 01:28:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9353f92e76 (1191 car., na trilha privada)
 
 **20/12 01:25:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:54ae2ee2f1 (5794 car., na trilha privada)
 
