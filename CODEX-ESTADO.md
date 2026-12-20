@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 10:24** · publicado em **20/12/2026 10:24** (UTC-3)
+> Ultima resposta processada: **20/12/2026 10:25** · publicado em **20/12/2026 10:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 10:25 · sessao 73d36323e76d · - · - · origem=Ronald (tmux)
+
+**B5 resolve-se mantendo a nova ação exclusivamente avulsa.** A promessa deve ser “Trabalhou — as batidas valem na ordem”, conforme `app/docs/BACKLOG.md:1159`. O checkbox e o POST coletivo devem excluir a nova correção de folga, inclusive quando `datas` contém apenas uma data. A barra coletiva conserva a promessa de horário da escala. `app/templates/colaboradores/partials/_calendario_grade.html:154-160`, `app/templates/ponto/partials/_veredito_dia.html:33-54`, `app/templates/ponto/partials/_veredito_lote_barra.html:3-13`, `app/ponto/views.py:3523,3564-3573`.
+
+**Contrato do ato:** consumir as autoridades das donas sob suas travas. Alternar exclusivamente os tipos divergentes mediante `flip_tipo`, autor admin, motivo literal do BACKLOG, ação `veredito_flip`. Preservar PK, timestamp, retratadas e intocáveis. Recusar todo ato se uma inversão necessária envolver intocável ou se falhar qualquer escrita. Lavrar pelo fio existente, inclusive quando o par já estiver em ordem. `app/ponto/services/veredito_celula.py:20,174-246,349-401,417-424,480-542`, `app/ponto/services/flip_batida.py:10-61`, `app/docs/BACKLOG.md:1159`.
+
+**Leitor frequentemente esquecido:** `_ofertas_da_competencia_corrente` chama `resolver_dia_oferecido` com apenas data, status e recusa de precedência. O calendário e a porta plural precisam consumir os mesmos fatos sobre natureza e paridade para que o leitor otimizado não divirja. As ofertas preexistentes de outros atos em folgas irregulares devem continuar. `app/colaboradores/services/calendario.py:93-104,178-268`, `app/chamados/services/tarefa_do_dia.py:760-766`, `app/colaboradores/tests/test_e4cal_l1_r8_resolver_pela_lavra.py:8-19,69-102`.
+
+**Encaminhamento ao DP:** o envelope grava recusa crítica com a mensagem, colaborador e data. A porta de Pauta existente permite destinatário DP e ancora no dia ou na competência. Repetição deduplicada e gravado intacto são requisitos do contrato, cuja integração ainda está [nao verificado]. `app/core/respostas.py:145-160`, `app/pautas/services.py:175-212`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:198-222`.
+
+**Arquivos da fatia:** `app/ponto/services/veredito_celula.py`, `app/colaboradores/services/calendario.py`, `app/ponto/views.py`, `app/templates/colaboradores/partials/_calendario_grade.html`, `app/templates/ponto/partials/_veredito_dia.html` e selos. Os caminhos consumidos estão identificados acima. O serviço do Resolver é compartilhado com a jan2/jan3 relatada no anexo x_3. A lista integral de arquivos das donas após pouso está [nao verificado]. Nenhum recorte funcional independente comprovado agora. Um módulo RED novo pode antecipar a prova, condicionado à reserva de nome e à definição das entradas após pouso.
+
+**Mutantes obrigatórios:** contar apenas batidas exibidas, aceitar ímpar, inverter manual/aprovada, contar retratada, alterar horários, inserir batidas em folga, permitir sucesso parcial, dispensar motivo com pergunta aberta, reverter tipos na repetição, permitir POST coletivo direto, desproteger competência vizinha e modificar ramo de trabalho. Provas de controle existentes em `app/ponto/tests/test_veredito_celula.py:52-74,113-125`, `app/ponto/tests/test_veredito_view.py:194-215,250-269`. Respostas da regra fundamentadas em `app/docs/BACKLOG.md:1159`, `app/docs/LEIS.md:60,65,76,124,138`.
+
+Formato da linha LEI-AKITA em `CLAUDE.md:59`, padrão `escritor unico` em `app/docs/GLOSSARIO.md:12`.
+
+## 20/12 10:25 · sessao 1d793215def2 · - · - · origem=Ronald (tmux)
+
+**B3 — natureza do dia.** A grade já consulta `folga_lancada_do_dia`, que distingue folga manual da pessoa e folga de calendário do vínculo. Uma folga válida pode prevalecer mesmo com `CelulaDia.trabalha=True`. O calendário e o Resolver devem consumir a mesma natureza efetiva, preservando A2 e D4. `app/ponto/precedencia.py:46,244-271,416-471`, `app/escala/utils.py:1228-1253`, `app/ponto/status_dia.py:113-158`.
+
+A resposta já está escrita nos testes de ambos os builders, inclusive calendário alheio, folga manual de vínculo antigo e duas candidatas. `app/escala/tests/test_grade_folga_de_calendario_e_do_vinculo.py:10-25,70-104`. O pouso da DIA uniformiza atribuição e entrada do pareador. A equivalência da natureza usada pela oferta e pelo ato continua exigência desta fatia. `app/docs/CORTES.md:778-783,842-845`.
+
+**B4 — universo da paridade.** Consumir `batidas_apuraveis` junto do mapa `dia_das_batidas`, por PK. A marca reclamada pertence ao dia do turno, a sem reclamante recebe o dia civil pelo próprio juiz. `CargaDaJanela` oferece o mapa e os turnos do mesmo histórico e instante. `app/ponto/turnos.py:2992-3054,3105-3114,3341-3361,3380-3383`.
+
+A contagem atual da tela inclui apenas marcas dos turnos. `batidas_do_dia_turno` também restringe seu universo aos turnos. O contrato precisa incluir as apuráveis sem reclamante, contar cada PK uma vez e excluir retratadas pelo filtro oficial. `app/colaboradores/services/calendario.py:357-361,437-440,725-737`, `app/ponto/turnos.py:3416-3444`.
+
+A dona da DIA entrega a autoridade comum de geometria. A mesma paridade na oferta e no clique permanece responsabilidade desta fatia. A validação deve abranger reclamantes, mudança de data e assinatura dos turnos vizinhos, além dos minutos devidos. `app/ponto/turnos.py:3246-3278`, `app/docs/CORTES.md:842-843`.
+
+**Leitores que merecem selo de igualdade.** A oferta avulsa, o atalho da competência corrente, a consulta plural e a tarefa que consome essa consulta. O atalho atual alimenta somente status, data e recusa. `app/colaboradores/services/calendario.py:186-218,221-268,897-901`, `app/chamados/services/tarefa_do_dia.py:758-774`.
+
+**Construção antecipada.** A disjunção completa de arquivos com ambas as donas permanece [nao verificado]. A candidata a peça independente é um teste dedicado novo da fatia. Alterar o Resolver antes de JAN3 concluir conflita com a responsabilidade de atomicidade registrada em x_3. Na cópia atual, uma recusa de flip pode coexistir com outras escritas porque o rollback ocorre somente quando há erros e nenhuma ação. `app/ponto/services/veredito_celula.py:480-487,511-513`.
 
 ## 20/12 10:24 · sessao 17e7c7a5feaa · LOTE-CONHECE-A-IRMA · sonda · origem=Code
 
@@ -1123,82 +1155,4 @@ A igualdade efetiva depende de DIFF de períodos, intervalos, minutos, atraso, i
 
 A L-115 também expõe uma pausa posicional pela função `_borda_posicional`, consumida por `realizado_dos_turnos`. A incidência dessa forma entre os 54 AUSENTE permanece [nao verificado]. `app/ponto/turnos.py:621-682,708-715`.
 
-## 20/12 09:54 · sessao 9f6f3f2724dd · - · - · origem=Ronald (tmux)
-
-## Leitores e efeitos
-
-| Leitor | Tratamento de `l084_pausa` |
-|---|---|
-| Lavra CxR | Aceita a causa, porém elimina os quatro campos de detalhes da pausa pela allowlist atual. Deduplica apenas registros idênticos. `app/ponto/services/cxr_na_lista.py:29-44`, `:79-110`. |
-| Contagem `l084_sem_causa` | É o balde de causas vazias. Acrescentar uma linha explicitamente denominada `l084_pausa` preserva sua contagem. `app/ponto/services/cxr_na_lista.py:119-129`. |
-| C12 | Produz texto de entrada/saída com valores ausentes para uma linha que contém exclusivamente os dados da pausa. Aproveitar os hunks de allowlist e formatação de x_3. `app/escala/services/cadastro_realidade.py:447-466`. |
-| Tela e PDF CxR | Imprimem o detalhe produzido pelo serviço. C12 escolhe a porta de regularização ou cadastro conforme o dono. `app/templates/escala/cadastro_x_realidade.html:31`, `app/escala/services/cadastro_realidade.py:844-848`, `:891-905`, `:1435-1444`. |
-| E6 | Transforma a pertinência do dia à lista em dono CADASTRO no ramo residual. BATIDA, paridade, folga indefinida, ausência de vínculo e fase conservam precedência. `app/ponto/management/commands/e6_oraculo.py:98-110`, `:162-195`. |
-| Espelho | A tradução para pendências de HE exige causa contendo `janela de HE`. A lista de dias acima do teto exige causa exatamente `chegada fora da janela de HE`. A causa proposta passa por ambos os filtros sem gerar pendência. `app/ponto/janela_he.py:356-367`, `app/ponto/services/espelho.py:762-764`, `:1320-1322`. |
-| Retenção | Lê protestos, veredito e lâmpadas da célula, incluindo a isenção L-033 da pausa. `app/folha/export.py:1325-1353`, `:1422-1429`, `:1482-1488`. |
-| Retenção HE | Lê pendências próprias de HE e limite de decisão. A nova causa fica fora por construção do filtro anterior. `app/folha/porta_export.py:181-229`, `app/folha/export.py:1109-1144`. |
-| Sinais | Receivers de batida, ausência e justificativa chamam o cartório após eventos próprios. `app/ponto/signals.py:97-114`, `:167-204`. Não encontrei disparo por publicação CxR `[nao verificado]`. Sinais C13 de par relâmpago leem snapshot próprio. `app/ponto/services/par_relampago_na_lista.py:302-378`. |
-| Vigia de pausa | Consulta a mesma função `nao_retem_pela_pausa` da retenção. `app/folha/services/vigia_pausa.py:48-74`. |
-| Vigia do fio | A presença de novo dia com dono BATIDA/CADASTRO pode mudar o balde de diagnóstico para `fio_do_admin`, mantendo a fonte da lista. `app/escala/services/cadastro_realidade.py:1365-1387`, `app/chamados/services/vigia_fio.py:185-216`, `:252-279`. |
-| Vigia do export | Atualiza retrato HE com pendências da medição e guarda de competência entregue. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:29-60`. |
-| Pauta de discordantes | Um dia já discordante, ativo e sem fio que muda de ESTRUTURA para CADASTRO pode gerar Pauta DP pelo caminho existente. `app/ponto/management/commands/pautas_discordantes.py:72-86`, `:116-134`, `app/ponto/services/pautas_dos_discordantes.py:46-98`, `:147-165`, `:201-213`. |
-
-## Efeito sobre a razão da sobra
-
-`app/escala/utils.py:1028-1058`, `:2231` consulta `cxr_lavrado` para classificar uma sobra. O classificador distingue miolo e sobra de turno fechado. A nova pertinência do dia pode trocar o rótulo externo `PERIODO_ADICIONAL` por `PERIODO_FORA_ESCALA_CADASTRO`. `app/escala/orfa_classe.py:91-119`. Este comportamento por pertinência já é testado em `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:834-862`.
-
-A razão pode chegar à ata em julgamento posterior, ao texto do espelho, PDF e calendário. `app/ponto/services/cartorio.py:807-810`, `app/escala/services/leitor_celula.py:247-275`, `app/ponto/services/espelho.py:775-782`, `app/colaboradores/services/calendario.py:746`, `app/relatorios/pdf_espelho.py:594`, `app/templates/ponto/espelho.html:267`.
-
-O supra-juiz usa a razão no detalhe de um código cujo predicado depende de horas realizadas e existência de órfãs. `app/ponto/supra_juiz.py:565-586`. A razão que alimenta ponta faltante é especificamente `SAIDA_SEM_ENTRADA`, ramo independente da CxR. `app/escala/orfa_classe.py:48-55`. Os marcos faltantes e protestos comandam a emissão de perguntas. `app/ponto/services/cartorio.py:1657`, `:1739-1750`, `:2141-2177`.
-
-A identificação do turno aberto utiliza instante da batida vinculada à sobra. `app/ponto/juiz_dia_aberto.py:12-23`, `app/escala/services/leitor_celula.py:278-327`. Uma alteração exclusiva na razão não muda essa identificação.
-
-A conveniência de distinguir a causa de pausa na classificação de uma sobra externa demanda RED e medição. Aval para mudar o classificador vigente `[nao verificado]`. Excluir globalmente essa causa de `cxr_lavrado` alteraria a leitura do E6.
-
-## Contadores, deduplicação e sonda
-
-- `app/ponto/management/commands/diff_janela_he.py:58-71`, `:130-134` conta a lista inteira com rótulo de dias retirados da janela pela L-084. Serve o filtro de x_3 para `l084_pausa`.
-- `app/ponto/management/commands/diff_reclassificar_partido.py:204-229`, `:315-329` tem o mesmo problema, contando toda a lista como dias que deixaram de gerar pontualidade. A raia omitiu esse consumidor.
-- `app/ponto/services/fechamento.py:120-124` concatena listas das fatias. Dedupe de x_3 por instância precisa de RED de duplicação entre fatias.
-- `app/ponto/services/cxr_na_lista.py:27`, `:47-79` permite `medir(agora=..., competencias=4)`, cobrindo uma janela maior que as duas competências usuais. O comando `app/ponto/management/commands/lavrar_cxr_do_motor.py:23-43` é dry por padrão.
-- `app/ponto/services/cxr_na_lista.py:142-162` grava exclusivamente `MetricaSnapshot` quando chamada a lavra. `app/config/crons.py:1915-1935` posiciona a lavra existente após cartório e vigia pareador, antes do selo export.
-- O medidor inclui batidas de colaboradores desligados através de `_base_manager`, sem filtro de situação. `app/ponto/services/cxr_na_lista.py:68-79`. Desligados não retêm folha. `app/folha/export.py:1376-1407`.
-
-DIFF de frota, imutabilidade efetiva de rubricas, incidência das novas razões, perguntas, retenções e pautas na população x_1 `[nao verificado]`.
-
-## 20/12 09:54 · sessao 3ed2e80d38a6 · - · - · origem=Ronald (tmux)
-
-**Recorte da raia**
-
-- Aproveitar o acusador da pausa, os deltas assinados, a causa `l084_pausa`, a deduplicação por dia e a comparação com todas as pausas declaradas. O aval está em `app/docs/CORTES.md:518`.
-- Adaptar a obtenção dos marcos à autoridade existente `EscalaColaborador.pausas_do_dia` (`app/escala/models.py:1313-1355`) e a cronologia a `cadeia_do_dia` (`app/escala/utils.py:354-364`).
-- Descartar a reconciliação das lâmpadas e órfãs do trecho METADE PAUSA. A guarda vigente atua nos dois ramos e preserva a exceção cumulativa de 90/15 minutos (`app/escala/utils.py:515-521,594-605,669-688`, `app/docs/CORTES.md:672`).
-- Preservar o casador. A autoridade declarada da ocupação é `_match_marcos` (`app/core/juizes.py:222`). A leitura do papel do par já chegou à fonte (`app/escala/utils.py:450-487,617-659`).
-- A alimentação pelo papel da ata já existe no pareador financeiro (`app/ponto/motor_calculo_v2.py:528-554`) e em `turnos_do_colab` (`app/ponto/turnos.py:1905`). Ainda falta em `_turnos_do_juiz` (`app/ponto/motor_calculo_v2.py:970-985`, `app/ponto/turnos.py:1526-1544`). Este trecho pertence à entrada única da DIA.
-- O hunk antigo de atualização das linhas da catraca perdeu validade. Hoje ela compara contagens de ocorrências (`app/core/tests/test_medida_turno_do_par.py:250-257,535-550`).
-
-**RED e respostas**
-
-| Caso | Resposta | Fonte |
-|---|---|---|
-| Ambas as pontas >180 | Acusa, independentemente da ocupação | `CORTES.md:518` |
-| Uma ponta longe ou exatamente 180 | Sem causa nova | `LEIS.md:118`, `motor_calculo_v2.py:2186` |
-| Pausa abaixo do piso | Sem causa nova. A geometria continua pelo casador | `turnos.py:525-549`, `utils.py:453-469` |
-| Meia pausa órfã, par completo pelo juiz | Acusa se ambas distâncias excederem 180 | `CORTES.md:518` |
-| Meia pausa realmente ausente | Segue pergunta legítima, furo exclusivamente de intervalo pagável | `LEIS.md:83` |
-| Dois pares | Verifica ambos contra todas as pausas cadastradas, dedupe da causa por dia | `models.py:1313-1355`, x3 acusador |
-| Meia-noite | Instantes absolutos pela cadeia, dia do turno | `utils.py:331-364` |
-| Célula existente sem marco de pausa | Sem comparando válido, motivo de CADASTRO | `models.py:1344-1355`, `PROMPTS.md:2095` |
-| Desligamento atual | Histórico apurável segue elegível | `turnos.py:2327-2351` |
-| Exportada 09/2026 | Medida em memória, gravado preservado | `LEIS.md:160-161` |
-
-Mutantes do acusador a eliminar incluem trocar AND por OR, usar `>=180`, comparar apenas a primeira pausa declarada, trocar `all` por `any`, usar a data civil ou HH:MM e manter dedupe entre colaboradores. Os controles antigos de ocupação seguem pelos testes `app/escala/tests/test_cirineu_nao_desfaz_o_papel.py:30-70,95-114` e pelo corte `app/docs/CORTES.md:672`. Execução dos RED e DIFF [nao verificado].
-
-**Ordem**
-
-1. INTERVALO pousa sozinha, concentrando a decisão de intervalo em `periodos_do_dia` (`app/docs/CORTES.md:794,845`). A alteração de previsto no builder está registrada em `app/docs/RELATO.md:1704`.
-2. Respeitar ABONO nos arquivos compartilhados antes de alterações concorrentes em turnos/ausência. `app/docs/BACKLOG.md:1372,2326`, `app/escala/utils.py:1274-1313`, `app/ponto/turnos.py:2867-2890`, `app/ponto/services/ausencia.py:1989`. Ordem absoluta entre ABONO e INTERVALO [nao verificado].
-3. DIA resolve entrada única antes dos sítios do motor e integra após INTERVALO (`app/docs/CORTES.md:842-849`).
-4. ATA-PAUSA entra como fatia da DIA se consome a entrada ainda em unificação, conforme a regra expressa `app/docs/CORTES.md:854-855`. O BACKLOG registra ATA interrompida, com DIFF antigo inválido e classe L-084 externa somente registrada em `app/docs/BACKLOG.md:1941`.
-
-_5574 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5576 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

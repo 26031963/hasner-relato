@@ -1265,6 +1265,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 10:20 DECIDIDO (PARADA 5) Q-VIVAS-LEITORES-SEM-JUIZ: sai da lista so o chamado antigo encerrado, sem pergunta viva e sem correcao disponivel; os 216 ainda abertos ficam, porque ainda oferecem resposta; tres predicados existentes, nenhum juiz novo
 - 10:20 PUXADA Q-VIVAS-LEITORES-SEM-JUIZ -> vaga 2
 - 10:20 DESPACHO Q-VIVAS-LEITORES-SEM-JUIZ: construtor_j1 -> Codex | DESPACHO LOTE-CONHECE-A-IRMA: alcance_identidade -> Codex sonda
+- 10:23 colhido FOLGA-TRABALHADA-RESOLVE impacto_run2/r.rc (10:22 rc=0): 70 dias de 40 colaboradores com par fora da ordem e sem decisao humana; a regra ordenada muda minutos em 08 a 12, e nas entregues 08 e 09 ate 6 colaboradores por rubrica (as outras competencias, ate 5); 3 unidades da 08 sem gravado para comparar; passa na ENTRADA-DE-OBRA e vira fatia das donas, sem tocar o gravado entregue
+- 10:23 medida da LOTE-CONHECE-A-IRMA pela identidade completa (sonda direta): 180 perguntas em conflito, 50 de 27 colaboradores so com a irma por perto; 127 sao batida de fora e continuam em conflito
+- 10:23 DESPACHO FOLGA-TRABALHADA-RESOLVE: contrato_ft6 -> Codex leitura
+- 10:24 colhido LOTE-CONHECE-A-IRMA alcance_identidade/r.rc (10:24 rc=0): contrato pronto, 50 perguntas de 27 colaboradores; a escrita consome `dia_do_turno_da_batida`, que a DIA-DA-BATIDA-JUIZ-UNICO esta unificando
+- 10:24 DECIDIDO PELA LEI ENTRADA-E-LACO-POR-CLASSE-1912-1600 (1): LOTE-CONHECE-A-IRMA nao abre construtor agora, vira fatia da DIA-DA-BATIDA-JUIZ-UNICO, com o contrato guardado | contestavel
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
