@@ -1,7 +1,176 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 20:59** · publicado em **19/12/2026 20:59** (UTC-3)
+> Ultima resposta processada: **19/12/2026 21:01** · publicado em **19/12/2026 21:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 21:01 · sessao 4ff9ed04ea65 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 7 | proximo: tratar as pendencias e medir o contador no acervo | onde: bin/placar_code.sh:261
+
+## 1. Autoridade de cada dia
+
+Os três leitores passaram a consultar `vinculos_dos_dias`, que alimenta e chama a juíza registrada em `core/juizes.py:1339`. A geradora da célula prevalece dentro de sua vigência. Geradora fora da vigência devolve `None`. Na ausência de geradora, decide a vigência declarada. `app/escala/alimentacao.py:281-298`, `:362-370`.
+
+Na fixture dos testes novos, a troca ocorre em 22/10/2026. `app/escala/tests/test_leituras_vinculo_do_dia.py:21-29`, `:54-72`.
+
+| Dia | Geradora da célula | Dono |
+|---|---|---|
+| 19/10 | Sem célula | Anterior |
+| 20/10 | Anterior | Anterior |
+| 21/10 | Sem célula | Anterior |
+| 22/10 | Atual | Atual |
+| 23/10 | Sem geração na fixture | Atual |
+| 24/10 | Sem célula | Atual |
+| 25/10 | Atual | Atual |
+
+Fonte da tabela: `app/escala/tests/test_leituras_vinculo_do_dia.py:61-80`, `app/escala/alimentacao.py:281-298`.
+
+**Modal.** Resultado deduzido do código anterior em x_7 e da fixture atual:
+
+| Dia | Antes | Depois |
+|---|---|---|
+| Segunda | Folga | 07:00–15:00 |
+| Terça | 07:00–15:00 | 07:00–15:00 |
+| Quarta | 10:00–18:00 | 07:00–15:00 |
+| Quinta | 10:00–18:00 | 10:00–18:00 |
+| Sexta | AgendaDia 12:15–13:45 | AgendaDia 12:15–13:45 |
+| Sábado e domingo | 10:00–18:00 | 10:00–18:00 |
+
+A célula congelada já protegia a resposta de terça. Os dias sem célula expõem o erro anterior. `app/escala/models.py:1234-1243`, `:1264-1280`, `app/colaboradores/views.py:2382-2399`, `app/escala/tests/test_leituras_vinculo_do_dia.py:93-104`.
+
+No segundo teste, o vínculo anterior termina em 20/10. Quarta, 21/10, fica sem dono e passa de 10:00–18:00 para **sem escala**. Segunda conserva dono, mas passa a responder **sem âncora**, após a alteração para 12x36. `app/escala/tests/test_leituras_vinculo_do_dia.py:106-111`, `app/templates/colaboradores/partials/agenda_modal.html:127-142`.
+
+**Impacto.** Encurtando a vigência anterior até segunda, terça conserva uma geradora que já não cobre o dia e quarta permanece sem dono.
+
+- Antes da cura: furos em 20, 21, 22, 24 e 25/10.
+- Depois da cura: furos em 19, 22, 24 e 25/10.
+- Previsão posterior à troca: 21, 22, 24 e 25/10.
+
+`app/escala/tests/test_leituras_vinculo_do_dia.py:113-120`, `app/escala/services/impacto_troca.py:42-56`, `app/escala/models.py:1241-1243`.
+
+**Contador.** Na fixture da contradição, a versão anterior acusava 12, 13 e 20/10 contra o template atual. A nova acusa somente 14/10, conforme o template da geradora daquele dia. Encerrar também o vínculo atual mantém a contradição de 14/10 visível. `app/escala/tests/test_leituras_vinculo_do_dia.py:61`, `:122-130`, `app/escala/management/commands/celulas_contra_o_template.py:33-48`, x_7.
+
+No caso órfão de 20/10, a contradição anterior passa para `celulas_sem_dono=1`, com `celulas_contra_o_template=0`. `app/escala/tests/test_leituras_vinculo_do_dia.py:132-138`.
+
+Ocorrências individuais dessas classes em produção [nao verificado].
+
+## 2. Impacto, veredito, aviso e histórico
+
+A contagem corrigida entra em `julgar_vinculo`, alcança o aviso do modo direto e a observação do histórico. Também chega à prévia de confirmação pelo chat. A contagem é informativa, sem decisão de veto baseada no número de furos. `app/colaboradores/services/vinculo.py:167-177`, `:380-386`, `app/colaboradores/views.py:478`, `:505`, `app/core/views_ia.py:965-980`.
+
+No exemplo do teste, a frase muda de **5 furos antes -> 4 depois** para **4 furos antes -> 4 depois**. `app/escala/tests/test_leituras_vinculo_do_dia.py:113-120`, `app/escala/services/impacto_troca.py:54`.
+
+**FILA 1 — Âncora herdada pode divergir da escrita. Defeito herdado.**
+
+Contraexemplo: vínculo anterior 12x36 iniciado em 19/10, âncora 19/10. Vínculo ativo do mesmo template iniciado em 22/10, âncora 22/10. Reativar o anterior sem informar âncora é uma atualização admitida pela porta. O impacto herda 22/10, mas o executor preserva 19/10 no objeto reaproveitado. A previsão conta 20, 22 e 24, enquanto a fase reaproveitada prevê 19, 21, 23 e 25. `app/escala/services/impacto_troca.py:37-40`, `app/colaboradores/services/vinculo.py:129-132`, `:148-159`, `:289-313`, `app/escala/utils.py:2273-2280`.
+
+Ocorrência em produção [nao verificado].
+
+**FILA 2 — Derivação paralela do 24x48. Defeito herdado.**
+
+`_previsto_do_template` usa módulo 2 tanto para 12x36 quanto para 24x48. O vínculo usa módulo 3 no 24x48. Com âncora em 19/10 e ausência de batidas, a previsão posterior aponta 19, 21, 23 e 25, enquanto a fase do vínculo aponta 19, 22 e 25. `app/escala/services/propositor.py:103`, `:218-221`, `app/escala/models.py:1439-1445`.
+
+Ocorrência em produção [nao verificado].
+
+**FILA 3 — A frase pode desaparecer do aviso ou do histórico. Defeito herdado.**
+
+- No modo `aceite`, o toast utiliza uma mensagem fixa, descartando `acao_msg`. `app/colaboradores/views.py:478-484`.
+- Um `confirm_txt` de 400 caracteres ocupa toda a observação. A frase do impacto é concatenada depois dele e cortada na gravação. `app/colaboradores/services/vinculo.py:175`, `:381-382`, `app/colaboradores/services/historico_vinculo.py:17`.
+
+Ocorrências em produção [nao verificado].
+
+## 3. Contador e consumidores
+
+O universo passa a incluir todas as células `gerada` com `trabalha=True`, inclusive de colaboradores sem vínculo ativo. O filtro opcional `--desde` permanece. `app/escala/management/commands/celulas_contra_o_template.py:26-48`, `:68-76`.
+
+O consumidor operacional é `bin/placar_code.sh`. Ele espera zero contradições e zero folgas com marcos, ambos fora do TOTAL do Code. `app/config/crons.py:1250-1257`, `bin/placar_code.sh:256-265`.
+
+**FILA 4 — O novo contador de órfãs fica invisível no placar.**
+
+Contraexemplo já construído pelo teste: `celulas_contra_o_template=0` e `celulas_sem_dono=1`. O placar publica somente as contradições e as folgas com marcos. A irregularidade transferida para a nova linha desaparece da observação operacional. `app/escala/tests/test_leituras_vinculo_do_dia.py:132-138`, `bin/placar_code.sh:261-265`.
+
+A existência de órfãs reais no acervo [nao verificado].
+
+**FILA 5 — Custo do universo ampliado.**
+
+O contador materializa a lista de células de trabalho e depois o carregador busca novamente todas as células dos colaboradores entre a menor e a maior data, incluindo folgas e células editadas. Também materializa os pares, os vínculos candidatos e o mapa dos donos. `app/escala/management/commands/celulas_contra_o_template.py:33-37`, `app/escala/alimentacao.py:75-80`, `:150-162`, `:362-370`.
+
+Contraexemplo: um colaborador com duas células de trabalho separadas por centenas de células de outras origens faz o carregador trazer toda a janela intermediária para responder por dois pares.
+
+A chamada do placar utiliza o acervo inteiro, sem `--desde` e sem timeout explícito. O selo de queries mede quantidade de consultas, enquanto o volume de linhas pode crescer nessas mesmas consultas. `bin/placar_code.sh:261`, `app/escala/tests/test_leituras_vinculo_do_dia.py:140-164`.
+
+Tempo, memória e eventual estouro de limite em produção [nao verificado].
+
+## 4. Tupla e modal
+
+A tupla ganhou um sexto elemento, `dono`. O partial foi atualizado para desempacotar os seis elementos. Os testes existentes acessam a posição zero e o comprimento da lista de dias. `app/colaboradores/views.py:2399`, `app/templates/colaboradores/partials/agenda_modal.html:87`, `app/colaboradores/tests/test_agenda_modal.py:62-80`.
+
+O JavaScript abre e fecha pelo identificador `agenda-modal`, navega pela URL e reinsere os scripts. Os botões de editar, enviar para aceite e fechar conservam suas chamadas. `app/templates/colaboradores/vincular.html:175-197`, `app/templates/colaboradores/partials/agenda_modal.html:146-174`, `:188-219`, `:244-274`.
+
+O cabeçalho recebe o rótulo e a indicação do modo da escala ativa. O texto literal `Escala:` desaparece, sem dependência identificada nos consumidores examinados. `app/templates/colaboradores/partials/agenda_modal.html:25-34`, `:158-175`, `app/colaboradores/tests/test_agenda_modal.py:50-80`, x_7.
+
+Execução em navegador [nao verificado].
+
+## 5. RED, mutantes e selos
+
+A fixture congela o relógio, gera pela porta real e afirma geradora, origem e trabalho de cada célula produzida. O encerramento artificial por `update` permite construir os dias sem célula e a órfã. `app/escala/tests/test_leituras_vinculo_do_dia.py:35-80`.
+
+| Teste novo | Porta exercitada | Mordida esperada | [nao verificado]
+|---|---|---|
+| `:93` | Rota do modal | M1 perde o horário anterior |
+| `:106` | Rota do modal | M1 perde o rótulo sem escala |
+| `:113` | Serviço real de impacto | M2 troca a lista de furos |
+| `:122` | Função real do contador | M3 acusa dias coerentes e perde 14/10 |
+| `:132` | Comando de management | M3 perde a conta própria da órfã |
+| `:166` | Impacto e carregador real instrumentado | M2 deixa de realizar a carga em lote |
+| `:169` | Contador e carregador real instrumentado | M3 deixa de realizar a carga em lote |
+
+Referências da tabela: `app/escala/tests/test_leituras_vinculo_do_dia.py:82-170`.
+
+O placar fornecido confirma os nomes esperados:
+
+- Controle: 54 testes verdes. `x_4_placar.txt:1`. [nao verificado]
+- RED: sete testes novos e dois estruturais falham. `x_4_placar.txt:2`. [nao verificado]
+- M1: dois testes do modal falham. `x_4_placar.txt:3`. [nao verificado]
+- M2: dois testes do impacto falham. `x_4_placar.txt:4`. [nao verificado]
+- M3: três testes do contador e dois estruturais falham. `x_4_placar.txt:5`. [nao verificado]
+
+As falhas estruturais de M3 são coerentes com o retorno de `ativa=True` a um sítio CURADO e a retirada da chamada à juíza. `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:44`, `:349-371`.
+
+O motivo exato de cada traceback [nao verificado]. O placar traz somente os nomes das falhas.
+
+**FILA 6 — Falta testemunha de sobreposição e da mensagem completa após troca de vínculo na mesma janela.**
+
+Contraexemplo para o selo: dois vínculos cobrem 20/10, mas a célula declara o anterior. Uma implementação que escolhesse o ativo na sobreposição poderia passar pelos sete testes novos, pois as vigências construídas são disjuntas ou têm lacuna. `app/escala/tests/test_leituras_vinculo_do_dia.py:54-72`, `:107`, `:116`, `:133`.
+
+A implementação entregue respeita a autoridade da geradora. O teste existente do histórico e aviso exerce a porta completa, mas utiliza somente um vínculo anterior. `app/escala/alimentacao.py:281-298`, `app/colaboradores/tests/test_troca_escala_porta.py:36-38`, `:63-75`.
+
+A volta apresentada informa 20.951 testes, zero vermelhos, zero fora da catraca e ruff zero. `x_5_volta.txt:1`. [nao verificado]
+
+## 6. Classes de reprovação e dinheiro
+
+**FILA 7 — Relógio lido em momentos diferentes. Defeito herdado.**
+
+`julgar_vinculo` lê a data para o piso, o impacto lê novamente e o executor possui outra leitura. Contraexemplo: uma solicitação atravessa a meia-noite entre o julgamento do piso e o cálculo dos furos, fazendo a janela ganhar um dia. `app/colaboradores/services/vinculo.py:99`, `:171`, `:224`, `app/escala/services/impacto_troca.py:30-35`.
+
+Ocorrência em produção [nao verificado].
+
+| Classe | Veredito |
+|---|---|
+| Segundo juiz do vínculo do dia | Nenhum novo. Os três leitores delegam à autoridade registrada. `app/escala/alimentacao.py:362-370` |
+| Derivação paralela | Herdada na previsão do 24x48, FILA 2. `app/escala/services/propositor.py:218-221` |
+| Relógio fora da borda | FILA 7. `app/colaboradores/services/vinculo.py:99`, `:171`, `:224` |
+| Selo sem mordida | Mutantes pedidos morreram. Lacuna adicional na FILA 6. `x_4_placar.txt:3-5` |
+| Órfão | Tratado pelo comando, com publicação pendente na FILA 4. `app/escala/management/commands/celulas_contra_o_template.py:40-44`, `:82` |
+| Campo com dois significados | `escala_ativa` representa o cadastro corrente e `dono` representa o dia. `app/colaboradores/views.py:2364-2366`, `:2386-2399` |
+
+**Dinheiro e competência exportada.** A troca continua executando a regeneração e reconciliação pelas portas existentes. O impacto alimenta a frase do aviso e do histórico. A guarda da regeneração continua barrando dias de competências protegidas antes da escrita da célula. Nenhuma alteração desse caminho aparece em x_7. `app/colaboradores/services/vinculo.py:355-386`, `app/ponto/portas/celula.py:248-251`, `:336-346`.
+
+Movimento monetário ou alteração efetiva de competência exportada em produção [nao verificado].
+
+**Conclusão.** As três correções centrais atendem ao brief por inspeção do código e pelos resultados fornecidos em `x_4_placar.txt:1-5`. Nenhum bloqueio novo foi demonstrado. As sete pendências acima ficam em FILA.
+
+Verificação realizada somente por leitura. Validação independente do hash Git e reexecução das provas [nao verificado].
 
 ## 19/12 20:59 · sessao 3c67df12e9b6 · ABONO-LE-O-CATALOGO · verificador · origem=Code
 
@@ -1636,81 +1805,4 @@ Dependencia obrigatoria de algum lancador operacional do transbordo para a VM [n
 
 **Parecer final:** registrar a V2, cumprir o contrato e seguir para o RED. As notas delimitam a implementacao e a prova do PRONTO. (`app/docs/PISTA.md:174-179`; `CLAUDE.md:24-28`; x_1)
 
-## 19/12 20:15 · sessao 881cd8f141ca · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver o aval ao chat para acertar os limites da rota e o PRONTO | onde: bin/suite.sh:606
-
-## DIVERGENCIAS
-
-1. **O PRONTO contraria o proprio OBJETIVO.** Exige fila da VM exclusivamente com bateria de host, embora preserve rotas legitimas para a VM. Uma suite com `REGUA_DB`, copia incompativel ou recorte de pouso poderia reprovar o PRONTO mesmo com a cura funcionando corretamente. `bin/regua.sh` e `bin/pre-push.sh` tambem usam a trava. (x_1; `bin/suite.sh:554-588`, `:824`, `:888`; `bin/regua.sh:165`; `bin/pre-push.sh:142`).
-
-2. **O criterio de menor estimativa nao cobre toda pista cheia.** Uma pista pode estar funcionando, ocupada e sem nenhum recibo valido para estimar a espera. Se ambas estiverem assim, cumprir literalmente o OBJETIVO exige uma regra adicional de escolha, que o PROIBIDO impede. (`bin/suite.sh:518-540`; x_1).
-
-## NOTAS
-
-### 1. Conferencia dos fatos
-
-| Afirmacao | Conferencia |
-|---|---|
-| Linha 606 e limite de 1800 s na 589 | Confere. `bin/suite.sh:589,606`. |
-| 57 rotas para a VM | Confere a contagem de **linhas** em x_2. O motivo inclui pista fora, fila acima do limite e fila sem medida. |
-| 57/258, 22% | Aritmetica correta. X_2 registra 57/413, aproximadamente 13,8%, minutos depois. A medida original de 258 jobs distintos e [nao verificado]. |
-| Trava da PUBLICADOR, 46 min, 52 esperadores | Compativel. X_2 registra `volta_p5` desde 19:23:21, aproximadamente 49 min depois, com 52 esperadores. | [nao verificado]
-| Carga 2 de 8 threads | [nao verificado]. X_2 registra load average 3,57/3,86/5,20. |
-| Espera de 36 a 78 min | [nao verificado]. X_2 mostra dois jobs rodando e cinco na fila, sem essa medida de espera. |
-| PISTA-PESO c8 caiu por VM cheia | Confere com a linha das 16:28 em x_2. |
-| Copia em voo toca somente tres arquivos | X_2 confirma isso em duas worktrees. As outras duas mostram diff parcial de 17 arquivos. A base `90bcd7bdb` e qual copia esta efetivamente em voo ficam [nao verificado]. |
-
-Os 57 registros demonstram a existencia da rota agregada. Quantos foram efetivamente causados por fila cheia permanece [nao verificado]. (`bin/suite.sh:503-547,606`; x_2).
-
-### 2. Leis e cortes
-
-- **ROTA-PISTA3-2811-1625 e DESENHO-SEIS (2):** a proibicao original de alterar estimativa pertencia ao corte da troca de host. A lei posterior 1445 permite esperar com ambas cheias. Ha fundamento para retirar o transbordo por saturacao, mediante o novo aval e a atualizacao da skill no mesmo commit. (`app/docs/PROMPTS.md:3253,3425-3426,3435`; `.claude/skills/suite-e-pistas/SKILL.md:16-18`).
-- **TRES-B e CINCO:** pouso certificado pela propria copia, nenhuma VM para a inteira de pouso e vermelho real rc 1, inclusive Chromium. As tres exigencias continuam obrigatorias. (`app/docs/PROMPTS.md:3453,3462`; `bin/suite.sh:399-408,803-819`).
-- **PISTA-PESO:** o aval e compativel com a admissao por peso e o parallel da certificacao. O pouso B ja contempla estimativa por peso, portanto existe sobreposicao futura em `bin/suite.sh` que precisa ser coordenada. (`app/docs/CORTES.md:801`; `app/docs/BACKLOG.md:2919`).
-- **PECA-E-PISTA:** continuam valendo a retencao da inteira de pre-opus, a retencao de obra nova da fila livre e o cancelamento de volta superada. O aval e uma fatia da obra existente. (`app/docs/PROMPTS.md:3906`; x_1).
-- **ORDEM-VIVA:** PISTA-PESO tem precedencia expressa quando houver passo andavel. A antecipacao da fatia cabe nessa ordem. (`app/docs/CORTES.md:829-830`).
-- **ENTRADA-DE-OBRA e L-117:** a fatia pertence a obra registrada e existe decisao literal do Ronald sobre sua finalidade. (`CLAUDE.md:233-239`; `app/docs/BACKLOG.md:2919`; `app/docs/LEIS.md:140`; x_1).
-- **CONTRATO-DE-INSTRUMENTO:** antes do construtor, exige contrato de cinco linhas, incluindo falha, limite e quem desliga. O contrato completo no RELATO esta [nao verificado]. (`app/docs/PISTA.md:174-179`; `.claude/skills/fila-e-dossie/SKILL.md:36`).
-
-### 3. Comportamento da rota
-
-| Situacao | Comportamento atual de `_rp_estima` |
-|---|---|
-| Ping ou estado falha | Diagnostico de pista fora, retorna 1. `:503-504`. |
-| Estado ilegivel | Retorna 1. `:511`. |
-| Fila sem medida | Retorna 1. `:539`. |
-| Estimativa acima do limite | Calcula o valor e retorna 1. `:544-547`. |
-
-Todos esses retornos sao descartados igualmente pelo chamador em `bin/suite.sh:596`. A escolha inicial e a tentativa da segunda pista precisam reconhecer as causas separadamente. (`bin/suite.sh:596-606,639-654`).
-
-- **`--espera`:** hoje reduz o limite da estimativa quando inferior a 1800 s e e repassado a trava da VM. Retirar simplesmente o corte da estimativa altera o contrato desse argumento. (`bin/suite.sh:185-187,205-206,589-593,888`; `bin/trava_teste.sh:35-38`).
-- **Job aceito:** o cliente possui tres tentativas de coleta e keepalive SSH, sem teto explicito de duracao total do job. O teto no servidor remoto esta [nao verificado]. (`bin/suite.sh:688-735`).
-- **Pouso:** eliminar o transbordo da VM cabe sem alterar sua certificacao. Aplicar tambem ao pouso a espera acima de 1800 s mudaria sua elegibilidade atual, que termina em rc 71 quando falta pista elegivel. (`bin/suite.sh:399-410,589-606,792-819`).
-
-### 4. Selos e chamadores
-
-| Selo | Comportamento fixado |
-|---|---|
-| `bin/tests/test_suite_rota_pista.sh:368-369,654-657` | Filas cheias levam a VM sem pedido na pista. |
-| `bin/tests/test_suite_pista_c16.sh:211-217,303,354` | Fila sem amostra leva a VM. |
-| `bin/tests/test_suite_pista_c16.sh:224-233,304,365-366` | Estimativa de 1800,5 s leva a VM. |
-| `bin/tests/test_suite_rota_pista.sh:692-713,824-827` | ACORDA com ambas cheias sai rc 71, sem pedido e sem VM. |
-| `bin/tests/test_suite_pouso_na_pista.sh:615-630,680-695` | Pouso sem medida ou acima do limite sai rc 71. |
-
-Os tres primeiros fixam diretamente o comportamento objeto da cura. Os dois ultimos exigem compatibilizacao caso a nova espera alcance ACORDA e pouso, preservando a proibicao da VM. [nao verificado]
-
-O chamador operacional direto encontrado e `bin/volta_intermediaria.sh:71-78`, para volta intermediaria, pre-opus e pouso. Ele repassa `VOLTA_ESPERA` e distingue rc 75 de rc 71 (`:89-94`). A dependencia de cada lancador vivo em `logs/` esta [nao verificado].
-
-### 5. PRONTO
-
-**Parcialmente mensuravel.**
-
-- Zero ocorrencias da mensagem e contavel, mas tambem exigiria eliminar o texto agregado atualmente emitido quando ambas as pistas estao fora. (`bin/suite.sh:606`).
-- A contagem por destino deve distinguir linhas de rota de jobs aceitos. A troca de host tambem imprime `ROTA PISTA`. (`bin/suite.sh:644,678`).
-- A espera media efetiva e a composicao historica da fila da trava nao estao demonstradas por x_2. [nao verificado].
-- A janela de duas horas e objetiva. A homologacao deve manter as medicoes proprias da PISTA-PESO exigidas pelo corte original. (`app/docs/CORTES.md:801`; x_1).
-
-**Conclusao:** a retirada do transbordo por saturacao tem amparo na lei existente. O aval precisa decidir a fila sem medida e compatibilizar o PRONTO com as rotas legitimas da VM antes do construtor. (x_1; `app/docs/PROMPTS.md:3426`; `app/docs/PISTA.md:174-179`).
-
-_5254 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5255 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
