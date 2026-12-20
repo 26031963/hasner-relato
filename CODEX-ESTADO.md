@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 07:18** · publicado em **20/12/2026 07:19** (UTC-3)
+> Ultima resposta processada: **20/12/2026 07:23** · publicado em **20/12/2026 07:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 07:23 · sessao a70dee1bc50c · PISTA-PESO · verificador · origem=Code
+
+RESUMO: verde | proximo: gravar conferencia e liberar c11 pelos portoes vigentes | onde: app/docs/PROMPTS.md:4079
+
+**A. Cumprido.** Retira V1 e V2 integralmente, conserva os laudos como subsidio, reserva a ordenacao ao contrato da PISTA-PESO, preserva a precedencia e determina zero construcao por este aval. O alivio segue pela SEM-TRANSBORDO-VM, ainda esperando a cura do selo. (PROMPTS.md:4079, RELATO.md:17,819,828, BACKLOG.md:2923, x_2_registros.md:21)
+
+**B. Fatos.**
+
+- As duas devolucoes vermelhas e as cinco divergencias da V2 conferem. A repeticao de classe justifica encerrar a tentativa. (RELATO.md:17,783,787)
+- O laudo V2 escreve PISTA-42 onde a precedencia vigente nomeia PISTA-PESO. Erro nominal sem efeito na decisao de retirada. (x_2_registros.md:118, CORTES.md:830)
+- As omissoes sao pertinentes. ESMERIL-ANDA segura o pouso e ESMERIL-VOLTA-SOZINHA-V2 rege a bateria de host da VM. (CORTES.md:738,862) [nao verificado]
+- Buscas realizadas, leitura exclusiva do resumo, versao 11.1 e autorizacao das 23:41 [nao verificado].
+
+**C.** Nenhuma ordem retirada permanece operante nos registros fornecidos. A frase residual sobre V3 na linha do topo esta subordinada ao estado RESPONDIDA. As raias preservam a ordem vigente. (RELATO.md:17,779,782,819, BACKLOG.md:8-9,2024). Servidores em producao [nao verificado].
+
+**D.** O brief c11 limita-se ao fechamento das falhas anteriores ao lancamento, liberacao do peso e seguranca da identidade na reversao, com RED e mutantes. Nenhuma ordenacao por classes ou promocao de fila. Cabe no escopo original. (x_2_registros.md:220-224, CORTES.md:801). Os escritores da candidata c11 [nao verificado].
+
+**E.** Nenhuma oposicao ao aval ou ao escopo da c11. A abertura exige o recibo verde pelo escritor existente. Se o verificador anterior tambem bloqueou, aplica-se a comparacao por classe antes da construcao. Essa comparacao [nao verificado]. (bin/disjuntor.py:3395-3397,3575-3584, CORTES.md:856-857, CLAUDE.md:22-25, app/docs/LEIS.md:62, .claude/skills/fila-e-dossie/SKILL.md:34)
+
+perguntas de lei: 0
 
 ## 20/12 07:18 · sessao 58cbd022ffcb · PISTA-PESO · verificador · origem=Code
 
@@ -2250,33 +2271,4 @@ escritores: `app/escala/folgas.py:209-213,564-569`; `app/colaboradores/services/
 
 perguntas de lei: 0 (anexo x_2:97-103).
 
-## 20/12 06:10 · sessao 37a4466ef563 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: verde | proximo: colher perfil_n_vagas e conferir escopo do brief | onde: app/docs/RELATO.md:1118-1153
-
-**A.** Substituída integralmente pela ORDEM-VIVA-1912-1012, em 19/12 às 10:12. Entrou a DIA no PRODUTO. Às 11:54, a MOTOR saiu. A SELOS-LENTOS conservou o topo e a precedência sobre toda vaga andável. (app/docs/BACKLOG.md:8-12,2023-2024)
-
-**B. Conferência dos fatos**
-
-- Saídas corretas: RECALCULO pousada, O317 encerrada às 19:49 e PETREA pousada às 20:07. (app/docs/RELATO.md:11098,11710; app/docs/BACKLOG.md:1813)
-- Marcador, raias, PAREI e precedência conferem. Aplicação às 10:09 registrada. (app/docs/RELATO.md:1483-1493, cópia; app/docs/BACKLOG.md:8-12)
-- A espera c1b pela g1b existia e foi revertida às 10:09. (app/docs/RELATO.md:1436,1483-1485, cópia)
-- B3 já fechada às 01:28. A condição de pouso de qualquer volta está registrada na ESMERIL. O antigo PROXIMO literal [nao verificado]. (app/docs/BACKLOG.md:1197,2992)
-- Restrições da LIMPEZA e REGISTRO preservadas. Cumprimento integral [nao verificado]. (app/docs/BACKLOG.md:2024)
-- A pergunta da PIRAMIDE recebeu resposta às 19:45. EC141 aberta na cópia, situação atual [nao verificado]. (app/docs/RELATO.md:2,395,1901, cópia)
-- Dial 2 preservado. (bin/codex_vagas.conf:1)
-
-As mudanças posteriores preservam a prioridade da SELOS. Entretanto, os 323,5 s medidos hoje deixam sua meta pendente. (app/docs/BACKLOG.md:2024; app/docs/RELATO.md:1118)
-
-**C.** Há remissão desatualizada: a LEITURA-LONGA-V2 cita a precedência da 1012 apontando para a 1005. O conteúdo da precedência é equivalente. (app/docs/CORTES.md:872, anexo)
-
-**D.** A prioridade está autorizada. A abertura imediata do construtor tem condições:
-
-- Perfil e brief ainda pendentes. (.claude/skills/fila-e-dossie/SKILL.md:16-35; app/docs/RELATO.md:1119-1153)
-- O corte das 08:50 autorizou uma volta exclusivamente no selo do censo. A cura de `test_codex_n_vagas.sh` exige fundamento próprio de escopo. (app/docs/CORTES.md:809, cópia; CLAUDE.md:31-32)
-- Rito pétreo, mão única, opus final e APROVA-DIFF continuam exigíveis. (CLAUDE.md:293-307)
-- Recibo da 1012 apresentado com rc=0. Correspondência do hash ao laudo vivo [nao verificado]. (bin/disjuntor.py:3502-3531)
-
-perguntas de lei: 0
-
-_5492 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5493 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
