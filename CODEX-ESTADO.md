@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 04:52** · publicado em **20/12/2026 04:52** (UTC-3)
+> Ultima resposta processada: **20/12/2026 04:54** · publicado em **20/12/2026 04:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 04:54 · sessao 688f6066ffee · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar o caso corrigido, RED-CERTO e mutantes | onde: app/chamados/juizes.py:1664
+
+## D1 — Causa do vermelho
+
+O degrau identificado pela leitura do código é o da célula que absolve. Os valores deduzidos são `cel.veredito='concorde'` e `marcos_pendentes(cel)=[]`, levando ao `return False`. A confirmação desses valores durante a execução permanece [nao verificado]. `app/chamados/juizes.py:1649-1665`.
+
+O caminho que produz esse estado é:
+
+1. A fixture congelava o relógio às 09h locais. O turno das 19h às 07h, com somente a entrada registrada, permanece vivo até as 11h. `app/ponto/tests/test_guarda_f6_dia_julgado.py:96-105`, `app/ponto/turnos.py:1976-1998`.
+2. O nascimento do chamado dispara o julgamento da célula. O cartório recebe `turno_encerrado=False`, o que impede a acusação de furo parcial. `app/chamados/signals.py:233-241`, `app/ponto/services/cartorio.py:1731-1738`, `app/ponto/supra_juiz.py:489-501`.
+3. Sem protesto nem fio vivo, o veredito derivado é `concorde`. A fábrica de produção abstém-se de emitir a pergunta. `app/escala/models.py:1782-1786`, `app/chamados/services/fabrica_da_celula.py:120-121`.
+4. A fixture chamava diretamente `gerar_perguntas_disputa`, que encaminha a pergunta datada à porta de nascimento. Essa porta vincula a célula já julgada, que o C6 lê ao decidir a vitalidade. `app/chamados/services/disputa_emissao.py:469-479`, `app/chamados/models.py:3552-3555,3674-3685`.
+
+## D2 — Cura
+
+Somente o caso da virada passou a usar 12h locais, depois da expiração do turno. Acrescentei a asserção de encerramento pelo juiz existente. O helper recupera a pergunta emitida pelo julgamento e sua disputa real, evitando criar uma segunda disputa. `app/ponto/tests/test_guarda_f6_dia_julgado.py:80-83,243-253`.
+
+## D3 — Asserções
+
+| Asserção | Antes | Depois |
+|---|---:|---:|
+| Turno encerrado | — | 250 |
+| Pergunta datada, destino correto e viva | 83–86 | 88–91 |
+| Chamado vivo | 87 | 92 |
+| Testemunha `bloqueada_competencia` | 251 | 261 |
+| F6 com `data_turno=DIA`, nos dois caminhos | 253, 258 | 263, 268 |
+| Zero materializadas | 256 | 266 |
+| Sem carimbo de materialização | 260 | 270 |
+| Somente a entrada gravada | 261 | 271 |
+
+Todas as linhas da tabela pertencem a `app/ponto/tests/test_guarda_f6_dia_julgado.py`.
+
+Os casos do Resolver conservam o caminho anterior, pelo valor padrão de `pergunta_do_cartorio=False`. Juízes novos = 0. `app/ponto/tests/test_guarda_f6_dia_julgado.py:73-93,328-334`.
+
+## D4 — Produção
+
+O caminho da fábrica contém a guarda esperada contra a emissão sob célula que absolve. O achado deste recorte está na preparação temporal da fixture. Defeito correspondente observado em produção [nao verificado]. `app/chamados/services/fabrica_da_celula.py:120-121`.
+
+## RED-CERTO e mutantes
+
+- **M1 — Restaurar o relógio anterior.** Deve falhar na asserção de turno encerrado. `app/ponto/tests/test_guarda_f6_dia_julgado.py:250`.
+- **M2 — Retirar da F6 a proteção do dia julgado.** Substituir `dias = (data_turno, _dloc)` por `dias = (_dloc,)`. Deve falhar na asserção `bloqueada_competencia`, pois dezembro está aberto e novembro deixa de participar da consulta. `app/ponto/janelas.py:108`, `app/ponto/tests/test_guarda_f6_dia_julgado.py:261`.
+
+Morte efetiva dos mutantes e chegada às asserções finais [nao verificado].
+
+## Prova
+
+Sintaxe conferida com o módulo `py_compile`, executado via `runpy` com a gravação de bytecode interceptada para respeitar o wrapper. Retorno 0. `git diff --check` também retornou 0.
+
+Único arquivo alterado — [test_guarda_f6_dia_julgado.py](app/ponto/tests/test_guarda_f6_dia_julgado.py).
+
+Execução com banco, RED-CERTO, suite e certificação pelo Code e pelo opus [nao verificado]. [nao verificado]
 
 ## 20/12 04:52 · sessao 9e8333b7bbbc · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
@@ -2262,137 +2317,4 @@ Existe precedente local de escrita humana cuja trilha é obrigatória e cuja aus
 
 Nenhuma incidência de produção pôde ser confirmada pelos anexos fornecidos. [nao verificado]
 
-## 20/12 03:52 · sessao a7eb33113ecd · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: achado | proximo: medir a contribuicao real do mensal na latencia da batida | onde: app/ponto/services/fechamento.py:2254
-
-## 1. Ainda acontece?
-
-**Sim. O recálculo mensal continua na pilha do request da batida.** A quantidade atual de consultas e o custo isolado desse recálculo estão [nao verificado]. `app/ponto/services/fechamento.py:2254-2299`
-
-| Etapa | O que acontece hoje | Fonte |
-|---|---|---|
-| API | `/api/ponto/bater/` chama `api_bater_ponto` nas duas configurações da aplicação. | `app/api/urls.py:67`, `app/api/urls_core.py:14` |
-| Request | Verificações, deduplicação, classificação da batida e chamada do escritor único `registrar_batida`. | `app/api/views.py:394-673`, `app/api/views_core.py:648-662` |
-| Escrita | Grava a batida, dispara os signals e reúne os dias afetados para o fechamento. | `app/ponto/registro_batida.py:221-230,267-277` |
-| Signals | Recomposição de turnos, cartório, notificação e reconciliação de chamados. | `app/ponto/signals.py:19-57,129-171,245-276` |
-| `on_commit` | `_rodar` adquire as travas de Empresa e Colaborador, identifica as competências afetadas e chama `recalcular_fechamento_mes`. Em autocommit, executa antes de devolver o controle ao request. | `app/ponto/services/fechamento.py:2254-2299,2323-2343`, `app/docs/BACKLOG.md:822` |
-| Resposta | A API ainda trata disputa, foto, geofence e resolução da cobrança de entrada antes de responder. | `app/api/views.py:737-813` |
-
-**O que já saiu para o outbox:**
-
-- Eventos de célula, rejunção, retratação de chamados, perguntas órfãs, lastro, fábrica de perguntas e HE. O consumidor roda a cada minuto, acompanhado de cron de alarme a cada 15 minutos. `app/chamados/reconciliador.py:1699-1732,1772-1804`, `app/config/crons.py:429-430`
-- A REGEN já possui pedido durável de recálculo mensal, com baixa associada à lavra ou ao veto definitivo. A batida comum continua com seu callback próprio. `app/ponto/portas/celula.py:1516-1545`, `app/chamados/reconciliador.py:1744-1769`, `app/ponto/registro_batida.py:267-277`
-
-## 2. O que entrou depois de 28/10?
-
-| Data | Mudança que afeta a pilha |
-|---|---|
-| 29/10 | INSERT transacional do outbox, juiz do par e isolamento transacional de encerramento de justificativas. `app/ponto/tests/test_selo_chokepoint_escrita.py:163-176` |
-| 30/10 a 07/11 | Guarda de órfãs de intervalo, ordem de travas das perguntas e emissão de eventos pela alteração da pergunta. `app/ponto/tests/test_selo_chokepoint_escrita.py:259-296` |
-| 15 a 22/11 | Carga correta da janela de células, leitura das decisões, releituras sob trava e atomicidade dos encerramentos. `app/ponto/tests/test_selo_chokepoint_escrita.py:196-218,259-282` |
-| 04 a 06/12 | RAZAO-DA-SOBRA reafirma o mensal fresco a cada mudança de batida ou célula. A E4B leva o recálculo da REGEN ao outbox durável. `app/docs/RELATO.md:7636,2140,481` |
-| 18/12 | O317 trata duplicação de lavras do passivo. RECALCULO-APAGA-APROVACAO corrige a perda de aprovação por recálculo concorrente. `app/docs/BACKLOG.md:1813,3366` |
-
-O selo atual estabelece tetos de 254 e 318 consultas para cenários com um e três chamados encerrados. Continua contando somente os **registros** de `on_commit`, cuja execução o `TestCase` não realiza. Portanto, esses tetos não permitem atualizar a medida de 234–258 consultas adicionais de outubro. `app/ponto/tests/test_selo_chokepoint_escrita.py:218,254,301-319,377-401`
-
-A cronologia acima vem dos registros e selos do código. O histórico Git está [nao verificado].
-
-## 3. Já existe medida da latência real?
-
-**Existe. A medição pedida pelo BACKLOG já foi realizada em dezembro.** `app/docs/RELATO.md:9641`
-
-| Indicador | Produção, 10–17/12 |
-|---|---:|
-| POSTs do app com HTTP 200 | 7.197 |
-| p50 | 1,7 s |
-| p95 | 20,9 s |
-| Acima de 5 segundos | 1.627 (23%) |
-| Máximo | 71 s |
-| p95 com 11 ou mais batidas por minuto | 32,6 s |
-
-Fonte de todos os números da tabela: `app/docs/RELATO.md:9641`.
-
-**Instrumentação existente**
-
-- `/app/logs/access-core.log`, do Gunicorn core. O campo `%(L)` registra a duração em segundos decimais, acompanhado de rota, status, `colab` e `cli`. Retenção de sete dias. `app/gunicorn.core.conf.py:40-41,75-96`, `app/core/management/commands/rotacionar_access_log.py:27-32`
-- `abriu_nao_bateu` conta tentativas e recusas, sem extrair duração. `app/ponto/services/abriu_nao_bateu.py:31-36,55-91`
-- `medir_p95_juiz_unico` chama a porta real e publica `p95_ms`, porém dentro de transação desfeita que não executa o callback mensal. `app/ponto/management/commands/medir_p95_juiz_unico.py:67-99`
-- Vigia contínuo específico do p95 da batida [nao verificado].
-
-**A atribuição da lentidão continua pendente.**
-
-- Em produção, foram observadas até oito batidas esperando pela trava de Empresa, com espera máxima de 14,3 s. `app/docs/RELATO.md:9935`
-- Nos 527 POSTs lentos de 15–16/12, o mensal inline era compatível com 100% dos casos, mas também com 77–84% dos rápidos. `app/docs/RELATO.md:10891`
-- A primeira decomposição repetia callbacks indevidamente. Na segunda, somente 22 amostras válidas indicaram cartório com 48% e mensal com 34% do tempo. `app/docs/RELATO.md:10931,10947`
-- A terceira e quarta decomposições sofreram interferência de uma transação mantida pela própria primeira sonda. A conclusão de que a trava consumia 80% do tempo foi invalidada. `app/docs/RELATO.md:10979-10981`
-
-Os logs brutos e uma nova decomposição válida estão [nao verificado].
-
-## 4. Quem veria o mensal velho?
-
-| Leitor | Consequência potencial de adiar o recálculo |
-|---|---|
-| Confirmação da batida e `/api/me/` | Esses retornos usam a batida, os turnos e a próxima marca. `app/api/views_core.py:288-362,789-802` |
-| Espelho do app, admin e cartão PDF | Usam valores de `fechamento_lido`, mas dependem da existência da linha mensal e ainda leem `turnos_abertos` gravado. `app/relatorios/cartao_pela_celula.py:48-70,349-382` |
-| Lista de fechamento e supervisão | Horas, prontidão, turnos e inconsistências podem aparecer defasados. `app/ponto/views.py:1160-1177`, `app/ponto/services/fechamento_lista.py:91-123`, `app/core/views.py:418-429` |
-| Relatórios mensais e CSV | Podem apresentar os números anteriores à batida. `app/relatorios/views.py:76-104,147-174` |
-| Aprovação em lote | Usa valores gravados no crivo e pode aprovar ou trancar o período com a fotografia anterior. `app/ponto/views.py:1296-1324,1384-1393` |
-| Aprovação individual | Já consulta `fechamento_lido`. `app/ponto/views.py:1496-1511,1531-1542` |
-| Exportação | Calcula rubricas em leitura, mas ainda usa `turnos_abertos` gravado no crivo de aprovação. `app/folha/views.py:177-210,234-243`, `app/folha/export.py:945-953` |
-
-A frequência de leitura durante uma eventual defasagem e o dinheiro incorreto efetivamente exportado estão [nao verificado].
-
-### L-030 e escritor único
-
-É possível preservar ambos executando o mensal posteriormente pela mesma porta, desde que a gravação da batida esteja protegida e a entrega do pedido seja recuperável. Hoje a proteção contra falha do recálculo está expressa na porta e no callback. `app/ponto/registro_batida.py:239-251,267-277`, `app/ponto/services/fechamento.py:2285-2299`
-
-A L-030 já consta como **PELA-METADE**, pelas barreiras remanescentes de desligado, férias e colisão de tipo. `app/docs/LEIS.md:78`
-
-**Leis e cortes aplicáveis à eventual defasagem**
-
-- L-030 e L-007 protegem o registro da batida e estabelecem o escritor único. O prazo de atualização do mensal não é definido por elas. `app/docs/LEIS.md:78,65`
-- L-002 exige que os leitores consultem a mesma autoridade. Não estabelece prazo de atualização da projeção. `app/docs/LEIS.md:60`
-- L-092, L-113 e L-121 disciplinam competência exportada, trilha e reconstrução das projeções. Não estabelecem tolerância para a defasagem após uma batida. `app/docs/LEIS.md:127,160,144`
-- FECHAMENTO-ONLINE e RESUMO-UMA-FONTE definem as autoridades de leitura. ESPELHO-ONLINE determina que, mudado o cálculo, muda o número. O corte de 04/12 exige o gravado fresco a cada alteração de batida ou célula. `app/docs/CORTES.md:388,402,726`, `app/docs/PROMPTS.md:3500`
-- O-OUTBOX-CONTRATO-DE-ENTRADA autoriza a emissão transacional de evento de célula e o consumidor a cada minuto. Seu escopo não decide quanto tempo um leitor financeiro pode observar o mensal anterior. `app/docs/CORTES.md:565`
-
-A medida pode prosseguir pelas leis existentes. Uma cura que introduza defasagem observável precisa demonstrar como satisfaz os cortes de frescor citados. `app/docs/LEIS.md:140`, `app/docs/PROMPTS.md:3500`
-
-## 5. Outra obra já cobre isso?
-
-| Obra | Situação |
-|---|---|
-| O-OUTBOX | Pousada. Entrega o mecanismo reaproveitável, com o recálculo inline registrado em obra própria. `app/docs/BACKLOG.md:821-822` |
-| FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | Teve aval para retirar do POST o recálculo por cadastro e feriado. Encerrada sem pouso em 17/12. `app/docs/PROMPTS.md:3697`, `app/docs/BACKLOG.md:2633` |
-| O317 | Tratou duplicação de lavras do passivo. Encerrada em 18/12. `app/docs/BACKLOG.md:1813` |
-| RECALCULO-APAGA-APROVACAO | Pousada em 18/12. Trata concorrência com aprovação. `app/docs/BACKLOG.md:3366` |
-| CHECK-DESEMPENHO-CONSUMIR-EVENTOS-CELULA | Registro de custo do consumidor existente, sem construção. Importa para avaliar a capacidade de receber trabalho adicional. `app/docs/BACKLOG.md:863` |
-
-Nenhuma dessas entregas retirou o mensal da pilha comum da batida. `app/ponto/registro_batida.py:267-277`
-
-## Entrada de obra
-
-1. **JÁ FAZ?** A batida já agenda o mensal, mas a execução continua inline. `app/ponto/services/fechamento.py:2292-2299`
-2. **QUANTO AFETA?** Há 1.627 POSTs lentos medidos. A quantidade de colaboradores distintos e dias atribuíveis especificamente ao mensal permanece [nao verificado]. `app/docs/RELATO.md:9641,10891`
-3. **CABE NA ORIGEM?** O mecanismo observado está no processamento da batida. Uma causa cadastral que explique a lentidão está [nao verificado]. `app/ponto/registro_batida.py:267-277`
-
-## Destino — **medir antes**
-
-**Medida exata que falta**
-
-Repetir a decomposição v4 sem a interferência identificada, chamando `ponto.registro_batida.registrar_batida` e cronometrando a execução única do callback real de `recalcular_por_evento`, inclusive `recalcular_fechamento_mes`, cartório, DiaPago, emissão e espera pelas travas. `app/docs/RELATO.md:10955,10975-10981`, `app/ponto/services/fechamento.py:2254-2299`
-
-- **Universo e recorte:** primeiro as 68 amostras da v4 e seus controles. Depois, os 527 POSTs lentos de 15–16/12 e os rápidos do mesmo período, contando colaboradores e dias distintos. `app/docs/RELATO.md:10891,10979`
-- **Limite que decide:** pelo menos dez colaboradores afetados, conforme ENTRADA-DE-OBRA. Para o custo mensal, usar p95 de 1 segundo como interpretação operacional da escala de segundos que o próprio desenho do fechamento estabeleceu para enfileirar. Quantificar quantos POSTs acima de 5 s cairiam abaixo desse corte retirando o custo mensal efetivamente medido. `CLAUDE.md:233-238`, `app/ponto/services/fechamento.py:2211-2213`, `app/docs/RELATO.md:9641`
-
-**Arquivos candidatos à cura, condicionados ao resultado da medida**
-
-- Emissão e consumo: `app/ponto/registro_batida.py:267`, `app/ponto/portas/celula.py:1525`, `app/chamados/reconciliador.py:1744`.
-- Escritor e proteção financeira: `app/ponto/services/fechamento.py:2219`.
-- Leitores cuja defasagem precisa ser tratada: `app/relatorios/cartao_pela_celula.py:48`, `app/ponto/views.py:1296`, `app/folha/views.py:177`.
-- Selo do custo: `app/ponto/tests/test_selo_chokepoint_escrita.py:301`.
-
-**Padrão:** Transactional Outbox, reaproveitando o escritor único e o consumidor existente. O contrato exige medir o custo antes e depois pelo caminho real da batida e verificar a capacidade para 5.000 colaboradores. `app/docs/GLOSSARIO.md:17`, `app/docs/PLANO-PADROES.md:10,15-22`.
-
-_5426 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5427 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
