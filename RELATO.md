@@ -1568,6 +1568,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 15:21 colhido O50-CELULA-APOS-DESLIGAMENTO verif_c15a/r.rc (15:09 rc=0): bloqueia 3, fila 4 (falta selo da releitura de empresa e situacao no Resolver, veredito_celula.py:372; universo do encaminhamento ao DP, previsto_cego.py:176)
 - 15:21 superado O50-CELULA-APOS-DESLIGAMENTO diff_c15b/r.rc (15:09 rc=3): nao abriu, exigia bloqueia 0 nas quatro partes
 - 15:21 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: laco_c15 -> Codex leitura, com as quatro partes do laudo e o aval literal; entra quando uma das 6 chamadas vivas entregar
+- 15:23 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_m7/r.rc (15:22 rc=0): parou sem gravar nada; a cura pede ajuste de duble em dois testes fora da lista (test_e3_r3_c11_sem_banco.py:231 e test_e3_r3_c6_sem_banco.py:295), conferido nos dois sitios
+- 15:23 PARADA 5 (encaixe tecnico): os dois testes entram na lista, so nos dubles, com toda assercao igual
+- 15:23 PUXADA COMPETENCIA-PAGA-UM-JUIZ -> vaga 2: construtor_m7b -> Codex, mesma base e mesma copia
+- 15:24 recebido aval PIRAMIDE-LOTE-POR-CAMADA-V3-2012-1525 (substitui o V2; literal em logs/AVAIS-2012/piramide_lote_por_camada_v3_2012_1525.txt). DESPACHO PIRAMIDE-DOS-JUIZES: conferencia do aval -> Codex verificador; CORTES e ADR 0004 so mudam com ela verde
+- 15:25 colhido COMPETENCIA-PAGA-UM-JUIZ recorte_m6/r.rc: rc=0 controle verde, RED vermelho e mutantes mortos 15:25:10
+- 15:25 superado COMPETENCIA-PAGA-UM-JUIZ verif_m6/r.rc (15:25 rc=3): nao abriu porque a volta_m6 tem 1 vermelho, a frase da tela, que a m7b cura; o verificador da m7b cobre m6 e m7
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
