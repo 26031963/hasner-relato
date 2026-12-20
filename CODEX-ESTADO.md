@@ -1,7 +1,186 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 11:58** · publicado em **20/12/2026 11:59** (UTC-3)
+> Ultima resposta processada: **20/12/2026 12:05** · publicado em **20/12/2026 12:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 12:05 · sessao 3dddcb6a027b · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: achado 0 | proximo: Code executar RED-CERTO, mutantes e suite, seguido do opus verificador | onde: app/colaboradores/views.py:2750
+
+## PR6 — Cura construída
+
+- **D1–D2.** A preferência passa a ser gravada exclusivamente pelo POST autorizado. A validação consulta `pracas_visiveis` e é compartilhada pela tela e pelos lotes. GET com praça inválida, inclusive na preferência legada, apresenta todas as praças e preserva a preferência armazenada. POST inválido responde 400. A porta permanece fora do censo de recusas, conforme seu critério de inclusão. `app/colaboradores/views.py:2716`, `:2749`, `:2940`; `app/core/tests/test_contrato_recusa_critica.py:83`.
+- **D3–D5.** Removidas a fila, a praça pendente e o parâmetro de consulta auxiliar. A escolha envia imediatamente o POST com CSRF e os filtros atuais. O formulário aguarda a confirmação. Em falha, recupera a praça da lista aplicada e apresenta aviso. Adotei prazo de 15 segundos com `AbortController`. `app/templates/colaboradores/partials/painel_situacional.html:157`, `:187`, `:195`, `:219`.
+- **D6.** As duas portas consomem os filtros do envelope uma vez. A reabertura contextual do modal também funciona pelo marcador de diagnóstico. `app/templates/core/_posicao_volta.html:42`, `:118`; `app/templates/core/dashboard2.html:23`; `app/templates/colaboradores/partials/botao_painel_situacional.html:67`.
+- **D7.** A sentinela transporta a praça efetivamente aplicada, inclusive vazia. `app/colaboradores/views.py:2875`, `:2910`, `:2980`.
+- **D8.** Saúde e Pendências compartilham a montagem da URL do diagnóstico. Corrigidos os três fechamentos excedentes. A alteração adicional em `_ps_linha.html` foi necessária para migrar o segundo consumidor dessa URL. `app/templates/core/_posicao_volta.html:47`; `app/templates/colaboradores/partials/_ps_linha.html:4`; `app/templates/colaboradores/partials/pendencias_disputa.html:10`; `app/templates/colaboradores/partials/painel_situacional.html:361`.
+- **D9.** O destino padrão da regularização é o painel operacional. Seu juiz encaminha ao dashboard quando falta a permissão situacional. `app/colaboradores/views.py:3173`; `app/core/views.py:617`.
+
+### Quem ganha e quem perde o botão
+
+| Situação | Resultado | Fonte |
+|---|---|---|
+| Supervisão, DP e TI sem `is_staff`, com a permissão semeada | Ganham | `app/colaboradores/mixins.py:354` |
+| Supervisão, DP e TI com `is_staff` e a permissão | Conservam | `app/colaboradores/mixins.py:354` |
+| Gestor regional, supervisor de posto e demais usuários staff sem a permissão | Perdem | `app/core/credenciais.py:132` |
+| Usuários de outros setores com autorização individual | Ganham se anteriormente excluídos pelo requisito staff | `app/colaboradores/mixins.py:322` |
+| Superuser | Conserva | `app/colaboradores/mixins.py:326` |
+
+O botão consulta `perms.colaboradores.rbac_ver_painel_situacional`. `app/templates/colaboradores/partials/botao_painel_situacional.html:2`.
+
+Distribuição efetiva dos usuários em produção [nao verificado].
+
+## RED-CERTO — Mutantes
+
+Os sete patches passaram por `git apply --check`, individualmente, sobre a cópia construída. A execução dos testes na base e nos mutantes permanece [nao verificado]. [nao verificado]
+
+### M1 — Transferir a escrita novamente ao GET
+
+**Teste:** `test_post_confirma_praca_e_get_inclusive_da_volta_nao_escreve`. O RED esperado é a alteração da preferência A pela leitura de B. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:67`.
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -2750,6 +2750,7 @@
+     if request.method == 'POST':
+         if f_praca is None:
+             return HttpResponse('Praça inválida.', status=400)
++    if request.method == 'GET' and 'praca_id' in filtros and f_praca is not None:
+         PreferenciaUI.set_pref(request.user, 'situacional_praca', f_praca)
+     f_praca = f_praca or ''
+     f_periodo = filtros.get('periodo', '7d')
+```
+
+### M2 — Eliminar a recusa da praça inválida
+
+**Teste:** `test_praca_invalida_recusada_no_post_e_neutra_nas_leituras`. O RED esperado é a ausência do HTTP 400 e a perda da preferência válida. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:104`.
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -2748,8 +2748,6 @@
+     pracas = pracas_visiveis()
+     f_praca = _praca_situacional(request, filtros, pracas)
+     if request.method == 'POST':
+-        if f_praca is None:
+-            return HttpResponse('Praça inválida.', status=400)
+         PreferenciaUI.set_pref(request.user, 'situacional_praca', f_praca)
+     f_praca = f_praca or ''
+     f_periodo = filtros.get('periodo', '7d')
+```
+
+### M3 — Eliminar a recuperação do select após falha
+
+**Teste:** `test_falha_so_da_gravacao_preserva_praca_aviso_e_busca_ate_confirmar`. O RED esperado é encontrar B no select após a falha da gravação. O cenário também cobre falhas de rede, HTTP, prazo e perda da resposta após a escrita. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:673`.
+
+```diff
+diff --git a/app/templates/colaboradores/partials/painel_situacional.html b/app/templates/colaboradores/partials/painel_situacional.html
+--- a/app/templates/colaboradores/partials/painel_situacional.html
++++ b/app/templates/colaboradores/partials/painel_situacional.html
+@@ -219,7 +219,6 @@
+         if(pedido!==pedidoPainel||!root.isConnected||corpo.hasAttribute('data-ps-carregando')||(!gravar&&e.name==='AbortError'))return;
+         var aviso=root.querySelector('[data-ps-erro]');
+         if(gravar){
+-          qc.elements.praca_id.value=new URLSearchParams(root.dataset.voltaFiltros).get('praca_id');
+           aviso.textContent='Não foi possível confirmar a praça. Tente novamente.';
+         }
+         aviso.hidden=false;
+```
+
+### M4 — Eliminar a identificação da gravação em andamento
+
+**Teste:** `test_fechar_e_reabrir_durante_gravacao_e_depois_da_confirmacao_nas_duas_portas`. O RED esperado é uma leitura concorrente durante a gravação. O cenário abrange também a abertura por envelope com praça A e preferência B. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:699`.
+
+```diff
+diff --git a/app/templates/colaboradores/partials/painel_situacional.html b/app/templates/colaboradores/partials/painel_situacional.html
+--- a/app/templates/colaboradores/partials/painel_situacional.html
++++ b/app/templates/colaboradores/partials/painel_situacional.html
+@@ -184,7 +184,6 @@
+       var opcoes={signal:ctl.signal};
+       if(gravar){
+         guardarFoco();
+-        root.setAttribute('data-ps-gravando','');
+         qc.inert=true;
+         opcoes.method='POST';
+         opcoes.headers={'X-CSRFToken':qc.elements.csrfmiddlewaretoken.value};
+```
+
+### M5 — Omitir a praça aplicada da sentinela [nao verificado]
+
+**Teste:** `test_sentinela_conserva_praca_confirmada_inclusive_todas`. O RED esperado é o lote original consultar a preferência B e devolver um universo diferente do inicial. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:137`.
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -2907,7 +2907,6 @@
+     ultimo venceria: a partir do terceiro lote a tabela repetiria linhas."""
+     qs = filtros.copy()
+     qs.pop('offset', None)
+-    qs['praca_id'] = f_praca
+     return qs.urlencode()
+ 
+ 
+```
+
+### M6 — Retirar o envelope do clique de Pendências
+
+**Teste:** `test_voltar_de_pendencias_reabre_diagnostico_inclusive_fora_da_saude`. O RED esperado é a ausência do recorte e marcador no destino do diagnóstico. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:784`.
+
+```diff
+diff --git a/app/templates/colaboradores/partials/pendencias_disputa.html b/app/templates/colaboradores/partials/pendencias_disputa.html
+--- a/app/templates/colaboradores/partials/pendencias_disputa.html
++++ b/app/templates/colaboradores/partials/pendencias_disputa.html
+@@ -7,7 +7,7 @@
+   <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-top:1px solid #f1f5f9;cursor:pointer;"
+        onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'"
+        data-volta-reabrir="diagnostico-{{ it.colaborador_id }}"
+-       onclick="abrirDiagnosticoSituacional(this,'{{ it.nome|escapejs }}',{{ it.colaborador_id }})">
++       onclick="abrirDrawer('{{ it.nome|escapejs }}', '/colaboradores/colab/{{ it.colaborador_id }}/diagnostico-drawer/')">
+     <span style="color:#0f172a;font-weight:600;">{{ it.nome|truncatechars:42 }}</span>
+     <span style="color:var(--hx-slate-500);white-space:nowrap;">{{ it.dias }}d</span>
+   </div>
+```
+
+### M7 — Restaurar o destino e a autorização anteriores
+
+**Testes:** `test_regularizar_sem_dashboard_de_gestao_e_botao_pela_acao_situacional` e `test_botao_abre_painel_para_usuario_sem_staff_nem_dashboard_de_gestao`. Os REDs esperados são o destino incorreto e a ausência do botão para o usuário autorizado. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:219`; `app/core/tests/test_smoke_clique_painel_situacional_busca.py:743`.
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -3170,7 +3170,7 @@
+         if reg is None:
+             from chamados.services.trilha_reabertura import MENSAGEM_VINCULO_ENCERRADO
+             return recusar(HttpResponseBadRequest, MENSAGEM_VINCULO_ENCERRADO, colab)
+-        return resposta_acao(request, ok=True, volta_padrao=reverse('core:painel_operacional'),
++        return resposta_acao(request, ok=True, volta_padrao=reverse('core:dashboard'),
+                              somente_redirect=True)
+     return render(request, 'colaboradores/partials/_form_regularizar.html', {
+         'colab': colab,
+diff --git a/app/templates/colaboradores/partials/botao_painel_situacional.html b/app/templates/colaboradores/partials/botao_painel_situacional.html
+--- a/app/templates/colaboradores/partials/botao_painel_situacional.html
++++ b/app/templates/colaboradores/partials/botao_painel_situacional.html
+@@ -1,5 +1,5 @@
+ {# S115 — Botao Painel Situacional + Modal Fullscreen #}
+-{% if perms.colaboradores.rbac_ver_painel_situacional %}
++{% if request.user.is_superuser or request.user.is_staff %}
+ <button id="btn-painel-sit" type="button" onclick="abrirPainelSit()" class="hx-stat-fx" style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;cursor:pointer;line-height:1;text-decoration:none;" title="Painel Situacional">
+   &#x1F4CA; Painel Situacional
+ </button>
+```
+
+## Conferência da entrega
+
+- Sintaxe Python conferida por `ast.parse`, rc 0 nos três arquivos Python alterados. `app/colaboradores/views.py:2716`; `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:67`; `app/core/tests/test_smoke_clique_painel_situacional_busca.py:469`.
+- Os quatro testes de recusa da PR5 foram preservados. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:260`.
+- O adaptador do smoke passa a entregar respostas produzidas pelo Django Client conforme o método HTTP observado e reexecuta as operações para conferir a preferência persistida. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:57`, `:545`.
+- `git diff --check` e verificação de aplicabilidade dos sete mutantes retornaram rc 0. Execução da suite, Chromium, REDs e morte dos mutantes [nao verificado]. [nao verificado]
+
+**LEI-AKITA** — origem=app/colaboradores/views.py:2750, testemunha=app/colaboradores/models.py:205, RED=app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:67 e app/core/tests/test_smoke_clique_painel_situacional_busca.py:673, quem-mais-le=app/colaboradores/views.py:2940 e app/templates/core/_posicao_volta.html:118, juizes novos=0, padrao=escritor unico.
 
 ## 20/12 11:58 · sessao 05500e7b43fd · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
 
@@ -1705,94 +1884,4 @@ O RED do push deve observar o transporte real substituído por mock, sem substit
 
 O censo dos chamadores, demais efeitos transacionais e classificações de pós-atomic foi encaminhado ao agente principal. A execução dos contraexemplos permanece [nao verificado].
 
-## 20/12 11:08 · sessao 60cc209fb01d · BO-ROTULO-FILA-DO-LAUDO-J1 · construtor · origem=Code
-
-RESUMO: achado 10 | proximo: Code conferir RED-CERTO e os 10 selos externos | onde: app/folha/retrato_folha.py:581
-
-## Entrega
-
-Cura construída nos três arquivos autorizados. O rótulo diário passa a ler diretamente a publicação de `tarefas_retencao`, independentemente do aviso cadastral. (`app/folha/retrato_folha.py:581`)
-
-### Decisões
-
-| Decisão | Evidência |
-|---|---|
-| D1 | Removida a dependência do aviso cadastral nos dois formatadores. `retrato_folha.py:581` e `:602` |
-| D2 | Guarda de existência de publicação datada. `retrato_folha.py:606` |
-| D3 | Contagem exibida somente com mais de um dono. `retrato_folha.py:626` |
-| D4 | Guarda recebe o estado já respondido pelo leitor. `retrato_folha.py:604`, `:663` e `:1190` |
-| D5 | Dono publicado, portão de acesso e deduplicação. `retrato_folha.py:1108`, `:1123` e `:1200` | [nao verificado]
-| D6 | Diff concentrado nos formatadores e testes. `retrato_folha.py:581` | [nao verificado]
-| D7 | Dez testes externos com expectativas conflitantes identificados abaixo. | [nao verificado]
-| D8 | Cinco testes novos com datas fixas. `test_dono_cadastral_do_dia.py:404`, `:428`, `:441` e `test_retrato_folha_quadros.py:114`, `:146` | [nao verificado]
-
-Os escritores de linhas que entram na folha e de rescisão não publicam registros datados nesses caminhos. (`app/chamados/services/tarefa_do_dia.py:1230`, `app/folha/export.py:984`)
-
-Hoje pode carregar publicação diária sem porta. A guarda recebe o estado determinado por `dono_da_linha`. (`app/folha/retrato_folha.py:511`, `:604`)
-
-Resumo, PDF e raio-X compartilham `desenho_do_led`. A gaveta lê os mesmos formatadores. (`app/folha/views_retrato.py:287`, `:444`, `:536`, `app/colaboradores/views.py:1088`)
-
-## RED-CERTO
-
-Falhas esperadas na base, por leitura. **Execução e certificação pendentes do Code.**
-
-| Teste novo | Motivo esperado do RED | [nao verificado]
-|---|---|
-| `test_dois_donos_publicados_sem_aviso_chegam_ao_resumo_e_a_gaveta` — `test_dono_cadastral_do_dia.py:404` | Rótulo agregado omite um dos donos. |
-| `test_dia_do_colab_sem_aviso_preserva_dono_unico_e_nomeia_a_acao` — `test_dono_cadastral_do_dia.py:428` | O destrava fica com a frase agregada. |
-| `test_dia_publicado_sem_aviso_preserva_dono_quando_porta_negada` — `test_dono_cadastral_do_dia.py:441` | Falta o rótulo datado com dono, ação e negativa. |
-| `test_publicacao_datada_distinge_donos_mas_foto_legada_conserva_o_agregado` — `test_retrato_folha_quadros.py:114` | A união com publicação diária conserva apenas o dono agregado. |
-| `test_hoje_nomeia_o_dia_sem_duplicar_estado_e_conserva_os_rotulos_dos_baldes` — `test_retrato_folha_quadros.py:146` | O destrava de Hoje omite a publicação datada. |
-
-### Mutantes propostos
-
-Todos pendentes de execução.
-
-| Troca literal em `app/folha/retrato_folha.py` | Teste que deve matar |
-|---|---|
-| Em `:585`, reinserir `if not avisos_cadastrais_da_linha(linha): return {}`, com o import correspondente. | `test_dono_cadastral_do_dia.py:428`, `:441` e `test_retrato_folha_quadros.py:146` |
-| Em `:606`, trocar a condição `not any(r.get('data') for r in linha.get('tarefas_retencao') or ())` por `not avisos_cadastrais_da_linha(linha)`, com o import correspondente. | `test_dono_cadastral_do_dia.py:404`, `test_retrato_folha_quadros.py:114` |
-| Em `:606`, apagar a guarda inteira e seu `return rotulo`. | `test_retrato_folha_quadros.py:114` |
-| Em `:626`, trocar `if len(por_dono) > 1:` por `if por_dono:`. | `test_dono_cadastral_do_dia.py:428` |
-| Em `:1123`, trocar `dict.fromkeys(filter(None, (texto, dia['rotulo'])))` por `filter(None, (texto, dia['rotulo']))`. | `test_retrato_folha_quadros.py:146` |
-| Em `:1200`, apagar `partes.append('Sem acesso à tela da ação')`. | `test_dono_cadastral_do_dia.py:441` |
-
-## Censo de testes existentes [nao verificado]
-
-### Expectativas conflitantes fora dos arquivos autorizados
-
-Dez testes identificados por leitura. Vermelho efetivo [nao verificado]. [nao verificado]
-
-| Arquivo em `app/folha/tests/` | Expectativa afetada |
-|---|---|
-| `test_retrato_porta_pelo_motivo.py:294` | Destrava agregado do cartão. |
-| `test_retrato_porta_pelo_motivo.py:313` | Destrava agregado dos vínculos. |
-| `test_retrato_porta_pelo_motivo.py:316` | Destrava agregado do editor. |
-| `test_retrato_porta_pelo_motivo.py:344` | União dos textos agregados do calendário e cartão. |
-| `test_retrato_porta_pelo_motivo.py:411` | Destrava agregado da ausência. |
-| `test_retrato_porta_pelo_motivo.py:439` | Dono somente `Admin` em linha mista com dia sem leitura. |
-| `test_os6_botao_do_dia_c3.py:85` | Estado diário sem verbo, sem o proprietário publicado. | [nao verificado]
-| `test_os6_botao_do_dia_c3.py:277` | Texto agregado do cartão e calendário. |
-| `test_os6_botao_do_dia_c5.py:66` | Ausência do texto da ação publicada quando falta oferta vigente. | [nao verificado]
-| `test_haiku_fora_da_folha.py:604` | Frases agregadas dos fios, incluindo as expectativas em `:615`, `:619` e `:642` do mesmo teste. | [nao verificado]
-
-### Expectativas compatíveis identificadas
-
-- Aviso cadastral, dono único, usuários com diferentes permissões e foto unida — `test_dono_cadastral_do_dia.py:219`, `:305`, `:337`, `:391`, `:464`, `:501`, `:840`, `:1058`, `:1079`, `:1104`, `:1146`.
-- Avisos datados preservados na gaveta — `test_bo_deise_destrava.py:95`, `:145`.
-- Preservação da mensagem de acesso à Central — `test_os6_botao_do_dia_c2.py:352`.
-- Ausência do rótulo indevido do cartão na retenção por ausência — `test_retrato_porta_pelo_motivo.py:236`.
-
-Os testes de texto agregado com fotos legadas foram conferidos em `test_retrato_folha_drawer.py:215`, `test_retrato_folha_dono_sao_tres.py:94` e `test_os6_botao_do_dia_c6.py:123`. [nao verificado]
-
-Nenhuma expectativa de teste existente foi alterada. [nao verificado]
-
-## Verificação
-
-- Sintaxe dos três arquivos aprovada com `compile()` em memória e `PYTHONDONTWRITEBYTECODE=1`.
-- `git diff --check` aprovado.
-- Suite, RED e mutantes [nao verificado], conforme o brief. [nao verificado]
-
-A certificação permanece com o Code e o opus verificador.
-
-_5606 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5607 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
