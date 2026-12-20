@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 23:31** · publicado em **19/12/2026 23:32** (UTC-3)
+> Ultima resposta processada: **19/12/2026 23:35** · publicado em **19/12/2026 23:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 23:35 · sessao 0dfadd2832d7 · ABONO-LE-O-CATALOGO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: liberar a a10 e manter as filas | onde: app/ponto/services/ausencia.py:1667
+
+**1. Bloqueio da a9 curado na origem.** O savepoint abrange a leitura da Pauta, a busca do autor e `escrever`, inclusive a lavra do contador. O `except` está fora. Em autocommit, o espelho confirma os dias aceitos. Sob transação externa, eles ficam disponíveis para o commit do chamador. `app/ponto/services/ausencia.py:1586,1643-1660,1667-1704`, `app/pautas/services.py:175-212`.
+
+**2. Outros erros engolidos.** A criação tem savepoint próprio, a invalidação do fechamento isola suas consultas e a rejeição desfaz o ato se faltar trilha. `app/ponto/services/ausencia.py:499-516,731-750,1743-1773`, `app/ponto/services/fechamento.py:2046-2076`.
+
+**FILA 3 — Signal do cartório sem savepoint na entrada.** Contraexemplo: erro de Postgres na consulta de `CelulaDia` durante o signal de uma ausência passada. `_julgar_dias` engole a exceção, mas o receiver de Ausencia não fornece `usando_savepoint`. Na criação, a leitura seguinte de `_insumo_da_folha` encontra a transação abortada e a porta propaga a falha. `app/ponto/signals.py:97-115,179-188`, `app/ponto/services/cartorio.py:2441-2444`, `app/ponto/services/ausencia.py:731-750`.
+
+| Chamador | Comparação transacional |
+|---|---|
+| Criação | O isolamento por `criar_ausencia` já existia segundo x_8. `app/ponto/services/ausencia.py:499-516` |
+| Cancelamentos DP/admin | Ambos chegam com transação externa. `app/ferias/services.py:668-706` |
+| Remarcação | Transação externa e limpeza da janela anterior. `app/ferias/services.py:723-748` |
+| Cron de status | Transação externa. `app/ferias/services.py:968-973` |
+| Exclusão do período | Transação externa. `app/ferias/services.py:887-894` |
+
+Na chamada avulsa em autocommit, a a9 pode ampliar o alcance do rollback de um erro engolido durante a exclusão de uma ausência fora da janela. Produtor operacional avulso encontrado [nao verificado]. O registro de escritores aponta para `ferias/services.py`. A comparação direta com o código histórico da base da obra está [nao verificado]. `app/ponto/services/ausencia.py:1652-1658`, `app/core/portas.py:494`.
+
+Os outros signals de Ausencia executam o consumidor por `on_commit`. `app/ponto/signals.py:289-323`.
+
+**3. Registro da falha correto.** O `registrar_engolido` da Pauta roda depois do rollback do savepoint. Incrementa contador em memória e escreve no logger, fora da persistência transacional. `app/ponto/services/ausencia.py:1701-1704`, `app/core/observ.py:73-83`.
+
+**4. RED e mutantes.** Os testes passam pela porta real `AgendamentoFerias.save()` e injetam `SELECT 1 / 0` na conexão PostgreSQL. Exigem exatamente uma injeção e SQLSTATE `22012` entregue ao registrador real. A testemunha confere o agendamento, o dia aprovado, o atestado preservado e a Pauta. `app/ponto/tests/test_abono_a4_portas.py:534-596`.
+
+| Prova | Resultado informado |
+|---|---|
+| RED e M1 | R1 e R2 falham, coerentemente com a perda do dia aceito. |
+| M2 | R1 e R2 levantam erro, coerentemente com a saída do savepoint abortado. |
+| M3 | Somente R2 falha, coerentemente com a leitura do autor desprotegida. |
+| Controle | 329 testes verdes. | [nao verificado]
+
+`x_4_placar.txt:1-5`. Os tracebacks e a identificação da asserção exata que matou cada mutante estão [nao verificado].
+
+**5. Relógio e ordem.** Datas fixas, relógio congelado, semente recomposta e cache invalidado por caso. Independência de ordem demonstrada por execução permutada [nao verificado]. `app/ponto/tests/test_abono_a4_portas.py:356-364,534-546`, `app/ponto/tests/semente_tipos_ausencia.py:8-24`.
+
+**6. Filas anteriores mantidas.**
+
+- **FILA 1.** Backfill concorrente pode vincular uma linha após o teste de existência que devolve zero. `app/ponto/services/ausencia.py:1714-1720,1931-1955`.
+- **FILA 2.** A corrida anterior usa férias futuras, sem lavra efetiva das células. `app/ponto/tests/test_abono_a4_portas.py:521-531`, `app/ponto/services/cartorio.py:2438-2442`.
+
+O delta a10 atua na fronteira da Pauta. Os dois cenários permanecem. `app/ponto/services/ausencia.py:1663-1704`.
+
+**7. Classes de reprovação.** Nenhum segundo juiz, segundo escritor, derivação paralela, campo ambíguo ou órfão novo identificado no delta. A ordem das travas continua anterior à chamada da Pauta e os mutantes apresentam o padrão esperado de mortes. `app/ponto/services/ausencia.py:1623,1659-1704`, `x_4_placar.txt:1-5`.
+
+A volta informa 20.938 testes, zero vermelhos, zero fora da catraca e Ruff verde. `x_5_volta.txt:1`. [nao verificado]
 
 ## 19/12 23:31 · sessao d2b7270de40a · BUG-ORFAO-COM-PAR · construtor · origem=Code
 
@@ -2389,206 +2437,4 @@ index 578a56aa8..61c89f4dc 100644
 
 `git diff --check` aprovado. Único arquivo alterado conforme o diff acima. Suite reservada ao Code. [nao verificado]
 
-## 19/12 22:45 · sessao 36485f221c71 · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
-
-RESUMO: bloqueia 4 | proximo: c5 pela opcao A, com preparo das bordas e RED concorrente real | onde: app/ponto/portas/celula.py:273
-
-## 1. A CORRIDA, PORTA A PORTA
-
-**O problema alcança tanto o nascimento quanto a reescrita de células existentes.** O desligamento efetivo e as duas portas precisam concordar sobre a ordem em que esses atos acontecem. `app/colaboradores/services/desligamento.py:154-184`, `app/ponto/portas/celula.py:364-389,1503-1523`
-
-### 1.1. O que o desligamento já faz
-
-O executor imediato e o agendado adquirem a trava do Colaborador, releem o cadastro e efetivam o desligamento. Gravam situação e data, desabilitam o acesso, fecham vínculos ativos e liquidam o atendimento. `app/colaboradores/services/desligamento.py:154-184,224-254`
-
-O fechamento possui quatro limites relevantes.
-
-- Fecha somente vínculos ativos cujo início seja anterior ou igual à demissão. `app/colaboradores/services/vinculo.py:674,692-696,916-927`
-- Recusa vínculos iniciados depois da demissão, conforme L-021. `app/colaboradores/services/vinculo.py:720-727`, `app/docs/LEIS.md:72`
-- Suplementa somente células geradas já existentes, posteriores a **hoje**, no trecho cuja vigência mudou. `app/colaboradores/services/vinculo.py:707-719`, `app/ponto/services/cadastro_futuro.py:23-29,60-74`
-- Quando nenhuma outra escala cobre a data, neutraliza a futura alcançada, retirando o trabalho, os marcos e a geradora, com tratamento do julgamento anterior. `app/ponto/portas/celula.py:326-354,1800-1857`
-
-Portanto, o desligamento pode terminar corretamente pela porta atual e ainda deixar células de dias anteriores a hoje, de hoje ou pertencentes a vínculos recusados. `app/colaboradores/services/vinculo.py:707-727`, `app/ponto/services/cadastro_futuro.py:23`
-
-### 1.2. `gerar_celulas_periodo`
-
-Considere demissão efetiva retroativa ao dia 10, colaborador até então ativo, dia 17 de trabalho e célula ainda ausente. A data retroativa é admitida pelo juiz. `app/colaboradores/services/desligamento.py:57-101`
-
-| Ordem na c3 | Resultado gravado |
-|---|---|
-| Gerador carrega EC e Colaborador ativos. Desligamento fecha EC, consulta as futuras existentes e confirma. Gerador usa a fotografia anterior e cria dia 17. | Célula de trabalho nasce após a efetivação. O suplemento não encontrou a célula ausente. `app/ponto/portas/celula.py:1465-1514`, `app/colaboradores/services/vinculo.py:692-719` |
-| Mesma ordem, mas EC iniciada dia 15. | Desligamento recusa fechar a EC. Gerador cria dia 17 com a fotografia antiga. `app/colaboradores/services/vinculo.py:674,720-727`, `app/ponto/portas/celula.py:1503-1514` |
-| Gerador confirma primeiro. Desligamento fecha EC normalmente e encontra a futura recém-criada. | Célula futura pode ser neutralizada pelo próprio desligamento. `app/ponto/portas/celula.py:326-354` |
-| Gerador confirma primeiro, com dia posterior à demissão já passado, hoje ou pertencente à EC recusada. | A célula pode permanecer como passivo. `app/ponto/services/cadastro_futuro.py:23-29`, `app/colaboradores/services/vinculo.py:707-727` |
-
-Existe ainda a escrita sobre célula passada com DNA nulo. O gerador pode enriquecê-la depois do desligamento, contrariando a preservação do passivo coberto adotada pela O50. `app/ponto/portas/celula.py:1503-1523`
-
-A c4 fecha a primeira e a segunda intercalações ao travar os donos e recarregar colaboradores e vínculos candidatos antes de escrever. `app/ponto/portas/celula.py:1471-1481`
-
-### 1.3. `regenerar_celulas_vinculo`
-
-O regenerador recebe a instância da EC do chamador. Na c3, mesmo quando a cobrança viva fazia adquirir C, a instância de Colaborador permanecia antiga. O cadastro de tipo carrega previamente essas instâncias e chama o regenerador. `app/escala/services/cadastro_tipo.py:334-356`, `app/ponto/portas/celula.py:265-303`, conforme retirada e substituição registradas no anexo x_1.
-
-| Ordem na c3 | Resultado gravado |
-|---|---|
-| Regenerador recebe EC e Colaborador ativos. Desligamento confirma antes do `create`. | Nasce célula posterior à demissão. `app/ponto/portas/celula.py:364-374` |
-| Regenerador carrega célula existente. Desligamento fecha EC e neutraliza a futura. Regenerador escreve pela fotografia antiga. | Pode restaurar trabalho, DNA e geradora que o desligamento retirou. `app/ponto/portas/celula.py:326-354,375-386` |
-| Suplemento futuro trava a CD existente. Desligamento encontra EC fechável e precisa dessa CD. | O desligamento pode esperar pela escrita anterior e neutralizá-la depois. `app/ponto/services/cadastro_futuro.py:30-42,60-74` |
-| Suplemento futuro trava a CD existente. Desligamento recusa a EC ou sequer a enumera por estar inativa. | O desligamento pode confirmar sem disputar aquela CD. O suplemento ainda pode escrever trabalho depois dele. `app/colaboradores/services/vinculo.py:674,720-727,916-927`, `app/ponto/portas/celula.py:375-386` |
-
-**Contraexemplo decisivo para a escolha da obra.** Uma célula futura gerada está de folga por causa de feriado. A exclusão do feriado, pela porta administrativa, dispara o suplemento que pode transformar `trabalha=False` em `True`. Entre a leitura do cadastro e o SAVE, o DP efetiva demissão anterior ao início daquela EC. O desligamento recusa fechá-la. A nova célula de trabalho fica gravada, mesmo sendo reescrita de uma célula existente e sem cobrança viva. `app/core/views_config.py:185-204`, `app/core/signals.py:39-43`, `app/ponto/services/cadastro_futuro.py:89-105`, `app/escala/models.py:1515-1553`, `app/ponto/portas/celula.py:364-386`
-
-A c4 impede a intercalação ao reler o Colaborador sob a mesma trava utilizada pelo desligamento. `app/ponto/portas/celula.py:289-303`
-
-Nas duas portas, se a escrita obtiver C primeiro e confirmar antes do desligamento, o que permanecer depois pertence ao problema do passivo. O corte vigente separa a origem da geração da cura desse passivo. `app/docs/BACKLOG.md:1513`, `app/docs/CORTES.md:610-611`
-
-## 2. RELER SEM TRAVAR
-
-| Intercalação | Uma releitura simples resolve? |
-|---|---|
-| Desligamento confirma antes da releitura. | Sim. A data e o estado efetivo permitem aplicar o veto. `app/ponto/portas/celula.py:140-147` |
-| Desligamento confirma depois da releitura e antes do INSERT. | Não. A decisão já foi tomada pela fotografia anterior. `app/ponto/portas/celula.py:364-374,1503-1514` |
-| Desligamento confirma depois da releitura e antes do UPDATE. | Não. O regenerador pode alterar a célula existente. `app/ponto/portas/celula.py:375-386` |
-| Desligamento recusou EC futura e o suplemento possui trava da CD. | Não. O desligamento pode completar seu ato sem alcançar aquela CD. `app/colaboradores/services/vinculo.py:674,720-727`, `app/ponto/services/cadastro_futuro.py:30-42` |
-| Desligamento ainda está em transação quando ocorre a releitura. | A leitura simples pode receber o estado anterior. A solução existente exige releitura depois da aquisição de C. `app/chamados/models.py:3277-3306`, `app/chamados/services/trava_do_colaborador.py:103-123` |
-
-Os produtores dessas intercalações estão identificados pelas portas reais.
-
-- Gerador diário das 05:50 e desligamento administrativo. `app/config/crons.py:467`, `app/colaboradores/views.py:1563-1578`
-- Regeneração de passado pelo cadastro de tipo. `app/escala/services/cadastro_tipo.py:334-356`
-- Reescrita futura por alteração de feriado, calendário e template. `app/ponto/services/cadastro_futuro.py:45-105`, `app/escala/services/cadastro_tipo.py:362-383`
-
-Reler imediatamente antes de cada SAVE diminuiria a janela da corrida. A intercalação entre a última consulta e a escrita continuaria possível. `app/ponto/portas/celula.py:364-386,1503-1523`
-
-Ocorrências efetivas dessas intercalações em produção, frequência e impacto financeiro [nao verificado].
-
-## 3. ESCOLHA — A. CONTINUAR
-
-### Lei que sustenta
-
-A O50 manda corrigir primeiro o produtor automático. A L-020 identifica as duas portas responsáveis pela célula. O desligamento já utiliza a autoridade canônica de trava do Colaborador. A correção deve fazer essas escritas participarem da mesma serialização. `app/docs/BACKLOG.md:1513`, `app/docs/LEIS.md:71`, `app/chamados/models.py:3239-3249,3301-3306`
-
-A LEI-AKITA 1 sustenta a solução nas portas de escrita. A LEI-AKITA 6 impede deixar para depois defeitos comprovados no caminho atingido. O PRINCÍPIO bloqueia regressões introduzidas pela volta. `CLAUDE.md:11-13,24-25,162-170`
-
-### Lei que tensiona A
-
-MENOS-E-MAIS manda resolver problemas de cadastro na própria origem, com simplicidade. O BACKLOG registra MAPA-TRAVAS como obra estrutural ainda por construir. Transformar a O50 numa revisão geral de todas as travas do sistema excederia seu recorte. `CLAUDE.md:175-179`, `app/docs/BACKLOG.md:2214-2215`
-
-A aplicação proporcional é preparar **todas as bordas atingidas pela nova aquisição de C**, reutilizando a trava existente e conservando o MAPA-TRAVAS para o saldo independente. `CLAUDE.md:162-179`, `app/chamados/models.py:3239-3342`
-
-### Por que B perde
-
-Nenhum dos recortes seguintes protege todos os produtores identificados.
-
-| Redução candidata | Contraexemplo |
-|---|---|
-| Travar somente quando há cobrança viva. | Regeneração de futura existente que vira trabalho. `app/ponto/portas/celula.py:279-303,375-386` |
-| Travar somente no nascimento. | Reescrita repõe trabalho ou altera DNA do passivo. `app/ponto/portas/celula.py:364-386` |
-| Dispensar os suplementos exclusivamente futuros. | Desligamento pode recusar a EC que o suplemento está reescrevendo. `app/colaboradores/services/vinculo.py:720-727`, `app/ponto/services/cadastro_futuro.py:60-74` |
-| Travar somente quem já possui data de demissão. | A corrida começa precisamente no cadastro ainda ativo, sem data de demissão. `app/colaboradores/services/desligamento.py:224-232`, `app/ponto/portas/celula.py:1491-1514` |
-
-Recusas anteriores à escrita, como EC sem vigência declarada, já possuem saída antecipada. Elas continuam sendo uma economia legítima. `app/ponto/portas/celula.py:175-202`
-
-### Por que C perde
-
-Há uma alternativa existente no cadastro, `absorver_vigencias_posteriores`, que poderia participar da futura conclusão do desligamento. A absorção sozinha, porém, deixa o escritor concorrente livre para usar uma EC anteriormente carregada. Além disso, a inativação com fim declarado ainda pode conservar cobertura. `app/colaboradores/services/vinculo.py:816-883`, `app/escala/alimentacao.py:197-226`
-
-Outra possibilidade seria obrigar o desligamento a travar todas as ECs e CDs envolvidas, inclusive recusadas. Ainda seria necessário proteger o nascimento na ausência de CD e estabelecer uma nova ordem entre EC, CD e as travas do atendimento. O mecanismo canônico de C já oferece o ponto comum às duas portas. `app/colaboradores/services/vinculo.py:674-719`, `app/escala/models.py:1994`, `app/chamados/models.py:3239-3342`
-
-**Veredito:** A fecha a corrida com o mecanismo existente. Sua condição de pouso é eliminar as regressões provocadas pela ampliação da trava. `CLAUDE.md:162-179` [nao verificado]
-
-## 4. CONTRATO FECHADO DA c5
-
-### 4.1. Regra da implementação
-
-O preparo nasce no primeiro `atomic` que conserva as travas até a última escrita do ato.
-
-1. Reunir o universo de donos antes da primeira aquisição.
-2. Preparar entregas das empresas, em ordem crescente, quando o ato puder alcançar passado, hoje, rejulgamento ou lavra.
-3. Adquirir C coletivamente, por PK crescente.
-4. Reler os donos e conferir empresa, vínculos e eventual expansão do universo.
-5. Preparar D, Chamado e Pergunta que a cauda poderá escrever, antes de EC/CD.
-6. Executar a escrita pela porta existente.
-
-O mecanismo para esse preparo já está em `app/folha/export.py:599-665`, `app/chamados/models.py:3239-3342`, `app/chamados/services/trava_do_colaborador.py:103-123` e `app/chamados/services/disputa_emissao.py:1050-1120`.
-
-A entrega precisa ser antecipada pela possibilidade de lavra. A fotografia inicial de ausência de cobrança é insuficiente para dispensá-la em atos que alcançam passado ou hoje. A recusa `EntregaNaoTravada` permanece como catraca de ordem inválida. `app/ponto/portas/celula.py:279-301`, `app/folha/export.py:650-665`
-
-Para atos exclusivamente futuros, a preparação ordinária é C e as linhas de atendimento eventualmente atingidas. O processamento mensal por evento possui sua própria serialização após commit. `app/ponto/portas/celula.py:1426-1438`, `app/ponto/services/fechamento.py:2219-2301`
-
-### 4.2. ARQUIVOS de produção
-
-Lista fechada proposta para a construção. Os locais abaixo usam a numeração da cópia c4.
-
-| Arquivo | Alteração |
-|---|---|
-| `app/ponto/portas/celula.py:273-303,1441-1538` | Conservar C e releitura nas duas portas. Consolidar preparo, conferir alcance e cobertura após aquisição. |
-| `app/ponto/services/cadastro_futuro.py:8-42,45-105` | Casa única do preparo coletivo. Preparar donos antes de CD e antes da propagação por feriado. |
-| `app/ponto/management/commands/gerar_celulas.py:303-385` | Conservar lotes com commits próprios. Preparar universo completo de cada lote, inclusive cauda de hoje. |
-| `app/colaboradores/services/vinculo.py:64-75,241,493-515,686-719,782-810,903,961,1046-1052,1090-1109,1206-1222` | Substituir helper local pelo compartilhado. Antecipar preparo nos escritores de EC e conferir seleção sob C. |
-| `app/escala/folgas.py:162-186,362-370,436-480,571-581,636-702` | Preparar donos antes da foto, folga manual, reparentamento e edição coletiva de calendário. |
-| `app/escala/views.py:642-657` | Preparar todas as empresas e donos antes da primeira troca de calendário em lote. |
-| `app/escala/services/cadastro_tipo.py:309-383` | Preparar união dos alcances passado e futuro antes do SAVE do tipo. Propagar falha de preparo ao ato exterior. |
-| `app/escala/signals.py:35-83,87-134,186-207` | Conferir preparo do escritor originário. Impedir continuação parcial diante de falha da nova ordem. |
-| `app/core/views_config.py:40-85,126-148,185-204` | Preparar universo de feriados alterados e de todo o payload da importação antes do primeiro signal. |
-| `app/colaboradores/services/estrutura.py:66-79,98-107` | Preparar coletivamente os donos do posto nos dois escritores de município. |
-| `app/ponto/services/declarar_dia.py:188-209` | Antecipar E antes da aquisição existente de C na declaração de folga. |
-| `app/chamados/services/validacao.py:589-628,756-800` | Preparar E e atendimento antes do plantio que pode declarar folga. |
-| `app/chamados/services/fio.py:870-882` | Antecipar preparo na entrada do fio que chega à validação com C adquirido. |
-| `app/chamados/views_cobrar.py:214-226` | Mesmo preparo na validação inline. |
-| `app/chamados/services/passivo_validado.py:431-449,521-551` | Preparar E antes do plantio e antes de C/D/Chamado/Pergunta. |
-| `app/chamados/management/commands/materializar_passivo_validado.py:99-109` | Preparar universo completo do ensaio que possui atomic exterior. |
-| `app/ponto/portas/regen_exportada.py:186-295` | Preparar a entrega e o dono antes da fotografia e do plano, conservando a autorização e o registro do ato. |
-| `app/chamados/services/acoes_chamado.py:142-155` | Preparar também o atendimento alcançado pela cauda da reversão de snapshot. |
-| `app/colaboradores/management/commands/corrigir_escala_retroativa.py:191-243` | Colocar cadastro, trilha e regeneração no mesmo ato preparado. |
-| `app/ponto/services/diff_frota.py:60-98` | Preparar coletivamente o recorte inteiro antes da comparação com rollback. |
-
-A cauda de cobrança órfã merece atenção específica. Ela pode chegar a `renovar_contexto` depois da escrita de CD. O preparo deve empregar a autoridade existente de aquisição do atendimento, antes dessa escrita. `app/ponto/portas/celula.py:390-408`, `app/ponto/management/commands/gerar_celulas.py:232-265`, `app/chamados/services/contexto.py:101-104`
-
-### 4.3. Destino de cada borda do censo x_2
-
-“Curada aqui” designa o contrato da c5.
-
-| Borda | Destino |
-|---|---|
-| Cron `gerar_celulas` | Curada aqui. Conservar lote ordenado. `app/ponto/management/commands/gerar_celulas.py:367-385` |
-| Resolver dia | Curada aqui pelo preparo existente de C antes do gerador. `app/ponto/services/veredito_celula.py:365-367,514-522` |
-| Cadastro de tipo, wizard e LIMBO | Curada aqui. Preparo coletivo anterior ao SAVE. `app/escala/services/cadastro_tipo.py:309-372` |
-| Cadastro de tipo pelo Admin | Curada aqui. Preparo coletivo do futuro. `app/escala/services/cadastro_tipo.py:376-383` |
-| Passivo validado | Curada aqui. E antes do plantio. `app/chamados/services/passivo_validado.py:431-449` |
-| Ensaio do passivo validado | Curada aqui. Universo integral. `app/chamados/management/commands/materializar_passivo_validado.py:99-109` |
-| Execução de vínculo | Curada aqui. Preparo antes das EC anteriores. `app/colaboradores/services/vinculo.py:241` |
-| Fechamento de vigência | Curada aqui. C coletivo e seleção conferida. `app/colaboradores/services/vinculo.py:686-719` |
-| Reabertura de vigência | Curada aqui. `app/colaboradores/services/vinculo.py:782-810` |
-| Encerramento de vínculo | Curada aqui. Preparo antes do SAVE e signals. `app/colaboradores/services/vinculo.py:903` |
-| Desligamento imediato/agendado | Curada aqui quanto à corrida pela aquisição comum de C. `app/colaboradores/services/desligamento.py:154-184` |
-| Recusa de escala por snapshot | Curada aqui, inclusive cauda do atendimento. `app/colaboradores/services/vinculo.py:1090-1109`, `app/chamados/services/acoes_chamado.py:142-155` |
-| Ajuste automático de escala | Curada aqui pelo fechamento preparado. `app/escala/services/escala_auto_executor.py:101-107` |
-| Desfazer ajuste automático | Curada aqui nos dois ramos. `app/colaboradores/services/vinculo.py:1206-1222` |
-| Troca individual de calendário | Curada aqui. `app/colaboradores/services/vinculo.py:493-515` |
-| Foto mensal | Curada aqui. `app/escala/folgas.py:162-186` |
-| Sincronização individual futura | Curada aqui. `app/escala/folgas.py:678-702` |
-| Calendário em lote | Curada aqui. `app/escala/views.py:642-657` |
-| Edição da definição de calendário | Curada aqui. `app/escala/folgas.py:636-659` |
-| Plano de Folgas individual e lote | Curada aqui pela preparação coletiva existente. `app/escala/views_plano_folgas.py:115-124,134-254` |
-| Declaração de folga | Curada aqui. `app/ponto/services/declarar_dia.py:188-209` |
-| Aceite de folga | Curada aqui. `app/chamados/services/validacao.py:756-800,589-628` |
-| Marca de feriado do posto | Curada aqui pela preparação anterior à EC. `app/colaboradores/services/feriado_do_posto.py:363-374`, `app/colaboradores/services/vinculo.py:961` |
-| Município do posto | Curada aqui. `app/colaboradores/services/estrutura.py:66-79,98-107` |
-| Cadastro, importação e exclusão de feriado | Curada aqui. `app/core/views_config.py:40-85,126-148,185-204` |
-| Reparentamento e folga manual | Curada aqui. `app/escala/folgas.py:362-370,436-480,571-581` |
-| Signals de vigência e âncora | Curada aqui na preparação dos respectivos escritores. `app/escala/signals.py:35-134` |
-| Correção retroativa | Curada aqui. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:191-243` |
-| Ensaio `diff_col900` | Curada aqui. `app/ponto/services/diff_frota.py:60-98` |
-| `curar_residuo_bug115` | Curada aqui pela porta coletiva do gerador. `app/ponto/management/commands/curar_residuo_bug115.py:133-147` |
-| `aplicar_col900` | Curada aqui pelo preparo da regeneração direta. `app/ponto/management/commands/aplicar_col900.py:227-241` |
-| `censo_fase_12x36 --curar` | Curada aqui pelo executor de vínculo. `app/ponto/management/commands/censo_fase_12x36.py:401-434` |
-| `sincronizar_feriado_admin --apply` | Curada aqui, com RED real de confirmação. `app/colaboradores/services/vinculo.py:929-930,961` |
-| Ordem global residual Posto/EC/CD fora das bordas atingidas | Preexistente que vai à fila MAPA-TRAVAS. `app/docs/BACKLOG.md:2214-2215` |
-| Encerramento de EC futura recusada e retirada do passivo | Preexistente que vai às fatias respectivas da O50. `app/docs/BACKLOG.md:1512-1513` |
-
-**Correção do censo x_2:** a alegada falha certa de
-
-[truncado em 20000 de 29440 caracteres]
-
-_5308 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5309 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
