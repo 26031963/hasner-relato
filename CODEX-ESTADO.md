@@ -1,7 +1,411 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 01:34** · publicado em **20/12/2026 01:34** (UTC-3)
+> Ultima resposta processada: **20/12/2026 01:38** · publicado em **20/12/2026 01:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 01:38 · sessao 1e2070c6d599 · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar as duas sondas de leitura | onde: app/colaboradores/services/colaborador.py:160, app/chamados/models.py:1442
+
+## Resultado da ENTRADA-DE-OBRA
+
+| Obra | (1) Já faz? | (2) Quanto afeta? | (3) Cabe na origem? | (4) Depende de juiz em obra viva? |
+|---|---|---|---|---|
+| CDV-D3-SAVE-INTEGRAL | Parcialmente. Desligamento corrigido. Quatro portas ainda integrais. | Dano [nao verificado]. | Sim, na porta de gravação. Requer código. | Nenhuma dependência demonstrada. |
+| VETO-ATO-HUMANO-MOSTRA-E-TRILHA | Parcialmente. Já registra assinatura humana em alguns atos. Falta registrar o veto ultrapassado. | Dano histórico [nao verificado]. | Sim, na porta de reabertura. Requer código. | Nenhuma dependência demonstrada para esse recorte. |
+
+Fundamentos: `app/colaboradores/services/colaborador.py:126-201`, `app/colaboradores/services/desligamento.py:157-230`, `app/chamados/models.py:327-337,1227-1246,1442-1547`.
+
+A pergunta (2) continua pendente para ambas. A abertura de obra depende da medida de dano, conforme `CLAUDE.md:233-238` e `app/docs/CORTES.md:855`.
+
+## 1. CDV-D3-SAVE-INTEGRAL
+
+### 1.a. O que mudou e quais rastros existem
+
+| Porta | Código atual | Rastro |
+|---|---|---|
+| Vincular | Integral | Histórico de posto, omitido quando o anterior e o destino são iguais. `app/colaboradores/views.py:350,377-379` |
+| Transferir | Integral | Histórico com posto de destino. `app/colaboradores/views.py:1496,1515-1529` |
+| Editar | Integral | Sem antes/depois cadastral. `app/colaboradores/views.py:1428-1478` |
+| Reativar | Integral | Histórico de reativação. `app/colaboradores/services/colaborador.py:184-201`, `app/colaboradores/services/desligamento.py:318-339` |
+| Desligar | Campos específicos após releitura sob trava | Histórico e auditoria. `app/colaboradores/services/desligamento.py:157-185,201-205,230,260-266` |
+
+A trava de `salvar_inteiro` protege a situação contra retorno indevido de desligado. As demais colunas continuam vindo da instância carregada anteriormente. `app/colaboradores/services/colaborador.py:55-91,152-161`.
+
+**Rastros disponíveis:**
+
+| Rastro | Escritor | Conteúdo útil |
+|---|---|---|
+| `HistoricoVinculo` | `app/colaboradores/services/historico_vinculo.py:7-27` | Colaborador, posto, motivo, destino e carimbo. |
+| `LogAuditoria` | `app/core/observ.py:95-152`, `app/core/auditoria.py:8-21` | Objeto, ação, antes/depois, autor e carimbo, conforme o chamador. |
+| Carimbos cadastrais | `app/colaboradores/models.py:380-381,415-426` | Criação e última atualização da linha. |
+| Access log | `app/gunicorn.conf.py:48-49`, `app/gunicorn.core.conf.py:40-41`, `app/core/middleware.py:111-162` | Rota, método, status, duração e ator. Retenção configurada de sete dias. `app/core/management/commands/rotacionar_access_log.py:31-32,67-83` |
+
+O `codigo_dominio` tem somente seu valor cadastral corrente. A edição integral não registra sua sucessão de valores nem o instante em que carregou a instância. `app/colaboradores/models.py:311-314`, `app/colaboradores/views.py:1356,1451-1478`.
+
+**Conclusão do dano:** as 92 pessoas do dado fornecido representam exposição. Sobrescritas efetivas, colaboradores prejudicados e dinheiro errado exportado permanecem [nao verificado]. `app/docs/BACKLOG.md:2198`.
+
+### 1.b. Outros escritores do mesmo cadastro
+
+| Escritor | Campos | Evidência |
+|---|---|---|
+| Passe livre | `isento_ponto` | `app/colaboradores/views.py:184` |
+| Vincular/desvincular pelo painel | `posto` | `app/colaboradores/views.py:710,737` |
+| Onboarding individual e coletivo | `onboarding_pendente` | `app/colaboradores/views.py:1670,1692` |
+| Credenciais administrativas | `deve_trocar_senha`, `perfil`, `foto`, `onboarding_completo`, `fcm_token` | `app/core/credenciais.py:57,73,135,165-166` |
+| Login e dashboard | `plataforma_principal`, `atualizado_em` | `app/core/views.py:65-66,167-168` |
+| Troca de senha web | `deve_trocar_senha` | `app/core/views.py:298` |
+| Onboarding web | Flags, foto, carimbos de permissões, termos, telefone, email e confirmações | `app/core/views.py:484,1051,1067-1080,1096-1097,1116-1126` |
+| App | `fcm_token`, `plataforma_principal`, `atualizado_em`, `deve_trocar_senha` | `app/api/views.py:2399,2417,2718-2730,2899`, `app/api/views_core.py:997,1053-1065,1234` |
+| Sinais de batida e aparelho | `onboarding_completo` | `app/colaboradores/signals.py:86-119` |
+| Cadastro de férias | `data_admissao` | `app/ferias/views.py:151-161` |
+| Negativa de notificação | `notificacao_negada_em` | `app/ponto/views.py:1963-1964` |
+| Lançamento INSS | `situacao` | `app/ponto/views.py:2548-2568` |
+| Reversor INSS agendado | `situacao` | `app/ponto/management/commands/reverter_situacao_afastado.py:73`, `app/config/crons.py:489` |
+| Agendamento e efetivação de desligamento | `data_demissao`, `motivo_desligamento`, `situacao` | `app/colaboradores/services/desligamento.py:201,230`, `app/config/crons.py:481` |
+| Limpeza FCM | `fcm_token`, `fcm_removido_em`, `fcm_removido_motivo` | `app/colaboradores/fcm.py:61-62` |
+| Importação Nexti | `telefone`, `email_pessoal` | `app/colaboradores/management/commands/importar_telefones_nexti.py:91-113` |
+| Backfill de plataforma | `plataforma_principal` | `app/colaboradores/management/commands/backfill_plataforma_fossil.py:73` |
+| Normalização de identificadores | `cpf` | `app/colaboradores/management/commands/normalizar_identificadores.py:109` |
+
+O próprio `Colaborador.save` acrescenta os campos de onboarding a algumas gravações parciais. `app/colaboradores/models.py:415-426`.
+
+A gravação de `codigo_dominio` e `matricula_nexti` na admissão pertence à criação de um colaborador. Para cadastro existente, o escritor encontrado é a edição integral. `app/colaboradores/views.py:1298-1334,1452-1461`.
+
+**Pares possíveis de escritores:**
+
+- Edição de código Domínio × vinculação, transferência ou reativação.
+- Edição de cadastro × outra edição de cadastro.
+- Qualquer gravação integral × os escritores parciais da tabela.
+- Agendamento de desligamento × gravação integral que carregou os campos de demissão anteriormente.
+
+A possibilidade decorre de `app/colaboradores/services/colaborador.py:84-91,126-161,184-201`. Ocorrência efetiva desses pares [nao verificado].
+
+### 1.c. Limite do que a sonda consegue provar
+
+Existem antes/depois declarados para:
+
+- Isenção: `app/colaboradores/views.py:191-194`.
+- Perfil: `app/core/credenciais.py:132-148`.
+- Reversão de situação: `app/ponto/management/commands/reverter_situacao_afastado.py:73-80`.
+- Desligamento efetivo: `app/colaboradores/services/desligamento.py:260-266`.
+- Backfill de plataforma: `app/colaboradores/management/commands/backfill_plataforma_fossil.py:72-79`.
+
+Há um defeito adicional na auditoria de plataforma da API. O valor anterior é lido depois que `gravar` já modificou a instância. `app/api/views.py:2729,2749-2751`, `app/api/views_core.py:1064,1084-1086`, `app/colaboradores/services/colaborador.py:134-136`.
+
+A sonda abaixo conta apenas pares de rastros identificáveis e sequências de retorno registradas. As janelas de 1, 5, 30 e 60 segundos são parâmetros exploratórios. A duração da concorrência real permanece [nao verificado]. Mesmo uma sequência A→B→A pode corresponder a dois atos deliberados.
+
+**Campos consultados:**
+
+- `HistoricoVinculo`: `colaborador`, `tipo`, `motivo`, `posto`, `criado_em`. `app/colaboradores/models.py:565-584`.
+- `LogAuditoria`: `modelo`, `objeto_id`, `acao`, `criado_em`, `valor_antes`, `valor_depois`. `app/core/models.py:296-307`.
+- Chaves JSON conforme os escritores acima. Credenciais usam `colaborador_id` dentro de `valor_depois`. `app/core/credenciais.py:58-80,141-148,175-181`.
+
+### Sonda 1 — CDV
+
+Executar a partir de `app/`, no ambiente Django correspondente. No backend multitenant, fornecer `SONDA_SCHEMA` com o schema operacional. A escolha do backend e dos apps por tenant consta em `app/config/settings/saas.py:21-51,83-94`.
+
+```bash
+timeout -k 1s 79s env PYTHONDONTWRITEBYTECODE=1 \
+  PGOPTIONS='-c default_transaction_read_only=on' \
+  python -u - 2>/dev/null <<'PY' || echo 'aviso_interrompida=1'
+import os
+import signal
+import logging
+from collections import defaultdict
+from contextlib import nullcontext
+from datetime import timedelta
+
+class Prazo(BaseException):
+    pass
+
+def parar(*_):
+    raise Prazo()
+
+signal.signal(signal.SIGALRM, parar)
+signal.setitimer(signal.ITIMER_REAL, 74)
+logging.disable(logging.CRITICAL)
+
+def medir():
+    from django.db.models import Q
+    from django.utils import timezone
+    from colaboradores.models import HistoricoVinculo
+    from core.models import LogAuditoria
+
+    fim = timezone.now()
+    inicio = fim - timedelta(days=90)
+    atos = defaultdict(list)
+    postos = defaultdict(list)
+    trans = defaultdict(list)
+
+    hv = HistoricoVinculo.objects.filter(
+        criado_em__gte=inicio, criado_em__lt=fim,
+        tipo='posto',
+        motivo__in=('admissao', 'vinculo', 'desvinculo',
+                    'transferencia', 'desligamento', 'reativacao'),
+    ).order_by('criado_em', 'pk').values_list(
+        'colaborador_id', 'criado_em', 'motivo', 'posto_id'
+    )
+
+    for cid, t, motivo, posto in hv.iterator(chunk_size=500):
+        integral = motivo in ('transferencia', 'reativacao')
+        atos[cid].append((t, integral))
+
+        if motivo in ('admissao', 'vinculo',
+                      'desvinculo', 'transferencia'):
+            destino = None if motivo == 'desvinculo' else posto
+            postos[cid].append((t, destino))
+
+        if motivo == 'reativacao':
+            trans[cid, 'situacao'].append(
+                (t, 'desligado', 'ativo')
+            )
+
+    qs = LogAuditoria.objects.filter(
+        criado_em__gte=inicio, criado_em__lt=fim,
+    ).filter(
+        Q(modelo='Colaborador', acao__in=(
+            'fcm_token_removido', 'notificacao_negada',
+            'plataforma_mudanca', 'plataforma_backfill',
+            'reverter_situacao_afastado'
+        )) |
+        Q(modelo='Colaborador', acao='editar',
+          valor_depois__has_key='isento_ponto') |
+        Q(modelo='Colaborador', acao='editar',
+          valor_depois__has_key='historico_vinculo_id') |
+        Q(modelo='User', acao__in=(
+            'reset_senha_adm', 'alterar_perfil_adm',
+            'reset_onboarding_adm'
+        ), valor_depois__has_key='colaborador_id')
+    ).order_by('criado_em', 'pk').values_list(
+        'modelo', 'objeto_id', 'acao', 'criado_em',
+        'valor_antes', 'valor_depois'
+    )
+
+    chaves = {
+        'plataforma_backfill': ('plataforma_principal', 'plataforma'),
+        'reverter_situacao_afastado': ('situacao', 'situacao'),
+        'alterar_perfil_adm': ('perfil', 'perfil'),
+    }
+
+    for modelo, oid, acao, t, a, b in qs.iterator(chunk_size=500):
+        a = a if isinstance(a, dict) else {}
+        b = b if isinstance(b, dict) else {}
+        cid = b.get('colaborador_id') if modelo == 'User' else oid
+
+        if type(cid) is not int or cid <= 0:
+            continue
+
+        duplicado = (
+            modelo == 'Colaborador' and acao == 'editar'
+            and 'historico_vinculo_id' in b
+        )
+        if not duplicado:
+            atos[cid].append((t, False))
+
+        chave = chaves.get(acao)
+        if acao == 'editar':
+            chave = (
+                ('situacao', 'situacao') if duplicado
+                else ('isento_ponto', 'isento_ponto')
+            )
+
+        if chave:
+            campo, k = chave
+            if k in a and k in b:
+                trans[cid, campo].append((t, a[k], b[k]))
+
+        if acao == 'plataforma_mudanca':
+            # Antes imprestável: interrompe a sequência.
+            trans[cid, 'plataforma_principal'].append(
+                (t, None, None)
+            )
+
+    print('rastros', sum(map(len, atos.values())),
+          'colaboradores', len(atos))
+    print('coleta_completa', 1)
+
+    for segundos in (1, 5, 30, 60):
+        pares = integrais = 0
+        ids = set()
+        ids_int = set()
+
+        for cid, eventos in atos.items():
+            eventos.sort()
+            esquerda = n_int = 0
+
+            for i, (t, integral) in enumerate(eventos):
+                while (
+                    t - eventos[esquerda][0]
+                ).total_seconds() > segundos:
+                    n_int -= eventos[esquerda][1]
+                    esquerda += 1
+
+                n = i - esquerda
+                n2 = n if integral else n_int
+                pares += n
+                integrais += n2
+
+                if n:
+                    ids.add(cid)
+                if n2:
+                    ids_int.add(cid)
+
+                n_int += integral
+
+        print('segundos', segundos,
+              'pares_rastros', pares,
+              'pessoas', len(ids), 'ids', sorted(ids),
+              'pares_com_integral_rastreada', integrais,
+              'pessoas', len(ids_int), 'ids', sorted(ids_int))
+
+        retornos = defaultdict(int)
+        pessoas = defaultdict(set)
+
+        for cid, eventos in postos.items():
+            distintos = []
+            for t, destino in eventos:
+                if not distintos or distintos[-1][1] != destino:
+                    distintos.append((t, destino))
+
+            for (t0, a), (t1, b), (t2, c) in zip(
+                distintos, distintos[1:], distintos[2:]
+            ):
+                if (
+                    a == c and a != b and t0 < t1 < t2
+                    and (t2 - t1).total_seconds() <= segundos
+                ):
+                    retornos['posto'] += 1
+                    pessoas['posto'].add(cid)
+
+        for (cid, campo), eventos in trans.items():
+            eventos.sort(key=lambda x: x[0])
+
+            for (t0, a, b), (t1, c, d) in zip(
+                eventos, eventos[1:]
+            ):
+                if None in (a, b, c, d):
+                    continue
+                if (
+                    a != b and a == d and b == c and t0 < t1
+                    and (t1 - t0).total_seconds() <= segundos
+                ):
+                    retornos[campo] += 1
+                    pessoas[campo].add(cid)
+
+        for campo in (
+            'posto', 'isento_ponto', 'situacao',
+            'perfil', 'plataforma_principal'
+        ):
+            print('segundos', segundos,
+                  'retorno_registrado', campo,
+                  retornos[campo], len(pessoas[campo]),
+                  sorted(pessoas[campo]))
+
+try:
+    modulo = os.environ.setdefault(
+        'DJANGO_SETTINGS_MODULE', 'config.settings.saas'
+    )
+    if modulo in ('config.settings.saas', 'config.settings.prod'):
+        if not os.path.isdir('/app/logs'):
+            raise Prazo()
+
+    import django
+    from django.conf import settings
+    settings.LOGGING_CONFIG = None
+    django.setup()
+
+    from django.db import connection, transaction
+
+    contexto = nullcontext()
+    if hasattr(connection, 'set_schema'):
+        from django_tenants.utils import schema_context
+        contexto = schema_context(os.environ['SONDA_SCHEMA'])
+
+    with contexto, transaction.atomic():
+        with connection.cursor() as cur:
+            cur.execute(
+                'SET TRANSACTION ISOLATION LEVEL '
+                'REPEATABLE READ, READ ONLY'
+            )
+            cur.execute("SET LOCAL statement_timeout = '74000ms'")
+        medir()
+
+    print('completa', 1)
+except BaseException:
+    print('completa', 0, 'aviso_interrompida', 1)
+finally:
+    signal.setitimer(signal.ITIMER_REAL, 0)
+PY
+```
+
+A sequência de posto utiliza três destinos registrados, com `desvinculo` interpretado conforme o escritor que grava `posto=None`. `app/colaboradores/views.py:737-743`. A reativação usa a transição exigida pela porta. `app/colaboradores/services/colaborador.py:195-201`.
+
+A sonda não consegue recuperar a edição cadastral silenciosa nem o eventual retorno silencioso de `codigo_dominio`. Quantidade de sobrescritas efetivas desse campo [nao verificado].
+
+## 2. VETO-ATO-HUMANO-MOSTRA-E-TRILHA
+
+### 2.a. O que mudou em relação ao x_2
+
+A reabertura atual aceita `autor` e `motivo`, produz uma assinatura validada e grava `reabertura_assinada` na auditoria da transição. `app/chamados/models.py:327-337,1468-1478,1492-1493,1547`, `app/chamados/services/trilha_reabertura.py:29-42`.
+
+O veto continua consultado somente na guarda da reabertura automática. A assinatura permite a passagem humana, porém não contém o dia e o motivo do veto ultrapassado. `app/chamados/models.py:1442-1445,1492-1498,1547`.
+
+| Rastro humano | O que permite identificar |
+|---|---|
+| `estado_chamado`, via `admin`, encerrado→vivo | Transição humana. `app/chamados/models.py:143-164,231,499-503` |
+| `estado_chamado`, `reabertura_assinada` | Autor e motivo da reabertura assinada. `app/chamados/models.py:327-337,1547` |
+| `reabrir_por_competencia_reaberta` | Reabertura da competência que retornou sucesso. `app/chamados/services/competencia_trancada.py:51,294-301` |
+| Desarquivamento | Pode ser apenas levantamento do véu. `app/chamados/views_arquivar.py:77-101`, `app/chamados/services/arquivo.py:121-138,194-212` |
+| Reabertura administrativa de disputa | A nota pode existir mesmo sem transição bem-sucedida do chamado. `app/chamados/services/acoes_disputa.py:275-293` |
+
+O usuário gravado na auditoria, isoladamente, é insuficiente para classificar uma reabertura como humana, pois o escritor também recupera o ator da requisição. `app/core/observ.py:94-102,110-127`.
+
+### 2.b. Juiz real e temporalidade
+
+O juiz registrado é `ponto/services/furos_vetados.py::motivo_do_veto`, em `app/core/juizes.py:310`. A porta `_veto_da_regua` o consulta em `app/chamados/models.py:1227-1246`.
+
+| Insumo | Autoridade | Campos nos models |
+|---|---|---|
+| Universo e dia do chamado | `app/ponto/services/furos_vetados.py:78-85`, `app/chamados/juizes.py:90-132` | `modulo_origem`, `contexto_json`, `celula`, `colaborador`, `status_local`. `app/chamados/models.py:52,60-66` |
+| Vínculo do dia | `app/escala/servico_jornada.py:15-66`, `app/escala/alimentacao.py:240-296` | `CelulaDia.colaborador`, `data`, `escala_geradora`. `app/escala/models.py:1839-1854`. `EscalaColaborador.colaborador`, `tipo_escala`, `data_inicio`, `data_fim`, `ativa`. `app/escala/models.py:1008-1013` |
+| Régua degenerada | `app/escala/regua_defesa.py:16-33`, `app/escala/models.py:335-354` | Horas previstas, `intervalo_modo`, `horarios_por_dia`. `app/escala/models.py:49-55,102,202` |
+| Régua suspeita | `app/escala/regua_defesa.py:552-560,597-605,639-642` | `regua_confianca`, `regua_avaliada_em`, `regua_dias_baixo`. `app/escala/models.py:1018-1021` |
+
+**O veto de hoje aplicado ao dia antigo pode divergir do veto no momento da reabertura.** Há atualização do escore por avaliação e corroboração e existe trilha parcial das alterações da régua, sem reconstituição integral dos seus insumos históricos. `app/escala/regua_defesa.py:664-667,720-722,762-767`, `app/colaboradores/services/vinculo.py:1081-1119`.
+
+A trilha do veto propriamente dita registra recusas. `app/chamados/models.py:1256-1289`. Portanto:
+
+| Contagem solicitada | Resultado pelo dado fornecido |
+|---|---|
+| Reaberturas humanas que efetivamente ultrapassaram veto no instante do ato | [nao verificado] |
+| Pessoas e dias atingidos naquele instante | [nao verificado] |
+| Chamados que ficaram vivos sob aquele veto | [nao verificado] |
+| Reaberturas humanas documentadas cujo dia seria vetado pela régua atual | Sonda abaixo |
+| Destas, chamados ainda vivos sob veto atual | Sonda abaixo |
+| Todos os chamados atualmente vivos em dia vetado | Sonda abaixo |
+
+### Sonda 2 — VETO
+
+A sonda chama `motivo_do_veto`, `vinculo_do_emissor` e `dia_do_fato(fortes=True)`, seguindo precisamente o caminho de leitura do vigia. `app/ponto/services/furos_vetados.py:21-47,88-114`.
+
+```bash
+timeout -k 1s 79s env PYTHONDONTWRITEBYTECODE=1 \
+  PGOPTIONS='-c default_transaction_read_only=on' \
+  python -u - 2>/dev/null <<'PY' || echo 'aviso_interrompida=1'
+import os
+import signal
+import logging
+from collections import Counter, defaultdict
+from contextlib import nullcontext
+from datetime import timedelta
+
+class Prazo(BaseException):
+    pass
+
+def parar(*_):
+
+[truncado em 20000 de 29095 caracteres]
 
 ## 20/12 01:34 · sessao 5e87eba556d3 · - · - · origem=Ronald (tmux)
 
@@ -1366,68 +1770,4 @@ diff --git a/app/ponto/tests/test_orfao_com_par_nao_pergunta.py b/app/ponto/test
 
 [truncado em 20000 de 30480 caracteres]
 
-## 20/12 00:44 · sessao aa5b5fb3e2ee · O38 · verificador · origem=Code
-
-RESUMO: verde | proximo: colher construtor_dz2 e seguir o rito de prova | onde: app/docs/RELATO.md:813
-
-## DIVERGENCIA
-
-Nenhuma divergência comprovada pelos quatro anexos. A escolha da O38 é compatível com a regra de preenchimento das vagas. O cumprimento integral dos requisitos de entrada e precedência permanece parcialmente [nao verificado]. `.claude/skills/fila-e-dossie/SKILL.md:16-35`
-
-## NOTA
-
-**1. Literal e alcance do aval**
-
-O registro das 21:45 contém:
-
-> zero construtor Codex ha 15 min; despachar toda obra da ORDEM VIVA com passo andavel.
-
-A O38 aparece somente na linha de Estado, como escolha da sessão. `x_1 — app/docs/PROMPTS.md:4073`
-
-O literal equivalente das 14:11 determina ainda a leitura do topo do RELATO, comboio primeiro e estacionamento individual por `!` ou lei. O literal integral das 21:45 está [nao verificado]. `x_1 — logs/AVAIS-1912/retoma_vaga_1912_1411.txt`
-
-**2. Alcance fora das raias**
-
-Sim, para o preenchimento da vaga. A ORDEM VIVA designa o topo prioritário, seguindo-se o bloco OBRAS inteiro, na ordem dele. `.claude/skills/fila-e-dossie/SKILL.md:25-29`
-
-A VAGA-NUNCA-OCIOSA proíbe puxar obra fora do BACKLOG e exige os requisitos de entrada. `.claude/skills/fila-e-dossie/SKILL.md:16-21`
-
-O corte vivo confirma expressamente: “Depois das raias, a vaga segue o bloco OBRAS na ordem dele”. A O38 está nesse bloco, fora das raias nominadas. `x_2 — marcador RAIAS e app/docs/BACKLOG.md:1499,2024`
-
-**3. Precedência às 21:45**
-
-- ESMERIL, PISTA-PESO e INTERVALO tinham cadeias de prova registradas em curso. SELOS-LENTOS esperava a trava atrás da volta_c9. `x_3 — RELATO, PAREI ! CLEAR das 21:08 e 21:37`
-- Às 21:45, a O38 foi despachada. Às 21:48, BO-ROTULO recebeu a segunda vaga. Às 21:49, P14 esperava vaga após a volta vermelha. `x_3 — app/docs/RELATO.md:676,679 e PAREI ! CLEAR das 21:49`
-- A afirmação de que a O38 era a única obra do bloco OBRAS com passo livre consta expressamente do registro da sessão. `x_1 — app/docs/PROMPTS.md:4073`
-
-A conferência individual de **todas** as obras das raias e das anteriores à O38, no instante do despacho, está [nao verificado]. Também estão [nao verificado] os 15 minutos exatos de ociosidade e a linha formal `PUXADA` da O38 exigida pela regra. `.claude/skills/fila-e-dossie/SKILL.md:19,35`
-
-**4. Entrada da O38**
-
-| Requisito | Constatação |
-|---|---|
-| JÁ FAZ? | Parcialmente. O aviso afirma gravação mesmo quando a escolha resolve sem Batida. `x_4 — leitura_vm1/r.md, seção 1` |
-| QUANTO AFETA? | 64 escolhas de 13 pessoas em 30 dias, acima do limiar de dez colaboradores. Dias distintos afetados [nao verificado]. `x_2 — BACKLOG.md:1499`; `CLAUDE.md:233-237` |
-| CABE NA ORIGEM? | Sim. Desfecho devolvido pelo serviço central, com zero juiz novo previsto. `x_4 — leitura_vm1/r.md, seção 3` |
-| Mão única | O brief inclui `app/ponto/services/veredito_celula.py`, enquadrando o escopo declarado em mão única. `x_4 — cabeçalho do brief`; `CLAUDE.md:159-160` |
-| Dossiê completo | [nao verificado]. O mapa foi apresentado, mas o conteúdo integral de `logs/O38/DOSSIE/` não foi anexado. `.claude/skills/fila-e-dossie/SKILL.md:32-34` |
-| Censo e perguntas de lei | O `rc=0` da dz1 é evidência indireta favorável. O wrapper exige censo antes da vaga e recusa perguntas de lei sem corte. Brief integral e recibo do censo [nao verificado]. `x_4 — construtor_dz1/r.rc`; `bin/codex_pergunta.sh:729`; `bin/disjuntor.py:3203-3229` |
-| Parada própria | Nenhuma linha de estacionamento da O38 aparece no topo anexado. A fotografia integral do topo às 21:45 está [nao verificado]. `x_3 — topo do RELATO` |
-
-**5. Compatibilidade com a lei e o corte vivo**
-
-O aval respeita a ordem das vagas e preserva as paradas individuais. `x_1 — literal das 14:11`; `x_2 — BACKLOG.md:2024`; `CLAUDE.md:187-192`
-
-A PARADA item 2 continua exigindo `!` específico para seus atos reservados. O RETOMA-VAGA autoriza despacho de obra andável, dentro dos portões existentes. `CLAUDE.md:189-192`
-
-Há uma ressalva de dependência. A regra exige pré-requisito pousado, enquanto a sessão construiu sobre a junção P14 + ROTULO, reservando o pouso para depois das duas. O PROXIMO das 19:40 apontava especificamente o `r.rc` da mi1 como trava. A existência de pré-requisito funcional que exigisse pouso anterior à própria construção está [nao verificado]. `.claude/skills/fila-e-dossie/SKILL.md:17`; `x_2 — PROXIMO.md, 19:40 e 21:45`; `x_3 — RELATO.md:676`
-
-**6. Autorização da dz2**
-
-A dz2 tem fundamento autônomo na **VOLTA DO MEIO**, que determina o retorno ao construtor quando a volta fica vermelha. Curar também é ato PRE-APROVADO. `CLAUDE.md:146-149`; `.claude/skills/paradas-e-avais/SKILL.md:47-51`
-
-A volta_dz1 registrou oito vermelhos, quatro herdados da REABRIR e quatro próprios da O38. A dz2 foi despachada sobre a junção com rq3. O cancelamento da prova superada tem autorização expressa no PRE-APROVADO-AMPLIA (a). `x_3 — app/docs/RELATO.md:812-814`; `.claude/skills/paradas-e-avais/SKILL.md:52-53`
-
-Portanto, a abertura da dz2 dispensa novo RETOMA-VAGA, observados os portões normais de construção e prova. `CLAUDE.md:146-149`
-
-_5342 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5343 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
