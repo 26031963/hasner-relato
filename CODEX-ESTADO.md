@@ -1,7 +1,184 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:15** · publicado em **20/12/2026 06:16** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:21** · publicado em **20/12/2026 06:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:21 · sessao f6020568c5ab · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: corrigir D1, rodar M1, M2 e bateria integral na vez da VM | onde: bin/tests/test_codex_n_vagas.sh:213
+
+## 1. Equivalência dos três shims — D1
+
+| Shim | Base | Árvore atual |
+|---|---|---|
+| Git | Um `readlink` por descritor | Um `readlink -z` para todos |
+| Python3 | Um `readlink` por descritor | Um `readlink -z` para todos |
+| Docker | Um `readlink` por descritor | Um `readlink -z` para todos |
+
+Os três preservam os padrões `*construtor.vaga*` e `*/vagas/vaga.*`, o prefixo da linha gravada e o arquivo de destino. (`bin/tests/test_codex_n_vagas.sh:210–219`, `:296–304`, diff x_1)
+
+| Condição do descritor | Resultado |
+|---|---|
+| Alvo estável correspondente ao filtro | Ambos acusam. |
+| Descritor desaparecido | Ambos descartam o descritor e podem acusar os seguintes. |
+| Link com alvo inexistente | Ambos leem o destino textual, quando disponível. |
+| Espaço ou quebra de linha interna | Ambos preservam o conteúdo. |
+| Quebras de linha finais | O novo laço reproduz a remoção feita pela substituição de comando antiga. |
+| Pipe interno, com `lastpipe` desabilitado | A enumeração anterior ao pipe preserva os descritores do shim. |
+
+Referências da comparação acima: `bin/tests/test_codex_n_vagas.sh:212–217`, `:298–303`, diff x_1.
+
+### BLOQUEIO 1 — `lastpipe` esconde descritor herdado
+
+Com a opção Bash `lastpipe` ativa, o último elemento do pipeline pode executar no próprio shim. O descritor 0 passa temporariamente a apontar para o pipe enquanto `readlink` consulta `/proc/$$/fd/0`. (`bin/tests/test_codex_n_vagas.sh:213`, `:299`)
+
+Reproduzi a perda com o arquivo existente `bin/codex_vagas.conf`, aberto somente para leitura. A leitura antiga mostrou seu caminho, a nova mostrou `pipe:[...]`, e o caminho original reapareceu após o pipeline. Reprodução do efeito usando um arquivo de vaga já provisionado:
+
+```bash
+bash -O lastpipe -c '
+  exec 0<"$1"
+  readlink /proc/$$/fd/0
+  fds=(/proc/$$/fd/*)
+  readlink -z -- "${fds[@]}" 2>/dev/null |
+    while IFS= read -r -d "" l; do
+      printf "%q\n" "$l"
+    done
+' _ "$VV/vaga.1"
+```
+
+Se a vaga estiver exclusivamente no fd 0, o filtro antigo acusa o vazamento e o novo pode perdê-lo. A sonda precisa manter os descritores originais do shim durante a leitura. (`bin/tests/test_codex_n_vagas.sh:212–217`, `:298–303`)
+
+A ativação de `lastpipe` na VM é [nao verificado].
+
+### BLOQUEIO 2 — limite de argumentos permite falso verde [nao verificado]
+
+A chamada única introduz um limite agregado de argumentos. Se `exec` falhar por `E2BIG`, nenhum descritor será examinado, o consumidor receberá EOF e o shim continuará. O caso antigo ainda conseguia consultar cada descritor individualmente. (`bin/tests/test_codex_n_vagas.sh:213–219`, `:299–306`, diff x_1)
+
+Reprodução isolada, somente leitura:
+
+- Abrir um arquivo existente e duplicar seu descritor nos fds 10 a 6009.
+- Limitar a pilha do processo de reprodução a 512 KiB.
+- Executar uma leitura individual e, em seguida, a leitura agregada da árvore atual.
+
+Resultado observado na cópia, com `bin/codex_vagas.conf` como alvo:
+
+```text
+antigo fd10: .../bin/codex_vagas.conf
+descritores: 6004
+registros recebidos da leitura agregada: 0
+PIPESTATUS: 126 0 0
+```
+
+Com um arquivo de vaga como alvo, essa falha elimina a testemunha que `lease_fds` procura. O caso considera verde a ausência dos arquivos `fd_vaga.*`. (`bin/tests/test_codex_n_vagas.sh:715`)
+
+A quantidade máxima de descritores herdados na VM é [nao verificado].
+
+Os dois bloqueios são regressões reproduzíveis da sonda introduzida nesta volta. A ocorrência durante a bateria normal permanece [nao verificado].
+
+## 2. Escopo e identidade do cache — D2
+
+**Conforme no fluxo atual.**
+
+- Cada lote inicia outro Bash, cria seu próprio diretório temporário, inicializa seu próprio repositório e declara seu próprio cache. (`bin/tests/test_codex_n_vagas.sh:111–125`, `:149`, `:183`, `:1439`)
+- A chave é `":$1"`, preservando o conteúdo integral recebido. Conteúdo vazio, conteúdo composto por espaços e conteúdos com valores distintos têm entradas próprias. (`bin/tests/test_codex_n_vagas.sh:185–193`)
+- O conteúdo vazio gera a árvore sem `bin/codex_vagas.conf`. (`bin/tests/test_codex_n_vagas.sh:188–192`)
+- Cada publicação continua executando `commit-tree` e `update-ref`. (`bin/tests/test_codex_n_vagas.sh:195`)
+
+O cache depende da permanência de `$T/vivo` durante o lote. As chamadas atuais respeitam essa condição. O identificador armazenado pressupõe que o objeto continua disponível nesse repositório. (`bin/tests/test_codex_n_vagas.sh:125`, `:149`, `:183–195`)
+
+Não encontrei chamada de `_conf` em subshell. Os casos e mutantes executam suas funções no shell do respectivo lote, enquanto os subshells do wrapper são lançados por `_roda`, `_prende` e `_bg`. (`bin/tests/test_codex_n_vagas.sh:344–355`, `:860–865`, `:1282`, `:1300`, `:1424`)
+
+Uma futura chamada em subshell herdaria uma cópia do cache, publicaria no mesmo repositório e perderia as novas entradas ao terminar. (`bin/tests/test_codex_n_vagas.sh:183–195`)
+
+## 3. Falhas Git em `_conf`
+
+A premissa de que a falha antiga derrubava automaticamente o caso não procede. O selo usa `set -uo pipefail`, e as chamadas intermediárias de Git já careciam de tratamento explícito de erro. (`bin/tests/test_codex_n_vagas.sh:25`, `:184–195`, diff x_1)
+
+Na versão atual:
+
+- Um identificador vazio pode ser atribuído ao cache.
+- A leitura seguinte interpreta esse valor como ausência e refaz a árvore.
+- `commit-tree` e `update-ref` continuam sujeitos a falha. [nao verificado]
+- Diversos chamadores prosseguem sem verificar o retorno de `_conf`.
+
+(`bin/tests/test_codex_n_vagas.sh:186–195`, `:402`, `:471–474`)
+
+**Fila 1 — tratamento de falhas de publicação.** A ausência de verificação explícita já existia na base. Convém impedir que uma publicação malograda deixe o caso prosseguir com a referência anterior. (`bin/tests/test_codex_n_vagas.sh:195`, `:402`, `:471–474`)
+
+## 4. Inventário e custo — D3
+
+O diff fornecido contém três regiões modificadas, correspondentes ao cache e aos três shims. Nenhuma delas altera casos, tabela de mutantes, mensagens de falha ou prazos existentes. (`bin/tests/test_codex_n_vagas.sh:183–195`, `:210–219`, `:296–304`, diff x_1)
+
+| Item | Árvore conferida |
+|---|---:|
+| Casos distintos | 57 |
+| Mutantes | 88 |
+| Lotes | 6 |
+| Teto do selo na bateria de host | 300 s |
+
+(`bin/tests/test_codex_n_vagas.sh:111–112`, `:1276–1279`, `:1303–1390`, `bin/suite_impacto_host.sh:19`, `bin/tests/test_suite_impacto.py:965`)
+
+A cópia disponibilizada não contém `.git`. A comparação independente, byte a byte, contra o commit-base informado permanece [nao verificado]. A comparação possível foi feita pelo diff fornecido e pelo código presente. [nao verificado]
+
+### Contagem estática de processos externos
+
+| Operação | Base | Atual |
+|---|---:|---:|
+| `readlink` por shim com D descritores | D | 1 |
+| Git por conf não vazio, árvore já armazenada | 5 | 2 |
+| Git por conf vazio, árvore já armazenada | 3 | 2 |
+| Comandos externos fixos por `_limpa_vagas`, com cache preenchido | 10 | 7 |
+
+O último cálculo considera quatro `rm`, um `mkdir` e a publicação de N=2. Os comandos variáveis de espera e soltura ficam fora dessa contagem. (`bin/tests/test_codex_n_vagas.sh:184–201`, `:212–217`, `:298–303`, `:360–369`, `:391–402`)
+
+Medição dinâmica da redução de processos e do tempo integral sob carga [nao verificado].
+
+## 5. Quem lê os resultados
+
+| Dado | Leitor e contrato |
+|---|---|
+| `fd_vaga.*` | `lease_fds` reprova pela existência de qualquer arquivo. A ordenação e a deduplicação servem ao diagnóstico. (`bin/tests/test_codex_n_vagas.sh:715`) |
+| Limpeza de `fd_vaga.*` | `_limpa_vagas` remove os registros do cenário. (`bin/tests/test_codex_n_vagas.sh:402`) |
+| Conf publicado | Wrapper lê o blob de `refs/heads/main`, extrai N e prazo da meta e valida os valores. (`bin/codex_pergunta.sh:615–624`) |
+| N na autorização | Wrapper relê N sob a meta. (`bin/codex_pergunta.sh:1094–1106`) |
+| Conf no orquestrador | `acorda.py` também lê o blob de main e exige um único N válido. (`bin/acorda.py:162–166`) |
+| Veredito do selo | Pai confere resultados, identidade das unidades, inventário e mortes dos mutantes. (`bin/tests/test_codex_n_vagas.sh:1437–1471`) |
+| Resultado da bateria | Executor de host decide pelo retorno do selo e distingue timeout. (`bin/suite_impacto_host.sh:47–67`) |
+| Resultado da volta | `_roda_host` interpreta o retorno e o diagnóstico da bateria. (`bin/volta_intermediaria.sh:16–28`) |
+
+Nenhum leitor de `fd_vaga.*` exige quantidade ou ordem de linhas. A gravação anterior ao `exec` é importante para testemunhar os descritores do shim. O pipeline atual continua síncrono, ressalvadas as perdas demonstradas nos dois bloqueios. (`bin/tests/test_codex_n_vagas.sh:213–219`, `:299–306`, `:715`)
+
+## 6. Mordida dos mutantes
+
+**M1:** injeta vazamentos reais nos três shims, usando os fds 0 e 9. A falha relatada corresponde exatamente à asserção de `lease_fds`. (`bin/tests/test_codex_n_vagas.sh:715`, mutante M1 do anexo x_2)
+
+**M2:** força uma chave constante. A árvore inicial N=2 passa a ser reutilizada em publicações inválidas e no cenário sem conf, contrariando as recusas exigidas. (`bin/tests/test_codex_n_vagas.sh:185–198`, `:468–479`, mutante M2 do anexo x_2)
+
+Os REDs relatados são coerentes com as respectivas mutações. Reexecução independente na VM [nao verificado].
+
+**Fila 2 — granularidade da prova de equivalência.**
+
+- M1 ainda morre se apenas um dos três shims detectar o vazamento. Também pode morrer pelo fd 9 enquanto perde o fd 0, como no bloqueio 1. (`bin/tests/test_codex_n_vagas.sh:715`, mutante M1 do anexo x_2)
+- M1 injeta caminhos de vagas numeradas. Uma regressão limitada ao padrão `construtor.vaga` poderia sobreviver. (`bin/tests/test_codex_n_vagas.sh:216`, `:302`, mutante M1 do anexo x_2)
+- Uma normalização indevida de espaços na chave poderia sobreviver aos casos atuais, cujos conteúdos são produzidos em formatos fixos. (`bin/tests/test_codex_n_vagas.sh:197`, `:468–474`)
+
+## 7. Classes históricas de reprovação — D4 e MAO UNICA
+
+| Classe | Veredito nesta volta |
+|---|---|
+| Selo sem mordida | **Bloqueia.** Há duas condições reproduzíveis de perda da testemunha. (`bin/tests/test_codex_n_vagas.sh:213`, `:299`, `:715`) |
+| Desligamento por ambiente | **Bloqueio 1.** `_env` mantém a sonda habilitada, porém `lastpipe` pode prejudicar sua observação. (`bin/tests/test_codex_n_vagas.sh:213`, `:299`, `:338`) |
+| Corrida entre processos | **Bloqueio 1.** A leitura pode coincidir com a substituição temporária do fd 0. (`bin/tests/test_codex_n_vagas.sh:213`, `:299`) |
+| Segundo escritor | Nenhum novo publicador de main ou arquivo de testemunha identificado no diff. (`bin/tests/test_codex_n_vagas.sh:195`, `:216`, `:302`) |
+| Comparação por forma | O cache utiliza conteúdo integral, e a prova final conserva a conferência dos resultados e identidades das unidades. (`bin/tests/test_codex_n_vagas.sh:185–193`, `:1453–1466`) |
+
+## Conferência final
+
+- `bash -n` passou na cópia. (`bin/tests/test_codex_n_vagas.sh:1`)
+- Nenhum arquivo foi criado, editado ou apagado durante esta verificação.
+- Bateria integral, M1 e M2 aguardam a vez da VM [nao verificado].
+
+O bloqueio decorre exclusivamente das duas perdas de observação introduzidas em D1. (`bin/tests/test_codex_n_vagas.sh:213`, `:299`)
 
 ## 20/12 06:15 · sessao 24b2a4549a56 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
 
@@ -2171,268 +2348,4 @@ Consulta de leitura:
 
 [truncado em 20000 de 26187 caracteres]
 
-## 20/12 05:46 · sessao f7bffc654a7f · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: medir os casos reais e priorizar as falhas estruturais independentes | onde: CLAUDE.md:233
-
-## Regra de entrada aplicada [nao verificado]
-
-- **L-001 e L-002** determinam cura na origem e leitura pela autoridade única. `app/docs/LEIS.md:59-60`
-- **L-003** exige medição pela função real do sistema. `app/docs/LEIS.md:61`
-- A ENTRADA-DE-OBRA exige medir colaboradores e dias. Abaixo de dez colaboradores, sem dinheiro errado já exportado, a saída é cadastro ou lista ao DP. `CLAUDE.md:233-238`
-- Se outra obra estiver unificando o juiz necessário, a cura integra aquela obra. `app/docs/CORTES.md:855`
-
-Os tamanhos indicados abaixo são estimativas de implementação. Os números de colaboradores, dias afetados e dinheiro efetivamente incorreto permanecem **[nao verificado]**.
-
-## 1. LASTRO-SALDO-BORDAS
-
-A autoridade atual é `faixa_de`, que levanta `TipoSemFaixa` para tipo desconhecido. Existe uma função própria de leitura em lote, `recusas_de_faixa(pares)`, para medir o alcance. `app/ponto/precedencia.py:104-110,309-330`
-
-| Borda | Já faz? | Porta e consequência |
-|---|---|---|
-| 1. Espelho API | Parcialmente curada. O espelho incorpora a recusa em `palavra_dia` e a API copia essa palavra. `app/ponto/services/espelho.py:326-327`, `app/api/views.py:1371-1374,1566-1568` | GET autenticado do colaborador. Cobertura da recusa fora da janela do espelho [nao verificado]. `app/api/views.py:1307-1336` |
-| 2. Feriado | Sim, falta tratamento próprio da recusa. `app/chamados/services/feriado_reavaliar.py:24-41` | Evento e comando `reavaliar_ausencias_feriado`. Pode alcançar fechamento de chamado. `app/chamados/services/feriado_reavaliar.py:44-61`, `app/chamados/management/commands/reavaliar_ausencias_feriado.py:38-39` |
-| 3. Detector | Sim. `app/ponto/management/commands/detectar_ausencias.py:623-625` | Cron a cada cinco minutos, alcança cobrança. `app/config/crons.py:399` |
-| 4. Abriu e não bateu | Sim. `app/ponto/services/abriu_nao_bateu.py:94-124` | Cron de log. `app/config/crons.py:317` |
-| 5. Faltas de hoje | Sim. `app/ponto/services/faltas_de_hoje.py:57-65` | Comando homônimo. `app/ponto/management/commands/faltas_de_hoje.py:15-16` |
-| 6. Deslogados | Sim. `app/ponto/services/deslogados.py:163-168` | Contador de deslogados. Chamador de produção [nao verificado]. |
-| 7. Sem furo | Sim. `app/folha/services/sem_furo.py:16-32` | Contagem de colaboradores sem furo. Consequência na exportação [nao verificado]. |
-| 8. Mensageria | Sim, a borda omite a recusa que a grade já conserva. `app/escala/services/semana_do_posto.py:153-160`, `app/api/views_mensageria.py:2136-2154` | API registrada em `app/api/urls.py:56`. |
-
-**Quanto afeta.** Obter os pares colaborador/dia do universo de cada leitor e passar à função `recusas_de_faixa`. Contar pares distintos, colaboradores distintos e competência. Na mensageria, conferir também os buracos com recusa retornados por `grade_do_posto`. `app/ponto/precedencia.py:309-330`, `app/escala/services/semana_do_posto.py:153-160`
-
-**Dinheiro.** As portas de reavaliação e detecção alcançam chamados. O efeito posterior em diária, desconto ou competência exportada é [nao verificado].
-
-**Cabe na origem?** Se forem tipos de ausência cadastrados sem faixa, cabe identificar o cadastro e entregar lista ao DP. Para a recusa já produzida pela autoridade, cabe propagá-la nos leitores. `CLAUDE.md:11-16,176-179`
-
-**Arquivos.** Os sete leitores com lacuna confirmada e seus testes, conforme a medição de cada borda. Espelho API depende da confirmação da lacuna residual. Estimativa de 2 arquivos por borda curada [nao verificado]. [nao verificado]
-
-**Pré-requisito.** Caso real medido, conforme a ENTRADA-DE-OBRA. `CLAUDE.md:233-238`
-
-## 2. LASTRO-SALDO-CARTA-DE-TROCA
-
-**Já faz?** O conflito ainda existe. O diagnóstico de precedência exclui a carta de troca como fato vencedor, enquanto a cobertura de ausência trabalha com o filtro por efeito e expande os períodos incluídos. `app/ponto/precedencia.py:450-454`, `app/ponto/turnos.py:2599-2608,2888-2920`
-
-**Quanto afeta.** A troca tem porta atômica e recalcula a célula. O fechamento possui abonação de ausência paga por cobertura parcial. `app/ponto/portas/celula.py:815,932`, `app/ponto/services/fechamento.py:931`
-
-Medir as cartas existentes chamando `cobertura_ausencia_periodo` para os efeitos folha e cobrança, confrontando com `fatos_do_dia` nos mesmos pares colaborador/dia. Contar divergências por competência. A abonação efetiva em dinheiro e a diária da troca permanecem [nao verificado]. `app/ponto/turnos.py:2888-2920`, `app/ponto/precedencia.py:274-290`
-
-**Cabe na origem?** A divergência está na classificação do efeito da ausência. Uma validação de cadastro só resolveria se a medição identificasse cadastro inválido. `app/ponto/turnos.py:2599-2608`, `CLAUDE.md:176-179`
-
-**Arquivos.** `app/ponto/turnos.py` e teste de contrato de cobertura, com eventual ajuste do consumidor conforme o RED. Estimativa de 2–3 arquivos [nao verificado].
-
-**Pré-requisito.** Caso real medido. `CLAUDE.md:233-238`
-
-## 3. O261-E-F5C-FILA-DO-OPUS
-
-### (1) Silêncio vencido
-
-A pergunta de lei permanece registrada, com duas opções de comportamento. `app/docs/RELATO-ARQUIVO.md:48333`
-
-O juiz da fila admite silêncio vencido, mas o fluxo atual da tarefa exclui determinados resíduos históricos. A existência do defeito no fluxo completo permanece [nao verificado]. `app/chamados/juizes.py:1813-1832,1948-1959`, `app/chamados/services/tarefa_do_dia.py:833-844`
-
-Medir com `censo_alcance` e a tarefa do dia para os chamados com `silenciado_ate <= agora`, contando colaboradores e dias. `app/chamados/services/vigia_fio.py:524`
-
-Saída depende da resposta de lei F5C-1. Arquivos potenciais `juizes.py`, `tarefa_do_dia.py` e teste. Alcance financeiro [nao verificado]. [nao verificado]
-
-### (2) Dono de escala que não descreve o dia
-
-A pergunta F5C-2 está registrada. Os conjuntos de donos hoje têm os mesmos elementos, embora continuem declarados em dois lugares. `app/docs/RELATO-ARQUIVO.md:48334`, `app/chamados/services/vigia_fio.py:150`, `app/ponto/services/pautas_dos_discordantes.py:41`
-
-Medir `censo_alcance` e `dias_na_lista`, confrontando colaboradores e dias fora da lista do admin. `app/chamados/services/vigia_fio.py:524`, `app/escala/services/cadastro_realidade.py:1365`
-
-Pela L-099, cadastro é tratado por seu dono. A decisão de encaminhamento permanece pré-requisito. `app/docs/LEIS.md:124`
-
-Arquivos potenciais `vigia_fio.py`, `pautas_dos_discordantes.py` e teste [nao verificado]. [nao verificado]
-
-### (3) `date.today()` em `_jornada_que_mente`
-
-**Sim.** O uso permanece, agora em `app/escala/services/cadastro_realidade.py:287`. A lista chama essa função em `app/escala/services/cadastro_realidade.py:1040`.
-
-Atinge o universo de cadastro do admin. Medir `dias_na_lista` e `_jornada_que_mente` nos dias julgados, isolando discrepâncias quando a data julgada difere da data civil. Consequência financeira [nao verificado]. `app/escala/services/cadastro_realidade.py:1365,287`
-
-A cura cabe na origem temporal da função, com data de julgamento explícita. Estimativa de 2 arquivos incluindo teste [nao verificado]. [nao verificado]
-
-### (5a) Escritores de `validada_em`
-
-A denúncia documental foi parcialmente superada. O documento atual distingue o escritor do ato de validar dos demais escritores da coluna. `app/docs/JUIZES.md:43-44`
-
-A materialização chama `p.carimbar`. A resposta do colaborador ainda desfaz o carimbo, com trilha. `app/chamados/services/materializacao.py:2240`, `app/chamados/services/disputa_emissao.py:1704-1715,1743-1753`
-
-A violação atual de escritor único permanece [nao verificado]. Medir perguntas materializadas e posteriormente descarmibadas pelo fluxo real, agrupando colaborador e dia do fato. A lei aplicável é o escritor único de estado. `CLAUDE.md:24-26`
-
-Arquivos potenciais `materializacao.py`, `disputa_emissao.py`, teste e registro de autoridade [nao verificado]. [nao verificado]
-
-### (5b) Segunda tabela verbo → dono
-
-**Sim quanto à duplicação.** `ficha.py` tem tradução própria, enquanto `FIO_DO_VERBO` está no juiz dos chamados. `app/colaboradores/services/ficha.py:159-160`, `app/chamados/juizes.py:1894-1910`
-
-Chega à ficha e ao copiloto pela mensageria. `app/colaboradores/services/ficha.py:275-277`, `app/api/views_mensageria.py:1128-1150`
-
-Medir a mesma partição de chamados vivos pela ficha e pelo juiz, contando divergências por colaborador/dia. Divergência funcional e financeira [nao verificado].
-
-Cura potencial em `ficha.py` e teste, sob L-002. `app/docs/LEIS.md:60`
-
-### (5c) Selo de `DONOS_DE_PAUTA`
-
-**Sim.** O teste AST se restringe ao módulo `vigia_fio`, enquanto `DONOS_DE_PAUTA` continua declarado em outro módulo. `app/chamados/tests/test_o261e_f5_alcance.py:324-331`, `app/ponto/services/pautas_dos_discordantes.py:41,157`
-
-Hoje os conjuntos têm os mesmos elementos. A deficiência é de proteção estrutural. `app/chamados/services/vigia_fio.py:150`
-
-Cura em três arquivos, as duas declarações e o teste, condicionada à definição de autoridade da F5C-2 [nao verificado]. [nao verificado]
-
-### (6) Número no drawer do chamado
-
-**A passagem de `fila` à lavra já foi curada.** A publicação serializa a lista e `fora_da_folha` a incorpora ao fio chamado. `app/folha/portas_retencao.py:405-407`, `app/folha/fora_da_folha.py:362`
-
-O drawer usa portas gravadas e rótulos por data. A exibição literal do número permanece [nao verificado]. `app/folha/retrato_folha.py:1178-1205`
-
-Medir `fora_da_folha(com_itens=True, com_motivos_por_dia=True)` e `publicacoes_dos_dias`, agrupando por colaborador/dia e presença de `fila`. `app/folha/portas_retencao.py:358-364`
-
-Possível cura residual em `retrato_folha.py` e teste. Pré-requisito da lavra cumprido. `app/docs/CORTES.md:568`
-
-### (7) Painel versus juiz da porta
-
-A diferença de universos permanece. O juiz exclui silêncio futuro, enquanto a partição preserva chamado com verbo `None`. `app/chamados/juizes.py:1813-1832`, `app/chamados/services/verbos.py:47-52`, `app/chamados/services/painel.py:316-331`
-
-A tarefa também exclui determinados resíduos sem ação exigível. Existe resposta de lei F5C-3 pela lista padrão. Classificar essa diferença como defeito vigente exige conferir o caso com essa resposta. `app/chamados/services/tarefa_do_dia.py:833-844`, `app/docs/RELATO-ARQUIVO.md:48310,48325`
-
-Medir a diferença entre `particionar_verbos(qs_vivos)`, `qs_na_fila` e a porta alcançável, por colaborador/dia. Cura potencial em `painel.py`, `juizes.py` e teste. Efeito financeiro [nao verificado]. [nao verificado]
-
-## 4. LENVIVOS-SOBRAS-ESMERIL
-
-### (2) Teste sem lavra [nao verificado]
-
-**Sim, proteção incompleta.** O teste confirma estado vivo e presença de `CSF_SEM_LAVRA`, sem afirmar explicitamente ausência de retratação nesse cenário. `app/ponto/tests/test_lenvivos_retratador_le_a_lavra.py:134-140`
-
-Atinge a cobertura do selo. Cabe completar a asserção no próprio teste, 1 arquivo. Colaboradores e dias de produção não se aplicam à deficiência do teste. `app/ponto/tests/test_lenvivos_retratador_le_a_lavra.py:134-140`
-
-### (3) `CSF_SEM_LAVRA` sem alarme
-
-**Sim.** O comando contabiliza essa classe, porém `--alarme` verifica apenas outros dois contadores. `app/ponto/management/commands/supra_juiz.py:234,242-249`
-
-Chega aos crons do suprajuiz. `app/config/crons.py:648,651,655`
-
-Medir pelos julgamentos atuais do suprajuiz e pelo predicado `pode_executar_csf`, agrupando os casos sem lavra por colaborador/dia. `app/ponto/supra_juiz.py:647-664,777-788`
-
-Cabe aviso simples no comando, com teste. Estimativa de 2 arquivos [nao verificado]. Dinheiro afetado [nao verificado]. [nao verificado]
-
-### (4) Censo de leitores incompleto
-
-As referências mudaram. `export.py:1147` é atualmente um campo de competência e `:1228` abre comentário relacionado à prontidão. O reconciliador continua consultando perguntas e seu estado vivo. `app/folha/export.py:1147,1228`, `app/chamados/reconciliador.py:829-849`
-
-A identidade exata dos leitores omitidos na revisão citada permanece [nao verificado].
-
-Cabe refazer o inventário de leitores diretos da lavra, 1 arquivo documental estimado [nao verificado].
-
-### (5) Colaborador sem batida pulado
-
-**Sim.** A seleção usa `Exists` de batidas apuráveis antes de consultar grade e lavra. `app/ponto/management/commands/supra_juiz.py:101-126,214-234`
-
-Chega ao comando agendado do suprajuiz. `app/config/crons.py:648,651,655`
-
-Medir colaboradores ativos excluídos pelo `Exists` na janela real, cruzar os chamados vivos pelo `dia_do_fato` e consultar `pode_executar_csf` para cada célula. Contar colaboradores e dias omitidos. `app/ponto/management/commands/supra_juiz.py:81-115,172`, `app/ponto/supra_juiz.py:777-788`
-
-Cabe corrigir a seleção na origem do comando. Estimativa de 2 arquivos incluindo teste [nao verificado]. Impacto monetário [nao verificado]. [nao verificado]
-
-**Pré-requisito da linha.** O anexo condiciona o tratamento ao ESMERIL-V2. Há referência à pausa em `app/docs/CORTES.md:829`. Cumprimento atual [nao verificado].
-
-## 5. ORFAS-FILA-DO-VERIFICADOR
-
-### (1) Ação ausente do seletor de auditoria
-
-**Sim.** A ação `pergunta_reate_na_emissao` é gravada pelo serviço, mas está ausente de `ACOES`. O seletor usa essa lista, embora o GET aceite a ação literal. `app/chamados/services/disputa_emissao.py:507,515`, `app/core/models.py:285-296`, `app/core/views.py:682-706,729-735`
-
-Alcança o perfil `ver_saude_sistema`. Medir `LogAuditoria` com `acao='pergunta_reate_na_emissao'` e `modelo='PerguntaDisputa'`, relacionando o objeto à disputa, colaborador e dia do fato. `app/core/views.py:682-706`
-
-Cabe incluir a ação no catálogo de auditoria. `app/core/models.py` e teste, 2 arquivos estimados. Dinheiro direto [nao verificado].
-
-### (2) Autoria lida antes do savepoint
-
-**Sim.** `evento()` resolve usuário, ator e IP antes de entrar no `transaction.atomic`. A escrita do evento está protegida, mas a avaliação do usuário pode disparar consulta antes desse savepoint. `app/core/observ.py:110-139`
-
-Alcança eventos de requests e comandos. `app/core/observ.py:96-102`
-
-Medir ocorrências reais de erro na avaliação da autoria em transações e identificar os colaboradores/dias do ato original. A ocorrência histórica pede logs ou reprodução controlada e permanece [nao verificado].
-
-Cabe corrigir a fronteira do savepoint em `app/core/observ.py` e teste transacional. Estimativa de 2 arquivos, sob escritor único e trilha. `CLAUDE.md:24-26`
-
-### (3) Concorrência na foto de exceção
-
-**Sim quanto à janela estrutural.** A fotografia de `materializada_em` é tomada antes do atomic do reate. O caminho da exceção publica a fotografia fora dele. `app/chamados/services/disputa_emissao.py:490-511`
-
-A porta principal possui atomic externo. Há outro chamado à geração na fábrica da célula, cuja proteção completa não foi confirmada. `app/chamados/services/disputa_emissao.py:718-720,769-771`, `app/chamados/services/fabrica_da_celula.py:160-176`
-
-Medir eventos de reate com `valor_depois__falhou=True`, associar pergunta, disputa, colaborador e dia e confrontar com a trilha concomitante. Provar a corrida exige demonstrar um produtor real desprotegido. [nao verificado]
-
-Cura potencial em `disputa_emissao.py` e teste concorrente, condicionada à prova do produtor. Consequência financeira [nao verificado]. [nao verificado]
-
-## 6. PREVISTO-FILA-DO-OPUS
-
-### (1) Edição simultânea à primeira exportação ou transferência
-
-**Sim.** O invalidador consulta a guarda antes do UPDATE, com atomic próprio e sem a trava da empresa que protege a entrega. A transferência de colaborador pode mudar sua empresa. `app/ponto/services/fechamento.py:2019-2031,2053,2069-2081`, `app/folha/export.py:599-618`, `app/colaboradores/views.py:1491-1517`
-
-Alcança a exportação e a edição de postos. `app/folha/views.py:155-158`
-
-Medir mensais com `previsto_em` ou `derivado_em` preenchidos, usando `empresas_com_competencia_guardada`, `competencias_do_fato` e `competencia_entregue(..., registro=True)`. Cruzar edição, transferência e primeira entrega por colaborador/dia. `app/ponto/services/fechamento.py:1932-1944,1962-1988`, `app/folha/export.py:668-706`
-
-A cura cabe na fronteira de concorrência da entrega e invalidação. Estimativa de 3–5 arquivos envolvendo fechamento, exportação, transferência e testes. Pré-requisito explícito de caso real medido. `app/docs/CORTES.md:803`
-
-### (2) Aprovar, reabrir e reabrir período exportado
-
-**Sim.** Permanecem caminhos de escrita nessas operações. `app/ponto/services/fechamento.py:1633-1687,1803-1823`
-
-Chegam por POSTs de edição de folha e pela reabertura de período de administração. `app/ponto/views.py:1459-1511,1540-1573`
-
-Medir empresas guardadas pelo juiz da entrega, mensais aprovados/reabertos e `periodo_trancado`. Cruzar os atos efetivamente registrados na auditoria e expandir pela janela de fechamento. `app/ponto/services/fechamento.py:1835,1932-1944`, `app/ponto/views.py:1479-1480,1570-1573`
-
-Cabe aviso ou guarda na origem dos atos, conforme a lei da competência exportada. `app/docs/LEIS.md:161`
-
-Estimativa de 2–3 arquivos, fechamento, porta e teste. Caso real exigido. `app/docs/CORTES.md:803`
-
-### (3) Carimbo preenchido após saída da guarda
-
-**Sim, risco presente.** Os invalidadores pulam o UPDATE durante a guarda. O teste existente prova uma edição posterior à revogação, deixando sem demonstração a limpeza no instante da saída. `app/ponto/services/fechamento.py:2027-2031,2073-2081`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:158-173`
-
-Atinge a prontidão, que lê os carimbos. `app/folha/export.py:1221-1256`
-
-Medir mensais anteriormente guardados, agora livres, com carimbo preenchido, confrontando o gravado com a `grade_do_fechamento`. `app/folha/export.py:1271-1277`
-
-Cabe lista de reconciliação ao DP após medição. Eventual invalidação na saída da guarda toca fechamento, exportação e teste, 2–3 arquivos estimados. A própria saída da guarda tem condicionante. `app/ponto/services/fechamento.py:37-44`
-
-### (4) Mutante do UPDATE fora do savepoint
-
-**Código atual protegido. Lacuna do teste presente.** O UPDATE está dentro do atomic. O teste de erro do UPDATE existente cobre `derivado_em`, enquanto o teste correspondente de `previsto_em` exercita outra falha. `app/ponto/services/fechamento.py:2026-2031`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:229-266,287-305`
-
-Cabe completar o teste adversarial, 1 arquivo. Sem impacto direto em produção pelo defeito do mutante. `CLAUDE.md:22-23` [nao verificado]
-
-### (5) Custo em lote sem medida
-
-Existe instrumento de medição em modo leitura para universo da competência e invalidação da frota. Resultado efetivamente medido [nao verificado]. `app/scripts/medir_custo_frota_razao.py:18-64`
-
-Medir tamanho do universo, tempo total e tempo por colaborador, discriminando competência. Zero arquivos para medir com o instrumento existente. `app/scripts/medir_custo_frota_razao.py:52-64`
-
-### (6) Pergunta repetida
-
-**Sim.** A porta pergunta pela guarda e o invalidador volta a perguntar. Há diferença entre a empresa da instância e a FK atual consultada pelo fechamento. `app/ponto/portas/celula.py:118-132`, `app/ponto/services/fechamento.py:1884-1886,2073`
-
-Medir divergência e custo pela modalidade de leitura de `invalidar_mensal_da_frota` e `invalidar_fechamento`, por colaborador/dia. `app/ponto/services/fechamento.py:2053-2081`
-
-Cabe manter a pergunta na autoridade, com ajuste em `celula.py` e teste. Estimativa de 2 arquivos. Falso descarte e dinheiro errado [nao verificado]. [nao verificado]
-
-### (7) Teste com PK fixo [nao verificado]
-
-**Sim.** A fixture fixa `pk=612`. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:44-46`
-
-Cabe corrigir no teste, 1 arquivo. Alcance restrito à fixture. [nao verificado]
-
-### (8) Comentário velho
-
-**Sim.** O comentário sobre o significado do snapshot preenchido não reflete a preservação dos carimbos durante a guarda. `app/folha/export.py:1216-1225`, `app/ponto/services/fechamento.py:2019-2031`
-
-Cabe atualizar o comentário na origem, 1 arquiv
-
-[truncado em 20000 de 29648 caracteres]
-
-_5475 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5476 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
