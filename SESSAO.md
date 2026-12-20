@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 11:01:42.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (18.5 MB). Acoes na janela: **301**.
+**Medido em 20/12/2026 11:06:51.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (18.6 MB). Acoes na janela: **303**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 11:06:46 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/DIA-DA-BATIDA-JUIZ-UNICO; cat $D/verif_jan3/r.rc $D/verif_jan3/r.md; echo; echo "== verificadores anteriores"; for f in $(ls -t $D/verif_*/r.md \| head -5); do echo "$f: $(head -1 $f \| cut -c1-260)"; done; cat $D/construtor_jan3/wt.txt $D/construtor_jan3/commit.txt 2>/dev/null; ls $D \| tr '\n' ' '` |
+| 11:05:07 | Bash |  | `cd /home/ronald/saas-hasner; r=0; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py \|\| r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M; [ $r =  ...` |
 | 11:00:03 | Bash |  | `cd /home/ronald/saas-hasner; S=logs/FILA-LIVRE/sonda_p3_bo; N=$PWD/logs/BO-ROTULO-FILA-DO-LAUDO-J1/sonda_45; mkdir -p $N; sed -n 325,375p $S/sonda.py python3 - $S/sonda.py $N/sonda.py <<'E' import sys,re s=open(sys.argv[1],encoding='utf-8').read() a=' grupos = defaultdict(set)\n casos = []\n agregada_sem_comp = set()' assert s.count(a)==1 s=s.replace(a,a.replace('defaultdict(set)\n casos','default ...` |
 | 10:59:54 | Bash |  | `cd /home/ronald/saas-hasner; python3 - "$(date +%H:%M)" <<'E' import sys H=sys.argv[1] def ler(p): return open(p,encoding='utf-8').read() def gravar(p,s): open(p,'w',encoding='utf-8').write(s) p='app/docs/RELATO.md'; s=ler(p) a='- 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta' assert s.count(a)==1 n=(f"- {H} colhido FILA-LIVRE entrada_2012b/r.rc  ...` |
 | 10:59:28 | Bash |  | `cd /home/ronald/saas-hasner; O=BO-ROTULO-FILA-DO-LAUDO-J1; L=$PWD/logs/$O; D=$L/construtor_rd1; mkdir -p $D $L/DOSSIE; cp logs/FILA-LIVRE/entrada_2012b/r.md $L/DOSSIE/entrada.md; cp logs/FILA-LIVRE/entrada_2012b/x_3_sonda_bo.txt $L/DOSSIE/alcance.txt B=$(git rev-parse main); ls app/folha/tests/test_retrato_folha_quadros.py; W=/home/ronald/wt-codex-bo-rotulo-fila-do-laudo-j1-$(date +%H%M%S) cat > $ ...` |

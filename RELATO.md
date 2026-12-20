@@ -1303,6 +1303,8 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 10:59 colhido FILA-LIVRE entrada_2012b/r.rc (10:42 rc=0): pela ENTRADA-DE-OBRA abre so o item 3 da BO-ROTULO-FILA-DO-LAUDO-J1 (rotulo por data, 187 pessoas em novembro e 348 em dezembro); itens 1, 2, 6 e 7 dela, os 4 da JA12-FILA-DOS-LAUDOS e os itens 2 e 3 da ORFAS-FILA-DO-VERIFICADOR nao abrem; itens 4 e 5 esperam a medida
 - 10:59 PUXADA BO-ROTULO-FILA-DO-LAUDO-J1 -> vaga 2: construtor_rd1 sobre 4c2c73a30, DOSSIE em logs/BO-ROTULO-FILA-DO-LAUDO-J1/DOSSIE, 0 perguntas de lei, nenhuma obra viva toca os arquivos
 - 10:59 DESPACHO BO-ROTULO-FILA-DO-LAUDO-J1: construtor_rd1 -> Codex | sonda dos itens 4 e 5, corrigida -> Codex
+- 11:07 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_jan3/r.rc (11:06 rc=0): bloqueia 1 | fila 3: o dia recusado se desfaz no banco, mas o push do chamado sai antes do commit (detectar_ausencias.py:790-799) e avisa de chamado que deixa de existir
+- 11:07 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: laco_jan3 (2o bloqueio seguido, jan1 e jan3) -> Codex leitura decide continuar, reduzir ou redesenhar; sem construtor ate conferir
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
