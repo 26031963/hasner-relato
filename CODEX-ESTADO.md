@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 22:31** · publicado em **19/12/2026 22:31** (UTC-3)
+> Ultima resposta processada: **19/12/2026 22:32** · publicado em **19/12/2026 22:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 22:32 · sessao ee90f38ddd3c · - · - · origem=Ronald (tmux)
+
+## Bordas externas verificadas
+
+Referências dos arquivos alterados usam as linhas da base, complementadas pelos pontos de x_1.
+
+| Borda | Ordem na c4 e classificação |
+|---|---|
+| `salvar_tipo` | Atomic → `TipoEscala.save` → regenerações passadas por colaborador → suplemento futuro em ordem de início decrescente. **ENTREGA TARDIA / VARIOS DONOS**. `app/escala/services/cadastro_tipo.py:142,309,325-330,342-356,369-372`, `app/escala/models.py:1150` |
+| Admin de tipo | Atomic → `TipoEscala.save` → suplemento por EC em ordem de início decrescente. **VARIOS DONOS**. `app/escala/admin.py:28`, `app/escala/services/cadastro_tipo.py:376-383`, `app/escala/models.py:1150` |
+| Passivo validado | Atomic por par → C → disputa → chamado → pergunta → plantio de batidas e carimbos → regeneração da exportada. **ENTREGA TARDIA** se houver cobrança viva. `app/chamados/services/passivo_validado.py:431-449,541-553,622-641`, `app/chamados/services/materializacao.py:2347-2355,1685-1693,2240-2248`, `app/ponto/portas/regen_exportada.py:271-280` |
+| `escala_auto_executor` | Atomic → criação de tipo derivado → C (c4) → fechamento EC → suplemento futuro → criação EC → regeneração futura explícita. **CERTA** quanto à antecipação de C. Desfazer também prepara C antes de EC e célula nos dois ramos. `app/escala/services/escala_auto_executor.py:100-108,143-148`, `app/colaboradores/services/vinculo.py:1146-1154,1168-1189`, x_1 |
+| Resolver dia | Atomic → C → atos do veredito → gerador do dia. **CERTA**. `app/ponto/services/veredito_celula.py:365-367,505-522` |
+| Cron | Atomic por lote → empresas crescentes → C em lote crescente → regenerações de hoje → gerador. **CERTA** quanto a E/C/EC/célula. `app/ponto/management/commands/gerar_celulas.py:367-379` conforme x_1 |
+| `diff_col900` | Atomic externo de ensaio → empresas na ordem recebida → regenerações diárias na ordem do arquivo. **VARIOS DONOS / ENTREGA TARDIA**. `app/ponto/services/diff_frota.py:60,72-90`, `app/ponto/management/commands/diff_col900.py:59-79`, `app/ponto/portas/celula.py:1312` |
+| `censo_fase_12x36 --curar` | Cada segmento chama `executar_vinculo`, que abre seu próprio atomic e prepara E/C na c4. **CERTA** quanto ao C inicial. `app/ponto/management/commands/censo_fase_12x36.py:401-434`, `app/colaboradores/services/vinculo.py:198,226`, x_1:241 |
+
+### Regressões, consequências e sítios de cura
+
+- **Cadastro de tipo.** A c4 cria uma recusa mesmo em uma única empresa. Colaborador 10 sem cobrança e regeneração idempotente, seguido de colaborador 20 com cobrança viva, passaria pela preparação de entrega antes de C20 na base. Na c4, C10 já foi registrado e a porta recusa a entrega faltante. A exceção é engolida e registrada no log, interrompe a propagação passada e o suplemento futuro ainda roda. A tela pode afirmar sucesso e mencionar somente dias barrados pela lavra. Preparar o universo de donos de todas as EC do tipo antes de `tipo.save`, em `cadastro_tipo.py:309` e `:379`, travando coletivamente empresas e donos. `app/ponto/portas/celula.py:278-290`, x_1:274-303, `app/escala/services/cadastro_tipo.py:327-330`, `app/escala/views_wizard.py:108-126`. Também atinge o aceite de LIMBO pelo chamado, que posteriormente fecha chamados e comunica sucesso. `app/chamados/views.py:466-469`, `app/chamados/services/limbo_folgas.py:84-98`. Repetição automática [nao verificado].
+
+- **Passivo validado.** A base tomava entrega após C quando havia cobrança. A c4 levanta `EntregaNaoTravada`, que deriva de `RuntimeError`; os tratamentos existentes são de `RegenRecusada`, `RegenRecusadaDoPar` e `AtoDoPlantioMudou`. O par corrente volta inteiro, os anteriores concluídos sob `--apply` permanecem, e a exceção impede o relatório final. Antecipar a entrega dentro de `reparar`, na linha 431, antes da trava do plantio da linha 437. `--ensaiar` tem atomic externo único, exigindo o preparo coletivo antes do primeiro par. `app/folha/export.py:645-665`, `app/chamados/services/passivo_validado.py:431-464,549-553`, `app/chamados/management/commands/materializar_passivo_validado.py:102-114,117-130`. O comando é um ato sob aval, sem agendamento. `app/config/crons.py:950-955`.
+
+- **Ensaio COL900.** A base já podia tomar entrega depois de C e donos fora de ordem quando havia cobranças. A c4 registra todo C mesmo sem cobrança e pode recusar a próxima empresa. Preparar as empresas e o conjunto de donos globalmente antes do primeiro `_mutacao`, no atomic de `diff_frota.py:72`. O ensaio sempre desfaz, inclusive quando falha, e sem retorno de `medir` não imprime a tabela. `app/ponto/services/diff_frota.py:72-98`, `app/ponto/management/commands/diff_col900.py:59-81`, x_1:274-303.
+
+### Chamadas sem atomic exterior antes da porta
+
+- `corrigir_escala_retroativa`: schema context, cadastro/trilha gravados, regenerador depois, suplemento depois. Recusa por cobrança concorrente na c4 pode deixar o cadastro gravado e a regeneração interrompida. A cura mínima é abrir atomic no `_aplicar`, depois das validações e antes de qualquer escrita, com `_travar_antes_da_regeneracao`. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:48-51,158-162,191-245`, `app/config/crons.py:1521`.
+- `curar_residuo_bug115`: chama diretamente o gerador, que possui atomic próprio e agora prepara C. O atomic do tratamento ambíguo é separado. `app/ponto/management/commands/curar_residuo_bug115.py:100-101,123-131,133-147`.
+- `aplicar_col900`: regeneração diária sem atomic exterior, atos anteriores sobrevivem a uma falha de dia subsequente. `app/ponto/management/commands/aplicar_col900.py:227-247`.
+- `censo_fase_12x36 --curar` captura exceção e imprime `RECUSADO`, prosseguindo com os segmentos posteriores. O cron agenda somente `--lavrar`. `app/ponto/management/commands/censo_fase_12x36.py:427-434`, `app/config/crons.py:692-693`.
+
+### Saldo de ordem anterior à c4
+
+Mesmo nas bordas que passaram a preparar C antes de EC/célula, existe aquisição posterior de Chamado quando o regenerador marca uma cobrança órfã. Ele grava a célula, chama `_marcar_cobrancas_orfas`, que chama `renovar_contexto`, que por sua vez adquire C e Chamado. `app/ponto/portas/celula.py:371-388`, `app/ponto/management/commands/gerar_celulas.py:252-265`, `app/chamados/services/contexto.py:101-104`, `app/chamados/models.py:529-540`.
+
+O cartório também contém fechos após a primeira passada gravar a lâmpada. `app/ponto/services/cartorio.py:1120-1138`.
+
+Para cumprir integralmente a ordem canônica fornecida, as bordas que chegam ao passado com cobranças precisam preparar também o universo de disputas, chamados e perguntas afetados pela porta existente `PerguntaDisputa.trava_na_ordem`, antes de EC e células. `app/chamados/models.py:3251-3259,3277-3287,3301-3342`.
+
+Impasse ocorrido em produção, abrangência nominal e efeito financeiro [nao verificado].
 
 ## 19/12 22:31 · sessao 0ad094c656b4 · - · - · origem=Ronald (tmux)
 
@@ -2018,17 +2060,4 @@ Todos os blocos passaram por `git apply --check --recount --unidiff-zero` sobre 
 
 A certificação pelo Code e pelo opus verificador permanece pendente [nao verificado].
 
-## 19/12 21:17 · sessao fb69244e80c9 · PISTA-PESO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certifica RED-CERTO e opus verifica APROVA-DIFF | onde: bin/tests/test_suite_rota_pista.sh:1011
-
-Entrega completa no [r.md](/tmp/tmp.zqjGRfSqVm/r.md:1), com as decisões D1–D10, os casos do aval e os 13 mutantes em blocos `diff`.
-
-- Sintaxe dos três scripts: rc 0.
-- RED antes da cura: ambos os selos retornaram rc 1.
-- Após a cura: ambos retornaram rc 0.
-- M1–M13: RED observado em todos, com os diffs conferidos por `patch --dry-run`. [Provas](/tmp/tmp.zqjGRfSqVm/r.md:31)
-
-Certificação formal pelo Code/opus e condição PRONTO em produção [nao verificado].
-
-_5283 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5284 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
