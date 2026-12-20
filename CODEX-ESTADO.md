@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 22:35** · publicado em **19/12/2026 22:36** (UTC-3)
+> Ultima resposta processada: **19/12/2026 22:40** · publicado em **19/12/2026 22:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 22:40 · sessao c690dc4921b1 · - · - · origem=Ronald (tmux)
+
+**Escolha técnica A.** Toda escrita automática coberta, inclusive reescrita de futura existente, pode correr com desligamento retroativo. A guarda de passivo se aplica às duas operações. `app/ponto/portas/celula.py:360-389,1504-1523`
+
+- B restrita a nascimento falha quando o regenerador restaura `trabalha=True` após neutralização pelo desligamento, ou escreve sobre vínculo posterior recusado no encerramento. `app/colaboradores/services/vinculo.py:673-698,716-727,917-927`
+- C pela absorção de vínculos posteriores tem mecanismo existente, mas não impede escrita por instância previamente carregada e altera a vigência histórica. `app/colaboradores/services/vinculo.py:816-883`, `app/docs/CORTES.md:610-611`
+- A exige resolver as regressões de ordenação provocadas pela aquisição incondicional, conforme PRINCÍPIO e LEI-AKITA 6. `CLAUDE.md:22-25,162-170`
+
+**Correção do censo:** `marcar_trabalha_em_feriado` possui `@transaction.atomic` na cópia. A alegação de falha certa por autocommit em `sincronizar_feriado_admin` não se sustenta. `app/colaboradores/services/vinculo.py:929-930`
+
+**Cache de donos:** o desligamento grava situação e data na mesma instância devolvida pela releitura. O escopo de memo é documentado para atos que somente leem cadastro. Produtor de estado desatualizado relevante à O50 dentro desse escopo [nao verificado]. `app/chamados/services/trava_do_colaborador.py:19-29,103-123`, `app/colaboradores/services/desligamento.py:158-184,230`, `app/colaboradores/services/colaborador.py:127-139`
+
+Nenhum arquivo alterado.
+
+## 19/12 22:39 · sessao ec7b909e8289 · - · - · origem=Ronald (tmux)
+
+**Conclusão técnica: A — a trava deve cobrir ambas as portas quando podem escrever ou rejulgar.** Restringi-la a nascimento, cobrança viva ou cadastro já desligado deixa contraexemplos reproduzíveis pelo código. `app/ponto/portas/celula.py:274-303,361-386,1471-1523`
+
+### 1. Intercalações
+
+- O desligamento efetivo trava o colaborador, grava situação e demissão, bloqueia acesso e tenta fechar os vínculos ativos. `app/colaboradores/services/desligamento.py:154-184,230-232`
+- Fecha somente vínculos iniciados até D. O suplemento alcança células geradas existentes, estritamente depois de hoje, no trecho alterado pela vigência. O fechamento por `update()` não dispara o signal de vigência. `app/colaboradores/services/vinculo.py:674-719,917-926`, `app/ponto/services/cadastro_futuro.py:23-42,57-75`
+- Para futura gerada pelo vínculo encerrado, sem outro vínculo cobrindo, a neutralização deixa `trabalha=False`, geradora nula, DNA sem marcos e desfaz o julgamento anterior. `app/ponto/portas/celula.py:306-354`
+
+**Gerador:** cron lê vínculo ativo e colaborador ainda ativo. D efetiva e encerra normalmente o vínculo, mas a célula futura está ausente durante o suplemento. O gerador usa a fotografia antiga e insere trabalho depois do commit de D. Se o vínculo começar após D, a recusa do fechamento produz o mesmo resultado. `app/ponto/management/commands/gerar_celulas.py:367-379`, `app/ponto/portas/celula.py:1465-1514`, `app/colaboradores/services/vinculo.py:674-719`
+
+**Regenerador:** o wizard do tipo materializa EC e colaborador antes de regenerar os dias até hoje. D pode efetivar depois dessa leitura, e o regenerador antigo criar trabalho após D. Também pode transformar uma folga existente em trabalho, inclusive pelo suplemento futuro, quando a EC é recusada no encerramento ou é inativa com fim futuro. `app/escala/services/cadastro_tipo.py:334-383`, `app/ponto/portas/celula.py:361-386`, `app/colaboradores/services/vinculo.py:917-926`
+
+Se gerador ou regenerador concluir antes de D, a futura própria poderá ser neutralizada pelo encerramento normal. Passado, hoje, vínculos recusados e células protegidas podem permanecer como passivo mesmo sob a disciplina da c4. `app/ponto/services/cadastro_futuro.py:23-29`, `app/colaboradores/services/vinculo.py:674-719`, `app/ponto/portas/celula.py:326-354`
+
+### 2. Releitura sem trava
+
+Fecha o caso em que D já confirmou antes da releitura. Continua possível D confirmar depois da última consulta e antes de `create()` ou `save()`. A trava da célula existente do suplemento não resolve EC recusada ou inativa, que D não visita. `app/ponto/portas/celula.py:305-386,1494-1523`, `app/ponto/services/cadastro_futuro.py:30-42`, `app/colaboradores/services/vinculo.py:917-926`
+
+O juiz permite demissão retroativa anterior ao início da EC, portanto não há seleção segura de futuros candidatos pela data inicial da EC. `app/colaboradores/services/desligamento.py:57-101`
+
+### 3. Achado sobre o censo
+
+A alegação de quebra por autocommit de `sincronizar_feriado_admin --apply` precisa ser corrigida. A cópia efetivamente possui `@transaction.atomic` imediatamente antes de `marcar_trabalha_em_feriado`. `app/colaboradores/services/vinculo.py:929-930`
+
+Frequência e efeito monetário das intercalações em produção [nao verificado].
 
 ## 19/12 22:35 · sessao 169829426f07 · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
 
@@ -1997,83 +2039,4 @@ diff --git a/app/chamados/services/materializacao.py b/app/chamados/services/mat
 
 LEI-AKITA: origem=app/chamados/services/desenlace.py e explicador.py, testemunha=chamados/juizes.py::_decisao_materializacao_de_fato, RED=app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py, quem-mais-le=modal_fio.html, juizes novos=0, padrao=Single Source of Truth
 
-## 19/12 21:21 · sessao b447efa191fd · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o aval e reencaminhar M6 e M11 quando houver vaga elegivel | onde: bin/trava_teste.sh:35-42, app/docs/CORTES.md:830
-
-## DIVERGENCIAS — 0
-
-Nenhuma falsidade ou violacao de lei demonstrada. O aval respeita a precedencia da ORDEM VIVA ao proibir alteracoes nela e preserva a obrigatoriedade dos mutantes (x_1, PROIBIDO; `app/docs/CORTES.md:747,830`).
-
-## NOTAS
-
-### 1. Conferencia dos fatos
-
-| Afirmacao do aval | Conferencia |
-|---|---|
-| Verificador ainda fechado | Confere. Diretorio contendo apenas `q.md` de 16:44 (x_2). |
-| Espera pelo recorte | Confere. `lanca.sh` espera as tres filas, monta o placar e julga o recorte antes de chamar o Codex (x_2). |
-| Dois jobs esperando a trava | Confere no retrato fornecido. M6 e M11 correspondem aos processos da trava 423029 e 1608133. O titular informado e 2596532, da PISTA-PESO (x_2). |
-| Esperas de 52 e 11 minutos | Confere por arredondamento. As idades de 54:22 e 13:04 as 21:18:12 correspondem a aproximadamente 52 e 11 minutos as 21:16 (x_2). |
-| Transbordo pela linha 606 | Confere. A mensagem literal dos dois logs coincide com `bin/suite.sh:606`. A rota prossegue para a trava em `bin/suite.sh:821-827,886-896`. |
-| SEM-TRANSBORDO ainda sem cura | O transbordo continua demonstrado (x_2; `bin/suite.sh:606`). Estado individual da obra SEM-TRANSBORDO-VM-V4-1912-2045 [nao verificado]. |
-| Volta verde desde 17:59 | Confere. `rc=0`, 21.042 testes, zero vermelhos, zero fora da catraca e ruff=0, as 17:59:45 (x_2). | [nao verificado]
-| DIA depende da INTERVALO | Confere. A DIA pode construir em arquivos que a INTERVALO nao toca, ficando o restante e o pouso dependentes dela (x_3; `app/docs/CORTES.md:845`). |
-
-O historico completo de abertura do verificador antes da medicao permanece [nao verificado].
-
-### 2. Compatibilidade com leis e cortes
-
-- **L-074:** preservada. O novo pedido passa pela rota normal da suite, mantendo a trava da VM e o rc do processo (`app/docs/LEIS.md:103`; `bin/suite.sh:827,886-896,937-943`).
-- **LEI-AKITA 6 e 9:** o desbloqueio operacional cabe no escopo literal do aval (`CLAUDE.md:24-32`; x_1, OBJETIVO e PROIBIDO).
-- **PECA-E-PISTA:** as regras 2 e 3 tratam da inteira de pre-opus e de obra nova. A regra 4 trata de volta superada. O presente aval traz autorizacao expressa para reencaminhar suites em espera da volta vigente (x_1; x_4; `app/docs/PROMPTS.md:3906`; `.claude/skills/paradas-e-avais/SKILL.md:52-53`).
-- **ORDEM VIVA:** vaga elegivel exige respeitar a precedencia de SELOS-LENTOS, B3-SOLTA, ESMERIL e PISTA-PESO quando tiverem passo andavel. INTERVALO permanece primeira na raia de produto (`app/docs/CORTES.md:830`; `app/docs/BACKLOG.md:8-9,2024`). A disponibilidade atual desses passos [nao verificado].
-- **MUTANTE-SO-NO-FIM:** o PROXIMO apresenta f20d na cadeia que segue para DIFF, inteira e opus final, coerente com o corte de 17/12 (x_2; `app/docs/CORTES.md:747`).
-- **REAPONTA-SEM-PAR:** a omissao e pertinente ao objeto deste aval. O corte anterior trata da retirada da dependencia da PAR (`app/docs/CORTES.md:740`).
-
-### 3. Encerramento e novo pedido
-
-**Distincao entre espera e execucao**
-
-- Espera: `flock -w` antes de adquirir a trava. Esgotado o prazo, devolve 75 (`bin/trava_teste.sh:35-39`).
-- Execucao: depois do flock, publica o titular em `.quem` e chama o comando (`bin/trava_teste.sh:40-42`). O modo `--na-vez` confere a arvore antes de executar os testes (`bin/suite.sh:161-174`).
-
-A presenca de `--na-vez` no argv da trava, isoladamente, e insuficiente para provar que a suite comecou. A confirmacao da espera precisa ocorrer imediatamente antes do encerramento, incluindo o grupo de processos criado por `setsid` (x_2, comum.sh e processos; `bin/suite.sh:898-924`).
-
-**Preservacao do veredito e do universo**
-
-O `na_pista` espera o processo, captura `RC=$?` e exige o marcador final `OK` ou `FAILED`. Sem esse marcador, espera 30 segundos e repete a mesma chamada, ate 40 tentativas (x_2, comum.sh).
-
-Encerrar uma tentativa comprovadamente em espera preserva o mesmo caso para o novo pedido. O placar final enumera os 20 casos explicitamente, espera rc 0 para controle e rc 1 para os demais. Resultado ausente entra em `ruim`, impedindo o verde (x_2, lanca.sh). [nao verificado]
-
-A implementacao da gravacao individual dos `.v` no `fila.sh` [nao verificado].
-
-RED2 deve ser preservado. O `ROTA FOTO` registrado em x_2 corresponde a um pedido ja aceito pela pista (`bin/suite.sh:670-679`).
-
-**Se a vaga desaparecer durante o reenvio**
-
-A rota mede novamente as pistas. Pode encontrar outra vaga, aceitar uma fila com estimativa dentro do limite ou retornar a espera da VM (`bin/suite.sh:514-547,595-606,821-827`). Os selos contemplam esses caminhos (`bin/tests/test_suite_rota_pista.sh:654-663`; `bin/tests/test_suite_pista_c16.sh:212-229`).
-
-Existe uma janela entre medir e pedir. A vaga imediata exige menos de dois jobs entre rodando e fila, mas a medicao e o pedido sao operacoes distintas (`bin/suite.sh:505-516,669`). A reserva atomica dessa vaga [nao verificado].
-
-Na medicao fornecida, nenhuma pista possui vaga imediata: pista3 tem 2 rodando e 19 na fila, pista tem 2 rodando e 4 na fila (x_2, estados das pistas). Portanto, naquele instante, aplica-se a condicao **“sem vaga, ficam onde estao”** de x_1.
-
-### 4. PRONTO
-
-Cumprivel, condicionado aos resultados e a disponibilidade das vagas:
-
-- `recorte_f20d/r.rc` e produzido apos a colheita dos 20 casos (x_2, lanca.sh).
-- `verif_f20d/r.rc` e produzido pela cadeia subsequente. Se o recorte ou a volta falharem, recebe rc 3 com `nao aberto`. Com ambos no esperado, a chamada do Codex ainda pode aguardar admissao (x_2, lanca.sh).
-- O PROXIMO deve registrar agora a dependencia pelo recorte e avancar conforme os resultados forem colhidos (x_2, PROXIMO e lanca.sh).
-
-A conclusao verde efetiva do recorte e do verificador permanece [nao verificado]. A identidade Git da copia tambem permanece [nao verificado], pois o diretorio fornecido nao possui metadados Git acessiveis. [nao verificado]
-
-## 19/12 21:20 · sessao 9097750d0c39 · VINCULO-DE-HOJE-FORA-DO-CENSO · sonda · origem=Code
-
-RESUMO: verde | proximo: encerrar leitura | onde: saida da sonda [nao verificado]
-
-1. `entregue=False trancada=False` — 7 empresas (saída da sonda).
-2. Entregues sem tranca — nenhuma listada. Criações, exclusões, alterações e divergências entre velho e novo — [nao verificado].
-3. Linhas do estoque cuja atualização seria bloqueada — [nao verificado].
-
-_5285 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5287 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
