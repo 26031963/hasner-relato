@@ -1151,6 +1151,8 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:05 colhido HJ-066 construtor_c1/r.rc (06:04 rc=0) -- diff lido: so os 4 cards saem; recorte, volta e verificador lancados
 - 06:05 colhido SELOS-LENTOS-CENSO-300 censo_n_vagas_a/r.rc (06:04 rc=0)
 - 06:05 colhido SELOS-LENTOS-CENSO-300 censo_n_vagas_b/r.rc (06:04 rc=0) -- o custo e a sondagem de descritores em todo git e python3, que so o caso lease_fds le
+- 06:08 DESPACHO SELOS-LENTOS-CENSO-300: conferencia do aval ORDEM-VIVA-1912-1005 no papel verificador (a de 19/12 saiu verde no papel leitura, sem recibo) -> Codex; cura do tempo do test_codex_n_vagas.sh -> Codex construtor_nv1, encadeado no recibo
+- 06:08 colhido VINCULO-DE-HOJE-FORA-DO-CENSO verif_pr2/r.rc (06:06 rc=0)
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
@@ -15444,6 +15446,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 06:07:32 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d471256291 (48 car., na trilha privada)
 
 **20/12 06:07:13 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d471256291 (48 car., na trilha privada)
 

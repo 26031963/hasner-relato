@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:08** · publicado em **20/12/2026 06:08** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:10** · publicado em **20/12/2026 06:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:10 · sessao 37a4466ef563 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: verde | proximo: colher perfil_n_vagas e conferir escopo do brief | onde: app/docs/RELATO.md:1118-1153
+
+**A.** Substituída integralmente pela ORDEM-VIVA-1912-1012, em 19/12 às 10:12. Entrou a DIA no PRODUTO. Às 11:54, a MOTOR saiu. A SELOS-LENTOS conservou o topo e a precedência sobre toda vaga andável. (app/docs/BACKLOG.md:8-12,2023-2024)
+
+**B. Conferência dos fatos**
+
+- Saídas corretas: RECALCULO pousada, O317 encerrada às 19:49 e PETREA pousada às 20:07. (app/docs/RELATO.md:11098,11710; app/docs/BACKLOG.md:1813)
+- Marcador, raias, PAREI e precedência conferem. Aplicação às 10:09 registrada. (app/docs/RELATO.md:1483-1493, cópia; app/docs/BACKLOG.md:8-12)
+- A espera c1b pela g1b existia e foi revertida às 10:09. (app/docs/RELATO.md:1436,1483-1485, cópia)
+- B3 já fechada às 01:28. A condição de pouso de qualquer volta está registrada na ESMERIL. O antigo PROXIMO literal [nao verificado]. (app/docs/BACKLOG.md:1197,2992)
+- Restrições da LIMPEZA e REGISTRO preservadas. Cumprimento integral [nao verificado]. (app/docs/BACKLOG.md:2024)
+- A pergunta da PIRAMIDE recebeu resposta às 19:45. EC141 aberta na cópia, situação atual [nao verificado]. (app/docs/RELATO.md:2,395,1901, cópia)
+- Dial 2 preservado. (bin/codex_vagas.conf:1)
+
+As mudanças posteriores preservam a prioridade da SELOS. Entretanto, os 323,5 s medidos hoje deixam sua meta pendente. (app/docs/BACKLOG.md:2024; app/docs/RELATO.md:1118)
+
+**C.** Há remissão desatualizada: a LEITURA-LONGA-V2 cita a precedência da 1012 apontando para a 1005. O conteúdo da precedência é equivalente. (app/docs/CORTES.md:872, anexo)
+
+**D.** A prioridade está autorizada. A abertura imediata do construtor tem condições:
+
+- Perfil e brief ainda pendentes. (.claude/skills/fila-e-dossie/SKILL.md:16-35; app/docs/RELATO.md:1119-1153)
+- O corte das 08:50 autorizou uma volta exclusivamente no selo do censo. A cura de `test_codex_n_vagas.sh` exige fundamento próprio de escopo. (app/docs/CORTES.md:809, cópia; CLAUDE.md:31-32)
+- Rito pétreo, mão única, opus final e APROVA-DIFF continuam exigíveis. (CLAUDE.md:293-307)
+- Recibo da 1012 apresentado com rc=0. Correspondência do hash ao laudo vivo [nao verificado]. (bin/disjuntor.py:3502-3531)
+
+perguntas de lei: 0
 
 ## 20/12 06:08 · sessao 6b83f76af8fd · - · - · origem=Ronald (tmux)
 
@@ -2673,22 +2702,4 @@ A consulta para responder ao corte de impacto deve:
 
 [truncado em 20000 de 24813 caracteres]
 
-## 20/12 05:44 · sessao 96ae4f161be1 · - · - · origem=Ronald (tmux)
-
-O261-E-F5C-FILA-DO-OPUS
-
-- **(1)** Pergunta de lei registrada em `app/docs/RELATO-ARQUIVO.md:48333`. `qs_na_fila` inclui silêncio vencido (`app/chamados/services/painel.py:189-190`), mas a tarefa atual exclui resíduos históricos (`app/chamados/services/tarefa_do_dia.py:833-844`). O juiz anterior conserva a porta (`app/chamados/juizes.py:1948-1959`). Medir pelo `censo_alcance` e pela tarefa do dia, agrupando colaborador/dia. A decisão sobre a regra permanece [nao verificado].
-- **(2)** A pergunta consta em `app/docs/RELATO-ARQUIVO.md:48334`. Os conjuntos de donos permanecem duplicados, embora equivalentes (`app/chamados/services/vigia_fio.py:150`, `app/ponto/services/pautas_dos_discordantes.py:41,157`). O selo inspeciona somente o módulo do vigia (`app/chamados/tests/test_o261e_f5_alcance.py:324-331`). A decisão depende do corte previsto na pergunta de lei. Medir pela lista real e pelos censos `vigia_fio.py:296,524`. Três arquivos para unificar a fonte e selar, caso aprovado.
-- **(3)** Sim. `app/escala/services/cadastro_realidade.py:287` usa `date.today()` independentemente do instante fornecido à lista (`:1009,1030,1040`). A porta é `cadastro-x-realidade/`, condicionada à ação correspondente (`app/escala/urls.py:14`, `app/escala/views.py:746-766`). Medir pela própria `_jornada_que_mente`, que usa `periodos_do_dia` (`cadastro_realidade.py:270-301`). O diagnóstico cadastral envolve jornada que influencia dinheiro, mas efeito monetário do relógio [nao verificado]. Cura na passagem do dia da borda, em `cadastro_realidade.py` e teste.
-- **(5)** A documentação atual distingue o ato de validar, de escritor único, da coluna com vários escritores (`app/docs/JUIZES.md:43-44`), tornando a objeção original parcialmente superada. Materialização usa `p.carimbar` (`app/chamados/services/materializacao.py:2240`), enquanto resposta desfaz a validação e grava trilha (`app/chamados/services/disputa_emissao.py:1704-1715,1743-1753`). A divergência ato/coluna deve ser medida pela autoridade `DecisaoPergunta.composta` e pelo invariante `app/chamados/models.py:5167`. Defeito atual [nao verificado].
-- **Dono da ficha.** Sim, existe segunda tradução (`app/colaboradores/services/ficha.py:159-160` versus `app/chamados/juizes.py:1894-1910`). Divergência funcional [nao verificado], pois os vocabulários são distintos. Entrada pelo copiloto (`app/api/views_mensageria.py:1128-1150`, `app/colaboradores/services/ficha.py:275-277`). Medir fichas e partição real por chamado/dia. Cura potencial em `ficha.py` e selo, pela L-002 (`app/docs/LEIS.md:60`).
-- **(6)** Curado no requisito de lavra. `app/folha/portas_retencao.py:405-407` serializa `fila`, e `app/folha/fora_da_folha.py:362` publica o dado. O número literal na gaveta [nao verificado], pois a apresentação lê rótulos dos endereços gravados (`app/folha/retrato_folha.py:1178-1205`, `app/folha/portas_retencao.py:477-480`). Medir pela saída de `fora_da_folha` e `publicacoes_dos_dias`, contando dias e colaboradores com fio chamado. Corte `app/docs/CORTES.md:568`.
-- **(7)** Diferença de universos confirmada. O verbo None não recebe o véu em `app/chamados/services/verbos.py:47-52`; o painel exclui pelos verbos (`app/chamados/services/painel.py:316-331`), enquanto o juiz usa `qs_na_fila` (`app/chamados/juizes.py:1813-1832`). A opção b foi respondida no relato (`app/docs/RELATO-ARQUIVO.md:48310,48325`), mas a tarefa atual exclui None residual (`app/chamados/services/tarefa_do_dia.py:833-844`). Defeito funcional atual [nao verificado]. Medir a diferença entre as consultas reais, agrupando colaborador/dia, e conferir as saídas da tarefa.
-
-ORFAS-FILA-DO-VERIFICADOR
-
-- **(1)** Sim. A ação `pergunta_reate_na_emissao` é gravada (`app/chamados/services/disputa_emissao.py:507,515`), mas ausente em `ACOES` (`app/core/models.py:285-296`). O seletor lê essa lista, embora a consulta aceite ação literal (`app/core/views.py:682-706,729-735`). Porta auditoria, perfil com `ver_saude_sistema` (`app/core/urls.py:32`, `app/core/views.py:684`). Medir `LogAuditoria` pela ação e modelo, associando objeto à pergunta e ao colaborador/dia. Cura `core/models.py` e selo. Efeito monetário direto [nao verificado].
-- **(2)** Sim. Autoria preguiçosa é avaliada antes do savepoint (`app/core/observ.py:110-139`). Uma falha de banco nesse trecho pode comprometer o isolamento do negócio. Frequência e impacto real [nao verificado]. Medição exige falhas observadas e reprodução transacional. Cura em `core/observ.py` e selo, pela L-007 (`app/docs/LEIS.md:65`).
-- **(3)** O risco estrutural permanece. A foto precede o savepoint e pode ser publicada após exceção (`app/chamados/services/disputa_emissao.py:490-511`). O chamador principal é atômico (`:718-720,769-771`), e a fábrica tem segunda chamada direta (`app/chamados/services/fabrica_da_celula.py:160-176`). Produtor real concorrente desprotegido [nao verificado]. Medir eventos de reate com `falhou=True`, relacionando pergunta, colaborador e dia e conferindo atos concorrentes. Cura potencial em `disputa_emissao.py` e selo, após provar o produtor.
-
-_5472 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5473 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
