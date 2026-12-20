@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 16:08** · publicado em **20/12/2026 16:09** (UTC-3)
+> Ultima resposta processada: **20/12/2026 16:23** · publicado em **20/12/2026 16:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 16:23 · sessao 0882cd84b55d · - · - · origem=Ronald (tmux)
+
+Leitura de `app/ponto/services/ausencia.py` concluída em três comandos, com 17 portas de serviço identificadas e seus chamadores encaminhados à consolidação.
+
+Achados principais:
+
+- A Empresa é travada condicionalmente, antes do Colaborador, quando nenhum Colaborador está anteriormente travado. `app/ponto/services/ausencia.py:115-125`.
+- A alteração de uma ausência existente relê a linha sob `select_for_update(of=('self',))`, conferindo seu colaborador. `app/ponto/services/ausencia.py:128-142`.
+- A criação deriva `data_fim` antes das travas e posteriormente relê a admissibilidade do tipo sob `FOR SHARE`. `app/ponto/services/ausencia.py:462,499-509,541-563,91-103`.
+- O espelhamento de férias calcula a janela desejada antes de travar os donos. `app/ponto/services/ausencia.py:1608-1626`.
+- Backfill e reversão de origem das férias possuem caminhos próprios, sem aquisição explícita da trava de Colaborador. `app/ponto/services/ausencia.py:1935-1964,1983-1986`.
+
+A ordem integral dos chamadores externos, os bloqueios efetivos em produção e a aquisição efetiva das travas de FK permanecem [nao verificado].
+
+## 20/12 16:23 · sessao a56f2f9507d6 · - · - · origem=Ronald (tmux)
+
+Leitura do bloco A, 3 comandos utilizados.
+
+Abreviações de caminho: `S/` = `app/ponto/services/`. As travas delegadas ao núcleo de chamados devem receber as referências desse núcleo verificadas pelo agente principal.
+
+| Porta | Entidades na ordem observada | Atomic | Releitura | Efeitos | Guarda | Origem |
+|---|---|---|---|---|---|---|
+| Designar cobertura | INSERT OrdemSubstituicao com titular, substituto, Posto, escala e chamado (`S/cobertura.py:103-115`) → transição Chamado (`:117-128`) → nota (`:138`). Ordem das travas FK [nao verificado] | `:102` | Não, cadastro `:74-77`, disponibilidade `:85-93` | Push síncrono após atomic local `:161-188`, UPDATE ordem `:192` | Disponibilidade, IntegrityError `:145-159`, sem guarda colaborador local | Supervisor POST `:24-34` |
+| Declarar cobertura passada | Com nome: INSERT OrdemSubstituicao `S/cobertura.py:298-301` → marcar Pauta feita `:312-314` → transicionar Chamado `:318-327` → nota `:331-337`. Sem nome: chamado → nota → escrever Pauta `:339-350`. Travas FK e internas [nao verificado] | `:292` | Não, escala/marcos `:285-290` | Evento `:302-307` interno, sem push `:260-262` | Temporal e identidade `:280-290`; dedup `:295-296`, `:339`; sem guarda colaborador local | Pessoa `:252-268` |
+| Declarar dia, folga | Colaborador `S/declarar_dia.py:190` → `lancar_folga` com ec previamente lido `:191-193` → fechar fio `:205-209` | `:188` | Não para ec `:182` | [nao verificado] | Veto de precedência `:120`, trava C `:190` | Admin `:156-158` |
+| Declarar dia, falta | Delega `veredito_celula` `S/declarar_dia.py:213-219` | [nao verificado] | Delegado [nao verificado] | [nao verificado] | Veto anterior `:120`, confirmação retorno `:217` | Admin `:156-158` |
+| Autorizar HE período, prévia | `autorizar_em_lote` `S/autorizacao_he_periodo.py:277` → Pauta escrever `:299-302`, `:244-246`. Travas internas [nao verificado] | `:321`, rollback `:323` | Parcial, números medidos novamente `:280`, limite cadastro `:276` antes da porta | On_commit cancelado pelo rollback `:316-318` | Sem guarda C local | Pessoa `:306-318` |
+| Autorizar HE período, confirmar | Mesma sequência da prévia | `S/autorizacao_he_periodo.py:343` | Parcial `:276-280` | On_commit `:316-318`, pauta dentro atomic `:226-228` | Comparação diff `:345-346`, sem guarda C local | Pessoa `:330-339` |
+| Reconciliar cluster | Fechar chamados `S/cluster_espurio.py:191-193` → abrir chamados `:198-215`, travas delegadas | Sem atomic local `:178-218` | Não demonstrada; situação do objeto `:185`, escala ativa `:187`, pendências `:189` | [nao verificado] | Situação/escala `:185-188`, sem guarda C local | Cron/cartório `:179-181` |
+| Tratar legado cluster | Colaborador `S/cluster_espurio.py:281` → reabrir chamado `:289` | `:280` | Sim, relê chamado+colaborador `:283` e universo `:285` | Evento interno `:293-299` | Universo esperado `:264-268`, revalida `:285` | Pessoa, aplicar explicitamente `:241-242` |
+| Cobrar supervisão afastado | Pauta escrever `S/afastado_avisa.py:74-79` | Sem atomic local `:46-83` | Não; dedup antes `:62-68` | [nao verificado] | PK e dedup `:54-68`, falhas capturadas `:80-83` | Batida `:93-94` |
+| Lançar ausência pelo copiloto | Delega criar_ausencia `S/checar_ausencia.py:45-48` | [nao verificado] | [nao verificado] | [nao verificado] | Delegada [nao verificado] | Pessoa `:44-48` |
+| Registrar alerta | AlertaTurno get_or_create, referência Colaborador `S/alerta_turno.py:24-25`, FK real [nao verificado] | [nao verificado] | Não local `:19-25` | [nao verificado] | Idempotência get_or_create `:24` | Cron `:22` |
+| Apagar alertas ensaio | DELETE AlertaTurno `S/alerta_turno.py:32` | [nao verificado] | [nao verificado] | [nao verificado] | Exigir banco ensaio `:30-31` | Pessoa [nao verificado] |
+| Lavrar DiaPago | DELETE DiaPago `S/dia_pago.py:394` → bulk_create DiaPago `:395`, referência Colaborador `:377`, `:389`, FK real [nao verificado] | `:393` | Dados construídos antes `:377-390` | [nao verificado] | [nao verificado] | [nao verificado] |
+| Retratar exportada DiaPago | bulk_update DiaPago `S/dia_pago.py:622` → ajuste save `:626` → bulk_create `:629` | `:618` | Não, FechamentoMensal/grade `:545-548`, DiaPago `:550-551`, ajuste `:588-605` | Evento da guarda `:538-540` antes do atomic | Competência guardada `:535-544`, sem guarda C local | Comando `:506` |
+| Apurar furo exportada | UPDATE DiaPago true `S/dia_pago.py:761` → UPDATE false `:763` | `:759` | Não, furos recebidos `:730-734`, linhas/situação NULL lidas `:739-740` | Evento interno `:764-771` | Rejeita furos=None `:730`; sem guarda C local | [nao verificado] |
+| Medir diff_frota | Recalcular leitura `S/diff_frota.py:84-85` → callback mutacao `:86` → recalcular leitura `:87-88`, locks variáveis [nao verificado] | `:72`, rollback `:89` | Depende callback [nao verificado] | Rollback `:89` | Sem guarda C local | Pessoa [nao verificado] |
+
+**Inversões candidatas:** cobertura passada com nome percorre Pauta → Chamado, sem nome percorre Chamado → Pauta (`S/cobertura.py:312-327`, `:339-350`). A identidade de linhas conflitantes, aquisição efetiva das travas e concomitância em produção [nao verificado].
+
+**Cadastro antes da trava:**
+
+- Cobertura futura, disponibilidade pode mudar antes do INSERT (`S/cobertura.py:74-103`).
+- Cobertura passada, horários/tipo de escala podem ser antigos (`S/cobertura.py:285-301`).
+- Folga usa ec lido antes da trava C (`S/declarar_dia.py:182-193`).
+- HE usa limite da empresa antes da porta (`S/autorizacao_he_periodo.py:276-278`), âncora da Pauta por `colaborador.empresa_id` (`:239`).
+- Cluster pode selecionar situação, escala e célula antigas (`S/cluster_espurio.py:167-175`, `:185-198`), guardas internas da emissão [nao verificado].
+- Retrato DiaPago pode copiar abono/previsto/realizado/DSR/banco anteriores (`S/dia_pago.py:545-551`, `:588-629`).
+- Furo DiaPago pode sobrescrever linha que concorrente já apurou, filtros UPDATE usam apenas PKs escolhidas antes (`S/dia_pago.py:739-748`, `:761-763`). Ocorrência real [nao verificado].
+
+**Encaixe:** exigir_colaboradores_travados é candidato após trava de C na folga (`S/declarar_dia.py:190`) e legado cluster (`S/cluster_espurio.py:281`), sujeito ao registro de trava do helper. A cobrança afastado faz parte da batida e é tolerante a falha (`S/afastado_avisa.py:49`, `:80-83`, `:93-94`), portanto vedado exigir de modo que recuse a batida. Demais portas sem trava C local dependeriam de garantias do chamador [nao verificado].
+
+**Arquivos:** varredura `rg` em `abriu_nao_bateu`, `adesao`, `afastado_avisa`, `alerta_turno`, `alertas_ausencia`, `atestados_lote`, `autorizacao_he_periodo`, `aviso_da_batida`, `bordas_realizado`, `checar_ausencia`, `cluster_espurio`, `cobertura`, `credito_parcial`, `cxr_na_lista`, `declarar_dia`, `deslogados`, `dia_decidido`, `dia_do_colab`, `dia_pago`, `diagnostico_escala`, `dias_em_aberto`, `diff_frota`, `disputa`, `efeito_ausencia`, `efeito_mensal`. Leitura de janelas nos arquivos da tabela e `efeito_ausencia.py:28-65`. `cxr_na_lista.py:145` escreve MetricaSnapshot, demais arquivos somente varridos por `rg`, ausência absoluta de escritor [nao verificado]. Janelas truncadas pelo retorno do comando limitam a verificação integral.
+
+## 20/12 16:23 · sessao a6afcb0302fc · - · - · origem=Ronald (tmux)
+
+Leitura parcial de serviços concluída em três comandos. Os achados, sequências, referências e lacunas foram enviados ao agente principal. Nenhuma alteração realizada.
+
+O caso confirmado de ordem anteriormente invertida está documentado em `app/ponto/services/flip_batida.py:13-16`. A implementação atual trava Colaborador antes de Batida, em `app/ponto/services/flip_batida.py:20-25`.
+
+O geofence decide pelo posto e raio antes da trava de Colaborador, com esses valores incorporados ao chamado posteriormente. `app/ponto/services/geofence.py:258-292,357-358,394-398`.
+
+A ocorrência simultânea em produção e o impacto financeiro permanecem [nao verificado].
+
+## 20/12 16:23 · sessao 8cc5634875e4 · - · - · origem=Ronald (tmux)
+
+Relato de `cartorio.py` enviado ao agente principal, com referências, portas identificadas, ordens condicionais de trava e lacunas. Consumi os três comandos atribuídos.
+
+A releitura de células está comprovada sob a trava do colaborador, mas o objeto `Colaborador` recebido permanece em uso (`app/ponto/services/cartorio.py:1054`, `1096-1122`, `2211`). A proteção contra inversão Empresa → Colaborador existe na lavra unitária (`app/ponto/services/cartorio.py:2444-2470`, `2528-2532`). A abrangência dessa proteção nos chamadores com `reler_lote=False` permanece [nao verificado].
 
 ## 20/12 16:08 · sessao 2f4d987ca152 · MAPA-TRAVAS · leitura · origem=Code
 
@@ -1127,93 +1198,4 @@ Varridos `ponto/portas/celula.py`, `ponto/services/cadastro_futuro.py`, `veredit
 
 Pendentes de leitura integral `aplicar_col900.py`, `diff_col900.py`, `curar_residuo_bug115.py`, `backfill_b5_insumos.py`, `vigia_cadastro_futuro.py`, `_barreiras_da_permuta`, `invalidar_mensal_da_frota`, `gravar_furos` e view de `declarar_dia` [não verificado]. Nenhum dado de produção entregue permite contar essas ocorrências ou dinheiro errado [não verificado].
 
-## 20/12 15:45 · sessao abd868edf0a4 · - · - · origem=Ronald (tmux)
-
-Leitura de ausência, HE, carta de permuta e DiaPago consolidada e entregue ao agente principal com referências de arquivo e linha.
-
-O achado central é que `_travar_donos` adquire Empresa → Colaborador quando possível, mas omite Empresa quando já existe Colaborador registrado na transação. A aquisição seguinte é Ausência, cuja releitura confere o colaborador, sem conferir novamente a empresa escolhida anteriormente (`app/ponto/services/ausencia.py:115-143`).
-
-A ocorrência e o impacto financeiro em produção permanecem [nao verificado].
-
-Foram utilizados 13 comandos, com duas janelas de leitura acima do limite solicitado, informadas ao agente principal. Nenhum arquivo foi alterado.
-
-## 20/12 15:45 · sessao 90f4b93c717d · - · - · origem=Ronald (tmux)
-
-### Portas examinadas
-
-Referências abreviadas nesta tabela:
-
-- **V** = `app/colaboradores/services/vinculo.py`.
-- **R** = `app/escala/regua_defesa.py`.
-- **C** = `app/ponto/portas/celula.py`.
-- **F** = `app/ponto/services/cadastro_futuro.py`.
-- **T** = `app/escala/services/cadastro_tipo.py`.
-- **S** = `app/escala/signals.py`.
-- **E** = `app/escala/views.py`.
-
-A regeneração histórica, quando existe cobrança viva, trava Empresa (`C:267-278`, `app/folha/export.py:612`, SFU no_key) → Colaborador (`C:279`, `app/chamados/models.py:3304`, SFU no_key) → CelulaDia (`C:345,356`, INSERT/UPDATE, também `C:328,1564`). A regeneração futura começa por CelulaDia SFU em ordem colaborador/data (`F:31-33,52-56`), seguida de UPDATE (`C:356`). O instante efetivo de aquisição das travas FK em produção permanece [nao verificado].
-
-| Porta | Ordem real | Atomic | Releitura | Efeitos | Guarda | Agente |
-|---|---|---|---|---|---|---|
-| `escala_remove_colab` E:491-515 | EC UPDATE V:873 → via signal S:71-83, regeneração histórica Empresa→Colaborador→CelulaDia condicional, e futura CelulaDia SFU | V:870, C:267, F:52 | Não; seleção E:497-504 e validação V:863 precedem a trava | Trilha dentro V:874-880; eventos C:408-419,1563-1567 e rabo on_commit C:626, condicionais | Vigência V:863 e lavra C:333-340; sem guarda C antes do EC | Pessoa E:491-515 |
-| `realocar_regua_da_lista` E:698-708 | Segue `realocar_vinculo_para_destino` abaixo | V:198,226 | Parcial, conforme abaixo | Conforme abaixo | Gestor/POST E:683-687 | Pessoa E:698-708 |
-| `aplicar_proposta_da_lista` E:711-744 | Idem | V:198,226 | Parcial; proposta e vínculo são avaliados E:725-735 antes da trava | Idem | Predicado da proposta E:733-735, gestor e empresas visíveis E:725-728 | Pessoa |
-| `realocar_vinculo_para_destino` R:283-318 | EC UPDATE V:669 (fechar anteriores), CelulaDia SFU F:31-33 via V:683-690; EC UPDATE V:827 (absorver posteriores); EC save V:313 ou INSERT V:317-327, FK Colaborador/Posto/TipoEscala; signals S:71-83; regen histórica Empresa→Colaborador→CelulaDia condicional V:349-359 e futura V:362-366. Ordem depende dos ramos | V:198,226,668,826; C:267; F:52 | Parcial: EC fechado relido V:686, dono futuro F:58-61. Veredito do juiz V:90-177, EV existente e template V:210-215 permanecem anteriores à trava | Trilha V:375-411; outbox/on_commit C:408-419,626; restante pós-vínculo V:370-373 [nao verificado] | Piso/posto/desligado V:99-125, fase V:151-166, vigência V:669, lavra C:333-340; C inicialmente sem guarda | Pessoa R:283-318 |
-| `realocar_para_destino` R:321-332 | Idem, nota de chamado depois R:327-331 (trava da nota [nao verificado]) | Idem | Idem, destino de contexto do chamado R:323-324 | Nota depois | Idem | Pessoa |
-| `wizard_salvar` `app/escala/views_wizard.py:98-112` / `salvar_tipo` T:143 | TipoEscala save T:309 → frota ativa ordenada por C,pk T:344-355 → regen histórica condicional Empresa→Colaborador→CelulaDia → invalidação mensal C:125-131 (SQL do fechamento [nao verificado]); futuras de todos os EC T:362-373, sem ordem explícita → CelulaDia SFU F:31-33 → UPDATE C:356 → invalidação mensal | T:142, C:125,267, F:52 | Parcial. Template lido na view:102-107; EC lido T:344-345 e 370 antes de bloqueio; dono futuro relido F:58-61 | Regeneração síncrona T:325-332; outbox/on_commit conforme C:408-419,626 | Vigência e lavra C:177-190,333-340; C condicional histórica | Pessoa |
-| `TipoEscalaAdmin.save_model` `app/escala/admin.py:24-28` / `salvar_tipo_no_admin` T:376-384 | TipoEscala save T:379 → CelulaDia SFU F:31-33 → UPDATE C:356, suplemento futuro T:382 | T:378, F:52 | Parcial, dono futuro F:58-61; objeto do ModelForm T:377 | Rabo da regen C:626; sem invalidar mensal explicitamente T:382 | Guardas de regen C:177-190,333-340, sem C garantido | Pessoa |
-| `copiar_tipo_escala` E:376-387 / `copiar_tipo` T:391-414 | INSERT TipoEscala T:393; sem escrita direta em entidade alvo nesse corpo | Nenhum explícito T:391-414 | Não E:379-383 | [nao verificado] | [nao verificado] | Pessoa |
-| `excluir_tipo_escala` E:391-416 / `excluir_tipo` T:415-417 | DELETE TipoEscala T:417; EC protege template via FK conforme E:403-407 | Nenhum explícito T:415-417 | Não, uso/filhos lidos E:396-412 | [nao verificado] | Editabilidade, uso e históricos E:396-412 | Pessoa |
-| `reclassificar_base` T:118-139 | UPDATE TipoEscala T:136 | Nenhum explícito | Não T:132-136 | Logger T:137-138 | Escolha válida e motivo T:128-131 | [nao verificado] |
-| `derivar_tipo` T:425-449 | INSERT TipoEscala T:440 e INSERT TipoEscalaBloco T:448 | Nenhum explícito | Original lido T:429, antes de escrita | [nao verificado] | [nao verificado] | Serviço |
-| `corroborar_regua_da_lista` E:675-695 / `corroborar_regua` R:645-673 | EC UPDATE V:1108 (nota opcional R:669-672 depois, suas travas [nao verificado]) | V:1106 | Não; decisão R:655-664; foto da trilha V:1107 é SELECT anterior ao UPDATE | Trilha V:1113-1117 dentro, nota depois | Gestor/POST E:683-687; verifica confirmação prévia R:655-656; sem guarda C | Pessoa |
-| `avaliar_e_gravar_regua` R:728-773 / comando `termometro_regua` `app/escala/management/commands/termometro_regua.py:43` | EC UPDATE V:1108, duas chamadas possíveis R:739-742,766-768 | Uma por `gravar_regua`, V:1106 | Não, cálculo R:733-765 sobre EC prévio | Trilha dentro V:1113-1117 | Histerese e diagnóstico R:733-765; sem guarda C | Cron referido R:577-579; execução em produção [nao verificado] |
-| `desfazer_corroboracao` R:695-725 / comando `app/escala/management/commands/desfazer_corroboracao_regua.py:48` | EC UPDATE V:1108; depois rejulgar por `julgar_colab` R:675-691 (travas cartório [nao verificado]) | V:1106 | Não, EC prévio R:706-717 | Trilha dentro V:1113-1117; rejulgamento depois R:723 | Motivo e condição de confirmação R:706-712; sem guarda C | Pessoa/comando |
-| `vetar_cobranca_se_degenerada` R:36-70 | `ChamadoColaborador.abrir` R:51 (ordem de abertura [nao verificado] nesta leitura) | [nao verificado] | Não na decisão R:45-47 | [nao verificado] | Régua degenerada R:45-47 | Serviço |
-| `corrigir_vinculo_vigencia` `app/escala/management/commands/corrigir_vinculo_vigencia.py:51,86` | Ramo reabrir: EC UPDATE V:758 → CelulaDia futura SFU F:31-33, via V:778-780; demais ramos [nao verificado] | V:757; F:52 | Não, validação V:739-756 | Trilha no atomic V:759-772 | Motivo e vigência V:739-756; sem guarda C | Comando |
-| `fechar_avisos_regua_na_lista` `app/escala/management/commands/fechar_avisos_regua_na_lista.py:35,48` | Lê chamados vivos → `transicionar_com_pauta` + `cancelar`; sequência [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | Comando |
-| `lavrar_previsto_cego` `app/escala/management/commands/lavrar_previsto_cego.py:51,60` | UPDATE snapshot; encaminhamento DP com ordem [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | Comando |
-
-`EscalaColaboradorAdmin` é `SoLeitura` (`app/escala/admin.py:31-42`).
-
-### Inversões, decisão e guarda
-
-- Desvincular E:491-515 adquire EC primeiro (V:873), depois C condicional pelo signal S:71-77 e C:279. Realocar também começa pelo EC (V:669,313,317), podendo depois adquirir C (V:349-359, C:279). Invertem as portas C→EC do plano de folgas (`app/escala/views_plano_folgas.py:123-124`). Concorrência e bloqueio efetivos em produção [nao verificado].
-- Realocar pode adquirir EC→CelulaDia por fechamento anterior (V:669,683-690; F:31-33) e posteriormente Colaborador na regeneração histórica (V:349-359; C:279), conforme ramos. Desatualização de posto, estado de desligado, template e veredito de vínculo pode levar a escrever vínculo incorreto e regenerar DNA com cadastro antigo (V:90-177,210-215,303-327).
-- Termômetro e ações de confirmação/retirada calculam sobre escore e confirmação anteriores à trava, podendo sobrescrever decisão concorrente ou contador de avaliações (R:655-664,706-717,733-768; V:1107-1108).
-- Desvincular valida vigência usando EC obtido antes de qualquer trava (E:497-504, V:863-873). Reabrir idem (V:739-758). A guarda de vigência de fechamento em lote incorpora `data_inicio__lte` na própria escrita (V:669).
-- `exigir_colaboradores_travados` caberia após `PerguntaDisputa.trava_na_ordem` no ramo de regeneração com cobrança viva (C:279), onde a trava já foi tomada. Na entrada dos escritores `encerrar_vinculo`, `executar_vinculo`, `gravar_regua`, wizard/admin do template, a trava de C não se encontra garantida (V:198-414,854-881,1086-1118; T:142-384). Aplicá-la ali poderia recusar caminhos existentes. `_reler_dono_para_vinculo` existe (V:53-61), porém não aparece em `executar_vinculo` (V:198-414).
-
-### Cobertura
-
-Janelas lidas em `app/escala/views.py`, `views_wizard.py`, `admin.py`, `services/cadastro_tipo.py`, `regua_defesa.py`, `app/colaboradores/services/vinculo.py`, `app/ponto/services/cadastro_futuro.py`, `app/ponto/portas/celula.py`.
-
-Varridos por `rg` também `app/escala/models.py`, `signals.py`, `utils.py`, `services/{cadastro_realidade,regeneracao,regua_na_lista,escala_certa,*vigencia*,*fase*,*previsto*}`, `management/commands/*.py`, `app/chamados/{models.py,services/trava_do_colaborador.py}`, `app/folha/export.py`, `app/ponto/services/fechamento.py`, `app/ponto/management/commands/gerar_celulas.py`.
-
-Lacunas [nao verificado]: corpos restantes de signals, utils, comandos e serviços varridos; travas downstream de fechamento mensal, pós-vínculo, recalibragem de âncora, cartório, nota, Pauta/ContadorPauta. Duas janelas excederam 120 linhas por erro operacional. Limite total de 14 segmentos shell respeitado. Nenhum arquivo escrito.
-
-## 20/12 15:44 · sessao 5898c581b05d · - · - · origem=Ronald (tmux)
-
-RESUMO: achado | proximo: consolidar a ordem com as portas de serviços | onde: app/chamados/models.py:3304.
-
-A ordem explícita do atendimento é Colaborador → Disputa → Chamado → Pergunta, por PK crescente. O retrato HE opcional precede o Colaborador. `trava_na_ordem` exige transação aberta e registra o proprietário travado. A guarda consulta esse registro e a releitura também exige que a linha exista (app/chamados/models.py:3287-3342, app/chamados/services/trava_do_colaborador.py:92-159).
-
-**Exceções relevantes encaminhadas ao consolidante**
-
-- As portas de urgência, SLA e escalonamento adquirem Colaborador → Chamado somente quando já estão dentro de uma transação. As condições são avaliadas na instância antes dessa aquisição (app/chamados/models.py:529-670).
-- `aparar_motivo_respondido`, `anotar_contexto`, `renovar_contexto` e `limpar_resolucao_residual` escrevem Disputa sem trava explícita própria do Colaborador, usando valores que já estão na instância (app/chamados/models.py:2431-2438,2602-2607,2620-2625,2837-2841).
-- `PerguntaDisputa.save` contém guarda do par resposta/carimbo e atomic para a escrita e o evento de célula. A leitura do par pode concorrer com outro save fora da ordem explícita, conforme registrado no próprio código (app/chamados/models.py:4331-4376).
-- `DecisaoPergunta.registrar` exige Colaborador registrado para lote preenchido, mas lote vazio com projeção chama diretamente o save (app/chamados/models.py:5305-5310,5322-5335).
-- As FKs para Colaborador, Chamado, Disputa, Pergunta, CelulaDia e Ausencia foram inventariadas e enviadas ao consolidante. O momento de verificação das constraints e a ordem das respectivas travas no PostgreSQL permanecem [nao verificado].
-
-Foram entregues ao agente principal as portas individuais, suas sequências, guardas, pontos de transação, efeitos, releituras, chamadores e janelas efetivamente examinadas. A cobertura integral de todas as implementações e a incidência concorrente em produção permanecem [nao verificado].
-
-## 20/12 15:44 · sessao 526763bd3c90 · - · - · origem=Ronald (tmux)
-
-Concluí a leitura de fechamento, cartório e regeneração de competências exportadas dentro dos 13 comandos destinados a esta parte. O inventário das portas, travas, guardas, efeitos e lacunas foi encaminhado ao agente principal.
-
-Achado central: o recálculo mensal direto carrega células, batidas e vínculos e calcula o resultado antes de adquirir Empresa e Colaborador. A releitura sob trava confere apenas a empresa e determinados insumos de faltas. O caminho serializado por evento, por sua vez, adquire essas travas antes de carregar os insumos. `app/ponto/services/fechamento.py:840-994`, `:1104-1164`, `:2249-2264`, `:2322-2326`.
-
-A comprovação de ocorrências simultâneas, valores incorretos exportados e bloqueios efetivamente provocados por concorrência permanece [nao verificado].
-
-_5753 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5757 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
