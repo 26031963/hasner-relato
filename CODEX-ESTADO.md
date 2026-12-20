@@ -1,7 +1,166 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 03:26** · publicado em **20/12/2026 03:26** (UTC-3)
+> Ultima resposta processada: **20/12/2026 03:31** · publicado em **20/12/2026 03:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 03:31 · sessao 6a2329eeba79 · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | proximo: corrigir a leitura concorrente do K10 e repetir a certificacao | onde: app/folha/services/competencia_paga.py:49
+
+## Achados
+
+### BLOQUEIA 1 — K10 pode declarar não paga uma competência continuamente entregue
+
+Contraexemplo com o produtor real de TXT:
+
+1. Existe um TXT vigente A, sem marca externa.
+2. K10 carrega A em `linhas`.
+3. Outra transação registra e confirma o TXT B da mesma competência.
+4. `anotar_vigencia` consulta novamente o banco, encontra B e anota A como não vigente.
+5. K6 recebe somente A e responde `False`. K10 também responde `False`, embora a competência tenha permanecido entregue durante toda a operação.
+
+A primeira leitura está em `app/folha/services/competencia_paga.py:49`, a segunda em `app/folha/models.py:242`, e a exclusão do TXT anterior em `app/folha/export.py:700`. O produtor real está em `app/folha/views.py:300` e `app/folha/models.py:213`.
+
+A fragilidade vem do carregamento de vigência do próprio K6. Deve ser corrigida na autoridade existente, preservando o juiz único. Ocorrência efetiva em produção [nao verificado].
+
+### FILA 1 — Migration aceita tabela incompatível
+
+Contraexemplo: uma tabela com o nome esperado, porém sem a restrição de unicidade ativa, passa pela reaplicação da 0014. A operação verifica somente o nome e avançará o estado da migration. O teste reaplica sobre a mesma tabela criada originalmente, portanto não exercita incompatibilidade de esquema. `app/folha/migrations/0014_competenciapagaforadosistema.py:10`, `app/folha/migrations/0014_competenciapagaforadosistema.py:57`, `app/folha/tests/test_competencia_ja_paga.py:403`.
+
+Existência de tabela incompatível em produção [nao verificado].
+
+### FILA 2 — Catraca ainda permite escrita não atribuída
+
+Experimentei o varredor em memória com estes três contraexemplos:
+
+- `empresa.competenciapagaforadosistema_set.create(...)`
+- `empresa.competenciapagaforadosistema_set.filter(ativo=True).update(ativo=False)`
+- `form.save()` dentro do `save_model` do admin.
+
+Os três foram classificados com entidade `None`, que a catraca ignora. O gerente reverso implícito decorre da FK sem `related_name` explícito. `app/folha/models.py:78`, `app/core/censo_escritas.py:153`, `app/core/censo_escritas.py:724`, `app/folha/tests/test_chokepoint_folha_gate.py:40`.
+
+A execução dessas escritas por um produtor atual [nao verificado].
+
+### FILA 3 — Reversão pode devolver sucesso sobre carga ainda não confirmada
+
+Contraexemplo: a carga grava e anuncia o manifesto antes de inserir as marcas. Uma reversão simultânea, iniciada antes do commit da carga, encontra zero registros ativos, termina e deixa a carga original prosseguir. A mesma limitação ocorre quando se apresenta o manifesto ao tenant errado, pois ele contém somente UUID e triplas. `app/folha/management/commands/carregar_competencias_pagas.py:45`, `:94`, `:112`, `:123`.
+
+Execução concorrente ou reversão em tenant incorreto em produção [nao verificado].
+
+### FILA 4 — RED do holerite monta estado diferente do produtor
+
+A fixture cria um lote com `publicado_em` preenchido e deixa `estado` no default `PENDENTE`. A publicação real grava conjuntamente `estado=PUBLICADO` e `publicado_em`. O resultado do teste é compatível com o predicado K9, mas falta exercitar a publicação pela porta real. `app/folha/tests/test_competencia_ja_paga.py:165`, `app/holerite/models.py:53`, `app/holerite/management/commands/processar_lote_holerite.py:127`.
+
+## Verificação das oito perguntas
+
+### 1. Escritor, leitores e censo
+
+- **Escritores:** `marcar` cria e `desfazer` inativa. Admin e carga delegam aos dois. `app/folha/services/competencia_paga.py:107`, `:133`, `app/folha/admin.py:49`, `app/folha/management/commands/carregar_competencias_pagas.py:97`, `:126`.
+- **Leitores:** K10 individual e lote, planejamento e reversão da carga, consulta do admin. `app/folha/services/competencia_paga.py:23`, `:46`, `app/folha/management/commands/carregar_competencias_pagas.py:24`, `:112`, `app/folha/admin.py:15`.
+- O admin veda exclusão, restringe campos e encaminha a gravação ao serviço. `app/folha/admin.py:24`, `:37`, `:49`.
+- Shell e ORM permitem escrita direta. O censo detecta `create`, `update` e `bulk_create` pelo gerente explícito. A limitação dos gerentes implícitos está na FILA 2. `app/core/censo_escritas.py:67`, `:572`.
+
+**Comparação estática efetuada em memória**, na mesma árvore, reconstruindo a regra anterior do censo conforme x_1:
+
+| Medida | Resultado |
+|---|---:|
+| Sítios atribuíveis pela regra anterior | 406 |
+| Sítios atribuíveis pela regra atual | 408 |
+| Atribuições anteriores perdidas | 0 |
+| Novas atribuições | 2 |
+
+Os acréscimos são precisamente `app/folha/services/competencia_paga.py:107` e `:133`. A comparação utilizou o mecanismo de `app/core/censo_escritas.py:755` e `:774`. Comparação com uma checkout independente da base anterior [nao verificado].
+
+### 2. Resposta individual e lote
+
+O individual delega ao lote de uma tripla, usando a mesma normalização. Em estado estável, as respostas coincidem por construção. `app/folha/services/competencia_paga.py:23`, `:38`, `:66`.
+
+| Situação | Bool | Fonte |
+|---|---|---|
+| TXT vigente | `True` | `exportacao` |
+| TXT revogado, sem marca ativa | `False` | `None` |
+| TXT revogado, com marca ativa | `True` | `paga_fora_do_sistema` |
+| Marca desfeita, sem TXT vigente | `False` | `None` |
+| Sem fechamento, com marca ativa | `True` | `paga_fora_do_sistema` |
+| Sem fechamento, TXT ou marca | `False` | `None` |
+
+`app/folha/services/competencia_paga.py:46`, `:56`, `app/folha/export.py:703`.
+
+A ressalva concorrente é o BLOQUEIA 1.
+
+### 3. Janela da empresa
+
+Conforme. O mês e ano são os do fim da janela, pela autoridade existente. Com corte 15, dia 14/12/2026 pertence a dezembro e 15/12/2026 pertence a janeiro de 2027. `app/ponto/janelas.py:22`, `:36`, `:72`, `app/folha/services/competencia_paga.py:28`.
+
+### 4. Ordem das travas
+
+A marcação e o desfazimento adquirem a trava da Empresa antes da escrita. Essa é a mesma porta usada pelo exportador e fechamento. `app/folha/services/competencia_paga.py:102`, `:124`, `app/folha/views.py:157`, `app/ponto/services/fechamento.py:2336`.
+
+- Duas marcações deixam uma marca ativa, com autoria e motivo da primeira.
+- Marcação seguida de desfazimento deixa a marca inativa.
+- Desfazimento seguido de marcação cria outra linha ativa, preservando a anterior.
+- Duas cargas aplicadas serializam por Empresa em ordem crescente de PK. A segunda encontra as marcas ativas da primeira e exclui essas triplas do planejamento. [nao verificado]
+
+`app/folha/services/competencia_paga.py:104`, `:125`, `app/folha/models.py:95`, `app/folha/management/commands/carregar_competencias_pagas.py:85`.
+
+Ensaio efetivo com conexões concorrentes [nao verificado].
+
+### 5. Migration
+
+- Ida cria a tabela, índices, FKs e restrição da marca ativa.
+- Volta retira o modelo do estado e conserva fisicamente a tabela.
+- Reaplicação reutiliza a tabela preservada.
+
+`app/folha/migrations/0014_competenciapagaforadosistema.py:7`, `:26`.
+
+O código contém criação de tabela nova e referências às tabelas existentes. Reescrita de tabelas antigas não aparece na operação. Duração e impacto das travas de DDL em produção [nao verificado].
+
+A configuração SaaS declara `folha` como app de tenant e utiliza `TenantSyncRouter`. O RED da migration singular usa uma conexão, sem montar dois schemas. Funcionamento da ida, volta e reaplicação em múltiplos tenants [nao verificado]. `app/config/settings/saas.py:34`, `:93`, `app/folha/tests/test_competencia_ja_paga.py:375`.
+
+### 6. Carga
+
+Entra o produto de todas as Empresas cadastradas, inclusive inativas, pelas competências de `--desde` até 08/2026, inclusive. Marcas já ativas ficam fora. Setembro e posteriores ficam fora. A existência de fechamento ou TXT é irrelevante para o planejamento. `app/folha/management/commands/carregar_competencias_pagas.py:19`, `:23`, `:85`.
+
+A segunda aplicação pula marcas ativas e pode criar nova linha para uma tripla anteriormente desfeita. A reversão exige simultaneamente UUID do lote, marca ativa e tripla presente no manifesto. Uma substituição manual posterior com outro UUID ou sem UUID permanece preservada. `app/folha/management/commands/carregar_competencias_pagas.py:112`, `:117`, `app/folha/services/competencia_paga.py:104`.
+
+### 7. RED e mutantes
+
+O placar registra controle verde e **24/24 mutantes mortos**. `x_4_placar.txt:1`, `:25`. [nao verificado]
+
+| Mutantes | Conferência do motivo da morte |
+|---|---|
+| M1–M5 | Compatível com marca, revogação, inativação, custo e janela. `app/folha/tests/test_competencia_ja_paga.py:99`, `:123`, `:158` |
+| M6–M9 | Catraca e declaração da entidade. M6/M7 também provocam falhas auxiliares, mas a catraca real aparece entre as mortes. `x_4_placar.txt:7`, `:8`, `app/folha/tests/test_chokepoint_folha_gate.py:60`, `:68` |
+| M10–M15 | Compatível com validação, trilha, trava, idempotência e unicidade. M11/M14 terminaram em erro. `x_4_placar.txt:11`, `:16`, `app/folha/tests/test_competencia_ja_paga.py:177`, `:195`, `:212` |
+| M16–M19 | Compatível com corte histórico, isolamento da reversão e atomicidade. `app/folha/tests/test_competencia_ja_paga.py:257`, `:338` |
+| M20–M22 | Compatível com preservação física, reaplicação e proibição de exclusão. M21 terminou em erro. `x_4_placar.txt:21`, `:23`, `app/folha/tests/test_competencia_ja_paga.py:375`, `:55` |
+| M23–M24 | Compatível com ausência de trilha e serialização prévia da carga. `app/folha/tests/test_competencia_ja_paga.py:212`, `:244`, `:257` |
+
+A exceção exata de M11, M14 e M21 e a certificação independente de cada ramo das mutações compostas [nao verificado].
+
+Os RED principais utilizam POST real do admin, serviço real de marcação, `ExportacaoDominio.registrar` e `call_command`. A duplicata direta exercita deliberadamente a restrição física. `app/folha/tests/test_competencia_ja_paga.py:43`, `:55`, `:177`, `:257`.
+
+A ressalva da fixture de holerite está na FILA 4.
+
+### 8. Classes de reprovação e competências exportadas
+
+- **Segundo juiz:** K10 compõe K6 com a marca ativa. `app/folha/services/competencia_paga.py:58`.
+- **Segundo escritor:** dois sítios atribuídos, ambos no serviço. `app/folha/services/competencia_paga.py:107`, `:133`.
+- **Relógio fora da borda:** leitura recebe dia explícito, data do desfazimento registrada no ato. `app/folha/services/competencia_paga.py:28`, `:131`.
+- **Derivação paralela:** reutiliza janela e vigência existentes. `app/folha/services/competencia_paga.py:32`, `:53`.
+- **Selo sem mordida:** lacunas na FILA 2 e FILA 4. `app/folha/tests/test_chokepoint_folha_gate.py:40`, `app/folha/tests/test_competencia_ja_paga.py:165`.
+- **Ordem de trava:** conforme nos escritores. `app/folha/services/competencia_paga.py:102`, `:124`.
+- **Campo com dois significados:** a marca guarda pagamento externo e K6 conserva a autoridade da entrega. `app/folha/models.py:77`, `app/folha/services/competencia_paga.py:58`.
+
+**Nenhum valor exportado muda por este diff isolado**, conforme o percurso estático das escritas da marca e trilha. A alteração dos consumidores pertence à outra fatia. `app/folha/services/competencia_paga.py:107`, `:133`, `app/docs/PROMPTS.md:2328`. Comparação monetária da frota em produção [nao verificado].
+
+## Certificação
+
+A volta fornecida registra 20.966 testes, zero vermelhos, zero fora da catraca e Ruff verde. `x_5_volta.txt:1`. [nao verificado]
+
+Hash conferido independentemente [nao verificado]. A cópia disponibilizada não contém metadados Git acessíveis.
+
+Nenhuma execução de banco realizada [nao verificado]. O pouso continua condicionado à correção do achado bloqueante e à migração integral dos consumidores. `app/folha/services/competencia_paga.py:49`, `app/docs/PROMPTS.md:2328`.
 
 ## 20/12 03:26 · sessao 67e68df93b2c · APP-MENSAGENS · leitura · origem=Code
 
@@ -2047,13 +2206,4 @@ Diff restrito a `app/api/views.py`, `app/folha/tests/test_os6_botao_do_dia_c6.py
 - Desabilitar temporariamente logging protege a saída. O C6 pode alcançar `_tipo_pelo_marco`, que registra resposta pessoal em caso de divergência. `engolidos()` permite detectar contadores alterados durante avaliações. (`app/chamados/services/materializacao.py:583-591`, `app/core/observ.py:60-82`)
 - Custo esperado por lote: duas consultas de perguntas e decisões, uma de trilha de nascimento, uma de células para cruzamento, uma por empresa/competência na tranca e até cinco consultas de toque humano. (`app/chamados/models.py:5038`, `app/chamados/juizes.py:1133-1137`, `:1197-1218`, `:1448-1503`) Avaliações sem veredito podem carregar todo o histórico de batidas, células e vínculos de cada colaborador. O pareador utiliza constantes do motor sem executá-lo. Recomendo a sombra. (`app/ponto/turnos.py:1447-1451`, `:1710-1715`, `:3140-3233`) Volume real e duração [nao verificado].
 
-## 20/12 02:53 · sessao 82c2f0af4d9e · - · - · origem=Ronald (tmux)
-
-- `CelulaDia.marcos_presentes(dna['marcos'])` fornece os marcos previstos. `MARCO_DA_PERGUNTA` e `CelulaDia.PARES_PAUSA_DNA` identificam todas as pontas cobertas pelo motivo. A retirada comprovada exige existência anterior e ausência atual de todas as pontas daquele motivo. `app/escala/models.py:1810`, `:1830`, `app/chamados/juizes.py:996`, `:1043`.
-- A ata deve ser posterior à regeneração, conter lâmpadas correspondentes ao DNA atual e apresentar estados conhecidos. `app/ponto/portas/celula.py:1722`, `:1817`, `app/ponto/services/cartorio.py:630`, `app/ponto/marcos.py:20`.
-- `vencidos_no_instante(colab, cel, hoje, agora)` alimenta `motivos_pela_ata(colab, cel.data, vencidos=venc)`. Ambas são leitoras, com registro de diagnóstico no caminho de ata ausente ou erro. `app/chamados/services/fabrica_da_celula.py:38`, `:52`, `app/chamados/services/disputa_emissao.py:992`.
-- `marcos_inexistentes` pode confirmar a ausência dos antigos marcos na ata, recebendo uma projeção em memória dos pares tipo/hora anteriores. `app/ponto/services/lastro.py:100`.
-- Perguntas de `origem_marco='batida_sem_par'` seguem outra testemunha de materialização. `app/chamados/juizes.py:1027`.
-- Alcance atual e tempo efetivo das consultas [nao verificado].
-
-_5391 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5392 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
