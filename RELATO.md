@@ -654,6 +654,8 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 17:28 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f21e/r.rc (17:26 rc=0): controle so com o T4 vermelho (a fixture que a f21f cura, producao igual); RED com 6 falhas; M1 a M6 mortos, cada um por teste alem do T4; vai ao verif_f21f
 - 17:36 colhido MAPA-TRAVAS sintese_s2/r.rc (17:30 rc=0): achado; minuta em 6 fatias (1a = vinculo, folga e celula), 0 perguntas de lei; faltam a cobertura dos escritores (24 familias sem leitura ate a trava) e a medida de colabs, dias e dinheiro exportado que o PRONTO do aval pede
 - 17:36 DESPACHO MAPA-TRAVAS: cobertura dos escritores -> Codex leitura (logs/MAPA-TRAVAS/cobertura_s3) | texto das 6 sondas de ENTRADA-DE-OBRA pela funcao real -> Codex leitura (logs/MAPA-TRAVAS/sondas_s3); as sondas rodam depois pelo --sonda; nada se constroi
+- 17:37 colhido AVISO-ABONO-EM-DIA-TRABALHADO inteira_ja13b/r.rc (17:34 rc=0): 21102 testes, 0 vermelhos sobre 09d07953d (recibo 1220164919_09d07953); merge-tree com a main 72b4c4691 = arvore 455bb7147, igual a certificada
+- 17:37 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: opus final da ja13 (mao unica, ponto/) -> opus (final/laudo_ja13.md) | pouso_ja13 armado (merge, deploy, revert se falhar): so entra com o laudo APROVADO desta arvore e pista_certifica rc 0
 - 20:52 colhido UI-PILULA-HE-CENTRAL-SALDO volta_uh1/r.rc (20:50 rc=0): volta verde, 20951 testes; falta o recorte_uh1
 - 20:52 ROTULO-APLICADA-SEM-BATIDA: volta_ap1 verde (20954); falta o recorte_ap1 para o verif_ap1 abrir
 - 21:02 colhido PISTA-PESO dossie_sem_transbordo/r.rc (20:55 rc=0): verde, 0 perguntas de lei; amostra conferida em bin/suite.sh:496-654 e nos dois selos
