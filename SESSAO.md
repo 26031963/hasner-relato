@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 17:22:44.** Transcript: `fa00de05-aeec-4a77-a9e5-01d1761ae6bd.jsonl` (0.8 MB). Acoes na janela: **15**.
+**Medido em 20/12/2026 17:25:45.** Transcript: `fa00de05-aeec-4a77-a9e5-01d1761ae6bd.jsonl` (0.8 MB). Acoes na janela: **18**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 17:23:31 | Bash | Registra colheita e rearma a espera unica | `cd /home/ronald/saas-hasner && sed -i '/^- 17:21 colhido O50-CELULA-APOS-DESLIGAMENTO volta_c16/a - 17:25 colhido COMPETENCIA-PAGA-UM-JUIZ volta_m7d/r.rc (17:23 rc=0): 21014 testes, 0 vermelhos, recibo pista 1220164851_374b6fa8 sobre 374b6fa89; verif_m7d espera o recorte_m7c (mutantes na fila)' app/docs/RELATO.md && M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py;  ...` |
+| 17:23:25 | Bash |  | `ls recorte_m7c \| head -30; cat recorte_m7c/r.rc 2>/dev/null; grep -o 'until[^;]*' verif_m7d/../cadeia_m7d/lanca.sh \| head -3` |
+| 17:23:21 | Bash |  | `cd /home/ronald/saas-hasner/logs/COMPETENCIA-PAGA-UM-JUIZ && grep -E 'RECIBO PISTA\|^FAILED\|^OK' volta_m7d/volta.log \| tail -5; cat volta_m7d/vermelhos.txt 2>/dev/null \| head; ls verif_m7d cadeia_m7d; head -5 PROXIMO.md \| cut -c1-300` |
 | 17:19:38 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo r=$r t=$t` |
 | 17:19:33 | Bash | Registra a colheita da volta_c16 no RELATO | `cd /home/ronald/saas-hasner && sed -i '/^- 17:18 retomada pelo HANDOFF (clear_auto), repetida/a - 17:21 colhido O50-CELULA-APOS-DESLIGAMENTO volta_c16/r.rc (17:19 rc=0): 21089 testes, 0 vermelhos, recibo pista 1220160803_18d40bd3 sobre 18d40bd32; falta o recorte_c16 (mutantes na fila) para o verif_c16 abrir' app/docs/RELATO.md && python3 bin/rc_sem_colher.py; echo rc=$?` |
 | 17:19:29 | Bash |  | `cat PROXIMO.md \| cut -c1-400 \| head -20; cat recorte_c16/setsid.out \| tail -3; ls recorte_c16/mut \| head; tail -2 recorte_c16/fila_*.out` |
