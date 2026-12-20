@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 10:29** · publicado em **20/12/2026 10:29** (UTC-3)
+> Ultima resposta processada: **20/12/2026 10:33** · publicado em **20/12/2026 10:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 10:33 · sessao c432481cd083 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado 0 | proximo: Code executar REDs, mutantes e suite, depois opus conferir diff | onde: bin/tests/test_registro_job.sh:963
+
+Construção entregue nos 12 arquivos previstos no brief.
+
+O [r.md completo](</tmp/tmp.n4r1hOY5gB/r.md>) contém a tabela D1–D8 e E1–E10, os 24 REDs individualizados, as trocas literais dos mutantes e a conferência das âncoras.
+
+## Principais REDs e mutantes
+
+| RED | Regra | Mutação proposta |
+|---|---|---|
+| R13 | Devolução da vez antes da publicação | Trocar `_BRF="${_RCF}.bruto"` por `_BRF="$_RCF"`. `bin/suite.sh:978` |
+| R16 | Recibo identifica a própria tentativa | Apagar `env.pop(ID_ENV, None)`. `bin/registro_job.py:598` |
+| R17 | Obra e árvore declaradas | Trocar `--sha "${SHA_RUN:-}"` por `--sha ""`. `bin/suite.sh:69` |
+| R19 | Exec recusado tem bruto null | Trocar `if falha == b'E':` por `if False:`. `bin/registro_job.py:694` |
+| R20 | Preservação do bruto anterior à tradução | Trocar `_JOB_BRUTO=$_HOST_BRUTO` por `_JOB_BRUTO=$_host_rc`. `bin/volta_intermediaria.sh:65` |
+| R21 | Escrita após devolução da sombra | Trocar `exec 8>&-` por `:`. `bin/sombra.sh:620` |
+| R22 | Descendente vivo conserva a posse | Trocar `exec 8>&-` por `flock -u 8; exec 8>&-`. `bin/sombra.sh:620` |
+| R23 | Repasse dos três sinais | Trocar `pkill "-$_S" -P` por `pkill -TERM -P`. `bin/suite.sh:994` |
+| R24 | Reinício do bruto a cada pedido | Retirar `_JOB_BRUTO=''` da inicialização da tentativa. `bin/suite.sh:724` |
+
+**Conferência realizada:** `bash -n`, sintaxe Python por AST, `git diff --check` e igualdade byte a byte dos três selos de D6.
+
+Execução dos REDs, mutantes, suite e efeito em produção [nao verificado], conforme o rito solicitado. A certificação permanece com o Code e o opus. [nao verificado]
 
 ## 20/12 10:29 · sessao 1713fbd32212 · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
 
@@ -1384,15 +1410,4 @@ Manter os casos R1–R9, T2 e as três asserções originais do OS6. Reaproveita
 
 Leitura somente. Nenhum arquivo foi criado, editado ou apagado. Houve sobreposição de seis linhas na leitura de `app/chamados/services/pergunta_no_app.py:110-115`. Suite, mutantes e hash da cópia não foram certificados independentemente [nao verificado].
 
-## 20/12 09:55 · sessao c2bb912c49ae · - · - · origem=Ronald (tmux)
-
-- **E3 ainda exige correção de desenho.** A fotografia identifica mudança de versão dentro da tentativa, mas um relance sem registro pode produzir o recibo enquanto outra tentativa registrada está aberta. A execução direta após falha de reserva permite esse contraexemplo. A ocorrência em produção é [nao verificado]. (`bin/registro_job.py:429-445,512-518`, `app/docs/MODO-CHAT-CODEX.md:24-30`)
-- A fotografia distingue reescrita idêntica por arquivo novo e rename mediante inode. Escrita no mesmo inode depende da mudança de mtime ou ctime. A casa já emprega essa comparação, incluindo também `st_dev`. (`bin/codex_pergunta.sh:868-879`, `bin/colher_rc.py:54-63`)
-- Compressão seleciona apenas `.log`, colheita publica PROXIMO e RELATO e ACORDA lê recibos. O rito dos avais move `r.rc` para `vN/`, preservando mtime. O caminho muda. O efeito real sobre ctime é [nao verificado]. (`bin/retencao_disco.py:385-407`, `bin/colher_rc.py:155-168`, `bin/acorda.py:82-114`, `bin/rc_sem_colher.py:115-125`)
-- A medida atual exclui `logs/avais` e percorre `vN/r.rc` sob pastas de obras. A expressão de x1 deve usar `logs/<OBRA>/`, conforme x3:10. (`bin/registro_job.py:541-549`)
-- O tratamento da etapa preparada antecipadamente permanece indefinido. A regra atual exige sobreposição temporal para `lanca.sh`, `r.md`, `.out` e `.log`. O desenho precisa explicitar o uso do insumo declarado e os casos ambíguos. (`bin/registro_job.py:536-552`)
-- **`executa`** resolve a divergência de princípio mediante exceção explícita do desenho. Persiste a necessidade de distinguir executor ausente de comando que efetivamente devolveu 126 ou 127. O fluxo atual converte ambos em status do filho. (`bin/registro_job.py:417-427,487,512-518`)
-
-Os REDs de E3 precisam cobrar reescrita byte a byte idêntica, tentativa aberta declarando o caminho e relance concorrente com registro frustrado. O R16 atual utiliza somente `LANCADO` e `job.out`. (`bin/tests/test_registro_job.sh:552-584`)
-
-_5579 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5580 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
