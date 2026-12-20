@@ -1,7 +1,102 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:46** · publicado em **20/12/2026 06:46** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:50** · publicado em **20/12/2026 06:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:50 · sessao 7e9f3523cc1f · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code executar RED-CERTO, mutantes e suite, seguido do opus verificador | onde: app/ponto/portas/celula.py:876
+
+**Volta 15 construída na base `94227648c5f7b409a490a83fcc2f6f8ba7b03920`.** O `py_compile` dos quatro arquivos retornou rc 0. O `git diff --check` passou. Três arquivos foram modificados. A execução dos testes e a certificação dos REDs e mutantes estão [nao verificado].
+
+## 1. Entrega por decisão
+
+| Decisão | Resultado |
+|---|---|
+| D1 | `entrega=False` em `editar_dia`, `_trocar_plantao` e `permutar_plantoes`. A aquisição dos donos e sua releitura permanecem em `app/ponto/portas/celula.py:179-198,876,1049,1338`. |
+| D2 | Restaurado o caminho do cartório em ordem inversa. Acrescentado teste da lavra adiada até o commit real. `app/ponto/services/cartorio.py:2430-2456`, `app/ponto/tests/test_o50_celula_apos_desligamento.py:1421`. |
+| D3 | Três testes novos de desligamento concorrente, com executor real, PIDs distintos e observação da releitura sob C. `app/ponto/tests/test_o50_celula_apos_desligamento.py:984-1126`. |
+| D4 | Conferida a leitura decisória posterior a `montar_dna`. Acrescentado RED para retirada da célula durante a montagem do DNA. `app/ponto/portas/celula.py:897-925`, `app/ponto/tests/test_o50_celula_apos_desligamento.py:1454`. |
+| D5 | Selos de ordem transferidos para `OrdemDasTravas`, com `TransactionTestCase`, término real da transação da fixture e prova de ausência de E. `app/ponto/tests/test_o10d_permuta_reciproca.py:674-850`. |
+| D6 | A c14 já atende integralmente à decisão. O filtro distingue os dois sentinelas pelo tipo, exige um callback de trabalho e conserva o teto de quatro consultas. `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:326-341`. |
+| D7 | Conservadas as guardas dos escritores automáticos, inclusive as condições para aquisição de E e C. `app/ponto/portas/celula.py:150-198,402-441,1631,1685-1699`. |
+
+## 2. Cartório e leitura decisória
+
+Quando a edição ocorre dentro de um atomic exterior, C permanece registrada. A retirada de E permite que `ordem_inversa` seja verdadeira. Uma ata reescrita ainda sem carimbo tem sua lavra adiada pelo cartório para depois do commit. O novo teste exige a ata anterior durante a transação e a lavra concluída depois dela. `app/ponto/services/cartorio.py:2430-2456`, `app/ponto/tests/test_o50_celula_apos_desligamento.py:1421-1452`.
+
+A equivalência com a main em execução está [nao verificado].
+
+Entre a leitura decisória da célula e seu `create`, D4 conserva somente as guardas de nascimento, oferta vigente, igualdade e captura do estado anterior. Essas duas últimas operações são funções de leitura dos atributos já carregados. A inspeção estática não identificou reabertura da janela. `app/ponto/portas/celula.py:814-827,909-925`.
+
+## 3. REDs novos
+
+Todos os motivos de RED abaixo são expectativas fundamentadas no código. Sua execução está [nao verificado].
+
+| Teste em `app/ponto/tests/test_o50_celula_apos_desligamento.py` | Antes | Depois e mordida esperada |
+|---|---|---|
+| `test_RED_edicao_rele_dono_apos_desligamento_concorrente` (1016) | Ausência desse cenário concorrente. | Instância antiga ativa, desligamento efetivado antes de C, edição barrada e ausência de célula e trilha. |
+| `test_RED_troca_rele_dono_apos_desligamento_concorrente_e_desfaz_primeiro_lado` (1033) | Ausência desse cenário concorrente. | Primeira edição efetivamente gravada dentro do ato, segunda barrada e restauração integral da primeira pelo rollback. |
+| `test_RED_permuta_rele_dono_apos_desligamento_concorrente_sem_escrever_os_pares` (1073) | Ausência desse cenário concorrente. | Controle inicial comprova a admissibilidade da permuta com célula ausente. Após o desligamento, exige a recusa pela regra 3, preservação das células e ausência das três trilhas. |
+| `test_RED_edicao_aninhada_adia_lavra_que_exige_entrega` (1421) | Na c14, a edição adquiria E. | Exige C registrada, E ausente, ata anterior no atomic e lavra concluída após o commit. | [nao verificado]
+| `test_RED_edicao_rele_existencia_pos_demissao_depois_de_montar_dna` (1454) | Ausência de teste específico para desaparecimento da célula durante o DNA. | Retira a célula no gancho da montagem real do DNA e exige recusa, ausência da célula e ausência de trilha. | [nao verificado]
+
+Os três testes concorrentes reutilizam `_desligamento_primeiro`, que intercala o escritor com `executar_desligamento`. A observação adicional exige PIDs diferentes, registro de C, releitura efetiva dos donos e estado desligado gravado. `app/ponto/tests/test_o50_celula_apos_desligamento.py:894-936,984-1014`.
+
+Na permuta, a barreira de desligado precede a primeira troca. O rollback efetivo quando a segunda troca recusa continua coberto pelo selo anterior. `app/ponto/portas/celula.py:1204-1215,1409-1416`, `app/ponto/tests/test_o10d_permuta_reciproca.py:591`.
+
+## 4. Testes alterados da O10-D [nao verificado]
+
+Os três métodos passam de `AtomicidadeETravas` para `OrdemDasTravas`. A fixture compartilhada foi extraída para `CadastroDaPermuta`, conservando `PermutaBase` para as demais classes. `app/ponto/tests/test_o10d_permuta_reciproca.py:41,138,674`.
+
+| Teste | Antes | Depois e conservação da mordida | [nao verificado]
+|---|---|---|
+| `test_RED_ordem_na_permuta_com_quatro_celulas_e_com_uma_ausente` | Limpeza manual dos sentinelas. Exigia E, C, carta e célula. | Transação independente da fixture. Exige C, carta e célula, ausência de E, ordenação dos PKs, aquisição anterior às guardas e à escrita e conservação da estampa nas duas trocas. Ambos os subcasos permanecem. `app/ponto/tests/test_o10d_permuta_reciproca.py:726-786`. |
+| `test_RED_ordem_na_repeticao_antes_de_igual` | Simulava término da transação removendo sentinelas. | Primeiro ato comitado, repetição em nova transação e nova reentrada no mesmo atomic. Exige `igual`, consultas de ausências, conferência da trilha e estampa conservada. `app/ponto/tests/test_o10d_permuta_reciproca.py:788-833`. |
+| `test_RED_ordem_na_troca_isolada_com_papeis_invertidos_em_relacao_aos_pks` | Exigia E antes de C. | Exige C antes das cartas e células, ausência de E e ordenação dos PKs com papéis invertidos. `app/ponto/tests/test_o10d_permuta_reciproca.py:835-852`. |
+
+A ausência de E é conferida tanto pelo registro transacional quanto pelo SQL capturado, inclusive após a primeira escrita. `app/ponto/tests/test_o10d_permuta_reciproca.py:702-714`.
+
+A primeira permuta do teste de repetição usa mock somente no rabo posterior ao commit. O contrato desse rabo possui selo próprio em `app/ponto/tests/test_o10d_permuta_reciproca.py:856`.
+
+## 5. Mutantes para o rito RED-CERTO
+
+| Regra | Texto construído → texto mutante | Teste que deve matar | [nao verificado]
+|---|---|---|
+| D1 — edição | `entrega=False` → `entrega=True` em `celula.py:876` | `test_RED_edicao_aninhada_adia_lavra_que_exige_entrega`, O50:1421. |
+| D1 — troca | `entrega=False` → `entrega=True` em `celula.py:1049` | `test_RED_ordem_na_troca_isolada_com_papeis_invertidos_em_relacao_aos_pks`, O10-D:835. |
+| D1 — permuta | `entrega=False` → `entrega=True` em `celula.py:1338` | `test_RED_ordem_na_permuta_com_quatro_celulas_e_com_uma_ausente`, O10-D:726. |
+| D3 — releitura | Substituir `donos = donos_relidos_sob_a_trava(ids, 'escrita da célula')` por carregamento dos donos anterior à aquisição de C, suprimindo a releitura posterior. `celula.py:179-198`. | Os três REDs concorrentes exigem a releitura verdadeira sob C. O50:984-1126. |
+| D3 — veto | `pode_nascer = _pode_nascer_celula(..., edicao=True)` → `pode_nascer = True`. `celula.py:897`. | RED da edição concorrente e selo dos três escritores. O50:1016,1505. |
+| D3 — rollback da troca | `raise _TrocaRecusada(None)` → `return 'recusada'` após a segunda edição barrada. `celula.py:1086`. | RED da troca exige restauração da primeira edição. O50:1033. |
+| D3 — releitura da permuta | Suprimir `colab_a, colab_b = Colaborador.objects.get(...)` em `celula.py:1360`. | RED da permuta exige a recusa específica de desligado na barreira 3. O50:1073. |
+| D4 — leitura decisória | Mover `cel = celulas.select_for_update().first()` para antes de `dna = montar_dna(...)`. `celula.py:909-910`. | RED do desaparecimento durante o DNA e `test_K10c_mudanca_dentro_da_porta_antes_da_trava`, O50:1454 e `app/ponto/tests/test_kaua_feriado_pela_tela.py:475`. |
+
+Na troca e na permuta existem releituras adicionais pela composição dos atos. Por isso, os testes concorrentes observam também a chamada efetiva à releitura comum sob C, exigindo todos os donos do ato. `app/ponto/portas/celula.py:1058,1084,1360`, `app/ponto/tests/test_o50_celula_apos_desligamento.py:984-1014`.
+
+**Morte efetiva dos mutantes e motivo observado de cada RED** [nao verificado].
+
+## 6. Módulos a rodar pelo Code
+
+- `ponto.tests.test_o50_celula_apos_desligamento`
+- `ponto.tests.test_o10d_permuta_reciproca`
+- `ponto.tests.test_o10b_editar_dia_troca`
+- `ponto.tests.test_carta_permuta`
+- `ponto.tests.test_kaua_feriado_pela_tela`
+- `chamados.tests.test_jv1_volta2_lugar_e_ciclo`
+- `ponto.tests.test_contract_competencia_lavrada`
+- `ponto.tests.test_r6_dinheiro_acompanha_cadastro`
+- `ponto.tests.test_atela_pergunta_sem_par`
+
+Execução desses módulos, custo efetivo do E2, concorrência real em PostgreSQL e suite inteira [nao verificado]. [nao verificado]
+
+## 7. Lei-AKITA e fecho
+
+LEI-AKITA: origem=app/ponto/portas/celula.py:150-198, testemunha=esta_desligado, RED=app/ponto/tests/test_o50_celula_apos_desligamento.py:1016, quem-mais-le=censo informado no brief, juizes novos=0, padrao=Single Source of Truth.
+
+A sintaxe dos quatro arquivos foi conferida com cache temporário removido ao final. O diff de produção contém exclusivamente as três substituições de `entrega=True` por `entrega=False`. `app/ponto/portas/celula.py:876,1049,1338`.
+
+A certificação funcional, o impacto em produção e a homologação da volta permanecem [nao verificado], a cargo do Code e do opus verificador.
 
 ## 20/12 06:46 · sessao bb35d9b06a6f · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1985,156 +2080,4 @@ O campo promete busca por nome, CPF e matrícula. Na interação normal, o naveg
 
 A migração SQL está correta. Os dois bloqueios recaem sobre o comportamento da busca oferecido ao usuário. As sete filas cobrem condições de paginação, contadores, parâmetros inválidos e lacunas de prova, com ocorrência efetiva em produção [nao verificado].
 
-## 20/12 06:04 · sessao 87bf8010c1fc · SELOS-LENTOS-CENSO-300 · censo · origem=Code
-
-RESUMO: achado | proximo: baratear a sondagem de descritores dos shims e medir novamente os seis lotes | onde: bin/tests/test_codex_n_vagas.sh:205
-
-## 4. Estado dividido entre casos
-
-**O selo já roda em paralelo.** São seis lotes com cenários próprios, disputando 57 casos e 88 mutantes por meio de uma fila. O `mkdir` de `tomada.<n>` atribui cada unidade a um único lote. `bin/tests/test_codex_n_vagas.sh:108-125,112,1275-1280,1417-1423`.
-
-| Estado | Efeito sobre o paralelismo | Evidência |
-|---|---|---|
-| Pastas | Cada lote possui seu próprio `$T`, repositório vivo, worktrees e executáveis falsos. | `bin/tests/test_codex_n_vagas.sh:125-168,307-309` |
-| Configuração de vagas | Cada lote modifica seu próprio `refs/heads/main`. Casos simultâneos dentro do mesmo lote disputariam essa configuração. | `bin/tests/test_codex_n_vagas.sh:182-193` |
-| Travas | Vagas, meta, gêmea legada, diretórios das worktrees, gate, slots e respostas pertencem ao cenário do lote. | `bin/codex_admissao.py:231-278`, `bin/codex_pergunta.sh:731-748,1001-1061` |
-| arquivos de resultado | `cap_*`, `saida_*`, `rc_*` e `rc_bg` reutilizam nomes entre casos. Exigem execução sequencial dentro de cada cenário. | `bin/tests/test_codex_n_vagas.sh:323-346,839-865` |
-| Código mutado | Cada lote sobrescreve suas próprias cópias do wrapper, titular e `pausar.sh`. Dois mutantes no mesmo cenário interfeririam entre si. | `bin/tests/test_codex_n_vagas.sh:1383-1400` |
-| Processos | As buscas de PID partem dos lançadores dos casos. O guarda adota órfãos e encerra seus descendentes antes da limpeza final. | `bin/tests/test_codex_n_vagas.sh:38-107,384-395,855-865` |
-| Relógio | A janela `+%H%M` é simulada. Os demais horários, prazos e esperas usam relógio real. | `bin/tests/test_codex_n_vagas.sh:233-237,479-482,603-605,777-797` |
-| Portas | O helper de saúde recebe um `curl` falso pelo `PATH`, com resposta e latências controladas pelo selo. | `bin/codex_health.sh:11-13`, `bin/tests/test_codex_n_vagas.sh:288-295,313-316` |
-| CPU | Cada lote escolhe uma CPU da máscara disponível, por módulo. Com menos de seis CPUs, alguns lotes compartilham CPU. | `bin/tests/test_codex_n_vagas.sh:169-175` |
-
-**Risco do paralelismo:** os cenários são independentes no disco, mas a carga de CPU e a duração das esperas podem alterar o resultado das provas temporais. Há casos que exigem resposta em menos de 15 segundos e outros que esperam acontecimentos específicos mediante sondagens limitadas. A distribuição efetiva de CPU e o gargalo da VM são [nao verificado]. `bin/tests/test_codex_n_vagas.sh:601-605,759-762,849-865,876-880`.
-
-A máscara de cada lote precisa continuar contendo pelo menos duas CPUs. Fixar o lote inteiro em uma CPU tornaria indistinguível a retirada do `taskset` que os mutantes `cpu_construtor` e `cpu_leitura` julgam. `bin/tests/test_codex_n_vagas.sh:171-173,498-510,1329-1330`.
-
-O ambiente merece atenção. `_env` acrescenta os caminhos e controles do cenário ao ambiente herdado. O wrapper também aceita `CODEX_LOGD`, cujo valor o selo não fixa expressamente. Os valores herdados na VM são [nao verificado]. `bin/tests/test_codex_n_vagas.sh:312-334,841-844`, `bin/codex_pergunta.sh:171`.
-
-A suíte oferece isolamento adicional por `bwrap`, com rede e PID isolados, raiz somente leitura e `/tmp` próprio. `bin/suite_impacto_host.sh:218-221`.
-
-## 5. Barateamentos possíveis
-
-Em ordem de prioridade para experimentação. O ganho em segundos de cada proposta é [nao verificado].
-
-### A. Baratear a sonda de descritores
-
-**Achado principal.** `_env` habilita `SHIM_FD` em todas as chamadas. Os shims de `git` e `python3` percorrem `/proc/$$/fd/*` e lançam um `readlink` individual para cada descritor. O shim de Docker repete a operação. `bin/tests/test_codex_n_vagas.sh:198-207,281-285,317`.
-
-O único consumidor encontrado dos arquivos `fd_vaga.*` é `c_lease_fds`. Ele exige ausência de descritores de vaga nos auxiliares, além de examinar separadamente os descritores do executor. `bin/tests/test_codex_n_vagas.sh:685-695`.
-
-Dois barateamentos possíveis:
-
-- Agrupar os `readlink` numa única invocação por shim, preservando a identificação de todos os descritores.
-- Habilitar expressamente o rastreamento durante todo o `c_lease_fds`, que contém a asserção correspondente, deixando os demais casos livres desse custo. `bin/tests/test_codex_n_vagas.sh:205,283,317,685-695`.
-
-**Risco:** uma sonda desativada ou que inspecione o PID errado tornaria vacuamente verdadeira a ausência de `fd_vaga.*`. `bin/tests/test_codex_n_vagas.sh:694`.
-
-**Prova proposta:** fazer chegar deliberadamente um descritor de vaga aos shims numa rodada descartável de validação e exigir o diagnóstico existente `lease_fds: git/docker/python3 viram fd de vaga:`. Depois exigir verde no caso original e na bateria completa. Preservar também os demais comportamentos dos shims, especialmente o bloqueio de `PY_BLOQ`. `bin/tests/test_codex_n_vagas.sh:203-207,694,1125-1139`.
-
-### B. Reutilizar os objetos Git imutáveis da configuração
-
-Cada `_limpa_vagas` repõe `N=2`. Para isso, `_conf` executa `hash-object`, dois `mktree`, `commit-tree` e `update-ref`, mesmo quando o conteúdo é igual ao de reposições anteriores. `bin/tests/test_codex_n_vagas.sh:183-193,378-382`.
-
-É possível reutilizar o identificador da árvore Git por conteúdo integral da configuração, dentro do mesmo repositório descartável, mantendo `commit-tree` e `update-ref` em cada publicação. `bin/tests/test_codex_n_vagas.sh:183-190`.
-
-**Risco:** reutilizar a árvore errada eliminaria justamente as transições de N e as configurações inválidas que o selo pretende julgar. `bin/tests/test_codex_n_vagas.sh:447-457,936-965`.
-
-**Prova proposta:** conferir o blob publicado em cada transição, incluindo arquivo ausente, N inválido e meta inválida. Exigir as mortes existentes de `conf`, `vagas_n`, `meta_s`, `vagas_n_m6` e `adm:confere_n`. `bin/tests/test_codex_n_vagas.sh:1290-1306,1345`.
-
-### C. Evitar o cenário completo no processo agregador
-
-O pai monta repositório, commits, shims, série de saúde, arquivos de entrada e vagas antes de lançar os seis lotes. Cada lote repete a montagem. `bin/tests/test_codex_n_vagas.sh:121-309,1417-1418`.
-
-Na execução integral, o pai usa as fontes originais para conferir as guardas, valida a tabela e agrega os resultados. O cenário completo pode ficar reservado aos lotes e à modalidade `SO_CASOS`. `bin/tests/test_codex_n_vagas.sh:1259-1264,1370-1381,1417-1450`.
-
-Há também uma economia menor. `HASH3` é produzido por um commit de renomeação, mas não possui consumidor identificado no selo. `HASH2`, por sua vez, é usado pelo caso de base velha. `bin/tests/test_codex_n_vagas.sh:157-161,594`.
-
-**Risco:** suprimir acidentalmente verificações de inicialização, a exigência de duas CPUs, o universo da admissão ou a montagem necessária a `SO_CASOS`. `bin/tests/test_codex_n_vagas.sh:125,171-195,1260-1264`.
-
-**Prova proposta:** preservar essas verificações e seus diagnósticos, conferir a modalidade isolada e exigir o inventário integral e as mesmas mortes na execução normal. `bin/tests/test_codex_n_vagas.sh:1370-1381,1441-1450`.
-
-### D. Limitar o acúmulo de worktrees descartáveis
-
-`_nova_wt` cria uma worktree para cada chamada que precisa de uma nova cópia. A limpeza ordinária de vagas deixa as worktrees anteriores registradas. O wrapper consulta a lista completa das worktrees em seu pre-check. `bin/tests/test_codex_n_vagas.sh:307-309,323-334,378-382,839-844`, `bin/codex_pergunta.sh:714-716`.
-
-Vale medir a remoção das worktrees de unidades concluídas, após comprovar o término dos seus processos. Isso pode reduzir o custo das consultas Git posteriores e o volume da limpeza final. A economia líquida, descontado o custo das remoções, é [nao verificado].
-
-**Risco:** remoção prematura mascararia uma lease ainda presa, alteraria o teste de reutilização da mesma worktree ou destruiria a evidência de uma recusa. `bin/tests/test_codex_n_vagas.sh:799-835,1083-1096,1202-1225`.
-
-**Prova proposta:** manter todas as worktrees durante cada unidade, inclusive seus subcenários, e conservar a limpeza final do guarda. Exigir especialmente as mortes de `adm:wt_lease`, `adm:wt_passa`, `adm:confere_wt`, `vivo_fim` e `recusa_flock`. `bin/tests/test_codex_n_vagas.sh:1342-1346,1362-1364`.
-
-### E. Calibrar a quantidade de lotes
-
-`LOTES=6` já fornece distribuição dinâmica por unidade. A quantidade pode ser calibrada pela duração real das unidades e pela máscara disponível, preservando a fila e a agregação existentes. `bin/tests/test_codex_n_vagas.sh:111,171-175,1275-1280,1417-1423`.
-
-**Risco:** aumentar a concorrência pode ampliar a latência das sondagens e derrubar provas temporais legítimas. `bin/tests/test_codex_n_vagas.sh:603-605,759-762,849-865`.
-
-**Prova proposta:** medir a bateria integral repetidamente na VM, inclusive na condição de carga das voltas, exigindo conclusão abaixo do teto vigente e veredito idêntico. `bin/suite_impacto_host.sh:19,47-59`.
-
-### Esperas que fazem parte das provas
-
-Preservaria os seguintes intervalos até existir uma prova equivalente por acontecimento observado:
-
-- Consulta de saúde de 9 segundos, interrompida pelo prazo de 5 segundos, inclusive o mutante `timeout 20`. `bin/tests/test_codex_n_vagas.sh:479-482,1323`.
-- FIFO com leitor ou escritor atrasado e limite de 15 segundos para a recusa. `bin/tests/test_codex_n_vagas.sh:601-611,759-768`.
-- Controles de meta presa aquém e além do prazo. `bin/tests/test_codex_n_vagas.sh:771-798`.
-- Espera de slot, resposta, pulso de pausa e morte ordenada do executor. `bin/tests/test_codex_n_vagas.sh:868-919,1161-1177,1227-1235`.
-
-**Critério comum de aceitação de qualquer cura:** 57 casos distintos, 88 mutantes distintos, 88 executados, 88 mortos pela `FALHA` esperada de cada unidade, zero falhas contra a base e todos os lotes terminados em rc 3. O pai deve continuar sendo quem emite o veredito final. `bin/tests/test_codex_n_vagas.sh:112,1370-1450`.
-
-## 6. Censo fechado das partes candidatas à cura
-
-### A. Sondagem de descritores
-
-| Arquivo ou variável | Escritores | Leitores |
-|---|---|---|
-| `SHIM_FD` | `_env` | Shims de Git, Python e Docker. `bin/tests/test_codex_n_vagas.sh:205,283,317` |
-| `$T/fd_vaga.*` | Os três shims | `c_lease_fds`. `_limpa_vagas` remove. `bin/tests/test_codex_n_vagas.sh:205,283,381,694` |
-| `$T/fakebin/git`, `python3`, `docker` | Montagem do cenário | Comandos chamados pelo wrapper pelo `PATH`. `bin/tests/test_codex_n_vagas.sh:199-208,281-285,313` |
-| `$CAPTURA.fds` | Codex falso | `c_lease_fds`. `_limpa_vagas` remove. `bin/tests/test_codex_n_vagas.sh:219,381,687-692` |
-| `PY_BLOQ` e respectivos arquivos de sincronização | `_env`, shim Python e `c_go_morto` | Shim Python e `c_go_morto`. `bin/tests/test_codex_n_vagas.sh:203,318,1127-1131` |
-
-### B. Configuração e objetos Git
-
-- `_conf` escreve blob, árvores, commit e `refs/heads/main`. `_n` fornece o conteúdo, inclusive nas reposições de `_limpa_vagas`. `bin/tests/test_codex_n_vagas.sh:183-193,378-382`.
-- Os demais escritores pela via `_n`/`_conf` são os cenários de teto, redução de N, valores inválidos, vaga única, meta, leases, M6, gêmea, morte do titular, GO e TERM. `bin/tests/test_codex_n_vagas.sh:423-460,559,661-706,773-800,927-961,1053-1072,1127,1162,1206`.
-- O wrapper lê o blob na admissão e novamente na autorização. Também lê o SHA de main para a projeção. `bin/codex_pergunta.sh:616-624,807,1102-1104`.
-- O titular recebe N pelos argumentos e pelo protocolo `CONFERE`, consultando o universo e as leases. `bin/codex_admissao.py:67-72,202-225,231-278`.
-- `HASH`, `HASH2` e `HASH3` nascem na montagem Git. `HASH` alimenta configuração e chamadas, `HASH2` alimenta o caso de base velha, e não foi encontrado leitor de `HASH3`. `bin/tests/test_codex_n_vagas.sh:153-161,190,309,325-334,594,843`.
-
-### C. Cenário do pai e worktrees
-
-- O guarda cria a raiz e exporta `TMPDIR`. Cada pai ou lote cria seu `$T`. O guarda é responsável pela remoção final da raiz. `bin/tests/test_codex_n_vagas.sh:45-57,90-107,125`.
-- As fontes `orig.sh`, `orig_adm.py` e `orig_pz.sh` são escritas na montagem. O pai lê as fontes para o inventário das guardas. Os lotes as leem para restaurar e aplicar mutantes. `bin/tests/test_codex_n_vagas.sh:133,165-167,1370-1375,1383-1399`.
-- `UNI` é escrito pela consulta `--universo` e lido por `_prov`. `CPU_SELO` e `CPU_OUTRA` são escritos por `_cpu_do_lote` e lidos pela montagem de recursos e pelo caso de afinidade. `bin/tests/test_codex_n_vagas.sh:171-175,195-197,498-510`.
-- `N` é inicializado na montagem e incrementado por `_nova_wt`, com compensação expressa quando `_roda` é lançado em subshell. `WTN` é escrito por `_nova_wt` ou `_roda` com `WT_X`. `bin/tests/test_codex_n_vagas.sh:299,307-309,325,572`.
-- Os leitores diretos de `WTN` são os lançadores e os casos que examinam descritores, reutilizam worktree, trocam inode, matam titular, executam descarte ou verificam commit. `bin/tests/test_codex_n_vagas.sh:326-334,689-692,801-812,843,949-952,1074,1207,1249`.
-- O Git registra cada worktree criada. O wrapper consulta registro, HEAD, Git comum, backpointer e inventário. O titular trava o diretório e compara seu inode na autorização. `bin/tests/test_codex_n_vagas.sh:309`, `bin/codex_pergunta.sh:714-722,800-803,1107-1113`, `bin/codex_admissao.py:202-225,228-244,272-278`.
-- Os escritores especiais da worktree são a ação do Codex falso, a troca de diretório em M6, o descarte executado em `recusa_morte` e o commit da porta em `enc_limpa`. `bin/tests/test_codex_n_vagas.sh:227,949-951,1220-1224,1242-1250`.
-
-### D. Fila e quantidade de lotes
-
-| Estado | Escritor | Leitor |
-|---|---|---|
-| `LOTES` | Declaração inicial | Laços de lançamento e coleta do pai. `bin/tests/test_codex_n_vagas.sh:111,1418-1419` |
-| `LK` | Argumento de `--lote` | Escolha de CPU, declaração e despacho. `bin/tests/test_codex_n_vagas.sh:122,172,1275-1280,1370` |
-| `declaradas.<k>` | `_vez` | Pai, comparação de listas e inventário. `bin/tests/test_codex_n_vagas.sh:1276,1422,1435-1442` |
-| `tomada.<n>` | `_vez`, por `mkdir` | Demais concorrentes de `_vez`. `bin/tests/test_codex_n_vagas.sh:1276` |
-| `res.<n>` | `_fecha_vez` | Agregador de resultados. `bin/tests/test_codex_n_vagas.sh:1269-1274,1435-1439` |
-| `tab.<n>` | Executor do mutante | `_confere_tab`. `bin/tests/test_codex_n_vagas.sh:1383,1400-1406,1425-1433` |
-| `lote.<k>` | Redirecionamento do pai | Pai, após `wait`. `bin/tests/test_codex_n_vagas.sh:1418-1422` |
-| `mutantes.txt` | Pai, via `_confere_tab` | Contagem, impressão e veredito final. `bin/tests/test_codex_n_vagas.sh:1429,1434,1443-1450` |
-
-### Quem chama o selo
-
-- `bin/suite_impacto_host.sh` percorre `bin/tests/test_*.sh` da candidata e aplica o teto de 300 segundos neste selo. `bin/suite_impacto_host.sh:16-26,47-59,433-438`.
-- `bin/regua.sh` também percorre e executa todos os `tests/test_*.sh`. `bin/regua.sh:138-145`.
-- `bin/volta_intermediaria.sh` chama a bateria de host, inclusive na modalidade `--somente-host`. `bin/volta_intermediaria.sh:16-33,75`.
-- A via de impacto passa por `suite.sh`, `vizinhos_da_volta.py` e `suite_impacto.py`. `bin/suite.sh:265-272`, `bin/vizinhos_da_volta.py:33`, `bin/suite_impacto.py:289-306`.
-- O próprio selo relança a si mesmo por meio do guarda, do pai e dos lotes. `bin/tests/test_codex_n_vagas.sh:117-123,1418`.
-- O teto de 300 segundos também possui asserção explícita em `bin/tests/test_suite_impacto.py:965-973`.
-
-Outros lançamentos manuais, automações externas e a identidade das duas voltas que atingiram o teto são [nao verificado]. A economia efetiva das propostas permanece [nao verificado].
-
-_5488 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5489 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
