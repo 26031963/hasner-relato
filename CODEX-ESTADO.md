@@ -1,7 +1,200 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 20:53** · publicado em **20/12/2026 20:52** (UTC-3)
+> Ultima resposta processada: **20/12/2026 20:55** · publicado em **20/12/2026 20:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 20:55 · sessao 8a1fc935f63e · O38 · leitura · origem=Code
+
+RESUMO: reduzir | proximo: fechar a fatia 1 com uma volta limitada aos B1–B3 e aos selos afetados | onde: app/chamados/services/validacao.py:1306,1314,1326
+
+## 1. Decisão
+
+**DECIDIDO PELA LEI PRINCIPIO 7b e ENTRADA-DE-OBRA: REDUZIR ESCOPO | contestavel.** (`CLAUDE.md:163-180`, `app/docs/CORTES.md:922`)
+
+O laço disparou legitimamente. Os dois verificadores bloquearam três vezes no mesmo arquivo, satisfazendo a condição de `CLAUDE.md:212-217`.
+
+Houve progresso funcional entre dz7 e dz10.
+
+| Bloqueio dz7 | Situação segundo o laudo dz10 |
+|---|---|
+| B1 — Desfecho desatualizado | Curado no contraexemplo original. `validacao.py:1301-1337` |
+| B2 — Avisos desatualizados | Parcialmente curado. `validacao.py:1256,1306` |
+| B3 — Copiloto omite avisos | Curado. `_copiloto.html:255-261` |
+
+Os bloqueios restantes concentram-se na atualidade dos motivos e na preservação dos detalhes do recibo. As autoridades escolhidas na dz10 foram aprovadas pelo verificador. Isso sustenta uma cura localizada. (`x_1_verif_dz10.md`, seções 1, 2 e 4)
+
+**Limitação da conferência:** a cópia disponível contém a implementação anterior do lote, sem o agregador descrito na dz10. As referências da dz10 neste parecer provêm dos anexos. A identidade Git da cópia e a reprodução independente dos contraexemplos estão [nao verificado]. (`app/chamados/services/validacao.py:1175-1226`)
+
+## 2. Entrada de obra e MENOS-E-MAIS
+
+| Pergunta | Resposta |
+|---|---|
+| Já faz? | A origem conhece os detalhes do reaproveitamento, da folga e da recusa. O defeito está na informação entregue ao administrador. `app/chamados/services/validacao.py:577-579,642-645,880-913` |
+| Quanto afeta? | O BACKLOG registra 64 escolhas de 13 pessoas em 30 dias com aviso errado. O ROTULO incorporado registra 361 perguntas de 88 colaboradores. `app/docs/BACKLOG.md:1500,2526` |
+| Cabe em saída existente? | Sim. Recibo, aviso, catálogo de recusas e juízes existentes. `app/chamados/catalogo/recusa.py:54-70,96-107`, `app/chamados/juizes.py:738-759` |
+| Depende de juiz em obra? | Dependência adicional [nao verificado]. |
+| Apetite | Teto anterior da O38 [nao verificado]. Proponho registrar o limite residual de uma volta curativa, conforme `app/docs/CORTES.md:922`. |
+
+O impacto específico dos novos B1–B3, em colaboradores, dias e minutos por competência, está [nao verificado]. A medida registrada sustenta a relevância da reclamação original. (`app/docs/CORTES.md:752`, `app/docs/BACKLOG.md:1500`)
+
+## 3. Brief do próximo construtor
+
+**B1 — Causa vigente da irmã.** Na releitura final já protegida pela trava, consultar o motivo persistido aplicável à situação vigente. Reutilizar o catálogo de recusas e os juízes existentes. O escritor da materialização já substitui `recusa_motivo` quando a causa muda. (`app/chamados/services/materializacao.py:1917-1933`, `app/chamados/catalogo/recusa.py:96-107`)
+
+**B2 — Recusa própria superada.** Distinguir a tentativa recusada da pendência vigente. Se outro administrador resolveu A, retirar o aviso de ação pendente de A e preservar a autoria correta da contagem. Manter a identidade do ato adotada na dz10. (`app/chamados/services/validacao.py:1310-1312`, `app/chamados/views_cobrar.py:246-249`, referências do laudo dz10)
+
+**B3 — Detalhes factuais.** Preservar por pergunta o retorno produzido na origem. Reaproveitamento conserva PK, tipo, hora existente e hora declarada. Folga conserva data, situação anterior e ações executadas. A releitura final confirma a aplicabilidade desse relato. (`app/chamados/services/materializacao.py:1571-1581`, `app/chamados/services/validacao.py:577-579,642-645`)
+
+### RED e mutantes
+
+| RED pelas portas reais | Mutante que deve morrer |
+|---|---|
+| Inline e lote: terceiro confirma a data de C e valida B entre itens. C passa a ter recusa por competência aprovada. | Recuperar exclusivamente a causa acumulada anteriormente. `validacao.py:1306-1307` |
+| Inline e lote: A recusada, DP reabre e outro administrador resolve A. O clique original valida B. | Conservar incondicionalmente o aviso antigo de A ou atribuir sua validação ao clique original. `validacao.py:1310-1312`, `views_cobrar.py:246-249` |
+| Inline: dois reaproveitamentos distintos e aceites de folga nova/existente. Conferir os detalhes apresentados. | Substituir os relatos individuais por frases genéricas. `validacao.py:1326-1331` |
+
+Referências dos sítios mutados conforme o laudo dz10. Execução dos REDs e mutantes propostos [nao verificado].
+
+Preservar os REDs anteriores de par, reabertura, identidade do ato, retratação e Copiloto. Corrigir as âncoras dos mutantes e catracas afetadas pela mudança do agregador. (`app/chamados/tests/e4c_f5_voltaD_mutantes.py:33-59`, `app/chamados/tests/test_e4c_f5_selo_catraca.py:17-29`, `x_1_verif_dz10.md`, seções 3, 4 e 7)
+
+**LEI-AKITA:** origem=`validar_pergunta` e composição do recibo; testemunha=ato vigente, juiz de materialização e Batida; RED=três cenários acima; quem-mais-le=inline, lote, detalhe, fio e Copiloto; juizes novos=0; padrao=Single Source of Truth. (`CLAUDE.md:11-30,58-59`, `app/docs/LEIS.md:146`, `app/docs/GLOSSARIO.md:11`)
+
+## 4. Recorte e destino do saldo
+
+- **Pousa:** a fatia 1 da O38 com o ROTULO incorporado, recibo fiel, motivos vigentes e B1–B3 curados. (`app/docs/BACKLOG.md:1500,2526`)
+- **F1/F2:** corrigir os selos diretamente afetados pela volta no mesmo marco. (`CLAUDE.md:168`, `app/docs/LEIS.md:139`)
+- **F3/F4:** variantes adicionais de substituição da batida e envelope vazio do Copiloto seguem ao ESMERIL, com prova pendente de alcance. (`x_1_verif_dz10.md`, seção 7; `CLAUDE.md:168-170`)
+- **Fatia 2:** permanece a fatia de apresentação com contagem e smoke nas duas cascas, já registrada. (`app/docs/BACKLOG.md:1500`)
+- **Cadastro e batida:** eventuais casos individuais seguem à lista do administrador pela L-099. (`app/docs/LEIS.md:124`)
+
+O pouso continua condicionado à cura dos três bloqueios, à certificação e ao smoke exigível. (`CLAUDE.md:163-174`, `app/docs/BACKLOG.md:1500`)
+
+Só leitura. Nenhum arquivo alterado. Suíte, banco e produção [nao verificado]. [nao verificado]
+
+## 20/12 20:54 · sessao 953d62c56333 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
+
+RESUMO: redesenhar | proximo: redesenhar a serializacao nas portas de origem e acertar a fronteira com ORDEM-CADASTRO-CELULA | onde: app/docs/BACKLOG.md:2217
+
+## 1. Decisão do laço
+
+O gatilho da PARADA 3 foi atingido. A m7d bloqueou quatro, a m8 teve volta vermelha e a m9 bloqueou cinco, novamente em `celula.py`. A LEI-PELO-CODEX exige decisão antes do próximo construtor. `app/docs/BACKLOG.md:2552` `CLAUDE.md:197-220`
+
+**REDESENHAR a implementação, mantendo o escopo funcional da obra.** A migração integral dos consumidores pertence ao aval original, que estabelece que meia migração não pousa. `app/docs/BACKLOG.md:2552`
+
+## 2. O que os laudos demonstram
+
+| Bloqueio m9 | Diagnóstico |
+|---|---|
+| B1 | A cura da regeneração composta introduziu aquisição tardia de Empresa, permitindo espera circular. `app/ponto/portas/celula.py:280` |
+| B2 | A guarda continua vulnerável à transferência concorrente. `app/colaboradores/services/colaborador.py:152` |
+| B3 | O publicador pode adquirir Empresas em ordem global decrescente. `app/holerite/management/commands/processar_lote_holerite.py:138-145` |
+| B4 | A complementação da pauta pode suprimir ou duplicar dias por inferir identidade pelo nome corrente. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:155-178` |
+| B5 | O abandono consulta pagamento usando filiação carregada anteriormente. `app/ponto/management/commands/marcar_abandono_provisorio.py:72-105` |
+
+São cinco bloqueios estruturais segundo os contraexemplos de x_1. A L-099 reserva a lista administrativa aos casos de cadastro e batida. `app/docs/LEIS.md:124`
+
+**Limite da conferência:** a cópia disponível diverge do código descrito pela m9. K9 ainda compõe K6 com holerite, e a regeneração consulta a lavra antes do atomic. As referências da m9 na tabela provêm do laudo fornecido. Sua correspondência com a implementação atual está [nao verificado]. `app/folha/export.py:728-740` `app/ponto/portas/celula.py:248-272`
+
+## 3. Desenho da próxima intervenção
+
+O MAPA-TRAVAS já identificou o problema transversal e originou ORDEM-CADASTRO-CELULA. Esta obra está programada para depois do pouso de COMPETENCIA-PAGA-UM-JUIZ. Existe, portanto, uma dependência de desenho que precisa ser resolvida antes de outra volta. `app/docs/BACKLOG.md:2216-2217`
+
+Proposta de contrato para a fronteira entre as obras:
+
+- **Calendário e regeneração composta.** Adquirir Empresa na origem do ato, antes de vínculo e célula, preservando a restrição de D1 sobre travas adicionais do colaborador. `app/escala/folgas.py:627-688` `app/ponto/services/cadastro_futuro.py:30-65`
+- **Transferência.** Serializar a mudança de filiação com as Empresas de origem e destino, em ordem crescente, antes do colaborador. Relê-las antes de gravar. `app/colaboradores/services/colaborador.py:84-91`
+- **Publicador e abandono.** Resolver o conjunto de Empresas antes dos colaboradores. Divergência na releitura exige recomposição do ato na sua borda transacional. `app/holerite/management/commands/processar_lote_holerite.py:138-145` `app/ponto/management/commands/marcar_abandono_provisorio.py:72-105`
+- **Pauta.** Usar identidade estável do colaborador e dia nas novas filhas. Para legadas sem identidade histórica demonstrável, apresentar a pendência ao DP para conferência, conservando a cabeça existente e a cobertura dos dias. `app/pautas/models.py:83-102` `app/docs/LEIS.md:124`
+
+Reutilizar `travar_entrega`, `exigir_entrega_travada` e a trava existente do colaborador. O código já possui o registro transacional e a conferência da precedência Empresa–Colaborador. `app/folha/export.py:599-665`
+
+Caso a cura exija antecipar a intervenção mais ampla de ORDEM-CADASTRO-CELULA, submeter a mudança de ordem a corte explícito. `app/docs/BACKLOG.md:2217` `app/docs/LEIS.md:140`
+
+## 4. REDs e mutantes exigidos pelo redesenho
+
+| RED proposto | Mutante que deve morrer |
+|---|---|
+| Calendário concorrente com edição de feriado, ambos concluindo. | Empresa adquirida depois da célula. `app/ponto/services/cadastro_futuro.py:32` |
+| Regeneração composta concorrente com transferência para empresa paga. | Transferência protegida apenas por Colaborador. `app/colaboradores/services/colaborador.py:152` |
+| Publicadores concorrentes com conjunto multiempresa e transferência intercalada. | Aquisição tardia de Empresa após Colaborador. `app/holerite/management/commands/processar_lote_holerite.py:138-145` |
+| Renomeação, homônimo e reutilização do nome de titular legado. | Deduplicação pelo nome corrente. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:165-178` |
+| Abandono com transferência entre seleção e guarda. | Consulta pela filiação original. `app/ponto/management/commands/marcar_abandono_provisorio.py:72-105` |
+
+Preservar a testemunha concorrente por PID e a mordida do selo de custo descritos em x_1. `app/folha/tests/test_consumidores_competencia_paga.py:1035-1072` `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:332-342`
+
+## 5. MENOS-E-MAIS, ENTRADA-DE-OBRA e fila
+
+A MENOS-E-MAIS favorece a cura na origem. A ENTRADA-DE-OBRA exige medir o alcance e verificar se o mecanismo já existe. Aqui há portas, travas e uma obra de ordenação identificadas. `CLAUDE.md:175-180` `CLAUDE.md:233-237` `app/docs/BACKLOG.md:2216-2217`
+
+A redução por impacto depende de medição pela função real. Quantidade de colaboradores afetados em produção, minutos, dinheiro exportado incorretamente e teto contratual desta intervenção [nao verificado]. `app/docs/CORTES.md:752` `app/docs/CORTES.md:759` `app/docs/CORTES.md:922`
+
+F1, `materializar_turnos`, tem destino existente no O175, sujeito à triagem ESMERIL e à confirmação de pertencimento ao escopo obrigatório. `app/docs/BACKLOG.md:1631` `CLAUDE.md:162-170`
+
+**PRONTO para nova construção:** contrato redesenhado nas origens, fronteira com ORDEM-CADASTRO-CELULA acertada e cinco bloqueios convertidos em provas discriminantes, preservando K6, K9, K10 e a L-113. `app/docs/BACKLOG.md:2552` `app/docs/LEIS.md:160-161`
+
+Execução dos REDs, mutantes, suíte e incidência em produção [nao verificado]. [nao verificado]
+
+## 20/12 20:53 · sessao aff7b03ee97d · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · leitura · origem=Code
+
+RESUMO: instrumento | proximo: encaminhar a recorrencia ao instrumento de deploy existente, reproduzir a janela e segurar mi8 | onde: app/docs/BACKLOG.md:1840
+
+## 1. O deploy impede a coexistência de versões? [nao verificado]
+
+**NÃO. O bloqueio permanece procedente.**
+
+- O bind-mount disponibiliza o código novo enquanto os módulos antigos continuam residentes. O BUG 110 documenta precisamente um `TypeError` causado por essa mistura. `bin/deploy.sh:4-14`.
+- O deploy normal usa HUP gracioso. Cada worker termina a requisição em curso antes de ser substituído. O script aguarda até 90 segundos pela saída dos workers antigos. `bin/deploy.sh:298-353`.
+- A prova de rota acontece posteriormente, em outro processo. `bin/deploy.sh:373-397`.
+
+A comparação entre a cópia e o mi7 descrito no anexo confirma a incompatibilidade de assinatura. O `validar_pergunta` antigo desconhece `motivo_implausivel`, argumento introduzido pelos chamadores novos segundo x_1. `app/chamados/services/validacao.py:705-707`, `app/chamados/services/acoes_disputa.py:25-31` (mi7), `app/ponto/services/veredito_celula.py:310-316` (mi7).
+
+A reprodução efetiva com módulos misturados permanece [nao verificado].
+
+## 2. A classe já foi tratada?
+
+**SIM. Há precedentes e instrumentos registrados.**
+
+| Precedente | Saída adotada |
+|---|---|
+| BUG 110 | Reload conjunto das três cascas. `bin/deploy.sh:10-14,24-28`. |
+| BUG 128 | Desativação da reciclagem por contagem. `app/docs/LAPIDES.md:453-459`. |
+| BUG 143 | Reload imediatamente após a cópia. `bin/deploy.sh:77-82`. |
+| L-107 | Merge e deploy no mesmo ato, reduzindo a janela. `app/docs/LEIS.md:135`, `app/docs/LAPIDES.md:71-79`. |
+| REABRIR-QUESTIONARIO-DESTRUTIVO | Encerrada após rq8 pela saída existente, o botão Cobrar resposta. `app/docs/BACKLOG.md:3343`, `app/docs/RELATO.md:784-790`. |
+
+**A REABRIR é a obra mencionada pelo verificador.** O laudo rq7 encontrou símbolo ausente e o rq8 encontrou comportamento antigo no módulo residente. A decisão anterior reconheceu expressamente a mesma classe de incompatibilidade. `app/docs/RELATO.md:790`.
+
+A cura geral continua incompleta. O selo existente verifica símbolos ausentes nos imports tardios, enquanto a P14 também apresenta incompatibilidade na assinatura de uma função existente. `bin/import_tardio_contra_o_ar.py:164-202`, `app/chamados/services/validacao.py:705-707`.
+
+Já existem dois destinos registrados na fila de instrumento:
+
+- `EXCECAO-DE-IMPORT-TARDIO-VIRA-INSTRUMENTO`. `app/docs/BACKLOG.md:1840`.
+- `DEPLOY-RESPAWN-SEM-PORTAO`, que trata outro caminho de publicação pelo disco durante a residência de código anterior. `app/docs/BACKLOG.md:2580`.
+
+## 3. ENTRADA-DE-OBRA e MENOS-E-MAIS
+
+- **(1) Já faz?** A porta atual permite confirmar uma hora implausível sem motivo. `app/chamados/services/validacao.py:794-797`.
+- **(2) Quanto afeta?** O impacto histórico é irreconstruível pela trilha existente. `app/docs/BACKLOG.md:1143`. Quantidade de colaboradores e minutos [nao verificado].
+- **(3) Cabe em saída existente?** Sim, a correção de produto cabe na própria `validar_pergunta`, com motivo obrigatório e trilha, conforme a entrada aprovada da P14. `app/docs/BACKLOG.md:1143`.
+- **(5) Apetite.** O corte vigente exige teto escrito no contrato. A P14 chegou à mi7, mas seu teto contratual permanece [nao verificado]. `app/docs/CORTES.md:922`.
+
+## 4. Decisão
+
+**DECIDIDO PELA LEI L-107, L-105, PRINCIPIO e MENOS-E-MAIS — instrumento | contestável.** `app/docs/LEIS.md:133-135`, `CLAUDE.md:162-180`.
+
+Encaminhar a recorrência à fila de deploy existente, com RED que reproduza os dois casos: assinatura incompatível e símbolo ausente, mantendo um módulo anterior residente enquanto o chamador novo é carregado. O caso deve alcançar as portas reais identificadas pelo verificador. `app/chamados/views.py:1343-1349`, `app/chamados/views_cobrar.py:154-162`.
+
+Segurar o pouso da mi7 e a abertura da mi8 até conferir o teto e resolver o bloqueio de publicação. Preservar como contrato da P14 a correção simples já aprovada na porta canônica. `app/docs/CORTES.md:922`, `app/docs/BACKLOG.md:1143`, `CLAUDE.md:162-180`.
+
+## 20/12 20:53 · sessao f3ce25132113 · - · - · origem=Ronald (tmux)
+
+**Recomendação: REDESENHAR o protocolo transacional da guarda de pagamento, mantendo o escopo obrigatório.** A migração integral está expressamente exigida pelo aval original. A mesma obra já retirou o selo AST e redesenhou o selo comportamental, conservando o escopo integral. `app/docs/BACKLOG.md:2552`, `app/docs/PROMPTS.md:2328`.
+
+- Reaproveitar o contrato de `ORDEM-CADASTRO-CELULA`, que prevê travas na origem dos atos de cadastro e releitura dos objetos. Sua execução integral está programada depois do pouso da competência paga. A eventual antecipação exige explicitar a mudança de ordem. `app/docs/BACKLOG.md:2216-2217`.
+- Curar a identidade histórica necessária à cobertura da pauta. A fila existente `EMIS-PAUTA-DEDUP` pode receber o saldo independente de unicidade e remedição. `app/docs/BACKLOG.md:1087`.
+- Curar B5 mantendo a unidade transacional do abandono. A mudança dessa unidade e seu custo têm destino próprio. `app/docs/BACKLOG.md:1932`, `app/docs/BACKLOG.md:3367`.
+- Encaminhar F1 como complemento da O175 pelo ESMERIL. Seu contrato já exige recusar competência exportada ou paga. A incidência atual e inclusão em D1–D6 estão [nao verificado]. `app/docs/BACKLOG.md:1631`.
+- Preservar a separação já decidida para Furo4 e SAIDA-NOTURNA-D3. `app/docs/BACKLOG.md:2552`, `app/docs/BACKLOG.md:3362`.
 
 ## 20/12 20:53 · sessao a5d2810a5abf · DIA-DA-BATIDA-JUIZ-UNICO · sonda · origem=Code
 
@@ -3104,238 +3297,4 @@ Os sete testes T8 permanecem intactos (`app/folha/tests/test_consumidores_compet
 
 `ast.parse` e `git diff --check` passaram. Suite e selos [nao verificado], conforme o brief. A certificação permanece com o Code e o opus verificador. [nao verificado]
 
-## 20/12 20:00 · sessao 17a224e4802c · O38 · construtor · origem=Code
-
-RESUMO: verde | proximo: sessao conferir ruff e recorte M7 | onde: app/chamados/tests/test_validar_diz_o_desfecho.py:590
-
-**Cura:** `desfecho_final(*, p=p, recibos=recibos, irmas=irmas)` captura as três variáveis do laço. A única alteração está em `app/chamados/tests/test_validar_diz_o_desfecho.py:590`.
-
-**Mutante M7:** voltar a julgar pelo carimbo cru e aceitar o plantio registrado sem confirmar uma batida viva (`app/chamados/services/validacao.py:1301`, `:1323`, `:1326`).
-
-O teste preserva as verificações de `sem_plantio` após a retratação e `ja_materializada` após a trilha de encerramento, tanto para criação quanto para reaproveitamento (`app/chamados/tests/test_validar_diz_o_desfecho.py:596-610`). O anexo `x_3_placar.txt:3` registra as cinco falhas de M7. Sua edição literal está [nao verificado].
-
-**Prova local:** sintaxe Python conferida em memória e `git diff --check` verde. Ruff, selo, suíte e mutante aguardam certificação da sessão [nao verificado]. [nao verificado]
-
-## 20/12 19:50 · sessao 9d9950986a6a · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code roda os quatro REDs, opus confere APROVA-DIFF | onde: bin/trava_teste.sh:112
-
-Construção entregue nos quatro arquivos autorizados. A validação verde nesta volta é de sintaxe. Selos, suite e mutantes em execução [nao verificado]. [nao verificado]
-
-## Decisões implementadas
-
-| Decisão | Implementação | Onde |
-|---|---|---|
-| D1 | Classes extraídas da lei escrita. Identificação por `CODEX_OBRA`, motivo da suite ou caminho da cópia. | `bin/trava_teste.sh:72`, `bin/trava_teste.sh:112` |
-| D2 | Inscrição sob guarda, sequência de chegada, eleição por classe e sequência, publicação atômica e preservação do fd 9. | `bin/trava_teste.sh:159`, `bin/trava_teste.sh:175`, `bin/trava_teste.sh:272`, `bin/trava_teste.sh:305` |
-| D3 | Exclusão de bilhetes mortos, zumbis ou com starttime divergente. | `bin/trava_teste.sh:59`, `bin/trava_teste.sh:198` |
-| D4 | Prazo único, default 3600, saída 75 no vencimento e retorno do rc do comando. | `bin/trava_teste.sh:22`, `bin/trava_teste.sh:169`, `bin/trava_teste.sh:268`, `bin/trava_teste.sh:308` |
-| D5 | Consulta passiva pelo inode em `/proc/locks`. Handoff exibe titular e fila por `--quem`. | `bin/trava_teste.sh:205`, `bin/trava_teste.sh:227`, `bin/handoff_sessao.sh:263` |
-| D6 | Exclusão das cópias antigas pelo mesmo arquivo de trava. | `bin/trava_teste.sh:21`, `bin/trava_teste.sh:245` |
-| D7 | Quatro REDs com travas isoladas. | `bin/tests/test_trava_teste.sh:100`, `bin/tests/test_handoff_sessao.sh:234` |
-| D8 | Sombra conserva seu mecanismo. Selo pétreo segue para APROVA-DIFF. | `bin/handoff_sessao.sh:274`, `CLAUDE.md:297` |
-
-## REDs e mutantes
-
-| RED | Regra cobrada | Mutante proposto |
-|---|---|---|
-| Precedência | L chega primeiro, seguido de M e P. Exige P → M → L, inclusive após alteração da precedência na fixture. `bin/tests/test_trava_teste.sh:237` | Em `bin/trava_teste.sh:160`, trocar `return bilhete["classe"], bilhete["seq"]` por `return bilhete["seq"]`. |
-| FIFO | Inscrições confirmadas de A, B e C. Exige A → B → C. `bin/tests/test_trava_teste.sh:257` | Em `bin/trava_teste.sh:160`, trocar `return bilhete["classe"], bilhete["seq"]` por `return bilhete["classe"], -bilhete["seq"]`. |
-| Morte | Mata A com SIGKILL, cobra seu desaparecimento da fila e a execução de B. `bin/tests/test_trava_teste.sh:265` | Em `bin/trava_teste.sh:198`, trocar `if vivo(b) and b["prazo"] > agora` por `if b["prazo"] > agora`. |
-| Espiada | Mantém A inscrito durante a cessão de H, intercepta tentativas de flock da VM e exige a vez de A. `bin/tests/test_handoff_sessao.sh:276` | Em `bin/handoff_sessao.sh:263`, trocar `if _vm=$(bash "$RAIZ/bin/trava_teste.sh" --quem); then` por `if _vm=$(flock -n /tmp/juliani_db_test.lock true; bash "$RAIZ/bin/trava_teste.sh" --quem); then`. |
-
-Resultado dos quatro REDs e respectivos mutantes [nao verificado].
-
-## Prova desta volta
-
-- `bash -n` passou nos quatro arquivos. [nao verificado]
-- A compilação em memória dos blocos Python passou com `PYTHONDONTWRITEBYTECODE=1`. [nao verificado]
-- `git diff --check` passou. [nao verificado]
-- O diff contém somente os quatro arquivos autorizados.
-
-A execução dos selos e a certificação RED-CERTO ficam para o Code, conforme o rito solicitado. [nao verificado]
-
-## 20/12 19:44 · sessao 1f506b28fb3a · BO-ROTULO-FILA-DO-LAUDO-J1 · verificador · origem=Code
-
-RESUMO: bloqueia 1, fila 2 | proximo: preservar o desconhecimento publicado pelo C19 | onde: app/folha/retrato_folha.py:1156
-
-## 1. B1 da rd3 — curado
-
-A retirada da guarda de `Hoje` é equivalente nas fotos canônicas.
-
-- Toda bloqueada recebe um fio válido na lavra. `app/folha/retrato_folha.py:415-419,1361,1383`.
-- O grupo D exige exclusivamente fios `nada`. Outro fio altera o grupo agregado. `app/folha/fora_da_folha.py:109-116,277-293`.
-- Zero ou um dono publicado conserva o rótulo original. `app/folha/retrato_folha.py:640-644`.
-
-O escritor identificado grava o dono, inclusive na reunião de linhas bloqueadas. `app/folha/management/commands/lavrar_retrato_folha.py:65-79`, `app/folha/retrato_folha.py:1055-1062`.
-
-A sonda fornecida confirma 16 retratos, 1.169 bloqueadas e zero bloqueadas sem dono agregado. `x_9_sonda_rd4.md:7-35`. Ocorrências posteriores à sonda [nao verificado].
-
-A remoção do teste artificial é procedente. [nao verificado]
-
-## 2. B2 da rd3 — curado no contraexemplo original
-
-A gaveta consulta `carga_da_tarefa` e `porta_da_tarefa` para as datas originalmente publicadas como Colab. Após a resposta, desaparece `Responder no app`, preservando o dono lavrado. `app/folha/retrato_folha.py:1148-1163`.
-
-O teste usa: [nao verificado]
-
-- Lavra pelo produtor canônico e abertura da gaveta pela URL real. `app/folha/tests/test_dono_cadastral_do_dia.py:125-139`.
-- Escritor real da resposta, com `exige_viva=True`. `app/folha/tests/test_dono_cadastral_do_dia.py:503-506`, `app/chamados/services/disputa_emissao.py:1636-1743`.
-- Conferência da saída das pendências do app, da porta vigente, do HTML e da integridade da foto. `app/folha/tests/test_dono_cadastral_do_dia.py:507-518`.
-
-A prova atravessa o escritor real. A entrada HTTP acrescenta o veto de absorção vigente pelo serviço intermediário. Sua execução integral nesse contraexemplo [nao verificado]. `app/chamados/models.py:5598-5601`, `app/chamados/services/disputa_emissao.py:1791-1798`.
-
-### BLOQUEIA 1 — Estado desconhecido convertido em negativa certa
-
-O novo leitor reduz a resposta do C19 a duas possibilidades:
-
-| Porta vigente | Texto apresentado |
-|---|---|
-| `porta_app` | Colab · Responder no app |
-| Ausência conhecida de porta | Colab · sem ação exigível |
-| `rota=None, nao_sei=True` | Colab · sem ação exigível |
-
-`app/folha/retrato_folha.py:1154-1158,595-600`.
-
-A terceira possibilidade pertence expressamente ao contrato do C19. O desconhecimento pode decorrer de ata sem lâmpadas ou de indisponibilidade da autoridade do calendário. `app/chamados/services/tarefa_do_dia.py:249-258,798-799,1198-1212`.
-
-Há inclusive testes existentes que exigem `('nao_sei', None, True)` perante falhas dessas autoridades. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:816-829`.
-
-**Contraexemplo por leitura estática:** uma foto mista válida conserva um dia Colab cuja consulta vigente retorna esse envelope. A gaveta apresenta uma negativa certa e perde o testemunho de desconhecimento. Isso viola a entrega do estado vigente. `app/folha/retrato_folha.py:1156-1158`.
-
-Ocorrência dessa combinação em produção [nao verificado].
-
-## 3. Custo da consulta
-
-**FILA 1 — Duplicação de carga na gaveta.**
-
-Cada abertura de uma gaveta mista sem aviso acrescenta uma carga C19 para o intervalo das datas Colab. Havendo verbos administrativos, a carga anterior também é executada. São até duas cargas por abertura. `app/folha/retrato_folha.py:1120,1148-1158`, `app/folha/portas_retencao.py:294-301`.
-
-O processamento dos dias dentro da carga é memorizado e alimentado em lote. `app/chamados/services/tarefa_do_dia.py:708-775`.
-
-Resumo, PDF e raio-X acrescentam **zero consultas C19 por linha**, independentemente da quantidade de linhas da tela. Esses leitores utilizam o formatador do LED sobre os dados lavrados. `app/folha/views_retrato.py:287,444,536`, `app/folha/retrato_folha.py:612-644`.
-
-Quantidade SQL efetiva por carga e latência da gaveta [nao verificado].
-
-## 4. Fila 1 da rd3 — curada
-
-O `linebreaksbr` utiliza o escape padrão do Django para texto comum sob autoescape. O template emprega o filtro diretamente, com a configuração padrão do motor DjangoTemplates. `app/templates/folha/_retrato_o_que_fazer.html:38`, `app/config/settings/base.py:71-90`.
-
-O teste comprova a quebra `<br>`. Teste específico com entrada XSS [nao verificado]. `app/folha/tests/test_retrato_porta_pelo_motivo.py:281-286`.
-
-PDF e `title` do LED recebem a mesma string multilinha original. `app/folha/views_retrato.py:444-454`, `app/templates/core/_led.html:17`.
-
-## 5. Demais leitores e regressões
-
-- **Dono:** gaveta, resumo, PDF e raio-X compartilham `_rotulo_do_dono_publicado`. `app/folha/retrato_folha.py:640-644,679,1221`.
-- **Classificação:** filtro, cor do LED e agrupamento continuam seguindo o dono agregado. `app/folha/retrato_folha.py:578,672-679,701,778,815`.
-- **Sonda dos botões:** o comando usa `somente_estados=True`, retornando antes da nova consulta Colab. Seu universo permanece o dos estados administrativos. `app/folha/management/commands/sondar_botoes_do_retrato.py:69-80`, `app/folha/retrato_folha.py:1135-1136`.
-- **Juízes novos:** zero no diff fornecido. A consulta vigente delega ao C19 e a contagem lê os donos publicados. `app/core/juizes.py:313`, `app/folha/retrato_folha.py:612-644,1153-1155`.
-
-**FILA 2 — Recorte temporal:** permanece a divergência visual já registrada na rd3. O recorte reduz dias e saldo, enquanto a contagem dos donos considera todas as publicações da competência. `app/folha/retrato_folha.py:622-629,1483-1486`.
-
-## 6. Prova fornecida
-
-- Controle verde, RED com duas falhas esperadas, M8 e M9 mortos individualmente. `x_4_placar.txt:1-4`. [nao verificado]
-- Volta inteira com 21.083 testes, zero vermelhos, zero fora da catraca e Ruff verde. `x_5_volta.txt:1`. [nao verificado]
-
-Verificação realizada somente por leitura, sem escrita de arquivos ou execução de testes. Confirmação independente do hash da cópia [nao verificado], pois o diretório disponibilizado carece de metadados Git. [nao verificado]
-
-**Próximo passo:** corrigir o tratamento de `nao_sei` e selar o contraexemplo com a resposta de desconhecimento do próprio C19. `app/folha/retrato_folha.py:1156-1158`.
-
-## 20/12 19:34 · sessao 13f04e3dde5a · DIA-DA-BATIDA-JUIZ-UNICO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: completar a auditoria e medir o delta da jan3 | onde: app/docs/CORTES.md:744
-
-## 1. Cobertura da sonda
-
-**Incompleta.** O envelope informa `completa=0`, apesar de registrar cobertura de 1.016/1.016 colaboradores nas etapas D1, D2_D3, D3_D6, D7 e minutos.
-
-- 381 erros na etapa de auditoria. D1 e a medida de materialização parcial de D4 ficam inconclusivos.
-- 664.183 avisos de auditoria de outra porta.
-- Tempo de 138,76 segundos, sem interrupção e sem erro atribuído a colaborador.
-
-Fonte dos números: envelope fornecido. Linhas correspondentes de `sonda.py` [nao verificado].
-
-## 2. Impacto por competência
-
-Cada célula apresenta **colaboradores / dias de fato / minutos previstos / registros sem dia forte**. `?` significa [nao verificado]. Os números são do envelope e as referências identificam o comportamento correspondente no código.
-
-| Medida | 10/2026 | 11/2026 | 12/2026 |
-|---|---:|---:|---:|
-| **D1 — células existentes** | 607/17.634/?/0 | 623/18.424/?/0 | 629/17.976/?/0 |
-| D1 — atos auditados | 65/207/?/0 | 28/135/?/0 | 5/13/?/0 |
-| D1 — parcial encontrado¹ | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
-| D1 — guarda mista na virada | 0/0/?/0 | 0/0/?/0 | 0/0/?/0 |
-| **D2 — chamados persistidos** | 508/5.009/?/0 | 533/4.126/?/0 | 496/4.007/?/0 |
-| **D3 — disputas com fato** | 525/4.941/?/0 | 566/4.965/?/0 | 527/5.454/?/0 |
-| D3 — disputas abertas no período | 235/0/?/1.769 | 235/0/?/1.104 | 165/0/?/828 |
-| D3 — órfãos regularizáveis hoje | 176/682/?/3 | 265/1.080/?/3 | 367/1.958/?/3 |
-| D3 — perguntas sem dia forte | 0/0/?/0 | 1/0/?/1 | 0/0/?/0 |
-| **D4 — materialização parcial encontrada¹** | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
-| **D5 — efeito produtivo direto** | 0 | 0 | 0 |
-| **D6 — perguntas de hora** | 510/4.625/?/0 | 547/4.461/?/0 | 491/4.408/?/0 |
-| D6 — tentativa julgada | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
-| D6 — mudou veto | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
-| **D7 — turno aberto** | 181/451/182.786/0 | 184/396/175.528/0 | 325/647/310.381/0 |
-| D7 — completo hoje | 34/105/44.052/0 | 19/31/12.648/0 | 16/36/14.600/0 |
-| D7 — janela do reconciliador | 189/829/?/0 | 189/729/?/0 | 325/1.077/?/0 |
-| D7 — janela vetada hoje | 35/169/?/0 | 18/49/?/0 | 17/56/?/0 |
-
-¹ Zero encontrado na auditoria incompleta. A quantidade verdadeira permanece [nao verificado].
-
-**Interpretação por item**
-
-- **D1.** Células e atos auditados constituem exposição. O defeito existe no código, que admite ações acompanhadas de erros, mas sua incidência produtiva permanece inconclusiva. `app/ponto/services/veredito_celula.py:490-535`.
-- **D2.** Chamados persistidos constituem exposição. Avisos enviados e endereços enviados de atos desfeitos [nao verificado]. `app/ponto/management/commands/detectar_ausencias.py:790-799`.
-- **D3.** Há acervo efetivamente regularizável pelo predicado da fábrica, acima de dez colaboradores nas três competências. As disputas abertas têm respectivamente 1.208, 720 e 560 dias de referência, sem atribuição forte nessa medida. Entre os órfãos há três colaboradores e três registros sem competência forte no conjunto das três coortes. Incidência de push indevido [nao verificado]. `app/chamados/services/disputa_emissao.py:845-893`, `app/chamados/juizes.py:90-100`.
-- **D4.** Universo potencial de 12 colaboradores em cada competência, com 360, 372 e 360 colaborador-dias de calendário. Alteração de instância sobrevivente ao rollback [nao verificado]. `app/colaboradores/signals.py:86-102`, `app/colaboradores/services/colaborador.py:126-135`.
-- **D5.** Zero efeito direto informado. A fábrica produtiva já existe. `app/chamados/services/fabrica_da_celula.py:180-222`.
-- **D6.** Todos os demais contadores específicos de perguntas de hora sem dia forte, alcance de F6, tentativa sem dia e mudança de resposta estão zerados nas três competências. Nenhum caso elegível encontrado nessa etapa completa. `app/chamados/services/materializacao.py:913-934`, `app/ponto/janelas.py:87-104`.
-- **D7.** Turnos abertos, completude e vetos atuais são estados observados. A diferença produzida pelo coletor da jan3 permanece [nao verificado]. `app/ponto/propositor.py:341-369`, `app/chamados/reconciliador.py:84-116`.
-
-Os minutos apresentados medem jornada prevista dos dias envolvidos. Minutos efetivamente corrigidos e exportações comprovadamente erradas são `null` nas três competências. O campo `dias_em_exportada_hoje` está zerado em todas as medidas fornecidas. A existência de erro histórico de exportação permanece [nao verificado]. `app/escala/utils.py:2395`.
-
-## 3. Decisão pelo LACO-MEDE-IMPACTO
-
-O corte exige impacto efetivo de pelo menos dez colaboradores ou exportação errada. `app/docs/CORTES.md:744`.
-
-| Item | Destino |
-|---|---|
-| **D1** | **Pendente.** Completar a auditoria. Preservar a atomicidade por dia da jan3. `app/ponto/services/veredito_celula.py:511-535` |
-| **D2** | **Sai da contagem da jan4.** `on_commit` como condição da jan3. Defeito histórico destinado à O-OUTBOX. `app/docs/BACKLOG.md:2248` |
-| **D3** | **Sai da contagem da jan4 como defeito de push.** Proteção dos dois transportes como condição da jan3. Acervo regularizável encaminhado à porta existente, com os casos sem âncora em aviso ao DP. `app/chamados/services/disputa_emissao.py:888,1457,2074-2082` |
-| **D4** | **Condição da jan3.** Restaurar a instância nos dois retornos com rollback. Impacto histórico inconclusivo. `app/ponto/services/veredito_celula.py:511-522` |
-| **D5** | **Sai como item produtivo.** Continua como prova obrigatória da jan3. `app/chamados/services/fabrica_da_celula.py:219-222` |
-| **D6** | **Sai como cura autônoma da jan4 pelo acervo encontrado.** Manter a prova do ramo legado na jan3. `app/chamados/services/materializacao.py:913-934` |
-| **D7** | **Fica como conferência estrutural obrigatória.** Decisão sobre cura adicional condicionada ao delta do coletor. `app/docs/CORTES.md:778-784` |
-
-## 4. Escopo final da jan4
-
-**Nenhuma cura autônoma autorizada quantitativamente pelo envelope neste momento.** D1 aguarda auditoria válida. D7 aguarda a comparação do coletor. O fechamento definitivo aguarda a verificação de exportações. `app/docs/CORTES.md:744`.
-
-### Condições da jan3
-
-Casos RED propostos, com execução [nao verificado].
-
-- **D1** — `app/ponto/services/veredito_celula.py:490-535`. RED: primeiro marco gravado, segundo recusado. Teste: rollback integral do dia e preservação dos demais dias do lote em `app/ponto/tests/test_veredito_view.py:194`.
-- **D2** — `app/ponto/management/commands/detectar_ausencias.py:790-799`. RED: chamado criado e ato externo desfeito. Teste: nenhum push no rollback, envio após commit.
-- **D3** — `app/chamados/services/disputa_emissao.py:2054-2086`. RED: repasse desfeito após emissão. Teste: zero WebPush e FCM no rollback, ambos após commit, preservando o silêncio da fábrica.
-- **D4** — `app/ponto/services/veredito_celula.py:511-522`. RED: sinal completa onboarding, ato desfeito e mesma instância reutilizada. Teste: banco e instância restaurados nos dois retornos.
-- **D5** — `app/chamados/services/fabrica_da_celula.py:180-222`. RED: produtor real convocado num dia julgado. Teste: exercer a fábrica e verificar sua abstenção pelo predicado real.
-- **D6** — `app/chamados/services/materializacao.py:924`. RED: pergunta legada sem dia declarado na virada da competência. Teste: juiz pela tentativa, competência correta e recusa quando o dia permanecer desconhecido.
-
-### D7 — conferência estrutural
-
-- **Arquivo:** `app/ponto/propositor.py:341-369`.
-- **RED:** turno atravessando meia-noite com marcas pertencentes a dias distintos pelo juiz.
-- **Teste:** ampliar `app/chamados/tests/test_turno_aberto_veto_posicional.py:49-58`, preservando veto de dia completo e cobrança de furo real.
-- **Catraca esperada:** derivações 47 → 46, pareadores 9 → 9, ocorrência-alvo 1 → 0 e igualdade de ambos os `id_restante` com o envelope. Conferir também registro dos sítios e suas ocorrências. `app/core/tests/test_medida_turno_do_par.py:518-547`.
-
-A catraca após a jan3 permanece [nao verificado].
-
-### Dependência da INTERVALO
-
-A construção pode avançar nos arquivos comprovadamente livres de sobreposição. Arquivos tocados pela INTERVALO e todo pouso da DIA aguardam seu pouso, conforme `app/docs/CORTES.md:845`. A relação exata dos arquivos compartilhados permanece [nao verificado].
-
-_5925 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5929 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
