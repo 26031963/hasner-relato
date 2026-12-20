@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 00:14:44.** Transcript: `3d2f90ac-c41f-422f-a6cc-f8916992ca87.jsonl` (1.1 MB). Acoes na janela: **23**.
+**Medido em 20/12/2026 00:19:47.** Transcript: `3d2f90ac-c41f-422f-a6cc-f8916992ca87.jsonl` (1.2 MB). Acoes na janela: **25**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:19:46 | Bash |  | `cd /home/ronald/saas-hasner; date echo "== diff_c9"; pgrep -af 'diff_c9/lanca\|sombra.sh' \| cut -c1-200; ls -la logs/O50-CELULA-APOS-DESLIGAMENTO/diff_c9; docker ps --format '{{.Names}} {{.Status}} {{.Command}}' \| grep -iE 'sombra\|o50' \| cut -c1-200; ls -la sombra.lock logs/*sombra*.lock 2>/dev/null; grep -nE 'flock\|lock' bin/sombra.sh \| head -12 \| cut -c1-200 echo "== PROXIMO das obras toc ...` |
+| 00:19:39 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bqd2ebssf.output \| tail -5 \| cut -c1-300 echo "== juiz"; python3 bin/rc_sem_colher.py 2>/dev/null \| cut -c1-300 O=logs/O50-CELULA-APOS-DESLIGAMENTO echo "== diff_c9"; cat $O/diff_c9/r.rc 2>/dev/null; head -c 3200 $O/diff_c9/r.md 2>/dev/null; tail -n ...` |
 | 00:14:21 | Bash | Espera única pelo próximo resultado a colher | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 00:14:19 | Bash |  | `cd /home/ronald/saas-hasner; set -e; O=$PWD/logs/O50-CELULA-APOS-DESLIGAMENTO; D=$O/diff_c9; [ ! -e $D/lanca.sh ]; mkdir -p $D [ -d /home/ronald/wt-o50-diff-base-2352/app ] cat > $D/lanca.sh <<E #!/bin/bash # DIFF do previsto: base 90bcd7bdb x c9 na sombra; reusa a base da c7 e so a refaz se a foto da sombra mudou cd /home/ronald/saas-hasner; D=$D; C=$O/diff_c7 SOMBRA_ARVORE=/home/ronald/wt-codex- ...` |
 | 00:14:02 | Bash |  | `cd /home/ronald/saas-hasner; set -e; O=$PWD/logs/O50-CELULA-APOS-DESLIGAMENTO; W=/home/ronald/wt-codex-o50-celula-apos-desligamento-000638; R=$O/recorte_c9; C7=$(git rev-parse 2394296e0) [ ! -e $R/lanca.sh ]; ! ls -d /home/ronald/wt-o50-rec-c9-* 2>/dev/null; git merge-base --is-ancestor $C7 d2cba2ae3 mkdir -p $R/mut $O/volta_c9 $O/verif_c9; cp $O/recorte_c7/mut/*.patch $R/mut/ for f in comum.sh fi ...` |
