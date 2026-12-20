@@ -1,7 +1,173 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:35** · publicado em **20/12/2026 06:35** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:36** · publicado em **20/12/2026 06:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:36 · sessao 23d75780a04f · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar os REDs, mutantes e suíte inteira | onde: app/ponto/portas/celula.py:909
+
+## Entrega
+
+Volta 14 construída sobre a base solicitada. Corrigi dois pontos de produção e cinco arquivos de teste. [nao verificado]
+
+**Sintaxe:** `python3 -m py_compile` retornou zero nos nove arquivos conferidos. `git diff --check` retornou zero. A execução da suíte e dos mutantes permanece [nao verificado]. [nao verificado]
+
+## 1. Os dez vermelhos
+
+| Nº | Teste | Classificação e correção | [nao verificado]
+|---|---|---|
+| 1 | `test_K10c_mudanca_dentro_da_porta_antes_da_trava` | **Produção.** A c13 lia a célula antes de `montar_dna`. Restabeleci a leitura decisiva sob trava depois do DNA. `app/ponto/portas/celula.py:909`. |
+| 2 | `test_MORDE_a_assinatura_exige_o_motivo_e_a_trilha_o_guarda` | **Produção, contrato estrutural.** Restabeleci `if apesar_da_lavra:` com os mesmos ramos da c13. `app/ponto/portas/celula.py:386`. |
+| 3 | `test_RED_ordem_na_permuta_com_quatro_celulas_e_com_uma_ausente`, célula presente | **Teste.** O registro das travas da fixture antecedia a captura SQL. A captura agora começa com o registro de um novo ato. `app/ponto/tests/test_o10d_permuta_reciproca.py:666`. |
+| 4 | Mesmo teste, célula ausente | **Teste.** A mesma correção preserva a conferência da aquisição anterior ao nascimento. `app/ponto/tests/test_o10d_permuta_reciproca.py:693`. |
+| 5 | `test_RED_ordem_na_repeticao_antes_de_igual` | **Teste.** Reproduz o fim do registro transacional da primeira permuta antes de capturar a segunda. `app/ponto/tests/test_o10d_permuta_reciproca.py:719`. |
+| 6 | `test_RED_ordem_na_troca_isolada_com_papeis_invertidos_em_relacao_aos_pks` | **Teste.** Aplica o mesmo preparo antes da troca isolada, preservando a conferência por PK. `app/ponto/tests/test_o10d_permuta_reciproca.py:736`. |
+| 7 | `test_custo_do_E2_sem_falta_aberta_e_medido` | **Teste.** Distingue as duas classes de sentinela dos callbacks de trabalho. Preserva o teto de quatro consultas. `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:336`. |
+| 8 | `test_MORDE_a_data_representante_cai_DENTRO_da_competencia_dela` | **Teste.** Compara o PK do colaborador relido pela porta. `app/ponto/tests/test_r6_dinheiro_acompanha_cadastro.py:100`. |
+| 9 | `test_RED_c11_B1_a_grade_entrega_uma_coluna_por_ocorrencia_ao_cartorio` | **Teste.** O dublê recebe `colaborador_id`, atributo consumido pela grade. `app/ponto/tests/test_atela_pergunta_sem_par.py:237`, `app/escala/utils.py:1443`. |
+| 10 | `test_RED_modal_sem_select_de_colaborador_por_pergunta` | **Teste.** A fixture passa a gravar a projeção e o ato da resposta pela porta real, na mesma transação. `app/ponto/tests/test_o50_celula_apos_desligamento.py:1388`. |
+
+## 2. Demonstração das causas
+
+### D1 — edição do dia
+
+Na main, `montar_dna` precedia o `select_for_update` da célula (`main:app/ponto/portas/celula.py:736`). Na c13, a leitura havia sido antecipada (`8c6a61b3c:app/ponto/portas/celula.py:891`).
+
+O gancho do K10c modifica `trabalha` durante `montar_dna`. A leitura antecipada permitia que a oferta vencida fosse aceita (`app/ponto/tests/test_kaua_feriado_pela_tela.py:484`).
+
+A correção consulta previamente a existência da célula quando o nascimento está proibido. Depois do DNA, lê a célula sob trava e aplica a guarda de nascimento, `so_se_folga`, igualdade e estado anterior (`app/ponto/portas/celula.py:897-921`).
+
+### D2 — lavra
+
+A expressão condicional da c13 preservava o comportamento, mas retirava a forma explícita exigida pelo selo (`8c6a61b3c:app/ponto/portas/celula.py:386`, `app/ponto/tests/test_contract_competencia_lavrada.py:130`).
+
+A guarda voltou à forma explícita. A consulta específica das competências lavradas para nascimento pós-desligamento continua aplicada (`app/ponto/portas/celula.py:386-397`).
+
+### D3 — ordem das travas
+
+A diferença concreta entre main e c13 é a aquisição do colaborador:
+
+- A main chamava `PerguntaDisputa.trava_na_ordem(_donos)` diretamente em cada ato (`main:app/ponto/portas/celula.py:872` e `:1160`).
+- A c13 consulta `colaboradores_travados()` e adquire somente os donos faltantes, precedidos pela entrega quando inicia a aquisição (`app/ponto/portas/celula.py:186-193`).
+- A montagem da fixture já chama o regenerador, que passou a travar também quando há célula a nascer (`app/ponto/tests/test_o10b_editar_dia_troca.py:93`, `app/ponto/portas/celula.py:417`).
+
+O `TestCase` conserva o registro transacional das travas da fixture. Isso explica a ausência do SQL do colaborador nas capturas informadas pelo anexo. O mecanismo de registro está em `app/chamados/services/trava_do_colaborador.py:32-84`.
+
+Os testes agora reproduzem o término desse registro, pelo mesmo princípio do auxiliar existente em `app/chamados/tests/test_f5_v3_guarda_sob_trava.py:28`. A nova expectativa exige **entrega → colaborador → carta → célula**, com as ordenações originais por PK e data (`app/ponto/tests/test_o10d_permuta_reciproca.py:623-649`).
+
+A simulação atua sobre os registros transacionais do `TestCase`. A liberação física das travas pelo PostgreSQL permanece [nao verificado].
+
+### D3 — custo do E2
+
+Na main, o regenerador adquiria as travas quando havia cobrança viva (`main:app/ponto/portas/celula.py:269`). A c13 acrescentou a condição de nascimento (`app/ponto/portas/celula.py:402-419`).
+
+A nova aquisição registra:
+
+- `_TravaDaEntrega`, em `app/folha/export.py:618`.
+- `_TravaDoColaborador`, em `app/chamados/services/trava_do_colaborador.py:84`.
+
+Ambas possuem `__call__` sem trabalho ou consulta (`app/folha/export.py:592`, `app/chamados/services/trava_do_colaborador.py:50`). O callback efetivo de E2 continua registrado uma vez em `app/ponto/portas/celula.py:792`.
+
+Essa é a explicação pelo código para os três callbacks do anexo. A identificação empírica dos três objetos capturados e o custo efetivamente medido permanecem [nao verificado].
+
+### D6 — resposta ausente do modal
+
+A fixture anterior chamava `registrar_na_fixture`, que encaminhava apenas as linhas do ato a `DecisaoPergunta.registrar` (`app/chamados/tests/_ato_da_fixture.py:36-44`).
+
+A porta só grava os campos projetados quando recebe `projecao` (`app/chamados/models.py:5296` e `:5327`). A leitura composta da resposta vigente utiliza o texto da projeção (`app/chamados/models.py:5148-5164`).
+
+Como o texto projetado permanecia vazio, `pergunta_respondida` retornava falso (`app/chamados/juizes.py:1745`), conduzindo o cartão à mensagem de espera (`app/templates/chamados/partials/modal_fio.html:357`).
+
+Corrigi a fixture fornecendo a projeção pela mesma porta da escrita do ato (`app/ponto/tests/test_o50_celula_apos_desligamento.py:1383-1391`).
+
+## 3. Testes alterados e preservação da mordida [nao verificado]
+
+| Teste | Antes | Depois e mordida esperada | [nao verificado]
+|---|---|---|
+| O10D, quatro células, com e sem ausência | Captura com registros da fixture ativos. | Exige as quatro aquisições antes das guardas e trocas. Mantém a inspeção da primeira escrita e do nascimento da célula ausente. `app/ponto/tests/test_o10d_permuta_reciproca.py:666-704`. |
+| O10D, repetição | Captura sem encerrar o registro do primeiro ato. | Exige novamente toda a ordem antes da decisão de igualdade. Mantém a conferência da trilha. `app/ponto/tests/test_o10d_permuta_reciproca.py:719-728`. |
+| O10D, troca isolada | Captura com registros da fixture ativos. | Exige entrega, donos e cartas ordenados, além dos dois pares pessoa-dia. `app/ponto/tests/test_o10d_permuta_reciproca.py:736-745`. |
+| E2 | `len(cbs) == 1`, contando inclusive os registros das travas. | Exige exatamente um callback fora das duas classes de sentinela. Executa todos sob a captura e mantém `len(q) <= 4`. Remover ou duplicar o callback de E2 viola a asserção. `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:336-341`. |
+| R6 | Identidade Python da instância. | Identidade da pessoa pelo PK. Preserva chamada não vazia, intervalo das datas e unicidade por competência. `app/ponto/tests/test_r6_dinheiro_acompanha_cadastro.py:96-105`. |
+| ATELA | Dublê sem a FK do colaborador. | Dublê com `colaborador_id=1`. As quatro lâmpadas de ambas as grades continuam exigidas, inclusive com a ocorrência faltante. `app/ponto/tests/test_atela_pergunta_sem_par.py:237` e `:280`. |
+| O50 modal | Gravação isolada do ato. | Ato e projeção juntos. Mantém as asserções de resposta e contagem de consultas. Acrescentei a exigência das respostas nas amostras completas de uma e oito perguntas. `app/ponto/tests/test_o50_celula_apos_desligamento.py:1388-1401`. |
+
+Os testes K10c e de assinatura da lavra permanecem como na base. A mordida efetiva de cada teste alterado permanece [nao verificado]. [nao verificado]
+
+## 4. Mutantes para certificação
+
+**M1 — antecipar a leitura decisiva da edição** (`app/ponto/portas/celula.py:909`).
+
+Código entregue:
+
+```python
+dna = montar_dna(ec, dia, trabalha)
+cel = celulas.select_for_update().first()
+```
+
+Mutante:
+
+```python
+cel = celulas.select_for_update().first()
+dna = montar_dna(ec, dia, trabalha)
+```
+
+Deve morrer no `test_K10c_mudanca_dentro_da_porta_antes_da_trava`, que exige `mudou` e origem `gerada` (`app/ponto/tests/test_kaua_feriado_pela_tela.py:490`).
+
+**M2 — apagar a condição de abertura da lavra** (`app/ponto/portas/celula.py:386`).
+
+```python
+# Entregue
+if apesar_da_lavra:
+
+# Mutante
+if True:
+```
+
+Deve morrer em `test_MORDE_a_assinatura_exige_o_motivo_e_a_trilha_o_guarda` (`app/ponto/tests/test_contract_competencia_lavrada.py:130`). A reversão à expressão ternária da c13 também reproduz o RED estrutural informado.
+
+**M3 — permitir nascimento pela edição pós-demissão** (`app/ponto/portas/celula.py:897`).
+
+```python
+# Entregue
+pode_nascer = _pode_nascer_celula(
+    colaborador, dia, hoje=hoje, edicao=True
+)
+
+# Mutante
+pode_nascer = True
+```
+
+Deve morrer em `test_RED_tres_escritores_respeitam_o_nascimento`, no caso de edição pós-demissão sem batida (`app/ponto/tests/test_o50_celula_apos_desligamento.py:1327`).
+
+Todos os mutantes acima estão descritos para execução pelo Code. Resultado da execução [nao verificado].
+
+## 5. Preservação da c12 e c13
+
+- Nascimento pós-desligamento continua subordinado à batida própria, ao limite temporal e à lavra. `app/ponto/portas/celula.py:150-177`.
+- Entrega antecede a aquisição nova do dono, seguida de sua releitura. `app/ponto/portas/celula.py:186-193`.
+- O regenerador continua adquirindo as travas somente por cobrança viva ou nascimento admissível. `app/ponto/portas/celula.py:402-424`.
+- A edição possui a guarda de nascimento também após a leitura decisiva. `app/ponto/portas/celula.py:909-916`.
+
+## 6. Módulos para o Code executar
+
+```text
+ponto.tests.test_kaua_feriado_pela_tela
+ponto.tests.test_contract_competencia_lavrada
+ponto.tests.test_o10d_permuta_reciproca
+chamados.tests.test_jv1_volta2_lugar_e_ciclo
+ponto.tests.test_r6_dinheiro_acompanha_cadastro
+ponto.tests.test_atela_pergunta_sem_par
+ponto.tests.test_o50_celula_apos_desligamento
+ponto.tests.test_o10b_editar_dia_troca
+```
+
+O último módulo cobre a porta de edição e troca compartilhada pelos selos de O10D (`app/ponto/tests/test_o10d_permuta_reciproca.py:36`).
+
+**Pendências de certificação:** REDs, mutantes, teto efetivo de consultas, suíte inteira e verificação final do opus [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/portas/celula.py:386 e :909, testemunha=app/colaboradores/services/desligamento.py:27 (`esta_desligado`), RED=10 ocorrências do anexo x_1, quem-mais-le=censo fornecido no brief [nao verificado nesta volta], juizes novos=0, padrao=Single Source of Truth.
 
 ## 20/12 06:35 · sessao 72fe5e3a326c · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -2700,15 +2866,4 @@ Leis, contrato e selos conferidos por leitura.
 
 Nenhuma execução de teste. Resultados dinâmicos [nao verificado]. [nao verificado]
 
-## 20/12 05:57 · sessao 472b8cb2a707 · - · - · origem=Ronald (tmux)
-
-- PWA cria ausência e chama dois `push_dp` quando o chamado nasce, um no serviço e um na view. Em reabertura de rejeitada com chamado existente, o serviço retorna `criado=False`, deixando somente o push da view. Se a abertura retorna `None,False`, também sobra apenas aquele push. Se levanta exceção, a view não chega ao segundo disparo. (`app/ponto/views.py:2673-2708`, `app/ponto/services/ausencia.py:942-990,1550-1558`, `app/chamados/models.py:998-1024`)
-- API cria com um push, retorna `ja_recebido` sem push tanto no reenvio idempotente quanto na reabertura efetiva, deixando o chamado anterior encerrado. (`app/api/views.py:1791-1828`, `app/ponto/services/ausencia.py:515-526,1550-1558`)
-- O gate do chamado recusa nascimento se o colaborador estiver desligado. Os vetos de célula e régua excluem `ausencia_colab`. (`app/chamados/services/trilha_reabertura.py:8-26`, `app/chamados/models.py:1213-1216,1237-1246`, `app/ponto/services/furos_vetados.py:78-85`)
-- O único push da view também existe na declaração de não trabalho e na abertura genérica de solicitação do app, caminhos adjacentes que não materializam ausência. (`app/chamados/views.py:1100-1118`, `app/chamados/services/declaracao_texto.py:190-214`, `app/api/views.py:2090-2120`)
-- A resposta de disputa materializa faltas aprovadas ou atestados aguardando documento, sem push ao DP nas portas examinadas. Anexos, lançamento administrativo, copiloto e regularização de retorno também não disparam diretamente `push_dp`. (`app/chamados/services/disputa_emissao.py:1765-1770`, `app/chamados/services/materializacao.py:1098-1134,1265-1268`, `app/api/views.py:3074-3101`, `app/ponto/views.py:2146-2168,2547-2557`, `app/ponto/services/checar_ausencia.py:43-48`, `app/ponto/services/regularizacao.py:106-140`)
-- O comando de SLA admite um push posterior por chamado elegível, inclusive ausência do colaborador, com deduplicação pela nota, corte do passivo e teto de 20 por execução. (`app/chamados/management/commands/alertar_chamados_sla.py:22-53`, `app/chamados/services/sla.py:13-53`, `app/chamados/catalogo/natureza.py:18-38`)
-
-As referências completas, títulos, corpos, URLs, destinatários e condições foram encaminhados ao agente principal. Contagem de entregas e incidência produtiva [nao verificado]. A cópia não contém `.git`, portanto a identificação independente do HEAD permanece [nao verificado].
-
-_5482 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5483 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
