@@ -1,7 +1,136 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:25** · publicado em **20/12/2026 18:25** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:27** · publicado em **20/12/2026 18:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:27 · sessao 555bb33e8075 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: diverge | proximo: voltar ao chat antes de registrar | onde: bin/handoff_sessao.sh:263-270
+
+## 1. Fatos
+
+- **Confere.** A trava usa `flock -w "$ESPERA" 9`, sem mecanismo explícito de ordenação por chegada. O código não garante FIFO. `bin/trava_teste.sh:35-42`.
+- **Diverge.** `bin/handoff_sessao.sh` também tenta adquirir `/tmp/juliani_db_test.lock` mediante `flock -n "$_arq" true`. É uma sondagem breve de disponibilidade, sem execução de suite, mas adquire a mesma trava. `bin/handoff_sessao.sh:263-270`.
+
+**O `ps` fornecido** mostra cinco processos `flock -w 43200 7` com idades de 03:18:21, 02:39:33, 02:33:46, 01:24:08 e 00:16:42. `anexo x_2_flock_vivos.txt:1-7`.
+
+Há três limitações da prova:
+
+- A cópia usa FD **9**, enquanto esses cinco processos usam FD **7**. `bin/trava_teste.sh:35-36`.
+- O `ps` não identifica o arquivo aberto pelo FD 7, os chamadores, nem o instante de aquisição da trava. [nao verificado]
+- As ultrapassagens atribuídas à volta_pr7 e à sonda_45b constam do aval, mas o `ps` isolado não as comprova. [nao verificado]
+
+## 2. Dona pela ORDEM VIVA
+
+**ESMERIL-DA-FABRICA.**
+
+| Evidência | Conferência |
+|---|---|
+| `app/docs/BACKLOG.md:9` | ESMERIL-DA-FABRICA integra a raia INSTRUMENTO vigente. |
+| `app/docs/BACKLOG.md:973` | TRAVA-MENOS-FILA trata da redução e medição da espera. |
+| `app/docs/BACKLOG.md:3425` | TRAVA-SEM-DUPLICATA declara complemento de instrumento de `bin/trava_teste.sh`, com destino runner (ESMERIL). |
+| `app/docs/BACKLOG.md:3428` | TRAVA-HIST-E-ESTADO tem o mesmo destino. |
+| `app/docs/BACKLOG.md:1637` | O182 curada em 04/10, pela porta única da suite. |
+| `app/docs/BACKLOG.md:2985` | ESMERIL-DA-FABRICA contém o programa de evolução do runner e seus contratos. |
+
+O enquadramento como fatia da ESMERIL-DA-FABRICA confere. O encaixe técnico compete ao Code pela PARADA 5. `CLAUDE.md:207-211`, `app/docs/CORTES.md:756`.
+
+## 3. Sobreposição com volta_a16c
+
+**[nao verificado].** A cópia fornecida não contém `logs/ESMERIL-DA-FABRICA/` nem metadados Git para conferir:
+
+- `volta_a16c/sha`;
+- `volta_a16c/lanca.sh`;
+- os arquivos alterados pelo commit testado; [nao verificado]
+- o contrato integral dos itens 1 a 7.
+
+O BACKLOG registra os contratos das etapas 3, 4 e 5, e o RELATO registra a dependência dos sete itens em relação à a13. Esses registros não demonstram o conjunto de arquivos da a16c. `app/docs/BACKLOG.md:2985`, `app/docs/RELATO.md:1891`, `app/docs/RELATO.md:1902`.
+
+O encaixe sobre a a16c permanece [nao verificado].
+
+## 4. CLAUDE.md, leis vivas e desenho
+
+### Os “não respondem”
+
+| Candidata | Conferência |
+|---|---|
+| O182 | Confere. Define a porta única e a exclusão mútua. `app/docs/BACKLOG.md:1637` |
+| ESMERIL-3B, V2 e V3 | Confere quanto às substituições registradas. `app/docs/PROMPTS.md:3925-3934` |
+| RUNNER-ORQUESTRADOR | Disciplina despacho dos passos e acionamento da sessão. `app/docs/CORTES.md:762-766` |
+| DIAL-CODEX-2 | Disciplina vagas Codex. `app/docs/CORTES.md:798` |
+| ESTOQUE-PARADO | Destina os saldos à etapa 3 da ESMERIL. `app/docs/CORTES.md:795` |
+| ACORDA-FATIA2 | Encerrada em direção ao orquestrador. `app/docs/BACKLOG.md:2409` |
+
+A ressalva é que o contrato anterior menciona uma fatia denominada “vez, falha e morte”. Seu conteúdo integral permanece [nao verificado]. `app/docs/RELATO.md:7268`.
+
+### Existe lei escrita sobre a ordem da vez?
+
+**Não encontrei uma regra FIFO geral para a aquisição da trava da VM.** Existem, contudo, precedências que precisam ser consideradas:
+
+- **L-074** exige um run por vez e preservação do rc do processo. `app/docs/LEIS.md:103`.
+- **PISTA-2-EM-USO-1611** determina que, quando a pista não responde, a lateral entra na VM atrás da espinha. As regras posteriores alteraram o roteamento, mas a revogação expressa dessa precedência permanece [nao verificado]. `app/docs/CORTES.md:638`, `app/docs/PROMPTS.md:2977`, `.claude/skills/suite-e-pistas/SKILL.md:16-19`.
+- **ORDEM-VIVA-1912-1012** define precedência de vagas de Codex, volta e pista. Sua aplicação à aquisição de uma trava já solicitada permanece [nao verificado]. `app/docs/CORTES.md:830`.
+- **ESMERIL-VOLTA-SOZINHA-V2** estabelece exclusividade temporária da VM durante a bateria de selos de host, seguida de retomada da fila. `app/docs/CORTES.md:862`.
+
+A compatibilidade do FIFO com essas precedências merece conferência no encaixe da fatia. `CLAUDE.md:199-225`.
+
+### PROIBIDO e PRONTO
+
+**A implementação é plausível nos dois arquivos**, condicionada à conferência da a16c e à resolução da divergência sobre o handoff. O dispositivo e o selo isolado já existem. `bin/trava_teste.sh:21-42`, `bin/tests/test_trava_teste.sh:86-136`.
+
+Desenho mínimo proposto, ainda [nao verificado]:
+
+1. Registrar cada pedido com senha crescente, sob um `flock` curto do estado interno da própria fila. A chegada fica definida pelo instante desse registro.
+2. Permitir somente ao primeiro da fila tentar adquirir o lock global existente.
+3. Associar a cada pedido uma prova de posse por arquivo, liberada pelo kernel quando o esperante morre. PID vivo, sozinho, contraria a regra escrita. `bin/trava_teste.sh:11-12`.
+4. Preservar o prazo de `--espera`, o default de 3600 segundos, o rc 75 e o rc do comando executado. `bin/trava_teste.sh:18-42`.
+5. Preservar o FD da trava herdado pelos filhos, pois `suite.sh --na-vez` depende dessa posse. `bin/suite.sh:104-109`.
+6. Manter o formato atual de `.quem` e acrescentar a fila à resposta de `--quem`. `bin/trava_teste.sh:28,37,40-41`.
+
+O selo atual comprova serialização entre A e B e timeout com rc 75. Ainda faltam os REDs de três esperantes com ordem conhecida, morte na espera e exibição da fila. `bin/tests/test_trava_teste.sh:116-136`.
+
+O pouso próprio de instrumento e o rito de concorrência continuam exigíveis, incluindo revisão, mutante e censo. `app/docs/LEIS.md:133`, `CLAUDE.md:171-175`.
+
+### Censo de leitores
+
+**Chamadores efetivos da trava:**
+
+- `bin/suite.sh:888`
+- `bin/pre-push.sh:142`
+- `bin/regua.sh:165`
+- `bin/regua_relogio.sh:51`
+- `bin/vigia_arvore.sh:83,131`
+- `bin/molde_fatia/rodar.sh:40`
+
+**Outros consumidores do contrato:**
+
+- `bin/handoff_sessao.sh:263-270` sonda diretamente o lock.
+- `bin/tests/test_trava_teste.sh:102-114` copia e reaponta o script para isolamento.
+- `bin/tests/test_suite_sh.sh:71-72` cobra a passagem pela trava.
+- `bin/tests/test_handoff_sessao.sh:202` cobra a presença do lock no handoff.
+
+**Arquivo `.quem`:** as leituras diretas encontradas estão no próprio script, em `bin/trava_teste.sh:28,37`. A interface de consulta para a sessão consta em `CLAUDE.md:144-149`. Leitores externos adicionais em produção [nao verificado].
+
+## 5. ENTRADA-DE-OBRA e reincidência
+
+ENTRADA-DE-OBRA não se aplica, pois a fatia pertence à obra existente. `CLAUDE.md:233-238`, `app/docs/BACKLOG.md:3425,3428`.
+
+A repetição do episódio das 18:18 está **[nao verificado]**. O histórico `logs/trava_teste.hist` está indisponível nesta cópia. Existe contrato anterior para registrar pedido, início, fim, chamador, obra e rc. `app/docs/RELATO-ARQUIVO.md:48147`. Há também registro anterior da ausência desse histórico no main. `app/docs/RELATO-ARQUIVO.md:55046`.
+
+**Conclusão:** dona identificada, desenho plausível, divergência comprovada na exclusividade de aquisição da trava, sobreposição e reincidência sem comprovação. O aval deve voltar ao chat antes do registro. `app/docs/BACKLOG.md:3425`, `bin/handoff_sessao.sh:263-270`, `anexo x_1_aval.txt:6`.
+
+**Desvio da dieta:** a busca inicial listou de uma vez as 144 linhas de `bin/tests/test_trava_teste.sh`, excedendo a janela solicitada.
+
+## 20/12 18:26 · sessao af3a6fba596f · - · - · origem=Ronald (tmux)
+
+- L-074 exige exclusividade do banco e veredito pelo rc do processo. A regra viva do O182 fixa o comando da suite, o encaminhamento à trava e o significado do rc 75. Ambas deixam a ordem de aquisição indefinida. `app/docs/LEIS.md:103`, `CLAUDE.md:142-149`, `.claude/skills/suite-e-pistas/SKILL.md:13-25`.
+- Candidata adicional relevante, PISTA-2-EM-USO-1611, estabelece que, na indisponibilidade da pista, a lateral entra na VM atrás da espinha. O roteamento posterior mudou os critérios de ingresso na VM, mas a revogação literal dessa precedência permanece [nao verificado]. `app/docs/CORTES.md:227`, `app/docs/CORTES.md:638`, `app/docs/PROMPTS.md:2977`, `.claude/skills/suite-e-pistas/SKILL.md:16-19`.
+- ORDEM-VIVA-1912-1012 determina precedência de vagas Codex, volta e pista para SELOS-LENTOS → B3 → ESMERIL e PISTA-PESO. A aplicação dessa precedência à aquisição interna de uma trava já solicitada permanece [nao verificado]. `app/docs/CORTES.md:830`.
+- A prioridade da principal sobre a raia BOs consta historicamente em `app/docs/PROMPTS.md:1101`; os limites dessa raia são referenciados em `.claude/skills/raias-e-pouso/SKILL.md:36-39`. ESMERIL-VOLTA-SOZINHA-V2 determinava exclusividade temporária durante a bateria de host da a11, já cumprida. `app/docs/CORTES.md:862`.
+- RUNNER-ORQUESTRADOR, ESTOQUE-PARADO e DIAL-CODEX-2 tratam de despacho/acordar sessão, retirada de ACORDA da ordem viva e redução de vagas Codex, respectivamente. Nenhum estabelece FIFO da trava. `app/docs/CORTES.md:762-766`, `app/docs/CORTES.md:795`, `app/docs/CORTES.md:798`.
+- A implementação deve respeitar RED primeiro, suite verde, verificação Codex, opus final, mutante e censo obrigatórios em concorrência, pouso próprio de instrumento e encaixe técnico pelo Code. `CLAUDE.md:171-175`, `app/docs/LEIS.md:133`, `CLAUDE.md:199-225`, `.claude/skills/paradas-e-avais/SKILL.md:41-46`.
+- Para detectar desistências, a posse de um token por `flock` com liberação automática na morte é um desenho plausível [nao verificado]. PID como sinal suficiente contraria a lição escrita no próprio script. `bin/trava_teste.sh:11-12`, `.claude/skills/crons-e-tabuleiro/SKILL.md:19`. A divergência do outro adquirente, `bin/handoff_sessao.sh:263-270`, impede atestar exclusividade absoluta da solução restrita aos dois arquivos.
+- ENTRADA-DE-OBRA incide sobre abertura de obra nova. `CLAUDE.md:233-238`.
 
 ## 20/12 18:25 · sessao 44c5df3ece8d · MAPA-TRAVAS · leitura · origem=Code
 
@@ -2092,116 +2221,4 @@ O código e as referências foram enviados ao consolidador. A sonda distingue co
 
 A equivalência com a main, o tempo efetivo de execução e o valor financeiro eventualmente exportado permanecem [nao verificado]. Nenhum arquivo foi criado, editado ou apagado.
 
-## 20/12 18:06 · sessao 5c70a872577c · MAPA-TRAVAS · sonda · origem=Code
-
-RESUMO: vermelho | proximo: medir divergencia exata e dano efetivo aos colabs | onde: app/pautas/services.py:382-398
-
-**Sonda f6 — ORDEM-GLOBAL-CONTADORPAUTA**
-
-Execução completa (1/1), conforme dado raspado. A insuficiência está na medida de impacto exigida pela entrada de obra. `CLAUDE.md:233-238`.
-
-### 1. JÁ FAZ?
-
-Parcialmente. O E4B trava antecipadamente o contador do DP. As demais portas escrevem a pauta antes de chamar `lavrar`, que calcula os totais antes da atualização do contador. `app/chamados/services/fecho_runtime.py:130-142`, `app/pautas/services.py:203-211,295-299,382-398`.
-
-Existe também um cron de reconciliação dos contadores. `app/pautas/management/commands/lavrar_pautas.py:1-9`.
-
-### 2. QUANTO AFETA?
-
-Resultados do dado raspado, segundo os seletores das pautas e os marcadores das operações. `app/pautas/models.py:57-58`, `app/chamados/services/fecho_runtime.py:73-84`, `app/ponto/services/cobertura.py:312-347`.
-
-| Recorte | Colabs distintos | Dia-colab | Colabs em entregue | Dia-colab em entregue |
-|---|---:|---:|---:|---:|
-| Pautas vivas — 920 | 145 | 46 | 24 | 46 |
-| Contadores certamente divergentes | 0 | 0 | 0 | 0 |
-| E4B — 34 pautas | 12 | 34 | 12 | 34 |
-| E4B × outras — mesmo contador e dia civil | 17 | 34 | 12 | 34 |
-| E4B × outras — mesmo contador no intervalo integral | 88 | 34 | 12 | 34 |
-| Donos efetivamente comuns no intervalo integral | 3 | 0 | 0* | 0 |
-| Cobertura, todos os cruzamentos | 0 | 0 | 0 | 0 |
-
-\* Colaboradores com dia-colab comum em competência entregue, conforme o dado raspado.
-
-- **Contadores:** 0/4 certamente divergentes por excesso. Excesso mínimo de não lidas 0/919 e atrasadas 0/64. Nenhum destinatário vivo sem contador. `app/pautas/services.py:382-405`.
-- **Coincidência:** oito chaves contador/dia civil e um contador no intervalo integral. Zero pautas comuns e zero dia-colab comuns. `app/pautas/services.py:407-411` — dado raspado.
-- **Dano efetivo, deadlocks e dinheiro errado já exportado:** [nao verificado].
-
-### 3. CABE NA ORIGEM?
-
-Sim, estruturalmente. Existe a porta `travar_contador`. A ordenação pode ser examinada nas próprias portas de escrita e na sequência de cobertura, respeitando a ordem global já existente do atendimento. `app/pautas/services.py:367-398`, `app/ponto/services/cobertura.py:292-347`, `app/chamados/models.py:3239-3250`.
-
-Resolução suficiente por cadastro ou aviso simples [nao verificado].
-
-### Limites da sonda
-
-- **Subestima divergências:** detecta somente excessos sobre todas as pautas vivas. Os predicados exatos de leitura e atraso são mais restritos. `app/pautas/services.py:386-395`.
-- **Subestima população identificável:** 728/920 pautas vivas ficaram sem colab e 874/920 sem dia-colab. Existem também âncoras de posto e competência. `app/pautas/models.py:27-41`.
-- **Subestima corridas:** a trilha registra eventos individuais, com auditoria best effort. Transações abortadas e esperas permanecem [nao verificado]. `app/core/observ.py:94-113`.
-- **Superestima impacto** quando a união de 17 ou 88 colaboradores é tomada como população lesada. O próprio dado registra somente três donos comuns no intervalo integral.
-- Competência entregue identifica a existência de TXT vigente. Erro financeiro decorrente da corrida [nao verificado]. `app/folha/export.py:668-707`.
-
-**Parecer:** o corte de dez colaboradores efetivamente atingidos e a ausência de dinheiro errado exportado permanecem [nao verificado]. A f6 ainda não autoriza a classificação definitiva pela ENTRADA-DE-OBRA. `CLAUDE.md:233-238`.
-
-## 20/12 18:06 · sessao 9d4daf5f6080 · BO-ROTULO-FILA-DO-LAUDO-J1 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar controle, RED e M6 na suite | onde: app/folha/tests/test_dono_cadastral_do_dia.py:46
-
-## D1 — M6 não equivalente
-
-O retorno antecipado preserva `Hoje` quando o estado é `hoje` e não existe aviso cadastral. Sua retirada permite que dois donos publicados substituam esse rótulo. `app/folha/retrato_folha.py:643-648`
-
-Conferência isolada dos três casos, com o estado `hoje` e sem aviso cadastral.
-
-| Caso | Controle | M6 |
-|---|---|---|
-| Dono único | Hoje | Hoje |
-| Dois donos | Hoje | Sem porta (1) / Colab (1) |
-| Sem dia publicado | Hoje | Hoje | [nao verificado]
-
-A diferença decorre da condição `len(por_dono) > 1`. `app/folha/retrato_folha.py:612-648`
-
-O contraexemplo utiliza uma foto parcial sintética, sem o campo agregado `dono`, aceita pelo caminho de leitura legado. A lavra atual de furo agrupa os fios publicados antes de gravar o dono agregado. A ocorrência dessa combinação em produção está [nao verificado]. `app/folha/retrato_folha.py:489-492`, `app/folha/fora_da_folha.py:98-116,263-293`
-
-## D2 e D3 — Entrega
-
-Acrescentei um único teste em [test_dono_cadastral_do_dia.py:46](folha/tests/test_dono_cadastral_do_dia.py).
-
-- Confirma ausência de aviso, estado `hoje` e dois donos publicados. [nao verificado]
-- Exige literalmente o rótulo `Hoje`.
-- Utiliza datas fixas e o ajudante `_datas_por_dono` real.
-
-`app/folha/tests/test_dono_cadastral_do_dia.py:45-61`
-
-O diff contém exclusivamente o novo teste e seu import, com 20 linhas acrescentadas e uma substituída. Todas as afirmações anteriores foram preservadas. `app/folha/tests/test_dono_cadastral_do_dia.py:12,45-61`
-
-## RED e mutante
-
-**Mutante M6:** retirar a condição e o retorno antecipado das linhas 643–644 de `_rotulo_do_dono_publicado`.
-
-Executei isoladamente o corpo do novo teste com `unittest.TestCase` e as funções reais da produção. A mutação foi aplicada em memória. [nao verificado]
-
-| Execução | Resultado |
-|---|---|
-| Controle | 1 teste passou | [nao verificado]
-| M6 | 1 falha de afirmação |
-
-O RED ocorreu pelo motivo esperado, pois o mutante devolveu `Sem porta (1)\nColab (1)` onde o teste exige `Hoje`. `app/folha/tests/test_dono_cadastral_do_dia.py:61`
-
-## LEI-AKITA
-
-- **Origem:** `app/folha/retrato_folha.py:643`.
-- **Testemunha:** `_datas_por_dono`, conferida em `app/folha/tests/test_dono_cadastral_do_dia.py:60`.
-- **Leitores:** resumo, PDF, raio-X e gaveta. `app/folha/views_retrato.py:287,444,536`, `app/colaboradores/views.py:1088-1092`.
-- **Juízes novos:** 0. `app/folha/tests/test_dono_cadastral_do_dia.py:45-61`.
-
-## Verificação
-
-- `py_compile` passou nos três arquivos autorizados e em `retrato_folha.py`. [nao verificado]
-- `git diff --check` passou. [nao verificado]
-- Suite Django e certificação RED-CERTO pendentes. O ambiente apresentou `ModuleNotFoundError` para `django.conf`, e a configuração de testes utiliza PostgreSQL, cujo acesso está vedado nesta volta. `app/config/settings_test.py:4`
-
-except/fallback novos no diff: 0, esperado 0. `app/folha/tests/test_dono_cadastral_do_dia.py:45-61`
-
-Certificação final pelo Code e pelo Opus verificador [nao verificado].
-
-_5859 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5861 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
