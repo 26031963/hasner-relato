@@ -1,7 +1,146 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 08:21** · publicado em **20/12/2026 08:21** (UTC-3)
+> Ultima resposta processada: **20/12/2026 08:23** · publicado em **20/12/2026 08:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 08:23 · sessao b959eae0132e · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED, mutantes e suite | onde: app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:247
+
+## Entrega da volta 4
+
+- **D1 — B1.** Restaurada a assinatura `(context, chamado)` e o retorno inteiro da tag. Os dois templates usam a chamada histórica. O sinal de pendência chega pelo contexto. `app/chamados/templatetags/chamados_tags.py:263`, `app/templates/chamados/partials/modal_fio.html:405`, `app/templates/chamados/detalhe_local.html:324`.
+- **D2.** Selo de deploy com a assinatura antiga, exercitando os dois templates, contagens zero e um, texto antigo e resposta HTTP 200. RED esperado na BASE por `TemplateSyntaxError`. `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:100`.
+- **D3 — B2.** Os dois ramos de `pendentes_a_cobrar` julgam pela leitura composta e pela vitalidade. O ramo do banco carrega todas as perguntas da disputa com prefetch das decisões. `app/chamados/services/acoes_disputa.py:105`.
+- **D4.** Dois testes HTTP produzem a REABERTURA em T2 e a RESPOSTA humana em T1. O primeiro exige cobrança pelo formulário do modal. O segundo exige cobrança pelo detalhe e preservação integral da resposta irmã. `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:87`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:247`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:264`.
+- **D5 — B4.** Envio anterior à trilha, leitura de `ok`, prazo renovado e comunicação coerente com o resultado. A view consome `pendentes` e `push` retornados pelo serviço. Com zero pendentes, o serviço retorna sem efeitos. `app/chamados/services/disputa_emissao.py:2007`, `app/chamados/views.py:1483`.
+- **D6.** Quatro casos cobrem ausência de token, FCM recusado, exceção e envio bem-sucedido. Conferem retorno, ordem do envio, prazo, nota, auditoria e mensagem. `app/chamados/tests/test_recobrar_questionario.py:105`.
+- **D7.** Incluído teste de conservação da validada sem materialização. Cobra com zero retiradas enquanto a irmã está pendente. Após a irmã responder, exige duas retiradas e a foto da validação original. A leitura do seletor sustenta esse resultado. Execução [nao verificado]. `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:287`, `app/chamados/juizes.py:1962`.
+- **D8.** Conservadas as recusas e a aquisição de travas. `app/chamados/views.py:1470`, `app/chamados/services/acoes_disputa.py:136`.
+
+## Tetos de consulta
+
+Conta pela leitura do código:
+
+| Situação | BASE | Volta 4 |
+|---|---:|---:|
+| Disputa vazia, carga do seletor | 1 | 1 |
+| Disputa com pendentes na coluna, carga do seletor | 2 | 2 |
+| Disputa não vazia, toda respondida na coluna | 1 | 2 |
+| Cobrança comum, cargas do seletor durante o POST | 3 cargas | 2 cargas |
+| Anúncio com universo carregado pelo modal | 0 consultas de carga | 0 consultas de carga |
+
+As duas consultas correspondem às perguntas e ao prefetch de decisões. A leitura composta utiliza essa carga. `app/chamados/services/acoes_disputa.py:114`, `app/chamados/models.py:5038`, `app/chamados/views.py:1470`, `app/chamados/services/disputa_emissao.py:2008`.
+
+O teto do modal permanece 1238. Seu selo e o teste de zero consultas no anúncio continuam presentes. O total efetivamente executado está [nao verificado]. `app/chamados/tests/test_selo_teto_modal.py:187`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:350`.
+
+## Alterações em testes existentes [nao verificado]
+
+Todas as asserções anteriores foram conservadas.
+
+- Os dublês de envio bem-sucedido passaram a retornar `{'ok': True}`, conforme o contrato FCM. `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:76`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:24`, `app/chamados/tests/test_recobrar_questionario.py:100`.
+- C45 recebeu os elementos necessários para executar a leitura composta, a atribuição no contexto da tag e o retorno sem efeitos da recobrança vazia. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:356`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:366`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:401`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:445`.
+
+LEI-AKITA: origem=app/chamados/services/acoes_disputa.py:105, testemunha=app/chamados/juizes.py:1745, RED=app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:247, quem-mais-le=app/chamados/templatetags/chamados_tags.py:270, app/chamados/services/acoes_disputa.py:130, app/chamados/services/disputa_emissao.py:2008, juizes novos=0, padrao=juiz unico
+
+## Mutantes
+
+Patches conferidos individualmente com `git apply --check --recount --unidiff-zero` sobre cópias temporárias do resultado. Mordidas esperadas, execução [nao verificado].
+
+### M9 — Reintroduzir o filtro SQL pela coluna
+
+Devem falhar os dois REDs de D4. No modal, a contagem do POST diverge da anunciada. No detalhe, volta a ser anunciada retirada. `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:247`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:264`.
+
+```diff
+diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
+--- a/app/chamados/services/acoes_disputa.py
++++ b/app/chamados/services/acoes_disputa.py
+@@ -115 +115,2 @@
+-        perguntas = PerguntaDisputa.objects.filter(disputa=disputa).prefetch_related('decisoes')
++        from chamados.juizes import q_nao_respondida
++        perguntas = PerguntaDisputa.objects.filter(q_nao_respondida(), disputa=disputa).prefetch_related('decisoes')
+```
+
+### M10 — Afirmar envio sem ler o retorno
+
+Devem falhar os testes sem token e com FCM recusado, pela afirmação falsa de `push=True`. `app/chamados/tests/test_recobrar_questionario.py:164`, `app/chamados/tests/test_recobrar_questionario.py:167`.
+
+```diff
+diff --git a/app/chamados/services/disputa_emissao.py b/app/chamados/services/disputa_emissao.py
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -2018 +2018 @@
+-        resultado = push_fcm_colaborador( [nao verificado]
++        push_fcm_colaborador( [nao verificado]
+@@ -2022 +2022 @@
+-        enviou = bool(resultado['ok'])
++        enviou = True
+```
+
+### M11 — Restaurar o argumento incompatível nos templates
+
+Deve falhar o selo da janela de deploy por `TemplateSyntaxError`. `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:100`.
+
+```diff
+diff --git a/app/templates/chamados/partials/modal_fio.html b/app/templates/chamados/partials/modal_fio.html
+--- a/app/templates/chamados/partials/modal_fio.html
++++ b/app/templates/chamados/partials/modal_fio.html
+@@ -405 +405 @@
+-    {% respostas_que_o_reabrir_apaga_no_modal chamado as n_apaga %}
++    {% respostas_que_o_reabrir_apaga_no_modal chamado com_pendentes=True as n_apaga %}
+diff --git a/app/templates/chamados/detalhe_local.html b/app/templates/chamados/detalhe_local.html
+--- a/app/templates/chamados/detalhe_local.html
++++ b/app/templates/chamados/detalhe_local.html
+@@ -324 +324 @@
+-    {% respostas_que_o_reabrir_apaga_no_modal chamado as n_apaga %}
++    {% respostas_que_o_reabrir_apaga_no_modal chamado com_pendentes=True as n_apaga %}
+```
+
+### M12 — Registrar nota antes do envio
+
+Mutante adicional para a ordem de D5. Devem falhar os quatro casos de D6 pela existência da nota no instante do envio, inclusive os casos de exceção e sucesso. `app/chamados/tests/test_recobrar_questionario.py:142`.
+
+```diff
+diff --git a/app/chamados/services/disputa_emissao.py b/app/chamados/services/disputa_emissao.py
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -2016,7 +2015,0 @@
+-    with engolir('chamados', 'push_recobranca', disputa_id=disputa.pk): [nao verificado]
+-        from chamados.fcm_utils import push_fcm_colaborador [nao verificado]
+-        resultado = push_fcm_colaborador( [nao verificado]
+-            disputa.colaborador, 'Voce tem pergunta em aberto',
+-            'A supervisao esta esperando sua resposta sobre o seu ponto.',
+-            tipo='disputa')
+-        enviou = bool(resultado['ok'])
+@@ -2034,0 +2028,8 @@
++    with engolir('chamados', 'push_recobranca', disputa_id=disputa.pk): [nao verificado]
++        from chamados.fcm_utils import push_fcm_colaborador [nao verificado]
++        resultado = push_fcm_colaborador( [nao verificado]
++            disputa.colaborador, 'Voce tem pergunta em aberto',
++            'A supervisao esta esperando sua resposta sobre o seu ponto.',
++            tipo='disputa')
++        enviou = bool(resultado['ok'])
++
+```
+
+### M13 — Impedir o retorno da validada sem materialização
+
+Mutante adicional do teste de conservação de D7. Deve falhar pela contagem um onde o teste exige duas retiradas. `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:287`.
+
+```diff
+diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
+--- a/app/chamados/services/acoes_disputa.py
++++ b/app/chamados/services/acoes_disputa.py
+@@ -133 +133 @@
+-    return perguntas_corrigiveis(disputa)
++    return perguntas_corrigiveis(disputa).filter(validada_em__isnull=True)
+```
+
+## Conferência
+
+**Sintaxe:** `python3 -m py_compile` concluído com sucesso nos nove arquivos Python alterados, usando cache temporário externo à árvore da obra.
+
+**Certificação:** RED efetivo, morte dos mutantes, renderização e suite [nao verificado]. Permanecem para o Code e o opus verificador, conforme o rito solicitado. [nao verificado]
 
 ## 20/12 08:21 · sessao 0244b9d58445 · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
 
@@ -2069,12 +2208,4 @@ docker run --rm -i --network sonda_leitura \
 
 [truncado em 20000 de 46871 caracteres]
 
-## 20/12 07:51 · sessao e10849263693 · - · - · origem=Ronald (tmux)
-
-- B6 e B7 medem projeções da candidata. Os zeros não dependem de atas gravadas, porém os predicados estreitos e as 524 lacunas de projeção impedem concluir ausência absoluta. Anexos x_3 e x_5.
-- B6 é regressão de consumo. O P0 cadastral nasce de `app/ponto/juiz_batida.py:262,342` e `app/escala/utils.py:2495`. A10 trata ausência de vigência por convenção importada, enquanto E1c determina limite literal e proíbe `continue`. `app/ponto/tests/test_o280_bateria_da_lei.py:3970`, `app/docs/PROMPTS.md:3148`, `app/docs/BACKLOG.md:2350`.
-- B6: cadastro 07–12, duração300, E07/S13, janela desligada, trabalho normal. P0, T60, I0, N0, HE60 publicada pelo motor e HE0 nos leitores. A regra explícita que imponha HE0 nesse cadastro válido permanece [nao verificado]. Consumir a publicação existente evita alterar o motor. Uma guarda nova nele **PRECISA DE !**. `app/ponto/motor_calculo_v2.py:3881–3905`, `CLAUDE.md:119,191`, `app/docs/CORTES.md:767`.
-- B7: mesmo cadastro, feriado fora da folga, janela ativa, sem autorização. T/I/HE/N zero, pendência60. Retirar a decisão anterior ao bloqueio da contribuição pagável em `app/ponto/calculador/alimentacao.py::segmentos_do_motor`, usando o colapso e a lista publicada pelo motor. Preservar a inclusão do dia bloqueado e a composição de créditos. `app/docs/LEIS.md:117`, `app/ponto/motor_calculo_v2.py:1693–1712`, `app/ponto/calculador/alimentacao.py:106–108,168–175,581–589,635–646`.
-- Ambas regressões precisam desaparecer antes do pouso, mesmo com alcance zero. Casuísmo cadastral segue origem/lista DP, e a decisão geral sobre limite comercial tem obra própria E1c. `CLAUDE.md:162–179,233–238`, `app/docs/BACKLOG.md:2350`.
-
-_5527 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5528 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
