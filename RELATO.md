@@ -1270,6 +1270,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 10:23 DESPACHO FOLGA-TRABALHADA-RESOLVE: contrato_ft6 -> Codex leitura
 - 10:24 colhido LOTE-CONHECE-A-IRMA alcance_identidade/r.rc (10:24 rc=0): contrato pronto, 50 perguntas de 27 colaboradores; a escrita consome `dia_do_turno_da_batida`, que a DIA-DA-BATIDA-JUIZ-UNICO esta unificando
 - 10:24 DECIDIDO PELA LEI ENTRADA-E-LACO-POR-CLASSE-1912-1600 (1): LOTE-CONHECE-A-IRMA nao abre construtor agora, vira fatia da DIA-DA-BATIDA-JUIZ-UNICO, com o contrato guardado | contestavel
+- 10:28 colhido REABRIR-QUESTIONARIO-DESTRUTIVO volta_rq5/r.rc (10:28 rc=0): 20967 testes verdes na pista3; juncao cj3 = comboio cj2 + rq5 sobre 4c2c73a30, sem conflito, arvore 10454994; a inteira dela corre ao lado dos mutantes e do verif_rq5
+- 10:31 colhido Q-VIVAS-LEITORES-SEM-JUIZ construtor_j1/r.rc (10:29 rc=0): commit na copia 2bcb6d35c, 2 arquivos; recorte_j1 (RED e 10 mutantes), volta_j1 e verif_j1 em cadeia
+- 10:31 medida Q-VIVAS-LEITORES-SEM-JUIZ (funcao nova x a do ar, 997 colaboradores, so leitura): saem 613 chamados de 164 colaboradores, todos resolvidos ou fechados, 0 entram; ms p50 12 -> 30, p95 20 -> 111, max 312; consultas max 27
+- 10:31 DESPACHO Q-VIVAS-LEITORES-SEM-JUIZ: verif_j1 -> Codex, encadeado no recorte e na volta
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
