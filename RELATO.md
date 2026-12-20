@@ -656,6 +656,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 21:32 DESPACHO ROTULO-APLICADA-SEM-BATIDA: recorte_ap2 (controle, RED e 8 mutantes) e volta_ap2 -> pista | verif_ap2 -> Codex, abre sozinho com os dois no esperado
 - 21:32 colhido PISTA-PESO construtor_st1/r.rc (21:17 rc=0): fatia SEM-TRANSBORDO-VM construida, commit 825c329c5; escolha e segunda tentativa conferidas contra o aval; os 13 mutantes foram recuperados do registro da sessao do Codex (a pasta temporaria sumiu)
 - 21:32 DESPACHO PISTA-PESO: fatia SEM-TRANSBORDO-VM, mut_st1 (2 controles, 2 RED, 13 mutantes) e volta_st1 -> host | verif_st1 -> Codex e inteira_st1 -> pista, juntos com a volta verde | opus final com APROVA-DIFF depois deles
+- 21:45 colhido FOLGA-TRABALHADA-RESOLVE volta_ft2/r.rc (21:43 rc=0): volta verde, 20963 testes; falta o recorte_ft2, e o verif_ft2 abre sozinho
+- 21:45 DESPACHO O38: fatia 1 (aviso diz o que foi gravado de fato) -> Codex construtor_dz1, base = juncao da P14 mi1 com a ROTULO ap2, que tocam os mesmos arquivos; pousa depois das duas. Fatia 2 (um aviso so com contagem) fica fora: pede smoke nas duas cascas
+- 21:45 RETOMA-VAGA: nas raias da ORDEM VIVA nenhuma obra tem construtor livre; todas esperam prova em curso, outra obra ou data. O gargalo sao as pistas (pista3 com 36 na fila, pista 2 com 7) e a bateria da VM (volta_c9 desde 21:06), nao o Codex; 1 de 2 vagas em uso
+- 21:48 colhido BO-ROTULO-FILA-DO-VERIF-C6 volta_rc2/r.rc (21:44 rc=1): 20947 testes, 1 vermelho, defeito do teste novo: o gestor com gerir_chamados e de outra area ve o fio so para leitura, sem o bloco da pergunta (modal_fio.html:125); o codigo esta certo. M2 e M3 caem no mesmo subteste, logo o controle do recorte_rc2 tambem deve cair
+- 21:48 DESPACHO BO-ROTULO-FILA-DO-VERIF-C6: fatia C, volta 2 (so o teste) -> Codex construtor_rc3; depois commit, recorte, volta e verif_rc3. Com a O38, 2 de 2 vagas em uso
 - 20:26 colhido SEM-TRANSBORDO-VM-V2-1912-2025 r.rc (20:24 rc=0): conferencia vermelha, 5 divergencias na regra de escolha; devolvido ao chat, nada registrado
 - 20:26 colhido HAIKU-INSUMO-WKGOV-V2-pre r.rc (20:24 rc=0): texto corrigido verde, 0 divergencias; nada registrado, espera o aval
 - 20:26 colhido PIRAMIDE-DOS-JUIZES construtor_p3a/r.rc (20:24 rc=0): guarda entregue, 3 arquivos, 101 de 103 perguntas classificadas, 26 arestas, passivo 3 (FE05, HL31, status_do_dia_lavrado); testes ainda nao rodados
@@ -14961,6 +14966,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 21:46:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0fc26adf1f (1233 car., na trilha privada)
+
+**19/12 21:44:34 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:f08a89fd04 (29 car., na trilha privada)
 
 **19/12 21:19:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:35664e6c59 (6847 car., na trilha privada)
 
