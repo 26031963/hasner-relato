@@ -1,5 +1,6 @@
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto depois do 0 em perguntas de lei); leitores e escritores em logs/VINCULO-DE-HOJE-FORA-DO-CENSO/construtor_pr2/brief.md
 
+AVISO: CLEAR devido desde 03:18
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (03:16) -- (20/12 03:15) PRONTO PARA CLEAR; marco: comboio cb2 no ar (f14753762, 03:14); jobs vivos todos destacados, com rc em arquivo. Proximo: (1) ROTULO-APLICADA construtor_ap3 pronto = commit, recorte M1 a M11, volta e verif_ap3; (2) VINCULO verif_pr2 verde = inteira, opus final e pouso; (3) inteira_cb3 verde = pouso da rc3, mao dupla; (4) inteira_a10b verde = opus final com digest novo; (5) sondas_run da SOBRAS e sonda_run da RAIZ = decidir pela ENTRADA-DE-OBRA; (6) vaga 2 de construtor livre
 PAREI: censo-FOLGA-TRABALHADA-RESOLVE | RESPONDIDA por censo fechado (00:10) -- brief da ft5 aceito pelo portao e construtor entregue
 
@@ -984,6 +985,17 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 03:15 colhido UI-PILULA-HE-CENTRAL-SALDO pouso_cb2/r.rc (03:14 rc=0): NO AR f14753762, deploy ok 03:14:34, tres rotas provadas; leva uh1, A4-PUSH-E-BOTAO-DA-ESPERA pb2 e BO-ROTULO-FILA-DO-VERIF-C6 rf2
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
+- 03:17 fila retomada pelo HANDOFF-SESSAO.md (clear automatico): as cadeias em voo conferidas, 0 rc sem colher
+- 03:17 DESPACHO ATA-X-TURNO-PAUSA: entrada (ja faz, quanto afeta, cabe na origem) -> Codex leitura (logs/ATA-X-TURNO-PAUSA/entrada/r.rc)
+- 03:17 DESPACHO A4-PUSH-FILA-DO-VERIF-PB2: entrada -> Codex leitura (logs/A4-PUSH-FILA-DO-VERIF-PB2/entrada/r.rc)
+- 03:17 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: entrada -> Codex leitura (logs/DIA-FILA-ABANDONO-COMPETENCIA/entrada/r.rc)
+- 03:18 colhido ROTULO-APLICADA-SEM-BATIDA construtor_ap3/r.rc (03:17 rc=0): diff lido, a pergunta muda encerrada pelo C6 e a resposta em dia trancado saem como encerradas, com contagem propria; commit f118b6ca3 na copia
+- 03:18 DESPACHO ROTULO-APLICADA-SEM-BATIDA: recorte_ap3 (controle, RED e 12 mutantes) e volta_ap3 -> pistas | verif_ap3 -> Codex, abre sozinho com os dois no esperado
+- 03:21 colhido DIA-FILA-ABANDONO-COMPETENCIA entrada/r.rc (03:20 rc=0): furo confirmado no codigo, o alcance antigo pula a pergunta da competencia entregue; comando so roda a mao; alcance nao medido, entao mede antes de decidir
+- 03:21 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: sonda_run (handle real em dry, porta gravando em memoria) -> sombra, so leitura, na vez da trava
+- 03:22 colhido A4-PUSH-FILA-DO-VERIF-PB2 entrada/r.rc (03:21 rc=0): confirmado no codigo, o reenvio pela API reabre a ausencia rejeitada e nao reabre o chamado do DP; alcance nao medido, entao mede antes de decidir
+- 03:22 DESPACHO A4-PUSH-FILA-DO-VERIF-PB2: sonda_run (reabertas pelo colaborador x chamado do DP) -> sombra, so leitura, na vez da trava
+- 03:22 DESPACHO APP-MENSAGENS: entrada_msg2 (ENTRADA-DE-OBRA da MSG-2, so leitura; o corte APP-AVISOS-E-CHAMADOS e so registro) -> Codex
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
