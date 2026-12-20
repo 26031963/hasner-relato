@@ -1,7 +1,172 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 08:23** · publicado em **20/12/2026 08:23** (UTC-3)
+> Ultima resposta processada: **20/12/2026 08:28** · publicado em **20/12/2026 08:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 08:28 · sessao 34a15a4d69ea · BUG-ORFAO-COM-PAR · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code executar RED, mutantes e suite, e opus conferir o achado D2 | onde: app/chamados/models.py:2624
+
+## Entrega — or8
+
+**D1.** O agregador preserva, antes da substituição do contexto, a união dos PKs anteriormente denunciados, das entradas pendentes e de `entrada_sem_saida.entrada_id`. A lista histórica é deduplicada e ordenada, inclusive quando a emissão altera somente `entrada_sem_saida`. `app/chamados/services/disputa_emissao.py:595-631`.
+
+**D2.** A retratação consome a união da evidência histórica com a corrente. `app/chamados/reconciliador.py:1872-1879`.
+
+### Censo dos escritores
+
+| Escritor | Comportamento |
+|---|---|
+| `perguntar_entradas_pendentes` | Conserva a chave pelo desempacotamento do dicionário do motivo. `app/chamados/services/disputa_emissao.py:298-308` |
+| `gerar_perguntas_disputa` | Substitui o contexto numa cópia transitória da disputa. `app/chamados/services/disputa_emissao.py:326-329` |
+| `aparar_motivo_respondido` | Remove a chave inteira do motivo solicitado. O chamador localizado usa `foto_ausente`. `app/chamados/models.py:2435-2438`, `app/api/foto_recebida.py:127` |
+| `remover_motivo` | Conserva o contexto na retratação individual. Na remoção coletiva, relê o contexto sob trava e acrescenta a revalidação. `app/chamados/models.py:2521-2543`, `:2564-2567` |
+| `anotar_contexto` | Conserva as demais chaves da instância carregada. `app/chamados/models.py:2602-2607` |
+| `renovar_contexto` | Conserva as demais chaves da instância carregada. `app/chamados/models.py:2620-2625` |
+
+**Achado D2.** As duas portas genéricas de anotação salvam o JSON inteiro da instância. Uma leitura anterior à agregação pode sobrescrever a evidência recém-preservada. Há um caminho concreto de leitura e escrita no alerta diário. A correção desses escritores está fora de `ARQUIVOS`, conforme o brief. Ocorrência concorrente em produção [nao verificado]. `app/ponto/management/commands/alertar_disputas_pendentes.py:34-48`, `app/chamados/models.py:2602-2607`, `:2620-2625`.
+
+O texto continua consumindo `data`, o repasse consome `entradas_pendentes` e `reconciliar_grade` consome as datas apresentadas. `app/chamados/catalogo/query.py:59-65`, `app/chamados/services/disputa_emissao.py:282-295`, `app/ponto/management/commands/reconciliar_grade.py:375-379`.
+
+**D3.** O PK fechado continua sendo confrontado com `pks_entradas_abertas` e com o dia do turno. Qualquer entrada aberta daquele dia impede a retratação. `app/chamados/reconciliador.py:1884-1893`.
+
+**D4.** A descoberta foi extraída para uma função compartilhada. O primeiro atomic termina após a descoberta. Havendo candidata, o segundo atomic adquire Empresa, depois Colaborador, repete a descoberta e executa a retratação pela cerca existente. `app/chamados/reconciliador.py:1848-1936`, `:1960-1995`.
+
+**D5.** A empresa é consultada antes da aquisição das travas e conferida contra o colaborador relido sob ambas. Divergência gera log e retorno. `app/chamados/reconciliador.py:1981-1989`.
+
+### D6 — custo por leitura
+
+| Caminho | Delta de SELECTs |
+|---|---:|
+| Sem evidência, sem candidata | 0 |
+| Com evidência, sem candidata | 0 para a mesma ramificação da descoberta |
+| Com candidata, empresa mudou | +4 |
+| Com candidata, descoberta repetida integralmente | +6 + duas cargas históricas |
+
+Os quatro SELECTs adicionais correspondem à consulta de `empresa_id`, trava da Empresa, trava do Colaborador e releitura do dono. A descoberta repetida acrescenta a consulta das perguntas, a consulta das batidas por PK e as duas cargas históricas. `app/chamados/reconciliador.py:1861-1893`, `:1981-1992`, `app/folha/export.py:612-614`, `app/chamados/services/trava_do_colaborador.py:135-140`.
+
+Com históricos não vazios, a estimativa é de **12 a 14 SELECTs adicionais de carga**, conforme a necessidade de vínculos geradores faltantes, mais um par BEGIN/COMMIT. A execução SQL efetiva está [nao verificado]. `app/ponto/turnos.py:3158-3214`, `app/escala/alimentacao.py:54-72`, `:146-159`.
+
+A evidência histórica de D1 pode fazer uma descoberta alcançar consultas anteriormente evitadas por perda de evidência. `app/chamados/reconciliador.py:1874-1888`.
+
+O comentário do selo registra a conta. Os valores de `TETOS` e `ON_COMMIT_DA_BATIDA` permanecem os da base. `app/ponto/tests/test_selo_chokepoint_escrita.py:73`, `:309-320`. A batida continua registrando um callback de retratação. `app/chamados/reconciliador.py:2001`.
+
+### D7 — RED esperado
+
+Todos no arquivo `app/ponto/tests/test_orfao_com_par_nao_pergunta.py`.
+
+| Teste | Motivo esperado do RED | [nao verificado]
+|---|---|
+| `test_emissao_atrasada_agrega_so_b_e_retratacao_conserva_evidencia_de_a` — linha 751 | A perde sua testemunha depois das agregações de B e fica sem o carimbo de retratação. |
+| `test_troca_so_entrada_sem_saida_conserva_evidencia_de_a` — linha 790 | A troca exclusiva de `entrada_sem_saida` elimina o PK de A. |
+| `test_empresa_so_trava_com_candidata_e_espera_entrega` — linha 559 | A retratação atravessa a entrega sem esperar a trava da Empresa. Inclui o controle negativo de ausência de SELECT de trava quando a entrada permanece aberta. |
+| `test_segundo_ato_rele_a_saida_retratada_enquanto_espera_empresa` — linha 608 | A candidata antiga perde sua premissa de retratação enquanto aguarda Empresa. |
+| `test_empresa_mudou_entre_leitura_e_trava_adia_retratacao` — linha 646 | A mudança de empresa exige recusa registrada e pergunta preservada. |
+
+Adaptei a corrida inversa existente ao ponto compartilhado de descoberta, conservando a verificação de espera real pelo Colaborador. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:519-554`.
+
+**D8.** O delta está circunscrito à preservação da evidência, serialização da retratação e respectivos selos. `app/chamados/services/disputa_emissao.py:595-631`, `app/chamados/reconciliador.py:1848-2001`.
+
+## Mutantes
+
+Cada patch foi conferido individualmente com `git apply --check --recount --unidiff-zero` sobre cópias temporárias dos arquivos resultantes. A execução dos testes contra os mutantes está [nao verificado]. [nao verificado]
+
+### M24 — agregador grava somente os PKs novos
+
+RED esperado nos dois testes de agregação. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:751`, `:790`.
+
+```diff
+diff --git a/app/chamados/services/disputa_emissao.py b/app/chamados/services/disputa_emissao.py
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -599,2 +599,2 @@
+-                orfao = ctx.get('orfao_14h') or {}
+-                denunciadas = set(orfao.get('entradas_denunciadas') or [])
++                orfao = (merge_contexto or {}).get('orfao_14h') or {}
++                denunciadas = set()
+@@ -603 +603 @@
+-                entrada_id = (ctx.get('entrada_sem_saida') or {}).get('entrada_id')
++                entrada_id = ((merge_contexto or {}).get('entrada_sem_saida') or {}).get('entrada_id')
+```
+
+### M25 — retratação ignora a evidência histórica
+
+RED esperado nos dois testes de agregação, pela ausência do carimbo de A. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:783`, `:825`.
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1874 +1874 @@
+-        ids = set(orfao.get('entradas_denunciadas') or [])
++        ids = set()
+```
+
+### M26 — segundo ato perde a trava da entrega
+
+RED esperado em `test_empresa_so_trava_com_candidata_e_espera_entrega`. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:597`.
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1977 +1976,0 @@
+-            from folha.export import travar_entrega
+@@ -1983 +1981,0 @@
+-                travar_entrega(empresa_id)
+```
+
+### M27 — segundo ato reutiliza candidatas antigas
+
+RED esperado em `test_segundo_ato_rele_a_saida_retratada_enquanto_espera_empresa`, pela retratação indevida da pergunta cuja entrada reabriu. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:642-643`.
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1991,2 +1991 @@
+-                candidatas_relidas = _candidatas_orfas_de_entradas_fechadas(relido, agora)
+-                retiradas = _retratar_orfas_de_entradas_fechadas(relido, candidatas_relidas, agora)
++                retiradas = _retratar_orfas_de_entradas_fechadas(relido, candidatas, agora)
+```
+
+### M28 — trava da Empresa incondicional (D7d)
+
+RED esperado no controle negativo de `test_empresa_so_trava_com_candidata_e_espera_entrega`. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:570-574`.
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1971,3 +1971 @@
+-                candidatas = _candidatas_orfas_de_entradas_fechadas(colab, timezone.now())
+-            if not candidatas:
+-                return
++                _candidatas_orfas_de_entradas_fechadas(colab, timezone.now())
+```
+
+### M29 — omite a conferência da empresa relida (D5)
+
+RED esperado em `test_empresa_mudou_entre_leitura_e_trava_adia_retratacao`, pela ausência da recusa registrada. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:678-680`.
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1986,4 +1985,0 @@
+-                if relido.empresa_id != empresa_id:
+-                    _log.warning('entrada fechada: empresa mudou antes da trava colab=%s (%s -> %s)',
+-                                 colab.pk, empresa_id, relido.empresa_id)
+-                    return
+```
+
+## Verificação
+
+- `python3 -m py_compile` passou nos quatro arquivos alterados, com cache temporário removido. [nao verificado]
+- Aplicabilidade textual dos seis mutantes conferida.
+- RED, GREEN, morte dos mutantes, suite e efeitos em produção [nao verificado]. [nao verificado]
+
+A certificação cabe ao Code e ao opus verificador.
 
 ## 20/12 08:23 · sessao b959eae0132e · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
 
@@ -1807,405 +1972,4 @@ Nenhum arquivo criado, editado ou apagado.
 - Preservar duas pausas, virada comercial, dobra composta e F10h fora da obra. `app/ponto/tests/test_intervalo_regressoes_f20.py:144–188`, `app/docs/BACKLOG.md:2141`.
 - Em B6, a guarda de P0 precisa alcançar `motor_calculo_v2.py:3891`. **PRECISA DE !**. A igualdade da duração com o bruto é atualmente admitida; tornar a comparação estrita para evitar P0 ampliaria a fronteira da lei vigente. `app/ponto/juiz_batida.py:262–264`, `app/docs/CORTES.md:719,767`. Caminho equivalente sem motor [nao verificado].
 
-## 20/12 07:51 · sessao 8cdd3de77306 · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: medir o push duplo no HOST e as divergencias do BO na leitura | onde: app/ponto/views.py:2695-2701, app/folha/retrato_folha.py:580-608
-
-## 1. Situação das sete linhas, por ordem de abertura
-
-| Ordem | Linha | Situação | Decisão ou medida existente |
-|---:|---|---|---|
-| 1 | A4-PUSH-FILA-DO-VERIF-PB2 | **SEM NUMERO**, exceto API | «item da API medido 20/12: 0 reaberturas, 0 colabs, nao abre». Os demais itens aguardam medida. `linhas.md:1` | [nao verificado]
-| 2 | BO-ROTULO-FILA-DO-LAUDO-J1 | **SEM NUMERO** | Sete itens identificados, com alcance ainda [nao verificado]. `app/escala/services/cadastro_realidade.py:1136-1138` |
-| 3 | A4-HISTORICO-FILA-DO-OPUS | **SEM NUMERO** | «fila, junto da A4-PUSH-E-BOTAO-DA-ESPERA». `linhas.md:2` | [nao verificado]
-| 4 | PORTA-DE-[nome]-LE-A-TRANCA | **Decidida** | «espera censo dos emissores». 58 casos em três colaboradores. `linhas.md:4` |
-| 5 | DIAPAGO-ABONADOS-ACEITA-NULO | **Decidida** | «espera JUSTIFICATIVA-PAGA-O-PERIODO». Um colaborador, cinco dias com zero sem ata, zero leitor somando. `linhas.md:7` |
-| 6 | JUIZ-NOVO-SEM-FRASE-NO-CORTES | **Decidida** | Baixada, selo rc=0 nesta árvore, conforme coleta de 20/12 às 05:48. `x_2_decidido_e_molde.md:8` |
-| 7 | CORTES-RECEBIDO-FORA-DA-PAUSA | **Decidida** | Baixada, selo rc=0 nesta árvore, conforme a mesma coleta. `x_2_decidido_e_molde.md:8` |
-
-O pouso informado de BO-ROTULO-FILA-DO-VERIF-C6 corresponde a outra linha, identificada nominalmente no despacho. A abertura de J1 continua [nao verificado]. `x_2_decidido_e_molde.md:11-12` [nao verificado]
-
-## 2. Critério de entrada
-
-A entrada exige defeito existente, alcance medido e impossibilidade de resolver por cadastro ou aviso simples. Com menos de dez colaboradores e sem dinheiro errado exportado, cabe cadastro ou lista ao DP. `CLAUDE.md:233-238`
-
-As sondas usam três unidades:
-
-- Colaboradores distintos.
-- Datas distintas e pares colaborador/data distintos.
-- Competência obtida por `janela_atual`, respeitando o corte empresarial. Entrega da competência obtida por `competencia_entregue`. `app/ponto/janelas.py:66-76`, `app/folha/export.py:668-708`
-
-A existência de exportação vigente permite identificar exposição financeira. A comprovação de valor divergente exige também a comparação real do TXT. `app/folha/export.py:743-788`, `app/folha/services/vigia_txt.py:120-193`
-
-## 3. A4-PUSH-FILA-DO-VERIF-PB2 [nao verificado]
-
-### Medida disponível
-
-| Mês de criação | App | PWA iOS | Plataforma vazia | Total de chamados |
-|---|---:|---:|---:|---:|
-| 2026-09 | 55 | 1 | 0 | 56 |
-| 2026-10 | 100 | 8 | 2 | 110 |
-| 2026-11 | 123 | 12 | 0 | 135 |
-| 2026-12 | 81 | 2 | 0 | 83 |
-| Total | 359 | 23 | 2 | 384 |
-
-Fonte dos números fornecidos — `x_2_decidido_e_molde.md:21`.
-
-São 153 colaboradores distintos no universo inteiro, dos quais 138 classificados como app, 14 como PWA iOS e um com plataforma vazia. A distinção da porta efetivamente utilizada, os dias ocupados por competência e o dinheiro errado exportado permanecem [nao verificado]. `app/chamados/models.py:54-58`, `app/colaboradores/models.py:389`, `x_2_decidido_e_molde.md:21`
-
-### Medidas e cortes
-
-| Item | Medida da entrada | Corte e destino | Cura estimada |
-|---|---|---|---|
-| 1.1 API | Zero reaberturas, zero colaboradores | Já decidido. Sem obra | `app/api/views.py:1819-1827` |
-| 1.2 Push duplo | Chamados nascidos durante submissões web, cruzados pelo `ausencia_id`. Dias via `dias_da_ausencia` | ≥10 colaboradores atingidos pelo caminho duplicado e defeito estrutural confirmado admite obra. Abaixo disso, aviso ou lista | `app/ponto/views.py:2695-2701`, selo `test_push_diz_a_espera.py` |
-| 1.3 Espera manual | Reaberturas por estado auditado e ausências geradas por declaração de falta. Comparação com `ESPERA` | ≥10 colaboradores com mensagem efetivamente incoerente admite obra conjunta com Histórico | `app/ponto/views.py:2704-2706,2741-2744`, `app/chamados/services/materializacao.py:1087-1095` |
-| 1.4 Histórico | Colaboradores com formulário editável e histórico, dias da linha do tempo | ≥10 colaboradores com perda efetiva de edição admite obra. População potencial isolada pede investigação | `app/templates/ponto/partials/painel_ausencia.html:145-174,258` |
-| 1.5 Selo | Cobertura da mudança do mapa `ESPERA` | Integra a cura de 1.2 e 1.3 quando admitida | `app/ponto/tests/test_push_diz_a_espera.py:21-71` |
-
-**O que a conta não vê:** entrega efetiva das duas notificações, abertura das mensagens pelo DP, conteúdo perdido de formulário e consequências posteriores sobre aprovação ou pagamento. [nao verificado]
-
-## 4. BO-ROTULO-FILA-DO-LAUDO-J1
-
-Colaboradores, dias e dinheiro errado exportado por competência ainda [nao verificado].
-
-| Item | Medida pela autoridade real | Corte e destino | Cura estimada |
-|---|---|---|---|
-| 3.1 `ec_id` | `_vinculos` e `lista`, contando vínculos presentes nas linhas publicadas e respectivos dias | Limpeza incorporável a uma obra admitida. Defeito funcional independente [nao verificado] | `app/escala/services/cadastro_realidade.py:908-928` |
-| 3.2 Data inválida | `ler_lavra` e execução de `lista`, registrando exceção e identificação da lavra | Uma lavra inválida efetivamente derrubando a lista exige medir todos os colaboradores afetados. Com ≥10 e defeito estrutural, obra | `app/ponto/services/esmeril_espelho.py:405-423`, `app/escala/services/cadastro_realidade.py:1136-1138` |
-| 3.3 Rótulo datado | Linhas com tarefas datadas, sem avisos cadastrais, confrontadas com `_rotulos_dos_dias_publicados`, `portas_e_dias_da_linha` e `o_que_fazer` | ≥10 colaboradores com omissão relevante da ação admite obra. Abaixo disso, aviso ou lista | `app/folha/retrato_folha.py:580-608,1086-1205` |
-| 3.4 C11/C14 + A11 | Pares presentes na `lista`, dono de `dias_na_lista` e vínculo do dia | ≥10 colaboradores com orientação efetivamente conflitante admite obra. Coexistência de causas válidas pede cadastro | `app/escala/services/cadastro_realidade.py:1314-1387` |
-| 3.5 Agregada + datada | Coexistência A11 na lista e metadados existentes na lavra | Aviso de medida desconhecida quando faltam metadados. Mudança estrutural depende de demonstrar defeito além do contrato vigente | `app/escala/services/cadastro_realidade.py:1220-1232` |
-| 3.6 Frescor | `frescor_dos_retratos` e comparação, na sombra, da fotografia com `montar_linhas` | Aviso de frescor primeiro. ≥10 colaboradores com consequência operacional que o aviso não resolve admite obra | `app/folha/retrato_folha.py:1278-1314,1504-1541` |
-| 3.7 Folga regularizada | Aviso gravado, `vinculos_dos_dias`, `defeito_folga_nao_definida`, `lista` e gaveta | Cadastro enquanto persiste o defeito mensal. Aviso de frescor quando regularizado. ≥10 colaboradores com divergência prejudicial persistente admite obra | `app/escala/services/cadastro_realidade.py:644-694`, `app/escala/models.py:1388-1397`, `app/folha/retrato_folha.py:1121-1127` |
-
-**O que a conta não vê:** leitura histórica pelos gestores, duração passada da divergência entre fotografias, consequência de uma orientação seguida pelo DP e produtor histórico de `medido_ate` inválido. [nao verificado]
-
-A lavra do Esmeril utilizada pela lista vem do banco. Sua medida pode rodar na sonda de leitura ordinária. `app/ponto/services/esmeril_espelho.py:405-423`
-
-## 5. A4-HISTORICO-FILA-DO-OPUS
-
-Colaboradores, dias e dinheiro errado exportado por competência ainda [nao verificado].
-
-| Item | Medida pela autoridade real | Corte e destino | Cura estimada |
-|---|---|---|---|
-| 2.1 Afirmação de anexo | Mesma população das reaberturas de 1.3, destacando estado que aguarda documento | ≥10 colaboradores atingidos admite cura conjunta de ESPERA | `app/ponto/views.py:2730-2744`, `app/ponto/services/dia_decidido.py:146-149` |
-| 2.2 Template | Ausências que respondem verdadeiro a `esta_aberta` e falso a `pode_aprovar`, com porta de decisão disponível | ≥10 colaboradores com incoerência relevante admite cura conjunta | `app/ponto/models.py:707-734`, `app/templates/ponto/partials/painel_ausencia.html:320-341` |
-| 2.3 Licenças | `linha_do_tempo` e `rotulo_curto`, comparando maternidade e paternidade | ≥10 colaboradores com perda relevante de identificação admite obra de apresentação | `app/ponto/catalogo/ausencias.py:135-136,161-175` |
-| 2.4 Emoji | Executar `historico_atestados` e ler `alerta_15dias` produzido pela view | Aviso ou acabamento de apresentação. Defeito operacional independente [nao verificado] | `app/ponto/views.py:3003-3065`, `app/templates/ponto/historico_atestados.html:12` |
-| 2.5 Docstring | Divergência documental já localizada | Incorporar à cura correspondente | `app/relatorios/tests/test_a4_pdf_espera_da_ausencia.py:4-11` |
-
-**O que a conta não vê:** se o usuário abriu o painel, interpretou mal a licença, acreditou que um anexo existia ou tomou decisão financeira influenciada pela apresentação. [nao verificado]
-
-## 6. Sondas prontas
-
-Todos os scripts abaixo destinam-se à execução posterior pela sessão que possui acesso autorizado. Nenhum foi executado sobre produção ou sombra. Resultado de execução [nao verificado].
-
-A leitura de eventos usa a janela de 90 dias do molde. As contagens de dias de ausência usam a autoridade `dias_da_ausencia`, incluindo o período conhecido e limitando períodos indeterminados ao dia da observação. `app/ponto/turnos.py:2922-2938`
-
-Cada bloco registra `completa 1` quando termina ou imprime tipo e localização da exceção. As contagens de colaboradores em competências entregues representam exposição. A atribuição de dinheiro errado a cada defeito permanece [nao verificado].
-
-### Sonda 1 — A4, leitura do banco
-
-Mede o teto do push, a espera nas reaberturas, a materialização, o ramo do painel e o alerta de atestados. As autoridades são `dias_da_ausencia`, `ESPERA`, `estado_inicial`, as propriedades de `Ausencia` e a própria view de histórico. `app/ponto/turnos.py:2922-2938`, `app/ponto/services/dia_decidido.py:146-149`, `app/ponto/services/ausencia.py:1087`, `app/ponto/models.py:707-734`, `app/ponto/views.py:3003-3065`
-
-sonda_a4.py
-
-```python
-import datetime as dt
-import os
-import traceback
-from collections import defaultdict
-from functools import lru_cache
-from unittest.mock import patch
-
-from django.contrib.auth import get_user_model
-from django.db import connection
-from django.test import RequestFactory
-from django.utils import timezone
-
-from chamados.models import ChamadoColaborador
-from core.models import LogAuditoria
-from folha.export import competencia_entregue
-from ponto import views
-from ponto.janelas import janela_atual
-from ponto.models import Ausencia
-from ponto.services.ausencia import estado_inicial
-from ponto.services.dia_decidido import ESPERA, veredito_do_lancamento
-from ponto.turnos import dias_da_ausencia
-
-with connection.cursor() as c:
-    c.execute("SET default_transaction_read_only = on")
-    c.execute("SET statement_timeout = '30s'")
-
-agora = timezone.now()
-hoje = timezone.localdate(agora)
-desde = agora - dt.timedelta(days=90)
-ini = timezone.localtime(desde).date()
-falhas = []
-
-
-def executar(nome, funcao):
-    print(nome)
-    try:
-        funcao()
-    except Exception as e:
-        f = traceback.extract_tb(e.__traceback__)[-1]
-        print("excecao", type(e).__name__, os.path.basename(f.filename), f.lineno)
-        falhas.append(nome)
-    else:
-        print("completa 1")
-
-
-@lru_cache(maxsize=None)
-def entregue(emp, mes, ano):
-    return competencia_entregue(emp, mes, ano)
-
-
-def dias(a):
-    return dias_da_ausencia(
-        a.tipo, a.data, a.data_fim, a.data,
-        a.data_fim or max(hoje, a.data),
-    )
-
-
-def registrar(balde, a, datas):
-    emp = a.colaborador.empresa
-    for d in datas:
-        _, fim = janela_atual(d, emp)
-        balde[(fim.year, fim.month)].add((a.colaborador_id, d, emp.pk))
-
-
-def imprimir(nome, balde):
-    print(nome, "competencias", len(balde))
-    for (ano, mes), pares in sorted(balde.items()):
-        cols = {cid for cid, _, _ in pares}
-        exp = {cid for cid, _, emp in pares if entregue(emp, mes, ano)}
-        print(
-            ano, mes,
-            "colabs", len(cols),
-            "dias", len({d for _, d, _ in pares}),
-            "colab_dias", len({(cid, d) for cid, d, _ in pares}),
-            "ids", sorted(cols),
-            "colabs_comp_entregue", len(exp),
-            "ids_comp_entregue", sorted(exp),
-            "dinheiro_errado", "[nao verificado]",
-        )
-
-
-def ausencias():
-    return Ausencia.objects.select_related(
-        "colaborador__empresa", "documento_referencia"
-    )
-
-
-def push_teto(): [nao verificado]
-    grupos = defaultdict(set)
-    total = defaultdict(set)
-    faltantes = 0
-    qs = ChamadoColaborador.objects.filter(
-        modulo_origem="ausencia_colab", criado_em__gte=desde
-    ).select_related("colaborador").order_by("pk")
-
-    for ch in qs.iterator(chunk_size=200):
-        aid = (ch.contexto_json or {}).get("ausencia_id")
-        a = ausencias().filter(pk=aid, colaborador_id=ch.colaborador_id).first()
-        if a is None:
-            faltantes += 1
-            continue
-        plataforma = ch.colaborador.plataforma_principal or "vazia"
-        registrar(total, a, dias(a))
-        for d in dias(a):
-            _, fim = janela_atual(d, a.colaborador.empresa)
-            grupos[(plataforma, fim.year, fim.month)].add(
-                (a.colaborador_id, d)
-            )
-
-    print("chamados_sem_ausencia_localizada", faltantes)
-    imprimir("1.2_teto_todas_portas", total)
-    for (plataforma, ano, mes), pares in sorted(grupos.items()):
-        print(
-            plataforma, ano, mes,
-            "colabs", len({c for c, _ in pares}),
-            "dias", len({d for _, d in pares}),
-            "colab_dias", len(pares),
-        )
-    print("porta_web_exata", "[nao verificado]")
-
-
-def reaberturas():
-    por_estado = defaultdict(lambda: defaultdict(set))
-    candidatos_dp = defaultdict(set)
-    sem_documento_atual = defaultdict(set)
-    faltantes = 0
-
-    qs = LogAuditoria.objects.filter(
-        modelo="Ausencia",
-        acao="editar",
-        criado_em__gte=desde,
-        valor_antes__status="rejeitada",
-        valor_depois__status__in=list(ESPERA),
-    ).order_by("pk")
-
-    for log in qs.iterator(chunk_size=200):
-        a = ausencias().filter(pk=log.objeto_id).first()
-        if a is None:
-            faltantes += 1
-            continue
-
-        estado = log.valor_depois["status"]
-        ESPERA[estado]
-        registrar(por_estado[estado], a, dias(a))
-
-        if log.usuario_id and log.usuario_id != a.colaborador.usuario_id:
-            registrar(candidatos_dp, a, dias(a))
-            raiz = a.documento_referencia or a
-            if not raiz.documento:
-                registrar(sem_documento_atual, a, dias(a))
-
-    print("auditorias_sem_ausencia", faltantes)
-    for estado, grupo in por_estado.items():
-        imprimir("1.3_reabertura_" + estado, grupo)
-    imprimir("2.1_candidato_ato_DP", candidatos_dp)
-    imprimir("2.1_candidato_sem_documento_atual", sem_documento_atual)
-    print("porta_e_anexo_no_instante", "[nao verificado]")
-
-
-def materializacao():
-    grupos = defaultdict(lambda: defaultdict(set))
-    sem_trilha = 0
-    estado_diferente_do_catalogo_atual = 0
-
-    qs = ausencias().filter(
-        criado_em__gte=desde,
-        chamado_origem__isnull=False,
-        descricao__startswith="Declarada pelo colaborador via disputa #",
-    ).order_by("pk")
-
-    for a in qs.iterator(chunk_size=200):
-        log = LogAuditoria.objects.filter(
-            modelo="Ausencia", acao="criar", objeto_id=a.pk
-        ).order_by("criado_em", "pk").first()
-
-        atual = estado_inicial(a.tipo, False)[0]
-        if log is None:
-            sem_trilha += 1
-            registrar(grupos["sem_trilha"], a, dias(a))
-            continue
-
-        estado = (log.valor_depois or {})["status"]
-        if estado != atual:
-            estado_diferente_do_catalogo_atual += 1
-
-        ESPERA.get(estado)
-        registrar(grupos[estado], a, dias(a))
-
-    print("sem_trilha", sem_trilha)
-    print("nascimento_diferente_do_juiz_atual",
-          estado_diferente_do_catalogo_atual)
-    for estado, grupo in grupos.items():
-        imprimir("1.3_materializacao_" + estado, grupo)
-
-
-def usuario_autorizado():
-    for u in get_user_model().objects.filter(is_active=True).iterator(chunk_size=100):
-        if views.pode_ver_ausencias(u) and views.pode_decidir_ausencias(u):
-            return u
-    raise RuntimeError("sem perfil autorizado para medir painel")
-
-
-def painel():
-    usuario_autorizado()
-    grupo = defaultdict(set)
-    qs = ausencias().filter(status__in=list(ESPERA)).order_by("pk")
-
-    for a in qs.iterator(chunk_size=200):
-        if a.esta_aberta and not a.pode_aprovar:
-            ESPERA[a.status]
-            veredito_do_lancamento(a)
-            registrar(grupo, a, dias(a))
-
-    imprimir("2.2_ramo_espera_documento", grupo)
-
-
-def emoji():
-    usuario = usuario_autorizado()
-    grupo = defaultdict(set)
-    perfis_com_alerta = set()
-
-    universo = Ausencia.objects.filter(
-        status="aprovada", data__year=hoje.year
-    ).order_by().values_list("colaborador_id", flat=True).distinct()
-
-    for cid in universo.iterator(chunk_size=200):
-        req = RequestFactory().get(
-            "/ponto/ausencias/atestados/", {"ano": hoje.year}
-        )
-        req.user = usuario
-
-        with patch("ponto.views.render", side_effect=lambda r, t, ctx: ctx):
-            ctx = views.historico_atestados(req, cid)
-
-        if not isinstance(ctx, dict):
-            raise RuntimeError("view nao devolveu contexto")
-
-        if ctx["alerta_15dias"]:
-            perfis_com_alerta.add(cid)
-            for a in ctx["atestados"]:
-                registrar(
-                    grupo, a,
-                    dias_da_ausencia(
-                        a.tipo, a.data, a.data_fim,
-                        dt.date(hoje.year, 1, 1), hoje,
-                    ),
-                )
-
-    print("perfis_com_alerta", len(perfis_com_alerta))
-    imprimir("2.4_historicos_com_emoji", grupo)
-
-
-executar("A4_1.2", push_teto) [nao verificado]
-executar("A4_1.3_e_2.1_reaberturas", reaberturas)
-executar("A4_1.3_materializacao", materializacao)
-executar("A4_2.2", painel)
-executar("A4_2.4", emoji)
-
-if falhas:
-    raise SystemExit(1)
-```
-
-**Limite específico:** a trilha da criação registra tipo, data, status e chamado de origem. A trilha da transição registra estados anterior e posterior. A identificação exata da porta e a existência do documento naquele instante continuam [nao verificado]. `app/ponto/services/ausencia.py:732-740,1182-1185`
-
-### Sonda 2 — HOST — porta web e histórico com media real
-
-A rota web é `/ponto/ausencias/submeter/`. O log de acesso registra ID do colaborador, método, URL, código HTTP e duração. Isso permite pareamento temporal com o nascimento do chamado. `app/config/urls.py:29`, `app/ponto/urls.py:66`, `app/gunicorn.conf.py:46-49`
-
-A linha do tempo consulta o conteúdo do documento por `tipo_real`. O próprio modelo pode devolver `None` diante de falha de abertura. Por isso a medida do histórico roda com media real e verifica a leitura do documento. `app/ponto/services/dia_decidido.py:656-669`, `app/ponto/models.py:860-872`
-
-Comando de execução no host, a partir da raiz de produção, com `SONDA_ARVORE` apontando para o `app` da cópia e `SONDA_HOST` apontando para o arquivo da sonda:
-
-```bash
-set -o pipefail
-
-RAIZ_PROD="$(pwd)"
-MEDIA_HOST="$(docker inspect saas_ui --format '{{range .Mounts}}{{if eq .Destination "/app/media"}}{{.Source}}{{end}}{{end}}')"
-
-if [ -z "$MEDIA_HOST" ]; then
-    APP_HOST="$(docker inspect saas_ui --format '{{range .Mounts}}{{if eq .Destination "/app"}}{{.Source}}{{end}}{{end}}')"
-    test -n "$APP_HOST" || exit 1
-    MEDIA_HOST="$APP_HOST/media"
-fi
-
-test -d "$MEDIA_HOST" || exit 1
-test -f "$SONDA_HOST" || exit 1
-test -f "$SONDA_ARVORE/manage.py" || exit 1
-test -r "$RAIZ_PROD/logs/.env_leitor" || exit 1
-
-docker logs --timestamps --since 2160h saas_ui 2>&1 |
-docker run --rm -i --network sonda_leitura \
-    --env-file "$RAIZ_PROD/logs/.env_leitor" \
- 
-
-[truncado em 20000 de 46871 caracteres]
-
-_5528 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5529 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
