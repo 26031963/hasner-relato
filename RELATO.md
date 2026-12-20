@@ -1,6 +1,7 @@
-ESPERANDO: /home/ronald/saas-hasner/bin/codex_pergunta.sh | pid=653754 | arquivo=/home/ronald/saas-hasner/logs/codex/O50-CELULA-APOS-DESLIGAMENTO_20261219_232742_653754.jsonl
+ESPERANDO: /home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/inteira_j3/lanca.sh | pid=1319871 | arquivo=/home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/inteira_j3/r.rc
 PAREI: censo-O50-CELULA-APOS-DESLIGAMENTO | RESPONDIDA por censo fechado (23:27) -- leitores e escritores dos itens 1 a 4 em logs/avais/O50-DIA-POS-DEMISSAO-V2-1912-2320/r.md
 lei: REENCAMINHA-FILA-VM-1912-2330 | RESPONDIDA por Ronald (23:43, aval RETIRA-REENCAMINHA-1912-2345: retirado inteiro, nada a construir) -- (19/12 23:38) conferencia do Codex vermelha, nada aplicado (logs/avais/REENCAMINHA-FILA-VM-1912-2330/r.md). O aval manda entrar no fim da fila da pista sem exigir vaga e proibe mexer no bin/suite.sh; com a estimativa das duas pistas acima de 1800 s, bin/suite.sh:606 devolve o job a VM. Medido 23:38: VM 27 esperando (22 recortes e a inteira a10 com na_pista no lancador, 4 sem), pista3 2 rodando e 20 na fila, pista 2 rodando e 14 na fila; a jm1 ja roda na pista desde 23:04. Opcao A: ampliar o alcance a toda a fila, tirando o job so quando a estimativa da pista couber em 1800 s; custo: a fila da VM desce aos poucos. Opcao B: nao ampliar e esperar o SEM-TRANSBORDO, cuja volta_st1 tambem espera a trava; custo: a VM segue presa ate la
+lei: PRIORIDADE-NA-PISTA-V2-1912-2345 | espera Ronald -- (19/12 23:50) conferencia do Codex vermelha em 5 pontos, nada aplicado (logs/avais/PRIORIDADE-NA-PISTA-V2-1912-2345/r.md): (1) a inteira da classe 1 passa na frente da cadeia SELOS-LENTOS, B3-SOLTA, ESMERIL, que a precedencia manda vir antes de todas; (2) LIMPEZA-3 e REGISTRO-LIMPO, que so andam com vaga ociosa, e as obras em PAREI subiriam para a classe 2; (3) subir para a classe 2 depois de 2 h nao garante vez se chegarem inteiras sem parar; (4) exigir recorte e verificador verdes sempre muda a PECA-E-PISTA, que so exige com pista cheia; (5) o contrato nao diz o resultado esperado, nem quando desligar, nem como a reversao chega as duas pistas. A conferencia indica a ordem no servidor da pista, depois da parte 3 da PISTA-PESO. Volta ao chat para a V3
 AVISO: CLEAR devido desde 23:42
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (23:39) -- (19/12 23:37) era o AVISO de clear devido; fila retomada pelo HANDOFF-SESSAO.md
 
@@ -768,6 +769,16 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 23:44 DESPACHO PRIORIDADE-NA-PISTA-V2-1912-2345: substitui a V1-1912-2340; a conferencia da V1 terminou e vai como subsidio; conferencia da V2 -> Codex verificador (logs/avais/PRIORIDADE-NA-PISTA-V2-1912-2345/r.rc); so depois do verde entra em PROMPTS, CORTES e BACKLOG
 - 23:44 colhido PRIORIDADE-NA-PISTA-1912-2340 r.rc (23:44 rc=0): conferencia da V1 vermelha, aval ja substituido pela V2; laudo anexado a conferencia da V2, nada aplicado
 - 23:45 colhido APP-MENSAGENS-MSG-0 inteira_jm1/r.rc (23:44 rc=0): 526258356 verde, 20966 testes; opus final da jm1 aberto (logs/APP-MENSAGENS-MSG-0/final/laudo_jm1.md); aprovado = pouso_jm1
+- 23:50 POUSO APP-MENSAGENS-MSG-0 d3 + VINCULO pd2: 2327d979d no ar, deploy ok 23:48:25, colhido APP-MENSAGENS-MSG-0 pouso_jm1/r.rc (23:48 rc=0). A aprovacao da justificativa encerra e conta toda cobranca viva ligada; o lote do painel situacional cobra a acao do painel. Prova: 20966 testes, opus final aprovado com 0 bloqueios e 7 itens de fila (final/laudo_jm1.md); 0 erro nas duas cascas no 1o minuto. Nao medido: quantas cobrancas vivas em producao o alcance novo encerra. Merges na main em 24 h: 11
+- 23:50 colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c7/r.rc (23:47 rc=0): itens 1 a 4 do aval entregues, commit 2394296e0 na copia; recorte_c7 (controle, RED, 34 mutantes) e volta_c7 no ar, verif_c7 em cadeia
+- 23:50 colhido PRIORIDADE-NA-PISTA-V2-1912-2345 r.rc (23:48 rc=0): conferencia vermelha, 5 divergencias; nada aplicado, volta ao chat (linha no topo)
+- 23:50 VINCULO-DE-HOJE-FORA-DO-CENSO: juncao j3 = main 2327d979d + fd1 + lt2 (253d80a14), sem conflito; inteira_j3 na pista. A gv2 fica fora, ainda sem recorte e volta
+- 23:51 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: pr1, recorte unico do painel situacional (a tela busca por matricula e o lote nao) -> Codex construtor (construtor_pr1, base 253d80a14) | recorte, volta e verificador depois
+- 23:53 O50-CELULA-APOS-DESLIGAMENTO: DIFF do previsto por empresa e competencia (base 90bcd7bdb x c7 2394296e0) rodando na sombra, relogio congelado em 19/12, frota inteira, geracao desfeita no fim; saida em logs/O50-CELULA-APOS-DESLIGAMENTO/diff_c7/r.md
+- 23:55 colhido O50-CELULA-APOS-DESLIGAMENTO diff_c7/r.rc (23:54 rc=1): na leitura, previsto igual em toda empresa e competencia e 0 nao desligado muda; a geracao deu 22 erros de trava, por transacao unica da sonda (refeita por pessoa), e levou a um defeito real: o Resolver (veredito_celula.py:367 e :517) trava o colaborador sem travar a entrega e quebra para quem tem batida depois da demissao
+- 23:55 PRE-APROVADO (a): recorte_c7 e volta_c7 da O50 cancelados antes de rodar, volta superada pela c8 (logs/O50-CELULA-APOS-DESLIGAMENTO/recorte_c7/CANCELADA.txt)
+- 23:55 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: c8, entrega travada antes do colaborador no Resolver e censo dos chamadores das duas portas -> Codex construtor (construtor_c8, base 2394296e0)
+- 23:56 colhido O50-CELULA-APOS-DESLIGAMENTO diff_c7/r.rc (23:56 rc=0): refeito com uma transacao por pessoa, 0 erro de trava, previsto igual em toda empresa e competencia, 0 nao desligado muda, 6 desligados mudam so em realizado ou classe do dia; 0 celula criada na base e na cura, coerente com a sonda_c4 (conferido 23:56): os 25 dias sao anteriores a janela do gerador e ja tem celula, 0 dentro dela
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
 - 11:26 colhido MOTOR-LE-O-TURNO destino_casos/r.rc (11:25 rc=0): vermelho por lacuna, parte dos casos sem colab, dia ou minutos; a lista nao vai ao BACKLOG ate a sombra medir
 - 11:26 DESPACHO MOTOR-LE-O-TURNO: script da sonda nominal -> Codex leitura, depois da volta_j1 da B3 (sonda_destinos)
@@ -15059,6 +15070,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 23:55:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a11fad5875 (950 car., na trilha privada)
+
+**19/12 23:54:36 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:fbbe7164e1 (435 car., na trilha privada)
 
 **19/12 23:36:25 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:0c44b6b991 (3112 car., na trilha privada)
 
