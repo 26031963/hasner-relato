@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 08:17** · publicado em **20/12/2026 08:16** (UTC-3)
+> Ultima resposta processada: **20/12/2026 08:18** · publicado em **20/12/2026 08:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 08:18 · sessao 7be2cf303d12 · - · - · origem=Ronald (tmux)
+
+**B7 confirmado.** A ida ao diagnóstico usa GET sem recorte (`app/templates/colaboradores/partials/_ps_linha.html:4`). O link de chamado empacota página pai e filtros do calendário, sem busca situacional (`app/templates/colaboradores/partials/_drawer_diagnostico.html:3-13`, `app/colaboradores/services/calendario.py:956-967`). A captura de volta atende formulários com `contexto_volta` (`app/templates/core/_posicao_volta.html:55-109`).
+
+A main também perde a busca local ao voltar pelo chamado. A pr3 acrescenta um produtor efetivo do recorte HTTP, tornando a conservação desse parâmetro parte do caminho da fatia. Portanto, cabe a classificação de bug nesse caminho (`CLAUDE.md:162-168`). Reprodução no navegador [nao verificado].
+
+**Cura proposta**
+
+- Transportar o recorte aplicado da raiz no GET do diagnóstico e incorporá-lo, juntamente com `_abrir_volta`, pelo `envelope_volta` existente (`app/templates/colaboradores/partials/painel_situacional.html:2`, `_ps_linha.html:4`, `_drawer_diagnostico.html:3`, `app/core/templatetags/nav_extras.py:60-87`).
+- Incluir `contexto_volta` no formulário de regularização e usar `destino_volta` na resposta de sucesso (`app/templates/colaboradores/partials/_form_regularizar.html:2-4`, `app/colaboradores/views.py:3146`, `app/core/respostas.py:80-121`).
+
+RED proposto nas quatro hospedeiras. Buscar `silva`, aguardar aplicação, abrir uma linha com disputa, clicar em abrir chamado e depois Voltar. Exigir recorte, campo e IDs restaurados. Repetir pela pílula do calendário e pela regularização válida, exigindo redirecionamento à hospedeira. O teste existente cobre filtros do calendário (`app/colaboradores/tests/test_volta_calendario_chamado.py:137-153`). Execução [nao verificado].
+
+**Irmãs.** As origens identificadas são independentes da busca situacional.
+
+- rf: `app/ponto/management/commands/reconciliar_fantasmas.py:171-194`.
+- gv: `app/colaboradores/services/drawer.py:17-39,102-135`.
+- rj: `app/ponto/services/fechamento_lista.py:54-77`, `app/folha/services/ranking_he.py:94-136`.
+
+O histórico confirma os objetivos separados (`app/docs/RELATO.md:1780-1790`). Nenhuma dependência funcional da pr3 aparece nesses caminhos. Os diffs específicos de rf3, gv2 e rj2, sua interseção completa e sua prontidão para junção permanecem [nao verificado].
 
 ## 20/12 08:17 · sessao 3572285c9964 · - · - · origem=Ronald (tmux)
 
@@ -2126,225 +2147,4 @@ A publicação restrita ao escritor de CxR reduz a superfície de colisão com e
 
 DECIDIDO PELA LEI app/docs/CORTES.md:674 e app/docs/CORTES.md:520: conservar a guarda vigente nos dois ramos, reduzir o escopo da ata e cumprir a publicação CxR das pausas com ambas as pontas acima de três horas pelo escritor existente do motor.
 
-## 20/12 07:50 · sessao 69e638d55c7d · - · - · origem=Ronald (tmux)
-
-RESUMO: achado | proximo: medir e completar a publicacao da pausa em Cadastro x Realidade por competencia | onde: app/ponto/motor_calculo_v2.py:1839
-
-# ATA-X-TURNO-PAUSA — LEI-PELO-CODEX
-
-## 1. Lei vigente e precedência
-
-A guarda dos marcos permanece vigente, inclusive quando a batida está a mais de 90 minutos do marco que ocupa. O corte posterior preserva expressamente a comparação antiga nos dois ramos do casador. A pausa com ambas as pontas a mais de 180 minutos tem destino próprio em Cadastro x Realidade (CxR). (`app/docs/PROMPTS.md:2494`, 17/11; `app/docs/PROMPTS.md:1527`, 27/10)
-
-### Textos que decidem
-
-| Texto e data | Alcance literal |
-|---|---|
-| L-032, 25/09 | A batida de intervalo dentro do envelope pertence ao intervalo. (`app/docs/LEIS.md:82`) |
-| L-084, 26/09, ~23:5x | Ambas as pontas **externas do turno** a mais de 180 minutos caracterizam cadastro que não descreve o dia. Horas trabalhadas contam normalmente. (`app/docs/LEIS.md:118`) |
-| ATA-PAUSA-ORDEM, 27/10, 10:3x | A ata lê o juiz do par, sem limite próprio. Pausa >3 h encaminhada a CxR antes do pouso. (`app/docs/PROMPTS.md:1527`, x_3 vivo) |
-| ATA-PAUSA-NO-MOTOR, 27/10, 15:5x | Os dez turnos históricos com ambas as pontas da pausa >3 h precisam ser explicados por `l084_pausa` ou motivo nomeado por turno. Dinheiro igual no DIFF. (`app/docs/PROMPTS.md:1552`, `app/docs/CORTES.md:518` da cópia) |
-| JUIZ-DO-PAR-CURA-NA-FONTE, 28/10, 21:3x | O papel do juiz entra por `_match_marcos`, com impacto do motor medido por rubrica. (`app/docs/PROMPTS.md:1598`) |
-| Aval de 08/11, 11:1x | A ocupação vem do juiz existente. O bloco METADE PAUSA deixa de derivar. Continua a condição 10/10 e dinheiro igual. (`app/docs/PROMPTS.md:1984`, x_3 vivo) |
-| F4-PAR-PELA-CELULA, 11/11, 09:19 | O par cadastrado vem dos marcos da célula. Ausência de marco de pausa pertence ao cadastro. (`app/docs/PROMPTS.md:2095`, x_3 vivo) |
-| D1, 17/11, 18:00 | Redação substituída integralmente pelo corte das 19:50. (`app/docs/CORTES.md:253`, `:664` da cópia) |
-| RESPOSTAS-1711-1950, 17/11, 19:50 | Comparação antiga inteira. Uma exceção cumulativa, distância ao próprio marco ≤90 **e** distância à dona vizinha >15 minutos. Vale nos dois ramos. (`app/docs/PROMPTS.md:2494`, `app/docs/CORTES.md:672` da cópia) |
-| INTERVALO-PERGUNTA-A-L084, 18/12, 11:42 | Em dia L-084, a pausa pré-assinalada deixa de descontar pelo cadastro. Dia encaminhado a CxR. A ATA-X-TURNO-PAUSA recebe a classe como registro. (`app/docs/PROMPTS.md:3996`, x_3 vivo) |
-
-**Conferência das referências vivas.** x_3 mostra que `CORTES.md:518` e `:672` atualmente contêm outros cortes. Os textos dos dois avais estão na cópia e são corroborados por `PROMPTS.md:1552` e `:2494`. Sua localização atual no CORTES vivo permanece [nao verificado].
-
-### Qual texto prevalece
-
-O aval de 27/10 governa a atribuição inicial do papel da pausa. O corte de 17/11, posterior e específico sobre a retirada de uma batida já casada, governa a guarda após essa atribuição. O BACKLOG registra expressamente que o objeto dessa correção era o casador desfazer o papel do par, deixando marco vazio e órfã. (`app/docs/PROMPTS.md:1527`, `:2494`; `app/docs/BACKLOG.md:2888`, registro de 17/11, pouso registrado em 11/12)
-
-Portanto, a redação das 18:00, que originalmente condicionava a retirada à combinação de >90 e ≤15 minutos, perdeu vigência. A redação das 19:50 preserva toda a comparação anterior. A proteção exige simultaneamente as duas condições. (`app/docs/CORTES.md:664`, `:672` da cópia)
-
-A obrigação de CxR continua incidindo sobre as duas pontas da pausa acima de 180 minutos. O aval posterior de 08/11 mantém expressamente essa condição de publicação. (`app/docs/PROMPTS.md:1984`)
-
-**Não há lacuna de lei para a guarda já demonstrada em x_1.** Há resposta expressa para o casamento, para a disputa posterior entre batidas e para o destino da pausa deslocada. (`app/docs/PROMPTS.md:1527`, `:2494`; `app/docs/BACKLOG.md:2888`)
-
-## 2. Decisão por degrau e dono pela L-099
-
-A L-099, corte de 02/10, 22:5x, numerada em 03/10, determina que somente ESTRUTURA vira fatia de código. CADASTRO e BATIDA seguem para a lista do administrador. (`app/docs/LEIS.md:124`)
-
-| Degrau de x_1 | Dias | Resposta pela lei | Dono |
-|---|---:|---|---|
-| 1 — sem turno do juiz no casador | 1 | CxR, pois ambas as pontas da pausa estão >180. | CADASTRO quanto ao deslocamento. Causa da ausência do turno no casador [nao verificado]. |
-| 2 — L-084 desligou o papel | 26 | CxR pelo deslocamento das pontas externas do turno. | CADASTRO. |
-| 3 — DP, batida >90, dona >15 | 5 | 2 dias CxR. Nos outros 3, a guarda pode retirar a batida. | 2 CADASTRO, 3 comportamento previsto pela guarda. |
-| 3 — DP, batida ≤90, dona ≤15 | 1 | Órfã pela guarda vigente. | Comportamento previsto. |
-| 3 — papel, batida >90, dona >15 | 165 | 57 dias CxR. Nos outros 108, prevalece a guarda. | 57 CADASTRO, 108 comportamento previsto. |
-| 3 — papel, batida >90, dona ≤15 | 3 | Órfã pela guarda vigente. | Comportamento previsto. |
-| **Total** | **201** | **86 CxR e 115 abrangidos pela guarda** | |
-
-Fontes dos quantitativos e das formas: `x_1_decomposicao.txt:17-44`, anexo de 20/12. Fundamento: `app/docs/LEIS.md:118`, `:124`; `app/docs/PROMPTS.md:1527`, `:2494`, `:3996`.
-
-### Particularidades que importam
-
-- **Batida >90 e dona >15.** A condição dos 15 minutos, sozinha, é insuficiente para proteger a batida. O corte corrigido exige também a condição dos 90 minutos. (`app/docs/PROMPTS.md:2494`; `app/escala/utils.py:515-521`)
-- **Batida ≤90 e dona ≤15.** A exceção igualmente falha, por faltar a separação superior a 15 minutos. (`app/escala/utils.py:515-521`)
-- **Ramo DP.** Os dois dias classificados como batida >90 cuja FORMA informa ambas as pontas nominais ≤90 merecem conferência da atribuição anterior à guarda. A distância ao marco efetivamente casado governa a proteção. Um erro anterior de atribuição permanece [nao verificado]. (`x_1_decomposicao.txt:34-35`; `app/escala/utils.py:672-688`)
-- **Quantidade de órfãs.** A guarda opera por batida. Pode produzir duas órfãs quando ambas satisfazem sua condição de retirada. (`app/escala/utils.py:588-594`, `:681-688`)
-
-Nenhuma linha de DEGRAU demonstra a combinação protegida de batida ≤90 e dona >15. (`x_1_decomposicao.txt:17-30`)
-
-## 3. O código publica a pausa >3 h em CxR?
-
-**Falta a publicação específica da pausa deslocada na cópia.** O escritor e a lista já existem no motor. (`app/ponto/motor_calculo_v2.py:1839-1858`, `:3013`)
-
-| Situação | Código encontrado |
-|---|---|
-| L-084 das pontas externas | `app/ponto/motor_calculo_v2.py:1790-1812`, causa `l084_do_dia`. |
-| Predicado das duas distâncias >180 | `MotorBase._cadastro_nao_descreve`, `app/ponto/motor_calculo_v2.py:2184-2199`. |
-| Pontualidade que acusa L-084 | `app/ponto/motor_calculo_v2.py:2241-2256`. |
-| Publicação de extrapolação da janela HE | `_acusa_cadastro_x_realidade`, `app/ponto/motor_calculo_v2.py:1839-1858`, chamado em `:1896` e `:1942`. |
-| Resultado publicado | `ResultadoMes.dias_cadastro_x_realidade`, `app/ponto/motor_calculo_v2.py:3013`. |
-| Leitor e lavra da lista | `app/ponto/services/cxr_na_lista.py:78-86`, `:141-162`. |
-| Consumidor da tela CxR | `app/escala/services/cadastro_realidade.py:447-466`, `:1108-1114`. |
-
-A dependência já está declarada no BACKLOG desde 08/11. O acusador `l084_pausa` existia na raia histórica e os sete dias de col841 aguardavam o pouso da ATA-X-TURNO-PAUSA. (`app/docs/BACKLOG.md:940`)
-
-A obrigação vem do ATA-PAUSA-NO-MOTOR, de 27/10, reafirmado em 08/11. O aval exige a publicação de `l084_pausa` ou motivo nomeado por turno, juntamente com igualdade financeira. (`app/docs/CORTES.md:518` da cópia; `app/docs/PROMPTS.md:1552`, `:1984`)
-
-A existência de publicação incidental desses dias por outro caminho do motor permanece [nao verificado].
-
-**Dono da falta de publicação: ESTRUTURA. Dono do cadastro deslocado: CADASTRO.** (`app/docs/LEIS.md:124`, 02/10)
-
-## 4. ENTRADA-DE-OBRA novamente
-
-### 4.1. Descontando comportamento previsto e cadastro
-
-| Competência | Vivo na grade | Defeito demonstrado de retirada pela guarda |
-|---|---:|---:|
-| 09 exportada | 23 colabs / 48 dias | 0 colabs / 0 dias |
-| 10 aberta | 21 colabs / 41 dias | 0 colabs / 0 dias |
-| 11 aberta | 13 colabs / 44 dias | 0 colabs / 0 dias |
-| 12 aberta | 17 colabs / 68 dias | 0 colabs / 0 dias |
-| **Total distinto** | **49 colabs / 201 dias** | **0 colabs / 0 dias** |
-
-Fonte: `x_1_decomposicao.txt:4-7`, `:15`, `:17-44`, combinada com a guarda vigente em `app/docs/PROMPTS.md:2494`.
-
-Isso fecha a entrada de uma cura genérica para impedir que a guarda retire pernas da pausa. Eventuais defeitos anteriores à guarda permanecem [nao verificado].
-
-### 4.2. Classe de publicação CxR
-
-Dos 86 dias com ambas as pontas da pausa >180 minutos:
-
-- 26 pertencem ao degrau L-084 externo.
-- 59 pertencem aos ramos da guarda.
-- 1 pertence ao degrau sem turno do juiz no casador.
-
-Fonte: `x_1_decomposicao.txt:31-44`.
-
-A incidência candidata da publicação específica da pausa, descontando os 26 dias de L-084 externo, é de **60 dias, entre 16 e 27 colaboradores distintos**. O intervalo decorre das contagens FORMA e da possibilidade de sobreposição de colaboradores entre grupos. O número distinto exato permanece [nao verificado]. (`x_1_decomposicao.txt:31`, `:36-37`, `:40-41`)
-
-| Competência | Dias CxR possíveis, incluindo L-084 externo | Dias candidatos à publicação específica |
-|---|---:|---:|
-| 09 exportada | 1–45 | 1–45 |
-| 10 aberta | 8–40 | 0–32 |
-| 11 aberta | 12–43 | 1–32 |
-| 12 aberta | 7–64 | 0–57 |
-| **Total global** | **86** | **60** |
-
-São limites aritméticos independentes, derivados das margens DEGRAU e FORMA de `x_1_decomposicao.txt:17-44`. O cruzamento exato FORMA × competência × colaborador está [nao verificado].
-
-### 4.3. Aplicação das perguntas de entrada
-
-1. **Já faz?** A guarda já executa a regra vigente. A publicação específica da pausa continua faltando. (`app/escala/utils.py:583-594`, `:672-688`; `app/docs/BACKLOG.md:940`)
-2. **Quanto afeta?** Zero defeitos comprovados da guarda. Há 60 dias candidatos à publicação específica, com pelo menos 16 colaboradores. Quantos efetivamente estão ausentes da lista e quantos minutos financeiros afetam estão [nao verificado]. (`x_1_decomposicao.txt:31-44`)
-3. **Cabe na origem?** Sim. A lista do motor e seu consumidor já existem. (`app/ponto/motor_calculo_v2.py:1839-1858`; `app/ponto/services/cxr_na_lista.py:78-86`)
-4. **Depende de juiz em outra obra?** Uma eventual cura da entrada turno/marcos pertence à DIA-DA-BATIDA-JUIZ-UNICO. A necessidade dessa intervenção para a publicação específica permanece [nao verificado]. (`app/docs/CORTES.md:842-845`, 19/12, 11:50; `:854-857`, 19/12, 15:57)
-
-A ENTRADA-DE-OBRA de 11/12 prevê lista ao DP ou cadastro abaixo de dez colaboradores e sem dinheiro errado exportado. O complemento de 17/12 exige medição pela função real, estratificada por causa, colaboradores e minutos por competência. (`CLAUDE.md:233-238`; `app/docs/CORTES.md:744`, `:751`)
-
-**Encaminhamento pela MENOS-E-MAIS:**
-
-- **Guarda:** comportamento vigente.
-- **Cadastro incoerente:** lista existente ao administrador, com correção do cadastro pela origem.
-- **Publicação CxR:** fatia estrutural já autorizada da ATA-X-TURNO-PAUSA, condicionada à medição do resíduo real.
-- **Validação cadastral:** aplicável quando o cadastro contém uma inconsistência demonstrável na entrada.
-
-Esse encaminhamento decorre da L-099 e da MENOS-E-MAIS de 11/12, que determina validação na origem e aviso simples para casuísmo de cadastro. (`app/docs/LEIS.md:124`; `CLAUDE.md:175-180`)
-
-Os 44 dias somente da ata velha ficam fora dos 201 vivos. Sua eventual diferença de dinheiro permanece [nao verificado]. (`x_1_decomposicao.txt:12-16`)
-
-## 5. Menor cura autorizada na origem
-
-### Arquivos e funções
-
-| Sítio | Responsabilidade |
-|---|---|
-| `app/ponto/motor_calculo_v2.py:1839` — `_acusa_cadastro_x_realidade` | Reutilizar o escritor existente da lista. |
-| `app/ponto/motor_calculo_v2.py:2184` — `_cadastro_nao_descreve` | Reutilizar o predicado vigente das duas distâncias. |
-| `app/ponto/turnos.py:485-529` — `intervalos_do_turno` | Ler as pausas reconhecidas pelo juiz. |
-| `app/escala/utils.py:400-449` — `marco_ocupado_pela_batida` | Consultar a ocupação pelo casador conforme aval de 08/11. |
-| `app/ponto/motor_calculo_v2.py:3013` | Entregar a causa pelo resultado já consumido pela lista CxR. |
-
-Fundamento: L-001, L-002 e L-007, de 23/09; autorização ATA-PAUSA-NO-MOTOR de 27/10; aval de 08/11. (`app/docs/LEIS.md:59-65`; `app/docs/CORTES.md:518` da cópia; `app/docs/PROMPTS.md:1984`)
-
-A autorização histórica nomeia `MotorBase.acusar_pausa_l084`. A função específica está ausente na cópia. O local exato de sua reintegração aos motores depende da conferência dos chamadores e da entrada única do juiz [nao verificado].
-
-### Dinheiro e leitores
-
-Uma alteração na guarda teria alcance financeiro direto.
-
-| Rubrica | Leitor |
-|---|---|
-| Atraso e saída antecipada | Zona 5 chama `_match_marcos`. (`app/ponto/motor_calculo_v2.py:3353-3371`) |
-| Pontualidade da volta do intervalo | `marco_ocupado_pela_batida`. (`app/escala/regua_defesa.py:454-487`) |
-| Realizado e períodos remunerados | `_periodos_pelo_marco` pode aceitar a ata quando todas as batidas passam a estar explicadas. (`app/ponto/motor_calculo_v2.py:664-741`) |
-| HE, intrajornada e noturno | Consomem períodos e intervalos. (`app/ponto/motor_calculo_v2.py:3059-3102`) |
-| Retenção e elegibilidade ao TXT | Leitura do veredito e dos protestos, com a exceção L-033 para furo exclusivamente de pausa. (`app/folha/export.py:1330-1353`, `:1483-1486`) |
-
-Para a publicação CxR, a condição escrita é **dinheiro igual na frota**, incluindo minutos, períodos, atraso e intrajornada. Qualquer movimento exige parar com o número, conforme o aval de 27/10 reafirmado em 08/11. (`app/docs/CORTES.md:518` da cópia; `app/docs/PROMPTS.md:1984`)
-
-Diferença financeira efetiva em x_1 [nao verificado].
-
-### Competência 09 exportada
-
-A emenda L-113 × DINHEIRO 2, de 25/11, mantém a proteção do gravado nas competências presentes em `GUARDA_COMPETENCIA`. A 09 permanece nessa guarda. (`app/docs/LEIS.md:161`; `app/ponto/services/fechamento.py:22-55`)
-
-A apuração do devido cabe em memória por `recalcular_fechamento_mes(somente_leitura=True, calcular_devido=True)`. Eventual diferença segue à Pauta DP com pago e devido, pela L-092, de 27/09. (`app/ponto/services/fechamento.py:648-671`; `app/docs/LEIS.md:127`)
-
-A proteção alcança fechamento, DiaPago e TXT anterior. Para as competências abertas, aplica-se a reconstrução das projeções pela porta, com DIFF anterior e reversão, pela L-121, de 27/10. (`app/ponto/services/fechamento.py:773-790`; `app/ponto/services/dia_pago.py:481-493`; `app/docs/LEIS.md:144`, `:160-161`)
-
-### Casos RED exigidos pela regra
-
-| Caso | Resposta exigida |
-|---|---|
-| Pausa com as duas pontas >180 | CxR com causa da pausa ou motivo nomeado por turno. |
-| Uma única ponta >180 | Segue a regra normal de atribuição e guarda. |
-| Ambas exatamente a 180 | O predicado estrito >180 permanece falso. |
-| Turno externo L-084 | CxR do turno e contagem normal do trabalhado. |
-| 11:31 na régua 07–11–12–19 | Marco ocupado pela exceção dos 90/15. |
-| 12:29 na régua 08–12–13–17 | Marco ocupado pela mesma exceção. |
-| Mutantes sem a condição de 90 ou de 15 | Ambos devem falhar. |
-| 11:29 e rajada de quatro batidas | Controles exigidos pelo corte de 17/11. |
-| Meia pausa real | Marco faltante, pergunta legítima e aplicação da L-033. |
-| Pausa atravessando meia-noite | Propriedade do dia de início pela L-085. |
-
-Fundamentos: `app/docs/CORTES.md:518`, `:672` da cópia; `app/docs/LEIS.md:83` (25/09), `:118` (26/09), `:119` (27/09); `app/docs/PROMPTS.md:2494` (17/11).
-
-A bateria deve ainda conferir convergência das lavraturas, conservação das ocorrências e igualdade entre leitores. Há testes de convergência e resposta única em `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:193`, `:270`, `:338`.
-
-RED e GREEN executados nesta leitura [nao verificado]. A regra L-110, de 05/10, e a L-114 exigem certificação pela bateria e reservam o DIFF à medição de impacto. (`app/docs/LEIS.md:138`, `:159`)
-
-## 6. Cruzamento com obras em voo
-
-| Obra | Cruzamento comprovável |
-|---|---|
-| **ABONO-LE-O-CATALOGO** | O registro de 19/12 identifica cura em `dia_pago.py:386-396` e arquivo comum com PAR-NAO-ADJACENTE, que trabalha em `_papeis_do_turno`. A função de `utils.py` efetivamente alterada pela ABONO permanece [nao verificado]. (`app/docs/BACKLOG.md:2326`, `:1372`) |
-| **O50-CELULA-APOS-DESLIGAMENTO** | Registrada em 11/11, reaberta em 17/12. Atua nas portas de geração e regeneração da célula. A função compartilhada com o casador permanece [nao verificado]. (`app/docs/BACKLOG.md:1513`; `app/docs/RELATO.md:1806`, `:1814`, 19/12) |
-| **INTERVALO-PRE-ASSINALADO-CONTRATO** | O registro de 19/12, 15:34, cita `utils.py:2497` e `:1784` para a dedução do intervalo no previsto. Na cópia, `:1784` pertence a `montar_grade_prevista_periodo_por_turno`. Há cruzamento no arquivo e nessa função. Alteração direta em `_match_marcos` ou `_alinhar_por_papel` [nao verificado]. (`app/docs/RELATO.md:1704`; `app/escala/utils.py:1405`, `:1783-1787`) |
-
-A INTERVALO também compartilha a classe L-084, conforme o corte de 18/12, que encaminhou expressamente o registro à ATA-X-TURNO-PAUSA. (`app/docs/PROMPTS.md:3996`, x_3 vivo)
-
-A ordem de 19/12 atribui a entrada única turno/marcos à DIA-DA-BATIDA-JUIZ-UNICO e determina o pouso independente da INTERVALO, respeitando os arquivos comuns. (`app/docs/CORTES.md:842-845`)
-
-## Conclusão
-
-Dos 201 dias vivos, **115 estão abrangidos pela guarda vigente e 86 têm destino CxR**. A medida sustenta a publicação específica já autorizada da pausa deslocada. O resíduo efetivamente ausente da lista, sua distribuição exata por competência e eventual impacto financeiro permanecem [nao verificado]. (`x_1_decomposicao.txt:17-44`; `app/docs/PROMPTS.md:1527`, `:1984`, `:2494`)
-
-DECIDIDO PELA LEI app/docs/PROMPTS.md:2494 e app/docs/PROMPTS.md:1527: preservar a guarda vigente nos dois ramos e completar a publicação CxR da pausa com ambas as pontas acima de 180 minutos.
-
-_5525 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5526 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
