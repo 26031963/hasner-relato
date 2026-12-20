@@ -1387,6 +1387,13 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 12:29 PUXA ORFAS-VOLTOU -> O38 e REABRIR-QUESTIONARIO-DESTRUTIVO: a fatia muda chamados/services/fio.py e modal_fio.html, os mesmos arquivos das duas; abre depois do pouso delas.
 - 12:30 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: impacto_m4 (alteracoes de cadastro que podiam cair na janela, 120 dias) -> Codex sonda
 - 12:30 DESPACHO ORFAS-VOLTOU: nascimento_2012 (quais perguntas novas sem destino a regra manda nao cobrar) -> Codex sonda
+- 12:34 colhido COMPETENCIA-PAGA-UM-JUIZ impacto_m4/r.rc (12:34 rc=0): zero alteracao de limite, corte ou empresa encontrada na trilha em 120 dias, mas a trilha nao cobre a tela de Empresa nem a edicao cadastral, entao o teto real fica [nao verificado]; universo 4 empresas e 562 ativos. A decisao CONTINUAR fica de pe: sao bloqueios do codigo da propria volta, e a m4 nao esta no ar.
+- 12:35 colhido ROTULO-APLICADA-SEM-BATIDA laco_ap4/r.rc (12:34 rc=0): os cinco bloqueios se confirmam no codigo; a saida candidata e REDUZIR a testemunha `carimbada` e ao resumo que so afirma gravacao com prova, tirando os ramos da volta 3 e o hunk do modal. Falta a medida que o LACO-MEDE-IMPACTO pede antes da decisao.
+- 12:35 DESPACHO ROTULO-APLICADA-SEM-BATIDA: impacto_ap4 (perguntas e pessoas por bloqueio, pelo explicador real) -> Codex sonda
+- 12:35 PUXA ROTULO-APLICADA-SEM-BATIDA -> O38: as duas mexem em explicador, desenlace, materializacao, juizes de chamados e modal_fio; a ap5 nasce sobre a O38, sem construtor antes da medida e do verif_dz3
+- 12:37 colhido ORFAS-VOLTOU nascimento_2012/r.rc (12:37 rc=0): nao abre. Das 187 perguntas novas sem destino (43 pessoas, 80 dias), so 3 tem dispensa expressa de cobranca; 8 ja tem resposta e 167 seguem vivas, entao recusar no nascimento apagaria cobranca devida. Falta o protesto de cada dia para saber quantas sao de antes da adocao.
+- 12:37 DESPACHO ORFAS-VOLTOU: protestos_2012 (protesto por pergunta, ultima medida do nascimento) -> Codex sonda
+- 12:38 colhido PISTA-PESO volta_c11/r.rc (12:37 rc=0): verde, 20944 testes na pista3 em f954c6687 e 143 selos de host; verif_c11 em cadeia
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
