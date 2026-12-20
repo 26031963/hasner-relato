@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 22:26** · publicado em **19/12/2026 22:27** (UTC-3)
+> Ultima resposta processada: **19/12/2026 22:31** · publicado em **19/12/2026 22:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 22:31 · sessao 0ad094c656b4 · - · - · origem=Ronald (tmux)
+
+## 5. Carregadores AST e módulos dublês
+
+| Arquivo e extração | Dependência e adaptação |
+|---|---|
+| `app/ponto/tests/test_cadastro_futuro_sem_banco.py:319-451,630-652,956-1029` | O conjunto de módulos dublês precisa fornecer `_TravaDoColaborador`, `colaboradores_travados`, `donos_relidos_sob_a_trava`, `entregas_travadas`, `travar_entrega`, `exigir_entrega_travada` e `Colaborador`. Representar as travas adquiridas na transação e conferir sua ordem. A consulta em memória necessita de `values_list(...).get(pk=...)`, atualmente ausente (`:204-209`). O carregador do comando também precisa de `TAMANHO_LOTE`, extraído da fonte por `constantes()` (`:125-134,972`). |
+| `app/ponto/tests/test_cadastro_futuro_c3.py:18-23,75-102,292-304` | Herda os dublês da base. Acrescentar `TAMANHO_LOTE` ao namespace próprio do comando. Conservar rollback e propagação das exceções nas transações simuladas. O selo de aquisição EC antes da célula deve continuar exigindo ambas as travas (`:272-283`). |
+| `app/ponto/tests/test_cadastro_futuro_c3_folgas.py:16-38,99-101` | Herda os dublês. Extrai troca de calendário e sincronização futura. O cenário mensal substitui `gerar_foto_folgas` por `_gerar_foto_folgas_no_ato`. Caso passe a extrair o escritor mensal completo, fornecer as novas dependências e conservar todas as asserções do cenário. |
+| `app/ponto/tests/test_cadastro_futuro_c4.py:24-29` | Herda os carregadores e comandos de c3. Mesma adaptação de módulos e constante, mantendo os selos de cobertura e idempotência. |
+| `app/ponto/tests/test_cadastro_futuro_c5.py:71-113` | Carregador próprio do regenerador, com fonte possivelmente mutada. Fornecer os novos módulos de trava e entrega mediante o `setUp` compartilhado, conservando suas mutações. |
+| `app/ponto/tests/test_cadastro_futuro_c5b.py:74-101,250-263` | Faltam `_travar_antes_da_regeneracao` e `TAMANHO_LOTE`, além dos módulos compartilhados. Selecionar o helper da fonte mutada e a constante da fonte viva. |
+| `app/ponto/tests/test_cadastro_futuro_c5d.py:61-145` | Herda base e c5, executa também o módulo inteiro de cadastro futuro mutado. Integrar registro de travas ao dublê de atomic que observa a propagação de falha da trilha. |
+| `app/ponto/tests/test_cadastro_futuro_c5e.py:37-110,168-203` | Herda base. Os caminhos com `hoje=None` continuam recusados antes das aquisições novas. O controle positivo requer os dublês preparados. Preservar o selo de uma única leitura do relógio. |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:1010,1027,1033-1067,1227-1229` | Carregador independente. O módulo dublê de trava precisa de `_TravaDoColaborador`, `donos_relidos_sob_a_trava`. O módulo de entrega precisa de `exigir_entrega_travada` com conferência da ordem. |
+| `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:268-290` | Extração isolada de `gerar_celulas_periodo`. Faltam `colaboradores_travados`, `donos_relidos_sob_a_trava`. A consulta retornada por `select_related()` deve admitir a nova filtragem e releitura. Preservar a asserção de duas células criadas e um único recálculo após commit. |
+| `app/colaboradores/tests/test_feriado_matriz_p1.py:36,83-93` | Executa o módulo completo de célula em memória, com imports reais. Nenhum símbolo adicional precisa ser inserido no namespace. Preservar as asserções de relógio. |
+
+**Correção ao laudo x_2:** o carregador compartilhado já inclui as funções referenciadas transitivamente (`app/ponto/tests/test_cadastro_futuro_sem_banco.py:30-38`, `app/chamados/tests/e4_apoio.py:23-39`). A falta específica de `_travar_antes_da_regeneracao` ocorre no carregador seletivo c5b.
+
+**Controle incompatível com B1:** `app/ponto/tests/test_e4b_c5_sem_banco.py:1504-1506` exige ausência de trava do Colaborador quando não há cobrança viva. A c4 exige essa trava. Atualizar o selo para exigir C e preservar a ausência de entrega iniciada pelo regenerador sem cobrança. Manter a asserção de ausência de despacho ao cartório e o carimbo (`:1496-1502`). O mutante associado, `app/chamados/tests/e4b_c7_mutantes.py:151-154`, precisa acompanhar essa mudança, forçando aquisição indevida de entrega na entrada sem cobrança.
+
+O executor de mutantes `app/ponto/tests/evidencia_cadastro_c3.py:18-42,83-94,128-154` utiliza as suítes compartilhadas e continua exigindo que o mutante que remove a trava EC do snapshot morra.
+
+Os contratos reais do registro estão em `app/chamados/services/trava_do_colaborador.py:32-123,135-142` e `app/folha/export.py:599-665`. Os dublês devem representar escopo transacional, releitura dos donos solicitados e ordem das aquisições. Execução e morte dos mutantes [nao verificado].
+
+## 19/12 22:30 · sessao 35854f555eb1 · - · - · origem=Ronald (tmux)
+
+### 4. D5 — competência exportada
+
+O retorno zero pelo veto pós-demissão já existe em c3. A c4 antecipa a trava e relê o colaborador, mantendo o veto. A porta de retificação já executava recálculo, retrato e auditoria independentemente de `_n`. A continuidade desses atos com zero células alteradas é preexistente. `app/ponto/portas/celula.py:350-355` (base), `app/ponto/portas/regen_exportada.py:271-335`.
+
+- **Caso demonstrável:** na competência 09/2026 efetivamente exportada, o recálculo e o retrato são barrados pela guarda existente em ambas as versões. `app/ponto/services/fechamento.py:39-54,1107-1114`, `app/ponto/services/dia_pago.py:482-495`.
+- Nas demais competências exportadas, o recálculo pode persistir números mesmo sem reescrita de células. O retrato consulta a grade das células e atualiza previstos, realizados, abonados e a linha de ajuste de DSR e banco. O leitor já responde `fora_vinculo` com zero para o desligamento efetivado. `app/ponto/services/fechamento.py:1319-1359,1397`, `app/folha/export.py:329-338`, `app/ponto/services/dia_pago.py:497-578`, `app/escala/services/leitor_celula.py:38-59,515-523`.
+
+**Diferença numérica atribuível exclusivamente à c4 [nao verificado].** A medida necessária é ensaiar c3 e c4 sobre a mesma fotografia inicial, com idênticos plantio, autor, motivo, relógio e recorte. Comparar retorno `_n`, campos e hashes do mensal e números por dia, versão e ajuste de `DiaPago`. Incluir o caso de desligamento concorrente, que distingue a instância antiga da releitura sob trava. `app/ponto/portas/regen_exportada.py:62-91,296-335`, `app/ponto/services/dia_pago.py:497-578`.
+
+### Passivo validado — itens 1 a 3
+
+**ENTREGA TARDIA, preexistente e agravada pela c4.**
+
+O atomic por colaborador/competência adquire C, disputa, chamado e pergunta, planta as batidas e carimba as perguntas. Só depois alcança a regeneração. Na c3, a regeneração podia tomar a entrega depois de C. Na c4, cobrança viva com entrega ausente ou registrada tardiamente provoca `EntregaNaoTravada`. `app/chamados/services/passivo_validado.py:431-449,535-549,619-652`, `app/chamados/services/materializacao.py:2347-2356`, `app/ponto/portas/celula.py:278-290` (base), `app/folha/export.py:645-665`.
+
+A cobrança viva pode pertencer a outro dia abrangido pelo horizonte da EC ativa. A seleção consulta chamados vivos de batida do colaborador. `app/ponto/portas/regen_exportada.py:279-280`, `app/ponto/portas/celula.py:234-241` (base), `app/ponto/services/cartorio.py:133-156`.
+
+O chamador de produção identificado é `materializar_passivo_validado --apply`. A exceção escapa dos tratamentos de recusa, desfaz o par corrente e interrompe o comando antes do relatório de reversão. Os pares anteriores conservam os commits e a cauda de fechamento de disputas fica interrompida. A repetição requer outro ato manual. `app/chamados/management/commands/materializar_passivo_validado.py:68,108-129`, `app/chamados/services/passivo_validado.py:450-466,484-491,547-553`, `app/config/crons.py:950-955`. Ocorrência nominal [nao verificado].
+
+**Cura mínima:** tomar a entrega da empresa do par imediatamente após abrir o atomic de `reparar`, antes de `travar_o_ato_do_plantio`. Conservar essa função, que usa `PerguntaDisputa.trava_na_ordem` com o universo completo das irmãs. Conferir a empresa relida antes do primeiro plantio. `app/chamados/services/passivo_validado.py:431-449`, `app/chamados/services/materializacao.py:2347-2356`.
+
+O modo de ensaio abre um atomic exterior e está restrito à sombra. Para preservar a ordem nesse modo, preparar as entregas de todas as empresas do recorte antes de adquirir o primeiro colaborador. `app/chamados/management/commands/materializar_passivo_validado.py:71-79,99-107`, `app/folha/export.py:630-665`.
 
 ## 19/12 22:26 · sessao 5bd9467104d2 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
@@ -1980,177 +2031,4 @@ Entrega completa no [r.md](/tmp/tmp.zqjGRfSqVm/r.md:1), com as decisões D1–D1
 
 Certificação formal pelo Code/opus e condição PRONTO em produção [nao verificado].
 
-## 19/12 21:14 · sessao 87bfb9d6468e · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: medir o alcance e perguntar a lei ao Ronald | onde: app/escala/services/furos_diarios.py:76
-
-## 1. O alcance antes e depois
-
-**A escrita na competência entregue sem tranca já existia. O delta altera quais dias serão gravados e apagados dentro desse alcance.** A seleção das janelas e a chamada ao escritor permaneceram iguais. `app/escala/services/furos_diarios.py:67-108`, anexo `x_2_delta.patch:23-56`.
-
-Para empresa com corte 21, cron em 22/08, a competência anterior abrange 21/07 a 20/08. `app/ponto/janelas.py:22-45`.
-
-| Estado da competência anterior | Antes | Depois |
-|---|---|---|
-| Aberta | Reapura | Reapura |
-| Entregue sem tranca | Reapura | Reapura |
-| Trancada, com ou sem TXT | Pula | Pula |
-| TXT revogado sem tranca | Reapura | Reapura |
-
-Fonte da tabela: `app/escala/services/furos_diarios.py:72-77`, `app/ponto/services/fechamento.py:1844-1851`.
-
-Considerando os cinco dias com ata positiva da fixture, dois do vínculo anterior e três do atual:
-
-| Régua anterior | Régua atual | Antes | Depois |
-|---|---|---|---|
-| Confiável | Confiável | Grava cinco | Grava cinco |
-| Confiável | Suspeita | Apaga cinco | Grava dois, apaga três |
-| Suspeita | Confiável | Grava cinco | Apaga dois, grava três |
-| Suspeita | Suspeita | Apaga cinco | Apaga cinco |
-
-Fonte: anexo `x_2_delta.patch:23-56`, `app/escala/services/furos_diarios.py:34-57`, `app/escala/tests/test_furos_diarios_vinculo_do_dia.py:83-119`.
-
-Há duas bordas adicionais:
-
-- Sem vínculo ativo, o veto anterior não incidia. Agora um dono histórico suspeito pode vetar seu dia. Anexo `x_2_delta.patch:27-29`, `app/escala/services/furos_diarios.py:36-52`.
-- Sem dono do dia, uma ata positiva pode passar pelo veto novo, inclusive quando o vínculo atual é suspeito. `app/escala/alimentacao.py:281-298`, `app/escala/services/furos_diarios.py:50-56`.
-
-Gravar significa `update_or_create`, inclusive renovação de `avaliada_em`. Apagar significa excluir o estoque existente dos dias ausentes da apuração. `app/ponto/portas/celula.py:1890-1904`.
-
-O laudo acerta o contraexemplo de escrita. A distinção importante é que a janela já era alcançável, mas o delta introduz novas possibilidades de criação e exclusão de linhas nela. `app/escala/services/furos_diarios.py:72-108`, anexo `x_2_delta.patch:23-56`.
-
-## 2. FuroDiario é GRAVADO no sentido da PARADA 2?
-
-**No sentido específico de DINHEIRO 2, não.** A lei identifica expressamente o GRAVADO como `FechamentoMensal` e delimita sua proteção pela `GUARDA_COMPETENCIA`. `FuroDiario` é uma projeção persistente de acompanhamento da frota. `CLAUDE.md:189-192`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`, `app/escala/models.py:2040-2053`.
-
-### Censo dos leitores de produção
-
-| Leitor | Destino | Fonte |
-|---|---|---|
-| `apurar` | Recupera colaboradores com furos fora do universo operacional | `app/escala/services/furos_diarios.py:79-92` |
-| `ranking` | Agregação por colaborador, posto ou template | `app/escala/services/furos_diarios.py:122-163` |
-| `ranking_colabs` | Ranking individual | `app/escala/services/furos_diarios.py:166-243` |
-| `universo_empresa` | Classificação do universo, indiretamente | `app/escala/services/furos_diarios.py:246-314` |
-| Quem cobrar | Lista, CSV, PDF e último carimbo | `app/relatorios/views.py:1704-1758` |
-| Pendências | Cadastro e cobrança de furos | `app/relatorios/views_pend.py:23-31,75-96` |
-| Pós-vínculo | Placar antes/depois e trilha | `app/colaboradores/services/pos_vinculo.py:86-102` |
-| Auditoria A4 | Contagem de divergências | `app/chamados/management/commands/auditar_invariantes_chamados.py:1410-1430,1452-1536` |
-| Deslogados | Candidatos, retrato e pautas de supervisão | `app/ponto/services/deslogados.py:92-194`, `app/ponto/services/pautas_dos_deslogados.py:56-85` |
-
-O censo acrescenta ao laudo dois leitores diretos omitidos, a recuperação do universo do cron e o placar do pós-vínculo. `app/escala/services/furos_diarios.py:88-91`, `app/colaboradores/services/pos_vinculo.py:86-93`.
-
-**Nenhum caminho financeiro direto identificado.**
-
-- Espelho material lê a grade da célula. `app/ponto/services/espelho.py:529-553`.
-- Fechamento alimenta o motor com célula e batidas. `app/ponto/services/fechamento.py:961-990`.
-- TXT lê fechamento e retenções da célula. `app/folha/export.py:824-855,1096-1101,1493-1499`.
-- Holerite é documento publicado. `app/holerite/models.py:103-125`.
-
-A própria cadeia de crons declara que `furo_espelho` sai da célula e independe de `FuroDiario`. `app/config/crons.py:1743-1751`.
-
-O BACKLOG menciona `supra_juiz` e `mapa_divergencia` como consumidores. Seus corpos atuais consultam outras fontes. `app/docs/BACKLOG.md:933`, `app/ponto/management/commands/supra_juiz.py:119-126,149-157`, `app/ponto/management/commands/mapa_divergencia.py:55-114`.
-
-Efeito financeiro efetivo em produção ou decorrente de decisão humana motivada pela cobrança: [nao verificado].
-
-## 3. Lei da competência entregue sem tranca
-
-**Lacuna quanto ao congelamento dessa projeção operacional na entrega.**
-
-| Candidata lida | Por que não resolve a pergunta |
-|---|---|
-| PARADA 2 — `CLAUDE.md:189-192` | Disciplina atos que exigem aval, com o GRAVADO especificado em DINHEIRO 2. |
-| L-092 e L-052 — `app/docs/LEIS.md:127,95` | Disciplinam alteração do fechamento e regeneração da célula. |
-| L-113 — `app/docs/LEIS.md:160-161` | Autoriza recálculo fora da guarda. Não define o horizonte de reapuração do indicador. |
-| ESPELHO-ONLINE — `.claude/skills/dinheiro-e-exportacao/SKILL.md:25-44` | Disciplina cálculo, folha e entrega do TXT. |
-| L-099 — `app/docs/LEIS.md:124` | Exige coerência entre leitores. Não determina quando a projeção histórica vira fotografia. |
-| L-121 e L-124 — `app/docs/LEIS.md:144,147` | Disciplinam reconstrução de projeções no pouso e horizonte das regras do cartório. |
-| K6 — `app/docs/CORTES.md:481` | Define o que significa entregue, sem determinar o que o cron de furos deve fazer. |
-| K9 — `app/docs/CORTES.md:482` | Define a guarda da geração de células, incluindo holerite publicado. |
-
-O BACKLOG registra a independência entre entrega e tranca e mantém os demais sítios da obra como saldo ainda não medido. `app/docs/BACKLOG.md:1595,1953`.
-
-O contrato anterior do cron testa precisamente a transição pela tranca. O teste usa universo vazio e não certifica a escrita diante de TXT vigente. `app/escala/tests/test_apurar_janela_anterior.py:12-26`.
-
-A PARADA 5 permite escolher a cura mais restritiva quando existe bug provado. Aqui falta a definição da regra de negócio que distinguiria uma reapuração legítima de uma alteração indevida do indicador. `.claude/skills/paradas-e-avais/SKILL.md:43-46`, `CLAUDE.md:193-203`.
-
-## 4. Cura, caso a lei determine congelamento
-
-O juiz adequado é **`competencia_entregue` (K6)**. Ele responde pela existência de TXT vigente, incluindo corretamente revogação sem substituta. K9 acrescenta holerite publicado do colaborador, ampliando a fronteira da pergunta. `app/folha/export.py:668-740`.
-
-Se o congelamento valer para toda escrita de `FuroDiario`, o sítio único é `gravar_furos`, que atende cron e pós-vínculo. A competência deve ser obtida pela janela oficial do dia. A proteção precisa alcançar tanto `linhas` quanto `apagar_em`, pois filtrar apenas as linhas permitiria apagar o estoque protegido. `app/ponto/portas/celula.py:1877-1905`, `app/ponto/janelas.py:72-84`.
-
-Nesse desenho, conserva-se a guarda de tranca existente no cron. O pós-vínculo passa pela mesma proteção da porta, mantendo seu teto temporal próprio, que inclui hoje. `app/escala/services/furos_diarios.py:72-77,106-108`, `app/colaboradores/services/pos_vinculo.py:62-63,86-95`.
-
-Se Ronald determinar uma política exclusiva do cron, o sítio será `app/escala/services/furos_diarios.py:76`, acrescentando K6 ao veto da tranca. Nesse caso, o pós-vínculo continuará podendo gravar no trecho entregue. `app/colaboradores/services/pos_vinculo.py:89-93`.
-
-Ambos os desenhos utilizam autoridades existentes e dispensam novo `except`.
-
-## 5. RED e mutantes
-
-Prova proposta, condicionada à lei de congelamento. Fixar 22/08, corte 21, e preparar estoque anterior com uma linha a atualizar, uma a apagar e uma data cuja linha seria criada. Conferir PK, valores e `avaliada_em`. `app/escala/tests/test_furos_diarios_vinculo_do_dia.py:83-119`, `app/ponto/portas/celula.py:1890-1904`.
-
-| RED | Resultado esperado | Mutante que deve morrer |
-|---|---|---|
-| Entregue sem tranca | Preserva estoque integral | Remover K6 ou exigir entrega **E** tranca |
-| Trancada sem TXT | Cron preserva estoque | Substituir tranca por K6 |
-| Aberta | Cria, atualiza e apaga | Vetar toda competência anterior |
-| TXT revogado sem substituta, sem tranca | Reapura normalmente | Usar existência de qualquer exportação |
-| Holerite publicado sem TXT nem tranca | Reapura normalmente | Usar K9 com colaborador | [nao verificado]
-| Anterior protegida e corrente aberta | Corrente continua sendo apurada | Vetar ambas as janelas |
-
-Precedentes para as fixtures reais dos estados: `app/folha/tests/test_k6_competencia_entregue.py:43-83`, `app/folha/tests/test_k6_fechada_para_celula.py:74-96`, `app/escala/tests/test_apurar_janela_anterior.py:12-26`.
-
-Se a proteção for comum, acrescentar RED pelo pós-vínculo com trecho dividido entre competências, matando o mutante que protege somente o cron e os mutantes que protegem somente criação ou somente exclusão. `app/colaboradores/services/pos_vinculo.py:86-95`, `app/ponto/portas/celula.py:1892-1904`.
-
-Execução dessas provas propostas: [nao verificado].
-
-## 6. ENTRADA — medida necessária
-
-A medida deve reproduzir, em leitura, o universo do próximo cron por empresa e competência anterior, utilizando os juízes reais de entrega e tranca. Para cada competência entregue sem tranca, contar:
-
-- Colaboradores distintos e dias distintos em que a apuração anterior e a nova divergem.
-- Linhas a criar, atualizar, apagar e preservar.
-- Estoque que deixaria de ser atualizado se a entrega passasse a bloquear a escrita.
-
-Fontes do universo e das operações: `app/escala/services/furos_diarios.py:67-108`, `app/ponto/portas/celula.py:1890-1904`.
-
-A ENTRADA exige colaboradores e dias medidos. A PARADA exige números e custos das opções para pergunta de lei. `CLAUDE.md:219-221,233-238`.
-
-Quantidades de produção para essa interseção: [nao verificado].
-
-## Decisão final
-
-**PERGUNTA DE LEI AO RONALD.**
-
-O PRINCÍPIO bloqueia alterações em competência exportada e determina que a dúvida bloqueie. A PARADA 2, isoladamente, não demonstra que essa projeção de acompanhamento deva ser congelada. `CLAUDE.md:162-170,189-203`.
-
-A pergunta é se `FuroDiario` deve continuar acompanhando a ata até a tranca ou virar fotografia quando houver TXT vigente.
-
-- Manter a reapuração permite atualizar os indicadores operacionais e seus consumidores. `app/escala/services/furos_diarios.py:68-77`, `app/ponto/services/deslogados.py:92-194`.
-- Congelar na entrega preserva o estoque histórico, com o custo de possível divergência posterior entre indicador e ata, além da alteração do contrato do pós-vínculo. `app/escala/services/furos_diarios.py:29-34`, `app/colaboradores/services/pos_vinculo.py:86-95`.
-
-A escolha deve ser submetida com a contagem do item 6, pela PARADA 3. `CLAUDE.md:193-203,219-221`.
-
-## 19/12 21:13 · sessao 1d3c2532c002 · - · - · origem=Ronald (tmux)
-
-**Item 2.** FuroDiario é agregado persistente de acompanhamento por colaborador/dia, com carimbo próprio. Sua finalidade operacional não elimina o fato de ser gravado. A PARADA item 2 exige aval explícito para tocar gravado de competência exportada, mesmo sem movimento financeiro. `app/escala/models.py:2040-2053`, `CLAUDE.md:189-192`.
-
-| Leitor de produção | Finalidade |
-|---|---|
-| `app/escala/services/furos_diarios.py:79-92` | Inclui colaboradores fora de operação com furos gravados no universo do cron. |
-| `app/escala/services/furos_diarios.py:122-163` | Ranking agregado. |
-| `app/escala/services/furos_diarios.py:166-243` | Ranking por colaborador. |
-| `app/escala/services/furos_diarios.py:246-314` | Consumidor indireto, classificação do universo. |
-| `app/relatorios/views.py:1704-1713` | Quem cobrar e data da última apuração. |
-| `app/relatorios/views_pend.py:23-31,75-96` | Pendências de cadastro e acompanhamento de furos no espelho. |
-| `app/colaboradores/services/pos_vinculo.py:86-102` | Placar antes/depois e trilha. |
-| `app/chamados/management/commands/auditar_invariantes_chamados.py:1410-1430,1452-1536` | Auditoria A4, excluindo competências exportadas da acusação. |
-| `app/ponto/services/deslogados.py:92-102,105-194` | Candidatos a deslogamento, retrato e pautas de supervisão. `app/ponto/management/commands/lavrar_deslogados.py:66-82`, `app/ponto/services/pautas_dos_deslogados.py:56-85`. |
-
-O relatório de espelho é uma lista de cobrança. A coluna FOLHA recebe diretamente os resultados de `classificar_export`. O espelho material lê a célula, o fechamento alimenta o motor com as atas e batidas, e o TXT usa rubricas do fechamento e retenções da célula. O holerite é documento publicado. `app/relatorios/pendencias.py:169-191`, `app/relatorios/views.py:1714-1738`, `app/ponto/services/espelho.py:529-553`, `app/ponto/services/fechamento.py:961-990`, `app/folha/views.py:198-210`, `app/folha/export.py:824-855,1096-1101,1493-1499`, `app/holerite/models.py:103-125`.
-
-O BACKLOG afirma que FuroDiario alimenta supra_juiz e mapa_divergencia. O código corrente mostra ambos consultando outras fontes. `app/docs/BACKLOG.md:933`, `app/ponto/management/commands/supra_juiz.py:119-126,149-157`, `app/ponto/management/commands/mapa_divergencia.py:55-74,88-114`.
-
-Nenhum caminho financeiro direto identificado. Efeito em produção ou decorrente de ação humana motivada pela cobrança [nao verificado].
-
-_5281 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5283 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
