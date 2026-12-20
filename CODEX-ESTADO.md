@@ -1,7 +1,123 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 09:22** · publicado em **20/12/2026 09:22** (UTC-3)
+> Ultima resposta processada: **20/12/2026 09:23** · publicado em **20/12/2026 09:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 09:23 · sessao d782b47e1b6e · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver o aval ao chat para corrigir o escopo da medida e do corte | onde: app/docs/CORTES.md:864, app/core/management/commands/gerar_diagrama.py:979
+
+## DIVERGÊNCIAS
+
+### 1. O lote de 35 integra o corte literal de Ronald
+
+O corte da P1 determina expressamente: “1o lote = as 35 fatias que a leitura contou (34 fichas de dinheiro e a HL31), uma pergunta por vez (P4).” Portanto, emendar somente o ADR deixaria uma contradição com o corte registrado. A descrição pela etiqueta “toca dinheiro” também é inexata, pois HL31 está fora do subtotal financeiro. (`app/docs/CORTES.md:864`, anexo x_3, §3.)
+
+Ronald pode substituir essa determinação por novo aval literal, conforme a L-117. (`app/docs/LEIS.md:140`.)
+
+**Frase corretiva**
+
+> Substitui expressamente o item do primeiro lote do PIRAMIDE-P1-OPCAO-B-1912-1945, refletindo a substituição na consequência do ADR 0004. O lote anterior de 34 fichas financeiras e HL31 passa a abranger todas as violações comprovadas da matriz.
+
+### 2. A guarda P3 não mede exaustivamente as violações das quatro camadas
+
+A cobertura efetiva da guarda é a seguinte.
+
+| Objeto | O que enxerga | Prova |
+|---|---|---|
+| Arestas | Dependências entre autoridades registradas, inclusive através de auxiliares, composições ausentes ou decorativas e a proibição 1→2. | `gerar_diagrama.py:935-953,971-1012` |
+| Ciclos | Ciclos no grafo das autoridades registradas. | `gerar_diagrama.py:1015-1028` |
+| Recálculo | Dois padrões específicos, FE05 e HL31. | `gerar_diagrama.py:1031-1089` |
+| Templates | Referências incertas a símbolos registrados e o padrão específico de FE05. | `gerar_diagrama.py:836-845,1073-1078` |
+| Respondedor sem chamador | Autoridades inscritas sem leitura demonstrável. | `gerar_diagrama.py:1092-1104` |
+
+Os caminhos da tabela referem-se a `app/core/management/commands/gerar_diagrama.py`.
+
+A guarda deixa escapar:
+
+- Arestas envolvendo fatos crus e consumidores enquanto extremos classificados da matriz. A classificação aceita exclusivamente camadas 1 e 2. (`gerar_diagrama.py:979-986`.)
+- Recálculos diferentes dos dois padrões reconhecidos. (`gerar_diagrama.py:1066-1089`.)
+- Respondedores redundantes desconhecidos do registro. Mesmo o mutante de respondedor novo precisa acrescentar sua referência ao universo examinado. (`app/core/tests/test_piramide_dos_juizes.py:291-299`.)
+
+**Frase corretiva**
+
+> Antes da P4, extrair em somente leitura os achados da guarda P3 pousada e complementar o censo com a conferência das perguntas e dos consumidores que ela não cobre, pelo código e pelo inventário da P0/P2. Publicar os totais comprovados e as lacunas [nao verificado], sem alterar os selos.
+
+### 3. A camada do registro JUIZES é insuficiente para ordenar o lote
+
+`JUIZES` registra família, pergunta e referência da autoridade. As camadas estão em uma estrutura auxiliar que admite apenas 1 e 2. Há ainda duas perguntas expressamente não classificadas. (`app/core/juizes.py:7-8,1520-1643`.)
+
+Das 35 fichas, FE05 e HL31 possuem detectores nominais próprios, mas suas autoridades aparecem no passivo de recálculo, fora da classificação de camadas de `JUIZES`. (`app/core/juizes.py:2002-2009`, `gerar_diagrama.py:1031-1032`.)
+
+**Há risco demonstrável de exclusão silenciosa.** NE2, por exemplo, tem o cálculo do limite da âncora repetido na tela e na autoridade. Esse padrão não pertence aos dois detectores da P3. (`app/escala/models.py:1111-1113`, `app/escala/services/fase_na_tela.py:23-25`, `gerar_diagrama.py:1066-1089`, anexo x_3, ficha NE2.)
+
+**Frase corretiva**
+
+> A camada será obtida do registro quando disponível e demonstrada pelo código e pela ficha da P0/P2 nos demais casos. Toda ficha anterior será reconciliada com a nova lista, com motivo comprovado para sua permanência ou saída.
+
+### 4. A ordem por camada precisa definir a atribuição das violações
+
+A matriz estabelece que a linha lê a coluna. O aval omite qual extremo determina a posição da violação na fila. (`app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:26-35`, anexo x_1.)
+
+Isso altera concretamente a ordem:
+
+- A aresta `cobranca_orfa` → `periodos_do_dia` pode ser atribuída à camada 1 ou 2. (`app/core/juizes.py:1580,1627,2016-2022`.)
+- FE05 pode ser atribuída à autoridade C2 ou ao consumidor C3. (Anexo x_3, ficha FE05.)
+
+**Frase corretiva**
+
+> Ordenar pela camada da pergunta a corrigir. Para arestas proibidas, usar a camada da origem leitora, registrando também o destino. Para recálculos, usar a camada da pergunta cuja resposta foi duplicada. Agrupar os sítios por pergunta, uma migração por vez.
+
+### 5. O PRONTO exige uma medida que a guarda atual não entrega
+
+É possível extrair os achados existentes com uma leitura dos retornos da guarda, preservando os selos. Contudo, essa leitura não preenche a cobertura ausente nem classifica consumidores nas camadas 0 e 3. (`gerar_diagrama.py:971-1012,1066-1089`.)
+
+**Frase corretiva**
+
+> PRONTO: substituição do primeiro lote registrada no corte e no ADR, censo de leitura concluído com universo e cobertura demonstrados, totais por camada no RELATO e lista nominal ordenada da P4. Lacunas de cobertura permanecem explícitas e impedem declarar a medida completa. A P4 continua fechada até esse marco.
+
+## NOTAS
+
+### 1. Conferência das referências
+
+| Referência | Resultado |
+|---|---|
+| ADR:61 | Confere. Primeiro lote de 35 fichas. |
+| ADR:64 | Confere. O `[nao verificado]` refere-se ao total de violações por camada **fora do lote** e ao impacto em minutos ou reais. |
+| RELATO:475 | O conteúdo existe, conforme anexo x_2 e `app/docs/RELATO.md:431` da cópia. |
+| Corte da P1 | Opção B confirmada em `app/docs/CORTES.md:863-868`. |
+| Estado da P3 | JP3 construída em cópia, conforme anexo x_2, RELATO:1186-1194. Pouso [nao verificado]. | [nao verificado]
+| Atalho v11.2, autorizado às 00:39 | [nao verificado]. |
+
+As referências ao ADR pertencem a `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md`.
+
+### 2. Guarda verde não significa passivo zero [nao verificado]
+
+O verde exige igualdade entre os achados atuais e o passivo nominal. A diferença deve ser zero nas duas direções. (`app/core/tests/test_piramide_dos_juizes.py:51-84`, `gerar_diagrama.py:1107-1113`.)
+
+No hash, o passivo declarado contém:
+
+| Categoria | Quantidade |
+|---|---:|
+| Aresta proibida 1→2 | 1 |
+| Recálculos | 2 |
+| Ciclos | 0 |
+| Autoridade sem chamador demonstrável | 1 |
+| Incerteza nominal | 1 |
+
+Fonte: `app/core/juizes.py:2002-2031`.
+
+Essas categorias representam unidades diferentes. A confirmação semântica da aresta estática ainda exige considerar seu percurso condicionado, indicado na própria justificativa do passivo. (`app/core/juizes.py:2016-2022`.)
+
+Assim, a P4 pode receber violações existentes mesmo com a P3 verde. FE05 e HL31 são dois exemplos comprovados no código da cópia. (`app/templates/ferias/saldo.html:46`, `app/ferias/models.py:233-234`, `app/holerite/views.py:397-413,1079`.)
+
+### 3. Compatibilidade com as leis e o rito
+
+O novo critério de prioridade é compatível com a autoridade única, a camada aberta, a migração da base para cima e a autonomia de encaixe técnico. (`app/docs/LEIS.md:60,139-140`, `app/docs/PROMPTS.md:3602`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.)
+
+O registro e o censo de leitura podem ser realizados antes da abertura da P4, respeitando os atos que exigem `!`, a passagem pela prova da etapa anterior e o dossiê antes do construtor. (`CLAUDE.md:190-192`, `.claude/skills/paradas-e-avais/SKILL.md:47-59`, `.claude/skills/fila-e-dossie/SKILL.md:32-35`.)
+
+**Total exaustivo por camada e impacto em produção permanecem [nao verificado].**
 
 ## 20/12 09:22 · sessao 9c61d2635595 · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
 
@@ -1729,74 +1845,4 @@ Testes dos contraexemplos e incidência em produção [nao verificado]. Nenhum a
 
 Os quatro hospedeiros convergem no mesmo partial, portanto as correções locais de B4 e B6 atendem aos quatro caminhos de abertura. Resultado no navegador após correção [nao verificado]. (`app/templates/core/dashboard2.html:13-26`, `app/templates/core/painel_operacional.html:139`, `app/templates/chamados/painel_gestao.html:17`, `app/templates/colaboradores/vincular.html:27`, `app/templates/colaboradores/partials/botao_painel_situacional.html:29-41`).
 
-## 20/12 08:14 · sessao d4422bb8b5dc · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | bloqueia 0 | proximo: Code executar RED-CERTO, mutantes e inteira, seguido de opus APROVA-DIFF | onde: app/ponto/tests/test_intervalo_regressoes_f21.py:25
-
-## Entrega f21
-
-Construídos os sete reparos, os sete REDs e os três controles solicitados. A certificação ORM está [nao verificado].
-
-### Decisões
-
-| Decisão | Cura e retirada | Contraexemplo adicional |
-|---|---|---|
-| D1 — B1 | Déficit consumido antes da bifurcação da folga. Retirada a segunda conta pelo vão agregado. `app/ponto/calculador/regras.py:815` | Folga de 240 minutos, sem indenização, conferida por leitura do controle existente. `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:316` |
-| D2 — B2/B6 | Consumo das faixas de HE publicadas, inclusive zero e subconjuntos noturnos. Retirada a derivação diária dos períodos julgados. `app/ponto/calculador/alimentacao.py:720`, `regras.py:905`, `periodo.py:821,891` | Controle com HE240, repartida em 120/120, incluindo 30 minutos noturnos em cada faixa. `app/ponto/tests/test_intervalo_regressoes_f21.py:88` |
-| D3 — B3 | Identidade escalar integral, motivo e luz consumidos pelo vigia, nota, reconhecimento de marcos inexistentes e relatório da frota. `app/ponto/services/lastro.py:64,86,111,275,452`, `app/relatorios/dia_da_frota.py:24` | Troca efetiva para pausa fixa após conferir as testemunhas divergentes. `app/ponto/tests/test_intervalo_regressoes_f21.py:199` |
-| D4 — B4 | Guarda compartilhada da ata ordinária entregue no horizonte v6, consultando entrega e fato novo. Aplicada também no ramo sem adesão. `app/ponto/services/cartorio.py:1432,1529,1698` | Estoque aberto relavra e estabiliza na segunda passada. `app/ponto/tests/test_intervalo_regressoes_f21.py:243` |
-| D5 — B5 | Publicação escalar condicionada à versão da regra do dia. Retirada a autorização pelo horizonte de emissão. `app/ponto/services/cartorio.py:1731` | Estoque com versão vigente e impressão igual, mas ata incompleta, conferido por leitura do selo f20. `app/ponto/tests/test_intervalo_regressoes_f20.py:357` |
-| D6 — B7 | Exclusão do período bloqueado antes do consumo da decisão financeira anterior, conservando a pendência. `app/ponto/calculador/alimentacao.py:45,127,612`, `periodo.py:633` | Janela ativa sem bloqueio conserva T60 e HE60. `app/ponto/tests/test_intervalo_regressoes_f21.py:144` |
-| D7 | Cura nos consumidores, preservando o escritor da HE por período. `app/ponto/motor_calculo_v2.py:2195,3891` | A10 sem autoridade cadastral conserva a convenção de HE zero. `app/ponto/calculador/alimentacao.py:59`, `app/ponto/tests/test_o280_bateria_da_lei.py:3970` |
-| D8 | Composição medida em memória com identidades e ordem iguais ao registro. `app/core/tests/test_medida_turno_do_par.py:534,565,593,662` | Conferidas também as contagens de ocorrências e a classificação informativa. |
-
-### Quem mais lê
-
-- **D1/D2/D6:** fechamento, DIFF e lavratura do DiaPago. `app/ponto/services/fechamento.py:1517`, `app/ponto/management/commands/diff_calculador.py:466,482,578`, `app/ponto/services/dia_pago.py:361`. O relato do bloqueio permanece disponível ao espelho em `app/ponto/services/espelho.py:448`.
-- **D3:** concordância da resposta, fábrica de perguntas e reconciliação pelo cartório. `app/chamados/juizes.py:1069,1560`, `app/chamados/services/disputa_emissao.py:833`, `app/ponto/services/cartorio.py:1933,1948`.
-- **D4/D5:** processamento ordinário e julgamento unitário do cartório, pelo mesmo corpo. `app/ponto/management/commands/processar_cartorio.py:69`, `app/ponto/services/cartorio.py:1013,2485`.
-
-### REDs e mutantes para o Code
-
-Todos os seletores abaixo pertencem a `app/ponto/tests/test_intervalo_regressoes_f21.py`. Os resultados são os gabaritos das asserções, com execução [nao verificado].
-
-| Caso | Linha | Gabarito | Mutante a aplicar |
-|---|---:|---|---|
-| B1 | 25 | T510, I60, HE100 450, HE noturna 420, N480 | Restaurar o déficit calculado pelo vão agregado no ramo FT. |
-| B2 | 80 | P660, T750, I60, HE0, N0 | Ignorar a HE publicada em `do_dia` e, em mutação independente, restaurar a redistribuição diária em `reler`. | [nao verificado]
-| B3 | 160 | Duas identidades, testemunhas 12:40/13:40, T480, perguntas divergentes vivas | Restaurar a exclusão por `hora=None`. Mutar também, separadamente, o leitor de inexistência, a nota e o rótulo da frota. |
-| B4 | 232 | Fotografia entregue integralmente idêntica | Restaurar a guarda limitada às identidades especiais. |
-| B5 | 254 | Versão 4, fato novo e nenhuma identidade escalar nova | Restaurar `emissao_no_horizonte(...) or toque` na publicação escalar. |
-| B6 | 123 | P0, T60, I0, HE60, N0 | Restaurar o veto de HE pelo previsto zero nos leitores. |
-| B7 | 130 | T0, I0, HE0, N0, pendência60 | Reintroduzir a decisão anterior ao bloqueio na alimentação ou na releitura. |
-
-Mutantes dos controles:
-
-- **D2, linha 88:** zerar indiscriminadamente a HE publicada. [nao verificado]
-- **D4, linha 243:** aplicar a proteção de entrega também ao estoque aberto.
-- **D6, linha 144:** excluir períodos com janela ativa independentemente do bloqueio publicado. [nao verificado]
-
-### Validação local
-
-- `py_compile` concluído para os sete arquivos alterados e para a catraca, com a gravação de bytecode interceptada.
-- Medida em memória de `app/core/tests/test_medida_turno_do_par.py:522,534,565,593,662`:
-
-```text
-pareadores: 8
-derivacoes_de_dia: 46
-composicao: 97 itens
-identidades e ordem: iguais ao registro
-REGISTRO, CONTAGENS_REGISTRADAS e CLASSIFICAR: iguais
-```
-
-O arquivo da catraca foi preservado conforme D8. `app/core/tests/test_medida_turno_do_par.py:141`
-
-### Limites pendentes
-
-- Valor histórico efetivamente gravado de B5 [nao verificado].
-- Lei que imponha HE0 ao cadastro vigente de B6 [nao verificado]. O selo exige os 60 minutos publicados pelo escritor. `app/ponto/tests/test_intervalo_regressoes_f21.py:123`
-- Suíte ORM, motivo individual dos REDs, morte dos mutantes, DIFF 10/11/12 e preservações financeiras em execução [nao verificado]. [nao verificado]
-
-A certificação cabe ao Code e ao opus verificador.
-
-_5542 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5543 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
