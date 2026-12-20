@@ -1,7 +1,284 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 23:44** · publicado em **19/12/2026 23:44** (UTC-3)
+> Ultima resposta processada: **19/12/2026 23:47** · publicado em **19/12/2026 23:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 23:47 · sessao 6de87c9cc425 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code conferir RED-CERTO, mutantes e DIFF por empresa e competencia | onde: app/ponto/portas/celula.py:169
+
+**O50-CELULA-APOS-DESLIGAMENTO c7 construída.** Base conferida em `3834e5757d30f7898ecd6f0ab33dfdc7af25f1fa`.
+
+O achado é de evidência. Os patches anteriores M1–M16 não estavam disponíveis para conferir sua aplicabilidade.
+
+## Entrega por decisão
+
+| Decisão | Implementação |
+|---|---|
+| D1 | Nascimento pela batida apurável atribuída ao dia pelo juiz existente, com alimentação em lote. O comando inclui desligados sem vínculo elegível. `app/ponto/portas/celula.py:150`, `:169`, `:341`, `app/ponto/management/commands/gerar_celulas.py:360` |
+| D2 | Célula com `trabalha=False`, DNA sem vínculo e sem marcos. Guarda da competência lavrada e preparo sob trava. `app/ponto/portas/celula.py:337`, `:349`, `:1526`, `:1594` |
+| D3 | Dia posterior sem célula responde falso em `eh_dia_trabalho`, sem marcos em `marcos_do_dia` e zero em minutos previstos. Grade e fechamento consomem essas autoridades. `app/escala/models.py:1243`, `:1283`, `app/escala/utils.py:1695`, `:2405`, `app/ponto/services/fechamento.py:966` |
+| D4 | Guarda do passivo antecede inclusive o ramo que corrigia células além da vigência. `app/ponto/portas/celula.py:341` |
+| D5 | Preservados os vetos de cobrança e a classe T4.2. O leitor transporta o realizado lavrado da classe DP. `app/ponto/services/cartorio.py:2076`, `:2141`, `app/chamados/services/fabrica_da_celula.py:112`, `app/escala/services/leitor_celula.py:521` |
+| D6 | C14 alcança também o desligado com vínculo e competências anteriores ou entregues. Reutilização da pauta O143, inclusive deduplicação e prazo. `app/escala/services/previsto_cego.py:139`, `:159`, `app/escala/services/cadastro_realidade.py:1353`, `app/chamados/services/fabrica_da_celula.py:326`, `:394`, `app/escala/management/commands/lavrar_previsto_cego.py:81` |
+| D7 | A asserção da O143 passa de somente o controle para controle e desligado com batida posterior à demissão efetivada, pelo item 4 do aval. `app/escala/tests/test_o143_batida_sem_vinculo.py:220` |
+| D8 | O diff observado contém exclusivamente arquivos autorizados no brief. |
+
+## Casos e RED esperado
+
+Abreviações nesta tabela:
+
+- **P** corresponde a `app/ponto/tests/test_o50_celula_apos_desligamento.py`.
+- **E** corresponde a `app/escala/tests/test_o143_batida_sem_vinculo.py`.
+
+| Caso | Teste | Motivo esperado do RED e mutante | [nao verificado]
+|---|---|---|
+| 1 | P:96 | Célula excepcional ausente ou com trabalho previsto. M17, M18 |
+| 2 | P:117 | Dia sem vínculo fica sem célula. M17, M29 |
+| 3 | P:136 | Controle positivo ausente ou nascimento indevido pela saída de madrugada. M17, M23 |
+| 4 | P:151 | Controle positivo ausente ou nascimento pela retratada. M17, M24 |
+| 5 | P:162 | Controle positivo ausente ou nascimento futuro. M17, M25 |
+| 6 | P:171 | Vínculo vivo devolve trabalho e marcos previstos. M19 |
+| 7 | P:187, E:268 | Nascimento indevido em exportada, ausência do controle positivo ou encaminhamento ausente. M17, M22, M26 |
+| 8 | P:206 | Passivo fora da vigência reescrito. M20 |
+| 9 | P:224 | Realizado zerado ou veto da fábrica removido. M21, M30 |
+| 10 | E:239 | C14 ausente, retirada pelo vínculo ou pauta duplicada. M22, M27, M28 |
+| 11 | P:251 | Controle ativo comparado à nova regra do desligado. M17, M18 |
+
+Execução dos REDs e morte dos mutantes **[nao verificado]**, conforme o rito que reserva a certificação ao Code.
+
+## Diff entregue
+
+O diff está na cópia de construção.
+
+```text
+11 files changed, 421 insertions(+), 40 deletions(-)
+```
+
+Sintaxe dos 11 arquivos conferida pelo módulo `py_compile`, com a escrita de bytecode suprimida para respeitar a proibição do wrapper. `git diff --check` passou. [nao verificado]
+
+## Mutantes
+
+Cada patch abaixo foi conferido individualmente com `git apply --check --recount --unidiff-zero` sobre o resultado da construção. As mortes indicadas são expectativas para o Code.
+
+### M17 — D1, suprimir o nascimento excepcional
+
+Cai `test_c7_01_batida_propria_com_vinculo` (P:96).
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -183 +183 @@
+-    return por_colab
++    return {}
+```
+
+### M18 — D2, nascer como trabalho previsto
+
+Cai `test_c7_01_batida_propria_com_vinculo` (P:96).
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -349 +349 @@
+-                    CelulaDia.objects.create(colaborador_id=dono_id, data=d, trabalha=False,
++                    CelulaDia.objects.create(colaborador_id=dono_id, data=d, trabalha=True,
+@@ -1600 +1600 @@
+-                colaborador_id=cid, data=d, trabalha=False, origem='gerada',
++                colaborador_id=cid, data=d, trabalha=True, origem='gerada',
+```
+
+### M19 — D3, restaurar o previsto pelo template vivo
+
+Cai `test_c7_06_previsto_zero_sem_celula_e_sem_batida` (P:171).
+
+```diff
+diff --git a/app/escala/models.py b/app/escala/models.py
+--- a/app/escala/models.py
++++ b/app/escala/models.py
+@@ -1244 +1244 @@
+-        if _dia_apos_desligamento(self.colaborador, data):
++        if False:
+@@ -1284 +1284 @@
+-        if cel is None and _dia_apos_desligamento(self.colaborador, data):
++        if False:
+```
+
+### M20 — D4, permitir reescrita do passivo
+
+Cai `test_c7_08_passivo_fora_da_vigencia_intacto` (P:206).
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -341 +341 @@
+-            if _dia_apos_desligamento(ec.colaborador, d):
++            if _dia_apos_desligamento(ec.colaborador, d) and d not in existentes:
+```
+
+### M21 — D5, apagar o realizado da classe DP
+
+Cai `test_c7_09_sem_cobranca_e_realizado_preservado` (P:224).
+
+```diff
+diff --git a/app/escala/services/leitor_celula.py b/app/escala/services/leitor_celula.py
+--- a/app/escala/services/leitor_celula.py
++++ b/app/escala/services/leitor_celula.py
+@@ -521,2 +520,0 @@
+-            if classe_vinculo == ClasseVinculo.POS_DEMISSAO_DP:
+-                base['minutos_realizados'] = int(ata.get('minutos_realizados') or 0)
+```
+
+### M22 — D6, excluir desligados da O143
+
+Cai `test_c7_10_c14_e_pauta_com_e_sem_vinculo_em_duas_rodadas` (E:239).
+
+```diff
+diff --git a/app/escala/services/previsto_cego.py b/app/escala/services/previsto_cego.py
+--- a/app/escala/services/previsto_cego.py
++++ b/app/escala/services/previsto_cego.py
+@@ -139 +139 @@
+-    desligados = [c for c in colabs if _dia_apos_desligamento(c, hoje)]
++    desligados = []
+```
+
+### M23 — D1, atribuir a batida pelo dia civil
+
+Cai `test_c7_03_saida_noturna_pertence_a_demissao` (P:136).
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -170 +170 @@
+-    from ponto.turnos import dias_das_batidas_identificadas
++    from ponto.turnos import data_local, dias_das_batidas_identificadas
+@@ -180 +180 @@
+-        dia = mapa.get(b.pk)
++        dia = data_local(b.timestamp)
+```
+
+### M24 — D1, admitir batida retratada
+
+Cai `test_c7_04_retratada_nao_faz_nascer` (P:151).
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -151 +151,2 @@
+-    from ponto.turnos import batidas_apuraveis, janela_com_pad
++    from ponto.models import Batida
++    from ponto.turnos import janela_com_pad
+@@ -154,3 +155,3 @@
+-    return batidas_apuraveis(
+-        None, timezone.make_aware(datetime.datetime.combine(lo, datetime.time.min)),
+-        timezone.make_aware(datetime.datetime.combine(min(hoje, hi), datetime.time.max)))
++    return Batida.objects.filter(
++        timestamp__gte=timezone.make_aware(datetime.datetime.combine(lo, datetime.time.min)),
++        timestamp__lte=timezone.make_aware(datetime.datetime.combine(min(hoje, hi), datetime.time.max)))
+@@ -170 +171 @@
+-    from ponto.turnos import dias_das_batidas_identificadas
++    from ponto.turnos import data_local, dias_das_batidas_identificadas
+@@ -180 +181 @@
+-        dia = mapa.get(b.pk)
++        dia = mapa.get(b.pk) or data_local(b.timestamp)
+```
+
+### M25 — D1, admitir nascimento futuro
+
+Cai `test_c7_05_futuro_nao_faz_nascer` (P:162).
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -156 +156 @@
+-        timezone.make_aware(datetime.datetime.combine(min(hoje, hi), datetime.time.max)))
++        timezone.make_aware(datetime.datetime.combine(hi, datetime.time.max)))
+@@ -172 +171,0 @@
+-    fim = min(fim, hoje)
+```
+
+### M26 — D2, apagar a guarda da exportada
+
+Cai `test_c7_07_exportada_nao_ganha_celula` (P:187).
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -343 +343 @@
+-                if any(a <= d <= z for a, z, _m, _a in exp_pos):
++                if False:
+@@ -1597 +1597 @@
+-            if any(a <= d <= z for a, z, _m, _a in exp):
++            if False:
+```
+
+### M27 — D6, deixar o vínculo retirar a C14
+
+Cai `test_c7_10_c14_e_pauta_com_e_sem_vinculo_em_duas_rodadas` (E:239).
+
+```diff
+diff --git a/app/escala/services/cadastro_realidade.py b/app/escala/services/cadastro_realidade.py
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -1338 +1338 @@
+-            pos_demissao = tem_c14 and _dia_apos_desligamento(col[cid], dia)
++            pos_demissao = False
+```
+
+### M28 — D6, retirar a nova pauta da deduplicação
+
+Cai `test_c7_10_c14_e_pauta_com_e_sem_vinculo_em_duas_rodadas` (E:239), na segunda rodada.
+
+```diff
+diff --git a/app/chamados/services/fabrica_da_celula.py b/app/chamados/services/fabrica_da_celula.py
+--- a/app/chamados/services/fabrica_da_celula.py
++++ b/app/chamados/services/fabrica_da_celula.py
+@@ -330 +330 @@
+-                            for texto in (PAUTA_BATIDA_SEM_VINCULO, PAUTA_BATIDA_POS_DEMISSAO))
++                            for texto in (PAUTA_BATIDA_SEM_VINCULO,))
+```
+
+### M29 — D1, retirar do comando quem ficou sem vínculo
+
+Cai `test_c7_02_batida_propria_sem_vinculo` (P:117).
+
+```diff
+diff --git a/app/ponto/management/commands/gerar_celulas.py b/app/ponto/management/commands/gerar_celulas.py
+--- a/app/ponto/management/commands/gerar_celulas.py
++++ b/app/ponto/management/commands/gerar_celulas.py
+@@ -360,3 +359,0 @@
+-            if ini <= hoje:
+-                from ponto.portas.celula import candidatos_pos_desligamento
+-                ids.update(candidatos_pos_desligamento(ini, fim, hoje).values_list('pk', flat=True))
+```
+
+### M30 — D5, retirar o veto da fábrica ao desligado
+
+Cai `test_c7_09_sem_cobranca_e_realizado_preservado` (P:224), na prova do veto sobre o passivo.
+
+```diff
+diff --git a/app/chamados/services/fabrica_da_celula.py b/app/chamados/services/fabrica_da_celula.py
+--- a/app/chamados/services/fabrica_da_celula.py
++++ b/app/chamados/services/fabrica_da_celula.py
+@@ -112 +112 @@
+-    if dia_sem_trabalho(cel) or getattr(colab, 'situacao', '') != 'ativo':
++    if dia_sem_trabalho(cel):
+```
+
+## Pendências de certificação
+
+- **M1–M16** — aplicabilidade individual **[nao verificado]**. Identifiquei os testes M14, M15 e M16 em `app/ponto/tests/test_o50_celula_apos_desligamento.py:951`, `:994`, `:1024`, mas seus patches anteriores não estavam disponíveis.
+- **Code** — RED-CERTO, morte dos mutantes, suíte e preservação do veredito exigido pela O66 **[nao verificado]**. [nao verificado]
+- **DIFF** — impacto do previsto por empresa e competência antes do pouso **[nao verificado]**. [nao verificado]
+
+Nenhuma suíte executada. Construção e testes entregues na cópia autorizada. [nao verificado]
 
 ## 19/12 23:44 · sessao 70a4a09169ac · PISTA-PESO · verificador · origem=Code
 
@@ -2357,80 +2634,4 @@ index 050081dda..4efc09b78 100644
 
 [truncado em 20000 de 23474 caracteres]
 
-## 19/12 22:52 · sessao 1b1e11e4f29a · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: delimitar o IMPACTO no x_1 antes do aval | onde: app/docs/CORTES.md:736
-
-**As três divergências da x_6 foram resolvidas.** O vermelho restante está no alcance atribuído à medição.
-
-## DIVERGÊNCIA
-
-### 1. IMPACTO mistura o universo da opção (b) com o alcance da obra corrigida
-
-Os 25 dias de uma pessoa correspondem ao recorte da opção (b) reportado no x_3. O item 2 agora abrange também dias sem batida e sem célula, nos quais o previsto aritmético pode ser positivo. A sonda não fornece o impacto dessa mudança em minutos por competência. (app/escala/utils.py:2421-2436; app/docs/CORTES.md:736)
-
-O x_3 também reporta quatro dias com batida sem vínculo antes da competência corrente e um nela. Sua inclusão no universo do item 1 permanece [nao verificado].
-
-**Texto corrigido mínimo**
-
-> IMPACTO DA OPÇÃO (b), no recorte medido pela sonda_c4: 1 colab, 25 dias antes da competência corrente e 0 nela, todos já com célula. Impacto do item 2 em colabs e minutos por competência e alcance dos casos sem vínculo: [nao verificado].
-
-## NOTAS
-
-### 1. Conferência das três divergências anteriores
-
-| Divergência da x_6 | Resultado |
-|---|---|
-| Previsto já seria zero | **Resolvida.** O item 2 reconhece corretamente que zerá-lo é trabalho da obra. `app/escala/utils.py:2421-2436` |
-| Supressão indevida do furo da O66 | **Resolvida.** O item 3 preserva expressamente o julgamento do passivo. `app/chamados/tests/test_o66_classe_c_memoria.py:279-304` |
-| Encaminhamento ao DP já garantido | **Resolvida.** O item 4 estabelece essa garantia como entrega da obra. `app/escala/services/previsto_cego.py:138-156` |
-
-### 2. Compatibilidade com leis, cortes e zonas invioláveis
-
-**Confere.** A opção (b) exige o aval literal de Ronald para o nascimento excepcional. O previsto da célula nova pode permanecer independente do realizado, conforme a LEI-AKITA 13. (CLAUDE.md:39-43; app/docs/LEIS.md:140)
-
-O dia da batida está corretamente definido pelo juiz existente, incluindo a cauda noturna e a marca órfã. (app/ponto/turnos.py:3027-3032; app/docs/LEIS.md:119)
-
-Continuam aplicáveis:
-
-- Preservação das células editadas e exportadas, retirada com trilha e `!` próprio para o passivo. (app/docs/CORTES.md:610-611; app/docs/PROMPTS.md:3959)
-- Proibição de alterar vínculo ou demissão automaticamente. O cadastro errado pertence ao DP. (app/docs/PROMPTS.md:3551)
-- Certificação pela regra e medição do impacto financeiro conforme DINHEIRO 1. (CLAUDE.md:39-45; .claude/skills/dinheiro-e-exportacao/SKILL.md:20-28)
-
-### 3. Item 2 cabe na obra sem tocar o motor?
-
-**Sim.**
-
-O motor consulta `minutos_previstos_do_dia` e aceita expressamente zero como resposta do juiz. (app/ponto/motor_calculo_v2.py:1411-1425,1445-1449)
-
-A cura precisa alcançar a autoridade da escala também no dia sem célula. A grade e o fechamento consultam `eh_dia_trabalho` diretamente. Alterar somente o retorno de `minutos_previstos_do_dia` seria insuficiente. (app/escala/models.py:1235-1243; app/escala/utils.py:1746-1787; app/ponto/services/fechamento.py:965-970)
-
-### 4. Itens 2 e 3 são compatíveis para o passivo da O66?
-
-**Sim, pela ressalva explícita do passivo no item 2.**
-
-Essa ressalva precisa preservar os insumos do julgamento existente. O teste da O66 utiliza célula de trabalho com 480 minutos previstos e exige `furo` e `FURO_PARCIAL`. Zerar indiscriminadamente o previsto desse julgamento pode mudar o veredito. (app/chamados/tests/test_o66_classe_c_memoria.py:134-154,296-304; app/ponto/supra_juiz.py:462-501)
-
-O furo lavrado pode coexistir com a ausência de cobrança ao colaborador, pois o cartório exclui desligados dos portões de emissão. (app/ponto/services/cartorio.py:2075-2076,2141)
-
-### 5. Item 4 cabe na porta existente?
-
-**Sim, sem mecanismo novo de pauta.**
-
-O caminho existente é:
-
-`medir_batida_sem_vinculo` → `_encaminhar_ao_dp` → `pauta_cadastro_sem_turno` → `pautas.services.escrever`.
-
-(app/escala/services/previsto_cego.py:170-176; app/escala/management/commands/lavrar_previsto_cego.py:60-86; app/chamados/services/fabrica_da_celula.py:370-396; app/pautas/services.py:176-212)
-
-A construção precisa tratar três condições dessa porta:
-
-- A seleção exclui desligados, dias cobertos por vínculo e competências entregues ou trancadas. (app/escala/services/previsto_cego.py:126-156)
-- O texto atual da pauta afirma ausência de vínculo. A lista C14 também retira casos quando encontra cobertura. Ambos precisam representar corretamente o fato pós-demissão. (app/chamados/services/fabrica_da_celula.py:308-310; app/escala/services/cadastro_realidade.py:1342-1343)
-- A entrega possui deduplicação por colaborador, inclusive para pauta anteriormente encerrada. Essa autoridade deve ser respeitada. (app/chamados/services/fabrica_da_celula.py:333-352)
-
-**Nota sobre a c4:** as duas portas ainda vetam o nascimento pós-desligamento. A próxima volta precisa incorporar a opção (b) preservando a releitura sob trava introduzida na c4. (app/ponto/portas/celula.py:291-292,364-370,1476,1503-1509; x_5)
-
-Execução dos testes, identificação independente do hash, implementação da sonda e impacto financeiro efetivo [nao verificado]. [nao verificado]
-
-_5312 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5313 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
