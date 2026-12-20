@@ -1,7 +1,97 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 11:06** · publicado em **20/12/2026 11:06** (UTC-3)
+> Ultima resposta processada: **20/12/2026 11:08** · publicado em **20/12/2026 11:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 11:08 · sessao 60cc209fb01d · BO-ROTULO-FILA-DO-LAUDO-J1 · construtor · origem=Code
+
+RESUMO: achado 10 | proximo: Code conferir RED-CERTO e os 10 selos externos | onde: app/folha/retrato_folha.py:581
+
+## Entrega
+
+Cura construída nos três arquivos autorizados. O rótulo diário passa a ler diretamente a publicação de `tarefas_retencao`, independentemente do aviso cadastral. (`app/folha/retrato_folha.py:581`)
+
+### Decisões
+
+| Decisão | Evidência |
+|---|---|
+| D1 | Removida a dependência do aviso cadastral nos dois formatadores. `retrato_folha.py:581` e `:602` |
+| D2 | Guarda de existência de publicação datada. `retrato_folha.py:606` |
+| D3 | Contagem exibida somente com mais de um dono. `retrato_folha.py:626` |
+| D4 | Guarda recebe o estado já respondido pelo leitor. `retrato_folha.py:604`, `:663` e `:1190` |
+| D5 | Dono publicado, portão de acesso e deduplicação. `retrato_folha.py:1108`, `:1123` e `:1200` | [nao verificado]
+| D6 | Diff concentrado nos formatadores e testes. `retrato_folha.py:581` | [nao verificado]
+| D7 | Dez testes externos com expectativas conflitantes identificados abaixo. | [nao verificado]
+| D8 | Cinco testes novos com datas fixas. `test_dono_cadastral_do_dia.py:404`, `:428`, `:441` e `test_retrato_folha_quadros.py:114`, `:146` | [nao verificado]
+
+Os escritores de linhas que entram na folha e de rescisão não publicam registros datados nesses caminhos. (`app/chamados/services/tarefa_do_dia.py:1230`, `app/folha/export.py:984`)
+
+Hoje pode carregar publicação diária sem porta. A guarda recebe o estado determinado por `dono_da_linha`. (`app/folha/retrato_folha.py:511`, `:604`)
+
+Resumo, PDF e raio-X compartilham `desenho_do_led`. A gaveta lê os mesmos formatadores. (`app/folha/views_retrato.py:287`, `:444`, `:536`, `app/colaboradores/views.py:1088`)
+
+## RED-CERTO
+
+Falhas esperadas na base, por leitura. **Execução e certificação pendentes do Code.**
+
+| Teste novo | Motivo esperado do RED | [nao verificado]
+|---|---|
+| `test_dois_donos_publicados_sem_aviso_chegam_ao_resumo_e_a_gaveta` — `test_dono_cadastral_do_dia.py:404` | Rótulo agregado omite um dos donos. |
+| `test_dia_do_colab_sem_aviso_preserva_dono_unico_e_nomeia_a_acao` — `test_dono_cadastral_do_dia.py:428` | O destrava fica com a frase agregada. |
+| `test_dia_publicado_sem_aviso_preserva_dono_quando_porta_negada` — `test_dono_cadastral_do_dia.py:441` | Falta o rótulo datado com dono, ação e negativa. |
+| `test_publicacao_datada_distinge_donos_mas_foto_legada_conserva_o_agregado` — `test_retrato_folha_quadros.py:114` | A união com publicação diária conserva apenas o dono agregado. |
+| `test_hoje_nomeia_o_dia_sem_duplicar_estado_e_conserva_os_rotulos_dos_baldes` — `test_retrato_folha_quadros.py:146` | O destrava de Hoje omite a publicação datada. |
+
+### Mutantes propostos
+
+Todos pendentes de execução.
+
+| Troca literal em `app/folha/retrato_folha.py` | Teste que deve matar |
+|---|---|
+| Em `:585`, reinserir `if not avisos_cadastrais_da_linha(linha): return {}`, com o import correspondente. | `test_dono_cadastral_do_dia.py:428`, `:441` e `test_retrato_folha_quadros.py:146` |
+| Em `:606`, trocar a condição `not any(r.get('data') for r in linha.get('tarefas_retencao') or ())` por `not avisos_cadastrais_da_linha(linha)`, com o import correspondente. | `test_dono_cadastral_do_dia.py:404`, `test_retrato_folha_quadros.py:114` |
+| Em `:606`, apagar a guarda inteira e seu `return rotulo`. | `test_retrato_folha_quadros.py:114` |
+| Em `:626`, trocar `if len(por_dono) > 1:` por `if por_dono:`. | `test_dono_cadastral_do_dia.py:428` |
+| Em `:1123`, trocar `dict.fromkeys(filter(None, (texto, dia['rotulo'])))` por `filter(None, (texto, dia['rotulo']))`. | `test_retrato_folha_quadros.py:146` |
+| Em `:1200`, apagar `partes.append('Sem acesso à tela da ação')`. | `test_dono_cadastral_do_dia.py:441` |
+
+## Censo de testes existentes [nao verificado]
+
+### Expectativas conflitantes fora dos arquivos autorizados
+
+Dez testes identificados por leitura. Vermelho efetivo [nao verificado]. [nao verificado]
+
+| Arquivo em `app/folha/tests/` | Expectativa afetada |
+|---|---|
+| `test_retrato_porta_pelo_motivo.py:294` | Destrava agregado do cartão. |
+| `test_retrato_porta_pelo_motivo.py:313` | Destrava agregado dos vínculos. |
+| `test_retrato_porta_pelo_motivo.py:316` | Destrava agregado do editor. |
+| `test_retrato_porta_pelo_motivo.py:344` | União dos textos agregados do calendário e cartão. |
+| `test_retrato_porta_pelo_motivo.py:411` | Destrava agregado da ausência. |
+| `test_retrato_porta_pelo_motivo.py:439` | Dono somente `Admin` em linha mista com dia sem leitura. |
+| `test_os6_botao_do_dia_c3.py:85` | Estado diário sem verbo, sem o proprietário publicado. | [nao verificado]
+| `test_os6_botao_do_dia_c3.py:277` | Texto agregado do cartão e calendário. |
+| `test_os6_botao_do_dia_c5.py:66` | Ausência do texto da ação publicada quando falta oferta vigente. | [nao verificado]
+| `test_haiku_fora_da_folha.py:604` | Frases agregadas dos fios, incluindo as expectativas em `:615`, `:619` e `:642` do mesmo teste. | [nao verificado]
+
+### Expectativas compatíveis identificadas
+
+- Aviso cadastral, dono único, usuários com diferentes permissões e foto unida — `test_dono_cadastral_do_dia.py:219`, `:305`, `:337`, `:391`, `:464`, `:501`, `:840`, `:1058`, `:1079`, `:1104`, `:1146`.
+- Avisos datados preservados na gaveta — `test_bo_deise_destrava.py:95`, `:145`.
+- Preservação da mensagem de acesso à Central — `test_os6_botao_do_dia_c2.py:352`.
+- Ausência do rótulo indevido do cartão na retenção por ausência — `test_retrato_porta_pelo_motivo.py:236`.
+
+Os testes de texto agregado com fotos legadas foram conferidos em `test_retrato_folha_drawer.py:215`, `test_retrato_folha_dono_sao_tres.py:94` e `test_os6_botao_do_dia_c6.py:123`. [nao verificado]
+
+Nenhuma expectativa de teste existente foi alterada. [nao verificado]
+
+## Verificação
+
+- Sintaxe dos três arquivos aprovada com `compile()` em memória e `PYTHONDONTWRITEBYTECODE=1`.
+- `git diff --check` aprovado.
+- Suite, RED e mutantes [nao verificado], conforme o brief. [nao verificado]
+
+A certificação permanece com o Code e o opus verificador.
 
 ## 20/12 11:06 · sessao 1535e4a99460 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1202,14 +1292,4 @@ RESUMO: vermelho | proximo: corrigir E1 sombra e comando, completar os REDs e re
 
 Execução dos REDs e incidência em produção [nao verificado]. Nenhum arquivo foi escrito.
 
-## 20/12 10:00 · sessao 320a79531db1 · - · - · origem=Ronald (tmux)
-
-**E3 — Sim, verde no desenho.** O recibo deve carregar exclusivamente o ID da própria tentativa. Em qualquer falha da abertura, inclusive pipe, fork ou publicação de `rodando`, remover o ID herdado. B escreve sem ID e permanece DESCOBERTO mesmo depois do fechamento de A. `bin/registro_job.py:438-445,466-474,485-487,503-507`.
-
-**Leitores — Não.** Os leitores encontrados aceitam o sufixo ` job=<id>`. A ACORDA lê o primeiro token, o juiz extrai o RC numérico e `rito` reutiliza esse extrator. `bin/acorda.py:82-83`, `bin/rc_sem_colher.py:219-222,313-315`, `bin/rito.py:41-47`.
-
-Os modelos de lançadores da sessão ainda usam a linha antiga. Sua adaptação no pouso está prevista pelo desenho, execução [nao verificado]. `app/docs/MODO-CHAT-CODEX.md:24-30,43-49`.
-
-**RED — Sim, resta lacuna.** Cobrar também recibo que nomeia registro aberto ou ilegível, ambos INDETERMINADO, e assegurar que B herda o ID de A antes de provocar falha de abertura. `bin/registro_job.py:224-239,438-445,485-507,533-537,629-636`.
-
-_5586 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5587 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
