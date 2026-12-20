@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 20:00** · publicado em **20/12/2026 20:00** (UTC-3)
+> Ultima resposta processada: **20/12/2026 20:01** · publicado em **20/12/2026 20:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 20:01 · sessao e4844b22076d · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:335
+
+### D1 — Cura entregue
+
+O segundo callback registra a trava da Empresa, necessária para B1 da m8. Sua permanência na fila permite verificar a posse da trava durante a transação (`app/folha/export.py:582-627`).
+
+O selo agora exige exatamente dois callbacks, confere o sentinela e a identidade da Empresa, executa ambos e preserva o teto de quatro consultas (`app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:335-342`).
+
+### D2 — RED e mutantes
+
+Sítios reconstruídos pelo diff da m8 e pelos testes que mataram os mutantes em x_3. Os patches individuais originais estão [nao verificado]. [nao verificado]
+
+| Mutante | Sítio correspondente | Encostado |
+|---|---|---|
+| M1 | `app/ponto/portas/celula.py:280-289` — trava na regeneração composta | Não |
+| M2 | `app/ponto/portas/celula.py:734-736` — edição | Não |
+| M3 | `app/ponto/portas/celula.py:285-289` — regeneração autônoma | Não |
+| M4 | `app/ponto/portas/celula.py:1387-1389` — reversão | Não |
+| M5–M7 | `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:152-199` e `app/escala/services/cadastro_realidade.py:652,1121` — cabeça, deduplicação e C11. Associação individual [nao verificado]. | Não |
+| M8 | `app/holerite/management/commands/processar_lote_holerite.py:139-147` — publicação | Não |
+
+Os sete testes T8 permanecem intactos (`app/folha/tests/test_consumidores_competencia_paga.py:607-1225`). Nova execução dos mutantes [nao verificado].
+
+**RED esperado do selo ajustado:** na m7d, uma entrada na fila provoca falha na igualdade com dois (`app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:335`).
+
+**Mutante para o Code:** substituir por `pass` o registro `conn.on_commit(_TravaDaEntrega(empresa_id))` em `app/folha/export.py:618`. O selo deve falhar por ausência do segundo callback. Execução [nao verificado].
+
+### D3 — Escopo preservado
+
+Único arquivo alterado — `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:324-342`. K9/K10, travas e selo c30 preservados.
+
+`ast.parse` e `git diff --check` passaram. Suite e selos [nao verificado], conforme o brief. A certificação permanece com o Code e o opus verificador. [nao verificado]
 
 ## 20/12 20:00 · sessao 17a224e4802c · O38 · construtor · origem=Code
 
@@ -1793,42 +1828,4 @@ A ausência de sobreposição com `volta_a16c` permanece [nao verificado].
 
 **Conclusão:** a divergência de precedência de x_2 está resolvida pelo V3. A comprovação do desenho da fila, da identificação dos pedidos e da disjunção com a16c pertence ao dossiê técnico antes da construção. `CLAUDE.md:211`.
 
-## 20/12 19:05 · sessao 2fcb0f0b3776 · - · - · origem=Ronald (tmux)
-
-Janela analisada de 19/12 19:05 a 20/12 19:05. O último registro cronológico correspondente no RELATO é de 19/12 19:59 (`app/docs/RELATO.md:1910-1911`).
-
-**Produto, oito obras com passo explicitamente datado dentro da janela.**
-
-| Obra | Passo mais recente registrado em 19/12 | Referência |
-|---|---|---|
-| BO-ROTULO-FILA-DO-VERIF-C6 | Cadeia rc2 largada, 19:16 | RELATO.md:1879 |
-| FOLGA-TRABALHADA-RESOLVE | Recorte ft1, 19:25 | RELATO.md:1893 |
-| BUG-ORFAO-COM-PAR | Volta or1 e sucessora or2, 19:27 | RELATO.md:1883 |
-| COMPETENCIA-PAGA-UM-JUIZ | Volta k3/verif s3 em voo, 19:40 | RELATO.md:1894 |
-| VINCULO-DE-HOJE-FORA-DO-CENSO | Cadeia rf2 em voo, 19:40 | RELATO.md:1895 |
-| DIA-DA-BATIDA-JUIZ-UNICO | Construtor jan1, 19:47 | RELATO.md:1902 |
-| P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO | Construtor mi1, 19:50 | RELATO.md:1904 |
-| O50-CELULA-APOS-DESLIGAMENTO | Construtor c3, 19:57 | RELATO.md:1909 |
-
-**Sete produtos adicionais** constam das cadeias destacadas às 19:49 de 19/12. A hora individual dos passos é [nao verificado].
-
-- INTERVALO-PRE-ASSINALADO-CONTRATO
-- ABONO-LE-O-CATALOGO
-- APP-MENSAGENS-MSG-0
-- A4-PUSH-E-BOTAO-DA-ESPERA [nao verificado]
-- UI-PILULA-HE-CENTRAL-SALDO
-- ROTULO-APLICADA-SEM-BATIDA [nao verificado]
-- REABRIR-QUESTIONARIO-DESTRUTIVO
-
-Todos constam de `app/docs/RELATO.md:1`, com classificação pelo objetivo em `app/docs/BACKLOG.md:2923`, `:2326`, `:2708`, `:3485`, `:2293`, `:2520`, `:3331`, respectivamente.
-
-**Instrumentos.**
-
-- ESMERIL-DA-FABRICA, construtor a13 às 19:08, volta armada (`app/docs/RELATO.md:1876-1880`).
-- PIRAMIDE-DOS-JUIZES, leitura P2 às 19:58 e despacho P3 às 19:59 (`app/docs/RELATO.md:1910-1911`). Ambos pertencem à raia INSTRUMENTO (`app/docs/BACKLOG.md:9`).
-
-MOTOR foi encerrada às 11:54 de 19/12 e incorporada à DIA, antes da janela (`app/docs/BACKLOG.md:2553`, `app/docs/RELATO.md:1568`).
-
-A medida_c15 e os passos de 20/12 continuam [nao verificado].
-
-_5909 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5910 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
