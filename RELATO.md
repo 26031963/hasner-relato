@@ -1484,6 +1484,20 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 14:39 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: laco_ab3 -> Codex sonda (cadastro vigente do tipo falta em producao, so leitura, e comparacao dos laudos); sem construtor ate a decisao
 - 14:40 colhido DIA-DA-BATIDA-JUIZ-UNICO sonda_2012/r.rc (14:39 rc=0): sem medida; parou na auditoria com 2999 erros, porque a porta da celula grava a mesma acao com outro texto (portas/celula.py:1719 e :1734) e a sonda contava essas linhas como erro
 - 14:40 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: sonda_2012b (filtro corrigido, linhas de outra porta contadas a parte) -> Codex sonda, depois da FILA-LIVRE e da bateria de host da cj5
+- 14:41 colhido O38 laco_dz4/r.rc (14:40 rc=0): CONTINUAR; B1 e B2 procedem (contagem por iteracao e aviso repetido, app/chamados/views_cobrar.py:211-244); a volta seguinte corrige a unidade na origem e nas portas irmas, depois da medida de impacto
+- 14:41 DECIDIDO PELA LEI PRINCIPIO 7b e MENOS-E-MAIS: O38 continua | contestavel
+- 14:41 DESPACHO O38: sonda de impacto dos dois bloqueios e da pergunta 25092 -> Codex leitura escreve, a sessao confere e roda
+- 14:41 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO volta_mi4/r.rc (14:40 rc=1): 20972 testes, 1 vermelho (test_saida_noturna_c45_sem_banco.py:253): o teste monta acao_regularizar_disputa com nomes proprios e nao conhece avisar_regularizacao, nascida na mi4 (acoes_disputa.py:164)
+- 14:41 DESPACHO P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO: mi5, o teste passa a conhecer a funcao nova -> Codex construtor, na proxima vaga; o recorte_mi4 segue
+- 14:43 RETOMA-VAGA e retomada pelo HANDOFF recebidas de novo: CLEAR do topo ja RESPONDIDA; vaga 1 = P14 mi5, vaga 2 = REABRIR rq6
+- 14:43 PUXADA P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO -> vaga 1: construtor_mi5, base 1bd0066ef, so o teste sem banco
+- 14:43 colhido Q-VIVAS-LEITORES-SEM-JUIZ construtor_j3/r.rc (14:41 rc=0): bloqueios 1 e 2 do verif_j2 curados; o 3 (consultas em lote) parou na D5, porque carga_da_vida tranca por colaborador e data_evento (carga_pergunta_viva.py:143) e mataria a conversa viva em dia trancado
+- 14:43 DESPACHO Q-VIVAS-LEITORES-SEM-JUIZ: recorte_j3 (RED sobre a main, RED sobre a j2, 16 mutantes), volta_j3 e verif_j3 -> pista e Codex, em cadeia; o verificador julga se o bloqueio 3 segura o pouso e se a tranca da carga e bug proprio
+- 14:44 Q-VIVAS-LEITORES-SEM-JUIZ: recorte_j3 relancado com copias novas; a primeira partida usou o nome das copias da j2, que ainda existiam, e nao rodou caso nenhum; a volta_j3 segue a mesma
+- 14:45 colhido DIA-FILA-ABANDONO-COMPETENCIA laco_ab3/r.rc (14:43 rc=0): CONTINUAR; o cadastro do tipo falta aceita fim indeterminado pela tela, e nesse caso o lote alcancaria competencia entregue; cura = o lote recusa rodar com esse cadastro, sem mexer na tela; das cinco filas, so os selos desta cura seguram o pouso
+- 14:45 PUXADA DIA-FILA-ABANDONO-COMPETENCIA -> vaga 1: construtor_ab4, base 99d8a327b, contrato na secao 5 de laco_ab3/r.md
+- 14:45 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO construtor_mi5/r.rc (14:44 rc=0): so o teste sem banco mudou, com a funcao real e um push cobrado por canal; commit 98a2d95fa na copia
+- 14:45 DESPACHO P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO: recorte_mi5 (RED e 2 mutantes) e volta_mi5 -> pista; verif_mi5 -> Codex, em cadeia, depois do recorte_mi4
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -15907,6 +15921,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 14:43:47 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:dfdbb24c8e (2206 car., na trilha privada)
+
+**20/12 14:42:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f8938768fb (573 car., na trilha privada)
+
+**20/12 14:42:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3abc7e81b1 (292 car., na trilha privada)
 
 **20/12 13:43:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f254599572 (924 car., na trilha privada)
 

@@ -1,7 +1,230 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 14:44** · publicado em **20/12/2026 14:43** (UTC-3)
+> Ultima resposta processada: **20/12/2026 14:44** · publicado em **20/12/2026 14:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 14:44 · sessao 191e54ca8a78 · BUG-ORFAO-COM-PAR · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: RED concorrente pela porta do emissor e pela reavaliacao existente | onde: app/chamados/services/disputa_emissao.py:743
+
+**DECIDIDO PELA LEI L-001, L-002 e L-123: redesenhar a prevenção na origem.** A primeira fatia deve recuperar a autoridade histórica do pareamento e impedir que a emissão aproveite uma denúncia cuja entrada já foi fechada. O bloqueio restante é a garantia concorrente desse resultado, particularmente para perguntas sem célula. `app/docs/LEIS.md:59-60,146`, `app/docs/BACKLOG.md:3448`, `app/ponto/registro_batida.py:222-229`.
+
+A obra permanece justificada pelos 26 colaboradores e 43 perguntas registrados em 17/12. O impacto atualizado está [nao verificado]. `app/docs/BACKLOG.md:3448`.
+
+## 1. MAPA — por onde nasce a cobrança
+
+| Porta | Pareador ou autoridade que consulta hoje | Achado |
+|---|---|---|
+| Detector compartilhado | `batidas_apuraveis` seguido de `parear_turnos` sem alimentação histórica dos marcos. | Fonte direta da divergência geométrica. `app/ponto/utils_turno_orfao.py:19-42` |
+| Detector de anomalias | Consome o helper anterior, aplica bloqueio e justificativa pendente, escolhe entrada e monta contexto com PKs. | Transforma a divergência em `orfao_14h`. `app/chamados/detector_anomalias.py:29-53` |
+| Duas APIs de batida | Consultam o detector antes do registro. Também possuem ramos específicos de S sem E e E precedida de turno aberto, consultando `turno_aberto_de` e o classificador legal. | A premissa pode envelhecer inclusive durante o registro da própria batida da requisição. `app/api/views.py:439-440,608-650,735-760`, `app/api/views_core.py:423-424,597-639,725-749` |
+| Emissor principal | Consome motivos e contexto recebidos, agrega a disputa e chama `gerar_perguntas_disputa`. | Deduplica a identidade, mas o caminho não confirma que o PK denunciado continua aberto. `app/chamados/services/disputa_emissao.py:743-783,358-477` |
+| Emissão pelos demais dias pendentes | `perguntar_entradas_pendentes` recolhe PKs do contexto persistido, obtém o dia pelo juiz e consulta `classificar_falta`. | Uma segunda via de emissão pode aproveitar denúncia anterior. `app/chamados/services/disputa_emissao.py:261-308` |
+| Web de batida | Pareador cru alimentado com os marcos do vínculo de hoje para julgar todo o histórico. | Produz lista de entradas abertas, bloqueio indicativo e chamado `entrada_bloqueada_turno_aberto`. `app/ponto/services/triagem_batida.py:129-204`, `app/ponto/views.py:294-333` |
+| Repasse de chamados órfãos | Mapa de categoria para motivo, classificador do dia e guarda específica de par noturno. | Converte chamados de turno aberto, batida ausente e outras categorias em perguntas. `app/chamados/models.py:4624-4640`, `app/chamados/services/disputa_emissao.py:786-812,850-951` |
+| Fábrica da célula | Motivos da ata e identidade do fato. | Pode emitir legitimamente `orfao_14h` com contexto contendo somente o dia. `app/chamados/services/fabrica_da_celula.py:139-176` |
+| Declaração textual | Instância de marco e motivo, passando pela porta `PerguntaDisputa.abrir`. | Outro produtor legítimo da família MARCO. `app/chamados/services/declaracao_texto.py:45,403,709` |
+
+O ramo web de saída sem entrada já utiliza `turno_aberto_de` e emite o motivo canônico `saida_sem_entrada`. As APIs ainda utilizam também `orfao_14h` como motivo guarda-chuva dessa ocorrência. Essa distinção precisa ser preservada na cura. `app/ponto/services/triagem_batida.py:643-672,739-754`, `app/api/views.py:608-632`.
+
+### Autoridade histórica existente
+
+A porta que responde pela geometria necessária à obra é:
+
+`turnos_do_colab(colaborador, None, None, ate=agora)`
+
+Ela julga o histórico apurável, carregando células, vínculos e DNA históricos. Cada turno traz sua geometria e seu dia. O parâmetro `ate` delimita o instante da consulta. `app/ponto/turnos.py:1864-1880,3140-3246`.
+
+As autoridades complementares já existem.
+
+- Universo de batidas apuráveis, excluindo retratadas — `app/ponto/turnos.py:2992-3021`.
+- Dia do turno de determinada batida — `app/ponto/turnos.py:3070-3094`.
+- Classificação do marco faltante — `app/escala/servico_jornada.py:280-492`.
+- Lâmpada do marco da célula — `app/chamados/juizes.py:996-1043`.
+- Identidade da pergunta datada — `app/chamados/models.py:3424-3437`.
+
+## 2. NÚCLEO PREVENTIVO
+
+### Menor conjunto de mudanças
+
+| Sítio | Contrato da mudança |
+|---|---|
+| `app/ponto/utils_turno_orfao.py:19-42` | Consultar as entradas abertas pela autoridade histórica. Preservar os filtros temporais e de regularização existentes. |
+| `app/chamados/detector_anomalias.py:29-53` | Derivar a denúncia e seu dia das entradas efetivamente abertas pelo juiz. |
+| `app/chamados/services/disputa_emissao.py:743-757` | Sob a guarda existente da emissão, conferir a premissa particular antes de agregar motivos e criar a disputa. |
+| `app/chamados/services/disputa_emissao.py:261-308,769-783` | Alimentar as duas vias de nascimento com a evidência válida do ato corrente. O envelope transitório já existe em `:310-326`. |
+| `app/api/views.py:756-760,803-814` e `app/api/views_core.py:745-749,793-803` | Fazer a resposta e os avisos refletirem os motivos efetivamente admitidos pela emissão. |
+| `app/ponto/services/triagem_batida.py:129-204` | Migrar a derivação histórica da web à mesma autoridade, abrangendo o chamado produzido em `app/ponto/views.py:294-333`. |
+
+O contexto corrente já fornece os PKs de `entradas_pendentes` e, no ramo de entrada consecutiva, `entrada_id`. Esses elementos permitem verificar a denúncia antes do nascimento. A fábrica da célula e os restantes produtores de marco mantêm suas autoridades próprias. `app/chamados/detector_anomalias.py:34-53`, `app/api/views.py:640-650`, `app/chamados/services/fabrica_da_celula.py:139-176`.
+
+### O contraexemplo concorrente permanece
+
+A intercalação possível na main é:
+
+1. Emissor toma Colaborador e lê a entrada A aberta. `app/chamados/services/disputa_emissao.py:704-715,743-757`.
+2. Outra conexão insere e confirma a saída de A. O INSERT da batida pode avançar sem aquela trava de Colaborador. `app/ponto/registro_batida.py:222-229`.
+3. Emissor retoma sua execução e cria a pergunta a partir da informação anterior. `app/chamados/services/disputa_emissao.py:769-783`.
+
+Uma releitura imediatamente anterior a `PerguntaDisputa.abrir` reduz essa janela. A confirmação da saída ainda pode ocorrer depois da última leitura. `app/chamados/services/disputa_emissao.py:459-477`, `app/ponto/registro_batida.py:222-229`.
+
+**Não está demonstrado um fechamento estrito dessa corrida na origem que preserve a batida de chão.** A lei exige que a batida siga disponível em runtime. `CLAUDE.md:118-121`.
+
+### Porta existente para a reavaliação
+
+A saída dispara `_reconciliador_post_save_batida`, depois da recomposição do núcleo e do julgamento do cartório. A função chama `reconciliar_chamados_colab`. `app/ponto/signals.py:245-257`.
+
+Esse caminho já utiliza:
+
+- Absolvição de perguntas pela célula. `app/chamados/reconciliador.py:680-788`.
+- Reatamento de perguntas órfãs. `app/chamados/reconciliador.py:1975-2091`.
+- Retratação de chamados com premissa morta. `app/chamados/reconciliador.py:1848-1923`.
+- Encerramento de perguntas órfãs pela lâmpada no evento da célula. `app/chamados/reconciliador.py:1372-1500`.
+
+**A cobertura concorrente integral ainda falta.** A absolvição realiza uma consulta de existência antes de tomar Colaborador. Uma pergunta ainda invisível pode escapar dessa passada. O sinal da batida também pode executar antes de a transação emissora confirmar. `app/chamados/reconciliador.py:726-738`, `app/ponto/signals.py:245-257`.
+
+O menor caminho pós-fato a conferir é a reavaliação pela porta existente após a confirmação dos atos relevantes, aproveitando a forma pós-commit já usada pelo fechamento por evento. A prova precisa demonstrar que o último ato confirmado consegue alcançar a pergunta. `app/ponto/registro_batida.py:230-241,267-277`.
+
+Para perguntas sem célula, permanece a limitação da autoridade descrita no próximo item. A solução concorrente completa por essa composição está [nao verificado].
+
+## 3. PASSIVO — tratamento por grupo
+
+| Grupo | Porta existente e destino |
+|---|---|
+| Com célula, lâmpada acesa, sem resposta, viva pelo C6 e dia encerrado | `encerrar_orfas_pela_lampada`. Releitura, carimbo, trilha e eventual fechamento da disputa pela porta existente. `app/chamados/reconciliador.py:1372-1500` |
+| Com célula, elegível à absolvição | `retratar_perguntas_absolvidas_por_celula`, com suas guardas. `app/chamados/reconciliador.py:680-788` |
+| Com célula, dia ainda em curso ou veredito inconclusivo | Aguarda julgamento segundo o teto temporal existente. O vigia permite localizar o saldo. `app/chamados/reconciliador.py:1395-1418,1515-1531` |
+| Sem célula, com destino histórico inequivocamente identificável | Porta de reatamento e julgamento do fato. `app/chamados/reconciliador.py:1975-2091` |
+| Sem célula, já considerada morta pelo C6 | Pode alcançar a via `lavrar_sem_turno_aberto`, respeitadas as guardas. `app/chamados/reconciliador.py:343-418` |
+| Sem célula, viva, sem destino e sem associação individual demonstrada | Lista nominal ao DP. A lâmpada devolve `None` e a via sem turno aberto exige morte pelo C6. `app/chamados/juizes.py:1004-1033,1646-1679`, `app/chamados/reconciliador.py:343-418` |
+
+O caso do pai `gps_mock` sem célula e sem chamado-destino continua especialmente importante. A identidade da pergunta MARCO é por motivo e dia, e o campo `batida_origem` tem contrato da família BATIDA. A existência de associação individual para todo esse passivo está [nao verificado]. `app/chamados/catalogo/motivos.py:34`, `app/chamados/models.py:3038-3045,3424-3437`.
+
+### A retirada automática é necessária?
+
+**A retirada automática geral pode sair do escopo da obra.** O PRONTO registrado é o emissor ler o pareador e o par deixar de gerar pergunta. A ENTRADA-DE-OBRA item 3 e a MENOS-E-MAIS permitem a composição de prevenção na origem, porta existente para os casos elegíveis e lista ao DP para o saldo. `app/docs/BACKLOG.md:3448`, `CLAUDE.md:175-181,233-238`, `app/docs/LEIS.md:124,147`.
+
+A quantidade das 43 perguntas que cada porta efetivamente resolve está [nao verificado]. Também permanece [nao verificado] se o vigia atual sozinho permitiria esgotar todo o passivo com célula.
+
+O passivo anterior e a corrida das **novas emissões** exigem provas distintas. A lista ao DP trata o primeiro. A segunda integra o PRONTO preventivo. `app/docs/BACKLOG.md:3448`, `CLAUDE.md:163-168`.
+
+## 4. ORDEM DE TRAVA NA FOLGA — bloqueio C
+
+**Confirmado por leitura na main.** A inversão existe independentemente da retratação introduzida na or8. `app/chamados/services/validacao.py:756-760`, `app/ponto/services/fechamento.py:2311-2329`, `app/ponto/portas/celula.py:267-279`.
+
+Intercalação completa, para o mesmo colaborador e empresa, com cobrança viva alcançada pela regeneração:
+
+| Passo | A — declaração de folga | B — evento de batida |
+|---|---|---|
+| 1 | `validar_pergunta` abre o ato e toma Colaborador por `travar_o_ato_do_plantio`. | |
+| 2 | Mantém Colaborador. | Registra a batida e agenda fechamento com `serializar=True`. |
+| 3 | | `_colaborador_do_evento_travado` toma Empresa e espera Colaborador. |
+| 4 | Aceita a folga, escreve sua foto e chama a regeneração. | Mantém Empresa enquanto espera. |
+| 5 | A regeneração encontra cobrança viva e solicita Empresa. | Continua esperando Colaborador. |
+
+Referências da sequência:
+
+- Passo 1 — `app/chamados/services/validacao.py:756-760`, `app/chamados/services/materializacao.py:2347-2356`.
+- Passo 2 — `app/ponto/registro_batida.py:222-229,267-277`.
+- Passo 3 — `app/ponto/services/fechamento.py:2243-2258,2311-2329`.
+- Passo 4 — `app/chamados/services/validacao.py:589-597,799-800`, `app/ponto/services/declarar_dia.py:188-209`, `app/escala/folgas.py:353-359`.
+- Passo 5 — `app/escala/folgas.py:307-311`, `app/ponto/portas/celula.py:267-279`.
+
+As duas travas são `SELECT FOR NO KEY UPDATE`. Forma-se o ciclo Colaborador → Empresa e Empresa → Colaborador. `app/chamados/models.py:3300-3305`, `app/folha/export.py:599-619`.
+
+A declaração direta também pode tomar Colaborador antes de alcançar a regeneração. `app/ponto/services/declarar_dia.py:188-193`.
+
+### Destino
+
+**Achado estrutural independente do recorte preventivo.** Deve passar pela ENTRADA-DE-OBRA e pela dona da ordem global de travas. Há uma obra registrada `MAPA-TRAVAS`, embora a inclusão desse ciclo específico no seu escopo esteja [nao verificado]. `CLAUDE.md:159-173,233-238`, `app/docs/BACKLOG.md:2215`.
+
+A necessidade de corrigir C dentro da BUG-ORFAO-COM-PAR retornaria caso seu redesenho introduzisse um novo ato participante do ciclo. `CLAUDE.md:163-168`.
+
+Deadlock ocorrido em produção, quantidade de colaboradores e incidência de folgas nessa composição estão [nao verificado].
+
+## 5. CENSO DE ESCRITORES E LEITORES
+
+### Escritores e produtores
+
+A porta de nascimento de pergunta datada é `PerguntaDisputa.abrir`, que passa por `_sob_contrato` e `_nascer`. A identidade e o dedup são responsabilidade dessa porta. `app/chamados/models.py:3424-3488`.
+
+| Família de produtores | Sítios |
+|---|---|
+| Detector e API | `app/chamados/detector_anomalias.py:29-53`, `app/api/views.py:627-650,757`, `app/api/views_core.py:616-639,746` |
+| Emissão principal e multipendentes | `app/chamados/services/disputa_emissao.py:261-308,310-477,720-783,1434` |
+| Repasse e âncora | `app/chamados/services/disputa_emissao.py:850-951,1148-1258`, `app/chamados/services/acoes_disputa.py:229`, `app/chamados/services/pergunta_no_app.py:289`, `app/chamados/services/cobrar_dia.py:49` |
+| Fábrica, cartório e declaração | `app/chamados/services/fabrica_da_celula.py:139-176`, `app/ponto/services/cartorio.py:850`, `app/chamados/services/declaracao_texto.py:45,403,709` |
+| Classificação de motivos | `app/escala/servico_jornada.py:468-492`, `app/ponto/marcos.py:81,97`, `app/chamados/models.py:4624-4640` |
+| Varreduras e repasses | `app/ponto/management/commands/processar_alertas_turno.py:375-385`, `app/ponto/management/commands/detectar_ausencias.py:808-830`, `app/ponto/management/commands/processar_alertas_avancados.py:182-192` |
+| Emissão retroativa de chamados de turno | `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:68-88,152-180` |
+
+A reabertura administrativa também oferece `orfao_14h` como opção explícita. O encadeamento integral dessa opção até seus escritores está [nao verificado]. `app/templates/chamados/partials/modal_fio.html:431-438`.
+
+### Leitores
+
+| Família | Sítios |
+|---|---|
+| Catálogo, texto, premissa e identidade | `app/chamados/catalogo/motivos.py:34`, `app/chamados/catalogo/perguntas.py:48`, `app/chamados/catalogo/premissa.py:50-51`, `app/chamados/models.py:4617-4660` |
+| Completude, materialização e lâmpada | `app/chamados/juizes.py:438,758,848,998`, `app/chamados/services/materializacao.py:722,2215` |
+| Vitalidade, costura e encerramento | `app/chamados/reconciliador.py:335,998-1013,1352-1362,1975-2091`, `app/chamados/signals.py:373` |
+| Grade e auditoria | `app/ponto/management/commands/reconciliar_grade.py:375`, `app/chamados/management/commands/auditar_disputas.py:50`, `app/chamados/management/commands/reconciliar_chamados.py:20`, `app/ponto/management/commands/reconciliar_perguntas_orfas.py:21` |
+| Migração histórica | `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:54,169-170` |
+| Apresentação | `app/chamados/services/verbos.py:69`, `app/colaboradores/services/drawer.py:122`, `app/chamados/templatetags/chamados_extras.py:7-8`, `app/templates/chamados/partials/_card_atendimento.html:274-302`, `app/api/views.py:45`, `app/api/views_core.py:42` |
+
+O inventário textual do motivo e os principais encadeamentos foram conferidos. O fechamento semântico de todos os consumidores indiretos de famílias, mapas e reabertura está [nao verificado].
+
+### Os três escritores de contexto de x_1 A
+
+| Escritor | Chamador real na main |
+|---|---|
+| `anotar_contexto` — `app/chamados/models.py:2577` | Escalonamento N3 e correção web. `app/ponto/management/commands/escalonar_chamados_supervisao.py:158`, `app/chamados/views.py:1394` |
+| `renovar_contexto` — `app/chamados/models.py:2610` | Alerta de disputas pendentes. `app/ponto/management/commands/alertar_disputas_pendentes.py:48` |
+| `aparar_motivo_respondido` — `app/chamados/models.py:2422` | Recepção de foto. `app/api/foto_recebida.py:117-129` |
+
+**O bloqueio A perde sua dependência específica nesta obra** quando a prevenção consome somente o envelope corrente e dispensa a evidência agregada para futura retratação. Os escritores continuam pertencendo ao sistema de contexto existente. `app/chamados/services/disputa_emissao.py:310-326,743-783`.
+
+A integridade concorrente geral desse JSON e seu impacto independente permanecem [nao verificado].
+
+## 6. MATRIZ DE CASOS E REDs
+
+Todos os REDs abaixo são especificações para construção. Execução [nao verificado].
+
+| Caso | Resposta pela regra | RED |
+|---|---|---|
+| Par noturno 19h–07h | Entrada fechada pela geometria histórica. | Reproduzir o caso registrado da pergunta 52340. Detector, emissão e triagem web deixam de cobrar o turno fechado. Mutante com pareador cru volta a cobrar. `app/docs/BACKLOG.md:3448`, `app/ponto/turnos.py:1864-1880` |
+| Duas entradas no mesmo dia | A fechada e B aberta conservam suas identidades. B permanece elegível segundo as guardas. | Emitir denúncia de A+B, fechar A e conferir que somente B sustenta a cobrança. `app/chamados/services/disputa_emissao.py:261-308`, `app/ponto/utils_turno_orfao.py:31-64` |
+| Saída confirmada antes do nascimento | A premissa deixou de existir. | Duas conexões. Pausar emissor depois da leitura de A, confirmar S e demonstrar sua visibilidade, liberar emissão. Exigir prevenção ou convergência pela porta autorizada. Cobrir com e sem célula. `app/ponto/registro_batida.py:222-229`, `app/chamados/services/disputa_emissao.py:743-783` |
+| Saída confirmada depois do nascimento | O evento reavalia a cobrança pela ata, vitalidade e veredito. | Nascer pergunta legítima, registrar S pela porta real, exigir desfecho correspondente à lâmpada e conferir trilha. `app/ponto/signals.py:245-257`, `app/chamados/reconciliador.py:1372-1500` |
+| Entrada retratada | Sai do universo de apuração. | Denunciar A, retratá-la antes da emissão e exigir ausência de cobrança sustentada por A. `app/ponto/turnos.py:2992-3021`, `app/docs/LEIS.md:76` |
+| Pergunta sem célula | A ausência de célula não demonstra morte do fato. O passivo identificável vai à lista quando a porta existente não resolve. | Pai com outro motivo, pergunta MARCO viva e sem destino. Exigir preservação de perguntas cuja associação individual não foi demonstrada. `app/chamados/juizes.py:1004-1033`, `app/chamados/reconciliador.py:343-418` |
+| Competência exportada | A prevenção da cobrança falsa e a leitura do passivo não produzem alteração. | Isolar a denúncia falsa e comparar pergunta, disputa, chamado, célula, decisões e gravado antes/depois. Exigir zero escrita por esse ato. `CLAUDE.md:162-172`, `app/chamados/juizes.py:1599-1613` |
+
+O RED da exportada incide sobre a cura da cobrança indevida. A lei L-113 continua disciplinando os efeitos de fatos novos legítimos e a conservação da fotografia do TXT. `app/docs/LEIS.md:160`.
+
+## 7. CONTRATO DE CONSTRUÇÃO — primeira fatia
+
+**Padrão:** juiz único, conforme o registro da obra e L-123. `app/docs/BACKLOG.md:3448`, `app/docs/LEIS.md:146`.
+
+### ARQUIVOS
+
+| Arquivo | Responsabilidade |
+|---|---|
+| `app/ponto/utils_turno_orfao.py:9-64` | Detector pela geometria histórica. |
+| `app/chamados/detector_anomalias.py:29-53` | Denúncia corrente e dia do turno. |
+| `app/chamados/services/disputa_emissao.py:261-326,720-783` | Prevenção no emissor e nas duas vias de geração. |
+| `app/api/views.py:756-760,803-814` | Resultado efetivo da emissão. |
+| `app/api/views_core.py:745-749,793-803` | Paridade da segunda API. |
+| `app/ponto/services/triagem_batida.py:129-204` | Leitor web da mesma autoridade
+
+[truncado em 20000 de 26870 caracteres]
+
+## 20/12 14:44 · sessao bf3c12048185 · - · - · origem=Ronald (tmux)
+
+- B1 pode ser medida pela chamada pura `par_do_intervalo(disputa, p)`, com as duas perguntas vivas e respondidas pela composta, deduplicando o par por PK. O estado `aplicavel` fornece confirmação adicional pelos juízes da tela. `app/chamados/services/materializacao.py:186–252,948–1047`.
+- B2 deve partir de `perguntas_prontas_da_disputa` e reconferir o carimbo composto. K6, divergência de data, ausência de anuência e espera são guardas consultáveis antes da escrita. Para `data_hora`, o parser e a guarda da âncora também são consultáveis. `app/chamados/services/materializacao.py:2401–2409,2518–2521,877–895,1475–1502,1782–1813`.
+- Recusas de paridade com marco aceso podem encerrar a pergunta. A sonda precisa contabilizá-las separadamente das recusas que permaneceriam pendentes. `app/chamados/services/materializacao.py:1661–1686`.
+- A quantidade de avisos efetivamente repetidos e as reprovações posteriores à escrita permanecem [nao verificado]. `app/chamados/services/materializacao.py:2210–2288`.
+- A tranca da competência pode ser consultada por `dia_da_pergunta_trancado(colaborador=c,dia=dia)` e a tranca efetiva da pergunta por `dia_da_pergunta_trancado(p)`. `app/chamados/juizes.py:1096–1117`.
 
 ## 20/12 14:44 · sessao 9aa8cae09e73 · - · - · origem=Ronald (tmux)
 
@@ -1469,42 +1692,4 @@ Caso a junção introduza um chamador real que concretize a FILA 8, ela passa ao
 
 Leitura exclusivamente estática, sem alterações de arquivos. Hash independente, execução dos testes e impacto em produção [nao verificado]. Um dos explorers excedeu a janela de 120 linhas numa leitura de `app/escala/services/cadastro_realidade.py:492–642`, sem justificativa prévia, em desacordo com a dieta solicitada.
 
-## 20/12 14:32 · sessao be8a20b52521 · - · - · origem=Ronald (tmux)
-
-Censo da m5, além do bloqueio de pauta e dos três sítios de célula, exportação e fechamento em lote previstos na m6:
-
-| Sítio | Situação |
-|---|---|
-| Abandono provisório | B2 continua aberto. Candidato materializado antes da trava de E, K10 consultado pela filiação antiga e falta gravada por C. `app/ponto/management/commands/marcar_abandono_provisorio.py:42–78,96–112`. |
-| Lavrador de HE | Seleciona competências e cadastro antes das travas, conserva janela e limite durante revisão e publicação. `app/ponto/management/commands/lavrar_he_pendente.py:31–38`, `app/ponto/services/he_pendente_lavrado.py:192–235,268–283`. |
-| Revogação automática de HE | A porta recebe minutos e limite anteriores à trava de C. Pode revogar decisão indevidamente e encaminhar recálculo financeiro. `app/ponto/portas/he.py:151–167,517–563`. |
-| Relavra parcial de HE | Usa empresa e janela anteriores à trava do retrato. `app/ponto/services/he_pendente_lavrado.py:286–301`. |
-| Selo de leitores | Usa ativação e cadastro anteriores à trava E, depois carrega colaboradores por PK sem conferir a filiação. Pode relavrar retrato de outra empresa. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:29–60`. |
-| Cartório | Trava E escolhida pelo C antigo, trava C e relê células, mas conserva C na decisão K9 e K6. D1 da m6 estende indiretamente K10 ao K9 sem fechar a janela. `app/ponto/services/cartorio.py:1055–1113,1296–1313,1409–1417`. |
-| Encerramento humano | A decisão sobre competência das ancoradas antecede a trava C do escritor. `app/chamados/models.py:180–203,231,325–337,397–416`. |
-| Re-chaveamento pelo reuso | Veto de competência pela empresa anterior à trava C. A porta relê a pergunta sem repetir o veto. `app/chamados/services/fio.py:1339–1345,1403–1414`. |
-
-Sítios adjacentes:
-
-- Pauta pago versus devido, cuja âncora e filiação antecedem a trava C. O hash protege os valores gravados. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:102–137,163–168,198–208`.
-- Preparo de reversão pelo comando COL900 consulta K9 antes da escrita. Intercalação completa com `apesar_da_lavra` [nao verificado]. `app/ponto/management/commands/aplicar_col900.py:56–89`.
-- A costura já relê C sob trava, mas consulta competência sem aquisição demonstrada de E. `app/chamados/services/fio.py:1023–1058`.
-- As guardas por escopo de escrita e coletor memoizam empresa e veredito. Travas de cada abridor [nao verificado]. `app/chamados/services/fio.py:1702–1736,1810–1825`.
-
-Leitores com efeito de consulta e contagem, incluindo cobrança, central HE, seleção de competências e vigia seco, também podem observar cadastros de instantes distintos. `app/chamados/services/cobranca_folha.py:62–70`, `app/ponto/services/gestao_he.py:469–494`, `app/ponto/services/he_pendente_lavrado.py:330–346`, `app/ponto/management/commands/recusar_ponta_pequena.py:56–100`.
-
-O `reatar_beco_folga_ao_limbo` foi solicitado posteriormente ao esgotamento dos 24 comandos delegados. Seu sítio e guarda estão [nao verificado] nesta leitura.
-
-Nenhuma escrita executada.
-
-## 20/12 14:32 · sessao eee732c82cdd · - · - · origem=Ronald (tmux)
-
-- **Fila 8 — permanece em fila.** A porta composta permite aquisição tardia da Empresa e conserva travas sob atomic ancestral. Os chamadores produtivos identificados entram pelo cron ou pelo efeito pós-commit. Chamador produtivo com ordem invertida [nao verificado]. `app/ponto/services/fechamento.py:2261–2343`, `app/folha/export.py:599–618`, `app/chamados/management/commands/consumir_eventos_celula.py:17–31`. A E4B trata o efeito mensal diretamente, sem chamar a porta composta. `app/chamados/services/foto_e4b.py:75–80`.
-
-- **Fila 9 — permanece em fila, condicionada à certificação.** Existe ampliação comprovada da espera por travas. A degradação efetiva da drenagem está [nao verificado]. Retirar a aquisição reabriria B1. Os indicadores existentes são pendentes, idade do mais velho e mortos. `app/chamados/reconciliador.py:1544–1576`, `:1696`, `:1725`, `:1749`, `app/chamados/management/commands/consumir_eventos_celula.py:32–38`. Dúvida sobre regressão bloqueia pelo `CLAUDE.md:162–167`.
-
-- **Fila 10 — retirar os resíduos comprovadamente órfãos no mesmo marco.** A obrigação decorre de `CLAUDE.md:168`. A L-111 trata especificamente de funções sem chamador produtivo (`app/docs/LEIS.md:139`). Os dublês residuais merecem limpeza sem enfraquecer as testemunhas. `app/chamados/tests/test_os6_relogio_memoria.py:749–750`, `app/ponto/tests/test_e4b_c5_sem_banco.py:243–248`, `app/ponto/tests/test_os6_turno_aberto_saida.py:468`, `:520`. Bloqueio funcional independente por esses dublês [nao verificado].
-
-Leitura estática, sem alteração de arquivos.
-
-_5677 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5679 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
