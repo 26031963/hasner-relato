@@ -1,7 +1,119 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 16:08** · publicado em **20/12/2026 16:07** (UTC-3)
+> Ultima resposta processada: **20/12/2026 16:08** · publicado em **20/12/2026 16:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 16:08 · sessao 2f4d987ca152 · MAPA-TRAVAS · leitura · origem=Code
+
+RESUMO: achado | proximo: consolidar as ordens das seis partes e cruzar os bloqueios por porta | onde: app/folha/views.py:145-157, app/pautas/services.py:295-395, app/colaboradores/fcm.py:50-62
+
+# MAPA-TRAVAS — Leitura de folha
+
+**Hash informado:** `4c2c73a300a90d77f6fb5e2a9665cf974fbfa660`. A identificação independente pelo Git ficou [nao verificado], pois a cópia não contém repositório Git.
+
+## 1. Inventário de escritores
+
+A leitura encontrou três ordens relevantes:
+
+- **Empresa → FechamentoMensal**, na exportação. `app/folha/views.py:157,243`.
+- **Pauta → ContadorPauta**, no pré-fechamento. `app/pautas/services.py:295,390-395`.
+- **Colaborador → Holerite**, condicionalmente, quando o envio de uma notificação encontra um token FCM inválido. `app/colaboradores/services/colaborador.py:164-174`, `app/holerite/servicos.py:110-129`.
+
+### Convenções
+
+- `C` = Colaborador. `E` = Empresa.
+- `SFU` = `select_for_update`.
+- `NK` = `select_for_update(no_key=True)`.
+- As referências iniciadas por `folha/`, `ponto/`, `holerite/` e demais apps são relativas a `app/`.
+- As FKs identificadas pelo modelo estão assinaladas na sequência. O momento exato e a ordem física da aquisição das respectivas travas pelo PostgreSQL em produção permanecem [nao verificado].
+
+### 1.1. Exportação, lavra e medição
+
+| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda | Cron ou pessoa |
+|---|---|---|---|---|---|---|
+| `gerar_dominio_txt` | E NK (`folha/export.py:612`) → eventual MetricaSnapshot do pedido SFU (`folha/porta_export.py:1056`) → FechamentoMensal UPDATE em lote (`folha/views.py:243`, `ponto/services/fechamento.py:1627-1630`) → ExportacaoDominio INSERT, FK E (`folha/models.py:77,182`) | `folha/views.py:126,173` | **Parcial.** E carregada antes (`:145`). Colaboradores e fechamentos consultados depois da trava E (`:204-210`), sem trava individual C | Disparo de job por `on_commit` (`folha/porta_export.py:1461`). Auditoria dentro da transação (`folha/views.py:245,291`) | Carimbo verde, integração, estado aberto e layout (`folha/views.py:158-170,239,279`) | Pessoa |
+| `regerar_txt_dominio --aplicar` | E NK (`folha/export.py:612`) → ExportacaoDominio INSERT, FK E → ExportacaoDominio anterior UPDATE, FK para substituto (`folha/management/commands/regerar_txt_dominio.py:67,123,127`, `folha/models.py:77,94,162,182`) | Comando `:65` | **Parcial.** Relê E em `:68`. Monta TXT sem trava C (`:90`) | Arquivos anterior e novo escritos dentro da transação (`:82-84,103-105`) | Usuário, motivo, identidade do TXT vigente e layout (`:53-59,90-115`) | Pessoa, comando |
+| `lavrar_retrato_folha --apply` | RetratoFolha `update_or_create`, FK E (`folha/management/commands/lavrar_retrato_folha.py:77`, `folha/models.py:343`) | ORM implícito. Limites físicos [nao verificado] | **Não.** Montagem em `:65`, escrita em `:77` | Saída do comando (`:69-71`) | `--apply` (`:72`) | Cron encadeado (`config/crons.py:1774-1776`), também manual |
+| `selo_leitores_no_mesmo_numero` | Advisory de sessão por schema/competência/E (`folha/porta_export.py:949-1002`) → MetricaSnapshot pedido SFU (`:1056,1131`), commit dessa fase → medição → E NK condicional → MetricaSnapshot retrato HE SFU, ou advisory transacional se ausente → MetricaSnapshot pedido SFU → carimbo `update_or_create` → UPDATE pedido (`relatorios/management/commands/selo_leitores_no_mesmo_numero.py:43-60,198-201,254-257`, `ponto/services/he_pendente_lavrado.py:275-282`, `folha/porta_export.py:1270,795,1068`) | Atomics da porta e atomic final do comando `:255` | **Parcial.** Resultado medido antes da trava E (`:254-257`). Relavra HE relendo decisões sob trava do retrato (`ponto/services/he_pendente_lavrado.py:287-310`) | Log de recusa (`folha/porta_export.py:1282`, `core/recusa_critica.py:70-84`) | Advisory, estado/tentativa e competência entregue (`folha/porta_export.py:1056-1059,1270-1271`, comando `:44`) | Cron (`config/crons.py:1933`), manual ou filho do clique |
+| Serviço `travar_entrega` | E NK (`folha/export.py:611-614`) | Requer atomic do chamador (`:599-611`) | **Não.** Consulta a linha para travá-la (`:612-614`) | Sentinela na conexão (`:618`) | `exigir_entrega_travada` verifica aquisição e precedência quando solicitada (`:650-666`) | Serviço |
+| Serviço `abrir_a_porta` | MetricaSnapshot pedido, via vigilância ou criação (`folha/porta_export.py:1448-1461,1056,1109`) | Atomics dos serviços chamados | **Parcial.** Estado do pedido conferido sob trava (`:1056-1059`) | `on_commit` (`:1461`) → subprocesso (`:1490-1494`) | Estado/tentativa | Clique |
+| Serviço `pedir` | MetricaSnapshot INSERT ou mudança de estado com SFU e UPDATE (`folha/porta_export.py:1108-1110,1056-1068`) | `:1108,1055` | **Sim**, para o estado do pedido. Cadastro [nao verificado] | Disparo pelo chamador (`:1461`) | Estado/UUID (`:1056-1059`) | Serviço |
+| Serviço `assumir` | Advisory mantido pelo chamador → MetricaSnapshot pedido SFU, ou cunhagem da linha (`folha/porta_export.py:1206-1236,1131,1157-1193`) | `:1055,1157` | **Sim**, para o pedido (`:1140,1056-1059`) | Log nas recusas (`:1082`) | Tentativa, estado e exclusão da medição concorrente (`:1206-1236`) | Job |
+| Serviço `concluir` | MetricaSnapshot pedido SFU → MetricaSnapshot carimbo `update_or_create` → UPDATE pedido (`folha/porta_export.py:1270-1277,795,1068`) | `:1269` | **Parcial.** Confere tentativa atual. Resultado já medido (`:1257-1277`) | Log de recusa (`:1282`) | Estado/tentativa (`:1270-1271`) | Job |
+| Serviço `lavrar` | MetricaSnapshot carimbo `update_or_create` (`folha/porta_export.py:784-819`) | Chamador ou ORM | **Não.** Recebe resultado `r` (`:784`) | [nao verificado] | Dados da tentativa recebida (`:784-819`) | Serviço |
+| Serviço `encerrar` | MetricaSnapshot pedido SFU → UPDATE (`folha/porta_export.py:1285-1289,1056-1068`) | `:1055` | **Sim**, estado do pedido | Log de recusa (`:1082`) | Estado/tentativa (`:1056-1059`) | Job |
+| Serviço `vigiar` | MetricaSnapshot pedido SFU → UPDATE condicional (`folha/porta_export.py:1333-1340,1056-1068`) | `:1055` | **Parcial.** Estado conferido na escrita. Diagnóstico de vida anterior (`:1313-1340`) | Log (`:1082`) | Estado/tentativa | Job ou clique |
+| Serviço `vigiar_abertos` | MetricaSnapshot pedidos, um por mudança de estado (`folha/porta_export.py:1341-1353,1056-1068`) | `:1055`, por mudança | **Parcial.** Confirma estado de cada pedido | Log (`:1082`) | Estado/tentativa | Job |
+| Serviço `falhar_ao_assumir` | MetricaSnapshot pedido ou tentativa própria, conforme caminho (`folha/porta_export.py:1292-1311,1183-1193`) | `:1055,1157` | **Parcial** | Recusa/log (`:1073-1082`) | Estado/tentativa | Job |
+| `ExportacaoDominio.registrar` | ExportacaoDominio INSERT, FK E e usuário (`folha/models.py:77,81,182`) | Do chamador | **Não.** Recebe conteúdo montado (`:174-187`) | [nao verificado] | Hash do conteúdo (`:176-187`) | Serviço público |
+| `ExportacaoDominio.invalidar` | ExportacaoDominio UPDATE e FK para substituto (`folha/models.py:94-96,162`) | Do chamador | **Não.** Instância anterior (`:162`) | Auditoria síncrona (`:163`) | [nao verificado] guarda de trava | Serviço público |
+
+**Observação importante:** MetricaSnapshot possui `escopo_id` inteiro. Sua escrita não prova aquisição de uma FK para Empresa. `inteligencia/models.py:89,104`.
+
+### 1.2. Pré-fechamento e recálculo
+
+| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda | Cron ou pessoa |
+|---|---|---|---|---|---|---|
+| `pre_fechamento --apply` | Quando encerra: Pauta UPDATE (`pautas/services.py:295`) → ContadorPauta `get_or_create`/UPDATE (`:390-395`). Quando cria: Pauta INSERT (`:203-207`) → ContadorPauta (`:390-395`). Cada pauta em transação distinta. Âncora de competência textual (`pautas/models.py:84-88`) | `pautas/services.py:278` para encerrar, `:175` para criar | **Não.** Empresa, bloqueios e gavetas lidos previamente (`folha/management/commands/pre_fechamento.py:45-60,94-112`) | LogAuditoria síncrono dentro do atomic, antes do contador (`pautas/services.py:209,298,407-411`, `core/observ.py:139-152`) | `--apply`, existência de pauta do dia, autor, estado da pauta (`folha/management/commands/pre_fechamento.py:62-66,94-112`, `pautas/services.py:292`) | Cron 05:35 (`config/crons.py:447`) |
+| `simular_folha --recalcular` | Na competência guardada: E NK → C NK (`ponto/services/fechamento.py:1127,1132`, `chamados/models.py:3304`). Depois FechamentoMensal SFU/get_or_create ou get_or_create comum→ SAVE/UPDATE (`ponto/services/fechamento.py:1192-1200,1385,1405`), FK C (`ponto/models.py:410-412`) → DiaPago DELETE/INSERT, FK C (`ponto/services/dia_pago.py:393-395`, `ponto/models.py:320`). Condicionalmente Pauta cabeça INSERT → ContadorPauta → filhas INSERT, FK cabeça (`chamados/services/passivo_validado.py:257-263`, `pautas/services.py:203-211,390-395`) | Por colaborador (`ponto/services/fechamento.py:1104-1105`) | **Parcial.** Relê `empresa_id` no ramo guardado (`:1133-1138`). Cadastro, células, vínculos e cálculo anteriores (`:840-880,991-994`). Faltas consultadas no atomic (`:1160`) | Pauta e auditoria síncronas (`:1548`, `pautas/services.py:209`) | Banco de ensaio (`folha/management/commands/simular_folha.py:109-111`, `ponto/registro_batida.py:473-485`). Guarda de entrega da competência 09/2026 (`ponto/services/fechamento.py:39,1111-1138`) | Pessoa/script de ensaio |
+| Serviço `instantaneo(recalcular=True)` | Mesma sequência do recálculo acima (`folha/management/commands/simular_folha.py:94-123`) | Por colaborador (`ponto/services/fechamento.py:1104-1105`) | **Parcial**, conforme ramo | Mesmas chamadas do recálculo (`ponto/services/fechamento.py:1548`) | Restrição a ensaio (`folha/management/commands/simular_folha.py:109-111`) | Serviço público |
+
+Na competência diferente da guardada, a sequência do recálculo começa pelo FechamentoMensal, sem a aquisição explícita E → C daquele ramo. `ponto/services/fechamento.py:39,1106-1138,1192-1200`.
+
+### 1.3. Cadastro utilizado pela folha e PDFs
+
+| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda | Cron ou pessoa |
+|---|---|---|---|---|---|---|
+| `lista_rubricas` POST | RubricaDominio `update_or_create` ou DELETE, FK E opcional na criação (`folha/views.py:33-60`, `folha/rubricas.py:27-39`, `folha/models.py:50-61`) | ORM implícito na vinculação | **Não.** E e catálogo lidos antes (`folha/views.py:43-44`, `folha/rubricas.py:23-26`) | Resposta HTTP | Permissão e campos obrigatórios (`folha/views.py:36`, `folha/rubricas.py:20-22`) | Pessoa |
+| Serviço `vincular_evento` | RubricaDominio `update_or_create`, FKs E e catálogo (`folha/rubricas.py:27-31`, `folha/models.py:50-61`) | ORM implícito | **Não** (`folha/rubricas.py:23-26`) | [nao verificado] | Evento e código obrigatórios (`:20-22`) | Serviço |
+| Serviço `desvincular_evento` | RubricaDominio DELETE (`folha/rubricas.py:35-40`). Trava do pai [nao verificado] | Sem atomic explícito | **Não** | [nao verificado] | [nao verificado] guarda de trava | Serviço |
+| `nova_integracao` | EmpresaIntegracao INSERT, FK E (`folha/views.py:502-520`, `folha/services/integracao.py:17-18`, `folha/models.py:233`) | Sem atomic explícito | **Não** | Resposta HTTP | Campos obrigatórios e duplicidade (`folha/views.py:513-517`) | Pessoa |
+| `editar_integracao` | EmpresaIntegracao UPDATE (`folha/services/integracao.py:21-25`) | Sem atomic explícito | **Não.** Instância anterior (`folha/views.py:528`) | Resposta HTTP | Permissão (`:524`) | Pessoa |
+| `excluir_integracao` | EmpresaIntegracao DELETE (`folha/services/integracao.py:28-29`) | Sem atomic explícito | **Não.** Instância anterior (`folha/views.py:542`) | Resposta HTTP | Permissão (`:538`) | Pessoa |
+| Serviço `integracao.criar` | EmpresaIntegracao INSERT, FK E (`folha/services/integracao.py:10-18`, `folha/models.py:233`) | Sem atomic explícito | **Não** | [nao verificado] | Duplicidade (`:14`) | Serviço |
+| Serviço `integracao.atualizar` | EmpresaIntegracao SAVE (`folha/services/integracao.py:21-25`) | Sem atomic explícito | **Não** | [nao verificado] | [nao verificado] guarda de trava | Serviço |
+| Serviço `integracao.excluir` | EmpresaIntegracao DELETE (`folha/services/integracao.py:28-29`) | Sem atomic explícito | **Não** | [nao verificado] | [nao verificado] guarda de trava | Serviço |
+| `importar_catalogo_rubricas` | RubricaCatalogo `get_or_create`, modelo sem FK E (`folha/catalogo_rubricas.py:39-43`, `folha/models.py:261-281`) | ORM implícito | **Não se aplica** a C/E | [nao verificado] | Identidade do catálogo (`folha/catalogo_rubricas.py:39-43`) | Comando |
+| `views_rescisao.pdf` POST | RegistroPDFAuditavel INSERT (`relatorios/pdf_base.py:92-104`). Identificação C por inteiro (`relatorios/models.py:45-50`) | [nao verificado] | **Não.** C, E e período lidos antes (`folha/views_rescisao.py:90-102`, `folha/services/rescisao.py:12-16`) | Geração síncrona do PDF (`relatorios/services.py:101-115`) | Data e ação (`folha/views_rescisao.py:88-98`) | Pessoa |
+
+### 1.4. Holerite
+
+O aplicativo `holerite/` tem rota própria em `config/urls.py:33`, imediatamente antes de `folha/` em `:34`. Incluído nesta parte porque o escopo o nomeou expressamente.
+
+**Achado relevante:** a cadeia de notificação pode escrever diretamente Colaborador durante uma operação de holerite.
+
+A cadeia é `holerite/servicos.py:24-45` → `chamados/fcm_utils.py:83-105,30-45` → `colaboradores/fcm.py:33-67` → `colaboradores/services/colaborador.py:164-174`.
+
+| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda | Cron ou pessoa |
+|---|---|---|---|---|---|---|
+| `validar_e_enviar` view | Envio pequeno: eventual C UPDATE por token inválido → Holerite UPDATE (`holerite/servicos.py:110-129`, `colaboradores/services/colaborador.py:164-174`). Envio grande: EnvioHolerite INSERT, FK E → UPDATE Envio (`holerite/views.py:637-644`, `holerite/models.py:244-245`) | Serviço `holerite/servicos.py:144-156` no envio pequeno | **Não.** Seleção dos destinatários anterior (`holerite/views.py:552-582`) | FCM/WebPush síncronos no atomic pequeno. Popen no grande (`holerite/servicos.py:37-41`, `holerite/views.py:652-677`) | Estado, autorização e corte quantitativo (`holerite/views.py:604-644`) | Pessoa, DP |
+| Serviço `validar_e_enviar` | Em cada destinatário: eventual C UPDATE → Holerite UPDATE. Mantém aquisições anteriores até o fim do lote (`holerite/servicos.py:110-129,144-156`) | `:144` | **Não** | FCM/WebPush dentro (`:37-41`) | Estado do holerite (`:92-109`) | Serviço |
+| Serviço `enviar` | Eventual C UPDATE → Holerite UPDATE (`holerite/servicos.py:110-129`, `colaboradores/services/colaborador.py:164-174`) | Sem atomic próprio (`holerite/servicos.py:76-142`) | **Não** | Push síncrono (`:37-45`) | Aviso, visto e intervalo de reenvio (`:92-109`) | Serviço |
+| `reenviar_filtro` | Mesma sequência condicional C → Holerite. No lote grande, EnvioHolerite INSERT/FK E (`holerite/views.py:733-747,637-644`) | Sem atomic próprio de `enviar` (`holerite/servicos.py:76-142`) | **Não** | Push ou Popen (`holerite/views.py:652-677,733-747`) | Visto e intervalo (`holerite/servicos.py:103-109`) | Pessoa |
+| `enviar_holerites_em_lote` | EnvioHolerite UPDATE → updates de progresso → eventual C UPDATE → Holerite UPDATE → EnvioHolerite UPDATE final (`holerite/management/commands/enviar_holerites_em_lote.py:42-81`) | Sem atomic global explícito | **Não** | Push síncrono (`:42-81`) | Estado do envio (`:47-50`) | Job disparado pelo DP (`config/crons.py:1492`) |
+| `avisar_lote` | Eventual C UPDATE → Holerite UPDATE → LoteHolerite UPDATE (`holerite/views.py:1760-1777`) | Sem atomic explícito | **Não** | FCM síncrono (`:1763-1764`) | `avisado_em`/`forcar` (`:1754-1756`) | Pessoa |
+| `lembrar_holerites --apply` | Eventual C UPDATE → Holerite UPDATE (`holerite/management/commands/lembrar_holerites.py:74-104`) | Sem atomic explícito | **Não** | Push síncrono (`:94`) | Dias, teto, assinatura e token (`:74-85`) | Manual até definição de horário (`config/crons.py:1495`) |
+| `upload_holerite` | Holerite antigo DELETE, com relação de assinatura → Holerite INSERT, FKs C e E folha (`holerite/views.py:1190-1202`, `holerite/models.py:104-106,119-123,193-195`) | Sem atomic explícito de conjunto | **Não.** C e E lidos em `holerite/views.py:1166` | Arquivo e trilha síncronos (`:1184-1202`) | Disputa, autorização e existência de ciência (`:1143-1146,1173-1182`) | Pessoa |
+| `upload_lote_v2` | LoteHolerite INSERT, FK E, ou UPDATE → UPDATE PID (`holerite/views.py:1707-1732`, `holerite/models.py:12-15`) | Sem atomic explícito | **Não** | Popen (`holerite/views.py:1638-1670,1731`) | Estado publicado (`:1704-1706`) | Pessoa |
+| `processar_lote_holerite` | Lote SFU → UPDATE e commit → motor de publicação → Lote SFU → UPDATE final (`holerite/management/commands/processar_lote_holerite.py:53-69,91-94,124-147`) | `:53,124`, mais atomic do motor | **Parcial.** Estado do lote relido sob trava. Cadastro C/E anterior ao motor | Progresso fora (`:71-83`), evento após (`:149`) | Estado e PID (`:55-62`) | Job DP (`config/crons.py:1490`) |
+| Serviço `motor.processar`, publicação | Lote INSERT/UPDATE, FK E → Holerite UPDATE de anexo → Holerite INSERT, FKs C/E/Lote → Lote UPDATE (`holerite/motor.py:424-433,469-485,503-511`, `holerite/models.py:12-15,104-106,119-123,171-173`) | `holerite/motor.py:409` | **Parcial.** Mapa CNPJ relido sem trava (`:451`). Casamento de C anterior (`:334`) | Arquivos dentro da transação (`:405-409,481,507`) | Ciência (`:440-448`) | Serviço/job |
+| `backfill_empresa_folha --apply` | Holerite UPDATE, FK E (`holerite/management/commands/backfill_empresa_folha.py:56-57`, `holerite/models.py:119-123`) | Por holerite (`:55`) | **Não** (`:34-49`) | Trilha dentro (`:58-60`) | Empresa folha inicialmente nula (`:35`) | Manual (`config/crons.py:1494`) |
+| `ver_holerite` | Holerite UPDATE de visto (`holerite/views.py:1296,1325-1357`) | Sem atomic explícito | **Não** | Entrega do documento (`:1325-1357`) | Titularidade e visto condicional (`:1296,1325-1357`) | Pessoa |
+| `api_holerite_download` | Holerite UPDATE de visto (`api/views.py:1196,1225-1235`, `holerite/views.py:1296`) | Sem atomic explícito identificado | **Não** | Entrega do documento | Titularidade/entrega (`api/views.py:1196-1235`) | Pessoa, API |
+| `confirmar_ciencia` | AssinaturaHolerite `get_or_create`, FK Holerite (`holerite/views.py:1508-1550`, `holerite/models.py:193-195`) | ORM implícito | **Não** | [nao verificado] | Titularidade, entrega e idempotência (`:1508-1550`) | Pessoa |
+| `api_holerite_ciencia` | AssinaturaHolerite `get_or_create`, FK Holerite (`api/views.py:1239-1292`, `holerite/models.py:193-195`) | ORM implícito | **Não** | [nao verificado] | Titularidade, entrega e idempotência (`api/views.py:1239-1292`) | Pessoa, API |
+| `estado_envio` | EnvioHolerite UPDATE quando detectado job morto (`holerite/views.py:689,723-728`) | Sem atomic explícito identificado | **Não** | Resposta HTTP | Estado do job (`:723-728`) | Pessoa, polling |
+| `estado_lote` | LoteHolerite UPDATE quando detectado job morto (`holerite/views.py:1609,1627-1633`) | Sem atomic explícito identificado | **Não** | Resposta HTTP | Estado do job (`:1627-1633`) | Pessoa, polling |
+
+## 2. Pares de portas com ordem invertida
+
+**Nenhum par com inversão inequívoca entre duas entidades-alvo foi comprovado nesta parte.** Os pares que merecem cruzamento com as demais partes são os seguintes.
+
+| Par | Sequência da primeira | Sequência da segunda | Conclusão e alcance simultâneo |
+|---|---|---|---|
+| Exportação × job de medição | E → MetricaSnapshot pedido (`folha/views.py:157-158`, `folha/porta_export.py:1056`) | MetricaSnapshot pedido, commit → E → retrato HE → pedido → carimbo (`relatorios/management/commands/selo_leitores_no_mesmo_numero.py:43-60,254-257`) | A primeira aquisição do pedido pelo job termina antes da aquisição de E. Inversão E/MetricaSnapshot não demonstrada. Ambas possuem entrada configurada no código.
+
+[truncado em 20000 de 34890 caracteres]
 
 ## 20/12 16:08 · sessao b3b6f5c67e1d · - · - · origem=Ronald (tmux)
 
@@ -1104,29 +1216,4 @@ Achado central: o recálculo mensal direto carrega células, batidas e vínculos
 
 A comprovação de ocorrências simultâneas, valores incorretos exportados e bloqueios efetivamente provocados por concorrência permanece [nao verificado].
 
-## 20/12 15:44 · sessao 9a3e969de840 · - · - · origem=Ronald (tmux)
-
-**Achado principal:** recusa de escala adquire vínculo antes de Colaborador, enquanto o executor automático também escreve vínculo antes de regenerar células. A trava de Colaborador vigente no hash é `FOR NO KEY UPDATE`, em `app/chamados/models.py:3304`. Portanto, a FK ao Colaborador, isoladamente, não comprova conflito com essa modalidade.
-
-| Porta | Ordem real observada | Atomic | Releitura | Efeitos | Guarda | Autor |
-|---|---|---|---|---|---|---|
-| Confirmar escala | Nota INSERT → FK Chamado → Colaborador N → Disputa U → Chamado U → ContadorPauta DP e advisory de âncora, condicionais. `acoes_chamado.py:142-155`, `nota.py:88-103`, `chamados/models.py:315-337,3304-3331`, `fecho_runtime.py:131-141` | `acoes_chamado.py:142` | Não, estado e contexto anteriores à trava `:132-139` | Push direto após bloco `:160` | Categoria, dono, estado `:132-137` | Pessoa, `chamados/views.py:498` |
-| Recusar escala | EC U por PK → CelulaDia U → DELETE/UPDATE EC → CelulaDia U do suplemento → sequência da confirmação. `vinculo.py:1053-1073`, `cadastro_futuro.py:30-33,52-67`, `acoes_chamado.py:149-155` | `acoes_chamado.py:142`, `vinculo.py:1053` | Parcial, protege células humanas sob trava, restaura snapshot antigo sem revalidar aplicabilidade | Mensal on_commit `celula.py:1400-1411`, `fechamento.py:2279-2284`; push `acoes_chamado.py:160` | Validação de vigência e geradora humana `vinculo.py:1043-1064` | Pessoa | [nao verificado]
-| `ajustar_escalas_auto --apply` / `aplicar_no_vinculo` | Tipo/blocos INSERT → EC UPDATE → CelulaDia U → novo EC INSERT/FKs C/P → CelulaDia INSERT/UPDATE → Histórico INSERT. `cadastro_tipo.py:429-448`, `vinculo.py:669,690-692,1146-1154`, `cadastro_futuro.py:30-33`, `celula.py:345,356`, `historico_vinculo.py:13` | `escala_auto_executor.py:101` | Parcial, copia EC previamente carregado e deriva ajustes de tipo sem trava `:64-84,102-103`; `vinculo.py:1149-1154` | Mensal, rejunção e falta espúria on_commit `celula.py:567-626,1400-1411`, `fechamento.py:2279-2284` | Aval !, classe automática, futuro `escala_auto_executor.py:96-100`; sem guarda de C nessa via futura | Pessoa, comando `:9,93-95` |
-| `ajustar_escalas_auto --desfazer` / `desfazer` | EC U por PK → CelulaDia U → DELETE novo/UPDATE antigo, ou EC UPDATE → CelulaDia U → novo EC INSERT/FKs C/P. Regeneração e histórico depois. `vinculo.py:1163-1190`, `escala_auto_executor.py:145-151` | `escala_auto_executor.py:144`; `vinculo.py:1168` | Parcial, releitura antigo no primeiro ramo `vinculo.py:1178`; seleção dos vínculos anterior à trava `escala_auto_executor.py:137-143` | Mesmos efeitos on_commit da regeneração | Marca, prazo, par de vínculos `:128-143`; proteção célula humana `vinculo.py:1171-1172` | Pessoa, comando `:33-42` |
-| Aceitar/recusar agenda | AgendaDia UPDATE → Nota INSERT/FK Chamado → Colaborador N → Disputa U → Chamado U → Pauta condicional. `agenda.py:39-45`, `acoes_chamado.py:103-110`, `chamados/models.py:3304-3331`, `fecho_runtime.py:131-141` | `acoes_chamado.py:103` | Parcial, filtro do UPDATE revalida proposta, chamado lido antes `:89-98` | Push direto depois bloco `:115` | Categoria, status, dono, IDs e proposta `:89-106` | Pessoa, `chamados/views.py:495-496` |
-| `adicionar_bloco` | AgendaDia INSERT/FK Colaborador se novo → AgendaBloco INSERT `agenda.py:17-21`, `escala/models.py:1584` | [nao verificado] | Não `agenda.py:14-22` | [nao verificado] | [nao verificado] | Pessoa, `colaboradores/views.py:2463-2464` |
-| `remover_bloco` | AgendaBloco DELETE `agenda.py:27` | [nao verificado] | Não `agenda.py:25-27` | [nao verificado] | Guarda de rascunho declarada no chamador `:26`, conferência [nao verificado] | Pessoa, `colaboradores/views.py:2494-2495` |
-| `propor_agenda` | UPDATE AgendaDia/FK Chamado `agenda.py:33-36` | [nao verificado] | Não `:30-36` | [nao verificado] | [nao verificado] | Pessoa, `colaboradores/views.py:2541-2542` |
-
-Em `vinculo.py:1061-1062,1170`, o `select_for_update()` de CelulaDia não explicita `order_by` ou `of`. O `Meta.ordering` é `['colaborador', 'data']` em `escala/models.py:1995`. A possibilidade de JOIN e trava incidental do Colaborador é descrita em `ponto/services/cadastro_futuro.py:11-17`. SQL efetivamente emitido [nao verificado].
-
-A recusa tem caminho EC → CelulaDia → Colaborador. É potencialmente invertido contra edição de dia que adquire C → CelulaDia, se ambos alcançarem a mesma célula. Concorrência efetiva em produção [nao verificado].
-
-A aplicação automática pode copiar fase, calendário, posto, cargo e chave de feriado antigos (`vinculo.py:1149-1154`), enquanto o desfazer pode consumir par de vínculos alterado depois da seleção (`escala_auto_executor.py:137-145`, `vinculo.py:1183-1189`). Na recusa, o retrato pode substituir cadastro posterior (`vinculo.py:1058-1068`). Ocorrências reais [nao verificado].
-
-`exigir_colaboradores_travados` não caberia na entrada desses serviços sem mudança de comportamento, pois o registro da trava é feito por `trava_na_ordem` (`chamados/models.py:3304-3306`), ausente nos caminhos futuros de aplicação/desfazimento e posterior às escritas na recusa (`acoes_chamado.py:149-155`). A guarda caberia após a aquisição já existente na transição do chamado (`chamados/models.py:325-326`), sem cobrir as decisões anteriores.
-
-Arquivos e limites de leitura enviados ao consolidador. Os detalhes transitivos de receivers de `save`, FK efetivamente adquiridas no banco, execução de outbox e configuração de produção permanecem [nao verificado].
-
-_5752 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5753 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
