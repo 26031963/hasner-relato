@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:26** · publicado em **20/12/2026 06:26** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:31** · publicado em **20/12/2026 06:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:31 · sessao f26fce53d0a0 · - · - · origem=Ronald (tmux)
+
+- **K10c — produção.** A célula é lida em `celula.py:891`, antes do gancho de `montar_dna`, e a decisão utiliza essa instância desatualizada em `celula.py:908-913`. O teste demonstra a mudança em `app/ponto/tests/test_kaua_feriado_pela_tela.py:475-491`.
+- **Quatro vermelhos O10-D — uma causa de teste.** As fixtures nasceram sob C, cujo registro permanece na transação do `TestCase`. A porta reutiliza essas travas, enquanto os selos capturam somente SQL posterior. `app/ponto/tests/test_o10b_editar_dia_troca.py:69-93`, `app/ponto/tests/test_o10d_permuta_reciproca.py:41-54,610-636`, `app/ponto/portas/celula.py:185-193,400-422`.
+- **E2 — teste.** Os três callbacks incluem os dois sentinelas no-op de E e C e a reavaliação efetiva do E2. O teto de quatro consultas permanece obrigatório. `app/folha/export.py:582-618`, `app/chamados/services/trava_do_colaborador.py:32-49,74-84`, `app/ponto/portas/celula.py:773-790`, `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:320-335`.
+- **Reduzir a aquisição incondicional de E nos atos humanos.** A edição veta o nascimento pós-demissão antes de exigir E. A troca compõe edições e desfaz o par recusado. A permuta possui guarda própria de desligamento sob C. Conservar C e releitura do dono, já necessária para serializar o desligamento. `app/ponto/portas/celula.py:157-175,891-917,1069-1078,1200-1208,1349-1352`, `app/colaboradores/services/desligamento.py:156-184,230-232`.
+- A retirada de E demanda preservar a lavratura eventual do cartório em edição com transação externa. `app/ponto/services/cartorio.py:2430-2456`. O impacto efetivo está [nao verificado].
+- O10-D tem a porta em produção e a fatia da tela aberta. `app/docs/BACKLOG.md:2805`.
+
+## 20/12 06:31 · sessao 658901ce1e71 · - · - · origem=Ronald (tmux)
+
+- **Grade B1 — defeito do teste.** O dublê de vínculo omite `colaborador_id`, exigido pelo novo carregamento do dono. D5 está correto e conserva a prova das lâmpadas por ocorrência. `app/ponto/tests/test_atela_pergunta_sem_par.py:237-244,266-280`, `app/escala/utils.py:1435-1444`, `app/escala/models.py:1008`.
+- **Modal O50 — defeito da fixture.** A fixture registra somente o ato, deixando vazio o texto corrente. A leitura composta vigente consulta esse texto e exige instante e texto para reconhecer uma resposta. A tela corretamente mostra espera. `app/ponto/tests/test_o50_celula_apos_desligamento.py:1381-1390`, `app/chamados/models.py:3050-3051,5150-5163`, `app/chamados/juizes.py:1745-1754`, `app/templates/chamados/partials/modal_fio.html:220-225,356-357`.
+- D6 deve exigir a escrita do par pela porta `DecisaoPergunta.registrar(..., projecao=...)`, com dono travado e mesmo instante, preservando integralmente as asserções. `app/chamados/models.py:5328-5335`, `app/chamados/services/disputa_emissao.py:1700-1740`, `app/ponto/tests/test_o50_celula_apos_desligamento.py:1388-1394`. O resultado após a cura está [nao verificado].
+
+Nenhum arquivo alterado.
+
+## 20/12 06:31 · sessao 0d25663b6d14 · - · - · origem=Ronald (tmux)
+
+### E2, lavra e R6
+
+- **E2 — defeito do teste.** A fixture cria vínculo ativo sem células, e o regenerador adquire Empresa e Colaborador pelo nascimento. Os dois registros de trava são sentinelas sem trabalho em `on_commit`. O terceiro callback executa o E2. O teste deve continuar exigindo um único callback funcional e o teto de quatro consultas, excluindo especificamente os dois tipos de sentinela. O resultado após essa correção permanece [nao verificado]. `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:71-81,319-335`, `app/ponto/portas/celula.py:400-420,773-790`, `app/folha/export.py:582-618`, `app/chamados/services/trava_do_colaborador.py:34-84`.
+
+- **Lavra — defeito do teste por dependência da forma textual.** O ternário preserva a condição, o argumento mantém o default vazio e a trilha continua registrando o motivo. D2 pode restaurar o `if/else` em `ler_insumos`, conservando a consulta independente de `lavra_pos` para o nascimento posterior à demissão. `app/ponto/tests/test_contract_competencia_lavrada.py:123-133`, `app/ponto/portas/celula.py:238,385-395,426-435,608-616`.
+
+- **R6 — defeito do teste.** A releitura do vínculo entrega outra instância do mesmo colaborador. A identidade relevante é o PK. D4 conserva as asserções que verificam chamadas, datas e competências distintas. `app/ponto/tests/test_r6_dinheiro_acompanha_cadastro.py:89-106`, `app/ponto/portas/celula.py:355-365,414-420,624-629,1570-1581`.
+
+Essas três correções preservam as regras vigentes de competência e dinheiro. Eliminar as travas do nascimento ordinário para satisfazer a contagem do E2 reabriria a concorrência que motivou a releitura do desligamento. O custo adicional de aquisição das travas durante a escrita existe, porém seu impacto medido está [nao verificado]. `app/docs/LEIS.md:160-161`, `app/ponto/portas/celula.py:179-197,400-441`.
+
+O BACKLOG já destina a uma fila própria a concorrência da guarda da lavra e a empresa da instância na edição, enquanto a O10-D mantém aberta a fatia de tela. A O50 tem como primeiro objeto o gerador e reserva o passivo a ato posterior com DIFF e autorização própria. `app/docs/BACKLOG.md:2804-2805,1513`.
 
 ## 20/12 06:26 · sessao 656b184f40f4 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -2355,84 +2386,4 @@ diff --git a/app/core/views.py b/app/core/views.py
 
 LEI-AKITA: origem=app/core/views.py:682, testemunha=LogAuditoria.acao (app/core/models.py:296), RED=app/core/tests/test_auditoria_seletor_de_acao.py:32, quem-mais-le=app/templates/core/log_auditoria.html:25, juizes novos=0, padrao=Single Source of Truth.
 
-## 20/12 05:50 · sessao d80b35211a0d · - · - · origem=Ronald (tmux)
-
-**Fase B — caminho recomendado**
-
-Use `recalcular_fechamento_mes(mes, 2026, colaborador_ids=[cid], somente_leitura=True, lavrar_dias_pagos=False, calcular_devido=True, retornar_objeto=True, propagar_falha=True, agora=agora)` nas duas passadas. O retorno de leitura é um dicionário indexado por colaborador, com objetos `FechamentoMensal` destacados mediante `retornar_objeto=True`. `app/ponto/services/fechamento.py:648-675,1179-1185,1382-1387,2171-2175`.
-
-A hipótese pode alimentar a montagem financeira integral através do carregador real, preservando suas consultas.
-
-```python
-from copy import copy
-from unittest.mock import patch
-from ponto import turnos
-
-real_bap = turnos.batidas_apuraveis
-
-def bap_hipotetica(colab, ini=None, fim=None, *, batidas=None):
-    resposta = real_bap(colab, ini, fim, batidas=batidas)
-
-    def copiar(b):
-        if b.pk in tipos_hipoteticos:
-            recebidas.add(b.pk)
-            b = copy(b)
-            b.tipo = tipos_hipoteticos[b.pk]
-        return b
-
-    if batidas is not None:
-        return [copiar(b) for b in resposta]
-
-    class Copiadas(resposta._iterable_class):
-        def __iter__(self):
-            for b in super().__iter__():
-                yield copiar(b)
-
-    resposta._iterable_class = Copiadas
-    return resposta
-
-with patch.object(turnos, 'batidas_apuraveis', bap_hipotetica):
-    hipotese = recalcular_fechamento_mes(
-        mes, 2026, colaborador_ids=[cid],
-        somente_leitura=True, lavrar_dias_pagos=False,
-        calcular_devido=True, retornar_objeto=True,
-        propagar_falha=True, agora=agora,
-    ).get(cid)
-```
-
-O carregador permanece responsável pelo universo, filtros e ordenação. O fechamento materializa seu resultado e chama a autoridade financeira `apurar_por_fatia`, inclusive com nova consulta de batidas frescas para tratar órfãs. `app/ponto/turnos.py:2992-3025,3158-3163`, `app/ponto/services/fechamento.py:869-870,991-994,1034-1058`. Execução do wrapper na sombra [nao verificado].
-
-Para a medição, obter três vetores e acumular diferenças assinadas e absolutas:
-
-- `FechamentoMensal` gravado, atual devido e hipotético ordenado. Os campos `horas_*` são expressos em horas. `app/ponto/models.py:403-438,467-470`.
-- Os eventos das rubricas de exportação podem ser obtidos por `eventos_do_fechamento_da_competencia(fech)` e mapeados por `_rubricas_map(fech.colaborador.empresa)`. São pares evento/horas e objetos `RubricaDominio` respectivamente. Considerar códigos numéricos cadastrados com `tipo='horas'`. `app/folha/export.py:388-397,419-472,1154-1163`, `app/folha/models.py:46-54`.
-- Faltas exportadas em datas constituem outra unidade. `app/folha/export.py:843-854`.
-
-**Limites**
-
-- `txt_vigente_x_gravado` compara o TXT vigente ao gravado integral da empresa, sem atribuir diferenças a esta obra. `app/folha/export.py:743-791`.
-- A hipótese conserva as atas lavradas, lidas pela grade do mensal. A relavratura consequente ao ato administrativo permanece sem medir. `app/folha/export.py:329-338`, `app/escala/services/leitor_celula.py:487-566`.
-- O fechamento propaga falhas gerais com `propagar_falha=True`, mas possui exceções internas da grade que convertem seus campos em `None`. `app/ponto/services/fechamento.py:1354-1373,1573-1578`.
-- Dinheiro efetivamente exportado errado ou pago [nao verificado].
-
-## 20/12 05:49 · sessao f70ba9e97b1a · - · - · origem=Ronald (tmux)
-
-- `batidas_apuraveis(None)` fornece o universo por queryset, excluindo retratadas e incluindo pendentes de DP. `app/ponto/turnos.py:2992-3024`.
-- `CargaDaJanela([c], ini, fim, dias_anteriores=1)` permite chamar `carga.dia_das_batidas(c, ate=agora)` e obter o histórico apurável por `carga._batidas_lidas[agora].get(c.pk, [])`. O mapa preserva órfãs por PK e recorta a apresentação. `app/ponto/turnos.py:3105-3113,3140-3236,3295-3383`.
-- `janela_com_pad(ini,fim)` amplia dois dias à esquerda e um à direita. `_data_do_turno` situa a entrada ou saída órfã no dia civil ou na véspera. Assim, a consulta de colaboradores candidatos pode selecionar as batidas nesse envelope, usando limites aware e superior exclusivo. O julgamento ainda recebe o histórico inteiro. `app/ponto/turnos.py:255-332,1848-1861,3140-3236`.
-- `grade_espelho_janela(c, batidas, ini, fim, agora=agora, carga=carga)` monta a grade real. A chamada do calendário alimenta as batidas dos seus turnos, deduplicadas por PK. Equivalência entre a grade de período e a consulta isolada em `grade_dia` [nao verificado]. `app/escala/utils.py:2484-2502`, `app/colaboradores/services/calendario.py:443-447`, `app/ponto/services/simular_dia.py:5-8`.
-- `carga.vinculo(c,d)` ou `vinculo_do_dia_carregado(c.pk,d)` fornece o vínculo válido, cujo posto identifica a empresa daquele vínculo. `app/ponto/turnos.py:3385-3390`, `app/escala/alimentacao.py:240-344`, `app/escala/models.py:1008-1009`, `app/colaboradores/models.py:219-221`.
-- A ordenação real é `(timestamp, pk)` por colaborador. Os tipos são `E` e `S`. Para julgamento contrafactual, copiar todo o histórico, alterar somente o tipo das PKs escolhidas e alimentar `_carregar_dias_das_batidas([cid], ini, fim, batidas_exibicao=copias)`. A cópia rasa já é usada pelo pareador. `app/ponto/turnos.py:1947-1952,3140-3236`, `app/ponto/models.py:12-16,29`.
-- As inversões intocáveis são identificadas pela constante `ORIGENS_INTOCAVEIS` e pela aprovação; o escritor também veda retratadas e competência fechada. `app/ponto/services/veredito_celula.py:20,420`, `app/ponto/services/flip_batida.py:29-54`.
-
-## 20/12 05:48 · sessao ea7ec8a7d2dc · - · - · origem=Ronald (tmux)
-
-- `grade_espelho_janela(c, batidas, ini, fim, agora=agora, carga=carga)` consulta a mesma autoridade usada por `grade_dia`. A ordem de `grade['dias']` é `fim - timedelta(days=i)`. A classificação requerida é `tipo_dia == 'folga'`. `app/ponto/services/simular_dia.py:5-8`, `app/escala/utils.py:1007-1025,1944-1999,2484-2503`.
-- `contexto_calendario` aceita janela customizada de até 366 dias e retorna `dias`, contendo `data` e `resolver_dia_oferecido`. A própria função chama o juiz. `None` significa oferta desconhecida. `app/colaboradores/services/calendario.py:96-104,334-345,840-884,897-901,929-936`.
-- `datas_com_decisao_humana(queryset_celulas)` identifica decisões administrativas. Para toda lavra, consulte também `CelulaDia.veredito`, distinguindo as vias `admin` e `cartorio`. `app/ponto/catalogo/vereditos.py:3,16-17`, `app/escala/models.py:1929-1932`.
-- `ORIGENS_INTOCAVEIS`, `aprovada_por_id` e `retratada_em` identificam restrições às inversões. `app/ponto/services/veredito_celula.py:20,417-421`, `app/ponto/services/flip_batida.py:34-35`.
-- A identidade do chamado #35892 pode ser investigada por `ChamadoColaborador` e `dia_do_fato(chamado, fortes=True)`. O dado fornecido não identifica explicitamente o modelo desse número. `[nao verificado]`. `app/chamados/models.py:52-66`, `app/chamados/juizes.py:90-132`, `app/docs/BACKLOG.md:1159`.
-- A grade repareia consultando banco ou carga. Trocar simplesmente o argumento `batidas` não garante uma simulação integral da geometria. `app/escala/utils.py:1584-1587,2027-2049`.
-- O calendário possui capturas internas de exceções. Um coletor de classes via `logging` sem emitir mensagens ou rastros, acompanhado de `engolidos()`, permite identificar essas falhas. `app/colaboradores/services/calendario.py:522-524,539-541,615-617`, `app/core/observ.py:60-82`.
-
-_5477 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5480 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
