@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 17:56** · publicado em **20/12/2026 17:56** (UTC-3)
+> Ultima resposta processada: **20/12/2026 17:58** · publicado em **20/12/2026 17:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 17:58 · sessao eba28a4069c6 · DIA-FILA-ABANDONO-COMPETENCIA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: APROVA-DIFF | onde: app/ponto/management/commands/marcar_abandono_provisorio.py:44
+
+**1. Bloqueio de x_8 — curado na origem.** A recusa antecede qualquer escrita. Para falta finita, a guarda cobre também o intervalo das rejeitadas. A porta cria, reabre ou devolve registro existente sem gravá-lo. Nenhum escape demonstrado. `app/ponto/management/commands/marcar_abandono_provisorio.py:18-26,44-49,130-149`; `app/ponto/services/ausencia.py:576-599,754-763`.
+
+**2. Travas e cache.** Nenhum caminho inverso encontrado. A edição cadastral salva diretamente o tipo e seu signal invalida o cache. A releitura ocorre sob a trava e os consumidores posteriores consultam o catálogo vivo. `app/ponto/services/ausencia.py:1989-2002`; `app/ponto/models.py:1281-1284`; `app/ponto/catalogo/ausencias.py:257-281,430-435`.
+
+A nova trava serializa os lotes de abandono e retém a edição de `falta` até o término da transação. Leituras comuns continuam disponíveis. Espera efetiva [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:37-45`.
+
+**3. Outros atributos.** `efeito` altera precedência, `parcial` condiciona a cobertura intradiária e `exige_documento` altera o estado inicial. A extensão temporal continua governada por `data_fim` e `TIPOS_EM_ABERTO`. `app/ponto/precedencia.py:136-177`; `app/ponto/turnos.py:2685-2690,2922-2938`; `app/ponto/services/ausencia.py:1087-1105`.
+
+**4. Recusa operacional.** O comando está em `FORA_DE_PIPELINE`, como ação de RH sob ordem. O operador recebe `CommandError` explícito. A recusa integral é deliberada e antecede inclusive a criação do bot. Nenhuma escrita parcial. Visibilidade em produção [nao verificado]. `app/config/crons.py:825,1520`; `app/manage.py:18`; `app/ponto/management/commands/marcar_abandono_provisorio.py:37-60`.
+
+**5. Escritores, leitores e selos.**
+
+| Valor | Quem escreve | Quem lê |
+|---|---|---|
+| `codigo`, `fim`, `ativo` | `app/ponto/views_tipos_ausencia.py:67-94`; `app/ponto/services/ausencia.py:1989-2002` | `app/ponto/catalogo/ausencias.py:184-205,249-251`; comando:44-47 |
+| Cache | `app/ponto/catalogo/ausencias.py:261-281` | `app/ponto/services/ausencia.py:245-257`; `app/ponto/turnos.py:2922-2938` |
+| Recusa | `app/ponto/management/commands/marcar_abandono_provisorio.py:48-49` | `app/ponto/tests/test_abandono_nucleo.py:367,396,409,420` |
+
+T1–T5 têm asserções pertinentes. O placar fornecido registra a morte de N1–N5. Confirmação independente [nao verificado].
+
+**Fila desta volta (3)**
+
+1. **Lacuna de selo.** Mover a aquisição da trava para depois da consulta de `em_aberto_permitido` provavelmente sobreviveria aos testes atuais. T5 observa somente a ordem das travas SQL. Execução do mutante [nao verificado]. `app/ponto/tests/test_abandono_nucleo.py:413-449`.
+2. **Contenção.** Medir a espera da edição cadastral durante o lote inteiro. `app/ponto/management/commands/marcar_abandono_provisorio.py:37-45,72-149`.
+3. **Cadastro retroativo.** Uma edição posterior ao commit para `indeterminado` pode ampliar a cobertura das faltas já gravadas com fim nulo. Risco preexistente da porta cadastral. Impacto efetivo [nao verificado]. `app/ponto/views_tipos_ausencia.py:76-86`; `app/ponto/turnos.py:2927-2932`.
+
+**Portão MAO UNICA.** Zero bloqueios demonstrados pelos critérios do PRINCIPIO. `CLAUDE.md:158-174`.
+
+Hash independente, execução dos testes e confirmação em produção [nao verificado]. [nao verificado]
+
+## 20/12 17:57 · sessao a7af4933351f · - · - · origem=Ronald (tmux)
+
+Entreguei ao agente principal a sonda f6 completa, com os cruzamentos de auditoria, a fotografia transacional coerente e os respectivos fundamentos no código.
+
+Limitação decisiva: `vivas()` é o seletor real, mas as contagens específicas de não lidas e atrasadas estão dentro de `lavrar`, que escreve. A sonda calcula a divergência mínima comprovável quando o valor gravado excede o total de pautas vivas. A divergência exata permanece indeterminada nas demais situações. `app/pautas/models.py:57-58`, `app/pautas/services.py:382-398`.
+
+As sobreposições são mensuráveis por destinatário, titular e intervalo de auditoria. Espera, deadlock, simultaneidade efetiva e dinheiro errado exportado permanecem [nao verificado].
+
+## 20/12 17:57 · sessao e0ae632576d4 · - · - · origem=Ronald (tmux)
+
+F1 encaminhada ao consolidador com bloco Python completo, incluindo:
+
+- Comparação do cadastro vigente com o DNA produzido pelas autoridades reais. `app/escala/alimentacao.py:240`, `app/escala/models.py:1399`, `app/ponto/management/commands/gerar_celulas.py:73`.
+- Comparação de minutos previstos e decisão A2 mediante alimentação contrafactual em memória. `app/escala/utils.py:2395`, `app/ponto/precedencia.py:333`.
+- Interseção temporal de portas pelas trilhas de cadastro, regeneração e edição. `app/core/models.py:285`, `app/ponto/portas/celula.py:443,761`.
+- Divergência financeira entre TXT vigente e gravado atual, com competências entregues identificadas pelo juiz oficial. `app/folha/export.py:668,802,879`, `app/folha/services/vigia_txt.py:120`.
+
+Espera, deadlock, causalidade da divergência histórica, valor monetário efetivamente pago incorretamente e duração integral na frota permanecem [nao verificado].
+
+Nenhum arquivo alterado e nenhuma sonda executada.
 
 ## 20/12 17:56 · sessao db24cab1dc2a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -1024,196 +1079,4 @@ Os principais riscos adicionais são:
 
 Quatro comandos utilizados, somente leitura. Nenhum teste executado ou arquivo alterado. [nao verificado]
 
-## 20/12 17:10 · sessao 12207859f27d · MAPA-TRAVAS · leitura · origem=Code
-
-RESUMO: achado | proximo: completar as cadeias de trava dos escritores de colaborador, vinculo e regeneracao | onde: app/ferias/services.py:646-650,888-894; app/colaboradores/services/estrutura.py:74-78
-
-Há uma inversão demonstrável entre **PeriodoAquisitivo e AgendamentoFerias**. A existência de uma ordem global entre Colaborador, Vínculo, Posto e CelulaDia permanece [nao verificado]. A materialização de férias chega à aquisição dos donos depois de travar o período ou agendamento. (`app/ferias/services.py:575-594,646-650,888-894`; `app/ponto/services/ausencia.py:115-125,1626`).
-
-## 1. Mapa dos escritores
-
-Referências utilizadas nas tabelas, relativas à raiz da cópia.
-
-| Referência | Arquivo |
-|---|---|
-| S | `app/ferias/services.py` |
-| V | `app/ferias/views.py` |
-| M | `app/ferias/models.py` |
-| A | `app/ponto/services/ausencia.py` |
-| C | `app/colaboradores/views.py` |
-| E | `app/colaboradores/services/estrutura.py` |
-| F | `app/colaboradores/services/feriado_do_posto.py` |
-| K | `app/colaboradores/services/vinculo.py` |
-| T | `app/chamados/services/trava_do_colaborador.py` |
-| H | `app/chamados/services/fecho_runtime.py` |
-
-A coluna de ordem inclui escritas de linhas existentes por UPDATE e DELETE. Onde a FK está identificada, seu modo e momento efetivos de aquisição permanecem [nao verificado].
-
-### 1.1. Férias
-
-Três sequências verificadas são utilizadas na tabela.
-
-- **PA** — `PeriodoAquisitivo.select_for_update()` (S:499).
-- **AG → PA** — `AgendamentoFerias.select_for_update()`, seguido de `PeriodoAquisitivo.select_for_update()` quando o status admite a operação (S:646-654).
-- **Espelho** — grava AgendamentoFerias → lê Colaborador e Empresa → compara dias → chama `travar_entrega(empresa_id)` se necessário → `PerguntaDisputa.trava_na_ordem(colaborador_id)` se necessário → DELETE Ausencia → chama criação de Ausencia → chama invalidação de fechamento → eventual escrita de Pauta. As implementações finais das travas de Empresa, Colaborador, FechamentoMensal e ContadorPauta estão [nao verificado]. (M:444-449; A:115-125,1609-1662,1670-1693).
-
-Quando o espelho já corresponde ao agendamento, existe retorno anterior à aquisição das travas dos donos (A:1623-1626).
-
-| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda | Origem |
-|---|---|---|---|---|---|---|
-| `agendar_ferias_porta` | PA → INSERT AG → Espelho → UPDATE PA; eventual novo PA e abono (S:300-316,588-594) | S:297,574 | Parcial, saldo sob PA | Espelho na transação; eventual Pauta (A:1670-1693) | Saldo, fracionamento e colisão (S:301,347-354,585-587) | Pessoa (S:277-281) |
-| `executar_agendamento` | PA → INSERT AG → Espelho → UPDATE PA (S:575-594) | S:574 | Parcial | Espelho | Duplicata, saldo e colisão (S:576-587) | Pessoa (V:315,690) |
-| View `agendar_ferias` | Chama escritor acima (V:289,315) | S:574 | Parcial | Espelho | S:576-587 | Pessoa (V:289) |
-| View `agendar_lote` | Agendamentos por item (V:639,675,690) | S:574; atomic geral do lote [nao verificado] | Parcial | Espelho | S:576-587 | Pessoa (V:639) |
-| `registrar_gozo_historico` | PA → INSERT AG → Espelho → UPDATE PA (S:527-558) | S:526 | Parcial, saldo e venda sob PA | Espelho | Datas, teto de venda, saldo (S:524-552) | Pessoa (S:512-519) |
-| `garantir_periodo_aquisitivo` | Advisory por Colaborador → PAs em ordem de pk → INSERT PA ou PA → UPDATE PA (S:424-434,482-487). FK Colaborador (M:119-121) | S:423,483 | Parcial, defaults recebidos (S:425-426) | [nao verificado] | Advisory e sobreposição (S:471-487; M:193-206) | Serviço público (S:416) |
-| View `criar_periodo_aquisitivo` | Cadeia [nao verificado] | V:169 | [nao verificado] | [nao verificado] | [nao verificado] | Pessoa (V:133) |
-| `sincronizar_status_periodo` | PA → UPDATE PA (S:383-399) | S:382 | Parcial, faltas consultadas sob PA (M:144-150) | Nenhum explícito no corpo (S:382-402) | Juiz de status (S:385-399) | Cron/tela (M:152-158) |
-| View `saldo_ferias` | Possível sincronização de PA (M:152-158); chamada específica [nao verificado] | S:382, quando chamada | Parcial | [nao verificado] | S:385-399 | Pessoa (V:108) |
-| View `secao_ferias_colab` | Possível sincronização de PA (M:152-158); chamada específica [nao verificado] | S:382, quando chamada | Parcial | [nao verificado] | S:385-399 | Pessoa (V:852) |
-| `aplicar_art130` | UPDATE PA opcional (S:405-412) | Sem atomic próprio (S:405-413) | Não, na chamada direta | Nenhum explícito (S:405-413) | Comparação de direito (S:409) | Serviço público (S:405) |
-| `cancelar_agendamento_dp` | AG → PA → UPDATE PA → UPDATE AG → Espelho (S:669-674) | S:668 | Parcial | Espelho | Status terminal (S:669; M:305-308) | Pessoa (S:661) |
-| View `cancelar_agendamento` | Cancelamento DP (V:349; S:668-674) | S:668 | Parcial | Espelho | Status terminal (S:669) | Pessoa (V:349) |
-| `executar_cancelamento_admin` | AG → PA → UPDATE PA → rejeição de Ausencia → UPDATE AG → Espelho (S:696-706). UPDATE de Ausencia localizado (A:1763); cadeia completa [nao verificado] | S:691 | Parcial | Espelho | Status (S:695-696) | Pessoa (S:679) |
-| View `cancelar_agendamento_admin` | Cancelamento administrativo acima (V:398) | S:691 | Parcial | Espelho | S:695-696 | Pessoa (V:372) |
-| View `corrigir_concluida_admin` | Cancelamento administrativo permissivo (V:452) | S:691 | Parcial | Espelho | Permite concluído (S:695-696) | Pessoa (V:421) |
-| View `cancelar_admin_massa` | Cancelamento administrativo por item (V:618) | S:691 | Parcial | Espelho | S:695-696 | Pessoa (V:575) |
-| `corrigir_datas_agendamento` | AG → PA → apagar Ausencia → UPDATE AG → Espelho → UPDATE PA (S:724,742,746,748). Cadeia de apagar Ausencia [nao verificado] | S:723 | Parcial | Espelho | Status e saldo (S:724-731) | Pessoa (S:753-755) |
-| View `editar_datas_admin` | AG → PA → correção de datas (V:537,542) | V:535; S:723 | Parcial | Espelho | S:724-731 | Pessoa (V:471) |
-| `remarcar_agendamento` | AG → PA → apagar Ausencia → UPDATE AG → Espelho → UPDATE PA (S:724-748,762) | S:723 | Parcial | Espelho | Status, início e saldo (S:724-731) | Pessoa (S:758) |
-| View `editar_agendamento` | Remarcação acima (V:744) | S:723 | Parcial | Espelho | S:724-731 | Pessoa (V:708) |
-| `aprovar_solicitacao` | UPDATE Solicitação → PA escolhido pelo limite de concessão → INSERT AG → Espelho → UPDATE PA (S:773-806) | S:772,791 | Parcial, período e saldo relidos; solicitação recebida | Espelho | Saldo, `full_clean` (S:785-788,802) | Pessoa (S:765) |
-| `rejeitar_solicitacao` | UPDATE Solicitação (S:818); FK Colaborador (M:510-512) | Sem atomic próprio (S:812-819) | Não na chamada direta (S:812-818) | [nao verificado] | Guarda de trava [nao verificado] | Pessoa (S:812) |
-| View `avaliar_solicitacao` | Solicitação FOR UPDATE (V:802); sequência dos ramos [nao verificado] | V:801 | [nao verificado] | [nao verificado] | [nao verificado] | Pessoa (V:795) |
-| `editar_periodo_aquisitivo` | Advisory por Colaborador → PAs por pk → PA alvo → UPDATE PA (S:482-487,859-872) | S:854 | Parcial, PA relido; admissão sem trava Colaborador comprovada (S:866-867) | Nenhum explícito (S:854-878) | Direito cobre consumidos e sobreposição (S:861-874) | Serviço público (S:846) |
-| View `editar_periodo` | [nao verificado] (V:884) | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | Pessoa (V:884) |
-| `excluir_periodo_aquisitivo` | PA → verificação de agendamentos ativos → apagar Ausencia e DELETE AG → DELETE PA (S:888-894; M:451-454) | S:887 | Parcial | Invalidação derivada [nao verificado] | PA sem agendamento ativo (S:889-891) | Serviço público (S:881) |
-| View `excluir_periodo` | [nao verificado] (V:915) | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | Pessoa (V:915) |
-| `pedir_confirmacao` | AG → PA → UPDATE AG, sem alteração dos campos que disparam espelho (S:904-907; M:442-449) | S:903 | Sim, estado de AG | Nenhum explícito (S:903-909) | Recusa cancelado (S:904) | Pessoa/DP (S:897-899) |
-| View `agendamento_enviar` | [nao verificado] (V:938) | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | Pessoa (V:938) |
-| `registrar_resposta_do_colab` | AG → PA → UPDATE AG, sem campos do espelho (S:922-929; M:442-449) | S:921 | Sim, estado de AG | Nenhum explícito (S:921-931) | Status e ação (S:919-922) | Pessoa (S:912-914) |
-| View `agendamento_colab_responder` | [nao verificado] (V:983) | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | Pessoa (V:983) |
-| `vender_dias_do_periodo` | PA → UPDATE PA (S:939-952) | S:938 | Sim, saldo do PA | Nenhum explícito (S:938-954) | Teto e saldo (S:940-949) | Pessoa (S:938-952) |
-| View `vender_dias` | Venda acima (V:1036) | S:938 | Sim, saldo do PA | Nenhum explícito (S:938-954) | S:940-949 | Pessoa (V:1024) |
-| `alinhar_status_por_data` | AG FOR UPDATE → UPDATE AG → Espelho, quando muda status (S:969-973) | S:968 | Parcial | Espelho | Cancelado terminal (S:971) | Cron (S:957-964) |
-| `realinhar_concedidos` | PA → UPDATE PA → auditoria (S:192-206) | S:191 | Sim, PA e soma | Trilha dentro do atomic (S:202-206,460-468) | Soma maior que concedidos (S:194) | Serviço público (S:191-206) |
-| `reverter_realinhamento` | PA → UPDATE PA → auditoria (S:229-238) | S:228 | Sim, PA e último ato | Trilha dentro do atomic (S:237-238) | Identidade e último ato (S:230-232) | Serviço público (S:228-238) |
-| Admin `AfastamentoAdmin` | CRUD com FK Colaborador (M:510-512). Aquisição efetiva [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | Pessoa (`app/ferias/admin.py:4-15`) |
-
-### Comandos de férias
-
-| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda | Origem |
-|---|---|---|---|---|---|---|
-| `realinhar_concedidos_ferias --apply` | PA → UPDATE PA (S:192-206) | `app/ferias/management/commands/realinhar_concedidos_ferias.py:175` | Sim, PA | Arquivo de aplicação gravado e `fsync` antes do commit (mesmo arquivo:175-182) | S:194 | Pessoa, argumento `--por` (mesmo arquivo:96-106) |
-| `realinhar_concedidos_ferias --reverter` | PAs em ordem de pk → PA reentrante por item (mesmo arquivo:123-133) | Mesmo arquivo:123 | Sim, PA | Auditoria (S:237-238) | S:230-232 | Pessoa |
-| `listar_ferias_dp --simular` | Cancelamento administrativo → consultas dos demais PAs (`app/ferias/management/commands/listar_ferias_dp.py:98-111`) | Mesmo arquivo:98 | Parcial | [nao verificado] | Banco sombra e rollback (mesmo arquivo:52-53,109-111) | Pessoa; restrito à sombra |
-| `alertar_ferias_vencendo` | PA → UPDATE PA, por período (`app/ferias/management/commands/alertar_ferias_vencendo.py:26-32`; S:383-399) | S:382 | Parcial, status anterior e Colaborador carregados antes (comando:22-32) | Push depois das portas (comando:48-85) | S:385-399 | Cron (comando:2) |
-| `sincronizar_status_ferias` | Alinhamento de status descrito em S:957-973; corpo do comando [nao verificado] | S:968 | Parcial | Espelho | S:971 | Cron (S:957-959) |
-| `pautas_de_ferias` | Consulta Pauta viva → `escrever` (`app/ferias/management/commands/pautas_de_ferias.py:145-170`). Trava Pauta/ContadorPauta [nao verificado] | [nao verificado] | [nao verificado] | Pauta com `--aplicar` (comando:161-170) | Duplicidade (comando:151-157) | [nao verificado] |
-| `alertar_retornos` | Consulta e push DP (`app/ferias/management/commands/alertar_retornos.py:20-45`); escrita interna do push [nao verificado] | [nao verificado] | [nao verificado] | Push (comando:20-45) | [nao verificado] | [nao verificado] |
-
-### 1.2. Cadastros de Empresa e Posto
-
-O código lido utiliza `EscalaColaborador` para o vínculo consultado pelas regenerações (K:989-990). Sua equivalência integral à entidade denominada VinculoEscala no aval permanece [nao verificado].
-
-| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda | Origem |
-|---|---|---|---|---|---|---|
-| `form_empresa`, criação | INSERT Empresa (C:540-597; E:13-15) | Sem atomic próprio em E | Não, consulta de unicidade anterior (C:584) | [nao verificado] | CNPJ único (`app/colaboradores/models.py:43`) | Pessoa (C:540-597) |
-| `form_empresa`, edição | UPDATE Empresa, save inteiro (C:543; E:18-22) | Sem atomic próprio em E | Não | [nao verificado] | Guarda de trava [nao verificado] | Pessoa (C:540-597) |
-| `criar_empresa` | INSERT Empresa (E:13-15) | Sem atomic próprio | [nao verificado] | [nao verificado] | Unicidade do CNPJ (`app/colaboradores/models.py:43`) | Serviço público |
-| `atualizar_empresa` | UPDATE Empresa, save inteiro (E:18-22) | Sem atomic próprio | Não (E:18-22) | [nao verificado] | Guarda de trava ausente no corpo (E:18-22) | Serviço público |
-| `normalizar_cnpj_empresa` | UPDATE Empresa (E:25-28) | Atomic do comando abaixo | [nao verificado] | [nao verificado] | [nao verificado] | Serviço público |
-| `form_posto`, criação | INSERT Posto (E:43-45). FKs Empresa, Praça, Município (C:899-915) | Sem atomic próprio em E | [nao verificado] | Nominatim/ViaCEP antes do serviço (C:858-872) | Validações do formulário (C:781-935) | Pessoa |
-| `form_posto`, edição | UPDATE Posto → evento de mudança de município → consulta vínculos → regenerações (E:53-78; K:989-998). Travas internas das regenerações [nao verificado] | E:66 | Parcial, município anterior antes de UPDATE (E:74) | Nominatim/ViaCEP antes do atomic (C:858-872) | Recusa alteração de marca de feriado por essa porta (E:71-73) | Pessoa (C:781-935) |
-| `criar_posto` | INSERT Posto (E:43-45), FKs acima | Sem atomic próprio | [nao verificado] | [nao verificado] | [nao verificado] | Serviço público |
-| `atualizar_posto` | UPDATE Posto → regenerações condicionais (E:74-78; K:989-998) | E:66 | Parcial | Regenerações chamadas dentro do atomic (E:78) | E:71-73 | Serviço público |
-| `toggle_posto` | UPDATE Posto (E:82-87) após contar Colaboradores ativos (C:951-953) | Sem atomic próprio em E | Não (C:947-960) | [nao verificado] | Validação de ativos antes da escrita (C:951-953) | Pessoa (C:943-961) |
-| `gravar_posto_ativo` | UPDATE Posto (E:82-87) | Sem atomic próprio | Não (E:82-87) | [nao verificado] | Guarda de trava ausente no corpo (E:82-87) | Serviço público |
-| `definir_municipio_posto` | UPDATE Posto → releitura Posto → regenerações condicionais (E:102-106; K:989-998) | E:98 | Parcial, município anterior antes do UPDATE | Regenerações dentro do atomic (E:106) | Comparação do município (E:102-106) | Serviço público |
-| `aplicar_marca` | Três segmentos separados, detalhados abaixo (F:325-374) | F:325,347,365 | Parcial | Auditoria e chamadas de transição/regeneração dentro dos respectivos atomics (F:340-343,355-360,373-374) | Releitura Posto, revalidação marca e motivo (F:314-320,331-334,349,367) | Comando (`app/colaboradores/management/commands/marcar_feriado_do_posto.py:122`) |
-| `reaplicar_marca` | Mesma sequência de `aplicar_marca` (F:377-379) | F:325,347,365 | Parcial | Mesmos efeitos (F:377-379) | Marca relida (F:327-330) | Serviço público |
-| `previa_da_marca` | Simulação da alteração (F:390-428) | F:418-424 | Parcial | Rollback (F:418-424) | `HASNER_SOMBRA` (F:398-402) | Sombra; produção barrada por F:399-401 |
-| Serviço de retomada do vínculo | UPDATE EscalaColaborador (K:930) → auditoria (K:932-934) → regenerações (K:943-952) | K:896 | Parcial, vínculo/cargo lidos antes da escrita (K:926-939) | Auditoria e regenerações no atomic (K:932-952) | Data de hoje e idempotência (K:924-926) | Chamado por F:373-374 |
-| Serviço de regeneração por mudança de município | Consulta vínculos por `colaborador_id,pk` → `regenerar_celulas_vinculo` → `regenerar_futuras_do_cadastro` (K:989-998). Travas internas [nao verificado] | Chamadores E:66,98 | [nao verificado] | Regenerações durante o atomic do chamador | Vigência do vínculo (K:991) | Serviço público (K:962) |
-| `form_praca` | INSERT/UPDATE Praça (C:613-642; E:31-40) | Sem atomic próprio em E | [nao verificado] | [nao verificado] | [nao verificado] | Pessoa |
-| Comando `marcar_feriado_do_posto` | Chama `aplicar_marca` (`app/colaboradores/management/commands/marcar_feriado_do_posto.py:122`) | F:325,347,365 | Parcial | F:340-343,355-360,373-374 | F:349,367 | Cron/pessoa [nao verificado] |
-| Comando `backfill_municipio_posto` | Chama `definir_municipio_posto` (`app/colaboradores/management/commands/backfill_municipio_posto.py:93`) | E:98 | Parcial | E:106 | E:102-106 | Cron/pessoa [nao verificado] |
-| Comando `normalizar_identificadores` | UPDATE Empresa via `normalizar_cnpj_empresa` (comando:112; E:25-28); demais escritas [nao verificado] | `app/colaboradores/management/commands/normalizar_identificadores.py:106` | [nao verificado] | [nao verificado] | [nao verificado] | Cron/pessoa [nao verificado] |
-| Comando `sincronizar_feriado_admin` | Porta localizada (`app/colaboradores/management/commands/sincronizar_feriado_admin.py:50`), cadeia [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] |
-| `EmpresaAdmin` | Classe localizada (`app/colaboradores/admin.py:8`), permissões e escritas [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | Pessoa |
-| `PostoAdmin` | Declarado `SoLeitura` (`app/colaboradores/admin.py:33`) | — | — | — | Classe `SoLeitura` | Pessoa |
-
-#### Ordem interna da marca de feriado
-
-| Segmento | Ordem observada |
-|---|---|
-| Alteração da marca | Posto `FOR NO KEY UPDATE` (F:326) → releitura/plano (F:331-334) → UPDATE `opera_em_feriado` (E:90-96) → auditoria (F:340-343) |
-| Tratamento de cada chamado | Posto `FOR NO KEY UPDATE` (F:348) → releitura de marca, candidato e dono (F:349-353) → `transicionar_com_pauta` (F:355) → `nota.anexar_ocorrencia` (F:356-360). Transição e escrita de pautas dentro de atomic (H:164-172); travas finais [nao verificado] |
-| Tratamento de cada vínculo | Posto `FOR NO KEY UPDATE` (F:366) → releitura de marca e vínculo (F:367-370) → UPDATE EscalaColaborador (K:930) → auditoria (K:932-934) → regenerações (K:943-952) |
-
-A trava de Posto protege a marca relida. A releitura dos chamados, vínculos e cargos ocorre sob Posto, sem prova de que as linhas de Colaborador e vínculo já estejam travadas nesse momento (F:349-353,367-370; K:926-939).
-
-### 1.3. Colaboradores, signals e admin
-
-| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda | Origem |
-|---|---|---|---|---|---|---|
-| `passe_livre` | Colaborador via `gravar` (C:164-184). Trava interna [nao verificado] | [nao verificado] | Não na view | Auditoria depois da gravação (C:191-210) | Motivo obrigatório (C:171-180) | Pessoa (C:152-161) |
-| `vincular_folga` | Vínculo via `trocar_calendario_de_folga` → histórico → foto de folgas (C:232-253). Travas internas [nao verificado] | [nao verificado] | Não na view | Histórico e foto depois do serviço (C:247-253) | Permissão `editar_escalas` (C:228-231) | Pessoa |
-| `vincular_posto` | Escritor `salvar_inteiro` de Colaborador → HistoricoVinculo (C:377-379). Trava interna e FK Posto [nao verificado] | C:376 | Não na view (C:350-376) | Histórico dentro do atomic (C:378-379) | Permissão `editar_postos` (C:344-347) | Pessoa |
-| `ColaboradorAdmin` | Declarado `SoLeitura` (`app/colaboradores/admin.py:48,65-71`) | — | — | — | Classe `SoLeitura` | Pessoa |
-| `DeviceColaboradorAdmin` | Edição de Device com FK Colaborador/Posto (`app/colaboradores/admin.py:75-97`). Aquisição efetiva dos pais [nao verificado] | [nao verificado] | [nao verificado] | Signal candidato (`app/colaboradores/signals.py:105-106`) | [nao verificado] | Pessoa |
-
-### Portas localizadas cuja cadeia de escrita ficou pendente
-
-Estas linhas completam o inventário **localizado** de candidatos. Sua condição de escritor de entidade-alvo, quando ainda não demonstrada, está [nao verificado].
-
-| Porta | Entidades e ordem | Atomic | Relê cadastro? | Efeitos externos | Guarda | Origem |
-|---|---|---|---|---|---|---|
-| `vincular_escala` (C:428) | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] |
-
-[truncado em 20000 de 40045 caracteres]
-
-## 20/12 17:10 · sessao 8b1f29003ca7 · - · - · origem=Ronald (tmux)
-
-**Item 3 — proteção das entregas ainda insuficiente para abrir a fatia.**
-
-| Saída | Guarda existente | Resultado |
-|---|---|---|
-| Tela do espelho | `folha_manda` aplica os totais da folha ou lavratura, quando disponíveis. | Proteção parcial. A autoridade do período recebe previsto e intervalo vivos, e devolve dias e resultado apurados. `app/ponto/services/espelho.py:1211-1218,1295-1328,1369-1394`; `app/relatorios/cartao_pela_celula.py:353-396`. |
-| PDF reemitido | Mesma autoridade da tela, com `periodo_exato=True`. | Herda a leitura dinâmica dos dias e a soma de previsto. Os totais mensais podem ser sobrescritos pela folha. `app/relatorios/pdf_espelho.py:239-259,289-323`; `app/ponto/services/espelho.py:1337-1345`. |
-| TXT reemitido | Porta de exportação, classificação e recálculo em modo somente leitura. | Nova montagem a partir dos fechamentos lidos. Igualdade dos resultados [nao verificado]. `app/folha/views.py:155-162,177-210,254-260,282-303`. |
-| TXT original | Download de `ExportacaoDominio.conteudo`. | Cópia fiel do registro gravado. `app/folha/views.py:590-605`. |
-
-A autoridade existente da entrega é `competencia_entregue`, pela tripla empresa, mês e ano do TXT vigente. Sua extensão `competencia_fechada_para_celula` contempla também o holerite publicado. `app/folha/export.py:668-740`.
-
-Qualquer proteção por dia deve consultar a competência pela ponta final de `janela_atual(data, empresa)`, que incorpora o corte da empresa. A data civil isolada é insuficiente. `app/ponto/janelas.py:22-45,66-75`.
-
-Não foi demonstrada guarda de leitura integral comum às três saídas. A guarda atualmente existente em `competencia_fechada` protege escrita pelo estado aprovado/exportado. `app/ponto/janelas.py:87-104`.
-
-**Saldo [nao verificado]** — corpo de `_ler_folha`, porta `abrir_a_porta` e comportamento integral do fechamento em `somente_leitura`, além da igualdade concreta dos documentos referentes aos 660 minutos entregues. Três comandos de shell utilizados. Nenhum arquivo alterado.
-
-## 20/12 17:10 · sessao 1dbbcce27a35 · - · - · origem=Ronald (tmux)
-
-**Nenhuma das três opções satisfaz integralmente o contrato.** O zero na fonte numérica já entra no julgamento monetário do motor, inclusive quando `eh_dia_trabalho` conserva `True`. `app/ponto/motor_calculo_v2.py:1425,1612-1675`.
-
-| Consumidor | True | False | None |
-|---|---|---|---|
-| `minutos_previstos_do_dia`, `intervalo_declarado_do_dia` | Calculam pelos marcos | Zero | Zero |
-| Motor, partição de períodos | Comum | FT, exceto intermitente | Comum |
-| Motor, banco semanal | Conta dia previsto | Exclui | Exclui |
-| Calculador, `_dia_de_trabalho` | True | False | True |
-| Regra auxiliar `folga_trabalhada_do_dia` | Sem FT | FT | Consulta folga semanal |
-
-Fontes respectivamente `app/escala/utils.py:2373-2392,2421-2456`, `app/ponto/motor_calculo_v2.py:2729-2778,3743-3749`, `app/ponto/calculador/alimentacao.py:503-516`, `app/ponto/calculador/regras.py:494-503`.
-
-Com batida e período trabalhado, `False` pode criar FT, HE100 de feriado ou horas comuns conforme escala certa, feriado e ciclo. Sem minutos, inexiste valor de FT. `app/ponto/calculador/regras.py:370-376,398-455,494-503,795-796`.
-
-**Contraexemplo para manter True ou devolver None.** Célula posterior True, previsto hoje positivo, feriado, período com minutos trabalhados, empresa na janela de HE e autorização ausente. O zero novo aciona o bloqueio de jornada sem previsto mesmo sem `_por_folga`, zera trabalhado, HE, intra e noturno e transfere os minutos para pendência. A resposta positiva atualmente impede esse bloqueio. `app/ponto/motor_calculo_v2.py:1612-1629,1637-1675,2732-2745`.
-
-O sítio dependente da DIA-DA-BATIDA-JUIZ-UNICO é `app/ponto/motor_calculo_v2.py:2729-2745`, associado ao bloqueio em `1594-1675`. O banco semanal também requer conservação de comportamento, pois exclui `False` e `None` dos dias previstos. `app/ponto/motor_calculo_v2.py:3743-3749`.
-
-Para falta sem batida, a soma de minutos pela fonte numérica passa a zero, mas a conservação da contagem e do veredito está [nao verificado]. `app/ponto/motor_calculo_v2.py:1451-1468`.
-
-Três consultas de shell realizadas, exclusivamente de leitura. Execução dos casos, rubricas concretas em produção e chamadores efetivos da regra auxiliar `folga_trabalhada_do_dia` permanecem [nao verificado].
-
-_5825 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5828 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
