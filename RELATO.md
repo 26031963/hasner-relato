@@ -1007,6 +1007,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 03:32 colhido COMPETENCIA-PAGA-UM-JUIZ verif_k3/r.rc (03:31 rc=0): bloqueia 1, fila 4. anotar_vigencia (folha/models.py:234) le o banco de novo depois da carga; TXT novo entre as duas leituras faz K6 e K10 dizerem nao entregue. Conferido no codigo pela sessao; a classe sao 7 leitores com o acervo inteiro
 - 03:32 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: construtor_k4 (eleicao da vigencia sobre a mesma leitura + os 4 itens da fila) -> Codex construtor
 - 03:32 PUXADA COMPETENCIA-PAGA-UM-JUIZ -> vaga Codex livre
+- 03:35 superado P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO verif_mi2/r.rc (03:34 rc=3): nao abriu pelos 4 vermelhos da rq2 na volta_mi2, curados na rq3; quem verifica e o verif_mi3. recorte_mi2: rc=0 controle verde, RED vermelho e mutantes mortos 03:34:45
+- 03:38 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_jan1/r.rc (03:36 rc=0): bloqueia 1, fila 4. veredito_celula so desfaz quando nada foi gravado; entrada aceita com saida recusada carimba o dia incompleto. Conferido no codigo pela sessao, sem execucao; recorte_jan1 verde, 6 mutantes mortos
+- 03:38 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: construtor_jan2 (Resolver grava o dia inteiro ou nada + F1 do laudo) -> Codex construtor. Fila: F2 custo do lote e F3 corrida entre julgamento e escrita, por medir; F4 catraca no rebase
+- 03:38 PUXADA DIA-DA-BATIDA-JUIZ-UNICO -> vaga Codex livre
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
@@ -15300,6 +15304,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 03:37:37 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:bcc6acc007 (6480 car., na trilha privada)
 
 **20/12 03:13:52 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:66950fdfb7 (686 car., na trilha privada)
 
