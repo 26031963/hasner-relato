@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 11:17:38.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (20.0 MB). Acoes na janela: **326**.
+**Medido em 20/12/2026 11:21:55.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (20.0 MB). Acoes na janela: **327**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 11:18:30 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/VINCULO-DE-HOJE-FORA-DO-CENSO; cat $D/recorte_pr5/r.rc; cat $D/recorte_pr5/placar.txt 2>/dev/null \| cut -c1-200; ls $D \| grep pr5; for x in volta_pr5 verif_pr5; do echo "$x: $(cat $D/$x/r.rc 2>/dev/null)"; done; head -1 $D/PROXIMO.md \| cut -c1-600 python3 - <<'E' import datetime,os H=datetime.datetime.now().strftime('%H:%M'); O='VINCULO-DE-HOJE-FORA-DO-CENSO' ...` |
 | 11:15:48 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/ABSOLVIDA-PELA-FOLGA/leitura_9 sed -e 's#logs/FILA-LIVRE/entrada_2012b#logs/ABSOLVIDA-PELA-FOLGA/leitura_9#g' -e 's#CODEX_OBRA=FILA-LIVRE#CODEX_OBRA=ABSOLVIDA-PELA-FOLGA#' logs/FILA-LIVRE/entrada_2012b/lanca.sh > $D/lanca.sh; bash -n $D/lanca.sh && grep -c 'ABSOLVIDA-PELA-FOLGA' $D/lanca.sh python3 - <<'E' import datetime H=datetime.datetime.now().strftime('%H:% ...` |
 | 11:15:36 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/FILA-LIVRE/entrada_2012b/lanca.sh; O=logs/ABSOLVIDA-PELA-FOLGA; D=$O/leitura_9; mkdir -p $D; grep -n 'INTERVALO nao toca\\|INTERVALO não toca' app/docs/CORTES.md \| cut -c1-700 \| head -3 cp $O/rastro_8/sonda.out $D/x_1_rastro.txt; cp $O/rastro_8/sonda.py $D/x_2_sonda.md head -12 $O/PROXIMO.md > $D/x_3_proximo.md; git diff 4c2c73a300a90d77f6fb5e2a9665cf974fbfa ...` |
 | 11:15:21 | Bash |  | `cd /home/ronald/saas-hasner; for n in 736 773 774 775 776 837; do sed -n "${n}p" app/docs/CORTES.md \| cut -c1-1800; echo; done; echo "### f21c"; git diff --stat 4c2c73a30...64b6ef1790a758c80bc153a5979683d1d9ea950f \| tail -40 \| cat; git diff 4c2c73a30...64b6ef179 -- app/ponto/management/commands/detectar_ausencias.py \| head -60; echo "### g3"; git diff --stat 4c2c73a30...ffb0e9590 \| cat \| tai ...` |

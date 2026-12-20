@@ -1316,6 +1316,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 11:15 DIA-DA-BATIDA-JUIZ-UNICO: jan4 espera o pouso da INTERVALO-PRE-ASSINALADO-CONTRATO (CORTES.md:847): a f21c reescreve o mesmo bloco do aviso em detectar_ausencias.py
 - 11:15 colhido ABSOLVIDA-PELA-FOLGA rastro_8/r.rc (11:14 rc=0): 7 de 7 casos lidos
 - 11:15 DESPACHO ABSOLVIDA-PELA-FOLGA: leitura_9 -> Codex, qual produtor entrega o dia errado e contrato da fatia
+- 11:18 colhido VINCULO-DE-HOJE-FORA-DO-CENSO recorte_pr5/r.rc (11:18 rc=0): controle verde, RED e mutantes no esperado; volta e verificador seguem em cadeia
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
