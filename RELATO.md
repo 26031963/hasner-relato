@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald -- (20/12 16:44) PRONTO PARA CLEAR. Marco: ABONO-LE-O-CATALOGO a11 no ar, 72b4c4691, deploy ok 16:44:22, 142 selos de host verdes. Destacados seguem sozinhos, com rc em arquivo. Na retomada, primeiro: (1) colher laco_m7c da COMPETENCIA-PAGA-UM-JUIZ (decisao: continuar; trocar so a linha 397 de app/ponto/tests/test_tela_gestao_he_filtros.py para "pagas", sobre bf5f18434) e abrir o construtor_m7d; (2) colher host_a11 e pouso_a11; (3) pouso_in1 armado, com os dois laudos APROVADO, espera so a host_cj5; (4) rearmar a espera unica
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (16:46) -- (20/12 16:44) PRONTO PARA CLEAR. Marco: ABONO-LE-O-CATALOGO a11 no ar, 72b4c4691, deploy ok 16:44:22, 142 selos de host verdes. Destacados seguem sozinhos, com rc em arquivo. Na retomada, primeiro: (1) colher laco_m7c da COMPETENCIA-PAGA-UM-JUIZ (decisao: continuar; trocar so a linha 397 de app/ponto/tests/test_tela_gestao_he_filtros.py para "pagas", sobre bf5f18434) e abrir o construtor_m7d; (2) colher host_a11 e pouso_a11; (3) pouso_in1 armado, com os dois laudos APROVADO, espera so a host_cj5; (4) rearmar a espera unica
 
 PAREI: censo-DIA-FILA-ABANDONO-COMPETENCIA | RESPONDIDA por brief corrigido (09:53) -- a recusa era de forma (lista lida como pergunta de lei); construtor_ab3 relancado
 
@@ -604,6 +604,18 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
   FALHA E LIMITE = depois do aceite, erro de transporte segue ERRO-INFRA rc 71; timeouts de ping, estado e pedido como hoje; espera na fila da pista sem teto, por escolha do aval
   COMO SE MEDE = ROTA VM por motivo, jobs aceitos por pista, fila da trava e espera media na pista, 2 h antes e 2 h depois
   QUEM DESLIGA = git revert do pouso
+- 16:47 retomada pelo HANDOFF (clear_auto); CLEAR do topo marcado RESPONDIDA
+- 16:47 colhido COMPETENCIA-PAGA-UM-JUIZ laco_m7c/r.rc (16:41 rc=0): continuar; so a frase da linha 397 do teste da tela de HE muda
+- 16:47 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: m7d, uma linha de teste sobre bf5f18434 -> Codex construtor (logs/COMPETENCIA-PAGA-UM-JUIZ/construtor_m7d)
+- 16:47 colhido ABONO-LE-O-CATALOGO pouso_a11/r.rc (16:44 rc=0): no ar em 72b4c4691, deploy ok 16:44:22
+- 16:47 colhido ABONO-LE-O-CATALOGO host_a11/r.rc (16:43 rc=0): 142 selos de host verdes
+- 16:47 colhido MAPA-TRAVAS leitura_a3/r.rc (16:45 rc=0): parte entregue, com achado de ordem entre Pauta e ContadorPauta; entra na sintese
+- 16:49 colhido MAPA-TRAVAS leitura_a4/r.rc (16:47 rc=0): parte entregue, com achado; entra na sintese
+- 16:49 colhido AVISO-ABONO-EM-DIA-TRABALHADO inteira_ja13/r.rc (16:47 rc=0): NAO vale; o lancador mediu a copia da HJ-066 (2606d54f9) no lugar da juncao 09d07953d
+- 16:49 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: inteira_ja13b, agora na copia certa -> pista
+- 16:49 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: f21f, a fixture do T4 passa ao turno partido sem celula (leitura_t4; 0 vinculos no motor partido na janela medida) -> Codex construtor
+- 16:49 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: m7d lida (1 linha de teste); commit, volta e verificador em cadeia -> pista e Codex
+- 16:49 DESPACHO PIRAMIDE-DOS-JUIZES: jp4 a032ea33c = jp3 sobre a main 72b4c4691, arvore igual a do merge provado; volta -> pista, tres verificadores -> Codex
 - 20:52 colhido UI-PILULA-HE-CENTRAL-SALDO volta_uh1/r.rc (20:50 rc=0): volta verde, 20951 testes; falta o recorte_uh1
 - 20:52 ROTULO-APLICADA-SEM-BATIDA: volta_ap1 verde (20954); falta o recorte_ap1 para o verif_ap1 abrir
 - 21:02 colhido PISTA-PESO dossie_sem_transbordo/r.rc (20:55 rc=0): verde, 0 perguntas de lei; amostra conferida em bin/suite.sh:496-654 e nos dois selos
@@ -16078,6 +16090,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 16:47:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ae39431303 (632 car., na trilha privada)
 
 **20/12 15:43:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:501a700e76 (358 car., na trilha privada)
 
