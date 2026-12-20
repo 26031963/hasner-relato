@@ -1,4 +1,4 @@
-AVISO: CLEAR devido desde 06:47
+AVISO: CLEAR devido desde 06:53
 PAREI: censo-SELOS-LENTOS-CENSO-300 | RESPONDIDA por aval conferido (06:10) -- faltava o recibo da conferencia da ORDEM-VIVA-1912-1005; construtor_nv1 aberto na vaga 1
 
 PAREI: ! ABONO-LE-O-CATALOGO B3 | espera Ronald -- (20/12 05:32) pronta para pousar, opus final APROVADO, TXT igual em 10, 11 e 12; falta so `libera B3 ABONO-LE-O-CATALOGO`; com ele: rearme, commit do merge na copia e pouso_ja10b -- (05:51) a main andou para 464118b3a: juncao refeita em /home/ronald/wt-abono-ja11, arvore f746698c7; a inteira_ja11 e novo opus final vem antes do pouso
@@ -1165,6 +1165,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:15 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: construtor_ab2 -> Codex, em espera pela janela das 06:00-07:30 -- causa lida no codigo: o segundo cadastro do teste trava o primeiro para numerar a matricula (app/colaboradores/models.py:436) e a pergunta de ordem le esse resto; o comando nao muda; diag_ab1 confirma na execucao
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
+- 06:54 o aviso de clear das 06:47 foi RESPONDIDA por clear_auto (06:50); o topo volta a AVISO desde 06:53 por pedido do hook de Stop (janela sem operador)
+- 06:53 vagas de construtor: 2 livres, nenhum brief pronto. travada por: SELOS-LENTOS, ESMERIL, PISTA-PESO, PIRAMIDE, INTERVALO, DIA, COMPETENCIA e O50 = fila da trava e das pistas; EC141 = INTERVALO; VAO = `!` do motor; REGISTRO-LIMPO e LIMPEZA-3 = data 23/12 18:00; ABONO = inteira_ja11, opus final e B3 do Ronald
+- 06:53 colhido ORFAS-FILA-DO-VERIFICADOR recorte_s1/r.rc (06:53 rc=0) -- rc=0 controle verde, RED vermelho e mutantes mortos 06:53:15; verif_s1 aberto em cadeia no Codex
+- 06:53 colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c15/r.rc (06:50 rc=0) -- diff lido inteiro: editar_dia, troca e permuta travam so o dono, resto e teste; commit ea71ba4ef na copia, sem pouso; testes ainda nao rodados
+- 06:53 superado O50-CELULA-APOS-DESLIGAMENTO recorte_c13/r.rc (06:52 rc=1) -- encerrado por mim sem placar, trocado pelo da c15; os 4 jobs so esperavam a trava, nenhum conteiner era dele
+- 06:53 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: recorte_c15 (controle, RED, REDMAIN e 43 mutantes, 9 novos) e volta_c15 -> trava e pistas; verif_c15 -> Codex, so com os dois no esperado
 - 06:47 colhido INTERVALO-PRE-ASSINALADO-CONTRATO laco_f20d/r.rc (06:46 rc=0) -- os 7 bloqueios confirmados pela leitura do Codex, 4 causas; DECIDIDO PELA LEI-AKITA 1, 2 e 4 e corte INTERVALO-REFATORA-NO-JUIZ-1812-1615: redesenhar o consumo da decisao do juiz, sem cura sitio a sitio | contestavel; quantos colabs e dias ainda sem numero
 - 06:47 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: sonda de alcance nas comps 10, 11 e 12 -> sombra (alcance_f20d, so leitura); menos de 10 colabs e nada exportado errado = sai como lista ou cadastro; senao contrato novo -> Codex leitura; sem construtor ate la
 - 06:45 colhido BO-ROTULO-FILA-DO-VERIF-RF2 volta_i6/r.rc (06:45 rc=0) -- 21003 testes, 0 vermelhos, ruff 0 em b6b97eaa3; falta o verif_i6 em cadeia
