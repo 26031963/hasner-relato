@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 01:01** · publicado em **20/12/2026 01:01** (UTC-3)
+> Ultima resposta processada: **20/12/2026 01:04** · publicado em **20/12/2026 01:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 01:04 · sessao d966294c69ac · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: Code executar teste, RED e M5 | onde: app/ponto/tests/test_vinculo_de_referencia_em_lote.py:107
+
+- **D1:** comentário corrigido conforme o significado do mapa em `app/ponto/services/fechamento_lista.py:83`. Alteração em `app/ponto/views.py:1198-1200`.
+- **D2:** célula gerada pela porta real, dois vínculos cobrindo o último dia, precedência sem geradora escolhendo A e referências singular e em lote exigindo B. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:107-132`.
+- **D3:** asserções existentes preservadas. A janela invertida permanece fora desta volta. `app/escala/alimentacao.py:382-393`.
+
+Sintaxe conferida com `python3 -m py_compile`, rc 0, nos dois arquivos alterados. `git diff --check` passou. Suite, RED e morte do mutante [nao verificado]. [nao verificado]
+
+## M5
+
+Ao omitir `celulas`, a precedência escolhe A (`app/escala/alimentacao.py:283-298`). A falha esperada é na asserção do lote em `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:132`, no teste `test_RED_lote_respeita_geradora_encerrada_com_vigencia_sobreposta`.
+
+Aplicabilidade conferida com `git apply --check --recount --unidiff-zero`, rc 0.
+
+```diff
+diff --git a/app/escala/alimentacao.py b/app/escala/alimentacao.py
+--- a/app/escala/alimentacao.py
++++ b/app/escala/alimentacao.py
+@@ -370 +370 @@
+-    return {(cid, d): vinculo_do_dia(cid, d, _escs.get(cid, []), celulas=_cels) for cid, d in _pares}
++    return {(cid, d): vinculo_do_dia(cid, d, _escs.get(cid, [])) for cid, d in _pares}
+```
+
+## Diff da entrega
+
+```diff
+diff --git a/app/ponto/tests/test_vinculo_de_referencia_em_lote.py b/app/ponto/tests/test_vinculo_de_referencia_em_lote.py
+index ac872a202..c65c7120a 100644
+--- a/app/ponto/tests/test_vinculo_de_referencia_em_lote.py
++++ b/app/ponto/tests/test_vinculo_de_referencia_em_lote.py
+@@ -104,6 +104,33 @@ class VinculoDeReferenciaEmLoteTest(TestCase):
+             self.assertEqual([lote[c.pk].tipo_escala.tipo_ciclo for c in (unico, troca, encerrado)],
+                              ['12x36', '12x36', '12x36'])
+ 
++    def test_RED_lote_respeita_geradora_encerrada_com_vigencia_sobreposta(self):
++        from escala.alimentacao import (celulas_do_periodo, escalas_do_periodo,
++                                        vinculo_cobre_a_data, vinculo_do_dia, vinculos_de_referencia)
++        from ponto.services.fechamento import vinculo_de_referencia
++
++        ini, fim = JANELA_11
++        colab = self._colab(0, self.posto11)
++        # A celula nasce de B enquanto ele esta ativo. A passa a cobrir o
++        # mesmo dia depois do encerramento de B, com inicio distinto.
++        encerrado = self._vinculo(colab, self.te12, fim, fim, encerrado=True)
++        ativo = EscalaColaborador.objects.create(
++            colaborador=colab, posto=colab.posto, tipo_escala=self.te5,
++            data_inicio=ini, ativa=True, data_ancora_colaborador=ini)
++
++        celulas = celulas_do_periodo([colab.pk], ini, fim)
++        self.assertEqual(celulas[colab.pk, fim].escala_geradora_id, encerrado.pk)
++        escalas = escalas_do_periodo(colab.pk, ini, fim,
++                                     mais={c.escala_geradora_id for c in celulas.values()})
++        self.assertCountEqual([ec for ec in escalas if vinculo_cobre_a_data(ec, fim)],
++                              [ativo, encerrado])
++        # Sem o carimbo da celula, a precedencia escolheria o ativo.
++        self.assertEqual(vinculo_do_dia(colab.pk, fim, escalas, celulas={}), ativo)
++
++        singular = vinculo_de_referencia(colab.pk, ini, fim, escalas, celulas)
++        self.assertEqual(singular, encerrado)
++        self.assertEqual(vinculos_de_referencia({colab.pk: JANELA_11}), {colab.pk: encerrado})
++
+     def _dupla_com_troca_posterior(self, indice):
+         # A troca de 11/09 ocorre fora da competencia do corte 11, mas
+         # dentro da janela default 21. O primeiro tambem tem o fim orfao.
+diff --git a/app/ponto/views.py b/app/ponto/views.py
+index a4968e5d8..a012f2040 100644
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -1196,8 +1196,8 @@ def fechamento_mensal(request):
+         pode_aprovar, n_sem_ancora = False, None
+     sem_calculo = sum(1 for r in resumos if not r['fechamento'])
+     # 31/07 PERF: era 1 EXISTS por colaborador dentro do laco (465 queries
+-    # na J.A). O conjunto de quem TEM escala ativa ja e derivavel de _esc_lbl,
+-    # montado numa query so la em cima.
++    # na J.A). _esc_lbl guarda o vinculo de referencia da competencia,
++    # e a chave falta quando nenhum dia da janela tem vinculo que responda.
+     sem_escala = sum(1 for r in resumos if r['colaborador'].pk not in _esc_lbl)
+     return render(request, 'ponto/fechamento.html', {
+         'empresas': empresas,
+```
 
 ## 20/12 01:01 · sessao 5c6f87cd8672 · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
 
@@ -1730,125 +1813,4 @@ index 000000000..6dad10c05
 ```
 
 
-## 19/12 23:48 · sessao b24b273e5d03 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver o aval ao chat para corrigir a precedencia, os portoes de entrada e o contrato | onde: app/docs/CORTES.md:829-831, app/docs/PROMPTS.md:3906, app/docs/PISTA.md:174-179
-
-## DIVERGÊNCIA
-
-**1. A classe 1 pode furar a PRECEDÊNCIA vigente.** A cadeia SELOS-LENTOS → B3-SOLTA → ESMERIL e PISTA-42 recebe a universal primeira vaga andável antes de qualquer outra obra. Uma inteira de outra obra na classe 1 passaria na frente dessa cadeia na classe 2. Dentro da classe 2, a precedência também precisa prevalecer sobre a chegada. O aval declara que mantém a precedência, mas sua ordenação permite violá-la. `app/docs/CORTES.md:830`, x_2, x_1.
-
-**2. A classe 2 ignora duas restrições das raias.** LIMPEZA-3 e REGISTRO-LIMPO só constroem e verificam com vaga ociosa. Ambas ganhariam prioridade sobre obras da classe 3. A leitura literal também inclui ESMERIL-V2 e O243, do bloco PAREI. `app/docs/CORTES.md:829-831`, `app/docs/BACKLOG.md:9,1674,1943`.
-
-**3. A promoção após duas horas não garante atendimento.** Uma sequência contínua de jobs da classe 1 pode impedir indefinidamente a execução dos promovidos à classe 2. A garantia declarada em x_1 permanece sem mecanismo suficiente. A ocorrência desse cenário em produção [nao verificado]. (x_1, OBJETIVO.)
-
-**4. A primeira condição da PECA-E-PISTA foi ampliada.** O corte exige recorte e verificador verdes para liberar a inteira de pre-opus **com pista cheia**. O aval V2 escreve essa exigência incondicionalmente. Isso impediria lançar a inteira em paralelo ao verificador quando existe vaga, contrariando o próprio PROIBIDO de alterar a PECA-E-PISTA. `app/docs/PROMPTS.md:3906`, x_1.
-
-**5. O contrato permanece incompleto.** COMO SE MEDE contém os indicadores e as janelas, mas omite o resultado esperado, expressamente exigido pela regra. QUEM DESLIGA menciona `git revert`, sem estabelecer a condição de desligamento nem como a reversão chega aos dois servidores remotos. `app/docs/PISTA.md:174-179`, `app/docs/BACKLOG.md:2919`, x_3.
-
-## NOTA
-
-### 1. Conferência dos fatos e precedentes
-
-| Afirmação do aval | Conferência |
-|---|---|
-| Pista 21, pista3 10, VM 29 às 23:27 | [nao verificado] naquele horário. Às 23:40 eram respectivamente 14, 21 e 24 esperando. (x_2.) |
-| Pista3 estimava mais de 5 h às 23:09 | Confere. (x_2, RELATO 23:09.) |
-| Último pouso às 21:06 | Confere com o último pouso apresentado, `pouso_j2`, rc 0. Ausência de pouso posterior fora do recorte [nao verificado]. (x_2.) | [nao verificado]
-| Inteiras de obras quase prontas atrás de mutantes | [nao verificado]. O retrato não associa cada job enfileirado à obra e ao tipo. (x_2, x_3.) |
-| ESMERIL-ANDA | Confere. Construção e voltas seguem, preservada a ordem de pouso. `app/docs/CORTES.md:738`. |
-| TUDO-ANDA | Confere. Construção paralela e despacho das obras andáveis. `app/docs/PROMPTS.md:3677`. |
-| CORTES.md:822 | A referência corresponde à região do corte anterior. A cláusula vigente está na linha 830 da cópia e é reafirmada em x_2. |
-| MOTOR-VIRA-FATIA-V4, item 5 | Confere. Alteração da raia com marcador no mesmo commit. `app/docs/CORTES.md:847`. |
-| PISTA-PRIMEIRO-JA-V2 | Confere como precedente de prioridade para ABONO e RAMO2-B, comp. 11. `app/docs/PROMPTS.md:3060`. |
-| PISTA.md:174 | Confere. CONTRATO-DE-INSTRUMENTO. |
-| OMITI ESMERIL-VOLTA-SOZINHA-V2 | Correto. Trata da exclusividade durante a bateria de host na VM. (x_5, item 1 do corte.) |
-
-**Sobre a jm1:** lançada às 20:48, pedida à pista às 22:50:33 e rodando desde 23:04:10. Esperou aproximadamente 13 min e 37 s na fila da pista. Às 23:27 já rodava. O V2 deixou de nomear a jm1, portanto esse fato não demonstra falsidade da afirmação genérica sobre outras inteiras. (x_1, x_2.)
-
-A versão 11.1 do script citado no ATALHO, seu aval e as palavras que dispararam o alarme [nao verificado].
-
-### 2. Compatibilidade com leis e cortes
-
-- Acrescentar as quatro obras está expressamente autorizado pelo V2. PRODUTO passa de cinco para nove obras inscritas. O limite vigente de duas vagas Codex e o teto instrumental de quatro dizem respeito a construtores simultâneos. Teto de quantidade de obras inscritas [nao verificado]. `bin/codex_vagas.conf:1`, `bin/codex_admissao.py:54`, `app/docs/PROMPTS.md:4021`, x_2.
-- As quatro obras já existem no BACKLOG. `app/docs/BACKLOG.md:1953,2326,2731,3331`.
-- A seleção por prioridade pode preservar L-074, L-105, a certificação do pouso e os mutantes obrigatórios. `app/docs/LEIS.md:103,133`, `bin/suite.sh:790-809`, `app/docs/CORTES.md:747`.
-- SEM-TRANSBORDO-V4 é compatível com prioridade no servidor. Com pista viva, a fila cheia ou sem medida deve permanecer na pista. A fatia ainda estava em prova. (x_4, PROXIMO 22:01, x_5, SEM-TRANSBORDO-V4.)
-- A ordenação por chegada também modifica a ordem residual do bloco OBRAS. Convém explicitar que essa mudança vale para a seleção de suites, pois a ORDEM-VIVA prevê a ordem do próprio bloco. `app/docs/CORTES.md:829`, x_1.
-
-### 3. Onde a fila é escolhida
-
-**Servidor atual:** ambos os scripts recebem `pede`, criam o diretório do job e disparam `roda.sh` imediatamente. `estado` apenas enumera os diretórios. O mecanismo que escolhe quem começa, a garantia de FIFO e a admissão efetivamente instalada [nao verificado], porque `roda.sh` não foi fornecido. (x_3.)
-
-**Cliente atual:** consulta pista3 e pista 2, prefere vaga imediata e, na falta desta, a menor estimativa elegível. O desempate favorece pista3. Depois do aceite acompanha o id no host correspondente. `bin/suite.sh:496-606,665-679,690-722`.
-
-| Alternativa | Consequência |
-|---|---|
-| Seleção no servidor | Pode reordenar jobs já enfileirados e recalcular a promoção, escolhendo entre os elegíveis por peso. Exige incorporar o mecanismo real de seleção ao repositório. (x_3, x_4.) |
-| Ordem de pedido no cliente | Pode ordenar pedidos futuros. Para controlar a promoção dos jobs já aceitos, precisaria controlar também a fila remota. Criar uma fila anterior ao `pede` alteraria QUEM ESPERA e a regra da SEM-TRANSBORDO. `bin/suite.sh:665-679`, x_3, x_5. |
-
-**A seleção no servidor é a alternativa compatível com o contrato.** Depende da parte 3 da PISTA-PESO, que traz o servidor ao repositório. A precedência global entre vagas de duas pistas independentes também precisa ser definida. `app/docs/BACKLOG.md:2919`, x_3.
-
-### 4. Identificação dos jobs
-
-| Tipo | Informação disponível no cliente |
-|---|---|
-| Inteira pre-opus | `--motivo "pre-opus <OBRA>"` e guarda de inteira. `bin/suite.sh:255,313-341`. |
-| Inteira de pouso | Motivo, obra e guarda de certificação. `bin/suite.sh:813-824`. |
-| Recorte | `--only`, com labels. `bin/suite.sh:191-214`. |
-| Volta | `--volta <base>`; pode virar `volta-inteira`. `bin/suite.sh:257-285,331-336`. |
-| Mutante | Argumento específico ausente na interface atual. `bin/suite.sh:191-214`. |
-
-O caminho da cópia permite reconhecer algumas obras pelo identificador canônico, com recusa de ambiguidades. Esse reconhecedor existe em `bin/disjuntor.py:3325-3353`.
-
-O servidor recebe apenas SHA, paralelismo e labels. Uma inteira de pouso e uma de pre-opus podem chegar com o mesmo formato de pedido. `bin/suite.sh:665-669`, x_3.
-
-Jobs antigos sem identidade comprovada caem na classe 3 pelo contrato do V2 e são promovidos após duas horas contadas do ingresso original. (x_1, OBJETIVO e CONTRATO.)
-
-### 5. Fonte da classe
-
-A linha RAIAS pode ser a fonte única de pertencimento às raias. Já existem leitor e validação de frescor contra o HEAD e o marcador. `bin/rc_sem_colher.py:679-689,828-871`, `bin/hook_stop_fila1.py:247-270`.
-
-O cliente pode fornecer a identidade da obra e o tipo. O servidor, responsável pela seleção, precisa conhecer a ordem vigente, inclusive quando esta mudar durante a espera. Hoje esses metadados estão ausentes do protocolo. `bin/suite.sh:665-669`, x_3.
-
-- **PAREI:** pela literalidade do V2, seria classe 2. A correção precisa restringir essa classe inicial às raias ativas, respeitando o estacionamento. `app/docs/BACKLOG.md:9`, `bin/hook_stop_fila1.py:1732-1753`.
-- **Cauda de fatia:** uma fatia da PISTA-PESO herda sua identidade canônica e classe. Identidades qualificadas que distinguem obras, como `O9 (C)`, precisam manter a cauda. Identidade ambígua cai na classe 3. `CLAUDE.md:169-170`, `bin/disjuntor.py:753-774,3325-3366`, x_1.
-
-### 6. Estimativa e medida
-
-A estimativa atual é:
-
-`(restante em voo + quantidade na fila × D) / 2`
-
-D é a maior duração válida entre até cinco recibos recentes. O limite de 1.800 s é de elegibilidade da rota e pode ser reduzido por `--espera`. `bin/suite.sh:496-547,589-606`.
-
-Com reordenação, a conta pode superestimar a espera da classe 1 e subestimar a da classe 3. A admissão por peso também exige considerar o paralelismo efetivo. `bin/suite.sh:514-547`, `app/docs/BACKLOG.md:2919`.
-
-A espera real continua mensurável pela diferença entre ingresso e início. Para medi-la por classe, é necessário registrar classe original, promoção, classe de partida e tratamento dos jobs ainda esperando. O `estado` atual apresenta somente os últimos oito terminados e seu formato é lido por expressões estritas do cliente. (x_3, `estado`, `bin/suite.sh:507-513`.)
-
-### 7. PECA-E-PISTA e precedência
-
-A segunda condição do aval confirma a retenção de obra nova da fila livre com pista cheia. O texto vigente retém expressamente **construtor e suite**. A expressão adicional «ainda sem construtor» precisa preservar esse alcance. `app/docs/PROMPTS.md:3906`, x_1.
-
-Uma inteira passiva em paralelo ao verificador pode entrar quando há vaga, respeitada a volta do meio. Com pista cheia, espera recorte e verificador verdes. `CLAUDE.md:146-150`, `app/docs/PROMPTS.md:3906`.
-
-A precedência da cadeia convive com chegada dentro da classe 2 mediante exceção expressa à ordem cronológica. Para preservar integralmente a PRECEDÊNCIA, essa exceção deve alcançar também a classe 1. `app/docs/CORTES.md:830`.
-
-### 8. CONTRATO e PRONTO
-
-Os cinco campos nominais estão presentes. O registro em cinco linhas no RELATO [nao verificado]. `app/docs/PISTA.md:174-179`, x_1.
-
-O PRONTO é alcançável mediante correção das divergências e implementação no servidor. Os obstáculos atuais demonstrados são:
-
-- Protocolo sem identidade ou tipo. `bin/suite.sh:665-669`, x_3.
-- Seleção efetiva remota ausente dos anexos. (x_3.)
-- Rota ainda baseada no limite de 1.800 s. `bin/suite.sh:589-606`.
-- Ausência de classe nas informações de estado necessárias à medição. (x_3.)
-
-A base completa de duas horas anteriores, classificada pelos mesmos critérios da medição posterior, [nao verificado]. Pode ser medida antes da ativação da prioridade, preservando uma definição comum de espera. `CLAUDE.md:29-30`, x_1, CONTRATO.
-
-A conferência x_6 trata do reencaminhamento rejeitado. Seus números pertencem a outro retrato. A x_7 trata do V1 e serve como antecedente da presente conferência. (x_5, x_6, x_7.)
-
-Identidade Git da cópia [nao verificado], por ausência de metadados `.git`. Conferência realizada somente em leitura.
-
-_5333 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5334 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
