@@ -1,7 +1,159 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 05:11** · publicado em **20/12/2026 05:11** (UTC-3)
+> Ultima resposta processada: **20/12/2026 05:12** · publicado em **20/12/2026 05:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 05:12 · sessao 20f0c7dd7547 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: Code executar REDs, mutantes e selos, depois Opus verificar o diff | onde: app/ponto/portas/celula.py:415
+
+# O50-CELULA-APOS-DESLIGAMENTO — volta 13
+
+Base `4157a0756b372856d7301c029793ca8415414ac0`, conferida pelo `git rev-parse HEAD`. Cura escrita nos sete arquivos autorizados. `py_compile` e `git diff --check` retornaram 0.
+
+## Decisões
+
+**D1 — Trava condicional do regenerador.** O vínculo e seu colaborador são relidos do banco. Depois da extensão do horizonte, a porta examina as cobranças vivas e os dias efetivamente aptos ao nascimento. Havendo qualquer dessas condições, adquire Empresa → Colaborador antes da primeira escrita e relê os insumos sob a trava. `app/ponto/portas/celula.py:355-424`.
+
+**D2 — Guarda do nascimento.** A criação pós-desligamento conserva as exigências de batida própria, competência aberta e entrega anterior ao dono. A comparação das declarações Python com a base identificou somente uma função produtiva alterada, `regenerar_celulas_vinculo`. `app/ponto/portas/celula.py:150-176`, `:429-438`.
+
+**D3 — Dublês corrigidos.**
+
+| Arquivo | Correção | Asserções originais preservadas |
+|---|---|---:|
+| `app/ponto/tests/test_cadastro_futuro_c3.py:295` | Fornece o candidato pós-desligamento vazio do apoio compartilhado. | 54 |
+| `app/ponto/tests/test_cadastro_futuro_c5b.py:253` | Inclui as dependências do gerador na extração nominal. | 35 |
+| `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:78` | Conserva os dublês de `travar_entrega` e `entregas_travadas`. | 20 |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:1001` e `:1067` | Fornece a releitura do dono sob trava e completa a fotografia da frota aberta com a célula de hoje. | 260 |
+
+A célula adicional do E4B já possui o DNA correto. Isso faz o controle de reescrita representar um intervalo inteiramente preenchido, conforme a condição do D1. A asserção `cadastro.travar.assert_not_called()` foi preservada. `app/ponto/tests/test_e4b_c5_sem_banco.py:1001`, `:1515`.
+
+A preservação das asserções foi conferida por comparação AST. Resultado dos quatro módulos em execução [nao verificado].
+
+**D4 — Teste da futura existente.** A segunda metade de `test_MORDE_C5_R_futura_existente_serializa_com_desligamento` agora exercita diretamente a porta, exige reescrita efetiva e ausência de aquisição de Empresa e Colaborador. A primeira metade continua verificando o desligamento anterior à reescrita pelo suplemento de feriado. `app/ponto/tests/test_o50_celula_apos_desligamento.py:1028`.
+
+**D5 — Aviso verdadeiro.** O texto entregue a quem clicou passou a ser: [nao verificado]
+
+> Dia 12/03/2026 após desligamento: ficou sem célula neste ato. A batida continua com o DP.
+
+`app/ponto/portas/celula.py:639`.
+
+**D6 — Mutantes E4B.** Atualizada a âncora de `regen_trava_sem_cobranca`. A alteração mutante continua acrescentando a trava indevida ao caso sem cobrança. Conferidas as âncoras dos dez mutantes que referenciam a porta, todas com ocorrência única. `app/chamados/tests/e4b_c7_mutantes.py:107-163`. Morte efetiva [nao verificado].
+
+**D7 — Ruff.** As nove referências às variáveis do laço foram vinculadas por argumentos default nas três funções apontadas. `app/ponto/tests/test_o50_celula_apos_desligamento.py:1409`, `:1421`, `:1428`. Ruff indisponível no ambiente local. Resultado do lint [nao verificado].
+
+**LEI-AKITA.** Origem em `regenerar_celulas_vinculo`, testemunha `esta_desligado`, RED em `app/ponto/tests/test_o50_celula_apos_desligamento.py:664`. Juízes novos = 0. Single Source of Truth. `app/ponto/portas/celula.py:140`, `:400-408`.
+
+## RED-CERTO
+
+Os três REDs principais foram escritos antes da cura produtiva. As precondições e os controles foram reforçados durante a construção. Os motivos dos vermelhos foram examinados por leitura. Execução na base [nao verificado].
+
+| Teste novo | Motivo esperado do vermelho na base | [nao verificado]
+|---|---|
+| `test_RED_regen_sem_cobranca_com_celulas_existentes_nao_trava`, `app/ponto/tests/test_o50_celula_apos_desligamento.py:664` | A base adquiria C incondicionalmente. O teste exige reescrita efetiva, zero travas de Empresa e Colaborador, inclusive no horizonte preenchido e nos dias ausentes cujo nascimento é vetado. |
+| `test_RED_regen_nascimento_no_horizonte_trava_entrega_e_dono_antes_da_escrita`, mesmo arquivo `:716` | A base adquiria somente C no intervalo exclusivamente futuro. O teste exige E → C antes da reescrita da primeira célula e da criação da ausente no horizonte. Inclui concorrência com o gerador preenchendo essa ausência antes de C. | [nao verificado]
+| `test_RED_regen_sem_trava_rele_desligamento_confirmado`, mesmo arquivo `:762` | A base reconhecia o desligamento mediante trava. O teste exige reconhecer o desligamento real confirmado, preservar a célula e adquirir zero travas de E e C. | [nao verificado]
+
+### Testes existentes modificados [nao verificado]
+
+Todos os testes abaixo estão em `app/ponto/tests/test_o50_celula_apos_desligamento.py`.
+
+| Teste | Antes | Depois e motivo | [nao verificado]
+|---|---|---|
+| `test_MORDE_C5_R_futura_existente_serializa_com_desligamento`, `:1028` | Segunda metade exigia bloqueio do desligamento durante a reescrita pelo calendário. | Reescrita direta de futura existente, com zero travas. A aquisição incondicional tornaria o teste vermelho. | [nao verificado]
+| `test_MORDE_ordem_da_escrita_real_sem_preparo_do_atendimento`, `:1057` | Buscava as três consultas com `next()`. | Exige explicitamente a presença das travas e da escrita antes de comparar sua ordem. A retirada da trava pela cobrança viva produz falha de asserção. |
+| `test_RED_aceite_de_folga_adia_nascimento_para_o_gerador`, `:1113` | Esperava a promessa de nascimento na próxima geração. | Exige o aviso do D5. O texto antigo provoca o vermelho. |
+| `test_RED_template_regenera_primeiro_dono_e_adia_o_segundo`, `:1179` | Esperava a mesma promessa em `barrados`. | Exige o aviso do D5, preservando as verificações da regeneração e do adiamento. |
+| `test_RED_entrega_e_nascimento_serializados_nas_duas_ordens`, `:1396` | Funções internas capturavam variáveis do laço. | Vincula as nove referências por default. O vermelho correspondente é B023, conforme x_2. |
+
+A exigência de serialização concorrente do nascimento com desligamento e entrega foi preservada nos testes de `app/ponto/tests/test_o50_celula_apos_desligamento.py:988`, `:1396`.
+
+## Mutantes para o Code
+
+Aplicar isoladamente sobre a cura. Os trechos abaixo descrevem as substituições. A morte dos mutantes permanece [nao verificado].
+
+| Regra | Texto antes → texto depois | Teste que deve matar | [nao verificado]
+|---|---|---|
+| M1 — Suprimir a condição da trava, `app/ponto/portas/celula.py:415` | `if tem_cobranca or ha_nascimento_no_intervalo():` → `if True:` | RED sem cobrança e células existentes, `app/ponto/tests/test_o50_celula_apos_desligamento.py:664`. |
+| M2 — Retirar a condição de cobrança viva, `app/ponto/portas/celula.py:415` | `if tem_cobranca or ha_nascimento_no_intervalo():` → `if ha_nascimento_no_intervalo():` | Controle da ordem da escrita com cobrança viva, `app/ponto/tests/test_o50_celula_apos_desligamento.py:1057`. |
+| M3 — Retirar a condição de nascimento, `app/ponto/portas/celula.py:415` | `if tem_cobranca or ha_nascimento_no_intervalo():` → `if tem_cobranca:` | RED do nascimento no horizonte, `app/ponto/tests/test_o50_celula_apos_desligamento.py:716`. |
+| M4 — Ignorar o horizonte, `app/ponto/portas/celula.py:368`, `:401` | Guardar `ate_original = ate` antes da extensão e trocar `range((ate - desde).days + 1)` por `range((ate_original - desde).days + 1)` na decisão de nascimento. | RED do nascimento no horizonte, `app/ponto/tests/test_o50_celula_apos_desligamento.py:716`. |
+| M5 — Considerar qualquer ausência como nascimento, `app/ponto/portas/celula.py:403-409` | Conservar `if dia in existentes: continue` e substituir a verificação seguinte por `return True`. | RED dos dias ausentes cujo nascimento é vetado, `app/ponto/tests/test_o50_celula_apos_desligamento.py:664`. |
+| M6 — Suprimir a entrega, `app/ponto/portas/celula.py:416` | Trocar `entrega=True` por `entrega=False` na aquisição do regenerador. | RED do nascimento no horizonte, `app/ponto/tests/test_o50_celula_apos_desligamento.py:716`. |
+| M7 — Suprimir a releitura sem trava, `app/ponto/portas/celula.py:365` | `ec = reler_vinculo()` → `pass` | RED do desligamento confirmado, `app/ponto/tests/test_o50_celula_apos_desligamento.py:762`. |
+| M8 — Usar o dono anterior à trava, `app/ponto/portas/celula.py:417` | `ec = reler_vinculo(donos[dono_id])` → `ec = reler_vinculo(ec.colaborador)` | `test_MORDE_C5_R_rele_sob_C_com_desligamento_real`, `app/ponto/tests/test_o50_celula_apos_desligamento.py:988`. |
+| M9 — Conservar a fotografia anterior das células, `app/ponto/portas/celula.py:420` | `_exp, existentes, dias_pos, exp_pos = ler_insumos()` → `_exp, _celulas_relidas, dias_pos, exp_pos = ler_insumos()` | Controle da criação concorrente pelo gerador, `app/ponto/tests/test_o50_celula_apos_desligamento.py:747`. |
+| M10 — Conservar a lavra lida antes da trava, `app/ponto/portas/celula.py:420` | `_exp, existentes, dias_pos, exp_pos = ler_insumos()` → `_exp_relida, existentes, dias_pos, _exp_pos_relida = ler_insumos()` | RED da entrega anterior ao nascimento, `app/ponto/tests/test_o50_celula_apos_desligamento.py:1396`. |
+| M11 — Restaurar a promessa do cron, `app/ponto/portas/celula.py:639` | `ficou sem célula neste ato. A batida continua com o DP.` → `a célula nasce na próxima geração, pela batida própria` | REDs do aceite e template, `app/ponto/tests/test_o50_celula_apos_desligamento.py:1113`, `:1179`. |
+
+### M12 — Inverter a ordem de aquisição
+
+`app/ponto/portas/celula.py:187-192`.
+
+Antes:
+
+```python
+if entrega and not travados:
+    for empresa_id in sorted(set(empresas_por_dono.values()) - {None} - entregas_travadas()):
+        travar_entrega(empresa_id)
+faltam = sorted(set(ids) - travados)
+if faltam:
+    PerguntaDisputa.trava_na_ordem(faltam)
+```
+
+Depois:
+
+```python
+faltam = sorted(set(ids) - travados)
+if faltam:
+    PerguntaDisputa.trava_na_ordem(faltam)
+if entrega and not travados:
+    for empresa_id in sorted(set(empresas_por_dono.values()) - {None} - entregas_travadas()):
+        travar_entrega(empresa_id)
+```
+
+Mordida esperada pelo RED do nascimento no horizonte, que compara a ordem das consultas SQL. `app/ponto/tests/test_o50_celula_apos_desligamento.py:716`.
+
+## Módulos para o Code executar
+
+**REDs e quatro selos da volta**
+
+- `ponto.tests.test_o50_celula_apos_desligamento`
+- `ponto.tests.test_cadastro_futuro_c3`
+- `ponto.tests.test_cadastro_futuro_c5b`
+- `escala.tests.test_escala_nao_descreve_c5_sem_banco`
+- `ponto.tests.test_e4b_c5_sem_banco`
+
+**Regressões das extrações e composição dos atos**
+
+- `ponto.tests.test_cadastro_futuro_sem_banco`
+- `ponto.tests.test_cadastro_futuro_c3_folgas`
+- `ponto.tests.test_cadastro_futuro_c5`
+- `ponto.tests.test_cadastro_futuro_c5d`
+- `ponto.tests.test_cadastro_futuro_c5e`
+- `ponto.tests.test_razao_sobra_c15n_sem_banco`
+- `ponto.tests.test_resolver_passa_na_frente`
+- `ponto.tests.test_ordem_regen_julga_antes_do_dinheiro`
+- `escala.tests.test_gerador_folgas`
+- `escala.tests.test_o143_batida_sem_vinculo`
+- `escala.tests.test_atomicidade_plano_folgas`
+- `chamados.tests.test_o199_aceite_de_folga_decide_o_dia`
+- `chamados.tests.test_porta_confere_trava_entrega`
+- `colaboradores.tests.test_feriado_matriz_p1`
+
+Executar também os mutantes que referenciam `REGEN` em `app/chamados/tests/e4b_c7_mutantes.py:107-163`.
+
+## Achado de escopo
+
+O suplemento de futuras do template possui aquisição própria de C antes da seleção das células, inclusive quando a seleção retorna vazia. Esse comportamento tem selo específico em `app/ponto/tests/test_o50_celula_apos_desligamento.py:776` e sua origem está fora dos sete arquivos autorizados, em `app/ponto/services/cadastro_futuro.py:30-36`.
+
+A cura do D1 alcança a aquisição feita pelo regenerador. O número total de colaboradores travados durante o ato completo de salvar um template permanece [nao verificado].
+
+## Entrega e verificação pendente
+
+Sete arquivos alterados, todos do recorte autorizado. Sintaxe conferida com `python3 -m py_compile`, cache temporário removido e `git diff --check` sem apontamentos.
+
+Execução dos REDs na base, suíte sobre a cura, morte dos mutantes, Ruff, efeitos concorrentes reais e efeitos em produção [nao verificado]. Certificação pelo Code e APROVA-DIFF pelo Opus pendentes. [nao verificado]
 
 ## 20/12 05:11 · sessao 7b781cfbcf38 · SOBRAS-O169-E4C-F5 · leitura · origem=Code
 
@@ -2194,154 +2346,4 @@ Os três testes do AST e os dois da grade completa utilizam vínculos intermiten
 - Contar especificamente SELECT de `colaboradores_colaborador` ao variar 1/50/500 linhas, conservando os selos existentes, inclusive D4 desativado (`app/core/tests/test_e4_7iii_lote_d4.py:47-60`, `app/core/tests/test_e4_7iii_painel_e_presenca.py:305-316`).
 - Variar quantidade de perguntas de hora no modal em dias sem célula e verificar o custo da montagem junto da resposta correta de cada slot (`app/chamados/services/materializacao.py:948-997`).
 
-## 20/12 04:05 · sessao c68a71ed0b80 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code comprovar REDs, mutantes e suite | onde: app/chamados/services/validacao.py:864
-
-### Entrega
-
-Diff disponível na cópia de trabalho, restrito aos cinco arquivos solicitados.
-
-- **D1:** despacho compartilhado da declaração, com a permissão conferida antes da execução pelo fio. `acoes_disputa.py:13`, `fio.py:824-836`, `views.py:511-513`.
-- **D2:** aviso centralizado, condicionado à materialização ou ao fechamento da disputa. `acoes_disputa.py:164-180,212`, `fio.py:959-960`.
-- **D3:** falha da trilha provoca rollback do ato e devolve a mensagem solicitada. `validacao.py:864-895`.
-- **D4:** autoria, IP e conteúdo preservados segundo `core/auditoria.py:18-23` e `core/observ.py:35-41`. A validação comum conserva seu registro em `validacao.py:907-911`. Na trilha implausível, a contagem de erros corresponde ao ato dentro do atomic.
-- **D5:** a decisão de desfazer decorre do retorno `None` do escritor. `validacao.py:882-884`, `core/observ.py:153-161`.
-- **D6:** leitura composta preservada em `validacao.py:775-786`.
-
-`py_compile` dos cinco arquivos retornou rc 0. `git diff --check` retornou rc 0. Os seis mutantes passaram em `git apply --check --recount --unidiff-zero`.
-
-Suite, REDs e morte dos mutantes em execução [nao verificado]. [nao verificado]
-
-### REDs previstos na base
-
-| Teste | Motivo do RED | [nao verificado]
-|---|---|
-| T1 — declaração no modal | A ação cai em “Nada a fazer.” e a pergunta permanece sem resposta. Base `fio.py:824-825,1025`. Teste `test_implausivel_exige_motivo.py:257`. | [nao verificado]
-| T2 — permissão | O usuário DP entra no modal por ser staff. O POST recebe “Nada a fazer.” em vez da recusa de permissão. Base `views.py:38-41,904-908`, `utils.py:58-71`, `fio.py:824-825`. Teste `test_implausivel_exige_motivo.py:266`. | [nao verificado]
-| T3 — regularização | Os pushes são chamados mesmo com zero materializações. Base `fio.py:959-976`, `acoes_disputa.py:187-200`. Testes `test_implausivel_exige_motivo.py:347,350`. | [nao verificado]
-| T4 — motivo irregistrável | A trilha falha depois do atomic, deixando o aceite gravado. Base `validacao.py:866-896`, `core/auditoria.py:16-28`. Testes `test_implausivel_exige_motivo.py:359,377`. |
-| T5 — relógio | Todos os casos pertencem à classe congelada em `test_implausivel_exige_motivo.py:27`. |
-
-O controle positivo de T3 utiliza uma pergunta validada e ainda pendente de materialização, passando pela regularização real. `test_implausivel_exige_motivo.py:326-345`.
-
-### Mutantes
-
-**M6 — retirar o despacho da declaração do fio.** Morto esperado por T1, linha 257.
-
-```diff
-diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -825 +825 @@
--                'reabrir_disputa_admin', 'recusar_pergunta', 'corrigir_resposta', 'aplicar_declaracao_texto'):
-+                'reabrir_disputa_admin', 'recusar_pergunta', 'corrigir_resposta'):
-@@ -834,3 +833,0 @@
--        if acao == 'aplicar_declaracao_texto':
--            from chamados.services.acoes_disputa import acao_aplicar_declaracao_texto
--            return acao_aplicar_declaracao_texto(request, ch, _resp_parcial)
-```
-
-**M7 — emitir aviso incondicionalmente.** Morto esperado por T3, linhas 347 e 350.
-
-```diff
-diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
---- a/app/chamados/services/acoes_disputa.py
-+++ b/app/chamados/services/acoes_disputa.py
-@@ -165,2 +164,0 @@
--    if not (resultado['materializadas'] > 0 or resultado['disputa_fechada']):
--        return
-```
-
-**M8 — devolver recusa sem desfazer o ato.** Morto esperado pela comparação de `_foto` em T4, linha 354.
-
-```diff
-diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -884 +883,0 @@
--                transaction.set_rollback(True)
-```
-
-**M9 — restaurar a trilha posterior ao atomic por `registrar_log`.** Morto esperado pela recusa exigida em T4, linhas 368-369 e 384-385.
-
-```diff
-diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -757 +756,0 @@
--    trilha_nao_gravada = False
-@@ -864,21 +862,0 @@
--        if imp and devolvida is False and not entregue_depois_do_ato:
--            # O motivo integra o aceite: a trilha e o carimbo devem ficar juntos.
--            from core.observ import evento_kw, ip_da_requisicao
--            req = request or _req_para_trilha(autor)
--            usuario = getattr(req, 'user', None)
--            descricao = ('Pergunta %s validada por %s (erros=%s); hora implausivel confirmada: '
--                         'respondida=%s, prevista=%s, diferenca=%d min, motivo=%s' % (
--                             perg.motivo, getattr(autor, 'username', autor), len(erros_proprios),
--                             imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
--            trilha = evento_kw(
--                acao='val_perg_disp', modelo='PerguntaDisputa', objeto_id=perg.pk, descricao=descricao,
--                usuario=usuario if getattr(usuario, 'is_authenticated', False) else None,
--                ip=ip_da_requisicao(req),
--                valor_antes={'hora_prevista': imp['esperada'], 'hora_respondida': imp['resp'],
--                             'delta_min': imp['delta_min']},
--                valor_depois={'hora_respondida': imp['resp'], 'hora_prevista': imp['esperada'],
--                              'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel},
--            )
--            if trilha is None:
--                trilha_nao_gravada = True
--                transaction.set_rollback(True)
-@@ -891,5 +868,0 @@
--    if trilha_nao_gravada:
--        perg.refresh_from_db()
--        return {'ok': False, 'estado': 'implausivel_sem_motivo',
--                'msg': 'Nada foi validado: o motivo nao pode ser registrado. Escreva de novo e confirme.',
--                'erros': [], 'implausivel': imp}
-@@ -907 +880 @@
--    if not devolvida and not imp:
-+    if not devolvida:
-@@ -909,0 +883,11 @@
-+        valores = {}
-+        if imp:
-+            descricao += ('; hora implausivel confirmada: respondida=%s, prevista=%s, '
-+                          'diferenca=%d min, motivo=%s' % (
-+                              imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
-+            valores = {
-+                'valor_antes': {'hora_prevista': imp['esperada'], 'hora_respondida': imp['resp'],
-+                                'delta_min': imp['delta_min']},
-+                'valor_depois': {'hora_respondida': imp['resp'], 'hora_prevista': imp['esperada'],
-+                                 'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel},
-+            }
-@@ -911 +895 @@
--                      'PerguntaDisputa', perg.pk, descricao)
-+                      'PerguntaDisputa', perg.pk, descricao, **valores)
-```
-
-**M10 — dispensar a permissão na declaração.** Morto esperado por T2, linha 266.
-
-```diff
-diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -832 +832 @@
--        if not pode_agir_chamado(request.user, ch):
-+        if acao != 'aplicar_declaracao_texto' and not pode_agir_chamado(request.user, ch):
-```
-
-**M11 — suprimir sempre o aviso.** Morto esperado pelos controles positivos de T3, linhas 342-345.
-
-```diff
-diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
---- a/app/chamados/services/acoes_disputa.py
-+++ b/app/chamados/services/acoes_disputa.py
-@@ -165,2 +165 @@
--    if not (resultado['materializadas'] > 0 or resultado['disputa_fechada']):
--        return
-+    return
-```
-
-LEI-AKITA: origem=app/chamados/services/validacao.py:705, testemunha=app/core/observ.py:94, RED=T1–T4, quem-mais-le=acoes_disputa.py:19/declaracao_texto.py:747/validacao.py:lote/ponto/services/veredito_celula.py:310, juizes novos=0, padrao=escritor unico.
-
-_5430 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5431 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
