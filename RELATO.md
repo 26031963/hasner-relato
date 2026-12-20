@@ -1,3 +1,5 @@
+PAREI: censo-SELOS-LENTOS-CENSO-300 | espera Codex
+
 PAREI: ! ABONO-LE-O-CATALOGO B3 | espera Ronald -- (20/12 05:32) pronta para pousar, opus final APROVADO, TXT igual em 10, 11 e 12; falta so `libera B3 ABONO-LE-O-CATALOGO`; com ele: rearme, commit do merge na copia e pouso_ja10b -- (05:51) a main andou para 464118b3a: juncao refeita em /home/ronald/wt-abono-ja11, arvore f746698c7; a inteira_ja11 e novo opus final vem antes do pouso
 PAREI: censo-ORFAS-FILA-DO-VERIFICADOR | RESPONDIDA por brief corrigido (05:52) -- faltava a linha do escritor; e app/core/observ.py:138, unico
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto depois do 0 em perguntas de lei); leitores e escritores em logs/VINCULO-DE-HOJE-FORA-DO-CENSO/construtor_pr2/brief.md
@@ -1141,6 +1143,14 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 05:58 PUXADA HJ-066 -> vaga 1
 - 06:00 colhido HJ-066 construtor_c1/r.rc (05:58 rc=2): a copia nao existia quando o construtor foi lancado, Codex nao chamado; copia criada e construtor relancado 05:58
 - 06:00 colhido FOLGA-TRABALHADA-RESOLVE impacto_roteiro/r.rc (05:58 rc=0): roteiro lido inteiro e ensaiado na sombra com 3 pessoas, 4 s e 0 erro; o caso-prova (col 502, 10/10) hoje e dia de trabalho na celula, regenerada 2 vezes, e nao entra na conta de folga; medida completa das 721 pessoas na fila da trava (impacto_run1)
+- 06:02 colhido A4-PUSH-FILA-DO-VERIF-PB2 DOSSIE/r.rc (06:00 rc=0): o aviso sai em dobro so quando o chamado nasce pela web; tirar o da view por inteiro perderia o aviso com chamado ja existente, renascido ou recusado. Medida: 14 envios e 4 pessoas pela web em 7 dias (90 dias nao medido); frase errada da materializacao com 0 casos em prod, nao abre. Sem construtor agora: ponto/views.py e ausencia.py estao na ABONO, AVISO-ABONO e VINCULO (RAIAS 1)
+- 06:02 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_pr2/r.rc (06:01 rc=0): 20979 testes, 0 vermelho, ruff limpo (9a17b298b); verif_pr2 na sequencia
+- 06:03 PUXA O137-8932-ENTERRAR -> ABONO-LE-O-CATALOGO: o codigo morto ainda existe (folha/export.py:165-206 e catalogo/ausencias.py:290, 0 chamador fora de teste), mas os arquivos estao na ABONO, e folha/export.py tambem na COMPETENCIA e na INTERVALO; abre depois delas
+- 06:04 DESPACHO CLOCK-INJECTION-RESTO: entrada (sitios, chamadores, efeito) -> Codex leitura; vaga 2 de construtor sem brief pronto, as candidatas cruzam arquivo com ABONO, COMPETENCIA, INTERVALO, AVISO-ABONO ou VINCULO
+- 06:04 O192: 0 arquivo de root em mensageria/ nas copias de hoje (find -user root); sem sintoma atual, nao abre construtor
+- 06:05 colhido HJ-066 construtor_c1/r.rc (06:04 rc=0) -- diff lido: so os 4 cards saem; recorte, volta e verificador lancados
+- 06:05 colhido SELOS-LENTOS-CENSO-300 censo_n_vagas_a/r.rc (06:04 rc=0)
+- 06:05 colhido SELOS-LENTOS-CENSO-300 censo_n_vagas_b/r.rc (06:04 rc=0) -- o custo e a sondagem de descritores em todo git e python3, que so o caso lease_fds le
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
@@ -15434,6 +15444,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 06:07:13 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d471256291 (48 car., na trilha privada)
 
 **20/12 05:58:38 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:b7fb8992f4 (2406 car., na trilha privada)
 

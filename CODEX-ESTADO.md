@@ -1,7 +1,586 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:00** · publicado em **20/12/2026 06:01** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:07** · publicado em **20/12/2026 06:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:07 · sessao 1c4a161646c8 · - · - · origem=Ronald (tmux)
+
+- **`aplicar_folgas_em_lote` — SEM EFEITO no default.** Permanece `hoje=None` com leitura interna (`app/escala/folgas.py:444,449`). O único chamador de produção injeta o mesmo `agora` e `hoje` obtidos na confirmação do Plano (`app/escala/views_plano_folgas.py:236-247`).
+
+- **`reparentar_folga` — efeito sobre dado e possível dinheiro.** Permanece default interno (`app/escala/folgas.py:520,561`). O comando `reparentar_folgas --apply` omite o dia a cada migração (`app/escala/management/commands/reparentar_folgas.py:26-34`). O signal também omite, pelo wrapper que percorre as folgas (`app/escala/signals.py:185-204`, `app/escala/folgas.py:578-590`). Caso concreto reproduzível pelo comando, empresa corte 21, execução iniciado dia 20/10 às 23h59, folga manual de 20/10 presa em EC encerrada dia 19, EC de destino 12x36, âncora 20/10, célula gerada trabalho, competência não lavrada. Às 00h00 de 21/10, o segundo item passa a `so_rejulgar=True`, sem mês que saiu do defeito, e a célula permanece sem relavra. A leitura posterior em `relavrar_celulas_da_foto` também pode incluir D+1 (`app/escala/folgas.py:295-314,564-574`, `app/ponto/janelas.py:23-75`, `app/escala/models.py:1388-1397,1441-1467`). A FK migra, mas a regeneração que atualizaria DNA, ata e acionaria recálculo mensal pode faltar (`app/ponto/portas/celula.py:345-364,465-470,537-544,572-581,1400-1412`).
+
+- **`recusa_ancora_futura` — efeito sobre cadastro e possível dinheiro.** Permanece default interno (`app/escala/models.py:1085,1112-1119`). `julgar_vinculo` omite data mesmo tendo lido o relógio para o piso (`app/colaboradores/services/vinculo.py:99,162-165`). O comando `corrigir_escala_retroativa` também omite, depois de ler o dia para projetar e antes de relê-lo na regeneração (`app/colaboradores/management/commands/corrigir_escala_retroativa.py:67,185-189,227-243`). Caso concreto, 20/10 às 23h59, colaborador ativo com posto, template 12x36, início 20/10 e âncora 21/10. Às 00h00, durante Salvar ou `--apply`, `max(hoje,data_inicio)` passa a permitir a âncora antes recusada. A porta pode gravar o vínculo e regenerar as células (`app/colaboradores/services/vinculo.py:298-326,355-371`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:192-243`).
+
+**Grupo reparentar.** JA FAZ? A regeneração e a seleção de futuras já exigem `hoje`, o Plano já injeta (`app/ponto/portas/celula.py:140-169`, `app/ponto/services/cadastro_futuro.py:37-63`, `app/escala/views_plano_folgas.py:236-247`). QUANTO AFETA? Consultar `LogAuditoria` das migrações próximas da meia-noite do corte, cruzar antes/depois com `FolgaDia`, vigência, células geradas, DNA e rubricas de `DiaPago` e `FechamentoMensal`, aplicando a guarda de lavra. Contar candidatos e diferenças de rubricas (`app/core/models.py:294-306`, `app/escala/folgas.py:564-574`, `app/escala/models.py:1740-1762`, `app/ponto/models.py:315-350,403-449`). Incidência real [nao verificado]. CABE NA ORIGEM? Sim, injetar no comando e no caminho de salvamento do vínculo, propagando pelo signal, wrapper e relavra. Arquivos `app/escala/folgas.py:231,358,440,461,572`, `app/escala/views.py:651`, `app/escala/signals.py:185`, `app/escala/management/commands/reparentar_folgas.py:22`.
+
+**Grupo âncora.** JA FAZ? O piso exige dia explícito e o executor reutiliza dia para fechar vigências e regenerar (`app/colaboradores/services/vinculo.py:64-80,224,248-278,355-371`). QUANTO AFETA? Consultar auditoria de criar/editar vínculo perto da meia-noite, snapshots de âncora/início, selecionar âncora D+1 e início ≤ D, cruzar células e dinheiro da competência (`app/colaboradores/services/vinculo.py:397-410`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:198-215`). Horário da borda e recusas efetivas [nao verificado]. CABE NA ORIGEM? Sim, propagar dia desde as portas existentes, incluindo `app/colaboradores/views.py:466-478`, `app/colaboradores/services/troca_pelo_chat.py:58,72-75`, `app/escala/regua_defesa.py:307-314`, `app/ponto/management/commands/censo_fase_12x36.py:427-428`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:67,185,227`, `app/colaboradores/services/vinculo.py:99,162,224`, `app/escala/models.py:1085`.
+
+leitores: `app/escala/folgas.py:295,449,561,574`, `app/escala/models.py:1112`, `app/colaboradores/services/vinculo.py:99,162`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:67,185,227`.
+
+escritores: `app/escala/folgas.py:564-569`, `app/ponto/portas/celula.py:345-356,544,572-581,1412`, `app/colaboradores/services/vinculo.py:313,317`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:196-215`, `app/core/observ.py:153`.
+
+perguntas de lei: 0 (L-128, anexo x_2:101-103).
+
+## 20/12 06:06 · sessao 44b66752a01b · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 7 | proximo: corrigir a busca no navegador e resolver a regressao de termos curtos | onde: app/templates/colaboradores/partials/painel_situacional.html:57
+
+## 1. Mesmo conjunto, ordem e paginação
+
+**No servidor, sim, enquanto o recorte e os dados permanecerem estáveis.** As duas portas usam `colaboradores_em_operacao`, `filtrar_recorte` e ordenação por `nome, pk`. A plataforma passa pelo mesmo predicado. O período altera a janela das informações apresentadas. (`app/colaboradores/views.py:2758-2759,2814-2836,2935-2956`, `app/colaboradores/services/situacional.py:39-66,171-179`).
+
+**BLOQUEIA 1 — segundo juiz da busca no navegador.**
+
+O servidor encontra os 131 colaboradores do teste com `q=silva jose`. O JavaScript exige que `silva jose` seja um trecho literal de `data-nome`, que contém o nome original em minúsculas. Reprova os 131, inclusive após a chegada dos lotes. O resultado entregue pelo servidor fica invisível ao usuário. (`app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:55-58,113-114`, `app/templates/colaboradores/partials/_ps_linha.html:1`, `app/templates/colaboradores/partials/painel_situacional.html:46-58,117-122,129-143`).
+
+**FILA 1 — o recorte pode mudar entre lotes.**
+
+Contraexemplo: abrir a tela sem `praca_id`, com preferência gravada A, e mudar a preferência para B em outra aba antes do lote de offset 30. A sentinela não transporta a praça efetiva, e o lote consulta novamente a preferência. Entrega as linhas de B a partir da posição 30. (`app/colaboradores/views.py:2733-2737,2886-2892,2922-2923`, `app/templates/colaboradores/partials/painel_situacional.html:306`).
+
+Uma inclusão ou exclusão antes da posição 30 também pode provocar repetição ou salto. A data de operação é recalculada por requisição, inclusive independentemente do `agora` capturado pela view. A garantia de continuidade não atravessa uma mudança de dia ou de universo. (`app/colaboradores/queries.py:62-65`, `app/colaboradores/views.py:2748,2927,2947-2963`).
+
+Ocorrência em produção [nao verificado].
+
+## 2. Aviso dos cortados e rollout
+
+A antecipação dos filtros não modifica o aviso dos cortados. Ele continua consultando separadamente todos os ativos da empresa selecionada sem vínculo vigente, independentemente da praça e da busca. O aviso de empresa fora do rollout é calculado antes de `filtrar_recorte`. (`app/colaboradores/views.py:2740-2746,2759-2782`).
+
+Por exemplo, um colaborador sem escala da praça B continua aparecendo no aviso quando a praça A está selecionada. Essa semântica já existia no código anterior apresentado em `x_7_delta.patch`. (`app/colaboradores/views.py:2773-2782`, `app/templates/colaboradores/partials/painel_situacional.html:3-12`).
+
+## 3. Topo, próximo offset e restantes
+
+No caminho filtrado, os três valores do servidor são coerentes sob dados estáveis. `total_ativos` e `total_linhas` resultam das mesmas linhas materializadas, e os lotes contam o queryset ou os IDs recortados por plataforma. (`app/colaboradores/services/situacional.py:212-237`, `app/colaboradores/views.py:2835-2859,2947-2963`).
+
+**FILA 2 — o total lavrado controla a paginação viva.**
+
+Contraexemplo: placar lavrado com 30 colaboradores. Um novo colaborador entra em operação antes da próxima lavratura. A tela recebe 30 linhas e nenhuma sentinela. O colaborador excedente não será carregado. (`app/colaboradores/views.py:2819-2829,2856-2859`).
+
+Existe produtor cadastrado a cada cinco minutos, com `--apply`. Sua execução efetiva em produção [nao verificado]. (`app/config/crons.py:405-410`, `app/core/management/commands/lavrar_placar_situacional.py:105-106`).
+
+**FILA 3 — contadores de plataforma cobrem apenas a primeira página no caminho do placar.**
+
+Com 131 colaboradores usando `app`, a tela coberta pode apresentar total 131 e cartão APP 30. `by_plat` vem da montagem das primeiras 30 pessoas e alimenta diretamente os cartões. O caminho filtrado calcula sobre todas as linhas. (`app/colaboradores/views.py:2820-2835,2689-2696`, `app/colaboradores/services/situacional.py:225-228`).
+
+**FILA 4 — plataforma possui dois significados.**
+
+Um colaborador com device `apk` e token mais recente `app` passa pelo recorte HTTP `plataforma=apk`, mas aparece como `app` na linha e nos contadores. O filtro de plataforma do navegador lê a plataforma exibida. (`app/colaboradores/services/situacional.py:39-44,185,228`, `app/colaboradores/views.py:3196-3209`, `app/templates/colaboradores/partials/painel_situacional.html:56`).
+
+Além disso, dois devices ativos com o mesmo `ultimo_login` e plataformas diferentes deixam indeterminada a escolha do primeiro device. (`app/colaboradores/services/situacional.py:29-36`).
+
+**FILA 5 — total do paginador pode ficar desatualizado no navegador.**
+
+Contraexemplo: carregar um universo de 131 e depois filtrar para 60. O script que atribui `__psTotalServidor` é protegido por `__pfWired`, que impede sua execução numa nova renderização. O paginador pode continuar anunciando 131 enquanto carrega as 60 linhas. (`app/templates/colaboradores/partials/painel_situacional.html:23-25,96,149-152,180-184,217`).
+
+## 4. Quem escreve e lê os parâmetros
+
+| Parâmetro | Escritor e leitor |
+|---|---|
+| `empresa_id` | Select, serialização do formulário e ambas as views. `painel_situacional.html:238-242,172`, `views.py:2738,2924` |
+| `praca_id` | Select e JS, incluindo valor vazio explícito. A tela grava `situacional_praca`; ambas consultam a preferência quando o parâmetro está ausente. `painel_situacional.html:244-248,174`, `views.py:2733-2737,2922-2923`, `models.py:205-216` |
+| `q` | A URL alimenta ambas as views. O campo visível tem `id="ps-q"`, mas carece de `name="q"`. A busca digitada é aplicada localmente. `views.py:2739,2925`, `painel_situacional.html:46-57,250-251` | [nao verificado]
+| `plataforma` | Ambas as views recebem o parâmetro HTTP. Os cartões escrevem `st.plats` em localStorage e filtram por `data-plat`. `views.py:2730,2921`, `painel_situacional.html:26-28,56,209-213` |
+| `periodo` | Select e ambas as views, com default `7d`. `painel_situacional.html:233-237`, `views.py:2729,2748-2754,2920,2927-2933` |
+
+Caminhos nesta tabela relativos a `app/colaboradores/` para Python e `app/templates/colaboradores/partials/` para HTML.
+
+**O pedido dos lotes não transporta todos os filtros efetivos.** Transporta os parâmetros do GET original, removendo somente `offset`. A busca digitada e a plataforma escolhida pelos cartões ficam no navegador. A praça derivada da preferência pode ficar ausente da URL. São manifestações do BLOQUEIA 1 e das FILAS 1 e 4. (`app/colaboradores/views.py:2886-2892`, `app/templates/colaboradores/partials/painel_situacional.html:172-174,250-251,306`, `app/templates/colaboradores/partials/_ps_lote.html:12`).
+
+## 5. Outros leitores
+
+Na cópia examinada, os dois leitores HTTP do recorte SQL são `painel_situacional` e `painel_situacional_linhas`. O lavrador monta o universo global e o agrupa por empresa. (`app/colaboradores/views.py:2759,2936`, `app/core/management/commands/lavrar_placar_situacional.py:54-61`).
+
+O serviço de chamados possui empresa, praça e busca sobre `ChamadoColaborador`, pertencente a outro painel. O atualizador de células do situacional consulta um colaborador por PK. (`app/chamados/services/painel.py:96-130`, `app/colaboradores/painel_cell.py:74-81`).
+
+A duplicação comprovada da busca do situacional está no JavaScript, conforme BLOQUEIA 1.
+
+## 6. Entradas inválidas
+
+| Entrada | Resultado das portas |
+|---|---|
+| `empresa_id=abc` | Ambas ignoram o filtro. |
+| `praca_id=abc` | Ambas ignoram o filtro SQL. A tela persiste `abc`. |
+| `empresa_id=١` | Ambas convertem para ID 1. |
+| `q=++` (dois espaços codificados) | Ambas fazem `strip()` e deixam o universo sem filtro de busca. |
+
+(`app/colaboradores/services/situacional.py:20-26`, `app/colaboradores/views.py:2733-2744,2922-2936`).
+
+**FILA 6 — `isdigit()` aceita caracteres que `int()` rejeita.**
+
+`praca_id=²` provoca `ValueError` nas duas portas. A tela grava esse valor antes da conversão, de modo que um GET posterior sem praça explícita volta a encontrar o valor inválido. O lote não escreve a preferência. Situação equivalente de conversão ocorre para `empresa_id=²`. (`app/colaboradores/views.py:2734-2744,2922-2936`, `app/colaboradores/services/situacional.py:20-23`, `app/colaboradores/models.py:212-216`).
+
+Status HTTP observado em produção [nao verificado].
+
+## 7. RED, mutantes e volta
+
+O controle passou com 76 testes. O RED e os seis mutantes registraram falhas. A volta informa 20.979 testes, zero vermelhos e Ruff zero. (`x_4_placar.txt:1-8`, `x_5_volta.txt:1`). [nao verificado]
+
+| Execução | Conferência da mordida |
+|---|---|
+| RED | Compatível com a busca manual, pela falha do censo, nome sem acento, CPF mascarado e composição. `x_4_placar.txt:2`, `app/core/tests/test_contract_busca.py:69-74`, `app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:103-117` |
+| M1 | Falham matrícula, nome e censo, entre outros. O retorno literal dos três `icontains` preservaria a busca por matrícula. A alteração exata [nao verificado]. `x_4_placar.txt:3` |
+| M2 | Falha a composição de empresa, praça e busca. Qual restrição foi retirada [nao verificado]. `x_4_placar.txt:4` |
+| M3 | Falha o teste que exige 403 e nenhuma consulta à tabela de colaboradores. Compatível com quebra da autorização. `x_4_placar.txt:5`, `app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:119-125` |
+| M4 | Falha a composição. Distinguir sua mutação da M2 [nao verificado]. `x_4_placar.txt:6` |
+| M5 | Falham gate e composição. Compatível com substituir o queryset operacional pelos resultados integrais do juiz. `x_4_placar.txt:7`, `app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:103-117` |
+| M6 | Falham CPF cru e mascarado, matrícula, nome e censo. Compatível com busca manual somente pelo nome. `x_4_placar.txt:8` |
+
+**FILA 7 — há lacunas concretas nos selos.**
+
+- O caso CPF tem um resultado. `_assert_recorte` só solicita lotes a partir de 30 resultados. Um lote que falhasse exclusivamente na busca por CPF inteiro sobreviveria a esse teste. (`app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:89-96,108-111`).
+- Os testes extraem IDs do HTML, antes da execução do segundo filtro. Portanto, aceitam o contraexemplo do BLOQUEIA 1. (`app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:76-96`).
+- O selo anterior de integração verifica presença do listener e dos atributos HTML, sem conferir quais nomes o JavaScript aprova. (`app/colaboradores/tests/test_selo_lotes_x_paginador.py:69-98`).
+
+Os diffs individuais dos mutantes e as asserções exatas que falharam [nao verificado]. O placar sozinho não certifica o motivo de cada morte.
+
+## 8. O recorte por PK
+
+O filtro é uma interseção. O queryset operacional recebido continua sendo a base, e `pk__in` restringe essa base aos resultados do juiz. O colaborador sem vínculo vigente permanece excluído. (`app/colaboradores/services/situacional.py:16-26`, `app/colaboradores/queries.py:50-65`).
+
+| Termo | Juiz e portas HTTP |
+|---|---|
+| Somente espaços | O juiz direto não encontra nome nem matrícula numérica contendo espaços. Ambas as portas removem os espaços e dispensam a busca. |
+| `col204` | O juiz consulta exclusivamente o PK 204. As portas exigem também pertencimento ao recorte operacional. |
+| CPF inteiro | Igualdade com o CPF cru ou mascarado. Ambas usam o mesmo resultado. |
+| Termo sem correspondência | Queryset vazio nas duas portas. |
+
+(`app/core/busca.py:48-76,129-149`, `app/colaboradores/models.py:302,319`, `app/colaboradores/views.py:2739,2925`, `app/colaboradores/services/situacional.py:24-26`).
+
+O limite de 20 candidatos do formatador `_colab` não se aplica ao painel, que chama diretamente `qs_colaborador`. (`app/core/busca.py:152-156`, `app/colaboradores/services/situacional.py:25`).
+
+## 9. Outras diferenças de resultado
+
+**BLOQUEIA 2 — regressão de termos curtos e conectivos.**
+
+Contraexemplo sintético: colaborador operacional chamado `ALVO DA [nome]`.
+
+- Antes, `q=da` encontrava o colaborador pelo `nome__icontains`, e o filtro JavaScript também o aprovava.
+- Agora, `palavras_do_nome('da')` devolve uma lista vazia. O juiz procura somente matrícula contendo `da`, devolvendo zero resultados para esse colaborador.
+
+O mesmo ocorre com uma única letra, como `q=a`. Essa perda ultrapassa as mudanças explicitadas na pergunta. (`x_7_delta.patch`, hunk de `views.py` a partir da antiga linha 2779, `app/core/busca.py:56,63-65,139-146`, `app/templates/colaboradores/partials/painel_situacional.html:57`).
+
+O campo promete busca por nome, CPF e matrícula. Na interação normal, o navegador consulta exclusivamente `data-nome`. A promessa de busca por CPF e matrícula continua sem cumprimento, conforme BLOQUEIA 1. (`app/templates/colaboradores/partials/painel_situacional.html:46-57,250-251`, `app/templates/colaboradores/partials/_ps_linha.html:1`).
+
+## 10. Censo
+
+**Confere.** As oito ocorrências restantes de `nome__icontains` em `views.py` estão nas linhas 46, 49, 683, 1160, 1831, 1833, 1840 e 1842. O contrato contabiliza também as ocorrências em nomes de campos relacionados. `situacional.py` utiliza `qs_colaborador` e não contém ocorrência da expressão censada. (`app/colaboradores/views.py:46,49,683,1160,1831,1833,1840,1842`, `app/core/tests/test_contract_busca.py:37-45,61`, `app/colaboradores/services/situacional.py:16-26`).
+
+A migração SQL está correta. Os dois bloqueios recaem sobre o comportamento da busca oferecido ao usuário. As sete filas cobrem condições de paginação, contadores, parâmetros inválidos e lacunas de prova, com ocorrência efetiva em produção [nao verificado].
+
+## 20/12 06:04 · sessao 87bf8010c1fc · SELOS-LENTOS-CENSO-300 · censo · origem=Code
+
+RESUMO: achado | proximo: baratear a sondagem de descritores dos shims e medir novamente os seis lotes | onde: bin/tests/test_codex_n_vagas.sh:205
+
+## 4. Estado dividido entre casos
+
+**O selo já roda em paralelo.** São seis lotes com cenários próprios, disputando 57 casos e 88 mutantes por meio de uma fila. O `mkdir` de `tomada.<n>` atribui cada unidade a um único lote. `bin/tests/test_codex_n_vagas.sh:108-125,112,1275-1280,1417-1423`.
+
+| Estado | Efeito sobre o paralelismo | Evidência |
+|---|---|---|
+| Pastas | Cada lote possui seu próprio `$T`, repositório vivo, worktrees e executáveis falsos. | `bin/tests/test_codex_n_vagas.sh:125-168,307-309` |
+| Configuração de vagas | Cada lote modifica seu próprio `refs/heads/main`. Casos simultâneos dentro do mesmo lote disputariam essa configuração. | `bin/tests/test_codex_n_vagas.sh:182-193` |
+| Travas | Vagas, meta, gêmea legada, diretórios das worktrees, gate, slots e respostas pertencem ao cenário do lote. | `bin/codex_admissao.py:231-278`, `bin/codex_pergunta.sh:731-748,1001-1061` |
+| arquivos de resultado | `cap_*`, `saida_*`, `rc_*` e `rc_bg` reutilizam nomes entre casos. Exigem execução sequencial dentro de cada cenário. | `bin/tests/test_codex_n_vagas.sh:323-346,839-865` |
+| Código mutado | Cada lote sobrescreve suas próprias cópias do wrapper, titular e `pausar.sh`. Dois mutantes no mesmo cenário interfeririam entre si. | `bin/tests/test_codex_n_vagas.sh:1383-1400` |
+| Processos | As buscas de PID partem dos lançadores dos casos. O guarda adota órfãos e encerra seus descendentes antes da limpeza final. | `bin/tests/test_codex_n_vagas.sh:38-107,384-395,855-865` |
+| Relógio | A janela `+%H%M` é simulada. Os demais horários, prazos e esperas usam relógio real. | `bin/tests/test_codex_n_vagas.sh:233-237,479-482,603-605,777-797` |
+| Portas | O helper de saúde recebe um `curl` falso pelo `PATH`, com resposta e latências controladas pelo selo. | `bin/codex_health.sh:11-13`, `bin/tests/test_codex_n_vagas.sh:288-295,313-316` |
+| CPU | Cada lote escolhe uma CPU da máscara disponível, por módulo. Com menos de seis CPUs, alguns lotes compartilham CPU. | `bin/tests/test_codex_n_vagas.sh:169-175` |
+
+**Risco do paralelismo:** os cenários são independentes no disco, mas a carga de CPU e a duração das esperas podem alterar o resultado das provas temporais. Há casos que exigem resposta em menos de 15 segundos e outros que esperam acontecimentos específicos mediante sondagens limitadas. A distribuição efetiva de CPU e o gargalo da VM são [nao verificado]. `bin/tests/test_codex_n_vagas.sh:601-605,759-762,849-865,876-880`.
+
+A máscara de cada lote precisa continuar contendo pelo menos duas CPUs. Fixar o lote inteiro em uma CPU tornaria indistinguível a retirada do `taskset` que os mutantes `cpu_construtor` e `cpu_leitura` julgam. `bin/tests/test_codex_n_vagas.sh:171-173,498-510,1329-1330`.
+
+O ambiente merece atenção. `_env` acrescenta os caminhos e controles do cenário ao ambiente herdado. O wrapper também aceita `CODEX_LOGD`, cujo valor o selo não fixa expressamente. Os valores herdados na VM são [nao verificado]. `bin/tests/test_codex_n_vagas.sh:312-334,841-844`, `bin/codex_pergunta.sh:171`.
+
+A suíte oferece isolamento adicional por `bwrap`, com rede e PID isolados, raiz somente leitura e `/tmp` próprio. `bin/suite_impacto_host.sh:218-221`.
+
+## 5. Barateamentos possíveis
+
+Em ordem de prioridade para experimentação. O ganho em segundos de cada proposta é [nao verificado].
+
+### A. Baratear a sonda de descritores
+
+**Achado principal.** `_env` habilita `SHIM_FD` em todas as chamadas. Os shims de `git` e `python3` percorrem `/proc/$$/fd/*` e lançam um `readlink` individual para cada descritor. O shim de Docker repete a operação. `bin/tests/test_codex_n_vagas.sh:198-207,281-285,317`.
+
+O único consumidor encontrado dos arquivos `fd_vaga.*` é `c_lease_fds`. Ele exige ausência de descritores de vaga nos auxiliares, além de examinar separadamente os descritores do executor. `bin/tests/test_codex_n_vagas.sh:685-695`.
+
+Dois barateamentos possíveis:
+
+- Agrupar os `readlink` numa única invocação por shim, preservando a identificação de todos os descritores.
+- Habilitar expressamente o rastreamento durante todo o `c_lease_fds`, que contém a asserção correspondente, deixando os demais casos livres desse custo. `bin/tests/test_codex_n_vagas.sh:205,283,317,685-695`.
+
+**Risco:** uma sonda desativada ou que inspecione o PID errado tornaria vacuamente verdadeira a ausência de `fd_vaga.*`. `bin/tests/test_codex_n_vagas.sh:694`.
+
+**Prova proposta:** fazer chegar deliberadamente um descritor de vaga aos shims numa rodada descartável de validação e exigir o diagnóstico existente `lease_fds: git/docker/python3 viram fd de vaga:`. Depois exigir verde no caso original e na bateria completa. Preservar também os demais comportamentos dos shims, especialmente o bloqueio de `PY_BLOQ`. `bin/tests/test_codex_n_vagas.sh:203-207,694,1125-1139`.
+
+### B. Reutilizar os objetos Git imutáveis da configuração
+
+Cada `_limpa_vagas` repõe `N=2`. Para isso, `_conf` executa `hash-object`, dois `mktree`, `commit-tree` e `update-ref`, mesmo quando o conteúdo é igual ao de reposições anteriores. `bin/tests/test_codex_n_vagas.sh:183-193,378-382`.
+
+É possível reutilizar o identificador da árvore Git por conteúdo integral da configuração, dentro do mesmo repositório descartável, mantendo `commit-tree` e `update-ref` em cada publicação. `bin/tests/test_codex_n_vagas.sh:183-190`.
+
+**Risco:** reutilizar a árvore errada eliminaria justamente as transições de N e as configurações inválidas que o selo pretende julgar. `bin/tests/test_codex_n_vagas.sh:447-457,936-965`.
+
+**Prova proposta:** conferir o blob publicado em cada transição, incluindo arquivo ausente, N inválido e meta inválida. Exigir as mortes existentes de `conf`, `vagas_n`, `meta_s`, `vagas_n_m6` e `adm:confere_n`. `bin/tests/test_codex_n_vagas.sh:1290-1306,1345`.
+
+### C. Evitar o cenário completo no processo agregador
+
+O pai monta repositório, commits, shims, série de saúde, arquivos de entrada e vagas antes de lançar os seis lotes. Cada lote repete a montagem. `bin/tests/test_codex_n_vagas.sh:121-309,1417-1418`.
+
+Na execução integral, o pai usa as fontes originais para conferir as guardas, valida a tabela e agrega os resultados. O cenário completo pode ficar reservado aos lotes e à modalidade `SO_CASOS`. `bin/tests/test_codex_n_vagas.sh:1259-1264,1370-1381,1417-1450`.
+
+Há também uma economia menor. `HASH3` é produzido por um commit de renomeação, mas não possui consumidor identificado no selo. `HASH2`, por sua vez, é usado pelo caso de base velha. `bin/tests/test_codex_n_vagas.sh:157-161,594`.
+
+**Risco:** suprimir acidentalmente verificações de inicialização, a exigência de duas CPUs, o universo da admissão ou a montagem necessária a `SO_CASOS`. `bin/tests/test_codex_n_vagas.sh:125,171-195,1260-1264`.
+
+**Prova proposta:** preservar essas verificações e seus diagnósticos, conferir a modalidade isolada e exigir o inventário integral e as mesmas mortes na execução normal. `bin/tests/test_codex_n_vagas.sh:1370-1381,1441-1450`.
+
+### D. Limitar o acúmulo de worktrees descartáveis
+
+`_nova_wt` cria uma worktree para cada chamada que precisa de uma nova cópia. A limpeza ordinária de vagas deixa as worktrees anteriores registradas. O wrapper consulta a lista completa das worktrees em seu pre-check. `bin/tests/test_codex_n_vagas.sh:307-309,323-334,378-382,839-844`, `bin/codex_pergunta.sh:714-716`.
+
+Vale medir a remoção das worktrees de unidades concluídas, após comprovar o término dos seus processos. Isso pode reduzir o custo das consultas Git posteriores e o volume da limpeza final. A economia líquida, descontado o custo das remoções, é [nao verificado].
+
+**Risco:** remoção prematura mascararia uma lease ainda presa, alteraria o teste de reutilização da mesma worktree ou destruiria a evidência de uma recusa. `bin/tests/test_codex_n_vagas.sh:799-835,1083-1096,1202-1225`.
+
+**Prova proposta:** manter todas as worktrees durante cada unidade, inclusive seus subcenários, e conservar a limpeza final do guarda. Exigir especialmente as mortes de `adm:wt_lease`, `adm:wt_passa`, `adm:confere_wt`, `vivo_fim` e `recusa_flock`. `bin/tests/test_codex_n_vagas.sh:1342-1346,1362-1364`.
+
+### E. Calibrar a quantidade de lotes
+
+`LOTES=6` já fornece distribuição dinâmica por unidade. A quantidade pode ser calibrada pela duração real das unidades e pela máscara disponível, preservando a fila e a agregação existentes. `bin/tests/test_codex_n_vagas.sh:111,171-175,1275-1280,1417-1423`.
+
+**Risco:** aumentar a concorrência pode ampliar a latência das sondagens e derrubar provas temporais legítimas. `bin/tests/test_codex_n_vagas.sh:603-605,759-762,849-865`.
+
+**Prova proposta:** medir a bateria integral repetidamente na VM, inclusive na condição de carga das voltas, exigindo conclusão abaixo do teto vigente e veredito idêntico. `bin/suite_impacto_host.sh:19,47-59`.
+
+### Esperas que fazem parte das provas
+
+Preservaria os seguintes intervalos até existir uma prova equivalente por acontecimento observado:
+
+- Consulta de saúde de 9 segundos, interrompida pelo prazo de 5 segundos, inclusive o mutante `timeout 20`. `bin/tests/test_codex_n_vagas.sh:479-482,1323`.
+- FIFO com leitor ou escritor atrasado e limite de 15 segundos para a recusa. `bin/tests/test_codex_n_vagas.sh:601-611,759-768`.
+- Controles de meta presa aquém e além do prazo. `bin/tests/test_codex_n_vagas.sh:771-798`.
+- Espera de slot, resposta, pulso de pausa e morte ordenada do executor. `bin/tests/test_codex_n_vagas.sh:868-919,1161-1177,1227-1235`.
+
+**Critério comum de aceitação de qualquer cura:** 57 casos distintos, 88 mutantes distintos, 88 executados, 88 mortos pela `FALHA` esperada de cada unidade, zero falhas contra a base e todos os lotes terminados em rc 3. O pai deve continuar sendo quem emite o veredito final. `bin/tests/test_codex_n_vagas.sh:112,1370-1450`.
+
+## 6. Censo fechado das partes candidatas à cura
+
+### A. Sondagem de descritores
+
+| Arquivo ou variável | Escritores | Leitores |
+|---|---|---|
+| `SHIM_FD` | `_env` | Shims de Git, Python e Docker. `bin/tests/test_codex_n_vagas.sh:205,283,317` |
+| `$T/fd_vaga.*` | Os três shims | `c_lease_fds`. `_limpa_vagas` remove. `bin/tests/test_codex_n_vagas.sh:205,283,381,694` |
+| `$T/fakebin/git`, `python3`, `docker` | Montagem do cenário | Comandos chamados pelo wrapper pelo `PATH`. `bin/tests/test_codex_n_vagas.sh:199-208,281-285,313` |
+| `$CAPTURA.fds` | Codex falso | `c_lease_fds`. `_limpa_vagas` remove. `bin/tests/test_codex_n_vagas.sh:219,381,687-692` |
+| `PY_BLOQ` e respectivos arquivos de sincronização | `_env`, shim Python e `c_go_morto` | Shim Python e `c_go_morto`. `bin/tests/test_codex_n_vagas.sh:203,318,1127-1131` |
+
+### B. Configuração e objetos Git
+
+- `_conf` escreve blob, árvores, commit e `refs/heads/main`. `_n` fornece o conteúdo, inclusive nas reposições de `_limpa_vagas`. `bin/tests/test_codex_n_vagas.sh:183-193,378-382`.
+- Os demais escritores pela via `_n`/`_conf` são os cenários de teto, redução de N, valores inválidos, vaga única, meta, leases, M6, gêmea, morte do titular, GO e TERM. `bin/tests/test_codex_n_vagas.sh:423-460,559,661-706,773-800,927-961,1053-1072,1127,1162,1206`.
+- O wrapper lê o blob na admissão e novamente na autorização. Também lê o SHA de main para a projeção. `bin/codex_pergunta.sh:616-624,807,1102-1104`.
+- O titular recebe N pelos argumentos e pelo protocolo `CONFERE`, consultando o universo e as leases. `bin/codex_admissao.py:67-72,202-225,231-278`.
+- `HASH`, `HASH2` e `HASH3` nascem na montagem Git. `HASH` alimenta configuração e chamadas, `HASH2` alimenta o caso de base velha, e não foi encontrado leitor de `HASH3`. `bin/tests/test_codex_n_vagas.sh:153-161,190,309,325-334,594,843`.
+
+### C. Cenário do pai e worktrees
+
+- O guarda cria a raiz e exporta `TMPDIR`. Cada pai ou lote cria seu `$T`. O guarda é responsável pela remoção final da raiz. `bin/tests/test_codex_n_vagas.sh:45-57,90-107,125`.
+- As fontes `orig.sh`, `orig_adm.py` e `orig_pz.sh` são escritas na montagem. O pai lê as fontes para o inventário das guardas. Os lotes as leem para restaurar e aplicar mutantes. `bin/tests/test_codex_n_vagas.sh:133,165-167,1370-1375,1383-1399`.
+- `UNI` é escrito pela consulta `--universo` e lido por `_prov`. `CPU_SELO` e `CPU_OUTRA` são escritos por `_cpu_do_lote` e lidos pela montagem de recursos e pelo caso de afinidade. `bin/tests/test_codex_n_vagas.sh:171-175,195-197,498-510`.
+- `N` é inicializado na montagem e incrementado por `_nova_wt`, com compensação expressa quando `_roda` é lançado em subshell. `WTN` é escrito por `_nova_wt` ou `_roda` com `WT_X`. `bin/tests/test_codex_n_vagas.sh:299,307-309,325,572`.
+- Os leitores diretos de `WTN` são os lançadores e os casos que examinam descritores, reutilizam worktree, trocam inode, matam titular, executam descarte ou verificam commit. `bin/tests/test_codex_n_vagas.sh:326-334,689-692,801-812,843,949-952,1074,1207,1249`.
+- O Git registra cada worktree criada. O wrapper consulta registro, HEAD, Git comum, backpointer e inventário. O titular trava o diretório e compara seu inode na autorização. `bin/tests/test_codex_n_vagas.sh:309`, `bin/codex_pergunta.sh:714-722,800-803,1107-1113`, `bin/codex_admissao.py:202-225,228-244,272-278`.
+- Os escritores especiais da worktree são a ação do Codex falso, a troca de diretório em M6, o descarte executado em `recusa_morte` e o commit da porta em `enc_limpa`. `bin/tests/test_codex_n_vagas.sh:227,949-951,1220-1224,1242-1250`.
+
+### D. Fila e quantidade de lotes
+
+| Estado | Escritor | Leitor |
+|---|---|---|
+| `LOTES` | Declaração inicial | Laços de lançamento e coleta do pai. `bin/tests/test_codex_n_vagas.sh:111,1418-1419` |
+| `LK` | Argumento de `--lote` | Escolha de CPU, declaração e despacho. `bin/tests/test_codex_n_vagas.sh:122,172,1275-1280,1370` |
+| `declaradas.<k>` | `_vez` | Pai, comparação de listas e inventário. `bin/tests/test_codex_n_vagas.sh:1276,1422,1435-1442` |
+| `tomada.<n>` | `_vez`, por `mkdir` | Demais concorrentes de `_vez`. `bin/tests/test_codex_n_vagas.sh:1276` |
+| `res.<n>` | `_fecha_vez` | Agregador de resultados. `bin/tests/test_codex_n_vagas.sh:1269-1274,1435-1439` |
+| `tab.<n>` | Executor do mutante | `_confere_tab`. `bin/tests/test_codex_n_vagas.sh:1383,1400-1406,1425-1433` |
+| `lote.<k>` | Redirecionamento do pai | Pai, após `wait`. `bin/tests/test_codex_n_vagas.sh:1418-1422` |
+| `mutantes.txt` | Pai, via `_confere_tab` | Contagem, impressão e veredito final. `bin/tests/test_codex_n_vagas.sh:1429,1434,1443-1450` |
+
+### Quem chama o selo
+
+- `bin/suite_impacto_host.sh` percorre `bin/tests/test_*.sh` da candidata e aplica o teto de 300 segundos neste selo. `bin/suite_impacto_host.sh:16-26,47-59,433-438`.
+- `bin/regua.sh` também percorre e executa todos os `tests/test_*.sh`. `bin/regua.sh:138-145`.
+- `bin/volta_intermediaria.sh` chama a bateria de host, inclusive na modalidade `--somente-host`. `bin/volta_intermediaria.sh:16-33,75`.
+- A via de impacto passa por `suite.sh`, `vizinhos_da_volta.py` e `suite_impacto.py`. `bin/suite.sh:265-272`, `bin/vizinhos_da_volta.py:33`, `bin/suite_impacto.py:289-306`.
+- O próprio selo relança a si mesmo por meio do guarda, do pai e dos lotes. `bin/tests/test_codex_n_vagas.sh:117-123,1418`.
+- O teto de 300 segundos também possui asserção explícita em `bin/tests/test_suite_impacto.py:965-973`.
+
+Outros lançamentos manuais, automações externas e a identidade das duas voltas que atingiram o teto são [nao verificado]. A economia efetiva das propostas permanece [nao verificado].
+
+## 20/12 06:04 · sessao 611abff9f316 · SELOS-LENTOS-CENSO-300 · censo · origem=Code
+
+RESUMO: achado | proximo: medir duracao por caso, mutante e lote, discriminando esperas e custo dos processos | onde: bin/tests/test_codex_n_vagas.sh:1279 e :1403
+
+## 1. Mapa dos casos e mutantes
+
+O selo declara **57 casos e 88 mutantes, totalizando 145 unidades**. São 78 tags de mutação distintas, distribuídas em 70 mutantes do wrapper, 13 de `codex_admissao.py` e 5 de `pausar.sh`. Cada mutante executa novamente seu caso inteiro e precisa produzir a falha específica esperada. (`bin/tests/test_codex_n_vagas.sh:112,1255-1258,1282-1369,1383-1411`)
+
+### Grupos de prova
+
+Na tabela, cada caso apresenta entre parênteses **número de mutantes / número de chamadas previstas ao wrapper por execução do caso**, considerando o percurso completo até o fim.
+
+| Grupo | Casos | Mutantes | Casos e chamadas previstas |
+|---|---:|---:|---|
+| Capacidade, configuração e reuso | 8 | 7 | `vagas_n` (3/9), `vagas_n_m6` (1/1), `teto` (1/5), `n_presas` (0/2), `n_mais_1` (1/5), `n_alem` (1/3), `reuso` (0/3), `vagas1` (0/2). `bin/tests/test_codex_n_vagas.sh:398-463,956-969` |
+| Portão por concorrência, saúde e legado | 8 | 16 | `carga` (1/2), `janela` (4/6), `health` (3/5), `health_lento` (4/5), `comum` (0/3), `estado_alheio` (1/2), `portao_vaga1` (1/3), `gemea_so` (2/4). `bin/tests/test_codex_n_vagas.sh:465-495,512-533,1029-1050` |
+| Provisionamento, meta-trava, pausa e censo | 6 | 5 | `vaga_io` (1/4), `provisao` (1/2), `meta_abre` (1/2), `meta_ocupada` (1/1), `pausa_espera` (1/2), `censo_sem_vaga` (0/1). `bin/tests/test_codex_n_vagas.sh:534-587` |
+| Afinidade de CPU | 1 | 4 | `cpuset` (4/4), incluindo leitura e verificador. `bin/tests/test_codex_n_vagas.sh:497-511` |
+| Trilha, projeção, histórico e resultados | 9 | 15 | `trilha` (4/5), `trilha_fecha` (2/2), `publica` (1/1), `estado_leitor` (0/0), `normaliza` (1/3), `fim_motivo` (1/3), `historico` (3/3), `registro_naoreg` (2/4), `fecho_meta` (1/2). `bin/tests/test_codex_n_vagas.sh:588-658,712-798` |
+| Leases, descritores e exclusividade da wt | 7 | 6 | `lease_dono_morto` (1/2), `lease_titular_morto` (1/3), `lease_fds` (0/2), `lease_legado` (0/2), `lease_pid` (0/1), `mesma_wt` (2/5), `gemea_n2` (2/2). `bin/tests/test_codex_n_vagas.sh:660-710,799-836,1052-1068` |
+| Espera, pausa e revalidação M5/M6 | 9 | 22 | `m5_slot` (4/1), `m5_gate_preso` (2/1), `m5_resposta` (2/2), `m6` (7/6), `m5_pz_meta` (1/0), `pz_seq10` (1/0), `pz_soltar_duplo` (1/0), `trava_quebrada` (3/3), `prazo_espera` (1/1). `bin/tests/test_codex_n_vagas.sh:868-955,970-1028,1227-1236` |
+| Morte de processos e proteção da wt | 8 | 12 | `mesma_wt_morte` (1/2), `vaga_inutil` (2/2), `fecho_sem_titular` (1/1), `go_morto` (1/1), `sigpipe` (2/1), `sigterm` (3/1), `coproc_morto` (1/1), `recusa_morte` (1/1). `bin/tests/test_codex_n_vagas.sh:1069-1226` |
+| Encadeamento | 1 | 1 | `enc_limpa` (1/1). Prova a recusa de armar a cadeia quando o hook deixa a wt suja. `bin/tests/test_codex_n_vagas.sh:1237-1254` |
+| **Total** | **57** | **88** | Contagem das listas em `bin/tests/test_codex_n_vagas.sh:1255-1258,1282-1369` |
+
+### Paralelismo
+
+- **Seis lotes paralelos**, cada um com cenário, repositório vivo e shims próprios. A distribuição é dinâmica, por `mkdir` exclusivo na fila de unidades. (`bin/tests/test_codex_n_vagas.sh:108-112,125-149,1275-1279,1417-1423`)
+- Dentro de cada lote, os casos são executados em série, seguidos dos mutantes em série. Um lote pode começar mutantes enquanto outro ainda executa um caso original. (`bin/tests/test_codex_n_vagas.sh:1279,1383-1411`)
+- Dentro dos casos há concorrência deliberada. `_prende` lança um wrapper em segundo plano e aguarda sua chegada ao Codex antes de prosseguir. `_bg` permite interferir na chamada enquanto ela está admitida. Os casos também criam detentores de travas e processos de leitura/escrita em FIFO. (`bin/tests/test_codex_n_vagas.sh:331-342,411-416,602-606,839-854`)
+- `pz_soltar_duplo` executa duas retiradas de pausa simultaneamente, ambas aguardando a meta. (`bin/tests/test_codex_n_vagas.sh:997-1008`)
+- `SO_CASOS` executa somente os casos selecionados, em série, sem mutantes, com veredito próprio. (`bin/tests/test_codex_n_vagas.sh:1259-1264`)
+
+## 2. Onde o tempo pode ir
+
+### 2.1. Volume de processos e operações repetidas
+
+Contagem estática dos percursos completos dos casos, ponderada pela tabela de mutantes. Saídas antecipadas e desvios provocados pela mutação podem alterar a quantidade efetivamente executada.
+
+| Operação | Originais | Mutantes | Total |
+|---|---:|---:|---:|
+| Wrapper via `_roda` | 85 | 175 | 260 |
+| Wrapper via `_prende` | 35 | 44 | 79 |
+| Wrapper via `_bg` | 19 | 62 | 81 |
+| Wrapper direto de leitura/verificador | 2 | 8 | 10 |
+| **Chamadas ao wrapper** | **141** | **289** | **430** |
+| Chamadas a `pausar.sh` | 10 | 19 | 29 |
+
+Fontes da contagem: corpos dos casos em `bin/tests/test_codex_n_vagas.sh:398-1254`, tabela de repetição em `bin/tests/test_codex_n_vagas.sh:1282-1369`.
+
+Outros custos identificáveis:
+
+- **Sete montagens de cenário**, considerando o pai e os seis lotes. Cada montagem cria um Git temporário, commits, arquivos de prova, shims e configuração. (`bin/tests/test_codex_n_vagas.sh:125-197,1417-1418`)
+- **Até 409 criações de worktrees** nos percursos contabilizados, descontadas as chamadas de leitura e as reutilizações explícitas de wt. A limpeza entre unidades conserva as worktrees existentes. Isso faz crescer a listagem consultada pelo wrapper dentro de cada lote. (`bin/tests/test_codex_n_vagas.sh:307-309,325,378-382,807-830,1087`; `bin/codex_pergunta.sh:714-716`)
+- Cada unidade concluída impõe uma limpeza adicional pelo executor da fila. São 145 chamadas de limpeza, além das internas aos casos. Cada limpeza republica a configuração mediante cinco comandos Git quando `_n 2` segue o percurso normal. Estas limpezas externas representam 725 chamadas Git previstas. (`bin/tests/test_codex_n_vagas.sh:183-193,378-382,1279,1403`)
+- Cada mutante restaura três arquivos e lança um Python para aplicar a alteração. São **264 comandos `cp` e 88 lançamentos de Python** previstos apenas na preparação das mutações. (`bin/tests/test_codex_n_vagas.sh:1388-1400`)
+- Há cópia explícita da árvore da wt no cenário de troca de inode de `m6`, uma vez no caso e até sete vezes em suas repetições mutantes. (`bin/tests/test_codex_n_vagas.sh:945-953,1288-1292,1345,1362`)
+- No ramo de leitura de `cpuset`, a primeira chamada que encontra a cópia por hash ausente executa `git archive | tar`, seguido de `chmod -R`. A cópia existente é reutilizada. (`bin/codex_pergunta.sh:928-938`; `bin/tests/test_codex_n_vagas.sh:502-508`)
+
+### 2.2. Custo interno de uma chamada ao wrapper
+
+Uma chamada construtora normal, bem-sucedida, com o primeiro slot livre, percorre aproximadamente **25 invocações Git e 28 lançamentos de Python**, além de comandos auxiliares de shell. A contagem segue os sítios abaixo.
+
+| Custo | Sítios |
+|---|---|
+| Git de identificação do repo, hash e configuração | `bin/codex_pergunta.sh:134,143,616` |
+| Git de registro, topologia e base da wt | `bin/codex_pergunta.sh:714-720,796` |
+| Três inventários da árvore, cada um com quatro consultas Git ordinárias, leitura dos arquivos e cálculo dos blobs | `bin/codex_pergunta.sh:360-425,799,1107,1199` |
+| Git adicional na projeção e revalidação | `bin/codex_pergunta.sh:807,1102,1110-1113` |
+| Pythons de fronteira, universo, censo, titular, projeção, trilha, abertura de arquivos, inventário e preparação do prompt | `bin/codex_pergunta.sh:191,218,248,574,599,619,729,754,799,807-809,836,854,870,900,908,1000,1018,1048,1072-1073,1107,1115,1138,1194-1199,1255` |
+
+Há ainda uma amplificação relevante:
+
+- **Todo Git e Python lançado pelo wrapper passa por um shim Bash**, que percorre os descritores em `/proc` e chama `readlink` para detectar herança indevida de vagas antes de executar o binário real. (`bin/tests/test_codex_n_vagas.sh:198-207,312-318`)
+- `codex_admissao.py` é carregado na consulta `--universo`, no titular e novamente por `importlib` na projeção de abertura. (`bin/codex_pergunta.sh:462-466,619,754,807`; `bin/codex_admissao.py:42-49,310-320`)
+- O `disjuntor.py --censo` do cenário sai pelo caminho falso antes do `exec(compile(...))` que carregaria o módulo real. O wrapper atual chama esse caminho CLI. (`bin/tests/test_codex_n_vagas.sh:136-148`; `bin/codex_pergunta.sh:729`)
+- O cenário prepara uma lista falsa de nomes, mas não copia `raspar_publico.py` para a raiz temporária. A tentativa de raspagem está no percurso do wrapper e tem fallback de pergunta retida. (`bin/tests/test_codex_n_vagas.sh:132-168,297,313`; `bin/codex_pergunta.sh:894-913`)
+
+O custo efetivo de inicialização de processos, Git, importações, descritores, E/S e concorrência pelos vCPU permanece **[nao verificado]**.
+
+### 2.3. Prazos de trava e de protocolo
+
+| Prazo | Onde pode ser consumido |
+|---|---|
+| **30 s** padrão da meta | Admissão, revalidação e fecho. `bin/tests/test_codex_n_vagas.sh:192`; `bin/codex_pergunta.sh:597,747,1099` |
+| **1 s** de meta | `meta_ocupada`, uma execução original e uma mutante. `bin/tests/test_codex_n_vagas.sh:558-565,1310` |
+| **2 s + 2 s** potenciais | Em `m6_meta`, a meta fica presa enquanto se espera o rc. Podem vencer sucessivamente a autorização e a tentativa de fecho. O caso tem sete mutantes. `bin/tests/test_codex_n_vagas.sh:927-929`; `bin/codex_pergunta.sh:597,1099` |
+| **2 s e 8 s** de meta | As duas fases de `fecho_meta`, repetidas pelo mutante correspondente. `bin/tests/test_codex_n_vagas.sh:773-797,1339` |
+| **30 s** | `pausar.sh`, publicação e retirada sob a meta. `bin/pausar.sh:23-30,53,88` |
+| **60 s** | Aquisição de trava pelos detentores artificiais dos casos. `bin/tests/test_codex_n_vagas.sh:411,560,569,776,789` |
+| **1 s por tentativa** | Esperas de gate, slot e resposta do construtor. `bin/codex_pergunta.sh:988-992,1007-1057` |
+| **2 s / 3 s** | Prazo forçado da resposta em `m5_resposta` e do slot em `prazo_espera`. `bin/tests/test_codex_n_vagas.sh:914-918,1227-1235` |
+| **20 s por leitura** | Resposta inicial do titular, `CONFERE` e prova de vida. `bin/codex_pergunta.sh:553-559,758,1104-1106` |
+| **30 s / 50 s** | Escalada de encerramento do executor e espera de RC após [nome]. `bin/codex_pergunta.sh:561-567,1140`; `bin/codex_admissao.py:139-145` |
+| **1929 s** | TIMEOUT padrão do construtor, empregado em orçamentos sucessivos de espera e execução. `bin/codex_pergunta.sh:151-165,1006,1056,1145` |
+| **75 s** | Trava de encadeamento `lanca.lock`. `bin/codex_pergunta.sh:658-675` |
+| **1800 s**, depois **20 s** e **60 s por comando de limpeza** | Guarda do selo, encerramento e limpeza de processos/temporários. `bin/tests/test_codex_n_vagas.sh:38,72-106` |
+| **300 s**, com escalada após **5 s** | Teto externo efetivo deste selo na suite host. `bin/suite_impacto_host.sh:18-36,47-52` |
+
+O wrapper também aguarda o RC após GO por um `read` sem prazo próprio. O titular supervisiona o executor pelo pipe e pelo pidfd. (`bin/codex_pergunta.sh:1153`; `bin/codex_admissao.py:148-163`)
+
+### 2.4. Esperas por estado, em laços
+
+Os valores abaixo são as pausas entre sondagens e seus limites nominais, aos quais se soma o tempo das próprias sondagens.
+
+| Espera | Frequência e limite | Fonte |
+|---|---|---|
+| Chegada ao Codex em `_prende` | 0,1 s × até 300. Até 79 entradas nos percursos contabilizados | `bin/tests/test_codex_n_vagas.sh:331-337` |
+| Saída em `_solta` | 0,1 s × até 300, para chamadas presas, inclusive na limpeza | `bin/tests/test_codex_n_vagas.sh:339-346` |
+| Liberação das vagas | 0,1 s × até 100, sondando todas as vagas e a legada. Uma verificação por limpeza, além das explícitas | `bin/tests/test_codex_n_vagas.sh:370-382` |
+| Soltura de shims e detentores artificiais | 0,1 s × até 1800 por retenção | `bin/tests/test_codex_n_vagas.sh:203,229,252,261,411,560,569` |
+| Aquisição de trava pelo cenário | 0,05 s × até 100 em `n_mais_1`, `meta_ocupada`, `pausa_espera`. Os dois subcasos de `fecho_meta` usam 0,1 s × 50 cada | `bin/tests/test_codex_n_vagas.sh:412,561,570,777,790` |
+| Chegada à espera da admissão | 0,05 s × até 200 em `pausa_espera` | `bin/tests/test_codex_n_vagas.sh:573-574` |
+| Liberação de vaga específica | 0,1 s × até 50 em `n_alem`, `reuso` e `portao_vaga1` | `bin/tests/test_codex_n_vagas.sh:435,442,530` |
+| Chegada a `abriu` | 0,1 s × até 150, nos cenários que invocam `_ate_abriu` | `bin/tests/test_codex_n_vagas.sh:849-852` |
+| Espera por rc | 0,1 s × 80, 100 ou 150, segundo a chamada de `_ate_rc` | `bin/tests/test_codex_n_vagas.sh:854,884,900,910,916` |
+| Encerramento em `_fim_bg` | Até 10 s por rc, mais 10 s após TERM se necessário, mais 10 s pelo lançador | `bin/tests/test_codex_n_vagas.sh:861-865` |
+| Transição do gate | 0,05 s × até 100 em `m5_slot`, repetido por quatro mutantes | `bin/tests/test_codex_n_vagas.sh:875-880,1282-1285,1294` |
+| Dois processos na fila da meta | 0,1 s × até 100 em `pz_soltar_duplo`, repetido por um mutante | `bin/tests/test_codex_n_vagas.sh:1002-1004,1297` |
+| Morte ou liberação das leases | Laços de 0,1 s, até 50 ou 100 iterações por ocorrência, nos cenários de morte de dono/titular e mesma wt | `bin/tests/test_codex_n_vagas.sh:664-667,675-680,823-834,1056-1067,1079,1212` |
+| Chegada às fases interceptadas | 0,1 s × até 150 em `_a_sem_titular`, `go_morto`, `sigterm`, `recusa_morte` | `bin/tests/test_codex_n_vagas.sh:1075,1129,1167,1208` |
+| Coproc colhido | 0,1 s × até 200, em `coproc_morto` e seu mutante | `bin/tests/test_codex_n_vagas.sh:1191,1367` |
+| Colheita final dos processos | 0,01 s entre rodadas de encerramento da guarda | `bin/tests/test_codex_n_vagas.sh:82-91` |
+
+A quantidade de iterações efetivamente consumidas por cada uma dessas esperas é **[nao verificado]**.
+
+## 3. Classificação das esperas fixas
+
+| Espera fixa | Ocorrências previstas | Parte da prova ou espera por estado? |
+|---|---|---|
+| **9 s**, curl falso | Uma no caso `health` e uma em cada repetição que alcança a consulta com `SONO_X=9`. Dos três mutantes, o de `portao` suprime essa consulta e o de prazo amplia o timeout para 20 s. | **Parte da prova temporal.** A consulta precisa durar mais que os 5 s permitidos. O marcador `acordou` distingue conclusão da consulta de interrupção pelo prazo. `bin/tests/test_codex_n_vagas.sh:291,477-486,1315,1322-1323`; `bin/codex_pergunta.sh:781` |
+| **20 s**, leitor de FIFO atrasado, com `timeout 45` | Uma em `trilha` e uma em cada um de seus quatro mutantes. | **Parte da prova temporal.** Demonstra que a abertura do FIFO recusa antes de 15 s, enquanto o leitor ainda não chegou. `bin/tests/test_codex_n_vagas.sh:598-610,1333-1336` |
+| **20 s**, escritor de FIFO atrasado, com `timeout 25` | Uma em `registro_naoreg` e uma em cada um de seus dois mutantes. | **Parte da prova temporal.** A abertura do registro precisa recusar antes de 15 s, sem aguardar o escritor. `bin/tests/test_codex_n_vagas.sh:755-769,1346-1347` |
+| **8 s**, detentor da meta | Uma em `fecho_meta` e uma em seu mutante. | **Parte da prova de vencimento da meta de 2 s.** O requisito é manter a trava até a recusa. O processo detentor pode ser coordenado pelo estado da chamada. `bin/tests/test_codex_n_vagas.sh:773-785,1339` |
+| **2 s**, detentor da meta | Uma em `fecho_meta` e uma em seu mutante. | **Parte do controle de espera bem-sucedida.** A soltura precisa ocorrer dentro dos 8 s de prazo. O instante da soltura pode ser coordenado pela chegada do fecho à trava. `bin/tests/test_codex_n_vagas.sh:786-797` |
+| **1,5 s** | Uma em `m5_gate_preso`, mais duas repetições mutantes. | **Espera por estado observável.** Interessa que o wrapper esteja aguardando o gate quando ocorre o pulso da pausa. `bin/tests/test_codex_n_vagas.sh:889-904,1284,1295` |
+| **1 s** | Uma em `m5_resposta`, mais duas repetições mutantes. | **Espera por estado observável.** Interessa que a chamada esteja na espera da trava da resposta antes da pausa. `bin/tests/test_codex_n_vagas.sh:905-919,1286-1287` |
+| **1 s + 1 s** | Duas em `m5_pz_meta` e duas no seu mutante. | **Espera por estado observável.** A prova é a publicação e retirada ordenadas pela meta. O próprio selo já possui uma sonda de descendente `flock` para cenário semelhante. `bin/tests/test_codex_n_vagas.sh:970-985,994-1004,1293` |
+| **1 s** no tratador TERM do Codex falso | Armado uma vez em `sigterm` e uma vez em cada um dos três mutantes correspondentes. Consumo depende da entrega do sinal. | **Parte da montagem da prova de ordem.** Cria intervalo entre TERM e morte, permitindo verificar que o wrapper aguardou o executor. A duração exata de 1 s não é uma asserção. `bin/tests/test_codex_n_vagas.sh:217,1161-1177,1355-1356,1358` |
+| **1,5 s** no titular artificial | Uma em `coproc_morto` e uma em seu mutante. | **Espera artificial, substituível por estado.** A prova é o coproc já colhido e seus descritores ausentes. O wrapper modificado pelo selo já aguarda `ADM_PID` desaparecer. `bin/tests/test_codex_n_vagas.sh:1184-1199,1367` |
+| **30 s** no Python de abertura segura de arquivo | Uma por abertura que alcance essa linha. Uma chamada construtora bem-sucedida ordinária tem nove dessas aberturas. | **Retenção artificial do descritor.** O wrapper recebe PID/fd/inode, reabre o descritor e mata o auxiliar com KILL. Os 30 s servem como limite de retenção e não são uma espera integral planejada. `bin/codex_pergunta.sh:206-225,854,870,1000,1018,1048,1072-1073,1194,1255` |
+
+As pausas fixas de 1,5 s e 1 s nos cenários M5 e nas duas fases de `m5_pz_meta` somam **11,5 segundos de trabalho serial distribuído entre unidades**, contando os originais e mutantes que percorrem essas linhas. (`bin/tests/test_codex_n_vagas.sh:894,908,974,980,1284-1287,1293,1295`)
+
+Todos os laços de sondagem da seção 2.4 aguardam um estado explícito. A preservação da prova exige conservar a condição observada e seu tratamento de falha. (`bin/tests/test_codex_n_vagas.sh:336-341,370-376,849-865,875-880,1002-1004,1191`)
+
+**O que somente a medição responde:** a contribuição de cada unidade para o caminho crítico dos seis lotes, quais mutantes consomem seus prazos integrais, quanto tempo os detentores artificiais permanecem vivos após a tentativa de encerramento, e quanto dos 257 s informados decorre de criação de processos, Git, E/S, sondagens ou disputa de CPU. As duas voltas que atingiram 300 s e a duração isolada informada permanecem **[nao verificado]**.
+
+## 20/12 06:03 · sessao 714413cf9267 · HJ-066 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:37
+
+## HJ-066 — volta c1
+
+### Decisões implementadas
+
+- **D1.** Removidos os cards completos de Férias e Benefícios das duas dashboards, inclusive a segunda linha do Financeiro na v2. (`app/templates/core/dashboard_colaborador_v2.html:96`, `app/templates/core/dashboard_colaborador.html:134`)
+- **D2.** Financeiro e Holerites preservados. Na v2, aplicado o espaçador de Ausência e retirada a margem inferior da última linha. (`app/templates/core/dashboard_colaborador_v2.html:92`, `:98`, `:99`, `:104`)
+- **D3.** Comparação integral com o HEAD confirmou a preservação byte a byte dos demais trechos, incluindo os modais de cadastro. (`app/templates/core/dashboard_colaborador_v2.html:111`, `app/templates/core/dashboard_colaborador.html:158`)
+- **D4.** Preservadas as rotas, views e telas de Férias e Benefícios. (`app/ferias/urls.py:13`, `app/ferias/views.py:108`, `app/colaboradores/urls.py:73`, `app/colaboradores/views.py:2067`)
+
+### Quem mais leva às telas
+
+- A navbar de gestão mantém Férias, Solicitações VA/VT e Benefícios VA/VT. (`app/templates/base.html:254`, `:255`, `:256`)
+- Os botões Cancelar de criação de período e agendamento continuam levando ao saldo de férias. (`app/templates/ferias/criar_periodo.html:28`, `app/templates/ferias/agendar.html:31`)
+- O serviço de ausências fornece o endereço do saldo de férias para correção. (`app/ponto/services/ausencia.py:120`, `:129`, `:154`)
+- Os retornos das operações de férias continuam apontando para o saldo. (`app/ferias/views.py:148`, `:242`, `:305`, `:331`, `:365`, `:368`, `:387`, `:435`, `:498`, `:722`, `:910`, `:911`, `:933`, `:934`, `:951`, `:960`, `:979`, `:1030`, `:1045`)
+- A notificação ao DP por férias recusadas mantém o link para o saldo. (`app/ferias/views.py:1012`)
+- Meu Atendimento mantém a confirmação e recusa de férias. (`app/templates/chamados/meu_atendimento.html:5`, `app/templates/ferias/_meu_atendimento_ferias.html:8`, `:12`)
+
+A rota `beneficios_colaborador` permanece disponível ao próprio colaborador e aos usuários autorizados. A busca estática encontrou como referências diretas remanescentes sua declaração e sua view. (`app/colaboradores/urls.py:73`, `app/colaboradores/views.py:2067`)
+
+### Testes e RED-CERTO [nao verificado]
+
+| Teste | Mordida esperada | Referência | [nao verificado]
+|---|---|---|
+| T1 | Na base, o GET real da v2 contém os dois links proibidos | `app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:37` |
+| T2 | A remoção de Holerites ou Ausência provoca falha | `app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:43` |
+| T3 | Na base, a renderização da v1 contém os dois links proibidos | `app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:48` |
+
+Os testes usam `reverse()` e inspecionam os links das âncoras, com relógio congelado conforme o padrão existente. (`app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:13`, `:26`, `:32`, `:41`, `:45`, `:55`)
+
+Comando exato para o Code executar os três testes: [nao verificado]
+
+```bash
+bash /home/ronald/wt-codex-hj-066-055816/bin/suite.sh \ [nao verificado]
+  --dir /home/ronald/wt-codex-hj-066-055816 \
+  --only "core.tests.test_dashboard_colab_sem_ferias_beneficios"
+```
+
+**Prova executada.** `python3 -m py_compile` retornou rc 0, com `PYTHONDONTWRITEBYTECODE=1` e cache temporário removido após a compilação. `git diff --check` também passou. Os três arquivos solicitados são as únicas alterações da cópia. [nao verificado]
+
+**RED, GREEN e morte dos mutantes em execução permanecem [nao verificado].** A certificação cabe ao Code e ao opus verificador.
+
+## Mutantes
+
+Os quatro patches abaixo passaram em `git apply --check --recount --unidiff-zero` a partir da raiz da cópia.
+
+**M1 — Restaura Férias na v2.** Deve derrubar T1. (`app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:41`)
+
+```diff
+diff --git a/app/templates/core/dashboard_colaborador_v2.html b/app/templates/core/dashboard_colaborador_v2.html
+--- a/app/templates/core/dashboard_colaborador_v2.html
++++ b/app/templates/core/dashboard_colaborador_v2.html
+@@ -105,0 +106,7 @@
++      <div class="flex gap-2">
++        <a href="{% url 'ferias:saldo_ferias' colaborador.id %}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:11px 6px;border-radius:14px;background:#f8fbff;border:1px solid #eef3fa;text-decoration:none;">
++          <div style="width:54px;height:54px;border-radius:15px;background:#fbd0e0;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A32D2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
++          <p style="font-size:14px;font-weight:700;color:#1a1a2e;margin:8px 0 0;">Férias</p>
++        </a>
++        <div style="flex:1;min-width:0;"></div>
++      </div>
+```
+
+**M2 — Restaura Benefícios na v2.** Deve derrubar T1. (`app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:41`)
+
+```diff
+diff --git a/app/templates/core/dashboard_colaborador_v2.html b/app/templates/core/dashboard_colaborador_v2.html
+--- a/app/templates/core/dashboard_colaborador_v2.html
++++ b/app/templates/core/dashboard_colaborador_v2.html
+@@ -104 +104,4 @@
+-        <div style="flex:1;min-width:0;"></div>
++        <a href="{% url 'colaboradores:beneficios_colaborador' colaborador.id %}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:11px 6px;border-radius:14px;background:#f8fbff;border:1px solid #eef3fa;text-decoration:none;">
++          <div style="width:54px;height:54px;border-radius:15px;background:#d0ecd3;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f7a4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
++          <p style="font-size:14px;font-weight:700;color:#1a1a2e;margin:8px 0 0;">Benefícios</p>
++        </a>
+```
+
+**M3 — Restaura Férias na v1.** Deve derrubar T3. (`app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:55`)
+
+```diff
+diff --git a/app/templates/core/dashboard_colaborador.html b/app/templates/core/dashboard_colaborador.html
+--- a/app/templates/core/dashboard_colaborador.html
++++ b/app/templates/core/dashboard_colaborador.html
+@@ -152,0 +153,12 @@
++
++    <a href="{% url 'ferias:saldo_ferias' colaborador.id %}"
++       style="display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:#f8fbff;border:1px solid #dce8f5;text-decoration:none;margin-bottom:5px;">
++      <div style="width:36px;height:36px;border-radius:10px;background:#fcebeb;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
++        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A32D2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
++      </div>
++      <div class="flex-1">
++        <p style="font-size:13px;font-weight:700;color:#1a1a2e;margin:0;">Férias</p>
++        <p style="font-size:11px;color:#8896ab;margin:1px 0 0;">Saldo e solicitações</p>
++      </div>
++      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3;flex-shrink:0;"><path d="M9 5l7 7-7 7"/></svg>
++    </a>
+```
+
+**M4 — Remove Holerites da v2.** Deve derrubar T2. (`app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:45`)
+
+```diff
+diff --git a/app/templates/core/dashboard_colaborador_v2.html b/app/templates/core/dashboard_colaborador_v2.html
+--- a/app/templates/core/dashboard_colaborador_v2.html
++++ b/app/templates/core/dashboard_colaborador_v2.html
+@@ -100,4 +99,0 @@
+-        <a href="{% url 'holerite:meus' %}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:11px 6px;border-radius:14px;background:#f8fbff;border:1px solid #eef3fa;text-decoration:none;">
+-          <div style="width:54px;height:54px;border-radius:15px;background:#dcecc3;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+-          <p style="font-size:14px;font-weight:700;color:#1a1a2e;margin:8px 0 0;">Holerites</p>
+-        </a>
+```
+
+**LEI-AKITA:** origem=app/templates/core/dashboard_colaborador_v2.html:96 e app/templates/core/dashboard_colaborador.html:134, testemunha=HTML da rota core:dashboard (app/core/views.py:269), RED=app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:37 e :48, quem-mais-le=app/core/views.py:269, app/ponto/tests/test_envio_justificativa_unico.py:668 e :717, app/tools/check_frontend_urls.py:28, juizes novos=0, padrao=Single Source of Truth (app/docs/GLOSSARIO.md:11).
 
 ## 20/12 06:00 · sessao c32f27446468 · A4-PUSH-FILA-DO-VERIF-PB2 · leitura · origem=Code
 
@@ -2099,96 +2678,4 @@ Nenhum pré-requisito foi nomeado na linha fornecida. As estimativas consideram 
 
 A ordem interna começaria pela propagação nas portas de vínculo e cartório, seguida pelos consumidores de folgas e furos. Há relógios independentes nesses caminhos, inclusive no pós-vínculo expressamente excluído da cura anterior (`app/colaboradores/services/vinculo.py:220-224`).
 
-## 20/12 05:43 · sessao 047cbe3a4d12 · - · - · origem=Ronald (tmux)
-
-**PORTA-DE-[nome]-LE-A-TRANCA — SIM.** A porta datada `PerguntaDisputa.abrir` chega à inserção sem consultar C20. Trava colaborador, recusa desligado, deriva dia do turno, reaproveita identidade existente e cria a pergunta (`app/chamados/models.py:3424`, `3497`, `3534`, `3552`, `3673`). O C20 está disponível em `app/chamados/juizes.py:1092`, com forma em lote e proteção do toque humano em `1198–1218`.
-
-- Emissores diretos datados em `app/chamados/services/disputa_emissao.py:471`, `938` e `app/chamados/services/declaracao_texto.py:403`, `709`. Chegam pelo cartório, triagem de batida, API e comandos retroativos (`app/ponto/services/cartorio.py:1171`, `app/ponto/services/triagem_batida.py:747`, `app/api/views.py:757`, `app/ponto/management/commands/marcar_foto_ausente_retro.py:96`). Conversa tem porta própria (`app/chamados/models.py:3443`).
-- Medição informada de 58 perguntas, três colaboradores, dias distintos [nao verificado]. Consultar perguntas datadas com o juiz C20 em lote, cruzar a emissão registrada em `LogAuditoria` com o fechamento da tranca, contar colaboradores e pares colaborador/dia distintos (`app/chamados/juizes.py:1126`, `1198`, `app/chamados/models.py:3693`, `app/core/models.py:307`). Histórico integral das trancas, efeito financeiro e exportações atingidas [nao verificado].
-- Cura estrutural na porta de nascimento, sob trava, antes da inserção, preservando as leis do toque humano e do acervo (`app/docs/LEIS.md:94`, `124`, `app/docs/CORTES.md:578`). Estimativa mínima de dois arquivos, modelo e selo, sujeita ao censo exigido dos emissores. O anexo manda registrar e aguardar o censo.
-
-**DIAPAGO-ABONADOS-ACEITA-NULO — SIM.** Campo não nulo com default zero (`app/ponto/models.py:354`). Lavratura inicializa campos em zero e coage valores ausentes a zero (`app/ponto/services/dia_pago.py:191`, `319`). O retrato da exportada também coage (`app/ponto/services/dia_pago.py:509`, `514`).
-
-- Porta de recálculo autenticada (`app/ponto/views.py:1251`, `1278`), comando `lavrar_dias_pagos` (`app/ponto/management/commands/lavrar_dias_pagos.py:108`) e escritor acionado pelo fechamento (`app/ponto/services/fechamento.py:1461`). O mensal calcula abono antes da lavra (`1333`), e o export lê o mensal (`app/folha/export.py:1254`). Existe soma genérica dos dias pagos (`app/ponto/services/dia_pago.py:583`), consumida pelo contador da porta (`app/folha/porta_export.py:451`, `514`). Efeito monetário efetivo [nao verificado].
-- Dado raspado de um colaborador, cinco dias, zero leitor somando. Consultar `DiaPago` diário, versão motor e `minutos_abonados=0`, cruzar com `grade_da_celula` e sua indicação de ausência de célula ou ata vazia, executar `por_dia_da_grade` para distinguir ausência de resposta de zero apurado, contar pares e colaboradores distintos (`app/escala/services/leitor_celula.py:487`, `514`, `547`, `app/ponto/services/dia_pago.py:421`). A marca literal `sem_ata` como campo de DiaPago [nao verificado].
-- Cura necessita modelo, migration, lavratura, entrada do fechamento se necessária e leitores/guarda, incluindo `folha/porta_export.py`. Estimativa de pelo menos quatro arquivos e leitores censados. L-095 e L-092 (`app/docs/LEIS.md:115`, `127`). Depende de JUSTIFICATIVA-PAGA-O-PERIODO conforme anexo e `app/docs/CORTES.md:629`. Não abrir agora.
-
-## 20/12 05:43 · sessao c5b30c6fa697 · - · - · origem=Ronald (tmux)
-
-**LASTRO-SALDO-BORDAS**
-
-A consulta de referência é `recusas_de_faixa(pares)`, que encontra recusas por colaborador/dia em lote e preserva o motivo original. Aplicá-la aos universos de cada leitor, agrupando colaboradores distintos e dias por competência. Quantidades reais [nao verificado]. `app/ponto/precedencia.py:309-330`.
-
-| Borda | Existe | Alcance e cura estimada |
-|---|---|---|
-| Espelho API | [nao verificado] | GET autenticado do próprio colaborador. O espelho já publica recusa em `palavra_dia`, copiada pela API. Alcance fora da janela do espelho [nao verificado]. `app/api/views.py:1307-1336,1371-1374,1566-1568`; `app/ponto/services/espelho.py:326-327`. |
-| Feriado | Sim | `espurios(universo())`, cruza dia do chamado com juiz. Recebe eventos e comando; encerra chamados. Tratar recusa no serviço, 1 arquivo + teste. Impacto financeiro [nao verificado]. `app/chamados/services/feriado_reavaliar.py:15-41,44-61,64-89`; `app/ponto/management/commands/reavaliar_ausencias_feriado.py:38-39`. |
-| Detectar ausências | Sim | Cron de cinco minutos; juiz estrito no funil de cobrança. Medir candidatos reais à emissão. Tratar no funil, 1 arquivo + teste. `app/config/crons.py:399`; `app/ponto/management/commands/detectar_ausencias.py:623-625`. |
-| Abriu e não bateu | Sim | Cron de log, candidatos `mudos`/`recusados`; chamada estrita. Medir candidatos de `com_nomes`, por dia. Serviço + teste. `app/config/crons.py:317`; `app/ponto/services/abriu_nao_bateu.py:94-124`. |
-| Faltas de hoje | Sim | Comando `faltas_de_hoje_sem_cobranca`, candidatos após exclusão de batidas e coberturas. Serviço + teste. `app/ponto/services/faltas_de_hoje.py:57-70`; `app/ponto/management/commands/faltas_de_hoje_sem_cobranca.py:15-16`. |
-| Deslogados | Sim | `apurar`, dias da lâmpada após cobertura. Serviço + teste. `app/ponto/services/deslogados.py:125-126,163-168`. |
-| Sem furo | Sim | `dias_com_furo`, com comando `colabs_sem_furo`. Medir pares da janela examinada. Serviço + teste. `app/folha/services/sem_furo.py:16-36`; `app/folha/management/commands/colabs_sem_furo.py:12-13`. |
-| Mensageria | Sim | `grade_do_posto` já captura recusa no buraco e na célula, mas a API só devolve contagens e pares. Medir buracos com campo `recusa`. API + teste. `app/escala/services/semana_do_posto.py:153-160`; `app/api/views_mensageria.py:2136-2154`. |
-
-A validação na origem deve impedir tipos sem faixa e o aviso nomeado atende ao dado histórico. A exceção é lançada pelo juiz em `app/ponto/precedencia.py:104-110,447-465`. Condição para construtor é medição prévia. `CLAUDE.md:233-238`.
-
-**LASTRO-SALDO-CARTA-DE-TROCA**
-
-Sim para cobertura da carta. `_pelo_efeito` filtra apenas pelo status aprovado ou não rejeitado, conforme finalidade. `cobertura_ausencia_periodo` continua expandindo a carta como ausência. A precedência já exclui a carta como fato vencedor, e a porta de troca altera o par de células atomicamente. `app/ponto/turnos.py:2599-2608,2888-2920`; `app/ponto/precedencia.py:450-454`; `app/ponto/portas/celula.py:815`.
-
-Medir a saída de `cobertura_ausencia_periodo` para folha e cobrança com valor `tipo=troca_de_plantao`, cruzando o juiz `fatos_do_dia`, por dia/colaborador/competência. A relevância monetária depende também do catálogo de tipos pagos. `app/ponto/services/fechamento.py:931`. Dinheiro, diária de troca e número de casos [nao verificado]. Cura estimada em `turnos.py` e testes, com consumidor financeiro adicional condicionado à prova.
-
-**LENVIVOS-SOBRAS-ESMERIL**
-
-- **(2) Parcialmente curado.** Teste garante chamado vivo e presença do nome `CSF_SEM_LAVRA`. Quantidade exata e ausência explícita do contador de retratação ainda não são assertadas. Um arquivo de teste. `app/ponto/tests/test_lenvivos_retratador_le_a_lavra.py:134-140`.
-- **(3) Sim.** O placar conta o impedimento, mas `--alarme` só exige zero de `FURO_SEM_COBRANCA` e `COBRANCA_SEM_FURO`. Cron executa às 07:31 e verifica às 08:11/08:20. Medir o retorno de `pode_executar_csf(..., motivos=True)` para chamados vivos por célula, contar dias e colaboradores. Corrigir alarme na origem, comando + teste. `app/ponto/management/commands/supra_juiz.py:234-249`; `app/ponto/supra_juiz.py:647-664,777-788`; `app/config/crons.py:648-655`.
-- **(4) [nao verificado].** As referências históricas mudaram. `app/folha/export.py:1147` contém `competencia_he`; `:1228` contém comentário de denominador; `app/chamados/reconciliador.py:839` seleciona perguntas e `:849` consulta `pergunta_viva`. Identidade dos leitores históricos e medida de alcance [nao verificado].
-- **(5) Sim.** O comando restringe colaboradores ativos por `Exists` de batidas apuráveis no período expandido, pula contagem vazia antes de ler a grade. Medir ativos excluídos pelo `Exists`, com chamados vivos, `dia_do_fato` e `pode_executar_csf` para localizar dias omitidos. Origem no universo do comando, 1 arquivo + teste. `app/ponto/management/commands/supra_juiz.py:81-126,172,214-234`; `app/ponto/supra_juiz.py:777-788`. Dinheiro [nao verificado].
-
-Aplica-se L-061, consumidor lê a lâmpada. `app/docs/LEIS.md:97`. ESMERIL-V2 segue parado, `app/docs/CORTES.md:829`, pré-requisito da linha.
-
-## 20/12 05:43 · sessao 1ff303f7e463 · - · - · origem=Ronald (tmux)
-
-### HJ-073 — Decidir × perfil supervisor
-
-**Existe hoje: sim.** O painel calcula a fila sem receber o usuário e particiona os chamados vivos. A pílula Decidir exibe esse total, enquanto o fio exige permissão por departamento para disponibilizar o formulário. O POST reafirma o veto. `app/chamados/services/painel.py:198-232`, `app/chamados/utils.py:32-72`, `app/templates/chamados/partials/modal_fio.html:692-725`, `app/chamados/services/fio.py:982-996`.
-
-- **Alcance.** Gestores e staff chegam por `app/chamados/urls.py:10,25` e `app/chamados/views.py:27,38-41,756-774`. O anexo informa 29/161 chamados, 23 colaboradores e cinco supervisores sujeitos ao veto, além de 252 chamados sem dia do fato excluídos da medida [nao verificado]. Impacto financeiro efetivo [nao verificado].
-- **Medida.** Usar `particionar_verbos(qs_vivos(), agora=T)`, intersectar Decidir com `qs_na_fila(agora=T)`, cruzar cada chamado com `pode_agir_chamado(supervisor,chamado)` e `pode_mover_chamado_no_fio`. Obter o dia com `dias_do_fato` e delimitar a competência com `janela_atual`. Contar chamados, colaboradores e pares distintos colaborador/dia por causa e perfil. `app/chamados/services/verbos.py:30-62`, `app/chamados/services/painel.py:158-190`, `app/chamados/services/fio.py:400-445`, `app/chamados/juizes.py:177-220`, `app/ponto/janelas.py:72-75`.
-- **Origem.** Mostrar o departamento responsável já no painel e fazer a contagem corresponder aos atos disponíveis ao perfil. O aviso de restrição já existe no fio. `app/chamados/utils.py:75-83`, `app/templates/chamados/partials/modal_fio.html:721-725`, L-120 `app/docs/LEIS.md:143`.
-- **Cura estimada.** 3–5 arquivos entre `services/painel.py`, `views.py`, `services/fio.py`, `painel_gestao.html` e `_lista_resumo.html`. Pré-requisitos expressos no anexo são censo e F0.
-
-### HJ-058-MEDIA-AUSENCIAS
-
-**Origem do passivo: [nao verificado]. Lacuna atual de validação: sim.** `tipo_real_documento` reconhece PDF, JPEG, PNG e HEIC. `normalizar_nome_documento` devolve o arquivo desconhecido inalterado. A criação exclui `documento` do `full_clean`, e o anexo e a reabertura gravam o arquivo sem validar seu conteúdo. `app/ponto/services/ausencia.py:861-901,635-680,1192-1215,1527-1550`.
-
-- **Portas.** PWA do colaborador e lançamento/anexo do DP em `app/ponto/urls.py:57,66,73`, `app/ponto/views.py:2146-2168,2479-2481,2515-2516,2616-2642`. API em `app/api/urls.py:82-83`, `app/api/views.py:1746-1760,1791-1798,3023-3075`.
-- **Dinheiro.** A presença do arquivo basta para passar à decisão. A folha considera ausências aprovadas. Um comprovante inválido pode, portanto, anteceder uma decisão financeira, mas dano efetivo ou competência exportada afetada [nao verificado]. `app/ponto/services/ausencia.py:1087-1105,1192-1215`, `app/ponto/turnos.py:2599-2608`.
-- **Medida.** Inventariar os arquivos de `MEDIA_ROOT/ausencias`, por tamanho e `tipo_real_documento`, associando os caminhos a `Ausencia.documento` e `documento_referencia`. Separar órfãos e cruzar os associados com `ausencias_do_periodo` por competência, para folha e cobrança, contando colaboradores e dias distintos. Consultar autoria, origem e trilha para atribuir produtor. `app/config/settings/base.py:102-103`, `app/ponto/models.py:782-808`, `app/ponto/turnos.py:2611-2623`, `app/ponto/services/ausencia.py:732-740,1210-1212`, `app/core/models.py:295-307`.
-- **Origem.** Após o censo e a definição dos formatos admissíveis, concentrar a validação na gravação central e devolver aviso inteligível pelos chamadores. O isolamento do storage de CI e a limpeza dos arquivos de INSERT recusado já existem. `app/config/settings/ci.py:22-26`, `app/ponto/services/ausencia.py:315-354,688-724,746-750`. L-009 proíbe apagar arquivos usados em produção, `app/docs/LEIS.md:67`. Trava na origem, `CLAUDE.md:175-178`.
-- **Cura estimada.** Três arquivos, `app/ponto/services/ausencia.py`, `app/ponto/views.py` e `app/api/views.py`. Pré-requisito é o censo de origem expresso no anexo.
-
-| Linha | Existe hoje | Alcance a medir | Arquivos estimados | Pré-requisito |
-|---|---|---|---|---|
-| HJ-073 | Sim | Chamados × perfil sem ato, colaboradores/dias | 3–5 | Censo e F0 |
-| HJ-058-MEDIA-AUSENCIAS | Sim, lacuna de validação. Origem [nao verificado] | Arquivos associados, órfãos, colaboradores/dias | 3 | Censo de origem |
-
-Nenhuma das duas está liberada para construção independente pelos pré-requisitos expressos no anexo.
-
-## 20/12 05:43 · sessao b6db14d589a2 · - · - · origem=Ronald (tmux)
-
-- **HJ-066 — sim.** Férias e Benefícios continuam nos dois templates, `app/templates/core/dashboard_colaborador.html:154-175` e `app/templates/core/dashboard_colaborador_v2.html:104-113`. A dashboard V2 é a selecionada pela porta atual `/`, e a URL legada redireciona para ela (`app/core/views.py:269-270`, `app/core/urls.py:17-18`). Medir colaboradores autenticados que efetivamente alcançam o ramo sem `ver_dashboard_gestao` e os cards renderizados. Acessos por dia [nao verificado]. Cura em dois templates, somente apresentação, sem pré-requisito técnico nomeado.
-- **HJ-068 — sim.** `app/chamados/services/fio.py:448-470` reúne todos os chamados. `app/templates/chamados/partials/modal_fio.html:69-76` os apresenta juntos, inclusive resolvidos. O contador completo já lê `qs_na_fila` (`app/chamados/views.py:929-932`), mas a lista é diferente e o contexto parcial não fornece esse contador (`app/chamados/services/fio.py:706-753`). A porta `/chamados/modal/<id>/` atende staff, DP/RH, gestor e admin TI (`app/chamados/urls.py:42`, `app/chamados/views.py:27-41,907-918`). Censo pela função atual `montar_chamados_fio`, comparando com `qs_na_fila` e `particionar_verbos` (`app/chamados/services/painel.py:188-190`, `app/chamados/services/verbos.py:30-62`), agrupando diferenças por colaborador e dia com `dias_do_fato` (`app/chamados/services/juizes_do_dia.py:86-92`). Cura estimada em três arquivos: `services/fio.py`, `views.py` e `partials/modal_fio.html`. Efeito financeiro indireto [nao verificado]. Sem pré-requisito nomeado.
-- **HJ-071-NO-APP-NATIVO — sim.** A fonte agora entrega o horário da declaração (`app/ponto/services/espelho.py:322-337`), mas a API descarta os campos de período nas duas montagens do dia (`app/api/views.py:1366-1379,1497-1505,1559-1567`). GET autenticado do colaborador (`app/api/urls.py:81`, `app/api/views.py:1307-1314`). Censo com `_espelho_do_mes` (`app/api/views.py:1295-1304`), contando colaboradores e dias distintos cujo período da declaração é preenchido no espelho e ausente no JSON. Cura de servidor em `app/api/views.py`, leitor nativo [nao verificado]. Pré-requisito HJ-071 registrado como fechado (`app/docs/BACKLOG.md:3452`). Repasse de informação, sem mudança de cálculo.
-
-Aplicam-se origem e testemunha sem derivação própria, medição pela função real e escopo literal (`CLAUDE.md:11-16,28-31`, `app/docs/LEIS.md:60`). Nenhuma dessas curas exige validação cadastral.
-
-## 20/12 05:43 · sessao eb8baa027813 · - · - · origem=Ronald (tmux)
-
-A4-PUSH-FILA-DO-VERIF-PB2 e A4-HISTORICO-FILA-DO-OPUS permanecem com os defeitos de código descritos. Evidências, portas, consultas propostas e arquivos de cura enviados ao coordenador. [nao verificado]
-
-- Reenvio API: defeito existente, alcance medido zero no dado fornecido. Não admite obra pela regra de entrada. `app/api/views.py:1819-1827`, `app/ponto/services/ausencia.py:1556-1558`, `CLAUDE.md:233-238`.
-- Outros itens: medir antes da admissão. Priorizar a correção conjunta das frases de espera e a duplicidade de push, com selo que altere o mapa `ESPERA`. `app/ponto/views.py:2695-2706`, `app/ponto/services/ausencia.py:986-989`, `app/ponto/tests/test_push_diz_a_espera.py:21-71`.
-- Dinheiro efetivamente alterado ou competência exportada atingida: [nao verificado].
-
-_5466 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5471 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
