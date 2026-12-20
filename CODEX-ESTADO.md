@@ -1,7 +1,182 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 19:18** · publicado em **20/12/2026 19:18** (UTC-3)
+> Ultima resposta processada: **20/12/2026 19:26** · publicado em **20/12/2026 19:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 19:26 · sessao 86b518700297 · ENTRADA-DE-OBRA-1112-1620 · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code regravar claude_md_linhas.ref, rodar o selo e colher opus final com APROVA-DIFF | onde: CLAUDE.md:255 [nao verificado]
+
+## Entrega
+
+| Arquivo | Linhas alteradas |
+|---|---|
+| CLAUDE.md | 219, 221–234, 255–289 |
+| app/docs/LAPIDES.md | 1019–1060 |
+| bin/tests/claude_md_regras.ref | 62, 141 |
+
+Lápide 83 criada com os dois trechos anteriores. A seção 0 conserva literalmente seus 13 itens. (CLAUDE.md:8–78, LAPIDES.md:1021–1060)
+
+## Ressalvas D1/D2 preservadas
+
+- Sistema que já calcula certo vira aviso ou cadastro. `CLAUDE.md:262`
+- Nome FOLHA-ESTRATIFICA e limite explícito de `nao obra`. `CLAUDE.md:264,269`
+- Proibição de mecanismo quando cadastro ou aviso resolvem. `CLAUDE.md:272`
+- Vigência da pergunta (4) para toda obra viva na próxima colheita. `CLAUDE.md:276`
+- Fechamento da entrada como obra independente. `CLAUDE.md:283`
+- Identificação do corte por CLASSE, registro por disparo e preservação dos gatilhos por arquivo e suíte. `CLAUDE.md:218,222–227` [nao verificado]
+
+CASO-DE-ORIGEM permanece literal em `CLAUDE.md:46–49`.
+
+## Prova
+
+Conferência estática realizada. O extrator identificou dois nomes novos, ambos acrescentados em ordem. `bin/tests/claude_md_regras.ref:62,141`
+
+Mutante proposto: retirar o nome ENTRADA-COM-APETITE-V2-2012-1905 do CLAUDE.md mantendo a referência. O selo deve acusar nome ausente. `bin/tests/test_claude_md_regras_preservadas.sh:64–68` — execução [nao verificado].
+
+Suíte e RED pendentes conforme o brief. A certificação cabe ao Code e ao opus final. [nao verificado]
+
+## Diff
+
+```diff
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -219 +219 @@
+-     mesmo rito para decidir pela lei viva e pelos laudos entre continuar, reduzir escopo ou redesenhar, e a obra fica
++     mesmo rito para decidir pela lei viva e pelos laudos, nos limites da ENTRADA-DE-OBRA item (5), e a obra fica
+@@ -221,8 +221,14 @@
+-     contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara o gatilho por arquivo; dispara
+-     tambem por CLASSE (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600): na colheita de verificador com bloqueio, se o
+-     verificador anterior da mesma obra tambem bloqueou, o Code despacha Codex leitura que compara os dois laudos e
+-     responde "mesma classe? sim/nao", com o trecho de cada laudo; sim = o mesmo rito (continuar, reduzir escopo ou
+-     redesenhar, pela lei viva e pelos laudos) antes de qualquer construtor novo, mesmo com arquivo diferente, com uma
+-     linha no RELATO por disparo; os gatilhos por arquivo e o da suite seguem como estao; vale ja para toda obra viva, na [nao verificado]
+-     proxima colheita de verificador dela; os gatilhos usam a colheita
+-     existente, sem script, instrumento ou juiz novo. Registro: lei escrita que responde = `DECIDIDO PELA LEI <L-NNN ou
++     contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara o gatilho por arquivo.
++     Dispara tambem por CLASSE (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600): na colheita de verificador
++     com bloqueio, se o anterior da mesma obra tambem bloqueou, o Code despacha Codex leitura para comparar
++     os dois laudos e responder "mesma classe? sim/nao",
++     com o trecho de cada laudo; sim = mesmo rito antes de qualquer construtor novo, mesmo com arquivo diferente.
++     Uma linha no RELATO por disparo; os gatilhos por arquivo e o da suite seguem como estao. [nao verificado]
++     O gatilho por CLASSE vale ja para toda obra viva, na proxima colheita de verificador dela.
++     Toda decisao do LACO responde antes a pergunta (2) da ENTRADA-DE-OBRA.
++     Abaixo do limite ali escrito, reduz a lista ao DP ou aviso. Vale tambem para obra aberta antes de 11/12
++     que nunca passou pela ENTRADA-DE-OBRA, na proxima colheita dela. [nao verificado]
++     Dentro do teto escrito no contrato, o LACO decide pela lei viva e pelos laudos entre continuar, reduzir
++     escopo ou redesenhar. Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar pela
++     saida do item (3) da ENTRADA-DE-OBRA. A condicao usa a colheita existente, sem script, instrumento
++     ou juiz novo. Registro: lei escrita que responde = `DECIDIDO PELA LEI <L-NNN ou
+@@ -249,14 +255,35 @@
+-     ENTRADA-DE-OBRA (corte Ronald ENTRADA-DE-OBRA-1112-1620, complemento da MENOS-E-MAIS do PRINCIPIO): nenhuma obra nova
+-     abre -- inclusive a que nasce de aval do chat, BO ou LACO -- sem o Codex responder, com arquivo:linha: (1) JA FAZ? se o
+-     sistema ja calcula certo, nao e obra: vira aviso ou cadastro; (2) QUANTO AFETA? colabs e dias medidos; abaixo de 10
+-     colabs e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra; (3) CABE NA ORIGEM? se
+-     validacao de cadastro ou aviso simples resolvem, e isso, nunca mecanismo.
+-     (4) DEPENDE DE JUIZ EM OBRA (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600)? a obra muda ou consome juiz, celula
+-     ou entrada de juiz que outra obra viva ainda esta unificando? se sim, nao abre: vira fatia k/N da dona. A pergunta
+-     (4) vale ja tambem para toda obra viva, na proxima colheita de verificador dela.
+-     Passou nas quatro = obra; senao, registra o destino definido pelas perguntas no RELATO e no BACKLOG e fecha a [nao verificado]
+-     entrada como obra independente.
+-     FOLHA-ESTRATIFICA (corte Ronald FOLHA-ESTRATIFICA-1712-1845). Em toda abertura, LACO e BO, QUANTO AFETA se
+-     responde por estratificacao, com afetados pelo rotulo do juiz real e filtro so por atributo de causa (nunca id
+-     de colab), testado no universo inteiro da comp ate falso positivo e falso negativo zerados e conferido na
+-     comp anterior sem ajuste.
++     ENTRADA-DE-OBRA (corte Ronald ENTRADA-DE-OBRA-1112-1620, complemento da MENOS-E-MAIS do PRINCIPIO,
++     emendado por LACO-MEDE-IMPACTO-1712-1530, FOLHA-ESTRATIFICA-1712-1845,
++     ENTRADA-E-LACO-POR-CLASSE-1912-1600 e ENTRADA-COM-APETITE-V2-2012-1905):
++     nenhuma obra nova abre -- inclusive a que nasce de aval do chat, BO ou LACO --
++     sem o Codex responder, com arquivo:linha:
++     (1) JA FAZ OU E PRODUCAO? Se o caso e cadastro, decisao do admin ou pendencia
++     do DP, e o sistema nao erra para a classe, nao e obra.
++     Se o sistema ja calcula certo, nao e obra: vira aviso ou cadastro.
++     (2) QUANTO AFETA? Colabs e dias medidos pela funcao real, e minutos por comp.
++     FOLHA-ESTRATIFICA (corte Ronald FOLHA-ESTRATIFICA-1712-1845).
++     A resposta e por estratificacao: afetados pelo rotulo do juiz real; filtro so
++     com atributo de causa (nunca id de colab); filtro testado no universo inteiro
++     da comp ate falso positivo e falso negativo zerados, e conferido na comp
++     anterior sem ajuste. Vale para toda abertura, LACO e BO. Abaixo de 10 colabs
++     e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra.
++     (3) CABE EM SAIDA QUE JA EXISTE? Lista ao DP, porta do admin, validacao de
++     cadastro, aviso simples ou caso na bateria do motor v3; cabendo, e isso.
++     Se validacao de cadastro ou aviso simples resolvem, e isso, nunca mecanismo.
++     (4) DEPENDE DE JUIZ EM OBRA? A obra muda ou consome juiz, celula ou entrada
++     de juiz que outra obra viva ainda esta unificando? Se sim, nao abre:
++     vira fatia k/N da dona.
++     A pergunta (4) vale ja tambem para toda obra viva, na proxima colheita de verificador dela.
++     (5) APETITE: toda obra nasce com o teto escrito no contrato (quantas fatias
++     ou voltas ela vale); sem teto escrito, nao abre. Dentro do teto, o LACO
++     decide pela lei viva entre continuar, reduzir escopo ou redesenhar.
++     Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar
++     pela saida do item (3), sujeitos ao PRINCIPIO e a PARADA 2.
++     Passou pelas perguntas = obra; senao, registra a saida no RELATO e no [nao verificado]
++     BACKLOG e fecha a entrada como obra independente.
++     (6) Vale ja: toda obra de produto com passo na esteira (construtor, recorte,
++     volta ou verificador) nas ultimas 24 h, esteja ou nao na raia PRODUTO,
++     passa uma vez pelos itens (1), (3) e (5) na proxima colheita de verificador
++     dela, a comecar pela O50-CELULA-APOS-DESLIGAMENTO. Obra aberta sem passo
++     nas 24 h passa pelas perguntas quando ganhar vaga. Uma linha no RELATO
++     por obra revista, com o teto e o destino. (historia: LAPIDES.md#lap-83)
+```
+
+````diff
+--- a/app/docs/LAPIDES.md
++++ b/app/docs/LAPIDES.md
+@@ -1018,0 +1019,42 @@
++
++<a id="lap-83"></a>
++## LAPIDE 83 — ENTRADA-COM-APETITE-V2-2012-1905
++
++Redacao anterior dos dois trechos substituidos em CLAUDE.md na base `fb03c6029871e827baff71ba07c48cf23ee32f51`.
++
++ENTRADA-DE-OBRA (CLAUDE.md:249-262):
++
++```text
++     ENTRADA-DE-OBRA (corte Ronald ENTRADA-DE-OBRA-1112-1620, complemento da MENOS-E-MAIS do PRINCIPIO): nenhuma obra nova
++     abre -- inclusive a que nasce de aval do chat, BO ou LACO -- sem o Codex responder, com arquivo:linha: (1) JA FAZ? se o
++     sistema ja calcula certo, nao e obra: vira aviso ou cadastro; (2) QUANTO AFETA? colabs e dias medidos; abaixo de 10
++     colabs e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra; (3) CABE NA ORIGEM? se
++     validacao de cadastro ou aviso simples resolvem, e isso, nunca mecanismo.
++     (4) DEPENDE DE JUIZ EM OBRA (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600)? a obra muda ou consome juiz, celula
++     ou entrada de juiz que outra obra viva ainda esta unificando? se sim, nao abre: vira fatia k/N da dona. A pergunta
++     (4) vale ja tambem para toda obra viva, na proxima colheita de verificador dela.
++     Passou nas quatro = obra; senao, registra o destino definido pelas perguntas no RELATO e no BACKLOG e fecha a [nao verificado]
++     entrada como obra independente.
++     FOLHA-ESTRATIFICA (corte Ronald FOLHA-ESTRATIFICA-1712-1845). Em toda abertura, LACO e BO, QUANTO AFETA se
++     responde por estratificacao, com afetados pelo rotulo do juiz real e filtro so por atributo de causa (nunca id
++     de colab), testado no universo inteiro da comp ate falso positivo e falso negativo zerados e conferido na
++     comp anterior sem ajuste.
++```
++
++LEI-PELO-CODEX, item (c), ate o Registro (CLAUDE.md:216-228):
++
++```text
++     na colheita de todo verificador, se o arquivo do `onde:` da primeira linha `RESUMO` for o mesmo do verificador
++     anterior da mesma obra e a contagem de bloqueios nao tiver caido, ou se os mesmos testes falharem na suite inteira [nao verificado]
++     em duas voltas seguidas da mesma obra (LACO-SUITE-1112-0820, `corte Ronald`), o Code despacha ali mesmo Codex leitura pelo [nao verificado]
++     mesmo rito para decidir pela lei viva e pelos laudos entre continuar, reduzir escopo ou redesenhar, e a obra fica
++     sem construtor novo ate o Code conferir e aplicar a decisao e registrar uma linha no RELATO por disparo; arquivo ou
++     contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara o gatilho por arquivo; dispara
++     tambem por CLASSE (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600): na colheita de verificador com bloqueio, se o
++     verificador anterior da mesma obra tambem bloqueou, o Code despacha Codex leitura que compara os dois laudos e
++     responde "mesma classe? sim/nao", com o trecho de cada laudo; sim = o mesmo rito (continuar, reduzir escopo ou
++     redesenhar, pela lei viva e pelos laudos) antes de qualquer construtor novo, mesmo com arquivo diferente, com uma
++     linha no RELATO por disparo; os gatilhos por arquivo e o da suite seguem como estao; vale ja para toda obra viva, na [nao verificado]
++     proxima colheita de verificador dela; os gatilhos usam a colheita
++     existente, sem script, instrumento ou juiz novo.
++```
+````
+
+```diff
+--- a/bin/tests/claude_md_regras.ref
++++ b/bin/tests/claude_md_regras.ref
+@@ -61,0 +62 @@
++ENTRADA-COM-APETITE-V2-2012-1905
+@@ -139,0 +141 @@
++O50-CELULA-APOS-DESLIGAMENTO
+```
+
+LEI-AKITA: origem=CLAUDE.md ENTRADA-DE-OBRA e LEI-PELO-CODEX (c), testemunha=bin/tests/claude_md_regras.ref, RED=bin/tests/test_claude_md_regras_preservadas.sh, quem-mais-le=a sessao, juizes novos=0, padrao=n/a (instrumento)
 
 ## 20/12 19:18 · sessao 0567b1d1ceda · REABRIR-QUESTIONARIO-DESTRUTIVO · verificador · origem=Code
 
@@ -1464,60 +1639,4 @@ Destino proposto por analogia `logs/INTERVALO-PRE-ASSINALADO-CONTRATO/lista_dp.m
 - `CODEX_OBRA` identifica a obra no wrapper (`bin/codex_pergunta.sh:145-146`), enquanto a trava conhece somente o rótulo `ESTEIRA_QUEM` (`bin/trava_teste.sh:23`). A suite valida o motivo, mas chama a trava com rótulo genérico (`bin/suite.sh:255,887-889`). A classificação inequívoca de todos os pedidos, dentro do escopo de dois arquivos, permanece [nao verificado].
 - O FIFO intraclasse deve respeitar a condição de passo andável e as dependências da cadeia. A lei de roteamento da pista continua vigente. `app/docs/CORTES.md:830,834,870-871`.
 
-## 20/12 19:04 · sessao 0868da418eb3 · BO-ROTULO-FILA-DO-LAUDO-J1 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED, mutantes e suite | onde: app/folha/retrato_folha.py:1148
-
-### Entrega
-
-- **D1 —** Retirados a guarda redundante de `Hoje` e o teste da foto sem dono agregado. A lavra grava o dono em toda bloqueada e o agrupamento impede dois donos distintos no grupo D. A sonda fornecida registra zero exceções entre 1.169 bloqueadas. Verificação independente em produção [nao verificado]. `app/folha/retrato_folha.py:640,1361,1383`, `app/folha/fora_da_folha.py:109-116`.
-- **D2 —** A gaveta mista sem aviso consulta a porta vigente do C19 em lote para as datas do Colab. Após a resposta, apresenta `Colab · sem ação exigível`. O contraexemplo utiliza o escritor canônico da resposta depois da lavra. `app/folha/retrato_folha.py:1148-1158`, `app/folha/tests/test_dono_cadastral_do_dia.py:488-518`.
-- **D3 —** A quebra visual usa `linebreaksbr`, com teste de renderização do template. `app/templates/folha/_retrato_o_que_fazer.html:38`, `app/folha/tests/test_retrato_porta_pelo_motivo.py:281-286`.
-- **D4 —** Fila 2 fica no esmeril, conforme o brief.
-- **D5 —** Diff restrito aos cinco arquivos autorizados. Zero juízes novos e zero novos `except`. `app/folha/retrato_folha.py:1101-1170`.
-
-LEI-AKITA: origem=app/folha/retrato_folha.py:597,640, testemunha=app/chamados/services/tarefa_do_dia.py:811-815, RED=app/folha/tests/test_dono_cadastral_do_dia.py:488, quem-mais-le=gaveta, resumo, PDF, raio-X (app/colaboradores/views.py:1088, app/folha/views_retrato.py:287,444,536), juizes novos=0, padrao=testemunha le
-
-### Prova
-
-- `python3 -m py_compile` retornou 0 nos quatro arquivos Python alterados. Bytecode temporário removido.
-- `git diff --check` retornou 0.
-- Ambos os mutantes passaram em `git apply --check --recount`.
-- Execução do RED, morte dos mutantes e suite [nao verificado]. Certificação a cargo do Code e do opus verificador. [nao verificado]
-
-### M1 — Restaurar a ação gravada incondicional
-
-Falha esperada na asserção posterior à resposta, pois reaparece `Responder no app`. `app/folha/tests/test_dono_cadastral_do_dia.py:511-515`.
-
-```diff
-diff --git a/app/folha/retrato_folha.py b/app/folha/retrato_folha.py
---- a/app/folha/retrato_folha.py
-+++ b/app/folha/retrato_folha.py
-@@ -595,6 +595,6 @@
-         if not avisos and portas_visiveis is not None:
-             dono = ROTULO_DO_DIA_SEM_ACAO.get(fio) or ROTULO_DO_DONO.get(registro.get('dono'), '')
--            acao = ('' if fio == 'colab' else
-+            acao = ('Responder no app' if fio == 'colab' else
-                     texto_das_portas(p for p in portas_visiveis if p.get('data') == data))
-             estado = (dias_visiveis or {}).get(data, {}).get('rotulo') or ''
-             rotulos[data] = ' · '.join(dict.fromkeys(filter(None, (dono, acao, *estado.split(' · ')))))
-```
-
-### M2 — Retirar a quebra visual
-
-Falha esperada pela ausência do `<br>` entre os donos. `app/folha/tests/test_retrato_porta_pelo_motivo.py:286`.
-
-```diff
-diff --git a/app/templates/folha/_retrato_o_que_fazer.html b/app/templates/folha/_retrato_o_que_fazer.html
---- a/app/templates/folha/_retrato_o_que_fazer.html
-+++ b/app/templates/folha/_retrato_o_que_fazer.html
-@@ -37,3 +37,3 @@
-       {% if r.motivos_diarios %}<span style="color:#0f172a;font-weight:500;">{% for motivo in r.motivos_diarios %}{{ motivo }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</span>
--      {% elif r.valor %}<span style="color:#0f172a;font-weight:500;">{{ r.valor|linebreaksbr }}{% if r.detalhe %}<br>{{ r.detalhe }}{% endif %}</span>
-+      {% elif r.valor %}<span style="color:#0f172a;font-weight:500;">{{ r.valor }}{% if r.detalhe %}<br>{{ r.detalhe }}{% endif %}</span>
-       {% else %}<span style="color:var(--hx-slate-500);">&mdash;</span>{% endif %}
-```
-
-**Ressalva de conduta:** duas janelas iniciais de leitura excederam o limite de aproximadamente 120 linhas, a partir de `app/folha/retrato_folha.py:479` e `:1098` da base.
-
-_5903 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5904 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
