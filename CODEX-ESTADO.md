@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:33** · publicado em **20/12/2026 02:33** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:37** · publicado em **20/12/2026 02:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:37 · sessao 3b31fda9a4ed · BO-ROTULO-FILA-DO-VERIF-RF2 · sonda · origem=Code
+
+RESUMO: achado | proximo: completar medição por colaborador e dia do fato | onde: CLAUDE.md:233
+
+### Item 1 — Estado desconhecido
+
+**Zero** chamados fora de `ESTADOS`, entre 45.031 chamados examinados. Todos pertencem aos sete estados oficiais. `mede.py:15-16` (anexo), `app/chamados/catalogo/motor.py:19-20`.
+
+**Subestimação:** filtros desconhecidos utilizados em PDFs já emitidos ficaram fora da sonda. `app/relatorios/views.py:946-975`, `app/relatorios/models.py:59-63`. Ocorrências em produção [nao verificado].
+
+### Item 4 — Destinos oferecidos e recusados
+
+Resultado para gestor comum, excluindo o próprio estado, conforme `mede.py:17-19` (anexo) e `app/chamados/catalogo/motor.py:140-155`.
+
+| Estado | Destinos recusados | Chamados |
+|---|---|---:|
+| Aberto | Nenhum | 3.762 |
+| Em análise | Nenhum | 1.963 |
+| Resolvido | aberto | 23.877 |
+| Fechado | em_analise, resolvido, aberto | 13.368 |
+| Cancelado | em_analise, resolvido, fechado, aberto | 957 |
+| Registrado | resolvido, aberto | 997 |
+| Superado | em_analise, resolvido, fechado, aberto | 107 |
+| **Total com divergência** | | **39.306** |
+
+- **Superestimação:** o censo inclui todo o acervo desses estados. A exposição ao seletor depende da superfície, da área autorizada e do perfil. O fio e o modal oferecem três destinos, e o detalhe oferece quatro. `app/templates/chamados/detalhe_local.html:374-397`, `app/templates/chamados/fio_colaborador.html:258-274`, `app/templates/chamados/partials/modal_fio.html:693-712`.
+- **Subestimação:** a sonda exclui a transição para o próprio estado, também oferecida e recusada, e ignora as guardas adicionais de transição do model. `mede.py:18` (anexo), `app/chamados/catalogo/motor.py:148-149`, `app/chamados/models.py:143-203`.
+- O formulário GLPI também oferece mudança de estado, mas seu endpoint consome somente a mensagem. `app/templates/chamados/detalhe.html:127-140`, `app/chamados/views.py:304-339`.
+
+Colaboradores distintos, dias do fato e tentativas efetivamente recusadas [nao verificado].
+
+### Item 5 — Divergência API/web
+
+**380 colaboradores e 3.687 chamados** com espera contextual omitida pela API, entre 501 colaboradores sondados e 8.787 chamados visíveis. `mede.py:22-32` (anexo).
+
+| Estado | Chamados divergentes |
+|---|---:|
+| Aberto | 2.026 |
+| Em análise | 978 |
+| Resolvido | 425 |
+| Fechado | 258 |
+| **Total** | **3.687** |
+
+Colaboradores distintos por estado [nao verificado].
+
+**Achado adicional na cópia:** a API ainda utiliza um mapa literal em `status_display`. Os sete estados apresentam diferenças textuais em relação ao vocabulário web, mesmo sem pergunta pendente. Portanto, a comparação literal dos rótulos alcançaria os **8.787 chamados** sondados, dos quais 3.687 perdem especificamente a espera contextual. `app/api/views.py:1113-1116`, `app/chamados/services/verbos.py:114-122,162-167`.
+
+- **Subestimação:** os outros 5.100 chamados do recorte também apresentam divergência textual pela implementação da cópia. O universo de colaboradores sem disputa aberta ficou fora da sonda. `mede.py:22-30` (anexo), `app/api/views.py:993-1004,1113-1116`.
+- Os **3.434 pares colaborador/dia** utilizam a data de criação. A quantidade de dias do fato pode estar subestimada ou superestimada. `mede.py:30` (anexo), `app/chamados/juizes.py:90-134`.
+
+Exibição efetiva pelos aplicativos nativos e equivalência da versão servida em produção com a cópia [nao verificado].
+
+### Item 9 — Dois relógios
+
+Às 02:34:49, havia **5.523** chamados na fila, **zero entradas e zero saídas** no minuto seguinte e **202** chamados em cobrança com silêncio futuro. `mede.py:20-21` (anexo).
+
+Se um silêncio vencer entre os dois relógios, o chamado pode receber aviso na mesma passada, caso o SLA já esteja vencido no instante inicial. Na passada seguinte será novamente avaliado, desde que permaneça na fila. O aviso depende de vencimento, ausência de aviso anterior, corte do passivo e teto de 20 escaladas. `app/chamados/services/painel.py:188-190`, `app/chamados/services/sla.py:13-45`, `app/chamados/management/commands/alertar_chamados_sla.py:25-52`.
+
+**Limitação:** um minuto superestima a janela da corrida entre as duas leituras e uma única fotografia subestima a exposição acumulada. A sonda tampouco aplica as guardas do aviso. Ocorrência real dessa corrida [nao verificado].
+
+### Decisão pela ENTRADA-DE-OBRA
+
+| Item | Decisão | Número decisório |
+|---|---|---|
+| 1 | Saída simples | 0 estados desconhecidos no acervo. |
+| 4 | Obra condicionada | 39.306 chamados. Colaboradores distintos [nao verificado]. |
+| 5 | Obra pelo alcance medido, entrada condicionada à medição dos dias do fato | 380 colaboradores, acima do limiar de 10. |
+| 9 | Saída simples no recorte observado | 0 entradas em um minuto. Alcance acumulado [nao verificado]. |
+
+Fundamento das decisões: `CLAUDE.md:233-239`, `mede.py:15-32` (anexo).
+
+Dinheiro errado já exportado, para os quatro itens [nao verificado]. Nenhuma entrada de obra reúne ainda todas as provas exigidas por `CLAUDE.md:233-239`.
 
 ## 20/12 02:33 · sessao 8c0aec19697e · BO-ROTULO-FILA-DO-VERIF-RF2 · leitura · origem=Code
 
@@ -1808,18 +1881,4 @@ A contagem de reaberturas efetivamente vetadas no instante histórico permanece 
 
 Encaminhei ao agente principal a sonda para contar os atos comprováveis, os dias e colaboradores vetados pela régua atual, os respectivos chamados ainda vivos e o vigia global, com os grupos ambíguos separados. Nenhuma contagem de produção foi executada [nao verificado].
 
-## 20/12 01:34 · sessao 2473b22d93fa · - · - · origem=Ronald (tmux)
-
-**CDV-D3-SAVE-INTEGRAL: achado confirmado.**
-
-A cópia ainda grava integralmente na vinculação, transferência, edição e reativação. O desligamento relê sob trava e grava campos específicos. `app/colaboradores/services/colaborador.py:84-91,152-161,184-201`, `app/colaboradores/services/desligamento.py:157-185,201,230`.
-
-As 92 pessoas registradas representam exposição. Sobrescritas efetivamente ocorridas e dinheiro errado exportado permanecem [nao verificado]. `app/docs/BACKLOG.md:2198`.
-
-A sonda entregue ao coordenador conta proximidade entre rastros identificáveis e retornos observados de posto, perfil, situação, isenção e plataforma. Os escritores atuais não registram histórico completo do `codigo_dominio`. `app/colaboradores/views.py:1451-1478`, `app/colaboradores/models.py:311-314,565-584`, `app/core/models.py:296-307`.
-
-- **(1) Já faz?** Parcialmente. `app/colaboradores/services/colaborador.py:126-161`.
-- **(3) Cabe na origem?** Requer restringir os campos gravados na porta existente. A validação numérica aceita um código antigo válido. `app/colaboradores/views.py:1382-1384,1461`.
-- **(4) Depende de juiz em obra viva?** Nenhuma dependência demonstrada. A classe LOST-UPDATE-AUSENCIA já pousou, aplicando releitura e `update_fields` em outra entidade. `app/docs/BACKLOG.md:2688`, `app/ponto/services/ausencia.py:817,1173,1981`.
-
-_5359 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5360 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
