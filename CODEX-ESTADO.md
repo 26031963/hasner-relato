@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:03** · publicado em **20/12/2026 18:03** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:05** · publicado em **20/12/2026 18:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:05 · sessao 46ddc4cbbf60 · MAPA-TRAVAS · sonda · origem=Code
+
+RESUMO: saida simples | proximo: registrar aviso no RELATO e BACKLOG | onde: CLAUDE.md:233-238
+
+### Saída da sonda f5
+
+- Execução completa: **1/1**, conforme dado raspado. Execução independente [nao verificado].
+- Arquivamentos em lote: **0/0** registros identificados. `app/chamados/services/arquivo.py:130-139`.
+- Revalidações: **0/1** sem carimbo temporal utilizável no acervo integral. Existe uma revalidação com carimbo utilizável fora da janela medida. Sua data exata [nao verificado].
+- Coortes com dois ou mais colaboradores: **0/0** nas duas portas. `app/chamados/views_arquivar.py:146-159`, `app/colaboradores/signals.py:71-82`.
+
+### ENTRADA-DE-OBRA
+
+**1. JÁ FAZ?** Parcialmente. A ordem de travamento já existe e é adquirida por item. A aquisição coletiva antecipada ainda falta nessas duas portas. `app/chamados/services/arquivo.py:170-175`, `app/chamados/models.py:2516-2524,3277-3282`.
+
+**2. QUANTO AFETA?** Dado raspado, na janela iniciada em 21/09/2026.
+
+| Recorte | Colabs distintos | Dia-colab | Colabs em competência entregue | Dia-colab entregue |
+|---|---:|---:|---:|---:|
+| Arquivamento | 0 | 0 | 0 | 0 |
+| Revalidação | 0 | 0 | 0 | 0 |
+| Desligamento | 0 | 0 | 0 | 0 |
+| União das duas portas | 0 | 0 | 0 | 0 |
+| Interseções com desligamento | 0 | 0 | 0 | 0 |
+
+Todos os recortes retornaram `0/0`, tanto pelo dia do ato quanto pelo dia do fato. Juízes utilizados em `app/chamados/juizes.py:177-236,346-350` e `app/folha/export.py:668-707`.
+
+Dinheiro errado efetivamente exportado [nao verificado]. A população observada está abaixo do corte de dez colaboradores. Cabe aviso simples pelo resultado medido. `CLAUDE.md:235-238`.
+
+**3. CABE NA ORIGEM?** Sim. A aquisição coletiva pode ocorrer antes do primeiro item de cada lote, pela porta existente `trava_na_ordem`, que aceita conjuntos de colaboradores. `app/chamados/views_arquivar.py:146-159`, `app/colaboradores/signals.py:71-82`, `app/chamados/models.py:3277-3282`.
+
+### Limites da sonda
+
+- **Subestima:** operações abortadas, falhas de auditoria e fatos que deixaram de ser recuperáveis. `app/core/observ.py:94-139`, `app/chamados/juizes.py:177-236`.
+- **Superestima potencialmente:** coortes reconstruídas podem reunir invocações independentes. Coincidência de colaborador e dia civil pode incluir operações sem concorrência efetiva. `app/chamados/views_arquivar.py:141-159`, `app/colaboradores/signals.py:71-82`.
+- **Pode distorcer a exposição exportada:** utiliza empresa e corte atuais. A situação histórica em caso de transferência [nao verificado].
+
+Deadlocks efetivos e prejuízo financeiro [nao verificado].
+
+**Parecer:** saída simples, sem abertura de obra pelos números observados. `CLAUDE.md:233-238`.
 
 ## 20/12 18:03 · sessao 6ef462c2e300 · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
 
@@ -2459,10 +2500,4 @@ O ramo de atendimento do co
 
 [truncado em 20000 de 29626 caracteres]
 
-## 20/12 17:36 · sessao 86abbf3c2065 · - · - · origem=Ronald (tmux)
-
-Fatia 1 conferida e encaminhada ao agente principal, com sonda autônoma, funções reais de seleção e geração, contagens de exposição exportada e interseção observável de atos de cadastro e célula. `app/escala/alimentacao.py:213,240`, `app/ponto/portas/celula.py:341-357`, `app/chamados/services/vigia_fio.py:839-861`.
-
-A ocorrência de deadlock, o dinheiro incorreto efetivamente exportado e o tempo de execução na frota permanecem [nao verificado]. Nenhuma sonda foi executada.
-
-_5837 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5838 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
