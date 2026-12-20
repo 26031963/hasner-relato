@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 22:03** · publicado em **19/12/2026 22:03** (UTC-3)
+> Ultima resposta processada: **19/12/2026 22:10** · publicado em **19/12/2026 22:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 22:10 · sessao 58b378612b48 · O50-CELULA-APOS-DESLIGAMENTO · sonda · origem=Code
+
+RESUMO: achado | proximo: conferir mede.py com o filtro diário do gerador | onde: app/ponto/portas/celula.py:1460
+(b) 25 dias antes, 0 na janela | (c) 122 dias antes, 58 na janela até hoje e 2 futuros. Todos com célula, segundo o dado fornecido [nao verificado].
+
+### 1. Números da sonda
+
+Pelos rótulos da saída fornecida [nao verificado].
+
+| Opção | Período | Dias | Pessoas | Com célula | Sem célula reportada |
+|---|---|---:|---:|---:|---:|
+| b | Antes da janela | 25 | 1 | 25 | 0 |
+| b | Janela até hoje | 0 | 0 | 0 | 0 |
+| b | Futuro | 0 | 0 | 0 | 0 |
+| c | Antes da janela | 122 | 2 | 122 | 0 |
+| c | Janela até hoje | 58 | 2 | 58 | 0 |
+| c | Futuro | 2 | 2 | 2 | 0 |
+
+Há ainda 4 dias com batida sem vínculo de 4 pessoas antes da janela e 1 dia de 1 pessoa dentro da janela. Todos possuem célula. O gerador exige cobertura do vínculo (app/ponto/portas/celula.py:1460).
+
+### 2. Conferência do código
+
+O arquivo `mede.py` não foi localizado na cópia. A implementação da sonda permanece [nao verificado].
+
+- **Cobertura insuficiente para provar elegibilidade.** O vínculo inativo com fim declarado pode cobrir um dia, mas o gerador pula esse vínculo até hoje, inclusive. No futuro, exige que seja o escolhido por `vinculo_do_dia`. Uma sonda baseada apenas em cobertura pode supercontar ambos os casos (app/escala/alimentacao.py:213; app/ponto/portas/celula.py:1460-1464).
+- **Autoridade do vínculo.** Se a sonda consultou `vinculo_do_dia` passando células existentes, uma geradora fora da vigência pode devolver `None` mesmo havendo outro vínculo apto. O gerador percorre os candidatos e verifica a cobertura individualmente (app/escala/alimentacao.py:281-298; app/ponto/portas/celula.py:1453-1464).
+- **Dia da batida.** Uma batida civil após a demissão pode pertencer ao turno da véspera. A autoridade atribui a batida reclamada ao dia do turno e a restante ao dia civil (app/ponto/turnos.py:3027-3032).
+- **POS_DEMISSAO_DP.** Exige desligamento efetivado e qualquer batida apurável desde a meia-noite seguinte à demissão, sem limite superior da consulta. Batidas pendentes de DP contam e retratadas ficam excluídas (app/escala/services/leitor_celula.py:45-59; app/ponto/turnos.py:3014-3024).
+
+### 3. O que falta responder
+
+- Quantos dos 60 dias da opção (c) na janela satisfazem exatamente o filtro de criação do gerador [nao verificado].
+- Se a ausência de chaves `sem_celula` representa zero real ou omissão da medição [nao verificado].
+- Quantas pessoas distintas existem na união dos períodos [nao verificado].
+- Quantas batidas cruzam a fronteira da demissão pelo dia do turno [nao verificado].
+- O alcance anterior a 21/09 e posterior a 20/12 [nao verificado].
 
 ## 19/12 22:03 · sessao f02b7b2f3c6a · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
 
@@ -1466,111 +1503,4 @@ A lei autoriza correções em exportadas fora da guarda de dinheiro (`.claude/sk
 
 A medida anterior à decisão deve contar colaboradores/dias e criações, atualizações e remoções diferenciais em competências entregues vigentes, sem tranca, usando as autoridades reais. Quantidades de produção [nao verificado]. O rito exige números, candidatas e custo de duas opções (`CLAUDE.md:193-203,219-221,233-238`).
 
-## 19/12 21:12 · sessao c1be64c71034 · BO-ROTULO-FILA-DO-VERIF-C6 · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code validar os dois testes e os mutantes M7/M8 | onde: app/folha/tests/test_os6_botao_do_dia_c6.py:325, app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:175
-
-## Decisões cumpridas
-
-- **D1.** Função real importada e incluída no ambiente AST. Asserções anteriores preservadas e acrescentada a comparação de `status_display` com a fonte. `app/folha/tests/test_os6_botao_do_dia_c6.py:303,319,323-325`.
-- **D2.** Lookbehind negativo para `turno `, preservando `(?i)`, os seis estados e a asserção entre tags. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:174-175`.
-- **D3.** O diff contém exclusivamente os dois testes autorizados. Censo abaixo. [nao verificado]
-
-## Censo D3
-
-Outros executores de trechos AST de `app/api/views.py` com ambientes montados pelos testes:
-
-| Arquivo:linha | Trecho |
-|---|---|
-| `app/api/tests/test_dia_batida_c1.py:30-39,73-83` | `api_bater_ponto` |
-| `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:15-21` | Espelho e justificativas |
-| `app/chamados/tests/test_ordem_historico_resolver.py:43` | `api_disputa_perguntas` |
-| `app/ponto/tests/test_resolver_passa_na_frente.py:221-224` | Perguntas e resposta de disputa |
-| `app/colaboradores/tests/test_ui_painel_mostra_o_app.py:160-165` | `api_me` |
-| `app/ponto/tests/test_dedup_retratada_c1.py:141-171` | Deduplicação de batida |
-| `app/ponto/tests/test_dedup_retratada_c2.py:130-175` | Registro e resposta de batida |
-
-Consumidores indiretos do executor de deduplicação:
-
-- `app/ponto/tests/test_dedup_retratada_c3.py:64,84`
-- `app/ponto/tests/test_dedup_retratada_c4.py:42,63,94`
-- `app/ponto/tests/test_dia_batida_leitores_c4.py:65,93`
-- `app/chamados/tests/test_cef_c2_sem_banco.py:65,86`
-- `app/chamados/tests/test_cef_c3_sem_banco.py:65,96-99`
-
-A busca não localizou executores AST com ambiente fixo para PDF ou alerta SLA. Os testes localizados usam as respectivas portas em `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:67,129`.
-
-## Prova
-
-`python3 -m py_compile` concluiu com código 0 para ambos os arquivos, com cache temporário na pasta auxiliar autorizada. `git diff --check` também passou. Ambos os patches de mutantes passaram em `git apply --check --recount --unidiff-zero`. [nao verificado]
-
-Execução dos testes, confirmação dos REDs e morte dos mutantes [nao verificado]. Certificação pendente pelo Code e opus verificador. [nao verificado]
-
-## Diff entregue
-
-```text
-diff --git a/app/chamados/tests/test_rotulo_do_estado_nos_leitores.py b/app/chamados/tests/test_rotulo_do_estado_nos_leitores.py
---- a/app/chamados/tests/test_rotulo_do_estado_nos_leitores.py
-+++ b/app/chamados/tests/test_rotulo_do_estado_nos_leitores.py
-@@ -172,4 +172,4 @@
-         espera = verbos.rotulo_para_pessoa('em_analise', aguarda_resposta_do_titular=True)[0]
-         self.assertIn(f'<em>{espera}</em>', secao)
-         self.assertNotRegex(secao, r'(?i)>(Aberto|Em análise|Resolvido|Fechado|Cancelado|Superado)<')
--        self.assertNotRegex(secao, r'(?i)"(Aberto|Em análise|Resolvido|Fechado|Cancelado|Superado)"')
-+        self.assertNotRegex(secao, r'(?i)(?<!turno )"(Aberto|Em análise|Resolvido|Fechado|Cancelado|Superado)"')
-diff --git a/app/folha/tests/test_os6_botao_do_dia_c6.py b/app/folha/tests/test_os6_botao_do_dia_c6.py
---- a/app/folha/tests/test_os6_botao_do_dia_c6.py
-+++ b/app/folha/tests/test_os6_botao_do_dia_c6.py
-@@ -300,6 +300,7 @@
- 
-     def test_API_preserva_disputa_id_nulo_quando_a_eleita_e_externa(self):
-         import ast
-+        from chamados.services.verbos import rotulo_para_pessoa
- 
-         arquivo = 'api/views.py'
-         arvore = ast.parse(fonte_real(arquivo))
-@@ -315,11 +316,13 @@
-                 ambiente = dict(colab=COLAB, chamados=[chamado], disputa_por_chamado={41: eleita},
-                                 perguntas_por_chamado={}, _proj_por_chamado={}, _anexo_por_chamado={},
-                                 perguntas_do_fio={}, ENCERRADOS=('fechado',), resultado_chamados=[],
-+                                rotulo_para_pessoa=rotulo_para_pessoa,
-                                 _assunto_publico=lambda c: 'Fixture', pode_solicitar_correcao=lambda d, p: d is not None)
-                 exec(codigo, ambiente)
-                 resultado, = ambiente['resultado_chamados']
-                 self.assertEqual(esperado, resultado['disputa_id'])
-                 self.assertEqual(esperado is not None, resultado['pode_solicitar_correcao'])
-+                self.assertEqual(resultado['status_display'], rotulo_para_pessoa('aberto')[0])
- 
- 
- class PainelAusenciaTest(TestCase):
-```
-
-## Mutantes
-
-### M7 — retorno ao código cru
-
-```diff
-diff --git a/app/api/views.py b/app/api/views.py
---- a/app/api/views.py
-+++ b/app/api/views.py
-@@ -1116 +1116 @@
--            'status_display': rotulo_para_pessoa(c.status_local)[0],
-+            'status_display': c.status_local,
-```
-
-Teste que deve matar M7: `test_API_preserva_disputa_id_nulo_quando_a_eleita_e_externa`. O RED esperado é a divergência entre `aberto` e `Com o DP`, em ambos os subtestes. `app/folha/tests/test_os6_botao_do_dia_c6.py:325`, `app/chamados/services/verbos.py:114-115`. [nao verificado]
-
-### M8 — estado antigo entre aspas na seção 10
-
-```diff
-diff --git a/app/templates/core/manual.html b/app/templates/core/manual.html
---- a/app/templates/core/manual.html
-+++ b/app/templates/core/manual.html
-@@ -200 +200,2 @@
-     <h2 id="s10">10. Chamados</h2>
-+    <p>O estado inicial do chamado é "Aberto".</p>
-```
-
-Teste que deve matar M8: `test_RED_manual_ensina_espera_registro_e_movimentos_da_fonte`. O RED esperado é a última `assertNotRegex` encontrar `"Aberto"` fora da exceção `turno `. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:175`. [nao verificado]
-
-_5278 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5279 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
