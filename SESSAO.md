@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 04:08:12.** Transcript: `9c6bd49f-3375-4de1-8919-9f0dc1c54e82.jsonl` (10.7 MB). Acoes na janela: **164**.
+**Medido em 20/12/2026 04:12:34.** Transcript: `9c6bd49f-3375-4de1-8919-9f0dc1c54e82.jsonl` (11.4 MB). Acoes na janela: **165**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:08:20 | Bash | Espera única até chegar resultado de alguma obra | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 04:07:43 | Bash | Abre o dossiê da ABSOLVIDA-PELA-FOLGA no Codex e registra | `cd /home/ronald/saas-hasner; cat > /tmp/claude-1001/s/055668826094/scratchpad/abs.py <<'P' import subprocess as sp,os,time,re R='/home/ronald/saas-hasner';O='ABSOLVIDA-PELA-FOLGA';D=f'{R}/logs/{O}/DOSSIE';os.makedirs(D,exist_ok=True) H=sp.run(['git','rev-parse','HEAD'],cwd=R,capture_output=True,text=True,check=True).stdout.strip() b=open('app/docs/BACKLOG.md').read().split('\n') ids=('ABSOLVIDA-PE ...` |
 | 04:07:17 | Bash |  | `cd /home/ronald/saas-hasner; date; sed -n 2743p app/docs/BACKLOG.md; echo; echo "== aval"; cat logs/ABSOLVIDA-PELA-FOLGA/aval_absolvida_pela_folga_1211.txt \| cut -c1-3500; echo "== pasta"; ls -laR logs/ABSOLVIDA-PELA-FOLGA \| head -40; echo "== peneira"; grep -rlE 'ABSOLVIDA-PELA-FOLGA' logs/REGISTRO-LIMPO --include=*.md --include=*.out --include=*.txt --include=*.py \| head; grep -rhE 'ABSOLVIDA ...` |
 | 04:07:10 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'P' import re t=open('app/docs/BACKLOG.md').read().split('\n') # linhas do bloco OBRAS nascidas ou mexidas em 18 a 20/12 for i,l in enumerate(t): if l.startswith('\| ') and re.search(r'\b(19\|20)/12\b',l) and not re.search(r'FECHADA\|NO AR\|FEITA\|SAIDA-SIMPLES\|saida simples',l[:700]): c=[x.strip() for x in l.split('\|')] print(i+1,c[1][:60],'\|',' \| '.jo ...` |

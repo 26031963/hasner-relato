@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 04:07** · publicado em **20/12/2026 04:07** (UTC-3)
+> Ultima resposta processada: **20/12/2026 04:12** · publicado em **20/12/2026 04:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 04:12 · sessao a10e129c82c4 · - · - · origem=Ronald (tmux)
+
+**Classificação: fatia de DIA-DA-BATIDA-JUIZ-UNICO.** A obra está viva, é dona da autoridade e da entrada única de turno/marcos. O corte de 19/12 exige absorver obras que consomem essa autoridade em unificação. O BACKLOG ainda registra ABSOLVIDA-PELA-FOLGA como obra, classificação anterior à quarta pergunta de entrada. `app/docs/CORTES.md:778-784,842-845,854-855`, `app/docs/BACKLOG.md:2741`.
+
+- A semântica defeituosa sobrevive quando o emissor fornece chave civil sem episódio. `gerar_perguntas_disputa` prioriza o contexto, consulta a batida apenas se a data faltar e converte o dia escolhido em `DiaDoTurno` sem recalculá-lo. `app/chamados/services/disputa_emissao.py:392-413,451-479`. `orfao_14h` é família MARCO e não recebe automaticamente `batida_origem_id`. `app/chamados/catalogo/motivos.py:34-35`, `app/chamados/models.py:4405-4420`. O escritor aceita o marco datado como dia de célula. `app/chamados/services/fio.py:2138-2179`, `app/ponto/turnos.py:3099-3104`.
+- Existe ainda juízo civil paralelo de órfão, já cadastrado na catraca da dona. `app/chamados/services/disputa_emissao.py:786-816`, `app/ponto/tests/test_contract_no_batida_date.py:172-174`.
+- As duas perguntas de dezembro nasceram por qual porta: [nao verificado].
+- SAIDA-NOTURNA pousou em `41e8db7be`, com D1/D2. `app/docs/RELATO.md:7447-7448`. APP-MSG0 c22 pousou 19/12 14:12 e unificou justificativas, aprovação só encerra cobrança viva ligada. `app/docs/CORTES.md:851-852`. REABRIR-NAO-DESTROI e REABRIR-PERGUNTA-A-PREMISSA pousaram. `app/docs/BACKLOG.md:1256,1888`. PERGUNTA-DUPLA não abre. `app/docs/BACKLOG.md:3449`.
+
+**Estoque:** `migrar_data_evento_dia_do_turno.py:65-84,132-179` exige batida plantada viva para materializadas e exclui `orfao_14h` materializada pelo escopo literal do aval. Exige recorte adicional com fonte provada e aval adequado. A porta `fio.rechavear_data_evento` preserva respostas, carimbos e PK, troca chave e célula, relavra, registra trilha e recusa colisão. `app/chamados/services/fio.py:1313-1382`. Depois, a inversa existente `desfazer_carimbo_sem_lastro` consulta C6 sob trava, desfaz os três campos e reabre a disputa, preservando resposta e validação. `app/chamados/services/relavra_via.py:188-210,237-275`. A via `celula_absolveu` é explicitamente reversível pela lei do dia. `app/chamados/models.py:4700-4706`.
+
+**Matriz RED** (execução [nao verificado]):
+
+| Caso | Resultado exigido |
+|---|---|
+| 12x36 noturno | Entrada D, saída ausente em D+1, pergunta e célula D, permanece viva enquanto o marco está apagado. `LEIS.md:119,122` |
+| Diurno | Pergunta permanece em D. `test_plantio_noturno_mais1.py:121-128` |
+| Intermitente | Primeira marca não consumida abre, juiz decide o dia, protesto sem_ancora. `CORTES.md:728` |
+| Dois vínculos | Jornada não atravessa troca. `LEIS.md:155` |
+| Folga movida | Reavaliar célula soberana de D, observar exceção formal de regeneração. `LEIS.md:71,73`, `juizes.py:1641-1665` |
+| Resposta dada | Preservar par resposta/instante e validação, juiz C21/C6 decide. `LEIS.md:153`, `juizes.py:1614-1629,1745-1755` |
+| Entregue | Veto aos dois dias envolvidos, lista de IDs para !. `fio.py:1394-1409` |
+| Colisão D/D+1 | Recusa duplicação, retratação só pelo plano com veto de mérito. `fio.py:1301-1307,1828-1855` |
+| Saída verdadeira chega | Marco acende, absolvição pelo C6 com guarda da tranca. `reconciliador.py:829-861` |
+
+Leis adicionais `app/docs/LEIS.md:59,60,61,65,96-97,124,144,146-147,160-161`. Padrão Single Writer Principle e Single Source of Truth, `app/docs/GLOSSARIO.md:11-12`. Perguntas de lei **0**, distinto do ! de escopo da migração e do estoque entregue. Caso de origem obrigatório no PRONTO, `app/docs/CORTES.md:755`.
+
+Não executei testes nem acessei produção, não escrevi arquivos. Uma janela de leitura do agrupador ultrapassou o teto solicitado por 38 linhas. [nao verificado]
 
 ## 20/12 04:07 · sessao 352fde8ac046 · - · - · origem=Ronald (tmux)
 
@@ -1414,32 +1443,4 @@ O teste de empate utiliza a interface nova. M4 demonstra a perda semântica do d
 
 Nenhum mutante equivalente identificado por leitura. Certificação pelo Code e verificação final pelo opus [nao verificado].
 
-## 20/12 03:42 · sessao daf46bc4c24b · - · - · origem=Ronald (tmux)
-
-## F2 — medida antes de decidir
-
-| Lote | Chamadas adicionais a T1 |
-|---|---|
-| Passivo validado | Uma por classificação sem `data_evento` e outra na reconferência do apply. O dia calculado agrupa o lote, mas não chega ao escritor. `app/chamados/services/passivo_validado.py:105-130,359-384,444-447,496-509,624-637` |
-| Disputas, resposta hora | Zero com dia forte. Sem dia forte, duas por plantio avulso que alcança a criação, pela testemunha tardia e pelo escritor. Intervalos podem acrescentar consultas na testemunha interna, inclusive das duas metades. `app/chamados/juizes.py:346-350`, `app/chamados/services/materializacao.py:841-853,927-932,1021-1046,1684-1699,2180-2193` |
-| Disputas, âncora `data_hora` | Uma por tentativa de criação, pois o escritor não recebe `data_turno`. `app/chamados/services/materializacao.py:1814-1827` |
-| Justificativas em lote | Uma por saída informada sem batida gerada, alcançada a F6. O lote dispõe de `j.data_turno`, mas omite esse argumento no escritor. `app/ponto/views.py:1883-1903` |
-| Lavratura de folgas | Zero. Consulta F6 pelas extremidades administrativas do mês. `app/escala/management/commands/lavrar_foto_folgas.py:85-93,103-124` |
-
-Deduplicação e recusas anteriores à F6 reduzem essas contagens. Colisão com marca oposta pode acrescentar T1 preexistente. `app/ponto/registro_batida.py:54-63,137-153,192-214`.
-
-A alimentação reaproveitável existe em `CargaDaJanela` e no próprio `_carregar_dias_das_batidas`, que aceita históricos, células e escalas pré-carregados. T1 singular ainda não recebe essa carga. O reaproveitamento deve preservar o julgamento da tentativa e renovar a alimentação quando houver alteração da foto. `app/ponto/turnos.py:3074-3101,3144-3154,3160-3224,3305-3393`.
-
-**Medida proposta para a sombra:** instrumentar `_carregar_dias_das_batidas` real, discriminando as chamadas originadas pela F6 em `app/chamados/services/materializacao.py:931` e `app/ponto/registro_batida.py:211`. Contar chamadas, SELECTs por tabela, linhas carregadas e duração por item, colaborador e lote. Comparar base e jan1 sobre a mesma foto.
-
-Limites propostos:
-
-- Zero novas cargas para dia forte e folgas.
-- Uma alimentação histórica por tentativa na mesma foto.
-- Até quatro SELECTs por alimentação, seguindo o contrato análogo já existente de uma leitura de batidas, uma de células e uma ou duas de vínculos. `app/ponto/tests/test_propositor_dia_do_juiz.py:159-166,209-222`.
-
-Volume, latência real e orçamento temporal da frota [nao verificado]. A omissão do dia forte na justificativa em lote admite cura direta na fatia atual. O restante depende da medida.
-
-Leitura exclusivamente estática. Uma janela do passivo, `521-675`, excedeu o limite indicado sem justificativa prévia.
-
-_5413 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5414 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
