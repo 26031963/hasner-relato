@@ -1,7 +1,153 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 23:35** · publicado em **19/12/2026 23:35** (UTC-3)
+> Ultima resposta processada: **19/12/2026 23:37** · publicado em **19/12/2026 23:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 23:37 · sessao faada604013b · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver o aval ao chat para corrigir a rota, a precedência e o contrato de relançamento | onde: bin/suite.sh:589-650, app/docs/CORTES.md:830
+
+## DIVERGÊNCIAS
+
+**1. O objetivo é inexequível pela porta atual da suite, dentro do próprio PROIBIDO.** Com as duas pistas cheias e sem estimativa elegível, repetir a chamada devolve o job à trava da VM. O aval exige ingresso na fila independentemente dessa condição e proíbe alterar justamente o código que a impõe. `bin/suite.sh:539-547,589-606,821-827`.
+
+**2. Um precedente está incorretamente caracterizado.** CANCELA-PUSH-AUDITORIA-1112-1540 cancelou o pre-push que estava **rodando e segurando a trava**. A FOLHA era quem esperava. O push somente voltaria mediante novo pedido do Ronald. Portanto, aquele corte não é precedente de retirar da fila e reenviar o mesmo job. `app/docs/PROMPTS.md:3757`.
+
+**3. A ordem cronológica absoluta contraria a precedência vigente.** O objetivo de x_1 manda reencaminhar do mais antigo para o mais novo. A ORDEM-VIVA reserva a primeira vaga elegível à cadeia SELOS-LENTOS, B3-SOLTA, ESMERIL e PISTA-PESO quando houver passo andável. O aval precisa preservar expressamente essa precedência. A existência de um passo prioritário andável às 23:33 permanece [nao verificado]. `app/docs/CORTES.md:828-831`, `app/docs/BACKLOG.md:2024`.
+
+**4. O contrato de relançamento universal não está garantido.** O reencaminhador atual encerra o `flock`, deixando o novo pedido a cargo do lançador original. A suite devolve 75 e termina. Estender esse mecanismo a todas as cadeias sem comprovar o relançamento descumpre a exigência de x_1 de cancelar somente com novo pedido e preservar os mutantes. `bin/trava_teste.sh:35-42`, `bin/suite.sh:912,937-943`, x_3, `reencaminha.sh` e `na_pista`.
+
+## NOTAS
+
+### 1. Conferência dos fatos e precedentes
+
+| Afirmação de x_1 | Conferência |
+|---|---|
+| Pista com 2 rodando e 21 na fila | Confere no retrato de x_2. |
+| Pista3 com 2 rodando e 10 na fila | x_2 mostra 2 rodando e **8 na fila**. |
+| VM com 29 esperando | x_2 enumera **28 esperando**, além de um titular. |
+| VM com 28 esperando às 21:45 | [nao verificado]. |
+| Fila quase parada | [nao verificado]. Falta a série histórica. |
+| Baterias de host segurando a trava | x_2 identifica o titular `volta-sozinha:2596542`, da ENTRADA-DE-OBRA, desde 22:43:35. A etapa efetivamente executada [nao verificado]. |
+| Inteira jm1 esperando desde 20:48 | Ausente das 28 cadeias de espera de x_2. Em x_3, o SHA esperado começa por `52625835`, mesmo prefixo do job `1219225033_52625835`, rodando na pista desde 23:04:10. A identidade completa desse job [nao verificado]. |
+
+As medições de x_1 são de 23:27. O retrato de x_2 é de 23:33:05. As diferenças de contagem estão demonstradas, mas os números exatos às 23:27 permanecem [nao verificado].
+
+**Demais precedentes:**
+
+- TRAVA-E-SITIO-1911, item 2, confere historicamente. Retirou da fila a suite LOTE7 c7 para dar precedência à F1 B1. Seu item 2 foi posteriormente substituído pelo PISTA-2-EM-USO-1611, que expressamente mandava levar LOTE7 da espera da VM à pista. `app/docs/CORTES.md:637-638`, `app/docs/BACKLOG.md:891`.
+- DESENHO-SEIS-0312-1750, item 2, sustenta a preferência pela pista3. A escolha por menor número de jobs em fila é uma regra adicional de x_1. Hoje, o desempate favorece pista3 quando as estimativas são iguais. `app/docs/PROMPTS.md:3425-3426,3435`, `bin/suite.sh:553,595-605`.
+- INTERVALO-SAI-DA-VM tem precedente verde para reencaminhamento restrito, condicionado à vaga imediata. A implementação fornecida conserva essa condição. A trilha das 22:36 registra `novo pedido: M1.log`, sem comprovar a rota de aceite. x_3, x_4 e x_5. [nao verificado]
+
+### 2. Compatibilidade com as regras vigentes
+
+| Regra | Conferência |
+|---|---|
+| L-074 | Encerrar somente o `flock` em espera preserva a exclusividade. O rc 75 significa ausência de execução e deve ser conservado como tal. `app/docs/LEIS.md:103`, `bin/trava_teste.sh:18-42`. |
+| LEI-AKITA 1, 8 e 9 | Simular vaga ou adulterar estimativas para contornar a rota feriria a origem, a medição na fonte e o escopo literal. `CLAUDE.md:11-13,29-32`. |
+| PECA-E-PISTA, regras 2 e 3 | A inteira de pre-opus somente pode entrar, com pista cheia, depois do recorte e verificador verdes. Obra nova da fila livre continua sujeita ao impedimento de lançamento. A expressão «que a pista pode rodar» precisa respeitar esses requisitos, conforme o próprio PROIBIDO. A situação individual dos portões [nao verificado]. x_6, `app/docs/PROMPTS.md:3906`, `app/docs/BACKLOG.md:3389`. |
+| PECA-E-PISTA, regra 4 | Cancelamento de volta declarada superada continua tendo autorização própria. x_6. |
+| MUTANTE-SO-NO-FIM | Nenhum mutante exigido pode desaparecer do portão final. `app/docs/CORTES.md:747`. |
+| SEM-TRANSBORDO V4 | x_1 tem vigência temporária até o pouso de x_7. A V4 usa menor estimativa quando ambas as pistas cheias têm medida e menor ocupação quando pelo menos uma está sem medida. Enfileirar sempre pela menor contagem é diferente dessa escolha. x_1, OBJETIVO e QUEM DESLIGA; x_7, ESCOLHA. | [nao verificado]
+
+O CONTRATO apresenta os cinco campos exigidos. O campo QUEM ESPERA, entretanto, depende da transferência efetiva para a pista e da continuidade do lançador original, conforme as divergências 1 e 4. `app/docs/PISTA.md:174-180`.
+
+### 3. Quem relança depois do rc 75
+
+O `flock` encerrado faz `trava_teste.sh` sair 75. O subshell da suite recolhe esse rc e o processo externo termina com ele. A própria suite encerra nessa tentativa. `bin/trava_teste.sh:35-39`, `bin/suite.sh:912,937-943`.
+
+**Grupo A — laço demonstrado no material fornecido**
+
+- `wt-intervalo-rec-f20d-a` — cadeia `fila.sh → lanca.sh` de `recorte_f20d`. O `na_pista` fornecido em x_3 repete até **40 tentativas totais**, incluindo a primeira. Recolhe `RC=$?`, procura o marcador final `OK` ou `FAILED` e, na ausência dele, espera 30 segundos antes de repetir. O número de tentativas já consumidas pelo processo vivo [nao verificado].
+
+A confirmação anterior também documenta esse mecanismo para o recorte f20d. A associação efetiva de cada processo vivo ao corpo completo do `fila.sh` permanece [nao verificado]. x_3 e x_4.
+
+**Grupo B — sem laço comprovado**
+
+As seguintes 23 cadeias têm `fila.sh → lanca.sh` em x_2, mas seus corpos não foram fornecidos.
+
+| Recorte | Cópias `wt-` |
+|---|---|
+| ap2 | `rotulo-rec-ap2-3`, `rotulo-rec-ap2-1` |
+| k1 | `comp-rec-k1-b` |
+| dz1 | `o38-rec-dz1-a`, `o38-rec-dz1-b` |
+| mi2 | `p14-rec-mi2-a` |
+| rq2 | `reabrir-rec-rq2-a` |
+| gv2 | `vinculo-rec-gv2-a`, `vinculo-rec-gv2-b` |
+| uh1 | `pilhe-rec-uh1-M6`, `pilhe-rec-uh1-M1`, `pilhe-rec-uh1-RED` |
+| pb2 | `a4push-rec-pb2-M2`, `a4push-rec-pb2-M1` |
+| p3a | `piramide-rec-p3a-b` |
+| rc3 | `rotrc-rec-rc3-M4`, `rotrc-rec-rc3-controle`, `rotrc-rec-rc3-RED`, `rotrc-rec-rc3-M3`, `rotrc-rec-rc3-M1` |
+| lt1 | `vinclt-rec-lt1-controle`, `vinclt-rec-lt1-M2` |
+| jan1 | `dia-rec-jan1-b` |
+
+As outras quatro cadeias apresentam diretamente `lanca.sh → lanca.sh`, com `--volta`, em x_2.
+
+- `wt-codex-o38-214433`
+- `wt-codex-p14-confirmar-implausivel-sem-motivo-214831`
+- `wt-codex-piramide-dos-juizes-200627`
+- `wt-codex-bo-rotulo-fila-do-verif-c6-214600`
+
+Para todos os 27 jobs do grupo B, a existência do laço, quem efetivamente repete e quantas vezes [nao verificado]. O `comum.sh` do recorte or3 prova a existência de um molde semelhante em outra obra, sem demonstrar sua adoção por esses lançadores. x_3.
+
+**Consequência da ausência de repetição.** O job fica sem veredito de teste. Tratar 75 como vermelho de mutante ou RED válido violaria L-074. A gravação efetiva dos resultados individuais pelos lançadores do grupo B [nao verificado]. `app/docs/LEIS.md:103`, `bin/suite.sh:33-35`, `bin/volta_intermediaria.sh:87-98`.
+
+**jm1:** seu `lanca.sh` chama explicitamente `na_pista`, importado do recorte lc1. O corpo dessa versão específica da função não foi fornecido. Se for o mesmo molde demonstrado, serão até 40 tentativas; caso esgote retornando falha, seu lançador gravará rc 71. x_3.
+
+### 4. Caminhos para pedir novamente com as pistas cheias
+
+A rota atual calcula, para cada pista, a estimativa:
+
+`(tempo restante dos jobs rodando + quantidade na fila × maior duração medida) / 2`
+
+Usa até cinco recibos terminados. Sem medida válida ou acima do limite, a pista é inelegível. Entre pistas elegíveis, uma vaga imediata vence a estimativa e, na ausência de vaga, vence a menor estimativa. `bin/suite.sh:496-547,589-606`.
+
+| Caminho | Resultado |
+|---|---|
+| Repetir a suite original | Pode entrar na fila se a estimativa couber no limite. Se nenhuma pista for elegível, volta à VM. `bin/suite.sh:595-606`. |
+| `--espera`, inclusive `VOLTA_ESPERA` | Somente reduz o teto de 1.800 s da estimativa. Um valor maior mantém esse teto. `bin/suite.sh:589-593`, `bin/volta_intermediaria.sh:70-78`. |
+| Variáveis de ambiente | `_RP_SSH`, `_RP_VM` e `_RP_POUSO` são inicializadas pelo script. Os hosts e o limite são locais à função. `REGUA_DB` e certos `GIT_*` provocam rota VM. `ACORDA_GERACAO` impõe restrições próprias. Nenhum deles oferece a opção exigida. `bin/suite.sh:394-429,551-558,589-594,829-832`. |
+| Opção de forçar pista | O conjunto de opções aceitas está fechado no parser. `--parallel` muda o paralelismo. `--seco` termina sem execução. `--na-vez` é a porta interna da VM. `bin/suite.sh:161-214,349-355,886-896`. |
+| Chamar `_rota_pista` | Passa pela mesma estimativa e pelo mesmo limite. `bin/suite.sh:551-606`. |
+| Chamar `_rp_executa` diretamente | A função contém pedido e coleta, porém depende do estado interno da suite, da seleção de labels e do SHA preparado anteriormente. Não há opção pública para invocá-la isoladamente. Extrair essa função para outro lançador contornaria as guardas da rota e exigiria preservar a preparação da foto, os argumentos e o vínculo com o lançador original. `bin/suite.sh:551-588,607-669,821-827`. |
+| `ssh <host> ping` e `estado` | Medem relógio, disponibilidade e estado. Não removem o limite nem constituem reserva da vaga. `bin/suite.sh:501-516,595-606`. |
+| Pedido SSH direto | O protocolo existente admite `pede <sha> [--parallel N] --only <labels>`. Existe precedente de uso direto por `refs/pista` e `ssh pista pede`. A coleta manual precisa usar o id recebido e executar `espera` e `log` no host do aceite. Isso, sozinho, não entrega o novo rc ao lançador que já recebeu 75, nem preserva automaticamente todas as provas da suite. A garantia de ingresso no fim da fila pelo servidor [nao verificado]. `app/docs/PROMPTS.md:3434`, `bin/suite.sh:607-679,716-809`. |
+| Interceptar o SSH pelo `PATH` | Tecnicamente demonstrado pelos selos com SSH simulado. Forçar uma resposta artificial de vaga ou estimativa adulteraria a medida de origem. `bin/tests/test_suite_rota_pista.sh:50-55,165,186`, `CLAUDE.md:29-30`. |
+
+Os selos confirmam expressamente o impedimento atual. Fila sem medida e estimativa de 1.800,5 s devem cair na trava, sem emissão de `pede`. `bin/tests/test_suite_pista_c16.sh:210-233`, `bin/tests/test_suite_rota_pista.sh:654-663`.
+
+A recusa inicial também possui uma segunda tentativa na outra pista **se elegível**. Depois do aceite, a coleta segue pelo host que aceitou e a falha de infraestrutura segue seu próprio rc. `bin/suite.sh:638-656,670-679,741-809`.
+
+**Conclusão:** existe caminho normal para enfileirar em pista cheia dentro da estimativa aceita. Para enfileirar independentemente da estimativa, preservando integralmente a foto, o pedido, a coleta e o veredito do lançador original, nenhuma porta suportada foi demonstrada neste hash. `bin/suite.sh:589-650,659-809`.
+
+### 5. Recusas por motivos diferentes de fila e baterias de host
+
+Dos 28 jobs de x_2, 24 exibem `--only` e quatro `--volta`, todos com `--dir`.
+
+Os motivos de recusa possíveis incluem:
+
+- `REGUA_DB`, variáveis `GIT_*` incompatíveis e flags extras depois de `--`. `bin/suite.sh:554-558`.
+- Cópia sem HEAD válido, raiz incorreta, repositório diferente ou falha de status. `bin/suite.sh:559-569`.
+- Montagem recusada, fonte ignorada em `app/`, submódulo ou checkout esparso. `bin/suite.sh:574-588`.
+- Falha na foto Git ou na publicação de `refs/pista`. `bin/suite.sh:611-636`.
+
+A aplicação individual desses motivos aos jobs de x_2 [nao verificado]. Os argv estão cortados e faltam os ambientes, estados das cópias e linhas `ROTA VM`.
+
+**Baterias de host:** nenhuma das 28 cadeias mostra diretamente uma bateria de selos de host. As quatro chamadas `--volta` podem executar a bateria antes de chegar à rota da suite, conforme o diff. O `flock` filho da chamada `--na-vez` apresentado em x_2 pertence à espera pela execução Django. `bin/suite.sh:257-285,886-896`, `bin/volta_intermediaria.sh:16-33`.
+
+O titular da ENTRADA-DE-OBRA permanece com etapa efetiva [nao verificado].
+
+### 6. PRONTO
+
+**Inexequível como compromisso garantido pelo mecanismo descrito.**
+
+Com a rota atual, uma nova tentativa pode voltar à mesma trava exclusivamente por causa da fila. O reencaminhador pode repetir esse ciclo até o lançador esgotar suas tentativas. `bin/suite.sh:606,827`, x_3.
+
+Além disso, o reencaminhador atual procura o log mais recente de todo o recorte. Seu critério não comprova que esse log pertence ao job retirado, nem exige especificamente um novo id aceito pela pista. x_3, `reencaminha.sh`, laço `for i in $(seq 60)`.
+
+A condição de PRONTO precisa de uma porta de ingresso efetivamente compatível com o objetivo, comprovação do relançamento de cada cadeia e preservação da precedência e dos portões. A simples contagem antes/depois não comprova esses requisitos. `bin/suite.sh:589-650`, `app/docs/CORTES.md:830`, x_6.
+
+A identidade Git da cópia e qualquer execução posterior ao retrato fornecido permanecem [nao verificado].
 
 ## 19/12 23:35 · sessao 0dfadd2832d7 · ABONO-LE-O-CATALOGO · verificador · origem=Code
 
@@ -2393,48 +2539,4 @@ A volta seguinte precisa incorporar a exceção nas duas portas, conservar a rel
 
 A conferência foi exclusivamente de leitura. Resultado de testes, reconhecimento independente do hash Git e execução em produção [nao verificado]. [nao verificado]
 
-## 19/12 22:46 · sessao 4e668bf02dc8 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code confirmar os REDs e opus verificar | onde: app/colaboradores/tests/test_lote_situacional_exige_acao.py:15
-
-**Cura:** classe inteira congelada em 19/12/2026, às 12h locais. Fixture e pedidos HTTP compartilham o mesmo relógio.
-
-**Conferências**
-
-- Sintaxe aprovada pelo módulo `py_compile`, com gravação de bytecode interceptada em memória.
-- Sessão criada e utilizada no mesmo instante congelado. A sessão atual também é preservada por `app/core/views.py:32`. Validação HTTP [nao verificado].
-- O vínculo permanece vigente desde 19/11/2026, satisfazendo o censo de `app/colaboradores/queries.py:50` e `app/escala/alimentacao.py:227`.
-- Todas as asserções originais preservadas em `app/colaboradores/tests/test_lote_situacional_exige_acao.py:48`.
-
-**RED-CERTO**
-
-- O varredor de `app/core/tests/test_selo_teste_sem_relogio.py:32` retornou **1 na base, 0 na cura e 1 no mutante**.
-- Mutante descrito: retirar o import de `freeze_time` e o decorador da classe restaura integralmente o arquivo da base.
-- Na `views.py` de `21a9354d1:2918`, o staff sem ação é admitido e o leitor sem staff é recusado. Os dois REDs originais continuam previstos pela leitura das asserções nas linhas 57 e 67. Execução [nao verificado].
-
-**Diff integral**
-
-```diff
-diff --git a/app/colaboradores/tests/test_lote_situacional_exige_acao.py b/app/colaboradores/tests/test_lote_situacional_exige_acao.py
-index 578a56aa8..61c89f4dc 100644
---- a/app/colaboradores/tests/test_lote_situacional_exige_acao.py
-+++ b/app/colaboradores/tests/test_lote_situacional_exige_acao.py
-@@ -6,11 +6,13 @@
- from django.test import TestCase
- from django.urls import reverse
- from django.utils import timezone
-+from freezegun import freeze_time
-
- from colaboradores.models import Colaborador, Empresa, Posto, Praca
- from escala.models import EscalaColaborador, TipoEscala
-
-
-+@freeze_time('2026-12-19 15:00:00')  # 12:00 local
- class LoteSituacionalExigeAcaoTest(TestCase):
-     @classmethod
-     def setUpTestData(cls):
-```
-
-`git diff --check` aprovado. Único arquivo alterado conforme o diff acima. Suite reservada ao Code. [nao verificado]
-
-_5309 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5310 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
