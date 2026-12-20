@@ -1,7 +1,142 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 21:21** · publicado em **19/12/2026 21:20** (UTC-3)
+> Ultima resposta processada: **19/12/2026 21:25** · publicado em **19/12/2026 21:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 21:25 · sessao 6a22664995c9 · ROTULO-APLICADA-SEM-BATIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/chamados/services/desenlace.py:71
+
+[Diff completo da volta 2](/tmp/tmp.yYs4gzAVMi/rotulo-aplicada-sem-batida-volta2.patch) [nao verificado]
+
+## Decisões implementadas
+
+- **D1.** Frase única de falta de prova, inclusive quando acompanhada de recusa ou validação sem gravação. `app/chamados/services/desenlace.py:70-89`, `app/chamados/services/explicador.py:128`.
+- **D2.** O modal exibe dia, pergunta e motivo dos itens encerrados sem prova ou com recusa, em tom neutro e sem botão. `app/templates/chamados/partials/modal_fio.html:480-487`.
+- **D3.** Disputa vazia apresenta “Nenhuma pergunta nesta disputa.” com a ação de fechamento existente. `app/chamados/services/desenlace.py:91-93`.
+- **D4.** O produtor continua consumindo o juiz existente e a testemunha de aplicação. `app/chamados/services/explicador.py:122-137`.
+- **D5.** Testes com relógio congelado, produtor real e renderização do modal. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:82-98,206-305`.
+
+As expectativas anteriores foram ajustadas às novas frases, preservando as asserções de prova, recusa e consultas. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:110-204`, `app/chamados/tests/test_desenlace.py:40-45`.
+
+## RED previsto
+
+Referências em `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py`.
+
+| Teste | Linha | Falha esperada sem a regra | [nao verificado]
+|---|---:|---|
+| `test_RED_motivo_retratado_nao_nega_batida_viva_da_pergunta` | 206 | Resumo nega a batida vinculada que permaneceu viva |
+| `test_RED_modal_mostra_motivo_da_celula_e_recusa_e_oculta_prova` | 232 | Motivos encerrados ausentes do HTML |
+| `test_RED_modal_mostra_item_legado_sem_chave_prova` | 253 | Item legado oculto |
+| `test_RED_escolha_confirmada_sem_prova_com_motivo_no_modal` | 267 | Motivo e frase incorretos ou ocultos |
+| `test_MORDE_lampada_espelho_prova_batida_vinculada` | 284 | `prova_batida=False` sob M7 |
+| `test_RED_disputa_sem_perguntas_nao_afirma_gravacao` | 301 | Resumo afirma gravação |
+
+O caso B1 semeia a batida vinculada e executa a porta real `remover_motivo`. O teste da lâmpada exercita o ramo existente do juiz. Suas execuções estão pendentes de certificação pelo Code. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:206-230,284-299`.
+
+## Mutantes da volta 2
+
+**M5 — Restaurar a afirmação de ausência de batida.** Deve falhar o teste da batida viva após retratação do motivo, linha 206. [nao verificado]
+
+```diff
+diff --git a/app/chamados/services/desenlace.py b/app/chamados/services/desenlace.py
+--- a/app/chamados/services/desenlace.py
++++ b/app/chamados/services/desenlace.py
+@@ -71,1 +71,1 @@
+-            _parte_sem_prova = '%d sem prova de batida desta resposta (motivo por pergunta abaixo)' % _sem_prova
++            _parte_sem_prova = '%d sem batida desta resposta (motivo por pergunta abaixo)' % _sem_prova
+```
+
+**M6 — Ocultar novamente todos os itens resolvidos.** Devem falhar os testes de modal das linhas 232, 253 e 267. [nao verificado]
+
+```diff
+diff --git a/app/templates/chamados/partials/modal_fio.html b/app/templates/chamados/partials/modal_fio.html
+--- a/app/templates/chamados/partials/modal_fio.html
++++ b/app/templates/chamados/partials/modal_fio.html
+@@ -480,1 +480,1 @@
+-          {% for it in chamado.explicacao.itens %}{% if it.estado != 'resolvida' or not it.prova_batida or it.gravou == False %}
++          {% for it in chamado.explicacao.itens %}{% if it.estado != 'resolvida' %}
+```
+
+**M7 — Retirar a prova por lâmpada.** Deve falhar o teste da linha 284. [nao verificado]
+
+```diff
+diff --git a/app/chamados/juizes.py b/app/chamados/juizes.py
+--- a/app/chamados/juizes.py
++++ b/app/chamados/juizes.py
+@@ -752,1 +752,1 @@
+-RAMOS_COM_BATIDA = frozenset({'slot', 'slot_vinculada', 'lampada_espelho'})
++RAMOS_COM_BATIDA = frozenset({'slot', 'slot_vinculada'})
+```
+
+**M8 — Restaurar a afirmação de gravação para disputa vazia.** Deve falhar o teste da linha 301. [nao verificado]
+
+```diff
+diff --git a/app/chamados/services/desenlace.py b/app/chamados/services/desenlace.py
+--- a/app/chamados/services/desenlace.py
++++ b/app/chamados/services/desenlace.py
+@@ -92,1 +92,1 @@
+-                    'estado': 'Tudo validado e gravado.' if _itens else 'Nenhuma pergunta nesta disputa.',
++                    'estado': 'Tudo validado e gravado.',
+```
+
+## Mutantes da volta 1
+
+Os blocos originais de M1–M4 não vieram no anexo. Sua aplicabilidade literal está [nao verificado]. Os sítios de M1 e M4 continuam presentes. M2 e M3 precisam acompanhar a renomeação de `_outras` para `_sem_prova`. Seguem as quatro reconstruções conforme os mecanismos descritos no laudo.
+
+**M1 — Considerar todo veredito verdadeiro como prova.** Deve falhar `test_RED_celula_absolveu_sem_batida_e_outra_via`, linha 110.
+
+```diff
+diff --git a/app/chamados/services/explicador.py b/app/chamados/services/explicador.py
+--- a/app/chamados/services/explicador.py
++++ b/app/chamados/services/explicador.py
+@@ -124,1 +124,1 @@
+-        prova_batida = ramo in RAMOS_COM_BATIDA
++        prova_batida = ramo in RAMOS_COM_BATIDA or veredito
+```
+
+**M2 — Suprimir a contagem sem prova.** Deve falhar `test_RED_uma_batida_e_uma_outra_via`, linha 120.
+
+```diff
+diff --git a/app/chamados/services/desenlace.py b/app/chamados/services/desenlace.py
+--- a/app/chamados/services/desenlace.py
++++ b/app/chamados/services/desenlace.py
+@@ -70,1 +70,1 @@
+-            _sem_prova = sum(1 for i in _itens if i.get('gravou') is not False and not i.get('prova_batida'))
++            _sem_prova = 0
+```
+
+**M3 — Contabilizar novamente os itens com `gravou=False`.** Devem falhar `test_RED_recusa_e_outra_via_contam_uma_vez_cada` e `test_RED_validada_sem_gravar_e_outra_via`, linhas 151 e 164.
+
+```diff
+diff --git a/app/chamados/services/desenlace.py b/app/chamados/services/desenlace.py
+--- a/app/chamados/services/desenlace.py
++++ b/app/chamados/services/desenlace.py
+@@ -70,1 +70,1 @@
+-            _sem_prova = sum(1 for i in _itens if i.get('gravou') is not False and not i.get('prova_batida'))
++            _sem_prova = sum(1 for i in _itens if not i.get('prova_batida'))
+```
+
+**M4 — Restaurar `aplicada` pelo mero carimbo.** Deve falhar `test_RED_testemunha_diz_carimbada_mesmo_sem_batida`, linha 200. [nao verificado]
+
+```diff
+diff --git a/app/chamados/services/materializacao.py b/app/chamados/services/materializacao.py
+--- a/app/chamados/services/materializacao.py
++++ b/app/chamados/services/materializacao.py
+@@ -975,1 +975,1 @@
+-        return {'estado': 'carimbada', 'detalhe': ''}
++        return {'estado': 'aplicada', 'detalhe': ''} [nao verificado]
+```
+
+## Conferências
+
+- `python3 -m py_compile` retornou 0 para os cinco arquivos Python nomeados no brief, com bytecode direcionado ao diretório temporário.
+- `git diff --check` retornou 0.
+- Os oito blocos acima passaram individualmente em `git apply --check --recount --unidiff-zero`.
+- O selo do modal mede consultas, com teto de 1238. A alteração lê somente chaves dos dicionários existentes. Delta estático de consultas igual a zero. Medição executada [nao verificado]. `app/chamados/tests/test_selo_teto_modal.py:81-97,155-163,187`, `app/templates/chamados/partials/modal_fio.html:480-487`.
+- RED, morte dos mutantes, renderização executada e suite [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/desenlace.py e explicador.py, testemunha=chamados/juizes.py::_decisao_materializacao_de_fato, RED=app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py, quem-mais-le=modal_fio.html, juizes novos=0, padrao=Single Source of Truth
 
 ## 19/12 21:21 · sessao b447efa191fd · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -1796,48 +1931,4 @@ Deve derrubar `test_RED_modal_pendente_de_outro_destino_anuncia_o_que_o_post_cob
 
 Certificação do RED, morte dos mutantes, teto de consultas e suíte inteira [nao verificado]. [nao verificado]
 
-## 19/12 20:49 · sessao fe507e3210b7 · - · - · origem=Ronald (tmux)
-
-**Selos que mudam**
-
-- `bin/tests/test_suite_rota_pista.sh:368-369` — pista3 cheia com estimativa de 2940 s, outra fora. Hoje VM. V4 pede na pista3 e conserva diagnóstico da estimativa.
-- `bin/tests/test_suite_rota_pista.sh:654-657` — ambas cheias, estimativas de 4140 s e 2040 s. Hoje VM. V4 pede na pista 2. Valores derivados das fixtures nas linhas 469-484,499-501 e de `bin/suite.sh:539-547`.
-- `bin/tests/test_suite_rota_pista.sh:591-597` — dupla recusa continua fazendo dois pedidos e uma ida à VM. A asserção precisa exigir ambos os motivos.
-- `bin/tests/test_suite_pista_c16.sh:210-217,303` — pre-opus, pista3 sem medida, outra fora. V4 exige aceite na pista3.
-- `bin/tests/test_suite_pista_c16.sh:224-229,304` — pre-opus, estimativa de 1800,5 s. V4 exige aceite na pista3. A prova de limite exato no pouso, linhas 230-233, permanece.
-- `bin/tests/test_suite_pista_c16.sh:351-354` — preservar rejeição da amostra ambígua e exigir aceite comum mesmo sem medida. O mutante de truncamento das linhas 365-366 deve ser morto pelo pouso com 1800,5 s.
-- `bin/tests/test_suite_rota_pista.sh:824-839` — âncoras literais de escolha e segunda tentativa dependem da implementação. As provas existentes são de pouso/ACORDA e permanecem.
-
-**Cobertura preservada**
-
-- Pouso V/V → pista3, linhas 635-645. Pouso medida/medida → menor estimativa, linhas 658-659. Pouso medida/vaga → vaga, linhas 661-663. Comum V/V → pista3, linhas 647-651. (`bin/tests/test_suite_rota_pista.sh`)
-- ACORDA medida/vaga → pista2 com `flock`, linhas 675-688. ACORDA duas acima do limite → rc71 sem pedido nem VM, pelos motivos pouso e pre-opus, linhas 692-713. (`bin/tests/test_suite_rota_pista.sh`)
-- Pouso fora/vaga, ambas fora, recusa sem ID, infra após aceite e vermelho real preservados em `bin/tests/test_suite_rota_pista.sh:544-590,599-630`.
-- Pouso sem medida, estado ilegível, ping inválido, fila acima do limite, sem ID → rc71 e zero VM. `bin/tests/test_suite_pouso_na_pista.sh:615-630,678-695`.
-- ACORDA sem ID → rc71, zero VM. `bin/tests/test_acorda.sh:480-492`.
-- Volta com SSH indisponível → VM. `bin/tests/test_suite_impacto.py:1073-1093`.
-
-Não foi localizado outro selo de transbordo por saturação comum mediante busca em `bin/tests`. Os únicos casos `--espera` encontrados são validação e apresentação do argumento em `bin/tests/test_suite_motivo.sh:126,194-195` e trava em `bin/tests/test_trava_teste.sh:120,133`.
-
-**Mutantes necessários**, conforme o aval e os pontos atuais de decisão em `bin/suite.sh:496-547,589-606,637-678`.
-
-| Mutante | Caso que mata |
-|---|---|
-| Reintroduzir limite ou exigir estimativa no comum | Única pista viva cheia acima do limite ou sem medida, nos dois hosts |
-| Escolher estimativa antes de vaga | Vaga versus cheia com estimativa zero |
-| Inverter precedência de pista3 | V/V |
-| Escolher ocupação quando ambas têm medida | Menor estimativa com maior ocupação |
-| Ignorar ocupação quando uma não tem medida | M/S, S/M e S/S com ocupações diferentes |
-| Favorecer pista2 no empate | M/M com estimativas iguais e M/S ou S/S com ocupações iguais |
-| Tratar resposta ilegível como viva | I/F, I/M e espelhos |
-| Validar data somente após estimativa | Data inválida com vaga, sem medida e com amostra válida |
-| Conservar limite na segunda tentativa | Primeira recusa, segunda cheia com estimativa acima do limite ou sem medida |
-| Tentar outra pista fora | Recusa seguida de fora, ilegível ou data inválida |
-| Descartar primeiro motivo | Dupla recusa com motivos distintos |
-| Coletar no host antigo | Segunda tentativa com ID válido, inclusive rc255 |
-| Reusar sondagem antiga | Outra pista muda de disponibilidade entre pedidos |
-| Aplicar regra comum ao pouso/ACORDA | Selos preservados de ambas acima do limite | [nao verificado]
-
-Os mutantes existentes de ID/rc SSH, host, repetição do vermelho e queda após aceite permanecem em `bin/tests/test_suite_rota_pista.sh:753-756,806-809,830-858` e `bin/tests/test_suite_pista_c16.sh:341-350,388-405`. Nenhum selo foi executado, conforme a restrição de somente leitura.
-
-_5267 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5268 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
