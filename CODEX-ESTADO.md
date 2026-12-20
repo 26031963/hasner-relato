@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 21:56** · publicado em **19/12/2026 21:56** (UTC-3)
+> Ultima resposta processada: **19/12/2026 21:58** · publicado em **19/12/2026 21:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 21:58 · sessao d4d5166b15f2 · PISTA-PESO · construtor · origem=Code
+
+RESUMO: verde 1 | proximo: Code conferir selo e mutante | onde: bin/tests/test_pista_admissao.sh:667
+
+- **D1:** aplicado `rm -rf "${W:?}"`. O diff contém exclusivamente essa alteração. [nao verificado]
+- **D2:** selo `bin/tests/test_rm_com_guarda.sh` intocado.
+- **D3:** `caso16` grava `RODA_ANTIGA` na linha 692 e compara a cópia com a própria constante na linha 753. A comparação com os arquivos reais, na linha 732, ocorre após instalar a geração nova. Nenhuma comparação por hash encontrada.
+- Pela leitura, nenhuma outra violação da guarda nos três arquivos. A remoção em `bin/pista_roda.sh:67-68` usa argumentos Python. A linha 684 do selo já possui `${id:?}`.
+
+**Validação:** `bash -n` passou nos quatro arquivos e no corpo de `RODA_ANTIGA` (linhas 615–686). [nao verificado]
+
+**RED-CERTO:** o mutante consiste em restaurar `"$W"` na linha 667. O varredor existente deve acusá-lo conforme `bin/tests/test_rm_com_guarda.sh:42-59`. Execução do selo e do mutante [nao verificado].
+
+Juízes novos: 0.
 
 ## 19/12 21:56 · sessao 4ab1f2559de0 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
 
@@ -2113,97 +2128,4 @@ Cada linha da matriz seguinte é executável nas três rotas com os seguintes gr
 
 [truncado em 20000 de 39091 caracteres]
 
-## 19/12 20:50 · sessao 64710b6026c5 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar SEM-TRANSBORDO-VM-V4-1912-2045 e abrir a fatia pelo rito da petrea | onde: bin/suite.sh:496-654
-
-## DIVERGENCIA
-
-**Nenhuma.** A mudança de rota está delimitada, preserva as rotas protegidas e é compatível com a escolha autorizada em `app/docs/PROMPTS.md:3426` e com a obra PISTA-PESO (`app/docs/CORTES.md:801`, x_2).
-
-## NOTAS
-
-### 1. Conferência do x_1
-
-| Item | Resultado |
-|---|---|
-| Lei respondida e versão substituída | Conferem com x_5, RELATO:2. |
-| Conferência prévia verde às 20:38 | Consta expressamente em x_5, RELATO:2. | [nao verificado]
-| Sítio da cura | Correto. `bin/suite.sh:594-606`. |
-| Fatia da PISTA-PESO | Correta. `app/docs/BACKLOG.md:2919`. |
-| Dois selos nomeados | Corretos. `bin/tests/test_suite_rota_pista.sh:368-369,654-657` e `bin/tests/test_suite_pista_c16.sh:210-233`. |
-| PECA-E-PISTA preservada | Expressamente preservada em x_2, conforme `app/docs/PROMPTS.md:3906` e `app/docs/CORTES.md:870`. |
-
-As quatro omissões são pertinentes ao recorte da conferência.
-
-- SMOKE-PRAZO-CURTO-DEMAIS trata do prazo de nascimento de processo Chromium, já pousado. `app/docs/BACKLOG.md:2972`.
-- V3-RETOMA e V3-RETOMA-PERIODOS-DA-CELULA tratam do transbordo de HE e períodos. `app/docs/BACKLOG.md:1122-1123`.
-- ESCREVER-CORTA-PAUTA-EM-SILENCIO trata do truncamento de texto de pauta. `app/docs/BACKLOG.md:1837`.
-
-### 2. Fatos do x_2 contra o código
-
-| Afirmação | Prova |
-|---|---|
-| Fila cheia pode desviar para a VM | `bin/suite.sh:547,594-606` |
-| Fila sem medida também desvia | `bin/suite.sh:539,596-606` |
-| Data inconversível pode contar como vaga | `bin/suite.sh:509-516` |
-| Data inconversível pode resultar em fila sem medida | `bin/suite.sh:539-541` |
-| Pedido sem ID tenta outra pista elegível | `bin/suite.sh:637-654,664-678` |
-| Erro de transporte após aceite, na rota comum, retorna 71 | `bin/suite.sh:399-410,735-770` |
-| REGUA_DB e cópias incompatíveis seguem pela VM nas rotas comuns | `bin/suite.sh:554-587` |
-| Régua e pre-push usam diretamente a trava | `bin/regua.sh:165`, `bin/pre-push.sh:142` |
-
-Os fatos conferem, com duas precisões para o construtor.
-
-- O teto atual de 1800 s é reduzido quando `--espera` for menor. Essa redução continua valendo para pouso e ACORDA. `bin/suite.sh:589-593`, x_2, FICA COMO ESTA.
-- O pouso protegido é a inteira certificável. O recorte com motivo de pouso tem encaminhamento próprio à VM e deve conservar esse comportamento. `bin/suite.sh:813-825`, `bin/tests/test_suite_rota_pista.sh:354-359`.
-
-### 3. Leis e cortes vivos
-
-- **ROTA-PISTA-PRIMEIRO e DESENHO-SEIS.** A decisão anterior admite expressamente esperar quando ambas estão cheias. A V4 escolhe essa alternativa e preserva a prioridade da vaga. `app/docs/PROMPTS.md:3425-3426,3435`.
-- **TRES-B e CINCO.** Permanecem a certificação pela própria cópia, a proteção do pouso e o vermelho real sem repetição, inclusive Chromium. `app/docs/PROMPTS.md:3453,3462`, `bin/suite.sh:799-818`.
-- **PISTA-PESO.** A admissão por peso e o parallel da certificação continuam sujeitos ao corte original. O pouso B de estimativa por peso está previsto no BACKLOG. `app/docs/CORTES.md:801`, `app/docs/BACKLOG.md:2919`, x_2.
-- **PECA-E-PISTA.** Continuam valendo as retenções anteriores ao despacho e o cancelamento de volta superada. `app/docs/PROMPTS.md:3906`, `app/docs/BACKLOG.md:3389`, x_2.
-- **L-074 e L-117.** Preservadas a trava por banco e a autoridade do corte literal do Ronald. `app/docs/LEIS.md:103,140`, x_1 e x_2.
-- **ORDEM-VIVA.** A PISTA-PESO tem precedência quando possuir passo andável. `app/docs/CORTES.md:829-830`.
-
-### 4. Cobertura da ESCOLHA
-
-Matriz derivada dos seis itens da ESCOLHA de x_2. Ilegível inclui data de job rodando inconversível.
-
-| Pista3 ↓ / Pista 2 → | Fora | Ilegível | Vaga | Cheia medida | Cheia sem medida |
-|---|---|---|---|---|---|
-| Fora | VM | VM | 2 | 2 | 2 |
-| Ilegível | VM | VM | 2 | 2 | 2 |
-| Vaga | 3 | 3 | 3 | 3 | 3 |
-| Cheia medida | 3 | 3 | 2 | Menor estimativa | Menor ocupação |
-| Cheia sem medida | 3 | 3 | 2 | Menor ocupação | Menor ocupação |
-
-Ocupação é rodando + fila. Empates favorecem pista3. As 25 combinações têm decisão única pela ordem expressa dos itens 1–6 de x_2.
-
-### 5. SEGUNDA TENTATIVA
-
-| Primeiro pedido | Outra pista | Decisão |
-|---|---|---|
-| ID válido | Qualquer estado | Coletar no host do aceite |
-| Sem ID válido | Fora ou ilegível | VM, com os motivos |
-| Sem ID válido | Viva, em qualquer dos três estados | Pedir na outra |
-| Segundo pedido com ID válido | — | Coletar na segunda |
-| Segundo pedido sem ID válido | — | VM, com ambas as recusas |
-
-Fundamento em x_2, SEGUNDA TENTATIVA e CONTRATO, e `bin/suite.sh:637-678`. Continua valendo a definição de aceite por ID válido, inclusive quando o SSH devolve rc diferente de zero (`bin/suite.sh:670-678`).
-
-**Nenhuma combinação fica sem decisão ou com duas decisões.** (x_2, ESCOLHA e SEGUNDA TENTATIVA).
-
-### 6. Obrigações da fatia e limites da prova
-
-- Registrar o contrato de cinco linhas no RELATO antes da construção. `app/docs/PISTA.md:174-179`. Seu registro efetivo está [nao verificado].
-- Preservar os casos protegidos, inclusive nas reancoragens dos mutantes. `bin/tests/test_suite_rota_pista.sh:692-713,824-839`, `bin/tests/test_suite_pouso_na_pista.sh:680-695`.
-- Cumprir mão única, opus final completo e APROVA-DIFF pela alteração da skill. `CLAUDE.md:293-305`.
-- A sonda mostra 413 linhas ROTA, 356 PISTA, 57 VM, 52 esperadores da trava e uma pista com dois jobs rodando e cinco na fila (x_4). A distribuição das 57 rotas por causa, o estado simultâneo das duas pistas e a base discriminada das duas horas estão [nao verificado].
-- O primeiro efeito real continua obrigatório para fechar a fatia. `.claude/skills/raias-e-pouso/SKILL.md:67-72`.
-- Os laudos originais da V2 e da V3, a identidade byte a byte do texto referenciado pelo x_1 e a confirmação independente do HEAD da cópia estão [nao verificado]. O hash declarado no vivo confere com o solicitado (x_5, cabeçalho).
-
-Nenhum desses pontos comprova divergência do aval.
-
-_5271 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5272 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
