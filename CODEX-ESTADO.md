@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 01:51** · publicado em **20/12/2026 01:51** (UTC-3)
+> Ultima resposta processada: **20/12/2026 01:53** · publicado em **20/12/2026 01:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 01:53 · sessao 00fc5105f077 · - · - · origem=Ronald (tmux)
+
+**A prova de código confirma a alteração de quais linhas podem ser escritas ou excluídas, dentro de janelas já alcançadas antes do diff.**
+
+- O cron inclui sempre a corrente e inclui a anterior enquanto não trancada. A porta utiliza `update_or_create`, renova `avaliada_em` e exclui os dias ausentes do resultado. O pós-vínculo também chama essa porta, inclusive para hoje. `app/escala/services/furos_diarios.py:67-108`, `app/ponto/portas/celula.py:1877-1905`, `app/colaboradores/services/pos_vinculo.py:86-95`.
+- Entrega e tranca são predicados independentes. `app/folha/export.py:668-705`, `app/ponto/services/fechamento.py:1844-1851`.
+- Em 21/12/2026, para corte 21, a competência 21/11–20/12 vira anterior. Seu estado futuro de entrega/tranca permanece [nao verificado]. `app/ponto/janelas.py:22-45,72-84`.
+- FuroDiario é agregado de acompanhamento. O cálculo financeiro recebe célula e batidas, o TXT recebe fechamento e classificação. `app/escala/models.py:2040-2053`, `app/ponto/services/fechamento.py:961-993`, `app/folha/views.py:203-210`, `app/folha/export.py:824-855,1096-1101`, `app/config/crons.py:1743-1751`.
+- Há consequências operacionais possíveis no ranking, pendências, auditoria e abertura/fechamento de pautas de deslogados. `app/escala/services/furos_diarios.py:122-177,246-314`, `app/relatorios/views_pend.py:23-31`, `app/chamados/management/commands/auditar_invariantes_chamados.py:1410-1430`, `app/ponto/services/deslogados.py:92-186`, `app/ponto/services/pautas_dos_deslogados.py:59-89`. Consequências efetivas em produção [nao verificado].
+- Os novos testes exercitam competência corrente. O teste anterior de seleção por tranca usa universo vazio. A preservação do estoque diante de TXT vigente permanece [nao verificado]. `app/escala/tests/test_furos_diarios_vinculo_do_dia.py:25-41,91-119`, `app/escala/tests/test_apurar_janela_anterior.py:12-26`.
 
 ## 20/12 01:51 · sessao 468daa758cab · VINCULO-DE-HOJE-FORA-DO-CENSO · sonda · origem=Code
 
@@ -1650,31 +1661,4 @@ Nenhum bloqueio demonstrado pelos contraexemplos acima. Incidência em produçã
 
 
 
-## 20/12 00:54 · sessao 901797dc6538 · O38 · construtor · origem=Code
-
-RESUMO: achado 4 | proximo: Code executar RED-CERTO e inteira | onde: app/chamados/tests/test_validar_diz_o_desfecho.py:163
-
-**Entrega:** [r.md](/tmp/tmp.GqZ7s7tPvN/r.md) · [Diff completo da cura](/tmp/tmp.GqZ7s7tPvN/cura.patch)
-
-- **D1:** completado o dublê de batida conforme o contrato do escritor, que sempre devolve `tipo` e `timestamp` quando retorna uma batida. (`app/ponto/registro_batida.py:185-230`, `app/chamados/tests/test_bug_par_sem_banco.py:227`)
-- **D2:** a reprodução isolada revelou um `ImportError` no ambiente simulado e, após suprir essa dependência, o `AttributeError` de `tipo`. Ambos corrigidos na fixture. A guarda continuou barrando setembro antes da batida. (`app/chamados/tests/test_e4_backfill_porta_c3.py:459`, `:555`, `:742`)
-- **D3:** a guarda identificada foi a disputa fechada. A regra C7 já existia antes da dz1. A âncora agora nasce em disputa própria. (`app/chamados/services/disputa_emissao.py:1930`, `app/chamados/models.py:2137`, `app/chamados/tests/test_validar_diz_o_desfecho.py:174`)
-- **D4:** o modal agora apresenta a proposta mesmo sem disputa, conservando a permissão e o formulário existentes. (`app/templates/chamados/partials/modal_fio.html:125`)
-- **D5–D6:** censo registrado no relatório. Asserções originais preservadas e duas verificações acrescentadas. (`app/chamados/tests/test_validar_diz_o_desfecho.py:175`, `:262`)
-
-**Mutante M7**, que restaura a dependência indevida da disputa. O RED correspondente é `test_RED_modal_aplica_declaracao_pela_porta_do_detalhe`, em `app/chamados/tests/test_validar_diz_o_desfecho.py:260`.
-
-```diff
-diff --git a/app/templates/chamados/partials/modal_fio.html b/app/templates/chamados/partials/modal_fio.html
---- a/app/templates/chamados/partials/modal_fio.html
-+++ b/app/templates/chamados/partials/modal_fio.html
-@@ -125 +125 @@
--  {% if chamado.propostas_texto and pode_agir_map|get_dict:chamado.pk %}
-+  {% if chamado.disputa_obj and chamado.propostas_texto and pode_agir_map|get_dict:chamado.pk %}
-```
-
-`py_compile` e `git diff --check` retornaram rc 0. M1–M6 aplicam na base e na árvore da cura. M7 também aplica na árvore da cura. Os respectivos sítios estão no [relatório](/tmp/tmp.GqZ7s7tPvN/r.md).
-
-Suíte, REDs completos e morte dos mutantes **[nao verificado]**. [nao verificado]
-
-_5345 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5346 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
