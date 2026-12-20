@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 01:21** · publicado em **20/12/2026 01:21** (UTC-3)
+> Ultima resposta processada: **20/12/2026 01:29** · publicado em **20/12/2026 01:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 01:29 · sessao 8fc41a444958 · ENTRADA-DE-OBRA-1112-1620 · leitura · origem=Code
+
+RESUMO: verde | proximo: inserir as duas frases pelo rito da petrea e atualizar as referencias | onde: CLAUDE.md:254 [nao verificado]
+
+### 1. Compatibilidade com a lei viva
+
+**Compatível, com uma ressalva de interpretação.**
+
+- A pergunta (2) mantém o limiar de 10 colaboradores e o destino dos casos abaixo dele. A estratificação qualifica a medição. `CLAUDE.md:247-249`, `x_1_aval_estratifica.txt:1`.
+- O LACO já exige medição pela função real. O novo corte reforça essa exigência, conforme também determina a LEI-AKITA 8. `CLAUDE.md:240-243`, `CLAUDE.md:29-30`.
+- A MENOS-E-MAIS continua aplicável. A estratificação serve à decisão de escopo e destino por causa. `CLAUDE.md:175-180`, `app/docs/LEIS.md:124`.
+- A ressalva é preservar a certificação do cálculo pela bateria de casos e pelas propriedades fixas. Usar a estratificação como certificação colidiria com a LEI-AKITA 13, a L-110 e a L-114. `CLAUDE.md:39-45`, `app/docs/LEIS.md:138`, `app/docs/LEIS.md:159`.
+- A origem literal do corte satisfaz a L-117. `app/docs/LEIS.md:140`, `x_1_aval_estratifica.txt:1`.
+
+A diferença de unidades já existe na cópia: colaboradores e dias na abertura, colaboradores e minutos por competência no LACO. O item (1) preserva ambas as medidas. `CLAUDE.md:247`, `CLAUDE.md:241-242`, `x_1_aval_estratifica.txt:1`.
+
+### 2. Alcance dos avais posteriores
+
+**Os dois avais decidiram o encerramento daquela obra.** O primeiro restringiu a investigação aos 17 FN das competências 10 e 12. O segundo destinou os 17 resíduos à lista e encerrou a obra. A regra geral do item (1) permanece vigente. `x_4_avais_posteriores.txt:1-2`, `x_1_aval_estratifica.txt:1`.
+
+### 3. Frase exata proposta
+
+> FOLHA-ESTRATIFICA (corte Ronald FOLHA-ESTRATIFICA-1712-1845). Em toda abertura, LACO e BO, QUANTO AFETA se responde por estratificacao, com afetados pelo rotulo do juiz real e filtro so por atributo de causa (nunca id de colab), testado no universo inteiro da comp ate falso positivo e falso negativo zerados e conferido na comp anterior sem ajuste.
+
+Fonte — `x_1_aval_estratifica.txt:1`.
+
+Inserir depois do trecho literal **“entrada como obra independente.”**, ao final da ENTRADA-DE-OBRA. `CLAUDE.md:254`.
+
+### 4. Frase do CASO-DE-ORIGEM
+
+**Cabe integralmente, sem ajuste.** O ponto de inserção continua sendo depois de:
+
+> novo por DIFF contra o velho e PROIBIDO, e amostra nao e prova. **L-110**.
+
+`CLAUDE.md:45`, `x_3_laudo_caso_de_origem.md:41-43`.
+
+A ampliação do LACO por CLASSE continua dentro do item (c). A sonda do caso de origem antecede a medição de impacto e a decisão. `CLAUDE.md:212-243`, `x_2_aval_caso_de_origem.txt:1`.
+
+### 5. Filtro que não consegue zerar
+
+**Lacuna.** O aval exige FP e FN zerados, mas não estabelece o procedimento geral quando isso é inalcançável. Os avais posteriores resolvem somente os resíduos daquela obra. `x_1_aval_estratifica.txt:1`, `x_4_avais_posteriores.txt:1-2`.
+
+### 6. Referências do selo
+
+Para as duas frases acima, entram estas três linhas em `bin/tests/claude_md_regras.ref`, em ordem lexicográfica:
+
+```text
+CASO-DE-ORIGEM
+FOLHA-ESTRATIFICA
+FOLHA-ESTRATIFICA-1712-1845
+```
+
+Conferido pelo extrator literal de `bin/tests/test_claude_md_regras_preservadas.sh:54-56`:
+
+```bash
+_regras() {
+  "$G" -oE '\bL-[0-9]{3}\b|\b[A-Z][A-Z0-9]*(-[A-Z0-9]+)+\b' "$1" | LC_ALL=C sort -u
+}
+```
+
+O mesmo commit deve atualizar `claude_md_linhas.ref`, conforme `bin/tests/test_claude_md_regras_preservadas.sh:116-124`.
+
+Resultado dos selos completos e hash Git da cópia [nao verificado].
 
 ## 20/12 01:21 · sessao f3215550911b · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
@@ -1506,34 +1570,4 @@ diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito
 
 Certificação comportamental pendente do Code e do opus verificador [nao verificado].
 
-## 20/12 00:09 · sessao 414fcdf5fbd2 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code conferir RED, mutantes e suite | onde: app/ponto/janelas.py:87
-
-**Construído.**
-
-- D1. `dias_da_competencia` devolve a tupla original, consumida por `competencia_fechada` (`app/ponto/janelas.py:87–105`).
-- D2. A guarda da folga consome essa função (`app/ponto/services/veredito_celula.py:373`).
-- D3. Os dois registros acompanham a extração. Pela leitura do detector, permanece 47 (`app/core/tests/test_medida_turno_do_par.py:131,213,271`; `app/ponto/tests/test_contract_no_batida_date.py:258`).
-- D4. Testes de competência civil preservados integralmente (`app/ponto/tests/test_folga_trabalhada_resolve.py:262,272`).
-
-**Prova:** cinco arquivos passaram pelo `py_compile`, executado via `runpy` com gravação de bytecode interceptada. Suite e RED em execução [nao verificado]. [nao verificado]
-
-**Mutante M1**, conferido com `git apply --check --recount --unidiff-zero`:
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -373 +373 @@
--    dias_envolvidos = sorted({dia for b in batidas for dia in dias_da_competencia(b.timestamp, data)})
-+    dias_envolvidos = [data]
-```
-
-RED esperado nos dois testes de competência civil, pois M1 omite o dia da saída (`app/ponto/tests/test_folga_trabalhada_resolve.py:262,272`).
-
-M2–M5 conservam as âncoras de vínculo, mapa de dias, ordem das travas e oferta da tela (`app/ponto/services/veredito_celula.py:384,398,424,430`; `app/colaboradores/services/calendario.py:797`). Aplicabilidade dos patches literais da volta 3 [nao verificado].
-
-LEI-AKITA: origem=app/ponto/janelas.py::competencia_fechada, testemunha=dias_da_competencia, RED=core.tests.test_medida_turno_do_par e ponto.tests.test_contract_no_batida_date, quem-mais-le=app/chamados/services/materializacao.py:928, app/ponto/registro_batida.py:208, app/ponto/services/flip_batida.py:48, app/ponto/services/veredito_celula.py:381, juizes novos=0, padrao=Single Source of Truth.
-
-_5337 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5338 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
