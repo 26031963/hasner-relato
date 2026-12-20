@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 08:29:40.** Transcript: `3d3772c0-7252-4b24-a0c4-6fe54be280b9.jsonl` (1.2 MB). Acoes na janela: **30**.
+**Medido em 20/12/2026 08:35:13.** Transcript: `3d3772c0-7252-4b24-a0c4-6fe54be280b9.jsonl` (1.3 MB). Acoes na janela: **31**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 08:35:08 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py 2>/dev/null \| tee /tmp/claude-1001/s/547305374341/scratchpad/rc.txt; grep -E '^RC SEM (COLHER\|PROXIMA)' /tmp/claude-1001/s/547305374341/scratchpad/rc.txt \| while read -r _ _ _ o f _; do d=logs/$o/$(dirname $f); echo "== $o $f: $(cat logs/$o/$f)"; head -1 $d/r.md 2>/dev/null \| cut -c1-600; head -1 logs/$o/PROXIMO.md \| cut -c1-500; ...` |
 | 08:28:31 | Bash | Gera o handoff da sessao | `bin/handoff_sessao.sh 2>&1 \| tail -5` |
 | 08:28:21 | Bash | Espera unica pelo proximo resultado parado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 08:28:19 | Bash |  | `cd /home/ronald/saas-hasner; O=$PWD/logs/PIRAMIDE-DOS-JUIZES; A=$O/verif_p3b python3 - $O <<'EOF' \|\| exit 1 import os,re,sys O=sys.argv[1]; q=open(O+'/verif_p3b/q.md').read() cab=q[:q.index('\n1. ')]; resto=q[q.index('\n1. ')+1:] fim=resto[resto.index('Cada achado:'):]; itens=dict((int(m[1]),m[0].strip()) for m in re.finditer(r'^(\d+)\. .*$',resto,re.M)) assert sorted(itens)==list(range(1,13)),s ...` |
