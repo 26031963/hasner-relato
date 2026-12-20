@@ -1,6 +1,6 @@
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto depois do 0 em perguntas de lei); leitores e escritores em logs/VINCULO-DE-HOJE-FORA-DO-CENSO/construtor_pr2/brief.md
 
-AVISO: CLEAR devido desde 03:18
+AVISO: CLEAR devido desde 03:23
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (03:16) -- (20/12 03:15) PRONTO PARA CLEAR; marco: comboio cb2 no ar (f14753762, 03:14); jobs vivos todos destacados, com rc em arquivo. Proximo: (1) ROTULO-APLICADA construtor_ap3 pronto = commit, recorte M1 a M11, volta e verif_ap3; (2) VINCULO verif_pr2 verde = inteira, opus final e pouso; (3) inteira_cb3 verde = pouso da rc3, mao dupla; (4) inteira_a10b verde = opus final com digest novo; (5) sondas_run da SOBRAS e sonda_run da RAIZ = decidir pela ENTRADA-DE-OBRA; (6) vaga 2 de construtor livre
 PAREI: censo-FOLGA-TRABALHADA-RESOLVE | RESPONDIDA por censo fechado (00:10) -- brief da ft5 aceito pelo portao e construtor entregue
 
@@ -996,6 +996,14 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 03:22 colhido A4-PUSH-FILA-DO-VERIF-PB2 entrada/r.rc (03:21 rc=0): confirmado no codigo, o reenvio pela API reabre a ausencia rejeitada e nao reabre o chamado do DP; alcance nao medido, entao mede antes de decidir
 - 03:22 DESPACHO A4-PUSH-FILA-DO-VERIF-PB2: sonda_run (reabertas pelo colaborador x chamado do DP) -> sombra, so leitura, na vez da trava
 - 03:22 DESPACHO APP-MENSAGENS: entrada_msg2 (ENTRADA-DE-OBRA da MSG-2, so leitura; o corte APP-AVISOS-E-CHAMADOS e so registro) -> Codex
+- 03:23 colhido COMPETENCIA-PAGA-UM-JUIZ verif_k3/r.rc (03:21 rc=3): nao e reprovacao, a espera da volta_k3 venceu com o recorte_k1 ainda rodando; 23 mutantes mortos e controle verde, falta o M8; verif_k3 rearmado para abrir quando o recorte fechar
+- 03:23 colhido ATA-X-TURNO-PAUSA entrada/r.rc (03:21 rc=0): o caminho do defeito existe no codigo de hoje (escala/utils.py:595, a guarda tira uma perna do par ja reconhecido); os 122 dias e 40 colabs sao de 27/10, entao mede de novo
+- 03:23 DESPACHO ATA-X-TURNO-PAUSA: sonda_run (ata gravada x grade de hoje, por competencia) -> sombra, so leitura, na vez da trava
+- 03:24 colhido REABRIR-QUESTIONARIO-DESTRUTIVO volta_rq3/r.rc (03:23 rc=0): verde, 20959 testes, 0 vermelhos, ruff 0; recorte_rq3 com controle verde e M1 morto, o resto na fila da pista; a juncao mi3 da P14 parte sozinha
+- 03:25 colhido COMPETENCIA-PAGA-UM-JUIZ recorte_k1/r.rc (03:25 rc=0): controle verde e os 24 mutantes mortos; verif_k3 em voo sobre a k3, com a volta_k3 verde
+- 03:25 superado COMPETENCIA-PAGA-UM-JUIZ verif_k1/r.rc (03:25 rc=3): nao abriu porque a volta_k1 tinha 2 vermelhos de declaracao, curados na k3; quem verifica e o verif_k3
+- 03:26 colhido APP-MENSAGENS entrada_msg2/r.rc (03:26 rc=0): MSG-2 nao abre; depende da MSG-1, que vem depois de E4C D05 e RAIZ F1, e nao ha aval posterior ao corte que mandou so registrar (CORTES.md:811-816)
+- 03:26 PUXA APP-MENSAGENS -> MSG-1 -> E4C D05 e RAIZ F1: a MSG-2 usa a porta unica que a MSG-1 cria
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
