@@ -1,7 +1,86 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 20:01** · publicado em **20/12/2026 20:02** (UTC-3)
+> Ultima resposta processada: **20/12/2026 20:05** · publicado em **20/12/2026 20:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 20:05 · sessao a8a98f60cd47 · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado | proximo: abrir HJ-068 na raia wt-ui | onde: app/chamados/services/fio.py:448
+
+## (1) JÁ FAZ?
+
+**Parcialmente.**
+
+- **Fio somente com acionáveis: não.** O montador carrega todos os chamados do colaborador e o template percorre a lista inteira. `app/chamados/services/fio.py:464-472`, `app/templates/chamados/partials/modal_fio.html:69`
+- **Histórico explícito: não.** As disputas encerradas continuam dentro dos cartões do mesmo fio. `app/templates/chamados/partials/modal_fio.html:417-457`
+- **Contador: sim, na renderização completa.** Já conta pelo juiz `qs_na_fila`. Na renderização parcial, o contexto omite os contadores. `app/chamados/views.py:938-940,983-985`, `app/chamados/services/fio.py:721-742`
+
+O juiz existente do acionável é `qs_na_fila`, que seleciona `COBRANCA` (aberto e em análise) e exclui o silêncio vigente. O contador completo já o lê. O fio ainda carrega o acervo integral, infringindo a LEI-AKITA 2. `app/chamados/services/painel.py:158-190`, `app/chamados/catalogo/motor.py:24-31`, `CLAUDE.md:14-16`
+
+Há também uma divergência entre a pertença à fila e a partição por verbos. A própria composição das portas estabelece `qs_na_fila` como autoridade da pertença. `app/chamados/juizes.py:1813-1819,1839-1848`
+
+## (2) QUANTO AFETA?
+
+Consolidação das três partes de x_1 e x_2, com **997/997 colaboradores cobertos**.
+
+| Medida | Colabs | Colab-dias | Colab-dias exportados |
+|---|---:|---:|---:|
+| `2.3_lista` — divergência da lista | 993 | 23.030 | 9.420 |
+| `2.3_acionaveis` — acionáveis ausentes do fio | 0 | 0 | 0 |
+| `2.2` — encerrados no fio | 871 | 22.304 | 9.286 |
+| `2.3_parcial` — exposição potencial à perda do contador | 562 | 4.848 | 803 |
+| `divergencia_juizes` | 14 | 14 | 7 |
+
+Fonte da classificação — `app/chamados/services/fio.py:464-472`, `app/chamados/services/painel.py:188-190`, `app/chamados/services/verbos.py:30-62`, `app/folha/export.py:668-706`.
+
+Como `2.3_acionaveis = 0` nas três partes, os **993 colaboradores e 23.030 colab-dias excedentes** de `2.3_lista` correspondem ao universo não acionável pelo juiz da fila. O resultado coincide com `2.1`. Medida x_1/x_2.
+
+Dos excedentes, **40,9% dos colab-dias** pertencem a competências exportadas.
+
+| Competência exportada | Colabs | Colab-dias |
+|---|---:|---:|
+| 06/2026 | 27 | 283 |
+| 07/2026 | 157 | 960 |
+| 08/2026 | 423 | 4.281 |
+| 09/2026 | 515 | 3.896 |
+
+Medida x_1/x_2, `2.3_lista`. O total de colaboradores distintos entre competências exportadas é [nao verificado].
+
+**Dinheiro errado exportado: não demonstrado.** A sonda verifica a existência de TXT vigente na competência do fato. Ela não compara valores de rubricas, devido e pago. Prejuízo financeiro [nao verificado]. `app/chamados/juizes.py:177-237`, `app/ponto/janelas.py:72-75`, `app/folha/export.py:668-706`
+
+A medida também identifica 4.057 chamados excedentes sem dia do fato, cuja competência é [nao verificado]. Medida `2.3_lista`, x_1/x_2.
+
+## (3) CABE NA ORIGEM?
+
+**Sim. Basta corrigir a composição do leitor existente.**
+
+Ler `qs_na_fila` uma vez, derivar dela a lista operacional, o contador e a âncora da próxima ação. Preservar o acervo em Histórico explícito. O juiz dos encerrados também existe, em `ENCERRADOS`. `app/chamados/services/painel.py:188-190`, `app/chamados/services/fio.py:683-694`, `app/chamados/catalogo/motor.py:30`
+
+Um aviso sozinho deixaria a divergência entre lista e contador. A cura realiza a L-002. `app/docs/LEIS.md:60`
+
+## (5)/(6) APETITE
+
+**Estimativa de teto pequeno:** uma volta de construção e uma de verificação, quatro arquivos de produção e um de teste, estimativa [nao verificado]. [nao verificado]
+
+**ARQUIVOS**
+
+- `app/chamados/services/fio.py:697` — contexto comum e partição pelo juiz.
+- `app/chamados/views.py:920` — renderização completa consumindo a mesma composição.
+- `app/templates/chamados/partials/modal_fio.html:15,69` — contador, acionáveis e Histórico.
+- `app/templates/chamados/painel_gestao.html:562-570` — preservar a abertura e navegação para cartões históricos.
+- `app/chamados/tests/test_fio_contador_ativos_pela_fila.py:43-65` — ampliar o teste existente para igualdade entre lista e contador, inclusive após renderização parcial.
+
+A navegação e o HTMX já existem no template do painel, permitindo estimar zero alterações em `static/`. `app/templates/chamados/painel_gestao.html:556-576`
+
+Existe consulta ao Histórico e aos Arquivados no painel principal, mas ela não corrige a composição do fio lateral. `app/templates/chamados/painel_gestao.html:153-163,433-444`
+
+O literal do corte ENTRADA-COM-APETITE-V2-2012-1905 permanece [nao verificado] na cópia.
+
+## CONCLUSÃO — OBRA
+
+Passou nas três condições da ENTRADA-DE-OBRA: defeito existente, 993 colaboradores afetados e cura pequena na origem do leitor. Escopo exclusivo de tela, conforme HJ-068. `CLAUDE.md:233-238`, `app/docs/BACKLOG.md:3451`
+
+**DECIDIDO PELA LEI PARADA 3 (ENTRADA-DE-OBRA) + L-002: OBRA | contestavel**
 
 ## 20/12 20:01 · sessao e4844b22076d · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
 
@@ -1753,79 +1832,4 @@ INTERVALO, ABONO, APP-MENSAGENS, A4, UI-PILULA, ROTULO e REABRIR aparecem com ca
 
 A cópia carece de `logs/`, excluído pelo `.gitignore:53-54`. A exaustividade da lista, os passos de 20/12 e a medida_c15 permanecem **[nao verificado]**.
 
-## 20/12 19:05 · sessao 0eea7a688bf7 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: confere | proximo: corrigir a referência da precedência e fechar a identificação da classe pela PARADA 5 | onde: app/docs/CORTES.md:830, CLAUDE.md:211.
-
-## 1. V3 contra a divergência de x_2
-
-**Curada no contrato.** A ordem de chegada passa a valer dentro da precedência escrita, respeitadas as dependências e a condição de passo andável. `app/docs/CORTES.md:638,830,834`.
-
-| Citação do V3 | Conferência |
-|---|---|
-| CORTES.md:821 | Precedência da 1005, substituída pela 1012. A referência vigente é `app/docs/CORTES.md:830`. |
-| PISTA-2-EM-USO item 2 | Confere. `app/docs/CORTES.md:638`. |
-| `flock -w` | Confere. `bin/trava_teste.sh:36`. |
-| `flock -n` | Confere. Pode ultrapassar um esperante. `bin/handoff_sessao.sh:270`. |
-
-Os tempos e as ultrapassagens das 18:18 constam de x_1. Sua confirmação independente permanece [nao verificado].
-
-## 2. Classe sem lista nova
-
-**Existe fonte escrita suficiente para extrair a precedência. Falta comprovar a identidade de todos os pedidos.**
-
-- Hoje a trava lê `ESTEIRA_QUEM` como rótulo do chamador, acompanhado do PID. `bin/trava_teste.sh:21-33`.
-- `CODEX_OBRA` identifica a obra no wrapper do Codex. `bin/codex_pergunta.sh:145-146`. Sua disponibilidade em todos os chamadores da trava permanece [nao verificado].
-- A suite transmite o rótulo genérico `suite` e o caminho da cópia, mas perde o `--motivo` na chamada interna. `bin/suite.sh:255,887-894`. O push tem rótulo próprio. `bin/pre-push.sh:142`.
-
-**Forma mínima de leitura, pela PARADA 5:**
-
-1. Obter a ordem vigente pelo juiz existente em `bin/hook_stop_fila1.py:247-287`, que lê `app/docs/BACKLOG.md:8`.
-2. Extrair a cláusula `PRECEDENCIA` do registro correspondente em `app/docs/CORTES.json:2971`, também reproduzida no `app/docs/BACKLOG.md:2024`.
-3. Ler espinha, pouso, push e lateral do item 2 em `app/docs/CORTES.json:1823`.
-4. Identificar a obra pelo contexto já disponível, aproveitando inclusive o leitor de nomes de cópias em `bin/disjuntor.py:3325-3350`.
-
-A raia INSTRUMENTO contém outras obras além das quatro prioritárias. Usá-la inteira como classe prioritária contrariaria a precedência. `app/docs/BACKLOG.md:9,2024`.
-
-A fonte é extraível por máquina, em texto dentro do JSON. A classificação inequívoca de todos os chamadores genéricos, especialmente pousos, dentro dos dois arquivos autorizados permanece [nao verificado].
-
-## 3. Leis vivas, escopo e pétrea
-
-Os **“não respondem” conferem**.
-
-| Referência | Fundamento |
-|---|---|
-| O182 | Exclusão mútua. `app/docs/BACKLOG.md:1637` |
-| ESMERIL-3B original, V2 e V3 | Contratos substituídos. `app/docs/PROMPTS.md:3925-3934` |
-| RUNNER-ORQUESTRADOR | Despacho e acionamento da sessão. `app/docs/CORTES.md:762-766` |
-| DIAL-CODEX-2 | Vagas do Codex. `app/docs/CORTES.md:798` |
-| ESTOQUE-PARADO e ACORDA-FATIA2 | Saldos destinados ao orquestrador. `app/docs/CORTES.md:795`, `app/docs/BACKLOG.md:2409` |
-| TRAVA-E-SITIO item 2 | Substituído. `app/docs/CORTES.md:638` |
-| ROTA-DA-PISTA-NO-SUITE | Roteamento registrado. `app/docs/BACKLOG.md:2680` |
-
-**Ressalva de lei viva.** O pouso inteiro certificável segue pela pista por corte posterior. O V3 deve ordenar os pedidos que chegam legitimamente à trava da VM, preservando esse roteamento. `app/docs/PROMPTS.md:3453`, `bin/suite.sh:813-827`.
-
-**PRONTO e PROIBIDO:** escopo plausível, com suficiência integral ainda [nao verificado].
-
-- Preservar `--espera`, default 3600, rc 75, rc do comando e exclusão mútua. `bin/trava_teste.sh:18-42`, `app/docs/LEIS.md:103`.
-- Preservar a posse herdada da trava pelos filhos. `bin/suite.sh:104-109`.
-- Manter `--quem` coerente com a fila e a condição de livre. `CLAUDE.md:143-145`.
-- Os selos existentes cobrem serialização, rc 75 e sondagem do handoff. Os quatro REDs do V3 ficam por provar. `bin/tests/test_trava_teste.sh:116-136`, `bin/tests/test_handoff_sessao.sh:194-216`.
-- Considerar as cópias antigas, que invocam a trava da própria árvore. `bin/suite.sh:888`.
-
-**Pétrea:** dos quatro arquivos, somente `bin/tests/test_handoff_sessao.sh` é pétreo, por nomear `hook_stop_fila1`. Codex constrói, opus final confere com APROVA-DIFF, em mão única. `bin/tests/test_handoff_sessao.sh:208-216`, `bin/codex_pergunta.sh:345-358`, `CLAUDE.md:297-303`.
-
-**Dona:** ESMERIL-DA-FABRICA, com pouso próprio de instrumento. `app/docs/BACKLOG.md:2985,3425,3428`, `app/docs/LEIS.md:133`.
-
-A ausência de sobreposição com `volta_a16c` permanece [nao verificado].
-
-## 4. Registro
-
-- **BACKLOG:** complemento ou fatia k/N na obra dona, `app/docs/BACKLOG.md:2985`. O encaixe é decisão do Code pela PARADA 5. `CLAUDE.md:211`.
-- **Corte:** registrar o V3 na fonte `app/docs/CORTES.json`, com `fatia` ESMERIL-DA-FABRICA, conforme o precedente de `app/docs/CORTES.json:2753-2758`.
-- **Escritor:** `bin/gerar_cortes.py:23-32,114-136` gera CORTES.md e a tabela SEUS CORTES do RELATO.
-- **PROMPTS:** registro do aval pela L-010. `app/docs/LEIS.md:68`.
-
-**Conclusão:** a divergência de precedência de x_2 está resolvida pelo V3. A comprovação do desenho da fila, da identificação dos pedidos e da disjunção com a16c pertence ao dossiê técnico antes da construção. `CLAUDE.md:211`.
-
-_5910 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5911 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
