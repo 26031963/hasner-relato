@@ -1300,6 +1300,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 10:43 colhido ESMERIL-DA-FABRICA verif_a16/r.rc (10:43 rc=9): superado pelo verif_a16b, que abre em cadeia
 - 10:43 DESPACHO ESMERIL-DA-FABRICA: verif_a16b -> Codex, encadeado na volta_a16b (a16 recomposta sobre a a11, commit ec586de40)
 - 10:58 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_jan3/r.rc (10:58 rc=0): controle verde (292 testes), RED vermelho e 13 mutantes mortos; o verif_jan3 ja abriu no Codex
+- 10:59 colhido FILA-LIVRE entrada_2012b/r.rc (10:42 rc=0): pela ENTRADA-DE-OBRA abre so o item 3 da BO-ROTULO-FILA-DO-LAUDO-J1 (rotulo por data, 187 pessoas em novembro e 348 em dezembro); itens 1, 2, 6 e 7 dela, os 4 da JA12-FILA-DOS-LAUDOS e os itens 2 e 3 da ORFAS-FILA-DO-VERIFICADOR nao abrem; itens 4 e 5 esperam a medida
+- 10:59 PUXADA BO-ROTULO-FILA-DO-LAUDO-J1 -> vaga 2: construtor_rd1 sobre 4c2c73a30, DOSSIE em logs/BO-ROTULO-FILA-DO-LAUDO-J1/DOSSIE, 0 perguntas de lei, nenhuma obra viva toca os arquivos
+- 10:59 DESPACHO BO-ROTULO-FILA-DO-LAUDO-J1: construtor_rd1 -> Codex | sonda dos itens 4 e 5, corrigida -> Codex
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
