@@ -915,6 +915,14 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 02:29 DESPACHO UI-PILULA-FILA-DO-VERIF-UH1: entrada de obra dos itens de fila do laudo verif_uh1 -> Codex leitura
 - 02:31 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_rf3/r.rc (02:30 rc=0): verde, 20949 testes, 0 vermelhos, ruff 0; o verificador da rf3 espera o recorte_rf3 (RED e mutantes)
 - 02:32 colhido UI-PILULA-FILA-DO-VERIF-UH1 entrada/r.rc (02:32 rc=0): itens 1, 2 e 4 sao saida simples; o item 3 (retrato de HE com erros) alcanca classificar_export e vai a medida antes do veredito -> Codex sonda (medida_erros)
+- 02:33 colhido O50-CELULA-APOS-DESLIGAMENTO diff_c9b/r.rc (02:33 rc=0): c9 contra a base na mesma foto da sombra, previsto total igual nas 4 competencias e 7 empresas, 0 nao desligado muda, 0 erros; a c9 foi trocada pela c10, que refaz o DIFF antes do pouso
+- 02:33 colhido UI-PILULA-FILA-DO-VERIF-UH1 medida_erros/r.rc (02:33 rc=0): 16 retratos he_pendente gravados, 0 com erros > 0, entre eles os 3 de 09/2026 ja entregues (empresas 2, 3 e 4). Limite: o lote novo sobrescreve o anterior, entao erro em lote antigo fica [nao verificado]
+- 02:33 DECIDIDO PELA LEI ENTRADA-DE-OBRA-1112-1620 (2) e (3): UI-PILULA-FILA-DO-VERIF-UH1 nao vira obra | contestavel. Saida simples: item 1 sem efeito; itens 2 e 4 (selo agregado e area de clique do card de HE) e o aviso do item 3 entram na proxima mexida de relatorios/index.html e de pendentes_na_central
+- 02:33 colhido BO-ROTULO-FILA-DO-VERIF-RF2 entrada/r.rc (02:33 rc=0): itens 1, 2, 3, 6, 7 e 8 sao saida simples; 4, 5 e 9 so viram obra com alcance medido -> Codex sonda (medida_alcance)
+- 02:36 superado BO-ROTULO-FILA-DO-VERIF-RF2 medida_alcance/r.rc (02:34 rc=4): nome de modelo errado na sonda, corrigido e relancado
+- 02:36 colhido ABONO-LE-O-CATALOGO inteira_a10/r.rc (02:35 rc=1): 1 erro em 21008, test_emissao_reemite_c2 (TransactionTestCase: o flush apaga o catalogo e o teste, que entrou na main depois, nao chamava semear_tipos_ausencia, como as outras classes da obra fazem)
+- 02:36 DESPACHO ABONO-LE-O-CATALOGO: juncao ja10b sobre a cb2, com a semente no setUp do teste; inteira_a10b -> pista
+- 02:36 colhido ESMERIL-DA-FABRICA dirigida_a15/r.rc (02:36 rc=0): 10 selos de host, 0 vermelhos, 0 so na candidata; a volta_a15 segue
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
@@ -15210,6 +15218,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 02:36:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b6842432db (1545 car., na trilha privada)
 
 **20/12 02:23:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:c5290aa256 (2472 car., na trilha privada)
 
