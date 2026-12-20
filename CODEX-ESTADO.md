@@ -1,7 +1,95 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 19:34** · publicado em **20/12/2026 19:35** (UTC-3)
+> Ultima resposta processada: **20/12/2026 19:44** · publicado em **20/12/2026 19:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 19:44 · sessao 1f506b28fb3a · BO-ROTULO-FILA-DO-LAUDO-J1 · verificador · origem=Code
+
+RESUMO: bloqueia 1, fila 2 | proximo: preservar o desconhecimento publicado pelo C19 | onde: app/folha/retrato_folha.py:1156
+
+## 1. B1 da rd3 — curado
+
+A retirada da guarda de `Hoje` é equivalente nas fotos canônicas.
+
+- Toda bloqueada recebe um fio válido na lavra. `app/folha/retrato_folha.py:415-419,1361,1383`.
+- O grupo D exige exclusivamente fios `nada`. Outro fio altera o grupo agregado. `app/folha/fora_da_folha.py:109-116,277-293`.
+- Zero ou um dono publicado conserva o rótulo original. `app/folha/retrato_folha.py:640-644`.
+
+O escritor identificado grava o dono, inclusive na reunião de linhas bloqueadas. `app/folha/management/commands/lavrar_retrato_folha.py:65-79`, `app/folha/retrato_folha.py:1055-1062`.
+
+A sonda fornecida confirma 16 retratos, 1.169 bloqueadas e zero bloqueadas sem dono agregado. `x_9_sonda_rd4.md:7-35`. Ocorrências posteriores à sonda [nao verificado].
+
+A remoção do teste artificial é procedente. [nao verificado]
+
+## 2. B2 da rd3 — curado no contraexemplo original
+
+A gaveta consulta `carga_da_tarefa` e `porta_da_tarefa` para as datas originalmente publicadas como Colab. Após a resposta, desaparece `Responder no app`, preservando o dono lavrado. `app/folha/retrato_folha.py:1148-1163`.
+
+O teste usa: [nao verificado]
+
+- Lavra pelo produtor canônico e abertura da gaveta pela URL real. `app/folha/tests/test_dono_cadastral_do_dia.py:125-139`.
+- Escritor real da resposta, com `exige_viva=True`. `app/folha/tests/test_dono_cadastral_do_dia.py:503-506`, `app/chamados/services/disputa_emissao.py:1636-1743`.
+- Conferência da saída das pendências do app, da porta vigente, do HTML e da integridade da foto. `app/folha/tests/test_dono_cadastral_do_dia.py:507-518`.
+
+A prova atravessa o escritor real. A entrada HTTP acrescenta o veto de absorção vigente pelo serviço intermediário. Sua execução integral nesse contraexemplo [nao verificado]. `app/chamados/models.py:5598-5601`, `app/chamados/services/disputa_emissao.py:1791-1798`.
+
+### BLOQUEIA 1 — Estado desconhecido convertido em negativa certa
+
+O novo leitor reduz a resposta do C19 a duas possibilidades:
+
+| Porta vigente | Texto apresentado |
+|---|---|
+| `porta_app` | Colab · Responder no app |
+| Ausência conhecida de porta | Colab · sem ação exigível |
+| `rota=None, nao_sei=True` | Colab · sem ação exigível |
+
+`app/folha/retrato_folha.py:1154-1158,595-600`.
+
+A terceira possibilidade pertence expressamente ao contrato do C19. O desconhecimento pode decorrer de ata sem lâmpadas ou de indisponibilidade da autoridade do calendário. `app/chamados/services/tarefa_do_dia.py:249-258,798-799,1198-1212`.
+
+Há inclusive testes existentes que exigem `('nao_sei', None, True)` perante falhas dessas autoridades. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:816-829`.
+
+**Contraexemplo por leitura estática:** uma foto mista válida conserva um dia Colab cuja consulta vigente retorna esse envelope. A gaveta apresenta uma negativa certa e perde o testemunho de desconhecimento. Isso viola a entrega do estado vigente. `app/folha/retrato_folha.py:1156-1158`.
+
+Ocorrência dessa combinação em produção [nao verificado].
+
+## 3. Custo da consulta
+
+**FILA 1 — Duplicação de carga na gaveta.**
+
+Cada abertura de uma gaveta mista sem aviso acrescenta uma carga C19 para o intervalo das datas Colab. Havendo verbos administrativos, a carga anterior também é executada. São até duas cargas por abertura. `app/folha/retrato_folha.py:1120,1148-1158`, `app/folha/portas_retencao.py:294-301`.
+
+O processamento dos dias dentro da carga é memorizado e alimentado em lote. `app/chamados/services/tarefa_do_dia.py:708-775`.
+
+Resumo, PDF e raio-X acrescentam **zero consultas C19 por linha**, independentemente da quantidade de linhas da tela. Esses leitores utilizam o formatador do LED sobre os dados lavrados. `app/folha/views_retrato.py:287,444,536`, `app/folha/retrato_folha.py:612-644`.
+
+Quantidade SQL efetiva por carga e latência da gaveta [nao verificado].
+
+## 4. Fila 1 da rd3 — curada
+
+O `linebreaksbr` utiliza o escape padrão do Django para texto comum sob autoescape. O template emprega o filtro diretamente, com a configuração padrão do motor DjangoTemplates. `app/templates/folha/_retrato_o_que_fazer.html:38`, `app/config/settings/base.py:71-90`.
+
+O teste comprova a quebra `<br>`. Teste específico com entrada XSS [nao verificado]. `app/folha/tests/test_retrato_porta_pelo_motivo.py:281-286`.
+
+PDF e `title` do LED recebem a mesma string multilinha original. `app/folha/views_retrato.py:444-454`, `app/templates/core/_led.html:17`.
+
+## 5. Demais leitores e regressões
+
+- **Dono:** gaveta, resumo, PDF e raio-X compartilham `_rotulo_do_dono_publicado`. `app/folha/retrato_folha.py:640-644,679,1221`.
+- **Classificação:** filtro, cor do LED e agrupamento continuam seguindo o dono agregado. `app/folha/retrato_folha.py:578,672-679,701,778,815`.
+- **Sonda dos botões:** o comando usa `somente_estados=True`, retornando antes da nova consulta Colab. Seu universo permanece o dos estados administrativos. `app/folha/management/commands/sondar_botoes_do_retrato.py:69-80`, `app/folha/retrato_folha.py:1135-1136`.
+- **Juízes novos:** zero no diff fornecido. A consulta vigente delega ao C19 e a contagem lê os donos publicados. `app/core/juizes.py:313`, `app/folha/retrato_folha.py:612-644,1153-1155`.
+
+**FILA 2 — Recorte temporal:** permanece a divergência visual já registrada na rd3. O recorte reduz dias e saldo, enquanto a contagem dos donos considera todas as publicações da competência. `app/folha/retrato_folha.py:622-629,1483-1486`.
+
+## 6. Prova fornecida
+
+- Controle verde, RED com duas falhas esperadas, M8 e M9 mortos individualmente. `x_4_placar.txt:1-4`. [nao verificado]
+- Volta inteira com 21.083 testes, zero vermelhos, zero fora da catraca e Ruff verde. `x_5_volta.txt:1`. [nao verificado]
+
+Verificação realizada somente por leitura, sem escrita de arquivos ou execução de testes. Confirmação independente do hash da cópia [nao verificado], pois o diretório disponibilizado carece de metadados Git. [nao verificado]
+
+**Próximo passo:** corrigir o tratamento de `nao_sei` e selar o contraexemplo com a resposta de desconhecimento do próprio C19. `app/folha/retrato_folha.py:1156-1158`.
 
 ## 20/12 19:34 · sessao 13f04e3dde5a · DIA-DA-BATIDA-JUIZ-UNICO · sonda · origem=Code
 
@@ -1713,12 +1801,4 @@ A medida_c15 e os passos de 20/12 continuam [nao verificado].
 - Registrar o aval literal no `app/docs/CORTES.json` com `fatia: ESMERIL-DA-FABRICA`, como no precedente `app/docs/CORTES.json:2753-2758`. O escritor `bin/gerar_cortes.py:23-32,114-136` gera CORTES.md e atualiza SEUS CORTES no RELATO. Indexar o ato sem lei nova conforme `bin/tests/test_leis_indice.sh:4-14`, `app/docs/LEIS.md:140`.
 - A referência 821 corresponde à precedência da 1005. O texto foi repetido na vigente 1012 em `app/docs/CORTES.md:826-830`, com marcador `app/docs/BACKLOG.md:8`.
 
-## 20/12 19:04 · sessao 66d878eba974 · - · - · origem=Ronald (tmux)
-
-- As citações conferem em `CLAUDE.md:233` e `app/docs/CORTES.md:744,751,804,854-859`. A quarta pergunta e o gatilho por classe devem integrar expressamente a redação final.
-- O50 permanece aberta em `app/docs/BACKLOG.md:1513`. A medida_c15 está ausente do RELATO desta cópia. Os números do aval são [nao verificado] independentemente.
-- INTERVALO consta ainda em construção no `app/docs/BACKLOG.md:2923`. O encerramento pela medida das 18:29 é [nao verificado].
-- Registrar V2 como fatia da ENTRADA-DE-OBRA-1112-1620, em `app/docs/BACKLOG.md:2964` e `app/docs/CORTES.json`, seguindo o precedente de `app/docs/CORTES.json:3009-3013`. O escritor `bin/gerar_cortes.py:114-136` gera CORTES.md e SEUS CORTES no RELATO. A edição manual de CORTES.md é vedada em `app/docs/CORTES.md:3`.
-- Indexar como corte de obra, sem novo L-NNN, seguindo `app/docs/LEIS.md:140,571`.
-
-_5906 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5907 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
