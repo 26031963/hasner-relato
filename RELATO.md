@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald -- (20/12 15:33) PRONTO PARA CLEAR; marco: laco da O50, f21d da INTERVALO, leitura_d da MAPA-TRAVAS, parada da m7b e PIRAMIDE V3 colhidos e registrados; jobs vivos todos destacados, com rc em arquivo. Proximo: (1) O50 medida_c15 (alcance por classe): com o numero, dossie do redesenho e construtor da 1a fatia; a c15 fica retida; (2) INTERVALO recorte_f21d, volta_f21d, verif_f21d encadeado, medida_d8 e medida_f21c; depois DIFF 10, 11 e 12 e juncao com a main (conflito em cartorio.py e dois testes); (3) COMPETENCIA-PAGA construtor_m7c: diff, commit, recorte, volta e verificador; (4) ABONO a11: pouso armado em pouso_a11, espera so a bateria de host_a11; no ar, recompor a jp3 da PIRAMIDE; (5) MAPA-TRAVAS leituras a, b e c; (6) P14 volta_mi5 e verif_mi5; (7) as demais pelo PROXIMO.md de cada uma
+PAREI: ! CLEAR | RESPONDIDA por avais RETOMA-VAGA e COLHE-AUTO (15:42): a fila segue -- (20/12 15:33) PRONTO PARA CLEAR; marco: laco da O50, f21d da INTERVALO, leitura_d da MAPA-TRAVAS, parada da m7b e PIRAMIDE V3 colhidos e registrados; jobs vivos todos destacados, com rc em arquivo. Proximo: (1) O50 medida_c15 (alcance por classe): com o numero, dossie do redesenho e construtor da 1a fatia; a c15 fica retida; (2) INTERVALO recorte_f21d, volta_f21d, verif_f21d encadeado, medida_d8 e medida_f21c; depois DIFF 10, 11 e 12 e juncao com a main (conflito em cartorio.py e dois testes); (3) COMPETENCIA-PAGA construtor_m7c: diff, commit, recorte, volta e verificador; (4) ABONO a11: pouso armado em pouso_a11, espera so a bateria de host_a11; no ar, recompor a jp3 da PIRAMIDE; (5) MAPA-TRAVAS leituras a, b e c; (6) P14 volta_mi5 e verif_mi5; (7) as demais pelo PROXIMO.md de cada uma
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (10:03) -- aval RETOMA-VAGA: a fila segue -- (20/12 10:01) PRONTO PARA CLEAR; marco: comboio ja12 (ABONO a10 + VINCULO) no ar em 4c2c73a30 (10:01); jobs vivos todos destacados, com rc em arquivo. Proximo: (1) smoke em prod do ja12, itens de fila dos laudos ao BACKLOG (entre eles "Sem escala" em app/templates/ponto/fechamento.html:79,219 e o custo de app/colaboradores/services/drawer.py:74) e TICKETS.md:170; (2) refazer a cj1 da SELOS-LENTOS sobre a main nova; (3) ESMERIL contrato_a16c vermelho em 2 pontos: 4a redacao com as frases corrigidas do laudo e os REDs da secao 6, reconferir, depois construtor_a16; (4) DIA-FILA verif_ab3, REABRIR verif_rq5 (verde = pouso, que destrava o construtor_i7 da BO-ROTULO), VINCULO verif_pr5, PIRAMIDE verif_jp3_a/b/c, INTERVALO verif_f21b, ROTULO verif_ap4, BUG-ORFAO verif_or8, pelo PROXIMO.md de cada uma; (5) aval PIRAMIDE-LOTE-POR-CAMADA-V2 com 1 divergencia devolvida ao Ronald, sem registro em CORTES ate a resposta
 
 PAREI: censo-DIA-FILA-ABANDONO-COMPETENCIA | RESPONDIDA por brief corrigido (09:53) -- a recusa era de forma (lista lida como pergunta de lei); construtor_ab3 relancado
@@ -1586,6 +1586,20 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 15:33 colhido PIRAMIDE-LOTE-POR-CAMADA-V3-2012-1525 r.rc (15:31 rc=0): conferencia VERDE, 0 divergencia, recibo gravado; registrado em CORTES, ADR 0004 e BACKLOG; o censo por camada e a lista da P4 esperam a P3 no ar
 - 15:33 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_m7b/r.rc (15:31 rc=0): parou sem gravar nada; mais quatro testes sem banco usam duble do corpo comum
 - 15:33 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: construtor_m7c -> Codex construtor; duble de teste sem banco liberado por classe, assercoes intactas
+- 15:42 recebidos avais RETOMA-VAGA e COLHE-AUTO (repetidos): quatro resultados colhidos, seis chamadas do Codex vivas
+- 15:42 colhido O50-CELULA-APOS-DESLIGAMENTO medida_c15/r.rc (15:34 rc=0): achado; a sonda teve 1 ValueError, entao os numeros sao piso. Batida posterior ao desligamento em 4, 2 e 1 colabs nas comps 10, 11 e 12 (1 deles em outubro entregue); previsto positivo depois do desligamento em 41910, 38550 e 37430 min, todo no passivo. Redesenho em 4 fatias
+- 15:42 PUXADA O50-CELULA-APOS-DESLIGAMENTO -> vaga 2: construtor_c16, fatia 1/4 (batida posterior chega ao DP, dono pelo juiz existente), sobre a main 4c2c73a30
+- 15:42 colhido INTERVALO-PRE-ASSINALADO-CONTRATO medida_d8/r.rc (15:34 rc=0): zero tipos partidos na frota, logo o caso misto da D8 nao tem produtor hoje; a soma dupla de HE com dois vinculos ja e da main e tem dona (O69, fatia A1, so reabre com caso medido). Falta saber se os 178 dias expostos tem geradora: DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: medida_d8b -> Codex sonda
+- 15:42 colhido MAPA-TRAVAS leitura_a/r.rc (15:36 rc=124): teto de 20 min, resposta vazia
+- 15:42 colhido MAPA-TRAVAS leitura_b/r.rc (15:36 rc=124): teto de 20 min, resposta vazia
+- 15:42 colhido MAPA-TRAVAS leitura_c/r.rc (15:36 rc=124): teto de 20 min, resposta vazia
+- 15:42 DESPACHO MAPA-TRAVAS: leituras a1, a2, b1, b2, c1 e c2 (metade do escopo cada, 60 comandos) -> Codex, tres por vez
+- 15:42 colhido Q-VIVAS-LEITORES-SEM-JUIZ volta_j3/r.rc (15:37 rc=1): 21088 testes, 1 vermelho, o selo da lista que so encolhe; a linha saiu na j3b (e5e787cf4, so a lista de testes)
+- 15:42 DESPACHO Q-VIVAS-LEITORES-SEM-JUIZ: dirigida_j3b na pista e, com ela e o recorte_j3 no esperado, verif_j3b -> Codex verificador
+- 15:43 colhido BO-ROTULO-FILA-DO-LAUDO-J1 volta_rd2/r.rc (15:41 rc=0): volta inteira verde (rc=0 2d284674b4a7ee65a34752dce14e2e92875ca6ff testes=21081 vermelhos=0 fora_da_catraca=0 ruff=0 15:41:29); falta o recorte_rd2, e o verif_rd2 abre encadeado
+- 15:43 ABONO-LE-O-CATALOGO: a host_cj5, ainda sem largar, voltou ao fim da fila da VM para a host_a11 passar na frente, como o plano das 15:12 ja dizia
+- 15:43 colhido INTERVALO-PRE-ASSINALADO-CONTRATO medida_d8b/r.rc (15:43 rc=0): verde; 718 colabs lidos, os 178 dias com dois vinculos (83 na 10 entregue, 54 na 11, 41 na 12) tem todos geradora na celula, e nao ha tipo partido
+- 15:43 DECIDIDO PELA LEI ENTRADA-DE-OBRA e O69 (fatia A1, so reabre com caso medido): a D8 nao bloqueia a INTERVALO, sem produtor em producao | contestavel
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -16009,6 +16023,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 15:43:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:501a700e76 (358 car., na trilha privada)
 
 **20/12 15:32:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fc7363af0a (503 car., na trilha privada)
 
