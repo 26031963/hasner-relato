@@ -1064,6 +1064,13 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 04:58: colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_jan3/r.rc (04:54 rc=0): a fixture perguntava as 9h com o turno vivo ate as 11h; so o teste mudou. recorte, volta e verif jan3 lancados.
 - 04:58: superado DIA-DA-BATIDA-JUIZ-UNICO recorte_jan2/r.rc (04:58 rc=1)
 - 04:58: superado DIA-DA-BATIDA-JUIZ-UNICO verif_jan2/r.rc (04:58 rc=3)
+- 04:59: colhido VINCULO-DE-HOJE-FORA-DO-CENSO verif_gv2/r.rc (04:56 rc=0): bloqueia 0, fila 3. O custo do historico no painel lateral foi medido pela funcao real nos 5 colaboradores com mais marcas: 85 a 169 ms, igual com janela de 40 dias (mede_gv2/saida.txt); nao e regressao. Os 3 itens no BACKLOG.
+- 04:59: colhido ESMERIL-DA-FABRICA volta_a15/r.rc (04:56 rc=71): infraestrutura, selo test_codex_n_vagas passou de 300 s com a VM em carga 10. volta_a15b relancada sobre a main de hoje, repete so essa queda, ate 3 vezes.
+- 05:01: colhido PISTA-PESO mede_n_vagas/r.rc (05:01 rc=0): test_codex_n_vagas verde em 257 s na main ada59e0ab, sozinho na vez da trava, carga ate 15,45. Teto 300 s, folga 43 s: perto do teto, a cura e do selo, pela SELOS-LENTOS.
+- 05:03: colhido ABONO-LE-O-CATALOGO inteira_a10b/r.rc (05:02 rc=0): inteira verde na arvore 7c0988fed, a main de hoje so difere dela em docs; segue para a prova de impacto e o opus final (mao unica, migration 0082).
+- 05:04: colhido RAIZ-DA-DISPUTA-REAGE-A-REGEN sonda_run/r.rc (05:03 rc=0): 54 perguntas vivas indevidas, 9 colabs, 31 dias, 0 em exportada (26 indeterminadas, 10 colabs). Abaixo de 10 colabs e sem dinheiro exportado: pela ENTRADA-DE-OBRA nao e obra, vai a lista de saneamento; volta se passar de 10.
+- 05:04: colhido SOBRAS-O169-E4C-F5 sondas_run/r.rc (05:03 rc=1): s2 mediu; s1 e s3 cairam na disputa do arquivo temporario da credencial, repetidas em sondas_run2.
+- 05:04: DESPACHO ABONO-LE-O-CATALOGO: DIFF de folha main x arvore que pousa (diff_ja10b, sombra, so leitura) -> sessao destacada; o DIFF anterior era da a3. Depois, opus final.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
@@ -15357,6 +15364,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 05:04:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7e70f9b692 (4812 car., na trilha privada)
 
 **20/12 04:53:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:73949acf93 (493 car., na trilha privada)
 
