@@ -691,6 +691,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 22:28 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: censo das bordas e dos carregadores -> Codex leitura (leitura_c5) | 189 modulos que citam as funcoes tocadas -> pista (dirigida_c4) | construtor_c5 -> Codex, depois das duas
 - 22:29 colhido ABONO-LE-O-CATALOGO volta_a10/r.rc (22:28 rc=0): 20938 testes, 0 vermelhos, ruff limpo; o verif_a10 abre sozinho quando o recorte_a10 fechar no esperado.
 - 22:29 colhido BO-ROTULO-FILA-DO-VERIF-C6 volta_rf2/r.rc (22:29 rc=0): 20950 testes, 0 vermelhos, ruff limpo; o verif_rf2 abre sozinho quando o recorte_rf2 fechar no esperado.
+- 22:31 colhido BUG-ORFAO-COM-PAR recorte_or2/r.rc (22:31 rc=0): controle verde (216 testes), RED com 11 falhas e 6 de 6 mutantes mortos; o verif_or2 abre sozinho quando a volta_or2 fechar no esperado.
 - 20:26 colhido SEM-TRANSBORDO-VM-V2-1912-2025 r.rc (20:24 rc=0): conferencia vermelha, 5 divergencias na regra de escolha; devolvido ao chat, nada registrado
 - 20:26 colhido HAIKU-INSUMO-WKGOV-V2-pre r.rc (20:24 rc=0): texto corrigido verde, 0 divergencias; nada registrado, espera o aval
 - 20:26 colhido PIRAMIDE-DOS-JUIZES construtor_p3a/r.rc (20:24 rc=0): guarda entregue, 3 arquivos, 101 de 103 perguntas classificadas, 26 arestas, passivo 3 (FE05, HL31, status_do_dia_lavrado); testes ainda nao rodados
