@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:10** · publicado em **20/12/2026 06:11** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:15** · publicado em **20/12/2026 06:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:15 · sessao 24b2a4549a56 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code conferir os REDs e medir o selo integral | onde: bin/tests/test_codex_n_vagas.sh:183
+
+## SELOS-LENTOS-CENSO-300 — nv1
+
+### Decisões implementadas
+
+- **D1.** Os três shims enumeram os descritores do próprio processo antes do pipe e executam um único `readlink -z`. Preservam o filtro, o formato e os arquivos de registro. A leitura consome todos os resultados disponíveis, inclusive quando um descritor desaparece. (`bin/tests/test_codex_n_vagas.sh:210`, `:296`)
+- **D2.** Cache associativo indexado pelo conteúdo integral do conf, com prefixo que admite conteúdo vazio. Cada publicação executa `commit-tree` e `update-ref`. (`bin/tests/test_codex_n_vagas.sh:183-195`)
+- **D3.** Conferência contra a base confirmou 57 casos distintos, 88 mutantes distintos e seis lotes. Casos, tabela e veredito são idênticos byte a byte. Teto de 300 s preservado. (`bin/tests/test_codex_n_vagas.sh:111-112`, `:419`, `bin/suite_impacto_host.sh:19`)
+- **D4.** A sonda mantém sua habilitação em todas as chamadas do wrapper pelo `_env`. Nenhuma opção de desligamento introduzida. (`bin/tests/test_codex_n_vagas.sh:338`)
+
+### Contagem de processos
+
+Contagem estática das chamadas externas.
+
+| Operação | Base | Final |
+|---|---:|---:|
+| `readlink` por shim, com D descritores enumerados | D | 1 |
+| Git por `_conf` não vazio, com árvore em cache | 5 | 2 |
+| Git por `_conf` vazio, com árvore em cache | 3 | 2 |
+| Comandos externos fixos por `_limpa_vagas` | 10 | 7 |
+
+A sonda passa de D substituições de comando para um pipe com dois processos, o `readlink` e o shell que filtra os resultados. (`bin/tests/test_codex_n_vagas.sh:212-217`, `:298-303`)
+
+Cada limpeza executa quatro `rm`, um `mkdir` e a publicação de N=2, cuja árvore já foi armazenada pela publicação inicial. Os comandos variáveis de soltura e espera permanecem idênticos. (`bin/tests/test_codex_n_vagas.sh:198`, `:201`, `:360-369`, `:391-402`)
+
+Contagem dinâmica de processos pelo `strace` bloqueada pelo sandbox. Tempo integral sob carga [nao verificado].
+
+### Provas executadas
+
+- `bash -n` e `git diff --check` passaram. Único arquivo modificado: `bin/tests/test_codex_n_vagas.sh:183`. Temporários das execuções removidos.
+- `SO_CASOS='lease_fds vagas_n teto vagas1'` retornou **rc 3, zero falhas**, conforme o contrato da rodada isolada. (`bin/tests/test_codex_n_vagas.sh:1280-1284`)
+- Bateria integral [nao verificado].
+
+### M1 — descritor de vaga chega aos shims
+
+Injeta descritores de duas vagas nos três shims, imediatamente antes da asserção existente.
+
+Resultado observado: **rc 1, uma falha**, com `lease_fds: git/docker/python3 viram fd de vaga`, registrando ambas as vagas para cada shim. (`bin/tests/test_codex_n_vagas.sh:715`)
+
+```diff
+diff --git a/bin/tests/test_codex_n_vagas.sh b/bin/tests/test_codex_n_vagas.sh
+--- a/bin/tests/test_codex_n_vagas.sh
++++ b/bin/tests/test_codex_n_vagas.sh
+@@ -714,0 +715,3 @@
++  for l in git python3 docker; do
++    SHIM_FD="$T/fd_vaga" TESTE_DOCKER_ARGV="$T/docker_argv" "$T/fakebin/$l" --version 0<"$VV/vaga.1" 9<"$VV/vaga.2" >/dev/null
++  done
+```
+
+### M2 — cache ignora o conteúdo
+
+Substitui a chave integral por uma constante, fazendo as publicações reutilizarem indevidamente a primeira árvore.
+
+Resultado observado: **rc 1, 33 falhas** em `vagas_n`, incluindo `FALHA: vagas_n/'0': rc=0 (esperado 2)` e falhas no conf ausente. (`bin/tests/test_codex_n_vagas.sh:468-479`)
+
+```diff
+diff --git a/bin/tests/test_codex_n_vagas.sh b/bin/tests/test_codex_n_vagas.sh
+--- a/bin/tests/test_codex_n_vagas.sh
++++ b/bin/tests/test_codex_n_vagas.sh
+@@ -185 +185 @@
+-  local b tb tr c chave=":$1"
++  local b tb tr c chave=":constante"
+```
+
+Ambos passaram em `git apply --check --recount --unidiff-zero`, foram executados e tiveram suas alterações revertidas na cópia. A certificação integral cabe ao Code e ao opus verificador. (`bin/tests/test_codex_n_vagas.sh:1442`)
+
+**LEI-AKITA:** origem=bin/tests/test_codex_n_vagas.sh:183, testemunha=veredito do próprio selo, RED=M1 e M2, quem-mais-le=bin/suite_impacto_host.sh:47, juizes novos=0, padrao=n/a (instrumento).
 
 ## 20/12 06:10 · sessao 61c3bfd85f70 · CLOCK-INJECTION-RESTO · leitura · origem=Code
 
@@ -2364,192 +2435,4 @@ Cabe atualizar o comentário na origem, 1 arquiv
 
 [truncado em 20000 de 29648 caracteres]
 
-## 20/12 05:45 · sessao b3ee2e911a8c · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: medir duplicidade de push e divergencias do BO antes de abrir obra | onde: app/ponto/views.py:2695-2701, app/folha/retrato_folha.py:580-608
-
-## Critério de entrada
-
-A ENTRADA-DE-OBRA exige defeito existente, alcance medido e impossibilidade de resolver por cadastro ou aviso simples. Abaixo de 10 colaboradores, sem dinheiro errado exportado, o destino é cadastro ou lista ao DP. A medição deve chamar a autoridade real. (`CLAUDE.md:233-238`, `app/docs/LEIS.md:59-61`)
-
-Os tamanhos de cura abaixo são estimativas dos arquivos de produção e dos selos pertinentes. O alcance efetivo sem medição fornecida está [nao verificado].
-
-## 1. A4-PUSH-FILA-DO-VERIF-PB2 [nao verificado]
-
-**1.1. Reenvio de ausência rejeitada pela API — SIM.**
-
-- **Já faz?** O serviço reabre a ausência e devolve `_criada=False`, `_reaberta=True`. A API retorna `ja_recebido` quando `_criada=False`, antes de abrir o chamado do DP. (`app/ponto/services/ausencia.py:1550-1558`, `app/api/views.py:1819-1827`)
-- **Alcance.** Colaborador autenticado pela API de ausência. Contar registros de auditoria de transição rejeitada para espera, cruzar com `ChamadoColaborador` pelo `ausencia_id` e contar colaboradores e dias distintos usando `dias_da_ausencia`. O dado fornecido de 20/12 informa zero reaberturas e zero colaboradores. Alteração monetária posterior [nao verificado]. (`app/api/urls.py:82`, `app/api/views.py:1656-1661`, `app/ponto/services/ausencia.py:965-985,1176-1185`, `app/ponto/turnos.py:2922-2938`, `linhas.md:1`)
-- **Origem e cura.** Fazer a porta API encaminhar também a reabertura pelo serviço canônico. Dois arquivos estimados, `api/views.py` e selo. Pela medição fornecida, **não admite obra agora**. (`app/api/views.py:1819-1827`, `CLAUDE.md:233-238`)
-
-**1.2. Dois pushes na PWA — SIM.** [nao verificado]
-
-- **Já faz?** A abertura do chamado já dispara push quando criado. A view chama a abertura e depois dispara outro push. (`app/ponto/services/ausencia.py:986-989`, `app/ponto/views.py:2695-2701`)
-- **Alcance.** Colaborador vinculado autenticado na PWA. Consultar ausências e chamados efetivamente criados pela chave da ausência, contar pessoas e dias por `dias_da_ausencia`. Quantidade de notificações efetivamente entregues [nao verificado]. A duplicidade está na notificação, sem escrita financeira nesse trecho. (`app/ponto/views.py:2615-2623`, `app/ponto/urls.py:66`, `app/ponto/turnos.py:2922-2938`)
-- **Origem e cura.** Retirar o segundo disparo da view. Dois arquivos, `ponto/views.py` e `test_push_diz_a_espera.py`. L-001 e L-002. Pré-requisito nomeado [nao verificado]. (`app/docs/LEIS.md:59-60`)
-
-**1.3. Textos de espera escritos à mão — SIM.**
-
-- **Já faz?** A view mantém frases próprias e a materialização escreve `Aguarda aprovacao do DP.` mesmo obtendo o estado inicial pelo juiz. Existe o mapa canônico `ESPERA`. (`app/ponto/views.py:2704-2706,2741-2744`, `app/chamados/services/materializacao.py:1087-1095`, `app/ponto/services/dia_decidido.py:146-149`)
-- **Alcance.** Reversão de ausência pelo DP com permissão `editar_ausencias` e materialização da pergunta de declaração de falta. Medir as ausências alcançadas por essas transições, agrupando pelo estado e dias retornados por `dias_da_ausencia`. Efeito financeiro causado pela frase [nao verificado]. (`app/ponto/views.py:2730-2735`, `app/chamados/services/materializacao.py:1064-1081,1882`, `app/ponto/turnos.py:2922-2938`)
-- **Origem e cura.** Consumir `ESPERA` a partir do estado real. Dois arquivos de produção e um selo, eventualmente o compositor compartilhado. L-002. (`app/docs/LEIS.md:60`)
-
-**1.4. Link Histórico perde formulário — SIM no caminho de navegação.**
-
-- **Já faz?** O formulário está dentro do painel e o link navega para outra página. O retorno conduz à lista, sem identificação do painel anterior. Perda observada em clique real [nao verificado]. (`app/templates/ponto/partials/painel_ausencia.html:148-174,258`, `app/templates/ponto/historico_atestados.html:52`)
-- **Alcance.** DP com acesso ao painel e permissão `ver_ausencias`. Medir os colaboradores e dias da população devolvida por `_historico_do_colab` e `linha_do_tempo`. Número de edições abandonadas [nao verificado]. (`app/ponto/views.py:2009-2037,3003-3018`, `app/ponto/services/dia_decidido.py:625-656`)
-- **Origem e cura.** Preservar o formulário ao abrir o histórico. Um template e selo de navegação. (`app/templates/ponto/partials/painel_ausencia.html:258`)
-
-**1.5. Selo não morde cópia de ESPERA — SIM.**
-
-- **Já faz?** O selo de push verifica frases literais e idempotência, sem alterar o mapa `ESPERA`. Outro teste da família já demonstra a técnica de alterar o mapa. (`app/ponto/tests/test_push_diz_a_espera.py:21-71`, `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:131-142`)
-- **Alcance.** Cobertura de regressão dos emissores de push. Colaboradores efetivamente prejudicados pela insuficiência do selo [nao verificado]. [nao verificado]
-- **Origem e cura.** Um arquivo de teste, alterando o mapa durante a prova. Pode integrar a cura dos itens 1.2 e 1.3. L-070. (`app/docs/LEIS.md:99`)
-
-## 2. A4-HISTORICO-FILA-DO-OPUS
-
-**2.1. Espera manual que afirma existir anexo — SIM.**
-
-A numeração mudou. O trecho correspondente está na reversão da rejeição, que compõe a frase manualmente e afirma a existência do documento. A porta, a consulta de alcance e a cura são as mesmas do item 1.3. A frase deve ler o estado e a situação efetiva do documento. (`app/ponto/views.py:2730-2744`, `app/ponto/services/dia_decidido.py:146-149`)
-
-**2.2. Espera escrita no template — SIM.**
-
-- O ramo do painel escreve literalmente `Aguardando o documento`. A porta AJAX exige `ver_ausencias`, com ação condicionada a `editar_ausencias` e `somente_decisao`. (`app/templates/ponto/partials/painel_ausencia.html:341`, `app/ponto/views.py:2075-2097`)
-- Medir os colaboradores e dias retornados pelo painel nesse ramo, usando a linha do tempo e o estado real. Efeito financeiro [nao verificado]. (`app/ponto/services/dia_decidido.py:625-656`)
-- Cura em `ponto/views.py`, `painel_ausencia.html` e selo, fornecendo ao template a palavra da autoridade. L-002. (`app/docs/LEIS.md:60`)
-
-**2.3. Nome encurtado de licença — SIM.**
-
-- Maternidade e paternidade recebem ambas o rótulo `Licença`. `rotulo_curto` privilegia o catálogo, e o juiz da palavra o consome. (`app/ponto/catalogo/ausencias.py:135-136,161-175`, `app/ponto/services/dia_decidido.py:249-251`)
-- Medir os colaboradores e dias desses dois tipos através de `linha_do_tempo` e `rotulo_curto`. O trecho altera apresentação. Efeito financeiro [nao verificado]. (`app/ponto/services/dia_decidido.py:625-656`)
-- Cura no catálogo, com ajuste do teste correspondente. Dois arquivos estimados. L-001 e L-002. (`app/docs/LEIS.md:59-60`)
-
-**2.4. Emoji no histórico de atestados — SIM.**
-
-O símbolo aparece quando `alerta_15dias` é verdadeiro. Medir pela seleção de atestados aprovados e pelo cálculo existente de `empresa_paga >= 15`, que utiliza `dias_da_ausencia`. A remoção do emoji exige um template e afeta apresentação. (`app/templates/ponto/historico_atestados.html:12`, `app/ponto/views.py:3012-3018,3045-3065`)
-
-**2.5. Docstring antiga — SIM.**
-
-A docstring descreve o ramo literal anterior. O teste atual verifica a palavra composta pelo juiz. Cura documental em um arquivo. Alcance sobre colaboradores e dinheiro [nao verificado]. (`app/relatorios/tests/test_a4_pdf_espera_da_ausencia.py:4-11,36-47`, `app/ponto/services/dia_decidido.py:146-149,674`)
-
-O agrupamento dessas duas linhas A4 consta no anexo. Dependência obrigatória adicional [nao verificado]. (`linhas.md:1-2`)
-
-## 3. BO-ROTULO-FILA-DO-LAUDO-J1
-
-As portas comuns são a lista Cadastro × Realidade, acessível ao perfil `ver_escala`, e a gaveta do colaborador, com `ver_cadastro` e `ver_folha`. A lista também alimenta o vigia. (`app/escala/urls.py:14`, `app/escala/views.py:23,746-766`, `app/colaboradores/urls.py:48`, `app/colaboradores/views.py:981-991,1081-1094`, `app/chamados/services/vigia_fio.py:185-208`)
-
-**3.1. `ec_id` sem leitor — SIM.**
-
-- É produzido por `_vinculos`, mas as ações datadas buscam `ec_do_dia`. Leitor do `ec_id` nesse caminho [nao verificado]. (`app/escala/services/cadastro_realidade.py:873-885,928,1155`)
-- Medir os vínculos devolvidos por `_vinculos` e os pares colaborador/dia que chegam à lista com esse campo. Consequência funcional ou financeira direta [nao verificado].
-- Cura de limpeza em `cadastro_realidade.py`, um arquivo. L-111 fundamenta a retirada do componente sem leitor. (`app/docs/LEIS.md:139`)
-
-**3.2. `medido_ate` inválido derruba lista — SIM, possibilidade demonstrada no código.**
-
-- O leitor converte a data diretamente por `date.fromisoformat`. O produtor normal grava ISO, e o leitor da lavra aceita o dicionário. Existe teste que espera `ValueError` diante de entrada inválida. (`app/escala/services/cadastro_realidade.py:671-673,1106-1107,1136-1138`, `app/escala/services/esmeril_espelho.py:268-279,405-424`, `app/folha/tests/test_dono_cadastral_do_dia.py:520-554`)
-- Pode atingir lista, PDF e vigia, inclusive sua execução por cron. Produtor inválido pelas portas de produção [nao verificado]. Medir com `ler_lavra()` e `avisos_cadastrais_da_linha()`, registrando quais lavras falham e a população de colaboradores/dias correspondente. (`app/escala/views.py:746-766`, `app/chamados/services/vigia_fio.py:185-208`, `app/config/crons.py:1861`)
-- Cabe na origem. Validar o aviso na fronteira da lavra e tratar explicitamente a ausência de medida no leitor, revendo o contrato do selo. Dois a três arquivos. (`CLAUDE.md:175-178`, `app/escala/services/cadastro_realidade.py:1136-1138`)
-
-**3.3. Rótulo por data somente em linha com aviso cadastral — SIM.**
-
-- As funções retornam cedo quando não há aviso cadastral. Resumo e gaveta dependem dessa condição para compor os rótulos datados. (`app/folha/retrato_folha.py:580-608,1121-1127,1192-1205`)
-- Medir `RetratoFolha.linhas` com tarefas datadas e `avisos_cadastrais_da_linha()` vazio, consultando `_rotulos_dos_dias_publicados`, `portas_e_dias_da_linha` e `o_que_fazer`. Contar pares distintos colaborador/dia. As funções examinadas são leitoras. Dano financeiro [nao verificado].
-- Cura na composição do retrato, um a dois arquivos, incluindo selo. L-002. (`app/docs/LEIS.md:60`)
-
-**3.4. C11 ou C14 ao lado de A11 no mesmo dia — SIM.**
-
-- `um_dono_por_dia` conserva etiquetas do mesmo dono. C11 permanece; C14 e A11 têm condições específicas de remoção. O oráculo pode devolver CADASTRO tanto para folga indefinida quanto para ausência de vínculo. (`app/escala/services/cadastro_realidade.py:1314-1325,1342-1347`, `app/ponto/management/commands/e6_oraculo.py:98-99`)
-- Medir por `lista()`, agrupando A11 com C11/C14 por colaborador/data e confrontando `dias_na_lista`, que resolve o dono publicado. Separar os casos com vínculo atual dos sem vínculo. (`app/escala/services/cadastro_realidade.py:1205-1215,1380-1387`)
-- Cura no serviço da lista e seu selo. Um a dois arquivos. A necessidade de suprimir toda coexistência de causas distintas [nao verificado]. L-040 exige lista única e L-099 separa dado de estrutura. (`app/docs/LEIS.md:90,124`)
-
-**3.5. Lavra antiga mostra agregada e datada juntas — SIM, comportamento deliberado.**
-
-O agregado só é suprimido quando existem metadados suficientes para identificar vínculo e mês medido. O teste exige conservar ambos quando esses metadados são desconhecidos. (`app/escala/services/cadastro_realidade.py:1134-1138,1220-1232`, `app/folha/tests/test_dono_cadastral_do_dia.py:520-554`)
-
-Medir pela `lista()`, encontrando assinaturas A11 agregadas e datadas da mesma população. Cabe um aviso simples de medida desconhecida. Alterar a supressão exige rever o contrato do leitor e o selo, dois arquivos. (`CLAUDE.md:175-178`)
-
-**3.6. Retrato gravado só muda na próxima lavra — SIM, por desenho.**
-
-O comando `lavrar_retrato_folha --apply` grava a fotografia. A gaveta lê o retrato gravado da empresa e competência. Há execução por cron. (`app/folha/management/commands/lavrar_retrato_folha.py:43-79`, `app/config/crons.py:1774`, `app/colaboradores/views.py:1081-1094`)
-
-Medir divergências entre avisos gravados e `avisos_cadastrais_da_linha()` confrontados com o cadastro vigente. O efeito monetário dessa defasagem [nao verificado]. Um aviso de data da fotografia cabe na origem da apresentação. Relavra dirigida envolveria dois a três arquivos e precisa preservar a competência exportada pela L-092. (`app/docs/LEIS.md:127`, `app/folha/retrato_folha.py:1121-1127`)
-
-**3.7. Folga cadastrada sai da lista imediatamente e da gaveta na próxima lavra — SIM.**
-
-- A lista revalida `defeito_folga_nao_definida` do vínculo. A gaveta conserva o aviso gravado no retrato. (`app/escala/services/cadastro_realidade.py:675-694`, `app/escala/models.py:1388-1397`, `app/folha/retrato_folha.py:1121-1127`)
-- A porta Plano de Folgas permite o cadastro e sua conclusão chega à competência e ao recálculo, passando pelo juiz de exportação. O atraso do rótulo em si afetar o dinheiro [nao verificado]. (`app/escala/views_plano_folgas.py:132-176`, `app/escala/folgas.py:794-839`)
-- Medir avisos gravados cujo vínculo já responde falso a `defeito_folga_nao_definida`, utilizando `vinculos_dos_dias`, `lista()` e `portas_e_dias_da_linha`. Separar competências abertas e entregues.
-- O cadastro já dispõe da correção da folga. Para a defasagem, cabe primeiro aviso de frescor; eventual relavra dirigida tocaria `escala/folgas.py`, `lavrar_retrato_folha.py` e `retrato_folha.py`. L-092. (`app/docs/LEIS.md:127`)
-
-Nenhum pré-requisito de outra obra foi nomeado na linha BO. Os itens 3.6 e 3.7 compartilham a decisão sobre atualização do retrato. (`linhas.md:3`, `app/folha/management/commands/lavrar_retrato_folha.py:65-79`)
-
-## 4. PORTA-DE-[nome]-LE-A-TRANCA
-
-**SIM.**
-
-- **Já faz?** A porta `PerguntaDisputa.abrir` entra em contrato atômico, resolve o dia, procura pergunta existente e pode criar outra sem perguntar previamente a C20. O juiz `dia_da_pergunta_trancado` já aceita o par colaborador/dia, inclusive no acervo. (`app/chamados/models.py:3424-3440,3467-3473,3497-3505,3534-3583,3673-3687`, `app/chamados/juizes.py:1092-1114,1197-1218`)
-- **Portas diretas.** Emissores de disputa e declaração por texto, fábrica de perguntas da célula, triagem de batida e API. (`app/chamados/services/disputa_emissao.py:471,938`, `app/chamados/services/declaracao_texto.py:403,709`, `app/chamados/services/fabrica_da_celula.py:160-176`, `app/ponto/services/triagem_batida.py:747`, `app/api/views.py:757`)
-- **Alcance.** O dado fornecido registra 58 casos distribuídos em três colaboradores. Dias distintos e quantos nasceram depois do instante efetivo da tranca [nao verificado]. (`linhas.md:4`)
-- **Consulta.** Selecionar perguntas datadas, excluindo conversa. Resolver cada dia pelo juiz e consultar `dias_trancados`/C20 com `acervo=True`. Cruzar a emissão auditada `pergunta_emitida` com o instante da tranca. Contar colaboradores e pares colaborador/dia distintos. A inserção é uma pergunta; consequência posterior no dinheiro e na exportada [nao verificado]. (`app/chamados/juizes.py:1113-1126,1197-1208`, `app/chamados/models.py:3443-3452,3691-3696`)
-- **Origem e arquivos.** Perguntar a C20 dentro da porta atômica, antes do nascimento datado, preservando o contrato próprio de conversa. Estimativa inicial de `chamados/models.py` e selo, sujeita ao censo. L-051 preserva o passivo histórico. (`app/docs/LEIS.md:94`, `app/docs/CORTES.md:578`)
-- **Pré-requisito.** Censo dos emissores pelo Codex, expressamente nomeado. A linha determina que a construção aguarde. (`linhas.md:4`)
-
-## 5. JUIZ-NOVO-SEM-FRASE-NO-CORTES
-
-**NÃO. Curado nesta árvore.**
-
-As dez entradas estão na fonte `CORTES.json`, incluindo `esta_desligado`, `tem_gps`, `tarefa_do_dia`, `motivo_do_veto` e `porta_alcancavel_do_dia`. O Markdown gerado contém as respectivas frases. (`app/docs/CORTES.json:1729-1792`, `app/docs/CORTES.md:571-580,588`)
-
-A comparação somente leitura do registro com a base do selo encontrou:
-
-- 87 autoridades registradas.
-- 33 posteriores à base.
-- Zero posteriores sem a frase exigida.
-
-A comparação segue o critério de `bin/tests/test_juiz_novo_tem_corte.sh:27-45`. O selo completo pode escrever arquivos temporários, motivo pelo qual sua execução integral permanece [nao verificado]. (`bin/tests/test_juiz_novo_tem_corte.sh:47-60`)
-
-**Alcance:** portão de registro de autoridades, cuja unidade é juiz registrado. Não há contagem financeira pertinente a este achado. A lei que resolve é L-011. Cura adicional de zero arquivos. (`app/docs/LEIS.md:69`, `CLAUDE.md:70-72`)
-
-## 6. CORTES-RECEBIDO-FORA-DA-PAUSA
-
-**NÃO. Curado nesta árvore.**
-
-Conferi os treze registros marcados com a atualização de 15/11 e confirmei os estados:
-
-- Seis `no ar`.
-- Seis `construindo`.
-- Um `registrado`.
-
-(`app/docs/CORTES.json:902,909,916,923,1021,1028,1056,1063,1070,1091,1098,1154,1161`)
-
-A consulta somente leitura às funções reais `sem_fatia()` e `atrasados()` devolveu zero cortes sem fatia, 12 atrasados e zero atrasados fora de `COBRE`. (`bin/gerar_cortes.py:60-71,143-151`, `cortes.alarme.pausado:5`)
-
-A pausa antiga ainda declara sua condição de saída. Sua situação efetiva em produção [nao verificado]. (`cortes.alarme.pausado:1-5`)
-
-**Alcance:** alarme e Pauta de sistema. O selo confronta atrasos com a cobertura da pausa. A unidade de contagem é corte. As leis pertinentes são L-060, L-062 e L-079. Zero arquivos necessários para corrigir os treze casos originais. (`bin/tests/test_cortes_registrados.sh:34-68`, `app/docs/LEIS.md:96,98,108`)
-
-O selo completo aponta para a árvore viva por caminho absoluto; a conferência acima utilizou a cópia. (`bin/tests/test_cortes_registrados.sh:11,24,35`)
-
-## 7. DIAPAGO-ABONADOS-ACEITA-NULO
-
-**SIM.**
-
-- **Já faz?** `minutos_abonados` é `FloatField(default=0.0)`. O escritor inicializa os minutos em zero e há coerção do insumo de abono com `float(m or 0)`. (`app/ponto/models.py:354`, `app/ponto/services/dia_pago.py:191-195,319-323`)
-- **Alcance.** O fechamento mensal consulta `por_dia_da_grade` e lavra DiaPago. Há também comando de lavra retroativa e porta de recálculo autenticada. O export consome abono do mensal. O dado de 17/12 informa uma pessoa, cinco dias com zero sem ata e zero leitor somando. Dano monetário ou TXT incorreto por causa desses zeros [nao verificado]. (`app/ponto/services/fechamento.py:1333-1337,1461-1474`, `app/ponto/management/commands/lavrar_dias_pagos.py:108`, `app/ponto/views.py:1251-1252,1278`, `app/folha/export.py:1254`, `linhas.md:7`)
-- **Consulta.** Selecionar `DiaPago` diário, versão motor, com `minutos_abonados=0`, confrontando cada par colaborador/data com `grade_da_celula` e `por_dia_da_grade` para identificar ausência de ata ou célula. Contar colaboradores e dias distintos. Censar consumidores de `soma_da_competencia`, incluindo o contador da porta de exportação. (`app/escala/services/leitor_celula.py:514-526,547-557`, `app/ponto/services/dia_pago.py:421-437,583-602`, `app/folha/porta_export.py:441-456,514-530`)
-- **Origem e arquivos.** É contrato de esquema e escritor. `ponto/models.py`, migration, `ponto/services/dia_pago.py`, selo e leitores censados. Pelo menos quatro arquivos. Deve distinguir ausência de ata de zero decidido e preservar a exportada pela L-092. (`app/docs/LEIS.md:127`)
-- **Pré-requisito.** `JUSTIFICATIVA-PAGA-O-PERIODO`, explicitamente nomeado, antes da mudança do campo. (`linhas.md:7`, `app/docs/CORTES.md:629`)
-
-## Quadro final
-
-| Linha e item | Existe hoje | Alcance a medir | Tamanho da cura em arquivos | Pré-requisito |
-|---|---|---|---:|---|
-| A4-PUSH 1. API | Sim | Zero colabs no dado. Reaberturas/dias (`api/views.py:1819`) | 2 | Entrada de obra não satisfeita |
-| A4-PUSH 2. Push duplo | Sim | Ausências com chamado criado (`ponto/views.py:2695`) | 2 | — |
-| A4-PUSH 3. Frases | Sim | Ausências/Perguntas por estado (`materializacao.py:1095`) | 3–4 | — | [nao verificado]
-| A4-PUSH 4. Histórico | Sim | Painéis com histórico (`ponto/views.py:2037`) | 2 | — |
-
-
-[truncado em 20000 de 23233 caracteres]
-
-_5474 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5475 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
