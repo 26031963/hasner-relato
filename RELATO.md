@@ -733,6 +733,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 23:27 colhido BUG-ORFAO-COM-PAR construtor_or4/r.rc (23:25 rc=0): transacao curta, commit c5ea46617 na copia; bloqueia 1, o selo F5 exige a trava dentro do E2
 - 23:27 DECISAO TECNICA BUG-ORFAO-COM-PAR: o contrato do selo F5 fica; a chamada avulsa do E2 volta a travar sempre e so a chamada de dentro do bloco curto dispensa a trava; no selo mudam so as ancoras que citam o texto antigo
 - 23:27 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: construtor_c7 (itens 1 a 4 do aval) -> Codex | BUG-ORFAO-COM-PAR: construtor_or5 -> Codex
+- 23:31 colhido ABONO-LE-O-CATALOGO recorte_a10/r.rc (23:31 rc=0): controle verde (329 testes), RED vermelho, 3 mutantes mortos; verif_a10 no Codex
 - 23:09 DESPACHO PETREA-WRAPPER-SALDO: as tres perguntas da ENTRADA-DE-OBRA para cada item do saldo -> Codex leitura
 - 23:13 colhido PETREA-WRAPPER-SALDO entrada/r.rc (23:13 rc=0): nenhum dos 9 itens vira obra; defeitos menores seguem no codigo, com 0 caso no repositorio nos que o censo alcancou (a arvore viva tem 4 pastas vazias em .claude/, que o git nao versiona); fechada sem obra no BACKLOG, com a lista e a correcao de cada um em logs/PETREA-WRAPPER-SALDO/entrada/r.md
 - 20:26 colhido SEM-TRANSBORDO-VM-V2-1912-2025 r.rc (20:24 rc=0): conferencia vermelha, 5 divergencias na regra de escolha; devolvido ao chat, nada registrado
