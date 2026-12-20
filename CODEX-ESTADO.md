@@ -1,7 +1,169 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 03:31** · publicado em **20/12/2026 03:31** (UTC-3)
+> Ultima resposta processada: **20/12/2026 03:36** · publicado em **20/12/2026 03:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 03:36 · sessao 66a627ce7339 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | proximo: corrigir fechamento parcial no Resolver e completar as provas | onde: app/ponto/services/veredito_celula.py:490-524
+
+## Achados
+
+### B1 — BLOQUEIA — Recusa de uma batida permite carimbar o dia
+
+O Resolver registra os erros de cada batida recusada, mas só desfaz o ato quando `erros and not acoes`. Havendo uma batida gravada, segue para `fechar_o_fio_do_dia`, que pode lavrar o veredito administrativo. `app/ponto/services/veredito_celula.py:490-524,235-236`.
+
+**Contraexemplo:** turno de 20/11, 19h–07h, com novembro aberto e dezembro exportado. O preenchimento da entrada em 20/11 pode passar pela F6, enquanto a saída em 21/11 é recusada. O Resolver conserva a entrada e alcança o fechamento do dia. A tela de produção chama essa porta com `motivo` declarado. `app/ponto/views.py:3651-3655`, `app/ponto/services/veredito_celula.py:436-469,490-524`, `app/ponto/janelas.py:108-116`.
+
+O defeito é preexistente ao x_7, mas impede certificar o requisito 6, que exige conferir todos os consumidores da recusa. A execução desse cenário específico [nao verificado].
+
+### F1 — FILA — Fixtures de conversa e exceção precisam nascer pelo produtor
+
+O RED da conversa cria diretamente uma pergunta `conversa=True`, `tipo_resposta='hora'`. O emissor de produção impede precisamente esse nascimento quando falta o dia do turno. `app/ponto/tests/test_guarda_f6_dia_julgado.py:187-198`, `app/chamados/services/disputa_emissao.py:451-458`.
+
+A exceção também usa uma categoria artificial, `entrada_bloqueada`. O produtor de anuência utiliza `categoria` e `modulo_origem` iguais a `batida_fora_horario`, módulo exigido pelas duas telas que oferecem aprovação. `app/ponto/tests/test_guarda_f6_dia_julgado.py:162-179`, `app/ponto/services/triagem_batida.py:348-359`, `app/templates/chamados/detalhe_local.html:224`, `app/templates/chamados/partials/modal_fio.html:630`.
+
+### F2 — FILA — Custo adicional sem medição do lote
+
+Cada ajuste sem dia declarado passa a carregar o histórico apurável do colaborador. Uma conversa materializada pode repetir essa carga na testemunha e no escritor. `app/ponto/turnos.py:3160-3224`, `app/chamados/services/materializacao.py:927-932,1684-1698`, `app/ponto/registro_batida.py:208-212`. Custo medido na frota [nao verificado].
+
+### F3 — FILA — Janela de concorrência entre julgamento e escrita
+
+A F6 é consultada antes da criação da batida, sem aquisição de trava nesse trecho. Uma entrada offline de 20/11 registrada entre o julgamento da tentativa de saída de 21/11 e sua gravação pode alterar o turno que reivindica essa saída. `app/ponto/registro_batida.py:192-229`, `app/api/views.py:566-580,660-673`.
+
+A efetiva ocorrência desse entrelaçamento e seu efeito sobre competência exportada [nao verificado].
+
+### F4 — FILA — Rebase das catracas
+
+Confirmei pelo instrumento estático da cópia os números A1=6, B1=43, pareadores=9 e derivações=46. Falta exclusivamente a ocorrência B1 de `dia_posicional_completo`, congelada no registro anterior. `app/core/medida_turno_do_par.py:447-453`, `app/core/tests/test_medida_turno_do_par.py:131-132,229,287`, `app/ponto/propositor.py:341-352`.
+
+O descompasso pertence à alteração do propositor em x_1. O x_7 preserva a ocorrência B1 física da F6. `app/ponto/janelas.py:107`, `app/core/tests/test_medida_turno_do_par.py:271`.
+
+## Verificação dos dez quesitos
+
+### 1. Censo de F6
+
+Quatro chamadores de produção encontrados.
+
+| Chamador | Argumento entregue |
+|---|---|
+| `app/ponto/registro_batida.py:207-212` | Dia declarado ou T1 por tentativa |
+| `app/ponto/services/flip_batida.py:38-43` | T1 da batida existente |
+| `app/chamados/services/materializacao.py:925-932` | Dia declarado ou T1 por tentativa |
+| `app/escala/management/commands/lavrar_foto_folgas.py:85-93` | `dia_administrativo` |
+
+Censo dos testes e dublês. [nao verificado]
+
+- Chamadas diretas migradas em `app/chamados/tests/test_bug_par_projetado.py:689,704,822` e `app/ponto/tests/test_f4e_ordem_batida.py:241-243`.
+- Apelido `real` e dublê `so_a_saida` migrados em `app/chamados/tests/test_bug_par_projetado.py:721-727`.
+- Lambda de assinatura migrada em `app/chamados/tests/test_dia_batida_c1.py:411-421`.
+- Dublês genéricos compatíveis em `app/chamados/tests/test_bug_par_sem_banco.py:159-178`, `app/chamados/tests/test_bug_par_volta.py:134`, `app/ponto/tests/test_dedup_retratada_c2.py:110`, `app/ponto/tests/test_dia_batida_c1.py:49-54`, `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:108`, `app/ponto/tests/test_juiz_unico_eventos.py:804`, `app/ponto/tests/test_resolver_f1a.py:171`, `app/ponto/tests/test_resolver_passa_na_frente.py:470`.
+- Preservação e restauração da função em `app/ponto/tests/test_resolver_f1a_grade.py:170-176`.
+- Chamadas sem dia deliberadamente inválidas e dublês novos em `app/ponto/tests/test_guarda_f6_dia_julgado.py:105-159`.
+
+### 2. Dia físico e dia do turno
+
+A guarda calcula as competências pelo corte da empresa, usando a data física em horário local. Com corte 21, dia do turno 20/11 e instante físico 21/11, consulta novembro primeiro e dezembro depois, se necessário. Quando ambos estão fechados, prevalece a mensagem de novembro. Se pertencem à mesma competência, faz uma consulta mensal. `app/ponto/janelas.py:23-63,97-116`.
+
+T1 e F6 utilizam `timezone.localtime`, com `America/Sao_Paulo` configurado. `app/ponto/turnos.py:52-55`, `app/config/settings/base.py:94-96`.
+
+### 3. Quando T1 responde `None`
+
+A tentativa é reapresentada em memória, com PK `None`. O mapa começa contendo o dia local de todas as marcas e sobrepõe o dia dos turnos reclamantes. Portanto:
+
+| Situação | Resposta |
+|---|---|
+| Sem escala | Dia local ou dia reclamado |
+| Primeiro dia, sem histórico | A tentativa integra o histórico |
+| Transferência | Julgamento por segmentos de vínculo |
+| Batida avulsa do DP | Dia local se nenhum turno a reclama |
+
+`app/ponto/turnos.py:3082-3100,3109-3117,3175-3195,1885-1960`.
+
+Nenhuma dessas condições, por si, produz `None`. Batida retratada sem reapresentação, batida ausente ou sem PK são situações de ausência de resposta. `app/ponto/turnos.py:2992-3024,3089-3099`.
+
+A recusa obrigatória diante de `None` atende D1. Ocorrências reais dessas quatro situações em produção [nao verificado].
+
+### 4. Testemunha, escritor e precedência
+
+Para o mesmo slot e a mesma carga, ambos entregam o mesmo tipo e consultam T1 quando falta o dia declarado. `app/chamados/services/materializacao.py:927-934,1684-1698`, `app/ponto/registro_batida.py:208-214`.
+
+A precedência K6 → F6 → espera 163 está preservada. No par, a testemunha passa os tipos das duas metades. A recusa F6 do escritor atravessa o rollback pelo registro compartilhado. `app/chamados/services/materializacao.py:920-924,1021-1037,1046-1051,1709-1739`, `app/chamados/services/validacao.py:681-698`.
+
+A equivalência diante de mudança do histórico durante o ato permanece sujeita a F3.
+
+### 5. Batida de chão
+
+As duas cascas da API e a porta web passam `autoridade_humana=False`. O default de `fato_de_chao` conserva essas chamadas fora da F6 e da nova consulta por tentativa. `app/api/views.py:660-673`, `app/api/views_core.py:648-661`, `app/ponto/services/triagem_batida.py:715-726`, `app/ponto/registro_batida.py:202-214`.
+
+A regularização externa confirmada mantém seu comportamento anterior pela mesma classificação. `app/chamados/services/regularizacao_ext.py:67-78`, `app/chamados/tests/test_reg_externa_fechado_e_trancado.py:78-83`.
+
+### 6. Consumidores de `(None, texto)`
+
+| Porta | Resultado da conferência |
+|---|---|
+| Aprovar exceção | Interrompe antes dos efeitos. `app/chamados/services/acoes_chamado.py:52-83` |
+| Plantio de hora | Recusa ou rollback do par. `app/chamados/services/materializacao.py:1704-1740` |
+| Plantio de âncora | Retorna antes da ocorrência. `app/chamados/services/materializacao.py:1814-1839` |
+| Aprovação individual de justificativa | Interrompe antes da aprovação. `app/ponto/services/justificativa.py:215-242` |
+| Materialização retroativa pelo DP | Interrompe antes do vínculo e fechamento. `app/ponto/services/justificativa.py:544-575` |
+| Aprovação em lote de justificativas | Levanta erro e desfaz o item. `app/ponto/views.py:1870-1919` |
+| APIs e PWA | Retornam diante da colisão. `app/api/views.py:675`, `app/api/views_core.py:663`, `app/ponto/services/triagem_batida.py:728-736` |
+| Regularização externa | Registra conflito; conserva a política de lote. `app/chamados/services/regularizacao_ext.py:74-81` |
+| Resolver célula | **Falha B1.** `app/ponto/services/veredito_celula.py:490-524` |
+
+### 7. Legibilidade
+
+A recusa desconhecida ganha categoria própria, anterior à regra genérica de competência. O único leitor produtivo encontrado com comparação explícita a `COMPETENCIA_APROVADA` foi ampliado para aceitar as duas categorias no transporte da recusa do par. `app/chamados/catalogo/recusa.py:50-62,99-110`, `app/chamados/services/materializacao.py:1709-1713`.
+
+Modal e cartão exibem o detalhe de `bloqueada_competencia`. Notas e respostas de validação consomem o catálogo. A aprovação de exceção entrega a mensagem pelo mesmo envelope HTMX/Django. `app/templates/chamados/partials/modal_fio.html:237-240`, `app/templates/chamados/partials/_pergunta_card.html:48`, `app/chamados/services/materializacao.py:1904,1935-1936`, `app/chamados/services/acoes_disputa.py:43-44,176-179`, `app/core/respostas.py:167-174`.
+
+### 8. RED, mutantes e volta
+
+O placar x_4 informa controle verde e seis mutantes mortos. A correspondência estática entre mutação e asserção é correta. [nao verificado]
+
+| Mutante | Asserção que o mata |
+|---|---|
+| M1 | Recusa sem dia e zero consultas. `app/ponto/tests/test_guarda_f6_dia_julgado.py:116-125` |
+| M2 | Dezembro exportado recusa. `app/ponto/tests/test_guarda_f6_dia_julgado.py:80-87` |
+| M3 | Novembro aprovado recusa. `app/ponto/tests/test_guarda_f6_dia_julgado.py:69-78` |
+| M4 | Duas abertas gravam, com consulta T1. `app/ponto/tests/test_guarda_f6_dia_julgado.py:89-102` |
+| M5 | Chão entra com ambas fechadas. `app/ponto/tests/test_guarda_f6_dia_julgado.py:138-148` |
+| M6 | Exceção conserva chamado e retorna motivo determinado. `app/ponto/tests/test_guarda_f6_dia_julgado.py:162-185` |
+
+Os tracebacks individuais de x_4 [nao verificado]. A cobertura por produtores reais tem a ressalva F1.
+
+Os seis vermelhos de x_5 são explicáveis pelo mesmo registro desatualizado. Cinco testes consultam os números ou ocorrências congelados e o sexto chama a própria `_catraca`. `app/core/tests/test_medida_turno_do_par.py:480-486,518-550,625-633,768-775,899-906`, `app/chamados/tests/test_e3_c8c_sem_banco.py:153-164`.
+
+A medição estática reproduz F4. Nenhuma regressão funcional da volta consta do x_5 fornecido.
+
+### 9. Custo
+
+Consultas identificáveis estaticamente, considerando colaborador com empresa.
+
+| Situação | Antes | Agora |
+|---|---:|---:|
+| Dia forte informado | 2–3 | 2–3 |
+| Sem dia forte, mesma competência | 2 | 5–6 |
+| Sem dia forte, competências distintas, primeira aberta | 2 | 6–7 |
+
+A F6 consulta o corte e até dois fechamentos. T1 acrescenta a carga de batidas, células, vínculos e eventual geradora fora dos candidatos. Os números excluem os demais efeitos da escrita. `app/ponto/janelas.py:49-63,110-116`, `app/ponto/turnos.py:3160-3224`, `app/escala/alimentacao.py:54-78,147-161`.
+
+Chamadores em lote relevantes são o passivo validado, a materialização de disputas, o lote de justificativas e a lavratura de folgas. Esta última conserva o custo anterior da F6. `app/chamados/services/passivo_validado.py:359-384,624-641`, `app/chamados/services/materializacao.py:2473-2497`, `app/ponto/views.py:1860-1919`, `app/escala/management/commands/lavrar_foto_folgas.py:103-124`.
+
+### 10. Classes de reprovação
+
+- **Segundo juiz:** nenhuma autoridade nova no delta. F6 e T1 seguem como fontes. `app/ponto/janelas.py:87-116`, `app/ponto/turnos.py:3074-3100`.
+- **Segundo escritor:** a criação permanece no chokepoint. `app/ponto/registro_batida.py:225-234`.
+- **Relógio:** a projeção permanece vinculada ao instante recebido. `app/ponto/janelas.py:107`, `app/ponto/turnos.py:3091`.
+- **Derivação paralela:** a ocorrência física passou de J para P. `app/ponto/tests/test_contract_no_batida_date.py:258`.
+- **Selo sem mordida:** seis mutantes mortos segundo x_4, com a limitação de F1.
+- **Ordem de trava:** F3 permanece pendente.
+- **Campo com dois significados:** `dia_da_guarda` é variável local. Os argumentos do fechamento continuam usando `data_turno` original. `app/ponto/registro_batida.py:208-212,225-233`.
+
+**Alteração efetiva de competência exportada em produção:** [nao verificado]. Os anexos fornecem diffs e placares, sem registros de produção que permitam essa comparação.
+
+A cópia não contém metadados Git acessíveis para confirmar independentemente o hash informado [nao verificado]. A verificação foi somente leitura.
 
 ## 20/12 03:31 · sessao 6a2329eeba79 · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
 
@@ -2197,13 +2359,4 @@ Diff restrito a `app/api/views.py`, `app/folha/tests/test_os6_botao_do_dia_c6.py
 
 **Verde refere-se à compilação.** Suite, RED e morte dos mutantes permanecem [nao verificado], para certificação pelo Code e verificador opus. [nao verificado]
 
-## 20/12 02:54 · sessao 18438485c94e · - · - · origem=Ronald (tmux)
-
-- O C6 precisa de proteção contra escrita indireta. O caminho da tranca chama `get_user_sistema()`, que usa `get_or_create`. Consulte previamente `User.objects.only('pk').get(username='sistema').pk` e use `tranca_em_lote(sistema_pk=...)`. Dentro desse contexto, `tranca_da_consulta(perguntas)` também concentra as consultas da tranca. (`app/core/utils.py:6-18`, `app/chamados/juizes.py:1395-1409`, `:1308-1346`)
-- `pergunta_viva(p, agora=agora)` usa `DecisaoPergunta.composta`, que aproveita `prefetch_related('decisoes')`. Sua avaliação utiliza a FK original `p.celula`. (`app/chamados/juizes.py:936`, `:1595-1665`, `app/chamados/models.py:4852`, `:5024-5055`, `:5150-5163`)
-- `periodos_do_dia(cel, None, com_intervalo=False, conferir_tipo_nominal=True)` verifica a correspondência DNA/ata, inclusive quantidade, horas e tipos dos marcos. O retorno contém `desalinhado`, `papeis` e `nao_sei`, este último listando chaves com estado de lâmpada indeterminado. Sem marcos nominais ou com ata incompleta, retorna `desalinhado=True`, salvo forma posicional reconhecida do intermitente. Para a sonda, exigir `papeis` preenchidos, `desalinhado=False` e `nao_sei` vazio. Função expressamente de leitura e sem motor. (`app/ponto/juiz_batida.py:225-235`, `:249-299`, `:321-350`)
-- `motivos_pela_ata` devolve `[]` também sem marcos vencidos ou sem testemunha, portanto seu vazio isolado é insuficiente. `_marcos_faltantes` fornece estado explícito da leitura e é a alternativa quando falta ata. (`app/chamados/services/fabrica_da_celula.py:52-74`, `app/chamados/services/declaracao_texto.py:87-144`)
-- Desabilitar temporariamente logging protege a saída. O C6 pode alcançar `_tipo_pelo_marco`, que registra resposta pessoal em caso de divergência. `engolidos()` permite detectar contadores alterados durante avaliações. (`app/chamados/services/materializacao.py:583-591`, `app/core/observ.py:60-82`)
-- Custo esperado por lote: duas consultas de perguntas e decisões, uma de trilha de nascimento, uma de células para cruzamento, uma por empresa/competência na tranca e até cinco consultas de toque humano. (`app/chamados/models.py:5038`, `app/chamados/juizes.py:1133-1137`, `:1197-1218`, `:1448-1503`) Avaliações sem veredito podem carregar todo o histórico de batidas, células e vínculos de cada colaborador. O pareador utiliza constantes do motor sem executá-lo. Recomendo a sombra. (`app/ponto/turnos.py:1447-1451`, `:1710-1715`, `:3140-3233`) Volume real e duração [nao verificado].
-
-_5392 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5393 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
