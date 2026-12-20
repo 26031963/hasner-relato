@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 20:36** · publicado em **20/12/2026 20:37** (UTC-3)
+> Ultima resposta processada: **20/12/2026 20:38** · publicado em **20/12/2026 20:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 20:38 · sessao ffdf37384b5c · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 6 | proximo: reduzir e resolver a incompatibilidade de versoes antes do pouso | onde: app/chamados/services/acoes_disputa.py:30
+
+## 1. Independência da REABRIR
+
+**SIM. A P14 recomposta cumpre seu contrato quando executada integralmente na versão mi7.** `app/chamados/services/validacao.py:795-885`.
+
+- **Motivo obrigatório:** confirmação sem texto, com espaços ou com mais de 300 caracteres é recusada pelo escritor existente. `app/chamados/services/validacao.py:795-806`.
+- **Trilha antes do plantio:** registra autor, IP, horários, diferença e motivo antes do carimbo. Se a trilha falhar, recusa o ato. A devolução retira o aceite da tentativa. `app/chamados/services/validacao.py:814-842,870-885`.
+- **Aviso parcial:** os dois canais comunicam a pendência restante mediante a mesma função, consumida pelo detalhe e pelo fio. `app/chamados/services/acoes_disputa.py:131-189`, `app/chamados/services/fio.py:946-954`.
+- **Declaração textual:** eliminada a confirmação automática da implausibilidade. `app/chamados/services/declaracao_texto.py:747`.
+
+### Dependências de rq1–rq3
+
+| Ponto examinado | Resultado |
+|---|---|
+| Anúncio do Reabrir | Voltou à contagem numérica pelo juiz existente. A P14 acrescenta somente o campo de motivo no formulário de validação. `app/templates/chamados/partials/modal_fio.html:308,410-418`, `app/chamados/templatetags/chamados_tags.py:252-269`. |
+| Leitura composta | Autoridade anterior à REABRIR, utilizada normalmente pela validação e materialização. `app/chamados/models.py:5150-5163`, `app/chamados/services/validacao.py:773-782`. |
+| `test_e3_porta_A_reabrir_nao_planta_segunda` | Exercita o escritor comum de reabertura. A alteração P14 fornece motivo nos horários implausíveis para alcançar as guardas contra plantio duplicado. `app/chamados/tests/test_e3_porta_A_reabrir_nao_planta_segunda.py:111-149,152-180`. |
+| Teste do anúncio | Conserva a expectativa anterior de anúncio numérico e consulta ao juiz. `app/chamados/tests/test_e4c_f5_voltaC3_reabrir.py:104-119`. |
+
+Nenhuma dependência funcional de rq1–rq3 identificada nos trechos que pousam. A comparação histórica dos cinco cherry-picks permanece [nao verificado], pois a cópia carece de metadados Git.
+
+## 2. Preservação das mudanças da main
+
+**SIM, nos quatro arquivos, conforme o delta x_7 fornecido e a conferência da cópia.**
+
+| Arquivo | Evidência da coexistência |
+|---|---|
+| `chamados/services/fio.py` | Preserva a propagação de `hoje` à autoridade de vitalidade e incorpora a declaração textual e o aviso parcial. `app/chamados/services/fio.py:226-237,827-830,946-954`. |
+| `chamados/views.py` | Conserva a permissão do contador de HE e a proteção da reabertura, junto da nova delegação da declaração textual. `app/chamados/views.py:511-513,793-805,1438-1458`. |
+| `chamados/tests/test_saida_noturna_c45_sem_banco.py` | Preserva a simulação da permissão e do seletor de corrigíveis, acrescentando as verificações dos dois pushes. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:250-263,343-373`. |
+| `ponto/services/veredito_celula.py` | Preserva trava, releitura da empresa, veto por competência e seleção da pergunta. Acrescenta o transporte do motivo ao escritor. `app/ponto/services/veredito_celula.py:249-277,310-316`. |
+
+A identidade integral das mudanças de `90bcd7bdb..02f8a79ea` permanece [nao verificado].
+
+## 3. Classe que encerrou a REABRIR
+
+**BLOQUEIA 1 — a mesma classe de incompatibilidade entre módulos residentes reaparece na P14.** `bin/deploy.sh:4-14`.
+
+| Chamador novo | Módulo antigo residente | Consequência deduzida do delta |
+|---|---|---|
+| `acoes_disputa` | `validacao` | `TypeError` pelo argumento novo `motivo_implausivel`, inclusive em validação de hora plausível. `app/chamados/services/acoes_disputa.py:25-31`. |
+| `veredito_celula` | `validacao` | Mesmo erro pela porta Resolver. `app/ponto/services/veredito_celula.py:310-316`. |
+| `views` ou `fio` | `acoes_disputa` | `ImportError` de `acao_aplicar_declaracao_texto`. `app/chamados/views.py:512`, `app/chamados/services/fio.py:829`. |
+| `fio` | `acoes_disputa` | `ImportError` de `avisar_regularizacao` depois da chamada ao materializador e do registro de auditoria. `app/chamados/services/fio.py:946-954`. |
+
+**Há caminho pelas portas reais para a residência anterior dos módulos.**
+
+- A conferência da data importa `validacao` antes de conferir sequer o método HTTP. Uma requisição anterior à publicação pode deixar esse módulo residente. `app/chamados/views.py:1343-1349`.
+- A validação inline importa `acoes_disputa` antes da recusa departamental e antes de importar `fio`. Uma recusa pode deixar o primeiro módulo residente, permitindo a importação posterior do segundo. `app/chamados/views_cobrar.py:154-162`.
+
+Os templates acrescentam campos HTML comuns, sem exigir tag nova. `app/templates/chamados/partials/_pergunta_card.html:83-91`, `app/templates/chamados/partials/modal_fio.html:303-311`, `app/templates/ponto/partials/_veredito_dia.html:24-33`.
+
+A reprodução com versões misturadas permanece [nao verificado]. O PRINCIPIO determina que essa dúvida bloqueia. `CLAUDE.md:162-167`.
+
+## 4. ENTRADA-COM-APETITE-V2
+
+O corte `ENTRADA-COM-APETITE-V2-2012-1905` e seu texto literal em `logs/AVAIS-2012/` permanecem [nao verificado]. Aplico a lei disponível na cópia.
+
+- **(1) Já faz?** A main aceita a confirmação sem motivo. A necessidade de correção foi reconhecida na entrada anterior. A incidência histórica não é reconstruível pela trilha existente. `app/docs/BACKLOG.md:1142`, `app/docs/RELATO.md:12042`.
+- **(3) Cabe na saída existente?** Sim. A porta `validar_pergunta` comporta a exigência de motivo e trilha. A entrada da P14 já decidiu por essa correção simples. `app/docs/RELATO.md:11907`, `app/chamados/services/validacao.py:795-837`.
+- **(5) Teto:** sete voltas informadas no pedido. O teto normativo do novo corte permanece [nao verificado].
+
+**DECIDIDO PELA LEI — ENTRADA-DE-OBRA e MENOS-E-MAIS: reduzir ao contrato aprovado na porta existente, resolver a incompatibilidade de publicação e conservar as entregas da P14 | contestável.** `CLAUDE.md:176-180,233-237`, `app/docs/CORTES.md:854-857`.
+
+A abertura automática de mi8 deve aguardar a decisão sobre a classe de bloqueio e a conferência do teto vigente. `CLAUDE.md:214-220`.
+
+## 5. LEI-AKITA e PRINCIPIO
+
+- **Origem e escritor único:** atendidos na árvore mi7. O escritor canônico conserva a decisão e consulta o juiz existente. `app/docs/JUIZES.md:43`, `app/chamados/services/validacao.py:795-842`.
+- **Dinheiro:** preservado o veto K6 antes do plantio e a reconferência posterior. Impacto em minutos ou reais da frota [nao verificado]. `app/chamados/services/validacao.py:214-230,811-813,876-898`.
+- **Mão única:** obrigatório pelo arquivo `app/ponto/services/veredito_celula.py:313`, conforme `CLAUDE.md:159-175`. Opus final [nao verificado].
+- **Regressão funcional:** o dado fornecido comprova controle com 167 testes verdes, RED e morte dos mutantes M1–M3. `x_4_placar.txt:1-5`. A volta registra 21.129 testes, zero vermelhos e Ruff zero. `x_5_volta.txt:1`. [nao verificado]
+- **Regressão de deploy:** permanece o bloqueio descrito no item 3. A suite fornecida não demonstra compatibilidade entre versões residentes. `bin/deploy.sh:9-14`, `CLAUDE.md:162-167`.
+
+### Fila
+
+Mantida a contagem de seis itens informada no enunciado para mi6. O conteúdo integral de `x_9_verif_mi6.md` permanece [nao verificado].
+
+**Veredito:** a retirada da REABRIR preservou a cura funcional da P14. O pouso da mi7 permanece bloqueado pela incompatibilidade de contratos entre módulos durante a publicação. `app/chamados/services/acoes_disputa.py:25-31`, `app/chamados/services/fio.py:946-954`, `CLAUDE.md:162-167`.
 
 ## 20/12 20:36 · sessao 9c2e883ed499 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
@@ -2677,27 +2760,4 @@ O selo do handoff é pétreo por nomear `hook_stop_fila1`. Rito Codex constrói,
 
 - **Cópias anteriores.** O caminho da trava é o da própria árvore (`bin/suite.sh:888`). A classificação deve consultar a autoridade vigente comum. A adesão das cópias anteriores à nova fila permanece [nao verificado].
 
-## 20/12 19:09 · sessao 18e9d202f252 · - · - · origem=Ronald (tmux)
-
-**Censo de sete sítios executáveis na cópia**
-
-| Sítio | Rótulo e identificação disponível |
-|---|---|
-| Suite, volta, inteira e recorte | `ESTEIRA_QUEM=${ESTEIRA_QUEM:-suite}`, caminho `--na-vez "$DIR"` e montagem da árvore. O motivo é variável local e desaparece na chamada da trava. `bin/suite.sh:207,255,887-895` |
-| Pre-push | `pre-push`, árvore efêmera derivada do SHA. Duas tomadas, arsenal e control-plane. Obra específica [nao verificado]. `bin/pre-push.sh:39,142-145,186,198` |
-| Régua | `regua`, árvore viva. `bin/regua.sh:14,165-168` |
-| Régua do relógio | `regua_relogio`, chamada de cron, árvore viva e fuso. `bin/regua_relogio.sh:17-18,49-56` |
-| Vigia, retrato | `vigia_arvore`, suíte e repetição dos vermelhos sobre o retrato. `bin/vigia_arvore.sh:83-88,105-106` |
-| Vigia, confirmação | `vigia_arvore`, confirmação sobre árvore viva. `bin/vigia_arvore.sh:131-135` |
-| Molde da fatia | `fatia`, espera 5400, caminhos `__D__` e nomes de banco com `__FATIA__`. Identidade concreta após expansão [nao verificado]. `bin/molde_fatia/rodar.sh:4,40-45` |
-
-- A volta intermediária passa pela suite com `--dir`, `--volta` ou motivo. No pouso escolhe a suite da própria cópia. `bin/volta_intermediaria.sh:68-79`.
-- Pouso inteiro certificável segue pela pista, recorte de pouso segue pela VM. Outras suites de cópia só chegam à VM mediante fallback autorizado. `bin/suite.sh:367-390,813-832`.
-- Handoff espia diretamente o lock com `flock -n`, sem rótulo de requerente. A sombra mantém recurso independente. `bin/handoff_sessao.sh:263-277`, `bin/sombra_db.sh:23-25`.
-- `sonda_leitura` executa diretamente seu container de leitura, com eventual árvore distinta pelo `SONDA_ARVORE`. Nenhuma tomada direta da trava VM identificada. `bin/sonda_leitura.sh:226-241`. Identidade da `sonda_45b` [nao verificado].
-- ACORDA lança `/bin/bash <lanca>` e acrescenta `ACORDA_GERACAO` e `ACORDA_SHA`. A suite recusa ACORDA na VM com rc 71. `bin/acorda.py:195-201,236-245`, `bin/suite.sh:829-832`.
-- Lançadores manuais destacados seguem a conduta registrada em `app/docs/BACKLOG.md:2044`. Seus arquivos concretos, SHA e identidade [nao verificado].
-
-**Classe.** A precedência vigente enumera as quatro obras e exige passo andável, `app/docs/CORTES.md:830,834`. O item 2 enumera espinha, pouso, push e lateral, `app/docs/CORTES.md:638`. Push tem classe identificável pelo rótulo mesmo sem obra. A classificação de régua, relógio, vigia e pedidos genéricos sem identidade não está determinada por esse item [nao verificado]. O leitor existente dos caminhos `wt-*` admite somente identificação inequívoca pela fila viva, `bin/disjuntor.py:3325-3350`. `CODEX_OBRA` é obrigatório no wrapper, `bin/codex_pergunta.sh:145-146`, sua presença nos demais pedidos [nao verificado].
-
-_5917 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5918 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
