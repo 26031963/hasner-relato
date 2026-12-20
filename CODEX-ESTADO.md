@@ -1,7 +1,369 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:21** · publicado em **20/12/2026 06:22** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:26** · publicado em **20/12/2026 06:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:26 · sessao 656b184f40f4 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/core/tests/test_smoke_clique_painel_situacional_busca.py:207
+
+**Construção concluída na cópia**, sobre a base `9a17b298bea3e9ad96396414280e10bf7ce81ec9`.
+
+- D1–D2. A busca envia `q` ao servidor. A definição instalada pelo partial prevalece sobre a do dashboard, carregada anteriormente no cabeçalho. O filtro local por nome saiu. `app/templates/colaboradores/partials/painel_situacional.html:161,224,257`, `app/templates/core/dashboard2.html:28`.
+- D3. O texto, o foco e o cursor são capturados antes da substituição do painel. Respostas superadas são descartadas e as sentinelas dos lotes pertencem ao painel substituído. `app/templates/colaboradores/partials/painel_situacional.html:180,313`.
+- D4. Termos incompletos usam `palavras_do_nome` e `_so_digitos` do próprio juiz. `app/colaboradores/services/situacional.py:18,24`.
+- D5. A linha registrada em `app/core/juizes.py:793`, os cartões e o paginador foram preservados. `app/templates/colaboradores/partials/painel_situacional.html:45`.
+
+**Prova de construção.** `python3 -m py_compile` passou nos três arquivos Python. `git diff --check` não apontou erros. Suite, REDs e mutantes aguardam execução pelo Code. A tentativa adicional de verificar a sintaxe JavaScript encontrou `node` ausente no ambiente. [nao verificado] [nao verificado]
+
+## RED-CERTO
+
+| Decisão | Mutante | Teste que deve matá-lo | [nao verificado]
+|---|---|---|
+| D1 | Retirar `name="q"` | Busca por matrícula, CPF e nome deixa de entregar o recorte esperado. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:207` |
+| D2 | Restaurar `_qi`, `q` e a comparação com `data-nome` | As linhas encontradas pelo servidor ficam invisíveis. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:218` |
+| D3 | Retirar a atribuição `novaBusca.value=texto` | A primeira resposta apaga a segunda etapa digitada. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:226` |
+| D4 | Restaurar `if f_q:` | `da`, `a` e `de` cortam indevidamente o universo. `app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py:119` |
+| D5 | Apagar a linha `_selEmp/_emp` | Selo existente do registro de juízes. `app/core/tests/test_contract_juiz_tela.py:34` |
+
+Resultados esperados dos REDs e mutantes **[nao verificado]**.
+
+LEI-AKITA: origem=app/templates/colaboradores/partials/painel_situacional.html, testemunha=core.busca.qs_colaborador, RED=app/core/tests/test_smoke_clique_painel_situacional_busca.py, quem-mais-le=app/colaboradores/views.py:2759,2936 e app/templates/core/_posicao_volta.html:67,77 e app/templates/core/dashboard2.html:20, juizes novos=0, padrao=Single Source of Truth
+
+## Diff
+
+Quatro arquivos na cópia, incluindo o novo smoke. **279 inserções e 11 exclusões.**
+
+```diff
+diff --git a/app/colaboradores/services/situacional.py b/app/colaboradores/services/situacional.py
+--- a/app/colaboradores/services/situacional.py
++++ b/app/colaboradores/services/situacional.py
+@@ -15,13 +15,13 @@
+
+ def filtrar_recorte(colabs_qs, *, f_empresa, f_praca, f_q):
+     """Aplica os filtros SQL de empresa, praça e busca da tela e dos lotes."""
+-    from core.busca import qs_colaborador
++    from core.busca import _so_digitos, palavras_do_nome, qs_colaborador
+
+     if f_empresa.isdigit():
+         colabs_qs = colabs_qs.filter(empresa_id=int(f_empresa))
+     if f_praca.isdigit():
+         colabs_qs = colabs_qs.filter(posto__praca_id=int(f_praca))
+-    if f_q:
++    if f_q and (palavras_do_nome(f_q) or _so_digitos(f_q)):
+         colabs_qs = colabs_qs.filter(pk__in=qs_colaborador(f_q).order_by().values('pk'))
+     return colabs_qs
+diff --git a/app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py b/app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py
+--- a/app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py
++++ b/app/colaboradores/tests/test_lote_situacional_mesmo_recorte.py
+@@ -60,7 +60,7 @@
+         # O termo 7321 casa por nome ou matrícula; CPF exige o número inteiro.
+         cls.por_nome = criar(133, posto, 'ALVO 7321', 900133)
+         cls.por_cpf = criar(134, posto, 'ALVO CPF', 900134, cpf='[cpf]')
+-        criar(135, posto, 'FORA DA BUSCA', 900135)
++        cls.fora_busca = criar(135, posto, 'FORA DA BUSCA', 900135)
+         # Casa por nome e cairia no último lote, mas está sem escala vigente.
+         criar(136, posto, 'ZZ ALVO JOSÉ SEM ESCALA', 900136, com_escala=False)
+
+@@ -116,6 +116,22 @@
+     def test_busca_preserva_o_gate_de_operacao_na_tela_e_no_lote(self):
+         self._assert_recorte({'q': 'jose alvo'}, self.alvos)
+
++    def test_termo_em_edicao_so_filtra_com_palavra_de_busca_ou_digito(self):
++        universo = [*self.alvos, self.fora_praca, self.fora_empresa,
++                    self.por_nome, self.por_cpf, self.fora_busca]
++        for filtros in ({}, {'q': 'da'}, {'q': 'a'}, {'q': 'de'}):
++            with self.subTest(filtros=filtros):
++                self._assert_recorte(filtros, universo)
++
++        # Um só dígito ainda busca por matrícula.
++        alvos = [c for c in self.alvos if '9' in str(c.matricula_hasner)]
++        esperados = sorted([*alvos, self.por_nome, self.por_cpf, self.fora_busca],
++                           key=lambda c: (c.nome, c.pk))
++        self._assert_recorte({'q': '9'}, esperados)
++        # O recorte cabe na primeira página, mas a porta do lote também filtra.
++        lote = self.client.get(self.url_lote, {'q': '9', 'offset': 0})
++        self.assertEqual(self._ids(lote), [c.pk for c in esperados])
++
+     def test_lote_recusa_sem_acao_antes_de_consultar_colaborador(self):
+         self.client.force_login(self.staff)
+         with CaptureQueriesContext(connection) as consultas:
+diff --git a/app/templates/colaboradores/partials/painel_situacional.html b/app/templates/colaboradores/partials/painel_situacional.html
+--- a/app/templates/colaboradores/partials/painel_situacional.html
++++ b/app/templates/colaboradores/partials/painel_situacional.html
+@@ -43,7 +43,6 @@
+     var st=getSt();
+     st=window.__psFifo(st); setSt(st);
+     var _selEmp=document.querySelector("select[name='empresa_id']");var _emp=(_selEmp&&_selEmp.value)?(_selEmp.options[_selEmp.selectedIndex].text||"").trim().toLowerCase():"";
+-    var _qi=document.getElementById('ps-q');var q=_qi?_qi.value.trim().toLowerCase():'';
+     var tab=document.getElementById('tab-saude');
+     if(tab){ Array.prototype.forEach.call(tab.querySelectorAll('tr.ps-row'),function(r){
+       var ok=true;
+@@ -54,7 +53,6 @@
+       if(st.l24==1&&r.getAttribute('data-l24')!=='1')ok=false;
+       if(st.geo==1&&r.getAttribute('data-geo')!=='vermelho')ok=false;
+       if(st.plats&&st.plats.length&&st.plats.indexOf(r.getAttribute('data-plat'))===-1)ok=false;
+-      if(q&&(r.getAttribute('data-nome')||'').indexOf(q)===-1)ok=false;
+       r.setAttribute('data-filtered',ok?'0':'1');
+     }); }
+     var any=!!(st.push||st.login||st.leds.length); [nao verificado]
+@@ -159,28 +157,37 @@
+     window.__psPage+=d;
+     window.__psPaginar();
+   };
++  var pedidoPainel=0;
+   /*PS_FILTER_PORT*/ window.filtrarPainelAninhado=function(){
+     if(window.__psTimer)clearTimeout(window.__psTimer);
+     window.__psTimer=setTimeout(function(){
+       var root=document.querySelector('[data-ps-root]');
+-      var corpo=root?root.parentElement:document.getElementById('painel-aninhado-corpo');
+-      if(!corpo)return;
+-      var qc=corpo.querySelector('form');
++      if(!root)return;
++      var corpo=root.parentElement;
++      var qc=root.querySelector('form');
+       var params=new URLSearchParams();
+-      var foco=null,ss=null,se=null,ae=document.activeElement;
+       if(qc){
+         qc.querySelectorAll('select, input').forEach(function(el){ if(el.name&&el.value!=='')params.set(el.name,el.value); });
+         /* sticky praca: '' TEM que ir no GET (ausente = servidor recarrega a pref gravada e o select 'pula' de volta) */
+         var _prSel=qc.querySelector("select[name='praca_id']"); params.set('praca_id', _prSel?_prSel.value:'');
+-        if(ae&&ae.name&&qc.contains(ae)){ foco=ae.name; try{ss=ae.selectionStart;se=ae.selectionEnd;}catch(e){} }
+       }
++      var pedido=++pedidoPainel;
+       if(window.__psCtl){try{window.__psCtl.abort();}catch(e){}}
+       window.__psCtl=(window.AbortController?new AbortController():null);
+       var opt=window.__psCtl?{signal:window.__psCtl.signal}:{};
+       fetch('/colaboradores/painel-situacional/?'+params.toString(),opt)
+         .then(function(r){return r.text();})
+         .then(function(h){
++          if(pedido!==pedidoPainel||!root.isConnected)return;
++          // A pessoa pode ter continuado digitando enquanto este GET respondia.
++          var foco=null,ss=null,se=null,ae=document.activeElement;
++          if(ae&&ae.name&&qc&&qc.contains(ae)){ foco=ae.name; try{ss=ae.selectionStart;se=ae.selectionEnd;}catch(e){} }
++          var busca=root.querySelector('#ps-q');
++          var texto=busca?busca.value:null;
++          // Os lotes antigos têm como alvo sentinelas deste root, removido na troca.
+           corpo.innerHTML=h;
++          var novaBusca=corpo.querySelector('#ps-q');
++          if(novaBusca&&texto!==null)novaBusca.value=texto;
+           if(window.htmx)try{htmx.process(corpo);}catch(e){}
+           if(foco){ var nf=null; var f2=corpo.querySelector('form');
+             if(f2)Array.prototype.some.call(f2.querySelectorAll('select, input'),function(el){ if(el.name===foco){nf=el;return true;} return false; });
+@@ -247,7 +254,7 @@
+       <option value="{{ pr.pk }}" {% if f_praca == pr.pk|stringformat:"s" %}selected{% endif %}>{{ pr.nome }}</option>
+       {% endfor %}
+     </select>
+-    <input type="search" id="ps-q" value="{{ f_q }}" autocomplete="off" oninput="if(window.__painelFiltroApply)window.__painelFiltroApply()" placeholder="Buscar por nome/CPF/matricula"
++    <input type="search" id="ps-q" name="q" value="{{ f_q }}" autocomplete="off" oninput="if(window.filtrarPainelAninhado)filtrarPainelAninhado()" placeholder="Buscar por nome/CPF/matricula"
+       style="padding:5px 10px;border-radius:6px;border:1px solid #cbd5e1;font-size:12px;flex:1;min-width:200px;">
+   </form>
+   <!-- Abas -->
+diff --git a/app/core/tests/test_smoke_clique_painel_situacional_busca.py b/app/core/tests/test_smoke_clique_painel_situacional_busca.py
+new file mode 100644
+--- /dev/null
++++ b/app/core/tests/test_smoke_clique_painel_situacional_busca.py
+@@ -0,0 +1,245 @@
++"""Busca digitada no situacional, nas duas portas de abertura do painel."""
++import json
++from datetime import time, timedelta
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from urllib.parse import urlencode
++
++from django.contrib.auth.models import User
++from django.templatetags.static import static
++from django.test import TestCase, override_settings
++from django.urls import reverse
++from django.utils import timezone
++from django.utils.html import json_script
++from django.utils.translation import override
++from freezegun import freeze_time
++
++from colaboradores.models import Colaborador, Empresa, Posto, Praca
++from core.tests.smoke_processo import PRAZO_SMOKE_CHROMIUM_S, executa_com_prazo
++from core.tests.test_smoke_chromium import chromium, renderiza
++from core.tests.test_smoke_clique_feriado_vira_trabalho import CHROMIUM_JS, CSP_FICHA
++from escala.models import EscalaColaborador, TipoEscala
++
++
++SONDA = r"""
++<script>
++const {termos, corrida, urlTela, urlLote} = JSON.parse(document.getElementById('busca-smoke').textContent);
++const registra = medidas => window.smokeRegistra(JSON.stringify({pronto: true, ...medidas}));
++const raiz = () => document.querySelector('[data-ps-root]');
++const campo = () => raiz()?.querySelector('#ps-q');
++const recorte = () => new URLSearchParams(raiz()?.dataset.voltaFiltros).get('q');
++const linhas = () => [...(raiz()?.querySelectorAll('#tab-saude tr.ps-row') ?? [])];
++const ids = () => linhas().map(linha => linha.id);
++const visiveis = () => linhas().filter(linha => linha.getClientRects().length &&
++  getComputedStyle(linha).visibility === 'visible').map(linha => linha.id);
++const espera = async (condicao, prazo = 5000) => {
++  const fim = performance.now() + prazo;
++  while (!condicao() && performance.now() < fim) {
++    await new Promise(resolve => setTimeout(resolve, 15));
++  }
++  return Boolean(condicao());
++};
++const digita = texto => {
++  const input = campo();
++  input.focus();
++  input.value = texto;
++  input.setSelectionRange(texto.length, texto.length);
++  input.dispatchEvent(new Event('input', {bubbles: true}));
++};
++
++// As respostas são GETs reais do Client interceptados pelo CDP. Na corrida,
++// seguramos a entrega de dois fetches e o onload do lote, sem forjar HTML.
++let soltaPrimeira, soltaSegunda, soltaLote, alvoLote, statusLote, loteComLinhas;
++const pedidos = [];
++const fetchReal = window.fetch.bind(window);
++window.fetch = async (url, opcoes) => {
++  const rota = new URL(url, location.href);
++  const q = rota.searchParams.get('q') || '';
++  if (rota.pathname === urlTela) pedidos.push(q); [nao verificado]
++  const resposta = await fetchReal(url, opcoes);
++  if (corrida && rota.pathname === urlTela) {
++    if (q === termos[0] && !soltaPrimeira) {
++      await resposta.clone().text();
++      await new Promise(resolve => {soltaPrimeira = resolve;});
++    }
++    if (q === termos[1]) await new Promise(resolve => {soltaSegunda = resolve;});
++  }
++  return resposta;
++};
++document.body.addEventListener('htmx:beforeSend', evento => {
++  const detalhe = evento.detail;
++  const rota = new URL(detalhe.pathInfo.finalRequestPath, location.href);
++  if (!corrida || rota.pathname !== urlLote || rota.searchParams.get('q') !== termos[0]) return;
++  const xhr = detalhe.xhr;
++  const onload = xhr.onload;
++  alvoLote = detalhe.target;
++  xhr.onload = evento => {
++    statusLote = xhr.status;
++    loteComLinhas = xhr.responseText.includes('class="ps-row"');
++    soltaLote = () => onload.call(xhr, evento);
++  };
++});
++
++window.addEventListener('load', async () => {
++  const botao = document.getElementById('btn-painel-sit');
++  if (botao) botao.click(); // No dashboard, o painel abre por DOMContentLoaded.
++  const pronta = () => campo() && linhas()[0]?.hasAttribute('data-filtered');
++  if (!await espera(pronta)) return registra({motivo: 'Painel não abriu com linhas filtráveis'});
++
++  if (!corrida) {
++    const medidas = [];
++    for (const termo of termos) {
++      const anterior = raiz();
++      digita(termo);
++      const trocou = await espera(() => raiz() !== anterior && recorte() === termo && pronta());
++      medidas.push({termo, trocou, recorte: recorte(), ids: ids(), visiveis: visiveis(), [nao verificado]
++        texto: campo().value, foco: document.activeElement === campo()});
++    }
++    return registra({medidas, pedidos});
++  }
++
++  digita(termos[0]);
++  if (!await espera(() => soltaPrimeira)) return registra({motivo: 'Primeiro GET da busca ausente', pedidos});
++  // A segunda etapa é escrita no mesmo campo, enquanto a primeira resposta espera.
++  digita(termos[1]);
++  soltaPrimeira();
++  if (!await espera(() => recorte() === termos[0] && pronta())) {
++    return registra({motivo: 'Primeiro recorte não foi entregue', pedidos});
++  }
++  const aposPrimeira = {texto: campo().value, foco: document.activeElement === campo(),
++    cursor: campo().selectionStart};
++  if (aposPrimeira.texto !== termos[1]) {
++    return registra({aposPrimeira, pedidos, motivo: 'A primeira resposta apagou a segunda etapa da digitação'});
++  }
++  if (!await espera(() => soltaSegunda && soltaLote)) {
++    return registra({aposPrimeira, pedidos, motivo: 'Segundo GET ou lote antigo ausente'});
++  }
++  // O lote da busca anterior já respondeu, porém ainda não executou o swap.
++  soltaSegunda();
++  if (!await espera(() => recorte() === termos[1] && pronta())) {
++    return registra({aposPrimeira, pedidos, motivo: 'Recorte final não foi entregue'});
++  }
++  soltaLote();
++  registra({aposPrimeira, pedidos, statusLote, loteComLinhas, loteDesligado: !alvoLote.isConnected,
++    texto: campo().value, foco: document.activeElement === campo(), recorte: recorte(),
++    ids: ids(), visiveis: visiveis()});
++});
++</script>
++"""
++
++
++@freeze_time('2026-12-19 15:00:00Z')
++@override_settings(STATIC_ROOT=Path(__file__).resolve().parents[2] / 'static')
++class SmokeCliquePainelSituacionalBuscaTest(TestCase):
++    ABERTURAS = ('core:dashboard', 'core:painel_operacional')
++
++    @classmethod
++    def setUpTestData(cls):
++        cls.admin = User.objects.create(username='admin-smoke-situacional', is_staff=True, is_superuser=True)
++        empresa = Empresa.objects.create(razao_social='Empresa smoke situacional', ativa=True, em_rollout=True)
++        praca = Praca.objects.create(nome='Praca smoke situacional', cidade='Londrina', estado='PR')
++        cls.posto = Posto.objects.create(nome='Posto smoke situacional', empresa=empresa, praca=praca)
++        cls.escala = TipoEscala.objects.create(
++            codigo='SMOKE_SIT_12X36', descricao='Smoke situacional', tipo_ciclo='12x36',
++            hora_inicio=time(7), hora_fim=time(19), minutos_jornada=720)
++        cls.alvo = cls._criar(1, 'JOSÉ DA [nome]', 81751)
++        cls.homonima = cls._criar(2, '[nome] [nome]', 81752)
++        cls.outra = cls._criar(3, 'ANA [nome]', 81753)
++
++    @classmethod
++    def _criar(cls, numero, nome, matricula):
++        cpf = str([cpf] + numero)
++        usuario = User.objects.create_user(username=cpf)
++        colab = Colaborador.objects.create(
++            cpf=cpf, nome=nome, matricula_hasner=matricula, empresa=cls.posto.empresa,
++            posto=cls.posto, usuario=usuario, onboarding_completo=True, situacao='ativo')
++        hoje = timezone.localdate()
++        EscalaColaborador.objects.create(
++            colaborador=colab, posto=cls.posto, tipo_escala=cls.escala,
++            data_inicio=hoje - timedelta(days=30), data_ancora_colaborador=hoje, ativa=True)
++        return colab
++
++    def _medir(self, abertura, termos, *, corrida=False):
++        navegador = chromium()
++        self.assertIsNotNone(navegador, 'Chromium é obrigatório para medir a busca digitada')
++        self.client.force_login(self.admin)
++        url_tela = reverse('colaboradores:painel_situacional')
++        url_lote = reverse('colaboradores:painel_situacional_linhas')
++        pagina = self.client.get(reverse(abertura))
++        self.assertEqual(pagina.status_code, 200)
++        urls = [url_tela, reverse('colaboradores:disponibilidade'), reverse('colaboradores:pendencias_disputa')]
++        for termo in dict.fromkeys([*termos, '']):
++            params = [('periodo', '7d')]
++            if termo:
++                params.append(('q', termo))
++            params.append(('praca_id', ''))
++            qs = urlencode(params)
++            urls.append(f'{url_tela}?{qs}')
++            if corrida:
++                urls.append(f'{url_lote}?{qs}&offset=30')
++        if corrida:
++            urls.extend([f'{url_lote}?&offset=30', f'{url_lote}?offset=30'])
++        respostas = {}
++        with override('pt-br'):
++            for url in urls:
++                resposta = self.client.get(url)
++                self.assertEqual(resposta.status_code, 200, url)
++                respostas[url] = resposta.content.decode()
++
++        html = pagina.content.decode().replace(f'src="{static("pwa.js")}"', '', 1)
++        html = html.replace('<head>', '<head>' + CSP_FICHA, 1)
++        sonda = json_script({'termos': termos, 'corrida': corrida, 'urlTela': url_tela,
++                             'urlLote': url_lote}, 'busca-smoke') + SONDA
++        with TemporaryDirectory(prefix='smoke-situacional-busca-') as destino:
++            caminho = renderiza(html, destino, sonda=sonda)
++            respostas_path = Path(destino) / 'respostas.json'
++            respostas_path.write_text(json.dumps(respostas), encoding='utf-8')
++            processo = executa_com_prazo(
++                ['node', str(CHROMIUM_JS), navegador, caminho, '1366'
+
+[truncado em 20000 de 22993 caracteres]
 
 ## 20/12 06:21 · sessao f6020568c5ab · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -2073,279 +2435,4 @@ Para a medição, obter três vetores e acumular diferenças assinadas e absolut
 - A grade repareia consultando banco ou carga. Trocar simplesmente o argumento `batidas` não garante uma simulação integral da geometria. `app/escala/utils.py:1584-1587,2027-2049`.
 - O calendário possui capturas internas de exceções. Um coletor de classes via `logging` sem emitir mensagens ou rastros, acompanhado de `engolidos()`, permite identificar essas falhas. `app/colaboradores/services/calendario.py:522-524,539-541,615-617`, `app/core/observ.py:60-82`.
 
-## 20/12 05:46 · sessao 33e30a6d8911 · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: medir os defeitos vivos pela fonte e fechar a guarda de cadastro | onde: app/ponto/services/ausencia.py:1989
-
-Leitura da cópia indicada, sem alterações em arquivos. A identidade do hash não pôde ser confirmada por Git [nao verificado]. Os números de produção abaixo provêm exclusivamente do anexo fornecido.
-
-Aplicam-se L-001 (cura na origem), L-002 (testemunha lê a autoridade), L-003 (medição pela função real) e L-004 (escopo literal do aval). A abertura exige medir colaboradores e dias, verificar dinheiro exportado e examinar a solução simples. `app/docs/LEIS.md:59-62`, `CLAUDE.md:233-239`. Também deve ser verificada a dependência de juiz em outra obra viva. `app/docs/CORTES.md:855`
-
-## 1. HJ-066 — Cards de Férias e Benefícios
-
-**Já faz? SIM, a pendência permanece.**
-
-Os cards continuam nos dois templates.
-
-- `app/templates/core/dashboard_colaborador.html:154-175`
-- `app/templates/core/dashboard_colaborador_v2.html:104-113`
-
-A porta atual seleciona a V2. A URL antiga redireciona para a dashboard principal. `app/core/views.py:269-270`, `app/core/urls.py:17-18`
-
-**Quanto afeta?** Usuários autenticados que entram no ramo de colaborador, sem a ação `ver_dashboard_gestao`. `app/core/views.py:179,228-270`
-
-A medida deve reproduzir `tem_acao` e a escolha efetiva do template, contando colaboradores elegíveis que recebem os cards. Dias de exposição efetiva exigiriam registros de acesso [nao verificado]. A retirada dos cards é exclusivamente apresentação. `app/templates/core/dashboard_colaborador_v2.html:104-113`
-
-**Cabe na origem?** Sim, diretamente nos dois templates.
-
-**Arquivos da cura:** 2, os templates acima. Pré-requisito de triagem é medir o defeito, conforme `app/docs/BACKLOG.md:3450`.
-
-## 2. HJ-068 — Fio lateral do administrador
-
-### 2.1. Mostrar somente acionáveis
-
-**Existe: SIM.** `montar_chamados_fio`, com `so_janela=False`, reúne os chamados do colaborador sem limitar a lista aos acionáveis. O template percorre esse conjunto, inclusive resolvidos. `app/chamados/services/fio.py:448-470`, `app/templates/chamados/partials/modal_fio.html:69-76`
-
-### 2.2. Encerrados em Histórico explícito
-
-**Existe: SIM.** Os encerrados aparecem misturados no mesmo percurso do fio. `app/templates/chamados/partials/modal_fio.html:69-76`
-
-### 2.3. Contador igual aos acionáveis
-
-**Existe: SIM, parcialmente curado.** O contador da renderização completa já utiliza `qs_na_fila().count()`. A lista continua utilizando outro universo. O contexto parcial também recompõe o fio sem devolver esse contador. `app/chamados/views.py:929-932,983`, `app/chamados/services/fio.py:706-753`
-
-**Quanto afetam os três itens?** Porta `/chamados/modal/<id>/`, acessível a staff, DP/RH, gestor e administrador de TI. `app/chamados/urls.py:42`, `app/chamados/views.py:27-41,907-918`
-
-Consulta de leitura:
-
-- Obter os chamados apresentados por `montar_chamados_fio`.
-- Comparar seus IDs com `qs_na_fila` e as classes de `particionar_verbos`, incluindo Validar, Cobrar e Decidir. `app/chamados/services/painel.py:188-190`, `app/chamados/services/verbos.py:30-62`
-- Contar encerrados misturados, divergências do contador, colaboradores e pares distintos colaborador/dia mediante `dias_do_fato`. `app/chamados/services/juizes_do_dia.py:86-92`
-
-A própria requisição HTTP marca mensagens como lidas. A sonda deve utilizar os leitores diretamente. `app/chamados/views.py:915-918`
-
-Impacto financeiro indireto por omissão de ato [nao verificado].
-
-**Cabe na origem?** Sim. A composição do fio deve fornecer o universo acionável e o histórico, com contador derivado da mesma autoridade. L-002. `app/docs/LEIS.md:60`
-
-**Arquivos da cura:** 3 estimados.
-
-- `app/chamados/services/fio.py`
-- `app/chamados/views.py`
-- `app/templates/chamados/partials/modal_fio.html`
-
-Sem pré-requisito nomeado na linha. Escopo de tela. `app/docs/BACKLOG.md:3451`
-
-## 3. HJ-071-NO-APP-NATIVO — Horário da declaração
-
-**Já faz? SIM, a API ainda omite o horário.**
-
-A fonte do espelho já entrega `periodo_ausencia_cracha` e `periodo_ausencia_palavra`. A tela e o PDF consomem o resultado. `app/ponto/services/espelho.py:322-337`, `app/templates/ponto/espelho.html:207`, `app/relatorios/pdf_espelho.py:683`
-
-A API monta o mapa de dias e os dois formatos de resposta sem esses campos. `app/api/views.py:1366-1379,1497-1505,1559-1567`
-
-**Quanto afeta?** GET autenticado do colaborador em `/api/espelho/v2/`. `app/api/urls.py:81`, `app/api/views.py:1307-1314`
-
-Consulta pela função `_espelho_do_mes`, contando colaboradores e dias distintos nos quais o período da declaração está preenchido na fonte e ausente na resposta da API. A autoridade exige declaração no dia inicial com ambas as horas preenchidas. `app/api/views.py:1295-1304`, `app/ponto/services/dia_decidido.py:434-440`
-
-É perda de informação na apresentação. Alteração de dinheiro ou de competência exportada por essa omissão [nao verificado].
-
-**Cabe na origem?** Sim. Repassar os campos existentes nas duas montagens da API, conforme L-002. `app/docs/LEIS.md:60`
-
-**Arquivos da cura:** 1 conhecido, `app/api/views.py`. Necessidade de alteração no consumidor nativo [nao verificado].
-
-**Pré-requisito:** HJ-071, registrada como fechada em 17/12. A entrega do horário já está presente nesta árvore. `app/docs/BACKLOG.md:3452-3453`, `app/ponto/services/espelho.py:322-337`
-
-## 4. HJ-073 — Decidir × permissão do supervisor
-
-**Já faz? SIM, permanece a divergência entre fila e ato disponível.**
-
-O painel particiona os chamados vivos sem receber o usuário. A pílula Decidir apresenta esse total. O fio calcula a autorização contextual por departamento e o POST reafirma o veto. `app/chamados/services/painel.py:198-232`, `app/templates/chamados/painel_gestao.html:82-84`, `app/chamados/utils.py:24-72`, `app/chamados/services/fio.py:982-996`
-
-O formulário efetivamente depende de `pode_agir_map`. `app/templates/chamados/partials/modal_fio.html:692-725`
-
-**Quanto afeta?** Gestores e staff através de `/chamados/` e `/painel/`. `app/chamados/urls.py:10,25`, `app/chamados/views.py:27,38-41,756-774`
-
-O dado fornecido registra:
-
-- 29 de 161 chamados na competência sem ato para cinco supervisores.
-- 23 colaboradores.
-- 252 chamados sem dia do fato excluídos da conta.
-
-Medida informada na linha `app/docs/BACKLOG.md:3454`. Validação independente da sonda [nao verificado].
-
-Consulta de leitura por causa, área e perfil:
-
-1. Particionar `qs_vivos()` por `particionar_verbos`, intersectando Decidir com `qs_na_fila`. `app/chamados/services/verbos.py:30-62`, `app/chamados/services/painel.py:158-190`
-2. Consultar `pode_agir_chamado`, `pode_mover_chamado_no_fio` e `alvos_disponiveis_no_fio` para cada supervisor. `app/chamados/utils.py:24-72`, `app/chamados/services/fio.py:400-445`
-3. Contar chamados, colaboradores e dias distintos por `dias_do_fato` e `janela_atual`. Publicar os sem dia separadamente. `app/chamados/juizes.py:177-220`, `app/ponto/janelas.py:72-75`
-
-O possível reflexo em dinheiro decorre de decisão pendente. Valor ou exportação afetada [nao verificado].
-
-**Cabe na origem?** Parcialmente. O aviso de restrição já existe no fio. Mostrar o responsável e os atos disponíveis desde o painel pode resolver a porção de legibilidade. `app/templates/chamados/partials/modal_fio.html:721-725`. Aplicam-se L-002 e L-120. `app/docs/LEIS.md:60,143`
-
-**Arquivos da cura:** 3–5 estimados, entre `app/chamados/services/painel.py`, `app/chamados/views.py`, `app/chamados/services/fio.py`, `app/templates/chamados/painel_gestao.html` e o parcial `_lista_resumo.html`.
-
-**Pré-requisito:** censo completo e F0, expressamente exigidos. `app/docs/BACKLOG.md:3447,3454`
-
-## 5. HJ-058-MEDIA-AUSENCIAS — Arquivos anômalos
-
-**Já faz? A origem dos arquivos de produção é [nao verificado]. Há uma lacuna atual de validação comprovada.**
-
-O código reconhece assinaturas PDF, JPEG, PNG e HEIC. `normalizar_nome_documento` devolve arquivos de conteúdo desconhecido. A criação exclui `documento` do `full_clean`. Anexar e reabrir também aceitam o documento sem validar seu conteúdo. `app/ponto/services/ausencia.py:861-901,635-680,1192-1215,1527-1550`
-
-Já existe limpeza de arquivos escritos em atos recusados e isolamento de armazenamento na CI. `app/ponto/services/ausencia.py:315-354,688-724,746-750`, `app/config/settings/ci.py:22-26`
-
-**Quanto afeta?** O anexo informa 3.838 arquivos `text/plain`, três vazios e um MP4. A origem permanece desconhecida. `app/docs/BACKLOG.md:3459`
-
-Portas alcançáveis:
-
-- PWA do colaborador, `/ponto/ausencias/submeter/`. `app/ponto/urls.py:66`, `app/ponto/views.py:2616-2642`
-- Lançamento e anexo pelo DP com `editar_ausencias`. `app/ponto/urls.py:57,73`, `app/ponto/views.py:2146-2168,2479-2481,2515-2516`
-- API de ausências e de documentos. `app/api/urls.py:82-83`, `app/api/views.py:1746-1760,3023-3075`
-
-A presença de documento participa da decisão de estado, e ausências aprovadas entram no universo da folha. Portanto, existe caminho potencial até dinheiro. `app/ponto/services/ausencia.py:1087-1105,1192-1215`, `app/ponto/turnos.py:2599-2608`. Dano efetivo [nao verificado].
-
-Consulta de leitura:
-
-1. Inventariar tamanho e conteúdo pelo `tipo_real_documento`, no armazenamento `MEDIA_ROOT/ausencias`. `app/config/settings/base.py:102-103`, `app/ponto/services/ausencia.py:861-889`
-2. Cruzar caminho com `Ausencia.documento` e `documento_referencia`, separando arquivos órfãos. `app/ponto/models.py:782-808`
-3. Cruzar os registros associados com `ausencias_do_periodo`, por competência, contando colaboradores e dias distintos. `app/ponto/turnos.py:2599-2647`
-4. Consultar autoria e trilha de criação/anexação para atribuir origem. `app/ponto/services/ausencia.py:732-740,1210-1212`, `app/core/models.py:295-307`
-
-**Cabe na origem?** Sim, após identificar os formatos admitidos. A validação deve viver na porta central de gravação, com erro compreensível nas interfaces. L-001. `app/docs/LEIS.md:59`. A L-009 veda apagar arquivos usados em produção. `app/docs/LEIS.md:67`
-
-**Arquivos da cura:** 3 estimados, `app/ponto/services/ausencia.py`, `app/ponto/views.py` e `app/api/views.py`.
-
-**Pré-requisito:** censo de origem obrigatório. `app/docs/BACKLOG.md:3459`
-
-## 6. CLOCK-INJECTION-RESTO
-
-**A classe permanece.** A L-128 formaliza Clock Injection. A leitura do relógio deve ocorrer na borda e ser propagada aos julgamentos. `app/docs/LEIS.md:152`, `app/docs/PLANO-PADROES.md:97-105`
-
-Para todos os itens, a medida precisa distinguir o default existente de uma divergência efetivamente alcançada por produção. Reconstituir a mesma entrada com os instantes relevantes, contar somente resultados divergentes e agrupar por colaborador e dia. Utilizar a competência do fato e verificar a entrega pelo leitor real. `app/ponto/services/fechamento.py:1991`, `app/folha/export.py:668`
-
-Número de ocorrências reais e dinheiro exportado afetado [nao verificado].
-
-### 6.1. `aplicar_folgas_em_lote`
-
-**Existe: SIM, residual.** O default permanece e o ramo de relavra pode consultar novamente o relógio. A tela do Plano já injeta `agora` e `hoje`. `app/escala/folgas.py:296-314,444-471`, `app/escala/views_plano_folgas.py:236-247`
-
-**Alcance:** POST do Plano de Folgas, perfil `editar_escalas`. `app/escala/views_plano_folgas.py:29-32,179-184`. Medir os dias alterados por `previa_folgas` cujo resultado diverge na virada. `app/escala/folgas.py:713-774`. Existe caminho até fechamento pela conclusão de folgas corrigidas. `app/escala/folgas.py:794`
-
-**Origem e arquivos:** propagar o instante recebido inclusive à relavra. 1 arquivo conhecido, `app/escala/folgas.py`.
-
-### 6.2. `reparentar_folga`
-
-**Existe: SIM.** O default é lido e utilizado na janela que determina relavra ou rejulgamento. `app/escala/folgas.py:520,561-574`
-
-**Alcance:** pós-vínculo via signal e comando `reparentar_folgas`. `app/escala/signals.py:204`, `app/escala/management/commands/reparentar_folgas.py:26-34`
-
-Medir folgas manuais migráveis por `reparentar_folga(aplicar=False)` e identificar quais mudam de tratamento entre as janelas dos dois instantes. Contar colaborador/dia. `app/escala/folgas.py:533-574`. Há caminho de rejulgamento da competência no mesmo trecho.
-
-**Origem e arquivos:** 3 conhecidos, `app/escala/folgas.py`, `app/escala/signals.py` e o comando acima.
-
-### 6.3. `recusa_ancora_futura`
-
-**Existe: SIM.** O default continua e a comparação da âncora depende de `hoje`. `app/escala/models.py:1085,1112-1117`
-
-**Alcance:** julgamento de vínculo e comando de correção retroativa. Ambos possuem chamada sem injeção. `app/colaboradores/services/vinculo.py:162-165`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:185`
-
-Medir entradas nas quais `recusa_ancora_futura(ancora, hoje=..., data_inicio=...)` muda de veredito. Contar colaboradores e dias das células cuja fase pode mudar. Pedidos antigos recusados [nao verificado]. O possível reflexo financeiro passa pela alteração de vínculo e relavra. `app/colaboradores/services/vinculo.py:347-370`
-
-**Origem e arquivos:** 3 conhecidos, os arquivos citados acima.
-
-### 6.4. `escala_auto_executor`
-
-**Existe: SIM.** Há leituras independentes em `inicio_do_efeito`, aplicação, desfazimento e `ajustes_recentes`. `app/escala/services/escala_auto_executor.py:24-31,98-108,127-148,155-161`
-
-**Alcance:** comando `ajustar_escalas_auto`, incluindo desfazimento. A aplicação exige propostas automáticas e aval `!`. `app/escala/management/commands/ajustar_escalas_auto.py:32-54,95-98`
-
-Medir as propostas de `dry_da_frota(hoje=...)`, comparar `inicio_do_efeito` e os limites dos ajustes recentes e de desfazimento. Contar colaboradores e dias futuros de regeneração. `app/escala/services/escala_auto.py:163-182`, `app/escala/services/escala_auto_executor.py:107-108,128-148`
-
-A aplicação normal tem início estritamente futuro. `app/escala/services/escala_auto_executor.py:98-108`. Chamador produtivo de `ajustes_recentes` e efeito imediato em competência exportada [nao verificado].
-
-**Origem e arquivos:** 3 estimados, executor, `app/escala/services/escala_auto.py` e o comando.
-
-### 6.5. `furos_diarios.apurar_colab`
-
-**Existe: SIM, residual.** A assinatura ainda recebe default, embora `apurar` e o pós-vínculo já injetem data. `app/escala/services/furos_diarios.py:18-28,65-67,98`, `app/colaboradores/services/pos_vinculo.py:89`
-
-**Alcance:** cron `apurar_furos_diarios`, cujo comando chama `apurar` sem congelar a data para todas as empresas. `app/config/crons.py:1650`, `app/escala/management/commands/apurar_furos_diarios.py:7-19`
-
-Medir o universo real de colaboradores em operação e as janelas utilizadas por `apurar`, comparando os resultados de `apurar_colab` com os tetos injetados. Contar colaboradores e dias divergentes. `app/escala/services/furos_diarios.py:67-98`. Dinheiro direto [nao verificado].
-
-**Origem e arquivos:** 2, `app/escala/services/furos_diarios.py` e o comando.
-
-### 6.6. `julgar_vinculo`
-
-**Existe: SIM.** Lê `hoje`, mas chama a recusa de âncora e o impacto da troca sem propagar a mesma data. `app/colaboradores/services/vinculo.py:90-102,162-171`, `app/escala/services/impacto_troca.py:22-30`
-
-**Alcance:** POST de vínculo com `editar_escalas`, troca pelo chat, realocação e comando de censo de fase. `app/colaboradores/views.py:427-466`, `app/colaboradores/services/troca_pelo_chat.py:50-75`, `app/escala/regua_defesa.py:283-317`, `app/ponto/management/commands/censo_fase_12x36.py:427`
-
-Medir `piso_do_inicio_do_vinculo`, `recusa_do_piso_do_vinculo`, `recusa_ancora_futura` e `impacto_da_troca` sob a mesma data de referência. `app/colaboradores/services/vinculo.py:64,83,162-171`. Contar resultados e dias de efeito divergentes. O executor pode relavrar passado e futuro. `app/colaboradores/services/vinculo.py:347-374`
-
-**Origem e arquivos:** 6 conhecidos, `vinculo.py`, os quatro chamadores acima e `impacto_troca.py`.
-
-### 6.7. `_copiar_folga_padrao`
-
-**Existe: SIM.** Determina os meses atual e seguinte com leitura própria do relógio. O executor do vínculo já possui `_hoje` e deixa de passá-lo. `app/colaboradores/services/vinculo.py:180-195,223-224,314,330`
-
-**Alcance:** criação ou reativação de vínculos com calendário padrão e sem calendário próprio. `app/colaboradores/services/vinculo.py:186-195`
-
-Medir as diferenças entre os pares de meses na virada mensal por `datas_que_o_calendario_manda` e avaliar os dias com `previa_folgas`. `app/escala/folgas.py:175-176,736`. Pode afetar o previsto por materialização das folgas.
-
-**Origem e arquivos:** 2 estimados, `app/colaboradores/services/vinculo.py` e `app/escala/folgas.py`.
-
-### 6.8. `pos_vinculo`
-
-**Existe: SIM.** `reconciliar_apos_vinculo` lê `hoje`, limita o intervalo e chama `julgar_celula` sem o mesmo instante. `app/colaboradores/services/pos_vinculo.py:56-92`
-
-**Alcance:** execução do vínculo, tela Resolver dia e comando de correção retroativa. `app/colaboradores/services/vinculo.py:373`, `app/ponto/views.py:3518,3578`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:238`
-
-Medir células no intervalo limitado por `hoje`, utilizando `datas_com_decisao_humana` e a mesma exclusão dos dias já julgados. Comparar o resultado de furos pelo leitor `apurar_colab`. `app/colaboradores/services/pos_vinculo.py:63-97`. Efeito direto em dinheiro [nao verificado].
-
-**Origem e arquivos:** 5 estimados, `pos_vinculo.py`, `vinculo.py`, `app/ponto/views.py`, comando retroativo e `app/ponto/services/cartorio.py`.
-
-### 6.9. `cartorio.julgar_celula`
-
-**Existe: SIM, parcialmente curado.** A função já deriva `hoje` de `agora`, propaga ambos e preserva o instante no callback. O default ainda permanece. `app/ponto/services/cartorio.py:2406-2426,2437-2444,2460-2465,2491-2494`
-
-**Alcance:** o vigia de hora já injeta instante. `app/ponto/services/vigia_de_hora.py:128,183`. Continuam chamadas sem injeção nos seguintes caminhos:
-
-- Batida e ausência, `app/ponto/signals.py:114,168,180`.
-- Chamados, `app/chamados/signals.py:241`.
-- Porta da célula, `app/ponto/portas/celula.py:547`.
-- Reconciliação, `app/chamados/reconciliador.py:901`.
-- Pós-vínculo, `app/colaboradores/services/pos_vinculo.py:80`.
-- Cobranças, `app/chamados/services/cobrar_dia.py:41`, `app/ponto/services/furos_sem_cobranca.py:128`.
-- Comandos `rejulgar_ausencia_em_folga.py:78` e `curar_residuo_bug115.py:146`, em `app/ponto/management/commands/`.
-
-A medida candidata é `julgar_celula(apply_=False, agora=...)`, comparando vereditos de células nas datas-limite. A garantia integral de ausência de escrita nesse modo [nao verificado]. Deve ser confirmada antes da sonda. O efeito financeiro pode então ser examinado pelo caminho `recalcular_fechamento_mes(somente_leitura=True)`. `app/ponto/services/fechamento.py:648`
-
-**Origem e arquivos:** cartório mais nove chamadores sem injeção identificados, mínimo de 10 arquivos.
-
-**Conclusão da linha CLOCK:** cadastro e aviso são insuficientes para eliminar relógios independentes. A propagação é a cura da classe pela L-128. Nenhum pré-requisito é nomeado na linha `app/docs/BACKLOG.md:3438`. Cruzamento com juízes em obras ainda vivas [nao verificado].
-
-## 7. LASTRO-GUARDA-NO-CADASTRO
-
-### 7.1. Cadastro de tipo ativo sem faixa
-
-**Já faz? SIM, o defeito permanece.**
-
-`gravar_tipo_ausencia` atribui diretamente os campos e salva, ou cria o registro. Aceita `ativo=True` sem consultar `faixa_de`. `app/ponto/services/ausencia.py:1989-2002`
-
-A autoridade já existe. `faixa_de` levanta `TipoSemFaixa` para códigos ausentes do mapa. A criação e a edição de ausências já utilizam `_exigir_faixa`. `app/ponto/precedencia.py:96-109`, `app/ponto/services/ausencia.py:75-81,418,779`
-
-O vigia detecta posteriormente tipos ativos sem faixa, inclusive sem uso. `app/ponto/services/vigia_ausencia.py:135-137,217-221`
-
-**Quanto afeta?** Superusuário ou usuário com `editar_ausencias`, pelos POSTs de criação e edição de tipo. `app/ponto/views_tipos_ausencia.py:19-20,53-96`, `app/ponto/urls.py:85-86`
-
-Consulta de leitura:
-
-- Chamar `vigia_ausencia.contadores` para medir o passivo de tipos ativos. `app/ponto/services/vigia_ausencia.py:78,135-137`
-
-
-[truncado em 20000 de 26187 caracteres]
-
-_5476 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5477 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
