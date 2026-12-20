@@ -1186,6 +1186,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 09:02 colhido PIRAMIDE-DOS-JUIZES construtor_p3e/r.rc (09:00 rc=0) -- commit a9b003246; juncao jp3 em copia (297015f4e) sobre o comboio ja12
 - 09:02 recorte de host da jp3: controle verde, RED, K4 e K5 vermelhos; K3 SOBREVIVEU: o selo do juiz novo regrava a propria base e fica verde com a leitura cega; e o censo pegou a composicao nova da prontidao, que a ABONO trouxe
 - 09:02 PUXADA PIRAMIDE-DOS-JUIZES -> vaga livre (construtor_p3f: base so encolhe por edicao, composicao declarada)
+- 09:06 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_f21/r.rc (09:05 rc=1) -- 21052 testes, 60 vermelhos (f20d: 0); a protecao da ata entregue (B4) segurou tambem dia aberto e celula regenerada
+- 09:06 DECIDIDO (PARADA 5, tecnica): a protecao vale so quando a versao da regra e a unica mudanca da impressao | contestavel
+- 09:06 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: construtor_f21b -> Codex
+- 09:06 PUXADA INTERVALO-PRE-ASSINALADO-CONTRATO -> vaga livre (construtor_f21b)
+- 09:07 colhido PIRAMIDE-DOS-JUIZES construtor_p3f/r.rc (09:06 rc=0) -- selo de host: controle verde, RED provado, K3 a K7 mortos, base intacta
+- 09:07 DESPACHO PIRAMIDE-DOS-JUIZES: verif_jp3 em tres partes -> Codex, encadeado no recorte e na volta da jp3
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -15609,6 +15615,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 09:06:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:726ded588d (634 car., na trilha privada)
 
 **20/12 09:05:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8e26167c46 (517 car., na trilha privada)
 
