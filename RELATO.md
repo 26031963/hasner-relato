@@ -1,4 +1,4 @@
-PAREI: censo-DIA-FILA-ABANDONO-COMPETENCIA | espera Codex
+PAREI: censo-DIA-FILA-ABANDONO-COMPETENCIA | RESPONDIDA por brief corrigido (09:53) -- a recusa era de forma (lista lida como pergunta de lei); construtor_ab3 relancado
 
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (08:57) -- (20/12 08:43) PRONTO PARA CLEAR; marco: ORFAS s1 (433b7fcbe) e HJ-066 (7ae42142b) no ar, colheitas registradas, VINCULO pr4 commitada na copia (3e114d3b5); proximo: com o construtor_p3d e o construtor_p3c da PIRAMIDE prontos, ler os diffs, juntar sobre dd5616629, recorte (N1 a N6, K1 a K3), volta e verificador; com verif_or8 (BUG-ORFAO), verif_pr4 e recorte_rj2 (VINCULO), seguir o PROXIMO.md de cada uma; PRIMEIRO refazer sobre a main 7ae42142b a juncao da ABONO (B3 ja solto as 08:27 por ronald), com inteira, novo opus final e pouso; refazer tambem a cj1 (SELOS-LENTOS); todas as cadeias destacadas com rc em arquivo
 PAREI: censo-PIRAMIDE-DOS-JUIZES | RESPONDIDA por brief corrigido (08:39) -- a recusa era de forma (faltava o dois-pontos no rotulo DECISOES); p3d aberta no construtor
@@ -1231,6 +1231,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 09:51 colhido BO-ROTULO-FILA-DO-VERIF-RF2 verif_i6/r.rc (09:50 rc=0): bloqueia 2, fila 2, no mesmo sitio e com a mesma contagem da i5
 - 09:51 DESPACHO BO-ROTULO-FILA-DO-VERIF-RF2: laco_i6 (continuar, reduzir ou redesenhar) -> Codex leitura; sem construtor ate a resposta
 - 09:51 colhido DIA-FILA-ABANDONO-COMPETENCIA construtor_ab3/r.rc (09:50 rc=0): parou pela decisao D5, sem escrever; a porta tambem deriva o fim de dias_corridos; brief corrigido e relancado
+- 09:53 colhido ESMERIL-DA-FABRICA contrato_a16/r.rc (09:52 rc=0): vermelho; faltavam a posse da trava na sombra herdada, a identidade do recibo, o bruto da volta e a arvore; desenho reescrito
+- 09:53 DESPACHO ESMERIL-DA-FABRICA: contrato_a16b (reconferencia) -> Codex leitura; construtor_a16 so com ela verde
+- 09:57 colhido BO-ROTULO-FILA-DO-VERIF-RF2 laco_i6/r.rc (09:56 rc=0): redesenhar; os dois bloqueios procedem; DECIDIDO PELA LEI (LEI-AKITA 1 e 2, LACO): o GET passa a ler as perguntas uma vez so | contestavel
+- 09:57 BO-ROTULO-FILA-DO-VERIF-RF2: brief da i7 pronto; toca fio.py, o mesmo arquivo da REABRIR-QUESTIONARIO-DESTRUTIVO rq5, entao abre depois do pouso dela (RAIAS item 1)
+- 09:57 colhido ATA-X-TURNO-PAUSA contrato_acusador/r.rc (09:56 rc=0): a acusacao cabe no motor, antes da publicacao da lista; contrato e REDs prontos; constroi depois da INTERVALO e da entrada unica da DIA-DA-BATIDA
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
