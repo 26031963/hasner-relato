@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:18** · publicado em **20/12/2026 02:18** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:22** · publicado em **20/12/2026 02:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:22 · sessao 3f424da91495 · VINCULO-DE-HOJE-FORA-DO-CENSO · sonda · origem=Code
+
+RESUMO: vermelho | proximo: conferir o corpo de mede.py | onde: app/escala/services/furos_diarios.py:28
+
+**1. Medição fornecida:** 1.198 chamadas colaborador × janela, abrangendo 35.940 dias.
+
+| Volta | Antes | Depois | Acréscimo | Sobre 69 s |
+|---|---:|---:|---:|---:|
+| 1 | 1,06 s | 10,82 s | 9,75 s | 14,13% |
+| 2 | 1,42 s | 10,40 s | 8,98 s | 13,01% |
+| 3 | 1,38 s | 9,62 s | 8,23 s | 11,93% |
+
+Fonte: saída raspada fornecida. Reprodução independente [nao verificado].
+
+**2. Funções reais e possíveis vieses**
+
+- A seleção antiga consulta o vínculo ativo e sua régua. `app/escala/services/furos_diarios.py:28-30`.
+- A função nova existe e executa duas consultas, com possibilidade de uma terceira para geradoras faltantes. A amostra fornecida de 60 chamadas apresentou exatamente duas. `app/escala/alimentacao.py:367-370`, `app/escala/alimentacao.py:150-162`.
+- O corpo de `mede.py` não foi localizado na cópia. Fidelidade das chamadas, universo, deduplicação dos donos e efeito do cache [nao verificado].
+- Possível subestimação: a seleção antiga pode dispensar toda a leitura da grade quando a régua é suspeita. O custo dessa eventual diferença [nao verificado]. `app/escala/services/furos_diarios.py:28-36`.
+
+**3. Folga do cron: sim, no orçamento declarado.**
+
+- A cópia registra orçamento de **81 s**. Somando o maior acréscimo aos 69 s fornecidos, chega-se a 78,75 s. `app/config/crons_duracao.json:9`.
+- O apurador espera o cartório, e `disparar_perguntas_competencia` espera o apurador terminar. `app/config/crons.py:1650-1664`.
+- Há 300 s de folga no prazo acumulado dos carimbos. `app/config/orcamento_cron.py:8,45-50`.
+
+O vermelho decorre da impossibilidade de auditar `mede.py`. A folga efetiva em produção permanece [nao verificado].
 
 ## 20/12 02:18 · sessao 0d1d569fdcdc · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
 
@@ -1679,55 +1708,4 @@ Restaurar os registros residuais das fixtures, inverter a ordem E/C ou recolocar
 
 Suite, RED executado e morte dos mutantes **[nao verificado]**, conforme o rito solicitado. [nao verificado]
 
-## 20/12 01:21 · sessao 9663b1fe8e2b · ENTRADA-DE-OBRA-1112-1620 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: seguir rito da petrea | onde: CLAUDE.md:217–254
-
-### 1. Fidelidade aos cortes
-
-**Conforme.**
-
-- **Gatilho por classe:** preserva a comparação entre verificadores consecutivos da mesma obra, os trechos dos dois laudos, o rito decisório e o registro por disparo. Vale inclusive com arquivos diferentes. (x_2_aval.txt:3–6; CLAUDE.md:217–224)
-- **Quarta pergunta:** preserva juiz, célula ou entrada de juiz em unificação, destino como fatia k/N da dona e aplicação às obras vivas na próxima colheita. (x_2_aval.txt:2–4; CLAUDE.md:245–254)
-- **Medida de impacto:** coincide integralmente com a frase corrigida no laudo, incluindo as condições cumulativas das obras antigas e do limite de 10 colaboradores. (x_3_laudo_impacto.md:9; app/docs/CORTES.md:736; CLAUDE.md:240–243)
-
-### 2. Integridade do diff
-
-**Conforme.** A reversão das alterações em memória reproduziu os três hashes anteriores informados no anexo x_1 (`c0a79b69b`, `d408abd5c`, `d20145930`). O restante do texto está preservado, inclusive sua ordem.
-
-Os SHA-256 calculados das três linhas substituídas correspondem exatamente às três retiradas da referência.
-
-| CLAUDE.md anterior | Hash retirado (prefixo) |
-|---|---|
-| 217 | `b02cc17a42ef` |
-| 237 | `570729b7cb09` |
-| 238 | `dbc81e96618b` |
-
-A comparação do multiconjunto completo de linhas encontrou **zero diferenças**, e a conferência dos nomes de regras encontrou zero ausências. Os três novos nomes estão registrados. (bin/tests/test_claude_md_regras_preservadas.sh:54–56,116–129; bin/tests/claude_md_regras.ref:61,115–116)
-
-### 3. Compatibilidade
-
-- PARADA 2 e 3, MENOS-E-MAIS e L-117 preservadas. (CLAUDE.md:175–180,189–203,224–235)
-- PARADA 4, PARADA 5 e B3 continuam aplicáveis. A redução de escopo respeita expressamente os bloqueios e portões vigentes. (CLAUDE.md:243; .claude/skills/paradas-e-avais/SKILL.md:20–46)
-- A skill de verificação remete ao LACO em seus próprios termos. Os bloqueios do PRINCIPIO 7b continuam soberanos. (CLAUDE.md:158–170; .claude/skills/cura-e-selos/SKILL.md:42–57)
-
-### 4. Consumidores
-
-| Consumidor | Conferência |
-|---|---|
-| Selo de preservação | Referências conferidas por hash. `bin/tests/test_claude_md_regras_preservadas.sh:122–150` |
-| Selos com recortes por âncora | Âncoras preservadas. `bin/tests/test_agente_no_modelo.sh:359–369,433–440`; `bin/tests/test_lei_akita.sh:44–47`; `bin/tests/test_suite_sh.sh:22–33` |
-| Hook Stop | Lê BACKLOG e RELATO. `bin/hook_stop_fila1.py:1754–1784` |
-| Wrapper e disjuntor | Tratam o arquivo por conteúdo integral e caminho. `bin/codex_pergunta.sh:274–301,357–358`; `bin/disjuntor.py:3098–3105` |
-| Publicação do RELATO | Mantém o arquivo integral na raspagem. `bin/relato.sh:226–246` |
-
-Nenhuma quebra identificada nesses leitores por inspeção estática.
-
-### Fila — 2 achados preexistentes
-
-1. **FOLHA-ESTRATIFICA:** falta incorporar a estratificação exigida para a pergunta (2). O encerramento da medição está registrado. (app/docs/CORTES.md:743; app/docs/BACKLOG.md:2634; CLAUDE.md:247–248)
-2. **CASO-DE-ORIGEM:** falta incorporar o portão do caso de origem e sua sonda no LACO, pelo corte próprio. (app/docs/CORTES.md:747; CLAUDE.md:39–44,212–243)
-
-**Limites:** execução integral dos selos, hash do commit e cumprimento efetivo dos ritos de pouso [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
-
-_5355 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5356 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
