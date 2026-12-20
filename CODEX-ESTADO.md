@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 04:32** · publicado em **20/12/2026 04:32** (UTC-3)
+> Ultima resposta processada: **20/12/2026 04:35** · publicado em **20/12/2026 04:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 04:35 · sessao 7dfc6a193f32 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: achado | bloqueia 2 | proximo: Code conferir REDs e ordem das travas | onde: app/ponto/portas/celula.py:150,167
+
+A cura foi construída na cópia, com a decisão de nascimento compartilhada pelos três escritores. (`app/ponto/portas/celula.py:150,385,840,1599`)
+
+O [r.md completo](/tmp/tmp.xUEYIvabPX/r.md) contém as decisões D1–D8, os testes retirados, os REDs, os mutantes propostos e os módulos para certificação. [nao verificado]
+
+**Dois bloqueios identificados por inspeção**
+
+1. Atos compostos da main que chegam à escrita com o colaborador travado antes da entrega. A resolução depende das bordas reservadas pela D5. (`app/chamados/services/validacao.py:589`, `app/escala/services/cadastro_tipo.py:342`)
+2. Selos fora do inventário da volta que precisam atualizar a alimentação AST e a instrumentação da ordem das travas. (`app/ponto/tests/test_cadastro_futuro_c5.py:71`, `app/escala/tests/test_gerador_folgas.py:65`)
+
+**Verificação:** os 22 arquivos Python alterados passaram no `py_compile`. O `git diff --check` passou. ([r.md](/tmp/tmp.xUEYIvabPX/r.md:5)) [nao verificado]
+
+Suíte, execução dos REDs e mordida dos mutantes permanecem **[nao verificado]**, conforme o rito solicitado. [nao verificado]
 
 ## 20/12 04:32 · sessao a5eb6069d9c0 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
 
@@ -1783,102 +1800,4 @@ Existe vigia `projecoes_vencidas`, com esperado zero no universo derivado, basea
 
 **Obra relacionada:** FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO chegou a ter aval para recálculo em fila assíncrona, mas foi encerrada sem pouso em 17/12. `app/docs/BACKLOG.md:2633`.
 
-## 20/12 03:50 · sessao c90ee0d3c8b8 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite, seguido da verificacao opus | onde: app/ponto/services/veredito_celula.py:512
-
-## Entrega
-
-[Diff integral da volta jan2](/tmp/tmp.96N4BxeaM9/jan2.diff).
-
-Sintaxe dos dois arquivos conferida pelo `py_compile`, com a gravação de bytecode interceptada para cumprir a restrição do wrapper. Execução dos testes e efeito em produção [nao verificado]. [nao verificado]
-
-## Decisões
-
-- **D1.** Qualquer erro acumulado provoca rollback, `ok=False`, `acoes=[]` e devolução dos erros antes do fechamento do fio e da lavra. `app/ponto/services/veredito_celula.py:512-540`.
-- **D2.** A recomposição final passou para depois da checagem. A recomposição interna dos escritores e o outbox participam da transação. Os callbacks seguem o `on_commit` e os memos da trava seguem sua estampa. Identifiquei também os campos de onboarding alterados na instância reutilizada pela view e restaurei seus valores anteriores no ato recusado. `app/ponto/services/veredito_celula.py:372-373,512-519`, `app/ponto/nucleo.py:59-68`, `app/ponto/services/fechamento.py:2294-2296`, `app/chamados/services/trava_do_colaborador.py:35-84`, `app/colaboradores/signals.py:86-101`, `app/colaboradores/models.py:420-426`.
-- **D3.** Preservadas a simulação, a seleção do vencedor, a F6, as mensagens e a assinatura. Cada dia continua com seu próprio ato transacional. `app/ponto/services/veredito_celula.py:349-499`, `app/ponto/views.py:3651-3665`.
-- **D4.** Cinco casos pela view real, incluindo o controle positivo e o caso adicional de recusa do flip. `app/ponto/tests/test_guarda_f6_dia_julgado.py:335-462`.
-- **D5.** O emissor impede o nascimento de conversa tipo hora sem dia do turno. Substituí a fixture impossível pela pergunta datada produzida por `gerar_perguntas_disputa`, preservando a recusa de novembro na testemunha e no escritor. A exceção nasce por `ramo_solicitar_anuencia`, com categoria e módulo corretos. `app/chamados/services/disputa_emissao.py:451-479`, `app/ponto/tests/test_guarda_f6_dia_julgado.py:203-262`, `app/ponto/services/triagem_batida.py:317-396`.
-- **D6.** Zero `except` novo. Os testes existentes de sucesso parcial entre dias foram preservados, inclusive `test_RED_lote_preserva_o_primeiro_dia_quando_a_consulta_do_segundo_falha` e `test_c5_trancado_no_meio_so_ele_recusado`. `app/ponto/tests/test_veredito_view.py:194`, `app/ponto/tests/test_resolver_passa_na_frente.py:402`.
-
-## Censo dos leitores do retorno
-
-| Leitor | Consumo |
-|---|---|
-| `app/ponto/views.py:3651-3661` | `ok`, `acoes` no sucesso, `erros` na recusa |
-| `app/ponto/services/declarar_dia.py:215-219` | `ok`, `erros` na exceção |
-| `app/ponto/tests/test_veredito_celula.py:110,198` | Asserções sobre `erros` e `acoes` |
-| `app/ponto/tests/test_guarda_f6_dia_julgado.py:357,396,410,434-435,457` | Novas asserções sobre o retorno |
-
-## RED-CERTO
-
-| Caso | Falha esperada na base |
-|---|---|
-| Saída recusada após entrada aceita | Entrada permanece gravada. `app/ponto/tests/test_guarda_f6_dia_julgado.py:335-375` |
-| Saída recusada após flip aceito | Tipo alterado permanece gravado. `app/ponto/tests/test_guarda_f6_dia_julgado.py:377-403` |
-| Duas competências abertas | Controle positivo, esperado verde também na base. `app/ponto/tests/test_guarda_f6_dia_julgado.py:405-422` |
-| Lote com dia bom e dia recusado | Entrada do dia recusado permanece gravada. `app/ponto/tests/test_guarda_f6_dia_julgado.py:424-442` |
-| Flip recusado com batida nova aceita | Batida nova permanece gravada. `app/ponto/tests/test_guarda_f6_dia_julgado.py:444-462` |
-
-## Mutantes
-
-Aplicabilidade conferida com `git apply --check --no-index --recount --unidiff-zero`. Morte dos mutantes por execução [nao verificado].
-
-**M1 — Restaurar a condição antiga.** Deve morrer na asserção de nenhuma batida nova. `app/ponto/tests/test_guarda_f6_dia_julgado.py:356`.
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -512 +512 @@
--        if erros:
-+        if erros and not acoes:
-```
-
-**M2 — Retirar o rollback.** Deve morrer na mesma asserção, pois a entrada aceita sobrevive à devolução do erro. `app/ponto/tests/test_guarda_f6_dia_julgado.py:356`.
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -516 +515,0 @@
--            transaction.set_rollback(True)
-```
-
-**M3 — Devolver ações do ato desfeito.** Deve morrer na comparação do retorno real observado durante o POST. `app/ponto/tests/test_guarda_f6_dia_julgado.py:357`.
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -517 +517 @@
--            return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': erros}
-+            return {'ok': False, 'veredito': veredito, 'acoes': acoes, 'erros': erros}
-```
-
-**M4 — Ignorar a recusa do flip.** Deve morrer na asserção de preservação da única batida original. `app/ponto/tests/test_guarda_f6_dia_julgado.py:455-457`.
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -488 +488 @@
--                        erros.append('flip #%d: %s' % (b.pk, msgf)); continue
-+                        continue
-```
-
-**M5 — Adicional de D2, retirar a restauração do onboarding em memória.** Deve morrer na asserção sobre a instância reutilizada pela view. `app/ponto/tests/test_guarda_f6_dia_julgado.py:375`.
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -514,2 +513,0 @@
--            if onboarding_antes[0] is not None:
--                colaborador.onboarding_completo, colaborador.onboarding_pendente = onboarding_antes
-```
-
-Os cinco mutantes têm diferenças observáveis previstas pelas asserções indicadas. Sua equivalência ou morte efetiva permanece [nao verificado].
-
-_5421 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5422 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
