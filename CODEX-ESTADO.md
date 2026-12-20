@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 17:52** · publicado em **20/12/2026 17:52** (UTC-3)
+> Ultima resposta processada: **20/12/2026 17:54** · publicado em **20/12/2026 17:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 17:54 · sessao 9ead71d84fe8 · - · - · origem=Ronald (tmux)
+
+Fatia 3 conferida. O seletor da maior matrícula está dentro de `Colaborador.save`, junto à aquisição da trava. Não existe porta de leitura própria identificada para essa decisão. A sonda entregue ao agente principal mede a ausência factual de matrícula, os colaboradores e dias presentes nas trilhas, as coincidências de operações por proprietário e as competências entregues pelo juiz real. `app/colaboradores/models.py:427-439`, `app/folha/export.py:668-706`.
+
+A edição integral de cadastro não registra trilha específica no trecho conferido. O histórico de vínculo registra as alterações de posto e transferência. Portanto, a interseção dessas trilhas constitui limite superior dos episódios observáveis, enquanto a ocorrência real de deadlock permanece [nao verificado]. `app/colaboradores/views.py:708-718,1457-1479,1514-1529`.
+
+O TXT utiliza `codigo_dominio`. Atribuir dinheiro errado à ausência da matrícula Hasner exige evidência adicional [nao verificado]. `app/folha/export.py:838-850`.
 
 ## 20/12 17:52 · sessao 7fc4f8526930 · REABRIR-QUESTIONARIO-DESTRUTIVO · verificador · origem=Code
 
@@ -1822,19 +1830,4 @@ Datas abaixo são casos de prova propostos para o contrato. A execução dos tes
 
 [truncado em 20000 de 29715 caracteres]
 
-## 20/12 17:06 · sessao 715ca46efaae · - · - · origem=Ronald (tmux)
-
-Leitura concluída em três comandos, sem escrita.
-
-- **Entrada de obra** — `CLAUDE.md:233-238`. As 296 pessoas declaradas em x_1 superam o limiar. A representação incorreta de estado é estrutural, portanto a validação cadastral não resolve a classe (`app/docs/LEIS.md:124`, `CLAUDE.md:175-179`).
-- **Autoridade** — `app/docs/CORTES.md:55,62,465` e `app/docs/LEIS.md:102` (L-073). `dia_encerrado` decide pelo fato encerrado, inclusive no turno que cruza a meia-noite.
-- **Padrões** — `app/docs/GLOSSARIO.md:12` Single Writer Principle e `:34` Tagged union / sum type (TIPO-SOMA). Este último exige distinguir desconhecido de vazio.
-- **Competência aberta** — `app/docs/LEIS.md:144` (L-121), `app/docs/PLANO-PADROES.md:29-31`. Reconstrução pela porta, DIFF antes e reversão quando aplicável.
-- **Exportada** — `app/docs/LEIS.md:127` (L-092). Gravado imutável, diferença encaminhada ao DP. `app/docs/BACKLOG.md:3327` registra precedente da 09 permanecer NULL.
-- **Verificação** — `app/docs/LEIS.md:138,146,159` (L-110, L-123 e L-114). Certificado pela regra aplicada a cadastro e batidas. Padrão existente nomeado. `CLAUDE.md:159-173` exige mão única, RED, censo e mutante.
-- **Perguntas de lei** — 0 para a correção semântica restrita. O significado da chave e a representação do lastro pertencem à decisão técnica (`CLAUDE.md:195-203`). Alterar a política de exportação exigiria investigação adicional [nao verificado].
-- **Dependência** — `app/docs/BACKLOG.md:2326` registra ABONO-LE-O-CATALOGO em construção em 19/12. A linha exata da obra FURO não ficou disponível na saída truncada [nao verificado].
-
-`CLAUDE.md` está na raiz da cópia. `app/docs/CLAUDE.md` não foi encontrado.
-
-_5820 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5821 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
