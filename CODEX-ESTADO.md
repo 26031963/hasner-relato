@@ -1,7 +1,220 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 15:09** · publicado em **20/12/2026 15:08** (UTC-3)
+> Ultima resposta processada: **20/12/2026 15:09** · publicado em **20/12/2026 15:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 15:09 · sessao ae2c42022882 · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 4 | proximo: selar a releitura do Resolver e conferir o universo do encaminhamento ao DP | onde: app/ponto/services/veredito_celula.py:372; app/escala/services/previsto_cego.py:176
+
+## 0. Mutante OD4
+
+O OD4 sobreviveu aos 123 testes. As duas linhas retiradas têm efeito funcional demonstrável. Nenhuma delas é equivalente ou órfã. `x_4_placar.txt:25`. [nao verificado]
+
+### B1 — `colaborador.empresa = dono.empresa` — FALTA DE SELO, BLOQUEIA
+
+A trava recusa a mudança de **empresa_id**. Ela permite que os atributos da mesma empresa tenham mudado. A releitura carrega a empresa pelo `select_related('empresa')`. `app/ponto/portas/celula.py:194`; `app/chamados/services/trava_do_colaborador.py:135`.
+
+O consumidor imediato é `dia_da_pergunta_trancado`. O juiz privilegia a empresa armazenada na instância recebida e usa seu corte para determinar a competência. `app/ponto/services/veredito_celula.py:379`; `app/chamados/juizes.py:1119-1123`; `app/chamados/juizes.py:1172-1196`.
+
+**Contraexemplo pelo caminho de produção:**
+
+- Um Resolver em lote processa dois dias usando a mesma instância do colaborador.
+- Entre os dois atos, outro administrador altera o corte da empresa de 21 para 26.
+- Para o dia 22/10, o corte antigo responde competência 11 e o novo responde competência 10.
+- Com a competência 10 trancada e a competência 11 aberta, o mutante permite alcançar os escritores do Resolver usando a competência errada.
+
+A alteração do corte tem produtor na tela de empresas. O Resolver reutiliza a instância no lote. `app/colaboradores/views.py:551-578`; `app/colaboradores/services/estrutura.py:18`; `app/ponto/views.py:3561-3569`; `app/ponto/janelas.py:36-74`.
+
+O teste de troca de empresa cobre a alteração do FK, deixando descoberto o caso de alteração dos atributos da mesma empresa. `app/ponto/tests/test_o50_celula_apos_desligamento.py:345-385`.
+
+**Veredito:** conservar a linha. Bloqueia a certificação do selo por permitir, sob mutação, decisão com competência trancada. Ocorrência efetiva em produção [nao verificado].
+
+### B2 — `colaborador.situacao = dono.situacao` — FALTA DE SELO, BLOQUEIA
+
+Há dois consumidores demonstráveis.
+
+**Dentro do Resolver:** `trabalhou` monta a grade pela instância recebida. A grade associa essa instância aos vínculos carregados. `eh_dia_trabalho` consulta o estado da pessoa para vetar o previsto posterior ao desligamento. `app/ponto/services/veredito_celula.py:391-407`; `app/ponto/services/simular_dia.py:5`; `app/escala/utils.py:1442-1444`; `app/escala/models.py:1244`; `app/ponto/portas/celula.py:140-147`.
+
+**Depois do retorno:** a view entrega a mesma instância a `reconciliar_apos_vinculo`, que chama o cartório e apura os furos pela grade lavrada. `_fora` distingue desligado de ativo usando a situação dessa instância. `app/ponto/views.py:3573`; `app/colaboradores/services/pos_vinculo.py:56-89`; `app/escala/services/furos_diarios.py:18-36`; `app/escala/services/leitor_celula.py:38-59`.
+
+**Contraexemplo pelo caminho de produção:** o colaborador estava ativo quando o Resolver o carregou. O desligamento retroativo é efetivado enquanto o Resolver espera a trava. Existe vínculo iniciado depois da demissão, classe de vínculo que o executor de desligamento expressamente conserva. Para um dia coberto por esse vínculo e sem célula, o mutante conserva a situação ativa e permite que a grade monte trabalho previsto. Com a situação relida, o previsto cai a zero. `app/colaboradores/services/desligamento.py:156-184`; `app/colaboradores/services/desligamento.py:230-232`; `app/colaboradores/services/vinculo.py:670-706`; `app/colaboradores/services/vinculo.py:893-903`; `app/escala/utils.py:1766-1768`.
+
+A diferença pode alcançar a materialização de batidas manuais pelo Resolver. `app/ponto/services/veredito_celula.py:446-478`; `app/ponto/registro_batida.py:202-231`.
+
+**Veredito:** conservar a linha. Bloqueia a certificação do selo do desligamento efetivado. A reprodução concorrente desse caso específico em produção está [nao verificado].
+
+## 1. Cumprimento do aval
+
+O texto literal dos quatro itens numerados e do PROIBIDO não consta dos anexos fornecidos. A correspondência literal com o aval completo permanece [nao verificado].
+
+Os requisitos recuperáveis do contrato apresentado foram conferidos abaixo.
+
+| Requisito | Resultado da inspeção |
+|---|---|
+| Preservar o último dia | Cumpre. O veto começa estritamente depois de `data_demissao` e exige desligamento efetivado. `app/ponto/portas/celula.py:140-147`. |
+| Nascimento posterior exclusivamente por batida própria | Cumpre nas duas portas automáticas examinadas. Exige o dia atribuído à batida apurável, limite de hoje e competência admissível. `app/ponto/portas/celula.py:150-176`; `app/ponto/portas/celula.py:219-234`. |
+| Nova célula com previsto zero | Cumpre no nascimento. Os dois escritores criam com `trabalha=False`, sem geradora e com `montar_dna(None, ...)`. `app/ponto/portas/celula.py:435-441`; `app/ponto/portas/celula.py:1693-1707`. |
+| Encaminhamento ao DP | Cumpre parcialmente. A exceção pós-demissão alcança competências antigas e entregues, dentro do universo selecionado. Há uma exclusão descrita em B3. `app/escala/services/previsto_cego.py:144-179`. |
+
+### PROIBIDO — passivo e competência entregue
+
+O gerador e o regenerador pulam as células posteriores existentes. O nascimento novo consulta a guarda da competência entregue, inclusive quando o regenerador recebe autorização para ultrapassar a lavra ordinária. `app/ponto/portas/celula.py:386-397`; `app/ponto/portas/celula.py:429-444`; `app/ponto/portas/celula.py:1662-1665`; `app/ponto/portas/celula.py:1693-1705`.
+
+A guarda é alimentada por TXT vigente e holerite publicado, mediante a autoridade de competência fechada para célula. `app/ponto/management/commands/gerar_celulas.py:161-189`.
+
+O selo do passivo compara a linha inteira e exige ausência de reescrita e de novo julgamento pelo regenerador. `app/ponto/tests/test_o50_celula_apos_desligamento.py:488-521`.
+
+A certificação de todos os efeitos indiretos dos atos sobre o passivo permanece [nao verificado].
+
+### B3 — BLOQUEIA — universo do encaminhamento ao DP
+
+O universo de nascimento e o universo de encaminhamento divergem.
+
+O gerador seleciona desligados com batida candidata sem restringir a empresa à ativa ou exigir `isento_ponto=False`. A medição que alimenta C14 e Pauta DP começa com ambas as restrições. `app/ponto/portas/celula.py:209-216`; `app/escala/services/previsto_cego.py:172-187`.
+
+**Contraexemplo:** pessoa com passe livre, desligamento efetivado em 10/12 e batida própria em 12/12. O gerador pode criar a célula sem previsto. O comando de encaminhamento não inclui essa pessoa e, consequentemente, não produz C14 nem Pauta DP por essa batida. O mesmo ocorre para uma empresa inativada. `app/ponto/portas/celula.py:219-234`; `app/ponto/portas/celula.py:1693-1707`; `app/escala/management/commands/lavrar_previsto_cego.py:49-53`.
+
+Passe livre e inativação de empresa possuem escritores nas telas de cadastro. `app/colaboradores/views.py:181-184`; `app/colaboradores/views.py:540-578`.
+
+A fábrica ordinária também restringe seu encaminhamento por falta de turno à situação ativa. `app/chamados/services/fabrica_da_celula.py:201-207`.
+
+**Classificação:** bloqueia o requisito geral de encaminhamento da batida posterior recuperado dos anexos. Eventual exceção expressa no aval para desligados isentos ou de empresa inativa [nao verificado]. Quantidade afetada em produção [nao verificado].
+
+### Qual dia ainda sai com previsto positivo?
+
+Uma célula preexistente com `trabalha=True`, vinculada a uma escala cuja vigência ainda cobre o dia posterior à demissão.
+
+O próprio teste exige que essa célula permaneça intacta e que `eh_dia_trabalho` continue respondendo `True`, com os marcos congelados. `app/ponto/tests/test_o50_celula_apos_desligamento.py:412-429`.
+
+Os leitores divergem intencionalmente nesse estoque:
+
+- `minutos_previstos_do_dia` conserva os minutos quando a geradora ainda responde pela data e a célula declara trabalho. `app/escala/alimentacao.py:285-298`; `app/escala/models.py:1242-1246`; `app/escala/utils.py:2443-2460`.
+- `previstas_do_periodo` inclui esse dia no conjunto de datas previstas. `app/escala/alimentacao.py:402-409`.
+- `grade_da_celula` publica zero previsto para a classe pós-demissão. `app/escala/services/leitor_celula.py:517-523`.
+
+O passivo possui tratamento posterior expressamente registrado. `app/docs/BACKLOG.md:1513`.
+
+### F1 — FILA — alcance temporal do gerador
+
+O cron das 05:50 usa a união das competências correntes das empresas ativas. `app/config/crons.py:467`; `app/ponto/management/commands/gerar_celulas.py:290-300`.
+
+**Contraexemplo:** com corte 21 em todas as empresas ativas, uma batida própria admissível de 20/02 fica fora da geração padrão desde 21/02. A célula pode permanecer ausente mesmo depois de novas execuções do cron. `app/ponto/janelas.py:22-46`.
+
+A volta retirou corretamente a promessa de nascimento na próxima geração. O aviso atualmente informa que o dia ficou sem célula nesse ato e que a batida continua com o DP. `app/ponto/portas/celula.py:636-641`.
+
+A geração por intervalo explícito continua disponível. `app/ponto/management/commands/gerar_celulas.py:344-349`.
+
+## 3. Escritores e leitores de POS_DEMISSAO_DP
+
+`POS_DEMISSAO_DP` é uma classificação calculada pela função `_fora`, reutilizada durante a leitura da janela. `app/escala/services/leitor_celula.py:15-31`; `app/escala/services/leitor_celula.py:38-59`.
+
+| Campo | Escritor | Leitores pertinentes |
+|---|---|---|
+| `data_demissao` | Agendamento, efetivação e reativação. `app/colaboradores/services/desligamento.py:191-232`; `app/colaboradores/services/desligamento.py:322-325`. | `_dia_apos_desligamento`, `_fora`, seleção de candidatos e medição do DP. `app/ponto/portas/celula.py:140-147`; `app/escala/services/leitor_celula.py:40-59`; `app/escala/services/previsto_cego.py:140-150`. |
+| `situacao` | Efetivação e reativação. `app/colaboradores/services/desligamento.py:230`; `app/colaboradores/services/desligamento.py:322`. | Autoridade `esta_desligado`, `_fora`, porta de nascimento, fábrica e cartório. `app/colaboradores/services/desligamento.py:27-55`; `app/chamados/services/fabrica_da_celula.py:106-113`; `app/ponto/services/cartorio.py:2075-2076`. |
+| `trabalha` | Gerador, regenerador e edição humana. `app/ponto/portas/celula.py:438`; `app/ponto/portas/celula.py:925-934`; `app/ponto/portas/celula.py:1703-1705`. | Autoridade de dia de trabalho, grade e mecanismos de cobrança. `app/escala/models.py:1242`; `app/escala/utils.py:1766`; `app/chamados/services/fabrica_da_celula.py:111-113`. |
+| `dna.vinculo_id` | `montar_dna`, com `None` no nascimento pós-demissão sem geradora. `app/ponto/management/commands/gerar_celulas.py:73-112`. | Marcos do vínculo, convocação intermitente e vigia de cadastro futuro. `app/escala/models.py:1284`; `app/escala/utils.py:1700-1703`; `app/ponto/services/vigia_cadastro_futuro.py:69`. |
+| `minutos_realizados` | Grade pergunta ao juiz do realizado. Cartório materializa o resultado na ata. `app/escala/utils.py:2220-2228`; `app/ponto/services/cartorio.py:763-775`; `app/ponto/services/cartorio.py:2192`. | Grade lavrada o transporta quando a classe é `POS_DEMISSAO_DP`. O calendário e o espelho consomem essa grade. `app/escala/services/leitor_celula.py:521-522`; `app/colaboradores/services/calendario.py:468-484`; `app/ponto/services/espelho.py:545`. |
+
+### Significado temporal
+
+- **Último dia:** `data_demissao` é inclusiva para a guarda de nascimento. O agendamento conserva o estado ativo até a efetivação. `app/colaboradores/services/desligamento.py:90-102`; `app/ponto/portas/celula.py:140-147`.
+- **Dia do ato:** a efetivação registra separadamente a data informada e `efetivado_em`. `app/colaboradores/services/desligamento.py:263-267`.
+- **Dia da batida:** os escritores automáticos e a lista C14 consultam o dia atribuído pelo pareamento, preservando a saída do último turno noturno. `app/ponto/portas/celula.py:219-234`; `app/escala/services/previsto_cego.py:154-159`; `app/ponto/turnos.py:3027-3061`.
+- **Fuso:** a aplicação declara `America/Sao_Paulo`, com `USE_TZ=True`. O Resolver e o encaminhamento usam dia local, enquanto o command do gerador ainda utiliza `datetime.date.today()`. Coincidência do fuso do processo do cron com o fuso Django [nao verificado]. `app/config/settings/base.py:94-96`; `app/ponto/management/commands/gerar_celulas.py:344`; `app/escala/management/commands/lavrar_previsto_cego.py:36`.
+
+### F2 — FILA — divergência entre a classe POS_DEMISSAO_DP e o fato encaminhado
+
+`_fora` consulta a existência de qualquer batida apurável a partir da meia-noite civil posterior à demissão. Guarda a resposta para todos os dias posteriores do colaborador naquela janela. A consulta também carece de limite superior temporal. `app/escala/services/leitor_celula.py:45-59`.
+
+**Contraexemplo:** último turno começa às 22h do dia 10 e termina às 06h do dia 11. Nenhuma outra batida existe.
+
+- `_fora` classifica todos os dias posteriores como `POS_DEMISSAO_DP`.
+- O pareamento atribui a saída ao dia 10.
+- O gerador e C14 corretamente deixam de tratar essa saída como fato posterior.
+
+`app/escala/services/leitor_celula.py:53-59`; `app/ponto/tests/test_o50_celula_apos_desligamento.py:139-153`; `app/escala/tests/test_o143_batida_sem_vinculo.py:285-306`.
+
+A divergência alcança também `dispensa_falta_de_batida`, utilizada pelo cartório na classificação. `app/escala/services/leitor_celula.py:26-27`; `app/ponto/services/cartorio.py:1625`; `app/ponto/services/cartorio.py:1736`.
+
+A emissão de cobrança possui ainda o veto de desligado. A divergência do rótulo é provada. Cobrança nova indevida ou alteração monetária causada por esse caso [nao verificado]. `app/ponto/services/cartorio.py:2075-2076`.
+
+## 12. Outros campos da instância do chamador
+
+A premissa precisa de uma correção. A versão entregue copia **três** campos: empresa, situação e data de demissão. `app/ponto/services/veredito_celula.py:372-374`.
+
+### F3 — FILA — atualização parcial da instância
+
+Outros dois campos possuem leitores funcionais demonstráveis após essa releitura.
+
+| Campo | Caminho |
+|---|---|
+| `isento_ponto` | Grade da simulação, sobreposição das lâmpadas isentas e apuração de furos no pós-vínculo. `app/core/constants.py:13-18`; `app/escala/utils.py:949-967`; `app/escala/utils.py:2014`; `app/escala/services/furos_diarios.py:24-36`. |
+| `data_admissao` | Classificação de borda na grade lavrada e no cartório. `app/escala/services/leitor_celula.py:40-65`; `app/ponto/services/cartorio.py:1293`. |
+
+**Contraexemplo:** entre o carregamento da pessoa pelo Resolver e a aquisição de C, outro administrador retira seu passe livre. O Resolver conserva `isento_ponto=True` na instância antiga. A grade pode preencher lâmpadas faltantes como cumpridas pela isenção e a simulação concluir que o dia está completo. `app/colaboradores/views.py:181-184`; `app/escala/utils.py:916`; `app/escala/utils.py:959-967`; `app/ponto/services/simular_dia.py:11-23`.
+
+A releitura parcial já integrava a autoridade usada antes desta obra, como demonstra `empresa_relida_na_instancia`. Classifico em fila por ausência de regressão O50 demonstrada nesse campo. `app/chamados/services/trava_do_colaborador.py:144-151`.
+
+No lote de faltas, a mesma instância passa por `_escrever_falta` em cada dia. O `veredito_celula` atualiza os três campos novamente. Os demais permanecem na instância do chamador. `app/ponto/services/declarar_dia.py:165-175`; `app/ponto/services/declarar_dia.py:214-220`.
+
+Outros atributos com divergência funcional demonstrada nesse caminho [nao verificado].
+
+## 19. Edição do dia e propagação da recusa
+
+### Nascimento pela edição
+
+O caminho direto está fechado para o desligamento efetivado.
+
+1. A porta adquire C e relê o dono. `app/ponto/portas/celula.py:873-876`.
+2. `_pode_nascer_celula(..., edicao=True)` devolve `False` no dia posterior. `app/ponto/portas/celula.py:157-161`; `app/ponto/portas/celula.py:897`.
+3. A consulta de existência permite preparar o DNA somente quando há célula.
+4. Depois de `montar_dna`, a porta relê a célula decisória sob trava. Se desapareceu, devolve `barrada` antes do `create`. `app/ponto/portas/celula.py:901-916`.
+
+Entre essa releitura e o `create` existem apenas as verificações de nascimento, oferta, igualdade e captura do estado anterior. `app/ponto/portas/celula.py:917-926`.
+
+O selo da retirada da célula durante a montagem do DNA cobre precisamente essa janela. `app/ponto/tests/test_o50_celula_apos_desligamento.py:1454-1477`.
+
+### Caminhos autorizados que alcançam o nascimento posterior
+
+- O Resolver, diante de pergunta aberta e célula ausente, chama `gerar_celulas_periodo`. Caso o gerador conserve a ausência de célula, o Resolver marca rollback e devolve erro. `app/ponto/services/veredito_celula.py:496-504`.
+- O Plano de Folgas pode alcançar o regenerador nos dias pendentes de edição direta. O nascimento conserva as guardas de batida própria, entrega e releitura do dono. `app/escala/folgas.py:414-425`; `app/ponto/portas/celula.py:435-441`.
+
+### Tratamento dos retornos
+
+| Chamador direto | Tratamento |
+|---|---|
+| Feriado vira trabalho | `editada` produz sucesso. Os demais retornos produzem recusa com a mensagem da porta. `app/ponto/views.py:3651-3663`. |
+| Troca de plantão | Aceita `editada` ou `igual`. Qualquer outro retorno levanta a exceção de recusa dentro do atomic e desfaz o outro lado. `app/ponto/portas/celula.py:1084-1089`; `app/ponto/portas/celula.py:1110-1115`. |
+| Permuta | Recusa desligado na barreira própria. Uma troca recusada interrompe a composição. `app/ponto/portas/celula.py:1210`; `app/ponto/portas/celula.py:1415-1416`; `app/ponto/portas/celula.py:1434-1439`. |
+| Plano de Folgas | `barrada` prossegue com aviso; `sem_vinculo` e `mudou` levantam erro; `editada` e `igual` seguem. As views devolvem `barrados` e quantidade de células relavradas. `app/escala/folgas.py:404-413`; `app/escala/views_plano_folgas.py:176`; `app/escala/views_plano_folgas.py:245-254`. |
+
+### F4 — FILA — edição de célula posterior existente e previsão apresentada pelo Plano
+
+Uma célula criada pela exceção da batida própria pode posteriormente receber trabalho por edição humana, caso exista vínculo com vigência naquela data.
+
+**Contraexemplo:** desligado com vínculo futuro conservado, feriado posterior à demissão e célula nascida pela batida própria. A célula diz `trabalha=False`. O calendário oferece transformar o feriado em trabalho, e a porta aceita editar a célula existente com a geradora e o DNA do vínculo. `app/colaboradores/services/calendario.py:879-881`; `app/ponto/views.py:3645-3655`; `app/ponto/portas/celula.py:901-934`.
+
+O Plano também pode apresentar previsão positiva para uma célula inexistente, porque monta uma candidata em memória com `trabalha=True` e pede os minutos previstos antes da recusa efetiva da porta. `app/escala/folgas.py:758-782`.
+
+O selo confirma que essa edição, quando posterior e ausente, termina com zero células relavradas, aviso e ausência de célula. `app/ponto/tests/test_o50_celula_apos_desligamento.py:1479-1503`.
+
+Classifico em fila pelo recorte da volta 15, concentrado no nascimento e com tratamento das células existentes reservado. A autorização literal para transformar uma nova célula pós-demissão em trabalho [nao verificado].
+
+## Fecho
+
+| Resultado | Quantidade |
+|---|---:|
+| Bloqueios de certificação do OD4 | 2 |
+| Bloqueio de encaminhamento ao DP | 1 |
+| Achados em fila | 4 |
+
+O placar fornecido informa 21.054 testes, zero vermelhos e Ruff verde no hash solicitado. `x_5_volta.txt:1`. O OD4 permanece sobrevivente. `x_4_placar.txt:25`. [nao verificado]
+
+A execução independente dos testes, a ocorrência contemporânea dos contraexemplos em produção e o DIFF monetário permanecem [nao verificado]. [nao verificado]
+
+**Parecer desta parte: devolver para fechar os três bloqueios.**
 
 ## 20/12 15:09 · sessao 6d78d98c5665 · MAPA-TRAVAS · verificador · origem=Code
 
@@ -3305,17 +3518,4 @@ def medir_origem():
 - Compare `saida.criado_em` ao instante do nascimento, pois `timestamp` representa a hora da marca. A ordem de commits e a geometria conforme os insumos vigentes no nascimento ficam [nao verificado]. `app/ponto/models.py:27,84`, `app/ponto/turnos.py:3140-3164`.
 - Com a chamada única exigida, o juiz devolve a geometria atual limitada por `timestamp <= ate`, incluindo o dia, entrada, saída e estado aberto. `app/ponto/turnos.py:43,3140-3164`. Uma saída posterior ao nascimento demonstra a cronologia do par atual. A correção jurídica original da cobrança fica [nao verificado] quando os insumos históricos do julgamento não são reconstruídos.
 
-## 20/12 14:48 · sessao 17f310047692 · - · - · origem=Ronald (tmux)
-
-**Vira fatia k/N da DIA-DA-BATIDA-JUIZ-UNICO.** A dona permanece viva e tem mandato explícito sobre a entrada única do juiz, inclusive antes da migração dos 14 sítios do motor. O novo corte exige absorção quando outra obra consome essa entrada ainda em unificação. `app/docs/BACKLOG.md:1929`, `app/docs/CORTES.md:842-845,854-857`.
-
-| Consumidor | Escopo escrito |
-|---|---|
-| `utils_turno_orfao.py` | Entrada do pareador, abrangida pelo contrato da dona. `app/ponto/utils_turno_orfao.py:20-31`, `app/docs/BACKLOG.md:1929` |
-| `detector_anomalias.py` | Consumidor do helper anterior. Seu sítio registrado na catraca civil é E, de exibição. `app/chamados/detector_anomalias.py:29-53`, `app/ponto/tests/test_contract_no_batida_date.py:157-158` |
-| `triagem_batida.py` | Entrada do pareador abrangida pelo contrato da dona. Outros sítios registrados são P e E. `app/ponto/services/triagem_batida.py:129-204`, `app/ponto/tests/test_contract_no_batida_date.py:347-349` |
-| `disputa_emissao.py` | Consome o juiz e contém dois sítios explicitamente classificados como juízo paralelo J. `app/chamados/services/disputa_emissao.py:276-287,797-812`, `app/ponto/tests/test_contract_no_batida_date.py:172-174` |
-
-O caso 52340 e a garantia concorrente entram na matriz da fatia, observada a precedência registrada de DESLIGADO-PORTA-DO-CHAMADO. `app/docs/BACKLOG.md:3448`. A numeração exata k/N e o conteúdo das cópias em voo estão [nao verificado].
-
-_5702 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5703 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
