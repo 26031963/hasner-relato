@@ -1,7 +1,222 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 05:58** · publicado em **20/12/2026 05:57** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:00** · publicado em **20/12/2026 06:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:00 · sessao c32f27446468 · A4-PUSH-FILA-DO-VERIF-PB2 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir alcance e fechar os RED da PWA antes do construtor | onde: app/ponto/views.py:2695-2701, CLAUDE.md:233-238
+
+**OBRA A4-PUSH-FILA-DO-VERIF-PB2 — Dossiê de leitura** [nao verificado]
+
+Hash informado: `464118b3a9b25803794a14d77755f54f929984c6`. A cópia está sem metadados Git, portanto a identidade do HEAD por conferência independente está [nao verificado].
+
+## 1. Mapa das portas e disparos
+
+A autoridade de nascimento da ausência é `criar_ausencia`. A abertura do atendimento persistente ao DP é `abrir_chamado_ausencia_colab`. Esta última tem dois chamadores diretos de produção, a PWA e a API. (`app/ponto/views.py:2685-2696`, `app/api/views.py:1791-1827`, `app/ponto/services/ausencia.py:942-990`)
+
+### Disparos da família de ausência
+
+| Emissor | Condição | Título | Corpo | Link |
+|---|---|---|---|---|
+| Serviço `abrir_chamado_ausencia_colab` | Chamado efetivamente criado | `TIPO - [SEM DOCUMENTO -] NOME - PERÍODO`, com prefixo `CONFERIR TIPO` quando pertinente | `ESPERA` do estado real, com inicial maiúscula e ponto. Para estado legado, `get_status_display()` | `/ponto/ausencias/?registro=<id>` |
+| View PWA `submeter_ausencia` | Chegou normalmente ao retorno do serviço de abertura | `Nova ausência — NOME` | Rótulo vigente do tipo e intervalo de datas | `/ponto/ausencias/` |
+
+Fontes dos dois disparos e da condição adicional do título: `app/ponto/services/ausencia.py:904-918,953-989`, `app/ponto/views.py:2695-2701`.
+
+**Deduplicação.** O serviço usa a chave colaborador + módulo `ausencia_colab` + `contexto_json.ausencia_id`. O gate serializa a consulta e o nascimento sob trava do colaborador. Chamado existente retorna `criado=False`, inclusive quando renasce. A view PWA dispara independentemente desse resultado. (`app/ponto/services/ausencia.py:965-989`, `app/chamados/models.py:998-1024`, `app/ponto/views.py:2695-2701`)
+
+**Destinatários.** Ambos chamam o mesmo `push_dp`. Recebem os usuários dos grupos `dp_rh`, `admin_ti` e dos setores ativos com competência `dp`, sem filtro de empresa. A seleção deduplica usuários, e o envio percorre as subscriptions ativas do colaborador vinculado a cada usuário. Não há deduplicação entre duas chamadas de `push_dp`. (`app/chamados/push_utils.py:12-86`)
+
+O número abaixo é de invocações de `push_dp`. O número de notificações entregues ou vistas em produção está [nao verificado]. [nao verificado]
+
+### PWA — `/ponto/ausencias/submeter/`
+
+`app/ponto/urls.py:66`, `app/ponto/views.py:2615-2623`.
+
+| Caso | Pushes atuais | Resultado | [nao verificado]
+|---|---:|---|
+| Nova ausência, chamado criado | **2** | Serviço e view |
+| Reenvio com ausência não rejeitada sobreposta | 0 | Veto anterior à abertura |
+| Reenvio de rejeitada, sem chamado anterior, chamado criado | **2** | Mesma ausência reaberta, novo chamado |
+| Reenvio de rejeitada, chamado anterior vivo | **1** | View |
+| Reenvio de rejeitada, chamado encerrado apto a renascer | **1** | Gate renasce o chamado; view avisa |
+| Chamado encerrado cuja reabertura é recusada | **1** | View |
+| Abertura retorna `None, False` | **1** | View, sem chamado criado |
+| Abertura levanta exceção antes do push | 0 | Resposta de erro | [nao verificado]
+
+Fontes: `app/ponto/views.py:2673-2708`, `app/ponto/turnos.py:2941-2989`, `app/ponto/services/ausencia.py:515-575,1527-1558`, `app/chamados/models.py:998-1024,1105-1126`.
+
+### API do aplicativo — `/api/ausencias/`
+
+`app/api/urls.py:82`, `app/api/views.py:1655-1666`.
+
+| Caso | Pushes atuais | Resultado | [nao verificado]
+|---|---:|---|
+| Nova ausência, chamado criado | **1** | Serviço |
+| Reenvio do mesmo fato vivo | 0 | `ja_recebido`, mesmo ID |
+| Reenvio do mesmo fato com anexo faltante | 0 | Anexa na linha existente |
+| Reenvio de rejeitada | **0** | Ausência reaberta, retorno antecipado `ja_recebido` |
+| Reenvio de rejeitada cujo chamado estava encerrado | **0** | O gate do chamado sequer é consultado |
+| Nova ausência, abertura retorna `None, False` | 0 | API responde `ok` |
+| Abertura levanta exceção antes do push | 0 | Exceção propaga | [nao verificado]
+
+Fontes: `app/api/views.py:1791-1828`, `app/ponto/services/ausencia.py:515-526,986-990,1192-1216,1527-1558`.
+
+O veto real de sobreposição da API tem aviso ao próprio colaborador, além do HTTP 409. É FCM de recusa, com deduplicação por colaborador/data/motivo/dia. Não integra a contagem de `push_dp`. (`app/api/views.py:1800-1818,1891`, `app/docs/PROMPTS.md:1355`)
+
+### Falha de abertura do chamado
+
+Há distinção entre recusa normal do gate e exceção:
+
+- A recusa de nascimento por desligamento devolve `None, False`. A PWA prossegue para seu push; a API prossegue sem push. Os vetos próprios dos módulos de turno e furo têm outro universo, do qual `ausencia_colab` está fora. (`app/chamados/models.py:1003-1004,1062-1069,1204-1246`, `app/chamados/services/trilha_reabertura.py:8-26`, `app/ponto/services/furos_vetados.py:78-85`)
+- A criação da ausência tem seu próprio bloco transacional. Uma exceção posterior na abertura pode deixar a ausência gravada sem atendimento. O reenvio vivo da API retorna `ja_recebido` e o da PWA encontra a sobreposição. (`app/ponto/services/ausencia.py:474-492`, `app/api/views.py:1819-1828`, `app/ponto/views.py:2673-2677,2707-2708`)
+- Se a exceção ocorrer dentro do próprio `push_dp` do serviço, houve uma tentativa e o disparo subsequente da PWA fica inacessível. Entrega efetiva [nao verificado]. (`app/ponto/services/ausencia.py:986-990`, `app/ponto/views.py:2696-2708`)
+
+### Demais portas censadas
+
+| Porta | Ato | `push_dp` imediato | Fonte | [nao verificado]
+|---|---|---:|---|
+| Copiloto, confirmação por usuário com `editar_ausencias` | Lançamento aprovado pela porta comum | 0 | `app/core/views_ia.py:983-1013`, `app/ponto/services/checar_ausencia.py:43-48` |
+| Tela administrativa de lançamento | Criação pela porta comum | 0 | `app/ponto/views.py:2479-2485,2547-2557,2580-2608` |
+| Resposta de disputa, PWA e API | Materialização de falta ou atestado com chamado de origem | 0 | `app/chamados/views.py:1269-1323`, `app/api/views.py:2540-2596`, `app/chamados/services/disputa_emissao.py:1765-1770`, `app/chamados/services/materializacao.py:1098-1134` |
+| Entrega posterior de documento pelo app | Anexa, muda estado e atualiza chamado vivo | 0 | `app/api/views.py:3074-3101`, `app/ponto/services/ausencia.py:1192-1216` |
+| Anexo pelo DP | Anexa pela mesma autoridade | 0 | `app/ponto/views.py:2146-2168` |
+| Regularização de retorno, web/app/CORE | Pode garantir faltas intermediárias | 0 | `app/ponto/services/regularizacao.py:106-140`, `app/ponto/views.py:3365-3404`, `app/api/views.py:2827-2839`, `app/api/views_core.py:1162-1174` |
+| `marcar_abandono_provisorio` | Garante falta | 0 | `app/ponto/management/commands/marcar_abandono_provisorio.py:104-114` |
+| `fechar_chamados_ausencia` e `reabrir_chamados_ausencia_aberta` | Reconciliação do passivo | 0 | `app/ponto/management/commands/fechar_chamados_ausencia.py:24-44`, `app/ponto/management/commands/reabrir_chamados_ausencia_aberta.py:28-55` |
+| `escalonar_documentos_ausencia` | Cobrança ao colaborador e Pauta ao DP após vencimento | 0 | `app/ponto/services/ausencia.py:1354-1481`, `app/ponto/management/commands/escalonar_documentos_ausencia.py:24-30` |
+
+O consumidor do evento de ausência reconcilia cobranças e fecha chamados de ausências decididas. Ele não abre o atendimento inicial ao DP. (`app/ponto/signals.py:289-323`)
+
+Existem ainda portas adjacentes com push próprio. [nao verificado]
+
+- **Declaração de que não trabalhou.** A view registra a declaração no chamado e envia um push, inclusive quando o serviço responde `ja_declarado`. Título `<nome> informou que nao trabalhou`, corpo da resposta do serviço limitado a 80 caracteres, link `/chamados/fio/<id>/`. Não há dedup do push. O ato grava contexto e nota do chamado. (`app/chamados/views.py:1100-1118`, `app/chamados/services/declaracao_texto.py:190-214`)
+- **Abertura manual de solicitação web.** Pode usar o módulo `ausencia_colab` sem criar uma `Ausencia`. Um push ao DP se a área não for supervisão e o chamado nascer. Título `Novo chamado — <nome>`, corpo do assunto limitado a 80 caracteres, link `/chamados/`. A criação não tem dedup por ausência. (`app/chamados/views.py:147-215`, `app/chamados/services/abertura.py:19-88`, `app/chamados/rotulos.py:26-33`, `app/chamados/models.py:1157-1201`)
+- **Solicitação genérica do app.** Cria chamado `app_colaborador`. Um push da view se destinado ao DP, com título `Nova solicitação — <nome>`, assunto integral e link `/chamados/local/<id>/painel/`. Recusa do nascimento resulta em zero push. (`app/api/views.py:2090-2120`)
+- **SLA posterior.** `alertar_chamados_sla` pode enviar um push por chamado de ausência elegível, com título `⚠️ SLA estourado — <nome>`, corpo identificando chamado e horas sem resposta, link `/chamados/`. Deduplica pela nota de SLA já emitida, aplica corte do passivo e limita a 20 por execução. É um alerta posterior condicionado ao estado do chamado. (`app/chamados/management/commands/alertar_chamados_sla.py:22-53`, `app/chamados/services/sla.py:13-53`, `app/config/crons.py:433`)
+
+## 2. Quando o push da view é o único [nao verificado]
+
+**A retirada incondicional de `app/ponto/views.py:2697-2701` perderia avisos hoje existentes.**
+
+Na PWA, isso ocorre quando o serviço encontra chamado anterior, quando o chamado renasce retornando `criado=False` e quando a abertura retorna `None, False`. O push da view é o único nos três casos. (`app/chamados/models.py:1003-1024`, `app/ponto/services/ausencia.py:986-990`, `app/ponto/views.py:2695-2701`)
+
+A declaração de não trabalho e a solicitação genérica da API também têm o disparo único nas respectivas views. São outros atos, com contratos próprios. (`app/chamados/views.py:1112-1113`, `app/api/views.py:2116-2120`)
+
+Consequentemente, o item 4 da triagem está confirmado para nascimento do chamado. A retirada simples sugerida no anexo x_2 não cobre os demais ramos. (`app/ponto/views.py:2695-2701`, `app/ponto/services/ausencia.py:986-990`)
+
+## 3. Censo fechado dos textos de espera
+
+### Autoridade e leitores
+
+`ESPERA` contém os dois textos curtos que distinguem a próxima ação:
+
+- `aguardando_documento` → `aguardando documento`.
+- `aguardando_decisao` → `aguardando decisao do DP`.
+
+A finalidade declarada é o encurtamento da apresentação do estado. (`app/ponto/services/dia_decidido.py:144-149`)
+
+Há **três sítios de leitura direta** encontrados no código de produção:
+
+| Leitor | Uso |
+|---|---|
+| `app/ponto/services/dia_decidido.py:475-479` | Palavra de um dia com ausência pendente |
+| `app/ponto/services/dia_decidido.py:668-674` | Rótulo do lançamento na linha do tempo |
+| `app/ponto/services/ausencia.py:953,986-989` | Corpo do push do chamado |
+
+Os principais consumidores transitivos são:
+
+- Espelho e API do espelho, por `aplicar_palavra_do_dia`. (`app/ponto/services/espelho.py:301-334,1388`, `app/api/views.py:1354-1374,1499,1567`)
+- PDF do espelho e apresentação da posição rescisória. (`app/relatorios/pdf_espelho.py:641`, `app/folha/services/rescisao.py:98-104`, `app/templates/folha/_rescisao_posicao.html:55`)
+- Histórico no drawer da ausência. (`app/ponto/views.py:2016-2037`, `app/templates/ponto/partials/painel_ausencia.html:198,228`)
+- Lote de atestados. (`app/ponto/services/atestados_lote.py:53-64,128`, `app/templates/relatorios/atestados_lote.html:79,94`)
+
+Existe também a apresentação longa de `Ausencia.STATUS_CHOICES`, cujos rótulos atuais distinguem corretamente os dois donos da espera. Ela é lida por `get_status_display` e tem contrato explícito nos selos das duas cascas. (`app/ponto/models.py:706-709`, `app/api/views.py:1846`, `app/templates/ponto/espelho.html:206`, `app/templates/ponto/partials/painel_ausencia.html:24,112`, `app/templates/ponto/partials/painel_justificativa.html:43`, `app/templates/ponto/partials/painel_fechamento.html:56`, `app/ponto/tests/test_a4_espelho_ausencia_aberta.py:88-121`)
+
+### Escritores manuais
+
+| Sítio | Texto | Mesma pergunta de `ESPERA`? |
+|---|---|---|
+| `app/ponto/views.py:2704-2706` | `Falta o documento: envie ate...` ou `aguardando aprovacao do DP` | **Sim**, acrescida de recibo e prazo |
+| `app/ponto/views.py:2741-2744` | `o colaborador (falta o anexo)` ou `o DP (o anexo ja esta la)` | **Sim**, acrescida de afirmação sobre anexo |
+| `app/chamados/services/materializacao.py:1087-1095` | `Aguarda aprovacao do DP.` | **Sim** |
+| `app/templates/ponto/partials/painel_ausencia.html:319-341` | `Aguardando o documento` | **Sim** |
+| `app/templates/ponto/ausencias.html:179-182` | `Pendente` | Não. Agrupa estados abertos |
+| `app/templates/ponto/partials/painel_ausencia.html:257` | Contagem de aguardando | Não. Resume um conjunto |
+| `app/ponto/views.py:2697-2701` | `Nova ausência` e tipo/período | Não. Anuncia o recebimento |
+| `app/ponto/services/ausencia.py:1430-1440` | Cobrança de documento com prazo | Não. Instrui uma ação |
+| `app/ponto/services/ausencia.py:1465-1479` | Decisão do DP após o vencimento | Não. É uma Pauta que pede providência |
+| `app/ponto/services/vigia_ausencia.py:222-232` | Idade e quantidade da fila | Não. Mede o estoque |
+| `app/ponto/models.py:589` | Orientação sobre pedido sem comprovante | Não. Descreve a regra de entrada |
+
+### Divergências confirmadas
+
+**Reversão de rejeição.** O estado inicial pode ser `aguardando_decisao` mesmo sem documento, quando o tipo dispensa comprovante. Logo, a frase `o anexo ja esta la` pode afirmar um fato inexistente. (`app/ponto/services/ausencia.py:1099-1105,1543`, `app/ponto/views.py:2741-2744`)
+
+**Materialização.** A frase é gravada na descrição da **Ausencia** vinculada à disputa. A declaração de atestado pode nascer esperando documento, apesar da descrição afirmar espera pela aprovação. A descrição permanece disponível para reapresentação pela API e pelo drawer. (`app/chamados/services/materializacao.py:1064-1095`, `app/chamados/models.py:4676-4679`, `app/api/views.py:1847`, `app/templates/ponto/partials/painel_ausencia.html:56-57,203`)
+
+**Confirmação PWA.** O ramo que informa a dívida documental exige também prazo preenchido. Um registro em `aguardando_documento` sem prazo cai na frase de espera do DP. A existência de ficha produtiva que percorra essa borda está [nao verificado]. (`app/ponto/views.py:2704-2706`)
+
+**Histórico.** O link navega na aba corrente, o formulário integra o painel e a página de histórico volta à lista. A estrutura apontada pelo anexo existe. Perda efetivamente observada em navegador [nao verificado]. (`app/templates/ponto/partials/painel_ausencia.html:148-174,258`, `app/templates/ponto/historico_atestados.html:52`)
+
+leitores: app/ponto/services/dia_decidido.py:479,674; app/ponto/services/ausencia.py:987; app/ponto/services/espelho.py:329-334,1388; app/api/views.py:1373,1499,1567,1846-1847; app/relatorios/pdf_espelho.py:641; app/ponto/views.py:2016-2037; app/ponto/services/atestados_lote.py:53-64; app/templates/ponto/partials/painel_ausencia.html:24,112,198,203,228; app/templates/ponto/espelho.html:206; app/templates/ponto/partials/painel_justificativa.html:43; app/templates/ponto/partials/painel_fechamento.html:56; app/templates/relatorios/atestados_lote.html:79-94.
+
+escritores: app/ponto/services/dia_decidido.py:146-149 (ESPERA); app/ponto/models.py:706-709 (rótulos longos); app/ponto/views.py:2704-2706,2741-2744 (manuais); app/chamados/services/materializacao.py:1094-1095 (manual persistido); app/templates/ponto/partials/painel_ausencia.html:341 (manual); app/templates/ponto/ausencias.html:179-182 (agregado); app/ponto/services/ausencia.py:1430-1440,1465-1479 (cobrança e Pauta).
+
+## 4. Leis herdadas
+
+| Lei | Aplicação nesta obra |
+|---|---|
+| L-001 | Cura no emissor e na autoridade de origem. `app/docs/LEIS.md:59` |
+| L-002 | A mesma pergunta deve consultar a mesma autoridade. `app/docs/LEIS.md:60` |
+| L-003 | Medição pela função real. `app/docs/LEIS.md:61` |
+| L-007 | Escritor único de estado com trilha. `app/docs/LEIS.md:65` |
+| L-070 | Selo com caso que morde a derivação paralela. `app/docs/LEIS.md:99` |
+| L-099 | Defeito estrutural separado de problemas de dado. `app/docs/LEIS.md:124` |
+| L-110 | Referência do teste conforme a regra. `app/docs/LEIS.md:138` |
+| L-117 | Lei existente antes de corte novo. `app/docs/LEIS.md:140` |
+| L-123 | Identificar o padrão realizado pela cura. `app/docs/LEIS.md:146` |
+
+**CORTES e registros do aval:**
+
+- `RESPOSTAS-COERENCIA-1.1` determina a recepção da ausência sem comprovante no estado correspondente à dívida documental. (`app/docs/CORTES.md:589`)
+- `AUSENCIAS-DRAWER-E-LOTE` define o molde, a linha do tempo e a apresentação pela palavra da autoridade. (`app/docs/CORTES.md:420`)
+- `A4-ESPELHO-ESCOPO-2511` limita a cura da frase à distinção dos dois estados, preservando a regra do dia. `A4-FILA-TEXTO-2511` registra uma fonte para o rótulo ESPERA. (`app/docs/PROMPTS.md:2954,2993`)
+- A reversão conserva identidade, motivo e trilha. (`app/docs/PROMPTS.md:50`, `app/ponto/services/ausencia.py:1527-1558`)
+- O contrato do reenvio vivo exige `ja_recebido`, mesmo ID e possibilidade de completar o anexo. (`app/docs/PROMPTS.md:1355`)
+- O dedup vigente distingue chamado vivo e encerrado com premissa restabelecida. (`app/docs/CORTES.md:504`, `app/chamados/models.py:1007-1024`)
+
+**CLAUDE.md.** Origem, testemunha leitora, RED antes da cura, escritor único e medição na fonte regem a intervenção. A entrada exige defeito demonstrado, alcance medido e exame da saída simples. (`CLAUDE.md:11-32,175-178,192-200,233-238`)
+
+Quanto à exportada, a L-113 alterou a L-092, mantendo guardas específicas. Os ajustes de aviso e apresentação devem preservar os contratos de estado, cálculo e tranca pertinentes. (`app/docs/LEIS.md:127,160-161`, `app/docs/PROMPTS.md:3714`)
+
+## 5. Contrato de entrada
+
+| Campo | Contrato |
+|---|---|
+| Fonte | `Ausencia`, transições auditadas em `LogAuditoria`, atendimento identificado por `contexto_json.ausencia_id` e `dias_da_ausencia`. `app/core/models.py:285-310`, `app/ponto/services/ausencia.py:965-985,1176-1185`, `app/ponto/turnos.py:2922-2938` |
+| Unidade funcional | Um ato de submissão, uma ausência e as invocações de `push_dp` que dele decorrem. `app/ponto/views.py:2685-2701`, `app/api/views.py:1791-1828` |
+| Unidade de alcance | Colaboradores distintos e pares colaborador/dia distintos, expandindo pelo juiz `dias_da_ausencia`. `app/ponto/turnos.py:2922-2938`, `CLAUDE.md:235-236` |
+| Universo | Submissões aceitas pela PWA e API, reaberturas de rejeitadas, reversões e materializações alcançadas pelos textos. `app/ponto/views.py:2615-2706,2730-2744`, `app/api/views.py:1791-1828`, `app/chamados/services/materializacao.py:1064-1095` |
+| Exclusões da duplicidade inicial | GET, validações recusadas, lançamento administrativo, cobrança posterior de SLA e escrituras automáticas sem envio inicial. `app/api/views.py:1800-1833`, `app/ponto/views.py:2673-2694`, `app/ponto/services/checar_ausencia.py:43-48`, `app/chamados/management/commands/alertar_chamados_sla.py:22-53` |
+
+### Escala disponível
+
+| Achado | Alcance fornecido |
+|---|---|
+| Reabertura de rejeitada pela API | Zero reaberturas e zero colaboradores segundo x_2, item 1.1. Conferência produtiva independente [nao verificado] |
+| Push duplo PWA | Colaboradores, dias e entregas efetivas [nao verificado] | [nao verificado]
+| Reversão com frase errada | Colaboradores e dias [nao verificado] |
+| Materialização com espera errada | Colaboradores e dias [nao verificado] |
+| Histórico com edição abandonada | Ocorrências e colaboradores [nao verificado] |
+| Lacuna do selo | Cinco testes atuais, sem mutação de ESPERA. `app/ponto/tests/test_push_diz_a_espera.py:21-71` |
+
+O BACKLOG registra uma medição anterior de 25 chamados esperando documento em 90 dias, abrangendo 12 pessoas. Aquela medição corresponde à frase do push da obra anterior. O alcance dos pushes duplicados da PWA continua [nao verificado]. (`app/docs/BACKLOG.md:3485`)
+
+**Entrada de obra.** Pelo dado fornecido, o item isolado da API tem alcance zero. Os demais itens 
+
+[truncado em 20000 de 29454 caracteres]
 
 ## 20/12 05:58 · sessao 6bbe2368e88a · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
 
@@ -1976,21 +2191,4 @@ A4-PUSH-FILA-DO-VERIF-PB2 e A4-HISTORICO-FILA-DO-OPUS permanecem com os defeitos
 - Outros itens: medir antes da admissão. Priorizar a correção conjunta das frases de espera e a duplicidade de push, com selo que altere o mapa `ESPERA`. `app/ponto/views.py:2695-2706`, `app/ponto/services/ausencia.py:986-989`, `app/ponto/tests/test_push_diz_a_espera.py:21-71`.
 - Dinheiro efetivamente alterado ou competência exportada atingida: [nao verificado].
 
-## 20/12 05:43 · sessao 864c4f5ecf0f · - · - · origem=Ronald (tmux)
-
-PREVISTO-FILA-DO-OPUS mantém os riscos dos itens 1–3 e as pendências dos itens 4, 6–8. O custo do item 5 permanece [nao verificado], embora exista medidor em `app/scripts/medir_custo_frota_razao.py:18-64`.
-
-| Item | Existe hoje | Alcance a medir | Arquivos estimados | Pré-requisito |
-|---|---|---|---|---|
-| 1 | Sim, `app/ponto/services/fechamento.py:2019-2031,2053,2069-2081` | Edições concorrentes com entrega ou transferência | 3–5 [nao verificado] | Caso real, `app/docs/CORTES.md:803` |
-| 2 | Sim, `app/ponto/services/fechamento.py:1633-1687,1803-1823` | Atos sobre mensais e períodos de competências guardadas | 2–3 [nao verificado] | Caso real, `app/docs/CORTES.md:803` |
-| 3 | Sim, `app/ponto/services/fechamento.py:2073-2081` | Carimbos preservados durante guarda e após sua saída | 2–3 [nao verificado] | Saída da guarda, `app/ponto/services/fechamento.py:37-44` |
-| 4 | Sim, lacuna de teste, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:229-266,287-305` | Cobertura de falha do UPDATE de previsto | 1 | Nenhum nomeado [nao verificado] |
-| 5 | [nao verificado] | Milissegundos por colaborador da frota, `app/scripts/medir_custo_frota_razao.py:52-64` | 0 para medir | Medição [nao verificado] |
-| 6 | Sim, `app/ponto/portas/celula.py:118-132` e `app/ponto/services/fechamento.py:2073` | Divergência por empresa atual e custo da pergunta duplicada | 2 [nao verificado] | Nenhum nomeado [nao verificado] |
-| 7 | Sim, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:44-46` | Fixture de teste | 1 | Nenhum nomeado [nao verificado] |
-| 8 | Sim, `app/folha/export.py:1216-1225` | Comentário desatualizado | 1 | Nenhum nomeado [nao verificado] |
-
-A prioridade proposta é o item 4, seguido da medição do item 6 e do aviso do item 3 se houver divergência comprovada, depois os itens 7 e 8. O item 5 já admite medição sem construção. Os itens 1 e 2 dependem expressamente de caso real medido. (`CLAUDE.md:22-30,233-238`, `app/docs/CORTES.md:803`).
-
-_5465 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5466 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
