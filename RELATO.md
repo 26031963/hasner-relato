@@ -1,3 +1,4 @@
+PAREI: ! ABONO-LE-O-CATALOGO B3 | espera Ronald -- (20/12 05:32) pronta para pousar, opus final APROVADO, TXT igual em 10, 11 e 12; falta so `libera B3 ABONO-LE-O-CATALOGO`; com ele: rearme, commit do merge na copia e pouso_ja10b
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto depois do 0 em perguntas de lei); leitores e escritores em logs/VINCULO-DE-HOJE-FORA-DO-CENSO/construtor_pr2/brief.md
 
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (05:18) -- (20/12 04:43) era o AVISO de clear devido; fila retomada pelo HANDOFF-SESSAO.md
@@ -1102,6 +1103,15 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 05:26: colhido ABONO-LE-O-CATALOGO diff_ja10b/r.rc (05:25 rc=1): gravado igual nas 3 competencias, INESPERADAS 0, falhas 0; das 428 lacunas, 426 vazias nos dois lados e 1 caso de tipo do dia em 12/12 contado em dois quadros, em conferencia
 - 05:27: ABONO-LE-O-CATALOGO: o caso de 12/12 ja estava no DIFF da a3 (abono 0 dos dois lados); rubricas do TXT iguais em 11 e 12. DESPACHO ABONO-LE-O-CATALOGO: leitura final da ja10b -> opus (verificador)
 - 05:27: colhido AVISO-ABONO-EM-DIA-TRABALHADO volta_g3/r.rc (05:26 rc=0): 20964 testes, 0 vermelhos; verif_g3 espera o recorte_g3
+- 05:29: colhido PILHA-DA-BATIDA-RECALCULO-INLINE decomp_c5_sombra/r.rc (05:28 rc=0): 68 batidas sem concorrencia, p50 1,40 s e p95 3,18 s; mes 41,6%, cartorio 27,6%, resto 28,2%, espera de trava 0,2%; a fila de producao (p95 20,9 s) segue sem causa provada. DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: dossie v2 sobre a medida nova -> Codex
+- 05:29: colhido BO-ROTULO-FILA-DO-VERIF-RF2 construtor_i6/r.rc (05:28 rc=0): 2 arquivos, a correcao volta a receber as perguntas do fio; recorte, volta e verif_i6 em seguida
+- 05:30: BO-ROTULO-FILA-DO-VERIF-RF2 i6 b6b97eaa3 na copia; recorte_i6, volta_i6 e verif_i6 em cadeia
+- 05:30: colhido ABSOLVIDA-PELA-FOLGA sonda_run/r.rc (05:29 rc=0): parcial, 5.175 de 20.012 perguntas no prazo interno de 75 s, nao conclui; sonda_run2 com prazo de 900 s na fila da trava
+- 05:32: ABONO-LE-O-CATALOGO opus final APROVADO (bloqueia 0, fila 7; logs/ABONO-LE-O-CATALOGO/final/laudo_ja10b.md), digest d663e1c937fa
+- 05:32: DIFF DE IMPACTO ABONO-LE-O-CATALOGO (L-113, antes do ato; sombra de 20/12, 33 campos, 8 do TXT): o pouso sozinho muda 0 em 10, 11 e 12; as 8 rubricas do TXT ficam iguais nas 3 competencias, antes e depois da relavra
+- na relavra da 11 (cron processar_cartorio --apply, 06:27): dias_previstos 10534 -> 10097 (16 colabs), minutos_previstos 5841891 -> 5658903 (16), minutos_abonados 502989 -> 318506 (19), dias_incertos 93 -> 31 (2), causa em 13 colabs
+- na relavra da 12: dias_previstos 10562 -> 10136 (16 colabs), minutos_previstos 5900070 -> 5719470 (16), minutos_abonados 388943 -> 205694 (19), minutos_realizados 3958115 -> 3957816 (1), dias_incertos 87 -> 29 (2), causa em 12 colabs; a 10 nao muda; detalhe em logs/ABONO-LE-O-CATALOGO/diff_ja10b/impacto_resumo.txt
+- 05:32: ABONO-LE-O-CATALOGO NAO pousou: o commit do merge na copia foi recusado pelo B3, disparado em 19/12 por 3 registros do Codex que sao as 3 partes da mesma volta (verif_a8g a, b e c), curados; verif_a10 bloqueia 0 e opus final APROVADO; a solta sozinha so vale para reprovacao do opus final, que nao houve
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
