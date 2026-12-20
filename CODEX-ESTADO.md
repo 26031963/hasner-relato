@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 11:42** · publicado em **20/12/2026 11:42** (UTC-3)
+> Ultima resposta processada: **20/12/2026 11:43** · publicado em **20/12/2026 11:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 11:43 · sessao c0f99f4d5233 · - · - · origem=Ronald (tmux)
+
+- **B3 confirma.** A URL de Pendências é idêntica à main fornecida, com perda do recorte ampliada pela busca HTTP da pr3 e correção incompleta na pr4. É saldo do B7 anterior, alcançável pela interface de produção. `app/templates/colaboradores/partials/pendencias_disputa.html:9-10`, `app/templates/colaboradores/partials/_ps_linha.html:4`, `CLAUDE.md:163-167`.
+
+- **Cura mínima de B3.** Corrigir a contenção da raiz do situacional, remover os três fechamentos excedentes antes das abas e transportar pelo clique de Pendências os mesmos parâmetros já transportados pela Saúde. A barra incluída é balanceada. `app/templates/colaboradores/partials/painel_situacional.html:2,341-356`, `app/templates/core/_barra_gestao.html:62-71`, `app/templates/colaboradores/partials/pendencias_disputa.html:10`. RED nas quatro hospedeiras: aplicar `q=silva`, abrir Pendências, clicar pessoa com disputa, abrir chamado e voltar. Exigir recorte e diagnóstico restaurados pelo mecanismo existente, inclusive pessoa que só figure em Pendências. `app/templates/core/_posicao_volta.html:145-164`. Execução [nao verificado].
+
+- **B4 confirma como regressão de destino da pr4.** A main redirecionava ao partial situacional após gravar. A pr4 escolhe o dashboard, cuja casca de gestão depende de outra permissão e ainda possui ramo específico de supervisor. `x_6_regularizacao_da_main.txt:3128,3160`, `app/colaboradores/views.py:3157-3158`, `app/core/views.py:179,224-227,269-270`.
+
+- **Destino sustentado pelos juízes existentes:** conservar a origem válida por `resposta_acao` e usar `core:painel_operacional` como padrão. A própria porta operacional permite `ver_painel_situacional`, entrega casca com modal e encaminha ao dashboard se faltar essa permissão. `app/core/respostas.py:80-120,174-178`, `app/core/views.py:617-620,675-677`, `app/templates/core/painel_operacional.html:1,139`. O padrão de retorno é o da `app/docs/CORTES.md:727` e `app/docs/BACKLOG.md:2907`.
+
+- Para abranger usuários autorizados sem `is_staff`, o botão comum precisa consumir a permissão existente, atualmente guardado por `is_staff or is_superuser`. Também deve abrir quando o envelope traz o marcador de volta, pois hoje depende do estado anterior em `localStorage`. `app/templates/colaboradores/partials/botao_painel_situacional.html:2,38-50`, `app/templates/core/_posicao_volta.html:41-42,145-164`.
+
+- **Nenhum papel semeado tem `regularizar_batida` sem `ver_dashboard_gestao`.** Supervisão e TI têm ambas, DP tem dashboard sem regularização, superuser passa em todas. `app/colaboradores/mixins.py:322-331,354-387`, `app/colaboradores/migrations/0034_catalogo_acoes_rbac.py:20-27`, `app/colaboradores/migrations/0035_catalogo_acoes_rbac_2.py:14-21`. A combinação do laudo é legítima por configuração existente, inclusive pela revogação isolada de dashboard no Quadro de Setores. `app/core/views_quadro.py:13-29,40-55`. Distribuição em produção [nao verificado].
+
+- **RED B4:** usuário staff com as duas ações regularizar e situacional, sem dashboard, POST válido sem `contexto_volta` para `/colaboradores/colab/<cid>/regularizar/`. Exigir uma única regularização gravada e `Location` da casca operacional, com acesso ao modal pelo navegador. Repetir sem permissão situacional, seguindo o redirect existente ao dashboard. `app/colaboradores/urls.py:87`, `app/colaboradores/views.py:3125,3151-3158`, `app/core/views.py:619-620`. O teste presente usa superuser e prescreve dashboard como padrão. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:23-24,96-116`. Execução [nao verificado].
+
+- **Porta real avulsa:** Cadastro x Realidade fornece link direto quando o dono lavrado é BATIDA, sem envelope; a view da lista exige `ver_escala`, singular. O superuser passa nessa porta, e a existência desse direito singular em outros usuários [nao verificado]. `app/escala/services/cadastro_realidade.py:22,891-900`, `app/templates/escala/cadastro_x_realidade.html:31`, `app/escala/views.py:23,758-766`. A API Mensageria também publica a URL avulsa. `app/api/views_mensageria.py:1995-2027`, `app/ponto/services/diagnostico_escala.py:220-224`.
+
+- **Quatro hospedeiras:** dashboard por fetch `app/templates/core/dashboard2.html:13-26`, operacional, Chamados e Vínculos pelo modal comum `app/templates/core/painel_operacional.html:139`, `app/templates/chamados/painel_gestao.html:17`, `app/templates/colaboradores/vincular.html:27`. A captura do POST nativo já usa a raiz global pelo marcador da gaveta, logo o B3 específico está nos links do diagnóstico. `app/templates/core/_posicao_volta.html:72-78,98-109`.
+
+Nenhum arquivo foi alterado.
+
+## 20/12 11:43 · sessao 75618ed13ecd · - · - · origem=Ronald (tmux)
+
+A comparação dispara pela classe comum dos defeitos, mesmo com a queda de sete para quatro bloqueios. O corte de 19/12 passou a exigir essa comparação entre verificadores consecutivos com bloqueio. `app/docs/CORTES.md:854-859`. Impacto em colaboradores e minutos por competência [nao verificado], exigido por `app/docs/CORTES.md:744`.
+
+**Itens da fila obrigatórios antes do pouso** [nao verificado]
+
+- **F3, parcialmente.** Fixar a praça efetivamente aplicada nas URLs dos lotes. A abertura sem praça explícita lê A, mas o lote pode reler B se a preferência mudar nesse intervalo. É mistura silenciosa da lista, alcançável pela própria porta de produção. `app/colaboradores/views.py:2858,2887-2893,2923-2924,2936-2956`, `app/templates/colaboradores/partials/painel_situacional.html:336`. RED HTTP: obter primeira página de A com mais de 30 colaboradores, gravar B, executar a URL da sentinela original e exigir exclusivamente os restantes de A. Paginação por offset e total lavrado seguem como saldo anterior.
+- **F4.** Incorporar à correção da praça. O novo transporte do diagnóstico aceita filtros que podem chegar à abertura sem `somente_recorte=1`. `app/colaboradores/views.py:3100-3103`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:3-7`, `app/templates/core/dashboard2.html:19-21`. O valor `²` pode ser gravado antes de a conversão falhar, contaminando aberturas posteriores. `app/colaboradores/views.py:2733-2738`, `app/colaboradores/services/situacional.py:22-23`. Validar a escolha antes da gravação e garantir que a volta seja somente leitura.
+- **F5, parcialmente.** Acrescentar a prova dos quatro bloqueios mantidos pelas portas reais e conferir a mordida dos mutantes pertinentes à concorrência. `CLAUDE.md:163-174`. A ampliação genérica dos selos fica como saldo.
+
+**Demais itens**
+
+- F1. As quatro recusas explícitas são registradas. As exceções 404, parsing e autenticação são caminhos preexistentes, além dos ramos definidos pelo contrato examinado. `app/colaboradores/views.py:3107-3156`, `app/core/tests/test_contrato_recusa_critica.py:9-17`.
+- F2. O risco do formulário `inert` é novo, mas a falha efetiva da inicialização e a CSP de produção [nao verificado]. `app/templates/colaboradores/partials/painel_situacional.html:245,259`.
+- F6. Live-cell permanece no ESMERIL pela decisão anterior. `app/static/js/live-cell.js:48-51,58-82`. O atributo `data-nome` tem um consumidor como segunda opção no mapa GPS, que primeiro consulta `data-cnome`. `app/static/js/geo-colab-map.js:32,86`. Sua condição de órfão [nao verificado]. Órfão efetivamente produzido pela volta sai conforme `CLAUDE.md:168`, `app/docs/LEIS.md:139`.
+- F7. As duas derivações de plataforma são preexistentes. `app/colaboradores/services/situacional.py:39-44,171-185`. Seguem ao ESMERIL.
+
+A gravação explícita pode aproveitar a mesma view e o escritor existente `PreferenciaUI.set_pref`, validando a praça com a fonte do dropdown. `app/colaboradores/queries.py:90-94`, `app/colaboradores/models.py:212-216`. A mudança exige atualizar a expectativa de escrita por GET em `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:51-65` e o replay do smoke em `app/core/tests/test_smoke_clique_painel_situacional_busca.py:451-459`.
+
+Execução dos REDs e incidência em produção [nao verificado].
 
 ## 20/12 11:42 · sessao 5f8918b19334 · - · - · origem=Ronald (tmux)
 
@@ -1665,33 +1708,4 @@ O lote utiliza `tranca_da_consulta`, já empregado na leitura corrente do app. O
 
 Certificação funcional, RED, mutantes e suíte ficam pendentes do Code e do opus verificador. [nao verificado]
 
-## 20/12 10:26 · sessao 8770f54338d1 · - · - · origem=Ronald (tmux)
-
-**B1/B2 — contrato de integração**
-
-- Empresa → Colaborador → Batidas em ordem de PK. Reaproveitar `travar_entrega` e o padrão de `travar_batidas_do_sinal`. A entrada relê empresa e competência após as travas, como `_colaborador_do_evento_travado`. `app/folha/export.py:599-665`, `app/ponto/services/par_relampago_na_lista.py:172-188`, `app/ponto/services/fechamento.py:2310-2331`.
-- B1 permanece até demonstrar a correção da declaração sob Colaborador, que ainda alcança a aquisição posterior de Empresa. `app/chamados/services/validacao.py:589-597`, `app/ponto/services/declarar_dia.py:188-193`, `app/ponto/portas/celula.py:267-280`.
-- B2 permanece até aprovações e trancamento compartilharem a serialização. A entrada da dona `competencia_ja_paga` está contratada, mas sua existência no código pós-pouso e a cura dessas corridas estão [nao verificado]. `app/docs/BACKLOG.md:2546`, `app/ponto/services/fechamento.py:1621-1661,1759-1811`.
-- K6 significa exportação vigente. F6 responde sobre fechamento individual aprovado/exportado. C20 responde sobre acervo trancado. K9 abrange entrega ou holerite publicado. A dona acrescenta a autoridade de competência paga fora do sistema. `app/folha/export.py:668-741`, `app/ponto/janelas.py:87-104`, `app/chamados/juizes.py:1092-1106`, `app/docs/BACKLOG.md:2546`.
-- Reutilizar `competencias_do_intervalo` e o adaptador `competencias_do_fato`. O precedente `recalcular_na_revisao` mantém a consequência financeira no atomic administrativo e propaga falha. `app/ponto/services/dia_pago.py:799-816`, `app/ponto/services/fechamento.py:1950-1981,2334-2357`.
-- Para recusas, a porta única de Pauta é `app/pautas/services.py:176-212`. Há precedente de encaminhamento idempotente ao DP por dia em `app/chamados/services/fabrica_da_celula.py:253-287`. A lista da competência 08 deve conservar caráter informativo, pois o corte registrado determina inexistência de acerto retroativo para 07/08. `app/docs/BACKLOG.md:1542-1543`.
-
-**FechamentoSemResposta.** O anexo registra três falhas na etapa financeira. A leitura de fechamento retorna um mapa por colaborador e pode omitir uma chave por exclusão do universo ou falha capturada. O significado preciso da classe na sonda está [nao verificado]. `app/ponto/services/fechamento.py:746-767,1561-1569,1606-1609,2170-2174`. A cobertura fornecida soma 181 comparações de 200 tentativas, 19 sem comparação e 16 sem gravado. A diferença de três é compatível com as falhas informadas. Identidade dos colaboradores e causas individuais [nao verificado].
-
-## 20/12 10:25 · sessao 73d36323e76d · - · - · origem=Ronald (tmux)
-
-**B5 resolve-se mantendo a nova ação exclusivamente avulsa.** A promessa deve ser “Trabalhou — as batidas valem na ordem”, conforme `app/docs/BACKLOG.md:1159`. O checkbox e o POST coletivo devem excluir a nova correção de folga, inclusive quando `datas` contém apenas uma data. A barra coletiva conserva a promessa de horário da escala. `app/templates/colaboradores/partials/_calendario_grade.html:154-160`, `app/templates/ponto/partials/_veredito_dia.html:33-54`, `app/templates/ponto/partials/_veredito_lote_barra.html:3-13`, `app/ponto/views.py:3523,3564-3573`.
-
-**Contrato do ato:** consumir as autoridades das donas sob suas travas. Alternar exclusivamente os tipos divergentes mediante `flip_tipo`, autor admin, motivo literal do BACKLOG, ação `veredito_flip`. Preservar PK, timestamp, retratadas e intocáveis. Recusar todo ato se uma inversão necessária envolver intocável ou se falhar qualquer escrita. Lavrar pelo fio existente, inclusive quando o par já estiver em ordem. `app/ponto/services/veredito_celula.py:20,174-246,349-401,417-424,480-542`, `app/ponto/services/flip_batida.py:10-61`, `app/docs/BACKLOG.md:1159`.
-
-**Leitor frequentemente esquecido:** `_ofertas_da_competencia_corrente` chama `resolver_dia_oferecido` com apenas data, status e recusa de precedência. O calendário e a porta plural precisam consumir os mesmos fatos sobre natureza e paridade para que o leitor otimizado não divirja. As ofertas preexistentes de outros atos em folgas irregulares devem continuar. `app/colaboradores/services/calendario.py:93-104,178-268`, `app/chamados/services/tarefa_do_dia.py:760-766`, `app/colaboradores/tests/test_e4cal_l1_r8_resolver_pela_lavra.py:8-19,69-102`.
-
-**Encaminhamento ao DP:** o envelope grava recusa crítica com a mensagem, colaborador e data. A porta de Pauta existente permite destinatário DP e ancora no dia ou na competência. Repetição deduplicada e gravado intacto são requisitos do contrato, cuja integração ainda está [nao verificado]. `app/core/respostas.py:145-160`, `app/pautas/services.py:175-212`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:198-222`.
-
-**Arquivos da fatia:** `app/ponto/services/veredito_celula.py`, `app/colaboradores/services/calendario.py`, `app/ponto/views.py`, `app/templates/colaboradores/partials/_calendario_grade.html`, `app/templates/ponto/partials/_veredito_dia.html` e selos. Os caminhos consumidos estão identificados acima. O serviço do Resolver é compartilhado com a jan2/jan3 relatada no anexo x_3. A lista integral de arquivos das donas após pouso está [nao verificado]. Nenhum recorte funcional independente comprovado agora. Um módulo RED novo pode antecipar a prova, condicionado à reserva de nome e à definição das entradas após pouso.
-
-**Mutantes obrigatórios:** contar apenas batidas exibidas, aceitar ímpar, inverter manual/aprovada, contar retratada, alterar horários, inserir batidas em folga, permitir sucesso parcial, dispensar motivo com pergunta aberta, reverter tipos na repetição, permitir POST coletivo direto, desproteger competência vizinha e modificar ramo de trabalho. Provas de controle existentes em `app/ponto/tests/test_veredito_celula.py:52-74,113-125`, `app/ponto/tests/test_veredito_view.py:194-215,250-269`. Respostas da regra fundamentadas em `app/docs/BACKLOG.md:1159`, `app/docs/LEIS.md:60,65,76,124,138`.
-
-Formato da linha LEI-AKITA em `CLAUDE.md:59`, padrão `escritor unico` em `app/docs/GLOSSARIO.md:12`.
-
-_5595 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5597 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
