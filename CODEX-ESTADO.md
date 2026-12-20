@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 01:54** · publicado em **20/12/2026 01:54** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:02** · publicado em **20/12/2026 02:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:02 · sessao 0c36c6edb54b · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/core/mapa/contrato.py:197
+
+**Diff:** dois arquivos modificados, 98 inserções e 5 remoções.
+
+- Leitura AST restrita aos valores das duas formas de declaração de `JUIZES` (`app/core/mapa/contrato.py:167`).
+- Formas desconhecidas acusam arquivo e linha (`app/core/mapa/contrato.py:157`).
+
+**Universo medido**
+
+| | Antes | Depois |
+|---|---:|---:|
+| Arquivos de juiz | 43 | 42 |
+| Arquivos de porta | 39 | 39 |
+| Total distinto | 76 | 75 |
+
+O único excedente eliminado foi `holerite/views.py`, citado no passivo de `app/core/juizes.py:1706`.
+
+**RED-CERTO — mutantes propostos**
+
+| Teste | Mutante | [nao verificado]
+|---|---|
+| R1, linha 78 | Restaurar a varredura integral do AST. |
+| R2, linha 96 | Voltar a colher referências de tabelas externas. |
+| R3, linha 104 | Remover o reconhecimento de cada forma de declaração, individualmente. |
+| R4, linha 113 | Remover a guarda de escritas desconhecidas. |
+
+Referências em `app/core/tests/test_selo_mapa_contrato.py`. Execução dos REDs e dos mutantes [nao verificado].
+
+**Prova e limites**
+
+`py_compile` retornou 0 para os dois arquivos modificados. Cache temporário descartado. O teste original permanece em `app/core/tests/test_selo_mapa_contrato.py:44`, com resultado esperado verde [nao verificado].
+
+Comando exato para o Code, a partir de `app/`:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest core.tests.test_selo_mapa_contrato
+```
+
+Certificação da suíte e dos mutantes pendente pelo Code [nao verificado]. [nao verificado]
 
 ## 20/12 01:54 · sessao a69289cf4cef · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
 
@@ -1566,37 +1608,4 @@ diff --git a/app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py b/app/
 
 Nos rastros atribuídos a esses três grupos, uma falha remanescente da mesma ordem em produção não ficou comprovada [nao verificado]. `marcar_abandono_provisorio.py:75-99` já adquire E antes de K6. `colaboradores/views.py:220-253` realiza a mudança do calendário e as fotos em atos próprios. `colaboradores/services/feriado_do_posto.py:325-374` separa atos de marca, retratação e propagação. As recusas de c5 nesses testes são compatíveis com a retenção do registro pelo TestCase.
 
-## 20/12 00:57 · sessao 83436fd2b6ce · - · - · origem=Ronald (tmux)
-
-### Grupos examinados
-
-| Grupo | Situação estática na c9 | Causa |
-|---|---|---|
-| Catraca de relógio, incluindo todos os mutantes de `CatracaDoRelogioNoInteriorTest` | Vermelho | Nove leituras excedentes persistem. As mutações esperam exclusivamente a infração introduzida pelo teste. `ponto/tests/test_cadastro_futuro_c5e.py:601-611,629-651,695-704`. |
-| Catraca da folga lançada | Vermelho | Consulta direta de `FolgaDia` para dimensionar o preparo das travas. `ponto/services/cadastro_futuro.py:26-38`. |
-| Catraca do vínculo ativo | Vermelho | A leitura permanece, mas passou pelo queryset `qs`, que o censo não reconhece como alias do modelo. `escala/services/cadastro_tipo.py:340-346`, `escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:278-291,350-355`. |
-| Custo E2 | Vermelho | O teste conta três callbacks como se todos fossem eventos. Dois registram travas. `chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:329-335`, `folha/export.py:618`, `chamados/services/trava_do_colaborador.py:84`, `ponto/portas/celula.py:697`. |
-| Guarda estrutural da lavra | Vermelho | Busca textual por `if apesar_da_lavra:`. A condição agora é ternária. `ponto/tests/test_contract_competencia_lavrada.py:123-133`, `ponto/portas/celula.py:329,337-338,520-528`. |
-| Gerador de fotos, os dois testes | Vermelho | A primeira consulta agora prepara os colaboradores e antecede a trava do vínculo. `escala/tests/test_gerador_folgas.py:42-68,94-102`, `ponto/services/cadastro_futuro.py:39-70`, `escala/folgas.py:175-180,710-715`. |
-
-### Sítios do relógio
-
-- `colaboradores/services/estrutura.py:85,124` deslocaram e duplicaram a leitura de `_evento_do_municipio`, cujo teto antigo permanece em `ponto/tests/test_cadastro_futuro_c5e.py:353`.
-- `colaboradores/services/vinculo.py:887,1039,1053` leem para o preparo de regeneração.
-- `escala/folgas.py:176,356,438,615` leem para o preparo das fotos, alterações e reparentamento.
-- `colaboradores/services/pos_vinculo.py:62` conserva sua leitura autorizada. A segunda leitura pertence ao mutante do selo em `ponto/tests/test_cadastro_futuro_c5e.py:695-704`.
-- A leitura de `fechar_vigencia` denunciada nos mutantes também é inserida pelo próprio selo, em `ponto/tests/test_cadastro_futuro_c5e.py:629-651`.
-
-A correção consiste em descer o dia da borda e diminuir o teto correspondente aos sítios efetivamente removidos. A atribuição histórica exata de cada leitura à base é [nao verificado].
-
-### Contratos a conservar
-
-- Folga lançada: recorrer ao carregador `ponto/precedencia.py:226-241` e ao predicado de folga manual `:254-271`, preservando todas as candidatas do alcance. A consulta detectada dimensiona travas, portanto um efeito funcional incorreto por essa duplicação é [nao verificado].
-- Vínculo ativo: conservar a detecção da leitura ainda existente, explicitando sua raiz no modelo ou fortalecendo o reconhecimento do queryset, sem ampliar a lista de exceções.
-- E2: distinguir os sentinelas e exigir exatamente um callback funcional, conservando o teto de quatro consultas do E2. Custo efetivo na c9 [nao verificado].
-- Lavra: verificar o default fechado, abertura motivada e trilha, preservando a proibição adicional pós-desligamento.
-- Fotos: verificar Empresa, quando aplicável, Colaborador e vínculo na ordem, além da gravação da foto, sua procedência e a trava das células antes da relavra.
-
-As referências dos chamadores de produção, testes afetados por eventuais mudanças de assinatura e propostas de cura foram enviadas ao agente principal. Nenhum arquivo foi alterado. [nao verificado]
-
-_5349 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5350 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
