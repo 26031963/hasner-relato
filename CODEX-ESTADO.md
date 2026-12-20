@@ -1,7 +1,305 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 09:40** · publicado em **20/12/2026 09:40** (UTC-3)
+> Ultima resposta processada: **20/12/2026 09:46** · publicado em **20/12/2026 09:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 09:46 · sessao e4d15324a40a · DIA-FILA-ABANDONO-COMPETENCIA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 3 | proximo: fechar a guarda sobre o intervalo real da ausencia e reler a empresa sob trava | onde: app/ponto/management/commands/marcar_abandono_provisorio.py:90
+
+## 1. Ainda existe caminho que mexe em competência entregue?
+
+**Sim. Dois caminhos sobrevivem à cura.** A guarda funciona para o lançamento de um único dia quando a empresa do colaborador permanece estável. Os dois escapes estão no alcance efetivo da reabertura e na identificação da empresa. `app/ponto/management/commands/marcar_abandono_provisorio.py:73-107`
+
+### BLOQUEIO 1 — Reabertura de falta que atravessa competências
+
+O comando consulta a competência do dia solicitado. A porta pode reabrir uma ausência preexistente cujo intervalo é maior que esse dia. `app/ponto/management/commands/marcar_abandono_provisorio.py:90-107`, `app/ponto/services/ausencia.py:576`
+
+**Reprodução pela porta real, deduzida estaticamente:**
+
+1. Empresa com corte 21, competência 10 sem TXT e competência 11 entregue. `app/ponto/janelas.py:36-45`
+2. Turno aberto desde 19/10 às 07h. Preparar uma falta rejeitada de 20/10 a 21/10. A porta admite faltas de vários dias. `app/ponto/services/ausencia.py:245-257`, `app/ponto/views.py:2550-2557`
+3. Executar `marcar_abandono_provisorio --apply` em 24/10. O primeiro dia candidato é 20/10, pertencente à competência 10. K6 permite a passagem. `app/ponto/management/commands/marcar_abandono_provisorio.py:86-99`
+4. A porta encontra a rejeitada pela igualdade de colaborador, tipo e data inicial. O intervalo consultado para sobreposição é o do novo pedido de um dia. `app/ponto/services/ausencia.py:495-559`
+5. `_reabrir` acrescenta a descrição e muda o estado da linha original, preservando seu `data_fim`. A falta de 20 a 21/10 passa a cobrir novamente 21/10, que pertence à competência entregue. `app/ponto/services/ausencia.py:1547-1557`, `app/ponto/models.py:909-923`
+
+O efeito ultrapassa a descrição. A ausência deixa de ser rejeitada, volta a suspender cobranças em todo o intervalo e seu salvamento dispara o julgamento dos dias cobertos. `app/ponto/turnos.py:2599-2623`, `app/ponto/signals.py:151-183`
+
+O contador pode inclusive indicar que 21/10 foi ignorado, embora a reabertura anterior já tenha alcançado esse dia. `_reabrir` devolve `_criada=False`. `app/ponto/management/commands/marcar_abandono_provisorio.py:94-109`, `app/ponto/services/ausencia.py:1556`
+
+**Motivo do bloqueio:** alteração de ausência que cobre competência entregue, pela porta efetivamente utilizada pelo comando. Execução da reprodução e existência desse intervalo no acervo raspado [nao verificado].
+
+### BLOQUEIO 2 — Empresa alterada depois da seleção
+
+A instância de `Colaborador` é carregada antes das travas de empresa e permanece na lista `abandonos`. A porta de ausência trava o colaborador posteriormente, sem renovar a empresa dessa instância antes de criar a linha. `app/ponto/management/commands/marcar_abandono_provisorio.py:38-74`, `app/ponto/services/ausencia.py:479-486`
+
+**Reprodução pela porta real, deduzida estaticamente:**
+
+1. Colaborador da empresa A com abandono elegível. A competência correspondente está aberta em A e entregue em B. O comando carrega o colaborador. `app/ponto/management/commands/marcar_abandono_provisorio.py:38-68`
+2. Antes da aquisição das travas da linha 73, efetuar uma transferência para um posto da empresa B. A porta real de transferência atribui a nova empresa e grava pelo `salvar_inteiro`. `app/colaboradores/views.py:1514-1529`
+3. A transferência termina. O comando retoma com a instância antiga, trava A e consulta K6 para A. `app/ponto/management/commands/marcar_abandono_provisorio.py:73-93`
+4. A porta trava o colaborador pelo PK, mas continua usando o objeto antigo. O INSERT grava a ausência vinculada ao colaborador, cujo cadastro agora pertence a B. `app/ponto/services/ausencia.py:84-94`, `app/ponto/services/ausencia.py:627-638`, `app/ponto/services/ausencia.py:706`
+5. A folha de B seleciona os colaboradores pela empresa do cadastro. A ausência acaba pertencendo a um colaborador cuja competência em B está entregue. `app/folha/export.py:833`, `app/folha/export.py:904`
+
+A trava tomada por `salvar_inteiro` permite serializar os atos sobre o colaborador. Falta ao comando a releitura do cadastro depois de adquirir essa trava. A própria autoridade de travamento documenta essa necessidade. `app/colaboradores/services/colaborador.py:84-91`, `app/colaboradores/services/colaborador.py:152-161`, `app/chamados/models.py:3249`
+
+**Motivo do bloqueio:** escrita em competência entregue utilizando a autorização de outra empresa. Execução concorrente e ocorrência em produção [nao verificado].
+
+### Demais fronteiras
+
+| Situação | Resultado pela leitura |
+|---|---|
+| Corte diferente de 21 | Respeitado pela janela da empresa, incluindo a passagem dezembro/janeiro. `app/ponto/janelas.py:22-75` |
+| Virada do dia | O laço termina antes de `hoje`, capturado no início do comando. `app/ponto/management/commands/marcar_abandono_provisorio.py:27-29`, `:86-89` |
+| Competência administrativamente reaberta, TXT vigente | Continua entregue. Reabrir período altera `PeriodoFechado` e `FechamentoMensal`. `app/ponto/services/fechamento.py:1803-1823`, `app/folha/export.py:700-706` |
+| TXT vigente invalidado sem substituta | K6 responde falso. A competência fica elegível ao lote. `app/folha/export.py:676-706` |
+| TXT substituído por outro vigente | K6 responde verdadeiro pelo registro mais recente. `app/folha/models.py:203-226`, `app/folha/export.py:703-706` |
+| Ausência viva de vários dias | A sobreposição devolve a existente, sem salvá-la nesse caminho. `app/ponto/services/ausencia.py:589-599` |
+| Ausência rejeitada de vários dias | Aplica-se o bloqueio 1. `app/ponto/services/ausencia.py:576`, `:1547-1557` |
+
+## 2. A resposta em `entregues` pode envelhecer?
+
+**Para uma tripla estável, os escritores de produção encontrados respeitam a trava.**
+
+- A geração do TXT pela tela abre transação, trava a empresa e posteriormente registra a exportação. `app/folha/views.py:125-127`, `:156-157`, `:300-303`
+- A regeneração do TXT também trava a empresa antes de registrar a substituta e invalidar a anterior. `app/folha/management/commands/regerar_txt_dominio.py:64-75`, `:123-129`
+- O comando mantém a trava até o encerramento da transação. `app/folha/export.py:599-618`, `app/ponto/management/commands/marcar_abandono_provisorio.py:22`
+
+As portas de modelo `registrar` e `invalidar` dependem da disciplina dos chamadores quanto à trava. Seus chamadores de produção localizados fazem essa aquisição. `app/folha/models.py:143-188`, `app/folha/views.py:157`, `app/folha/management/commands/regerar_txt_dominio.py:67`
+
+A chave do cache contém empresa, mês e ano. Todas as empresas presentes nas tuplas de `abandonos` são travadas previamente, em ordem crescente. O conjunto efetivo pode envelhecer pela transferência descrita no bloqueio 2. `app/ponto/management/commands/marcar_abandono_provisorio.py:68-93`
+
+A edição do corte cadastral da própria empresa grava a linha de `Empresa`, que é a linha travada pelo comando. A aquisição dessa trava precede a leitura da competência. `app/colaboradores/views.py:578`, `app/colaboradores/services/estrutura.py:18-22`, `app/folha/export.py:612-613`, `app/ponto/management/commands/marcar_abandono_provisorio.py:73-90`
+
+## 3. Quem escreve e quem lê
+
+Censo dos valores envolvidos na alteração e das portas diretamente acionadas.
+
+| Campo ou valor | Escritor/derivador | Leitor e significado |
+|---|---|---|
+| `Batida.timestamp`, `tipo` | `app/ponto/registro_batida.py:223-225` | Núcleo do turno e corte de 72 horas. `app/ponto/turnos.py:292-330`, `app/ponto/management/commands/marcar_abandono_provisorio.py:55-58` |
+| `Turno.data_turno`, `entrada`, `aberto` | `app/ponto/turnos.py:319-331` | Comando deriva o intervalo de abandono. `app/ponto/management/commands/marcar_abandono_provisorio.py:51-62` |
+| `Colaborador.empresa_id` | Cadastro e transferência pela porta `salvar_inteiro`. `app/colaboradores/views.py:1432`, `:1461`, `:1516-1517` | Trava, competência do fato e folha. `app/ponto/management/commands/marcar_abandono_provisorio.py:73-93`, `app/folha/export.py:904` |
+| `situacao`, `usuario`, `onboarding_completo` | Cadastro, desligamento e conclusão de onboarding. `app/colaboradores/views.py:1322`, `app/colaboradores/services/desligamento.py:230`, `app/colaboradores/models.py:420-426` | Seleção inicial dos elegíveis. `app/ponto/management/commands/marcar_abandono_provisorio.py:38-42` |
+| `Empresa.dia_inicio_competencia` | Cadastro de empresa. `app/colaboradores/views.py:578`, `:593` | Autoridade `corte_da_empresa` e `janela_atual`. `app/ponto/janelas.py:48-75` |
+| `(mes, ano)` do fato | `competencia_do_fato` delega a `competencias_do_intervalo`. `app/ponto/services/fechamento.py:1983-1993`, `app/ponto/services/dia_pago.py:748-765` | K6 recebe mês e ano do fim da janela. `app/ponto/management/commands/marcar_abandono_provisorio.py:90-93` |
+| `ExportacaoDominio.empresa`, `mes`, `ano`, `gerado_em`, `pk` | `ExportacaoDominio.registrar` e modelo. `app/folha/models.py:75-86`, `:174-188` | Vigência por tripla e desempate por instante/PK. `app/folha/models.py:203-226` |
+| `invalidada_em`, `invalidada_motivo`, `substituida_por` | `ExportacaoDominio.invalidar`. `app/folha/models.py:143-170` | K6 consulta a invalidade do vigente. `app/folha/export.py:700-706` |
+| Registro de trava da empresa | `travar_entrega`. `app/folha/export.py:599-618` | `entregas_travadas`, `entrega_travada_antes`, porta de ausência e testes. `app/folha/export.py:621-642`, `app/ponto/services/ausencia.py:89-94` |
+| `entregues` | O próprio comando, pela resposta de K6. `app/ponto/management/commands/marcar_abandono_provisorio.py:76`, `:91-93` | Guarda imediatamente anterior à porta. `app/ponto/management/commands/marcar_abandono_provisorio.py:94-99` |
+| `Ausencia.data`, `data_fim`, `dias_corridos` | Porta de ausência e derivação no modelo. `app/ponto/services/ausencia.py:245-257`, `:627-629`, `app/ponto/models.py:909-922` | Juiz de cobertura, sobreposição e fechamento. `app/ponto/turnos.py:2611-2623`, `:2922-2972` |
+| `tipo`, `minutos`, `status` | Porta, juiz do estado inicial e transição; minutos derivados na aprovação. `app/ponto/services/ausencia.py:627-635`, `:1087-1105`, `:1160-1175`, `app/ponto/models.py:892-902` | Folha lê aprovadas e cobrança lê não rejeitadas. `app/ponto/turnos.py:2599-2607`, `app/ponto/services/fechamento.py:875-877` |
+| `descricao` e marcador `[ABANDONO_PROVISORIO]` | Comando fornece o texto; porta grava ou acrescenta na reabertura. `app/ponto/management/commands/marcar_abandono_provisorio.py:104`, `app/ponto/services/ausencia.py:1547-1549` | Teste identifica linhas pelo prefixo. `app/ponto/tests/test_abandono_nucleo.py:80-83` |
+| `chamado_origem` | Emissores de `turno_aberto_24h` originam o chamado; comando seleciona o mais recente; porta grava a FK. `app/ponto/management/commands/processar_alertas_avancados.py:131-136`, `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:152-155`, `app/ponto/management/commands/marcar_abandono_provisorio.py:80-83`, `app/ponto/services/ausencia.py:637-638` | Trilha de criação registra a origem. `app/ponto/services/ausencia.py:732-740` |
+| `registrado_por` e trilha | Bot obtido pelo comando, porta de ausência e escritor canônico de auditoria. `app/ponto/management/commands/marcar_abandono_provisorio.py:31-36`, `app/ponto/services/ausencia.py:732-740`, `app/core/observ.py:94-108` | Auditoria do nascimento e da decisão. `app/ponto/services/ausencia.py:1182-1186` |
+| `_criada` | Porta de ausência. `app/ponto/services/ausencia.py:598`, `:745`, `:1556` | `garantir_ausencia` devolve o booleano e o comando conta somente nascimentos. `app/ponto/services/ausencia.py:754-763`, `app/ponto/management/commands/marcar_abandono_provisorio.py:108-109` |
+
+### Contadores e contrato textual
+
+- `Candidatos` conta colaboradores com entrada suficientemente antiga, inclusive os que ainda são excluídos pelo mínimo de quatro dias. `app/ponto/management/commands/marcar_abandono_provisorio.py:55-66`
+- `Ausencias criadas` conta linhas novas. Reaberturas ficam fora dessa contagem. Os leitores textuais de C5 e C7 conservam o contrato anterior. `app/ponto/services/ausencia.py:1556`, `app/ponto/tests/test_lost_update_ausencia_c5.py:392-395`, `app/ponto/tests/test_lost_update_ausencia_c7.py:91-93`
+- `Dias em competencia entregue ignorados` conta pedidos por colaborador-dia recusados antes da porta, incluindo pedidos que encontrariam uma ausência existente. O rótulo novo é coerente com a mudança de alcance. `app/ponto/management/commands/marcar_abandono_provisorio.py:94-96`, `:116`
+
+**Campo com dois significados identificado:** o `dia` do pedido é um dia isolado, enquanto a linha rejeitada que a porta reabre representa um intervalo. Essa diferença produz o bloqueio 1. `app/ponto/services/fechamento.py:1976-1993`, `app/ponto/services/ausencia.py:576`
+
+## 4. Remover `alcancado_antes` altera datas em competência aberta?
+
+O conjunto de datas candidatas permanece igual. A mudança remove a autorização automática para os dias alcançados pela regra antiga. Com K6 falso, a chamada recebe os mesmos valores de antes. Anexo x_1, `app/ponto/management/commands/marcar_abandono_provisorio.py:55-107`.
+
+| Caso | Resultado |
+|---|---|
+| Entrada diurna em 19/10 às 07h, execução em 23/10 | 20, 21 e 22/10. `app/ponto/tests/test_abandono_nucleo.py:235-242` |
+| Entrada de madrugada em 20/10 às 00h50, pertencente ao turno de 19/10 | O dia inicial é 19/10 pelo juiz do turno. `app/ponto/turnos.py:292-330`, `app/ponto/tests/test_abandono_nucleo.py:89-91` |
+| Mesmo caso, após 71h59 | Nenhuma ausência. `app/ponto/tests/test_abandono_nucleo.py:85-93` |
+| Mesmo caso, exatamente após 72h | 20, 21 e 22/10, quando abertas. `app/ponto/tests/test_abandono_nucleo.py:94-97` |
+| Entrada diurna há exatamente 72h, com diferença de três datas | Aguarda o requisito adicional de quatro dias. `app/ponto/management/commands/marcar_abandono_provisorio.py:57-66` |
+
+Há uma consequência indireta em intervalos mistos. Uma falta rejeitada iniciada em 20/10 entregue, estendida até 22/10 aberto, permanece rejeitada pela cura. Os dias 21 e 22 podem então receber linhas isoladas, pois a sobreposição exclui rejeitadas. A representação das faltas abertas pode mudar nesse caso, em decorrência da preservação da competência entregue. `app/ponto/management/commands/marcar_abandono_provisorio.py:94-107`, `app/ponto/turnos.py:2963-2972`
+
+**Fila 1 — Relógio e fotografia do candidato.** `agora` e `hoje` são duas leituras do relógio. Além disso, o turno é selecionado antes das travas e sem fornecer `ate=agora`. Uma saída registrada entre a seleção e a escrita pode tornar o candidato obsoleto. É comportamento preexistente, sem evidência de regressão desta alteração. `app/ponto/management/commands/marcar_abandono_provisorio.py:27-29`, `:48-74`, `app/ponto/turnos.py:1864-1879`. Ocorrência [nao verificado].
+
+## 5. Dry-run e `--apply` respondem igual?
+
+**Sim, para a mesma fotografia inicial, quanto à guarda, às chamadas da porta e aos contadores calculados dentro da transação.** A distinção de modo ocorre no final, com rollback explícito no dry-run. `app/ponto/management/commands/marcar_abandono_provisorio.py:22`, `:73-127`
+
+O consumidor de ausência também agenda suas ações posteriores por `on_commit`, que somente executam após confirmação da transação. `app/ponto/signals.py:289-318`
+
+O teste C5 exige preservação do acervo e inexistência do bot após o dry-run. Também exige rollback integral quando a segunda reabertura falha durante o apply. `app/ponto/tests/test_lost_update_ausencia_c5.py:379-411`
+
+Os bloqueios 1 e 2 existem na execução da regra compartilhada. O apply pode consolidar seus efeitos. A igualdade entre duas execuções feitas em instantes diferentes depende dos dados encontrados. `app/ponto/management/commands/marcar_abandono_provisorio.py:27-29`, `:99-127`
+
+## 6. Os testes mordem? [nao verificado]
+
+### Asserções alteradas
+
+| Teste ou asserção | Veredicto | [nao verificado]
+|---|---|
+| `_rodar_abandono`, igualdade das datas | Preservada integralmente. `app/ponto/tests/test_abandono_nucleo.py:109-114` |
+| R5, somente competência 10 entregue, 23/10 | Continua exigindo 21 e 22, com um ignorado. Sem afrouxamento. `app/ponto/tests/test_abandono_nucleo.py:124-126` |
+| Mesmo R5, 24/10 | Continua exigindo 21, 22 e 23, com um ignorado. Sem afrouxamento. `app/ponto/tests/test_abandono_nucleo.py:125-127` |
+| R5, competências 10 e 11 entregues, 23/10 | Continua exigindo zero faltas e três ignorados. `app/ponto/tests/test_abandono_nucleo.py:148-157` |
+| Mesmo R5, 24/10 | Endureceu: zero faltas e quatro ignorados. `app/ponto/tests/test_abandono_nucleo.py:155-158` |
+| Consultas de K6 sob trava | Preservadas as asserções existentes e acrescentada cardinalidade exata de duas consultas na execução observada de 23/10. `app/ponto/tests/test_abandono_nucleo.py:148-156` |
+| Ausência antiga em entregue | Exige inexistência de qualquer ausência, além do contador. `app/ponto/tests/test_abandono_nucleo.py:168-170` |
+| Reabertura em entregue | Exige status preservado, igualdade de todas as linhas e trilhas e ausência de chamadas à porta. Morde diretamente. `app/ponto/tests/test_abandono_nucleo.py:192-201` |
+| Duas empresas | Exige datas distintas, ordem das travas, precedência sobre colaboradores e contador. `app/ponto/tests/test_abandono_nucleo.py:226-232` |
+| Volta 2, preparo da ordem | Acrescentou a asserção de registro vazio de colaboradores antes do comando e preservou as demais. Sem afrouxamento. `app/ponto/tests/test_abandono_nucleo.py:212-232` |
+
+O primeiro R5, com apenas a competência 10 entregue, tem vermelho esperado na base pelo rótulo textual, pois suas datas e contagens antigas continuam corretas. A demonstração comportamental da cura vem dos demais REDs. Anexo x_1, `app/ponto/tests/test_abandono_nucleo.py:124-158`.
+
+A cura do preparo da volta 2 é legítima. O segundo cadastro trava o maior colaborador para numerar a matrícula. `ato_da_fixture()` aceita zero donos e retira somente os sentinelas adquiridos dentro do preparo. `app/colaboradores/models.py:427-439`, `app/chamados/tests/_ato_da_fixture.py:16-27`
+
+O outro teste de trava cria um único colaborador, usa batida por `bulk_create` e verifica a ordem da consulta de K6. O mesmo resíduo do segundo cadastro não aparece nesse preparo. `app/ponto/tests/test_abandono_nucleo.py:55-78`, `:130-154`
+
+### Mutantes
+
+| Mutação | Resultado deduzido |
+|---|---|
+| Desligar a guarda de entrega | Morre nas asserções de criação, preservação e datas. `app/ponto/tests/test_abandono_nucleo.py:169`, `:197-200`, `:226` |
+| Consultar K6 a cada dia | Morre na cardinalidade das consultas. `app/ponto/tests/test_abandono_nucleo.py:156` |
+| Travar empresas individualmente na ordem dos colaboradores | Morre na ordem esperada das empresas. `app/ponto/tests/test_abandono_nucleo.py:228` |
+| Adquirir a trava depois da primeira ausência | Morre na ordem das empresas ou na precedência sobre colaboradores. `app/ponto/tests/test_abandono_nucleo.py:228-231` |
+| Retirar `ato_da_fixture()` | Deve morrer no registro residual do cadastro. `app/ponto/tests/test_abandono_nucleo.py:223`, `app/colaboradores/models.py:436` |
+
+### Fila 2 — Lacunas do selo
+
+Há mutantes sobreviventes **por inspeção estática**, com execução [nao verificado].
+
+- Fixar o ano em 2026 na chave de K6. Os casos de entrega do comando usam exclusivamente 2026. `app/ponto/tests/test_abandono_nucleo.py:85-242`
+- Fixar o corte em 21. As duas empresas dos testes usam esse mesmo corte. `app/ponto/tests/test_abandono_nucleo.py:21-22`, `:209-210`
+- Multiplicar `ignorados_entregue` por dez apenas na impressão. As asserções por substring aceitam `10`, `30` e `40` nas verificações de `1`, `3` e `4`, respectivamente. `app/ponto/tests/test_abandono_nucleo.py:126-127`, `:157-158`, `:170`, `:201`, `:232`
+
+Faltam também casos do comando para TXT invalidado e reabert
+
+[truncado em 20000 de 25211 caracteres]
+
+## 20/12 09:46 · sessao dd444dcee8ec · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: redesenhar | proximo: conferir o encaixe do registro nas portas que ja lancam e colhem os jobs | onde: bin/acorda.py:196
+
+## 1. MESMA CLASSE? SIM.
+
+O gatilho do laço está satisfeito pela classe. Os dois laudos têm dez bloqueios, embora o arquivo do `onde:` tenha mudado. O corte Ronald de 19/12 prevê expressamente essa situação e vale desde a próxima colheita de toda obra viva. (`app/docs/CORTES.md:854-857`, `CLAUDE.md:214-219`).
+
+| Classe recorrente | Laudo anterior, a11 | Último laudo, a15b |
+|---|---|---|
+| Cobertura inferida incorretamente | B7: “Cobertura falsa” | B2: “A identidade da tentativa continua insuficiente para medir cobertura”. `bin/registro_job.py:530-597` |
+| Perdas invisíveis | B6: “Abertura perdida desaparece do censo” | B3: “O arquivo de perdas pode perder contagens e ultrapassar o prazo”. `bin/registro_job.py:74-91` |
+| Interferência nas travas | B4: “Ordem da trava e rc 75” | B4: “A espera do registro altera a ocupação de travas reais”. `bin/suite.sh:210-223` |
+| Lançamento anunciado prematuramente | B5: “ACORDA pode declarar lançado sem lançar” | B5: “A ACORDA ainda anuncia o lançamento antes de o lançador nascer”. `bin/acorda.py:196-229` |
+| RC registrado incorretamente | B9: “RC bruto incorreto” | B7: “A classe do RC bruto incorreto permanece”. `bin/volta_intermediaria.sh:42-62` |
+| Incompatibilidade entre versões | B2: “Regressão da bateria de host” | B9: “R18 exige uma entrega que o executor anterior não produz”. `bin/tests/test_suite_impacto_host_mundo.sh:174-196` |
+| Contrato incompleto | B8 e B10: reconciliação e declaração incompletas | B8 e B10: declaração e recuperação incompletas. `bin/registro_job.py:280-286,616-662` |
+
+A cura do caso específico do Docker 3→1, da importação inválida e da cópia antiga examinada pelo executor novo deixou outros casos das mesmas classes. As três últimas voltas incluíram novas condições e testes sem eliminar essas causas. (`bin/tests/test_registro_job.sh:479-621`, `bin/registro_job.py:349-351`, `bin/tests/test_suite_impacto_host_mundo.sh:163-196`).
+
+## 2. Triagem dos dez bloqueios
+
+Aplico o PRINCÍPIO 7b. Regressão criada pela volta, bug provado no caminho da fatia e entrega obrigatória incompleta bloqueiam. Reprodução exclusivamente em memória, com ausência de produtor demonstrada, pode ir à fila. A dúvida bloqueia. (`CLAUDE.md:162-170`).
+
+A frequência abaixo distingue chamadas previstas pelo código de ocorrências efetivamente medidas. Instalação da candidata, quantidade de jobs executados e incidência das falhas em produção são [nao verificado].
+
+| Nº | Conferência do código, produtor e consequência | Destino |
+|---|---|---|
+| **1** | **Confirma.** A ACORDA escreve três eventos por lançamento. A cobertura consome um registro por linha, inclusive SHA_PLANO e RESERVADO. Com uma tentativa corretamente registrada, pelo menos duas linhas sobram no contraexemplo. Produtor ordinário, a cada lançamento efetivo. Erro determinístico da medida. `bin/acorda.py:258-261`, `bin/registro_job.py:579-597` | **BLOQUEIA** |
+| **2** | **Confirma.** Caminho e intervalo temporal admitem associação entre tentativas diferentes. O último intervalo é ilimitado. A preparação anterior de um `lanca.sh` também pode deixar uma etapa registrada como descoberta. Produtores são os relances, recibos e etapas da esteira. Frequência [nao verificado]. Pode esconder job perdido ou declarar descoberta falsa. `bin/registro_job.py:530-597` | **BLOQUEIA** |
+| **3** | **Confirma.** A escrita de perdas ocorre depois do orçamento da abertura e ignora o tamanho efetivamente escrito. Pode atrasar o job e subcontar perdas. A ACORDA tem chamada prevista a cada minuto, mas a frequência de abertura frustrada, escrita parcial ou disco cheio é [nao verificado]. `bin/registro_job.py:74-91,391-405,429-439,600-614`, `app/config/crons.py:346` | **BLOQUEIA** |
+| **4** | **Confirma.** A suite escreve o bruto enquanto ocupa a vez. A sombra fecha o registro antes de devolver o descritor da trava. Uma espera adicional pode fazer outro job perder a vez ou alcançar o timeout. Caminho ordinário de suite VM e operações da sombra com trava. Concorrência efetiva nesses limites [nao verificado]. `bin/suite.sh:210-223`, `bin/trava_teste.sh:35-42`, `bin/sombra.sh:68-79,592-641`, `bin/sombra_trava.sh:21-38` | **BLOQUEIA** |
+| **5** | **Confirma.** O titular anuncia o PID do Python intermediário. O Bash ainda depende da reserva e de um fork posterior. O TERM nessa janela pode impedir seu nascimento, tendo a trilha registrado LANCADO. Produtor a cada lançamento da ACORDA. Incidência da janela [nao verificado]. Pode impedir execução e declarar consumo indevido. `bin/acorda.py:196-229,260-261`, `bin/codex_admissao.py:295-302`, `bin/registro_job.py:429-463`, `bin/rc_sem_colher.py:299-305` | **BLOQUEIA** |
+| **6** | **Confirma o ramo defeituoso.** Se a alocação do descritor falhar, o aviso do registro volta à saída examinada pela expressão ancorada. Com a sequência descrita no laudo, vermelho 1 vira infra 71. Toda volta com bateria de host alcança a tentativa de alocação. Ocorrência conjunta das falhas [nao verificado]. `bin/volta_intermediaria.sh:38-55`, `bin/suite_impacto_host.sh:27-33` | **BLOQUEIA** |
+| **7** | **Confirma.** A volta captura o RC após a tradução. Uma nova tentativa de pista pode terminar antes de substituir o bruto anterior. A CLI exige declaração específica somente para zero. Há produtores nas voltas de host e repetições de pista. Frequência [nao verificado]. O registro pode mentir sobre RC e causa. `bin/volta_intermediaria.sh:42-62`, `bin/suite.sh:680-698,702-717,833-842`, `bin/registro_job.py:727-732` | **BLOQUEIA** |
+| **8** | **Confirma.** A suite calcula SHA e descrição da árvore, mas deixa a árvore fora da abertura. Também existe chamada de volta que perde a obra declarada pelo motivo. A primeira omissão alcança as suites instrumentadas que chegam à execução VM. A segunda depende da combinação de argumentos indicada no laudo. Frequência efetiva [nao verificado]. Declaração obrigatória incompleta ou incorreta. `bin/suite.sh:54-64,307-310,934-944`, `bin/volta_intermediaria.sh:27-42` | **BLOQUEIA** |
+| **9** | **Confirma a incompatibilidade.** O executor usa o helper da própria árvore. A exigência da nova linha foi acrescentada pelo diff fornecido. Uma entrega válida do produtor anterior é recusada pelo leitor novo. Qual versão estava instalada na prova a15 [nao verificado]. Pode tornar vermelha uma bateria anteriormente verde. `bin/suite_impacto_host.sh:302,443-450`, `bin/tests/test_suite_impacto_host_mundo.sh:174-196` | **BLOQUEIA** |
+| **10** | **Confirma.** A medida identifica registros recuperáveis sem recuperá-los. A porta local `executa` permite produzir esse estado. Seu uso efetivo pela sessão [nao verificado]. A recuperação na medida é entrega explícita do contrato, `x_3_contrato.md:23`. `bin/registro_job.py:365-389,429,616-662` | **BLOQUEIA** |
+
+**Resultado sob o contrato vigente — dez bloqueios permanecem.** Os itens puramente de medida também impedem a entrega, pois o censo fechado e o percentual medido pelo registro integram o PRONTO. (`app/docs/CORTES.md:756`, `CLAUDE.md:162-167`).
+
+### O que cabe na fila
+
+- Campos de recursos nulos, reconciliação de externos e retenção podem permanecer como saldo adiado pela decisão D9 de `x_4_relatos.md`. A recuperação local na medida continua obrigatória. O saldo de externos ainda impede declarar cumprido o PRONTO integral. (`bin/registro_job.py:280-286,302-313,365-372`, `app/docs/CORTES.md:756`).
+- F1, F3 e F4 dos laudos podem seguir para a fila, pelos respectivos produtores defeituosos ou incidência em produção [nao verificado]. Voltam a bloquear se a conferência demonstrar regressão por uma porta real. (`CLAUDE.md:162-170`, `bin/registro_job.py:222-240,248-286,344-359`).
+- Custo e retenção, F2, permanecem saldo, ressalvado o custo que já interfere nas travas, tratado no bloqueio 4. (`bin/registro_job.py:103-116,199-215,374-389`, `bin/retencao_disco.py:397-405`).
+
+### Quanto afeta
+
+A unidade pertinente é tentativa de job, correspondente ao próprio aval. O corte de medir impacto antes da decisão do laço exige números na fonte. (`app/docs/CORTES.md:744,756`).
+
+- ACORDA tem **1.440 chamadas previstas por dia**, potencialmente 4.320 em três dias. Isso permite dimensionar a exposição do instrumento, independentemente da quantidade de lançamentos efetivos. (`app/config/crons.py:346`).
+- Cada lançamento efetivo gera três linhas de disparo, produzindo pelo menos dois descobertos falsos no contraexemplo do bloqueio 1. (`bin/acorda.py:258-261`, `bin/registro_job.py:579-597`).
+- A sombra possui chamadas diárias previstas e chamadas de conferência pelo deploy. (`app/config/crons.py:385-386`, `bin/deploy.sh:144-146`).
+
+Quantidade real de lançamentos, perdas, disputas pela trava e segundos adicionais [nao verificado]. Impacto em colaboradores ou dinheiro [nao verificado].
+
+## 3. Causas comuns
+
+Identifico **três causas comuns de desenho e dois defeitos independentes**, com sobreposição entre alguns bloqueios.
+
+| Causa | Bloqueios que explica |
+|---|---|
+| Reconstruir identidade por caminhos e relógios, a partir de rastros que representam eventos distintos | 1 e 2. A tentativa de compensar as lacunas também motivou o arquivo de perdas do 3. `bin/registro_job.py:530-614` |
+| Executar o instrumento dentro do caminho operacional do job | 3, 4, 5 e 6. A escrita, a espera, o intermediário e o diagnóstico passam a interferir na execução. `bin/registro_job.py:74-91,429-488`, `bin/suite.sh:210-223`, `bin/volta_intermediaria.sh:38-55` |
+| Colher os fatos do job em momentos distintos da decisão que lhes dá significado | 7 e 8. O bruto pode pertencer a outra execução, a causa pode anteceder a decisão e a declaração pode preceder a medição da árvore. `bin/suite.sh:64,702-717,833-842,934-944` |
+| Acoplamento da prova de montagem ao registro | 9. `bin/tests/test_suite_impacto_host_mundo.sh:163-196` |
+| Omissão da chamada ao recuperador | 10. `bin/registro_job.py:365-389,616-662` |
+
+O mecanismo de anotação separada do RC contribui simultaneamente para os bloqueios 4 e 7. O intermediário do lançamento contribui para os bloqueios 2 e 5. Uma correção na unidade de cobertura, isoladamente, deixaria esses problemas operacionais intactos. (`bin/suite.sh:210-216`, `bin/registro_job.py:429-488,579-597`).
+
+## 4. Decisão do laço — REDESENHAR
+
+**DECIDIDO PELA LEI CLAUDE.md, PRINCÍPIO 7b e PARADA 3, e pelo corte ENTRADA-E-LACO-POR-CLASSE-1912-1600: redesenhar | contestavel.** (`CLAUDE.md:158-179,204-229`, `app/docs/CORTES.md:854-859`).
+
+O aval literal exige registro próprio, durável, com declaração, identidade, três estados e causa. Também proíbe mudar a ordem e o fluxo dos jobs. O futuro orquestrador depende dessa entrega. (`app/docs/CORTES.md:756,762-765`).
+
+### Desenho proposto
+
+- Conservar o escritor único e a publicação durável, com a mecânica de `colher_rc._publica`. (`bin/registro_job.py:199-215,242-245,269-295,344-359`, `bin/colher_rc.py:66-83`).
+- Colher identidade, declaração e decisão nas portas que já dispõem desses fatos. Retirar a escrita durável das seções críticas e utilizar os canais de RC existentes. (`bin/suite.sh:210-223,958-998`, `bin/codex_admissao.py:295-307`).
+- Preservar o lançamento direto pelo titular existente. A parte de registro que depender da porta pétrea segue para a fatia própria já prevista em `x_3_contrato.md:14-16`. (`bin/codex_pergunta.sh:345-358`).
+- Fazer a medida ler registros e evidências vinculadas à tentativa. Caminhos e horários podem apontar pendências de cobertura. A cobertura ambígua fica indeterminada, conforme o contrato. (`bin/registro_job.py:530-597`, `x_3_contrato.md:10`).
+- Devolver à prova de montagem seu contrato original de RC, saída e SHA. O selo próprio do registro prova abertura, fechamento e preservação dos jobs com escritor indisponível. (`bin/tests/test_suite_impacto_host_mundo.sh:174-196`, `bin/tests/test_registro_job.sh:100-117,355-386,606-615`).
+
+### Menor núcleo que atende ao aval
+
+| Fica | Destino da complexidade atual |
+|---|---|
+| ID da tentativa, pai, identidades, obra, tipo, declaração segura do comando, insumos, recursos e árvore | A declaração vem das portas existentes. `bin/registro_job.py:269-313`, `bin/suite.sh:934-944` |
+| Estados e conclusão única com RC, causa e evidência | A política continua nas portas. O bruto desconhecido fica nulo, conforme D2. `bin/registro_job.py:335-359`, `bin/suite.sh:833-857` |
+| Reconciliação comprovada | Recuperador existente, inclusive na medida. Identidades externas ainda pendentes seguem o saldo de D9. `bin/registro_job.py:365-389` |
+| Medida por tentativa e por tipo | Retirar os pareamentos especulativos como prova de cobertura. Preservar as trilhas existentes como evidência e indicação de descobertos. `bin/registro_job.py:524-597,616-663` |
+| Falha observável dentro do prazo | Retirar a segunda tentativa de persistência fora do orçamento. A impossibilidade de provar uma abertura perdida impede declarar cobertura fechada. `bin/registro_job.py:74-91,391-405,616-622` |
+
+O MENOS-E-MAIS favorece eliminar a complexidade que gerou essas voltas. A lei de efeito real exige que a primeira utilização em produção seja comprovada com arquivo e hora. Até lá, o estado previsto é **NO AR SEM EFEITO**, caso a fatia pouse. (`CLAUDE.md:175-179`, `.claude/skills/raias-e-pouso/SKILL.md:67-72`).
+
+**Limite da autonomia.** O Code pode corrigir o encaixe técnico pela PARADA 5. Reduzir definitivamente o universo de jobs, abandonar os estados intermediários, dispensar o censo ou mudar os três itens de PRONTO alteraria o corte literal do Ronald. Isso exige decisão dele. (`.claude/skills/paradas-e-avais/SKILL.md:40-45`, `app/docs/CORTES.md:756`, `app/docs/LEIS.md:62`).
+
+A cobertura universal sob perda simultânea do registro e do seu arquivo auxiliar carece de fonte demonstrada. O próprio código reconhece tentativas que deixam somente stderr. Fechar o PRONTO nessas condições continuaria sem prova. (`bin/registro_job.py:616-622`, `x_3_contrato.md:10,30`).
+
+### O que pesa contra redesenhar
+
+- A publicação durável, a exclusividade e a idempotência já possuem implementação aproveitável. Refazer esse núcleo aumentaria o trabalho. (`bin/registro_job.py:269-295,344-359`).
+- Os bloqueios 1, 6, 8 e 10 admitem correções locais relativamente pequenas. Uma continuação por reparos ainda é tecnicamente possível. (`bin/registro_job.py:579-597,616-662`, `bin/volta_intermediaria.sh:27-55`).
+- Separar a parte pétrea pode atrasar o orquestrador, que espera o registro. O BACKLOG registra o pouso da fatia do wrapper em 18/12, ainda à espera do primeiro efeito. (`app/docs/CORTES.md:763`, `app/docs/BACKLOG.md:2986`).
+
+O peso contrário é insuficiente frente às interferências recorrentes na execução e à necessidade de preservar o aval integral. (`CLAUDE.md:162-179`, `app/docs/CORTES.md:756`).
+
+## 5. Menor cura na origem e RED de cada bloqueio
+
+Os testes abaixo são casos para acrescentar aos selos existentes. Seus resultados esperados em RED decorrem da leitura. Execução dos casos [nao verificado]. [nao verificado]
+
+| Bloqueio | Menor mudança na origem | Caso RED |
+|---|---|---|
+| **1** | Interpretar a unidade do disparo conforme os eventos escritos pela ACORDA, reaproveitando a semântica de LANCADO já existente. `bin/acorda.py:110-114,258-261`, `bin/rc_sem_colher.py:299-305`, `bin/registro_job.py:579-597` | R16 com as três linhas reais de um lançamento e um registro correspondente. Exigir zero descobertos. `bin/tests/test_registro_job.sh:552-575` |
+| **2** | Vincular o registro à identidade observada no nascimento da tentativa, incluindo os identificadores que a ACORDA já dispõe. Vincular recibos e insumos à tentativa que os produziu ou utilizou. Ambiguidade impede fechar cobertura. `bin/acorda.py:110-114,196-229`, `bin/registro_job.py:269-286,530-597` | R16 com relance do mesmo caminho, recibo anterior e etapa preparada antes da abertura. O registro posterior não pode cobrir a tentativa anterior perdida. `bin/tests/test_registro_job.sh:552-584` |
+| **3** | Eliminar operações de disco fora do orçamento. Caso se conserve a escrita de perdas, o retorno parcial precisa invalidar a contagem e permanecer dentro do mesmo prazo. `bin/registro_job.py:38-56,74-91,391-405,429-439` | R4 e R15 com atraso e escrita parcial injetados na abertura perdida, chamando as portas reais. Exigir RC preservado, orçamento respeitado e ausência de contagem falsamente exata. `bin/tests/test_registro_job.sh:100-117,535-549` |
+| **4** | Retirar `anota` durável do `--na-vez`. Publicar o resultado depois da devolução da vez. Na sombra, fazer o fechamento após a liberação da trava pelo dono efetivo, respeitando herança. `bin/suite.sh:210-223,992-998`, `bin/sombra.sh:68-79,649-652`, `bin/sombra_trava.sh:21-38` | R7 com trava do registro presa e duas suites concorrentes pela trava real. A segunda deve receber a vez que receberia na base. Repetir para a sombra, usando barreiras por condição. `bin/tests/test_registro_job.sh:200-228`, `bin/trava_teste.sh:35-42` |
+| **5** | Restituir o Bash diretamente ao titular. Aproveitar a identidade e o canal PID/RC já fornecidos pela porta existente. Se a captura completa exigir alteração do titular, deslocar essa costura para o rito pétreo previsto no contrato. `bin/acorda.py:196-229`, `bin/codex_admissao.py:295-307`, `bin/codex_pergunta.sh:345-358` | R14 com falha de inicialização posterior à importação e TERM na janela anterior ao fork. Conferir que PID anunciado corresponde ao executor que efetivamente nasceu e que a indisponibilidade do registro preserva o lançamento. `bin/tests/test_registro_job.sh:496-532` |
+| **6** | Garantir isolamento dos avisos desde a origem da chamada. Em indisponibilidade do canal de aviso, executar a porta com o registro inoperante e preservar o diagnóstico que `_roda_host` já julga. `bin/volta_intermediaria.sh:38-55`, `bin/suite_impacto_host.sh:16-33` | Caso em `test_volta_intermediaria_rc.sh` com falha da duplicação, escritor indisponível e primeiro selo vermelho. RC esperado 1. O caso atual de aviso separado cobre somente o canal funcionando. `bin/tests/test_registro_job.sh:243-246` |
+| **7** | Capturar o bruto antes da tradução da volta. Limpar o estado da tentativa no começo de cada execução de pista. Condicionar toda causa à decisão que a comprova, inclusive falhas legítimas anteriores ao executor. `bin/volta_intermediaria.sh:42-62`, `bin/suite.sh:702-717,833-857`, `bin/registro_job.py:727-732` | Ampliar R13 com host 1 traduzido para 71 e pista repetida que falha antes de obter novo bruto. Exigir bruto observado ou nulo, jamais bruto herdado. Exigir SEM CAUSA se faltar decisão comprovada. `bin/tests/test_registro_job.sh:479-493` |
+| **8** | Entregar a árvore a partir da medição existente, distinguindo árvore declarada da confirmação de execução. Propagar a obra por variável exclusiva do registro em toda a cadeia suite → volta → host. `bin/suite.sh:54-64,307-310,934-944`, `bin/volta_intermediaria.sh:27-42`, `bin/suite_impacto_host.sh:26` | R17 pela entrada `suite --volta --motivo 'pre-opus OBRA'`, com CODEX_OBRA=OUTRA. Cobrar a obra comum, preservar o ambiente do job e verificar a árvore já medida pela suite. `bin/tests/test_registro_job.sh:587-603` |
+| **9** | Restaurar o contrato comum da entrega de montagem. Transferir a prova de ausência do escritor ao selo próprio, chamando a porta real com a fixture existente, sem segundo bwrap. Preservar as asserções de montagem real. Isso revê expressamente o encaixe D1–D3 da a14. `bin/tests/test_suite_impacto_host_mundo.sh:163-196`, `bin/tests/test_registro_job.sh:355-386,606-615` | Entrega antiga com RC 0, saída válida e SHA correto tem de passar no juiz da montagem. Separadamente, escritor ausente tem de preservar a decisão da porta. Os casos atuais exigem rejeição pela simples ausência da nova marca. `bin/tests/test_suite_impacto_host_mundo.sh:649-657` |
+| **10** | Chamar o recuperador existente dentro do orçamento da medida, antes da leitura q
+
+[truncado em 20000 de 21024 caracteres]
 
 ## 20/12 09:40 · sessao 1c877e9c7376 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1893,295 +2191,4 @@ diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
 
 A certificação cabe ao Code e ao opus verificador.
 
-## 20/12 08:23 · sessao b959eae0132e · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED, mutantes e suite | onde: app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:247
-
-## Entrega da volta 4
-
-- **D1 — B1.** Restaurada a assinatura `(context, chamado)` e o retorno inteiro da tag. Os dois templates usam a chamada histórica. O sinal de pendência chega pelo contexto. `app/chamados/templatetags/chamados_tags.py:263`, `app/templates/chamados/partials/modal_fio.html:405`, `app/templates/chamados/detalhe_local.html:324`.
-- **D2.** Selo de deploy com a assinatura antiga, exercitando os dois templates, contagens zero e um, texto antigo e resposta HTTP 200. RED esperado na BASE por `TemplateSyntaxError`. `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:100`.
-- **D3 — B2.** Os dois ramos de `pendentes_a_cobrar` julgam pela leitura composta e pela vitalidade. O ramo do banco carrega todas as perguntas da disputa com prefetch das decisões. `app/chamados/services/acoes_disputa.py:105`.
-- **D4.** Dois testes HTTP produzem a REABERTURA em T2 e a RESPOSTA humana em T1. O primeiro exige cobrança pelo formulário do modal. O segundo exige cobrança pelo detalhe e preservação integral da resposta irmã. `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:87`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:247`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:264`.
-- **D5 — B4.** Envio anterior à trilha, leitura de `ok`, prazo renovado e comunicação coerente com o resultado. A view consome `pendentes` e `push` retornados pelo serviço. Com zero pendentes, o serviço retorna sem efeitos. `app/chamados/services/disputa_emissao.py:2007`, `app/chamados/views.py:1483`.
-- **D6.** Quatro casos cobrem ausência de token, FCM recusado, exceção e envio bem-sucedido. Conferem retorno, ordem do envio, prazo, nota, auditoria e mensagem. `app/chamados/tests/test_recobrar_questionario.py:105`.
-- **D7.** Incluído teste de conservação da validada sem materialização. Cobra com zero retiradas enquanto a irmã está pendente. Após a irmã responder, exige duas retiradas e a foto da validação original. A leitura do seletor sustenta esse resultado. Execução [nao verificado]. `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:287`, `app/chamados/juizes.py:1962`.
-- **D8.** Conservadas as recusas e a aquisição de travas. `app/chamados/views.py:1470`, `app/chamados/services/acoes_disputa.py:136`.
-
-## Tetos de consulta
-
-Conta pela leitura do código:
-
-| Situação | BASE | Volta 4 |
-|---|---:|---:|
-| Disputa vazia, carga do seletor | 1 | 1 |
-| Disputa com pendentes na coluna, carga do seletor | 2 | 2 |
-| Disputa não vazia, toda respondida na coluna | 1 | 2 |
-| Cobrança comum, cargas do seletor durante o POST | 3 cargas | 2 cargas |
-| Anúncio com universo carregado pelo modal | 0 consultas de carga | 0 consultas de carga |
-
-As duas consultas correspondem às perguntas e ao prefetch de decisões. A leitura composta utiliza essa carga. `app/chamados/services/acoes_disputa.py:114`, `app/chamados/models.py:5038`, `app/chamados/views.py:1470`, `app/chamados/services/disputa_emissao.py:2008`.
-
-O teto do modal permanece 1238. Seu selo e o teste de zero consultas no anúncio continuam presentes. O total efetivamente executado está [nao verificado]. `app/chamados/tests/test_selo_teto_modal.py:187`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:350`.
-
-## Alterações em testes existentes [nao verificado]
-
-Todas as asserções anteriores foram conservadas.
-
-- Os dublês de envio bem-sucedido passaram a retornar `{'ok': True}`, conforme o contrato FCM. `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:76`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:24`, `app/chamados/tests/test_recobrar_questionario.py:100`.
-- C45 recebeu os elementos necessários para executar a leitura composta, a atribuição no contexto da tag e o retorno sem efeitos da recobrança vazia. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:356`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:366`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:401`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:445`.
-
-LEI-AKITA: origem=app/chamados/services/acoes_disputa.py:105, testemunha=app/chamados/juizes.py:1745, RED=app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:247, quem-mais-le=app/chamados/templatetags/chamados_tags.py:270, app/chamados/services/acoes_disputa.py:130, app/chamados/services/disputa_emissao.py:2008, juizes novos=0, padrao=juiz unico
-
-## Mutantes
-
-Patches conferidos individualmente com `git apply --check --recount --unidiff-zero` sobre cópias temporárias do resultado. Mordidas esperadas, execução [nao verificado].
-
-### M9 — Reintroduzir o filtro SQL pela coluna
-
-Devem falhar os dois REDs de D4. No modal, a contagem do POST diverge da anunciada. No detalhe, volta a ser anunciada retirada. `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:247`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:264`.
-
-```diff
-diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
---- a/app/chamados/services/acoes_disputa.py
-+++ b/app/chamados/services/acoes_disputa.py
-@@ -115 +115,2 @@
--        perguntas = PerguntaDisputa.objects.filter(disputa=disputa).prefetch_related('decisoes')
-+        from chamados.juizes import q_nao_respondida
-+        perguntas = PerguntaDisputa.objects.filter(q_nao_respondida(), disputa=disputa).prefetch_related('decisoes')
-```
-
-### M10 — Afirmar envio sem ler o retorno
-
-Devem falhar os testes sem token e com FCM recusado, pela afirmação falsa de `push=True`. `app/chamados/tests/test_recobrar_questionario.py:164`, `app/chamados/tests/test_recobrar_questionario.py:167`.
-
-```diff
-diff --git a/app/chamados/services/disputa_emissao.py b/app/chamados/services/disputa_emissao.py
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -2018 +2018 @@
--        resultado = push_fcm_colaborador( [nao verificado]
-+        push_fcm_colaborador( [nao verificado]
-@@ -2022 +2022 @@
--        enviou = bool(resultado['ok'])
-+        enviou = True
-```
-
-### M11 — Restaurar o argumento incompatível nos templates
-
-Deve falhar o selo da janela de deploy por `TemplateSyntaxError`. `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:100`.
-
-```diff
-diff --git a/app/templates/chamados/partials/modal_fio.html b/app/templates/chamados/partials/modal_fio.html
---- a/app/templates/chamados/partials/modal_fio.html
-+++ b/app/templates/chamados/partials/modal_fio.html
-@@ -405 +405 @@
--    {% respostas_que_o_reabrir_apaga_no_modal chamado as n_apaga %}
-+    {% respostas_que_o_reabrir_apaga_no_modal chamado com_pendentes=True as n_apaga %}
-diff --git a/app/templates/chamados/detalhe_local.html b/app/templates/chamados/detalhe_local.html
---- a/app/templates/chamados/detalhe_local.html
-+++ b/app/templates/chamados/detalhe_local.html
-@@ -324 +324 @@
--    {% respostas_que_o_reabrir_apaga_no_modal chamado as n_apaga %}
-+    {% respostas_que_o_reabrir_apaga_no_modal chamado com_pendentes=True as n_apaga %}
-```
-
-### M12 — Registrar nota antes do envio
-
-Mutante adicional para a ordem de D5. Devem falhar os quatro casos de D6 pela existência da nota no instante do envio, inclusive os casos de exceção e sucesso. `app/chamados/tests/test_recobrar_questionario.py:142`.
-
-```diff
-diff --git a/app/chamados/services/disputa_emissao.py b/app/chamados/services/disputa_emissao.py
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -2016,7 +2015,0 @@
--    with engolir('chamados', 'push_recobranca', disputa_id=disputa.pk): [nao verificado]
--        from chamados.fcm_utils import push_fcm_colaborador [nao verificado]
--        resultado = push_fcm_colaborador( [nao verificado]
--            disputa.colaborador, 'Voce tem pergunta em aberto',
--            'A supervisao esta esperando sua resposta sobre o seu ponto.',
--            tipo='disputa')
--        enviou = bool(resultado['ok'])
-@@ -2034,0 +2028,8 @@
-+    with engolir('chamados', 'push_recobranca', disputa_id=disputa.pk): [nao verificado]
-+        from chamados.fcm_utils import push_fcm_colaborador [nao verificado]
-+        resultado = push_fcm_colaborador( [nao verificado]
-+            disputa.colaborador, 'Voce tem pergunta em aberto',
-+            'A supervisao esta esperando sua resposta sobre o seu ponto.',
-+            tipo='disputa')
-+        enviou = bool(resultado['ok'])
-+
-```
-
-### M13 — Impedir o retorno da validada sem materialização
-
-Mutante adicional do teste de conservação de D7. Deve falhar pela contagem um onde o teste exige duas retiradas. `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:287`.
-
-```diff
-diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
---- a/app/chamados/services/acoes_disputa.py
-+++ b/app/chamados/services/acoes_disputa.py
-@@ -133 +133 @@
--    return perguntas_corrigiveis(disputa)
-+    return perguntas_corrigiveis(disputa).filter(validada_em__isnull=True)
-```
-
-## Conferência
-
-**Sintaxe:** `python3 -m py_compile` concluído com sucesso nos nove arquivos Python alterados, usando cache temporário externo à árvore da obra.
-
-**Certificação:** RED efetivo, morte dos mutantes, renderização e suite [nao verificado]. Permanecem para o Code e o opus verificador, conforme o rito solicitado. [nao verificado]
-
-## 20/12 08:21 · sessao 0244b9d58445 · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
-
-RESUMO: reduzir | proximo: corrigir 1, 2, 3, 4, 6 e 7 na pr3; encaminhar 5 ao ESMERIL | onde: app/templates/colaboradores/partials/painel_situacional.html:161
-
-**DECIDIDO PELA LEI CLAUDE.md:162-170: reduzir escopo | contestavel.**
-
-O laço disparou corretamente. O arquivo do `onde:` permaneceu o mesmo e os bloqueios subiram de 2 para 7, preenchendo a condição de `CLAUDE.md:213-218`, conforme os anexos x_1 e x_2.
-
-## 1. Julgamento dos sete bloqueios
-
-| Bloqueio | Comparação com a main | Julgamento pelo PRINCÍPIO 7b |
-|---|---|---|
-| **1. Perda da seleção** | **Confirma.** Na main, trocar dois selects com o primeiro GET em andamento já podia apagar a segunda seleção. Na pr3, uma pausa na digitação também inicia esse GET. O contador avança somente depois do debounce e a resposta preserva apenas o texto. `painel_situacional.html:161-198,238-257`, anexo x_6. | **Fica.** Bug no caminho da fatia, com novo produtor introduzido pela volta. |
-| **2. Erro de busca** | **Confirma.** Na main, uma troca de empresa, praça ou período já podia substituir o painel pelo corpo de um erro HTTP. A digitação passa a expor esse defeito diretamente. `painel_situacional.html:178-198`, anexo x_6. | **Fica.** Bug no caminho da fatia. |
-| **3. Preferência de praça** | **Confirma.** A pr3 transforma pausas da digitação em pedidos capazes de persistir praça. Cancelar o fetch não impede a escrita no servidor. `app/colaboradores/views.py:2733-2737`, `app/colaboradores/models.py:212-216`. A main já envia praça ao mudar selects, conforme x_6. O escritor da view da main [nao verificado]. | **Fica.** Bug no caminho da fatia, com possibilidade de sobrescrita silenciosa do dado de preferência. |
-| **4. Total antigo** | **Confirma.** Na main, selecionar outra empresa com menos colaboradores já deixava o total anterior na memória. A pr3 acrescenta a busca como produtor normal de um novo total do servidor. `painel_situacional.html:24-25,94,146-150,224,257`, anexo x_6. | **Fica.** Bug no caminho da fatia. |
-| **5. Live-cell** | **Confirma.** Na main, basta aguardar o pedido de uma linha visível, clicar num cartão que a reprova e receber a atualização da linha. A pr3 aumenta as remontagens e chamadas de `scan()`. O agravamento da corrida específica [nao verificado]. `app/static/js/live-cell.js:34-52,65-82`, `painel_situacional.html:112-141,334`. | **Sai.** Nenhuma classe de bloqueio demonstrada para esta volta. O contraexemplo independe da busca SQL e pertence à atualização das células. |
-| **6. Enter** | **Confirma.** Enter já podia submeter o formulário à hospedeira na main. A pr3 acrescenta `name="q"`, enviando a busca situacional aos leitores de busca próprios de Vínculos e Chamados. `painel_situacional.html:238-259`, `app/colaboradores/views.py:38-52`, `app/chamados/views.py:761-769`. | **Fica.** Regressão criada pela volta quanto ao parâmetro `q`. |
-| **7. Perda do recorte na volta** | **Confirma.** Na main, procurar por nome e abrir um chamado pelo diagnóstico já perdia a busca local. A pr3 cria um recorte HTTP efetivo, mas o diagnóstico continua montando seu envelope sem esse recorte. Também permanece a saída da regularização diretamente para o partial. `app/templates/colaboradores/partials/_ps_linha.html:4`, `_drawer_diagnostico.html:3-13`, `app/colaboradores/views.py:3146`. O redirect exato da main [nao verificado]. | **Fica.** Bug no caminho da fatia, pela perda do recorte recém-incorporado à navegação. |
-
-Os contraexemplos sustentam seis bloqueios por leitura do código. A reprodução efetiva pelo navegador, exigida para a prova conclusiva do PRINCÍPIO, permanece [nao verificado]. A dúvida bloqueia, conforme `CLAUDE.md:165-167`.
-
-Gravação de dinheiro errado, alteração de competência exportada e dano irreversível pelos sete casos [nao verificado].
-
-## 2. Causas comuns
-
-Há **cinco origens de correção**, uma das quais reúne três bloqueios.
-
-| Origem | Bloqueios | Código |
-|---|---|---|
-| Ciclo de substituição do painel incompleto | 1, 2, 4 | `painel_situacional.html:24-25,94,161-198,224` |
-| GET de recorte que também escreve preferência | 3 | `app/colaboradores/views.py:2733-2737` |
-| Substituição independente da linha | 5 | `app/static/js/live-cell.js:48-51` |
-| Submissão nativa do formulário | 6 | `painel_situacional.html:238-259` |
-| Envelope de retorno sem o recorte aplicado | 7 | `_ps_linha.html:4`, `_drawer_diagnostico.html:3`, `app/colaboradores/views.py:3146` |
-
-Os bloqueios 1, 2 e 4 podem ser tratados na mesma revisão da porta de substituição do painel.
-
-## 3. Por que reduzir
-
-A pr3 resolveu os dois bloqueios da pr2. A comparação local por nome saiu e os termos ainda em edição passaram a respeitar as funções do juiz existente. `app/templates/colaboradores/partials/painel_situacional.html:42-57`, `app/colaboradores/services/situacional.py:16-26`.
-
-A arquitetura central da busca pode ser mantida. Tela e lote consultam o mesmo recorte, preservam o gate operacional e ordenam por `nome, pk`. `app/colaboradores/views.py:2758-2759,2814-2836,2935-2963`.
-
-- **Ficam 1, 2, 3, 4, 6 e 7**, por alcançarem a busca introduzida pela pr3.
-- **Sai 5**, com destino ao ESMERIL, sob responsabilidade da integração live-cell com os consumidores das linhas. `CLAUDE.md:168-170`, `app/static/js/live-cell.js:48-51`. O BACKLOG registra uma lc1 em obra por questão de guarda, cuja eventual interseção com essa cura está [nao verificado]. `app/docs/BACKLOG.md:1953`.
-
-**O que pesa contra reduzir:** a remontagem adicional do painel reforça a necessidade de conferir o ciclo de vida das células, e o código demonstra que sua substituição pode furar a visibilidade determinada pelo paginador. `painel_situacional.html:188,334`, `app/static/js/live-cell.js:48-51,58-82`. Ainda assim, o gesto que reproduz o bloqueio 5 já existe independentemente da pr3.
-
-A escolha segue a cura na origem, o escopo literal e o destino por dono previstos em `app/docs/LEIS.md:60-63,124` e `CLAUDE.md:162-170`.
-
-O corte de medição do laço pede impacto em colaboradores e minutos por competência. Esse impacto [nao verificado]. O dado fornecido não permite aplicar o limite inferior a dez colaboradores. `app/docs/CORTES.md:744`.
-
-## 4. Menor cura e RED dos bloqueios mantidos
-
-### B1 — Seleção mais recente
-
-**Mudança:**
-
-- Antecipar a invalidação do pedido anterior para o evento de alteração do filtro, antes dos 250 ms. Aplicar somente a resposta ainda correspondente à intenção atual, preservando foco e cursor. `painel_situacional.html:161-198`.
-- Eliminar a segunda implementação no dashboard e garantir a instalação da porta comum antes de disponibilizar os controles. `app/templates/core/dashboard2.html:28-42`, `painel_situacional.html:224`.
-
-**RED:** selecionar empresa A, digitar `silva`, segurar a resposta, selecionar B, liberar A antes do segundo GET. Exigir B no select, B no pedido final e somente o recorte correspondente. Repetir para praça e período.
-
-O smoke atual exige a entrega da primeira resposta depois da segunda digitação. Ajustar essa expectativa e preservar, em cenário próprio, a prova do lote antigo desligado. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:101-125,235-245`.
-
-### B2 — Resposta inválida
-
-**Mudança:** conferir status HTTP e presença da raiz esperada antes da substituição. Em caso de falha vigente, conservar o último recorte aplicado, informar que a nova busca falhou e permitir repeti-la. `painel_situacional.html:178-198`. [nao verificado]
-
-**RED:** abrir um recorte, digitar outro termo, interceptar o GET com falha de rede, 403 e 500. Exigir painel utilizável, aviso de falha e sucesso ao repetir a busca com resposta válida.
-
-### B3 — Praça persistida pela consulta
-
-**Mudança:**
-
-- Distinguir consultas de recorte de atos explícitos de alteração da praça. As consultas iniciadas pela busca devem transportar a praça efetiva, inclusive vazia, sem chamar `set_pref`. `painel_situacional.html:170-172,238-257`, `app/colaboradores/views.py:2733-2737`.
-- Preservar a escrita da seleção explícita de praça, inclusive quando outra digitação ocorre durante o debounce. Ordenar as escritas explícitas pendentes na mesma abertura. `painel_situacional.html:161-181`.
-- Manter o mecanismo genérico de preferências e a leitura pelos lotes. `app/colaboradores/models.py:205-216`, `app/colaboradores/views.py:2922-2923`.
-
-Uma indicação explícita de consulta, por exemplo `somente_recorte=1`, permite manter o contrato dos GETs legados que informam praça.
-
-**RED HTTP:**
-
-1. `GET /colaboradores/painel-situacional/?praca_id=B`
-2. Completar uma consulta antiga `GET /colaboradores/painel-situacional/?praca_id=A&q=silva&somente_recorte=1`
-3. `GET /colaboradores/painel-situacional/`
-
-O terceiro pedido deve recuperar B. Hoje, o segundo alcança o escritor da preferência. `app/colaboradores/views.py:2733-2737`.
-
-A corrida entre seleções explícitas de praças em abas distintas continua como saldo anterior, cuja incidência [nao verificado].
-
-### B4 — Total por montagem
-
-**Mudança:** mover a atribuição de `__psTotalServidor` para a inicialização executada a cada montagem, antes de `__painelFiltroApply`. Preservar a regra do paginador. `painel_situacional.html:94,146-150,224`.
-
-**RED:** abrir um universo de 131 colaboradores, buscar um termo que encontre 60 e segurar o lote de offset 30. Exigir total 60 e rótulo `de 60, carregando…`. Liberar o lote e conferir o total final.
-
-O selo existente verifica a atribuição no HTML, sem medir o valor efetivo após a troca. `app/colaboradores/tests/test_selo_lotes_x_paginador.py:62-67`.
-
-### B6 — Enter
-
-**Mudança:** interceptar o `submit` do formulário situacional e encaminhar à mesma função de busca. `painel_situacional.html:238-259`.
-
-**RED:** digitar uma matrícula e pressionar fisicamente Enter. Exigir que a URL e os filtros da hospedeira permaneçam intactos, o painel continue aberto e a matrícula determine o recorte. O smoke atual dispara eventos sintéticos de `input`. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:42-48`.
-
-### B7 — Recorte na volta
-
-**Mudança:**
-
-- Transportar no GET do diagnóstico o recorte **aplicado**, publicado pela raiz, e o marcador de reabertura da linha. Incorporá-los pelo `envelope_volta` existente. `painel_situacional.html:2`, `_ps_linha.html:1-4`, `_drawer_diagnostico.html:3`, `app/core/templatetags/nav_extras.py:60-87`.
-- O banner e a pílula de chamado já consomem o mesmo envelope. Preservar também as chamadas ao diagnóstico sem recorte situacional. `app/templates/colaboradores/partials/_drawer_diagnostico.html:10-13`, `_calendario_grade.html:120`, `pendencias_disputa.html:10`.
-- Incluir `contexto_volta` no formulário de regularização. Usar a captura existente e responder pelo `resposta_acao` com `volta_padrao` e `somente_redirect=True`, apontando o destino padrão para uma tela com casca. `app/templates/colaboradores/partials/_form_regularizar.html:2-4`, `app/templates/core/_posicao_volta.html:55-109`, `app/colaboradores/views.py:3146`, `app/core/respostas.py:123-178`.
-- Migrar `colab_regularizar` de `_PENDENTES_HTTP` para `_MIGRADAS` no selo existente. `app/core/tests/test_selo_volta_ao_contexto.py:54-69,632-655`.
-
-A cura usa o juiz de volta já declarado no corte `TELA-JUIZ-DESTINO-0312-2200`. `app/docs/CORTES.md:727`. A obra geral TELA-VOLTA-AO-CONTEXTO foi encerrada sem obra em 13/12, conforme `app/docs/BACKLOG.md:2907`. A intervenção aqui fica delimitada à conservação do recorte introduzido pela pr3.
-
-**RED:** buscar `silva`, aguardar a aplicação, abrir uma linha com disputa, clicar em abrir chamado e depois Voltar. Exigir restauração de `q`, campo e IDs. Repetir pela pílula do calendário. Depois executar uma regularização válida e exigir `Location` para a hospedeira com o envelope do recorte.
-
-O teste existente conserva os filtros do calendário, conforme `app/colaboradores/tests/test_volta_calendario_chamado.py:137-153`.
-
-### Conferência das quatro hospedeiras
-
-| Hospedeira | Compatibilidade da cura |
-|---|---|
-| Dashboard | A abertura por fetch continua recebendo o recorte do envelope. Precisa retirar a definição concorrente da função de filtro. `app/templates/core/dashboard2.html:13-42`. |
-| Painel operacional | Consome o partial comum pelo modal HTMX. `app/templates/core/painel_operacional.html:139`. |
-| Central de chamados | Consome o mesmo modal. Interceptar Enter preserva seu leitor próprio de `q`. `app/templates/chamados/painel_gestao.html:17`, `app/chamados/views.py:761-769`. |
-| Vínculos | Consome o mesmo modal. Interceptar Enter preserva o filtro da página de vínculos. `app/templates/colaboradores/vincular.html:27`, `app/colaboradores/views.py:38-52`. |
-
-Os três modais convergem em `app/templates/colaboradores/partials/botao_painel_situacional.html:29-50`. A volta contextual utiliza `_posicao_volta.html:106-109`.
-
-Os REDs acima são casos propostos com contraexemplos identificados no código. Sua execução e a compatibilidade após a correção [nao verificado].
-
-## 5. Dependência das fatias irmãs
-
-| Fatia | Dependência comportamental identificada |
-|---|---|
-| **rf3** | O diagnóstico dos fantasmas possui entrada própria. `app/ponto/management/commands/reconciliar_fantasmas.py:171-194`. |
-| **gv2** | A gaveta recebe o colaborador diretamente por PK e monta seu próprio contexto. `app/colaboradores/views.py:3092-3099`, `app/colaboradores/services/drawer.py:17-39,102-135`. |
-| **rj2** | A lista do fechamento e o ranking de HE possuem serviços próprios. `app/ponto/services/fechamento_lista.py:54-77`, `app/folha/services/ranking_he.py:94-136`. |
-
-Os objetivos separados das fatias antecessoras estão registrados em `app/docs/RELATO.md:1780-1790`.
-
-Não há dependência comportamental obrigatória da pr3 demonstrada nesses caminhos. A interseção exata de arquivos, os estados das três últimas voltas e a prontidão para junção [nao verificado]. O anexo x_7 contém apenas os arquivos da pr3 contra a main.
-
-A eventual interseção de gv2 com `colaboradores/views.py` ou com o diagnóstico, após a cura de B7, precisa ser conferida pelos respectivos diffs. Pela dependência efetiva exigida em `CLAUDE.md:209-212` e `app/docs/CORTES.md:855-856`, falta fundamento para segurar as três irmãs exclusivamente pela pr3.
-
-**Saldo da decisão:** seis bloqueios ficam na pr3 e um segue ao ESMERIL, conforme o julgamento por achado de `CLAUDE.md:162-170` e `app/docs/BACKLOG.md:3376`.
-
-Nenhum arquivo criado, editado ou apagado.
-
-_5546 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5548 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
