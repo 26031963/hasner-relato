@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 09:11:53.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (4.0 MB). Acoes na janela: **84**.
+**Medido em 20/12/2026 09:15:29.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (4.0 MB). Acoes na janela: **85**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 09:13:02 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 09:07:55 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 09:07:53 | Bash | Commita a p3f e lança recorte, volta e verificadores encadeados | `cd /home/ronald/saas-hasner; O=$PWD/logs/PIRAMIDE-DOS-JUIZES; W=/home/ronald/wt-codex-piramide-dos-juizes-090238; P=$O/recorte_jp3; L=$O/volta_jp3; B=ca7a924ab8a6d0a3a41183dbbc2b1fb87f2d5145; mkdir -p $L; [ -e $P/lanca.sh ] && { echo ja; exit 1; } cat > $P/msg.txt <<'EOF' PIRAMIDE-DOS-JUIZES p3f: a base do selo do juiz novo so encolhe por edicao, e a composicao nova da prontidao entra no registro  ...` |
 | 09:07:13 | Bash | Extrai mutantes e roda o selo de host com cada um | `cd /home/ronald/saas-hasner; L=$PWD/logs/PIRAMIDE-DOS-JUIZES; S=/tmp/claude-1001/s/528684031423/scratchpad; W=/home/ronald/wt-codex-piramide-dos-juizes-090238; P=$L/recorte_jp3 python3 - <<'P' import re d='/home/ronald/saas-hasner/logs/PIRAMIDE-DOS-JUIZES/' t=open(d+'construtor_p3f/r.md',encoding='utf-8').read() for n,b in re.findall(r'### (\w+)\n.*?```diff\n(.*?)```',t,re.S): open(d+f'recorte_jp3 ...` |
