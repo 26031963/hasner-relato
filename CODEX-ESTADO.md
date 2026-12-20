@@ -1,7 +1,262 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 04:56** · publicado em **20/12/2026 04:57** (UTC-3)
+> Ultima resposta processada: **20/12/2026 05:11** · publicado em **20/12/2026 05:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 05:11 · sessao 7b781cfbcf38 · SOBRAS-O169-E4C-F5 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter corte Ronald sobre a extensao do D3 aos dois escritores | onde: app/docs/BACKLOG.md:2508
+
+## 1. O que a retenção protege
+
+| Escritor | Comportamento atual | Prova |
+|---|---|---|
+| Entrada sincronizada | Após fechar o chamado, rejeita a justificativa pendente apontada por ele. | `app/ponto/services/entrada_sincronizada.py:32-47` |
+| Triagem da batida | Após fechar a cobrança de entrada ou saída, rejeita a justificativa pendente apontada. | `app/ponto/services/triagem_batida.py:610-626` |
+| Porta canônica | Seleciona pendentes pelo ponteiro **ou** pelo `chamado_origem`, elimina duplicatas, relê sob trava e consulta a retenção. | `app/ponto/services/justificativa.py:453-484,572-589` |
+
+A porta protege três situações.
+
+- **`irma_orfa`** — existe pergunta respondida pelo colaborador, ainda sem validação nem materialização. A retenção preserva a decisão humana pendente. `app/chamados/reconciliador.py:442-459`, `app/chamados/models.py:2102-2135`.
+- **`justificativa_alheia`** — durante a aprovação de J1 pelo DP, outra justificativa pendente J2 vinculada ao chamado fica protegida da rejeição automática. `app/chamados/reconciliador.py:450-469`.
+- **A própria justificativa em aprovação** — fica excluída do universo de rejeição, inclusive quando o portão de retenção é dispensado. `app/ponto/services/justificativa.py:475-477,553-571`.
+
+A porta também preserva uma justificativa compartilhada quando qualquer chamado do lote que a alcança estiver retido. `app/ponto/services/justificativa.py:581-589`.
+
+**Os 78 chamados da sonda correspondem à retenção `irma_orfa`**, por inferência do código. A sonda roda fora do contexto de aprovação e `_APROVANDO` começa com `None`. `x_2_sonda.py:45-54`, `app/chamados/reconciliador.py:429-469`.
+
+### Alcance medido
+
+| Universo potencial | Chamados | Justificativas | Colaboradores |
+|---|---:|---:|---:|
+| Escrita direta | 265 | 264 | 132 |
+| Porta com retenção | 187 | 187 | 97 |
+| Divergência | **78** | **77** | **60** |
+
+Fonte: `x_1_sonda.txt:9-18`.
+
+**A sonda mede alcance potencial.** Seleciona chamados vivos, lê vínculos pendentes e calcula conjuntos. A execução ocorre em transação somente leitura. `x_2_sonda.py:22-54,134-142`.
+
+Há uma ressalva importante. Ambos os escritores já consultam guardas de conversa antes do fechamento. O universo dessas guardas inclui perguntas da origem e do destino, pelo mesmo juiz de respostas sem veredito. A sonda não executa esses gates nem verifica se a transição seria aceita. `app/ponto/services/lastro.py:215-237`, `app/ponto/services/triagem_batida.py:596-613`, `app/ponto/supra_juiz.py:688-732,754-759`.
+
+O número de rejeições efetivamente indevidas permanece **[nao verificado]**. O contador de rejeições históricas com a descrição pesquisada retornou zero. `x_1_sonda.txt:19-20`.
+
+## 2. Nos 78, rejeitar ou reter?
+
+**Reter, pela regra vigente da porta, enquanto persistir a condição de retenção.** `app/ponto/services/justificativa.py:581-589`.
+
+O D3 define o universo de justificativas alcançáveis. O BACKLOG registra literalmente:
+
+> toda pendente de origem+ponteiro, D4 fora com contador, fecho cru
+
+`app/docs/BACKLOG.md:853`.
+
+O complemento R7 estabelece a precedência da retenção sobre esse universo:
+
+> retencao = portao, D3 = quem morre com portao aberto
+
+`app/docs/RELATO-ARQUIVO.md:44672`.
+
+O corte está materializado na porta:
+
+> Candidata de chamado RETIDO fica pendente -- inclusive a que outro chamado do lote tambem alcanca (a mais restritiva).
+
+`app/ponto/services/justificativa.py:547-550`.
+
+Portanto, sob o estado fotografado pela sonda, a regra D3/R7 preserva as 77 justificativas divergentes. A aplicação dessa decisão aos dois escritores externos é a questão de escopo ainda aberta. `x_1_sonda.txt:13-18`, `app/docs/BACKLOG.md:2508`.
+
+## 3. A migração já está autorizada por lei?
+
+**A unificação dos escritores é exigida pela L-007. A extensão do comportamento D3 aos dois escritores exige corte específico.** `app/docs/LEIS.md:65`, `app/docs/BACKLOG.md:2508`.
+
+| Lei candidata | Responde? | Fundamento |
+|---|---|---|
+| L-007 — escritor único | Sim, quanto à arquitetura | Exige um escritor canônico por estado. `app/docs/LEIS.md:65` |
+| L-001 e L-002 — origem e autoridade única | Sim, quanto ao local da cura | Fundamentam a centralização do escritor e do predicado. `app/docs/LEIS.md:59-60` |
+| D3, D4 e R7 | Sim, dentro do escopo aprovado | Definem candidatos e retenção para a retratação e os dois fechamentos de não-protesto do cartório. `app/docs/BACKLOG.md:853,2435`, `app/docs/RELATO-ARQUIVO.md:44672` |
+| L-130 | Parcialmente | Define o que é uma pergunta respondida para todas as finalidades, inclusive retenção. A extensão da rejeição de justificativas fica fora dessa definição. `app/docs/LEIS.md:153` |
+| O168 — juiz do veredito | Parcialmente | Protege a conversa sem veredito no pai/destino. Os dois escritores já consultam essa autoridade antes de fechar. `app/docs/CORTES.md:587`, `app/ponto/services/lastro.py:229-237`, `app/ponto/services/triagem_batida.py:605-609` |
+| L-020, L-061 e lâmpada | Parcialmente | Fundamentam o julgamento do marco e do fechamento. O destino da justificativa vinculada depende do D3/R7. `app/docs/LEIS.md:71,96`, `app/docs/BACKLOG.md:1890` |
+| L-081 — cura mais restritiva | Insuficiente para autorizar a extensão | A própria lei ressalva o caso enquadrado na L-009. `app/docs/LEIS.md:67,110` |
+| L-004, L-008 e L-009 | Sim, quanto à necessidade do aval | A rotina é autorizada dentro do escopo literal. A ausência de movimentação financeira não amplia o aval. `app/docs/LEIS.md:62,66-67`, `CLAUDE.md:31-32` |
+
+**Trecho decisivo da L-007:**
+
+> UM ESCRITOR POR ESTADO, NADA EM BRANCO: campo de estado tem 1 escritor canonico + tripwire; acao critica grava usuario, antes/depois e motivo
+
+`app/docs/LEIS.md:65`.
+
+**Trecho decisivo sobre o escopo desta obra:**
+
+> migrar muda universo D3 = aval
+
+`app/docs/BACKLOG.md:2508`.
+
+A pendência é, portanto, o aval de extensão do D3, já expressamente registrado no BACKLOG. `app/docs/BACKLOG.md:2508`.
+
+## 4. Pergunta ao Ronald
+
+**Quando uma batida real encerra a cobrança, a justificativa vinculada deve permanecer pendente se houver resposta do colaborador aguardando decisão do DP?**
+
+- **A — Reter pela porta canônica.** Preserva potencialmente 77 justificativas de **60 pessoas** e deixa o tratamento pendente para o DP.
+- **B — Preservar o resultado dos escritores diretos.** Mantém **60 pessoas** potencialmente expostas à rejeição automática dessas 77 justificativas.
+
+Nas duas opções, há zero justificativas divergentes em competência entregue no recorte. Custo financeiro efetivo e quantidade de atos que realmente ocorreriam **[nao verificado]**. `x_1_sonda.txt:13-20`.
+
+## 5. Arquivos da cura, testes e obras em voo [nao verificado]
+
+### Arquivos da cura
+
+| Arquivo | Intervenção proposta |
+|---|---|
+| `app/ponto/services/entrada_sincronizada.py:32-47` | Substituir a rejeição direta pela porta. |
+| `app/ponto/services/triagem_batida.py:610-626` | Substituir a rejeição direta pela porta. |
+| `app/ponto/services/justificativa.py:527-589` | Incorporar os chamadores conforme o corte, preservando o motivo e a ordem das travas. |
+| `app/ponto/tests/test_dst_l2_jz1_c6_retencao_origem.py:128-131` | Ampliar a proteção contra escritores externos. |
+
+A integração deve considerar a transação do fechamento, pois hoje a rejeição direta está depois da chamada à transição, enquanto a porta D3 pressupõe a rejeição dentro da transação do ato. `app/chamados/services/fecho_runtime.py:146-172`, `app/ponto/services/justificativa.py:541-544`.
+
+### Testes que fixam o comportamento atual [nao verificado]
+
+- Retenção de irmã órfã e liberação após consumo das respostas. `app/chamados/tests/test_bug31_irma_orfa.py:90-129`.
+- Porta retém a justificativa com irmã órfã e protege J2 durante aprovação de J1. `app/ponto/tests/test_dst_l2_jz1_c3_lote_portao.py:225-265`.
+- D3 alcança justificativa de origem sem ponteiro. `app/ponto/tests/test_dst_l2_jz1_rejeita_justificativa.py:299-308`.
+- Retenção de justificativa alheia ligada somente pela origem. `app/ponto/tests/test_dst_l2_jz1_c6_retencao_origem.py:32-69`.
+- Os fechadores por batida respeitam a guarda de conversa. `app/ponto/tests/test_e4b_c5_sem_banco.py:296-337,392-420`.
+- Saída fecha o turno correto e preserva outro turno aberto. `app/ponto/tests/test_selo_saida_fecha_turno_certo.py:85-110`.
+- O selo C6 enumera somente os dois leitores originais, deixando os escritores externos fora da cobertura. `app/ponto/tests/test_dst_l2_jz1_c6_retencao_origem.py:128-131`.
+
+Execução dos testes e existência de teste específico que demonstre os dois escritores rejeitando uma justificativa apesar da retenção **[nao verificado]**. [nao verificado]
+
+### Obras em voo
+
+- **DIA-DA-BATIDA-JUIZ-UNICO** — aberta, com `triagem_batida.py` no inventário. `app/docs/BACKLOG.md:1929`, `app/docs/RELATO.md:454`.
+- **APP-MENSAGENS-MSG-0** — trabalha em `justificativa.py`, com a fatia de contagem do encerramento em andamento. `app/docs/BACKLOG.md:2708`, `app/docs/RELATO.md:1609,1797`.
+- **DP-LOTE-SEM-TRAVA** — obra relacionada à mesma porta, registrada como no ar desde 14/12. `app/docs/BACKLOG.md:2510`.
+
+Sobreposição nos diffs atuais dessas obras e obra simultânea em `entrada_sincronizada.py` **[nao verificado]**.
+
+**Limite da conclusão:** o achado estrutural está demonstrado, assim como a exposição potencial de 60 colaboradores. O dano efetivo permanece [nao verificado]. A extensão do D3 aguarda o corte registrado em `app/docs/BACKLOG.md:2508`.
+
+**Leitura:** duas janelas excederam o teto solicitado da dieta (`app/docs/LEIS.md:1-163` e `app/ponto/services/justificativa.py:453-589`). O hash da cópia não pôde ser conferido independentemente [nao verificado].
+
+## 20/12 05:11 · sessao 1353c77b346a · DIA-FILA-ABANDONO-COMPETENCIA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO e mutantes, rodar suite e encaminhar ao opus | onde: app/ponto/management/commands/marcar_abandono_provisorio.py:90
+
+**Obra DIA-FILA-ABANDONO-COMPETENCIA — volta 1**
+
+Cura e três testes RED construídos. Sintaxe conferida nos dois arquivos. Certificação funcional pendente. [nao verificado]
+
+## 1. Decisões implementadas
+
+| Decisão | Implementação | Referência |
+|---|---|---|
+| D1 | Consulta a competência de cada dia e ignora os entregues antes de chamar a porta de ausência. | `app/ponto/management/commands/marcar_abandono_provisorio.py:90` |
+| D2 | Removidos `alcancado_antes`, `limite_civil`, `instante_e`, imports e elemento excedente da tupla. | `app/ponto/management/commands/marcar_abandono_provisorio.py:8`, `:68` |
+| D3 | Travas de todas as empresas candidatas em ordem crescente, dentro da transação. Dry-run com rollback. | `app/ponto/management/commands/marcar_abandono_provisorio.py:73`, `:122` |
+| D4 | Contador atualizado para `Dias em competencia entregue ignorados: N`. | `app/ponto/management/commands/marcar_abandono_provisorio.py:116` |
+| D5 | Dicionário local por `(empresa_id, mes, ano)`, consultado sob a trava. | `app/ponto/management/commands/marcar_abandono_provisorio.py:76`, `:91` |
+| D6 | Expectativas recalculadas pela competência do fato. | `app/ponto/tests/test_abandono_nucleo.py:124`, `:155` |
+
+## 2. RED-CERTO
+
+Testes escritos antes da cura. Os motivos abaixo foram deduzidos pela leitura da BASE. A execução dos REDs permanece [nao verificado]. [nao verificado]
+
+| Teste novo | Motivo esperado do vermelho na BASE | [nao verificado]
+|---|---|
+| `test_RED_abandono_antigo_em_competencia_entregue_nao_cria` (`app/ponto/tests/test_abandono_nucleo.py:161`) | Entrada em 15/10, candidatos 16, 17 e 18/10. Os três dias escapavam da guarda antiga. A asserção de inexistência de ausências falharia. |
+| `test_RED_abandono_antigo_em_competencia_entregue_nao_reabre` (`app/ponto/tests/test_abandono_nucleo.py:173`) | A falta rejeitada de 16/10 chegaria à porta, que a reabriria e gravaria trilha. O teste também exige preservação dos registros existentes e ausência de chamadas à porta. |
+| `test_RED_abandono_atravessa_competencias_e_trava_empresas_em_ordem` (`app/ponto/tests/test_abandono_nucleo.py:204`) | A BASE incluiria indevidamente 20/10 na empresa com competência 10 entregue. A outra empresa deve receber os quatro dias. |
+
+A reabertura e sua trilha têm fundamento em `app/ponto/services/ausencia.py:576`, `:1549` e `:1182`.
+
+## 3. Recálculo manual de D6
+
+O corte cadastrado é dia 21 (`app/ponto/tests/test_abandono_nucleo.py:21`). A competência 10 termina em 20/10 e a competência 11 começa em 21/10 (`app/ponto/janelas.py:36`).
+
+| Competências entregues | Execução | Dias candidatos | Ausências esperadas | Ignorados |
+|---|---|---|---|---:|
+| 10 | 23/10 | 20, 21, 22 | 21, 22 | 1 |
+| 10 | 24/10 | 20, 21, 22, 23 | 21, 22, 23 | 1 |
+| 10 e 11 | 23/10 | 20, 21, 22 | Nenhuma | 3 |
+| 10 e 11 | 24/10 | 20, 21, 22, 23 | Nenhuma | 4 |
+
+- `test_RED_R5_competencia_10_entregue` conserva as datas e o número de ignorados calculados. O vermelho esperado na BASE decorre do rótulo antigo do contador. `app/ponto/tests/test_abandono_nucleo.py:117`.
+- `test_RED_R5_competencias_10_e_11_entregues_sob_trava` passa a exigir zero ausências em 24/10, quatro ignorados e uma consulta por competência. O vermelho esperado na BASE é a criação dos dias 21, 22 e 23. `app/ponto/tests/test_abandono_nucleo.py:130`.
+
+**Controle:** sem entrega, o caso diurno continua exigindo as faltas de 20, 21 e 22/10. Expectativa verde antes e depois pela leitura da regra. Execução [nao verificado]. `app/ponto/tests/test_abandono_nucleo.py:232`.
+
+## 4. Mutantes para certificação
+
+**D1 — apagar a guarda de entrega** (`app/ponto/management/commands/marcar_abandono_provisorio.py:94`).
+
+Antes:
+
+```python
+if entregues[chave]:
+```
+
+Depois:
+
+```python
+if False:
+```
+
+Morte esperada pelos três REDs novos, nas asserções de criação indevida, reabertura e datas permitidas. `app/ponto/tests/test_abandono_nucleo.py:169`, `:197`, `:223`.
+
+**D3 — substituir a aquisição antecipada por aquisição individual** (`app/ponto/management/commands/marcar_abandono_provisorio.py:73`).
+
+Antes:
+
+```python
+for empresa_id in sorted({colab.empresa_id for colab, _, _ in abandonos}):
+    travar_entrega(empresa_id)
+
+entregues = {}
+for colab, data_e, dias_ausente in abandonos:
+```
+
+Depois:
+
+```python
+entregues = {}
+for colab, data_e, dias_ausente in abandonos:
+    travar_entrega(colab.empresa_id)
+```
+
+Morte esperada pelo teste de duas empresas, que exige a aquisição em ordem crescente e anterior à trava de colaborador. `app/ponto/tests/test_abandono_nucleo.py:225`.
+
+**D5 — apagar a reutilização da consulta** (`app/ponto/management/commands/marcar_abandono_provisorio.py:92`).
+
+Antes:
+
+```python
+if chave not in entregues:
+```
+
+Depois:
+
+```python
+if True:
+```
+
+Morte esperada pela exigência de exatamente duas consultas para três dias em duas competências. `app/ponto/tests/test_abandono_nucleo.py:156`.
+
+Execução dos mutantes: [nao verificado].
+
+## 5. LEI-AKITA
+
+LEI-AKITA: origem=app/ponto/management/commands/marcar_abandono_provisorio.py::Command.handle, testemunha=app/folha/export.py::competencia_entregue, RED=app/ponto/tests/test_abandono_nucleo.py, quem-mais-le=app/ponto/tests/test_lost_update_ausencia_c5.py:392/402 e app/ponto/tests/test_lost_update_ausencia_c7.py:91, juizes novos=0, padrao=Single Source of Truth
+
+## 6. Conferência e pendências
+
+- `py_compile` com retorno 0 nos dois arquivos, executado via `runpy` com a gravação de bytecode suprimida para respeitar a proibição de `.pyc`.
+- `git diff --check` sem erros.
+- Diff restrito aos dois arquivos autorizados.
+- Suite, RED executado na BASE, morte dos mutantes, resultado funcional na sombra e certificação do opus: [nao verificado]. [nao verificado]
+
+A entrega segue para certificação pelo Code e pelo opus verificador.
 
 ## 20/12 04:56 · sessao 6283535f1ecf · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
 
@@ -2089,213 +2344,4 @@ diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoe
 
 LEI-AKITA: origem=app/chamados/services/validacao.py:705, testemunha=app/core/observ.py:94, RED=T1–T4, quem-mais-le=acoes_disputa.py:19/declaracao_texto.py:747/validacao.py:lote/ponto/services/veredito_celula.py:310, juizes novos=0, padrao=escritor unico.
 
-## 20/12 04:05 · sessao decc3591591a · - · - · origem=Ronald (tmux)
-
-### Os quatro vermelhos de vincular folga
-
-Classificação provável: **fixture RBAC desatualizada**. A classe usa `TransactionTestCase`, cria o setor e associa o usuário ao grupo, dependendo das permissões previamente existentes (`app/colaboradores/tests/test_vincular_folga_view.py:16-38`). O catálogo `rbac_editar_escalas` nasce numa migração de dados (`app/colaboradores/migrations/0034_catalogo_acoes_rbac.py:8-9,30-44`). A semeadura do grupo tolera permissões ausentes (`app/colaboradores/mixins.py:390-397`).
-
-O `POST /colaboradores/<cid>/vincular/folga/` exige essa permissão antes de consultar o vínculo ou preparar regeneração (`app/colaboradores/urls.py:17`, `app/colaboradores/views.py:220-248`). Uma resposta 403 explica os quatro resultados, inclusive a recusa esperada de 400 quando inexiste vínculo. O status efetivamente obtido foi raspado e está [nao verificado].
-
-Cura na fixture: garantir explicitamente a permissão do grupo, seguindo `app/colaboradores/tests/test_tem_acao.py:10-22`. Preservar as quatro verificações de `app/colaboradores/tests/test_vincular_folga_view.py:60-106`.
-
-### Outros dublês
-
-| Quantidade | Grupo | Evidência |
-|---:|---|---|
-| 5 | Importação de `candidatos_pos_desligamento` | O módulo falso omite a função presente em produção. `app/ponto/tests/test_cadastro_futuro_sem_banco.py:463-475`, `app/ponto/tests/test_cadastro_futuro_c3.py:296-313`, `app/ponto/tests/test_cadastro_futuro_c4.py:24-29`, `app/ponto/tests/test_cadastro_futuro_c5b.py:250-282`, `app/ponto/portas/celula.py:159-166`. |
-| 2 | Importação de `UniversoMudouSobATrava` | O módulo falso de `fio` fornece apenas `data_do_fato_de`. A classe real existe. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:103-135`, `app/chamados/services/fio.py:2567`. |
-| 1 | Importação de `_competencias_exportadas` | O módulo falso fornece somente `montar_dna`. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:269-291`, `app/ponto/management/commands/gerar_celulas.py:135`. |
-| 1 | `SimpleNamespace.ativa` | O vínculo falso omite `ativa`, campo real requerido na consulta. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:342`, `app/escala/models.py:1013`, `app/escala/services/cadastro_tipo.py:316-318,340-346`. |
-
-### Reincidência documentada no x4
-
-Três testes identificáveis pelos nomes fornecidos no anexo: [nao verificado]
-
-- `test_post_grava_calendario_e_materializa` (`app/colaboradores/tests/test_vincular_folga_view.py:60`).
-- `test_vazio_volta_ao_padrao_do_template` (`app/colaboradores/tests/test_vincular_folga_view.py:72`).
-- `test_template_invalida_as_competencias_tocadas_sem_recalcular_no_commit` (`app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:324`).
-
-Os dois primeiros aparecem no grupo 1 do x4. O terceiro aparece no grupo 7, então por outro atributo ausente no dublê. A execução real integral anterior permanece [nao verificado], conforme o próprio x4.
-
-## 20/12 03:58 · sessao 4a6d7cd025f4 · COMPETENCIA-PAGA-UM-JUIZ · censo · origem=Code
-
-RESUMO: achado | proximo: fechar a matriz de consumidores do K10 e a ordem de travas antes do construtor | onde: app/folha/services/competencia_paga.py:37
-
-# COMPETENCIA-PAGA-UM-JUIZ — censo da migração sobre a k4
-
-A k4 já contém o cadastro, os escritores da marca e o juiz individual e em lote. A migração dos consumidores continua pendente. O marco `paga` ainda consulta Holerite, a guarda de célula ainda compõe K6 com Holerite e a cobrança ainda consulta a exportação. `app/folha/services/competencia_paga.py:23–69,101–144` · `app/ponto/services/fechamento.py:1913` · `app/folha/export.py:730–738` · `app/chamados/services/cobranca_folha.py:68`
-
-Dois achados da árvore atual alteram o mapa da f23:
-
-- A eleição da vigência já aceita o acervo completo, eliminando a segunda consulta que causava o contraexemplo da k3. `app/folha/models.py:244–266` · `app/folha/services/competencia_paga.py:55–64`
-- Os dois invalidadores do fechamento já excluem competências guardadas. A correção pedida pela f23 para a invalidação já tem expressão na porta escritora. `app/ponto/services/fechamento.py:2025–2031,2072–2081`
-
-Certificação executada da k4, identidade criptográfica da cópia e situação efetiva em produção **[nao verificado]**.
-
-## 1. Perguntas de lei
-
-**Zero perguntas de lei para a migração dos consumidores.**
-
-As autoridades escritas respondem:
-
-| Pergunta | Autoridade |
-|---|---|
-| A competência já foi paga? | K10, TXT vigente ou marca externa ativa por empresa, mês e ano. `app/folha/services/competencia_paga.py:37–69` |
-| Existe TXT vigente nosso? | K6, com exclusão do último TXT revogado. `app/folha/export.py:668–706` |
-| A célula está protegida pela lavra? | K9, incorporando pagamento e conservando a proteção individual do holerite. `app/docs/CORTES.md:482` · `app/docs/BACKLOG.md:2546` |
-| O gravado está protegido contra recálculo genérico? | Guarda monetária específica. A L-113 prevalece fora dela. `app/docs/LEIS.md:161` |
-| A ressuscitada em competência paga vai para quem? | Lista textual ao DP. Em aberta, o admin. `app/docs/CORTES.md:653` |
-| O BUG-PAR ganha uma condição adicional de pagamento externo? | O corte conserva sua condição de entrega pelo K6 e a F6. `app/docs/CORTES.md:627,636–637` |
-
-**Decisão de escopo proposta sobre a guarda.** O BACKLOG antigo manda retirar a seleção manual da 09. A lei monetária posterior preserva expressamente a `GUARDA_COMPETENCIA`, e a decisão de invalidação fornecida no x_2 também a preserva. Portanto, a migração retira da guarda o papel de responder pagamento. A proteção monetária da 09 continua governada pela declaração existente. Uma autoridade cadastral alternativa para selecionar competências monetariamente guardadas está **[nao verificado]**. `app/docs/BACKLOG.md:2546` · `app/docs/LEIS.md:161` · `app/docs/PROMPTS.md:2967` · `app/ponto/services/fechamento.py:39–53`
-
-## 2. Matriz fundamental
-
-Usarei estas situações para indicar o efeito em cada consumidor.
-
-| Caso | K10 | K6 | K9, sem holerite | Guarda monetária atual |
-|---|---:|---:|---:|---:|
-| A — até 08/2026, marca externa ativa, sem TXT | Sim | Não | Sim após migração | Não |
-| B — 09/2026, TXT vigente | Sim | Sim | Sim | Sim |
-| C — 10/2026, emp2/3/4 marcadas, sem TXT | Sim | Não | Sim após migração | Não |
-| D — aberta, sem TXT e sem marca | Não | Não | Não | Não |
-| E — somente holerite publicado da pessoa | Não | Não | Sim | Não | [nao verificado]
-| F — último TXT revogado, sem marca | Não | Não | Não | Não |
-
-`app/folha/services/competencia_paga.py:37–69` · `app/folha/export.py:700–738` · `app/ponto/services/fechamento.py:39–53,1932–1944` · `app/docs/CORTES.md:636`
-
-O caso C continua recalculável pela L-113. O número produzido pelo sistema para comparar com a folha externa é o DIFF antes/depois do recálculo. O valor efetivamente pago fora do sistema está **[nao verificado]**. `app/docs/PROMPTS.md:2967`
-
-## 3. Censo dos leitores
-
-### 3.1. Consumidores que migram para K10
-
-Nos consumidores abaixo, **A e C passam a ser reconhecidos como pagos**, B já era alcançado pelo TXT e D continua aberto, salvo as particularidades expressamente indicadas.
-
-| Sítio | Pergunta real | Efeito da migração |
-|---|---|---|
-| `app/ponto/services/fechamento.py:1892–1929` | A empresa já pagou a competência? | `marcos['paga']` passa ao K10. B ganha `paga=True` mesmo sem holerite. E perde o falso marco de pagamento. A e C ganham `paga=True`. O marco `exportada` conserva K6. |
-| `app/folha/management/commands/pre_fechamento.py:70–76` | Qual o marco anterior? | Mostra a nova classificação de pagamento. Rever o contador de violações, pois pagamento externo pode existir sem os marcos internos anteriores. `app/ponto/services/fechamento.py:1916–1917` |
-| `app/ponto/management/commands/materializar_turnos.py:27–47` | O backfill alcança competência já paga? | A e C passam a recusar o lote. B continua recusada. D passa. E, isoladamente, deixa de recusar pelo marco de pagamento. |
-| `app/chamados/services/cobranca_folha.py:39–72` | Este chamado ainda muda uma folha a pagar? | Chamados de A e C saem da cobrança. B permanece excluída. D permanece elegível, sujeitos aos demais filtros. |
-| `app/chamados/views_cobrar.py:84–142` | Quem entra na prévia e no envio em massa? | Os dois leem a mesma seleção acima. O contador `fora_da_folha_exportada` precisa representar honestamente também pagamento externo. |
-| `app/chamados/services/tarefa_do_dia.py:608–624,641–669` | A pergunta ainda deve compor a tarefa de competência aberta? | A e C passam a sair do recorte interno das ressuscitadas. Destino é a lista ao DP conforme o corte. `app/docs/CORTES.md:653` |
-| `app/chamados/services/vigia_fio.py:811–860` | Qual é o dono do problema pela competência do fato? | O balde que hoje reconhece apenas entrega deve reconhecer pagamento externo. |
-| `app/chamados/models.py:401–438` | Há pergunta viva de competência aberta que impede encerrar o chamado? | A e C deixam de participar desse veto específico. Pode liberar encerramento ou reaponte antes recusado, respeitados os demais gates. |
-| `app/chamados/services/fio.py:1028–1070` | Costurar no destino terminal mataria uma pergunta ainda devida internamente? | A e C deixam de ser julgadas como abertas nesse gate. Pode liberar costura antes recusada. |
-| `app/chamados/services/fio.py:1645–1655,1710–1736,1813–1822` | O ato cercado toca competência paga? | A e C passam a vetar a escrita cercada. Mantém a resposta indecidível para dia desconhecido. |
-| `app/chamados/services/fio.py:1397–1415` | Rechavear a pergunta alcança passado pago? | Veta A e C tanto pelo dia antigo quanto pelo novo. |
-| `app/chamados/management/commands/backfill_decisoes_pergunta.py:193–286,505,532` | O estoque de perguntas pode ser alterado? | A e C passam ao recorte retido. A classificação e o apply devem usar a mesma autoridade. |
-| `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:316–334,517–546` | Todo o grupo pode ser migrado? | Um membro em A ou C passa a vetar o grupo. |
-| `app/chamados/management/commands/dedup_perguntas_fato.py:103–135` | O grupo do acervo está autorizado a mudar? | Herda o veto do fio. A e C podem passar de aplicáveis a retidos. |
-| `app/chamados/reconciliador.py:915–951` | A pergunta deve receber o caminho interno de recuperação de fio aberto? | A e C saem desse alcance. Mantém os tratamentos próprios de tranca e ausência de dia. |
-| `app/chamados/services/fabrica_da_celula.py:225–238` | Limbo com motivo vai a pergunta interna ou Pauta DP? | A e C passam ao destino DP. A fábrica e seu vigia precisam ler a mesma composição. |
-| `app/chamados/services/disputa_emissao.py:1224–1234,2102–2165` | É legítimo emitir ou reabrir cobrança deste fato? | A e C passam a impedir os caminhos destinados a competência aberta. O ramo específico E4B `pela_guarda=True` conserva a guarda monetária. |
-| `app/ponto/services/he_pendente_lavrado.py:330–344` | Até qual competência anterior manter o retrato operacional de HE? | A e C, quando anteriores, saem do retrato que acompanha competência aberta. |
-| `app/ponto/services/gestao_he.py:475–519` | Quais competências devem aparecer na central de HE pendente? | A e C saem da fila operacional paga, observada a condição própria da atual. |
-| `app/ponto/services/ponta_pequena.py:43–59` · `app/ponto/portas/he.py:386–398` | Pode haver recusa automática da HE deste mês? | A e C passam a impedir a recusa automática. A decisão humana mantém sua autoridade. |
-| `app/ponto/services/esmeril_espelho.py:38–80` | Até onde retrocede a lista de pendências abertas? | A e C passam a constituir borda da busca. Preserva-se a inclusão expressa da competência atual quando solicitada. |
-| `app/escala/services/cadastro_realidade.py:612–666` | Folgas sem decisão ou retidas pertencem à lista operacional aberta? | A e C mudam de alcance. |
-| `app/escala/services/previsto_cego.py:119–140` | Quais janelas ainda comportam cobrança de previsto sem vínculo? | Exclui A e C; conserva a condição própria de tranca. |
-| `app/ponto/management/commands/marcar_abandono_provisorio.py:77–99` | Pode plantar dias adicionais automaticamente? | A e C passam a recusar os dias pagos. |
-| `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:83–101` | O beco de folga cabe ao DP ou à lista operacional? | A e C passam ao destino DP. A descrição da fonte deve distinguir marca e TXT. |
-
-### 3.2. K9 — pagamento mais proteção individual
-
-A mudança deve ocorrer na composição central de K9, alcançando a enumeração das competências candidatas. Uma tripla cuja única fonte é a marca externa atualmente sequer entra na enumeração de `_competencias_exportadas`. Trocar apenas o booleano deixa esse furo. `app/folha/export.py:709–738` · `app/ponto/management/commands/gerar_celulas.py:161–188`
-
-| Consumidor | Efeito em A e C |
-|---|---|
-| `app/ponto/management/commands/gerar_celulas.py:135–214` | Enumera a marca, aplica K9 e informa a origem da lavra. |
-| `app/ponto/portas/celula.py:251–257,706–730,1035–1058,1349–1354` | Regeneração, edição, permuta e reversão passam a reconhecer pagamento externo. Sem motivo de abertura da lavra, a escrita fica barrada. |
-| `app/ponto/portas/celula.py:453–480,771` | A mensagem e a trilha passam a identificar a autoridade que barrou a célula. |
-| `app/ponto/services/cartorio.py:1296–1310,1476,1620,2496` | Passa a reconhecer o veto de lavra por marca externa, inclusive na decisão de publicar precedência. |
-| `app/escala/folgas.py:318–353` | Lançamento de folga passa a perceber a lavra por pagamento externo. |
-| `app/colaboradores/management/commands/corrigir_escala_retroativa.py:60–84` | Novo recorte protegido nos atos retroativos. |
-| `app/escala/services/vigencia_impossivel.py:26–53` | Os vínculos em competência lavrada passam a incluir os protegidos pela marca. |
-| `app/ponto/management/commands/tripwire_celulas.py:320–321` | O balde de janelas lavradas ganha as marcas externas. |
-| `app/ponto/management/commands/aplicar_col900.py:59–64` | A seleção avulsa respeita o mesmo K9. |
-| `app/chamados/management/commands/auditar_invariantes_chamados.py:137–156,375–426,897–955,1409–1528,1558–1579` | Atualiza os pisos e diagnósticos dependentes das janelas lavradas. |
-
-B conserva a proteção e D continua editável pelas regras ordinárias. E conserva a proteção exclusiva do titular do holerite. A abertura motivada da lavra continua possível pela porta. `app/docs/CORTES.md:482` · `app/ponto/portas/celula.py:239–257`
-
-### 3.3. Consumidores com duas perguntas
-
-Nestes sítios, uma substituição global de K6 por K10 produziria alteração indevida de comportamento.
-
-| Sítio | Decisão |
-|---|---|
-| `app/ponto/services/fechamento.py:747–761,1389–1417` | O pagamento serve à classificação e à comunicação ao DP. A existência de exportação governa os ramos atuais de persistência e trilha de exportada. Chamar A ou C de exportada nesse trecho alteraria o caminho de `save()`/`update()`. |
-| `app/ponto/services/autorizacao_he_periodo.py:113–118,286–302` | Pago define a necessidade de comunicação ao DP. Exportada identifica o TXT efetivo. A autorização humana e o recálculo continuam permitidos pela regra do ato. |
-| `app/ponto/views.py:770–784` · `app/templates/ponto/gestao_he_periodo_previa.html:31` | O rótulo da decisão de HE precisa dizer qual fato ocorreu. Marca externa não autoriza a frase de que houve exportação. |
-| `app/chamados/services/passivo_validado.py:133–144,431–455,498–507,522–573` | A classificação do passado pago deve reconhecer a marca. O caminho REGEN de exportada e sua comparação do gravado continuam dependentes da proteção monetária e da entrega efetiva. Para C, a saída é recálculo e DIFF ao DP. `app/docs/PROMPTS.md:2967` |
-| `app/chamados/management/commands/materializar_passivo_validado.py:269–287` | O relatório segue a mesma distinção. A geração de parcial de TXT exige universo de exportação efetiva. |
-| `app/chamados/management/commands/backfill_fio_morto_e4b.py:249–275,387–440,506–518,554–586` | A lista diagnóstica de pagamento deve reconhecer o cadastro. O apply já tem contrato específico pela guarda monetária. |
-| `app/chamados/services/foto_e4b.py:155–177,240–256` | A foto de feitos pode carregar o fato pagamento. A cerca com guarda explícita conserva a política própria do apply. |
-| `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:99–141` | K6 fornece a condição da comparação de pago com devido na exportada. Para pagamento externo, precisa usar a saída por DIFF já cortada, sem fabricar o valor pago. |
-| `app/ponto/services/cartorio.py:1409–1414,1490,1660` · `app/chamados/services/disputa_emissao.py:1224–1234` | Os vetos que conservam a ata e suprimem cobranças do passado precisam manter a política coerente entre cartório e emissão. A conservação monetária permanece pela guarda. |
-
-### 3.4. Leitores que ficam no K6
-
-A pergunta destes sítios depende da existência, identidade, conteúdo ou condição específica da entrega.
-
-| Sítio | Pergunta real |
-|---|---|
-| `app/folha/services/competencia_paga.py:55–69` | A metade TXT do próprio K10. |
-| `app/folha/views.py:381–390` | Existe arquivo entregue para exibir a informação de exportação? |
-| `app/folha/export.py:743–783` | Qual TXT deve ser comparado ao gravado? |
-| `app/folha/export.py:1119–1142` | Quais matrículas efetivamente constam do TXT, para a política de retenção de HE? |
-| `app/folha/services/vigia_txt.py:207–259` | O arquivo vigente bate, diverge ou está incomparável? |
-| `app/folha/views.py:487–489,555–572,592–596,887–892` | Recentes, histórico, consulta e download de arquivo existente. |
-| `app/folha/models.py:174–226,244–266` | Invalidação, existência histórica e eleição da versão vigente. |
-| `app/folha/haiku_export.py:65–75,91–100,156–160` | Identidade, comparação e conteúdo dos arquivos. |
-| `app/folha/management/commands/regerar_txt_dominio.py:70–129` | Arquivo anterior, comparação, registro da versão nova e invalidação da antiga. |
-| `app/folha/services/ranking_he.py:77–90` | O carimbo do número vem de uma entrega efetiva? |
-| `app/folha/porta_export.py:403–407,441–485` | A comparação de DiaPago possui competência efetivamente entregue? |
-| `app/escala/folgas.py:720–749,834–860` | Qual TXT fundamenta a prévia e a comunicação ao DP? O ramo sem TXT já trabalha com antes/depois. |
-| `app/ponto/services/fechamento.py:1645–1663,1754–1763` | Caminho específico de gravação e trilha ligado à exportação. |
-| `app/ponto/management/commands/lavrar_dias_pagos.py:86–106` | A empresa possui entrega para o retrato de exportada? |
-| `app/ponto/management/commands/lavrar_status_competencia.py:35–60` | Informação de entrega no relatório. O ato já ocorre em qualquer competência. |
-| `app/chamados/management/commands/medir_passivo_slot_celula.py:122–170` | Comparação de arquivo, hash e proteção efetiva. |
-| `app/chamados/services/materializacao.py:856–928` · `app/chamados/services/validacao.py:220–229,371,434` · `app/chamados/management/commands/bug_par_103.py:42–122` | Guarda expressa do BUG-PAR, pelo dia do fato. `app/docs/CORTES.md:627,637` |
-| `app/chamados/models.py:5424–5458` | Veto de estoque por entrega, com conferência da trava da Empresa. O corte específico cita entrega e compartilha o derivador do BUG-PAR. |
-| `app/ponto/services/par_relampago_na_lista.py:191–202,247,323–339` · `app/ponto/management/commands/lavrar_estoque_par_relampago.py:62–96` | Entrega efetiva na política específica da revisão/restauração do par. |
-| `app/ponto/services/veredito_celula.py:249–267` | Entrega na porta de resolver horário. O contrato FURO4 de Resolver também nomeia K6. `app/docs/BACKLOG.md:2183` |
-| `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:30–63` | O selo pode atualizar o retrato de HE antes da entrega? Faz a consulta sob trava da Empresa. |
-
-### 3.5. Guarda monetária — autoridade própria
-
-A migração precisa conservar a proteção da 09 e a possibilidade de cálculo da 10 externa. A resposta K10 não permite deduzir, isoladamente, que o gravado deva permanecer congelado. `app/docs/LEIS.md:161` · `app/docs/PROMPTS.md:2967`
-
-| Leitor | Pergunta |
-|---|---|
-| `app/ponto/services/fechamento.py:39–67,572,773–795,1106–1130,1585–1614` | Seleção monetária, recusa de escrita, devolução do gravado e trilha. |
-| `app/ponto/services/fechamento.py:1932–1944,1996–2013` | Quais empresas e dias estão dentro da guarda efetiva? |
-| `app/ponto/services/fechamento.py:2022–2031,2072–2081` | Pode invalidar o carimbo da projeção? |
-| `app/ponto/services/fechamento.py:1740–1741` | A restauração alcança a linha da guarda? |
-| `app/ponto/services/fechamento.py:2301–2318` | Pode lavrar efeito mensal no ato E4B? A guarda dessa porta deve ser conciliada com o contrato específico do apply. |
-| `app/ponto/portas/he.py:151–167` | Precisa tomar a trava da Empresa antes do colaborador para possível recálculo protegido? |
-| `app/ponto/services/dia_pago.py:481–493` | Pode regravar o retrato de exportada? |
-| `app/folha/export.py:392,829,909,1190–1194` | Qual composição histórica do feriado vale para o TXT guardado? |
-| `app/ponto/management/commands/recalcular_fechamento.py:99–108,135–138` | Relatório de proteção monetária e condição de saída. |
-| `app/ponto/management/commands/aplicar_09_corte_b.py:184–192,214,244,288` · `app/ponto/management/commands/celula_veredito_velho.py:60–68` · `app/ponto/management/commands/diff_reclassificar_partido.py:69–80,236–250` · `app/ponto/management/commands/diff_calculador.py:100` | Seleção do regime de ensaio e apply protegido. |
-| `app/chamados/services/vigia_fio.py:577–581` · `app/chamados/management/commands/backfill_fio_morto_e4b.py:395–402` | Recorte monetariamente guardado dos instrumentos E4B. |
-
-O recálculo genérico de A e C permanece liberado. O de B permanece protegido. A certificação precisa cobrir todas as escritas, inclusive carimbos. `app/ponto/services/fechamento.py:789–795,1106–1130,2025–2031,2072–2081`
-
-### 3.6. Outras perguntas que ficam
-
-| Leitor | Pergunta própria |
-|---|---|
-| `app/ponto/janelas.py:87–104` | F6. Mensal aprovado/exportado que exige reabertura antes de ajuste. |
-| `app/ponto/registro_batida.py:204–209` · `app/ponto/services/flip_batida.py:43` · `app/chamados/services/materializacao.py:928` · `app/escala/management/commands/lavrar_foto_folgas.py:92–95` | Consumidores da F6. |
-| `app/ponto/services/fechamento.py:1847–1854,1908–1912` · `app/chamados/juizes.py:1088,1136,2243–2261` | Tranca e aprovação são fatos distintos do pagamento. |
-| `app/folha/services/rescisao.py:71–79` | Último fechamento com saldo gravado e aprovado/exportado. |
-| `app/templates/ponto/_fech_linha.html:57` · `app/templates/ponto/partials/painel_fechamento.html:10–11,80–107` | Estado do ato de aprovação e botões correspondentes. |
-| `app/holerite/matriz.py:24–36,80–104,138–184,503–511` | Calendário e presença dos documentos/do lote, por competência de holerite. `app/docs/CORTES.md:443` |
-| `app/holerite/views.py:1218–1236,1276–1296,1508–1553` · `app/api/views.py:1162–1196,1226–1277` | Documento disponível, visualização, entrega 
-
-[truncado em 20000 de 48219 caracteres]
-
-_5428 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5430 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
