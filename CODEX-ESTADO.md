@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:45** · publicado em **20/12/2026 02:45** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:47** · publicado em **20/12/2026 02:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:47 · sessao cb287f74696d · - · - · origem=Ronald (tmux)
+
+| ID | Decisão | Prova | Próximo passo |
+|---|---|---|---|
+| O169-ATA-VAZIA-FOLGA | Saída simples, sem aval de lei | `cluster_espurio.py:23-32` já consulta o juiz antes dos insumos. `chamados/juizes.py:511-517` reconhece folga com ata vazia. | Acrescentar o caso ao teste existente quando houver marco no arquivo. |
+| O169-LIMIAR-15-DUPLO | Saída simples para a constante. Medir primeiro para unificar a assinatura. | `escala/orfa_classe.py:14-24`, `ponto/services/cluster_espurio.py:33-38`. | Reusar `JANELA_CLUSTER_MIN`. Comparar os universos antes de unificar os predicados. |
+
+**ATA-VAZIA-FOLGA.** Testes atuais cobrem ata vazia com `trabalha=True` e folga com ata preenchida, respectivamente em `app/ponto/tests/test_o169_cluster_nao_fecha_por_idade.py:64-71,85-89,107-111`. O caso específico que mataria a alteração da ordem dos insumos permanece pendente. Medir colabs e dias pelo retorno `a_fechar` de `pendencias` (`app/ponto/services/cluster_espurio.py:155-175`), restritos a chamados vivos com célula `trabalha=False`, `ata={}`. Volume e impacto exportado [nao verificado]. A origem já resolve o comportamento.
+
+**LIMIAR-15-DUPLO.** A classificação por ocorrência exclui miolos e utiliza instantes completos (`app/escala/orfa_classe.py:78-104`). O chamado utiliza HH:MM e exige lâmpada apagada (`app/ponto/services/cluster_espurio.py:33-38`). Medir diferenças por `razao_da_sobra`, `_leitura_da_celula` e `pendencias`, especialmente segundos na fronteira dos 15 minutos, miolos e virada do dia. Volume [nao verificado]. Aviso ou validação cadastral não resolve a duplicidade. Reuso da constante preservando comportamento dispensa aval de lei; mudança de universo exige aval.
+
+**Obras em voo.** C20-O169 pousada (`app/docs/BACKLOG.md:2113`). RAZAO-DA-SOBRA pousada (`app/docs/RELATO.md:4669,4672`). Nenhuma delas consta da ordem viva atual (`app/docs/BACKLOG.md:9`). Outras intervenções simultâneas nesses arquivos [nao verificado].
 
 ## 20/12 02:45 · sessao d883df70724c · BO-ROTULO-FILA-DO-VERIF-RF2 · censo · origem=Code
 
@@ -2088,45 +2101,4 @@ def parar(*_):
 
 [truncado em 20000 de 29095 caracteres]
 
-## 20/12 01:34 · sessao 5e87eba556d3 · - · - · origem=Ronald (tmux)
-
-**CDV-D3-SAVE-INTEGRAL permanece aberto.** A porta grava a instância inteira após verificar apenas a situação gravada, inclusive na reativação. O desligamento já usa escrita restrita. Dano ocorrido e quantidade de pessoas efetivamente atingidas [nao verificado]. `app/colaboradores/services/colaborador.py:84-91,152-161,184-201`, `app/colaboradores/services/desligamento.py:201,230`.
-
-### Outros escritores no cadastro
-
-Cada escrita abaixo pode coincidir com a janela entre a carga da instância e a gravação integral.
-
-| Escritor | Campos | Evidência |
-|---|---|---|
-| Passe livre | `isento_ponto` | `app/colaboradores/views.py:184` |
-| Vincular/desvincular pelo painel | `posto` | `app/colaboradores/views.py:710,737` |
-| Onboarding individual e coletivo | `onboarding_pendente` | `app/colaboradores/views.py:1670,1692` |
-| Credenciais administrativas | `deve_trocar_senha`, `perfil`, `foto`, `onboarding_completo`, `fcm_token` | `app/core/credenciais.py:57,73,135,165-166` |
-| Login e dashboard | `plataforma_principal`, `atualizado_em` | `app/core/views.py:65-66,167-168` |
-| Troca de senha web | `deve_trocar_senha` | `app/core/views.py:298` |
-| Onboarding web | Flags, foto, permissões, aceite dos termos, telefone/email e confirmações | `app/core/views.py:484,1051,1067-1080,1096-1097,1116-1126` |
-| Aplicativo | `fcm_token`, `plataforma_principal`, `atualizado_em`, `deve_trocar_senha` | `app/api/views.py:2399,2417,2718-2719,2729-2730,2899`; `app/api/views_core.py:997,1053-1054,1064-1065,1234` |
-| Sinais de batida/aparelho | `onboarding_completo` | `app/colaboradores/signals.py:86-102,105-119` |
-| Cadastro de férias | `data_admissao` | `app/ferias/views.py:151-161` |
-| Negativa de notificação | `notificacao_negada_em` | `app/ponto/views.py:1963-1964` |
-| Lançamento INSS | `situacao` | `app/ponto/views.py:2548-2568` |
-| Reversor INSS agendado | `situacao` | `app/ponto/management/commands/reverter_situacao_afastado.py:73`; `app/config/crons.py:489` |
-| Desligamento agendado/efetivo | `data_demissao`, `motivo_desligamento`, `situacao` | `app/colaboradores/services/desligamento.py:201,230`; `app/config/crons.py:481` |
-| Limpeza FCM | `fcm_token`, `fcm_removido_em`, `fcm_removido_motivo` | `app/colaboradores/fcm.py:61-62` |
-| Importação Nexti | `telefone`, `email_pessoal` | `app/colaboradores/management/commands/importar_telefones_nexti.py:91-113` |
-| Backfill de plataforma | `plataforma_principal` | `app/colaboradores/management/commands/backfill_plataforma_fossil.py:73` |
-| Normalização identificadores | `cpf` | `app/colaboradores/management/commands/normalizar_identificadores.py:109` |
-
-A escrita de `codigo_dominio` e `matricula_nexti` em `views.py:1331` pertence à admissão recém-criada. A edição de colaborador existente grava esses campos em `app/colaboradores/views.py:1452-1461`. O par relevante é essa edição com vincular, transferir ou reativar. `app/colaboradores/views.py:350,377,1496,1517`; `app/colaboradores/services/desligamento.py:327`.
-
-### Rastros disponíveis
-
-- Histórico de vínculo registra atos e alguns destinos de posto. As vinculações sem mudança textual são omitidas. `app/colaboradores/services/historico_vinculo.py:7-27`.
-- Auditoria guarda `isento_ponto`, mudança de perfil, reversão da situação e backfill de plataforma com antes/depois declarados. `app/colaboradores/views.py:191-194`, `app/core/credenciais.py:141-146`, `app/ponto/management/commands/reverter_situacao_afastado.py:77-80`, `app/colaboradores/management/commands/backfill_plataforma_fossil.py:75-79`.
-- Há um defeito adicional no rastro da plataforma da API. O valor anterior é lido depois de `gravar` modificar a instância. `app/api/views.py:2729,2749-2751`, `app/api/views_core.py:1064,1084-1086`, `app/colaboradores/services/colaborador.py:134-136`.
-- O lançamento INSS cria ou reabre uma ausência e grava `situacao` no mesmo atomic. A auditoria da ausência não identifica inequivocamente esse escritor cadastral. `app/ponto/views.py:2548-2568`, `app/ponto/services/ausencia.py:576-577,732-740,1180-1183`.
-- O access log registra ator, rota, status e duração, com retenção configurada de sete dias. `app/core/middleware.py:111-162`, `app/gunicorn.conf.py:48-49`, `app/gunicorn.core.conf.py:40-41`, `app/core/management/commands/rotacionar_access_log.py:31-32,67-83`.
-
-É possível sondar proximidade entre atos registrados e retornos declarados de valor A→B→A em campos com trilhas suficientes. A janela efetiva de concorrência e a reversão silenciosa de `codigo_dominio` continuam retrospectivamente indeterminadas. `app/colaboradores/models.py:311-314,380-381`, `app/colaboradores/views.py:1451-1464`.
-
-_5361 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5362 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

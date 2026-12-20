@@ -1,3 +1,4 @@
+AVISO: CLEAR devido desde 02:45
 PAREI: censo-FOLGA-TRABALHADA-RESOLVE | RESPONDIDA por censo fechado (00:10) -- brief da ft5 aceito pelo portao e construtor entregue
 
 ESPERANDO: /home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/recorte_pr1/lanca.sh | pid=1718174 | arquivo=/home/ronald/saas-hasner/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/recorte_pr1/r.rc
@@ -930,6 +931,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 02:45 PUXADA RAIZ-DA-DISPUTA-REAGE-A-REGEN: a trava dela (pouso da ACORDA fatia 2) saiu em 4f68724a8
 - 02:45 DESPACHO RAIZ-DA-DISPUTA-REAGE-A-REGEN: entrada -> Codex leitura
 - 02:45 DESPACHO SOBRAS-O169-E4C-F5: entrada das linhas 2114, 2116, 2482, 2485, 2486, 2509 e 3471 do BACKLOG -> Codex leitura
+- 02:46 colhido VINCULO-DE-HOJE-FORA-DO-CENSO red_lt2_main/r.rc (02:45 rc=0): o RED da lt2 fica vermelho na main, como esperado
+- 02:46 colhido VINCULO-DE-HOJE-FORA-DO-CENSO pouso_j3b/r.rc (02:45 rc=0): j3 (fd1 + lt2) NO AR em ada59e0ab, deploy ok, rotas 200 pela prova do deploy, 0 erro nos logs das duas cascas
+- 02:46 colhido BO-ROTULO-FILA-DO-VERIF-RF2 DOSSIE/r.rc (02:45 rc=0): item 5 com 0 pergunta de lei, resolvido e fechado tambem mostram a espera; item 4 so falta alcance; o movimento do GLPI fica fora (pergunta propria)
+- 02:46 PUXADA BO-ROTULO-FILA-DO-VERIF-RF2 -> vaga 1: item 5, status_display da API le a espera do titular; construtor_i5 -> Codex construtor (wt-codex-bo-rotulo-fila-do-verif-rf2-024700)
+- 02:47 DESPACHO BO-ROTULO-FILA-DO-VERIF-RF2: colabs do item 4, chamados GLPI e dia do fato do item 5 -> Codex sonda (medida_i4)
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
