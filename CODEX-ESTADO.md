@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 05:46** · publicado em **20/12/2026 05:46** (UTC-3)
+> Ultima resposta processada: **20/12/2026 05:49** · publicado em **20/12/2026 05:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 05:49 · sessao f70ba9e97b1a · - · - · origem=Ronald (tmux)
+
+- `batidas_apuraveis(None)` fornece o universo por queryset, excluindo retratadas e incluindo pendentes de DP. `app/ponto/turnos.py:2992-3024`.
+- `CargaDaJanela([c], ini, fim, dias_anteriores=1)` permite chamar `carga.dia_das_batidas(c, ate=agora)` e obter o histórico apurável por `carga._batidas_lidas[agora].get(c.pk, [])`. O mapa preserva órfãs por PK e recorta a apresentação. `app/ponto/turnos.py:3105-3113,3140-3236,3295-3383`.
+- `janela_com_pad(ini,fim)` amplia dois dias à esquerda e um à direita. `_data_do_turno` situa a entrada ou saída órfã no dia civil ou na véspera. Assim, a consulta de colaboradores candidatos pode selecionar as batidas nesse envelope, usando limites aware e superior exclusivo. O julgamento ainda recebe o histórico inteiro. `app/ponto/turnos.py:255-332,1848-1861,3140-3236`.
+- `grade_espelho_janela(c, batidas, ini, fim, agora=agora, carga=carga)` monta a grade real. A chamada do calendário alimenta as batidas dos seus turnos, deduplicadas por PK. Equivalência entre a grade de período e a consulta isolada em `grade_dia` [nao verificado]. `app/escala/utils.py:2484-2502`, `app/colaboradores/services/calendario.py:443-447`, `app/ponto/services/simular_dia.py:5-8`.
+- `carga.vinculo(c,d)` ou `vinculo_do_dia_carregado(c.pk,d)` fornece o vínculo válido, cujo posto identifica a empresa daquele vínculo. `app/ponto/turnos.py:3385-3390`, `app/escala/alimentacao.py:240-344`, `app/escala/models.py:1008-1009`, `app/colaboradores/models.py:219-221`.
+- A ordenação real é `(timestamp, pk)` por colaborador. Os tipos são `E` e `S`. Para julgamento contrafactual, copiar todo o histórico, alterar somente o tipo das PKs escolhidas e alimentar `_carregar_dias_das_batidas([cid], ini, fim, batidas_exibicao=copias)`. A cópia rasa já é usada pelo pareador. `app/ponto/turnos.py:1947-1952,3140-3236`, `app/ponto/models.py:12-16,29`.
+- As inversões intocáveis são identificadas pela constante `ORIGENS_INTOCAVEIS` e pela aprovação; o escritor também veda retratadas e competência fechada. `app/ponto/services/veredito_celula.py:20,420`, `app/ponto/services/flip_batida.py:29-54`.
+
+## 20/12 05:48 · sessao ea7ec8a7d2dc · - · - · origem=Ronald (tmux)
+
+- `grade_espelho_janela(c, batidas, ini, fim, agora=agora, carga=carga)` consulta a mesma autoridade usada por `grade_dia`. A ordem de `grade['dias']` é `fim - timedelta(days=i)`. A classificação requerida é `tipo_dia == 'folga'`. `app/ponto/services/simular_dia.py:5-8`, `app/escala/utils.py:1007-1025,1944-1999,2484-2503`.
+- `contexto_calendario` aceita janela customizada de até 366 dias e retorna `dias`, contendo `data` e `resolver_dia_oferecido`. A própria função chama o juiz. `None` significa oferta desconhecida. `app/colaboradores/services/calendario.py:96-104,334-345,840-884,897-901,929-936`.
+- `datas_com_decisao_humana(queryset_celulas)` identifica decisões administrativas. Para toda lavra, consulte também `CelulaDia.veredito`, distinguindo as vias `admin` e `cartorio`. `app/ponto/catalogo/vereditos.py:3,16-17`, `app/escala/models.py:1929-1932`.
+- `ORIGENS_INTOCAVEIS`, `aprovada_por_id` e `retratada_em` identificam restrições às inversões. `app/ponto/services/veredito_celula.py:20,417-421`, `app/ponto/services/flip_batida.py:34-35`.
+- A identidade do chamado #35892 pode ser investigada por `ChamadoColaborador` e `dia_do_fato(chamado, fortes=True)`. O dado fornecido não identifica explicitamente o modelo desse número. `[nao verificado]`. `app/chamados/models.py:52-66`, `app/chamados/juizes.py:90-132`, `app/docs/BACKLOG.md:1159`.
+- A grade repareia consultando banco ou carga. Trocar simplesmente o argumento `batidas` não garante uma simulação integral da geometria. `app/escala/utils.py:1584-1587,2027-2049`.
+- O calendário possui capturas internas de exceções. Um coletor de classes via `logging` sem emitir mensagens ou rastros, acompanhado de `engolidos()`, permite identificar essas falhas. `app/colaboradores/services/calendario.py:522-524,539-541,615-617`, `app/core/observ.py:60-82`.
 
 ## 20/12 05:46 · sessao 33e30a6d8911 · FILA-LIVRE · leitura · origem=Code
 
@@ -1569,169 +1589,4 @@ A idade normal de um pedido dependeria da próxima rodada, da fila anterior e do
 
 [truncado em 20000 de 41670 caracteres]
 
-## 20/12 05:28 · sessao 23723576b517 · BO-ROTULO-FILA-DO-VERIF-RF2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO e Opus verificar | onde: app/api/views.py:1156
-
-## Decisões
-
-| Decisão | Entrega | Referência |
-|---|---|---|
-| D1 | A correção recebe as perguntas recém-carregadas do fio. O rótulo conserva a reutilização das instâncias da consulta do app. | `app/api/views.py:1094,1121,1156` |
-| D2 | Preservados os juízes existentes, sem cópia de memo, comparação de respostas ou recarga adicional. | `app/api/views.py:1094,1156` |
-| D3 | Comentário ajustado para descrever o universo e as instâncias efetivamente usados pelo rótulo. | `app/api/views.py:1119-1120` |
-| D4 | R10 conta os julgamentos frios até a produção do rótulo. A igualdade de consultas entre uma e cinco perguntas foi preservada como asserção. | `app/api/tests/test_rotulo_da_espera_no_app.py:201-233` |
-| D5 | Diff restrito aos dois arquivos autorizados, conforme `git status --short`. | `app/api/views.py:1156`, `app/api/tests/test_rotulo_da_espera_no_app.py:201` |
-
-## RED-CERTO
-
-- **T1:** executa `reabrir_por_colab` entre as duas cargas, confirma a limpeza da resposta e o incremento do contador. Na i5, a instância antiga permite indevidamente a correção, fazendo falhar `assertFalse`. `app/api/tests/test_rotulo_da_espera_no_app.py:235-254`, `app/chamados/models.py:2700-2706`.
-- **T2:** titular com `is_staff=True` recebe «Falta a sua resposta» pelo GET real. M1 retira essa espera e deve derrubar a asserção final. `app/api/tests/test_rotulo_da_espera_no_app.py:256-263`.
-
-Ambos usam o relógio congelado e o GET real. `app/api/tests/test_rotulo_da_espera_no_app.py:27,72-75`.
-
-### Julgamentos frios no cenário do R10
-
-Contagem esperada pela leitura do código, com todas as perguntas da fixture vivas e pendentes.
-
-| Versão | Uma pergunta | Cinco perguntas |
-|---|---:|---:|
-| Base `921eb6f47` | 2 | 6 |
-| i5 | 1 | 5 |
-| i6 | 2 | 6 |
-
-A consulta julga todas as perguntas. Na base e na i6, a porta de correção acrescenta um julgamento frio pelo curto-circuito de `fio_vivo`. O rótulo da i6 acrescenta zero. `app/chamados/services/pergunta_no_app.py:66`, `app/chamados/juizes.py:968,1720`, `app/api/views.py:1121,1156`.
-
-A nova asserção observa os julgamentos antes da entrada em `rotulo_para_pessoa`, quando a espera já foi avaliada e a correção ainda será consultada. Assim, M7 deve falhar mesmo quando a contagem do GET inteiro coincide com a da cura. `app/api/tests/test_rotulo_da_espera_no_app.py:205-218`.
-
-Contagens em execução e igualdade efetiva de consultas nesta volta [nao verificado].
-
-## Comando para o Code
-
-A partir de `app/`, executar R1–R10, T1 e T2.
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
-  api.tests.test_rotulo_da_espera_no_app.RotuloDaEsperaNoAppTest \
-  --settings=config.settings.ci --noinput
-```
-
-## Mutantes
-
-M1–M5 continuam aplicáveis quanto ao comportamento descrito no laudo. A aplicabilidade literal dos patches originais da i5 está [nao verificado], pois o anexo contém seus efeitos, sem os diffs. Reconstruí os cinco abaixo. Todos os sete patches passaram individualmente por `git apply --check --recount --unidiff-zero`.
-
-### M1 — Retirar a espera
-
-Queda esperada em R1 e T2. `app/api/tests/test_rotulo_da_espera_no_app.py:100-106,263`.
-
-```diff
-diff --git a/app/api/views.py b/app/api/views.py
---- a/app/api/views.py
-+++ b/app/api/views.py
-@@ -1121,1 +1121,1 @@
--            'status_display': rotulo_para_pessoa(c.status_local, aguarda_o_colaborador(perguntas_cartao))[0],
-+            'status_display': rotulo_para_pessoa(c.status_local)[0],
-```
-
-### M2 — Usar o universo do payload
-
-Queda esperada em R9 pela inclusão da pergunta da disputa não eleita. `app/api/tests/test_rotulo_da_espera_no_app.py:176-185`.
-
-```diff
-diff --git a/app/api/views.py b/app/api/views.py
---- a/app/api/views.py
-+++ b/app/api/views.py
-@@ -1121,1 +1121,1 @@
--            'status_display': rotulo_para_pessoa(c.status_local, aguarda_o_colaborador(perguntas_cartao))[0],
-+            'status_display': rotulo_para_pessoa(c.status_local, aguarda_o_colaborador(perguntas))[0],
-```
-
-### M3 — Restringir a espera a dois estados
-
-Queda esperada em R2. `app/api/tests/test_rotulo_da_espera_no_app.py:108-115`.
-
-```diff
-diff --git a/app/api/views.py b/app/api/views.py
---- a/app/api/views.py
-+++ b/app/api/views.py
-@@ -1121,1 +1121,1 @@
--            'status_display': rotulo_para_pessoa(c.status_local, aguarda_o_colaborador(perguntas_cartao))[0],
-+            'status_display': rotulo_para_pessoa(c.status_local, c.status_local in ('aberto', 'em_analise') and aguarda_o_colaborador(perguntas_cartao))[0],
-```
-
-### M4 — Excluir perguntas ausentes da consulta
-
-Queda esperada em R6, pela ausência do julgamento C6 da pergunta morta. `app/api/tests/test_rotulo_da_espera_no_app.py:141-154`.
-
-```diff
-diff --git a/app/api/views.py b/app/api/views.py
---- a/app/api/views.py
-+++ b/app/api/views.py
-@@ -1094,1 +1094,1 @@
--        perguntas_cartao = [perguntas_julgadas.get(p.pk, p) for p in perguntas_do_fio.get(c.pk, ())]
-+        perguntas_cartao = [perguntas_julgadas[p.pk] for p in perguntas_do_fio.get(c.pk, ()) if p.pk in perguntas_julgadas]
-```
-
-### M5 — Retirar a reutilização das instâncias
-
-Queda esperada na nova asserção de R10. `app/api/tests/test_rotulo_da_espera_no_app.py:217-218`.
-
-```diff
-diff --git a/app/api/views.py b/app/api/views.py
---- a/app/api/views.py
-+++ b/app/api/views.py
-@@ -1094,1 +1094,1 @@
--        perguntas_cartao = [perguntas_julgadas.get(p.pk, p) for p in perguntas_do_fio.get(c.pk, ())]
-+        perguntas_cartao = perguntas_do_fio.get(c.pk, ())
-```
-
-### M6 — Correção volta a receber as instâncias da consulta
-
-Queda esperada em T1, pelo booleano indevidamente verdadeiro. `app/api/tests/test_rotulo_da_espera_no_app.py:254`.
-
-```diff
-diff --git a/app/api/views.py b/app/api/views.py
---- a/app/api/views.py
-+++ b/app/api/views.py
-@@ -1156,1 +1156,1 @@
--            'pode_solicitar_correcao': pode_solicitar_correcao(disputa, perguntas_do_fio.get(c.pk, ())),
-+            'pode_solicitar_correcao': pode_solicitar_correcao(disputa, perguntas_cartao),
-```
-
-### M7 — Rótulo usa somente as instâncias do fio
-
-Queda esperada na nova asserção do R10, pelo julgamento frio adicional antes do rótulo. `app/api/tests/test_rotulo_da_espera_no_app.py:217-218`.
-
-```diff
-diff --git a/app/api/views.py b/app/api/views.py
---- a/app/api/views.py
-+++ b/app/api/views.py
-@@ -1121,1 +1121,1 @@
--            'status_display': rotulo_para_pessoa(c.status_local, aguarda_o_colaborador(perguntas_cartao))[0],
-+            'status_display': rotulo_para_pessoa(c.status_local, aguarda_o_colaborador(perguntas_do_fio.get(c.pk, ())))[0],
-```
-
-Mortes efetivas dos mutantes e motivos observados em execução [nao verificado].
-
-## Prova entregue
-
-- `python3 -m py_compile` passou nos dois arquivos modificados, com `PYTHONDONTWRITEBYTECODE=1` e cache temporário removido ao término. [nao verificado]
-- `git diff --check` passou. [nao verificado]
-- `git status --short` confirmou somente `app/api/views.py` e `app/api/tests/test_rotulo_da_espera_no_app.py` modificados.
-
-**LEI-AKITA** — origem `app/api/views.py:1156`, testemunha `app/chamados/services/fio.py:255-257`, RED `app/api/tests/test_rotulo_da_espera_no_app.py:235-254`, juízes novos zero, padrão Single Source of Truth.
-
-Suite, RED executado, mutantes mortos e homologação final [nao verificado], conforme o rito reservado ao Code e ao Opus verificador. [nao verificado]
-
-## 20/12 05:25 · sessao 9d95e786f36e · - · - · origem=Ronald (tmux)
-
-Leitura concluída sem escrita. Os resultados individualizados e referências foram enviados ao agente principal, incluindo:
-
-- O261-F5C (1) curado na tarefa do dia pelo LU-02, (2) pendente de definição de destino, (3) relógio ainda interno, (5) escritores migrados parcialmente e tabelas duplicadas, (6) fila já lavrada com apresentação ainda incompleta, (7) divergência entre painel e fila ainda presente.
-- LENVIVOS (2) selo verifica chamado vivo e contagem, (3) falta alarme, (4) omissão histórica não verificada, (5) colaboradores sem batidas continuam excluídos.
-- ORFAS (1) seletor incompleto, (2) autoria fora do savepoint, (3) risco concorrente condicional com produtor efetivo não verificado.
-- PREVISTO (1–3) possibilidades remanescentes com alcance real por medir, (4) implementação protegida e teste de UPDATE ausente, (5) sonda existente sem resultado disponível, (6) guarda repetida, (7) PK fixo, (8) comentário desatualizado. [nao verificado]
-
-A abertura de PREVISTO (1–2) continua condicionada a caso real medido, conforme app/docs/CORTES.md:803. O restante deve passar pela ENTRADA-DE-OBRA, conforme CLAUDE.md:233–241 e app/docs/CORTES.md:854–855.
-
-_5457 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5459 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
