@@ -1165,6 +1165,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:15 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: construtor_ab2 -> Codex, em espera pela janela das 06:00-07:30 -- causa lida no codigo: o segundo cadastro do teste trava o primeiro para numerar a matricula (app/colaboradores/models.py:436) e a pergunta de ordem le esse resto; o comando nao muda; diag_ab1 confirma na execucao
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
+- 07:14 PUXADA COMPETENCIA-PAGA-UM-JUIZ -> vaga 1 (construtor_m4)
+- 07:14 colhido COMPETENCIA-PAGA-UM-JUIZ volta_m3/r.rc (07:13 rc=1) -- 20988 testes, 1 vermelho, ruff 0; os outros 10 da m2 sairam; a causa e de fixture (o vigia em modo seco deixa o dono travado sem a Empresa; em producao quem grava trava a Empresa antes, reconciliador.py:1723); DESPACHO COMPETENCIA-PAGA-UM-JUIZ: construtor_m4 -> Codex
+- 07:12 colhido PISTA-PESO inteira_c10b/r.rc (07:12 rc=0) -- 20944 testes verdes em d7c8be77d; DESPACHO PISTA-PESO: verif_c10c -> Codex, aberto pela propria cadeia; depois opus final
 - 07:07 colhido HJ-066 recorte_c1/r.rc (07:06 rc=0) -- controle 35 verdes, RED 4 falhas, M1 a M4 mortos; volta_c1 e verif_c1 seguem em cadeia
 - 07:04 colhido INTERVALO-PRE-ASSINALADO-CONTRATO alcance_f20d/r.rc (07:03 rc=1) -- a sonda caiu por erro dela (iterator sem chunk_size depois de prefetch), sem numero medido; relancada em duas fases em alcance_f20d2, so leitura na sombra
 - 06:57 colhido ORFAS-FILA-DO-VERIFICADOR verif_s1/r.rc (06:56 rc=0) -- bloqueia 0, fila 2, os dois fechados pela medida: 0 verbo vazio em 1107815 linhas; a consulta nova leva 87 a 107 ms por abertura da tela (verif_s1/triagem.md)
