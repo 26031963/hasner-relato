@@ -1,7 +1,123 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 19:12** · publicado em **20/12/2026 19:13** (UTC-3)
+> Ultima resposta processada: **20/12/2026 19:16** · publicado em **20/12/2026 19:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 19:16 · sessao 1cd271c0a1e4 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 6 | proximo: liberar mi6 e registrar a fila | onde: app/chamados/services/validacao.py:814
+
+## 1. B1 — Comunicação parcial curada
+
+As duas portas usam `avisar_regularizacao`, alimentada pelo resultado do materializador. `app/chamados/services/acoes_disputa.py:215-222`, `app/chamados/services/fio.py:952-960`
+
+| Materializadas | Disputa fechada | Resultado nos dois canais |
+|---:|---|---|
+| 0 | Não | Nenhum aviso |
+| 1 ou mais | Não | Regularização parcial, com pendência expressa |
+| Qualquer número | Sim | Texto de regularização total |
+
+A expressão “Supervisao resolveu sua disputa” está restrita ao ramo de fechamento. O corpo parcial é compartilhado pelo web push e pelo FCM. `app/chamados/services/acoes_disputa.py:164-190`
+
+O controle positivo utiliza materialização real, confere a batida, o fechamento e os dois avisos. `app/chamados/tests/test_implausivel_exige_motivo.py:326-345`
+
+A mi6 conserva o critério de emissão da mi5. Há uma ressalva sobre carimbos terminais por colisão, registrada na FILA 5. `app/chamados/services/acoes_disputa.py:165-167`, `app/chamados/services/materializacao.py:1921-1934,2490-2501`
+
+## 2. B2 — Atomicidade da confirmação fundamentada
+
+A sequência agora é trava, releitura, juiz, confirmação fundamentada, trilha, carimbo e plantio. A trilha e o carimbo pertencem ao mesmo atomic. `app/chamados/services/validacao.py:757-842`
+
+| Caminho | Resultado |
+|---|---|
+| `devolvida=False` | Conserva a trilha e a validação. `app/chamados/services/validacao.py:880-885` |
+| `devolvida=True` | Desfaz a validação, registra a devolução e remove a trilha de aceite desta tentativa. `app/chamados/services/validacao.py:301-338,880-885` |
+| `devolvida=None` | Recusa repetida sobre estado equivalente. Remove a trilha provisória e retorna a recusa. `app/chamados/services/validacao.py:326-328,883-885,902-906` |
+| `entregue_depois_do_ato` | O rollback desfaz trilha, carimbo e escritas do plantio. `app/chamados/services/validacao.py:876-895` |
+| `somente_pergunta=True` | Preserva as irmãs, admite o par eleito e mantém o fechamento eventual dentro do atomic. `app/chamados/services/validacao.py:838-839,868-889` |
+
+**Irmãs confirmadas.** A eleição é reconferida sob a trava. A irmã implausível ainda sem validação exige confirmação pela própria tela. Se o par falhar, o savepoint restitui o estado anterior da irmã. `app/chamados/services/materializacao.py:209-222,2347-2368`, `app/chamados/services/validacao.py:683-696`
+
+**Unicidade.** O aceite implausível usa `evento_kw`. O `registrar_log` posterior está condicionado a `not imp`. A repetição sobre pergunta já validada retorna antes de ambos. `app/chamados/services/validacao.py:782-784,824-832,907-911`
+
+**Particularidade de `data_hora`.** O juiz alcança esse tipo de resposta, cujo aceite fundamentado pode ficar registrado mesmo quando o plantio posterior é recusado. Nesse caso, a validação permanece vigente, conforme o comportamento anterior dessa modalidade. `app/chamados/juizes.py:2265-2285`, `app/chamados/services/validacao.py:196-205,868-898`, `app/chamados/services/materializacao.py:1794-1807`
+
+### Remoção da trilha na devolução
+
+A remoção é aceitável pelo D2. `evento_kw` retorna uma instância recém-criada de `LogAuditoria`, removida antes do commit da própria tentativa. `x_3_brief.md:17`, `app/core/observ.py:137-162`, `app/chamados/services/validacao.py:883-885`
+
+A sequência imutável de `DecisaoPergunta` conserva os atos de validação e devolução. A proteção explícita contra exclusão pertence a esse modelo. `app/chamados/services/validacao.py:174-180,303-313`, `app/chamados/models.py:4799-4825`
+
+O teste lê deliberadamente a trilha provisória dentro da transação. Leitor de produção que dependa dessa linha antes do commit ou obrigação legal externa de retenção dessa inserção provisória [nao verificado]. `app/chamados/tests/test_implausivel_exige_motivo.py:476-482`
+
+## 3. Recusa sem trilha e sem push [nao verificado]
+
+Se `evento_kw` retorna `None`, o service retorna antes do carimbo, do recálculo e do plantio. O escritor de auditoria possui savepoint próprio para a falha de inserção. `app/core/observ.py:128-153`, `app/chamados/services/validacao.py:833-854,868-874`
+
+O caminho de produção anteriormente identificado está interrompido na origem:
+
+- Criação da batida. `app/ponto/registro_batida.py:223-225`
+- Julgamento síncrono pelo `post_save`. `app/ponto/signals.py:97-114,167-172`
+- Emissão de cobrança pelo cartório. `app/ponto/services/cartorio.py:2149-2165`
+- Push direto da supervisão, sujeito ao perfil operacional. `app/ponto/management/commands/detectar_ausencias.py:788-799`
+
+**Alcance do selo:** o escritor da batida é real e está instrumentado com `wraps`. O julgamento que produz a cobrança é um dublê. O controle positivo exige batida, trilha e chamada ao push. Isso prova a precedência necessária ao bloqueio B2. A reprodução integral da elegibilidade de uma célula operacional permanece [nao verificado]. `app/chamados/tests/test_implausivel_exige_motivo.py:436-467`
+
+## 4. Contagem `erros_proprios`
+
+O número passou a ser invariavelmente zero na descrição inicial do aceite implausível. A lista nasce vazia e somente depois da trilha chega ao materializador. `app/chamados/services/validacao.py:754,820-823,870-874`
+
+Os selos conferem autoria, motivo, horários e diferença. O número de erros tem apenas uma verificação de formato no caso plausível. A tela de auditoria exibe a descrição inteira. Leitor automatizado que interprete esse número [nao verificado]. `app/chamados/tests/test_implausivel_exige_motivo.py:102-109,178-181`, `app/templates/core/log_auditoria.html:73`
+
+Ressalva diagnóstica registrada na FILA 6.
+
+## 5. RED, mutantes e teste sem banco [nao verificado]
+
+O placar apresenta correspondência integral entre as falhas esperadas e os testes que morreram. `x_4_placar.txt:1-5` [nao verificado]
+
+| Execução | Falhas | Motivo compatível com o código |
+|---|---:|---|
+| Controle | 0 | 167 testes verdes. `x_4_placar.txt:1` | [nao verificado]
+| RED | 7 | Quatro falhas de comunicação, duas de plantio/push e uma de precedência da trilha. `x_4_placar.txt:2` | [nao verificado]
+| M1 | 4 | O corpo incorreto é compartilhado pelos dois canais, nas duas portas. `app/chamados/tests/test_implausivel_exige_motivo.py:377-386` |
+| M2 | 3 | Plantio e push antecedem a recusa, e falta trilha durante a materialização. `app/chamados/tests/test_implausivel_exige_motivo.py:455-459,476-479` |
+| M3 | 1 | Sobrevive a trilha do aceite devolvido. `app/chamados/tests/test_implausivel_exige_motivo.py:488-495` |
+
+O placar fornece os nomes dos testes e as quantidades de falhas. As linhas exatas das asserções atingidas durante a execução [nao verificado]. [nao verificado]
+
+**Teste sem banco.** Conservou os asserts de estado, batidas e materialização da irmã, além dos dois asserts de push. A ausência de `avisar_regularizacao` agora produz falha explícita antes da extração. A função presente continua sendo executada a partir da fonte real. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:245-266`, `app/chamados/tests/e4_apoio.py:52-77`
+
+## 6. Classes históricas
+
+- **Segundo juiz e derivação paralela.** A P14 consulta `motivo_implausivel_validacao`, utilizando sua diferença e seus horários na trilha. `app/chamados/services/validacao.py:795-831`
+- **Ordem de trava.** A gravação nova ocorre após `travar_o_ato_do_plantio` e a releitura. `app/chamados/services/validacao.py:757-825`
+- **Dado pessoal.** A justificativa é texto livre autorizado e persistido integralmente. A máscara da sombra já contempla descrição, IP e ambos os JSONs da auditoria. Presença efetiva de CPF ou outros dados pessoais na justificativa em produção [nao verificado]. `app/chamados/services/validacao.py:820-831`, `bin/sombra_regras_pessoais.py:73,94,148`
+- **Selo sem mordida.** M1–M3 morreram nos grupos de testes correspondentes às respectivas alterações. `x_4_placar.txt:3-5` [nao verificado]
+- **Órfão.** O detalhe e o modal despacham a declaração textual pela mesma ação, com as respectivas guardas de autorização. `app/chamados/views.py:511-513`, `app/chamados/services/fio.py:824-836`
+
+## 7. Fila
+
+Os quatro primeiros itens pertencem à classe anterior à P14, conforme a decisão D3. `x_3_brief.md:18`
+
+| Achado | Contraexemplo |
+|---|---|
+| **FILA 1 — Push antes do veto K6** | Uma batida provoca emissão de cobrança. A reconferência posterior da competência determina rollback. `app/chamados/services/validacao.py:870-878` |
+| **FILA 2 — Push antes do rollback do par** | A irmã planta e provoca cobrança. A principal reprova e o savepoint restitui o par. `app/chamados/services/materializacao.py:1971-1985`, `app/chamados/services/validacao.py:683-696` |
+| **FILA 3 — Push antes do julgamento de lastro** | A batida é criada e o juiz posterior reprova seu lastro, desfazendo a materialização. `app/chamados/services/materializacao.py:2183-2206` |
+| **FILA 4 — Atomic externo do fio** | Plantio com emissão síncrona seguido de falha posterior na ação abrangida pela transação externa. `app/chamados/services/fio.py:878-891` |
+| **FILA 5 — Aviso de carimbo terminal** | Colisão com lastro suficiente carimba `fato_ocupado`, mas retorna falso ao contador de materializações. Com irmã pendente, o aviso é suprimido. O critério atual cumpre D1. `app/chamados/services/materializacao.py:1921-1934,2190-2191,2490-2501`, `app/chamados/services/acoes_disputa.py:165-167` |
+| **FILA 6 — Contador diagnóstico antecipado** | Uma recusa de paridade com marco aceso acrescenta erro e admite carimbo terminal. Se a confirmação for implausível, a trilha de aceite conserva `erros=0`, embora o plantio tenha relatado erro. `app/chamados/services/materializacao.py:1624-1629,1646-1671`, `app/chamados/services/validacao.py:822,880-885` |
+
+Incidência efetiva desses contraexemplos em produção [nao verificado].
+
+## 8. Certificação
+
+- **B1:** curado. `app/chamados/services/acoes_disputa.py:164-190`
+- **B2:** curado. `app/chamados/services/validacao.py:814-885`
+- **Volta:** 20.976 testes, zero vermelhos, zero fora da catraca e Ruff zero. `x_5_volta.txt:1` [nao verificado]
+
+Identidade Git do HEAD da cópia e reprodução independente da suíte [nao verificado]. [nao verificado]
+
+**Veredito pela leitura da cópia e pelo placar fornecido: mi6 liberável, com seis itens de fila.** `app/chamados/services/validacao.py:814-885`, `x_4_placar.txt:1-5`, `x_5_volta.txt:1`
 
 ## 20/12 19:12 · sessao 366a416d18da · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1363,21 +1479,4 @@ diff --git a/app/templates/folha/_retrato_o_que_fazer.html b/app/templates/folha
 
 - **Bateria v3:** registrar na linha `V3-BATERIA-DE-CASOS-PELA-REGRA`, `app/docs/BACKLOG.md:1767`, seguindo o precedente col879, cujo texto é referenciado em `logs/MOTOR-LE-O-TURNO/desenho_1n_dp/r.md`. O molde executável está em `app/ponto/tests/test_o280_bateria_da_lei.py:2-11`. A inclusão executável daquele caso específico [nao verificado].
 
-## 20/12 19:03 · sessao 9c9da84a7638 · - · - · origem=Ronald (tmux)
-
-**Questão 3 — confere.** Os “não respondem” estão corretos.
-
-- CAMINHO-DO-20 e ORDEM-VIVA-1005 foram substituídos. `app/docs/CORTES.md:836,842,817,826`.
-- ENTRADA-E-LACO disciplina abertura e disparo por classe. `app/docs/CORTES.md:854-859`.
-- RETOMA-VAGA despacha obras andáveis pela ordem vigente. `app/docs/PROMPTS.md:4054,4064`.
-- LEITURA-LONGA-V2 está cumprido. `app/docs/CORTES.md:868-872`.
-
-O encerramento por decisão literal do Ronald tem amparo na autoridade sobre ordem e escopo. `CLAUDE.md:208-211`. A L-117 e a PARADA 2 são respeitadas. `app/docs/LEIS.md:140`, `CLAUDE.md:189-192`.
-
-O encaminhamento ao DP sem alterar gravado é compatível com o precedente FOLHA-ESTRATIFICA, item (3), e DINHEIRO. `app/docs/CORTES.md:751`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-44`. Na cópia, apenas setembro permanece na `GUARDA_COMPETENCIA`. `app/ponto/services/fechamento.py:39-51`.
-
-**Questão 1 — as três divergências foram atendidas no plano do V2.** A cobertura e os IDs passam a entregas posteriores ao encerramento. O resultado dessas sondagens permanece [nao verificado]. A referência incorreta ao RELATO:633 foi retirada.
-
-Ressalva de redação sobre “nada da obra foi ao ar”. Houve o merge `3d8438278`, posteriormente reconhecido como pouso falso, contendo checklist e script de sombra. As curas c1–c3 ficaram fora da main. `app/docs/RELATO.md:8737,2561`. A identidade financeira efetiva e ausência de diferenças em TXT permanecem [nao verificado].
-
-_5901 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5902 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
