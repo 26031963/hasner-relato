@@ -1443,6 +1443,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 13:54 colhido AVISO-ABONO-EM-DIA-TRABALHADO recorte_g4/r.rc (13:53 rc=0): recorte no esperado; verif_g4 encadeado.
 - 13:58 colhido AVISO-ABONO-EM-DIA-TRABALHADO verif_g4/r.rc (13:57 rc=0): verde, fila 0; espera a cj4 para a juncao, inteira, opus final e pouso.
 - 13:58 ensaio de juncao sobre a arvore da cj4, sem pouso: AVISO-ABONO g4, Q-VIVAS j2, BO-ROTULO i7 e O38 dz4 sem conflito, uma a uma; VINCULO pr7 com 1 conflito de tela, resolucao escrita no PROXIMO dela.
+- 14:05 colhido COMPETENCIA-PAGA-UM-JUIZ volta_m5/r.rc (14:04 rc=0): 20993 testes, 0 vermelhos, ruff limpo; recorte_m5 e verif_m5 em cadeia. host_cj4_c com a VM desde 14:04.
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
