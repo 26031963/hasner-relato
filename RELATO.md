@@ -1353,6 +1353,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 11:58 colhido AVISO-ABONO-EM-DIA-TRABALHADO construtor_g4/r.rc (11:58 rc=0): a tela mostra o texto da porta nas tres acoes do lote; diff lido, dois arquivos
 - 11:58 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: recorte_g4 e volta_g4 na pista; verif_g4 -> Codex, encadeado nos dois
 - 11:59 colhido DIA-FILA-ABANDONO-COMPETENCIA volta_ab3/r.rc (11:58 rc=0): 21003 testes, 0 vermelhos, ruff limpo; recorte_ab3 ainda na fila, verif_ab3 depois dele
+- 12:01 colhido Q-VIVAS-LEITORES-SEM-JUIZ diag_j1/r.rc (11:59 rc=1): o diagnostico parou num campo que escrevi errado (status no lugar de status_local); ja mostrou o primeiro cartao sem disputa eleita depois que os outros casos nascem; diag_j1b corrigido na pista
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
