@@ -1,7 +1,101 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:57** · publicado em **20/12/2026 02:59** (UTC-3)
+> Ultima resposta processada: **20/12/2026 03:02** · publicado em **20/12/2026 03:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 03:02 · sessao 390a0ce7a7c8 · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: certificar o RED e tratar as ressalvas | onde: app/ponto/tests/test_reverter_exportada_sem_banco.py:36
+
+## 1. Guarda da competência lavrada
+
+**Não encontrei passagem com motivo vazio pelas três guardas.**
+
+| Entrada | Normalização | Guarda |
+|---|---|---|
+| Regeneração | `celula.py:175` | `celula.py:254-257` |
+| Edição | `celula.py:707` | `celula.py:717-719` |
+| Reversão | `celula.py:1346` | `celula.py:1353-1356` |
+| Corretor retroativo | `corrigir_escala_retroativa.py:64` | `corrigir_escala_retroativa.py:83-88` |
+| Comando de reversão | `aplicar_col900.py:150` | `aplicar_col900.py:170-173` |
+
+`None`, `''` e `'   '` produzem igualmente `''`. A regeneração consulta a lavra também nos ramos de vínculo vencido e rejulgamento. `app/ponto/portas/celula.py:140-142,316,342,400`.
+
+**FILA 1 — projeção enganosa da reversão em DRY.** Com a célula lavrada da fixture de 10/08, DNA anterior existente e `--apesar-da-lavra '   '`, executar sem `--aplicar` anuncia `DRY -- repoe`. Executar com `--aplicar` barra a reversão. A divergência já existia e a projeção não escreve na célula. Ocorrência em produção [nao verificado]. `app/ponto/management/commands/aplicar_col900.py:185-195`, `app/ponto/tests/test_contract_competencia_lavrada.py:263-280`.
+
+## 2. Escritores, leitores e significado
+
+| Produtor | Destino |
+|---|---|
+| Corretor retroativo | Regeneração passada e futura. `corrigir_escala_retroativa.py:235,247` |
+| Propositor | `_rodar` do corretor. `escala/services/propositor.py:766-770` |
+| Plano de Folgas | Regeneração e edição. `escala/folgas.py:395-415` |
+| Cadastro futuro | Repasse de `**opcoes`. `ponto/services/cadastro_futuro.py:65-66` |
+| Aplicar COL900 | Motivo do ato na ida e motivo específico de abertura na volta. `aplicar_col900.py:190,242` |
+| Diff COL900 | Motivo declarado ou `'ensaio'`, em transação desfeita. `diff_col900.py:76-79`, `ponto/services/diff_frota.py:92-99` |
+| REGEN exportada | Motivo validado, com mínimo próprio de dez caracteres. `regen_exportada.py:93-105,215,281` |
+
+A regeneração, edição, reversão e troca registram o texto normalizado em `valor_depois['apesar_da_lavra']`. `app/ponto/portas/celula.py:463,775,933,1396`.
+
+**FILA 2 — trilha do rejulgamento isolado.** Contraexemplo pela assinatura pública da regeneração: intervalo invertido, `estender_horizonte=False`, `rejulgar=(dia_lavrado,)`, `motivo='corrigir cadastro'` e `apesar_da_lavra='  Ato  '`. O rejulgamento passa pela guarda aberta, mas sua trilha registra somente o motivo geral. Com `n=0`, a trilha que contém `apesar_da_lavra` não nasce. `app/ponto/portas/celula.py:254-255,398-411,447-463`.
+
+O produtor localizado passa o mesmo texto nos dois argumentos. Produtor em produção com motivos distintos nesse ramo [nao verificado]. `app/escala/folgas.py:394-415`.
+
+## 3. Chamadores legítimos
+
+Nenhuma regressão identificada para motivos escritos. O normalizador preserva inclusive motivos curtos como `'  Ato  '`, enquanto a REGEN exportada conserva seu mínimo de dez caracteres. `app/ponto/portas/celula.py:140-142`, `app/ponto/portas/regen_exportada.py:102-105`.
+
+Na troca de plantão, ambos os lados recebem o motivo normalizado e a recusa de qualquer lado interrompe a operação composta. `app/ponto/portas/celula.py:907-917,941-946`.
+
+**FILA 3 — selo ausente para a trilha composta da troca.** Retirar somente a normalização de `celula.py:907` deixaria as duas edições corretamente protegidas, mas permitiria gravar `'  Ato  '` na trilha composta, enquanto as trilhas individuais gravariam `'Ato'`. Nenhum dos sete mutantes fornecidos exercita esse contracaso. `app/ponto/portas/celula.py:707,775,907-933`, `x_4_placar.txt:3-9`. Sobrevivência efetiva desse mutante [nao verificado].
+
+## 4. Leitores da trilha da reversão
+
+O leitor funcional localizado, `janelas_de_regeneracao`, exige `desde` e `ate`. A reversão continua sem essas chaves e continua sendo descartada por esse leitor. A cobrança órfã utiliza o carimbo `regenerada_em` atualizado pela reversão. `app/escala/services/regeneracao.py:58-67,116-125`, `app/ponto/portas/celula.py:1374-1379,1395-1396`.
+
+A tela de auditoria exibe e pesquisa a descrição, que foi preservada. `app/core/views.py:709-710`, `app/templates/core/log_auditoria.html:73`.
+
+Nenhuma mudança funcional identificada nesses leitores. Consumidores externos [nao verificado].
+
+## 5. Testes ajustados [nao verificado]
+
+O teste sem banco compila as funções extraídas por AST do arquivo de produção. O normalizador e a reversão executados têm o corpo real da porta, com persistência, eventos e recálculo substituídos. `app/ponto/tests/test_reverter_exportada_sem_banco.py:26-39,511-540`.
+
+As asserções de recusa, reposição do DNA, chamada ao rabo, evento e UPDATE condicional continuam presentes. `app/ponto/tests/test_reverter_exportada_sem_banco.py:542-570`. Pelo diff fornecido, nenhuma asserção anterior foi retirada. `x_1_diff.patch`, hunk correspondente a `test_reverter_exportada_sem_banco.py:508-537`.
+
+Os três selos novos de recusa comparam célula, eventos e trilha. O selo do corretor compara cinco campos da célula. Ele não demonstra igualdade integral do estado financeiro ou dos demais efeitos do pós-vínculo. `app/ponto/tests/test_contract_competencia_lavrada.py:145-225,236-261`, `app/colaboradores/services/pos_vinculo.py:56-91`.
+
+## 6. RED e mutantes
+
+O controle registrado passou 134 testes. Os sete mutantes registraram falhas nos testes pertinentes. `x_4_placar.txt:1,3-9`. [nao verificado]
+
+| Mutante | Falha esperada pelo código | Placar |
+|---|---|---|
+| M1 | Regeneração com espaços passa e motivo escrito conserva pontas. `test_contract_competencia_lavrada.py:179-190,350-362` | 4 falhas |
+| M2 | Edição passa e trilha conserva pontas. `test_contract_competencia_lavrada.py:208-214,293-294` | 2 falhas |
+| M3 | Reversão passa e trilha conserva pontas. `test_contract_competencia_lavrada.py:223-225,311` | 2 falhas |
+| M4 | Corretor anuncia abertura. `test_contract_competencia_lavrada.py:246` | 1 falha |
+| M5 | Preparação indevida da reversão. `test_contract_competencia_lavrada.py:276` | 1 falha |
+| M6 | Primeiro e último dias passam. `test_contract_competencia_lavrada.py:195-199` | 6 falhas |
+| M7 | Consulta pelo colaborador sem holerite. `test_contract_competencia_lavrada.py:38-43,174-176,331` | 11 falhas |
+
+Fonte dos totais: `x_4_placar.txt:3-9`. As asserções são coerentes com as mortes esperadas. A asserção exata que falhou em cada execução, sem traceback, fica [nao verificado].
+
+**Bordas e colaborador errado estão mordidos.** A fixture cria primeiro o colaborador sem holerite e comprova sua precedência por nome e PK. Os dias 21/07 e 20/08 são exercitados com as três representações do motivo ausente. `app/ponto/tests/test_contract_competencia_lavrada.py:38-43,174-199`.
+
+**FILA 4 — RED contaminado por erros do aparato de teste.** O RED apresenta 20 erros e 25 falhas, incluindo 16 falhas do teste de mutantes do protocolo. Contraexemplo concreto: o novo `_normalizador_real()` exige uma definição ausente na base anterior à obra e pode produzir `KeyError` durante a montagem do teste. `app/ponto/tests/test_reverter_exportada_sem_banco.py:36-40,167,500-505`, `x_1_diff.patch`, `x_4_placar.txt:2`. A causa efetiva dos erros individuais [nao verificado].
+
+## 7. Classes de reprovação
+
+- **Segundo juiz:** K6 continua em `competencia_entregue` e K9 em `competencia_fechada_para_celula`. A enumeração consulta K9. `app/core/juizes.py:352-363`, `app/ponto/management/commands/gerar_celulas.py:164-188`.
+- **Segundo escritor:** ausente na alteração examinada. A trilha converge em `evento_kw` e `evento`. `app/core/observ.py:94-152,156-162`.
+- **Derivação paralela:** os leitores do argumento de abertura utilizam o normalizador comum antes de decidir. `app/ponto/portas/celula.py:140,175,707,907,1346`.
+- **Selo sem mordida:** ressalvas FILA 3 e FILA 4.
+- **Órfão:** nenhuma ruptura identificada no leitor da cobrança órfã. `app/escala/services/regeneracao.py:58-67,116-125`.
+
+**Volta:** o dado fornecido registra `rc=0`, 20.966 testes, zero vermelhos e Ruff zero. `x_5_volta.txt:1`. [nao verificado]
+
+O anexo denominado `x_7` não foi fornecido. Examinei o `x_1_diff.patch` e a cópia disponível. Identidade da cópia com o commit certificado e efeitos em dinheiro de produção [nao verificado]. [nao verificado]
 
 ## 20/12 02:57 · sessao c7293d6dde7a · RAIZ-DA-DISPUTA-REAGE-A-REGEN · leitura · origem=Code
 
@@ -1733,29 +1827,4 @@ Manter a entrada **sem construtor**, acrescentando à sonda já solicitada dos i
 
 Identidade Git do comboio, impacto efetivo em produção e execução dos REDs propostos [nao verificado].
 
-## 20/12 02:33 · sessao f8735e9bd4b4 · UI-PILULA-FILA-DO-VERIF-UH1 · sonda · origem=Code
-
-RESUMO: verde | proximo: registrar saida simples | onde: CLAUDE.md:235-238 [nao verificado]
-
-**1. Resultado da sonda:** 16 retratos, zero com `erros > 0` e zero sem o campo `erros`. (Saída fornecida, `mede.py:14-20`.)
-
-| Empresa PK | Competências de 2026 | Trava export | Retratos com erros |
-|---|---|---|---:|
-| 1 | 09 a 12 | Desligada | 0/4 |
-| 2 | 09 a 12 | Ligada | 0/4 |
-| 3 | 09 a 12 | Ligada | 0/4 |
-| 4 | 09 a 12 | Ligada | 0/4 |
-
-Empresas 20, 21 e 29 sem retratos e com trava desligada. (Saída fornecida, `mede.py:12-20`.)
-
-**2. Competências entregues:** três, todas de 09/2026, empresas 2, 3 e 4. Todas com zero erros. (Saída fornecida, `mede.py:19-20`.)
-
-**3. Limite da prova:** o defeito existe no código. Uma falha de medição incrementa `erros` e omite o colaborador do retrato. O export monta a retenção a partir dos colaboradores presentes, sem consultar `erros`. (`app/ponto/services/he_pendente_lavrado.py:147-162`, `app/folha/export.py:1109-1145`.)
-
-O lote seguinte sobrescreve o retrato anterior via `update_or_create`. (`app/ponto/services/he_pendente_lavrado.py:253-257`.)
-
-Erros em lotes anteriores, colaboradores e dias efetivamente afetados ou dinheiro errado já exportado: [nao verificado].
-
-**4. ENTRADA-DE-OBRA (2): saída simples.** Zero retratos atualmente com erros e nenhum colaborador ou dia prejudicado demonstrado pela sonda. O impacto necessário para justificar obra não foi demonstrado. (`mede.py:14-20`, `CLAUDE.md:235-238`.)
-
-_5377 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5378 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
