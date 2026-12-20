@@ -1165,6 +1165,15 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:15 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: construtor_ab2 -> Codex, em espera pela janela das 06:00-07:30 -- causa lida no codigo: o segundo cadastro do teste trava o primeiro para numerar a matricula (app/colaboradores/models.py:436) e a pergunta de ordem le esse resto; o comando nao muda; diag_ab1 confirma na execucao
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
+- 07:45 ATA-X-TURNO-PAUSA: lei_guarda parada pela sessao e refeita, o anexo levava dois textos trocados do CORTES.md (linhas mudaram de lugar)
+- 07:45 colhido ATA-X-TURNO-PAUSA decomp/r.rc (07:43 rc=0) -- dos 201 dias, 165 sao a guarda [nome] no ramo do papel com a batida a mais de 90 min do marco e a dona a mais de 15; 26 sao dia L-084; detalhe em logs/ATA-X-TURNO-PAUSA/decomp/sonda.out
+- 07:45 DESPACHO ATA-X-TURNO-PAUSA: lei_guarda (corte dos 90 min x ata le o juiz do par) -> Codex leitura; sem construtor ate la
+- 07:44 colhido ABONO-LE-O-CATALOGO inteira_ja11/r.rc (07:43 rc=0) -- 21048 testes sem vermelho na arvore f746698c7; patch da obra identico ao da ja10b (patch-id igual)
+- 07:44 DESPACHO ABONO-LE-O-CATALOGO: leitura final da ja11 -> opus verificador; o pouso segue preso no B3
+- 07:43 HJ-066: pouso_j1 armado atras da inteira_j1 e do pouso da ORFAS (mao dupla)
+- 07:42 colhido HJ-066 verif_c1/r.rc (07:39 rc=0) -- bloqueia 0, fila 3 no BACKLOG (HJ-066-FILA-DO-VERIF-C1): a consulta do colab ao proprio saldo de ferias e beneficios fica so por URL direta, efeito do pedido D1; confirmar e recusar ferias seguem no Meu Atendimento
+- 07:42 colhido FILA-LIVRE sondas_2012/r.rc (07:41 rc=124) -- estourou o prazo com 21 linhas, sem laudo
+- 07:42 DESPACHO FILA-LIVRE: as sondas em 3 pedidos, um por laudo (sondas_2012_p1, p2, p3) -> Codex leitura; delas sai a obra das 2 vagas de construtor livres
 - 07:39 colhido SELOS-LENTOS-CENSO-300 prova_nv1/r.rc (07:39 rc=0) -- selo test_codex_n_vagas de 375 s para 243 s, 57 casos e 88 mutantes, M1 e M2 mortos pelo motivo certo
 - 07:39 colhido SELOS-LENTOS-CENSO-300 perfil_n_vagas/r.rc (07:39 rc=0) -- e a medida de antes da cura, 375 s, usada pela prova_nv1
 - 07:39 DESPACHO SELOS-LENTOS-CENSO-300: host_nv1 -> vez da VM; inteira_nv1 -> pista; as duas faltavam (SUITE-ANTES-DO-OPUS); verdes = opus final
