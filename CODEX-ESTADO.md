@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 15:53** · publicado em **20/12/2026 15:53** (UTC-3)
+> Ultima resposta processada: **20/12/2026 15:55** · publicado em **20/12/2026 15:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 15:55 · sessao 60743d668bd2 · O38 · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code executar Ruff e mutante | onde: app/chamados/tests/test_validar_diz_o_desfecho.py:415
+
+**Diff** (app/chamados/tests/test_validar_diz_o_desfecho.py:415)
+
+```diff
+-                def reabrir_depois_do_primeiro(request, disputa, resp):
++                def reabrir_depois_do_primeiro(request, disputa, resp, *, escolha=escolha,
++                                               ancora=ancora, por_outro=por_outro, outro=outro, acao=acao):
+```
+
+Única alteração. Ambos os casos, todas as asserções e a chamada pelo patch foram preservados.
+
+- `ast.parse` e `git diff --check` passaram.
+- Ruff indisponível no ambiente. Suite não executada. [nao verificado] [nao verificado]
+- **Mutante:** restaurar a assinatura original na linha 415. Deve reproduzir os 11 B023 no `test_ruff_zero` (app/core/tests/test_contract_esmeril.py:22). [nao verificado]
+
+Certificação pendente pelo Code e opus verificador.
 
 ## 20/12 15:53 · sessao 25d534776a95 · - · - · origem=Ronald (tmux)
 
@@ -1109,173 +1129,4 @@ Duas janelas de leitura excederam o limite solicitado, em `app/folha/tests/test_
 
 **Nenhum arquivo alterado.** A retomada precisa incluir os quatro arquivos da seção 1, autorizando exclusivamente a adequação dos dublês, com suas asserções preservadas.
 
-## 20/12 15:30 · sessao aa7b62596f70 · MAPA-TRAVAS · leitura · origem=Code
-
-RESUMO: achado | proximo: concluir o contrato de ordem dos escritores | onde: app/folha/export.py:599
-
-# MAPA-TRAVAS — Leitura dos bloqueios
-
-**O recorte contém 85 laudos com causas concorrentes ou transacionais demonstráveis no domínio da obra, correspondentes a 80 defeitos distintos.** Destes, 10 teriam sido interceptados pela guarda existente do Colaborador e 33 envolvem uma ordem entre entidades. A contagem é demonstrada pelo inventário abaixo. A numeração original das linhas dos laudos está [nao verificado].
-
-A ordem Empresa → Colaborador já está expressa em `app/folha/export.py:599-603`. A ordem Colaborador → Disputa → Chamado → Pergunta também está estabelecida em `app/chamados/models.py:3239-3249`. Existem escritores cuja sequência de aquisição contraria essas ordens.
-
-## 1. Universo examinado
-
-Classifiquei os 232 cabeçalhos efetivamente fornecidos no x_2.
-
-| Data | Causa concorrente ou transacional | Menção ou outro defeito | Fora do domínio | Insuficiente | Total |
-|---|---:|---:|---:|---:|---:|
-| 20/12 | 14 | 4 | 2 | 0 | 20 |
-| 19/12 | 10 | 1 | 2 | 0 | 13 |
-| 18/12 | 3 | 6 | 9 | 1 | 19 |
-| 17/12 | 8 | 14 | 8 | 1 | 31 |
-| 16/12 | 5 | 5 | 5 | 0 | 15 |
-| 14/12 | 5 | 3 | 4 | 0 | 12 |
-| 13/12 | 16 | 12 | 14 | 3 | 45 |
-| 12/12 | 5 | 3 | 5 | 3 | 16 |
-| 11/12 | 18 | 20 | 1 | 10 | 49 |
-| 10/12 | 0 | 5 | 1 | 1 | 7 |
-| 06/12 | 1 | 1 | 0 | 3 | 5 |
-| **Total** | **85** | **74** | **51** | **22** | **232** |
-
-Fonte da contagem: cabeçalhos e trechos do anexo x_2. Linhas originais dos laudos [nao verificado].
-
-### Resultado da classificação
-
-- **85/232 (36,6%)** têm pelo menos uma causa concorrente ou transacional demonstrável dentro do domínio.
-- **147/232 (63,4%)** ficaram nas outras três categorias.
-- **121 laudos adicionais** mencionam os termos pesquisados fora das seções de bloqueio e ficaram sem classificação causal, conforme o universo de 353 informado no x_2.
-
-Os percentuais de 25,8% e 58,2% do aval x_1 permanecem medidas de ocorrência textual. A relação completa entre os universos de x_1 e x_2 está [nao verificado].
-
-A identidade do hash foi tomada pelo diretório da cópia fornecida. A confirmação independente pelo Git está [nao verificado], pois os metadados Git estão indisponíveis.
-
-## 2. Inventário dos defeitos por porta
-
-Critérios utilizados:
-
-- **OI** — ordem invertida, incluindo inversão de PKs da mesma entidade.
-- **CL** — cadastro lido antes da trava, com decisão posterior sobre esse cadastro.
-- **ET** — efeito fora da transação que deveria protegê-lo.
-- **TA** — trava ausente em um dos participantes.
-- **OU** — outra causa concorrente ou transacional, como leitura incompatível, savepoint inadequado ou contagem de escrita alheia.
-
-**G/O** indica a quantidade de defeitos da linha interceptáveis por `exigir_colaboradores_travados` e a quantidade dependente de ordem interentidades, respectivamente. A guarda é examinada conforme sua implementação em `app/chamados/services/trava_do_colaborador.py:92-100`.
-
-As voltas identificam os respectivos laudos `logs/<obra>/verif_<volta>/r.md` do x_2. Quando a função exata da candidata ficou cortada, a identificação está marcada como [nao verificado].
-
-### Abreviações das obras
-
-| Abreviação | Obra |
-|---|---|
-| O50 | O50-CELULA-APOS-DESLIGAMENTO |
-| CP | COMPETENCIA-PAGA-UM-JUIZ |
-| ABAND | DIA-FILA-ABANDONO-COMPETENCIA |
-| ORF | BUG-ORFAO-COM-PAR |
-| FT | FOLGA-TRABALHADA-RESOLVE |
-| MSG | APP-MENSAGENS-MSG-0 |
-| DIA | DIA-DA-BATIDA-JUIZ-UNICO |
-| ABONO | ABONO-LE-O-CATALOGO |
-| AVISO | AVISO-ABONO-EM-DIA-TRABALHADO |
-| PAR | PAR-PELO-TURNO |
-| PREV | PREVISTO-ZERADO-SEM-GUARDA |
-| DP | DP-LOTE-SEM-TRAVA |
-| LOST | LOST-UPDATE-AUSENCIA |
-| SAIDA | SAIDA-NOTURNA-NO-DIA-CERTO |
-| FOLHA | FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO |
-| INTERV | INTERVALO-ABAIXO-DO-MINIMO-1112-0912 |
-| PORTA | PORTA-DO-EXPORT-SEM-BECO |
-| BO | BO-[nome]-DESTRAVA |
-| API | API-RETIDOS-ROTULO |
-| ATOM | ATOMICIDADE-PORTA-NO-MAIN |
-| ATELA | ATELA-PERGUNTA-PROPRIA-SEM-PAR |
-
-### 2.1. Tabela consolidada
-
-A coluna de laudos conta a incidência em cada porta. Um laudo com defeitos em duas portas aparece nas duas linhas.
-
-| Porta | Defeitos | Laudos | Obras e voltas | Classe | G/O | Causa e evidência |
-|---|---:|---:|---|---|---:|---|
-| `ponto/portas/celula.py::regenerar_celulas_vinculo` | 1 | 2 | O50 c3, c15b | TA | 1/1 | Regeneração pode usar cadastro anterior ao desligamento. C é condicionado à existência de cobrança viva. `app/ponto/portas/celula.py:267-285,341-345`. |
-| `ponto/portas/celula.py::gerar_celulas_periodo` | 1 | 1 | O50 c3 | TA | 1/1 | Materializa vínculos e colaboradores antes de criar células, sem nova trava do dono. `app/ponto/portas/celula.py:1435-1471`. |
-| `ponto/portas/celula.py::_travar_donos_da_celula` | 1 | 1 | O50 c15b | OI | 0/0 | Ordenação de cada aquisição isolada permite acrescentar PK menor ao conjunto já travado. Função da candidata [nao verificado]. Contrato correspondente em `app/chamados/models.py:3277-3306`. |
-| `escala/services/cadastro_tipo.py::salvar_tipo` | 1 | 1 | O50 c15d | OI | 0/1 | Inversão no ato completo de alteração do template. Propagação da cópia em `app/escala/services/cadastro_tipo.py:325-372`. Sequência integral da candidata [nao verificado]. |
-| `chamados/views_cobrar.py::validar_inline` | 1 | 1 | O38 dz4 | OU | 0/0 | Contagem acumulada e estado final podem representar instantes diferentes da validação das irmãs. `app/chamados/views_cobrar.py:204-232`. |
-| `chamados/services/validacao.py::validar_pergunta` | 2 | 2 | O38 dz2, SAIDA c6 | ET × 2 | 0/0 | Validação anunciada antes de desfecho posterior que pode desfazê-la. Plantio da âncora e fallback. `app/chamados/services/validacao.py:827-866`; função exata do fallback dz2 [nao verificado]. |
-| `pautas/management/commands/pauta_folga_nao_definida_exportada.py::Command._rodar` | 2 | 2 | CP m4, m5 | CL, TA | 1/1 | Corte anterior à trava e filiação empresarial alterada entre consultas. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:92-115`; `app/escala/services/cadastro_realidade.py:538-545`. |
-| `chamados/reconciliador.py::consumir_eventos_celula` | 1 | 1 | CP m4 | CL | 0/0 | Limite de HE consultado na foto anterior à aquisição da trava da etapa financeira. Trecho da candidata em `app/chamados/reconciliador.py:1721`; estrutura atual em `app/chamados/reconciliador.py:1710-1718`. |
-| `ponto/management/commands/marcar_abandono_provisorio.py::Command.handle` | 3 | 4 | CP m4, ABAND ab2, LOST c4, c6 | CL, OI × 2 | 0/2 | Empresa desatualizada, ordem C→Empresa e ordenação por nome em vez de PK. `app/ponto/management/commands/marcar_abandono_provisorio.py:41-45,71-112`. |
-| `folha/services/competencia_paga.py::K10` | 1 | 1 | CP k3 | OU | 0/0 | Substituição concorrente de TXT pode produzir falso negativo na leitura de competência continuamente entregue. Arquivo histórico `app/folha/services/competencia_paga.py:49`; ausente nesta cópia [nao verificado] quanto à implementação da candidata. |
-| `ponto/services/declarar_dia.py::_escrever_folga` | 1 | 2 | FT ft5, ORF or8_b | OI | 0/1 | Colaborador antes de entrar na regeneração que pode pedir Empresa. `app/ponto/services/declarar_dia.py:188-193`; `app/ponto/portas/celula.py:267-279`. |
-| `chamados/services/disputa_emissao.py::_abrir_ou_agregar_disputa` | 1 | 1 | ORF or7 | OU | 0/0 | Outra emissão substitui evidência agregada antes da leitura usada na retratação. `app/chamados/services/disputa_emissao.py:592-619`. |
-| `chamados/models.py::DisputaSupervisao.anotar_contexto / renovar_contexto` | 1 | 1 | ORF or8_a | TA | 1/0 | Gravação do JSON inteiro com foto antiga pode apagar evidência acrescentada por outro escritor. `app/chamados/models.py:2602-2626`; `app/ponto/management/commands/alertar_disputas_pendentes.py:33-48`. |
-| `chamados/reconciliador.py::<retratação da evidência>` | 2 | 2 | ORF or7, or8_a | TA × 2 | 0/1 | Retratação atravessa entrega e pode perder nova entrada aberta depois da última leitura. Função exata da candidata [nao verificado]; trecho histórico `app/chamados/reconciliador.py:1963-1973`. |
-| `chamados/services/disputa_emissao.py::criar_ou_atualizar_disputa` | 1 | 1 | ORF or2 | TA | 0/0 | Saída física pode nascer enquanto a emissão conserva C. `app/chamados/services/disputa_emissao.py:704-743`; `app/ponto/registro_batida.py:222-230`. |
-| `ponto/services/fechamento.py::aprovar / aprovar_lote / reabrir / trancar_periodo` | 1 | 2 | FT ft5, PAR v6_8b | TA | 0/1 | Escritores de carimbo fora da proteção comum de Resolver e TXT. `app/ponto/services/fechamento.py:1621-1676,1759-1788`. |
-| `ponto/services/veredito_celula.py::veredito_celula` | 1 | 1 | FT ft2 | TA | 0/1 | Resolver consulta e escreve sob C, concorrendo com entrega sob Empresa. `app/ponto/services/veredito_celula.py:365-399`; `app/folha/views.py:157`. |
-| `api/views.py::<GET da pergunta no app>` | 1 | 1 | BO-ROTULO-FILA-DO-VERIF-RF2 i5 | OU | 0/0 | Pergunta e saldo de correções lidos em consultas incompatíveis. `app/api/views.py:986,1007-1011`; `app/chamados/services/pergunta_no_app.py:50-67`. Função exata [nao verificado]. |
-| `ponto/views.py::<aprovação de ausência em lote>` | 1 | 1 | AVISO g2 | ET | 0/0 | Itens anteriores confirmados, item corrente revertido e resposta interrompida pela consulta do aviso. Entrada correspondente em `app/ponto/views.py:2361`; linha histórica da exceção [nao verificado]. |
-| `ponto/services/ausencia.py::_pauta_de_ferias_recusada` | 1 | 1 | ABONO a9 | ET | 0/0 | Erro SQL da Pauta engolido pode desfazer os dias aceitos enquanto o agendamento permanece. A cópia contém savepoint em `app/ponto/services/ausencia.py:1665-1681`. |
-| `ferias/services.py::_trocar_janela` | 1 | 1 | ABONO a8g_a | OI | 0/1 | Remarcação conserva trava anterior à solicitação da entrega. `app/ferias/services.py:711-746`; `app/ponto/services/ausencia.py:1624-1625`. |
-| `ponto/services/cartorio.py::_julgar_colab_corpo` | 1 | 1 | ABONO a7 | ET | 0/0 | Nova recusa após alteração do catálogo pode chegar depois do push. `app/ponto/catalogo/ausencias.py:257-295`; `app/escala/utils.py:1310-1313` no trecho histórico. |
-| `chamados/reconciliador.py::reemitir_chamado_do_dia` | 3 | 3 | MSG j2, c9, c10 | OU × 3 | 0/0 | Dedup anterior à trava, autorização vencida na passagem de costura para nascimento, SQL sem savepoint. `app/chamados/reconciliador.py:1141-1208`. |
-| `ponto/management/commands/emitir_furo_retroativo.py::Command.handle` e `supra_juiz.py::Command.handle` | 1 | 1 | DIA j1 | OU | 0/0 | Primeira PK selecionada posteriormente pode estar ausente do mapa histórico. A cópia usa o próprio mapa em `app/ponto/management/commands/emitir_furo_retroativo.py:59-65` e `app/ponto/management/commands/supra_juiz.py:109-115`. |
-| `colaboradores/management/commands/corrigir_escala_retroativa.py::Command._aplicar` | 1 | 1 | O317 f5 | OI | 1/1 | Atomic externo da candidata conserva UPDATE do vínculo antes de pedir Empresa/C. `app/colaboradores/services/vinculo.py:1012-1019`; `app/colaboradores/management/commands/corrigir_escala_retroativa.py:212-234`. |
-| `relatorios/management/commands/selo_leitores_no_mesmo_numero.py::Command.handle` | 1 | 1 | PORTA c8b | TA | 0/1 | Medição consulta entrega antes de travar retrato, concorrendo com TXT. Entrada em `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:104-120`; trava de entrega em `app/folha/export.py:599-619`. |
-| `ponto/registro_batida.py::registrar_batida` | 2 | 2 | PORTA c6, SAIDA c17 | ET, OU | 0/0 | Intervalo entre commit e relavra de HE, e mudança da fronteira transacional da lavra comum. `app/ponto/registro_batida.py:228-241,267,408`. |
-| `folha/management/commands/lavrar_retrato_folha.py::Command.handle` | 1 | 1 | BO c8 | TA | 0/1 | Entrega pode intercalar a consulta e a gravação da projeção. `app/folha/management/commands/lavrar_retrato_folha.py:64-79`. |
-| `escala/views.py::_pessoas_por_tipo` | 1 | 1 | O122-ETAPA-2 c5 | OU | 0/0 | Catálogo e vínculos carregados em instantes diferentes. `app/escala/views.py:166-195,224-234`. |
-| `chamados/services/passivo_validado.py::reparar / _trabalhar_o_par` | 3 | 3 | PAR v6_22b, INTERV c1, c3 | ET, OI × 2 | 0/2 | Dupla lavra, C→Empresa na REGEN e regressão de ordem no ensaio multiempresas. `app/chamados/services/passivo_validado.py:430-449,521-551`. |
-| `ponto/services/fechamento.py::invalidar_previsto / invalidar_fechamento` | 4 | 4 | PREV c7, c9, c10, c11 | TA, OU, CL × 2 | 0/3 | Entrega entre guarda e UPDATE, `skip locked`, transferência entre empresas livres e transferência para empresa guardada. `app/ponto/services/fechamento.py:2007-2079`. |
-| `api/views.py::api_espelho_v2` | 1 | 1 | ESPURIA-TELA-RETRATADA-UM-JEITO f2 | OU | 0/0 | Uma PK pode aparecer viva e retratada, ou desaparecer de ambas as listas. `app/api/views.py:1428,1540-1542`. |
-| `ponto/services/ausencia.py::espelhar_ferias` | 1 | 1 | O10-D-PERMUTA-RECIPROCA j7 | TA | 1/1 | Férias confirmadas entre seleção e escrita da permuta. A cópia agora toma os donos em `app/ponto/services/ausencia.py:1624-1625`. |
-| `chamados/management/commands/backfill_fio_morto_e4b.py::Command.handle` | 2 | 2 | API c8, ATOM c3 | OU × 2 | 0/0 | Oferta perdida antes de formar executáveis e recuperação por dia comprometida por savepoint manual. `app/chamados/management/commands/backfill_fio_morto_e4b.py:448,488-489,523,535-576`. |
-| `ponto/services/veredito_celula.py::veredito_celula` e Haiku | 1 | 1 | AVISO c3 | ET | 0/0 | Consulta do aviso posterior ao commit pode devolver erro com ausência gravada. Cura do Resolver em `app/ponto/services/veredito_celula.py:535-543`. |
-| `ponto/services/fechamento.py::restaurar_fechamento` | 1 | 1 | PAR v6_17b | TA | 0/1 | Restauração concorrente altera mensal conferido pelo TXT. `app/ponto/services/fechamento.py:1698-1756`; `app/ponto/management/commands/desvio_o68b.py:192-199`. |
-| `folha/views.py::gerar_dominio_txt` | 1 | 1 | PAR v6_16b | OU | 0/0 | Rollback da Pauta de recusa pela exceção do atomic externo. Trecho histórico `app/folha/views.py:103-105,195`; fronteira atual específica [nao verificado]. |
-| `ponto/services/fechamento.py::recalcular_fechamento_mes` | 1 | 1 | PAR v6_15b | CL | 0/1 | Apuração anterior à trava pode repor HE já zerada. `app/ponto/services/fechamento.py:991,1105-1141`. |
-| `ponto/services/regularizacao.py::regularizar_turno_orfao` | 2 | 3 | DP c2, c5, c11 | OI × 2 | 1/2 | Justificativa→Colaborador contra lote C→D→Chamado→Justificativa, e retorno concorrendo com falta intermediária. `app/ponto/services/regularizacao.py:87-126`. |
-| `ponto/admin.py::JustificativaAdmin` | 3 | 3 | DP c7, c9, c10 | OI × 3 | 1/3 | Edição na ordem inversa, exclusão com donos cruzados e aprovação que pede segundo colaborador tarde. O admin da cópia é somente leitura. `app/ponto/admin.py:19-23`; `app/core/admin.py:59-67`. |
-| `ponto/portas/he.py::revogar_recusa_do_sistema` | 1 | 1 | PAR v6_5b | OI | 0/1 | C tomado antes da Empresa exigida pela relavra. `app/ponto/portas/he.py:151-167,542-550`. |
-| `colaboradores/views.py::vincular_posto` | 1 | 1 | TROCA-DE-POSTO-SEM-VINCULO c2 | ET | 0/0 | Posto e histórico confirmados antes de falha no carregador da resposta. `app/colaboradores/views.py:357-377,401-421`. |
-| `ponto/services/ausencia.py::_lancar_ausencia` | 1 | 1 | LOST c9 | ET | 0/0 | PDF novo pode sobreviver ao rollback da ausência. Limpezas atuais em `app/ponto/services/ausencia.py:731-746,770-775`. |
-| `ponto/services/justificativa.py::enviar_justificativa_colaborador` | 1 | 1 | DP c6a | OI | 0/1 | API Justificativa→Chamado contra lote Chamado→Justificativa. `app/ponto/services/justificativa.py:71-73,132-133`. |
-| `ponto/management/commands/detectar_ausencias.py::_abrir_chamado` | 1 | 1 | DP c6b | ET | 0/0 | Push síncrono antes da confirmação da rejeição. `app/ponto/management/commands/detectar_ausencias.py:787-799`. |
-| `ponto/signals.py::_cartorio_post_save_justificativa` | 1 | 2 | DP c3d, c4 | OU | 0/0 | Consulta SQL síncrona fora do savepoint adequado pode reverter rejeição anunciada. `app/ponto/signals.py:97-114,200-204`. |
-| `ponto/services/ausencia.py::rejeitar_ausencias_de_ferias` | 1 | 1 | LOST c3b | OI | 1/1 | Cancelamento Ausência→Empresa→C contra correção Empresa→C→Ausência. `app/ponto/services/ausencia.py:1750-1773`. |
-| `ponto/services/ausencia.py::_abrir_ato` | 1 | 1 | LOST c2b | OI | 1/1 | Portas genéricas prolongavam trava de Ausência antes de pedir os donos pelo sinal. `app/ponto/services/ausencia.py:128-144`. |
-| `ponto/services/veredito_celula.py::resolver_horario` | 1 | 1 | SAIDA c46 | OU | 0/0 | Rollback externo apaga motivo persistido e ocorrência da recusa. `app/ponto/services/veredito_celula.py:249-264,295-308`; `app/chamados/services/acoes_disputa.py:405-445`. |
-| `pautas/management/commands/pauta_pago_x_devido_exportada.py::_medir` | 1 | 2 | PAR he_c5, he_c6 | OU | 0/0 | Insumos mudam entre as duas contas, atribuindo diferença à cura erroneamente. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:93-130,198-214`. |
-| `chamados/services/becos.py::fechar_beco_da_disputa` | 1 | 2 | SAIDA c18, c31 | ET | 0/0 | Callback fecha disputa com irmã pronta ainda sem plantio. `app/chamados/services/becos.py:80-94`; `app/chamados/signals.py:253-265`. |
-| `chamados/services/materializacao.py::_materializar_uma` | 1 | 1 | SAIDA c28 | OU | 0/0 | Memo de data pode sobreviver à releitura do objeto sob trava. `app/chamados/services/materializacao.py:2098-2122`. |
-| `chamados/services/materializacao.py::materializar_perguntas_validadas_da_disputa` | 3 | 3 | SAIDA c10, c11, c24 | OU × 2, ET | 0/0 | Colisão sem reconfirmação, contagem de escrita de terceiro e beco fechando antes da quitação. `app/chamados/services/materializacao.py:2463-2495`. |
-| `chamados/services/fio.py::processar_post_fio` | 1 | 1 | SAIDA c21 | OU | 0/0 | Atomic externo retira independência do commit da saída anterior. `app/chamados/services/fio.py:870-883`. |
-| `chamados/services/relavra_via.py::desfazer_carimbo_sem_lastro` | 1 | 1 | SAIDA c1 | TA | 0/1 | Leitura da entrega sem a trava Empresa no caminho consumidor. `app/chamados/services/relavra_via.py:223-247`. |
-| `escala/utils.py::montar_grade_prevista_periodo` e `ponto/services/adesao.py::primeira_batida` | 1 | 1 | DIA a6 | OU | 0/0 | Batida viva numa leitura e retratada na seguinte deixam universos incompatíveis. `app/ponto/supra_juiz.py:385`; função exata do comando histórico [nao verificado]. |
-| `core/signals.py::_feriado_capturar_data_da_celula / _feriado_regenerar_futuras` | 1 | 3 | FOLHA c42, c43, c61 | ET | 0/0 | Alias e fronteira de rollback divergentes entre leitura, escrita e sinal. `app/core/signals.py:15-37`; `app/core/feriados.py:86-93`. |
-| `ponto/management/commands/aplicar_janela_he_total.py::Command.handle` | 2 | 4 | FOLHA c31, c32, c33, c34 | ET × 2 | 0/0 | Publicação disco×banco e remoção de pendente sem conferir a autorização na trilha. `app/ponto/management/commands/aplicar_janela_he_total.py:77-89,116-145`; função histórica de limpeza [nao verificado]. |
-| `ponto/portas/celula.py::salvar_e_emitir` | 1 | 1 | FOLHA c83b | ET | 0/0 | Callback posterior pode perder a retenção da foto da lavra original. `app/ponto/portas/celula.py:1557-1575`. |
-| `ponto/services/cartorio.py::julgar_colab / julgar_celula` | 1 | 1 | ATELA c8 | TA | 0/1 | Entrega entre consulta da guarda e gravação do marcador. Ordem e releitura atuais em `app/ponto/services/cartorio.py:1066-1103,2445-2469`. |
-| **Total** | **80** | **92 incidências** | **85 laudos únicos** | | **10/33** | |
-
-### 2.2. Distribuição por classe
-
-| Classe | Defeitos distintos |
-|---|---:|
-| Ordem invertida | 18 |
-| Cadastro lido antes da trava | 6 |
-| Efeito fora da transação | 17 |
-| Trava ausente | 16 |
-| Outra causa concorrente ou transacional | 23 |
-| **Total** | **80** |
-
-Contagem derivada da tabela 2.1.
-
-Deduplicatei também três defeitos demonstrados por obras diferentes:
-
-- Inversão do passivo validado entre PAR e INTERV. `app/chamados/services/passivo_validado.py:430-449,544-551`.
-- Inversão da regularização de retorno reapresentada em DP c2 e c11. `app/ponto/services/regularizaca
-
-[truncado em 20000 de 41914 caracteres]
-
-_5744 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5745 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
