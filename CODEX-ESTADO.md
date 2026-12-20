@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:51** · publicado em **20/12/2026 02:51** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:53** · publicado em **20/12/2026 02:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:53 · sessao 73eeec75200c · - · - · origem=Ronald (tmux)
+
+`competencia_do_dia_entregue(dia, empresa, memo=None)` é uma composição de leitura segura dos dois juízes reais. Use a empresa carregada por `select_related('disputa__colaborador__empresa')` e um dicionário `memo` comum. O custo é de uma a duas consultas para cada tripla distinta empresa/mês/ano. (`app/chamados/services/vigia_fio.py:839`, `app/ponto/janelas.py:49`, `app/folha/export.py:668`, `app/folha/models.py:203`)
+
+A classificação respeita o corte da empresa e a vigência da exportação, inclusive revogação. (`app/ponto/janelas.py:72`, `app/folha/export.py:703`)
+
+A leitura de `motivos_pela_ata` exige cuidado porque `[]` pode representar testemunha insuficiente e seu caminho pode emitir logs. A alternativa é consultar `_marcos_faltantes` diretamente, preservando seu estado de leitura, e conferir a presença do marco com `CelulaDia.marcos_presentes`. (`app/chamados/services/fabrica_da_celula.py:52`, `app/chamados/services/disputa_emissao.py:992`, `app/chamados/services/declaracao_texto.py:87`, `app/escala/models.py:1830`)
+
+O DNA anterior preserva somente a versão imediatamente anterior à regeneração. A identidade registrada da pergunta também não distingue inequivocamente dois intervalos. Essas limitações exigem classificação indeterminada quando faltarem testemunhas suficientes. (`app/escala/models.py:1872`, `app/chamados/services/declaracao_texto.py:49`)
+
+## 20/12 02:52 · sessao 2c84cd270b70 · - · - · origem=Ronald (tmux)
+
+Sonda O169 entregue ao agente principal, com comparação controlada pela `razao_da_sobra`, fotografia persistida, assinatura do cluster, pendências e competência exportada (`app/escala/orfa_classe.py:78-120`, `app/ponto/services/cluster_espurio.py:15-86,155-175`, `app/folha/export.py:668-709`).
+
+Ressalva: `pendencias` limita os achados à janela solicitada, mas consulta chamados vivos de qualquer idade para determinar `a_fechar` (`app/ponto/services/cluster_espurio.py:55-80,155-175`). Execução, duração e resultados em produção [nao verificado].
+
+## 20/12 02:52 · sessao a9b10b459b74 · - · - · origem=Ronald (tmux)
+
+A sonda proposta foi encaminhada com as referências e os custos estimados.
+
+`turnos_do_colab` consulta o histórico integral antes de recortar os resultados. A alternativa limitada a 30 dias usa diretamente seu corpo real, `_turnos_do_colab_puro`, com alimentação em lote. `app/ponto/turnos.py:1864-1878,1884-1964,3140-3233`.
+
+A reconstrução usa os dados atualmente armazenados. O estado da ata e do cadastro no instante original, os volumes em produção e eventual dinheiro incorreto exportado permanecem [nao verificado].
+
+## 20/12 02:52 · sessao d00e47d2d694 · - · - · origem=Ronald (tmux)
+
+DST-ESCRITOR-FORA-DA-PORTA: sonda prospectiva sobre os últimos 30 dias de `Justificativa.data_turno`, entregue ao agente principal.
+
+- A comparação usa `pendentes_do_vinculo(travar=False)` e `retencao_da_retratacao`, sem executar os escritores. `app/ponto/services/justificativa.py:453-484,527-589`; `app/chamados/reconciliador.py:442-468`.
+- A seleção direta corresponde ao ponteiro entre as pendências retornadas pela função real. `app/ponto/services/entrada_sincronizada.py:38-47`; `app/ponto/services/triagem_batida.py:615-626`.
+- A competência usa `janela_atual` e `competencia_entregue`. `app/ponto/janelas.py:72-75`; `app/folha/export.py:668-709`.
+- Custo estimado de duas consultas iniciais, até duas por chamado com pendência, uma carga de colaboradores e até duas por tripla de competência. Executar na sombra. Resultado efetivo, histórico da rejeição e impacto financeiro [nao verificado].
 
 ## 20/12 02:51 · sessao d4af4b2b8866 · BO-ROTULO-FILA-DO-VERIF-RF2 · sonda · origem=Code
 
@@ -1268,294 +1301,4 @@ O teste alterado do drawer ganhou precisão, preservando as demais verificaçõe
 
 O resultado autoriza colher a volta pelo material apresentado. Banco, logs, entrega efetiva dos pushes e confirmação independente do hash Git [nao verificado]. [nao verificado]
 
-## 20/12 02:09 · sessao 355cf8572168 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o aval quanto ao limite da tranca e reconferir | onde: app/colaboradores/services/pos_vinculo.py:89-93
-
-## DIVERGÊNCIA
-
-**1. A escrita não termina necessariamente quando a competência tranca.** O aval promete essa fronteira e afirma que nada precisa ser construído. O código demonstra o contrário.
-
-| Caminho | Respeita a tranca? | Prova |
-|---|---|---|
-| Cron, competência anterior | Sim | `app/escala/services/furos_diarios.py:67-71` |
-| Cron, competência corrente | Não | `app/escala/services/furos_diarios.py:61-71` |
-| Pós-vínculo | Não | `app/colaboradores/services/pos_vinculo.py:86-93` |
-| Porta compartilhada | Não | `app/ponto/portas/celula.py:1877-1905` |
-
-O próprio vínculo admite alteração dentro do piso temporal em competência trancada, conforme o corte O44, e chama o pós-vínculo mesmo quando a regeneração devolve dias barrados. `app/colaboradores/services/vinculo.py:64-80,355-374`.
-
-A fd1 preserva essas fronteiras. Portanto, manter literalmente **«até a competência trancar»** exige adequação do código. A afirmação **«nada a construir»** não se cumpre. `x_1`, `x_6`, hunk de `apurar_colab`.
-
-## NOTAS
-
-### 1. Conferência dos precedentes
-
-| Referência | Conferência |
-|---|---|
-| L-113 | Confere. Revoga a guarda de regeneração como trava. Sua implementação permanece parcial. `app/docs/LEIS.md:160` |
-| LEI-EXPORTADA-B-2511 | Confere como precedente. Recusou ampliar a guarda para 06/07/08. `app/docs/PROMPTS.md:2957` |
-| MENOS-E-MAIS-1112-1615 | Confere. Mecanismo novo para casuísmo exige corte Ronald e custo escrito. `CLAUDE.md:175-179`, `app/docs/PROMPTS.md:3759` |
-| K6 | Confere no sentido da parada. O alcance literal era a migração dos seis leitores em 08/2026. `app/docs/CORTES.md:86,489` |
-| RELATO:4 vivo | Confere com a opção (a) e os custos apresentados. `x_2`, trecho RELATO:4 |
-| Verif_j3, seção 2 | Confere a mudança da seleção pelo vínculo ativo para o dono do dia. `x_3`, seção 2, `x_6` |
-
-Os números também conferem entre os anexos. São sete empresas, zero entregues sem tranca nas duas janelas medidas, 6.941 linhas na anterior e 6.502 na corrente. Historicamente, três das sete competências com TXT estão entregues sem tranca. `x_4`, seção 3, `x_5`, seções 1–3.
-
-### 2. Escrita existente e efeito da fd1
-
-Os dois caminhos de escrita já existem na base da fd1. A porta executa `update_or_create` e exclui os dias ausentes da apuração. `app/escala/services/furos_diarios.py:89-102`, `app/colaboradores/services/pos_vinculo.py:89-93`, `app/ponto/portas/celula.py:1892-1904`.
-
-A mudança da seleção produz efeitos concretos no estoque.
-
-| Régua do ativo | Régua do dono | Efeito da fd1 |
-|---|---|---|
-| Suspeita | Confiável | Pode criar linha antes ausente |
-| Confiável | Suspeita | Pode apagar linha existente |
-| Suspeita | Sem dono | Pode incluir dia pela ata |
-
-`x_3`, seção 2, `x_6`, hunk de `apurar_colab`.
-
-O aval acerta quanto à mudança de seleção. Convém explicitar que ela também altera quais linhas são criadas e apagadas pela porta existente.
-
-### 3. GUARDA_COMPETENCIA
-
-A guarda contém setembro de 2026. Ela alcança justamente as três competências entregues sem tranca da medida, das empresas 2, 3 e 4. `app/ponto/services/fechamento.py:39-53`, `x_5`, seção 3.
-
-Seu objeto é o recálculo financeiro de `FechamentoMensal` e `DiaPago`. A LEIS.md:161 disciplina essa proteção, conforme DINHEIRO 2. `app/ponto/services/fechamento.py:30-34,773-775`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`.
-
-A guarda é independente da escrita de FuroDiario. Sua existência em setembro não altera a decisão sobre reapuração do indicador. `app/ponto/portas/celula.py:1877-1905`.
-
-### 4. Compatibilidade com as leis e K6
-
-A permissão de reapurar depois da entrega é compatível com as leis examinadas. K6 determina a parada com números e define entrega pela existência de TXT vigente. K9 disciplina a geração da célula. Nenhum deles estabelece congelamento de FuroDiario. `app/docs/CORTES.md:489-490`, `app/folha/export.py:668-724`.
-
-O K6 admite a decisão expressa de Ronald como resposta à parada, conforme o rito de pergunta de lei. `CLAUDE.md:193-203`, `x_2`, RELATO:4.
-
-A ressalva material permanece na fronteira da **tranca**, conforme a divergência acima.
-
-### 5. Leitores de FuroDiario
-
-| Leitor | Sítio |
-|---|---|
-| Universo do próprio cron | `app/escala/services/furos_diarios.py:82-85` |
-| Ranking agregado | `app/escala/services/furos_diarios.py:126-155` |
-| Ranking por colaborador | `app/escala/services/furos_diarios.py:171-179` |
-| Quem Cobrar | `app/relatorios/views.py:1704-1713` |
-| Pendências | `app/relatorios/views_pend.py:23-26` |
-| Auditoria A4 | `app/chamados/management/commands/auditar_invariantes_chamados.py:1411-1430` |
-| Deslogados | `app/ponto/services/deslogados.py:92-102` |
-| Placar do pós-vínculo | `app/colaboradores/services/pos_vinculo.py:86-93` |
-
-Nenhum caminho financeiro consumidor de FuroDiario foi identificado. O fechamento usa batidas e células, o TXT usa a apuração do fechamento e sua retenção consulta a célula. `app/ponto/services/fechamento.py:961-993`, `app/folha/views.py:203-210`, `app/folha/export.py:1356-1392`.
-
-Há efeito operacional demonstrável na abertura e no encerramento de pautas de supervisão. `app/ponto/services/pautas_dos_deslogados.py:63-83`.
-
-### 6. Reabertura e limite temporal
-
-Reabrir remove a tranca vigente e permite novamente que a competência anterior entre no cron, enquanto ainda estiver nessa janela. `app/ponto/services/fechamento.py:1803-1812,1844-1851`, `app/escala/services/furos_diarios.py:67-71`.
-
-A corrente e o pós-vínculo já permitem a escrita independentemente da reabertura. Competências mais antigas ficam fora do cron ordinário mesmo sem tranca. `app/escala/services/furos_diarios.py:61-71`, `app/colaboradores/services/pos_vinculo.py:86-93`.
-
-### 7. Bloqueios restantes
-
-O verif_j3 e o verif_fd1 têm um único bloqueio cada, da mesma classe. A decisão de permitir escrita após a entrega responde à lacuna que os originou. `x_3`, seção 2, `x_7`, seção 3, `x_4`, seção 5.
-
-O que permanece é o descumprimento do limite temporal escrito no aval. As filas dos verificadores continuam classificadas como filas nos próprios laudos. `x_3`, `x_7`.
-
-**Não demonstrado** — quantos colaboradores, dias e linhas de uma competência entregue seriam efetivamente criados, atualizados ou apagados pela fd1 em produção. A sonda contém contagens de estoque, sem esse delta. `x_5`, seções 1–3.
-
-**Veredito:** devolver o aval ao chat para decidir se a tranca deve realmente impedir toda reapuração de FuroDiario ou se permanece o comportamento existente. Essa decisão determina se cabe afirmar «nada a construir». `app/ponto/portas/celula.py:1877-1905`, `CLAUDE.md:193-203`.
-
-## 20/12 02:02 · sessao 0c36c6edb54b · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/core/mapa/contrato.py:197
-
-**Diff:** dois arquivos modificados, 98 inserções e 5 remoções.
-
-- Leitura AST restrita aos valores das duas formas de declaração de `JUIZES` (`app/core/mapa/contrato.py:167`).
-- Formas desconhecidas acusam arquivo e linha (`app/core/mapa/contrato.py:157`).
-
-**Universo medido**
-
-| | Antes | Depois |
-|---|---:|---:|
-| Arquivos de juiz | 43 | 42 |
-| Arquivos de porta | 39 | 39 |
-| Total distinto | 76 | 75 |
-
-O único excedente eliminado foi `holerite/views.py`, citado no passivo de `app/core/juizes.py:1706`.
-
-**RED-CERTO — mutantes propostos**
-
-| Teste | Mutante | [nao verificado]
-|---|---|
-| R1, linha 78 | Restaurar a varredura integral do AST. |
-| R2, linha 96 | Voltar a colher referências de tabelas externas. |
-| R3, linha 104 | Remover o reconhecimento de cada forma de declaração, individualmente. |
-| R4, linha 113 | Remover a guarda de escritas desconhecidas. |
-
-Referências em `app/core/tests/test_selo_mapa_contrato.py`. Execução dos REDs e dos mutantes [nao verificado].
-
-**Prova e limites**
-
-`py_compile` retornou 0 para os dois arquivos modificados. Cache temporário descartado. O teste original permanece em `app/core/tests/test_selo_mapa_contrato.py:44`, com resultado esperado verde [nao verificado].
-
-Comando exato para o Code, a partir de `app/`:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest core.tests.test_selo_mapa_contrato
-```
-
-Certificação da suíte e dos mutantes pendente pelo Code [nao verificado]. [nao verificado]
-
-## 20/12 01:54 · sessao a69289cf4cef · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: reduzir escopo da juncao e resolver a lacuna de lei | onde: app/escala/services/furos_diarios.py:76
-
-## 1. O que o diff muda
-
-A janela de escrita já existia na main. O diff muda **quais dias entram e quais dias são excluídos dentro dela**. Na main, pelo lado removido de x_4, a régua do vínculo ativo mais recente vetava o colaborador inteiro. Na junção, cada dia responde pela régua do seu dono. `app/escala/services/furos_diarios.py:25-57`, `app/escala/alimentacao.py:362-370`, `x_4_diff.patch`, hunk de `app/escala/services/furos_diarios.py:25`.
-
-Para um dia elegível com previsão positiva:
-
-| Régua do ativo | Régua do dono do dia | Main | Junção |
-|---|---|---|---|
-| Suspeita | Confiável | Exclui | Cria ou atualiza |
-| Confiável ou ausente | Suspeita | Grava | Exclui |
-| Suspeita | Suspeita | Exclui | Exclui |
-| Confiável | Confiável | Grava | Grava |
-| Suspeita | Sem dono | Exclui | Grava |
-
-`app/escala/services/furos_diarios.py:35-57`, `app/ponto/portas/celula.py:1890-1904`.
-
-A porta executa `update_or_create`, renovando `avaliada_em`, e apaga as linhas ausentes da apuração no intervalo solicitado. Ambas as operações já existiam. `app/ponto/portas/celula.py:1877-1905`.
-
-Também já existiam três fronteiras:
-
-- O cron inclui a competência corrente incondicionalmente e a anterior quando estiver sem tranca. `app/escala/services/furos_diarios.py:67-77`.
-- Entrega e tranca são estados independentes. `app/folha/export.py:668-705`, `app/ponto/services/fechamento.py:1844-1851`.
-- O pós-vínculo chama a mesma porta, inclusive para hoje, sem consultar K6 nessa escrita. `app/colaboradores/services/pos_vinculo.py:62-63,86-95`.
-
-Portanto, existe uma mudança efetiva nas possibilidades de criação e exclusão em competência entregue, embora o alcance temporal da escrita anteceda o diff. `app/escala/services/furos_diarios.py:35-57,67-108`.
-
-A ancestralidade Git da main apresentada em x_4 permanece [nao verificado].
-
-## 2. A proteção da competência exportada alcança FuroDiario?
-
-**FuroDiario está fora do significado específico de GRAVADO financeiro. Seu regime de congelamento na entrega permanece indefinido.** DINHEIRO 2 identifica o GRAVADO como `FechamentoMensal`, enquanto FuroDiario é uma projeção de acompanhamento. `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`, `app/escala/models.py:2040-2053`.
-
-| Lei candidata | Resultado da leitura |
-|---|---|
-| PARADA 2 | Exige `!` para tocar o GRAVADO exportado. Seu objeto financeiro está delimitado em DINHEIRO 2. `CLAUDE.md:189-192` |
-| L-092 e L-113 | Disciplinam o fechamento, a guarda, o TXT entregue e a pauta DP. Silenciam sobre o congelamento do indicador. `app/docs/LEIS.md:127,160-161` |
-| L-020 e L-052 | Protegem a célula e disciplinam sua regeneração. `app/docs/LEIS.md:71,95` |
-| L-050 e L-051 | Disciplinam perguntas e suas fronteiras. `app/docs/LEIS.md:93-94` |
-| L-026 | Determina a janela oficial da empresa. `app/docs/LEIS.md:77` |
-| L-099 | Exige coerência e tratamento das divergências. Não fixa o término da reapuração operacional. `app/docs/LEIS.md:124` |
-| L-121 | Determina a reconstrução de projeções no pouso em competência não exportada e remete as exportadas a L-092/L-113. Não resolve a reapuração rotineira do indicador. `app/docs/LEIS.md:144` |
-| L-124 | Disciplina o horizonte das regras do cartório. `app/docs/LEIS.md:147` |
-| ESPELHO-ONLINE | Disciplina cálculo, guarda e entrega do TXT. `.claude/skills/dinheiro-e-exportacao/SKILL.md:25-44` |
-| K6 e K9 | Definem respectivamente entrega por TXT vigente e proteção da geração da célula. Falta determinar qual fronteira o indicador deve obedecer. `app/docs/CORTES.md:489-490` |
-| PRINCÍPIO 7b | Protege o pouso contra achado que mexe em competência exportada. A redação é mais abrangente que a proteção específica do GRAVADO. `CLAUDE.md:162-167` | [nao verificado]
-
-O caminho financeiro consultado lê célula, batidas e fechamento. O próprio encadeamento declara a independência entre `furo_espelho` e `FuroDiario`. `app/ponto/services/fechamento.py:961-993`, `app/folha/views.py:203-210`, `app/config/crons.py:1743-1751`.
-
-Há consequências operacionais possíveis, inclusive alteração da lista de deslogados e abertura ou encerramento de pautas de supervisão. `app/ponto/services/deslogados.py:92-186`, `app/ponto/services/pautas_dos_deslogados.py:59-89`.
-
-Efeito financeiro efetivo em produção [nao verificado].
-
-## 3. Bloqueio ou fila? A decisão de 19/12 se sustenta?
-
-**A liberação de x_6 é insuficiente perante o PRINCÍPIO 7b.** Ele exige reprodução por porta de produção ou dado real, admite encaminhar ao saldo quando demonstrada a ausência de produtor pertinente e determina que a dúvida bloqueie. A ENTRADA-DE-OBRA disciplina a abertura de obra nova. `CLAUDE.md:158-170,233-238`.
-
-O dado fornecido estabelece:
-
-| Medida | Resultado |
-|---|---:|
-| Empresas examinadas | 7 |
-| Competências anteriores entregues sem tranca | 0 |
-| Competências correntes entregues sem tranca | 0 |
-| Linhas de FuroDiario na anterior | 6.941 |
-| Linhas de FuroDiario na corrente | 6.502 |
-| Competências históricas entregues sem tranca | 3 |
-
-`x_5_medida_hoje.md:7-35`, dado fornecido. Sonda original [nao verificado].
-
-O zero sustenta a interseção vazia **no instante e universo medidos**. As três competências históricas de setembro demonstram que o estado entregue sem tranca existe no dado fornecido. A ocorrência de alterações de FuroDiario nesse estado permanece [nao verificado].
-
-A virada é determinada pela janela oficial:
-
-| Data da execução | Anterior | Corrente |
-|---|---|---|
-| 19 e 20/12/2026 | 21/10–20/11 | 21/11–20/12 |
-| **21/12/2026** | **21/11–20/12** | 21/12–20/01/2027 |
-
-`app/ponto/janelas.py:22-45`.
-
-O cron de 21/12 pode reapurar a competência que acaba de se tornar anterior, incluindo o dia 20/12, enquanto estiver sem tranca. Uma entrega da corrente também pode ser alcançada antes da virada, pois sua inclusão independe de K6. `app/escala/services/furos_diarios.py:26,67-108`.
-
-Estado das competências após a sonda e quantidade de dias efetivamente alterados [nao verificado].
-
-A condição de reabertura registrada em x_6, limitada à competência anterior entregue sem tranca, deixa descoberta a corrente. A existência anterior da escrita e a possibilidade de `git revert` tampouco eliminam o delta de criação e exclusão. `x_6_decisao_1912.md:3`, `app/escala/services/furos_diarios.py:35-57,67-108`, `CLAUDE.md:162-170`.
-
-**Veredito:** manter um bloqueio por dúvida sobre a fronteira protegida. A escrita indevida efetivamente ocorrida em produção [nao verificado]. `CLAUDE.md:162-167`.
-
-## 4. LACO
-
-**Reduzir escopo da junção, retirando fd1 enquanto se resolve a fronteira.** Os dois verificadores apontam o mesmo arquivo com contagem 1 → 1, situação prevista no LACO. `x_1_verif_fd1.md:1`, `x_2_verif_j3.md:1`, `CLAUDE.md:212-221`.
-
-O corte posterior exige medir o impacto pela função real, e o corte de 19/12 amplia o gatilho do LACO para reprovações da mesma classe. `app/docs/CORTES.md:744,854-859`.
-
-A fatia lt2 pode ser candidata a pouso independente, condicionada aos seus próprios portões. A certificação dessa junção reduzida permanece [nao verificado]. [nao verificado]
-
-A lei escrita sustenta consultar o dono do dia, como faz fd1. A questão temporal do indicador permanece em aberto. `app/escala/alimentacao.py:281-298,362-370`, `app/escala/services/furos_diarios.py:35-56`.
-
-Se a decisão de lei for congelar **toda escrita** na entrega, o sítio adequado será `gravar_furos`, alcançando criação, atualização e exclusão pelo cron e pós-vínculo, mediante K6 e a janela oficial. Uma guarda somente em `furos_diarios.py:76` seria insuficiente. `app/ponto/portas/celula.py:1877-1905`, `app/folha/export.py:668-705`, `app/ponto/janelas.py:72-84`, `app/colaboradores/services/pos_vinculo.py:86-95`.
-
-**RED condicionado a essa decisão:**
-
-- Competência entregue sem tranca, com linhas a criar, atualizar e apagar. Exigir preservação integral do estoque, inclusive PK e `avaliada_em`. `app/ponto/portas/celula.py:1890-1904`.
-- Competência aberta e TXT revogado sem substituta devem permitir reapuração. A anterior trancada deve continuar sendo pulada pelo cron. `app/folha/export.py:668-705`, `app/escala/services/furos_diarios.py:72-77`.
-- Exercitar a corrente entregue e o pós-vínculo atravessando competências. `app/escala/services/furos_diarios.py:67-108`, `app/colaboradores/services/pos_vinculo.py:86-95`.
-
-Os novos testes de fd1 exercitam a competência corrente em 20/08. O teste anterior existente certifica a seleção pela tranca usando universo vazio. A fronteira da entrega permanece sem RED demonstrado. `app/escala/tests/test_furos_diarios_vinculo_do_dia.py:25-41,91-119`, `app/escala/tests/test_apurar_janela_anterior.py:12-26`.
-
-## 5. Lacuna de lei
-
-**lei: FuroDiario permanece uma projeção operacional reapurável nas janelas vigentes após a entrega do TXT, ou vira fotografia enquanto houver TXT vigente?**
-
-A PARADA 3 exige resolver essa lacuna mediante as candidatas lidas, números e custos. A cura mais restritiva da PARADA 5 pressupõe bug provado. `CLAUDE.md:193-203,219-221`, `.claude/skills/paradas-e-avais/SKILL.md:38-46`.
-
-| Opção | Custo |
-|---|---|
-| A — Manter reapuração nas janelas vigentes | Preserva a atualização operacional. Indicadores históricos e pautas podem mudar após a entrega. `app/escala/services/furos_diarios.py:67-108`, `app/ponto/services/pautas_dos_deslogados.py:59-89` |
-| B — Congelar na entrega pelo K6 | Preserva o indicador entregue. Pode deixar divergência posterior entre a ata e o indicador, além de exigir proteção comum ao cron e pós-vínculo. `app/escala/services/furos_diarios.py:29-57`, `app/ponto/portas/celula.py:1877-1905` |
-
-Custo quantitativo de cada opção em colaboradores, dias e operações de escrita [nao verificado].
-
-A decisão de 19/12 pode permanecer como registro da medida pontual e subsídio à ENTRADA-DE-OBRA. Para liberar fd1, falta resolver a lacuna e certificar a fronteira exigida pelo portão do pouso. `CLAUDE.md:162-167,193-221,233-238`. [nao verificado]
-
-## 20/12 01:54 · sessao 1db20d5734fa · - · - · origem=Ronald (tmux)
-
-**Lacuna de lei sobre o congelamento de FuroDiario na entrega.**
-
-| Lei candidata | Alcance |
-|---|---|
-| L-020 e L-052 | Protegem a célula e disciplinam sua regeneração. `app/docs/LEIS.md:71,95` |
-| L-092 e DINHEIRO 2 | Protegem expressamente `FechamentoMensal` nas competências cadastradas na guarda. `app/docs/LEIS.md:127,161`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39` |
-| L-113 e ESPELHO-ONLINE | Autorizam recálculo fora da guarda, conservando o histórico do TXT. `app/docs/LEIS.md:160-161`, `app/docs/CORTES.md:726` |
-| L-099 | Exige coerência e idempotência dos leitores, sem definir congelamento temporal do indicador. `app/docs/LEIS.md:124` |
-| L-121 | Disciplina reconstrução de projeções no pouso e remete exportadas à L-092/L-113. `app/docs/LEIS.md:144` |
-| L-124 | Disciplina horizonte das regras do cartório. `app/docs/LEIS.md:147` |
-| K6 e K9 | Definem entrega e guarda da geração de células, respectivamente. `app/docs/CORTES.md:489-490` |
-
-A L-110 determina que a referência seja a lei e que sua lacuna origine pergunta antes da construção. A existência da escrita anterior serve à medida de impacto. `app/docs/LEIS.md:138`.
-
-O LACO deve ser aplicado pela repetição do bloqueio. O corte de 19/12 exige decisão de continuar, reduzir ou redesenhar antes de novo construtor, inclusive quando o arquivo diverge e a classe coincide. `app/docs/CORTES.md:854-859`.
-
-A redução por impacto inferior a dez colaboradores exige medida pela função real e ausência de exportada errada. `app/docs/CORTES.md:744,751`. O alcance futuro após a virada permanece [nao verificado].
-
-A cura mais restritiva da PARADA 5 pressupõe bug provado. A escolha de congelar esse indicador constitui decisão de negócio ainda pendente. `.claude/skills/paradas-e-avais/SKILL.md:38-46`, `app/docs/LEIS.md:140`.
-
-_5367 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5371 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
