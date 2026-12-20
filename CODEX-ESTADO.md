@@ -1,7 +1,128 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 19:09** · publicado em **20/12/2026 19:10** (UTC-3)
+> Ultima resposta processada: **20/12/2026 19:11** · publicado em **20/12/2026 19:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 19:11 · sessao 6bb598fe41b3 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: lacuna | proximo: fechar a classificação dos chamadores genéricos, a transição das cópias antigas e o diff da a16c | onde: bin/suite.sh:888
+
+## 1. Censo de chamadores
+
+Há **sete sítios executáveis de chamada direta** na cópia.
+
+| Sítio | `ESTEIRA_QUEM` | Identificação disponível |
+|---|---|---|
+| `bin/suite.sh:887-894` | `suite`, salvo rótulo herdado | `DIR`, caminho montado e eventual `CODEX_OBRA`. |
+| `bin/pre-push.sh:142-145` | `pre-push` | Operação push e árvore efêmera do commit. |
+| `bin/regua.sh:165-168` | `regua` | Caminho da árvore viva. |
+| `bin/regua_relogio.sh:51-56` | `regua_relogio` | Árvore viva e fuso. |
+| `bin/vigia_arvore.sh:83-85` | `vigia_arvore` | Caminho do retrato. |
+| `bin/vigia_arvore.sh:131-135` | `vigia_arvore` | Confirmação sobre a árvore viva. |
+| `bin/molde_fatia/rodar.sh:40-45` | `fatia` | Caminhos e identificadores preenchidos pelo molde. Espera de 5400 s. |
+
+A L-074 confirma os cinco scripts principais desse censo. O molde acrescenta o sétimo sítio de chamada. `app/docs/LEIS.md:103`, `bin/molde_fatia/rodar.sh:40`.
+
+### Chamadores indiretos e observadores
+
+| Caminho | Comportamento na cópia |
+|---|---|
+| Volta intermediária | Passa `--dir`, `--volta` ou `--motivo` para a suite. `bin/volta_intermediaria.sh:68-79`. |
+| Inteira e recorte | Chegam à trava da VM conforme a rota vigente. `bin/suite.sh:367-390,821-827`. |
+| Pouso/merge | Inteira certificável segue pela pista. Recorte de pouso chega à VM. Merge → deploy é o rito do lançador destacado. `bin/suite.sh:813-827`, `app/docs/BACKLOG.md:2044`. |
+| Handoff | Espia diretamente `/tmp/juliani_db_test.lock` com `flock -n`. Sem rótulo de requerente. `bin/handoff_sessao.sh:263-277`. |
+| Sombra | Possui trava própria, `logs/sombra.lock`. `bin/sombra_db.sh:23-25`, `bin/handoff_sessao.sh:263-264`. |
+| `sonda_leitura` | Executa diretamente o container de leitura, podendo selecionar árvore por `SONDA_ARVORE`. `bin/sonda_leitura.sh:226-241`. Sua participação na fila da VM [nao verificado]. |
+| ACORDA | Executa o lançador e transmite `ACORDA_GERACAO` e `ACORDA_SHA`. A suite atual recusa chegada à VM nesse modo com rc 71. `bin/acorda.py:195-201,236-245`, `bin/suite.sh:829-832`. |
+| `logs/*/lanca.sh` | O rito prevê lançadores destacados de suite, push e pouso. Seus corpos concretos estão indisponíveis nesta cópia [nao verificado]. `app/docs/BACKLOG.md:2044`. |
+
+### Perda da identidade
+
+- `CODEX_OBRA` é obrigatório no wrapper do Codex. Sua presença nos demais chamadores [nao verificado]. `bin/codex_pergunta.sh:145-146`.
+- A suite recebe `--motivo`, guarda-o em `MOTIVO` e valida `pre-opus <OBRA>` ou `pouso <OBRA>`. Na chamada interna transmite o rótulo, a medida da árvore e `--na-vez "$DIR"`, perdendo o motivo. `bin/suite.sh:207,255,887-894`.
+- O leitor existente `_obra_do_caminho` reconhece `wt-<obra>-*` e `wt-codex-<obra>-NNNNNN` pela fila viva, devolvendo identidade somente quando inequívoca. `bin/disjuntor.py:3325-3350`.
+
+O vínculo efetivo de `host_cj5`, `volta_a16c`, `volta_pr7` e `sonda_45b` com esses sítios permanece [nao verificado]. Os tempos e ultrapassagens são os declarados no anexo fornecido `x_1_aval.txt:1`.
+
+## 2. Classe pela lei escrita
+
+A referência vigente é **ORDEM-VIVA-1912-1012**, `app/docs/CORTES.md:830`, cujo marcador está em `app/docs/BACKLOG.md:8`. A referência 821 pertence à ordem substituída.
+
+| Classe | Autoridade |
+|---|---|
+| 1 — Prioritária | SELOS-LENTOS-CENSO-300, B3-SOLTA-INSTAVEL, ESMERIL-DA-FABRICA e PISTA-PESO, respeitado o passo andável. `app/docs/CORTES.json:2971`. |
+| 2 — Espinha, pouso e push | Espinha F1, BUG-PAR, F2–F9, R3 e as duas operações nomeadas. `app/docs/CORTES.json:1823`. |
+| 3 — Lateral | Entrada na VM atrás da espinha conforme a condição escrita de disponibilidade da pista. `app/docs/CORTES.json:1823`. |
+
+A leitura mínima proposta reaproveita o juiz de ordem vigente em `bin/hook_stop_fila1.py:247-287`, localiza o registro correspondente em CORTES.json e extrai os quatro IDs do sujeito da cláusula `PRECEDENCIA`. A raia INSTRUMENTO contém outras obras, portanto sua utilização integral ampliaria indevidamente a classe 1. `app/docs/BACKLOG.md:9`, `app/docs/CORTES.json:2971`.
+
+### Classificação por chamador
+
+| Chamador | Classe demonstrável |
+|---|---|
+| Suite, volta, recorte, inteira | Pela obra identificada em `CODEX_OBRA`, caminho da cópia ou motivo recuperado. `bin/suite.sh:887-894`, `bin/disjuntor.py:3325-3350`. |
+| Pouso reconhecido | Classe 1 se obra prioritária, senão classe 2. `app/docs/CORTES.json:1823,2971`. |
+| Pre-push | Classe 2 pelo rótulo próprio, ou classe 1 se comprovada a obra prioritária. `bin/pre-push.sh:142`, `app/docs/CORTES.json:1823,2971`. |
+| Régua e régua do relógio | Classe [nao verificado]. Os rótulos identificam instrumentos. `bin/regua.sh:165`, `bin/regua_relogio.sh:51`. |
+| Vigia, ambos os sítios | Classe [nao verificado]. `bin/vigia_arvore.sh:83,131`. |
+| Fatia | Depende da identidade concretamente extraída do caminho do molde. `bin/molde_fatia/rodar.sh:40-45`. |
+| Handoff | Observador, sem pedido de vez. `bin/handoff_sessao.sh:263-277`. |
+
+**Lacuna de classe residual.** O item 2 da PISTA-2-EM-USO especifica operações e obras. Ele não atribui classe a um pedido genérico sem identidade demonstrável. Colocá-lo automaticamente na lateral seria uma decisão adicional [nao verificado]. `app/docs/CORTES.json:1823`.
+
+Há uma possibilidade técnica dentro dos dois arquivos: recuperar o `--motivo` do ancestral da suite pelo `/proc`, reutilizando a prova de identidade de processo existente. A cobertura dos lançadores ainda precisa ser comprovada. `bin/hook_stop_fila1.py:658-733`, `bin/suite.sh:905-923`.
+
+## 3. Desenho mínimo proposto
+
+Desenho de PARADA 5, ainda sem implementação [nao verificado]. `CLAUDE.md:211`.
+
+### `bin/trava_teste.sh`
+
+1. **Inscrição.** Fila compartilhada derivada de `$TRAVA`, com guarda curta para registrar classe, sequência de chegada, rótulo, obra, PID, identidade de nascimento do PID e prazo. A guarda precisa estar disponível enquanto a VM está ocupada. `bin/trava_teste.sh:21,35-42`.
+
+2. **Eleição.** Sob a guarda curta, limpar bilhetes vencidos ou mortos e ordenar por `(classe, sequência)`. Somente o primeiro pode tentar adquirir o lock original da VM. Liberar a guarda entre tentativas. A inscrição serializada define a chegada. Fundamento da ordem em `app/docs/CORTES.json:1823,2971`.
+
+3. **Atomicidade.** Manter inode estável da guarda e publicar o estado da fila atomicamente. Há precedente de gravação de estado sob flock com `os.replace` em `bin/disjuntor.py:365-405`. A guarda auxiliar integra o protocolo da própria trava da VM.
+
+4. **Morte na espera.** Reaproveitar a leitura de estado e `starttime` de `/proc/<pid>/stat`, eliminando bilhete de processo morto, zumbi ou PID reciclado na próxima consulta/eleição. `bin/hook_stop_fila1.py:678-683`.
+
+5. **Posse.** Preservar o fd 9 do lock original durante todo o comando, inclusive pelos filhos. O fd da guarda curta deve ser fechado antes de executar o comando. `bin/trava_teste.sh:35-42`, `bin/suite.sh:104-109`.
+
+6. **Prazo e veredito.** Uma única contagem do `--espera`, incluindo a espera na fila. Default 3600, vencimento rc 75, retirada do bilhete e retorno do rc do comando executado. `bin/trava_teste.sh:18-42`.
+
+Um flock por bilhete isolado seria insuficiente para garantir a eleição global por classe e chegada [nao verificado].
+
+### `bin/handoff_sessao.sh` e `--quem`
+
+- Ler o estado da fila pela mesma porta de consulta de `--quem`, exibindo titular e esperantes na ordem efetiva. `bin/trava_teste.sh:16,27`, `bin/handoff_sessao.sh:263-277`.
+- A observação da VM deve evitar a aquisição do lock de execução. Uma leitura passiva do lock no kernel, cotejada com a fila, é uma possibilidade a provar [nao verificado]. Isso cobre inclusive a posse herdada por filhos após a saída do titular original. `bin/suite.sh:104-109`.
+- `livre` exige ausência de pedido de vez. A existência de fila impede esse resultado. `CLAUDE.md:143-145`.
+- A sondagem da trava própria da sombra permanece regida pelo sítio atual. `bin/handoff_sessao.sh:263-277`.
+
+### Cópias antigas — bloqueante de transição
+
+Cada suite chama a trava da própria árvore. Uma cópia que conserve o `flock -w` antigo continuará disputando diretamente o lock global, podendo ultrapassar os bilhetes do protocolo novo. `bin/suite.sh:37,888`, `bin/trava_teste.sh:35-36`.
+
+O desenho conserva a exclusão mútua entre versões pelo inode original. A garantia de precedência e FIFO global exige drenar as esperas antigas e assegurar adesão de todas as cópias ao protocolo novo. A situação dessas cópias em execução [nao verificado].
+
+## 4. Disjunção da a16c e quatro REDs
+
+**a16c:** o anexo `x_1_aval.txt:1` declara ausência de sobreposição com os dois scripts. O arquivo `logs/ESMERIL-DA-FABRICA/volta_a16c/sha` está indisponível. A disjunção efetiva com `bin/trava_teste.sh`, `bin/handoff_sessao.sh` e os dois selos permanece [nao verificado].
+
+Os quatro REDs abaixo são propostas, ainda sem execução [nao verificado].
+
+| RED | Ensaio que deve morder |
+|---|---|
+| Precedência | H segura a VM. Inscrever lateral L, intermediário M e prioritário P nessa ordem. Soltar H. Exigir P → M → L, sem sobreposição. `bin/tests/test_trava_teste.sh:116-126`. |
+| FIFO | H segura a VM. Inscrever A, B e C da mesma classe, comprovando cada inscrição antes da seguinte. Soltar H. Exigir A → B → C. `bin/tests/test_trava_teste.sh:116-126`. |
+| Morte | H segura a VM. A e B esperam. Matar A com SIGKILL. Exigir desaparecimento de A em `--quem` e execução de B quando H soltar, sem limpeza manual. `bin/tests/test_trava_teste.sh:116-136`. |
+| Espiada | H segura a VM com A esperando. Executar handoff durante a cessão. Exigir que observe o recurso sem adquirir transitoriamente o lock da VM, e A receba a vez. `bin/tests/test_handoff_sessao.sh:194-216`, `bin/handoff_sessao.sh:270`. |
+
+Os selos existentes devem conservar o isolamento por cópia da trava, com todos os arquivos da fila derivados do `TRAVA` reapontado. A inscrição precisa ser comprovada por sinal, pois uma rodada casualmente ordenada do flock atual pode passar no ensaio de FIFO. `bin/tests/test_trava_teste.sh:86-136`.
+
+O selo do handoff é pétreo por nomear `hook_stop_fila1`. Rito Codex constrói, opus confere com APROVA-DIFF em mão única. Pouso próprio de instrumento. `bin/tests/test_handoff_sessao.sh:208-216`, `bin/codex_pergunta.sh:345-358`, `CLAUDE.md:297-303`, `app/docs/LEIS.md:133`.
+
+**Fecho do dossiê:** o mecanismo de fila é desenhável. Faltam a classificação inequívoca dos pedidos genéricos, a cobertura das cópias antigas e a prova de disjunção da a16c [nao verificado].
 
 ## 20/12 19:09 · sessao 8a73b022dcb6 · - · - · origem=Ronald (tmux)
 
@@ -612,105 +733,4 @@ Ressalva de redação sobre “nada da obra foi ao ar”. Houve o merge `3d84382
 
 Os PROXIMO das demais obras estão ausentes dos anexos e da cópia examinada. A exclusividade das travas atuais permanece [nao verificado].
 
-## 20/12 18:57 · sessao b10b6c3aa3d4 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suite, Opus verificar | onde: app/pautas/services.py:216
-
-## O50 — volta 18, fatia 1/4
-
-Cura construída nos cinco arquivos autorizados. Todos passaram em `python3 -m py_compile`. Verde dos testes [nao verificado]. [nao verificado]
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D1 | Nova porta pública `complementar_pauta_sem_prazo`, responsável pela atualização, trilha e contador. A fábrica chama essa porta. `app/pautas/services.py:215-227`, `app/chamados/services/fabrica_da_celula.py:392-415` |
-| D2 | Seleção sob `PerguntaDisputa.trava_na_ordem`. Atualização condicionada à pauta continuar viva e sem prazo. `app/chamados/services/fabrica_da_celula.py:396-415`, `app/pautas/services.py:222-227` |
-| D3 | O dublê terminal da carga recebe e confere `agora=AGORA`. As asserções da C15 foram preservadas. `app/folha/tests/test_os6_fio_unico_sem_banco.py:112-118,234-241` |
-| D4 | Adequados o dublê E4 e o selo de ordem para a nova porta pública. A guarda de uma pauta por colaborador continua exigida. `app/chamados/tests/test_e4_c20.py:81-109`, `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:209-250` |
-| D5 | Preservados texto, prazo, identificador, trilha e relavra do contador. `app/pautas/services.py:222-227`, `app/chamados/services/fabrica_da_celula.py:399-420` |
-| D6 | Escopo restrito aos cinco arquivos autorizados. Nenhum novo juiz, `except`, fallback ou allowlist. `app/pautas/services.py:215-227`, `app/chamados/services/fabrica_da_celula.py:392-420` |
-
-### Trava escolhida
-
-A trava canônica é `PerguntaDisputa.trava_na_ordem`, que adquire a linha do colaborador antes da consulta ao juiz e da seleção da pauta. Duas chamadas da fábrica para o mesmo colaborador ficam serializadas até o término da transação. `app/chamados/models.py:3239,3304`, `app/chamados/services/fabrica_da_celula.py:396-420`
-
-O `UPDATE` condicionado à pauta viva e sem prazo protege também a concorrência com seu fechamento pelo DP. A escrita ocorre pelo mesmo identificador selecionado. `app/pautas/models.py:57`, `app/pautas/services.py:222-227`
-
-### Adequação adicional do E4
-
-O ambiente de fonte do E4 usa `ast.literal_eval` para carregar constantes. As duas constantes de texto da c17 passaram a ser produzidas por função. O teste recebe agora seus valores da própria fábrica, evitando uma segunda falha após resolver o erro de importação registrado em x_1. `app/chamados/tests/e4_apoio.py:71-79`, `app/chamados/services/fabrica_da_celula.py:318-319`, `app/chamados/tests/test_e4_c20.py:53,94-95`
-
-## RED-CERTO
-
-| Vermelho de x_1 | Cura |
-|---|---|
-| `test_cadastro_uma_pauta_por_colab_sob_trava` | Importação pública e dublê correspondente, mantendo a cobrança de uma escrita. `app/chamados/tests/test_e4_c20.py:81-109` |
-| `test_a_arvore_real_nao_sai_vazia_e_a_porta_conta_como_porta` | Escrita transferida ao serviço canônico. `app/core/tests/test_censo_escritas.py:298-307`, `app/pautas/services.py:215-227` |
-| `test_zero_trava_fora_de_trava_na_ordem` | Removida a aquisição avulsa de trava. `app/chamados/tests/test_e1_v7_catracas.py:387-390`, `app/chamados/services/fabrica_da_celula.py:397-415` |
-| `test_beco` | Dublê compatível com o horizonte recebido. `app/folha/tests/test_os6_fio_unico_sem_banco.py:112-118,234-241` |
-
-Nenhum teste novo. T10–T14 permanecem integrados à certificação. `app/escala/tests/test_o143_batida_sem_vinculo.py:320-438`
-
-## Mutantes
-
-Ambos conferidos quanto à sintaxe e à aplicabilidade por `git apply --check --recount` sobre réplica temporária do arquivo curado. Execução e morte dos mutantes [nao verificado].
-
-**M1 — restaura a escrita direta da pauta na fábrica.** Deve morrer no censo de escritas e no selo de ordem. `app/core/tests/test_censo_escritas.py:306`, `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:209`
-
-```diff
-diff --git a/app/chamados/services/fabrica_da_celula.py b/app/chamados/services/fabrica_da_celula.py
---- a/app/chamados/services/fabrica_da_celula.py
-+++ b/app/chamados/services/fabrica_da_celula.py
-@@ -389,7 +389,7 @@
-     from django.db import transaction
-     from chamados.models import PerguntaDisputa
-     from pautas.models import ANCORA_COLAB
--    from pautas.services import autor_sistema, complementar_pauta_sem_prazo, escrever
-+    from pautas.services import autor_sistema, escrever
-     from escala.services.leitor_celula import _fora
- 
-     cel = cel if colaborador is None else SimpleNamespace(colaborador_id=colaborador.pk, data=dia)
-@@ -411,8 +411,13 @@
-                 pauta = (_pautas_cadastro().filter(ancora_id=str(cel.colaborador_id), prazo__isnull=True)
-                          .order_by('pk').first())
-                 if pauta is not None:
--                    complementar_pauta_sem_prazo(autor_user=autor_sistema('ti'), pauta=pauta,
--                                                   texto=texto, prazo=prazo)
-+                    from pautas.services import _trilha, lavrar
-+                    anterior = pauta.texto
-+                    pauta.texto, pauta.prazo = texto, prazo
-+                    pauta.save(update_fields=['texto', 'prazo'])
-+                    _trilha(pauta, 'pauta_atualizada', {'texto_anterior': anterior, 'texto': texto,
-+                                                       'prazo': prazo.isoformat()}, ator=autor_sistema('ti'))
-+                    lavrar(departamento='dp')
-             return False
-         escrever(autor_user=autor_sistema('ti'), destinatario_departamento='dp',
-                  ancora_tipo=ANCORA_COLAB, ancora_id=str(cel.colaborador_id), remetente_informado='ti',
-```
-
-**M2 — restaura o `select_for_update` avulso.** Deve morrer na catraca de travas. `app/chamados/tests/test_e1_v7_catracas.py:387-390`
-
-```diff
-diff --git a/app/chamados/services/fabrica_da_celula.py b/app/chamados/services/fabrica_da_celula.py
---- a/app/chamados/services/fabrica_da_celula.py
-+++ b/app/chamados/services/fabrica_da_celula.py
-@@ -409,7 +409,7 @@
-         if pauta_cadastro_existente(cel.colaborador_id, cel.data):
-             if posterior:
-                 pauta = (_pautas_cadastro().filter(ancora_id=str(cel.colaborador_id), prazo__isnull=True)
--                         .order_by('pk').first())
-+                         .select_for_update().order_by('pk').first())
-                 if pauta is not None:
-                     complementar_pauta_sem_prazo(autor_user=autor_sistema('ti'), pauta=pauta,
-                                                    texto=texto, prazo=prazo)
-```
-
-## Prova
-
-- `python3 -m py_compile` nos cinco arquivos alterados, rc=0. Bytecode gerado e removido em pasta temporária autorizada.
-- Suíte, RED executado, morte dos mutantes e verde de T10–T14 [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/fabrica_da_celula.py:392, testemunha=app/pautas/services.py:216, RED=os quatro vermelhos de x_1, quem-mais-le=app/pautas/services.py:349,372 e app/folha/tests/test_os6_fio_unico_sem_banco.py:234, juizes novos=0, padrao=escritor unico
-
-_5899 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5900 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
