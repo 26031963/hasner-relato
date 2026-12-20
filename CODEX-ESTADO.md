@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 09:36** · publicado em **20/12/2026 09:36** (UTC-3)
+> Ultima resposta processada: **20/12/2026 09:37** · publicado em **20/12/2026 09:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 09:37 · sessao ba45306b5d25 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code executar RED, mutantes e suite | onde: app/colaboradores/views.py:3121
+
+### Cura
+
+- Função interna `recusar` chama o registrador canônico e entrega o mesmo motivo na resposta HTTP. `app/colaboradores/views.py:3121`
+- As quatro recusas preservam seus status, textos e ordem das checagens. A recusa por permissão passa `cid`, as demais passam `colab`. `app/colaboradores/views.py:3126`, `:3132`, `:3150`, `:3156`
+
+### Testes [nao verificado]
+
+- Quatro testes HTTP verificam usuário, colaborador, motivo, exatamente uma linha de log, status, corpo da resposta e ausência de criação de `RegularizacaoExterna`. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:118`
+- GET do formulário e regularizações válidas verificam ausência de logs de recusa. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:85`, `:99`, `:109`
+
+### RED e mutantes
+
+O RED esperado dos quatro testes novos é a ausência de registro capturado por `assertLogs`. A execução fica pendente de certificação pelo Code. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:120` [nao verificado]
+
+Cada mutante restaura a resposta HTTP original exclusivamente em uma recusa. Os quatro patches passaram individualmente por `git apply --check`.
+
+**M1 — Sem permissão.** Teste `test_regularizar_sem_permissao_grava_uma_recusa`. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:130`
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -3125,3 +3125,3 @@
+     if not tem_acao(request.user, 'regularizar_batida'):  # J3 rbac 20/07: juiz por acao
+-        return recusar(HttpResponseForbidden, 'Sem permissao para regularizar.', cid)
++        return HttpResponseForbidden('Sem permissao para regularizar.')
+     colab = get_object_or_404(Colaborador, pk=cid)
+```
+
+**M2 — Categoria inválida.** Teste `test_regularizar_categoria_invalida_grava_uma_recusa`. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:136`
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -3131,3 +3131,3 @@
+         if categoria not in validas:
+-            return recusar(HttpResponseBadRequest, 'Escolha o motivo da regularizacao.', colab)
++            return HttpResponseBadRequest('Escolha o motivo da regularizacao.')
+         motivo = (request.POST.get('motivo') or '').strip()
+```
+
+**M3 — Nenhum item.** Teste `test_regularizar_sem_itens_grava_uma_recusa`. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:141`
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -3149,3 +3149,3 @@
+         if not itens:
+-            return recusar(HttpResponseBadRequest, 'Nenhum item informado.', colab)
++            return HttpResponseBadRequest('Nenhum item informado.')
+         reg = criar_regularizacao_externa(
+```
+
+**M4 — Vínculo encerrado.** Teste `test_regularizar_vinculo_encerrado_grava_uma_recusa`. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:145`
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -3155,3 +3155,3 @@
+             from chamados.services.trilha_reabertura import MENSAGEM_VINCULO_ENCERRADO
+-            return recusar(HttpResponseBadRequest, MENSAGEM_VINCULO_ENCERRADO, colab)
++            return HttpResponseBadRequest(MENSAGEM_VINCULO_ENCERRADO)
+         return resposta_acao(request, ok=True, volta_padrao=reverse('core:dashboard'),
+```
+
+### Verificação local
+
+- Sintaxe por `ast.parse`, com `PYTHONDONTWRITEBYTECODE=1`, aprovada nos dois arquivos alterados.
+- `git diff --check` aprovado.
+- RED, execução dos mutantes, censo e suite inteira [nao verificado], conforme o rito solicitado. [nao verificado]
+
+O verde do resumo refere-se à construção e às verificações estáticas realizadas. [nao verificado]
 
 ## 20/12 09:36 · sessao 911f52b471e6 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -1902,16 +1982,4 @@ RED proposto nas quatro hospedeiras. Buscar `silva`, aguardar aplicação, abrir
 
 O histórico confirma os objetivos separados (`app/docs/RELATO.md:1780-1790`). Nenhuma dependência funcional da pr3 aparece nesses caminhos. Os diffs específicos de rf3, gv2 e rj2, sua interseção completa e sua prontidão para junção permanecem [nao verificado].
 
-## 20/12 08:17 · sessao 3572285c9964 · - · - · origem=Ronald (tmux)
-
-- **B1 confirmado.** Na main, mudar dois selects rapidamente já podia perder a última seleção. A pr3 introduz a digitação como novo produtor da corrida. Classificação: bug no caminho da fatia. Invalidar respostas ao mudar qualquer filtro, antes do debounce, preservando foco e cursor. RED: iniciar busca com empresa A, segurar resposta, selecionar B e liberar A antes do próximo GET. Exigir seleção e recorte B. (`painel_situacional.html:161-198,238-257`; anexo x6).
-- **B2 confirmado.** A falha já existia ao trocar selects e agora alcança cada busca digitada. Classificação: bug no caminho da fatia. Validar status HTTP e estrutura do partial antes da substituição, identificar falha vigente e permitir repetir. RED: digitar outro termo, simular falha de rede ou HTTP 403/500 e verificar aviso, campo disponível e recuperação. (`painel_situacional.html:178-198`; anexo x6).
-- **B3 confirmado.** A praça é persistida em cada GET que a informa. Cancelamento no navegador deixa a escrita no servidor sem ordenação. A pr3 acrescenta escritas originadas pela digitação. Uma flag explícita de leitura nas consultas de busca elimina o novo produtor e preserva o contrato dos GETs anteriores. A corrida entre duas seleções explícitas permanece como saldo anterior. RED HTTP: gravar B, completar GET antigo com praça A, `q=silva` e flag de leitura, consultar sem praça e exigir B. (`app/colaboradores/views.py:2733-2737,2922-2923`, `app/colaboradores/models.py:212-216`, `painel_situacional.html:170-181`).
-
-O único escritor de `situacional_praca` encontrado é `views.py:2735`. O teste existente comprova leitura da preferência persistida, preparada diretamente no modelo (`app/core/tests/test_selo_placar_situacional.py:232-245`).
-
-As quatro hospedeiras compartilham o partial. A correção deve abranger também a definição inicial do dashboard (`app/templates/core/dashboard2.html:28-42`) e preservar a abertura por HTMX dos três modais (`botao_painel_situacional.html:29-41`).
-
-Testes dos contraexemplos e incidência em produção [nao verificado]. Nenhum arquivo alterado. [nao verificado]
-
-_5544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5545 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
