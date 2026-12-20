@@ -1452,6 +1452,14 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 14:14 colhido O38 volta_dz4/r.rc (14:13 rc=0): 21003 testes, 0 vermelhos, ruff limpo; os 4 vermelhos da dz3 sairam. recorte_dz4 e verif_dz4 em cadeia.
 - 14:15 colhido BUG-ORFAO-COM-PAR verif_or8/r.rc (14:14 rc=124): tempo do papel esgotado, sem laudo; nao e reprovacao. recorte_or8 verde (RED vermelho, 12 mutantes mortos).
 - 14:15 DESPACHO BUG-ORFAO-COM-PAR: verif_or8_a (itens 1, 2, 3, 7) e verif_or8_b (itens 4, 5, 6, 8) -> Codex, em paralelo
+- 14:26 DESPACHO BRIEF-CITA-A-LEI-DA-ESCRITA-2012-1425: conferencia -> Codex (logs/avais/BRIEF-CITA-A-LEI-DA-ESCRITA-2012-1425/r.rc) | texto no modelo -> so depois dela verde
+- 14:26 DESPACHO REABRIR-QUESTIONARIO-DESTRUTIVO: laco_rq5 -> Codex leitura (bloqueio na rq3 e na rq5); obra sem construtor ate a decisao; a cj4 segue na VM e so pousa com a rq5 se a leitura permitir
+- 14:26 DESPACHO BUG-ORFAO-COM-PAR: laco_or8 -> Codex leitura (bloqueio na or7 e na or8); obra sem construtor ate a decisao
+- 14:26 colhido REABRIR-QUESTIONARIO-DESTRUTIVO verif_rq5/r.rc (14:20 rc=0): bloqueia 2, fila 5; B1, B2 e B4 da rq3 fechados; novo: a retirada seleciona pela coluna (juizes.py:1965), e cobertura do relogio perdida
+- 14:26 colhido BUG-ORFAO-COM-PAR verif_or8_a/r.rc (14:22 rc=0): bloqueia 2, fila 2; contexto sobrescrito por escritor concorrente e entrada nova depois da ultima leitura
+- 14:26 colhido BUG-ORFAO-COM-PAR verif_or8_b/r.rc (14:24 rc=0): bloqueia 2, fila 10; inversao de travas na declaracao de folga e o mesmo contexto sobrescrito
+- 14:26 colhido VINCULO-DE-HOJE-FORA-DO-CENSO recorte_pr7/r.rc (14:15 rc=0): controle 146 verde, RED vermelho, mutantes do placar mortos
+- 14:26 superado PIRAMIDE-DOS-JUIZES verif_jp3_c/r.rc (14:19 rc=3): nao abriu; a jp3 sera recomposta depois da cj4
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel

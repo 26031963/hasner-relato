@@ -1,7 +1,473 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 14:24** · publicado em **20/12/2026 14:24** (UTC-3)
+> Ultima resposta processada: **20/12/2026 14:29** · publicado em **20/12/2026 14:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 14:29 · sessao ece5167872f3 · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 10 | proximo: fechar a concorrencia da filiacao empresarial na pauta e certificar novamente | onde: app/escala/services/cadastro_realidade.py:545
+
+## 1. Veredito de B1 e B3
+
+| Bloqueio original | Veredito |
+|---|---|
+| B1 — Limite de HE anterior à trava | **Curado na origem.** A condição pelo limite antigo saiu. O decisor recebe o colaborador relido sob Empresa e Colaborador. O contraexemplo 0→15 está fechado. `app/chamados/reconciliador.py:1722–1730` |
+| B3 — Corte anterior à trava | **Curado na origem.** A Empresa é relida antes da consulta K10 e do cálculo da janela. O contraexemplo 21→15 está fechado. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104–121` |
+
+A execução independente dos dois contraexemplos está [nao verificado]. O placar fornecido registra os respectivos REDs na base. `x_6_placar.txt:2`.
+
+## 2. Achado bloqueante
+
+### BLOQUEIA 1 — A pauta ainda pode misturar a empresa da competência com a empresa atual do colaborador
+
+O comando protege o cadastro da Empresa. O predicado do beco materializa primeiro as células dos colaboradores daquela empresa e, em outra consulta, carrega os colaboradores exclusivamente pelos PKs selecionados. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104`, `app/escala/services/cadastro_realidade.py:538–545`.
+
+Contraexemplo:
+
+1. A tem outubro marcado como pago e corte 21. B tem novembro aberto e corte 15. C pertence a A e possui um beco válido em 18/10.
+2. A pauta trava A e seleciona a célula de C. `app/escala/services/cadastro_realidade.py:538`.
+3. O cadastro transfere C para B pela porta real `salvar_inteiro`. O escritor trava C e grava sua nova empresa. A trava de A não impede essa transferência. `app/colaboradores/views.py:1432`, `:1461`, `app/colaboradores/services/colaborador.py:84–91`, `:152–160`.
+4. A segunda consulta carrega C já pertencente a B. A janela conservada continua sendo a de A. A carga da tarefa consulta a competência considerando a empresa atual de C. `app/escala/services/cadastro_realidade.py:545–552`, `app/chamados/services/tarefa_do_dia.py:612–624`.
+5. Permanecendo verdadeiro o predicado do beco, C entra na pauta ancorada em A/outubro, embora seu cadastro relido corresponda a B/novembro, aberta. `app/escala/services/cadastro_realidade.py:579–597`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:131–158`.
+
+A inconsistência está na alimentação do próprio consumidor desta volta. Existe escritor cadastral de produção capaz de produzir a intercalação. A reprodução integral do beco desde seu nascimento e a execução concorrente desse caso estão [nao verificado].
+
+Classifico como bloqueante pela mistura de filiação empresarial durante a decisão de escrita. `CLAUDE.md:162–167`.
+
+## 3. Outbox e porta composta
+
+| Situação | Veredito |
+|---|---|
+| Caminho ordinário do cron | Reconciliação sob C, fábrica sob C em outro atomic, decisão sob E→C em terceiro atomic. `app/chamados/reconciliador.py:1706–1730` |
+| Colaborador transferido duas vezes | A porta compara a empresa relida com a travada a cada tentativa. No atomic externo da execução ordinária, libera as travas da tentativa anterior antes de repetir. `app/ponto/services/fechamento.py:2332–2343` |
+| Colaborador desaparece | O `DoesNotExist` da releitura durante a entrada na porta permite baixa normal, ressalvadas falhas anteriores. `app/chamados/reconciliador.py:1725–1744` |
+| Colaborador inativo | O decisor utiliza a situação relida e veta a recusa antes do espelho. `app/ponto/services/ponta_pequena.py:49–56` |
+| Exceção dentro da decisão | Sai do atomic da HE, alcança o tratamento externo e deixa o evento pendente com tentativa acrescida. `app/chamados/reconciliador.py:1730–1738` |
+| `Empresa.DoesNotExist` ou de outro modelo | Propaga para o tratamento de falha. A captura interna é específica de `Colaborador.DoesNotExist`. `app/folha/export.py:614`, `app/chamados/reconciliador.py:1726–1733` |
+| `Colaborador.DoesNotExist` nascido dentro da decisão | Também propaga. O `else` que executa o decisor está fora da captura da entrada. `app/chamados/reconciliador.py:1725–1733` |
+
+### FILA 8 — A porta composta admite aquisição tardia de Empresa quando chamada sob Colaborador
+
+Contraexemplo concreto de uso da porta:
+
+- Um chamador abre atomic e trava C.
+- Outro ato trava E e tenta adquirir C.
+- O primeiro chama `_colaborador_do_evento_travado`, que tenta adquirir E sem conferir a ordem previamente.
+
+As aquisições ficam invertidas. Se houver transferência durante um atomic ancestral, o `continue` também pode conservar as travas anteriores até o commit externo. `app/ponto/services/fechamento.py:2334–2342`, `app/folha/export.py:599–618`.
+
+O chamador de produção localizado do consumidor é o management command, que chega pelo escopo de exclusividade, sem atomic externo declarado. Por isso, mantenho em fila. Chamador de produção do consumidor que já chegue com C travado [nao verificado]. `app/chamados/management/commands/consumir_eventos_celula.py:17–31`.
+
+### FILA 9 — A espera pela entrega alcança agora empresas com limite zero
+
+Contraexemplo concreto. Um lote contém primeiro um colaborador de empresa com limite zero cuja linha está travada por uma exportação, seguido de colaboradores de outras empresas. A m5 espera pela primeira Empresa antes de descobrir o zero. A m4 pulava essa aquisição. Os demais grupos aguardam, e o prazo de 45 segundos somente é conferido ao final do lote. `app/folha/views.py:126–157`, `app/chamados/reconciliador.py:1544`, `:1696`, `:1725`, `:1749`.
+
+A exclusividade por schema impede que a próxima execução do cron ultrapasse a execução em espera. `app/chamados/reconciliador.py:1557–1576`.
+
+A aquisição é parte expressa de D1. A degradação efetiva do tempo de drenagem, o volume afetado e a duração das esperas estão [nao verificado].
+
+### Outro chamador da porta composta
+
+O efeito mensal de `recalcular_por_evento` continua chamando a mesma porta através do efeito agendado após commit. Seu contrato permanece igual, pois a implementação da porta foi preservada. `app/ponto/services/fechamento.py:2261–2276`, `:2291–2298`, `:2323–2343`.
+
+A releitura inclui todos os campos de C e E, incluindo situação, empresa, corte, limite, ativação, vigência e piso da janela de HE. As células, decisões, batidas e o espelho continuam consultados pelo decisor dentro do escopo protegido. `app/ponto/services/fechamento.py:2330–2342`, `app/ponto/services/ponta_pequena.py:49–110`, `app/ponto/services/espelho.py:437–443`.
+
+## 4. Pauta
+
+A instância anterior de **Empresa** fornece somente o PK necessário à aquisição e à releitura. Fonte, seleção de competências, janela, texto da cabeça e âncora utilizam a releitura. Resta o problema de filiação empresarial descrito no bloqueante. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101–152`.
+
+| Efeito da desativação entre lista e trava | Resultado |
+|---|---|
+| Código de saída | O `continue` segue normalmente para a próxima empresa. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:106–107` |
+| Reversão | A empresa descartada não acrescenta PKs. Se nenhuma pauta for escrita, o arquivo não chega a ser criado. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:154–159` |
+| Resumo | A empresa descartada não acrescenta dias, colaboradores nem cabeças. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:129–130`, `:163–164` |
+| Modo seco | Continua sem `travar_entrega`. Com cadastro e dados estáveis, compartilha fonte, janela, predicado, textos e identidade da pauta. A diferença esperada é a escrita e seu contador. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:103–150` |
+
+## 5. REDs e mutantes
+
+O placar registra quatro falhas na base, seis mutantes mortos e controle verde. `x_6_placar.txt:1–8`. [nao verificado]
+
+| Caso | Asserção discriminante identificada |
+|---|---|
+| RED T9a | Exige uma recusa após 0→15. `app/folha/tests/test_consumidores_competencia_paga.py:383` |
+| RED T9c | Exige recusa sem falha e registro exclusivo de B antes de C. `app/folha/tests/test_consumidores_competencia_paga.py:433–434` |
+| RED T6b | Exige zero cabeça e zero filha em outubro. `app/folha/tests/test_consumidores_competencia_paga.py:636–637` |
+| RED T6c | Exige que somente o dry consulte a fonte da empresa desativada. `app/folha/tests/test_consumidores_competencia_paga.py:655` |
+| M1 | Restaura seleção pelo limite antigo. T9a exige a recusa ausente. `app/folha/tests/test_consumidores_competencia_paga.py:383` |
+| M2 | Entrega o cadastro antigo. T9a e T9b exigem resultados opostos após a alteração. T9c exige a Empresa correta. `app/folha/tests/test_consumidores_competencia_paga.py:383`, `:388`, `:433–434` |
+| M3 | Trava A e relê C em B. T9c exige a decisão válida sob B. `app/folha/tests/test_consumidores_competencia_paga.py:433–434` |
+| M4 | Suprime a releitura da Empresa. T6b e T6c discriminam corte e atividade antigos. `app/folha/tests/test_consumidores_competencia_paga.py:636`, `:655` |
+| M5 | Suprime o descarte da inativa. T6c discrimina a consulta indevida. `app/folha/tests/test_consumidores_competencia_paga.py:655` |
+| M6 | Engole a falha da recusa. T10 exige ausência de baixa, tentativa acrescida e reversão da decisão. `app/folha/tests/test_consumidores_competencia_paga.py:468–472` |
+
+Todos os nomes de testes vermelhos do placar coincidem com as mordidas esperadas. Os tracebacks e a identificação da asserção que efetivamente encerrou cada execução estão [nao verificado]. [nao verificado]
+
+**T9b é controle verde na base.** A m4 já entrava no segundo atomic quando o limite inicial era positivo e então relia o cadastro. O limite atualizado para zero interrompia o decisor. A ausência de T9b entre os quatro vermelhos é coerente com esse comportamento. `app/ponto/services/ponta_pequena.py:117`, `x_6_placar.txt:2`.
+
+### Qualidade das testemunhas
+
+- As duas conexões são comprovadas pela comparação de PIDs PostgreSQL, com confirmação do escritor antes de prosseguir. `app/folha/tests/test_consumidores_competencia_paga.py:60–78`.
+- T9a–T9c utilizam registro real das batidas, cartório, leitura dos nove minutos e emissão real do evento. `app/folha/tests/test_consumidores_competencia_paga.py:318–342`.
+- T9c prova a transferência **entre os atomics**. A transferência durante a aquisição da Empresa e a repetição dupla da porta continuam sem testemunha nesta volta. `app/folha/tests/test_consumidores_competencia_paga.py:409–419`.
+- T6b e T6c usam escritor cadastral e comando reais. O beco continua montado diretamente pela fixture, inclusive ata e veredito. Essa ressalva integra a FILA 3 herdada. `app/folha/tests/test_consumidores_competencia_paga.py:584–628`, `app/escala/tests/test_f3_beco1_folga_na_lista.py:91–127`.
+
+### Os três dublês ajustados
+
+Preservaram suas asserções de relógio, retratação, carimbos, falha e reprocessamento. O `nullcontext` representa a entrada na porta composta, sem provar suas travas. A prova específica de precedência permanece no T9 e no T9c. `app/chamados/tests/test_os6_relogio_memoria.py:750–760`, `app/ponto/tests/test_e4b_c5_sem_banco.py:248`, `:443–452`, `app/ponto/tests/test_os6_turno_aberto_saida.py:520`, `:618–669`, `app/folha/tests/test_consumidores_competencia_paga.py:300–304`, `:434`.
+
+### Asserção retirada do T9
+
+**Retirada correta.** A ausência de aquisição da Empresa com limite zero era precisamente o atalho que permitia B1. Permanecem zero consulta ao espelho, zero recusa, zero falha e baixa do evento. `app/folha/tests/test_consumidores_competencia_paga.py:306–316`.
+
+## 6. Classes de reprovação
+
+| Classe | Veredito |
+|---|---|
+| Segundo juiz | Nenhum juiz adicional introduzido. K10 continua sendo consultado pelo decisor e pela pauta. `app/ponto/services/ponta_pequena.py:58–64`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:108` |
+| Derivação paralela | Janela e minutos continuam saindo das autoridades existentes. `app/ponto/services/ponta_pequena.py:75–81`, `app/ponto/services/he_pendente_lavrado.py:90`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:120` |
+| Ordem de trava | Correta na entrada ordinária da HE. Ressalvas das FILAS 8 e 9. `app/ponto/services/fechamento.py:2334–2342` |
+| Órfão | A importação antiga de `travar_entrega` saiu do consumidor. `app/chamados/reconciliador.py:1675–1679` |
+| Selo sem mordida | Os seis mutantes têm asserções discriminantes identificadas. A prova dos tracebacks está [nao verificado]. `x_6_placar.txt:3–8` |
+| Texto que diz mais que código | O compromisso de uso da Empresa relida está atendido. A proteção integral da filiação empresarial na pauta permanece bloqueada. `app/escala/services/cadastro_realidade.py:538–545` |
+
+### FILA 10 — Dublês residuais da aquisição antiga
+
+Os três ambientes ainda fornecem `travar_entrega=Mock()` diretamente em `folha.export`, embora a nova porta simulada simplesmente devolva o colaborador por `nullcontext`. Esses atributos deixaram de representar a aquisição da etapa HE. `app/chamados/tests/test_os6_relogio_memoria.py:749–750`, `app/ponto/tests/test_e4b_c5_sem_banco.py:243–248`, `app/ponto/tests/test_os6_turno_aberto_saida.py:468`, `:520`.
+
+## 7. Fila herdada da m4
+
+Os sete achados anteriores permanecem contabilizados.
+
+| Fila | Contraexemplo conservado |
+|---|---|
+| 1 — Migration | Tabela com índice correto e FK de autoria ausente passa na conferência. `app/folha/migrations/0014_competenciapagaforadosistema.py:21` |
+| 2 — Catraca | Alias `f = form` seguido de `f.save()` escapa da conferência literal. `app/core/censo_escritas.py:609`, `:734` |
+| 3 — Testemunhas | Publicação de holerite e produção integral do beco continuam sem testemunha de origem. `app/folha/tests/test_competencia_ja_paga.py:221`, `app/escala/tests/test_f3_beco1_folga_na_lista.py:91` |
+| 4 — K10 em dois instantes | Marcar após a leitura da marca e invalidar o TXT antes da segunda leitura pode produzir falso negativo. Produtor real de invalidação sem substituta [nao verificado]. `app/folha/services/competencia_paga.py:52–68` |
+| 5 — Retomada | Desfazer uma marca após a baixa do evento pode deixar o dia sem novo evento. `app/folha/services/competencia_paga.py:124`, `app/ponto/services/vigia_de_hora.py:108–124` |
+| 6 — Vocabulário | Pagamento exclusivamente externo continua recebido como `entregue=True`. `app/ponto/portas/he.py:411`, `app/ponto/services/gestao_he.py:519` |
+| 7 — Registro | K10 implementado permanece ausente do registro vivo. `app/folha/services/competencia_paga.py:37`, `app/core/juizes.py:185–188`, `:352–362` |
+
+## 8. Certificação e limite do laudo
+
+A volta fornecida registra o hash solicitado, **20.993 testes, zero vermelhos e Ruff verde**. `x_7_volta.txt:1`. [nao verificado]
+
+A execução independente, a confirmação independente do hash, a incidência dos contraexemplos em produção e a comparação monetária da frota estão [nao verificado].
+
+B2 permanece reservado à junção, conforme o escopo informado. Sua cura nessa junção está [nao verificado].
+
+Laudo entregue em leitura estática, sem alterações de arquivos.
+
+## 20/12 14:29 · sessao a05dfbc9871e · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver o aval corrigido ao chat | onde: app/chamados/tests/test_e1_v13_ordem.py:3
+
+## DIVERGÊNCIAS
+
+### 1. A ordem atribuída à E1 está errada
+
+A **E1-ORDEM-POR-TRANSACAO** determina que toda transação que escreve Disputa, Chamado ou Pergunta trave antes o Colaborador dono. Havendo vários colaboradores, a aquisição ocorre por PK crescente. A ordem global dessas entidades é Colaborador → Disputa → Chamado → Pergunta. A regra está implementada e permanece vigente. (`app/chamados/tests/test_e1_v13_ordem.py:3-7`, `app/chamados/models.py:3241-3249`, x_2 `BACKLOG.md:2140`.)
+
+A ordem Empresa → Colaborador pertence ao contrato da trava da entrega, inclusive ao aval **LEIS-MADRUGADA-2711-0825**, item 4. (`app/folha/export.py:599-604`, `app/chamados/tests/test_e4c_f5_c4_red.py:1128-1131`.)
+
+**Frase corrigida:** “E1-ORDEM-POR-TRANSACAO (Colaborador antes de Disputa, Chamado e Pergunta, por transação, com os donos em ordem de PK); LEIS-MADRUGADA-2711-0825 item 4 (Empresa antes do Colaborador quando a trava da entrega for exigida).”
+
+### 2. O aval da E4B citado foi substituído
+
+O **E4B-RECALCULO-FORA-DA-TRAVA-0612-1200** foi substituído integralmente cinco minutos depois pelo PACOTE-0612-1205. A solução técnica do outbox foi posteriormente aprovada pelo **LIBERA-E4B-0612-1550**. (x_2 `PROMPTS.md:3574`, `RELATO.md:5621`, `RELATO.md:529`; `app/docs/PROMPTS.md:3591`.)
+
+**Frase corrigida:** “PACOTE-0612-1205 item 3 e LIBERA-E4B-0612-1550 (recalculo da regen pelo outbox existente, com trilha do veto e sem travar a Empresa em toda regeneração).”
+
+### 3. A proibição de `on_commit` está generalizada indevidamente
+
+O **O-OUTBOX-CONTRATO-DE-ENTRADA** exige a gravação do `EventoCelula` no mesmo atomic do veredito. O consumidor executa o processamento posteriormente. O próprio `LEIS.md` classifica esse corte entre os atos. (`app/docs/CORTES.md:565`, `app/docs/LEIS.md:212`, `app/docs/LEIS.md:391`.)
+
+Há usos existentes de `on_commit` amparados por decisões escritas.
+
+- FECHAMENTO-ONLINE, para preservar a batida de chão diante de falha no recálculo. `app/ponto/services/fechamento.py:2184-2200,2282-2284`.
+- CONTRATO-20-DOIS-EVENTOS, E2, para reavaliação após regeneração. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:1-9`, `app/ponto/portas/celula.py:626`.
+- As próprias guardas citadas no aval utilizam sentinelas `on_commit` para acompanhar a duração das travas. `app/chamados/services/trava_do_colaborador.py:33-40,84`, `app/folha/export.py:583-586,618`.
+
+**Frase corrigida:** “Nos fluxos sujeitos ao contrato do outbox, o evento durável nasce no atomic do fato e é processado pelo consumidor. Respeitar os usos de `on_commit` previstos nos desenhos aprovados.”
+
+### 4. O modelo de brief versionado não foi localizado
+
+A existência de um arquivo específico de modelo está **[nao verificado]**. A regra existente aponta briefs em `logs/<OBRA>/`, diretório ignorado pelo Git. A cópia disponível é produzida por `git archive`. (`bin/disjuntor.py:3253-3260`, `.gitignore:53-54`, `bin/codex_pergunta.sh:34`.)
+
+O PRONTO pode ser cumprido alterando a conduta versionada que já rege os briefs e verificadores.
+
+**Frase corrigida:** “Registrar a conduta no bloco CODEX item 5(a) da skill `cura-e-selos`, pelo rito da petrea.”
+
+Fundamento: `.claude/skills/cura-e-selos/SKILL.md:38-45`, `CLAUDE.md:293-306`.
+
+### 5. A medida de 48 verificadores e 30 bloqueados não confere com x_3
+
+Na janela indicada, considerando as colheitas diretas de `verif_*/r.rc`, até 20/12 às 14h, a recontagem é:
+
+| Resultado | Quantidade |
+|---|---:|
+| Laudos com bloqueio | 24 |
+| Laudos sem bloqueio | 19 |
+| RC 0 sem veredito informado | 1 |
+| Verificadores não abertos | 7 |
+| Verificador superado, RC 9 | 1 |
+| Total de colheitas | **52** |
+
+Prova da recontagem em x_3:
+
+- Com bloqueio: RELATO:649, 668, 673, 702, 714, 739, 900, 992, 1021, 1025, 1040, 1067, 1109, 1131, 1219, 1225, 1233, 1306, 1333, 1339, 1341, 1376, 1384, 1401.
+- Sem bloqueio: RELATO:631, 632, 675, 781, 786, 855, 859, 877, 919, 922, 923, 972, 987, 1058, 1080, 1108, 1182, 1362, 1444.
+- Demais: RELATO:621, 704, 910, 1013, 1135, 1164, 1291, 1300, 1313.
+
+Entre os 43 laudos com veredito conhecido, **24/43 = 55,8% com bloqueio**. O resumo adicional da pr3, com sete bloqueios, aparece em x_3 RELATO:21. Incluí-lo resulta em 25/44 = 56,8%.
+
+A proporção alegada de 30/48 corresponde a 62,5%. A origem desses dois números e a atribuição de aproximadamente metade dos bloqueios à escrita concorrente permanecem **[nao verificado]**.
+
+**Frase corrigida:** “Na amostra fornecida, 24 dos 43 laudos com veredito conhecido têm bloqueio; a medida integral e a distribuição por lei serão conferidas nos registros completos.”
+
+### 6. O PRONTO precisa definir a unidade e a janela
+
+A janela apresentada no aval tem 19 horas. A fórmula escrita conta verificadores de todas as voltas, inclusive de uma mesma obra. Por exemplo, ABONO tem a9 bloqueado e a10 e a11 verdes. (x_1; x_3 RELATO:649, 781, 1362.)
+
+O rendimento por primeiro laudo de cada obra exigiria consultar seu histórico anterior. A cobertura desse histórico e as citações literais das leis nos laudos anteriores estão **[nao verificado]**.
+
+**Frase corrigida:** “Medir a proporção de laudos concluídos sem bloqueio, em todas as voltas, nas 24 horas anteriores e posteriores à entrada em vigor da conduta. Contar as citações por lei nos laudos existentes, identificando lacunas de registro.”
+
+## NOTAS
+
+### ATOMICIDADE-DA-PORTA
+
+Referência correta e vigente. O corte exige transação para a porta de escrita, verificação AST e prova em `TransactionTestCase`. O selo existe e a correção das violações consta como feita em 13/12. A dívida de testes continua regida pelo teto existente. (`app/docs/PROMPTS.md:1327`, `bin/tests/test_atomicidade_da_porta.sh:2-14,90-106`, `app/docs/BACKLOG.md:2689-2690`.)
+
+### PORTA-CONFERE-TRAVA
+
+Referência correta. A obra está fechada e arquivada como feita. A porta confere e entrega o dono relido sob a trava, conforme RESPOSTA-LEI-C20-PURO-2311-1450. (x_2 `BACKLOG.md:2140`, `CORTES.md:712`.)
+
+Na cópia, as chamadas diretas de `exigir_colaboradores_travados` em produção são:
+
+| Sítio | Referência |
+|---|---|
+| `DisputaSupervisao.remover_motivo` | `app/chamados/models.py:2501` |
+| `PerguntaDisputa.descarimbar_em_lote` | `app/chamados/models.py:4094` |
+| `DecisaoPergunta.registrar` | `app/chamados/models.py:5329` |
+| `reabrir_para_correcao` | `app/chamados/services/disputa_emissao.py:1852` |
+| `retratar_perguntas_absolvidas_por_celula` | `app/chamados/reconciliador.py:733` |
+| Foto E4B | `app/chamados/services/foto_e4b.py:236` |
+| `donos_relidos_sob_a_trava` | `app/chamados/services/trava_do_colaborador.py:112` |
+
+A última função também atende indiretamente outras portas, inclusive fechamento de disputa, materialização e Resolver. (`app/chamados/models.py:2326`, `app/chamados/services/materializacao.py:1167,2481`, `app/ponto/services/veredito_celula.py:261,371`.)
+
+A guarda cabe na porta que exige a trava do dono. Ela confere o registro e recusa a falta da trava. A releitura efetiva do cadastro cabe em `donos_relidos_sob_a_trava`. O juiz C20 recebe a instância, usando a estampa apenas como chave do memo. (`app/chamados/services/trava_do_colaborador.py:92-112`, `app/chamados/juizes.py:1157-1159,1234-1245`.)
+
+**Existe guarda equivalente para Empresa.** `exigir_entrega_travada`, com possibilidade de conferir também a ordem pelo argumento `antes_de`. Já é chamada em `DecisaoPergunta._conferir_estoque`. (`app/folha/export.py:650-665`, `app/chamados/models.py:5423-5435`.)
+
+### Lugar da conduta e rito
+
+- `fila-e-dossie` já exige leis herdadas com arquivo:linha para mão única. `.claude/skills/fila-e-dossie/SKILL.md:32-35`.
+- `cura-e-selos` já exige que o pre-verificador receba as leis dos sítios tocados e examine a ordem das travas. É o ponto adequado para ampliar a conduta a todo brief de escrita. `.claude/skills/cura-e-selos/SKILL.md:38-45`.
+- O disjuntor possui o leitor do conteúdo dos briefs. A pergunta de autoconferência deve ficar fora do campo `perguntas de lei`, cuja sintaxe exige resolução pelo Ronald. `bin/disjuntor.py:3153-3159,3203-3228`.
+- O diff na skill é **petrea, mão única, com opus final completo e APROVA-DIFF**. `CLAUDE.md:293-306`.
+
+### Os briefs recentes
+
+O x_4 traz censo de escritores, mas declara que a volta não os modifica. Ainda assim, D2 altera a leitura decisória em `validar_pergunta`, cabendo conferir sua relação com a porta de escrita.
+
+O x_5 já exemplifica grande parte da conduta pretendida. D3 exige ordem das travas e releitura, D4 exige releitura da Empresa e D5 exige releitura do corte. Os testes L2 a L4 verificam essas corridas. Falta citar nominalmente os cortes correspondentes. [nao verificado]
+
+### Viabilidade
+
+A conduta corrigida cabe no texto existente da skill, sem mudança de script, hook, selo ou teto. O ritual de verificação existente já comporta a conferência pretendida. (`.claude/skills/cura-e-selos/SKILL.md:38-45`, x_1 PROIBIDO.)
+
+A medida posterior pode ser registrada após 24 horas usando as colheitas existentes. A disponibilidade integral dos laudos da janela anterior permanece **[nao verificado]**.
+
+## Parágrafo proposto para o brief
+
+> Todo diff que toca porta de escrita cita, com arquivo:linha, as leis e cortes aplicáveis. Conferir ATOMICIDADE-DA-PORTA, E1-ORDEM-POR-TRANSACAO, PORTA-CONFERE-TRAVA, a ordem da trava da entrega quando exigida e os contratos vigentes do outbox. Usar as guardas existentes onde cabem. O cadastro usado na decisão é relido sob a trava? O evento durável nasce no atomic do fato quando o contrato o exige? O verificador confere essas condições pelo diff e nomeia a lei ou o corte efetivamente violado em cada bloqueio correspondente.
+
+Fundamento: `.claude/skills/cura-e-selos/SKILL.md:38-45`, `app/chamados/tests/test_e1_v13_ordem.py:3-7`, `app/folha/export.py:650-665`, `app/docs/CORTES.md:565` e x_2 `RELATO.md:529`.
+
+## 20/12 14:29 · sessao 471023eea38e · Q-VIVAS-LEITORES-SEM-JUIZ · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 4 | proximo: devolver ao construtor para preservar a porta de resposta, propagar hoje e completar a prova de custo | onde: app/chamados/services/janela_colab.py:78
+
+## 1. Perda de ações
+
+**BLOQUEIA 1 — Pergunta viva sem destino explícito perde a porta que tinha na base.**
+
+Contraexemplo concreto, percorrendo o produtor existente:
+
+1. Chamado antigo de furo, fechado, com uma pergunta respondida que satisfaz `q_vivas`, mas está morta pelo C6, como a fixture do RED. (`app/chamados/tests/test_c1_janela_colab.py:86-130`)
+2. O administrador reabre sua disputa. A reabertura do chamado pode ser recusada porque a premissa está regularizada. O chamador ignora esse retorno e cria uma nova pergunta de conversa sem `chamado_destino`. (`app/chamados/models.py:1452-1454`, `1505-1510`, `app/chamados/services/acoes_disputa.py:275-283`)
+3. Essa conversa nasce viva e é exibida no cartão do container pela regra de `chamado_que_lista`. (`app/chamados/models.py:3443-3452`, `app/chamados/juizes.py:346-350`, `1678-1679`, `app/chamados/services/fio.py:117-118`)
+4. Na base, a primeira pergunta assegura a presença do chamado. Na versão nova, ela morre no C6, a conversa fica fora da triagem inicial e sua presença impede a correção. O chamado inteiro sai. (`x_1_diff.patch`, `app/chamados/services/janela_colab.py:78-112`, `app/chamados/models.py:2700-2706`)
+5. O detalhe deixa de oferecer **Responder em Meu Atendimento**, embora exista resposta admissível pela porta do colaborador. (`app/chamados/views.py:223-240`, `1280-1287`, `app/templates/chamados/detalhe_local.html:56-58`)
+
+Há produtor para o contraexemplo no código corrente. Sua ocorrência entre os 613 chamados retirados [nao verificado].
+
+| Ação | Efeito nos chamados retirados |
+|---|---|
+| Responder ou corrigir diretamente uma pergunta morta | HTML e REST já recusavam pelo C6. `app/chamados/views.py:1280-1287`, `app/api/views.py:2568-2575` |
+| Responder pergunta viva ancorada pelo container | Regressão demonstrada no BLOQUEIA 1. |
+| Solicitar correção/reabrir questionário | Preservada quando o predicado do cartão autoriza. A porta ainda exige respostas efetivamente corrigíveis. `app/chamados/models.py:2700-2706`, `2775-2784` |
+| Declarar hora ou ausência | O formulário do cartão exige `aberto` ou `em_analise`. Esses estados permanecem entre as candidatas. `app/templates/chamados/partials/_card_atendimento.html:215-231`, `410-425` |
+| Enviar mensagem | O resolvido mantém o formulário no detalhe. O fechado já não o oferecia. Os POSTs existentes continuam podendo receber mensagem tardia. `app/templates/chamados/detalhe_local.html:374-416`, `app/chamados/views.py:1087-1096` |
+| Anexar atestado | O formulário do cartão independe do status do chamado. A autorização efetiva depende da ausência estar aberta. `app/templates/chamados/partials/_card_atendimento.html:67-74`, `app/api/views.py:3041-3047` |
+| Aceitar escala ou agenda | Ambas as portas recusam chamados em `ENCERRADOS`. `app/chamados/services/acoes_chamado.py:89-94`, `132-137` |
+
+O produtor normal de `ausencia_colab` mantém o chamado vivo enquanto a ausência está aberta. A existência, entre os retirados, de algum chamado encerrado com ausência ainda aberta, sem documento e com candidata de `q_vivas` [nao verificado]. (`app/ponto/services/ausencia.py:986-1005`, `1014-1024`)
+
+A guarda do detalhe em `views.py:233` suprime a ação de resposta do contraexemplo, embora o detalhe em si continue acessível ao titular e pelo drawer. (`app/chamados/views.py:233-240`, `389-400`, `app/templates/chamados/partials/_meus_arquivados.html:28-38`)
+
+## 2. Superado e cancelado
+
+Permanecem fora da janela quando possuem candidata com destino explícito em `q_vivas`. A base fazia o mesmo. Sem candidata, continuam fora.
+
+`ENCERRADOS` contém apenas `resolvido` e `fechado`. `cancelado` e `superado` pertencem ao conjunto mais amplo `TERMINAIS`. A implementação respeita literalmente D2. (`app/chamados/catalogo/motor.py:24-32`, `app/chamados/services/janela_colab.py:78-84`, `x_1_diff.patch`)
+
+## 3. Eleição e universo da correção
+
+**Conferem para o predicado de correção, com dados e relógio estáveis.**
+
+| Degrau | Verificação |
+|---|---|
+| Eleição da disputa | Mesmas funções `_carga_disputas_do_fio` e `disputas_do_chamado_em_lote`. `app/chamados/services/janela_colab.py:94-97`, `app/chamados/services/fio.py:308-309`, `348-349` |
+| Prioridade | Aberta própria primeiro, depois disputa aberta da pergunta de maior PK pelo destino. `app/chamados/services/fio.py:161-182` |
+| Universo | Inclui perguntas fora de `q_vivas` e perguntas sem destino ancoradas pelo container. `app/chamados/services/janela_colab.py:99-108`, `app/chamados/services/fio.py:330-347` |
+| Predicado | Filtra as perguntas da disputa eleita e chama o mesmo método do cartão. `app/chamados/models.py:2700-2706`, `app/chamados/services/fio.py:255-257`, `601` |
+
+Contraexemplo de divergência entre **ações do cartão e visibilidade** demonstrado no BLOQUEIA 1. Uma divergência exclusivamente entre os dois predicados de correção, mantendo o mesmo estado e instante, [nao verificado].
+
+## 4. Relógio
+
+**BLOQUEIA 2 — D4 está incompleta no caminho da correção.**
+
+A primeira avaliação entrega `hoje` ao C6, inclusive aos degraus da janela viva e da materialização. (`app/chamados/services/janela_colab.py:89`, `app/chamados/juizes.py:1667-1687`, `1719-1720`)
+
+Na segunda avaliação, `permite_correcao_no_cartao` chama `aguarda_o_colaborador`, que chama `fio_vivo` sem `hoje`. (`app/chamados/services/janela_colab.py:112`, `app/chamados/models.py:2704-2706`, `app/chamados/services/fio.py:226-237`)
+
+Contraexemplo: chamado de outubro com uma resposta morta e outra pergunta sem resposta, carimbada por `VIA_CELULA_ABSOLVEU`, cuja célula perdeu o veredito e cuja jornada apresenta falta. Para `hoje=20/01/2027`, o fato de outubro está fora da janela viva. Em 20/12/2026, ainda pode estar dentro. A primeira passagem pode considerar ambas mortas e a segunda considerar a pergunta pendente, impedindo a correção. (`app/chamados/juizes.py:649-687`, `783-798`, `1666-1687`)
+
+Para leitores sem `hoje` explícito, o resultado do C6 coincide enquanto o dia local permanece o mesmo. A travessia da meia-noite pode produzir diferença, pois a primeira passagem fixa o dia e a segunda volta ao relógio corrente. (`app/chamados/services/janela_colab.py:62`, `app/chamados/juizes.py:658-662`)
+
+O teste B verifica a propagação em seu ramo, sem alcançar a avaliação da correção. (`app/chamados/tests/test_c1_janela_colab.py:139-149`)
+
+## 5. Custo nas quatro portas
+
+**BLOQUEIA 3 — A prova de D7(f) cobre somente os degraus baratos.**
+
+Existe carga integral em lote do C6 empregada por outros leitores, incluindo calendário e tarefa do dia. A implementação nova utiliza o lote da tranca e deixa a falta e a materialização no caminho avulso. A carga integral tem contrato temporal próprio, que precisa ser respeitado na integração. (`app/chamados/services/carga_pergunta_viva.py:67-175`, `app/colaboradores/services/calendario.py:210-211`, `app/chamados/services/tarefa_do_dia.py:677-684`)
+
+### Consultas do seletor
+
+Contagem estática, considerando empresa já carregada e uma avaliação do queryset devolvido.
+
+| Candidatas fora da janela | Consultas |
+|---|---:|
+| Zero | 2 |
+| Uma em chamado não encerrado | 3 |
+| Muitas em chamados não encerrados | 3 |
+| Uma ou muitas encerradas | 3 + tranca + degraus avulsos + eventual carga da correção |
+
+Fundamento em `app/chamados/services/janela_colab.py:62-114`. A empresa com FK fria pode acrescentar uma consulta. (`app/chamados/services/janela_colab.py:42`)
+
+A tranca consulta uma vez por empresa e competência, com consultas adicionais por etapas da trilha humana. A correção acrescenta a carga das disputas, eventual eleição pelo destino, complementação de perguntas e outra tranca. (`app/chamados/juizes.py:1197-1218`, `1403-1409`, `1448-1502`, `app/chamados/services/janela_colab.py:94-112`)
+
+### Degraus que escapam do lote
+
+- Decisões, célula e destino chegam carregados. A comparação resposta/lâmpada trabalha sobre esses dados. (`app/chamados/services/janela_colab.py:72-75`, `app/chamados/models.py:5038`, `app/chamados/juizes.py:1510-1569`)
+- Degrau da falta consulta ausência, vínculo e turnos por pergunta. (`app/chamados/juizes.py:1667-1673`, `app/escala/servico_jornada.py:349-365`, `401-405`)
+- Degrau da materialização pode repetir a classificação da falta e consultar batida plantada, batida no slot, turno e trilha de retratação. (`app/chamados/juizes.py:789-793`, `806-831`, `883-891`, `294-305`)
+
+Contraexemplo para D7(f): dois versus dez chamados encerrados, cada qual com pergunta sem resposta, célula sem veredito e dia dentro da janela viva. A consulta de ausências do degrau da falta cresce com a quantidade de perguntas, mesmo na mesma competência. (`app/chamados/juizes.py:1666-1674`, `app/escala/servico_jornada.py:349-351`)
+
+### Custo nos leitores
+
+| Porta | Avaliação e trabalho adicional |
+|---|---|
+| API v2 | Seletor avaliado pelo `sorted`, prefetch de followups e nova carga dos cartões. Já consulta separadamente o C6 pelo `consulta_do_app`. `app/api/views.py:989-1005` |
+| Meu Atendimento | Prefetch de followups e autores. Reavalia o queryset derivado `_vivos` e executa consultas de crédito. `app/chamados/services/fio.py:462-473`, `649-657`, `app/chamados/services/raiox.py:71-77` |
+| Detalhe | Paga a triagem de todas as candidatas do colaborador para testar `.exists()` de um único chamado. Se positivo, carrega seu cartão. `app/chamados/views.py:233-236` |
+| Arquivados | Materializa os IDs do seletor, consulta `count()` e busca até 50 registros do complemento. `app/chamados/views_arquivar.py:207-220` |
+
+A reavaliação do queryset no fio não executa novamente o corpo Python do seletor. Ela reutiliza a restrição de IDs já calculada. (`app/chamados/services/janela_colab.py:114`, `app/chamados/services/fio.py:649-653`)
+
+O total de consultas de cada endpoint completo [nao verificado].
+
+## 6. Auditor I6
+
+Preserva o sentido, em uma leitura estável. O I6 já exigia simultaneamente pergunta viva e destino alcançável. Toda pergunta viva com destino explícito que passava pela base continua protegida pela exceção do C6. (`app/chamados/management/commands/auditar_invariantes_chamados.py:530-548`, `app/chamados/models.py:4243-4250`, `app/chamados/services/janela_colab.py:78-89`)
+
+O I6 continua recusando a existência de porta quando o destino é nulo. Portanto, ele não certifica a ausência da regressão do BLOQUEIA 1. (`app/chamados/management/commands/auditar_invariantes_chamados.py:530-532`, `540-547`)
+
+## 7. RED, mutantes e volta
+
+O RED A tem o motivo correto por inspeção. Uma resposta de 19:02 diante da luz de 19:00 passa por `q_vivas`, morre pelo C6 e, na base, mantém o chamado indevidamente na lista. (`app/chamados/tests/test_c1_janela_colab.py:86-137`, `app/chamados/juizes.py:1562-1569`, `1631`, `app/chamados/models.py:4277-4280`, `x_1_diff.patch`)
+
+| Mutante proposto em x_2 | Mordida esperada e compatível com x_4 |
+|---|---|
+| M1 — aceitar todas as candidatas | A exige exclusão. `test_c1_janela_colab.py:133` |
+| M2 — ignorar pergunta viva | B exige inclusão. `test_c1_janela_colab.py:147` |
+| M3 — retirar proteção do aberto | C exige inclusão. `test_c1_janela_colab.py:156` |
+| M4 — nunca preservar correção | D exige inclusão. `test_c1_janela_colab.py:169` |
+| M5 — sempre preservar correção | D verifica limite e eleição. `test_c1_janela_colab.py:172-176` |
+| M6 — consultar C6 dentro da janela | E exige ausência de chamadas ao juiz. `test_c1_janela_colab.py:194` |
+| M7 — retirar prefetch | F compara consultas. `test_c1_janela_colab.py:222-228` |
+| M8 — omitir `hoje` na primeira passagem | B inspeciona o argumento. `test_c1_janela_colab.py:149` |
+| M9 — eleger a disputa da primeira candidata | D introduz a aberta própria. `test_c1_janela_colab.py:175-176` |
+| M10 — omitir perguntas adicionais | D introduz a pergunta validada fora de `q_vivas`. `test_c1_janela_colab.py:178-186` |
+| M11 | Troca literal e asserção que falhou [nao verificado]. |
+
+**FILA 1 — Certificação incompleta dos mutantes.** O placar informa os nomes dos testes que falharam. As asserções efetivamente atingidas, as trocas executadas e a identificação de M11 [nao verificado]. (`x_4_placar.txt:2-13`) [nao verificado]
+
+A volta fornecida declara 21.084 testes verdes e Ruff zero para o hash informado. A execução independente e a correspondência Git da cópia [nao verificado]. (`x_5_volta.txt:1`) [nao verificado]
+
+## 8. Impacto em produção
+
+**FILA 2 — O alcance das duas medidas não fecha aritmeticamente.**
+
+| Medida | Resultado |
+|---|---:|
+| Alcance original | 774 |
+| Encerrados no alcance original | 558 |
+| Não encerrados, protegidos por D2 | 216 |
+| Máximo retirável desse mesmo conjunto, antes das correções | 558 |
+| Retirados em x_8 | 613 |
+| Diferença mínima a explicar | 55 |
+
+(`x_3_brief.md:13-17`, `x_8_impacto.txt:1-2`)
+
+Se as duas medidas descrevem o mesmo universo e instante, 613 é impossível pela regra anunciada. As correções disponíveis ainda reduziriam o máximo de 558. A identidade dos conjuntos, os estados individuais, as correções e a eventual diferença de fotografia [nao verificado].
+
+**FILA 3 — Custo observado da frota.** Segundo x_8, a mediana passou de 12 para 30 ms, o p95 de 20 para 111 ms e o p95 de consultas de 2 para 20. Os máximos novos foram 312 ms e 27 consultas. (`x_8_impacto.txt:3-5`) [nao verificado]
+
+A medida isolada comprova o custo reportado do seletor por colaborador. A aceitabilidade nas quatro rotas completas, sob concorrência e frequência reais, [nao verificado]. O BLOQUEIA 3 decorre da garantia de lote incompleta, independentemente de um teto de latência.
+
+## 9. Classes de reprovação
+
+| Classe | Veredito |
+|---|---|
+| Segundo juiz | Reutiliza C6, `ENCERRADOS`, eleição e predicado de correção. `app/chamados/services/janela_colab.py:55-59`, `81-112` |
+| Derivação paralela | A eleição é compartilhada. A triagem inicial deixa escapar a âncora pelo container, conforme BLOQUEIA 1. |
+| Import circular | Imports adicionados dentro da função e import reverso do seletor dentro de `montar_chamados_fio`. `app/chamados/services/janela_colab.py:53-60`, `app/chamados/services/fio.py:460-462` |
+| Selo sem mordida | F morde o prefetch, mas não os degraus caros do C6. BLOQUEIA 3. |
+| Órfão | Perda da porta do container demonstrada no BLOQUEIA 1. |
+| Dinheiro, exportada e corrupção de dados | Efeito concreto [nao verificado]. |
+
+**FILA 4 — Texto excede o comportamento.** O docstring nomeia `api_disputa_perguntas` como consumidor do seletor. Essa API consulta `consulta_do_app`, com universo próprio. A imprecisão já existia na base. (`app/chamados/services/janela_colab.py:11-12`, `app/api/views.py:2454-2463`)
+
+## 10. Volta j2
+
+**A mudança de ordem preserva a mordida específica do teste F.** [nao verificado]
+
+O sinal de nascimento do chamado fechado aciona a varredura que pode fechar disputas anteriores sem credor vivo. Criar todos os chamados antes das disputas evita essa interferência. (`app/chamados/signals.py:96-110`, `app/chamados/services/disputa_emissao.py:2390-2423`, `2453-2455`, `app/chamados/tests/test_c1_janela_colab.py:196-221`)
+
+Os lotes continuam contendo dois e dez chamados, metade com correção disponível. O teste confirma no banco que as disputas corrigíveis permanecem abertas e verifica exatamente os IDs esperados. (`app/chamados/tests/test_c1_janela_colab.py:200-228`)
+
+Retirar o prefetch continua fazendo `DecisaoPergunta.leitura` consultar decisões por pergunta. Assim, a ordem nova mantém o caso que detecta esse N+1. (`app/chamados/models.py:5038`, `app/chamados/services/janela_colab.py:75`)
+
+A certificação específica do mutante após j2 [nao verificado]. O limite da prova permanece o descrito no BLOQUEIA 3.
+
+Nenhum arquivo foi criado, editado ou apagado. A verificação utilizou somente a leitura da cópia e os anexos fornecidos.
 
 ## 20/12 14:24 · sessao a85536e47e8b · BUG-ORFAO-COM-PAR · verificador · origem=Code
 
@@ -3236,431 +3702,4 @@ LEI-AKITA: origem=app/templates/core/dashboard_colaborador_v2.html, testemunha=f
 - A RAIOX-DIAS-DERIVA está no ar desde 13/12, merge `00d5b2e31`, com sobras abertas na fila própria. `app/docs/BACKLOG.md:749–750`. A RAZAO-DA-SOBRA pousou em `c45e9d33a`. `app/docs/RELATO.md:4672`.
 - Validação ou aviso cadastral não resolve a divergência estrutural perante a autoridade única. `app/docs/LEIS.md:60,124`.
 
-## 20/12 12:55 · sessao f2586d47c027 · PISTA-PESO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code confere RED e mutantes, seguido do opus verificador | onde: bin/pista.sh:166
-
-## Entrega c12
-
-| Decisão | Resultado |
-|---|---|
-| D1 | `roda.out` criado antes do lançamento e da publicação, com stdout e stderr herdados pelo executor. `bin/pista.sh:162-175` |
-| D2 | `ValueError` capturado estritamente no `Popen`. A liberação do peso ocorre após a limpeza. `bin/pista_roda.sh:95-104,135-144` |
-| D3 | Criado `bin/pista_retorno.sh`, com diretório exclusivo e recusa de colisão por rc 71. A igualdade com o predecessor, descontada a guarda, é testada. `bin/pista_retorno.sh:24-27`, `bin/tests/test_pista_admissao.sh:846` |
-| D4 | Retirada a interpretação de calendário da volta. Preservada a conferência de colisão entre as raízes. `bin/pista.sh:295-302` |
-
-## Casos executados
-
-| Caso | Testemunha | Resultado |
-|---|---|---|
-| 07 | Abertura recusada, ausência de órfão, pedido seguinte concluído e conteúdo de `roda.out` preservado. | OK — `bin/tests/test_pista_admissao.sh:413-425` |
-| 16 | Colisão após a volta, recibo e logs intactos, pedido do segundo seguinte concluído. Espera pelo conteúdo `1` do rc. | OK — `bin/tests/test_pista_admissao.sh:827-846` |
-| 18 | `LABELS` com NUL, rc 71, peso liberado e cópia limpa. | OK — `bin/tests/test_pista_admissao.sh:67,900-920` |
-| 23 | Histórico com `fim` truncado restaurado e colisão posterior recusada. | OK — `bin/tests/test_pista_admissao.sh:1057-1081` |
-
-**Saída da execução local**, rc 0, pelo seletor de casos de `bin/tests/test_pista_admissao.sh:1084-1095`.
-
-```text
-bash -n: OK (4 arquivos)
-OK caso07
-OK caso16
-OK caso18
-OK caso23
-```
-
-## RED e mutantes
-
-Os quatro mutantes foram executados em cópias temporárias isoladas. Cada execução terminou em rc 1, na asserção correspondente.
-
-| Mutante | Alteração exata | Caso e asserção observada |
-|---|---|---|
-| D1 | Substituir `bin/pista.sh:166-169` pelo `Popen` original da base, linhas 187-189. Restaurar em `bin/pista_roda.sh:119` a abertura posterior, linhas 120-125 da base. | 07 — `roda.out recusado publicou pedido`. O mutante devolveu rc 0 e ID. `bin/tests/test_pista_admissao.sh:416` |
-| D2 | Trocar `except (OSError, ValueError) as e:` por `except OSError as e:` em `bin/pista_roda.sh:97`. | 18 — `labels_nul: falha anterior ao run prendeu pedido`. `bin/tests/test_pista_admissao.sh:909` |
-| D3 | Trocar a guarda de `bin/pista_retorno.sh:25` por `mkdir -p "$P/runs/$id"`. | 16 — `colisao aceitou id na volta`. O mutante devolveu rc 0 e ID. `bin/tests/test_pista_admissao.sh:745` |
-| D4 | Reinserir `segundo_id()` da base, linhas 113-131, antes de `bin/pista.sh:113`, e as conferências temporais da base, linhas 321-326, antes de `bin/pista.sh:301`. | 23 — `fim truncado impediu a volta`. O mutante devolveu rc 71 com `Invalid isoformat string: '2026-12-20 07:'`. `bin/tests/test_pista_admissao.sh:1075` |
-
-## Enumeração do arquivo novo
-
-A busca local por `bin/pista*`, `bin/pista_*`, `pista*.sh` e `pista_*.sh` retornou zero ocorrências. O selo acessa os scripts por nome explícito. `bin/tests/test_pista_admissao.sh:179-180,726-727`.
-
-## LEI-AKITA
-
-- **Origem** — `bin/pista.sh:131`, `bin/pista_retorno.sh:12`.
-- **Testemunha** — publicação exclusiva e preservação do recibo. `bin/tests/test_pista_admissao.sh:745-752`.
-- **RED** — casos 07, 16, 18 e 23.
-- **Quem mais lê** — `bin/suite.sh:670,732`, `bin/pista_certifica.sh:48`.
-- **Juízes novos** — 0.
-- **Padrão** — n/a, instrumento.
-
-Certificação pelo Code, verificação pelo opus, suite inteira e instalação nas pistas [nao verificado]. [nao verificado]
-
-## 20/12 12:47 · sessao 894c11257642 · PISTA-PESO · leitura · origem=Code
-
-RESUMO: reduzir | proximo: proteger a publicacao do pedido e retirar a inferencia de calendario da volta | onde: bin/pista.sh:113
-
-## 1. Julgamento dos três bloqueios
-
-| Achado | Julgamento pelo PRINCIPIO 7b |
-|---|---|
-| B1 — falhas anteriores ao lançamento | **Bloqueia parcialmente.** `bin/pista_roda.sh:95-98,119-139` |
-| B2 — reutilização de ID na volta | **Bloqueia.** `bin/pista.sh:321-328`, `x_7_servidor_atual.sh:24-33` |
-| B3 — recibo com `fim` truncado | **Bloqueia por regressão da c11.** `bin/pista.sh:113-131,321-328` |
-
-O critério aplicado é o PRINCIPIO 7b, que distingue regressão, bug provado na porta de produção e reprodução sem produtor demonstrado. `CLAUDE.md:163-170`. [nao verificado]
-
-### B1 — Falhas anteriores ao lançamento
-
-**B1a. NUL nos labels — fila se considerado isoladamente.**
-
-- O cliente ordinário monta `--only` com a seleção ou os labels da régua. A gramática SSH recusa NUL no comando recebido. `bin/suite.sh:665-668`, `bin/pista.sh:331-333`.
-- Existe uma porta de produção que permite omitir `--only`. Nesse caminho, o executor lê `LABELS` da régua do SHA solicitado. `app/docs/RELATO-ARQUIVO.md:60990`, `bin/pista_roda.sh:54-62`.
-- A expressão regular admite NUL dentro da string extraída. Se esse conteúdo chegar ao `Popen`, o contraexemplo do laudo procede. A exceção escapa da captura local e a reserva permanece inconclusiva. `bin/pista_roda.sh:61,92-98,147-151`.
-- A régua da cópia contém labels ordinários. Um SHA efetivamente solicitado com NUL nessa declaração está [nao verificado]. `bin/regua.sh:23`.
-
-Portanto, existe a porta que poderia transportar a condição, mas o produtor do conteúdo anômalo permanece [nao verificado].
-
-**B1b. Abertura de `roda.out` — bloqueia.**
-
-O produtor é o próprio executor de um `pede` válido. A publicação do diretório e da identidade do dono acontece antes da abertura de `roda.out`. `bin/pista.sh:183-195`, `bin/pista_roda.sh:119-126`.
-
-Se o filesystem recusar a abertura, o executor termina antes da admissão. O pedido publicado fica sem `rc` e sem `inicio`. A FIFO considera esse pedido indefinidamente. `bin/pista.sh:73-74,198-204`, `bin/pista_roda.sh:119-139`.
-
-O predecessor abre `roda.out` antes de publicar `pid`, e a sua fila pula pedidos sem `pid`. A nova disciplina transforma essa falha inicial em impedimento para os pedidos seguintes. `x_8_roda_atual.sh:6-20`.
-
-O gesto de produção é ordinário, `pede` seguido do nascimento do executor. Falha efetiva de abertura por espaço, quota ou erro de filesystem nas pistas [nao verificado].
-
-O bloqueio é a regressão da fila diante de uma falha anterior ao lançamento. O NUL pode ser absorvido pela mesma correção de classificação, sem abrir outra fatia. `CLAUDE.md:163-170`.
-
-### B2 — Reutilização do ID depois da volta
-
-**Procedente, inclusive com relógio normal. Bloqueia.**
-
-A sequência apresentada em x_2 é possível porque:
-
-1. O recibo legado pode ter sido produzido em dezembro de um ano anterior. O predecessor usa mês, dia, hora, minuto, segundo e prefixo do SHA. `x_7_servidor_atual.sh:24-27`.
-2. A c11 atribui ao ID o ano inferido pelo `fim`. O recibo do ano anterior passa pela conferência da volta. `bin/pista.sh:127-131,321-328`.
-3. No segundo seguinte à volta, outro pedido do mesmo SHA pode coincidir com aquele nome. O `mkdir -p` aceita o diretório existente. `x_7_servidor_atual.sh:24-27`.
-4. O executor substitui `pid`, trunca `roda.out` e pode terminar imediatamente ao encontrar o `rc` anterior. `x_8_roda_atual.sh:6-9,24`.
-5. O cliente recebe um ID aparentemente válido. Se o recibo e o log anteriores satisfizerem as provas daquele mesmo SHA, existe possibilidade de aceitar um verde antigo. `x_7_servidor_atual.sh:28-33`, `bin/suite.sh:670-678,783-797`.
-
-O produtor é o `pede` normal após a restauração. A coincidência anual específica e a existência desse histórico nas pistas estão [nao verificado].
-
-Há também a variante introduzida pela obra, na qual a geração nova antecipa segundos e devolve esses IDs ao predecessor. `bin/pista.sh:172-181`.
-
-A integridade do resultado da suite justifica o bloqueio independentemente da frequência medida. `CLAUDE.md:163-166`. [nao verificado]
-
-### B3 — `fim` ilegível impede a volta
-
-**Procedente como regressão da c11. Bloqueia.**
-
-A c11 passou a interpretar `fim` com `datetime.fromisoformat()`. Na c10, a volta conferia colisões de diretórios e os restaurava sem essa interpretação. `x_4_so_c11.patch:14-47`, `bin/pista.sh:127,321-328`.
-
-O predecessor escreve `rc` antes de executar a gravação de `fim`. Isso acontece no término normal, na classificação de abandono e no cancelamento. `x_8_roda_atual.sh:8,20`, `x_7_servidor_atual.sh:51`.
-
-Uma precisão importante ao laudo:
-
-- A janela entre as duas gravações é demonstrável pelo código.
-- `fim` ausente ou vazio tem tratamento na c11. `bin/pista.sh:108-110`.
-- Um `fim` parcialmente escrito e não vazio provoca a falha apontada. A ocorrência efetiva desse truncamento nas pistas está [nao verificado].
-
-A regressão demonstrável é que um histórico anteriormente restaurável passa a impedir todas as voltas por causa da interpretação de um campo secundário. `bin/pista.sh:127,325,361-364`.
-
-## 2. O laço e a classe comum
-
-Os laudos apresentam dois problemas recorrentes.
-
-- **Conclusão de pedido antes do lançamento.** A reserva persiste em caminhos nos quais o executor já perdeu a possibilidade de lançar a suite. `bin/pista_roda.sh:75-98,119-154`.
-- **Identidade do pedido durante a volta.** A c11 tenta compensar, pela interpretação do histórico e do relógio, uma publicação que admite reutilização de diretório. `bin/pista.sh:113-131,321-328`, `x_7_servidor_atual.sh:24-27`.
-
-Há uma divergência documental no disparo do laço. O `onde` da primeira linha de x_1 aponta `bin/pista_roda.sh:83`, enquanto x_2 aponta `bin/pista.sh:113`. Assim, pelos dois resumos apresentados, a igualdade literal de arquivo não se confirma. A decisão técnica de redução continua pertinente à leitura solicitada. `x_1_laudo_c10c.md:1`, `x_2_laudo_c11.md:1`, `CLAUDE.md:212-219`.
-
-## 3. Quanto da proteção da volta é exigido
-
-Os avais exigem admissão ponderada, versionamento dos scripts, retenção, painéis e medição. `x_5_avais.txt:1-2`.
-
-O contrato vigente acrescenta a volta operacional com drenagem, restituição do histórico, conferência do par e de um pedido completo. `app/docs/RELATO.md:11323,11473,11493`.
-
-**Preservar os recibos e conseguir voltar é parte da entrega. Inferir o ano dos IDs é uma escolha técnica acrescentada na c11.** `x_4_so_c11.patch:14-47`.
-
-### Redução proposta
-
-Proteger a criação do diretório no servidor que será reinstalado durante a volta. O `mkdir` deve ser exclusivo, e uma colisão deve devolver erro sem ID, antes de lançar o executor. `x_7_servidor_atual.sh:24-27`.
-
-Essa guarda atua no momento em que a colisão realmente acontece. Cobre ID corrente, adiantado, aniversário de ID e retrocesso do relógio, independentemente de `fim`. `bin/pista.sh:113-131`, `x_7_servidor_atual.sh:24-27`.
-
-**Consequência contratual:** o servidor de retorno passa a ser o predecessor com essa única guarda. Seu hash será diferente do predecessor original. Essa escolha técnica precisa ser registrada no contrato antes da construção. O executor anterior continua utilizável. `app/docs/RELATO.md:11323`, `CLAUDE.md:10-11,175-180`.
-
-Restaurar o predecessor byte a byte, conservar todos os recibos consultáveis e garantir exclusividade permanente de ID são condições incompatíveis diante do `mkdir -p` atual. `x_7_servidor_atual.sh:24-33`.
-
-## 4. Quanto afeta
-
-O corte LACO-MEDE-IMPACTO exige medir antes de escolher o destino da obra. Para este instrumento, a unidade pertinente é pedido, volta de teste e tempo de espera. `app/docs/CORTES.md:736`, `app/docs/BACKLOG.md:2919`.
-
-### Medida disponível
-
-| Indicador | Registro |
-|---|---|
-| Sobrecarga da pista3 | Duas suites, 16 trabalhadores em 10 núcleos, carga 30 e 0% ocioso. `x_5_avais.txt:1` |
-| Tempo de estado no incidente | 32 s na pista3 e 13 s na pista2. `x_5_avais.txt:1` |
-| Pedidos aguardando resposta da pista3 | 15, entre 30 e 55 minutos. `app/docs/RELATO.md:11452` |
-| Pista2 naquele momento | Dois rodando e dois na fila. `app/docs/RELATO.md:11452` |
-| Histórico na pista3 | 5.566 entradas, ocupando 1,7 GB. `x_5_avais.txt:2` |
-
-A cópia também contém o registro de duas horas da medida de base, com 24 amostras por pista. `app/docs/RELATO.md:11296`.
-
-| Medida | Pista2 | Pista3 |
-|---|---:|---:|
-| Mediana de estado | 2,372 s | 0,944 s |
-| Máximo de estado | 20,645 s | 20,089 s |
-| Mediana da fila | 0 | 11 |
-| Máximo da fila | 3 | 18 |
-
-Fonte dos quatro indicadores: `app/docs/RELATO.md:11296`. Os registros sustentam impacto operacional da obra original. A parcela causada especificamente pelos três achados da c11 está [nao verificado].
-
-### Custo do laço
-
-- c3, c4, c5 e c6 tiveram respectivamente 4, 5, 7 e 6 bloqueios registrados. `app/docs/RELATO.md:1628,746,788,886`.
-- c10 e c11 tiveram respectivamente 2 e 3 bloqueios declarados. `x_1_laudo_c10c.md:1`, `x_2_laudo_c11.md:1`.
-- A volta c7 terminou por infraestrutura, no teto de 300 segundos do selo da B3. `app/docs/RELATO.md:926`.
-
-O total de voltas efetivamente executadas pela obra e seus minutos consumidos estão [nao verificado]. A numeração c11, por si, não permite essa contagem.
-
-### Leitura exata que falta
-
-| Medida | Fonte existente a consultar |
-|---|---|
-| Número de pedidos aceitos | Contar os registros de aceite por host e ID emitidos em `bin/suite.sh:678`. |
-| Pedidos concluídos e duração | Recibos por ID com `inicio`, `fim` e `rc`, emitidos em `bin/pista_roda.sh:117,142-146`. |
-| Voltas executadas | Colheitas de `volta_*` no RELATO, distinguindo execução, recusa e infraestrutura. Exemplos em `app/docs/RELATO.md:926,1628`. |
-| Frequência de colisão na volta | Inventário de IDs históricos e registros dos pedidos aceitos depois de cada restauração. `x_7_servidor_atual.sh:24-33`. |
-| Benefício final da obra | Repetir a medida existente por duas horas, com suites por hora, duração média, estado e carga por pista. `x_5_avais.txt:1`, `app/docs/RELATO.md:11455`. |
-
-Esses dados adicionais estão [nao verificado].
-
-A aplicação do limite de dez colaboradores exigiria uma medida de negócio que este instrumento não produz. O corte específico do Ronald já estabelece sua medida operacional. `app/docs/CORTES.md:736`, `x_5_avais.txt:1`.
-
-## 5. Menor conjunto de mudanças
-
-**DECIDIDO PELA LEI PRINCIPIO 7b, MENOS-E-MAIS e LEI-AKITA 1 e 9 — REDUZIR | contestável.** `CLAUDE.md:10-11,30-32,163-180`.
-
-### Mudanças que entram no pouso A [nao verificado]
-
-| Mudança | RED | Mutante que deve morrer |
-|---|---|---|
-| Criar `roda.out` no diretório temporário antes da publicação e entregar seu descritor ao executor no `Popen`. Retirar a abertura posterior. `bin/pista.sh:183-195`, `bin/pista_roda.sh:119-126`. | Caso07 com abertura recusada. `pede` sai sem ID, nenhum pedido órfão aparece e o pedido seguinte entra. `bin/tests/test_pista_admissao.sh:377-401`. | Restaurar a abertura somente depois da publicação. |
-| Classificar argumento local inválido na captura estreita do `Popen`, antes de haver lançamento. `bin/pista_roda.sh:95-98`. | Caso18 com `LABELS` contendo NUL. Exigir 71, peso liberado e ausência de container, com limpeza concluída. `bin/tests/test_pista_admissao.sh:821-859`. | Restaurar a captura exclusiva de `OSError`. |
-| Proteger a publicação do predecessor reinstalável por criação exclusiva do diretório. `x_7_servidor_atual.sh:24-27`. | Caso16 com pedido colidente após a restauração. Exigir erro sem ID, nenhum executor novo e recibo anterior intacto. `bin/tests/test_pista_admissao.sh:768-791`. | Restaurar `mkdir -p` ou ignorar a falha do `mkdir`. |
-| Retirar `segundo_id()` e as verificações temporais do `--volta`. Conservar a conferência de colisões entre as raízes. `bin/pista.sh:113-131,315-328`. | Caso23 com recibo legado de `fim` truncado. A volta restaura o histórico, e a publicação protegida recusa a colisão posterior. `bin/tests/test_pista_admissao.sh:996-1026`. | Reintroduzir a dependência da interpretação de `fim` para permitir a volta. |
-
-Todos esses REDs e mutantes são propostas para a próxima construção. Execução [nao verificado].
-
-A primeira mudança elimina uma etapa falível entre publicação e admissão. Ela também permite conservar a captura de `roda.out` sem prometer gravação de recibo quando o próprio armazenamento estiver indisponível. `bin/pista.sh:183-195`, `bin/pista_roda.sh:119-126`.
-
-A captura do `wait` e do `inspect` continua fora do tratamento de falhas anteriores ao lançamento. `bin/pista_roda.sh:95-104`.
-
-### Destino do restante
-
-| Destino | Conteúdo |
-|---|---|
-| Pouso A | Admissão ponderada, FIFO, identidade do dono, reserva diante de Docker inconclusivo, histórico e troca drenada. `bin/pista.sh:57-82,134-204,296-328`, `bin/pista_roda.sh:99-154`. |
-| Pouso B | Estimativa ponderada e compatibilidade dos consumidores. `bin/suite.sh:501-547,725-748`. |
-| Painéis | NOC e vercodex, consultas paralelas, prazo próprio e indicação de ausência de resposta. `x_5_avais.txt:1`, `app/docs/BACKLOG.md:2919`. |
-| Pouso próprio do cancela | Classificação causal, término confirmado, limpeza do banco e auditoria. `app/docs/RELATO-ARQUIVO.md:45752`. |
-| BACKLOG | Recuperação automática de Docker inconclusivo, limpeza abandonada, custo residual das consultas e demais itens F1–F8 da c10. `app/docs/BACKLOG.md:2919`, `bin/pista_roda.sh:100-118,142-154`, `bin/pista.sh:257-272`. |
-| Selo tocado nesta volta | Corrigir também F9, aguardando o conteúdo de `rc` do predecessor antes de chamar `espera`. `bin/tests/test_pista_admissao.sh:789-790`, `x_8_roda_atual.sh:8`. |
-
-## 6. O que se perde do já verificado
-
-- Sai a propriedade de aguardar o relógio ultrapassar todos os IDs anteriores à volta. As asserções correspondentes dos casos16 e 23 precisam ser substituídas pela prova de recusa na publicação. `bin/tests/test_pista_admissao.sh:772-791,996-1026`.
-- Sai a igualdade byte a byte entre o servidor reinstalado e o predecessor original. A conferência passa a usar o hash da versão de retorno com a guarda. `bin/tests/test_pista_admissao.sh:780-781`.
-- Permanecem pertinentes as provas de admissão, exclusão, FIFO, reserva inconclusiva, log direto, retenção, consulta histórica e barreira de instalação. `bin/tests/test_pista_admissao.sh:290-554,807-986`.
-- Permanecem pertinentes os dois REDs de decodificação corrigidos na c11. `bin/tests/test_pista_admissao.sh:845-859`.
-
-A execução independente dos selos, o placar completo dos mutantes da c11 e a validade deles após a redução estão [nao verificado].
-
-**LEI-AKITA** — origem=bin/pista.sh:113, bin/pista_roda.sh:119 e x_7_servidor_atual.sh:24, testemunha=publicação exclusiva e recibo preservado, RED=bin/tests/test_pista_admissao.sh:700,821,996, quem-mais-le=bin/suite.sh:665 e bin/pista_certifica.sh:48, juízes novos=0, padrão=n/a (instrumento).
-
-O próximo passo é a sessão conferir e aplicar a redução do contrato, reancorar os REDs e abrir o construtor pelo rito existente. `CLAUDE.md:212-225`, `app/docs/PISTA.md:174-179`.
-
-Nenhum arquivo foi criado, editado ou apagado por esta leitura.
-
-## 20/12 12:46 · sessao fd7138546add · ROTULO-APLICADA-SEM-BATIDA · sonda · origem=Code
-
-RESUMO: reduzir | proximo: incorporar o recorte residual à O38 | onde: app/chamados/services/desenlace.py:81
-
-## 1. Validade e cobertura da sonda
-
-**A sonda mede parcialmente o impacto solicitado pelo laço.** Os critérios de resolução, resposta e prova de batida têm fundamento nos juízes existentes. A incidência do defeito no HTML efetivamente apresentado permanece [nao verificado]. (`app/chamados/services/explicador.py:96-183`, `app/chamados/services/fio.py:558-573`)
-
-Segundo o dado raspado:
-
-| Universo | Quantidade |
-|---|---:|
-| Disputas abertas em chamado vivo | 386 |
-| Disputas lidas | 329 |
-| Cobertura | 85,23% |
-| Disputas restantes | 57 |
-| Perguntas contabilizadas | 18.087 |
-| Perguntas em disputa que pode fechar | 4 |
-| Pessoas dessas quatro perguntas | 3 |
-
-O código de `sonda.py` não foi localizado na cópia. A seleção exata do universo, a deduplicação e a execução dos predicados estão [nao verificado]. Os totais acima são os fornecidos no dado raspado.
-
-### Conferência dos critérios
-
-| Critério | Conferência no código |
-|---|---|
-| Disputa aberta | `app/chamados/models.py:2079` |
-| Chamado vivo | Estados `aberto`, `em_analise` e `registrado`. `app/chamados/catalogo/motor.py:24` |
-| Possibilidade de fechar | C7 exige ausência de resposta sem veredito e de pergunta viva. `app/chamados/models.py:2137-2146` |
-| Pergunta respondida | Instante e texto pela leitura composta. `app/chamados/juizes.py:1745-1754`, `app/chamados/models.py:5150-5165` |
-| Prova de batida | Ramos `slot_vinculada`, `lampada_espelho` e `slot`, com testemunhas identificáveis. `app/chamados/juizes.py:817,838,886` |
-| Competência | Deve seguir a janela da empresa e o dia do turno. A implementação dessa classificação na sonda está [nao verificado]. `app/ponto/janelas.py:66-74`, `app/chamados/juizes.py:346-350` |
-
-O juiz também admite resolução por identidade, escolha, retratação, destino encerrado e completude do turno. Portanto, veredito positivo de materialização, sozinho, é insuficiente para afirmar a gravação da batida correspondente à resposta. (`app/chamados/juizes.py:747,785-801,867,890`)
-
-Há ainda dois limites relevantes:
-
-- O fio pode eleger disputas pelo chamado-destino e apresentar perguntas vivas de disputas fechadas. A população da sonda tem cobertura mais estreita. (`app/chamados/services/fio.py:330-347,558-573`)
-- Os registros `tipo_marco_divergente` decorrem da divergência entre o marco cobrado e a ata. O código registra a ocorrência e retorna o tipo prevalecente. `ERROS {}` pode coexistir com essas mensagens. Elas não permitem contar batidas erradas, pessoas afetadas ou exportações incorretas. (`app/chamados/services/materializacao.py:583-590`, `app/core/observ.py:73-82`)
-
-## 2. Impacto por bloqueio
-
-Todas as competências abaixo são de 2026. As contagens são de perguntas, conforme o dado raspado. Pessoas distintas por competência estão [nao verificado].
-
-### B1 — Pergunta encerrada com indicação de espera
-
-| C7 | Perguntas | Pessoas | Competências |
-|---|---:|---:|---|
-| Não fecha | 433 | 48 | 06=1, 07=3, 08=420, 12=9 |
-| Pode fechar | 4 | 3 | 12=4 |
-
-Total de 437 perguntas, entre 48 e 51 pessoas distintas, considerando a possível interseção dos dois grupos.
-
-**O caminho é confirmado estaticamente.** C6 pode considerar morta uma pergunta sem carimbo por causa da tranca, enquanto `estado` ainda retorna `PENDENTE`. O explicador apresenta `sem_resposta` e a área de ação apresenta a espera. (`app/chamados/juizes.py:1603-1606`, `app/chamados/models.py:3718-3722`, `app/chamados/services/explicador.py:101-104`, `app/templates/chamados/partials/modal_fio.html:356-358`)
-
-A verificação de C20 em cada caso, a variante respondida, os formulários efetivamente oferecidos e a incidência no HTML integral estão [nao verificado]. A guarda de validação tem condições adicionais. (`app/chamados/services/fio.py:380-386`)
-
-### B2 — Encaminhamento à Pauta do DP
-
-Perguntas, pessoas e competências [nao verificado].
-
-O defeito do publicador permanece demonstrável. `medir` preenche `decidir_pelo_dp`, mas `acoes` não inclui essa lista. O disparo retorna quando `acoes=0`. Uma Pauta anterior viva ou a ausência de assinante também podem impedir a publicação correspondente. (`app/chamados/services/competencia_trancada.py:117-139,184,241-261,305-312`)
-
-A promessa adicional da volta 3 está ausente do explicador da main. (`app/chamados/services/explicador.py:101-110`)
-
-### B3 — Regressão de consultas
-
-Perguntas afetadas, pessoas, competências e acréscimo de SQL [nao verificado].
-
-As 437 perguntas de B1 são candidatas à leitura adicional, caso satisfaçam C20. O custo efetivo depende da carga e do memo. A ausência de toque administrativo pode repetir consultas porque o memo conserva apenas resultados positivos. (`app/chamados/juizes.py:968-981,1382-1418,1450-1507`)
-
-Os 421 segundos da sonda não fornecem comparação de desempenho entre a main e a volta 3. [nao verificado]
-
-### B4 — Resolução sem resposta contabilizada como resposta
-
-Todas as linhas seguintes pertencem a disputas que **não podem fechar**, segundo o dado raspado.
-
-| Via | Perguntas | Pessoas | Competências |
-|---|---:|---:|---|
-| adesao | 56 | 6 | 08=2, 10=46, 11=8 |
-| admin_decidiu | 107 | 12 | 09=13, 10=19, 11=47, 12=28 |
-| ausencia_dia | 237 | 21 | 09=72, 10=127, 11=38 |
-| cadastro_folga | 61 | 19 | 08=33, 09=3, 10=23, 11=2 |
-| celula_absolveu | 4.540 | 248 | 08=4, 09=54, 10=358, 11=1.673, 12=2.451 |
-| competencia_trancada | 19 | 3 | 08=19 |
-| completude_turno | 297 | 72 | 08=9, 09=24, 10=198, 11=61, 12=5 |
-| fantasma | 269 | 70 | 08=9, 09=25, 10=116, 11=69, 12=50 |
-| motivo_retratado | 17 | 10 | 11=2, 12=15 |
-| sem_turno_aberto | 357 | 42 | 08=233, 09=85, 10=36, 11=3 |
-| **Total** | **5.960** | **248 a 311** | **08=309, 09=276, 10=923, 11=1.903, 12=2.549** |
-
-A distinção semântica tem fundamento. O produtor de `motivo_retratado`, por exemplo, preserva a pergunta e carimba sua resolução por identidade, inclusive quando estava muda. (`app/escala/signals.py:156-182`, `app/chamados/models.py:2549-2569,3974-3984`)
-
-**As 5.960 perguntas medem a população candidata de B4.** A incidência da frase agregada incorreta exige adicionalmente C7 favorável. Nenhuma linha desse grupo foi reportada nessa condição. A aplicação completa do predicado de B4 pela sonda está [nao verificado]. (`app/chamados/services/desenlace.py:63-84`)
-
-### B5 — Pendência administrativa com batida comprovável
-
-| Prova | Perguntas | Pessoas | Competências |
-|---|---:|---:|---|
-| Com batida provada | 17 | 3 | 07=1, 10=14, 11=2 |
-| Sem batida provada | 5 | 3 | 10=2, 12=3 |
-
-Ambos os grupos foram reportados com C7 desfavorável.
-
-O defeito medido de B5 compreende as **17 perguntas de três pessoas**. A derivação pode plantar pelo motivo e registrar pendência de conferência. O explicador retorna antecipadamente a mensagem de que o sistema não plantou a batida, omitindo o exame da testemunha. (`app/chamados/services/materializacao.py:729-744,1554-1562`, `app/chamados/services/explicador.py:113-132`)
-
-A batida ter sido criada naquele ato específico, reaproveitada ou posteriormente encontrada está [nao verificado]. A contagem indevida de B5 no resumo de uma disputa que pode fechar também está [nao verificado].
-
-### Defeito original — «Tudo validado e gravado»
-
-| Resolução sem prova | Perguntas | Pessoas | Competências |
-|---|---:|---:|---|
-| Sem resposta (B4) | 5.960 | 248 a 311 | 08=309, 09=276, 10=923, 11=1.903, 12=2.549 |
-| Respondida | 596 | 111 | 08=12, 09=93, 10=159, 11=160, 12=172 |
-| **Total** | **6.556** | **248 a 311** | **08=321, 09=369, 10=1.082, 11=2.063, 12=2.721** |
-
-Todos esses registros estão no estrato `nao fecha`.
-
-A frase original exige chamado vivo, explicação presente, C7 favorável, ausência de item com `gravou=False` e ausência da precedência do aviso sobre filhos vivos. (`app/chamados/services/desenlace.py:48-82`)
-
-As quatro perguntas de B1, das três pessoas da competência 12, são os casos candidatos ao resumo enganoso entre as disputas lidas que podem fechar. O item `sem_resposta` não fornece `gravou=False`, permitindo alcançar a frase. (`app/chamados/services/explicador.py:101-104`, `app/chamados/services/desenlace.py:67-82`)
-
-**Incidência exata da frase no cartão real e impacto nas 57 disputas restantes** [nao verificado].
-
-Também falta o cruzamento dos 596 casos respondidos com o retorno literal `aplicada`. Essa testemunha exige resposta de hora, carimbo e precedências de recusa/desligamento. (`app/chamados/services/materializacao.py:958-975`)
-
-## 3. Decisão pelo corte
-
-**REDUZIR permanece de pé.** O BACKLOG registra a medida histórica do rótulo original de 361 perguntas de 88 pessoas. A sonda atual mede outra população e identifica apenas três pessoas candidatas à manifestação do resumo enganoso no estrato C7 favorável. (`app/docs/BACKLOG.md:2520`, `app/chamados/services/desenlace.py:63-82`)
-
-A condição integral para fechar pelo limite de impacto ainda está [nao verificado]. Faltam a cobertura restante, os minutos por competência e a verificação de exportação incorreta exigida pelo corte. (`app/docs/CORTES.md:744`)
-
-| Fica no recorte | Fundamentação |
-|---|---|
-| Testemunha `carimbada` | Defeito original medido em 88 pessoas. `app/docs/BACKLOG.md:2520`, `app/chamados/services/materializacao.py:973-974` |
-| Resumo condicionado à prova positiva | A frase atual excede o veredito de C7. `app/chamados/services/desenlace.py:63-82` |
-| Linguagem neutra para resoluções sem resposta e pendências de conferência | Saldo semântico de B4 e B5 dentro do mesmo resumo. `app/chamados/services/explicador.py:113-132` |
-
-| Sai do recorte | Destino |
-|---|---|
-| B1 integral | O38 e REABRIR-QUESTIONARIO-DESTRUTIVO, conforme a responsabilidade pela apresentação e cobrança. `app/docs/BACKLOG.md:1499,3331` |
-| B2 | Família da porta de competência. `app/docs/BACKLOG.md:2140`, `app/chamados/services/competencia_trancada.py:184-261` |
-| B3 | Retirada da ampliação da volta 3. Saldo anterior na EXPLICADOR-EM-LOTE. `app/docs/BACKLOG.md:2231` |
-
-B5 isoladamente está abaixo de dez pessoas no universo lido. Cabe aviso ou lista ao DP se a condição de exportação do corte for satisfeita. (`app/docs/CORTES.md:744`)
-
-## 4. Incorporação pela O38
-
-**Sim. O recorte residual deve nascer sobre a árvore da O38.** O diff fornecido já entrega parte substancial da redução proposta em x_1.
-
-As referências à O38 abaixo correspondem às linhas posteriores dos hunks de x_2.
-
-| Arquivo | Entrega da O38 |
-|---|---|
-| `app/chamados/juizes.py:752` | Introduz `RAMOS_COM_BATIDA` com os três ramos de testemunha positiva. |
-| `app/chamados/services/materializacao.py:972-976` | Troca `aplicada` por `carimbada`, preservando as precedências. |
-| `app/chamados/services/explicador.py:120-131` | Consome o juiz detalhado e fornece `prova_batida`. |
-| `app/chamados/services/desenlace.py:63-94` | Condiciona «Tudo validado e gravado» à prova dos itens e trata disputa vazia. |
-| `app/chamados/services/materializacao.py:1778,1867,1890,2525-2530` | Distingue criação, reaproveitamento e resolução sem batida no resultado da escrita. |
-
-Há dois saldos no próprio diff:
-
-- **B4:** `_sem_prova` ainda agrega itens mudos sob a expressão «desta resposta». Deve ficar a formulação neutra de resolução e fechamento. (`app/chamados/services/desenlace.py:71-92`, x_2)
-- **B5:** a saída antecipada de `pendencia_admin` continua anterior à consulta detalhada. Deve reconhecer a prova positiva existente e conservar o aviso de conferência. (`app/chamados/services/explicador.py:113-121`, main e x_2)
-
-Quanto a B1, a O38 já introduz cobrança restrita às perguntas vivas sem resposta, consumindo os juízes existentes. A harmonização integral da área de ação permanece [nao verificado]. (`app/chamados/services/acoes_disputa.py:92-119`, x_2)
-
-A alteração do carregamento do fio também alcança disputas anteriormente fora da carga de perguntas. O efeito quantitativo sobre B3 permanece [nao verificado]. (`app/chamados/services/fio.py:477-503`, x_2)
-
-As expectativas antigas de `aplicada` ainda existem na cópia. Sua atualização e a execução dos REDs na árvore da O38 estão [nao verificado]. (`app/chamados/tests/test_estado_aplicacao.py:75`, `app/chamados/tests/test_bug_par_projetado.py:1168,1173,1213`, `app/chamados/tests/test_e4c_f5_voltaC_sitios.py:123`)
-
-## 5. Conclusão
-
-O corte ENTRADA-E-LACO-POR-CLASSE está presente nesta cópia e determina o encaixe na obra dona quando há dependência de autoridade em unificação. A O38 já implementa a classificação de prova e o rótulo pretendidos, sustentando a incorporação do saldo. (`app/docs/CORTES.md:854-857`)
-
-**REDUZIR por incorporação à O38**, com o saldo de B4 e B5 limitado à honestidade da apresentação. O encerramento autônomo da obra poderá decorrer da entrega comprovada desse recorte pela O38. A baixa integral pelo critério de impacto permanece [nao verificado]. (`app/docs/CORTES.md:744,855`, `app/docs/BACKLOG.md:2520`)
-
-Leitura realizada sem alteração de arquivos e sem subagentes. A identificação do hash pelo Git, a execução independente da sonda e os resultados de testes permanecem [nao verificado]. [nao verificado]
-
-_5647 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5650 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
