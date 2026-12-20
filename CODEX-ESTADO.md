@@ -1,7 +1,109 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 03:24** · publicado em **20/12/2026 03:24** (UTC-3)
+> Ultima resposta processada: **20/12/2026 03:26** · publicado em **20/12/2026 03:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 03:26 · sessao 67e68df93b2c · APP-MENSAGENS · leitura · origem=Code
+
+RESUMO: achado | proximo: medir e esperar MSG-1, apos E4C D05 e RAIZ F1 | onde: app/docs/BACKLOG.md:2709
+
+## 1. JÁ FAZ?
+
+**MSG-0 já entrega parte da infraestrutura necessária à MSG-1.**
+
+- `enviar_justificativa_colaborador` seleciona a cobrança pelo dia do fato, grava a justificativa e estabelece o vínculo. Na ausência de cobrança, abre o envelope `justificativa_colab`. `app/ponto/services/justificativa.py:16-186`
+- WEB e API consomem esse mesmo escritor. `app/ponto/views.py:1642`, `app/api/views.py:1938`
+- A aprovação encerra a origem elegível. A contagem d3 considera encerramentos efetivos, preservando a origem anteriormente encerrada e descontando retenções. `app/ponto/services/justificativa.py:189-248`, `:397-409`, `:741-763`
+
+**MSG-1 ainda falta.** A abertura WEB e a abertura API seguem caminhos distintos, criam chamados independentes e carecem da associação pelo dia do fato. O aviso de perguntas pendentes já existe, mas apenas informa o colaborador. `app/chamados/services/abertura.py:19-65`, `app/chamados/views.py:165-208`, `app/api/views.py:2057-2139`
+
+### Pré-requisitos
+
+| Obra | Situação encontrada |
+|---|---|
+| E4C D05 | Exigência por pergunta e `aguarda_admin` implementados. O contrato completo de exigibilidade aditiva ainda carece de confirmação de pouso. `app/chamados/services/tarefa_do_dia.py:502-535`, `app/api/views.py:2457-2493`, `app/docs/BACKLOG.md:2669` |
+| RAIZ F1 | Pendente. A abertura ainda procura disputa aberta ou cria outra. A matriz F1 aguarda aval. `app/chamados/services/disputa_emissao.py:580-621`, `app/docs/BACKLOG.md:2614`, `:2620` |
+| MSG-1 | Registrada depois de E4C D05 e RAIZ F1. `app/docs/BACKLOG.md:2709` |
+| MSG-2 | Depende expressamente da porta única MSG-1. `app/docs/CORTES.md:815` |
+
+**MSG-2 deve esperar MSG-1.**
+
+## 2. QUANTO AFETA?
+
+O dado histórico registra 579 chamados, dos quais 339 com cobrança viva, e uma base posterior de 664. Quantidade de colaboradores distintos, correspondência pelo dia do fato e saldo atual de mensagens desvinculadas [nao verificado]. `app/docs/BACKLOG.md:2708`
+
+### Sonda proposta, exclusivamente de leitura
+
+| Etapa | Fonte e filtro |
+|---|---|
+| Universo | `ChamadoColaborador`, `modulo_origem='chamados'`, `criado_em__date` a partir de 23/07/2026. `app/chamados/models.py:41-87`, `app/chamados/rotulos.py:14-36` |
+| Dia | Chamar `dia_do_fato(chamado, estruturado=True)`. Separar chamados sem data estruturada. `app/chamados/juizes.py:90-142` |
+| Cobrança | Chamar `cobranca_da_justificativa(colaborador, dia)`. O seletor usa os módulos `turno_aberto` e `batida_ausente`, estados `VIVOS` e o juiz real de eleição. `app/ponto/services/justificativa.py:16-44`, `app/chamados/juizes.py:2467-2481` |
+| Vínculo | Conferir os ponteiros `Justificativa.chamado_origem` e `ChamadoColaborador.justificativa_relacionada`. `app/ponto/models.py:178-182`, `app/chamados/models.py:83-87` |
+| Resultado | Contar chamados distintos, colaboradores distintos e pares colaborador-dia com cobrança elegível e vínculo ausente. Declarar separadamente os casos indeterminados. [nao verificado] |
+
+**Limite da sonda:** o módulo é uma aproximação da origem WEB, pois a abertura pode remapear a categoria. Além disso, inexiste nas estruturas consultadas um vínculo genérico mensagem–cobrança. A reconstrução exata dos 579 chamados históricos fica [nao verificado]. `app/chamados/services/abertura.py:28-33`, `app/chamados/models.py:50-87`
+
+**Contador:** `mensagem_sem_cobranca_ligada` consta do corte e do BACKLOG. Nenhuma implementação foi localizada na pesquisa literal do código. `app/docs/CORTES.md:815`, `app/docs/BACKLOG.md:2708`
+
+Resultado da sonda [nao verificado].
+
+## 3. CABE NA ORIGEM?
+
+Sim. A associação da mensagem à cobrança, a eleição do dia e a gravação da resposta cabem na porta do servidor. Já existem o seletor de cobrança, a projeção de perguntas pendentes e a escrita de respostas. `app/ponto/services/justificativa.py:16-44`, `app/chamados/services/pergunta_no_app.py:45-118`, `app/chamados/views.py:1082-1165`
+
+A tela é necessária para apresentar **Avisos**, oferecer respostas prontas, mostrar férias somente para leitura, reorganizar os atalhos e apresentar a pergunta “E sobre isto?”. `app/docs/CORTES.md:811-815`
+
+O beco do aceite de agenda também evidencia uma ação que precisa ser efetivada pelo servidor. `app/docs/BACKLOG.md:2710`
+
+## 4. Mapa das telas afetadas
+
+| Tela ou ícone | Rota, leitor e escritor |
+|---|---|
+| Dashboard | `/`, `core.views.dashboard`, lê projeção e pendências. Renderiza `dashboard_colaborador_v2.html`. `app/core/urls.py:17-18`, `app/core/views.py:230-269` |
+| Chamados / Responder DP | `/chamados/meu-atendimento/`, `meu_atendimento`, lê solicitações, perguntas, justificativas e férias. Grava auditoria de abertura. `app/chamados/urls.py:17`, `app/chamados/views.py:594-679`, `app/templates/chamados/meu_atendimento.html:45-145` |
+| Nova solicitação | `/chamados/abrir/`, `abrir_chamado`, escreve por `abrir_chamado_local`. `app/chamados/urls.py:11`, `app/chamados/views.py:147-219`, `app/templates/chamados/form_abertura.html:19-124` |
+| Respostas | Rotas `disputa/responder/` e `local/<id>/responder/`, escrevem respostas, notas e declarações. `app/chamados/urls.py:18`, `:45`, `app/chamados/views.py:1082-1165`, `:1269-1323` |
+| Justificar | `/ponto/justificativa/abrir/`, lê dias de cobrança e escreve pelo serviço MSG-0. `app/ponto/urls.py:37`, `app/ponto/views.py:1578-1652`, `app/templates/ponto/justificativa_form.html:3` |
+| Ausência / Atestado | `/ponto/ausencias/submeter/`, formulário próprio, escreve ausência e chamado associado. `app/ponto/urls.py:66`, `app/ponto/views.py:2616-2715`, `app/templates/ponto/submeter_ausencia.html:8-66` |
+| Férias | `/ferias/<cid>/saldo/`, lê períodos e agendamentos e sincroniza estado. A confirmação e recusa pelo colaborador são escritas reais. `app/ferias/urls.py:13`, `:26`, `app/ferias/views.py:108-129`, `:983-1022`, `app/templates/ferias/_meu_atendimento_ferias.html:1-18` |
+
+Os dois templates de dashboard contêm os rótulos que o corte afeta. `app/templates/core/dashboard_colaborador_v2.html:78-112`, `app/templates/core/dashboard_colaborador.html:82-161`
+
+A linha de férias somente para leitura exige atenção ao GET de saldo, que atualmente sincroniza estados, e à porta de confirmação/recusa do colaborador. `app/ferias/models.py:152-158`, `app/ferias/services.py:367-399`, `:912-931`
+
+### Testes diretamente relacionados [nao verificado]
+
+- Chamados e Responder DP — `app/core/tests/test_dashboard_badge.py:38-115`.
+- Justificar nos dois dashboards — `app/ponto/tests/test_envio_justificativa_unico.py:639-674`.
+- Mesma tela de atendimento na WEB e no app — `app/chamados/tests/test_meu_atendimento_caracterizacao.py:41-53`.
+- Solicitações e abas — `app/chamados/tests/test_solicitacoes_no_app.py:29-49`.
+- Atestado WEB/API — `app/ponto/tests/test_chamado_ausencia_colab.py:35-71`.
+- Confirmação e recusa de férias — `app/ferias/test_confirmacao_agendamento.py:67-85`.
+
+Execução dos testes [nao verificado]. [nao verificado]
+
+## 5. Houve aval posterior para construir?
+
+**Nenhum localizado.**
+
+- O aval original autoriza exclusivamente MSG-0. `app/docs/PROMPTS.md:2105`
+- O corte de 19/12 determina somente registro, sem construtor. `app/docs/CORTES.md:811-816`
+- A liberação posterior trata da contagem do encerramento da MSG-0. `app/docs/CORTES.md:851-853`
+- MSG-1..4 permanecem registradas para MEDIR. `app/docs/BACKLOG.md:2709`
+
+## 6. Decisão proposta
+
+**MEDIR PRIMEIRO E ESPERAR OS PRÉ-REQUISITOS.**
+
+- **L-001, L-002 e L-007:** cura na origem, mesma autoridade para os leitores e escritor único. Reaproveitar a porta existente como fundamento da MSG-1. `app/docs/LEIS.md:59-65`
+- **L-003 e ENTRADA-DE-OBRA:** medir pela função real. O limiar de dez colaboradores e a condição relativa a dinheiro exportado ainda carecem de resultado [nao verificado]. `app/docs/LEIS.md:61`, `CLAUDE.md:233-238`
+- **Quarta pergunta da entrada:** corte posterior determina que alteração de juiz em unificação pertença à obra dona. A eleição da raiz deve ser resolvida na RAIZ F1. `app/docs/CORTES.md:854-855`
+- **L-004:** observar o escopo literal do aval, mantendo MSG-2 registrada até autorização de construção. `app/docs/LEIS.md:62`, `app/docs/CORTES.md:811-816`
+
+Ordem proposta: confirmar D05, concluir RAIZ F1, medir e completar MSG-1 mediante aval próprio, depois abrir MSG-2 consumindo a porta pronta. `app/docs/BACKLOG.md:2709`
+
+Nenhum arquivo criado, editado ou apagado.
 
 ## 20/12 03:24 · sessao ea883cefb755 · - · - · origem=Ronald (tmux)
 
@@ -1954,14 +2056,4 @@ Diff restrito a `app/api/views.py`, `app/folha/tests/test_os6_botao_do_dia_c6.py
 - Perguntas de `origem_marco='batida_sem_par'` seguem outra testemunha de materialização. `app/chamados/juizes.py:1027`.
 - Alcance atual e tempo efetivo das consultas [nao verificado].
 
-## 20/12 02:53 · sessao 73eeec75200c · - · - · origem=Ronald (tmux)
-
-`competencia_do_dia_entregue(dia, empresa, memo=None)` é uma composição de leitura segura dos dois juízes reais. Use a empresa carregada por `select_related('disputa__colaborador__empresa')` e um dicionário `memo` comum. O custo é de uma a duas consultas para cada tripla distinta empresa/mês/ano. (`app/chamados/services/vigia_fio.py:839`, `app/ponto/janelas.py:49`, `app/folha/export.py:668`, `app/folha/models.py:203`)
-
-A classificação respeita o corte da empresa e a vigência da exportação, inclusive revogação. (`app/ponto/janelas.py:72`, `app/folha/export.py:703`)
-
-A leitura de `motivos_pela_ata` exige cuidado porque `[]` pode representar testemunha insuficiente e seu caminho pode emitir logs. A alternativa é consultar `_marcos_faltantes` diretamente, preservando seu estado de leitura, e conferir a presença do marco com `CelulaDia.marcos_presentes`. (`app/chamados/services/fabrica_da_celula.py:52`, `app/chamados/services/disputa_emissao.py:992`, `app/chamados/services/declaracao_texto.py:87`, `app/escala/models.py:1830`)
-
-O DNA anterior preserva somente a versão imediatamente anterior à regeneração. A identidade registrada da pergunta também não distingue inequivocamente dois intervalos. Essas limitações exigem classificação indeterminada quando faltarem testemunhas suficientes. (`app/escala/models.py:1872`, `app/chamados/services/declaracao_texto.py:49`)
-
-_5390 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5391 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
