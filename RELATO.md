@@ -687,6 +687,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 22:20 colhido FOLGA-TRABALHADA-RESOLVE construtor_ft3/r.rc (22:19 rc=0): diff lido inteiro, cinco guardas curadas como o brief pediu, commit fb0a09239 na copia; nada provado em suite ainda.
 - 22:20 DESPACHO FOLGA-TRABALHADA-RESOLVE: recorte com 5 mutantes e volta -> pistas | verif_ft3 -> Codex, abre sozinho com os dois no esperado
 - 22:20 vaga 1 do construtor livre, sem obra andavel: li o PROXIMO.md das obras tocadas em 24 h e todas as abertas esperam rc, pouso, data ou resposta; da FILA-LIVRE, [nome] e LOTE sao saida simples, FURO-APURADO espera o pouso da ABONO (mesmos arquivos) e CDV-D3 nao tem dano provado.
+- 22:28 colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c4/r.rc (22:26 rc=0): diff lido inteiro, commit 397deaced na copia; o construtor aponta duas bordas externas com a ordem das travas em risco (cadastro_tipo e passivo_validado) e testes com carregador AST que devem quebrar; nada provado em suite ainda.
+- 22:28 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: censo das bordas e dos carregadores -> Codex leitura (leitura_c5) | 189 modulos que citam as funcoes tocadas -> pista (dirigida_c4) | construtor_c5 -> Codex, depois das duas
+- 22:29 colhido ABONO-LE-O-CATALOGO volta_a10/r.rc (22:28 rc=0): 20938 testes, 0 vermelhos, ruff limpo; o verif_a10 abre sozinho quando o recorte_a10 fechar no esperado.
+- 22:29 colhido BO-ROTULO-FILA-DO-VERIF-C6 volta_rf2/r.rc (22:29 rc=0): 20950 testes, 0 vermelhos, ruff limpo; o verif_rf2 abre sozinho quando o recorte_rf2 fechar no esperado.
 - 20:26 colhido SEM-TRANSBORDO-VM-V2-1912-2025 r.rc (20:24 rc=0): conferencia vermelha, 5 divergencias na regra de escolha; devolvido ao chat, nada registrado
 - 20:26 colhido HAIKU-INSUMO-WKGOV-V2-pre r.rc (20:24 rc=0): texto corrigido verde, 0 divergencias; nada registrado, espera o aval
 - 20:26 colhido PIRAMIDE-DOS-JUIZES construtor_p3a/r.rc (20:24 rc=0): guarda entregue, 3 arquivos, 101 de 103 perguntas classificadas, 26 arestas, passivo 3 (FE05, HL31, status_do_dia_lavrado); testes ainda nao rodados
