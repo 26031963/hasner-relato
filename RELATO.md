@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald -- (20/12 08:43) PRONTO PARA CLEAR; marco: ORFAS s1 (433b7fcbe) e HJ-066 (7ae42142b) no ar, colheitas registradas, VINCULO pr4 commitada na copia (3e114d3b5); proximo: com o construtor_p3d e o construtor_p3c da PIRAMIDE prontos, ler os diffs, juntar sobre dd5616629, recorte (N1 a N6, K1 a K3), volta e verificador; com verif_or8 (BUG-ORFAO), verif_pr4 e recorte_rj2 (VINCULO), seguir o PROXIMO.md de cada uma; PRIMEIRO refazer sobre a main 7ae42142b a juncao da ABONO (B3 ja solto as 08:27 por ronald), com inteira, novo opus final e pouso; refazer tambem a cj1 (SELOS-LENTOS); todas as cadeias destacadas com rc em arquivo
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (08:57) -- (20/12 08:43) PRONTO PARA CLEAR; marco: ORFAS s1 (433b7fcbe) e HJ-066 (7ae42142b) no ar, colheitas registradas, VINCULO pr4 commitada na copia (3e114d3b5); proximo: com o construtor_p3d e o construtor_p3c da PIRAMIDE prontos, ler os diffs, juntar sobre dd5616629, recorte (N1 a N6, K1 a K3), volta e verificador; com verif_or8 (BUG-ORFAO), verif_pr4 e recorte_rj2 (VINCULO), seguir o PROXIMO.md de cada uma; PRIMEIRO refazer sobre a main 7ae42142b a juncao da ABONO (B3 ja solto as 08:27 por ronald), com inteira, novo opus final e pouso; refazer tambem a cj1 (SELOS-LENTOS); todas as cadeias destacadas com rc em arquivo
 PAREI: censo-PIRAMIDE-DOS-JUIZES | RESPONDIDA por brief corrigido (08:39) -- a recusa era de forma (faltava o dois-pontos no rotulo DECISOES); p3d aberta no construtor
 
 PAREI: ! CLEAR | RESPONDIDA por Ronald (08:13) -- aval COLHE-AUTO: a fila segue
@@ -1171,6 +1171,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
 - 07:48 colhido INTERVALO-PRE-ASSINALADO-CONTRATO alcance_f20d2/r.rc (07:47 rc=0) -- B1 5 colabs/5 dias/228 min, B2 9 colabs/32 dias/4068 min, 12 distintos, 0 em competencia entregue; B3 a B7 zero, ainda sem prova de que o zero nao e vazio; 526 lacunas de dia sem projecao ou recusa
 - 08:42 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr4/r.rc (08:41 rc=0) -- seis bloqueios da pr3 curados na leitura do diff; commit 3e114d3b5 na copia; recorte_pr4 (controle, RED e 11 mutantes) e volta_pr4 partiram
+- 08:57 aval RETOMA-VAGA e retomada pelo HANDOFF (clear_auto) recebidos: p3d ja estava na vaga; p3e aberta na outra vaga
+- 08:57 colhido PIRAMIDE-DOS-JUIZES construtor_p3c/r.rc (08:47 rc=0) -- um leitor so do registro; commit 029831112 na copia; o bloqueio e da linha de base: tres autoridades do motor que a leitura antiga nao via
+- 08:57 DECIDIDO PELA LEI L-011 e corte JUIZ-CALCULAR-PERIODO-NASCE: duas delas ja estavam no registro no commit da trava (8b845853d) e entram na base; calcular_periodo tem corte literal dele e o selo passa a aceitar o nome simples quando ele e unico | contestavel
+- 08:57 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 1 (construtor_p3e)
+- 08:57 colhido VINCULO-DE-HOJE-FORA-DO-CENSO verif_rj2/r.rc (08:43 rc=0) -- bloqueia 0, fila 1: o rotulo "Sem escala" da lista do fechamento (fechamento.html:79 e :219) fica ambiguo quando o vinculo comeca no meio da competencia
+- 08:57 COMBOIO ABONO + VINCULO: copia wt-comboio-abono-vinculo-ja12 (ca7a924ab, arvore 039574cfd) sobre a main 7ae42142b, com a a10, rf3, gv2, rj2 e o teste 6bc7ceed3; nenhum arquivo em comum entre as duas obras; digest da ABONO igual ao ja aprovado (d663e1c937fa); ruff verde; inteira so pela pista
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -15594,6 +15600,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 08:55:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b846dbae29 (900 car., na trilha privada)
 
 **20/12 08:38:37 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:659bc92065 (45 car., na trilha privada)
 
