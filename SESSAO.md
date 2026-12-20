@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 12:59:58.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (33.9 MB). Acoes na janela: **562**.
+**Medido em 20/12/2026 13:02:50.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (33.9 MB). Acoes na janela: **563**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 13:01:31 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; H=logs/ABONO-LE-O-CATALOGO/host_cj4_b; cat $H/carga_inicio 2>/dev/null; tail -n 2 $H/volta.out 2>/dev/null \| cut -c1-200; tail -n 1 $H/carga.txt 2>/dev/null; cat /proc/loadavg M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/d ...` |
 | 12:56:23 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 12:56:21 | Bash |  | `cd /home/ronald/saas-hasner; set -e; O=logs/PISTA-PESO; W=$(cat $O/construtor_c12/wt.txt); A=f954c668728f0dc4b4fff861104a1c462d500397; B=90bcd7bdb85cdee424a6551a0170cd1636ad5d2d R=$O/prova_c12; V=$O/volta_c12; K=$O/verif_c12; mkdir -p $R $V $K python3 - $W/bin/tests/test_pista_admissao.sh <<'E' import sys p=sys.argv[1]; s=open(p).read(); o='import datetime, os, sys, time, shutil\n'; assert s.count ...` |
 | 12:55:39 | Bash |  | `cd /home/ronald/saas-hasner; set -e; O=logs/PISTA-PESO; W=$(cat $O/construtor_c12/wt.txt); A=f954c668728f0dc4b4fff861104a1c462d500397; B=90bcd7bdb85cdee424a6551a0170cd1636ad5d2d grep "^diff --git" $O/verif_c11/x_1_diff.patch; git diff --stat $B $A \| tail -5 W=$W python3 -B - <<'E' import os,re p=os.environ['W']+'/bin/tests/test_pista_admissao.sh'; s=open(p,encoding='utf-8').read() def tira(o,n='' ...` |
