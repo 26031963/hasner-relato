@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:09** · publicado em **20/12/2026 18:09** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:10** · publicado em **20/12/2026 18:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:10 · sessao 0a106a9ef48e · MAPA-TRAVAS · sonda · origem=Code
+
+RESUMO: saida simples | proximo: registrar f3 como inventário sem lacunas atuais | onde: CLAUDE.md:233-238
+
+**Sonda f3 concluída 1/1.** Recorte desde 21/09/2026 até a execução (`mede.py:18-20,155`, anexo).
+
+### 1. JÁ FAZ?
+
+Sim, parcialmente. O `save()` já calcula a próxima matrícula, trava o colaborador de maior matrícula e relê o máximo (`app/colaboradores/models.py:427-439`).
+
+Persistem duas fragilidades:
+
+- A edição completa pode adquirir a trava do colaborador editado antes da trava do alocador (`app/colaboradores/services/colaborador.py:84-92,152-160`).
+- A edição parcial pode calcular uma matrícula sem persistir esse campo (`app/colaboradores/services/colaborador.py:126-148`, `app/colaboradores/models.py:419-439`).
+
+### 2. QUANTO AFETA?
+
+| Medida | Colabs distintos | Dia-colab | Colabs em entregue | Fonte |
+|---|---:|---:|---:|---|
+| Matrícula ausente atual | 0/1016 | — | — | `mede.py:99-101` |
+| Atos com trilha | 538 | 624 | 0 | `mede.py:103` |
+| Última atualização | 532 | 532 | 0 | `mede.py:105-116` |
+| Edição genérica | 171 | 176 | 0 | `mede.py:105-116` |
+| Adição ao posto | 20 | 21 | 0 | `mede.py:105-116` |
+| Transferência | 80 | 100 | 0 | `mede.py:105-116` |
+| Adição e transferência no mesmo dia | 0/99 | 0/121 | 0 | `mede.py:118-121` |
+| Adição e edição no mesmo dia | 0/190 | 0/197 | 0 | `mede.py:127-130` |
+| Adição e última atualização no mesmo dia | 1/537 | 1/552 | 0 | `mede.py:131-134` |
+| Atos de atualmente sem matrícula | 0 | 0 | 0 | `mede.py:136-139` |
+
+Todos os dia-colab em competência entregue também resultaram em zero (`mede.py:89-97`, anexo).
+
+Os 538 colaboradores representam alcance observado das trilhas. O número comprovado de vítimas de corrida permanece [nao verificado].
+
+Dinheiro errado já exportado [nao verificado]. O identificador utilizado no TXT é `codigo_dominio` (`app/folha/export.py:838-850`).
+
+### 3. CABE NA ORIGEM?
+
+Sim. A alocação está concentrada no `Colaborador.save()` e as operações passam pela porta existente de colaborador (`app/colaboradores/models.py:415-439`, `app/colaboradores/services/colaborador.py:126-160`).
+
+Para a população atualmente medida, basta registrar a ausência de pendências cadastrais, conforme o critério da ENTRADA-DE-OBRA (`CLAUDE.md:233-238`, `mede.py:99-101`).
+
+### O que a sonda subestima ou superestima
+
+- **Subestima** episódios históricos porque usa a matrícula atual, o último carimbo de atualização e trilhas selecionadas. Transações abortadas e matrículas posteriormente preenchidas permanecem [nao verificado] (`mede.py:37-84`).
+- **Superestima** possíveis conflitos ao considerar edições genéricas e coincidências por dia civil como aproximação de concorrência (`mede.py:57-66,118-134`).
+- **Pode subestimar ou superestimar** a exposição a competências entregues ao usar a empresa atual e o dia do ato. A transferência pode mudar a empresa do colaborador (`mede.py:22-35,90`, `app/colaboradores/views.py:1514-1529`).
+
+**Veredito:** saída simples pelo dano cadastral observado de zero colaboradores, sem ocorrência medida em competência entregue. A dimensão histórica do risco de concorrência permanece [nao verificado] (`CLAUDE.md:233-238`, `mede.py:99-139`).
 
 ## 20/12 18:09 · sessao 1d7ea0aae488 · - · - · origem=Ronald (tmux)
 
@@ -2542,12 +2592,4 @@ T1–T5 têm asserções pertinentes. O placar fornecido registra a morte de N1�
 
 Hash independente, execução dos testes e confirmação em produção [nao verificado]. [nao verificado]
 
-## 20/12 17:57 · sessao a7af4933351f · - · - · origem=Ronald (tmux)
-
-Entreguei ao agente principal a sonda f6 completa, com os cruzamentos de auditoria, a fotografia transacional coerente e os respectivos fundamentos no código.
-
-Limitação decisiva: `vivas()` é o seletor real, mas as contagens específicas de não lidas e atrasadas estão dentro de `lavrar`, que escreve. A sonda calcula a divergência mínima comprovável quando o valor gravado excede o total de pautas vivas. A divergência exata permanece indeterminada nas demais situações. `app/pautas/models.py:57-58`, `app/pautas/services.py:382-398`.
-
-As sobreposições são mensuráveis por destinatário, titular e intervalo de auditoria. Espera, deadlock, simultaneidade efetiva e dinheiro errado exportado permanecem [nao verificado].
-
-_5846 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5847 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
