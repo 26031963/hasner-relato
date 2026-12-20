@@ -694,6 +694,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 22:31 colhido BUG-ORFAO-COM-PAR recorte_or2/r.rc (22:31 rc=0): controle verde (216 testes), RED com 11 falhas e 6 de 6 mutantes mortos; o verif_or2 abre sozinho quando a volta_or2 fechar no esperado.
 - 22:36 colhido O50-CELULA-APOS-DESLIGAMENTO leitura_c5/r.rc (22:35 rc=0): bloqueia 3; travar sempre o colaborador no regenerador agrava ou cria problema de ordem em varias bordas. Amostra conferida no codigo: o lote de calendario (escala/views.py:642) recusa com cobranca viva e sincronizar_feriado_admin --apply quebra sem transacao; o construtor_c5 nao abre antes da decisao de desenho.
 - 22:36 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: decisao_c5 (continuar, reduzir ou redesenhar a trava) -> Codex leitura
+- 22:42 DESPACHO O50-DIA-POS-DEMISSAO-1912-2245: conferencia do aval que responde a lei da O50 -> Codex verificador (logs/avais/O50-DIA-POS-DEMISSAO-1912-2245/r.rc); so depois do verde entra em PROMPTS, CORTES e no topo
 - 20:26 colhido SEM-TRANSBORDO-VM-V2-1912-2025 r.rc (20:24 rc=0): conferencia vermelha, 5 divergencias na regra de escolha; devolvido ao chat, nada registrado
 - 20:26 colhido HAIKU-INSUMO-WKGOV-V2-pre r.rc (20:24 rc=0): texto corrigido verde, 0 divergencias; nada registrado, espera o aval
 - 20:26 colhido PIRAMIDE-DOS-JUIZES construtor_p3a/r.rc (20:24 rc=0): guarda entregue, 3 arquivos, 101 de 103 perguntas classificadas, 26 arestas, passivo 3 (FE05, HL31, status_do_dia_lavrado); testes ainda nao rodados
