@@ -1,7 +1,376 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 12:41** · publicado em **20/12/2026 12:41** (UTC-3)
+> Ultima resposta processada: **20/12/2026 12:47** · publicado em **20/12/2026 12:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 12:47 · sessao 894c11257642 · PISTA-PESO · leitura · origem=Code
+
+RESUMO: reduzir | proximo: proteger a publicacao do pedido e retirar a inferencia de calendario da volta | onde: bin/pista.sh:113
+
+## 1. Julgamento dos três bloqueios
+
+| Achado | Julgamento pelo PRINCIPIO 7b |
+|---|---|
+| B1 — falhas anteriores ao lançamento | **Bloqueia parcialmente.** `bin/pista_roda.sh:95-98,119-139` |
+| B2 — reutilização de ID na volta | **Bloqueia.** `bin/pista.sh:321-328`, `x_7_servidor_atual.sh:24-33` |
+| B3 — recibo com `fim` truncado | **Bloqueia por regressão da c11.** `bin/pista.sh:113-131,321-328` |
+
+O critério aplicado é o PRINCIPIO 7b, que distingue regressão, bug provado na porta de produção e reprodução sem produtor demonstrado. `CLAUDE.md:163-170`. [nao verificado]
+
+### B1 — Falhas anteriores ao lançamento
+
+**B1a. NUL nos labels — fila se considerado isoladamente.**
+
+- O cliente ordinário monta `--only` com a seleção ou os labels da régua. A gramática SSH recusa NUL no comando recebido. `bin/suite.sh:665-668`, `bin/pista.sh:331-333`.
+- Existe uma porta de produção que permite omitir `--only`. Nesse caminho, o executor lê `LABELS` da régua do SHA solicitado. `app/docs/RELATO-ARQUIVO.md:60990`, `bin/pista_roda.sh:54-62`.
+- A expressão regular admite NUL dentro da string extraída. Se esse conteúdo chegar ao `Popen`, o contraexemplo do laudo procede. A exceção escapa da captura local e a reserva permanece inconclusiva. `bin/pista_roda.sh:61,92-98,147-151`.
+- A régua da cópia contém labels ordinários. Um SHA efetivamente solicitado com NUL nessa declaração está [nao verificado]. `bin/regua.sh:23`.
+
+Portanto, existe a porta que poderia transportar a condição, mas o produtor do conteúdo anômalo permanece [nao verificado].
+
+**B1b. Abertura de `roda.out` — bloqueia.**
+
+O produtor é o próprio executor de um `pede` válido. A publicação do diretório e da identidade do dono acontece antes da abertura de `roda.out`. `bin/pista.sh:183-195`, `bin/pista_roda.sh:119-126`.
+
+Se o filesystem recusar a abertura, o executor termina antes da admissão. O pedido publicado fica sem `rc` e sem `inicio`. A FIFO considera esse pedido indefinidamente. `bin/pista.sh:73-74,198-204`, `bin/pista_roda.sh:119-139`.
+
+O predecessor abre `roda.out` antes de publicar `pid`, e a sua fila pula pedidos sem `pid`. A nova disciplina transforma essa falha inicial em impedimento para os pedidos seguintes. `x_8_roda_atual.sh:6-20`.
+
+O gesto de produção é ordinário, `pede` seguido do nascimento do executor. Falha efetiva de abertura por espaço, quota ou erro de filesystem nas pistas [nao verificado].
+
+O bloqueio é a regressão da fila diante de uma falha anterior ao lançamento. O NUL pode ser absorvido pela mesma correção de classificação, sem abrir outra fatia. `CLAUDE.md:163-170`.
+
+### B2 — Reutilização do ID depois da volta
+
+**Procedente, inclusive com relógio normal. Bloqueia.**
+
+A sequência apresentada em x_2 é possível porque:
+
+1. O recibo legado pode ter sido produzido em dezembro de um ano anterior. O predecessor usa mês, dia, hora, minuto, segundo e prefixo do SHA. `x_7_servidor_atual.sh:24-27`.
+2. A c11 atribui ao ID o ano inferido pelo `fim`. O recibo do ano anterior passa pela conferência da volta. `bin/pista.sh:127-131,321-328`.
+3. No segundo seguinte à volta, outro pedido do mesmo SHA pode coincidir com aquele nome. O `mkdir -p` aceita o diretório existente. `x_7_servidor_atual.sh:24-27`.
+4. O executor substitui `pid`, trunca `roda.out` e pode terminar imediatamente ao encontrar o `rc` anterior. `x_8_roda_atual.sh:6-9,24`.
+5. O cliente recebe um ID aparentemente válido. Se o recibo e o log anteriores satisfizerem as provas daquele mesmo SHA, existe possibilidade de aceitar um verde antigo. `x_7_servidor_atual.sh:28-33`, `bin/suite.sh:670-678,783-797`.
+
+O produtor é o `pede` normal após a restauração. A coincidência anual específica e a existência desse histórico nas pistas estão [nao verificado].
+
+Há também a variante introduzida pela obra, na qual a geração nova antecipa segundos e devolve esses IDs ao predecessor. `bin/pista.sh:172-181`.
+
+A integridade do resultado da suite justifica o bloqueio independentemente da frequência medida. `CLAUDE.md:163-166`. [nao verificado]
+
+### B3 — `fim` ilegível impede a volta
+
+**Procedente como regressão da c11. Bloqueia.**
+
+A c11 passou a interpretar `fim` com `datetime.fromisoformat()`. Na c10, a volta conferia colisões de diretórios e os restaurava sem essa interpretação. `x_4_so_c11.patch:14-47`, `bin/pista.sh:127,321-328`.
+
+O predecessor escreve `rc` antes de executar a gravação de `fim`. Isso acontece no término normal, na classificação de abandono e no cancelamento. `x_8_roda_atual.sh:8,20`, `x_7_servidor_atual.sh:51`.
+
+Uma precisão importante ao laudo:
+
+- A janela entre as duas gravações é demonstrável pelo código.
+- `fim` ausente ou vazio tem tratamento na c11. `bin/pista.sh:108-110`.
+- Um `fim` parcialmente escrito e não vazio provoca a falha apontada. A ocorrência efetiva desse truncamento nas pistas está [nao verificado].
+
+A regressão demonstrável é que um histórico anteriormente restaurável passa a impedir todas as voltas por causa da interpretação de um campo secundário. `bin/pista.sh:127,325,361-364`.
+
+## 2. O laço e a classe comum
+
+Os laudos apresentam dois problemas recorrentes.
+
+- **Conclusão de pedido antes do lançamento.** A reserva persiste em caminhos nos quais o executor já perdeu a possibilidade de lançar a suite. `bin/pista_roda.sh:75-98,119-154`.
+- **Identidade do pedido durante a volta.** A c11 tenta compensar, pela interpretação do histórico e do relógio, uma publicação que admite reutilização de diretório. `bin/pista.sh:113-131,321-328`, `x_7_servidor_atual.sh:24-27`.
+
+Há uma divergência documental no disparo do laço. O `onde` da primeira linha de x_1 aponta `bin/pista_roda.sh:83`, enquanto x_2 aponta `bin/pista.sh:113`. Assim, pelos dois resumos apresentados, a igualdade literal de arquivo não se confirma. A decisão técnica de redução continua pertinente à leitura solicitada. `x_1_laudo_c10c.md:1`, `x_2_laudo_c11.md:1`, `CLAUDE.md:212-219`.
+
+## 3. Quanto da proteção da volta é exigido
+
+Os avais exigem admissão ponderada, versionamento dos scripts, retenção, painéis e medição. `x_5_avais.txt:1-2`.
+
+O contrato vigente acrescenta a volta operacional com drenagem, restituição do histórico, conferência do par e de um pedido completo. `app/docs/RELATO.md:11323,11473,11493`.
+
+**Preservar os recibos e conseguir voltar é parte da entrega. Inferir o ano dos IDs é uma escolha técnica acrescentada na c11.** `x_4_so_c11.patch:14-47`.
+
+### Redução proposta
+
+Proteger a criação do diretório no servidor que será reinstalado durante a volta. O `mkdir` deve ser exclusivo, e uma colisão deve devolver erro sem ID, antes de lançar o executor. `x_7_servidor_atual.sh:24-27`.
+
+Essa guarda atua no momento em que a colisão realmente acontece. Cobre ID corrente, adiantado, aniversário de ID e retrocesso do relógio, independentemente de `fim`. `bin/pista.sh:113-131`, `x_7_servidor_atual.sh:24-27`.
+
+**Consequência contratual:** o servidor de retorno passa a ser o predecessor com essa única guarda. Seu hash será diferente do predecessor original. Essa escolha técnica precisa ser registrada no contrato antes da construção. O executor anterior continua utilizável. `app/docs/RELATO.md:11323`, `CLAUDE.md:10-11,175-180`.
+
+Restaurar o predecessor byte a byte, conservar todos os recibos consultáveis e garantir exclusividade permanente de ID são condições incompatíveis diante do `mkdir -p` atual. `x_7_servidor_atual.sh:24-33`.
+
+## 4. Quanto afeta
+
+O corte LACO-MEDE-IMPACTO exige medir antes de escolher o destino da obra. Para este instrumento, a unidade pertinente é pedido, volta de teste e tempo de espera. `app/docs/CORTES.md:736`, `app/docs/BACKLOG.md:2919`.
+
+### Medida disponível
+
+| Indicador | Registro |
+|---|---|
+| Sobrecarga da pista3 | Duas suites, 16 trabalhadores em 10 núcleos, carga 30 e 0% ocioso. `x_5_avais.txt:1` |
+| Tempo de estado no incidente | 32 s na pista3 e 13 s na pista2. `x_5_avais.txt:1` |
+| Pedidos aguardando resposta da pista3 | 15, entre 30 e 55 minutos. `app/docs/RELATO.md:11452` |
+| Pista2 naquele momento | Dois rodando e dois na fila. `app/docs/RELATO.md:11452` |
+| Histórico na pista3 | 5.566 entradas, ocupando 1,7 GB. `x_5_avais.txt:2` |
+
+A cópia também contém o registro de duas horas da medida de base, com 24 amostras por pista. `app/docs/RELATO.md:11296`.
+
+| Medida | Pista2 | Pista3 |
+|---|---:|---:|
+| Mediana de estado | 2,372 s | 0,944 s |
+| Máximo de estado | 20,645 s | 20,089 s |
+| Mediana da fila | 0 | 11 |
+| Máximo da fila | 3 | 18 |
+
+Fonte dos quatro indicadores: `app/docs/RELATO.md:11296`. Os registros sustentam impacto operacional da obra original. A parcela causada especificamente pelos três achados da c11 está [nao verificado].
+
+### Custo do laço
+
+- c3, c4, c5 e c6 tiveram respectivamente 4, 5, 7 e 6 bloqueios registrados. `app/docs/RELATO.md:1628,746,788,886`.
+- c10 e c11 tiveram respectivamente 2 e 3 bloqueios declarados. `x_1_laudo_c10c.md:1`, `x_2_laudo_c11.md:1`.
+- A volta c7 terminou por infraestrutura, no teto de 300 segundos do selo da B3. `app/docs/RELATO.md:926`.
+
+O total de voltas efetivamente executadas pela obra e seus minutos consumidos estão [nao verificado]. A numeração c11, por si, não permite essa contagem.
+
+### Leitura exata que falta
+
+| Medida | Fonte existente a consultar |
+|---|---|
+| Número de pedidos aceitos | Contar os registros de aceite por host e ID emitidos em `bin/suite.sh:678`. |
+| Pedidos concluídos e duração | Recibos por ID com `inicio`, `fim` e `rc`, emitidos em `bin/pista_roda.sh:117,142-146`. |
+| Voltas executadas | Colheitas de `volta_*` no RELATO, distinguindo execução, recusa e infraestrutura. Exemplos em `app/docs/RELATO.md:926,1628`. |
+| Frequência de colisão na volta | Inventário de IDs históricos e registros dos pedidos aceitos depois de cada restauração. `x_7_servidor_atual.sh:24-33`. |
+| Benefício final da obra | Repetir a medida existente por duas horas, com suites por hora, duração média, estado e carga por pista. `x_5_avais.txt:1`, `app/docs/RELATO.md:11455`. |
+
+Esses dados adicionais estão [nao verificado].
+
+A aplicação do limite de dez colaboradores exigiria uma medida de negócio que este instrumento não produz. O corte específico do Ronald já estabelece sua medida operacional. `app/docs/CORTES.md:736`, `x_5_avais.txt:1`.
+
+## 5. Menor conjunto de mudanças
+
+**DECIDIDO PELA LEI PRINCIPIO 7b, MENOS-E-MAIS e LEI-AKITA 1 e 9 — REDUZIR | contestável.** `CLAUDE.md:10-11,30-32,163-180`.
+
+### Mudanças que entram no pouso A [nao verificado]
+
+| Mudança | RED | Mutante que deve morrer |
+|---|---|---|
+| Criar `roda.out` no diretório temporário antes da publicação e entregar seu descritor ao executor no `Popen`. Retirar a abertura posterior. `bin/pista.sh:183-195`, `bin/pista_roda.sh:119-126`. | Caso07 com abertura recusada. `pede` sai sem ID, nenhum pedido órfão aparece e o pedido seguinte entra. `bin/tests/test_pista_admissao.sh:377-401`. | Restaurar a abertura somente depois da publicação. |
+| Classificar argumento local inválido na captura estreita do `Popen`, antes de haver lançamento. `bin/pista_roda.sh:95-98`. | Caso18 com `LABELS` contendo NUL. Exigir 71, peso liberado e ausência de container, com limpeza concluída. `bin/tests/test_pista_admissao.sh:821-859`. | Restaurar a captura exclusiva de `OSError`. |
+| Proteger a publicação do predecessor reinstalável por criação exclusiva do diretório. `x_7_servidor_atual.sh:24-27`. | Caso16 com pedido colidente após a restauração. Exigir erro sem ID, nenhum executor novo e recibo anterior intacto. `bin/tests/test_pista_admissao.sh:768-791`. | Restaurar `mkdir -p` ou ignorar a falha do `mkdir`. |
+| Retirar `segundo_id()` e as verificações temporais do `--volta`. Conservar a conferência de colisões entre as raízes. `bin/pista.sh:113-131,315-328`. | Caso23 com recibo legado de `fim` truncado. A volta restaura o histórico, e a publicação protegida recusa a colisão posterior. `bin/tests/test_pista_admissao.sh:996-1026`. | Reintroduzir a dependência da interpretação de `fim` para permitir a volta. |
+
+Todos esses REDs e mutantes são propostas para a próxima construção. Execução [nao verificado].
+
+A primeira mudança elimina uma etapa falível entre publicação e admissão. Ela também permite conservar a captura de `roda.out` sem prometer gravação de recibo quando o próprio armazenamento estiver indisponível. `bin/pista.sh:183-195`, `bin/pista_roda.sh:119-126`.
+
+A captura do `wait` e do `inspect` continua fora do tratamento de falhas anteriores ao lançamento. `bin/pista_roda.sh:95-104`.
+
+### Destino do restante
+
+| Destino | Conteúdo |
+|---|---|
+| Pouso A | Admissão ponderada, FIFO, identidade do dono, reserva diante de Docker inconclusivo, histórico e troca drenada. `bin/pista.sh:57-82,134-204,296-328`, `bin/pista_roda.sh:99-154`. |
+| Pouso B | Estimativa ponderada e compatibilidade dos consumidores. `bin/suite.sh:501-547,725-748`. |
+| Painéis | NOC e vercodex, consultas paralelas, prazo próprio e indicação de ausência de resposta. `x_5_avais.txt:1`, `app/docs/BACKLOG.md:2919`. |
+| Pouso próprio do cancela | Classificação causal, término confirmado, limpeza do banco e auditoria. `app/docs/RELATO-ARQUIVO.md:45752`. |
+| BACKLOG | Recuperação automática de Docker inconclusivo, limpeza abandonada, custo residual das consultas e demais itens F1–F8 da c10. `app/docs/BACKLOG.md:2919`, `bin/pista_roda.sh:100-118,142-154`, `bin/pista.sh:257-272`. |
+| Selo tocado nesta volta | Corrigir também F9, aguardando o conteúdo de `rc` do predecessor antes de chamar `espera`. `bin/tests/test_pista_admissao.sh:789-790`, `x_8_roda_atual.sh:8`. |
+
+## 6. O que se perde do já verificado
+
+- Sai a propriedade de aguardar o relógio ultrapassar todos os IDs anteriores à volta. As asserções correspondentes dos casos16 e 23 precisam ser substituídas pela prova de recusa na publicação. `bin/tests/test_pista_admissao.sh:772-791,996-1026`.
+- Sai a igualdade byte a byte entre o servidor reinstalado e o predecessor original. A conferência passa a usar o hash da versão de retorno com a guarda. `bin/tests/test_pista_admissao.sh:780-781`.
+- Permanecem pertinentes as provas de admissão, exclusão, FIFO, reserva inconclusiva, log direto, retenção, consulta histórica e barreira de instalação. `bin/tests/test_pista_admissao.sh:290-554,807-986`.
+- Permanecem pertinentes os dois REDs de decodificação corrigidos na c11. `bin/tests/test_pista_admissao.sh:845-859`.
+
+A execução independente dos selos, o placar completo dos mutantes da c11 e a validade deles após a redução estão [nao verificado].
+
+**LEI-AKITA** — origem=bin/pista.sh:113, bin/pista_roda.sh:119 e x_7_servidor_atual.sh:24, testemunha=publicação exclusiva e recibo preservado, RED=bin/tests/test_pista_admissao.sh:700,821,996, quem-mais-le=bin/suite.sh:665 e bin/pista_certifica.sh:48, juízes novos=0, padrão=n/a (instrumento).
+
+O próximo passo é a sessão conferir e aplicar a redução do contrato, reancorar os REDs e abrir o construtor pelo rito existente. `CLAUDE.md:212-225`, `app/docs/PISTA.md:174-179`.
+
+Nenhum arquivo foi criado, editado ou apagado por esta leitura.
+
+## 20/12 12:46 · sessao fd7138546add · ROTULO-APLICADA-SEM-BATIDA · sonda · origem=Code
+
+RESUMO: reduzir | proximo: incorporar o recorte residual à O38 | onde: app/chamados/services/desenlace.py:81
+
+## 1. Validade e cobertura da sonda
+
+**A sonda mede parcialmente o impacto solicitado pelo laço.** Os critérios de resolução, resposta e prova de batida têm fundamento nos juízes existentes. A incidência do defeito no HTML efetivamente apresentado permanece [nao verificado]. (`app/chamados/services/explicador.py:96-183`, `app/chamados/services/fio.py:558-573`)
+
+Segundo o dado raspado:
+
+| Universo | Quantidade |
+|---|---:|
+| Disputas abertas em chamado vivo | 386 |
+| Disputas lidas | 329 |
+| Cobertura | 85,23% |
+| Disputas restantes | 57 |
+| Perguntas contabilizadas | 18.087 |
+| Perguntas em disputa que pode fechar | 4 |
+| Pessoas dessas quatro perguntas | 3 |
+
+O código de `sonda.py` não foi localizado na cópia. A seleção exata do universo, a deduplicação e a execução dos predicados estão [nao verificado]. Os totais acima são os fornecidos no dado raspado.
+
+### Conferência dos critérios
+
+| Critério | Conferência no código |
+|---|---|
+| Disputa aberta | `app/chamados/models.py:2079` |
+| Chamado vivo | Estados `aberto`, `em_analise` e `registrado`. `app/chamados/catalogo/motor.py:24` |
+| Possibilidade de fechar | C7 exige ausência de resposta sem veredito e de pergunta viva. `app/chamados/models.py:2137-2146` |
+| Pergunta respondida | Instante e texto pela leitura composta. `app/chamados/juizes.py:1745-1754`, `app/chamados/models.py:5150-5165` |
+| Prova de batida | Ramos `slot_vinculada`, `lampada_espelho` e `slot`, com testemunhas identificáveis. `app/chamados/juizes.py:817,838,886` |
+| Competência | Deve seguir a janela da empresa e o dia do turno. A implementação dessa classificação na sonda está [nao verificado]. `app/ponto/janelas.py:66-74`, `app/chamados/juizes.py:346-350` |
+
+O juiz também admite resolução por identidade, escolha, retratação, destino encerrado e completude do turno. Portanto, veredito positivo de materialização, sozinho, é insuficiente para afirmar a gravação da batida correspondente à resposta. (`app/chamados/juizes.py:747,785-801,867,890`)
+
+Há ainda dois limites relevantes:
+
+- O fio pode eleger disputas pelo chamado-destino e apresentar perguntas vivas de disputas fechadas. A população da sonda tem cobertura mais estreita. (`app/chamados/services/fio.py:330-347,558-573`)
+- Os registros `tipo_marco_divergente` decorrem da divergência entre o marco cobrado e a ata. O código registra a ocorrência e retorna o tipo prevalecente. `ERROS {}` pode coexistir com essas mensagens. Elas não permitem contar batidas erradas, pessoas afetadas ou exportações incorretas. (`app/chamados/services/materializacao.py:583-590`, `app/core/observ.py:73-82`)
+
+## 2. Impacto por bloqueio
+
+Todas as competências abaixo são de 2026. As contagens são de perguntas, conforme o dado raspado. Pessoas distintas por competência estão [nao verificado].
+
+### B1 — Pergunta encerrada com indicação de espera
+
+| C7 | Perguntas | Pessoas | Competências |
+|---|---:|---:|---|
+| Não fecha | 433 | 48 | 06=1, 07=3, 08=420, 12=9 |
+| Pode fechar | 4 | 3 | 12=4 |
+
+Total de 437 perguntas, entre 48 e 51 pessoas distintas, considerando a possível interseção dos dois grupos.
+
+**O caminho é confirmado estaticamente.** C6 pode considerar morta uma pergunta sem carimbo por causa da tranca, enquanto `estado` ainda retorna `PENDENTE`. O explicador apresenta `sem_resposta` e a área de ação apresenta a espera. (`app/chamados/juizes.py:1603-1606`, `app/chamados/models.py:3718-3722`, `app/chamados/services/explicador.py:101-104`, `app/templates/chamados/partials/modal_fio.html:356-358`)
+
+A verificação de C20 em cada caso, a variante respondida, os formulários efetivamente oferecidos e a incidência no HTML integral estão [nao verificado]. A guarda de validação tem condições adicionais. (`app/chamados/services/fio.py:380-386`)
+
+### B2 — Encaminhamento à Pauta do DP
+
+Perguntas, pessoas e competências [nao verificado].
+
+O defeito do publicador permanece demonstrável. `medir` preenche `decidir_pelo_dp`, mas `acoes` não inclui essa lista. O disparo retorna quando `acoes=0`. Uma Pauta anterior viva ou a ausência de assinante também podem impedir a publicação correspondente. (`app/chamados/services/competencia_trancada.py:117-139,184,241-261,305-312`)
+
+A promessa adicional da volta 3 está ausente do explicador da main. (`app/chamados/services/explicador.py:101-110`)
+
+### B3 — Regressão de consultas
+
+Perguntas afetadas, pessoas, competências e acréscimo de SQL [nao verificado].
+
+As 437 perguntas de B1 são candidatas à leitura adicional, caso satisfaçam C20. O custo efetivo depende da carga e do memo. A ausência de toque administrativo pode repetir consultas porque o memo conserva apenas resultados positivos. (`app/chamados/juizes.py:968-981,1382-1418,1450-1507`)
+
+Os 421 segundos da sonda não fornecem comparação de desempenho entre a main e a volta 3. [nao verificado]
+
+### B4 — Resolução sem resposta contabilizada como resposta
+
+Todas as linhas seguintes pertencem a disputas que **não podem fechar**, segundo o dado raspado.
+
+| Via | Perguntas | Pessoas | Competências |
+|---|---:|---:|---|
+| adesao | 56 | 6 | 08=2, 10=46, 11=8 |
+| admin_decidiu | 107 | 12 | 09=13, 10=19, 11=47, 12=28 |
+| ausencia_dia | 237 | 21 | 09=72, 10=127, 11=38 |
+| cadastro_folga | 61 | 19 | 08=33, 09=3, 10=23, 11=2 |
+| celula_absolveu | 4.540 | 248 | 08=4, 09=54, 10=358, 11=1.673, 12=2.451 |
+| competencia_trancada | 19 | 3 | 08=19 |
+| completude_turno | 297 | 72 | 08=9, 09=24, 10=198, 11=61, 12=5 |
+| fantasma | 269 | 70 | 08=9, 09=25, 10=116, 11=69, 12=50 |
+| motivo_retratado | 17 | 10 | 11=2, 12=15 |
+| sem_turno_aberto | 357 | 42 | 08=233, 09=85, 10=36, 11=3 |
+| **Total** | **5.960** | **248 a 311** | **08=309, 09=276, 10=923, 11=1.903, 12=2.549** |
+
+A distinção semântica tem fundamento. O produtor de `motivo_retratado`, por exemplo, preserva a pergunta e carimba sua resolução por identidade, inclusive quando estava muda. (`app/escala/signals.py:156-182`, `app/chamados/models.py:2549-2569,3974-3984`)
+
+**As 5.960 perguntas medem a população candidata de B4.** A incidência da frase agregada incorreta exige adicionalmente C7 favorável. Nenhuma linha desse grupo foi reportada nessa condição. A aplicação completa do predicado de B4 pela sonda está [nao verificado]. (`app/chamados/services/desenlace.py:63-84`)
+
+### B5 — Pendência administrativa com batida comprovável
+
+| Prova | Perguntas | Pessoas | Competências |
+|---|---:|---:|---|
+| Com batida provada | 17 | 3 | 07=1, 10=14, 11=2 |
+| Sem batida provada | 5 | 3 | 10=2, 12=3 |
+
+Ambos os grupos foram reportados com C7 desfavorável.
+
+O defeito medido de B5 compreende as **17 perguntas de três pessoas**. A derivação pode plantar pelo motivo e registrar pendência de conferência. O explicador retorna antecipadamente a mensagem de que o sistema não plantou a batida, omitindo o exame da testemunha. (`app/chamados/services/materializacao.py:729-744,1554-1562`, `app/chamados/services/explicador.py:113-132`)
+
+A batida ter sido criada naquele ato específico, reaproveitada ou posteriormente encontrada está [nao verificado]. A contagem indevida de B5 no resumo de uma disputa que pode fechar também está [nao verificado].
+
+### Defeito original — «Tudo validado e gravado»
+
+| Resolução sem prova | Perguntas | Pessoas | Competências |
+|---|---:|---:|---|
+| Sem resposta (B4) | 5.960 | 248 a 311 | 08=309, 09=276, 10=923, 11=1.903, 12=2.549 |
+| Respondida | 596 | 111 | 08=12, 09=93, 10=159, 11=160, 12=172 |
+| **Total** | **6.556** | **248 a 311** | **08=321, 09=369, 10=1.082, 11=2.063, 12=2.721** |
+
+Todos esses registros estão no estrato `nao fecha`.
+
+A frase original exige chamado vivo, explicação presente, C7 favorável, ausência de item com `gravou=False` e ausência da precedência do aviso sobre filhos vivos. (`app/chamados/services/desenlace.py:48-82`)
+
+As quatro perguntas de B1, das três pessoas da competência 12, são os casos candidatos ao resumo enganoso entre as disputas lidas que podem fechar. O item `sem_resposta` não fornece `gravou=False`, permitindo alcançar a frase. (`app/chamados/services/explicador.py:101-104`, `app/chamados/services/desenlace.py:67-82`)
+
+**Incidência exata da frase no cartão real e impacto nas 57 disputas restantes** [nao verificado].
+
+Também falta o cruzamento dos 596 casos respondidos com o retorno literal `aplicada`. Essa testemunha exige resposta de hora, carimbo e precedências de recusa/desligamento. (`app/chamados/services/materializacao.py:958-975`)
+
+## 3. Decisão pelo corte
+
+**REDUZIR permanece de pé.** O BACKLOG registra a medida histórica do rótulo original de 361 perguntas de 88 pessoas. A sonda atual mede outra população e identifica apenas três pessoas candidatas à manifestação do resumo enganoso no estrato C7 favorável. (`app/docs/BACKLOG.md:2520`, `app/chamados/services/desenlace.py:63-82`)
+
+A condição integral para fechar pelo limite de impacto ainda está [nao verificado]. Faltam a cobertura restante, os minutos por competência e a verificação de exportação incorreta exigida pelo corte. (`app/docs/CORTES.md:744`)
+
+| Fica no recorte | Fundamentação |
+|---|---|
+| Testemunha `carimbada` | Defeito original medido em 88 pessoas. `app/docs/BACKLOG.md:2520`, `app/chamados/services/materializacao.py:973-974` |
+| Resumo condicionado à prova positiva | A frase atual excede o veredito de C7. `app/chamados/services/desenlace.py:63-82` |
+| Linguagem neutra para resoluções sem resposta e pendências de conferência | Saldo semântico de B4 e B5 dentro do mesmo resumo. `app/chamados/services/explicador.py:113-132` |
+
+| Sai do recorte | Destino |
+|---|---|
+| B1 integral | O38 e REABRIR-QUESTIONARIO-DESTRUTIVO, conforme a responsabilidade pela apresentação e cobrança. `app/docs/BACKLOG.md:1499,3331` |
+| B2 | Família da porta de competência. `app/docs/BACKLOG.md:2140`, `app/chamados/services/competencia_trancada.py:184-261` |
+| B3 | Retirada da ampliação da volta 3. Saldo anterior na EXPLICADOR-EM-LOTE. `app/docs/BACKLOG.md:2231` |
+
+B5 isoladamente está abaixo de dez pessoas no universo lido. Cabe aviso ou lista ao DP se a condição de exportação do corte for satisfeita. (`app/docs/CORTES.md:744`)
+
+## 4. Incorporação pela O38
+
+**Sim. O recorte residual deve nascer sobre a árvore da O38.** O diff fornecido já entrega parte substancial da redução proposta em x_1.
+
+As referências à O38 abaixo correspondem às linhas posteriores dos hunks de x_2.
+
+| Arquivo | Entrega da O38 |
+|---|---|
+| `app/chamados/juizes.py:752` | Introduz `RAMOS_COM_BATIDA` com os três ramos de testemunha positiva. |
+| `app/chamados/services/materializacao.py:972-976` | Troca `aplicada` por `carimbada`, preservando as precedências. |
+| `app/chamados/services/explicador.py:120-131` | Consome o juiz detalhado e fornece `prova_batida`. |
+| `app/chamados/services/desenlace.py:63-94` | Condiciona «Tudo validado e gravado» à prova dos itens e trata disputa vazia. |
+| `app/chamados/services/materializacao.py:1778,1867,1890,2525-2530` | Distingue criação, reaproveitamento e resolução sem batida no resultado da escrita. |
+
+Há dois saldos no próprio diff:
+
+- **B4:** `_sem_prova` ainda agrega itens mudos sob a expressão «desta resposta». Deve ficar a formulação neutra de resolução e fechamento. (`app/chamados/services/desenlace.py:71-92`, x_2)
+- **B5:** a saída antecipada de `pendencia_admin` continua anterior à consulta detalhada. Deve reconhecer a prova positiva existente e conservar o aviso de conferência. (`app/chamados/services/explicador.py:113-121`, main e x_2)
+
+Quanto a B1, a O38 já introduz cobrança restrita às perguntas vivas sem resposta, consumindo os juízes existentes. A harmonização integral da área de ação permanece [nao verificado]. (`app/chamados/services/acoes_disputa.py:92-119`, x_2)
+
+A alteração do carregamento do fio também alcança disputas anteriormente fora da carga de perguntas. O efeito quantitativo sobre B3 permanece [nao verificado]. (`app/chamados/services/fio.py:477-503`, x_2)
+
+As expectativas antigas de `aplicada` ainda existem na cópia. Sua atualização e a execução dos REDs na árvore da O38 estão [nao verificado]. (`app/chamados/tests/test_estado_aplicacao.py:75`, `app/chamados/tests/test_bug_par_projetado.py:1168,1173,1213`, `app/chamados/tests/test_e4c_f5_voltaC_sitios.py:123`)
+
+## 5. Conclusão
+
+O corte ENTRADA-E-LACO-POR-CLASSE está presente nesta cópia e determina o encaixe na obra dona quando há dependência de autoridade em unificação. A O38 já implementa a classificação de prova e o rótulo pretendidos, sustentando a incorporação do saldo. (`app/docs/CORTES.md:854-857`)
+
+**REDUZIR por incorporação à O38**, com o saldo de B4 e B5 limitado à honestidade da apresentação. O encerramento autônomo da obra poderá decorrer da entrega comprovada desse recorte pela O38. A baixa integral pelo critério de impacto permanece [nao verificado]. (`app/docs/CORTES.md:744,855`, `app/docs/BACKLOG.md:2520`)
+
+Leitura realizada sem alteração de arquivos e sem subagentes. A identificação do hash pelo Git, a execução independente da sonda e os resultados de testes permanecem [nao verificado]. [nao verificado]
 
 ## 20/12 12:41 · sessao 52cb0abe9bad · PISTA-PESO · verificador · origem=Code
 
@@ -1771,101 +2140,4 @@ O comportamento de `_caso` para os demais testes foi preservado (`app/chamados/t
 
 **Prova.** Sintaxe validada com `PYTHONDONTWRITEBYTECODE=1`. Diff restrito ao arquivo solicitado, com as demais asserções preservadas. Suíte e mutante aguardam certificação pelo Code. [nao verificado]
 
-## 20/12 12:11 · sessao 0972007e65fd · O38 · construtor · origem=Code
-
-RESUMO: achado 3 | proximo: completar dubles fora da lista e certificar pelo Code | onde: app/chamados/tests/test_dia_batida_c1.py:317
-
-Relatório completo com D1–D8, censo dos 19 leitores, seis REDs e mutantes aplicáveis: [r.md](/tmp/tmp.eVucJ4t0HP/r.md).
-
-## Entrega
-
-| Decisão | Cura | Referência |
-|---|---|---|
-| D1 | Desfecho pelo estado relido, com atribuição correta dos erros das irmãs. | `app/chamados/services/validacao.py:882` |
-| D2 | Validações efetivas e pendências recalculadas pelo juiz existente. | `app/chamados/views_cobrar.py:227` |
-| D3 | Motivos visíveis no inline, deduplicados e com tipo de toast correspondente ao desfecho. | `app/templates/chamados/partials/_lista_chamados.html:150` |
-| D4 | Aviso de reuso condicionado à materialização bem-sucedida. | `app/chamados/services/materializacao.py:2285` |
-| D5 | Tradução de posto restrita à marca `posto_dropdown`. | `app/chamados/catalogo/recusa.py:59` |
-| D6 | `Resultado` de módulo, mapa obrigatório e leitores diretos. Cinco arquivos de dublês ajustados. | `app/chamados/services/materializacao.py:2106` |
-| D7 | Âncora e pergunta de posto emitidas pelos produtores reais. | `app/chamados/tests/test_validar_diz_o_desfecho.py:85,512` |
-
-A D5 preserva a tradução legítima de posto e os demais motivos conhecidos. O texto desconhecido continua preservado pelo catálogo. `app/chamados/catalogo/recusa.py:59,95`.
-
-## Achados fora da lista autorizada — D8
-
-- `app/chamados/tests/test_dia_batida_c1.py:317` — ambiente AST precisa receber a classe `Resultado`.
-- `app/chamados/tests/test_validacao_respeita_tranca.py:91` — dublê positivo precisa devolver o mapa da pergunta.
-- `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:180` — recibo simulado precisa persistir a validação pela fixture canônica.
-
-## RED e mutantes
-
-Os patches completos estão no [r.md](/tmp/tmp.eVucJ4t0HP/r.md:57).
-
-| Mutante | Regra removida | RED |
-|---|---|---|
-| M1 | Saída antecipada por reabertura. | `test_validar_diz_o_desfecho.py:242` |
-| M2 | Releitura da materialização e atribuição da recusa à irmã. | `test_validar_diz_o_desfecho.py:267` |
-| M3 | Recontagem das pendências pelo juiz. | `test_validar_diz_o_desfecho.py:298` |
-| M4 | Apresentação dos motivos no JavaScript. | `test_validar_diz_o_desfecho.py:362` |
-| M5 | Condição de publicação do reuso após sucesso. | `test_validar_diz_o_desfecho.py:383` |
-| M6 | Restrição da tradução de posto. | `test_validar_diz_o_desfecho.py:461` |
-
-**Conferências:** sintaxe AST dos dez arquivos Python aprovada. Os seis patches passaram em `git apply --check --recount --unidiff-zero`.
-
-Suite, RED na base, mortes dos mutantes e execução JavaScript [nao verificado]. Node indisponível nesta cópia. A certificação permanece com o Code e o opus verificador. [nao verificado]
-
-## 20/12 12:08 · sessao 1694950721fb · ABONO-LE-O-CATALOGO · verificador · origem=Code
-
-RESUMO: verde | fila 0 | proximo: pouso do diff conferido | onde: app/ponto/services/ausencia.py:518
-
-**1. `savepoint=False`**
-
-Nenhuma regressão transacional identificada. Percorri os quatro `try` de `_lancar_ausencia`.
-
-- O veto de precedência e o `full_clean` convertem as exceções em `AusenciaInvalida` e as propagam. `app/ponto/services/ausencia.py:693-707`.
-- O INSERT conserva seu savepoint próprio. A captura limpa o anexo e relança a exceção original ou a recusa traduzida. `app/ponto/services/ausencia.py:731-751`.
-- A falha posterior à criação limpa o anexo e propaga a exceção. `app/ponto/services/ausencia.py:756-778`.
-
-Nas chamadas internas, a trilha conserva seu savepoint, a invalidação do fechamento conserva seus savepoints por competência e a reabertura conserva o isolamento de `_ato_com_anexo` e `mudar_estado`. `app/core/observ.py:137`, `app/ponto/services/fechamento.py:2051-2074`, `app/ponto/services/ausencia.py:376,1155,1554-1576`.
-
-Mesmo que uma captura interna já deixe a transação marcada para rollback, essa condição chegaria ao mesmo `atomic()` externo na base. A nova borda fica integralmente dentro dele. `app/ponto/services/ausencia.py:499-518`.
-
-**2. Chamadores com transação própria**
-
-Protegidos pelo savepoint de `criar_ausencia`, situado antes da nova borda transacional. `app/ponto/services/ausencia.py:499-518`.
-
-- `espelhar_ferias` captura a recusa, continua o laço e grava Pauta. O teste exige cinco recusas, uma Pauta e idempotência na repetição. `app/ponto/services/ausencia.py:1589,1645-1662`, `app/ponto/tests/test_hj091_ferias_derivadas.py:459-474`.
-- `veredito_celula` conserva seu tratamento de recusa e rollback. `app/ponto/services/veredito_celula.py:365,505-513`.
-- O copiloto determina explicitamente rollback. `app/core/views_ia.py:998-1005`.
-
-**3. Commit e anexo** [nao verificado]
-
-`marcar_commit` continua registrado antes das travas, condicionado ao autocommit original. A execução continua dependente do commit externo. As condições e os momentos de limpeza do anexo são preservados, inclusive na reabertura. `app/ponto/services/ausencia.py:346-385,489-515,731-775,1554-1576`.
-
-**4. Travas e consultas**
-
-A ordem permanece Empresa → Colaborador → Ausência → cadastro `FOR SHARE`. O decorador adicionado entra em transação já aberta, sem criar savepoint SQL adicional. `app/ponto/services/ausencia.py:91-125,499-564`.
-
-Contagem de consultas idêntica por inspeção do fluxo. Medição comparativa de SQL [nao verificado].
-
-**5. RED, controle, mutante e comboio**
-
-- **Host:** motivo correto. A violação da base aponta exatamente para a trava que ganhou cobertura. O varredor reconhece o decorador parametrizado. `x_3_placar.txt:3`, `bin/atomicidade_da_porta.py:28-34,63-81`.
-- **Controle:** 64 testes verdes. `x_3_placar.txt:1`. [nao verificado]
-- **M1:** os três erros são compatíveis com a perda do savepoint externo. O contraexemplo é a primeira recusa do espelho comprometer a transação e impedir as consultas dos dias seguintes. O teste exige precisamente essa continuidade. `app/ponto/tests/test_hj091_ferias_derivadas.py:459-474`, `x_3_placar.txt:2`. A exceção efetiva dos três erros, sem traceback, está [nao verificado].
-- **Comboio:** o placar indica 65/65 chamadas cobertas. O SQL cru `FOR SHARE`, fora da pergunta da AST, tem guarda explícita de transação. `x_3_placar.txt:3`, `app/ponto/services/ausencia.py:91-100`. A atribuição de outros sítios ao merge `4c2c73a30` está [nao verificado], pois a cópia não disponibiliza histórico Git.
-
-**6. Classes de reprovação**
-
-| Classe | Veredito |
-|---|---|
-| Segundo juiz | Nenhum introduzido. `x_1_diff.patch:1-10`. |
-| Selo sem mordida | RED específico observado. `x_3_placar.txt:3`. |
-| Órfão | A limpeza existente continua nos caminhos de falha e o helper tem chamador. `app/ponto/services/ausencia.py:504,511-513,736,775`. |
-| Texto que diz mais que o código | As afirmações estruturais do construtor conferem com o fluxo. `app/ponto/services/ausencia.py:499-518`. A causalidade observada do M1 permanece [nao verificado]. |
-
-**Volta:** rc=0, 21.078 testes, zero vermelhos, ruff=0, no hash solicitado, conforme `x_4_volta.txt:1`. [nao verificado]
-
-**BLOQUEIA 0 · FILA 0.** Nenhum contraexemplo de regressão demonstrado no diff entregue. `x_1_diff.patch:1-10`, `x_4_volta.txt:1`.
-
-_5627 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5629 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 12:43:10.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (32.5 MB). Acoes na janela: **539**.
+**Medido em 20/12/2026 12:47:23.** Transcript: `b03d84fc-325e-4eb2-a18d-5288a4595e03.jsonl` (33.4 MB). Acoes na janela: **543**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:47:22 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/PISTA-PESO/laco_c11/r.md \| head -c 14000; echo; date +%H:%M` |
+| 12:47:19 | Bash |  | `cd /home/ronald/saas-hasner; export T=$(date +%H:%M); python3 - <<'E' import os T=os.environ['T']; p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read() a='- 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta'; assert s.count(a)==1 s=s.replace(a,f'''- {T} colhido ROTULO-APLICADA-SEM-BATIDA impacto_ap4/r.rc (12:46 rc=0): 329 de 386 disputas abertas ...` |
+| 12:47:06 | Bash |  | `cd /home/ronald/saas-hasner; tail -c 900 logs/ROTULO-APLICADA-SEM-BATIDA/impacto_ap4/r.md; echo; S=afcf9e23b0fead32de0f988c0e1dfd233012b2e2 git grep -n "RAMOS_COM_BATIDA\\|'carimbada'" $S -- app \| cut -c42-200; git show $S:app/chamados/services/desenlace.py \| sed -n 55,105p grep -nE "^\\| (ROTULO-APLICADA-SEM-BATIDA\|O38) \\|" app/docs/BACKLOG.md \| cut -c1-700; for o in ROTULO-APLICADA-SEM-BATI ...` |
+| 12:46:57 | Bash |  | `cd /home/ronald/saas-hasner; head -c 13000 logs/ROTULO-APLICADA-SEM-BATIDA/impacto_ap4/r.md; echo; date +%H:%M` |
 | 12:42:30 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 12:42:28 | Bash |  | `cd /home/ronald/saas-hasner; set -e; O=logs/PISTA-PESO; D=$O/laco_c11; mkdir -p $D; ls -d $O/*/ \| tr '\n' ' '; head -3 $O/verif_c10c/r.md \| cut -c1-400; cat logs/ROTULO-APLICADA-SEM-BATIDA/laco_ap4/lanca.sh; grep -n "^\| PISTA-PESO" app/docs/BACKLOG.md \| cut -c1-600 cp $O/verif_c10c/r.md $D/x_1_laudo_c10c.md; cp $O/verif_c11/r.md $D/x_2_laudo_c11.md; cp $O/verif_c11/x_1_diff.patch $D/x_3_diff_i ...` |
 | 12:42:10 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/PISTA-PESO/verif_c11/r.md \| head -c 12000; echo; cat logs/PISTA-PESO/verif_c11/x_b_placar.txt \| head -20; tail -n 5 logs/ROTULO-APLICADA-SEM-BATIDA/impacto_ap4/codex.out \| cut -c1-300; date +%H:%M` |
