@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 01:21** · publicado em **20/12/2026 01:20** (UTC-3)
+> Ultima resposta processada: **20/12/2026 01:21** · publicado em **20/12/2026 01:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 01:21 · sessao f3215550911b · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: achado 3 | proximo: Code certificar os modulos e revisar as tres familias D5 | onde: app/ponto/tests/test_porta_celula_dia.py:160
+
+**Cura entregue nos 14 arquivos autorizados.** `python3 -m py_compile` e `git diff --check` retornaram 0. Todas as asserções preexistentes foram preservadas na comparação AST.
+
+- [r.md — relato por teste, atos encerrados, D2 e módulos a rodar](/tmp/tmp.PVsfagVYNA/r.md) [nao verificado]
+- [Diff completo da frente B](/tmp/tmp.PVsfagVYNA/frente_b.diff)
+
+Os registros E/C das fixtures são encerrados pelo instrumento existente. Os casos que exigem commit real usam `TransactionTestCase`. Os testes concorrentes aguardam a segunda conexão antes da aquisição real das travas. (`app/chamados/tests/_ato_da_fixture.py:17-35`, `app/ponto/tests/test_o10b_editar_dia_troca.py:65-69`, `app/chamados/tests/test_e4c_f5_passivo_releitura.py:86-113`.)
+
+### Achados D5 preservados
+
+- Quatro POSTs de fase sujeitos à trava da matrícula anterior (`app/colaboradores/tests/test_fase_12x36_tela.py:127,168,223,263`).
+- O segundo colaborador do O207 (`app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:219`).
+- A abertura explícita da lavra depois de C já registrado (`app/ponto/tests/test_porta_celula_dia.py:160-178`).
+
+### Mutantes para certificação
+
+Restaurar os registros residuais das fixtures, inverter a ordem E/C ou recolocar o concorrente após a aquisição real das travas. Esses mutantes devem reproduzir as respectivas recusas dos grupos 1, 2 e 3. (`app/ponto/services/cadastro_futuro.py:49-67`, `app/chamados/services/passivo_validado.py:440-442`.)
+
+Suite, RED executado e morte dos mutantes **[nao verificado]**, conforme o rito solicitado. [nao verificado]
 
 ## 20/12 01:21 · sessao 9663b1fe8e2b · ENTRADA-DE-OBRA-1112-1620 · verificador · origem=Code
 
@@ -1513,20 +1536,4 @@ M2–M5 conservam as âncoras de vínculo, mapa de dias, ordem das travas e ofer
 
 LEI-AKITA: origem=app/ponto/janelas.py::competencia_fechada, testemunha=dias_da_competencia, RED=core.tests.test_medida_turno_do_par e ponto.tests.test_contract_no_batida_date, quem-mais-le=app/chamados/services/materializacao.py:928, app/ponto/registro_batida.py:208, app/ponto/services/flip_batida.py:48, app/ponto/services/veredito_celula.py:381, juizes novos=0, padrao=Single Source of Truth.
 
-## 20/12 00:05 · sessao daca64bc9271 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: rever criterio B1 para data_local | onde: app/core/medida_turno_do_par.py:220
-
-**D3 impede a construção.** `data_local(b.timestamp)` continua entrando na contagem.
-
-- O detector reconhece explicitamente chamadas a `data_local` em `app/core/medida_turno_do_par.py:220`.
-- O atributo `timestamp` recebe a marca `T` em `app/core/medida_turno_do_par.py:30` e `:154`.
-- Essa marca inclui a chamada no critério B1 em `app/core/medida_turno_do_par.py:225`, contabilizado em `derivacoes_de_dia` na linha 438.
-
-Pela leitura estática, a substituição proposta manteria a contagem em 48. A medição após a troca está [nao verificado].
-
-Preservados os 47 registrados em `app/core/tests/test_medida_turno_do_par.py:131`.
-
-Parei conforme D3, sem alterações. Diff, compilação e mutante M1 pendentes. M2–M5 [nao verificado].
-
-_5336 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5337 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
