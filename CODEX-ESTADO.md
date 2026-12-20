@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 01:49** · publicado em **20/12/2026 01:50** (UTC-3)
+> Ultima resposta processada: **20/12/2026 01:51** · publicado em **20/12/2026 01:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 01:51 · sessao 468daa758cab · VINCULO-DE-HOJE-FORA-DO-CENSO · sonda · origem=Code
+
+RESUMO: achado 3 | proximo: [nao verificado] | onde: sonda/anexos:20,22,25
+
+As referências correspondem às linhas do bloco fornecido, contando `sonda_leitura` como linha 1. Arquivo original [nao verificado].
+
+### 1. Por empresa
+
+- Anterior — 2026-10-21 a 2026-11-20.
+- Corrente — 2026-11-21 a 2026-12-20. (`sonda/anexos:4-17`)
+
+| Empresa PK | Anterior entregue | Trancada | Furos | Corrente entregue | Trancada | Furos | Fonte |
+|---:|---|---|---:|---|---|---:|---|
+| 1 | False | False | 25 | False | False | 0 | `sonda/anexos:4-5` |
+| 2 | False | False | 5513 | False | False | 5319 | `sonda/anexos:6-7` |
+| 3 | False | False | 1166 | False | False | 962 | `sonda/anexos:8-9` |
+| 4 | False | False | 237 | False | False | 221 | `sonda/anexos:10-11` |
+| 20 | False | False | 0 | False | False | 0 | `sonda/anexos:12-13` |
+| 21 | False | False | 0 | False | False | 0 | `sonda/anexos:14-15` |
+| 29 | False | False | 0 | False | False | 0 | `sonda/anexos:16-17` |
+
+### 2. Empresas entregues sem tranca
+
+- Anterior — **0**. (`sonda/anexos:4-17`)
+- Corrente — **0**. (`sonda/anexos:4-17`)
+
+### 3. Histórico de TXT
+
+Total de triplas com TXT — **7**. (`sonda/anexos:26`)
+
+Entregues sem tranca — **3**. (`sonda/anexos:19-25`)
+
+| Empresa PK | Competência | Primeiro TXT | Entregue | Trancada | Fonte |
+|---:|---|---|---|---|---|
+| 2 | 09/2026 | 2026-09-28 | True | False | `sonda/anexos:20` |
+| 3 | 09/2026 | 2026-09-28 | True | False | `sonda/anexos:22` |
+| 4 | 09/2026 | 2026-09-28 | True | False | `sonda/anexos:25` |
 
 ## 20/12 01:49 · sessao 157bde265865 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
 
@@ -1639,84 +1677,4 @@ diff --git a/app/templates/chamados/partials/modal_fio.html b/app/templates/cham
 
 Suíte, REDs completos e morte dos mutantes **[nao verificado]**. [nao verificado]
 
-## 20/12 00:54 · sessao 4c6a2ad31674 · BUG-ORFAO-COM-PAR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code medir os callbacks no recorte e certificar os REDs | onde: app/ponto/tests/test_selo_chokepoint_escrita.py:310
-
-## D1 — Contagem de callbacks
-
-Todos os seis cenários têm **+1 registro previsto por leitura**. A sessão fará a medição no recorte.
-
-| Cenário | Antes | Depois | Justificativa |
-|---|---:|---:|---|
-| Sem pergunta | 1 | 2 | Uma entrada, mesmo sem pergunta. |
-| 3 perguntas | 1 | 2 | Uma chamada para as três perguntas. |
-| 1 furo fecha | 4 | 5 | A saída preparatória precede `_oc0`. |
-| 3 furos fecham | 4 | 5 | Uma entrada, três fechamentos. |
-| 1 furo fica | 3 | 4 | Uma entrada, chamado permanece vivo. |
-| 3 furos ficam | 4 | 5 | Uma entrada, uma varredura dos três chamados. |
-
-Justificativas registradas ao lado dos números em `app/ponto/tests/test_selo_chokepoint_escrita.py:310`.
-
-- Cada inserção passa pelo receiver em `app/ponto/signals.py:254`.
-- O segundo chamador de produção executa dentro de outro callback, que permanece na fila do `TestCase`. `app/chamados/signals.py:398`.
-- O registro novo é incondicional. Seu custo após commit inclui atomic próprio, trava do colaborador, consulta das órfãs e eventual retratação. `app/chamados/reconciliador.py:1960`, `:1973`.
-- A trava antecipada podia barrar o mensal por `ordem_travas`. `app/ponto/services/fechamento.py:1120`.
-
-O cenário da órfã de intervalo também recebe o registro adicional, mas possui somente o teto SQL de 32 consultas. `app/ponto/tests/test_selo_chokepoint_escrita.py:296`, `:410`.
-
-A comparação de callbacks continua exata, por `assertEqual`. `app/ponto/tests/test_selo_chokepoint_escrita.py:351`.
-
-## D2 — Tetos SQL
-
-`TETOS` integralmente preservado. `app/ponto/tests/test_selo_chokepoint_escrita.py:73`.
-
-## D3 — Transação simulada do OS6
-
-Escolhida a semântica de registro sem execução, equivalente ao recorte do `TestCase`. A fila descarta registros feitos dentro de um atomic simulado que sofre rollback. `app/ponto/tests/test_os6_turno_aberto_saida.py:139`, `:145`, `:157`, `:168`.
-
-O selo continua executando o reconciliador real extraído da produção e verificando religação, carimbo, fechamento e baixa do outbox. A execução pós-commit e a corrida pertencem aos testes da or6. `app/ponto/tests/test_os6_turno_aberto_saida.py:360`, `:379`, `:688`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:470`, `:518`, `:607`.
-
-As duas asserções de zero exceções permanecem intactas. `app/ponto/tests/test_os6_turno_aberto_saida.py:673`, `:674`.
-
-## D4 — Censo dos demais testes [nao verificado]
-
-| Arquivo e linha | Resultado da leitura |
-|---|---|
-| `app/chamados/tests/test_e4b_c4_orm.py:99`, `:115` | Conta callbacks da batida, comparando lote e avulso. Ambos recebem +1. |
-| `app/ponto/tests/test_juiz_unico_eventos.py:835`, `:846` | Conta callbacks do mensal. O simulador chama somente os receivers do núcleo e do cartório. |
-| `app/chamados/tests/test_e4b_c4v7_memoria.py:132` | Reconciliador substituído por `Mock`. |
-| `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:47`, `:318` | Inserção simulada sem receivers. Contagem específica da regeneração. |
-| `app/ponto/tests/test_e4b_c5_sem_banco.py:263` | Extrai somente o consumidor do outbox. |
-| `app/chamados/tests/test_os6_relogio_memoria.py:587` | Extrai funções de retratação diferentes da função alterada na or6. |
-
-Nenhuma alteração adicional indicada por essa leitura. Execução **[nao verificado]**.
-
-## D5 — Produção
-
-O diff contém exclusivamente os dois arquivos autorizados. Nenhum defeito adicional demonstrado nos caminhos examinados. Comportamento em execução **[nao verificado]**.
-
-## RED-CERTO — Mutante
-
-Duplicar o registro deve derrubar os seis cenários com contagem exata. Por exemplo, o cenário sem pergunta passa a registrar três callbacks, diante dos dois esperados. `app/ponto/tests/test_selo_chokepoint_escrita.py:311`, `:351`, `:386`.
-
-```diff
-diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1973 +1973,2 @@
-     transaction.on_commit(_retratar_apos_commit)
-+    transaction.on_commit(_retratar_apos_commit)
-```
-
-Aplicabilidade conferida com `git apply --check --recount --unidiff-zero`. A morte do mutante e o RED por ausência do registro ficam para certificação pelo Code. **[nao verificado]**.
-
-## Validação
-
-- `py_compile` executado pelo entry point `__main__`, interceptando a escrita de bytecode em memória. Dois arquivos compilados com sucesso.
-- `git diff --check` passou. [nao verificado]
-- Suite, REDs e opus final **[nao verificado]**. [nao verificado]
-
-**LEI-AKITA:** origem=app/ponto/tests/test_selo_chokepoint_escrita.py:310, testemunha=connection.run_on_commit, RED=app/ponto/tests/test_selo_chokepoint_escrita.py:351, quem-mais-le=app/ponto/signals.py:254 e app/chamados/signals.py:402, juizes novos=0, padrao=juiz unico.
-
-_5344 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5345 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
