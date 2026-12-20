@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 01:32** · publicado em **20/12/2026 01:33** (UTC-3)
+> Ultima resposta processada: **20/12/2026 01:34** · publicado em **20/12/2026 01:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 01:34 · sessao 5e87eba556d3 · - · - · origem=Ronald (tmux)
+
+**CDV-D3-SAVE-INTEGRAL permanece aberto.** A porta grava a instância inteira após verificar apenas a situação gravada, inclusive na reativação. O desligamento já usa escrita restrita. Dano ocorrido e quantidade de pessoas efetivamente atingidas [nao verificado]. `app/colaboradores/services/colaborador.py:84-91,152-161,184-201`, `app/colaboradores/services/desligamento.py:201,230`.
+
+### Outros escritores no cadastro
+
+Cada escrita abaixo pode coincidir com a janela entre a carga da instância e a gravação integral.
+
+| Escritor | Campos | Evidência |
+|---|---|---|
+| Passe livre | `isento_ponto` | `app/colaboradores/views.py:184` |
+| Vincular/desvincular pelo painel | `posto` | `app/colaboradores/views.py:710,737` |
+| Onboarding individual e coletivo | `onboarding_pendente` | `app/colaboradores/views.py:1670,1692` |
+| Credenciais administrativas | `deve_trocar_senha`, `perfil`, `foto`, `onboarding_completo`, `fcm_token` | `app/core/credenciais.py:57,73,135,165-166` |
+| Login e dashboard | `plataforma_principal`, `atualizado_em` | `app/core/views.py:65-66,167-168` |
+| Troca de senha web | `deve_trocar_senha` | `app/core/views.py:298` |
+| Onboarding web | Flags, foto, permissões, aceite dos termos, telefone/email e confirmações | `app/core/views.py:484,1051,1067-1080,1096-1097,1116-1126` |
+| Aplicativo | `fcm_token`, `plataforma_principal`, `atualizado_em`, `deve_trocar_senha` | `app/api/views.py:2399,2417,2718-2719,2729-2730,2899`; `app/api/views_core.py:997,1053-1054,1064-1065,1234` |
+| Sinais de batida/aparelho | `onboarding_completo` | `app/colaboradores/signals.py:86-102,105-119` |
+| Cadastro de férias | `data_admissao` | `app/ferias/views.py:151-161` |
+| Negativa de notificação | `notificacao_negada_em` | `app/ponto/views.py:1963-1964` |
+| Lançamento INSS | `situacao` | `app/ponto/views.py:2548-2568` |
+| Reversor INSS agendado | `situacao` | `app/ponto/management/commands/reverter_situacao_afastado.py:73`; `app/config/crons.py:489` |
+| Desligamento agendado/efetivo | `data_demissao`, `motivo_desligamento`, `situacao` | `app/colaboradores/services/desligamento.py:201,230`; `app/config/crons.py:481` |
+| Limpeza FCM | `fcm_token`, `fcm_removido_em`, `fcm_removido_motivo` | `app/colaboradores/fcm.py:61-62` |
+| Importação Nexti | `telefone`, `email_pessoal` | `app/colaboradores/management/commands/importar_telefones_nexti.py:91-113` |
+| Backfill de plataforma | `plataforma_principal` | `app/colaboradores/management/commands/backfill_plataforma_fossil.py:73` |
+| Normalização identificadores | `cpf` | `app/colaboradores/management/commands/normalizar_identificadores.py:109` |
+
+A escrita de `codigo_dominio` e `matricula_nexti` em `views.py:1331` pertence à admissão recém-criada. A edição de colaborador existente grava esses campos em `app/colaboradores/views.py:1452-1461`. O par relevante é essa edição com vincular, transferir ou reativar. `app/colaboradores/views.py:350,377,1496,1517`; `app/colaboradores/services/desligamento.py:327`.
+
+### Rastros disponíveis
+
+- Histórico de vínculo registra atos e alguns destinos de posto. As vinculações sem mudança textual são omitidas. `app/colaboradores/services/historico_vinculo.py:7-27`.
+- Auditoria guarda `isento_ponto`, mudança de perfil, reversão da situação e backfill de plataforma com antes/depois declarados. `app/colaboradores/views.py:191-194`, `app/core/credenciais.py:141-146`, `app/ponto/management/commands/reverter_situacao_afastado.py:77-80`, `app/colaboradores/management/commands/backfill_plataforma_fossil.py:75-79`.
+- Há um defeito adicional no rastro da plataforma da API. O valor anterior é lido depois de `gravar` modificar a instância. `app/api/views.py:2729,2749-2751`, `app/api/views_core.py:1064,1084-1086`, `app/colaboradores/services/colaborador.py:134-136`.
+- O lançamento INSS cria ou reabre uma ausência e grava `situacao` no mesmo atomic. A auditoria da ausência não identifica inequivocamente esse escritor cadastral. `app/ponto/views.py:2548-2568`, `app/ponto/services/ausencia.py:576-577,732-740,1180-1183`.
+- O access log registra ator, rota, status e duração, com retenção configurada de sete dias. `app/core/middleware.py:111-162`, `app/gunicorn.conf.py:48-49`, `app/gunicorn.core.conf.py:40-41`, `app/core/management/commands/rotacionar_access_log.py:31-32,67-83`.
+
+É possível sondar proximidade entre atos registrados e retornos declarados de valor A→B→A em campos com trilhas suficientes. A janela efetiva de concorrência e a reversão silenciosa de `codigo_dominio` continuam retrospectivamente indeterminadas. `app/colaboradores/models.py:311-314,380-381`, `app/colaboradores/views.py:1451-1464`.
+
+## 20/12 01:34 · sessao 4cd94890a646 · - · - · origem=Ronald (tmux)
+
+**VETO-ATO-HUMANO-MOSTRA-E-TRILHA continua aberto.** Desde o anexo, a reabertura passou a aceitar assinatura explícita, que também permite ultrapassar o veto. A assinatura registra autor e motivo humano, mas o veto ultrapassado segue ausente da trilha. `app/chamados/models.py:1442-1445,1473-1478,1492-1498,1544-1558,327-337`.
+
+O juiz real permanece `ChamadoColaborador._veto_da_regua`, que consulta o dia forte, o vínculo e a régua atual. `app/chamados/models.py:1227-1246`, `app/chamados/juizes.py:90-132`, `app/ponto/services/furos_vetados.py:21-47`.
+
+A trilha permite contar três grupos de reaberturas comprovadamente humanas.
+
+- Transições de encerrado para vivo com `via='admin'`. `app/chamados/models.py:143-164,231,499-503`, `app/chamados/catalogo/motor.py:24-31,88-96`.
+- Reaberturas assinadas, com autor e motivo. `app/chamados/models.py:327-337,1547`, `app/chamados/services/trilha_reabertura.py:29-42`.
+- Reaberturas de competência bem-sucedidas. `app/chamados/services/competencia_trancada.py:51,294-301`.
+
+Desarquivamentos sem assinatura e reaberturas administrativas de disputa não possuem trilha que identifique inequivocamente a transição do chamado. O desarquivamento pode apenas levantar o véu, e a nota de disputa administrativa é registrada mesmo quando `ch.reabrir()` não retorna sucesso. `app/chamados/views_arquivar.py:77-101`, `app/chamados/services/arquivo.py:121-138,194-212`, `app/chamados/services/acoes_disputa.py:275-293`.
+
+A contagem de reaberturas efetivamente vetadas no instante histórico permanece [nao verificado]. A régua muda com avaliações e ações de cadastro. Existe trilha parcial das mudanças de escore, excluindo o carimbo de avaliação, insuficiente para reconstruir integralmente todos os insumos históricos do juiz. `app/colaboradores/services/vinculo.py:1078,1081-1119`, `app/escala/regua_defesa.py:659-665,717-720,763-765`.
+
+Encaminhei ao agente principal a sonda para contar os atos comprováveis, os dias e colaboradores vetados pela régua atual, os respectivos chamados ainda vivos e o vigia global, com os grupos ambíguos separados. Nenhuma contagem de produção foi executada [nao verificado].
+
+## 20/12 01:34 · sessao 2473b22d93fa · - · - · origem=Ronald (tmux)
+
+**CDV-D3-SAVE-INTEGRAL: achado confirmado.**
+
+A cópia ainda grava integralmente na vinculação, transferência, edição e reativação. O desligamento relê sob trava e grava campos específicos. `app/colaboradores/services/colaborador.py:84-91,152-161,184-201`, `app/colaboradores/services/desligamento.py:157-185,201,230`.
+
+As 92 pessoas registradas representam exposição. Sobrescritas efetivamente ocorridas e dinheiro errado exportado permanecem [nao verificado]. `app/docs/BACKLOG.md:2198`.
+
+A sonda entregue ao coordenador conta proximidade entre rastros identificáveis e retornos observados de posto, perfil, situação, isenção e plataforma. Os escritores atuais não registram histórico completo do `codigo_dominio`. `app/colaboradores/views.py:1451-1478`, `app/colaboradores/models.py:311-314,565-584`, `app/core/models.py:296-307`.
+
+- **(1) Já faz?** Parcialmente. `app/colaboradores/services/colaborador.py:126-161`.
+- **(3) Cabe na origem?** Requer restringir os campos gravados na porta existente. A validação numérica aceita um código antigo válido. `app/colaboradores/views.py:1382-1384,1461`.
+- **(4) Depende de juiz em obra viva?** Nenhuma dependência demonstrada. A classe LOST-UPDATE-AUSENCIA já pousou, aplicando releitura e `update_fields` em outra entidade. `app/docs/BACKLOG.md:2688`, `app/ponto/services/ausencia.py:817,1173,1981`.
 
 ## 20/12 01:32 · sessao ee7860bbed84 · ENTRADA-DE-OBRA-1112-1620 · construtor · origem=Code
 
@@ -1357,129 +1430,4 @@ A volta_dz1 registrou oito vermelhos, quatro herdados da REABRIR e quatro própr
 
 Portanto, a abertura da dz2 dispensa novo RETOMA-VAGA, observados os portões normais de construção e prova. `CLAUDE.md:146-149`
 
-## 20/12 00:37 · sessao ac77d7da60f9 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar a volta intermediaria | onde: bin/suite.sh:875
-
-**Cura aplicada.** A linha 876 voltou a ser idêntica à da main, incluindo o comentário. A decisão do registro é marcada na linha anterior somente quando `_RP_VM` está vazio. [nao verificado]
-
-```diff
--  [ -n "$_RP_VM" ] || { _JOB_DECISAO=(--decidido); exit "$_rp"; }   # o rc da rota encerra a suite; so ROTA VM segue para a trava [nao verificado]
-+  [ -n "$_RP_VM" ] || _JOB_DECISAO=(--decidido)
-+  [ -n "$_RP_VM" ] || exit "$_rp"   # o rc da rota encerra a suite; so ROTA VM segue para a trava [nao verificado]
-```
-
-## D3 — Censo das âncoras
-
-| Selo (em `bin/tests/`) | Arquivo alvo | Âncoras conferidas | Âncoras perdidas após cura |
-|---|---|---|---|
-| `test_suite_pouso_na_pista.sh:1034–1215` | `suite.sh` | 55 chamadas, todas com ocorrência única | 0 | [nao verificado]
-| `test_suite_rota_pista.sh:750–860` | `suite.sh` | 47 chamadas, todas com ocorrência única | 0 | [nao verificado]
-| `test_suite_pista_c16.sh:340–423` | `suite.sh` | 14 chamadas, todas com ocorrência única | 0 | [nao verificado]
-| `test_suite_motivo.sh:296–382` | `suite.sh` | 33 chamadas e 3 âncoras fixas | 0 | [nao verificado]
-| `test_rm_com_guarda.sh:200–429` | `suite.sh` | 14 verificações de contagem | 0 | [nao verificado]
-| `test_volta_intermediaria_rc.sh:112–167` | `volta_intermediaria.sh` | 3 linhas exatas | 0 |
-| `test_registro_job.sh:246,367` | `sombra.sh` | 2 substituições de caminho | 0 |
-| `test_registro_job.sh:365` | `suite_impacto_host.sh` | 1 substituição de caminho | 0 |
-| `test_suite_impacto_host_mundo.sh:112` | `suite_impacto_host.sh` | 1 linha exata | 0 |
-
-O censo dos demais arquivos do diff encontrou chamadas funcionais, sem mutantes textuais sobre esses alvos:
-
-- `acorda.py` (`test_acorda.sh:119`, `test_colher_rc.sh:118`).
-- `registro_job.py` (`test_registro_job.sh:50,503`).
-- `test_registro_job.sh` (`test_suite_impacto_host_mundo.sh:640`).
-- `test_suite_impacto.py` (`test_suite_impacto.sh:4`).
-- `test_suite_impacto_host_mundo.sh` (`test_registro_job.sh:613`).
-- `test_volta_intermediaria_rc.sh` (nenhum leitor textual localizado no censo).
-
-## D4 — Leitores literais
-
-| Selo | Conferência | Âncoras perdidas |
-|---|---|---|
-| `test_suite_sh.sh:71–96` | 11 verificações literais e regex satisfeitas | 0 |
-| `test_suite_motivo.sh:263` | `SUITE_ARVORE_MEDIDA` presente | 0 |
-| `test_rm_com_guarda.sh:229,399` | Definição única da limpeza e presença de `_espera_rc` | 0 |
-| `test_suite_impacto.py:1179` | Mensagem de recusa presente | 0 |
-| `test_pista_certifica.sh:66` | Leitura indireta de `_FLAG_SO` por `bin/pista_certifica.sh:87` | 0 |
-| `test_recursos_sourced.sh:31–42` | Guardas textuais de execução satisfeitas em `suite.sh` | 0 | [nao verificado]
-| `test_cpuset_de_teste.sh:26–30` | Nenhum cpuset literal irregular em `suite.sh` | 0 | [nao verificado]
-
-Observação fora do escopo D4. O delimitador `exit $?` usado por `test_ensaio_de_dinheiro_sincroniza_lavra.sh:17` desapareceu de `sombra.sh:615`. A ordem entre `lavra_de_prod` e `"$@"` continua satisfeita em `sombra.sh:614–615`.
-
-## Prova
-
-- `bash -n bin/suite.sh` retornou **0**.
-- As três referências à âncora perdida voltaram de zero para uma ocorrência (`test_suite_pouso_na_pista.sh:1139`, `test_suite_rota_pista.sh:753,755`).
-- Mutante correspondente à regressão: substituir novamente a linha 876 pela saída agrupada com `_JOB_DECISAO`.
-- Diff da construção restrito a `bin/suite.sh:875–876`.
-- Selos, RED executado e suite inteira: [nao verificado], conforme instrução de execução pela sessão. [nao verificado]
-
-LEI-AKITA: origem=bin/suite.sh:875, testemunha=bin/suite.sh:876, RED=bin/tests/test_suite_pouso_na_pista.sh:1139, quem-mais-le=bin/tests/test_suite_rota_pista.sh:753,755, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
-
-## 20/12 00:27 · sessao b89c5ebc9c45 · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code conferir RED, M7, M8 e suite | onde: app/chamados/services/disputa_emissao.py:1700
-
-## Decisões
-
-- **D1.** Aplicada a leitura composta em `app/chamados/services/acoes_disputa.py:119`. O prefetch continua atendendo à leitura dos atos (`app/chamados/services/fio.py:294`, `app/chamados/models.py:5038`). Teto preservado no código, medição [nao verificado].
-- **D2.** Os ramos podem divergir quando existe texto não vazio e somente um dos instantes de resposta, ato vigente ou coluna, está preenchido. A lista diverge se a pergunta também passar pelo juiz da vida (`app/chamados/models.py:5156-5163`, `app/chamados/juizes.py:1754`, `app/chamados/juizes.py:1799`).
-  - **Há uma porta capaz de produzir essa divergência.** Uma reabertura com instante T2 seguida de resposta humana com relógio recuado para T1 grava a coluna em T1, embora a reabertura continue posterior na sequência dos atos. A resposta conserva seu instante original (`app/chamados/services/disputa_emissao.py:1700-1740`, `app/chamados/models.py:5074`, `app/chamados/models.py:5238-5251`). Ocorrência efetiva em produção [nao verificado].
-  - O caso inverso, texto preenchido com coluna de instante vazia, é recusado pela guarda de escrita (`app/chamados/services/fio.py:2086-2089`). Conforme D2, o ramo SQL foi preservado.
-- **D3.** A consulta complementar de disputas agora depende de `_disputas_faltantes` não vazio (`app/chamados/services/fio.py:489-492`).
-- **D4.** Corrigido o quinto elemento do dublê para entregar o universo carregado (`app/folha/tests/test_os6_botao_do_dia_c2.py:70-71`). Preservadas as asserções do teste original. A carga real inicializa as chaves das abertas eleitas pelo container e complementa as eleitas restantes (`app/chamados/services/fio.py:322`, `app/chamados/services/fio.py:486-505`).
-- **D5.** C5 usa `com_explicacao=False` (`app/folha/tests/test_os6_botao_do_dia_c5.py:130`). O outro teste verifica as chamadas por AST (`app/chamados/tests/test_validar_pergunta_listada.py:83-98`). Ambos foram preservados. Execução [nao verificado].
-- **D6.** O diff de produção se limita à leitura composta e à condição da carga complementar (`app/chamados/services/acoes_disputa.py:112-120`, `app/chamados/services/fio.py:488-496`).
-- **D7.** O Django elimina o SQL de `pk__in` vazio por `EmptyResultSet` [nao verificado nesta instalação]. Preservado o teste HTTP congelado existente (`app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:20`, `:329`). Acrescentei na OS6 um caso específico de disputa preterida com universo faltante, pois a correção do dublê original retira daquele teste a passagem pela carga complementar (`app/folha/tests/test_os6_botao_do_dia_c2.py:329-350`).
-
-## Mutantes
-
-**M7 — restaurar a pergunta crua.** Deve falhar `test_e4c_f5_selo_chamada.py::SeloChamadaTest::test_producao_respeita_catraca`, pela chamada sem leitura composta (`app/chamados/tests/test_e4c_f5_selo_chamada.py:189-193`).
-
-```diff
-diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
---- a/app/chamados/services/acoes_disputa.py
-+++ b/app/chamados/services/acoes_disputa.py
-@@ -119 +119 @@
--                    and not pergunta_respondida(DecisaoPergunta.composta(p)))
-+                    and not pergunta_respondida(p))
-```
-
-**M8 — restaurar a consulta incondicional.** Deve falhar `test_os6_botao_do_dia_c2.py::CentralTest::test_RED_modal_carrega_perguntas_da_preterida_sem_reler_disputa`, pelo acesso indevido ao manager (`app/folha/tests/test_os6_botao_do_dia_c2.py:175`, `:329-350`).
-
-```diff
-diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -489,4 +489,3 @@
--        if _disputas_faltantes:
--            for d in DisputaSupervisao.objects.filter(pk__in=_disputas_faltantes).select_related(
--                    'chamado', 'colaborador__empresa'):
--                _disputa_por_pk[d.pk] = d
-+        for d in DisputaSupervisao.objects.filter(pk__in=_disputas_faltantes).select_related(
-+                'chamado', 'colaborador__empresa'):
-+            _disputa_por_pk[d.pk] = d
-```
-
-## Entrega
-
-Diff gravado na cópia, com 32 inserções e 6 exclusões em três arquivos.
-
-- `python3 -m py_compile` passou nos quatro arquivos solicitados. [nao verificado]
-- `git diff --check` passou. [nao verificado]
-- Ambos os mutantes passaram em `git apply --check --recount --unidiff-zero`.
-- Suite e execução dos mutantes [nao verificado]. A certificação fica com o Code e o opus verificador. [nao verificado]
-
-## 20/12 00:22 · sessao a56f0789a1fd · DESLIGADO-PORTA-DO-CHAMADO · sonda · origem=Code
-
-RESUMO: verde | fila 0 | proximo: repetir a sonda de leitura | onde: app/chamados/services/trilha_reabertura.py:54
-
-1. **Medida válida.** `vivos_nascidos_depois = 0`, com controle de 409 chamados. Dado raspado fornecido, execução independente [nao verificado].
-
-2. Zero nascimento vivo posterior ao deploy no recorte medido. As portas `abrir` e `criar` recusam desligados sob trava (`app/chamados/models.py:1003`, `app/chamados/models.py:1165`). Para eventual ocorrência, cruzar `criado_em` com `efetivado_em` e consultar o evento `nascimento_chamado`, que registra a porta (`app/colaboradores/services/desligamento.py:265`, `app/chamados/models.py:1319`).
-
-3. Se qualquer status fosse maior que zero com vivos igual a zero, os chamados encontrados estariam em estados terminais. `registrado` também integra `VIVOS`. Nesta medição, ambos os contadores são zero (`app/chamados/catalogo/motor.py:24-32`).
-
-4. **Zero colaboradores com demissão vencida sem desligamento.** Quem estiver nessa condição escapa do juiz `esta_desligado`, que consulta exclusivamente a situação gravada (`app/colaboradores/services/desligamento.py:39-46`). O predicado literal da sonda está [nao verificado].
-
-_5339 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5342 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
