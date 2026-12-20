@@ -651,6 +651,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 17:18 retomada pelo HANDOFF (clear_auto), repetida: CLEAR do topo ja RESPONDIDA 16:46; rc_sem_colher rc 0, nada a colher; vagas 1 e 2 sem obra andavel (quadro das 17:11 vale); espera unica rearmada
 - 17:21 colhido O50-CELULA-APOS-DESLIGAMENTO volta_c16/r.rc (17:19 rc=0): 21089 testes, 0 vermelhos, recibo pista 1220160803_18d40bd3 sobre 18d40bd32; falta o recorte_c16 (mutantes na fila) para o verif_c16 abrir
 - 17:25 colhido COMPETENCIA-PAGA-UM-JUIZ volta_m7d/r.rc (17:23 rc=0): 21014 testes, 0 vermelhos, recibo pista 1220164851_374b6fa8 sobre 374b6fa89; verif_m7d espera o recorte_m7c (mutantes na fila)
+- 17:28 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f21e/r.rc (17:26 rc=0): controle so com o T4 vermelho (a fixture que a f21f cura, producao igual); RED com 6 falhas; M1 a M6 mortos, cada um por teste alem do T4; vai ao verif_f21f
+- 17:36 colhido MAPA-TRAVAS sintese_s2/r.rc (17:30 rc=0): achado; minuta em 6 fatias (1a = vinculo, folga e celula), 0 perguntas de lei; faltam a cobertura dos escritores (24 familias sem leitura ate a trava) e a medida de colabs, dias e dinheiro exportado que o PRONTO do aval pede
+- 17:36 DESPACHO MAPA-TRAVAS: cobertura dos escritores -> Codex leitura (logs/MAPA-TRAVAS/cobertura_s3) | texto das 6 sondas de ENTRADA-DE-OBRA pela funcao real -> Codex leitura (logs/MAPA-TRAVAS/sondas_s3); as sondas rodam depois pelo --sonda; nada se constroi
 - 20:52 colhido UI-PILULA-HE-CENTRAL-SALDO volta_uh1/r.rc (20:50 rc=0): volta verde, 20951 testes; falta o recorte_uh1
 - 20:52 ROTULO-APLICADA-SEM-BATIDA: volta_ap1 verde (20954); falta o recorte_ap1 para o verif_ap1 abrir
 - 21:02 colhido PISTA-PESO dossie_sem_transbordo/r.rc (20:55 rc=0): verde, 0 perguntas de lei; amostra conferida em bin/suite.sh:496-654 e nos dois selos
