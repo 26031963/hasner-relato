@@ -634,6 +634,16 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 17:04 ABONO-LE-O-CATALOGO fechada: no ar em 72b4c4691; fila sem bloqueio no BACKLOG
 - 17:04 PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> dossie: esperava so a ABONO, e nenhuma obra em voo toca dia_pago.py; DESPACHO dossie -> Codex leitura
 - 17:04 PUXA PAR-NAO-ADJACENTE -> INTERVALO-PRE-ASSINALADO-CONTRATO: as duas mexem em escala/utils.py; DESPACHO dossie da volta 5 -> Codex leitura
+- 17:09 colhido O50-CELULA-APOS-DESLIGAMENTO censo_f2/r.rc (17:08 rc=0): 0 perguntas de lei; falta o contrato de eh_dia_trabalho depois da demissao, porque False pode acionar folga trabalhada no motor e None e lido como trabalho
+- 17:09 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: contrato da fatia 2 -> Codex leitura (logs/O50-CELULA-APOS-DESLIGAMENTO/contrato_f2); sem construtor antes dele
+- 17:09 colhido MAPA-TRAVAS leitura_c7/r.rc (17:08 rc=0): parte entregue; entra na sintese, falta a c8
+- 17:09 colhido PAR-NAO-ADJACENTE DOSSIE/r.rc (17:09 rc=0): 0 perguntas de lei, brief da volta 5 pronto (25 dias de 08 a 11/2026); amostra conferida em app/escala/utils.py, `_papeis_do_turno`
+- 17:09 PAR-NAO-ADJACENTE travada por: INTERVALO-PRE-ASSINALADO-CONTRATO (arquivo em comum); abre na arvore posterior ao pouso dela, com o par aninhado provado tambem no realizado (app/ponto/turnos.py, `_pares_marcados`)
+- 17:11 colhido FURO-APURADO-FALSE-EM-VEZ-DE-NONE DOSSIE/r.rc (17:09 rc=0): 0 perguntas de lei, brief pronto no item L (7 arquivos, sem migration); amostra conferida em fechamento.py `_furos_encerrados` e dia_pago.py `lavrar`
+- 17:11 PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> COMPETENCIA-PAGA-UM-JUIZ: a cura reescreve a chamada de fechamento.py:1141 e a m7d (374b6fa89) muda 1133-1137; corrige a linha das 17:04, que so conferia dia_pago.py
+- 17:11 vagas de construtor 1 e 2 livres: nenhuma obra andavel; FURO-APURADO-FALSE-EM-VEZ-DE-NONE travada por COMPETENCIA-PAGA-UM-JUIZ, PAR-NAO-ADJACENTE por INTERVALO-PRE-ASSINALADO-CONTRATO, O50-CELULA-APOS-DESLIGAMENTO pelo contrato_f2
+- 17:11 colhido MAPA-TRAVAS leitura_c8/r.rc (17:10 rc=0): 11 partes entregues, todas com achado; a c8 traz inversao entre periodo aquisitivo e agendamento de ferias, e deixou cadeias por fechar
+- 17:11 DESPACHO MAPA-TRAVAS: sintese e minuta do contrato de ordem -> Codex leitura (logs/MAPA-TRAVAS/sintese_s1); nada se constroi
 - 20:52 colhido UI-PILULA-HE-CENTRAL-SALDO volta_uh1/r.rc (20:50 rc=0): volta verde, 20951 testes; falta o recorte_uh1
 - 20:52 ROTULO-APLICADA-SEM-BATIDA: volta_ap1 verde (20954); falta o recorte_ap1 para o verif_ap1 abrir
 - 21:02 colhido PISTA-PESO dossie_sem_transbordo/r.rc (20:55 rc=0): verde, 0 perguntas de lei; amostra conferida em bin/suite.sh:496-654 e nos dois selos
