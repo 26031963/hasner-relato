@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 22:00** · publicado em **19/12/2026 21:59** (UTC-3)
+> Ultima resposta processada: **19/12/2026 22:01** · publicado em **19/12/2026 22:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 22:01 · sessao 87ed81d77d17 · - · - · origem=Ronald (tmux)
+
+**B1 exige releitura sob a trava da linha de Colaborador.** O desligamento imediato e o agendado já tomam essa trava, relêem o cadastro e efetivam situação/data/encerramento do vínculo sob ela. `app/colaboradores/services/desligamento.py:154-184,224-232`.
+
+- Regenerador: na entrada do `atomic`, antes da leitura das células e da decisão pós-demissão, assegurar entrega da empresa quando necessária, tomar a trava C, reler a instância completa e limpar o cache de cobranças. `app/ponto/portas/celula.py:269-292,353-377`.
+- Gerador: tomar em lote a trava dos donos candidatos a escrita, por PK crescente, antes do laço. Reler colaboradores e coberturas sob a trava e usar essas instâncias. O conjunto deve incluir nascimentos e enriquecimentos de DNA. Filtrar apenas quem já apresenta data de demissão deixa passar B1. `app/ponto/portas/celula.py:1429-1430,1450-1502`.
+- A autoridade é `PerguntaDisputa.trava_na_ordem(...)`, seguida de `donos_relidos_sob_a_trava(cids, onde)`, que entrega mapa por `in_bulk`. `empresa_relida_na_instancia` atualiza somente empresa e situação, portanto deixa D velha. `app/chamados/models.py:3239-3249,3277-3306`, `app/chamados/services/trava_do_colaborador.py:103-123,135-159`.
+
+**Ordem canônica** — entrega da Empresa → Colaborador → Disputa → Chamado → Pergunta → célula. Cada classe por PK crescente, com a célula em ordem colaborador/data nos atos compostos. `app/folha/export.py:599-618,650-665`, `app/chamados/models.py:3241-3249,3277-3342`, `app/ponto/portas/celula.py:741-752,1173-1197`.
+
+Chamadores relevantes:
+
+- Resolver dia chama o gerador já segurando C. `app/ponto/services/veredito_celula.py:365-371,514-522`.
+- Cron reúne as duas portas sob um único atomic externo, começando pelos regeneradores de hoje. O conjunto de travas precisa ser preparado antes de ambos os escritores. `app/ponto/management/commands/gerar_celulas.py:303-325,345-353`.
+- Desligamento chama suplemento futuro sob C/D/Ch/P. `app/colaboradores/services/desligamento.py:176-184,227-232`, `app/colaboradores/services/vinculo.py:687-692`.
+- Passivo validado chama regeneração exportada sob C/D/Ch/P. A entrega deve ser preparada na borda se necessária. `app/chamados/services/passivo_validado.py:431-449,521-551`, `app/chamados/services/materializacao.py:2347-2356`, `app/ponto/portas/regen_exportada.py:271-279`.
+- Plano de folgas já prepara entrega, C e vínculo. `app/escala/views_plano_folgas.py:115-124,153-175,211-246`.
+- Suplemento futuro, sincronização de calendário, reversão de vínculo e desfazer ajuste podem chegar com célula ou EC previamente travadas. Introduzir aquisição de C dentro da regeneração amplia a inversão já registrada pela MAPA-TRAVAS. A cura exige antecipar C nos chamadores atingidos. `app/ponto/services/cadastro_futuro.py:30-33,52-66`, `app/escala/folgas.py:667-689`, `app/colaboradores/services/vinculo.py:1053-1071,1168-1177`, `app/docs/BACKLOG.md:2215`, `app/docs/PROMPTS.md:2801`.
+
+Travar C por pessoa ou por lotes menores dentro do mesmo atomic mantém as linhas presas até o commit e pode inverter a ordem. Preferível adquirir de uma vez, em ordem crescente, o conjunto de candidatos à escrita, considerando também os regeneradores do cron. Preparar entrega antes de C quando houver lavra. `app/chamados/models.py:3277-3282`, `app/chamados/services/trava_do_colaborador.py:32-41`, `app/ponto/management/commands/gerar_celulas.py:345-353`.
+
+O modo existente é `NO KEY UPDATE`, compatível com o KEY SHARE da FK. A inserção da batida permanece pela porta de chão, mas os receivers síncronos, a lavra e a anotação da foto podem aguardar C ou a entrega. O custo potencial é o restante do atomic externo. Duração efetiva e impacto na latência [nao verificado]. `app/chamados/models.py:3304`, `app/colaboradores/services/feriado_do_posto.py:321-326`, `app/ponto/models.py:27`, `app/ponto/registro_batida.py:222-230,346-380,453-464`, `app/ponto/signals.py:97-114,167-171,246-273`, `app/ponto/services/cartorio.py:1055-1093`, `CLAUDE.md:120-121`, `app/docs/LEIS.md:78`.
+
+## 19/12 22:00 · sessao 252080e590b2 · - · - · origem=Ronald (tmux)
+
+**B2 bloqueia o pouso.** É produzível por portas normais: [nao verificado]
+
+1. No dia 14, depois do cron das 05:50, vincular pessoa ativa a uma EC iniciada no dia 15, sem célula anterior. A criação ignora os signals de regeneração, o trecho passado só regenera quando `data_inicio <= hoje`, e o suplemento futuro seleciona exclusivamente células existentes. `app/colaboradores/views.py:464-478`, `app/colaboradores/services/vinculo.py:317-330,352-366`, `app/escala/signals.py:54-55,111-112`, `app/ponto/services/cadastro_futuro.py:23-29,52-67`, `app/config/crons.py:467`.
+2. No dia 15, antes do cron, registrar entrada própria. A API aceita o ativo, grava pela porta única e aciona o cartório, que retorna sem célula. `app/api/urls.py:67`, `app/api/views.py:408-418,659-673`, `app/ponto/registro_batida.py:218-230`, `app/ponto/signals.py:168-171`, `app/ponto/services/cartorio.py:2427-2429`.
+3. Efetivar então a demissão retroativa ao dia 10 pela UI. O juiz admite a data, o executor grava o desligamento, e o encerramento recusa a EC iniciada no dia 15. `app/colaboradores/views.py:1563-1576`, `app/colaboradores/services/desligamento.py:57-101,158-184,230-232`, `app/colaboradores/services/vinculo.py:650-669,687-699,883-893`.
+4. O cron anterior à O50 criaria a célula coberta, enquanto a c3 sai antes do nascimento. O cartório diário só recebe células existentes. `app/ponto/portas/celula.py:1477-1490`, `app/ponto/management/commands/gerar_celulas.py:337-353`, `app/ponto/management/commands/processar_cartorio.py:47-71`, `x_3_diff_da_obra.patch`.
+5. Perde-se a lavratura do `FURO_PARCIAL` exigida pelo selo O66. O cartório conserva o julgamento para desligados, com emissão de cobranças vedada. `app/chamados/tests/test_o66_classe_c_memoria.py:296-304`, `app/ponto/services/cartorio.py:1619-1625,1731-1738,2029-2030,2141`.
+
+O PRINCÍPIO considera suficiente reprodução por porta de produção ou dado real, e regressão criada pela volta bloqueia. Ocorrência efetiva e efeito monetário em produção [nao verificado]. `CLAUDE.md:162-170`.
+
+**Autoridade da jornada:** `batidas_do_dia_turno(colab, dia) -> tuple`, que lê `turnos_do_colab` pelo `data_turno` e exclui retratadas. A forma em lote existente é `CargaDaJanela(colaboradores, ini, fim, *, dias_anteriores=0).turnos(colab, *, ate=None)`, agrupando as marcas dos turnos por dia em memória. `app/ponto/turnos.py:3416-3444,3304-3327,3341-3361`.
+
+Para a marca órfã sem turno reclamante, a autoridade de apresentação é `dia_das_batidas(colab, ini, fim, *, batida_reapresentada=None)`, com fallback civil. Sua forma em lote é `CargaDaJanela.dia_das_batidas(colab, *, ate=None)`. `app/ponto/turnos.py:3027-3054,3380-3383`. O universo vem de `batidas_apuraveis(colab, ini=None, fim=None, *, batidas=None)`. `app/ponto/turnos.py:2992-3024`.
+
+T4.2 `_fora(colab)` conserva a classe de toda a pessoa conforme presença de marca apurável a partir da meia-noite civil de D+1. Até a cauda de D pode acionar essa classe. Para (c), a alimentação em lote deve morar na própria autoridade, preservando sua semântica. O selo O66 exige julgamento de célula existente mesmo quando a batida é distante. `app/escala/services/leitor_celula.py:38-67`, `app/chamados/tests/test_o66_classe_c_memoria.py:279-294`.
+
+Nenhum arquivo foi escrito. Duas janelas de leitura em `turnos.py` excederam o limite aproximado por erro de seleção, já informado ao agente principal.
 
 ## 19/12 22:00 · sessao cb3281ccb898 · - · - · origem=Ronald (tmux)
 
@@ -1617,267 +1660,4 @@ diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
 - R3 e o controle solicitado e deve passar tambem nos mutantes. `app/ponto/tests/test_abono_a4_portas.py:595-596` [nao verificado].
 - Suite, motivo efetivo dos RED, morte dos mutantes e comparacao historica com a base anterior a a9 [nao verificado]. Certificacao reservada ao Code e ao opus verificador. [nao verificado]
 
-## 19/12 21:01 · sessao 4ff9ed04ea65 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 7 | proximo: tratar as pendencias e medir o contador no acervo | onde: bin/placar_code.sh:261
-
-## 1. Autoridade de cada dia
-
-Os três leitores passaram a consultar `vinculos_dos_dias`, que alimenta e chama a juíza registrada em `core/juizes.py:1339`. A geradora da célula prevalece dentro de sua vigência. Geradora fora da vigência devolve `None`. Na ausência de geradora, decide a vigência declarada. `app/escala/alimentacao.py:281-298`, `:362-370`.
-
-Na fixture dos testes novos, a troca ocorre em 22/10/2026. `app/escala/tests/test_leituras_vinculo_do_dia.py:21-29`, `:54-72`.
-
-| Dia | Geradora da célula | Dono |
-|---|---|---|
-| 19/10 | Sem célula | Anterior |
-| 20/10 | Anterior | Anterior |
-| 21/10 | Sem célula | Anterior |
-| 22/10 | Atual | Atual |
-| 23/10 | Sem geração na fixture | Atual |
-| 24/10 | Sem célula | Atual |
-| 25/10 | Atual | Atual |
-
-Fonte da tabela: `app/escala/tests/test_leituras_vinculo_do_dia.py:61-80`, `app/escala/alimentacao.py:281-298`.
-
-**Modal.** Resultado deduzido do código anterior em x_7 e da fixture atual:
-
-| Dia | Antes | Depois |
-|---|---|---|
-| Segunda | Folga | 07:00–15:00 |
-| Terça | 07:00–15:00 | 07:00–15:00 |
-| Quarta | 10:00–18:00 | 07:00–15:00 |
-| Quinta | 10:00–18:00 | 10:00–18:00 |
-| Sexta | AgendaDia 12:15–13:45 | AgendaDia 12:15–13:45 |
-| Sábado e domingo | 10:00–18:00 | 10:00–18:00 |
-
-A célula congelada já protegia a resposta de terça. Os dias sem célula expõem o erro anterior. `app/escala/models.py:1234-1243`, `:1264-1280`, `app/colaboradores/views.py:2382-2399`, `app/escala/tests/test_leituras_vinculo_do_dia.py:93-104`.
-
-No segundo teste, o vínculo anterior termina em 20/10. Quarta, 21/10, fica sem dono e passa de 10:00–18:00 para **sem escala**. Segunda conserva dono, mas passa a responder **sem âncora**, após a alteração para 12x36. `app/escala/tests/test_leituras_vinculo_do_dia.py:106-111`, `app/templates/colaboradores/partials/agenda_modal.html:127-142`.
-
-**Impacto.** Encurtando a vigência anterior até segunda, terça conserva uma geradora que já não cobre o dia e quarta permanece sem dono.
-
-- Antes da cura: furos em 20, 21, 22, 24 e 25/10.
-- Depois da cura: furos em 19, 22, 24 e 25/10.
-- Previsão posterior à troca: 21, 22, 24 e 25/10.
-
-`app/escala/tests/test_leituras_vinculo_do_dia.py:113-120`, `app/escala/services/impacto_troca.py:42-56`, `app/escala/models.py:1241-1243`.
-
-**Contador.** Na fixture da contradição, a versão anterior acusava 12, 13 e 20/10 contra o template atual. A nova acusa somente 14/10, conforme o template da geradora daquele dia. Encerrar também o vínculo atual mantém a contradição de 14/10 visível. `app/escala/tests/test_leituras_vinculo_do_dia.py:61`, `:122-130`, `app/escala/management/commands/celulas_contra_o_template.py:33-48`, x_7.
-
-No caso órfão de 20/10, a contradição anterior passa para `celulas_sem_dono=1`, com `celulas_contra_o_template=0`. `app/escala/tests/test_leituras_vinculo_do_dia.py:132-138`.
-
-Ocorrências individuais dessas classes em produção [nao verificado].
-
-## 2. Impacto, veredito, aviso e histórico
-
-A contagem corrigida entra em `julgar_vinculo`, alcança o aviso do modo direto e a observação do histórico. Também chega à prévia de confirmação pelo chat. A contagem é informativa, sem decisão de veto baseada no número de furos. `app/colaboradores/services/vinculo.py:167-177`, `:380-386`, `app/colaboradores/views.py:478`, `:505`, `app/core/views_ia.py:965-980`.
-
-No exemplo do teste, a frase muda de **5 furos antes -> 4 depois** para **4 furos antes -> 4 depois**. `app/escala/tests/test_leituras_vinculo_do_dia.py:113-120`, `app/escala/services/impacto_troca.py:54`.
-
-**FILA 1 — Âncora herdada pode divergir da escrita. Defeito herdado.**
-
-Contraexemplo: vínculo anterior 12x36 iniciado em 19/10, âncora 19/10. Vínculo ativo do mesmo template iniciado em 22/10, âncora 22/10. Reativar o anterior sem informar âncora é uma atualização admitida pela porta. O impacto herda 22/10, mas o executor preserva 19/10 no objeto reaproveitado. A previsão conta 20, 22 e 24, enquanto a fase reaproveitada prevê 19, 21, 23 e 25. `app/escala/services/impacto_troca.py:37-40`, `app/colaboradores/services/vinculo.py:129-132`, `:148-159`, `:289-313`, `app/escala/utils.py:2273-2280`.
-
-Ocorrência em produção [nao verificado].
-
-**FILA 2 — Derivação paralela do 24x48. Defeito herdado.**
-
-`_previsto_do_template` usa módulo 2 tanto para 12x36 quanto para 24x48. O vínculo usa módulo 3 no 24x48. Com âncora em 19/10 e ausência de batidas, a previsão posterior aponta 19, 21, 23 e 25, enquanto a fase do vínculo aponta 19, 22 e 25. `app/escala/services/propositor.py:103`, `:218-221`, `app/escala/models.py:1439-1445`.
-
-Ocorrência em produção [nao verificado].
-
-**FILA 3 — A frase pode desaparecer do aviso ou do histórico. Defeito herdado.**
-
-- No modo `aceite`, o toast utiliza uma mensagem fixa, descartando `acao_msg`. `app/colaboradores/views.py:478-484`.
-- Um `confirm_txt` de 400 caracteres ocupa toda a observação. A frase do impacto é concatenada depois dele e cortada na gravação. `app/colaboradores/services/vinculo.py:175`, `:381-382`, `app/colaboradores/services/historico_vinculo.py:17`.
-
-Ocorrências em produção [nao verificado].
-
-## 3. Contador e consumidores
-
-O universo passa a incluir todas as células `gerada` com `trabalha=True`, inclusive de colaboradores sem vínculo ativo. O filtro opcional `--desde` permanece. `app/escala/management/commands/celulas_contra_o_template.py:26-48`, `:68-76`.
-
-O consumidor operacional é `bin/placar_code.sh`. Ele espera zero contradições e zero folgas com marcos, ambos fora do TOTAL do Code. `app/config/crons.py:1250-1257`, `bin/placar_code.sh:256-265`.
-
-**FILA 4 — O novo contador de órfãs fica invisível no placar.**
-
-Contraexemplo já construído pelo teste: `celulas_contra_o_template=0` e `celulas_sem_dono=1`. O placar publica somente as contradições e as folgas com marcos. A irregularidade transferida para a nova linha desaparece da observação operacional. `app/escala/tests/test_leituras_vinculo_do_dia.py:132-138`, `bin/placar_code.sh:261-265`.
-
-A existência de órfãs reais no acervo [nao verificado].
-
-**FILA 5 — Custo do universo ampliado.**
-
-O contador materializa a lista de células de trabalho e depois o carregador busca novamente todas as células dos colaboradores entre a menor e a maior data, incluindo folgas e células editadas. Também materializa os pares, os vínculos candidatos e o mapa dos donos. `app/escala/management/commands/celulas_contra_o_template.py:33-37`, `app/escala/alimentacao.py:75-80`, `:150-162`, `:362-370`.
-
-Contraexemplo: um colaborador com duas células de trabalho separadas por centenas de células de outras origens faz o carregador trazer toda a janela intermediária para responder por dois pares.
-
-A chamada do placar utiliza o acervo inteiro, sem `--desde` e sem timeout explícito. O selo de queries mede quantidade de consultas, enquanto o volume de linhas pode crescer nessas mesmas consultas. `bin/placar_code.sh:261`, `app/escala/tests/test_leituras_vinculo_do_dia.py:140-164`.
-
-Tempo, memória e eventual estouro de limite em produção [nao verificado].
-
-## 4. Tupla e modal
-
-A tupla ganhou um sexto elemento, `dono`. O partial foi atualizado para desempacotar os seis elementos. Os testes existentes acessam a posição zero e o comprimento da lista de dias. `app/colaboradores/views.py:2399`, `app/templates/colaboradores/partials/agenda_modal.html:87`, `app/colaboradores/tests/test_agenda_modal.py:62-80`.
-
-O JavaScript abre e fecha pelo identificador `agenda-modal`, navega pela URL e reinsere os scripts. Os botões de editar, enviar para aceite e fechar conservam suas chamadas. `app/templates/colaboradores/vincular.html:175-197`, `app/templates/colaboradores/partials/agenda_modal.html:146-174`, `:188-219`, `:244-274`.
-
-O cabeçalho recebe o rótulo e a indicação do modo da escala ativa. O texto literal `Escala:` desaparece, sem dependência identificada nos consumidores examinados. `app/templates/colaboradores/partials/agenda_modal.html:25-34`, `:158-175`, `app/colaboradores/tests/test_agenda_modal.py:50-80`, x_7.
-
-Execução em navegador [nao verificado].
-
-## 5. RED, mutantes e selos
-
-A fixture congela o relógio, gera pela porta real e afirma geradora, origem e trabalho de cada célula produzida. O encerramento artificial por `update` permite construir os dias sem célula e a órfã. `app/escala/tests/test_leituras_vinculo_do_dia.py:35-80`.
-
-| Teste novo | Porta exercitada | Mordida esperada | [nao verificado]
-|---|---|---|
-| `:93` | Rota do modal | M1 perde o horário anterior |
-| `:106` | Rota do modal | M1 perde o rótulo sem escala |
-| `:113` | Serviço real de impacto | M2 troca a lista de furos |
-| `:122` | Função real do contador | M3 acusa dias coerentes e perde 14/10 |
-| `:132` | Comando de management | M3 perde a conta própria da órfã |
-| `:166` | Impacto e carregador real instrumentado | M2 deixa de realizar a carga em lote |
-| `:169` | Contador e carregador real instrumentado | M3 deixa de realizar a carga em lote |
-
-Referências da tabela: `app/escala/tests/test_leituras_vinculo_do_dia.py:82-170`.
-
-O placar fornecido confirma os nomes esperados:
-
-- Controle: 54 testes verdes. `x_4_placar.txt:1`. [nao verificado]
-- RED: sete testes novos e dois estruturais falham. `x_4_placar.txt:2`. [nao verificado]
-- M1: dois testes do modal falham. `x_4_placar.txt:3`. [nao verificado]
-- M2: dois testes do impacto falham. `x_4_placar.txt:4`. [nao verificado]
-- M3: três testes do contador e dois estruturais falham. `x_4_placar.txt:5`. [nao verificado]
-
-As falhas estruturais de M3 são coerentes com o retorno de `ativa=True` a um sítio CURADO e a retirada da chamada à juíza. `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:44`, `:349-371`.
-
-O motivo exato de cada traceback [nao verificado]. O placar traz somente os nomes das falhas.
-
-**FILA 6 — Falta testemunha de sobreposição e da mensagem completa após troca de vínculo na mesma janela.**
-
-Contraexemplo para o selo: dois vínculos cobrem 20/10, mas a célula declara o anterior. Uma implementação que escolhesse o ativo na sobreposição poderia passar pelos sete testes novos, pois as vigências construídas são disjuntas ou têm lacuna. `app/escala/tests/test_leituras_vinculo_do_dia.py:54-72`, `:107`, `:116`, `:133`.
-
-A implementação entregue respeita a autoridade da geradora. O teste existente do histórico e aviso exerce a porta completa, mas utiliza somente um vínculo anterior. `app/escala/alimentacao.py:281-298`, `app/colaboradores/tests/test_troca_escala_porta.py:36-38`, `:63-75`.
-
-A volta apresentada informa 20.951 testes, zero vermelhos, zero fora da catraca e ruff zero. `x_5_volta.txt:1`. [nao verificado]
-
-## 6. Classes de reprovação e dinheiro
-
-**FILA 7 — Relógio lido em momentos diferentes. Defeito herdado.**
-
-`julgar_vinculo` lê a data para o piso, o impacto lê novamente e o executor possui outra leitura. Contraexemplo: uma solicitação atravessa a meia-noite entre o julgamento do piso e o cálculo dos furos, fazendo a janela ganhar um dia. `app/colaboradores/services/vinculo.py:99`, `:171`, `:224`, `app/escala/services/impacto_troca.py:30-35`.
-
-Ocorrência em produção [nao verificado].
-
-| Classe | Veredito |
-|---|---|
-| Segundo juiz do vínculo do dia | Nenhum novo. Os três leitores delegam à autoridade registrada. `app/escala/alimentacao.py:362-370` |
-| Derivação paralela | Herdada na previsão do 24x48, FILA 2. `app/escala/services/propositor.py:218-221` |
-| Relógio fora da borda | FILA 7. `app/colaboradores/services/vinculo.py:99`, `:171`, `:224` |
-| Selo sem mordida | Mutantes pedidos morreram. Lacuna adicional na FILA 6. `x_4_placar.txt:3-5` |
-| Órfão | Tratado pelo comando, com publicação pendente na FILA 4. `app/escala/management/commands/celulas_contra_o_template.py:40-44`, `:82` |
-| Campo com dois significados | `escala_ativa` representa o cadastro corrente e `dono` representa o dia. `app/colaboradores/views.py:2364-2366`, `:2386-2399` |
-
-**Dinheiro e competência exportada.** A troca continua executando a regeneração e reconciliação pelas portas existentes. O impacto alimenta a frase do aviso e do histórico. A guarda da regeneração continua barrando dias de competências protegidas antes da escrita da célula. Nenhuma alteração desse caminho aparece em x_7. `app/colaboradores/services/vinculo.py:355-386`, `app/ponto/portas/celula.py:248-251`, `:336-346`.
-
-Movimento monetário ou alteração efetiva de competência exportada em produção [nao verificado].
-
-**Conclusão.** As três correções centrais atendem ao brief por inspeção do código e pelos resultados fornecidos em `x_4_placar.txt:1-5`. Nenhum bloqueio novo foi demonstrado. As sete pendências acima ficam em FILA.
-
-Verificação realizada somente por leitura. Validação independente do hash Git e reexecução das provas [nao verificado].
-
-## 19/12 20:59 · sessao 3c67df12e9b6 · ABONO-LE-O-CATALOGO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | proximo: isolar as leituras da Pauta em savepoint e repetir o RED | onde: app/ponto/services/ausencia.py:1663
-
-## 1. Bloqueios anteriores
-
-- **Ordem das travas: curada na origem.** As três portas reutilizam `_travar_donos` antes da primeira escrita de ausência. `app/ponto/services/ausencia.py:1623,1717,1746`.
-- **Semente incompatível: curada.** A migration 0082, o catálogo e a recomposição dos testes passam os dois tipos para DESCONTA parcial. `app/ponto/migrations/0082_semente_desconta_parcial.py:14`, `app/ponto/catalogo/ausencias.py:90-91`, `app/ponto/tests/semente_tipos_ausencia.py:11-16`.
-
-## 2. Ordem das travas
-
-| Chamador | Ordem encontrada |
-|---|---|
-| Save | Agendamento, entrega, colaborador, ausência, fechamento. `app/ferias/models.py:444-449`, `app/ponto/services/ausencia.py:1623-1657` |
-| Delete | Entrega, colaborador, ausência, fechamento, exclusão do agendamento. `app/ferias/models.py:451-454`, `app/ponto/services/ausencia.py:1717-1723` |
-| Remarcação | Agendamento, período, entrega, colaborador, ausência, fechamento. `app/ferias/services.py:724,742-748` |
-| Cancelamento admin | Agendamento, período, entrega, colaborador, ausência, fechamento. `app/ferias/services.py:696-706` |
-| Cancelamento DP | Agendamento, período, entrega, colaborador, ausência, fechamento. `app/ferias/services.py:669-674` |
-
-O ciclo específico de x_8 fica interrompido. Os serviços de férias já chegam com agendamento ou período travado. Outro ciclo introduzido pelo delta, envolvendo esses serviços e o lançamento comum, [nao verificado].
-
-A ressalva de `_travar_donos` permanece. Se já houver colaborador travado, a aquisição da entrega pode ser omitida. `app/ponto/services/ausencia.py:120-125`.
-
-## 3. Fronteira transacional
-
-A recusa de negócio por dia continua isolada pelo `atomic` de `criar_ausencia`. O `IntegrityError` da constraint conhecida também sai do savepoint antes de virar `AusenciaInvalida`. A escrita da Pauta possui seu próprio `atomic`. `app/ponto/services/ausencia.py:499-514,731-750,1650-1651`, `app/pautas/services.py:175-176`.
-
-### BLOQUEIA 1 — Erro engolido na leitura da Pauta pode desfazer os dias aceitos
-
-Contraexemplo pela porta `AgendamentoFerias.save()`, em autocommit:
-
-1. Um dia livre é materializado e outro é recusado.
-2. O `SELECT` de `ja.exists()` da Pauta sofre erro de banco que aborta a transação.
-3. A exceção é engolida dentro de `_pauta_de_ferias_recusada`.
-4. O novo `atomic` do espelho pode desfazer os dias aceitos, enquanto o agendamento já foi gravado e o chamador ignora o retorno.
-
-`app/ferias/models.py:444-449`, `app/ponto/services/ausencia.py:1586,1643-1651,1658-1660,1676-1702`.
-
-Na base, pelo save em autocommit, cada dia aceito já havia sido confirmado antes dessa consulta. Para os chamadores que já possuíam transação externa, o risco de envenenamento da transação era anterior. `x_7_delta.patch`, bloco de `espelhar_ferias`; `app/ferias/services.py:526,574,668,691,723,772,968`.
-
-O próprio projeto documenta esse mecanismo de rollback silencioso e sua correção por savepoint em `app/ponto/services/fechamento.py:2046-2056`. A reprodução dinâmica no espelho está [nao verificado].
-
-## 4. Retorno sem trava
-
-A equivalência em execução sequencial está preservada. O espelho compara os mesmos conjuntos de dias que governavam criação e exclusão. Havendo escrita, ocorre releitura depois dos donos. `app/ponto/services/ausencia.py:1612-1657,1714-1720,1743-1750`.
-
-### FILA 1 — Retorno antecipado de apagar pode mudar o resultado concorrente
-
-Contraexemplo na chamada avulsa. A consulta encontra zero linhas. Um vínculo concorrente é gravado pelo backfill imediatamente depois. A porta nova retorna zero. A base ainda executava `qs.delete()`, que poderia alcançar essa linha.
-
-`app/ponto/services/ausencia.py:1714-1720,1931-1955`, `x_7_delta.patch`, bloco de `apagar_ausencias_de_ferias`.
-
-Os chamadores de alteração da janela já protegem o agendamento contra esse backfill. Regressão efetiva por chamador operacional [nao verificado]. `app/ferias/services.py:646-650,724,742`.
-
-## 5. Migration e leitores
-
-A 0082 restringe corretamente código, efeito e parcialidade. Altera exclusivamente `efeito`, possui a dependência solicitada e reversão `noop`. `app/ponto/migrations/0082_semente_desconta_parcial.py:8-21`.
-
-| Leitor | Resultado que muda em cadastro recém-migrado |
-|---|---|
-| Admissão | Aceita os minutos anteriormente recusados. `app/ponto/services/ausencia.py:75-103` |
-| Grade e mapas | Conserva o previsto, com abono zero, em lugar da supressão. `app/escala/utils.py:1310-1338`, `app/ponto/services/dia_pago.py:420-430` |
-| Fechamento e espelho | Retira o dia do conjunto de suprimidos. `app/ponto/services/fechamento.py:934-938`, `app/ponto/services/efeito_ausencia.py:58-65` |
-| Aprovação com documento | Passa a exigir confirmação do desconto. `app/ponto/services/ausencia.py:925-947` |
-| Veredito, calendário e status | Passam a reconhecer desconto. `app/ponto/services/dia_decidido.py:527-533`, `app/colaboradores/services/calendario.py:792`, `app/ponto/status_dia.py:325` |
-| Vigia | Desaparece a divergência código × cadastro para esses tipos, quando ambos forem DESCONTA. `app/ponto/services/vigia_ausencia.py:177-184` |
-| Folha | Inclui a data entre faltas. Uma saída de 60 minutos pode produzir quantidade de um dia na rubrica 8792. `app/folha/export.py:169-181,215-221,851-855` |
-
-A consequência da 8792 e os leitores históricos permanecem reservados pela D10, conforme `x_3_brief.md`. Se produção já possui DESCONTA parcial, a migration atualiza zero linhas. A confirmação desse estado no cadastro de produção está [nao verificado].
-
-## 6. RED e mutantes
-
-As corridas usam duas conexões, portas reais, observação do bloqueador, ordem SQL e conferência das escritas persistidas. `app/ponto/tests/test_abono_a4_portas.py:484-586,589-627`.
-
-| Mutantes | Avaliação |
-|---|---|
-| M1–M3 | Mortes coerentes com a perda das guardas de cada porta. `x_4_placar.txt:3-5` |
-| M4–M6 | Mordem os três filtros e a idempotência. `app/ponto/tests/test_abono_le_catalogo.py:139-160`, `x_4_placar.txt:6-8` |
-| M7–M8 | Mordem a regressão individual de cada código do catálogo. `x_4_placar.txt:9-10` |
-| M9 | Mordem a admissão recém-migrada e a escrita da migration. `x_4_placar.txt:11` |
-| M10 | Morde a recomposição da semente. `app/ponto/tests/test_abono_a4_portas.py:364-379`, `x_4_placar.txt:12` |
-
-### FILA 2 — Limite da certificação concorrente
-
-O cartório está habilitado, mas as férias da corrida estão no futuro, quando o juiz retorna antes da lavra. O teste prova a ordem pertinente ao ciclo de x_8. Uma corrida com lavra efetiva das células de férias permanece [nao verificado]. `app/ponto/tests/test_abono_a4_portas.py:354,519-529`, `app/ponto/services/cartorio.py:2438-2442`.
-
-O placar registra os dez mutantes mortos, controle de 326 testes verde e volta de 20.935 testes sem vermelhos. Os tracebacks e SQLSTATE de M1 e M2 estão [nao verificado]. `x_4_placar.txt:1-12`, `x_5_volta.txt:1`. [nao verificado]
-
-## 7. Classes de reprovação
-
-Segundo juiz, segundo escritor, derivação paralela, campo com dois significados e órfão novo [nao verificado]. A ordem reclamada em x_8 foi corrigida e os selos do delta apresentam mortes no placar. `app/ponto/services/ausencia.py:1623,1717,1746`, `x_4_placar.txt:3-12`.
-
-**Veredito:** permanece bloqueante a regressão transacional do espelho na leitura best-effort da Pauta. `app/ponto/services/ausencia.py:1586,1676-1702`.
-
-_5273 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5275 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
