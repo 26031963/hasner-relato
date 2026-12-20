@@ -1,7 +1,681 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 05:55** · publicado em **20/12/2026 05:56** (UTC-3)
+> Ultima resposta processada: **20/12/2026 05:58** · publicado em **20/12/2026 05:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 05:58 · sessao 6bbe2368e88a · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar a medida na sombra | onde: app/docs/CORTES.md:744
+
+```python
+import datetime as dt
+import json
+import logging
+import signal
+import sys
+import time
+
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from copy import copy
+from decimal import Decimal
+from unittest.mock import patch
+
+
+def medir():
+    inicio = time.monotonic()
+    limite = inicio + 900
+    um = dt.timedelta(days=1)
+    ano = 2026
+    meses = tuple(range(8, 13))
+    caso_id = 502
+    caso_dia = dt.date(2026, 10, 10)
+    caso_ref = 35892
+    saida = sys.stdout
+    motivo = 'concluido'
+
+    erros = Counter()
+    erros_internos = Counter()
+    excecoes_motor = Counter()
+    falhas_etapa = Counter()
+
+    universo = defaultdict(lambda: {
+        'colabs': set(), 'dias': 0, 'batidas': 0,
+    })
+    mapeados = set()
+    grades_lidas = set()
+    dias_com_grade = Counter()
+    linhas_a = []
+    ids = []
+    caso = {
+        'colaborador_id': caso_id,
+        'referencia_id': caso_ref,
+    }
+    linha_caso = None
+
+    a_finalizada = False
+    a_emitida = False
+    b_finalizada = False
+
+    plano_b = []
+    alvos_b = defaultdict(list)
+    tentadas_b = Counter()
+    medidas_b = Counter()
+    dias_medidos_b = Counter()
+    sem_gravado_b = Counter()
+    grade_indeterminada_b = Counter()
+    rubricas_ausentes_b = Counter()
+    rubricas_b = {}
+    trabalhadas_b = {}
+
+    FALHA = object()
+    NV = '[nao verificado]'
+
+    class Prazo(BaseException):
+        pass
+
+    class JuizIndeterminado(Exception):
+        pass
+
+    class HipoteseNaoConsumida(Exception):
+        pass
+
+    class FechamentoSemResposta(Exception):
+        pass
+
+    class Mudo:
+        def write(self, texto):
+            return len(texto)
+
+        def flush(self):
+            pass
+
+    class Coletor(logging.Handler):
+        def emit(self, registro):
+            if registro.exc_info and registro.exc_info[0]:
+                erros_internos[registro.exc_info[0].__name__] += 1
+            elif registro.levelno >= logging.ERROR:
+                erros_internos['ErroDeLogSemClasse'] += 1
+
+    def emitir(registro, **campos):
+        print(
+            json.dumps(
+                {'registro': registro, **campos},
+                ensure_ascii=False,
+                allow_nan=False,
+            ),
+            file=saida,
+            flush=True,
+        )
+
+    def parar(*_):
+        raise Prazo()
+
+    def contar_erro(exc):
+        erros[type(exc).__name__] += 1
+        if exc.__cause__ is not None:
+            erros[type(exc.__cause__).__name__] += 1
+
+    def ler(etapa, funcao):
+        anterior = engolidos()['total']
+        logs_antes = sum(erros_internos.values())
+
+        try:
+            with transaction.atomic():
+                resposta = funcao()
+                if (
+                    engolidos()['total'] != anterior
+                    or sum(erros_internos.values()) != logs_antes
+                    or connection.needs_rollback
+                ):
+                    raise JuizIndeterminado()
+            return resposta
+
+        except Exception as exc:
+            contar_erro(exc)
+            falhas_etapa[etapa] += 1
+            return FALHA
+
+        finally:
+            delta = engolidos()['total'] - anterior
+            registrados = sum(erros_internos.values()) - logs_antes
+            if delta > registrados:
+                erros_internos['EngolidoSemClasse'] += delta - registrados
+
+    def numero(valor):
+        if valor is None:
+            return NV
+        return int(valor) if isinstance(valor, bool) else valor
+
+    def contagem(rows):
+        return {
+            'dias': len(rows),
+            'colabs': len({r['cid'] for r in rows}),
+        }
+
+    estados = (
+        'lavrado', 'humano', 'oferecido',
+        'entregue', 'fechada', 'trancada', 'protegida',
+        'entregue_atual', 'fechada_atual', 'trancada_atual',
+        'entregue_historica', 'fechada_historica',
+        'trancada_historica', 'vinculo_ausente',
+        'empresa_divergente', 'inversao_intocavel',
+    )
+
+    def emitir_a():
+        for m in meses:
+            u = universo[m]
+            emitir(
+                'A_universo', ano=ano, mes=m,
+                colabs=len(u['colabs']),
+                dias=u['dias'], batidas=u['batidas'],
+                dias_com_grade=dias_com_grade[m],
+                dias_sem_grade=u['dias'] - dias_com_grade[m],
+            )
+
+            for classe in ('par_em_ordem', 'par_fora_ordem', 'impar'):
+                rs = [
+                    r for r in linhas_a
+                    if r['mes'] == m and r['classe'] == classe
+                ]
+
+                placar = {}
+                for estado in estados:
+                    placar[estado] = contagem([
+                        r for r in rs if r.get(estado) is True
+                    ])
+                    placar[estado + '_indeterminado'] = contagem([
+                        r for r in rs if r.get(estado) is None
+                    ])
+
+                emitir(
+                    'A_folga', ano=ano, mes=m, classe=classe,
+                    **contagem(rs),
+                    sem_veredito=contagem([
+                        r for r in rs if r['lavrado'] is False
+                    ]),
+                    sem_veredito_humano=contagem([
+                        r for r in rs if r['humano'] is False
+                    ]),
+                    estados=placar,
+                )
+
+        universo_total = set().union(
+            *(universo[m]['colabs'] for m in meses)
+        )
+        fora_sem_lavra = [
+            r for r in linhas_a
+            if r['classe'] == 'par_fora_ordem' and not r['lavrado']
+        ]
+        fora_sem_humano = [
+            r for r in linhas_a
+            if r['classe'] == 'par_fora_ordem' and not r['humano']
+        ]
+
+        emitir(
+            'A_total',
+            varredura_finalizada=int(a_finalizada),
+            colabs_envelope=len(ids),
+            colabs_mapeados=len(mapeados),
+            colabs_com_grade=len(grades_lidas),
+            colabs_universo=len(universo_total),
+            folgas_com_batida=contagem(linhas_a),
+            par_fora_sem_veredito=contagem(fora_sem_lavra),
+            par_fora_sem_humano=contagem(fora_sem_humano),
+        )
+
+        dados_caso = dict(caso)
+        if linha_caso is not None:
+            dados_caso.update({
+                'mes': linha_caso['mes'],
+                'batidas': linha_caso['n_batidas'],
+                'folga': numero(linha_caso['folga']),
+                'par_em_ordem': int(
+                    linha_caso['classe'] == 'par_em_ordem'
+                ),
+                'par_fora_ordem': int(
+                    linha_caso['classe'] == 'par_fora_ordem'
+                ),
+                'impar': int(linha_caso['classe'] == 'impar'),
+                **{
+                    chave: numero(linha_caso.get(chave))
+                    for chave in estados
+                },
+            })
+        else:
+            dados_caso['estado_dia'] = NV
+
+        emitir('A_caso', **dados_caso)
+
+    def instante(dia):
+        return timezone.make_aware(
+            dt.datetime.combine(dia, dt.time.min)
+        )
+
+    def competencia(c, dia):
+        fim = janela_atual(dia, c.empresa)[1]
+        return fim.month, fim.year
+
+    def mapear(cid):
+        c = Colaborador.objects.select_related('empresa').get(pk=cid)
+        ini = janela_fechamento(8, ano, c.empresa)[0]
+        fim = janela_fechamento(12, ano, c.empresa)[1]
+
+        carga = turnos.CargaDaJanela(
+            [c], ini, fim, dias_anteriores=1,
+        )
+        mapa = carga.dia_das_batidas(c, ate=agora)
+        historico = carga._batidas_lidas.get(agora, {}).get(cid, [])
+
+        if set(mapa) - {b.pk for b in historico}:
+            raise JuizIndeterminado()
+
+        grupos = defaultdict(list)
+        for b in historico:
+            dia = mapa.get(b.pk)
+            if dia is not None:
+                mes, a = competencia(c, dia)
+                if a == ano and mes in meses:
+                    grupos[dia].append(b)
+
+        return c, ini, fim, carga, grupos
+
+    def classificar(c, ini, fim, carga, grupos):
+        # Mesma montagem plural da grade, usada pelo calendario.
+        marcas = sorted(
+            {
+                b.pk: b
+                for t in carga.turnos(c, ate=agora)
+                for b in t.batidas
+            }.values(),
+            key=lambda b: (b.timestamp, b.pk),
+        )
+        grade = grade_espelho_janela(
+            c, marcas, ini, fim, agora=agora, carga=carga,
+        )
+        itens_grade = grade['dias']
+        if len(itens_grade) != (fim - ini).days + 1:
+            raise JuizIndeterminado()
+
+        celulas = CelulaDia.objects.filter(
+            colaborador=c, data__range=(ini, fim),
+        )
+        humanas = datas_com_decisao_humana(celulas)
+        lavras = dict(celulas.values_list('data', 'veredito'))
+
+        datas = set(grupos)
+        if c.pk == caso_id:
+            datas.add(caso_dia)
+
+        resultado = []
+        golden = None
+
+        for d in sorted(datas):
+            bs = sorted(
+                grupos.get(d, []),
+                key=lambda b: (b.timestamp, b.pk),
+            )
+            mes, _ = competencia(c, d)
+            tipo_dia = itens_grade[(fim - d).days].get('tipo_dia')
+            if not tipo_dia:
+                raise JuizIndeterminado()
+
+            alteracoes = {
+                b.pk: ('E' if i % 2 == 0 else 'S', b.timestamp)
+                for i, b in enumerate(bs)
+                if b.tipo != ('E' if i % 2 == 0 else 'S')
+            }
+            if not bs:
+                classe = None
+            elif len(bs) % 2:
+                classe = 'impar'
+            elif alteracoes:
+                classe = 'par_fora_ordem'
+            else:
+                classe = 'par_em_ordem'
+
+            r = {
+                'cid': c.pk,
+                'dia': d,
+                'mes': mes,
+                'n_batidas': len(bs),
+                'classe': classe,
+                'folga': tipo_dia == 'folga',
+                'lavrado': bool(lavras.get(d)),
+                'humano': d in humanas,
+                'instantes': tuple(b.timestamp for b in bs),
+                'alteracoes': alteracoes if classe == 'par_fora_ordem'
+                else {},
+                'inversao_intocavel': (
+                    any(
+                        b.pk in alteracoes
+                        and (
+                            b.origem in ORIGENS_INTOCAVEIS
+                            or b.aprovada_por_id is not None
+                        )
+                        for b in bs
+                    )
+                    if classe in ('par_em_ordem', 'par_fora_ordem')
+                    else None
+                ),
+            }
+
+            if bs and r['folga']:
+                resultado.append(r)
+            if c.pk == caso_id and d == caso_dia:
+                golden = r
+
+        return resultado, golden
+
+    def ofertas(c, rows):
+        datas = [r['dia'] for r in rows]
+        ini, fim = min(datas), max(datas)
+        contexto = contexto_calendario(
+            c,
+            {
+                'modo': 'custom',
+                'data_ini': ini.isoformat(),
+                'data_fim': fim.isoformat(),
+                'mes': str(ini.month),
+                'ano': str(ini.year),
+            },
+            agora=agora,
+        )
+        # Campo carimbado pelo proprio resolver_dia_oferecido.
+        return {
+            d['data']: d['resolver_dia_oferecido']
+            for d in contexto['dias']
+        }
+
+    def algum(valores):
+        if True in valores:
+            return True
+        if None in valores:
+            return None
+        return False
+
+    memo_entregue = {}
+
+    def entregue(eid, m, a):
+        k = eid, m, a
+        if k not in memo_entregue:
+            memo_entregue[k] = competencia_entregue(eid, m, a)
+        return memo_entregue[k]
+
+    def guardas(c, r, memo, memo_vinculo):
+        dias = {r['dia']}
+        dias.update(timezone.localdate(t) for t in r['instantes'])
+
+        def estado_na_empresa(empresa, d):
+            f = janela_atual(d, empresa)[1]
+            k = empresa.pk, f.month, f.year
+
+            if k not in memo:
+                cc = copy(c)
+                cc.empresa = empresa
+
+                # F6 recebe uma data desta competencia.
+                # O dia civil e o dia do turno sao consultados.
+                ts = timezone.make_aware(
+                    dt.datetime.combine(d, dt.time(12))
+                )
+                memo[k] = (
+                    entregue(empresa.pk, f.month, f.year),
+                    bool(competencia_fechada(cc, ts, data_turno=d)),
+                    bool(dia_da_pergunta_trancado(
+                        colaborador=cc, dia=d,
+                    )),
+                )
+            return memo[k]
+
+        atuais = []
+        historicas = []
+        ausente = False
+        divergente = False
+
+        for d in sorted(dias):
+            atuais.append(estado_na_empresa(c.empresa, d))
+
+            if d not in memo_vinculo:
+                memo_vinculo[d] = vinculo_do_dia_carregado(c.pk, d)
+
+            v = memo_vinculo[d]
+            if v is None:
+                ausente = True
+                historicas.append((None, None, None))
+            else:
+                empresa_h = v.posto.empresa
+                divergente |= empresa_h.pk != c.empresa_id
+                historicas.append(estado_na_empresa(empresa_h, d))
+
+        resposta = {
+            'vinculo_ausente': ausente,
+            'empresa_divergente': divergente,
+        }
+        for i, nome in enumerate(('entregue', 'fechada', 'trancada')):
+            atual = algum([x[i] for x in atuais])
+            historica = algum([x[i] for x in historicas])
+            resposta[nome + '_atual'] = atual
+            resposta[nome + '_historica'] = historica
+            resposta[nome] = algum([atual, historica])
+
+        resposta['protegida'] = algum([
+            resposta['entregue'],
+            resposta['fechada'],
+            resposta['trancada'],
+        ])
+        return resposta
+
+    def verificar_referencia():
+        ch = ChamadoColaborador.objects.filter(pk=caso_ref).first()
+        if ch is None:
+            return {'referencia_chamado_encontrada': 0}
+        return {
+            'referencia_chamado_encontrada': 1,
+            'referencia_chamado_confere': int(
+                ch.colaborador_id == caso_id
+                and dia_do_fato(ch, fortes=True) == caso_dia
+            ),
+        }
+
+    def verificar_grade_caso(c):
+        bs = list(Batida.objects.filter(
+            colaborador=c,
+            timestamp__gte=instante(caso_dia),
+            timestamp__lt=instante(caso_dia + 2 * um),
+        ).order_by('timestamp', 'pk'))
+
+        _, dia = grade_dia(c, bs, caso_dia, agora=agora)
+        if not dia.get('tipo_dia'):
+            raise JuizIndeterminado()
+        return int(dia['tipo_dia'] == 'folga')
+
+    def fase_a():
+        nonlocal ids, linha_caso
+
+        # Envelope que contem os cortes possiveis das comps 08..12.
+        ini, fim = turnos.janela_com_pad(
+            dt.date(ano, 7, 1), dt.date(ano, 12, 31),
+        )
+        ids = list(
+            turnos.batidas_apuraveis(None)
+            .filter(
+                timestamp__gte=instante(ini),
+                timestamp__lt=instante(fim + um),
+                timestamp__lte=agora,
+            )
+            .order_by('colaborador_id')
+            .values_list('colaborador_id', flat=True)
+            .distinct()
+        )
+
+        referencia = ler('A_referencia', verificar_referencia)
+        if referencia is not FALHA:
+            caso.update(referencia)
+
+        # Prioriza o caso nomeado, inclusive se estiver fora do envelope.
+        existe = Colaborador.objects.filter(pk=caso_id).exists()
+        caso['colaborador_encontrado'] = int(existe)
+        ordem = [cid for cid in ids if cid != caso_id]
+        if existe:
+            ordem.insert(0, caso_id)
+
+        for cid in ordem:
+            leitura = ler('A_mapa', lambda: mapear(cid))
+            if leitura is FALHA:
+                continue
+
+            c, ini, fim, carga, grupos = leitura
+            mapeados.add(cid)
+
+            for d, bs in grupos.items():
+                m, _ = competencia(c, d)
+                u = universo[m]
+                u['colabs'].add(cid)
+                u['dias'] += 1
+                u['batidas'] += len(bs)
+
+            achados = ler(
+                'A_grade',
+                lambda: classificar(c, ini, fim, carga, grupos),
+            )
+            if achados is FALHA:
+                continue
+
+            rows, golden = achados
+            linhas_a.extend(rows)
+            grades_lidas.add(cid)
+
+            for d in grupos:
+                m, _ = competencia(c, d)
+                dias_com_grade[m] += 1
+
+            consultas = list(rows)
+            if golden is not None:
+                linha_caso = golden
+                if not any(r is golden for r in rows):
+                    consultas.append(golden)
+
+                folga_isolada = ler(
+                    'A_grade_caso', lambda: verificar_grade_caso(c)
+                )
+                if folga_isolada is not FALHA:
+                    caso['folga_grade_dia'] = folga_isolada
+
+            if not consultas:
+                continue
+
+            of = ler('A_oferta', lambda: ofertas(c, consultas))
+            if of is not FALHA:
+                for r in consultas:
+                    r['oferecido'] = of.get(r['dia'])
+
+            memo = {}
+            memo_vinculo = {}
+            for r in consultas:
+                g = ler(
+                    'A_guardas',
+                    lambda: guardas(c, r, memo, memo_vinculo),
+                )
+                if g is not FALHA:
+                    r.update(g)
+
+    def calcular(cid, m):
+        # Observa tambem excecoes na propria funcao que podem
+        # terminar nos except internos da montagem da grade.
+        def local(frame, evento, arg):
+            if evento == 'exception':
+                classe = arg[0]
+                if not issubclass(
+                    classe, (StopIteration, GeneratorExit, Prazo)
+                ):
+                    excecoes_motor[classe.__name__] += 1
+            return local
+
+        def rastrear(frame, evento, arg):
+            if (
+                evento == 'call'
+                and frame.f_code is recalcular_fechamento_mes.__code__
+            ):
+                frame.f_trace_lines = False
+                return local
+            return None
+
+        anterior = sys.gettrace()
+        try:
+            sys.settrace(rastrear)
+            resultado = recalcular_fechamento_mes(
+                m, ano,
+                colaborador_ids=[cid],
+                somente_leitura=True,
+                lavrar_dias_pagos=False,
+                calcular_devido=True,
+                retornar_objeto=True,
+                propagar_falha=True,
+                agora=agora,
+            ).get(cid)
+        finally:
+            sys.settrace(anterior)
+
+        if resultado is None:
+            raise FechamentoSemResposta()
+        return resultado
+
+    def minutos(valor):
+        v = Decimal(str(valor)) * Decimal(60)
+        if not v.is_finite():
+            raise ValueError('valor financeiro invalido')
+        return v
+
+    def vetor(fech, mapa_rubricas):
+        valores = defaultdict(Decimal)
+        faltantes = Counter()
+
+        for evento, horas in eventos_do_fechamento_da_competencia(fech):
+            if not horas:
+                continue
+
+            rub = mapa_rubricas.get(evento)
+            if rub is None:
+                faltantes['RubricaSemMapa'] += 1
+                continue
+            if rub.tipo != 'horas':
+                faltantes['RubricaSemUnidadeHoras'] += 1
+                continue
+
+            codigo = rub.codigo_fopag
+            if not codigo.isascii() or not codigo.isdigit():
+                faltantes['RubricaSemCodigoNumerico'] += 1
+                continue
+
+            valores[int(codigo)] += minutos(horas)
+
+[truncado em 20000 de 35609 caracteres]
+
+## 20/12 05:57 · sessao b242c7ea0a3b · - · - · origem=Ronald (tmux)
+
+Leis, contrato e selos conferidos por leitura.
+
+- L-001, L-002, L-003, L-007, L-070, L-110, L-117 e L-123 regem origem, autoridade única, medição real, escrita de estado, RED e padrões. `app/docs/LEIS.md:59-65,99,138-140,146`.
+- A deduplicação distingue chamado vivo de encerrado, mas ambos retornam `criado=False`. `app/chamados/models.py:1007-1024`. Quantidade adicional de pushes no renascimento não consta dos cortes localizados [nao verificado].
+- Reenvio de ausência viva deve responder `ja_recebido`, mantendo a identidade e anexando pela porta. `app/docs/PROMPTS.md:1355`. Isso precisa sobreviver à cura da reabertura.
+- Entrada exige medida de colaboradores/dias pelas funções reais, além da pergunta sobre dependência de juiz em unificação. `CLAUDE.md:233-238`, `app/docs/CORTES.md:854-855`. A escala disponível permanece insuficiente para comprovar entrada.
+- L-113 prevalece sobre a L-092 fora da guarda específica da competência 09/2026. `app/docs/LEIS.md:160-161`, `app/docs/PROMPTS.md:3714`.
+- Padrões pertinentes são fonte única, juiz único, idempotência pela chave do fato e selo pelo significado. `app/docs/GLOSSARIO.md:11-15,30`.
+- Selos pertinentes: `app/ponto/tests/test_push_diz_a_espera.py:21-71`, `app/ponto/tests/test_reverter_rejeicao.py:51-109`, `app/chamados/tests/test_declara_falta.py:37-73`, `app/ponto/tests/test_drawer_ausencia_no_molde.py:117-181`, `app/api/tests/test_bo_atestado_409_mudo.py:47-64`, `app/ponto/tests/test_lost_update_ausencia_c5.py:195-239`.
+
+Nenhuma execução de teste. Resultados dinâmicos [nao verificado]. [nao verificado]
+
+## 20/12 05:57 · sessao 472b8cb2a707 · - · - · origem=Ronald (tmux)
+
+- PWA cria ausência e chama dois `push_dp` quando o chamado nasce, um no serviço e um na view. Em reabertura de rejeitada com chamado existente, o serviço retorna `criado=False`, deixando somente o push da view. Se a abertura retorna `None,False`, também sobra apenas aquele push. Se levanta exceção, a view não chega ao segundo disparo. (`app/ponto/views.py:2673-2708`, `app/ponto/services/ausencia.py:942-990,1550-1558`, `app/chamados/models.py:998-1024`)
+- API cria com um push, retorna `ja_recebido` sem push tanto no reenvio idempotente quanto na reabertura efetiva, deixando o chamado anterior encerrado. (`app/api/views.py:1791-1828`, `app/ponto/services/ausencia.py:515-526,1550-1558`)
+- O gate do chamado recusa nascimento se o colaborador estiver desligado. Os vetos de célula e régua excluem `ausencia_colab`. (`app/chamados/services/trilha_reabertura.py:8-26`, `app/chamados/models.py:1213-1216,1237-1246`, `app/ponto/services/furos_vetados.py:78-85`)
+- O único push da view também existe na declaração de não trabalho e na abertura genérica de solicitação do app, caminhos adjacentes que não materializam ausência. (`app/chamados/views.py:1100-1118`, `app/chamados/services/declaracao_texto.py:190-214`, `app/api/views.py:2090-2120`)
+- A resposta de disputa materializa faltas aprovadas ou atestados aguardando documento, sem push ao DP nas portas examinadas. Anexos, lançamento administrativo, copiloto e regularização de retorno também não disparam diretamente `push_dp`. (`app/chamados/services/disputa_emissao.py:1765-1770`, `app/chamados/services/materializacao.py:1098-1134,1265-1268`, `app/api/views.py:3074-3101`, `app/ponto/views.py:2146-2168,2547-2557`, `app/ponto/services/checar_ausencia.py:43-48`, `app/ponto/services/regularizacao.py:106-140`)
+- O comando de SLA admite um push posterior por chamado elegível, inclusive ausência do colaborador, com deduplicação pela nota, corte do passivo e teto de 20 por execução. (`app/chamados/management/commands/alertar_chamados_sla.py:22-53`, `app/chamados/services/sla.py:13-53`, `app/chamados/catalogo/natureza.py:18-38`)
+
+As referências completas, títulos, corpos, URLs, destinatários e condições foram encaminhados ao agente principal. Contagem de entregas e incidência produtiva [nao verificado]. A cópia não contém `.git`, portanto a identificação independente do HEAD permanece [nao verificado].
 
 ## 20/12 05:55 · sessao d78a76aa1733 · - · - · origem=Ronald (tmux)
 
@@ -1319,94 +1993,4 @@ PREVISTO-FILA-DO-OPUS mantém os riscos dos itens 1–3 e as pendências dos ite
 
 A prioridade proposta é o item 4, seguido da medição do item 6 e do aviso do item 3 se houver divergência comprovada, depois os itens 7 e 8. O item 5 já admite medição sem construção. Os itens 1 e 2 dependem expressamente de caso real medido. (`CLAUDE.md:22-30,233-238`, `app/docs/CORTES.md:803`).
 
-## 20/12 05:43 · sessao 03ed2b63483c · - · - · origem=Ronald (tmux)
-
-BO-ROTULO-FILA-DO-LAUDO-J1 — confirmado nos sete itens, com ressalvas quanto ao caráter intencional dos itens 5 e 6.
-
-| Item | Existe hoje | Alcance a medir | Arquivos estimados | Pré-requisito |
-|---|---|---|---|---|
-| 1 | Sim, campo sem leitor identificado (`cadastro_realidade.py:928`) | Vínculos retornados por `_vinculos` | 1 | Nenhum nomeado |
-| 2 | Sim, falha potencial (`cadastro_realidade.py:1106,1137`) | Lavras inválidas e população da lista | 2–3 | Nenhum nomeado |
-| 3 | Sim (`retrato_folha.py:585,607`) | Datas publicadas em linhas sem aviso cadastral | 1–2 | Nenhum nomeado | [nao verificado]
-| 4 | Sim (`cadastro_realidade.py:1314–1325,1342–1347`) | Pares colaborador/data com A11 e C11/C14 | 1–2 | Nenhum nomeado |
-| 5 | Sim, comportamento deliberado (`cadastro_realidade.py:1220–1232`) | Lavras sem identidade ou mês medido | 2 | Decisão sobre representação do legado |
-| 6 | Sim, comportamento deliberado (`lavrar_retrato_folha.py:65–79`) | Retratos desatualizados | 2–3 | Decisão sobre frescor |
-| 7 | Sim (`cadastro_realidade.py:681–694`, `retrato_folha.py:1121–1127`) | Avisos ainda gravados após a regularização da folga | 2–3 | Mesma decisão do item 6 |
-
-Os detalhes e as citações das portas, dos juízes, da medição e das curas foram enviados ao agente principal. Números de produção [não verificado].
-
-## 20/12 05:42 · sessao 32741926ee9e · - · - · origem=Ronald (tmux)
-
-A árvore real contém a main anterior ao diff. O serviço recusa qualquer `tipo_dia` diferente de `trabalho`, inclusive folga (`app/ponto/services/veredito_celula.py:349,400-401`).
-
-| Achado | Main | Candidata | Destino |
-|---|---|---|---|
-| B3 | A divergência estrutural entre foto de folga e célula editada já existe. | O clique passa a corrigir tipos na folga que a tela apresenta como trabalho. | Bloqueia pela regressão e pela promessa exigida no aval. |
-| B4 | A tela conta somente marcas reclamadas por turnos. | Esse universo passa a comandar a nova oferta por paridade, enquanto o clique conta todas as marcas apuráveis atribuídas ao dia. | Bloqueia pelo contraexemplo produzido pelas portas existentes. |
-| B5 | O lote promete horário da escala e recusa folgas. | O mesmo botão agora pode inverter tipos nas folgas selecionáveis. | Bloqueia pela promessa incorreta introduzida pela ampliação do serviço. |
-
-B3 tem produtor na edição humana do feriado (`app/ponto/views.py:3647-3658`, `app/ponto/portas/celula.py:736-756`) e na declaração anterior de folga (`app/escala/folgas.py:350-360`). O overlay conserva a foto válida (`app/escala/utils.py:1244-1253,1992`). A candidata acrescenta veto próprio na tela, mas aceita a classificação da grade no clique (`x_2`, `app/colaboradores/services/calendario.py:797-801`, `app/ponto/services/veredito_celula.py:461-469`).
-
-B4 tem produtor no Resolver de trabalho, que materializa intervalos manuais (`app/ponto/services/veredito_celula.py:448,490-491`), na retração humana (`app/ponto/views.py:3450-3457`) e na alteração de folga (`app/escala/folgas.py:399`). O pareador descarta intervalo sem turno aberto e materializa saídas órfãs (`app/ponto/turnos.py:1378-1383,1501-1502`). O mapa por PK conserva marcas sem reclamante (`app/ponto/turnos.py:3027-3054,3105-3113`). A carga já disponibiliza essa autoridade com corte temporal (`app/ponto/turnos.py:3380-3383`).
-
-B5 alcança tanto o calendário quanto o drawer (`app/templates/colaboradores/calendario_partial.html:73`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:38`). Ambos usam o mesmo botão coletivo (`app/templates/ponto/partials/_veredito_lote_barra.html:10`) e a mesma porta por dia (`app/ponto/views.py:3564-3572`).
-
-Os três achados satisfazem o critério de bloqueio do `CLAUDE.md:163-167`. A resposta escrita exige autoridade única para tela e clique, sem recomposição paralela (`app/docs/LEIS.md:60,124`, `app/docs/LEIS-UI.md:23-25`).
-
-Incidência e impacto financeiro em produção [nao verificado]. O corte do laço exige essa medida pela função real antes da decisão definitiva de redução por impacto inferior a dez colaboradores (`app/docs/CORTES.md:744`).
-
-## 20/12 05:42 · sessao cd914fff6fa2 · - · - · origem=Ronald (tmux)
-
-## B1 — ordem das travas
-
-**Bloqueia.** Na base, o Resolver toma Colaborador primeiro e recusa `tipo_dia='folga'`. O diff acrescenta Empresa antes de Colaborador para qualquer `trabalhou`, inclusive dia de trabalho. O ciclo específico com o Resolver nasce do diff. A ordem inversa da declaração de folga já existe na base. `app/ponto/services/veredito_celula.py:367,398`; x_3, hunk `-364/+418`.
-
-A cadeia é de produção:
-
-- Validação aceita folga sob trava do colaborador. `app/chamados/services/validacao.py:589-597,800`.
-- Declaração chama `lancar_folga`. `app/ponto/services/declarar_dia.py:179-194`.
-- A porta relavra células até hoje. `app/escala/folgas.py:306-311,349-360`.
-- Existindo cobrança viva no intervalo, a regeneração tenta adquirir Empresa. `app/ponto/portas/celula.py:270-280`.
-
-A classe já pode ocorrer na base contra a revisão de pares, que toma Empresa → Colaborador → Batida. `app/ponto/services/par_relampago_na_lista.py:172-186,405`; `app/ponto/views.py:3478-3494`.
-
-A regressão e o bug demonstrado no caminho da fatia bloqueiam pelo PRINCIPIO. `CLAUDE.md:163-167`. Ocorrência efetiva de deadlock [nao verificado].
-
-## B2 — aprovação e trancamento concorrentes
-
-**Bloqueia.** A classe é preexistente. `flip_tipo` consulta F6 antes de `anotar`, e o Resolver de trabalho da base já utiliza essa porta. A aplicação do mesmo caminho à folga nasce do diff. `app/ponto/services/flip_batida.py:41-54`; `app/ponto/services/veredito_celula.py:478-488`.
-
-As aprovações individual e em lote, assim como `trancar_periodo`, escrevem sem compartilhar as duas travas. São alcançadas por portas HTTP. `app/ponto/services/fechamento.py:1633-1671,1771-1796`; `app/ponto/urls.py:32-33`; `app/ponto/views.py:1388-1393,1541`.
-
-A leitura avulsa também não serializa a aprovação, pois usa `somente_leitura=True`, enquanto as travas do fechamento estão condicionadas a `grava`. `app/ponto/services/fechamento.py:2178-2187,1105-1139`.
-
-O risco alcança diretamente a nova escrita. Portanto, aplica-se a LEI-AKITA 6 e o PRINCIPIO. `CLAUDE.md:163-167`. Valor financeiro efetivamente alterado [nao verificado].
-
-## Entradas do Resolver
-
-| Entrada | Ordem |
-|---|---|
-| Avulso/lote `trabalhou` | Empresa → Colaborador → Batida na candidata. `app/ponto/views.py:3514-3519,3564-3572`; x_3, hunk `-364/+418`. |
-| `faltou` e `justificado` | Colaborador, depois ausência. A porta de ausência evita adquirir Empresa depois do dono, e o cartório adia a lavra correspondente. `app/ponto/services/veredito_celula.py:367,499-511`; `app/ponto/services/ausencia.py:84-94`; `app/ponto/services/cartorio.py:2430-2455`. |
-| Declaração interna de falta | Chama exclusivamente `faltou`. `app/ponto/services/declarar_dia.py:213-219`. |
-| Declaração interna de folga | Colaborador → possível Empresa, depois fechamento do fio. `app/ponto/services/declarar_dia.py:179-211`; `app/ponto/portas/celula.py:270-280`. |
-| F1a, no mesmo POST | Colaborador primeiro. A validação de hora delimita o ato e exclui o escape de folga. `app/ponto/views.py:3536-3555`; `app/ponto/services/veredito_celula.py:249-346`; `app/chamados/services/validacao.py:196-204,790-800`. |
-
-A autoridade existente documenta Empresa antes do dono e permite conferir a ordem registrada. `app/folha/export.py:599-665`. A ordem interna do fio é Colaborador → Disputa → Chamado → Pergunta. `app/chamados/models.py:3230-3308`.
-
-Continuar exige curar a inversão nas portas de declaração e regeneração, além de sincronizar a aprovação individual, em lote e a tranca antes da leitura decisória e escrita. Reduzir para clique avulso mantém os dois riscos. `app/ponto/portas/celula.py:270-280`; `app/ponto/services/fechamento.py:1633-1671,1771-1796`; `app/ponto/views.py:3564-3572`.
-
-## Lei do laço
-
-`app/docs/CORTES.md:744` exige medir colaboradores e minutos por competência antes da decisão. Menos de dez colaboradores e nenhuma exportada errada determinam saída em lista ao DP ou aviso. O dado fornecido identifica um golden, mas não mede o universo ou impacto [nao verificado].
-
-O corte posterior de `app/docs/CORTES.md:854-859` acrescenta a verificação de dependência de juiz em obra viva. O novo desenho consome o juiz do dia da batida e as autoridades de competência. As respectivas obras ainda estão vivas em `app/docs/BACKLOG.md:1929,2546`. Isso sustenta redesenhar em coordenação com suas obras donas, condicionado à medida exigida pelo corte anterior.
-
-A lei L-113 permite recálculo genérico fora da guarda e preserva TXT anterior e aviso ao DP. O escopo desta obra continua submetido à PARADA 2 quanto à escrita em exportada. `app/docs/LEIS.md:160-161`; `CLAUDE.md:189-192`.
-
-Consultas de leitura pendentes:
-
-- B1 — cruzar `chamados_que_falam_de_batida(colab, somente_vivos=True)` com o intervalo de regeneração. `app/ponto/services/cartorio.py:133-155`; `app/escala/folgas.py:306-311`. `pg_stat_database.deadlocks` informa quantidade agregada, sem identificar os atos históricos [nao verificado].
-- B2 — consultar `FechamentoMensal` aberto, `fechamento_lido`, `classificar_export` e C20 para os candidatos obtidos pelo mapa real de batidas. `app/ponto/services/fechamento.py:2178-2187`; `app/folha/export.py:879`; `app/chamados/juizes.py:1092`; `app/ponto/turnos.py:3027-3054`. O interleaving histórico requer log ou observação concorrente [nao verificado].
-
-_5462 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5465 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
