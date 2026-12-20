@@ -1,7 +1,198 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:55** · publicado em **20/12/2026 18:56** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:57** · publicado em **20/12/2026 18:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:57 · sessao b10b6c3aa3d4 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suite, Opus verificar | onde: app/pautas/services.py:216
+
+## O50 — volta 18, fatia 1/4
+
+Cura construída nos cinco arquivos autorizados. Todos passaram em `python3 -m py_compile`. Verde dos testes [nao verificado]. [nao verificado]
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D1 | Nova porta pública `complementar_pauta_sem_prazo`, responsável pela atualização, trilha e contador. A fábrica chama essa porta. `app/pautas/services.py:215-227`, `app/chamados/services/fabrica_da_celula.py:392-415` |
+| D2 | Seleção sob `PerguntaDisputa.trava_na_ordem`. Atualização condicionada à pauta continuar viva e sem prazo. `app/chamados/services/fabrica_da_celula.py:396-415`, `app/pautas/services.py:222-227` |
+| D3 | O dublê terminal da carga recebe e confere `agora=AGORA`. As asserções da C15 foram preservadas. `app/folha/tests/test_os6_fio_unico_sem_banco.py:112-118,234-241` |
+| D4 | Adequados o dublê E4 e o selo de ordem para a nova porta pública. A guarda de uma pauta por colaborador continua exigida. `app/chamados/tests/test_e4_c20.py:81-109`, `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:209-250` |
+| D5 | Preservados texto, prazo, identificador, trilha e relavra do contador. `app/pautas/services.py:222-227`, `app/chamados/services/fabrica_da_celula.py:399-420` |
+| D6 | Escopo restrito aos cinco arquivos autorizados. Nenhum novo juiz, `except`, fallback ou allowlist. `app/pautas/services.py:215-227`, `app/chamados/services/fabrica_da_celula.py:392-420` |
+
+### Trava escolhida
+
+A trava canônica é `PerguntaDisputa.trava_na_ordem`, que adquire a linha do colaborador antes da consulta ao juiz e da seleção da pauta. Duas chamadas da fábrica para o mesmo colaborador ficam serializadas até o término da transação. `app/chamados/models.py:3239,3304`, `app/chamados/services/fabrica_da_celula.py:396-420`
+
+O `UPDATE` condicionado à pauta viva e sem prazo protege também a concorrência com seu fechamento pelo DP. A escrita ocorre pelo mesmo identificador selecionado. `app/pautas/models.py:57`, `app/pautas/services.py:222-227`
+
+### Adequação adicional do E4
+
+O ambiente de fonte do E4 usa `ast.literal_eval` para carregar constantes. As duas constantes de texto da c17 passaram a ser produzidas por função. O teste recebe agora seus valores da própria fábrica, evitando uma segunda falha após resolver o erro de importação registrado em x_1. `app/chamados/tests/e4_apoio.py:71-79`, `app/chamados/services/fabrica_da_celula.py:318-319`, `app/chamados/tests/test_e4_c20.py:53,94-95`
+
+## RED-CERTO
+
+| Vermelho de x_1 | Cura |
+|---|---|
+| `test_cadastro_uma_pauta_por_colab_sob_trava` | Importação pública e dublê correspondente, mantendo a cobrança de uma escrita. `app/chamados/tests/test_e4_c20.py:81-109` |
+| `test_a_arvore_real_nao_sai_vazia_e_a_porta_conta_como_porta` | Escrita transferida ao serviço canônico. `app/core/tests/test_censo_escritas.py:298-307`, `app/pautas/services.py:215-227` |
+| `test_zero_trava_fora_de_trava_na_ordem` | Removida a aquisição avulsa de trava. `app/chamados/tests/test_e1_v7_catracas.py:387-390`, `app/chamados/services/fabrica_da_celula.py:397-415` |
+| `test_beco` | Dublê compatível com o horizonte recebido. `app/folha/tests/test_os6_fio_unico_sem_banco.py:112-118,234-241` |
+
+Nenhum teste novo. T10–T14 permanecem integrados à certificação. `app/escala/tests/test_o143_batida_sem_vinculo.py:320-438`
+
+## Mutantes
+
+Ambos conferidos quanto à sintaxe e à aplicabilidade por `git apply --check --recount` sobre réplica temporária do arquivo curado. Execução e morte dos mutantes [nao verificado].
+
+**M1 — restaura a escrita direta da pauta na fábrica.** Deve morrer no censo de escritas e no selo de ordem. `app/core/tests/test_censo_escritas.py:306`, `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:209`
+
+```diff
+diff --git a/app/chamados/services/fabrica_da_celula.py b/app/chamados/services/fabrica_da_celula.py
+--- a/app/chamados/services/fabrica_da_celula.py
++++ b/app/chamados/services/fabrica_da_celula.py
+@@ -389,7 +389,7 @@
+     from django.db import transaction
+     from chamados.models import PerguntaDisputa
+     from pautas.models import ANCORA_COLAB
+-    from pautas.services import autor_sistema, complementar_pauta_sem_prazo, escrever
++    from pautas.services import autor_sistema, escrever
+     from escala.services.leitor_celula import _fora
+ 
+     cel = cel if colaborador is None else SimpleNamespace(colaborador_id=colaborador.pk, data=dia)
+@@ -411,8 +411,13 @@
+                 pauta = (_pautas_cadastro().filter(ancora_id=str(cel.colaborador_id), prazo__isnull=True)
+                          .order_by('pk').first())
+                 if pauta is not None:
+-                    complementar_pauta_sem_prazo(autor_user=autor_sistema('ti'), pauta=pauta,
+-                                                   texto=texto, prazo=prazo)
++                    from pautas.services import _trilha, lavrar
++                    anterior = pauta.texto
++                    pauta.texto, pauta.prazo = texto, prazo
++                    pauta.save(update_fields=['texto', 'prazo'])
++                    _trilha(pauta, 'pauta_atualizada', {'texto_anterior': anterior, 'texto': texto,
++                                                       'prazo': prazo.isoformat()}, ator=autor_sistema('ti'))
++                    lavrar(departamento='dp')
+             return False
+         escrever(autor_user=autor_sistema('ti'), destinatario_departamento='dp',
+                  ancora_tipo=ANCORA_COLAB, ancora_id=str(cel.colaborador_id), remetente_informado='ti',
+```
+
+**M2 — restaura o `select_for_update` avulso.** Deve morrer na catraca de travas. `app/chamados/tests/test_e1_v7_catracas.py:387-390`
+
+```diff
+diff --git a/app/chamados/services/fabrica_da_celula.py b/app/chamados/services/fabrica_da_celula.py
+--- a/app/chamados/services/fabrica_da_celula.py
++++ b/app/chamados/services/fabrica_da_celula.py
+@@ -409,7 +409,7 @@
+         if pauta_cadastro_existente(cel.colaborador_id, cel.data):
+             if posterior:
+                 pauta = (_pautas_cadastro().filter(ancora_id=str(cel.colaborador_id), prazo__isnull=True)
+-                         .order_by('pk').first())
++                         .select_for_update().order_by('pk').first())
+                 if pauta is not None:
+                     complementar_pauta_sem_prazo(autor_user=autor_sistema('ti'), pauta=pauta,
+                                                    texto=texto, prazo=prazo)
+```
+
+## Prova
+
+- `python3 -m py_compile` nos cinco arquivos alterados, rc=0. Bytecode gerado e removido em pasta temporária autorizada.
+- Suíte, RED executado, morte dos mutantes e verde de T10–T14 [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/fabrica_da_celula.py:392, testemunha=app/pautas/services.py:216, RED=os quatro vermelhos de x_1, quem-mais-le=app/pautas/services.py:349,372 e app/folha/tests/test_os6_fio_unico_sem_banco.py:234, juizes novos=0, padrao=escritor unico
+
+## 20/12 18:57 · sessao 4e938ecdf532 · O38 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar REDs, mutante e suite | onde: app/chamados/services/validacao.py:1301
+
+## Diff
+
+- **D1** — O recibo consulta `pergunta_sem_lastro_ou_viva` e o juiz existente de materialização, `_decisao_materializacao_de_fato`. O C6 isolado seria insuficiente, pois retorna `False` diante de uma validação vigente. A confirmação de batida viva vem de `RAMOS_COM_BATIDA`. `app/chamados/services/validacao.py:1301`, `app/chamados/juizes.py:1605`, `app/chamados/juizes.py:1698`, `app/chamados/juizes.py:752`.
+- **D2** — Selo e allowlist preservados. `app/chamados/tests/test_contract_leitores_vitalidade.py:19`.
+- **D3** — Identidade da validação, avisos das irmãs e distinção entre criação, reaproveitamento e aceite preservados. `app/chamados/services/validacao.py:1306-1337`. Execução dos testes dz8 [nao verificado].
+- **D4** — Apenas os dois arquivos autorizados foram alterados. Nenhum `except` introduzido. `app/chamados/services/validacao.py:1284`, `app/chamados/tests/test_validar_diz_o_desfecho.py:573`.
+
+## Divergências entre juiz e carimbo
+
+| Quadro | Desfecho |
+|---|---|
+| Batida retratada, carimbo mantido, sem lastro | `sem_plantio`. O juiz rejeita a batida retratada. `app/chamados/juizes.py:889` |
+| Retratação com trilha legítima | `ja_materializada`, com mensagem explícita de ausência de prova de batida viva. `app/chamados/juizes.py:744`, `app/chamados/services/validacao.py:1332` |
+| Encerramento por via de recusa | Conserva a recusa da aplicação. `app/chamados/services/materializacao.py:936`, `app/chamados/services/validacao.py:1301` |
+
+## REDs
+
+- Selo existente, vermelho documentado em x_1. `app/chamados/tests/test_contract_leitores_vitalidade.py:368`.
+- Novo RED cobre batidas criadas e reaproveitadas, retratadas com e sem trilha. O carimbo cru devolveria o plantio anterior em ambos os quadros. `app/chamados/tests/test_validar_diz_o_desfecho.py:573`. Certificação [nao verificado].
+
+## Mutante
+
+Reverte a cura do recibo, restaurando a comparação com o carimbo cru e a afirmação de plantio sem prova atual. Deve morrer no selo existente e no novo RED. Aplicabilidade conferida com `git apply --check --recount`. Morte do mutante [nao verificado].
+
+```diff
+diff --git b/app/chamados/services/validacao.py a/app/chamados/services/validacao.py
+--- b/app/chamados/services/validacao.py
++++ a/app/chamados/services/validacao.py
+@@ -1285,24 +1285,17 @@ def validacoes_que_ficaram(perguntas, recibos, refs, irmas):
+     """Recibo do clique: ato vigente, aplicação final e avisos ainda pertinentes.
+ 
+     O retorno do plantio distingue criação de reaproveitamento. Essa informação
+-    do ato só tem efeito no recibo se o juiz confirma a batida viva na releitura.
++    do ato só tem efeito no recibo se a materialização continua de pé na releitura.
+     """
+     from chamados.catalogo.recusa import traduzir_recusa_validacao
+-    from chamados.juizes import RAMOS_COM_BATIDA, _decisao_materializacao_de_fato, pergunta_sem_lastro_ou_viva
+     from chamados.models import DecisaoPergunta
+     from chamados.services.materializacao import _VIAS_DE_RECUSA
+ 
+     ficou = {}
+     erros_irmas = list(irmas.get(None, []))
+     for perg in perguntas:
+-        if perg.pk not in irmas and (perg.pk not in refs or perg.pk not in recibos):
+-            continue
+         leitura = DecisaoPergunta.composta(perg)
+-        sem_gravar = (leitura.via_resolucao in _VIAS_DE_RECUSA or pergunta_sem_lastro_ou_viva(perg))
+-        ramo = None
+-        if not sem_gravar:
+-            materializou, ramo, _ = _decisao_materializacao_de_fato(perg)
+-            sem_gravar = not materializou
++        sem_gravar = leitura.materializada_em is None or leitura.via_resolucao in _VIAS_DE_RECUSA
+         if sem_gravar and perg.pk in irmas:
+             erros_irmas.extend(irmas[perg.pk])
+         if perg.pk not in refs or perg.pk not in recibos:
+@@ -1320,18 +1313,15 @@ def validacoes_que_ficaram(perguntas, recibos, refs, irmas):
+             else:
+                 desfecho = 'sem_plantio'
+                 motivo = 'Pergunta validada, sem materializacao neste toque.'
+-        elif plantio == 'batida_criada' and ramo in RAMOS_COM_BATIDA:
++        elif plantio == 'batida_criada':
+             desfecho = 'batida_criada'
+             motivo = 'Pergunta validada e ponto gravado no espelho.'
+-        elif plantio == 'batida_reaproveitada' and ramo in RAMOS_COM_BATIDA:
++        elif plantio == 'batida_reaproveitada':
+             desfecho = 'batida_reaproveitada'
+             motivo = 'Pergunta validada. A batida ja estava no espelho.'
+         elif perg.tipo_resposta == 'escolha' or _e_aceite_de_folga(perg):
+             desfecho = 'resolvida_sem_batida'
+             motivo = 'Resposta aceita e pergunta encerrada, sem batida nova.'
+-        elif plantio:
+-            desfecho = 'ja_materializada'
+-            motivo = 'Pergunta validada e encerrada, sem prova de batida desta resposta no espelho.'
+         else:
+             desfecho = 'ja_materializada'
+             motivo = 'Pergunta validada. Ja havia carimbo de materializacao; nenhuma batida nova neste toque.'
+```
+
+## Prova
+
+- `python3 -m py_compile` passou nos dois arquivos. Bytecode temporário gerado fora da cópia e removido. [nao verificado]
+- `git diff --check` passou. [nao verificado]
+- Suíte, REDs e morte dos mutantes aguardam certificação pelo Code. [nao verificado] [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/validacao.py:1301, testemunha=app/chamados/juizes.py:1698 e :755, RED=app/chamados/tests/test_contract_leitores_vitalidade.py:368 e test_validar_diz_o_desfecho.py:573, quem-mais-le=toast inline (app/chamados/views_cobrar.py:240) e JSON do lote (app/chamados/services/validacao.py:1429), juizes novos=0, padrao=juiz unico.
 
 ## 20/12 18:55 · sessao e0693fb13ab3 · BO-ROTULO-FILA-DO-LAUDO-J1 · sonda · origem=Code
 
@@ -2899,603 +3090,4 @@ A repetição do episódio das 18:18 está **[nao verificado]**. O histórico `l
 
 **Desvio da dieta:** a busca inicial listou de uma vez as 144 linhas de `bin/tests/test_trava_teste.sh`, excedendo a janela solicitada.
 
-## 20/12 18:26 · sessao af3a6fba596f · - · - · origem=Ronald (tmux)
-
-- L-074 exige exclusividade do banco e veredito pelo rc do processo. A regra viva do O182 fixa o comando da suite, o encaminhamento à trava e o significado do rc 75. Ambas deixam a ordem de aquisição indefinida. `app/docs/LEIS.md:103`, `CLAUDE.md:142-149`, `.claude/skills/suite-e-pistas/SKILL.md:13-25`.
-- Candidata adicional relevante, PISTA-2-EM-USO-1611, estabelece que, na indisponibilidade da pista, a lateral entra na VM atrás da espinha. O roteamento posterior mudou os critérios de ingresso na VM, mas a revogação literal dessa precedência permanece [nao verificado]. `app/docs/CORTES.md:227`, `app/docs/CORTES.md:638`, `app/docs/PROMPTS.md:2977`, `.claude/skills/suite-e-pistas/SKILL.md:16-19`.
-- ORDEM-VIVA-1912-1012 determina precedência de vagas Codex, volta e pista para SELOS-LENTOS → B3 → ESMERIL e PISTA-PESO. A aplicação dessa precedência à aquisição interna de uma trava já solicitada permanece [nao verificado]. `app/docs/CORTES.md:830`.
-- A prioridade da principal sobre a raia BOs consta historicamente em `app/docs/PROMPTS.md:1101`; os limites dessa raia são referenciados em `.claude/skills/raias-e-pouso/SKILL.md:36-39`. ESMERIL-VOLTA-SOZINHA-V2 determinava exclusividade temporária durante a bateria de host da a11, já cumprida. `app/docs/CORTES.md:862`.
-- RUNNER-ORQUESTRADOR, ESTOQUE-PARADO e DIAL-CODEX-2 tratam de despacho/acordar sessão, retirada de ACORDA da ordem viva e redução de vagas Codex, respectivamente. Nenhum estabelece FIFO da trava. `app/docs/CORTES.md:762-766`, `app/docs/CORTES.md:795`, `app/docs/CORTES.md:798`.
-- A implementação deve respeitar RED primeiro, suite verde, verificação Codex, opus final, mutante e censo obrigatórios em concorrência, pouso próprio de instrumento e encaixe técnico pelo Code. `CLAUDE.md:171-175`, `app/docs/LEIS.md:133`, `CLAUDE.md:199-225`, `.claude/skills/paradas-e-avais/SKILL.md:41-46`.
-- Para detectar desistências, a posse de um token por `flock` com liberação automática na morte é um desenho plausível [nao verificado]. PID como sinal suficiente contraria a lição escrita no próprio script. `bin/trava_teste.sh:11-12`, `.claude/skills/crons-e-tabuleiro/SKILL.md:19`. A divergência do outro adquirente, `bin/handoff_sessao.sh:263-270`, impede atestar exclusividade absoluta da solução restrita aos dois arquivos.
-- ENTRADA-DE-OBRA incide sobre abertura de obra nova. `CLAUDE.md:233-238`.
-
-## 20/12 18:25 · sessao 44c5df3ece8d · MAPA-TRAVAS · leitura · origem=Code
-
-RESUMO: achado | proximo: executar a sonda f6b em producao | onde: app/pautas/services.py:382-398
-
-SONDA f6b:
-
-```python
-from collections import defaultdict
-from datetime import date, timedelta
-from functools import lru_cache
-import logging
-import re
-import signal
-
-from django.db import connection, transaction
-from django.utils import timezone
-
-
-def medir(hoje):
-    from pautas.models import Pauta, ContadorPauta
-    from pautas.services import _dia_da_ancora
-    from chamados.models import ChamadoColaborador, PerguntaDisputa
-    from chamados.juizes import dia_do_fato, _dia_de_turno_da_pergunta
-    from chamados.services.fecho_runtime import MARCADOR
-    from colaboradores.models import Colaborador, Empresa
-    from ponto.janelas import janela_atual
-    from folha.export import competencia_entregue
-    from pautas.management.commands.pauta_pago_x_devido_exportada import (
-        MARCA as MARCA_PAGO,
-    )
-    from ponto.services.autorizacao_he_periodo import MARCADOR_PAUTA as MARCA_HE
-
-    linhas = []
-    ontem = hoje - timedelta(days=1)
-
-    def emitir(rotulo, **numeros):
-        linhas.append(
-            'f6b ' + rotulo + ' ' +
-            ' '.join(f'{k}={int(v)}' for k, v in numeros.items())
-        )
-
-    # Universo REAL de pautas vivas.
-    # app/pautas/models.py:57-64
-    vivas = Pauta.objects.vivas().order_by()
-    pautas = {
-        p.pk: p for p in vivas.only(
-            'destinatario_departamento',
-            'destinatario_user_id',
-            'ancora_tipo',
-            'ancora_id',
-            'texto',
-        ).iterator(chunk_size=2000)
-    }
-
-    por_destino = defaultdict(set)
-    for p in pautas.values():
-        chave = (p.destinatario_departamento, p.destinatario_user_id)
-        por_destino[chave].add(p.pk)
-
-    # Fotografia integral dos valores lavrados.
-    # app/pautas/models.py:159-171
-    todos_cp = list(ContadorPauta.objects.order_by())
-
-    cp = {}
-    invalidos = []
-
-    for c in todos_cp:
-        if bool(c.departamento) == (c.user_id is not None):
-            invalidos.append(c)
-        else:
-            cp[(c.departamento, c.user_id)] = c
-
-    destinos_vivos = set(por_destino)
-    destinos = set(cp) | destinos_vivos
-
-    emitir(
-        'universo',
-        contadores=len(todos_cp),
-        contadores_chave_valida=len(cp),
-        contadores_chave_invalida=len(invalidos),
-        destinatarios_vivos=len(destinos_vivos),
-        destinatarios_uniao=len(destinos),
-        destinatarios_vivos_sem_contador=len(destinos_vivos - cp.keys()),
-        contadores_sem_pauta_viva=len(cp.keys() - destinos_vivos),
-        pautas_vivas=len(pautas),
-        invalidos_nao_lidas_gravadas=sum(c.nao_lidas for c in invalidos),
-        invalidos_atrasadas_gravadas=sum(c.atrasadas for c in invalidos),
-    )
-
-    # Predicado literal de lavrar sobre o queryset REAL.
-    # app/pautas/services.py:386-395
-    def vencidas(base, dia):
-        return base.filter(
-            prazo__isnull=False,
-            prazo__lt=dia,
-        ).count()
-
-    registros = {}
-    divergentes = set()
-    reais = set()
-    so_virada = set()
-    so_calendario_antigo = set()
-
-    for i, chave in enumerate(
-        sorted(destinos, key=lambda k: (k[0], k[1] or 0)), 1
-    ):
-        dep, uid = chave
-        c = cp.get(chave)
-
-        # Mesma selecao de destinatario de lavrar.
-        # app/pautas/services.py:382-395
-        base = (
-            vivas.filter(destinatario_departamento=dep)
-            if dep else vivas.filter(destinatario_user_id=uid)
-        )
-
-        n = base.filter(lido_em__isnull=True).count()
-        a = vencidas(base, hoje)
-        venceram_ontem = base.filter(prazo=ontem).count()
-
-        ng = c.nao_lidas if c is not None else 0
-        ag = c.atrasadas if c is not None else 0
-
-        dn = n - ng
-        da = a - ag
-
-        # Contrafactual exclusivamente temporal, no universo vivo atual.
-        # app/pautas/models.py:163
-        # app/pautas/services.py:389-395
-        # app/pautas/management/commands/lavrar_pautas.py:1-9
-        dia_lavra = (
-            timezone.localdate(c.lavrado_em)
-            if c is not None else hoje
-        )
-
-        lavra_antiga = c is not None and dia_lavra < hoje
-
-        a_data_lavra = (
-            vencidas(base, dia_lavra) if lavra_antiga else a
-        )
-
-        novas_vencidas = a - a_data_lavra
-        residuo = a_data_lavra - ag
-
-        explicavel = (
-            c is not None
-            and lavra_antiga
-            and da > 0
-            and residuo == 0
-        )
-
-        a_virada = explicavel and novas_vencidas == venceram_ontem
-        a_calendario_antigo = explicavel and not a_virada
-        a_real = da != 0 and not explicavel
-
-        bruto = c is None or dn != 0 or da != 0
-        real = c is None or dn != 0 or a_real
-
-        if bruto:
-            divergentes.add(chave)
-        if real:
-            reais.add(chave)
-        elif a_virada:
-            so_virada.add(chave)
-        elif a_calendario_antigo:
-            so_calendario_antigo.add(chave)
-
-        r = dict(
-            linha=i,
-            departamento=bool(dep),
-            tem_contador=c is not None,
-            vivas=len(por_destino[chave]),
-            nao_lidas_gravadas=ng,
-            nao_lidas_exatas=n,
-            diff_nao_lidas=dn,
-            atrasadas_gravadas=ag,
-            atrasadas_exatas=a,
-            diff_atrasadas=da,
-            prazo_ontem=venceram_ontem,
-            lavrado_antes_de_hoje=lavra_antiga,
-            atrasadas_na_data_lavra=a_data_lavra,
-            novas_vencidas_desde_lavra=novas_vencidas,
-            diff_atrasadas_na_data_lavra=residuo,
-            atrasadas_explicaveis_ultima_virada=a_virada,
-            atrasadas_explicaveis_calendario_antigo=a_calendario_antigo,
-            atrasadas_divergencia_real=a_real,
-            divergencia_bruta=bruto,
-            divergencia_real=real,
-        )
-        registros[chave] = r
-        emitir('destinatario_anonimo', **r)
-
-    valores = list(registros.values())
-    existentes = [r for r in valores if r['tem_contador']]
-
-    emitir(
-        'igualdade_exata',
-        contadores_comparados=len(existentes),
-        contadores_iguais=sum(
-            not r['divergencia_bruta'] for r in existentes
-        ),
-        contadores_diff_nao_lidas=sum(
-            r['diff_nao_lidas'] != 0 for r in existentes
-        ),
-        contadores_diff_atrasadas=sum(
-            r['diff_atrasadas'] != 0 for r in existentes
-        ),
-        contadores_diff_qualquer=sum(
-            r['divergencia_bruta'] for r in existentes
-        ),
-        destinatarios_divergentes_brutos=len(divergentes),
-        destinatarios_divergentes_reais=len(reais),
-        destinatarios_somente_virada=len(so_virada),
-        destinatarios_somente_calendario_antigo=len(so_calendario_antigo),
-        contadores_atrasadas_explicaveis_ultima_virada=sum(
-            r['atrasadas_explicaveis_ultima_virada'] for r in existentes
-        ),
-        contadores_atrasadas_explicaveis_calendario_antigo=sum(
-            r['atrasadas_explicaveis_calendario_antigo'] for r in existentes
-        ),
-        contadores_atrasadas_divergencia_real=sum(
-            r['atrasadas_divergencia_real'] for r in existentes
-        ),
-    )
-
-    # Excesso e falta separados, sem cancelamento entre destinatarios.
-    for campo in ('nao_lidas', 'atrasadas'):
-        diffs = [r['diff_' + campo] for r in valores]
-        emitir(
-            'unidades_' + campo,
-            gravadas=sum(r[campo + '_gravadas'] for r in valores),
-            exatas=sum(r[campo + '_exatas'] for r in valores),
-            faltantes=sum(max(d, 0) for d in diffs),
-            excedentes=sum(max(-d, 0) for d in diffs),
-        )
-
-    residuos = [
-        r['diff_atrasadas_na_data_lavra']
-        for r in existentes if r['diff_atrasadas'] != 0
-    ]
-    emitir(
-        'residuo_atrasadas_apos_calendario',
-        faltantes=sum(max(d, 0) for d in residuos),
-        excedentes=sum(max(-d, 0) for d in residuos),
-    )
-
-    # Identidade dos fatos pelas ancoras persistidas.
-    # app/pautas/models.py:27-41
-    # app/pautas/services.py:419-425
-    donos = defaultdict(set)
-    dias = defaultdict(set)
-    competencias = {}
-    chamado_por_pauta = {}
-    perguntas_por_pauta = {}
-    perguntas_declaradas = {}
-
-    # Identificadores explicitos dos escritores de pautas de competencia.
-    # app/chamados/services/fecho_runtime.py:43-84,116-125
-    molde_e4b = re.compile(
-        r'^' + re.escape(MARCADOR)
-        + r' Lote [0-9a-f]{16}\. Competencia [^;]+;'
-          r' chamado #(\d+)\. (\d+) pergunta\(s\):'
-          r' (.*?)\. Reabertura recusada:'
-    )
-
-    # app/chamados/services/competencia_trancada.py:139,241-260
-    molde_tranca = re.compile(
-        r'^\[TRANCA\] Competencia \d{2}/\d{4} trancada: '
-        r'(\d+) resposta\(s\).*? Perguntas: (.*)$'
-    )
-
-    # app/pautas/management/commands/pauta_pago_x_devido_exportada.py:37-54,169-171
-    molde_pago = re.compile(
-        r'^' + re.escape(MARCA_PAGO)
-        + r' col(\d+) (\d{4}-\d{2})(?: -- | > )'
-    )
-
-    # app/ponto/services/autorizacao_he_periodo.py:180-189
-    molde_he = re.compile(
-        r'^' + re.escape(MARCA_HE)
-        + r' col(\d+) \. competencia (\d{2})/(\d{4}) EXPORTADA \.'
-    )
-
-    teto = Pauta._meta.get_field('texto').max_length
-
-    for pk, p in pautas.items():
-        if p.ancora_tipo == 'dia':
-            cid, dia = _dia_da_ancora(p.ancora_id)
-            if cid is not None and dia is not None:
-                donos[pk].add(cid)
-                dias[pk].add((cid, dia))
-
-        elif p.ancora_tipo == 'colab' and p.ancora_id.isdecimal():
-            donos[pk].add(int(p.ancora_id))
-
-        elif p.ancora_tipo == 'chamado' and p.ancora_id.isdecimal():
-            chamado_por_pauta[pk] = int(p.ancora_id)
-
-        elif p.ancora_tipo == 'competencia':
-            try:
-                eid, aaaamm = p.ancora_id.split(':', 1)
-                d = date.fromisoformat(aaaamm + '-01')
-                competencias[pk] = (int(eid), d.month, d.year)
-            except ValueError:
-                continue
-
-            m = molde_e4b.match(p.texto)
-            if m:
-                chamado_por_pauta[pk] = int(m[1])
-                perguntas_declaradas[pk] = int(m[2])
-                perguntas_por_pauta[pk] = {
-                    int(x) for x in re.findall(r'#(\d+)', m[3])
-                }
-                continue
-
-            m = molde_tranca.match(p.texto)
-            if m:
-                lista = m[2]
-
-                # Evita aceitar como PK um numero cortado no teto.
-                # app/pautas/services.py:203-209
-                if len(p.texto) == teto:
-                    lista = re.sub(r'#\d+$', '', lista)
-
-                perguntas_declaradas[pk] = int(m[1])
-                perguntas_por_pauta[pk] = {
-                    int(x) for x in re.findall(r'#(\d+)', lista)
-                }
-                continue
-
-            m = molde_pago.match(p.texto)
-            if m and m[2] == aaaamm:
-                donos[pk].add(int(m[1]))
-                continue
-
-            m = molde_he.match(p.texto)
-            if m and f'{m[3]}-{m[2]}' == aaaamm:
-                donos[pk].add(int(m[1]))
-
-    chamados = (
-        ChamadoColaborador.objects.select_related('celula')
-        .only(
-            'colaborador_id', 'celula__data',
-            'contexto_json', 'modulo_origem',
-        )
-        .in_bulk(set(chamado_por_pauta.values()))
-    )
-
-    qids = set().union(*perguntas_por_pauta.values())
-    perguntas = (
-        PerguntaDisputa.objects.select_related('disputa')
-        .only('disputa__colaborador_id', 'conversa', 'data_evento')
-        .in_bulk(qids)
-    )
-
-    # Dia forte do chamado e dia de turno da pergunta pelos juizes reais.
-    # app/chamados/juizes.py:90-136,346-350
-    for pk, chid in chamado_por_pauta.items():
-        ch = chamados.get(chid)
-        if ch is None:
-            continue
-
-        cid = ch.colaborador_id
-        donos[pk].add(cid)
-
-        if pautas[pk].ancora_tipo == 'chamado':
-            d = dia_do_fato(ch, fortes=True)
-            if d is not None:
-                dias[pk].add((cid, d))
-
-    for pk, ids in perguntas_por_pauta.items():
-        for qid in ids & perguntas.keys():
-            q = perguntas[qid]
-            cid = q.disputa.colaborador_id
-            donos[pk].add(cid)
-
-            d = _dia_de_turno_da_pergunta(q)
-            if d is not None:
-                dias[pk].add((cid, d))
-
-    colabs = (
-        Colaborador.objects.select_related('empresa')
-        .only('empresa_id', 'empresa__dia_inicio_competencia')
-        .in_bulk(set().union(*donos.values()))
-    )
-
-    empresas = Empresa.objects.only('pk').in_bulk({
-        t[0] for t in competencias.values()
-    })
-
-    comp_identificada = defaultdict(set)
-    comp_entregue = defaultdict(set)
-    colabs_entregues = defaultdict(set)
-    dias_entregues = defaultdict(set)
-    dias_com_comp = defaultdict(set)
-
-    @lru_cache(None)
-    def entregue(e, m, a):
-        # Juiz unico da entrega vigente.
-        # app/folha/export.py:668-707
-        return competencia_entregue(e, m, a)
-
-    for pk, p in pautas.items():
-        donos[pk] &= colabs.keys()
-        dias[pk] = {
-            (cid, d) for cid, d in dias[pk]
-            if cid in colabs
-        }
-
-        if p.ancora_tipo == 'competencia':
-            t = competencias.get(pk)
-            if t is not None and t[0] in empresas:
-                comp_identificada[pk].add(t)
-                dias_com_comp[pk] |= dias[pk]
-
-                if entregue(*t):
-                    comp_entregue[pk].add(t)
-                    colabs_entregues[pk] |= donos[pk]
-                    dias_entregues[pk] |= dias[pk]
-
-            continue
-
-        for cid, d in dias[pk]:
-            emp = colabs[cid].empresa
-
-            # Competencia que contem o dia, pelo corte real da empresa.
-            # app/ponto/janelas.py:72-75
-            _, fim = janela_atual(d, emp)
-            t = (emp.pk, fim.month, fim.year)
-
-            comp_identificada[pk].add(t)
-            dias_com_comp[pk].add((cid, d))
-
-            if entregue(*t):
-                comp_entregue[pk].add(t)
-                colabs_entregues[pk].add(cid)
-                dias_entregues[pk].add((cid, d))
-
-    def uniao(mapa, ids):
-        return set().union(*(mapa[pk] for pk in ids))
-
-    def alcance(rotulo, ids, **extras):
-        cs = uniao(donos, ids)
-        ds = uniao(dias, ids)
-
-        emitir(
-            rotulo,
-            **extras,
-            pautas=len(ids),
-            colabs_distintos=len(cs),
-            dia_colab_distintos=len(ds),
-            pautas_competencia_identificada=sum(
-                bool(comp_identificada[pk]) for pk in ids
-            ),
-            pautas_competencia_entregue=sum(
-                bool(comp_entregue[pk]) for pk in ids
-            ),
-            colabs_competencia_entregue=len(
-                uniao(colabs_entregues, ids)
-            ),
-            dia_colab_competencia_entregue=len(
-                uniao(dias_entregues, ids)
-            ),
-            dia_colab_competencia_identificada=len(
-                uniao(dias_com_comp, ids)
-            ),
-            pautas_sem_colab_identificado=sum(
-                not donos[pk] for pk in ids
-            ),
-            pautas_sem_dia_colab_identificado=sum(
-                not dias[pk] for pk in ids
-            ),
-            referencias_perguntas_declaradas=sum(
-                perguntas_declaradas.get(pk, 0) for pk in ids
-            ),
-            referencias_perguntas_localizadas=sum(
-                len(perguntas_por_pauta.get(pk, set()) & perguntas.keys())
-                for pk in ids
-            ),
-        )
-
-    alcance('alcance_universo', set(pautas))
-
-    for chave in divergentes:
-        alcance(
-            'alcance_destinatario_anonimo',
-            por_destino[chave],
-            linha=registros[chave]['linha'],
-        )
-
-    alcance(
-        'alcance_divergencia_bruta',
-        uniao(por_destino, divergentes),
-    )
-    alcance(
-        'alcance_divergencia_real',
-        uniao(por_destino, reais),
-    )
-    alcance(
-        'alcance_somente_virada',
-        uniao(por_destino, so_virada),
-    )
-    alcance(
-        'alcance_somente_calendario_antigo',
-        uniao(por_destino, so_calendario_antigo),
-    )
-
-    # Contadores malformados podem apontar simultaneamente para dois
-    # destinatarios. Mede o alcance identificavel dessas chaves.
-    candidatos_invalidos = set()
-    for c in invalidos:
-        if c.departamento:
-            candidatos_invalidos.add((c.departamento, None))
-        if c.user_id is not None:
-            candidatos_invalidos.add(('', c.user_id))
-
-    alcance(
-        'alcance_chaves_invalidas',
-        uniao(por_destino, candidatos_invalidos),
-    )
-
-    return linhas
-
-
-def limite(*args):
-    raise TimeoutError()
-
-
-nivel = logging.root.manager.disable
-antigo = signal.signal(signal.SIGALRM, limite)
-logging.disable(logging.CRITICAL)
-signal.alarm(235)
-
-try:
-    with transaction.atomic():
-        try:
-            with connection.cursor() as cursor:
-                cursor.execute(
-                    'SET TRANSACTION ISOLATION LEVEL '
-                    'REPEATABLE READ, READ ONLY'
-                )
-                cursor.execute("SET LOCAL statement_timeout = '30s'")
-                cursor.execute('SELECT statement_timestamp()')
-                instante = cursor.fetchone()[0]
-
-            linhas = medir(timezone.localdate(instante))
-        finally:
-            transaction.set_rollback(True)
-
-    for linha in linhas:
-        print(linha)
-
-    print('f6b sonda completa = 1/1')
-
-except Exception:
-    print('f6b sonda completa = 0/1')
-
-finally:
-    signal.alarm(0)
-    signal.signal(signal.SIGALRM, antigo)
-    logging.disable(nivel)
-```
-
-## 1. O que cada número responde
-
-| Saída | Pergunta respondida | Fonte |
-|---|---|---|
-| `universo` | Quantos contadores existem, quantos destinatários têm pautas vivas e quantos estão sem contador? | `app/pautas/models.py:57-64,143-171` |
-| `destinatario_anonimo` | Quais são os valores gravados, os COUNTs exatos e as diferenças de cada destinatário? | `app/pautas/services.py:382-398` |
-| `igualdade_exata` | Quantos contadores coincidem integralmente com seus universos reais? | `app/pautas/services.py:386-395` |
-| `unidades_nao_lidas` e `unidades_atrasadas` | Quantas unidades faltam ou sobram, inclusive quando diferenças entre destinatários se compensariam na soma? | `app/pautas/services.py:394-395` |
-| `residuo_atrasadas_apos_calendario` | Quanto da diferença permanece após considerar a data da última lavra? | `app/pautas/models.py:163`, `app/pautas/services.py:389-395` |
-| `alcance_divergencia_bruta` | Quantas pautas, colaboradores distintos e dia-colab pertencem aos destinatários com alguma divergência? | `app/pautas/models.py:27-41,57-64` |
-| `alcance_divergencia_real` | Qual é o alcance identificado das divergências que exigem a decisão da conferência? | `CLAUDE.md:233-238` |
-| `competencia_entregue` | Qual parcela desse alcance está associada a competência com TXT vigente? | `app/folha/export.py:668-707` |
-
-A sonda chama o queryset real `Pauta.objects.vivas()` e aplica os filtros literais de leitura de `lavrar`. A função `lavrar` contém operações de escrita, enquanto os dois COUNTs estão disponíveis diretamente pelo queryset. `app/pautas/models.py:57-64`, `app/pautas/services.py:382-398`.
-
-## 2. Separação da virada do dia
-
-- **Última virada:** contador lavrado antes de hoje, déficit de atrasadas exatamente explicado pelas pautas atualmente vivas com prazo igual a ontem.
-- **Calendário antigo:** déficit integralmente explicável pelos vencimentos acumulados desde uma lavra anterior.
-- **Divergência real:** diferença de não lidas, ausência de contador ou diferença de atrasadas incompatível com a passagem da data no universo vivo atual.
-
-A fundamentação está no campo `lavrado_em`, no predicado de vencimento e na finalidade declarada do cron. `app/pautas/models.py:163`, `app/pautas/services.py:389-395`, `app/pautas/management/commands/lavrar_pautas.py:1-9`
-
-[truncado em 20000 de 21653 caracteres]
-
-_5878 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5880 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
