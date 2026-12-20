@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 19:26** · publicado em **20/12/2026 19:25** (UTC-3)
+> Ultima resposta processada: **20/12/2026 19:26** · publicado em **20/12/2026 19:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 19:26 · sessao f31483e88d86 · REABRIR-QUESTIONARIO-DESTRUTIVO · leitura · origem=Code
+
+RESUMO: achado | proximo: encerrar pela cobranca existente, sem rq9 | onde: app/templates/chamados/partials/modal_fio.html:389
+
+## 1. Mesma classe? SIM.
+
+- **RQ7:** “Um worker antigo pode carregar `acoes_disputa` por POST nativo [...] e carregar posteriormente o módulo novo de tags.” A incompatibilidade manifestava-se por símbolo ausente no módulo residente. Anexo `x_1_verif_rq7.md`, `app/chamados/templatetags/chamados_tags.py:265`.
+- **RQ8:** “A view nova pode, portanto, encontrar o serviço antigo já carregado.” A incompatibilidade manifesta-se pelo comportamento antigo de `recobrar_questionario`. Anexo `x_2_verif_rq8.md`, `app/chamados/models.py:5594-5600`, `app/chamados/views.py:1483-1484`.
+
+A classe comum é **incompatibilidade de contratos entre código recém-carregado e módulos de versão anterior residentes no mesmo processo**. A diferença entre símbolo ausente e comportamento divergente é uma manifestação dessa classe. `bin/deploy.sh:4-14`.
+
+O segundo bloqueio do rq7, relativo à prova RED do relógio, pertence a outra classe e foi dado como fechado pelo rq8. Anexo `x_2_verif_rq8.md`, `app/chamados/tests/test_recobrar_questionario.py:96-105`.
+
+## 2. Censo da classe
+
+A cópia carece de metadados Git. O diff exato contra a base de produção e sua exaustividade permanecem [nao verificado]. O censo dos contratos identificáveis no código entregue é o seguinte.
+
+| Chamador novo | Módulo potencialmente antigo | Contrato em risco |
+|---|---|---|
+| Modal e detalhe | `chamados_tags` | Contagem e anúncio da cobrança. `app/templates/chamados/partials/modal_fio.html:405-412`, `app/templates/chamados/detalhe_local.html:324-332` |
+| `chamados_tags` | `acoes_disputa` | Import dos seletores, corrigido pela extração do rq8. `app/chamados/templatetags/chamados_tags.py:12,259,268` |
+| `views` | `acoes_disputa` | Conjunto autorizado de respostas corrigíveis. `app/chamados/views.py:1467-1479` |
+| `views` | `disputa_emissao` | Vitalidade das pendentes cobradas. `app/chamados/views.py:1483-1484` |
+| `views` | `juizes` e `models` | Escritor da reabertura e contagem residual pela composta. `app/chamados/views.py:1466,1493-1496` |
+| `acoes_disputa` | `reabrir_questionario` | Precedência da cobrança sobre a retirada. `app/chamados/services/acoes_disputa.py:118` |
+| `disputa_emissao` | `reabrir_questionario` | Seleção das pendentes vivas. `app/chamados/services/disputa_emissao.py:2008` |
+| `reabrir_questionario` | `juizes` e `models` | Resposta vigente, vitalidade e conjunto corrigível. `app/chamados/services/reabrir_questionario.py:14-36` |
+| Porta do colaborador | `juizes` e `disputa_emissao` | Seleção e retirada efetiva das respostas. `app/chamados/models.py:2770-2813` |
+
+Os consumidores HTML e API da porta do colaborador também integram o alcance da mudança de seleção. `app/chamados/views.py:1375`, `app/api/views.py:2649`.
+
+### Como o deploy realmente funciona [nao verificado]
+
+**O HUP substitui processos inteiros.** O master permanece, cada worker termina a requisição em voo e um worker novo importa o código do disco. O script verifica a saída dos PIDs antigos antes da prova de rota. `bin/deploy.sh:298-310,330-350`.
+
+Existe, contudo, uma janela de exposição durante a publicação dos arquivos no bind-mount. Um processo anterior pode importar pela primeira vez um módulo cujo arquivo já mudou. O próprio deploy documenta ocorrência histórica dessa classe no BUG 110. `bin/deploy.sh:4-14`.
+
+O rq8 tem fundamento técnico nessa janela. Os modelos importam `disputa_emissao` durante sua carga, enquanto a view é importada pelo URLconf. `app/chamados/models.py:5594-5600`, `app/chamados/urls.py:2,21`, `app/config/urls.py:28`.
+
+**O contraexemplo específico do rq8 ocorreu em produção? [nao verificado].**
+
+O teste da porta real cobre a recusa quando existe somente pergunta morta. A reprodução dessa mesma porta com o serviço antigo residente permanece [nao verificado]. `app/chamados/tests/test_reabrir_pendente_pelo_juiz.py:78-83`.
+
+Portanto, o HUP sozinho é insuficiente para demonstrar a impossibilidade do contraexemplo. A prova exigida pela LEI-AKITA 6 permanece pendente, e a dúvida bloqueia o pouso. `CLAUDE.md:162-167`. [nao verificado]
+
+## 3. ENTRADA-COM-APETITE-V2
+
+Os cortes `ENTRADA-COM-APETITE-V2-2012-1905` e `ENTRADA-E-LACO-POR-CLASSE-1912-1600` não foram localizados na cópia. Seus textos literais estão [nao verificado]. Aplico as perguntas fornecidas e a lei de entrada disponível em `CLAUDE.md:233-237`.
+
+### (1) JÁ FAZ OU É PRODUÇÃO?
+
+**O sistema já oferece a operação pretendida.** O histórico das respostas retiradas é preservado pelo escritor de reabertura, e existe uma operação própria de cobrança com trilha. `app/chamados/services/disputa_emissao.py:1834-1892`, `app/chamados/views_cobrar.py:24-59`.
+
+O dado raspado informa 311 disputas mistas, zero divergências booleanas ato × coluna e 45 perguntas validadas sem materialização, em 18 colaboradores. Anexos rq7 e rq8, referência `mede.py:14-28`. Incidência de reabertura destrutiva, dano financeiro e minutos afetados por competência [nao verificado].
+
+### (3) CABE EM SAÍDA QUE JÁ EXISTE?
+
+**SIM.**
+
+O modal já oferece **“Cobrar resposta (não apaga nada)”**, precisamente para a disputa que aguarda resposta. O comentário do próprio template registra a finalidade dessa operação e o caso histórico que motivou sua inclusão. `app/templates/chamados/partials/modal_fio.html:376-390`.
+
+A porta envia o push, aplica o limite diário e registra a ocorrência com o autor. `app/chamados/views_cobrar.py:24-59`.
+
+Essa saída atende à necessidade operacional de cobrar preservando respostas. A equivalência integral com a recobrança do rq8 é limitada, pois esta também renova o SLA e seleciona pendentes vivas no servidor. `app/chamados/services/disputa_emissao.py:2008-2036`.
+
+### (5) Teto de fatias
+
+O teto numérico estabelecido pelo novo corte está [nao verificado].
+
+Minha decisão para esta obra é **zero fatias adicionais**. A saída operacional existente satisfaz o objetivo registrado no BACKLOG, permitindo encerrar a tentativa de construção após rq8. `app/docs/BACKLOG.md:3331`, `CLAUDE.md:233-237`.
+
+## 4. Decisão pela lei viva
+
+**DECIDIDO PELA LEI — ENTRADA-DE-OBRA e MENOS-E-MAIS: encerrar pela saída existente | contestável.** `CLAUDE.md:176-180,233-237`.
+
+A orientação ao DP deve indicar o botão de cobrança existente quando houver resposta pendente. A reabertura permanece destinada à correção das respostas. `app/templates/chamados/partials/modal_fio.html:376-413`.
+
+A obra pode terminar por essa saída operacional, evitando publicar a cópia rq8 com a incompatibilidade ainda em dúvida. `CLAUDE.md:162-170,233-237`.
+
+O universo de 18 colaboradores supera o limiar de dez da lei de entrada anterior. A decisão se sustenta na existência da saída simples, enquanto o impacto efetivamente atribuível ao defeito permanece [nao verificado]. `app/docs/CORTES.md:736`, `CLAUDE.md:233-237`.
+
+**Limites da leitura:** a presença dos dois cortes recentes, o diff integral, o hash efetivamente instalado em produção e a incidência específica do rq8 permanecem [nao verificado]. Foram feitas 20 chamadas de terminal, algumas agrupando comandos. A contagem individual dos comandos agrupados ultrapassa o teto solicitado.
 
 ## 20/12 19:26 · sessao 86b518700297 · ENTRADA-DE-OBRA-1112-1620 · construtor · origem=Code
 
@@ -1631,12 +1714,4 @@ Destino proposto por analogia `logs/INTERVALO-PRE-ASSINALADO-CONTRATO/lista_dp.m
 
 **Veredito:** o V2 sustenta o encerramento imediato. Os resultados nominais, financeiros e as travas específicas sem fonte disponível conservam a marca [nao verificado].
 
-## 20/12 19:04 · sessao 37fc46f0130a · - · - · origem=Ronald (tmux)
-
-- V3 corrige o conflito de FIFO puro com a precedência. A referência precisa mudar para `app/docs/CORTES.md:830`, pois `:821` pertence à ordem substituída de 10:05. A ordem vigente está em `:826-835` e seu marcador em `app/docs/BACKLOG.md:8-9`.
-- PISTA-2-EM-USO item 2 confere em `app/docs/CORTES.md:638`. Os dois `flock` conferem em `bin/trava_teste.sh:36` e `bin/handoff_sessao.sh:270`.
-- Sem lista nova, a fonte mínima é o ID vigente pelo juiz `bin/hook_stop_fila1.py:247-287`, seguido da extração da cláusula PRECEDENCIA em `app/docs/CORTES.json:2971` e da classificação escrita em `:1823`. A raia INSTRUMENTO contém obras adicionais e não equivale à classe prioritária. `app/docs/BACKLOG.md:9,2024`.
-- `CODEX_OBRA` identifica a obra no wrapper (`bin/codex_pergunta.sh:145-146`), enquanto a trava conhece somente o rótulo `ESTEIRA_QUEM` (`bin/trava_teste.sh:23`). A suite valida o motivo, mas chama a trava com rótulo genérico (`bin/suite.sh:255,887-889`). A classificação inequívoca de todos os pedidos, dentro do escopo de dois arquivos, permanece [nao verificado].
-- O FIFO intraclasse deve respeitar a condição de passo andável e as dependências da cadeia. A lei de roteamento da pista continua vigente. `app/docs/CORTES.md:830,834,870-871`.
-
-_5904 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5905 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
