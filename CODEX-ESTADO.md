@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:57** · publicado em **20/12/2026 18:57** (UTC-3)
+> Ultima resposta processada: **20/12/2026 19:02** · publicado em **20/12/2026 19:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 19:02 · sessao 41fbe6a113c5 · - · - · origem=Ronald (tmux)
+
+- DIA jan4, NOTURNO, TOLERANCIA e marco esperado da VINCULO têm a dependência da INTERVALO documentada. A remoção dessa trava confere. A DIA ainda deve concluir a sonda, rebase e registro da catraca. `x_4_proximo_dia.md:1-7`, `BACKLOG.md:1850,1929,2143`, `RELATO.md:1733-1734,1838,10930,11077`.
+- FURO4 continua esperando ABONO. APOSENTA-ORACULO continua esperando TOLERANCIA. `RELATO.md:1662`, `BACKLOG.md:2925`.
+- EC141 e a fatia de fechamento da DIA compartilham `fechamento.py` com COMPETENCIA-PAGA-UM-JUIZ. A trava específica pelas candidatas atuais permanece [nao verificado]. `RELATO.md:10754,3419`, `CORTES.md:842-844`.
+- A EC141 conserva condições próprias de motor/exportação e a pergunta de lei registrada. A trava anterior da B3 caiu com o pouso de 19/12. `BACKLOG.md:2025`, `RELATO.md:395,1711,1715`. [nao verificado]
+
+Os PROXIMO das demais obras estão ausentes dos anexos e da cópia examinada. A exclusividade das travas atuais permanece [nao verificado].
 
 ## 20/12 18:57 · sessao b10b6c3aa3d4 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
@@ -2972,122 +2981,4 @@ A atribuição dessas diferenças à publicação mista está [nao verificado].
 
 **Decisão do LAÇO: vermelho.** Os 13 colabs expostos já ultrapassam o limiar de dez, mas a quantidade de afetados permanece [nao verificado]. A execução parcial e a ausência de comparação do dinheiro exportado impedem autorizar a saída simples. `CLAUDE.md:233-238`, `app/docs/CORTES.md:717`.
 
-## 20/12 18:27 · sessao 555bb33e8075 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: diverge | proximo: voltar ao chat antes de registrar | onde: bin/handoff_sessao.sh:263-270
-
-## 1. Fatos
-
-- **Confere.** A trava usa `flock -w "$ESPERA" 9`, sem mecanismo explícito de ordenação por chegada. O código não garante FIFO. `bin/trava_teste.sh:35-42`.
-- **Diverge.** `bin/handoff_sessao.sh` também tenta adquirir `/tmp/juliani_db_test.lock` mediante `flock -n "$_arq" true`. É uma sondagem breve de disponibilidade, sem execução de suite, mas adquire a mesma trava. `bin/handoff_sessao.sh:263-270`.
-
-**O `ps` fornecido** mostra cinco processos `flock -w 43200 7` com idades de 03:18:21, 02:39:33, 02:33:46, 01:24:08 e 00:16:42. `anexo x_2_flock_vivos.txt:1-7`.
-
-Há três limitações da prova:
-
-- A cópia usa FD **9**, enquanto esses cinco processos usam FD **7**. `bin/trava_teste.sh:35-36`.
-- O `ps` não identifica o arquivo aberto pelo FD 7, os chamadores, nem o instante de aquisição da trava. [nao verificado]
-- As ultrapassagens atribuídas à volta_pr7 e à sonda_45b constam do aval, mas o `ps` isolado não as comprova. [nao verificado]
-
-## 2. Dona pela ORDEM VIVA
-
-**ESMERIL-DA-FABRICA.**
-
-| Evidência | Conferência |
-|---|---|
-| `app/docs/BACKLOG.md:9` | ESMERIL-DA-FABRICA integra a raia INSTRUMENTO vigente. |
-| `app/docs/BACKLOG.md:973` | TRAVA-MENOS-FILA trata da redução e medição da espera. |
-| `app/docs/BACKLOG.md:3425` | TRAVA-SEM-DUPLICATA declara complemento de instrumento de `bin/trava_teste.sh`, com destino runner (ESMERIL). |
-| `app/docs/BACKLOG.md:3428` | TRAVA-HIST-E-ESTADO tem o mesmo destino. |
-| `app/docs/BACKLOG.md:1637` | O182 curada em 04/10, pela porta única da suite. |
-| `app/docs/BACKLOG.md:2985` | ESMERIL-DA-FABRICA contém o programa de evolução do runner e seus contratos. |
-
-O enquadramento como fatia da ESMERIL-DA-FABRICA confere. O encaixe técnico compete ao Code pela PARADA 5. `CLAUDE.md:207-211`, `app/docs/CORTES.md:756`.
-
-## 3. Sobreposição com volta_a16c
-
-**[nao verificado].** A cópia fornecida não contém `logs/ESMERIL-DA-FABRICA/` nem metadados Git para conferir:
-
-- `volta_a16c/sha`;
-- `volta_a16c/lanca.sh`;
-- os arquivos alterados pelo commit testado; [nao verificado]
-- o contrato integral dos itens 1 a 7.
-
-O BACKLOG registra os contratos das etapas 3, 4 e 5, e o RELATO registra a dependência dos sete itens em relação à a13. Esses registros não demonstram o conjunto de arquivos da a16c. `app/docs/BACKLOG.md:2985`, `app/docs/RELATO.md:1891`, `app/docs/RELATO.md:1902`.
-
-O encaixe sobre a a16c permanece [nao verificado].
-
-## 4. CLAUDE.md, leis vivas e desenho
-
-### Os “não respondem”
-
-| Candidata | Conferência |
-|---|---|
-| O182 | Confere. Define a porta única e a exclusão mútua. `app/docs/BACKLOG.md:1637` |
-| ESMERIL-3B, V2 e V3 | Confere quanto às substituições registradas. `app/docs/PROMPTS.md:3925-3934` |
-| RUNNER-ORQUESTRADOR | Disciplina despacho dos passos e acionamento da sessão. `app/docs/CORTES.md:762-766` |
-| DIAL-CODEX-2 | Disciplina vagas Codex. `app/docs/CORTES.md:798` |
-| ESTOQUE-PARADO | Destina os saldos à etapa 3 da ESMERIL. `app/docs/CORTES.md:795` |
-| ACORDA-FATIA2 | Encerrada em direção ao orquestrador. `app/docs/BACKLOG.md:2409` |
-
-A ressalva é que o contrato anterior menciona uma fatia denominada “vez, falha e morte”. Seu conteúdo integral permanece [nao verificado]. `app/docs/RELATO.md:7268`.
-
-### Existe lei escrita sobre a ordem da vez?
-
-**Não encontrei uma regra FIFO geral para a aquisição da trava da VM.** Existem, contudo, precedências que precisam ser consideradas:
-
-- **L-074** exige um run por vez e preservação do rc do processo. `app/docs/LEIS.md:103`.
-- **PISTA-2-EM-USO-1611** determina que, quando a pista não responde, a lateral entra na VM atrás da espinha. As regras posteriores alteraram o roteamento, mas a revogação expressa dessa precedência permanece [nao verificado]. `app/docs/CORTES.md:638`, `app/docs/PROMPTS.md:2977`, `.claude/skills/suite-e-pistas/SKILL.md:16-19`.
-- **ORDEM-VIVA-1912-1012** define precedência de vagas de Codex, volta e pista. Sua aplicação à aquisição de uma trava já solicitada permanece [nao verificado]. `app/docs/CORTES.md:830`.
-- **ESMERIL-VOLTA-SOZINHA-V2** estabelece exclusividade temporária da VM durante a bateria de selos de host, seguida de retomada da fila. `app/docs/CORTES.md:862`.
-
-A compatibilidade do FIFO com essas precedências merece conferência no encaixe da fatia. `CLAUDE.md:199-225`.
-
-### PROIBIDO e PRONTO
-
-**A implementação é plausível nos dois arquivos**, condicionada à conferência da a16c e à resolução da divergência sobre o handoff. O dispositivo e o selo isolado já existem. `bin/trava_teste.sh:21-42`, `bin/tests/test_trava_teste.sh:86-136`.
-
-Desenho mínimo proposto, ainda [nao verificado]:
-
-1. Registrar cada pedido com senha crescente, sob um `flock` curto do estado interno da própria fila. A chegada fica definida pelo instante desse registro.
-2. Permitir somente ao primeiro da fila tentar adquirir o lock global existente.
-3. Associar a cada pedido uma prova de posse por arquivo, liberada pelo kernel quando o esperante morre. PID vivo, sozinho, contraria a regra escrita. `bin/trava_teste.sh:11-12`.
-4. Preservar o prazo de `--espera`, o default de 3600 segundos, o rc 75 e o rc do comando executado. `bin/trava_teste.sh:18-42`.
-5. Preservar o FD da trava herdado pelos filhos, pois `suite.sh --na-vez` depende dessa posse. `bin/suite.sh:104-109`.
-6. Manter o formato atual de `.quem` e acrescentar a fila à resposta de `--quem`. `bin/trava_teste.sh:28,37,40-41`.
-
-O selo atual comprova serialização entre A e B e timeout com rc 75. Ainda faltam os REDs de três esperantes com ordem conhecida, morte na espera e exibição da fila. `bin/tests/test_trava_teste.sh:116-136`.
-
-O pouso próprio de instrumento e o rito de concorrência continuam exigíveis, incluindo revisão, mutante e censo. `app/docs/LEIS.md:133`, `CLAUDE.md:171-175`.
-
-### Censo de leitores
-
-**Chamadores efetivos da trava:**
-
-- `bin/suite.sh:888`
-- `bin/pre-push.sh:142`
-- `bin/regua.sh:165`
-- `bin/regua_relogio.sh:51`
-- `bin/vigia_arvore.sh:83,131`
-- `bin/molde_fatia/rodar.sh:40`
-
-**Outros consumidores do contrato:**
-
-- `bin/handoff_sessao.sh:263-270` sonda diretamente o lock.
-- `bin/tests/test_trava_teste.sh:102-114` copia e reaponta o script para isolamento.
-- `bin/tests/test_suite_sh.sh:71-72` cobra a passagem pela trava.
-- `bin/tests/test_handoff_sessao.sh:202` cobra a presença do lock no handoff.
-
-**Arquivo `.quem`:** as leituras diretas encontradas estão no próprio script, em `bin/trava_teste.sh:28,37`. A interface de consulta para a sessão consta em `CLAUDE.md:144-149`. Leitores externos adicionais em produção [nao verificado].
-
-## 5. ENTRADA-DE-OBRA e reincidência
-
-ENTRADA-DE-OBRA não se aplica, pois a fatia pertence à obra existente. `CLAUDE.md:233-238`, `app/docs/BACKLOG.md:3425,3428`.
-
-A repetição do episódio das 18:18 está **[nao verificado]**. O histórico `logs/trava_teste.hist` está indisponível nesta cópia. Existe contrato anterior para registrar pedido, início, fim, chamador, obra e rc. `app/docs/RELATO-ARQUIVO.md:48147`. Há também registro anterior da ausência desse histórico no main. `app/docs/RELATO-ARQUIVO.md:55046`.
-
-**Conclusão:** dona identificada, desenho plausível, divergência comprovada na exclusividade de aquisição da trava, sobreposição e reincidência sem comprovação. O aval deve voltar ao chat antes do registro. `app/docs/BACKLOG.md:3425`, `bin/handoff_sessao.sh:263-270`, `anexo x_1_aval.txt:6`.
-
-**Desvio da dieta:** a busca inicial listou de uma vez as 144 linhas de `bin/tests/test_trava_teste.sh`, excedendo a janela solicitada.
-
-_5880 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5881 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
