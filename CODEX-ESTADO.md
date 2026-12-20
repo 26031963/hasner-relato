@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 12:22** · publicado em **20/12/2026 12:22** (UTC-3)
+> Ultima resposta processada: **20/12/2026 12:23** · publicado em **20/12/2026 12:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 12:23 · sessao aba5af269c7c · - · - · origem=Ronald (tmux)
+
+**BLOQUEIA 2 confirmado.** O comando conserva a instância do colaborador anterior à transferência. A troca K6→K10 amplia o universo em que a falha pode ocorrer, mas a sequência de leitura e escrita já existia na k3, conforme o hunk de `x_3_mudou.patch` relativo a `marcar_abandono_provisorio.py:99`.
+
+- O comando lê C(A) e guarda a instância na lista de abandonos. Trava A, calcula a competência utilizando C(A) e passa a mesma instância à porta da ausência. `app/ponto/management/commands/marcar_abandono_provisorio.py:42`, `:72`, `:77`, `:99`, `:105`.
+- O cadastro pode confirmar a transferência para B antes ou depois da aquisição da trava A, desde que C ainda esteja livre. Tanto a edição direta quanto a transferência de posto usam `salvar_inteiro`, que trava C e confere a situação antes do save. `app/colaboradores/views.py:1432`, `:1461`, `:1516`, `:1517`, `app/colaboradores/services/colaborador.py:72`, `:90`, `:152`, `app/chamados/models.py:3304`.
+- A porta da ausência toma as travas pelos identificadores antigos e cria a falta vinculada ao PK do colaborador, agora em B. Não reconfirma sua empresa. `app/ponto/services/ausencia.py:84`, `:480`, `:674`, `:706`.
+- A falta nasce aguardando decisão. O desconto monetário imediato é [nao verificado]. O bloqueio caracteriza bug provado no caminho da fatia mediante produtor real de cadastro. `app/ponto/management/commands/marcar_abandono_provisorio.py:111`, `app/ponto/services/ausencia.py:173`.
+
+**Cura.** Após adquirir todas as empresas candidatas, tomar todos os colaboradores por PK crescente, usar `donos_relidos_sob_a_trava`, exigir precedência da empresa efetiva e reiniciar o ato inteiro se alguma empresa tiver mudado para outra ainda não travada. `app/chamados/models.py:3277`, `:3304`, `app/chamados/services/trava_do_colaborador.py:103`, `:138`, `app/folha/export.py:650`.
+
+O contexto existente `_colaborador_do_evento_travado` já toma Empresa→Colaborador e devolve C com E relida, repetindo em caso de transferência. É precedente para atos unitários. Seu `continue` dentro do atomic pode conservar travas quando aninhado num atomic externo, portanto precisa de adequação para ser reutilizado pelo abandono em lote. `app/ponto/services/fechamento.py:2322`, `:2334`, `:2342`.
+
+**RED proposto.** A e B com corte 21, A aberta, B marcada em outubro. Usar a fixture T5 com entrada em 20/10 às 00:50, turno de 19/10 e relógio em 23/10 às 00:50. Intercalar a transferência por `salvar_inteiro` em outra conexão após a materialização da lista de abandonos e antes de C ser travado. Executar o comando real com `--apply`. Hoje nascem faltas de 20–22/10. O resultado esperado após a cura é 21–22/10, preservado o veto do dia adicional 20/10. O teste deve usar `TransactionTestCase`, pois a fixture atual antecipa travas em `setUpTestData`. Execução [nao verificado]. `app/folha/tests/test_consumidores_competencia_paga.py:347`, `:362`, `:367`.
+
+**Sítios adicionais dos próximos consumidores.**
+
+- Encerramento humano do chamado consulta as vivas antes da trava C da escrita. O encerramento automático `reconciliar` relê as ancoradas após C, porém não serializa pagamento/corte por E. `app/chamados/models.py:142`, `:198`, `:231`, `:325`, `:397`, `:416`, `:695`, `:727`, `:798`.
+- Re-chaveamento no reuso consulta o veto antes de travar C. A porta de escrita relê a pergunta, mas não repete o veto de competência. `app/chamados/services/fio.py:1403`, `:1343`, `:1345`.
+- A cerca e as retenções consultam o PK da empresa no primeiro acesso ao memo. `app/chamados/services/fio.py:1702`, `:1731`, `:1821`. Não há prova universal de que todos os chamadores seguram E [nao verificado].
+- A conferência do estoque de decisões já relê pergunta, C e E sob C e exige E anterior. `app/chamados/models.py:5425`, `:5435`, `:5450`.
+- Regeneração de célula calcula janelas protegidas antes da trava E/C e usa-as depois. Edição e reversão consultam a guarda antes da escrita, sem reconferência de cadastro. `app/ponto/portas/celula.py:257`, `:283`, `:316`, `:342`, `:716`, `:735`, `:1354`, `:1374`.
+- O enumerador de competências da célula carrega empresa e corte, e hoje enumera apenas TXT e holerite. A migração precisa alcançar a marca externa nessa enumeração, preservando a composição K9. `app/ponto/management/commands/gerar_celulas.py:163`, `:170`, `:178`, `:185`, `app/folha/export.py:709`, `:730`.
+- O fechamento carrega C e E, calcula o intervalo antes da trava e, na guarda financeira, compara apenas `empresa_id` relido. Mudança do corte na mesma empresa permanece possível antes da trava. `app/ponto/services/fechamento.py:771`, `:782`, `:859`, `:1127`, `:1133`.
+- O exportador POST carrega empresa antes de travá-la e entrega essa instância à classificação e montagem. O regerador já relê corretamente a Empresa após adquirir E. `app/folha/views.py:145`, `:157`, `:209`, `:260`, `app/folha/management/commands/regerar_txt_dominio.py:67`, `:68`.
+- A pauta pago versus devido fotografa C e a âncora antes de adquirir C. Depois confere o hash gravado, sem reconfirmar o cadastro. Sua inclusão formal no lote seguinte [nao verificado]. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:102`, `:137`, `:166`, `:202`, `:208`.
+
+Nenhuma escrita ou execução de banco realizada.
+
+## 20/12 12:23 · sessao 926e03024dce · - · - · origem=Ronald (tmux)
+
+**BLOQUEIA 3 confirmado.** A pauta lê `Empresa` antes da trava, trava somente pelo PK e calcula a janela com a instância anterior. Uma alteração confirmada de corte 21 para 15 desloca 18/10 de outubro para novembro, mas a pauta continua consultando outubro e pode registrar esse dia indevidamente. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101`, `:104`, `:117`, `:149`; `app/ponto/janelas.py:22`, `:36`, `:48`; `app/escala/services/cadastro_realidade.py:538`.
+
+- O POST de cadastro grava pela porta `atualizar_empresa`, que executa `save()` integral. O admin também permite editar o corte. Ambos disputam fisicamente a mesma linha que `travar_entrega` seleciona com `FOR NO KEY UPDATE`, apesar de dispensarem a chamada explícita à porta. Portanto, reler a Empresa depois da trava fecha essa janela. `app/colaboradores/views.py:540`, `:575`; `app/colaboradores/services/estrutura.py:18`; `app/colaboradores/admin.py:7`; `app/folha/export.py:599`.
+- O gesto básico já existia na k3, pelo lado removido do patch x_3. A m4 amplia seu alcance às competências marcadas externamente. O defeito bloqueia por bug provado no caminho da fatia e mistura silenciosa da competência da pauta. Alteração monetária ou do TXT decorrente dessa pauta [nao verificado]. `CLAUDE.md:162`; `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:105`, `:117`, `:149`.
+- Cura mínima: obter a Empresa atual depois da aquisição da trava existente e entregar essa instância aos leitores da janela. A própria `travar_entrega` pode devolver a instância do `select_for_update`, mantendo seu registro e a mesma ordem. `app/folha/export.py:612`; `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104`.
+- RED em `TransactionTestCase`, com beco em 18/10 e outubro marcado. Intercalar a confirmação do corte 15 por escritor real em conexão independente após materializar o queryset do comando, antes de adquirir a trava. Exigir ausência de pauta de outubro. A testemunha existente de beco usa gravações diretas de célula e ata. `app/folha/tests/test_consumidores_competencia_paga.py:394`; `app/escala/tests/test_f3_beco1_folga_na_lista.py:91`, `:120`.
+
+**Outros sítios relevantes**
+
+| Sítio | Evidência |
+|---|---|
+| Gerar TXT | Empresa lida antes da trava e usada para corte, faltas, flags e limite de HE. `app/folha/views.py:145`, `:157`, `:260`; `app/folha/export.py:851`, `:935`, `:1137`. |
+| Fechamento | Colaboradores e empresas materializados antes da trava de Empresa. Confere posteriormente o identificador da empresa, conservando os demais insumos antigos. `app/ponto/services/fechamento.py:771`, `:782`, `:791`, `:859`, `:1132`. |
+| Regeneração de células | Estoque de janelas protegidas consultado antes do atomic e utilizado após as travas. `app/ponto/portas/celula.py:257`, `:273`, `:284`, `:342`; `app/ponto/management/commands/gerar_celulas.py:163`, `:185`. |
+| Cartório | Colaborador previamente carregado, travas E/C, releitura somente das células e consulta de competência pelo colaborador anterior. `app/ponto/management/commands/processar_cartorio.py:62`, `:69`; `app/ponto/services/cartorio.py:1067`, `:1091`, `:1414`. |
+| Lavra/revisão de HE | Seleção e limite anteriores à trava do retrato, que não serializa o cadastro da Empresa. `app/ponto/management/commands/lavrar_he_pendente.py:31`; `app/ponto/services/he_pendente_lavrado.py:192`, `:226`, `:268`, `:292`; `app/ponto/portas/he.py:526`, `:549`. |
+| Selo dos leitores | Empresa e ativação da janela anteriores à trava de Empresa; retrato posterior usa a instância recebida. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:29`, `:40`, `:43`, `:49`. |
+
+O regerador de TXT exemplifica a sequência correta, travando e consultando a Empresa em seguida. `app/folha/management/commands/regerar_txt_dominio.py:67`.
+
+`donos_relidos_sob_a_trava` já confere o registro de Colaborador e devolve a instância com Empresa carregada, enquanto `travar_entrega` atualmente devolve `None`. A proteção do corte exige também a precedência da trava da Empresa correspondente. `app/chamados/services/trava_do_colaborador.py:103`, `:135`; `app/folha/export.py:599`, `:650`.
+
+O corte literal `ENTRADA-E-LACO-POR-CLASSE-1912-1600` não foi localizado no material consultado [nao verificado]. Os cortes disponíveis exigem medida de impacto e estratificação pela causa. Não existe medida dos três contraexemplos nos anexos fornecidos [nao verificado]. `app/docs/CORTES.md:736`, `:743`.
 
 ## 20/12 12:22 · sessao 41fb6a83e53f · - · - · origem=Ronald (tmux)
 
@@ -1435,243 +1490,4 @@ A gravação explícita pode aproveitar a mesma view e o escritor existente `Pre
 
 Execução dos REDs e incidência em produção [nao verificado].
 
-## 20/12 11:42 · sessao 5f8918b19334 · - · - · origem=Ronald (tmux)
-
-**B1 e B2 confirmados, ambos permanecem bloqueantes.**
-
-- B1 nasce na pr4. A gravação da praça B pode falhar enquanto a consulta independente confirma visualmente B, mantendo A persistida. O erro da gravação é absorvido pela fila. Regressão e divergência silenciosa da preferência. `app/templates/colaboradores/partials/painel_situacional.html:174-217`, `app/colaboradores/views.py:2733-2738`.
-- B2 tem antecedente na main, cujo timer procura a raiz quando dispara. A reabertura podia fazê-lo ler outra seleção. Na pr4, ele explicitamente abandona a escolha quando encontra a raiz desconectada. A abertura também pode ler A antes de concluir a gravação de B. Regressão e bug no caminho da fatia. `x_5_telas_da_main.txt`, `app/templates/colaboradores/partials/painel_situacional.html:174-195`, `app/templates/core/dashboard2.html:13-28`, `app/templates/colaboradores/partials/botao_painel_situacional.html:38-46`.
-
-A origem comum é a gestão da preferência acoplada à consulta, agora repartida em duas requisições e desacoplada da reabertura. B2 também envolve a reaplicação dos filtros de retorno capturados uma vez. `app/colaboradores/views.py:2733-2738`, `app/templates/core/_posicao_volta.html:41,106-109`.
-
-**Redesenhar a escrita da praça.** Uma escolha explícita dispara imediatamente uma gravação pela porta existente. Enquanto aguarda confirmação, impede outra alteração e reabertura concorrente. Após resposta válida, aplica o recorte confirmado e libera consultas. Em falha, mantém o aviso e recupera a preferência antes de confirmar o valor. Consome o retorno contextual uma vez. Elimina `filaPraca` e `pracaPendente`. `app/templates/colaboradores/partials/painel_situacional.html:157-218`, `app/colaboradores/views.py:2733-2738`, `app/templates/core/_posicao_volta.html:106-109`.
-
-Pesam contra a espera temporária, a ambiguidade de falha após commit e alterações feitas por outras abas. A preferência é um JSON por usuário e sua alteração usa leitura seguida de salvamento. `app/colaboradores/models.py:197-216`. Latência e incidência em produção [nao verificado].
-
-**REDs:** interceptar somente a gravação de B, digitar antes de 250 ms e exigir que B nunca apareça confirmada sem escrita. Escolher B, fechar e reabrir antes do debounce e durante a resposta pendente, exigindo convergência da tela e preferência confirmada. Repetir nas quatro hospedeiras. A prova atual exercita uma gravação e reexecuta URLs posteriormente. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:134-167,439-459`.
-
-**Fila obrigatória:** F4 integra a própria cura da escrita. `praca_id=²` pode ser persistido antes da conversão inválida e comprometer as aberturas posteriores. Validar antes de gravar e garantir que a volta seja consulta. `app/colaboradores/views.py:2733-2738`, `app/colaboradores/services/situacional.py:22-23`, `app/colaboradores/queries.py:90-94`.
-
-A parte da F3 relativa à praça omitida também permite mistura silenciosa concreta entre tela A e lote B. Fixar a praça efetivamente aplicada, inclusive vazia, na query dos lotes. `app/colaboradores/views.py:2858,2887-2893,2923-2924`, `app/templates/colaboradores/partials/painel_situacional.html:336`.
-
-Impacto em colaboradores e minutos por competência [nao verificado], conforme exigência de `app/docs/CORTES.md:744`. Execução dos REDs [nao verificado].
-
-## 20/12 11:39 · sessao 4f22cd0d4291 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 7 | proximo: corrigir a persistencia e o ciclo de abertura da praca e completar a volta do diagnostico | onde: app/templates/colaboradores/partials/painel_situacional.html:185
-
-## 0. PR5 — Registro das recusas
-
-**Confere nas quatro recusas explícitas previstas pelo brief.**
-
-| Recusa | HTTP | Colaborador passado ao registrador | Código |
-|---|---:|---|---|
-| Sem permissão | 403 | `cid` | `app/colaboradores/views.py:3126` |
-| Categoria inválida | 400 | `colab` | `app/colaboradores/views.py:3132` |
-| Nenhum item | 400 | `colab` | `app/colaboradores/views.py:3150` |
-| Vínculo encerrado | 400 | `colab` | `app/colaboradores/views.py:3156` |
-
-Todas passam uma vez pela função interna `recusar`, que entrega o mesmo motivo ao registrador e à resposta HTTP. O registrador produz um único `warning`, identificando usuário, colaborador, porta e motivo. Status, textos e ordem das checagens foram preservados. `app/colaboradores/views.py:3121-3156`, `app/core/recusa_critica.py:70-86`.
-
-O sucesso usa `ok=True`, portanto não registra recusa. O GET autorizado renderiza o formulário sem passar pelo registrador. `app/colaboradores/views.py:3157-3163`, `app/core/respostas.py:154-160`.
-
-O teste exige exatamente um registro, com conteúdo integral, status, corpo HTTP e quantidade de regularizações preservada. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:118-148`.
-
-A configuração encaminha o logger ao arquivo `ponto.log`. Persistência efetiva em produção [nao verificado]. `app/config/settings/saas.py:160-181`.
-
-**FILA 1 — Exceções e saídas anteriores ao registrador.**
-
-Contraexemplos:
-
-- Usuário autorizado solicita um `cid` inexistente. O `get_object_or_404` produz 404 sem passar por `recusar`.
-- POST com categoria válida e `item_data=2026-02-31`. O `strptime` levanta `ValueError`, sem registro canônico da recusa.
-- Requisição sem autenticação é interceptada pelo decorator anterior à função.
-
-São caminhos anteriores à pr5, além das quatro recusas explícitas nela tratadas. `app/colaboradores/views.py:3107,3127,3138-3147`.
-
-## 1. Saldo dos bloqueios da pr3
-
-As quatro hospedeiras convergem no mesmo formulário situacional. O dashboard abre por fetch e as outras três usam o modal HTMX comum. `app/templates/core/dashboard2.html:13-26`, `app/templates/core/painel_operacional.html:139`, `app/templates/chamados/painel_gestao.html:17`, `app/templates/colaboradores/vincular.html:27`.
-
-| Bloqueio | Veredito no código atual | Evidência |
-|---|---|---|
-| B1 — Perda da seleção | Fechado durante a busca na mesma montagem. O contador avança imediatamente no evento. | `painel_situacional.html:168-176,194-205` |
-| B2 — Erro de busca | Fechado para a consulta de recorte. Valida HTTP e raiz e apresenta aviso. Falha da gravação paralela permanece aberta. | `painel_situacional.html:180-217` |
-| B3 — Preferência de praça | Parcial. Consultas deixam de escrever. Persistência da escolha ainda pode falhar silenciosamente. | `app/colaboradores/views.py:2733-2738`, `painel_situacional.html:185-193` |
-| B4 — Total antigo | Fechado quando executada a inicialização da nova montagem. | `painel_situacional.html:245` |
-| B6 — Enter | Fechado pelo `preventDefault()` do formulário comum. | `painel_situacional.html:259` |
-| B7 — Volta | Parcial. A linha de Saúde transporta o recorte. Outras situações permanecem abertas. | `_ps_linha.html:4`, `pendencias_disputa.html:10`, `app/colaboradores/views.py:3157` |
-
-Os caminhos abreviados da tabela pertencem a `app/templates/colaboradores/partials/`.
-
-B5 permanece encaminhado ao ESMERIL pela decisão fornecida em x_11.
-
-A cura de B1, B4 e B6 existe no código executado pelas quatro hospedeiras. A cobertura individual das quatro telas permanece [nao verificado], pois os cenários específicos utilizam principalmente o dashboard e Vínculos. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:398-480`.
-
-## 2. Praça, concorrência, falhas e fechamento
-
-**BLOQUEIA 1 — A tela pode confirmar uma praça cuja gravação falhou.**
-
-Contraexemplo:
-
-1. A preferência gravada é A.
-2. Escolher B e digitar antes dos 250 ms.
-3. O navegador dispara a gravação de B e uma consulta independente com B e `somente_recorte=1`.
-4. A gravação falha antes de alcançar o servidor.
-5. A consulta independente succeeds e apresenta B.
-6. A preferência continua A, sem aviso de falha.
-
-A promessa da gravação fica com o `catch` vazio da fila. A variável `resposta` passa a representar exclusivamente a consulta. O tratamento de falha visível acompanha esta última. `app/templates/colaboradores/partials/painel_situacional.html:174-217`, `app/colaboradores/views.py:2733-2738`.
-
-Existe outra variante. Se a escolha isolada falhar, aparece o aviso. Digitar novamente dispara uma consulta somente leitura, que pode retirar o aviso e apresentar B sem recuperar a gravação perdida. `app/templates/colaboradores/partials/painel_situacional.html:178-217`.
-
-**Ordenação.** Duas gravações concluídas normalmente são serializadas pela cadeia de promessas. Uma rejeição libera a próxima. Uma promessa que permaneça pendente segura todas as gravações posteriores, pois não existe prazo nem cancelamento nessa cadeia. A falha de rede também pode liberar a próxima gravação enquanto o servidor ainda processa a anterior. Ordem efetiva em produção [nao verificado]. `app/templates/colaboradores/partials/painel_situacional.html:159,185-192`, `app/colaboradores/models.py:212-216`.
-
-**BLOQUEIA 2 — Fechar e reabrir pode perder a última escolha ou apresentar praça diferente da gravada.**
-
-Contraexemplo:
-
-1. Com preferência A, escolher B.
-2. Fechar e reabrir antes do debounce.
-3. A nova abertura lê A e substitui a raiz anterior.
-4. O timer encontra `root.isConnected=false` e termina antes de encaminhar a gravação de B.
-
-Outra sequência possível é a gravação de B já estar em andamento, a reabertura ler A e a confirmação de B chegar depois da substituição da raiz. A preferência termina B, enquanto a tela permanece A. `app/templates/colaboradores/partials/painel_situacional.html:174-195`, `app/templates/colaboradores/partials/botao_painel_situacional.html:38-46`, `app/templates/core/dashboard2.html:13-28`.
-
-Nos modais, uma abertura por retorno também captura `_filtros_painel_volta` uma única vez. Mesmo após escolher B, fechar e reabrir pode reaplicar A, contida no envelope inicial. `app/templates/core/_posicao_volta.html:41,106-109`.
-
-## 3. Inicialização do formulário `inert`
-
-| Caminho | Resultado |
-|---|---|
-| Primeira abertura | Depende do `onerror` da imagem instalar a função e executar o filtro. |
-| Substituição por busca | `replaceChildren` insere o fragmento e o próprio código remove `inert`. |
-| Substituição de uma live-cell | Troca somente a linha. O formulário existente conserva seu estado. |
-| Reabrir ou voltar | O formulário novo nasce `inert` e depende novamente da imagem. |
-
-`app/templates/colaboradores/partials/painel_situacional.html:196-209,245,259`, `app/static/js/live-cell.js:46-51`.
-
-`replaceChildren` insere a imagem no documento. O evento da imagem pode inicializar o painel após essa inserção. O `<script type="text/plain">` é fonte de texto para o script criado explicitamente pelo `onerror`. O comportamento esperado em Chromium tem evidência indireta no placar verde do controle, que exige novo total, linhas filtradas e foco após a troca. `app/templates/colaboradores/partials/painel_situacional.html:23-25,196-209,245`, `app/core/tests/test_smoke_clique_painel_situacional_busca.py:114-116,461-471`, `x_4_placar.txt:2`.
-
-**FILA 2 — Inicialização dependente da imagem.**
-
-Contraexemplo condicional: primeira abertura com política CSP que permita a abertura da casca, mas impeça o manipulador inline da imagem ou o script que ele cria. O formulário permanece `inert`, sem caminho alternativo de inicialização. Com a imagem de uma remontagem sem disparar, o caminho de busca libera o formulário, mas pode conservar total e filtragem desatualizados. `app/templates/colaboradores/partials/painel_situacional.html:204-209,245,259`.
-
-A CSP do smoke permite scripts inline e imagens `data:`. CSP efetiva em produção e falha real do evento da imagem [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:35-40`.
-
-## 4. `somente_recorte=1`, volta e lotes
-
-A cadeia está coerente quanto à finalidade do parâmetro.
-
-- A raiz publica `somente_recorte=1` junto dos filtros aplicados. `app/templates/colaboradores/partials/painel_situacional.html:2`.
-- O diagnóstico e a captura dos formulários transportam esse valor dentro do envelope. `app/templates/colaboradores/partials/_ps_linha.html:4`, `app/templates/core/_posicao_volta.html:77`.
-- Dashboard e modal o reenviam à view. `app/templates/core/dashboard2.html:19-21`, `app/templates/core/_posicao_volta.html:106-109`.
-- A view usa o marcador exclusivamente para decidir se chama `set_pref`. `app/colaboradores/views.py:2733-2738`.
-- Os lotes propagam a query string, mas aplicam os filtros pelo mesmo `filtrar_recorte`, independentemente do marcador. `app/colaboradores/views.py:2887-2893,2921-2938,2960-2964`.
-
-Em condições estáveis, o marcador sozinho não modifica o conjunto de colaboradores. `app/colaboradores/services/situacional.py:16-26`.
-
-**FILA 3 — Continuidade dos lotes e da abertura coberta.**
-
-Contraexemplo: a primeira abertura usa preferência A omitida na URL. Antes do lote, a preferência muda para B. O lote volta a consultar a preferência e pode entregar B a partir do offset 30.
-
-A abertura voltada pelo envelope agora leva praça explícita e período. Isso fecha a omissão nesse caminho, mas também conduz à soma viva. Com placar lavrado de 30 e universo vivo de 31, a abertura coberta pode omitir a sentinela e a volta apresentar a 31ª pessoa. `app/colaboradores/views.py:2803-2837,2857-2859,2887-2893,2923-2924`.
-
-## 5. Parâmetros recebidos pelo diagnóstico
-
-Os dois parâmetros são lidos como texto e incorporados aos filtros do envelope. O destino é decidido pelo juiz existente, que valida host, esquema, barras e caracteres de controle. `app/colaboradores/views.py:3093-3103`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:3-7`, `app/core/templatetags/nav_extras.py:60-87`, `app/core/respostas.py:51-120`.
-
-O marcador de reabertura passa por `CSS.escape` antes de compor o seletor. Um marcador adulterado pode apontar para outra linha existente, cuja abertura continua sujeita à autorização do diagnóstico por `get_colaboradores_visiveis`. `app/templates/core/_posicao_volta.html:145-151`, `app/colaboradores/views.py:3095-3098`.
-
-Acesso à preferência de outro usuário pelo envelope não aparece nesse caminho. A preferência sempre usa `request.user`. Injeção executável ou redirecionamento externo por esses dois parâmetros [nao verificado]. `app/colaboradores/views.py:2736-2738`, `app/colaboradores/models.py:205-216`.
-
-**FILA 4 — Envelope permite reenviar uma consulta escritora.**
-
-Contraexemplo: fornecer manualmente `_filtros_painel_volta=praca_id=²` sem `somente_recorte=1`. A volta pode gravar a preferência inválida antes de `int()` falhar, prejudicando também aberturas seguintes. O defeito do GET legado permanece e ganhou o transporte pelo envelope. `app/colaboradores/views.py:2733-2738`, `app/colaboradores/services/situacional.py:22-23`, `app/templates/core/dashboard2.html:20-21`.
-
-## 6. Regularização e volta
-
-A permissão continua decidida exclusivamente por `tem_acao(..., 'regularizar_batida')`. A criação continua pela função canônica, que reúne chamado, regularização e itens numa transação. `app/colaboradores/views.py:3125-3127,3151-3153`, `app/chamados/services/regularizacao_ext.py:234-262`.
-
-**BLOQUEIA 3 — A aba Pendências continua perdendo o recorte na volta.**
-
-Contraexemplo: buscar `silva`, aguardar aplicação, abrir a aba Pendências, clicar numa pessoa com disputa, abrir o chamado e voltar.
-
-A linha de Pendências chama o diagnóstico pela URL antiga, sem `_filtros_painel_volta` e `_abrir_volta`. O diagnóstico entra no ramo de envelope sem os filtros situacionais. Essa aba é carregada normalmente pelo próprio painel nas quatro hospedeiras. `app/templates/colaboradores/partials/painel_situacional.html:287,351-354`, `app/templates/colaboradores/partials/pendencias_disputa.html:9-10`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:3-7`.
-
-A linha de Saúde e a pílula do calendário possuem a cadeia correta quando recebem o envelope. `app/templates/colaboradores/partials/_ps_linha.html:4`, `app/templates/colaboradores/partials/_calendario_grade.html:120`.
-
-**BLOQUEIA 4 — Destino padrão insuficiente para todas as combinações de permissões.**
-
-Contraexemplo: usuário com `regularizar_batida` e `ver_painel_situacional`, mas sem `ver_dashboard_gestao`, realiza regularização válida sem contexto. A porta permite a gravação e redireciona ao dashboard, que entrega o dashboard de colaborador em vez do situacional.
-
-As permissões são independentes no juiz RBAC. Existe ainda o ramo `supervisor_posto`, que redireciona ao dashboard próprio. `app/colaboradores/mixins.py:322-331`, `app/colaboradores/views.py:3125,3157-3158`, `app/core/views.py:179,224-270`.
-
-Distribuição dessas combinações de permissões em produção [nao verificado].
-
-## 7. RED, mutantes e mordida
-
-### PR4
-
-| Execução | Conferência do motivo indicado pelo placar |
-|---|---|
-| RED | 13 falhas compatíveis com os seis bloqueios e cenários parametrizados. `x_4_placar.txt:3` |
-| M1 | Corridas de digitação e seleção. `x_4_placar.txt:4` |
-| M2a e M2b | Preservação do recorte e recuperação de falhas. `x_4_placar.txt:5-6` |
-| M3a | Consulta antiga sobrescrevendo preferência. `x_4_placar.txt:7` |
-| M3b e M3c | Escolha explícita seguida de digitação. `x_4_placar.txt:8-9` |
-| M4 | Total do novo recorte. `x_4_placar.txt:10` |
-| M5 | Enter nativo na hospedeira. `x_4_placar.txt:11` |
-| M6 | Retorno do chamado. `x_4_placar.txt:12` |
-| M7a e M7b | Redirect e transporte do envelope. `x_4_placar.txt:13-14` |
-
-Os nomes das falhas correspondem aos comportamentos esperados. Os patches efetivamente executados de cada mutante da pr4 e as asserções específicas que falharam [nao verificado].
-
-### PR5
-
-| Execução | Motivo compatível com o patch fornecido |
-|---|---|
-| RED | Censo e quatro registros ausentes. `x_4_placar.txt:17` |
-| M1 | Registro ausente na recusa por permissão. `x_4_placar.txt:18` |
-| M2 | Registro ausente na categoria inválida. `x_4_placar.txt:19` |
-| M3 | Registro ausente quando não há itens. `x_4_placar.txt:20` |
-| M4 | Registro ausente no vínculo encerrado. `x_4_placar.txt:21` |
-
-Os quatro mutantes descritos têm mordida independente, porque cada teste exige exatamente um registro com o motivo correspondente. `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:118-148`.
-
-A asserção efetivamente responsável por cada falha [nao verificado].
-
-**FILA 5 — Os selos ainda aceitam regras quebradas.**
-
-- Retirar a serialização entre gravações de praças distintas pode sobreviver ao cenário da praça, que produz uma única escrita. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:155-167,453-459`.
-- A falha exclusiva da gravação paralela pode sobreviver. O cenário de erros exercita digitação e recuperação, sem escolha de praça. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:134-152`.
-- A volta pela aba Pendências, pelo modal de Chamados e a submissão nativa do formulário de regularização não são exercitadas pelos testes de volta examinados. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:195-226,482-543`, `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:96-116`.
-- O selo AST aceita uma função contendo qualquer chamada ao registrador, mesmo se outra saída deixar de registrar. Os quatro testes HTTP específicos compensam essa limitação para as quatro recusas conhecidas. `app/core/tests/test_contrato_recusa_critica.py:83-95`.
-
-O placar fornecido informa 20.995 testes verdes e Ruff zero. `x_5_volta.txt:1`. [nao verificado]
-
-## 8. Órfãos, juízes e escritores
-
-O juiz da busca continua sendo `qs_colaborador`, consumido pelo mesmo `filtrar_recorte` na tela e nos lotes. O censo permanece com oito ocorrências de `nome__icontains` em `colaboradores/views.py`. `app/core/busca.py:117-152`, `app/colaboradores/services/situacional.py:16-26`, `app/colaboradores/views.py:46,49,683,1160,1831,1833,1840,1842,2760,2937`.
-
-O escritor da preferência continua único na view. Existe agora uma fila de chamadas a esse escritor, com os defeitos dos BLOQUEIOS 1 e 2. `app/colaboradores/views.py:2736`, `app/templates/colaboradores/partials/painel_situacional.html:157-193`.
-
-**FILA 6 — Live-cell, conforme a retirada de B5.**
-
-A substituição independente de uma linha pode furar a visibilidade definida pelo filtro e paginador. Os timers também podem sobreviver em árvores desconectadas, porque consultam `parentNode`. `app/static/js/live-cell.js:48-51,58-82`, `app/templates/colaboradores/partials/painel_situacional.html:124-139,204,357`.
-
-Além disso, `data-nome` continua publicado nas linhas após a retirada da comparação local de busca. Outro consumidor específico dessas linhas [nao verificado]. `app/templates/colaboradores/partials/_ps_linha.html:1`, `app/templates/colaboradores/partials/painel_situacional.html:42-57`.
-
-**FILA 7 — Derivações de plataforma continuam diferentes.**
-
-Contraexemplo: colaborador com device ativo `apk` e token mais recente `app`. O recorte HTTP pode admiti-lo como APK, enquanto a linha e o filtro local utilizam APP. A pr4 passou a transportar a plataforma HTTP no formulário, preservando a restrição, mas as duas derivações continuam. `app/colaboradores/services/situacional.py:29-44,171-185`, `app/templates/colaboradores/partials/painel_situacional.html:55,278`.
-
-## Veredito
-
-A pr5 cumpre o brief das quatro recusas explícitas. Os quatro bloqueios restantes estão na integração de praça e volta introduzida pelas fatias anteriores. `app/colaboradores/views.py:3121-3158`, `app/templates/colaboradores/partials/painel_situacional.html:174-217`, `app/templates/colaboradores/partials/pendencias_disputa.html:10`.
-
-Gravação de dinheiro errado, alteração de competência exportada e ocorrência efetiva dos contraexemplos em produção [nao verificado].
-
-Nenhum arquivo foi criado, editado ou apagado. O laudo foi entregue nesta resposta.
-
-_5613 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5615 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
