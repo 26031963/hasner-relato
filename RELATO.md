@@ -1279,6 +1279,16 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 10:31 vaga 2 sem obra pronta: as duas ultimas candidatas (LOTE-CONHECE-A-IRMA, FOLGA-TRABALHADA-RESOLVE) esperam o pouso da DIA-DA-BATIDA-JUIZ-UNICO
 - 10:34 colhido ESMERIL-DA-FABRICA construtor_a16/r.rc (10:33 rc=0): 12 arquivos, commit f1f3df2b4 na copia; mut_a16 corre com o controle, 13 REDs sobre o codigo da a15 e 44 mutantes
 - 10:34 DESPACHO ESMERIL-DA-FABRICA: verif_a16 -> Codex, encadeado nos mutantes e na volta_a16
+- 10:36 aval RETOMA-VAGA e retomada pelo HANDOFF repetidos: ja recebidos 10:06; o PAREI ! CLEAR do topo ja esta RESPONDIDA (10:03). Varredura de todos os PROXIMO.md: nenhuma obra com contrato pronto e caminho livre para as duas vagas de construtor
+- 10:36 colhido FILA-LIVRE sonda_p3_bo/r.rc (10:12 rc=1): blocos 3.1, 3.2, 3.3, 3.6 e 3.7 completos; 3.4 e 3.5 falharam com TypeError no script, sem numero
+- 10:36 DESPACHO FILA-LIVRE: entrada_2012b -> Codex leitura (itens da BO-ROTULO medidos, JA12-FILA-DOS-LAUDOS e ORFAS-FILA-DO-VERIFICADOR 2 e 3 pela ENTRADA-DE-OBRA, com contrato do que abrir)
+- 10:37 colhido ESMERIL-DA-FABRICA mut_a16/r.rc (10:35 rc=0): controle verde e 44 de 44 mutantes mortos; volta_a16 segue em cadeia
+- 10:37 colhido PIRAMIDE-DOS-JUIZES volta_jp3/r.rc (10:35 rc=71): nao foi so a pista; a bateria de host achou test_atomicidade_da_porta.sh vermelho em app/ponto/services/ausencia.py:541, arquivo que a PIRAMIDE nao toca
+- 10:37 ACHADO na main 4c2c73a30: o comboio ja12 pousou com esse selo de host vermelho (select_for_update numa funcao sem transacao propria). Em producao o unico chamador ja abre a transacao (:499), logo nenhum dado errado; mas o selo barra todo pouso seguinte
+- 10:37 DESPACHO ABONO-LE-O-CATALOGO: construtor_a11 -> Codex (a funcao que trava declara a transacao)
+- 10:37 PUXADA ABONO-LE-O-CATALOGO -> vaga 1
+- 10:38 colhido BUG-ORFAO-COM-PAR volta_or8/r.rc (10:37 rc=0): volta verde (rc=0 9d84b29d56958db1a9c919b46a20142fc8b049e3 testes=20975 vermelhos=0 fora_da_catraca=0 ruff=0 10:37:16); verif_or8 segue em cadeia
+- 10:38 colhido ROTULO-APLICADA-SEM-BATIDA verif_ap3/r.rc (10:38 rc=3): superado pela ap4, que segue em cadeia (rc=3 nao aberto: recorte ou volta fora do esperado 10:38:33)
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -15702,6 +15712,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 10:37:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:332cd26bda (324 car., na trilha privada)
 
 **20/12 10:35:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f89accd347 (260 car., na trilha privada)
 

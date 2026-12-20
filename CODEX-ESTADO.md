@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 10:40** · publicado em **20/12/2026 10:40** (UTC-3)
+> Ultima resposta processada: **20/12/2026 10:40** · publicado em **20/12/2026 10:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 10:40 · sessao 27f46fc1c1d7 · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: app/ponto/services/ausencia.py:518
+
+| Decisão | Entrega | Arquivo:linha |
+|---|---|---|
+| D1 | Adicionado `@transaction.atomic(savepoint=False)` | `app/ponto/services/ausencia.py:518` |
+| D2 | Preservadas transação externa, ordem das travas e tratamento de exceções. | `app/ponto/services/ausencia.py:499-515` |
+| D3 | A exceção atravessa o `with` antes da captura e é relançada. | `app/ponto/services/ausencia.py:504-514` |
+| D4 | Teste existente cobre a continuidade da transação após cinco recusas, inclusive com gravação de Pauta. | `app/ponto/tests/test_hj091_ferias_derivadas.py:459-473` |
+| D5 | Varredor e selo preservados. | `bin/atomicidade_da_porta.py:74`, `bin/tests/test_atomicidade_da_porta.sh:28` |
+
+**Chamadores conferidos**
+
+- `espelhar_ferias` captura a recusa dentro da própria transação e continua o processamento. `app/ponto/services/ausencia.py:1589`, `1653-1662`.
+- `veredito_celula` captura `AusenciaInvalida` dentro do atomic externo. `app/ponto/services/veredito_celula.py:365`, `509`.
+- A porta do copiloto captura a recusa e determina rollback. `app/core/views_ia.py:998-1005`.
+
+**Varredor**
+
+- Antes, rc 1 — `total=65 sob_atomic=64 arquivos=27 VIOLACAO=1`.
+- Depois, rc 0 — `total=65 sob_atomic=65 arquivos=27 VIOLACAO=0`.
+
+Sintaxe conferida com `compile()` em memória. Diff de uma linha em `app/ponto/services/ausencia.py:518`.
+
+**Mutantes**
+
+| Troca literal | Quem mata |
+|---|---|
+| `@transaction.atomic(savepoint=False)` → remoção da linha | `bin/tests/test_atomicidade_da_porta.sh:28`. RED observado pelo varredor na base. |
+| `with transaction.atomic():` → `with transaction.atomic(savepoint=False):` em `app/ponto/services/ausencia.py:499` | `test_espelho_sobre_linha_sem_origem_nao_duplica_nem_da_por_criada`, em `app/ponto/tests/test_hj091_ferias_derivadas.py:459`. A primeira recusa comprometeria a transação do espelho. Execução do mutante [nao verificado]. |
+
+Suite e certificação dos mutantes reservadas ao Code, conforme o brief. [nao verificado] [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/ausencia.py:518, testemunha=bin/atomicidade_da_porta.py, RED=bin/tests/test_atomicidade_da_porta.sh, quem-mais-le=app/ponto/services/ausencia.py:504, juizes novos=0, padrao=escritor unico.
 
 ## 20/12 10:40 · sessao 3b1ed3a9690c · - · - · origem=Ronald (tmux)
 
@@ -836,93 +872,4 @@ Frase corrigida: o titular fecha apenas seu descritor, conserva a pasta enquanto
 
 Ocorrência em produção e execução dos REDs [nao verificado].
 
-## 20/12 09:59 · sessao f4bff7ca4865 · DIA-FILA-ABANDONO-COMPETENCIA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED, mutantes e suite, seguido do opus verificador | onde: app/ponto/management/commands/marcar_abandono_provisorio.py:17
-
-**Verde de sintaxe.** Certificação comportamental [nao verificado]. [nao verificado]
-
-## 1. Decisões implementadas
-
-| Decisão | Implementação |
-|---|---|
-| D1 | Consulta única das rejeitadas por colaborador, maior fim por data inicial e derivação canônica quando o fim é nulo. `app/ponto/management/commands/marcar_abandono_provisorio.py:17-26` |
-| D1 | Consulta K6 para todas as competências do intervalo, com cache por empresa, mês e ano. Qualquer entrega impede a chamada à porta e incrementa o contador. `app/ponto/management/commands/marcar_abandono_provisorio.py:120-131` |
-| D2 | Empresas travadas em ordem crescente, seguida da trava coletiva dos colaboradores e releitura pelo mesmo queryset de elegibilidade. `app/ponto/management/commands/marcar_abandono_provisorio.py:86-98` |
-| D3 | Empresa relida fora do conjunto travado adia o candidato e imprime a mensagem de cadastro alterado. `app/ponto/management/commands/marcar_abandono_provisorio.py:100-105` |
-| D4 | Preservados o intervalo candidato, a porta canônica, os contadores existentes e o rollback do dry-run. `app/ponto/management/commands/marcar_abandono_provisorio.py:116-159` |
-
-**D5 — conferência da porta.** A leitura de `garantir_ausencia` identifica `_reabrir` como caminho de alteração da ausência existente. Os retornos por sobreposição devolvem a linha existente sem salvá-la. A transição da rejeitada persiste também o `data_fim` derivado, justificando expressamente T1b. `app/ponto/services/ausencia.py:576`, `:589-599`, `:754-763`, `:1165-1175`.
-
-## 2. Testes entregues [nao verificado]
-
-Resultados esperados por inspeção estática. Execução [nao verificado].
-
-| Teste | Resposta exigida | Local | [nao verificado]
-|---|---|---|
-| T1 | Rejeitada, trilha e acervo intactos. Quatro dias ignorados e zero criações. | `app/ponto/tests/test_abandono_nucleo.py:298` |
-| T1b | Mesma proteção com `data_fim=None` e `dias_corridos=2`. | `app/ponto/tests/test_abandono_nucleo.py:304` |
-| T1c, adicional | Protege o maior fim entre duas rejeitadas do mesmo dia. | `app/ponto/tests/test_abandono_nucleo.py:313` |
-| T2 | Reabre a linha original e cria somente as faltas de 22 e 23/10. | `app/ponto/tests/test_abandono_nucleo.py:321` |
-| T3 | Transferência para empresa fora das travas, zero faltas e mensagem de adiamento. | `app/ponto/tests/test_abandono_nucleo.py:369` |
-| T4 entregue | Empresa nova já travada, zero faltas e oito dias ignorados. | `app/ponto/tests/test_abandono_nucleo.py:408` |
-| T4 aberta | Ambos os candidatos recebem as quatro faltas esperadas. | `app/ponto/tests/test_abandono_nucleo.py:413` |
-| T5 | Desligamento entre seleção e trava impede a escrita. | `app/ponto/tests/test_abandono_nucleo.py:418` |
-| T6 | Corte 3, janeiro de 2027 entregue. Somente 03, 04 e 05/01 recebem faltas. | `app/ponto/tests/test_abandono_nucleo.py:430` |
-| T7 | Comparação da linha inteira do contador. | `app/ponto/tests/test_abandono_nucleo.py:127`, `:158`, `:171`, `:202`, `:237` |
-
-A simulação de mudança cadastral chama a trava original e grava pela porta `salvar_inteiro`, com instância recém-lida e `ato_da_fixture`. `app/ponto/tests/test_abandono_nucleo.py:342-366`.
-
-## 3. RED-CERTO — motivo esperado na BASE
-
-- **T1.** A competência 10 permite a reabertura que alcança a competência 11 entregue. Falha esperada na igualdade das linhas e na ausência de chamadas à porta. `app/ponto/tests/test_abandono_nucleo.py:290-292`.
-- **T1b.** O salvamento da reabertura deriva e persiste o fim em 21/10. Falha esperada na igualdade das linhas. `app/ponto/services/ausencia.py:1175`, `app/ponto/models.py:917-922`, `app/ponto/tests/test_abandono_nucleo.py:290`.
-- **T3.** A instância antiga autoriza faltas pela empresa anterior. Falha esperada na inexistência de ausências. `app/ponto/tests/test_abandono_nucleo.py:379`.
-
-T1c, T4 entregue e T5 também têm RED comportamental esperado. T2, T4 aberta e T6 são controles das respostas que precisam ser preservadas. `app/ponto/tests/test_abandono_nucleo.py:313`, `:321`, `:408`, `:413`, `:418`, `:430`.
-
-RED executado [nao verificado].
-
-## 4. Mutantes para o Code
-
-Cada mutante abaixo deve ser aplicado individualmente. Morte efetiva [nao verificado]. [nao verificado]
-
-| Mutante | Antes → depois | Asserção esperada que o mata |
-|---|---|---|
-| M1 — olhar somente o dia | `fim = fins_rejeitadas.get(dia, dia)` → `fim = dia` | T1, igualdade das linhas. `app/ponto/tests/test_abandono_nucleo.py:290` |
-| M2 — ignorar dias corridos | `fim = data_fim or derivar_data_fim(...) or data` → `fim = data_fim or data` | T1b, igualdade das linhas. `app/ponto/tests/test_abandono_nucleo.py:290` |
-| M3 — primeira competência | `competencias_do_fato(colab, dia, fim)` → `competencias_do_fato(colab, dia, fim)[:1]` | T1, igualdade das linhas. `app/ponto/tests/test_abandono_nucleo.py:290` |
-| M4 — ausência de releitura | `colab = relidos.get(anterior.pk)` → `colab = anterior` | T3, zero ausências. `app/ponto/tests/test_abandono_nucleo.py:379` |
-| M5 — releitura sem elegibilidade | `ativos.filter(pk__in=colab_ids)` → `Colaborador.objects.filter(pk__in=colab_ids)` | T5, zero ausências. `app/ponto/tests/test_abandono_nucleo.py:426` |
-| M6 — seguir com empresa não travada | Remover o bloco `if colab.empresa_id not in empresas_travadas:` incluindo seu `continue`. | T3, mensagem obrigatória e contador zero. `app/ponto/tests/test_abandono_nucleo.py:380-382` |
-| M7 — inverter travas | Mover `PerguntaDisputa.trava_na_ordem(colab_ids)` para antes do laço de empresas. | Precedência das travas. `app/ponto/tests/test_abandono_nucleo.py:235-236` |
-| M8 — perder maior fim | `.order_by()` → `.order_by('pk')` e `fins[data] = max(fins.get(data, data), fim)` → `fins[data] = fim` | T1c, preservação das rejeitadas. `app/ponto/tests/test_abandono_nucleo.py:290`, `:313` |
-| M9 — consulta por dia | Mover `fins_rejeitadas = _fins_das_faltas_rejeitadas(colab)` para dentro do laço de datas. | Cardinalidade exata de uma consulta. `app/ponto/tests/test_abandono_nucleo.py:293` |
-| M10 — trava individual | `PerguntaDisputa.trava_na_ordem(colab_ids)` → chamar a porta individualmente para cada PK. | Primeira chamada contém o lote completo. `app/ponto/tests/test_abandono_nucleo.py:233` |
-| M11 — contador incorreto | Na impressão, `{ignorados_entregue}` → `{ignorados_entregue * 10}` | T7, linha inteira. `app/ponto/tests/test_abandono_nucleo.py:127` |
-| M12 — impedir reabertura aberta | `if any(entregues[chave] for chave in chaves):` → acrescentar `or len(chaves) > 1`. | T2, status reaberto. `app/ponto/tests/test_abandono_nucleo.py:327` |
-| M13 — adiar toda transferência | Acrescentar `or colab.empresa_id != anterior.empresa_id` à condição de D3. | T4 aberta, datas esperadas. `app/ponto/tests/test_abandono_nucleo.py:404` |
-| M14 — ano fixo | `(colab.empresa_id, mes, ano)` → `(colab.empresa_id, mes, 2026)` | T6, igualdade das datas. `app/ponto/tests/test_abandono_nucleo.py:441` |
-| M15 — corte fixo | Inserir `colab.empresa.dia_inicio_competencia = 21` antes da derivação das competências. | T6, igualdade das datas. `app/ponto/tests/test_abandono_nucleo.py:441` |
-
-## 5. LEI-AKITA
-
-- Origem: `app/ponto/management/commands/marcar_abandono_provisorio.py:120`.
-- Testemunhas: `app/folha/export.py:668` e `app/ponto/services/fechamento.py:1962`.
-- Escritor canônico da ausência: `app/ponto/services/ausencia.py:754`.
-- Autoridades de trava: `app/folha/export.py:599` e `app/chamados/models.py:3239`.
-- Juízes novos: zero. `app/ponto/management/commands/marcar_abandono_provisorio.py:24`, `:121-131`.
-- Padrão: o mesmo da volta 1, conforme o brief.
-
-## 6. Prova e pendências
-
-`PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile` executado nos dois arquivos autorizados. **RC 0**, com cache temporário removido e nenhuma saída na busca por bytecode nos diretórios dos arquivos.
-
-- [marcar_abandono_provisorio.py](ponto/management/commands/marcar_abandono_provisorio.py)
-- [test_abandono_nucleo.py](ponto/tests/test_abandono_nucleo.py)
-
-Suite, RED na BASE, morte dos mutantes, confirmação independente do hash e impacto em produção [nao verificado]. [nao verificado]
-
-A certificação permanece com o Code e o opus verificador.
-
-_5583 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5584 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
