@@ -1,7 +1,770 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 14:46** · publicado em **20/12/2026 14:46** (UTC-3)
+> Ultima resposta processada: **20/12/2026 14:48** · publicado em **20/12/2026 14:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 14:48 · sessao 79fcd495c4c5 · O38 · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: rodar a sonda de impacto na main antes da nova volta | onde: app/chamados/views_cobrar.py:230
+
+A sonda mede exposição atual ao B1 e ao B2. Para B2, separa as recusas identificadas pelas guardas anteriores à escrita das previstas pelo leitor de aplicação. O resultado posterior à escrita e a repetição efetiva dos avisos permanecem [nao verificado]. `app/chamados/services/materializacao.py:948–1047,2116–2288`
+
+A presença de cada função na main `4c2c73a30` está [nao verificado]. A cópia não disponibiliza o Git. Os imports abaixo estão referenciados na cópia, e a sonda acusa autoridades ausentes sem substituí-las por regras inventadas.
+
+```python
+import datetime as dt
+import json
+import logging
+import re
+import signal
+import time
+
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from unittest.mock import patch
+from zoneinfo import ZoneInfo
+
+# Python e Django externos a copia: [nao verificado].
+from django.db import connection
+from django.utils import timezone
+
+
+ANO = 2026
+MESES = (9, 10, 11, 12)
+TZ = ZoneInfo("America/Sao_Paulo")
+PRAZO = 420
+MAX_IDS_ERRO = 3000
+MAX_IDS = 50
+NV = "[nao verificado]"
+
+AGORA = timezone.now()
+HOJE = timezone.localdate(AGORA, TZ)
+INICIO = time.monotonic()
+
+
+class PrazoAtingido(BaseException):
+    pass
+
+
+class LimiteErros(BaseException):
+    pass
+
+
+class AutoridadeAusente(Exception):
+    pass
+
+
+def alarme(*args):
+    raise PrazoAtingido()
+
+
+class Descarte:
+    def write(self, texto):
+        return len(texto)
+
+    def flush(self):
+        return None
+
+
+erros_colab = Counter()
+erros_etapa = Counter()
+avisos_internos = Counter()
+cobertura = Counter()
+contexto = [0, "inicio"]
+faltas_main = set()
+bloqueios_sql = 0
+
+
+def erro(cid, etapa):
+    erros_colab[int(cid or 0)] += 1
+    erros_etapa[etapa] += 1
+    if len(erros_colab) >= MAX_IDS_ERRO:
+        raise LimiteErros()
+
+
+class LogSeguro(logging.Handler):
+    def emit(self, record):
+        cid, etapa = contexto
+        if record.levelno >= logging.ERROR or record.exc_info:
+            erro(cid, etapa)
+        elif record.levelno >= logging.WARNING:
+            avisos_internos[etapa] += 1
+
+
+raiz_logger = logging.getLogger()
+raiz_logger.handlers[:] = [LogSeguro()]
+raiz_logger.setLevel(logging.WARNING)
+
+for logger in logging.Logger.manager.loggerDict.values():
+    if isinstance(logger, logging.Logger):
+        logger.handlers.clear()
+        logger.propagate = True
+        logger.setLevel(logging.WARNING)
+
+
+def so_select(execute, sql, params, many, ctx):
+    global bloqueios_sql
+
+    if time.monotonic() - INICIO >= PRAZO:
+        raise PrazoAtingido()
+
+    texto = str(sql).lstrip()
+    if many or not re.match(r"SELECT\b", texto, re.IGNORECASE):
+        bloqueios_sql += 1
+        raise RuntimeError("SQL fora da sonda")
+
+    if re.search(
+        r"\bFOR\s+(UPDATE|SHARE|NO\s+KEY\s+UPDATE|KEY\s+SHARE)\b"
+        r"|pg_advisory",
+        texto,
+        re.IGNORECASE,
+    ):
+        bloqueios_sql += 1
+        raise RuntimeError("SQL de trava fora da sonda")
+
+    return execute(sql, params, many, ctx)
+
+
+def exigir(modulo, *nomes):
+    ausentes = {
+        modulo.__name__ + "." + nome
+        for nome in nomes
+        if not hasattr(modulo, nome)
+    }
+    faltas_main.update(ausentes)
+    if ausentes:
+        raise AutoridadeAusente()
+
+
+def etapa(cid, nome, funcao, *args):
+    contexto[:] = [cid, nome]
+    try:
+        retorno = funcao(*args)
+        cobertura[nome] += 1
+        return retorno
+    except Exception:
+        erro(cid, nome)
+        return None
+
+
+def nova_metrica():
+    return {
+        "registros": set(),
+        "perguntas": set(),
+        "disputas": set(),
+        "colabs": set(),
+        "dias": set(),
+        "avisos_projetados": 0,
+        "excedentes_projetados": 0,
+    }
+
+
+metricas = defaultdict(nova_metrica)
+colaboradores = {}
+minutos = {}
+universo = Counter()
+pares_por_dia = defaultdict(set)
+donas_b2 = {}
+auditoria = defaultdict(nova_metrica)
+formatos_auditoria = Counter()
+lote_civil = defaultdict(Counter)
+origem = {"pergunta": 25092, "encontrada": NV}
+fim_normal = False
+interrupcao = 0
+
+
+def competencia(c, dia):
+    if dia is None:
+        return "sem_dia"
+
+    fim = janelas.periodo_apuracao_atual(
+        dia, janelas.corte_da_empresa(c.empresa)
+    )[1]
+
+    if fim.year == ANO and fim.month in MESES:
+        return fim.strftime("%Y-%m")
+    return "fora"
+
+
+def registrar(classe, c, dia, registro, did, pids,
+              avisos=0, excedentes=0):
+    mes = competencia(c, dia)
+    m = metricas[(mes, classe)]
+    novo = registro not in m["registros"]
+
+    colaboradores[c.pk] = c
+    m["registros"].add(registro)
+    m["perguntas"].update(pids)
+    m["disputas"].add(did)
+    m["colabs"].add(c.pk)
+
+    if dia is not None:
+        m["dias"].add((c.pk, dia))
+
+    if novo:
+        m["avisos_projetados"] += avisos
+        m["excedentes_projetados"] += excedentes
+
+
+def composta(p):
+    return CM.DecisaoPergunta.composta(p)
+
+
+def dia_da(p):
+    return J._dia_de_turno_da_pergunta(p)
+
+
+def estado_aplicacao(d, p):
+    return M.estado_aplicacao_pergunta(d, p) or {}
+
+
+def principais_admitidas(vivas):
+    # Guardas reais anteriores ao carimbo da validacao.
+    # app/chamados/services/validacao.py:781-819
+    exigir(
+        V, "_resposta_de_hora", "_e_aceite_de_folga",
+        "entrega_que_barra_a_validacao",
+    )
+    exigir(M, "espera_declarado_x_gravado")
+    exigir(J, "motivo_implausivel_validacao")
+
+    admitidas = []
+
+    for p in vivas:
+        if p.encerrada_no_desligamento():
+            continue
+        if composta(p).validada_em is not None:
+            continue
+        if V._resposta_de_hora(p):
+            if M.espera_declarado_x_gravado(p):
+                continue
+        if J.motivo_implausivel_validacao(p):
+            continue
+        if V._e_aceite_de_folga(p):
+            universo["aceite_folga_porta_propria"] += 1
+            continue
+        if V.entrega_que_barra_a_validacao(p):
+            continue
+
+        admitidas.append(p)
+
+    return admitidas
+
+
+def cartao_alcancavel(d, perguntas):
+    # Mesmo seletor da porta inline.
+    # app/chamados/services/fio.py:161-183
+    # app/chamados/views_cobrar.py:169-177
+    donos = {}
+
+    if d.chamado_id:
+        donos[d.chamado_id] = d.chamado.colaborador_id
+
+    for p in perguntas:
+        if p.chamado_destino_id:
+            donos[p.chamado_destino_id] = (
+                p.chamado_destino.colaborador_id
+            )
+
+    eleitas = F.disputas_do_chamado_em_lote(list(donos))
+
+    return any(
+        eleita.pk == d.pk
+        and donos[chid] == d.colaborador_id
+        for chid, eleita in eleitas.items()
+    )
+
+
+def medir_b1(d, vivas, admitidas, estados, cartao):
+    # Funcao real, sem fornecer ts/tipo.
+    # Assim chama _validar_o_par (validacao.py:674).
+    exigir(M, "par_do_intervalo")
+    ids_vivas = {p.pk for p in vivas}
+    ids_admitidas = {p.pk for p in admitidas}
+    pares = set()
+
+    for p in vivas:
+        q, slot, impede = M.par_do_intervalo(d, p)
+
+        if q is None or slot is None or q.pk not in ids_vivas:
+            continue
+
+        par = tuple(sorted((p.pk, q.pk)))
+        pares.add(par)
+        dia = dia_da(p)
+
+        registrar(
+            "B1_par_admitido", d.colaborador,
+            dia, par, d.pk, par,
+        )
+
+        pares_por_dia[
+            (competencia(d.colaborador, dia),
+             d.colaborador_id, dia)
+        ].add(par)
+
+        if cartao:
+            registrar(
+                "B1_par_com_cartao", d.colaborador,
+                dia, par, d.pk, par,
+            )
+
+        if (
+            p.pk in ids_admitidas
+            and estados.get(p.pk) == "aplicavel"
+        ):
+            registrar(
+                "B1_par_testemunha_favoravel",
+                d.colaborador, dia, par, d.pk, par,
+            )
+
+    return pares
+
+
+def causa_catalogo(detalhe, estado):
+    # app/chamados/catalogo/recusa.py:95-106
+    codigo = R.traduzir_recusa(detalhe)[0]
+    return codigo if codigo != "OUTRO" else estado
+
+
+def recusa_atual(d, p):
+    """
+    -> (causa, nivel).
+
+    guarda: recusa identificada antes da escrita.
+    previsao: testemunha real de aplicacao.
+    terminal_possivel: pode sair da fila no primeiro ato.
+    incerta: falta testemunha suficiente em leitura.
+    """
+    exigir(
+        M, "_k6_que_barra", "_data_em_disputa",
+        "espera_na_escrita", "estado_aplicacao_pergunta",
+    )
+
+    # Ordem da unidade real.
+    # app/chamados/services/materializacao.py:2148-2186
+    k6 = M._k6_que_barra(d.colaborador, (p,))
+    if k6:
+        return k6[0], "guarda"
+
+    if M._data_em_disputa(p):
+        return "DATA_EM_DISPUTA", "guarda"
+
+    if M.espera_na_escrita(d, p):
+        return "espera_declarado_x_gravado", "guarda"
+
+    # Guarda de anuencia comum aos tres ramos.
+    # app/chamados/services/materializacao.py:1475-1502
+    if p.tipo_resposta in ("hora", "data_hora", "escolha"):
+        if not J.pergunta_respondida(composta(p)):
+            return "sem_anuencia", "guarda"
+
+    if p.tipo_resposta == "data_hora":
+        exigir(
+            M, "instante_da_resposta_data_hora",
+            "_recusa_ancora_do_slot", "_dia_do_plantio",
+        )
+
+        # app/chamados/services/materializacao.py:1804-1813
+        ts = M.instante_da_resposta_data_hora(p, [])
+        if ts is None:
+            return "data_hora_invalida", "guarda"
+
+        recusa = M._recusa_ancora_do_slot(
+            p, M._dia_do_plantio(p, ts), ts
+        )
+        if recusa:
+            return "ancora_recusada", "guarda"
+
+        # O reuso do chokepoint antecede F6.
+        # app/ponto/registro_batida.py:184-212
+        if janelas.competencia_fechada(d.colaborador, ts):
+            return "COMPETENCIA_APROVADA", "previsao"
+
+        return "data_hora_desfecho_incerto", "incerta"
+
+    if p.tipo_resposta != "hora":
+        # app/chamados/services/materializacao.py:1871-1891
+        return "fora_da_testemunha_hora", "incerta"
+
+    # O plantio de uma irma ja validada exige que a outra
+    # metade tambem esteja validada.
+    # app/chamados/services/materializacao.py:1957-1967
+    par_real = M.par_do_intervalo
+
+    def par_validado(*args, **kwargs):
+        kwargs["irma_validada"] = True
+        return par_real(*args, **kwargs)
+
+    with patch.object(M, "par_do_intervalo", par_validado):
+        leitura = estado_aplicacao(d, p)
+
+    estado = leitura.get("estado")
+    detalhe = leitura.get("detalhe", "")
+
+    if estado == "bloqueada_paridade":
+        # Absolvicao por identidade pode retirar a dona
+        # da proxima passagem.
+        # app/chamados/services/materializacao.py:1661-1686
+        exigir(J, "fato_do_marco_no_espelho")
+
+        if J.fato_do_marco_no_espelho(p) is True:
+            return "PARIDADE", "terminal_possivel"
+
+        return causa_catalogo(detalhe, estado), "previsao"
+
+    if estado in (
+        "bloqueada_data",
+        "bloqueada_competencia",
+        "bloqueada_competencia_entregue",
+        "bloqueada_sem_dia_do_fato",
+        "invalida",
+        "espera_declarado_x_gravado",
+    ):
+        return causa_catalogo(detalhe, estado), "previsao"
+
+    if estado in ("aplicavel", "ja_satisfeita"):
+        return estado, "favoravel"
+
+    return "desfecho_incerto", "incerta"
+
+
+def medir_b2(d, admitidas, estados, pares, cartao):
+    if not cartao or len(admitidas) < 2:
+        return
+
+    # Universo real do materializador, incluindo legado.
+    # app/chamados/services/materializacao.py:2401-2409
+    exigir(M, "perguntas_prontas_da_disputa")
+
+    universo["B2_disputas_com_multiplas_admitidas"] += 1
+
+    k = len(admitidas)
+    favoraveis = sum(
+        estados.get(p.pk) in (
+            "aplicavel", "ja_satisfeita", "carimbada"
+        )
+        for p in admitidas
+    )
+
+    participantes_par = {
+        pid for par in pares for pid in par
+    }
+    k_sem_par = sum(
+        p.pk not in participantes_par for p in admitidas
+    )
+
+    recusadas = []
+
+    for p in M.perguntas_prontas_da_disputa(d):
+        # Reconferencia feita pelo laco real.
+        # app/chamados/services/materializacao.py:2515-2521
+        if p.materializada_em is not None:
+            continue
+        if composta(p).validada_em is None:
+            continue
+
+        causa, nivel = recusa_atual(d, p)
+        dia = dia_da(p)
+
+        if nivel in ("incerta", "terminal_possivel"):
+            registrar(
+                "B2_" + nivel,
+                d.colaborador, dia, p.pk, d.pk, (p.pk,),
+            )
+            continue
+
+        if nivel == "favoravel":
+            continue
+
+        recusadas.append((p, causa, nivel))
+
+        # Uma passagem por principal, na mesma foto.
+        # app/chamados/services/validacao.py:878-879
+        # app/chamados/services/materializacao.py:2493-2521
+        registrar(
+            "B2_" + nivel,
+            d.colaborador, dia, p.pk, d.pk, (p.pk,),
+            avisos=k, excedentes=k-1,
+        )
+        registrar(
+            "B2_causa_" + nivel + "_" + causa,
+            d.colaborador, dia, p.pk, d.pk, (p.pk,),
+            avisos=k, excedentes=k-1,
+        )
+
+        donas_b2[p.pk] = (
+            p.pk, d.pk, d.colaborador_id,
+            dia.isoformat() if dia else None,
+            competencia(d.colaborador, dia),
+            causa, nivel, k, k-1,
+            favoraveis, k_sem_par,
+        )
+
+    # Causas diferentes na mesma disputa.
+    # Causa OUTRO sem discriminacao adicional nao prova
+    # identidade entre motivos tecnicos.
+    causas = {causa for _, causa, _ in recusadas}
+    causas_guardas = {
+        causa for _, causa, nivel in recusadas
+        if nivel == "guarda"
+    }
+
+    if len(causas) >= 2:
+        for p, _, _ in recusadas:
+            registrar(
+                "B2_disputa_causas_distintas",
+                d.colaborador, dia_da(p), d.pk,
+                d.pk, (p.pk,),
+            )
+
+    if len(causas_guardas) >= 2:
+        for p, _, nivel in recusadas:
+            if nivel == "guarda":
+                registrar(
+                    "B2_disputa_guardas_distintas",
+                    d.colaborador, dia_da(p), d.pk,
+                    d.pk, (p.pk,),
+                )
+
+
+def medir_disputa(d):
+    exigir(CM.DecisaoPergunta, "composta")
+    exigir(J, "pergunta_viva", "pergunta_respondida")
+    exigir(F, "disputas_do_chamado_em_lote")
+
+    perguntas = list(
+        d.perguntas.select_related(
+            "disputa__colaborador__empresa",
+            "celula", "chamado_destino",
+        ).prefetch_related("decisoes").order_by("pk")
+    )
+
+    universo["perguntas_em_disputas_abertas"] += len(perguntas)
+
+    # C6 e L-130, a selecao atual da porta inline.
+    # app/chamados/views_cobrar.py:177-181
+    vivas = [
+        p for p in perguntas
+        if J.pergunta_respondida(composta(p))
+        and J.pergunta_viva(p)
+    ]
+
+    universo["vivas_respondidas"] += len(vivas)
+    if len(vivas) < 2:
+        return
+
+    cartao = cartao_alcancavel(d, perguntas)
+    if not cartao:
+        universo["multiplas_sem_cartao_eleito"] += 1
+
+    admitidas = principais_admitidas(vivas)
+    estados = {
+        p.pk: estado_aplicacao(d, p).get("estado")
+        for p in admitidas
+    }
+
+    pares = etapa(
+        d.colaborador_id, "B1",
+        medir_b1, d, vivas, admitidas, estados, cartao,
+    )
+
+    if pares is not None:
+        etapa(
+            d.colaborador_id, "B2",
+            medir_b2, d, admitidas, estados, pares, cartao,
+        )
+
+
+def medir_exposicao():
+    # Le todas as irmas, inclusive de competencia anterior
+    # ou sem dia forte. A disputa pode abranger varios dias.
+    # app/chamados/services/validacao.py:915-920
+    qs = CM.DisputaSupervisao.objects.filter(
+        fechada_em__isnull=True,
+    ).select_related(
+        "colaborador__empresa", "chamado"
+    ).order_by("pk")
+
+    universo["disputas_abertas"] = qs.count()
+
+    for d in qs.iterator(chunk_size=50):
+        etapa(
+            d.colaborador_id, "disputa",
+            medir_disputa, d,
+        )
+
+
+# Escritores conferidos na copia.
+# app/chamados/services/validacao.py:898-913,923-927
+# app/chamados/services/validacao.py:573-577,606-611
+# app/chamados/views_cobrar.py:419-421
+RE_VALIDADA = re.compile(
+    r"^Pergunta \S+ validada por .+ \(erros=\d+\)"
+    r"(?:; hora implausivel confirmada: .*)?$",
+    re.DOTALL,
+)
+RE_FOLGA = re.compile(
+    r"^O199 colab=(\d+) dia=(\d{4}-\d{2}-\d{2}):"
+)
+RE_NAO_GRAVOU = re.compile(
+    r"^HX-LOG-VALIDACAO colab=(\d+) "
+    r"dia=(\d{4}-\d{2}-\d{2}|None):"
+)
+RE_LOTE = re.compile(
+    r"^lote por .+: (\d+) perguntas pedidas, "
+    r"(\d+) validadas, (\d+) recusadas$",
+    re.DOTALL,
+)
+
+ACOES = {
+    "val_perg_disp": RE_VALIDADA,
+    "val_perg_folga": RE_FOLGA,
+    "val_perg_folga_ja": RE_FOLGA,
+    "val_perg_nao_gravou": RE_NAO_GRAVOU,
+    "validou_lote_tela": RE_LOTE,
+}
+
+
+def medir_auditoria():
+    atos = Counter()
+
+    # Sem corte temporal do ato para atribuir competencia.
+    # Um ato posterior pode decidir um fato anterior.
+    qs = LogAuditoria.objects.filter(
+        modelo="PerguntaDisputa",
+        acao__in=ACOES,
+    ).values_list(
+        "acao", "objeto_id", "descricao", "criado_em",
+    ).order_by("pk")
+
+    for acao, pid, descricao, quando in qs.iterator(
+        chunk_size=500
+    ):
+        match = ACOES[acao].match(descricao or "")
+
+        if match is None:
+            formatos_auditoria[acao + "_outro_formato"] += 1
+            continue
+
+        formatos_auditoria[acao + "_casou"] += 1
+
+        if acao == "validou_lote_tela":
+            # Somente mes civil do ato.
+            # Este escritor nao grava as refs.
+            mes = timezone.localtime(quando, TZ).strftime(
+                "%Y-%m"
+            )
+
+            if mes in ("2026-10", "2026-11", "2026-12"):
+                pedidas, validadas, recusadas = map(
+                    int, match.groups()
+                )
+                lote_civil[mes]["cliques"] += 1
+                lote_civil[mes]["pedidas_recibo"] += pedidas
+                lote_civil[mes]["validadas_recibo"] += validadas
+                lote_civil[mes]["recusadas_recibo"] += recusadas
+            continue
+
+        if not pid:
+            formatos_auditoria[acao + "_sem_ref"] += 1
+            continue
+
+        cid_log = None
+        dia_log = None
+
+        if acao != "val_perg_disp":
+            cid_log = int(match.group(1))
+            texto_dia = match.group(2)
+            if texto_dia != "None":
+                dia_log = dt.date.fromisoformat(texto_dia)
+
+        atos[(acao, pid, cid_log, dia_log)] += 1
+
+    por_pid = defaultdict(list)
+    for (acao, pid, cid_log, dia_log), n in atos.items():
+        por_pid[pid].append((acao, cid_log, dia_log, n))
+
+    ids = sorted(por_pid)
+
+    for inicio in range(0, len(ids), 500):
+        lote = ids[inicio:inicio + 500]
+
+        perguntas = CM.PerguntaDisputa.objects.filter(
+            pk__in=lote
+        ).select_related("disputa__colaborador__empresa")
+
+        encontradas = set()
+
+        for p in perguntas:
+            encontradas.add(p.pk)
+            c = p.disputa.colaborador
+
+            for acao, cid_log, dia_log, n in por_pid[p.pk]:
+                if cid_log is not None and cid_log != c.pk:
+                    formatos_auditoria[
+                        acao + "_dono_divergente"
+                    ] += n
+                    continue
+
+                dia = (
+                    dia_da(p) if acao == "val_perg_disp"
+                    else dia_log
+                )
+                mes = competencia(c, dia)
+
+                m = auditoria[(mes, acao)]
+                m["perguntas"].add(p.pk)
+                m["colabs"].add(c.pk)
+                m["disputas"].add(p.disputa_id)
+                m["avisos_projetados"] += n  # linhas do log
+
+                if dia is not None:
+                    m["dias"].add((c.pk, dia))
+
+        for pid in set(lote) - encontradas:
+            for acao, _, _, n in por_pid[pid]:
+                formatos_auditoria[
+                    acao + "_sem_pergunta_atual"
+                ] += n
+
+
+def iso(instante):
+    return instante.isoformat() if instante else None
+
+
+def medir_origem():
+    p 
+
+[truncado em 20000 de 33816 caracteres]
+
+## 20/12 14:48 · sessao f01cf65996b8 · - · - · origem=Ronald (tmux)
+
+- A identidade persistida de `orfao_14h` é MARCO, por colaborador, motivo, data e instância. `batida_origem` tem contrato de família BATIDA. A presença de um par fechado no dia não comprova a entrada cobrada. `app/chamados/models.py:3029-3045,3424-3437`.
+- O detector deixa os PKs em `entradas_pendentes`, enquanto a API pode deixar `entrada_sem_saida.entrada_id`. As datas individuais de `entradas_pendentes` são civis. Cruze PK, colaborador e `Turno.data_turno` retornado pelo juiz. Contexto agregado sozinho não garante associação original. `app/chamados/detector_anomalias.py:34-53`, `app/api/views.py:640-650`, `app/ponto/utils_turno_orfao.py:31-42`, `app/chamados/services/disputa_emissao.py:261-308`.
+- O nascimento efetivo registra `LogAuditoria` com ação `pergunta_emitida`, objeto da pergunta e `valor_depois.destino_no_nascimento`. A ausência de trilha é possível, pois a exceção do log é engolida. `app/chamados/models.py:3685-3699`. Use o instante dessa trilha, preservando casos sem nascimento comprovado como indeterminados.
+- Compare `saida.criado_em` ao instante do nascimento, pois `timestamp` representa a hora da marca. A ordem de commits e a geometria conforme os insumos vigentes no nascimento ficam [nao verificado]. `app/ponto/models.py:27,84`, `app/ponto/turnos.py:3140-3164`.
+- Com a chamada única exigida, o juiz devolve a geometria atual limitada por `timestamp <= ate`, incluindo o dia, entrada, saída e estado aberto. `app/ponto/turnos.py:43,3140-3164`. Uma saída posterior ao nascimento demonstra a cronologia do par atual. A correção jurídica original da cobrança fica [nao verificado] quando os insumos históricos do julgamento não são reconstruídos.
+
+## 20/12 14:48 · sessao 17f310047692 · - · - · origem=Ronald (tmux)
+
+**Vira fatia k/N da DIA-DA-BATIDA-JUIZ-UNICO.** A dona permanece viva e tem mandato explícito sobre a entrada única do juiz, inclusive antes da migração dos 14 sítios do motor. O novo corte exige absorção quando outra obra consome essa entrada ainda em unificação. `app/docs/BACKLOG.md:1929`, `app/docs/CORTES.md:842-845,854-857`.
+
+| Consumidor | Escopo escrito |
+|---|---|
+| `utils_turno_orfao.py` | Entrada do pareador, abrangida pelo contrato da dona. `app/ponto/utils_turno_orfao.py:20-31`, `app/docs/BACKLOG.md:1929` |
+| `detector_anomalias.py` | Consumidor do helper anterior. Seu sítio registrado na catraca civil é E, de exibição. `app/chamados/detector_anomalias.py:29-53`, `app/ponto/tests/test_contract_no_batida_date.py:157-158` |
+| `triagem_batida.py` | Entrada do pareador abrangida pelo contrato da dona. Outros sítios registrados são P e E. `app/ponto/services/triagem_batida.py:129-204`, `app/ponto/tests/test_contract_no_batida_date.py:347-349` |
+| `disputa_emissao.py` | Consome o juiz e contém dois sítios explicitamente classificados como juízo paralelo J. `app/chamados/services/disputa_emissao.py:276-287,797-812`, `app/ponto/tests/test_contract_no_batida_date.py:172-174` |
+
+O caso 52340 e a garantia concorrente entram na matriz da fatia, observada a precedência registrada de DESLIGADO-PORTA-DO-CHAMADO. `app/docs/BACKLOG.md:3448`. A numeração exata k/N e o conteúdo das cópias em voo estão [nao verificado].
+
+## 20/12 14:47 · sessao cccb4d3bdcd6 · - · - · origem=Ronald (tmux)
+
+- A batida reavalia sincronamente em `post_save`, com possibilidade de retornar antes de tomar a trava de Colaborador. A reavaliação pós-commit demonstrada é financeira. `app/ponto/signals.py:245-257`, `app/chamados/reconciliador.py:726-738`, `app/ponto/services/fechamento.py:2243-2284`.
+- Há uma garantia parcial pelo O-OUTBOX. Quando existe evento de célula, o consumidor adquire a trava de Colaborador antes da reavaliação. O nascimento da pergunta atualmente não acorda esse evento. `app/chamados/reconciliador.py:1699-1706,1773-1798`, `app/chamados/signals.py:272-280`.
+- A composição mínima proposta é reavaliar após o commit de ambos os atos pela porta existente, garantindo que o último ato confirmado possa observar ambos. Para perguntas com célula, cabe reaproveitar o O-OUTBOX. Cobertura universal das vivas sem célula permanece [nao verificado]. `app/chamados/reconciliador.py:1372-1418,1848-1880,1975-2061`.
+- O resíduo da corrida nova ainda bloqueia o PRONTO preventivo. A lista ao DP atende o passivo. `CLAUDE.md:118-121,163-172`, `app/docs/BACKLOG.md:3448`.
 
 ## 20/12 14:46 · sessao a2d9eba4ce6c · FILA-LIVRE · sonda · origem=Code
 
@@ -1185,254 +1948,4 @@ O anexo x_5 registra 21.003 testes verdes e ruff zero para o hash informado. Con
 - **Impacto:** medir colaboradores e competências distintos, pares conjuntamente validados cuja contagem diverge das PKs relidas e irmãs recusadas repetidamente no mesmo clique. A elegibilidade vem dos juízes existentes. (`app/chamados/views_cobrar.py:177–179`, `:230–244`, `app/chamados/models.py:3026`, `app/docs/CORTES.md:736`, `:743`). Sem dados de cliques e estados históricos, frequência, minutos e quantidade afetada [nao verificado]. As 105 perguntas censadas no BACKLOG não medem B1 ou B2. (`app/docs/BACKLOG.md:1499`).
 - O corte `ENTRADA-E-LACO-POR-CLASSE-1912-1600` não foi localizado na cópia. Seu conteúdo está [nao verificado].
 
-## 20/12 14:37 · sessao 4cedd1d8b5ae · - · - · origem=Ronald (tmux)
-
-**CONTINUAR**, precedido da medida de impacto por classe causal. A contagem 3→2 não dispara o critério original do laço, embora a repetição das classes justifique esta leitura. `CLAUDE.md:212–218`
-
-- B1 e B2 bloqueiam enquanto defeitos provados no caminho e na entrega obrigatória da O38, independentemente de preexistirem na main. A O38 exige motivo verdadeiro e toast único com contagem. `CLAUDE.md:162–167`, `app/docs/BACKLOG.md:1499`.
-- Reduzir retirando a correção do inline compromete essa entrega. A solução localizada na origem atende MENOS-E-MAIS. `CLAUDE.md:175–180`.
-- A medida exige colabs e minutos por competência, com estratificação pelo atributo causal e validação no universo da competência e na anterior. Os 105 registros históricos da O38 não medem os dois defeitos atuais. `app/docs/CORTES.md:736`, `app/docs/CORTES.md:743`, `app/docs/BACKLOG.md:1499`.
-- O corte ENTRADA-E-LACO-POR-CLASSE-1912-1600 indicado no pedido não foi encontrado na cópia [nao verificado].
-- N2 e N4 são limitações das provas descritas. N1 e N3 exigem determinar se existe bug alcançável pela porta pertinente que compromete a entrega da O38. A ocorrência natural e as condições efetivas de deploy permanecem [nao verificado]. A regra julga individualmente, exige prova pela porta ou dado real e bloqueia na dúvida. `CLAUDE.md:162–170`. [nao verificado]
-- A entrega ainda compreende o RED do caso 25092 em sombra, competência trancada e aberta, com conferência da Batida e do carimbo, e smoke nas duas cascas. `app/docs/BACKLOG.md:1499`. Execução [nao verificado].
-
-## 20/12 14:37 · sessao b0ea3ac7e0ac · - · - · origem=Ronald (tmux)
-
-- **B1 também afeta o lote.** A validação indireta da segunda metade pode fazê-la aparecer como recusada por “Ja validada”, enquanto somente a primeira incrementa a contagem. A classificação admite perguntas de intervalo na classe A. A execução com ambas as referências permanece [nao verificado]. `app/chamados/services/validacao.py:1230–1283`, `app/chamados/tests/test_fila_validar_lote.py:90–91`.
-- **B2 também afeta o lote.** Os avisos das irmãs desaparecem quando a principal grava. O teste comprova a recusa da irmã e um resultado de lote sem informações sobre essa recusa. `app/chamados/tests/test_validar_diz_o_desfecho.py:202–213`, `app/chamados/services/validacao.py:1274–1283`.
-- **Detalhe e fio:** o aviso traduz a causa da primeira irmã para todos os IDs, podendo atribuir a mesma causa a recusas diferentes. Os retornos `nao_gravou` e `ok=False` omitem o campo `irmas`. `app/chamados/services/validacao.py:973–988`, `app/chamados/services/acoes_disputa.py:47–54`, `app/chamados/views.py:534`, `app/chamados/services/fio.py:891`.
-
-**Correção mínima proposta:** expor o mapa de desfechos por PK já recolhido pelo serviço, separar mensagem própria e avisos por dono do erro, acumular recibos por PK e realizar uma releitura final coerente pela composta e pelos juízes existentes. Aplicar a mesma unidade ao lote, preservando as guardas e o contrato das respostas HTTP. `app/chamados/services/validacao.py:130–140,882–969,1230–1283`, `app/chamados/views_cobrar.py:211–244`.
-
-**Leitores:** inline, lote JSON, preview, Copiloto, resposta e trilha da IA, detalhe e fio. `app/templates/chamados/partials/_lista_chamados.html:149–177`, `app/chamados/views_cobrar.py:291–297,417–421`, `app/templates/chamados/partials/_lote_preview.html:6–9`, `app/templates/core/_copiloto.html:256`, `app/core/views_ia.py:181–203`, `app/chamados/views.py:534`, `app/chamados/services/fio.py:891`.
-
-**REDs:** estender a prova do par para POST inline e lote, com duas validações, duas batidas e nenhuma recusa indevida. Estender a prova de apresentação para duas principais e uma irmã recusada, exigindo uma ocorrência do aviso por PK no JSON e no toast real. Acrescentar ao teste do lote a apresentação da recusa da irmã. `app/chamados/tests/test_bug_par_projetado.py:138–153`, `app/chamados/tests/test_validar_diz_o_desfecho.py:202–213,331–381`. Execução dos REDs [nao verificado].
-
-## 20/12 14:37 · sessao 1ea2920edfe8 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a medicao do aval e reconferir | onde: CLAUDE.md:29
-
-## 1. Conferência das seis divergências da V1
-
-| Nº | Divergência de x_4 | Resolvida pela V2? | Prova em x_1 |
-|---|---|---|---|
-| 1 | Ordem das travas atribuída à E1 | **Sim** | “Colaborador antes de Disputa, Chamado e Pergunta, por transacao, com os donos em ordem de PK” |
-| 2 | Aval E4B substituído | **Sim** | “PACOTE-0612-1205 item 3 e LIBERA-E4B-0612-1550” |
-| 3 | Proibição generalizada de `on_commit` | **Sim** | “nos fluxos sujeitos ao contrato do outbox” e “respeitar os usos de on_commit previstos nos desenhos aprovados” |
-| 4 | Modelo de brief sem localização provada | **Sim** | “bloco CODEX item 5(a) da skill cura-e-selos, pelo rito da petrea” |
-| 5 | Contagem de verificadores | **Não — DIVERGÊNCIA** | Permanece “48 verificadores, 30 com bloqueio”. |
-| 6 | Definição da medida do PRONTO | **Não — NOTA** | Permanece a redação da V1. A fórmula e a janela permitem o cumprimento, com os detalhes técnicos definidos pela sessão. |
-
-## 2. Conferência das fontes
-
-| Referência | Vigência e fidelidade da V2 | Fonte conferida |
-|---|---|---|
-| E1-ORDEM-POR-TRANSACAO | **Viva. Correta.** Colaborador primeiro, ordem por transação e PK crescente. | `app/chamados/tests/test_e1_v13_ordem.py:3-7`, `app/chamados/models.py:3241-3249,3277-3306`. |
-| LEIS-MADRUGADA-2711-0825, item 4 | **Viva. Correta.** O chamador adquire a trava da Empresa antes do dono, e a porta confere. | `app/docs/PROMPTS.md:3122`, `app/folha/export.py:599-618,650-665`, `app/chamados/tests/test_e4c_f5_c4_red.py:1128-1149`. |
-| PACOTE-0612-1205, item 3 | **Vigente no escopo citado.** Objetivo de evitar veto silencioso e proibição de travar toda Empresa em toda regen. A escolha do mecanismo foi delegada ao Code. | x_2 `PROMPTS.md:3574`. |
-| LIBERA-E4B-0612-1550 | **Correta.** Aprovou a solução técnica do outbox. O consumidor executa o recálculo em transação própria, com tratamento do veto. | `app/docs/PROMPTS.md:3591`, x_2 `RELATO.md:529`, `app/chamados/reconciliador.py:1744-1770`. |
-| O-OUTBOX-CONTRATO-DE-ENTRADA | **Vivo. Correto.** Evento durável no mesmo atomic da lavra, processamento posterior pelo consumidor. | `app/docs/CORTES.md:565`, x_2 `CORTES.md:567`, `app/ponto/portas/celula.py:1557-1566`, `app/chamados/reconciliador.py:1655-1666`. |
-| ATOMICIDADE-DA-PORTA | **Viva. Correta.** Transação, selo AST e prova por `TransactionTestCase`. | `app/docs/PROMPTS.md:1327`, `bin/tests/test_atomicidade_da_porta.sh:2-14,90-106`. |
-| PORTA-CONFERE-TRAVA | **Viva como conduta implementada.** Obra fechada como feita. A guarda confirma a trava do dono. | x_2 `BACKLOG.md:2140`, `app/docs/CORTES.md:710`, `app/chamados/services/trava_do_colaborador.py:92-112`. |
-
-A ressalva sobre `on_commit` é necessária e correta. Há usos expressamente previstos no FECHAMENTO-ONLINE, no E2 e no próprio registro das travas. (`app/ponto/services/fechamento.py:2184-2200,2282-2284`, `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:1-9`, `app/chamados/services/trava_do_colaborador.py:78-84`.)
-
-**Nota de precisão:** O-OUTBOX-CONTRATO-DE-ENTRADA consta formalmente entre os cortes classificados como atos em `app/docs/LEIS.md:212,391`. Sua utilização como referência de desenho aprovado está correta.
-
-## 3. Recontagem de x_3
-
-Critério adotado: uma colheita direta de `verif_*/r.rc` por resultado, entre 19/12 às 19h e 20/12 às 14h. Referências a lançamentos, verificadores futuros e repetições narrativas foram excluídas.
-
-| Resultado | Quantidade | Linhas do x_3 |
-|---|---:|---|
-| Com bloqueio | 24 | 649, 668, 673, 702, 714, 739, 900, 992, 1021, 1025, 1040, 1067, 1109, 1131, 1219, 1225, 1233, 1306, 1333, 1339, 1341, 1376, 1384, 1401 |
-| Sem bloqueio | 19 | 631, 632, 675, 781, 786, 855, 859, 877, 919, 922, 923, 972, 987, 1058, 1080, 1108, 1182, 1362, 1444 |
-| RC 0 sem veredito informado | 1 | 1164 |
-| Não abertos | 7 | 621, 704, 910, 1013, 1135, 1291, 1313 |
-| Superado, RC 9 | 1 | 1300 |
-| **Total** | **52** | |
-
-O registro adicional da pr3 confirma uma colheita às 08:14 com sete bloqueios (x_3 `RELATO:21`). Incluindo-o, temos:
-
-- **53** retornos registrados.
-- **44** laudos com veredito conhecido.
-- **25 com bloqueio e 19 sem bloqueio**, respectivamente 56,8% e 43,2%.
-
-A origem dos 48/30 no RELATO integral permanece [nao verificado].
-
-A recorrência da escrita concorrente está demonstrada por exemplos de savepoint, releitura sob trava, inversão da ordem e efeito anterior ao commit (x_3 `RELATO:649,702,1131,1225,1306,1376`). A proporção “perto de metade” permanece [nao verificado]. [nao verificado]
-
-**Classificação — DIVERGÊNCIA.** A cifra é apresentada como medida factual que fundamenta a conduta. Embora nenhuma condição do PRONTO dependa de atingir determinado percentual, a LEI-AKITA 8 exige correspondência entre o rótulo, a conta e o universo medido (`CLAUDE.md:29-30`, `app/docs/LEIS.md:61`). A cifra precisa ser corrigida ou retirada antes do registro.
-
-## 4. Viabilidade do PRONTO
-
-**Cumprível com os mecanismos de registro existentes.** A existência integral dos registros necessários para a janela histórica permanece [nao verificado].
-
-A V2 fixa em x_1:
-
-- Unidade de rendimento — verificadores sem bloqueio sobre o total.
-- Janela — 24 horas anteriores e 24 posteriores à entrada em vigor da conduta.
-- Unidade complementar — bloqueios que citam cada lei.
-
-A sessão pode definir, pela PARADA 5, o instante de referência, as fronteiras das janelas, a identificação de chamadas distintas, o tratamento de retornos sem laudo e a contagem de citações por achado. (`.claude/skills/paradas-e-avais/SKILL.md:40-46`.)
-
-Existem fontes apropriadas para essa decisão técnica:
-
-- `chamadas.log`, com identificação das chamadas e seus resultados (`bin/codex_limite_estado.py:49-79`).
-- Laudos com contagem explícita de bloqueios (`.claude/skills/codex-e-agentes/SKILL.md:61-69`).
-- Registro de triagem por chamada (`bin/disjuntor.py:1678-1682,1701-1728`).
-
-**NOTA:** Recomendo contar os laudos concluídos de todas as voltas, preservando a mesma unidade nos dois períodos. O contador existente de chamadas inclui qualquer RC (`bin/codex_limite_estado.py:71-79`). As exclusões precisam constar da medida, conforme o contrato de entrada de métricas da skill (`.claude/skills/cura-e-selos/SKILL.md:16`).
-
-## 5. Local, rito e selos
-
-**O local existe.** O CODEX 5(a) já exige leis dos sítios tocados e conferência da ordem das travas (`.claude/skills/cura-e-selos/SKILL.md:38-45`).
-
-**Aplica-se o rito da pétrea.** Para esta conduta, posterior ao corte de 12/12, o Codex constrói na cópia e o opus realiza a conferência final completa, com `APROVA-DIFF` antes do merge. (`CLAUDE.md:293-306`.)
-
-**Há um detalhe de referência a observar.** O selo das regras preservadas:
-
-- Congela as linhas existentes de CLAUDE.md e das skills em `claude_md_linhas.ref` (`bin/tests/test_claude_md_regras_preservadas.sh:116-121`).
-- Mecanicamente, acusa linhas antigas que desapareceram. Uma inserção aditiva preserva essa condição (`bin/tests/test_claude_md_regras_preservadas.sh:125-128`).
-- Prescreve regravar a referência no mesmo commit quando houver mudança legítima do texto por aval (`bin/tests/test_claude_md_regras_preservadas.sh:120-121`).
-
-A atualização estritamente aditiva da referência, pelo rito existente, é compatível com a proibição de alterar selo ou teto. Preserva os critérios do próprio selo. (`bin/tests/test_claude_md_regras_preservadas.sh:116-128`.)
-
-## 6. Confronto com os cortes vivos
-
-- **Moratória de ferramenta.** A condição de encerramento foi satisfeita pelos pousos do comboio. O BACKLOG registra expressamente a queda da trava. (`app/docs/BACKLOG.md:1198,1530,2561,3376`.)
-- **CONSTRUTOR-COM-RECORTE-1912-1620.** A independência do verificador continua exigida. A inclusão da conferência explícita das leis é compatível com esse corte e com a conferência já prevista no CODEX 5(a). (`app/docs/CORTES.md:860`, `.claude/skills/cura-e-selos/SKILL.md:38-45`.)
-- **Lei nova.** A conduta aplica referências preexistentes, conforme a LEI-AKITA 4 e o objetivo de x_1. (`CLAUDE.md:21-23`.)
-
-## DIVERGÊNCIA
-
-**D1 — Medição afirmada sem correspondência demonstrada na fonte fornecida.** A V2 conserva os números 48/30 e a proporção aproximada por classe, apesar da divergência demonstrada na recontagem de x_3. (`CLAUDE.md:29-30`.)
-
-**Frase corrigida:**
-
-> Na amostra fornecida do RELATO de 19/12 19h a 20/12 14h, 25 dos 44 laudos com veredito conhecido apresentam bloqueio. Há casos comprovados de escrita concorrente, ordem de travas e efeitos fora da transação. A contagem integral e a distribuição por classe serão conferidas na fonte.
-
-## NOTAS
-
-- O item 6 da V1 pode ser resolvido pela PARADA 5, sem novo aval de mérito.
-- A guarda `exigir_colaboradores_travados` confirma a trava. A releitura está em `donos_relidos_sob_a_trava` (`app/chamados/services/trava_do_colaborador.py:92-112`).
-- Existe também `exigir_entrega_travada`, inclusive com conferência da ordem (`app/folha/export.py:650-665`).
-- A execução dos selos, a autorização do atalho e o conteúdo integral dos dois laudos mencionados em x_1 permanecem [nao verificado].
-
-Nenhuma outra divergência material identificada nas fontes examinadas.
-
-## Parágrafo exato para a skill
-
-> Todo brief de construtor cujo diff toca porta de escrita cita, com arquivo:linha, as leis e cortes aplicaveis: ATOMICIDADE-DA-PORTA, E1-ORDEM-POR-TRANSACAO, PORTA-CONFERE-TRAVA, LEIS-MADRUGADA-2711-0825 item 4, O-OUTBOX-CONTRATO-DE-ENTRADA e PACOTE-0612-1205 item 3 com LIBERA-E4B-0612-1550. Usa as guardas existentes onde cabem e pergunta: o cadastro usado na decisao e relido sob a trava? Respeita os usos de on_commit previstos nos desenhos aprovados. O verificador confere o diff independentemente e nomeia a lei ou corte violado nos bloqueios correspondentes.
-
-## 20/12 14:36 · sessao 90af1b5129bd · BECO-FATIA-3-EXPORT-FORA · sonda · origem=Code
-
-RESUMO: achado | proximo: abrir contrato e completar envelope das comps 11/12 antes do pouso | onde: app/folha/export.py:1426
-
-## 1. Integridade da sonda
-
-| Competência | Universo | Varridos | Erros |
-|---|---:|---:|---|
-| 10/2026 | 1.016 | 1.016 | Zero |
-| 11/2026 | 1.016 | 1.016 | [nao verificado] |
-| 12/2026 | [nao verificado] | [nao verificado] | [nao verificado] |
-
-O envelope termina no meio de `pos_demissao_cura` da competência 11. A execução completa, o código de saída e eventual prazo excedido estão [nao verificado].
-
-Os números abaixo são os fornecidos pelo envelope. A conferência independente do script `sonda.py` está [nao verificado]. As referências identificam os sítios correspondentes no código.
-
-## 2. Efeito por competência e sítio
-
-P/R = minutos previstos/realizados lavrados nos dias apontados.
-
-| Comp. | Sítio e causa | Colabs | Dias | Minutos P/R |
-|---|---|---:|---:|---:|
-| 10 | Retenção acrescenta | 2 | 2 | 1.248/300 |
-| 10 | Raio-X acrescenta | 2 | 2 | 1.248/300 |
-| 10 | Informativo rescisão retira | 19 | 19 | 9.795/0 |
-| 10 | Informativo rescisão acrescenta | 1 | 1 | 720/0 |
-| 10 | Borda dispensa indevida | 10 | 10 | 5.300/2.800 |
-| 10 | Prontidão — recorte inclui fora | 34 | 34 | 11.303/0 |
-| 10 | Prontidão — recorte perde dentro | 6 | 79 | 56.112/53.749 |
-| 11 | Informativo rescisão retira | 8 | 8 | 3.680/0 |
-| 11 | Borda dispensa indevida | 8 | 8 | 4.660/1.326 |
-| 11 | Demais contadores | [nao verificado] | [nao verificado] | [nao verificado] |
-| 12 | Todos os sítios | [nao verificado] | [nao verificado] | [nao verificado] |
-
-Referências dos sítios: `app/folha/export.py:1350`, `:1389`, `:1472`, `:1257`, `app/folha/fora_da_folha.py:119`, `app/folha/views.py:632`.
-
-### IDs — competência 10
-
-- **Retenção e Raio-X:** 866 (29/09), 993 (15/10). Mesmos dois casos. `app/folha/fora_da_folha.py:125`.
-- **Borda:** 104, 408, 441, 457, 746, 929, 939, 954, 963, 977. `app/folha/export.py:1472`.
-- **Informativo acrescenta:** 741 (04/10). `app/folha/export.py:1389`.
-- **Informativo retira:** 228, 325, 370, 400, 417, 576, 643, 666, 667, 782, 786, 840, 863, 931, 946, 951, 955, 970, 997. `app/folha/export.py:1389`.
-- **Recorte inclui fora:** 126, 138, 228, 325, 338, 367, 370, 388, 400, 417, 422, 432, 443, 576, 643, 666, 667, 698, 744, 782, 786, 840, 855, 863, 890, 931, 942, 943, 946, 951, 955, 959, 970, 997. `app/folha/export.py:1263`.
-- **Recorte perde dentro:** 60, 97, 639, 741, 866, 993. `app/folha/export.py:1268`.
-
-A mudança efetiva do percentual de prontidão permanece [nao verificado]. A função utiliza valores materializados quando disponíveis e limita o percentual a 100%. `app/folha/export.py:1222`, `:1254`, `:1281`.
-
-### IDs — competência 11
-
-- **Borda:** 79, 343, 518, 769, 884, 912, 981, 984. `app/folha/export.py:1472`.
-- **Informativo retira:** 292, 318, 373, 427, 569, 967, 1033, 1043. `app/folha/export.py:1389`.
-
-### Pós-demissão
-
-| Comp. | Classe | Colabs | Dias | Minutos P/R |
-|---|---|---:|---:|---:|
-| 10 | Cura | 347 | 9.886 | 22.260/0 |
-| 10 | DP | 11 | 310 | 19.650/6.727 |
-| 11 | Cura | 400 | 11.589 | 18.900/0 |
-| 11 | DP | [nao verificado] | [nao verificado] | [nao verificado] |
-| 12 | Ambas | [nao verificado] | [nao verificado] | [nao verificado] |
-
-Os 347 e 400 representam o universo classificado como cura pela sonda. O efeito individual no TXT ou na prontidão desses universos está [nao verificado]. O leitor já classifica os dias fora do vínculo. `app/escala/services/leitor_celula.py:45`, `:517`.
-
-IDs DP da 10: **41, 279, 457, 510, 676, 681, 743, 746, 851, 890, 904**. IDs de cura constam integralmente nos respectivos campos `pos_demissao_cura.ids` do envelope.
-
-### TXT
-
-| Comp. | Colabs com TXT alterado, gravado | Colabs com TXT alterado, lido | Linhas retiradas/acrescentadas | TXT já entregues afetados |
-|---|---|---|---|---|
-| 10 | 2 — 866, 993 | 2 — mesmos IDs | 4/0 em cada leitura | [nao verificado] |
-| 11 | 1 — 993 | 1 — mesmo ID | [nao verificado] | [nao verificado] |
-| 12 | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] |
-
-Os casos visíveis passam de `entra` a `fora`. A montagem exclui esses colaboradores em `app/folha/export.py:829` e `:840`.
-
-A prova de alteração de TXT já entregue exigiria a comparação com o registro vigente por empresa e competência. `app/folha/export.py:668`, `:743`, `:785`. O envelope não fornece essa prova [nao verificado].
-
-## 3. ENTRADA-DE-OBRA
-
-**Passa.** Somente na competência 10 há 22 colaboradores distintos com alteração efetiva na retenção ou no informativo rescisão, sendo dois na retenção e vinte no informativo. Incluindo a dispensa indevida de borda, são 32 distintos. Contagem derivada dos IDs fornecidos. `app/folha/export.py:1350`, `:1389`, `:1472`.
-
-Dinheiro errado já exportado permanece [nao verificado]. A entrada pelo critério quantitativo está satisfeita.
-
-## 4. Contrato da obra
-
-| Sítio | Contrato |
-|---|---|
-| Retenção e informativo | `_dias_sem_decisao` consulta o juiz T4.2 `_fora` pela ata e data, conservando a lista única dos dois consumidores. `app/folha/export.py:1426`, `app/escala/services/leitor_celula.py:38` |
-| Borda da demissão | Respeitar `DENTRO`, `FORA_NA_BORDA`, `POS_DEMISSAO_CURA` e `POS_DEMISSAO_DP`, inclusive o fato lavrado e a lâmpada dispensada. `app/escala/services/leitor_celula.py:15`, `:60` |
-| Raio-X | Consumir a mesma classificação e os mesmos dias publicados pela retenção. `app/folha/fora_da_folha.py:119`, `app/folha/views.py:632` |
-| Prontidão | Usar o vínculo julgado e os mapas de minutos da grade da célula, incluindo abonos, limite diário e denominador zero. `app/folha/export.py:1257`, `app/ponto/services/dia_pago.py:399` |
-
-**Casos RED exigidos**
-
-- 866 em 29/09 e 993 em 15/10 — retenção, Raio-X, classificação e linhas TXT concordam. `app/folha/export.py:1096`, `app/folha/fora_da_folha.py:125`.
-- 104 em 24/09 — fato lavrado na borda conserva o dia dentro. Testar também a borda com ausência abonada e lâmpada dispensada. `app/escala/services/leitor_celula.py:60`.
-- 228 em 15/10 e 741 em 04/10 — retirada e acréscimo no informativo, sem retenção do desligado. `app/folha/export.py:1380`, `:1389`.
-- Pós-demissão sem batida apurável recebe cura. Com batida apurável recebe tratamento DP e conserva a ocorrência para investigação. `app/escala/services/leitor_celula.py:45`, `app/ponto/services/cartorio.py:1750`.
-- 60 e 97 — prontidão conserva os dias de trabalho do recorte, com paridade entre leitura e materialização. `app/ponto/services/dia_pago.py:399`, `app/ponto/services/fechamento.py:1319`.
-
-**Dependências de pouso** [nao verificado]
-
-- **INTERVALO:** repetir o RED de pausa isolada e o comparativo monetário após o pouso da autoridade do intervalo. `app/folha/export.py:1286`, `:1332`.
-- **COMPETENCIA:** integrar a guarda unificada da competência paga antes de liberar qualquer escrita. `app/folha/export.py:668`, `app/docs/BACKLOG.md:2546`.
-
-**Vedação absoluta:** nenhuma regravação de competência exportada. Divergências históricas seguem para conferência do DP, usando comparação de leitura com o TXT vigente. `app/folha/export.py:743`, `:802`.
-
-O contrato pode avançar pelo critério quantitativo demonstrado. A cobertura integral das competências 11 e 12 e o impacto sobre TXT entregues continuam [nao verificado].
-
-_5681 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5685 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
