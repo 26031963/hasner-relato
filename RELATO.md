@@ -671,6 +671,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 21:57 colhido PISTA-PESO verif_c9/r.rc (21:51 rc=3): nao abriu porque a volta_c9 saiu vermelha; a c10 refaz os dois.
 - 21:57 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: regra da volta 4 -> Codex leitura decisao_c4; construtor depois dela.
 - 21:57 DESPACHO PISTA-PESO: cura do selo da volta 9 -> Codex construtor_c10, na espera de vaga se as duas estiverem ocupadas.
+- 21:59 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO construtor_mi2/r.rc (21:56 rc=0): trilha sem o carimbo cru e teste da declaracao com cobranca viva; diff conferido, cinco mutantes aplicam.
+- 21:59 P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO: prova da mi2 no ar sobre 3df2eb96e (recorte com a catraca junto, volta e verificador em cadeia). O recorte da mi1, superado, foi encerrado, com o job dele na pista3 cancelado.
+- 22:01 colhido PISTA-PESO construtor_c10/r.rc (21:58 rc=0): uma linha no selo; test_rm_com_guarda.sh passou na copia. Volta e verificador da c10 em cadeia sobre d7c8be77d, na vez da VM.
 - 20:26 colhido SEM-TRANSBORDO-VM-V2-1912-2025 r.rc (20:24 rc=0): conferencia vermelha, 5 divergencias na regra de escolha; devolvido ao chat, nada registrado
 - 20:26 colhido HAIKU-INSUMO-WKGOV-V2-pre r.rc (20:24 rc=0): texto corrigido verde, 0 divergencias; nada registrado, espera o aval
 - 20:26 colhido PIRAMIDE-DOS-JUIZES construtor_p3a/r.rc (20:24 rc=0): guarda entregue, 3 arquivos, 101 de 103 perguntas classificadas, 26 arestas, passivo 3 (FE05, HL31, status_do_dia_lavrado); testes ainda nao rodados
