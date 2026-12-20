@@ -1,7 +1,84 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 09:23** · publicado em **20/12/2026 09:24** (UTC-3)
+> Ultima resposta processada: **20/12/2026 09:36** · publicado em **20/12/2026 09:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 09:36 · sessao 911f52b471e6 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a permanencia incondicional das 35 fichas no lote | onde: app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:52
+
+## DIVERGENCIA — 1 restante
+
+O V2 define o lote como **“TODA violacao comprovada da matriz”**, mas determina que **“as 35 continuam dentro dele”**. A segunda determinação dispensa a comprovação individual exigida pela primeira e pelo ADR. (Anexo x_1; ADR 0004:52.)
+
+Há evidência concreta:
+
+- **NK28:** o leitor atual consulta `estado_da_porta` e formata sua resposta. A permanência do recálculo histórico está [nao verificado]. (`app/folha/porta_export.py:1428-1429`; anexo x_3, achados de triagem.)
+- **CO45:** o CSV seleciona uma competência, enquanto a consulta pessoal percorre todas. A equivalência das perguntas exige demonstração antes da migração. (`app/colaboradores/views.py:2044-2046,2072`; ADR 0004:52.)
+
+O próprio laudo das 35 identifica a coluna R como conjunto de candidatos à guarda. O V2 também deixou de exigir expressamente o motivo individual de permanência ou saída. (Anexo x_3, §3; anexo x_1.)
+
+**Frase corretiva**, substituindo “as 35 continuam dentro dele, sem prioridade propria”:
+
+> As 35 fichas anteriores entram obrigatoriamente na reconciliacao do censo, sem prioridade propria; permanecem no lote as que tiverem violacao comprovada, com motivo e prova registrados por ficha para permanencia, saida ou lacuna [nao verificado].
+
+## Conferência das cinco divergências do 0920
+
+| Divergência do x_5 | Resultado | Fundamentação |
+|---|---|---|
+| 1. Substituição do corte literal | Resolvida | “Substitui expressamente o item do primeiro lote” e PRONTO exige CORTES e ADR atualizados. (`app/docs/CORTES.md:864`; anexo x_1.) |
+| 2. Cobertura insuficiente da P3 | Resolvida | “Complementar o censo com as perguntas e os consumidores que ela nao cobre”. A complementação alcança precisamente os limites identificados na guarda. (`app/core/management/commands/gerar_diagrama.py:979-986,1066-1104`; anexo x_1.) |
+| 3. Classificação insuficiente | Parcialmente resolvida | “Entra na lista como lacuna a classificar no dossie da propria fatia” impede a exclusão silenciosa por falta de camada. Falta reconciliar individualmente as 35, conforme a divergência acima. (Anexos x_1 e x_5, divergência 3.) |
+| 4. Atribuição da violação | Resolvida por autonomia técnica | A ordenação recebe critério definido no aval. A atribuição operacional compete à sessão pela PARADA 5. (`ADR 0004:24,26,61`; `.claude/skills/paradas-e-avais/SKILL.md:40-46`.) |
+| 5. PRONTO inexequível pela guarda | Resolvida | O V2 exige extração após o pouso, censo complementar, totais comprovados e lacunas explícitas. Existe caminho de execução em leitura com essas condições. (Anexo x_1; `app/core/management/commands/gerar_diagrama.py:956-1122`.) |
+
+## NOTAS
+
+### 1. Atribuição da violação
+
+É encaixe técnico. A PARADA 5 atribui ao Code a decisão de “ordem e encaixe na fila por DEPENDENCIA DE CODIGO”, registrada em uma linha no RELATO. (`.claude/skills/paradas-e-avais/SKILL.md:40-46`.)
+
+O ADR já estabelece três critérios:
+
+- A unidade é a **pergunta respondida, com a função que a responde**. (ADR 0004:24.)
+- Na matriz, a linha representa quem lê e a coluna quem é lido. (ADR 0004:26-35.)
+- A migração ocorre uma pergunta por vez, da base para cima. (ADR 0004:61.)
+
+A sessão pode adotar a regra proposta no x_5, atribuindo a aresta à origem leitora e o recálculo à pergunta cuja resposta foi duplicada. A escolha específica permanece técnica e deve ser registrada no RELATO. (Anexo x_5, divergência 4; PARADA 5, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.)
+
+### 2. Lacunas e lista ordenada
+
+Os dois requisitos são conciliáveis. Uma organização possível da lista, pela PARADA 5, é:
+
+- Camadas 0, 1, 2 e 3, em ordem ascendente.
+- Ao final do documento, lacunas sem camada demonstrada, identificadas como pendentes de classificação.
+- Após a classificação no dossiê, inserção da pergunta na posição correspondente antes da sua migração.
+
+Essa posição documental preserva a ordem das perguntas classificadas. A posição operacional da lacuna permanece [nao verificado] até a classificação. (Anexo x_1; ADR 0004:61; `.claude/skills/fila-e-dossie/SKILL.md:32-35`.)
+
+### 3. Conferência dos fatos citados
+
+| Fato | Conferência |
+|---|---|
+| CORTES.md:864 | Confere. “1o lote = as 35 fatias que a leitura contou (34 fichas de dinheiro e a HL31)”. (`app/docs/CORTES.md:864`.) |
+| ADR:61 | Confere. Primeiro lote de 35, uma pergunta por vez, da base para cima. (ADR 0004:61.) |
+| RELATO:475 | O conteúdo existe. A resposta pela opção B também consta do registro vivo. (Anexo x_2, RELATO:475 e 46; `app/docs/RELATO.md:431`.) |
+| Registro com camadas 1 e 2 | Confere. A guarda admite exclusivamente essas duas classificações. (`app/core/juizes.py:1523-1635`; `app/core/management/commands/gerar_diagrama.py:979`.) |
+| Duas não classificadas | Confere. Uso humano/smoke da porta e horas do PAR. (`app/core/juizes.py:1638-1643`.) |
+| Dois padrões nominais de recálculo | Confere. FE05 e HL31. (`app/core/management/commands/gerar_diagrama.py:1031-1032,1066-1089`.) |
+| NE2 fora dos detectores | Confere. O limite `max(hoje, data_inicio) if data_inicio else hoje` aparece na autoridade e na função de tela. (`app/escala/models.py:1113`; `app/escala/services/fase_na_tela.py:25`.) |
+| P3 construída em cópia | Confere pelo anexo x_2, RELATO:1182-1194. Pouso [nao verificado]. | [nao verificado]
+| Atalho v11.2 autorizado às 00:39 | [nao verificado]. |
+
+### 4. Compatibilidade e execução
+
+- A ampliação do lote preserva a autoridade única, a camada aberta e a migração da base para cima. (`app/docs/LEIS.md:60,139-140`; ADR 0004:19-24,61.)
+- O censo e o registro documental são executáveis respeitando os proibidos do aval. Os atos protegidos continuam exigindo `!` quando uma futura fatia os alcançar. (Anexo x_1; `CLAUDE.md:190-192`.)
+- As fatias que dependerem de juiz em unificação por outra obra viva seguem para a respectiva dona. (`app/docs/CORTES.md:854-855`.)
+- No registro, cabe sincronizar também o BACKLOG, cuja descrição ainda menciona o lote de 35. (`app/docs/BACKLOG.md:2402`; anexo x_2, BACKLOG:2404.)
+- Os totais exaustivos por camada e o impacto em produção permanecem [nao verificado].
+
+**Conclusão:** corrigida a permanência incondicional das 35, os demais pontos do V2 são compatíveis com o ADR, as leis e o rito da obra. (Anexo x_1; ADR 0004:24,52,61; `.claude/skills/paradas-e-avais/SKILL.md:40-46`.)
 
 ## 20/12 09:23 · sessao d782b47e1b6e · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -1837,12 +1914,4 @@ As quatro hospedeiras compartilham o partial. A correção deve abranger também
 
 Testes dos contraexemplos e incidência em produção [nao verificado]. Nenhum arquivo alterado. [nao verificado]
 
-## 20/12 08:17 · sessao bb5cbae46cf8 · - · - · origem=Ronald (tmux)
-
-- **B4 — manter.** Confirmado. Já ocorria na main ao trocar selects. A pr3 introduz o mesmo defeito na busca digitada. Bug no caminho da fatia. Mover a atribuição do total da linha 94 para o `onerror` da linha 224, executado em cada montagem. RED: abrir 131 pessoas, buscar 60, segurar o lote e exigir o rótulo com total 60. (`app/templates/colaboradores/partials/painel_situacional.html:24-25,94,146-150,224,257`).
-- **B5 — encaminhar ao ESMERIL do live-cell.** Confirmado e preexistente. A atualização da linha ignora o filtro vigente. O agravamento pela pr3 permanece [nao verificado]. O caminho de correção fica na substituição da linha e na reaplicação do filtro após essa substituição. (`app/static/js/live-cell.js:34-52`, `app/templates/colaboradores/partials/painel_situacional.html:112-141`, `CLAUDE.md:167-169`).
-- **B6 — manter.** Confirmado. Enter já submetia os selects à hospedeira na main. A pr3 passa a enviar também `q`, afetando os filtros próprios de Vínculos e Chamados. Regressão criada. Interceptar o submit local e chamar a porta existente. RED: digitar, pressionar Enter e verificar URL hospedeira intacta, painel aberto e pesquisa aplicada. (`app/templates/colaboradores/partials/painel_situacional.html:238-259`, `app/colaboradores/views.py:38-52`, `app/chamados/views.py:761-769`).
-
-Os quatro hospedeiros convergem no mesmo partial, portanto as correções locais de B4 e B6 atendem aos quatro caminhos de abertura. Resultado no navegador após correção [nao verificado]. (`app/templates/core/dashboard2.html:13-26`, `app/templates/core/painel_operacional.html:139`, `app/templates/chamados/painel_gestao.html:17`, `app/templates/colaboradores/vincular.html:27`, `app/templates/colaboradores/partials/botao_painel_situacional.html:29-41`).
-
-_5543 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
