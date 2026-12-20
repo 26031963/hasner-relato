@@ -1,7 +1,203 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 08:05** · publicado em **20/12/2026 08:04** (UTC-3)
+> Ultima resposta processada: **20/12/2026 08:06** · publicado em **20/12/2026 08:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 08:06 · sessao 21714ce9a2b4 · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar sonda na sombra e colher casos reais | onde: app/ponto/services/fechamento.py:2019-2031,2069-2081
+
+## 1. Sonda PREVISTO-FILA-DO-OPUS
+
+**Impacto em produção [nao medido].** Os dois mensais mencionados no aval pertencem ao defeito já tratado pelos invalidadores. O saldo dos itens (1) e (2) permanece condicionado a caso real medido. `app/docs/CORTES.md:803`
+
+O script consulta os juízes reais de competência, entrega, guarda, tranca e prontidão. As coincidências temporais do item (1) são candidatas à investigação de concorrência. `app/ponto/services/fechamento.py:1835,1932,1962,2025-2031`, `app/folha/export.py:668,1201,1271-1277`
+
+```python
+# SOMBRA — leitura de fechamento_lido e prontidao.
+import datetime as dt
+import traceback
+from copy import copy
+from collections import defaultdict
+from django.db import connection, transaction
+from django.db.models import Q
+from django.utils import timezone
+from core.models import LogAuditoria
+from colaboradores.models import HistoricoVinculo
+from ponto.models import FechamentoMensal, PeriodoFechado
+from ponto.services.fechamento import (
+    empresas_com_competencia_guardada, competencias_do_fato,
+    periodo_trancado, fechamento_lido,
+)
+from folha.models import ExportacaoDominio
+from folha.export import (
+    competencia_entregue, janela_competencia,
+    grade_do_fechamento, prontidao,
+)
+
+def dia(t):
+    return timezone.localtime(t).date()
+
+def sondar(bloco):
+    conta = defaultdict(set)
+    cache = {}
+    qs = FechamentoMensal.objects.select_related(
+        'colaborador__empresa').order_by()
+    if bloco in (1, 3):
+        qs = qs.filter(Q(previsto_em__isnull=False) |
+                       Q(derivado_em__isnull=False))
+
+    for f in qs.iterator(chunk_size=200):
+        c = f.colaborador
+        m, a, e = f.mes, f.ano, c.empresa_id
+        if not e:
+            continue
+        k = (e, m, a)
+        if k not in cache:
+            cache[k] = (
+                competencia_entregue(e, m, a, registro=True),
+                bool(empresas_com_competencia_guardada(
+                    m, a, empresa_id=e)),
+                bool(periodo_trancado(e, m, a)),
+                ExportacaoDominio.objects.filter(
+                    empresa_id=e, mes=m, ano=a
+                ).order_by('gerado_em', 'pk').values_list(
+                    'gerado_em', flat=True).first(),
+            )
+        txt, guarda, tranca, primeira = cache[k]
+
+        def marcar(rotulo, dias=None):
+            if dias is None:
+                ini, fim = janela_competencia(c.empresa, m, a)
+                if (m, a) not in competencias_do_fato(c, ini, fim):
+                    raise ValueError('janela')
+                dias = (ini + dt.timedelta(days=i)
+                        for i in range((fim-ini).days + 1))
+            chave = (rotulo, a, m, int(bool(txt)),
+                     int(guarda), int(tranca))
+            conta[chave].update((c.pk, d) for d in dias)
+
+        # (1) Coincidencias de atos registrados.
+        # fechamento.py:2019-2031; export.py:599-618
+        if bloco == 1:
+            edicoes = {
+                dia(t) for t in LogAuditoria.objects.filter(
+                    Q(modelo='FechamentoMensal', objeto_id=f.pk) |
+                    Q(modelo='Colaborador', objeto_id=c.pk),
+                    acao='editar'
+                ).values_list('criado_em', flat=True)
+                .iterator(chunk_size=500)
+            }
+            if primeira and dia(primeira) in edicoes:
+                marcar('1_edicao_primeiro_TXT', [dia(primeira)])
+            transferencias = {
+                dia(t) for t in HistoricoVinculo.objects.filter(
+                    colaborador_id=c.pk, motivo='transferencia'
+                ).values_list('criado_em', flat=True)
+                .iterator(chunk_size=500)
+            }
+            if edicoes & transferencias:
+                marcar('1_edicao_transferencia',
+                       edicoes & transferencias)
+
+        # (2) Atos posteriores ao TXT vigente.
+        # fechamento.py:1633-1687,1803-1823; views.py:1479,1571
+        elif bloco == 2 and txt:
+            if f.aprovado_em and f.aprovado_em > txt.gerado_em:
+                marcar('2_aprovacao_candidata')
+            if LogAuditoria.objects.filter(
+                modelo='FechamentoMensal', objeto_id=f.pk,
+                acao='reabrir_fech_colab',
+                criado_em__gt=txt.gerado_em
+            ).exists():
+                marcar('2_reabertura_colab')
+            periodos = PeriodoFechado.objects.filter(
+                empresa_id=e, mes=m, ano=a
+            ).values_list('pk', flat=True)
+            if LogAuditoria.objects.filter(
+                modelo='PeriodoFechado', objeto_id__in=periodos,
+                acao='editar', criado_em__gt=txt.gerado_em,
+                valor_antes__status='fechado',
+                valor_depois__status='aberto'
+            ).exists():
+                marcar('2_reabertura_periodo_alcance')
+
+        # (3) Competencias com historia de guarda (LEIS.md:161).
+        # export.py:1221-1277
+        elif (bloco == 3 and (m, a) in ((9, 2026), (10, 2026))
+              and primeira and not guarda):
+            vivo = fechamento_lido(c, m, a)
+            if vivo is None:
+                marcar('3_sem_leitura')
+                continue
+            campos = ('minutos_previstos', 'dias_previstos')
+            previsto = f.previsto_em and any(
+                getattr(f, x) != getattr(vivo, x) for x in campos)
+            derivado = f.derivado_em and any(
+                getattr(f, x) != getattr(vivo, x)
+                for x in campos + ('minutos_realizados',
+                                    'minutos_abonados'))
+            livre = copy(f)
+            livre.previsto_em = None
+            pront = f.previsto_em and prontidao(f) != prontidao(livre)
+            if previsto or derivado or pront:
+                dias = [d['data'] for d in
+                        grade_do_fechamento(f)['dias']]
+                if previsto:
+                    marcar('3_previsto_diverge', dias)
+                if derivado:
+                    marcar('3_derivado_diverge', dias)
+                if pront:
+                    marcar('3_prontidao_diverge', dias)
+
+    for chave, pares in sorted(conta.items()):
+        print(chave, 'colabs', len({c for c, d in pares}),
+              'dias', len({d for c, d in pares}),
+              'colab_dias', len(pares))
+    print('bloco', bloco, 'baldes', len(conta), 'completa 1')
+
+for bloco in (1, 2, 3):
+    try:
+        with transaction.atomic():
+            with connection.cursor() as cur:
+                cur.execute('SET TRANSACTION READ ONLY')
+                cur.execute("SET LOCAL statement_timeout = '30s'")
+            sondar(bloco)
+    except Exception as exc:
+        t = traceback.extract_tb(exc.__traceback__)[-1]
+        print('bloco', bloco, type(exc).__name__,
+              t.filename, t.lineno)
+print('FIM')
+```
+
+A chave da saída contém rótulo, ano, mês, exportada, guardada e trancada, respectivamente. O item (1) conta dias dos atos registrados. Os itens (2) e (3) contam dias da janela ou grade alcançada. A execução do script permanece [nao verificado].
+
+## 2. O que a conta não vê
+
+- Ordem efetiva das transações concorrentes, empresa anterior e sobreposição dos commits. [nao medido] [nao verificado]
+- Aprovação automática durante a exportação, indistinguível pelo carimbo isolado. `app/ponto/services/fechamento.py:1633-1643`
+- Colaboradores efetivamente aprovados no instante da reabertura coletiva. [nao medido]
+- Dia exato da divergência mensal e prova de que ela nasceu na saída da guarda. [nao medido]
+- DIFF histórico, conteúdo dos TXT, reversões e arquivos de `/app/media` e `/app/logs`. [nao medido]
+
+## 3. Corte
+
+| Resultado confirmado | Destino |
+|---|---|
+| Zero casos reais | Manter registrado, sem construtor. `app/docs/CORTES.md:803` |
+| 1–9 colaboradores, nenhuma exportada errada | Aviso ou lista ao DP. `app/docs/CORTES.md:744,799-800` |
+| Erro comprovadamente cadastral | Cadastro. Limite numérico específico [nao verificado]. |
+| ≥10 colaboradores ou alguma exportada errada | Submeter à entrada de obra com impacto medido. `app/docs/CORTES.md:744,803` |
+
+**Arquivos prováveis da cura:**
+
+| Item | Arquivos |
+|---|---|
+| (1) Concorrência | `app/ponto/services/fechamento.py:2019-2081`, `app/folha/export.py:599-618`, `app/colaboradores/views.py:1491-1517` e teste. |
+| (2) Atos em guardada | `app/ponto/services/fechamento.py:1633-1687,1803-1823`, `app/ponto/views.py:1459-1573` e teste. |
+| (3) Saída da guarda | `app/ponto/services/fechamento.py:37-44,2027-2031`, `app/folha/export.py:1221-1277`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:158-173`. |
+
+A decisão de construir permanece pendente da medição. `app/docs/CORTES.md:803`
 
 ## 20/12 08:05 · sessao 490ecca25363 · FILA-LIVRE · leitura · origem=Code
 
@@ -1721,16 +1917,4 @@ A eventual falta de publicação na CxR é um defeito estrutural próprio, embor
 
 DECIDIDO PELA LEI app/docs/CORTES.md:674: conservar a guarda vigente nos dois ramos e cumprir a publicação específica de CxR da pausa.
 
-## 20/12 07:46 · sessao 9f5abc579d4b · - · - · origem=Ronald (tmux)
-
-- **Pausa >3 h nas duas pontas:** falta a publicação específica na cópia. Os escritores existentes publicam incoerência das pontas externas do turno ou extrapolação da janela HE. `app/ponto/motor_calculo_v2.py:1790-1812`, `:1839-1858`, `:1896`, `:1942`, `:2184-2199`, `:2241-2256`, `:3013`. Não há referência Python a `l084_pausa` ou `acusar_pausa_l084`. Eventual acusação incidental por período em x_1 é [nao verificado].
-
-- **Obrigação vigente:** `app/docs/PROMPTS.md:1527` (27/10), `:1984` (08/11), preservando o aval ATA-PAUSA-NO-MOTOR. O texto integral da cópia em `app/docs/CORTES.md:518` (27/10 15:5x) exige 10/10 explicados por `l084_pausa` ou motivo nomeado por turno e igualdade de minutos, períodos, atraso e intrajornada no DIFF. A localização viva desse corte é [nao verificado], pois x_3 mostra outra linha 518. A dependência expressa da publicação está em `app/docs/BACKLOG.md:939-940` (27/10, 08/11, fechamento 11/12).
-
-- **Leitor existente:** `app/ponto/services/cxr_na_lista.py:78-86`, `:141-162`, lavra o resultado do motor. `app/escala/services/cadastro_realidade.py:447-466`, `:1108-1114` agrega C12 à lista. O cron contempla competência corrente e anterior. `app/config/crons.py:1915-1925`, `app/ponto/services/cxr_na_lista.py:24-27`.
-
-- **Dinheiro:** `app/ponto/motor_calculo_v2.py:664-741` pode trocar geometria por períodos e pausas da ata quando esta passa a explicar todas as batidas. Realizado, HE, intrajornada e noturno dependem dos intervalos (`:3059-3102`). Pontualidade lê diretamente `_match_marcos` (`:3353-3371`) e o juiz da volta (`:2370`, `app/escala/regua_defesa.py:454-487`). Retenção observa veredito e protestos, com exceção L-033 (`app/folha/export.py:1330-1353`, `:1422-1429`, `:1483-1486`). Impacto monetário efetivo em x_1 é [nao verificado].
-
-- **09 exportada:** L-113 x DINHEIRO 2, de 25/11, determina que a L-113 vence fora da guarda (`app/docs/LEIS.md:161`). A 09 permanece guardada (`app/ponto/services/fechamento.py:22-55`). Apurar devido em memória por `recalcular_fechamento_mes(somente_leitura=True, calcular_devido=True)` (`:648-671`), comparar com pago e encaminhar diferenças à Pauta DP pela L-092 (`app/docs/LEIS.md:127`, 27/09). Guarda também protege DiaPago (`app/ponto/services/dia_pago.py:481-493`). Nenhuma alteração do gravado.
-
-_5518 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5519 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
