@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:07** · publicado em **20/12/2026 06:06** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:08** · publicado em **20/12/2026 06:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:08 · sessao 6b83f76af8fd · - · - · origem=Ronald (tmux)
+
+**`julgar_vinculo` — COM EFEITO.** O relógio é lido internamente, sem parâmetro, para o piso, seguido por outras duas leituras na recusa da âncora e no impacto dos furos (`app/colaboradores/services/vinculo.py:90,99,162-171`, `app/escala/models.py:1112-1118`, `app/escala/services/impacto_troca.py:22-42`). Chamadores de produção:
+
+- POST de vínculo (`app/colaboradores/views.py:466,478`), relógios no próprio juiz e executor (`app/colaboradores/services/vinculo.py:99,224`).
+- Realocação (`app/escala/regua_defesa.py:307-314`), dia passado pela lista (`app/escala/views.py:731-741`) ou lido no serviço quando omitido (`app/escala/views.py:706`, `app/chamados/views.py:484-486`, `app/escala/regua_defesa.py:324`).
+- Prévia e confirmação do chat (`app/colaboradores/services/troca_pelo_chat.py:58,72-75`), datas da proposta e timestamp próprio da prévia (`app/core/views_ia.py:965-975,1028-1029`).
+- Censo `--curar` (`app/ponto/management/commands/censo_fase_12x36.py:427-428`), relógio capturado no comando (`:67-69`), mas omitido na chamada à cura (`:269`).
+
+Caso concreto pelo POST, colaborador ativo com posto, vínculo 12x36 começando 20/12 e âncora 21/12. Piso lido 20/12 23h59, âncora julgada 21/12 00h00 passa pelo `max(hoje,data_inicio)`, gravando vínculo que teria sido recusado na borda (`app/escala/models.py:1112-1118`, `app/colaboradores/services/vinculo.py:317-330`). Também muda o trecho do impacto quando a segunda data transforma início corrente em passado (`app/escala/services/impacto_troca.py:28-42`). Efeito sobre cadastro, previstas, trilha e potencial dinheiro (`app/colaboradores/services/vinculo.py:355-384`, `app/ponto/portas/celula.py:567-581`).
+
+**`_copiar_folga_padrao` — COM EFEITO.** Leitura interna incondicional após copiar o calendário, sem parâmetro (`app/colaboradores/services/vinculo.py:180-195`). Chamado exclusivamente nas duas ramificações do executor (`:314,330`), que já capturou `_hoje` (`:224`). Salvar vínculo novo 6x1 sem folga semanal fixa, com calendário padrão que manda folgar 30/11, começando 30/11 às 23h59. A cópia executada às 00h00 de 01/12 fotografa dezembro/janeiro, omitindo novembro. Altera `FolgaDia`, trabalho calculado e potencial dinheiro (`app/escala/folgas.py:194-213,231-234`, `app/escala/models.py:1393-1397,1430-1467`, `app/ponto/portas/celula.py:567-581`).
+
+**`pos_vinculo.reconciliar_apos_vinculo` — COM EFEITO.** Leitura interna sem parâmetro (`app/colaboradores/services/pos_vinculo.py:56,62-63`). Chamadores:
+
+- Executor do vínculo, dia lido em `app/colaboradores/services/vinculo.py:224`, omitido em `:373-374`.
+- Correção retroativa, dias lidos em `app/colaboradores/management/commands/corrigir_escala_retroativa.py:67,227`, omitidos em `:238`.
+- Resolver dia, a view chama o serviço de veredito por data e depois reconcilia (`app/ponto/views.py:3566-3578`), cada veredito captura agora após trava (`app/ponto/services/veredito_celula.py:369`).
+
+Exemplo `corrigir_escala_retroativa --apply` com início anterior e vigência sem fim, captura de dia às 23h59 de 20/12, regeneração terminando às 06h30 de 21/12. Colaborador sem isenção/veto da régua, com célula de 21/12 prevista para 00h–06h, sem batida. Pós-vínculo inclui dia adicional, julga o turno encerrado e pode gravar furo que ficaria fora com relógio de 20/12 (`app/colaboradores/services/pos_vinculo.py:62-92`, `app/ponto/services/cartorio.py:2460-2465`, `app/escala/services/furos_diarios.py:24-56`, `app/ponto/portas/celula.py:1893-1904`). Tempo efetivo de execução e ocorrência em produção [nao verificado].
+
+**Grupo vínculo/âncora/impacto.** JA FAZ? O piso, regeneração e suplemento já exigem dia explícito (`app/colaboradores/services/vinculo.py:64-79,355-366`, `app/ponto/portas/celula.py:165-169`, `app/ponto/services/cadastro_futuro.py:45-51`). QUANTO AFETA? Buscar `HistoricoVinculo` e `LogAuditoria` da criação/edição de vínculos perto da meia-noite, cruzar início, âncora, corte da empresa, motivo, impacto e comparar vereditos para D e D+1 (`app/colaboradores/models.py:565-584`, `app/colaboradores/services/vinculo.py:29-44,380-409`, `app/core/models.py:295-307`). Quantidade e horário da borda [nao verificado]. CABE NA ORIGEM? Sim. Passar relógio desde as views, chat e comandos, pelo juiz e executor até âncora e impacto. Arquivos citados acima e `app/escala/services/impacto_troca.py:22`.
+
+**Grupo cópia da folga padrão.** JA FAZ? O escritor mensal recebe ano/mês, mas relavra com nova leitura interna (`app/escala/folgas.py:162,231-234,295`). QUANTO AFETA? Cruzar vínculos criados/editados perto da virada mensal e calendário padrão copiado, consultar divergências de foto nos meses D, D+1 e D+2, cruzar diferenças com células e pagamentos (`app/escala/folgas.py:94-121`, `app/colaboradores/services/vinculo.py:402-409`). Quantidade [nao verificado]. CABE NA ORIGEM? Sim, preservar relógio do executor pela cópia, geração e relavra (`app/colaboradores/services/vinculo.py:180-195`, `app/escala/folgas.py:162,179,231,263`).
+
+**Grupo pós-vínculo.** JA FAZ? Já transmite dia explícito à apuração, incluindo hoje, e a escrita de furos é centralizada (`app/colaboradores/services/pos_vinculo.py:89-92`, `app/ponto/portas/celula.py:1877-1905`). QUANTO AFETA? Consultar auditoria de `pos_vinculo` com janela e motivo, perto da meia-noite, cruzar histórico do vínculo, decisões humanas, células e `FuroDiario` da data adicional (`app/colaboradores/services/pos_vinculo.py:99-100`, `app/ponto/services/veredito_celula.py:532-534`, `app/escala/services/leitor_celula.py:487-547`). Quantidade [nao verificado]. CABE NA ORIGEM? Sim, propagar o relógio dos chamadores até o pós-vínculo, cartório e regeneração. O regenerador ainda omite agora em `app/ponto/portas/celula.py:547`.
+
+leitores: `app/colaboradores/services/vinculo.py:99,162,171,192,224`, `app/escala/services/impacto_troca.py:28`, `app/escala/folgas.py:295`, `app/colaboradores/services/pos_vinculo.py:62,68,80,86-89`.
+
+escritores: `app/colaboradores/services/vinculo.py:191,313,317,380,402-409`, `app/escala/folgas.py:209-213`, `app/colaboradores/services/pos_vinculo.py:80,92,96,99`, `app/ponto/portas/celula.py:1893-1904,572`.
+
+perguntas de lei: 0 (`x_2:101-103`, `app/colaboradores/services/vinculo.py:65,182-195`, `app/colaboradores/services/pos_vinculo.py:63,89`).
 
 ## 20/12 06:07 · sessao 1c4a161646c8 · - · - · origem=Ronald (tmux)
 
@@ -2658,24 +2691,4 @@ ORFAS-FILA-DO-VERIFICADOR
 - **(2)** Sim. Autoria preguiçosa é avaliada antes do savepoint (`app/core/observ.py:110-139`). Uma falha de banco nesse trecho pode comprometer o isolamento do negócio. Frequência e impacto real [nao verificado]. Medição exige falhas observadas e reprodução transacional. Cura em `core/observ.py` e selo, pela L-007 (`app/docs/LEIS.md:65`).
 - **(3)** O risco estrutural permanece. A foto precede o savepoint e pode ser publicada após exceção (`app/chamados/services/disputa_emissao.py:490-511`). O chamador principal é atômico (`:718-720,769-771`), e a fábrica tem segunda chamada direta (`app/chamados/services/fabrica_da_celula.py:160-176`). Produtor real concorrente desprotegido [nao verificado]. Medir eventos de reate com `falhou=True`, relacionando pergunta, colaborador e dia e conferindo atos concorrentes. Cura potencial em `disputa_emissao.py` e selo, após provar o produtor.
 
-## 20/12 05:43 · sessao 765c46c5488a · - · - · origem=Ronald (tmux)
-
-**CLOCK-INJECTION-RESTO — existe hoje.** A L-128 exige leitura única do relógio na borda e propagação aos julgamentos. O cadastro e avisos não resolvem a divergência temporal. A cura pertence às portas e aos chamadores. (`app/docs/LEIS.md:152`, `app/docs/PLANO-PADROES.md:97-105`).
-
-| Item | Existe | Alcance a medir | Arquivos estimados |
-|---|---|---|---:|
-| `aplicar_folgas_em_lote` | Sim, residual | Lotes e dias divergentes na virada. A tela já injeta ambos os parâmetros. `app/escala/folgas.py:444-471`, `app/escala/views_plano_folgas.py:236-247` | 1 |
-| `reparentar_folga` | Sim | Folgas migráveis cujo limite de competência muda. `app/escala/folgas.py:559-574`, `app/escala/signals.py:204` | 3 |
-| `recusa_ancora_futura` | Sim | Âncoras cujo veredito muda entre dois dias consecutivos. `app/escala/models.py:1085-1117` | 3 |
-| `escala_auto_executor` | Sim | Propostas automáticas, horizonte futuro e prazo de desfazimento. `app/escala/services/escala_auto_executor.py:24-31`, `:98-108`, `:127-148`, `:155-161` | 3 |
-| `apurar_colab` | Sim, residual | Diferença de dias e furos entre os dois tetos. O chamador imediato já injeta hoje. `app/escala/services/furos_diarios.py:18-28`, `:98` | 2 |
-| `julgar_vinculo` | Sim | Piso, recusa da âncora e impacto da troca. `app/colaboradores/services/vinculo.py:99-102`, `:162-171` | 6 |
-| `_copiar_folga_padrao` | Sim | Diferença entre os dois pares de meses quando o ato atravessa a virada mensal. `app/colaboradores/services/vinculo.py:180-195` | 2 |
-| `pos_vinculo` | Sim | Dias julgados, furos e cobranças decorrentes. `app/colaboradores/services/pos_vinculo.py:56-97` | 5 |
-| `julgar_celula` | Sim, parcial | Comparar o julgamento com `apply_=False` e dois instantes injetados. A função já conserva o instante no callback. `app/ponto/services/cartorio.py:2414-2426`, `:2437-2444`, `:2491-2494` | 10 |
-
-Nenhum pré-requisito foi nomeado na linha fornecida. As estimativas consideram os chamadores diretos examinados. Incidência em produção e impacto monetário efetivo [nao verificado].
-
-A ordem interna começaria pela propagação nas portas de vínculo e cartório, seguida pelos consumidores de folgas e furos. Há relógios independentes nesses caminhos, inclusive no pós-vínculo expressamente excluído da cura anterior (`app/colaboradores/services/vinculo.py:220-224`).
-
-_5471 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5472 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
