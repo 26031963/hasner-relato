@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | espera Ronald -- (20/12 16:44) PRONTO PARA CLEAR. Marco: ABONO-LE-O-CATALOGO a11 no ar, 72b4c4691, deploy ok 16:44:22, 142 selos de host verdes. Destacados seguem sozinhos, com rc em arquivo. Na retomada, primeiro: (1) colher laco_m7c da COMPETENCIA-PAGA-UM-JUIZ (decisao: continuar; trocar so a linha 397 de app/ponto/tests/test_tela_gestao_he_filtros.py para "pagas", sobre bf5f18434) e abrir o construtor_m7d; (2) colher host_a11 e pouso_a11; (3) pouso_in1 armado, com os dois laudos APROVADO, espera so a host_cj5; (4) rearmar a espera unica
 
 PAREI: censo-DIA-FILA-ABANDONO-COMPETENCIA | RESPONDIDA por brief corrigido (09:53) -- a recusa era de forma (lista lida como pergunta de lei); construtor_ab3 relancado
 
@@ -1839,6 +1840,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 16:38 colhido SELOS-LENTOS-CENSO-300 inteira_in1/r.rc (16:38 rc=0): 21078 testes, 0 vermelhos em fb03c6029 (SELOS-LENTOS + ENTRADA-DE-OBRA sobre a a11, so instrumento)
 - 16:38 DESPACHO in1: opus final da SELOS-LENTOS -> opus | opus final da ENTRADA-DE-OBRA -> opus | pouso depois da a11 no ar e do host_cj5 verde (mesma arvore fc137d167) -> sessao
 - 16:39 pouso_in1 armado (logs/SELOS-LENTOS-CENSO-300/pouso_in1/lanca.sh): so segue com a a11 no ar, os dois laudos finais aprovando o digest 89fca94b, a inteira_in1 certificada (pista_certifica rc 0) e a host_cj5 verde
+- 16:41 colhido opus final da in1: SELOS-LENTOS-CENSO-300 APROVADO (bloqueia 0, fila 6) e ENTRADA-DE-OBRA-1112-1620 APROVADO (bloqueia 0, fila 6), os dois com o digest 89fca94b; logs/<OBRA>/final/laudo_in1.md
+- 16:41 correcao do 07:39 da prova_nv1: 375 s e 243 s sao uma rodada de cada, e a mesma base deu 257 s em logs/PISTA-PESO/mede_n_vagas; ganho ainda sem prova, mede-se no ar depois do pouso
+- 16:44 colhido MAPA-TRAVAS leitura_b4/r.rc (16:41 rc=124): estourou o teto sem laudo; o escopo vira tres partes menores
+- 16:44 DESPACHO MAPA-TRAVAS: leitura_b6, leitura_b7 e leitura_b8 -> Codex leitura, uma atras da outra
 - 18:3x aval TRES-NUM-0512-1830 recebido (PROMPTS, BACKLOG). DESPACHO TRES-NUM: medida B3-nao-soltou + PROXIMO velhos -> Codex | recomposicao comboio OS6+GRADE sobre a main -> sessao (git) | VAO -> BACKLOG (fatia ESMERIL-V2, sem vez antes do 20/20).
 - 18:3x GRADE (TRES-NUM 1), numero pela LEI-AKITA 9: a arvore aprovada 5ca94a81 (laudo_c24c:10 ERRO-BOBO) NAO e mais a que o merge grava -- merge-tree main 02cf8269a + 834f6f131 = 3c929ff1, difere em 89 arquivos fora de app/docs, todos da DIA (pouso 0747ffc92 18:24). "so esta arvore" nao fecha; rota de rotina: recompor sobre a main (comboio com OS6), inteira, opus final NOVO com ERRO-BOBO na arvore nova, pouso; depois INVENTARIO-GERADOR c14 + GUIA.
 - 18:3x CUSTO-DE-COORDENACAO-B3-POR-EFEITO: 3a arvore aprovada barrada hoje (RAMO2-B, CATRACA, GRADE); e a OS6 (laudo_c18 APROVADO arvore=61d13c55 sobre 7a3e9dee8) caducou no mesmo pouso da DIA. Hipoteses a medir (Codex, sem cura): (a) pouso_c24 r.rc 18:00 antes do laudo_c24c (~18:01) existir, o B3 leu o c24 REPROVADO; (b) toda arvore aprovada caduca no 1o pouso de codigo de outra obra (_difere_da_solta compara a arvore do merge).

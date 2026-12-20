@@ -1,7 +1,159 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 16:42** · publicado em **20/12/2026 16:41** (UTC-3)
+> Ultima resposta processada: **20/12/2026 16:45** · publicado em **20/12/2026 16:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 16:45 · sessao bece380863fc · MAPA-TRAVAS · leitura · origem=Code
+
+RESUMO: achado | proximo: completar o rastreio dos chamadores que conservam ContadorPauta travado depois de escrever Pauta | onde: app/chamados/services/fecho_runtime.py:130-142
+
+# MAPA-TRAVAS — ORDEM-GLOBAL-CONTADORPAUTA
+
+## 1. Resultado
+
+**Existe inversão da ordem de aquisição entre Pauta e ContadorPauta.**
+
+- Escrita comum de Pauta: Pauta → ContadorPauta. `app/pautas/services.py:203,211,238,270,295,317,392`.
+- Fechamento E4B com recusas: ContadorPauta → advisory por competência → INSERT de Pauta. `app/chamados/services/fecho_runtime.py:130-142`.
+- Emissão de pauta por cadastro sem turno: Colaborador → Pauta → ContadorPauta. `app/chamados/services/fabrica_da_celula.py:383-396`.
+- A inversão envolvendo **o mesmo registro de Pauta**, necessária para caracterizar determinado ciclo de espera entre essas portas, permanece [nao verificado].
+- Aquisição de Colaborador novo depois de adquirir ContadorPauta, considerando todos os chamadores externos do fechamento: [nao verificado].
+
+Portanto, a existência de uma ordem global válida para todos esses escritores permanece [nao verificado].
+
+## 2. Ordem central e alcance da guarda existente
+
+Abreviações utilizadas nas tabelas:
+
+| Símbolo | Entidade | Aquisição explícita pela porta central |
+|---|---|---|
+| C | Colaborador | `app/chamados/models.py:3304` |
+| D | DisputaSupervisao | `app/chamados/models.py:3315-3319` |
+| Ch | ChamadoColaborador | `app/chamados/models.py:3331-3333` |
+| Q | PerguntaDisputa | `app/chamados/models.py:3338-3340` |
+| P | Pauta | UPDATE/INSERT indicado em cada porta |
+| CP | ContadorPauta | `app/pautas/services.py:375,392` |
+
+`PerguntaDisputa.trava_na_ordem` exige transação aberta pelo chamador, admite uma trava anterior opcional de retrato HE e adquire C → D → Ch → Q, ordenando por PK dentro de cada classe. C usa `select_for_update(no_key=True)`. `app/chamados/models.py:3287-3342`.
+
+A ordem está implementada dentro de cada chamada. A preservação dessa mesma ordem durante toda transação que realiza chamadas sucessivas depende do universo previamente travado. `app/chamados/models.py:3267-3272,3302-3340`.
+
+### O que exatamente a guarda exige
+
+| Função | Contrato constatado |
+|---|---|
+| `_registrar_travados` | Registra os C solicitados depois da aquisição central, por sentinela na fila `on_commit` da conexão. `app/chamados/models.py:3304-3306`; `app/chamados/services/trava_do_colaborador.py:74-84`. |
+| `colaboradores_travados` | Recupera os IDs registrados na transação corrente. Fora de atomic, conjunto vazio. `app/chamados/services/trava_do_colaborador.py:55-62`. |
+| `estampa_das_travas` | Distingue aquisições de transações diferentes, inclusive para o mesmo C. `app/chamados/services/trava_do_colaborador.py:65-71`. |
+| `exigir_colaboradores_travados` | Confere inclusão dos IDs solicitados no registro corrente. Recusa por exceção quando falta algum. Conjunto vazio passa. `app/chamados/services/trava_do_colaborador.py:92-100`. |
+| `donos_relidos_sob_a_trava` | Confere a guarda e entrega C com Empresa relida. Recusa também ID registrado cuja linha está ausente. `app/chamados/services/trava_do_colaborador.py:103-143`. |
+| `empresa_relida_na_instancia` | Atualiza Empresa e situação na instância de C recebida. `app/chamados/services/trava_do_colaborador.py:146-151`. |
+| `entregar_dono_relido` | Atualiza a FK de C em cache ou entrega a instância relida integralmente. `app/chamados/services/trava_do_colaborador.py:154-159`. |
+| `leitura_de_donos_do_ato` | Compartilha releituras por aquisição durante o ato. `app/chamados/services/trava_do_colaborador.py:20-30,113-123`. |
+
+A guarda verifica o registro de C. A ordem relativa de CP, P, Empresa, CelulaDia e demais entidades está fora das verificações executadas por ela. `app/chamados/services/trava_do_colaborador.py:92-100`.
+
+## 3. Tabela de escritores
+
+### 3.1. Pauta e ContadorPauta
+
+Nesta tabela, referências `services.py` e `models.py` sem outro diretório correspondem respectivamente a `app/pautas/services.py` e `app/pautas/models.py`.
+
+| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos | Guarda | Cron ou pessoa |
+|---|---|---|---|---|---|---|
+| View `escrever` / serviço `escrever` | INSERT P `services.py:203` → CP get_or_create e UPDATE `:390-395` | `services.py:175` | Não. Remetente e contexto `:180,191,449-471` | Auditoria síncrona `:407-411` | Validações `:180-188` | Pessoa, `app/pautas/views.py:72-82`; também serviço de máquina |
+| View `responder` / serviço `responder` | INSERT P filha `services.py:203` → CP UPDATE `:392`. FK P pai `models.py:101`, momento de aquisição [nao verificado] | `services.py:175` | Não. Pai previamente lido `:217-223` | Auditoria síncrona `:407-411` | Validações de escrita `:180-188` | Pessoa, `app/pautas/views.py:109-115` |
+| View `lida` / `marcar_lida` | UPDATE P `services.py:238` → UPDATE CP `:392` | `services.py:226` | Não. Decisão `:236`, refresh posterior `:239` | Auditoria síncrona `:407-411` | `e_destinatario` `:245-252` | Pessoa, `app/pautas/views.py:93-95` |
+| View `feita` / `marcar_feita` | UPDATE P `services.py:270` → UPDATE CP `:392` | `services.py:255` | Não. Decisão `:263-268`, refresh posterior `:272` | Auditoria síncrona `:407-411` | `e_destinatario` `:263` | Pessoa, `app/pautas/views.py:101-103` |
+| `marcar_feita_pelo_sistema` | UPDATE P `services.py:295` → UPDATE CP `:392` | `services.py:278` | Não. Estado prévio `:292-296`, refresh posterior `:297` | Auditoria síncrona `:407-411` | Idempotência por `feito_em` `:292` | Máquina `:279-286` |
+| View `cancelar` / serviço `cancelar` | UPDATE P `services.py:317` → UPDATE CP `:392` | `services.py:303` | Não. Decisão `:311-316`, refresh posterior `:318` | Auditoria síncrona `:407-411` | Autoria `:311` | Pessoa, `app/pautas/views.py:120-123` |
+| `lavrar` | CP get_or_create `services.py:390` → UPDATE CP `:392` | Sem atomic próprio `:382-397` | Não. COUNT calculado antes do UPDATE `:394-395` | Escrita do contador `:392-395` | Validação do alvo `:384-385` | Cron, `app/config/crons.py:417` |
+| Comando `lavrar_pautas` | CP get_or_create e UPDATE `services.py:390-395` | `services.py:382-397`, externo [nao verificado] | Não, mesma leitura de COUNT | Banco | Validação do alvo `:384-385` | Cron, `app/pautas/management/commands/lavrar_pautas.py:23-51`; `app/config/crons.py:417` |
+| Serviço `travar_contador` | CP get_or_create `services.py:374` → CP FOR UPDATE `:375` | `services.py:373`, savepoint=False | Sim, linha do contador `:375-376` | Banco | Existência `:377` | Chamado por E4B `app/chamados/services/fecho_runtime.py:131` |
+| `pauta_cadastro_sem_turno` | C `app/chamados/services/fabrica_da_celula.py:384` → INSERT P `services.py:203` → CP UPDATE `:392` | `app/chamados/services/fabrica_da_celula.py:383` | Parcial. Dedup relido `:386`, nome da instância recebida `:392` | Escrita e auditoria no atomic | `trava_na_ordem` e dedup `:384-386` | Fábrica e comando `app/escala/management/commands/lavrar_previsto_cego.py:82` |
+| `pauta_dp_do_limbo_exportado` | INSERT P `services.py:203` → CP UPDATE `:392`; travas anteriores [nao verificado] | `services.py:175` | Não. Célula/motivos recebidos `app/chamados/services/fabrica_da_celula.py:278-286` | Auditoria síncrona | Dedup `:279` | Máquina, `app/chamados/services/fabrica_da_celula.py:217,281` |
+| `resposta_tardia.receber` | Nota → auditoria → eventual P → CP. `app/chamados/services/resposta_tardia.py:53-66`; `services.py:203,392`. Travas anteriores [nao verificado] | `services.py:175`; externo [nao verificado] | Não, status/CelulaDia `app/chamados/services/resposta_tardia.py:35-46` | Nota e auditoria `:53-55` | Status/veredito `:35-46` | Colaborador `:31-71` |
+| `competencia_trancada.encerrar` | Transições Ch e D → eventual pauta final P → CP. `app/chamados/services/competencia_trancada.py:207-261`; `services.py:203,392` | `app/chamados/services/competencia_trancada.py:207,222`; `services.py:175` | Parcial [nao verificado]. Pauta usa relatório `:190,247-253` | Pauta síncrona `:236-261` | Dedup `:247-249` | Serviço público `:188`; origem [nao verificado] |
+| `passivo_validado._trabalhar_o_par` | Plantio → regeneração → eventual P → CP. `app/chamados/services/passivo_validado.py:542-562`; `services.py:203,392`. Ordem anterior [nao verificado] | Externo [nao verificado] | [nao verificado] | Pauta `:555-562` | [nao verificado] | Serviço `:521-565` |
+
+**FK relevantes.** As âncoras de Pauta são campos textuais. Portanto, o INSERT de Pauta por âncora de colaborador ou competência, por si só, não referencia C ou Ch por FK. Existem FK de pai-Pauta e usuário, e FK de usuário em ContadorPauta. O instante efetivo das travas dessas FK permanece [nao verificado]. `app/pautas/models.py:78,82-87,101,106,159`.
+
+### 3.2. Fechamento E4B
+
+| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro sob trava? | Efeitos | Guarda | Cron ou pessoa |
+|---|---|---|---|---|---|---|
+| `transicionar_com_pauta`, com `ato=` | Travas do ato primeiro → CP → advisory por competência em ordem crescente → INSERT P. `app/chamados/services/fecho_runtime.py:164-171,130-142`. C/D/Ch/Q dependem do ato | `fecho_runtime.py:164` | Parcial. Competência calculada a partir da Empresa da instância da pergunta `:118-127` | P escrita na transação do ato `:171` | Contexto de recusas e dedup `:161-171,135-142` | Humano ou automático conforme chamador |
+| `transicionar_com_pauta`, sem `ato=` | C → D → Ch no caminho de gravação de estado → CP → advisory → P. `app/chamados/models.py:315-337`; `app/chamados/services/fecho_runtime.py:181-188,130-142` | `fecho_runtime.py:181` | Parcial. Decisão de transição e cálculo da competência `app/chamados/models.py:164-231`; `fecho_runtime.py:118-127` | P síncrona `fecho_runtime.py:188` | Gate da transição e dedup `:176-188,135-142` | Humano ou automático conforme chamador |
+| `_escrever_pautas` | CP FOR UPDATE `app/pautas/services.py:375` → advisory `fecho_runtime.py:92` → INSERT P `app/pautas/services.py:203` → UPDATE CP reentrante `:392` | `fecho_runtime.py:130` | Não localmente quanto à Empresa. Lê `p.disputa.colaborador.empresa` antes do atomic local `:118-127` | Banco, síncrono `:130-142` | Dedup de lote vivo `:135-137` | Interno ao fechamento `:171,188` |
+
+A função `_escrever_pautas` retorna antes de adquirir CP quando não há recusa com competência ancorada. `app/chamados/services/fecho_runtime.py:128-129`.
+
+O advisory é transacional e usa chave derivada do marcador e da competência. `app/chamados/services/fecho_runtime.py:86-92`.
+
+Dentro do trecho CP → advisory → P, a resolução da competência já ocorreu. Não foi constatada chamada de aquisição nova de C ou Ch nesse corpo. `app/chamados/services/fecho_runtime.py:118-142`. A sequência posterior no atomic de cada chamador continua [nao verificado].
+
+### 3.3. Escritores de ChamadoColaborador
+
+As referências `M:N` nas próximas três tabelas significam `app/chamados/models.py:N`. Cada seta C/D/Ch/Q adquirida pela autoridade central corresponde às linhas 3304, 3315, 3331 e 3338 desse mesmo arquivo.
+
+| Porta | Ordem real | Atomic | Releitura | Efeitos | Guarda | Origem |
+|---|---|---|---|---|---|---|
+| `fechar` | Delega ao fechamento com Pauta `M:505-508` | `fecho_runtime.py:181` | Conforme transição | Eventual Pauta síncrona `fecho_runtime.py:188` | Gate | Pessoa/sistema [nao verificado] |
+| `transicionar` | C → D → Ch `M:325-326` → UPDATE Ch `M:337` | `M:142,315` | Parcial. Terminal decide antes da trava `M:164-231` | Trilha e signals `M:330-337` | Gate de transição `M:164-231` | Pessoa/sistema [nao verificado] |
+| `_gravar_estado` | C → D → Ch `M:325-326` → UPDATE Ch `M:337` → eventual relavra Q `M:350-357` | `M:315` | Parcial. Pergunta viva consultada antes do atomic próprio `M:240-260` | Evento e signals síncronos `M:330-337` | Ordem central e veto `M:240-260` | Interno |
+| `reconciliar` | C → D → Ch `M:798` → UPDATE Ch `M:337` | `M:705` | Estado sim `M:718-727,798`; cadastro integral [nao verificado] | Signals | Gate `M:718-727` | Sistema/pessoa [nao verificado] |
+| `cancelar` | C → D → Ch `M:798` → UPDATE Ch `M:337` | `M:874` | Estado relido `M:866-881,798` | Signals | Gate | [nao verificado] |
+| `analisar` | C → D → Ch `M:798` → UPDATE Ch `M:337` | `M:896` | Estado relido `M:893-902,798` | Signals | Gate | [nao verificado] |
+| `encerrar` | C → D → Ch `M:798` → UPDATE Ch `M:337` | `M:1837` | Estado relido; cadastro [nao verificado] | Signals | Pergunta viva `M:1843` | Cascata/ajuste `M:1831` |
+| `encerrar_por_competencia_trancada` | C → D → Ch `M:798` → UPDATE Ch `M:337` | `M:1854` | Estado relido; cadastro [nao verificado] | Signals | Pergunta viva `M:1863` | Serviço |
+| `abrir` | C `M:1001` → eventual INSERT Ch `M:1070`; ramo renascer `M:1020-1024` | `M:998` | Parcial. Veto recebe C anterior `M:1060-1066,1244-1245` | Trilha e evento de célula no atomic `M:1072-1079` | Recusa de nascimento/dedup `M:1003-1005` | Emissor/cron `M:955-956` |
+| `criar` | C `M:1164` → INSERT Ch `M:1196` | `M:1156` | Parcial. Instância anterior no veto `M:1177-1182,1244-1245` | Evento de célula `M:1197-1200` | Recusa de nascimento `M:1165` | Humano/auditoria `M:1158-1161` |
+| `renascer` | Ordem do repasse → ordem central da gravação de estado. `M:1105`; `app/chamados/services/disputa_emissao.py:1098-1129` | `M:1082` | Sim, Ch e C `M:1560-1567` | Nota `M:1124-1125` | Situação/cascata/tranca/veto `M:1106-1119` | Automático `M:1113-1116` |
+| `reabrir` | C → D → Ch → Q pelo repasse, seguido de gravação Ch e eventual ressurreição Q. `M:1476,1547,1557,1560-1567`; `app/chamados/services/disputa_emissao.py:1114-1129` | `M:1466` | Sim `M:1477-1493,1567` | Nota/trilha e signals `M:1531-1547` | `donos_relidos_sob_a_trava` `M:1567` | Humano/automático `M:1472` |
+| `ressuscitar_perguntas` | C → D → Ch → Q `M:1712` → Decisão `M:1741,1788` → UPDATE Q `M:1790-1791` → UPDATE D `M:1798-1800` | `M:1707` | Sim, universo relido `M:1735-1740` | Outbox `M:1793`, auditoria `M:1812-1824` | Desligamento, conferência de universo e guardas do lote `M:1713,1729-1740` | Reabertura/cartório `M:1655-1663` |
+| `definir_prazo_sla` | C → Ch `M:540,644` → UPDATE Ch `M:645` | Chamador [nao verificado] | Não demonstrada. Decisão anterior `M:632-640` | Banco; signals [nao verificado] | `trava_a_ordem_para_escrever` `M:644` | [nao verificado] |
+| `marcar_escalonado_dp` | C → Ch `M:540,663` → UPDATE Ch `M:664` | Chamador [nao verificado] | Não demonstrada. Estado anterior `M:657` | Push pelo chamador `M:651-653` | `trava_a_ordem_para_escrever` `M:663` | [nao verificado] | [nao verificado]
+| `rebaixar` | Helper central C → Ch `M:540`; restante [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] |
+| `escalar_urgencia` | Corpo `M:567` localizado; ordem [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] |
+| `_rebaixar_sem_post_save` | Escritor localizado `M:672-679`; ordem completa [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado] |
+| `anexar_ocorrencia` | Delega à porta de nota `M:1869-1880`; trava [nao verificado] | [nao verificado] | [nao verificado] | Nota | [nao verificado] | [nao verificado] |
+| `apagar_em_ensaio` | DELETE Ch `M:623-625` | [nao verificado] | [nao verificado] | Banco | `exigir_banco_de_ensaio` `M:623` | Ensaio `M:620-625` |
+
+FK de Chamado para C e CelulaDia localizadas em `app/chamados/models.py:52,64`. Momento efetivo de aquisição por FK [nao verificado].
+
+### 3.4. Escritores de DisputaSupervisao
+
+| Porta | Ordem real | Atomic | Releitura | Efeitos | Guarda | Origem |
+|---|---|---|---|---|---|---|
+| `fechar` | C → D → Ch `M:2314-2316` → destinos adicionais Ch `M:2348` | `M:2309` | Sim `M:2321-2326,2338` | Signal de fechamento `M:2168` | `entregar_dono_relido` `M:2326` | Sistema/admin `M:2156-2161` |
+| `remover_motivo` | C previamente registrado exigido `M:2497-2501`; demais aquisições [nao verificado] | `M:2516` no trecho seguinte, associação integral [nao verificado] | [nao verificado] | [nao verificado] | `exigir_colaboradores_travados` `M:2501` | [nao verificado] |
+| Escritor do trecho `M:2516-2522` | C → D → Ch conforme `trava_na_ordem` | `M:2516` | [nao verificado] | [nao verificado] | Ordem central `M:2518-2522` | Nome integral da porta [nao verificado] |
+| `reabrir_admin` | C → D `M:2696` → UPDATE D `M:2669` | `M:2628` | Sim `M:2697-2698` | [nao verificado] | `dono_desligado_sob_trava` `M:2698` | Admin `M:2631-2639` |
+| `reabrir_sistema` | C → D `M:2696` → UPDATE D `M:2687` | `M:2671` | Sim `M:2697-2698` | Nota síncrona `M:2688-2690` | `dono_desligado_sob_trava` `M:2698` | Sistema `M:2673` |
+| `reabrir_por_colab` | C → D → Ch `M:2791` → reabertura Q `M:2811` → UPDATE D `M:2815` | `M:2788` | Sim `M:2795-2809` | Nota após atomic local `M:2816-2819` | Desligamento `M:2798` | Pessoa, HTML/API mencionados `M:2735-2738` |
+| `anotar_contexto` | UPDATE D `M:2607` | Externo [nao verificado] | Não `M:2602-2607` | Banco | Condição em memória `M:2603` | Views/crons `M:2580-2585` |
+| `renovar_contexto` | UPDATE D `M:2625` | Externo [nao verificado] | Não `M:2620-2625` | Banco | Condição em memória `M:2621` | [nao verificado] |
+| `limpar_resolucao_residual` | UPDATE D `M:2841` | Externo [nao verificado] | Não `M:2837-2841` | Nota `M:2842-2848` | Condição em memória | Comando de passivo `M:2828-2831` |
+
+### 3.5. Escritores de PerguntaDisputa e DecisaoPergunta
+
+| Porta | Ordem real | Atomic | Releitura | Efeitos | Guarda | Origem |
+|---|---|---|---|---|---|---|
+| `PerguntaDisputa.abrir` | C `M:3501` → eventual D → Ch → Q no rechaveamento `M:3608-3611` → INSERT Q e Decisão `M:3685-3687` | `M:3468,3497` | Parcial `M:3503-3505,3555,3566-3567`; destino recebido `M:3547` | Auditoria síncrona `M:3691-3696` | Desligamento/dia do fato `M:3504,3534` | [nao verificado] |
+| `abrir_conversa` | C `M:3501` → INSERT Q → Decisão `M:3685-3687` | `M:3468,3497` | Parcial | Auditoria síncrona | Contrato de saída `M:3472` | Admin `M:3444` |
+| `carimbar` | UPDATE Q `M:5309,5331` → eventual INSERT Decisão `M:5335` | `M:3930,5322,4343` | Não demonstrada. Julgamento em memória `M:3904-3915` | Outbox `M:5354,4332-4336` | Exigência C no lote não vazio `M:5329` | [nao verificado] |
+| `carimbar_identidade` | UPDATE Q via `M:3983,5309,5331` → eventual Decisão `M:5335` | `M:5322,4343` | Não demonstrada. Vetos `M:3967-3973` | Outbox `M:5354` | Exigência C no lote não vazio `M:5329` | Admin/dedup `M:3951-3953` |
+| `fechar_por_admin` | Delega a carimbo de identidade `M:3741-3742` | Conforme carimbo | [nao verificado] | Outbox | Conforme carimbo | Admin |
+| `fechar_por_desligamento` | Delega a carimbar `M:3753` | `M:3930` | [nao verificado] | Outbox | Cascata `M:3833-3835` | Sistema `M:3745` |
+| `descarimbar` | UPDATE Q `M:4005,4347` | `M:4343` | Não `M:3999` | Outbox `M:4332-4336` | Estado em memória | [nao verificado] |
+| `descarimbar_em_lote` | C já registrado `M:4093-4095` → UPDATE Q `M:4105-4107` | Chamador `M:4093-4095` | Parcial, filtros `M:4099,4105` | Eventos pelo chamador [nao verificado] | `exigir_colaboradores_travados`, cerca `M:4094,4097-4100` | [nao verificado] |
+| `encerrar_por_fato_no_espelho` | UPDATE Q `M:4117,4347` | `M:4343` | Não `M:4114` | Outbox `M:4332-4336` | Via em memória | [nao verificado] |
+| `encerrar_fantasma` | Delega carimbar `M:4128` | `M:3930` | [nao verificado] | Outbox | Via em memória/C6 `M:4125-4128` | Consumidor de evento `M:4122-4123` |
+| `reabrir_por_competencia` | C `M:4156` → UPDATE Q `M:4161,4005` | `M:4150` | Parcial. Dono conferido, via em memória `M:4157-4159` | Outbox `M:4332-4336` | Desligamento `M:4157` | DP `M:4152` |
+| `PerguntaDisputa.save` | UPDATE/INSERT Q `M:4347` | `M:4343` | Leitura simples do par resposta/carimbo `M:4365-4370` | Outbox síncrono `M:4332-4336` | Cerca somente quando ativa `M:4338-4342` | [nao verificado] |
+| `DecisaoPergunta.registrar`, lote não vazio | C já travado `M:5329` → eventual UPDATE Q `M:5331` → INSERT Decisão `M:5335` | `M:53
+
+[truncado em 20000 de 44383 caracteres]
 
 ## 20/12 16:42 · sessao bc0b7b96dd19 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1207,14 +1359,4 @@ Abreviações de caminho: `S/` = `app/ponto/services/`. As travas delegadas ao n
 
 **Arquivos:** varredura `rg` em `abriu_nao_bateu`, `adesao`, `afastado_avisa`, `alerta_turno`, `alertas_ausencia`, `atestados_lote`, `autorizacao_he_periodo`, `aviso_da_batida`, `bordas_realizado`, `checar_ausencia`, `cluster_espurio`, `cobertura`, `credito_parcial`, `cxr_na_lista`, `declarar_dia`, `deslogados`, `dia_decidido`, `dia_do_colab`, `dia_pago`, `diagnostico_escala`, `dias_em_aberto`, `diff_frota`, `disputa`, `efeito_ausencia`, `efeito_mensal`. Leitura de janelas nos arquivos da tabela e `efeito_ausencia.py:28-65`. `cxr_na_lista.py:145` escreve MetricaSnapshot, demais arquivos somente varridos por `rg`, ausência absoluta de escritor [nao verificado]. Janelas truncadas pelo retorno do comando limitam a verificação integral.
 
-## 20/12 16:23 · sessao a6afcb0302fc · - · - · origem=Ronald (tmux)
-
-Leitura parcial de serviços concluída em três comandos. Os achados, sequências, referências e lacunas foram enviados ao agente principal. Nenhuma alteração realizada.
-
-O caso confirmado de ordem anteriormente invertida está documentado em `app/ponto/services/flip_batida.py:13-16`. A implementação atual trava Colaborador antes de Batida, em `app/ponto/services/flip_batida.py:20-25`.
-
-O geofence decide pelo posto e raio antes da trava de Colaborador, com esses valores incorporados ao chamado posteriormente. `app/ponto/services/geofence.py:258-292,357-358,394-398`.
-
-A ocorrência simultânea em produção e o impacto financeiro permanecem [nao verificado].
-
-_5774 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5775 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
