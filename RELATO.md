@@ -1354,6 +1354,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 11:58 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: recorte_g4 e volta_g4 na pista; verif_g4 -> Codex, encadeado nos dois
 - 11:59 colhido DIA-FILA-ABANDONO-COMPETENCIA volta_ab3/r.rc (11:58 rc=0): 21003 testes, 0 vermelhos, ruff limpo; recorte_ab3 ainda na fila, verif_ab3 depois dele
 - 12:01 colhido Q-VIVAS-LEITORES-SEM-JUIZ diag_j1/r.rc (11:59 rc=1): o diagnostico parou num campo que escrevi errado (status no lugar de status_local); ja mostrou o primeiro cartao sem disputa eleita depois que os outros casos nascem; diag_j1b corrigido na pista
+- 12:05 colhido ABONO-LE-O-CATALOGO recorte_a11/r.rc (12:04 rc=0): controle 64 OK; M1 (savepoint=False) morto por 3 TransactionManagementError, que e o motivo certo: sem savepoint o erro de integridade derruba a transacao de fora
+- 12:05 colhido COMPETENCIA-PAGA-UM-JUIZ recorte_m2/r.rc (12:05 rc=0): controle 177 OK; RED 30 falhas e 3 erros; N1 a N13 mortos; os vermelhos do suspeitos.log sao fixtures da m2, curadas na m4 (volta_m4 verde, 20988 testes); verif_m4 abre sozinho
+- 12:05 superado COMPETENCIA-PAGA-UM-JUIZ verif_m3/r.rc (12:05 rc=3): verificador da m3 nao abriu; a m4 (b8b805ee6) a substituiu e o verif_m4 segue em cadeia
+- 12:07 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr6/r.rc (12:06 rc=0): diff lido, 9 arquivos; a praca so aparece depois de gravada, GET nao grava, volta tambem por Pendencias; quem e staff sem a permissao do painel deixa de ver o botao
+- 12:07 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: commit, recorte_pr6 (controle, RED, M1 a M7), volta_pr6 -> pista | verif_pr6 -> Codex, em cadeia
+- 12:08 colhido ABONO-LE-O-CATALOGO verif_a11/r.rc (12:08 rc=0): verde, bloqueia 0, fila 0; a excecao da M1, que ele deixou sem prova, esta no log do recorte (TransactionManagementError); volta_a11 verde, 21078 testes
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
@@ -15777,6 +15783,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 12:08:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:884482bed1 (455 car., na trilha privada)
 
 **20/12 11:52:40 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:031ddba09d (5890 car., na trilha privada)
 

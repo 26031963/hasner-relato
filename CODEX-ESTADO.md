@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 12:05** · publicado em **20/12/2026 12:06** (UTC-3)
+> Ultima resposta processada: **20/12/2026 12:08** · publicado em **20/12/2026 12:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 12:08 · sessao 1694950721fb · ABONO-LE-O-CATALOGO · verificador · origem=Code
+
+RESUMO: verde | fila 0 | proximo: pouso do diff conferido | onde: app/ponto/services/ausencia.py:518
+
+**1. `savepoint=False`**
+
+Nenhuma regressão transacional identificada. Percorri os quatro `try` de `_lancar_ausencia`.
+
+- O veto de precedência e o `full_clean` convertem as exceções em `AusenciaInvalida` e as propagam. `app/ponto/services/ausencia.py:693-707`.
+- O INSERT conserva seu savepoint próprio. A captura limpa o anexo e relança a exceção original ou a recusa traduzida. `app/ponto/services/ausencia.py:731-751`.
+- A falha posterior à criação limpa o anexo e propaga a exceção. `app/ponto/services/ausencia.py:756-778`.
+
+Nas chamadas internas, a trilha conserva seu savepoint, a invalidação do fechamento conserva seus savepoints por competência e a reabertura conserva o isolamento de `_ato_com_anexo` e `mudar_estado`. `app/core/observ.py:137`, `app/ponto/services/fechamento.py:2051-2074`, `app/ponto/services/ausencia.py:376,1155,1554-1576`.
+
+Mesmo que uma captura interna já deixe a transação marcada para rollback, essa condição chegaria ao mesmo `atomic()` externo na base. A nova borda fica integralmente dentro dele. `app/ponto/services/ausencia.py:499-518`.
+
+**2. Chamadores com transação própria**
+
+Protegidos pelo savepoint de `criar_ausencia`, situado antes da nova borda transacional. `app/ponto/services/ausencia.py:499-518`.
+
+- `espelhar_ferias` captura a recusa, continua o laço e grava Pauta. O teste exige cinco recusas, uma Pauta e idempotência na repetição. `app/ponto/services/ausencia.py:1589,1645-1662`, `app/ponto/tests/test_hj091_ferias_derivadas.py:459-474`.
+- `veredito_celula` conserva seu tratamento de recusa e rollback. `app/ponto/services/veredito_celula.py:365,505-513`.
+- O copiloto determina explicitamente rollback. `app/core/views_ia.py:998-1005`.
+
+**3. Commit e anexo** [nao verificado]
+
+`marcar_commit` continua registrado antes das travas, condicionado ao autocommit original. A execução continua dependente do commit externo. As condições e os momentos de limpeza do anexo são preservados, inclusive na reabertura. `app/ponto/services/ausencia.py:346-385,489-515,731-775,1554-1576`.
+
+**4. Travas e consultas**
+
+A ordem permanece Empresa → Colaborador → Ausência → cadastro `FOR SHARE`. O decorador adicionado entra em transação já aberta, sem criar savepoint SQL adicional. `app/ponto/services/ausencia.py:91-125,499-564`.
+
+Contagem de consultas idêntica por inspeção do fluxo. Medição comparativa de SQL [nao verificado].
+
+**5. RED, controle, mutante e comboio**
+
+- **Host:** motivo correto. A violação da base aponta exatamente para a trava que ganhou cobertura. O varredor reconhece o decorador parametrizado. `x_3_placar.txt:3`, `bin/atomicidade_da_porta.py:28-34,63-81`.
+- **Controle:** 64 testes verdes. `x_3_placar.txt:1`. [nao verificado]
+- **M1:** os três erros são compatíveis com a perda do savepoint externo. O contraexemplo é a primeira recusa do espelho comprometer a transação e impedir as consultas dos dias seguintes. O teste exige precisamente essa continuidade. `app/ponto/tests/test_hj091_ferias_derivadas.py:459-474`, `x_3_placar.txt:2`. A exceção efetiva dos três erros, sem traceback, está [nao verificado].
+- **Comboio:** o placar indica 65/65 chamadas cobertas. O SQL cru `FOR SHARE`, fora da pergunta da AST, tem guarda explícita de transação. `x_3_placar.txt:3`, `app/ponto/services/ausencia.py:91-100`. A atribuição de outros sítios ao merge `4c2c73a30` está [nao verificado], pois a cópia não disponibiliza histórico Git.
+
+**6. Classes de reprovação**
+
+| Classe | Veredito |
+|---|---|
+| Segundo juiz | Nenhum introduzido. `x_1_diff.patch:1-10`. |
+| Selo sem mordida | RED específico observado. `x_3_placar.txt:3`. |
+| Órfão | A limpeza existente continua nos caminhos de falha e o helper tem chamador. `app/ponto/services/ausencia.py:504,511-513,736,775`. |
+| Texto que diz mais que o código | As afirmações estruturais do construtor conferem com o fluxo. `app/ponto/services/ausencia.py:499-518`. A causalidade observada do M1 permanece [nao verificado]. |
+
+**Volta:** rc=0, 21.078 testes, zero vermelhos, ruff=0, no hash solicitado, conforme `x_4_volta.txt:1`. [nao verificado]
+
+**BLOQUEIA 0 · FILA 0.** Nenhum contraexemplo de regressão demonstrado no diff entregue. `x_1_diff.patch:1-10`, `x_4_volta.txt:1`.
 
 ## 20/12 12:05 · sessao 3dddcb6a027b · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -1868,20 +1922,4 @@ O RED do push deve observar o transporte real substituído por mock, sem substit
 
 **Cuidado com o contrato de retorno.** A confirmação do transporte é lida pela cobrança e pela API de mensageria. A cobrança encerra seu `atomic` local antes do toque. (app/chamados/services/cobranca.py:99-121,172-207; app/api/views_mensageria.py:511-532). O julgamento silencia a emissão de disputa mediante ContextVar. A decisão de silenciamento deve ocorrer durante o agendamento, quando esse contexto ainda está ativo. (app/chamados/services/fabrica_da_celula.py:219-220; app/chamados/services/disputa_emissao.py:2054-2063).
 
-## 20/12 11:11 · sessao d91ccc10e940 · - · - · origem=Ronald (tmux)
-
-**Censo confirmado para o Resolver.**
-
-- Push à supervisão síncrono em `app/ponto/management/commands/detectar_ausencias.py:790-799`.
-- WebPush e FCM ao colaborador também são alcançáveis pelo repasse direto do detector, com `notificar=True`, dentro da transação de emissão. `app/ponto/management/commands/detectar_ausencias.py:804-830`, `app/chamados/services/disputa_emissao.py:1148,1174,1243,1330,1457-1458,2074-2082`.
-- A fábrica ordinária da célula silencia ambos esses drivers. `app/chamados/services/fabrica_da_celula.py:220-222`, `app/chamados/services/disputa_emissao.py:2054-2063`.
-- `pg_notify` utiliza a conexão do ato, fora de `on_commit`. `app/ponto/signals.py:51-57`, `app/ponto/realtime.py:24-43`.
-- Consumidor da ausência e fechamento mensal são agendados por `on_commit`. `app/ponto/signals.py:290-311`, `app/ponto/services/fechamento.py:2294-2296`.
-- O Resolver não fornece arquivos aos escritores. `app/ponto/services/veredito_celula.py:492-508`.
-- Envio efetivo, e-mail e outros HTTP dessa rota em produção [nao verificado].
-
-**A cura deve abranger as duas origens dos avisos**, no detector e em `_enviar_push_disputa_colab`, conservando a decisão de silêncio antes de registrar o callback. Alterar indiscriminadamente as portas de transporte quebraria o recibo consumido em `app/api/views_mensageria.py:519-533` e `app/chamados/services/cobranca.py:112-119`. O padrão existente é `transaction.on_commit(partial(...), robust=True)` em `app/colaboradores/services/desligamento.py:267` e `app/colaboradores/services/vinculo.py:460-464`.
-
-O censo dos chamadores, demais efeitos transacionais e classificações de pós-atomic foi encaminhado ao agente principal. A execução dos contraexemplos permanece [nao verificado].
-
-_5607 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5608 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
