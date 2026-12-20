@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 20:31** · publicado em **20/12/2026 20:31** (UTC-3)
+> Ultima resposta processada: **20/12/2026 20:36** · publicado em **20/12/2026 20:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 20:36 · sessao 9c2e883ed499 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO de T15/T16 | onde: app/escala/tests/test_o143_batida_sem_vinculo.py:440
+
+**Cura construída — cinco arquivos tocados**
+
+- `app/pautas/services.py:216` — D1. A complementação devolve `True` quando grava e `False` quando perde a corrida.
+- `app/chamados/services/fabrica_da_celula.py:339` — D1. O juiz exige texto posterior e prazo nas pautas fechadas. A fábrica cria nova pauta se a complementação falhar, sob a mesma trava (`:420`).
+- `app/chamados/services/fabrica_da_celula.py:402` — D2. Releitura do colaborador após a trava e descarte do diagnóstico posterior superado.
+- `app/escala/management/commands/lavrar_previsto_cego.py:79` — Propagação da indicação nominal do fato posterior.
+- `app/escala/tests/test_o143_batida_sem_vinculo.py:440` — T15 e T16 escritos antes da cura.
+- `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:219` — D3. Selo adaptado à guarda de complementação condicionada.
+
+**Mutantes para certificação**
+
+| Mutante | Alteração | Mordida esperada |
+|---|---|---|
+| M15a | Devolver `True` quando o UPDATE afeta zero linhas (`pautas/services.py:229`). | T15, ausência da nova pauta, `test_o143_batida_sem_vinculo.py:485`. |
+| M15b | Retirar `posterior=posterior` da consulta de fechadas (`fabrica_da_celula.py:363`). | T15, fechamento antigo impede entrega. |
+| M15c | Retirar a exigência de prazo preenchido (`fabrica_da_celula.py:345`). | T15, texto posterior sem prazo impede entrega. |
+| M16a | Retirar `refresh_from_db()` (`fabrica_da_celula.py:404`). | T16, reativação imediatamente antes da trava. |
+| M16b | Retirar a guarda `posterior_lavrado and not posterior` (`fabrica_da_celula.py:406`). | T16, diagnóstico falso após reativação. |
+| M17 | Restaurar escrita direta da pauta na fábrica. | `test_censo_escritas.py:298`. |
+| M18 | Introduzir `select_for_update` fora da trava canônica. | `test_e1_v7_catracas.py:387`. |
+
+Morte efetiva dos mutantes [nao verificado].
+
+**Prova local**
+
+- E4 C20 — **6 testes verdes**. `app/chamados/tests/test_e4_c20.py:52`.
+- Catracas, selo do juiz e asserção do escritor único — **37 testes verdes**, executados com `unittest.TestCase` em memória devido à ausência de Django completo. `test_e1_v7_catracas.py:387`, `test_juiz_pauta_cadastro_sem_turno.py:301`, `test_censo_escritas.py:298`. [nao verificado]
+- Censo adicional — 21 verdes, um erro de importação e dois dependentes do registro Django. `test_censo_escritas.py:215`, `:325`, `:347`.
+- Cinco fontes compiladas em memória. `git diff --check` limpo.
+- RED material na base, T15/T16 verdes na cura, T10–T14 e Ruff [nao verificado]. A tentativa anterior à cura falhou na importação de `django.contrib` (`test_o143_batida_sem_vinculo.py:5`).
+
+**D4.** A corrida inversa segue na fila do laudo, conforme o brief (`app/pautas/services.py:272`).
+
+LEI-AKITA: origem=app/chamados/services/fabrica_da_celula.py:402, testemunha=app/pautas/services.py:216 e app/escala/services/leitor_celula.py:38, RED=T15/T16 pendentes de certificação, quem-mais-le=lista DP e chip (app/pautas/services.py:351 e :374), juizes novos=0, padrao=escritor unico (app/docs/GLOSSARIO.md:12)
 
 ## 20/12 20:31 · sessao 1b499bac1e47 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -2661,27 +2700,4 @@ O selo do handoff é pétreo por nomear `hook_stop_fila1`. Rito Codex constrói,
 
 **Classe.** A precedência vigente enumera as quatro obras e exige passo andável, `app/docs/CORTES.md:830,834`. O item 2 enumera espinha, pouso, push e lateral, `app/docs/CORTES.md:638`. Push tem classe identificável pelo rótulo mesmo sem obra. A classificação de régua, relógio, vigia e pedidos genéricos sem identidade não está determinada por esse item [nao verificado]. O leitor existente dos caminhos `wt-*` admite somente identificação inequívoca pela fila viva, `bin/disjuntor.py:3325-3350`. `CODEX_OBRA` é obrigatório no wrapper, `bin/codex_pergunta.sh:145-146`, sua presença nos demais pedidos [nao verificado].
 
-## 20/12 19:09 · sessao 9854f5e9f1f8 · - · - · origem=Ronald (tmux)
-
-**Disjunção da a16c:** o anexo `x_1_aval.txt:1` declara que a volta não toca os dois scripts. O `logs/ESMERIL-DA-FABRICA/volta_a16c/sha` está ausente da cópia. Sobreposição dos dois scripts e dos dois selos pelo diff [nao verificado].
-
-**Quatro REDs propostos**, ainda não executados [nao verificado]:
-
-| RED | Ensaio |
-|---|---|
-| Precedência | Detentor H, chegada lateral L, intermediária M, prioritária P. Inscrições confirmadas antes de liberar H. Exigir H, P, M, L. `bin/tests/test_trava_teste.sh:116-126` |
-| FIFO | H retém a VM enquanto A, B e C da mesma classe se inscrevem sucessivamente. Exigir H, A, B, C, sem sobreposição. `bin/tests/test_trava_teste.sh:116-126` |
-| Morte | H retém, A e B aguardam. Matar A com SIGKILL, verificar sua saída da fila e liberar H. B executa normalmente. `bin/tests/test_trava_teste.sh:116-136` |
-| Espiada | H retém e A aguarda. Executar handoff durante a cessão. Verificar que informa recurso tomado e nunca tenta adquirir o lock da VM, inclusive transitoriamente. A recebe a vez. `bin/handoff_sessao.sh:264-276`, `bin/tests/test_handoff_sessao.sh:194-206` |
-
-Preservar a cópia de trava com isolamento conferido e abortar se esta atingir o lock global. Todo estado novo deve acompanhar o caminho `TRAVA`. `bin/tests/test_trava_teste.sh:86-115`.
-
-Os REDs exigem inscrição verificável e controle da liberação por sinal. Uma execução casualmente ordenada do `flock -w` atual pode satisfazer o FIFO. `bin/trava_teste.sh:27,35-41`.
-
-A guarda textual do handoff deve acompanhar a leitura passiva da VM, preservando a sondagem da sombra e a vedação de consulta de processos. `bin/tests/test_handoff_sessao.sh:194-206`.
-
-O selo de handoff é pétreo porque nomeia `hook_stop_fila1`. O selo de trava atualmente não contém nomes da lista fechada [nao verificado quanto ao diff futuro]. Se passar a nomear o juiz para montar a fixture, também incidirá na regra. `bin/tests/test_handoff_sessao.sh:208-216`, `bin/codex_pergunta.sh:345-358`.
-
-Codex constrói, opus final confere com APROVA-DIFF, em mão única. Pouso próprio de instrumento. `CLAUDE.md:297-303`, `app/docs/LEIS.md:133`.
-
-_5916 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5917 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
