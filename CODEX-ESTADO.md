@@ -1,7 +1,198 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 08:06** · publicado em **20/12/2026 08:06** (UTC-3)
+> Ultima resposta processada: **20/12/2026 08:06** · publicado em **20/12/2026 08:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 08:06 · sessao 89f2a7549492 · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: rodar sonda | onde: app/escala/services/cadastro_realidade.py:287, app/colaboradores/services/ficha.py:159
+
+## 1. Sonda — O261-E-F5C (3) e (5b)
+
+Os dois achados estruturais permanecem. O alcance em produção está [nao verificado]. `cadastro_realidade.py:287,1040`, `ficha.py:159-160`, `chamados/juizes.py:1894-1910`.
+
+A janela do item 3 foi escolhida em 90 dias, conforme o molde. O item 5b percorre todos os chamados vivos. Script entregue sem execução [nao verificado].
+
+```python
+# SOMBRA — transacoes somente leitura
+import datetime as dt
+import builtins
+import sys
+from collections import defaultdict
+from functools import lru_cache
+from itertools import groupby
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+from escala.models import CelulaDia
+from escala.services import cadastro_realidade as cr
+from colaboradores.models import Colaborador
+from colaboradores.services.ficha import ficha_do_colab
+from chamados.models import ChamadoColaborador
+from chamados.services.painel import qs_vivos
+from chamados.services import verbos
+from chamados.juizes import dia_do_fato, fio_pelos_verbos
+from ponto.services.fechamento import competencia_do_fato
+from folha.export import competencia_entregue
+
+exportada = lru_cache(maxsize=None)(competencia_entregue)
+
+def somar(g, col, dia, tipo='total'):
+    mes, ano = competencia_do_fato(col, dia)
+    par = (col.pk, dia, bool(exportada(col.empresa_id, mes, ano)))
+    g[ano, mes, 'total'].add(par)
+    if tipo != 'total':
+        g[ano, mes, tipo].add(par)
+
+def numeros(pares):
+    return len({p[0] for p in pares}), len({p[1] for p in pares}), len(pares)
+
+def mostrar(g):
+    if not g:
+        print('divergencias', 0)
+    for chave, pares in sorted(g.items()):
+        print(chave, 'colabs/dias/pares', numeros(pares),
+              'exportada', numeros({p for p in pares if p[2]}))
+
+# 3 — cadastro_realidade.py:270-327,1040
+# Injeta o relogio somente no import local da funcao real.
+def jornada_em(dia):
+    class DataJulgada(dt.date):
+        @classmethod
+        def today(cls):
+            return dia
+
+    original = builtins.__import__
+
+    def importar(nome, globals=None, locals=None, fromlist=(), level=0):
+        if nome == 'datetime' and globals is cr.__dict__:
+            return SimpleNamespace(date=DataJulgada)
+        return original(nome, globals, locals, fromlist, level)
+
+    with patch.object(builtins, '__import__', importar):
+        return cr._jornada_que_mente()
+
+def item3():
+    g = defaultdict(set)
+    civil = dt.date.today()
+    hoje = timezone.localdate()
+    base = jornada_em(civil)
+    qs = (CelulaDia.objects.filter(
+        trabalha=True, data__range=(hoje-dt.timedelta(days=89), hoje))
+        .order_by('data', 'colaborador_id')
+        .values_list('data', 'colaborador_id'))
+
+    for dia, linhas in groupby(qs.iterator(chunk_size=2000),
+                               key=lambda p: p[0]):
+        ids = {p[1] for p in linhas}
+        if dia == civil:
+            continue
+        julgado = jornada_em(dia)
+        mudou = {cid for cid in ids if base.get(cid) != julgado.get(cid)}
+        for col in (Colaborador.objects.filter(pk__in=mudou)
+                    .select_related('empresa').iterator(chunk_size=500)):
+            presenca = (col.pk in base) != (col.pk in julgado)
+            somar(g, col, dia, 'presenca' if presenca else 'detalhe')
+    mostrar(g)
+
+# 5b — ficha.py:154-163,246; chamados/juizes.py:1894-1910
+def item5b():
+    g, sem_dia = defaultdict(set), []
+    examinados = residuais = 0
+    original = verbos.particionar_verbos
+    partes = []
+
+    def capturar(*args, **kwargs):
+        p = original(*args, **kwargs)
+        if sys._getframe(1).f_code is ficha_do_colab.__code__:
+            partes.append(p['mapa'])
+        return p
+
+    cols = Colaborador.objects.filter(
+        pk__in=qs_vivos().order_by().values('colaborador_id')
+    ).select_related('empresa').order_by('pk')
+
+    for col in cols.iterator(chunk_size=500):
+        partes.clear()
+        with patch.object(verbos, 'particionar_verbos', capturar):
+            f = ficha_do_colab(col, com_contato=False,
+                               com_horas=False, com_proposta=False)
+        mapa, = partes
+        diferentes = set()
+        for i in f['pendencias']['chamados']:
+            examinados += 1
+            a = {'colaborador': 'colab', 'admin': 'admin'}.get(i['dono'])
+            fio = fio_pelos_verbos({i['ref']: mapa.get(i['ref'])})
+            b = {'colab': 'colab', 'admin': 'admin'}.get(fio)
+            residuais += int(a is None and b is None)
+            if a != b:
+                diferentes.add(i['ref'])
+
+        for ch in (ChamadoColaborador.objects.filter(pk__in=diferentes)
+                   .iterator(chunk_size=500)):
+            dia = dia_do_fato(ch, fortes=True)
+            if dia is None:
+                sem_dia.append(col.pk)
+            else:
+                somar(g, col, dia)
+
+    mostrar(g)
+    print('examinados', examinados, 'residuais', residuais)
+    print('sem_dia', len(sem_dia), 'colabs', len(set(sem_dia)))
+
+def bloco(nome, fn):
+    try:
+        with transaction.atomic():
+            with connection.cursor() as c:
+                c.execute("SET TRANSACTION ISOLATION LEVEL "
+                          "REPEATABLE READ, READ ONLY")
+                c.execute("SET LOCAL statement_timeout = '30s'")
+            exportada.cache_clear()
+            fn()
+        print(nome, 'completa 1')
+    except Exception as e:
+        tb = e.__traceback__
+        while tb.tb_next:
+            tb = tb.tb_next
+        print(nome, type(e).__name__,
+              tb.tb_frame.f_code.co_filename, tb.tb_lineno)
+
+bloco('3', item3)
+bloco('5b', item5b)
+print('FIM')
+```
+
+A competência é a do fato, pela autoridade de `app/ponto/services/fechamento.py:1991`. A exportação é consultada pelo K6, `app/folha/export.py:668-705`.
+
+## 2. O que a conta não vê
+
+- C2 é uma assinatura agregada. Os dias contados são datas de julgamento simuladas. `app/escala/services/cadastro_realidade.py:317-327`.
+- A lista datada dependente da lavra fica [nao medido]. `dias_na_lista` exclui C2 por ausência de data. `app/escala/services/cadastro_realidade.py:1365-1387`.
+- No 5b, a equivalência dos estados residuais da ficha com o fio `chamado` fica [nao verificado]. `ficha.py:159-160`, `chamados/juizes.py:1900-1910`.
+- Divergências sem dia forte ficam sem competência. `app/chamados/juizes.py:90-100`.
+- Valor financeiro, consultas históricas efetivas e evidência em arquivos de produção [nao medido].
+
+## 3. Corte proposto
+
+| Medida | Destino |
+|---|---|
+| ≥ 1 divergência C2 de presença ou detalhe | Obra temporal |
+| ≥ 1 divergência de dono acionável no 5b | Obra de autoridade única |
+| 0 divergências, bloco completo | Aviso estrutural registrado |
+| C2 confirmado com relógio correto | Cadastro, lista do admin |
+| ≥ 1 divergência em exportada | Aviso prioritário ao DP. Lista ao DP mediante efeito confirmado. |
+
+Os limiares são propostos [nao verificado], fundamentados em L-002 e L-099. `app/docs/LEIS.md:60,124`.
+
+**Arquivos da cura:**
+
+- **3:** `app/escala/services/cadastro_realidade.py:270,287,1040` — receber e propagar a data de julgamento.
+- **5b:** `app/colaboradores/services/ficha.py:159-160` — ler a autoridade de `app/chamados/juizes.py:1894-1910`.
+- Teste de regressão para cada item, arquivo exato [nao verificado]. [nao verificado]
+
+**Resultado de produção:** colaboradores, dias, competências exportadas e divergências [nao verificado].
 
 ## 20/12 08:06 · sessao 21714ce9a2b4 · FILA-LIVRE · leitura · origem=Code
 
@@ -1888,33 +2079,4 @@ As referências `app/docs/CORTES.md:518` e `:672` são da cópia. Os textos vivo
 
 A origem da obra é o casador existente. A classe de publicação CxR deve utilizar o escritor do motor já autorizado. A referência específica à dependência dos sete dias do caso histórico consta em `app/docs/BACKLOG.md:940` (08/11).
 
-## 20/12 07:47 · sessao 0510730a6437 · - · - · origem=Ronald (tmux)
-
-**Precedência aplicável à ata**
-
-- L-084, de 26/09, manda publicar CADASTRO x REALIDADE quando as duas pontas externas do turno distam mais de três horas dos marcos. Preserva o trabalhado. `app/docs/LEIS.md:118`
-- ATA-PAUSA-ORDEM, de 27/10, manda a ata ler o juiz do par, sem limite próprio. ATA-PAUSA-NO-MOTOR, da mesma data, acrescenta o encaminhamento das pausas cujas duas pontas distam mais de três horas. `app/docs/PROMPTS.md:1527`, `app/docs/CORTES.md:520` (x_3 vivo).
-- RESPOSTAS-1711-1950, de 17/11 às 19:50, substitui expressamente D1 das 18:00. Preserva a comparação anterior da guarda nos dois ramos do casador, com uma exceção cumulativa: distância do marco próprio ≤90 minutos e distância da dona >15 minutos. O corte posterior específico prevalece na retirada da batida. `app/docs/CORTES.md:664` (cópia), `app/docs/CORTES.md:674` (x_3 vivo).
-
-| Degrau | Destino pela regra | Dono |
-|---|---|---|
-| 1 | CxR pela pausa com ambas as pontas >180 min. Ausência do turno no casador requer diagnóstico próprio. | CADASTRO pela classe medida. Eventual falha de alimentação ESTRUTURA [nao verificado]. |
-| 2 | CxR pela L-084 externa. | CADASTRO. |
-| 3 DP >90, dona >15 | Guarda vigente retira a batida. CxR adicional quando ambas as pontas da pausa >180. | Comportamento legal. |
-| 3 DP ≤90, dona ≤15 | Guarda vigente retira a batida. | Comportamento legal. |
-| 3 papel >90, dona >15 | Guarda vigente retira a batida. CxR adicional quando ambas as pontas da pausa >180. | Comportamento legal. |
-| 3 papel >90, dona ≤15 | Guarda vigente retira a batida. | Comportamento legal. |
-
-Fundamento da tabela: `app/docs/CORTES.md:674` (x_3 vivo), `app/docs/CORTES.md:520` (x_3 vivo), `app/docs/LEIS.md:118`, `app/docs/LEIS.md:124`, `app/escala/utils.py:583-595`, `app/escala/utils.py:672-688`.
-
-O aval de 08/11 acrescentou a leitura do juiz no bloco METADE PAUSA. O de 18/12 determinou que, no turno L-084, a pausa pré-assinalada siga o resultado da main e o dia chegue à CxR. Nenhum desses textos retira a guarda posterior específica. `app/docs/PROMPTS.md:1984`, `app/docs/PROMPTS.md:3996`.
-
-**Censo**
-
-Os 174 dias do degrau 3 estão fora da exceção cumulativa. A retirada registrada nesses ramos é compatível com a guarda. Há 86 dias com ambas as pontas da pausa >180 minutos, sendo 26 do degrau 2. Restam 60 dias candidatos à publicação específica da pausa fora do degrau 2. O número que efetivamente ficou ausente da lista e a distribuição das FORMAS por competência são [nao verificado]. `x_1_decomposicao.txt`, `app/docs/CORTES.md:674` e `:520` (x_3 vivo).
-
-A eventual falta de publicação na CxR é um defeito estrutural próprio, embora a incoerência de horário pertença ao cadastro. Pela L-099, somente a falha estrutural justifica fatia de código. `app/docs/LEIS.md:124`.
-
-DECIDIDO PELA LEI app/docs/CORTES.md:674: conservar a guarda vigente nos dois ramos e cumprir a publicação específica de CxR da pausa.
-
-_5519 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5520 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
