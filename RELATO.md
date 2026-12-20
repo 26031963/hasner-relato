@@ -923,6 +923,13 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 02:36 colhido ABONO-LE-O-CATALOGO inteira_a10/r.rc (02:35 rc=1): 1 erro em 21008, test_emissao_reemite_c2 (TransactionTestCase: o flush apaga o catalogo e o teste, que entrou na main depois, nao chamava semear_tipos_ausencia, como as outras classes da obra fazem)
 - 02:36 DESPACHO ABONO-LE-O-CATALOGO: juncao ja10b sobre a cb2, com a semente no setUp do teste; inteira_a10b -> pista
 - 02:36 colhido ESMERIL-DA-FABRICA dirigida_a15/r.rc (02:36 rc=0): 10 selos de host, 0 vermelhos, 0 so na candidata; a volta_a15 segue
+- 02:38 colhido BO-ROTULO-FILA-DO-VERIF-RF2 medida_alcance/r.rc (02:37 rc=0): item 5, API sem a espera do titular em 380 colabs e 3687 chamados; item 4, seletor oferece destino recusado em 39306 chamados do acervo (colabs [nao verificado]); item 1, 0 de 45031 fora do catalogo; item 9, 0 entradas na fila em 1 min
+- 02:38 DECIDIDO PELA LEI ENTRADA-DE-OBRA-1112-1620 (2): BO-ROTULO-FILA-DO-VERIF-RF2 abre obra pelo item 5, com o 4 no mesmo dossie; 1, 2, 3, 6, 7, 8 e 9 sao saida simples | contestavel
+- 02:38 DESPACHO BO-ROTULO-FILA-DO-VERIF-RF2: dossie dos itens 4 e 5 (mapa, censo, casos) sobre a cb2 -> Codex censo
+- 02:45 RETOMA-VAGA: vagas de construtor 0/2 em uso; as obras da ORDEM VIVA estao em prova (recorte, volta ou inteira com processo vivo) ou esperam pouso, data ou resposta; nenhuma com brief pronto para construtor
+- 02:45 PUXADA RAIZ-DA-DISPUTA-REAGE-A-REGEN: a trava dela (pouso da ACORDA fatia 2) saiu em 4f68724a8
+- 02:45 DESPACHO RAIZ-DA-DISPUTA-REAGE-A-REGEN: entrada -> Codex leitura
+- 02:45 DESPACHO SOBRAS-O169-E4C-F5: entrada das linhas 2114, 2116, 2482, 2485, 2486, 2509 e 3471 do BACKLOG -> Codex leitura
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
