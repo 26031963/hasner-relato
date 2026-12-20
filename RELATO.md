@@ -1212,6 +1212,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 09:38 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr5/r.rc (09:37 rc=0): as 4 recusas gravam a trilha, status e texto iguais; commit 195673c08 na copia, sem pouso
 - 09:38 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr5 -> Codex, encadeado no recorte e na volta da pr5; o verif_pr4 nao abre (volta vermelha)
 - 09:39 colhido DIA-FILA-ABANDONO-COMPETENCIA recorte_ab2/r.rc (09:39 rc=0): controle 29 verdes, RED vermelho, 6 mutantes mortos; verif_ab2 aberto em cadeia
+- 09:41 colhido ESMERIL-DA-FABRICA verif_a15b/r.rc (09:40 rc=0): bloqueia 10, fila 4; o laudo anterior (a11) tambem tinha 10; sem construtor novo ate a decisao do LACO
+- 09:41 DESPACHO ESMERIL-DA-FABRICA: laco_a15b (mesma classe? continuar, reduzir ou redesenhar) -> Codex leitura
+- 09:45 colhido BO-ROTULO-FILA-DO-VERIF-RF2 recorte_i6/r.rc (09:45 rc=0): controle 223 verdes, RED vermelho, 7 mutantes mortos; verif_i6 aberto em cadeia
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
