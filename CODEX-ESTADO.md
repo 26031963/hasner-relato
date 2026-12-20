@@ -1,7 +1,118 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 16:51** · publicado em **20/12/2026 16:50** (UTC-3)
+> Ultima resposta processada: **20/12/2026 16:53** · publicado em **20/12/2026 16:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 16:53 · sessao 462df74b7142 · MAPA-TRAVAS · leitura · origem=Code
+
+RESUMO: achado | proximo: completar a leitura das travas transitivas e dos chamadores | onde: app/ponto/services/ausencia.py:115–142 e app/ponto/services/justificativa.py:276–320
+
+# MAPA-TRAVAS — LEITURA
+
+**Escopo:** `ausencia.py`, `justificativa.py` e seus chamadores.
+
+Foram lidos integralmente os dois serviços e a implementação central de `PerguntaDisputa.trava_na_ordem`. A leitura dos chamadores ficou parcial.
+
+## 1. Sequências comuns de aquisição
+
+Nas tabelas, `ausencia.py` e `justificativa.py` referem-se aos arquivos de `app/ponto/services/`.
+
+| Referência | Ordem constatada |
+|---|---|
+| T | Colaborador `FOR NO KEY UPDATE`, por PK crescente → DisputaSupervisao `FOR UPDATE` → ChamadoColaborador `FOR UPDATE` → PerguntaDisputa `FOR UPDATE OF self`, conforme os argumentos recebidos. `app/chamados/models.py:3304–3338`. |
+| D | Trava de entrega da Empresa, condicionalmente → Colaborador pela chamada de T sem argumentos adicionais. `ausencia.py:115–125`. Implementação e modalidade da trava de entrega da Empresa [nao verificado]. |
+| A | D → Ausencia `FOR UPDATE OF self` → atualização da instância e conferência do colaborador proprietário. `ausencia.py:128–142`. |
+| F | Invalidação de fechamento chamada pela projeção. `ausencia.py:232–273`. SQL e ordem interna de aquisição [nao verificado]. |
+
+A trava central T registra os colaboradores travados em `app/chamados/models.py:3304–3306`. Com o universo aberto solicitado pelo chamador, ela seleciona as disputas e os chamados por PK crescente em `app/chamados/models.py:3307–3333`. Existe tratamento específico de reentrada durante a cascata de desligamento em `app/chamados/models.py:3267–3272`.
+
+## 2. Tabela de escritores — ausência
+
+| Porta | Entidades travadas na ordem constatada | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda usada | Ator |
+|---|---|---|---|---|---|---|
+| `criar_ausencia` (`ausencia.py:388`) | D (`:503`) → Ausencia existente `FOR UPDATE OF self` (`:541–562`) → TipoAusencia `FOR SHARE` (`:563`, `:91–103`) → INSERT Ausencia (`:731–732`) ou reabertura (`:603`) → F (`:770`). | `:499`, `:731` | **Parcial.** Tipo relido, mas data final calculada antes (`:449–462`). Colaborador recebido utilizado em `:503–509`. | Upload dentro (`:714–732`). `on_commit` sinaliza confirmação (`:502`). Limpeza em falha (`:513`, `:735`). | `_travar_donos`, admissão do tipo vivo, tratamento de constraint (`:115–125`, `:91–103`, `:736–750`). | Pessoa ou serviço (`:485–487`). |
+| `garantir_ausencia` (`ausencia.py:779`) | Mesma sequência de `criar_ausencia`, com retorno do existente (`:787`). | `:499` | Parcial (`:462`, `:563`). | Idem criação (`:787`). | Idem criação (`:787`). | Serviço automático (`:591–595`). |
+| `editar_ausencia_registro` (`ausencia.py:792`) | A (`:801`) → TipoAusencia `FOR SHARE` (`:805`, `:91–103`) → UPDATE Ausencia (`:838`) → rejulgamento ou F (`:839–844`). | `:791` | **Parcial.** Relê Ausencia, confere colaborador e recalcula fim (`:139–142`, `:805–809`). | Invalidação dentro (`:843–844`). | Identidade do dono, admissão e validações (`:141–142`, `:803–821`). | Pessoa/DP (`:812`). |
+| `rejulgar_status_pelo_tipo` (`ausencia.py:849`) | A (`:863`), salvo ato previamente aberto → mudança de estado (`:871–872`) → UPDATE prazo (`:878`). | `:848` | Parcial. Estado relido. Catálogo consultado sem `FOR SHARE` próprio (`:863–866`, `:1119–1126`). | Pela mudança de estado (`:871`). | Verificação do estado (`:862–869`). | Serviço; comando identificado abaixo. |
+| `abrir_decisao_individual` (`ausencia.py:1147`) | A (`:1149`). Porta preparatória da escrita subsequente. | Exigido do chamador (`:133–134`). | Parcial (`:140–142`). | Nenhum efeito próprio identificado (`:1147–1151`). | Exige estado aberto (`:1150–1151`). | Pessoa, pelos chamadores encontrados em `app/ponto/views.py:2754`, `:2845`. |
+| `mudar_estado` (`ausencia.py:1155`) | A (`:1171–1172`), salvo ato aberto → UPDATE Ausencia (`:1196`) → F (`:1200–1202`). | `:1154` | Parcial. Estado relido e transição validada (`:1173–1180`). | Projeção e log dentro (`:1200–1206`). Efeitos dos sinais [nao verificado]. | Validação de transição e dono (`:1173–1180`, `:141–142`). | Serviço. |
+| `anexar_documento` (`ausencia.py:1213`) | A pelo `_ato_com_anexo` (`:369–376`, `:1223`) → UPDATE Ausencia (`:1230`) → mudança de estado (`:1234–1236`). | `:376` | Parcial. Confere ausência aberta e sem documento após abrir o ato (`:1224–1228`). | Escrita de anexo e observação (`:1230–1233`). Modalidade da entrega externa [nao verificado]. | Estado, documento e restrição de férias (`:1218–1228`). | Pessoa. |
+| `decidir` (`ausencia.py:1259`) | A (`:1271`) → mudança de estado ou UPDATE Ausencia (`:1327–1330`) → F (`:1349–1350`). | `:1258` | Parcial. Revalida estado e gate. A intenção foi calculada antes (`:1263–1291`). | Projeção dentro (`:1349–1350`). | Conferência da intenção, estado e gate (`:1272–1291`). | Pessoa/serviço. |
+| `abrir_chamado_ausencia_colab` (`ausencia.py:963`) | ChamadoColaborador pela abertura (`:986`). Travas internas [nao verificado]. | Chamador [nao verificado]. | **Não**, localmente. Usa a ausência recebida (`:976–1009`). | `push_dp` chamado diretamente (`:1009`). Implementação do push [nao verificado]. | Gate delegado à abertura (`:986–1006`). | Pessoa, pela web/API. | [nao verificado]
+| `fechar_chamado_da_ausencia` (`ausencia.py:1014`) | Transição de Chamado/Pauta (`:1023`) → ocorrência (`:1026`). Aquisições internas [nao verificado]. | [nao verificado]. | Não há releitura própria do estado da Ausencia (`:1021–1023`). | Ocorrência de decisão (`:1026–1029`). | Teste de estado (`:1021`). | Evento de ausência (`:1017`). | [nao verificado]
+| `fechar_chamados_ausencia_decidida` (`ausencia.py:1050`) | Consulta dos alvos (`:1033–1047`) → fechamento anterior (`:1058`). | [nao verificado]. | Não há trava explícita na seleção (`:1038–1046`). | Pela transição (`:1058`). | Seleção por estado (`:1045`). | Evento; cron descrito como vigia (`:1054–1055`). |
+| `escalonar_aguardando_documento` (`ausencia.py:1375`) | Por linha, A (`:1440`) → mudança de estado (`:1444–1446`) → Pauta (`:1447`, `:1489–1494`). Trava de ContadorPauta [nao verificado]. | `:1438`, `:1489` | Parcial. Revalida ação após a trava (`:1440–1442`). | Pauta dentro. Push de cobrança após o retorno da transação local (`:1409–1410`, `:1453–1460`). | Revalidação da fila (`:1441–1442`). | Cron/comando (`:1451`, `app/ponto/management/commands/escalonar_documentos_ausencia.py:25`). |
+| `reverter_rejeicao` (`ausencia.py:1518`) | A pela reabertura (`:1544–1553`) → UPDATE Ausencia (`:1566`, `:1570`) → mudança de estado (`:1571`) → UPDATE prazo (`:1576`). | `_ato_com_anexo`, `:376`. | Parcial. Relê estado e valida motivo (`:1554–1563`). | Documento e mudanças dentro do ato (`:1566–1576`). | Estado e motivo (`:1554–1563`). | Pessoa. |
+| `espelhar_ferias` (`ausencia.py:1589`) | D (`:1625`) → DELETE Ausencia (`:1635`) ou `criar_ausencia` (`:1645–1650`) → DELETE (`:1657`) → F (`:1659`) → eventual Pauta (`:1661`, `:1669–1692`). | `:1588`, `:1669` | Parcial. Relê Ausencias (`:1626`), usa agendamento recebido para decidir (`:1608–1622`). | Projeção e Pauta dentro (`:1659–1661`). | Donos e classificação das linhas (`:1625–1657`). | Serviço de férias. |
+| `apagar_ausencias_de_ferias` (`ausencia.py:1710`) | D (`:1721`) → DELETE Ausencia (`:1724`) → F (`:1726`). | `:1709` | Não relê agendamento localmente (`:1715–1721`). | Projeção dentro (`:1726`). | `_travar_donos` (`:1721`). | Serviço de férias. |
+| `rejeitar_ausencias_de_ferias` (`ausencia.py:1731`) | D (`:1750`) → Ausencia `FOR UPDATE OF self` por PK (`:1754`) → UPDATE (`:1762`) → F (`:1772`). | `:1745` | Parcial. Relê ausências vivas, proprietário vem do agendamento recebido (`:1749–1754`). | Trilha dentro, com aborto em falha (`:1763–1771`). | Trava/releitura das linhas vivas (`:1750–1754`). | Serviço de férias. |
+| `vincular_ausencias_ferias` (`ausencia.py:1904`) | AgendamentoFerias e PeriodoAquisitivo, por `FOR UPDATE` com join (`:1939–1940`) → Ausencia `FOR UPDATE` por PK (`:1941–1942`) → UPDATE FK do agendamento (`:1958–1959`, `:1873–1874`). | `:1935` | Sim, quanto às fontes classificadas (`:1943–1948`). | Arquivo de reversão e trilha dentro (`:1952–1953`, `:1963–1964`). | Identificação do operador e recusa de mudança das fontes (`:1925`, `:1944–1947`). | Comando operacional. |
+| `reverter_vinculo_ausencias_ferias` (`ausencia.py:1972`) | UPDATE condicional Ausencia (`:1985`, `:1873–1874`). Trava decorrente da FK [nao verificado]. | `:1983` | Parcial. Condição no UPDATE verifica vínculo anterior; arquivo lido antes (`:1980–1985`). | Trilha dentro (`:1986`). | Carimbo e condição do UPDATE (`:1979`, `:1985`). | Comando operacional. |
+| `apagar_ausencias_em_ensaio` (`ausencia.py:1990`) | DELETE Ausencia (`:2001`) → consulta Colaborador → projeção (`:2002–2003`). | Externo [nao verificado]. | Não há releitura sob trava explícita (`:1998–2003`). | Projeção (`:2003`). | `exigir_banco_de_ensaio` (`:1992–1993`). | Comando de ensaio. |
+| `rederivar_fim` (`ausencia.py:2008`) | A (`:2012`) → UPDATE Ausencia (`:2019`) → F (`:2020–2021`). | `:2007` | Parcial. Relê e revalida a ausência (`:2013–2016`). | Projeção dentro (`:2020–2021`). | Validação do ato (`:2012–2016`). | Comando operacional. |
+| `gravar_tipo_ausencia` (`ausencia.py:2026`) | TipoAusencia `FOR UPDATE` na edição (`:2040`) → consulta às Ausencias sem trava explícita (`:2045–2051`) → UPDATE TipoAusencia (`:2052`). Na criação, INSERT TipoAusencia (`:2036–2038`). | `:2025` | Parcial. Tipo relido, referências consultadas (`:2040–2051`). | [nao verificado]. | Validação de referências (`:2045–2051`). | Pessoa/admin. |
+
+**FKs:** a criação de ausência preenche referências a Colaborador, chamado de origem, agendamento e usuários (`ausencia.py:653–667`). A presença, modalidade e momento das travas efetivas dos pais por essas FKs permanecem [nao verificado].
+
+## 3. Tabela de escritores — justificativa
+
+| Porta | Entidades travadas na ordem constatada | Atomic | Relê cadastro sob trava? | Efeitos externos | Guarda usada | Ator |
+|---|---|---|---|---|---|---|
+| `enviar_justificativa_colaborador` (`justificativa.py:47`) | T com universo aberto (`:72`) → eventual abertura de Chamado (`:106–124`) → Justificativa `FOR UPDATE` pendente (`:128–137`) → UPDATE/INSERT Justificativa (`:154–177`) → apontamento no vínculo do chamado (`:178–183`). | `:71` | Parcial. Relê turnos, cobrança e justificativa (`:77–137`). Usa objeto Colaborador recebido (`:114–115`). | Contexto de cartório condicionado (`:64–71`). Outbox transitivo [nao verificado]. | `leitura_de_donos_do_ato`, `recusa_nascimento`, conferência da origem e condição pendente (`:71–73`, `:138–153`). | Pessoa/colaborador. |
+| `aprovar_justificativa_dp` (`justificativa.py:323`) | T (`:332`, `:300–319`) → Justificativa `FOR UPDATE` (`:333–335`) → `registrar_batida` (`:378–385`) → UPDATE Justificativa (`:396–399`) → invalidação de Fechamento (`:405–407`) → fechamento de chamados (`:217`, `:265`, `:225–230`, `:272`). | `:331` | Parcial. Relê Justificativa, mas não confere dono/origem/dia perante o retrato anterior (`:276–319`, `:332–335`). | Log, follow-up, push e FCM após atomic local (`:416–447`). | `no_ato_de_aprovar`, condição pendente, horário, deduplicação e retenção (`:331–351`, `:375–390`, `:225–230`). | Pessoa/DP. | [nao verificado]
+| `rejeitar_justificativa_pendente` (`justificativa.py:507`) | T (`:513`, `:300–319`) → Justificativa `FOR UPDATE` (`:514–516`) → UPDATE Justificativa (`:523`, `:491–504`). | `:512` | Parcial. Confere dono relido (`:521–522`). Dia e origem não são conferidos nessa comparação. | UPDATE interno (`:523`). Efeitos transitivos [nao verificado]. | Estado pendente e identidade do dono (`:514–522`). | Pessoa/serviço. |
+| `rejeitar_justificativa_dp` (`justificativa.py:615`) | Sequência da rejeição pendente (`:624–627`) → criação de Chamado (`:634–652`). | `:512`, pelo serviço chamado. | Parcial (`:521–522`). | Chamado, push, FCM e follow-up após atomic local (`:634–672`). | Guarda da rejeição pendente (`:624–627`). | Pessoa/DP. | [nao verificado]
+| `materializar_saida_dp` (`justificativa.py:678`) | T com cascata (`:690`, `:300–319`) → Justificativa `FOR UPDATE` (`:691`) → `registrar_batida` (`:706–715`) → UPDATE Justificativa (`:727–733`) → invalidação de Fechamento (`:736–738`) → fechamento de chamados (`:741–754`). | `:689` | Parcial. Relê justificativa, sem conferir identidade do universo pré-travado (`:690–703`). | Auditoria dentro (`:756–761`). Efeitos da batida [nao verificado]. | `no_ato_de_aprovar`, batida gerada, horário, deduplicação e retenção (`:689`, `:693–703`, `:716–721`, `:747`). | Pessoa/DP. |
+| `rejeitar_justificativas_dos_chamados` (`justificativa.py:527`) | Espera T já adquirido (`:541–544`) → Justificativa `FOR UPDATE` por PK (`:572`, `:475–482`) → UPDATE Justificativa (`:586`, `:504`). | Atomic externo esperado (`:541–544`), interno `savepoint=False` (`:481`). | Parcial. Relê estado pendente, usa os chamados e ponteiros recebidos (`:471–482`). | UPDATE e sinal indicado pelo serviço (`:538–539`, `:586`). | Exclusão das justificativas em aprovação e portão de retenção (`:475–477`, `:578–585`). | Sistema/reconciliador/cartório. |
+| `pendentes_do_vinculo(travar=True)` (`justificativa.py:453`) | Justificativa `FOR UPDATE` por PK (`:475–482`). | `:481` | Parcial. Relê pendentes (`:471–482`). | Porta preparatória (`:453–484`). | Exclusão das justificativas em aprovação (`:475–477`). | Serviço. |
+| `encerrar_chamado_de_origem` (`justificativa.py:189`) | T (`:217`) → transição de Chamado (`:225`, `:230`). | Chamador (`:202–203`). | Parcial. Chamado relido, mas usa justificativa recebida (`:209–218`). | Retração e fechamento pelos serviços chamados (`:225–230`). | Aprovação e origem existente; retenção (`:209`, `:225–230`). | Serviço. |
+| `travar_origem_antes` (`justificativa.py:276`) | T (`:319`). Porta preparatória. | Chamador (`:291`). | Parcial. Lê dono, origem e dia antes de T (`:300–319`). A função pública descarta o dono originalmente encontrado (`:276–278`). | Nenhum efeito próprio identificado (`:276–320`). | Universo pré-calculado. | Serviço. |
+
+As travas internas de `registrar_batida`, da invalidação de fechamento e das transições de chamados posteriores às operações acima permanecem [nao verificado]. A batida aparece como chamada nas portas `justificativa.py:378–385` e `:706–715`.
+
+## 4. Chamadores externos identificados
+
+Esta tabela registra as referências encontradas na varredura. A posição das transações externas, as travas anteriores à chamada e a montagem integral de cada porta permanecem [nao verificado]. Assim, as sequências das tabelas anteriores são os trechos internos comprovados.
+
+| Porta externa | Serviço chamado ou importado | Atomic e travas anteriores | Releitura, efeitos e guarda | Ator |
+|---|---|---|---|---|
+| Web, `app/ponto/views.py:87` | `decidir` | [nao verificado] | Conforme `ausencia.py:1258–1350`; entorno [nao verificado]. | Pessoa |
+| Web, `app/ponto/views.py:1599` | `enviar_justificativa_colaborador` | [nao verificado] | Conforme `justificativa.py:47–183`; entorno [nao verificado]. | Pessoa |
+| Web, `app/ponto/views.py:1779` | `encerrar_chamado_de_origem`, `travar_origem_antes` | [nao verificado] | Conforme `justificativa.py:189–320`; entorno [nao verificado]. | Pessoa |
+| Web, `app/ponto/views.py:1872` | `rejeitar_justificativa_pendente` | [nao verificado] | Conforme `justificativa.py:507–523`; entorno [nao verificado]. | Pessoa |
+| Web, `app/ponto/views.py:1917` | `aprovar_justificativa_dp` | [nao verificado] | Conforme tabela anterior. | DP |
+| Web, `app/ponto/views.py:1929` | `rejeitar_justificativa_dp` | [nao verificado] | Conforme tabela anterior. | DP |
+| Web, `app/ponto/views.py:2163` | `anexar_documento` | [nao verificado] | Conforme tabela anterior. | Pessoa |
+| Web, `app/ponto/views.py:2529` | `criar_ausencia` | [nao verificado] | Conforme tabela anterior. | Pessoa |
+| Web, `app/ponto/views.py:2682`, `:2695` | `criar_ausencia`, `abrir_chamado_ausencia_colab` | [nao verificado] | Conforme tabela anterior. | Pessoa |
+| Web, `app/ponto/views.py:2728` | `reverter_rejeicao` | [nao verificado] | Conforme tabela anterior. | Pessoa |
+| Web, `app/ponto/views.py:2754` | `abrir_decisao_individual` | [nao verificado] | Conforme tabela anterior. | Pessoa |
+| Web, `app/ponto/views.py:2845` | `abrir_decisao_individual` | [nao verificado] | Conforme tabela anterior. | Pessoa |
+| Web, `app/ponto/views.py:2929` | `editar_ausencia_registro` | [nao verificado] | Conforme tabela anterior. | Pessoa |
+| Web, `app/ponto/views.py:3321` | `materializar_saida_dp` | [nao verificado] | Conforme tabela anterior. | DP |
+| Web, `app/ponto/views_tipos_ausencia.py:80` | `gravar_tipo_ausencia` | [nao verificado] | Conforme tabela anterior. | Pessoa |
+| API, `app/api/views.py:1782`, `:1822`, `:1826` | `criar_ausencia`, `anexar_documento`, `abrir_chamado_ausencia_colab` | [nao verificado] | Conforme tabela anterior. | Pessoa |
+| API, `app/api/views.py:1936` | `enviar_justificativa_colaborador` | [nao verificado] | Conforme tabela anterior. | Pessoa |
+| API, `app/api/views.py:3073` | `anexar_documento` | [nao verificado] | Conforme tabela anterior. | Pessoa |
+| Materialização, `app/chamados/services/materializacao.py:1068` | `criar_ausencia` | [nao verificado] | Conforme tabela anterior. | Sistema/serviço |
+| Materialização, `app/chamados/services/materializacao.py:1118` | `criar_ausencia` | [nao verificado] | Conforme tabela anterior. | Sistema/serviço |
+| Veredito de célula, `app/ponto/services/veredito_celula.py:500` | `criar_ausencia` | Trava anterior de CelulaDia [nao verificado]. | Conforme criação. | Pessoa/serviço [nao verificado] |
+| Reconciliador, `app/chamados/reconciliador.py:662` | `rejeitar_justificativas_dos_chamados` | [nao verificado] | Expectativa de T prévio em `justificativa.py:541–544`. | Sistema |
+| Cartório, `app/ponto/services/cartorio.py:1043` | `rejeitar_justificativas_dos_chamados` | [nao verificado] | Idem. | Sistema |
+| Cartório, `app/ponto/services/cartorio.py:1289` | `rejeitar_justificativas_dos_chamados` | [nao verificado] | Idem. | Sistema |
+| Sinal, `app/ponto/signals.py:305` | `fechar_chamados_ausencia_decidida` | [nao verificado] | Execução dentro da transação ou `on_commit` [nao verificado]. | Sistema |
+| Modelo Férias, `app/ferias/models.py:393` | `espelhar_ferias` | [nao verificado] | Conforme tabela anterior. | Serviço |
+| Modelo Férias, `app/ferias/models.py:452` | `apagar_ausencias_de_ferias` | [nao verificado] | Conforme tabela anterior. | Serviço |
+| Serviço Férias, `app/ferias/services.py:690` | `rejeitar_ausencias_de_ferias` | [nao verificado] | Conforme tabela anterior. | Serviço |
+| Serviço Férias, `app/ferias/services.py:722` | `apagar_ausencias_de_ferias` | [nao verificado] | Conforme tabela anterior. | Serviço |
+| Comando `fechar_chamados_ausencia`, `app/ponto/management/commands/fechar_chamados_ausencia.py:25` | Fechamento de chamados decididos | [nao verificado] | Vigia descrito em `ausencia.py:1054–1055`. | Comando |
+| Comando `escalonar_documentos_ausencia`, `app/ponto/management/commands/escalonar_documentos_ausencia.py:25` | `escalonar_aguardando_documento` | [nao verificado] | Conforme tabela anterior. | Cron/comando |
+| Comando `vincular_ausencias_ferias`, `app/ponto/management/commands/vincular_ausencias_ferias.py:36` | Backfill de férias | [nao verificado] | Conforme tabela anterior. | Operador |
+| Comando `rejulgar_status_por_tipo`, `app/ponto/management/commands/rejulgar_status_por_tipo.py:21` | `rejulgar_status_pelo_tipo` | [nao verificado] | Conforme tabela anterior. | Operador |
+| Comando `rederivar_minutos_h06_comp11`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:132` | `_abrir_ato`, `editar_ausencia_registro` | [nao verificado] | Conforme tabela anterior. | Operador |
+| Comando `curar_ausencia_sem_fim`, `app/ponto/management/commands/curar_ausencia_sem_fim.py:46` | `rederivar_fim` | [nao verificado] |
+
+[truncado em 20000 de 32175 caracteres]
 
 ## 20/12 16:51 · sessao 8ddd40901c2a · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1432,40 +1543,4 @@ As lacunas de leitura decorrentes do truncamento da saída foram comunicadas ao 
 
 Leitura parcial entregue ao agente principal. O achado central é a aquisição de Posto antes do vínculo na propagação de feriado, com `FOR NO KEY UPDATE` para evitar conflito com a FK do vínculo (app/colaboradores/services/feriado_do_posto.py:321-326,365-366; app/colaboradores/services/vinculo.py:896-930). As travas internas subsequentes e a incidência real em produção permanecem [nao verificado].
 
-## 20/12 16:31 · sessao 9b4e2ed5a119 · - · - · origem=Ronald (tmux)
-
-**Reconciliador e rejunção — leitura parcial, quatro comandos.**
-
-Abreviações abaixo: R = `app/chamados/reconciliador.py`; J = `app/chamados/rejuncao.py`. Ordem comum confirmada pelo agente principal em `app/chamados/models.py:3293–3338`: Colaborador SFU `no_key=True` por PK → Disputa SFU → Chamado SFU → Pergunta SFU `of self`. `donos_relidos_sob_a_trava` exige C e relê C+Empresa (`app/chamados/services/trava_do_colaborador.py:112,138`).
-
-| Porta | Travas na ordem | Atomic | Releitura | Efeitos | Guarda | Origem |
-|---|---|---|---|---|---|---|
-| `retratar_com_motivo` / `retratar` | C→D→Ch (R:580), ramo CSF amplia D→Ch→P (R:630); transição e pauta R:640,654; travas seguintes [não verificado] | R:571,634 | Parcial, refresh somente ponteiro justificativa R:589–593; célula CSF relida R:627–628 | Rejeição justificativas, resolução perguntas e ocorrência dentro do ato R:662–669; despacho externo [não verificado] | Retenção R:593, cerca R:599, CSF R:628 | Serviço público R:673–677; batida e outbox R:1881–1886 |
-| `retratar_perguntas_absolvidas_por_celula` | C R:732, depois C→D→Ch→P R:739–747, carimbo R:753, fecho R:773–777 | R:726,752 | Sim, seletor, C+Empresa, célula, decisões R:734–736,749 | Carimbo/fecho e signal descrito R:765–777; outbox reexecuta falha R:721–725 | `exigir_colaboradores_travados` R:733, tranca em lote R:748, transação viva R:787 | Batida R:721–725,1868; cron outbox R:1783 |
-| `reemitir_chamado_do_dia` | C R:1179 ou preexistente R:1133; abertura Ch R:1209; costura R:1253; travas internas [não verificado] | R:1177,1201; costura depois do atomic próprio R:1253 | Parcial: nova foto C+Empresa R:1055 e R:1183, existência R:1180–1181; situação R:1023 e alcance R:1153 antes da aquisição R:1179 | Tentativa de lavra R:1194, abertura R:1209 e costura R:1253; efeitos externos [não verificado] | `colaboradores_travados` R:1133, vetos R:1056–1129,1183,1205 | Serviço, batida R:1005,2087 |
-| `encerrar_orfas_pela_lampada` | C R:1458; `encerrar_fantasma` R:1480 e fecho D R:1504; travas internas [não verificado] | Por item R:1457; fecho depois do atomic do item R:1491–1505, sob atomic externo se consumidor R:1703–1707 | Parcial: C do chamador preservado, Empresa relida R:1464, pergunta e veredito frescos R:1465–1469 | Trilha dentro do atomic item R:1482–1488; fecho depois R:1504 | `empresa_relida_na_instancia` R:1464, veredito/teto R:1469–1474 e respostas sem veredito R:1496–1503 | Cron outbox R:1430,1795 |
-| `consumir_eventos_celula` | EventoCelula SFU R:1754 → recálculo financeiro R:1760 (travas internas [não verificado]); commit; C R:1704 → rejunção/retratações R:1780–1803; commit; C R:1714 → fábrica/HE R:1717–1718; commit; UPDATE EventoCelula R:1726,1732; DELETE R:1740 | R:1753 durable,1703,1713,1723 | Parcial: lê C+Empresa R:1758 para competência R:1759 e C fresco R:1705,1715; travas internas financeiras [não verificado] | Fila de outbox sendo consumida, tentativa ou baixa R:1723–1732 | Falhas mantêm eventos, R:1720–1732; C nas etapas R:1704,1714 | Cron por minuto R:1281–1284 | [nao verificado]
-| `consumidor_exclusivo` | Advisory por chave derivada do schema R:1554,1568; unlock R:1575 | Sessão R:1567–1575 | [não verificado] | [não verificado] | `pg_try_advisory_lock` R:1568 | Consumidor exclusivo R:1557–1559; chamada efetiva [não verificado] |
-| `semear_eventos_celula` | Emissão EventoCelula R:1636,1649; travas internas [não verificado] | Atomic explícito ausente no corpo R:1617–1651; callee [não verificado] | Não há releitura sob C no corpo R:1628–1649 | Outbox R:1625,1636,1649 | Deduplica pendente R:1634,1647 | Semeadura única R:1618 |
-| `rejuntar_celula_dos_vivos` | Ch via `apontar_celula` J:107, `app/chamados/services/vinculos.py:100–101`; ordem interna de `trava_a_ordem_para_escrever` [não verificado]; FK CelulaDia escrita, trava efetiva do pai [não verificado] | `vinculos.py:98` | Não há releitura explícita dos candidatos e célula J:78–95 nem da FK após trava `vinculos.py:96–101` | Save FK dentro do atomic `vinculos.py:101`; signals/externos [não verificado] | Escopo DIA, vivo, célula existente J:59–62,88–95 | Cron outbox R:1780, regeneração J:36–42 |
-| `rejuntar_perguntas_dos_eventos` | C J:139 → costura pergunta J:152–153, travas internas [não verificado] | J:138 | Sim para célula, pergunta, disputa, C+Empresa J:140–149 | Save costura J:153; externos [não verificado] | Marco no espelho, competência e pergunta viva J:144–150 | Cron outbox R:1781 |
-| `lavrar_sem_turno_aberto` | Carimba P R:410 e fecha D R:417; travas internas [não verificado] | Nenhum atomic próprio em R:343–419; callee [não verificado] | Leitura anterior à chamada da porta de carimbo, R:365–403; releitura interna [não verificado] | Carimbo e fecho R:410–418; signal citado R:412–414 | Motivo, resposta, materializada, turno, pergunta viva R:365–403 | Serviço R:343; batida R:399–400,2085 |
-| `encerrar_com_retencao` | Transição e pauta R:547; travas internas [não verificado] | R:536–551 não abre atomic próprio; callee [não verificado] | Retenção antes de chamar transição R:543–547 | Ocorrência R:550; fronteira externa [não verificado] | `retencao_da_retratacao` R:543 | Cascata materialização e aprovação R:539–542 |
-| `reconciliar_chamados_colab` | Encadeia carimbo, órfãs e premissa R:1868–1877; travas respectivas nas linhas acima | Atomic dos serviços chamados | Parcial | Falhas da premissa logadas/ignoradas R:1919–1922 | Guardas dos serviços chamados | Signal batida e filho R:1864–1867; `*/15` virou vigia R:1866 |
-| `retratar_premissa_morta_colab` | Ch via `_retratar` R:1911,1917 | R:571 | Parcial, decisões chamadas R:1905–1911 antes da porta de retratação; releitura integral [não verificado] | Exceções registradas e ignoradas ou dadas ao consumidor R:1919–1922 | Juiz premissa R:1905–1907, CSF R:1909 | Batida e outbox R:1883–1886 |
-| `retratar_chamados_absolvidos_por_celula` | Ch via `_retratar` R:1307 | R:571 e C prévia do consumidor R:1704 | Lê célula e perguntas R:1301–1305 sob C do consumidor R:1704,1788 | Falhas acumuladas R:1314–1317 | `perguntas_que_seguram_csf` R:1305 | Cron R:1281–1284 |
-| `reconciliar_perguntas_orfas_colab` / `reatar_pergunta_orfa` | Seleciona e chama reate R:1987–1992; chama lavra ou reemissão R:2085–2087; costura dele [não verificado] | Atomic nos subserviços, R:1177; outros [não verificado] | Parcial, identity map com C recebido R:1990, derivação R:2022–2024, candidato histórico R:2052–2061 | Reate/lavra/reemissão R:2085–2087; falhas ignoradas R:1994–1995 | Elegibilidade R:1966–1972, juiz R:2059–2061 | Batida e emissão R:2004–2006 |
-
-**Inversões:** a etapa financeira toma EventoCelula antes de chamar fechamento R:1753–1762 e não herda C da reconciliação R:1744–1745. A sequência inversa em outra porta, e concorrência real em produção, [não verificado]. No lote de perguntas absolvidas o próprio código documenta a prevenção de C→P→D→Ch mediante pré-trava C→D→Ch→P R:739–747.
-
-**Cadastro e guardas:**
-
-- Reemissão consulta situação ativa antes de C R:1023,1179; a releitura de dono e repetição dos vetos R:1055,1183 não repetem explicitamente situação ativa ou `_viva_em_competencia_aberta` R:1153. Em hipótese de mudança concorrente, emissão indevida a desligado ou fora do alcance. Resultado real [não verificado].
-- Rejunção de chamado usa foto de FK nula antes de travar `vinculos.py:96–101`; poderia sobrescrever ponteiro entretanto preenchido se a porta de save não guardar isso internamente [não verificado].
-- `encerrar_com_retencao`, `lavrar_sem_turno_aberto`, `reatar_pergunta_orfa` e `semear_eventos_celula` não exibem aquisição ou exigência explícita de C no corpo lido, mas usam guardas de domínio R:543,365–403,2059–2061,1634. Ausência de guarda em toda cadeia [não verificado].
-- Exigência de C cabe nos pontos já sob C: R:580–591,1179–1182,1458–1464,1704–1707,1714–1718, J:139–140. A exigência já existe R:733. Inserir antes das respectivas aquisições recusaria caminhos que adquirem a própria trava. Batida chama serviço R:1864–1877 e há comportamento explícito de não a barrar R:721–725,1885–1886; não recomendar guarda no caminho de batida.
-- R:1753–1762 é etapa financeira isolada que intencionalmente não herda C R:1745; exigir C aqui sem confirmar travas internas transformaria o comportamento.
-
-**Cobertura:** `rejuncao.py` 1–153 completo. `reconciliador.py` lido parcialmente, janelas 343–432, 442–790, 960–1229, 1240–1320, 1426–1533, 1548–1578, 1617–1925, 1951–2099. Não lidos 1–342, 433–441, 791–959, 1230–1239, 1321–1425, 1534–1547, 1579–1616, 1926–1950, 2100+; saída truncada. Definições completas das travas internas de fio, pauta, fechamento, justificativa e abertura não alcançadas. Dados de impacto real/prod [não verificado].
-
-_5782 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5783 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
