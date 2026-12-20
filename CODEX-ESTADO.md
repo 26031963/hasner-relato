@@ -1,7 +1,159 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 08:18** · publicado em **20/12/2026 08:18** (UTC-3)
+> Ultima resposta processada: **20/12/2026 08:21** · publicado em **20/12/2026 08:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 08:21 · sessao 0244b9d58445 · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
+
+RESUMO: reduzir | proximo: corrigir 1, 2, 3, 4, 6 e 7 na pr3; encaminhar 5 ao ESMERIL | onde: app/templates/colaboradores/partials/painel_situacional.html:161
+
+**DECIDIDO PELA LEI CLAUDE.md:162-170: reduzir escopo | contestavel.**
+
+O laço disparou corretamente. O arquivo do `onde:` permaneceu o mesmo e os bloqueios subiram de 2 para 7, preenchendo a condição de `CLAUDE.md:213-218`, conforme os anexos x_1 e x_2.
+
+## 1. Julgamento dos sete bloqueios
+
+| Bloqueio | Comparação com a main | Julgamento pelo PRINCÍPIO 7b |
+|---|---|---|
+| **1. Perda da seleção** | **Confirma.** Na main, trocar dois selects com o primeiro GET em andamento já podia apagar a segunda seleção. Na pr3, uma pausa na digitação também inicia esse GET. O contador avança somente depois do debounce e a resposta preserva apenas o texto. `painel_situacional.html:161-198,238-257`, anexo x_6. | **Fica.** Bug no caminho da fatia, com novo produtor introduzido pela volta. |
+| **2. Erro de busca** | **Confirma.** Na main, uma troca de empresa, praça ou período já podia substituir o painel pelo corpo de um erro HTTP. A digitação passa a expor esse defeito diretamente. `painel_situacional.html:178-198`, anexo x_6. | **Fica.** Bug no caminho da fatia. |
+| **3. Preferência de praça** | **Confirma.** A pr3 transforma pausas da digitação em pedidos capazes de persistir praça. Cancelar o fetch não impede a escrita no servidor. `app/colaboradores/views.py:2733-2737`, `app/colaboradores/models.py:212-216`. A main já envia praça ao mudar selects, conforme x_6. O escritor da view da main [nao verificado]. | **Fica.** Bug no caminho da fatia, com possibilidade de sobrescrita silenciosa do dado de preferência. |
+| **4. Total antigo** | **Confirma.** Na main, selecionar outra empresa com menos colaboradores já deixava o total anterior na memória. A pr3 acrescenta a busca como produtor normal de um novo total do servidor. `painel_situacional.html:24-25,94,146-150,224,257`, anexo x_6. | **Fica.** Bug no caminho da fatia. |
+| **5. Live-cell** | **Confirma.** Na main, basta aguardar o pedido de uma linha visível, clicar num cartão que a reprova e receber a atualização da linha. A pr3 aumenta as remontagens e chamadas de `scan()`. O agravamento da corrida específica [nao verificado]. `app/static/js/live-cell.js:34-52,65-82`, `painel_situacional.html:112-141,334`. | **Sai.** Nenhuma classe de bloqueio demonstrada para esta volta. O contraexemplo independe da busca SQL e pertence à atualização das células. |
+| **6. Enter** | **Confirma.** Enter já podia submeter o formulário à hospedeira na main. A pr3 acrescenta `name="q"`, enviando a busca situacional aos leitores de busca próprios de Vínculos e Chamados. `painel_situacional.html:238-259`, `app/colaboradores/views.py:38-52`, `app/chamados/views.py:761-769`. | **Fica.** Regressão criada pela volta quanto ao parâmetro `q`. |
+| **7. Perda do recorte na volta** | **Confirma.** Na main, procurar por nome e abrir um chamado pelo diagnóstico já perdia a busca local. A pr3 cria um recorte HTTP efetivo, mas o diagnóstico continua montando seu envelope sem esse recorte. Também permanece a saída da regularização diretamente para o partial. `app/templates/colaboradores/partials/_ps_linha.html:4`, `_drawer_diagnostico.html:3-13`, `app/colaboradores/views.py:3146`. O redirect exato da main [nao verificado]. | **Fica.** Bug no caminho da fatia, pela perda do recorte recém-incorporado à navegação. |
+
+Os contraexemplos sustentam seis bloqueios por leitura do código. A reprodução efetiva pelo navegador, exigida para a prova conclusiva do PRINCÍPIO, permanece [nao verificado]. A dúvida bloqueia, conforme `CLAUDE.md:165-167`.
+
+Gravação de dinheiro errado, alteração de competência exportada e dano irreversível pelos sete casos [nao verificado].
+
+## 2. Causas comuns
+
+Há **cinco origens de correção**, uma das quais reúne três bloqueios.
+
+| Origem | Bloqueios | Código |
+|---|---|---|
+| Ciclo de substituição do painel incompleto | 1, 2, 4 | `painel_situacional.html:24-25,94,161-198,224` |
+| GET de recorte que também escreve preferência | 3 | `app/colaboradores/views.py:2733-2737` |
+| Substituição independente da linha | 5 | `app/static/js/live-cell.js:48-51` |
+| Submissão nativa do formulário | 6 | `painel_situacional.html:238-259` |
+| Envelope de retorno sem o recorte aplicado | 7 | `_ps_linha.html:4`, `_drawer_diagnostico.html:3`, `app/colaboradores/views.py:3146` |
+
+Os bloqueios 1, 2 e 4 podem ser tratados na mesma revisão da porta de substituição do painel.
+
+## 3. Por que reduzir
+
+A pr3 resolveu os dois bloqueios da pr2. A comparação local por nome saiu e os termos ainda em edição passaram a respeitar as funções do juiz existente. `app/templates/colaboradores/partials/painel_situacional.html:42-57`, `app/colaboradores/services/situacional.py:16-26`.
+
+A arquitetura central da busca pode ser mantida. Tela e lote consultam o mesmo recorte, preservam o gate operacional e ordenam por `nome, pk`. `app/colaboradores/views.py:2758-2759,2814-2836,2935-2963`.
+
+- **Ficam 1, 2, 3, 4, 6 e 7**, por alcançarem a busca introduzida pela pr3.
+- **Sai 5**, com destino ao ESMERIL, sob responsabilidade da integração live-cell com os consumidores das linhas. `CLAUDE.md:168-170`, `app/static/js/live-cell.js:48-51`. O BACKLOG registra uma lc1 em obra por questão de guarda, cuja eventual interseção com essa cura está [nao verificado]. `app/docs/BACKLOG.md:1953`.
+
+**O que pesa contra reduzir:** a remontagem adicional do painel reforça a necessidade de conferir o ciclo de vida das células, e o código demonstra que sua substituição pode furar a visibilidade determinada pelo paginador. `painel_situacional.html:188,334`, `app/static/js/live-cell.js:48-51,58-82`. Ainda assim, o gesto que reproduz o bloqueio 5 já existe independentemente da pr3.
+
+A escolha segue a cura na origem, o escopo literal e o destino por dono previstos em `app/docs/LEIS.md:60-63,124` e `CLAUDE.md:162-170`.
+
+O corte de medição do laço pede impacto em colaboradores e minutos por competência. Esse impacto [nao verificado]. O dado fornecido não permite aplicar o limite inferior a dez colaboradores. `app/docs/CORTES.md:744`.
+
+## 4. Menor cura e RED dos bloqueios mantidos
+
+### B1 — Seleção mais recente
+
+**Mudança:**
+
+- Antecipar a invalidação do pedido anterior para o evento de alteração do filtro, antes dos 250 ms. Aplicar somente a resposta ainda correspondente à intenção atual, preservando foco e cursor. `painel_situacional.html:161-198`.
+- Eliminar a segunda implementação no dashboard e garantir a instalação da porta comum antes de disponibilizar os controles. `app/templates/core/dashboard2.html:28-42`, `painel_situacional.html:224`.
+
+**RED:** selecionar empresa A, digitar `silva`, segurar a resposta, selecionar B, liberar A antes do segundo GET. Exigir B no select, B no pedido final e somente o recorte correspondente. Repetir para praça e período.
+
+O smoke atual exige a entrega da primeira resposta depois da segunda digitação. Ajustar essa expectativa e preservar, em cenário próprio, a prova do lote antigo desligado. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:101-125,235-245`.
+
+### B2 — Resposta inválida
+
+**Mudança:** conferir status HTTP e presença da raiz esperada antes da substituição. Em caso de falha vigente, conservar o último recorte aplicado, informar que a nova busca falhou e permitir repeti-la. `painel_situacional.html:178-198`. [nao verificado]
+
+**RED:** abrir um recorte, digitar outro termo, interceptar o GET com falha de rede, 403 e 500. Exigir painel utilizável, aviso de falha e sucesso ao repetir a busca com resposta válida.
+
+### B3 — Praça persistida pela consulta
+
+**Mudança:**
+
+- Distinguir consultas de recorte de atos explícitos de alteração da praça. As consultas iniciadas pela busca devem transportar a praça efetiva, inclusive vazia, sem chamar `set_pref`. `painel_situacional.html:170-172,238-257`, `app/colaboradores/views.py:2733-2737`.
+- Preservar a escrita da seleção explícita de praça, inclusive quando outra digitação ocorre durante o debounce. Ordenar as escritas explícitas pendentes na mesma abertura. `painel_situacional.html:161-181`.
+- Manter o mecanismo genérico de preferências e a leitura pelos lotes. `app/colaboradores/models.py:205-216`, `app/colaboradores/views.py:2922-2923`.
+
+Uma indicação explícita de consulta, por exemplo `somente_recorte=1`, permite manter o contrato dos GETs legados que informam praça.
+
+**RED HTTP:**
+
+1. `GET /colaboradores/painel-situacional/?praca_id=B`
+2. Completar uma consulta antiga `GET /colaboradores/painel-situacional/?praca_id=A&q=silva&somente_recorte=1`
+3. `GET /colaboradores/painel-situacional/`
+
+O terceiro pedido deve recuperar B. Hoje, o segundo alcança o escritor da preferência. `app/colaboradores/views.py:2733-2737`.
+
+A corrida entre seleções explícitas de praças em abas distintas continua como saldo anterior, cuja incidência [nao verificado].
+
+### B4 — Total por montagem
+
+**Mudança:** mover a atribuição de `__psTotalServidor` para a inicialização executada a cada montagem, antes de `__painelFiltroApply`. Preservar a regra do paginador. `painel_situacional.html:94,146-150,224`.
+
+**RED:** abrir um universo de 131 colaboradores, buscar um termo que encontre 60 e segurar o lote de offset 30. Exigir total 60 e rótulo `de 60, carregando…`. Liberar o lote e conferir o total final.
+
+O selo existente verifica a atribuição no HTML, sem medir o valor efetivo após a troca. `app/colaboradores/tests/test_selo_lotes_x_paginador.py:62-67`.
+
+### B6 — Enter
+
+**Mudança:** interceptar o `submit` do formulário situacional e encaminhar à mesma função de busca. `painel_situacional.html:238-259`.
+
+**RED:** digitar uma matrícula e pressionar fisicamente Enter. Exigir que a URL e os filtros da hospedeira permaneçam intactos, o painel continue aberto e a matrícula determine o recorte. O smoke atual dispara eventos sintéticos de `input`. `app/core/tests/test_smoke_clique_painel_situacional_busca.py:42-48`.
+
+### B7 — Recorte na volta
+
+**Mudança:**
+
+- Transportar no GET do diagnóstico o recorte **aplicado**, publicado pela raiz, e o marcador de reabertura da linha. Incorporá-los pelo `envelope_volta` existente. `painel_situacional.html:2`, `_ps_linha.html:1-4`, `_drawer_diagnostico.html:3`, `app/core/templatetags/nav_extras.py:60-87`.
+- O banner e a pílula de chamado já consomem o mesmo envelope. Preservar também as chamadas ao diagnóstico sem recorte situacional. `app/templates/colaboradores/partials/_drawer_diagnostico.html:10-13`, `_calendario_grade.html:120`, `pendencias_disputa.html:10`.
+- Incluir `contexto_volta` no formulário de regularização. Usar a captura existente e responder pelo `resposta_acao` com `volta_padrao` e `somente_redirect=True`, apontando o destino padrão para uma tela com casca. `app/templates/colaboradores/partials/_form_regularizar.html:2-4`, `app/templates/core/_posicao_volta.html:55-109`, `app/colaboradores/views.py:3146`, `app/core/respostas.py:123-178`.
+- Migrar `colab_regularizar` de `_PENDENTES_HTTP` para `_MIGRADAS` no selo existente. `app/core/tests/test_selo_volta_ao_contexto.py:54-69,632-655`.
+
+A cura usa o juiz de volta já declarado no corte `TELA-JUIZ-DESTINO-0312-2200`. `app/docs/CORTES.md:727`. A obra geral TELA-VOLTA-AO-CONTEXTO foi encerrada sem obra em 13/12, conforme `app/docs/BACKLOG.md:2907`. A intervenção aqui fica delimitada à conservação do recorte introduzido pela pr3.
+
+**RED:** buscar `silva`, aguardar a aplicação, abrir uma linha com disputa, clicar em abrir chamado e depois Voltar. Exigir restauração de `q`, campo e IDs. Repetir pela pílula do calendário. Depois executar uma regularização válida e exigir `Location` para a hospedeira com o envelope do recorte.
+
+O teste existente conserva os filtros do calendário, conforme `app/colaboradores/tests/test_volta_calendario_chamado.py:137-153`.
+
+### Conferência das quatro hospedeiras
+
+| Hospedeira | Compatibilidade da cura |
+|---|---|
+| Dashboard | A abertura por fetch continua recebendo o recorte do envelope. Precisa retirar a definição concorrente da função de filtro. `app/templates/core/dashboard2.html:13-42`. |
+| Painel operacional | Consome o partial comum pelo modal HTMX. `app/templates/core/painel_operacional.html:139`. |
+| Central de chamados | Consome o mesmo modal. Interceptar Enter preserva seu leitor próprio de `q`. `app/templates/chamados/painel_gestao.html:17`, `app/chamados/views.py:761-769`. |
+| Vínculos | Consome o mesmo modal. Interceptar Enter preserva o filtro da página de vínculos. `app/templates/colaboradores/vincular.html:27`, `app/colaboradores/views.py:38-52`. |
+
+Os três modais convergem em `app/templates/colaboradores/partials/botao_painel_situacional.html:29-50`. A volta contextual utiliza `_posicao_volta.html:106-109`.
+
+Os REDs acima são casos propostos com contraexemplos identificados no código. Sua execução e a compatibilidade após a correção [nao verificado].
+
+## 5. Dependência das fatias irmãs
+
+| Fatia | Dependência comportamental identificada |
+|---|---|
+| **rf3** | O diagnóstico dos fantasmas possui entrada própria. `app/ponto/management/commands/reconciliar_fantasmas.py:171-194`. |
+| **gv2** | A gaveta recebe o colaborador diretamente por PK e monta seu próprio contexto. `app/colaboradores/views.py:3092-3099`, `app/colaboradores/services/drawer.py:17-39,102-135`. |
+| **rj2** | A lista do fechamento e o ranking de HE possuem serviços próprios. `app/ponto/services/fechamento_lista.py:54-77`, `app/folha/services/ranking_he.py:94-136`. |
+
+Os objetivos separados das fatias antecessoras estão registrados em `app/docs/RELATO.md:1780-1790`.
+
+Não há dependência comportamental obrigatória da pr3 demonstrada nesses caminhos. A interseção exata de arquivos, os estados das três últimas voltas e a prontidão para junção [nao verificado]. O anexo x_7 contém apenas os arquivos da pr3 contra a main.
+
+A eventual interseção de gv2 com `colaboradores/views.py` ou com o diagnóstico, após a cura de B7, precisa ser conferida pelos respectivos diffs. Pela dependência efetiva exigida em `CLAUDE.md:209-212` e `app/docs/CORTES.md:855-856`, falta fundamento para segurar as três irmãs exclusivamente pela pr3.
+
+**Saldo da decisão:** seis bloqueios ficam na pr3 e um segue ao ESMERIL, conforme o julgamento por achado de `CLAUDE.md:162-170` e `app/docs/BACKLOG.md:3376`.
+
+Nenhum arquivo criado, editado ou apagado.
 
 ## 20/12 08:18 · sessao 7be2cf303d12 · - · - · origem=Ronald (tmux)
 
@@ -1925,226 +2077,4 @@ docker run --rm -i --network sonda_leitura \
 - B7: mesmo cadastro, feriado fora da folga, janela ativa, sem autorização. T/I/HE/N zero, pendência60. Retirar a decisão anterior ao bloqueio da contribuição pagável em `app/ponto/calculador/alimentacao.py::segmentos_do_motor`, usando o colapso e a lista publicada pelo motor. Preservar a inclusão do dia bloqueado e a composição de créditos. `app/docs/LEIS.md:117`, `app/ponto/motor_calculo_v2.py:1693–1712`, `app/ponto/calculador/alimentacao.py:106–108,168–175,581–589,635–646`.
 - Ambas regressões precisam desaparecer antes do pouso, mesmo com alcance zero. Casuísmo cadastral segue origem/lista DP, e a decisão geral sobre limite comercial tem obra própria E1c. `CLAUDE.md:162–179,233–238`, `app/docs/BACKLOG.md:2350`.
 
-## 20/12 07:50 · sessao 06f3314b7993 · ATA-X-TURNO-PAUSA · leitura · origem=Code
-
-RESUMO: achado | proximo: conferir a publicacao CxR das pausas e reduzir o escopo da obra | onde: app/ponto/motor_calculo_v2.py:3013
-
-# ATA-X-TURNO-PAUSA — LEI-PELO-CODEX
-
-Referências a x_1 usam a numeração do anexo fornecido, começando em `sonda_leitura`. Para os textos presentes em x_3, prevalecem as linhas da árvore viva informadas pelo usuário. Conferência independente em produção [nao verificado].
-
-## 1. Lei vigente por degrau
-
-### Precedência dos textos
-
-| Data | Texto | Efeito vigente |
-|---|---|---|
-| 26/09 | L-084, `app/docs/LEIS.md:118` | Ambas as pontas externas do turno a mais de 180 minutos dos respectivos marcos caracterizam CADASTRO x REALIDADE. |
-| 27/10, 10:3x | ATA-PAUSA-ORDEM, `app/docs/PROMPTS.md:1527` | A ata lê o juiz do par, sem limite próprio. Pausa deslocada mais de três horas vai à CxR. |
-| 27/10, 15:5x | ATA-PAUSA-NO-MOTOR, `app/docs/CORTES.md:520` | Especifica as duas pontas da pausa, publicação pelo motor, causa identificada e dinheiro igual. |
-| 28/10, 21:3x | JUIZ-DO-PAR-CURA-NA-FONTE, `app/docs/PROMPTS.md:1598` | O papel do juiz entra pelo `_match_marcos`. |
-| 08/11, 11:1x | TRES-DO-TOPO-1109, `app/docs/PROMPTS.md:1984` | A ocupação é lida pelo juiz existente. Mantém a obrigação da publicação CxR. |
-| 11/11, 09:19 | F4-PAR-PELA-CELULA, `app/docs/PROMPTS.md:2095` | O par cadastrado vem dos marcos soberanos da célula. Ausência de marco pertence ao cadastro. |
-| 17/11, 18:00 | Corte D1, `app/docs/CORTES.md:664` da cópia | Texto expressamente substituído. |
-| 17/11, 19:50 | RESPOSTAS-1711-1950, `app/docs/CORTES.md:674` | Preserva a comparação anterior da guarda e introduz uma exceção cumulativa, aplicável aos dois ramos. |
-| 18/12, 11:42 | INTERVALO-PERGUNTA-A-L084-1812-1145, `app/docs/PROMPTS.md:3996` | Em dia L-084, a pausa pré-assinalada segue o resultado da main e o dia vai à CxR. |
-
-**O corte decisivo é RESPOSTAS-1711-1950.** Sua unidade literal é a batida casada a um marco pelo casador. Manda conservar a comparação anterior e estabelece uma única exceção, cumulativa:
-
-- Distância do próprio marco ≤ 90 minutos.
-- Distância da batida dona do marco vizinho > 15 minutos.
-
-O texto determina expressamente sua aplicação nos dois ramos. A exceção está implementada em `app/escala/utils.py:515-521`, com as constantes de `app/escala/regua_defesa.py:387` e `app/escala/orfa_classe.py:16`. (`app/docs/CORTES.md:674`, 17/11)
-
-A ordem de 27/10 governa a leitura do juiz pela ata. O corte posterior de 17/11 governa especificamente quando o próprio casador desfaz uma atribuição. A obrigação de publicar pausas com ambas as pontas a mais de três horas continua vigente. (`app/docs/PROMPTS.md:1527`, `app/docs/CORTES.md:674`, `app/docs/CORTES.md:520`)
-
-### Degraus medidos e decisão
-
-| Degrau | Dias | O que a lei manda |
-|---|---:|---|
-| 1 — Sem turno do juiz no casador | 1 | CxR, pois a FORMA registra ambas as pontas da pausa >180 min. A causa da ausência do turno na entrada do casador permanece [nao verificado]. |
-| 2 — L-084 desligou o papel | 26 | CxR pelo deslocamento do turno inteiro. |
-| 3 — DP, batida >90, dona >15 | 5 | A retirada é compatível com a guarda. Nos dois dias com ambas as pontas da pausa >180, deve haver também CxR. |
-| 3 — DP, batida ≤90, dona ≤15 | 1 | A exceção cumulativa falha. A batida pode permanecer órfã pela guarda vigente. |
-| 3 — Papel, batida >90, dona >15 | 165 | A retirada é compatível com a guarda. Nos 57 dias com ambas as pontas da pausa >180, deve haver também CxR. |
-| 3 — Papel, batida >90, dona ≤15 | 3 | A exceção cumulativa falha. A batida pode permanecer órfã pela guarda vigente. |
-| **Total** | **201** | |
-
-Fontes da medida e da decisão: `x_1_decomposicao.txt:17-44`, `app/docs/LEIS.md:118` (26/09), `app/docs/CORTES.md:520` (27/10), `app/docs/CORTES.md:674` (17/11).
-
-A guarda julga cada batida. Uma ou ambas podem acabar órfãs, conforme a comparação com as ocupantes dos marcos vizinhos. O código realiza essa comparação depois de sentar os pares no ramo papel e também depois da atribuição por DP. (`app/escala/utils.py:583-595`, `app/escala/utils.py:672-688`)
-
-### A faixa acima de 90 minutos
-
-A lei responde inclusive essa faixa. Ainda que a dona esteja a mais de 15 minutos, uma batida situada a mais de 90 minutos do marco que lhe foi atribuído fica fora da exceção de 17/11. Sentar indiscriminadamente as duas pernas contrariaria a comparação que o corte manda preservar. (`app/docs/CORTES.md:674`, 17/11)
-
-Há uma ressalva de medição. Dois dias classificados no degrau DP acima de 90 aparecem na tabela FORMA com as duas pontas da pausa até 90 minutos. A equivalência entre os marcos usados nas duas medições e a correção da atribuição anterior à guarda são [nao verificado]. (`x_1_decomposicao.txt:21-22`, `x_1_decomposicao.txt:34-35`)
-
-Não há lacuna de lei demonstrada para os degraus medidos. Há uma questão factual sobre a alimentação e atribuição anterior à guarda nesses casos. (`app/docs/CORTES.md:674`, `app/docs/PROMPTS.md:1598`)
-
-## 2. Classificação e dono pela L-099
-
-| Degrau | Classificação | Dono |
-|---|---|---|
-| 1 | Cadastro incoerente quanto à pausa. Possível defeito na alimentação do turno [nao verificado]. | CADASTRO. ESTRUTURA condicionada à comprovação da falha de alimentação. |
-| 2 | Cadastro que não descreve o turno. | CADASTRO. |
-| 3, DP ou papel, >90 e dona >15 | Comportamento previsto pela guarda. | Sem divergência estrutural demonstrada na retirada. |
-| 3, DP ≤90 e dona ≤15 | Comportamento previsto pela guarda. | Sem divergência estrutural demonstrada. |
-| 3, papel >90 e dona ≤15 | Comportamento previsto pela guarda. | Sem divergência estrutural demonstrada. |
-| Pausa com ambas as pontas >180 sem publicação correspondente | Defeito do produtor de CxR, condicionado à ausência de explicação equivalente. | ESTRUTURA. A correção da escala pertence a CADASTRO. |
-
-Fundamento: L-099, corte de 02/10 numerado em 03/10, `app/docs/LEIS.md:124`, e os cortes de 27/10 e 17/11, `app/docs/CORTES.md:520`, `app/docs/CORTES.md:674`.
-
-O degrau 1 precisa distinguir a primeira consulta ao juiz, o seletor que exige exatamente um turno fechado e a consulta posterior realizada com a ata provisória. A causa concreta daquele dia não foi fornecida. (`app/escala/utils.py:1599-1603`, `app/escala/utils.py:1734-1744`, `app/escala/utils.py:2038-2049`, [nao verificado])
-
-## 3. O código publica na CxR a pausa acima de três horas?
-
-**A publicação específica da pausa está ausente na cópia.** O motor possui a comparação de 180 minutos para duas pontas e produtores de CxR, mas falta a operação que compare conjuntamente a ida e a volta da mesma pausa reconhecida pelo juiz com seus respectivos marcos. (`app/ponto/motor_calculo_v2.py:1782-1813`, `app/ponto/motor_calculo_v2.py:2184-2258`, `app/ponto/motor_calculo_v2.py:3339-3374`)
-
-### Quem escreve
-
-| Função | Publicação atual |
-|---|---|
-| `_cadastro_nao_descreve` | Predicado das duas distâncias absolutas >180 min. `app/ponto/motor_calculo_v2.py:2184-2199` |
-| `_janela_do_dia` | CxR pelas pontas externas, causa `l084_do_dia`. `app/ponto/motor_calculo_v2.py:1782-1813` |
-| `_acusa_cadastro_x_realidade` | Escrita das acusações da janela de HE. `app/ponto/motor_calculo_v2.py:1839-1857` |
-| `aplicar_tolerancia` | Acusação genérica pelas pontas do período trabalhado. `app/ponto/motor_calculo_v2.py:2241-2258` |
-| Motor mensal | Publica a coleção em `resultado.dias_cadastro_x_realidade`. `app/ponto/motor_calculo_v2.py:3013` |
-
-A Zona 5 compara períodos trabalhados E→S. Uma acusação genérica pode ocorrer no mesmo dia, inclusive por um período interno, mas sua presença e equivalência à explicação da pausa medida em x_1 são [nao verificado]. (`app/ponto/motor_calculo_v2.py:3353-3374`)
-
-### Quem lê
-
-- `app/ponto/services/cxr_na_lista.py:79-104` lê os itens publicados pelo motor, agrupando-os por dia e causa.
-- `app/escala/services/cadastro_realidade.py:447-466` consome a publicação na lista C12.
-- `app/ponto/management/commands/e6_oraculo.py:170` utiliza a acusação na atribuição do dono.
-
-### Texto que exige a publicação
-
-O aval ATA-PAUSA-NO-MOTOR, de 27/10, determina o acusador no próprio motor e exige os dez turnos históricos explicados por causa `l084_pausa` ou motivo nomeado por turno, com dinheiro igual na frota. O aval de 08/11 reafirma expressamente essa condição. (`app/docs/CORTES.md:520`, `app/docs/PROMPTS.md:1984`)
-
-## 4. ENTRADA-DE-OBRA refeita com x_1
-
-### Desconto dos degraus
-
-| Competência | Colabs vivos | Dias vivos | Guarda vigente | Cadastro L-084 | Alimentação a esclarecer | Defeito de lâmpada comprovado |
-|---|---:|---:|---:|---:|---:|---:|
-| 09 exportada | 23 | 48 | 48 | 0 | 0 | 0 |
-| 10 aberta | 21 | 41 | 33 | 8 | 0 | 0 |
-| 11 aberta | 13 | 44 | 32 | 11 | 1 | 0 |
-| 12 aberta | 17 | 68 | 61 | 7 | 0 | 0 |
-| **Total** | **49 distintos** | **201** | **174** | **26** | **1** | **0** |
-
-Fonte e aritmética: `x_1_decomposicao.txt:4-7`, `x_1_decomposicao.txt:15-30`. Classificação pela `app/docs/CORTES.md:674` e pela L-084, `app/docs/LEIS.md:118`.
-
-**O saldo demonstrado do defeito de retirada pela guarda é zero.** O saldo a esclarecer pela alimentação do casador é um colaborador e um dia de novembro, já pertencente à classe de pausa acima de três horas. (`x_1_decomposicao.txt:17`, `x_1_decomposicao.txt:31`, `app/docs/CORTES.md:674`)
-
-### Saldo distinto de publicação CxR
-
-| Origem | Dias com ambas as pontas da pausa >180 |
-|---|---:|
-| Degrau 1 | 1 |
-| Degrau 2 | 26 |
-| Degrau 3, DP | 2 |
-| Degrau 3, papel | 57 |
-| **Total** | **86** |
-| **Fora do degrau 2** | **60** |
-
-Fonte: `x_1_decomposicao.txt:31-44`.
-
-Os 60 dias fora do degrau 2 envolvem entre **16 e 27 colaboradores distintos**, pelos limites de união das contagens fornecidas nas FORMAS. Quantos desses dias já aparecem na CxR com explicação equivalente é [nao verificado]. (`x_1_decomposicao.txt:31`, `x_1_decomposicao.txt:36-37`, `x_1_decomposicao.txt:40-41`)
-
-A tabela FORMA não contém competência. É possível obter apenas os seguintes limites para candidatos à publicação, fora do degrau 2, cruzando as contagens acumuladas dos ramos com as mensais.
-
-| Competência | Colabs candidatos, limites | Dias candidatos, limites | Ausências efetivas da CxR |
-|---|---:|---:|---|
-| 09 | 1–23 | 1–45 | [nao verificado] |
-| 10 | 0–19 | 0–32 | [nao verificado] |
-| 11 | 1–12 | 1–32 | [nao verificado] |
-| 12 | 0–14 | 0–57 | [nao verificado] |
-
-Limites aritméticos derivados de `x_1_decomposicao.txt:17-30` e `x_1_decomposicao.txt:31-44`. Os máximos mensais não são simultâneos.
-
-Os 44 dias somente de ata velha ficam fora dos 201 vivos. Seu eventual impacto sobre dinheiro ou perguntas permanece [nao verificado]. (`x_1_decomposicao.txt:12-16`)
-
-### As quatro perguntas da entrada
-
-1. **Já faz?** A guarda já realiza o corte vigente. A classe específica de CxR da pausa ainda carece de produtor. (`app/escala/utils.py:515-521`, `app/ponto/motor_calculo_v2.py:1839-1857`, `app/docs/CORTES.md:520`)
-
-2. **Quanto afeta?** Zero defeito de retirada comprovado, um dia de alimentação a esclarecer e 60 candidatos à publicação específica fora do L-084 externo. Falta a incidência efetiva da ausência na CxR, por competência. (`x_1_decomposicao.txt:17-44`)
-
-3. **Cabe na origem?** Os dias de cadastro seguem para correção ou validação do cadastro pela origem e lista do admin. A inconsistência da publicação cabe no escritor existente do motor. A MENOS-E-MAIS determina validação e aviso simples antes de mecanismo novo. (`CLAUDE.md:175-179`, corte de 11/12, `app/docs/LEIS.md:124`, `app/docs/CORTES.md:520`)
-
-4. **Depende de juiz em obra?** Sim, caso a publicação consuma o turno, seu dia e os marcos pela entrada que a DIA-DA-BATIDA-JUIZ-UNICO está unificando. O corte de 19/12, 15:57, manda incorporar essa intervenção como fatia da dona. (`app/docs/CORTES.md:842-855`, `app/docs/BACKLOG.md:2553`)
-
-**Destino pela entrada:**
-
-- Retirada pela guarda: reduzir o escopo da obra.
-- Cadastro incoerente: validação na origem e lista do admin.
-- Diferença financeira exportada, quando demonstrada: lista ao DP.
-- Publicação específica da pausa: conferir a ausência efetiva na CxR e aplicar o critério de entrada à classe estrutural, como fatia da dona do juiz.
-
-Fundamento: ENTRADA-DE-OBRA de 11/12, `CLAUDE.md:233-238`, LACO-MEDE-IMPACTO de 17/12, `app/docs/CORTES.md:744`, e ENTRADA-E-LACO-POR-CLASSE de 19/12, `app/docs/CORTES.md:854-858`.
-
-## 5. Menor cura na origem e controles
-
-### Arquivos e funções
-
-| Origem | Cura delimitada pela lei |
-|---|---|
-| `app/ponto/motor_calculo_v2.py:1839` — `_acusa_cadastro_x_realidade` | Publicar a causa específica da pausa pela coleção existente, lendo o par e seus marcos pela autoridade da casa. |
-| `app/ponto/motor_calculo_v2.py:2186` — `_cadastro_nao_descreve` | Reaproveitar o predicado das duas distâncias. |
-| `app/escala/utils.py:450` — `_papeis_do_turno` | Conferir a alimentação do único caso do degrau 1, cuja causa permanece [nao verificado]. |
-| `app/escala/utils.py:400` — `marco_ocupado_pela_batida` | Preservar a leitura da ocupação pelo casador, conforme o aval de 08/11. |
-
-Fundamento: L-001, L-002 e L-007, de 23/09, `app/docs/LEIS.md:59-65`, ATA-PAUSA-NO-MOTOR, `app/docs/CORTES.md:520`, e `app/docs/PROMPTS.md:1984`.
-
-### Rubricas com superfície financeira
-
-Uma intervenção no casador tem alcance financeiro direto. A publicação isolada da causa CxR tem como condição histórica dinheiro igual. (`app/docs/PROMPTS.md:1598`, `app/docs/CORTES.md:520`)
-
-| Rubrica | Leitor |
-|---|---|
-| Atraso e saída antecipada | Zona 5, que chama `_match_marcos` para escolher marcos e julgar pontualidade. `app/ponto/motor_calculo_v2.py:3353-3374` |
-| Realizado e intrajornada | `_periodos_pelo_marco`, que pode adotar períodos e intervalos a partir da ata. `app/ponto/motor_calculo_v2.py:664-752` |
-| Noturno | Consumo dos períodos e intervalos. `app/ponto/motor_calculo_v2.py:1114-1139` |
-| Retenção do colaborador | Leitura do protesto, veredito e exceção do furo exclusivamente de intervalo. `app/folha/export.py:1325-1353`, `app/folha/export.py:1483-1486` |
-
-Minutos ou valores efetivamente movidos em x_1 [nao verificado].
-
-### Competência exportada
-
-A L-092, de 27/09, estabelece a Pauta DP com os dois valores. A L-113, de 07/10, modificou a regra geral de recálculo, posteriormente delimitada pelo corte de 25/11, que preserva a guarda específica de setembro. (`app/docs/LEIS.md:127`, `app/docs/LEIS.md:160-161`)
-
-Para 09/2026, cabe comparação em memória, hash do gravado, preservação de TXT, fechamento e DiaPago, e envio da diferença demonstrada à Pauta DP. Para as abertas, eventual reconstrução das projeções segue a porta, DIFF anterior e reversão, conforme L-121 de 27/10. (`app/docs/PROMPTS.md:1598`, `app/ponto/services/fechamento.py:22-55`, `app/docs/LEIS.md:144`)
-
-### RED exigidos pela regra
-
-| Caso | Resposta exigida |
-|---|---|
-| 11:31 na régua 07–11–12–19 | Ocupa o marco pela exceção vigente. |
-| 12:29 na régua 08–12–13–17 | Ocupa o marco pela exceção vigente. |
-| Mutantes removendo a condição dos 90 ou dos 15 minutos | Ambos devem falhar. |
-| 11:29, rajada de 11/07 e três selos existentes | Preservar os resultados determinados pelo corte. |
-| Pausa com ambas as pontas >180 min | CxR com causa identificada, dinheiro igual. |
-| Dia L-084 pelas pontas externas | CxR pelo turno inteiro, com horas trabalhadas preservadas. |
-| Meia pausa realmente ausente | Pergunta legítima e aplicação da L-033. |
-| Ocupação da pausa | Fixture contra a resposta do juiz existente. |
-
-Fundamento: `app/docs/CORTES.md:674` (17/11), `app/docs/CORTES.md:520` (27/10), `app/docs/LEIS.md:118` (26/09), `app/docs/LEIS.md:83` (25/09), `app/docs/PROMPTS.md:1984` (08/11).
-
-A condição específica de 10/10 do aval de outubro continua registrada. Os 86 dias da medida nova exigem explicação pela mesma regra. A execução dos RED e o DIFF financeiro [nao verificado]. (`app/docs/CORTES.md:520`, `x_1_decomposicao.txt:31-44`)
-
-## 6. Cruzamentos com obras em andamento
-
-| Obra | Cruzamento demonstrável |
-|---|---|
-| ABONO-LE-O-CATALOGO | O registro de 19/12 comprova arquivo comum com PAR-NAO-ADJACENTE. O tratamento de ausências do builder passa por `_marcar_ausencias`. Alteração direta em `_match_marcos` ou `_papeis_do_turno` [nao verificado]. `app/docs/BACKLOG.md:1372`, `app/escala/utils.py:1274`, `app/escala/utils.py:1996` |
-| O50-CELULA-APOS-DESLIGAMENTO | Os registros de 17 e 19/12 identificam geração, regeneração e consulta ao juiz de desligamento pelas portas da célula. Cruzamento funcional com o casador [nao verificado]. `app/docs/RELATO.md:10169`, `app/docs/RELATO.md:10200`, `app/docs/RELATO.md:1814` |
-| INTERVALO-PRE-ASSINALADO-CONTRATO | O corte de 18/12 transfere a decisão da pausa não batida para `periodos_do_dia`. O registro de 19/12 identifica alterações no previsto dentro do builder da grade. Haverá cruzamento se a intervenção alcançar esse builder. Alteração direta da guarda ou da alimentação do papel [nao verificado]. `app/docs/CORTES.md:794`, `app/docs/RELATO.md:1704`, `app/escala/utils.py:1784` |
-
-A publicação restrita ao escritor de CxR reduz a superfície de colisão com essas três obras. A dependência da entrada única do juiz pertence à DIA-DA-BATIDA-JUIZ-UNICO, conforme o corte de 19/12. (`app/docs/CORTES.md:520`, `app/docs/CORTES.md:842-855`)
-
-DECIDIDO PELA LEI app/docs/CORTES.md:674 e app/docs/CORTES.md:520: conservar a guarda vigente nos dois ramos, reduzir o escopo da ata e cumprir a publicação CxR das pausas com ambas as pontas acima de três horas pelo escritor existente do motor.
-
-_5526 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5527 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
