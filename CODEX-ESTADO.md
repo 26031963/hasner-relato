@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:27** · publicado em **20/12/2026 18:26** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:28** · publicado em **20/12/2026 18:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:28 · sessao 8494664e6fed · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
+
+RESUMO: vermelho | proximo: completar i3 e diagnosticar a ausência de publicação nos dias mistos | onde: app/ponto/calculador/alimentacao.py:720-753
+
+**Sonda parcial por prazo.** A saída registra `estado=parcial_prazo`, após o limite de 240 segundos previsto no anexo `mede.py`. A medida permanece inconclusiva para o LAÇO. `app/docs/CORTES.md:717`.
+
+### Impacto observado
+
+| Competência | Colabs apurados | Colabs distintos com dias mistos | Dia-colab misto | Colabs entregues com dias mistos |
+|---|---:|---:|---:|---:|
+| 10 | 698/698 | 11/512 | 16/7.745 | 0 |
+| 11 | 89/654 | 2/81 | 2/1.192 | 0 |
+| 12 | 0/0 | — | — | — |
+| **Total** | **787/1.352 colab-comp** | **13/514** | **18/8.937** | **0** |
+
+Fonte dos números: S3 raspado. Autoridades de apuração e classificação em `app/ponto/services/fechamento.py:1222-1227` e `app/ponto/calculador/alimentacao.py:45-64,612-619`.
+
+- **13 colabs distintos, 18 dia-colab** apresentam composição mista. O universo de colabs efetivamente prejudicados permanece [nao verificado].
+- **0/13 colabs e 0/18 dias** tiveram publicação capturada. Portanto, nenhuma contraprova financeira foi concluída. `app/ponto/calculador/alimentacao.py:720-753`.
+- **11 colabs, 16 dias** possuem ambas as versões diárias gravadas, com divergência zero nas cinco rubricas examinadas. `app/ponto/services/fechamento.py:1453-1543`.
+- **0/787 colab-comp** apresentou período normal sem dia atribuído, no recorte alcançado. `app/ponto/calculador/alimentacao.py:120-133`.
+
+### Delta financeiro
+
+Na competência 10, o S3 encontrou estas diferenças entre o mensal recalculado e o mensal gravado, em 11 comparações por rubrica. `app/ponto/services/fechamento.py:1215-1221`.
+
+| Rubrica | Minutos líquidos | Minutos absolutos |
+|---|---:|---:|
+| HE 100% | +1.243,8 | 1.363,8 |
+| HE 100% feriado | +1.243,8 | 1.363,8 |
+| HE 100% noturna | −60 | 60 |
+| HE 50% | 0 | 0 |
+| HE 50% noturna | 0 | 0 |
+
+As rubricas de HE 100% possuem sobreposição e sua soma duplicaria parcelas. `app/ponto/calculador/regras.py:905-913`.
+
+A atribuição dessas diferenças à publicação mista está [nao verificado].
+
+**Dinheiro errado exportado em reais: [nao verificado].** Houve zero TXT vigente capturado no universo alcançado e zero comparações efetivas de TXT. `app/folha/export.py:668-707,802-856`.
+
+### Subestimação e superestimação
+
+- **Subestimação:** novembro ficou parcial e dezembro sequer foi alcançado. O consumidor também pode deixar de chegar à publicação por ausência de dia valorável ou pendência de crédito. A causa concreta nos 18 dias está [nao verificado]. `app/ponto/calculador/alimentacao.py:595-643`.
+- **Superestimação:** contar os 13 colabs mistos como afetados financeiramente confundiria exposição com alteração comprovada. A contraprova necessária compara a resposta com e sem publicação. `app/ponto/calculador/regras.py:905-921`.
+
+**Decisão do LAÇO: vermelho.** Os 13 colabs expostos já ultrapassam o limiar de dez, mas a quantidade de afetados permanece [nao verificado]. A execução parcial e a ausência de comparação do dinheiro exportado impedem autorizar a saída simples. `CLAUDE.md:233-238`, `app/docs/CORTES.md:717`.
 
 ## 20/12 18:27 · sessao 555bb33e8075 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -2213,12 +2260,4 @@ Os dublês ajustados conservam as asserções anteriores. O selo da frota sem co
 
 [truncado em 20000 de 21532 caracteres]
 
-## 20/12 18:07 · sessao 4beb9857d6a7 · - · - · origem=Ronald (tmux)
-
-Sonda 1 deve rodar **na sombra f21f**. A reprodução da impressão legada específica da obra é testada pelo próprio `julgar_celula(..., apply_=False, forcar=True)`, observando o retorno verdadeiro de `_proteger_ata_entregue` após executar a comparação da linha 1486. O contador genérico `pulados` também inclui outras guardas. `app/ponto/services/cartorio.py:1467-1493,1742-1753,2533-2624`.
-
-O código e as referências foram enviados ao consolidador. A sonda distingue colaboradores, dias-colaborador, competência entregue, pulo pela reprodução legada, DNA anterior comprovado e trilha inconclusiva. A versão escalar alcança as competências 11 e 12, conforme `app/ponto/services/cartorio.py:162-165,291-310`.
-
-A equivalência com a main, o tempo efetivo de execução e o valor financeiro eventualmente exportado permanecem [nao verificado]. Nenhum arquivo foi criado, editado ou apagado.
-
-_5861 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5862 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
