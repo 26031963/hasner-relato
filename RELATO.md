@@ -1377,6 +1377,16 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 12:18 DESPACHO O38: commit dz3 (afcf9e23b), recorte_dz3 com M1 a M6, volta_dz3 e verif_dz3 -> pistas e Codex, em cadeia
 - 12:16 colhido O38 construtor_dz3c/r.rc (12:16 rc=0): os tres dubles seguem o contrato da unidade de plantio; diff lido, so os tres arquivos e nenhuma assercao mudada
 - 12:19 DESPACHO ORFAS-VOLTOU: entrada_2012 (repete a medida de 18/12 em leitura, mede os nascimentos depois da fatia 2 e decide a proxima fatia) -> Codex
+- 12:29 colhido COMPETENCIA-PAGA-UM-JUIZ laco_m4/r.rc (12:26 rc=0): os tres bloqueios confirmados no codigo; caminho CONTINUAR, com a cura da classe nos consumidores ja migrados.
+- 12:29 DECIDIDO PELA LEI L-002 e PRINCIPIO 7b: CONTINUAR | contestavel. O cadastro se rele sob a trava pela porta que ja existe (ponto/services/fechamento.py:2323). O abandono (B2) sai desta volta: a DIA-FILA-ABANDONO ab3 ja trava os colaboradores depois das empresas e os rele no mesmo arquivo; fecha na juncao com ela. Incidencia dos tres casos em prod [nao verificado]: sao janelas de corrida, falta a medida do LACO-MEDE-IMPACTO-1712-1530.
+- 12:29 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: construtor_m5 (outbox e pauta, com testes de duas conexoes) -> Codex construtor
+- 12:29 PUXADA COMPETENCIA-PAGA-UM-JUIZ -> vaga 1
+- 12:29 colhido ROTULO-APLICADA-SEM-BATIDA verif_ap4/r.rc (12:27 rc=0): bloqueia 5, fila 4; terceiro laudo da obra com bloqueio.
+- 12:29 DESPACHO ROTULO-APLICADA-SEM-BATIDA: laco_ap4 (comparacao dos laudos ap1, ap2 e ap4) -> Codex leitura; sem construtor ate a decisao
+- 12:29 colhido ORFAS-VOLTOU entrada_2012/r.rc (12:27 rc=0): o estoque subiu de 4758 para 4930 perguntas sem destino (222 pessoas), 174 nascidas depois da fatia 2. Abre a fatia da entrega administrativa das respostas vivas sem formulario proprio (66 perguntas, 20 pessoas, 31 dias, medida de 18/12). Estancar o nascimento segue devido pelo corte: falta separar a recusa que preserva a cobranca. Pai e disputa vao a RAIZ-DA-DISPUTA. Encerrar em massa nao abre.
+- 12:29 PUXA ORFAS-VOLTOU -> O38 e REABRIR-QUESTIONARIO-DESTRUTIVO: a fatia muda chamados/services/fio.py e modal_fio.html, os mesmos arquivos das duas; abre depois do pouso delas.
+- 12:30 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: impacto_m4 (alteracoes de cadastro que podiam cair na janela, 120 dias) -> Codex sonda
+- 12:30 DESPACHO ORFAS-VOLTOU: nascimento_2012 (quais perguntas novas sem destino a regra manda nao cobrar) -> Codex sonda
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
