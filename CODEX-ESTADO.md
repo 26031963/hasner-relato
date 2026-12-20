@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 19:16** · publicado em **20/12/2026 19:16** (UTC-3)
+> Ultima resposta processada: **20/12/2026 19:18** · publicado em **20/12/2026 19:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 19:18 · sessao 0567b1d1ceda · REABRIR-QUESTIONARIO-DESTRUTIVO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 5 | proximo: fechar a compatibilidade semântica da recobrança no deploy | onde: app/chamados/views.py:1483
+
+### 1. Bloqueios da volta 7
+
+- **Import tardio fechado na origem.** A tag nova encontra os seletores no módulo novo, mesmo com `acoes_disputa` antigo em memória. `app/chamados/templatetags/chamados_tags.py:12,259,268`.
+- **Relógio fechado.** N3 registra a falha específica exigida. Retirar o congelamento faz o prazo inicial divergir da igualdade exigida antes do POST. `app/chamados/tests/test_recobrar_questionario.py:42,67,96-105`, `x_4_placar.txt:5`.
+
+### 2. BLOQUEIA 1 — Regressão de deploy, incompatibilidade semântica [nao verificado]
+
+`disputa_emissao` entra em memória durante a importação dos modelos. A view nova pode, portanto, encontrar o serviço antigo já carregado. `app/chamados/models.py:5594-5600`, `bin/deploy.sh:2-14`.
+
+Contraexemplo concreto:
+
+- Uma pergunta pendente perde a vitalidade pela tranca, permanecendo aberta a disputa cujo pai está fora da competência. `app/chamados/services/competencia_trancada.py:131-152,175-183`.
+- O formulário anteriormente anunciado com zero corrigíveis passa pela guarda. A view nova chama incondicionalmente `recobrar_questionario`. `app/chamados/views.py:1473-1484`.
+- O serviço antigo conta a pendente morta, renova o prazo, registra cobrança e tenta enviar push. A view antiga recusava antes dessa chamada. `app/chamados/services/disputa_emissao.py:2007-2036` e `app/chamados/views.py:1479-1490` (base, x_1).
+
+O teste existente `test_MORDE_so_a_morta_nao_cobra_ninguem` fornece o contraexemplo da porta. Falta exercitá-lo com o serviço antigo residente. `app/chamados/tests/test_reabrir_pendente_pelo_juiz.py:78-83`.
+
+**Lei:** regressão de deploy, PRINCÍPIO e LEI-AKITA 6. `CLAUDE.md:25-26,162-167`. Incidência efetiva [nao verificado]. [nao verificado]
+
+### 3. Extração e compatibilidade inversa
+
+- Os dois corpos foram preservados integralmente conforme o delta. `app/chamados/services/reabrir_questionario.py:8-36`, x_7.
+- O censo da cópia encontrou os consumidores migrados e nenhuma referência residual aos dois seletores em `acoes_disputa`. `app/chamados/services/acoes_disputa.py:118`, `app/chamados/services/disputa_emissao.py:2008`, `app/chamados/templatetags/chamados_tags.py:259,268`.
+- Templates antigos continuam aceitando o filtro e a tag inteira. Anúncio antigo de uma retirada diante de pendente viva recebe recusa pela contagem divergente na porta nova. `app/chamados/templatetags/chamados_tags.py:252-278`, `app/chamados/views.py:1473-1477`.
+- Caso a rq7 estivesse residente, suas tags e seu serviço antigo ainda importariam os símbolos removidos de `acoes_disputa`, produzindo `ImportError` (x_7). Presença da rq7 no ar [nao verificado].
+- Os imports internos do módulo novo pedem autoridades existentes na base apresentada. `app/chamados/services/reabrir_questionario.py:14-15,29-30`, `app/chamados/models.py:5584-5585`. Censo independente contra o hash exato do ar [nao verificado].
+
+### 4. Mordida
+
+- **M14 e RED8:** os quatro erros do teste alvo são compatíveis, respectivamente, com atributo ausente e import ausente. M14 também quebra a versão homogênea. A causa literal dos erros permanece [nao verificado] sem traceback. `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:131-167`, `x_4_placar.txt:2,19`.
+- A instrumentação dos três testes preserva as asserções. A carga, identidade das instâncias, consultas, contagem, resposta e fotos continuam conferidas. `app/chamados/tests/test_e4c_f5_voltaC3_reabrir.py:117-124`, `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:434-483`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:345-373,516-529`.
+- Inteira fornecida com 20.971 testes, zero vermelhos e Ruff zero. `x_5_volta.txt:1`. [nao verificado]
+
+### 5. Fila preservada
+
+| FILA | Contraexemplo |
+|---|---|
+| F1 | Todas respondidas e protegidas recebem mensagem de disputa vazia. `app/chamados/views.py:1499` |
+| F2 | Desligado residual com pendente viva ainda pode ser cobrado. Produtor [nao verificado]. `app/chamados/services/reabrir_questionario.py:14-21` |
+| F3 | A sai e B entra nas corrigíveis, mantendo n=1. `app/chamados/views.py:1473-1479` |
+| F4 | Push sai antes de falhar a gravação do prazo. `app/chamados/services/disputa_emissao.py:2015-2026` |
+| F5 | Reabertura integral sem token anuncia colaborador notificado. `app/chamados/views.py:1508-1521`, `app/chamados/fcm_utils.py:104-106` |
+
+Produção fornecida mantém B2=0 e B3=45 em 18 colaboradores. Dano efetivo [nao verificado]. `mede.py:14-28` (anexo).
+
+Verificação somente por leitura. A cópia carece de metadados Git, portanto a confirmação independente da base e a execução dos testes permanecem [nao verificado]. [nao verificado]
 
 ## 20/12 19:16 · sessao 1cd271c0a1e4 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · verificador · origem=Code
 
@@ -1469,14 +1520,4 @@ diff --git a/app/templates/folha/_retrato_o_que_fazer.html b/app/templates/folha
 
 **Ressalva de conduta:** duas janelas iniciais de leitura excederam o limite de aproximadamente 120 linhas, a partir de `app/folha/retrato_folha.py:479` e `:1098` da base.
 
-## 20/12 19:03 · sessao 9bb226e95c29 · - · - · origem=Ronald (tmux)
-
-- **Sonda:** reutilizar `medir_i3`, mantendo o critério original, completando as competências 11 e 12 e individualizando colab-dia. Script, ambiente original e saída nominal [nao verificado]. A porta existente permite leitura de PROD ou sombra com `--sombra`, conforme `bin/sonda_leitura.sh:4-15,93-97`. A primeira consulta deve usar a main e o juiz existente, `app/ponto/juiz_batida.py:225-235`.
-
-- **TXT:** a fonte entregue é `ExportacaoDominio.conteudo`, em `app/folha/models.py:75-86`. A comparação existente está em `app/folha/export.py:743-791` e `app/folha/services/vigia_txt.py:120-193,207-255`. Para confrontar o devido recalculado, reutilizar a leitura destacada de `app/folha/management/commands/simular_folha.py:122-134`.
-
-- **Lista DP:** seguir `logs/MOTOR-LE-O-TURNO/lista_dp.md`, documentada em `app/docs/RELATO.md:1554,1602` e `app/docs/BACKLOG.md:2553`. Destino nominal, competência, minutos e dono. Para INTERVALO, escala, colab, dia e horas por competência, conforme `app/docs/CORTES.md:810`. Colunas exatas da lista original [nao verificado].
-
-- **Bateria v3:** registrar na linha `V3-BATERIA-DE-CASOS-PELA-REGRA`, `app/docs/BACKLOG.md:1767`, seguindo o precedente col879, cujo texto é referenciado em `logs/MOTOR-LE-O-TURNO/desenho_1n_dp/r.md`. O molde executável está em `app/ponto/tests/test_o280_bateria_da_lei.py:2-11`. A inclusão executável daquele caso específico [nao verificado].
-
-_5902 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5903 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
