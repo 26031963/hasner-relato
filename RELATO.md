@@ -1444,6 +1444,14 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 13:58 colhido AVISO-ABONO-EM-DIA-TRABALHADO verif_g4/r.rc (13:57 rc=0): verde, fila 0; espera a cj4 para a juncao, inteira, opus final e pouso.
 - 13:58 ensaio de juncao sobre a arvore da cj4, sem pouso: AVISO-ABONO g4, Q-VIVAS j2, BO-ROTULO i7 e O38 dz4 sem conflito, uma a uma; VINCULO pr7 com 1 conflito de tela, resolucao escrita no PROXIMO dela.
 - 14:05 colhido COMPETENCIA-PAGA-UM-JUIZ volta_m5/r.rc (14:04 rc=0): 20993 testes, 0 vermelhos, ruff limpo; recorte_m5 e verif_m5 em cadeia. host_cj4_c com a VM desde 14:04.
+- 14:12 aval RETOMA-VAGA recebido. superado VINCULO-DE-HOJE-FORA-DO-CENSO verif_pr6/r.rc (14:10 rc=3): nao abriu, a pr7 substitui a pr6.
+- 14:12 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: filas 1, 3, 6 e 7 do verif_m4 e lote seguinte de leitores, sobre a m5 -> Codex construtor, com o brief em preparo
+- 14:13 superado VINCULO-DE-HOJE-FORA-DO-CENSO verif_pr6/r.rc (14:10 rc=3): nao abriu, a pr7 substitui a pr6.
+- 14:13 PUXADA COMPETENCIA-PAGA-UM-JUIZ -> vaga 1: construtor_m6 sobre a m5 (celula, exportacao pela tela, fechamento em lote, filas 1 e 6 do verif_m4). Fora, por arquivo em obra viva ou outro lote: cartorio.py, fio.py, chamados/models.py, core/juizes.py.
+- 14:13 DECIDIDO PELA LEI CORTE-LU2-06-PAGA + GUARDA-10-B-2511: a marca de pagamento externo protege a celula; o fechamento segue guardado so pela exportacao | contestavel
+- 14:14 colhido O38 volta_dz4/r.rc (14:13 rc=0): 21003 testes, 0 vermelhos, ruff limpo; os 4 vermelhos da dz3 sairam. recorte_dz4 e verif_dz4 em cadeia.
+- 14:15 colhido BUG-ORFAO-COM-PAR verif_or8/r.rc (14:14 rc=124): tempo do papel esgotado, sem laudo; nao e reprovacao. recorte_or8 verde (RED vermelho, 12 mutantes mortos).
+- 14:15 DESPACHO BUG-ORFAO-COM-PAR: verif_or8_a (itens 1, 2, 3, 7) e verif_or8_b (itens 4, 5, 6, 8) -> Codex, em paralelo
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
