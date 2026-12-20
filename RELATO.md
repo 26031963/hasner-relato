@@ -1202,6 +1202,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 09:21 colhido ROTULO-APLICADA-SEM-BATIDA volta_ap4/r.rc (09:20 rc=0) -- 20966 testes, 0 vermelhos; o recorte segue na pista e o verif_ap4 abre sozinho
 - 09:22 colhido REABRIR-QUESTIONARIO-DESTRUTIVO construtor_rq5b/r.rc (09:22 rc=0) -- commit, recorte e volta seguem sozinhos; verif_rq5 encadeado
 - 09:24 colhido PIRAMIDE-LOTE-POR-CAMADA-2012-0920 r.rc (09:23 rc=0): conferencia VERMELHA, 5 divergencias, volta ao chat; nada registrado e ADR 0004 intacto. O lote de 35 esta no corte literal (CORTES.md:864), nao so no ADR; a guarda nao mede as camadas 0 e 3. Texto corrigido: logs/avais/PIRAMIDE-LOTE-POR-CAMADA-2012-0920/texto_corrigido.txt
+- 09:33 aval RETOMA-VAGA repetido (ja recebido): toda obra da ORDEM VIVA lida; vagas de construtor livres sem passo andavel, todas esperam rc da pista, pouso, data ou a INTERVALO; da fila livre sairam duas sondas prontas desde 08:06 que ninguem tinha rodado
+- 09:33 colhido FILA-LIVRE sonda1_hj068/r.rc (08:05 rc=0) e sonda1_previsto/r.rc (08:06 rc=0): scripts lidos, so leitura; rodando na sombra em logs/FILA-LIVRE/roda_hj068_previsto
+- 09:33 colhido ESMERIL-DA-FABRICA volta_a15b/r.rc (09:32 rc=0): VOLTA_VERDE, 143 selos de host; verif_a15b e inteira_a15b abertos em cadeia
+- 09:33 DESPACHO PIRAMIDE-DOS-JUIZES: conferencia do aval PIRAMIDE-LOTE-POR-CAMADA-V2-2012-0935 (substitui o 0920) -> Codex verificador; CORTES e ADR so mudam com ela verde
+- 09:34 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_pr4/r.rc (09:33 rc=1): 1 falha em 20991; colab_regularizar entrou no censo das portas de acao critica e recusa sem gravar usuario e motivo. A pr4 nao esta no comboio ja12
+- 09:34 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: construtor_pr5 (as 4 recusas gravam a trilha) -> Codex construtor
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
