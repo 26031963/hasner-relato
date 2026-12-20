@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 13:27** · publicado em **20/12/2026 13:27** (UTC-3)
+> Ultima resposta processada: **20/12/2026 13:28** · publicado em **20/12/2026 13:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 13:28 · sessao 92124da36322 · - · - · origem=Ronald (tmux)
+
+**RAIOX-DIAS-DERIVA-FILA: medir, sem abrir obra própria por enquanto.**
+
+| Item | Situação na cópia |
+|---|---|
+| Docstring | Desatualizada. Afirma que `colabs` contém apenas furos, mas inclui HE sem decisão. `app/folha/fora_da_folha.py:199`, `:249-260`, `:294-298`. |
+| Relógio | Persiste. `classificar_export` calcula sua própria data, enquanto a segunda leitura recebe `hoje` da borda. `app/folha/fora_da_folha.py:141-151`, `:169`; `app/folha/export.py:1096`, `:1433`, `:1493`. |
+| Leitura repetida | Persiste no preview e PDF. A classificação e a leitura de datas consultam o mesmo juiz duas vezes. `app/folha/views.py:361`, `:924`; `app/folha/fora_da_folha.py:125`, `:151`, `:169`. |
+| Legenda | Ainda diz “dia 100% em branco” quando o critério contabiliza marcos nominais apagados. `app/folha/views.py:708`, `:727`; `app/relatorios/furos.py:235-237`. |
+| Dublê | Persiste. Duas datas e retorno mockado de sete dias provam delegação, mas não consistência da contagem. `app/folha/tests/test_raiox_dias_deriva.py:40-46`. |
+
+**Medição:** colaboradores e dias afetados [nao verificado]. Por competência, usar `classificar_export`, seguido de `motivos_retencao_celula` com `com_dias=True` e `hoje` explícito em dois dias consecutivos. Comparar datas, motivos e mudança de retenção. A diferença temporal possível está em `app/folha/export.py:1474`, `:1481`. Contar duplicações pelas pessoas e dias retornados em `dias_que_seguram`. Para a legenda, cruzar dias vermelhos de `furos_por_dia` com `batidas_do_dia_turno`, autoridade do dia da jornada. `app/ponto/turnos.py:3416-3444`.
+
+**Origem e veredito:** cadastro não resolve os itens. Docstring, legenda e dublê comportam ajustes de texto/teste. A repetição é problema de custo e consistência temporal. A correção do relógio tocaria `folha/export.py` e `folha/fora_da_folha.py`, com testes e possíveis chamadores de `folha/views.py`. Está registrada também em F5-RELOGIO-DO-EXPORT (`app/docs/BACKLOG.md:1144`). Coordenar com COMPETENCIA-PAGA-UM-JUIZ (`:2546`), RC1-6-EXPORT-FILTRO-NO-JUIZ (`:806`) e ABONO-LE-O-CATALOGO (`:2326`, `:3488-3489`). Nenhum dinheiro exportado incorretamente foi demonstrado [nao verificado].
 
 ## 20/12 13:27 · sessao e64c91146fe3 · - · - · origem=Ronald (tmux)
 
@@ -2583,20 +2599,4 @@ O produtor deficiente antecede a obra. A promessa explícita acrescentada na vol
 
 **Medida faltante.** B1 deve contar pares de colaboradores e perguntas efetivamente carregadas pelo modal cuja explicação e área de ação divergem, usando C6, C20, `RespostaParaTela` e a guarda existente. B2 deve executar somente `medir` nas competências trancadas, cruzar `decidir_pelo_dp` com os IDs presentes na Pauta viva e segmentar os casos por zero ações, Pauta anterior e assinante ausente. `app/chamados/services/fio.py:298-386,558-599`, `app/chamados/services/competencia_trancada.py:66-184,241-261`. Incidência em produção [nao verificado].
 
-## 20/12 12:32 · sessao 3888c5b69fcd · - · - · origem=Ronald (tmux)
-
-**B4 confirmado.** A calibração da âncora entra pelo signal, retrata a pergunta muda e mantém a disputa aberta quando há outro motivo. O carimbo não cria resposta. O juiz aceita a via de identidade, mas o novo desenlace contabiliza o item como “sem prova de batida desta resposta” quando C7 permite fechar. `app/escala/signals.py:156-182`, `app/escala/tests/test_signal_ancora.py:38-73`, `app/chamados/models.py:2549-2569,3714-3722,3974-3984`, `app/chamados/juizes.py:776-789`, `app/chamados/services/desenlace.py:72-80`.
-
-O produtor já existia na main. O rótulo específico surgiu com a obra e permanece após a volta 3. A ap1 já registrava o problema de classificação da ausência de prova. O delta ap4 só declara o leitor C20 no selo O44. `x_5_obra.patch`, `x_4_laudo_ap1.md`, `x_3_delta.patch`.
-
-Para o RED, usar a calibração real com uma segunda pergunta já resolvida, verificar C7, a ausência de resposta pela leitura composta e a renderização integral da Central. `app/chamados/models.py:2137-2146,5150-5163`, `app/chamados/juizes.py:1749-1758`, `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:232-256,333-347`. Execução [nao verificado].
-
-**Fonte compartilhável:** `explicador.explicar_pergunta`, cujo item já chega ao resumo e à gaveta através do cache por disputa. A área de ação atualmente lê as perguntas e seus estados separadamente. `app/chamados/services/explicador.py:98-209`, `app/chamados/services/fio.py:558-599`, `app/templates/chamados/partials/modal_fio.html:159-358,477-489`.
-
-**Redução recomendada, condicionada à medida:** preservar a correção `aplicada` → `carimbada` e suas asserções, conforme a origem medida. O recorte evita alterações em `fio.py` e `modal_fio.html`, deixando a harmonização integral das mensagens para o tratamento da classe de apresentação. `app/docs/BACKLOG.md:2520`, `app/chamados/services/materializacao.py:948-976`, `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:226-230`.
-
-A validação e seus avisos pertencem também à O38. A reabertura que conserva respostas e cobra exclusivamente pendentes pertence à REABRIR-QUESTIONARIO-DESTRUTIVO. `app/docs/BACKLOG.md:1499,3331`.
-
-Para medir B4, carregar as disputas pelo montador real, obter os itens da explicação e o desenlace correspondente, contar perguntas e colaboradores únicos nos itens elegíveis à contagem sem prova cujo juiz de resposta retorna falso. Separar vias, competência, disputas com C7 favorável e ocorrência no HTML. `app/chamados/services/fio.py:558-573`, `app/chamados/services/desenlace.py:63-80`, `app/chamados/juizes.py:1749-1758`. Incidência [nao verificado].
-
-_5639 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5640 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

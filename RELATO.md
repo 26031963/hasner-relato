@@ -1425,6 +1425,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 13:21 colhido COBPARC-FUROS-LEITOR-PARCIAL efeito_2012/r.rc (13:19 rc=0): quem cobra o dia parcial listado com arquivo:linha, criterio de fecha e reabre escrito; 52 dias parciais medidos antes da cura (10, 11 e 12/2026), 23 com furo omitido na causa.
 - 13:21 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: sonda_2012 -> Codex, leitura em producao
 - 13:21 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: impacto_jan3 -> Codex (a medida que faltou ao laco da jan3)
+- 13:24 colhido BECO-FATIA-3-EXPORT-FORA entrada_2012/r.rc (13:23 rc=0): tres sitios ainda decidem sozinhos quem esta fora do vinculo (retencao `export.py:1434`, borda da demissao `:1472`, prontidao `:1243` e `:1263`); o Raio-X ja le a autoridade; quantidade ainda sem medida.
+- 13:24 DESPACHO BECO-FATIA-3-EXPORT-FORA: sonda_2012 -> Codex, leitura em producao, encadeada depois da bateria de host da cj4
+- 13:25 colhido COBPARC-FUROS-LEITOR-PARCIAL sonda_2012/r.rc (13:24 rc=0): efeito em producao medido, sonda completa: 52 dias parciais de 10 a 12/2026, zero omissao exigivel; os 12 dias com periodo declarado que a ata lavrou aparecem na causa; CausaExaustivaTest verde (9). FECHADA no BACKLOG. Saldo sem ato: a causa gravada de 10 e 11 e anterior ao pouso de 17/12 e 12 mensais ganham 1 dia de furo no proximo recalculo; se sao exportadas, nao conferi. Lista ao DP: 11 dias de 8 colaboradores com ausencia parcial sem periodo no cadastro (secao 3 do r.md).
+- 13:25 DESPACHO FILA-LIVRE: entrada_2012_raiox_o168 -> Codex, leitura (ENTRADA-DE-OBRA da RAIOX-DIAS-DERIVA-FILA e da O168-FILA-OPUS)
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
