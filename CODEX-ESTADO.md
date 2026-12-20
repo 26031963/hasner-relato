@@ -1,7 +1,101 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 20:55** · publicado em **19/12/2026 20:56** (UTC-3)
+> Ultima resposta processada: **19/12/2026 20:59** · publicado em **19/12/2026 20:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 20:59 · sessao 3c67df12e9b6 · ABONO-LE-O-CATALOGO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 2 | proximo: isolar as leituras da Pauta em savepoint e repetir o RED | onde: app/ponto/services/ausencia.py:1663
+
+## 1. Bloqueios anteriores
+
+- **Ordem das travas: curada na origem.** As três portas reutilizam `_travar_donos` antes da primeira escrita de ausência. `app/ponto/services/ausencia.py:1623,1717,1746`.
+- **Semente incompatível: curada.** A migration 0082, o catálogo e a recomposição dos testes passam os dois tipos para DESCONTA parcial. `app/ponto/migrations/0082_semente_desconta_parcial.py:14`, `app/ponto/catalogo/ausencias.py:90-91`, `app/ponto/tests/semente_tipos_ausencia.py:11-16`.
+
+## 2. Ordem das travas
+
+| Chamador | Ordem encontrada |
+|---|---|
+| Save | Agendamento, entrega, colaborador, ausência, fechamento. `app/ferias/models.py:444-449`, `app/ponto/services/ausencia.py:1623-1657` |
+| Delete | Entrega, colaborador, ausência, fechamento, exclusão do agendamento. `app/ferias/models.py:451-454`, `app/ponto/services/ausencia.py:1717-1723` |
+| Remarcação | Agendamento, período, entrega, colaborador, ausência, fechamento. `app/ferias/services.py:724,742-748` |
+| Cancelamento admin | Agendamento, período, entrega, colaborador, ausência, fechamento. `app/ferias/services.py:696-706` |
+| Cancelamento DP | Agendamento, período, entrega, colaborador, ausência, fechamento. `app/ferias/services.py:669-674` |
+
+O ciclo específico de x_8 fica interrompido. Os serviços de férias já chegam com agendamento ou período travado. Outro ciclo introduzido pelo delta, envolvendo esses serviços e o lançamento comum, [nao verificado].
+
+A ressalva de `_travar_donos` permanece. Se já houver colaborador travado, a aquisição da entrega pode ser omitida. `app/ponto/services/ausencia.py:120-125`.
+
+## 3. Fronteira transacional
+
+A recusa de negócio por dia continua isolada pelo `atomic` de `criar_ausencia`. O `IntegrityError` da constraint conhecida também sai do savepoint antes de virar `AusenciaInvalida`. A escrita da Pauta possui seu próprio `atomic`. `app/ponto/services/ausencia.py:499-514,731-750,1650-1651`, `app/pautas/services.py:175-176`.
+
+### BLOQUEIA 1 — Erro engolido na leitura da Pauta pode desfazer os dias aceitos
+
+Contraexemplo pela porta `AgendamentoFerias.save()`, em autocommit:
+
+1. Um dia livre é materializado e outro é recusado.
+2. O `SELECT` de `ja.exists()` da Pauta sofre erro de banco que aborta a transação.
+3. A exceção é engolida dentro de `_pauta_de_ferias_recusada`.
+4. O novo `atomic` do espelho pode desfazer os dias aceitos, enquanto o agendamento já foi gravado e o chamador ignora o retorno.
+
+`app/ferias/models.py:444-449`, `app/ponto/services/ausencia.py:1586,1643-1651,1658-1660,1676-1702`.
+
+Na base, pelo save em autocommit, cada dia aceito já havia sido confirmado antes dessa consulta. Para os chamadores que já possuíam transação externa, o risco de envenenamento da transação era anterior. `x_7_delta.patch`, bloco de `espelhar_ferias`; `app/ferias/services.py:526,574,668,691,723,772,968`.
+
+O próprio projeto documenta esse mecanismo de rollback silencioso e sua correção por savepoint em `app/ponto/services/fechamento.py:2046-2056`. A reprodução dinâmica no espelho está [nao verificado].
+
+## 4. Retorno sem trava
+
+A equivalência em execução sequencial está preservada. O espelho compara os mesmos conjuntos de dias que governavam criação e exclusão. Havendo escrita, ocorre releitura depois dos donos. `app/ponto/services/ausencia.py:1612-1657,1714-1720,1743-1750`.
+
+### FILA 1 — Retorno antecipado de apagar pode mudar o resultado concorrente
+
+Contraexemplo na chamada avulsa. A consulta encontra zero linhas. Um vínculo concorrente é gravado pelo backfill imediatamente depois. A porta nova retorna zero. A base ainda executava `qs.delete()`, que poderia alcançar essa linha.
+
+`app/ponto/services/ausencia.py:1714-1720,1931-1955`, `x_7_delta.patch`, bloco de `apagar_ausencias_de_ferias`.
+
+Os chamadores de alteração da janela já protegem o agendamento contra esse backfill. Regressão efetiva por chamador operacional [nao verificado]. `app/ferias/services.py:646-650,724,742`.
+
+## 5. Migration e leitores
+
+A 0082 restringe corretamente código, efeito e parcialidade. Altera exclusivamente `efeito`, possui a dependência solicitada e reversão `noop`. `app/ponto/migrations/0082_semente_desconta_parcial.py:8-21`.
+
+| Leitor | Resultado que muda em cadastro recém-migrado |
+|---|---|
+| Admissão | Aceita os minutos anteriormente recusados. `app/ponto/services/ausencia.py:75-103` |
+| Grade e mapas | Conserva o previsto, com abono zero, em lugar da supressão. `app/escala/utils.py:1310-1338`, `app/ponto/services/dia_pago.py:420-430` |
+| Fechamento e espelho | Retira o dia do conjunto de suprimidos. `app/ponto/services/fechamento.py:934-938`, `app/ponto/services/efeito_ausencia.py:58-65` |
+| Aprovação com documento | Passa a exigir confirmação do desconto. `app/ponto/services/ausencia.py:925-947` |
+| Veredito, calendário e status | Passam a reconhecer desconto. `app/ponto/services/dia_decidido.py:527-533`, `app/colaboradores/services/calendario.py:792`, `app/ponto/status_dia.py:325` |
+| Vigia | Desaparece a divergência código × cadastro para esses tipos, quando ambos forem DESCONTA. `app/ponto/services/vigia_ausencia.py:177-184` |
+| Folha | Inclui a data entre faltas. Uma saída de 60 minutos pode produzir quantidade de um dia na rubrica 8792. `app/folha/export.py:169-181,215-221,851-855` |
+
+A consequência da 8792 e os leitores históricos permanecem reservados pela D10, conforme `x_3_brief.md`. Se produção já possui DESCONTA parcial, a migration atualiza zero linhas. A confirmação desse estado no cadastro de produção está [nao verificado].
+
+## 6. RED e mutantes
+
+As corridas usam duas conexões, portas reais, observação do bloqueador, ordem SQL e conferência das escritas persistidas. `app/ponto/tests/test_abono_a4_portas.py:484-586,589-627`.
+
+| Mutantes | Avaliação |
+|---|---|
+| M1–M3 | Mortes coerentes com a perda das guardas de cada porta. `x_4_placar.txt:3-5` |
+| M4–M6 | Mordem os três filtros e a idempotência. `app/ponto/tests/test_abono_le_catalogo.py:139-160`, `x_4_placar.txt:6-8` |
+| M7–M8 | Mordem a regressão individual de cada código do catálogo. `x_4_placar.txt:9-10` |
+| M9 | Mordem a admissão recém-migrada e a escrita da migration. `x_4_placar.txt:11` |
+| M10 | Morde a recomposição da semente. `app/ponto/tests/test_abono_a4_portas.py:364-379`, `x_4_placar.txt:12` |
+
+### FILA 2 — Limite da certificação concorrente
+
+O cartório está habilitado, mas as férias da corrida estão no futuro, quando o juiz retorna antes da lavra. O teste prova a ordem pertinente ao ciclo de x_8. Uma corrida com lavra efetiva das células de férias permanece [nao verificado]. `app/ponto/tests/test_abono_a4_portas.py:354,519-529`, `app/ponto/services/cartorio.py:2438-2442`.
+
+O placar registra os dez mutantes mortos, controle de 326 testes verde e volta de 20.935 testes sem vermelhos. Os tracebacks e SQLSTATE de M1 e M2 estão [nao verificado]. `x_4_placar.txt:1-12`, `x_5_volta.txt:1`. [nao verificado]
+
+## 7. Classes de reprovação
+
+Segundo juiz, segundo escritor, derivação paralela, campo com dois significados e órfão novo [nao verificado]. A ordem reclamada em x_8 foi corrigida e os selos do delta apresentam mortes no placar. `app/ponto/services/ausencia.py:1623,1717,1746`, `x_4_placar.txt:3-12`.
+
+**Veredito:** permanece bloqueante a regressão transacional do espelho na leitura best-effort da Pauta. `app/ponto/services/ausencia.py:1586,1676-1702`.
 
 ## 19/12 20:55 · sessao 2e34cddef989 · PISTA-PESO · leitura · origem=Code
 
@@ -1619,202 +1713,4 @@ O chamador operacional direto encontrado e `bin/volta_intermediaria.sh:71-78`, p
 
 **Conclusao:** a retirada do transbordo por saturacao tem amparo na lei existente. O aval precisa decidir a fila sem medida e compatibilizar o PRONTO com as rotas legitimas da VM antes do construtor. (x_1; `app/docs/PROMPTS.md:3426`; `app/docs/PISTA.md:174-179`).
 
-## 19/12 20:05 · sessao 47aedcc873cd · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: achado | violacoes vivas 2 comprovadas (total [nao verificado]) | perguntas de lei 0 | proximo: construtor P3 estendendo os selos existentes | onde: app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:49-75
-
-## 1. JÁ FAZ?
-
-Dos quatro selos, três possuem cobertura parcial na casa. O quarto, ciclo entre autoridades, possui precedente de implementação em outro universo. A guarda integrada continua prevista para P3. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:66-76`
-
-| Selo P3 | O que já existe | O que falta |
-|---|---|---|
-| Aresta proibida | `@nao-importa` impede a folha de importar o motor e preserva a leitura da régua CCT. `app/core/tests/test_selo_bolha_nao_importa.py:27-65` | Verificar origem e destino por pergunta e função, conforme a matriz do ADR. |
-| Ciclo entre autoridades | `test_dag_sem_ciclo` verifica dependências acíclicas dos crons. `app/chamados/tests/test_contract_crons.py:463-471` | Aplicar o percurso ao grafo das autoridades. Guarda específica existente [nao verificado]. |
-| Leitor que recalcula | `fora_da_autoridade` verifica padrões proibidos. A catraca E3 acrescenta AST, templates e distinção entre leitura e decisão. `app/ponto/tests/test_contract_juiz_celula.py:48-60`, `app/chamados/tests/test_e3_catraca_respondedores.py:403-458` | Eliminar a isenção por arquivo inteiro e alcançar o escopo efetivo da pergunta. |
-| Respondedor sem chamador | Selo explícito contra o retorno de `minutos_realizados_do_dia`, inclusive sem chamador. `app/ponto/tests/test_realizado_do_dia_autoridade.py:176-195` | Estender às demais perguntas com padrões de resposta reconhecidos. |
-
-**O instrumento mais próximo da P3 já existe.** `le_o_juiz`, `classificar_pendente` e `cobertura` resolvem autoridades, leitores, escopos e derivações. Devem ser a base da extensão. `app/core/management/commands/gerar_diagrama.py:533-607,712-785`
-
-O mapa de imports possui contrato próprio. Os 81 vazamentos e o decorativo do anexo x_3 são apurados pela comparação entre imports reais e declarados. `bin/gerar_mapa.py:67-81`
-
-## 2. Onde mora a declaração
-
-**Fonte única: `app/core/juizes.py`.** O registro `JUIZES` já associa família, pergunta e função responsável. Inclusive admite uma função respondendo várias perguntas. `app/core/juizes.py:3-16,329-341`
-
-A extensão mínima proposta é acrescentar ao mesmo registro os metadados de camada e composição, vinculados pela chave existente **família + pergunta**. A referência à autoridade continua vindo exclusivamente de `JUIZES`. O selo exige correspondência entre as chaves e denuncia metadado órfão, ausente ou duplicado. Fundamento: `app/core/juizes.py:7-14`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:24-40`.
-
-Há motivo concreto para preservar o formato literal atual. `bin/mao_unica.py::_registro` exige dicionários canônicos de strings. Alterá-lo alcançaria a cláusula pétrea. `bin/mao_unica.py:84-142`, `bin/codex_pergunta.sh:338-359`
-
-A composição pode referenciar as perguntas já inscritas. Fatos crus e consumidores recebem identificação de papel na mesma fonte, respeitando as condições do ADR para cada aresta. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:30-40`
-
-### TRAVA JUIZ-NOVO
-
-- **Camada e composição de autoridade já inscrita = zero juiz novo.** Há precedente explícito em K1/K2. `app/core/juizes.py:329-341`
-- A primeira inscrição de uma autoridade é submetida à TRAVA, mesmo quando sua função já existe. `CLAUDE.md:70-72`, `bin/tests/test_juiz_novo_tem_corte.sh:26-41`
-- `batidas_apuraveis` possui corte literal de nascimento. `app/docs/CORTES.md:446`
-- `pode_agendar` e `_filtrar_universal` são autoridades identificadas pelo ADR, ainda ausentes do registro nominal de `JUIZES` [nao verificado quanto a eventual registro indireto]. `app/ferias/models.py:233-234`, `app/holerite/views.py:397-413`, `app/core/juizes.py:190-364`
-
-Essas duas últimas entram nos ensaios da P3 como casos expressos do ADR. Sua inscrição definitiva segue o rito de juiz antes do sítio na respectiva fatia. `.claude/skills/paradas-e-avais/SKILL.md:40-45,61-63`
-
-## 3. Censo fechado da fonte
-
-### Escritores
-
-| Escritor | Local |
-|---|---|
-| Declaração original e quatro extensões de `JUIZES`, totalizando dez famílias | `app/core/juizes.py:190,750,1072,1219,1339` |
-| Manutenção do registro de pendências e reversão | `app/core/integrador_lote.py:410-443,336-339` |
-| Mutação em memória para ensaio | `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:366-377` |
-
-### Leitores diretos de autoridades
-
-| Leitor | Referência |
-|---|---|
-| Gerador do mapa de juízes | `bin/gerar_mapa_juizes.py:15-19,40-66` |
-| Diagrama, consumidores e cobertura | `app/core/management/commands/gerar_diagrama.py:338-348,640-651,712-781,861-898` |
-| Universo de bolhas | `app/core/mapa/contrato.py:157-177` |
-| Medição turno do par | `app/core/medida_turno_do_par.py:246-257,335-344` |
-| Mão única | `bin/mao_unica.py:84-152,200-205` |
-| Esmeril de turno | `bin/esmeril_turno_censo.py:200-224` |
-| API mensageria | `app/api/views_mensageria.py:1462-1464` |
-| Selos de host | `bin/tests/test_mapa_juizes.sh:20-49`, `bin/tests/test_juiz_novo_tem_corte.sh:26-41` |
-
-### Leitores nos testes [nao verificado]
-
-Caminhos relativos às respectivas pastas de testes. [nao verificado]
-
-| Pasta | Arquivos e linhas |
-|---|---|
-| `app/core/tests/` | `test_contract_juiz_tela.py:25,32,41`, `test_contract_portas.py:16`, `test_selo_diagrama_do_codigo.py:67,172,180` |
-| `app/escala/tests/` | `test_contract_juiz_escala.py:166,173,293` |
-| `app/ponto/tests/` | `test_contract_juiz_celula.py:66`, `test_contract_juiz_turno.py:25`, `test_contract_juiz_ausencia.py:39`, `test_contract_juiz_feriado.py:26`, `test_contract_juiz_fechamento.py:43`, `test_contract_juiz_batida.py:162` |
-| `app/ponto/tests/` | `test_realizado_do_dia_autoridade.py:152`, `test_juiz_classificar_posicao_nasce.py:45`, `test_selfie_ausente_juiz.py:50-52`, `test_par_relampago_pelo_turno.py:139-148`, `test_afastado_hoje.py:85` |
-| `app/chamados/tests/` | `test_contract_juiz_chamado.py:25`, `test_sla_pelo_juiz.py:165`, `test_o261e_f5b_juiz_porta.py:356`, `test_pergunta_viva_no_guarda.py:55`, `test_f1nova_b1_juiz_respondida.py:46`, `test_pergunta_no_app_causas.py:114`, `test_juiz_pauta_cadastro_sem_turno.py:240-241,366-377`, `test_disputa_fim.py:26`, `test_c_miudos_1.py:35` |
-| `app/folha/tests/` | `test_k6_fechada_para_celula.py:129-131` |
-
-### Leitores associados à catraca
-
-- Placar, contador e publicação de pendências. `app/core/placar_registro.py:6,15-17`, `bin/placar_code.sh:393-394,502`, `bin/gerar_backlog.py:23,76-77`
-- Censos e seleção de alvos. `bin/censo_registro.py:35,54`, `bin/fabricante_alvo.py:288-290`, `bin/sitios_por_pergunta.py:22,32-65`
-- Mapa de bolhas, por intermédio de `mapa.contrato`. `bin/gerar_mapa.py:19,28-46`
-
-O fechamento acima é das referências estáticas encontradas na cópia. Despachos dinâmicos e consumidores externos [nao verificado].
-
-## 4. Menor guarda que cumpre a P3
-
-### Arquivos e funções a estender
-
-| Arquivo | Extensão proposta |
-|---|---|
-| `app/core/juizes.py:190,382,1408,1488` | Metadados de camada e composição, aproveitando `JUIZES`, `PENDENTES`, `PROIBIDOS` e o registro de autoridades dos padrões. |
-| `app/core/management/commands/gerar_diagrama.py:520-607,712-785` | Estender `_indice`, `_ligacoes`, `le_o_juiz`, `_escopo_da_linha`, `classificar_pendente` e `cobertura` para determinar arestas efetivas entre perguntas. |
-| `app/ponto/tests/test_contract_juiz_celula.py:48-60` | Estender `fora_da_autoridade` para verificar sítios individuais, inclusive dentro de arquivos já autorizados. |
-| `app/chamados/tests/test_e3_catraca_respondedores.py:403-458,658-679` | Reaproveitar o tratamento AST de expressões, templates, respondedores e declarações mortas. |
-| `app/core/tests/test_selo_diagrama_do_codigo.py:187-259` | Estender os ensaios de resolução de autoridade, arestas, ciclos e cobertura. |
-| `app/core/contratos_estruturais.py:45-73,225-242` | Incorporar as provas ao contrato existente **um juiz por pergunta**. |
-
-O resolvedor atual já trata aliases, imports relativos e reexportações. Seu índice recolhe imports do arquivo inteiro e, em certos casos, considera o mero import uma leitura. A P3 precisa resolver a referência no escopo da função. `app/core/management/commands/gerar_diagrama.py:520-576`
-
-O ciclo pode aproveitar o percurso já empregado no DAG dos crons. `app/chamados/tests/test_contract_crons.py:463-471`
-
-A guarda deve conferir declaração versus dependência efetiva, aplicar a matriz, detectar ciclos entre perguntas e exigir prova de existência dos respondedores conhecidos. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:28-40,66-75`
-
-### Catraca inicial
-
-| Selo | Violações vivas comprovadas | Total na cópia |
-|---|---:|---|
-| Aresta proibida | 0 demonstradas | [nao verificado] |
-| Ciclo entre autoridades | 0 demonstrados | [nao verificado] |
-| Leitor que recalcula | **2** | [nao verificado] |
-| Respondedor sem chamador | 0 demonstrados | [nao verificado] |
-
-Os dois sítios comprovados são:
-
-- **FE05:** `saldo.html` repete integralmente `pode_agendar`. `app/templates/ferias/saldo.html:46`, `app/ferias/models.py:233-234`
-- **HL31:** CSV emprega igualdade individual de estado, enquanto a gaveta aplica o conjunto de estados correspondente ao filtro. `app/holerite/views.py:397-413,434,1079`, `app/holerite/matriz.py:379-380`
-
-As 35 fichas e os 52 sítios R do anexo x_1 constituem o lote P4. A persistência e equivalência de cada sítio precisam de conferência. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:49-64`
-
-**Verde inicial proposto:** aceitar os dois sítios nominais comprovados como passivo e exigir zero ocorrências novas dentro da cobertura verificada. Antes de declarar o selo verde na árvore inteira, medir o conjunto real de ocorrências por selo [nao verificado]. [nao verificado]
-
-A exceção deve identificar pergunta, função, impressão e sítio. Surgimento, substituição ou declaração decorativa ficam vermelhos. A cura exige a baixa da entrada no mesmo commit. Precedentes: `app/core/juizes.py:10-14`, `app/ponto/tests/test_contract_juiz_celula.py:70-82,103-110`, `app/chamados/tests/test_e3_catraca_respondedores.py:437-458`.
-
-O verde da catraca admite passivo nominal. O verde da célula estrutural exige exceções vazias. `app/core/contratos_estruturais.py:21-31`
-
-### Limites
-
-- Equivalência semântica de fórmulas arbitrárias, resolução de ORM dinâmico e métodos acessados por relações sem import identificável [nao verificado]. `app/core/management/commands/gerar_diagrama.py:555-576`
-- Cobertura integral de templates e JavaScript pelo classificador atual [nao verificado]. `app/core/management/commands/gerar_diagrama.py:587-607`
-- Respondedores renomeados que escapem dos padrões conhecidos [nao verificado]. `app/ponto/tests/test_realizado_do_dia_autoridade.py:176-195`
-- Impacto em produção [nao verificado].
-
-## 5. Matriz de casos
-
-### RED obrigatório
-
-| Defeito | Mutante | Resposta esperada |
-|---|---|---|
-| Aresta proibida | `batidas_apuraveis` consulta `classificar_export`, com dependência declarada. | **RED**, C1→C2. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:33,70` |
-| Ciclo | K9 e `classificar_export` passam a consultar um ao outro, com ambas as dependências declaradas. | **RED**, ciclo entre autoridades. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:71` |
-| Leitor que recalcula | Em uma fonte de ensaio curada, repor o predicado próprio de férias. | **RED**, o leitor volta a responder FE05. `app/ferias/models.py:233-234`, `app/templates/ferias/saldo.html:46` |
-| Leitor que recalcula, caso HL31 | Repor o filtro independente por igualdade. Ensaio com linha `lido` sob filtro `sem_ciencia`. | **RED**, gaveta 1 × CSV 0. `app/holerite/matriz.py:379-380`, `app/holerite/views.py:1079` |
-| Respondedor sem chamador | Reintroduzir `minutos_realizados_do_dia` em `escala/utils.py`, sem referência de produção. | **RED** pela existência. Selo já presente. `app/ponto/tests/test_realizado_do_dia_autoridade.py:176-195` |
-
-Os mutantes de FE05 e HL31 devem ser ensaiados sem a exceção correspondente da catraca, para provar a detecção do defeito. Precedente de mutação em memória: `app/chamados/tests/test_e3_catraca_respondedores.py:650-679`.
-
-### Três controles positivos do ADR
-
-| Caso | Esperado |
-|---|---|
-| K9 consulta `competencia_entregue` e diretamente a publicação do holerite | **GREEN**, composição autorizada. `app/folha/export.py:730-741` |
-| Tela apresenta marcações cruas | **GREEN**, leitura autorizada pela L-025. `app/api/views.py:302-304`, `app/docs/LEIS.md:76` |
-| Template consulta `pode_agendar` | **GREEN**, consumo integral do veredito. `app/templates/ferias/_secao_colab.html:57` |
-
-## 6. Arquivos tocados × obras vivas
-
-| Arquivo da P3 | Cruzamento |
-|---|---|
-| `app/core/juizes.py` | **REGISTRO-LIMPO**, cruzamento certo pelo registro `PENDENTES`. Serializar os pousos. `app/docs/BACKLOG.md:2918`, `app/docs/PROMPTS.md:3573` |
-| `app/core/juizes.py` | **COMPETENCIA-PAGA-UM-JUIZ**, possível inscrição do juiz autorizado. Diff efetivo [nao verificado]. `app/docs/BACKLOG.md:2546` |
-| `app/core/management/commands/gerar_diagrama.py` e seus selos | Conferir **GERAR-DIAGRAMA-ESCREVE-NA-ARVORE-VIVA**, achado do instrumento de geração. `app/docs/BACKLOG.md:1974` |
-| Selos AST | **ESMERIL-V2** prevê import-linter e mutantes, registrada sem construir. Reaproveitar os instrumentos existentes. `app/docs/BACKLOG.md:1943` |
-| Demais arquivos da guarda | Interseção com diff de obra viva [nao verificado]. |
-
-DIA, INTERVALO, ABONO, VINCULO e COMP possuem cruzamentos nas futuras migrações P4. `app/docs/BACKLOG.md:1929,1953,2326,2546,2923`
-
-### Cláusula pétrea
-
-Os arquivos da extensão mínima acima ficam fora da lista pétrea. `CLAUDE.md:293-305`, `bin/codex_pergunta.sh:338-359`
-
-**`bin/mao_unica.py` é pétrea.** Preservar a representação canônica de `JUIZES` permite evitar esse cruzamento. Alterar sua estrutura exigiria o rito de mão única, opus final e APROVA-DIFF. `bin/mao_unica.py:84-142`, `CLAUDE.md:302-305`
-
-## 7. ENTRADA-DE-OBRA
-
-| Pergunta | Resposta |
-|---|---|
-| Já faz? | Parcialmente. Existem selos de juiz único, recálculo e existência. Falta integrar a verificação pela matriz de camadas. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:66-76` |
-| Quanto afeta? | Dois sítios comprovadamente vivos. Colaboradores, dias, minutos, reais e dinheiro exportado incorretamente [nao verificado]. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:49-64` |
-| Cabe na origem? | Sim. Registro de autoridades, resolvedor AST e testes estruturais já existentes. `app/core/juizes.py:3-16`, `app/core/management/commands/gerar_diagrama.py:533-607` |
-| Depende de juiz em obra? | A extensão de metadados e guardas cabe na P3 própria. Alteração ou consumo de juiz ainda em unificação passa à obra dona. O cruzamento certo de arquivo com REGISTRO-LIMPO exige serialização. `app/docs/BACKLOG.md:2402,2918`, `app/docs/CORTES.md:855-857` |
-
-## 8. Perguntas de lei
-
-**Zero.**
-
-| Questão examinada | Lei ou corte que responde |
-|---|---|
-| Fonte da regra e autoridade por pergunta | L-001, L-002. `app/docs/LEIS.md:59-60` |
-| Escrita pela porta responsável | L-007. `app/docs/LEIS.md:65` |
-| Inscrição de autoridade nova | L-011 e TRAVA JUIZ-NOVO. `app/docs/LEIS.md:69`, `CLAUDE.md:70-72` |
-| Leitura direta de marcação | L-025. `app/docs/LEIS.md:76` |
-| Leitores e respondedores redundantes | L-110 e L-111. `app/docs/LEIS.md:138-139` |
-| Lacuna de lei e baixa de pendência | L-117 e L-118. `app/docs/LEIS.md:140-141` |
-| Camada aberta e composição | Corte B e matriz vigente. `app/docs/CORTES.md:863-866`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:19-40` |
-| Dependência de juiz em outra obra | Quarta pergunta da ENTRADA-DE-OBRA. `app/docs/CORTES.md:855-857` |
-
-**Próximo passo:** construtor da P3 sobre o registro e os selos existentes, com medição inicial por sítio e os mutantes do ADR. `app/docs/BACKLOG.md:2402`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:66-75`
-
-Leitura encerrada sem alterações de arquivos. Execução dos selos, hash Git da cópia e contagem exaustiva [nao verificado].
-
-_5253 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5254 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
