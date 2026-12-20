@@ -1406,6 +1406,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 12:48 DECIDIDO PELA LEI PRINCIPIO 7b e MENOS-E-MAIS: aplicada a reducao | contestavel. Contrato muda num ponto: o servidor da volta e o de hoje com UMA guarda (bin/pista_retorno.sh), entao o hash conferido na volta e o desse arquivo, e nao o do script atual.
 - 12:48 DESPACHO PISTA-PESO: construtor_c12 -> Codex construtor | depois prova, volta e verificador -> sessao e Codex
 - 12:48 PUXADA PISTA-PESO -> vaga 1
+- 12:55 colhido ABONO-LE-O-CATALOGO inteira_cj4/r.rc (12:53 rc=73): suite inteira do comboio cj4 VERDE, 21101 testes, 0 vermelhos (job 1220120459_96032e97, oom=0). O 73 e erro do meu lancador: ele comparava a arvore toda, e a pista testa so app/ (bin/suite.sh:607-610). app/ identico, afc9bc846 nos dois; os 4 arquivos diferentes (CLAUDE.md, 2 .ref e o selo test_codex_n_vagas.sh) sao da bateria de host, que ainda roda.
+- 12:55 PRE-APROVADO (a): sonda_45 tinha a vez da VM desde 12:33 sem ter comecado; encerrada e recolocada no fim da fila para a bateria de host da cj4 passar (comboio primeiro). Nada medido se perdeu.
+- 12:56 colhido PISTA-PESO construtor_c12/r.rc (12:55 rc=0): diff lido e aceito; o servidor da volta muda uma linha so sobre o de hoje. Tirei do selo um formato de date sem chamador (L-111); os 4 casos tocados passaram na copia. Commit 1f6da6e6c.
+- 12:56 DESPACHO PISTA-PESO: prova_c12 (4 controles, 3 RED, 4 mutantes) e volta_c12 -> sessao, na vez da VM | verif_c12 -> Codex, encadeado
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
