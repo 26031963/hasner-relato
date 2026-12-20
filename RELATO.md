@@ -712,6 +712,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 22:50 colhido ROTULO-APLICADA-SEM-BATIDA volta_ap2/r.rc (22:50 rc=0): 20960 testes, 0 vermelhos, ruff limpo; recorte_ap2 com controle verde e 2 de 8 mutantes julgados, os dois mortos; o verif_ap2 abre sozinho quando o recorte fechar no esperado.
 - 22:52 colhido BUG-ORFAO-COM-PAR verif_or2/r.rc (22:51 rc=0): bloqueia 2 (saida gravada durante a emissao; as duas APIs devolvem motivo que a emissao ja retirou) e 7 itens de fila; 1o laudo da obra, sem repeticao de bloqueio. O segundo conferi no codigo; o primeiro vai com prova exigida no brief.
 - 22:52 PUXADA BUG-ORFAO-COM-PAR -> vaga de construtor; DESPACHO BUG-ORFAO-COM-PAR: construtor_or3 -> Codex construtor
+- 22:57 colhido O50-DIA-POS-DEMISSAO-V2-pre r.rc (22:52 rc=0): as 3 divergencias resolvidas, 1 nova so na frase do IMPACTO, trocada pelo texto que a conferencia propos; nada registrado, espera o aval do Ronald (logs/avais/O50-DIA-POS-DEMISSAO-V2-pre/texto_para_aval.txt)
 - 20:26 colhido SEM-TRANSBORDO-VM-V2-1912-2025 r.rc (20:24 rc=0): conferencia vermelha, 5 divergencias na regra de escolha; devolvido ao chat, nada registrado
 - 20:26 colhido HAIKU-INSUMO-WKGOV-V2-pre r.rc (20:24 rc=0): texto corrigido verde, 0 divergencias; nada registrado, espera o aval
 - 20:26 colhido PIRAMIDE-DOS-JUIZES construtor_p3a/r.rc (20:24 rc=0): guarda entregue, 3 arquivos, 101 de 103 perguntas classificadas, 26 arestas, passivo 3 (FE05, HL31, status_do_dia_lavrado); testes ainda nao rodados
