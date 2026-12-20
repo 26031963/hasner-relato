@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 21:25** · publicado em **19/12/2026 21:25** (UTC-3)
+> Ultima resposta processada: **19/12/2026 21:49** · publicado em **19/12/2026 21:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 21:49 · sessao 9dadaec63f3d · BO-ROTULO-FILA-DO-VERIF-C6 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code rodar controle e mutantes M2/M3/M4 | onde: app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:39
+
+- **D1:** `pode_agir` determina a presença do bloco da pergunta e a exigência do texto `Visualizacao — restrito a Supervisão.` (`test_reabrir_recusado_nao_mostra_o_fio.py:141`, `modal_fio.html:125`, `modal_fio.html:723`).
+- **D2:** Preservados os asserts do ticket, toast e três textos do titular para ambos os gestores (`test_reabrir_recusado_nao_mostra_o_fio.py:146`, `:152`, `:158`).
+- **D3:** Achado adicional corrigido. A fixture gravava a resposta diretamente, sem a nota que o POST real registra e que permite ler a resposta fora do bloco de ação. Acrescentei essa nota pela porta existente (`disputa_emissao.py:1778`, `modal_fio.html:503`, `test_reabrir_recusado_nao_mostra_o_fio.py:39`). O POST válido de ambos os gestores segue o mesmo caminho de reabertura e resposta HX ou nativa (`views.py:1443`, `:1453`, `:1479`, `:1520`). Os demais asserts são compatíveis por leitura estática. Execução [nao verificado].
+- **D4:** Diff restrito a `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:13`.
+
+`python3 -m py_compile` e `git diff --check` retornaram 0. Suite e execução dos mutantes [nao verificado]. [nao verificado]
+
+### Diff entregue
+
+```text
+diff --git a/app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py b/app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py
+--- a/app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py
++++ b/app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py
+@@ -12,2 +12,3 @@
+ from chamados.models import ChamadoColaborador, DecisaoPergunta, DisputaSupervisao, PerguntaDisputa
++from chamados.services.nota import anexar_ocorrencia
+ from chamados.tests._fixture_rota_b import TelaRotaB, relogio_rota_b
+@@ -36,1 +37,6 @@
+         self.perg.save(update_fields=['pergunta', 'tipo_resposta', 'resposta_colab'])
++        # O POST real da resposta deixa a pergunta e a resposta na trilha do fio.
++        anexar_ocorrencia(
++            self.ch, f'[Resposta automatica - disputa]\nPergunta: {self.PERGUNTA}\nResposta: {self.RESPOSTA}',
++            tipo='resposta_pergunta', autor_tipo='colaborador',
++        )
+@@ -135,1 +141,1 @@
+-    def _confere_fio_na_recusa_de_formulario(self, *, hx):
++    def _confere_fio_na_recusa_de_formulario(self, *, hx, pode_agir):
+@@ -141,1 +147,5 @@
+-            self.assertContains(resposta, f'id="fio-pergunta-{self.perg.pk}"')
++            if pode_agir:
++                self.assertContains(resposta, f'id="fio-pergunta-{self.perg.pk}"')
++            else:
++                self.assertNotContains(resposta, f'id="fio-pergunta-{self.perg.pk}"')
++                self.assertContains(resposta, 'Visualizacao — restrito a Supervisão.')
+@@ -163,1 +173,1 @@
+-                self._confere_fio_na_recusa_de_formulario(hx=hx)
++                self._confere_fio_na_recusa_de_formulario(hx=hx, pode_agir=pode_agir)
+```
+
+### M4
+
+```diff
+diff --git a/app/templates/chamados/partials/modal_fio.html b/app/templates/chamados/partials/modal_fio.html
+--- a/app/templates/chamados/partials/modal_fio.html
++++ b/app/templates/chamados/partials/modal_fio.html
+@@ -125 +125 @@
+-  {% if chamado.disputa_obj and pode_agir_map|get_dict:chamado.pk %}
++  {% if chamado.disputa_obj %}
+```
+
+Aplicabilidade conferida com `git apply --check --recount --unidiff-zero`.
+
+**Assert que deve matar M4:** `assertNotContains` do identificador `fio-pergunta-<pk>`, no subteste HX `gerir_c6` (`test_reabrir_recusado_nao_mostra_o_fio.py:150`). RED efetivo [nao verificado].
 
 ## 19/12 21:25 · sessao 6a22664995c9 · ROTULO-APLICADA-SEM-BATIDA · construtor · origem=Code
 
@@ -1876,59 +1934,4 @@ diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/d
 
 A certificação permanece a cargo do Code e do opus verificador.
 
-## 19/12 20:49 · sessao b04c1ea49e85 · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code aferir RED, M5, M6 e teto | onde: app/chamados/services/fio.py:504
-
-Cura entregue na cópia de trabalho. Sintaxe dos cinco arquivos alterados conferida com `python3 -m py_compile`.
-
-[Diff completo da volta 2](</tmp/tmp.9GAIAUfx0i/REABRIR-QUESTIONARIO-DESTRUTIVO-volta2.diff>)
-
-## Decisões
-
-- **D1.** Teto mantido em 1238 e selo intacto (`app/chamados/tests/test_selo_teto_modal.py:187`).
-- **D2.** O anúncio recebe as instâncias carregadas pelo fio. A composição permanece em `pendentes_a_cobrar`, usando `pergunta_respondida` e `pergunta_viva` (`app/chamados/services/acoes_disputa.py:105`, `app/chamados/juizes.py:1745`). `q_nao_respondida` documenta sua equivalência à negação do juiz em memória (`app/chamados/juizes.py:1791`).
-- **D3.** A consulta abrange a disputa inteira. A inclusão em `perguntas_por_disputa` antecede o agrupamento por chamado destino (`app/chamados/services/fio.py:331-347`). A carga complementar usa os IDs eleitos cujo universo ainda falta, incluindo disputas sem container, de outro colaborador ou preteridas no container próprio (`app/chamados/services/fio.py:486-495`). A explicação e o anúncio recebem as mesmas instâncias (`app/chamados/services/fio.py:504`, `:577`).
-- **D4.** A releitura sob a trava continua pelo caminho SQL (`app/chamados/services/acoes_disputa.py:114`, `:143-149`). O POST e `recobrar_questionario` continuam invocando esse caminho (`app/chamados/views.py:1483`, `app/chamados/services/disputa_emissao.py:2009`). O detalhe usa a mesma etiqueta com ausência da carga (`app/templates/chamados/detalhe_local.html:324`, `app/chamados/templatetags/chamados_tags.py:270`).
-- **D5.** Preservada a precedência da cobrança e a seleção das corrigíveis (`app/chamados/services/acoes_disputa.py:130-134`). A memoização pertence ao render (`app/chamados/templatetags/chamados_tags.py:267`). Textos e formulários preservados (`app/templates/chamados/partials/modal_fio.html:405-414`).
-- **D6.** Seis testes HTTP novos, com relógio congelado, conferem identidade das instâncias, zero consultas na seleção das pendentes durante o anúncio e concordância com o POST (`app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:20`, `:233-340`).
-
-Ajuste complementar fora da lista nominal de arquivos. O selo existente de memoização por disputa passa a conferir também a lista entregue à função, preservando sua exigência de uma única chamada (`app/chamados/tests/test_e4c_f5_voltaC3_reabrir.py:123`).
-
-## Mutantes
-
-Ambos passaram na conferência de aplicabilidade com `git apply --check --recount --unidiff-zero`.
-
-### M5 — Retorno à releitura pelo banco
-
-```diff
-diff --git a/app/chamados/templatetags/chamados_tags.py b/app/chamados/templatetags/chamados_tags.py
---- a/app/chamados/templatetags/chamados_tags.py
-+++ b/app/chamados/templatetags/chamados_tags.py
-@@ -270,2 +270,1 @@
--        pendentes = pendentes_a_cobrar(
--            chamado.disputa_obj, perguntas=getattr(chamado, 'perguntas_da_disputa_no_fio', None))
-+        pendentes = pendentes_a_cobrar(chamado.disputa_obj)
-```
-
-Deve derrubar os seis testes novos (`app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:283-340`). O RED esperado é o julgamento de instâncias externas à carga ou a consulta SQL durante o anúncio (`:264-266`). Execução [nao verificado].
-
-### M6 — Perda da pendente de outro chamado destino
-
-```diff
-diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -343,1 +343,2 @@
--            perguntas_por_disputa.setdefault(p.disputa_id, []).append(p)
-+            if p.chamado_destino_id in (None, p.disputa.chamado_id):
-+                perguntas_por_disputa.setdefault(p.disputa_id, []).append(p)
-```
-
-Deve derrubar `test_RED_modal_pendente_de_outro_destino_anuncia_o_que_o_post_cobra` (`app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:306`). O RED esperado é o anúncio incorreto de uma retirada, detectado na contagem do formulário (`:272`). Execução [nao verificado].
-
-**LEI-AKITA** — origem=`app/chamados/templatetags/chamados_tags.py:263`, testemunha=`app/chamados/juizes.py:936`, RED=`app/chamados/tests/test_selo_teto_modal.py:88`, juízes novos=0.
-
-Certificação do RED, morte dos mutantes, teto de consultas e suíte inteira [nao verificado]. [nao verificado]
-
-_5268 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5269 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
