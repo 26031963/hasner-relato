@@ -1,7 +1,160 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 00:58** · publicado em **20/12/2026 00:58** (UTC-3)
+> Ultima resposta processada: **20/12/2026 01:00** · publicado em **20/12/2026 01:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 01:00 · sessao 4ae63f4e064e · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: Code certificar RED, M4, M5 e suite | onde: app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:88
+
+## Entrega
+
+- **D1.** Comentário com o retorno esperado pela regra e asserção dos quatro campos do diagnóstico. `app/ponto/tests/test_completude_marcos_do_dia.py:56`.
+- **D2.** Abertura `E09:00` e motivo `incompleto 0<1` exigidos. `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:137`.
+- **D3.** Corrigidos os três textos sobre a autoridade da decisão e removido o atributo `cls.ec`. `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:13`, `:66`, `:118`, `:134`.
+- **D4.** Dublê removido após confirmar a ausência de leitor no `handle`. `app/ponto/tests/test_dia_batida_c1.py:123`, `app/ponto/management/commands/reconciliar_fantasmas.py:157`.
+- **D5.** Novo teste encerra a vigência no domingo, comprova a ausência de dono na segunda e exige que o diagnóstico de sábado termine em S16:00. `app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:88`.
+- **D6.** Help atribui a decisão ao núcleo e à premissa. `app/ponto/management/commands/reconciliar_fantasmas.py:144`.
+- **D7.** Todas as asserções anteriores preservadas. A comparação por AST confirma que a única alteração de produção é o help. `app/ponto/management/commands/reconciliar_fantasmas.py:144`.
+
+## Prova
+
+`python3 -m py_compile` retornou rc 0 nos cinco arquivos alterados, com cache temporário removido. `git diff --check` retornou rc 0. Os dois mutantes passaram em `git apply --check --recount --unidiff-zero`.
+
+Resultado comportamental dos testes, morte dos mutantes e suite [nao verificado]. [nao verificado]
+
+### M4
+
+Retorno incondicional de ausência de escala. As novas asserções de `test_dia_normal_intervalo_ainda_exigido` e `test_RED_sitio2_S_retratada_nao_COMPLETA_o_turno` devem falhar pela ausência de `E09:00` e do motivo esperado.
+
+`app/ponto/tests/test_completude_marcos_do_dia.py:64`, `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:137`.
+
+```diff
+diff --git a/app/ponto/management/commands/reconciliar_fantasmas.py b/app/ponto/management/commands/reconciliar_fantasmas.py
+--- a/app/ponto/management/commands/reconciliar_fantasmas.py
++++ b/app/ponto/management/commands/reconciliar_fantasmas.py
+@@ -75,0 +76,1 @@
++    return (False, 'sem escala no dia', 0, 0, 'sem diagnostico')
+```
+
+### M5
+
+A próxima entrada sem dono deixa de encerrar a janela. `test_RED_proxima_abertura_em_dia_sem_dono_encerra_janela` deve falhar pela incorporação de S22:00 ao diagnóstico de sábado, com duas saídas e distância de 360 minutos do fim previsto.
+
+`app/ponto/management/commands/reconciliar_fantasmas.py:108`, `:120`, `:136`, `app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:98`.
+
+```diff
+diff --git a/app/ponto/management/commands/reconciliar_fantasmas.py b/app/ponto/management/commands/reconciliar_fantasmas.py
+--- a/app/ponto/management/commands/reconciliar_fantasmas.py
++++ b/app/ponto/management/commands/reconciliar_fantasmas.py
+@@ -109,1 +109,1 @@
+-            return True
++            return False
+```
+
+LEI-AKITA: origem=app/ponto/management/commands/reconciliar_fantasmas.py::_completude, testemunha=escala/alimentacao.py::vinculos_dos_dias, RED=app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py, quem-mais-le=censo do brief, juizes novos=0, padrao=juiz unico
+
+Desvio de leitura registrado. Duas janelas iniciais excederam 120 linhas, em `app/ponto/management/commands/reconciliar_fantasmas.py:1` e `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:1`.
+
+## Diff entregue
+
+Cinco arquivos, 29 inserções e 12 remoções na cópia.
+
+```patch
+diff --git a/app/ponto/management/commands/reconciliar_fantasmas.py b/app/ponto/management/commands/reconciliar_fantasmas.py
+--- a/app/ponto/management/commands/reconciliar_fantasmas.py
++++ b/app/ponto/management/commands/reconciliar_fantasmas.py
+@@ -144,4 +144,4 @@
+     help = (
+-        "Varre e reconcilia chamados turno_aberto/entrada_bloqueada fantasmas (turno "
+-        "completo, morfologia OK). Dry-run por padrao; --apply escreve (auditado, idempotente)."
++        "Varre e reconcilia chamados turno_aberto/entrada_bloqueada fantasmas (nucleo indica turno "
++        "fechado e premissa do catalogo morta). Dry-run por padrao; --apply escreve (auditado, idempotente)."
+     )
+diff --git a/app/ponto/tests/test_completude_marcos_do_dia.py b/app/ponto/tests/test_completude_marcos_do_dia.py
+--- a/app/ponto/tests/test_completude_marcos_do_dia.py
++++ b/app/ponto/tests/test_completude_marcos_do_dia.py
+@@ -56,6 +56,9 @@
+     def test_dia_normal_intervalo_ainda_exigido(self):
++        # Regra: segunda E09:00 e S12:00 so de almoco, sem saida final.
++        # Diagnostico: (False, 'E09:00', 1, 0, 'incompleto 0<1').
+         seg = datetime.date(2026, 7, 13)
+         self._b(seg, 9, 0, 'E')
+         self._b(seg, 12, 0, 'S')  # so almoco: falta a saida final
+         completo, marcos, esp, n, motivo = _completude(self.colab.pk, seg)
+         self.assertFalse(completo)
++        self.assertEqual((marcos, esp, n, motivo), ('E09:00', 1, 0, 'incompleto 0<1'))
+diff --git a/app/ponto/tests/test_dia_batida_c1.py b/app/ponto/tests/test_dia_batida_c1.py
+--- a/app/ponto/tests/test_dia_batida_c1.py
++++ b/app/ponto/tests/test_dia_batida_c1.py
+@@ -123,4 +123,3 @@
+         ns = dict(datetime=dt, ChamadoColaborador=SimpleNamespace(objects=Query([chamado])),
+                   MODULOS_ALVO=['entrada_bloqueada_turno_aberto'], VIVOS=['aberto'],
+-                  EscalaColaborador=SimpleNamespace(objects=Query()),
+                   PerguntaDisputa=SimpleNamespace(objects=Query()),
+diff --git a/app/ponto/tests/test_o247_retratada_fora_do_pareamento.py b/app/ponto/tests/test_o247_retratada_fora_do_pareamento.py
+--- a/app/ponto/tests/test_o247_retratada_fora_do_pareamento.py
++++ b/app/ponto/tests/test_o247_retratada_fora_do_pareamento.py
+@@ -10,5 +10,5 @@
+-Os tres sitios e o que cada um decidia com uma batida que a apuracao nao ve:
++Os tres sitios e o efeito de uma batida que a apuracao nao ve:
+   1. `ponto/utils_turno_orfao.py::detectar_bloqueio_turno_orfao` -- o gate de turno orfao >=14h, lido
+      por `chamados/detector_anomalias.py:31` (motivo `orfao_14h`);
+-  2. `ponto/management/commands/reconciliar_fantasmas.py::_completude` -- quem decide se um chamado de
+-     turno aberto e FANTASMA (e com `--apply` morre) ou LEGITIMO (e fica);
++  2. `ponto/management/commands/reconciliar_fantasmas.py::_completude` -- diagnostico dos marcos e da
++     completude do turno, exibido na reconciliacao cuja decisao cabe ao nucleo e a premissa;
+@@ -66,3 +66,3 @@
+-        cls.ec = EscalaColaborador.objects.create(
++        EscalaColaborador.objects.create(
+             colaborador=cls.colab, posto=cls.posto, tipo_escala=cls.te, ativa=True,
+             data_inicio=datetime.date(2026, 1, 1))
+@@ -117,6 +117,6 @@
+     def test_RED_sitio2_S_retratada_nao_COMPLETA_o_turno(self):
+-        """`_completude` decide fantasma x legitimo. Com a unica S retratada, o turno esta ABERTO.
++        """`_completude` diagnostica turno ABERTO com a unica S final retratada.
+ 
+-        O custo de errar aqui nao e um relatorio: `reconciliar_fantasmas --apply` FECHA o chamado que
+-        ele chama de fantasma. Um turno fechado por batida retratada mata um chamado legitimo.
++        O comando usa o diagnostico no detalhe da reconciliacao, inclusive na ocorrencia e na trilha
++        com `--apply`. A decisao sobre o chamado cabe ao nucleo e a premissa do catalogo.
+         """
+@@ -133,4 +133,5 @@
+         self.assertFalse(completo,
+-                         'o turno foi dado por COMPLETO pela S RETRATADA (marcos=%s motivo=%s): com '
+-                         '--apply o chamado legitimo morreria como fantasma' % (marcos, motivo))
++                         'o diagnostico deu o turno por COMPLETO pela S RETRATADA '
++                         '(marcos=%s motivo=%s)' % (marcos, motivo))
+         self.assertEqual(n, 0, 'a S retratada entrou na contagem de saidas do turno: %s' % marcos)
++        self.assertEqual((marcos, esp, motivo), ('E09:00', 1, 'incompleto 0<1'))
+diff --git a/app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py b/app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py
+--- a/app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py
++++ b/app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py
+@@ -12,4 +12,5 @@
+ from chamados.models import ChamadoColaborador
+ from colaboradores.models import Colaborador, Empresa, Posto, Praca
++from escala.alimentacao import vinculos_dos_dias
+ from escala.models import CelulaDia, EscalaColaborador, TipoEscala
+ from ponto.management.commands.reconciliar_fantasmas import _completude
+@@ -84,4 +85,17 @@
+         self.assertEqual(_completude(self.colab.pk, self.dia),
+                          (True, 'E07:00 S16:00', 1, 1, 'ok'))
+ 
++    def test_RED_proxima_abertura_em_dia_sem_dono_encerra_janela(self):
++        # A vigencia termina no domingo. E13:00 de segunda abre outra
++        # janela mesmo sem dono; S22:00 pertence a esse outro turno.
++        sem_dono = self.troca + datetime.timedelta(days=1)
++        EscalaColaborador.objects.filter(colaborador=self.colab, data_inicio=self.troca).update(
++            ativa=False, data_fim=self.troca)
++        self._par(self.dia, 7, 16)
++        self._par(sem_dono, 13, 22)
++        chave = (self.colab.pk, sem_dono)
++        self.assertIsNone(vinculos_dos_dias([chave])[chave])
++        self.assertEqual(_completude(self.colab.pk, self.dia),
++                         (True, 'E07:00 S16:00', 1, 1, 'ok'))
++
+     def test_RED_dia_sem_dono_com_vinculo_ativo_hoje(self):
+```
 
 ## 20/12 00:58 · sessao 55fd25c84d25 · - · - · origem=Ronald (tmux)
 
@@ -1757,121 +1910,4 @@ diff --git a/app/chamados/services/fabrica_da_celula.py b/app/chamados/services/
 
 Nenhuma suíte executada. Construção e testes entregues na cópia autorizada. [nao verificado]
 
-## 19/12 23:44 · sessao 70a4a09169ac · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver o aval ao chat para corrigir a precedencia, a garantia de espera e o contrato | onde: app/docs/CORTES.md:830-831, app/docs/PISTA.md:174-179, x_2
-
-## DIVERGÊNCIA
-
-**1. A jm1 já estava rodando na hora da medição do aval.** A inteira foi lançada às 20:48, recebeu o job `1219225033_52625835` às 22:50 e começou a rodar às 23:04:10. Às 23:27, portanto, já estava em execução. Sua espera na fila da pista foi de aproximadamente 13 min e 37 s. A espera anterior ao pedido e a alegação de que estava atrás de mutantes de obras recém-iniciadas permanecem [nao verificado]. (x_1, x_2: inteira_jm1 e pista 2)
-
-**2. As três classes contrariam a PRECEDÊNCIA vigente.** A cadeia SELOS-LENTOS-CENSO-300, B3-SOLTA-INSTAVEL, ESMERIL-DA-FABRICA e PISTA-PESO tem direito à primeira vaga andável, antes de qualquer outra obra. O objetivo permitiria que uma inteira de outra obra, um job mais antigo da classe 2 ou um job promovido da classe 3 passasse na frente dessa cadeia. Também permitiria que REGISTRO-LIMPO e LIMPEZA disputassem vagas que lhes estão reservadas somente quando ociosas. É necessário preservar essas condições na seleção. `app/docs/CORTES.md:830-831`, `app/docs/BACKLOG.md:2024`, x_2.
-
-**3. A promoção após duas horas não garante que toda obra tenha vez.** Uma sucessão contínua de jobs da classe 1 pode impedir indefinidamente a execução das classes 2 e 3, inclusive dos jobs promovidos. A finalidade declarada de impedir espera indefinida não é garantida pela regra proposta. A ocorrência concreta desse cenário em produção permanece [nao verificado]. (x_1, OBJETIVO)
-
-**4. O contrato omite o resultado esperado da medição.** A regra exige contador e esperado. O aval nomeia dois indicadores e suas janelas, mas deixa indefinido o resultado que caracteriza o efeito pretendido. Também falta explicitar como o desligamento alcança o servidor remoto, caso a implementação escolhida resida nele. `app/docs/PISTA.md:174-179`, `app/docs/BACKLOG.md:2919`, x_1, CONTRATO.
-
-## NOTA
-
-### 1. Fatos e precedentes
-
-| Afirmação | Conferência |
-|---|---|
-| Pista 21, pista3 10, VM 29 às 23:27 | [nao verificado] naquele horário. Às 23:40, x_2 mostra respectivamente **14, 21 e 24 esperando**. A mudança de horário não constitui divergência. |
-| Pista3 estimava mais de cinco horas às 23:09 | Confere com o RELATO reproduzido em x_2. |
-| Último pouso às 21:06 | Confere com o último pouso apresentado em x_2, `pouso_j2`, rc 0. A ausência de qualquer pouso posterior fora do recorte fornecido permanece [nao verificado]. | [nao verificado]
-| ESMERIL-ANDA | Confere. Construção e voltas seguem, preservada a ordem de pouso. `app/docs/CORTES.md:738`. |
-| TUDO-ANDA | Confere. Construção paralela em cópia própria e despacho pela ordem viva. `app/docs/PROMPTS.md:3677`. |
-| MOTOR-VIRA-FATIA-V4, item 5 | Confere. Alteração da raia com marcador no mesmo commit. O precedente foi uma substituição de obra. `app/docs/CORTES.md:847`. |
-| PISTA-PRIMEIRO-JA-V2 | Confere como precedente de prioridade por obra, especificamente ABONO e RAMO2-B, comp. 11. `app/docs/PROMPTS.md:3060`. |
-| PISTA.md:174 | Referência correta ao CONTRATO-DE-INSTRUMENTO. `app/docs/PISTA.md:174-179`. |
-| Omissão de ESMERIL-VOLTA-SOZINHA-V2 | Correta. A exclusividade alcança a bateria de host na VM. (x_5, item 1 do aval 1810). |
-
-### 2. Compatibilidade com leis e cortes
-
-- **Acrescentar as quatro obras é autorizado pelo próprio aval.** PRODUTO passa de cinco para nove obras. O teto vigente limita construtores simultâneos, atualmente duas vagas Codex, e o teto medido do instrumento é quatro. Não há teto de quantidade de obras inscritas demonstrado. As quatro aparecem no BACKLOG e possuem lançadores vivos. `bin/codex_vagas.conf:1`, `bin/codex_admissao.py:54`, `app/docs/PROMPTS.md:4021`, `app/docs/BACKLOG.md:1953,2326,2731,3331`, x_2.
-
-- **PECA-E-PISTA permanece aplicável.** Com pista cheia, inteira de pre-opus depende de recorte e verificador verdes. Obra nova da fila livre continua sujeita ao portão de lançamento. A prioridade pode ordenar jobs elegíveis respeitando essas exigências. `app/docs/PROMPTS.md:3906`, `app/docs/CORTES.md:870`, x_1, PROIBIDO.
-
-- **SEM-TRANSBORDO-V4 é compatível com seleção por classe no servidor.** Com pista viva, fila cheia ou ausência de medida não deve mandar o job elegível à VM. A fatia ainda estava em prova conforme os registros fornecidos. (x_4, PROXIMO 22:01; x_5, PROMPTS.md:4070).
-
-- A prioridade preserva a L-105, o pouso certificado e os mutantes obrigatórios se aplicada exclusivamente à seleção dos jobs elegíveis. `app/docs/LEIS.md:133`, `bin/suite.sh:790-796`, `app/docs/CORTES.md:747`.
-
-- O PROIBIDO da LEITURA-LONGA-V2 pertence àquele corte de leituras. O novo aval autoriza expressamente alterar a fila e acrescentar obras. A precedência reservada continua sendo a divergência 2. `app/docs/CORTES.md:868-871`, x_1.
-
-### 3. Onde deve morar a seleção
-
-**Servidor hoje.** Nos dois servidores, `pede` valida SHA, paralelismo e labels, cria o diretório do job e dispara `roda.sh` imediatamente em processo destacado. O comando `estado` enumera os diretórios e distingue fila, execução e término. A escolha efetiva de quem começa está em código não fornecido. A garantia de FIFO atual e o mecanismo de admissão efetivo permanecem [nao verificado]. (x_3, `pede` e `estado`)
-
-**Cliente hoje.** Escolhe pista3 ou pista 2 pela vaga imediata ou menor estimativa elegível. Publica a foto Git, pede o job e acompanha o id aceito no mesmo host. `bin/suite.sh:496-547,551-606,607-679,689-722`.
-
-| Alternativa | Consequência |
-|---|---|
-| Servidor | Pode escolher entre os jobs já enfileirados, recalcular a promoção e conservar os jobs em execução. Deve aplicar a prioridade sobre a elegibilidade por peso. Exige conhecer e versionar a implementação real de `roda.sh` e da admissão. (x_3, x_4; `app/docs/BACKLOG.md:2919`). |
-| Ordem dos pedidos do cliente | Pode ordenar pedidos futuros. Os jobs já aceitos aguardam no servidor, fora do controle dessa ordenação. Para controlar todos os pedidos pelo cliente seria necessária uma fila anterior ao `pede`, alterando o QUEM ESPERA do contrato e o ingresso previsto pela SEM-TRANSBORDO. `bin/suite.sh:665-679,689-722`, x_3, x_5. |
-
-**Conclusão:** a alternativa do servidor é a que permite cumprir a fila contratada, condicionada à correção da precedência e à fatia de versionamento do servidor prevista na PISTA-PESO. `app/docs/BACKLOG.md:2919`, x_1, x_3.
-
-### 4. Identificação de obra e tipo do job
-
-| Tipo | Informação disponível no cliente |
-|---|---|
-| Inteira pre-opus | `MOTIVO="pre-opus <OBRA>"` e seleção efetivamente inteira. `bin/suite.sh:255,313-341`. |
-| Inteira de pouso | Motivo, obra e guarda específica da inteira certificável. `bin/suite.sh:813-814`. |
-| Recorte | `--only` informa labels, sem obra obrigatória. `bin/suite.sh:191-208`. |
-| Volta | `--volta` informa commit-base. A volta inteira pode receber o motivo interno `volta-inteira <base>`, sem obra. `bin/suite.sh:257-285,331-336`. |
-| Mutante | Não existe argumento próprio de mutante na interface atual. `bin/suite.sh:198-214`. |
-
-O diretório da cópia pode ajudar a reconhecer a obra. Já existe reconhecedor com casamento pelo token mais longo e recusa de ambiguidades, usado no censo da fila 1. `bin/disjuntor.py:3325-3353`.
-
-**O servidor não recebe essas identidades:** recebe SHA, paralelismo e labels. Uma inteira e uma volta inteira podem chegar com os mesmos labels. `bin/suite.sh:665-669`, x_3, `pede`.
-
-Jobs antigos sem classificação comprovada entram na classe 3 pelo próprio contrato, sujeitos à promoção após duas horas. O instante considerado precisa ser o ingresso original na fila. (x_1, CONTRATO e OBJETIVO; x_3, criação do id).
-
-### 5. Fonte da classe
-
-A linha RAIAS é suficiente como fonte de pertencimento às raias ativas. Já existe leitor em `bin/rc_sem_colher.py:679-689` e validação de frescor contra o marcador e o HEAD em `bin/rc_sem_colher.py:828-873`. O juiz do marcador é `bin/hook_stop_fila1.py:247-270`.
-
-O cliente pode consultar essa autoridade e transmitir identidade e tipo. O servidor precisará da classificação vigente na seleção, inclusive após mudanças da ordem viva. Hoje, nenhuma dessas informações é transportada pelo pedido. `bin/suite.sh:665-669`, x_3.
-
-Dois casos precisam de definição explícita:
-
-- **PAREI.** O leitor de RAIAS inclui esse bloco. A leitura literal do aval poderia colocar ESMERIL-V2 e O243 na classe 2. Para respeitar a condição de estacionamento, a classe 2 inicial deve considerar INSTRUMENTO e PRODUTO. A prioridade superior de uma inteira pressupõe que ela seja elegível. `app/docs/BACKLOG.md:9`, `bin/rc_sem_colher.py:679-689`, `bin/hook_stop_fila1.py:1732-1753`.
-- **Cauda de fatia.** Uma fatia identificada canonicamente como PISTA-PESO pertence à PISTA-PESO. É preciso preservar as identidades qualificadas que constituem obras distintas, como `O9 (C)`. Identificação ausente ou ambígua cai na classe 3. `bin/disjuntor.py:753-774,3325-3366`, x_1, CONTRATO.
-
-### 6. Estimativa e medição
-
-A estimativa atual é:
-
-`(restante dos jobs rodando + quantidade na fila × D) / 2`
-
-D é a maior duração válida entre até cinco recibos recentes. O limite de 1.800 s pode ser reduzido por `--espera`. `bin/suite.sh:496-547,589-593`.
-
-Com prioridade, essa conta pode superestimar a espera da classe 1 e subestimar a da classe 3. Já é uma aproximação baseada em duas vagas, incompatível como previsão individual garantida sob admissão por peso e reordenação. A SEM-TRANSBORDO deve preservar a espera na pista quando houver pista viva. `bin/suite.sh:514-547`, `app/docs/BACKLOG.md:2919`, x_5.
-
-A espera efetiva continua mensurável pela diferença entre ingresso e início. Para a **espera por classe**, faltam:
-
-- Classe original, classe efetiva na partida e promoção.
-- Instante de ingresso e de início por job.
-- Tratamento dos jobs ainda esperando ao final da janela.
-
-O servidor já possui id com horário e arquivo `inicio`, mas o `estado` apresenta somente os últimos oito terminados e não publica classe. Acrescentar campos diretamente às linhas atuais também quebraria o parser estrito do cliente. (x_3, `pede` e `estado`; `bin/suite.sh:507-513`).
-
-### 7. Contrato e PRONTO
-
-Os cinco campos nominais estão presentes. A gravação do contrato em cinco linhas no RELATO e a coleta completa das duas horas anteriores não estão demonstradas. (x_1, CONTRATO; x_2 [nao verificado]).
-
-O PRONTO é tecnicamente alcançável com a seleção no servidor, preservando os portões e a admissão por peso, após:
-
-1. Resolver a precedência e a garantia de espera.
-2. Incorporar ao repositório o servidor e seu mecanismo efetivo de seleção.
-3. Transportar e registrar os metadados, mantendo compatibilidade com lançadores existentes.
-4. Medir a base e o efeito real com a mesma definição de classe.
-
-`app/docs/CORTES.md:830-831`, `app/docs/BACKLOG.md:2919`, `bin/suite.sh:665-679`, `.claude/skills/raias-e-pouso/SKILL.md:68-72`.
-
-A conferência x_6 trata do aval anterior de reencaminhamento da VM, rejeitado e ainda não aplicado segundo x_5. Ela confirma a limitação da rota atual, mas seus números pertencem a outro retrato. [nao verificado]
-
-A identidade Git da cópia permanece [nao verificado], pois ela foi fornecida sem metadados do repositório. Conferência realizada somente em leitura.
-
-_5331 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5332 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
