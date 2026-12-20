@@ -1,7 +1,133 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 15:46** · publicado em **20/12/2026 15:46** (UTC-3)
+> Ultima resposta processada: **20/12/2026 15:50** · publicado em **20/12/2026 15:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 15:50 · sessao b0d895ac6833 · MAPA-TRAVAS · leitura · origem=Code
+
+RESUMO: achado | proximo: consolidar as ordens invertidas das seis partes e conferir os pontos de aquisição de trava | onde: app/escala/folgas.py:174, app/escala/views_plano_folgas.py:121-124
+
+# MAPA-TRAVAS — LEITURA — ESCALA
+
+## 1. Resultado principal
+
+Existem sequências incompatíveis entre escritores da escala.
+
+- **Vínculo → Empresa → Colaborador**, na geração de foto de folgas que alcança cobranças vivas. `app/escala/folgas.py:174`, `app/ponto/portas/celula.py:267-279`.
+- **Empresa → Colaborador → Vínculo**, na confirmação do plano de folgas. `app/escala/views_plano_folgas.py:119-124`.
+- **Vínculo → CelulaDia → Colaborador**, na recusa de escala, considerando a transição posterior do chamado. `app/colaboradores/services/vinculo.py:1053-1073`, `app/chamados/services/acoes_chamado.py:149-155`.
+- **Colaborador → CelulaDia**, na edição humana do dia. `app/ponto/portas/celula.py:726-737`.
+
+A ocorrência efetiva desses ciclos em produção é [nao verificado].
+
+### Convenções da tabela
+
+| Sigla | Entidade |
+|---|---|
+| E | Empresa |
+| C | Colaborador |
+| V | EscalaColaborador, o vínculo de escala |
+| D | CelulaDia |
+| M | FechamentoMensal |
+| P | Pauta |
+| CP | ContadorPauta |
+| U | `SELECT FOR UPDATE` |
+| N | `SELECT FOR NO KEY UPDATE` |
+
+A trava de Empresa é N em `app/folha/export.py:612`. A trava de Colaborador é N em `app/chamados/models.py:3304`. A mesma porta de chamados prossegue por Disputa, Chamado e Pergunta, conforme os argumentos, em `app/chamados/models.py:3315,3331,3338`.
+
+As FKs indicadas na tabela correspondem às relações declaradas no modelo. Sua aquisição efetiva, inclusive eventual adiamento da verificação, está [nao verificado]. A modalidade N de Colaborador merece distinção na consolidação dos ciclos envolvendo FK.
+
+Os caminhos abaixo são relativos a `app/`.
+
+## 2. Tabela dos escritores
+
+### 2.1. Aceite, recusa e escala automática
+
+| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro? | Efeitos | Guarda | Origem |
+|---|---|---|---|---|---|---|
+| Confirmar escala | Followup INSERT/FK Chamado → C N → Disputa U → Chamado U. CP → advisory de âncora → P, condicionalmente. `chamados/services/acoes_chamado.py:142-155`, `chamados/services/nota.py:88-103`, `chamados/models.py:315-337,3304-3331`, `chamados/services/fecho_runtime.py:131-141` | `acoes_chamado.py:142` | Não. Estado e contexto anteriores à trava `:132-139` | Push após bloco `:160` | Categoria, estado, dono `:132-137` | Pessoa `chamados/views.py:498` |
+| Recusar escala | V U por PK → D U → DELETE/UPDATE V → D U no suplemento → Followup → C N → Disputa → Chamado → eventual CP/advisory/P. `colaboradores/services/vinculo.py:1053-1073`, `ponto/services/cadastro_futuro.py:31-33,52-66`, `chamados/services/acoes_chamado.py:149-155` | `acoes_chamado.py:142`, `vinculo.py:1053` | Parcial. Confere células humanas, restaura snapshot anterior sem revalidar sua aplicabilidade `vinculo.py:1043-1068` | Mensal agendado `ponto/portas/celula.py:1400-1411`, `ponto/services/fechamento.py:2279-2284`. Push `acoes_chamado.py:160` | Vigência do snapshot e proteção da célula humana `vinculo.py:1043-1064` | Pessoa `chamados/views.py:498` |
+| `aplicar_no_vinculo` | Tipo/blocos INSERT → V UPDATE → D U → novo V INSERT, FKs C/Posto → D INSERT/UPDATE → histórico. `escala/services/escala_auto_executor.py:102-113`, `colaboradores/services/vinculo.py:669,690-692,1146-1154`, `ponto/services/cadastro_futuro.py:31-33`, `ponto/portas/celula.py:345,356` | `escala_auto_executor.py:101` | Parcial. Copia dados de V previamente carregado `vinculo.py:1149-1154` | Mensal/rejunção/falta espúria por callback `celula.py:567-626,1400-1411` | Aval, classe automática, início futuro `escala_auto_executor.py:96-100` | Serviço |
+| `ajustar_escalas_auto --apply` | Sequência de `aplicar_no_vinculo`, acima | Executor `:101` | Não quanto à proposta selecionada previamente `escala/management/commands/ajustar_escalas_auto.py:44-59,93-95` | Conforme executor | Aval exigido `escala_auto_executor.py:96-100` | Comando humano `ajustar_escalas_auto.py:9,93-95` |
+| `desfazer` da escala automática | Ramo 1, V U → D U → DELETE V novo → UPDATE V antigo. Ramo 2, V UPDATE → D U → INSERT V. Depois regeneração e histórico. `colaboradores/services/vinculo.py:1163-1190`, `escala/services/escala_auto_executor.py:145-151` | `escala_auto_executor.py:144`, `vinculo.py:1168` | Parcial. Relê V antigo no primeiro ramo `vinculo.py:1178`. Par selecionado antes `escala_auto_executor.py:137-143` | Conforme regeneração, `celula.py:567-626` | Marca, prazo, par de vínculos, célula humana `escala_auto_executor.py:128-143`, `vinculo.py:1171-1172` | Serviço |
+| `ajustar_escalas_auto --desfazer` | Sequência de `desfazer`, acima | Executor `:144` | Parcial | Conforme executor | Histórico selecionado pelo comando `ajustar_escalas_auto.py:33-42` | Comando humano |
+| Aceitar/recusar agenda | AgendaDia UPDATE → Followup/FK Chamado → C N → Disputa → Chamado → eventual CP/advisory/P. `escala/services/agenda.py:39-45`, `chamados/services/acoes_chamado.py:103-110`, `chamados/services/fecho_runtime.py:131-141` | `acoes_chamado.py:103` | Parcial. UPDATE confere proposta. Chamado lido antes `:89-98` | Push posterior `:115-118` | Categoria, estado, dono, proposta `:89-106` | Pessoa `chamados/views.py:495-496` |
+| `adicionar_bloco` | AgendaDia INSERT/FK C, se novo → AgendaBloco INSERT `escala/services/agenda.py:17-21`, `escala/models.py:1584` | [nao verificado] | Não `agenda.py:14-22` | [nao verificado] | [nao verificado] | Pessoa `colaboradores/views.py:2463-2464` |
+| `remover_bloco` | AgendaBloco DELETE `escala/services/agenda.py:27` | [nao verificado] | Não `:25-27` | [nao verificado] | Rascunho, remetido ao chamador `:26` | Pessoa `colaboradores/views.py:2494-2495` |
+| `propor_agenda` | AgendaDia UPDATE/FK Chamado `escala/services/agenda.py:33-36` | [nao verificado] | Não `:30-36` | [nao verificado] | [nao verificado] | Pessoa `colaboradores/views.py:2541-2542` |
+
+**Detalhe importante da recusa e do desfazer.** O `select_for_update()` de CelulaDia em `colaboradores/services/vinculo.py:1061-1062,1170` não especifica `order_by` nem `of`. A ordenação do modelo é por colaborador e data (`escala/models.py:1995`). O risco de JOIN que adquire também a trava do Colaborador está descrito no próprio código de `ponto/services/cadastro_futuro.py:11-17`. SQL efetivamente produzido [nao verificado].
+
+### 2.2. Folgas e plano de folgas
+
+| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro? | Efeitos | Guarda | Origem |
+|---|---|---|---|---|---|---|
+| `plano_folgas_toggle` | E N → C N → V N → FolgaDia INSERT/UPDATE/DELETE → D UPDATE/U → eventual M/P/CP. `escala/views_plano_folgas.py:119-124`, `escala/folgas.py:374-383,842-866`, `ponto/portas/celula.py:737` | `views_plano_folgas.py:134` | Parcial. Relê V, recalcula diferença. E/C escolhidos antes `:119-124,146-165` | Julgamento/outbox no ato, mensal e pauta no ato, callbacks da célula `celula.py:376-418,614-626` | HMAC, confirmação, vigência, precedência `views_plano_folgas.py:157-165`, `folgas.py:373` | Pessoa |
+| `plano_folgas_aplicar` | E N de todo lote → C N → V N → fotos → D → M/P/CP condicionais. `views_plano_folgas.py:119-124,213-245`, `folgas.py:454-473,842-866` | `views_plano_folgas.py:181` | Parcial `:213-230` | Conclusão do lote no ato `:245-252` | HMAC, vigência, precedência `:217-230`, `folgas.py:373` | Pessoa |
+| `gerar_foto_folgas` | V U → FolgaDia DELETE/INSERT → E N/C N se cobrança passada ou atual → D UPDATE/INSERT. Futuro, V → D U. `folgas.py:174,209-213,230-234`, `celula.py:267-279,344-357`, `cadastro_futuro.py:31-33,52-66` | `folgas.py:173` | Parcial. Relê V, acessa calendário depois `:174-176` | Julgamento/outbox no ato, callbacks `celula.py:374-418,614-626` | Vigência, lavra, origem gerada `celula.py:179-191,250-253,308-357` | Serviço |
+| `relavrar_celulas_da_foto` | E N → C N condicionais → D UPDATE/INSERT. Futuro começa por D U. `folgas.py:303-312`, `celula.py:267-279,344-357`, `cadastro_futuro.py:31-33` | Delegado | Parcial. Usa V recebido `folgas.py:303-312`. Juíza futura relida `cadastro_futuro.py:59-62` | Julgamento/outbox/callbacks `celula.py:374-418,614-626` | Vigência/lavra/origem | Serviço |
+| `lancar_folga` | FolgaDia `get_or_create`, FK V → relavra anterior. `folgas.py:353-360`, `models.py:1743` | `folgas.py:353` | Não autonomamente `:350-353` | Relavra dos dias `:358-360` | Precedência e calendário `:350-354` | Serviço |
+| `alterar_folga` | FolgaDia INSERT/UPDATE/DELETE → relavra ou C N → D U pela edição. `folgas.py:374-401,427-441`, `celula.py:728,737` | `folgas.py:427` | Não autonomamente | Relavra imediata ou adiada `:428-441` | Precedência `:373` | Serviço |
+| `aplicar_folgas_em_lote` | Fotos FolgaDia primeiro → relavras/edições. `folgas.py:454-473` | `:454` | Não autonomamente | Relavra ao final `:471-473` | Guardas de lançar/alterar | Serviço |
+| `reparentar_folga` | FolgaDia UPDATE/FK V → E N/C N condicionais → D. `folgas.py:562-575`, `celula.py:267-279,344-357` | `folgas.py:562` | Não. Decide novo V e ocupação antes `:535-549` | Auditoria e relavra inline `:566-575` | Folga manual, cobertura, ocupação `:535-549` | Serviço |
+| `reparentar_folgas_do_colaborador` | Sequência anterior, por folga `folgas.py:584-590` | Por folga | Não autonomamente | Conforme serviço anterior | Conforme serviço anterior | Serviço |
+| `sincronizar_foto_futura_do_calendario` | V U → D U → FolgaDia DELETE/INSERT → D reentrante/UPDATE. `folgas.py:668-689`, `cadastro_futuro.py:31-33`, `celula.py:356-357` | `folgas.py:667` | Não quanto ao V. Descarta instância travada `:668-675` | Regeneração com `recalculo=False`, callbacks `folgas.py:689-691`, `celula.py:614-626` | Futuro gerado, vigência, preservação da foto manual `folgas.py:671-688,201-213` | Serviço |
+| `salvar_calendario_de_folga` | Calendário UPDATE/INSERT → tamanhos DELETE/UPDATE/INSERT → V U → D U → FolgaDia → D. `folgas.py:632-650,668-689` | `folgas.py:627` | Parcial. Seleciona V após salvar calendário, sync usa V antigo `:649-675` | Suplemento futuro, callbacks | Nome único `:626` e guardas da célula | Serviço |
+| `criar_calendario_de_folga` | Calendário e tamanhos INSERT `folgas.py:703-707` | `:701` | Nome consultado antes `:700` | Sem efeito externo no corpo `:701-711` | Nome repetido `:700` | Serviço |
+| `concluir_folgas_corrigidas` | M → P → CP, condições abaixo. `folgas.py:842-866` | Atomic do Plano `views_plano_folgas.py:134,181` | Parcial. D atual e competência `folgas.py:812,836-842` | Inline `:842-866` | Guardas do mensal `ponto/services/fechamento.py:1105-1137` | Serviço |
+| `editar_folga_calendario` | Sequência de `salvar_calendario_de_folga` `escala/views.py:591-592` | Delegado | Calendário anterior à escrita `:554` | Conforme serviço | Nome repetido `:593` | Pessoa |
+| `aplicar_folga_calendario` | V UPDATE → sync V U/D U/foto → geração de foto de dois meses → eventual E/C/D. `colaboradores/services/vinculo.py:488-493`, `escala/views.py:642-654` | `views.py:642`, `vinculo.py:488` | Parcial. V ativos anteriores `views.py:627`, gerador relê V | Trilha inline `vinculo.py:495-499` | Ativa e guardas de regeneração | Pessoa |
+| `wizard_calendario_criar` | INSERT calendário/tamanhos pela porta de criação. `escala/views_wizard.py:171,192`, `folgas.py:701-707` | Delegado | Nome antes da escrita | Conforme serviço | Dados e nome `views_wizard.py:151-194` | Pessoa |
+| `lavrar_foto_folgas --apply` | Por V/mês, V U → foto → eventual E/C/D. Snapshot de métricas posterior. `escala/management/commands/lavrar_foto_folgas.py:164-183`, `folgas.py:173-230` | Por foto `folgas.py:173` | Parcial. Reconfere falta/sobra antes do lock `lavrar_foto_folgas.py:164-170` | Conforme geração | Falta existente e ausência de sobra, antes da trava `:168-169` | Cron 05:47 `config/crons.py:466` |
+| `reparentar_folgas --apply` | Sequência de reparentar por folga `escala/management/commands/reparentar_folgas.py:28-34` | Delegado | Não | Conforme serviço | Conforme serviço | Comando sob demanda `config/crons.py:1553` |
+
+#### Fechamento e Pauta alcançados pelo Plano
+
+O Plano chega ao fechamento com E/C já tomadas. O fechamento confere a entrega e o dono em `ponto/services/fechamento.py:1105-1137`, utiliza `select_for_update().get_or_create()` no ramo de `:1192`, `get_or_create` em `:1199` e salva o mensal em `:1385`.
+
+Na conclusão, Pauta INSERT precede CP UPDATE em `pautas/services.py:203-211,390-395`. As pautas filhas podem ser inseridas depois que o mesmo ato já adquiriu CP, em `escala/folgas.py:859-866`. A FK pai está em `pautas/models.py:101`.
+
+### 2.3. Cadastro de tipos, desvinculação e propostas
+
+| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro? | Efeitos | Guarda | Origem |
+|---|---|---|---|---|---|---|
+| `escala_remove_colab` | V UPDATE → signal → eventual E N/C N/D UPDATE e D U futura. `colaboradores/services/vinculo.py:873`, `escala/signals.py:71-83`, `celula.py:267-279`, `cadastro_futuro.py:31-33` | `vinculo.py:870` | Não `escala/views.py:497-504`, `vinculo.py:863` | Trilha inline `vinculo.py:874-880`, efeitos da regeneração | Vigência e lavra | Pessoa `views.py:491-515` |
+| `realocar_vinculo_para_destino` | V UPDATE → D U futura → V UPDATE de posteriores → V UPDATE/INSERT com FKs C/Posto/Tipo → eventual E/C/D histórica → D futura. `vinculo.py:669,683-690,827,313-327,349-366` | `vinculo.py:198,226` | Parcial. Relê V fechado, porém juiz/veredito anteriores `vinculo.py:90-177,210-215,686` | Trilha `:375-411`, efeitos da regeneração | Piso, posto, desligado, fase, vigência, lavra | Pessoa `escala/regua_defesa.py:283-318` |
+| `realocar_para_destino` | Sequência anterior → nota no chamado `regua_defesa.py:321-332` | Delegado | Parcial. Contexto antigo do chamado `:323-324` | Nota posterior `:327-331` | Conforme realocação | Pessoa |
+| `realocar_regua_da_lista` | Sequência de realocação `escala/views.py:698-708` | Delegado | Parcial | Delegado | Gestor/POST `:683-687` | Pessoa |
+| `aplicar_proposta_da_lista` | Sequência de realocação `escala/views.py:725-744` | Delegado | Parcial. Proposta e V selecionados antes `:725-735` | Delegado | Predicado, gestor, empresa visível `:725-735` | Pessoa |
+| `salvar_tipo` | TipoEscala UPDATE/INSERT → frota ativa por C/PK → eventual E/C/D histórica → M invalidação → D U futura por V. `escala/services/cadastro_tipo.py:309,325-355,362-373`, `ponto/portas/celula.py:125-131,267-279`, `cadastro_futuro.py:31-33` | `cadastro_tipo.py:142` | Parcial. V selecionados antes `:344-345,370`. Dono futuro relido | Regeneração síncrona, outbox/callbacks | Vigência, lavra `celula.py:177-190,333-340` | Serviço |
+| `wizard_salvar` | Sequência de `salvar_tipo` `escala/views_wizard.py:98-112` | Delegado | Parcial. Tipo lido antes `:102-107` | Conforme serviço | Conforme serviço | Pessoa |
+| `salvar_tipo_no_admin` | TipoEscala save → D U futura → D UPDATE. `cadastro_tipo.py:376-384`, `cadastro_futuro.py:31-33`, `celula.py:356` | `cadastro_tipo.py:378` | Parcial. Relê dono futuro, usa objeto recebido | Callbacks da regeneração | Guardas da célula | Serviço |
+| `TipoEscalaAdmin.save_model` | Sequência anterior `escala/admin.py:24-28` | Delegado | Parcial | Delegado | Conforme serviço | Pessoa |
+| `copiar_tipo` | TipoEscala INSERT `cadastro_tipo.py:391-414` | [nao verificado] | Não | [nao verificado] | [nao verificado] | Serviço |
+| `copiar_tipo_escala` | Sequência anterior `escala/views.py:376-387` | Delegado | Não `:379-383` | [nao verificado] | [nao verificado] | Pessoa |
+| `excluir_tipo` | TipoEscala DELETE `cadastro_tipo.py:415-417` | [nao verificado] | Não | [nao verificado] | FK de V, referida em `views.py:403-407` | Serviço |
+| `excluir_tipo_escala` | Sequência anterior `escala/views.py:391-416` | Delegado | Não. Uso/filhos lidos antes `:396-412` | [nao verificado] | Editabilidade, uso e históricos `:396-412` | Pessoa |
+| `reclassificar_base` | TipoEscala UPDATE `cadastro_tipo.py:136` | [nao verificado] | Não `:132-136` | Logger `:137-138` | Escolha e motivo `:128-131` | Serviço |
+| `derivar_tipo` | TipoEscala INSERT → TipoEscalaBloco INSERT `cadastro_tipo.py:440,448` | Atomic do executor quando chamado por ele `escala_auto_executor.py:101-102` | Original consultado sem trava `cadastro_tipo.py:429` | [nao verificado] | [nao verificado] | Serviço |
+| `corrigir_vinculo_vigencia --aplicar` | Passos separados de reabertura, fechamento e absorção. V UPDATE → D U futura nos ramos lidos. `escala/management/commands/corrigir_vinculo_vigencia.py:86-126`, `vinculo.py:669,758,778-780,827` | Atos delegados `vinculo.py:668,757,826` | Não quanto à seleção inicial `corrigir_vinculo_vigencia.py:51-72` | Trilha dentro das portas de vigência | Motivo, usuário, vigência | Comando humano `config/crons.py:1098-1106` |
+| `propositor.recusar` | DecisaoProposta INSERT com C e `vinculo_id` `escala/services/propositor.py:717-720`. Aquisição FK [nao verificado] | [nao verificado] | Não | Registro da decisão `:717-720` | Motivo obrigatório `:714-716` | Serviço |
+| `propositor.aplicar` | Corrigir V ou criar trecho retroativo → regenerar D histórica → reconciliar → D futura → DecisaoProposta INSERT. `propositor.py:766-777`, `colaboradores/management/commands/corrigir_escala_retroativa.py:196-253` | Regeneração e operações delegadas. Atomic abrangendo o ato completo [nao verificado] | Não quanto à proposta fornecida `propositor.py:756-777` | Trilha da decisão posterior `:777-788` | Grade por dia recusada `:751-754`, competência na correção | Serviço |
+| `propostas_de_escala --recusar` | `propositor.recusar`, acima `escala/management/commands/propostas_de_escala.py:63-67` | Delegado | Proposta consultada antes `:29-55` | Registro da decisão | V explícito, usuário, motivo | Comando humano |
+| `propostas_de_escala --aplicar` | `propositor.aplicar`, acima `propostas_de_escala.py:68-72` | Delegado | Proposta consultada antes `:29-55` | Conforme aplicação | V explícito e usuário | Comando humano |
+
+O `EscalaColaboradorAdmin` utiliza `SoLeitura`, em `escala/admin.py:31-42`.
+
+### 2.4. Régua, crons e Pauta
+
+| Porta | Entidades travadas na ordem real | Atomic | Relê cadastro? | Efeitos | Guarda | Origem |
+|---|---|---|---|---|---|---|
+| `corroborar_regua` | V UPDATE → nota opcional depois. `escala/regua_defesa.py:660-672`, `colaboradores/services/vinculo.py:1108` | `vinculo.py:1106` | Não. Decisão anterior `regua_defesa.py:655-664`, SELECT da trilha antes do UPDATE `vinculo.py:1107` | Trilha no ato `:1113-1117`, nota posterior | Confirmação prévia `regua_defesa.py:655-656` | Serviço |
+| `corroborar_regua_da_lista` | Sequência anterior `escala/views.py:675-695` | Delegado | Não | Conforme serviço | Gestor/POST `:683-687` | Pessoa |
+| `avaliar_e_gravar_regua` | V UPDATE, até duas chamadas de `gravar_regua`. `regua_defesa.py:739-742,763-768`, `vinculo.py:1108` | Um por escrita `vinculo.py:1106` | Não. Diagnóstico e cálculo anteriores `regua_defesa.py:733-765` | Trilha dentro `vinculo.py:1113-1117` | Histerese/diagnóstico | Serviço |
+| `termometro_regua --avaliar --lavrar` | V UPDATE por vínculo → snapshot de métricas. `escala/management/commands/termometro_regua.py:35-43,94-96`, `vinculo.py:1108`, `escala/services/regua_na_lista.py:50` | Por escrita V | Não quanto ao escore calculado | Trilha e lavra da lista | Histerese/diagnóstico | Cron 06:00 `config/crons.py:469` |
+| `desfazer_corroboracao` | V UPDATE; depois, rejulgamento em ato separado. `regua_defesa.py:717-724`, `vinculo.py:1106-1108` | Escrita `vinculo.py:1106` | Não `regua_defesa.py:706-717` | Trilha e rejulgamento posterior | Motivo e confirmação anterior | Serviço |
+| `rejulgar_furos_do_vinculo` | E N → C N → releitura D → lavra/emissão do cartório. `regua_defesa.py:675-691`, `ponto/services/cartorio.py:1073-1106`. Sequência transitiva completa [nao verificado] | `cartorio.py:1073,1091` | Parcial. Relê as células selecionadas sob C | Rejulgamento inline | Trava de entrega e C | Serviço |
+| `desfazer_corroboracao_regua --apply` | Sequência de desfazer e rejulgar `escala/management/c
+
+[truncado em 20000 de 42539 caracteres]
 
 ## 20/12 15:46 · sessao e4f7fc86066a · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
 
@@ -1462,20 +1588,4 @@ A cura pertence à O50, fazendo a autoridade existente receber o fato posterior 
 
 A quantidade em produção não altera a necessidade de curar essas regressões. O DIFF por competência exigido pelo aval possui finalidade distinta, conforme a L-114. `app/docs/LEIS.md:159`.
 
-## 20/12 15:24 · sessao fd3736c2862a · - · - · origem=Ronald (tmux)
-
-- **OD4/empresa:** falta selo. A linha existente é necessária para o juiz da tranca usar o corte relido. O mutante ultrapassa a guarda do Resolver. O escritor de batidas possui defesa adicional contra fechamento aprovado/exportado, mas a porta de ausência expressamente retirou a recusa pela tranca. RED deve usar ausência válida, célula existente e competência trancada, com alteração do corte entre dois dias do POST. `app/ponto/services/veredito_celula.py:372–386,506–528`; `app/ponto/janelas.py:86–104`; `app/ponto/services/ausencia.py:457–486`.
-
-- **OD4/situação:** falta selo. A linha existente impede que a grade use situação ativa antiga após desligamento efetivado. O vínculo futuro preservado continua candidato. Asimulação pode alcançar materialização manual na competência aberta, sem pergunta anterior, tornando inaplicável a defesa posterior de nascimento. `app/escala/utils.py:1442–1444`; `app/escala/models.py:1241–1246,1283–1287`; `app/ponto/services/veredito_celula.py:403–407,446–528`. Ambos OD4 pertencem à classe de fotografia decisória desatualizada já encontrada em x3 §1.1/D1.
-
-- **Universo DP:** a.B3 e c.F3 são uma classe. O gerador inclui desligados isentos e de empresas inativas, mas a medição os exclui antes de alcançar a exceção pós-demissão. O aval literal item 4 exige cobertura. Curar nesta obra, preservando os filtros ordinários da O143. RED do comando real, C14 e pauta com prazo, inclusive em competência entregue. `app/ponto/portas/celula.py:209–234,1693–1707`; `app/escala/services/previsto_cego.py:139–187`; `app/escala/management/commands/lavrar_previsto_cego.py:49–85`; `app/docs/BACKLOG.md:3359`.
-
-- **Wizard:** c.B3 e d.B1 são a mesma regressão. O produtor entrega a razão verdadeira, o POST converte todos os adiamentos em lavra. Curar na apresentação, preservando os textos produzidos. RED pelo POST real, com adiamento em competência aberta e caso misto com lavra. `app/ponto/portas/celula.py:635–642`; `app/escala/services/cadastro_tipo.py:324–326`; `app/escala/views_wizard.py:98–126`.
-
-- **Filas que merecem atenção:** a.F4 comprova que a proteção do nascimento não preserva necessariamente o previsto zero de uma célula nova diante da edição humana posterior. O passivo depende de autorização própria. A.F2 revela divergência de autoridade entre a classificação pela meia-noite civil e o fato atribuído ao dia do turno. O efeito concreto sobre o veredito da O66 permanece [nao verificado]. A.F1/c.F5/d.F2 podem ficar em lista, condicionados ao cumprimento integral da rota DP. `app/ponto/portas/celula.py:897–934`; `app/escala/services/leitor_celula.py:38–59`; `app/docs/BACKLOG.md:1513,1548`.
-
-A cópia apresenta O50 na linha 1513 do BACKLOG, com redação de 17/12. O anexo x5 apresenta atualização de estado e linha 1514. A revisão exata da main e a incidência dos contraexemplos em produção permanecem [nao verificado].
-
-Leitura limitada a 17 comandos, sem alterações de arquivos.
-
-_5740 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5741 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

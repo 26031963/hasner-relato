@@ -1600,6 +1600,13 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 15:43 ABONO-LE-O-CATALOGO: a host_cj5, ainda sem largar, voltou ao fim da fila da VM para a host_a11 passar na frente, como o plano das 15:12 ja dizia
 - 15:43 colhido INTERVALO-PRE-ASSINALADO-CONTRATO medida_d8b/r.rc (15:43 rc=0): verde; 718 colabs lidos, os 178 dias com dois vinculos (83 na 10 entregue, 54 na 11, 41 na 12) tem todos geradora na celula, e nao ha tipo partido
 - 15:43 DECIDIDO PELA LEI ENTRADA-DE-OBRA e O69 (fatia A1, so reabre com caso medido): a D8 nao bloqueia a INTERVALO, sem produtor em producao | contestavel
+- 15:47 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_m7c/r.rc (15:46 rc=0): D1 a D7 entregues, 11 arquivos, 8 mutantes; pauta, reata e lista do admin decidem o beco com o cadastro relido sob Empresa, Colaborador e Chamado
+- 15:47 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: recorte_m7c e volta_m7c -> pista, juntos | verif_m7c (m6 e m7) -> Codex verificador, encadeado
+- 15:48 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: a trava escrita (insumo da cj4) ja foi substituida; juncao ja13 = ABONO a11 + g4 em copia (09d07953d), sem conflito, so app/ponto/views.py em comum; inteira_ja13 -> pista. Pouso so depois da a11 no ar e do opus final
+- 15:48 vaga de construtor livre: 1. Nenhuma outra obra da ORDEM VIVA tem passo de construtor andavel: DIA-DA-BATIDA e EC141 travadas pela INTERVALO, PUBLICADOR pela PISTA-PESO, LIMPEZA-3 e REGISTRO-LIMPO pela data de 23/12
+- 15:49 colhido ESMERIL-DA-FABRICA volta_a16b/r.rc (15:48 rc=1): so o selo test_rm_com_guarda vermelho, por 3 rmdir novos da obra sem guarda de variavel vazia (diff_janela_he_total.sh:44, simular_folha.sh:87, sombra.sh:597)
+- 15:49 colhido ESMERIL-DA-FABRICA verif_a16b/r.rc (15:48 rc=3): nao aberto, consequencia da volta
+- 15:49 DESPACHO ESMERIL-DA-FABRICA: a16c (1dd5b7446, so a guarda nos tres rmdir) -> volta_a16c no fim da fila da VM | verif_a16c -> Codex verificador, encadeado. A host_a11 largou as 15:48
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
