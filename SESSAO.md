@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 16:11:50.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (3.6 MB). Acoes na janela: **148**.
+**Medido em 21/12/2026 16:16:49.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (3.6 MB). Acoes na janela: **149**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 16:13:36 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 16:08:33 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 16:03:29 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 16:03:25 | Bash | Colhe recorte_tr4 e registra | `O=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; cat $O/recorte_tr4/r.rc; cut -c1-160 $O/recorte_tr4/placar.txt; H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md' s=open(p).read() a='colhido PORTA-MEDE-A-QUE-VAI-SAIR construtor_p7/r.rc' i=s.index(a); j=s.index('\n',i) s=s[:j+1]+f'- {h} colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_tr4/r.rc (16:03 rc=0): ver pla ...` |
