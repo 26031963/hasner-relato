@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 16:23** · publicado em **21/12/2026 16:23** (UTC-3)
+> Ultima resposta processada: **21/12/2026 16:26** · publicado em **21/12/2026 16:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 16:26 · sessao 6ba4361c2887 · - · - · origem=Ronald (tmux)
+
+**A — continuar.** A tr4 introduziu uma regressão financeira ao descontar as duas pausas no trabalhado e conservar apenas uma no limite comercial mensal. (app/ponto/motor_calculo_v2.py:2144-2162,3646-3665,3810-3817)
+
+| Minutos | Main reconstruída pelo x_4 | Tr4 | Regra |
+|---|---:|---:|---:|
+| Trabalhado | 780 | 610 | 610 |
+| Limite HE | 635 + 85 = 720 | 635 | 550 |
+| HE | 60 | 0 | 60 |
+
+A main devolvia ao limite até 85 minutos de intra suprimida, pois `intervalo_declarado_do_dia` ainda retorna somente a primeira pausa. Mesmo que o perfil alterasse o suprimido, o limite histórico seria no máximo 720, garantindo HE ≥ 60. A execução independente da main está [nao verificado]. (app/escala/utils.py:2362-2392, app/ponto/motor_calculo_v2.py:2071,3810-3817)
+
+**Cura proposta:** quando o período tiver `pausa_pre_assinalada_min is not None`, o mensal comercial deve obter seu previsto pela autoridade já utilizada no 12x36, `_jornada_do_dia(dia)`, e aplicar `_limite_com_suprimido`. Para fixas o previsto já desconta todas as pausas. Para duração o carimbo complementa uma única vez o previsto bruto. Deve preservar a recusa de HE quando o juiz responde zero. (app/escala/utils.py:2456-2478, app/ponto/motor_calculo_v2.py:1385-1459,2050-2055,3260-3265)
+
+**Censo dos limites do motor**
+
+- Comercial mensal, 3814-3815, única subtração direta da primeira pausa. (app/ponto/motor_calculo_v2.py:3795-3817)
+- Devolução do suprimido, 2071, usa o leitor da primeira pausa, mas o carimbo com intra zero encerra o método antes dessa leitura. Saldo externo à fatia. (app/ponto/motor_calculo_v2.py:1489-1517,2053-2055, app/escala/utils.py:2362-2392)
+- 12x36 já utiliza previsto da autoridade. (app/ponto/motor_calculo_v2.py:3260-3265)
+- Comercial avulso usa referência de 480 minutos. O mensal regrava sua HE. (app/ponto/motor_calculo_v2.py:3694-3695,3728-3744)
+- Partido utiliza previsto da autoridade e sua própria régua. (app/ponto/motor_calculo_v2.py:3529-3542)
+- Pontualidade e O73 utilizam marcos para identificar bordas. (app/ponto/motor_calculo_v2.py:2416-2538,3104-3107)
+- Banco e DSR mensal consomem a HE apurada. (app/ponto/motor_calculo_v2.py:3851-3864,3897-3915)
+
+Selar o caso de duas pausas nas três testemunhas, incluindo o mutante que recoloca o limite de uma pausa, torna verificável a correção dessa divergência. (app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:97-112) A ausência de outros contraexemplos futuros permanece [nao verificado].
+
+## 21/12 16:25 · sessao bb6fa4b168a4 · - · - · origem=Ronald (tmux)
+
+**B — reduzir escopo, com o teto de três voltas como limite.** O BACKLOG registra expressamente esse apetite, e o corte vigente determina redução ou encerramento após seu esgotamento. O aval x_5 autoriza remontar a fatia sobre a main, sem ampliar o `!`. (app/docs/BACKLOG.md:2937; app/docs/CORTES.md:927; x_5_aval_1245.txt:1-8)
+
+- Preservar B1–B4, com carimbo único e testemunhas que leem a decisão. Padrão `Single Source of Truth / Single Writer Principle`, eliminando derivação paralela. (CLAUDE.md:11-16; app/docs/GLOSSARIO.md:11-12,26; app/docs/LEIS.md:146; app/docs/PLANO-PADROES.md:55-67)
+- Duas pausas válidas são cadastro suportado, com geometria já validada na origem. Proibir indistintamente esse cadastro exigiria autorização adicional. (app/escala/models.py:261-288,730-756,791-798; app/escala/tests/test_previsto_desconta_as_duas_pausas.py:42-66; CLAUDE.md:189-192)
+- Se a classe dupla sair, o destino do caso estrutural é a bateria v3/O280, já dona do contrato da pré-assinalação no juiz. Os casos reais vão à lista DP, distinguindo cadastro e batida. (app/docs/BACKLOG.md:1770,2937; app/docs/LEIS.md:124,127)
+- Incidência atual da classe dupla pré-assinalada [nao verificado]. Medir por causa, com a função real, nas competências 11/12, sem filtro por colaborador, conferindo falsos positivos e negativos, colabs/dias/minutos por competência e exportação. O precedente de 1 colaborador em outra classe de duas pausas consta do BACKLOG, sem provar a incidência atual. (app/docs/CORTES.md:757,764,768; app/docs/BACKLOG.md:1405)
+- A redução só admite pouso se provar que o ramo excluído preserva sua apuração anterior. Se a pré-assinalação dupla está produzindo dinheiro incoerente, aviso isolado não libera o pouso. Sem redução segura dentro do teto e do aval, encerra-se sem pouso pela saída existente. (CLAUDE.md:162-170,175-180; app/docs/CORTES.md:927)
 
 ## 21/12 16:23 · sessao 10b169aa544d · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -748,87 +784,4 @@ Comportamento efetivo no Safari e computador após a cura `[nao verificado]`.
 - O escritor do onboarding devolve JSON, permitindo corrigir somente as saídas de navegação. Os pontos de intervenção antecedem a triagem e o POST da batida. (app/core/views.py:466-485, app/ponto/views.py:261-291)
 - O teste T17 atual verifica apenas HTTP 302 na rota legada. Retorno após conclusão, Configurar depois e smoke [nao verificado]. (app/ponto/management/commands/testar_pwa.py:342-354)
 
-## 21/12 13:33 · sessao 808881ca8d9c · - · - · origem=Ronald (tmux)
-
-**Item (a) — verde para retirada dos ícones.** [nao verificado]
-
-- Ambos os ícones apontam para `chamados:regularizacao_painel`, rota `/chamados/regularizacao/colab/<id>/`. `app/templates/core/dashboard_colaborador_v2.html:66`, `app/templates/core/dashboard_colaborador.html:121`, `app/chamados/urls.py:51`, `app/config/urls.py:28`.
-- O V2 é o template padrão. `app/core/views.py:269`.
-- A tela exige `_is_gestor` e competência de supervisão, devolvendo `Http404` quando o gate falha. `app/chamados/views_regularizacao.py:19-30`, `app/chamados/views.py:27,38`, `app/chamados/utils.py:52`.
-- Os demais links encontrados pertencem ao fio da gestão e à edição dos lotes. `app/templates/chamados/fio_colaborador.html:19`, `app/chamados/views.py:693-700`, `app/templates/chamados/regularizacao_editar.html:74`. Outros links dessa rota no lado do colaborador [nao verificado].
-- A confirmação efetiva permanece no Meu Atendimento, que consulta lotes próprios aguardando confirmação e apresenta Confirmar/Recusar. `app/chamados/views.py:656-659`, `app/templates/chamados/meu_atendimento.html:7-29`, `app/chamados/views_regularizacao.py:192-225`.
-
-A retirada diretamente nos dois templates atende ao item (1). A ausência de qualquer outro link que devolva 404 na tela inicial inteira permanece [nao verificado].
-
-## 21/12 13:21 · sessao 7991ba562f0c · O199-DEVOLVE-O-BOTAO-DA-FOLGA-2112-1312 · leitura · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o aval, registrar e aguardar PODE-EMITIR comp 11 | onde: app/chamados/services/validacao.py:807-813
-
-**A origem do defeito está confirmada.** O bloqueante é que abrir a exceção para folga em `invalida` pode liberar competência entregue. A porta atual aceita folga antes de consultar K6, que por sua vez cobre somente metades de intervalo. A correção deve usar o juiz existente, conforme a proibição do próprio aval. `app/chamados/services/validacao.py:807-813`, `app/chamados/services/materializacao.py:872-894`.
-
-### (a) Guarda — confirmado
-
-`pode_validar_pergunta_no_fio` exclui todo estado `invalida`, além de espera, indisponibilidade, competência entregue, ausência de dia do fato e pendência do admin. `app/chamados/services/fio.py:476-482`.
-
-### (b) Porta — confirmado com ressalva
-
-- `_e_aceite_de_folga` reconhece `FOLGA_CONTESTA`. `_aceitar_a_folga` usa `data_evento` e declara um único dia pela porta existente, com tratamento de recusa e concorrência. `app/chamados/services/validacao.py:509-645`.
-- O ramo de folga já existente também pode carimbar a pergunta antes da consulta de entrega. `app/chamados/services/validacao.py:555-579,807-813`.
-- O teste atual realiza quatro aceites antes de conferir a unicidade da folga. O fechamento de todas as irmãs com um único clique ainda exige o RED previsto no aval. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:171-199`.
-
-### (c) Censo de leitores
-
-**Quatro chamadas diretas em produção.**
-
-| Leitor | Referência |
-|---|---|
-| Filtro do modal | `app/chamados/templatetags/chamados_tags.py:294` |
-| Tag do cartão | `app/chamados/templatetags/chamados_tags.py:301` |
-| Disponibilidade na Central | `app/chamados/services/fio.py:537` |
-| Resolver dia | `app/colaboradores/services/calendario.py:129` |
-
-**Consumidores desses leitores**
-
-- Modal e cartão de detalhe, ambos com formulário de validação. `app/templates/chamados/partials/modal_fio.html:285,325`, `app/templates/chamados/partials/_pergunta_card.html:54-55,114`.
-- Views que alimentam os cartões e sua atualização. `app/chamados/views.py:439,584,964,1450`, `app/chamados/services/fio.py:852`.
-- Central, Retrato e retenção da folha. A Central publica o link de navegação “Validar no fio”. `app/chamados/services/tarefa_do_dia.py:917-922,1035-1059`, `app/folha/portas_retencao.py:281-345`, `app/folha/retrato_folha.py:1107-1120`, `app/folha/fora_da_folha.py:257,309,353`.
-- Resolver dia possui veto adicional por aplicabilidade e formulário próprio de validação de hora. A exceção na guarda, isoladamente, conserva esse veto. `app/colaboradores/services/calendario.py:127-134`, `app/templates/ponto/partials/_veredito_dia.html:11-32`.
-
-**Selos e testes atingidos** [nao verificado]
-
-- `app/chamados/tests/test_fio_k6_sem_banco.py:31-43`
-- `app/chamados/tests/test_botao_do_dia_c17.py:29-53`
-- `app/folha/tests/test_os6_botao_do_dia_c2.py:100,297-324`
-- `app/folha/tests/test_os6_botao_do_dia_c4.py:78-99`
-- `app/ponto/tests/test_resolver_f1a_grade.py:182-196,221-229`
-- `app/folha/tests/test_retrato_destinos_no_core.py:66-97`
-
-### (d) Testemunha — confirmado
-
-O derivador de plantio trata `FOLGA_CONTESTA` como resposta de escape, devolve timestamp nulo e a testemunha converte esse resultado em `invalida`. `app/chamados/services/materializacao.py:693-702,997-999`.
-
-O mesmo estado abrange relógio não tocado, marco oposto e batida retratada. `app/chamados/services/materializacao.py:712-720,747-755,1004-1006`.
-
-### (e) Registros citados
-
-- **O199** — pouso `447bb013a`, registrado como NO AR. `app/docs/BACKLOG.md:1657`.
-- **FOLGA-CONTESTA-DIZ-MANDAR-PARA-CADASTRO** — aval de 23/10, encerrado sem construção em 11/12. `app/docs/BACKLOG.md:1724`.
-- **O246** — backfill em lote, um ato por dia, arquivado em 18/12, com reabertura condicionada a caso real. `app/docs/BACKLOG.md:1681`.
-- **Cadastro x Realidade** — existe o contador `escala_nao_descreve_o_dia` para folga validada que continua acusando. A presença efetiva de cada caso na lista permanece [nao verificado]. `app/chamados/services/vigia_fio.py:252-274,419-427`.
-- **INTERVALO-FILA-DO-OPUS** — existe, mas a referência à recusa por escala infratora pertence ao aceite de folga fixa no template. A O199 passa pela declaração avulsa. A incidência dessa recusa na O199 está [nao verificado]. `app/docs/BACKLOG.md:2984`, `app/chamados/services/limbo_folgas.py:66-86`, `app/ponto/services/declarar_dia.py:179-211`.
-
-### (f) Lei viva e FOCO
-
-**Emenda necessária ao item (1).** Consultar o dia do fato e a entrega pelo juiz existente, tanto na testemunha como na porta, antes de aceitar ou carimbar folga. A testemunha atualmente devolve `invalida` antes da checagem posterior de competência. O juiz reutilizável já existe em `app/chamados/services/materializacao.py:856-869,987-999,1041-1043`. A cura na origem e a autoridade compartilhada são exigidas por `CLAUDE.md:10-14` e `app/docs/LEIS.md:55-56`.
-
-O RED deve incluir competência entregue, ausência de dia do fato, POST direto recusado, um clique fechando as irmãs e preservação dos demais inválidos. `CLAUDE.md:19-24`, `app/chamados/services/validacao.py:807-813`.
-
-O FOCO determina registro agora e execução somente após PODE-EMITIR da comp 11. A posição registrada da TELA-DO-COLAB está [nao verificado]. `app/docs/PROMPTS.md:4180`, `app/docs/RELATO.md:1-9`.
-
-Antes da abertura, o contrato necessita do teto de fatias ou voltas exigido pelo corte ENTRADA-COM-APETITE. `app/docs/CORTES.md:927`.
-
-**Decisão:** corrigir pelo escopo e pela lei escrita, sem pergunta de lei nova, e seguir o FOCO. `CLAUDE.md:193-203,222-227`.
-
-As 291 respostas, 51 pessoas, 134 marcos opostos e 27 relógios não tocados são os números fornecidos por Ronald. Recontagem, dias distintos, impacto em produção e execução dos testes [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
-
-_6215 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6217 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
