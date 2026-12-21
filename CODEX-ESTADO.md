@@ -1,7 +1,232 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 22:13** · publicado em **20/12/2026 22:13** (UTC-3)
+> Ultima resposta processada: **20/12/2026 22:22** · publicado em **20/12/2026 22:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 22:22 · sessao bb2381923785 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 7 | proximo: opus final, conferir origem do push com GIT_DIR/GIT_WORK_TREE | onde: bin/trava_teste.sh:138
+
+## Veredito dos quatro bloqueios
+
+| Bloqueio | Veredito | Evidência |
+|---|---|---|
+| B1 | Fecha o contraexemplo original. A garantia universal do cwd permanece em fila. | `bin/trava_teste.sh:134-159` |
+| B2 | Fecha. Consulta compartilhada, passiva e sem espera pela guarda. | `bin/trava_teste.sh:235-284` |
+| B3 | Fecha. O observador captura a abertura transitória do inode. | `bin/tests/test_handoff_sessao.sh:377-399` |
+| B4 | Fecha por inspeção dos caminhos executados. | `bin/tests/test_handoff_sessao.sh:172-205` |
+
+## 1. B1 — Origem do push [nao verificado]
+
+O wrapper resolve a raiz com `git rev-parse --show-toplevel` para localizar o script. O classificador usa o cwd herdado. O wrapper não executa `cd` nem transmite explicitamente a raiz resolvida. `bin/hooks.sh:75`, `bin/pre-push.sh:142-145`, `bin/trava_teste.sh:138`.
+
+Considerando `CODEX_OBRA` ausente:
+
+| Chamador | Resultado |
+|---|---|
+| Worktree `wt-codex-esmeril-da-fabrica-193551` | Classe 1, obra `ESMERIL-DA-FABRICA`. |
+| Árvore principal | Classe 2, obra publicada como `?`. | [nao verificado]
+| Subdiretório da worktree prioritária | Classe 1 se o caminho herdado contém o nome reconhecível da worktree. |
+| `GIT_DIR/GIT_WORK_TREE` explícitos | Classe determinada pelo cwd efetivamente herdado. Se este divergir da worktree indicada pelo Git, pode sair classe 2 ou outra obra. A ocorrência dessa divergência em um push real [nao verificado]. | [nao verificado]
+
+Fundamento dos quatro resultados: `bin/trava_teste.sh:134-159,302-303`, `bin/disjuntor.py:172,178-179,3335-3348`, `app/docs/CORTES.json:1823,2971`.
+
+`bin/pos_push.sh` termina após atualizar e commitar o derivado. O push ocorre em `bin/push.sh`, que primeiro entra na raiz correspondente ao próprio script. `bin/pos_push.sh:16-39`, `bin/push.sh:5-9`.
+
+**FILA 1 — Garantia da origem.** O RED planta diretamente o cwd desejado e invoca a trava. A propriedade do Git que justificaria o comentário de universalidade permanece [nao verificado]. O caso original da worktree prioritária está coberto. Uma classificação errada causada por outro cwd no hook real permanece [nao verificado]. `bin/tests/test_trava_teste.sh:272-295`, `bin/trava_teste.sh:136-139`.
+
+## 2. B2 — Consulta e leitores do rc 76
+
+**FECHA.** A consulta abre a guarda em leitura, usa `LOCK_SH | LOCK_NB` e devolve a fotografia filtrada. A publicação persistente permanece no caminho do escritor. `bin/trava_teste.sh:186-210,235-284`.
+
+| Leitor | Tratamento |
+|---|---|
+| Handoff | Qualquer rc diferente de zero produz **INDETERMINADA**. `bin/handoff_sessao.sh:263-273` |
+| PreCompact manual e automático | Ambos chamam o handoff acima. `.claude/settings.json:14-32` |
+| SessionStart | Exibe o documento produzido pelo handoff. `.claude/settings.json:40,53` |
+| Stop | Consulta a data do handoff para o rito de CLEAR. `bin/hook_stop_fila1.py:1267-1271,1506` |
+| Selo da trava | Repete rc 76 com limite de tentativas. A ausência da fila esperada reprova o teste. `bin/tests/test_trava_teste.sh:133-143,199-211,224-227` |
+| Selo do handoff | Cobra expressamente rc 76, texto INDETERMINADA e conclusão dentro do timeout. `bin/tests/test_handoff_sessao.sh:347-355,416-425` |
+
+Outro consumidor executável de `trava_teste.sh --quem` fora dos caminhos identificados [nao verificado].
+
+**FILA 2 — Diagnóstico de falhas.** O `except (OSError, ValueError)` converte guarda ocupada, falha de permissão e erro sintático do JSON em rc 76. Isso corresponde ao estado conservador INDETERMINADA declarado em D2. A causa específica desaparece da resposta. JSON válido com estrutura inválida ainda pode produzir outro rc de falha. `bin/trava_teste.sh:178-189,253-284`.
+
+Há também tratamento anterior em `vivo()` que interpreta falha de leitura de `/proc` como morte do bilhete. A ocorrência de erro de permissão nesse caminho [nao verificado]. `bin/trava_teste.sh:60-70`.
+
+## 3. Estado persistente após a consulta
+
+A fila retornada é filtrada em memória por PID, identidade de nascimento e prazo. O próximo escritor aplica a mesma filtragem antes de eleger a cabeça da fila. `bin/trava_teste.sh:65-70,186-210,235-250,297-308`.
+
+Leitor produtivo direto de `.fila` fora dessa implementação [nao verificado]. O selo verifica expressamente que o bilhete morto permanece no arquivo durante a consulta e desaparece após a atuação do escritor. `bin/tests/test_handoff_sessao.sh:368-375,394-403,439-442`.
+
+**FILA 3 — Titular antigo.** O titular persistente pode sobreviver à liberação da VM. Sua apresentação compara somente o PID com o dono encontrado em `/proc/locks`. Há risco de atribuição incorreta caso uma aquisição legada reutilize aquele PID. Ocorrência efetiva [nao verificado]. `bin/trava_teste.sh:235-249,316-317`.
+
+## 4. B3 e B4 — Mordida e isolamento
+
+**B3 fecha.** A sequência do ensaio é:
+
+1. Inscrição de A, aquisição da guarda pelo selo e confirmação de A parado.
+2. Liberação de H e `wait` do seu processo.
+3. Instalação do watch, abertura de controle e consumo do evento.
+4. Execução síncrona da consulta e do handoff, seguida da cobrança de ausência de abertura.
+
+`bin/tests/test_handoff_sessao.sh:304-326,377-399`.
+
+O watch está armado antes das duas chamadas observadas. A abertura por `tenta_vez()` passa por `os.open` e gera o evento cobrado, mesmo quando o descritor fecha antes da resposta. `bin/trava_teste.sh:265-272`, `bin/tests/test_handoff_sessao.sh:382-399`.
+
+**B4 fecha.** Os dois scripts são reapontados antes da primeira execução, com abortamento caso permaneça o literal da trava global. As execuções posteriores usam a fixture. O selo da trava faz conferência equivalente. `bin/tests/test_handoff_sessao.sh:172-205,347-355`, `bin/tests/test_trava_teste.sh:101-119`.
+
+O reapontamento global também cobre o literal do handoff antigo quando transplantado para a base. Execução efetiva sobre a base main [nao verificado]. A rede fornecida transplantou os selos para t1. `x_6_rede.txt:29`.
+
+## 5. Mutantes e mordidas
+
+Os resultados cruzados são coerentes com as responsabilidades de cada selo. `x_6_rede.txt:1-19`.
+
+| Mutante | Selo que deve mordê-lo | Cobrança |
+|---|---|---|
+| M1–M3 | Trava | Precedência, FIFO, morte. `bin/tests/test_trava_teste.sh:252-314` |
+| M4 | Handoff | Abertura do inode. `bin/tests/test_handoff_sessao.sh:399` |
+| M5 | Trava | Identidade, classe e precedência do push. `bin/tests/test_trava_teste.sh:290-295` |
+| M6 | Handoff | Guarda ocupada e prazo da consulta. `bin/tests/test_handoff_sessao.sh:416-425` |
+| M7 | Handoff | Preservação do estado persistente. `bin/tests/test_handoff_sessao.sh:403` |
+| M8 | Handoff | Ausência de criação de estado. `bin/tests/test_handoff_sessao.sh:193-205` |
+| M9 | Handoff | Criação inicial indevida e abertura transitória. `bin/tests/test_handoff_sessao.sh:193-197,382-399` |
+
+**FILA 4 — Prova da rede.** M9 pode morrer já na consulta inicial por criar o inode. A asserção específica que matou cada mutante permanece [nao verificado]. O placar confirma os rc esperados. `x_6_rede.txt:1-19`.
+
+## 6. Achados remanescentes
+
+- **FILA 5 — Transição.** Cópias legadas podem concorrer pelo inode sem participar da eleição por bilhetes. Drenagem efetiva [nao verificado]. `bin/trava_teste.sh:21,265-272`.
+- **FILA 6 — Dependência temporal.** Continuam os ensaios antigos com liberação por `sleep 1` e `sleep 3`. Os novos ensaios de ordem e espiada sincronizam pelas inscrições, arquivos e sinais. `bin/tests/test_trava_teste.sh:145-168,199-219`, `bin/tests/test_handoff_sessao.sh:314-326`.
+- **FILA 7 — Cobertura das fixtures vizinhas.** `test_hook_stop_borda` e `test_disco_estado` continuam sem copiar a nova dependência. Seus vereditos ficaram verdes na rede fornecida. Também há fixtures equivalentes nos selos de espera e censo, cujos resultados [nao verificado]. `bin/tests/test_hook_stop_borda.sh:226,353`, `bin/tests/test_disco_estado.sh:571-584`, `bin/tests/test_hook_esperando_com_prova.sh:199-202,228-236`, `bin/tests/test_censo_antes_da_vaga.sh:1750-1754`, `x_6_rede.txt:18-19`.
+
+## 7. Classes históricas de reprovação
+
+A eleição conserva uma fonte documental da precedência, um escritor de `.fila` e a ordem de aquisição guarda → VM. O novo rc possui leitor efetivo. Os dois selos são alcançados pelo laço da régua. `bin/trava_teste.sh:113-164,193-210,298-332`, `bin/handoff_sessao.sh:263-273`, `bin/regua.sh:138`.
+
+**Laudo t2 sem bloqueio demonstrado**, com a ressalva da origem do push indicada na FILA 1. O rito pétreo exige a conferência final do opus e o `APROVA-DIFF` antes do merge. `bin/codex_pergunta.sh:345-358`, `CLAUDE.md:301-303`.
+
+Hash Git da cópia e resultados de produção independentes [nao verificado]. Nenhum arquivo foi alterado e nenhum selo foi executado nesta verificação.
+
+## 20/12 22:21 · sessao b26739994d1c · - · - · origem=Ronald (tmux)
+
+RESUMO: bloqueia 1 | fila 4 | proximo: devolver ao construtor | onde: bin/tests/test_handoff_sessao.sh:189
+
+## Bloqueante
+
+**BLOQUEIA 1 — A cura do isolamento retirou uma mordida anterior do selo pétreo.**
+
+Na t1, a primeira execução do handoff exercitava a resolução padrão da raiz. Na t2, todas as execuções do selo fornecem explicitamente `HANDOFF_RAIZ`. O PreCompact continua chamando o handoff sem fornecer essa variável. `bin/tests/test_handoff_sessao.sh:173` (t1, trecho removido em x_2), `bin/tests/test_handoff_sessao.sh:189,329`, `.claude/settings.json:20,29`.
+
+Contraexemplo por inspeção. Em `bin/handoff_sessao.sh:50`, substituir:
+
+```python
+RAIZ = os.environ.get('HANDOFF_RAIZ') or os.getcwd()
+```
+
+por:
+
+```python
+RAIZ = os.environ.get('HANDOFF_RAIZ') or None
+```
+
+Na invocação padrão, a linha seguinte levantaria `TypeError` antes de publicar três seções obrigatórias. O selo anterior cobrava essas seções. Todas as execuções do selo atual contornam o ramo defeituoso mediante a variável de ambiente. `bin/handoff_sessao.sh:50-64,94,154`, `bin/tests/test_handoff_sessao.sh:189,213-216,329`.
+
+A perda de cobertura é demonstrável pelo fluxo. A execução desse mutante [nao verificado].
+
+A cura cabe na própria fixture isolada, exercitando também a invocação sem `HANDOFF_RAIZ`. `bin/handoff_sessao.sh:17,35,50`.
+
+## 1. B1 — Identidade do push [nao verificado]
+
+**Fechado para o contraexemplo original da t1.**
+
+O classificador usa agora o diretório corrente para identificar a obra do pre-push. O casamento reutiliza o reconhecedor existente de nomes de worktrees. `bin/trava_teste.sh:134-160`, `bin/disjuntor.py:3325-3348`.
+
+Considerando `CODEX_OBRA` ausente:
+
+| Caminho | Obra e classe |
+|---|---|
+| Worktree `wt-codex-esmeril-da-fabrica-000001` | ESMERIL-DA-FABRICA, classe 1. `bin/trava_teste.sh:138-153`. |
+| Árvore principal | Obra `?`, classe 2, conforme a precedência reservada ao push. `bin/trava_teste.sh:155-159,302-303`. |
+| Subdiretório ordinário da worktree | O caminho conserva o componente identificador da worktree, reconhecido pela expressão existente. ESMERIL-DA-FABRICA, classe 1. `bin/disjuntor.py:172,3335-3348`. |
+| `GIT_DIR/GIT_WORK_TREE` explícitos | Depende do cwd efetivamente entregue pelo Git ao hook. A coincidência universal com a worktree selecionada [nao verificado]. `bin/hooks.sh:75`, `bin/trava_teste.sh:138`. |
+| `bin/pos_push.sh` | Executa fetch e eventualmente commit. O push antecedente pertence a `bin/push.sh`, que muda para a raiz do próprio script. `bin/pos_push.sh:16-38`, `bin/push.sh:5-9`. |
+
+**FILA 1 — Universalidade do cwd ainda sem prova.** O wrapper conhece a raiz mediante `git rev-parse --show-toplevel`, mas apenas a utiliza para localizar o script. O RED entra diretamente no diretório escolhido e chama a trava, sem executar o hook. Se o cwd entregue for a árvore principal enquanto a worktree selecionada identifica ESMERIL, o resultado será classe 2, obra `?`. A ocorrência dessa divergência num push efetivo [nao verificado]. `bin/hooks.sh:75`, `bin/pre-push.sh:142-145`, `bin/tests/test_trava_teste.sh:283-295`.
+
+## 2. B2 — Consulta e leitores
+
+**Fechado.** `--quem` abre a guarda para leitura, usa `LOCK_SH | LOCK_NB` e calcula a fila viva em memória. A publicação permanece no escritor. `bin/trava_teste.sh:186-210,235-284`.
+
+| Leitor | Tratamento do rc 76 |
+|---|---|
+| Handoff | Publica `INDETERMINADA` e marca `_tomado=1`. `bin/handoff_sessao.sh:263-273`. |
+| PreCompact manual e automático | Chama o handoff, que trata a falha da consulta. `.claude/settings.json:14-32`. |
+| SessionStart | Lê o painel publicado. `.claude/settings.json:34-55`. |
+| Stop | Consulta o mtime do handoff para o rito do clear. `bin/hook_stop_fila1.py:1267-1271`. |
+| Disco | Possui fotografia e leitura próprias. `bin/disco_estado.py:341-375,461-475`. |
+| Selos | Repetem consultas indeterminadas ou exigem explicitamente rc 76. `bin/tests/test_trava_teste.sh:133-143,199-211`, `bin/tests/test_handoff_sessao.sh:307-312,418-425`. |
+
+Outros consumidores externos à cópia [nao verificado].
+
+O `except (OSError, ValueError)` também converte falha de permissão e JSON sintaticamente corrompido em rc 76. Isso cumpre o estado indeterminado declarado em D2. A causa específica fica indisponível ao leitor, mas a resposta distingue falha de leitura de `livre`. `bin/trava_teste.sh:178-183,275-284`.
+
+## 3. B2 — Estado persistente
+
+A consulta omite bilhetes mortos e vencidos. O próximo escritor poda a fila sob guarda exclusiva. O titular apresentado continua condicionado ao proprietário do inode consultado em `/proc/locks`. `bin/trava_teste.sh:65-70,186-210,213-250`.
+
+Na busca aos leitores de `.fila` da cópia, encontrei o próprio instrumento e a fixture que verifica a persistência e posterior limpeza. Nenhum leitor produtivo adicional identificado. `bin/trava_teste.sh:55,178-183`, `bin/tests/test_handoff_sessao.sh:341,368-375,442`.
+
+Leitores externos à cópia [nao verificado].
+
+## 4. B3 e B4 — Mordida e isolamento
+
+**B3 fechado.**
+
+- A permanece parada fora da guarda, confirmada pelo estado do processo. H termina antes da consulta. `bin/tests/test_handoff_sessao.sh:313-326`.
+- O watch é armado antes do controle positivo e das duas consultas. O evento de controle é consumido antes da espiada. `bin/tests/test_handoff_sessao.sh:382-399`.
+- A aquisição transitória de M9 passa por `os.open`, portanto sua abertura fica registrada mesmo quando o descritor fecha antes da resposta. A mordida independe da duração da aquisição. `bin/trava_teste.sh:265-272`, `bin/tests/test_handoff_sessao.sh:384-399`.
+
+O caso de guarda ocupada também possui sincronização explícita via `waitpid(WUNTRACED)`. `bin/tests/test_handoff_sessao.sh:409-425`.
+
+**B4 fechado quanto à trava global.**
+
+Os caminhos são substituídos antes da primeira execução. A permanência do literal global nos scripts copiados aborta o ensaio. Isso cobre também a abertura introduzida por M4. `bin/tests/test_handoff_sessao.sh:172-200`, `bin/tests/test_trava_teste.sh:101-119`.
+
+O RED informado transplanta os selos para a t1. `x_6_rede.txt:30`. O isolamento de uma execução sobre a base main `02f8a79ea` [nao verificado].
+
+A regressão de cobertura causada pela mudança da primeira execução permanece no bloqueante deste laudo.
+
+## 5. Mutantes e vizinhos
+
+| Mutante | Placar | Julgamento |
+|---|---|---|
+| M1–M3 | Trava rc 1 | Precedência, FIFO e morte continuam cobrados. `bin/tests/test_trava_teste.sh:252-258,297-314`. |
+| M4 | Handoff rc 1 | Aquisição pelo executável coberta pelo vigia do inode. `bin/tests/test_handoff_sessao.sh:382-399`. |
+| M5 | Trava rc 1, handoff rc 0 | Esperado. O caso de identidade do push está no selo da trava. `bin/tests/test_trava_teste.sh:272-295`. |
+| M6 | Handoff rc 1, trava rc 0 | Esperado. A guarda deliberadamente presa está no handoff. `bin/tests/test_handoff_sessao.sh:409-425`. |
+| M7 | Handoff rc 1, trava rc 0 | Esperado. A preservação do arquivo é cobrada no handoff. `bin/tests/test_handoff_sessao.sh:357-403`. |
+| M8 | Handoff rc 1, trava rc 0 | Esperado. A ausência inicial de estado é cobrada no handoff. `bin/tests/test_handoff_sessao.sh:193-205`. |
+| M9 | Handoff rc 1, trava rc 0 | Esperado. A abertura transitória é cobrada pelo inotify. `bin/tests/test_handoff_sessao.sh:382-399`. |
+
+Resultados fornecidos em `x_6_rede.txt:1-14`. As diferenças de rc entre os dois selos são coerentes com suas respectivas cobranças.
+
+**FILA 4 da t1 — Encerrada quanto à regressão de veredito.** Os dois vizinhos ficaram verdes. Suas fixtures continuam sem `trava_teste.sh`, mas suas asserções cobram o topo, a leitura única e o disco. `x_6_rede.txt:19-20`, `bin/tests/test_hook_stop_borda.sh:226-240,353-365`, `bin/tests/test_disco_estado.sh:571-584`.
+
+## 6. Demais achados de fila
+
+- **FILA 2 — Transição.** Cópias antigas podem concorrer diretamente pelo inode durante a drenagem. Drenagem efetiva [nao verificado]. `bin/trava_teste.sh:213-228,265-272`.
+- **FILA 3 — Prova da rede.** O placar comprova os rc informados. A mensagem específica responsável pela morte de cada mutante, inclusive se M9 morreu também pela asserção do inotify, [nao verificado]. `x_6_rede.txt:1-20`.
+- **FILA 4 — Sincronização anterior.** Permanecem os ensaios de serialização e prazo dependentes de `sleep 1` e `sleep 3`. Os REDs novos utilizam sinais e inscrições observadas. `bin/tests/test_trava_teste.sh:145-168,272-295`.
+
+## 7. Veredito
+
+B2, B3 e B4 têm suas curas demonstradas no código. B1 resolve o caso original da t1, com a ressalva registrada na FILA 1. A regressão de cobertura da invocação padrão do handoff impede o verde desta volta. `bin/trava_teste.sh:138-160,253-284`, `bin/tests/test_handoff_sessao.sh:172-205,382-425,189`.
+
+Permanece obrigatório o opus final com `APROVA-DIFF`, após a cura do bloqueante. `bin/codex_pergunta.sh:345-358`, `CLAUDE.md:293-303`.
+
+Conferência integral contra main e identidade Git dos hashes [nao verificado]. O anexo x_1 veio vazio, e a cópia disponibilizada não contém metadados Git. Nenhum selo foi executado neste laudo.
 
 ## 20/12 22:13 · sessao 8f8d067262a1 · O38 · construtor · origem=Code
 
@@ -3160,191 +3385,4 @@ def main():
 
 [truncado em 20000 de 23562 caracteres]
 
-## 20/12 21:03 · sessao be4ed39bbea4 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · leitura · origem=Code
-
-RESUMO: lacuna | proximo: executar os REDs de mistura com a particao de 9 hunks em mi7a e 13 em mi7b | onde: app/chamados/services/acoes_disputa.py:25-31
-
-**A partição é viável pela leitura dos contratos.** Exige dividir `acoes_disputa.py` e `validacao.py` por hunk. Publicar esses dois arquivos integralmente no primeiro pouso reproduziria a incompatibilidade de assinatura. A comprovação executada das misturas permanece [nao verificado]. `app/chamados/services/acoes_disputa.py:25-31`.
-
-## 1. Partição exata de x_3
-
-As coordenadas dos hunks abaixo são as do lado antigo do diff fornecido.
-
-| Arquivo | Hunk | Pouso | Conteúdo e referência na mi7 | [nao verificado]
-|---|---:|---|---|
-| `acoes_disputa.py` | -10,6 | A | Acrescenta `acao_aplicar_declaracao_texto`, linhas 13-16. |
-| `acoes_disputa.py` | -21,6 | B | Transporta `motivo_implausivel`, linhas 27-31. |
-| `acoes_disputa.py` | -37,7 | B | Trata explicitamente o estado novo, linhas 47-48. |
-| `acoes_disputa.py` | -121,6 | A | Acrescenta `avisar_regularizacao`, linhas 131-157. |
-| `acoes_disputa.py` | -150,20 | B | Ativa o aviso novo no detalhe, linha 189. |
-| `declaracao_texto.py` | -744,6 | B | Retira confirmação automática, linhas 747-749. |
-| `fio.py` | -816,7 | B | Admite a ação de declaração textual, linhas 818-819. |
-| `fio.py` | -825,6 | B | Importa e chama a ação nova, linhas 828-830. |
-| `fio.py` | -947,22 | B | Importa e chama o aviso novo, linhas 953-954. |
-| `validacao.py` | -54,7 | A | Registra o estado novo em `ESTADOS`, linha 57. |
-| `validacao.py` | -113,7 | B | Altera a mensagem que orienta a confirmação, linhas 114-118. |
-| `validacao.py` | -704,7 | A | Acrescenta argumento opcional à assinatura, linhas 705-707. |
-| `validacao.py` | -721,6 | A | Documenta o argumento novo, linha 724. |
-| `validacao.py` | -795,6 | A | Exige motivo válido, linhas 799-806. |
-| `validacao.py` | -802,6 | A | Registra trilha antes do carimbo, linhas 814-837. |
-| `validacao.py` | -847,6 | A | Retira trilha quando o aceite é devolvido, linhas 880-885. |
-| `validacao.py` | -868,11 | A | Evita segunda trilha do aceite implausível, linhas 907-912. |
-| `app/chamados/views.py` | -509,9 | B | Delega declaração textual, linhas 511-513. |
-| `app/ponto/services/veredito_celula.py` | -310,6 | B | Transporta motivo ao escritor, linhas 310-316. |
-| `app/templates/chamados/partials/_pergunta_card.html` | -83,6 | B | Campo de motivo, linhas 83-91. |
-| `app/templates/chamados/partials/modal_fio.html` | -303,6 | B | Campo de motivo, linhas 303-311. |
-| `app/templates/ponto/partials/_veredito_dia.html` | -24,6 | B | Campo de motivo no Resolver, linhas 24-33. |
-
-Os cinco primeiros arquivos da tabela estão em `app/chamados/services/`. A distribuição contabiliza os 22 hunks do `x_3_mi7_producao.diff` fornecido.
-
-Dois cuidados determinam o recorte:
-
-- A mensagem de `frase_implausivel` fica em B para preservar a orientação anterior enquanto os formulários antigos estiverem publicados. `app/chamados/services/validacao.py:114-118`.
-- A extração de `avisar_regularizacao` fica em A, e sua ativação fica em B. Ativá-la em A já mudaria o comportamento dos pushes da regularização. `app/chamados/services/acoes_disputa.py:131-189`.
-
-### Dependências transitivas
-
-| Consumidor | Cadeia de dependência |
-|---|---|
-| Detalhe, fio, modal, inline | `views.py:517-534`, `views.py:701-708,988-991`, `fio.py:871-885` e `views_cobrar.py:154-162,226` → `acoes_disputa.py:19-31` → `validacao.py:705-707`. |
-| Validação em lote | `validacao.py:1197,1244` importa tardiamente a própria casca de `acoes_disputa.py:25-31`, que retorna ao escritor. As assinaturas continuam compatíveis. |
-| Declaração textual | `views.py:512` e `fio.py:829` → `acoes_disputa.py:14` → `declaracao_texto.py:678,747-749` → `validacao.py:705-707`. |
-| Consulta da declaração | `declaracao_texto.py:695` → `fio.py:2303-2314` → `declaracao_texto.instancia_do_motivo`. O ciclo tardio já existe e os símbolos permanecem disponíveis. |
-| Regularização | `views.py:503-508` → `acoes_disputa.py:189`. `fio.py:946-954` também passa a importar o aviso após materialização e auditoria. |
-| Pushes | `acoes_disputa.py:143-157` importa tardiamente os fornecedores existentes `push_utils.py:114-118`, `catalogo/query.py:34-41` e `fcm_utils.py:101-106`. |
-| Trilha obrigatória | `validacao.py:817-837` → `app/core/observ.py:35-42,94-162`, cuja API existente devolve o registro ou `None`. |
-| Resolver | `app/ponto/views.py:3583-3596` → `app/ponto/services/veredito_celula.py:255,310-316` → `validacao.py:705-707`. |
-
-Os caminhos abreviados da tabela referem-se a `app/chamados/`, com os serviços em `app/chamados/services/`.
-
-Os templates são consumidores de B. O detalhe inclui `_pergunta_card.html` em `app/templates/chamados/detalhe_local.html:290`, o modal é renderizado em `app/chamados/views.py:964`, e a grade inclui `_veredito_dia.html` em `app/templates/colaboradores/partials/_calendario_grade.html:158`. Nenhum dos três hunks introduz tag Python nova.
-
-## 2. Prova de compatibilidade
-
-### Mi7a com consumidores antigos
-
-**A assinatura permanece retrocompatível.** `motivo_implausivel` é acrescentado como argumento exclusivamente nomeado, com valor padrão vazio. Todas as chamadas antigas continuam admissíveis sintaticamente. `app/chamados/services/validacao.py:705-707`.
-
-**Para a operação plausível, o caminho permanece equivalente.**
-
-- Os blocos novos dependem de `imp`, e o aceite de folga conserva sua porta. `app/chamados/services/validacao.py:795-837`.
-- A auditoria convencional mantém os argumentos e a descrição anteriores. `app/chamados/services/validacao.py:907-912`, x_3.
-- Os dois símbolos acrescentados em A ainda não recebem chamadas pelas portas antigas. `app/chamados/services/acoes_disputa.py:13-16,131-157`, x_3.
-
-**Para a confirmação implausível sem motivo, a recusa acontece antes do carimbo e do plantio.** A leitura, a trava e o juiz antecedem a exigência de motivo, que retorna antes da escrita do aceite. `app/chamados/services/validacao.py:741-806,842-875`.
-
-Os consumidores antigos sabem comunicar a recusa:
-
-- `acao_validar_pergunta` possui tratamento genérico preexistente de `ok=False`, devolvendo aviso com `r['msg']`. `app/chamados/services/acoes_disputa.py:67-68`.
-- O Resolver devolve `resultado['ok']` e a mensagem. `app/ponto/services/veredito_celula.py:310-316`.
-- A declaração textual antiga ainda solicita confirmação automática. O escritor A recusa essa confirmação por ausência de motivo. A declaração pode ter criado a pergunta ou gravado a resposta em atomic anterior, portanto a garantia é ausência de aceite e plantio implausível. `app/chamados/services/declaracao_texto.py:684-749`, x_3.
-
-As chamadas preexistentes de correção, CLI e API também continuam admissíveis, pois utilizam a assinatura antiga e consultam o resultado. `app/chamados/services/acoes_disputa.py:400,463-474`, `app/chamados/management/commands/validar_classe_a.py:115,132-133`, `app/api/foto_recebida.py:62,96-98`.
-
-### Mi7b com mi7a residente
-
-Os símbolos e a assinatura que B exige já estarão disponíveis tanto nos módulos A residentes quanto nos módulos B carregados posteriormente. A declaração textual também conserva sua assinatura própria. `app/chamados/services/acoes_disputa.py:13-16,27-31,131-157`, `app/chamados/services/validacao.py:705-707`, `app/chamados/services/declaracao_texto.py:670-678`.
-
-| Mistura | Resultado deduzido do código |
-|---|---|
-| Consumidor base + fornecedor A | Compatível. Confirmação implausível sem motivo recusada. `validacao.py:799-806`. |
-| Consumidor A + fornecedor B | Compatível. A chamada antiga continua válida, com a mesma recusa centralizada. `validacao.py:705-707,799-806`. |
-| Consumidor B + fornecedor A | Compatível. Argumento e símbolos já existem. `acoes_disputa.py:13-31,131-157`. |
-| Consumidor B + fornecedor base | **Quebra.** `TypeError` em `acoes_disputa.py:30` e `app/ponto/services/veredito_celula.py:313`. `ImportError` em `app/chamados/views.py:512` e `fio.py:829,953`. |
-
-Durante a janela de B, um formulário novo atendido por consumidor A pode ter seu motivo ignorado e sofrer recusa segura. Um formulário antigo atendido por consumidor B também será recusado se tentar confirmar sem motivo. `app/chamados/services/acoes_disputa.py:27-31`, x_3, `app/chamados/services/validacao.py:799-806`.
-
-### Publicação e retorno
-
-A janela de A ainda contém workers integralmente antigos, capazes de executar o comportamento vulnerável anterior. A garantia de exigência de motivo em todos os workers começa com a substituição comprovada desses processos. `bin/deploy.sh:4-14,302-353`.
-
-A condição entre os pousos precisa conferir efetivamente os PIDs das três cascas. O próprio deploy admite continuar quando não consegue listar os workers anteriores, e a prova de rota usa processo próprio. Uma saída geral `OK` isoladamente é insuficiente para comprovar essa condição. `bin/deploy.sh:334-353,373-397`.
-
-No retorno, a ordem compatível é reverter B, executar o deploy e comprovar a saída dos consumidores B. Somente depois pode ser revertido A. Permanecer em A preserva a cura centralizada. Reverter A integralmente restaura a vulnerabilidade original. `bin/deploy.sh:330-353`, `app/chamados/services/validacao.py:795-806`, x_3.
-
-## 3. Testes por metade [nao verificado]
-
-A cópia carece de metadados Git e x_3 exclui testes. A distribuição abaixo é por dependência funcional dos testes presentes. A identidade histórica de cada hunk de teste permanece [nao verificado]. [nao verificado]
-
-### Mi7a
-
-Em `app/chamados/tests/test_implausivel_exige_motivo.py`:
-
-| Linhas | Prova |
-|---|---|
-| 149-166 | Recusa sem motivo, espaços, limite de tamanho e aceite com trilha. |
-| 167-198 | Preservação da validação plausível e do aceite de folga. |
-| 412-425 | Motivo irregistrável recusa o ato e permite nova tentativa. |
-| 427-467 | Trilha anterior ao plantio e aos pushes. | [nao verificado]
-| 469-495 | Retirada da trilha quando o aceite é devolvido. |
-
-Regressões diretas do escritor que precisam acompanhar A:
-
-- `app/chamados/tests/test_service_validar_puro.py:86-94`.
-- `app/chamados/tests/test_bug31_irma_orfa.py:90-94`.
-- `app/chamados/tests/test_bug_par_projetado.py:334-354`.
-- `app/chamados/tests/test_e3_porta_A_reabrir_nao_planta_segunda.py:125-126,178-179`.
-- Selo de estados do escritor em `app/chamados/tests/test_porta_validacao_pergunta.py:140-165`.
-
-**Há um ajuste intermediário obrigatório na suite.** O teste `test_implausivel_com_confirmar_valida_e_materializa` exige sucesso pela porta do detalhe. Em A, a casca antiga ignora até o motivo enviado no POST. A expectativa intermediária deve demonstrar recusa e ausência de carimbo/materialização. Em B, restaura-se o teste positivo com motivo explícito. Simplesmente postergar a alteração desse teste deixaria sua expectativa incompatível com A. `app/chamados/tests/test_validacao_implausivel.py:75-103`.
-
-### Mi7b
-
-Em `app/chamados/tests/test_implausivel_exige_motivo.py`:
-
-| Linhas | Prova |
-|---|---|
-| 111-147 | Detalhe, fio, modal e Resolver, incluindo formulário, POST legado e aceite fundamentado. |
-| 200-292 | Declaração textual no detalhe e modal, incluindo permissão. |
-| 294-386 | Regularização sem falso aviso e avisos parcial e total nas duas portas. |
-| 394-410 | Motivo irregistrável pela porta modal. |
-
-Também acompanham B:
-
-- Teste positivo da confirmação pelo detalhe. `app/chamados/tests/test_validacao_implausivel.py:75-103`.
-- Prova sem banco da regularização e dos pushes, dependente da efetiva chamada de `avisar_regularizacao`. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:211-263`.
-- Controles de declaração plausível e idempotência. `app/chamados/tests/test_declaracao_texto.py:69-80`.
-- Controles de renderização e anúncio da reabertura. `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:100-165`, `app/chamados/tests/test_e4c_f5_voltaC3_reabrir.py:104-119`.
-
-### REDs de mistura exigidos pelos pousos
-
-| RED de x_1 §5 | Controle vermelho | Prova exigida em A | Prova exigida em B |
-|---|---|---|---|
-| Assinatura, inline | Residir `validacao` base pelo GET de conferência de data, depois carregar `acoes_disputa` B. | Consumidor antigo com escritor A valida plausível e recusa implausível sem motivo. | Mesma sequência com A residente e consumidor B, incluindo aceite com motivo. |
-| Assinatura, Resolver | Residir `validacao` base e carregar Resolver B. | Resolver antigo com escritor A, mesmos controles de plausibilidade e recusa. | Resolver B com escritor A residente, sem exceção de assinatura. |
-| Símbolo, declaração | Residir `acoes_disputa` base pelo POST inline fora da área, depois carregar fio B. | Símbolo novo disponível e comportamento antigo do detalhe preservado, com a recusa centralizada. | Fio e detalhe B contra `acoes_disputa` A residente, com permissão e declaração implausível recusada. |
-| Símbolo, regularização | Mesma residência anterior, com `acao=regularizar_disputa`. | Regularização antiga mantém seus efeitos e avisos. | Helper A resolve o import de B, com avisos corretos e sem duplicação de escrita. |
-
-Portas e pontos exatos dos REDs:
-
-- Residência de `validacao`: `app/chamados/urls.py:19`, `app/chamados/views.py:1343-1349`.
-- Inline: `app/chamados/views_cobrar.py:154-162,226`, `app/chamados/services/acoes_disputa.py:25-31`.
-- Resolver: `app/ponto/views.py:3583-3596`, `app/ponto/services/veredito_celula.py:310-316`.
-- Residência de `acoes_disputa`: `app/chamados/views_cobrar.py:154-162`.
-- Fio: `app/chamados/views.py:694-709`, `app/chamados/services/fio.py:829,946-954`.
-
-**O segundo RED de regularização precisa conferir persistência e repetição do POST.** A importação incompatível ocorre depois do materializador e do registro de auditoria. A ausência de escrita duplicada após uma falha real permanece [nao verificado]. `app/chamados/services/fio.py:946-954`.
-
-## 4. Veredito MENOS-E-MAIS
-
-A saída de dois pousos permanece a candidata de menor custo da tabela de x_1 §3. Existe uma partição dos hunks de produção que elimina as incompatibilidades de contrato nas direções admitidas pela publicação ordenada. `app/chamados/services/validacao.py:705-707`, `app/chamados/services/acoes_disputa.py:13-16,131-157`.
-
-O selo atual é insuficiente como prova dessa partição. Compara existência de símbolos, pula módulos com `__getattr__` e o contador posterior reconhece `ImportError`. `bin/import_tardio_contra_o_ar.py:187-202`, `bin/importerror_na_janela.sh:34-49`.
-
-Se os REDs demonstrarem inviabilidade da divisão, a próxima candidata da tabela é a tolerância explícita do chamador, com recusa segura e resolução dos símbolos antes de escrever. Suprimir o argumento novo reintroduziria a confirmação sem motivo pelo escritor base. A viabilidade dessa alternativa permanece [nao verificado]. `app/chamados/services/validacao.py:799-806`, `app/chamados/services/fio.py:946-954`, x_3.
-
-**Decisão: segurar o pouso.** O recorte está definido, mas faltam as suites intermediárias, o RED de cada mistura e a prova da ordem de retorno. O PRINCIPIO exige suite verde antes de cada pouso e determina que a dúvida bloqueia. `CLAUDE.md:162-175`. [nao verificado]
-
-Execução dos REDs, resultado das suites repartidas, tempo de janela e incidência em produção [nao verificado]. Nenhum arquivo foi criado, editado ou apagado.
-
-## 20/12 21:03 · sessao 61cc409e3557 · - · - · origem=Ronald (tmux)
-
-- **B1/B2:** `alcance_celulas_geradas(hoje=..., travar=False)` retorna o estoque de células geradas futuras. Classificar pelos limites de `janela_fechamento` e calcular minutos com `minutos_previstos_do_dia`. Exposição histórica efetiva [nao verificado]. `app/ponto/services/cadastro_futuro.py:8-34`, `app/ponto/janelas.py:66-69`, `app/escala/utils.py:2395-2435`.
-- **B1:** cruzar com o booleano `feriado_vira_trabalho_oferecido` retornado por `contexto_calendario`, sem reproduzir seu predicado. `app/colaboradores/services/calendario.py:293-315,879-881`.
-- **B5:** `turnos_do_colab` retorna os turnos julgados, incluindo `data_turno`, `entrada.timestamp` e `aberto`. O universo de dias examináveis é D+1 até ontem. A seleção adicional está embutida no comando escritor. `app/ponto/turnos.py:43,1864-1879`, `app/ponto/management/commands/marcar_abandono_provisorio.py:41-105`.
-- O dry-run do abandono efetua escritas e rollback. A sonda não deve chamá-lo. `app/ponto/management/commands/marcar_abandono_provisorio.py:34-39,104-112,121-128`.
-- A cópia consultada ainda usa K6 no abandono. A implementação K10 da m9 está [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:98-101`.
-
-As assinaturas e definições das métricas foram encaminhadas ao agente principal.
-
-_5965 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5967 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
