@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 21:35** · publicado em **20/12/2026 21:36** (UTC-3)
+> Ultima resposta processada: **20/12/2026 21:41** · publicado em **20/12/2026 21:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 21:41 · sessao 94e456edf670 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: Code commitar e certificar a volta | onde: app/chamados/tests/test_implausivel_exige_motivo.py:423
+
+### Entrega mi7a2
+
+- Mensagem esperada por rota, com comparação exata do toast e comentário citando cada produtor. `app/chamados/tests/test_implausivel_exige_motivo.py:371-376,423-424`.
+- Demais asserções preservadas. O diff altera exclusivamente esse teste. `app/chamados/tests/test_implausivel_exige_motivo.py:365-430`.
+
+### Prova
+
+- Sintaxe Python, `git diff --check` e Ruff 0.17.4 com `app/ruff.toml:1-9` passaram. Ruff 0.16.4, fixado em `app/requirements.txt:34`, permanece [nao verificado].
+- Mutante: restaurar a mensagem única na asserção da linha 424 reproduz o vermelho de x_1. Execução dos REDs, mutantes e suite [nao verificado]. [nao verificado]
+- Commit reservado à sessão pela restrição do wrapper (`bin/codex_pergunta.sh:962`).
+
+### Fila ESMERIL
+
+Divergência textual preexistente para disputa inexistente:
+
+- `detalhe_local`: “Nenhuma disputa aberta vinculada a este chamado.” (`app/chamados/views.py:507`).
+- `modal_fio`: “Nenhuma disputa aberta neste chamado.” (`app/chamados/services/fio.py:834`).
+
+LEI-AKITA: origem=teste novo da mi7a (test_implausivel_exige_motivo.py:418), testemunha=toast de cada rota (views.py:507, fio.py:834), RED=o vermelho da volta_mi7a, quem-mais-le=detalhe_local/modal_fio, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
 
 ## 20/12 21:35 · sessao 7b7ac06cc13b · O38 · construtor · origem=Code
 
@@ -3607,77 +3631,4 @@ A catraca da implementação futura e a suite da jan4 permanecem [nao verificado
 
 Nenhum arquivo foi criado, alterado ou apagado nesta leitura. O brief foi entregue em texto, conforme a restrição da tarefa.
 
-## 20/12 20:58 · sessao 20c8f5b34dd2 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
-
-RESUMO: pergunta | proximo: corte Ronald sobre antecipacao parcial da ORDEM-CADASTRO-CELULA, medir alcance e fixar teto | onde: app/docs/BACKLOG.md:2217
-
-## 1. Fronteira entre as obras
-
-**O redesenho integral de x_1 exige antecipar uma parte da ORDEM-CADASTRO-CELULA.** A parte necessária é adquirir todas as Empresas pertinentes na origem dos atos compostos, antes das travas de vínculo e célula, com releitura dos objetos. Essa intervenção consta expressamente da obra programada para depois do pouso. `app/docs/BACKLOG.md:2217`
-
-Corrigir somente o calendário deixaria outras entradas com aquisição tardia de Empresa.
-
-| Origem | Evidência na cópia |
-|---|---|
-| Salvar calendário | Trava vínculo e células antes da regeneração. `app/escala/folgas.py:667-688` |
-| Trocar calendário do vínculo | Grava o vínculo antes de sincronizar a fotografia. `app/colaboradores/services/vinculo.py:490-493` |
-| Restaurar snapshot | Trava vínculos e células antes de regenerar. `app/colaboradores/services/vinculo.py:1053-1071` |
-| Fechar e reabrir vigência | Grava vínculos antes da regeneração. `app/colaboradores/services/vinculo.py:668-692,757-780` |
-| Propagar template | Percorre vários vínculos dentro do ato composto. `app/escala/services/cadastro_tipo.py:341-372` |
-
-A antecipação mínima pode preservar D1, que exige somente a trava adicional de Empresa na regeneração sem cobrança viva. A ordenação integral dos Colaboradores por PK pertence ao restante da obra posterior. `app/docs/RELATO.md:745-746` `app/docs/BACKLOG.md:2217`
-
-### Leis candidatas
-
-- LEI-AKITA 1, 2, 6 e 7 determinam cura na origem, autoridade única e correção do defeito estrutural. A precedência entre as duas obras continua sem autorização para mudança. `CLAUDE.md:11-28`
-- L-099 identifica o dono estrutural da cura. L-113 estabelece o tratamento da competência exportada. Ambas deixam a ordem de execução das obras em aberto. `app/docs/LEIS.md:124,160-161`
-- O aval original exige migração integral dos consumidores. A ordem posteriormente registrada reserva a intervenção transversal para depois do pouso. `app/docs/BACKLOG.md:2552,2217`
-- A LEI-PELO-CODEX (b) exige respeitar a ordem viva e os limites do corte Ronald. `CLAUDE.md:204-211`
-
-**Pergunta ao Ronald**
-
-Autoriza **(A)** antecipar exclusivamente a aquisição de Empresa e a releitura nas origens compostas para a m10, preservando D1 e deixando a ordenação integral dos Colaboradores para depois, ou **(B)** inverter a precedência e executar primeiro a ORDEM-CADASTRO-CELULA?
-
-- **A** exige intervenção nas bordas compostas e certificação dos cinco bloqueios de x_2.
-- **B** exige executar o contrato integral da f1 e reconciliá-lo com o selo c30 antes de retomar a COMPETENCIA-PAGA. `app/docs/BACKLOG.md:2217` `app/docs/RELATO.md:745`
-
-Custo em horas de ambas as opções [nao verificado].
-
-## 2. ENTRADA-DE-OBRA (2)
-
-### Medições encontradas
-
-| Medida | Resultado registrado | Fonte |
-|---|---|---|
-| Alcance da marca de pagamento da competência 10 | 620 colabs mudariam de estado, 1.134 chamados vivos sairiam da cobrança. Cadastro simulado em memória. | `app/docs/RELATO-ARQUIVO.md:45711` |
-| FURO4, sombra de 90 dias | 73 ausências posteriores à entrega, 50 aprovadas na competência 09. | `app/docs/BACKLOG.md:2552` `app/docs/RELATO.md:13758` |
-| Estoque histórico da pauta do beco | 135 dias de 31 colabs na 09 exportada, 140 dias de 35 colabs na aberta. | `app/docs/RELATO-ARQUIVO.md:47855` |
-| Impacto m4 | Zero alterações de limite, corte ou empresa encontradas em 120 dias de trilha incompleta. Universo de 562 ativos, quatro empresas. | `app/docs/RELATO.md:1557` |
-| Competência 10, empresas 2 e 3 | 96 colabs com diferença entre 597 gravados, 58 sem fechamento. Valor efetivamente pago fora do sistema desconhecido. | `app/docs/RELATO.md:14261` |
-| ORDEM-CADASTRO-CELULA | 15 colabs, 106 dia-colab contrafactuais, pertencentes à f1. | `app/docs/BACKLOG.md:2217` |
-
-**Lacuna:** colabs e dias efetivamente atingidos pelos cinco bloqueios m9, minutos por competência e dinheiro exportado errado [nao verificado].
-
-### Sonda mínima pendente
-
-Em sombra, usando as funções reais e a janela da competência do fato:
-
-1. Medir divergências das guardas K6, K9 e K10 por empresa, competência e colaborador. Repetir a medida contratual com o cadastro real, destino dos chamados e hash intacto da 09. `app/folha/export.py:668-740` `app/docs/CORTES.md:652`
-2. Medir o universo exposto por `alcance_celulas_geradas`, pelo juiz real do beco e por `turnos_do_colab` no abandono. Contabilizar separadamente as filhas legadas cuja identidade histórica seja indeterminada. `app/ponto/services/cadastro_futuro.py:20-35` `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104-111` `app/ponto/management/commands/marcar_abandono_provisorio.py:51-71`
-3. Medir as diferenças por rubrica com `q1_vigente_x_gravado` e a leitura existente de devido versus pago, classificando as causas. `app/folha/services/vigia_txt.py:207-271` `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:98-142`
-
-Incidência histórica das corridas concorrentes [nao verificado]. A trilha disponível nas medições anteriores tem cobertura incompleta. `app/docs/RELATO.md:1557`
-
-Entregar tabela de classe, competência, colabs únicos, dias únicos, minutos e dinheiro exportado errado. Aplicar a estratificação e o limite da ENTRADA-DE-OBRA à medida resultante. `app/docs/CORTES.md:752,759`
-
-## 3. Apetite e próximo despacho
-
-O corte ENTRADA-COM-APETITE-V2 já exige teto escrito no contrato das obras vivas na próxima colheita do verificador. O teto contratual desta obra [nao verificado]. `app/docs/CORTES.md:922` `app/docs/BACKLOG.md:2552`
-
-**Construtor m10 pendente do corte de ordem, da medida e do teto.** `CLAUDE.md:204-225` `app/docs/CORTES.md:922`
-
-A cópia lida ainda consulta a lavra antes do atomic e compõe K9 diretamente com K6. A correspondência integral com a m9 `f309e69d1` está [nao verificado]. `app/ponto/portas/celula.py:248-267` `app/folha/export.py:728-740`
-
-
-
-_5956 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5957 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
