@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 12:03:18.** Transcript: `3d5134d2-b87c-4e6c-8dd0-acb42270d738.jsonl` (5.4 MB). Acoes na janela: **178**.
+**Medido em 21/12/2026 12:08:57.** Transcript: `3d5134d2-b87c-4e6c-8dd0-acb42270d738.jsonl` (5.4 MB). Acoes na janela: **180**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:04:39 | Bash | Record NOTURNO closure with comp 12 list, commit, rearm wait | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys t=sys.argv[1]; p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=max(k for k in range(1425,min(len(L),1600)) if L[k][:4] in ('- 11','- 12')) L[i+1:i+1]=[f"- {t} colhido NOTURNO-NAO-APURADO lista_comp12/r.rc (12:04 rc=0): lista da comp 12 contada -- DP 91 linhas / 29 colabs (empresa 2; 28 folga + 63 entrada; rubrica 25, 7.495,58 min legais),  ...` |
+| 12:04:26 | Bash |  | `D=logs/NOTURNO-NAO-APURADO/lista_comp12/sonda; head -c 2500 $D/r.md` |
 | 12:01:44 | Bash | Mark ESMERIL rc under FOCO, commit, rearm wait | `bash /tmp/claude-1001/s/969517791432/scratchpad/marca_foco.sh ESMERIL-DA-FABRICA inteira_cb1 12:01 0 && git add app/docs/RELATO.md && git commit -q -F - <<'EOF' RELATO: marca de FOCO da inteira_cb1 da ESMERIL Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> EOF M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout 300 bas ...` |
 | 11:58:55 | Bash | Mark DIA gb2 rc under FOCO, commit, rearm wait | `bash /tmp/claude-1001/s/969517791432/scratchpad/marca_foco.sh DIA-DA-BATIDA-JUIZ-UNICO construtor_gb2 11:58 0 && git add app/docs/RELATO.md && git commit -q -F - <<'EOF' RELATO: marca de FOCO do construtor_gb2 da DIA Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> EOF M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout ...` |
 | 11:57:12 | Bash | Mark RESOLVER-F1 rc under FOCO, commit, rearm wait | `bash /tmp/claude-1001/s/969517791432/scratchpad/marca_foco.sh RESOLVER-F1 verif_f2 11:56 3 && git add app/docs/RELATO.md && git commit -q -F - <<'EOF' RELATO: marca de FOCO do verif_f2 da RESOLVER-F1 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> EOF M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout 300 bash -c "unt ...` |
