@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 16:40** · publicado em **21/12/2026 16:40** (UTC-3)
+> Ultima resposta processada: **21/12/2026 16:44** · publicado em **21/12/2026 16:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 16:44 · sessao 55f601e75637 · PORTA-MEDE-A-QUE-VAI-SAIR · leitura · origem=Code
+
+RESUMO: achado | proximo: B — reduzir à cura da volta parametrizada e certificar o recorte | onde: app/folha/views.py:148
+
+**DECIDIDO PELA LEI — ENTRADA-COM-APETITE, item (5): B | contestavel.** O teto de duas voltas foi excedido. Cabe reduzir a entrega, conforme `app/docs/CORTES.md:927` e `app/docs/BACKLOG.md:2537`.
+
+### 1. Julgamento do B1
+
+**Saldo da autoridade da porta.**
+
+- A corrida nasce na leitura do pedido seguida da consulta à trava, dentro de `app/folha/porta_export.py:1383-1389`.
+- O polling anterior já consumia essa autoridade, conforme o diff fornecido e `app/folha/porta_export.py:1427-1431`.
+- A candidata acrescenta o risco de apresentar um botão com ação incorreta. Reprodução pela porta de produção, dinheiro errado ou exportação indevida [nao verificado]. Aplica-se o critério de prova de `CLAUDE.md:162-167`.
+- **Dono:** DIA-DA-BATIDA-JUIZ-UNICO, grupo (b), responsável pelo arquivo, conforme `app/docs/RELATO.md:1377` e `app/docs/BACKLOG.md:2537`.
+
+### 2. Impedimento adicional ao pouso integral [nao verificado]
+
+A candidata deixa **`bloco_do_estado` órfão de produção**. O diff retira seus chamadores e conserva a função, inclusive um teste que inspeciona seu código (`app/folha/views.py:348-358`, `:421`, `app/folha/porta_export.py:1420`, `app/folha/tests/test_b1_portao_he_nasce_desligado.py:73`).
+
+A L-111 exige a retirada do órfão no mesmo commit. O arquivo necessário para isso está proibido nesta fatia. Portanto, p1–p7 integralmente encontram um impedimento independente do B1 (`app/docs/LEIS.md:139`, `CLAUDE.md:168`, `app/docs/BACKLOG.md:2537`).
+
+### 3. Recorte que deve pousar
+
+| Destino | Entrega |
+|---|---|
+| POUSA, após certificação | Volta com empresa, mês e ano, incluindo recusas comuns e HTMX. `app/folha/views.py:148-166`, `app/core/respostas.py:173-192` |
+| POUSA, após certificação | Recusa integral por HE, mensagem, trilha e volta parametrizada. `app/folha/views.py:267-274`, `app/folha/tests/test_he_retem_so_o_colab.py:312-337` |
+| SAI — dona PORTA | Novo GET, sincronização dos botões, swap integral e atualização dos retidos. Recuperar os chamadores anteriores de `bloco_do_estado` no recorte. `app/folha/views.py:320-499`, `app/templates/folha/_estado_da_porta.html:1-58` |
+| SALDO — dona DIA (b) | Corrida interna da autoridade. `app/folha/porta_export.py:1388`, `app/docs/RELATO.md:1377` |
+
+Esse recorte cura diretamente a perda de empresa e competência registrada no caso de origem, utilizando os testes de recusa já escritos. (`x_3_aval.txt:2-4`, `app/folha/tests/test_porta_sem_beco.py:99-160`, `:471-500`).
+
+A certificação de um subconjunto com hash próprio [nao verificado].
+
+### 4. Pode pousar agora?
+
+**Não.**
+
+- **DIFF:** existe o diff fornecido da candidata integral. Falta conferir o recorte efetivamente escolhido.
+- **Inteira:** os 21.194 testes verdes são reportados pelo verif_p7. Certificação independente e inteira do recorte [nao verificado]. O certificado exige o SHA que pousa (`bin/pista_certifica.sh:54-56`).
+- **Opus final:** obrigatório por mão única, pois o diff toca `folha/`. Laudo final [nao verificado]. (`CLAUDE.md:159-174`, `bin/mao_unica.py:233-242`).
+- **APROVA-DIFF:** a exigência mecânica do recibo por digest alcança `bin/`, migrations e petrea. A mão única deste recorte exige opus final. (`bin/disjuntor.py:2587-2606`).
+- **FOCO-NO-TXT-2112-1145:** texto e condições de vigência [nao verificado].
+
+**Próximo passo:** recortar a entrega, registrar os saldos com seus donos e certificar a árvore reduzida pelo rito de pouso, sem abrir p8 de cura. (`app/docs/CORTES.md:927`, `CLAUDE.md:168-174`).
+
+Nenhum arquivo foi criado, editado ou apagado.
 
 ## 21/12 16:40 · sessao deeb25ae4773 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
 
@@ -786,56 +834,4 @@ Sintaxe Python conferida. Execução da BASE, cura, mutantes e suite [nao verifi
 
 LEI-AKITA: origem=app/folha/views.py:269,353, testemunha=app/folha/porta_export.py:1367 e app/folha/export.py:879, RED=testes acima, quem-mais-le=app/templates/folha/index.html:135 e app/templates/folha/exportar.html:62, juizes novos=0, padrao=fonte unica (app/docs/GLOSSARIO.md:11).
 
-## 21/12 13:44 · sessao 123884934e8f · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 0 | proximo: corrigir elegibilidade após polling e gravação da recusa integral por HE | onde: app/templates/folha/_estado_da_porta.html:31
-
-## Bloqueios
-
-**B1 — O polling conserva a elegibilidade anterior à conferência.**
-
-A prévia grava `data-elegivel` inicialmente. O polling atualiza o estado da porta, mas continua usando aquele valor para esconder ou desabilitar o formulário. (`app/folha/views.py:502`, `app/templates/folha/_estado_da_porta.html:31-33`)
-
-Contra-exemplo: uma empresa com um único colaborador retido por HE, cujo retrato é corrigido durante a medição. A conferência termina verde, o colaborador passa a elegível, mas o botão permanece escondido. O próprio job atualiza o retrato antes de concluir. (`app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:254-257`, `app/folha/tests/test_he_retem_so_o_colab.py:396-410`)
-
-O teste atual mantém a elegibilidade constante durante o polling. Falta exercitar sua mudança nos dois sentidos. (`app/folha/tests/test_fechamento_para_folha.py:528-558`)
-
-**B2 — A recusa integral por HE escapa do contrato de gravação.**
-
-Quando todos estão retidos, a view devolve diretamente `HttpResponse` com a lista e o link de volta. Esse ramo não passa pelo envelope nem pelo registrador de recusa. Fere a LEI-AKITA 7 e o contrato da ação crítica. (`app/folha/views.py:263-272`, `app/core/recusa_critica.py:9-14`, `CLAUDE.md:26-28`)
-
-O selo AST deixa passar esse caso porque procura respostas com status explícito ≥ 400 e chamadas de mensagens de erro. O teste de HE confirma a lista e a ausência de TXT, mas não exige uma linha de recusa. (`app/core/tests/test_contrato_recusa_critica.py:58-71`, `app/folha/tests/test_he_retem_so_o_colab.py:312-331`)
-
-## Censo das dez voltas
-
-| Saída | Resultado | Evidência |
-|---|---|---|
-| Sem permissão | Dashboard | `app/folha/views.py:129` |
-| Método inválido | Exportar | `app/folha/views.py:131` |
-| Entrada inválida | Guarda original | `app/folha/views.py:143` |
-| Conferência ou divergência | Tripla preservada | `app/folha/views.py:166` |
-| Integração inválida | Tripla preservada | `app/folha/views.py:173` |
-| Sem fechamento | Tripla preservada | `app/folha/views.py:196` |
-| Todos retidos por HE | Link preserva tripla, B2 | `app/folha/views.py:272` |
-| Sem eventos | Tripla preservada | `app/folha/views.py:273` |
-| Layout inválido | Tripla preservada | `app/folha/views.py:277` |
-| Sucesso | Attachment | `app/folha/views.py:300` |
-
-A preservação dos seletores vale para empresas visíveis. Empresas inativas e de diagnóstico continuam excluídas pela autoridade existente. (`app/folha/views.py:94-105`, `app/colaboradores/queries.py:78-87`)
-
-## Demais verificações
-
-- **LEI-AKITA 2 — verde.** Os cinco rótulos derivam de `estado_da_porta`. A regra temporal permanece na autoridade original. (`app/folha/views.py:324-348`, `app/folha/porta_export.py:1367-1407`)
-- **Outra empresa e competência — verde.** P2 exercita a resposta atrasada antes do aborto, com o alvo conectado. M3 morreu nas duas telas. (`app/folha/tests/test_fechamento_para_folha.py:484-526`, `x_4_placar.txt:5`)
-- **Clique humano — verde.** O polling envia GET e atualiza os botões. Os testes exigem zero POST e zero exportação antes do segundo clique. (`app/folha/tests/test_fechamento_para_folha.py:823-849`)
-- **PROIBIDOS — verde.** O diff base→HEAD não altera `porta_export.py` nem `urls.py`. A rota de estado já existia na base. (`app/folha/urls.py:25`, `app/folha/porta_export.py:1448-1462`)
-- **Sem fechamento e sem permissão — verde.** As guardas permanecem e possuem testemunhas. (`app/folha/tests/test_porta_sem_beco.py:154-162`, `:493-499`)
-- **Envelope p3 — verde nos cinco ramos de `recusou`.** `redirect_htmx=False` conserva o retorno anterior dos demais chamadores. O registrador é chamado uma vez antes da resposta comum ou HTMX. (`app/core/respostas.py:125`, `:157-186`, `app/folha/tests/test_porta_sem_beco.py:111-127`)
-
-## Placar recebido
-
-Controle verde, RED vermelho, M1–M4 mortos. A volta completa reporta 21.191 testes com sucesso. (`x_4_placar.txt:1-6`, `x_5_volta.txt:19-21`) [nao verificado]
-
-Execução independente dos testes, ocorrência dos dois bloqueios em produção e impacto em colaboradores [nao verificado]. [nao verificado]
-
-_6220 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6221 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
