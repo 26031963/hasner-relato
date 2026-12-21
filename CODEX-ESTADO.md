@@ -1,7 +1,85 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 20:40** · publicado em **21/12/2026 20:40** (UTC-3)
+> Ultima resposta processada: **21/12/2026 20:45** · publicado em **21/12/2026 20:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 20:45 · sessao f34c34eee8b6 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: recuperar a testemunha de APPLY da foto vazia com alvo congelado | onde: bin/tests/test_reversao_o263.sh:351
+
+## 1. Cobertura da rev1
+
+| Cobertura | Parecer | Testemunha atual |
+|---|---|---|
+| 28 derivados | Verde | `app/ponto/tests/test_reversao_mensal.py:30-37` |
+| Conversão dos campos reais | Verde | `app/ponto/tests/test_reversao_mensal.py:39-60` |
+| Motor e oráculo | Verde | `bin/tests/test_reversao_o263.sh:246-265` |
+| Abertura exclusiva `x` | Verde | `bin/tests/test_reversao_o263.sh:267-291` |
+| Guarda e identidade do restore | Verde | `bin/tests/test_reversao_o263.sh:368-424,450-465` |
+| Snapshot e restore integrados | Recuperada | `bin/ensaio_reversao_o263_sombra.sh:174-222` |
+| Rollback real após divergência | Recuperada | `bin/ensaio_reversao_o263_sombra.sh:140-171` |
+| APPLY da foto vazia com universo alterado | **Bloqueia** | `bin/tests/test_reversao_o263.sh:351-366` |
+
+**Bloqueio 1.** O verificador da rev2 registrou a perda do APPLY real da foto vazia após desligamento e entrada de colaboradores. O host atual exercita esse cenário somente em DRY. O ensaio integrado exige mensais e diários presentes na foto. Portanto, aquela cobertura permanece perdida. `x_7_verif_rev2.md:13`, `bin/tests/test_reversao_o263.sh:351-366`, `bin/ensaio_reversao_o263_sombra.sh:114`
+
+Contraexemplo adversarial: trocar `if dry:` por `if dry or not mensais:` imediatamente antes de `transaction.set_rollback(True)`. Um APPLY de foto vazia reverteria as exclusões indevidamente. O caso vazio do host, a pista e os ensaios apresentados continuariam verdes. Contraexemplo estático, execução [nao verificado]. `bin/restore_o263_comp10.py:170-171`, `bin/tests/test_reversao_o263.sh:351-366`, `app/ponto/tests/test_reversao_mensal.py:245-266`, `bin/ensaio_reversao_o263_sombra.sh:114`
+
+## 2. Controle integrado e M4 — VERDE [nao verificado]
+
+Os sete passos foram registrados como OK em ambas as competências.
+
+| Passo | 11/2026 | 12/2026 |
+|---|---:|---:|
+| Foto — alvo | 654 | 603 |
+| Recálculo — processados | 654 | 603 |
+| Restore APPLY | OK | OK |
+| Conferência dos derivados | 17.192 valores | 16.660 valores |
+| Divergência provocada e rollback | OK | OK |
+| DRY e rollback | OK | OK |
+| Independência das competências e integridade da foto | OK | OK |
+
+`x_9_ensaio_controle.log:4-7,74-82,210-219`
+
+**M4 morreu pela causa esperada.** Passou pela foto, recálculo, APPLY normal e conferência. A divergência provocada chegou à comparação posterior e produziu `AssertionError: rollback APPLY: FM=False DiaPago=False`, com RC 1. `x_a_ensaio_M4.log:74-110`, `x_4_placar.txt:7` [nao verificado]
+
+O código exige a mensagem específica de divergência mensal e compara integralmente FM e DiaPago após o rollback, inclusive IDs e carimbos. A testemunha integrada recupera o contraexemplo original da rev2. `bin/ensaio_reversao_o263_sombra.sh:140-171`
+
+### Achado de fila 1 — recusas do oráculo
+
+O controle registrou 65 recusas de lavratura na competência 11 e 126 na 12. A porta contabiliza colaboradores processados mesmo diante de `RecusaDeProcedencia` do oráculo. O ensaio comprova a reversão, mas o sucesso integral da relavratura do oráculo permanece [nao verificado]. `x_9_ensaio_controle.log:9-73,84-209`, `app/ponto/services/fechamento.py:1533-1559`
+
+A origem dessas recusas na base ou na candidata permanece [nao verificado].
+
+## 3. Carga e origem dos instrumentos — VERDE [nao verificado]
+
+- O host resolve a raiz da candidata pelo próprio caminho e carrega os instrumentos por caminho explícito. `bin/tests/test_reversao_o263.sh:5-24,89-96`
+- A carga ocorre uma vez em `setUpModule`, antes dos testes. O RED registra RC 5. `bin/tests/test_reversao_o263.sh:98-111`, `x_4_placar.txt:2`
+- O ensaio copia os instrumentos da candidata e confere a origem dos módulos importados. `bin/ensaio_reversao_o263_sombra.sh:21-27,71-75`
+- Controle, RED e M1–M3 apresentam os resultados esperados. `x_4_placar.txt:1-5`
+
+## 4. Fábrica e isolamento — VERDE pelo diff fornecido [nao verificado]
+
+Suite, montagem, wrapper, disjuntor e runner estão fora dos arquivos alterados nos diffs apresentados. `x_1_diff.patch:1`, `x_8_diff_rev3.patch:1,245`, `x_b_construtor_rev4.md:4-5`, `app/docs/CORTES.md:751`
+
+A guarda de produção permanece nas duas entradas executáveis. Antes de importar os instrumentos, o ensaio exige banco efetivo `sombra`, tenant `juliani` e ausência de transação externa. `bin/snapshot_o263_comp10.py:45-67,195`, `bin/restore_o263_comp10.py:198`, `bin/ensaio_reversao_o263_sombra.sh:59-75`
+
+A porta existente monta o app da candidata em leitura somente e utiliza as configurações da sombra. `bin/sombra.sh:182-192,618-628`, `app/config/settings/sombra.py:47-51`
+
+## 5. Rev4 — VERDE [nao verificado]
+
+A guarda `${ESTAGIO:?}` está presente nos argumentos do trap, conforme a correção apresentada. `$SONDA` está em `rm -f`, permitido pelo selo. `bin/ensaio_reversao_o263_sombra.sh:19`, `bin/tests/test_rm_com_guarda.sh:4-9`, `x_b_construtor_rev4.md:4-11`
+
+Executei somente o varredor em memória, em leitura: **233 scripts, zero violações** do contrato de `rm` recursivo e `rmdir`. `bin/tests/test_rm_com_guarda.sh:23-60`
+
+A volta da rev4 registra o SHA solicitado, 21.191 testes, 143 selos de host verdes e RC 0. `x_5_volta.txt:29-39` [nao verificado]
+
+## 6. Dinheiro e exportada — VERDE quanto ao código [nao verificado]
+
+O restore continua pela porta canônica, incluindo a trilha de competência exportada. Os diffs apresentados preservam a lógica de cálculo e de exportação. `bin/restore_o263_comp10.py:153-158`, `app/ponto/services/fechamento.py:1744-1756`, `x_8_diff_rev3.patch:1`
+
+Estado efetivo dos dados em produção e identidade Git independente da cópia [nao verificado].
+
+**Conclusão:** os dois defeitos centrais da rev2 foram corrigidos e a guarda da rev4 está conforme. Permanece o bloqueio de cobertura do APPLY da foto vazia, pelo requisito explícito de preservar toda a cobertura da rev1. `bin/ensaio_reversao_o263_sombra.sh:140-222`, `bin/tests/test_reversao_o263.sh:98-111,351-366`
 
 ## 21/12 20:40 · sessao f0445024c99c · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
 
@@ -694,619 +772,4 @@ RESUMO: diverge 2 | proximo: corrigir a redacao e seguir tr6; colher volta_rev4b
 
 Hash Git e logs brutos [nao verificado]. Nenhum arquivo alterado.
 
-## 21/12 19:09 · sessao 8ed930ee80a1 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | fila 0 | proximo: rodar na sombra | onde: app/ponto/motor_calculo_v2.py:273-276,2161,2192-2193
-
-- A modalidade vem dos carimbos financeiros `pausa_pre_assinalada_min` e `pausa_pre_assinalada_duracao`. (`app/ponto/motor_calculo_v2.py:273-276,2161,2192-2193`)
-- O trabalhado considera os minutos fora da janela de HE, conforme a L-093. A classificação usa a cobrança efetiva do DiaPago, acompanhada dos valores originais do motor para conferência. (`app/ponto/motor_calculo_v2.py:1331-1354`; `app/ponto/services/dia_pago.py:199-209,293-298`)
-- Universo conferido de 141 dias, sendo 76 da competência 11 e 65 da 12. (`x_1_universo.txt:1-141`, anexo fornecido)
-- Execução na sombra e disponibilidade dos mesmos carimbos na main [nao verificado]. A sonda declara eventual ausência dos campos explicitamente.
-
-```python
-import json
-import sys
-from collections import defaultdict
-from datetime import date, datetime
-from types import SimpleNamespace
-from unittest.mock import patch
-
-from django.db import connection, transaction
-
-from escala.utils import (
-    _esc_vigente_do_dia,
-    minutos_previstos_do_dia,
-)
-from ponto.models import DiaPago
-from ponto.services import dia_pago, fechamento
-
-
-ANO = 2026
-AGORA = datetime.fromisoformat("2026-12-21T16:52:00-03:00")
-NV = "[nao verificado]"
-
-# x_1_universo.txt:1-141
-# Colaborador, competencia, datas MM-DD.
-UNIVERSO = """
-1000 11 10-27
-1022 11 11-13 11-17
-1031 12 11-27
-1036 12 12-11 12-15
-1044 12 12-03
-1047 12 12-14
-1060 12 12-15
-1061 12 11-27
-1067 12 12-04 12-11
-1108 12 12-19
-1112 12 12-18
-112 12 12-11
-171 11 11-02
-217 12 12-10
-220 11 11-12
-331 11 10-31 11-04 11-18
-331 12 11-24 12-02 12-10 12-12 12-16
-334 11 11-05 11-11
-340 11 10-26 11-11
-346 11 10-24 11-02 11-07 11-08 11-15 11-20
-346 12 11-21 11-28
-363 12 11-30
-373 11 10-22 10-24 10-26 10-28
-399 11 11-03 11-07
-399 12 11-23 11-27 12-01 12-03 12-15
-416 11 10-23 11-06 11-08 11-10 11-16
-416 12 11-22 12-06
-439 12 12-15
-476 11 10-24
-502 11 11-12 11-20
-504 11 11-19
-504 12 11-23 12-02 12-08
-516 12 11-23
-521 11 11-11
-564 11 10-30 11-16
-599 11 11-15
-610 11 11-02 11-08
-612 12 12-15
-622 11 10-27 11-04
-622 12 11-26
-63 12 12-11
-634 11 11-15
-670 11 11-02
-707 12 12-08
-712 11 10-29
-712 12 12-17
-735 12 11-30 12-15
-736 11 10-30 11-03
-749 12 12-09
-787 12 11-30 12-02
-788 11 10-26 11-03
-788 12 11-24 11-27 11-29 12-13
-820 11 10-26 10-27 11-08 11-10
-829 11 10-22 11-03 11-06 11-10 11-20
-829 12 11-27
-833 11 11-03
-833 12 12-02 12-09
-860 12 12-06 12-08 12-10 12-12
-864 11 11-14
-898 12 11-30
-911 11 10-26
-922 11 11-04 11-07 11-16 11-17 11-18
-922 12 11-21 11-28 12-08 12-13
-934 11 11-07
-935 12 12-08
-944 11 10-23 10-26 11-03
-945 11 10-29
-947 11 11-06
-952 12 12-07
-962 11 10-28 10-31
-962 12 12-05
-983 11 10-27 11-06 11-20
-983 12 12-04 12-20
-995 12 12-15
-"""
-
-
-class ErroSonda(RuntimeError):
-    pass
-
-
-def serializar(registro):
-    return "JSONDUMP " + json.dumps(
-        registro, allow_nan=False, sort_keys=True
-    )
-
-
-def emitir(**registro):
-    print(serializar(registro), flush=True)
-
-
-def detalhe_erro(exc):
-    detalhe = {
-        "tipo": type(exc).__name__,
-        "mensagem": str(exc),
-    }
-    if exc.__cause__ is not None:
-        detalhe["causa"] = {
-            "tipo": type(exc.__cause__).__name__,
-            "mensagem": str(exc.__cause__),
-        }
-    return detalhe
-
-
-def universo():
-    grupos = defaultdict(list)
-
-    for linha in UNIVERSO.strip().splitlines():
-        cid, mes, *datas = linha.split()
-        grupos[int(cid), int(mes)].extend(
-            date.fromisoformat(f"{ANO}-{d}") for d in datas
-        )
-
-    registros = [
-        (cid, mes, dia)
-        for (cid, mes), datas in grupos.items()
-        for dia in datas
-    ]
-
-    if len(registros) != 141 or len(set(registros)) != 141:
-        raise ErroSonda("universo x_1 incompleto ou duplicado")
-
-    for mes, ncolabs, ndias in ((11, 36, 76), (12, 38, 65)):
-        recorte = [r for r in registros if r[1] == mes]
-        if len(recorte) != ndias:
-            raise ErroSonda(f"universo divergente na competencia {mes}")
-        if len({r[0] for r in recorte}) != ncolabs:
-            raise ErroSonda(f"colabs divergentes na competencia {mes}")
-
-    return grupos
-
-
-def apurar(cid, mes):
-    # Mesmo caminho de x_2_sonda_diff_modelo.py.
-    # app/ponto/services/fechamento.py:648-676,991-994,1377,2159
-    recalcular = fechamento.recalcular_fechamento_mes
-    forma_original = fechamento._forma_da_leitura
-    captura = {}
-
-    def colher(objeto, retornar_objeto):
-        chamador = sys._getframe(1)
-
-        if chamador.f_code is recalcular.__code__:
-            dados = chamador.f_locals
-            if dados.get("fechamento") is objeto:
-                resultado = dados["resultado"]
-
-                captura.update(
-                    colab=dados["colab"],
-                    janela=(dados["_data_ini"], dados["_data_fim"]),
-                    celulas=dados["_cels_lote"],
-                    resultado=resultado,
-                    insumos=dict(
-                        periodos=resultado.periodos,
-                        ft_certa=dados["_ft_certa"],
-                        ft_feriado=dados["_ft_feriado"],
-                        ft_sem_escala=dados["_ft_sem_escala"],
-                        orfaos_por_dia=dados["_orfaos_por_dia"],
-                        faltas_por_dia=dados["_faltas_por_dia"],
-                        atraso_por_dia=dados["_atrasos_dia"],
-                        credito_por_dia=dados["_creditos_dia"],
-                        reflexo_dsr=objeto.horas_reflexo_dsr,
-                        banco=objeto.saldo_banco_horas,
-                        abono_por_dia=dados["_abono_dia"],
-                        previsto_por_dia=dados["_prev_dia_m"],
-                        realizado_por_dia=dados["_real_dia_m"],
-                        dia_da_jornada=resultado.dia_da_jornada,
-                        furos_do_motor=dados["_furos_afirmaveis"],
-                    ),
-                )
-
-        return forma_original(objeto, retornar_objeto)
-
-    with patch.object(fechamento, "_forma_da_leitura", new=colher):
-        leitura = recalcular(
-            mes,
-            ANO,
-            colaborador_ids=[cid],
-            somente_leitura=True,
-            lavrar_dias_pagos=False,
-            retornar_objeto=True,
-            propagar_falha=True,
-            agora=AGORA,
-        )
-
-    if cid not in leitura:
-        raise ErroSonda("fechamento ausente no retorno")
-
-    if not captura or captura["colab"].pk != cid:
-        raise ErroSonda("fechamento sem apuracao corrente capturada")
-
-    return captura
-
-
-def montar_diario(mes, captura):
-    # Lavratura real com destino em memoria, como x_2.
-    # app/ponto/services/dia_pago.py:160-209,293-298,377-396
-    linhas = []
-
-    destino = SimpleNamespace(
-        filter=lambda **filtros: SimpleNamespace(delete=lambda: None),
-        bulk_create=linhas.extend,
-    )
-
-    with patch.object(DiaPago, "objects", new=destino):
-        total = dia_pago.lavrar(
-            captura["colab"],
-            mes,
-            ANO,
-            versao="motor",
-            **captura["insumos"],
-        )
-
-    por_data = {
-        linha.data: linha
-        for linha in linhas
-        if linha.tipo == DiaPago.TIPO_DIA
-    }
-
-    ajustes = [
-        linha for linha in linhas
-        if linha.tipo == DiaPago.TIPO_AJUSTE
-    ]
-
-    if (
-        len(ajustes) != 1
-        or len(por_data) + 1 != total
-        or total != len(linhas)
-    ):
-        raise ErroSonda("materializacao do DiaPago incompleta ou duplicada")
-
-    return por_data
-
-
-def periodos_por_dia(resultado):
-    # Agrupamento pela jornada decidida pelo motor.
-    # app/ponto/motor_calculo_v2.py:327,1190-1198,3121
-    por_dia = defaultdict(list)
-
-    for periodo in resultado.periodos:
-        dia = resultado.dia_da_jornada.get(id(periodo))
-        if dia is None:
-            raise ErroSonda("periodo sem dia da jornada")
-        por_dia[dia].append(periodo)
-
-    return por_dia
-
-
-def ler_pausa(periodos):
-    # app/ponto/motor_calculo_v2.py:273-276
-    # Fixa: carimbo min preenchido, duracao zero (:2161).
-    # Duracao: ambos preenchidos (:2192-2193).
-    if any(
-        not hasattr(p, "pausa_pre_assinalada_min")
-        or not hasattr(p, "pausa_pre_assinalada_duracao")
-        for p in periodos
-    ):
-        return NV, NV, NV, NV
-
-    marcados = [
-        p for p in periodos
-        if p.pausa_pre_assinalada_min is not None
-    ]
-
-    if not marcados:
-        return "nenhuma", 0.0, 0.0, 0.0
-
-    cadastrada = sum(
-        float(p.pausa_pre_assinalada_min) for p in marcados
-    )
-    duracao = sum(
-        float(p.pausa_pre_assinalada_duracao) for p in marcados
-    )
-
-    # A pausa fixa pode ser recortada pela janela do par.
-    # app/ponto/motor_calculo_v2.py:2159-2162,3185-3195
-    descontada = sum(
-        float(p.intra_descontada) for p in marcados
-    )
-
-    modalidades = {
-        "por duracao" if p.pausa_pre_assinalada_duracao > 0
-        else "fixa"
-        for p in marcados
-    }
-
-    modalidade = (
-        modalidades.pop() if len(modalidades) == 1 else "mista"
-    )
-
-    return modalidade, cadastrada, duracao, descontada
-
-
-def ler_previsto(captura, dia):
-    colab = captura["colab"]
-    celulas = captura["celulas"]
-
-    # Autoridade consultada por MotorBase._previsto_do_dia.
-    # app/ponto/motor_calculo_v2.py:1385-1442
-    # app/escala/utils.py:2395-2484
-    previsto_motor = float(
-        minutos_previstos_do_dia(colab, dia, celulas=celulas)
-    )
-
-    if previsto_motor == 0:
-        return 0.0, 0.0
-
-    # Bruto geometrico pelos marcos da escala vigente.
-    # app/escala/utils.py:2307-2359
-    # app/escala/models.py:1245-1277,713-719
-    escala = _esc_vigente_do_dia(colab, dia, celulas=celulas)
-
-    if escala is None:
-        raise ErroSonda("previsto positivo sem escala vigente")
-
-    hi, hf, _, _ = escala.marcos_do_dia(dia, celulas=celulas)
-    bruto = float(escala.tipo_escala._jornada_bruta_cadastro(hi, hf))
-
-    if bruto < previsto_motor:
-        raise ErroSonda("previsto do motor superior ao bruto")
-
-    return bruto, previsto_motor
-
-
-def excesso_de(cobrado, deficit):
-    if deficit == NV:
-        # Com desconto zero, o excesso e necessariamente zero.
-        return 0.0 if cobrado == 0 else NV
-
-    # Nove casas apenas para eliminar ruido de ponto flutuante.
-    return round(max(0.0, cobrado - deficit), 9)
-
-
-def classificar(modalidade, excesso):
-    if modalidade == "por duracao" and excesso != NV and excesso > 0:
-        return "A"
-
-    if modalidade == "fixa" or excesso == 0:
-        return "B"
-
-    return "C"
-
-
-def medir_dia(cid, mes, dia, captura, diario, periodos):
-    ini, fim = captura["janela"]
-
-    if not ini <= dia <= fim:
-        raise ErroSonda(f"dia {dia} fora da janela da competencia")
-
-    ps = periodos.get(dia, [])
-    modalidade, pausa, duracao, pausa_descontada = ler_pausa(ps)
-    bruto, previsto_motor = ler_previsto(captura, dia)
-
-    # A pausa fixa ja esta deduzida pelo juiz do previsto.
-    # A duracao ainda precisa sair da mesma base.
-    # app/escala/utils.py:2471-2484
-    # app/ponto/motor_calculo_v2.py:2048-2053
-    liquido = (
-        previsto_motor - duracao if duracao != NV else NV
-    )
-
-    # Mesma grandeza de trabalho real usada pelo teto L-093.
-    # app/ponto/motor_calculo_v2.py:1335-1346
-    trabalhado = sum(
-        float(p.minutos_trabalhados or 0)
-        + float(p.minutos_fora_janela or 0)
-        for p in ps
-    )
-
-    deficit = (
-        max(0.0, liquido - trabalhado) if liquido != NV else NV
-    )
-
-    # Valores originais produzidos pelo motor.
-    # app/ponto/motor_calculo_v2.py:232-233,1331-1354
-    atraso_motor = sum(float(p.minutos_atraso or 0) for p in ps)
-    antecipada_motor = sum(
-        float(p.minutos_saida_antecipada or 0) for p in ps
-    )
-
-    # Cobranca efetiva pela mesma lavratura usada em x_2.
-    # app/ponto/services/dia_pago.py:199-209,293-298
-    linha = diario.get(dia)
-    atraso = round(
-        float(getattr(linha, "horas_atraso", 0.0)) * 60, 9
-    )
-    antecipada = round(
-        float(getattr(linha, "horas_saida_antecipada", 0.0)) * 60, 9
-    )
-
-    excesso = excesso_de(atraso + antecipada, deficit)
-    excesso_motor = excesso_de(
-        atraso_motor + antecipada_motor, deficit
-    )
-
-    return dict(
-        tipo="DIA",
-        colab=cid,
-        competencia=f"{ANO}-{mes:02d}",
-        dia=dia.isoformat(),
-        modalidade=modalidade,
-        previsto_bruto_min=bruto,
-        previsto_motor_min=previsto_motor,
-        pausa_pre_assinalada_min=pausa,
-        pausa_pre_assinalada_descontada_min=pausa_descontada,
-        pausa_pre_assinalada_duracao_min=duracao,
-        previsto_liquido_min=liquido,
-        trabalhado_min=trabalhado,
-        deficit_efetivo_min=deficit,
-        atraso_min=atraso,
-        antecipada_min=antecipada,
-        excesso_min=excesso,
-        classe=classificar(modalidade, excesso),
-        atraso_motor_min=atraso_motor,
-        antecipada_motor_min=antecipada_motor,
-        excesso_motor_min=excesso_motor,
-        classe_motor=classificar(modalidade, excesso_motor),
-    )
-
-
-def resumir(mes, registros, esperados, erros):
-    competencia = f"{ANO}-{mes:02d}"
-    dias = [
-        r for r in registros
-        if r["competencia"] == competencia
-    ]
-
-    classes = {}
-
-    for classe in ("A", "B", "C"):
-        linhas = [r for r in dias if r["classe"] == classe]
-        conhecidos = [
-            r["excesso_min"]
-            for r in linhas
-            if r["excesso_min"] != NV
-        ]
-
-        desconhecidos = len(linhas) - len(conhecidos)
-        soma = round(sum(conhecidos), 9)
-
-        classes[classe] = {
-            "colabs": len({r["colab"] for r in linhas}),
-            "dias": len(linhas),
-            "minutos_excesso": NV if desconhecidos else soma,
-            "minutos_excesso_conhecidos": soma,
-            "dias_excesso_nao_verificado": desconhecidos,
-        }
-
-    emitir(
-        tipo="RESUMO",
-        competencia=competencia,
-        dias_esperados=esperados,
-        dias_medidos=len(dias),
-        dias_pendentes=esperados - len(dias),
-        erros=erros,
-        dias_modalidade_nao_verificada=sum(
-            r["modalidade"] == NV for r in dias
-        ),
-        classes=classes,
-    )
-
-
-def main():
-    registros = []
-    erros = 0
-    erros_por_mes = defaultdict(int)
-
-    try:
-        grupos = universo()
-
-        # Guardas da sonda x_2.
-        if (
-            connection.settings_dict["HOST"] != "sombra_db"
-            or not connection.get_autocommit()
-        ):
-            raise ErroSonda(
-                "use sessao autocommit configurada para sombra_db"
-            )
-
-        with transaction.atomic(durable=True):
-            with connection.cursor() as cursor:
-                cursor.execute(
-                    "SET TRANSACTION ISOLATION LEVEL "
-                    "REPEATABLE READ, READ ONLY"
-                )
-                cursor.execute(
-                    "SELECT current_database(), current_schema()"
-                )
-                banco, schema = cursor.fetchone()
-
-            if (banco, schema) != ("sombra", "juliani"):
-                raise ErroSonda("banco ou schema fora do alvo")
-
-            emitir(
-                tipo="INICIO",
-                banco=banco,
-                schema=schema,
-                agora=AGORA.isoformat(),
-                dias_esperados=141,
-                unidade="minutos",
-                campo_modalidade=(
-                    "app/ponto/motor_calculo_v2.py:"
-                    "273-276,2161,2192-2193"
-                ),
-            )
-
-            for (cid, mes), datas in sorted(grupos.items()):
-                etapa = "fechamento"
-
-                try:
-                    with transaction.atomic():
-                        captura = apurar(cid, mes)
-
-                        etapa = "dia_pago"
-                        diario = montar_diario(mes, captura)
-
-                        etapa = "periodos"
-                        periodos = periodos_por_dia(
-                            captura["resultado"]
-                        )
-
-                        lote = []
-                        for dia in sorted(datas):
-                            etapa = f"dia {dia.isoformat()}"
-                            lote.append(
-                                medir_dia(
-                                    cid, mes, dia, captura,
-                                    diario, periodos
-                                )
-                            )
-
-                        etapa = "JSON"
-                        saidas = [serializar(r) for r in lote]
-
-                        if transaction.get_rollback():
-                            raise ErroSonda(
-                                "transacao do colab marcada para rollback"
-                            )
-
-                        transaction.set_rollback(True)
-
-                except Exception as exc:
-                    erros += 1
-                    erros_por_mes[mes] += 1
-
-                    emitir(
-                        tipo="ERRO",
-                        colab=cid,
-                        competencia=f"{ANO}-{mes:02d}",
-                        etapa=etapa,
-                        dias=[d.isoformat() for d in datas],
-                        erro=detalhe_erro(exc),
-                    )
-
-                else:
-                    registros.extend(lote)
-                    for saida in saidas:
-                        print(saida, flush=True)
-
-            transaction.set_rollback(True)
-
-        resumir(11, registros, 76, erros_por_mes[11])
-        resumir(12, registros, 65, erros_por_mes[12])
-
-    except Exception as exc:
-        erros += 1
-        emitir(tipo="ERRO", fatal=True, erro=detalhe_erro(exc))
-
-    finally:
-        print(
-            f"FIM-DA-SONDA dias={len(registros)} erros={erros}",
-            flush=True,
-        )
-
-    if erros:
-        raise SystemExit(2)
-
-
-main()
-```
-
-_6261 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6262 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
