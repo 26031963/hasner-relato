@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 08:58** · publicado em **21/12/2026 08:59** (UTC-3)
+> Ultima resposta processada: **21/12/2026 09:02** · publicado em **21/12/2026 09:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 09:02 · sessao f99b339faa0c · - · - · origem=Ronald (tmux)
+
+- **Conferência do DP por PK:** `/colaboradores/<pk>/editar/`, que exibe o desligamento, e `/colaboradores/vincular/<pk>/painel/`, para conferir o vínculo e histórico. Verificar `situacao`, `data_demissao`, `data_inicio`, `data_fim` e `ativa`. (`app/colaboradores/urls.py:12,50`, `app/templates/colaboradores/editar.html:281-294`, `app/colaboradores/models.py:323-325`, `app/escala/models.py:1007-1013`).
+- **Porta de correção:** `encerrar_vinculo(ec, data_fim, *, autor=None, motivo='')`, com validação e trilha. O desvínculo disponível na tela fixa o dia de hoje. A existência de tela para corrigir retroativamente apenas `data_fim` está [nao verificado]. (`app/colaboradores/services/vinculo.py:854-880`, `app/escala/views.py:490-514`).
+- **Carimbo do desligamento:** `HistoricoVinculo.criado_em`, gravado na transação de efetivação. Filtrar pelo colaborador, data da demissão e motivo `desligamento`, identificando a efetivação pelo evento emitido em `_efetivar`, distinguindo a intenção agendada. (`app/colaboradores/models.py:584`, `app/colaboradores/services/desligamento.py:155,184,195-205,230-234,258-266`).
+- A confirmação estruturada adicional existe em `LogAuditoria.valor_depois`, que registra `efetivado_em`, `historico_vinculo_id`, situação e data da demissão. Para registros legados sem evidência inequívoca, marcar [nao verificado]. (`app/core/models.py:285-308`, `app/colaboradores/services/desligamento.py:263-266`).
+
+O instante exato do commit está [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
+
+## 21/12 09:01 · sessao 0d1c6c836c3c · - · - · origem=Ronald (tmux)
+
+- T4.2 deve ser chamado por `dia_posterior_ao_desligamento(pessoa, dia)`. O predicado consulta desligamento efetivado conforme `esta_desligado`, que julga a situação gravada. (`app/escala/services/leitor_celula.py:39-46`, `app/colaboradores/services/desligamento.py:27-54`.)
+- Carregar `celulas_do_periodo([pessoa.pk], ini, fim)` e `CargaDaJanela([pessoa], ini, fim).dia_das_batidas(pessoa, ate=agora)`. O primeiro retorna células persistidas, o segundo permite agrupar PKs pelo dia atribuído pelo juiz. (`app/escala/alimentacao.py:54-80`, `app/ponto/turnos.py:3295-3318,3380-3383`, `app/escala/services/previsto_cego.py:155-170`.)
+- A ausência de batida é contemporânea à medição. O `ate` filtra timestamp no universo atualmente apurável, de modo que a ausência histórica no instante da criação permanece [nao verificado]. (`app/ponto/turnos.py:2992-3024,3156-3165`.)
+- O escritor `gerar_celulas_periodo` ainda admite nascimento por vigência declarada, sem consultar T4.2. Fim de vínculo correto corta esse caminho por `vinculo_cobre_a_data`. (`app/ponto/portas/celula.py:1415-1473`, `app/escala/alimentacao.py:197-224`.)
+- `origem='gerada'` é compartilhada pelos escritores de geração e regeneração. Uma edição pode criar uma célula ou mudar sua origem atual. A identificação inequívoca do escritor de nascimento permanece [nao verificado]. (`app/ponto/portas/celula.py:346,749-755,1468-1471`.)
+- O estoque fornecido soma 5.061 células posteriores sem batida própria, distribuídas em 1.645, 1.765, 1.329 e 322. A incidência de nascimentos após a gravação do desligamento ou o pouso permanece [nao verificado]. (`x_1:40,43-45,62`.) [nao verificado]
+
+## 21/12 09:01 · sessao ece97c4f4296 · BO-ROTULO-FILA-DO-VERIF-RF2 · verificador · origem=Code
+
+RESUMO: limpo | bloqueia 0 | fila 1 | proximo: registro E4D e opus final novo | onde: app/chamados/services/fio.py:325
+
+**1. Bloqueio DESENHO da i10b curado.** O wrapper entrega `self._pergunta.resposta_colab` e conserva `self._leitura.respondida_em`, conforme o contrato da composta. A validação continua reduzida pelo ato. (`app/chamados/services/fio.py:314-330`, `app/chamados/models.py:5150-5163`)
+
+**2. Fonte única do texto vigente restabelecida.**
+
+- Web, modelo e fio administrativo conservam a carga convencional. (`app/chamados/views.py:235`, `app/chamados/models.py:2725`, `app/chamados/services/fio.py:349-351,517,567`)
+- GET, janela, C6, espera e correção compartilham o texto da projeção. (`app/api/views.py:1097-1152`, `app/chamados/services/janela_colab.py:94-99`, `app/chamados/juizes.py:1599-1631`, `app/chamados/services/fio.py:252-269`)
+- Cobrança, aviso e consulta avulsa conservam a mesma autoridade. (`app/chamados/services/cobranca.py:48`, `app/chamados/services/aviso_pendencia.py:9`, `app/api/views.py:2471`)
+- `resposta_display` conserva a exceção expressamente autorizada pela F5. (`app/chamados/models.py:4477-4480`, `app/docs/BACKLOG.md:2433`)
+
+Nenhuma segunda definição do texto vigente identificada no delta. (`app/chamados/services/fio.py:325-326`, `app/chamados/models.py:5158-5163`)
+
+**3. Órfão eliminado.** As três asserções de `disputa_id`, disponibilidade de correção e `status_display` permanecem intactas. (`app/folha/tests/test_os6_botao_do_dia_c6.py:319-326`)
+
+**4. Curas anteriores preservadas.**
+
+- B1 — eleição após reabertura preservada. (`app/chamados/services/fio.py:353-377`, `app/api/tests/test_rotulo_da_espera_no_app.py:485-515`)
+- B2 — recuo exclusivo do texto, com convergência comprovada pelos casos de resposta e correção entre consulta e prefetch. (`app/api/tests/test_rotulo_da_espera_no_app.py:517-600`)
+- B3 — carga e julgamento únicos por PK preservados. (`app/chamados/services/pergunta_no_app.py:86-89`, `app/api/tests/test_rotulo_da_espera_no_app.py:602-640`)
+- Preservados o pré-filtro `q_vivas` e a ausência de escrita do par no ORM. (`app/chamados/services/fio.py:314-330,358-369`)
+
+**Evidência fornecida:** controle 450 verdes, RED e M1 com cinco falhas nos casos esperados (x_4:1-3). Volta do hash solicitado com 21.178 testes, zero vermelhos e Ruff verde (x_5:1). [nao verificado]
+
+Nenhuma regressão bloqueante identificada pelo delta, conforme o PRINCÍPIO (`CLAUDE.md:158-174`). Identidade Git, execução independente e ocorrência em produção [nao verificado].
+
+**Fila F1:** registrar a janela aceita na E4D pela sessão coordenadora. O registro ainda está pendente na cópia (`app/docs/BACKLOG.md:2433`). O comentário do serializador sobre a redução do par ficou impreciso, sem efeito funcional (`app/api/views.py:1148-1149`).
+
+**APROVADO pelo verificador para seguir ao opus final novo.**
 
 ## 21/12 08:58 · sessao f6f97baf957b · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
 
@@ -2953,39 +3003,4 @@ A ordem canônica e as autoridades existentes estão em `app/folha/export.py:599
 
 Execução dos testes, cobertura universal e frequência real de concorrências [nao verificado]. Nenhum arquivo alterado. [nao verificado]
 
-## 21/12 08:20 · sessao baadfd203cc3 · - · - · origem=Ronald (tmux)
-
-### Arquivos em comum e trava viva
-
-| Obra em voo | Conflito com oc1 |
-|---|---|
-| DIA grupo (a) | `app/chamados/services/disputa_emissao.py:786-811`. O grupo também tem terceiro sítio, cuja atribuição exata está [nao verificado]. Censo em `app/ponto/tests/test_contract_no_batida_date.py:172-174,233-238`. |
-| DIA grupo (b) | `credito_parcial.py` espera `fechamento.py`. A lista integral do diff do grupo está [nao verificado]. `app/docs/CORTES.md:931`. |
-| DIA grupo (d) | **Conflito direto:** `app/folha/export.py:478` é o sítio da DIA, e `:599-665` é a autoridade de trava necessária a oc1. `app/docs/RELATO.md:1203`. |
-| DIA cl1 | **Conflito direto:** `app/ponto/services/fechamento.py:167` é a fatia cl1, e `:1621-1661,1759-1811` são escritores recebidos em B2. `app/docs/RELATO.md:5`. |
-| O50 c21 | Escopo registrado em `app/escala/services/leitor_celula.py:38`, `app/ponto/supra_juiz.py:215` e `app/escala/services/previsto_cego.py:127`. Não há conflito demonstrado com o núcleo de oc1. Junção e inteira em voo, conforme `app/docs/RELATO.md:1123-1125,1258`. |
-| ESMERIL c420 | Instrumento `bin/tests/test_censo_antes_da_vaga.sh:810`, sem interseção demonstrada no produto. `app/docs/CORTES.md:932`. |
-| RF2b | Conflito caso oc1 migre o consumidor K1 em `app/chamados/services/fio.py`. RF2b recua a leitura do texto do ato e remove teste órfão em `app/folha/tests/test_os6_botao_do_dia_c6.py`. `app/docs/RELATO.md:3,1228`. |
-| NOTURNO | Escopo em `app/ponto/motor_calculo_v2.py:1950`, sem interseção demonstrada com as origens de cadastro. `app/docs/RELATO.md:12554,12652`. |
-
-Os diffs integrais das cópias em voo estão [nao verificado]. A trava se julga por arquivo em comum, conforme `.claude/skills/raias-e-pouso/SKILL.md:36-39`.
-
-**Rito obrigatório:** mão única, RED primeiro pela porta real, censo, mutantes, verificador Codex, inteira verde e opus final. `CLAUDE.md:159-174`. A referência vigente do portão LU2-06 é `app/docs/CORTES.md:657`. Moratória mantida pela `app/docs/LEIS.md:140`.
-
-## 21/12 08:19 · sessao 712c4954e0e6 · - · - · origem=Ronald (tmux)
-
-- **Regra:** a entrada anterior ao marco conta no trabalhado e no noturno em 12x36 e Comercial que cruzam a meia-noite. HE conserva sua decisão própria. Folga trabalhada paga adicional noturno mesmo quando HE foi recusada ou está pendente. `app/docs/CORTES.md:755,766`. CLT art. 73, CCT cl. 38-d e leis L-035/L-036 preservam a régua cadastrada. `app/docs/LEIS.md:85-86,667,687`.
-- **REDs:** turno 23–05 com batidas 22:30–04:30, sem pausa, entrega 360 minutos trabalhados e noturnos de relógio e desconto zero. `app/docs/RELATO.md:171`, `app/docs/PROMPTS.md:14`. Controles diurno e Partido devem conservar recorte. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:87-89,146-154`.
-- **Par duplicado:** em 30/10, o cálculo devolve duas vezes 02:00–06:00, sem batida repetida e faltando a entrada do turno. O registro aponta risco de pagar 205 minutos duas vezes após a cura. Esperado 205 uma vez, jamais 410. Cadastro, pausa, unidade exata do noturno e decisão individual [nao verificado]. `app/docs/RELATO.md:13125`. A chave física do par e a deduplicação existente estão descritas em `app/ponto/calculador/periodo.py:707-744`. A soma real inclui FT em `app/ponto/motor_calculo_v2.py:342`.
-- **Vizinhos:** NOITE_COMUM passa a 725/0, col1010 passa a 748/0, RED6 passa a 720/0/420/0/0, RED7 DiaPago passa a `(748+295)/60`, preservando HE zero. `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:82-108`, `app/ponto/tests/test_ramo2b_turno_que_cruza.py:109-120,291-302`. I28 passa a 744 trabalhados na releitura, mantendo seu gêmeo HE11 e pino v2 HE0. `app/ponto/tests/test_o280_bateria_da_lei.py:5133-5246,5254-5272`. P4c deixa de inverter pela regra V2. Preservar a prova do portão com fixture diurno 07–19, 05:30–06:30, e testar separadamente o turno noturno com 60 minutos efetivos. `app/ponto/tests/test_o280_bateria_da_lei.py:1243-1246,5042-5082`. Execução [nao verificado].
-- **Mutantes:** restaurar corte da entrada, alargar a diurno/Partido, pagar HE sem autorização, usar trabalhado recortado no teto, zerar noturno em folga pendente/recusada, contabilizar cópia do par duplicado. Regras em `app/docs/CORTES.md:755,766`, `app/docs/PROMPTS.md:14`, `app/docs/RELATO.md:13125`. Mutantes rodam uma vez na cadeia do opus final. `app/docs/CORTES.md:760`. A regra precede o código. `app/docs/LEIS.md:138`. Nenhuma lei nova. `app/docs/LEIS.md:140`.
-
-## 21/12 08:19 · sessao fa3e2040aa7b · - · - · origem=Ronald (tmux)
-
-- Quatro falhas herdadas da INTERVALO, inclusive a anti-vacuidade da API, estão registradas em `app/docs/RELATO.md:12652`, `:12672`, `:12673` e `:12678`. Somente o ajuste do relógio pertence à NOTURNO.
-- A MAIN mantém `TOMADORES = {}` em `app/escala/tests/test_contract_juiz_escala.py:70` e exige igualdade em `:235`. A composição registrada permanece em `app/core/tests/test_medida_turno_do_par.py:133`, com catraca em `:488`. Preservar ambos.
-- A fixture da API já entra às 19h, no marco, com saída 07h01 e autoridade documentada de 12,02 contra foto 11,0. Preservá-la e executar o selo novamente. `app/api/tests/test_espelho_app_fonte_e_geometria.py:96`, `:115`, `:120`.
-- Nenhuma sobreposição comprovada entre o e5 mínimo e DIA grupo (a), O50, c420 ou RF2b. Os sítios da DIA estão em `app/ponto/tests/test_contract_no_batida_date.py:172`, `:232`, `app/ponto/services/vigia_pareador_celula.py:111` e `app/ponto/turnos.py:1864`. O50 está registrado em `app/docs/RELATO.md:1125`, c420 em `app/docs/CORTES.md:932` e RF2b em `app/docs/CORTES.md:931`, com despacho em `app/docs/RELATO.md:1247`. Diff integral das obras em voo [nao verificado].
-- O e5 deve respeitar a fila de vagas já despachadas e a precedência de instrumento, sem adicionar dependência de pouso por arquivo comum. `app/docs/RELATO.md:1247`, `app/docs/CORTES.md:843`.
-
-_6096 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6099 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
