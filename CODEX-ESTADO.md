@@ -1,7 +1,82 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 14:53** · publicado em **21/12/2026 14:54** (UTC-3)
+> Ultima resposta processada: **21/12/2026 15:06** · publicado em **21/12/2026 15:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 15:06 · sessao e8cbf56ab706 · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e verificação opus | onde: app/folha/views.py:355
+
+**B1 residual:** o polling reutiliza a renderização da prévia. Estado, contadores e retidos são atualizados no mesmo swap. O botão lê `universo['entram']`. (`app/folha/views.py:349-359`, `app/templates/folha/_estado_da_porta.html:39`)
+
+**Fila 1:** a guarda compartilhada utiliza `ano_ou`. Ano zero é recusado antes da classificação. (`app/folha/views.py:373-383`)
+
+| Item | RED esperado na BASE | Mutante |
+|---|---|---|
+| B1 | `test_poll_atualiza_elegibilidade_quando_o_retrato_de_he_muda` — contadores ausentes no fragmento e desatualizados no navegador. (`app/folha/tests/test_fechamento_para_folha.py:605-648`) | Remover `hx-target="closest .previa-porta"` do polling. |
+| Fila 1 | `test_poll_recusa_ano_zero_sem_erro` — classificação recebe ano inválido. (`app/folha/tests/test_fechamento_para_folha.py:656`, `app/ponto/janelas.py:28`) | Substituir `ano_ou` por `int_ou`, sem limite de ano. |
+
+**Verificação:** sintaxe Python, guarda `ano_ou` e `git diff --check` passaram. Suíte, RED e morte dos mutantes [nao verificado]. O ambiente não possui `django.test`. [nao verificado]
+
+LEI-AKITA: origem=app/folha/views.py:355, testemunha=app/folha/fora_da_folha.py:151, RED=app/folha/tests/test_fechamento_para_folha.py:560, quem-mais-le=app/templates/folha/exportar.html:62 e app/templates/folha/index.html:135, juizes novos=0, padrao=Single Source of Truth (app/docs/GLOSSARIO.md:11).
+
+Diff entregue na cópia.
+
+## 21/12 15:01 · sessao 99c948563c82 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: sincronizar a prévia com a elegibilidade atual | onde: app/templates/folha/_estado_da_porta.html:39
+
+## Bloqueio
+
+**B1 residual — botão atualizado, contadores e lista de retidos desatualizados.**
+
+O próprio contra-exemplo de p4 comprova a mudança de elegibilidade de um colaborador nos dois sentidos. Entretanto, o polling substitui somente `.estado-porta` e atualiza os botões. Os contadores e a lista de retidos permanecem com o resultado anterior. (`app/folha/tests/test_fechamento_para_folha.py:594-634`, `app/templates/folha/_estado_da_porta.html:24-39`, `app/folha/views.py:437-462`)
+
+Consequências deduzidas do código:
+
+- Retido → elegível: botão Gerar TXT habilitado enquanto a prévia informa **Entram: 0**.
+- Elegível → retido: geração bloqueada enquanto a prévia informa **Entram: 1**.
+
+O teste verifica a contagem numa nova prévia obtida separadamente, mas não exige sua atualização no navegador. A inconsistência fere a LEI-AKITA 8. (`app/folha/tests/test_fechamento_para_folha.py:601-634`, `CLAUDE.md:28-29`)
+
+## Censo das dez voltas
+
+| Saída | Resultado | Evidência |
+|---|---|---|
+| Sem permissão | Dashboard | `app/folha/views.py:129` |
+| Método inválido | Exportar | `app/folha/views.py:131` |
+| Entrada inválida | Guarda original | `app/folha/views.py:143` |
+| Conferência ou divergência | Tripla preservada | `app/folha/views.py:166` |
+| Integração inválida | Tripla preservada | `app/folha/views.py:173` |
+| Sem fechamento | Tripla preservada | `app/folha/views.py:196` |
+| Retenção integral por HE | Link com tripla | `app/folha/views.py:273-274` |
+| Sem eventos | Tripla preservada | `app/folha/views.py:275` |
+| Layout inválido | Tripla preservada | `app/folha/views.py:279` |
+| Sucesso | Attachment | `app/folha/views.py:303-318` |
+
+A preservação efetiva dos seletores está limitada às empresas visíveis, conforme a guarda existente. (`app/folha/views.py:94-105`, `app/colaboradores/queries.py:78-87`)
+
+## Demais verificações
+
+- **LEI-AKITA 2 — verde.** Os cinco rótulos leem `estado_da_porta`. Permissão e elegibilidade consultam suas respectivas autoridades. (`app/folha/views.py:326-353`)
+- **Clique humano — verde.** Polling GET, sem submissão automática. O teste exige zero POST antes do segundo clique. (`app/templates/folha/_estado_da_porta.html:24-39`, `app/folha/tests/test_fechamento_para_folha.py:907-914`)
+- **Outra empresa e competência — verde.** Descarte antes do swap e teste adversarial de p2 nas duas telas. (`app/templates/folha/_estado_da_porta.html:7-22`, `app/folha/tests/test_fechamento_para_folha.py:461-526`)
+- **Sem fechamento e sem editar_folha — verde.** Guardas preservadas. (`app/folha/tests/test_porta_sem_beco.py:156-162`, `:493-499`)
+- **B2 de p3 — curado.** A recusa integral de HE passa pelo envelope, grava uma vez e devolve HTTP 200 com mensagem, dias, links de HE e volta parametrizada. Testado com POST comum e cabeçalho HTMX. Ambas as telas usam a mesma ação. (`app/core/respostas.py:164-174`, `app/folha/tests/test_he_retem_so_o_colab.py:312-340`, `app/templates/folha/index.html:87`, `app/folha/views.py:500`)
+- **Envelope — verde.** `redirect_htmx=False` e `corpo_html=None` preservam o comportamento dos chamadores anteriores. (`app/core/respostas.py:123-126`, `:173-190`)
+- **Polling — leitura.** A autoridade de elegibilidade consulta fechamentos, células, retrato lavrado e decisões vigentes. O caminho examinado não grava nem altera o critério de abertura. (`app/folha/export.py:879-1154`, `app/folha/porta_export.py:1367-1407`). Custo real por poll [nao verificado].
+
+## Fila 1
+
+O GET de estado aceita `ano=0`, pois valida somente o mês. A nova chamada incondicional de `classificar_export` alcança `datetime.date` com ano inválido e pode devolver 500. Recomenda-se reutilizar `ano_ou` na guarda. (`app/folha/views.py:365-372`, `app/folha/export.py:910-914`, `app/ponto/janelas.py:28`, `app/core/sanitiza.py:34`)
+
+## Escopo e placar
+
+- `porta_export.py` e `urls.py` estão ausentes do diff fornecido. A rota existente consta em `app/folha/urls.py:25`. Comparação independente base→HEAD [nao verificado], pois a cópia não contém metadados Git.
+- P5 contém a ligação esperada de `empresa` no teste. (`app/folha/tests/test_fechamento_para_folha.py:586`). Diff isolado p4→p5 [nao verificado].
+- Placar recebido: 97 testes verdes no controle, RED vermelho e M1–M9 mortos. Volta completa de 21.192 testes com rc=0. (`x_4_placar.txt:1-11`, `x_5_volta.txt:19-21`). Execução independente [nao verificado]. [nao verificado]
+
+Nenhum arquivo criado, editado ou apagado.
 
 ## 21/12 14:53 · sessao 52f1126fb146 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -634,48 +709,4 @@ Mutantes financeiros a conferir pelo Code:
 
 `LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2098, testemunha=app/ponto/juiz_batida.py:374, RED=app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:178, quem-mais-le=app/ponto/calculador/alimentacao.py:37 e app/ponto/calculador/periodo.py:747 e app/ponto/services/fechamento.py:1271, juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12)`
 
-## 21/12 13:00 · sessao 7b9ae3b0b937 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | proximo: remontar somente a INTERVALO sobre a main atual | onde: app/docs/RELATO.md:1464
-
-**Conferência do aval 1245 — verde, com ajustes de redação.** Nenhum item exige novo `!` ou nova decisão de lei. A mudança de base cumpre a decisão já registrada às 11:55. (`CLAUDE.md:119,189-191,208-211`; `app/docs/RELATO.md:1464`)
-
-### Fatos e contagens
-
-- A sequência registrada confere: `908e0c764` → `efe868a4f` → `34becde3f` → `1470d9f6d` → `f97f5d635`. (`app/docs/RELATO.md:1337,1376,1413,1421,1434,1455,1478,1481`)
-- A cópia fornecida não contém metadados Git. Ancestralidade efetiva perante a main e conteúdo dos diffs [nao verificado].
-- A NOTURNO encerrou às 11:55 pelo caso N12, com saída antecipada de 570 para 600 minutos (+30). A lista ficou pronta às 12:04. (`app/docs/RELATO.md:1464,1472`)
-- A g1c teve 10 falhas e 5 erros. O recorte_g2 teve 240 controles verdes, 13 vermelhos esperados no RED e três mutantes mortos. A volta_g2 entrou às 12:40. (`app/docs/RELATO.md:1476,1484`)
-- As aproximadamente 24 pessoas não marcadas continuam sendo uma estimativa. A lista definitiva e os resultados completos das competências 11/12 estão [nao verificado].
-
-### Ajustes ao aval
-
-1. **Item (1)** — explicitar o recorte `34becde3f..f97f5d635`, excluindo o commit inicial e toda a herança da NOTURNO, inclusive alterações fora do motor. (`app/docs/RELATO.md:1337,1434,1481`; `CLAUDE.md:36-37`)
-
-2. **Item (2)** — os 570 minutos do N12 constituem a guarda de preservação da pontualidade prevista no corte anterior. As expectativas novas devem ser conferidas pela regra, conforme L-110. (`app/docs/CORTES.md:766`; `app/docs/LEIS.md:138`)
-
-3. **G03** — a escala do teste cadastra pausa das 23h às 00h, com marca `False` por default. Descontada essa hora da janela noturna, são 360 minutos de relógio, equivalentes a 6,857 horas com hora reduzida. A aplicação dessa conta no g2 está [nao verificado]. (`app/ponto/tests/test_o10b_editar_dia_troca.py:79-82,171-187`; `app/escala/models.py:107`; `app/ponto/motor_calculo_v2.py:44-46`)
-
-4. **Item (3)** — preservar também os mutantes, o censo e o apetite original de três voltas de verificador. Toda certificação deve corresponder à nova árvore. (`CLAUDE.md:147-149,173-174`; `x_2_aval_1120.txt:11`)
-
-5. **PRONTO** — incluir expressamente o mensal das competências **11 e 12**, com reversão prévia, respeito ao escopo autorizado e PODE-EMITIR por empresa. (`x_3_aval_foco.txt:7-8`; `app/docs/LEIS.md:127`; `app/docs/PROMPTS.md:4180`)
-
-A regra da fatia permanece coerente com O49, L-031 e L-032. A tolerância da pausa batida a menor continua como divergência conhecida, fora desta fatia, conforme a conferência anterior. (`app/docs/BACKLOG.md:1513,1280`; `app/docs/LEIS.md:79-82`; `app/docs/RELATO.md:1439`)
-
-**Segue o FOCO.** A remontagem ainda precisa ser comprovada. (`app/docs/RELATO.md:1,1481,1484`)
-
-## 21/12 12:35 · sessao 5604f476ee44 · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar controle e mutante x_2 em Chromium | onde: app/folha/tests/test_fechamento_para_folha.py:461
-
-**Decisão (a), preservar a guarda.** O `afterSwap` protege os botões após a substituição. O `beforeSwap` impede a substituição do bloco de estado. (`app/templates/folha/_estado_da_porta.html:18-34`)
-
-O novo teste entrega a resposta atrasada entre a alteração dos seletores e a notificação `change`, enquanto o alvo antigo permanece conectado. Também verifica o texto e o estado da nova competência nas duas telas. (`app/folha/tests/test_fechamento_para_folha.py:461-526`)
-
-**Mutante x_2:** apagar `evento.detail.shouldSwap = false;`. A falha esperada é a igualdade entre os estados anterior e posterior à resposta atrasada. (`app/folha/tests/test_fechamento_para_folha.py:517`)
-
-Sintaxe Python e `git diff --check` conferidos. Diff entregue somente no arquivo de testes, com as asserções anteriores preservadas. (`app/folha/tests/test_fechamento_para_folha.py:420-526`)
-
-Verde e morte do mutante **[nao verificado]**. O ambiente não disponibiliza Chromium nem `django.core` para executar o ensaio. A ocorrência natural da ordem adversarial também permanece [nao verificado]. [nao verificado]
-
-_6208 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6210 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
