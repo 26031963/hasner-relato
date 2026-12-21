@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 00:10:56.** Transcript: `c6e11ffe-8858-4aaa-a0f5-be25b5386be2.jsonl` (0.7 MB). Acoes na janela: **13**.
+**Medido em 21/12/2026 00:16:33.** Transcript: `c6e11ffe-8858-4aaa-a0f5-be25b5386be2.jsonl` (0.8 MB). Acoes na janela: **17**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:16:21 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo fi ...` |
+| 00:16:05 | Bash | Registrar PAREI da COMPETENCIA e a colheita | `cd /home/ronald/saas-hasner; H=$(date +%H:%M) L="PAREI: ! COMPETENCIA-PAGA-UM-JUIZ \| espera Ronald -- (21/12 $H) a conferencia_m10b (logs/COMPETENCIA-PAGA-UM-JUIZ/conferencia_m10b/r.md) diverge do corte COMPETENCIA-M10-OPCAO-A-V2-2112-0010 em 3 pontos: (1) B1 RESIDUAL: alem das 5 origens + reabrir (este confere, vinculo.py:702,757-780) e dos 3 caminhos da fatia 2, ha 4 entradas de B1 fora do cort ...` |
+| 00:15:43 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/COMPETENCIA-PAGA-UM-JUIZ/conferencia_m10b; cat $D/r.rc; wc -c $D/r.md; cat $D/q.md; echo =====; cat $D/r.md` |
+| 00:10:56 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 00:10:52 | Bash | Anotar o relancamento no diario do RELATO | `cd /home/ronald/saas-hasner; sed -i '1123a - 00:10 conferencia_m10b nao tinha rodado (lanca.sh das 00:07 apontava logs/COMPETENCIA-PAGA-UM-JUIZ/conferencia_m10bb; erro em setsid_falho_0007.out); caminho corrigido e relancada as 00:10 (slot 1 do Codex). Retomada pos-/clear: rc_sem_colher rc=0, nada a colher; espera unica rearmada.' app/docs/RELATO.md; sed -n 1123,1124p app/docs/RELATO.md \| cut -c1 ...` |
 | 00:10:48 | Bash |  | `cd /home/ronald/saas-hasner; grep -n "conferencia_m10b\\|^# RELATO" app/docs/RELATO.md \| head -8` |
 | 00:10:45 | Bash |  | `cd /home/ronald/saas-hasner; grep -n "^## " app/docs/RELATO.md \| head -5; grep -n "^- 23:[0-5][0-9]" app/docs/RELATO.md \| head -5` |
