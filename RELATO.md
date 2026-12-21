@@ -11151,6 +11151,7 @@ DESPACHO INSTRUMENTO-SO-COM-EFEITO-0312-1515 (15:13): auditoria de instrumentos 
 - 15:49 DESPACHO PORTA-MEDE-A-QUE-VAI-SAIR: construtor_p7 (estado lido antes da classificacao no mesmo GET; fila so se couber no listener existente) -> Codex construtor na wt 113148 sobre f73d0b454 | no colher: commit, recorte_p7 -> volta_p7 -> verif_p7.
 - 15:55 colhido PORTA-MEDE-A-QUE-VAI-SAIR construtor_p7/r.rc (15:54 rc=0): p7 = 5fb7cf28d (estado lido antes de dias_que_seguram, views.py:379; _estado_na_tela devolve (texto, contexto), 1 chamador; open dos retidos pela chave do motivo). recorte_p7 (RED = codigo da p6; M1-M11 + M12 ordem antiga + M13 sem open) -> volta_p7 -> verif_p7 no mesmo lanca.
 - 16:03 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_tr4/r.rc (16:03 rc=0): ver placar; volta_tr4 -> verif_tr4 seguem no mesmo lanca se verde.
+- 16:22 colhido PORTA-MEDE-A-QUE-VAI-SAIR recorte_p7/r.rc (16:21 rc=0): volta_p7 -> verif_p7 seguem no mesmo lanca se verde.
 - 13:40 colhido RESOLVER-PASSA-NA-FRENTE c4/r.rc (13:37 rc=0): c4 commitada na copia 1de84edef (porta do Resolver pergunta ao _C20, achados 3 e 4); red_c4 lancado 13:39
 - 13:40 colhido PISTA3-NA-ESTEIRA ver_c21/r.rc (13:34 rc=0): BLOQUEIA 2 -- (1) conversao 3/75 sem mordida no --volta, (2) frase do verde da inteira de pouso promete alem da pista; c22 pela sessao (instrumento, lista fechada) e selos lancados
 - 13:40 DESPACHO FIODUP-B3-0312-1340: c7 -> Codex construtor | RED-CERTO -> sessao | opus final -> opus (mao unica)
