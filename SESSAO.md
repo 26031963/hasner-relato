@@ -6,10 +6,20 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 18:34:05.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (8.1 MB). Acoes na janela: **323**.
+**Medido em 21/12/2026 18:39:25.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (8.3 MB). Acoes na janela: **333**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 18:37:03 | Bash | Registra o despacho e espera | `H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md'; s=open(p).read() a='colhido REV1-REVERSAO-11-12 recorte_rev4/r.rc' k=s.index(a); j=s.index('\n',k) s=s[:j+1]+f'- {h} DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: sonda do DIFF das comps 11 e 12 (item (3) do 1652, impacto por rubrica) -> Codex leitura escreve diff_intervalo_frota.py + compara (logs/INTERVALO-P ...` |
+| 18:36:46 | Bash | Despacha o Codex para escrever a sonda de DIFF da frota | `O=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; D=$O/diff_tr5b; mkdir -p $D; cp logs/sombra/diff_ramo2_rubrica.py $D/x_1_modelo_diff_rubrica.py; cp logs/BECO-FIO-FECHADO-CELULA-ABERTA/dinheiro_c81b/lanca.sh $D/x_2_modelo_lanca.sh; cp logs/BECO-FIO-FECHADO-CELULA-ABERTA/dinheiro_c81b/compara.py $D/x_3_modelo_compara.py; cp $O/aval_1652.txt $D/x_4_aval_1652.txt cat > $D/q.md <<'EOF' PAPEL: leitura (escrev ...` |
+| 18:36:27 | Bash |  | `grep -nE "logs/sombra\|--sonda\|sombra" .claude/skills/codex-e-agentes/SKILL.md \| head -15 \| cut -c1-260; sed -n 30,196p logs/sombra/diff_ramo2_rubrica.py \| grep -nE "def \|recalcular\|atomic\|rollback\|print" \| head -30` |
+| 18:36:23 | Bash |  | `wc -l logs/sombra/diff_ramo2_rubrica.py logs/sombra/diff_ramo2_frota.py; sed -n 1,30p logs/sombra/diff_ramo2_rubrica.py` |
+| 18:36:19 | Bash |  | `grep -n "\-\-rodar)" -A12 bin/sombra.sh \| head -30; ls logs/sombra/ 2>/dev/null \| grep -i ramo2 \| head` |
+| 18:36:18 | Bash |  | `sed -n '/^rodar()/,/^}/p' bin/sombra.sh \| head -40` |
+| 18:36:14 | Bash |  | `ls bin/diff_*frota* scripts/diff_* 2>/dev/null; f=$(ls bin/diff_ramo2_frota.py 2>/dev/null \|\| find . -name diff_ramo2_frota.py -not -path './logs/*' \| head -1); echo $f; sed -n 1,40p $f` |
+| 18:36:11 | Bash |  | `cat logs/BECO-FIO-FECHADO-CELULA-ABERTA/dinheiro_c81b/lanca.sh \| head -30; ls logs/BECO-FIO-FECHADO-CELULA-ABERTA/dinheiro_c81b/` |
+| 18:36:07 | Bash |  | `grep -nE "cobre\|DIFF" bin/sombra.sh \| head -20; grep -rlE "sombra.sh --cobre\|SOMBRA_ARVORE" logs/*/*/lanca.sh 2>/dev/null \| head -5` |
+| 18:36:05 | Bash |  | `grep -nE "\-\-cobre\|SOMBRA_ARVORE\|--diff" .claude/skills/infra-operacional/SKILL.md .claude/skills/validacao-do-calculo/SKILL.md \| cut -c1-300 \| head -12; ls -d logs/*/diff_* logs/*/*/diff_* 2>/dev/null \| tail -5` |
 | 18:30:59 | Bash | Registra o recorte da rev4 e espera | `R=logs/REV1-REVERSAO-11-12; cat $R/recorte_rev4/r.rc; grep -E "^E_" $R/recorte_rev4/placar.txt \| cut -c1-150; H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md'; s=open(p).read() a='colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_tr5b/r.rc' k=s.index(a); j=s.index('\n',k) s=s[:j+1]+f'- {h} colhido REV1-REVERSAO-11-12 recorte_rev4/r.rc (18:30 rc=0): control ...` |
 | 18:29:51 | Bash | Registra o recorte da tr5b e espera | `O=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; cat $O/recorte_tr5b/r.rc; head -2 $O/recorte_tr5b/placar.txt \| cut -c1-150; grep M15 $O/recorte_tr5b/placar.txt \| cut -c1-200; H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md'; s=open(p).read() a='colhido COMBOIO-DEPOIS-DO-TXT-2112-1815 r.rc' k=s.index(a); j=s.index('\n',k) s=s[:j+1]+f'- {h} colhido INTERVALO-PRE- ...` |
 | 18:26:21 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
