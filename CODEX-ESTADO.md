@@ -1,7 +1,123 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 11:51** · publicado em **21/12/2026 11:56** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:58** · publicado em **21/12/2026 11:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 11:58 · sessao 2f9329b40efc · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: vermelho | proximo: executar RED mensal e medir a trava na sombra antes da juncao | onde: app/ponto/services/fechamento.py:1490
+
+### Entrega gb2
+
+- As quatro famílias FORMA receberam os insumos exigidos. As asserções anteriores foram preservadas, conforme conferência por AST. (`app/ponto/tests/test_calculador_regras.py:171`, `app/ponto/tests/test_o140_furo_lavrado.py:82`, `app/folha/tests/test_porta_do_export.py:504`, `app/ponto/tests/test_feriado_um_juiz.py:935`)
+- Os cinco chamadores e o mock adicional foram adequados à assinatura vigente do cartório. (`app/ponto/services/cartorio.py:1279`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1247`)
+- A primeira PK cronológica permanece como autoridade do piso de adesão. (`app/ponto/services/cartorio.py:1430`)
+- A porta declara `sem_dia_da_jornada` na medição e no carimbo, preservando a contagem de falhas efetivamente medidas. (`app/folha/porta_export.py:600-603,732,823`)
+
+### Bloqueio do mensal
+
+**Há rollback do mensal no caminho da recusa.** O fechamento grava o mensal dentro da transação que a recusa da lavratura manda reverter. (`app/ponto/services/fechamento.py:1104,1405,1487-1491`)
+
+Acrescentei o RED `test_RED_dia_desconhecido_preserva_mensal_e_lavratura_anterior`. Ele exige que o mensal de quatro horas sobreviva e que a lavratura anterior seja preservada. A execução formal desse RED permanece [nao verificado]. (`app/ponto/tests/test_feriado_um_juiz.py:615-631`)
+
+O bloqueio fica registrado para a junção, pois `fechamento.py` está fora dos ARQUIVOS autorizados.
+
+Períodos sem dia, mensais derrubados e pessoas retiradas do TXT nas competências 11 e 12, empresas 2, 3 e 4: [nao verificado].
+
+### Evidências e certificação pendente
+
+| Ensaio | Resultado |
+|---|---|
+| C2U, corpos atuais executados em memória | Passou (`app/ponto/tests/test_ramo2b_c2u_export.py:24`) |
+| C2U, porta restaurada à base | RED por `RecusaDeProcedencia` (`app/folha/porta_export.py:593`) |
+| DiaPagoCivil | RED por publicação civil em 06/11 (`app/ponto/tests/test_ramo2b_c2u_export.py:52`) |
+| NucleoDiaCivil | Duas falhas comportamentais (`app/ponto/tests/test_e6_oraculo_julga_impar.py:151,207`) |
+| NucleoAceitaSemDia | Duas falhas por ausência da recusa (`app/ponto/tests/test_e6_oraculo_julga_impar.py:172,182`) |
+| AlimentacaoSemGuarda | Falha por ausência da recusa (`app/ponto/tests/test_e6_oraculo_julga_impar.py:188`) |
+| CartorioAdesaoCivil | Divergência no recorte executado em memória. Testemunha completa [nao verificado]. (`app/ponto/tests/test_pisos_adesao_f5.py:134-148`) |
+| Catracas | Quatro testes estáticos passaram em ensaio com `SimpleTestCase` substituído por `unittest.TestCase`. (`app/core/tests/test_medida_turno_do_par.py:490,516,546`, `app/ponto/tests/test_contract_no_batida_date.py:428`) |
+
+N e NM foram tentados. O ambiente carece de `django.core`, `django.db` e `django.test`. A certificação formal permanece [nao verificado]. (`app/manage.py:11`, `app/ponto/precedencia.py:43`)
+
+### Mutantes para a sessão
+
+Aplicar isoladamente, restaurando a cura entre os ensaios.
+
+```diff
+# CartorioAdesaoCivil
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -1429,2 +1429,4 @@
+-    from ponto.turnos import dia_das_batidas
+-    adesao = next(iter(dia_das_batidas(c, None, None).values()), None)
++    from ponto.models import Batida
++    _p = Batida.objects.filter(
++        colaborador=c, retratada_em__isnull=True).order_by('timestamp').first()
++    adesao = _tz.localdate(_p.timestamp) if _p else None
+```
+
+```diff
+# NucleoDiaCivil
+--- a/app/ponto/calculador/nucleo.py
++++ b/app/ponto/calculador/nucleo.py
+@@ -120 +120 @@
+-            k = str(_dia_do_par)
++            k = str(_e.date())
+```
+
+```diff
+# NucleoAceitaSemDia
+--- a/app/ponto/calculador/nucleo.py
++++ b/app/ponto/calculador/nucleo.py
+@@ -115,3 +115,5 @@
+-            if len(_par) < 3 or _par[2] is None:
+-                raise ValueError('cobertura incompleta: par sem dia_da_jornada')
+-            _e, _s, _dia_do_par = _par[:3]
++            if len(_par) >= 3:
++                _e, _s, _dia_do_par = _par[0], _par[1], _par[2]
++            else:
++                _e, _s = _par
++                _dia_do_par = None
+@@ -120 +122 @@
+-            k = str(_dia_do_par)
++            k = str(_dia_do_par) if _dia_do_par is not None else str(_e.date())
+```
+
+```diff
+# AlimentacaoSemGuarda
+--- a/app/ponto/calculador/alimentacao.py
++++ b/app/ponto/calculador/alimentacao.py
+@@ -441,2 +440,0 @@
+-    if insumos['contadores'].get('sem_dia_da_jornada'):
+-        raise RecusaDeProcedencia('cobertura incompleta: sem_dia_da_jornada nos períodos do motor')
+```
+
+```diff
+# DiaPagoCivil
+--- a/app/ponto/services/dia_pago.py
++++ b/app/ponto/services/dia_pago.py
+@@ -114,3 +113,0 @@
+-    dia = mapa.get(id(p)) if mapa is not None else None
+-    if dia is None:
+-        raise RecusaDeProcedencia('sem_dia_da_jornada: período sem dia atribuído pelo motor')
+@@ -119 +116 @@
+-    return dia
++    return timezone.localtime(p.entrada).date()
+```
+
+### Handback
+
+Os 12 arquivos autorizados estão modificados na cópia, com sintaxe validada e `git diff --check` limpo. Mantive o HEAD `a91a5e5eb9d888fd3df642b7cc17cb97f51cfc56`, respeitando a proibição expressa de commit pelo construtor. A formalização do commit cabe à porta do wrapper. (`bin/codex_pergunta.sh:104-107`)
+
+Mensagem proposta para o commit: [nao verificado]
+
+```text
+DIA-DA-BATIDA-JUIZ-UNICO gb2: adequa insumos e declara cobertura incompleta
+
+LEI-AKITA: origem=folha/porta_export.py::medir, testemunha=ResultadoMes.dia_da_jornada via dia_pago._dia_de, RED=test_ramo2b_c2u_export, quem-mais-le=lavrar/conferir/calendario/fechamento, juizes novos=0, padrao=fonte unica
+```
+
+**Grupo bloqueado para certificação até a verificação da trava do mensal.** (`app/ponto/services/fechamento.py:1490`)
 
 ## 21/12 11:51 · sessao 53413f3f5fd8 · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
 
@@ -1492,82 +1608,4 @@ Há um leitor que precisaria ser considerado nessa eventual obra. O histórico m
 
 Nenhum arquivo criado, editado ou apagado. Nenhum teste executado nesta leitura. [nao verificado]
 
-## 21/12 11:24 · sessao 6d6ab75b3730 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar aval e despachar fatia 1/2 na primeira vaga prevista | onde: app/folha/views.py:162
-
-## 1. Conferência do aval
-
-**Aval confere, com ajuste de redação em “TODA volta”.**
-
-- O desdobramento em duas fatias respeita o escopo literal do corte Ronald. A obra já está registrada no BACKLOG. [CLAUDE.md:31](CLAUDE.md:31), [CLAUDE.md:207](CLAUDE.md:207), [app/docs/BACKLOG.md:2537](app/docs/BACKLOG.md:2537).
-- A fatia 2/2 preserva o aval de 28/11: medir também a competência anterior enquanto estiver sem TXT vigente, usando a autoridade existente. O `--rollout` atualmente seleciona somente a competência corrente. [app/docs/PROMPTS.md:3238](app/docs/PROMPTS.md:3238), [app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:80](app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:80).
-- **934 s conferidos**, equivalentes a 15 min e 34 s, para `selo_leitores_no_mesmo_numero`. O custo adicional da fatia 2/2 permanece [nao verificado]. [app/config/crons_duracao.json:87](app/config/crons_duracao.json:87).
-- A fatia 1/2 tem defeito funcional demonstrável no código, corte explícito e apetite definido de duas voltas. Cabe na obra existente, considerando as emendas à ENTRADA-DE-OBRA. [app/folha/views.py:162](app/folha/views.py:162), [app/docs/CORTES.md:868](app/docs/CORTES.md:868), [app/docs/CORTES.md:927](app/docs/CORTES.md:927).
-
-Contagem do anexo coerente internamente. Empresa 4, competências 11 e 12, dois cliques, duas conferências verdes, zero TXT, zero colaboradores e zero minutos de diferença reportada. Fonte: `x_1_aval.txt:3-4`. Confirmação independente em produção [nao verificado].
-
-## 2. Defeito confirmado
-
-`gerar_dominio_txt` chama `abrir_a_porta` e, quando recebe a mensagem de bloqueio, retorna para `folha:exportar` sem parâmetros. O destino explícito é preservado por `resposta_acao`. [app/folha/views.py:155](app/folha/views.py:155), [app/folha/views.py:162](app/folha/views.py:162), [app/core/respostas.py:175](app/core/respostas.py:175).
-
-Sem os parâmetros GET, `_seletores_folha` deixa a empresa sem seleção e assume mês e ano do calendário. A causa descrita no aval está confirmada. [app/folha/views.py:88](app/folha/views.py:88).
-
-Já existem rota de estado e atualização a cada cinco segundos durante a conferência. A fatia pode aproveitar essa infraestrutura. [app/folha/urls.py:25](app/folha/urls.py:25), [app/templates/folha/_estado_da_porta.html:1](app/templates/folha/_estado_da_porta.html:1).
-
-## 3. As duas telas
-
-| Tela | Origem do POST |
-|---|---|
-| `folha:index` | [app/templates/folha/index.html:87](app/templates/folha/index.html:87) |
-| `folha:exportar` | Formulário produzido pela prévia carregada em [app/templates/folha/exportar.html:30](app/templates/folha/exportar.html:30) e montado em [app/folha/views.py:464](app/folha/views.py:464). |
-
-A prévia também é carregada no index. Portanto, há duas telas e dois sítios produtores de formulário a conferir. [app/templates/folha/index.html:96](app/templates/folha/index.html:96), [app/folha/views.py:466](app/folha/views.py:466).
-
-## 4. Censo das voltas
-
-São **10 retornos explícitos** em `gerar_dominio_txt`, oito dos quais apontam para a exportação.
-
-| Situação | Linha |
-|---|---|
-| Sem permissão | [views.py:129](app/folha/views.py:129) |
-| Método diferente de POST | [views.py:131](app/folha/views.py:131) |
-| Competência ou empresa inválida | [views.py:142](app/folha/views.py:142) |
-| Conferência bloqueia | [views.py:162](app/folha/views.py:162) |
-| Integração inválida | [views.py:171](app/folha/views.py:171) |
-| Sem fechamento | [views.py:196](app/folha/views.py:196) |
-| Todos retidos por HE, com link de volta | [views.py:274](app/folha/views.py:274) |
-| Sem eventos | [views.py:275](app/folha/views.py:275) |
-| Layout inválido | [views.py:281](app/folha/views.py:281) |
-| Download do TXT | [views.py:320](app/folha/views.py:320) |
-
-**Redação a corrigir:** toda volta à exportação com empresa e competência válidas deve preservar o trio. As recusas de acesso e entradas inválidas seguem suas guardas. O sucesso entrega o arquivo por download. [app/folha/views.py:128](app/folha/views.py:128), [app/folha/views.py:138](app/folha/views.py:138), [app/folha/views.py:304](app/folha/views.py:304).
-
-Testes existentes relevantes para o RED e a regressão: [nao verificado]
-
-- Clique, disparo e retorno da conferência — [test_porta_sem_beco.py:69](app/folha/tests/test_porta_sem_beco.py:69).
-- Segundo clique com TXT — [test_porta_sem_beco.py:393](app/folha/tests/test_porta_sem_beco.py:393).
-- Seletores das duas telas — [test_volta_do_fechamento.py:125](app/folha/tests/test_volta_do_fechamento.py:125).
-- Atualização automática do estado — [test_porta_estado_na_tela.py:54](app/folha/tests/test_porta_estado_na_tela.py:54).
-- Retenção integral por HE — [test_he_retem_so_o_colab.py:312](app/folha/tests/test_he_retem_so_o_colab.py:312).
-- POST inválido — [test_post_sanitizado_folha.py:19](app/folha/tests/test_post_sanitizado_folha.py:19).
-
-Execução dos testes [nao verificado]. [nao verificado]
-
-## 5. Invalidação de TXT — leitura à parte
-
-**Reabrir período não resolve.** A ação desativa a tranca, registra motivo e autoria, devolve chamados à fila e fechamentos ao estado aberto. [app/ponto/services/fechamento.py:1791](app/ponto/services/fechamento.py:1791).
-
-A invalidação tem escritor único, motivo obrigatório, data, autoria na trilha e preservação do conteúdo e hash. O chamador de produção encontrado é `regerar_txt_dominio`, que substitui o TXT anterior. [app/folha/models.py:143](app/folha/models.py:143), [app/folha/management/commands/regerar_txt_dominio.py:127](app/folha/management/commands/regerar_txt_dominio.py:127).
-
-Falta expor uma ação administrativa autorizada que invoque esse escritor com motivo e usuário. Há também um detalhe a resolver nessa eventual ação: o histórico filtra pelo registro mais recente, enquanto `competencia_entregue` considera a invalidação sem substituta. [app/folha/urls.py:20](app/folha/urls.py:20), [app/folha/models.py:192](app/folha/models.py:192), [app/folha/export.py:703](app/folha/export.py:703).
-
-A lei responde:
-
-- **L-092:** proteção da competência exportada, conforme suas emendas. [app/docs/LEIS.md:127](app/docs/LEIS.md:127).
-- **L-113:** permite correção conforme a guarda, preservando TXT anterior, trilha e aviso ao DP. [app/docs/LEIS.md:160](app/docs/LEIS.md:160), [app/docs/LEIS.md:161](app/docs/LEIS.md:161).
-- **O99:** estabelece substituição com hash e invalidação pela porta, preservando o anterior. [app/docs/BACKLOG.md:1435](app/docs/BACKLOG.md:1435).
-
-**DECIDIDO PELA LEI ENTRADA-DE-OBRA: registrar a leitura no RELATO, sem abrir obra de invalidação.** O anexo não apresenta caso real de TXT emitido por engano [nao verificado]. Aplica-se a saída existente e a avaliação de impacto. [CLAUDE.md:233](CLAUDE.md:233), [app/docs/CORTES.md:927](app/docs/CORTES.md:927).
-
-_6179 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6180 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
