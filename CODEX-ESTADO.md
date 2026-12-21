@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 16:48** · publicado em **21/12/2026 16:48** (UTC-3)
+> Ultima resposta processada: **21/12/2026 16:52** · publicado em **21/12/2026 16:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 16:52 · sessao da2aefa7d311 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado | proximo: disponibilizar a arvore tr4 para completar a sonda | onde: app/ponto/motor_calculo_v2.py:2098-2166
+
+A função `_pausa_pre_assinalada` está ausente da cópia entregue. As linhas indicadas contêm `_intervalos_na_janela` e `_intra_real`. Sua assinatura, dependências e retorno na tr4 estão [nao verificado].
+
+A sonda abaixo verifica os dois pré-requisitos, preservando a LEI-AKITA 8 (`CLAUDE.md:28-29`).
+
+```python
+import logging
+
+from django.db import connection, transaction
+
+from colaboradores.models import Empresa
+from folha.export import competencia_entregue
+from ponto.motor_calculo_v2 import MotorComercial
+
+logging.disable(logging.CRITICAL)
+
+with transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute("SET TRANSACTION READ ONLY")
+
+    empresas = list(Empresa.objects.values_list('pk', flat=True))
+
+    for mes in (11, 12):
+        exportadas = {
+            eid for eid in empresas
+            if competencia_entregue(eid, mes, 2026)
+        }
+        abertas = set(empresas) - exportadas
+
+        print('EXPORTACAO', 202600 + mes,
+              len(abertas), len(exportadas))
+
+    presente = callable(
+        getattr(MotorComercial, '_pausa_pre_assinalada', None)
+    )
+    print('FUNCAO_REAL', int(presente))
+
+    if not presente:
+        raise SystemExit(1)
+
+print('FIM')
+```
+
+**Leituras da sonda**
+
+- Empresas — `app/colaboradores/models.py:40`.
+- Exportação vigente por empresa e competência, pelo juiz real — `app/folha/export.py:668-706`.
+- Existência da função no motor Comercial — `app/ponto/motor_calculo_v2.py:3484`.
+
+**Endereços para completar a contagem**
+
+- Regime Comercial decidido pela fábrica `get_motor`, inclusive o redirecionamento de turnos partidos — `app/ponto/motor_calculo_v2.py:3928-4005`.
+- Vínculo do dia — `app/escala/alimentacao.py:346-370`.
+- Pausas do DNA congelado — `app/escala/models.py:1313-1355`.
+- Marca de indenização — `app/escala/models.py:107`.
+- Carregamento de vínculo e células no motor — `app/ponto/motor_calculo_v2.py:906,2562`.
+
+O envelope permite executar código da candidata em PROD mediante `SONDA_ARVORE`, com a role de leitura (`bin/sonda_leitura.sh:226-240`).
+
+**Saldo:** situação das exportações 11/12, colaboradores elegíveis e dias por estrato [nao verificado]. A contagem definitiva depende do corpo real da função da tr4.
 
 ## 21/12 16:48 · sessao d4fd175edb8e · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
 
@@ -784,27 +848,4 @@ Controle False sem vínculo restaurado. (`app/ponto/tests/test_intervalo_univers
 
 [Relatório r.md completo, incluindo as contas e os mutantes](/tmp/tmp.8uFd7Wkh1e/r.md)
 
-## 21/12 14:18 · sessao 277e827a6e11 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | proximo: construtor rev1 | onde: app/ponto/tests/test_reversao_mensal.py:24
-
-**Aval conferido.** A cura imediata cabe na LEI-AKITA 6 e permanece dentro do FOCO, pois a reversão é pré-requisito do recálculo mensal. (CLAUDE.md:24-25, app/docs/RELATO.md:1473-1474)
-
-**Defeito confirmado no código.**
-
-- O teste procura o instrumento em dois caminhos. Se ambos estiverem ausentes, o `next()` dispara `StopIteration` durante a carga do módulo. (app/ponto/tests/test_reversao_mensal.py:23-28)
-- A pista fotografa `app/`. A montagem da VM também entrega `app/` e os complementos declarados, sem montar o `bin/` da cópia. (bin/suite.sh:607-610,893-896, bin/arvore_do_push.sh:50-82)
-
-**Ajustes de redação.**
-
-- Falha de carga deve encerrar o recorte imediatamente com rc não zero. Para cumprir o RED exigido, ainda será necessário demonstrar a falha funcional esperada e a morte dos mutantes. (CLAUDE.md:22-23,307, app/docs/LEIS.md:103)
-- Paralelismo entre rev1 e tr1 respeita um run por banco. A volta precede o verificador. (CLAUDE.md:143-150)
-- Mutantes são devidos na cadeia que abre o opus final, conforme o corte vigente. (app/docs/CORTES.md:760)
-
-**Limite do PROIBIDO.** Código da fábrica abrange os instrumentos compartilhados de execução e coordenação, incluindo suite, montagem, wrapper, disjuntor e runner. A cura pode adequar a localização do instrumento de reversão ou executar sua parte dependente de `bin/` como selo de host, preservando toda a cobertura e as operações de snapshot/restauração. (app/docs/CORTES.md:751, CLAUDE.md:31-34, bin/suite.sh:843-854, bin/restore_o263_comp10.py:140-176)
-
-**[nao verificado]** O RELATO das 13:46, `RED.log`, `lanca.sh`, as 40 repetições, o PID, a identidade Git da cópia e a redação integral do FOCO no CORTES não estão verificáveis nesta cópia.
-
-Nenhuma divergência comprovada impede o item (1). O verde é da conferência do aval. O PRONTO da rev1 permanece [nao verificado]. [nao verificado]
-
-_6223 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6224 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
