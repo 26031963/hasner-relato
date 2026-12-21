@@ -6,10 +6,15 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 02:19:37.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (11.0 MB). Acoes na janela: **372**.
+**Medido em 21/12/2026 02:25:01.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (11.1 MB). Acoes na janela: **377**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 02:25:00 | Bash |  | `sed -n 5,30p /home/ronald/.claude/projects/-home-ronald-saas-hasner/memory/wt-construtor-codex-nasce-limpa.md; cat logs/DIA-DA-BATIDA-JUIZ-UNICO/construtor_cl1b/lanca.sh; git -C /home/ronald/wt-codex-dia-da-batida-juiz-unico-011134 log --oneline -3; git -C /home/ronald/wt-codex-dia-da-batida-juiz-unico-011134 status --short \| head` |
+| 02:24:52 | Bash |  | `grep -n 'cl1b' app/docs/RELATO.md \| head -5 \| cut -c1-300; ls -la logs/DIA-DA-BATIDA-JUIZ-UNICO/construtor_cl1b/; tail -5 logs/DIA-DA-BATIDA-JUIZ-UNICO/construtor_cl1b/codex.out 2>/dev/null` |
+| 02:24:47 | Bash |  | `cat /proc/loadavg; pgrep -af 'sombra.sh --bloco' \| head -1 \| cut -c1-80; for d in DIA-DA-BATIDA-JUIZ-UNICO/construtor_cl1b BO-ROTULO-FILA-DO-VERIF-RF2/recorte_i9 PISTA-PESO/volta_c12d P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO/pouso_mi7a2c; do f=logs/$d; echo "$d: $( [ -e $f/r.rc ] && cat $f/r.rc \|\| echo sem-rc) $(ls -t $f 2>/dev/null \| head -1)"; done` |
+| 02:24:43 | Bash |  | `cat /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bteknpb9m.output` |
+| 02:19:38 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
 | 02:19:33 | Bash |  | `cat /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b79d0f3fz.output` |
 | 02:14:27 | Bash | Registrar as listas EC141 no RELATO e armar a espera | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1] p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') i=next(k for k,l in enumerate(L) if 'colhido COMPETENCIA-PAGA-UM-JUIZ verif_m11/r.rc' in l) L.insert(i+1,f"- {T} colhido EC141-JORNADA-42H-1012-1110 listas_comp12/corrida/r.rc (02:13 rc=0): semana 14-20/12, empresas 2/3/4, 600 colabs, so leitura em prod (role leito ...` |
 | 02:14:13 | Bash | Montar as tres listas EC141 e o resumo a partir da saida | `C=logs/EC141-JORNADA-42H-1012-1110/listas_comp12; python3 - $C <<'EOF' import json,collections,sys C=sys.argv[1]; R=[json.loads(l) for l in open(C+'/corrida/saida.txt') if l.startswith('{')] A=[d for d in R if d['tabela']=='lista_a']; B=[d for d in R if d['tabela']=='lista_b']; T=[d for d in R if d['tabela']=='lista_c'] out=[] # (a) comp=[d for d in A if d['situacao']=='medida' and (d['residual_ap ...` |
