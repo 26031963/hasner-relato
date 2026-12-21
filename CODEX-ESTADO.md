@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 19:41** · publicado em **21/12/2026 19:41** (UTC-3)
+> Ultima resposta processada: **21/12/2026 19:42** · publicado em **21/12/2026 19:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 19:42 · sessao db5c8e921f86 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar suite e mutantes, opus verificar | onde: app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:597
+
+**Cura entregue nos quatro arquivos solicitados.**
+
+- Duração transportada em um único período para o teto do motor (`app/ponto/calculador/regras.py:288`).
+- Releitura alimentada pelos mesmos períodos que fornecem o trabalhado (`app/ponto/calculador/periodo.py:829`).
+- Selo AST ampliado para seguir helpers (`app/ponto/tests/test_fronteira_pontualidade_completa.py:55`).
+
+**RED e verde observados na execução isolada**, em minutos (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:619`).
+
+| Caso | Base | Cura |
+|---|---:|---:|
+| R1, ambas as portas | 30 | 0 |
+| Turno partido, ambas as portas | 90 | 30 |
+
+**Mutantes exercitados em memória**
+
+- Retirar o repasse em `regras.py:980` ou `periodo.py:476`.
+- Retirar a soma em `periodo.py:829`.
+- Repetir a duração em todos os períodos em `regras.py:288`.
+- Restringir o varredor ao corpo do teto em `test_fronteira_pontualidade_completa.py:55`.
+
+Todos produziram falhas de asserção na sondagem isolada.
+
+**Pendência:** matriz R1–R3 com cadastro e lavratura, suíte Django e certificação pelo Code e opus [nao verificado]. O ambiente local exigiu adaptação em memória dos imports Django. [nao verificado]
+
+[Relatório r.md](/tmp/tmp.0Zk20xHdcb/r.md)
 
 ## 21/12 19:41 · sessao b12f140030ba · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -2549,43 +2579,4 @@ Essas divergências estão em caminhos sem pré-assinalação. Curá-las finance
 
 [truncado em 20000 de 20733 caracteres]
 
-## 21/12 16:57 · sessao 566940638e13 · - · - · origem=Ronald (tmux)
-
-### Testemunhas confirmadas
-
-- **Dia da apuração** — `PeriodoCalculo` no 12x36, com trabalho, intra e HE decididos em `app/ponto/motor_calculo_v2.py:3171-3207,3259-3278`.
-- **Mês** — `ResultadoMes.horas_extra_50/100` soma os períodos. `FechamentoMensal` grava essas rubricas e intra. (`app/ponto/motor_calculo_v2.py:359-367`; `app/ponto/services/fechamento.py:1216-1221,1271`)
-- **Gravação e exibição** — `dia_pago.lavrar` recebe os períodos, grava `DiaPago` versão motor, e o espelho lê a linha lavrada. (`app/ponto/services/fechamento.py:1449-1480`; `app/ponto/services/dia_pago.py:201-210,377-396,930,1007-1033`; `app/ponto/services/espelho.py:453-466,800-854`)
-
-As duas releituras são `periodo.reler` e `alimentacao.rubricas_por_dia` → `regras.do_dia`. Ambas usam a dedução carimbada na pré-assinalação. A segunda alimenta a lavra do oráculo. (`app/ponto/calculador/periodo.py:762-782,858-884`; `app/ponto/calculador/alimentacao.py:147-154,609-621`; `app/ponto/calculador/regras.py:865-879`; `app/ponto/services/fechamento.py:1493-1532`)
-
-### Contas complementares
-
-Unidade em minutos. Ordem T/I/L/HE.
-
-| Cadastro | Batida | Tr4 12x36 |
-|---|---|---|
-| 07–19, fixa 60, False | E07/S12 | 240/0/660/0 |
-| Mesmo, False | E07/S13 | 300/0/660/0 |
-| Mesmo, True | E07/S12 | 300/0/660/0 |
-| Mesmo, True | E07/S13 | 360/0/660/0 |
-| 07–19, duração 30 legada, False | E07/S20 | 750/0/690/60 |
-| 07–19, duração 60, False | E07/S20 | 720/0/660/60 |
-| 07–19, duração 90, False | E07/S20 | 690/0/630/60 |
-| 07–19, duração 30/60/90, True | E07/S20 | 780/60,60,90/720/60 |
-| 07–19, duas fixas 85, False | E07/S20 | 610/0/550/60 |
-| 07–19, duas fixas 85, True | E07/S20 | 780/170/635/145 |
-
-Fundamento das contas `app/ponto/motor_calculo_v2.py:2050-2071,2143-2193,3171-3207,3259-3278`; `app/escala/utils.py:2362-2394,2456-2478`. As contas curtas pressupõem par efetivo fechado e reconhecido pela autoridade. Execução independente [nao verificado].
-
-A última linha mantém uma dívida anterior, pois o previsto desconta ambas as pausas e a devolução do suprimido considera somente a primeira. O aval item (1) preserva dias sem pré-assinalação.
-
-### Controles e casos novos
-
-- Gozo parcial em jornada curta já possui F7b/F7c, com E09:30/S12/E13/S15 e pausa 12–13. Comercial dá 270 trabalhados, 12x36 dá 330 e sua releitura pode dar 270. F7c é falha esperada anterior à obra. (`app/ponto/tests/test_o280_bateria_da_lei.py:2055-2118`; `app/ponto/calculador/periodo.py:752-765`)
-- Gozo de 50 dos 60 minutos cadastrados exige indenizar 10 pela L-031. A tr4 conserva a tolerância anterior de 10 minutos, inclusive no motor e releituras. (`app/docs/LEIS.md:80`; `app/ponto/motor_calculo_v2.py:69,3196,3655`; `app/ponto/calculador/periodo.py:330-332`)
-- DNA antigo sem modo de intervalo e sem marcos fixos possui controle `test_RED_dna_sem_o_MODO_nao_afirma_dia_sem_pausa`. (`app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:119-130`) DNA antigo com marcos fixos legíveis permite pré-assinalação. (`app/escala/models.py:1313-1355`; `app/ponto/motor_calculo_v2.py:2143-2165`)
-- Para feriado, controle explícito em `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:157-198`. E07/S19 com uma fixa 60 produz 660/0/HE100 660 no Comercial não marcado e 720/60/HE100 660 no marcado. No ciclo 12x36 compensado, HE100 é zero nos dois. (`app/ponto/motor_calculo_v2.py:1027-1048,2004-2026,3220-3266,3762-3790`)
-- Os testes novos devem estender `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:97-112` às somas mensais e à lavra real, pois `_testemunhas` atualmente testa motor, rubricas e releitura. A execução desses novos testes permanece [nao verificado].
-
-_6247 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6248 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
