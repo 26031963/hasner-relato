@@ -1,7 +1,156 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 09:07** · publicado em **21/12/2026 09:06** (UTC-3)
+> Ultima resposta processada: **21/12/2026 09:14** · publicado em **21/12/2026 09:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 09:14 · sessao 553b49faa4bd · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
+
+RESUMO: refazer sonda | proximo: distinguir carimbo cadastral de ato efetivado e medir novamente | onde: x_1_sonda_f4.py:130-151,465-482
+
+## 1. Contradição das contagens
+
+`relacao_carimbo="depois"` significa literalmente **`gerada_em > trilha_desligamento_em`**. A célula nasceu depois do carimbo da trilha selecionada. (x_1_sonda_f4.py:175-185,188-203,238)
+
+A contagem usa duas condições diferentes.
+
+| Condição | Células sem batida | Fonte |
+|---|---:|---|
+| `relacao_carimbo == "depois"` | 214 | x_3_celulas_depois.txt:1-214 |
+| `cronologia_nascimento == "depois_do_carimbo"` | 0 | x_1_sonda_f4.py:465-482 |
+| Cronologia indeterminada | 5.061 | x_2_resumo_f4.txt:64 |
+
+A segunda condição exige também `efetivado_em` válido e anterior ou igual ao carimbo. Como a efetivação veio nula, a cronologia permaneceu indeterminada. (x_1_sonda_f4.py:205-218)
+
+**Há um defeito de nomenclatura na contagem e uma lacuna na medição da efetivação.** O zero agregado não demonstra ausência de nascimentos posteriores ao desligamento. (x_1_sonda_f4.py:207-218,465-482)
+
+## 2. As 214 células
+
+São quatro colaboradores, distribuídos em duas empresas.
+
+| Empresa PK | Colab PK | 2026-12 | 2027-01 | Total | `trabalha=True` | `False` | Fonte x_3, linhas |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 2 | 393 | 30 | 31 | 61 | 31 | 30 | 1-30, 61-91 |
+| 2 | 970 | 30 | 31 | 61 | 31 | 30 | 31-60, 92-122 |
+| 4 | 510 | 30 | 31 | 61 | 42 | 19 | 123-152, 184-214 |
+| 4 | 41 | 0 | 31 | 31 | 26 | 5 | 153-183 |
+| **Total** | **4** | **90** | **124** | **214** | **130** | **84** | 1-214 |
+
+Nas 214 células, os demais estratos são uniformes. (x_3_celulas_depois.txt:1-214)
+
+| Atributo | Resultado |
+|---|---|
+| Entrega | 214 abertas, zero exportadas |
+| Universo folha | 214 fora |
+| Batida própria | Zero |
+| Origem | 214 `gerada` |
+| Escritor | 214 `gerador_ou_regenerador` |
+| `regenerada_em` / `editada_em` | Todos nulos |
+| Classe O66 | 122 `pos_demissao_cura`, 92 `pos_demissao_dp` |
+
+A classe DP considera a existência de batida posterior à demissão no conjunto do colaborador. Por isso pode aparecer em células individualmente sem batida. (app/escala/services/leitor_celula.py:49-66)
+
+### Cronologia
+
+Diferenças aproximadas entre nascimento e carimbo, calculadas pelos horários do anexo.
+
+| Colab PK | Trilha PK | Geração de 21/11 | Geração de 21/12 | Fonte x_3, linhas |
+|---:|---:|---:|---:|---|
+| 393 | 790004 | +22d 22h | +52d 22h | 1-30, 61-91 |
+| 970 | 776805 | +24d 21h | +54d 21h | 31-60, 92-122 |
+| 510 | 939659 | +8d 15h | +38d 15h | 123-152, 184-214 |
+| 41 | 1034470 | — | +19d 20h | 153-183 |
+
+Mediana aproximada de **24,9 dias**. Os nascimentos concentram-se às 08:50 UTC, em 21/11 e 21/12, com intervalos de milissegundos entre células consecutivas. (x_3_celulas_depois.txt:1-214)
+
+### Diagnóstico do escritor
+
+- `gerada_em` é `auto_now_add=True`. Os horários representam nascimento das células sobreviventes. (app/escala/models.py:1860-1867)
+- O gerador e o regenerador conseguem criar células ausentes com `origem='gerada'`. (app/ponto/portas/celula.py:1467-1473,345-346)
+- A regeneração de célula existente grava `regenerada_em`. A edição humana grava `editada_em` e `origem='editada'`. (app/ponto/portas/celula.py:349-357,748-758)
+
+O padrão é fortemente compatível com geração automática em lote. A atribuição exclusiva ao comando `gerar_celulas` e o nascimento após ato comprovadamente efetivado continuam [nao verificado].
+
+As 124 células de 21/12 nasceram aproximadamente às **05:50 de Brasília**, antes do pouso informado de 08:38. (x_3_celulas_depois.txt:61-122,153-214; x_1_sonda_f4.py:77-82) [nao verificado]
+
+## 3. Por que `efetivado_em` está nulo
+
+O roteiro consulta o lugar correto. `_efetivar` grava `efetivado_em` diretamente no JSON `LogAuditoria.valor_depois`, acompanhado de `historico_vinculo_id`. (app/colaboradores/services/desligamento.py:260-266; app/core/models.py:300-301)
+
+O leitor existente também consulta essa chave e aceita somente um instante com timezone. (app/chamados/services/trilha_reabertura.py:57-64)
+
+A fragilidade está na **seleção da última trilha**. O roteiro aceita qualquer edição de colaborador cujo estado posterior seja desligado e sobrescreve a anterior. A correspondência da data de demissão é verificada posteriormente. (x_1_sonda_f4.py:130-151,193-203)
+
+Consequentemente, os nulos podem representar chave ausente, valor inválido ou seleção de uma edição posterior que omitiu a chave. Qual dessas causas ocorreu em produção permanece [nao verificado].
+
+O carimbo `criado_em` da trilha tem significado próprio. O instante da efetivação é capturado antes da execução do ato, dentro da transação. (app/core/models.py:307; app/colaboradores/services/desligamento.py:156-185)
+
+## 4. ENTRADA-DE-OBRA
+
+| Pergunta | Resposta | Fonte |
+|---|---|---|
+| **JÁ FAZ?** | Parcialmente. T4.2 classifica a leitura. O gerador ainda cria pela vigência do vínculo, sem guarda de desligamento e batida própria. | app/escala/services/leitor_celula.py:39-66; app/ponto/portas/celula.py:1453-1473 |
+| **QUANTO AFETA?** | 4 colabs, 214 colab-dias candidatos, 130 com `trabalha=True`, zero em competências atualmente exportadas. | x_3_celulas_depois.txt:1-214 |
+| **Dinheiro errado exportado** | Nenhum demonstrado. Valor monetário efetivo [nao verificado]. | x_3_celulas_depois.txt:1-214 |
+| **CABE NA ORIGEM?** | Possivelmente cadastro. A porta de desligamento deixa vínculos com início posterior à demissão para resolução cadastral. A vigência dos quatro vínculos geradores ao nascer [nao verificado]. | app/colaboradores/services/vinculo.py:883-893,666-679 |
+
+A lista candidata ao DP contém os PKs **393, 970, 510 e 41**. (x_3_celulas_depois.txt:1-214)
+
+Esse estrato, isoladamente, fica abaixo do limite de dez colaboradores da ENTRADA-DE-OBRA. Entretanto, as outras 4.847 células anteriores à última trilha podem ter nascido depois de uma efetivação anterior. A cronologia delas permanece indeterminada. (CLAUDE.md:233-238; x_1_sonda_f4.py:148-151,205-218)
+
+**Decisão da fatia 4/4: refazer a sonda antes de encerrar ou abrir construtor.** A obrigação de impedir o nascimento sem batida já está escrita no contrato. (app/docs/CORTES.md:888,893)
+
+## 5. Conserto mínimo do roteiro
+
+Primeiro, corrigir a contagem, preservando a medida qualificada pelo ato e tornando visível a cronologia desconhecida. (x_1_sonda_f4.py:454-513)
+
+```diff
+     apos_carimbo = [
+         r for r in sem_batida
++        if r["relacao_carimbo"] == "depois"
++    ]
++
++    apos_carimbo_ato = [
++        r for r in sem_batida
+         if r["cronologia_nascimento"] == "depois_do_carimbo"
+     ]
+
+@@
+         "sem_batida_apos_carimbo": resumir(apos_carimbo),
++        "sem_batida_apos_carimbo_ato": resumir(apos_carimbo_ato),
++        "por_relacao_carimbo": estratificar(
++            sem_batida, ("relacao_carimbo",),
++        ),
++        "cronologia_incompleta": any(
++            r["cronologia_nascimento"] == NV for r in sem_batida
++        ),
+```
+
+Segundo, recuperar a evidência necessária para identificar o ato, emitindo os campos estruturados das trilhas candidatas antes de sobrescrevê-las. (x_1_sonda_f4.py:134-151; app/colaboradores/services/desligamento.py:262-266)
+
+```diff
+         "valor_depois__efetivado_em",
++        "valor_depois",
++        "valor_antes__situacao",
+     )
+
+     for linha in linhas:
++        depois = linha["valor_depois"] or {}
++        emitir("TRILHA ", {
++            "colab_pk": linha["objeto_id"],
++            "trilha_pk": linha["pk"],
++            "carimbo": iso(linha["criado_em"]),
++            "situacao_antes": linha["valor_antes__situacao"],
++            "data_demissao": depois.get("data_demissao"),
++            "tem_efetivado_em": "efetivado_em" in depois,
++            "efetivado_em": iso(instante(depois.get("efetivado_em"))),
++            "historico_vinculo_id": depois.get("historico_vinculo_id"),
++        })
+         ultimas[linha["objeto_id"]] = linha
+```
+
+Na nova leitura, associar o ato estruturado ao `HistoricoVinculo` do episódio corrente, considerando eventuais reativações. A ausência de comprovação conserva a cronologia indeterminada. (app/colaboradores/services/desligamento.py:260-266,315-339; app/colaboradores/models.py:570-584)
+
+O diff é apenas proposto, com execução [nao verificado]. Nenhum arquivo alterado.
 
 ## 21/12 09:07 · sessao 56ea92d31a97 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -3582,189 +3731,4 @@ A proibição de tocar o motor restringe-se à fatia lista. O `! NOTURNO-NAO-APU
 
 **Única divergência comprovada:** o contador da entrega. A causa da diferença permanece [nao verificado]. Resolvida a conciliação, o aval da lista é compatível com o prosseguimento da e5. `app/docs/BACKLOG.md:2146`, `app/docs/PROMPTS.md:4157`.
 
-## 21/12 08:27 · sessao b9efcb299d1f · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | proximo: aplicar os oito patches e rodar o controle | onde: app/escala/tests/test_dia_batida_c1.py:131
-
-A cópia disponível contém os corpos anteriores à cura (`app/chamados/services/disputa_emissao.py:810`, `app/ponto/turnos.py:1864`). As coordenadas dos patches abaixo foram reconstruídas pelo lado `+` de x_1.
-
-A identidade exata com os mutantes executados em memória por x_2, a aplicação sobre `fff4262de` e os respectivos RCs na pista ficam [nao verificado].
-
-## 1. Mutantes
-
-**Disputa pela data civil** — `app/chamados/services/disputa_emissao.py:792`, `app/chamados/services/disputa_emissao.py:810`.
-
-```diff
-# mut: Disputa pela data civil
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -792,0 +793 @@
-+    from django.utils import timezone as _tz
-@@ -810 +811,3 @@
--        if t.cross_meianoite and t.data_turno == dref:
-+        de = _tz.localtime(t.entrada.timestamp).date()
-+        ds = _tz.localtime(t.saida.timestamp).date()
-+        if de != ds and dref in (de, ds):
-```
-
-**Grade pela data civil** — `app/escala/utils.py:1981`.
-
-```diff
-# mut: Grade pela data civil
---- a/app/escala/utils.py
-+++ b/app/escala/utils.py
-@@ -1981 +1981 @@
--        _dia_sobra = _dias_das_marcas[identidade_batida(locs[_k][3])]
-+        _dia_sobra = locs[_k][0].date()
-```
-
-**Sobra alinhada pela data civil** — `app/escala/utils.py:1974`.
-
-```diff
-# mut: Sobra alinhada pela data civil
---- a/app/escala/utils.py
-+++ b/app/escala/utils.py
-@@ -1974 +1974 @@
--        _dia_sobra = _dias_das_marcas[identidade_batida(_loc[3])]
-+        _dia_sobra = _loc[0].date()
-```
-
-**Reconciliação pela data civil** — restaura a procura da saída em `data_turno + 1` quando `cross_meianoite`, conforme a base em `app/escala/utils.py:2124`, `app/escala/utils.py:2150` e `app/escala/utils.py:2160`.
-
-```diff
-# mut: Reconciliação pela data civil
---- a/app/escala/utils.py
-+++ b/app/escala/utils.py
-@@ -2122,0 +2123,3 @@
-+        _ix_s = _ixt
-+        if getattr(_t, 'cross_meianoite', False):
-+            _ix_s = _idx_por_data.get(_t.data_turno + datetime.timedelta(days=1))
-@@ -2146,2 +2149 @@
--            _dia_orf = _dias_das_marcas.get(_id_t)
--            _ix_orf = _idx_por_data.get(_dia_orf)
-+            _ix_orf = _ixt if _i_borda == 0 else _ix_s
-@@ -2156,0 +2159 @@
-+            _dia_orf = _t.data_turno + datetime.timedelta(days=_ixt - _ix_orf)
-```
-
-**Vigia pela data civil** — restaura a busca civil por instante e a janela necessária para essa busca, conforme a base em `app/ponto/services/vigia_pareador_celula.py:67`, `app/ponto/services/vigia_pareador_celula.py:85` e `app/ponto/services/vigia_pareador_celula.py:111`.
-
-```diff
-# mut: Vigia pela data civil
---- a/app/ponto/services/vigia_pareador_celula.py
-+++ b/app/ponto/services/vigia_pareador_celula.py
-@@ -46,0 +47 @@
-+    import datetime
-@@ -60,0 +62 @@
-+    um = datetime.timedelta(days=1)
-@@ -63 +65 @@
--    for cid, emp, data, ata in (CelulaDia.objects.filter(data__gte=ini_g, data__lte=fim_g,
-+    for cid, emp, data, ata in (CelulaDia.objects.filter(data__gte=ini_g - um, data__lte=fim_g + um,
-@@ -70,3 +72 @@
--        if not ini <= data <= fim:
--            continue
--        if orfas:
-+        if orfas and ini <= data <= fim:
-@@ -77,0 +78,7 @@
-+    def _dia_civil(ts, d):
-+        """A data civil do instante `ts`, entre as tres em volta de `d`, por comparacao de INSTANTE."""
-+        for dd in (d - um, d, d + um):
-+            if ts < timezone.make_aware(datetime.datetime.combine(dd + um, datetime.time.min)):
-+                return dd
-+        return d + um
-+
-@@ -90 +97 @@
--            orfas, lamps = dias[t.data_turno]
-+            lamps = dias[t.data_turno][1]
-@@ -99 +106,2 @@
--                if hh in orfas:
-+                orfas_civil = dias.get(_dia_civil(b.timestamp, t.data_turno), (set(), []))[0]
-+                if hh in orfas_civil:
-```
-
-**Supressão do mapa julgado** — `app/ponto/turnos.py:3133` no lado curado de x_1.
-
-```diff
-# mut: Supressão do mapa julgado
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -3133 +3132,0 @@
--        marcas.update({identidade_batida(b): out[b.pk] for b in apresentadas if getattr(b, 'pk', None) in out})
-```
-
-**Supressão da publicação em lote** — `app/ponto/turnos.py:3393` no lado curado de x_1.
-
-```diff
-# mut: Supressão da publicação em lote
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -3393,2 +3392,0 @@
--        if dias_por_pk is not None:
--            dias_por_pk.update(dias)
-```
-
-**Supressão da publicação avulsa** — `app/ponto/turnos.py:1880` no lado curado de x_1.
-
-```diff
-# mut: Supressão da publicação avulsa
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1880,2 +1879,0 @@
--    if dias_por_pk is not None:
--        dias_por_pk.update(dias)
-```
-
-## 2. RED
-
-Os quatro arquivos de produção de x_1 que devem voltar à base são os seguintes.
-
-```text
-app/chamados/services/disputa_emissao.py
-app/escala/utils.py
-app/ponto/services/vigia_pareador_celula.py
-app/ponto/turnos.py
-```
-
-Referências na base: `app/chamados/services/disputa_emissao.py:786`, `app/escala/utils.py:1409`, `app/ponto/services/vigia_pareador_celula.py:42`, `app/ponto/turnos.py:1864`.
-
-Os cinco arquivos de teste ficam na cura, incluindo os registros atualizados das duas catracas. `app/chamados/tests/test_cross_meianoite_nucleo.py:58`, `app/escala/tests/test_razao_sobra_fonte.py:85`, `app/ponto/tests/test_vigia_pareador_celula.py:17`, `app/core/tests/test_medida_turno_do_par.py:133`, `app/ponto/tests/test_contract_no_batida_date.py:427` (coordenadas de x_1/x_2).
-
-## 3. N e NM
-
-Seleção de controle proposta, com vizinhos dos pontos alterados. A execução integral permanece [nao verificado].
-
-```text
-N="chamados.tests.test_cross_meianoite_nucleo escala.tests.test_razao_sobra_fonte ponto.tests.test_vigia_pareador_celula core.tests.test_medida_turno_do_par ponto.tests.test_contract_no_batida_date chamados.tests.test_guard_cross_meianoite chamados.tests.test_orfao_data_turno ponto.tests.test_intervalo_fio_escopo escala.tests.test_dia_batida_c1 escala.tests.test_grade_por_turno escala.tests.test_grade_por_turno_override_ponta escala.tests.test_ata_x_turno_entrada escala.tests.test_saida_valida_vira_orfa escala.tests.test_saida_valida_cross_meia_noite escala.tests.test_juiz_do_par_ata_casa_pelo_turno escala.tests.test_sobra_na_borda_nao_vira_intervalo escala.tests.test_montador_realizado_pela_autoridade escala.tests.test_regua_invariante ponto.tests.test_atela_pergunta_sem_par ponto.tests.test_pareador_cluster_marco ponto.tests.test_c19_pergunta_propria ponto.tests.test_dia_batida_leitores_c10 ponto.tests.test_dia_das_batidas_estavel_na_janela ponto.tests.test_e4_carga_paridade ponto.tests.test_turnos_borda_direita ponto.tests.test_turnos_do_colab_troca_escala ponto.tests.test_premarcacao_sem_marcos ponto.tests.test_razao_sobra_c11_sem_banco chamados.tests.test_e3_c8b_sem_banco"
-NM="chamados.tests.test_cross_meianoite_nucleo escala.tests.test_razao_sobra_fonte ponto.tests.test_vigia_pareador_celula"
-```
-
-Vizinhança constatada:
-
-- **Disputa:** `app/chamados/tests/test_guard_cross_meianoite.py:30`, `app/chamados/tests/test_orfao_data_turno.py:45`, `app/ponto/tests/test_intervalo_fio_escopo.py:60`.
-- **Grade e reconciliação:** `app/escala/tests/test_dia_batida_c1.py:84`, `app/escala/tests/test_grade_por_turno.py:92`, `app/escala/tests/test_grade_por_turno_override_ponta.py:60`, `app/escala/tests/test_ata_x_turno_entrada.py:65`, `app/escala/tests/test_saida_valida_vira_orfa.py:74`, `app/escala/tests/test_saida_valida_cross_meia_noite.py:86`, `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:82`, `app/escala/tests/test_sobra_na_borda_nao_vira_intervalo.py:41`, `app/escala/tests/test_montador_realizado_pela_autoridade.py:53`, `app/escala/tests/test_regua_invariante.py:37`, `app/ponto/tests/test_atela_pergunta_sem_par.py:273`, `app/ponto/tests/test_pareador_cluster_marco.py:49`.
-- **Vigia:** `app/ponto/tests/test_c19_pergunta_propria.py:132`.
-- **Turnos e mapa:** `app/ponto/tests/test_dia_batida_leitores_c10.py:210`, `app/ponto/tests/test_dia_das_batidas_estavel_na_janela.py:52`, `app/ponto/tests/test_e4_carga_paridade.py:107`, `app/ponto/tests/test_turnos_borda_direita.py:37`, `app/ponto/tests/test_turnos_do_colab_troca_escala.py:53`, `app/ponto/tests/test_premarcacao_sem_marcos.py:410`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:169`, `app/chamados/tests/test_e3_c8b_sem_banco.py:577`.
-
-### Correspondência de NM
-
-| Mutante | Testemunha de x_1 | Falhas informadas em x_2 |
-|---|---|---:|
-| Disputa civil | `app/chamados/tests/test_cross_meianoite_nucleo.py:58` | 2 |
-| Grade civil | `app/escala/tests/test_razao_sobra_fonte.py:85` | 10 |
-| Sobra alinhada civil | `app/escala/tests/test_razao_sobra_fonte.py:85` | 2 |
-| Reconciliação civil | `app/escala/tests/test_razao_sobra_fonte.py:85` | 2 |
-| Vigia civil | `app/ponto/tests/test_vigia_pareador_celula.py:17` | 1 |
-| Supressão do mapa | `app/escala/tests/test_razao_sobra_fonte.py:85` | 10 |
-| Supressão em lote | `app/escala/tests/test_razao_sobra_fonte.py:85` | 5 |
-| Supressão avulsa | `app/escala/tests/test_razao_sobra_fonte.py:85` | 5 |
-
-NM reúne os três módulos das testemunhas informadas por x_2. Sua minimalidade empírica e a reprodução dessas contagens pelos patches entregues ficam [nao verificado].
-
-## Achado para o controle
-
-- A montagem parcial da grade em `app/escala/tests/test_dia_batida_c1.py:131` inicializa `orfas_por_data` e `_sobras_por_linha`. A cura passa a ler `_sobras_alinhadas` em `app/escala/utils.py:1967`. Há incompatibilidade estática entre o fixture e a cura. O resultado em execução fica [nao verificado].
-- `app/chamados/tests/test_guard_cross_meianoite.py:37` espera a absolvição de um chamado datado de D+1. A cura exige `t.data_turno == dref` em `app/chamados/services/disputa_emissao.py:810`. O resultado desse vizinho na pista fica [nao verificado].
-
-**Exigência final:** a PRIMEIRA linha do `r.md` é `RESUMO: verde|vermelho|achado | proximo: <passo> | onde: arquivo:linha`. [nao verificado]
-
-_6106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6107 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
