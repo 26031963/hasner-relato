@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 17:19:56.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (7.0 MB). Acoes na janela: **258**.
+**Medido em 21/12/2026 17:24:53.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (7.0 MB). Acoes na janela: **261**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 17:23:52 | Bash | Registra o recorte da rev3 e espera | `H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md'; s=open(p).read() a='colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_tr5/r.rc' i=s.index(a); j=s.index('\n',i) s=s[:j+1]+f'- {h} colhido REV1-REVERSAO-11-12 recorte_rev3/r.rc (17:23 rc=0): controle verde (host 0, pista 0); RED (2bd2ef330) vermelho host=5; M1-M3 mortos; ensaio do instrumento real na SOMBR ...` |
+| 17:23:45 | Bash |  | `P=logs/REV1-REVERSAO-11-12/recorte_rev3; cat $P/placar.txt 2>/dev/null; ls $P; ls logs/REV1-REVERSAO-11-12/volta_rev3 2>/dev/null` |
+| 17:23:45 | Read |  | `/home/ronald/saas-hasner/logs/REV1-REVERSAO-11-12/recorte_rev3/r.rc` |
 | 17:18:55 | Bash | Commit do registro e espera o próximo rc | `bash bin/handoff_sessao.sh >/dev/null; git add app/docs/RELATO.md app/docs/HANDOFF-SESSAO.md && git commit -q -F - <<'EOF' RELATO: opus final da p8r APROVADO; tr5 aac423d5c em recorte, volta e verificador encadeados LEI-AKITA: origem=n/a (registro), testemunha=logs/PORTA-MEDE-A-QUE-VAI-SAIR/final/laudo_p8r.md, RED=n/a (registro), quem-mais-le=bin/hook_stop_fila1.py, juizes novos=0, padrao=n/a (ins ...` |
 | 17:18:46 | Bash | Lança o recorte da tr5 e registra as colheitas | `O=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; cat > $O/verif_tr5/q.md <<'EOF' PAPEL: verificar. Obra INTERVALO-PRE-ASSINALADO-CONTRATO, fatia tr5 (corte Ronald INTERVALO-FECHA-2112-1652, x_6, com o mesmo ! do motor e nada alem). Commit aac423d5c (tr5) sobre a tr4 4dbab7e35, copia da main 1e6bb5eb2. Diff inteiro contra a main x_1; diff so da tr5 x_2; handback x_3; brief x_4; matriz pela regra de 78 cel ...` |
 | 17:18:31 | Bash |  | `cat logs/INTERVALO-PRE-ASSINALADO-CONTRATO/verif_tr4/q.md \| head -60` |
