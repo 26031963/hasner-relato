@@ -6,10 +6,17 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 06:19:33.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (17.9 MB). Acoes na janela: **646**.
+**Medido em 21/12/2026 06:25:05.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (18.1 MB). Acoes na janela: **653**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 06:22:04 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
+| 06:22:00 | Bash | Registrar a queda da VINCULO e o no da VM | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1]; p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') i=next(k for k,l in enumerate(L) if 'superado PISTA-PESO verif_c12d/r.rc' in l) L[i+1:i+1]=["- "+T+" colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_pr7/r.rc (06:21 rc=71): VOLTA_INFRA, selo test_censo_antes_da_vaga.sh no teto 420 s (4a queda, a tentativa com carga <  ...` |
+| 06:21:49 | Bash |  | `cat logs/ESMERIL-DA-FABRICA/host_t3/volta.out; cat logs/ESMERIL-DA-FABRICA/host_t3/lanca.sh \| cut -c1-300; pstree -ap 866340 \| head -5 \| cut -c1-150` |
+| 06:21:47 | Bash |  | `ls -la logs/ESMERIL-DA-FABRICA/host_t3/; pgrep -af 'host_t3' \| head -3; tail -3 logs/ESMERIL-DA-FABRICA/host_t3/carga_inicio 2>/dev/null` |
+| 06:21:45 | Bash |  | `O=logs/ESMERIL-DA-FABRICA; cat $O/host_t3/r.rc 2>/dev/null; ls -t $O \| head -8; head -5 $O/PROXIMO.md \| cut -c1-250; grep -n 'ESMERIL-DA-FABRICA' app/docs/RELATO.md \| tail -5 \| cut -c1-250` |
+| 06:21:40 | Bash |  | `O=logs/VINCULO-DE-HOJE-FORA-DO-CENSO; ls -t $O \| head -6; cat $O/volta_pr7/r.rc $O/verif_pr7/r.rc 2>/dev/null; tail -4 $O/volta_pr7/volta.log 2>/dev/null \| cut -c1-200; cat $O/volta_pr7/volta.porque 2>/dev/null \| cut -c1-250; head -2 $O/PROXIMO.md \| cut -c1-300` |
+| 06:21:37 | Bash |  | `tail -2 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bg8xdsn48.output; python3 bin/rc_sem_colher.py; echo r=$?; cat /tmp/juliani_db_test.lock.quem; date +%H:%M` |
 | 06:18:30 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
 | 06:18:26 | Bash |  | `tail -2 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b9rsig643.output; python3 bin/rc_sem_colher.py; echo r=$?; cat /tmp/juliani_db_test.lock.quem; date +%H:%M` |
 | 06:13:22 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
