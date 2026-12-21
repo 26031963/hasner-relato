@@ -6,10 +6,19 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 03:11:44.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (13.6 MB). Acoes na janela: **470**.
+**Medido em 21/12/2026 03:17:06.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (13.8 MB). Acoes na janela: **479**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:13:35 | Bash | Registrar o PAREI da cl1 e armar a espera | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1]; p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') assert L[0].startswith('AVISO: CLEAR devido') L.insert(1,f"PAREI: ! DIA-DA-BATIDA-JUIZ-UNICO \| espera Ronald -- ({T} 21/12) TETO de 1 volta de verificador (DIA-POR-CLASSE-2112-0055) gasto na fatia cl1 (fechamento.py::apurar_por_fatia, sitio J :338): verif_cl1c bl ...` |
+| 03:13:13 | Bash |  | `for c in 86c488ede e4ca85dca; do echo "== $c"; git show $c:app/ponto/services/fechamento.py \| grep -n '_turnos_do_colab_puro\\|dia_das_batidas\\|escalas_ata\\|{colab.pk: escalas}' \| head -8; done` |
+| 03:13:06 | Bash |  | `V=logs/DIA-DA-BATIDA-JUIZ-UNICO/verif_cl1c; cat $V/r.rc; tail -3 $V/codex.out; head -50 $V/r.md` |
+| 03:13:02 | Bash |  | `tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bh7sg1snj.output; python3 bin/rc_sem_colher.py; echo r=$?` |
+| 03:12:32 | Bash | Lançar o recorte da O38, registrar e armar a espera | `O=logs/O38; cat > $O/verif_dz17/q.md <<'EOF' OBRA: O38 -- PAPEL: verificador (fatia unica do aval MOTOR-14-VOLTA-2112-0145 item (5), x_8; 1 volta, se cair encerra) Julgue o diff (x_7, base main 7888c3745): validar_pergunta deixa de dizer "ponto gravado" quando a resposta de escolha nao plantou batida (validacao.py:948-950, le perg.batidas_plantadas). Entrega do construtor em x_2, brief em x_3, pla ...` |
+| 03:12:18 | Bash |  | `P=logs/O38/recorte_dz17; grep -n 'RF2\\|i10\\|i9' $P/lanca.sh \| cut -c1-200` |
+| 03:12:14 | Bash | Commitar a fatia da O38 e montar recorte, volta e verificador | `O=$PWD/logs/O38; W=/home/ronald/wt-codex-o38-030740; B=$(git -C $W rev-parse HEAD); git -C $W add app/chamados/services/validacao.py app/chamados/tests/test_validar_diz_o_seu.py && git -C $W commit -q -F - <<'EOF' O38 fatia unica: resposta de escolha que nao cria batida deixa de dizer "ponto gravado" OBRA: O38 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> EOF S=$(git -C $W rev-parse HEAD ...` |
+| 03:11:59 | Bash |  | `D=logs/O38/construtor_dz17; cat $D/r.rc; head -40 $D/r.md; W=/home/ronald/wt-codex-o38-030740; git -C $W status --short --untracked-files=no; git -C $W diff app/chamados/services/validacao.py` |
+| 03:11:55 | Bash |  | `tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bz068849e.output; python3 bin/rc_sem_colher.py; echo r=$?` |
 | 03:10:26 | Bash | Registrar e armar a espera | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1]; p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') i=next(k for k,l in enumerate(L) if 'DESPACHO O38: fatia unica do MOTOR-14-VOLTA' in l) L.insert(i+1,f"- {T} superado DIA-DA-BATIDA-JUIZ-UNICO verif_cl1c/r.rc (03:09 rc=3): 'nao aberto' so pelo M5 equivalente; volta_cl1c rc=0 21140 vermelhos=0 ruff=0 (03:09) -> ve ...` |
 | 03:10:18 | Bash | Abrir o verificador da cl1c a mao | `O=logs/DIA-DA-BATIDA-JUIZ-UNICO; P=$O/recorte_cl1c; { echo '#!/bin/bash'; echo "cd /home/ronald/saas-hasner; . $PWD/$P/comum.sh"; sed -n '/^git diff \$B0 \$S > \$V\/x_1_diff.patch/,$p' $P/lanca.sh; } > $O/verif_cl1c/lanca_manual.sh; cat $O/verif_cl1c/lanca_manual.sh \| cut -c1-180; echo "M5 sobrevive e e EQUIVALENTE (desvincula variavel de laco no proprio teste, B023 de lint; guarda = ruff da volt ...` |
 | 03:10:11 | Bash |  | `L=logs/DIA-DA-BATIDA-JUIZ-UNICO/volta_cl1c; cat $L/r.rc; cat $L/vermelhos.txt \| cut -c1-200; cat $L/ruff.log \| tail -5` |
