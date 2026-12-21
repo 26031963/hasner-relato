@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 11:01:36.** Transcript: `04160704-77ea-4637-a3c5-1c42405c7576.jsonl` (1.1 MB). Acoes na janela: **33**.
+**Medido em 21/12/2026 11:06:43.** Transcript: `04160704-77ea-4637-a3c5-1c42405c7576.jsonl` (1.1 MB). Acoes na janela: **34**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 11:06:11 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +%H:%M` |
 | 11:01:07 | Bash |  | `f=logs/SELOS-LENTOS-CENSO-300/PROXIMO.md; { echo "- 21/12 $(date +%H:%M): segue no comboio cb1; inteira_cb1 (pid 700979 vivo, job pista 1221101256_1cb98440 desde 10:12) -> host_cb1 -> pouso_cb1 -- travada por: logs/ESMERIL-DA-FABRICA/pouso_cb1/r.rc"; cat $f; } > $f.n && mv $f.n $f; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 b ...` |
 | 11:01:00 | Bash |  | `grep -n -A22 'def obra_do_esperando' bin/rc_sem_colher.py` |
 | 11:00:57 | Bash |  | `grep -n -i 'OCIOSA' bin/rc_sem_colher.py \| head; grep -n -i -B3 -A25 'def .*ocios' bin/rc_sem_colher.py \| head -70` |
