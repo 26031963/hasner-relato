@@ -1,7 +1,112 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 01:39** · publicado em **21/12/2026 01:39** (UTC-3)
+> Ultima resposta processada: **21/12/2026 01:43** · publicado em **21/12/2026 01:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 01:43 · sessao e2f5a76c1777 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: provar troca dos workers da mi7a2c e pousar mi7b | onde: app/chamados/services/materializacao.py:2484
+
+## 1. Recorte dos 13 hunks B — CONFERE
+
+Comparei os corpos de x_1 e x_8 com a partição de x_6.
+
+| Hunk original B | Local na cópia |
+|---|---|
+| -21,6 | app/chamados/services/acoes_disputa.py:30 |
+| -37,7 | app/chamados/services/acoes_disputa.py:47 |
+| -150,20 | app/chamados/services/acoes_disputa.py:189 |
+| -744,6 | app/chamados/services/declaracao_texto.py:747 |
+| -816,7 | app/chamados/services/fio.py:819 |
+| -825,6 | app/chamados/services/fio.py:828 |
+| -947,22 | app/chamados/services/fio.py:953 |
+| -113,7 | app/chamados/services/validacao.py:116 |
+| -509,9 | app/chamados/views.py:512 |
+| -310,6 | app/ponto/services/veredito_celula.py:313 |
+| -83,6 | app/templates/chamados/partials/_pergunta_card.html:86 |
+| -303,6 | app/templates/chamados/partials/modal_fio.html:306 |
+| -24,6 | app/templates/ponto/partials/_veredito_dia.html:27 |
+
+**13/13**, com corpos iguais. As três adaptações de coordenadas em `acoes_disputa.py` são exclusivamente posicionais. Os nove hashes de blob de produção calculados na cópia coincidem com os destinos de x_1 e x_8. A identidade do commit histórico permanece [nao verificado], pois a cópia carece de metadados Git. [nao verificado]
+
+## 2. Portas de validação — CONFERE
+
+- **Detalhe, inline, fio, modal e lote** convergem na casca que transporta `confirmar_implausivel` e `motivo_implausivel`. `app/chamados/views.py:534`, `app/chamados/views_cobrar.py:226`, `app/chamados/services/fio.py:885`, `app/chamados/services/validacao.py:1244`, `app/chamados/services/acoes_disputa.py:27-31`.
+- **Resolver** transporta os mesmos dois campos ao escritor. `app/ponto/services/veredito_celula.py:310-316`.
+- **Declaração textual** perdeu a confirmação automática. Pode gravar a resposta canônica, deixando a pergunta RESPONDIDA, pendente de validação fundamentada. `app/chamados/services/declaracao_texto.py:735-749`.
+- **Recusa** sem confirmação, sem motivo, com espaços ou motivo acima de 300 caracteres antecede carimbo e plantio. A trilha irregistrável também impede o aceite. `app/chamados/services/validacao.py:795-841`.
+- **Plausível e folga** conservam o caminho anterior, com controles positivos de persistência e auditoria. `app/chamados/services/validacao.py:795-809,907-912`, `app/chamados/tests/test_implausivel_exige_motivo.py:196-233`.
+
+A declaração textual de 08:03 diante do marco de 17:00 tem teste específico de ausência de validação, materialização e nova batida. `app/chamados/tests/test_implausivel_exige_motivo.py:403-417`.
+
+## 3. L-111 — CONFERE, com uma ressalva
+
+O grep independente das mensagens de regularização encontrou exclusivamente o helper e seus dois chamadores. Cada invocação emite uma chamada web e uma FCM quando o materializador informa materialização ou fechamento. `app/chamados/services/acoes_disputa.py:131-157,189`, `app/chamados/services/fio.py:954`.
+
+Os testes conferem ausência de aviso sem plantio, aviso único por canal e repetição sequencial do POST após fechamento. `app/chamados/tests/test_implausivel_exige_motivo.py:485-559`.
+
+**FILA 1 — aviso duplicado em regularizações concorrentes.**
+
+Contraexemplo deduzido do código. Dois POSTs selecionam a mesma pergunta validada P, enquanto outra pergunta respondida Q mantém a disputa aberta. O primeiro materializa P. O segundo, ao reler P já materializada, incrementa `n_mat` e prossegue. Seu resultado também autoriza o aviso parcial, embora esse segundo ato não tenha materializado P. O contador pressupõe que a materialização ocorreu pela irmã no mesmo laço. `app/chamados/services/materializacao.py:2464-2499`, `app/chamados/services/acoes_disputa.py:133-155`.
+
+Classificação FILA por comportamento herdado dos avisos incondicionais da BASE, sem regressão de dinheiro ou nova cópia do push. Destino ESMERIL do contrato de resultado do materializador. Ocorrência em produção [nao verificado]. [nao verificado]
+
+## 4. Mistura de workers — CONFERE CONDICIONALMENTE
+
+Os fornecedores exigidos por B estão presentes em A. O argumento novo é opcional e exclusivamente nomeado, e os dois símbolos auxiliares já existem. `app/chamados/services/validacao.py:705-707`, `app/chamados/services/acoes_disputa.py:13-16,131-157`.
+
+Os testes de inline e Resolver exercitam importação anterior do escritor, operação plausível, recusa sem motivo e aceite fundamentado. `app/chamados/tests/test_implausivel_exige_motivo.py:112-167,320-373`. A execução com dois módulos oriundos de versões históricas diferentes permanece [nao verificado].
+
+A mistura incompatível indicada em x_6:89 fica excluída **se a substituição integral dos workers for comprovada antes de B**. A prova do pouso exige: [nao verificado]
+
+- Inventário não vazio dos PIDs anteriores ao HUP nas três cascas.
+- Inventário posterior válido, com workers novos e nenhum PID anterior remanescente.
+- Confirmação de que a mi7a2c estava publicada durante a substituição. [nao verificado]
+
+O deploy pode prosseguir quando não consegue listar os PIDs anteriores. Também pode interpretar uma listagem posterior vazia como ausência dos antigos. A prova de rota roda em processo separado. `bin/deploy.sh:330-353,373-397`.
+
+Na volta, reverter B, comprovar a troca dos workers e somente então admitir a reversão de A. `bin/deploy.sh:330-353`, `app/chamados/services/validacao.py:705-707`. Troca efetiva em produção [nao verificado].
+
+## 5. Templates e permissão — CONFERE
+
+| Tela | Campo e POST |
+|---|---|
+| Detalhe | app/templates/chamados/partials/_pergunta_card.html:80-91 |
+| Modal/fio | app/templates/chamados/partials/modal_fio.html:300-311 |
+| Resolver | app/templates/ponto/partials/_veredito_dia.html:16-33 |
+
+Os três formulários possuem CSRF, `name="motivo_implausivel"`, `required` e `maxlength="300"`. O campo introduzido é estático e seu conteúdo segue pelo POST. Os leitores usam exatamente esse nome. `app/chamados/services/acoes_disputa.py:30`, `app/ponto/services/veredito_celula.py:313`.
+
+A declaração textual entra após a conferência de permissão do chamado e do colaborador. O detalhe conserva o portão anterior e o Resolver conserva `regularizar_batida`. `app/chamados/services/fio.py:821-830`, `app/chamados/views.py:454-456,511-534`, `app/ponto/views.py:3559-3596`.
+
+## 6. RED e mutantes — CONFERE
+
+| Prova | Placar | Mordida identificada no código |
+|---|---:|---|
+| RED | 29 FAIL | Motivo descartado, formulário ausente, declaração fora do portão e avisos legados. `test_implausivel_exige_motivo.py:119-177,419-559` |
+| M1 | 6 FAIL | POST fundamentado recusado pela casca comum. `test_implausivel_exige_motivo.py:163-167,338-346,604-613` |
+| M2 | 1 FAIL | POST fundamentado recusado pelo Resolver. `test_implausivel_exige_motivo.py:359-373` |
+| M3 | 2 FAIL | Confirmação automática produz a recusa de motivo ausente, contrariando o aviso de confirmação explícita. `test_implausivel_exige_motivo.py:403-417` |
+| M4 | 12 FAIL | Duplicação detectada pelas contagens do helper e dos pushes. `test_implausivel_exige_motivo.py:511-545,582-588` | [nao verificado]
+| M5 | 2 FAIL | Declaração deixa de alcançar a ação comum e a recusa de permissão. `test_implausivel_exige_motivo.py:437-475` |
+
+Referências de testes da tabela sob `app/chamados/tests/`. [nao verificado]
+
+O placar registra controle de 181 testes OK e exclusivamente FAIL nos REDs e mutantes, sem ERROR registrado. As asserções conferem com os defeitos introduzidos. Tracebacks individuais e execução RED específica do teste sem banco [nao verificado]. `x_4_placar.txt:1-7`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:254-264`.
+
+A volta fornecida registra 21.156 testes, zero vermelhos, zero fora da catraca e Ruff zero para o hash solicitado. `x_5_volta.txt:1`. [nao verificado]
+
+## 7. Classes de reprovação — CONFERE
+
+- Segundo juiz — zero introduzidos. `app/chamados/juizes.py:2265`, `app/chamados/services/validacao.py:795`.
+- Campo com dois significados — o motivo fundamenta o aceite e integra sua trilha. `app/chamados/services/validacao.py:800-831`.
+- Consulta extra — nenhuma introduzida nos caminhos preexistentes pelos 13 hunks B. Medição de consultas em produção [nao verificado].
+- Selo sem mordida — os cinco mutantes possuem falhas observadas compatíveis com seus respectivos defeitos. `x_4_placar.txt:3-7`.
+- Dinheiro e exportada — as guardas K6 anterior e posterior ao ato permanecem. O plantio fundamentado passa pelo escritor existente. `app/chamados/services/validacao.py:811-813,868-878`, `app/ponto/services/veredito_celula.py:261-268`. Alterações efetivas em produção [nao verificado].
+
+**Veredito:** mi7b apta ao pouso ordenado, condicionado à comprovação da troca dos workers da mi7a2c. `bin/deploy.sh:330-353`.
+
+Nenhum arquivo criado, editado ou apagado.
 
 ## 21/12 01:39 · sessao 16da3152122f · BO-ROTULO-FILA-DO-VERIF-RF2 · construtor · origem=Code
 
@@ -1609,47 +1714,4 @@ Referências: `m9/app/folha/tests/test_competencia_ja_paga.py:30,314-393,425-491
 
 A execução dos REDs e a carga efetiva permanecem [nao verificado].
 
-## 21/12 00:59 · sessao 10c9c1ce2898 · O38 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED, mutantes e volta dz16 | onde: app/chamados/services/validacao.py:1324
-
-### Redução de escopo
-
-- Retiradas a fotografia dos motivos e a comparação textual. O aviso identifica pelo PK a irmã cuja pendência foi confirmada na releitura e apresenta a recusa como fato da tentativa deste clique. `validacao.py:893,1023-1032,1273,1284,1324-1325`.
-- O desfecho factual da pergunta validada permanece idêntico ao da base. Os contratos K6 e espera_163 foram preservados. `validacao.py:1326-1360`, `materializacao.py:2150-2154,2195-2202`.
-- Dublês c45 e resolver_f1a restaurados à versão anterior à dz13. A c48 reutiliza o dublê do resolver. `test_saida_noturna_c45_sem_banco.py:88-89`, `test_resolver_f1a.py:48-52`, `test_saida_noturna_c48_sem_banco.py:18`.
-
-### RED-CERTO
-
-O teste `test_RED_o38_causa_da_irma_vetada_sem_carimbo` cobre as 16 combinações. Na base, o novo assert da linha 696 deve falhar porque o aviso apresenta a causa diretamente, sem explicitar a tentativa e a pendência relida. `test_validar_diz_o_desfecho.py:639-721`. [nao verificado]
-
-| Mutante | Falha esperada |
-|---|---|
-| `o38_recibo_sem_pk` — retirar o PK do aviso | Linha 695 |
-| `o38_recibo_sem_pendencia` — retirar a confirmação textual da pendência relida | Linha 696 |
-
-Substituídos os mutantes da causa vigente no registro existente. `e4c_f5_voltaD_mutantes.py:48-61`.
-
-### Prova
-
-Sintaxe Python, âncoras dos mutantes e igualdade do desfecho próprio com a base conferidas em memória. `validacao.py:1326-1360`.
-
-RED executado, morte efetiva dos mutantes, suíte e Ruff [nao verificado]. [nao verificado]
-
-### Saldo
-
-B1 residual e atualidade da causa entre tentativas concorrentes seguem ao ESMERIL, com reentrada por impacto medido. Casos individuais de cadastro e batida seguem à lista do administrador. `CORTES.md:736`, `LEIS.md:124`.
-
-### Mensagem para commit da sessão [nao verificado]
-
-Commit reservado à sessão conforme `bin/codex_pergunta.sh:962`.
-
-```text
-O38 dz16: reduzir o aviso das irmas ao recibo factual do clique
-
-LEI-AKITA: origem=validacao.py aviso das irmas, testemunha=releitura da pendencia na porta, RED=test_RED_o38_causa_da_irma_vetada_sem_carimbo, quem-mais-le=inline/lote e acao_validar_pergunta, juizes novos=0, padrao=Single Source of Truth
-```
-
-
-
-_6030 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6031 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
