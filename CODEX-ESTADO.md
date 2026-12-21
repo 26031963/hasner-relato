@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 23:39** · publicado em **20/12/2026 23:40** (UTC-3)
+> Ultima resposta processada: **21/12/2026 00:12** · publicado em **21/12/2026 00:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 00:12 · sessao 4ae023d362d7 · - · - · origem=Ronald (tmux)
+
+- **m10 pode constituir fatia verificável na worktree, mas seu pouso isolado no vivo diverge.** O publicador do HEAD trava o lote e carimba a publicação diretamente (`app/holerite/management/commands/processar_lote_holerite.py:124-131`). A m9 introduz Empresas → Colaboradores → Empresas posteriores, fazendo surgir B3 (`f309e69d…/app/holerite/management/commands/processar_lote_holerite.py:138-147`).
+
+- A antecipação de Empresas permite outro encontro com B3. Calendário multiempresa segura E2 e espera E3. Publicador, após transferência 3→2, segura E3 e pede E2 após travar o titular. O ciclo é possível mesmo antes de adquirir vínculos ou células (`app/escala/folgas.py:667-688`, `f309e69d…/app/holerite/management/commands/processar_lote_holerite.py:139-145`). Frequência e impacto efetivos [nao verificado].
+
+- B2 permanece após a releitura. A transferência salva sob trava de Colaborador sem Empresa (`app/colaboradores/services/colaborador.py:84-91,152-161`). A m9 dispensa a trava adicional de Colaborador na regeneração composta sem cobrança (`f309e69d…/app/ponto/portas/celula.py:272-293`). Se a origem antecipar Empresas e descobrir nova filiação, deve recompor o atomic inteiro sem aquisição tardia. Isso protege B1, preserva D1 e deixa a serialização da transferência para a fatia seguinte.
+
+- B5 permanece com a fotografia antiga dos candidatos. O vivo consulta K6 e a m9 consulta K10, ambos com o mesmo `colab.empresa_id` selecionado antes das travas (`app/ponto/management/commands/marcar_abandono_provisorio.py:71-105`, `f309e69d…/app/ponto/management/commands/marcar_abandono_provisorio.py:72-105`).
+
+- F1 continua fila de consumidor legado (`app/ponto/management/commands/materializar_turnos.py:33-48`, `app/ponto/services/fechamento.py:1884-1901`, `app/config/crons.py:1514`).
+
+- A cópia `f309e69d14c3995d5860419b4f8980311a88d729` existe e corresponde materialmente à m9, incluindo T8a/b/d em `app/folha/tests/test_consumidores_competencia_paga.py:1075-1236` e os bloqueios acima. A identidade do HEAD da worktree nominal [nao verificado].
+
+- Nos REDs, reutilizar a testemunha PostgreSQL de concorrência com PIDs distintos, `pg_blocking_pids`, tabela bloqueada e sentinela da Empresa (`f309e69d…/app/folha/tests/test_consumidores_competencia_paga.py:1035-1072`). T8a preserva ausência da trava adicional de Colaborador (`:1075-1097`). T8b transfere antes da primeira trava e não cobre transferência posterior à consulta K9 (`:1101-1132`). T8d usa dublê do motor e testa a fase final do publicador (`:1208-1236`).
+
+- Preservar c30, inclusive mutante `regen_trava_sem_cobranca` (`app/ponto/tests/test_e4b_c5_sem_banco.py:1504-1506`, `app/chamados/tests/e4b_c7_mutantes.py:155`). Preservar E2 da m9 com dois callbacks, sentinela da Empresa correta e teto de quatro consultas dos callbacks (`f309e69d…/app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:332-342`). Execução dos testes e mutantes [nao verificado].
+
+## 21/12 00:11 · sessao 9188f21cc13d · - · - · origem=Ronald (tmux)
+
+- Item (3) confirmado literalmente: “CABE NA ORIGEM? vira CABE EM SAIDA QUE JA EXISTE?: lista ao DP, porta do admin, validacao de cadastro, aviso simples ou caso na bateria do motor v3; cabendo, e isso.” `app/docs/CORTES.md:922`
+- A consulta existente localiza cabeças não canceladas pela âncora e pelo marcador da pauta. A m9 consulta suas filhas TI → DP, separando os itens pelos delimitadores existentes. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:125-140`, m9 `:145-162`.
+- Para o DP, enumerar esses itens sem `col<ID>`, com PK da cabeça, PK da filha, âncora, data de criação, texto e dias, incluindo pautas feitas. A unicidade atual do nome não comprova titularidade histórica. `app/pautas/models.py:60-64,83-104`, `app/colaboradores/views.py:1430`, m9 `pauta_folga_nao_definida_exportada.py:165-175`.
+- A lista pode ser montada por consulta avulsa baseada nas consultas existentes, sem script novo. O `--dry` não inventaria todas as legadas, pois consulta o beco atual e a m9 pula empresas sem dias. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104-129`, m9 `:133-135,180-190`. Comando específico de inventário B4 e lista efetiva [nao verificado].
+- A saída administrativa resolve a pendência de identidade, mas a inferência por nome atual ainda permite supressão indevida ou duplicação nas execuções da m9. O envio isolado da lista não corrige esse comportamento. m9 `pauta_folga_nao_definida_exportada.py:165-178`.
+- HEAD da worktree m9 conferido por `git rev-parse HEAD`, `f309e69d14c3995d5860419b4f8980311a88d729`. Correspondência com o bloqueio B4 confirmada pelo código m9 `:155-178`.
 
 ## 20/12 23:39 · sessao c82260ea560f · O38 · construtor · origem=Code
 
@@ -1450,199 +1477,4 @@ Verificação realizada exclusivamente por leitura, sem subagentes, execução d
 
 A identidade Git da cópia não pôde ser confirmada pela ausência do repositório Git. Incidência em produção e certificação independente dos testes [nao verificado]. [nao verificado]
 
-## 20/12 21:53 · sessao f29d2a57dd93 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 4 | proximo: devolver ao construtor | onde: bin/trava_teste.sh:130
-
-## Bloqueantes
-
-**BLOQUEIA 1 — Pre-push perde a identidade da obra prioritária.** [nao verificado]
-
-O hook executa o `pre-push.sh` da própria worktree. Porém, este chama a trava da árvore principal e monta um retrato temporário `prepush-arvore.*`. Sem `CODEX_OBRA`, o classificador examina esse retrato e atribui classe 2 ao push, inclusive quando a worktree de origem identifica uma obra da classe 1. Há produtor real para a perda de precedência. `bin/hooks.sh:75`, `bin/pre-push.sh:39,91,142-145`, `bin/arvore_do_push.sh:97`, `bin/trava_teste.sh:130-156`.
-
-**BLOQUEIA 2 — A consulta do handoff escreve estado e pode ficar presa.**
-
-`--quem` adquire exclusivamente a guarda, sem prazo, elimina bilhetes, altera o titular e publica `.fila`. Se um processo vivo parar dentro da guarda, o handoff aguarda indefinidamente. O próprio RED evita expressamente esse cenário parando A fora da guarda. O PreCompact é produtor real dessa consulta. `bin/trava_teste.sh:175-202,227-259`, `bin/tests/test_handoff_sessao.sh:308-319`, `.claude/settings.json:14-32`.
-
-**BLOQUEIA 3 — RED da espiada tem cobertura insuficiente.**
-
-O espião intercepta o executável `flock`. A implementação da trava usa `fcntl.flock` diretamente em Python. Uma aquisição transitória da VM por `tenta_vez()`, seguida de fechamento antes de `quem()`, escaparia ao espião e preservaria todas as demais respostas cobradas pelo RED. A morte de M4 cobre somente uma das formas de infringir a regra. `bin/trava_teste.sh:245-259`, `bin/tests/test_handoff_sessao.sh:278-285,322-330`.
-
-**BLOQUEIA 4 — O ensaio de M4 alcança a trava global.**
-
-O selo executa o handoff real em `$S` antes de criar a fixture e reapontar o caminho. M4 introduz um `flock -n /tmp/juliani_db_test.lock` justamente nesse script. O RED sobre a base também percorre a espiada antiga nesse primeiro exercício. Existe, portanto, tentativa de aquisição da VM compartilhada fora do isolamento exigido. Se conseguiu adquiri-la durante a rede fornecida [nao verificado]. `bin/tests/test_handoff_sessao.sh:173,230-239`, `x_1_diff.patch`, `x_6_rede.txt:19-25`.
-
-## 1. Precedência e chegada
-
-A eleição está correta para bilhetes corretamente classificados. A sequência aumenta sob guarda exclusiva e somente a cabeça ordenada por `(classe, seq)` tenta adquirir a VM. Dois pedidos no mesmo segundo recebem sequências distintas. `bin/trava_teste.sh:159-160,175-189,272-283`.
-
-| Chamador | Conferência |
-|---|---|
-| Suite e volta | Recuperam obra pelo ambiente, motivo ancestral ou caminho. `bin/trava_teste.sh:72-100,130-147`, `bin/suite.sh:887-889`. |
-| Pouso | Classe 1 para obra prioritária identificada, classe 2 nos demais pousos. `bin/trava_teste.sh:148-156`. |
-| Push | Bloqueante 1. `bin/pre-push.sh:142-145`. |
-| Régua, relógio e vigia | Classe 3 quando inexiste identidade demonstrável, conforme D1. `bin/trava_teste.sh:133-156`, `bin/regua.sh:165`, `bin/regua_relogio.sh:51`, `bin/vigia_arvore.sh:83,131`. |
-| Fatia | Depende do caminho preenchido no molde. `bin/molde_fatia/rodar.sh:40-45`. |
-| Pista | A decisão de rota continua anterior à entrada na VM. `bin/suite.sh:821-832`. |
-| Sombra | Conserva a trava própria. `bin/handoff_sessao.sh:274-286`. |
-
-A classe 1 é extraída dos quatro IDs da precedência escrita e a classe 2 da espinha, pouso e push. A lista das obras prioritárias possui origem documental. `app/docs/CORTES.md:830`, `app/docs/CORTES.json:1823,2971`, `bin/trava_teste.sh:114-128`.
-
-A classificação efetiva dos jobs `host_cj5`, `volta_a16c`, `volta_pr7` e `sonda_45b` [nao verificado].
-
-## 2. Morte, prazo e posse
-
-- PID morto, zumbi ou reciclado sai da fila mediante comparação do `starttime`. `bin/trava_teste.sh:59-69,196-198`.
-- Pedido vivo vencido também perde o bilhete, conforme D4. O prazo inclui a espera pela guarda. `bin/trava_teste.sh:183-189,268-300`.
-- A guarda fecha antes da execução e o fd 9 da VM permanece herdável. O comando conserva seu rc. `bin/trava_teste.sh:303-313`.
-- Guarda presa deixa a consulta sem limite, conforme bloqueante 2. `bin/trava_teste.sh:177-179,255-259`.
-
-## 3. Contrato do `--quem`
-
-A aquisição da VM está fora do caminho normal da consulta. O titular é consultado pelo inode em `/proc/locks`, e `livre` exige ausência de titular e de fila. Isso preserva o significado de CHAMADOR estabelecido em `CLAUDE.md:143-145`. `bin/trava_teste.sh:205-259`.
-
-A consulta, entretanto, possui os efeitos de escrita e bloqueio descritos no bloqueante 2.
-
-## 4. REDs e mutantes
-
-O placar fornecido registra dois verdes com rc 0, dois REDs com rc 1 e M1–M4 com rc 1. `x_6_rede.txt:1-8`.
-
-| Mutante | Mordida demonstrável pelo código |
-|---|---|
-| M1 | Retirar classe da ordenação viola `P M L`. `bin/tests/test_trava_teste.sh:237-243`. |
-| M2 | Inverter sequência viola `A B C`. `bin/tests/test_trava_teste.sh:257-263`. |
-| M3 | Retirar `vivo(b)` conserva A após SIGKILL. `bin/tests/test_trava_teste.sh:265-274`. |
-| M4 | A aquisição pelo executável `flock` dispara o espião. Cobertura incompleta conforme bloqueantes 3 e 4. `bin/tests/test_handoff_sessao.sh:278-285,322-330`. |
-
-Os REDs de precedência, FIFO e morte confirmam inscrições antes de liberar H. A mordida lógica independe da ordem casual de despertar dos concorrentes. `bin/tests/test_trava_teste.sh:184-212,237-274`.
-
-**Pétrea.** As cobranças anteriores do handoff permanecem no diff fornecido, com a consulta da VM substituída pela nova porta. `bin/tests/test_handoff_sessao.sh:194-205,258-274`. O selo continua pétreo por nomear `hook_stop_fila1` e exige mão única com opus final e `APROVA-DIFF`. `bin/codex_pergunta.sh:345-358`, `CLAUDE.md:293-303`.
-
-## 5. Fila de achados
-
-| Achado | Fundamentação |
-|---|---|
-| **FILA 1 — Transição** | Cópias antigas conservam exclusão pelo inode, podendo ultrapassar bilhetes novos durante a drenagem autorizada por D6. Drenagem efetiva [nao verificado]. `bin/trava_teste.sh:21,245-252`. |
-| **FILA 2 — Prova da rede** | O script aceita qualquer rc não zero para REDs e mutantes. Qual mensagem matou cada mutante [nao verificado]. `x_6_rede.txt:13,30-32`. |
-| **FILA 3 — Dependência de tempo** | Os ensaios anteriores de serialização e prazo ainda empregam liberações por `sleep 1` e `sleep 3`. A chegada por sinal reduz a disputa temporal. `bin/tests/test_trava_teste.sh:132-155`. |
-| **FILA 4 — Demais selos de host** | Existem fixtures que copiam o handoff sem a nova dependência `trava_teste.sh`, fazendo a consulta cair em INDETERMINADA. Regressão nos vereditos desses selos [nao verificado]. `bin/tests/test_hook_stop_borda.sh:226,353`, `bin/tests/test_disco_estado.sh:571-579`, `bin/handoff_sessao.sh:263-273`. |
-
-Quanto às classes históricas de reprovação, a eleição possui uma autoridade documental e um leitor efetivo. Os defeitos encontrados concentram-se na classificação do push, nos efeitos da consulta e na mordida e isolamento do selo. `bin/trava_teste.sh:112-160`, `bin/handoff_sessao.sh:263-273`, `bin/tests/test_handoff_sessao.sh:173,276-330`.
-
-**Veredito: bloqueia t1.** Os quatro bloqueantes precisam ser resolvidos antes do opus final. O `APROVA-DIFF` permanece pendente. `CLAUDE.md:301-303`.
-
-## 20/12 21:48 · sessao a2d9d3cad897 · DIA-DA-BATIDA-JUIZ-UNICO · sonda · origem=Code
-
-RESUMO: achado | proximo: construtor jan4 restrito à retirada de 1 derivação | onde: app/ponto/propositor.py:361-369
-
-## 1. A sonda completou?
-
-**Sim. `completa: 1`.** A saída raspada de `d7.py` registra 1.016 colaboradores processados em cada uma das três competências, conforme o critério de aceite do anexo `x_1`.
-
-O erro da versão anterior era de sonda. A concatenação de lista com tupla em `exemplo()` foi corrigida com `chain()`. A exceção efetivamente responsável pelo rc=1 anterior permanece [nao verificado]. `x_1_d7.py:348-355`, conforme diagnóstico anexado.
-
-A execução independente em PROD e a identidade Git da cópia permanecem [nao verificado].
-
-## 2. Medida por competência
-
-Todos os números abaixo vêm da saída raspada fornecida de `d7.py`.
-
-### Completude posicional
-
-Valores em **colaboradores / dias / minutos previstos**. `app/ponto/propositor.py:341-369`, `app/ponto/turnos.py:2992-3055`, `app/escala/utils.py:2395-2485`.
-
-| Indicador | 10/2026 | 11/2026 | 12/2026 |
-|---|---:|---:|---:|
-| Completos atual | 332 / 4.718 / 2.527.737 | 333 / 4.720 / 2.532.202 | 324 / 4.308 / 2.250.465 |
-| Completos juiz | 333 / 4.717 / 2.527.755 | 332 / 4.729 / 2.537.972 | 324 / 4.316 / 2.257.353 |
-| 1 → 0 | 6 / 8 / 3.870 | 8 / 9 / 4.440 | 3 / 5 / 720 |
-| 0 → 1 | 7 / 7 / 3.888 | 15 / 18 / 10.210 | 6 / 13 / 7.608 |
-| Delta total | 13 / 15 / 7.758 | 22 / 27 / 14.650 | 9 / 18 / 8.328 |
-| Efeito das retratadas | 11 / 13 / 6.858 | 21 / 26 / 14.230 | 8 / 15 / 6.888 |
-| Efeito de dia no universo apurável | 2 / 2 / 900 | 1 / 1 / 420 | 1 / 3 / 1.440 |
-
-Dos **60 dias** com mudança de veredito, **54 (90%)** decorrem da diferença de universo das retratadas. Restam **6 dias e 2.760 minutos previstos** atribuíveis à mudança de pertencimento mantendo o universo apurável. `app/ponto/turnos.py:2992-3055`.
-
-### Turnos abertos e reconciliador
-
-Valores em **colaboradores / dias de consulta / turnos / minutos previstos**. `app/chamados/reconciliador.py:90-116`.
-
-| Indicador | 10/2026 | 11/2026 | 12/2026 |
-|---|---:|---:|---:|
-| Turnos abertos | 181 / 451 / 495 / 182.786 | 184 / 396 / 416 / 175.528 | 327 / 646 / 664 / 308.981 |
-| Abertos completos atual | 34 / 105 / 126 / 44.052 | 19 / 31 / 34 / 12.648 | 16 / 36 / 36 / 14.600 |
-| Abertos completos juiz | 32 / 103 / 124 / 42.672 | 17 / 29 / 32 / 11.988 | 16 / 36 / 36 / 14.600 |
-| Abertos afetados, 1 → 0 | 2 / 2 / 2 / 1.380 | 2 / 2 / 2 / 660 | 0 |
-| Abertos afetados, 0 → 1 | 0 | 0 | 0 |
-| Janelas consultadas | 189 / 829 / 529 / 296.654 | 189 / 729 / 430 / 275.838 | 327 / 1.077 / 680 / 419.500 |
-| Janelas vetadas atual | 35 / 169 / 126 / 65.486 | 18 / 49 / 34 / 16.676 | 17 / 57 / 39 / 21.940 |
-| Janelas vetadas juiz | 33 / 166 / 124 / 64.106 | 16 / 45 / 32 / 16.016 | 17 / 57 / 39 / 21.940 |
-| Vetada → visível | 2 / 3 / 2 / 1.380 | 2 / 4 / 2 / 660 | 0 |
-| Visível → vetada | 0 | 0 | 0 |
-
-São **4 turnos que ganham visibilidade em 7 janelas**, envolvendo 2.040 minutos previstos dos turnos afetados. `app/chamados/reconciliador.py:90-116`.
-
-### R7a e R7b
-
-Valores em **colaboradores / dias / batidas / minutos previstos**. `app/ponto/propositor.py:277-369`, `app/ponto/turnos.py:1864-1880,3027-3055`.
-
-| Indicador | 10/2026 | 11/2026 | 12/2026 |
-|---|---:|---:|---:|
-| R7a | 104 / 797 / 799 / 30.180 | 103 / 840 / 841 / 28.080 | 110 / 837 / 837 / 40.680 |
-| R7b | 179 / 2.361 / 4.341 / 1.484.904 | 187 / 2.531 / 4.605 / 1.606.824 | 202 / 2.395 / 4.332 / 1.494.652 |
-| R7a com delta 1 → 0 | 0 | 0 | 0 |
-| R7b com delta 0 → 1 | 0 | 0 | 0 |
-| R7a remoção isolada muda veredito | 0 | 0 | 0 |
-| R7b inclusão isolada muda veredito | 0 | 0 | 0 |
-
-### Exposição financeira
-
-O juiz de competência entregue exige TXT vigente. `app/folha/export.py:668-707`.
-
-| Indicador | 10/2026 | 11/2026 | 12/2026 |
-|---|---:|---:|---:|
-| Dias afetados em competência entregue | 0 | 0 | 0 |
-| Dias afetados com fechamento exportado | 0 | 0 | 0 |
-| Dias afetados com matrícula no TXT vigente | 0 | 0 | 0 |
-| Matrícula indeterminada | 0 | 0 | 0 |
-| Comparações de TXT realizadas | 0 | 0 | 0 |
-
-`comparacoes_txt: []` nas três competências. O delta de conteúdo do TXT, os minutos efetivamente corrigidos e o dinheiro exportado errado permanecem **[nao verificado]**. A montagem do TXT opera sobre o fechamento gravado. `app/folha/export.py:802-857`.
-
-## 3. Testemunhas e RED
-
-**Zero testemunhas produtivas pelos indicadores de remoção ou inclusão isolada de R7a/R7b.** Os seguintes exemplos raspados demonstram a divergência de pertencimento, todos com veredito `false → false`. `app/ponto/propositor.py:361-369`, `app/ponto/turnos.py:3027-3055`.
-
-| Caso | colab_id | Dia |
-|---|---:|---|
-| R7a | 27 | 2026-10-16 |
-| R7a | 27 | 2026-11-05 |
-| R7a | 27 | 2026-12-09 |
-| R7b | 27 | 2026-09-21 |
-| R7b | 27 | 2026-10-21 |
-| R7b | 27 | 2026-11-22 |
-
-O construtor tem os seguintes casos de regra para preparar:
-
-- **R7a.** Cadastro vigente com turno na véspera terminando às 07h de D, seguido de jornada diurna em D. A saída das 07h pertence a D−1 pelo mapa de PKs. Preparar D com furo de entrada e marca próxima à saída esperada. O coletor atual pode preencher indevidamente ambos os slots. Pelo juiz, D permanece incompleto. `app/ponto/propositor.py:341-369`, `app/ponto/turnos.py:3027-3055`. Alcançabilidade pela porta real [nao verificado].
-- **R7b.** Cadastro noturno, entrada em D e saída em D+1. Conferir que ambas as PKs pertencem a D e alimentam o coletor. Preservar o resultado conservador para slots que atravessam a meia-noite. `app/ponto/turnos.py:3027-3055`, `app/ponto/propositor.py:287-294,361-369`.
-
-**Há uma testemunha funcional adicional de D7:** colab_id **327**, dia **2026-09-26**, com veredito `false → true`. A marca das 00h pertence a 25/09 e as outras quatro pertencem a 26/09, todas apuráveis. O caso permite propor um RED de pertencimento fora do recorte específico das 07h. O cadastro exato desse colaborador permanece [nao verificado]. `app/ponto/propositor.py:307-338,361-369`, `app/ponto/turnos.py:3027-3055`.
-
-## 4. Decisão pela ENTRADA-DE-OBRA
-
-| Pergunta | Resposta |
-|---|---|
-| JÁ FAZ? | O juiz existe. O coletor ainda deriva o dia civil por conta própria. `app/ponto/propositor.py:361-365`, `app/ponto/turnos.py:3027-3055` |
-| QUANTO AFETA? | Efeito de dia em 2, 1 e 1 colaboradores por competência. Zero mudanças isoladas R7a/R7b e zero exposição a TXT vigente. Abaixo do corte de dez. `CLAUDE.md:233-237`, `app/docs/CORTES.md:752` |
-| CABE EM SAÍDA EXISTENTE? | A lista ao DP atende casos de dado. A derivação paralela permanece uma dívida estrutural expressamente abrangida pela DIA. `app/docs/LEIS.md:124`, `app/docs/CORTES.md:786-791` |
-
-**Decisão: segue construtor jan4 exclusivamente pela obrigação estrutural do contrato x_2.** O número que decide essa obrigação é **1 sítio de derivação B1 ainda existente**, registrado na catraca. `app/core/tests/test_medida_turno_do_par.py:229,287`, `app/docs/CORTES.md:788-791`.
-
-Os **6 dias de efeito de pertencimento, zero REDs isolados R7a/R7b e zero exposição financeira encontrada** determinam o encerramento de qualquer cura adicional pela medida. Vale o teto de uma fatia, um sítio e uma volta, com RED pela regra antes da alteração. `CLAUDE.md:14-24,233-237`, `app/docs/CORTES.md:752,922`.
-
-A lista integral ao DP por colab_id/dia permanece [nao verificado], pois a saída fornecida contém agregados e amostras.
-
-Nenhum arquivo foi criado, editado ou apagado.
-
-_5977 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5979 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
