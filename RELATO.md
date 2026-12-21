@@ -1061,6 +1061,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 23:55 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: c8, entrega travada antes do colaborador no Resolver e censo dos chamadores das duas portas -> Codex construtor (construtor_c8, base 2394296e0)
 - 23:56 colhido O50-CELULA-APOS-DESLIGAMENTO diff_c7/r.rc (23:56 rc=0): refeito com uma transacao por pessoa, 0 erro de trava, previsto igual em toda empresa e competencia, 0 nao desligado muda, 6 desligados mudam so em realizado ou classe do dia; 0 celula criada na base e na cura, coerente com a sonda_c4 (conferido 23:56): os 25 dias sao anteriores a janela do gerador e ja tem celula, 0 dentro dela
 - 22:05 colhido O50-CELULA-APOS-DESLIGAMENTO recorte_c20/r.rc (21:59 rc=0): controle verde, RED vermelho, M17a M17b M18 mortos; com a volta_c20 verde, verif_c20 abre pela cadeia (Codex)
+- 22:06 colhido BO-ROTULO-FILA-DO-LAUDO-J1 volta_rd5/r.rc (22:01 rc=0): verde -- 21084 testes, 0 vermelhos, ruff 0; recorte_rd5 ainda na pista, verif_rd5 pela cadeia
 - 00:04 colhido FOLGA-TRABALHADA-RESOLVE volta_ft3/r.rc (00:02 rc=1): 20970 testes, 7 vermelhos de uma linha so, veredito_celula.py:373 calcula a data civil sem perguntar a data_local; a guarda esta certa, a fonte nao. recorte_ft3 cancelado antes de terminar (superado).
 - 00:04 PUXADA FOLGA-TRABALHADA-RESOLVE -> vaga 2
 - 00:04 DESPACHO FOLGA-TRABALHADA-RESOLVE: ft4, a data civil vem do juiz existente e o sitio ganha registro -> Codex construtor
