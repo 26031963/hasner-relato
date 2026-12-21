@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 13:08** · publicado em **21/12/2026 13:08** (UTC-3)
+> Ultima resposta processada: **21/12/2026 13:12** · publicado em **21/12/2026 13:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 13:12 · sessao c36f636cd08a · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar suite e mutantes, opus verificar | onde: app/core/respostas.py:123
+
+**Cura entregue na cópia.** O parâmetro `redirect_htmx=True` centraliza a persistência da mensagem, o toast e o `HX-Redirect` no envelope, com uma única chamada ao registrador da recusa (`app/core/respostas.py:161-186`). A view utiliza esse parâmetro em `app/folha/views.py:150`.
+
+**RED-CERTO**
+
+- Selo AST existente vermelho antes da cura, verde depois da cura e vermelho com o mutante que restaura `messages.error` na view (`app/core/tests/test_contrato_recusa_critica.py:138`). Conferência isolada por AST, com quatro testes verdes.
+- Teste existente reforçado para exigir uma única linha de recusa com usuário e motivo, toast correspondente e mensagem persistida (`app/folha/tests/test_porta_sem_beco.py:99-127`).
+- Mutantes comportamentais para o Code — retirar `redirect_htmx=True`, suprimir a mensagem persistida ou duplicar `registrar`. Cada alteração deve derrubar o teste reforçado. Execução Django [nao verificado]. [nao verificado]
+
+**Censo das voltas**
+
+| Saída | Código | Testemunha |
+|---|---|---|
+| Conferência pendente ou divergente | `folha/views.py:166` | `test_porta_sem_beco.py:99` |
+| Integração, fechamento, eventos e layout | `folha/views.py:173,196,273,277` | `test_porta_sem_beco.py:471` |
+| Guardas anteriores à tripla válida | `folha/views.py:128-146` | `test_porta_sem_beco.py:147` |
+| Retidos por HE | `folha/views.py:269` | `test_he_retem_so_o_colab.py:312` |
+| Segundo clique gera o TXT | `folha/views.py:316` | `test_fechamento_para_folha.py:851,854` |
+
+LEI-AKITA: origem=app/core/respostas.py:123, testemunha=app/core/recusa_critica.py:70, RED=app/core/tests/test_contrato_recusa_critica.py:138, quem-mais-le=app/templates/folha/exportar.html:10 e index.html:62 e _estado_da_porta.html:39, juizes novos=0, padrao=escritor unico (app/docs/GLOSSARIO.md:12).
+
+Certificação da suite completa e dos mutantes comportamentais pelo Code, seguida da verificação opus [nao verificado]. [nao verificado]
 
 ## 21/12 13:08 · sessao 8d5e512c24f3 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1399,18 +1425,4 @@ Os selos da validação, materialização compartilhada, tarefa e revisão foram
 
 Nenhum arquivo foi modificado. [nao verificado por inspeção de status do Git]
 
-## 21/12 11:44 · sessao 6ab9cb540a8b · - · - · origem=Ronald (tmux)
-
-A sonda histórica `portas11` e sua lista de 959 pares não estão no material fornecido. A contagem de perdas efetivas permanece [nao verificado].
-
-**Sonda:** a fonte real do universo é `dias_que_seguram`, em `app/folha/fora_da_folha.py:129-179`, e a fonte da porta é `carga_da_tarefa` + `porta_da_tarefa`, em `app/chamados/services/tarefa_do_dia.py:1198-1220` e `:1259-1278`. A execução exige preservar os mesmos pares antes e depois do primeiro TXT. O modo `censo_alcance(competencia=(11,2026))` desativa a leitura da entrega para esse julgamento, portanto distorceria a medição (`app/chamados/services/vigia_fio.py:639-644`, `app/chamados/services/tarefa_do_dia.py:663-666`).
-
-O script de duas execuções foi enviado ao agente principal, com medição independente de publicação da porta, veto K6 de `resolver_horario` e guarda K9 da regeneração genérica. A guarda do formulário da Central também é diretamente consultável por `entrega_que_barra_a_validacao` (`app/chamados/services/validacao.py:214-231`).
-
-**Divergência importante com o aval:** o Plano de Folgas confirmado já repassa `apesar_da_lavra` às portas da célula e recalcula o mensal com Pauta DP (`app/escala/folgas.py:387-419`, `:794-866`; `app/escala/views_plano_folgas.py:135-176`). A regeneração genérica conserva a guarda (`app/escala/folgas.py:263-315`). `apesar_da_lavra` esvazia todas as fontes de guarda, incluindo holerite (`app/ponto/portas/celula.py:248-251`), portanto o RED deve garantir a preservação dos vetos do aval atual.
-
-**RED e mutantes:** encaminhados ao principal. O ensaio usa a geração real `app/folha/views.py:127`, `:282-320`, a validação pelo Resolver `app/ponto/views.py:3583-3596`, a confirmação do Plano e a prova da preservação de conteúdo/hash do primeiro TXT em `app/folha/models.py:102-141`, `:174-190`.
-
-A lista histórica dos seis selos de O121 consta em `app/docs/BACKLOG.md:1411`. A cópia atual já inverteu o selo de período fechado para ato cadastral (`app/colaboradores/tests/test_janela_apuracao.py:52`), conserva o piso do motor (`:42`) e os selos de guarda genérica (`app/ponto/tests/test_hx_regen_nao_toca_exportado.py:68`, `:191`; `app/ponto/tests/test_porta_celula_dia.py:160`). A afirmação da lei nova precisa distinguir o ato humano autorizado e os caminhos de cron/lote.
-
-_6191 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6192 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
