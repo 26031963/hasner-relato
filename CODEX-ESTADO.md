@@ -1,7 +1,149 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 02:11** · publicado em **21/12/2026 02:11** (UTC-3)
+> Ultima resposta processada: **21/12/2026 02:32** · publicado em **21/12/2026 02:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 02:32 · sessao 5cd7d69ce307 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: Code executar Ruff e os quatro modulos | onde: app/ponto/services/fechamento.py:291
+
+## Entrega cl1b
+
+- Papéis e recusas da ata são julgados uma vez por lote. O juiz do dia por PK e os motores das fatias consomem essa resposta pelo contexto existente `atas_no_ato`. (`app/ponto/services/fechamento.py:291-299,431-432`)
+- B023 corrigido mediante argumento padrão que vincula `recebidas`. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:351`)
+- Recorte físico, seleção pelo dia julgado e composição preservados. (`app/ponto/services/fechamento.py:427-430,443-463`)
+
+A resposta compartilhada utiliza o teto de pausa da autoridade do dia. Os motores partido e plantão possuem tetos próprios de pareamento. O efeito dessa composição nesses perfis permanece [nao verificado]. (`app/ponto/turnos.py:389`, `app/ponto/motor_calculo_v2.py:552,3172,3806`)
+
+## Catracas medidas
+
+| Medida | BASE | HEAD cl1 | cl1b |
+|---|---:|---:|---:|
+| Dívida J | 30 | 29 | 29 |
+| J fora do motor | 16 | 15 | 15 |
+| J no motor | 14 | 14 | 14 |
+| B1 de `apurar_por_fatia` | 2 | 1 | 1 |
+| Catraca secundária | 47 | 47 | 47 |
+
+Instrumentos AST executados. Registros, identidades e contagens conferem. A célula turno/marcos segue vermelha com 29 sítios J. (`app/core/medida_turno_do_par.py:335,425-438`, `app/ponto/tests/test_contract_no_batida_date.py:338,409,599-605`)
+
+## RED deduzido
+
+Na BASE, as PKs 201 e 202 seriam excluídas da fatia A pelo filtro civil. O RED exige ambas as marcas e exatamente um período de 468 minutos atribuído a D. (`app/ponto/services/fechamento.py:394-396` da BASE, `app/ponto/tests/test_composicao_de_fatias_e_total.py:339-374`)
+
+Para a regressão cl1b, o selo existente exige os dias julgados `[24/10, 25/10]`, nenhuma chamada a `_escalas_da_ata` e 420 minutos realizados. (`app/ponto/tests/test_premarcacao_sem_marcos.py:209-232`)
+
+## Provas
+
+- `python3 -m py_compile` passou nos dois arquivos alterados. Cache temporário removido. [nao verificado]
+- `git diff --check` passou. [nao verificado]
+- Censo AST completo sem sítios novos ou obsoletos.
+- Ruff tentou executar e encontrou o executável ausente. Resultado [nao verificado].
+- Os quatro módulos pedidos foram chamados por `unittest`. A importação falhou por ausência de Django. Resultado [nao verificado].
+
+## Mutantes
+
+Os cinco diffs abaixo passaram em `git apply --check --recount`. Morte comportamental [nao verificado].
+
+### M1 — restaurar a seleção civil
+
+A asserção das PKs da fatia A deve falhar. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:367`)
+
+```diff
+diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -426,8 +426,7 @@
+             # das jornadas nas bordas, dentro do mesmo envelope físico.
+             batidas_fatia = [b for b, dia in batidas_com_dia
+                              if fatia_ini_busca <= dia <= fatia_fim_busca
+-                             and (dias_julgados[chaves[id(b)]] in _dias_da_fatia
+-                                  or not fatia_ini <= dias_julgados[chaves[id(b)]] <= fatia_fim)]
++                             and (dia in _dias_da_fatia or not fatia_ini <= dia <= fatia_fim)]
+             ata_do_ato = (atas_no_ato(colab.pk, papeis_da_ata, celulas_do_colab)
+                           if isinstance(motor, MotorBase) and papeis_da_ata is not None else nullcontext())
+             with (
+```
+
+### M2 — usar o dia julgado no pad físico
+
+As PKs 101 e 102 devem desaparecer indevidamente da carga. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:339-367`)
+
+```diff
+diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -425,7 +425,7 @@
+             # Na sobreposição, a fatia recebe as jornadas do vínculo e o contexto
+             # das jornadas nas bordas, dentro do mesmo envelope físico.
+             batidas_fatia = [b for b, dia in batidas_com_dia
+-                             if fatia_ini_busca <= dia <= fatia_fim_busca
++                             if fatia_ini_busca <= dias_julgados[chaves[id(b)]] <= fatia_fim_busca
+                              and (dias_julgados[chaves[id(b)]] in _dias_da_fatia
+                                   or not fatia_ini <= dias_julgados[chaves[id(b)]] <= fatia_fim)]
+             ata_do_ato = (atas_no_ato(colab.pk, papeis_da_ata, celulas_do_colab)
+```
+
+### M3 — apropriar o par na fatia vizinha
+
+Amplia a janela de apropriação. Deve derrubar a asserção do período único. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:370-374`)
+
+```diff
+diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -435,7 +435,7 @@
+                 _leitura_do_corte_da_virada(motor, turnos_na_virada) if turnos_na_virada else nullcontext(),
+             ):
+                 r_fatia = motor.calcular_mes(
+-                    batidas_fatia, fatia_ini, fatia_fim,
++                    batidas_fatia, fatia_ini_busca, fatia_fim,
+                     tipo_escala=tipo_escala,
+                     escala_colaborador=esc,
+                     colaborador_id=colab.id,
+```
+
+### M4 — restaurar o julgamento duplicado
+
+Fornecer novamente `escalas_ata` faz o juiz ultrapassar a leitura do contexto e repetir o julgamento da ata. Deve derrubar a asserção dos dois dias julgados. (`app/ponto/turnos.py:1586-1590,1645,1905`, `app/ponto/tests/test_premarcacao_sem_marcos.py:229`)
+
+```diff
+diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -294,7 +294,7 @@
+         )
+         with atas_no_ato(colab.pk, papeis_da_ata, celulas_do_colab):
+             turnos = _turnos_do_colab_puro(colab, inicio_turnos, fim_turnos, marcas_ordenadas,
+-                                           celulas_do_colab, escalas, None,
++                                           celulas_do_colab, escalas, {colab.pk: escalas},
+                                            marcas_ordenadas[-1].timestamp, lambda: dna or None)
+         dias_julgados = _dia_das_batidas_puro(turnos, dias_por_pk)
+     donos_dos_turnos = {}
+```
+
+### M5 — restaurar B023
+
+Retira a vinculação da variável de laço, reproduzindo o achado de x_4. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:351-352`)
+
+```diff
+diff --git a/app/ponto/tests/test_composicao_de_fatias_e_total.py b/app/ponto/tests/test_composicao_de_fatias_e_total.py
+--- a/app/ponto/tests/test_composicao_de_fatias_e_total.py
++++ b/app/ponto/tests/test_composicao_de_fatias_e_total.py
+@@ -348,7 +348,7 @@
+                 recebidas = {}
+
+                 class MotorQueGuarda(Motor12x36):
+-                    def calcular_mes(self, batidas, ini, fim, *, recebidas=recebidas, **kw):
++                    def calcular_mes(self, batidas, ini, fim, **kw):
+                         recebidas[kw['escala_colaborador'].pk] = list(batidas)
+                         return super().calcular_mes(batidas, ini, fim, **kw)
+
+```
+
+LEI-AKITA: origem=app/ponto/services/fechamento.py:291, testemunha=app/ponto/turnos.py:1586,3105, RED=test_RED_entrada_e_saida_na_madrugada_pertencem_a_fatia_da_vespera, quem-mais-le=app/ponto/services/fechamento.py:443-463,1015,1473,1537, juizes novos=0, padrao=juiz unico.
+
+Certificação RED-CERTO e commit ficam com a sessão. [nao verificado]
 
 ## 21/12 02:11 · sessao 1cfea7772f72 · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
 
@@ -1777,16 +1919,4 @@ O ganho adicional com reaproveitamento dos payloads, sondas Python pelo forno e 
 - **MAPA.md não tem dispensa vigente.** O seletor verifica `app/docs/` literalmente, sem distinguir arquivo gerado, e seu selo exige a bateria para `app/docs/x`. `bin/suite_impacto.py:199-217`, `bin/tests/test_suite_impacto.py:740-749`. Pular teste exige `!`. `CLAUDE.md:189-192`.
 - Enquanto a cura não pousa, há precedente de exclusividade da VM apenas durante a bateria de host, liberando a fila quando ela termina. `app/docs/CORTES.md:870`.
 
-## 21/12 01:33 · sessao 75dda67c4371 · - · - · origem=Ronald (tmux)
-
-**Escolha (a).** O corte TRES-PARADAS-1912-0850 manda explicitamente baratear o selo, preservando os 168 mutantes e o teto de 420 s, com medição sob carga normal da fábrica. `app/docs/CORTES.md:817`.
-
-- **Origem do teto.** Aval SELOS-LENTOS-TETO-1312-1115, registrado em `app/docs/PROMPTS.md:3873`. Pouso registrado em 13/12 às 14:22, commit `9a9ce8eb9`, candidata o10 com 168 mutantes em 362,8 s. `app/docs/BACKLOG.md:1531`. Conteúdo histórico do commit [nao verificado], pois a cópia não possui repositório Git acessível.
-- **Selos que copiam o número.** `bin/tests/test_suite_impacto.py:957-972` exige exatamente 420 s para o censo e 300 para os demais. `:974-987` repete 420 s, exige rc 71, mensagem de timeout e interrupção da bateria.
-- **Custo de (a).** O registro do A/B anterior aponta 336,8 → 285,4 s, redução de 51,4 s (15,3%), com os mesmos casos. `app/docs/BACKLOG.md:1532`. Ganho adicional atual [nao verificado].
-- **Custo de (b).** Elevar o teto mantém o trabalho e permite maior duração da tentativa. O aval CURAS-PELO-OPUS-1812-0120 proíbe elevar teto e permite 420 → 300 somente com folga medida. `app/docs/PROMPTS.md:3983`. Uma execução historicamente registrada em 878 s, anterior à correção de leitura, não fundamenta um novo teto atual [nao verificado].
-- **Custo de (c).** Evitaria o custo desse selo nas voltas dispensadas, mas exige alteração da regra vigente e contraria o corte que proíbe tirar selo da bateria. `app/docs/CORTES.md:762`, `app/docs/PROMPTS.md:3983`. A regra atual manda executar a bateria quando o diff toca `app/docs/`, inclusive MAPA.md, e exige a bateria inteira no pre-opus e no pouso. `CLAUDE.md:146-150`, `.claude/skills/suite-e-pistas/SKILL.md:20-23`.
-
-O PRINCIPIO preserva cura na origem, RED primeiro e escopo literal. `CLAUDE.md:171-174`. Os cortes posteriores conferidos mudam precedência e ordenação da VM, mantendo a bateria de host do instrumento. `app/docs/CORTES.md:834-838,899,921`.
-
-_6045 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6046 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
