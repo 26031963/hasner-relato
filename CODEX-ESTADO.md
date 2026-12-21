@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 09:22** · publicado em **21/12/2026 09:22** (UTC-3)
+> Ultima resposta processada: **21/12/2026 09:26** · publicado em **21/12/2026 09:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 09:26 · sessao 5e9d3792ad74 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o na_vez e enquadrar os lancadores de volta na mesma trava | onde: x_3_vm_so_minha_depois.sh:6-10
+
+## 1. Conferência do aval
+
+- **Item (1) confere pelos registros.** A base da in6 é `0d12b213d`, a da t3 é `86c488ede`, e a O50 pousou em `b62eb68f7` às 08:38. A in2 perdeu o pouso mesmo com 142 selos verdes. A in3 foi superada pela mudança da main. `app/docs/RELATO.md:1256,1181,1304,1237,1243`. A guarda específica do lançador `pouso_in6` permanece [nao verificado].
+- **Item (2) confere.** Rearme do B3 da RF2 registrado às 09:15:11, com verificador limpo e opus aprovado. `app/docs/RELATO.md:3`.
+- **Item (3) confere**, com três integrantes obrigatórios e um quarto condicional. O opus final deve cobrir integralmente os diffs das obras na árvore combinada, com APROVA-DIFF. `x_1_aval.txt:4`, `CLAUDE.md:301`, `.claude/skills/raias-e-pouso/SKILL.md:42-45`.
+- **Item (4) precisa atualizar a referência.** O COMBOIO-POUSA-JA-1312-1300 foi substituído pelo COMBOIO-POUSA-JA-V2-1312-1306. O prazo de 90 minutos é autorização específica do aval atual. `app/docs/BACKLOG.md:3360-3361`, `x_1_aval.txt:5`.
+- **Item (5) precisa corrigir a referência técnica.** `bin/suite.sh:269` corresponde ao ramo com motivo final. A volta intermediária comum passa por `bin/suite.sh:271-274`, `bin/vizinhos_da_volta.py:27-33` e `bin/suite_impacto.py:289-307`. Ambos antecedem a aquisição da trava em `bin/suite.sh:888`.
+- **PIRÂMIDE.** A linha 499 registra a abertura histórica da P1. A opção B foi posteriormente decidida, autorizando a camada aberta. A contagem de 1.031 faces confere com 658 + 25 + 348. `app/docs/RELATO.md:499`, `app/docs/CORTES.md:876,919`.
+- **Etapa 4 do runner confere.** É precisamente o isolamento da volta. `app/docs/CORTES.md:799`.
+
+Redações corrigidas:
+
+> (4) No molde do COMBOIO-POUSA-JA-V2-1312-1306, com a reserva de 90 minutos deste aval. `app/docs/BACKLOG.md:3360`, `x_1_aval.txt:5`.
+
+> (5) A bateria da volta do meio roda antes da trava da suite, pelo seletor de impacto ou pelo ramo de motivo final. `bin/suite.sh:269-274,888`, `bin/suite_impacto.py:302-303`.
+
+> A regra da camada aberta da PIRAMIDE-DOS-JUIZES segue vigente pela opção B. `app/docs/CORTES.md:876,919`.
+
+## 2. Conferência da correção da sessão
+
+**x_2 confirma a dedução do aval.** Primeiro adquire o flock, depois espera até aproximadamente 30 minutos pela carga abaixo de 6 e pela ausência dos processos procurados. Esgotadas as tentativas, larga mesmo sem essas condições. `x_2_vm_so_minha_antes.sh:4-8`.
+
+**x_3 corrige a ordem da espera e o limite de carga**, reutilizando o lançador existente. Entretanto, ainda tem defeitos que impedem o verde. `x_3_vm_so_minha_depois.sh:6-13`. [nao verificado]
+
+| Defeito | Evidência |
+|---|---|
+| Largada sem trava | Esgotadas as 2.880 tentativas, sai do `for` e lança o comando com fd 7 fechado. `x_3:6-13` |
+| Espera ilimitada | O `while` interno pode esperar indefinidamente. `x_3:7` |
+| FD vazado | Falha do `flock` retorna 75 sem fechar o fd 7 no shell chamador. `x_3:8` |
+| Corrida com lançador direto | Outra bateria pode começar entre a última consulta `pgrep` e a largada. `x_3:9-13` |
+| Soltura prematura em relançamento | Um `.porque` antigo pode conter o marcador de término enquanto a nova volta ainda executa ruff. `x_3:16`, `bin/volta_intermediaria.sh:60-71` |
+| Starvation | O flock não garante a ordem de chegada nem a precedência da obra. `x_3:6-10`, `app/docs/CORTES.md:926` |
+
+Correção mínima no próprio `na_vez` existente — confirmar aquisição válida antes de largar, retornar 75 ao esgotar a espera, fechar o fd em todas as saídas e usar marcadores da tentativa corrente. A sessão deve respeitar a precedência expressa no item (7). `x_1_aval.txt:6,8`, `x_3_vm_so_minha_depois.sh:6-17`.
+
+## 3. Lançadores fora da vez
+
+| Volta | Situação comprovável |
+|---|---|
+| PIRÂMIDE `volta_jp4` | Bateria fora da vez declarada no aval. Queda por selo de host registrada. `x_1_aval.txt:1`, `app/docs/RELATO.md:1322`. |
+| ESMERIL `volta_a16c` | Bateria de host confirmada e relançamento previsto na vez. `app/docs/RELATO.md:1247,1309`. |
+| VÍNCULO `volta_pr7` | Bateria acionada por `app/docs/MAPA.md`. Uso anterior de `na_vez` registrado. `app/docs/RELATO.md:1197,1199`. |
+| PISTA-PESO `volta_c12e` | Bateria confirmada, derivada de lançador que usa `na_vez`. `app/docs/RELATO.md:1129,1248,1316`. |
+| DIA `volta_ga2`, LOTE `volta_l1`, NOTURNO `volta_e5` | Despachos registrados. Diff completo e presença da trava [nao verificado]. `app/docs/RELATO.md:1310,1315,1325`. |
+
+O censo exato dos lançadores atualmente sem `na_vez` permanece [nao verificado], pois seus conteúdos não constam nos anexos.
+
+**Regra para toda nova largada:** se o seletor de host indicar execução pelo diff ou pelos caminhos ignorados no escopo, ou se houver motivo final, a sessão lança pela `na_vez` corrigida, com carga de 1 minuto abaixo de 8, soltando a trava ao término da bateria. A jp4 em andamento termina conforme autorizado. `bin/suite_impacto.py:199-217`, `bin/suite.sh:266-274`, `x_1_aval.txt:6,9`.
+
+## 4. Linha para o brief
+
+> UMA-BATERIA-2112-0930: construtor Codex entrega sem rodar na VM a bateria de host nem os selos inteiros `test_censo_antes_da_vaga.sh`, `test_b3_solta_sozinho.sh`, `test_codex_n_vagas.sh` e `test_hook_stop_borda.sh`; a sessão roda na vez. (`x_1_aval.txt:7`)
 
 ## 21/12 09:22 · sessao ceefa5ce84b0 · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
 
@@ -3575,75 +3632,4 @@ Permanecem **[nao verificado]** os detalhes individuais das listas, a exatidão 
 
 Gravação do recibo e estado efetivo do construtor: [nao verificado].
 
-## 21/12 08:31 · sessao fa8a31ea7b04 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-## DIA-DA-BATIDA-JUIZ-UNICO — B2
-
-**Cura construída na cópia, com certificação pendente.**
-
-Base confirmada: `5a7e7f6c67165aa3a22b6d55a1c6550c042a6632`. Alterados os 11 arquivos autorizados, conforme `git diff --name-only`. O SHA da cura depende do commit pelo wrapper.
-
-### Entrega
-
-| Sítio | Cura |
-|---|---|
-| Cartório | Piso de adesão pelo dia atribuído à primeira PK apurável. `cartorio.py:1430` |
-| Núcleo | Dia atribuído obrigatório nos pares julgados. Ausência declara cobertura incompleta. `nucleo.py:115` |
-| Alimentação | Recusa de rubricas com períodos sem dia atribuído. `alimentacao.py:440` |
-| DiaPago | Recusa antes da substituição da lavratura quando falta autoridade. `dia_pago.py:112,376` |
-| Testemunhas | Ausência declarada na comparação espelho–DiaPago e na medição do teto de HE. `porta_export.py:115,351` |
-
-**Baixa efetiva de três J:** 30 → 27. O segundo instrumento passou de B1=44 para 43 e de 47 para 46 derivações. `test_contract_no_batida_date.py:407`, `test_medida_turno_do_par.py:131-132`. [nao verificado]
-
-### RED e mutantes
-
-Execuções com `PYTHONDONTWRITEBYTECODE=1 python3 -`, carregando as funções reais em memória e substituindo as dependências de infraestrutura indisponíveis.
-
-| Caso | Base | Cura | Mutante |
-|---|---|---|---|
-| Cartório, ambas as marcas em D+1 | Piso D+1 | Piso D | Restaurar primeira marca pela data civil reproduz D+1. `test_pisos_adesao_f5.py:134` |
-| Núcleo, dia ausente | 2 falhas | 4 testes OK | Restaurar derivação civil ou aceitar pares sem dia. Mutantes vermelhos. `test_e6_oraculo_julga_impar.py:151-187` | [nao verificado]
-| Alimentação, cobertura incompleta | 1 falha | 1 OK | Remover guarda de `sem_dia_da_jornada`. Vermelho. `test_e6_oraculo_julga_impar.py:188` |
-| DiaPago, mapa ausente | 4 subcasos vermelhos | 3 testes OK | Restaurar `_dia_de` pela entrada civil. Vermelho. `test_o116_lavratura_le_o_dia_do_motor.py:53-69` | [nao verificado]
-| Testemunhas | 2 falhas | 2 OK | Restaurar o dia civil. Ambas vermelhas. `test_o116_lavratura_le_o_dia_do_motor.py:71-103` |
-| Lavratura, ORM em memória | 4 subcasos vermelhos | 2 testes OK | Restaurar dia civil. 5 falhas, incluindo a atribuição das rubricas. `test_dia_pago_soma.py:297-345` | [nao verificado]
-
-O caso integrado do cartório e a preservação da lavratura em banco real permanecem **[nao verificado]**.
-
-### Verificações
-
-- Catracas em memória — `Ran 54 tests`, `OK`.
-- Pareamento reservado do oráculo — `Ran 7 tests`, `OK`.
-- Sintaxe dos 11 Python alterados e `git diff --check` — aprovados.
-- Ruff — `ruff: command not found`.
-- Módulos solicitados — tentativa na base e na cura interrompida por `ModuleNotFoundError: No module named 'django.core'`. `manage.py:11`.
-
-Comando dos módulos:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
-  ponto.tests.test_pisos_adesao_f5 \
-  ponto.tests.test_e6_oraculo_julga_impar \
-  ponto.tests.test_o116_lavratura_le_o_dia_do_motor \
-  ponto.tests.test_dia_pago_soma \
-  ponto.tests.test_contract_no_batida_date \
-  core.tests.test_medida_turno_do_par --noinput
-```
-
-### Pendências para a junção
-
-- Adequar os fixtures externos que ainda entregam pares ou períodos sem dia atribuído. `test_calculador_regras.py:171,187`, `test_o140_furo_lavrado.py:81,97,107,157,160,171,175`, `folha/tests/test_porta_do_export.py:502`.
-- A apropriação dos órfãos permanece na raia cl1d. `fechamento.py:1076-1081`.
-- DIFF de impacto das competências 10, 11 e 12, suíte inteira, revisão Code e opus final **[nao verificado]**. [nao verificado]
-
-### Linha para o commit [nao verificado]
-
-```text
-LEI-AKITA: origem=cartorio._julgar_colab_corpo/nucleo.minutos_do_oraculo/dia_pago._dia_de, testemunha=dia_das_batidas/ResultadoMes.dia_da_jornada, RED=test_pisos_adesao_f5/test_e6_oraculo_julga_impar/test_o116_lavratura_le_o_dia_do_motor/test_dia_pago_soma, quem-mais-le=processar_cartorio/julgar_celula/diff_calculador/periodo_do_dia/fechamento/porta_export, juizes novos=0, padrao=Duplicated business logic / logic drift
-```
-
-Censo dos leitores em `processar_cartorio.py:69`, `cartorio.py:2498`, `diff_calculador.py:448-451`, `periodo.py:350`, `fechamento.py:1231,1466,1523` e `porta_export.py:109,351`. Padrão registrado em `docs/GLOSSARIO.md:28`.
-
-**Estado: construção entregue, aguardando certificação e junção.**
-
-_6109 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6110 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
