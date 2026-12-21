@@ -6,10 +6,17 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 01:17:15.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (5.7 MB). Acoes na janela: **192**.
+**Medido em 21/12/2026 01:21:53.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (6.5 MB). Acoes na janela: **199**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 01:20:45 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo fim=$? t=$t; date +%H:%M` |
+| 01:20:40 | Bash | Despachar o laco_i8 da RF2 ao Codex e registrar a colheita | `R=logs/BO-ROTULO-FILA-DO-VERIF-RF2; D=$R/laco_i8; mkdir -p $D; cp $R/verif_i8/r.md $D/x_1_verif_i8.md; cp $R/laco_i6/r.md $D/x_2_laco_i6.md; cp $R/verif_i6/r.md $D/x_3_verif_i6.md; cp $R/verif_i5/r.md $D/x_4_verif_i5.md; git diff 86c488ede 7ee6c8afc3d317c52933f2bf6c1c06e2c7322abc -- app > $D/x_5_i8_sobre_main.patch; ls -la $D/x_5_i8_sobre_main.patch \| awk '{print $5}' cat > $D/q.md <<'EOF' PAPEL: ...` |
+| 01:20:15 | Bash |  | `R=logs/BO-ROTULO-FILA-DO-VERIF-RF2; head -c 1500 $R/laco_i6/r.md; echo; grep -n 'teto\\|volta' $R/DOSSIE/*.md 2>/dev/null \| head -5; grep -n 'BO-ROTULO-FILA-DO-VERIF-RF2' app/docs/BACKLOG.md \| head -2 \| cut -c1-400` |
+| 01:20:12 | Bash |  | `R=logs/BO-ROTULO-FILA-DO-VERIF-RF2; ls $R/conferencia_i8; cat $R/conferencia_i8/lanca.sh 2>/dev/null; ls $R \| head -50` |
+| 01:19:59 | Bash |  | `R=logs/BO-ROTULO-FILA-DO-VERIF-RF2; ls -d $R/construtor_i* \| tail -3; ls $R/construtor_i8 2>/dev/null; cat $R/construtor_i8/lanca.sh 2>/dev/null \| head -20; sed -n '35,85p;209,222p' $R/verif_i8/r.md \| cut -c1-400` |
+| 01:19:50 | Bash |  | `R=logs/BO-ROTULO-FILA-DO-VERIF-RF2; for v in verif_i5 verif_i6 verif_i7 verif_i8; do echo "$v: $(head -1 $R/$v/r.md 2>/dev/null \| cut -c1-220)"; done; grep -n '^## \\|BLOQUEIA\\|^### BLOQ' $R/verif_i8/r.md \| head -20` |
+| 01:19:42 | Bash |  | `R=logs/BO-ROTULO-FILA-DO-VERIF-RF2; head -c 2500 $R/verif_i8/r.md; echo; cat $R/volta_i8/r.rc; head -3 $R/PROXIMO.md \| cut -c1-250` |
 | 01:16:53 | Bash | Colher o recorte_dz16 da O38 e esperar o proximo rc | `P=logs/O38/recorte_dz16; cat $P/r.rc; cut -c1-200 $P/placar.txt; T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1] p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') i=next(k for k,l in enumerate(L) if 'colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO construtor_mi7b' in l) L.insert(i+1,f"- {T} colhido O38 recorte_dz16/r.rc (01:16 rc=0): controle verde, RED vermelho e ...` |
 | 01:16:43 | Bash |  | `tail -8 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bq5kabpio.output` |
 | 01:15:08 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo fim=$? t=$t; date +%H:%M` |
