@@ -1,7 +1,114 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 20:02** · publicado em **21/12/2026 20:02** (UTC-3)
+> Ultima resposta processada: **21/12/2026 20:04** · publicado em **21/12/2026 20:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 20:04 · sessao 16aa62dd07e2 · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
+
+RESUMO: 164 s nominais de espera obrigatória | proximo: borda [nao verificado]% nao | onde: bin/tests/test_hook_stop_borda.sh:622
+
+## 1. Inventário
+
+**18 casos, 18 controles e 46 mutantes. Total de 82 execuções de casos.** A lista `CASOS`, o laço dos controles e as chamadas `_mutante` geram a bateria. (bin/tests/test_hook_stop_borda.sh:609–734)
+
+| Caso (prefixo `casos_`) | Mutantes | Onde |
+|---|---|---|
+| borda | aviso-repetido-no-mesmo-estado, sumiu-nao-zera, fila-sempre-avisa, fila-sem-linha-crua, fila-pela-linha-inteira | bin/tests/test_hook_stop_borda.sh:639–644 |
+| chaves | estado-antes-da-trilha, trava-presa-na-queda, chave-sem-obra, estado-nao-lido, chave-repetida-keyerror | bin/tests/test_hook_stop_borda.sh:673,681,689,690,722 |
+| superado | estado-pela-palavra-solta, estado-so-com-negrito, estado-sem-superada, estado-prefixo-de-palavra, estado-sublinhado-fecha, andaveis-com-veredito-proprio | bin/tests/test_hook_stop_borda.sh:645–650,691 |
+| leitura | fila-rele-o-backlog, parei-rele-o-backlog | bin/tests/test_hook_stop_borda.sh:652,655 |
+| b3 | b3-sem-n, b3-pelo-maximo, b3-trilha-sem-cauda | bin/tests/test_hook_stop_borda.sh:660–665 |
+| trava | borda-sem-trava, borda-sem-prazo, prazo-cala | bin/tests/test_hook_stop_borda.sh:666–672 |
+| limpeza | limpeza-no-finally | bin/tests/test_hook_stop_borda.sh:686 |
+| prova | borda-desvincula, borda-prova-espera | bin/tests/test_hook_stop_borda.sh:679,687 |
+| porta | borda-antes-da-prova | bin/tests/test_hook_stop_borda.sh:675 |
+| handoff | handoff-imprime-topo-parado | bin/tests/test_hook_stop_borda.sh:688 |
+| handoff_leitura | handoff-lista-rele, handoff-proximo-rele | bin/tests/test_hook_stop_borda.sh:656–659 |
+| ilegivel | ilegivel-cai-aberto, leitor-estrito, leitura-antes-do-b4, leitura-antes-do-orcamento, orc-libera-vira-bloqueio | bin/tests/test_hook_stop_borda.sh:696–705,732 |
+| trilha | trilha-sempre-confirma, diz-confirma-sem-trilha | bin/tests/test_hook_stop_borda.sh:707–712 |
+| foto | borda-grava-nao-dito, foto-fora-da-trava | bin/tests/test_hook_stop_borda.sh:713–714 |
+| foto_unica | foto-backlog-com-exists, foto-um-valor-so | bin/tests/test_hook_stop_borda.sh:718–721 |
+| zera_foto | libera-zerando-sem-foto | bin/tests/test_hook_stop_borda.sh:723 |
+| coleta | coleta-antes-da-trava, coleta-fora-do-ramo-sem-trava | bin/tests/test_hook_stop_borda.sh:724–731 |
+| backlog_estado | backlog-estado-pela-palavra | bin/tests/test_hook_stop_borda.sh:651 |
+
+## 2. Onde vai o tempo
+
+**Espera fixa nominal, seguindo os caminhos previstos até completar o selo.**
+
+| Parcela | Conta | Onde |
+|---|---:|---|
+| Trava ocupada, caso, controle e dois mutantes com prazo | 4 × 5 = 20 s | bin/tests/test_hook_stop_borda.sh:275,666–672; bin/hook_stop_fila1.py:1081 |
+| Mutante borda-sem-prazo | 20 s | bin/tests/test_hook_stop_borda.sh:275,670 |
+| Dois mutantes do FIFO | 2 × 30 = 60 s | bin/tests/test_hook_stop_borda.sh:234,656–659 |
+| Mutante trava-presa-na-queda. Primeira transição prende, outras 12 esperam | 12 × 5 = 60 s | bin/tests/test_hook_stop_borda.sh:94–120,681–685; bin/hook_stop_fila1.py:1081–1095 |
+| Coleta com prazo de 1 s, caso, controle e dois mutantes | 4 × 1 = 4 s | bin/tests/test_hook_stop_borda.sh:578,601,724–731 |
+| **Total** | **164 s** | Soma acima |
+
+Os demais `timeout` limitam execuções. Sua duração efetiva é [nao verificado].
+
+**Processos por execução de cada caso.** P = Python do roteiro e do painel. Q = Python adicional do checador de RELATO chamado pelo Stop. G = Git explícito da montagem e do painel. C = `cp` de conjunto de arquivos. Contagem nominal antes de eventuais saídas antecipadas.
+
+| Caso | Execuções | P | Q | G | C | Onde |
+|---|---:|---:|---:|---:|---:|---|
+| borda | 7 | 66 | 66 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:49–76 |
+| chaves | 7 | 3 | 0 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:79–125 |
+| superado | 8 | 1 | 0 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:128 |
+| leitura | 4 | 2 | 2 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:189–219 |
+| b3 | 5 | 3 | 3 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:249–262 |
+| trava | 5 | 2 | 2 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:275,281 |
+| limpeza | 3 | 1 | 1 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:292 |
+| prova | 4 | 2 | 1 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:304,325 |
+| porta | 3 | 1 | 1 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:344 |
+| handoff | 3 | 4 | 0 | 7 | 1 | bin/tests/test_hook_stop_borda.sh:353–361 |
+| handoff_leitura | 4 | 4 | 0 | 7 | 1 | bin/tests/test_hook_stop_borda.sh:226–234 |
+| ilegivel | 7 | 3 | 3 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:372–419 |
+| trilha | 4 | 3 | 3 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:427–432 |
+| foto | 4 | 1 | 0 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:438 |
+| foto_unica | 4 | 1 | 0 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:479 |
+| zera_foto | 3 | 2 | 2 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:527–566 |
+| coleta | 4 | 2 | 2 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:595,601 |
+| backlog_estado | 3 | 4 | 0 | 0 | 1 | bin/tests/test_hook_stop_borda.sh:170–181 |
+| **Total nominal** | **82** | **633** | **552** | **49** | **10** | Soma ponderada |
+
+- Cada mutante acrescenta **1 Python de mutação e 2 cp**. Cada controle acrescenta 2 cp. Total nominal de 1.231 Python e 138 cp, incluindo as montagens internas. (bin/tests/test_hook_stop_borda.sh:623–638; bin/hook_stop_fila1.py:1830–1856)
+- O painel executa quatro Python e seis Git por geração prevista, além do `git init`. (bin/handoff_sessao.sh:36–48,235,294,305,329)
+- Cada abertura bem-sucedida da trilha acrescenta um Git `rev-parse HEAD`. Somente `borda` prevê 462 decisões de Stop. O total dinâmico de Git, incluindo ramos condicionais, é [nao verificado]. (bin/hook_stop_fila1.py:40–57,1819–1823; bin/tests/test_hook_stop_borda.sh:52–76)
+
+## 3. Reaproveitamento possível
+
+- **Molde imutável de bin/**. Os 64 controles e mutantes copiam os mesmos 77 arquivos Python, o handoff e a base do checador. Montar uma vez e clonar por links, publicando a mutação por `os.replace`. O B3 já implementa esse mecanismo. (bin/tests/test_hook_stop_borda.sh:623–635; bin/tests/test_b3_solta_sozinho.sh:2195–2207,2220–2229)
+- **Compilação por conteúdo.** O B3 já tem cache por SHA-256 e bytecode de imports com `checked-hash`. A borda oferece 494 invocações diretas do script do hook, com 15 conteúdos distintos previstos. A equivalência do lançador adaptado a `-B` é [nao verificado]. (bin/tests/test_b3_solta_sozinho.sh:1889–1921,2203–2204; bin/tests/test_hook_stop_borda.sh:49,275,281,292,325,344,639–712)
+- **Git vazio do painel.** Sete inicializações podem partir de um molde único, com uma cópia independente da `.git` para cada execução. (bin/tests/test_hook_stop_borda.sh:228,360)
+
+O método nv1 permite reaproveitar montagem identificada pelo conteúdo, conservando cada operação julgada. (anexos x_1 e x_3, bin/tests/test_codex_n_vagas.sh:185–195)
+
+## 4. Economia e decisão
+
+| Parcela | Redução de trabalho prevista por contagem | Economia temporal |
+|---|---:|---|
+| Montagem externa de bin/ | 64 cópias de conteúdo → 1 molde | [nao verificado] |
+| Processos `cp` externos | 128 → 66, incluindo clones | [nao verificado] |
+| Compilação direta do hook | Até 479 compilações evitáveis | [nao verificado] |
+| Inicialização Git | 7 → 1, acrescida da clonagem | [nao verificado] |
+| Esperas deliberadas | 164 s preservados | 0 s |
+
+Fontes das parcelas: bin/tests/test_hook_stop_borda.sh:49,228,275,281,292,325,344,360,578,623–638,681; bin/tests/test_b3_solta_sozinho.sh:1889–1921.
+
+No referencial de 300 s, restam 136 s além das esperas nominais. Para retirar mais de um terço seriam necessários mais de 100 s de economia, equivalentes a 73,5% desses 136 s. O limite teórico nesse referencial é 45,3%. (bin/suite_impacto_host.sh:19 e conta da seção 2)
+
+O dado raspado comprova o corte em 300 s, rc 124. Duração integral e custo de cada montagem são [nao verificado]. (logs/PIRAMIDE-DOS-JUIZES/volta_jp4/volta.log.infra1:2, anexo x_4)
+
+## 5. Estado que precisa ser independente
+
+- BACKLOG, RELATO, TSV e trilha entre execuções de casos. (bin/tests/test_hook_stop_borda.sh:54–75,425–432)
+- Travas, morte de processos, FIFO e prazos. (bin/tests/test_hook_stop_borda.sh:107–120,229–236,275,601)
+- Permissões, hardlinks e alterações da foto. (bin/tests/test_hook_stop_borda.sh:288–334,436–566)
+- Veredito do checador de RELATO e decisões do Stop a cada chamada. (bin/hook_stop_fila1.py:1830–1856)
+
+## 6. Encaminhamento
+
+**Não há prova de economia superior a um terço.** O brief de construção fica condicionado à medição integral das parcelas identificadas em `bin/tests/test_hook_stop_borda.sh:49,623–635`. Ganho temporal [nao verificado].
 
 ## 21/12 20:02 · sessao 496bff2d4652 · - · - · origem=Ronald (tmux)
 
@@ -2106,20 +2213,4 @@ O escopo registrado das três obras é de instrumento e conduta. app/docs/BACKLO
 
 **Decisão:** aval de ordem admissível, com as correções acima. As provas pendentes devem ser conferidas na retomada autorizada do cb1, antes do pouso. CLAUDE.md:208-227,301-303; app/docs/PROMPTS.md:4180.
 
-## 21/12 18:06 · sessao 7c52c2569550 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code | onde: bin/ensaio_reversao_o263_sombra.sh:19
-
-```diff
--trap 'rm -f -- "$SONDA" "$ESTAGIO/snapshot_o263_comp10.py" "$ESTAGIO/restore_o263_comp10.py"; rmdir -- "$ESTAGIO"' EXIT
-+trap 'rm -f -- "$SONDA" "${ESTAGIO:?}/snapshot_o263_comp10.py" "${ESTAGIO:?}/restore_o263_comp10.py"; rmdir -- "${ESTAGIO:?}"' EXIT
-```
-
-- **RED:** guarda ausente, rc 1 (`bin/ensaio_reversao_o263_sombra.sh:19`).
-- **Verde:** varredor original sobre todo `bin/`, rc 0 (`bin/tests/test_rm_com_guarda.sh:23`).
-- **Mutante:** retirada da guarda do `rmdir`, rc 1 na linha 19.
-- `$SONDA` preservado conforme a regra para `rm -f` (`bin/tests/test_rm_com_guarda.sh:53`).
-
-Selo integral e ensaio em sombra [nao verificado].
-
-_6254 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6255 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
