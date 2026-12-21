@@ -6,10 +6,19 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 01:36:19.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (7.3 MB). Acoes na janela: **246**.
+**Medido em 21/12/2026 01:39:52.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (7.5 MB). Acoes na janela: **255**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 01:39:25 | Bash | Registrar a volta_mi7b e armar a espera unica | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1] p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') i=next(k for k,l in enumerate(L) if 'colhido ESMERIL-DA-FABRICA censo_420' in l) L.insert(i+1,f"- {T} colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO volta_mi7b/r.rc (01:39 rc=0): a8c3e74e2 21156 testes, 0 vermelhos, ruff 0; verif_mi7b (Codex) aberto na cadeia") open( ...` |
+| 01:39:15 | Bash |  | `cat logs/P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO/volta_mi7b/r.rc; cat logs/P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO/volta_mi7b/vermelhos.txt \| head` |
+| 01:37:22 | Bash | Lancar a 4a tentativa da pr7, registrar a decisao do censo_420 e esperar | `P=logs/VINCULO-DE-HOJE-FORA-DO-CENSO/recorte_pr7; grep -c ') & v=\$!' $P/lanca3.sh; setsid nohup bash $P/lanca3.sh > $P/setsid3.out 2>&1 < /dev/null & T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1] p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') i=next(k for k,l in enumerate(L) if 'colhido O38 verif_dz16' in l) L.insert(i+1,f"- {T} colhido ESMERIL-DA-FABRICA ...` |
+| 01:37:06 | Bash | Montar o lancador da 4a tentativa da volta pr7 com espera de carga | `P=logs/VINCULO-DE-HOJE-FORA-DO-CENSO/recorte_pr7; L=logs/VINCULO-DE-HOJE-FORA-DO-CENSO/volta_pr7; for x in volta.log volta.porque; do cp $L/$x $L/$x.tentativa3b 2>/dev/null; done { sed -n '1,5p' $P/lanca2.sh \| sed 's#^\# pr7: .*#\# pr7 tentativa 4 (21/12): so volta + verificador; espera carga de 1 min < 4 (ate 8 h) antes da trava, pela causa do censo_420 (carga 12 em 4 nucleos)#' echo '( . logs/E ...` |
+| 01:36:57 | Bash |  | `cat logs/VINCULO-DE-HOJE-FORA-DO-CENSO/recorte_pr7/lanca2.sh \| cut -c1-400` |
+| 01:36:45 | Bash |  | `L=logs/VINCULO-DE-HOJE-FORA-DO-CENSO/volta_pr7; cat $L/carga_inicio; awk 'NR%12==1' $L/carga.txt \| head -15; nproc; cat /proc/loadavg` |
+| 01:36:39 | Bash |  | `sed -n '1,40p' logs/ESMERIL-DA-FABRICA/vm_so_minha.sh; sed -n '1,8p' logs/VINCULO-DE-HOJE-FORA-DO-CENSO/recorte_pr7/lanca2.sh \| cut -c1-300; sed -n '870p' app/docs/CORTES.md \| cut -c1-500` |
+| 01:36:31 | Bash |  | `sed -n '/### (c)/,$p' logs/ESMERIL-DA-FABRICA/censo_420/r.md \| head -c 3500` |
+| 01:36:25 | Bash |  | `cat logs/ESMERIL-DA-FABRICA/censo_420/r.md \| head -c 6000` |
 | 01:32:16 | Bash | Fechar a O38 sem pouso no BACKLOG, RELATO e PROXIMO e esperar o proximo rc | `python3 bin/backlog_estado.py "O38" "FECHADA SEM POUSO 21/12 01:3x pelo teto da volta unica (laco_dz15 = reduzir): verif_dz16 bloqueia 1 -- detalhe (views.py:534) e fio (fio.py:891) chamam aviso_das_irmas sem releitura=True e dizem a frase antiga (acoes_disputa.py:35). Saldo: logs/O38/verif_dz16/r.md; B1 residual ao ESMERIL." 2>&1 \| tail -2 T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sy ...` |
 | 01:32:05 | Bash |  | `grep -n 'teto\\|encerra\\|sem pouso' logs/O38/laco_dz15/r.md \| head -6 \| cut -c1-300` |
 | 01:32:03 | Bash |  | `grep -n '^\| O38' app/docs/BACKLOG.md \| cut -c1-200; grep -n 'O38' logs/O38/laco_dz15/r.md \| head -5 \| cut -c1-250; head -3 logs/O38/laco_dz15/r.md \| cut -c1-300` |
