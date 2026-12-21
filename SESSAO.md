@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 23:54:36.** Transcript: `19d3bdf9-be4a-4742-a761-d9235b4413ed.jsonl` (8.0 MB). Acoes na janela: **301**.
+**Medido em 21/12/2026 00:00:03.** Transcript: `19d3bdf9-be4a-4742-a761-d9235b4413ed.jsonl` (8.0 MB). Acoes na janela: **303**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 23:55:41 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 23:55:36 | Bash | Record O38 dz15 volta result | `P=logs/O38; cat $P/volta_dz15/r.rc; cat $P/recorte_dz15/*.v 2>/dev/null \| cut -c1-200; cat $P/recorte_dz15/r.rc 2>/dev/null H=$(date +%H:%M); python3 - "$H" "$(cut -c1-80 $P/volta_dz15/r.rc)" <<'EOF' import sys; H,V=sys.argv[1:3] p='app/docs/RELATO.md'; L=open(p).read().split('\n') idx=max(i for i,l in enumerate(L[:1200]) if l.startswith('- 2')) L[idx+1:idx+1]=[f"- {H} colhido O38 volta_dz15/r.rc ...` |
 | 23:53:34 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 23:53:29 | Bash |  | `cat /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b3xoxjl73.output; python3 bin/rc_sem_colher.py; echo juiz=$?` |
 | 23:52:45 | Bash | Update CLEAR notice time on RELATO top | `sed -i '1s/^AVISO: CLEAR devido desde 22:55$/AVISO: CLEAR devido desde 23:52/' app/docs/RELATO.md; head -1 app/docs/RELATO.md; cat /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b3xoxjl73.output` |
