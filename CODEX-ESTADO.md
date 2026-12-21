@@ -1,7 +1,88 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 21:48** · publicado em **20/12/2026 21:49** (UTC-3)
+> Ultima resposta processada: **20/12/2026 21:53** · publicado em **20/12/2026 21:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 21:53 · sessao f29d2a57dd93 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 4 | proximo: devolver ao construtor | onde: bin/trava_teste.sh:130
+
+## Bloqueantes
+
+**BLOQUEIA 1 — Pre-push perde a identidade da obra prioritária.** [nao verificado]
+
+O hook executa o `pre-push.sh` da própria worktree. Porém, este chama a trava da árvore principal e monta um retrato temporário `prepush-arvore.*`. Sem `CODEX_OBRA`, o classificador examina esse retrato e atribui classe 2 ao push, inclusive quando a worktree de origem identifica uma obra da classe 1. Há produtor real para a perda de precedência. `bin/hooks.sh:75`, `bin/pre-push.sh:39,91,142-145`, `bin/arvore_do_push.sh:97`, `bin/trava_teste.sh:130-156`.
+
+**BLOQUEIA 2 — A consulta do handoff escreve estado e pode ficar presa.**
+
+`--quem` adquire exclusivamente a guarda, sem prazo, elimina bilhetes, altera o titular e publica `.fila`. Se um processo vivo parar dentro da guarda, o handoff aguarda indefinidamente. O próprio RED evita expressamente esse cenário parando A fora da guarda. O PreCompact é produtor real dessa consulta. `bin/trava_teste.sh:175-202,227-259`, `bin/tests/test_handoff_sessao.sh:308-319`, `.claude/settings.json:14-32`.
+
+**BLOQUEIA 3 — RED da espiada tem cobertura insuficiente.**
+
+O espião intercepta o executável `flock`. A implementação da trava usa `fcntl.flock` diretamente em Python. Uma aquisição transitória da VM por `tenta_vez()`, seguida de fechamento antes de `quem()`, escaparia ao espião e preservaria todas as demais respostas cobradas pelo RED. A morte de M4 cobre somente uma das formas de infringir a regra. `bin/trava_teste.sh:245-259`, `bin/tests/test_handoff_sessao.sh:278-285,322-330`.
+
+**BLOQUEIA 4 — O ensaio de M4 alcança a trava global.**
+
+O selo executa o handoff real em `$S` antes de criar a fixture e reapontar o caminho. M4 introduz um `flock -n /tmp/juliani_db_test.lock` justamente nesse script. O RED sobre a base também percorre a espiada antiga nesse primeiro exercício. Existe, portanto, tentativa de aquisição da VM compartilhada fora do isolamento exigido. Se conseguiu adquiri-la durante a rede fornecida [nao verificado]. `bin/tests/test_handoff_sessao.sh:173,230-239`, `x_1_diff.patch`, `x_6_rede.txt:19-25`.
+
+## 1. Precedência e chegada
+
+A eleição está correta para bilhetes corretamente classificados. A sequência aumenta sob guarda exclusiva e somente a cabeça ordenada por `(classe, seq)` tenta adquirir a VM. Dois pedidos no mesmo segundo recebem sequências distintas. `bin/trava_teste.sh:159-160,175-189,272-283`.
+
+| Chamador | Conferência |
+|---|---|
+| Suite e volta | Recuperam obra pelo ambiente, motivo ancestral ou caminho. `bin/trava_teste.sh:72-100,130-147`, `bin/suite.sh:887-889`. |
+| Pouso | Classe 1 para obra prioritária identificada, classe 2 nos demais pousos. `bin/trava_teste.sh:148-156`. |
+| Push | Bloqueante 1. `bin/pre-push.sh:142-145`. |
+| Régua, relógio e vigia | Classe 3 quando inexiste identidade demonstrável, conforme D1. `bin/trava_teste.sh:133-156`, `bin/regua.sh:165`, `bin/regua_relogio.sh:51`, `bin/vigia_arvore.sh:83,131`. |
+| Fatia | Depende do caminho preenchido no molde. `bin/molde_fatia/rodar.sh:40-45`. |
+| Pista | A decisão de rota continua anterior à entrada na VM. `bin/suite.sh:821-832`. |
+| Sombra | Conserva a trava própria. `bin/handoff_sessao.sh:274-286`. |
+
+A classe 1 é extraída dos quatro IDs da precedência escrita e a classe 2 da espinha, pouso e push. A lista das obras prioritárias possui origem documental. `app/docs/CORTES.md:830`, `app/docs/CORTES.json:1823,2971`, `bin/trava_teste.sh:114-128`.
+
+A classificação efetiva dos jobs `host_cj5`, `volta_a16c`, `volta_pr7` e `sonda_45b` [nao verificado].
+
+## 2. Morte, prazo e posse
+
+- PID morto, zumbi ou reciclado sai da fila mediante comparação do `starttime`. `bin/trava_teste.sh:59-69,196-198`.
+- Pedido vivo vencido também perde o bilhete, conforme D4. O prazo inclui a espera pela guarda. `bin/trava_teste.sh:183-189,268-300`.
+- A guarda fecha antes da execução e o fd 9 da VM permanece herdável. O comando conserva seu rc. `bin/trava_teste.sh:303-313`.
+- Guarda presa deixa a consulta sem limite, conforme bloqueante 2. `bin/trava_teste.sh:177-179,255-259`.
+
+## 3. Contrato do `--quem`
+
+A aquisição da VM está fora do caminho normal da consulta. O titular é consultado pelo inode em `/proc/locks`, e `livre` exige ausência de titular e de fila. Isso preserva o significado de CHAMADOR estabelecido em `CLAUDE.md:143-145`. `bin/trava_teste.sh:205-259`.
+
+A consulta, entretanto, possui os efeitos de escrita e bloqueio descritos no bloqueante 2.
+
+## 4. REDs e mutantes
+
+O placar fornecido registra dois verdes com rc 0, dois REDs com rc 1 e M1–M4 com rc 1. `x_6_rede.txt:1-8`.
+
+| Mutante | Mordida demonstrável pelo código |
+|---|---|
+| M1 | Retirar classe da ordenação viola `P M L`. `bin/tests/test_trava_teste.sh:237-243`. |
+| M2 | Inverter sequência viola `A B C`. `bin/tests/test_trava_teste.sh:257-263`. |
+| M3 | Retirar `vivo(b)` conserva A após SIGKILL. `bin/tests/test_trava_teste.sh:265-274`. |
+| M4 | A aquisição pelo executável `flock` dispara o espião. Cobertura incompleta conforme bloqueantes 3 e 4. `bin/tests/test_handoff_sessao.sh:278-285,322-330`. |
+
+Os REDs de precedência, FIFO e morte confirmam inscrições antes de liberar H. A mordida lógica independe da ordem casual de despertar dos concorrentes. `bin/tests/test_trava_teste.sh:184-212,237-274`.
+
+**Pétrea.** As cobranças anteriores do handoff permanecem no diff fornecido, com a consulta da VM substituída pela nova porta. `bin/tests/test_handoff_sessao.sh:194-205,258-274`. O selo continua pétreo por nomear `hook_stop_fila1` e exige mão única com opus final e `APROVA-DIFF`. `bin/codex_pergunta.sh:345-358`, `CLAUDE.md:293-303`.
+
+## 5. Fila de achados
+
+| Achado | Fundamentação |
+|---|---|
+| **FILA 1 — Transição** | Cópias antigas conservam exclusão pelo inode, podendo ultrapassar bilhetes novos durante a drenagem autorizada por D6. Drenagem efetiva [nao verificado]. `bin/trava_teste.sh:21,245-252`. |
+| **FILA 2 — Prova da rede** | O script aceita qualquer rc não zero para REDs e mutantes. Qual mensagem matou cada mutante [nao verificado]. `x_6_rede.txt:13,30-32`. |
+| **FILA 3 — Dependência de tempo** | Os ensaios anteriores de serialização e prazo ainda empregam liberações por `sleep 1` e `sleep 3`. A chegada por sinal reduz a disputa temporal. `bin/tests/test_trava_teste.sh:132-155`. |
+| **FILA 4 — Demais selos de host** | Existem fixtures que copiam o handoff sem a nova dependência `trava_teste.sh`, fazendo a consulta cair em INDETERMINADA. Regressão nos vereditos desses selos [nao verificado]. `bin/tests/test_hook_stop_borda.sh:226,353`, `bin/tests/test_disco_estado.sh:571-579`, `bin/handoff_sessao.sh:263-273`. |
+
+Quanto às classes históricas de reprovação, a eleição possui uma autoridade documental e um leitor efetivo. Os defeitos encontrados concentram-se na classificação do push, nos efeitos da consulta e na mordida e isolamento do selo. `bin/trava_teste.sh:112-160`, `bin/handoff_sessao.sh:263-273`, `bin/tests/test_handoff_sessao.sh:173,276-330`.
+
+**Veredito: bloqueia t1.** Os quatro bloqueantes precisam ser resolvidos antes do opus final. O `APROVA-DIFF` permanece pendente. `CLAUDE.md:301-303`.
 
 ## 20/12 21:48 · sessao a2d9d3cad897 · DIA-DA-BATIDA-JUIZ-UNICO · sonda · origem=Code
 
@@ -3408,182 +3489,4 @@ def executar(agora):
 
 [truncado em 20000 de 37019 caracteres]
 
-## 20/12 20:59 · sessao dfd09b628d10 · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
-
-RESUMO: bloqueia 2, fila 6 | proximo: garantir a entrega do fato posterior mesmo com pauta ordinária viva e revalidar a batida antes da escrita | onde: app/chamados/services/fabrica_da_celula.py:405-429
-
-## 1. Bloqueios da c19
-
-### B1 — Pauta ordinária viva com prazo cala a entrega do fato posterior
-
-O contraexemplo é sequencial e utiliza as portas existentes.
-
-1. Um colaborador ativo sem vínculo recebe uma pauta ordinária da O143, com prazo.
-2. O colaborador é desligado e a lavra identifica a batida como posterior ao desligamento.
-3. A fábrica procura uma pauta viva **sem prazo**. A seleção devolve `None`, porque a pauta ordinária já tem prazo.
-4. O juiz considera a pauta ordinária viva uma entrega suficiente. A fábrica retorna `False` sem transmitir o diagnóstico posterior.
-
-`app/chamados/services/fabrica_da_celula.py:348-364,405-429`
-
-O DP continua vendo o texto ordinário. A lista Cadastro x Realidade já apresenta o diagnóstico posterior. Enquanto a pauta ordinária permanecer viva, as lavras seguintes repetirão essa omissão. `app/pautas/views.py:37-43`, `app/escala/services/cadastro_realidade.py:1365-1377`
-
-T12 prepara precisamente a transição de uma ocorrência ordinária para posterior, mas verifica somente a lista. T15 testa a pauta ordinária com prazo depois de fechá-la, deixando descoberto o caso em que continua viva. `app/escala/tests/test_o143_batida_sem_vinculo.py:367-380,452-467`
-
-**Bloqueia por entrega incompleta do novo fato ao DP.** Reprodução executada [nao verificado].
-
-### B2 — Retração anterior à trava ainda permite criar uma pauta de diagnóstico superado
-
-O contraexemplo utiliza a mesma janela temporal que T16 protege.
-
-1. A medida nominal encontra uma única batida apurável posterior ao desligamento. `app/escala/services/previsto_cego.py:156-170`
-2. Antes de a fábrica adquirir a trava, a batida é retratada pela porta real, que também adquire a trava do colaborador. `app/ponto/registro_batida.py:346-357,392-400`
-3. A fábrica relê o colaborador, que continua desligado, e consulta `_fora`. Na ausência de batidas apuráveis, esse juiz devolve `POS_DEMISSAO_CURA`. Essa classe também satisfaz `apos_demissao`. `app/escala/services/leitor_celula.py:30-31,48-59`
-4. A guarda aceita o fato superado e grava a pauta posterior com prazo. `app/chamados/services/fabrica_da_celula.py:405-429`
-
-A lista, revalidada pela carga atual, já elimina essa C14. A pauta nova permanece disponível ao DP, embora a única marca tenha saído do universo apurável antes da escrita. `app/ponto/turnos.py:2992-3025`, `app/escala/services/cadastro_realidade.py:1365-1379`
-
-**Bloqueia por gravação de diagnóstico superado.** A retração ocorrida depois da entrega continua sendo o caso residual da fila. Reprodução executada [nao verificado].
-
-## 2. Os dois bloqueios do verif_c18
-
-| Bloqueio anterior | Parecer |
-|---|---|
-| B1 — DP fecha a pauta entre seleção e UPDATE | **Curado.** A complementação devolve `False` quando afeta zero linhas. A fábrica cria a nova pauta sob a mesma trava. A fechada antiga sem o texto posterior e prazo também deixa de calar a entrega. `app/pautas/services.py:216-229`, `app/chamados/services/fabrica_da_celula.py:338-364,420-429` |
-| B2 — Desligamento lido antes da trava | **Curado para reativação.** O encaminhamento preserva a indicação nominal, a fábrica relê o colaborador depois da trava e descarta o diagnóstico posterior quando o desligamento deixou de valer. `app/escala/management/commands/lavrar_previsto_cego.py:79-86`, `app/chamados/services/fabrica_da_celula.py:402-407` |
-
-T15 fecha pela porta real do DP e verifica nova pauta, texto, prazo, trilha e idempotência. T16 reativa pela porta real antes do lote e imediatamente antes da aquisição da trava. `app/escala/tests/test_o143_batida_sem_vinculo.py:440-557`
-
-A ordem inversa, expressamente destinada à fila pela D4 do brief, continua possível. `app/pautas/services.py:273-290`, `x_3_brief.md`
-
-## 3. Reexame dos B1–B5 da c16
-
-| Bloqueio | Parecer na origem |
-|---|---|
-| B1 — Texto falso | Curado no cenário original. Pauta, assinatura e agrupador usam o mesmo `texto_c14`. Persiste o novo contraexemplo da pauta ordinária viva. `app/escala/services/previsto_cego.py:64-70`, `app/chamados/services/fabrica_da_celula.py:310-319,420-424` |
-| B2 — Pauta viva sem prazo | Curado, inclusive no fechamento concorrente coberto por T15. `app/pautas/services.py:216-229`, `app/escala/tests/test_o143_batida_sem_vinculo.py:345-365,440-500` |
-| B3 — C14 promovida sobrevive à retração | Curado na lista. A batida atribuída ao dia é condição de permanência. `app/escala/services/cadastro_realidade.py:1365-1379`, `app/escala/tests/test_o143_batida_sem_vinculo.py:367-380` |
-| B4 — Horizonte temporal divergente | Curado para o insumo posterior ao desligamento nas cargas unitária e em lote. `app/ponto/supra_juiz.py:231-235`, `app/escala/services/cadastro_realidade.py:1355` |
-| B5 — Consulta cadastral por dia na C14 | Curado no ramo posterior. O carregamento é agrupado por empresa e o juiz recebe as marcas carregadas. `app/escala/services/cadastro_realidade.py:1342-1360`, `app/ponto/management/commands/e6_oraculo.py:198-203` |
-
-Reexecução independente dos cinco contraexemplos [nao verificado].
-
-## 4. D9 — Escritor, contador e travas
-
-**A complementação é uma porta canônica.** Está no módulo proprietário da Pauta, utiliza `_trilha` e `lavrar` e executa a alteração dentro de `transaction.atomic`. `responder` também passa por `escrever`. `app/pautas/services.py:203-241,424-429`
-
-Quando bem-sucedida, preserva:
-
-- Identificador, âncora, autoria, destinatário e leitura, pois altera somente texto e prazo. `app/pautas/services.py:223-224`
-- Reconhecimento pelo contador cadastral, mediante inclusão do texto posterior no seletor. `app/chamados/services/fabrica_da_celula.py:329-345,371-382`
-- Recálculo do contador departamental de não lidas e atrasadas. `app/pautas/services.py:227,399-412`
-
-### Ordem das travas
-
-| Caminho | Ordem |
-|---|---|
-| Fábrica O50/O143 | Colaborador → alteração ou criação da pauta → contador. `app/chamados/services/fabrica_da_celula.py:402-429` |
-| DP marca lida ou feita | Pauta → contador. `app/pautas/services.py:244-259,273-293` |
-| Sistema marca feita ou autor cancela | Pauta → contador. `app/pautas/services.py:296-338` |
-| Escrita manual e resposta | Criação → contador. `app/pautas/views.py:72-83,109-115`, `app/pautas/services.py:203-241` |
-| Agrupador E4B | Contador DP → âncoras de competência → criação. `app/chamados/services/fecho_runtime.py:105-142` |
-
-Duas fábricas concorrentes para o mesmo colaborador ficam serializadas pela trava da linha antes da seleção. A garantia vale para os caminhos que cooperam com essa trava. `app/chamados/models.py:3239-3249,3301-3306`, `app/chamados/services/fabrica_da_celula.py:402-422`
-
-A escrita manual aceita texto e âncora livres. A reserva do prefixo cadastral já consta como dívida congelada. `app/pautas/views.py:72-82`, `app/docs/BACKLOG.md:2777`
-
-### Selo da fábrica
-
-A mordida original foi preservada. O selo continua exigindo trava, juiz e escrita em ordem, dentro do bloco atômico. Conserva as contraprovas antigas e rejeita chamadas diretas a `save`. `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:205-264,338-399`
-
-A c19 apertou o ramo complementar. Exige a chamada diretamente na condição que determina se haverá criação. A seleção da âncora e a obrigatoriedade das duas novas guardas continuam descobertas pelo selo estrutural. T16 protege as guardas funcionalmente. `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:212-264`, `app/escala/tests/test_o143_batida_sem_vinculo.py:502-556`
-
-## 5. D10/D11 — C14, horizonte e consumidores
-
-A C14 exige uma batida apurável atribuída ao dia pela carga atual. O mesmo corte temporal chega à carga unitária e à coletiva, que excluem marcas posteriores a `agora`. `app/ponto/supra_juiz.py:229-243`, `app/escala/services/cadastro_realidade.py:1355-1379`, `app/ponto/turnos.py:3158-3160`
-
-Para quem permanece ativo, uma C14 ordinária desaparece quando a batida é retirada ou o vínculo passa a cobrir o dia. Os critérios ordinários do juiz de dono conservam sua precedência. `app/escala/tests/test_o143_batida_sem_vinculo.py:367-380`, `app/ponto/management/commands/e6_oraculo.py:102-115`
-
-O horizonte demonstrado é o do fato posterior. As consultas de oráculo e turnos mantêm suas respectivas janelas. `app/ponto/management/commands/e6_oraculo.py:154-173`
-
-| Consumidor | Efeito |
-|---|---|
-| Teto/C9 | Pode corrigir o dono de BATIDA para CADASTRO. Publica snapshot diagnóstico. `app/ponto/services/teto_na_lista.py:68-86,110-116` |
-| CXR/C12 | Pode corrigir o dono do item do motor. Publica snapshot diagnóstico. `app/ponto/services/cxr_na_lista.py:79-103,142-148` |
-| Censo de fase | Pode corrigir o dono em C10. A decisão de cura ocorre antes da composição desse dono. `app/ponto/management/commands/censo_fase_12x36.py:268-302` |
-| Férias com batida | Pode corrigir a coluna de dono do relatório. `app/ferias/management/commands/listar_ferias_com_batida.py:41-70` |
-
-Essas mudanças são coerentes com a precedência cadastral do juiz quando existe o fato posterior atribuído. A quantidade de ocorrências efetivamente alteradas em produção está [nao verificado].
-
-**Dinheiro, retenção e exportação**
-
-- C5 e C11 recebem o horizonte e seus universos excluem desligados. `app/escala/services/cadastro_realidade.py:169-175,202,538-541,573-593`
-- A retenção utiliza diretamente o insumo de defeito de folga. `app/folha/portas_retencao.py:375-388`
-- O caminho da lavra grava snapshot e pauta. O teste do acervo compara integralmente fechamento mensal, exportação Domínio e células. `app/escala/management/commands/lavrar_previsto_cego.py:45-57`, `app/escala/tests/test_o143_batida_sem_vinculo.py:558-578`
-- PDF diagnóstico e CSV do E6 podem apresentar os rótulos e donos alterados. `app/escala/services/cadastro_realidade.py:1493-1496`, `app/ponto/management/commands/e6_oraculo.py:396-399,460-469`
-
-Impacto monetário, retenção incorreta ou alteração do TXT entregue em produção [nao verificado].
-
-## 6. D12/T14 — Consultas
-
-T14 mede a execução da lista nas seguintes expansões.
-
-| Pessoas | Dias por pessoa | Ocorrências |
-|---:|---:|---:|
-| 2 | 1 | 2 |
-| 2 | 3 | 6 |
-| 3 | 3 | 9 |
-
-As expansões exigem exatamente o número inicial de consultas e conferem o dono publicado. `app/escala/tests/test_o143_batida_sem_vinculo.py:409-438`
-
-A prova abrange a lista inteira do cenário, com uma empresa, vínculos 6x1 e leitura do esmeril substituída. Constância para composição heterogênea da frota [nao verificado]. `app/escala/tests/test_o143_batida_sem_vinculo.py:93-95,409-438`
-
-No ramo da C14 posterior, a carga coletiva evita a consulta individual por dia. Outros ramos ainda podem consultar folga, turnos e batidas soltas. `app/ponto/supra_juiz.py:238-253`, `app/ponto/management/commands/e6_oraculo.py:198-213`
-
-## 7. Selos existentes e mutantes
-
-As três adequações anteriores conservam a mordida original.
-
-| Selo | Conferência |
-|---|---|
-| Fábrica | Conserva as contraprovas de ordem, argumentos, atomicidade e saídas antecipadas. `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:338-399` |
-| O66 | Conserva os resultados de furo, retração e classe T4.2. O dublê acrescenta atribuição das marcas e horizonte. `app/chamados/tests/test_o66_classe_c_memoria.py:110-135,283-308` |
-| Teto | Conserva a falha na segunda consulta, a saída com erro e a ausência de resultado parcial. `app/ponto/tests/test_col129_teto_vira_lista.py:126-137` |
-
-O E4 conserva a escrita única e acrescenta a recusa explícita de complementação ordinária. O dublê do beco exige o mesmo `agora`. `app/chamados/tests/test_e4_c20.py:81-109`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:112-119,234-241`
-
-### Placar da c19
-
-| Mutante | Falhas informadas | Mordida material esperada |
-|---|---:|---|
-| M15a | 2 | Entrega perdida após UPDATE de zero linhas. |
-| M15b | 3 | Fechamento ordinário impede a nova entrega. |
-| M15c | 1 | Pauta posterior sem prazo impede a entrega. |
-| M16a | 1 | Objeto desatualizado imediatamente antes da trava. |
-| M16b | 2 | Diagnóstico superado após reativação. |
-
-`x_5_placar.txt:3-7`, `app/escala/tests/test_o143_batida_sem_vinculo.py:480-500,540-556`
-
-As falhas informadas correspondem aos testes funcionais que devem matar cada mutante. A mensagem exata de cada asserção e sua execução independente estão [nao verificado]. [nao verificado]
-
-A morte efetiva dos oito mutantes da c17 permanece [nao verificado]. O placar fornecido nesta volta contém os cinco mutantes acima.
-
-## 8. Fila
-
-1. Corrida inversa. O DP pode fechar pelo identificador uma pauta recém-complementada usando a apresentação anterior. `app/pautas/views.py:101-104`, `app/pautas/services.py:273-290`
-2. Pauta residual após correção posterior à entrega. A lista elimina a C14 e a lavra vazia deixa a pauta existente. `app/escala/services/cadastro_realidade.py:1378-1379`, `app/escala/management/commands/lavrar_previsto_cego.py:60-64`
-3. A complementação preserva `lido_em`. A necessidade de reacender a condição de não lida está [nao verificado]. `app/pautas/services.py:223-227,409-412`
-4. Apertar o selo da seleção complementar para garantir a mesma âncora e a obrigatoriedade das guardas novas. `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:209-264`
-5. Medir consultas nos consumidores unitários e na composição heterogênea da lista. `app/ponto/supra_juiz.py:205-235`, `app/escala/tests/test_o143_batida_sem_vinculo.py:409-438`
-6. Recuperar a certificação RED e o placar dos oito mutantes da c17. [nao verificado]
-
-## Parecer final
-
-O dado fornecido registra controle de **403 testes verdes**, RED com seis falhas em T15/T16 e volta integral de **21.096 testes, zero vermelhos e Ruff zero**. `x_5_placar.txt:1-2`, `x_6_volta.txt:1` [nao verificado]
-
-Os dois bloqueios específicos da c18 foram curados. A entrega do fato posterior ainda apresenta os dois contraexemplos apontados neste laudo. `app/chamados/services/fabrica_da_celula.py:405-429`
-
-Verificação exclusivamente por leitura, sem subagentes, execução de testes ou alteração de arquivos. Uma janela de 130 linhas ultrapassou o limite aproximado solicitado. `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:271-400`
-
-A identidade Git da cópia, indisponível como repositório, e a incidência dos bloqueios em produção estão [nao verificado].
-
-_5958 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5959 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
