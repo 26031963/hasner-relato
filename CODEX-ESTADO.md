@@ -1,7 +1,112 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 14:03** · publicado em **21/12/2026 14:03** (UTC-3)
+> Ultima resposta processada: **21/12/2026 14:13** · publicado em **21/12/2026 14:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 14:13 · sessao ac28682bf339 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 1 | proximo: corrigir pela regra e selar os contraexemplos | onde: app/ponto/calculador/regras.py:869
+
+## 1. Isolamento da NOTURNO — verde [nao verificado]
+
+A comparação das linhas adicionadas não vazias de x_1 e x_8 dá **interseção 0**. Os nove hunks do motor pertencem à fatia INTERVALO. (`app/ponto/motor_calculo_v2.py:121,197,254,933,2047,2098,3161,3627,3642`)
+
+As adaptações conservam `e`, `_s_he` e `_liq`. A assinatura da janela continua com cinco retornos. (`app/ponto/motor_calculo_v2.py:1957,3153-3158,3611-3616`)
+
+O conteúdo individual dos cinco conflitos, a ancestralidade Git e a mensagem efetiva do commit estão [nao verificado]. A cópia fornecida carece de metadados Git. [nao verificado]
+
+## 2. N12 — verde [nao verificado]
+
+- Entrada antecipada de 90 minutos, recortada às 19h. Saída às 18h30. (`app/ponto/motor_calculo_v2.py:1894-1905,1949`)
+- Par efetivo invertido, trabalhado zero e nenhuma pausa pré-assinalada admissível. (`app/ponto/motor_calculo_v2.py:2153-2157,3191`)
+- Antecipada bruta de 750 minutos, limitada a **660 − (0 + 90) = 570 minutos**. (`app/ponto/motor_calculo_v2.py:2570-2579,1338-1351`)
+
+Resultado igual ao da main informado em x_2. (`app/ponto/motor_calculo_v2.py:1341`)
+
+## 3. Contas dos testes pela REGRA — verde [nao verificado]
+
+Referência normativa O49, L-031, L-032 e LEI-AKITA 13. (`app/docs/BACKLOG.md:1513`, `app/docs/LEIS.md:79-82`, `CLAUDE.md:40-45`)
+
+Valores em minutos, salvo indicação explícita.
+
+| Caso | Conta conferida | Referência |
+|---|---|---|
+| te187, 13 e 18/08 | 530 − 90 = 440. HE e intra zero | `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:86,95` |
+| te177 marcada | 720 trabalhados, intra 60, HE zero | Mesmo arquivo:105 |
+| Duração não marcada | 720 − 60 = 660. HE e intra zero | Mesmo arquivo:111 |
+| Batida de 20, ambas as marcas | 700 trabalhados, intra 40, HE zero | Mesmo arquivo:128,136 |
+| Pausa integralmente batida | 720 − 60 = 660, pela pausa real | Mesmo arquivo:144 |
+| Noturno não marcado | 660 trabalhados, AN 420 − 60 = 360 | Mesmo arquivo:153 |
+| Noturno marcado | 720 trabalhados, AN 420, intra 60 | Mesmo arquivo:165 |
+| Excedente real fixo ou por duração | 780 − 60 − 660 = 60 HE | Mesmo arquivo:172,185 |
+| Turno misto | 660 trabalhados, AN preservado em 180 | Mesmo arquivo:192 |
+| DNA congelado | 720 − 60 = 660 | Mesmo arquivo:200 |
+| Pausa batida fora da janela | Desconto zero, 720 trabalhados, intra 60 | Mesmo arquivo:207 |
+| D2 | 780 trabalhados, base 720, intra 60, HE zero | Mesmo arquivo:218 |
+
+**G03.** Pausa cadastrada das 23h às 00h. Dia normal com AN de `(420 − 60)/52,5 = 6,857142857` horas. Folga trabalhada com `420/52,5 = 8` horas. A comparação com outro dia normal e a igualdade exata são adequadas. (`app/ponto/tests/test_o10b_editar_dia_troca.py:81,171-205`)
+
+**E3 e intervalo universal.** O selo estrutural exige exatamente um leitor financeiro da marca. O caso funcional exige 660 trabalhados, 60 descontados e zero HE e intra. (`app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:176-182`, `app/ponto/tests/test_intervalo_universal.py:68-71`)
+
+**DiaPago.** D1 marcado, 720 trabalhados, intra 60 e HE zero. D2, 780 − 60 = 720 trabalhados, HE 60. As asserções originais permanecem. (`app/ponto/tests/test_dia_pago_soma.py:50,56-66,169-181`)
+
+Nenhuma tolerância numérica foi ampliada nas alterações apresentadas. Há uma perda de cobertura específica registrada na fila abaixo. (`app/ponto/tests/test_intervalo_universal.py:60-71`)
+
+## 4. Sítio único e testemunhas — bloqueia 2
+
+A decisão financeira está concentrada em `_pausa_pre_assinalada`, junto de `_intra_minima`, chamada pelos dois motores contínuos. O carimbo alimenta o desconto e o recorte dos segmentos. (`app/ponto/motor_calculo_v2.py:2070,2098,2187,3161,3627`, `app/ponto/calculador/alimentacao.py:35-39,145-166`)
+
+**B1 — A releitura perde HE real por duração.**
+
+O próprio RED de excedente por duração fornece o contraexemplo. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:185-190`)
+
+| Medida | Motor | Oráculo |
+|---|---:|---:|
+| Trabalhado | 720 | 720 |
+| Limite HE | 720 − 60 = 660 | 720 |
+| HE devida | **60** | **0** |
+
+O motor desconta `_pre` do limite. `periodo.py` e `regras.py` continuam calculando o limite pelo previsto bruto, sem consumir essa decisão. (`app/ponto/motor_calculo_v2.py:2047-2051`, `app/ponto/calculador/periodo.py:406-415,849-851`, `app/ponto/calculador/regras.py:869-871`)
+
+**B2 — A releitura pode recriar intra indenizada usando cadastro posterior ao DNA.**
+
+O RED do DNA congelado declara pausa histórica de 60 minutos e cadastro atual de 90. O motor desconta 60 e indeniza zero. O oráculo consulta o cadastro atual e calcula `90 − 60 = 30` minutos indenizados. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:200-205`, `app/ponto/calculador/alimentacao.py:579,606`, `app/ponto/calculador/regras.py:857-865`)
+
+As divergências alcançam a lavratura do `DiaPago` oráculo nas competências a partir de outubro. (`app/ponto/services/fechamento.py:1499-1530`)
+
+São contraexemplos demonstrados por leitura estática. Execução específica [nao verificado].
+
+## 5. Escala marcada, pausa batida e D2 — verdes nos controles, bloqueia 2 nas bordas
+
+A marca `True`, os intervalos batidos e as pausas reconhecidas abaixo do piso impedem a pré-assinalação. A decisão antecede o recorte pela janela. (`app/ponto/motor_calculo_v2.py:2108,2120-2134`)
+
+**D2 preservada.** Retirar `s != s_he` permitiria posicionar arbitrariamente 60 minutos no caso E19/S08, cuja base termina às 07h. O trabalhado cairia de 780 para 720, a base de 720 para 660 e a intra de 60 para zero. (`app/ponto/motor_calculo_v2.py:2163-2184`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:218-225`)
+
+**B3 — Duração em jornada curta.** Com as demais guardas satisfeitas, um par efetivo de 150 minutos e pausa por duração de 60 recebe desconto, resultando em 90 trabalhados. O corte vigente determina contar os 150 integralmente nas jornadas de até quatro horas. (`app/ponto/motor_calculo_v2.py:2163-2184,3169,3634`, `app/docs/CORTES.md:759`)
+
+**B4 — Pausa fixa parcialmente alcançada.** Para E10/S18:20 e pausa 18–19, a regra manda descontar os 20 minutos alcançados, resultando em 480 trabalhados. A exigência de encaixe integral rejeita toda a pausa, resultando em 500. (`app/ponto/motor_calculo_v2.py:2153-2157`, `app/docs/PROMPTS.md:3990`)
+
+## 6. PROIBIDOS do aval e certificação
+
+O diff apresentado restringe as alterações de produção ao motor e conserva a assinatura da main. Plantão, Intermitente e Partido permanecem fora da nova decisão. (`app/ponto/motor_calculo_v2.py:2098-2108,3273,3161,3627`)
+
+Alterações de cadastro, tela, escala, vínculo ou exportação estão ausentes de x_1. O pouso efetivo e a confirmação independente da origem Git estão [nao verificado]. [nao verificado]
+
+Placar informado em x_4, 240 controles verdes, RED com 13 falhas e M1/M2/M3 com 11/3/2 falhas. A inteira x_5 registra 21.200 testes, rc=0, vinculados ao hash solicitado. Isso certifica a bateria executada, que carece dos contraexemplos B1–B4. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:111-225`)
+
+Ruff e linha LEI-AKITA no corpo efetivo do commit [nao verificado]. [nao verificado]
+
+## 7. Dinheiro
+
+- **Competência aberta.** Nos casos elegíveis, o desconto reduz o trabalhado e a intra indenizada. Pode reduzir AN e alterar HE e pontualidade. Os valores chegam ao fechamento mensal e ao TXT. (`app/ponto/motor_calculo_v2.py:3161-3200,3634-3657`, `app/ponto/services/fechamento.py:1215-1221,1269-1271`, `app/folha/export.py:453-465`)
+- **Exportada.** A guarda da competência 09/2026 barra escritas nas empresas guardadas. Fora dela, a porta admite recálculo com trilha da L-113. Portanto, o apply desta obra precisa respeitar expressamente a exclusão de exportadas. (`app/ponto/services/fechamento.py:39-45,746-765,1106-1120`)
+- Quantidades de pessoas, impacto por rubrica, valores monetários e DIFF das competências 11/12 [nao verificado].
+
+## Fila 1
+
+O teste universal substituiu o caso com escala fake e ausência de vínculo pelo caso de produção com célula e ata. Cabe conservar também o controle `False` sem vínculo, pois essa situação continua sujeita à guarda de apuração vigente. (`app/ponto/tests/test_intervalo_universal.py:38-41,60-71`, `app/ponto/motor_calculo_v2.py:2106-2107`)
+
+**Veredito:** transplante isolado e N12 conformes. Os quatro bloqueios impedem certificar a regra financeira e a igualdade entre leitores. (`app/ponto/calculador/regras.py:857-871`, `app/ponto/motor_calculo_v2.py:2153-2184`)
 
 ## 21/12 14:03 · sessao 4fd6bfdfddaa · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
 
@@ -637,20 +742,4 @@ Arquivos a tocar:
 
 Execução após essas correções [nao verificado].
 
-## 21/12 12:18 · sessao a5de5cc6c448 · - · - · origem=Ronald (tmux)
-
-Os cinco ERROR são **classe A**, todos introduzidos pelo acesso direto a `ec.colaborador_id` na nova função `_pausa_pre_assinalada` (`app/ponto/motor_calculo_v2.py:2128`).
-
-| Teste | Classe | Causa e correção | [nao verificado]
-|---|---|---|
-| `test_alimentacao_do_chamador_chega_ao_vinculo` | A | `_Vinculo` mínimo sem identidade, mapa sentinela não vazio. Preservar integralmente a asserção sobre a alimentação (`app/ponto/tests/test_motor_folga_pergunta_ao_vinculo.py:15`, `:80`). |
-| `test_RED_c10_R3_antecipada_sem_trabalhado_tambem_exige_dono` | A | Helper possui vínculo sem identidade e mapa vazio. Preservar valores `(0, 7)` e recusa do oráculo (`app/ponto/tests/test_feriado_um_juiz.py:425`, `:532`). |
-| `test_RED_c7_oraculo_recusa_par_de_4h_sem_procedencia` | A | Mesmo helper. Preservar as quatro horas e recusa sem procedência (`app/ponto/tests/test_feriado_um_juiz.py:425`, `:586`). |
-| `test_RED_pdf_comp12_le_a_apuracao_da_tela_com_a_vespera_inteira` | A | Vínculo mínimo criado pelo helper, mapa vazio. Preservar os períodos e igualdade PDF/tela (`app/ponto/tests/test_ramo2_heranca_vao.py:75`, `:700`, `:725`). |
-| `test_RED_pdf_e_espelho_leem_o_mesmo_corte_quando_o_vinculo_ativo_cobre_a_vespera` | A | Vínculos sem identidade e mapa não vazio com célula somente de DNA. Preservar os três subcasos e igualdade PDF/tela (`app/ponto/tests/test_ramo2_heranca_vao.py:617`, `:630`, `:636`, `:675`). |
-
-Correção comum em `app/ponto/motor_calculo_v2.py:2125`. Reutilizar o padrão de guarda anterior do leitor da ata (`:627`), obtendo `cid = getattr(ec, 'colaborador_id', None)` e retornando `()` se `not cels or not isinstance(cid, int)`. Consultar o mapa usando `(cid, dia)` apenas após a guarda, preservando as verificações de geradora e ata (`:2129`). O contrato do mapa identifica ausência da célula quando falta a chave (`app/escala/models.py:1222`).
-
-Arquivo a tocar para estes cinco casos: **`app/ponto/motor_calculo_v2.py`**. Reexecução e resultado da base [nao verificado].
-
-_6202 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6203 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
