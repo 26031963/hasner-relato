@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 15:39:25.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (3.3 MB). Acoes na janela: **131**.
+**Medido em 21/12/2026 15:44:59.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (3.3 MB). Acoes na janela: **132**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 15:42:42 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 15:37:38 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 15:37:32 | Bash | Escreve q.md do verif_tr4, lança recorte_tr4 e registra | `O=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; W=/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-125651; cat $O/verif_tr3/q.md > $O/verif_tr4/q.md; cat >> $O/verif_tr4/q.md <<'EOF' NOTA DA VOLTA tr4 (sha 4dbab7e35 sobre tr3 f9de8b64c; diff isolado em x_f, laudo do construtor em x_e, verif_tr3 em x_d): cura o B4 residual do verif_tr3 -- pausa pre-assinalada fixa com intersecao VAZIA agora carimb ...` |
 | 15:37:22 | Bash | Monta o lançador do recorte_tr4 com mutantes novos | `O=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; W=/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-125651; for t in "return self._intervalos_na_janela(e, s, janelas)" "pre_assinalada = periodo.pausa_pre_assinalada_min is not None" "if (s - e).total_seconds() / 60 <= 240:" "periodo.pausa_pre_assinalada_min = float(cadastrado) return self._intervalos_na_janela(e, s, janelas)"; do python3 -c "import ...` |
