@@ -1,7 +1,176 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 10:40** · publicado em **21/12/2026 10:40** (UTC-3)
+> Ultima resposta processada: **21/12/2026 10:46** · publicado em **21/12/2026 10:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 10:46 · sessao b3f5e31830e7 · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
+
+RESUMO: comp 11 com 185 pessoas identificadas, redução de 80,67 h na 243 e 19 pessoas exclusivamente não marcadas zerando a rubrica | comp 12 e cruzamento com DP [nao verificado] | proximo: obter saída integral e x_1 | onde: DADO_RASPADO:1-186
+
+**Referência:** `DADO_RASPADO:N` designa a linha JSON fornecida na mensagem, numerada a partir do registro de col27. A linha 186 está truncada.
+
+## 1. Totais antes e depois
+
+| Rubrica | Comp. 11 antes | Comp. 11 depois | Delta |
+|---|---:|---:|---:|
+| 243 | 776,46 h | 695,79 h | −80,67 h |
+| HE | 407,66 h | 407,66 h | 0 |
+| Intrajornada | 776,46 h | 695,79 h | −80,67 h |
+
+Fonte dos totais das 185 pessoas identificadas: DADO_RASPADO:1-185.
+
+A linha truncada apresenta ainda 16 → 3 h de 243 e intrajornada, com HE zero. Sua inclusão elevaria os totais dos registros disponíveis para 792,46 → 698,79 h, redução de 93,67 h. Identidade da pessoa [nao verificado]. DADO_RASPADO:186.
+
+### Por pessoa — comp. 11
+
+Valores em horas decimais. Cada pessoa agrupada possui os mesmos valores nas rubricas indicadas.
+
+| Pessoa(s) | 243 e intrajornada, cada uma | HE antes → depois | Linha do DADO_RASPADO |
+|---|---:|---:|---|
+| col27, col62, col78, col84, col169, col173, col197, col280 | 16 → 16 | 0 → 0 | 1,23,31,37,98,101,115,181 |
+| col28 | 0,18 → 0,18 | 0 → 0 | 2 |
+| col29 | 3 → 3 | 0 → 0 | 3 |
+| col32 | 3 → 1 | 0 → 0 | 5 |
+| col40, col67, col98, col152, col193, col219, col272 | 1 → 0 | 0 → 0 | 10,26,47,88,111,134,176 |
+| col43 | 0 → 0 | 4,09 → 4,09 | 12 |
+| col49, col50, col56, col70, col123, col125, col131, col139, col157, col166, col195, col237, col249, col251, col253, col284 | 15 → 15 | 0 → 0 | 14,15,19,28,67,68,73,78,91,96,113,146,156,158,160,185 |
+| col51 | 0,75 → 0,75 | 0 → 0 | 16 |
+| col60 | 5 → 4 | 10,93 → 10,93 | 21 |
+| col61, col141, col150 | 8 → 8 | 0 → 0 | 22,79,86 |
+| col63, col97, col159 | 10 → 10 | 0 → 0 | 24,46,92 |
+| col69 | 0,40 → 0,40 | 0,93 → 0,93 | 27 |
+| col79, col116, col168, col239, col277 | 1 → 1 | 0 → 0 | 32,61,97,148,179 |
+| col80, col100, col170 | 13 → 13 | 0 → 0 | 33,49,99 |
+| col81 | 0 → 0 | 6,94 → 6,94 | 34 |
+| col82 | 4,10 → 4,10 | 15,29 → 15,29 | 35 |
+| col85 | 8 → 0 | 0 → 0 | 38 |
+| col87 | 0,84 → 0,84 | 19,05 → 19,05 | 39 |
+| col89 | 1,47 → 1,47 | 20,60 → 20,60 | 40 |
+| col92, col94, col115, col190, col198, col276, col281 | 14 → 14 | 0 → 0 | 42,44,60,108,116,178,182 |
+| col101, col254 | 9 → 9 | 0 → 0 | 50,161 |
+| col107 | 0 → 0 | 11,52 → 11,52 | 52 |
+| col110 | 7 → 6 | 0 → 0 | 55 |
+| col112 | 17 → 1 | 0 → 0 | 57 |
+| col114 | 5 → 5 | 20,30 → 20,30 | 59 |
+| col118 | 3,02 → 0,35 | 0 → 0 | 63 |
+| col129 | 20 → 20 | 0 → 0 | 71 |
+| col130 | 2 → 1 | 0 → 0 | 72 |
+| col134 | 6 → 6 | 0 → 0 | 75 |
+| col137 | 4 → 4 | 0 → 0 | 77 |
+| col146 | 5 → 0 | 0 → 0 | 83 |
+| col151 | 2 → 0 | 0 → 0 | 87 |
+| col154 | 15 → 0 | 0 → 0 | 89 |
+| col155 | 22 → 22 | 0 → 0 | 90 |
+| col165 | 1,02 → 1,02 | 0 → 0 | 95 |
+| col171 | 3,22 → 0,22 | 0 → 0 | 100 |
+| col174 | 1 → 0 | 6,67 → 6,67 | 102 |
+| col191 | 0 → 0 | 10,28 → 10,28 | 109 |
+| col200 | 0 → 0 | 17,99 → 17,99 | 118 |
+| col202 | 4 → 0 | 0 → 0 | 119 |
+| col203 | 0,71 → 0,71 | 21,20 → 21,20 | 120 |
+| col204 | 1 → 1 | 14,68 → 14,68 | 121 |
+| col205 | 0,19 → 0,19 | 14,80 → 14,80 | 122 |
+| col206 | 0 → 0 | 4,20 → 4,20 | 123 |
+| col207 | 5 → 5 | 16,19 → 16,19 | 124 |
+| col212 | 0 → 0 | 13,99 → 13,99 | 128 |
+| col214 | 0 → 0 | 14,62 → 14,62 | 129 |
+| col215 | 0 → 0 | 5,01 → 5,01 | 130 |
+| col217 | 1,27 → 0,27 | 13,89 → 13,89 | 132 |
+| col218 | 1 → 0 | 21 → 21 | 133 |
+| col220 | 2 → 0 | 7,20 → 7,20 | 135 |
+| col224 | 1 → 0 | 17,88 → 17,88 | 138 |
+| col235 | 1 → 0 | 13,85 → 13,85 | 144 |
+| col238 | 0,83 → 0,83 | 0 → 0 | 147 |
+| col242 | 0 → 0 | 6,98 → 6,98 | 150 |
+| col243 | 1,49 → 0,49 | 13,56 → 13,56 | 151 |
+| col245 | 0 → 0 | 20,71 → 20,71 | 152 |
+| col246 | 0,17 → 0,17 | 0 → 0 | 153 |
+| col247 | 3 → 0 | 0 → 0 | 154 |
+| col248 | 0,53 → 0,53 | 0 → 0 | 155 |
+| col252 | 8,32 → 8,32 | 0 → 0 | 159 |
+| col255 | 0,24 → 0,24 | 0 → 0 | 162 |
+| col256 | 2,36 → 2,36 | 0 → 0 | 163 |
+| col259 | 1 → 0 | 13,50 → 13,50 | 166 |
+| col263 | 8 → 7 | 9,11 → 9,11 | 168 |
+| col266 | 1,56 → 1,56 | 0 → 0 | 170 |
+| col278 | 1 → 1 | 20,70 → 20,70 | 180 |
+| col282 | 1,79 → 1,79 | 0 → 0 | 183 |
+
+**As outras 72 pessoas têm zero nas três rubricas, antes e depois** (DADO_RASPADO:1-185):
+
+- col30, col33, col37, col38, col39, col42, col44, col53, col55, col59, col66, col75, col76, col83, col90, col93, col95, col99.
+- col106, col108, col109, col111, col113, col117, col119, col120, col121, col127, col128, col133, col136, col142, col144, col145, col148, col149.
+- col161, col163, col177, col181, col186, col188, col189, col192, col194, col196, col199, col209, col210, col211, col216, col221, col222, col225.
+- col226, col227, col231, col234, col236, col241, col250, col257, col258, col262, col265, col267, col268, col269, col270, col271, col274, col283.
+
+**Comp. 12:** valores individuais e totais [nao verificado].
+
+## 2. Escala exclusivamente não marcada
+
+| Indicador | Pessoas |
+|---|---:|
+| Com `marcas=[false]` | 120 |
+| Com 243 positiva antes | 46 |
+| Zeraram a 243 | **19** |
+| Mantiveram 243 positiva | 27 |
+| Já possuíam 243 zero | 74 |
+
+DADO_RASPADO:1-185.
+
+Nesse grupo, a 243 passa de **125,68 para 47,01 h**, redução de 78,67 h. A HE permanece em 382,11 h. DADO_RASPADO:1-185.
+
+Zeraram col40, col67, col85, col98, col146, col151, col152, col154, col174, col193, col202, col218, col219, col220, col224, col235, col247, col259 e col272. DADO_RASPADO:10,26,38,47,83,87,88,89,102,111,119,133,134,135,138,144,154,166,176.
+
+### Motivos das 27 pessoas com saldo
+
+| Motivo registrado | Pessoas | Saldo | Referência |
+|---|---|---:|---|
+| `pausa_batida` | col28, col69, col87, col89, col118, col165, col171, col203, col205, col217, col238, col243, col246, col248, col256, col266 | 11,59 h | DADO_RASPADO:2,27,39,40,63,95,100,120,122,132,147,151,153,155,163,170 |
+| `pausa_batida_ou_curta` e `pausa_batida` | col252 | 8,32 h | DADO_RASPADO:159 |
+| Geometria pendente, múltiplos turnos ou ausência de turno | col32, col112, col263, col278 | 10 h | DADO_RASPADO:5,57,168,180 |
+| Pausa fora da janela | col204 | 1 h | DADO_RASPADO:121 |
+| Geometria pendente e pausa batida | col82 | 4,10 h | DADO_RASPADO:35 |
+| `pendente_ata` | col130, col277 | 2 h | DADO_RASPADO:72,179 |
+| `pendente_ata` e `folga_trabalhada` | col114 | 5 h | DADO_RASPADO:59 |
+| `folga_trabalhada` | col207 | 5 h | DADO_RASPADO:124 |
+| **Total** | **27** | **47,01 h** | DADO_RASPADO:1-185 |
+
+A atribuição específica a batida a menor ou SDF permanece [nao verificado].
+
+A pertinência dessas 46 pessoas ao universo das aproximadamente 165 com 243 exclusivamente do nosso lado depende do cruzamento com x_1 [nao verificado].
+
+## 3. Escala marcada
+
+- **0 de 60 pessoas** com `marcas=[true]` tiveram alteração nos totais mensais das três rubricas. DADO_RASPADO:1-185.
+- **0 de 750 registros diários explicitamente datados** com motivo `marcada` receberam desconto. DADO_RASPADO:1-185.
+- São 819 ocorrências do motivo `marcada` contabilizadas, incluindo 69 sem detalhamento diário. DADO_RASPADO:1-185.
+- Duas das quatro pessoas com marcação mista tiveram redução de 1 h em dias classificados como `pre_assinalado_fixo`, col60 em 13/11 e col110 em 31/10. DADO_RASPADO:21,55.
+
+A invariância diária integral, incluindo HE, permanece [nao verificado].
+
+## 4. Lista ao DP
+
+O anexo x_1 e o vínculo entre os nomes completos e os pseudônimos estão indisponíveis no dado recebido. A lista nominal, as horas DP e o cruzamento por nome completo ficam [nao verificado].
+
+## 5. Três candidatos a casos de origem
+
+| Pessoa | Dia | Evidência da sonda | Batidas e cadastro |
+|---|---|---|---|
+| col154 | 22/10 | `pre_assinalado_fixo`, desconto de 60 min, mês 15 → 0 h | [nao verificado] |
+| col85 | 21/10 | `pre_assinalado_duracao`, desconto de 60 min, mês 8 → 0 h | [nao verificado] |
+| col112 | 19/11 | `pendente_multiplos_turnos_ou_sem_turno`, 60 min preservados, mês 17 → 1 h | [nao verificado] |
+
+DADO_RASPADO:89,38,57.
+
+Pertencimento das três pessoas às 165 divergências DP [nao verificado].
+
+## 6. Cobertura e lacunas
+
+- **185 pessoas identificadas na comp. 11**, mais um registro truncado sem identificação. DADO_RASPADO:1-186.
+- Há divergências entre detalhamento diário e agregado. Col171 apresenta quatro descontos de 60 minutos, porém redução mensal de 3 h. DADO_RASPADO:100. Causa [nao verificado].
+- Saída completa da comp. 12, encerramento da execução, cobertura efetiva das aproximadamente 165 divergências e eventual erro de execução [nao verificado].
+
+**Aval B(1) parcial.** Os resultados observados sustentam redução da 243 no trecho disponível. O fechamento do universo e o aval integral permanecem [nao verificado].
 
 ## 21/12 10:40 · sessao 7d1cdd71049b · NOTURNO-NAO-APURADO · construtor · origem=Code
 
@@ -1670,22 +1839,4 @@ TELA-49 e envio de confirmação possuem perguntas diferentes das 35 fichas nomi
 
 PA10 tem escritas humanas e automáticas de `feito_em` e `lido_em` em funções distintas do mesmo service. O tripwire existente considera o arquivo como escritor canônico. A equivalência dos atos humano e automático para contagem de C0 requer resolução [nao verificado]. `app/pautas/services.py:245-258,274-319`, `app/pautas/tests/test_contract_um_escritor.py:18-19,41-60`.
 
-## 21/12 10:11 · sessao f9df125ba133 · - · - · origem=Ronald (tmux)
-
-| ID | Pergunta | Camada e disposição | Prova viva |
-|---|---|---|---|
-| H15 | Quantos minutos fixos de HE declara o template? | C1 autoridade, **permanece**. Camada formal do produtor de DNA [nao verificado]. | O produtor repete a conversão do juiz, sendo chamado pela porta de geração. `app/escala/models.py:319-333`, `app/ponto/management/commands/gerar_celulas.py:128-131,349`, `app/ponto/portas/celula.py:1419,1471,1480`. |
-| NE2 | Qual o limite da âncora? | C1, **permanece**, dois respondedores elementares, um usado no caminho C3. | `app/escala/models.py:1085-1118`, `app/escala/services/fase_na_tela.py:23-25`. |
-| NC4 | Qual resposta admite validação em lote sob trava? | C2 autoridade, C3 CLI, **permanece**. | O CLI usa classe genérica, que aceita escolha afirmativa em A, enquanto o lote a classifica em C. `app/chamados/juizes.py:2244-2257`, `app/chamados/services/validacao.py:1223,1244,1347-1383`, `app/chamados/management/commands/validar_classe_a.py:41,79-82,128-132`. |
-| NK25 | Qual associação de código é inequívoca e qual unidade fica? | C1 autoridade, C3 PDF, **permanece** quanto ao rótulo. | O vínculo recusa catálogo ambíguo, porém o PDF escolhe descrição por sobrescrita do dicionário quando não há FK. A unidade vem corretamente de `r.tipo`. `app/folha/rubricas.py:11-31`, `app/folha/models.py:54-61,261-277`, `app/folha/pdf_export.py:86-101,117-119`. |
-| NK28 | Quando a tentativa é falha, divergente ou zero? | C2/C3, **[nao verificado]**. | Sítio atual consome estado publicado. Prova de ocorrência histórica ou cura ausente. `app/folha/porta_export.py:1237-1254,1367,1428-1434`, `app/docs/RELATO.md:1790`. |
-| NK30 | Como repartir vigências e combinar resultados? | C2 autoridade, C3 consumidor, **saiu**. | Extração de `apurar_por_fatia` descrita em `app/ponto/services/fechamento.py:167-209`, chamado pela folha `:991-994` e pelo espelho `app/ponto/services/espelho.py:1223-1229`. Ramo sem vigência preserva universo explicitamente autorizado de batidas `:1231-1246`. A data de retirada posterior ao P0 [nao verificado]. |
-| NK31 | Quando aplicações empatam e qual consequência? | C1 autoridade, C3 apresentação, **permanece**. | Contador considera apenas linhas ativas, enquanto juiz exige vigência na competência. Alerta anuncia piso legal mesmo quando uma linha não é vigente. `app/core/services/aplicacao_convencao.py:51-64`, `app/core/views_config.py:377-385`, `app/core/regua_cct.py:254-274`, `app/templates/core/config/aplicacoes.html:47-51,67-71`. |
-
-**Subtotal C5:** cinco permanecem, uma saiu, uma [nao verificado], zero duplicadas.
-
-**NE2.** `teto_da_ancora`, função autônoma que retorna uma data, repete a expressão interna de `recusa_ancora_futura`. O único chamador direto encontrado é `ancora_da_marcacao`, que alimenta `fase_sugerida` e a view. A tela consome a âncora proposta. `app/escala/services/fase_na_tela.py:23-37,72,86`, `app/colaboradores/views_fase.py:60,64,119-134`, `app/templates/colaboradores/partials/_fase_12x36.html:19,26,34,38,43`. Leitores diretos da recusa canônica são a porta de vínculo e comando retroativo. `app/colaboradores/services/vinculo.py:162-165`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:185-189`.
-
-Contar NE2 uma vez, na pergunta elementar C1, com o recálculo situado no caminho C3. Impacto produtivo [nao verificado].
-
-_6151 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6152 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
