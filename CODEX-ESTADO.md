@@ -1,7 +1,196 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 01:56** · publicado em **21/12/2026 01:56** (UTC-3)
+> Ultima resposta processada: **21/12/2026 01:59** · publicado em **21/12/2026 01:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 01:59 · sessao 8d0b337e0125 · - · - · origem=Ronald (tmux)
+
+RESUMO: casos 59 | juiz certo 16 | juiz errado 12 | indecidivel 31 | proximo: corrigir o reconhecimento da continuidade do plantao no juiz | onde: app/ponto/turnos.py:1283
+
+## Critério da sonda
+
+A L-085 atribui toda a jornada ao dia em que começou o plantão, inclusive os trechos trabalhados depois da meia-noite. `app/docs/LEIS.md:119`.
+
+O anexo contém 59 casos. Utilizei os cabeçalhos `CASO`, as batidas `B` e os turnos `T` fornecidos. A reexecução do `mede.py`, os arquivos de logs, o cadastro efetivo, os marcos DNA e os papéis da ata estão [nao verificado].
+
+**Há seis divergências entre o dia do juiz informado no cabeçalho e o dia do turno `T` apresentado.** Isso importa porque o motor consulta `turnos_de_batidas`, enquanto `turnos_do_colab` fornece também os papéis da ata e trabalha por segmentos de vínculo. `app/ponto/motor_calculo_v2.py:975-985`, `app/ponto/turnos.py:1905`, `app/ponto/turnos.py:1958-1961`. A origem exata do dia informado em cada cabeçalho está [nao verificado].
+
+As tabelas usam o turno `T` como resposta de `turnos_do_colab`. A classificação pela L-085 é uma leitura da geometria das batidas apresentadas. Os minutos são os do cabeçalho da medida.
+
+## A. MUDO_OUTRO_DIA — 15 casos
+
+O mapa do motor só registra instantes de batidas com tipo gravado `E`. Uma batida gravada `S`, mesmo reconhecida como entrada pelo juiz, pode ficar sem chave e receber o dia civil. `app/ponto/motor_calculo_v2.py:987-998`, `app/ponto/motor_calculo_v2.py:2660-2663`.
+
+Fonte das batidas de cada linha: `CASO` correspondente no anexo. Dia pela regra: `app/docs/LEIS.md:119`.
+
+| Col | Batida em questão | Batidas relevantes, localtime | Motor | Juiz cabeçalho | Juiz T | L-085 | Julgamento | Min |
+|---|---|---|---|---|---|---|---|---:|
+| col354 | 24/09 07:01 | 23/09 06:59E 11:08S 12:00E 16:02E → 24/09 07:01S 11:27E 12:30S 16:00E | 24/09 | 23/09 | 24/09 | 24/09 | Jornada diurna nova. T certo, motor certo, cabeçalho errado | 475 |
+| col354 | 25/09 07:01 | 24/09 07:01S 11:27E 12:30S 16:00E → 25/09 07:01S 11:20E 12:22S 16:04E | 25/09 | 24/09 | 25/09 | 25/09 | Jornada diurna nova. T certo, motor certo, cabeçalho errado | 476 |
+| col999 | 10/11 07:56 | 09/11 17:01E → 10/11 07:56S 11:05E 12:02S 16:56E | 10/11 | 09/11 | 10/11 | 10/11 | Jornada diurna nova. T certo, motor certo, cabeçalho errado | 479 |
+| col999 | 11/11 07:51 | 10/11 07:56S 11:05E 12:02S 16:56E → 11/11 07:51S 10:59E 12:11S 17:03E | 11/11 | 10/11 | 11/11 | 11/11 | Jornada diurna nova. T certo, motor certo, cabeçalho errado | 467 |
+| col37 | 15/11 02:00 | 15/11 02:00S 03:00E 07:01S | 15/11 | 14/11 | 14/11 | ? | Provável plantão da véspera. Entrada inicial ausente [nao verificado] | 0 |
+| col200 | 30/10 02:00 | 28/10 22:00E → 29/10 02:00S 03:00E 06:00S. Em 30/10, 02:00S 03:00E 06:00S | 30/10 | 29/10 | 29/10 | ? | Padrão noturno, provável entrada inicial faltante [nao verificado] | 0 |
+| col727 | 11/11 01:00 | 11/11 01:00S 02:00E 07:07S | 11/11 | 10/11 | 10/11 | ? | Provável plantão da véspera. Entrada inicial ausente [nao verificado] | 0 |
+| col841 | 16/11 03:53 | 15/11 18:48E → 16/11 03:53S 06:51E | 16/11 | 15/11 | 16/11 | 15/11 | T e motor errados pela sequência E–S. Cabeçalho certo | 0 |
+| col37 | 15/12 02:00 | 15/12 02:00S 03:00E 07:01S | 15/12 | 14/12 | 14/12 | ? | Mesmo padrão de novembro, início real ausente [nao verificado] | 0 |
+| col272 | 04/12 00:42 | 04/12 00:42S 01:37E 05:54S | 04/12 | 03/12 | 03/12 | ? | Provável plantão anterior com entrada faltante [nao verificado] | 0 |
+| col515 | 07/12 01:51 | 07/12 01:51S 02:50E 06:59S | 07/12 | 06/12 | 06/12 | ? | Provável pausa do plantão anterior, início ausente [nao verificado] | 0 |
+| col852 | 16/12 01:00 | 16/12 01:00S 01:55E 06:57S | 16/12 | 15/12 | 15/12 | ? | Provável plantão anterior, entrada inicial ausente [nao verificado] | 0 |
+| col857 | 06/12 00:59 | 04/12 21:03E → 05/12 01:04S 07:00S. Em 06/12, 00:59S 02:01E 06:57S | 06/12 | 05/12 | 05/12 | ? | Padrão noturno observado. Início do plantão específico ausente [nao verificado] | 0 |
+| col992 | 18/12 00:00 | 17/12 19:36E → 18/12 00:00S 01:02E 03:00S 05:00S | 18/12 | 17/12 | 18/12 | 17/12 | T e motor errados. Sequência de plantão noturno com pausa após meia-noite | 0 |
+| col1105 | 18/12 02:00 | 17/12 17:50E → 18/12 02:00S 02:35E 02:59S 05:59S | 18/12 | 17/12 | 17/12 | 17/12 | Juiz certo, motor errado. A batida integra o T de 17/12 | 0 |
+
+### A.1 — O juiz leu a marca como saída da véspera?
+
+- **col354 e col999, quatro casos:** `T` apresenta a própria batida `S` como ponta inicial da jornada diurna. Os 1.897 minutos já estão no dia sustentado pela L-085 no motor. A diferença de dia está no cabeçalho da medida. O juiz pode reinterpretar o tipo gravado conforme o papel da ata. `app/ponto/turnos.py:1186-1189`, `app/ponto/turnos.py:1384-1389`.
+
+- **col37, col200, col727, col272, col515, col852 e col857, oito casos:** `T` apresenta a hora da batida `S` como início do turno atribuído à véspera. Falta a entrada anterior que confirmaria o começo real. A hipótese de plantão iniciado na véspera é forte pelo padrão noturno observado. O cadastro específico está [nao verificado]. `app/ponto/turnos.py:308-331`.
+
+- **col841 e col992:** há `E` na véspera seguida da `S` em questão na madrugada. `T` deixa a entrada anterior aberta e apresenta a madrugada como turno civil separado. Pela sequência observada, a `S` pertence ao plantão da véspera. A alimentação que provocou essa separação está [nao verificado]. `app/docs/LEIS.md:119`, `app/ponto/turnos.py:1389-1427`.
+
+- **col1105:** o turno apresentado começa em 17/12 às 17:50 e termina em 18/12 às 02:59, com quatro batidas. A `S` das 02:00 pertence ao turno da véspera e aparenta ser a ida à pausa. O juiz atribui corretamente o dia 17/12. `app/docs/LEIS.md:119`.
+
+### A.2 — MUDO_fora_de_turno
+
+| Col | Batida | Plantão anterior | Motor | Juiz | L-085 | Min |
+|---|---|---|---|---|---|---:|
+| col277 | 03/10 06:56E | 02/10 18:30E → 03/10 01:01S 02:32E 06:34S | 02/10 | None | ? | 0 |
+| col277 | 19/10 06:56E | 18/10 18:30E → 19/10 01:01S 02:02E 06:32S | 18/10 | None | ? | 0 |
+
+**Confirmados os dois casos com zero minuto no anexo.** Ambos têm uma entrada suplementar após um plantão fechado de quatro batidas. A finalidade da marca suplementar e seu pertencimento a uma jornada estão [nao verificado]. O código permite consumir determinadas marcas internas sem turno corrente. O predicado efetivamente acionado nesses casos está [nao verificado]. `app/ponto/turnos.py:1378-1383`, `app/ponto/turnos.py:1402-1408`.
+
+## B. HERANCA — `motor_calculo_v2.py:2691`
+
+O motor pode transmitir `_prev_dj` ao período seguinte quando o intervalo entre períodos está entre zero e seis horas. Essa transmissão pode ser sucessiva. O ramo possui exceções para cobertura de turno partido e virada de vínculo. `app/ponto/motor_calculo_v2.py:2665-2694`, `app/ponto/motor_calculo_v2.py:2707`.
+
+### B.1 — Cinco jornadas inteiras
+
+As cinco sequências apresentam jornadas extensas iniciadas perto das 07h, com encerramento à noite do próprio dia. A leitura pela L-085 dá o dia civil da nova entrada. Fonte das batidas: anexo. Regra: `app/docs/LEIS.md:119`.
+
+| Col | Entrada | Batidas relevantes, localtime | Motor | Juiz T | L-085 | Quem erra | Min |
+|---|---|---|---|---|---|---|---:|
+| col922 | 26/10 07:00 | 25/10 23:06E → 26/10 03:20S. 26/10 07:00E 23:10S | 25/10 | 26/10 | 26/10 | Motor. Jornada nova de 16h10 | 970 |
+| col922 | 28/10 07:02 | 27/10 23:07E → 28/10 03:51S. 28/10 07:02E 23:06S | 27/10 | 28/10 | 28/10 | Motor. Jornada nova de 16h04 | 964 |
+| col922 | 16/12 07:09 | 15/12 23:11E → 16/12 05:12S. 16/12 07:09E 23:39S | 15/12 | 16/12 | 16/12 | Motor. Jornada nova de 16h30 | 990 |
+| col627 | 18/12 07:06 | 17/12 18:56E → 18/12 02:00S 03:00E 06:56S. 18/12 07:06E 13:03S 14:03E 19:00S | 17/12 | 18/12 | 18/12 | Motor. Plantão noturno completo seguido de jornada diurna | 653 |
+| col220 | 20/12 07:00 | 19/12 21:30E → 20/12 03:08S 04:30S. 20/12 07:00E 22:13S | 19/12 | 20/12 | 20/12 | Motor. Jornada nova de 15h13 | 913 |
+| **Total** | | | | | | **5 juiz certo** | **4.490** |
+
+O caso de col627 demonstra por que o intervalo de apenas dez minutos entre dois períodos é insuficiente para decidir continuidade. O primeiro plantão já apresenta entrada, pausa, retorno e saída final. `app/docs/LEIS.md:119`, `app/ponto/motor_calculo_v2.py:2666-2691`.
+
+### B.2 — Os 13 trechos de madrugada com minutos positivos
+
+| Col | Entrada | Batidas relevantes, localtime | Motor | Juiz T | L-085 | Julgamento | Min |
+|---|---|---|---|---|---|---|---:|
+| col439 | 11/10 02:22 | 10/10 09:00E 16:00S 18:57E 21:00S → 11/10 02:22E 03:43S | 10/10 | 11/10 | 11/10 | Motor erra. Jornada anterior diurna, encerrada às 21h, seguida de intervalo de 5h22 | 81 |
+| col788 | 26/09 03:54 | 25/09 07:05E 21:55S → 26/09 03:54E 04:53S | 25/09 | 26/09 | 26/09 | Motor erra. Jornada anterior extensa, seguida de intervalo de 5h59 | 59 |
+| col174 | 15/11 05:30 | 14/11 18:31E → 15/11 04:30S 05:30E 06:33S | 14/11 | 15/11 | 14/11 | Juiz erra. Retorno após pausa de 1h dentro do plantão noturno | 62 |
+| col922 | 27/10 03:35 | 26/10 07:00E 23:10S → 27/10 03:35E 04:40S | 25/10 | 27/10 | 27/10 | Motor erra. Novo trecho após jornada de 16h10 e intervalo de 4h25 | 65 |
+| col922 | 29/10 04:07 | 28/10 07:02E 23:06S → 29/10 04:07E 07:02S | 27/10 | 29/10 | 29/10 | Motor erra. Novo trecho após jornada de 16h04 e intervalo de 5h01 | 174 |
+| col382 | 18/12 00:58 | 17/12 19:24E → 18/12 00:07S 00:58E 04:58S | 17/12 | 18/12 | 17/12 | Juiz erra. Retorno da pausa de 51 min | 239 |
+| col382 | 19/12 01:27 | 18/12 19:25E → 19/12 00:47S 01:27E 05:03S | 18/12 | 19/12 | 18/12 | Juiz erra. Retorno da pausa de 40 min | 215 |
+| col382 | 20/12 03:01 | 19/12 19:25E → 20/12 01:37S 03:01E 05:01S | 19/12 | 20/12 | 19/12 | Juiz erra. Retorno da pausa de 1h24 | 119 |
+| col474 | 18/12 01:00 | 17/12 19:35E → 18/12 00:00S 01:00E 05:00S | 17/12 | 18/12 | 17/12 | Juiz erra. Retorno da pausa de 1h | 239 |
+| col474 | 19/12 01:00 | 18/12 19:34E → 19/12 00:00S 01:00E 05:00S | 18/12 | 19/12 | 18/12 | Juiz erra. Mesmo padrão da noite anterior | 240 |
+| col922 | 19/12 06:16 | 18/12 23:51E → 19/12 05:16S 06:16E 09:23S | 18/12 | 19/12 | ? | Provável retorno após pausa de 1h. Há também padrão de trabalho matinal com saída às 09:24. Cadastro decisivo [nao verificado] | 187 |
+| col1069 | 09/12 01:05 | 08/12 18:04E 23:54S → 09/12 01:05E 05:58S | 08/12 | 09/12 | 08/12 | Juiz erra. Retorno da pausa de 1h11 | 292 |
+| col1102 | 19/12 01:00 | 18/12 18:56E → 19/12 00:00S 01:00E 06:55S | 18/12 | 19/12 | 18/12 | Juiz erra. Retorno da pausa de 1h | 354 |
+| **Total** | | | | | | **4 certos, 8 errados, 1 indecidível** | **2.326** |
+
+Fonte: `CASO`, `B` e `T` correspondentes do anexo. Classificação por `app/docs/LEIS.md:119`. Os horários contratuais exatos estão [nao verificado].
+
+### B.3 — Onde está o erro do juiz nos retornos de pausa
+
+Há oito casos positivos nos quais a herança do motor preserva o dia sustentado pela L-085, somando **1.760 minutos**.
+
+O mecanismo a examinar primeiro está em `app/ponto/turnos.py:1241-1290`, dentro de `_vespera`. A guarda de `:1283-1286` devolve `None` quando encontra qualquer turno da véspera fechado dentro daquele dia civil ou ainda aberto. `_data_do_turno` então pode devolver o dia civil em `:294-295`.
+
+| Caso | Evidência do anexo | Sítio do juiz |
+|---|---|---|
+| col1069 09/12 | Primeiro trecho fecha em 08/12 às 23:54. Retorno às 01:05 | `app/ponto/turnos.py:1283-1286`. A guarda corresponde à geometria apresentada |
+| col1102 19/12 | Há também um turno curto em 18/12, 10:35–10:41, antes do plantão noturno | `app/ponto/turnos.py:1283-1286`. Esse fechamento civil pode bloquear a consulta à véspera |
+| col382 19 e 20/12 | O T da madrugada anterior já foi atribuído ao dia civil e nele encerrou | `app/ponto/turnos.py:1283-1286`. O erro anterior pode bloquear a continuidade da noite seguinte |
+| col474 19/12 | O T anterior das 01:00–05:00 foi atribuído a 18/12 | `app/ponto/turnos.py:1283-1286`. Mesmo mecanismo de propagação |
+| col174 15/11 | Saída às 04:30, retorno às 05:30, saída final às 06:33 | `app/ponto/turnos.py:1472-1499`, `app/ponto/turnos.py:1287-1290`, `app/ponto/turnos.py:294-316`. Ramo efetivo [nao verificado] |
+| col382 18/12 | Primeiro trecho cruza meia-noite, seguido de pausa de 51 min | Mesmos sítios de col174. Ramo efetivo [nao verificado] |
+| col474 18/12 | Primeiro trecho cruza meia-noite, seguido de pausa de 1h | Mesmos sítios de col174. Ramo efetivo [nao verificado] |
+
+A decisão de separar a jornada também pode nascer anteriormente, no reconhecimento da pausa. O pareador considera os marcos, a distância das bordas e a marcação interna pela ata. Se a primeira `S` fecha o turno, a `E` seguinte abre outro. `app/ponto/turnos.py:1318-1333`, `app/ponto/turnos.py:1363-1383`, `app/ponto/turnos.py:1472-1499`, `app/ponto/turnos.py:1424-1427`.
+
+Para localizar o ramo efetivo de cada caso faltam `marcos_por_dia`, `marcos_intervalo`, `papel_por_minuto` e os carimbos das batidas. [nao verificado]
+
+### B.4 — Caso positivo adicional às 07:03
+
+O anexo contém ainda um trecho positivo posterior às 07h.
+
+| Col | Entrada | Batidas relevantes, localtime | Motor | Juiz T | L-085 | Julgamento | Min |
+|---|---|---|---|---|---|---|---:|
+| col219 | 14/11 07:03 | 13/11 19:07E → 14/11 02:00S 04:11S 05:11S 07:03E 07:04S | 13/11 | 14/11 | ? | Sequência de três S e par final de um minuto. Pode ser ajuste, cauda ou jornada distinta [nao verificado] | 1 |
+
+### B.5 — Demais 23 casos HERANCA com zero minuto
+
+Fonte das batidas: anexo. Regra aplicada: `app/docs/LEIS.md:119`. `?` indica pertencimento indecidível com as marcas disponíveis.
+
+| Col | Entrada | Batidas relevantes, localtime | Motor | Juiz T | L-085 | Julgamento | Min |
+|---|---|---|---|---|---|---|---:|
+| col439 | 11/10 07:28 | 11/10 02:22E 03:43S 07:28E | 10/10 | 11/10 | 11/10 | Motor erra. Compatível com o novo dia já iniciado na madrugada | 0 |
+| col516 | 23/09 07:04 | 22/09 19:06E 22:14S → 23/09 01:00E 07:04S 07:04E | 22/09 | 23/09 | ? | Duas PKs com tipos diferentes no mesmo minuto [nao verificado] | 0 |
+| col788 | 26/09 06:00 | 26/09 03:54E 04:53S 06:00E | 25/09 | 26/09 | 26/09 | Motor erra. Compatível com a jornada nova da madrugada | 0 |
+| col820 | 06/10 00:11 | 05/10 20:14E 21:22S → 06/10 00:11E | 05/10 | 06/10 | ? | Retorno após 2h49 possível. Saída ausente | 0 |
+| col879 | 17/10 08:00 | 16/10 19:55E → 17/10 00:00S 01:00E 05:00S 08:00E | 16/10 | 17/10 | ? | Plantão completo e entrada suplementar aberta | 0 |
+| col922 | 27/09 12:09 | 26/09 23:09E → 27/09 07:00S 12:09E | 26/09 | 27/09 | ? | Provável jornada nova. Saída ausente | 0 |
+| col949 | 17/10 01:32 | 16/10 18:00E → 17/10 00:26S 01:32E 06:00E | 16/10 | 17/10 | ? | Provável retorno após 1h06. Entradas sucessivas sem saída | 0 |
+| col81 | 12/11 00:05 | 11/11 15:58E 18:36S 19:37E → 12/11 00:00S 00:05E | 11/11 | 12/11 | ? | Entrada suplementar cinco minutos após jornada completa | 0 |
+| col130 | 30/10 07:06 | 29/10 18:56E → 30/10 00:33E 01:31S 07:06E | 29/10 | 30/10 | ? | Entradas sucessivas e retorno aberto após 5h35 | 0 |
+| col220 | 11/11 06:00 | 10/11 21:54E → 11/11 03:35S 04:31S 06:00E | 10/11 | 11/11 | ? | Duas S sucessivas, retorno aberto | 0 |
+| col250 | 07/11 08:00 | 06/11 18:00E → 07/11 01:00S 02:00E 06:01S 08:00E | 06/11 | 07/11 | ? | Plantão completo seguido de entrada aberta | 0 |
+| col515 | 28/10 07:10 | 27/10 18:52E → 28/10 01:50S 02:48E 07:01S 07:10E | 27/10 | 28/10 | ? | Entrada nove minutos após plantão completo | 0 |
+| col820 | 29/10 00:43 | 28/10 19:06E 23:28S → 29/10 00:43E | 28/10 | 29/10 | ? | Provável retorno após 1h15. Saída correspondente ausente | 0 |
+| col820 | 04/11 00:32 | 03/11 16:53E 21:20S → 04/11 00:32E | 03/11 | 04/11 | ? | Intervalo de 3h12 e entrada aberta | 0 |
+| col1011 | 04/11 06:09 | 03/11 18:07E → 04/11 00:35S 06:09E | 03/11 | 04/11 | ? | Intervalo de 5h34 e entrada aberta | 0 |
+| col250 | 19/12 08:00 | 18/12 18:00E → 19/12 01:00S 01:59E 06:00S 08:00E | 18/12 | 19/12 | ? | Plantão completo e entrada suplementar aberta | 0 |
+| col474 | 20/12 01:00 | 19/12 19:31E → 20/12 00:00S 01:00E 05:00S | 19/12 | 20/12 | 19/12 | Juiz erra. Terceira repetição do mesmo plantão com pausa de 1h | 0 |
+| col474 | 21/12 01:00 | 20/12 19:34E → 21/12 00:00S 01:00E | 20/12 | 21/12 | 20/12 | Juiz erra pelo padrão repetido nos três plantões anteriores. Saída final ausente | 0 |
+| col865 | 14/12 05:24 | 13/12 19:51E 23:56E → 14/12 00:56S 05:24E | 13/12 | 14/12 | ? | Entradas sucessivas, intervalo de 4h28 e retorno aberto | 0 |
+| col922 | 11/12 05:51 | 10/12 23:09E → 11/12 04:46S 05:51E | 10/12 | 11/12 | ? | Provável retorno após 1h05. Saída ausente | 0 |
+| col1052 | 10/12 06:11 | 09/12 21:00E → 10/12 02:01S 03:00E 05:00S 06:11E | 09/12 | 10/12 | ? | Plantão completo seguido de entrada suplementar | 0 |
+| col1052 | 13/12 11:00 | 12/12 19:13E → 13/12 01:00S 02:00E 07:00S 11:00E | 12/12 | 13/12 | ? | Provável jornada nova. Entrada aberta quatro horas depois | 0 |
+| col1103 | 21/12 00:22 | 20/12 18:54E 23:21S → 21/12 00:22E | 20/12 | 21/12 | ? | Provável retorno após 1h01. Saída final ausente | 0 |
+
+Nos 19 casos marcados `?`, a natureza da entrada suplementar está [nao verificado]. O zero representa o minuto informado pela medida. Col474 em 20/12, por exemplo, apresenta um turno fechado das 01:00 às 05:00, embora o cabeçalho indique zero.
+
+## Contagem por classe
+
+Contagem dos cabeçalhos do anexo, com julgamento segundo `app/docs/LEIS.md:119`.
+
+| Classe | Casos | Juiz T certo | Juiz T errado | Indecidível | Minutos |
+|---|---:|---:|---:|---:|---:|
+| A — MUDO_OUTRO_DIA | 15 | 5 | 2 | 8 | 1.897 |
+| A — MUDO_fora_de_turno | 2 | 0 | 0 | 2 | 0 |
+| B — Jornadas inteiras | 5 | 5 | 0 | 0 | 4.490 |
+| B — Madrugada positiva | 13 | 4 | 8 | 1 | 2.326 |
+| B — Positivo às 07:03 | 1 | 0 | 0 | 1 | 1 |
+| B — Zero minuto | 23 | 2 | 2 | 19 | 0 |
+| **Total** | **59** | **16** | **12** | **31** | **8.714** |
+
+Se a contagem utilizar o dia indicado no cabeçalho da medida como resposta do juiz, são **14 certos, 14 errados e 31 indecidíveis**, em consequência das seis divergências demonstradas na tabela A.
+
+## Lista dos indecidíveis
+
+As 31 entradas com `?` estão individualizadas nas tabelas, com seus respectivos motivos. A distribuição é:
+
+- **8 sem entrada inicial observada**, em A. O começo real do plantão está [nao verificado].
+- **2 sem turno reclamante**, ambos col277. Zero minuto confirmado pelo anexo.
+- **1 retorno matinal positivo**, col922 em 19/12. A pausa de uma hora favorece a véspera, enquanto a repetição da saída às 09:24 permite a hipótese de bloco matinal independente.
+- **1 par de um minuto**, col219 em 14/11. A sequência de saídas sucessivas torna ambígua a marca das 07:03.
+- **19 entradas de zero minuto**, em B. Faltam o fechamento, a identificação da marca suplementar ou a confirmação de continuidade do plantão.
+
+## Próximo passo
+
+A prioridade é resolver os oito retornos de pausa positivos do juiz, incluindo a propagação em col382 e col474. A remoção da herança em `app/ponto/motor_calculo_v2.py:2691` hoje deslocaria **1.760 minutos** desses casos para o dia civil indicado em `T`, contrariando a leitura das jornadas pela L-085.
+
+A investigação deve começar pela guarda de `app/ponto/turnos.py:1283-1286` e pelo reconhecimento de pausa em `app/ponto/turnos.py:1472-1499`. A confirmação dos predicados efetivamente acionados exige os marcos e papéis da ata ausentes do anexo. [nao verificado]
 
 ## 21/12 01:56 · sessao cdd547bc2c12 · - · - · origem=Ronald (tmux)
 
@@ -1658,109 +1847,4 @@ diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
 
 Construção concluída sobre a BASE indicada. Suite, REDs executados, morte dos mutantes e certificação final [nao verificado]. Commit reservado à sessão. [nao verificado]
 
-## 21/12 01:09 · sessao 905cbcb81e9d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: confere | proximo: abrir a classe data_local × JUIZO PARALELO, com 1 sitio | onde: app/ponto/services/fechamento.py:253
-
-## 1. Conferência do corte Ronald
-
-**Confere o item (2) do TRES-RESPOSTAS-2112-0105.**
-
-- A unidade é o sítio da dívida `DIVIDA_DIA_DA_BATIDA`, definido pela combinação de arquivo, função, expressão AST e ordinal. O registro contém 30 sítios J, distribuídos em 16 fora do motor e 14 no motor. (`app/ponto/tests/test_contract_no_batida_date.py:110-137,173-345,391-410`)
-- A célula **turno/marcos × um juiz por pergunta** declara essa dívida entre suas exceções e permanece vermelha enquanto houver J. O selo específico é `test_celula_vermelha_enquanto_houver_divida`. (`app/core/contratos_estruturais.py:225-231`, `app/ponto/tests/test_contract_no_batida_date.py:600-606`)
-- A catraca de 47 contabiliza 44 funções B1 e três sítios nomeados. Seu teto continua vigente, com registro obrigatório das identidades e ocorrências medidas no mesmo commit da cura. (`app/core/medida_turno_do_par.py:10-19,425-438`, `app/core/tests/test_medida_turno_do_par.py:131-132,518-550`)
-
-**Lei viva:** os cortes são compatíveis. O objetivo de zerar J continua de pé, com o formato por classe determinado pelo x_2, a unidade corrigida pelo x_1 e o motor suspenso até o rescaldo. Permanecem as proibições de juiz novo, afrouxamento da catraca e intervenção em exportada, escala ou vínculo sem autorização. (`app/docs/CORTES.md:786-792`, `x_1_aval_tres.txt:3-5`, `x_2_aval_por_classe.txt:2-6`)
-
-## 2. MAPA DAS CLASSES
-
-Adoto o nome terminal da chamada como parte da forma AST. Assim, `data_local` e `localdate` constituem classes distintas. Os 16 sítios têm papel J no registro existente. (`app/ponto/tests/test_contract_no_batida_date.py:15-19,49-65,136-137,173-345`)
-
-| Classe AST × papel | Sítios e funções | n |
-|---|---|---:|
-| `data_local(...)` × JUIZO PARALELO | `app/ponto/services/fechamento.py:253` — `apurar_por_fatia` | **1** |
-| `localdate(...)` × JUIZO PARALELO | `app/folha/export.py:518` — `dias_ferias_com_batida`<br>`app/ponto/propositor.py:364` — `dia_posicional_completo` **(D7, bateria v3, parado)**<br>`app/ponto/services/cartorio.py:1428` — `_julgar_colab_corpo` | 3 |
-| `.date()` direto × JUIZO PARALELO | `app/escala/utils.py:1969` — `montar_grade_prevista_periodo_por_turno`<br>`app/ponto/calculador/nucleo.py:141,241` — `minutos_do_oraculo`<br>`app/ponto/services/fechamento.py:1946` — `_so_a_data`, ramo naive | 4 |
-| `localtime(...).date()` × JUIZO PARALELO | `app/chamados/services/disputa_emissao.py:810,811` — `_orfao_resolvido_cross_meianoite`<br>`app/ponto/janelas.py:96` — `competencia_fechada`<br>`app/ponto/services/credito_parcial.py:77` — `dia_do_periodo`<br>`app/ponto/services/dia_pago.py:132` — `_dia_de`<br>`app/ponto/services/fechamento.py:1031,1077` — `recalcular_fechamento_mes`<br>`app/ponto/services/fechamento.py:1946` — `_so_a_data`, ramo aware | 8 |
-| EXIBICAO | Total no registro J (`app/ponto/tests/test_contract_no_batida_date.py:410`) | 0 |
-| ENTRADA DO PAR | Total no registro J (`app/ponto/tests/test_contract_no_batida_date.py:410`) | 0 |
-| **TOTAL FORA DO MOTOR** | | **16** |
-
-D7 identificado no RELATO como o coletor do propositor. Sua suspensão alcança a abertura integral da classe `localdate`, enquanto vigorar o corte atual. (`app/docs/RELATO.md:852`, `x_1_aval_tres.txt:3`, `x_2_aval_por_classe.txt:3`)
-
-### Leitores, escritas e dinheiro
-
-| Sítio | Leitores e escritas identificadas | Efeito |
-|---|---|---|
-| Disputa emissão | Emissores de regularização e criação de `DisputaSupervisao`. (`app/chamados/services/disputa_emissao.py:881-894,1192,1219,1275`) | Cobrança |
-| Escala utils | Grade, montagem da ata e cartório. (`app/escala/utils.py:2013-2049,2061-2067`) | Dinheiro indireto |
-| Folha export | Retenção do TXT e retrato da folha. (`app/folha/export.py:910-911,999-1009`, `app/folha/retrato_folha.py:1403-1404`) | Exportação |
-| Calculador núcleo | Alimentação, rubricas diárias e DIFF. (`app/ponto/calculador/alimentacao.py:518-524`, `app/ponto/management/commands/diff_calculador.py:448`) | Cálculo e diagnóstico |
-| Janelas | Registro, flip e materialização. (`app/ponto/registro_batida.py:208`, `app/ponto/services/flip_batida.py:43`, `app/chamados/services/materializacao.py:928`) | Guarda de escrita |
-| Propositor | Reconciliador e retratação de chamado. (`app/chamados/reconciliador.py:114,119,562-607`) | Cobrança |
-| Cartório | Supra-juiz e lavratura da célula. (`app/ponto/supra_juiz.py:345`, `app/ponto/services/cartorio.py:1629,1749`) | Cobrança |
-| Crédito parcial | Fechamento mensal. (`app/ponto/services/fechamento.py:1265-1268`) | Dinheiro direto |
-| DiaPago | Lavratura diária e alimentação do calculador. (`app/ponto/services/dia_pago.py:151,198,250,276`, `app/ponto/calculador/alimentacao.py:379-404`) | Dinheiro direto |
-| Fechamento | Composição da apuração, mensal, DiaPago e recálculo por evento. (`app/ponto/services/fechamento.py:423-440,1076-1084,1449-1466,2022,2207`) | Dinheiro direto |
-
-Censo completo de outros escritores concorrentes e impacto atual em produção [nao verificado].
-
-### MOTOR-14 — parados até o rescaldo
-
-| Função | Sítios em `app/ponto/motor_calculo_v2.py` | n |
-|---|---|---:|
-| `_periodos_pelo_marco` | 626, 734, 735 | 3 |
-| `_dia_do_turno_do_par` | 1054 | 1 |
-| `_previsto_do_dia` | 1399 | 1 |
-| `_intervalo_descontado_no_dia` | 1485 | 1 |
-| `_julgar_pontualidade` | 2306, 2346, 2371, 2451, 2453, 2463 | 6 |
-| `calcular_mes` | 2663, 2691 | 2 |
-| **Total** | `app/ponto/tests/test_contract_no_batida_date.py:299-310` | **14** |
-
-**SOMA: fora 16 + motor 14 = 30. Confere com a dívida J.** (`app/docs/BACKLOG.md:1930`, `app/ponto/tests/test_contract_no_batida_date.py:391-410`)
-
-## 3. Primeira fatia — brief do construtor
-
-**Classe escolhida:** `data_local(...) × JUIZO PARALELO`. É a menor classe completa do RESTO, com um único sítio J. (`app/ponto/tests/test_contract_no_batida_date.py:338-339`)
-
-### RED
-
-O caso de origem da obra é o col673 em 22/10, com o par indevido de três minutos registrado no BACKLOG. Sua cura anterior consta no corte de 18/12. (`app/docs/BACKLOG.md:1930`, `app/docs/CORTES.md:775`) Nova conferência em produção [nao verificado].
-
-Para esta classe, o RED discriminante proposto usa:
-
-- Vínculos sobrepostos A/B/A, com os dias D e D+2 atribuídos a A, e D+1 a B.
-- Plantão de A em D, das 23:50 às 07:50, com E/S às 00:02 e 07:50 de D+1.
-- O juiz atribui ambas as marcas a D. O filtro civil atual exclui as duas da fatia A, pois D+1 é dia interior atribuído a B. (`app/ponto/services/fechamento.py:280-333,352-358,394-396`, `app/ponto/tests/test_instrumentos_dia_do_turno.py:114-148`)
-
-**Teste a construir:** `test_RED_entrada_e_saida_na_madrugada_pertencem_a_fatia_da_vespera`, junto de `FatiaFiltraPeloDiaLocalTest`. Deve exigir ambas as PKs na fatia A e 468 minutos apropriados uma única vez a D. Vermelho previsto no código atual e verde após a cura. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:266-305`)
-
-Execução do RED e dos mutantes [nao verificado].
-
-A célula estrutural continua vermelha ao término desta fatia, pois restarão 29 sítios J. (`app/ponto/tests/test_contract_no_batida_date.py:600-606`)
-
-### Mutantes
-
-| Mutante | O que deve fazê-lo cair |
-|---|---|
-| Restaurar a seleção pelo dia civil | As duas marcas da madrugada desaparecem da fatia A. (`app/ponto/services/fechamento.py:394-396`) |
-| Usar o dia julgado também no recorte físico da carga | Controles de borda do pad e virada de vínculo. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:306-329`, `app/ponto/tests/test_ramo2_heranca_vao.py:424-437`) |
-| Apropriar o mesmo par nas duas fatias | Asserção de total único e mapa diário. (`app/ponto/services/fechamento.py:423-440`) |
-
-### DECISÕES
-
-1. Reutilizar a autoridade existente do dia por PK, compartilhando o julgamento da carga. Considerar os caminhos que recebem dados em memória e preservar a identidade das marcas. (`app/ponto/turnos.py:3027-3054,3105-3114,3380-3383`)
-2. Distinguir o dia atribuído à jornada da projeção civil necessária à geometria. Preservar pad, ordem cronológica e ata, com e sem `batidas_da_geometria` fornecidas. (`app/ponto/services/fechamento.py:253-264,384-417`)
-3. Baixar o sítio J de ordinal 1. Mantida uma única ocorrência `_data_local(b.timestamp)` para carga P, renumerar seu registro de 2 para 1. (`app/ponto/tests/test_contract_no_batida_date.py:120-127,338-339`)
-4. Registrar a contagem B1 efetivamente medida. A função `apurar_por_fatia` tem duas ocorrências registradas e pode continuar na catraca de 47 com uma ocorrência legítima. (`app/core/tests/test_medida_turno_do_par.py:236,294`)
-5. Preservar os controles de fuso e borda física, provar a ausência de dupla apropriação e medir o impacto em dinheiro antes do pouso. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:291-329`, `app/docs/LEIS.md:119`, `x_2_aval_por_classe.txt:6`)
-
-**ARQUIVOS:** `app/ponto/services/fechamento.py:253-417`, `app/ponto/tests/test_composicao_de_fatias_e_total.py:266-329`, `app/ponto/tests/test_contract_no_batida_date.py:338-339`, `app/core/tests/test_medida_turno_do_par.py:236,294`.
-
-**TETO:** uma volta de verificador. Juiz existente, motor vedado. (`x_1_aval_tres.txt:3-5`, `x_2_aval_por_classe.txt:3-6`)
-
-**EFEITO ESPERADO: J 30 → 29.** A catraca secundária pode permanecer em 47, com baixa da ocorrência B1 medida. (`app/ponto/tests/test_contract_no_batida_date.py:338-410`, `app/core/tests/test_medida_turno_do_par.py:236,294`)
-
-Disponibilidade atual dos arquivos compartilhados, execução dos testes, DIFF e hash efetivo da cópia [nao verificado]. Entrega em texto, respeitando o papel de leitura. [nao verificado]
-
-_6038 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6039 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
