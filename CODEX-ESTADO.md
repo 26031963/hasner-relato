@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 13:21** · publicado em **21/12/2026 13:22** (UTC-3)
+> Ultima resposta processada: **21/12/2026 13:34** · publicado em **21/12/2026 13:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 13:34 · sessao ea510a283667 · - · - · origem=Ronald (tmux)
+
+**(b) Verde para a cura de tela, mantendo a escrita existente.** [nao verificado]
+
+- O formulário de pergunta viva faz POST clássico com botão Enviar/Reenviar habilitado, sem trava de envio repetido. Os escapes da pergunta usam a mesma rota. `app/templates/chamados/partials/_card_atendimento.html:79-85,165-179`.
+- A declaração de hora sem pergunta viva possui outra rota e já desabilita seu botão durante o fetch. `app/templates/chamados/partials/_card_atendimento.html:215-239`; `app/templates/chamados/meu_atendimento.html:407-459`.
+- O escritor canônico é `responder_pergunta_disputa_core`, chamado pela entrada reexportada em `models.py`. `app/chamados/views.py:1314-1322`; `app/chamados/models.py:5598-5601`; `app/chamados/services/disputa_emissao.py:1636-1642,1791-1798`.
+- Repetição da resposta ainda viva atualiza o carimbo e registra outro ato. O teste de caracterização confirma dois registros de auditoria. Decidir se a repetição constitui outro evento permanece questão de lei aberta, conforme L-009. `app/chamados/services/disputa_emissao.py:1700-1703,1733-1741,1754-1761`; `app/chamados/tests/test_porta_resposta_pergunta.py:196-223`; `app/core/contratos_estruturais.py:566-570`.
+- A proposta é travar a submissão efetiva dos formulários dessa rota após as confirmações, restaurando botão, texto e estado de envio em `pageshow`. Há precedente local de sincronização no retorno por bfcache. Os callbacks que usam `f.submit()` precisam passar pela mesma trava local, pois esse caminho contorna o evento `submit`. `app/templates/chamados/meu_atendimento.html:254-271,390-406,477-497`; `app/templates/core/_dialogo.html:228-243`.
+- A correção depois da recarga é comportamento explícito do card e deve permanecer. `app/templates/chamados/partials/_card_atendimento.html:102-109,165-166`.
+
+Comportamento efetivo no Safari e computador após a cura `[nao verificado]`.
+
+## 21/12 13:33 · sessao 5a7a8d072142 · - · - · origem=Ronald (tmux)
+
+**(c) Verde — o item 3 cabe na navegação.** [nao verificado]
+
+- Ambos os dashboards apontam para `ponto:bater_ponto_v2`. As duas versões da rota compartilham a view, cuja guarda inicial redireciona ao onboarding sem `next`. (app/templates/core/dashboard_colaborador_v2.html:31, app/templates/core/dashboard_colaborador.html:39, app/ponto/urls.py:11-12, app/ponto/views.py:261-263)
+- A conclusão normal força `/`. Configurar depois conclui por POST e recarrega o onboarding, cujo redirect de cadastro completo aponta ao dashboard. (app/templates/core/onboarding.html:124,314-322, app/core/views.py:444-445)
+- A cura pode transportar a origem no GET, validar a volta no juiz existente `destino_volta` e fornecer o destino ao template. O reload de Configurar depois aproveita o redirect do onboarding completo. Origem ausente mantém o dashboard. O juiz único é exigido por app/docs/CORTES.md:740 e registrado em app/core/juizes.py:763-764.
+- O escritor do onboarding devolve JSON, permitindo corrigir somente as saídas de navegação. Os pontos de intervenção antecedem a triagem e o POST da batida. (app/core/views.py:466-485, app/ponto/views.py:261-291)
+- O teste T17 atual verifica apenas HTTP 302 na rota legada. Retorno após conclusão, Configurar depois e smoke [nao verificado]. (app/ponto/management/commands/testar_pwa.py:342-354)
+
+## 21/12 13:33 · sessao 808881ca8d9c · - · - · origem=Ronald (tmux)
+
+**Item (a) — verde para retirada dos ícones.** [nao verificado]
+
+- Ambos os ícones apontam para `chamados:regularizacao_painel`, rota `/chamados/regularizacao/colab/<id>/`. `app/templates/core/dashboard_colaborador_v2.html:66`, `app/templates/core/dashboard_colaborador.html:121`, `app/chamados/urls.py:51`, `app/config/urls.py:28`.
+- O V2 é o template padrão. `app/core/views.py:269`.
+- A tela exige `_is_gestor` e competência de supervisão, devolvendo `Http404` quando o gate falha. `app/chamados/views_regularizacao.py:19-30`, `app/chamados/views.py:27,38`, `app/chamados/utils.py:52`.
+- Os demais links encontrados pertencem ao fio da gestão e à edição dos lotes. `app/templates/chamados/fio_colaborador.html:19`, `app/chamados/views.py:693-700`, `app/templates/chamados/regularizacao_editar.html:74`. Outros links dessa rota no lado do colaborador [nao verificado].
+- A confirmação efetiva permanece no Meu Atendimento, que consulta lotes próprios aguardando confirmação e apresenta Confirmar/Recusar. `app/chamados/views.py:656-659`, `app/templates/chamados/meu_atendimento.html:7-29`, `app/chamados/views_regularizacao.py:192-225`.
+
+A retirada diretamente nos dois templates atende ao item (1). A ausência de qualquer outro link que devolva 404 na tela inicial inteira permanece [nao verificado].
 
 ## 21/12 13:21 · sessao 7991ba562f0c · O199-DEVOLVE-O-BOTAO-DA-FOLGA-2112-1312 · leitura · origem=Code
 
@@ -852,370 +887,4 @@ LEI-AKITA: origem=folha/porta_export.py::medir, testemunha=ResultadoMes.dia_da_j
 
 **Grupo bloqueado para certificação até a verificação da trava do mensal.** (`app/ponto/services/fechamento.py:1490`)
 
-## 21/12 11:51 · sessao 53413f3f5fd8 · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO em banco de teste e Chromium | onde: app/manage.py:11
-
-## Cura entregue na cópia
-
-- A volta preserva empresa, mês e ano em POST comum, HTMX e na lista de HE. (`app/folha/views.py:147-155`, `:278`)
-- As duas telas apresentam a ação conforme `estado_da_porta`. O polling atualiza o botão e descarta respostas atrasadas. (`app/folha/views.py:324-357`, `app/templates/folha/_estado_da_porta.html:11-39`)
-- O percurso de geração conserva o download, os avisos e a trilha do operador. (`app/folha/views.py:293-322`)
-
-## Censo das dez voltas
-
-| Situação | Destino | Onde |
-|---|---|---|
-| Sem permissão | Dashboard | `views.py:129` |
-| Método inválido | Exportar | `views.py:131` |
-| Entrada inválida | Exportar | `views.py:143` |
-| Conferência ou recusa | Tripla preservada | `views.py:172` |
-| Integração inválida | Tripla preservada | `views.py:179` |
-| Sem fechamento | Tripla preservada | `views.py:202` |
-| Todos retidos por HE | Lista com volta parametrizada | `views.py:278` |
-| Sem eventos | Tripla preservada | `views.py:279` |
-| Layout inválido | Tripla preservada | `views.py:283` |
-| TXT gerado | Attachment | `views.py:306` |
-
-As guardas de autenticação e empresa inexistente continuam nas linhas 125 e 146 de `app/folha/views.py`.
-
-## RED e mutantes
-
-Os ensaios de origem reproduzem empresa 4, competências 11 e 12/2026, calendário em 21/12, dois cliques humanos e execução do job entre eles. (`app/folha/tests/test_fechamento_para_folha.py:634-778`)
-
-| Mutante solicitado | Asserção que deve detectá-lo |
-|---|---|
-| Restaurar redirect sem parâmetros | Seletores na volta real. `test_fechamento_para_folha.py:734` |
-| Remover polling ou fixar rótulo | Pedido GET e transição para Gerar TXT. `test_fechamento_para_folha.py:748` |
-| Disparar POST automaticamente quando pronta | Ausência de POST antes do clique e zero exportações. `test_fechamento_para_folha.py:752-759` |
-| Suprimir proteção contra resposta atrasada | Aborto e conservação do novo recorte. `test_fechamento_para_folha.py:407` |
-
-Cobertura adicional das recusas, HE e cinco estados em `app/folha/tests/test_porta_sem_beco.py:99`, `:463`, `app/folha/tests/test_he_retem_so_o_colab.py:312` e `app/folha/tests/test_porta_estado_na_tela.py:33`.
-
-**Validação pendente.** A tentativa de executar a suíte parou na importação de `django.core`. A sintaxe Python e JavaScript foi conferida. RED, verde e mutantes no banco de teste e Chromium permanecem [nao verificado]. (`app/manage.py:11-15`)
-
-## RELATO — invalidação de TXT
-
-Reabrir período atua sobre a tranca, a fila e os fechamentos aprovados. O escritor da invalidação já existe e exige motivo, preservando conteúdo, hash e autoria. Falta a ação administrativa que o invoque e trate a vigência de um TXT invalidado sem substituta. (`app/ponto/services/fechamento.py:1791-1811`, `app/folha/models.py:143-171`, `app/folha/export.py:700-706`)
-
-Respondem L-092, L-113 e O99. (`app/docs/LEIS.md:127`, `:160-161`, `app/docs/BACKLOG.md:1435`)
-
-**Entrega:** diff disponível para o wrapper. Foi necessário adaptar também o mock de `app/folha/tests/test_raiox_dias_deriva.py:68`. O commit único fica a cargo do wrapper, conforme a proibição expressa de `git commit` no brief.
-
-## 21/12 11:51 · sessao 13570c2d405f · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: achado | proximo: resolver a reversao conjunta 11/12 antes do apply | onde: app/docs/BACKLOG.md:1654,1845
-
-## (a) Rito do mensal
-
-**A porta do recálculo existe. A reversão completa para 11/12 está pendente.** Os dois scripts de reversão fixam a competência 10/2026. `bin/snapshot_relavratura_10_2026.py:25,62`; `bin/restore_relavratura_10_2026.py:32-33`.
-
-| Ordem | Ato | Referência |
-|---|---|---|
-| 1 | Conferir exportação, tranca e guarda por empresa | `app/ponto/services/fechamento.py:1880-1932` |
-| 2 | Fotografar FM e DiaPago das duas competências e provar a reversão | `app/docs/BACKLOG.md:1654,1845` |
-| 3 | Executar o recálculo 11, depois 12 | `app/ponto/management/commands/recalcular_fechamento.py:77-132` |
-| 4 | Provar preservação por hash e publicar prova de frota | `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-24` |
-| 5 | Carimbar a conferência e colher PODE-EMITIR | `app/folha/porta_export.py:1367-1407` |
-
-### Snapshot e reversão
-
-Lacunas dos instrumentos existentes:
-
-- **Competência e caminho fixos.** Nenhum parâmetro de mês ou ano nos scripts. O snapshot geral também sobrescreve o JSON de destino. `bin/snapshot_relavratura_10_2026.py:25,62-64`; `bin/restore_relavratura_10_2026.py:31-34`.
-- **FM incompleto.** Faltam `motivos_espelho`, `causa_espelho`, `previsto_em` e `derivado_em`. O escritor atual grava os quatro. `app/docs/BACKLOG.md:1845`; `app/ponto/services/fechamento.py:1431-1434`.
-- **DiaPago incompleto.** A foto e a volta abrangem `motor`. Desde a comp 10 o recálculo também tenta lavrar `oraculo`. `bin/snapshot_relavratura_10_2026.py:34`; `bin/restore_relavratura_10_2026.py:85-86`; `app/ponto/services/fechamento.py:1495-1532`.
-- **Restore pode falhar em FM aprovado.** O script usa `save()`, sujeito à recusa do modelo. Seu DRY apenas monta os objetos diários. `bin/restore_relavratura_10_2026.py:66-81`; `app/ponto/models.py:498-508`.
-- O par `snapshot_o263_comp10.py` / `restore_o263_comp10.py` já resolve a FK por `attname` e protege a foto contra sobrescrita, mas tem competência e alvo fixos, além das lacunas de campos do FM e da versão oráculo. `bin/snapshot_o263_comp10.py:40-66,81-83`; `bin/restore_o263_comp10.py:23-27,50-56`.
-
-A reversão mensal tem a seguinte interface existente (`app/ponto/services/fechamento.py:1698-1756`):
-
-```python
-restaurar_fechamento(
-    cid, mes, 2026, campos_anteriores,
-    motivo="Reversao INTERVALO-PRE-ASSINALADO-CONTRATO",
-    retornar_motivo=True,
-)
-```
-
-Essa operação repõe campos de um FM existente, exige motivo, recusa competência na guarda e atualiza o carimbo de alteração. A recuperação do DiaPago e das linhas nascidas continua dependendo da reversão conjunta. `app/ponto/services/fechamento.py:1724-1756`.
-
-**PAREI no snapshot anterior.** Comando completo de snapshot/restore 11/12, parametrizado e com round-trip comprovado, [nao verificado].
-
-### Comandos do recálculo, condicionados à reversão pronta
-
-Conferência seca:
-
-```bash
-docker exec saas_core python manage.py tenant_command recalcular_fechamento --schema=juliani --mes 11 --ano 2026
-docker exec saas_core python manage.py tenant_command recalcular_fechamento --schema=juliani --mes 12 --ano 2026
-```
-
-Se todas as empresas passarem pela conferência de escopo do item (b):
-
-```bash
-docker exec saas_core python manage.py tenant_command recalcular_fechamento --schema=juliani --mes 11 --ano 2026 --apply
-docker exec saas_core python manage.py tenant_command recalcular_fechamento --schema=juliani --mes 12 --ano 2026 --apply
-```
-
-Sem `--empresa`, o escritor percorre a união dos universos das empresas. Havendo empresa protegida, usar `--empresa ID` somente nos alvos liberados. `--colabs` vazio seleciona a competência inteira. `app/ponto/management/commands/recalcular_fechamento.py:77-97,110-132`; `app/ponto/services/fechamento.py:550-566`.
-
-O JSON produzido pelo apply é posterior à escrita e cobre as rubricas do FM. A ausência desse arquivo pode ocorrer mesmo após o recálculo. `app/ponto/management/commands/recalcular_fechamento.py:57-70,117-150`.
-
-## (b) Guarda e hash
-
-**Divergência importante em relação à premissa da pergunta.** A guarda vigente protege as empresas com exportação vigente na competência cadastrada. A cópia contém somente `(9, 2026)` na `GUARDA_COMPETENCIA`. A L-113 permite recalcular competências exportadas sem essa guarda, inclusive trancadas ou pagas. `app/ponto/services/fechamento.py:39-53,700-710,855-857,1920-1932`.
-
-Portanto, para cumprir o corte solicitado, a seleção anterior ao apply precisa consultar:
-
-- `competencia_entregue(empresa_id, mes, ano)` — `app/folha/export.py:668-708`.
-- `competencia_trancada(empresa_id, mes, ano)` — `app/ponto/services/fechamento.py:1832-1838`.
-- `GUARDA_COMPETENCIA` — `app/ponto/services/fechamento.py:39-53`.
-
-A preservação automática de exportadas/trancadas 11/12 por uma flag específica do recálculo está [nao verificado]. Os estados atuais dessas competências também estão [nao verificado].
-
-**Hash antes/depois:**
-
-- FM por empresa/competência — `lavrar_dias_pagos.Command()._hash_dos_fechamentos(empresa, mes, ano)`. `app/ponto/management/commands/lavrar_dias_pagos.py:54-80`.
-- TXT — comparar o `hash_sha256` registrado com `hash_do_txt(conteudo)` e preservar o conjunto de registros. `app/folha/export.py:568-579`; `app/folha/models.py:75-86,143-163`.
-- DiaPago — conferir a integridade das linhas das versões motor e oráculo. O hash integral diário reutilizável por competência está [nao verificado]. `bin/snapshot_relavratura_10_2026.py:34-43,66`; `app/ponto/services/fechamento.py:1495-1532`.
-
-Valores dos hashes de PROD: [nao verificado].
-
-## (c) PODE-EMITIR por empresa
-
-Depois do recálculo e da prova de frota, a porta existente para renovar a conferência é:
-
-```bash
-docker exec saas_core python manage.py tenant_command selo_leitores_no_mesmo_numero --schema=juliani --mes 11 --ano 2026 --origem manual
-docker exec saas_core python manage.py tenant_command selo_leitores_no_mesmo_numero --schema=juliani --mes 12 --ano 2026 --origem manual
-```
-
-O comando mede e lavra o carimbo das empresas ativas. `--empresa ID` restringe a conferência. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:66-94,250-257`.
-
-`estado_da_porta` exige carimbo de hoje, da tentativa vigente concluída, com zero divergência. `app/folha/porta_export.py:1367-1407`.
-
-### Sonda de leitura
-
-Payload para o envelope existente, seguindo a mesma chamada de `classificar_export` usada pelo gerador. Inclui as verificações de fechamento, integração, linhas e layout da porta real. `app/folha/views.py:165-213,255-283`.
-
-```python
-from collections import Counter
-from colaboradores.models import Empresa
-from ponto.models import FechamentoMensal
-from ponto.services.fechamento import recalcular_fechamento_mes
-from folha.export import (
-    classificar_export, montar_linhas_export,
-    validar_layout_dominio, codigo_no_sistema_dominio,
-)
-from folha.porta_export import estado_da_porta, PRONTA
-
-for mes in (11, 12):
-    for emp in Empresa.objects.order_by("pk"):
-        try:
-            gravados = dict(FechamentoMensal.objects.filter(
-                colaborador__empresa=emp, mes=mes, ano=2026,
-                status__in=("aberto", "aprovado"),
-            ).values_list("colaborador_id", "turnos_abertos"))
-
-            fechs = list(recalcular_fechamento_mes(
-                mes, 2026, empresa_id=emp.pk,
-                somente_leitura=True, retornar_objeto=True,
-            ).values())
-
-            itens = classificar_export(
-                emp, mes, 2026, fechamentos=fechs,
-                abertos_gravados=gravados,
-            )
-            entra = sum(i["status"] == "entra" for i in itens)
-            fora = Counter(
-                i["motivo"] for i in itens if i["status"] == "fora"
-            )
-            e = estado_da_porta(emp, mes, 2026)
-            carimbo = e["carimbo"]
-            motivos = []
-
-            if e["codigo"] != PRONTA:
-                motivos.append(e["codigo"])
-            if not gravados:
-                motivos.append("sem_fechamento")
-
-            try:
-                codigo_no_sistema_dominio(emp)
-                linhas, _ = montar_linhas_export(
-                    emp, mes, 2026, itens=itens, fechamentos=fechs,
-                )
-                if not linhas:
-                    motivos.append("sem_eventos")
-                if validar_layout_dominio(linhas):
-                    motivos.append("layout_invalido")
-            except ValueError:
-                motivos.append("integracao_ou_montagem")
-
-            print(
-                f"PODE-EMITIR emp{emp.pk} {mes:02d}/2026 "
-                f"{'SIM' if not motivos else 'NAO'} "
-                f"porta={e['codigo']} "
-                f"carimbo={carimbo.data_ref if carimbo else '-'} "
-                f"universo={len(itens)} entra={entra} "
-                f"fica={sum(fora.values())} motivos_fica={dict(fora)} "
-                f"impedimentos={motivos}"
-            )
-        except Exception as exc:
-            print(f"PODE-EMITIR emp{emp.pk} {mes:02d}/2026 "
-                  f"[nao verificado] erro={type(exc).__name__}")
-```
-
-Execução pelo Code em PROD, com o payload salvo por ele:
-
-```bash
-bin/sonda_leitura.sh /caminho/sonda_pode_emitir.py
-```
-
-O envelope executa `tenant_command shell --schema=juliani` e aceita um único arquivo Python, sem `--sombra` para PROD. `bin/sonda_leitura.sh:56-71,235-240`.
-
-`he_sem_decisao` já integra os motivos retornados pelo juiz real. `app/folha/export.py:1110-1152`.
-
-**PODE-EMITIR 11 e 12 por empresa, contagens e motivos atuais:** [nao verificado]. Sonda acima conferida por leitura do código, execução [nao verificado].
-
-## 21/12 11:48 · sessao 6b16e8930f27 · O121 · leitura · origem=Code
-
-RESUMO: TXT vigente ainda retira portas do admin e impede relavras da célula | proximo: RED do caso de origem e migração dos leitores A | onde: app/ponto/services/veredito_celula.py:266, app/ponto/portas/celula.py:251
-
-## 1. Achados determinantes
-
-- O Resolver dia possui duas respostas. O ramo de horário recusa expressamente a competência entregue. O ramo de veredito do dia segue para seu próprio escritor. `app/ponto/views.py:3583`, `app/ponto/views.py:3615`, `app/ponto/services/veredito_celula.py:266`.
-- A guarda de regeneração da célula reúne TXT vigente e holerite publicado do próprio colaborador. `app/folha/export.py:709`, `app/ponto/management/commands/gerar_celulas.py:182`.
-- **O Plano de Folgas confirmado já possui uma abertura explícita da guarda nesta cópia.** Passa `apesar_da_lavra=motivo`, regenera a célula e recalcula o mensal. O caminho genérico de lançamento de folga ainda pode conservar a célula antiga. `app/escala/folgas.py:308`, `app/escala/folgas.py:359`, `app/escala/folgas.py:393`, `app/escala/folgas.py:414`, `app/escala/folgas.py:839`.
-- Há um cuidado decisivo para o construtor. `apesar_da_lavra` atualmente dispensa a guarda inteira, inclusive sua metade holerite. A autorização da O121 precisa respeitar as três proteções exigidas pelo aval. `app/ponto/portas/celula.py:248`, `app/ponto/portas/celula.py:710`, `app/ponto/portas/celula.py:1344`, `app/folha/export.py:733`.
-- A geração repetida do TXT já tem escritor próprio. Cada geração guarda conteúdo, hash e autor em um registro distinto. A vigência é determinada pelo registro mais recente. `app/folha/views.py:304`, `app/folha/models.py:127`, `app/folha/models.py:174`.
-- Os 959 dias, 239 colaboradores e 0 minuto são os números informados no aval. A lista individual dos 959 dias e a contagem de perdas após o primeiro TXT não vieram no anexo. [nao verificado]
-
-## 2. Predicados que já existem
-
-| Pergunta | Autoridade e comportamento |
-|---|---|
-| Existe TXT entregue? | `competencia_entregue`, TXT vigente e sem invalidação. `app/folha/export.py:668` |
-| O dia pertence a competência entregue? | `competencia_do_dia_entregue`, pela janela da empresa e K6. `app/chamados/services/vigia_fio.py:839` |
-| Competência fechada para a célula? | `competencia_fechada_para_celula`, K6 ou holerite publicado. `fontes=True` identifica a autoridade. `app/folha/export.py:709` |
-| **Período efetivamente trancado?** | `competencia_trancada`, existência de `PeriodoFechado` com `reaberto_em__isnull=True`. `periodo_trancado` devolve a própria linha. `app/ponto/services/fechamento.py:1823`, `app/ponto/services/fechamento.py:1832` |
-| Quem tranca e reabre? | `aprovar_fechamento` chama `trancar_periodo`. `reabrir_periodo` exige permissão e motivo, e grava a reabertura. `app/ponto/views.py:1393`, `app/ponto/views.py:1546`, `app/ponto/services/fechamento.py:1759`, `app/ponto/services/fechamento.py:1791` |
-| Holerite publicado da pessoa? | `Holerite` do próprio colaborador, na competência, com `lote__publicado_em__isnull=False`. `app/folha/export.py:733` |
-| GUARDA_COMPETENCIA? | `empresas_com_competencia_guardada` e `competencia_guardada_do_dia`. A linha da guarda e a exportação da empresa determinam sua incidência. `app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:1920`, `app/ponto/services/fechamento.py:1984` |
-
-Há ainda a guarda F6 do fechamento individual aprovado/exportado, consultada na escrita de batidas. A situação do mensal e a tranca viva do período são fatos diferentes no código. O RED precisa alcançar também essa guarda. `app/ponto/janelas.py:87`, `app/ponto/registro_batida.py:208`, `app/chamados/services/materializacao.py:928`.
-
-## 3. Censo dos leitores
-
-A classificação abaixo é por **uso efetivo**. Funções compartilhadas aparecem com suas chamadas administrativas, informativas ou automáticas individualizadas. Uma mudança global de K6 ou K9 alcançaria todos esses usos. `app/folha/export.py:668`, `app/folha/export.py:709`.
-
-### A. Porta administrativa que recusa ou deixa de relavrar
-
-| Ato e view | Leitor e recusa atual | Escritor existente para completar o ato |
-|---|---|---|
-| Resolver dia, validar hora, corrigir, devolver, encerrar silêncio, aprovar justificativa ou materializar saída. `app/ponto/views.py:3559`, `app/ponto/views.py:3596` | `resolver_horario`. “Competência do dia do turno entregue.” `app/ponto/services/veredito_celula.py:249`, `app/ponto/services/veredito_celula.py:266` | Escritores despachados pelo próprio serviço. Validação e materialização da pergunta, registro da batida e recálculo por evento. `app/ponto/services/veredito_celula.py:295`, `app/ponto/services/veredito_celula.py:318`, `app/chamados/services/validacao.py:850`, `app/chamados/services/validacao.py:874` |
-| Validar pergunta respondida pela Central e pelo fio. `app/chamados/views.py:534`, `app/chamados/views.py:569`, `app/chamados/services/acoes_disputa.py:27` | `entrega_que_barra_a_validacao` → `_k6_que_barra` → K6. “competencia ... entregue (K6); pergunta ... preservada para Pauta DP”. Veto inicial e reconfirmação após o ato. `app/chamados/services/validacao.py:214`, `app/chamados/services/validacao.py:811`, `app/chamados/services/validacao.py:876`, `app/chamados/services/materializacao.py:877` | `_materializar_uma`, decisão da pergunta, escritor de batida e `recalcular_por_evento`. `app/chamados/services/materializacao.py:2125`, `app/chamados/services/validacao.py:850`, `app/chamados/services/validacao.py:874` |
-| Oferta de Validar na Central e no Resolver. `app/chamados/services/fio.py:476`, `app/colaboradores/services/calendario.py:105` | `estado_aplicacao_pergunta` e `carga_da_tarefa` consultam a entrega. O verbo pode desaparecer, mesmo sem POST. `app/chamados/services/materializacao.py:987`, `app/chamados/services/tarefa_do_dia.py:620`, `app/chamados/services/tarefa_do_dia.py:663`, `app/colaboradores/services/calendario.py:120` | Mesma validação da linha anterior. Oferta e escrita precisam concordar. `app/chamados/services/validacao.py:214`, `app/chamados/services/validacao.py:811` |
-| Metades de intervalo, inclusive universo das 163, validadas individualmente. `app/chamados/services/acoes_disputa.py:27` | `k6_consulta_a_pergunta`, `_k6_que_barra`, materializador e testemunha da aplicação. `bloqueada_competencia_entregue`. `app/chamados/services/materializacao.py:785`, `app/chamados/services/materializacao.py:872`, `app/chamados/services/materializacao.py:877`, `app/chamados/services/materializacao.py:920`, `app/chamados/services/materializacao.py:2125` | Materialização da unidade da pergunta e recálculo do colaborador. O ramo de estoque/passivo é C. `app/chamados/services/validacao.py:874`, `app/chamados/services/passivo_validado.py:391` |
-| Feriado vira dia de trabalho, view `feriado_vira_trabalho_view`. `app/ponto/views.py:3666` | `editar_dia` → `_competencias_exportadas`. “1 dia(s) ... NAO foram editados: competencia LAVRADA por ...”. A view acrescenta “Nao foi possivel tornar ... dia de trabalho”. `app/ponto/portas/celula.py:711`, `app/ponto/portas/celula.py:725`, `app/ponto/views.py:3702` | `editar_dia`, `_o_chao_do_dia_mudou`, julgamento da célula e mensal. `app/ponto/portas/celula.py:663`, `app/ponto/portas/celula.py:480`, `app/ponto/portas/celula.py:543`, `app/ponto/portas/celula.py:568` |
-| Alteração individual de vínculo e escala, view `vincular_escala`. `app/colaboradores/views.py:428`, `app/colaboradores/views.py:478` | Alias `_regen` → `regenerar_celulas_vinculo` → `_competencias_exportadas`. “N dia(s) entre ... NAO foram regenerados: competencia LAVRADA por ...”. `app/colaboradores/services/vinculo.py:358`, `app/ponto/portas/celula.py:251`, `app/ponto/portas/celula.py:473` | Regeneração pelo vínculo, reconciliação e efeito mensal. `app/colaboradores/services/vinculo.py:364`, `app/colaboradores/services/vinculo.py:373`, `app/ponto/portas/celula.py:1400` |
-| Mesmo ato de vínculo pela régua e pelo chat. `app/escala/views.py:706`, `app/escala/regua_defesa.py:314`, `app/core/views_ia.py:1017`, `app/colaboradores/services/troca_pelo_chat.py:75` | A mesma guarda de regeneração e mensagem precedente. `app/colaboradores/services/vinculo.py:358`, `app/ponto/portas/celula.py:473` | O mesmo escritor do vínculo. `app/colaboradores/services/vinculo.py:199`, `app/colaboradores/services/vinculo.py:373` |
-| Aplicar calendário de folgas a um colaborador. `app/colaboradores/views.py:220`, `app/colaboradores/views.py:245` | `gerar_foto_folgas` → `relavrar_celulas_da_foto` → regeneração. A foto de folga pode ser gravada e a célula permanecer velha. A view informa dias materializados. `app/escala/folgas.py:231`, `app/escala/folgas.py:308`, `app/colaboradores/views.py:261` | Relavra da foto e efeito mensal da célula. `app/escala/folgas.py:308`, `app/ponto/portas/celula.py:467`, `app/ponto/portas/celula.py:568` |
-| Lançar/aceitar folga pelo ato individual de declaração ou validação da falta. `app/ponto/services/declarar_dia.py:191`, `app/chamados/services/validacao.py:596`, `app/core/intake.py:78` | `lancar_folga` → `relavrar_celulas_da_foto`. Aviso “celula de ... nao foi re-lavrada”. `app/escala/folgas.py:359`, `app/ponto/services/declarar_dia.py:198` | Relavra da foto e recálculo da pessoa. `app/escala/folgas.py:308`, `app/chamados/services/validacao.py:635` |
-| Revisão administrativa de par relâmpago, manter/ratificar/restaurar. `app/ponto/views.py:3520`, `app/ponto/views.py:3538` | `competencia_exportada`, verificações da competência original e do alcance da restauração. “Competência entregue. Encaminhe pela Pauta DP.” `app/ponto/services/par_relampago_na_lista.py:16`, `app/ponto/services/par_relampago_na_lista.py:198`, `app/ponto/services/par_relampago_na_lista.py:323`, `app/ponto/services/par_relampago_na_lista.py:339` | A restauração existente regrava o fato e chama `recalcular_na_revisao`, que também precisa deixar passar a pessoa do ato autorizado. Manter e ratificar possuem seus atos de trilha. `app/ponto/registro_batida.py:419`, `app/ponto/services/fechamento.py:2354`, `app/ponto/services/par_relampago_na_lista.py:462`, `app/ponto/services/par_relampago_na_lista.py:512` |
-| Julgamento pontual do dia pela cobrança humana. `app/chamados/views_cobrar.py:347`, `app/chamados/services/cobrar_dia.py:41` | Cartório consulta a entrega para conservar o sem-par. A cobrança recebe o resultado do julgamento. `app/ponto/services/cartorio.py:1423`, `app/ponto/services/cartorio.py:1502`, `app/ponto/services/cartorio.py:1674`, `app/chamados/services/cobrar_dia.py:51` | `julgar_celula` pelo toque humano existente, emissão e efeito mensal do dia. `app/ponto/services/cartorio.py:2061`, `app/ponto/services/cartorio.py:2420`, `app/ponto/portas/celula.py:1503` |
-
-**Porta existente para a relavra completa:** `regenerar_em_exportada` resolve o vínculo que cobre o dia, regenera as células, chama `recalcular_fechamento_mes` para um colaborador e `retratar_exportada` para manter a lavratura coerente. É a referência para reutilização neste corte, com a preservação das proteções pedidas. `app/ponto/portas/regen_exportada.py:186`, `app/ponto/portas/regen_exportada.py:279`, `app/ponto/portas/regen_exportada.py:286`, `app/ponto/portas/regen_exportada.py:295`.
-
-### B. Aviso, relatório, testemunha ou registro
-
-| Leitor | Uso preservado |
-|---|---|
-| `app/folha/views.py:385` | Registro entregue para informar geração anterior. |
-| `app/folha/export.py:767` | Comparação do TXT vigente com o gravado. |
-| `app/folha/export.py:1119` | Leitura do TXT anterior na classificação de retenção/HE. |
-| `app/folha/services/ranking_he.py:89` | Carimbo de competência entregue. |
-| `app/folha/porta_export.py:403`, `:405`, `:485`, `:491`, `:513`, `:522` | Alias `_exp_no_escopo`, comparação entre testemunhas do fechamento. |
-| `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:114` | Pauta do pago contra devido. |
-| `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:93` | Pauta de folga indefinida em competência entregue. |
-| `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:44` | Selo de concordância de leitores. |
-| `app/ponto/services/gestao_he.py:479` | Resumo de pendências. |
-| `app/ponto/services/esmeril_espelho.py:50` | Janela informativa da lista de competências abertas. |
-| `app/escala/services/cadastro_realidade.py:633`, `:666` | Universo e avisos de cadastro. |
-| `app/escala/services/previsto_cego.py:143` | Universo de dias sem vínculo. |
-| `app/escala/folgas.py:747`, `:834` | Foto do TXT, proteção e Pauta DP da correção. |
-| `app/ponto/services/autorizacao_he_periodo.py:118`, `:288`, `:299` | Aviso e pauta do ato de autorização de HE em exportada. |
-| `app/ponto/services/fechamento.py:1745` | Restauração registra movimento do gravado exportado. |
-| `app/ponto/services/fechamento.py:1899`, `:1917` | Marcos e rótulo de competência. |
-| `app/ponto/services/fechamento.py:67` | Contador da guarda. |
-| `app/ponto/services/fechamento.py:757`, `:1186` | Recálculo L-113 e aviso DP do gravado exportado. |
-| `app/ponto/management/commands/lavrar_status_competencia.py:43` | Entrega como informação para status. |
-| `app/chamados/services/vigia_fio.py:833` | Classificação do dono da competência. |
-| `app/chamados/services/foto_e4b.py:249`, `:256` | Foto de alcance da entrega. |
-| `app/chamados/services/materializacao.py:351`, `:364` | Contador BUG-PAR. |
-| `app/chamados/services/fabrica_da_celula.py:233`, `:245` | Leitura e medição de limbo em competência entregue. |
-| `app/chamados/management/commands/medir_passivo_slot_celula.py:130`, `:170` | Medição do passivo com TXT e guarda. |
-| `app/ponto/management/commands/gerar_celulas.py:213`, `:228` | `fonte_da_lavra` e `autoridade_da_lavra`, origem da recusa. |
-| `app/escala/services/vigencia_impossivel.py:42` | Diagnóstico de vigência, distinguindo dias lavrados. |
-| `app/ponto/management/commands/tripwire_celulas.py:321`, `:349` | Contagem de células exportadas. |
-| `app/chamados/management/commands/auditar_invariantes_chamados.py:149`, `:376`, `:400`, `:426`, `:923`, `:939`, `:1483`, `:1579` | Auditoria, inclusive aliases `_ce`, `_ce8b` e `_ce_a4`. |
-| `app/ponto/management/commands/aplicar_col900.py:64` | Foto para reversão. |
-| `app/folha/management/commands/pre_fechamento.py:74` | Marcos da competência no pré-fechamento. |
-| `app/ponto/management/commands/diff_calculador.py:100` | Universo protegido para o DIFF. |
-
-A aprovação individual possui um ramo especial para competência entregue, que grava o carimbo de aprovação. É um leitor de entrega que já permite o ato. `app/ponto/services/fechamento.py:1633`, `app/ponto/services/fechamento.py:1639`, `app/ponto/views.py:1541`.
-
-Registros e contratos encontrados na lista inicial do aval:
-
-- `app/core/juizes.py:352`, `app/core/juizes.py:362` — autoridades K6 e K9.
-- `app/core/contratos_estruturais.py:364`, `app/core/contratos_estruturais.py:378` — contrato de composição e delegação.
-- `app/docs/CORTES.json:791` — registro do nascimento da guarda.
-
-### C. Cron, processamento automático e lote
-
-| Leitor | Alcance que fica |
-|---|---|
-| `app/chamados/models.py:416` | Perguntas vivas que seguram o encerramento automático. |
-| `app/chamados/services/fio.py:1143` | Costura de pergunta e fio terminal. |
-| `app/chamados/services/fio.py:1740`, `:1488`, `:1818`, `:1907` | `veto_de_competencia` e usos na cerca, rechaveamento e deduplicação. |
-| `app/chamados/management/commands/backfill_decisoes_pergunta.py:286`, `:505`, `:532` | Backfill de decisões e composição do grupo. |
-| `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:326` | Migração da data do turno sob veto. |
-| `app/chamados/reconciliador.py:943`, `:954`, `:1153`, `:2059` | Alcance e reconciliação automática O261C. |
-| `app/chamados/services/rejuncao.py:149`, `app/chamados/services/fio.py:1333` | Consumidores indiretos do alcance do reconciliador. |
-| `app/chamados/services/disputa_emissao.py:2150` | Reabertura automática de credor. |
-| `app/chamados/services/disputa_emissao.py:1231` | Emissão de pergunta sem-par em competência entregue, para chamadas automáticas. |
-| `app/chamados/services/acoes_disputa.py:252` | Emissão para conjunto de órfãos do colaborador. |
-| `app/chamados/services/fabrica_da_celula.py:233` | Roteamento automático do limbo. |
-| `app/chamados/services/passivo_validado.py:144`, `:391`, `:443`, `:549` | Roteamento, releitura sob trava e materialização do passivo. |
-| `app/chamados/services/validacao.py:372`, `:438`, `app/chamados/services/bug_par_103.py:59`, `:76`, `:122` | Estoque BUG-PAR e guarda de materialização. |
-| `app/chamados/views_cobrar.py:279`, `:405`, `app/chamados/management/commands/validar_classe_a.py:132` | Validação em lote. |
-| `app/chamados/services/tarefa_do_dia.py:662` | Borda especial da carga do apply E4B, `pela_guarda`. |
-| `app/chamados/management/commands/backfill_fio_morto_e4b.py:273`, `:440`, `:507` | Diagnóstico e recorte do backfill. |
-| `app/chamados/services/foto_e4b.py:78`, `app/ponto/services/fechamento.py:2300` | Efeito mensal na cerca do lote. |
-| `app/chamados/services/cobranca_folha.py:68`, `app/chamados/views_cobrar.py:88`, `:95` | Alias `_muda_a_folha`, filtro de envio de cobrança em massa. |
-| `app/ponto/services/ponta_pequena.py:58`, `app/ponto/portas/he.py:397` | Recusa automática de HE. |
-| `app/ponto/services/he_pendente_lavrado.py:344` | `competencias_a_lavrar`, recorte cron da competência anterior. |
-| `app/ponto/management/commands/lavrar_he_pendente.py:36`, `app/ponto/management/commands/recusar_ponta_pequena.py:58` | Consumidores do recorte anterior. |
-| `app/ponto/services/cartorio.py:1314`, `:1487`, `:1634` | K9 na lavra automática fora do vínculo. |
-| `app/ponto/services/cartorio.py:1423`, `:1502`, `:1674` | K6 no julgamento automático do sem-par. |
-| `app/ponto/services/par_relampago_na_lista.py:247`, `app/ponto/management/commands/lavrar_estoque_par_relampago.py:62` | Classificação e lavratura automática do estoque. |
-| `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:114` | Recusa da rederivação em entregue. |
-| `app/ponto/management/commands/marcar_abandono_provisorio.py:99` | Recusa do comando em entregue. |
-| `app/ponto/management/commands/gerar_celulas.py:182`, `:323` | `_competencias_exportadas` para regeneração automática. |
-| `app/colaboradores/management/commands/corrigir_escala_retroativa.py:82`, `:231` | Dry e apply da correção retroativa. |
-| `app/ponto/portas/celula.py:1046`, `:1050` | Barreira da permuta de quatro células. |
-| `app/ponto/portas/celula.py:1345`, `app/ponto/management/commands/aplicar_col900.py:188` | Reversão sem autorização explícita de lavra. |
-| `app/ponto/services/cadastro_futuro.py:65`, `:95` | Regeneração de cadastro futuro. |
-| `app/escala/views.py:611`, `:644`, `app/escala/services/cadastro_tipo.py:325`, `:354`, `app/escala/views_wizard.py:108` | Aplicações de calendário e template à frota. |
-| `app/escala/signals.py:73`, `:81`, `:125`, `:132`, `app/core/signals.py:35`, `:43` | Regenerações disparadas por sinais. |
-| `app/escala/folgas.py:231`, `:440`, `:461`, `:572`, `app/escala/management/commands/lavrar_foto_folgas.py:170` | Foto, lançamento e migração automáticos das folgas. |
-| `app/escala/services/escala_auto_executor.py:107`, `:147`, `app/escala/management/commands/ajustar_escalas_auto.py:32` | Ajuste automático de escala. |
-| `app/colaboradores/services/vinculo.py:943`, `:992`, `app/colaboradores/services/feriado_do_posto.py:371` | Regenera frota por alteração de feriado ou município do posto. |
-| `app/ponto/management/commands/censo_fase_12x36.py:428` | Chamador em lote do executor de vínculo, inclusive com autor. |
-| `app/ponto/management/commands/lavrar_dias_pagos.py:106` | Roteamento conforme exportação. |
-| `app/ponto/services/fechamento.py:774`, `:1112`, `:1129`, `:2017`, `:2061`, `app/ponto/services/dia_pago.py:536` | Proteção do gravado, invalidação das projeções e lavratura sob GUARDA_COMPETENCIA. |
-| `app/ponto/portas/regen_exportada.py:156` | Restaur
-
-[truncado em 20000 de 40537 caracteres]
-
-_6196 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6199 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
