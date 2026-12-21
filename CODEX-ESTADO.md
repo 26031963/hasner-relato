@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 19:09** · publicado em **21/12/2026 19:10** (UTC-3)
+> Ultima resposta processada: **21/12/2026 19:22** · publicado em **21/12/2026 19:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 19:22 · sessao 30565b10251d · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: diverge 2 | proximo: corrigir a redacao e seguir tr6; colher volta_rev4b | onde: app/ponto/motor_calculo_v2.py:1318, app/docs/RELATO.md:3596 e :11195
+
+**5 itens conferem, 2 divergem por precisao tecnica ou referencia. Nenhuma divergencia de lei.**
+
+- **a. CONFERE.** A L-093 estabelece o teto aritmetico da pontualidade. A L-TETO-USA-O-TRABALHADO-REAL mora em `app/docs/PROMPTS.md:14` e determina o uso do trabalhado anterior à janela de HE. O motor implementa isso somando `minutos_trabalhados` e `minutos_fora_janela`. (`app/docs/LEIS.md:113`, `app/ponto/motor_calculo_v2.py:1325-1336`).
+
+- **b. DIVERGE — precisao tecnica.** `_jornada_do_dia` consulta `_previsto_do_dia`, portanto a autoridade de origem e comum. Entretanto, `_jornada_do_dia` tem fallback para o template e `_limite_com_suprimido` recompõe o intervalo indenizado. O juiz atual expressamente ignora `intervalo_duracao_min`. O teto deve consumir o **previsto liquido da tr5 antes da recomposicao do suprimido**, reutilizando a informacao da pausa por duracao e preservando `None`, zero e o rateio da L-093. (`app/ponto/motor_calculo_v2.py:1318-1344,1445-1449,2051-2056`, `app/escala/utils.py:2395-2399`). A implementacao exata da tr5b fica [nao verificado].
+
+- **c. CONFERE.** Comp 11: 4 colabs, 11 dias, 180,74 min. Comp 12: 3 colabs, 10 dias, 143,14 min. Os arredondamentos para 181 e 143 conferem. (`app/docs/RELATO.md:11193`). Logs originais [nao verificado].
+
+- **d. CONFERE.** Classe B da comp 11: 32 colabs, 65 dias, deficit real na pausa fixa, excesso residual de 0,07 min. (`app/docs/RELATO.md:11193`).
+
+- **e. CONFERE.** INTERVALO-DUAS-LACUNAS determina recompor a parte fechada e descontar a pausa por duracao primeiro da base e do trecho diurno. ENTRADA-IGUAL-SAIDA-V2 preserva a pontualidade pela lei do trabalhado real. (`app/docs/CORTES.md:820,766`).
+
+- **f. DIVERGE — referencia.** O precedente correto e `app/docs/RELATO.md:3596`, com a volta_j3b verde em `:3667`. A porta `--limpa-montagens` existe e protege a arvore viva. (`bin/suite.sh:43-102`). O RELATO ja registra a limpeza com rc 0 e o relance volta_rev4b → verif_rev4b sobre `cba5e88bc`. (`app/docs/RELATO.md:11194-11195`). Estado atual da volta [nao verificado].
+
+- **g. CONFERE.** O aval explicito da tr6 atende à zona inviolavel do motor e permanece no escopo da cura. A L-117 permite corte literal do Ronald. INTERVALO e REV1 pertencem ao tempo 1 do TXT-ECONOMIA-PRODUTO-V2, e a REV1 tem pouso proprio pela L-105. (`CLAUDE.md:119,189-198`, `app/docs/LEIS.md:140,133`, `app/docs/PROMPTS.md:3700,4190,4192-4193`).
+
+**Ajuste adicional de referencia:** em x_1, o PAREI da INTERVALO esta em `app/docs/RELATO.md:2`, e nao na linha 1.
+
+**Encaminhamento:** seguir tr6 pelo mesmo aval, conservando o rito de DIFF e opus final. Para x_2, o relance ja consta em `app/docs/RELATO.md:11195`.
+
+Hash Git e logs brutos [nao verificado]. Nenhum arquivo alterado.
 
 ## 21/12 19:09 · sessao 8ed930ee80a1 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -2540,43 +2566,4 @@ O envelope permite executar código da candidata em PROD mediante `SONDA_ARVORE`
 
 **Saldo:** situação das exportações 11/12, colaboradores elegíveis e dias por estrato [nao verificado]. A contagem definitiva depende do corpo real da função da tr4.
 
-## 21/12 16:48 · sessao d4fd175edb8e · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO e encaminhar ao opus final | onde: app/folha/views.py:147
-
-## Recorte p8r entregue
-
-| Arquivo | Destino |
-|---|---|
-| `app/folha/views.py:147` | Mantidas as recusas parametrizadas e a recusa integral por HE. GET de estado e prévia restaurados a `02ba3306c` a partir da linha 320. |
-| `app/core/respostas.py:123` | Mantido integralmente como na candidata. |
-| `app/templates/folha/_estado_da_porta.html:1` | Restaurado à base da obra. |
-| `app/templates/folha/exportar.html:62` | Restaurado à base da obra. |
-| `app/templates/folha/index.html:130` | Restaurado à base da obra. |
-| `app/folha/tests/test_porta_sem_beco.py:99` | Mantido integralmente como na candidata. |
-| `app/folha/tests/test_he_retem_so_o_colab.py:312` | Mantido integralmente como na candidata. |
-| `app/folha/tests/test_porta_estado_na_tela.py:33` | Restaurado à base da obra. |
-| `app/folha/tests/test_raiox_dias_deriva.py:68` | Restaurado à base da obra. |
-| `app/folha/tests/test_fechamento_para_folha.py:544` | Hunk misto. Preservados os testes do caso de origem, a seleção na volta e o segundo clique humano mediante a prévia restaurada. Retirados os testes do polling novo e da sincronização dos botões. |
-
-Os dois chamadores de produção de `bloco_do_estado` foram recuperados (`app/folha/views.py:335` e `:396`). A rota original foi preservada (`app/folha/urls.py:25`).
-
-## RED-CERTO
-
-| Teste preservado | RED esperado em `02ba3306c` e mutante |
-|---|---|
-| `test_recusas_da_porta_voltam_com_o_recorte_em_post_comum_e_htmx` | Restaurar a volta sem parâmetros ou suprimir `redirect_htmx=True`. Falham as verificações de destino e feedback (`app/folha/tests/test_porta_sem_beco.py:119`). |
-| `test_demais_recusas_depois_da_porta_verde_preservam_a_tripla` | Restaurar individualmente as voltas antigas das quatro recusas. Falham as verificações da tripla (`app/folha/tests/test_porta_sem_beco.py:471`). |
-| `test_todos_retidos_mostram_o_que_decidir_sem_gerar_registro` | Restaurar o `HttpResponse` direto da base. Falha a exigência de trilha. Remover a mensagem explícita ou os parâmetros do link também contraria as respectivas asserções (`app/folha/tests/test_he_retem_so_o_colab.py:320`). |
-| `test_origem_novembro_pela_folha` e `test_origem_dezembro_pela_exportacao` | Restaurar a recusa da conferência com destino sem parâmetros. Falha a seleção após seguir o redirecionamento real (`app/folha/tests/test_fechamento_para_folha.py:613`). |
-
-**Verificação estrutural concluída.** A comparação por conteúdo confirmou as restaurações, a preservação integral dos 13 testes originais de `FechamentoParaFolhaTest` e a sintaxe dos arquivos Python (`app/folha/tests/test_fechamento_para_folha.py:99`). RED executado, mutantes mortos e suite verde [nao verificado].
-
-## Saldos
-
-- PORTA — sincronização dos botões e atualização integral pelo polling, retiradas conforme `x_1_laco_p7.md`, seção 3.
-- DIA (b) — corrida interna da autoridade (`app/folha/porta_export.py:1388`). Reprodução concorrente [nao verificado].
-
-Diff entregue na cópia, pendente de certificação pelo Code e opus final.
-
-_6242 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6243 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
