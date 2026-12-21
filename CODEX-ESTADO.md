@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 17:17** · publicado em **21/12/2026 17:18** (UTC-3)
+> Ultima resposta processada: **21/12/2026 17:54** · publicado em **21/12/2026 17:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 17:54 · sessao 1856b6bfec83 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar controle, RED e mutantes | onde: app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:289
+
+- Noturno de 360 minutos restrito ao 12x36. Todas as demais assertivas preservadas nos dois motores (293–306).
+- As outras assertivas de noturno já pertencem exclusivamente ao 12x36 (309–313 e 336–341). Nenhuma correção adicional necessária.
+- Mutante de escopo — retirar a guarda `if not comercial` (300), restaurando a condição da falha relatada em x_1.
+
+Sintaxe e `git diff --check` aprovados. Diff restrito ao arquivo autorizado. Suíte e mutantes [nao verificado]. [nao verificado]
 
 ## 21/12 17:17 · sessao ce28094f66aa · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1155,21 +1165,4 @@ Os diffs fornecidos restringem a alteração ao motor, calculador e testes. O le
 
 DIFF das competências 11/12, colaboradores afetados, valores monetários e exclusão efetiva das exportadas em produção [nao verificado].
 
-## 21/12 15:54 · sessao 5ae6a0962fb8 · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, controle e mutantes | onde: app/folha/views.py:379
-
-**B1 — cura entregue.** O GET lê o estado da porta antes da classificação, conservando o polling durante a conferência. (`app/folha/views.py:379-380`)
-
-**Fila 1 — cura entregue.** Os listeners existentes preservam a abertura dos detalhes pela chave do motivo, inclusive quando os grupos mudam de ordem. (`app/templates/folha/_estado_da_porta.html:18-35`)
-
-**RED-CERTO**
-
-- B1: conclusão intercalada nos dois sentidos da elegibilidade. Mutante: mover a leitura do estado para depois da classificação. (`app/folha/tests/test_fechamento_para_folha.py:560-681`)
-- Fila 1: abertura, reordenação e fechamento dos detalhes nas duas telas. Mutante: remover a restauração de `open`. (`app/folha/tests/test_fechamento_para_folha.py:682-718`)
-
-Sintaxe Python verificada. Ruff indisponível. RED, controle, mutantes e execução no navegador [nao verificado].
-
-LEI-AKITA: origem=app/folha/views.py:379, testemunha=app/folha/porta_export.py:1367, RED=app/folha/tests/test_fechamento_para_folha.py:615, quem-mais-le=app/templates/folha/exportar.html:62 e app/templates/folha/index.html:135, juizes novos=0, padrao=reconciliacao level-triggered (app/docs/GLOSSARIO.md:13).
-
-_6233 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6234 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
