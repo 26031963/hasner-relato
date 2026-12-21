@@ -1,7 +1,109 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 10:18** · publicado em **21/12/2026 10:19** (UTC-3)
+> Ultima resposta processada: **21/12/2026 10:21** · publicado em **21/12/2026 10:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 10:21 · sessao 19bd39aef98e · - · - · origem=Ronald (tmux)
+
+- Cadastro `app/escala/models.py:107`; leitor de duração e horário `app/ponto/juiz_batida.py:136-188`; juiz retorna janela realmente batida, fonte, duração cadastrada e flag em `:374-438`.
+- Motor ignora expressamente a flag em `app/ponto/motor_calculo_v2.py:925-930`. A indenização nasce em `:3068-3094`, `:3530-3551` e, para os gaps de turno partido, `:3253-3297`.
+- Sítio proposto para decisão única em `MotorBase`, junto de `_intra_minima` (`:2058-2084`), consumido pelos cálculos de período antes de gravar duração, base HE e indenização. Usar pausa declarada pelo dia efetivo (`app/escala/models.py:1313-1355`) e distinguir pausa realmente batida antes do recorte. Preservar a invariante de `motor_calculo_v2.py:2018-2056` e a tolerância vigente da pausa curta.
+- O mensal recebe a soma de intra (`app/ponto/motor_calculo_v2.py:384-391`, `app/ponto/services/fechamento.py:1271`), incluindo FT. TXT consome os campos mensais (`app/folha/export.py:437-462`) e mapeia empresa/global (`:1154-1161`).
+- Oráculo e releitura precisam ser conferidos pelos mesmos insumos (`app/ponto/calculador/periodo.py:747-771`, `app/ponto/calculador/alimentacao.py:600-622`), evitando duplicação da decisão. O oráculo é gravado separadamente (`app/ponto/services/fechamento.py:1493-1530`).
+- Quantidades, identidades das pessoas e distribuição dos motivos residuais [nao verificado].
+
+Uma janela exploratória de 151 linhas excedeu a dieta. Reportado ao agente principal. Nenhum arquivo criado ou alterado.
+
+## 21/12 10:21 · sessao e079dfec3520 · - · - · origem=Ronald (tmux)
+
+**Origem localizada.** Nesta cópia, o problema nasce da alimentação do juiz com batidas do banco durante a simulação.
+
+- O POST `ponto:veredito_celula` entra em `veredito_celula_view`, que chama o serviço `veredito_celula`. O serviço julga sucessivamente as batidas reais, os flips ensaiados e os preenchimentos em memória. [app/ponto/urls.py:58](app/ponto/urls.py:58), [app/ponto/views.py:3613](app/ponto/views.py:3613), [app/ponto/services/veredito_celula.py:454](app/ponto/services/veredito_celula.py:454).
+- O juiz único `simular_dia.grade_dia` chama `grade_espelho_janela`. `dia_perfeito` exige trabalho, ausência de órfãs, marcos preenchidos e tipos coerentes. [app/ponto/services/simular_dia.py:5](app/ponto/services/simular_dia.py:5).
+- A grade recebe os candidatos em `locs`, porém sua função `_parear` chama `turnos_do_colab`, que busca novamente as batidas apuráveis gravadas. O equivalente funcional ao turno do banco é esse pareamento refeito sobre os dados persistidos. `TurnoMaterializado` é uma saída dele. [app/escala/utils.py:1458](app/escala/utils.py:1458), [app/escala/utils.py:1585](app/escala/utils.py:1585), [app/ponto/turnos.py:1876](app/ponto/turnos.py:1876), [app/ponto/turnos.py:3158](app/ponto/turnos.py:3158), [app/ponto/nucleo.py:40](app/ponto/nucleo.py:40).
+- O turno fechado alimenta `_match_marcos` com os papéis das marcas persistidas. As novas batidas ficam sem consumo e entram na lista de órfãs, fazendo `dia_perfeito` recusar o ensaio. [app/escala/utils.py:1740](app/escala/utils.py:1740), [app/escala/utils.py:1853](app/escala/utils.py:1853), [app/escala/utils.py:450](app/escala/utils.py:450), [app/escala/utils.py:657](app/escala/utils.py:657), [app/escala/utils.py:1967](app/escala/utils.py:1967), [app/ponto/services/simular_dia.py:12](app/ponto/services/simular_dia.py:12).
+
+**Decisão para o construtor.** Alimentar o pareador existente com a versão ensaiada das marcas, conservando o histórico necessário. O carregador possui entrada para marcas reapresentadas em memória (`batidas_exibicao`). Ambas as chamadas de `_parear` precisam receber a mesma alimentação, inclusive a segunda, que usa a ata recém-montada. Os stand-ins devem preservar identidade, colaborador, tipo, timestamp e condição de apuração. [app/ponto/turnos.py:3117](app/ponto/turnos.py:3117), [app/ponto/turnos.py:3140](app/ponto/turnos.py:3140), [app/ponto/turnos.py:2992](app/ponto/turnos.py:2992), [app/escala/utils.py:1605](app/escala/utils.py:1605), [app/escala/utils.py:2053](app/escala/utils.py:2053).
+
+**Pausa parcialmente batida.** A fonte dos marcos já é DNA da célula, com vínculo vigente como fallback. A duração já é calculada pela diferença dos marcos absolutos. Hoje o código tenta primeiro o template e procura qualquer vizinho próximo do marco. Deve usar o ocupante real do marco da pausa e seu timestamp, somando ou subtraindo a duração cadastrada. Com ambas as pontas ausentes, usa-se o cadastro. A grade dispõe das ocorrências concretas do casamento. [app/ponto/services/veredito_celula.py:23](app/ponto/services/veredito_celula.py:23), [app/ponto/services/veredito_celula.py:413](app/ponto/services/veredito_celula.py:413), [app/ponto/services/veredito_celula.py:443](app/ponto/services/veredito_celula.py:443), [app/ponto/services/veredito_celula.py:460](app/ponto/services/veredito_celula.py:460), [app/escala/utils.py:608](app/escala/utils.py:608).
+
+**Mutantes a derrubar**
+
+- Reconsultar as batidas persistidas durante o parecer prévio ou final.
+- Aceitar o ensaio com órfãs.
+- Usar o template quando há uma ponta real.
+- Escolher uma borda externa como vizinho da pausa.
+- Perder identidade ou tipo das batidas em memória.
+
+Todos correspondem aos sítios identificados acima. A execução dos REDs e sua efetividade permanecem [nao verificado].
+
+## 21/12 10:21 · sessao d5c2138f3bf8 · RESOLVER-F1 · verificador · origem=Code
+
+RESUMO: verde | proximo: corrigir redacao, abrir A e medir B(1); B(2) espera NOTURNO | onde: app/docs/BACKLOG.md:2573
+
+**Aval conferido, com quatro correções de redação.**
+
+### A — RESOLVER-F1
+
+- Reabertura 2/2 correta, com 1/2 pousada em 05/12 (`880cabf6b`). A prioridade cabe na exceção de bug grave da ESPINHA. `app/docs/BACKLOG.md:2573`
+- Confirmada a origem do defeito. A grade recebe as batidas ensaiadas, mas o pareamento consulta novamente o histórico gravado. Corrigir a expressão “turno gravado no banco” para “turno julgado a partir das batidas gravadas”. `app/escala/utils.py:1591`, `app/ponto/turnos.py:3158`
+- A tentativa pelo horário cadastrado precede a tentativa pela duração a partir da batida real. O RED de 13/12 deve exigir 14:01. `app/ponto/services/veredito_celula.py:443-460`
+- O automático consome o mesmo ensaio. Manter a medição antes/depois exigida pelo aval. `app/ponto/services/flip_auto.py:310-312`
+- Medida separada de col63. A L-032 responde quando a pausa está dentro do envelope. A porta existente é `celula/veredito/`. Sua capacidade de resolver especificamente esse dia permanece [nao verificado]. `app/docs/LEIS.md:82`, `app/ponto/urls.py:58`
+
+### B — INTERVALO-PRE-ASSINALADO-CONTRATO
+
+- O49 confirma os REDs te#187 e te#177. Escala não marcada, sem pausa batida, exige desconto do cadastrado, zero indenização e zero HE decorrente da pausa. Preservar a pergunta pela batida faltante. `app/docs/BACKLOG.md:1513`, `app/docs/LEIS.md:79-82`
+- **Corrigir a referência 2204 para 2207 e L-031 complemento.** A expressão “como hoje” precisa distinguir a preservação do comportamento nesta fatia da regra vigente. A lei prevê indenização do suprimido independentemente da marca, sem tolerância. A main ainda aplica tolerância de dez minutos. `app/docs/PROMPTS.md:3703-3704`, `app/docs/LEIS.md:80`, `app/ponto/motor_calculo_v2.py:3084-3085`
+- A revogação da opção A e da espera de trilha é válida pelo novo corte Ronald. `app/docs/CORTES.md:823`, `app/docs/PROMPTS.md:38`, `CLAUDE.md:210`
+- **Precisar a cobertura da medida anterior.** Foram 13 pessoas e 18 dias mistos, com comp 11 apenas 89/654 e comp 12 sem cobertura. O encerramento anterior ocorreu sem pouso. `app/docs/RELATO.md:52`, `app/docs/CORTES.md:925`
+- O apetite de três voltas, o reinício pela main e o `!` exclusivo da parte B são compatíveis com a lei viva. `app/docs/CORTES.md:927`, `app/docs/BACKLOG.md:2937`, `CLAUDE.md:119`
+
+### Contagens
+
+Os números registrados de 373 dias/123 pessoas e 165 pessoas/369 h coincidem com o aval. `app/docs/PROMPTS.md:4169`
+
+Os demais números da sonda são aritmeticamente compatíveis com os agregados fornecidos. Sua conferência independente e a quantidade efetivamente curada ficam [nao verificado].
+
+### ESPINHA e PAREI
+
+- **B(2) fica travado.** NOTURNO atingiu o teto de uma volta, com 14 vermelhos, e aguarda Ronald. B(1) pode começar imediatamente. `app/docs/RELATO.md:1`, `app/docs/BACKLOG.md:2937`
+- A posição de INTERVALO na ESPINHA fica imediatamente após NOTURNO, antes da LOTE. DIA, FABRICA e os passos independentes continuam. A volta da LOTE já despachada segue. `app/docs/BACKLOG.md:9`, `app/docs/RELATO.md:1370`, `CLAUDE.md:187`
+- **Censo NOTURNO já RESPONDIDO.** A quarta correção é o horário registrado, 08:35. Às 10:15 surgiu o novo `PAREI !` pelo teto estourado. `app/docs/RELATO.md:3`, `app/docs/RELATO.md:1381`
+
+## 21/12 10:20 · sessao 137a76fe5a9a · - · - · origem=Ronald (tmux)
+
+- **RED te#187** — `app/ponto/tests/test_juiz_batida.py:35-41` e `:71-103`. Os dias 13/08 e 18/08 já possuem fixtures com pausa incompleta e 90 minutos cadastrados. Estender pela porta financeira real para exigir HE=0 e intra=0, conforme `app/docs/BACKLOG.md:1513`.
+- **RED te#177** — duração 60, marcada, deve pagar 60 min de intra. Controle equivalente em `app/ponto/tests/test_intervalo_universal.py:53-59`; o teste `:60-65` espera 60 para escala não marcada e precisa passar a esperar zero.
+- **Batida curta** — 60 cadastrados, 20 batidos, 40 indenizados com ambas as flags. Aval em `app/docs/PROMPTS.md:3703` e complemento em `app/docs/LEIS.md:80`.
+- **Meia-noite** — fixture 19h–07h, pausa 01h–02h, jornada líquida 660 em `app/ponto/tests/test_noturno_desconta_intervalo.py:27-61`. Exigir HE=0 e intra=0 para False, HE=0 e intra=60 para True. Manter o dia da entrada e verificar também excedente real.
+- **Invariante de não duplicação** — `app/ponto/tests/test_he_intra_dobrada.py:77-104`. Explicitar True na fixture atualmente sem flag (`:44-48`), preservar os três controles e adicionar equivalentes False. Porta financeira canônica e célula de jornada em `:53-75`.
+- **Selo superado** — `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:156-179` exige ausência de leitura da flag. Substituir pela regra comportamental autorizada, preservando o selo do leitor único em `:181-200`.
+- **BRIEF** — motor e testes acima. Padrão juiz único (`app/docs/GLOSSARIO.md:12`). Escritores existentes `app/ponto/services/fechamento.py:648-676`, `:1271`, `:1449-1486`. Oráculo paralelo e consumidores de versão motor em `:1493-1532`. Recalcular pela porta existente `app/ponto/management/commands/recalcular_fechamento.py:1-24`, após DIFF e reversão conforme L-121 (`app/docs/LEIS.md:144`). Abertura após NOTURNO-NAO-APURADO, antes da LOTE, limite de três voltas (`app/docs/BACKLOG.md:2937`). Sem lei nova (`app/docs/LEIS.md:140`).
+
+Nenhum teste executado nem arquivo alterado. Resultados dos REDs e dados individuais de produção [nao verificado]. [nao verificado]
+
+## 21/12 10:20 · sessao 4855c51e7288 · - · - · origem=Ronald (tmux)
+
+Censo concluído por leitura estática.
+
+- **Resolver dia**: o formulário envia POST para `ponto:veredito_celula`, com `colab`, `data`, `motivo` e `veredito=trabalhou`. O despachante ensaia em memória, escreve a combinação vencedora por `flip_tipo` e `registrar_batida`, recompõe o turno, fecha o fio e registra a trilha. `app/templates/ponto/partials/_veredito_dia.html:47-54`, `app/ponto/urls.py:58`, `app/ponto/views.py:3611-3625`, `app/ponto/services/veredito_celula.py:398-501,526-537`.
+- **Cron e fila humana**: `avaliar_fila` compartilha `grade_dia`, `dia_perfeito` e `com_flips`. Julga o antes/depois do flip e possui fallback existente pela célula. A fila mostra os humanos e o contador de automáticos. O cron das 07:49 usa `--competencia --apply`, escreve os flips aprovados pelo escritor existente e registra ocorrências. `app/ponto/services/flip_auto.py:258-328`, `app/ponto/views.py:3544-3555`, `app/config/crons.py:756`, `app/ponto/management/commands/flip_automatico.py:33-91`.
+- **Proteção do cron**: comparar o conjunto de `(pk,tipo)` que chegaria à escrita. Uma quantidade igual pode esconder substituição de candidatos. A classificação também pode mudar pela passagem ao fallback. `app/ponto/services/flip_auto.py:310-327`, `app/ponto/management/commands/flip_automatico.py:38-50`.
+- **Leitores do contrato de grade**: calendário, PDF, fechamento, espelho e mapa de divergência também chamam `grade_espelho_janela`. Preservar a semântica das leituras reais, com a alimentação de batidas de ensaio explicitamente localizada. `app/escala/utils.py:2488-2507`, `app/colaboradores/services/calendario.py:442-449`, `app/relatorios/pdf_espelho.py:276-285`, `app/ponto/services/fechamento.py:597-607`, `app/ponto/services/espelho.py:508-513`, `app/ponto/management/commands/mapa_divergencia.py:39-41`.
+
+**REDs propostos pela porta**
+
+Fixture real de banco `TestCase`, adaptando `app/ponto/tests/test_veredito_celula.py:19-44` e o POST com toast de `app/ponto/tests/test_veredito_view.py:60-74`. Escala sintética 06–18, pausa 14–15, ambos os dias de trabalho, competência aberta, usuário admin autorizado, célula com DNA dos marcos. O ciclo efetivo e as flags das batidas de col502 não estão demonstrados [nao verificado]. Materializar os turnos antes do POST e afirmar a existência da linha fechada e suas duas bordas, conforme `app/ponto/tests/test_nucleo_recompute.py:58-68`.
+
+- 09/12: `06:00 E, 18:02 S` → `06:00 E, 14:00 S, 15:00 E, 18:02 S`. Exatamente duas novas.
+- 13/12: `06:01 E, 13:01 S, 18:11 S` → `06:01 E, 13:01 S, 14:01 E, 18:11 S`. Exatamente uma nova; ausência de `15:00`.
+
+Horários e resultados esperados provêm do aval raspado [nao verificado em execução]. Afirmar toast de sucesso, identidade/horários/tipos das reais preservados, batidas novas manuais de intervalo aprovadas pelo admin e repetição idempotente. `app/ponto/services/veredito_celula.py:483-501`, `app/ponto/tests/test_veredito_celula.py:51-62`.
+
+Mutantes que devem morrer: usar turno gravado durante ensaio, aceitar sobras, completar pela hora fixa quando há ponta real, retipar/mover batidas reais para obter sucesso, escrever quantidade indevida de marcas e ampliar o conjunto de flips automáticos. `app/ponto/services/simular_dia.py:5-23`, `app/ponto/services/veredito_celula.py:429-471`, `app/ponto/services/flip_auto.py:310-327`.
+
+Nenhum teste executado e nenhuma alteração na cópia. [nao verificado]
 
 ## 21/12 10:18 · sessao 43722904486a · NOTURNO-NAO-APURADO · leitura · origem=Code
 
@@ -922,229 +1024,4 @@ Há incompatibilidades estáticas dos fixtures do controle com a cura.
 
 Vizinhos com respectivas linhas de leitura direta já enviados ao coordenador. Controle integral [nao verificado].
 
-## 21/12 10:04 · sessao a3e685287be0 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: lacuna | proximo: conferir as interfaces da a16c e da fatia b apos o pouso do registro | onde: app/docs/CORTES.md:778
-
-## 1. Etapa e atualização do contrato anterior
-
-O orquestrador é a etapa 3 do mapa original e a etapa 2 na redação do aval das 10:00. O objeto coincide pelo nome e pela dependência do registro do job. `app/docs/CORTES.md:775-799`; `app/docs/RELATO.md:1362-1363`.
-
-A leitura anterior foi entregue em 19/12 às 19:38, com sete dependências da a13. Seu conteúdo integral, em `logs/ESMERIL-DA-FABRICA/contratos_345_1/r.md`, está [nao verificado]. Aproveito a síntese registrada em `app/docs/RELATO.md:3717`.
-
-**Mudanças desde aquela leitura**
-
-| Antes | Atualização |
-|---|---|
-| Dependências da a13 | Redesenho a16 retira o registro do caminho do executor, preservando universo e PRONTO. `app/docs/RELATO.md:1783-1788` |
-| Registro em construção | Identidade do recibo, árvore executada, RC bruto da volta e publicação da sombra após soltar a trava passam a integrar o desenho. `app/docs/RELATO.md:1800-1815` |
-| Provas da a13 | A16 construída em 12 arquivos, com 44 mutantes mortos, segundo o RELATO. `app/docs/RELATO.md:1844-1849` |
-| Volta pendente | A16c corrigiu três guardas de diretório. A volta caiu por infraestrutura e foi retomada às 09:50:53. `app/docs/RELATO.md:2170-2172,1251,1364` |
-| Ordem de despacho | Duas raias, duas vagas de construtor com empréstimo e precedência explícita da VM. `app/docs/RELATO.md:1362-1364` |
-
-O pouso do registro, sua API definitiva e a satisfação individual das sete dependências anteriores estão [nao verificado]. [nao verificado]
-
-## 2. Mapa dos leitores e escritores
-
-| Sítio | Responsabilidade existente |
-|---|---|
-| `bin/codex_pergunta.sh:650-675` | Escreve o PROXIMO armado ou em construção, sob trava e publicação atômica. |
-| `bin/acorda.py:44-105,109-113,215-245` | Lê plano, seleciona passo, despacha e escreve a trilha `disparos.tsv`. |
-| `bin/rc_sem_colher.py:229-276,287-410,465-501` | Lê RELATO, PROXIMO, trilha, RC, mtime e processos vivos. Reconhece colheita e pendência. |
-| `bin/colher_rc.py:86-134,137-168` | Publica PROXIMO e marca de colheita no RELATO, preservando plano com passo utilizável. |
-| `bin/hook_stop_fila1.py:1732-1801` | Julga obras estacionadas, despacháveis e parada da fila. |
-| `bin/codex_admissao.py:148-176,288-306` | Admissão, execução, identidade do processo, lease e RC bruto. |
-| `bin/suite.sh:669-748,907-943` | Aceite e recibo da pista, identidade do job e preservação do RC. |
-| `bin/volta_intermediaria.sh:68-109` | Julga o resultado da volta e produz seu RC. |
-| `bin/suite_impacto_host.sh:16-67` | Executa e julga cada selo de host. |
-| `bin/sombra.sh:571-628`; `bin/sombra_trava.sh:21-39` | Execução da sombra e posse da trava. |
-| `bin/disjuntor.py:4026-4038`; `app/config/crons.py:343-346` | Espera única da sessão e disparo periódico da ACORDA. |
-
-**Política delegada aos juízes existentes**
-
-- Vagas e leases: `bin/codex_pergunta.sh:618-623,729-770`.
-- Pétrea: `bin/codex_pergunta.sh:338-359`; `CLAUDE.md:293-307`.
-- B3: `bin/hook_stop_fila1.py:1687-1725`; `bin/commit_msg.sh:31-51`.
-- Cota e orçamento: `bin/hook_stop_fila1.py:1871-1892`.
-- Prova de espera: `bin/hook_stop_fila1.py:867-907,965-1020`.
-
-O orquestrador recebe as decisões desses juízes e executa a mecânica autorizada. `app/docs/CORTES.md:776-778`.
-
-## 3. Contrato de entrada e saída
-
-**Entrada**
-
-- Unidade: job individual, identificado por declaração imutável contendo obra, tipo, comando, insumos, recurso e árvore.
-- Estado: reservado, rodando ou terminado.
-- Resultado: verde, CODIGO, AMBIENTE, SUPERADO ou SEM CAUSA, com evidência e escritor único. [nao verificado]
-
-Fonte normativa: `app/docs/CORTES.md:769`.
-
-O universo compreende suite, volta, ACORDA, sombra, selos de host e entrada executa. O RC bruto sem decisão da porta jamais constitui verde. A falha do registro preserva o RC do executor, com limite de dois segundos por operação e contabilização como DESCOBERTA. `app/docs/RELATO.md:13433,13443-13447`.
-
-**Saída proposta para o orquestrador**
-
-| Condição | Saída |
-|---|---|
-| Passo pronto e admitido | Despacho vinculado à identidade do job. |
-| Espera comprovada pelo juiz | Dependência, recurso ou decisão pendente identificados. |
-| Resultado terminal consumível | Próximo passo da mesma obra. |
-| Decisão da sessão necessária | Evidência e motivo para acordá-la: lei, laço, divergência ou pouso. | [nao verificado]
-
-Fundamento: `app/docs/CORTES.md:769,775-778`; `bin/rc_sem_colher.py:547-573`.
-
-A representação concreta desses campos depende da interface a16/b [nao verificado].
-
-**Padrão**: máquina de estados, escritor único e despacho idempotente, derivados do contrato do registro. `app/docs/CORTES.md:769,776`.
-
-## 4. Matriz de transições e REDs obrigatórios
-
-Contratos propostos para a construção futura, com a origem de cada caso na cópia.
-
-| Caso RED | Resultado exigido | Origem |
-|---|---|---|
-| Dois despachantes concorrentes | Um único lançamento efetivo por identidade. | `bin/acorda.py:215-245` |
-| Queda após GO, antes de LANCADO | Retomar o executor existente, inclusive após vencer a reserva ou republicar o plano. | `bin/acorda.py:195-212,242-245`; `bin/rc_sem_colher.py:358-369` |
-| Causa ausente | RC bruto preservado. Avanço condicionado ao veredito da porta, com lacuna de evidência explícita. | `app/docs/RELATO.md:13433,13445` |
-| RC órfão ou de tentativa anterior | Recibo sem identidade correspondente jamais libera o sucessor. | `bin/acorda.py:98-105`; `bin/rc_sem_colher.py:365-398` |
-| Job vivo com despachante morto | Reconhecer o job já iniciado; conservar a tentativa. | `bin/codex_admissao.py:148-176`; `bin/rc_sem_colher.py:465-501` |
-| Retomada após aceite remoto | Reutilizar o ID aceito, inclusive quando o SSH devolveu erro após o aceite. | `bin/suite.sh:669-678,688-748` |
-| Vaga livre com passo pronto | Consultar admissão e despachar na oportunidade disponível, inclusive com plano envelhecido. | `bin/rc_sem_colher.py:399-404`; `app/docs/CORTES.md:777` |
-| Colheita interrompida | Retomar publicação de PROXIMO e marca sem duplicar despacho nem sobrescrever plano utilizável. | `bin/colher_rc.py:104-134,155-168` |
-| Obra encerrada sem pouso | Reexaminar dependentes no mesmo ato, dando passo ou trava viva a cada uma. | `app/docs/RELATO.md:1362` |
-| Verificador com bloqueio | Encaminhar à sessão para conferência, triagem e eventual LACO. RC zero do verificador sozinho é insuficiente. | `.claude/skills/cura-e-selos/SKILL.md:38-50`; `app/docs/CORTES.md:867-870` |
-
-Reaproveitar os casos existentes de concorrência, queda antes de GO, encadeamento e retomada em `bin/tests/test_acorda.sh:155-270,723-811`, e de RC órfão e histórico em `bin/tests/test_rc_sem_colher.sh:945-955,1079-1111`.
-
-## 5. RED reservado ao isolamento da volta
-
-Há um caminho que executa bateria de host antes de adquirir a trava da suite. `bin/suite.sh:269-274,886-896`. A volta também possui entrada direta para os selos. `bin/volta_intermediaria.sh:74-82`.
-
-**RED da etapa 4:** com uma bateria de host viva, uma segunda volta solicita execução. A segunda aguarda sua vez antes de iniciar qualquer selo. Esgotamento da espera conserva a classificação emitida pela porta. `bin/trava_teste.sh:35-42`.
-
-O RELATO registra o caso de bateria antecipada e espera segurando a vez. `app/docs/RELATO.md:1332-1340`. O texto integral de `x_2_aval_0930.txt` está [nao verificado].
-
-## 6. Dependências e fronteiras de arquivo
-
-| Dependência | Fecho |
-|---|---|
-| Registro fatias a e b | Pré-requisito obrigatório do construtor do orquestrador. A fatia b abrange wrapper e leitor `_prova_censo`. `app/docs/RELATO.md:13412`; `app/docs/CORTES.md:778-799`. |
-| ACORDA e colheita | Núcleo candidato: `bin/acorda.py`, `bin/rc_sem_colher.py`, `bin/colher_rc.py` e selos correspondentes. Reaproveitam as portas existentes. `app/docs/RELATO.md:3988,3999`. |
-| TRAVA-DA-VM-POR-CHEGADA | T3 toca `bin/trava_teste.sh`, `bin/handoff_sessao.sh` e dois selos. Respeitar sua composição no comboio. `app/docs/RELATO.md:840,1355-1357`. |
-| PROVA-POR-ENTRADA | Precede o runner na vez da VM. Sete arquivos registrados, relação integral [nao verificado]. `app/docs/RELATO.md:1331,1362`. |
-| Pétrea | Qualquer alteração efetiva passa pelo rito próprio, com opus final e APROVA-DIFF. `CLAUDE.md:293-307`. |
-| Isolamentos e desligamento de leitores X | Etapas posteriores do mapa. `app/docs/CORTES.md:799`. |
-
-O cruzamento definitivo de arquivos requer os diffs das etapas pousadas. Os doze arquivos da a16 e os sete da PROVA-POR-ENTRADA não estão integralmente identificados nesta leitura [nao verificado].
-
-## 7. Aval das 10:00 e perguntas de lei
-
-O marcador das duas raias consta em `app/docs/BACKLOG.md:9`. O leitor atual aceita nomes genéricos de raia, mas seleciona somente a primeira obra aberta de cada uma. `bin/rc_sem_colher.py:679-726`.
-
-A seleção futura exige cobrir os passos elegíveis de toda a fila, incluindo empréstimo de vaga e devolução ao primeiro passo pronto da dona, conforme o aval fornecido, itens (1), (2) e (6), registrado em `app/docs/RELATO.md:1362-1364`. O dial da cópia contém duas vagas. `bin/codex_vagas.conf:1`.
-
-**Perguntas de lei novas identificadas: 0.**
-
-As três perguntas do contrato anterior já tiveram resposta registrada:
-
-1. Conferência de RED e achados pela sessão.
-2. Rota nova somente quando a obra precisar.
-3. Exclusividade da VM durante bateria de host.
-
-`app/docs/RELATO.md:3717`.
-
-As lacunas restantes são de interface, evidência e dependência técnica. Aplicam-se PARADA 5 e o rito do dossiê. `CLAUDE.md:199-220`; `.claude/skills/fila-e-dossie/SKILL.md:32-35`.
-
-## 8. PRONTO da construção futura
-
-- Comparação nas mesmas janelas COLHE-AUTO, com referência de 276 turnos e 1,208 ponto de cota. Janela histórica registrada das 18:09 às 19:48. `app/docs/RELATO.md:9082,9092`.
-- Turnos e ponto de cota por hora antes e depois, zero passo pronto parado com vaga disponível. `app/docs/CORTES.md:777`.
-- REDs da matriz demonstrados pela evidência do registro e da porta correspondente. `CLAUDE.md:162-174`.
-
-Resultado medido da etapa [nao verificado].
-
-**Fecho:** contrato funcional delineado para o orquestrador. A lacuna que impede fechar o dossiê de construção é a conferência da interface definitiva do registro e dos cruzamentos de arquivos após seu pouso. `app/docs/CORTES.md:778`; `.claude/skills/fila-e-dossie/SKILL.md:32-35`.
-
-## 21/12 10:04 · sessao 81eb98fc922f · - · - · origem=Ronald (tmux)
-
-**Camada 3 — três recalculadores adicionais identificados na cópia**, com IDs históricos P0/P2 [nao verificado].
-
-| Ficha | Pergunta | Camada | Fonte | Escritor | Leitor | Aresta / condição | Prova | Destino |
-|---|---|---:|---|---|---|---|---|---|
-| TELA-49 (`app/docs/BACKLOG.md:3066`) | Período está vencido? | 3 | `app/ferias/models.py:98-105` | `app/ferias/services.py:367-402` | `app/templates/relatorios/ferias_vencendo.html:50-53` | 3→0, recalcula status | Com saldo positivo, ciclo adquirido e limite igual a hoje, juiz responde “adquirido”, template exibe “Vencido!”. A view fornece os períodos pelo juiz (`app/relatorios/views.py:428-450`). O relatório anterior registra a rederivação (`app/docs/RELATORIOS-PLANO.md:50`). | P4 |
-| TELA-107 (`app/docs/BACKLOG.md:3124`) | Período está vencendo em 60 dias? | 3 | `app/ferias/models.py:252-261` | `app/ferias/services.py:367-402` | `app/relatorios/services.py:298-323` | 3→0, predicado próprio | PDF combina estado gravado “adquirido” e limite ≤ hoje+60. Juiz exige estado calculado pela data e saldo. Prazo vencido ontem com estado ainda gravado “adquirido” entra no PDF e sai pelo juiz. A janela comum ao KPI, relatório e PDF está declarada no modelo. Chamador `app/ferias/views.py:765-776`. | P4 |
-| ID P0 [nao verificado] | Agendamento pode ser enviado para confirmação? | 3 | `app/ferias/views.py:936-956` | `app/ferias/services.py:897-931` | `app/templates/ferias/_secao_colab.html:124-125` | 3→0, predicado replicado | View exige agendado e confirmação em `nao_enviado` ou `recusado`. Template exige agendado e confirmação diferente de `aguardando` e `confirmado`. Equivalência no domínio das quatro escolhas declaradas em `app/ferias/models.py:317-327`. | P4 |
-
-### Leituras conformes verificadas
-
-| Ficha | Pergunta | Fonte/escritor | Leitor e condição |
-|---|---|---|---|
-| TELA-01 (`app/docs/BACKLOG.md:3018`) | Qual foi a última batida dentro de 14 h? Há turno aberto vivo? | Batida e `app/ponto/turnos.py:2327-2348`, escritor completo [nao verificado] | `app/colaboradores/painel_cell.py:25-35,48-63` consulta a última marcação diretamente e usa `turno_aberto_de` para o LED amarelo. Perguntas distintas, leitura conforme. |
-| TELA-63 (`app/docs/BACKLOG.md:3080`) | Quais os totais do cartão/espelho, inclusive noturno? | `app/ponto/services/espelho.py:54-121,1364-1375`, `app/relatorios/cartao_pela_celula.py:292-367`, fechamento em `app/ponto/services/fechamento.py:1239-1242,1385` | PDF atual consulta `_espelho` e transporta suas rubricas (`app/relatorios/pdf_espelho.py:239-250`). A recomposição de quantidade de turnos na linha 252 requer exame próprio [nao verificado]. |
-
-### Lacunas
-
-- NE2 nominal [nao verificado]. O código e os registros consultados não fornecem sua definição. A obrigação está em `app/docs/CORTES.md:918`.
-- TELA-27 e TELA-30 exibem limites de duas reaberturas. Há comparações no consumidor e na porta (`app/templates/chamados/partials/_card_atendimento.html:209`, `app/templates/chamados/partials/modal_fio.html:430`, `app/chamados/models.py:2646,2705`). Equivalência entre pergunta de disponibilidade integral e apresentação do motivo parcial [nao verificado].
-- O `periodos_vencendo` usado pela API declara incluir vencidos, enquanto `vencendo` exige período adquirido (`app/ferias/services.py:256-270`, `app/ferias/models.py:256-261`). Equivalência de universo [nao verificado].
-- Impactos em produção, inventário exaustivo dos escritores, equivalência com as fichas nominais P0/P2 e total fechado da camada 3 [nao verificado].
-
-## 21/12 10:03 · sessao 692ea0687fa6 · - · - · origem=Ronald (tmux)
-
-### Reconciliação nominal das 35 fichas
-
-P0 registrou 4.344 candidatos, 1.031 faces b e 124 fichas relativas a dinheiro, com 51 recálculos em 34 fichas. HL31 completa as 35. A lista nominal foi conferida na P2, mas seu conteúdo integral nesta cópia permanece [nao verificado]. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:9-12`; `app/docs/RELATO.md:4293,4302,4321,3736`.
-
-| Ficha | Evidência anterior | Reconciliação |
-|---|---|---|
-| FE05 | Violação registrada na P3. `app/docs/RELATO.md:1068` | Conferência atual pelo agente principal |
-| HL31 | Divergência CSV/gaveta. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:51-52` | Conferência atual pelo agente principal |
-| FE07 | Coordenada deslocada, registrada na P2. `app/docs/RELATO.md:3736` | Lacuna de pergunta, função e coordenada atual [nao verificado] |
-| NK28 | Conferência V2 não comprovou violação. `app/docs/RELATO.md:1779` | Lacuna [nao verificado] |
-| CO45 | Conferência V2 não comprovou violação. `app/docs/RELATO.md:1779` | Lacuna [nao verificado] |
-| 30 posições restantes | Lote nominal de 35 registrado em `app/docs/RELATO.md:3736` | Identidades e situação individual [nao verificado] |
-
-NE2 aparece expressamente no corte vigente. Seu vínculo com qualquer posição das 35 permanece [nao verificado]. `app/docs/CORTES.md:918`.
-
-### Evolução registrada da P3
-
-- P3a registrou 101/103 perguntas classificadas, 26 arestas e três passivos, FE05, HL31 e `status_do_dia_lavrado`. `app/docs/RELATO.md:1060`.
-- P3d registrou 175 arestas, zero ciclos e uma aresta proibida no passivo, após seguir auxiliares. `app/docs/RELATO.md:1750`.
-- JP4 ainda consta em volta. `app/docs/RELATO.md:3,1326`.
-
-| Ficha | Pergunta | Camada | Fonte | Escritor | Leitores | Aresta e condição | Prova e destino |
-|---|---|---|---|---|---|---|---|
-| D4 | Qual o status do dia? | 2, composição | Status lavrado, encerramento, turno, natureza A2 | `lavrar_veredito` | Calendário, espelho, painel e API | 2→0/1/2, conforme pergunta inteira ou composição distinta | `app/ponto/status_dia.py:17-25,219,272,282-299,308,324-325`; `app/ponto/turnos.py:3358-3378`; `app/core/juizes.py:203-207,888,910`; `app/core/services/painel_op.py:308`; `app/api/views.py:1467`. Identidade com alguma das 35 e aresta exata do passivo [nao verificado]. Incorporar após P3. |
-
-O mapa disponível registra autoridades por pergunta. `app/docs/MAPA-JUIZES.md:1,58`. Correspondência nominal com o inventário externo P0/P2 [nao verificado]. O fechamento das quatro camadas permanece condicionado à reconciliação e à extração dos achados da P3 pelo corte vigente. `app/docs/CORTES.md:918-920`.
-
-## 21/12 10:02 · sessao f385bcaf5f87 · - · - · origem=Ronald (tmux)
-
-O contrato do registro está estabelecido em `app/docs/CORTES.md:769` e `app/docs/RELATO.md:13433,13443-13447`. Sua implementação a16, esquema e API permanecem **[nao verificado]** na cópia.
-
-Desde a leitura anterior, houve redesenho para retirar o registro do caminho do executor, preservando o RC e acrescentando garantias de identidade do recibo, posse da trava da sombra e árvore executada. `app/docs/RELATO.md:3717,1787,1800-1815`.
-
-Pontos de integração comprovados:
-
-- Executor e RC bruto: `bin/codex_admissao.py:148-176,288-306`.
-- Motivo, recibo e trilha legados: `bin/codex_pergunta.sh:522-535,569-599,874-890`.
-- Veredito da volta: `bin/volta_intermediaria.sh:68-109`.
-- Julgamento dos selos: `bin/suite_impacto_host.sh:16-67`.
-- Porta e posse da trava da sombra: `bin/sombra.sh:571-596,618-628` e `bin/sombra_trava.sh:21-39`.
-
-O despacho futuro depende do registro terminado com veredito único, causa e evidência. RC bruto sem decisão da porta nunca fornece verde. Falha do registro preserva o RC original e conta como descoberta. `app/docs/CORTES.md:769`; `app/docs/RELATO.md:13433,13443-13447`.
-
-A a16c foi documentada em espera de julgamento e retomada da volta. Pouso e resultado final **[nao verificado]**. `app/docs/RELATO.md:1251,1364,2170-2172`.
-
-## 21/12 10:02 · sessao 8a7a55e32058 · - · - · origem=Ronald (tmux)
-
-- Juiz das obras estacionadas: `bin/hook_stop_fila1.py:1732-1777`. Consome RELATO e universo de obras andáveis, retorna travas `!` e `lei` por ID inteiro. O mapa vazio também significa leitura ausente. O orquestrador deverá preservar essa distinção.
-- Juízes existentes: prova de espera e censo (`bin/hook_stop_fila1.py:867-907,965-1020`), B3 (`bin/hook_stop_fila1.py:1687-1725`, `bin/commit_msg.sh:31-51`), B4 e orçamento (`bin/hook_stop_fila1.py:1871-1892`), pétrea e vagas (`bin/codex_pergunta.sh:322-358,618-623,729,745-770`).
-- Despacho remoto: ID aceito permanece válido mesmo com RC SSH adverso. A coleta exige recibo do mesmo job, SHA e evidência consistente. RED de retomada deverá demonstrar ausência de novo pedido após aceite. `bin/suite.sh:669-678,688-748`.
-- Bateria antecipada: `bin/suite.sh:269-274` executa seleção e bateria antes da trava da suite em `:888-896`. A volta final possui caminho semelhante em `bin/volta_intermediaria.sh:74-82`. RED pertence ao isolamento da volta, exigindo exclusividade desde o primeiro selo de host. O histórico registra bateria fora da vez e espera segurando trava em `app/docs/RELATO.md:1332-1340`.
-- RC: o executor preserva o RC do processo por arquivo temporário e espera integral. `bin/suite.sh:907-943`. RC remoto 3/75 pode ser traduzido para 1. `bin/suite.sh:391`. Causa e evidência devem acompanhar o RC bruto.
-- Dependência: a cópia mantém `flock -w` em `bin/trava_teste.sh:35-42`; o comboio com t3 está registrado em `app/docs/RELATO.md:1355`. Pouso atual e conjunto efetivo de arquivos em conflito [nao verificado].
-
-Nenhuma pergunta de lei nova identificada nesses trechos. Estado de produção e execução dos REDs [nao verificado].
-
-_6139 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6144 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
