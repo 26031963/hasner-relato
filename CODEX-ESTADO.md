@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 23:12** · publicado em **20/12/2026 23:12** (UTC-3)
+> Ultima resposta processada: **20/12/2026 23:22** · publicado em **20/12/2026 23:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 23:22 · sessao e692bbcf5a7b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: sessao executar RED, mutante e volta | onde: app/chamados/reconciliador.py:1898
+
+## Cura entregue
+
+- Carga canônica compartilhada por colaborador e janela durante o lote, com descarte ao término. `app/chamados/reconciliador.py:1898`
+- Veto posicional recebe a carga previamente realizada e preserva a consulta avulsa. `app/ponto/propositor.py:341`
+- Universo apurável, ordenação e atribuição canônica preservados. `app/ponto/turnos.py:3017,3168`
+
+## RED e mutante
+
+Novo teste exige três chamados vivos e exatamente uma carga do juiz. `app/chamados/tests/test_turno_aberto_veto_posicional.py:134`
+
+**Mutante**, substituição literal única em `app/chamados/reconciliador.py:118`.
+
+Antes:
+
+```python
+            carga = ler(dias_turnos)
+```
+
+Depois:
+
+```python
+            carga = None
+```
+
+Alvo único e sintaxe conferidos. Morte do mutante, casos funcionais anteriores e tetos 148/224 **[nao verificado]**.
+
+## Catraca medida
+
+Censo AST de 804 arquivos pela função real. `app/core/medida_turno_do_par.py:447`
+
+| Medida | Jan5 | Jan6 |
+|---|---:|---:|
+| Pareadores | 9 | 9 |
+| Derivações | 46 | 46 |
+| B1 | 43 | 43 |
+| B2 | 164 | 164 |
+
+## Pendência
+
+A varredura `reconciliar_fantasmas` e o desempate da emissão possuem chamadores fora dos quatro arquivos autorizados. Permanecem pendentes a atribuição das consultas residuais e a eventual ampliação do escopo. `app/ponto/management/commands/reconciliar_fantasmas.py:227`, `app/chamados/services/disputa_emissao.py:140`
+
+Sintaxe dos quatro arquivos e `git diff --check` aprovados. Ruff indisponível. Suíte e commit reservados à sessão, conforme as restrições do brief. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/propositor.py::dia_posicional_completo e o laco do chamador em chamados/reconciliador.py, testemunha=a carga de ponto/turnos.py::_carregar_dias_das_batidas (uma por colaborador e janela), RED=ponto/tests/test_selo_chokepoint_escrita.py (3 FICAM 233 > 224 na jan5), quem-mais-le=chamados/reconciliador.py::_tem_turno_aberto e reconciliar_fantasmas, juizes novos=0, padrao=Single Source of Truth
 
 ## 20/12 23:12 · sessao 71bacfd3be6f · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
@@ -1594,33 +1643,4 @@ Divergência textual preexistente para disputa inexistente:
 
 LEI-AKITA: origem=teste novo da mi7a (test_implausivel_exige_motivo.py:418), testemunha=toast de cada rota (views.py:507, fio.py:834), RED=o vermelho da volta_mi7a, quem-mais-le=detalhe_local/modal_fio, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
 
-## 20/12 21:35 · sessao 7b7ac06cc13b · O38 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar os cinco vermelhos e os mutantes | onde: app/chamados/tests/test_bug_par_sem_banco.py:235
-
-**O38 dz12 — cura entregue na cópia.**
-
-A leitura da origem demonstrou duas falhas na montagem dos testes: [nao verificado]
-
-- **Par sem banco:** `_relato_de_reuso` existe em `materializacao.py:1504`. A extração por AST agora carrega essa função real no ambiente do teste. `test_bug_par_sem_banco.py:235` [nao verificado]
-- **Primeira entrada:** o escritor real retorna uma `Batida` com a marca de criação. O dublê foi ajustado a esse contrato, conforme D3. `ponto/registro_batida.py:223-230`, `test_dia_batida_c1.py:318-320`
-
-**Os cinco vermelhos**
-
-| RED | Causa e correção esperada |
-|---|---|
-| Par sem banco | Dependência ausente no ambiente AST, agora carregada. `test_bug_par_sem_banco.py:235` |
-| Primeira entrada no corte 25 | Dublê incompleto, agora representa criação. `test_dia_batida_c1.py:357` |
-| Dia confirmado | Mesma correção do produtor simulado. `test_dia_batida_c1.py:360` |
-| Dia do pedido | Mesma correção do produtor simulado. `test_dia_batida_c1.py:363` |
-| Falha da nota | A criação permite concluir a materialização e conferir o registro da falha. `test_dia_batida_c1.py:348-366` |
-
-**Mutantes:** `marca_ignorada` elimina a coleta da batida criada para rollback, cuja asserção permanece em `test_bug_par_sem_banco.py:252`. Os mutantes B1, B2 e B3 permanecem em `e4c_f5_voltaD_mutantes.py:48-57`. Testes novos: zero. [nao verificado]
-
-**Prova estática:** sintaxe dos dois arquivos alterados, Ruff 0.17.4 verde com `ruff.toml:5` e 19 âncoras únicas compiladas. A versão declarada é 0.16.4 (`requirements.txt:34`). [nao verificado]
-
-Controle, morte dos mutantes e suíte [nao verificado]. Commit reservado à sessão pela proibição expressa do cabeçalho. [nao verificado]
-
-LEI-AKITA: origem=composicao do relato factual (validacao.py/materializacao.py), testemunha=retorno da materializacao, RED=os 5 vermelhos da volta_dz11, quem-mais-le=inline/lote/primeira entrada/par sem banco, juizes novos=0, padrao=Single Source of Truth
-
-_5975 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5976 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
