@@ -1,7 +1,68 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 02:44** · publicado em **21/12/2026 02:45** (UTC-3)
+> Ultima resposta processada: **21/12/2026 02:49** · publicado em **21/12/2026 02:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 02:49 · sessao 7ba7144b2bd0 · BO-ROTULO-FILA-DO-VERIF-RF2 · leitura · origem=Code
+
+RESUMO: a | da_i9 9 | da_base 0 | onde: app/chamados/services/fio.py:154
+
+**Os nove vermelhos são atribuíveis à i9.** Há três causas localizadas, e uma reaplicação literal da i9 sobre a main viva conservaria essas causas. `app/chamados/services/fio.py:154,277,404-405`, `app/chamados/services/pergunta_no_app.py:45-54`.
+
+## 1. Classificação dos vermelhos
+
+| Teste e casos | Quantidade | Origem | Teste na main `c63a2ec85` |
+|---|---:|---|---|
+| `test_RED_col265_passivo_com_ancora_publica_decisao` — ambos os subtestes | 2 | i9 | Existe. Causa ausente. `app/chamados/tests/test_raiz_disputa_col265.py:155` |
+| `test_RED_col265_passivo_e_misto_preservam_os_dias_sem_leitura` | 1 | i9 | Existe. Causa ausente. `app/folha/tests/test_retrato_porta_pelo_motivo.py:422-430` |
+| `test_RED_col265_validar_exige_a_pergunta_do_modal_viva_e_sem_ato_no_instante` | 1 | i9 | Existe. Causa ausente. `app/chamados/tests/test_raiz_disputa_col265.py:174-175` |
+| `test_controle_col265_sem_ancora_conserva_desconhecimento` — resposta branca e outro ato | 2 | i9 | Existe. Causa ausente. `app/chamados/tests/test_raiz_disputa_col265.py:160-165` |
+| `test_endpoint_do_app_filtra_por_q_vivas` | 1 | i9 | Existe. A asserção em questão passa por inspeção. `app/chamados/tests/test_contract_pergunta_viva.py:142-160` |
+| `test_nenhum_escritor_fora_do_censo` | 1 | i9 | Existe. Causa ausente. `app/core/tests/test_contract_escritores_estado.py:203-210` |
+| `test_o_par_so_se_escreve_nos_sete` | 1 | i9 | Existe. Causa ausente. `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:244-247` |
+
+Conferidos os mesmos testes por `git show c63a2ec85:<arquivo>`. O resultado de uma execução integral na main está [nao verificado].
+
+### Col265 — seis erros
+
+O dublê carrega exatamente três funções do fio em seu ambiente. A i9 extraiu duas dependências adicionais, `_abertas_por_container` e `_universo_das_disputas_do_fio`, que ficaram ausentes desse ambiente. `app/chamados/tests/test_raiz_disputa_col265.py:94-96`, `app/chamados/tests/e4_apoio.py:14-20`, `app/chamados/services/fio.py:154,277`.
+
+Na base e na main viva, os respectivos corpos estavam contidos nas funções carregadas pelo dublê. A análise indica erro de resolução de nome no ensaio. A exceção final do traceback está [nao verificado]. `7ee6c8afc:app/chamados/services/fio.py:137-158,268-284`, `c63a2ec85:app/chamados/services/fio.py:137-158,260-276`.
+
+### Endpoint — um vermelho
+
+O teste procura literalmente `q_vivas` nos primeiros 600 caracteres da função. A posição inicial da palavra, contada a partir de `def`, é: [nao verificado]
+
+| Versão | Posição | Asserção | Referência |
+|---|---:|---|---|
+| Main viva | 551 | Passa | `c63a2ec85:app/chamados/services/pergunta_no_app.py:45-54` |
+| Base i8 | 576 | Passa | `7ee6c8afc:app/chamados/services/pergunta_no_app.py:45-53` |
+| i9 | 621 | Falha | `app/chamados/services/pergunta_no_app.py:45-54` |
+
+A inclusão de `hoje=None` e do import de `partial` pela i9 deslocou o filtro para fora da janela textual. O controle vermelho de x_2 é compatível com essa regressão. `app/chamados/tests/test_contract_pergunta_viva.py:158-160`, `app/chamados/services/pergunta_no_app.py:45-54`.
+
+## 2. Selos de escritores — dois vermelhos
+
+A i9 introduziu um novo sítio de atribuição ao par, dentro de `carga_dos_cartoes_do_fio`. `app/chamados/services/fio.py:401-405`.
+
+- **P13:** a atribuição a `respondida_em` casa diretamente com a expressão regular do censo. `app/core/tests/test_contract_escritores_estado.py:165-183`.
+- **SETE:** ambas as atribuições são detectadas pela varredura AST, e o sítio está ausente das permissões de escrita e memória. `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:50-63,132-139,213-233`.
+
+A main viva liga a carga diretamente ao agrupamento das perguntas, sem essas duas atribuições. O censo da base permanece coerente quanto a esse sítio. `c63a2ec85:app/chamados/services/fio.py:330-349`.
+
+Se forem mantidas as atribuições em memória, será necessário declarar e justificar o sítio nos dois selos. A persistência indevida do par está [nao verificado]. `app/core/tests/test_contract_escritores_estado.py:203-210`, `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:224-233`.
+
+## 3. Decisão pelo LAÇO
+
+**DECIDIDO PELA LEI CLAUDE.md 7b, PARADA 3(c): CONTINUAR | contestavel.** `CLAUDE.md:212-219`.
+
+Refazer a junção sobre `c63a2ec85`, com cura localizada das três causas identificadas, e repetir o recorte e a volta. A intervenção preserva os REDs de B1, B2 e B3 exigidos pelo laço_i8. `app/api/tests/test_rotulo_da_espera_no_app.py:428,477,497,522`.
+
+- **Reduzir:** deixaria pendentes as obrigações do laço_i8. `CLAUDE.md:163-167`.
+- **Redesenhar:** as causas identificadas admitem correções localizadas, de acordo com MENOS-E-MAIS. `CLAUDE.md:175-179`.
+- **Pouso:** condicionado à suite verde. `CLAUDE.md:171-174`. [nao verificado]
+
+Custo executado da cura e resultado da nova volta [nao verificado].
 
 ## 21/12 02:44 · sessao 8912337be139 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -2065,16 +2126,4 @@ Há precedente autorizado de reservar a VM durante a bateria de host da ESMERIL 
 
 Essa é a saída provisória compatível com a lei escrita enquanto se comprova a cura do selo existente.
 
-## 21/12 01:35 · sessao 6fa479d0f892 · - · - · origem=Ronald (tmux)
-
-A cura registrada no HEAD é **A**, com meta de 300 s, 168 mutantes preservados e execução integral dos casos. O BACKLOG registra essa cura em 90bcd7bdb como **NO AR SEM EFEITO**. A duração desse HEAD em produção permanece [nao verificado]. (app/docs/BACKLOG.md:1532)
-
-- São 184 unidades em quatro lotes paralelos, incluindo oito famílias de origem, oito de controle e 168 mutantes. (bin/tests/test_censo_antes_da_vaga.sh:28-34,136-165)
-- A contagem nominal é de aproximadamente 31 mil pedidos `_dj`, dos quais 28.589 vêm das 113 passadas de `casos_rc`, incluindo `casos_aval_rc`. A quantidade efetivamente executada varia quando uma prova intermediária falha. (bin/tests/test_censo_antes_da_vaga.sh:810-1472,2220-2567)
-- Há 3,6 s acumulados de sleeps explícitos nas três passadas de `casos_papel`, usando doze wrappers simulados. (bin/tests/test_censo_antes_da_vaga.sh:1759-1781,2460)
-- O forno já evita recompilar o CLI a cada chamada. Ainda cria processos separados, inclusive para gerar payloads JSON determinísticos que podem ser reaproveitados por lote, preservando cada julgamento. (bin/tests/test_censo_antes_da_vaga.sh:220-232,470-486,1478-1489)
-- O timeout abrange diretamente o selo de host. A trava da suíte Django ocorre depois, no caminho do container. (bin/suite_impacto_host.sh:47-48,bin/suite.sh:255-275,887-894)
-
-O ganho adicional com reaproveitamento dos payloads, sondas Python pelo forno e redução do custo de seu protocolo depende de medição [nao verificado]. Toda execução pode manter os casos e mutantes existentes. (bin/tests/test_censo_antes_da_vaga.sh:1478-1489,1738-1749,2055-2099,2109,533-550)
-
-_6047 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6048 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
