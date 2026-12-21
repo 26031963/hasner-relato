@@ -1,7 +1,126 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 09:40** · publicado em **21/12/2026 09:41** (UTC-3)
+> Ultima resposta processada: **21/12/2026 09:43** · publicado em **21/12/2026 09:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 09:43 · sessao 056a16861ca0 · NOTURNO-NAO-APURADO · construtor · origem=Code
+
+RESUMO: curado | proximo: Code rodar módulo na pista | onde: app/ponto/tests/test_o280_bateria_da_lei.py:5534
+
+**Causa confirmada pela fonte: defeito do teste.** [nao verificado]
+
+- `lavrar()` usa `versao='motor'` por padrão. `app/ponto/services/dia_pago.py:164`
+- Cada lavratura constrói novas instâncias e, numa transação, apaga as linhas anteriores e executa `bulk_create()`. A substituição com novo PK faz parte do desenho do escritor. `app/ponto/services/dia_pago.py:377,393-395`
+- A chave utilizada na correção corresponde à restrição de unicidade do modelo. `app/ponto/models.py:391`
+
+## Diff entregue
+
+`app/ponto/tests/test_o280_bateria_da_lei.py:5534`
+
+```diff
+- linha.refresh_from_db()
++ linha = DiaPago.objects.get(colaborador=self.c['D12'], mes=10, ano=2026, data=d, versao='motor')
+```
+
+A asserção de `horas_noturnas` permanece integral, com `places=4`, na linha 5535.
+
+## Censo e RED
+
+- Único `refresh_from_db()` introduzido no diff da e5: o corrigido na linha 5534.
+- Os outros dois encontrados nos cinco módulos referem-se a objetos distintos. `app/ponto/tests/test_o280_bateria_da_lei.py:1989`, `app/ponto/tests/test_he100_dia_sem_previsto.py:103`.
+- O contrato existente de lavrar duas vezes exige substituição sem duplicação de linhas. `app/ponto/tests/test_dia_pago_soma.py:159-166`.
+- **Mutante da e5b:** restaurar `linha.refresh_from_db()`. O anexo x_1 evidencia o ERROR `DiaPago.DoesNotExist` nessa linha.
+- **Mutante da regra e5:** remover o portão do par duplicado em `app/ponto/calculador/periodo.py:739-745`. A asserção do contador em `app/ponto/tests/test_o280_bateria_da_lei.py:5530` deve falhar. Execução isolada desse mutante [nao verificado].
+
+## Suite real [nao verificado]
+
+Sintaxe e `git diff --check` passaram. Django real [nao verificado]. O wrapper proíbe banco, Docker e rede, e o Python local não dispõe de `django.core` (`app/manage.py:11`).
+
+Comando para a sessão, após o commit: [nao verificado]
+
+```bash
+bash ../bin/suite.sh \
+  --dir /home/ronald/wt-codex-noturno-nao-apurado-082411 \
+  --only "ponto.tests.test_o280_bateria_da_lei" \
+  --parallel 1
+```
+
+Porta canônica: `bin/suite.sh:26,226-232,895-896`.
+
+**LEI-AKITA:** origem=app/ponto/tests/test_o280_bateria_da_lei.py:5534, testemunha=app/ponto/services/dia_pago.py:393-395, RED=anexo x_1, quem-mais-le=app/ponto/tests/test_dia_pago_soma.py:173, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11).
+
+Diff de uma linha entregue na cópia, sem commit. HEAD permanece `908e0c76478a897c7c35d01158a2dce478af8401`. Certificação pelo Code e opus pendente.
+
+## 21/12 09:42 · sessao 2a90a8ef8679 · LOTE-CONHECE-A-IRMA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 2 | fila 2 | proximo: RED do reuso pela porta e contador na sombra | onde: app/chamados/services/materializacao.py:1755
+
+### 1. Classificação — conforme
+
+- Zero batidas próximas permite A. Uma única batida permite A somente pelo elo da irmã. Duas ou mais ocorrências físicas mantêm B, inclusive quando compartilham o mesmo elo. (`app/chamados/services/validacao.py:1385–1389`)
+- O universo exclui retratadas e usa limites inclusivos de ±60 minutos sobre `slot.ts`, inclusive na madrugada seguinte. (`app/ponto/turnos.py:3017–3024`, `app/chamados/services/validacao.py:1380–1386`)
+- Envelope, AM/PM e resposta vigente continuam exigidos. (`app/chamados/services/validacao.py:1367–1382`)
+
+### 2. Autoridade — conforme no recorte
+
+A identidade é compartilhada pelos cinco critérios exigidos. A eleição conserva suas condições de elegibilidade e o inventário das candidatas para a trava. (`app/chamados/services/materializacao.py:140–171`, `:216`, `:2333`)
+
+Todos os leitores solicitados consomem o classificador:
+
+| Leitor | Evidência |
+|---|---|
+| Fila | `app/chamados/services/validacao.py:1438` |
+| Proposta, contador e prévia | `app/chamados/views_cobrar.py:306`, `:371`, `:384` |
+| Chat | `app/core/views_ia.py:140` |
+| Classe da mensageria | `app/api/views_mensageria.py:560` |
+
+**Fila de saldo, dois achados preexistentes:**
+
+- O CLI possui classificação paralela, inclusive no `--apply`. Usa tolerância de cinco minutos e confirmação afirmativa, sem consultar o conflito do lote. (`app/chamados/management/commands/validar_classe_a.py:41`, `:125–130`, `app/chamados/juizes.py:2127–2136`, `:2255`)
+- `_situacao_da_irma`, do contador BUG-PAR-103, deriva separadamente a irmã, escolhendo a primeira por PK sem conferir o sufixo da pausa. (`app/chamados/services/materializacao.py:308–320`, `:369`)
+
+Ambos antecedem a cura e seguem para o ESMERIL conforme o PRINCIPIO. (`CLAUDE.md:168–170`, `x_1_diff.patch`)
+
+### 3. Trava e paridade — preservadas
+
+- A classificação é repetida após adquirir a trava do colaborador e reler a pergunta. (`app/chamados/services/validacao.py:1235–1248`)
+- A guarda de paridade continua recusando o plantio quando a vizinha ofende e inexiste preenchimento legítimo de furo. (`app/chamados/services/materializacao.py:1595–1598`, `:1630–1679`)
+- A consulta de conflito propaga `DatabaseError`. O teste conserva a verificação da própria instância da exceção. (`app/chamados/services/validacao.py:1385–1389`, `app/chamados/tests/test_fila_validar_lote.py:264–280`)
+- Há capturas preexistentes na derivação da grade e no recálculo, com registro da falha. (`app/chamados/services/materializacao.py:575–581`, `app/chamados/services/validacao.py:851–858`)
+
+### 4. RED e regressão — conformes
+
+O placar fornecido registra:
+
+- Controle: **96 testes, OK**. (`x_4_placar.txt:1`) [nao verificado]
+- RED: **13 falhas**. (`x_4_placar.txt:2`)
+- Inteira: **21.168 testes, OK**, 104 skips e 28 falhas esperadas, no hash solicitado. (`x_5_volta.txt:19–21`, `:30`) [nao verificado]
+
+Das 13 falhas, 12 correspondem às testemunhas da cura. A outra corresponde ao teste de infraestrutura cujo mock foi adaptado de `.exists()` para a nova consulta. A confirmação dos tracebacks individuais está [nao verificado]. [nao verificado]
+
+O teste vizinho de propagação preservou a asserção da exceção e acrescentou conferências da consulta efetivamente utilizada. Nenhuma asserção preexistente foi afrouxada no diff fornecido. (`app/chamados/tests/test_fila_validar_lote.py:274–280`, `:322–325`)
+
+### 5. Bloqueios
+
+**B1 — dúvida concreta de perda do elo da irmã por reúso.**
+
+A porta de produção permite inverter o tipo de uma batida preservando seu `pergunta_origem`. (`app/ponto/views.py:3482–3489`, `app/ponto/services/flip_batida.py:46–53`)
+
+Considere uma saída às 12h45, vinculada à irmã, posteriormente invertida para E, e uma volta declarada às 13h:
+
+- A l1 admite A pela identidade do elo. (`app/chamados/services/validacao.py:1387`)
+- O escritor pode reutilizar essa E dentro de ±20 minutos, passando diretamente pelo ramo de reúso. (`app/chamados/juizes.py:241–253`, `app/chamados/services/materializacao.py:1578–1596`)
+- O escritor transfere o elo à pergunta da volta. O juiz posterior aceita o vínculo dentro da janela. (`app/chamados/services/materializacao.py:1755–1759`, `app/chamados/juizes.py:262–284`, `:812–816`)
+
+A base recusava esse item no lote. A reprodução integral pela porta e sua ocorrência no acervo estão [nao verificado]. O caminho identificado justifica bloquear por dúvida de integridade até a prova exigida pelo PRINCIPIO. (`CLAUDE.md:162–167`)
+
+**B2 — portão obrigatório pendente.**
+
+O contador de irmã ambígua na sombra é exigido pelo contrato. Sua execução está [nao verificado]. (`app/docs/BACKLOG.md:2942`)
+
+**Dinheiro e exportadas:** permanecem as guardas K6 e do escritor da batida. Impacto monetário das 50 perguntas e regressão efetiva em produção estão [nao verificado]. (`app/chamados/services/validacao.py:214–228`, `:876–879`, `app/ponto/registro_batida.py:200–223`)
+
+O próximo passo é reproduzir B1 pela porta real, exigindo a preservação do elo da irmã, e colher o contador obrigatório da sombra. (`CLAUDE.md:162–167`, `app/docs/BACKLOG.md:2942`)
 
 ## 21/12 09:40 · sessao 2ea48b0e950d · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -2851,783 +2970,4 @@ LEI-AKITA: origem=bin/tests/test_censo_antes_da_vaga.sh::_mutante e bin/suite_im
 
 perguntas de lei: 0
 
-## 21/12 08:45 · sessao 296b38e2d9ac · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
-
-RESUMO: roteiro pronto | proximo: corrida por bin/sonda_leitura.sh | onde: app/escala/services/leitor_celula.py:39
-
-```python
-"""
-O50-CELULA-APOS-DESLIGAMENTO — sonda da fatia 3/4.
-Base informada: 1ce6b897707422bf2052e0ed036368e5a4a49d67.
-
-ENTRADA-DE-OBRA — app/docs/CORTES.md:927; CLAUDE.md:233-238.
-
-1. JA FAZ?
-
-   Parcialmente. T4.1 apresenta previsto zero em fora_vinculo,
-   mas a autoridade da GRADE ainda consulta o vínculo, o trabalho
-   da célula e seus marcos.
-   app/escala/services/leitor_celula.py:527-528
-   app/escala/utils.py:2421-2436
-   app/escala/models.py:1216-1243
-
-   O motor ainda pode classificar como FT pelo vínculo, e A8/A2
-   ainda consideram células posteriores ao desligamento.
-   app/ponto/motor_calculo_v2.py:2729-2778
-   app/ponto/services/esmeril_espelho.py:81-91
-
-   A incidência contemporânea dessas classes está [nao verificado].
-
-2. QUANTO AFETA?
-
-   Medida histórica: 108 colaboradores, 2546 células trabalha=True.
-   app/docs/CORTES.md:892
-
-   Batida posterior: 4, 2 e 1 colaboradores nas competências
-   10, 11 e 12, respectivamente.
-   app/docs/CORTES.md:927
-
-   Previsto positivo atual, minutos, FT, falta, HE, A8/A2,
-   competência 01 e dinheiro errado já exportado [nao verificado].
-
-3. CABE NA ORIGEM?
-
-   A semântica do previsto cabe na autoridade existente da GRADE,
-   consumindo o predicado cadastral T4.2 entregue pela 2/4.
-   app/escala/utils.py:2395
-   app/escala/services/leitor_celula.py:39-46
-
-   O fato individual com batida própria já tem encaminhamento ao DP.
-   app/escala/services/previsto_cego.py:150-170
-
-   A necessidade quantitativa da construção da 3/4 depende desta
-   medição [nao verificado].
-
-CRITERIOS DE LEITURA
-
-   Competências 10/2026, 11/2026, 12/2026 e 01/2027, pelas
-   janelas integrais de cada empresa, com indicação de dia passado,
-   hoje ou futuro. app/ponto/janelas.py:66
-
-   O universo inclui desligados fora do universo mensal da folha,
-   que também é consultado para estratificação.
-   app/ponto/services/fechamento.py:505
-
-   A classe global O66 e a batida própria atribuída ao dia são
-   respostas distintas das autoridades existentes.
-   app/escala/services/leitor_celula.py:49-67
-   app/ponto/turnos.py:3380
-
-   A8/A2 são consultadas na competência integral. A retirada, em
-   memória, das células posteriores permite perguntar ao mesmo
-   juiz se a assinatura sobreviveria.
-   app/ponto/services/esmeril_espelho.py:81-132
-   app/escala/services/escala_certa.py:35-45
-
-   datas_falta do motor representa furo apurado. A falta decidida
-   possui autoridade própria.
-   app/ponto/models.py:359-374
-   app/folha/export.py:169
-
-   A entrega vigente é medida por K6. As rubricas lavradas são
-   lidas adicionalmente por dia. A atribuição de erro monetário
-   causal ao TXT entregue permanece [nao verificado].
-   app/ponto/services/fechamento.py:1880
-   app/folha/export.py:668
-   app/ponto/services/dia_pago.py:930
-
-   Execução deste roteiro em PROD [nao verificado].
-"""
-
-import io
-import json
-import logging
-import sys
-
-from collections import Counter, defaultdict
-from contextlib import redirect_stdout, redirect_stderr
-from datetime import timedelta
-
-from django.conf import settings
-from django.db import connection, transaction
-from django.utils import timezone
-
-from colaboradores.models import Colaborador, Empresa
-from escala.alimentacao import celulas_do_periodo, folgas_do_periodo
-from escala.services.leitor_celula import (
-    _fora,
-    dia_posterior_ao_desligamento,
-)
-from escala.utils import minutos_previstos_do_dia
-from folha.export import datas_falta_janela
-from ponto.calculador.regras import particionar_ft
-from ponto.janelas import janela_fechamento
-from ponto.motor_calculo_v2 import ResultadoMes
-from ponto.services.dia_pago import (
-    dobra_da_folga_feriado,
-    linhas_do_periodo,
-)
-from ponto.services.esmeril_espelho import (
-    _escala_do_colab,
-    assinaturas_do_colab,
-)
-from ponto.services.espelho import autoridade_do_periodo
-from ponto.services.fechamento import (
-    marcos_da_competencia,
-    universo_da_competencia,
-)
-from ponto.turnos import CargaDaJanela, turnos_do_colab
-
-
-[nome] = {
-    "Colaborador": "app/colaboradores/models.py:283",
-    "Empresa": "app/colaboradores/models.py:40",
-    "posterior": "app/escala/services/leitor_celula.py:39",
-    "classe_o66": "app/escala/services/leitor_celula.py:49",
-    "celulas_do_periodo": "app/escala/alimentacao.py:54",
-    "folgas_do_periodo": "app/escala/alimentacao.py:83",
-    "previsto": "app/escala/utils.py:2395",
-    "janela": "app/ponto/janelas.py:66",
-    "universo_folha": "app/ponto/services/fechamento.py:505",
-    "marcos": "app/ponto/services/fechamento.py:1880",
-    "entrega_k6": "app/folha/export.py:668",
-    "motor": "app/ponto/services/espelho.py:1031",
-    "ResultadoMes": "app/ponto/motor_calculo_v2.py:289",
-    "ft_motor": "app/ponto/motor_calculo_v2.py:2729-2778",
-    "furo_motor": "app/ponto/motor_calculo_v2.py:2903",
-    "particao_ft": "app/ponto/calculador/regras.py:398",
-    "dobra_feriado": "app/ponto/services/dia_pago.py:139",
-    "falta_decidida": "app/folha/export.py:169",
-    "carga_batidas": "app/ponto/turnos.py:3295",
-    "batida_propria": "app/ponto/turnos.py:3380",
-    "turnos": "app/ponto/turnos.py:1864",
-    "assinaturas": "app/ponto/services/esmeril_espelho.py:94",
-    "juiz_a8_a2": "app/ponto/services/esmeril_espelho.py:81",
-    "escala_certa": "app/escala/services/escala_certa.py:35-45",
-    "lavrado": "app/ponto/services/dia_pago.py:930",
-    "campos_lavrados": "app/ponto/models.py:333-374",
-    "travas": "bin/sonda_leitura.sh:39-58,235-240",
-}
-
-COMPETENCIAS = (
-    (2026, 10),
-    (2026, 11),
-    (2026, 12),
-    (2027, 1),
-)
-
-ENTREGAS = (
-    "exportada",
-    "aberta",
-    "nao_exportada_outro_marco",
-    "indeterminada",
-)
-
-REGISTROS = []
-FALHAS = Counter()
-
-
-def emitir(prefixo, dados):
-    print(prefixo + json.dumps(
-        dados,
-        ensure_ascii=False,
-        allow_nan=False,
-    ), flush=True)
-
-
-def tentar(ref, alvo, funcao):
-    # Savepoint de leitura, conforme o molde x_3 fornecido.
-    # Saídas incidentais e mensagens de exceção podem conter PII.
-    try:
-        with transaction.atomic():
-            with redirect_stdout(io.StringIO()):
-                with redirect_stderr(io.StringIO()):
-                    return funcao()
-    except Exception as exc:
-        FALHAS[alvo] += 1
-        emitir("NAO_MEDIU ", {
-            **ref,
-            "alvo": alvo,
-            "excecao": type(exc).__name__,
-            "fonte": [nome][alvo],
-            "resultado": "[nao verificado]",
-        })
-        return None
-
-
-def datas(ini, fim):
-    return [
-        ini + timedelta(days=i)
-        for i in range((fim - ini).days + 1)
-    ]
-
-
-def medir_grade(pessoa, ini, fim, dias, celulas):
-    # Lista inteira de vínculos, como exige utils.py:2415-2420.
-    escalas = list(
-        pessoa.escalas.select_related("tipo_escala")
-    )
-    folgas = folgas_do_periodo(
-        [e.pk for e in escalas], ini, fim,
-    )
-
-    return {
-        d: minutos_previstos_do_dia(
-            pessoa, d,
-            celulas=celulas,
-            folgas=folgas,
-            escalas=escalas,
-        )
-        for d in dias
-    }
-
-
-def medir_batidas(pessoa, ini, fim, agora):
-    # Mesma porta da seleção O143.
-    # app/escala/services/previsto_cego.py:155-170
-    carga = CargaDaJanela([pessoa], ini, fim)
-    mapa = carga.dia_das_batidas(pessoa, ate=agora)
-    return Counter(mapa.values())
-
-
-def medir_motor(aut, dias):
-    resultado = aut.resultado
-    dono = resultado.dia_da_jornada
-
-    normais = defaultdict(list)
-    folgas = defaultdict(list)
-
-    # A atribuição é publicada pelo motor. [nao verificado]
-    # app/ponto/motor_calculo_v2.py:313,3011
-    for p in resultado.periodos:
-        normais[dono[id(p)]].append(p)
-
-    for p in resultado.periodos_ft:
-        folgas[dono[id(p)]].append(p)
-
-    faltas = set(resultado.datas_falta)
-    medida = {}
-
-    for d in dias:
-        dia = ResultadoMes(
-            periodos=normais[d],
-            periodos_ft=folgas[d],
-        )
-        medida[d] = {
-            "ft_periodos": len(folgas[d]),
-            "ft_motor_min": 60 * dia.horas_ft,
-            "furo_motor": d in faltas,
-            "he50_motor_min": 60 * dia.horas_extra_50,
-            "he100_motor_min": 60 * dia.horas_extra_100,
-        }
-
-    return medida
-
-
-def medir_particao(pessoa, aut, dias, ano, mes):
-    # Mesma partição consumida pelo fechamento.
-    # app/ponto/services/fechamento.py:1223-1244
-    resultado = aut.resultado
-    dono = resultado.dia_da_jornada
-
-    certas, feriados, comuns = particionar_ft(
-        pessoa,
-        resultado,
-        aut.contexto_por_periodo_ft,
-        {},
-        competencia=(ano, mes),
-    )
-
-    ft_certa = Counter()
-    ft_comum = Counter()
-    he_feriado = Counter()
-
-    for p in certas:
-        ft_certa[dono[id(p)]] += p.minutos_trabalhados
-
-    for p in comuns:
-        ft_comum[dono[id(p)]] += p.minutos_trabalhados
-
-    for f, he, _noturna in dobra_da_folga_feriado(
-        feriados, dono,
-    ):
-        he_feriado[dono[id(f.periodo)]] += he
-
-    return {
-        d: {
-            "ft_folha_min": ft_certa[d],
-            "ft_sem_escala_min": ft_comum[d],
-            "he100_feriado_ft_min": he_feriado[d],
-        }
-        for d in dias
-    }
-
-
-def medir_assinaturas(pessoa, ini, fim, celulas):
-    # Resposta efetiva do juiz consultado pela escala certa.
-    atual = assinaturas_do_colab(
-        pessoa, ini, fim, so_escala=True,
-    )
-
-    if celulas is None:
-        celulas = celulas_do_periodo(
-            [pessoa.pk], ini, fim,
-        )
-
-    # Alimentação do mesmo núcleo de A8/A2.
-    # app/ponto/services/esmeril_espelho.py:122-132
-    cels = {d: c for (_, d), c in celulas.items()}
-    turnos = [
-        t for t in turnos_do_colab(pessoa, ini, fim)
-        if t.data_turno
-    ]
-    por_dia = Counter(t.data_turno for t in turnos)
-    bat_dia = Counter(
-        t.data_turno for t in turnos for _ in t.batidas
-    )
-
-    # Controle da identidade da alimentação.
-    controle = _escala_do_colab(cels, por_dia, bat_dia)
-
-    assert all(
-        set(controle.get(a, ())) == set(atual.get(a, ()))
-        for a in ("A8", "A2")
-    )
-
-    # Contrafactual exclusivamente em memória.
-    anteriores = {
-        d: c for d, c in cels.items()
-        if not dia_posterior_ao_desligamento(pessoa, d)
-    }
-
-    sem_posterior = _escala_do_colab(
-        anteriores, por_dia, bat_dia,
-    )
-
-    return {
-        a: {
-            "atual": set(atual.get(a, ())),
-            "sem_posterior": set(sem_posterior.get(a, ())),
-        }
-        for a in ("A8", "A2")
-    }
-
-
-def ler_lavrado(pessoa, ini, fim, ano, mes):
-    linhas = linhas_do_periodo(pessoa, ini, fim)
-
-    return {
-        d: {
-            "previsto_lavrado_min": float(l.minutos_previstos),
-            "ft_lavrada_min": 60 * float(l.horas_folga_trabalhada),
-            "falta_lavrada_min": 60 * float(l.horas_falta),
-            "he50_lavrada_min": 60 * float(l.horas_extras_50),
-            "he100_lavrada_min": 60 * float(l.horas_extras_100),
-            "furo_lavrado": l.furo_apurado,
-        }
-        for d, l in linhas.items()
-        if (l.ano, l.mes) == (ano, mes)
-    }
-
-
-CAMPOS_MOTOR = (
-    "ft_periodos",
-    "ft_motor_min",
-    "furo_motor",
-    "he50_motor_min",
-    "he100_motor_min",
-)
-
-CAMPOS_PARTICAO = (
-    "ft_folha_min",
-    "ft_sem_escala_min",
-    "he100_feriado_ft_min",
-)
-
-CAMPOS_LAVRADO = (
-    "previsto_lavrado_min",
-    "ft_lavrada_min",
-    "falta_lavrada_min",
-    "he50_lavrada_min",
-    "he100_lavrada_min",
-    "furo_lavrado",
-)
-
-
-def campos_do_dia(medida, dia, campos):
-    resposta = medida.get(dia, {}) if medida is not None else {}
-    return {campo: resposta.get(campo) for campo in campos}
-
-
-def estrato_previsto(valor):
-    if valor is None:
-        return "indeterminado"
-    if valor > 0:
-        return "positivo"
-    if valor == 0:
-        return "zero"
-    return "negativo"
-
-
-def sondar(pessoa, ano, mes, janela, entrega,
-           universo, agora):
-    ini, fim = janela
-    hoje = agora.date()
-
-    # Nenhuma comparação própria com data_demissao.
-    dias = [
-        d for d in datas(ini, fim)
-        if dia_posterior_ao_desligamento(pessoa, d)
-    ]
-    if not dias:
-        return
-
-    ref = {
-        "colab_pk": pessoa.pk,
-        "empresa_pk": pessoa.empresa_id,
-        "competencia": f"{ano:04d}-{mes:02d}",
-    }
-
-    celulas = tentar(
-        ref, "celulas_do_periodo",
-        lambda: celulas_do_periodo([pessoa.pk], ini, fim),
-    )
-
-    grade = tentar(
-        ref, "previsto",
-        lambda: medir_grade(pessoa, ini, fim, dias, celulas),
-    )
-
-    def classes_o66():
-        julgar = _fora(pessoa)
-        return {d: str(julgar(d, None)) for d in dias}
-
-    o66 = tentar(ref, "classe_o66", classes_o66)
-
-    batidas = tentar(
-        ref, "batida_propria",
-        lambda: medir_batidas(pessoa, ini, fim, agora),
-    )
-
-    aut = tentar(
-        ref, "motor",
-        lambda: autoridade_do_periodo(
-            pessoa, ini, fim, competencia=(ano, mes),
-        ),
-    )
-
-    motor = particao = None
-
-    if aut is not None:
-        motor = tentar(
-            ref, "motor",
-            lambda: medir_motor(aut, dias),
-        )
-
-        particao = tentar(
-            ref, "particao_ft",
-            lambda: medir_particao(
-                pessoa, aut, dias, ano, mes,
-            ),
-        )
-
-    faltas_decididas = tentar(
-        ref, "falta_decidida",
-        lambda: set(datas_falta_janela(pessoa, ini, fim)),
-    )
-
-    assinaturas = tentar(
-        ref, "assinaturas",
-        lambda: medir_assinaturas(
-            pessoa, ini, fim, celulas,
-        ),
-    )
-
-    lavrado = tentar(
-        ref, "lavrado",
-        lambda: ler_lavrado(pessoa, ini, fim, ano, mes),
-    )
-
-    if assinaturas is not None:
-        posteriores = set(dias)
-
-        for a, sig in assinaturas.items():
-            ocorrencias = sig["atual"] & posteriores
-            if ocorrencias:
-                emitir("ASSINATURA ", {
-                    **ref,
-                    "entrega": entrega,
-                    "assinatura": a,
-                    "dias_posteriores": [
-                        d.isoformat() for d in sorted(ocorrencias)
-                    ],
-                    "dias_na_assinatura": len(sig["atual"]),
-                    "dias_sem_posteriores": len(sig["sem_posterior"]),
-                    "desaparece_sem_posteriores": (
-                        bool(sig["atual"])
-                        and not sig["sem_posterior"]
-                    ),
-                    "fonte": [nome]["juiz_a8_a2"],
-                })
-
-    for d in dias:
-        previsto = grade[d] if grade is not None else None
-        n_batidas = batidas.get(d, 0) if batidas is not None else None
-
-        if n_batidas is None:
-            estrato_batida = "indeterminado"
-        elif n_batidas > 0:
-            estrato_batida = "propria"
-        else:
-            estrato_batida = "sem_batida"
-
-        tempo = (
-            "passado" if d < hoje
-            else "hoje" if d == hoje
-            else "futuro"
-        )
-
-        celula = (
-            celulas.get((pessoa.pk, d))
-            if celulas is not None else None
-        )
-
-        linha = {
-            **ref,
-            "dia": d.isoformat(),
-            "tempo": tempo,
-            "entrega": entrega,
-            "classe_o66": (
-                o66[d] if o66 is not None else "indeterminada"
-            ),
-            "universo_folha": (
-                pessoa.pk in universo
-                if universo is not None else None
-            ),
-            "previsto_estrato": estrato_previsto(previsto),
-            "previsto_min": previsto,
-            "batida_estrato": estrato_batida,
-            "batidas_proprias": n_batidas,
-            "celula_existe": (
-                celula is not None
-                if celulas is not None else None
-            ),
-            "celula_trabalha": (
-                celula.trabalha if celula is not None else None
-            ),
-            "falta_decidida": (
-                d in faltas_decididas
-                if faltas_decididas is not None else None
-            ),
-            "linha_lavrada_existe": (
-                d in lavrado if lavrado is not None else None
-            ),
-            **campos_do_dia(motor, d, CAMPOS_MOTOR),
-            **campos_do_dia(particao, d, CAMPOS_PARTICAO),
-            **campos_do_dia(lavrado, d, CAMPOS_LAVRADO),
-        }
-
-        for a in ("A8", "A2"):
-            sig = assinaturas[a] if assinaturas is not None else None
-
-            linha[a] = (
-                d in sig["atual"] if sig is not None else None
-            )
-            linha[a + "_sustenta_assinatura"] = (
-                d in sig["atual"] and not sig["sem_posterior"]
-                if sig is not None else None
-            )
-
-        REGISTROS.append(linha)
-        emitir("DIA ", linha)
-
-
-def positivo(r, campo):
-    return r[campo] is not None and r[campo] > 0
-
-
-# Classes de contagem sobre respostas já produzidas pelas autoridades.
-# As classes podem se sobrepor.
-CLASSES = {
-    "posterior": lambda r: True,
-    "previsto_positivo": lambda r: r["previsto_estrato"] == "positivo",
-    "previsto_zero": lambda r: r["previsto_estrato"] == "zero",
-    "previsto_indeterminado": lambda r: r["previsto_min"] is None,
-    "pos_demissao_cura": lambda r: r["classe_o66"] == "pos_demissao_cura",
-    "pos_demissao_dp": lambda r: r["classe_o66"] == "pos_demissao_dp",
-    "batida_propria": lambda r: r["batida_estrato"] == "propria",
-    "sem_batida_propria": lambda r: r["batida_estrato"] == "sem_batida",
-    "batida_indeterminada": lambda r: r["batidas_proprias"] is None,
-    "celula_trabalha": lambda r: r["celula_trabalha"] is True,
-    "celula_folga": lambda r: r["celula_trabalha"] is False,
-    "sem_celula": lambda r: r["celula_existe"] is False,
-    "ft_motor": lambda r: positivo(r, "ft_periodos"),
-    "falta_motor_furo": lambda r: r["furo_motor"] is True,
-    "he_motor": lambda r: (
-        positivo(r, "he50_motor_min")
-        or positivo(r, "he100_motor_min")
-    ),
-    "ft_falta_he_motor": lambda r: (
-        positivo(r, "ft_periodos")
-        or r["furo_motor"] is True
-        or positivo(r, "he50_motor_min")
-        or positivo(r, "he100_motor_min")
-    ),
-    "ft_folha": lambda r: positivo(r, "ft_folha_min"),
-    "ft_sem_escala_certa": lambda r: positivo(r, "ft_sem_escala_min"),
-    "he_feriado_vinda_de_ft": lambda r: positivo(r, "he100_feriado_ft_min"),
-    "falta_decidida": lambda r: r["falta_decidida"] is True,
-    "A8": lambda r: r["A8"] is True,
-    "A2": lambda r: r["A2"] is True,
-    "A8_sustentada_por_posteriores": lambda r: (
-        r["A8_sustenta_assinatura"] is True
-    ),
-    "A2_sustentada_por_posteriores": lambda r: (
-        r["A2_sustenta_assinatura"] is True
-    ),
-    "ft_lavrada": lambda r: positivo(r, "ft_lavrada_min"),
-    "falta_lavrada": lambda r: positivo(r, "falta_lavrada_min"),
-    "he_lavrada": lambda r: (
-        positivo(r, "he50_lavrada_min")
-        or positivo(r, "he100_lavrada_min")
-    ),
-    "ft_falta_he_lavrada": lambda r: any(
-        positivo(r, c)
-        for c in (
-            "ft_lavrada_min",
-            "falta_lavrada_min",
-            "he50_lavrada_min",
-            "he100_lavrada_min",
-        )
-    ),
-    "sem_lavratura": lambda r: r["linha_lavrada_existe"] is False,
-    "medicao_indeterminada": lambda r: (
-        r["classe_o66"] == "indeterminada"
-        or r["entrega"] == "indeterminada"
-        or r["universo_folha"] is None
-        or r["linha_lavrada_existe"] is None
-        or any(r[c] is None for c in (
-            "previsto_min",
-            "batidas_proprias",
-            "ft_periodos",
-            "furo_motor",
-            "he50_motor_min",
-            "he100_motor_min",
-            "ft_folha_min",
-            "falta_decidida",
-            "A8",
-            "A2",
-        ))
-    ),
-}
-
-METRICAS = (
-    "previsto_min",
-    "ft_motor_min",
-    "he50_motor_min",
-    "he100_motor_min",
-    "ft_folha_min",
-    "ft_sem_escala_min",
-  
-
-[truncado em 20000 de 27079 caracteres]
-
-## 21/12 08:42 · sessao ba72b2451f14 · LOTE-CONHECE-A-IRMA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir suíte ORM e ruff, contador na sombra e opus final | onde: app/chamados/services/validacao.py:1385
-
-**LOTE-CONHECE-A-IRMA l1 construído nos seis arquivos autorizados.**
-
-- A classificação admite a irmã única pelo elo `pergunta_origem` e mantém o conflito quando existem duas ou mais batidas apuráveis próximas. (`app/chamados/services/validacao.py:1385`)
-- A identidade é compartilhada com a eleição para plantio, preservando suas guardas. (`app/chamados/services/materializacao.py:140–171`)
-- Textos da Central e da prévia atualizados. (`app/templates/chamados/painel_gestao.html:17`, `app/templates/chamados/partials/_lote_preview.html:14`)
-
-### RED-CERTO
-
-Antes da cura, a matriz em memória apresentou quatro falhas de classificação, todas por obter B quando a regra exigia A. Após a cura e a ampliação das provas, o resultado observado foi:
-
-```text
-Criterio da base (reposto em memoria) testes= 5 falhas= 6 erros= 0 [nao verificado]
-Cura testes= 5 falhas= 0 erros= 0 [nao verificado]
-```
-
-(`app/chamados/tests/test_fila_validar_lote.py:22`, `app/chamados/tests/test_bug_par_projetado.py:55`)
-
-Comando reproduzível, executado em memória:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
-import ast, datetime, io, unittest
-from pathlib import Path
-from types import SimpleNamespace
-from unittest import TestCase as MemoryTestCase
-from unittest.mock import patch
-from zoneinfo import ZoneInfo
-from chamados.tests.e4_catracas import FONTES_MUTADAS
-dt = datetime
-class DatabaseError(Exception):
-    pass
-classes = []
-for path, names, test in [
-    ('chamados/tests/test_fila_validar_lote.py', {'LoteIrmaMemoriaTest'}, 'LoteIrmaMemoriaTest'),
-    ('chamados/tests/test_bug_par_projetado.py', {'DIA', 'D1', 'TZ', 'ts', '_foto_volta_apagada', 'LoteGuardaParidadeMemoriaTest'}, 'LoteGuardaParidadeMemoriaTest'),
-]:
-    nodes = [n for n in ast.parse(Path(path).read_text()).body if getattr(n, 'name', '') in names or
-             isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id in names]
-    exec(compile(ast.Module(body=nodes, type_ignores=[]), path, 'exec'))
-    classes.append(globals()[test])
-def rodar(rotulo):
-    suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(c) for c in classes) [nao verificado]
-    r = unittest.TextTestRunner(stream=io.StringIO()).run(suite) [nao verificado]
-    print(rotulo, 'testes=', r.testsRun, 'falhas=', len(r.failures), 'erros=', len(r.errors)) [nao verificado]
-    return r
-path = 'chamados/services/validacao.py'
-fonte = Path(path).read_text()
-ini = fonte.index('    proximas = list(')
-fim = fonte.index('\n        return LOTE_B', ini)
-FONTES_MUTADAS[path] = fonte[:ini] + '    if batidas_apuraveis(perg.disputa.colaborador, slot.ts - perto, slot.ts + perto).exists():' + fonte[fim:]
-red = rodar('Criterio da base (reposto em memoria)')
-FONTES_MUTADAS.clear()
-verde = rodar('Cura') [nao verificado]
-assert len(red.failures) == 6 and not red.errors and verde.wasSuccessful() [nao verificado]
-PY
-```
-
-### Mutantes
-
-Os 16 mutantes aplicados individualmente em memória produziram as falhas esperadas. [nao verificado]
-
-| Mutação | Testemunha |
-|---|---|
-| Retirar PK distinta, mesma disputa, mesmo dia, motivo complementar ou mesmo sufixo, separadamente | `test_fila_validar_lote.py:77` |
-| Aceitar batida sem elo, aceitar qualquer irmã, ignorar segunda batida ou deduplicar pela pergunta | `test_fila_validar_lote.py:77` |
-| Tornar cada borda estrita, incluir retratadas ou derivar pela data civil | `test_fila_validar_lote.py:77` |
-| Engolir falha de consulta | `test_fila_validar_lote.py:121` |
-| Retirar reclassificação sob trava | `test_fila_validar_lote.py:135` |
-| Desarmar guarda de paridade com `_viz = None` | `test_bug_par_projetado.py:56` |
-
-### Provas pela porta real
-
-Escritas e pendentes de execução ORM [nao verificado]:
-
-- Plantio E 13:00, irmã preservada e sequência E–S–E–S. (`app/chamados/tests/test_fila_validar_lote.py:451`)
-- Multiplicidade física pelo mesmo elo. (`app/chamados/tests/test_fila_validar_lote.py:469`)
-- Conflito após prévia e antes da trava. (`app/chamados/tests/test_fila_validar_lote.py:498–504`)
-- Slot noturno e recusa por paridade com devolução da validação. (`app/chamados/tests/test_bug_par_projetado.py:200–213`)
-
-### Censo e portão
-
-Fila, contador e prévia leem o classificador compartilhado (`validacao.py:1438`, `views_cobrar.py:306`, `:371`, `:384`). Chat e mensageria também o consomem (`core/views_ia.py:140`, `api/views_mensageria.py:560`). A eleição para plantio e as irmãs em voo permanecem na mesma autoridade (`materializacao.py:216`, `:2333`). O CLI utiliza sua classificação própria (`validar_classe_a.py:41`).
-
-- Sintaxe Python dos quatro arquivos alterados verificada.
-- Ruff indisponível (`command not found`). Resultado [nao verificado].
-- Módulos ORM indisponíveis (`ModuleNotFoundError: No module named 'django.test'`). Suíte inteira [nao verificado]. [nao verificado]
-- Contador de irmã ambígua na sombra e certificação Code/opus [nao verificado].
-
-Base informada `fe01d16da862d6efbdfd9466c8933de5712aaf36`. Commit reservado ao wrapper, conforme proibição expressa. SHA-256 dos seis arquivos, na ordem do brief, concatenando caminho e conteúdo delimitados por NUL:
-
-`c9797d453dd940afdb41b95d097de2fa4bfc86981fc6f86be0139c8b5a4fb2b2`
-
-LEI-AKITA: origem=app/chamados/services/validacao.py:1385, testemunha=app/chamados/services/materializacao.py:140 + app/ponto/models.py:45 + app/ponto/turnos.py:2992, RED=app/chamados/tests/test_fila_validar_lote.py:77 + app/chamados/tests/test_bug_par_projetado.py:213, quem-mais-le=validacao.py:1224 + :1245 + :1438 + views_cobrar.py:306 + :371 + :384 + core/views_ia.py:140 + api/views_mensageria.py:560 + materializacao.py:216 + :2333, juizes novos=0, padrao=juiz unico.
-
-_6111 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6113 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
