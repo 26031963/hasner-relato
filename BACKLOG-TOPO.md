@@ -46,7 +46,7 @@ lista — ela e o que esta EM PE._
 | **O35** | CONTRATOS-14 | espera `!` |
 | **O36** | PRONTA-QUE-NAO-POUSA | **NO AR** -- curado e no ar; o 1 item fi |
 | **O37** | UMA-FOLGA-NAO-APAGA-A-FASE-DO-12X36 | espera `!` |
-| **O38** | VALIDACAO-QUE-NAO-GRAVA-DIZ-O-MOTIVO | FECHADA SEM POUSO 21/12 01:3x pelo teto  |
+| **O38** | VALIDACAO-QUE-NAO-GRAVA-DIZ-O-MOTIVO | espera corte |
 | **O39** | REABRIR-LINHA-UI | **FRENTE DA FILA** |
 | **O40** | K8-COMPETENCIA-NAO-E-MES-CIVIL | **tripwire no ar; a fronteira FM x Perio |
 | **O41** | GEOFENCE-VALIDAR-SEM-VOLTA | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
