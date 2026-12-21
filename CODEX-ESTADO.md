@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 11:27** · publicado em **21/12/2026 11:27** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:28** · publicado em **21/12/2026 11:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 11:28 · sessao 506e0f54f830 · LOTE-CONHECE-A-IRMA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar HTTP, módulos completos, Ruff e conferir mutante | onde: app/chamados/services/materializacao.py:151
+
+**Cura entregue.** A identidade compartilhada exige instantes distintos, inclusive quando os tipos são complementares. A irmã S às 13h mantém a volta E às 13h em B. (`materializacao.py:140–151,251–252`, `validacao.py:1388–1391`)
+
+### RED na base
+
+Base `76c601c8a3ba254611109ec3fb99a72f362352ad`.
+
+Comando executado antes da cura, carregando a classe de testes em memória através da AST, sem banco. [nao verificado]
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+import ast
+import datetime
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+arquivo = 'chamados/tests/test_fila_validar_lote.py'
+arvore = ast.parse(Path(arquivo).read_text())
+classe = next(n for n in arvore.body
+              if isinstance(n, ast.ClassDef)
+              and n.name == 'LoteIrmaMemoriaTest')
+ambiente = dict(
+    __name__='chamados.tests.test_fila_validar_lote',
+    datetime=datetime, MemoryTestCase=unittest.TestCase,
+    SimpleNamespace=SimpleNamespace, patch=patch,
+    DatabaseError=type('DatabaseError', (Exception,), {}),
+)
+exec(compile(ast.Module(body=[classe], type_ignores=[]),
+             arquivo, 'exec'), ambiente)
+suite = unittest.TestSuite([ [nao verificado]
+    ambiente[classe.name]('test_RED_lote_recusa_irma_no_instante_do_plantio')
+])
+raise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()) [nao verificado]
+PY
+```
+
+Saída relevante do RED (`test_fila_validar_lote.py:212`):
+
+```text
+AssertionError: Expected 'mock' to not have been called.
+Called 1 times.
+
+Ran 1 test
+FAILED (failures=1)
+```
+
+### Controle e mutante
+
+- **Controle:** 7 testes em memória, todos verdes. [nao verificado]
+- **Mutante:** uma falha, precisamente no RED novo. Os outros seis testes permaneceram verdes. (`test_fila_validar_lote.py:78,115,125,139,191,216`, `test_bug_par_projetado.py:56`) [nao verificado]
+
+Mutante reproduzível em `materializacao.py:150–151`:
+
+```diff
+-            and (tipos is None or set(tipos) == {'S', 'E'})
+-            and (instantes is None or instantes[0] != instantes[1]))
++            and (tipos is None or set(tipos) == {'S', 'E'}))
+```
+
+O teste HTTP está escrito em `test_fila_validar_lote.py:577–594`. Sua execução, os módulos Django completos e o Ruff estão pendentes [nao verificado]. O ambiente não dispõe de `django.contrib` nem de Ruff. [nao verificado]
+
+### LEI-AKITA
+
+LEI-AKITA: origem=app/chamados/services/validacao.py:1388+app/chamados/services/materializacao.py:140, testemunha=app/ponto/registro_batida.py:199–201, RED=app/chamados/tests/test_fila_validar_lote.py:191,577, quem-mais-le=validacao.py:1224,1245,1441+views_cobrar.py:306,371,384+core/views_ia.py:140+api/views_mensageria.py:560+materializacao.py:168,251, juizes novos=0, padrao=juiz unico (GLOSSARIO.md:12).
+
+**Handback:** três arquivos modificados, `git diff --check` verde. O HEAD permanece na base por força da proibição de commit do wrapper. A homologação cabe ao Code e ao Opus. [nao verificado]
 
 ## 21/12 11:27 · sessao 7eb35ecfd283 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -3212,27 +3284,4 @@ A medida fica na parte A como investigação de leitura, conforme `app/docs/PROM
 
 Uma janela exploratória de 151 linhas excedeu a dieta. Reportado ao agente principal. Nenhum arquivo criado ou alterado.
 
-## 21/12 10:21 · sessao e079dfec3520 · - · - · origem=Ronald (tmux)
-
-**Origem localizada.** Nesta cópia, o problema nasce da alimentação do juiz com batidas do banco durante a simulação.
-
-- O POST `ponto:veredito_celula` entra em `veredito_celula_view`, que chama o serviço `veredito_celula`. O serviço julga sucessivamente as batidas reais, os flips ensaiados e os preenchimentos em memória. [app/ponto/urls.py:58](app/ponto/urls.py:58), [app/ponto/views.py:3613](app/ponto/views.py:3613), [app/ponto/services/veredito_celula.py:454](app/ponto/services/veredito_celula.py:454).
-- O juiz único `simular_dia.grade_dia` chama `grade_espelho_janela`. `dia_perfeito` exige trabalho, ausência de órfãs, marcos preenchidos e tipos coerentes. [app/ponto/services/simular_dia.py:5](app/ponto/services/simular_dia.py:5).
-- A grade recebe os candidatos em `locs`, porém sua função `_parear` chama `turnos_do_colab`, que busca novamente as batidas apuráveis gravadas. O equivalente funcional ao turno do banco é esse pareamento refeito sobre os dados persistidos. `TurnoMaterializado` é uma saída dele. [app/escala/utils.py:1458](app/escala/utils.py:1458), [app/escala/utils.py:1585](app/escala/utils.py:1585), [app/ponto/turnos.py:1876](app/ponto/turnos.py:1876), [app/ponto/turnos.py:3158](app/ponto/turnos.py:3158), [app/ponto/nucleo.py:40](app/ponto/nucleo.py:40).
-- O turno fechado alimenta `_match_marcos` com os papéis das marcas persistidas. As novas batidas ficam sem consumo e entram na lista de órfãs, fazendo `dia_perfeito` recusar o ensaio. [app/escala/utils.py:1740](app/escala/utils.py:1740), [app/escala/utils.py:1853](app/escala/utils.py:1853), [app/escala/utils.py:450](app/escala/utils.py:450), [app/escala/utils.py:657](app/escala/utils.py:657), [app/escala/utils.py:1967](app/escala/utils.py:1967), [app/ponto/services/simular_dia.py:12](app/ponto/services/simular_dia.py:12).
-
-**Decisão para o construtor.** Alimentar o pareador existente com a versão ensaiada das marcas, conservando o histórico necessário. O carregador possui entrada para marcas reapresentadas em memória (`batidas_exibicao`). Ambas as chamadas de `_parear` precisam receber a mesma alimentação, inclusive a segunda, que usa a ata recém-montada. Os stand-ins devem preservar identidade, colaborador, tipo, timestamp e condição de apuração. [app/ponto/turnos.py:3117](app/ponto/turnos.py:3117), [app/ponto/turnos.py:3140](app/ponto/turnos.py:3140), [app/ponto/turnos.py:2992](app/ponto/turnos.py:2992), [app/escala/utils.py:1605](app/escala/utils.py:1605), [app/escala/utils.py:2053](app/escala/utils.py:2053).
-
-**Pausa parcialmente batida.** A fonte dos marcos já é DNA da célula, com vínculo vigente como fallback. A duração já é calculada pela diferença dos marcos absolutos. Hoje o código tenta primeiro o template e procura qualquer vizinho próximo do marco. Deve usar o ocupante real do marco da pausa e seu timestamp, somando ou subtraindo a duração cadastrada. Com ambas as pontas ausentes, usa-se o cadastro. A grade dispõe das ocorrências concretas do casamento. [app/ponto/services/veredito_celula.py:23](app/ponto/services/veredito_celula.py:23), [app/ponto/services/veredito_celula.py:413](app/ponto/services/veredito_celula.py:413), [app/ponto/services/veredito_celula.py:443](app/ponto/services/veredito_celula.py:443), [app/ponto/services/veredito_celula.py:460](app/ponto/services/veredito_celula.py:460), [app/escala/utils.py:608](app/escala/utils.py:608).
-
-**Mutantes a derrubar**
-
-- Reconsultar as batidas persistidas durante o parecer prévio ou final.
-- Aceitar o ensaio com órfãs.
-- Usar o template quando há uma ponta real.
-- Escolher uma borda externa como vizinho da pausa.
-- Perder identidade ou tipo das batidas em memória.
-
-Todos correspondem aos sítios identificados acima. A execução dos REDs e sua efetividade permanecem [nao verificado].
-
-_6162 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6163 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
