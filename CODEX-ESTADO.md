@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 14:27** · publicado em **21/12/2026 14:27** (UTC-3)
+> Ultima resposta processada: **21/12/2026 14:41** · publicado em **21/12/2026 14:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 14:41 · sessao bc1b6913fc1d · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar Ruff e módulo | onde: app/folha/tests/test_fechamento_para_folha.py:586
+
+- **Cura:** `def lavrar_retrato(retido, empresa=empresa):` (`:586`). Diff de uma linha, asserções preservadas.
+- **RED:** B023 na base, linhas `:591` e `:592`, conforme anexo.
+- **Mutante:** remover `empresa=empresa`. A prova em memória passou com a cura e falhou com o mutante. [nao verificado]
+- **Ruff:** executável ausente no host, rc 127 [nao verificado].
+- **Módulo Django:** execução pendente devido à restrição de acesso ao banco (`app/config/settings/ci.py:6`) [nao verificado].
+
+Diff entregue na cópia. `git diff --check` passou. [nao verificado]
 
 ## 21/12 14:27 · sessao 3933561646ec · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -704,53 +716,4 @@ python /tmp/restore_o263_comp10.py --schema juliani --mes 12 --ano 2026 --apply
 
 Certificação pelo Code e verificação Opus pendentes. Situação efetiva das empresas em PROD **[nao verificado]**.
 
-## 21/12 12:30 · sessao 36ab5f0567d2 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO financeiro e Ruff | onde: app/manage.py:11
-
-### Entrega g2
-
-Diff disponível na cópia, restrito aos quatro arquivos autorizados. HEAD conferido em `1470d9f6da90591fdbeba09f7e7d5eaa57d0b519`.
-
-- Guarda de identidade aplicada antes da consulta à célula. `app/ponto/motor_calculo_v2.py:2132`
-- Recorte físico por horas locais reaproveitado, preservando a prioridade diurna. `app/ponto/motor_calculo_v2.py:121,2190`
-- Candidato A2 registrado após recenso. `app/core/tests/test_medida_turno_do_par.py:312`
-- Fixture de DiaPago marcada explicitamente como indenizável. `app/ponto/tests/test_dia_pago_soma.py:50`
-- G03 fundamentado na L-031/L-032 e no aval x_4, linha 3. Controle normal exige 360/52,5 horas noturnas e controle em folga trabalhada exige 8 horas. `app/ponto/tests/test_o10b_editar_dia_troca.py:171-205`
-
-### Verificação
-
-| Etapa | Resultado |
-|---|---|
-| Oito selos estruturais de x_3 | 8 RED → 8 OK |
-| Recenso | 47 derivações, B1=44 |
-| Guarda de identidade, sonda isolada | RED → OK |
-| Testes P5 de recorte noturno, em memória | 21 OK | [nao verificado]
-| Sintaxe dos quatro arquivos e `git diff --check` | OK |
-| Sete casos financeiros restantes e oito módulos | [nao verificado] |
-| Ruff | [nao verificado] |
-
-Os selos foram executados pelo rito em memória do próprio teste. Os casos P5 utilizaram configuração de fuso em memória. `app/core/tests/test_medida_turno_do_par.py:45-64,131-132`, `app/ponto/tests/test_v3_parei_p5_parte_menor_que_todo.py:98,400,462`
-
-O comando `PYTHONDONTWRITEBYTECODE=1 python3 -B manage.py test --noinput`, com os 15 labels individuais de x_3 e os oito módulos de D3, falhou na importação de `django.core`. `app/manage.py:11`
-
-`ruff check --no-cache` retornou comando inexistente. [nao verificado]
-
-### Mutantes
-
-| Mutante | Resultado |
-|---|---|
-| Reintroduzir `e.date()` e `s.date()` | RED, 48 > 47 |
-| Remover registro A2 de `CLASSIFICAR` | RED |
-| Restaurar acesso direto a `ec.colaborador_id` | RED na sonda isolada |
-| Remover a marca da fixture DiaPago | [nao verificado] |
-| Suprimir a pré-assinalação no G03, fazendo AN retornar a 8h | [nao verificado] |
-
-Referências dos mutantes: `app/core/tests/test_medida_turno_do_par.py:519,617`, `app/ponto/motor_calculo_v2.py:2132`, `app/ponto/tests/test_dia_pago_soma.py:50,175`, `app/ponto/tests/test_o10b_editar_dia_troca.py:196`.
-
-Turno partido segue fora da regra. `app/ponto/motor_calculo_v2.py:3304,3192,3658`  
-Quantidade de casos D2 pendentes [nao verificado].
-
-`LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2119, testemunha=app/ponto/motor_calculo_v2.py:633 e x_4 linha 3, RED=app/core/tests/test_medida_turno_do_par.py:519, quem-mais-le=app/ponto/calculador/alimentacao.py:35 e app/ponto/calculador/periodo.py:747, juizes novos=0, padrao=Single Writer Principle`
-
-_6206 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6207 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
