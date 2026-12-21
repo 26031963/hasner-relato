@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 13:19** · publicado em **21/12/2026 13:18** (UTC-3)
+> Ultima resposta processada: **21/12/2026 13:20** · publicado em **21/12/2026 13:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 13:20 · sessao d3cc69853490 · - · - · origem=Ronald (tmux)
+
+- A porta O199 existe, aceita pelo código `FOLGA_CONTESTA` e declara somente `perg.data_evento`. A recusa preserva o carimbo e informa motivo. `app/chamados/services/validacao.py:509-645`
+- A guarda da tela não garante a proibição de tocar competência entregue pelo POST. A porta de folga retorna antes do K6, inclusive quando já existe `FolgaDia`. O K6 atual consulta somente metades de intervalo. `app/chamados/services/validacao.py:555-579,807-813`, `app/chamados/services/materializacao.py:856-894`
+- O fechamento das irmãs sob um único clique precisa ser provado. O teste atual realiza quatro aceites antes das asserções. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:171-199`
+- O contador de folga contestada validada existe, porém contempla estado `VALIDADA`, sem materialização. A presença efetiva de todo dia aceito que continua acusando na lista Cadastro x Realidade está [nao verificado]. `app/chamados/services/vigia_fio.py:252-279`, `app/chamados/models.py:3713-3716`
+- A referência à escala antiga infratora concerne à edição do template. O199 declara `FolgaDia` por outra porta. Quantas recusas atingirão as 291 respostas está [nao verificado]. `app/chamados/services/limbo_folgas.py:66-86`, `app/ponto/services/declarar_dia.py:179-210`
+- O38 consta fechada e sua exigência de motivo e mensagem verdadeira é compatível com o botão proposto. `app/docs/BACKLOG.md:1502`
+
+## 21/12 13:20 · sessao 86752d0ae50f · - · - · origem=Ronald (tmux)
+
+**Guarda e testemunha confirmadas.** A guarda exclui integralmente `invalida` e conserva os demais bloqueios. A testemunha classifica `FOLGA_CONTESTA` como escape que não planta batida, retornando `invalida`. `app/chamados/services/fio.py:476-482`, `app/chamados/services/materializacao.py:693-702,985-999`.
+
+**Quatro leitores diretos em produção:**
+
+- Modal e cartão de detalhe, pelas tags. `app/chamados/templatetags/chamados_tags.py:291-301`, `app/templates/chamados/partials/modal_fio.html:285`, `app/templates/chamados/partials/_pergunta_card.html:54`.
+- Disponibilidade do cartão na Central, consumida pelo Retrato e retenção. `app/chamados/services/fio.py:537`, `app/chamados/services/tarefa_do_dia.py:1035-1059`, `app/folha/portas_retencao.py:304,344`.
+- Resolver dia do calendário, com veto independente de `invalida`. Alterar somente a guarda conservará esta restrição. `app/colaboradores/services/calendario.py:127-134`.
+
+Os links do Retrato levam à Central com o texto “Validar no fio”, enquanto o Resolver dia possui POST avulso à validação e rótulo de horário. `app/chamados/services/tarefa_do_dia.py:917-922`, `app/templates/folha/_retrato_o_que_fazer.html:71-87`, `app/templates/ponto/partials/_veredito_dia.html:11-32`.
+
+Selos pertinentes identificados em `app/chamados/tests/test_botao_do_dia_c17.py:43-53`, `app/folha/tests/test_os6_botao_do_dia_c4.py:72-99`, `app/folha/tests/test_os6_botao_do_dia_c2.py:297-324`, `app/ponto/tests/test_resolver_f1a_grade.py:182-196,221-229`, `app/folha/tests/test_retrato_destinos_no_core.py:66-97`.
 
 ## 21/12 13:19 · sessao c7e39183a7d6 · - · - · origem=Ronald (tmux)
 
@@ -1337,91 +1360,4 @@ Padrão registrado em `app/docs/GLOSSARIO.md:11`.
 
 Certificação final pelo Code e verificador [nao verificado].
 
-## 21/12 11:46 · sessao 130c7b7aa148 · NOTURNO-NAO-APURADO · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o corte com a redacao corrigida e seguir INTERVALO > NOTURNO > TELA | onde: app/docs/PROMPTS.md:4179
-
-**Aval conferido.** O corte Ronald tem autoridade para alterar temporariamente a ORDEM VIVA. [CLAUDE.md:207-211](CLAUDE.md#L207)
-
-### 1. Correções e conferência
-
-- **ATALHO desatualizado:** GERAR-TXT-NAO-FECHA-2112-1140 já está registrado. Sua execução fica adiada pelo item (4) do novo corte. `app/docs/PROMPTS.md:4179`, `app/docs/BACKLOG.md:1411`.
-- A prioridade temporária substitui a precedência anterior até o PODE-EMITIR da comp 11. `app/docs/BACKLOG.md:9`, `app/docs/BACKLOG.md:2027`.
-- NOTURNO mantém o limite da e5c, o mesmo `!`, o DIFF 11/12 e a saída pela lista ao DP. `app/docs/PROMPTS.md:4170`, `app/docs/BACKLOG.md:2146`.
-- Se INTERVALO pousar sozinha, precisa recompor sua cópia sobre a main e conferir novamente os portões nessa árvore. `app/docs/BACKLOG.md:2937`, `CLAUDE.md:33-34`, `CLAUDE.md:157-173`.
-- A tela permanece restrita à fatia 1/2, com geração humana e preservação de empresa e competência. `app/docs/BACKLOG.md:2537`.
-
-### 2. Porta do recálculo
-
-A porta existente é o comando `recalcular_fechamento`, que chama o escritor canônico `recalcular_fechamento_mes`. Para cada competência, 11 e 12 de 2026, usa-se `--mes`, `--ano` e `--apply`. `app/ponto/management/commands/recalcular_fechamento.py:77-97`, `:130-132`.
-
-**Atenção à reversão:** o JSON do próprio comando é gravado depois do recálculo. O corte exige snapshot anterior, abrangendo `FechamentoMensal` e `DiaPago`. `app/ponto/management/commands/recalcular_fechamento.py:117-146`, `app/docs/BACKLOG.md:1654`.
-
-A porta de reversão mensal é `restaurar_fechamento`, com motivo obrigatório. Os scripts existentes de snapshot e restore conjunto são específicos da comp 10 e têm lacunas registradas. A reversão executável completa das comps 11/12 ainda está [nao verificado]. `app/ponto/services/fechamento.py:1698-1753`, `bin/restore_relavratura_10_2026.py:33-86`, `app/docs/BACKLOG.md:1845`.
-
-Valem o hash de preservação da exportada e a prova de frota posterior. `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-24`.
-
-### 3. PODE-EMITIR por empresa
-
-Ler o juiz `folha/export.py::classificar_export`, com a mesma apuração usada pelo gerador. Contar `status=entra` e `status=fora`, agrupando os excluídos por `motivo`, inclusive `he_sem_decisao`. `app/folha/export.py:879-889`, `:1110-1152`, `app/folha/views.py:204-213`.
-
-A liberação efetiva exige também `estado_da_porta=PRONTA`, com carimbo válido da conferência do dia. `app/folha/porta_export.py:1367-1407`.
-
-Contagens atuais por empresa, estado das conferências e situação de exportação das comps 11/12: [nao verificado].
-
-## 21/12 11:44 · sessao 94015d23a7cc · - · - · origem=Ronald (tmux)
-
-**Censo K9 — `competencia_fechada_para_celula`**
-
-O predicado combina TXT vigente e holerite publicado do próprio colaborador. `fontes=True` discrimina ambos. `app/folha/export.py:729-738`.
-
-### A — Atos administrativos
-
-- Alterar vínculo individual, `app/colaboradores/views.py:428,478` → alias `_regen`, `app/colaboradores/services/vinculo.py:352-368`. Mensagem de recusa parcial anexada ao sucesso.
-- Vincular calendário individual, `app/colaboradores/views.py:220,252-265` → `app/escala/folgas.py:231,308`. A recusa da regeneração fica sem aviso ao usuário.
-- Aceitar resposta de folga, `app/chamados/views.py:534` → `app/chamados/services/acoes_disputa.py:27` → `app/chamados/services/validacao.py:596,809` → `app/ponto/services/declarar_dia.py:191-198`. Grava folga, porém pode informar “celula de ... nao foi re-lavrada”. O mensal é chamado também em `app/chamados/services/validacao.py:635-636`.
-- Tornar feriado dia de trabalho, `app/ponto/views.py:3666,3702-3716` → `app/ponto/portas/celula.py:711-725`. Recusa “Nao foi possivel tornar ... dia de trabalho -- ... competencia LAVRADA por ...”.
-
-A regeneração existente usa `app/ponto/portas/celula.py:251,336,467-476`, encaminhando pelo `_o_chao_do_dia_mudou`, que rejulga e agenda mensal por competência em `app/ponto/portas/celula.py:480,543,568-580,1400`.
-
-**Divergência da cópia:** o Plano confirmado já abre a guarda com `apesar_da_lavra=motivo`, inclusive sem TXT e com holerite publicado. `app/escala/views_plano_folgas.py:172-175,245-252`, `app/escala/folgas.py:393-414`. O mensal já é recomposto individualmente em `app/escala/folgas.py:839-845`. Há selo explícito permitindo holerite publicado em `app/escala/tests/test_folga_alcanca_o_dia.py:185-205`, portanto o veto exigido pelo aval precisa ser coberto expressamente.
-
-### B — Avisos e contagens
-
-- `app/ponto/management/commands/gerar_celulas.py:213,228`, composição da mensagem de lavra.
-- `app/escala/services/vigencia_impossivel.py:42-48`.
-- `app/ponto/management/commands/tripwire_celulas.py:321,349`.
-- `app/chamados/management/commands/auditar_invariantes_chamados.py:149,376,400,426,923,939,1483,1579`, incluindo aliases `_ce`, `_ce8b`, `_ce_a4`.
-- `app/ponto/management/commands/aplicar_col900.py:64-75`, fotografia de reversão.
-- Registro existente em `app/core/juizes.py:355-362`, `app/core/contratos_estruturais.py:363-365`, `app/docs/CORTES.json:791-793`.
-
-### C — Guardas automáticas, comandos e lotes
-
-- Guarda compartilhada, `app/ponto/management/commands/gerar_celulas.py:182`, deve preservar a semântica para esses leitores.
-- Regeneração por comando, `app/ponto/management/commands/gerar_celulas.py:323`.
-- Correção retroativa, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:82,231`.
-- Reversão, `app/ponto/portas/celula.py:1345-1347`, consumida por `app/ponto/management/commands/aplicar_col900.py:188`.
-- Permuta, `app/ponto/portas/celula.py:1046-1051`, e troca, `app/ponto/portas/celula.py:907`. View chamadora [nao verificado].
-- Cartório O66, `app/ponto/services/cartorio.py:1314,1487,1634`.
-- Signals de vigência e âncora, `app/escala/signals.py:73,81,125,132`.
-- Regeneração futura, `app/ponto/services/cadastro_futuro.py:65,95`.
-- Foto de calendário, `app/escala/folgas.py:231,461,572`, incluindo cron `app/escala/management/commands/lavrar_foto_folgas.py:170`.
-- Aplicação a todos os vínculos, `app/escala/views.py:611,644-659`.
-- Edição de template para frota, `app/escala/services/cadastro_tipo.py:325,354`.
-- Ajuste automático, `app/escala/services/escala_auto_executor.py:107,147`.
-- Feriado e município do posto, `app/colaboradores/services/vinculo.py:943,992`.
-- Passivo com porta explícita, `app/chamados/services/passivo_validado.py:549`, `app/ponto/portas/regen_exportada.py:279-286`.
-
-O autor sozinho não distingue o ato administrativo de lote. `app/ponto/management/commands/censo_fase_12x36.py:428` chama o executor do vínculo com autor.
-
-### Selos a inverter
-
-- `app/ponto/tests/test_hx_regen_nao_toca_exportado.py:68-89,191-208` — ato humano sobre TXT vigente e extensão de alcance.
-- `app/ponto/tests/test_kaua_feriado_pela_tela.py:224-237,310-317` — trocar recusa por sucesso, trilha e consequência mensal.
-- `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:330-351` — vínculo individual exige DNA velho e mensagem de dias recusados.
-
-Preservar o piso dos dias alheios ao ato em `app/escala/tests/test_f3_beco1_cadastro_entrou.py:93-135`. Preservar as guardas por pessoa, fonte, comandos, lotes e reversão em `app/folha/tests/test_k6_fechada_para_celula.py:67-118`, `app/ponto/tests/test_contract_competencia_lavrada.py:61-136`, `app/ponto/tests/test_reverter_exportada_sem_banco.py:530-554`, `app/ponto/tests/test_cadastro_futuro_c4.py:84-90` e `app/ponto/tests/test_porta_celula_dia.py:159-178,226-242`.
-
-A cópia já contém prova de alteração da folga com TXT entregue fora da guarda, recálculo mensal e TXT anterior preservado. `app/escala/tests/test_folga_alcanca_o_dia.py:239-263`. Resultado executado na sombra [nao verificado].
-
-_6193 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6195 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
