@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 17:56:46.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (7.5 MB). Acoes na janela: **288**.
+**Medido em 21/12/2026 18:01:45.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (7.5 MB). Acoes na janela: **289**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 18:00:17 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 17:55:13 | Bash | Registra o teste instável e espera | `H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md'; s=open(p).read() a='colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_tr5b/r.rc' i=s.index(a); j=s.index('\n',i) s=s[:j+1]+f'- {h} colhido PORTA-MEDE-A-QUE-VAI-SAIR pouso_p8r/r.rc (17:54 rc=2): inteira_p8r rc=1 com 1 falha em 21188, fora do diff -- chamados.tests.test_emissao_reemite_c2 test_controle_b_en ...` |
 | 17:54:54 | Bash | Relança a inteira e o pouso da p8r | `O=logs/PORTA-MEDE-A-QUE-VAI-SAIR; grep -c "test_controle_b_encerrado_nas_duas_leituras_sem_veto_renasce" $O/volta_p8r/volta.log 2>/dev/null; grep -aE "^(OK\|FAILED)" $O/volta_p8r/volta.log \| tail -1 for f in r.rc suite.log vermelhos.txt; do mv $O/inteira_p8r/$f $O/inteira_p8r/$f.flake1; done; mv $O/pouso_p8r/r.rc $O/pouso_p8r/r.rc.flake1; mv $O/pouso_p8r/pouso.log $O/pouso_p8r/pouso.log.flake1 se ...` |
 | 17:54:46 | Bash |  | `grep -nE "test_emissao_reemite_c2\|_intercalar" app/docs/RELATO.md app/docs/BACKLOG.md \| tail -6 \| cut -c1-260; sed -n 405,430p app/chamados/tests/test_emissao_reemite_c2.py` |
