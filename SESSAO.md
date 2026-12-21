@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 12:45:14.** Transcript: `3d5134d2-b87c-4e6c-8dd0-acb42270d738.jsonl` (6.3 MB). Acoes na janela: **227**.
+**Medido em 21/12/2026 12:50:28.** Transcript: `3d5134d2-b87c-4e6c-8dd0-acb42270d738.jsonl` (6.3 MB). Acoes na janela: **229**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:45:32 | Bash | Record recorte_p2, commit, rearm wait | `cat logs/PORTA-MEDE-A-QUE-VAI-SAIR/recorte_p2/r.rc; cut -c1-130 logs/PORTA-MEDE-A-QUE-VAI-SAIR/recorte_p2/placar.txt; T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys t=sys.argv[1]; p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=max(k for k in range(1425,min(len(L),1650)) if L[k][:4] in ('- 11','- 12')) L[i+1:i+1]=[f"- {t} colhido PORTA-MEDE-A-QUE-VAI-SAIR recorte_p2/r.rc (12:45 rc=0):  ...` |
+| 12:45:24 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 12:40:15 | Bash | Record recorte_g2 green, commit, rearm wait | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys t=sys.argv[1]; p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=max(k for k in range(1425,min(len(L),1650)) if L[k][:4] in ('- 11','- 12')) L[i+1:i+1]=[f"- {t} colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_g2/r.rc (12:40 rc=0): controle verde 240/240 (inclui os modulos das 15 falhas da g1c), RED vermelho (13), M1/M2/M3 mortos; volta_g2  ...` |
 | 12:40:09 | Bash |  | `cat logs/INTERVALO-PRE-ASSINALADO-CONTRATO/recorte_g2/r.rc; cut -c1-160 logs/INTERVALO-PRE-ASSINALADO-CONTRATO/recorte_g2/placar.txt` |
 | 12:36:18 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
