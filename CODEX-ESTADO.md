@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 18:06** · publicado em **21/12/2026 18:07** (UTC-3)
+> Ultima resposta processada: **21/12/2026 18:15** · publicado em **21/12/2026 18:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 18:15 · sessao d224c1a302d4 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: corrigir redacao e registrar ordem pos-PODE-EMITIR | onde: CLAUDE.md:208
+
+**(a) FOCO — confere.**
+
+O aval é corte Ronald explícito de ORDEM, válido nos seus limites. O cb1 recebe a primeira vaga depois do PODE-EMITIR da comp 11. Até lá, segue estacionado, sem colheita, relance ou passo novo. CLAUDE.md:208-211; app/docs/PROMPTS.md:4180; app/docs/RELATO.md:17.
+
+**(b) MOTIVO — confere com duas ressalvas.**
+
+- cb1 = `1cb984406`, base `d2f39f18a`, árvore `c964b72ff`. app/docs/RELATO.md:1381.
+- Inteira verde, 21.184 testes, zero vermelhos, às 12:01:34, no mesmo SHA. x_4_rcs_cb1.txt:3. [nao verificado]
+- As três aprovações do opus final constam do RELATO, com digest `eca31fcf`. app/docs/RELATO.md:1383.
+- **Fila 1:** x_5 comprova diretamente o APROVA-DIFF da ESMERIL no cb1. Os laudos individuais das outras duas obras estão [nao verificado].
+- **Fila 2:** o pouso caiu às 13:00:38 por bateria de host sem verde, rc=2. Host rc=71, carga final 22,25, alheias=998. x_4_rcs_cb1.txt:1-2. O rc=71 admite outras causas de infraestrutura além de timeout. A causalidade exclusiva atribuída à carga está [nao verificado]. bin/suite_impacto_host.sh:17-55.
+- O selo lento derrubou voltas da VINCULO, ESMERIL e RF2, conforme registrado. app/docs/RELATO.md:1195,1227,1282,1408.
+
+**(c) Rito — compatível mediante correção.**
+
+**Fila 3:** substituir a redação do item (2) por:
+
+> Depois do PODE-EMITIR, juntar em cópia sobre a main de então. Certificar a árvore resultante caso a certificação anterior deixe de corresponder. Se mudar o digest guardado, exigir opus final completo, com revisão do delta e APROVA-DIFF da junção em cada uma das três obras. Pousar somente com inteira certificada, bateria de host verde e ensaio aprovado. Merge e deploy num ato só, em pouso próprio de instrumento. [nao verificado]
+
+Fundamento: CLAUDE.md:171-174,294-303; bin/disjuntor.py:2587-2604,2654-2681; .claude/skills/raias-e-pouso/SKILL.md:41-50; app/docs/LEIS.md:133-135.
+
+O item (3) e o PROIBIDO cabem no rito. A repetição única por infraestrutura preserva a regra da bateria exclusiva. Manter carga inferior a 8 na largada e ausência de bateria alheia. Vermelho de código impede o pouso e exige registrar a causa, observando a regra de separação do comboio. app/docs/PROMPTS.md:4163,4167; app/docs/CORTES.md:875; .claude/skills/raias-e-pouso/SKILL.md:44-45.
+
+**(d) IMPACTO — parcialmente verificável.**
+
+O escopo registrado das três obras é de instrumento e conduta. app/docs/BACKLOG.md:1534,2980,3001.
+
+**Fila 4:** a cópia não contém metadados Git. O diff efetivo `d2f39f18a..1cb984406`, a ausência de alterações em `ponto/` e `folha/` e o impacto de 0 colabs/0 min ficam [nao verificado].
+
+**Decisão:** aval de ordem admissível, com as correções acima. As provas pendentes devem ser conferidas na retomada autorizada do cb1, antes do pouso. CLAUDE.md:208-227,301-303; app/docs/PROMPTS.md:4180.
 
 ## 21/12 18:06 · sessao 7c52c2569550 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1083,14 +1118,4 @@ A main devolvia ao limite até 85 minutos de intra suprimida, pois `intervalo_de
 
 Selar o caso de duas pausas nas três testemunhas, incluindo o mutante que recoloca o limite de uma pausa, torna verificável a correção dessa divergência. (app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:97-112) A ausência de outros contraexemplos futuros permanece [nao verificado].
 
-## 21/12 16:25 · sessao bb6fa4b168a4 · - · - · origem=Ronald (tmux)
-
-**B — reduzir escopo, com o teto de três voltas como limite.** O BACKLOG registra expressamente esse apetite, e o corte vigente determina redução ou encerramento após seu esgotamento. O aval x_5 autoriza remontar a fatia sobre a main, sem ampliar o `!`. (app/docs/BACKLOG.md:2937; app/docs/CORTES.md:927; x_5_aval_1245.txt:1-8)
-
-- Preservar B1–B4, com carimbo único e testemunhas que leem a decisão. Padrão `Single Source of Truth / Single Writer Principle`, eliminando derivação paralela. (CLAUDE.md:11-16; app/docs/GLOSSARIO.md:11-12,26; app/docs/LEIS.md:146; app/docs/PLANO-PADROES.md:55-67)
-- Duas pausas válidas são cadastro suportado, com geometria já validada na origem. Proibir indistintamente esse cadastro exigiria autorização adicional. (app/escala/models.py:261-288,730-756,791-798; app/escala/tests/test_previsto_desconta_as_duas_pausas.py:42-66; CLAUDE.md:189-192)
-- Se a classe dupla sair, o destino do caso estrutural é a bateria v3/O280, já dona do contrato da pré-assinalação no juiz. Os casos reais vão à lista DP, distinguindo cadastro e batida. (app/docs/BACKLOG.md:1770,2937; app/docs/LEIS.md:124,127)
-- Incidência atual da classe dupla pré-assinalada [nao verificado]. Medir por causa, com a função real, nas competências 11/12, sem filtro por colaborador, conferindo falsos positivos e negativos, colabs/dias/minutos por competência e exportação. O precedente de 1 colaborador em outra classe de duas pausas consta do BACKLOG, sem provar a incidência atual. (app/docs/CORTES.md:757,764,768; app/docs/BACKLOG.md:1405)
-- A redução só admite pouso se provar que o ramo excluído preserva sua apuração anterior. Se a pré-assinalação dupla está produzindo dinheiro incoerente, aviso isolado não libera o pouso. Sem redução segura dentro do teto e do aval, encerra-se sem pouso pela saída existente. (CLAUDE.md:162-170,175-180; app/docs/CORTES.md:927)
-
-_6235 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6236 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
