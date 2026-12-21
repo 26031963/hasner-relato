@@ -1,9 +1,77 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 11:38** · publicado em **21/12/2026 11:38** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:39** · publicado em **21/12/2026 11:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 21/12 11:38 · sessao ebafc36fb0c9 · - · - · origem=Ronald (tmux)
+## 21/12 11:39 · sessao 96ee86489567 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | proximo: sessao executar RED-CERTO, mutantes e suite | onde: app/ponto/motor_calculo_v2.py:2113
+
+### Entrega
+
+- Decisão financeira única em `MotorBase._pausa_pre_assinalada`, consumida pelo 12x36 e Comercial. `app/ponto/motor_calculo_v2.py:2113,3190,3656`
+- Casos solicitados e guardas adversariais escritos pela porta `get_motor_cct(...).calcular_mes(...)`. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:20`
+- Dois selos adequados ao aval INTERVALO-CONSTROI-JA-2112-1120. `app/ponto/tests/test_intervalo_universal.py:60`, `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:158`
+
+**HEAD:** `34becde3fe4f2dc5aeb619a31f39f8249571a64d`. Diff disponível na cópia. Commit pendente do wrapper, conforme a proibição expressa nas REGRAS do brief.
+
+### Verificação
+
+| Etapa | Resultado |
+|---|---|
+| Checagem AST da leitura da marca na base | Vermelho, zero leituras |
+| Checagem AST na cópia | Verde, uma leitura | [nao verificado]
+| Sintaxe Python dos quatro arquivos | OK |
+| `git diff --check` | OK |
+| REDs financeiros e oito módulos | [nao verificado] |
+| Ruff | [nao verificado] |
+
+A execução Django, tentada antes e depois da cura, falhou na inicialização.
+
+```text
+ModuleNotFoundError: No module named 'django.core'
+```
+
+`ruff check --no-cache` retornou `ruff: command not found`. [nao verificado]
+
+### Mutantes para a sessão
+
+**M1** — Nos dois consumidores, manter o zeramento da indenização e retirar o desconto pré-assinalado. O invariante deve acusar HE 60. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:178`
+
+```diff
+- intervalos = pre_assinalada or self._intervalos_na_janela(_e_he, s, intervalos)
++ intervalos = self._intervalos_na_janela(_e_he, s, intervalos)
+```
+
+**M2** — Aplicar o desconto também à escala marcada. O caso te#177 deve falhar. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:105`
+
+```diff
+- if te.intervalo_indenizavel:
++ if te.intervalo_indenizavel and False:
+```
+
+**M3** — Retirar as guardas de presença da pausa batida. O caso 60/20 deve falhar. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:128`
+
+```diff
+- if intervalos or getattr(self, '_folga_do_par', {}).get(periodo.entrada):
++ if getattr(self, '_folga_do_par', {}).get(periodo.entrada):
+
+- if len(turnos) != 1 or intervalos_do_turno(turnos[0]) or pausas_abaixo_do_piso(turnos[0]):
++ if len(turnos) != 1:
+
+- if pausa.get('fonte') == 'batido' or resposta['desalinhado'] or resposta['em_aberto']:
++ if resposta['desalinhado'] or resposta['em_aberto']:
+```
+
+### Pendências para conferência
+
+- Nos fixtures te#187, usei janela de HE ativa. Essa configuração histórica está [nao verificado]. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:86,95`
+- A releitura do desconto está coberta no teste. O cálculo do excedente do oráculo ainda utiliza o previsto bruto por duração, constituindo um ponto de divergência a conferir. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:111`, `app/ponto/calculador/periodo.py:408,856`
+- Quantidade de casos pendentes pela D2 e cobertura SDF [nao verificado].
+
+`LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2113, testemunha=app/escala/models.py:1313 e app/ponto/juiz_batida.py:136, RED=app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:86, quem-mais-le=app/ponto/calculador/alimentacao.py:37 e app/ponto/services/fechamento.py:1449, juizes novos=0, padrao=Single Writer Principle`
+
+## 21/12 11:38 · sessao ebafc36fb0c9 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
 RESUMO: vermelho | proximo: relancar a inteira_cb1 uma vez | onde: app/core/tests/smoke_feriado_chromium.js:226
 
@@ -2585,86 +2653,4 @@ HEAD conferido: `efe868a4f92fc0885335db609f0e847554061fd6`.
 
 O diff está na cópia. O commit fica a cargo da sessão, conforme a proibição expressa de `git commit` nas regras do wrapper. [nao verificado]
 
-## 21/12 10:39 · sessao b7bc71791c81 · RESOLVER-F1 · construtor · origem=Code
-
-**RESOLVER-F1, fatia 2/2 — construção entregue na cópia.** Os sete arquivos autorizados foram modificados.
-
-**HEAD:** `323acadc3097cd7c9d423fcc21eed32a49d96352`. A regra expressa do wrapper proíbe o commit pelo construtor.
-
-### Cura
-
-- Ambas as passagens do pareador recebem o histórico com as batidas ensaiadas, preservando as ocorrências exteriores à janela. (`app/escala/utils.py:1458-1468,1622,2074`)
-- A ponta faltante é calculada pela duração cadastrada e pela ocorrência casada pela grade. (`app/ponto/services/veredito_celula.py:428-474`)
-- O automático conserva sua alimentação anterior. A medição dos flips fica com a sessão. (`app/ponto/services/flip_auto.py:310-327`)
-- `dia_perfeito` conserva as exigências de ausência de órfãs, marcos completos e tipos compatíveis. (`app/ponto/services/simular_dia.py:12-24`)
-
-### REDs entregues
-
-| Caso | Resultado exigido pelo teste | Sítio | [nao verificado]
-|---|---|---|
-| 09/12 | 14:00 S e 15:00 E | `test_veredito_view.py:379` |
-| 13/12 | 14:01 E | `test_veredito_view.py:384` |
-| Espelhado | 13:40 S | `test_veredito_view.py:391` |
-| Histórico exterior | Preservação e exclusão de retratada | `test_veredito_view.py:399` |
-| Órfã | Recusa sem alteração das batidas | `test_veredito_view.py:424` |
-| Tipo incompatível | Recusa sem alteração das batidas | `test_veredito_view.py:436` |
-
-Os casos positivos conferem identidade das reais, aprovação das novas, julgamento final e idempotência. (`app/ponto/tests/test_veredito_view.py:330-377`)
-
-### Execução e bloqueio
-
-**Comando executado contra a base, antes da cura**
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
-  ponto.tests.test_veredito_view.VereditoPausaViewTest \
-  --settings=config.settings_test
-```
-
-Saída, rc 1, em `app/manage.py:11`
-
-```text
-ModuleNotFoundError: No module named 'django.core'
-```
-
-Os quatro módulos solicitados foram chamados após a cura e encontraram o mesmo bloqueio. RED e GREEN pela porta permanecem [nao verificado].
-
-O diagnóstico isolado das funções reais apresentou os seguintes resultados (`app/ponto/turnos.py:1177`, `app/escala/utils.py:617`, `app/ponto/services/simular_dia.py:12`).
-
-| Caso | Alimentação gravada | Alimentação ensaiada |
-|---|---|---|
-| 09/12 | Recusa, duas órfãs | Perfeito |
-| 13/12 | Recusa, uma órfã | Perfeito |
-| Espelhado | Recusa, uma órfã | Perfeito |
-
-A projeção `com_flips` apresentou `AttributeError` por ausência de `colaborador_id` na base e passou após a cura. (`app/ponto/tests/test_flip_auto.py:8`, `app/ponto/services/simular_dia.py:27-35`)
-
-- **AST:** passou nos sete arquivos. [nao verificado]
-- **`git diff --check`:** rc 0.
-- **Ruff:** indisponível no ambiente, `ruff: command not found`.
-
-### Mutantes para a sessão
-
-Cada alteração abaixo é independente. A morte dos mutantes permanece [nao verificado].
-
-| Sítio | Diff do mutante | Testemunha |
-|---|---|---|
-| `escala/utils.py:1622` | `- batidas_exibicao=historico_ensaio` → `+ batidas_exibicao=None` | 09/12 e 13/12 |
-| `escala/utils.py:2074` | Mesma substituição no parecer final | Conferência do turno candidato, `test_veredito_view.py:366-373` |
-| `veredito_celula.py:454` | `- alvo = vb.timestamp ...` → `+ alvo = dt` | 13/12 |
-| `veredito_celula.py:451` | `- vb = ocupantes.get(viz_idx)` → `+ vb = min(base, key=lambda b: abs(b.timestamp - abs_mk[viz_idx][1]))` | Espelhado |
-| `simular_dia.py:13` | `- or dd.get('orfas')` | Recusa de órfã |
-| `simular_dia.py:22-23` | Remover a recusa por tipo incompatível | Recusa de tipo |
-| `escala/utils.py:1465-1466` | Substituir a consulta exterior por `historico_ensaio = []` | Conservação do histórico |
-| `veredito_celula.py:458` | Substituir `pk=-(idx + 1)` por `pk=-1` | Identidade das duas sintéticas |
-| `simular_dia.py:33-35` | Remover os metadados acrescentados ao stand-in | RED de `com_flips` |
-
-### LEI-AKITA
-
-```text
-LEI-AKITA: origem=escala/utils.py:1602,1622,2074, testemunha=ponto/turnos.py:1864,3229, RED=test_veredito_view.py:379,384,391,399,424,436 e test_flip_auto.py:8, quem-mais-le=Resolver, fila e cron flip_automatico, calendario, PDF, fechamento, espelho, mapa_divergencia, juizes novos=0, padrao=juiz unico
-```
-
-Padrão registrado em `app/docs/GLOSSARIO.md:12`. Medida de sombra, certificação pelo Code e opus final pendentes [nao verificado].
-
-_6169 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6170 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
