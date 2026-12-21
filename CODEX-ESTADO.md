@@ -1,7 +1,230 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 11:24** · publicado em **21/12/2026 11:25** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:27** · publicado em **21/12/2026 11:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 11:27 · sessao 7eb35ecfd283 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: limpo | bloqueia 0 | fila 0 | proximo: opus final | onde: app/folha/export.py:519
+
+### 1. Autoridade única e baixa da dívida
+
+**Reclassificação honesta.** A implementação distingue corretamente as duas perguntas.
+
+- Presença física em férias pela data local da batida apurável, recortada pela competência. (`app/folha/export.py:509-521`)
+- Dia do turno pelo mapa de PKs de `dia_das_batidas`, cuja carga usa `batidas_apuraveis`. (`app/folha/export.py:529-530`, `app/ponto/turnos.py:3050-3054`, `app/ponto/turnos.py:3158`)
+
+A baixa de **30 para 29 J** corresponde à reclassificação de um único sítio. O contrato continua fiscalizando sua identidade e a catraca lexical mantém sua ocorrência B1. (`app/ponto/tests/test_contract_no_batida_date.py:244,409,431-437`, `app/core/tests/test_medida_turno_do_par.py:272,521-553`)
+
+### 2. Testemunhas e mutantes
+
+As testemunhas executam o classificador que efetivamente decide a entrada no TXT e a montagem das portas do Retrato, com fontes sintéticas e resposta do juiz injetada. (`app/folha/tests/test_ferias_com_batida.py:156-216`, `app/folha/tests/test_retrato_portas_ferias_com_batida.py:76-92`, `app/folha/export.py:828-845`)
+
+| Mutante | Motivo da morte |
+|---|---|
+| M_turno | Perde a retenção pela presença física do dia 07/11 e na competência de dezembro. `test_retrato_portas_ferias_com_batida.py:82`, `test_ferias_com_batida.py:214` |
+| M_cruas | Retém indevidamente a saída retratada. `test_ferias_com_batida.py:197-204` |
+| M_recorte | Inclui as duas datas físicas em cada competência. `test_ferias_com_batida.py:211-215` |
+| M_mapa | Publica a data civil como dia do turno, contrariando a asserção do endereço julgado. `test_ferias_com_batida.py:216`, `test_retrato_portas_ferias_com_batida.py:84` |
+| M_date | A entrada local de 20/11 às 23h50 passa para 21/11 em UTC, perdendo a retenção em novembro. `test_ferias_com_batida.py:132-137,214`, `app/config/settings/base.py:94-96` |
+
+Os cinco vermelhos registrados são coerentes com essas falhas. O ponto exato de cada asserção falhada e a identidade textual dos mutantes executados [nao verificado]. (`x_4_placar.txt:2-6`)
+
+O RED por M_turno satisfaz o caso adversarial previsto em D7, diante da implementação já correta descrita em D8. (`x_4_placar.txt:2`, `app/folha/export.py:517-530`)
+
+### 3. Afrouxamento e regressão
+
+Nenhuma asserção anterior foi afrouxada no diff fornecido. Os controles existentes permanecem e os novos exigem status, motivo, datas civis, dias julgados e destinos das portas. (`app/folha/tests/test_ferias_com_batida.py:79-111,197-216`, `app/folha/tests/test_retrato_portas_ferias_com_batida.py:76-92`)
+
+- Controle N: 753 testes, OK. (`x_4_placar.txt:1`) [nao verificado]
+- Volta: 21.160 testes, zero vermelhos, zero fora da catraca, Ruff zero. (`x_5_volta.txt:1`) [nao verificado]
+
+### 4. Dinheiro, competência exportada e gravação
+
+O diff de produção altera exclusivamente comentários. A decisão de retenção, a seleção da competência e a publicação dos dias conservam a mesma lógica. Nenhuma alteração econômica ou de gravação decorre desse diff. (`app/folha/export.py:501-533,1001-1012`)
+
+Impacto medido nas competências 10/11/12, identidade Git independente da cópia e opus final [nao verificado].
+
+**Veredito:** nenhum achado bloqueante pelo PRINCÍPIO. Segue ao opus final, obrigatório pelo rito de mão única. (`CLAUDE.md:159-174`)
+
+## 21/12 11:25 · sessao afbc67d73502 · PORTA-MEDE-A-QUE-VAI-SAIR · leitura · origem=Code
+
+RESUMO: achado | proximo: RED em banco de teste | onde: app/folha/views.py:162
+
+# 1. CENSO
+
+## Voltas de `gerar_dominio_txt`
+
+São **10 retornos explícitos**, sendo seis por `resposta_acao`, dois redirects diretos e duas respostas HTTP próprias. (`app/folha/views.py:127-320`)
+
+| Situação | Retorno | Empresa, mês e ano levados hoje |
+|---|---|---|
+| Sem permissão | `app/folha/views.py:129` | Dashboard, sem parâmetros. |
+| Método diferente de POST | `app/folha/views.py:131` | Exportar, sem parâmetros. |
+| Entrada inválida | `app/folha/views.py:142-143` | Exportar, sem parâmetros. |
+| Porta recusou ou disparou conferência | `app/folha/views.py:162` | Exportar, sem parâmetros. **Defeito de origem.** |
+| Integração Domínio inválida | `app/folha/views.py:171` | Exportar, sem parâmetros. |
+| Nenhum fechamento calculado | `app/folha/views.py:196` | Empresa e competência na mensagem, ausentes da URL. |
+| Todos retidos por HE | `app/folha/views.py:271-274` | HTML com lista e link de retorno à exportação sem parâmetros. |
+| Nenhum evento a exportar | `app/folha/views.py:275` | Exportar, sem parâmetros. |
+| Layout inválido | `app/folha/views.py:281` | Exportar, sem parâmetros. |
+| TXT gerado | `app/folha/views.py:320` | Download com nome canônico da empresa e competência, registro da tripla e eventuais avisos por cookie. (`app/folha/export.py:534-548`, `app/folha/views.py:298-319`) |
+
+Nas seis chamadas de `resposta_acao`, um POST comum recebe redirect 302 com mensagem. Um POST HTMX recebe 204 com `HX-Trigger` de toast. Nenhuma delas transporta explicitamente o recorte para uma nova leitura da tela. (`app/core/respostas.py:167-178`)
+
+Há ainda duas saídas implícitas a considerar no RED adversarial, a autenticação obrigatória e o 404 por empresa inexistente. (`app/folha/views.py:125`, `app/folha/views.py:145`)
+
+A perda do recorte está demonstrada pelo código. `_seletores_folha` lê empresa, mês e ano do GET. Sem empresa selecionada válida, toma mês e ano do calendário. (`app/folha/views.py:88-113`)
+
+## As duas telas
+
+| Tela | Entrada e POST atual |
+|---|---|
+| Folha de Pagamento | `app/templates/folha/index.html:87` contém o formulário POST direto. O botão tem rótulo fixo `Gerar TXT` em `app/templates/folha/index.html:132-135`. |
+| Exportar Domínio | `app/templates/folha/exportar.html:30-57` carrega a prévia por HTMX. O formulário POST é produzido por `app/folha/views.py:464-472`, com os três campos ocultos e rótulo fixo de geração. |
+
+O índice também recebe o formulário da prévia, portanto pode apresentar dois botões de geração. (`app/templates/folha/index.html:86-99`, `app/folha/views.py:464-472`)
+
+Ambas já sabem restaurar o recorte vindo do GET e carregar automaticamente a prévia quando existe empresa selecionada. (`app/folha/views.py:122`, `app/folha/views.py:490-493`, `app/templates/folha/index.html:97`, `app/templates/folha/exportar.html:30`)
+
+## Autoridade e atualização automática
+
+**O leitor de estado já existe.** (`app/folha/urls.py:25`)
+
+- Modelo `MetricaSnapshot`, identificado por `chave`, `escopo`, `escopo_id` e `data_ref`, com `valor` e `detalhe` JSON. (`app/inteligencia/models.py:81-105`)
+- Pedido `porta_export_pedido:AAAA-MM`, com `detalhe.estado` e `detalhe.tentativa`. Carimbo `porta_export_leitores:AAAA-MM`, com resultado em `valor` e identidade da tentativa. (`app/folha/porta_export.py:18`, `app/folha/porta_export.py:924`, `app/folha/porta_export.py:938-946`, `app/folha/porta_export.py:1095-1111`, `app/folha/porta_export.py:795-800`)
+- Autoridade `estado_da_porta(empresa, mes, ano)`, que devolve `codigo`, `carimbo` e `pedido`. Os estados publicados são `sem_medicao`, `em_conferencia`, `falha`, `divergente` e `pronta`. (`app/folha/porta_export.py:1367-1407`)
+- `abrir_a_porta` consulta essa autoridade, dispara a conferência quando cabível e devolve a resposta de `conferir`. (`app/folha/porta_export.py:1448-1462`)
+- A prévia já inclui `bloco_do_estado`, que consulta a mesma autoridade. (`app/folha/views.py:397-398`, `app/folha/porta_export.py:1420-1433`)
+- A rota GET `folha:estado_da_porta` já devolve esse bloco com a tripla informada. O template atual faz polling a cada cinco segundos enquanto em conferência. (`app/folha/views.py:323-337`, `app/templates/folha/_estado_da_porta.html:1`)
+
+A lacuna é atualizar também o botão quando a autoridade muda de estado. Hoje o polling substitui somente o bloco informativo, enquanto os botões permanecem com seus rótulos fixos. (`app/templates/folha/_estado_da_porta.html:1`, `app/templates/folha/index.html:134`, `app/folha/views.py:471`)
+
+## Testes existentes que leem as voltas [nao verificado]
+
+| Volta ou contrato | Testes existentes | [nao verificado]
+|---|---|
+| Entrada inválida | `app/folha/tests/test_post_sanitizado_folha.py:19-26` — mês inválido, ausência de dados e empresa inválida, exigindo ausência de 5xx. |
+| Conferência disparada | `app/folha/tests/test_porta_sem_beco.py:69-90` — argumentos do job, estado e mensagem. |
+| Recusa enquanto conferindo | `app/folha/tests/test_porta_sem_beco.py:92-97`, `app/folha/tests/test_porta_sem_beco.py:278-284` — 302, ausência de attachment e de exportação. |
+| Recusa sob trava concorrente | `app/ponto/tests/test_revisar_par_relampago.py:460-464` — 302, mensagem e ausência de exportação. |
+| Nenhum evento/código fora do catálogo | `app/folha/tests/test_integracao.py:154-171` — ausência do código indevido no `HX-Trigger`. |
+| Todos retidos por HE | `app/folha/tests/test_he_retem_so_o_colab.py:312-322` — mensagem, lista, link para decidir HE e ausência de TXT. |
+| Segundo clique gera | `app/folha/tests/test_porta_sem_beco.py:385-404` — primeiro POST, execução do job, segundo POST com attachment. Usa competência 05/2026. |
+| Geração válida | `app/folha/tests/test_integracao.py:211-228`, `app/folha/tests/test_integracao.py:289-293`, `app/folha/tests/test_he_retem_so_o_colab.py:137-147`. |
+| Conteúdo e attachment | `app/folha/tests/test_inventario_folha.py:121-130`, `app/folha/tests/test_sm1_monster_export.py:136-139`, `app/folha/tests/test_txt_le_a_celula_e_o_juiz.py:175-185`. |
+
+Cobertura específica da tela já disponível:
+
+- Cinco estados e horário real da conclusão, prévia contendo polling, GET sem escrita e encerramento do polling ao concluir. (`app/folha/tests/test_porta_estado_na_tela.py:33-89`)
+- Seleção restaurada e trio do formulário POST. (`app/folha/tests/test_volta_do_fechamento.py:111-147`, `app/folha/tests/test_volta_do_fechamento.py:196-217`)
+- Chegada às duas telas, recorte, formulário e respostas atrasadas de HTMX, com infraestrutura Chromium. (`app/folha/tests/test_fechamento_para_folha.py:58-124`, `app/folha/tests/test_fechamento_para_folha.py:136-205`, `app/folha/tests/test_fechamento_para_folha.py:324-379`)
+
+Testes específicos do destino das recusas por integração, ausência de fechamento e layout, assim como o percurso completo do caso de origem pelas duas telas, [nao verificado]. [nao verificado]
+
+# 2. ENTRADA-DE-OBRA-1112-1620
+
+**(1) JÁ FAZ?** Parcialmente. A conferência, publicação do estado e polling existem. Falta conservar a seleção na volta e atualizar o comando disponível ao DP. (`app/folha/views.py:162`, `app/folha/porta_export.py:1428-1433`, `app/templates/folha/_estado_da_porta.html:1`)
+
+**(2) QUANTO AFETA?** Empresa 4, competências 11 e 12, dois cliques, duas conferências verdes, zero TXT, zero colaboradores e zero minutos alterados, conforme `x_1_aval.txt` fornecido. [nao verificado]
+
+**(3) CABE NA ORIGEM?** Sim. Corrigir as respostas da view e a apresentação dos estados nas telas existentes. A origem da perda é a URL sem parâmetros. A autoridade, a rota GET e a infraestrutura de atualização já estão disponíveis. (`app/folha/views.py:162`, `app/folha/views.py:88-113`, `app/folha/urls.py:25`)
+
+**Veredito:** saída simples na origem, pela fatia exclusivamente de tela já avalizada. A entrada não justifica mecanismo novo nem obra de cálculo. (`CLAUDE.md:233-238`)
+
+# 3. BRIEF DO CONSTRUTOR CODEX
+
+PAPEL: construir
+
+OBRA: PORTA-MEDE-A-QUE-VAI-SAIR — fatia 1/2.
+
+AVAL: TXT-TELA-NAO-PERDE-A-EMPRESA-2112-1120, conforme anexo fornecido. [nao verificado]
+
+ARQUIVOS: app/folha/views.py app/templates/folha/index.html app/templates/folha/exportar.html app/templates/folha/_estado_da_porta.html app/folha/tests/test_porta_sem_beco.py app/folha/tests/test_porta_estado_na_tela.py app/folha/tests/test_fechamento_para_folha.py app/folha/tests/test_volta_do_fechamento.py app/folha/tests/test_he_retem_so_o_colab.py
+
+TAREFA:
+
+- Preservar a tripla válida do POST em todas as voltas, inclusive a recusa com lista de HE. Reutilizar as telas e seletores existentes. Conservar as guardas de autenticação, permissão e entrada inválida. (`app/folha/views.py:88-145`, `app/folha/views.py:271-275`)
+- Ler `estado_da_porta` para apresentar a ação correspondente. Sem medição ou falha, conferir. Em conferência, indicar espera. Divergente, apresentar recusa. Pronta, oferecer gerar respeitando as guardas existentes. (`app/folha/porta_export.py:1367-1407`, `app/folha/porta_export.py:1448-1462`)
+- Atualizar texto e botão pela rota GET existente, inclusive após a conclusão, preservando o recorte e evitando respostas atrasadas de outra competência. Reutilizar o polling. (`app/folha/urls.py:25`, `app/templates/folha/_estado_da_porta.html:1`, `app/folha/tests/test_fechamento_para_folha.py:324-379`)
+- Preservar download, avisos, lista de retidos e trilha do ato de gerar. (`app/folha/views.py:271-274`, `app/folha/views.py:287-320`)
+
+**RED pelo caso de origem**
+
+Em banco de teste, reproduzir empresa 4 com competências 11/2026 e 12/2026, calendário em 21/12/2026. Exercitar ambas as telas. Caso proveniente do aval. [nao verificado] [nao verificado]
+
+1. Selecionar a empresa e competência. Botão indica conferir.
+2. Primeiro clique humano. Conferência registrada, nenhum attachment, nenhuma `ExportacaoDominio`.
+3. Seguir a volta real e conferir empresa, mês e ano selecionados.
+4. Executar o job pelo caminho existente, concluindo em zero.
+5. Exercitar o polling da tela. Estado pronto e botão gerar aparecem para a mesma tripla.
+6. Antes do segundo clique, confirmar zero TXT gerado.
+7. Segundo clique humano. Receber o attachment e verificar o registro da empresa e competência solicitadas.
+
+Reaproveitar o ensaio de dois cliques em `app/folha/tests/test_porta_sem_beco.py:385-404`, a autoridade real de `app/folha/porta_export.py:1367-1407` e a infraestrutura Chromium de `app/folha/tests/test_fechamento_para_folha.py:58-124`.
+
+Cobrir também as demais voltas do censo, POST comum e HTMX, lista de HE, falha, divergência e troca de empresa/competência durante polling. (`app/core/respostas.py:167-178`, `app/folha/tests/test_he_retem_so_o_colab.py:312-322`, `app/folha/tests/test_porta_estado_na_tela.py:33-89`)
+
+**Mutante**
+
+- Restaurar o redirect sem parâmetros de `app/folha/views.py:162`. O RED deve detectar a perda da seleção.
+- Remover a atualização automática ou manter o rótulo fixo. O RED deve detectar ausência do botão correto após a conferência. (`app/templates/folha/_estado_da_porta.html:1`, `app/folha/views.py:471`)
+- Disparar POST automaticamente ao receber estado pronto. O RED deve detectar TXT antes do segundo clique humano. (`app/folha/tests/test_porta_sem_beco.py:385-404`)
+
+leitores:
+- app/folha/views.py:88 — seletores das duas telas.
+- app/folha/views.py:158 — resposta da porta no POST.
+- app/folha/views.py:323 — GET de estado.
+- app/folha/views.py:398 — estado na prévia.
+- app/folha/porta_export.py:1367 — autoridade do estado.
+- app/templates/folha/_estado_da_porta.html:1 — polling.
+- app/templates/folha/index.html:87 — formulário direto.
+- app/folha/views.py:466 — formulário da prévia.
+
+escritores:
+- app/folha/porta_export.py:1095 — pedido da conferência.
+- app/folha/porta_export.py:1038 — transição de estado.
+- app/folha/porta_export.py:784 — carimbo da medição.
+- app/folha/porta_export.py:1257 — conclusão da tentativa.
+- app/folha/models.py:174 — registro do TXT.
+- app/folha/views.py:291 — auditoria da geração.
+
+decisoes:
+- D0 PROIBIDO do aval: mudar quando a porta abre; tocar `app/folha/porta_export.py` enquanto o grupo (b) da DIA-DA-BATIDA-JUIZ-UNICO nao pousar; tela ou rota nova; gerar TXT real em producao para testar. [nao verificado]
+- D1 Reutilizar a autoridade e os seletores existentes. (`app/folha/porta_export.py:1367`, `app/folha/views.py:88`)
+- D2 Polling somente de leitura. Geração mediante segundo clique humano, conforme aval. (`app/folha/views.py:323-337`)
+- D3 A medição adicional da competência anterior pertence à fatia 2/2. (`app/docs/BACKLOG.md:2537`)
+
+leis lidas: LEI-AKITA 1, 2, 4, 5, 7, 8, 9 e 10 (`CLAUDE.md:11-34`); L-123 (`CLAUDE.md:61-66`); ENTRADA-DE-OBRA (`CLAUDE.md:233-238`); padrão Single Source of Truth (`app/docs/GLOSSARIO.md:11`).
+
+perguntas de lei: 0
+
+PRONTO: RED evidenciado, verde e mutantes mortos, censo no RELATO, opus final e pouso próprio, com apetite de duas voltas de verificador. Conferência em produção somente pela abertura da tela. Conforme aval fornecido. [nao verificado] [nao verificado]
+
+# 4. LEITURA À PARTE — INVALIDAR TXT POR ENGANO
+
+## ENTRADA-DE-OBRA
+
+**(1) JÁ FAZ?** A tela Reabrir período não resolve a invalidação do TXT. Ela exige motivo, chama a porta de reabertura, desativa `PeriodoFechado`, reabre a fila e devolve fechamentos aprovados para aberto. (`app/templates/ponto/fechamento.html:238-246`, `app/ponto/views.py:1546-1574`, `app/ponto/services/fechamento.py:1791-1811`)
+
+O escritor de invalidação já existe. `ExportacaoDominio.invalidar` exige motivo, grava data, eventual substituta e auditoria com ator e antes/depois. Preserva conteúdo e hash. O chamador de produção localizado é o comando `regerar_txt_dominio`. (`app/folha/models.py:143-171`, `app/folha/management/commands/regerar_txt_dominio.py:123-129`)
+
+**(2) QUANTO AFETA?** O anexo não fornece ocorrências de TXT gerado por engano, colaboradores afetados ou dinheiro exportado incorretamente. [nao verificado]
+
+**(3) CABE NA ORIGEM?** A eventual ação humana cabe no histórico existente, reutilizando o escritor de invalidação, motivo obrigatório, permissão administrativa e trilha. Hoje o histórico oferece baixar cópia e PDF. (`app/templates/folha/historico_exportacoes.html:26-33`, `app/folha/models.py:143-171`)
+
+Há um leitor que precisaria ser considerado nessa eventual obra. O histórico marca vigente pelo registro mais recente, enquanto `competencia_entregue` já exclui o vigente invalidado. Revogar sem substituta pode deixar a tela oferecendo como vigente um arquivo que o juiz considera revogado. (`app/folha/models.py:203-225`, `app/folha/export.py:700-706`, `app/templates/folha/historico_exportacoes.html:24-28`)
+
+## Lei que responde
+
+- **L-092:** preservação do gravado na competência exportada, com as alterações posteriores da L-113. (`app/docs/LEIS.md:127`)
+- **L-113:** preserva a versão anterior e a trilha. A guarda especial subsiste nas competências cadastradas na `GUARDA_COMPETENCIA`. (`app/docs/LEIS.md:160-161`)
+- **O99:** correção provada com TXT anterior invalidado pela porta e preservado. Registra o tratamento de competência não paga/não importada e a diferença encaminhada ao DP após pagamento. (`app/docs/BACKLOG.md:1435`)
+- **LEI-AKITA 7:** escritor único, motivo, ator e antes/depois. (`CLAUDE.md:26-28`)
+
+**Saída para o RELATO:** escritor existente, ação humana ausente nas telas examinadas, impacto não medido. Registrar o achado sem abrir obra nova, pela ENTRADA-DE-OBRA. (`CLAUDE.md:233-238`)
+
+Nenhum arquivo criado, editado ou apagado. Nenhum teste executado nesta leitura. [nao verificado]
 
 ## 21/12 11:24 · sessao 6d6ab75b3730 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
 
@@ -3012,50 +3235,4 @@ Uma janela exploratória de 151 linhas excedeu a dieta. Reportado ao agente prin
 
 Todos correspondem aos sítios identificados acima. A execução dos REDs e sua efetividade permanecem [nao verificado].
 
-## 21/12 10:21 · sessao d5c2138f3bf8 · RESOLVER-F1 · verificador · origem=Code
-
-RESUMO: verde | proximo: corrigir redacao, abrir A e medir B(1); B(2) espera NOTURNO | onde: app/docs/BACKLOG.md:2573
-
-**Aval conferido, com quatro correções de redação.**
-
-### A — RESOLVER-F1
-
-- Reabertura 2/2 correta, com 1/2 pousada em 05/12 (`880cabf6b`). A prioridade cabe na exceção de bug grave da ESPINHA. `app/docs/BACKLOG.md:2573`
-- Confirmada a origem do defeito. A grade recebe as batidas ensaiadas, mas o pareamento consulta novamente o histórico gravado. Corrigir a expressão “turno gravado no banco” para “turno julgado a partir das batidas gravadas”. `app/escala/utils.py:1591`, `app/ponto/turnos.py:3158`
-- A tentativa pelo horário cadastrado precede a tentativa pela duração a partir da batida real. O RED de 13/12 deve exigir 14:01. `app/ponto/services/veredito_celula.py:443-460`
-- O automático consome o mesmo ensaio. Manter a medição antes/depois exigida pelo aval. `app/ponto/services/flip_auto.py:310-312`
-- Medida separada de col63. A L-032 responde quando a pausa está dentro do envelope. A porta existente é `celula/veredito/`. Sua capacidade de resolver especificamente esse dia permanece [nao verificado]. `app/docs/LEIS.md:82`, `app/ponto/urls.py:58`
-
-### B — INTERVALO-PRE-ASSINALADO-CONTRATO
-
-- O49 confirma os REDs te#187 e te#177. Escala não marcada, sem pausa batida, exige desconto do cadastrado, zero indenização e zero HE decorrente da pausa. Preservar a pergunta pela batida faltante. `app/docs/BACKLOG.md:1513`, `app/docs/LEIS.md:79-82`
-- **Corrigir a referência 2204 para 2207 e L-031 complemento.** A expressão “como hoje” precisa distinguir a preservação do comportamento nesta fatia da regra vigente. A lei prevê indenização do suprimido independentemente da marca, sem tolerância. A main ainda aplica tolerância de dez minutos. `app/docs/PROMPTS.md:3703-3704`, `app/docs/LEIS.md:80`, `app/ponto/motor_calculo_v2.py:3084-3085`
-- A revogação da opção A e da espera de trilha é válida pelo novo corte Ronald. `app/docs/CORTES.md:823`, `app/docs/PROMPTS.md:38`, `CLAUDE.md:210`
-- **Precisar a cobertura da medida anterior.** Foram 13 pessoas e 18 dias mistos, com comp 11 apenas 89/654 e comp 12 sem cobertura. O encerramento anterior ocorreu sem pouso. `app/docs/RELATO.md:52`, `app/docs/CORTES.md:925`
-- O apetite de três voltas, o reinício pela main e o `!` exclusivo da parte B são compatíveis com a lei viva. `app/docs/CORTES.md:927`, `app/docs/BACKLOG.md:2937`, `CLAUDE.md:119`
-
-### Contagens
-
-Os números registrados de 373 dias/123 pessoas e 165 pessoas/369 h coincidem com o aval. `app/docs/PROMPTS.md:4169`
-
-Os demais números da sonda são aritmeticamente compatíveis com os agregados fornecidos. Sua conferência independente e a quantidade efetivamente curada ficam [nao verificado].
-
-### ESPINHA e PAREI
-
-- **B(2) fica travado.** NOTURNO atingiu o teto de uma volta, com 14 vermelhos, e aguarda Ronald. B(1) pode começar imediatamente. `app/docs/RELATO.md:1`, `app/docs/BACKLOG.md:2937`
-- A posição de INTERVALO na ESPINHA fica imediatamente após NOTURNO, antes da LOTE. DIA, FABRICA e os passos independentes continuam. A volta da LOTE já despachada segue. `app/docs/BACKLOG.md:9`, `app/docs/RELATO.md:1370`, `CLAUDE.md:187`
-- **Censo NOTURNO já RESPONDIDO.** A quarta correção é o horário registrado, 08:35. Às 10:15 surgiu o novo `PAREI !` pelo teto estourado. `app/docs/RELATO.md:3`, `app/docs/RELATO.md:1381`
-
-## 21/12 10:20 · sessao 137a76fe5a9a · - · - · origem=Ronald (tmux)
-
-- **RED te#187** — `app/ponto/tests/test_juiz_batida.py:35-41` e `:71-103`. Os dias 13/08 e 18/08 já possuem fixtures com pausa incompleta e 90 minutos cadastrados. Estender pela porta financeira real para exigir HE=0 e intra=0, conforme `app/docs/BACKLOG.md:1513`.
-- **RED te#177** — duração 60, marcada, deve pagar 60 min de intra. Controle equivalente em `app/ponto/tests/test_intervalo_universal.py:53-59`; o teste `:60-65` espera 60 para escala não marcada e precisa passar a esperar zero.
-- **Batida curta** — 60 cadastrados, 20 batidos, 40 indenizados com ambas as flags. Aval em `app/docs/PROMPTS.md:3703` e complemento em `app/docs/LEIS.md:80`.
-- **Meia-noite** — fixture 19h–07h, pausa 01h–02h, jornada líquida 660 em `app/ponto/tests/test_noturno_desconta_intervalo.py:27-61`. Exigir HE=0 e intra=0 para False, HE=0 e intra=60 para True. Manter o dia da entrada e verificar também excedente real.
-- **Invariante de não duplicação** — `app/ponto/tests/test_he_intra_dobrada.py:77-104`. Explicitar True na fixture atualmente sem flag (`:44-48`), preservar os três controles e adicionar equivalentes False. Porta financeira canônica e célula de jornada em `:53-75`.
-- **Selo superado** — `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:156-179` exige ausência de leitura da flag. Substituir pela regra comportamental autorizada, preservando o selo do leitor único em `:181-200`.
-- **BRIEF** — motor e testes acima. Padrão juiz único (`app/docs/GLOSSARIO.md:12`). Escritores existentes `app/ponto/services/fechamento.py:648-676`, `:1271`, `:1449-1486`. Oráculo paralelo e consumidores de versão motor em `:1493-1532`. Recalcular pela porta existente `app/ponto/management/commands/recalcular_fechamento.py:1-24`, após DIFF e reversão conforme L-121 (`app/docs/LEIS.md:144`). Abertura após NOTURNO-NAO-APURADO, antes da LOTE, limite de três voltas (`app/docs/BACKLOG.md:2937`). Sem lei nova (`app/docs/LEIS.md:140`).
-
-Nenhum teste executado nem arquivo alterado. Resultados dos REDs e dados individuais de produção [nao verificado]. [nao verificado]
-
-_6160 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6162 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
