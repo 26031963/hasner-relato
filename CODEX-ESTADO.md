@@ -1,7 +1,203 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 00:24** · publicado em **21/12/2026 00:25** (UTC-3)
+> Ultima resposta processada: **21/12/2026 00:34** · publicado em **21/12/2026 00:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 00:34 · sessao bc7d2d43f34e · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: continuar | proximo: medir e suprimir a consulta dispensável no desempate da emissão, curar o tripwire e repetir os selos 148/224 | onde: app/chamados/services/disputa_emissao.py:138
+
+## 1. Decisão pela lei viva
+
+**CONTINUAR**, com a próxima volta restrita às duas regressões. O LACO-SUITE disparou corretamente. A obra segue viva pelo corte DIA-DA-BATIDA-DIVIDA-A-ZERO, cujo PRONTO exige catraca zero e 20/20 contratos verdes. `CLAUDE.md:212-218`, `app/docs/CORTES.md:786-791`, `app/docs/BACKLOG.md:1930`
+
+A MENOS-E-MAIS favorece eliminar a consulta dispensável na função existente. A ENTRADA-DE-OBRA mantém a cura na obra dona do juiz. `CLAUDE.md:175-180`, `CLAUDE.md:233-238`, `app/docs/CORTES.md:862-864`
+
+O teto de voltas da obra permanece [nao verificado]. O Code deve conferi-lo antes de despachar o construtor, conforme a regra mais recente de apetite. `app/docs/CORTES.md:922`
+
+## 2. O que as voltas demonstram
+
+| Volta | Queries | Excesso sobre 224 | Prova |
+|---|---:|---:|---|
+| Jan4 | 238 | 14 | Informado, sem laudo [nao verificado] |
+| Jan5 | 233 | 9 | Anexo x_1 |
+| Jan6 | 230 | 6 | Anexo x_2 |
+
+O teto continua 224, com folga zero na medição histórica registrada ao lado do número. `app/ponto/tests/test_selo_chokepoint_escrita.py:291`
+
+Executei a função real `censo()` na cópia. Os resultados coincidem com o laudo x_3. `app/core/medida_turno_do_par.py:447`
+
+| Medida | Cópia |
+|---|---:|
+| Arquivos | 804 |
+| Pareadores | 9 |
+| Derivações | 46 |
+| B1 | 43 |
+| B2 | 164 |
+
+O registro real `DIVIDA_DIA_DA_BATIDA` contém 29 sítios J, sendo 14 no motor e 15 fora dele. A catraca continua aberta. `app/ponto/tests/test_contract_no_batida_date.py:387-406`
+
+## 3. Onde procurar as seis queries
+
+**O RED da jan6 exercita outra classe de chamado.**
+
+Os três FICAM são `batida_ausente`, classificados como `FATO_FALTA_DESCOBERTA`. O lote introduzido na jan6 seleciona `FATO_TURNO_ABERTO`, classe do novo teste dos três chamados de turno aberto. `app/ponto/tests/test_selo_chokepoint_escrita.py:512-524`, `app/chamados/catalogo/premissa.py:59`, `app/chamados/reconciliador.py:1957-1978`, `app/chamados/tests/test_turno_aberto_veto_posicional.py:134-158`
+
+O caminho candidato dentro da escrita é:
+
+1. `registrar_batida` grava a batida. `app/ponto/registro_batida.py:221`
+2. O signal aciona o cartório, que pode fabricar a pergunta. `app/ponto/signals.py:168`, `app/ponto/services/cartorio.py:1164-1183`
+3. A emissão deriva o chamado destino e, diante de vários candidatos, chama `_desempatar_pelo_turno`. `app/chamados/services/fabrica_da_celula.py:160-176`, `app/chamados/services/disputa_emissao.py:230-242`
+4. O desempate consulta o juiz do turno antes de descobrir que nenhum candidato possui chave de entrada para casar. `app/chamados/services/disputa_emissao.py:138-167`
+
+### Custo estático de uma passagem pelo desempate
+
+| Leitura | SELECTs possíveis | Origem |
+|---|---:|---|
+| Turno materializado | 1 | `app/chamados/reconciliador.py:98-105` |
+| Escala vigente sem geradora | 2 | `app/escala/servico_jornada.py:41-66` |
+| Batidas apuráveis | 1 | `app/ponto/turnos.py:3168-3173` |
+| Células | 1 | `app/ponto/turnos.py:3210-3214` |
+| Vínculos | 1 | `app/escala/alimentacao.py:150-162` |
+| **Total condicionado** | **6** | |
+
+A composição coincide aritmeticamente com o excesso da jan6. Sua ocorrência efetiva no selo e o diferencial SQL contra a base da obra estão [nao verificado]. A cópia disponibilizada não contém histórico Git consultável.
+
+Há também um custo por candidato na derivação do destino, com `exists()` e possível carregamento da FK da célula. A introdução desse custo pela obra está [nao verificado]. `app/chamados/services/disputa_emissao.py:230-239`, `app/chamados/juizes.py:102-103`
+
+A participação de `reconciliar_fantasmas` no caminho do selo está [nao verificado]. O sítio indicado pertence à varredura do comando. `app/ponto/management/commands/reconciliar_fantasmas.py:226-227`
+
+## 4. Brief do próximo construtor
+
+### A. Curar o desempate na origem
+
+Antecipar em `_desempatar_pelo_turno` a devolução dos candidatos quando todos têm `chave_do_turno` igual a `None`. A decisão existente já devolve essa lista após consultar o núcleo. `app/chamados/services/disputa_emissao.py:138-167`, `app/chamados/juizes.py:2457-2464`
+
+Executei a função real em memória, com leitor controlado do núcleo, comparando a condição proposta com o código atual. [nao verificado]
+
+| Caso | Chamadas atuais | Proposta | Resultado |
+|---|---:|---:|---|
+| Três sem chave | 1 | 0 | Mesma lista |
+| Um candidato com chave correspondente | 1 | 1 | Mesmo destino |
+| Dois estágios da mesma entrada | 1 | 1 | Mesmo destino |
+| Chave sem casamento | 1 | 1 | Mesma lista |
+
+`app/chamados/services/disputa_emissao.py:102-167`
+
+Primeiro medir a base e a candidata pelo `registrar_batida` real, com zero, um e três chamados. Agrupar as consultas pela pilha de execução e registrar quantas cargas do juiz cada chamador paga. A economia efetiva deverá ser demonstrada pelo selo. `app/ponto/tests/test_selo_chokepoint_escrita.py:501-534`
+
+### B. Curar o tripwire na origem
+
+Executei `contagens_por_status()` da cópia. O resultado reproduz exatamente o vermelho do anexo x_2: [nao verificado]
+
+```text
+retratar_premissa_morta_colab:1963 — VIVOS, conforme=False
+```
+
+`app/core/tests/test_tripwire_contagem_de_pendencia.py:287`, `app/chamados/reconciliador.py:1963`
+
+A lei distingue o ciclo de vida VIVOS da pendência publicada por `qs_na_fila`, que exclui registrados e silenciados. A reconciliação precisa alcançar o universo do ciclo de vida. `app/docs/CORTES.md:550-551`, `app/chamados/services/painel.py:158-190`
+
+Eliminar a necessidade da contagem `len(candidatos) > 1`, coletando os dias para qualquer cardinalidade. Conservar a carga preguiçosa após as recusas de escala e marcos, evitando custo adicional para o candidato único. A substituição experimental em memória eliminou o achado do AST. O custo SQL do protótipo permanece [nao verificado]. `app/chamados/reconciliador.py:1957-1978`, `app/ponto/propositor.py:350-360`
+
+## 5. RED, mutantes e portão
+
+| RED exigido | Mutante que deve morrer |
+|---|---|
+| Três candidatos sem chave, mesma ambiguidade e zero chamadas ao núcleo. `app/chamados/tests/test_selo_desempate_destino.py:86-115` | Retirar a recusa antecipada. |
+| Lote com zero, um e três candidatos, preservando o caminho avulso e compartilhando a carga. `app/chamados/tests/test_turno_aberto_veto_posicional.py:134-158` | Restaurar `carga = None` no reconciliador. |
+| Reconciliação de premissa morta de registrado ou silenciado. `app/chamados/catalogo/motor.py:24-29,111` | Trocar o universo VIVOS por `qs_na_fila`. |
+| Tripwire sem sítio novo. `app/core/tests/test_tripwire_contagem_de_pendencia.py:368-381` | Restaurar `len(candidatos) > 1`. |
+
+**PRONTO da volta:**
+
+- Um FICA ≤148 e três FICAM ≤224, com respectivamente três e quatro registros de `on_commit`. `app/ponto/tests/test_selo_chokepoint_escrita.py:277,291,309-310`
+- Confirmar os três chamados efetivamente vivos. O selo atual exige apenas pelo menos um. `app/ponto/tests/test_selo_chokepoint_escrita.py:531-534`
+- Suíte verde, tripwire verde e mutantes mortos no rito vigente. `CLAUDE.md:162-174`, `app/docs/CORTES.md:755`
+- Preservar o juiz existente e os universos apuráveis. Achados laterais comprovados seguem pelo ESMERIL e pela L-099. `app/docs/CORTES.md:786-791`, `app/docs/LEIS.md:124`, `CLAUDE.md:162-174`
+
+**Teto 224 mantido.** C8 exige justificar por escrito qualquer aumento e manda retirar o incremento em caso de dúvida. `PLANO_PISCADA.md:10-15`
+
+A causa exata das seis consultas adicionais e o sucesso da cura na suíte permanecem [nao verificado]. As medições desta leitura foram realizadas em memória, sem alteração de arquivos. [nao verificado]
+
+## 21/12 00:33 · sessao 3a55d621cc72 · - · - · origem=Ronald (tmux)
+
+**Achado de origem** — os 3 chamados FICAM são `batida_ausente` e têm contexto sem `entrada_timestamp`. A classe é `FATO_FALTA_DESCOBERTA`, portanto o lote restrito a `FATO_TURNO_ABERTO` não os seleciona diretamente. `app/ponto/tests/test_selo_chokepoint_escrita.py:512-524`; `app/chamados/catalogo/premissa.py:59`; `app/chamados/reconciliador.py:1957-1978`.
+
+O desempate da emissão é candidato mais preciso. Quando nenhum candidato tem chave de entrada, consulta o turno e depois devolve os candidatos originais. Antecipar essa recusa usando `chave_do_turno` preserva o resultado e evita a consulta. `app/chamados/services/disputa_emissao.py:138-167`; `app/chamados/juizes.py:2457-2464`.
+
+Executei em memória as funções reais com leitor ORM controlado: [nao verificado]
+
+| Caso | Atual | Protótipo |
+|---|---:|---:|
+| Três candidatos sem chave, mesma lista devolvida | 1 chamada ao núcleo | 0 |
+| Um candidato com chave correspondente, escolhido corretamente | 1 | 1 |
+
+A passagem avulsa pelo núcleo pode custar seis SELECTs: um de turno materializado, dois de escala vigente sem geradora e três do carregador canônico. A atribuição desse custo à suíte permanece [nao verificado]. `app/chamados/reconciliador.py:98-105`; `app/ponto/propositor.py:350-360`; `app/escala/servico_jornada.py:41-66`; `app/ponto/turnos.py:3168-3227`.
+
+**Tripwire** — executei as funções AST reais da cópia. Resultado exato: 25 sítios não conformes, 24 declarados e somente o novo `retratar_premissa_morta_colab:1963`. Remover em memória o limiar `len(candidatos)>1` e coletar os dias de qualquer cardinalidade elimina o novo achado. `app/core/tests/test_tripwire_contagem_de_pendencia.py:287-355`.
+
+A cura deve manter VIVOS no ciclo de vida. O juiz da fila exclui registrados e silenciados, enquanto o motor permite reconciliar registrados. `app/chamados/catalogo/motor.py:24-29,111`; `app/chamados/services/painel.py:188-190`.
+
+**RED e mutantes propostos**
+
+- Três candidatos sem chave, destino ambíguo preservado e nenhuma chamada a `turnos_abertos_de`. Mutante remove a recusa antecipada. `app/chamados/tests/test_selo_desempate_destino.py:54-95`.
+- Lote com zero, um e três candidatos. Preservar leitura preguiçosa após a guarda de escala e marcos, carga compartilhada e descarte ao final. Mutante força recarga individual. `app/ponto/propositor.py:350-360`; `app/chamados/reconciliador.py:1915-1933`; `app/chamados/tests/test_turno_aberto_veto_posicional.py:134-158`.
+- Premissa morta de pai registrado ou silenciado continua reconciliada. Mutante substitui VIVOS por `qs_na_fila`. A fixture existente de pai com filho terminal permite adaptar o caso. `app/chamados/tests/test_jv3_reconciliar_vira_vigia.py:59-68,183-187`.
+
+S141 é um comando de varredura, com julgamento por data na linha 227. Sua participação no caminho medido permanece [nao verificado]. `app/ponto/management/commands/reconciliar_fantasmas.py:143,226-227`.
+
+Nenhum arquivo foi criado ou alterado. Base Git indisponível e delta SQL efetivo [nao verificado].
+
+## 21/12 00:33 · sessao 09a934d47354 · - · - · origem=Ronald (tmux)
+
+**Decisão sugerida: CONTINUAR**, com a próxima volta centrada na emissão e no reate do caso realmente vermelho.
+
+### Origem do custo
+
+- Os três chamados do selo são `batida_ausente`, classificados como `FATO_FALTA_DESCOBERTA`. O lote entregue na jan6 seleciona `FATO_TURNO_ABERTO`, portanto seu novo RED exercita uma classe diferente. `app/ponto/tests/test_selo_chokepoint_escrita.py:512`, `app/chamados/catalogo/premissa.py:59`, `app/chamados/reconciliador.py:1960`, `app/chamados/tests/test_turno_aberto_veto_posicional.py:143`.
+- A fabricação de pergunta durante a batida alcança `_derivar_chamado_destino`, que consulta o núcleo mesmo quando nenhum candidato tem chave de entrada para desempatar. `app/ponto/services/cartorio.py:1180`, `app/chamados/services/fabrica_da_celula.py:174`, `app/chamados/services/disputa_emissao.py:769`, `app/chamados/services/disputa_emissao.py:436`, `app/chamados/services/disputa_emissao.py:140`.
+- A carga canônica executa três SELECTs explícitos de batidas, células e vínculos, com uma leitura condicional adicional de vínculos. `app/ponto/turnos.py:3172`, `app/ponto/turnos.py:3212`, `app/escala/alimentacao.py:150`.
+- O comando `reconciliar_fantasmas` tem outra chamada ao mesmo veto, mas sua participação no selo permanece [nao verificado]. `app/ponto/management/commands/reconciliar_fantasmas.py:227`, `app/config/crons.py:427`.
+
+### Medição isolada
+
+Executei os corpos reais das funções da cópia, extraídos por AST, com ORM, escala e atribuição simulados, em memória. Para três candidatos sem entrada e um turno aberto: [nao verificado]
+
+| Operação | Consultas de turno | Leituras de escala | Cargas do juiz |
+|---|---:|---:|---:|
+| Desempate avulso | 1 | 1 | 1 |
+| Desempate e lavra no mesmo lote | 2 | 2 | 1 |
+| Novo lote do reconciliador | 2 | 2 | 1 |
+
+`app/chamados/services/disputa_emissao.py:102`, `app/chamados/reconciliador.py:84`, `app/chamados/reconciliador.py:1898`, `app/ponto/propositor.py:341`.
+
+A atribuição SQL exata dos seis excedentes da jan6 e o diferencial contra a base permanecem [nao verificado].
+
+### Brief
+
+1. Medir no selo real com zero, um e três chamados, agrupando SQL por pilha de chamada. `app/ponto/tests/test_selo_chokepoint_escrita.py:501`.
+2. Antecipar a recusa do desempate quando todas as chaves de entrada são `None`. A decisão atual já preserva os candidatos nessa circunstância. `app/chamados/services/disputa_emissao.py:149`, `app/chamados/juizes.py:2457`.
+3. RED exigindo zero consultas ao núcleo nesse desempate e preservação dos candidatos. Mutante retira a guarda. Manter os casos de candidatos mistos, dois estágios e ausência de turno. `app/chamados/tests/test_selo_desempate_destino.py:86`.
+4. Exigir ambos os tetos 148/224, contagem de `on_commit` e o resultado funcional dos chamados. `app/ponto/tests/test_selo_chokepoint_escrita.py:277`, `app/ponto/tests/test_selo_chokepoint_escrita.py:291`, `app/ponto/tests/test_selo_chokepoint_escrita.py:343`.
+
+Nenhum arquivo foi criado, alterado ou removido.
+
+## 21/12 00:30 · sessao 871cd3cb786c · - · - · origem=Ronald (tmux)
+
+**CONTINUAR**, com cura delimitada às duas regressões comprovadas da volta. O gatilho LACO-SUITE incide pela repetição do teste nas duas suítes. O Code deve conferir e aplicar a decisão antes de despachar construtor. `CLAUDE.md:212-218` [nao verificado]
+
+- **Dívida estrutural:** o corte específico mantém a DIA viva até zerar `DIVIDA_DIA_DA_BATIDA`, com o juiz existente, 20/20 e preservação da regra de cálculo. `app/docs/CORTES.md:786-791`; `app/docs/BACKLOG.md:1930`
+- **Performance:** curar o trabalho incremental atribuído à migração. A dúvida exige retirar o incremento, e o teto permanece 224. A dívida histórica da cadeia de signals tem frente própria. `PLANO_PISCADA.md:10-15,65-68,74-86`
+- **Contagem:** `REGISTRADO` continua em VIVOS para o ciclo de vida e sai das pendências pelo `qs_na_fila`. O critério do tripwire é semântico. `app/docs/CORTES.md:550-551`; `app/docs/LEIS.md:60`
+- **Escopo:** regressão criada pela volta e bug provado no caminho impedem pouso. Achados anteriores fora do marco recebem destino pelo ESMERIL. Cadastro e batida vão à lista do admin. `CLAUDE.md:162-174`; `app/docs/LEIS.md:124`; `.claude/skills/cura-e-selos/SKILL.md:22-29`
+- **Portão:** RED evidenciado, adversarial, medição pela função real e cura na origem. Mutantes na cadeia que abre o opus final, conforme o corte mais recente. `CLAUDE.md:11-32`; `app/docs/CORTES.md:755`
+
+**Entrada e apetite.** O corte posterior de 20/12 exige teto escrito e revisão das obras vivas, limitando a decisão a reduzir ou encerrar quando estourado. As dez fatias referidas no corte da DIA são planejamento e o teto explícito da obra permanece [nao verificado]. O impacto atual em colaboradores e minutos por competência também está [nao verificado]. A fixture evidencia regressão estrutural de escrita. `CLAUDE.md:175-180,233-238`; `app/docs/CORTES.md:752,840,922`
+
+A própria DIA é dona da entrada unificada do juiz. O corte posterior manda incorporar dependências da mesma autoridade como fatia da dona existente. `app/docs/CORTES.md:850-851,862-864`
+
+A decisão de continuidade deve ser conferida contra o apetite escrito antes de novo despacho. `app/docs/CORTES.md:922`
 
 ## 21/12 00:24 · sessao 1f7c5b5791a2 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
 
@@ -916,395 +1112,4 @@ Commit reservado à sessão pela proibição expressa do wrapper. [nao verificad
 
 LEI-AKITA: origem=releitura da causa no agregador (validacao.py::validacoes_que_ficaram), testemunha=erro devolvido pelo materializador no ato, RED=test_RED_o38_causa_da_irma_vetada_sem_carimbo (test_validar_diz_o_desfecho.py:624), quem-mais-le=inline/lote/copiloto/chat, juizes novos=0, padrao=Single Source of Truth
 
-## 20/12 22:38 · sessao caee6b34090c · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: sessao executar ruff, mutante, volta e commit | onde: app/ponto/propositor.py:359
-
-## Cura
-
-- `batidas_e_dias` expõe as batidas e o mapa canônico da mesma carga. [turnos.py:3057](ponto/turnos.py:3057)
-- O coletor consome essa lista em memória, eliminando o SELECT redundante. [propositor.py:359](ponto/propositor.py:359)
-- C7d permanece protegido pelo filtro `retratada_em__isnull=True` e pela ordenação por timestamp da carga original. [turnos.py:3017](ponto/turnos.py:3017), [turnos.py:3165](ponto/turnos.py:3165)
-- As asserções da jan4 foram preservadas integralmente. [test_turno_aberto_veto_posicional.py:75](chamados/tests/test_turno_aberto_veto_posicional.py:75)
-
-## RED e mutante
-
-Os dois REDs existentes cobrem a regressão de consultas com os tetos originais de 148 e 224. [test_selo_chokepoint_escrita.py:526](ponto/tests/test_selo_chokepoint_escrita.py:526)
-
-**Mutante: reintroduzir a segunda consulta.** Substituição literal única em `app/ponto/propositor.py:359`.
-
-Antes:
-
-```python
-    batidas, dias = batidas_e_dias(colab, dia, dia)
-```
-
-Depois:
-
-```python
-    from ponto.turnos import batidas_apuraveis
-    batidas, dias = batidas_e_dias(colab, dia, dia)
-    batidas = batidas_apuraveis(colab).filter(pk__in=dias)
-```
-
-Alvo único e sintaxe conferidos. Morte do mutante, verde dos casos da jan4 e contagem efetiva de queries **[nao verificado]**. [nao verificado]
-
-## Catraca medida
-
-Censo AST executado sobre 804 arquivos. [medida_turno_do_par.py:335](core/medida_turno_do_par.py:335)
-
-| Medida | Jan4 | Jan5 |
-|---|---:|---:|
-| Pareadores | 9 | 9 |
-| Derivações | 46 | 46 |
-| B1 | 43 | 43 |
-| B2 | 164 | 164 |
-
-Composição do juiz preservada.
-
-## Entrega
-
-- Sintaxe Python e `git diff --check` aprovados.
-- Ruff indisponível como executável e módulo Python. **[nao verificado]**
-- Selos e suíte reservados à sessão, conforme o brief. [nao verificado]
-- Commit reservado à sessão, pela proibição expressa de escrita em `.git*`. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/propositor.py::dia_posicional_completo, testemunha=a carga de ponto/turnos.py::_carregar_dias_das_batidas (batidas e dias da mesma leitura), RED=ponto/tests/test_selo_chokepoint_escrita.py (149 > 148 na jan4), quem-mais-le=chamados/reconciliador.py::_tem_turno_aberto e reconciliar_fantasmas, juizes novos=0, padrao=Single Source of Truth
-
-## 20/12 22:35 · sessao d91e75cb533b · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 7 | proximo: pouso ordenado da mi7a2 e conferencia dos workers antes da mi7b | onde: bin/deploy.sh:330-353
-
-## 0. Correção da mi7a2
-
-**CONFERE.** O teste passou a exigir o contrato exato de cada rota. [nao verificado]
-
-| Rota | Mensagem esperada | Autoridade |
-|---|---|---|
-| `detalhe_local` | Nenhuma disputa aberta vinculada a este chamado. | `app/chamados/views.py:507` |
-| `modal_fio` | Nenhuma disputa aberta neste chamado. | `app/chamados/services/fio.py:834` |
-
-A comparação continua exigindo igualdade integral do toast, incluindo `tipo='erro'`. Permanecem as verificações de persistência, log único, avisos legados e ausência de chamada ao auxiliar novo. `app/chamados/tests/test_implausivel_exige_motivo.py:371-375,423-430`.
-
-O único vermelho de x_9 desapareceu. A volta registra 21.121 testes, zero vermelhos, zero fora da catraca e Ruff zero. `x_9_volta_mi7a.txt:1-2`, `x_5_volta.txt:1`. [nao verificado]
-
-## 1. Partição dos hunks
-
-**9/9 hunks de produção A conferidos. 0 hunks B no delta fornecido.** A correspondência com x_6 é a seguinte.
-
-| Arquivo | Hunk BASE | Linhas na mi7a2 |
-|---|---|---|
-| `acoes_disputa.py` | -10,6 | 13-16 |
-| `acoes_disputa.py` | -121,6 | 130-156 |
-| `validacao.py` | -54,7 | 57 |
-| `validacao.py` | -704,7 | 705-707 |
-| `validacao.py` | -721,6 | 724 |
-| `validacao.py` | -795,6 | 799-806 |
-| `validacao.py` | -802,6 | 814-837 |
-| `validacao.py` | -847,6 | 883-885 |
-| `validacao.py` | -868,11 | 907-912 |
-
-Ambos os arquivos pertencem a `app/chamados/services/`. Coordenadas conferidas contra x_1 e a partição de x_6.
-
-Os pontos reservados a B conservam seus contratos antigos.
-
-- `frase_implausivel`. `app/chamados/services/validacao.py:114-118`.
-- Confirmação automática da declaração textual. `app/chamados/services/declaracao_texto.py:747-749`.
-- Despacho e regularização do detalhe e do fio. `app/chamados/views.py:503-514`, `app/chamados/services/fio.py:818-834,946-969`.
-- Transporte da confirmação pelo Resolver. `app/ponto/services/veredito_celula.py:310-315`.
-- Formulários antigos. `app/templates/chamados/partials/_pergunta_card.html:85`, `app/templates/chamados/partials/modal_fio.html:305`, `app/templates/ponto/partials/_veredito_dia.html:24`.
-
-## 2. Compatibilidade com consumidores residentes
-
-**Nenhuma incompatibilidade de contrato encontrada no pouso A.** [nao verificado]
-
-- O argumento novo é exclusivamente nomeado e possui valor padrão. As chamadas antigas continuam admissíveis. `app/chamados/services/validacao.py:705-707`.
-- O estado `implausivel_sem_motivo` utiliza as chaves de retorno existentes. A casca antiga comunica a recusa pelo tratamento genérico de `ok=False`. `app/chamados/services/validacao.py:796-806`, `app/chamados/services/acoes_disputa.py:66-67`.
-- O Resolver lê `ok`, `erros` e `msg`. A declaração textual propaga `ok`, `estado` e `msg`. `app/ponto/services/veredito_celula.py:310-315`, `app/chamados/services/declaracao_texto.py:747-749`.
-- Os dois símbolos fornecedores são acrescentados sem ativação pelas portas antigas. Os avisos legados da regularização continuam pelos caminhos existentes. `app/chamados/services/acoes_disputa.py:13-16,130-156,188-205`, `app/chamados/services/fio.py:950-969`.
-
-A alteração funcional alcançada pelos consumidores antigos é a recusa da confirmação implausível sem motivo. O caminho plausível e o aceite de folga conservam suas portas. `app/chamados/services/validacao.py:795-837,907-912`.
-
-Durante a janela de publicação, workers integralmente antigos ainda podem executar a confirmação vulnerável. A exigência generalizada do motivo depende da substituição desses workers. `bin/deploy.sh:4-14,330-353`.
-
-Substituição efetiva dos workers em produção [nao verificado].
-
-## 3. REDs e mutantes
-
-### REDs de mistura
-
-| RED | Julgamento |
-|---|---|
-| Inline | Correto. POST real, controle plausível, recusa implausível e igualdade da foto. `app/chamados/tests/test_implausivel_exige_motivo.py:253-273`. |
-| Resolver | Correto. POST real, controle de materialização e toast exato da recusa. `app/chamados/tests/test_implausivel_exige_motivo.py:285-304`. |
-| Declaração textual | Correto. A proposta aceita pelo leitor da célula alcança o juiz da validação. Exige resposta preservada e ausência de aceite ou batida nova. `app/chamados/tests/test_implausivel_exige_motivo.py:307-357`. |
-| Regularização | RED correto de disponibilidade do fornecedor. Na BASE, a ausência de `avisar_regularizacao` faz o teste falhar antes do POST. O controle curado exercita ambas as portas reais, inclusive a repetição do POST. `app/chamados/tests/test_implausivel_exige_motivo.py:365-430`. |
-
-Os quatro aparecem como `FAIL` na BASE fornecida. A regularização possui uma limitação específica de prova, pois seu RED na BASE verifica primeiro a existência do símbolo. A preservação do comportamento das rotas é demonstrada pelo controle e pelo M3. `x_4_placar.txt:1-2,5`.
-
-### Mutantes
-
-| Mutante | Propriedade atingida pelo teste | Veredito | [nao verificado]
-|---|---|---|
-| M1 | Recusa obrigatória de motivo vazio nas portas reais. `test_implausivel_exige_motivo.py:111-127,253-354` | Morto |
-| M2 | Trilha anterior ao plantio e aos pushes. `test_implausivel_exige_motivo.py:183-251` | Morto | [nao verificado]
-| M3 | Preservação dos avisos legados durante A. `test_implausivel_exige_motivo.py:379-397,432-436` | Morto |
-| M4 | Falha do registro impede o aceite. `test_implausivel_exige_motivo.py:168-223` | Morto |
-| M5 | Retirada da trilha quando a validação é devolvida. `test_implausivel_exige_motivo.py:225-251` | Morto |
-
-Os cinco mutantes registram falhas nos testes pertinentes, conforme `x_4_placar.txt:3-7`. Os arquivos da tabela estão em `app/chamados/tests/`. [nao verificado]
-
-Tracebacks individuais das falhas e reprodução com módulos efetivamente residentes em processos de versões diferentes [nao verificado].
-
-## 4. ENTRADA-COM-APETITE-V2 (5)
-
-O corte vigente exige teto escrito e, quando ultrapassado, redução ou encerramento pela saída existente. `app/docs/CORTES.md:922`.
-
-O teto original da P14 permanece [nao verificado]. O registro da obra já estabelece a saída simples, motivo obrigatório na porta existente acompanhado da trilha. `app/docs/BACKLOG.md:1143`.
-
-**DECIDIDO PELA LEI ENTRADA-DE-OBRA (3)(5) e MENOS-E-MAIS: reduzir ao pouso da mi7a2, com zero novas voltas de construção deste recorte | contestavel.** `app/docs/CORTES.md:922`, `CLAUDE.md:175-178`.
-
-A confirmação fundamentada pelas interfaces depende da metade B. O encerramento integral da P14 ainda depende dessa entrega. `app/chamados/services/acoes_disputa.py:27-30`, `app/ponto/services/veredito_celula.py:310-315`.
-
-## 5. LEI-AKITA e PRINCIPIO
-
-- **Origem e escritor único — atendidos.** A exigência reside no escritor existente, que consulta o juiz existente. Juízes novos = 0. `app/chamados/services/validacao.py:795-837`, `app/docs/JUIZES.md:43`.
-- **Dinheiro — nenhum bloqueio identificado no delta.** A guarda K6 permanece antes do plantio e é reconferida depois do ato. Impacto financeiro real [nao verificado]. `app/chamados/services/validacao.py:811-813,876-882`.
-- **Mão dupla pelo recorte A.** Os caminhos atingidos estão fora da classificação padrão de mão única. A trava e a fronteira transacional existentes são preservadas. `bin/mao_unica.py:25-37,238-250`, `app/chamados/services/validacao.py:757-761`. Execução do classificador [nao verificado].
-- **Regressão funcional — verde.** Controle de 172 testes, cinco mutantes mortos e inteira de 21.121 testes verde. `x_4_placar.txt:1-7`, `x_5_volta.txt:1`. [nao verificado]
-
-**Condição entre pousos:** comprovar a saída dos workers antigos nas três cascas antes de publicar B. O deploy admite continuar quando não consegue listar os PIDs anteriores, e a prova de rota executa em processo próprio. `bin/deploy.sh:334-353,373-397`.
-
-### Fila
-
-- **+1 ESMERIL:** divergência textual preexistente entre detalhe e modal para disputa inexistente. `app/chamados/views.py:507`, `app/chamados/services/fio.py:834`.
-- Seis itens herdados do laudo anterior, registrados em `app/docs/BACKLOG.md:1143`. Conteúdo individual e eventual sobreposição [nao verificado].
-
-**Veredito: mi7a2 apta ao primeiro pouso ordenado, pelos contratos conferidos e pela volta fornecida.** `app/chamados/services/validacao.py:705-837`, `x_5_volta.txt:1`, `bin/deploy.sh:330-353`.
-
-## 20/12 22:22 · sessao bb2381923785 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 7 | proximo: opus final, conferir origem do push com GIT_DIR/GIT_WORK_TREE | onde: bin/trava_teste.sh:138
-
-## Veredito dos quatro bloqueios
-
-| Bloqueio | Veredito | Evidência |
-|---|---|---|
-| B1 | Fecha o contraexemplo original. A garantia universal do cwd permanece em fila. | `bin/trava_teste.sh:134-159` |
-| B2 | Fecha. Consulta compartilhada, passiva e sem espera pela guarda. | `bin/trava_teste.sh:235-284` |
-| B3 | Fecha. O observador captura a abertura transitória do inode. | `bin/tests/test_handoff_sessao.sh:377-399` |
-| B4 | Fecha por inspeção dos caminhos executados. | `bin/tests/test_handoff_sessao.sh:172-205` |
-
-## 1. B1 — Origem do push [nao verificado]
-
-O wrapper resolve a raiz com `git rev-parse --show-toplevel` para localizar o script. O classificador usa o cwd herdado. O wrapper não executa `cd` nem transmite explicitamente a raiz resolvida. `bin/hooks.sh:75`, `bin/pre-push.sh:142-145`, `bin/trava_teste.sh:138`.
-
-Considerando `CODEX_OBRA` ausente:
-
-| Chamador | Resultado |
-|---|---|
-| Worktree `wt-codex-esmeril-da-fabrica-193551` | Classe 1, obra `ESMERIL-DA-FABRICA`. |
-| Árvore principal | Classe 2, obra publicada como `?`. | [nao verificado]
-| Subdiretório da worktree prioritária | Classe 1 se o caminho herdado contém o nome reconhecível da worktree. |
-| `GIT_DIR/GIT_WORK_TREE` explícitos | Classe determinada pelo cwd efetivamente herdado. Se este divergir da worktree indicada pelo Git, pode sair classe 2 ou outra obra. A ocorrência dessa divergência em um push real [nao verificado]. | [nao verificado]
-
-Fundamento dos quatro resultados: `bin/trava_teste.sh:134-159,302-303`, `bin/disjuntor.py:172,178-179,3335-3348`, `app/docs/CORTES.json:1823,2971`.
-
-`bin/pos_push.sh` termina após atualizar e commitar o derivado. O push ocorre em `bin/push.sh`, que primeiro entra na raiz correspondente ao próprio script. `bin/pos_push.sh:16-39`, `bin/push.sh:5-9`.
-
-**FILA 1 — Garantia da origem.** O RED planta diretamente o cwd desejado e invoca a trava. A propriedade do Git que justificaria o comentário de universalidade permanece [nao verificado]. O caso original da worktree prioritária está coberto. Uma classificação errada causada por outro cwd no hook real permanece [nao verificado]. `bin/tests/test_trava_teste.sh:272-295`, `bin/trava_teste.sh:136-139`.
-
-## 2. B2 — Consulta e leitores do rc 76
-
-**FECHA.** A consulta abre a guarda em leitura, usa `LOCK_SH | LOCK_NB` e devolve a fotografia filtrada. A publicação persistente permanece no caminho do escritor. `bin/trava_teste.sh:186-210,235-284`.
-
-| Leitor | Tratamento |
-|---|---|
-| Handoff | Qualquer rc diferente de zero produz **INDETERMINADA**. `bin/handoff_sessao.sh:263-273` |
-| PreCompact manual e automático | Ambos chamam o handoff acima. `.claude/settings.json:14-32` |
-| SessionStart | Exibe o documento produzido pelo handoff. `.claude/settings.json:40,53` |
-| Stop | Consulta a data do handoff para o rito de CLEAR. `bin/hook_stop_fila1.py:1267-1271,1506` |
-| Selo da trava | Repete rc 76 com limite de tentativas. A ausência da fila esperada reprova o teste. `bin/tests/test_trava_teste.sh:133-143,199-211,224-227` |
-| Selo do handoff | Cobra expressamente rc 76, texto INDETERMINADA e conclusão dentro do timeout. `bin/tests/test_handoff_sessao.sh:347-355,416-425` |
-
-Outro consumidor executável de `trava_teste.sh --quem` fora dos caminhos identificados [nao verificado].
-
-**FILA 2 — Diagnóstico de falhas.** O `except (OSError, ValueError)` converte guarda ocupada, falha de permissão e erro sintático do JSON em rc 76. Isso corresponde ao estado conservador INDETERMINADA declarado em D2. A causa específica desaparece da resposta. JSON válido com estrutura inválida ainda pode produzir outro rc de falha. `bin/trava_teste.sh:178-189,253-284`.
-
-Há também tratamento anterior em `vivo()` que interpreta falha de leitura de `/proc` como morte do bilhete. A ocorrência de erro de permissão nesse caminho [nao verificado]. `bin/trava_teste.sh:60-70`.
-
-## 3. Estado persistente após a consulta
-
-A fila retornada é filtrada em memória por PID, identidade de nascimento e prazo. O próximo escritor aplica a mesma filtragem antes de eleger a cabeça da fila. `bin/trava_teste.sh:65-70,186-210,235-250,297-308`.
-
-Leitor produtivo direto de `.fila` fora dessa implementação [nao verificado]. O selo verifica expressamente que o bilhete morto permanece no arquivo durante a consulta e desaparece após a atuação do escritor. `bin/tests/test_handoff_sessao.sh:368-375,394-403,439-442`.
-
-**FILA 3 — Titular antigo.** O titular persistente pode sobreviver à liberação da VM. Sua apresentação compara somente o PID com o dono encontrado em `/proc/locks`. Há risco de atribuição incorreta caso uma aquisição legada reutilize aquele PID. Ocorrência efetiva [nao verificado]. `bin/trava_teste.sh:235-249,316-317`.
-
-## 4. B3 e B4 — Mordida e isolamento
-
-**B3 fecha.** A sequência do ensaio é:
-
-1. Inscrição de A, aquisição da guarda pelo selo e confirmação de A parado.
-2. Liberação de H e `wait` do seu processo.
-3. Instalação do watch, abertura de controle e consumo do evento.
-4. Execução síncrona da consulta e do handoff, seguida da cobrança de ausência de abertura.
-
-`bin/tests/test_handoff_sessao.sh:304-326,377-399`.
-
-O watch está armado antes das duas chamadas observadas. A abertura por `tenta_vez()` passa por `os.open` e gera o evento cobrado, mesmo quando o descritor fecha antes da resposta. `bin/trava_teste.sh:265-272`, `bin/tests/test_handoff_sessao.sh:382-399`.
-
-**B4 fecha.** Os dois scripts são reapontados antes da primeira execução, com abortamento caso permaneça o literal da trava global. As execuções posteriores usam a fixture. O selo da trava faz conferência equivalente. `bin/tests/test_handoff_sessao.sh:172-205,347-355`, `bin/tests/test_trava_teste.sh:101-119`.
-
-O reapontamento global também cobre o literal do handoff antigo quando transplantado para a base. Execução efetiva sobre a base main [nao verificado]. A rede fornecida transplantou os selos para t1. `x_6_rede.txt:29`.
-
-## 5. Mutantes e mordidas
-
-Os resultados cruzados são coerentes com as responsabilidades de cada selo. `x_6_rede.txt:1-19`.
-
-| Mutante | Selo que deve mordê-lo | Cobrança |
-|---|---|---|
-| M1–M3 | Trava | Precedência, FIFO, morte. `bin/tests/test_trava_teste.sh:252-314` |
-| M4 | Handoff | Abertura do inode. `bin/tests/test_handoff_sessao.sh:399` |
-| M5 | Trava | Identidade, classe e precedência do push. `bin/tests/test_trava_teste.sh:290-295` |
-| M6 | Handoff | Guarda ocupada e prazo da consulta. `bin/tests/test_handoff_sessao.sh:416-425` |
-| M7 | Handoff | Preservação do estado persistente. `bin/tests/test_handoff_sessao.sh:403` |
-| M8 | Handoff | Ausência de criação de estado. `bin/tests/test_handoff_sessao.sh:193-205` |
-| M9 | Handoff | Criação inicial indevida e abertura transitória. `bin/tests/test_handoff_sessao.sh:193-197,382-399` |
-
-**FILA 4 — Prova da rede.** M9 pode morrer já na consulta inicial por criar o inode. A asserção específica que matou cada mutante permanece [nao verificado]. O placar confirma os rc esperados. `x_6_rede.txt:1-19`.
-
-## 6. Achados remanescentes
-
-- **FILA 5 — Transição.** Cópias legadas podem concorrer pelo inode sem participar da eleição por bilhetes. Drenagem efetiva [nao verificado]. `bin/trava_teste.sh:21,265-272`.
-- **FILA 6 — Dependência temporal.** Continuam os ensaios antigos com liberação por `sleep 1` e `sleep 3`. Os novos ensaios de ordem e espiada sincronizam pelas inscrições, arquivos e sinais. `bin/tests/test_trava_teste.sh:145-168,199-219`, `bin/tests/test_handoff_sessao.sh:314-326`.
-- **FILA 7 — Cobertura das fixtures vizinhas.** `test_hook_stop_borda` e `test_disco_estado` continuam sem copiar a nova dependência. Seus vereditos ficaram verdes na rede fornecida. Também há fixtures equivalentes nos selos de espera e censo, cujos resultados [nao verificado]. `bin/tests/test_hook_stop_borda.sh:226,353`, `bin/tests/test_disco_estado.sh:571-584`, `bin/tests/test_hook_esperando_com_prova.sh:199-202,228-236`, `bin/tests/test_censo_antes_da_vaga.sh:1750-1754`, `x_6_rede.txt:18-19`.
-
-## 7. Classes históricas de reprovação
-
-A eleição conserva uma fonte documental da precedência, um escritor de `.fila` e a ordem de aquisição guarda → VM. O novo rc possui leitor efetivo. Os dois selos são alcançados pelo laço da régua. `bin/trava_teste.sh:113-164,193-210,298-332`, `bin/handoff_sessao.sh:263-273`, `bin/regua.sh:138`.
-
-**Laudo t2 sem bloqueio demonstrado**, com a ressalva da origem do push indicada na FILA 1. O rito pétreo exige a conferência final do opus e o `APROVA-DIFF` antes do merge. `bin/codex_pergunta.sh:345-358`, `CLAUDE.md:301-303`.
-
-Hash Git da cópia e resultados de produção independentes [nao verificado]. Nenhum arquivo foi alterado e nenhum selo foi executado nesta verificação.
-
-## 20/12 22:21 · sessao b26739994d1c · - · - · origem=Ronald (tmux)
-
-RESUMO: bloqueia 1 | fila 4 | proximo: devolver ao construtor | onde: bin/tests/test_handoff_sessao.sh:189
-
-## Bloqueante
-
-**BLOQUEIA 1 — A cura do isolamento retirou uma mordida anterior do selo pétreo.**
-
-Na t1, a primeira execução do handoff exercitava a resolução padrão da raiz. Na t2, todas as execuções do selo fornecem explicitamente `HANDOFF_RAIZ`. O PreCompact continua chamando o handoff sem fornecer essa variável. `bin/tests/test_handoff_sessao.sh:173` (t1, trecho removido em x_2), `bin/tests/test_handoff_sessao.sh:189,329`, `.claude/settings.json:20,29`.
-
-Contraexemplo por inspeção. Em `bin/handoff_sessao.sh:50`, substituir:
-
-```python
-RAIZ = os.environ.get('HANDOFF_RAIZ') or os.getcwd()
-```
-
-por:
-
-```python
-RAIZ = os.environ.get('HANDOFF_RAIZ') or None
-```
-
-Na invocação padrão, a linha seguinte levantaria `TypeError` antes de publicar três seções obrigatórias. O selo anterior cobrava essas seções. Todas as execuções do selo atual contornam o ramo defeituoso mediante a variável de ambiente. `bin/handoff_sessao.sh:50-64,94,154`, `bin/tests/test_handoff_sessao.sh:189,213-216,329`.
-
-A perda de cobertura é demonstrável pelo fluxo. A execução desse mutante [nao verificado].
-
-A cura cabe na própria fixture isolada, exercitando também a invocação sem `HANDOFF_RAIZ`. `bin/handoff_sessao.sh:17,35,50`.
-
-## 1. B1 — Identidade do push [nao verificado]
-
-**Fechado para o contraexemplo original da t1.**
-
-O classificador usa agora o diretório corrente para identificar a obra do pre-push. O casamento reutiliza o reconhecedor existente de nomes de worktrees. `bin/trava_teste.sh:134-160`, `bin/disjuntor.py:3325-3348`.
-
-Considerando `CODEX_OBRA` ausente:
-
-| Caminho | Obra e classe |
-|---|---|
-| Worktree `wt-codex-esmeril-da-fabrica-000001` | ESMERIL-DA-FABRICA, classe 1. `bin/trava_teste.sh:138-153`. |
-| Árvore principal | Obra `?`, classe 2, conforme a precedência reservada ao push. `bin/trava_teste.sh:155-159,302-303`. |
-| Subdiretório ordinário da worktree | O caminho conserva o componente identificador da worktree, reconhecido pela expressão existente. ESMERIL-DA-FABRICA, classe 1. `bin/disjuntor.py:172,3335-3348`. |
-| `GIT_DIR/GIT_WORK_TREE` explícitos | Depende do cwd efetivamente entregue pelo Git ao hook. A coincidência universal com a worktree selecionada [nao verificado]. `bin/hooks.sh:75`, `bin/trava_teste.sh:138`. |
-| `bin/pos_push.sh` | Executa fetch e eventualmente commit. O push antecedente pertence a `bin/push.sh`, que muda para a raiz do próprio script. `bin/pos_push.sh:16-38`, `bin/push.sh:5-9`. |
-
-**FILA 1 — Universalidade do cwd ainda sem prova.** O wrapper conhece a raiz mediante `git rev-parse --show-toplevel`, mas apenas a utiliza para localizar o script. O RED entra diretamente no diretório escolhido e chama a trava, sem executar o hook. Se o cwd entregue for a árvore principal enquanto a worktree selecionada identifica ESMERIL, o resultado será classe 2, obra `?`. A ocorrência dessa divergência num push efetivo [nao verificado]. `bin/hooks.sh:75`, `bin/pre-push.sh:142-145`, `bin/tests/test_trava_teste.sh:283-295`.
-
-## 2. B2 — Consulta e leitores
-
-**Fechado.** `--quem` abre a guarda para leitura, usa `LOCK_SH | LOCK_NB` e calcula a fila viva em memória. A publicação permanece no escritor. `bin/trava_teste.sh:186-210,235-284`.
-
-| Leitor | Tratamento do rc 76 |
-|---|---|
-| Handoff | Publica `INDETERMINADA` e marca `_tomado=1`. `bin/handoff_sessao.sh:263-273`. |
-| PreCompact manual e automático | Chama o handoff, que trata a falha da consulta. `.claude/settings.json:14-32`. |
-| SessionStart | Lê o painel publicado. `.claude/settings.json:34-55`. |
-| Stop | Consulta o mtime do handoff para o rito do clear. `bin/hook_stop_fila1.py:1267-1271`. |
-| Disco | Possui fotografia e leitura próprias. `bin/disco_estado.py:341-375,461-475`. |
-| Selos | Repetem consultas indeterminadas ou exigem explicitamente rc 76. `bin/tests/test_trava_teste.sh:133-143,199-211`, `bin/tests/test_handoff_sessao.sh:307-312,418-425`. |
-
-Outros consumidores externos à cópia [nao verificado].
-
-O `except (OSError, ValueError)` também converte falha de permissão e JSON sintaticamente corrompido em rc 76. Isso cumpre o estado indeterminado declarado em D2. A causa específica fica indisponível ao leitor, mas a resposta distingue falha de leitura de `livre`. `bin/trava_teste.sh:178-183,275-284`.
-
-## 3. B2 — Estado persistente
-
-A consulta omite bilhetes mortos e vencidos. O próximo escritor poda a fila sob guarda exclusiva. O titular apresentado continua condicionado ao proprietário do inode consultado em `/proc/locks`. `bin/trava_teste.sh:65-70,186-210,213-250`.
-
-Na busca aos leitores de `.fila` da cópia, encontrei o próprio instrumento e a fixture que verifica a persistência e posterior limpeza. Nenhum leitor produtivo adicional identificado. `bin/trava_teste.sh:55,178-183`, `bin/tests/test_handoff_sessao.sh:341,368-375,442`.
-
-Leitores externos à cópia [nao verificado].
-
-## 4. B3 e B4 — Mordida e isolamento
-
-**B3 fechado.**
-
-- A permanece parada fora da guarda, confirmada pelo estado do processo. H termina antes da consulta. `bin/tests/test_handoff_sessao.sh:313-326`.
-- O watch é armado antes do controle positivo e das duas consultas. O evento de controle é consumido antes da espiada. `bin/tests/test_handoff_sessao.sh:382-399`.
-- A aquisição transitória de M9 passa por `os.open`, portanto sua abertura fica registrada mesmo quando o descritor fecha antes da resposta. A mordida independe da duração da aquisição. `bin/trava_teste.sh:265-272`, `bin/tests/test_handoff_sessao.sh:384-399`.
-
-O caso de guarda ocupada também possui sincronização explícita via `waitpid(WUNTRACED)`. `bin/tests/test_handoff_sessao.sh:409-425`.
-
-**B4 fechado quanto à trava global.**
-
-Os caminhos são substituídos antes da primeira execução. A permanência do literal global nos scripts copiados aborta o ensaio. Isso cobre também a abertura introduzida por M4. `bin/tests/test_handoff_sessao.sh:172-200`, `bin/tests/test_trava_teste.sh:101-119`.
-
-O RED informado transplanta os selos para a t1. `x_6_rede.txt:30`. O isolamento de uma execução sobre a base main `02f8a79ea` [nao verificado].
-
-A regressão de cobertura causada pela mudança da primeira execução permanece no bloqueante deste laudo.
-
-## 5. Mutantes e vizinhos
-
-| Mutante | Placar | Julgamento |
-|---|---|---|
-| M1–M3 | Trava rc 1 | Precedência, FIFO e morte continuam cobrados. `bin/tests/test_trava_teste.sh:252-258,297-314`. |
-| M4 | Handoff rc 1 | Aquisição pelo executável coberta pelo vigia do inode. `bin/tests/test_handoff_sessao.sh:382-399`. |
-| M5 | Trava rc 1, handoff rc 0 | Esperado. O caso de identidade do push está no selo da trava. `bin/tests/test_trava_teste.sh:272-295`. |
-| M6 | Handoff rc 1, trava rc 0 | Esperado. A guarda deliberadamente presa está no handoff. `bin/tests/test_handoff_sessao.sh:409-425`. |
-| M7 | Handoff rc 1, trava rc 0 | Esperado. A preservação do arquivo é cobrada no handoff. `bin/tests/test_handoff_sessao.sh:357-403`. |
-| M8 | Handoff rc 1, trava rc 0 | Esperado. A ausência inicial de estado é cobrada no handoff. `bin/tests/test_handoff_sessao.sh:193-205`. |
-| M9 | Handoff rc 1, trava rc 0 | Esperado. A abertura transitória é cobrada pelo inotify. `bin/tests/test_handoff_sessao.sh:382-399`. |
-
-Resultados fornecidos em `x_6_rede.txt:1-14`. As diferenças de rc entre os dois selos são coerentes com suas respectivas cobranças.
-
-**FILA 4 da t1 — Encerrada quanto à regressão de veredito.** Os dois vizinhos ficaram verdes. Suas fixtures continuam sem `trava_teste.sh`, mas suas asserções cobram o topo, a leitura única e o disco. `x_6_rede.txt:19-20`, `bin/tests/test_hook_stop_borda.sh:226-240,353-365`, `bin/tests/test_disco_estado.sh:571-584`.
-
-## 6. Demais achados de fila
-
-- **FILA 2 — Transição.** Cópias antigas podem concorrer diretamente pelo inode durante a drenagem. Drenagem efetiva [nao verificado]. `bin/trava_teste.sh:213-228,265-272`.
-- **FILA 3 — Prova da rede.** O placar comprova os rc informados. A mensagem específica responsável pela morte de cada mutante, inclusive se M9 morreu também pela asserção do inotify, [nao verificado]. `x_6_rede.txt:1-20`.
-- **FILA 4 — Sincronização anterior.** Permanecem os ensaios de serialização e prazo dependentes de `sleep 1` e `sleep 3`. Os REDs novos utilizam sinais e inscrições observadas. `bin/tests/test_trava_teste.sh:145-168,272-295`.
-
-## 7. Veredito
-
-B2, B3 e B4 têm suas curas demonstradas no código. B1 resolve o caso original da t1, com a ressalva registrada na FILA 1. A regressão de cobertura da invocação padrão do handoff impede o verde desta volta. `bin/trava_teste.sh:138-160,253-284`, `bin/tests/test_handoff_sessao.sh:172-205,382-425,189`.
-
-Permanece obrigatório o opus final com `APROVA-DIFF`, após a cura do bloqueante. `bin/codex_pergunta.sh:345-358`, `CLAUDE.md:293-303`.
-
-Conferência integral contra main e identidade Git dos hashes [nao verificado]. O anexo x_1 veio vazio, e a cópia disponibilizada não contém metadados Git. Nenhum selo foi executado neste laudo.
-
-_5985 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5989 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
