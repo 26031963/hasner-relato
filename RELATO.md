@@ -1,3 +1,5 @@
+AVISO: CLEAR devido desde 22:55
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (23:05, clear automatico) -- (20/12 23:05) PRONTO PARA CLEAR (RETOMA-VAGA + /clear do Ronald). Em voo: O50 construtor_c21 (fatia 2/4, predicado posterior na T4.2; ao colher, ler o diff, commit e recorte/volta/verif_c21); BO inteira_rd5b (juncao 474396f85 sobre a00c91802) -> reconfirmacao do opus (laudo_rd5 APROVADO na arvore antiga) e pouso; P14 inteira_mi7a2b (juncao 88734123f) -> opus final e pouso; DIA recorte/volta/verif_jan5; O38 recorte/volta/verif_dz14; PISTA-PESO volta_c12c + verif_c12c; ESMERIL inteira_t2 -> opus final com APROVA-DIFF. Retomar pelo app/docs/HANDOFF-SESSAO.md
 PAREI: ! CLEAR | RESPONDIDA por Ronald (COLHE-AUTO 22:50) -- (20/12 22:40) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook; fim de marco: O50 c20 fatia 1/4 POUSADA a00c91802, deploy ok 22:38). Em voo: P14 inteira_mi7a2 (pista3) -> opus final e pouso; DIA recorte_jan5+volta_jan5+verif_jan5; O38 recorte/volta/verif_dz13; BO inteira_rd5 e ESMERIL inteira_t2 -> opus final (ESMERIL com APROVA-DIFF). O50 fatia 2/4 a abrir pela fila do laudo_c20 (F1, F2, F4). Retomar pelo app/docs/HANDOFF-SESSAO.md
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (22:20, clear automatico) -- (20/12 22:20) RETOMA-VAGA repetido (ja recebido 21:3x; sem obra com passo de construtor: O50 inteira_c20 e BO inteira_rd5 na pista, ambas para opus final e pouso; DIA recorte_jan4, O38 recorte_dz13 e P14 recorte_mi7a2 na pista, verif pela cadeia; ESMERIL verif_t2 no Codex; COMPETENCIA segue em PAREI !). Pedido de /clear recebido: so handoff
 PAREI: ! CLEAR | RESPONDIDA por Ronald (RETOMA-VAGA + COLHE-AUTO) -- (20/12 21:56) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Colhidos desde 21:36: O38 construtor_dz12 (2f8d5dd74, so testes) -> recorte_dz12 verde, volta_dz12/verif_dz12 em cadeia; DIA delta_d7b -> sonda_d7b em prod (Codex sonda); P14 volta_mi7a 1 vermelho -> construtor_mi7a2 (08b75fdff, so teste) -> recorte/volta/verif_mi7a2 em cadeia (recorte_mi7a e verif_mi7a = superado ao gravar rc); ESMERIL rede_t1 verde estava sem colher -> verif_t1 (Codex) em voo, depois opus final com APROVA-DIFF; medida_f21c marca corrigida. Segue PAREI ! COMPETENCIA-PAGA-UM-JUIZ. Retomada: app/docs/HANDOFF-SESSAO.md e os PROXIMO.md
@@ -1104,6 +1106,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 22:55 colhido O38 volta_dz13/r.rc (22:52 rc=1): 18 vermelhos. 10 ERROR com TypeError em validacao.py:900 (dict(values_list) de motivos_no_ato) nos testes sem banco c45/c48 e no resolver_f1a (r4, r5, r9), e o RED novo test_RED_o38_causa_da_irma_vetada_sem_carimbo vermelho COM a cura (8 subtestes K6: o aviso sai generico, sem 'competencia 08/2026 entregue (K6)'). O LACO nao dispara: a volta anterior (dz12) foi verde e o verif_dz12 caiu de 3 para 1 bloqueio. superado O38 recorte_dz13/r.rc (22:54 rc=143) e superado O38 verif_dz13/r.rc (22:54 rc=143). DESPACHO O38-dz14: construtor_dz14 -> Codex (foto valida em toda porta, sem excecao de teste; por que o RED segue vermelho)
 - 22:56 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: plano_f2de4 -> Codex leitura (o que a fatia 1/4 cobriu das 8 classes do laco_c15, escopo 2/4..4/4, ENTRADA-DE-OBRA e o brief do construtor_c21; anexos laco_c15, brief c16, laudo_c20, verif_c20)
 - 22:58 colhido O38 construtor_dz14/r.rc (22:57 rc=0): a foto le por objects.get por dono (cabe no duble dos testes sem banco), e o RED cobra a causa na entrada de aviso_das_irmas, porque o catalogo traduz K6 (catalogo/recusa.py:54). Commit na copia fa95c46a4. recorte_dz14 + volta_dz14 + verif_dz14 encadeados; a q.md pergunta tambem sobre a leitura por item e o else do teste
+- 23:02 colhido O50-CELULA-APOS-DESLIGAMENTO plano_f2de4/r.rc (23:01 rc=0): fatia 2/4 = unificar na autoridade T4.2 (leitor_celula.py::_fora, testemunha esta_desligado) o predicado do dia posterior ao desligamento efetivado, tirando as copias de supra_juiz.py e previsto_cego.py; 3/4 e 4/4 (previsto zero, nascimento protegido) ficam sujeitas a medida por classe. ENTRADA-DE-OBRA: admitida como reducao estrutural na origem (CORTES.md:922). DESPACHO O50-c21: construtor_c21 -> Codex (brief da secao 4 do plano, copia nova sobre a00c91802)
 - 00:04 colhido FOLGA-TRABALHADA-RESOLVE volta_ft3/r.rc (00:02 rc=1): 20970 testes, 7 vermelhos de uma linha so, veredito_celula.py:373 calcula a data civil sem perguntar a data_local; a guarda esta certa, a fonte nao. recorte_ft3 cancelado antes de terminar (superado).
 - 00:04 PUXADA FOLGA-TRABALHADA-RESOLVE -> vaga 2
 - 00:04 DESPACHO FOLGA-TRABALHADA-RESOLVE: ft4, a data civil vem do juiz existente e o sitio ganha registro -> Codex construtor
@@ -16419,6 +16422,16 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 23:03:17 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:858cc80d51 (54 car., na trilha privada)
+
+**20/12 23:03:06 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:858cc80d51 (54 car., na trilha privada)
+
+**20/12 23:02:57 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:858cc80d51 (54 car., na trilha privada)
+
+**20/12 23:02:46 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:858cc80d51 (54 car., na trilha privada)
+
+**20/12 23:02:35 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:858cc80d51 (54 car., na trilha privada)
 
 **20/12 21:57:28 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6019e7e2ed (44 car., na trilha privada)
 
