@@ -6,10 +6,20 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 03:41:01.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (14.8 MB). Acoes na janela: **507**.
+**Medido em 21/12/2026 03:42:49.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (15.0 MB). Acoes na janela: **517**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:42:46 | Bash |  | `O=logs/SELOS-LENTOS-CENSO-300; cat $O/host_in2/lanca.sh; echo ----; cat $O/inteira_in2/lanca.sh` |
+| 03:42:40 | Bash | Commitar a junção in3 na cópia | `O=logs/SELOS-LENTOS-CENSO-300; J=$O/juncao_in3; W=/home/ronald/wt-comboio-instrumento-in3; H=7888c3745bf8e957bee6e635fdc4aea2b197a705; git -C $W commit -F - <<'EOF' 2>&1 \| tail -3 Juncao in3: SELOS-LENTOS-CENSO-300 + ENTRADA-DE-OBRA-1112-1620 (in2 1c74b5ac5) sobre a main (7888c3745), em copia, sem pouso OBRA: SELOS-LENTOS-CENSO-300 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> EOF S=$(g ...` |
+| 03:42:35 | Bash |  | `git log -1 --format=%B de0d64cfe; git log -1 --format=%B 1c74b5ac5 \| tail -8` |
+| 03:42:31 | Bash | Refazer a junção da in2 sobre a main viva | `O=logs/SELOS-LENTOS-CENSO-300; J=$O/juncao_in3; mkdir -p $J; W=/home/ronald/wt-comboio-instrumento-in3; H=$(git rev-parse HEAD); git worktree add --detach $W $H 2>&1 \| tail -2; git -C $W rev-parse HEAD; git -C $W merge --no-ff --no-edit 1c74b5ac5140826ffcf3eaf3a6e8ec3d9d213264 -m "Juncao in3: SELOS-LENTOS-CENSO-300 + ENTRADA-DE-OBRA-1112-1620 (in2 1c74b5ac5) sobre a main ($(git rev-parse --short  ...` |
+| 03:42:23 | Bash |  | `O=logs/SELOS-LENTOS-CENSO-300; head -40 $O/final/laudo_in2.md \| grep -nE 'APROVA\|digest\|guardado\|^APROV' \| head; ls $O/final/; grep -rl "laudo_in2" $O/*/lanca.sh logs/ENTRADA-DE-OBRA-1112-1620/*/lanca.sh 2>/dev/null \| head; git log --oneline -1 1c74b5ac5; git log --oneline 1c74b5ac5 -3 --first-parent` |
+| 03:42:17 | Bash |  | `sed -n 10,24p logs/SELOS-LENTOS-CENSO-300/pouso_in2/lanca.sh \| cut -c1-260; ls logs/SELOS-LENTOS-CENSO-300/host_in2 logs/SELOS-LENTOS-CENSO-300/final \| tail; cat logs/SELOS-LENTOS-CENSO-300/host_in2/r.rc` |
+| 03:42:13 | Bash |  | `B=02f8a79eae674940e98fa89163ede90581f9b325; git diff --name-only $B HEAD -- CLAUDE.md bin/tests/claude_md_linhas.ref bin/tests/claude_md_regras.ref bin/tests/test_codex_n_vagas.sh; git diff --stat $B HEAD -- . ':!app/docs' \| tail -1; ls -d logs/SELOS-LENTOS-CENSO-300/juncao_in2* logs/SELOS-LENTOS-CENSO-300/host_in2 2>&1; cat logs/SELOS-LENTOS-CENSO-300/juncao_in2/lanca.sh 2>/dev/null \| head -30` |
+| 03:42:09 | Bash |  | `D=logs/SELOS-LENTOS-CENSO-300; sed -n 1,9p $D/pouso_in2/lanca.sh \| cut -c1-220; cat $D/pouso_in2/esperados.txt; ls $D \| tail -30` |
+| 03:42:05 | Bash |  | `D=logs/SELOS-LENTOS-CENSO-300; cat $D/pouso_in2/r.rc; tail -5 $D/pouso_in2/pouso.log; head -5 $D/PROXIMO.md \| cut -c1-300; grep -n 'rc=9' $D/pouso_in2/lanca.sh \| head -20 \| cut -c1-200` |
+| 03:42:03 | Bash |  | `tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/brsewn39v.output; python3 bin/rc_sem_colher.py; echo r=$?` |
 | 03:40:36 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
 | 03:40:32 | Bash |  | `tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bgpb4n3k9.output; python3 bin/rc_sem_colher.py; echo r=$?` |
 | 03:35:29 | Bash | Registrar a recusa e armar a espera | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1]; p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') i=next(k for k,l in enumerate(L) if 'superado O38 inteira_dz17/r.rc (03:33 rc=2)' in l) L.insert(i+1,f"- {T} superado O38 inteira_dz17/r.rc (03:34 rc=3): suite 'pouso' so certifica pelo bin/suite.sh da propria copia; pouso_dz17 caiu junto (rc=2, sem merge); relanc ...` |
