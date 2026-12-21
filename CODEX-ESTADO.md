@@ -1,7 +1,91 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 16:26** · publicado em **21/12/2026 16:25** (UTC-3)
+> Ultima resposta processada: **21/12/2026 16:27** · publicado em **21/12/2026 16:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 16:27 · sessao e379e54ef3bf · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: regressão de HE provada por leitura estática, teto de voltas esgotado | proximo: B — reduzir escopo à bateria e à lista do DP, sem pouso da tr4 | onde: app/ponto/motor_calculo_v2.py:3814; app/docs/CORTES.md:927
+
+**DECIDIDO PELA LEI ENTRADA-COM-APETITE-V2: B | contestavel.**
+
+O apetite registrado é de três voltas. A tr4 já ultrapassa esse teto. O corte vigente permite redução ou encerramento pela saída existente. O aval x_5 autoriza a recomposição sobre a main, mantendo o mesmo `!` da fatia. (app/docs/BACKLOG.md:2937; app/docs/CORTES.md:927; x_5_aval_1245.txt:1-8)
+
+### 1. Main × tr4 — regressão financeira
+
+Para duas pausas fixas de 85 minutos, previsto 07–19, batidas E07/S20, sob as guardas do contraexemplo:
+
+| Minutos | Main reconstruída | Tr4 | Regra |
+|---|---:|---:|---:|
+| Trabalhado | 780 | 610 | 610 |
+| Intra indenizada | 170 | 0 | 0 |
+| Limite HE | 720 | 635 | 550 |
+| **HE** | **60** | **0** | **60** |
+
+Prova da conta:
+
+- **Main:** o limite era `720 − 85 + min(170,85) = 720`. O leitor do intervalo declarado devolvia somente a primeira pausa. (app/ponto/motor_calculo_v2.py:2071,3810-3817; app/escala/utils.py:2362-2394; app/ponto/juiz_batida.py:164-178)
+- **Tr4:** o trabalhado perde 170 minutos, a intra fica zerada e o limite conserva 635. (app/ponto/motor_calculo_v2.py:2144-2162,3646-3664,3810-3823)
+- **Regra:** o previsto líquido de 550 já possui testemunha na casa. (app/escala/tests/test_previsto_desconta_as_duas_pausas.py:44-63; app/docs/LEIS.md:79-82)
+
+O leitor defeituoso é anterior à obra, mas a perda dos 60 minutos de HE foi introduzida pela obra. É bloqueio pelo PRINCIPIO. (CLAUDE.md:158-167)
+
+Execução independente da main e ancestralidade Git [nao verificado].
+
+### 2. Censo do motor e cura tecnicamente disponível
+
+| Sítio | Resultado do censo |
+|---|---|
+| motor_calculo_v2.py:3814-3815 | Única subtração direta da primeira pausa no limite. |
+| motor_calculo_v2.py:2071 | Devolução do suprimido consulta leitor que considera somente a primeira. Com intra zero carimbada, o retorno ocorre em :2053-2055. |
+| motor_calculo_v2.py:3260-3265 | 12x36 já utiliza o previsto da autoridade. |
+| motor_calculo_v2.py:3694-3695,3728-3744 | Comercial por período usa referência própria, posteriormente recalculada pelo mensal. |
+| motor_calculo_v2.py:3529-3542 | Partido utiliza o previsto da autoridade e está fora da pré-assinalação desta fatia. |
+
+A cura de A seria fazer o mensal comercial, quando houver carimbo, partir de `_jornada_do_dia(dia)` e consumir `_limite_com_suprimido`. Nas fixas, o previsto já é líquido das duas pausas. Na duração, a dedução carimbada completa o limite bruto uma única vez. O desconto alcançado pertence ao trabalhado. (app/ponto/motor_calculo_v2.py:1449-1459,2050-2055,2161-2162; app/escala/utils.py:2456-2478)
+
+O RED exigiria 610 trabalhados, 170 descontados, intra zero e HE 60 nas três testemunhas, matando a restauração do limite de uma só pausa. (app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:97-112)
+
+Ausência de outros contraexemplos futuros [nao verificado].
+
+### 3. Redução de escopo e donos
+
+| Destino | Conteúdo |
+|---|---|
+| **Fica na bateria** | B1–B4, inclusive DNA histórico, fronteiras 240/241 e interseção vazia. Dono: V3-BATERIA-DE-CASOS-PELA-REGRA/O280. (app/docs/BACKLOG.md:1770; app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:213-320) |
+| **Sai do pouso** | A implementação financeira candidata, enquanto persistir a regressão. Dono: ESTRUTURA. (app/docs/LEIS.md:124; CLAUDE.md:162-170) |
+| **Lista ao DP** | Casos reais afetados, classificados por causa e competência, após medição. (app/docs/CORTES.md:925,927) |
+
+**Padrão:** `Single Source of Truth` / fonte única. A decisão publicada pelo motor alimenta as testemunhas e elimina a derivação paralela. (app/docs/GLOSSARIO.md:11,26; app/docs/PLANO-PADROES.md:55-67; app/docs/LEIS.md:146)
+
+### 4. MENOS-E-MAIS e ENTRADA-DE-OBRA
+
+- **JÁ FAZ?** O cadastro e o previsto suportam duas pausas válidas. A apuração comercial da tr4 falha nessa classe. (app/escala/models.py:730-755; app/escala/utils.py:2456-2478; app/ponto/motor_calculo_v2.py:3814)
+- **QUANTO AFETA?** Colaboradores, dias e impacto financeiro das duas pausas pré-assinaladas [nao verificado].
+- **CABE NA ORIGEM?** A validação existente já recusa geometria inválida. Proibir duas pausas válidas exigiria mudança do contrato e deixaria o DNA histórico por tratar. Cabe aviso simples ao DP, sem efeito liberatório sobre o bloqueio financeiro. (app/escala/models.py:730-755,1313-1353; CLAUDE.md:175-180)
+
+**Roteiro de contagem:** nas competências 11/12 abertas, selecionar dias do Comercial com escala não marcada, duas pausas no DNA e elegibilidade pela função real `_pausa_pre_assinalada`. Contar colaboradores únicos, dias e diferenças de trabalhado, HE e intra entre main e candidata. Estratificar por competência e excluir exportadas do apply. (app/ponto/motor_calculo_v2.py:2101-2162; app/docs/CORTES.md:757,764; x_5_aval_1245.txt:5)
+
+**Veredito:** conservar a prova e os casos da regra, encerrar a candidata sem pouso dentro do teto vigente. A cura estrutural tem endereço conhecido, mas outra volta dependeria de novo corte de apetite. (app/docs/CORTES.md:927; app/docs/BACKLOG.md:2937)
+
+## 21/12 16:26 · sessao fdd3dee0270c · - · - · origem=Ronald (tmux)
+
+**A — continuar.** O limite comercial da tr4 suprime 60 minutos de HE devida, que o ramo anterior preservava. Demonstração estática pelo diff fornecido e `app/ponto/motor_calculo_v2.py:3645-3665,3804-3823`.
+
+| Minutos | Main reconstruída | Tr4 | Regra |
+|---|---:|---:|---:|
+| Trabalho | 780 | 610 | 610 |
+| Intra indenizada | 170 | 0 | 0 |
+| Limite HE | 720 | 635 | 550 |
+| HE | **60** | **0** | **60** |
+
+A main calculava mínimo cadastrado de 170, mas devolvia ao limite somente 85, pois `intervalo_declarado_do_dia` ainda lê a primeira pausa. Assim, 635 + min(170,85) = 720. A tr4 desconta ambas do trabalho, zera intra, mas conserva o limite de 635. Execução independente da main [nao verificado]. (`app/ponto/juiz_batida.py:164-178`, `app/ponto/motor_calculo_v2.py:958-960,1489-1517,2071,2094-2099,3810-3817`, `app/escala/utils.py:2362-2394`)
+
+Cura mínima: no limite bruto comercial, quando houver carimbo de pré-assinalação fixa, subtrair o cadastro integral carimbado em `pausa_pre_assinalada_min`. A duração já sai pela porta `_limite_com_suprimido`. Preservar a distinção entre o cadastro integral que determina o previsto e a interseção que determina o trabalhado. (`app/ponto/motor_calculo_v2.py:2048-2052,2161-2162,2192-2193,3810-3817`)
+
+A segunda pausa válida pertence ao produto, inclusive na validação de geometria, no DNA e no previsto histórico de 550. Bloqueá-la no cadastro exigiria novo corte e deixaria o DNA existente por tratar. (`app/escala/models.py:730-755,796,1313-1353`, `app/escala/tests/test_previsto_desconta_as_duas_pausas.py:44-63`, `app/docs/BACKLOG.md:1409,1420`)
+
+O histórico registra um colaborador com duas pausas em outubro. Incidência atual [nao verificado]. Contar templates, vínculos, colaboradores e dias das competências abertas 11/12 com despacho Comercial, escala não marcada e duas pausas no DNA, aplicando as guardas reais da pré-assinalação. Comparar main/tr4/cura nas três testemunhas, contabilizando diferenças de HE, intra, trabalho e banco, com exportadas excluídas. (`app/docs/BACKLOG.md:1409`, `app/ponto/motor_calculo_v2.py:2109-2162,3833-3872,4044-4110`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:97-112`)
 
 ## 21/12 16:26 · sessao 6ba4361c2887 · - · - · origem=Ronald (tmux)
 
@@ -761,27 +845,4 @@ Quando chegar a vez, os testes devem cobrir a retirada da rota indevida dos dois
 
 RED executado, VERDE executado, deploy, smoke e confirmação independente do hash Git [nao verificado]. Conferência realizada somente por leitura. [nao verificado]
 
-## 21/12 13:34 · sessao ea510a283667 · - · - · origem=Ronald (tmux)
-
-**(b) Verde para a cura de tela, mantendo a escrita existente.** [nao verificado]
-
-- O formulário de pergunta viva faz POST clássico com botão Enviar/Reenviar habilitado, sem trava de envio repetido. Os escapes da pergunta usam a mesma rota. `app/templates/chamados/partials/_card_atendimento.html:79-85,165-179`.
-- A declaração de hora sem pergunta viva possui outra rota e já desabilita seu botão durante o fetch. `app/templates/chamados/partials/_card_atendimento.html:215-239`; `app/templates/chamados/meu_atendimento.html:407-459`.
-- O escritor canônico é `responder_pergunta_disputa_core`, chamado pela entrada reexportada em `models.py`. `app/chamados/views.py:1314-1322`; `app/chamados/models.py:5598-5601`; `app/chamados/services/disputa_emissao.py:1636-1642,1791-1798`.
-- Repetição da resposta ainda viva atualiza o carimbo e registra outro ato. O teste de caracterização confirma dois registros de auditoria. Decidir se a repetição constitui outro evento permanece questão de lei aberta, conforme L-009. `app/chamados/services/disputa_emissao.py:1700-1703,1733-1741,1754-1761`; `app/chamados/tests/test_porta_resposta_pergunta.py:196-223`; `app/core/contratos_estruturais.py:566-570`.
-- A proposta é travar a submissão efetiva dos formulários dessa rota após as confirmações, restaurando botão, texto e estado de envio em `pageshow`. Há precedente local de sincronização no retorno por bfcache. Os callbacks que usam `f.submit()` precisam passar pela mesma trava local, pois esse caminho contorna o evento `submit`. `app/templates/chamados/meu_atendimento.html:254-271,390-406,477-497`; `app/templates/core/_dialogo.html:228-243`.
-- A correção depois da recarga é comportamento explícito do card e deve permanecer. `app/templates/chamados/partials/_card_atendimento.html:102-109,165-166`.
-
-Comportamento efetivo no Safari e computador após a cura `[nao verificado]`.
-
-## 21/12 13:33 · sessao 5a7a8d072142 · - · - · origem=Ronald (tmux)
-
-**(c) Verde — o item 3 cabe na navegação.** [nao verificado]
-
-- Ambos os dashboards apontam para `ponto:bater_ponto_v2`. As duas versões da rota compartilham a view, cuja guarda inicial redireciona ao onboarding sem `next`. (app/templates/core/dashboard_colaborador_v2.html:31, app/templates/core/dashboard_colaborador.html:39, app/ponto/urls.py:11-12, app/ponto/views.py:261-263)
-- A conclusão normal força `/`. Configurar depois conclui por POST e recarrega o onboarding, cujo redirect de cadastro completo aponta ao dashboard. (app/templates/core/onboarding.html:124,314-322, app/core/views.py:444-445)
-- A cura pode transportar a origem no GET, validar a volta no juiz existente `destino_volta` e fornecer o destino ao template. O reload de Configurar depois aproveita o redirect do onboarding completo. Origem ausente mantém o dashboard. O juiz único é exigido por app/docs/CORTES.md:740 e registrado em app/core/juizes.py:763-764.
-- O escritor do onboarding devolve JSON, permitindo corrigir somente as saídas de navegação. Os pontos de intervenção antecedem a triagem e o POST da batida. (app/core/views.py:466-485, app/ponto/views.py:261-291)
-- O teste T17 atual verifica apenas HTTP 302 na rota legada. Retorno após conclusão, Configurar depois e smoke [nao verificado]. (app/ponto/management/commands/testar_pwa.py:342-354)
-
-_6217 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6219 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
