@@ -1,7 +1,433 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 01:24** · publicado em **21/12/2026 01:24** (UTC-3)
+> Ultima resposta processada: **21/12/2026 01:27** · publicado em **21/12/2026 01:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 01:27 · sessao fa1ff7d4e6d1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e mutantes | onde: app/ponto/services/fechamento.py:419
+
+## Entrega — cl1
+
+- A seleção da fatia passou a consumir o dia julgado por PK, calculado uma vez para a carga pela autoridade existente. (`app/ponto/services/fechamento.py:268-291`, `app/ponto/turnos.py:1885-1965,3105-3114`)
+- A projeção civil continua delimitando o envelope físico e alimentando a geometria da virada. (`app/ponto/services/fechamento.py:259-265,408-434`)
+- Os caminhos em memória preservam os objetos originais entregues ao motor, inclusive quando a geometria é fornecida separadamente. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:346-369`)
+- Juízes novos: **0**. (`app/ponto/services/fechamento.py:227-230,288-291`)
+
+## RED deduzido da BASE
+
+`test_RED_entrada_e_saida_na_madrugada_pertencem_a_fatia_da_vespera`
+
+Na BASE, as PKs 201 e 202 têm dia civil D+1, pertencente a B. O filtro as excluiria da fatia A, apesar de serem marcas da jornada de D. A asserção das PKs falharia. (`app/ponto/services/fechamento.py:253,394-396` da BASE, `app/ponto/tests/test_composicao_de_fatias_e_total.py:312-367`)
+
+O teste exige também exatamente um período de 468 minutos atribuído a D, com a identidade correspondente no mapa diário. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:370-374`)
+
+Execução do RED e confirmação do resultado financeiro [nao verificado].
+
+## Catracas medidas
+
+| Medida | BASE | Curada |
+|---|---:|---:|
+| Dívida J total | 30 | **29** |
+| J fora do motor | 16 | 15 |
+| J no motor | 14 | 14 |
+| B1 de `apurar_por_fatia` | 2 | **1** |
+| Catraca secundária | 47 | 47 |
+
+Medição pelo instrumento AST existente. Registro P renumerado para ordinal 1 e contagem B1 atualizada. (`app/ponto/tests/test_contract_no_batida_date.py:338,409`, `app/core/medida_turno_do_par.py:197-229,425-438`, `app/core/tests/test_medida_turno_do_par.py:131,236,294`)
+
+A célula turno/marcos permanece vermelha, com 29 sítios J. (`app/core/contratos_estruturais.py:225-231`, `app/ponto/tests/test_contract_no_batida_date.py:599-605`)
+
+## Mutantes
+
+Os três diffs passaram pelo `git apply --check --recount` sobre a cópia curada. Sua morte comportamental permanece [nao verificado].
+
+### M1 — restaurar a seleção civil
+
+A asserção das PKs da fatia A deve falhar. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:367`)
+
+```diff
+diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -418,8 +418,7 @@
+             # das jornadas nas bordas, dentro do mesmo envelope físico.
+             batidas_fatia = [b for b, dia in batidas_com_dia
+                              if fatia_ini_busca <= dia <= fatia_fim_busca
+-                             and (dias_julgados[chaves[id(b)]] in _dias_da_fatia
+-                                  or not fatia_ini <= dias_julgados[chaves[id(b)]] <= fatia_fim)]
++                             and (dia in _dias_da_fatia or not fatia_ini <= dia <= fatia_fim)]
+             ata_do_ato = nullcontext()
+             if isinstance(motor, MotorBase):
+                 celulas_da_ata = {dia: celula for (cid, dia), celula in
+```
+
+### M2 — usar dia julgado no recorte físico
+
+As PKs 101 e 102, fisicamente no pad D−1 e julgadas em D−2, devem desaparecer indevidamente da carga A. A asserção das PKs deve falhar. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:339-367`)
+
+```diff
+diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -417,7 +417,7 @@
+             # Na sobreposição, a fatia recebe as jornadas do vínculo e o contexto
+             # das jornadas nas bordas, dentro do mesmo envelope físico.
+             batidas_fatia = [b for b, dia in batidas_com_dia
+-                             if fatia_ini_busca <= dia <= fatia_fim_busca
++                             if fatia_ini_busca <= dias_julgados[chaves[id(b)]] <= fatia_fim_busca
+                              and (dias_julgados[chaves[id(b)]] in _dias_da_fatia
+                                   or not fatia_ini <= dias_julgados[chaves[id(b)]] <= fatia_fim)]
+             ata_do_ato = nullcontext()
+```
+
+### M3 — apropriar o par também na fatia vizinha
+
+Amplia a janela de apropriação do motor ao pad esquerdo. A fatia B passa a poder contabilizar novamente o par de D. A asserção do período único deve falhar. (`app/ponto/motor_calculo_v2.py:2713-2716`, `app/ponto/tests/test_composicao_de_fatias_e_total.py:370-374`)
+
+```diff
+diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -437,7 +437,7 @@
+                 _leitura_do_corte_da_virada(motor, turnos_na_virada) if turnos_na_virada else nullcontext(),
+             ):
+                 r_fatia = motor.calcular_mes(
+-                    batidas_fatia, fatia_ini, fatia_fim,
++                    batidas_fatia, fatia_ini_busca, fatia_fim,
+                     tipo_escala=tipo_escala,
+                     escala_colaborador=esc,
+                     colaborador_id=colab.id,
+```
+
+## Prova da construção
+
+`python3 -m py_compile` concluído com sucesso nos quatro arquivos autorizados. Os quatro bytecodes temporários foram removidos. `git diff --check` passou. [nao verificado]
+
+Controles de fuso, pad e virada preservados no código dos testes. Seus resultados permanecem [nao verificado]. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:298,376,386`, `app/ponto/tests/test_ramo2_heranca_vao.py:424-437`)
+
+A equivalência com o julgamento histórico além da carga recebida e o impacto financeiro na frota permanecem [nao verificado].
+
+LEI-AKITA: origem=app/ponto/services/fechamento.py:419, testemunha=app/ponto/turnos.py:3105-3114, RED=test_RED_entrada_e_saida_na_madrugada_pertencem_a_fatia_da_vespera, quem-mais-le=app/ponto/services/fechamento.py:449-463,1017-1020,1478-1492,1541-1549,2233 e app/ponto/services/espelho.py:1224-1227, juizes novos=0, padrao=juiz unico
+
+Suite, certificação RED-CERTO e commit ficam com a sessão. [nao verificado]
+
+## 21/12 01:25 · sessao d0793f7e3e77 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar RED-CERTO, suite e mutantes; opus verificar diff | onde: app/folha/management/commands/carregar_competencias_pagas.py:66
+
+## Entrega m11
+
+Construção sobre a BASE indicada. Foram alterados ou criados 53 arquivos, todos da lista autorizada.
+
+- `python3 -m py_compile` passou nos 51 arquivos Python, com cache temporário removido. [nao verificado]
+- Os cinco patches mutantes passaram individualmente em `git apply --check --recount`.
+- Suite, REDs executados e morte dos mutantes [nao verificado]. A certificação cabe ao Code e ao opus. [nao verificado]
+- A migration 0014 da m9 entra integralmente. A última migration da BASE é a 0013, sua dependência declarada em `app/folha/migrations/0014_competenciapagaforadosistema.py:51`. Migration e makemigrations não executados.
+
+[Relatório r.md](/tmp/tmp.9lyuRMcYNW/r.md)
+
+## D5 — carga por Empresa
+
+Cada Empresa tem seu atomic, aquisição da trava, releitura do plano, marcação pela porta e commit. [nao verificado]
+
+O manifesto prévio abrange as triplas autorizadas. Após confirmação ou falha, as triplas efetivamente marcadas são apuradas pelo `carga_id` persistido. O rerun preserva as marcas e identificadores anteriores. A reversão consulta, sob a trava de cada Empresa, a interseção do identificador da carga, das triplas do manifesto original e das marcas ativas.
+
+Evidência em `app/folha/management/commands/carregar_competencias_pagas.py:23-53,89-119,121-159`.
+
+## Recomposição
+
+A coluna de origem refere-se à m9, `f309e69d1`.
+
+| Arquivo:linha | O que ficou | Origem m9 |
+|---|---|---|
+| app/chamados/services/cobranca_folha.py:47 | K10 e contador por fonte | 20-70 |
+| app/chamados/services/tarefa_do_dia.py:619 | Eleição no acervo carregado | 619 |
+| app/chamados/tests/test_atalho_he_na_central.py:136 | Dublê K10 e teto de consultas | 136,286-305 |
+| app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py:157 | Selo K10 | 157 |
+| app/chamados/tests/test_e3_c8b_sem_banco.py:479 | Dublê e RED da leitura única | 479-571 |
+| app/chamados/tests/test_e3_degrau_dono_e_porta.py:507 | Dublê da identidade | 507 |
+| app/chamados/tests/test_e3_r3_c5_sem_banco.py:159 | Dublê da identidade | 159 |
+| app/chamados/tests/test_e3_r3_c6_sem_banco.py:295 | Dublê da identidade | 295 |
+| app/chamados/tests/test_e3_volta7_sem_banco.py:36 | Empresa e situação | 36-37 |
+| app/chamados/tests/test_e4_backfill_porta_c3.py:199 | Dublê K10 | 199-200 |
+| app/chamados/tests/test_e4c_f5_duble_conforme.py:20 | Quatro asserts do RED TXT | 20-21 |
+| app/chamados/tests/test_o261e_f5_alcance.py:540 | Dublê do universo de competências | 540-542 |
+| app/colaboradores/management/commands/corrigir_escala_retroativa.py:62 | Motivo de lavra normalizado | 62-64 |
+| app/core/censo_escritas.py:43 | Censo de escrita pelo admin | 43-692 |
+| app/core/portas.py:78 | Família e porta K1 | 78,512 |
+| app/core/tests/testes_sem_relogio.txt:340 | Contrato agora com relógio congelado | 341 |
+| app/escala/services/cadastro_realidade.py:536 | C11, identidade relida e janelas por pagamento | 122-124,495-612,626-658,1120 |
+| app/folha/admin.py:12 | Gestão pela porta | 1-56 |
+| app/folha/export.py:699 | K6 com acervo completo; K9 compõe K10 e holerite | 699-733 |
+| app/folha/haiku_export.py:69 | Acervo completo | 69 |
+| app/folha/management/commands/carregar_competencias_pagas.py:66 | Carga e reversão recompostas por Empresa | 1-128, D5 |
+| app/folha/management/commands/regerar_txt_dominio.py:75 | Leitura única | 75-76 |
+| app/folha/migrations/0014_competenciapagaforadosistema.py:1 | Migration integral | 1-97 |
+| app/folha/models.py:77 | Modelo K1 e acervo completo opcional | 77-105,234-264 |
+| app/folha/services/competencia_paga.py:37 | K10, contrato reduzido e K1 | 1-144 |
+| app/folha/services/vigia_txt.py:215 | Acervo completo | 215,300 |
+| app/folha/tests/test_chokepoint_folha_gate.py:77 | Selos do escritor único e admin | 77,90-162 |
+| app/folha/tests/test_competencia_ja_paga.py:70 | K6/K10, K1, commits reais e migration | 70-424,496-579, D5 |
+| app/folha/tests/test_competencia_paga_lote2.py:81 | L1, L3, L5 e L6 de esquema | 33-92,146-188,222-259 |
+| app/folha/tests/test_consumidores_competencia_paga.py:92 | T1/T2/T3/T5/T6/T7/T8/T6h, B4 e F1 | 84-183,224-276,495-585,946-997, B4/F1 |
+| app/folha/tests/test_os6_fio_unico_sem_banco.py:21 | Dublê empresa/situação | 21 |
+| app/folha/views.py:158 | Empresa relida após trava existente | 158 |
+| app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101 | K10, fonte, col<ID>, encerramento da BASE | 6-7,30-47,105-143,176-190, D7 |
+| app/ponto/management/commands/aplicar_col900.py:144 | Motivo normalizado na reversão | 144,150 |
+| app/ponto/management/commands/gerar_celulas.py:157 | Enumeração de marcas ativas e fonte | 157,160,172-173,213-215 |
+| app/ponto/management/commands/marcar_abandono_provisorio.py:100 | K10 sob travas existentes | 24-25,95,100 |
+| app/ponto/management/commands/materializar_turnos.py:40 | F1, K10 e marcos existentes | Novo D2, BASE 37-48 |
+| app/ponto/portas/celula.py:140 | Motivo e trilha de reversão | 140-144,175,714,924,1363,1425-1426 |
+| app/ponto/portas/he.py:385 | K10 na guarda original | 320-324,394,410-411 |
+| app/ponto/portas/regen_exportada.py:95 | Motivo normalizado | 95,102 |
+| app/ponto/services/gestao_he.py:478 | Corrente paga sai do resumo | 465,476-477,519 |
+| app/ponto/services/he_pendente_lavrado.py:344 | Anterior aberta por K10 | 335-353 |
+| app/ponto/services/ponta_pequena.py:58 | K10 por tripla com memo | 21,35,42-44,58-64 |
+| app/ponto/tests/test_abandono_nucleo.py:131 | Testemunha K10 sob guarda original | 130-149 |
+| app/ponto/tests/test_cadastro_futuro_c5.py:71 | Dependência normalizador | 71 |
+| app/ponto/tests/test_contract_competencia_lavrada.py:113 | Selos funcionais s1/s2 | 21-363 |
+| app/ponto/tests/test_os6_ordem_trava_he_memoria.py:95 | Dublê K10 e ordem da BASE | 94-99 |
+| app/ponto/tests/test_ponta_pequena_na_borda.py:104 | Motivo e retorno paga | 107,110 |
+| app/ponto/tests/test_ponta_pequena_prazo_evento.py:306 | K10 e selo LOCK TABLE | 309,321,350-384 |
+| app/ponto/tests/test_reverter_exportada_sem_banco.py:31 | Normalizador real no dublê | 31-42,166-167,511,544 |
+| app/ponto/tests/test_tela_gestao_he_filtros.py:396 | Texto de pagamento | 392,397 |
+| app/relatorios/tests/test_index_enxuto.py:116 | Contrato todas_pagas | 114,117-118 |
+| app/templates/relatorios/index.html:127 | Texto pago com condição da main | 112,129-130 |
+
+A assinatura de `_carga_do_cadastro` com `agora` da main está preservada em `app/escala/services/cadastro_realidade.py:186-203,581`.
+
+## D3 — exclusões da m9
+
+| Trecho retirado | Sítio da BASE preservado |
+|---|---|
+| Regeneração com E adicional e deslocamento da guarda | app/ponto/portas/celula.py:254-285 |
+| Edição com E antes/depois de C | app/ponto/portas/celula.py:716-735 |
+| Reversão com E/C adicional | app/ponto/portas/celula.py:1350-1363 |
+| HE com aquisição ampliada e exigência de E anterior | app/ponto/portas/he.py:151-167,369-397 |
+| Atomic extra da recusa no outbox | app/chamados/reconciliador.py:1703-1718 |
+| Antecipação de E no fechamento em lote | app/ponto/services/fechamento.py:774-791,1109-1138 |
+| Reata com E/C e releitura adicional | app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:107-119 |
+| Pauta com E/C e complemento incremental | app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:99-144 |
+| Publicador com E/C adicional | app/holerite/management/commands/processar_lote_holerite.py:124-136 |
+| Segundo callback E2 | app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:332-335 |
+| Alteração do mutante regen_trava_sem_cobranca | app/chamados/tests/e4b_c7_mutantes.py:155 |
+
+O sentinela E2 exige um callback e teto de quatro consultas.
+
+Ficaram excluídos T4, T9/T9a-c, T10, T6b-g, T8a/b/d, L2 e L4/L4b, por dependerem das fronteiras retiradas (`m9 app/folha/tests/test_consumidores_competencia_paga.py:185-222,278-493,696-945,1000-1236`; `m9 app/folha/tests/test_competencia_paga_lote2.py:93-140,189-221`).
+
+T8c incremental e reconhecimento pelo nome foram substituídos pelos selos D7 em `app/folha/tests/test_consumidores_competencia_paga.py:325-400`. T6h permanece em `:471-522`.
+
+## Prova textual das travas
+
+Na busca das adições de produção por `select_for_update|travar_entrega|Empresa.objects.*for_update|LOCK TABLE`, incluindo os arquivos novos, as chamadas acrescentadas são:
+
+```text
+app/folha/services/competencia_paga.py:109:    travar_entrega(empresa_id)
+app/folha/services/competencia_paga.py:131:    travar_entrega(empresa_id)
+app/folha/management/commands/carregar_competencias_pagas.py:102:                    travar_entrega(empresa_id)
+app/folha/management/commands/carregar_competencias_pagas.py:153:                travar_entrega(empresa_id)
+```
+
+Os demais resultados são o import dividido de `app/ponto/management/commands/marcar_abandono_provisorio.py:24` e docstrings de `app/ponto/portas/he.py:323` e `app/ponto/services/ponta_pequena.py:25`.
+
+A aquisição utiliza o `select_for_update` existente em `app/folha/export.py:608-609`. Depois da aquisição, K1 executa leitura da tripla, escrita, trilha e commit em `app/folha/services/competencia_paga.py:110-144` e `app/folha/management/commands/carregar_competencias_pagas.py:103-118,154-157`.
+
+As travas presentes nas fixtures de `app/folha/tests/test_consumidores_competencia_paga.py:86,240,273` pertencem ao preparo de TestCase. A prova de fronteiras reais está em TransactionTestCase, `app/folha/tests/test_competencia_ja_paga.py:435-570`.
+
+A entrada de cron permanece reservada à sessão em `app/config/crons.py:825`.
+
+## RED-CERTO deduzido da BASE
+
+Os motivos abaixo são deduções. A execução permanece [nao verificado].
+
+### K1, K6, K10 e esquema
+
+Arquivo `app/folha/tests/test_competencia_ja_paga.py`.
+
+| Teste:linha | RED deduzido e mutação | [nao verificado]
+|---|---|
+| K6 TXT entre leituras:70 | A eleição relia o acervo. Retirar acervo_completo. |
+| K10 individual/lote:74,78 | Retirar acervo_completo na eleição K10. |
+| Vigência empate/revogação:85 | Mutar desempate ou consultar novamente no modo completo. |
+| Admin:111 | Escrita direta, motivo dispensado ou exclusão histórica. |
+| TXT revogado e marca desfeita:155 | Retirar a marca ativa da resposta K10. |
+| Lote e custo:179 | Retirar composição K6 ou consultar por tripla. |
+| Tripla:214 | Fixar corte em vez da janela da empresa. |
+| Holerite:221 | Trocar K9 por K6 ou usar holerite de qualquer pessoa. |
+| Duplicata:234 | Retirar retorno idempotente da ativa ou apagar no desfazer. |
+| Ator/motivo:252 | Retirar validação de cada ato. |
+| Trava e fotografia:269 | M2, retirada da trava de desfazer ou da trilha estrita. |
+| Falha de trilha:301 | Retirar atomicidade ou estrito. |
+| Carga e reversão:314 | Dispensar manifesto prévio, repetir ativa ou alterar interseção. |
+| Manifesto de outro banco:400 | Retirar existência do carga_id ou considerar marcas inativas. |
+| Commit parcial da carga:476 | M1. E1 perde seu commit quando a segunda trilha de E2 falha. | [nao verificado]
+| Commit parcial da reversão:511 | M1. E1 perde sua confirmação quando E2 falha. | [nao verificado]
+| Trava somente da Empresa da marca:541 | M2. A trilha é chamada sem a aquisição esperada. |
+| Recusa setembro:558 | Retirar o limite histórico. |
+| Migration sem índice:575 | Retirar conferência da restrição parcial. |
+| Migration sem coluna:597 | Retirar conferência das colunas. |
+| Ida/volta da migration:619 | Excluir fisicamente o histórico na reversão. |
+
+K1 estava ausente na BASE, conforme `BASE app/folha/models.py:75`. Os testes sobre a marca também encontrariam essa ausência.
+
+### Consumidores
+
+Arquivo `app/folha/tests/test_consumidores_competencia_paga.py`.
+
+| Teste:linha | RED deduzido e mutação | [nao verificado]
+|---|---|
+| T1:92 | Voltar a K6 na cobrança, perder memo ou fonte. |
+| T2 anterior:113 | M3. Anterior marcada volta ao universo elegível. |
+| T2 central:123 | Voltar a K6 na corrente ou M3 na anterior. |
+| T3:143 | Retirar K10 da leitura ou da porta de recusa. |
+| T7:166 | Voltar a K6 na recusa automática. Decisão humana é controle. |
+| T8:207 | Voltar a K6 no consumidor do outbox. |
+| T5:246 | Voltar a K6 no alcance adicional do abandono. |
+| T6:278 | Voltar a K6 ou reconhecer somente uma marca de cabeça. |
+| T6 corrente paga:325 | Retirar K10 da seleção de abertas ou inclusão da corrente paga na lista. |
+| B4 nomes:339 | M4. A legada passa a imputar data ao candidato com nome reutilizado. |
+| B4 cabeça:379 | Controle da BASE. Restaurar incremental faz nascer filha adicional. |
+| T6h transferência:471 | Retirar conferência da empresa depois da carga de colaboradores. |
+| T6h multiempresa:489 | Retirar conferência da empresa da célula por janela. |
+| T6h inativação:507 | Retirar conferência da situação depois da segunda carga. |
+| F1:527 | M5. Marca externa sem TXT/holerite permite backfill. |
+
+### Demais selos
+
+- L1, regeneração, edição e reversão, em `app/folha/tests/test_competencia_paga_lote2.py:81,84,87`. Retirar a marca da enumeração ou K9 voltando a K6 elimina a proteção.
+- L3 em `app/folha/tests/test_competencia_paga_lote2.py:115`. Retirar releitura da Empresa mantém o corte anterior.
+- L5 em `app/folha/tests/test_competencia_paga_lote2.py:137`. Controle. Trocar indevidamente K6 por K10 no fechamento barra recálculo autorizado.
+- L6 de esquema em `app/folha/tests/test_competencia_paga_lote2.py:150`. Retirar a conferência das FKs na migration.
+- Gate em `app/folha/tests/test_chokepoint_folha_gate.py:91,101,109,120,144`. Retirar K1 do gate, retirar censo do admin, permitir gerente reverso ou incluir escrita direta na porta do admin.
+- Leitura única do TXT em `app/chamados/tests/test_e3_c8b_sem_banco.py:559`. Retirar acervo_completo permite que a segunda leitura desclassifique a foto já carregada.
+- Selos de lavra em `app/ponto/tests/test_contract_competencia_lavrada.py:192,195,198,201,216,228,263`. Retirar normalização permite motivo composto apenas por espaços.
+- Selos de trilha em `app/ponto/tests/test_contract_competencia_lavrada.py:282,296,337`. Retirar strip ou o motivo da trilha de reversão. O teste de guarda fechada em `:313` é controle contra abertura indevida.
+
+## Mutantes aplicáveis
+
+### M1 — atomic global de volta
+
+RED esperado em `app/folha/tests/test_competencia_ja_paga.py:476,511`.
+
+```diff
+diff --git a/app/folha/management/commands/carregar_competencias_pagas.py b/app/folha/management/commands/carregar_competencias_pagas.py
+--- a/app/folha/management/commands/carregar_competencias_pagas.py
++++ b/app/folha/management/commands/carregar_competencias_pagas.py
+@@ -63,6 +63,7 @@
+         parser.add_argument('--ator-id', type=int, help='ID do responsável pela aplicação ou reversão.')
+         parser.add_argument('--reverter', metavar='JSON', help='Arquivo da carga em logs/ para planejar a reversão.')
+ 
++    @transaction.atomic
+     def handle(self, *args, desde, apply, ator_id, reverter, **options):
+         if bool(desde) == bool(reverter):
+             raise CommandError('Informe --desde AAAA-MM ou --reverter JSON.')
+```
+
+### M2 — marcar sem travar a Empresa
+
+RED esperado em `app/folha/tests/test_competencia_ja_paga.py:269,541`.
+
+```diff
+diff --git a/app/folha/services/competencia_paga.py b/app/folha/services/competencia_paga.py
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -106,7 +106,6 @@
+     motivo = _motivo_obrigatorio(motivo)
+     if getattr(ator, 'pk', None) is None:
+         raise ValueError('Informe o responsável pela marcação.')
+-    travar_entrega(empresa_id)
+     chave = {'empresa_id': empresa_id, 'mes': mes, 'ano': ano}
+     registro = CompetenciaPagaForaDoSistema.objects.filter(**chave, ativo=True).first()
+     if registro is not None:
+```
+
+### M3 — consumidor volta a K6
+
+RED esperado em `app/folha/tests/test_consumidores_competencia_paga.py:113`.
+
+```diff
+diff --git a/app/ponto/services/he_pendente_lavrado.py b/app/ponto/services/he_pendente_lavrado.py
+--- a/app/ponto/services/he_pendente_lavrado.py
++++ b/app/ponto/services/he_pendente_lavrado.py
+@@ -336,12 +336,12 @@
+     (`folha/services/competencia_paga.py::competencia_ja_paga`) disser que ainda nao foi paga.
+     A competencia sai do JUIZ de janela (`ponto/janelas.py`).
+     """
+-    from folha.services.competencia_paga import competencia_ja_paga
++    from folha.export import competencia_entregue
+     from ponto import janelas
+     _ini, _fim = janelas.janela_atual(hoje, empresa)
+     out = [(_fim.month, _fim.year)]
+     _ini_a, _fim_a = janelas.janela_anterior(hoje, empresa)
+-    if not competencia_ja_paga(empresa.pk, _fim_a.month, _fim_a.year):
++    if not competencia_entregue(empresa.pk, _fim_a.month, _fim_a.year):
+         out.append((_fim_a.month, _fim_a.year))
+     return out
+ 
+```
+
+### M4 — imputa legada pelo nome atual
+
+RED esperado em `app/folha/tests/test_consumidores_competencia_paga.py:339`.
+
+```diff
+diff --git a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+--- a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
++++ b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+@@ -123,6 +123,16 @@
+             total_colabs += len(por)
+             ancora = '%s:%04d-%02d' % (emp.pk, ano, mes)
+             cab = _cabeca(mes, ano, emp, len(dias), len(por), fonte)
++            legada = Pauta.objects.nao_canceladas().filter(
++                Q(texto__startswith=MARCA) | Q(texto__startswith=MARCA_PAGA_FORA),
++                ancora_tipo='competencia', ancora_id=ancora, pai__isnull=True,
++            ).first()
++            if legada:
++                for cid, ds in por.items():
++                    if Colaborador.objects.filter(nome=nomes[cid]).count() == 1:
++                        por[cid] = [d for d in ds if not legada.respostas.nao_canceladas().filter(
++                            texto__contains='%s: %s/%s' % (nomes[cid], d[8:10], d[5:7])).exists()]
++                por = {cid: ds for cid, ds in por.items() if ds}
+             itens = ['col%s - %s: %s' % (cid, nomes[cid], ', '.join('%s/%s' % (d[8:10], d[5:7]) for d in sorted(ds)))
+                      for cid, ds in sorted(por.items(), key=lambda kv: (-len(kv[1]), str(nomes.get(kv[0], ''))))]
+             filhas = partir_em_pautas(itens)
+```
+
+### M5 — F1 sem guarda K10
+
+RED esperado em `app/folha/tests/test_consumidores_competencia_paga.py:527`.
+
+```diff
+diff --git a/app/ponto/management/commands/materializar_turnos.py b/app/ponto/management/commands/materializar_turnos.py
+--- a/app/ponto/management/commands/materializar_turnos.py
++++ b/app/ponto/management/commands/materializar_turnos.py
+@@ -22,7 +22,6 @@
+     def handle(self, *args, **options):
+         from colaboradores.models import Empresa
+         from colaboradores.queries import colaboradores_em_uso
+-        from folha.services.competencia_paga import competencia_ja_paga
+         from ponto.nucleo import recompute_turnos
+         from ponto.services.dia_pago import competencias_do_intervalo
+         from ponto.services.fechamento import marcos_da_competencia
+@@ -37,11 +36,6 @@
+             for mes, ano in dict.fromkeys(competencias):
+                 marcos = marcos_da_competencia(empresa.pk, mes, ano)
+                 motivos = [marco for marco in ("exportada", "paga") if marcos[marco]]
+-                fonte = competencia_ja_paga(empresa.pk, mes, ano, fonte=True)
+-                if fonte == "exportacao" and not marcos["exportada"]:
+-                    motivos.append("exportada")
+-                if fonte == "paga_fora_do_sistema":
+-                    motivos.append("paga fora do sistema")
+                 if motivos:
+                     bloqueadas.append(
+                         f"empresa {empresa.pk} ({empresa.razao_social}), {mes:02d}/{ano} — {' e '.join(motivos)}"
+```
+
+**Construção e compilação concluídas.** Certificação funcional, RED-CERTO e verificação final [nao verifica
+
+[truncado em 20000 de 20048 caracteres]
 
 ## 21/12 01:24 · sessao 9abdd20be432 · BO-ROTULO-FILA-DO-VERIF-RF2 · leitura · origem=Code
 
@@ -1060,68 +1486,4 @@ A dívida mantém a célula turno/marcos vermelha. `app/core/contratos_estrutura
 
 Identidade do HEAD da main [nao verificado]. A cópia não disponibiliza metadados Git.
 
-## 21/12 00:52 · sessao 9df6091ee9e5 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: diverge | proximo: corrigir a unidade de contagem no corte antes de abrir a primeira classe | onde: app/core/medida_turno_do_par.py:425-438.
-
-Catraca real medida: **47 itens (44 funções B1 + 3 sítios nomeados), com 99 ocorrências**. Distribuição por arquivo: 11 no motor e 36 fora. A dívida J registra **30 sítios (14 motor + 16 fora)**, conforme `app/ponto/tests/test_contract_no_batida_date.py:391-410` e `app/docs/BACKLOG.md:1930`. Portanto, a soma por sítios exigida pelo corte não corresponde à catraca de 47.
-
-## 21/12 00:51 · sessao e4c438f8391f · O38 · leitura · origem=Code
-
-RESUMO: reduzir | proximo: retirar a promessa de causa vigente das irmãs entre atos concorrentes e certificar o recibo factual do clique | onde: app/chamados/services/validacao.py:1330
-
-**DECIDIDO PELA LEI — PRINCIPIO 7b e ENTRADA-DE-OBRA: REDUZIR ESCOPO | contestavel.** (`CLAUDE.md:162-180,212-238`)
-
-## 1. Teto de apetite
-
-O `laco_dz10` escreveu **uma volta curativa**, limitada aos B1–B3 e aos selos afetados. O teto original da O38 consta como [nao verificado] no próprio laudo. (`x_3_laco_dz10.md:1,29`)
-
-**O limite residual foi ultrapassado.** Depois daquela decisão vieram cinco construtores, dz11 a dz15, e duas novas colheitas de verificador, ambas com bloqueio. (`x_4_proximo_o38.md:1-12`)
-
-A formalização desse teto no contrato está [nao verificado]. A cópia disponível de `app/docs/CORTES.md` termina na linha 841. O item (5) da ENTRADA-COM-APETITE-V2, informado como `CORTES.md:922`, e a redação integral da saída (3) estão [nao verificado].
-
-## 2. Por que reduzir
-
-| Critério | Evidência |
-|---|---|
-| Disparo do laço | Mesmo arquivo, bloqueios 1 → 1. `x_2_verif_dz12.md:1`, `x_1_verif_dz15.md:1`, `CLAUDE.md:212-217`. |
-| Progresso | A dz15 cobre os 16 cenários de veto sem carimbo. `app/chamados/tests/test_validar_diz_o_desfecho.py:624-698`. |
-| Limite do desenho | A igualdade de texto não identifica uma nova tentativa de materialização. `validacao.py:1330`, `materializacao.py:1931-1937`. |
-| Impacto do B1 residual | Colaboradores, dias e minutos afetados por competência [nao verificado]. |
-
-A sequência F6 → espera_163 → F6 demonstra a insuficiência da fotografia de `recusa_motivo`. A espera conserva o registro anterior e a segunda recusa F6 pode conservar exatamente o mesmo texto. (`materializacao.py:2195-2202,1931-1937`, `validacao.py:900-905,1330`)
-
-Pela MENOS-E-MAIS, instituir identidade persistente de cada tentativa, contador de recusas ou novo juiz exigiria justificativa de necessidade e custo. O benefício desse mecanismo para o residual está [nao verificado]. (`CLAUDE.md:175-180,233-238`)
-
-## 3. ENTRADA-DE-OBRA
-
-- **Já faz?** A origem devolve os erros efetivos da tentativa. Para perguntas tipo `hora`, a testemunha existente também informa o impedimento atual e já é consumida pelo fio. (`validacao.py:889-895`, `materializacao.py:948-1048`, `fio.py:363-369`)
-- **Quanto afeta?** O laudo anterior informa 64 escolhas de 13 pessoas em 30 dias. O BACKLOG registra 361 perguntas de 88 colaboradores para a ROTULO. Esses números sustentam o problema original. A incidência do B1 residual está [nao verificado]. (`x_3_laco_dz10.md:26`, `app/docs/BACKLOG.md:2520`)
-- **Cabe em aviso simples?** Sim, mediante recibo que identifique o motivo da tentativa realizada e informe a pendência confirmada na releitura. A determinação do impacto residual segue a exigência do LACO-MEDE-IMPACTO. (`validacao.py:1248-1286,1317-1333`, `app/docs/CORTES.md:736,743`)
-
-## 4. Recorte decidido
-
-| Destino | Escopo |
-|---|---|
-| **Pouso candidato** | Desfecho factual da pergunta validada, autoria, contagem, reaproveitamento, folga e prova de batida. `validacao.py:1334-1368`, `app/docs/BACKLOG.md:1499`. |
-| **Aviso simples das irmãs** | Informar a tentativa ocorrida neste clique, identificada pelo PK, e a pendência confirmada na releitura. `validacao.py:1270-1286,1317-1333`. |
-| **ESMERIL — ESTRUTURA** | Atualidade da causa nominal entre tentativas concorrentes, incluindo B1 residual. Reentrada mediante impacto medido. `validacao.py:1330`, `app/docs/CORTES.md:736`. |
-| **Lista do administrador** | Casos individuais comprovados de CADASTRO ou BATIDA, pela L-099. `app/docs/LEIS.md:124`. |
-
-A fotografia de motivos e a comparação textual saem do recorte. Os vetos K6 e espera_163 conservam seus contratos de preservação do registro. (`validacao.py:896-905,1275,1286,1330`, `materializacao.py:2150-2154,2195-2202`)
-
-As cinco pendências anteriores seguem registradas no ESMERIL, acrescidas do B1 retirado do escopo. A fatia 2 permanece saldo de apresentação. (`x_1_verif_dz15.md:1`, `x_3_laco_dz10.md`, seção 4)
-
-## 5. Condição de pouso [nao verificado]
-
-Certificar o recorte pelas duas portas reais, preservando as provas de autoria, Batida, K6, espera_163 e retratação. O aviso histórico deve explicitar a tentativa a que pertence, sem apresentar sua causa como diagnóstico vigente. (`app/chamados/tests/test_validar_diz_o_desfecho.py:574-698`, `CLAUDE.md:20-25,162-174`)
-
-A dz15 integral continua bloqueada. A certificação independente do recorte está [nao verificado]. Se a entrega reduzida não puder ser certificada, encerrar sem pouso, pelo limite informado no enunciado. [nao verificado]
-
-**Nenhuma dz16 para perseguir B1 pelo mesmo mecanismo.** (`x_3_laco_dz10.md:1,29`, `CLAUDE.md:175-180`)
-
----
-
-Somente leitura. Nenhum arquivo alterado. Hash Git independente, banco, logs e execução de testes [nao verificado]. Houve duas janelas de leitura de 129 e 125 linhas, além de uma busca inicial excessivamente ampla. [nao verificado]
-
-_6022 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6024 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
