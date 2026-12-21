@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 12:35** · publicado em **21/12/2026 12:36** (UTC-3)
+> Ultima resposta processada: **21/12/2026 13:00** · publicado em **21/12/2026 13:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 13:00 · sessao 7b9ae3b0b937 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: verde | proximo: remontar somente a INTERVALO sobre a main atual | onde: app/docs/RELATO.md:1464
+
+**Conferência do aval 1245 — verde, com ajustes de redação.** Nenhum item exige novo `!` ou nova decisão de lei. A mudança de base cumpre a decisão já registrada às 11:55. (`CLAUDE.md:119,189-191,208-211`; `app/docs/RELATO.md:1464`)
+
+### Fatos e contagens
+
+- A sequência registrada confere: `908e0c764` → `efe868a4f` → `34becde3f` → `1470d9f6d` → `f97f5d635`. (`app/docs/RELATO.md:1337,1376,1413,1421,1434,1455,1478,1481`)
+- A cópia fornecida não contém metadados Git. Ancestralidade efetiva perante a main e conteúdo dos diffs [nao verificado].
+- A NOTURNO encerrou às 11:55 pelo caso N12, com saída antecipada de 570 para 600 minutos (+30). A lista ficou pronta às 12:04. (`app/docs/RELATO.md:1464,1472`)
+- A g1c teve 10 falhas e 5 erros. O recorte_g2 teve 240 controles verdes, 13 vermelhos esperados no RED e três mutantes mortos. A volta_g2 entrou às 12:40. (`app/docs/RELATO.md:1476,1484`)
+- As aproximadamente 24 pessoas não marcadas continuam sendo uma estimativa. A lista definitiva e os resultados completos das competências 11/12 estão [nao verificado].
+
+### Ajustes ao aval
+
+1. **Item (1)** — explicitar o recorte `34becde3f..f97f5d635`, excluindo o commit inicial e toda a herança da NOTURNO, inclusive alterações fora do motor. (`app/docs/RELATO.md:1337,1434,1481`; `CLAUDE.md:36-37`)
+
+2. **Item (2)** — os 570 minutos do N12 constituem a guarda de preservação da pontualidade prevista no corte anterior. As expectativas novas devem ser conferidas pela regra, conforme L-110. (`app/docs/CORTES.md:766`; `app/docs/LEIS.md:138`)
+
+3. **G03** — a escala do teste cadastra pausa das 23h às 00h, com marca `False` por default. Descontada essa hora da janela noturna, são 360 minutos de relógio, equivalentes a 6,857 horas com hora reduzida. A aplicação dessa conta no g2 está [nao verificado]. (`app/ponto/tests/test_o10b_editar_dia_troca.py:79-82,171-187`; `app/escala/models.py:107`; `app/ponto/motor_calculo_v2.py:44-46`)
+
+4. **Item (3)** — preservar também os mutantes, o censo e o apetite original de três voltas de verificador. Toda certificação deve corresponder à nova árvore. (`CLAUDE.md:147-149,173-174`; `x_2_aval_1120.txt:11`)
+
+5. **PRONTO** — incluir expressamente o mensal das competências **11 e 12**, com reversão prévia, respeito ao escopo autorizado e PODE-EMITIR por empresa. (`x_3_aval_foco.txt:7-8`; `app/docs/LEIS.md:127`; `app/docs/PROMPTS.md:4180`)
+
+A regra da fatia permanece coerente com O49, L-031 e L-032. A tolerância da pausa batida a menor continua como divergência conhecida, fora desta fatia, conforme a conferência anterior. (`app/docs/BACKLOG.md:1513,1280`; `app/docs/LEIS.md:79-82`; `app/docs/RELATO.md:1439`)
+
+**Segue o FOCO.** A remontagem ainda precisa ser comprovada. (`app/docs/RELATO.md:1,1481,1484`)
 
 ## 21/12 12:35 · sessao 5604f476ee44 · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
 
@@ -1299,72 +1329,4 @@ A contagem independente e quantos desses dias efetivamente perdem a porta após 
 
 **Segue o censo.** Nenhuma nova pergunta de lei ou `!` é necessária dentro do escopo conferido. (CLAUDE.md:209, anexo x_1_aval.txt:1)
 
-## 21/12 11:39 · sessao 96ee86489567 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | proximo: sessao executar RED-CERTO, mutantes e suite | onde: app/ponto/motor_calculo_v2.py:2113
-
-### Entrega
-
-- Decisão financeira única em `MotorBase._pausa_pre_assinalada`, consumida pelo 12x36 e Comercial. `app/ponto/motor_calculo_v2.py:2113,3190,3656`
-- Casos solicitados e guardas adversariais escritos pela porta `get_motor_cct(...).calcular_mes(...)`. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:20`
-- Dois selos adequados ao aval INTERVALO-CONSTROI-JA-2112-1120. `app/ponto/tests/test_intervalo_universal.py:60`, `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:158`
-
-**HEAD:** `34becde3fe4f2dc5aeb619a31f39f8249571a64d`. Diff disponível na cópia. Commit pendente do wrapper, conforme a proibição expressa nas REGRAS do brief.
-
-### Verificação
-
-| Etapa | Resultado |
-|---|---|
-| Checagem AST da leitura da marca na base | Vermelho, zero leituras |
-| Checagem AST na cópia | Verde, uma leitura | [nao verificado]
-| Sintaxe Python dos quatro arquivos | OK |
-| `git diff --check` | OK |
-| REDs financeiros e oito módulos | [nao verificado] |
-| Ruff | [nao verificado] |
-
-A execução Django, tentada antes e depois da cura, falhou na inicialização.
-
-```text
-ModuleNotFoundError: No module named 'django.core'
-```
-
-`ruff check --no-cache` retornou `ruff: command not found`. [nao verificado]
-
-### Mutantes para a sessão
-
-**M1** — Nos dois consumidores, manter o zeramento da indenização e retirar o desconto pré-assinalado. O invariante deve acusar HE 60. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:178`
-
-```diff
-- intervalos = pre_assinalada or self._intervalos_na_janela(_e_he, s, intervalos)
-+ intervalos = self._intervalos_na_janela(_e_he, s, intervalos)
-```
-
-**M2** — Aplicar o desconto também à escala marcada. O caso te#177 deve falhar. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:105`
-
-```diff
-- if te.intervalo_indenizavel:
-+ if te.intervalo_indenizavel and False:
-```
-
-**M3** — Retirar as guardas de presença da pausa batida. O caso 60/20 deve falhar. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:128`
-
-```diff
-- if intervalos or getattr(self, '_folga_do_par', {}).get(periodo.entrada):
-+ if getattr(self, '_folga_do_par', {}).get(periodo.entrada):
-
-- if len(turnos) != 1 or intervalos_do_turno(turnos[0]) or pausas_abaixo_do_piso(turnos[0]):
-+ if len(turnos) != 1:
-
-- if pausa.get('fonte') == 'batido' or resposta['desalinhado'] or resposta['em_aberto']:
-+ if resposta['desalinhado'] or resposta['em_aberto']:
-```
-
-### Pendências para conferência
-
-- Nos fixtures te#187, usei janela de HE ativa. Essa configuração histórica está [nao verificado]. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:86,95`
-- A releitura do desconto está coberta no teste. O cálculo do excedente do oráculo ainda utiliza o previsto bruto por duração, constituindo um ponto de divergência a conferir. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:111`, `app/ponto/calculador/periodo.py:408,856`
-- Quantidade de casos pendentes pela D2 e cobertura SDF [nao verificado].
-
-`LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2113, testemunha=app/escala/models.py:1313 e app/ponto/juiz_batida.py:136, RED=app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:86, quem-mais-le=app/ponto/calculador/alimentacao.py:37 e app/ponto/services/fechamento.py:1449, juizes novos=0, padrao=Single Writer Principle`
-
-_6189 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6190 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
