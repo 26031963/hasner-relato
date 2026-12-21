@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 02:49** · publicado em **21/12/2026 02:50** (UTC-3)
+> Ultima resposta processada: **21/12/2026 02:56** · publicado em **21/12/2026 02:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 02:56 · sessao 8ffab41bfab6 · BO-ROTULO-FILA-DO-VERIF-RF2 · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code rodar recorte, mutantes e volta | onde: app/chamados/services/fio.py:419
+
+Construção concluída sobre `ac613c244f794668fe14897c7551c0dfd2b86fa2`. Compilação bem-sucedida. Resultado dos testes e morte dos mutantes [nao verificado].
+
+## Decisões
+
+- **D1 — Escritor do par.** `_PerguntaDoApp` expõe os dois atributos por propriedades de leitura. A carga compartilha essa representação entre o fio, a janela e a consulta, utilizando `DecisaoPergunta.leitura` sobre a instância original. Zero atribuições ao par na carga, conforme inspeção AST. `app/chamados/services/fio.py:314-330,419-424`.
+
+- **D2 — Endpoint.** Import de `partial` movido para o módulo. `q_vivas` começa na posição 587, satisfazendo a janela de 600 caracteres do selo. `app/chamados/services/pergunta_no_app.py:21,54`, `app/chamados/tests/test_contract_pergunta_viva.py:159`.
+
+- **D3 — Col265.** Os dois auxiliares passaram a integrar o ambiente compartilhado do dublê mediante o carregador existente. `app/chamados/tests/test_raiz_disputa_col265.py:95-97`, `app/chamados/tests/e4_apoio.py:14-20`. O código confirma a ausência anterior dos nomes. O traceback fornecido termina antes da exceção final, cuja confirmação permanece [nao verificado].
+
+- **D4 — Preservação.** As curas B1, B2 e B3 e suas asserções foram preservadas em `app/api/tests/test_rotulo_da_espera_no_app.py:428,477,497,522`. O comportamento em execução permanece [nao verificado].
+
+## Prova
+
+`python3 -m py_compile` concluído com código 0. Cache temporário removido. `git diff --check` limpo.
+
+O diff contém três arquivos:
+
+- `app/chamados/services/fio.py:314`
+- `app/chamados/services/pergunta_no_app.py:21`
+- `app/chamados/tests/test_raiz_disputa_col265.py:95`
+
+Comando do recorte para o Code, a partir da raiz da cópia:
+
+```bash
+bash bin/suite.sh --dir "$PWD" --only "chamados.tests.test_raiz_disputa_col265 folha.tests.test_retrato_porta_pelo_motivo chamados.tests.test_contract_pergunta_viva core.tests.test_contract_escritores_estado chamados.tests.test_e3_porta_A_escritor_do_par api.tests.test_rotulo_da_espera_no_app"
+```
+
+Os nove vermelhos da i9 constituem os REDs desta volta. As asserções existentes foram preservadas.
+
+## Mutantes
+
+Ambos conferidos com `git apply --check --recount --unidiff-zero`. Execução dos testes sobre os mutantes [nao verificado]. [nao verificado]
+
+### D1 — Restaurar a escrita em memória
+
+Deve reativar P13 e SETE. `app/core/tests/test_contract_escritores_estado.py:203-210`, `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:244-247`.
+
+```diff
+diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
+--- a/app/chamados/services/fio.py
++++ b/app/chamados/services/fio.py
+@@ -419 +419,4 @@
+-            p = _PerguntaDoApp(p, DecisaoPergunta.leitura(p))
++            leitura = DecisaoPergunta.leitura(p)
++            p.resposta_colab = leitura.resposta_colab
++            p.respondida_em = leitura.respondida_em
++            p = _PerguntaDoApp(p, leitura)
+```
+
+### D3 — Retirar o auxiliar do dublê
+
+Deve reproduzir a falha de resolução de `_abertas_por_container`, chamado em `app/chamados/services/fio.py:154`, nos ensaios col265.
+
+```diff
+diff --git a/app/chamados/tests/test_raiz_disputa_col265.py b/app/chamados/tests/test_raiz_disputa_col265.py
+--- a/app/chamados/tests/test_raiz_disputa_col265.py
++++ b/app/chamados/tests/test_raiz_disputa_col265.py
+@@ -95 +95 @@
+-                for nome in ('_abertas_por_container', '_disputas_e_abertas_por_container',
++                for nome in ('_disputas_e_abertas_por_container',
+```
+
+LEI-AKITA: origem=app/chamados/services/fio.py:419, testemunha=chamados.juizes.pergunta_viva, RED=volta_i9 e app/api/tests/test_rotulo_da_espera_no_app.py, quem-mais-le=censo do brief, juizes novos=0, padrao=Single Source of Truth.
 
 ## 21/12 02:49 · sessao 7ba7144b2bd0 · BO-ROTULO-FILA-DO-VERIF-RF2 · leitura · origem=Code
 
@@ -2027,103 +2096,4 @@ LEI-AKITA: origem=app/chamados/services/fio.py:314; testemunha=app/chamados/juiz
 
 Certificação funcional, custo executado e ocorrência das corridas em produção **[nao verificado]**.
 
-## 21/12 01:36 · sessao 230c1754cbf2 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: a | proximo: baratear o selo existente, preservar os 168 mutantes e medir sob carga normal | onde: app/docs/CORTES.md:817
-
-**A lei já decidiu expressamente pela opção (a)** no corte TRES-PARADAS-1912-0850. O teto de 420 s permanece até haver medida com folga para reduzi-lo a 300 s. `app/docs/CORTES.md:762,817`
-
-## 1. Onde o selo gasta tempo
-
-O selo executa oito famílias de casos na origem, oito no controle e 168 mutantes, distribuídos em quatro lotes paralelos. São **184 execuções de famílias**, cada uma contendo várias verificações. Cada mutante percorre sua família de casos. `bin/tests/test_censo_antes_da_vaga.sh:28-33,136-165,2245-2567`
-
-| Família | Passadas | Chamadas `_dj` por passada |
-|---|---:|---:|
-| rc, incluindo aval | 113 | 253 |
-| pretool | 23 | 84 |
-| topo | 9 | 21 |
-| papel | 3 | 0 |
-| import | 5 | 9 |
-| linha | 8 | 3 |
-| pertenca | 12 | 21 |
-| caminho | 11 | 0 |
-
-Contagem estática nominal dos casos e seus auxiliares em `bin/tests/test_censo_antes_da_vaga.sh:810-1472,1549-2130,2260-2567`.
-
-Incluindo a preparação dos quatro lotes, são aproximadamente **31.043 pedidos ao executor `_dj`**, dos quais cerca de 29.800 executam o CLI do disjuntor ou sua variante com injeção. Condicionais dos mutantes podem alterar a contagem efetiva. `bin/tests/test_censo_antes_da_vaga.sh:700-750,1036-1040,1488-1494,2260-2567`
-
-A família `casos_rc` concentra aproximadamente 92% desses pedidos. Cada uma de suas 113 passadas chama também toda a bateria de aval. `bin/tests/test_censo_antes_da_vaga.sh:955-956,981-1472`
-
-### Custo fixo e dependência da VM
-
-| Componente | Achado | Referência |
-|---|---|---|
-| Interpretador Python | O próprio selo identifica a subida e compilação do interpretador como grande custo histórico. O forno existente reaproveita código compilado e isola cada execução por fork. | `bin/tests/test_censo_antes_da_vaga.sh:220-232,477-486` |
-| Git | A conferência faz quatro consultas Git no caminho normal, cada uma sujeita ao limite de 10 s. | `bin/disjuntor.py:1495-1518,3481-3490` |
-| Wrapper | Zero chamadas ao wrapper real. Há 12 execuções do stub de `codex_pergunta.sh`. | `bin/tests/test_censo_antes_da_vaga.sh:658-686,1759-1778` |
-| Sleep | Quatro sleeps de 0,3 s por passada de `casos_papel`, somando 3,6 s nominais nas três passadas. | `bin/tests/test_censo_antes_da_vaga.sh:1759-1778` |
-| Leitura | `read -t 1` preserva atualmente o fragmento recebido e admite até 60 tentativas. | `bin/tests/test_censo_antes_da_vaga.sh:533-550` |
-| Trava | Há contenção sintética no caso de concorrência do topo, com espera limitada a 40 × 0,05 s por tentativa de escrita. | `bin/tests/test_censo_antes_da_vaga.sh:1846-1861`, `app/core/esteira_vigia.py:851-866` |
-
-A espera pela trava da suite Django ocorre posteriormente. O teto de 420 s envolve diretamente o Bash do selo dentro do isolamento de host, sem configuração própria de cpuset nesse caminho. `bin/suite.sh:255-277,887-894`, `bin/suite_impacto_host.sh:47-48,189-221`
-
-O volume de trabalho é determinado pelo código. Sua duração depende do escalonamento dos processos, CPU e I/O disponíveis. A parcela dos 420 s atribuível a outras suites, ao Codex ou a cada operação individual permanece **[nao verificado]**.
-
-Os anexos x_2 a x_5 demonstram estouros do censo. O x_1 demonstra estouro de outro selo, `test_hook_stop_borda.sh`. Os 878 s de x_6 antecedem a cura da leitura parcial. A duração atual, após as otimizações presentes nesta cópia, permanece **[nao verificado]**.
-
-## 2. Origem do teto de 420 s
-
-Existe origem escrita.
-
-- **Aval SELOS-LENTOS-TETO-1312-1115**, de 13/12, institui os 420 s exclusivos para o censo. `app/docs/PROMPTS.md:3873`
-- O BACKLOG registra pouso no commit `9a9ce8eb9`, com candidata de 168 mutantes em 362,8 s. `app/docs/BACKLOG.md:1531` O conteúdo histórico do commit permanece [nao verificado], pois a cópia está sem metadados Git.
-- A implementação mantém 300 s como padrão e 420 s para esse selo. `bin/suite_impacto_host.sh:18-27`
-
-**Há selo que copia o número.** `bin/tests/test_suite_impacto.py:957-972` cobra literalmente os 420 s e os 300 s dos demais. O teste seguinte repete os 420 s e confere o rc 71 e a interrupção da bateria. `bin/tests/test_suite_impacto.py:974-987`
-
-## 3. Qual cura e seu custo
-
-### (a) Baratear o selo — DECIDIDO PELA LEI
-
-A primeira oportunidade está no trabalho acessório repetido pelas 113 passadas de `casos_rc`, incluindo toda a bateria de aval. `bin/tests/test_censo_antes_da_vaga.sh:810-1472`
-
-Duas possibilidades dentro do instrumento existente, preservando todos os casos:
-
-- Reaproveitar por lote os payloads determinísticos gerados por `_pl_agent` e `_pl_bash`. São 1.021 pedidos nominais ao gerador, cujos bytes podem ser reaproveitados mantendo cada julgamento independente. `bin/tests/test_censo_antes_da_vaga.sh:1478-1489,1549-2050`
-- Aproveitar o forno existente para as sondas Python que ainda sobem interpretadores avulsos, preservando a execução de origem. `bin/tests/test_censo_antes_da_vaga.sh:1738-1749,2055-2099,2109`
-
-O A/B histórico registrado no BACKLOG reduziu a média de 336,8 para 285,4 s, economia de 51,4 s, com os mesmos casos. O ganho adicional dessas duas possibilidades permanece [nao verificado]. `app/docs/BACKLOG.md:1532`
-
-A lei exige todos os casos e os 168 mutantes, sem amostragem, com prova sob carga normal. `app/docs/BACKLOG.md:1532`, `app/docs/CORTES.md:817`
-
-### (b) Aumentar o teto
-
-O corte proíbe aumentar qualquer teto. A duração histórica de 878 s também antecede a cura da leitura. `app/docs/CORTES.md:762`, `app/docs/PROMPTS.md:3983`
-
-Um hipotético teto de 900 s acrescentaria oito minutos à tentativa e deixaria apenas 22 s de margem sobre aquele episódio. Sua suficiência atual permanece [nao verificado].
-
-O número autorizado é **420 s agora, 300 s quando a medida demonstrar folga**. `app/docs/CORTES.md:762`
-
-### (c) Selecionar individualmente o selo pelo diff
-
-Existe precedente escrito dessa intenção no corte de 10/12. O item foi posteriormente encaminhado à etapa 3 da ESMERIL. `app/docs/PROMPTS.md:3641`, `app/docs/CORTES.md:803`
-
-A regra operacional vigente seleciona a bateria inteira pelos caminhos do diff. O corte posterior específico do censo proíbe retirá-lo da bateria. `CLAUDE.md:146-150`, `app/docs/CORTES.md:741,762`
-
-O custo seria alterar o seletor e suas provas de cobertura. A economia por volta permanece [nao verificado]. `bin/suite_impacto.py:199-217`, `bin/tests/test_suite_impacto.py:740-798`
-
-**A resposta do PRINCIPIO é (a)**, pela cura na origem, RED primeiro e escopo literal do aval. `CLAUDE.md:11-13,22-23,171-174`
-
-## 4. MAPA.md permite dispensar a bateria?
-
-**Não.**
-
-O seletor considera qualquer caminho sob `app/docs/`, inclusive `MAPA.md`. O comportamento é cobrado por selo próprio. `bin/suite_impacto.py:199-217`, `bin/tests/test_suite_impacto.py:740-749`
-
-A regra viva está em `CLAUDE.md:146-150`. Pular teste exigiria `!` expresso. `CLAUDE.md:189-192` [nao verificado]
-
-Há precedente autorizado de reservar a VM durante a bateria de host da ESMERIL e liberar a fila imediatamente após seu término. `app/docs/CORTES.md:870`
-
-Essa é a saída provisória compatível com a lei escrita enquanto se comprova a cura do selo existente.
-
-_6048 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6049 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
