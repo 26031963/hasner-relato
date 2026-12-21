@@ -1,7 +1,107 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 10:17** · publicado em **21/12/2026 10:17** (UTC-3)
+> Ultima resposta processada: **21/12/2026 10:18** · publicado em **21/12/2026 10:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 10:18 · sessao 43722904486a · NOTURNO-NAO-APURADO · leitura · origem=Code
+
+RESUMO: achado | proximo: corrigir o mock de 5 pontas e atualizar as 8 expectativas pelo aval de 17/12 | onde: app/ponto/tests/test_ramo2b_c2_base_da_he.py:492; app/docs/CORTES.md:766
+
+## 1. Autópsia dos 14 vermelhos
+
+Há duas causas distintas. Os seis ERROR decorrem de uma incompatibilidade de aridade. Os oito FAIL decorrem da recuperação da entrada autorizada pelo corte de 17/12. `app/ponto/motor_calculo_v2.py:1981-1989,3084,3541`
+
+### Seis ERROR
+
+O mock em `app/ponto/tests/test_ramo2b_c2_base_da_he.py:492` devolve cinco elementos. O diff passou a exigir seis nos motores 12x36 e Comercial, acrescentando a entrada da base da HE. `app/ponto/motor_calculo_v2.py:3084-3085,3541-3542`
+
+| Teste e subcasos | Regra que protege | [nao verificado]
+|---|---|
+| `test_RED_pausa_que_cruza_o_marco_abate_so_a_parte_da_base` — 12x36 e Comercial (2) | Integral 760, base 700, pausa na base 20, indenização 40. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:514-522` |
+| `test_RED_pausa_que_cruza_o_marco_com_previsto_zero_preserva_a_base_bruta` — 12x36 e Comercial (2) | Com previsto zero, o piso incide sobre a base bruta de 720 minutos. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:529-533` |
+| `test_a_pausa_que_comeca_ou_termina_no_marco_fica_do_lado_certo` — 07:00–07:20 e 06:40–07:00 (2) | Gozo dentro da base de 0 e 20 minutos, indenização de 60 e 40, respectivamente. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:535-543` |
+
+**Veredito pela regra:** os seis casos protegem a L-031, a L-032, o art. 71 §4 da CLT e a decisão específica RAMO2-B-C2-RESPOSTA-PAUSA-2611-1600. A evidência de x_2 termina no desempacotamento, antes da apuração da pausa. Violação dessas regras pelos seis ERROR [nao verificado]. `app/docs/LEIS.md:79,82,117`; `app/docs/PROMPTS.md:3071`
+
+### Oito FAIL
+
+A linha causal comum é `e, fe = entrada, 0.0`, em `app/ponto/motor_calculo_v2.py:1982`. Ela recupera a entrada integral, conservando `_e_he` como início da base da HE. A saída mantém o alcance anterior do RAMO2-B. `app/ponto/motor_calculo_v2.py:1952-1959,1978-1989`
+
+| Teste e subcasos | Mecanismo da falha | [nao verificado]
+|---|---|
+| `test_RED_as_duas_pontas_juntas_nao_geram_HE` (1) | Recupera 9 minutos antes das 19h. Trabalhado 666 → 675; base líquida 660. A asserção de HE zero passou antes do FAIL. `app/ponto/tests/test_janela_he_saida.py:82-91` |
+| `test_RED_so_a_entrada_18h51_conta_do_marco` (1) | Recupera os mesmos 9 minutos, sem cauda de saída. Trabalhado 660 → 669. `app/ponto/tests/test_janela_he_saida.py:100-104` |
+| `test_pausa_colada_na_entrada_efetiva_e_a_mesma_do_motor` — 12x36 e Comercial (2) | Entrada 18:40 recuperada acrescenta 20 minutos brutos e 10 de pausa descontada. Trabalhado 780 → 790; pausa 20 → 30; base 700 e indenização 40. `app/ponto/tests/test_ramo2b_c2h_saida.py:228-256`; `app/ponto/motor_calculo_v2.py:3090-3126,3557-3584` |
+| `test_segmentos_descontam_a_pausa_colada_na_entrada_efetiva` — 12x36 e Comercial (2) | Entrada efetiva passa de 19:00 para 18:40. O intervalo integral passa a começar às 18:50. O FAIL ocorre antes da medição dos segmentos. `app/ponto/tests/test_ramo2b_c2h_saida.py:266-283`; `app/ponto/motor_calculo_v2.py:3092-3095,3557-3560` |
+| `test_releitura_e_alimentacao_seguem_desconto_do_motor` — fim 00:00 e 07:00 (2) | O carimbo da pausa passa de 19:00–19:20 para 18:50–19:20. O FAIL antecede a releitura e a alimentação. `app/ponto/tests/test_ramo2b_c2u_escopo.py:38-58`; `app/ponto/motor_calculo_v2.py:3092-3105` |
+
+## 2. Julgamento pela regra — L-110
+
+**Os oito FAIL guardam expectativas de entrada superadas pelo aval vigente.** O corte ENTRADA-IGUAL-SAIDA-V2-1712-1915 autoriza a entrada anterior ao marco no trabalhado e no noturno, para turnos que cruzam a meia-noite no 12x36 e no Comercial. `app/docs/CORTES.md:766`
+
+A autorização alcança inclusive as antecipações diurnas das fixtures. O critério escrito é o horário do **turno previsto**, cuja autoridade verifica `hf <= hi`. `app/escala/servico_jornada.py:104-111`
+
+A L-097 continua exigindo classificação da HE pela janela. As regras de pausa dentro da base e indenização continuam aplicáveis pela L-031, L-032 e pelo aval de 26/11. `app/docs/LEIS.md:79,82,117`; `app/docs/PROMPTS.md:3071`
+
+Portanto, restaurar os oito números antigos pelo motor violaria o corte posterior. Certificá-los novamente exige aplicar a regra vigente, conforme a L-110. `app/docs/CORTES.md:766`; `app/docs/LEIS.md:138`
+
+## 3. Menor ajuste para recuperar a inteira
+
+**Nos seis ERROR**, alterar uma linha da fixture:
+
+`app/ponto/tests/test_ramo2b_c2_base_da_he.py:492`
+
+```diff
+- return_value=(entrada, saida, 0, 0, marco)
++ return_value=(entrada, saida, 0, 0, marco, entrada)
+```
+
+A entrada da fixture já coincide com o marco das 19h. Todas as asserções permanecem válidas pela regra. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:474-477,514-543`
+
+**Nos oito FAIL**, atualizar as expectativas e os comentários pela emenda autorizada.
+
+| Local | Expectativa derivada da regra vigente |
+|---|---|
+| `app/ponto/tests/test_janela_he_saida.py:90,103` | Trabalhado 675 e 669. Preservar HE zero. |
+| `app/ponto/tests/test_ramo2b_c2h_saida.py:256` | `(790, 700, 30, 40)`. Preservar HE zero na releitura. |
+| `app/ponto/tests/test_ramo2b_c2h_saida.py:272-283` | Entrada 18:40, pausa 18:50–19:20. Medidas integral/base 790/700, pausas 30/20, divergências zero. |
+| `app/ponto/tests/test_ramo2b_c2u_escopo.py:42-58` | Pausa carimbada desde 18:50 nos dois casos. Até 00:20, `(340, 0)`; até 07:20, `(730, 30)`. |
+
+Valores derivados dos portões de desconto e das duas pontas da base. `app/ponto/motor_calculo_v2.py:3088-3126,3545-3584`; `app/ponto/calculador/alimentacao.py:152-185`; `app/ponto/calculador/periodo.py:759-773`
+
+Preservar integralmente as testemunhas:
+
+- **Col200, par cru:** uma única parcela de `180 × 8/7` minutos legais, sem duplicação na releitura. `app/ponto/tests/test_o280_bateria_da_lei.py:5585-5611`
+- **Folga noturna:** 240 minutos de relógio, adicional pela régua cadastrada, bloqueio de HE preservado. `app/ponto/tests/test_he100_dia_sem_previsto.py:370-395`
+- **Entrada noturna:** 390 minutos trabalhados e noturnos, base 360, HE zero, teto de pontualidade respeitado e controle dos regimes excluídos. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:326-365`
+
+O menor ajuste identificado para os 14 vermelhos está nos testes. O retorno efetivo ao verde e a inteira integrada [nao verificado]. [nao verificado]
+
+## 4. Dinheiro se a e5b pousar como está
+
+| Classe de dia | Efeito deduzido do código |
+|---|---|
+| Folga noturna bloqueada, HE pendente ou recusada | Passa a pagar adicional noturno. Trabalhadas, FT pagável e HE continuam zeradas pelo bloqueio. `app/ponto/motor_calculo_v2.py:1660-1678` |
+| Mesmo par cru repetido na mesma jornada de folga bloqueada | Adicional contado uma vez. Na fixture sintética do col200, 205,7143 minutos legais. `app/ponto/motor_calculo_v2.py:2764-2776`; `app/ponto/tests/test_o280_bateria_da_lei.py:5585-5598` |
+| Turno que cruza com entrada antecipada | Aumenta o trabalhado líquido e, quando houver sobreposição noturna, o adicional conforme CCT. A HE continua calculada pela base recortada. `app/ponto/motor_calculo_v2.py:1092-1115,3088-3133,3545-3588` |
+| Antecipação diurna dos oito FAIL | Aumenta o trabalhado líquido. A própria cabeça recuperada está fora da faixa noturna das 22h–05h. `app/ponto/motor_calculo_v2.py:82-119`; `app/ponto/tests/test_janela_he_saida.py:82-104` |
+
+O adicional chega à lavratura e à rubrica 25 do TXT. O fator de redução é 8/7 ou 1 conforme o cadastro. `app/ponto/services/dia_pago.py:203,238-240`; `app/folha/export.py:437-462`; `app/ponto/motor_calculo_v2.py:1110-1115`
+
+**Ressalva de alcance monetário:** recuperar a entrada pode fazer o par ultrapassar o gatilho de desconto de pausa de 360 minutos no 12x36 ou 240 no Comercial. Nessa classe limítrofe, a pausa dentro da base passa a ser descontada e a HE pode cair indiretamente. Isso merece conferência pelo alcance do aval, que destina a entrada recuperada ao trabalhado e ao noturno. `app/ponto/motor_calculo_v2.py:3099-3115,3563-3573`; `app/docs/CORTES.md:766`
+
+O registro anterior do corte indica 9 colaboradores e 862 minutos de noturno na competência 11. `app/docs/CORTES.md:766` O impacto efetivo da e5b nas competências 11 e 12, os valores em reais, a unidade dos 205 minutos de produção do col200 e a incidência da classe limítrofe [nao verificado].
+
+**Conclusão:** corrigir o contrato do mock, adequar as oito expectativas à regra já autorizada e conferir o efeito limítrofe antes do pouso. A base normativa está nos cortes existentes, observada a L-117. `app/docs/CORTES.md:755,766`; `app/docs/LEIS.md:140`
+
+## 21/12 10:18 · sessao b8166cf0387e · - · - · origem=Ronald (tmux)
+
+- **HE zero, noturno recuperado:** folga com previsto zero, janela ativa e autorização pendente ou recusada conserva o adicional, mantendo bloqueado o trabalhado e a HE. Feriado isolado conserva o bloqueio integral. `app/ponto/motor_calculo_v2.py:1624-1678`, `app/docs/CORTES.md:755`.
+- **Turnos que cruzam a meia-noite, 12x36 e Comercial:** a entrada recuperada aumenta o trabalhado líquido e o noturno quando incide na janela noturna. A base da HE conserva o marco de entrada e a pausa dentro dos marcos. `app/docs/CORTES.md:766`, `app/ponto/motor_calculo_v2.py:3084-3133`, `:3541-3588`.
+- Nos oito FAIL, os valores divergentes representam a aplicação da regra superveniente da entrada. A HE dos exemplos permanece zero onde testada, com base de 700 minutos no c2h. `app/ponto/tests/test_janela_he_saida.py:85-104`, `app/ponto/tests/test_ramo2b_c2h_saida.py:247-284`, `app/docs/CORTES.md:766`.
+- Há possibilidade de alteração indireta da base quando a recuperação atravessa o limiar de desconto de pausa. Incidência concreta [nao verificado]. `app/ponto/motor_calculo_v2.py:3100-3115`, `:3563-3573`.
+- O adicional chega à rubrica 25 em horas legais. A conversão usa 8/7 ou 1 conforme a régua cadastrada. HE noturna permanece subconjunto da HE exportada. `app/ponto/motor_calculo_v2.py:1106-1115`, `app/ponto/services/fechamento.py:1215-1244`, `app/folha/export.py:441-462`, `app/docs/LEIS.md:85-86`.
+- O impacto financeiro efetivo da e5b por colaborador, competência e valor monetário permanece [nao verificado].
 
 ## 21/12 10:17 · sessao 5ce42e2996cf · - · - · origem=Ronald (tmux)
 
@@ -1047,245 +1147,4 @@ A a16c foi documentada em espera de julgamento e retomada da volta. Pouso e resu
 
 Nenhuma pergunta de lei nova identificada nesses trechos. Estado de produção e execução dos REDs [nao verificado].
 
-## 21/12 10:02 · sessao a3d1a34ebce4 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-## Handback — VOLTA 3, BLOQUEADA
-
-**BASE / HEAD:** `93dbb012052292daed8153787a307b055886691f`. SHA final do wrapper [nao verificado].
-
-A cura B1 foi construída e passou em memória pela porta de produção da grade. Porém, a testemunha da PK 72 revelou uma contradição entre D7 e uma asserção existente protegida por D3. (`app/escala/utils.py:1961-1990`, `app/escala/tests/test_razao_sobra_fonte.py:86-162`)
-
-### 1. B1 — RED e cura
-
-As sobras alinhadas e livres agora consultam o mesmo mapa julgado por identidade para determinar a linha de publicação. (`app/escala/utils.py:1965-1990`)
-
-Comando reproduzível em memória, executando a porta real `grade_espelho_janela` com a alimentação da fixture. (`app/escala/tests/test_razao_sobra_fonte.py:243-276`)
-
-```bash
-BASE=1 PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
-import datetime as dt
-import os
-import subprocess
-import unittest
-from types import SimpleNamespace
-from chamados.tests.e4_catracas import FONTES_MUTADAS
-from ponto.tests.dia_batida_c1_apoio import arvore, executar
-
-if os.environ.get('BASE'):
-    FONTES_MUTADAS['escala/utils.py'] = subprocess.check_output(
-        ['git', 'show',
-         '93dbb012052292daed8153787a307b055886691f:app/escala/utils.py'],
-        text=True)
-
-arquivo = 'escala/tests/test_razao_sobra_fonte.py'
-ns = {'dt': dt, 'SimpleNamespace': SimpleNamespace,
-      'MemoryTestCase': unittest.TestCase}
-executar(arquivo, [no for no in arvore(arquivo).body
-                  if getattr(no, 'name', '') == 'DiaDaSobraTest'], ns)
-suite = unittest.TestSuite([ [nao verificado]
-    ns['DiaDaSobraTest'](
-        'test_sobra_alinhada_sem_reclamante_conserva_o_dia_julgado')
-])
-raise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()) [nao verificado]
-PY
-```
-
-**RED na base**, avulso e em lote. (`app/escala/tests/test_razao_sobra_fonte.py:119`)
-
-```text
-AssertionError: Lists differ: [] != ['07:20']
-Ran 1 test
-FAILED (failures=2)
-```
-
-**Verde na cura**, mesmo comando sem `BASE=1`. (`app/escala/tests/test_razao_sobra_fonte.py:86-125`)
-
-```text
-Ran 1 test in 0.398s
-OK
-```
-
-O mutante específico desse RED restaura a publicação das sobras alinhadas pela data do envelope, conforme a implementação da base.
-
-### 2. Bloqueio comprovado — PK 72
-
-O julgamento real da fixture existente respondeu:
-
-| Dia julgado | PKs | Estado |
-|---|---|---|
-| 20/11 | 71 | Aberto |
-| 21/11 | 72, 73 | Fechado |
-
-A segunda jornada tem duração de 88 segundos. O piso vigente para recusar o par é de 60 segundos. (`app/ponto/turnos.py:106-138`, `app/ponto/management/commands/detectar_par_relampago.py:13`)
-
-Acrescentei a comparação pedida entre o dia julgado da PK 72 e sua publicação. Na base ela resultou em duas falhas. (`app/escala/tests/test_razao_sobra_fonte.py:156`)
-
-```text
-AssertionError: Lists differ: ['2026-11-20'] != ['2026-11-21']
-```
-
-Na cura, essa comparação passa e a asserção antiga falha. (`app/escala/tests/test_razao_sobra_fonte.py:158`)
-
-```text
-AssertionError: Lists differ: ['06:54'] != []
-```
-
-**D7 exige 21/11, enquanto C3 exige 20/11.** A asserção antiga foi preservada conforme D3. A resolução dessa divergência exige um corte.
-
-### 3. B2 — patches isolados
-
-Os três patches abaixo foram gerados contra o conteúdo final da cópia. Execução dos mutantes reservada ao recorte da sessão [nao verificado].
-
-**M_disputa** — restaura as datas civis como critério da cobrança.
-
-Testemunha indicada para matá-lo: `DiaDaCobrancaTest.test_entrada_atrasada_e_saida_na_madrugada_resolvem_so_o_plantao`. (`app/chamados/tests/test_cross_meianoite_nucleo.py:87-99`)
-
-```diff
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -801,6 +801,7 @@
-     # o par E22:00 -> S00:30(almoco) como "cross-meia-noite resolvido" num
-     # noturno SEM saida real ⇒ chamado_orfao_e_regularizavel devolvia False e
-     # o orfao legitimo nunca virava pergunta de regularizacao.
-+    from django.utils import timezone as _tz
-     from ponto.turnos import _limites_civis_do_turno_aberto, turnos_do_colab
-     turnos = turnos_do_colab(colaborador, dref - _d.timedelta(days=2), dref + _d.timedelta(days=3))
-     if saida_sem_entrada:
-@@ -816,8 +817,9 @@
-             continue
-         if (t.saida.timestamp - t.entrada.timestamp) > _d.timedelta(hours=26):
-             continue
--        if t.cross_meianoite and (t.data_turno == dref
--                                 or (saida_sem_entrada and inicio <= t.saida.timestamp < fim)):
-+        de = _tz.localtime(t.entrada.timestamp).date()
-+        ds = _tz.localtime(t.saida.timestamp).date()
-+        if de != ds and dref in (de, ds):
-             return True
-     return False
- 
-```
-
-**M_sobra** — restaura a escolha civil da linha.
-
-Testemunha indicada: `DiaDaSobraTest.test_sobra_da_madrugada_e_da_linha_reclamante_inclusive_na_borda`, especialmente as PKs 51 e 53. (`app/escala/tests/test_razao_sobra_fonte.py:164-220`)
-
-```diff
---- a/app/escala/utils.py
-+++ b/app/escala/utils.py
-@@ -1965,15 +1965,9 @@
-     _idx_por_data = {ref - datetime.timedelta(days=_i): _i for _i in range(dias)}
-     _sobras = [(loc, True) for loc in _sobras_alinhadas]
-     _sobras.extend((loc, False) for loc, ocupado in zip(locs, consumed) if not ocupado)
--    _dias_das_marcas = {}
--    if _sobras:
--        from ponto.turnos import dia_das_batidas
--
--        _dias_das_marcas = dia_das_batidas(colab, _ini_al, ref, batidas_apresentadas=[loc[3] for loc, _ in _sobras],
--                                         dias_julgados=_dias_julgados)
-     _sobras_por_linha = {d: [] for d in _idx_por_data}
-     for _loc, _alinhada in _sobras:
--        _dia_sobra = _dias_das_marcas[identidade_batida(_loc[3])]
-+        _dia_sobra = _loc[0].date()
-         _idx = _idx_por_data.get(_dia_sobra)
-         if _idx is None:
-             continue
-```
-
-**M_reconc** — restaura a procura da linha da sobra pela posição da ponta e pela virada, substituindo a procura por identidade.
-
-Testemunha indicada: `DiaDaSobraTest.test_sobra_da_madrugada_e_da_linha_reclamante_inclusive_na_borda`. O subcaso E21h/S08h monta somente D, com saída fora do envelope. O mutante procurará a saída em D+1, que está fora da janela, deixando a ponta apagada. (`app/escala/tests/test_razao_sobra_fonte.py:222-241`)
-
-```diff
---- a/app/escala/utils.py
-+++ b/app/escala/utils.py
-@@ -2100,7 +2100,6 @@
-     # cai no `tipo`. Convergente, nao oscilante: selo `test_a_ata_CURADA_mantem_o_par_fechado`.
-     # ------------------------------------------------------------------
-     from ponto.motor_calculo_v2 import MotorBase as _MB_rec
--    _linha_da_sobra = {identidade_batida(loc[3]): d for d, sobras in _sobras_por_linha.items() for loc in sobras}
-     for _t in _turnos_juiz:
-         # (a) o turno esta FECHADO pelo JUIZ, com as duas bordas.
-         if _t.aberto or _t.entrada is None or _t.saida is None or _t.data_turno is None:
-@@ -2112,6 +2111,9 @@
-         if _ixt is None or len(_ptas) < 2:
-             continue
-         _cl_t = dias_out[_ixt].get('celulas') or []
-+        _ix_s = _ixt
-+        if getattr(_t, 'cross_meianoite', False):
-+            _ix_s = _idx_por_data.get(_t.data_turno + datetime.timedelta(days=1))
-         _abs_t = _abs_por_data.get(_t.data_turno) or []
-         _bordas = [(_ptas[0], _t.entrada), (_ptas[-1], _t.saida)]
-         # (d) CADASTRO QUE NAO DESCREVE O DIA FICA EXATAMENTE COMO ESTA -- L-084, as DUAS pontas a
-@@ -2134,9 +2136,8 @@
-             _inst_t = timezone.localtime(_batida_t.timestamp)
-             if _slot_t >= len(_cl_t):
-                 continue
-+            _ix_orf = _ixt if _i_borda == 0 else _ix_s
-             _id_t = identidade_batida(_batida_t)
--            _dia_orf = _linha_da_sobra.get(_id_t)
--            _ix_orf = _idx_por_data.get(_dia_orf)
-             if _ix_orf is None or not dias_out[_ix_orf]['orfas']:
-                 continue
-             # (b) a celula da ponta esta MISSING -- celula com batida real fica INTACTA.
-@@ -2146,6 +2147,7 @@
-             # (c) a borda esta DECLARADA orfa daquele dia -- so se move o que a grade jogou fora;
-             # nunca se fabrica batida (`ponto/registro_batida.py` segue o chokepoint unico).
-             _hhmm_t = _inst_t.strftime('%H:%M')
-+            _dia_orf = _t.data_turno + datetime.timedelta(days=_ixt - _ix_orf)
-             _lista_orf = _sobras_por_linha[_dia_orf]
-             _ocorrencia = next((loc for loc in _lista_orf if identidade_batida(loc[3]) == _id_t), None)
-             if _ocorrencia is None:
-```
-
-### 4. Placar local
-
-| Recorte executado | Resultado |
-|---|---|
-| B1 | 1 verde (`app/escala/tests/test_razao_sobra_fonte.py:86`) |
-| C3 | 2 falhas de subcaso pela PK 72 (`app/escala/tests/test_razao_sobra_fonte.py:158`) |
-| Reivindicação e reconciliação | Verde (`app/escala/tests/test_razao_sobra_fonte.py:164`) |
-| C1 | 10 verdes (`app/escala/tests/test_dia_batida_c1.py:18`) |
-| Disputa e vigia em memória | 4 verdes (`app/chamados/tests/test_cross_meianoite_nucleo.py:58`, `app/ponto/tests/test_vigia_pareador_celula.py:17`) |
-| Catraca de datas | 11 verdes (`app/ponto/tests/test_contract_no_batida_date.py:426`) |
-| Catraca de derivações | 43 verdes (`app/core/tests/test_medida_turno_do_par.py:465`) |
-
-As catracas conservaram seus registros. O recorte da grade também retornou `([], [])` na comparação de sítios registrados. (`app/ponto/tests/test_contract_no_batida_date.py:228-239`, `app/core/tests/test_medida_turno_do_par.py:133-134`)
-
-A execução integral dos módulos Django ficou [nao verificado]. A tentativa retornou `ModuleNotFoundError: No module named 'django.test'`. Ruff retornou `No module named ruff` e permanece [nao verificado].
-
-### 5. Censo e linha para o commit [nao verificado]
-
-- Escritor da autoridade por identidade — `app/ponto/turnos.py:3116-3133`.
-- Leitores da sobra na grade e cobertura parcial — `app/escala/utils.py:1053-1058,1372-1374,2003-2006`.
-- Lavra — `app/ponto/services/cartorio.py:1629,2206`.
-- Campos diários do fechamento — `app/ponto/services/dia_pago.py:399-428`.
-
-```text
-LEI-AKITA: origem=escala/utils.py::montar_grade_prevista_periodo_por_turno, testemunha=ponto/turnos.py::dia_das_batidas, RED=test_sobra_alinhada_sem_reclamante_conserva_o_dia_julgado, quem-mais-le=grade/cobertura parcial/cartorio/dia_pago, juizes novos=0, padrao=Single Source of Truth
-```
-
-Padrão registrado em `app/docs/GLOSSARIO.md:11`.
-
-**Conclusão:** B1 demonstrado, B2 entregue para execução isolada. A volta permanece bloqueada pela incompatibilidade comprovada entre D7 e a testemunha C3 da PK 72. (`app/escala/tests/test_razao_sobra_fonte.py:151-161`)
-
-## 21/12 10:02 · sessao a321bd184a36 · - · - · origem=Ronald (tmux)
-
-**ACORDA e RC SEM COLHER**
-
-- ACORDA recebe plano publicado pela porta do construtor, valida SHA e caminhos, encontra o primeiro passo pendente e encadeia operações mecânicas autorizadas. `bin/acorda.py:12-14,44-105`.
-- Admissão reutiliza dial da main, titular da lease e porta pétrea. A passagem serializa despachos e grava `SHA_PLANO`, `RESERVADO` e `LANCADO` com sincronização em disco. `bin/acorda.py:109-113,116-192,215-245`.
-- RC SEM COLHER consulta planos, trilha, recibos, RELATO, BACKLOG e processos. A identidade atual depende de caminho e mtime, com janela de 24 horas e pendência de 180 segundos desde a publicação do plano. `bin/rc_sem_colher.py:76-86,229-276,287-410,465-501,874-926`.
-
-**RED para a próxima etapa**
-
-| Caso | Exigência e evidência |
-|---|---|
-| Duplicação | Queda depois de entregar GO, antes de LANCADO, seguida de republicação após expirar a reserva. Recuperar a identidade do executor sem repetir o despacho. `bin/acorda.py:195-212,242-245`; `bin/rc_sem_colher.py:358-369,399-404`. |
-| Causa ausente | RC sem veredito durável e causa comprovada deve chegar à sessão. A seleção atual lê o primeiro token do RC. `bin/acorda.py:81-105`; `bin/rc_sem_colher.py:487-501`. |
-| RC órfão | Recibo preexistente sem identidade válida não autoriza salto na cadeia. `bin/acorda.py:98-105`. |
-| Retomada | Conservar tentativas distintas mesmo com caminhos iguais. Hoje o histórico bloqueia caminhos independentemente do mtime, enquanto a colheita reconhece recibos mais novos. `bin/rc_sem_colher.py:365-368,386-398`. |
-| Vaga disponível | Consultar admissão existente e despachar o passo elegível, inclusive após envelhecer o plano. Hoje o plano acima de 180 segundos retorna à sessão. `bin/acorda.py:233-245`; `bin/rc_sem_colher.py:399-404`. |
-
-Selos existentes cobrem concorrência entre duas passagens, queda imediatamente antes do GO, encadeamento e devolução à sessão. `bin/tests/test_acorda.sh:155-162,217-270,723-811`. Há cobertura de RC refeito, trilha incompleta, pendência vencida e falha anterior a sucesso consumido. `bin/tests/test_rc_sem_colher.sh:945-955,1079-1111`. Execução dos selos e ocorrência em produção [nao verificado].
-
-_6137 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6139 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
