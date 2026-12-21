@@ -1,7 +1,180 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 02:07** · publicado em **21/12/2026 02:07** (UTC-3)
+> Ultima resposta processada: **21/12/2026 02:09** · publicado em **21/12/2026 02:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 02:09 · sessao 007d87423561 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: diverge | divergencias 1 | proximo: devolver ao chat a contagem do grupo (c), incluindo explicitamente cl1 | onde: app/ponto/tests/test_contract_no_batida_date.py:338-345
+
+## 1. Conferência dos 16 sítios
+
+| Grupo | Arquivos | Aval | Registro J |
+|---|---|---:|---:|
+| a | `disputa_emissao.py`, `escala/utils.py` | 3 | 3 |
+| b | `cartorio.py`, `credito_parcial.py`, `nucleo.py`, `dia_pago.py` | 4 | 4 |
+| c | `fechamento.py`, `janelas.py` | 5 | **6** |
+| d | `folha/export.py` | 1 | 1 |
+| Reservados | Oráculo e D7 | 2 | 2 |
+| **Total externo** | | **15** | **16** |
+
+Fonte: `app/ponto/tests/test_contract_no_batida_date.py:173-174,238-258,314-345`.
+
+**Divergência 1.** `fechamento.py` contém cinco sítios J:
+
+- `apurar_por_fatia`, da cl1. `:338`
+- Descoberta dos dias órfãos. `:342`
+- Apropriação dos períodos órfãos. `:343`
+- Normalização aware e naive de `_so_a_data`. `:344-345`
+
+Todos registrados em `app/ponto/tests/test_contract_no_batida_date.py:338-345`.
+
+O número quatro corresponde aos sítios restantes de fechamento depois da cl1. Como cl1 ainda integra a construção em voo, sua baixa precisa aparecer explicitamente na conta.
+
+A meta **J = 16** está correta. São 30 − 14 curados ou reclassificados = 16, correspondentes aos 14 do motor, D7 e oráculo. A enumeração corrigida fecha essa conta. (`app/ponto/tests/test_contract_no_batida_date.py:299-345,391-410`)
+
+## 2. Existência dos desenhos
+
+| Entrega | Cobertura | Perguntas de lei |
+|---|---|---:|
+| Desenho A, 19/12 10:25 | Sítios 5, 6 e 11 | 0 |
+| Desenho B, 19/12 10:27 | Sítios 7, 15 e 16 | 0 |
+| `leitura_fatias_1`, 19/12 19:42 | Nove sítios em seis dossiês | 0 |
+
+Confirmados no `app/docs/RELATO.md:3011,3013,3400,3405`.
+
+Os três desenhos cobrem 15 sítios. D7 completa o censo externo e possui destino próprio. (`app/docs/RELATO.md:852`)
+
+A presença física dos logs originais nesta cópia [nao verificado]. O conteúdo de `leitura_fatias_1` está no anexo fornecido.
+
+## 3. Quem espera quem
+
+| Grupo | Conferência pela lista x_4 |
+|---|---|
+| **a — Disputa e escala** | Sem colisão explícita nos arquivos de produção propostos. Podem avançar em cópias próprias. |
+| **b — Cartório** | A colisão identificada pertence à cópia residual da O317 encerrada. |
+| **b — Crédito parcial** | Espera o acesso a `fechamento.py`, pois o chamador precisa transmitir o mapa da jornada. |
+| **b — Núcleo + DiaPago** | Pode iniciar pelos arquivos próprios. Se a recusa de lavra exigir alteração em `fechamento.py`, coordena com cl1b. |
+| **c — Fechamento + Janelas** | Segue na cópia cl1b. `janelas.py` possui arquivo próprio disponível na lista explícita. |
+| **d — Folha** | Espera o pouso de COMPETENCIA-PAGA m11 por `folha/export.py`. |
+
+Referências: `x_4_arquivos_obras_vivas.txt:1-84,198-214`; `app/ponto/services/fechamento.py:1231,1261-1268,1450-1497`.
+
+**O317.** A obra consta encerrada desde 18/12 às 19:49, com condição específica de reabertura. A sujeira de `cartorio.py` e `fechamento.py` na cópia `120341` é remanescente da obra encerrada. (`app/docs/BACKLOG.md:1814`, `app/docs/RELATO.md:13366`, `app/docs/CORTES.md:835`)
+
+Reabertura posterior ou processo efetivamente vivo [nao verificado].
+
+ABONO consta no ar. As antigas interseções descritas no x_3 precisam ser julgadas pela lista atual de arquivos. (`app/docs/BACKLOG.md:2330`)
+
+As duas catracas são comuns à cl1b e às demais fatias. A junção precisa incorporar as baixas correspondentes a cada cura efetiva, no mesmo commit. (`x_4_arquivos_obras_vivas.txt:80-84`, `app/core/tests/test_medida_turno_do_par.py:518-550`)
+
+As cópias do x_4 que aparecem apenas com cabeçalho e sem relação de arquivos têm ocupação específica [nao verificado].
+
+## 4. Conferência com a lei viva
+
+| Lei | Veredito |
+|---|---|
+| RAIAS E POUSO, item 4 | **Confere.** Uma inteira sobre a árvore da junção, espera máxima de 30 minutos, retirada das vermelhas e conflitantes, conferência da árvore antes do commit. `.claude/skills/raias-e-pouso/SKILL.md:41-45` |
+| PRINCIPIO | **Confere**, com revisão Codex, opus final, censo e mutantes obrigatórios sobre a entrega de mão única. `CLAUDE.md:159-174` |
+| DIA-DA-BATIDA-DIVIDA-A-ZERO | O novo corte altera o ritmo externo. Permanecem a unidade por sítio, o RED individual, a autoridade existente e a restrição dos 14 sítios do motor. `app/docs/CORTES.md:786-792` |
+| DIA-POR-CLASSE-2112-0055 | Inteiro teor do aval original [nao verificado]. |
+| MOTOR-14-VOLTA-2112-0145 | Inteiro teor do aval original [nao verificado]. A precedência da entrada única do juiz está registrada em `app/docs/CORTES.md:850-857`. |
+| DINHEIRO | **Confere.** DIFF prévio das competências 10–12 nas fatias de dinheiro, pela exigência específica do novo aval. `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-44`, `x_1_aval.txt:3` |
+
+### Competência 12
+
+A última sonda histórica localizada registra comp 12 sem exportação. Um corte de 20/12 ainda menciona a lista do DP antes do export da comp 12. (`app/docs/RELATO.md:9325`, `app/docs/CORTES.md:920`)
+
+**Exportação atual da comp 12 [nao verificado].**
+
+O CORTE-LU2-06 registra pagamento externo da competência 10 nas empresas 2, 3 e 4. (`app/docs/CORTES.md:652`)
+
+Para qualquer competência exportada, vale a proteção expressa do aval. O DIFF mede impacto, preservando o gravado. O instrumento existente compara GRAVADO, HOJE e NOVO pelo escritor real, em transação revertida. (`x_1_aval.txt:6`, `app/ponto/services/diff_frota.py:8-12,45-99`)
+
+### Instrumento das duas catracas
+
+- **J:** `_sitios`, `_registro`, `DIVIDA_DIA_DA_BATIDA` e `test_registro_por_sitio`. (`app/ponto/tests/test_contract_no_batida_date.py:110-137,391-437`)
+- **Turno do par:** `bin/turno_do_par_estado.py`, que usa o medidor existente e permite indicar a raiz da árvore da junção. (`bin/turno_do_par_estado.py:24-42`, `app/core/medida_turno_do_par.py:425-453`)
+
+O segundo registro mede identidades e ocorrências. Sua referência nesta cópia é 44 funções B1 e 47 itens. (`app/core/tests/test_medida_turno_do_par.py:131-132,518-550`)
+
+## 5. Resposta ao chat — pareamento do oráculo
+
+O segundo J de `nucleo.py` pertence ao ramo que realiza o pareamento quando `pares=None`. A retirada alcança aproximadamente 100 linhas de código, envolvendo paridade, envelopes, cortes e pausas. (`app/ponto/calculador/nucleo.py:158-257`)
+
+**Quem ainda precisa dele:**
+
+| Leitor | Onde |
+|---|---|
+| E6, cálculo de horas e decisão do dono | `app/ponto/management/commands/e6_oraculo.py:155-167,195-213` |
+| Cadastro × realidade | `app/escala/services/cadastro_realidade.py:243,598,1393` |
+| Teto | `app/ponto/services/teto_na_lista.py:86` |
+| CxR | `app/ponto/services/cxr_na_lista.py:103` |
+| Censos e pautas | `app/ponto/management/commands/censo_fase_12x36.py:290`, `app/ponto/management/commands/pautas_discordantes.py:87-118` |
+| Férias com batida | `app/ferias/management/commands/listar_ferias_com_batida.py:57` |
+
+O somador de períodos já julgados continua necessário para o calculador e DIFF. (`app/ponto/calculador/periodo.py:350`, `app/ponto/calculador/alimentacao.py:518-522`, `app/ponto/management/commands/diff_calculador.py:448`)
+
+**Tamanho da retirada.**
+
+- Um sítio J, com revisão das expressões E/P vizinhas e das identidades A1/B1. (`app/ponto/tests/test_contract_no_batida_date.py:249-255`, `app/core/tests/test_medida_turno_do_par.py:193,212,251,270`)
+- Pelo menos quatro módulos de testes diretos do pareamento antigo. (`app/ponto/tests/test_calculador_regras.py:165,261,278-305`, `app/ponto/tests/test_e6_oraculo_le_a_retratacao.py:34-46`, `app/ponto/tests/test_e6_turno_nao_cresce_sem_fim.py:72-178`, `app/ponto/tests/test_e6_oraculo_julga_impar.py:44-107`)
+- Risco de mudar a classificação do dono, a cobrança e as decisões de cobertura. A aposentadoria tem aval próprio condicionado à migração dos leitores e aos casos pela regra após INTERVALO e TOLERANCIA. (`app/docs/PROMPTS.md:3766`, `app/docs/BACKLOG.md:2937`)
+
+Impacto quantitativo em produção [nao verificado].
+
+## 6. Passos andáveis após a resposta do chat
+
+Pela lista explícita do x_4, as seguintes fatias podem abrir construção independente, respeitado o dial e a coordenação das catracas. (`x_4_arquivos_obras_vivas.txt:1-84`, `x_1_aval.txt:2-4`)
+
+**Grupo a — Disputa-emissão**
+
+ARQUIVOS: `app/chamados/services/disputa_emissao.py`, `app/chamados/tests/test_cross_meianoite_nucleo.py`.
+
+RED dos dois sítios:
+
+- Plantão D, E00:02/S07:50 em D+1. A cobrança de D reconhece o turno resolvido.
+- Plantão E19h/S07h. O fechamento resolve D e preserva a cobrança cabível de D+1.
+- Controle com saída de intervalo e turno ainda aberto.
+
+Fundamento: `app/chamados/services/disputa_emissao.py:786-814`, `app/ponto/tests/test_instrumentos_dia_do_turno.py:114-148`.
+
+**Grupo a — Escala**
+
+ARQUIVOS: `app/escala/utils.py`, `app/ponto/turnos.py`, `app/ponto/services/vigia_pareador_celula.py`, `app/escala/tests/test_razao_sobra_fonte.py`, `app/ponto/tests/test_vigia_pareador_celula.py`.
+
+RED: sobra da madrugada reclamada pelo turno D deve aparecer uma única vez na linha D, inclusive na borda da grade. Marca sem reclamante conserva o dia respondido pelo juiz. (`app/escala/utils.py:1960-2001,2070-2197`, `app/ponto/turnos.py:3027-3054`)
+
+**Grupo b — Cartório**
+
+ARQUIVOS: `app/ponto/services/cartorio.py`, `app/ponto/tests/test_pisos_adesao_f5.py`.
+
+RED: primeira jornada da vida D com ambas as marcas em D+1. O supra-juiz recebe piso D, desconsiderando marcas retratadas. (`app/ponto/services/cartorio.py:1426-1434,1732-1740`, `app/ponto/tests/test_pisos_adesao_f5.py:123-193`)
+
+**Grupo b — Núcleo + DiaPago**
+
+ARQUIVOS: `app/ponto/calculador/nucleo.py`, `app/ponto/calculador/alimentacao.py`, `app/ponto/services/dia_pago.py`, `app/folha/porta_export.py`, `app/ponto/tests/test_e6_oraculo_julga_impar.py`, `app/ponto/tests/test_o116_lavratura_le_o_dia_do_motor.py`, `app/ponto/tests/test_dia_pago_soma.py`.
+
+RED dos dois sítios: períodos atribuídos a D permanecem em D quando a entrada ocorre na madrugada D+1. Resposta ausente exige cobertura incompleta e preservação da lavra íntegra. (`app/ponto/calculador/nucleo.py:134-155`, `app/ponto/services/dia_pago.py:109-132,198,250-276`, `app/ponto/services/fechamento.py:1450-1497`)
+
+Necessidade de alterar também o chamador mensal [nao verificado].
+
+### Fatias dependentes
+
+| Fatia | RED pela regra | Dependência |
+|---|---|---|
+| Crédito parcial | Atraso de 30 min julgado em D recebe crédito de D. Crédito de D+1 deixa os 30 min íntegros. | Mapa estrito e fechamento livre. `app/ponto/services/credito_parcial.py:73-102`, `app/ponto/services/fechamento.py:1261-1268` |
+| Fechamento — cl1 | Marca da madrugada pertence à fatia da véspera, com 468 min apropriados uma vez. | cl1b. `app/ponto/services/fechamento.py:250-264,384-440` |
+| Fechamento — órfãos | Jornada já coberta fica fora do conjunto órfão. Período órfão é apropriado pelo dia julgado. | cl1b e contrato do mapa. `app/ponto/services/fechamento.py:1030-1084` |
+| Fechamento — aware/naive | Preservar as competências física e julgada do evento, sem duplicação e com proteção das exportadas. | cl1b. `app/ponto/services/fechamento.py:1935-1959,2334-2357` |
+| Janelas | Virada no corte da empresa. Bloquear quando qualquer das competências pertinentes estiver fechada. | Grupo c na cópia cl1b, conforme aval. `app/ponto/janelas.py:87-104` |
+| Folha | Reter por presença física nas férias e abrir Calendário pelo dia do turno. Provar a reclassificação J→P. | COMPETENCIA m11. `app/folha/export.py:501-530`, `app/folha/tests/test_retrato_portas_ferias_com_batida.py:76-115` |
+
+**ARQUIVOS comuns de todas as fatias:** `app/ponto/tests/test_contract_no_batida_date.py` e `app/core/tests/test_medida_turno_do_par.py`, com baixas coordenadas na junção e certificadas junto das respectivas curas. (`app/ponto/tests/test_contract_no_batida_date.py:431-456`, `app/core/tests/test_medida_turno_do_par.py:518-550`)
+
+Execução dos REDs, DIFF, vagas efetivas e hash Git da cópia [nao verificado].
+
+**Decisão necessária no chat:** explicitar o quinto sítio de `fechamento.py`, da cl1, na enumeração do aval. A meta J em 16 permanece correta. (`app/ponto/tests/test_contract_no_batida_date.py:338-345,410`)
 
 ## 21/12 02:07 · sessao 0b9bbba2e1ba · - · - · origem=Ronald (tmux)
 
@@ -1584,113 +1757,4 @@ Custo global de consultas, dados de produção e hash Git independente [nao veri
 
 Somente leitura. Houve uma solicitação de janela de 157 linhas, com saída truncada, acima do limite solicitado. Nenhum arquivo alterado.
 
-## 21/12 01:27 · sessao fa1ff7d4e6d1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO e mutantes | onde: app/ponto/services/fechamento.py:419
-
-## Entrega — cl1
-
-- A seleção da fatia passou a consumir o dia julgado por PK, calculado uma vez para a carga pela autoridade existente. (`app/ponto/services/fechamento.py:268-291`, `app/ponto/turnos.py:1885-1965,3105-3114`)
-- A projeção civil continua delimitando o envelope físico e alimentando a geometria da virada. (`app/ponto/services/fechamento.py:259-265,408-434`)
-- Os caminhos em memória preservam os objetos originais entregues ao motor, inclusive quando a geometria é fornecida separadamente. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:346-369`)
-- Juízes novos: **0**. (`app/ponto/services/fechamento.py:227-230,288-291`)
-
-## RED deduzido da BASE
-
-`test_RED_entrada_e_saida_na_madrugada_pertencem_a_fatia_da_vespera`
-
-Na BASE, as PKs 201 e 202 têm dia civil D+1, pertencente a B. O filtro as excluiria da fatia A, apesar de serem marcas da jornada de D. A asserção das PKs falharia. (`app/ponto/services/fechamento.py:253,394-396` da BASE, `app/ponto/tests/test_composicao_de_fatias_e_total.py:312-367`)
-
-O teste exige também exatamente um período de 468 minutos atribuído a D, com a identidade correspondente no mapa diário. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:370-374`)
-
-Execução do RED e confirmação do resultado financeiro [nao verificado].
-
-## Catracas medidas
-
-| Medida | BASE | Curada |
-|---|---:|---:|
-| Dívida J total | 30 | **29** |
-| J fora do motor | 16 | 15 |
-| J no motor | 14 | 14 |
-| B1 de `apurar_por_fatia` | 2 | **1** |
-| Catraca secundária | 47 | 47 |
-
-Medição pelo instrumento AST existente. Registro P renumerado para ordinal 1 e contagem B1 atualizada. (`app/ponto/tests/test_contract_no_batida_date.py:338,409`, `app/core/medida_turno_do_par.py:197-229,425-438`, `app/core/tests/test_medida_turno_do_par.py:131,236,294`)
-
-A célula turno/marcos permanece vermelha, com 29 sítios J. (`app/core/contratos_estruturais.py:225-231`, `app/ponto/tests/test_contract_no_batida_date.py:599-605`)
-
-## Mutantes
-
-Os três diffs passaram pelo `git apply --check --recount` sobre a cópia curada. Sua morte comportamental permanece [nao verificado].
-
-### M1 — restaurar a seleção civil
-
-A asserção das PKs da fatia A deve falhar. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:367`)
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -418,8 +418,7 @@
-             # das jornadas nas bordas, dentro do mesmo envelope físico.
-             batidas_fatia = [b for b, dia in batidas_com_dia
-                              if fatia_ini_busca <= dia <= fatia_fim_busca
--                             and (dias_julgados[chaves[id(b)]] in _dias_da_fatia
--                                  or not fatia_ini <= dias_julgados[chaves[id(b)]] <= fatia_fim)]
-+                             and (dia in _dias_da_fatia or not fatia_ini <= dia <= fatia_fim)]
-             ata_do_ato = nullcontext()
-             if isinstance(motor, MotorBase):
-                 celulas_da_ata = {dia: celula for (cid, dia), celula in
-```
-
-### M2 — usar dia julgado no recorte físico
-
-As PKs 101 e 102, fisicamente no pad D−1 e julgadas em D−2, devem desaparecer indevidamente da carga A. A asserção das PKs deve falhar. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:339-367`)
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -417,7 +417,7 @@
-             # Na sobreposição, a fatia recebe as jornadas do vínculo e o contexto
-             # das jornadas nas bordas, dentro do mesmo envelope físico.
-             batidas_fatia = [b for b, dia in batidas_com_dia
--                             if fatia_ini_busca <= dia <= fatia_fim_busca
-+                             if fatia_ini_busca <= dias_julgados[chaves[id(b)]] <= fatia_fim_busca
-                              and (dias_julgados[chaves[id(b)]] in _dias_da_fatia
-                                   or not fatia_ini <= dias_julgados[chaves[id(b)]] <= fatia_fim)]
-             ata_do_ato = nullcontext()
-```
-
-### M3 — apropriar o par também na fatia vizinha
-
-Amplia a janela de apropriação do motor ao pad esquerdo. A fatia B passa a poder contabilizar novamente o par de D. A asserção do período único deve falhar. (`app/ponto/motor_calculo_v2.py:2713-2716`, `app/ponto/tests/test_composicao_de_fatias_e_total.py:370-374`)
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -437,7 +437,7 @@
-                 _leitura_do_corte_da_virada(motor, turnos_na_virada) if turnos_na_virada else nullcontext(),
-             ):
-                 r_fatia = motor.calcular_mes(
--                    batidas_fatia, fatia_ini, fatia_fim,
-+                    batidas_fatia, fatia_ini_busca, fatia_fim,
-                     tipo_escala=tipo_escala,
-                     escala_colaborador=esc,
-                     colaborador_id=colab.id,
-```
-
-## Prova da construção
-
-`python3 -m py_compile` concluído com sucesso nos quatro arquivos autorizados. Os quatro bytecodes temporários foram removidos. `git diff --check` passou. [nao verificado]
-
-Controles de fuso, pad e virada preservados no código dos testes. Seus resultados permanecem [nao verificado]. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:298,376,386`, `app/ponto/tests/test_ramo2_heranca_vao.py:424-437`)
-
-A equivalência com o julgamento histórico além da carga recebida e o impacto financeiro na frota permanecem [nao verificado].
-
-LEI-AKITA: origem=app/ponto/services/fechamento.py:419, testemunha=app/ponto/turnos.py:3105-3114, RED=test_RED_entrada_e_saida_na_madrugada_pertencem_a_fatia_da_vespera, quem-mais-le=app/ponto/services/fechamento.py:449-463,1017-1020,1478-1492,1541-1549,2233 e app/ponto/services/espelho.py:1224-1227, juizes novos=0, padrao=juiz unico
-
-Suite, certificação RED-CERTO e commit ficam com a sessão. [nao verificado]
-
-_6043 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6044 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
