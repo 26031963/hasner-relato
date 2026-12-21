@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 12:18** · publicado em **21/12/2026 12:18** (UTC-3)
+> Ultima resposta processada: **21/12/2026 12:19** · publicado em **21/12/2026 12:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 12:19 · sessao ccbc3e3e967f · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: 15 casos A, 0 casos B demonstrados | proximo: corrigir guarda do vínculo, eliminar derivação nova e adequar os dois goldens | onde: app/ponto/motor_calculo_v2.py:2128,2184
+
+| Teste | Classe | Causa | Correção | [nao verificado]
+|---|---|---|---|
+| `test_alimentacao_do_chamador_chega_ao_vinculo` | A | `_Vinculo` mínimo sem `colaborador_id`. O acesso introduzido pela cura dispara `AttributeError`. `app/ponto/tests/test_motor_folga_pergunta_ao_vinculo.py:15,80` | Aplicar a guarda de identidade do vínculo já existente em `app/ponto/motor_calculo_v2.py:627` ao novo leitor em `:2128`. Preservar a asserção de alimentação. |
+| `test_RED_c10_R3_antecipada_sem_trabalhado_tambem_exige_dono` | A | Vínculo simulado sem identidade e mapa vazio. `app/ponto/tests/test_feriado_um_juiz.py:425,533` | Mesma guarda no motor. Preservar os números e a exigência de dono. |
+| `test_RED_c7_oraculo_recusa_par_de_4h_sem_procedencia` | A | Mesmo acesso novo ao vínculo simulado. `app/ponto/tests/test_feriado_um_juiz.py:425,587` | Mesma guarda no motor. Preservar as quatro horas e a recusa do oráculo. |
+| `test_RED_pdf_comp12_le_a_apuracao_da_tela_com_a_vespera_inteira` | A | Vínculo mínimo sem identidade, mapa vazio. `app/ponto/tests/test_ramo2_heranca_vao.py:68,697,720` | Mesma guarda no motor. Preservar a igualdade PDF/tela e a véspera inteira. |
+| `test_RED_pdf_e_espelho_leem_o_mesmo_corte_quando_o_vinculo_ativo_cobre_a_vespera` | A | Vínculo mínimo sem identidade, inclusive com mapa preenchido. `app/ponto/tests/test_ramo2_heranca_vao.py:617,636,673` | Mesma guarda de identidade. Preservar os subcasos e suas igualdades exatas. |
+| `test_MORDE_intra_e_HE_nao_caem_na_mesma_hora_no_dia_lavrado` | A | Cadastro da fixture omite a marca, cujo default é `False`. Pela L-031, a cura transforma a intra de 1h em zero. `app/ponto/tests/test_dia_pago_soma.py:46,174` e `app/escala/models.py:107` | Declarar `intervalo_indenizavel=True` na fixture. Conservar as três asserções originais, incluindo HE zero no primeiro dia e 1h de HE real no segundo. `app/ponto/tests/test_dia_pago_soma.py:174-180` |
+| `test_G03_substituto_dia_assumido_e_normal_sem_HE100_e_deixa_de_ser_folga_trabalhada` | A | A troca tornou o dia normal e elegível à pré-assinalação. O controle continua em folga trabalhada. A pausa 23h–00h reduz o AN de 8h para 6,857142857h. `app/ponto/tests/test_o10b_editar_dia_troca.py:79,171-187` e `app/ponto/motor_calculo_v2.py:2123,3190-3236` | Acrescentar controle de dia normal, com mesma escala e batidas, âncora 03/11. Exigir igualdade exata do AN com esse controle, cravar 360/52,5h e conservar o contraexemplo de folga trabalhada com 8h e as guardas de HE100. A lei O10B exige AN/intra de dia normal. `app/ponto/tests/test_o10b_editar_dia_troca.py:7,187` |
+| `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` | A | Dois sítios B1 novos, `e.date()` e `s.date()`. `app/ponto/motor_calculo_v2.py:2184-2185` | Eliminar os dois sítios utilizando o recorte físico de horas cheias existente. A catraca barra alta ou par novo. `app/core/tests/test_medida_turno_do_par.py:545` |
+| `test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit` | A | `derivacoes_de_dia` subiu de 47 para 48. `app/core/tests/test_medida_turno_do_par.py:131,483` | Restabelecer 47 derivações e B1=44 pela cura do motor. `app/core/tests/test_medida_turno_do_par.py:131-132` |
+| `test_MORDE_candidato_amplo_novo_e_publicado_sem_travar_a_catraca` | A | O mutante herda a alta B1 da árvore corrente e trava antes da prova do candidato amplo. `app/core/tests/test_medida_turno_do_par.py:772` | Corrigir o censo real e preservar a prova do mutante. |
+| `test_MORDE_chamada_morta_no_juiz_exige_registro_da_composicao` | A | A alta 48>47 interrompe a prova da composição. `app/core/tests/test_medida_turno_do_par.py:628` | Corrigir o censo real e preservar a cobrança da composição. |
+| `test_MORDE_numero_curado_pede_registro_no_mesmo_commit` | A | O mutante reduz o contador de 48 para 47, atingindo acidentalmente o número registrado. `app/core/tests/test_medida_turno_do_par.py:131,907-913` | Restabelecer o contador real de 47. O mutante voltará a representar uma baixa que exige registro. |
+| `test_a_classificar_publicado_sem_entrar_como_criterio_amplo` | A | A construção das janelas introduziu candidato amplo A2 em `_pausa_pre_assinalada`. `app/ponto/motor_calculo_v2.py:2195-2202` e `app/core/medida_turno_do_par.py:203-213` | Registrar o candidato em `CLASSIFICAR['A2_menos_A1']` no mesmo commit, conforme recenso final. `app/core/tests/test_medida_turno_do_par.py:306,617-623` |
+| `test_registro_por_sitio` | A | Dois sítios civis sem registro. São projeções físicas P pela finalidade. `app/ponto/motor_calculo_v2.py:2184-2185` e `app/ponto/tests/test_contract_no_batida_date.py:142,436` | Eliminar ambos na cura da alta B1. A igualdade entre sítios encontrados e registrados deve voltar a valer. `app/ponto/tests/test_contract_no_batida_date.py:431-437` |
+| `test_selo_turno_sem_derivacao_nova` | A | Executa a mesma catraca que acusa 48>47. `app/chamados/tests/test_e3_c8c_sem_banco.py:153-164` | Corrigir a derivação nova no motor, preservando o selo. |
+
+**Direção da volta g2**
+
+- Nos cinco ERROR, obter `colaborador_id` com `getattr`, retornar `()` quando faltar identidade válida ou mapa preenchido e consultar a célula somente após essa guarda. O precedente está em `app/ponto/motor_calculo_v2.py:627-632`.
+- Reaproveitar o recorte físico por horas cheias locais de `app/ponto/motor_calculo_v2.py:173-195`, preservando a prioridade diurna e o juiz do noturno. A alta B1 é proibida pela própria catraca. `app/core/tests/test_medida_turno_do_par.py:40-42,483`
+- As duas linhas P seriam necessárias caso os sítios `e.date()` e `s.date()` permanecessem. Isso deixaria a alta B1 pendente. A solução escolhida elimina os sítios e preserva o registro atual. `app/ponto/tests/test_contract_no_batida_date.py:142-148,436`
+
+**Arquivos exatos para o construtor g2**
+
+1. `app/ponto/motor_calculo_v2.py:2128,2184` — guarda e geometria financeira.
+2. `app/core/tests/test_medida_turno_do_par.py:306` — publicação legítima em `CLASSIFICAR`, mediante recenso.
+3. `app/ponto/tests/test_dia_pago_soma.py:46` — cadastro explícito da marca.
+4. `app/ponto/tests/test_o10b_editar_dia_troca.py:171` — controle normal do golden.
+
+Resultado da base `34becde3f` e resultado após a correção g2 [nao verificado].
 
 ## 21/12 12:18 · sessao 0482fa578097 · - · - · origem=Ronald (tmux)
 
@@ -1258,11 +1295,4 @@ RESUMO: vermelho | proximo: relancar a inteira_cb1 uma vez | onde: app/core/test
 
 **Próximo passo:** relançar a inteira uma vez na mesma árvore, preservando os testes, conforme antecedente registrado em `app/docs/RELATO.md:19815-19816`. Diff contra a base [nao verificado].
 
-## 21/12 11:37 · sessao ef3fced19cb8 · - · - · origem=Ronald (tmux)
-
-- **MORDE exceção na medição — INFRA.** O prazo interno do Chromium venceu aos 30 segundos antes de a sonda registrar qualquer medida. O teste esperava a exceção simulada no gatilho. Há antecedente documentado da mesma assinatura. Relançar a inteira uma vez. `app/core/tests/smoke_feriado_chromium.js:33,226-231`; `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:328,617-618,765-766`; `app/docs/RELATO.md:12719`.
-- **Histórico HTMX — feriado e batida (2 vermelhos).** INFRA provável, pois usam o mesmo instrumento Chromium. Ambos os tracebacks estão incompletos no dado fornecido, e a causa efetiva permanece [nao verificado]. Relançar a inteira uma vez, colhendo os tracebacks completos. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561-583,690-712,763-768`.
-
-O diff contra a base permanece [nao verificado]. O escopo instrumental previsto para o comboio consta em `app/docs/RELATO.md:3`.
-
-_6185 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6186 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
