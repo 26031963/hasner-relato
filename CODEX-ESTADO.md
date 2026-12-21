@@ -1,7 +1,154 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 09:43** · publicado em **21/12/2026 09:42** (UTC-3)
+> Ultima resposta processada: **21/12/2026 09:45** · publicado em **21/12/2026 09:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 09:45 · sessao d47c84f9f383 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 3 | fila 0 | proximo: fechar B1–B3 antes do pouso | onde: app/escala/utils.py:1967-1981
+
+## 1. C2 — confere
+
+O pareamento continua vindo de `turnos_do_colab`. A janela civil identifica a possível saída do chamado legado. O fechamento, as bordas e o dia do turno são lidos do juiz existente. (`app/chamados/services/disputa_emissao.py:804-824`)
+
+- Plantão fechado com ambas as batidas na madrugada resolve a cobrança de D. (`app/chamados/tests/test_cross_meianoite_nucleo.py:87-99`)
+- Saída genuinamente órfã conserva a cobrança, inclusive quando existe outro plantão fechado na virada. (`app/chamados/services/disputa_emissao.py:810-813`, `app/chamados/tests/test_cross_meianoite_nucleo.py:78-85`)
+- O guard legado permanece válido pela regra. A entrada anterior e a saída da madrugada pertencem ao mesmo turno fechado. (`app/chamados/tests/test_guard_cross_meianoite.py:37-42`)
+
+Muda a elegibilidade para perguntas de regularização nos caminhos de emissão de disputa. A quantidade e a identidade dos colaboradores afetados em produção ficam [nao verificado]. (`app/chamados/services/disputa_emissao.py:897-903,1201,1228`)
+
+## 2. C3 — B1, bloqueante
+
+**A reconciliação por identidade está correta. A determinação do dia da sobra ainda tem dois caminhos.**
+
+- Sobra livre lê `dia_das_batidas`. (`app/escala/utils.py:1981`)
+- Sobra alinhada recebe o dia da régua, determinado pelo envelope de candidatos. Pode inclusive dispensar completamente a leitura do mapa julgado. (`app/escala/utils.py:665-704,1902,1967-1977`)
+
+Isso deixa aberta uma divergência com D7, que exige conservar o dia respondido pelo juiz para a marca sem reclamante. A autoridade declara expressamente essa regra. (`app/ponto/turnos.py:3033-3036`)
+
+**Contraexemplo para fechar a dúvida:** plantão 19h–07h, E19h/S07h e uma S07h20 marcada como intervalo, na folga seguinte. O pareador pode deixá-la sem reclamante, enquanto o envelope da régua anterior pode consumi-la como sobra de D. A execução desse cenário pela porta de produção fica [nao verificado]. (`app/ponto/turnos.py:1376-1382,3116-3133`, `app/escala/utils.py:665-704`)
+
+A ponta-fim do caso existente fica correta pela guarda do raio de atribuição. A espúria 06:54 permanece na linha do plantão e a saída 06:55 ocupa a ponta. A prova acrescentada, porém, não compara o dia julgado da PK 72 com a linha publicada. (`app/escala/utils.py:1807-1813`, `app/escala/tests/test_sobra_na_borda_nao_vira_intervalo.py:233-246`, `app/escala/tests/test_razao_sobra_fonte.py:86-118`)
+
+A reconciliação efetivamente melhora. Localiza a ocorrência pela identidade, retira uma única sobra e ocupa a ponta do dia julgado, inclusive quando ambas as bordas acontecem na madrugada. (`app/escala/utils.py:2112-2162,2193-2196`)
+
+**Bloqueio pela dúvida estrutural no próprio recorte**, conforme `CLAUDE.md:162-167`.
+
+## 3. C1 — confere
+
+O fatiamento executa a inicialização real de `_sobras_alinhadas` e alcança toda a conservação antes dos overlays. As asserções existentes de horas, sobra, PK e âncora foram preservadas. (`app/escala/tests/test_dia_batida_c1.py:136-152,242-253`)
+
+## 4. Autoridade e catracas
+
+| Sítio | Veredito |
+|---|---|
+| Disputa | Lê o turno julgado. `app/chamados/services/disputa_emissao.py:804-824` |
+| Grade | Lê o mapa nas sobras livres. Ressalva B1 nas alinhadas. `app/escala/utils.py:1967-1981` |
+| Vigia | Lê a ata de `t.data_turno`. `app/ponto/services/vigia_pareador_celula.py:87-101` |
+| Mapa por PK | Um escritor em `_dia_das_batidas_puro`, com publicação avulsa e em lote. `app/ponto/turnos.py:1880-1886,3116-3133,3384-3396` |
+| Universo apurável | Histórico carregado por `batidas_apuraveis`; cartório também usa essa porta. `app/ponto/turnos.py:3179-3187`, `app/ponto/services/cartorio.py:1384-1388` |
+
+A baixa registrada confere. **J 30 → 27**, sendo 14 no motor e 13 fora dele. Derivações **47 → 46**, B1 **44 → 43**. A ressalva é semântica, conforme B1. (`app/ponto/tests/test_contract_no_batida_date.py:239-340,391-406`, `app/core/tests/test_medida_turno_do_par.py:133-134`)
+
+## 5. Placar e mutantes — B2, bloqueante
+
+O dado fornecido registra controle verde de 356 testes, RED com 14 falhas, RED2 com sete falhas e inteira de **21.163 testes, zero vermelhos, Ruff zero**. Os cinco mutantes aplicados morreram pelas testemunhas esperadas. (`x_4_placar.txt:1-8`, `x_5_volta.txt:1`) [nao verificado]
+
+| Mutante ausente da pista ga2 | RED2 substitui? |
+|---|---|
+| M_disputa | Parcialmente. Testa a cura do legado, mas falta isolar a restauração do critério civil. `app/chamados/tests/test_cross_meianoite_nucleo.py:59-112` |
+| M_sobra | Cobre o sintoma da redistribuição indevida. Falta discriminar diretamente o destino civil da sobra. `app/escala/tests/test_razao_sobra_fonte.py:86-118` |
+| M_reconc | Insuficiente. RED2 não registra falha nas provas específicas de reconciliação das duas pontas. `app/escala/tests/test_razao_sobra_fonte.py:180-197`, `x_4_placar.txt:3` |
+
+O construtor informa a morte dos mutantes em memória. A aplicação isolada dos três patches atualizados sobre o hash final fica [nao verificado]. A entrega é obrigatória pelo rito de mão única. (`CLAUDE.md:171-174`)
+
+## 6. Dinheiro e regressões — B3, bloqueante
+
+Existe caminho de impacto na apuração. As sobras alimentam a cobertura parcial e a ata usada pelo pareador, cujo realizado chega à lavra e aos campos diários do fechamento. (`app/escala/utils.py:2012-2065,2202-2226`, `app/ponto/services/cartorio.py:1629,2206`, `app/ponto/services/dia_pago.py:399-428`)
+
+Os casos de 12x36, plantão, madrugada e parcial estão verdes conforme a inteira fornecida. Alterações efetivas de valores, colaboradores afetados e impacto nas competências 10, 11 e 12 ficam [nao verificado]. O DIFF de impacto exigido por D3 permanece pendente. (`app/docs/LEIS.md:159`)
+
+Regressão fora do recorte detectada pela inteira fornecida: **zero**. (`x_5_volta.txt:1`)
+
+**Conclusão:** C1 e C2 conferem. A volta 2 recuperou os cinco vermelhos. O pouso fica condicionado à dúvida de autoridade da sobra alinhada, aos três mutantes atualizados e à medição obrigatória de impacto. (`CLAUDE.md:162-174`) [nao verificado]
+
+## 21/12 09:45 · sessao ddde9707828a · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
+
+RESUMO: fecha | proximo: lista ao DP dos 4 colabs, sem construtor | onde: app/colaboradores/services/vinculo.py:883-893.
+
+## 1. A f4b corrigiu os dois defeitos?
+
+**Sim, ambos.**
+
+- A contagem `sem_batida_apos_carimbo` passou a usar diretamente `relacao_carimbo == "depois"`. Resultado de 214 células em quatro colaboradores. `x_1_roteiro_f4b.md:895-946`, `x_2_corrida_sem_celula.txt:582`. [nao verificado]
+- A seleção do ato passou a exigir correspondência com o episódio histórico corrente, respeitando reativações e exigindo uma única trilha qualificada. `x_1_roteiro_f4b.md:350-423`. [nao verificado]
+
+A sonda procurou as chaves no lugar correto. O escritor atual grava `efetivado_em` e `historico_vinculo_id` em `valor_depois`, pelo mesmo modelo e ação consultados pela f4b. `app/colaboradores/services/desligamento.py:260-266`, `app/core/observ.py:137-152`.
+
+**A ausência está no dado estruturado das trilhas observadas.** Exemplos concretos:
+
+| Colab PK | HISTORICO PK | TRILHA PK | Duas chaves |
+|---:|---:|---:|---|
+| 955 | 2009 | 597832 | Ausentes |
+| 393 | 2426 | 790004 | Ausentes |
+| 970 | 2386 | 776805 | Ausentes |
+| 510 | 2661 | 939659 | Ausentes |
+| 41 | 2925 | 1034470 | Ausentes |
+
+Fontes: `x_2_corrida_sem_celula.txt:5-7,80-83,150-153,533-539`.
+
+O caso 651 reforça o diagnóstico. Sete históricos e sete trilhas candidatas, todas sem as duas chaves. Trocar a última candidata por outra continuaria sem identificar o ato estruturado. `x_2_corrida_sem_celula.txt:16-22,86-92`.
+
+Confirmados os totais do x_3, incluindo as 5.091 cronologias indeterminadas. A primeira trilha de edição nula também decorre de a sonda consultar edições somente para células de origem `editada`. Todas estavam registradas como `gerada`. `x_3_celulas_agregadas.txt:6-20`, `x_1_roteiro_f4b.md:803-811`.
+
+## 2. As 214 células
+
+| Colab PK | Empresa PK | Comp. 12/2026 | Comp. 01/2027 | Trabalha | Folga | Total |
+|---:|---:|---:|---:|---:|---:|---:|
+| 393 | 2 | 30 | 31 | 31 | 30 | 61 |
+| 970 | 2 | 30 | 31 | 31 | 30 | 61 |
+| 510 | 4 | 30 | 31 | 42 | 19 | 61 |
+| 41 | 4 | 0 | 31 | 26 | 5 | 31 |
+| **Total** | **2 empresas** | **90** | **124** | **130** | **84** | **214** |
+
+Fonte: `x_2_corrida_sem_celula.txt:574-582`.
+
+Todas as 214 estão:
+
+- Sem batida própria.
+- Com competência aberta e `universo_folha=False`.
+- Com origem `gerada`.
+- Nascidas antes do pouso informado da 2/4. [nao verificado]
+- Classificadas em 122 `pos_demissao_cura` e 92 `pos_demissao_dp`.
+
+Fonte: `x_2_corrida_sem_celula.txt:580-582`.
+
+São nascimentos posteriores ao carimbo cadastral e também aos históricos não agendados correspondentes. `gerada_em` é o carimbo de criação da célula. Tanto o gerador quanto o regenerador podem criar uma célula ausente. `app/escala/models.py:1860-1867`, `app/ponto/portas/celula.py:345-357,1467-1473`.
+
+A efetivação estruturada, o instante do commit e o escritor exclusivo desses nascimentos permanecem **[nao verificado]**. [nao verificado]
+
+A explicação cadastral observável é esta:
+
+| Colab PK | Vínculo PK | Demissão | Início do vínculo |
+|---:|---:|---|---|
+| 393 | 340 | 13/05/2026 | 21/07/2026 |
+| 970 | 1444 | 18/10/2026 | 20/10/2026 |
+| 510 | 737 | 06/02/2026 | 22/05/2026 |
+| 41 | 720 | 12/11/2023 | 21/05/2026 |
+
+Os quatro vínculos estão atualmente ativos, sem fim e cobrindo os 214 dias. A vigência ao nascer permanece [nao verificado]. `x_2_corrida_sem_celula.txt:574-577`.
+
+## 3. ENTRADA-DE-OBRA
+
+- **JÁ FAZ?** Parcialmente. O T4.2 trata os dias posteriores à demissão na leitura. O gerador continua criando pela vigência do vínculo, sem consultar a condição pós-demissão ou a batida própria antes do nascimento. `app/escala/services/leitor_celula.py:39-67,524-528`, `app/ponto/portas/celula.py:1453-1473`.
+- **QUANTO AFETA?** Quatro colaboradores e 214 dias no estrato posterior ao carimbo. Zero desses dias em competência atualmente exportada. Valor monetário efetivamente errado [nao verificado]. As 5.091 células representam o estoque posterior à data de demissão, cuja cronologia do ato continua indeterminada. `x_2_corrida_sem_celula.txt:582`, `x_3_celulas_agregadas.txt:2-21`.
+- **CABE NA ORIGEM?** Sim. A porta de desligamento recusa encerrar vínculos cujo início seja posterior à demissão, classificando expressamente esses casos como cadastro a resolver. A porta de vínculo também já veta novos vínculos de desligados. `app/colaboradores/services/vinculo.py:120-127,650,693-699,883-893`.
+
+**DECISÃO — fechar a fatia 4/4 sem construtor**, encaminhando os quatro vínculos ao DP. O impacto observado cabe no limite de `CLAUDE.md:233-238`, reforçado por `app/docs/CORTES.md:757,927`.
+
+**LACO.** A terceira corrida ampla não se justifica. Caso seja indispensável aprofundar a cronologia, o conserto mínimo é medir separadamente o nascimento frente ao `HistoricoVinculo.criado_em` não agendado e procurar a ligação estruturada pelo PK do histórico, como faz `app/colaboradores/views.py:320-325`. A efetivação exata permanecerá [nao verificado] enquanto faltar sua evidência original.
+
+A identidade entre o roteiro raspado x_1 e o executável x_4, cujo hash foi informado no cabeçalho de `x_2_corrida_sem_celula.txt:1`, permanece [nao verificado].
 
 ## 21/12 09:43 · sessao 056a16861ca0 · NOTURNO-NAO-APURADO · construtor · origem=Code
 
@@ -2657,317 +2804,4 @@ Há quatro ressalvas de universo, conforme LEI-AKITA 8 (`CLAUDE.md:29-30`).
 
 Nenhum arquivo foi criado, editado ou apagado.
 
-## 21/12 08:51 · sessao 025980deafb3 · NOTURNO-NAO-APURADO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar selos integrados, inteira e sombra | onde: app/manage.py:11
-
-**Cura e5 entregue na cópia, sem commit**, conforme a proibição expressa do wrapper. [nao verificado]
-
-- HEAD confirmado: `fe01d16da862d6efbdfd9466c8933de5712aaf36`.
-- SHA-256 do diff: `ad37b79539c98dc606389309e2280a1be1a47bee43da6a7c04a678329c081cb3`.
-- Oito arquivos alterados, todos autorizados.
-
-### Cura
-
-- Noturno devido na FT bloqueada, conservando a decisão de HE. `app/ponto/motor_calculo_v2.py:1659`
-- Recuperação da entrada no alcance V2, conservando a base recortada da HE. `app/ponto/motor_calculo_v2.py:1956`
-- Proteção contra duplicação do par cru na mesma jornada. `app/ponto/motor_calculo_v2.py:2766`
-- Transporte do adicional ao calculador e conservação na releitura. `app/ponto/calculador/alimentacao.py:380`, `app/ponto/calculador/periodo.py:780`
-
-### RED e verde [nao verificado]
-
-Execução isolada com `PYTHONDONTWRITEBYTECODE=1 python3 -B`, carregando as funções reais e substituindo em memória as dependências indisponíveis do Django.
-
-| Execução | Resultado |
-| "---" | "---" |
-| RED antes da cura | 5 testes, 9 falhas | [nao verificado]
-| Reexecução sobre a base | 7 testes, 11 falhas | [nao verificado]
-| Candidata e5 | 7 testes, OK | [nao verificado]
-
-Testemunhas em `app/ponto/tests/test_ramo2b_turno_que_cruza.py:304`, `app/ponto/tests/test_he100_dia_sem_previsto.py:367` e `app/ponto/tests/test_o280_bateria_da_lei.py:5559`.
-
-### Mutantes finais
-
-Todos executados em memória, com retorno 1.
-
-| Mutante | Resultado observado |
-|---|---|
-| Restaurar entrada recortada | 360 em vez de 390 |
-| Recuperar entrada diurna | 390 em vez de 360 |
-| Recuperar entrada do Partido | 390 em vez de 360 |
-| Usar entrada recuperada na base HE | HE indevida de 30 min |
-| Usar base HE no teto de pontualidade | Desconto indevido de 30 min |
-| Zerar noturno da FT | 0 em vez de 240 |
-| Liberar demais horas da FT | 240 min indevidos |
-| Retirar projeção do adicional | `KeyError: horas_noturnas` |
-| Retirar proteção do motor | 411,4286 em vez de 205,7143 min legais |
-| Retirar portão da releitura | Contador de duplicação zero |
-| Zerar adicional na releitura | 0 em vez de 205,7143 |
-| Usar entrada integral no leitor da base HE | Base 390 em vez de 360 |
-
-Testes correspondentes em `app/ponto/tests/test_ramo2b_turno_que_cruza.py:326`, `:344`, `:355`, `app/ponto/tests/test_he100_dia_sem_previsto.py:370` e `app/ponto/tests/test_o280_bateria_da_lei.py:5585`, `:5600`.
-
-O valor de 205,7143 minutos pertence à fixture sintética de 180 minutos de relógio × 8/7. A unidade dos 205 minutos de produção permanece [nao verificado].
-
-### Selos e pendências
-
-- Composição congelada e contagens estruturais passaram em memória. `app/core/tests/test_medida_turno_do_par.py:492`, `:518`
-- Censo da geradora passou em memória. `app/escala/tests/test_contract_juiz_escala.py:220`
-- Escritor único do noturno, sete testes passaram em memória. `app/ponto/tests/test_noturno_sitio_unico.py:107`
-- Compilação dos oito arquivos e `git diff --check` passaram.
-- Módulos integrados, API e inteira [nao verificado]. `python3 manage.py test ... --settings=config.settings_test` retornou `ModuleNotFoundError: No module named 'django.core'`. `app/manage.py:11`
-- Ruff e mypy [nao verificado]. Ambos indisponíveis no Python local.
-- DIFF por colaborador e rubrica das competências 11 e 12 [nao verificado].
-
-### LEI-AKITA
-
-LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:1598,1961,2766, testemunha=app/ponto/calculador/alimentacao.py:380, RED=app/ponto/tests/test_ramo2b_turno_que_cruza.py:326 e app/ponto/tests/test_o280_bateria_da_lei.py:5585, quem-mais-le=app/ponto/calculador/periodo.py:739; app/ponto/services/dia_pago.py:238; app/folha/porta_export.py:341; app/ponto/janela_he.py:203, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11).
-
-**Certificação RED-CERTO e APROVA-DIFF pendentes do Code e do opus verificador.**
-
-## 21/12 08:46 · sessao 060fbe79c0fa · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | proximo: abrir construtor Codex da PROVA-POR-ENTRADA | onde: bin/tests/test_censo_antes_da_vaga.sh:2245
-
-## PARTE A — Conferência do aval
-
-**O aval confere com a lei viva.** É corte literal de Ronald, permitido pela L-117 e pela PARADA 2, que exige autorização expressa para dispensar execução de teste. A autorização delimita o selo, a ocasião e a condição da dispensa. (x_aval.txt:1-3; CLAUDE.md:189-192; app/docs/LEIS.md:140)
-
-| Ponto | Julgamento |
-|---|---|
-| Substituição integral do CENSO-420-JA | Verde. Caem a cura por reaproveitamento de payloads, as três medições e a proibição de relançar a a16c antes do pouso. (app/docs/CORTES.md:932; x_aval.txt:1,5,7) |
-| SELOS-LENTOS-JA | Verde. Continua proibido aumentar teto ou retirar selo. (app/docs/CORTES.md:767) |
-| TRES-PARADAS | Verde. O novo corte excepciona a execução dos mutantes exclusivamente na volta do meio, mediante prova. (app/docs/CORTES.md:822; x_aval.txt:2-4) |
-| Contagem | Verde. São 168 declarações `_mutante`, oito famílias de origem e oito de controle. (bin/tests/test_censo_antes_da_vaga.sh:34,2220-2243,2260-2567) |
-| Pétrea | Verde. Construção pelo Codex, mão única, opus final completo e APROVA-DIFF. (CLAUDE.md:293-305) | [nao verificado]
-| Instrumento novo | Verde. O trabalho cabe nas portas existentes de execução e certificação. (bin/volta_intermediaria.sh:16-32; bin/suite_impacto.py:289-315; bin/suite_impacto_host.sh:16-68) |
-
-### Correções de redação e referências
-
-- O número 168 está correto. A exigência explícita dos 168 consta do TRES-PARADAS; o SELOS-LENTOS-JA estabelece o objetivo de desempenho e as restrições da bateria. (app/docs/CORTES.md:767,822)
-- As referências `CORTES.md:766,821,872` da conferência anterior correspondem nesta cópia a `:767,822,873`.
-- Os tempos de 389,67 s e 601,84 s têm condições de carga diferentes. O encerramento do c420 está autorizado pelo novo aval. A equivalência das cargas permanece [nao verificado]. (x_aval.txt:5; app/docs/RELATO.md:1271)
-
-### Condição necessária para construir
-
-Há dois detalhes importantes no código vivo:
-
-- O runner de host **remove expressamente** `SUITE_IMPACTO_VOLTA` e `VOLTA_PORQUE` ao entrar no isolamento. O selo atualmente não recebe a distinção entre volta intermediária e bateria final. (bin/suite_impacto_host.sh:218-220)
-- O runner captura a saída dos selos e publica seu conteúdo quando há falha. Para a linha `prova=<commit>` aparecer também no verde, é necessário encaminhar a saída pertinente do censo pelo runner existente. (bin/suite_impacto_host.sh:47-67)
-
-O item 5 autoriza decidir esse encaixe técnico. A excepcionalidade continua circunscrita ao censo, conforme o PROIBIDO do aval. (x_aval.txt:6,9)
-
-## PARTE B — BRIEF AO CONSTRUTOR CODEX
-
-**OBRA: ESMERIL-DA-FABRICA — PROVA-POR-ENTRADA-2112-0845**
-
-PAPEL: construir
-
-ARQUIVOS: bin/tests/test_censo_antes_da_vaga.sh, bin/suite_impacto.py, bin/volta_intermediaria.sh, bin/suite_impacto_host.sh, bin/tests/test_suite_impacto.py, bin/tests/test_volta_intermediaria_rc.sh, bin/tests/test_suite_impacto_host_mundo.sh
-
-Os três arquivos de execução recebem somente o encaminhamento necessário da ocasião da bateria e da prova no log. Os respectivos selos existentes verificam esse encaminhamento. (bin/suite_impacto.py:303; bin/volta_intermediaria.sh:16-32; bin/suite_impacto_host.sh:47-67)
-
-### DECISOES
-
-**D1. Ocasião da execução.** A cadeia da volta do meio é:
-
-```text
-volta_intermediaria.sh <wt> <base> <saida>
-  suite.sh --volta <base> [nao verificado]
-    vizinhos_da_volta.py
-      suite_impacto.executar(host=True)
-        volta_intermediaria.sh --somente-host
-          suite_impacto_host.sh
-            test_censo_antes_da_vaga.sh
-```
-
-(bin/volta_intermediaria.sh:68-72; bin/suite.sh:271-274; bin/vizinhos_da_volta.py:27-33; bin/suite_impacto.py:289-305)
-
-Encaminhar explicitamente a ocasião intermediária desde `suite_impacto.py:303`, pelas portas existentes, até exclusivamente a chamada do censo dentro de `selos_host`. A chamada tradicional de `--somente-host`, a bateria avulsa, o pre-opus e o pouso conservam execução integral. Ausência de indicação positiva significa execução integral. (bin/suite.sh:265-269; bin/volta_intermediaria.sh:30-32,73-84; bin/suite_impacto_host.sh:16-48)
-
-Preservar a limpeza de ambiente do isolamento. A indicação da ocasião deve vir do argumento da porta, com encaminhamento restrito ao censo. (bin/suite_impacto_host.sh:218-220)
-
-**D2. Fecho das entradas.** Comparar o selo e o seguinte núcleo de dependências, incluindo os imports tardios.
-
-| Arquivo | Evidência de entrada |
-|---|---|
-| `bin/disjuntor.py` | Selo executa o CLI e pretool. (bin/tests/test_censo_antes_da_vaga.sh:729,1492) |
-| `bin/hook_stop_fila1.py` | Leitores do topo, papel e espera. (bin/tests/test_censo_antes_da_vaga.sh:1738-1777) |
-| `bin/orcamento_contexto.py` | Importado pelo disjuntor e hook. (bin/disjuntor.py:216,511; bin/hook_stop_fila1.py:1207,1250,1360) |
-| `bin/relato_afirma_com_prova.py` | Imports tardios do disjuntor. (bin/disjuntor.py:316,348) |
-| `bin/handoff_sessao.sh` | Executado em raiz de fixture. (bin/tests/test_censo_antes_da_vaga.sh:1750-1754) |
-| `bin/codex_pergunta.sh` | Texto da gramática e das guardas lidas pelos juízes. (bin/tests/test_censo_antes_da_vaga.sh:752; bin/disjuntor.py:4101,4114) |
-| `bin/mao_unica.py` | Import tardio e leitura do JUIZ-FECHADA. (bin/disjuntor.py:2498,4121,4204) |
-| `bin/codex_limite_estado.py` | Import tardio do disjuntor, que também importa `orcamento_contexto`. (bin/disjuntor.py:4584-4585,4684; bin/codex_limite_estado.py:138) |
-| `bin/disco_estado.py` | Import dinâmico do handoff. (bin/handoff_sessao.sh:98-99) |
-| `bin/retencao_disco.py` | Import tardio de `disco_estado`, com dependência circular. (bin/disco_estado.py:269,469; bin/retencao_disco.py:502,509) |
-| `bin/gerar_avais.py` | Execução condicional pelo handoff. (bin/handoff_sessao.sh:283-284) |
-| `app/core/esteira_vigia.py` | Carregado por caminho pelo disjuntor, pelo módulo de disco e pelo próprio selo. (bin/disjuntor.py:278-282; bin/disco_estado.py:451-454; bin/tests/test_censo_antes_da_vaga.sh:1836-1842) |
-| `bin/tests/test_censo_antes_da_vaga.sh` | Contém fixtures, executor, controles, inventário e mutações. (bin/tests/test_censo_antes_da_vaga.sh:25-34,2219-2259) |
-
-Conferir também as dependências condicionais de `app/core/placar_estrutural.py`, `app/core/quarentena_lista.py` e a leitura de `app/core/juizes.py`, conforme o caminho efetivamente alcançado nas fixtures. A presença desses arquivos nas raízes artificiais precisa ser considerada, pois `_hf_topo` copia os Python de `bin/` e os documentos da fixture. (bin/handoff_sessao.sh:207-218; app/core/esteira_vigia.py:1219,1284; bin/mao_unica.py:204-214; bin/tests/test_censo_antes_da_vaga.sh:1752)
-
-Há ainda duas leituras de universo amplo que devem continuar executando nesta rodada:
-
-- A busca de `confere.rc` nos `.py` e `.sh` de `bin/` e `app/`. (bin/tests/test_censo_antes_da_vaga.sh:115-119,1466-1470)
-- A cópia e compilação de `bin/` e do escritor do RELATO, necessárias aos controles. (bin/tests/test_censo_antes_da_vaga.sh:2231-2234)
-
-Fechar a resolução de imports, inclusive eventual arquivo novo capaz de alterar a resolução de módulos. Se algum componente da entrada efetiva ficar indeterminado, executar os 168. (x_aval.txt:3)
-
-**D3. Autoridade da prova.** Usar o commit mais recente da ancestralidade da `refs/heads/main` para o qual os registros existentes comprovem pouso e bateria integral de host verdes, vinculados à árvore efetivamente certificada. (x_aval.txt:2-4,9; .claude/skills/raias-e-pouso/SKILL.md:46-49)
-
-O RELATO registra, por exemplo, o pouso `72b4c4691` e os 142 selos verdes da ABONO a11. É candidato à pesquisa da prova. O pouso mais recente localizado, `b62eb68f7`, tem registro de inteira e deploy verdes. A bateria completa de host desse último commit permanece [nao verificado]. (app/docs/RELATO.md:660-661,1294-1297)
-
-O SHA certificado mais recente é **[nao verificado]** nesta leitura. A sessão deve resolvê-lo pelo Git e pelos registros de pouso e host já existentes, conferindo: [nao verificado]
-
-- SHA completo, pertencimento à main por `git merge-base --is-ancestor` e identidade da árvore testada com a que pousou. [nao verificado]
-- RC verde da bateria integral de host, vinculado ao mesmo pouso. O `CERTIFICA sha=...` da pista comprova a inteira Django e precisa da evidência complementar de host. (bin/suite.sh:792-795; bin/pista_certifica.sh:81-114)
-- Ausência de ambiguidade quanto à execução integral dos mutantes. A prova pode ser reaproveitada somente se o selo certificado contiver exatamente a mesma implementação da candidata. (x_aval.txt:2-4)
-
-Usar os recibos em `logs/<OBRA>/<etapa>/` e o RELATO existentes. A presença e o conteúdo bruto desses recibos permanecem [nao verificado]. Nenhum registro persistente novo deve ser criado para a prova. (.claude/skills/raias-e-pouso/SKILL.md:59-65; x_aval.txt:9)
-
-**D4. Porteiro e inventário.** Decidir uma única vez no pai da execução, antes de lançar os quatro lotes. A decisão deve examinar os arquivos reais executados na candidata, comparando seus bytes com os blobs do SHA certificado em Git. Verificar todos os RCs do Git e da comparação, arquivos ausentes, tipos inesperados e resolução da raiz. Qualquer incerteza exige a rodada integral. (bin/tests/test_censo_antes_da_vaga.sh:121-140; x_aval.txt:2-3)
-
-Local da redução de trabalho: `_mutante`, em `bin/tests/test_censo_antes_da_vaga.sh:2245-2248`, depois da declaração da unidade e antes de copiar, mutar e executar a família.
-
-Preservar as 168 declarações e distinguir contabilmente unidades executadas de unidades cobertas pela prova. Adaptar a conferência do pai em `:143-161` para exigir resultados dos 16 grupos executados e a cobertura explícita dos 168 reaproveitados. Nenhuma unidade coberta pode receber um recibo falso de mutante morto. (bin/tests/test_censo_antes_da_vaga.sh:143-161,205-218,2245-2259)
-
-As oito famílias seguintes rodam **tanto na origem quanto no controle**, em todas as execuções:
-
-- `casos_rc`
-- `casos_pretool`
-- `casos_topo`
-- `casos_papel`
-- `casos_import`
-- `casos_linha`
-- `casos_pertenca`
-- `casos_caminho`
-
-(bin/tests/test_censo_antes_da_vaga.sh:2220-2243)
-
-No verde por reaproveitamento, publicar pelo canal existente de saída do censo: [nao verificado]
-
-```text
-censo_antes_da_vaga: origem=8 controle=8 mutantes_executados=0 mutantes_por_prova=168 prova=<SHA completo>
-```
-
-A bateria integral deve declarar 168 executados e mortos. Encaminhar a linha do censo no runner também quando o RC for zero. (bin/tests/test_censo_antes_da_vaga.sh:157-161; bin/suite_impacto_host.sh:47-67)
-
-**D5. Rito e limites.** O selo nomeia expressamente `disjuntor.py`, `hook_stop_fila1.py` e `codex_pergunta.sh`. É pétrea pelo JUIZ-FECHADA e pertence à classe entregue ao Codex na vigência atual. (bin/tests/test_censo_antes_da_vaga.sh:25; bin/codex_pergunta.sh:345-358; CLAUDE.md:293-305; app/docs/RELATO.md:1252)
-
-Construir em cópia própria nova. Uma volta de construtor e verificador. O wrapper recusa HEAD avançado pelo construtor. Entregar a linha LEI-AKITA para o commit pela sessão. Mão única, verificador independente, inteira, opus final completo, APROVA-DIFF e pouso próprio de instrumento. (x_aval.txt:6; bin/codex_pergunta.sh:413-414; .claude/skills/codex-e-agentes/SKILL.md:28-35; .claude/skills/raias-e-pouso/SKILL.md:46-49)
-
-### CASOS RED, controle e mutantes do porteiro
-
-Casos exigidos pelo aval, exercitando o porteiro real com repositório Git de fixture:
-
-| Caso | Resultado exigido |
-|---|---|
-| Volta do meio, certificado na main, entradas iguais | 16 famílias executadas, 168 cobertas pela prova, SHA no log. |
-| Um byte diferente no arquivo diretamente testado | Execução integral. |
-| Um byte diferente em dependência importada tardiamente | Execução integral. |
-| Um byte diferente no escritor carregado por caminho ou no selo | Execução integral. |
-| Git indisponível, blob ausente ou comparação inconclusiva | Execução integral. |
-| Commit verde fora da main ou sem prova integral de host | Execução integral. | [nao verificado]
-| Pre-opus, pouso, bateria avulsa ou modo ausente, mesmo com tudo igual | Execução integral. | [nao verificado]
-
-(x_aval.txt:2-6,9; bin/tests/test_censo_antes_da_vaga.sh:128-161,2245-2259)
-
-Mutantes adicionais do porteiro, julgados pela asserção correspondente:
-
-1. Dispensar sempre.
-2. Executar sempre, inclusive no caso de prova válida.
-3. Ignorar diferença de bytes em entrada direta.
-4. Excluir import tardio ou carregado por caminho da comparação.
-5. Aceitar falha do Git como igualdade.
-6. Aceitar SHA fora da main ou sem certificação integral.
-7. Permitir reaproveitamento no pre-opus ou pouso. [nao verificado]
-8. Omitir uma família de origem ou controle.
-9. Contabilizar mutante reaproveitado como morto nesta execução.
-10. Publicar SHA diferente daquele efetivamente comparado.
-
-São mutantes propostos para a regra nova, além dos 168 históricos. O vermelho deve acontecer por asserção do comportamento exigido. O executor atual já separa falhas de preparação e execução de morte legítima de mutante. (CLAUDE.md:22-23; bin/tests/test_censo_antes_da_vaga.sh:2206-2213,2245-2259)
-
-### Censo
-
-leitores:
-
-- bin/suite_impacto.py:303 — chamada da bateria na volta por impacto.
-- bin/volta_intermediaria.sh:16 — execução e classificação do RC de host.
-- bin/suite.sh:265 — bateria no caminho de motivo final.
-- bin/suite_impacto_host.sh:16 — descoberta e execução dos selos.
-- bin/tests/test_censo_antes_da_vaga.sh:143 — julgamento dos resultados dos lotes.
-- bin/codex_pergunta.sh:406 — leitura textual do selo para classificação da permissão.
-- bin/mao_unica.py:254 — classificação da petreidade.
-- bin/tests/test_suite_impacto.py:957 — contrato dos tetos.
-- bin/tests/test_suite_impacto_host_mundo.sh:409 — contrato de ambiente isolado.
-- bin/tests/test_volta_intermediaria_rc.sh:63 — contrato da chamada somente-host.
-
-escritores:
-
-- bin/suite.sh:272 — origem da indicação intermediária na seleção por impacto.
-- bin/suite_impacto.py:303 — encaminhamento da ocasião ao executor.
-- bin/volta_intermediaria.sh:18 — encaminhamento à bateria de host.
-- bin/tests/test_censo_antes_da_vaga.sh:138 — publicação da busca de sítios.
-- bin/tests/test_censo_antes_da_vaga.sh:212 — recibo de unidade.
-- bin/tests/test_censo_antes_da_vaga.sh:2568 — declaração das unidades de cada lote.
-- bin/tests/test_censo_antes_da_vaga.sh:160 — veredito do selo.
-- bin/suite_impacto_host.sh:47 — execução e captura da saída.
-- bin/volta_intermediaria.sh:106 — publicação do resultado da volta.
-
-### Recortes de partida
-
-Comece daqui, explore somente o que faltar. (app/docs/CORTES.md:873)
-
-`bin/suite_impacto.py:302-305`
-
-```python
-volta = Path(__file__).with_name('volta_intermediaria.sh')
-rc = subprocess.run(['bash', str(volta), '--somente-host', str(raiz)], stdout=sys.stderr).returncode
-if rc:
-    print('FALHA IMPACTO: bateria de selos da candidata', file=sys.stderr)
-```
-
-`bin/suite_impacto_host.sh:218-220`
-
-```bash
-"${limite_cmd[@]}" bwrap --die-with-parent --unshare-net --unshare-pid --ro-bind / / --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run \
-  "${montagem_worktrees[@]}" "${montagem[@]}" "${git_mount[@]}" --chdir "$copia" --setenv TMPDIR /tmp \
-  --unsetenv VOLTA_PORQUE --unsetenv SUITE_IMPACTO_VOLTA "$@" </dev/null
-```
-
-`bin/tests/test_censo_antes_da_vaga.sh:2245-2249`
-
-```bash
-_mutante() {  # <nome> <velho> <novo> <funcao de casos> [arquivo de bin/, default disjuntor.py]
-  local M="$_JULGADA"
-  _vez "mutante $1 | ${5:-disjuntor.py} | $4 | linha ${BASH_LINENO[0]}" || return 0
-  _copia_limpa   # antes, e nao depois: cobre tambem a unidade anterior que parou no meio
-  _mao muta "$M/${5:-disjuntor.py}" "$2" "$3" || { _executor "mutante-$1" "ancora nao casou 1x, ou a copia mutada nao compila"; _fecha_vez fim; return; }
-```
-
-### Módulos e selos a rodar
-
-- RED e mutantes do porteiro dentro de `bin/tests/test_censo_antes_da_vaga.sh`.
-- `bin/tests/test_suite_impacto.py`
-- `bin/tests/test_volta_intermediaria_rc.sh`
-- `bin/tests/test_suite_impacto_host_mundo.sh`
-- `bin/tests/test_suite_motivo.sh`
-- Selo integral, com 168 mutantes históricos mortos, no teto existente de 420 s.
-- Volta, verificador, inteira, opus final e bateria integral de pouso. [nao verificado]
-
-(bin/suite_impacto_host.sh:25-27; bin/tests/test_censo_antes_da_vaga.sh:34,157-161; CLAUDE.md:146-150,301-305)
-
-### Fechamento pela sessão
-
-Executar o item 6 imediatamente e preservar as cadeias em voo. O dado raspado já reporta o relançamento da a16c às 08:4x. Resultado [nao verificado]. Seguir com a volta_pr7, retomadas por teto após o pouso da fatia e LAÇO para vermelho real ou bloqueio do verificador. (x_aval.txt:7) [nao verificado]
-
-Reescrever o RUNNER.md pela sessão, conforme o item 7 e o corte RUNNER-QUADRO-VIVO. Registrar o tempo antes/depois do selo na volta, com a prova do commit e o efeito real. Julgar as duas voltas e, verde a cadeia da a16c, seguir à etapa 2. (x_aval.txt:7-10; app/docs/CORTES.md:863)
-
-LEI-AKITA: origem=bin/tests/test_censo_antes_da_vaga.sh::_mutante e bin/suite_impacto_host.sh::selos_host, testemunha=PROVA-POR-ENTRADA-2112-0845 e Git da main certificada, RED=igual-dispensa/diferente-executa/indisponivel-executa, quem-mais-le=censo acima, juizes novos=0, padrao=Architecture Conformance Test (armadilha: selar a FORMA e nao o SIGNIFICADO)
-
-(Referência do padrão e da linha: app/docs/GLOSSARIO.md:15; CLAUDE.md:59-66.)
-
-perguntas de lei: 0
-
-_6113 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6115 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
