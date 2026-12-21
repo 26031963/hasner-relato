@@ -1,7 +1,96 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 17:01** · publicado em **21/12/2026 17:01** (UTC-3)
+> Ultima resposta processada: **21/12/2026 17:03** · publicado em **21/12/2026 17:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 17:03 · sessao f3facd351194 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: verde | proximo: construtor_tr5 e construtor_rev3 | onde: app/docs/PROMPTS.md:4190
+
+## 1. Conferência do aval
+
+**CONFERE. Nenhum bloqueio de lei ou de ! identificado.** O corte autoriza exatamente mais uma volta para cada fatia, dentro do FOCO vigente. (PROMPTS.md:4180,4183,4190; x_1_aval.txt:1-11)
+
+| Premissa | Veredito | Evidência |
+|---|---|---|
+| Novo apetite tr5 e rev3 | Verde | PROMPTS.md:4190; BACKLOG.md:2938 | [nao verificado]
+| Teto anterior esgotado | Verde | CORTES.md:927; BACKLOG.md:2938 | [nao verificado]
+| Limite mensal Comercial desconta somente a primeira pausa | Verde | motor_calculo_v2.py:3688-3701 na main; :3814 na tr4, segundo x_6 | [nao verificado]
+| `_jornada_do_dia` como autoridade | Verde | motor_calculo_v2.py:1434-1448; LEIS.md:75 | [nao verificado]
+| `_limite_com_suprimido` | Verde | motor_calculo_v2.py:2018-2055 | [nao verificado]
+| 12x36 já utiliza ambos os métodos | Verde | motor_calculo_v2.py:3146-3152 | [nao verificado]
+| O127, te548, um colaborador | Verde | BACKLOG.md:1405 | [nao verificado]
+| O177 encerrada | Verde | BACKLOG.md:1635 | [nao verificado]
+| FERIADO-SEM-LIMITE-DO-SUPRIMIDO no ar | Verde | BACKLOG.md:2159 | [nao verificado]
+| DOIS-BANG-V3 substitui V2 integralmente | Verde | PROMPTS.md:3667-3668 | [nao verificado]
+
+A divergência de numeração está corretamente resolvida. A referência :3814 pertence à tr4, conforme x_6. Na main, o sítio equivalente está em `app/ponto/motor_calculo_v2.py:3688-3701`.
+
+O V3 também proíbe indenização originada somente da diferença entre previsto e trabalhado. Essa proibição continua vigente. (PROMPTS.md:3668)
+
+## 2. Matriz e as oito divergências preexistentes
+
+**A decisão da sessão é compatível com o aval integral.** O item (2) contém uma formulação abrangente, mas o item (1) determina expressamente preservar a main nos dias sem pausa pré-assinalada. A cláusula PROIBIDO reforça essa delimitação do !. (x_1_aval.txt:3-4,9)
+
+| Células | Quantidade | Destino |
+|---|---:|---|
+| F04, F05, N01, N02 — Comercial | 4 | Cura na tr5 |
+| F06 — ambos os motores | 2 | Preserva-main |
+| G03/G04 — ambos os motores | 4 | Preserva-main |
+| Q06 — ambos os motores | 2 | Preserva-main |
+| **Total** | **12** | |
+
+Classificação conforme x_7 e decisão registrada no recorte x_4, RELATO.md:11151-11152.
+
+A preexistência das oito divergências encontra respaldo na main:
+
+- F06: o previsto desconta ambas as pausas, mas a devolução ao limite considera somente a primeira. (`app/escala/utils.py:2385-2394,2456-2478`)
+- G03/G04: a tolerância de dez minutos permanece na indenização, contrariando a L-031 complemento. (`motor_calculo_v2.py:69,3084,3541`; `LEIS.md:80`)
+- Q06: os ramos de indenização conservam a guarda superior a 360 minutos. (`motor_calculo_v2.py:3070-3075,3538`; `app/escala/models.py:6-20`)
+
+As oito células devem continuar como casos de preservação, documentando o resultado exigido pela regra e a divergência financeira preexistente. Curá-las nesta volta ampliaria o !. (x_1_aval.txt:3-4,9; recorte x_4, RELATO.md:11152)
+
+A matriz contém 39 cenários × 2 motores = 78 células, conforme x_7. Execução dos novos casos [nao verificado].
+
+## 3. Reversão
+
+**Confere a natureza dos dois bloqueios da rev2**, conforme o laudo x_8 e `RELATO.md:11169` da cópia.
+
+| Bloqueio | Natureza |
+|---|---|
+| Perda de cobertura integrada snapshot/restore/rollback | Teste, conforme x_8, `bin/tests/test_reversao_o263.sh:302-308` |
+| Repetição de falha de carga | Teste, conforme x_8, `bin/tests/test_reversao_o263.sh:114-164,477` |
+
+A trava de produção está confirmada nos dois instrumentos. Ambos exigem `saas_hasner` nas configurações e na conexão. (`bin/snapshot_o263_comp10.py:34-35`; `bin/restore_o263_comp10.py:17-18`)
+
+O ensaio autorizado deve recuperar a cobertura integrada nas competências 11 e 12, incluindo a divergência forçada com rollback integral, preservando essas travas. (x_1_aval.txt:7)
+
+A execução independente da rev2 e os arquivos de teste específicos dessa candidata [nao verificado]. [nao verificado]
+
+## 4. Sequência e PODE-EMITIR
+
+O comando `selo_leitores_no_mesmo_numero` existe, aceita competência e empresa e exige zero divergências para o verde. (`app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:63-94,360-388`)
+
+A porta exige carimbo válido da tentativa concluída e correspondente à competência. (`app/folha/porta_export.py:1367-1407`)
+
+A sequência autorizada é:
+
+1. Recorte, volta, verificador, DIFF 11/12, opus final, inteira e pouso próprio. (x_1_aval.txt:5; RELATO.md:6) [nao verificado]
+2. Após ambos os pousos, snapshot 11/12, recálculo, selo verde e PODE-EMITIR comp 11. (x_1_aval.txt:9-10; RELATO.md:6) [nao verificado]
+3. A p8r segue independentemente do PODE-EMITIR. (BACKLOG.md:2537; PROMPTS.md:4190)
+4. Se a tr5 reprovar, PAREI ! com colaboradores, dias e minutos da comp 11 medidos na sombra pela função real. (x_1_aval.txt:6)
+
+Atualização do PROXIMO da PORTA-MEDE [nao verificado].
+
+## 5. Integridade da evidência
+
+Os recortes fornecidos de PROMPTS, BACKLOG, RELATO e PROXIMO têm coleta declarada de 21/12 às 17:01. (x_2_prompts.txt:1; x_3_backlog.txt:1; x_4_relato.txt:1; x_5_proximo.txt:1)
+
+O RELATO da cópia apresenta numeração diferente do recorte x_4. As colheitas de 16:55 e 17:00 estão comprovadas documentalmente pelo recorte, cuja referência é RELATO.md:11149-11152.
+
+Identidade Git, ancestralidade das candidatas, execução independente dos 21.210 testes, alcance financeiro atual e estado do banco [nao verificado]. [nao verificado]
+
+**Aval verde. Seguem os dois construtores dentro do corte de 16:52.** (PROMPTS.md:4190; recorte x_4, RELATO.md:11147-11152) [nao verificado]
 
 ## 21/12 17:01 · sessao 913023e3cb05 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1010,102 +1099,4 @@ Os casos de fronteira têm verde esperado na BASE, que já contém a guarda corr
 
 LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2161, testemunha=app/docs/LEIS.md:79-82, RED=app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:297,311, quem-mais-le=app/ponto/calculador/alimentacao.py:150-153 e periodo.py:761-781, juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12).
 
-## 21/12 15:32 · sessao 9ac205c6d9e0 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: curar a pre-assinalacao de intersecao vazia e selar as fronteiras | onde: app/ponto/motor_calculo_v2.py:2161
-
-## 1. B1 — Verde [nao verificado]
-
-Os três leitores consomem a dedução carimbada pelo motor, conforme a LEI-AKITA 2 (CLAUDE.md:15-17).
-
-| Leitor | Prova |
-|---|---|
-| `regras.do_dia` | Subtrai o valor recebido do previsto (app/ponto/calculador/regras.py:878-879). |
-| `periodo.excesso_do_dia/reler` | Soma a dedução carimbada nos períodos e entrega ao cálculo do excesso (app/ponto/calculador/periodo.py:861-862,415). |
-| `alimentacao.rubricas_por_dia` | Transporta a dedução publicada pelo motor até `do_dia` (app/ponto/calculador/alimentacao.py:150-153,609-621). |
-
-**Conta pela REGRA.** E07/S20, previsto bruto 720, pausa declarada de 60, escala não marcada.
-
-- Trabalhado = 780 − 60 = 720.
-- Limite HE = 720 − 60 = 660.
-- HE devida = 60. Intra indenizada = 0.
-
-A testemunha exige esses valores no motor e nas duas releituras. (app/docs/LEIS.md:79-82; CLAUDE.md:40-45; app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:97-112,213-220)
-
-## 2. B2 — Verde no RED original [nao verificado]
-
-A pausa fixa vem do DNA pelo vínculo. O motor publica o cadastro histórico, a dedução e a intra decidida. (app/escala/models.py:1313-1353; app/ponto/motor_calculo_v2.py:2143-2163; app/ponto/calculador/alimentacao.py:150-153)
-
-Ambas as releituras distinguem `None` de zero. A intra zero carimbada prevalece sobre o cadastro atual. (app/ponto/calculador/regras.py:865-874; app/ponto/calculador/periodo.py:357-360,761-781)
-
-O RED congela 60 minutos no DNA, altera o cadastro para 90 e exige 660 trabalhados, intra zero, HE zero e mínimo histórico de 60. (app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:230-238)
-
-A extensão desse contrato à interseção vazia permanece bloqueada pelo achado do item 4.
-
-## 3. B3 — Verde, com fila de cobertura [nao verificado]
-
-O corte exige jornada superior a quatro horas para descontar pausa sem horário. A guarda do motor implementa literalmente `<= 240`. (app/docs/CORTES.md:759; app/ponto/motor_calculo_v2.py:2168-2173)
-
-Com pausa declarada de 60, base integral e demais guardas satisfeitas:
-
-| Par efetivo | Desconto | Trabalhado |
-|---:|---:|---:|
-| 240 min | 0 | 240 |
-| 241 min | 60 | 181 |
-
-As contas seguem a guarda e os descontos dos dois motores contínuos. (app/ponto/motor_calculo_v2.py:2170-2195,3181-3196,3645-3652)
-
-Os testes existentes cobrem 150 minutos nos dois motores. **Fila 1:** selar também 240/241, pois uma mutação de `<=` para `<` sobreviveria aos casos de 150 minutos. (app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:240-253)
-
-## 4. B4 — Bloqueia 1
-
-A cura do RED original está correta. E10/S18:20, pausa 18–19, previsto 420. Desconto de 20, trabalhado 480, HE 60 e intra zero. (app/docs/PROMPTS.md:3990; app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:255-267)
-
-O recorte usa `max(início, entrada)` e `min(fim, saída)`. (app/ponto/motor_calculo_v2.py:2249-2253)
-
-**Contraexemplo de corte nas duas pontas.** Para par efetivo admitido E11:15/S11:45 e pausa 11–12, o desconto alcançado é 30 minutos. Trabalhado zero. O recorte e o marcador de pausa de borda suportam essa geometria. (app/ponto/motor_calculo_v2.py:2250-2253; app/ponto/calculador/periodo.py:287-304; app/ponto/calculador/nucleo.py:141-149)
-
-**Contraexemplo bloqueante de pausa fora do par.** Tome o cadastro legado do RED B4 e antecipe a saída para 17:30, conservando as demais condições de elegibilidade.
-
-| Medida, em minutos | Pela regra | Pelo ramo atual |
-|---|---:|---:|
-| E10/S17:30 | 450 | 450 |
-| Desconto alcançado da pausa 18–19 | 0 | 0 |
-| Trabalhado | 450 | 450 |
-| Intra indenizada | 0 | 60 |
-| Limite HE | 420 | 480 |
-| HE | **30** | **0** |
-
-A regra exige apenas o pedaço alcançado da pausa, com excedente normal e intra zero na escala não marcada. (app/docs/PROMPTS.md:3990,4175; app/docs/LEIS.md:79-82)
-
-O recorte vazio perde o carimbo porque `pausa_pre_assinalada_min` só é preenchido dentro de `if janelas`. O comercial então volta ao cálculo de intra suprimida, soma os 60 ao limite e apaga a HE real. Os leitores também perdem a decisão carimbada. (app/ponto/motor_calculo_v2.py:2160-2164,3653-3664,2071,3816-3817; app/ponto/calculador/alimentacao.py:150-153)
-
-Contraexemplo demonstrado estaticamente, condicionado às demais guardas satisfeitas. Execução pela porta da folha [nao verificado].
-
-## 5. N12, interseção e testes [nao verificado]
-
-- **N12 = 570 minutos.** A entrada efetiva sobe de 17:30 para 19h, a saída permanece 18:30. Trabalhado zero, 90 fora da janela, antecipada bruta 750. Teto = 660 − (0 + 90) = 570. (app/ponto/tests/test_o280_bateria_da_lei.py:1453,5058-5067; app/ponto/motor_calculo_v2.py:1894-1908,1949-1958,1340-1351)
-- **Interseção literal das adições não vazias de x_1 e x_8 = 0**, pelo cotejo dos anexos. A assinatura da janela conserva cinco retornos, e a base da HE conserva a porta original. (app/ponto/motor_calculo_v2.py:1960-1995,3161-3167,3621-3627)
-- **Fila original do verif_tr1 curada.** O teste universal conserva a asserção original `False` sem vínculo, de uma hora indenizada, ao lado do novo caso com célula. (app/ponto/tests/test_intervalo_universal.py:60-78)
-- As alterações de asserções no E3 e G03 correspondem ao aval. G03 exige igualdade com o dia normal, de 360/52,5 horas, e mantém o controle da folga em 8 horas. (app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:165-184; app/ponto/tests/test_o10b_editar_dia_troca.py:171-205)
-- A tr3 acrescenta exclusivamente a chave contratual ao fixture do feriado, preservando suas asserções. (app/ponto/tests/test_feriado_um_juiz.py:917-939)
-
-O recorte informado registra 244 testes verdes, cinco falhas no RED e M1–M7 mortos. A inteira registra **21.204 testes, rc=0**, no hash solicitado. (x_4_placar.txt:1-9; x_5_volta.txt:19-39) [nao verificado]
-
-Operadores exatos dos mutantes, Ruff e ancestralidade Git [nao verificado].
-
-## 6. PROIBIDOS do aval — Conformes no diff fornecido
-
-A leitura financeira da marca ocorre em um único sítio, chamado pelos motores contínuos. Plantão, Intermitente e Partido seguem excluídos da pré-assinalação. (app/ponto/motor_calculo_v2.py:2101-2124,3172-3174,3284,3638-3640)
-
-Os diffs fornecidos restringem as alterações ao motor, calculador e testes. Cadastro, tela, escala, vínculo, fechamento e exportação estão fora das alterações apresentadas. (x_1_diff.patch; x_9_diff_tr2.patch; app/ponto/motor_calculo_v2.py:2101-2195)
-
-## 7. Dinheiro
-
-- **Aberta:** mudam trabalhadas, intra, HE e potencialmente adicional noturno e pontualidade. Os números chegam ao fechamento mensal, DiaPago e TXT. O achado B4 pode deslocar HE devida para intra indenizada. (app/ponto/services/fechamento.py:1215-1221,1269-1271,1499-1532; app/folha/export.py:453-465)
-- **Exportada:** a guarda da 09 permanece ativa. Fora das empresas guardadas, a porta admite recálculo do gravado com trilha da L-113. O apply desta obra precisa excluir exportadas conforme o aval. (app/ponto/services/fechamento.py:39-45,746-775,1106-1115,1547-1548)
-- DIFF das competências 11/12, quantidade de colaboradores afetados, impacto monetário e exclusão efetiva das exportadas em produção [nao verificado].
-
-**Veredito:** permanece um bloqueio financeiro na decisão de pausa fixa com interseção vazia. A cura deve preservar explicitamente o zero dessa decisão e selar o excedente real pela regra. (app/ponto/motor_calculo_v2.py:2160-2164; app/docs/PROMPTS.md:3990)
-
-_6230 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6231 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
