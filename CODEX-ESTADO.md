@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 14:18** · publicado em **21/12/2026 14:19** (UTC-3)
+> Ultima resposta processada: **21/12/2026 14:27** · publicado em **21/12/2026 14:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 14:27 · sessao 3933561646ec · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar pista, host, RED e mutantes | onde: app/ponto/tests/test_reversao_mensal.py:1
+
+**Cura entregue pela opção (b).** A montagem de `app/` em `/app` está definida em `bin/suite.sh:893`. O selo de host carrega os instrumentos da própria candidata, enquanto a pista exercita a porta canônica e o ORM reais. `bin/tests/test_reversao_o263.sh:90`, `app/ponto/tests/test_reversao_mensal.py:212`
+
+### Ensaio local
+
+| Caso | RC | Testemunha |
+|---|---:|---|
+| Controle | 0 | 14 testes executados | [nao verificado]
+| RED `2bd2ef330` | 1 | `bin/tests/test_reversao_o263.sh:454` |
+| M1 — retirar `oraculo` | 1 | `bin/tests/test_reversao_o263.sh:235` |
+| M2 — trocar `x` por `w` | 1 | `bin/tests/test_reversao_o263.sh:268` |
+| M3 — substituir a guarda por `if False:` | 1 | `bin/tests/test_reversao_o263.sh:403` |
+
+Ensaio local com dublês nas fronteiras Django. Certificação pelo Code e execução da parte Django **[nao verificado]**.
+
+### Comandos para o Code
+
+```bash
+W=/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-121816
+
+PYTHONDONTWRITEBYTECODE=1 bash "$W/bin/tests/test_reversao_o263.sh"
+
+bash "$W/bin/suite.sh" --dir "$W" --parallel 1 \ [nao verificado]
+  --only ponto.tests.test_reversao_mensal
+```
+
+O recorte deve colher o RC do selo de host em cada controle, RED e mutante. `bin/tests/test_reversao_o263.sh:477`
+
+LEI-AKITA: origem=app/ponto/tests/test_reversao_mensal.py:1, testemunha=bin/suite.sh:893, RED=bin/tests/test_reversao_o263.sh:454, quem-mais-le=bin/suite_impacto_host.sh:18, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
+
+## 21/12 14:27 · sessao 650cf9bc1ac4 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, suite e Ruff | onde: app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:213
+
+Diff dos seis arquivos entregue na cópia solicitada, sobre `62d8dea0ba8738b9f8302f6548f452179b9abd39`, sem commit.
+
+| Bloqueio | Resultado da sonda após a cura | Testemunha |
+|---|---|---|
+| B1 | HE 60 nos três leitores | `test_intervalo_pre_assinalado_contrato.py:213` |
+| B2 | Intra 0, DNA de 60 min | Mesmo arquivo:230 |
+| B3 | 150 min trabalhados | Mesmo arquivo:240,248 |
+| B4 | 480 trabalhados, desconto 20, HE 60 | Mesmo arquivo:255 |
+
+Os oito mutantes descritos no relatório produziram as divergências esperadas nas sondas em memória.
+
+**N12 preservado em 570 minutos.** Interseção literal com as adições do x_3 igual a zero, tanto contra tr1 quanto contra a main. (`app/ponto/motor_calculo_v2.py:1346,2160`)
+
+Controle False sem vínculo restaurado. (`app/ponto/tests/test_intervalo_universal.py:73`)
+
+**Pendência do Code:** execução dos testes Django, inteira e Ruff [nao verificado]. [nao verificado]
+
+[Relatório r.md completo, incluindo as contas e os mutantes](/tmp/tmp.8uFd7Wkh1e/r.md)
 
 ## 21/12 14:18 · sessao 277e827a6e11 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -697,58 +753,4 @@ Quantidade de casos D2 pendentes [nao verificado].
 
 `LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2119, testemunha=app/ponto/motor_calculo_v2.py:633 e x_4 linha 3, RED=app/core/tests/test_medida_turno_do_par.py:519, quem-mais-le=app/ponto/calculador/alimentacao.py:35 e app/ponto/calculador/periodo.py:747, juizes novos=0, padrao=Single Writer Principle`
 
-## 21/12 12:19 · sessao ccbc3e3e967f · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: 15 casos A, 0 casos B demonstrados | proximo: corrigir guarda do vínculo, eliminar derivação nova e adequar os dois goldens | onde: app/ponto/motor_calculo_v2.py:2128,2184
-
-| Teste | Classe | Causa | Correção | [nao verificado]
-|---|---|---|---|
-| `test_alimentacao_do_chamador_chega_ao_vinculo` | A | `_Vinculo` mínimo sem `colaborador_id`. O acesso introduzido pela cura dispara `AttributeError`. `app/ponto/tests/test_motor_folga_pergunta_ao_vinculo.py:15,80` | Aplicar a guarda de identidade do vínculo já existente em `app/ponto/motor_calculo_v2.py:627` ao novo leitor em `:2128`. Preservar a asserção de alimentação. |
-| `test_RED_c10_R3_antecipada_sem_trabalhado_tambem_exige_dono` | A | Vínculo simulado sem identidade e mapa vazio. `app/ponto/tests/test_feriado_um_juiz.py:425,533` | Mesma guarda no motor. Preservar os números e a exigência de dono. |
-| `test_RED_c7_oraculo_recusa_par_de_4h_sem_procedencia` | A | Mesmo acesso novo ao vínculo simulado. `app/ponto/tests/test_feriado_um_juiz.py:425,587` | Mesma guarda no motor. Preservar as quatro horas e a recusa do oráculo. |
-| `test_RED_pdf_comp12_le_a_apuracao_da_tela_com_a_vespera_inteira` | A | Vínculo mínimo sem identidade, mapa vazio. `app/ponto/tests/test_ramo2_heranca_vao.py:68,697,720` | Mesma guarda no motor. Preservar a igualdade PDF/tela e a véspera inteira. |
-| `test_RED_pdf_e_espelho_leem_o_mesmo_corte_quando_o_vinculo_ativo_cobre_a_vespera` | A | Vínculo mínimo sem identidade, inclusive com mapa preenchido. `app/ponto/tests/test_ramo2_heranca_vao.py:617,636,673` | Mesma guarda de identidade. Preservar os subcasos e suas igualdades exatas. |
-| `test_MORDE_intra_e_HE_nao_caem_na_mesma_hora_no_dia_lavrado` | A | Cadastro da fixture omite a marca, cujo default é `False`. Pela L-031, a cura transforma a intra de 1h em zero. `app/ponto/tests/test_dia_pago_soma.py:46,174` e `app/escala/models.py:107` | Declarar `intervalo_indenizavel=True` na fixture. Conservar as três asserções originais, incluindo HE zero no primeiro dia e 1h de HE real no segundo. `app/ponto/tests/test_dia_pago_soma.py:174-180` |
-| `test_G03_substituto_dia_assumido_e_normal_sem_HE100_e_deixa_de_ser_folga_trabalhada` | A | A troca tornou o dia normal e elegível à pré-assinalação. O controle continua em folga trabalhada. A pausa 23h–00h reduz o AN de 8h para 6,857142857h. `app/ponto/tests/test_o10b_editar_dia_troca.py:79,171-187` e `app/ponto/motor_calculo_v2.py:2123,3190-3236` | Acrescentar controle de dia normal, com mesma escala e batidas, âncora 03/11. Exigir igualdade exata do AN com esse controle, cravar 360/52,5h e conservar o contraexemplo de folga trabalhada com 8h e as guardas de HE100. A lei O10B exige AN/intra de dia normal. `app/ponto/tests/test_o10b_editar_dia_troca.py:7,187` |
-| `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` | A | Dois sítios B1 novos, `e.date()` e `s.date()`. `app/ponto/motor_calculo_v2.py:2184-2185` | Eliminar os dois sítios utilizando o recorte físico de horas cheias existente. A catraca barra alta ou par novo. `app/core/tests/test_medida_turno_do_par.py:545` |
-| `test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit` | A | `derivacoes_de_dia` subiu de 47 para 48. `app/core/tests/test_medida_turno_do_par.py:131,483` | Restabelecer 47 derivações e B1=44 pela cura do motor. `app/core/tests/test_medida_turno_do_par.py:131-132` |
-| `test_MORDE_candidato_amplo_novo_e_publicado_sem_travar_a_catraca` | A | O mutante herda a alta B1 da árvore corrente e trava antes da prova do candidato amplo. `app/core/tests/test_medida_turno_do_par.py:772` | Corrigir o censo real e preservar a prova do mutante. |
-| `test_MORDE_chamada_morta_no_juiz_exige_registro_da_composicao` | A | A alta 48>47 interrompe a prova da composição. `app/core/tests/test_medida_turno_do_par.py:628` | Corrigir o censo real e preservar a cobrança da composição. |
-| `test_MORDE_numero_curado_pede_registro_no_mesmo_commit` | A | O mutante reduz o contador de 48 para 47, atingindo acidentalmente o número registrado. `app/core/tests/test_medida_turno_do_par.py:131,907-913` | Restabelecer o contador real de 47. O mutante voltará a representar uma baixa que exige registro. |
-| `test_a_classificar_publicado_sem_entrar_como_criterio_amplo` | A | A construção das janelas introduziu candidato amplo A2 em `_pausa_pre_assinalada`. `app/ponto/motor_calculo_v2.py:2195-2202` e `app/core/medida_turno_do_par.py:203-213` | Registrar o candidato em `CLASSIFICAR['A2_menos_A1']` no mesmo commit, conforme recenso final. `app/core/tests/test_medida_turno_do_par.py:306,617-623` |
-| `test_registro_por_sitio` | A | Dois sítios civis sem registro. São projeções físicas P pela finalidade. `app/ponto/motor_calculo_v2.py:2184-2185` e `app/ponto/tests/test_contract_no_batida_date.py:142,436` | Eliminar ambos na cura da alta B1. A igualdade entre sítios encontrados e registrados deve voltar a valer. `app/ponto/tests/test_contract_no_batida_date.py:431-437` |
-| `test_selo_turno_sem_derivacao_nova` | A | Executa a mesma catraca que acusa 48>47. `app/chamados/tests/test_e3_c8c_sem_banco.py:153-164` | Corrigir a derivação nova no motor, preservando o selo. |
-
-**Direção da volta g2**
-
-- Nos cinco ERROR, obter `colaborador_id` com `getattr`, retornar `()` quando faltar identidade válida ou mapa preenchido e consultar a célula somente após essa guarda. O precedente está em `app/ponto/motor_calculo_v2.py:627-632`.
-- Reaproveitar o recorte físico por horas cheias locais de `app/ponto/motor_calculo_v2.py:173-195`, preservando a prioridade diurna e o juiz do noturno. A alta B1 é proibida pela própria catraca. `app/core/tests/test_medida_turno_do_par.py:40-42,483`
-- As duas linhas P seriam necessárias caso os sítios `e.date()` e `s.date()` permanecessem. Isso deixaria a alta B1 pendente. A solução escolhida elimina os sítios e preserva o registro atual. `app/ponto/tests/test_contract_no_batida_date.py:142-148,436`
-
-**Arquivos exatos para o construtor g2**
-
-1. `app/ponto/motor_calculo_v2.py:2128,2184` — guarda e geometria financeira.
-2. `app/core/tests/test_medida_turno_do_par.py:306` — publicação legítima em `CLASSIFICAR`, mediante recenso.
-3. `app/ponto/tests/test_dia_pago_soma.py:46` — cadastro explícito da marca.
-4. `app/ponto/tests/test_o10b_editar_dia_troca.py:171` — controle normal do golden.
-
-Resultado da base `34becde3f` e resultado após a correção g2 [nao verificado].
-
-## 21/12 12:18 · sessao 0482fa578097 · - · - · origem=Ronald (tmux)
-
-Os sete casos são **A**, com origem no novo `MotorBase._pausa_pre_assinalada`. As duas chamadas `.date()` acrescentaram uma função B1 e duas ocorrências ao censo. `app/ponto/motor_calculo_v2.py:2184-2185`, `app/core/medida_turno_do_par.py:197-228`.
-
-- A catraca proíbe aumentos. Deve-se corrigir o recorte geométrico usando a divisão por horas cheias do cálculo noturno existente, preservando a classificação diurna/noturna. `app/core/tests/test_medida_turno_do_par.py:33-42`, `app/ponto/motor_calculo_v2.py:173-195`.
-- Os mutantes de candidato amplo e chamada morta herdam o contador elevado. O mutante de baixa subtrai 1 de 48 e chega aos 47 registrados, explicando a ausência da exceção. `app/core/tests/test_medida_turno_do_par.py:625-632,768-774,907-913`.
-- Registrar o candidato A2 `_pausa_pre_assinalada` em `CLASSIFICAR` após corrigir o recorte e medir novamente. `app/core/tests/test_medida_turno_do_par.py:306-314,616-623`.
-- O selo de chamados reutiliza a catraca e recupera-se com a mesma correção. `app/chamados/tests/test_e3_c8c_sem_banco.py:153-164`.
-- Os dois sítios seriam P pela finalidade geométrica, caso mantidos. Eliminados pela reutilização da geometria existente, dispensam novas entradas no registro. `app/ponto/tests/test_contract_no_batida_date.py:142-144,296-297,431-437`.
-
-Arquivos necessários para esses sete casos:
-
-- `app/ponto/motor_calculo_v2.py:2184`
-- `app/core/tests/test_medida_turno_do_par.py:306`
-
-Recenso após a correção [nao verificado].
-
-_6204 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6206 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
