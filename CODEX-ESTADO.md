@@ -1,7 +1,223 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 21:08** · publicado em **20/12/2026 21:09** (UTC-3)
+> Ultima resposta processada: **20/12/2026 21:16** · publicado em **20/12/2026 21:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 21:16 · sessao 516e0379eda4 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar REDs, mutantes e suite intermediaria | onde: app/chamados/services/validacao.py:799
+
+## Entrega mi7a
+
+Aplicados os nove hunks A de x_2, com o conteúdo de x_1. O escritor exige motivo antes do carimbo e do plantio. `app/chamados/services/validacao.py:795-842`.
+
+**Verificação executada:** `python3 -m py_compile` retornou rc 0 nos oito arquivos alterados. `git diff --check` retornou rc 0. Os cinco mutantes abaixo passaram em `git apply --check --recount`.
+
+Execução dos REDs, resultado da suite e certificação dos mutantes [nao verificado]. [nao verificado]
+
+## 1. Hunks aplicados [nao verificado]
+
+| Arquivo | Coordenada BASE | Coordenada curada |
+|---|---|---|
+| `app/chamados/services/acoes_disputa.py` | `-10,6` | 13-16 |
+| `app/chamados/services/acoes_disputa.py` | `-121,6` | 130-156 |
+| `app/chamados/services/validacao.py` | `-54,7` | 57 |
+| `app/chamados/services/validacao.py` | `-704,7` | 705-707 |
+| `app/chamados/services/validacao.py` | `-721,6` | 724 |
+| `app/chamados/services/validacao.py` | `-795,6` | 799-806 |
+| `app/chamados/services/validacao.py` | `-802,6` | 814-837 |
+| `app/chamados/services/validacao.py` | `-847,6` | 883-885 |
+| `app/chamados/services/validacao.py` | `-868,11` | 907-912 |
+
+A exigência de motivo permanece centralizada em `validar_pergunta`. A casca antiga comunica a recusa pelo tratamento preexistente de `ok=False`. `app/chamados/services/acoes_disputa.py:66-67`.
+
+## 2. REDs deduzidos da BASE
+
+Os resultados abaixo são deduções estáticas. A execução permanece [nao verificado].
+
+| Teste em `app/chamados/tests/test_implausivel_exige_motivo.py` | RED esperado na BASE | Mutante |
+|---|---|---|
+| `test_RED_service_recusa_sem_motivo_e_com_espacos_e_trilha_o_aceite`, linha 111 | A confirmação vazia ultrapassa a guarda antiga, `validacao.py:795-806` (BASE). | M1 |
+| `test_RED_service_motivo_so_para_hora_implausivel_preserva_folga`, linha 129 | O controle final implausível recebe aceite, `validacao.py:795-806` (BASE). | M1 |
+| `test_RED_service_motivo_irregistravel_desfaz_ato`, linha 168 | A assinatura antiga rejeita o argumento novo. A remoção da guarda da trilha permite prosseguir após falha de registro, `validacao.py:705-707` (BASE), 833-837 (curada). | M4 |
+| `test_RED_trilha_irregistravel_recusa_antes_do_plantio_e_do_push`, linha 183 | A assinatura antiga rejeita o argumento novo. A trilha tardia provoca plantio antes da recusa, `validacao.py:705-707` (BASE), 825-874 (curada). | M2, M4 |
+| `test_RED_trilha_antecede_plantio_e_some_na_devolucao`, linha 225 | A assinatura antiga rejeita o argumento novo. Sua auditoria ocorre depois do materializador, `validacao.py:847-875` (BASE). | M2, M5 |
+| `test_RED_mistura_inline_antigo_e_escritor_A`, linha 253 | O POST com confirmação ultrapassa a guarda antiga, `views_cobrar.py:210-232`, `validacao.py:795-806` (BASE). | M1 |
+| `test_RED_mistura_resolver_antigo_e_escritor_A`, linha 285 | O Resolver transmite a confirmação antiga, permitindo o aceite, `app/ponto/services/veredito_celula.py:310-316`. | M1 |
+| `test_RED_mistura_declaracao_texto_antiga_e_escritor_A`, linha 334 | A declaração solicita confirmação automática, `declaracao_texto.py:747-749`. O teste exige recusa, resposta preservada e ausência de plantio. | M1 | [nao verificado]
+| `test_RED_mistura_regularizacao_antiga_preserva_efeitos_e_avisos`, linha 365 | O símbolo fornecedor está ausente na BASE. O teste também exige seus zero chamadores nas portas antigas, os avisos legados e a persistência sem duplicação no POST repetido. `acoes_disputa.py:121-170` (BASE). | M3 | [nao verificado]
+
+O CPF raspado da fixture foi substituído por um valor de teste já usado em `app/chamados/tests/test_auditar_disputas_padroes.py:134`.
+
+## 3. Regressões e ajuste intermediário
+
+- Regressões diretas atualizadas conforme x_1. `app/chamados/tests/test_service_validar_puro.py:86-94`, `test_bug31_irma_orfa.py:90-94`, `test_bug_par_projetado.py:350-355`, `test_e3_porta_A_reabrir_nao_planta_segunda.py:125-126,178-179`.
+- D3 prova a recusa do detalhe antigo tanto com motivo omitido quanto com motivo enviado no POST. O RED esperado na BASE é o aceite da confirmação. M1 remove a proteção. `app/chamados/tests/test_validacao_implausivel.py:93-106`.
+- O selo existente já verifica todos os estados literais contra `ESTADOS`. A inclusão do estado novo satisfaz seu contrato por leitura. `app/chamados/tests/test_porta_validacao_pergunta.py:140-165`.
+
+LEI-AKITA: origem=app/chamados/services/validacao.py:705-837, testemunha=validar_pergunta, RED=app/chamados/tests/test_implausivel_exige_motivo.py:111-425, quem-mais-le=app/chamados/services/acoes_disputa.py:25-31, app/ponto/services/veredito_celula.py:310-316, app/chamados/services/declaracao_texto.py:747-749, app/chamados/views_cobrar.py:226, app/chamados/management/commands/validar_classe_a.py:132, app/api/foto_recebida.py:96, juizes novos=0, padrao=escritor unico
+
+## 4. Mutantes
+
+Aplicáveis individualmente sobre a cópia curada pela raiz da worktree.
+
+**M1 — Retira a exigência de motivo vazio.** Alvo `app/chamados/services/validacao.py:801-803`.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -798,9 +798,6 @@
+                     'msg': frase_implausivel(imp), 'erros': [], 'implausivel': imp}
+         if imp and confirmar_implausivel:
+             motivo_implausivel = (motivo_implausivel or '').strip()
+-            if not motivo_implausivel:
+-                return {'ok': False, 'estado': 'implausivel_sem_motivo',
+-                        'msg': 'Informe o motivo para validar a hora implausivel.', 'erros': [], 'implausivel': imp}
+             if len(motivo_implausivel) > 300:
+                 return {'ok': False, 'estado': 'implausivel',
+                         'msg': 'O motivo deve ter ate 300 caracteres.', 'erros': [], 'implausivel': imp}
+```
+
+**M2 — Desloca o registro da trilha para depois do plantio.** Alvo `app/chamados/services/validacao.py:814-837,874`.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -811,30 +811,6 @@
+         _entregue = entrega_que_barra_a_validacao(perg)
+         if _entregue:
+             return _recusa_da_entrega(_entregue, perg, autor)
+-        if imp:
+-            # O motivo integra o aceite. Registre-o antes do carimbo e do plantio,
+-            # cujo post_save pode emitir uma notificacao imediatamente.
+-            from core.observ import evento_kw, ip_da_requisicao
+-            req = request or _req_para_trilha(autor)
+-            usuario = getattr(req, 'user', None)
+-            descricao = ('Pergunta %s validada por %s (erros=%s); hora implausivel confirmada: '
+-                         'respondida=%s, prevista=%s, diferenca=%d min, motivo=%s' % (
+-                             perg.motivo, getattr(autor, 'username', autor), len(erros_proprios),
+-                             imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
+-            trilha = evento_kw(
+-                acao='val_perg_disp', modelo='PerguntaDisputa', objeto_id=perg.pk, descricao=descricao,
+-                usuario=usuario if getattr(usuario, 'is_authenticated', False) else None,
+-                ip=ip_da_requisicao(req),
+-                valor_antes={'hora_prevista': imp['esperada'], 'hora_respondida': imp['resp'],
+-                             'delta_min': imp['delta_min']},
+-                valor_depois={'hora_respondida': imp['resp'], 'hora_prevista': imp['esperada'],
+-                              'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel},
+-            )
+-            if trilha is None:
+-                transaction.set_rollback(True)
+-                return {'ok': False, 'estado': 'implausivel_sem_motivo',
+-                        'msg': 'Nada foi validado: o motivo nao pode ser registrado. Escreva de novo e confirme.',
+-                        'erros': [], 'implausivel': imp}
+         if somente_pergunta:
+             escopo_do_plantio.enter_context(preservar_irmas_no_plantio(perg))
+         # O261 RECUSA-FALA: a devolução compara o desfecho com a foto anterior ao carimbo.
+@@ -872,6 +848,30 @@
+                     par = None
+                 elif par is None:
+                     _materializar_uma(perg.disputa, perg, autor, erros_proprios, reusos_proprios)
++            if imp:
++                # O motivo integra o aceite. Registre-o antes do carimbo e do plantio,
++                # cujo post_save pode emitir uma notificacao imediatamente.
++                from core.observ import evento_kw, ip_da_requisicao
++                req = request or _req_para_trilha(autor)
++                usuario = getattr(req, 'user', None)
++                descricao = ('Pergunta %s validada por %s (erros=%s); hora implausivel confirmada: '
++                             'respondida=%s, prevista=%s, diferenca=%d min, motivo=%s' % (
++                                 perg.motivo, getattr(autor, 'username', autor), len(erros_proprios),
++                                 imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
++                trilha = evento_kw(
++                    acao='val_perg_disp', modelo='PerguntaDisputa', objeto_id=perg.pk, descricao=descricao,
++                    usuario=usuario if getattr(usuario, 'is_authenticated', False) else None,
++                    ip=ip_da_requisicao(req),
++                    valor_antes={'hora_prevista': imp['esperada'], 'hora_respondida': imp['resp'],
++                                 'delta_min': imp['delta_min']},
++                    valor_depois={'hora_respondida': imp['resp'], 'hora_prevista': imp['esperada'],
++                                  'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel},
++                )
++                if trilha is None:
++                    transaction.set_rollback(True)
++                    return {'ok': False, 'estado': 'implausivel_sem_motivo',
++                            'msg': 'Nada foi validado: o motivo nao pode ser registrado. Escreva de novo e confirme.',
++                            'erros': [], 'implausivel': imp}
+             # K6 pode ter mudado desde a foto anterior. O ato inteiro volta antes de qualquer DEVOLUCAO.
+             entregue_depois_do_ato = entrega_que_barra_a_validacao(perg)
+             if entregue_depois_do_ato:
+```
+
+**M3 — Ativa antecipadamente o auxiliar de regularização na porta antiga do detalhe.** O caso sem materialização perde os avisos legados. `app/chamados/services/acoes_disputa.py:185-204`, `app/chamados/tests/test_implausivel_exige_motivo.py:391,425`.
+
+```diff
+diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
+--- a/app/chamados/services/acoes_disputa.py
++++ b/app/chamados/services/acoes_disputa.py
+@@ -185,20 +185,7 @@
+     _fechada = resultado['disputa_fechada']
+     registrar_log(request, 'regularizar_disputa_granular', 'DisputaSupervisao', d.pk,
+         'Mat=%s Pend=%s Fechada=%s Erros=%s' % (_n_mat, _pend, _fechada, len(_erros)))
+-    try:
+-        from chamados.push_utils import push_colaborador [nao verificado]
+-        from chamados.catalogo.query import label_motivo
+-        motivos_txt = ', '.join(label_motivo(m) for m in (d.motivos or []))
+-        push_colaborador(ch.colaborador, 'Sua situacao foi regularizada', [nao verificado]
+-            'Supervisao regularizou: %s' % motivos_txt, url='/meu-atendimento/')
+-    except Exception:
+-        pass
+-    try:
+-        from chamados.fcm_utils import push_fcm_colaborador [nao verificado]
+-        push_fcm_colaborador(ch.colaborador, 'Situacao regularizada', [nao verificado]
+-            'Supervisao resolveu sua disputa #%s.' % d.pk, tipo='chamado')
+-    except Exception:
+-        pass
++    avisar_regularizacao(ch, d, resultado)
+     if _n_mat == 0 and _pend == 0:
+         return resp('aviso', 'Nenhuma pergunta validada para materializar.')
+     if _fechada:
+```
+
+**M4 — Permite prosseguir quando a trilha falha.** Alvo `app/chamados/services/validacao.py:833-837`.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -830,11 +830,6 @@
+                 valor_depois={'hora_respondida': imp['resp'], 'hora_prevista': imp['esperada'],
+                               'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel},
+             )
+-            if trilha is None:
+-                transaction.set_rollback(True)
+-                return {'ok': False, 'estado': 'implausivel_sem_motivo',
+-                        'msg': 'Nada foi validado: o motivo nao pode ser registrado. Escreva de novo e confirme.',
+-                        'erros': [], 'implausivel': imp}
+         if somente_pergunta:
+             escopo_do_plantio.enter_context(preservar_irmas_no_plantio(perg))
+         # O261 RECUSA-FALA: a devolução compara o desfecho com a foto anterior ao carimbo.
+```
+
+**M5 — Conserva indevidamente a trilha do aceite devolvido.** Alvo `app/chamados/services/validacao.py:883-885`.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -880,9 +880,6 @@
+                 devolvida = devolver_validacao_recusada(perg, autor, antes=antes_do_ato, request=request,
+                                                         origem='validacao recusada pela porta',
+                                                         reabrir=not sem_reabrir)
+-                if imp and devolvida is not False:
+-                    # A devolucao (inclusive a recusa repetida) retira o aceite desta tentativa.
+-                    trilha.delete()
+         if (somente_pergunta and not entregue_depois_do_ato
+                 and not perguntas_prontas_da_disputa(perg.disputa).exists()):
+             _fechar_disputa_se_quitada(perg.disputa, autor,
+```
+
+**Estado da entrega:** construção e compilação concluídas. Certificação RED-CERTO e autorização de pouso [nao verificado]. [nao verificado]
 
 ## 20/12 21:08 · sessao c02c1e170b0a · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -2799,20 +3015,4 @@ O corte vigente exige teto numérico escrito no contrato, inclusive na revisão 
 
 Padrão adequado às guardas nas portas de origem: `Policy Enforcement Point`. `app/docs/GLOSSARIO.md:33`.
 
-## 20/12 20:57 · sessao 50366e0d4e6e · - · - · origem=Ronald (tmux)
-
-A seção 3 exige antecipar a parte da ORDEM-CADASTRO-CELULA que adquire Empresa e relê os objetos na origem dos atos compostos, antes das travas de vínculo ou célula. A obra posterior inclui expressamente essa intervenção e mantém o selo D1 sem trava adicional de Colaborador até o pouso da obra atual. `app/docs/BACKLOG.md:2217`
-
-A aquisição de Empresa somente no calendário ou no suplemento deixaria outros caminhos com aquisição tardia:
-
-- `trocar_calendario_de_folga` grava o vínculo antes de sincronizar sua foto. `app/colaboradores/services/vinculo.py:490-493`
-- `fechar_vigencia` atualiza os vínculos antes da regeneração. `app/colaboradores/services/vinculo.py:668-692`
-- `reabrir_vigencia_impossivel` atualiza antes de regenerar. `app/colaboradores/services/vinculo.py:757-780`
-- `reverter_para_snapshot` trava vínculos e células antes da regeneração, em caminho acessível pela recusa do aceite. `app/colaboradores/services/vinculo.py:1053-1071`, `app/chamados/services/acoes_chamado.py:142-152`
-- A propagação de template atravessa vários vínculos, exigindo resolver as Empresas do conjunto antes da primeira aquisição subordinada. `app/escala/services/cadastro_tipo.py:341-372`
-
-O corte precisa autorizar precisamente esse recorte de Empresa/releitura nas origens, preservando D1. A ordem integral que inclui todos os Colaboradores continua definida pela obra posterior. `app/docs/BACKLOG.md:2217,2552`
-
-A cópia diverge da m9 fornecida. Ainda há consulta de K9 antes do atomic de regeneração, composição K9 com K6 e selo de custo que exige um callback, sob teto de quatro consultas. `app/ponto/portas/celula.py:248-267`, `app/folha/export.py:730-738`, `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:320-337`. Os resultados executados na m9 estão [nao verificado].
-
-_5951 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5952 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
