@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 19:32** · publicado em **21/12/2026 19:32** (UTC-3)
+> Ultima resposta processada: **21/12/2026 19:34** · publicado em **21/12/2026 19:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 19:34 · sessao 4e78ba234f5e · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: verde | proximo: construtor_tr6b dentro da tr6 | onde: app/docs/PROMPTS.md:4194
+
+**O aval confere e o brief x_a cabe integralmente no seu escopo literal.** Nenhuma divergência de lei ou de corte vigente. (`app/docs/PROMPTS.md:4194`, `app/docs/RELATO.md:11199-11200`).
+
+### 1. Conferência do aval
+
+- **Autorização:** o INTERVALO-FECHA-2112-1652 autorizava a tr5. O corte 1920 autoriza expressamente mais uma volta, restrita ao teto da pontualidade, com o mesmo `!` do motor. Confere com a zona inviolável e a L-117. (`app/docs/PROMPTS.md:4190,4194`, `CLAUDE.md:119,189-198`, `app/docs/LEIS.md:140`).
+- **L-093:** confere. A soma diária de atraso e saída antecipada está limitada ao déficit efetivo, preservando previsto zero, `None` e rateio proporcional. (`app/docs/LEIS.md:113`).
+- **L-TETO-USA-O-TRABALHADO-REAL:** confere. O teto soma `minutos_trabalhados` e `minutos_fora_janela`, conforme a lei de 01/10. (`app/docs/PROMPTS.md:14`, `app/ponto/motor_calculo_v2.py:1334-1336`).
+- **Autoridade do previsto:** `_jornada_do_dia` consulta `_previsto_do_dia`, cuja fonte é `minutos_previstos_do_dia`. A precisão necessária é consumir o previsto líquido **antes da recomposição do suprimido** no limite de HE. O juiz do previsto desconta pausas com horário e expressamente ignora `intervalo_duracao_min`. (`app/ponto/motor_calculo_v2.py:1375-1449,2018-2056`, `app/escala/utils.py:2395-2399,2470-2483`, x_7, hunk `@@ -2047`).
+- **ENTRADA-IGUAL-SAIDA-V2-1712-1915:** confere. O alcance da entrada antecipada permanece restrito ao turno que cruza a meia-noite, no 12x36 e Comercial, com pontualidade regida pelo trabalhado real. (`app/docs/CORTES.md:766`).
+- **Proibições:** preservar as rubricas aprovadas, inclusive o noturno pela L-036, e respeitar a competência exportada é compatível com os cortes vigentes. (`app/docs/LEIS.md:86`, `app/docs/RELATO.md:11192`, `app/docs/PROMPTS.md:3700`, `CLAUDE.md:189-192`).
+
+### 2. Números e casos pela regra
+
+| Competência | Colabs | Dias | Excesso indevido |
+|---|---:|---:|---:|
+| 11 | 4 | 11 | 180,7393 min |
+| 12 | 3 | 10 | 143,1359 min |
+
+Os arredondamentos de **181 e 143 minutos** conferem. Sonda encerrada às 19:10:25, com 141 dias, zero erros e rc=0. (`x_8_sonda_rc.txt:2`, `app/docs/RELATO.md:11194`).
+
+| Caso do aval | Previsto líquido | Trabalhado real | Teto |
+|---|---:|---:|---:|
+| Duração, 07:30–19:30 | 660 | 660 | 0 |
+| Duração, 07:30–19:00 | 660 | 630 | 30 |
+| Fixa, 07:30–19:00 | 660 | 630 | 30 |
+
+Os três casos conferem aritmeticamente pela L-093 e pela L-032. (`app/docs/LEIS.md:82,113`, `app/docs/PROMPTS.md:14`).
+
+Dia aberto e abono parcial têm suas guardas definidas no teto existente. Igualdade dos resultados com a main [nao verificado]. (`app/ponto/motor_calculo_v2.py:1257-1307`).
+
+### 3. Escopo do brief tr6b
+
+**Cabe no aval, sem novo `!`.**
+
+- O calculador empresta o próprio teto do motor. Transportar a duração carimbada atende à LEI-AKITA 2. (`app/ponto/calculador/regras.py:115,160,278-281`, `CLAUDE.md:14-16`).
+- A duração em um único portador diário segue o desenho existente do trabalhado real. (`app/ponto/calculador/periodo.py:428-470,811-816`).
+- Os RED nos dois caminhos, a prova do turno partido e os mutantes da fronteira atendem à LEI-AKITA 5 e 6. (`app/ponto/tests/test_fronteira_pontualidade_completa.py:68-97`, `CLAUDE.md:22-25`).
+- O complemento tr6b está registrado dentro da mesma volta, com motor intocado. (`app/docs/RELATO.md:11199-11200`).
+
+### 4. Correções de referência e limites da evidência
+
+- O PAREI citado como `RELATO:1` está em `app/docs/RELATO.md:4`, também na linha 4 do recorte x_4.
+- A sonda concluída está em `app/docs/RELATO.md:11194`.
+- No censo do brief, a chamada de `do_dia` está em `app/ponto/calculador/regras.py:959` e a de `pontualidade_no_dia` em `app/ponto/calculador/periodo.py:468`.
+- As referências específicas ao escritor do carimbo, ao parâmetro de alimentação e à fixture `_matriz` na candidata tr6 ficam [nao verificado]. O helper compartilhado consta no x_7 e no registro `app/docs/RELATO.md:11199`.
+
+### 5. Encaminhamento
+
+Seguir tr6b, mantendo como condições de pronto a sonda zerada nas duas competências, o DIFF das demais rubricas e a lista ao DP. Em caso de reprovação, opção (b) diretamente, conforme o corte 1920. (`x_1_aval.txt:6-7`, `app/docs/PROMPTS.md:4194`, `x_5_proximo.txt:2`).
+
+Cumprimento futuro dessas condições e hash Git da cópia [nao verificado].
+
+Conferência realizada em leitura somente.
 
 ## 21/12 19:32 · sessao 87ada9bb9ba1 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -2521,52 +2579,4 @@ Contas estáticas pelas regras L-031/L-032 e pelos cortes, com as guardas satisf
 
 Execução independente e incidência produtiva [nao verificado].
 
-## 21/12 16:55 · sessao 6c922807128f · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: diverge 1 | proximo: corrigir referencia de linha e seguir matriz e rev3 | onde: app/ponto/motor_calculo_v2.py:3698
-
-**a. DIVERGE — somente a referência de linha.** Na cópia, a linha 3814 pertence ao `MotorPlantao`. O limite mensal do Comercial desconta somente a primeira pausa em `app/ponto/motor_calculo_v2.py:3688-3701`.
-
-O diagnóstico da tr4 confere com o registro. No caso de duas pausas de 85 minutos, a main dava HE 60 e a tr4 dá HE zero. B1–B4 verdes e 21.210 testes verdes também estão registrados. (`app/docs/BACKLOG.md:2938`, `app/docs/RELATO.md:11155-11158`). A execução independente da tr4 está [nao verificado].
-
-**b. CONFERE.** Os dois métodos existem.
-
-- `_jornada_do_dia` consulta o previsto da autoridade. (`app/ponto/motor_calculo_v2.py:1434-1450`)
-- `_limite_com_suprimido` acrescenta somente o suprimido indenizado até o limite anteriormente descontado. (`app/ponto/motor_calculo_v2.py:2018-2056`)
-- O 12x36 já combina os dois, preservando a guarda de previsto zero para evitar HE indevida. (`app/ponto/motor_calculo_v2.py:3146-3152`)
-- A autoridade do previsto desconta ambas as pausas. (`app/escala/utils.py:2456-2478`)
-
-**c. CONFERE.** A O127 registra fechamento sem obra em 13/12 às 06:36, com medida na sombra de **1 colaborador**, sendo `te548` o único dos 341 modelos com segundo intervalo. (`app/docs/BACKLOG.md:1405`). A incidência atual da regressão nas competências 11 e 12 está [nao verificado].
-
-**d. CONFERE.**
-
-- O177 está fechada desde 11/12 às 17:07. (`app/docs/BACKLOG.md:1635`)
-- FERIADO-SEM-LIMITE-DO-SUPRIMIDO consta como no ar desde 29/11. A dobra tem ramo próprio, anterior ao limite diário comercial. (`app/docs/BACKLOG.md:2159`, `app/ponto/motor_calculo_v2.py:3645-3667`)
-- DOIS-BANG-V3-1012-1520 substitui integralmente o V2-1012-1503 e proíbe HE ou indenização nascer da diferença entre previsto e trabalhado. (`app/docs/PROMPTS.md:3667-3668`)
-
-**e. CONFERE.**
-
-- O selo mora em `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:63-94`. Mede por empresa e competência, com veredito verde ou vermelho em `:374-388`.
-- A linha `PODE-EMITIR` por empresa é exigida pelo FOCO e consta do roteiro registrado em `app/docs/PROMPTS.md:4180` e `app/docs/RELATO.md:1480`.
-- O juiz da liberação é `estado_da_porta`, cujo estado `PRONTA` exige tentativa concluída e carimbo válido com zero divergência. (`app/folha/porta_export.py:1367-1407`)
-
-**f. CONFERE pelo registro.** Os dois bloqueios são de cobertura integrada e encerramento imediato na falha de carga. (`app/docs/RELATO.md:11165`, `app/docs/PROMPTS.md:4188`)
-
-A trava de produção existe nos dois instrumentos da cópia, conferindo tanto as configurações quanto a conexão viva:
-
-- `bin/snapshot_o263_comp10.py:34-35`
-- `bin/restore_o263_comp10.py:17-18`
-
-A preservação dessas guardas na candidata rev2 está [nao verificado]. O ensaio integrado exigido no item (5) responde aos dois bloqueios registrados.
-
-**g. CONFERE — nenhuma contradição de lei identificada.**
-
-- **FOCO.** A reversão integra o caminho necessário ao TXT, expressamente autorizada no corte das 14:13. (`app/docs/PROMPTS.md:4180,4188`, `app/docs/RELATO.md:1480-1482`)
-- **Apetite.** O novo corte literal concede uma volta adicional, suprindo a condição registrada às 16:28 e 16:47. (`app/docs/CORTES.md:927`, `app/docs/RELATO.md:11158,11165`)
-- **L-117.** A cura aplica L-031/L-032 mediante corte literal, dentro da moratória. (`app/docs/LEIS.md:79-82`, `:140`)
-- **Zona inviolável.** O aval explícito restringe o motor à fatia autorizada. A matriz anterior ao código cumpre a LEI-AKITA 13. (`CLAUDE.md:119`, `:189-192`, `:39-45`, `app/docs/PROMPTS.md:4183`)
-- **P8r.** O despacho das 16:44 está registrado. (`app/docs/RELATO.md:11163`)
-
-**Segue sem PAREI.** Corrigir a referência ao sítio do Comercial, conservar a guarda de previsto zero do 12x36 e executar a volta autorizada de cada fatia. (`app/ponto/motor_calculo_v2.py:3698-3701`, `:3146-3152`, `app/docs/CORTES.md:927`).
-
-_6245 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6246 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
