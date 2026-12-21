@@ -1,7 +1,74 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 20:36** · publicado em **21/12/2026 20:36** (UTC-3)
+> Ultima resposta processada: **21/12/2026 20:40** · publicado em **21/12/2026 20:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 20:40 · sessao f0445024c99c · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code confere RED-CERTO, opus final e medida no tempo 2 | onde: bin/tests/test_hook_stop_borda.sh:664
+
+Entrega: [diff](</tmp/tmp.bhYbtRwSNY/borda1.diff>) · [r.md](</tmp/tmp.bhYbtRwSNY/r.md>) · [arnês RED](</tmp/tmp.bhYbtRwSNY/arnes_borda.py>) · [log](</tmp/tmp.bhYbtRwSNY/arnes_borda.log>)
+
+## Censo
+
+| Universo | Antes | Depois |
+|---|---:|---:|
+| Casos | 18 | 18 |
+| Controles | 18 | 18 |
+| Mutantes | 46 | 46 |
+| **Execuções** | **82** | **82** |
+
+O diff das listas de nomes ficou vazio. Os corpos dos 18 casos e as 46 mutações foram conferidos integralmente. (`confere_listas.log:1-3`)
+
+## Esperas nominais
+
+| Parcela | Antes | Depois |
+|---|---:|---:|
+| Trava ocupada | 20 s | 5 s |
+| Borda sem prazo | 20 s | 20 s |
+| FIFO | 60 s | 30 s |
+| Trava presa na queda | 60 s | 60 s |
+| Coleta | 4 s | 1 s |
+| **Total** | **164 s** | **60 s** |
+
+A parcela simultânea corresponde a `max(5, 20, 30, 60, 1) = 60 s`. São 12 execuções simultâneas e 70 em fila. (`bin/tests/test_hook_stop_borda.sh:664-666,922-934`)
+
+O isolamento caminho por caminho está documentado em `r.md:30-46`.
+
+## RED-CERTO
+
+O arnês confirmou:
+
+- Filho morto, resultado ausente ou ilegível contabilizados como falha.
+- Caso, controle e mutante com pastas próprias e saídas inteiras.
+- Motivo inesperado do mutante e âncora ausente contabilizados como falha.
+- TERM, INT e teto simulado com limpeza dos processos e pastas.
+- `SO_CASOS` com rc 3.
+
+(`arnes_borda.log:1-20`)
+
+**M1** — filho sem resultado contado como verde (`bin/tests/test_hook_stop_borda.sh:893`).
+
+```diff
++    except FileNotFoundError:
++        return 0
+     except (OSError, ValueError) as erro:
+```
+
+O arnês acusou falso verde e falhou. (`arnes_borda.log:21`) [nao verificado]
+
+**M2** — execuções com pasta compartilhada (`bin/tests/test_hook_stop_borda.sh:646`).
+
+```diff
+-  local pasta="$1" _tmp="$1" R="$2"
++  local pasta="$1" _tmp="${1%/*}" R="$2"
+```
+
+O arnês acusou pasta compartilhada e falhou. (`arnes_borda.log:22`)
+
+**Bateria real, duração e confirmação dinâmica dos 46 motivos de falha:** [nao verificado]. A certificação fica com o Code e o opus verificador, e a medida com o tempo 2.
+
+LEI-AKITA: origem=bin/tests/test_hook_stop_borda.sh, testemunha=veredito do proprio selo (18 casos, 46 mutantes), RED=M1 e M2, quem-mais-le=bin/suite_impacto_host.sh, juizes novos=0, padrao=n/a (instrumento)
 
 ## 21/12 20:36 · sessao efc122889533 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -1242,144 +1309,4 @@ def main():
 main()
 ```
 
-## 21/12 19:02 · sessao c980b18fbdba · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 0 | proximo: PAREI ! pelo teto de pontualidade da pausa por duracao | onde: app/ponto/motor_calculo_v2.py:1328-1354
-
-**A cura da intrajornada está correta no seu fundamento. O bloqueio está na aplicação da L-093 à pausa pré-assinalada por duração.** O motor desconta a pausa do trabalhado, corrige o limite de HE, mas utiliza o previsto bruto no teto da pontualidade. (`app/ponto/motor_calculo_v2.py:2050-2055,1328-1354`)
-
-## 1. Impacto por competência
-
-Cada célula contém **colaboradores / dias / delta mensal em minutos**. Os dias são contados pelo campo `mes` da competência. NV = [nao verificado].
-
-| Rubrica | Comp. 11 | Comp. 12 |
-|---|---:|---:|
-| Intrajornada indenizada | 129 / NV / −26.344,8 | 127 / NV / −25.071,0 |
-| Trabalhadas | 136 / NV / −28.805,4 | 145 / NV / −27.361,2 |
-| Noturnas | 33 / 141 / −8.887,8 | 35 / 151 / −9.227,4 |
-| Atraso | 26 / 52 / +1.474,8 | 28 / 49 / +1.175,4 |
-| Saída antecipada | 20 / 36 / +928,8 | 19 / 26 / +807,0 |
-| HE / HE100 / HE100 feriado¹ | 2 / 2 / −130,2 | 0 / 0 / 0 |
-| HE100 noturna | 1 / 1 / −60,0 | 0 / 0 / 0 |
-| Banco de horas | 53 / NV / −8.963,4 | 65 / NV / −9.273,0 |
-
-Fonte: agregação das linhas fornecidas em `x_1_mes.txt:3-825` e `x_2_dias_outras.txt:2-463`, com os totais conciliados contra o resumo dos anexos, linha 1.
-
-¹ As três rubricas representam os mesmos dois eventos de HE. Somá-las triplicaria o impacto.
-
-Os 968 dias do resumo não podem ser repartidos integralmente por competência, pois faltam as linhas diárias de trabalhadas e intrajornada. (`x_1_mes.txt:1`) Distribuição [nao verificado].
-
-## 2. Intrajornada e trabalhadas
-
-**Regra:** CLT art. 71 e 74 §2º, CCT PR000251/2026 cláusulas 35 e 36, O49, L-031 e L-032. A pré-assinalação autorizada pelo cadastro desconta o intervalo e zera sua indenização. A pausa efetivamente batida a menor segue a regra do suprimido. (`app/docs/LEIS.md:79-82,684-685`; `app/docs/BACKLOG.md:1513,2937`)
-
-A decomposição de todos os deltas mensais dessas duas rubricas é:
-
-| Classe observada | Comp. 11 — colabs / intra / trabalhadas | Comp. 12 — colabs / intra / trabalhadas |
-|---|---:|---:|
-| Reduções iguais | 106 / −22.754,4 / −22.754,4 | 107 / −20.551,2 / −20.551,2 |
-| Trabalhadas reduzem menos | 6 / −940,2 / −724,8 | 4 / −550,2 / −375,0 |
-| Trabalhadas reduzem mais | 17 / −2.650,2 / −3.922,2 | 15 / −3.849,6 / −4.491,6 |
-| Apenas trabalhadas | 7 / 0 / −1.404,0 | 19 / 0 / −1.943,4 |
-| Apenas intrajornada | 0 / 0 / 0 | 1 / −120,0 / 0 |
-
-Agregação de `x_1_mes.txt:3-825`. Dias por classe [nao verificado].
-
-As causas previstas pelo contrato explicam essas diferentes relações:
-
-- **Reduções iguais:** pausa integral anteriormente contabilizada como trabalho e indenização. Caso F01. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:321-326`)
-- **Reduções menores ou intra isolada:** pausa fixa parcialmente alcançada ou com recorte vazio. (`app/ponto/motor_calculo_v2.py:2156-2162`; `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:391-427`)
-- **Reduções maiores ou trabalhadas isoladas:** o desconto cadastrado e a indenização antiga obedecem a critérios diferentes, inclusive piso e duração do turno. (`app/ponto/motor_calculo_v2.py:2092-2099,3181-3206`; `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:473-481,509-517`)
-
-**Verdicto:** efeitos compatíveis com a cura. O enquadramento individual exige cadastro, carimbo e batidas de cada dia [nao verificado]. Dono de eventual cadastro incorreto ou batida incompleta segue a L-099. (`app/docs/LEIS.md:124`)
-
-## 3. Noturnas — efeito da própria cura
-
-O escritor existente desconta a interseção do intervalo com o período noturno e depois aplica o fator da hora noturna. A L-036 e a cláusula 38(d) da CCT determinam hora de 60 minutos no 12x36 abrangido pela convenção. (`app/ponto/motor_calculo_v2.py:1113-1135`; `app/docs/LEIS.md:85-86,667,687`)
-
-| Tipo de redução diária | Comp. 11 — colabs / dias / min | Comp. 12 — colabs / dias / min |
-|---|---:|---:|
-| 60 minutos | 18 / 91 / −5.460,00 | 20 / 89 / −5.340,00 |
-| 68,5714 minutos, fator 60/52,5 | 15 / 50 / −3.428,57 | 14 / 53 / −3.634,29 |
-| 34,2857 minutos | 0 / 0 / 0 | 1 / 7 / −240,00 |
-| Outros recortes parciais | 0 / 0 / 0 | 2 / 2 / −13,53 |
-| **Total diário** | **33 / 141 / −8.888,57** | **35 / 151 / −9.227,81** |
-
-Fonte: `x_2_dias_outras.txt:2-463`. Nas duas últimas linhas de classes há sobreposição de colaboradores.
-
-O N01 exige expressamente a redução de 420 para 360 minutos noturnos de relógio no 12x36. Para pausa por duração, o contrato determina o desconto primeiro do diurno. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:289-306,335-341`; `app/ponto/motor_calculo_v2.py:2175-2194`)
-
-**Verdicto:** efeito autorizado da INTERVALO. O desconto decorre da nova pausa entregue ao escritor existente. (`app/ponto/motor_calculo_v2.py:3171-3175,3214,3638-3642,3671`) A comparação literal independente com o patch proibido da NOTURNO permanece [nao verificado]. O verificador fornecido registra interseção zero em `x_3_verif_tr5b.md`, seção 5.
-
-## 4. Pontualidade — bloqueio
-
-A classificação depende da modalidade da pausa:
-
-- **Fixa:** o previsto já desconta as pausas cadastradas. A redução do trabalhado pode revelar um déficit real que a main ocultava. (`app/escala/utils.py:2456-2484`)
-- **Por duração:** o previsto permanece bruto. O motor corrige essa base para HE, enquanto a pontualidade continua consultando o previsto bruto. (`app/escala/utils.py:2395-2399`; `app/ponto/motor_calculo_v2.py:2048-2055,1328-1346`)
-
-O mecanismo do aumento está em `_aplicar_teto_pontualidade`. O atraso e a antecipada são inicialmente julgados contra os marcos. Depois, sua soma é limitada pelo previsto menos o trabalhado e repartida proporcionalmente. (`app/ponto/motor_calculo_v2.py:2580-2594,1331-1354`)
-
-### Três casos concretos da comp. 11
-
-| Colaborador / dia | Δ atraso | Δ antecipada | Δ soma |
-|---|---:|---:|---:|
-| col331 — 04/11 | +50,65 | +9,36 | +60,01 |
-| col373 — 22/10 | +60,00 | 0 | +60,00 |
-| col1022 — 13/11 | +50,92 | +19,08 | +70,00 |
-
-Fontes: `x_2_dias_outras.txt:76-77,111,438-439`.
-
-O col331 evidencia o rateio proporcional. O col373 acumula quatro dias com +60 minutos de atraso, coincidindo com os −240 minutos trabalhados do mês. (`x_2_dias_outras.txt:111-114`; `x_1_mes.txt:229-230`)
-
-A modalidade da pausa e o déficit efetivamente devido nesses três dias permanecem [nao verificado].
-
-### Contraprova pela regra
-
-Considere um dia que satisfaça as guardas da pré-assinalação, com escala 07h–19h, pausa por duração de 60 minutos, janela de HE desligada e batidas 07h30–19h30.
-
-| Grandeza | Minutos |
-|---|---:|
-| Previsto líquido pela regra | 660 |
-| Trabalhado líquido | 660 |
-| Déficit efetivo, L-093 | 0 |
-| Previsto consultado pelo teto atual | 720 |
-| Teto calculado pelo motor | 60 |
-| Atraso bruto que o teto permite cobrar | 30 |
-
-A cobrança de 30 minutos viola a L-093, que limita o desconto ao déficit efetivo. A conta é demonstrável estaticamente pelas linhas `app/ponto/motor_calculo_v2.py:1328-1354,2050-2055,2369-2373`. Execução dessa contraprova [nao verificado].
-
-**Dono: MOTOR — estrutural, L-099.**
-
-O universo medido de aumento da pontualidade é:
-
-| Competência | Colabs distintos | Dias distintos | Δ mensal | Δ diário |
-|---|---:|---:|---:|---:|
-| 11 | 36 | 76 | +2.403,60 | +2.404,97 |
-| 12 | 38 | 65 | +1.982,40 | +1.983,97 |
-
-Fonte: `x_1_mes.txt:3-825`; `x_2_dias_outras.txt:2-463`.
-
-**O subconjunto efetivamente cobrado a maior dentro desse universo é [nao verificado].** O anexo não identifica quais dias receberam `pausa_pre_assinalada_duracao`.
-
-## 5. Extras e banco
-
-- **HE de feriado:** col502, 20/11, −60 min e col829, 20/11, −70 min. Coerente com a redução da base trabalhada e a regra de dobra que exclui o suprimido indenizado. (`x_2_dias_outras.txt:152-157,264-274`; `app/ponto/motor_calculo_v2.py:2004-2026,3762-3784`)
-- **HE100 noturna:** col922, 02/11, −60 min, acompanhado de −68,5714 minutos noturnos legais. Coerente com o desconto de uma hora física. (`x_2_dias_outras.txt:350-351`; `app/ponto/motor_calculo_v2.py:1149-1157`)
-- **Banco:** o Comercial calcula base trabalhada semanal menos extras pagos e jornada proporcional. A redução do trabalhado explica a queda do saldo, independentemente do aumento da pontualidade. Na dobra, todo o dia é excluído do crédito de banco. (`app/ponto/motor_calculo_v2.py:3736-3741,3768-3769,3857-3875`)
-
-A CCT cláusula 37 disciplina a compensação semanal. A adequação dos acordos individuais dos colaboradores afetados é [nao verificado]. (`app/docs/LEIS.md:686`)
-
-**Verdicto:** efeitos derivados coerentes com os caminhos existentes. A conferência exata por dia e regime depende dos insumos ausentes [nao verificado].
-
-## 6. PAREI !
-
-A L-110 exige certificação pela regra. O verde da matriz anterior não resolve o defeito da pontualidade, pois as testemunhas centrais verificam trabalhadas, intra, HE e limite, sem asserção das duas rubricas de pontualidade. (`app/docs/LEIS.md:138`; `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:129-199`)
-
-**Reprovo a cura integral por um bloqueio estrutural.** Para cumprir o item 4 do aval, o número disponível da comp. 11 é **36 colaboradores, 76 dias e +2.404,97 minutos diários de pontualidade**, universo a investigar. A medida exata da cobrança indevida é [nao verificado]. (`x_5_aval_1652.txt:5`; `x_2_dias_outras.txt:2-463`)
-
-Próximo passo autorizado pelo aval: decisão do Ronald sobre o PAREI, com a identificação dos dias carimbados por duração e comparação dos respectivos tetos bruto e líquido. A L-094 e a L-092 permanecem aplicáveis ao rito financeiro. (`x_5_aval_1652.txt:5,8`; `app/docs/LEIS.md:114,127`)
-
-**Limites da conferência:** aval e dados de sombra consultados pelos anexos fornecidos. CCT original, banco, logs e reexecução [nao verificado]. Uma janela de leitura excedeu a dieta, em `app/ponto/motor_calculo_v2.py:1213-1367`. Nenhum arquivo foi alterado.
-
-_6260 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6261 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
