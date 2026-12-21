@@ -6,10 +6,17 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 10:54:06.** Transcript: `04160704-77ea-4637-a3c5-1c42405c7576.jsonl` (0.9 MB). Acoes na janela: **23**.
+**Medido em 21/12/2026 10:58:07.** Transcript: `04160704-77ea-4637-a3c5-1c42405c7576.jsonl` (1.1 MB). Acoes na janela: **30**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 10:56:21 | Bash |  | `O=INTERVALO-PRE-ASSINALADO-CONTRATO; T=$(date +%H:%M); f=logs/$O/PROXIMO.md; { echo "- 21/12 $T: sonda_b1b colhida (sonda compacta 110 KB, comps 11 e 12, casamento por nome); gabarito real (150 linhas 243: g3 3, jsp 39, ja 108) embutido pela sessao por substituicao mecanica; sombra_b1c roda na sombra + leitura Codex -- travada por: logs/$O/sombra_b1c/r.rc"; cat $f; } > $f.n && mv $f.n $f python3 - ...` |
+| 10:56:02 | Bash |  | `O=INTERVALO-PRE-ASSINALADO-CONTRATO; B=logs/$O/sonda_b1b; D=logs/$O/sombra_b1c; mkdir -p $D && python3 - $B $D <<'EOF' import sys,csv,re B,D=sys.argv[1:] src=open(f'{B}/sonda.py').read() rows=[r for r in csv.DictReader(open(f'{B}/x_2_gabarito_comp11.csv'),delimiter=';') if r['cod_rubrica'].strip()=='243'] por={} for r in rows: por.setdefault(r['empresa'],[]).append(f"{r['nome'].strip()};{r['refere ...` |
+| 10:55:48 | Bash |  | `D=logs/INTERVALO-PRE-ASSINALADO-CONTRATO/sonda_b1b; sed -n 200,240p $D/sonda.py; grep -n 'def normalizar' -A8 $D/sonda.py; awk -F';' '$4==243' $D/x_2_gabarito_comp11.csv \| cut -d';' -f1 \| sort \| uniq -c` |
+| 10:55:44 | Bash |  | `D=logs/INTERVALO-PRE-ASSINALADO-CONTRATO/sonda_b1b; sed -n 30,100p $D/sonda.py \| cut -c1-120 \| sed -E 's/;[A-Z][A-Z ]+;/;<NOME>;/'; sed -n 172,200p $D/sonda.py` |
+| 10:55:42 | Bash |  | `f=logs/LOTE-CONHECE-A-IRMA/PROXIMO.md; { echo "- 21/12 $(date +%H:%M): volta_l2b VERDE (21170, colhida 10:39); recorte_l2 (pid 503710) segue nos mutantes depois do RED; verif_l2 abre pela cadeia do volta_l2b quando o recorte fechar -- travada por: logs/LOTE-CONHECE-A-IRMA/verif_l2/r.rc"; cat $f; } > $f.n && mv $f.n $f D=logs/INTERVALO-PRE-ASSINALADO-CONTRATO/sonda_b1b; sed -n 4,10p $D/r.md \| cut  ...` |
+| 10:55:38 | Bash |  | `for x in recorte_l2 volta_l2b verif_l2; do echo "$x: $(cat logs/LOTE-CONHECE-A-IRMA/$x/r.rc 2>/dev/null \|\| echo sem-rc)"; done; ls -la --time-style=+%H:%M logs/LOTE-CONHECE-A-IRMA/recorte_l2 \| tail -8; pgrep -af 'LOTE-CONHECE-A-IRMA' \| grep -v pgrep \| cut -c1-150 \| head` |
+| 10:55:34 | Bash |  | `D=logs/INTERVALO-PRE-ASSINALADO-CONTRATO/sonda_b1b; head -3 $D/r.md \| cut -c1-500; wc -c $D/r.md; grep -n '```' $D/r.md \| head; echo ---; head -3 logs/LOTE-CONHECE-A-IRMA/PROXIMO.md \| cut -c1-300; ls -la logs/LOTE-CONHECE-A-IRMA/verif_l2 logs/LOTE-CONHECE-A-IRMA/recorte_l2 \| grep -E 'r.rc\|codex.out'` |
 | 10:50:52 | Bash |  | `f=logs/SELOS-LENTOS-CENSO-300/PROXIMO.md; { echo "- 21/12 $(date +%H:%M): segue no comboio cb1; inteira_cb1 (lancador pid 700979 vivo, job pista 1221101256_1cb98440 desde 10:12) -> host_cb1 -> pouso_cb1 -- travada por: logs/ESMERIL-DA-FABRICA/pouso_cb1/r.rc"; cat $f; } > $f.n && mv $f.n $f; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { time ...` |
 | 10:50:47 | Bash |  | `cat logs/ESMERIL-DA-FABRICA/inteira_cb1/lanca.sh \| head -20 \| cut -c1-300; pgrep -af 'inteira_cb1' \| head -3` |
 | 10:50:45 | Bash |  | `ls -la logs/ESMERIL-DA-FABRICA/inteira_cb1 logs/ESMERIL-DA-FABRICA/pouso_cb1 \| head -30; tail -3 logs/ESMERIL-DA-FABRICA/inteira_cb1/*.log 2>/dev/null \| cut -c1-200` |
