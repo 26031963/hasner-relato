@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 07:58:00.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (20.9 MB). Acoes na janela: **775**.
+**Medido em 21/12/2026 08:03:04.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (21.0 MB). Acoes na janela: **779**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 08:01:43 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
+| 08:01:41 | Bash | Registrar o recorte da cl1d | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1]; p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') i=next(k for k,l in enumerate(L) if 'colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_cl1d/r.rc' in l) L.insert(i+1,"- "+T+" colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_cl1d/r.rc (08:01 rc=0): controle verde (357), RED vermelho com o fechamento.py da cl1c (1 FAIL, o teste ...` |
+| 08:01:36 | Bash |  | `O=logs/DIA-DA-BATIDA-JUIZ-UNICO; cat $O/recorte_cl1d/r.rc $O/recorte_cl1d/placar.txt; cat $O/volta_cl1d/r.rc 2>/dev/null; cat $O/verif_cl1d/r.rc 2>/dev/null` |
+| 08:01:31 | Bash |  | `cat /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b24kskc2j.output \| tail -3; python3 bin/rc_sem_colher.py; echo r=$?` |
 | 07:57:35 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
 | 07:57:30 | Bash |  | `tail -2 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b95x92y5v.output; python3 bin/rc_sem_colher.py; echo r=$?` |
 | 07:52:25 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
