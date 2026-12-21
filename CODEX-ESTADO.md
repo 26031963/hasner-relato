@@ -1,7 +1,241 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 00:24** · publicado em **21/12/2026 00:24** (UTC-3)
+> Ultima resposta processada: **21/12/2026 00:24** · publicado em **21/12/2026 00:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 00:24 · sessao 1f7c5b5791a2 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
+
+RESUMO: diverge | proximo: aplicar o teto do V3 e voltar ao chat para reduzir ou encerrar | onde: app/ponto/management/commands/gerar_celulas.py:345
+
+## 1. Conferência do V3
+
+O V3 responde aos três pontos da conferencia_m10b, mas o comboio ainda deixa entradas de B1 e ciclos entre Empresas.
+
+| Ponto do x_2 | V3 |
+|---|---|
+| Quatro entradas adicionais de B1 | Confere. Todas incorporadas. `x_1_aval_v3.txt:2` |
+| Pouso isolado proibido | Confere. Pouso único m10+2/2. `x_1_aval_v3.txt:3,5` | [nao verificado]
+| B4 | Confere. Lista ao DP e retirada da imputação pelo nome atual. `x_1_aval_v3.txt:2-3` |
+
+### B1 residual que estoura o teto
+
+**Há dois contraexemplos em crons da grade diária, suficientes para reprovar o corte.**
+
+**A. Cron `gerar_celulas` — ciclo Empresa × Empresa.**
+
+O cron das 05:50 percorre colaboradores por PK dentro de um atomic que abrange toda a frota. A m9 passa a adquirir Empresa durante a regeneração de cada colaborador. `app/config/crons.py:467` `app/ponto/management/commands/gerar_celulas.py:321-325,345-352` `wt-m9/app/ponto/portas/celula.py:279-290`
+
+| Cron | Calendário corrigido pela m10 |
+|---|---|
+| Adquire Empresa 3 | Adquire Empresa 2 |
+| Solicita Empresa 2 pelo colaborador seguinte | Solicita Empresa 3 |
+| Espera | Espera |
+
+O ciclo independe de transferência, cobrança viva ou publicador. B2 e B3 corrigidos não o eliminam. `app/folha/export.py:599-618` `app/escala/folgas.py:648-671`
+
+**B. Cron `lavrar_foto_folgas` — ciclo Empresa × vínculo.**
+
+O cron das 05:47 chama `gerar_foto_folgas`, que trava o vínculo antes de relavrar a fotografia, podendo alcançar o suplemento futuro. `app/config/crons.py:466` `app/escala/management/commands/lavrar_foto_folgas.py:163-171` `app/escala/folgas.py:171-177,231-234,308-314`
+
+O calendário m10 possuirá Empresa e aguardará esse vínculo. O cron possui o vínculo e solicita Empresa pela regeneração da m9. `app/escala/folgas.py:667-688` `wt-m9/app/ponto/portas/celula.py:279-290`
+
+### Outras entradas residuais
+
+| Entrada | Evidência |
+|---|---|
+| Trocar plantão e permutar plantões | Travam colaboradores e células antes de chamar a edição. A edição m9 solicita Empresa posteriormente. `app/ponto/portas/celula.py:872-907,1160-1237` `wt-m9/app/ponto/portas/celula.py:726-736,896-932,1185-1262` |
+| Aplicar calendário em lote | Atomic exterior percorre vários vínculos. Corrigir somente `trocar_calendario_de_folga` permite aquisição intercalada de Empresas. `app/escala/views.py:625-655` |
+| Correção retroativa de escala | Alcança o suplemento que trava células antes de Empresa. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:242-245` `app/ponto/services/cadastro_futuro.py:52-66` |
+| Reparentar folgas | Alcança a relavra e o suplemento, inclusive por comando próprio e por outro signal. `app/escala/folgas.py:562-575` `app/escala/signals.py:184-206` `app/escala/management/commands/reparentar_folgas.py:22-34` |
+
+Chamadores de produção da troca e permuta [nao verificado]. Incidência efetiva das corridas em produção [nao verificado].
+
+### Ciclo que permanece mesmo corrigindo B2
+
+A aquisição tardia está também nas próprias portas de edição, regeneração autônoma e reversão da m9.
+
+1. A porta lê Empresa 3.
+2. A transferência para Empresa 2 confirma antes da primeira trava.
+3. A porta adquire Empresa 3.
+4. Outro ato adquire Empresa 2 e espera Empresa 3.
+5. A primeira porta relê a filiação e solicita Empresa 2.
+
+`app/colaboradores/services/colaborador.py:84-91,152-161` `wt-m9/app/ponto/portas/celula.py:279-290,726-736,1381-1389`
+
+Serializar a transferência continua necessário. A mudança da filiação entre seleção e primeira trava exige recompor o ato antes de adquirir outra Empresa fora da ordem.
+
+**Conclusão:** o próprio V3 determina que entrada nova de B1 estoura o teto. Cabe reduzir ou encerrar pela saída existente, com a parte de travas passando inteira para ORDEM-CADASTRO-CELULA. `x_1_aval_v3.txt:4` `app/docs/CORTES.md:922` `app/docs/BACKLOG.md:2217`
+
+## 2. Regressão, lei viva e `!`
+
+**O comboio descrito pode deixar o estado pior que o vivo.** A regeneração viva sem cobrança não adquire Empresa naquele trecho. A m9 introduz essa aquisição, permitindo o ciclo do cron com o calendário corrigido. `app/ponto/portas/celula.py:269-279` `wt-m9/app/ponto/portas/celula.py:279-290`
+
+| Lei | Parecer |
+|---|---|
+| L-117 | Confere. A precedência foi decidida por corte literal Ronald. `app/docs/LEIS.md:140` `CLAUDE.md:207-211` |
+| PARADA 2 | Alterar ordem de travas e releitura no código dispensa `!`. Intervir no dado de escala ou vínculo, gravado de exportada ou motor exige `!`. `CLAUDE.md:189-192` |
+| PRINCIPIO | Bloqueia o pouso do comboio pelos contraexemplos e pelo PRONTO incompleto. `CLAUDE.md:162-174` | [nao verificado]
+| MENOS-E-MAIS | Confere reutilizar a trava existente e encaminhar identidade indeterminada ao DP. `CLAUDE.md:175-180` `app/docs/CORTES.md:922` |
+| D1 | Preservar a ausência de trava adicional do Colaborador na regeneração composta sem cobrança. `app/docs/RELATO.md:753` |
+
+### B4
+
+Retirar a imputação pelo nome atual é mudança **no código da m9 e no teste correspondente**. A inferência está em `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:151-178`.
+
+A cobertura corrente deve usar exclusivamente a identidade `col<ID>` demonstrável. Uma legada sem titular pode ocasionar uma nova filha identificada referente ao mesmo dia, exigindo triagem pelo DP. O estoque legado continua preservado. `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:185-203`
+
+O teste m9 que exige reconhecer a legada pelo nome atual precisa ser substituído pela expectativa autorizada no V3. `wt-m9/app/folha/tests/test_consumidores_competencia_paga.py:672-691`
+
+Quantidade de legadas e eventual repetição factual de dias [nao verificado].
+
+### Saldo F1 do verif_m9
+
+Continua pendente a classificação de `materializar_turnos`. Sua guarda usa os marcos `exportada` e `paga`, podendo permitir backfill numa competência marcada externamente pela K10. É comando avulso sob ordem. `app/ponto/management/commands/materializar_turnos.py:37-48` `app/ponto/services/fechamento.py:1880-1904` `app/config/crons.py:1514`
+
+Cabe conferir esse saldo antes de declarar a migração integral, exigida em `app/docs/BACKLOG.md:2552`. Sua inclusão nas duas fatias do V3 está [nao verificado].
+
+## 3. Textos prontos para registro
+
+As minutas registram a divergência e ficam retidas até a decisão do destino pelo chat, conforme `x_1_aval_v3.txt:7` e `app/docs/CORTES.md:922`.
+
+### (a) BACKLOG — ESTADO
+
+Terceira célula de `app/docs/BACKLOG.md:2552`, com **295 caracteres**, incluindo os dois espaços externos. `bin/backlog_estado.py:22,47-59`
+
+```text
+LU2-06 16/11 comp10 emp2/3/4 PAGA (admin,trilha,desfazivel); pouso apos chamados/models.py:364/fio.py:815; tela+sombra 1.134/620. V3: m10+2/2, 1 verif cada, pouso unico; B4 lista DP. B1 novo estoura: reduzir ao teto ou saida (3); parte de travas inteira -> ORDEM-CADASTRO-CELULA. Corte diverge.
+```
+
+### (b) CORTES.md
+
+Após `app/docs/CORTES.md:922`, no formato das vizinhas.
+
+```markdown
+| **COMPETENCIA-M10-OPCAO-A-V3-2112-0025** | 2026-12-21 00:25 | conferencia diverge: B1 residual e ciclo Empresa; teto estourado; retorna ao chat | COMPETENCIA-PAGA-UM-JUIZ | aval Ronald: COMPETENCIA-M10-OPCAO-A-V3-2112-0025 -- corte Ronald; substitui inteiro o COMPETENCIA-M10-OPCAO-A-V2-2112-0010 (e com ele o COMPETENCIA-M10-OPCAO-A-2012-2120), corrigido pela conferencia_m10b (PAREI do topo, 00:16; laudo logs/COMPETENCIA-PAGA-UM-JUIZ/conferencia_m10b/r.md). Resposta: (a). Motivo: ordem de trava e global; pousar metade cria espera circular nova (conferencia_m10b item 2), entao nada dela pousa sozinho. Segue a decisao da lei: COMPETENCIA-PAGA-UM-JUIZ: a obra adquire a Empresa antes de vinculo e celula, com releitura, em TODAS as entradas que a conferencia achou; a ordenacao dos Colaboradores por PK fica na ORDEM-CADASTRO-CELULA (BACKLOG.md:2217), que herda as entradas prontas. Nao responde: MAPA-TRAVAS (BACKLOG.md:2216, mapeia a ordem global, nao a precedencia entre as duas obras). Fatia m10 (1/2): B1 nas 6 entradas (5 origens + reabrir) e nas 4 novas (declarar folga, desfazer ajuste da ESCALA-AUTO, suplemento futuro do executor de vinculo, signals de vigencia e ancora), e tira a imputacao da legada pelo nome atual. So construida e certificada na copia. Fatia 2/2: B2 transferencia, B3 publicador, B5 abandono e os 3 caminhos (feriado do posto, municipio do posto, feriado por signal). As duas pousam juntas, em comboio, num pouso so. B4: as legadas sem titular vao a lista do DP (CORTES.md:922), sem fatia. Teto da obra, reescrito: estas duas fatias, 1 volta de verificador cada. Se o verificador de qualquer uma achar entrada nova de B1, o teto estourou: o laco so escolhe entre reduzir ao que cabe ou encerrar pela saida do item (3) da ENTRADA-COM-APETITE-V2-2012-1905, e a parte de travas passa inteira para a ORDEM-CADASTRO-CELULA. PROIBIDO: lei nova; pousar m10 sem a 2/2; ordenar Colaboradores alem das entradas; tocar motor, gravado de exportada ou dado de escala e vinculo sem !. PRONTO: m10 e 2/2 com RED de cada entrada; um pouso em comboio; lista do DP com as legadas sem titular; teto no contrato e no RELATO. Conferencia do Codex antes de registrar; divergencia volta ao chat. Segue a fila; PAREI so em lei ou ! |
+```
+
+### (c) Fatia 2/2
+
+Inserção proposta após `app/docs/BACKLOG.md:3377`, antes de RECALCULO-APAGA-APROVACAO. Nome canônico conforme `CLAUDE.md:169` e `app/docs/PROMPTS.md:3848`.
+
+```markdown
+| COMPETENCIA-PAGA-UM-JUIZ | fatia 2/2: B2 transferencia, B3 publicador, B5 abandono; feriado do posto, municipio do posto e feriado por signal | COMPETENCIA-M10-OPCAO-A-V3-2112-0025; 1 volta de verificador; B1 novo estoura: reduzir ao que cabe ou saida (3), travas inteiras para ORDEM-CADASTRO-CELULA | RETIDA: conferencia diverge, teto estourado; aguarda corte; pouso unico m10+2/2 se mantido | 21/12 | [nao verificado]
+```
+
+**RELATO**, para cumprir o registro do teto exigido em `app/docs/CORTES.md:922`.
+
+```text
+COMPETENCIA-PAGA-UM-JUIZ: revisao ENTRADA-COM-APETITE-V2. Corte V3: 2 fatias, 1 volta de verificador cada, pouso unico. Conferencia diverge: cron gerar_celulas (gerar_celulas.py:321,345) e cron lavrar_foto_folgas (folgas.py:174,231) deixam B1 residual. Teto estourado: reduzir ao que cabe ou saida (3); parte de travas inteira para ORDEM-CADASTRO-CELULA; B4 lista DP. Retorna ao chat. [nao verificado]
+```
+
+### (d) Lista do DP
+
+Comando específico de inventário das legadas sem titular [nao verificado].
+
+A menor saída existente é reutilizar as consultas da pauta, em leitura:
+
+1. Selecionar todas as cabeças não canceladas, inclusive feitas, com `ancora_tipo='competencia'`, `pai__isnull=True` e as marcas `[FOLGA NAO DEFINIDA - EXPORTADA]` ou `[FOLGA NAO DEFINIDA - PAGA FORA DO SISTEMA]`. `app/pautas/models.py:60-64` `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:125-126` `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:29-30,145-148`
+2. Reutilizar `cabeca.respostas.nao_canceladas().filter(remetente_departamento='ti', destinatario_departamento='dp')`. `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:155-162`
+3. Selecionar os itens sem `col<ID>` explícito e sem outra prova de identidade histórica. Usar a separação dos itens e dias já presente no comando. `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:157-162`
+4. Entregar PK da cabeça, PK da filha, âncora, criação e texto/dias ao DP. `app/pautas/models.py:83-104`
+
+O `--dry` existente mede o beco corrente e mostra o texto que seria pautado. A consulta das pautas existentes é necessária para inventariar o estoque histórico. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104-129`
+
+Lista efetiva e cardinalidade [nao verificado].
+
+## 4. Brief do construtor_m10
+
+**Despacho retido pelo teto estourado.** A minuta abaixo documenta o contrato solicitado das dez entradas, condicionado à decisão sobre o destino da obra. `x_1_aval_v3.txt:4,7`
+
+PAPEL: construir  
+AGENTE: Codex construtor  
+BASE: HEAD da `wt-codex-competencia-paga-um-juiz-195854`.
+
+Prova obtida em leitura:
+
+```text
+$ git -C /home/ronald/wt-codex-competencia-paga-um-juiz-195854 rev-parse HEAD
+f309e69d14c3995d5860419b4f8980311a88d729
+```
+
+Coincide com o commit registrado em `app/docs/RELATO.md:812`. A worktree será referenciada como `wt-m9` neste laudo.
+
+ARQUIVOS:
+
+- `app/escala/folgas.py:620-688`
+- `app/colaboradores/services/vinculo.py:199-277,352-366,478-493,608-780,1033-1071,1157-1177`
+- `app/escala/services/cadastro_tipo.py:334-388`
+- `app/ponto/services/declarar_dia.py:179-211`
+- `app/escala/services/escala_auto_executor.py:118-153`
+- `app/escala/signals.py:19-134`
+- `app/ponto/services/cadastro_futuro.py:20-66`
+- `app/folha/export.py:599-665`
+- `wt-m9/app/ponto/portas/celula.py:272-293`
+- `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:145-203`
+- `wt-m9/app/folha/tests/test_consumidores_competencia_paga.py:672-691,1035-1236`
+
+DECISOES:
+
+- Adquirir o conjunto completo de Empresas em PK crescente, na origem do atomic composto, antes das travas de vínculo e célula. Reutilizar `travar_entrega`. `app/folha/export.py:599-665`
+- Reler filiações, alcance e objetos. Se o conjunto mudou, recompor o atomic antes da primeira escrita. `wt-m9/app/ponto/portas/celula.py:279-293`
+- Cobrir os dois signals na origem da gravação, antes do UPDATE que precede o `post_save`. `app/escala/signals.py:19-35,87-134`
+- Preservar D1, K9/K10 e o sentinela E2. `app/docs/RELATO.md:753,812` `wt-m9/app/folha/export.py:728-739`
+- Deduplicar filhas correntes pela identidade estável, mantendo a cobertura e a idempotência. Encaminhar a identidade legada indeterminada à lista do DP. `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:145-203`
+- Respeitar o teto e o escopo literal do corte. `x_1_aval_v3.txt:4-5`
+
+perguntas de lei: 0
+
+### RED de cada entrada
+
+| RED | Motivo certo do vermelho na m9 |
+|---|---|
+| R1 — salvar calendário | Trava de vínculo/célula antes de Empresa. Exercitar calendário multiempresa. `app/escala/folgas.py:667-688` |
+| R2 — trocar calendário | UPDATE antes de Empresa. Exercitar também o atomic da aplicação em lote. `app/colaboradores/services/vinculo.py:488-493` `app/escala/views.py:642-655` |
+| R3 — fechar vigência | UPDATE em lote precede Empresa. `app/colaboradores/services/vinculo.py:668-692` |
+| R4 — reabrir vigência | UPDATE da reabertura precede Empresa. `app/colaboradores/services/vinculo.py:757-780` |
+| R5 — restaurar snapshot | Trava vínculos/células antes de regenerar. `app/colaboradores/services/vinculo.py:1053-1071` |
+| R6 — propagar template | Aquisição durante o percurso, inclusive titulares com células futuras e vinculados encerrados. `app/escala/services/cadastro_tipo.py:342-372` |
+| R7 — declarar folga | Trava Colaborador antes da relavra. `app/ponto/services/declarar_dia.py:188-193` `app/escala/folgas.py:353-360` |
+| R8 — desfazer ESCALA-AUTO | Ramo de remoção do vínculo futuro trava vínculo/célula antes de Empresa. `app/escala/services/escala_auto_executor.py:144-148` `app/colaboradores/services/vinculo.py:1168-1177` |
+| R9 — executor de vínculo | Os fechamentos anteriores ficam sem alvos e o suplemento futuro ainda recebe célula sob trava antes de Empresa. `app/colaboradores/services/vinculo.py:244-249,271-277,355-366` |
+| R10a/b — signals de vigência e âncora | Exercitar separadamente os dois `post_save` dentro do ato que grava o vínculo. `app/escala/signals.py:34-83,86-134` |
+| R11 — imputação pelo nome | Nome reutilizado por terceiro, renomeação e homônimo. Exigir cobertura corrente, idempotência por ID e fotografia das legadas intacta. `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:155-178` |
+
+Os REDs de concorrência devem usar PIDs distintos, barreiras determinísticas e `pg_blocking_pids`, reutilizando o molde da m9. `wt-m9/app/folha/tests/test_consumidores_competencia_paga.py:1035-1072`
+
+Além dos REDs acima, os dois crons demonstrados no item 1 impedem despachar o contrato como fechado. `app/config/crons.py:466-467`
+
+### Mutantes
+
+- Omitir individualmente a antecipação em R1–R10, inclusive cada signal. Cada RED correspondente deve morrer.
+- Adquirir Empresas em ordem decrescente ou uma por vez durante a iteração.
+- Suprimir a releitura ou adquirir Empresa recém-descoberta depois das travas inferiores.
+- Restaurar a imputação legada por nome atual.
+- Reintroduzir a trava adicional de Colaborador sem cobrança viva, pelo mutante existente `regen_trava_sem_cobranca`.
+
+`app/folha/export.py:599-665` `app/chamados/tests/e4b_c7_mutantes.py:155` `app/ponto/tests/test_e4b_c5_sem_banco.py:1503-1506` `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:165-178`
+
+Preservar o selo E2 de dois callbacks, sentinela da Empresa correta e teto de quatro consultas. `wt-m9/app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:332-342`
+
+```text
+LEI-AKITA: origem=folgas.py+vinculo.py+cadastro_tipo.py+declarar_dia.py+escala_auto_executor.py+escala/signals.py+pauta_folga_nao_definida_exportada.py, testemunha=travar_entrega+K9/K10+identidade col<ID>, RED=R1-R11, quem-mais-le=cadastro_futuro.py+celula.py, juizes novos=0, padrao=juiz unico
+```
+
+Padrão cadastrado em `app/docs/GLOSSARIO.md:12`. Formato obrigatório em `CLAUDE.md:59-64`.
+
+### Paralelismo da 2/2
+
+**Construção em série na mesma worktree**, caso o novo corte mantenha o comboio. As fatias cruzam `vinculo.py`, `celula.py` e as respectivas guardas. A regra de arquivos em comum determina um construtor por vez. `app/docs/PISTA.md:48-54` `app/docs/CORTES.md:704,709`
+
+A leitura e preparação do brief da 2/2 podem ocorrer em paralelo. A construção seria sobre o commit da m10 certificada, seguida da certificação da árvore conjunta e de um único pouso. `CLAUDE.md:162-174` `x_1_aval_v3.txt:3` [nao verificado]
+
+Resultados dos REDs, mutantes e suíte conjunta [nao verificado]. [nao verificado]
+
+---
+
+Conferência somente em leitura. A identidade Git do vivo pelo hash informado está [nao verificado], pois a cópia fornecida não possui metadados Git acessíveis. O HEAD da m9 foi comprovado.
+
+Na exploração houve uma janela solicitada ao `sed` de 170 linhas, com exibição limitada a 120, em `app/escala/folgas.py:260-429`, sem justificativa prévia. Nenhum arquivo foi alterado.
 
 ## 21/12 00:24 · sessao 4c0c03801bae · - · - · origem=Ronald (tmux)
 
@@ -1073,28 +1307,4 @@ Permanece obrigatório o opus final com `APROVA-DIFF`, após a cura do bloqueant
 
 Conferência integral contra main e identidade Git dos hashes [nao verificado]. O anexo x_1 veio vazio, e a cópia disponibilizada não contém metadados Git. Nenhum selo foi executado neste laudo.
 
-## 20/12 22:13 · sessao 8f8d067262a1 · O38 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED, mutantes, Ruff e volta | onde: app/chamados/services/validacao.py:1326
-
-### Cura entregue
-
-- O agregador conserva, por PK, o erro devolvido pelo materializador e reconhece alterações posteriores do motivo registrado. `validacao.py:900,1271,1326`
-- Preservado o cenário de atualização por outro administrador. `test_validar_diz_o_desfecho.py:574-622`
-
-### RED e mutante
-
-O novo teste cobre K6 e espera das 163 pelas duas portas, incluindo motivo vazio, paridade, divergência de data e identificação anterior de administrador. `test_validar_diz_o_desfecho.py:624-689` [nao verificado]
-
-A asserção que deve falhar na dz12 está na linha **676**. O mutante `o38_causa_veto_sem_carimbo` restaura a leitura incondicional de `perg.recusa_motivo`. `e4c_f5_voltaD_mutantes.py:59-61`
-
-### Conferência
-
-- Sintaxe Python conferida nos três arquivos. As 19 âncoras dos mutantes são únicas e compiláveis. `e4c_f5_voltaD_mutantes.py:13-62`
-- RED, morte dos mutantes e suíte reservados à sessão. Ruff indisponível no ambiente. [nao verificado] [nao verificado]
-- Commit reservado à sessão pela proibição expressa do wrapper. [nao verificado]
-- Desvio da dieta de leitura em duas janelas, `CLAUDE.md:1-147` e `test_validar_diz_o_desfecho.py:1-146`.
-
-LEI-AKITA: origem=releitura da causa no agregador (validacao.py), testemunha=erro devolvido pelo materializador no ato, RED=irma C vetada pelo K6 e pela espera das 163 nas duas portas, quem-mais-le=inline/lote/copiloto/chat, juizes novos=0, padrao=Single Source of Truth
-
-_5984 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5985 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
