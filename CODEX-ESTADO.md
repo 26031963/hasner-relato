@@ -1,7 +1,577 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 18:15** · publicado em **21/12/2026 18:16** (UTC-3)
+> Ultima resposta processada: **21/12/2026 18:41** · publicado em **21/12/2026 18:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 18:41 · sessao 0ea52d3dacca · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: verde | proximo: gravar e rodar | onde: logs/sombra/diff_ramo2_rubrica.py:1
+
+`diff_intervalo_frota.py`
+
+```python
+import json
+import sys
+from datetime import datetime, timedelta
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.db import connection, transaction
+
+from core.feriados import feriados_do_colab
+from ponto.models import DiaPago, FechamentoMensal
+from ponto.services import dia_pago, fechamento
+
+
+ANO = 2026
+MESES = (11, 12)
+UM_DIA = timedelta(days=1)
+
+# Instante comum aos dois lados, conforme o aval x_4.
+# app/ponto/services/fechamento.py:850,1143,1277
+AGORA = datetime.fromisoformat("2026-12-21T16:52:00-03:00")
+
+CAMPOS_HORAS = tuple(
+    campo for campo in dia_pago.CAMPOS_DIA
+    if campo.startswith("horas_")
+)
+CAMPOS_DIA = (*CAMPOS_HORAS, "horas_extras", "horas_reflexo_dsr")
+CAMPOS_MES = sorted(
+    campo.name
+    for campo in FechamentoMensal._meta.fields
+    if campo.get_internal_type() in {
+        "FloatField", "DecimalField", "IntegerField",
+        "PositiveIntegerField", "SmallIntegerField",
+        "PositiveSmallIntegerField",
+    }
+    and campo.name not in {"id", "mes", "ano"}
+)
+
+
+class ErroSonda(RuntimeError):
+    pass
+
+
+def serializar(**registro):
+    return "JSONDUMP " + json.dumps(
+        registro, allow_nan=False, sort_keys=True
+    )
+
+
+def emitir(**registro):
+    print(serializar(**registro), flush=True)
+
+
+def detalhe_erro(exc):
+    detalhe = {
+        "tipo": type(exc).__name__,
+        "mensagem": str(exc),
+    }
+    if exc.__cause__ is not None:
+        detalhe["causa"] = {
+            "tipo": type(exc.__cause__).__name__,
+            "mensagem": str(exc.__cause__),
+        }
+    return detalhe
+
+
+def apurar(mes, cid):
+    recalcular = fechamento.recalcular_fechamento_mes
+    forma_original = fechamento._forma_da_leitura
+    captura = {}
+
+    def colher(objeto, retornar_objeto):
+        # app/ponto/services/fechamento.py:1377,2159
+        chamador = sys._getframe(1)
+        if chamador.f_code is recalcular.__code__:
+            dados = chamador.f_locals
+            if dados.get("fechamento") is objeto:
+                resultado = dados["resultado"]
+                captura.update(
+                    colab=dados["colab"],
+                    janela=(dados["_data_ini"], dados["_data_fim"]),
+                    janela_feriados=(
+                        dados["_fer_ini"], dados["_fer_fim"]
+                    ),
+                    feriados=set(dados["feriados"]),
+                    # app/ponto/services/fechamento.py:1452-1475
+                    insumos=dict(
+                        periodos=resultado.periodos,
+                        ft_certa=dados["_ft_certa"],
+                        ft_feriado=dados["_ft_feriado"],
+                        ft_sem_escala=dados["_ft_sem_escala"],
+                        orfaos_por_dia=dados["_orfaos_por_dia"],
+                        faltas_por_dia=dados["_faltas_por_dia"],
+                        atraso_por_dia=dados["_atrasos_dia"],
+                        credito_por_dia=dados["_creditos_dia"],
+                        reflexo_dsr=objeto.horas_reflexo_dsr,
+                        banco=objeto.saldo_banco_horas,
+                        abono_por_dia=dados["_abono_dia"],
+                        previsto_por_dia=dados["_prev_dia_m"],
+                        realizado_por_dia=dados["_real_dia_m"],
+                        dia_da_jornada=resultado.dia_da_jornada,
+                        furos_do_motor=dados["_furos_afirmaveis"],
+                    ),
+                )
+        return forma_original(objeto, retornar_objeto)
+
+    with patch.object(fechamento, "_forma_da_leitura", new=colher):
+        leitura = recalcular(
+            mes, ANO,
+            colaborador_ids=[cid],
+            somente_leitura=True,
+            lavrar_dias_pagos=False,
+            retornar_objeto=True,
+            propagar_falha=True,
+            agora=AGORA,
+        )
+
+    if cid not in leitura:
+        raise ErroSonda("fechamento ausente no retorno")
+    if not captura or captura["colab"].pk != cid:
+        raise ErroSonda("fechamento sem captura da apuracao corrente")
+
+    return leitura[cid], captura
+
+
+def montar_diario(mes, captura):
+    linhas = []
+
+    # app/ponto/services/dia_pago.py:393-396
+    destino = SimpleNamespace(
+        filter=lambda **_filtros: SimpleNamespace(delete=lambda: None),
+        bulk_create=linhas.extend,
+    )
+
+    colab = captura["colab"]
+    with patch.object(DiaPago, "objects", new=destino):
+        total = dia_pago.lavrar(
+            colab, mes, ANO,
+            versao="motor",
+            **captura["insumos"],
+        )
+
+    por_data = {
+        linha.data: linha for linha in linhas
+        if linha.tipo == DiaPago.TIPO_DIA
+    }
+    ajustes = [
+        linha for linha in linhas
+        if linha.tipo == DiaPago.TIPO_AJUSTE
+    ]
+
+    if (
+        len(ajustes) != 1
+        or len(por_data) + 1 != total
+        or total != len(linhas)
+    ):
+        raise ErroSonda("materializacao do DiaPago incompleta ou duplicada")
+
+    ini, fim = captura["janela"]
+    datas = sorted(
+        set(por_data)
+        | {ini + i * UM_DIA for i in range((fim - ini).days + 1)}
+    )
+
+    fer_ini, fer_fim = captura["janela_feriados"]
+    feriados = captura["feriados"]
+    vizinhos = {
+        vizinho for dia in datas
+        for vizinho in (dia - UM_DIA, dia + UM_DIA)
+    }
+    for dia in sorted(vizinhos):
+        if not fer_ini <= dia <= fer_fim:
+            feriados.update(feriados_do_colab(colab, dia, dia))
+
+    diario = {}
+    for dia in datas:
+        linha = por_data.get(dia)
+        horas = {
+            campo: float(getattr(linha, campo, 0.0))
+            for campo in CAMPOS_HORAS
+        }
+        horas["horas_extras"] = (
+            dia_pago.rubricas_do_dia(linha)["minutos_extra"] / 60
+        )
+
+        # DSR pertence ao ajuste mensal. app/ponto/models.py:300-302
+        horas["horas_reflexo_dsr"] = None
+
+        diario[dia.isoformat()] = {
+            "borda_feriado": (
+                dia - UM_DIA in feriados or dia + UM_DIA in feriados
+            ),
+            "rubricas": horas,
+        }
+
+    return diario, ajustes[0]
+
+
+def main():
+    if (
+        connection.settings_dict["HOST"] != "sombra_db"
+        or not connection.get_autocommit()
+    ):
+        raise ErroSonda("use sessao autocommit configurada para sombra_db")
+
+    erros = 0
+    ok = 0
+
+    with transaction.atomic(durable=True):
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+            )
+            cursor.execute("SELECT current_database(), current_schema()")
+            banco, schema = cursor.fetchone()
+
+        if (banco, schema) != ("sombra", "juliani"):
+            raise ErroSonda("banco ou schema fora do alvo sombra/juliani")
+
+        # Frota pelo mensal existente, incluindo todas as empresas.
+        # app/ponto/models.py:409-413,490
+        frota = list(
+            FechamentoMensal.objects.filter(
+                ano=ANO, mes__in=MESES
+            ).order_by(
+                "colaborador_id", "mes"
+            ).values_list(
+                "colaborador_id", "mes"
+            )
+        )
+        colabs = len({cid for cid, mes in frota})
+
+        emitir(
+            tipo="inicio",
+            versao=1,
+            banco=banco,
+            schema=schema,
+            ano=ANO,
+            meses=MESES,
+            agora=AGORA.isoformat(),
+            colabs=colabs,
+            esperados=len(frota),
+            campos_dia=CAMPOS_DIA,
+            campos_mes=CAMPOS_MES,
+        )
+
+        for cid, mes in frota:
+            etapa = "fechamento"
+            try:
+                with transaction.atomic():
+                    objeto, captura = apurar(mes, cid)
+
+                    etapa = "diario"
+                    dias, ajuste = montar_diario(mes, captura)
+
+                    etapa = "mensal"
+                    mensal = {}
+                    for campo in CAMPOS_MES:
+                        valor = getattr(objeto, campo)
+                        mensal[campo] = None if valor is None else float(valor)
+
+                    mensal["horas_reflexo_dsr"] = float(
+                        ajuste.horas_reflexo_dsr
+                    )
+
+                    janela = [
+                        dia.isoformat() for dia in captura["janela"]
+                    ]
+
+                    if transaction.get_rollback():
+                        raise ErroSonda(
+                            "transacao do colaborador marcada para rollback"
+                        )
+
+                    etapa = "JSON"
+                    registro = serializar(
+                        tipo="colab",
+                        mes=mes,
+                        colab=cid,
+                        janela=janela,
+                        mensal=mensal,
+                        dias=dias,
+                    )
+
+            except Exception as exc:
+                erros += 1
+                emitir(
+                    tipo="erro",
+                    mes=mes,
+                    colab=cid,
+                    etapa=etapa,
+                    erro=detalhe_erro(exc),
+                )
+            else:
+                ok += 1
+                print(registro, flush=True)
+
+        transaction.set_rollback(True)
+
+    emitir(
+        tipo="resumo",
+        colabs=colabs,
+        esperados=len(frota),
+        ok=ok,
+        erros=erros,
+    )
+
+    # colabs conta IDs distintos. ok e erros contam pares colab/mes.
+    print(f"FIM-DA-SONDA colabs={colabs} erros={erros}", flush=True)
+
+
+try:
+    main()
+except Exception as exc:
+    emitir(tipo="fatal", erro=detalhe_erro(exc))
+    raise SystemExit(2)
+```
+
+`compara_intervalo.py main.out obra.out`
+
+```python
+import json
+import sys
+from collections import defaultdict
+
+
+MESES = (11, 12)
+EPS = 1e-9
+
+
+def le(caminho):
+    registros = {}
+    inicio = None
+    fim = None
+    fatais = []
+
+    with open(caminho, encoding="utf-8", errors="replace") as arquivo:
+        for numero, linha in enumerate(arquivo, 1):
+            if linha.startswith("FIM-DA-SONDA "):
+                fim = dict(
+                    item.split("=", 1) for item in linha.split()[1:]
+                )
+                continue
+
+            if not linha.startswith("JSONDUMP "):
+                continue
+
+            try:
+                dado = json.loads(linha[9:])
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"{caminho}:{numero}: {exc}") from exc
+
+            tipo = dado["tipo"]
+            if tipo == "inicio":
+                inicio = dado
+            elif tipo == "fatal":
+                fatais.append(dado["erro"])
+            elif tipo in {"colab", "erro"}:
+                chave = (int(dado["colab"]), int(dado["mes"]))
+                if chave in registros or chave[1] not in MESES:
+                    raise ValueError(
+                        f"{caminho}:{numero}: chave duplicada ou fora do alvo: {chave}"
+                    )
+                registros[chave] = dado
+
+    if (
+        inicio is None
+        or inicio.get("ano") != 2026
+        or tuple(inicio.get("meses", ())) != MESES
+    ):
+        raise ValueError(f"{caminho}: inicio da sonda ausente ou fora do alvo")
+
+    erros = sum(r["tipo"] == "erro" for r in registros.values())
+    colabs = len({cid for cid, mes in registros})
+
+    completo = (
+        fim is not None
+        and not fatais
+        and len(registros) == inicio["esperados"]
+        and colabs == inicio["colabs"]
+        and fim.get("colabs") == str(colabs)
+        and fim.get("erros") == str(erros)
+    )
+
+    return registros, erros, completo, fatais
+
+
+def mudancas_campos(antes, depois):
+    for campo in sorted(antes.keys() | depois.keys()):
+        x, y = antes.get(campo), depois.get(campo)
+
+        if x == y:
+            continue
+
+        delta_min = None
+        delta_contagem = None
+
+        if x is not None and y is not None:
+            delta = y - x
+            if abs(delta) <= EPS:
+                continue
+
+            # app/ponto/models.py:332-357,417-474
+            if campo.startswith("horas_") or campo == "saldo_banco_horas":
+                delta_min = delta * 60
+            elif campo.startswith("minutos_"):
+                delta_min = delta
+            else:
+                delta_contagem = delta
+
+        yield campo, x, y, delta_min, delta_contagem
+
+
+def rubricas_dia(dias, data, campos):
+    if data in dias:
+        return dias[data]["rubricas"]
+
+    # A geometria diaria do modelo x_1 materializa zeros na janela.
+    return {
+        campo: None if campo == "horas_reflexo_dsr" else 0.0
+        for campo in campos
+    }
+
+
+def mudancas(main, obra, comuns):
+    for cid, mes in comuns:
+        a, b = main[cid, mes], obra[cid, mes]
+
+        if a["tipo"] == "erro" or b["tipo"] == "erro":
+            continue
+
+        for mudanca in mudancas_campos(a["mensal"], b["mensal"]):
+            yield cid, mes, "MES", *mudanca
+
+        dias_a, dias_b = a["dias"], b["dias"]
+
+        for data in sorted(dias_a.keys() | dias_b.keys()):
+            campos = (
+                dias_a.get(data, {}).get("rubricas", {}).keys()
+                | dias_b.get(data, {}).get("rubricas", {}).keys()
+            )
+            rub_a = rubricas_dia(dias_a, data, campos)
+            rub_b = rubricas_dia(dias_b, data, campos)
+
+            for mudanca in mudancas_campos(rub_a, rub_b):
+                yield cid, mes, data, *mudanca
+
+
+def json_curto(dado):
+    return json.dumps(dado, sort_keys=True, separators=(",", ":"))
+
+
+def main():
+    if len(sys.argv) != 3:
+        raise ValueError("uso: compara_intervalo.py main.out obra.out")
+
+    m, erros_m, completo_m, fatais_m = le(sys.argv[1])
+    o, erros_o, completo_o, fatais_o = le(sys.argv[2])
+
+    comuns = sorted(m.keys() & o.keys())
+    so_m = m.keys() - o.keys()
+    so_o = o.keys() - m.keys()
+
+    ids_m = {cid for cid, mes in m}
+    ids_o = {cid for cid, mes in o}
+
+    colabs_mudaram = set()
+    dias_mudaram = set()
+
+    # Totais independentes por granularidade.
+    por_rubrica = {
+        "dia": defaultdict(float),
+        "mes": defaultdict(float),
+    }
+
+    for cid, mes, data, campo, x, y, delta_min, delta_contagem in mudancas(
+        m, o, comuns
+    ):
+        colabs_mudaram.add(cid)
+        nivel = "mes" if data == "MES" else "dia"
+
+        if nivel == "dia":
+            dias_mudaram.add((cid, mes, data))
+
+        if delta_min is not None:
+            por_rubrica[nivel][campo] += delta_min
+
+    totais = {
+        nivel: {
+            campo: round(valor, 9)
+            for campo, valor in valores.items()
+        }
+        for nivel, valores in por_rubrica.items()
+    }
+
+    print(
+        f"RESUMO colabs_mudaram={len(colabs_mudaram)} "
+        f"dias_mudaram={len(dias_mudaram)} "
+        f"minutos_por_rubrica={json_curto(totais)}"
+    )
+
+    print(
+        f"COBERTURA colabs_main={len(ids_m)} colabs_obra={len(ids_o)} "
+        f"colabs_so_main={len(ids_m - ids_o)} "
+        f"colabs_so_obra={len(ids_o - ids_m)} "
+        f"pares_main={len(m)} pares_obra={len(o)} "
+        f"pares_so_main={len(so_m)} pares_so_obra={len(so_o)} "
+        f"erros_main={erros_m} erros_obra={erros_o} "
+        f"fatais_main={len(fatais_m)} fatais_obra={len(fatais_o)} "
+        f"completo_main={int(completo_m)} completo_obra={int(completo_o)}"
+    )
+
+    for cid, mes, data, campo, x, y, delta_min, delta_contagem in mudancas(
+        m, o, comuns
+    ):
+        delta = (
+            None if delta_min is None else round(delta_min, 9)
+        )
+        contagem = (
+            None if delta_contagem is None else round(delta_contagem, 9)
+        )
+        print(
+            f"DIFF colab={cid} mes={mes} dia={data} rubrica={campo} "
+            f"antes={json_curto(x)} depois={json_curto(y)} "
+            f"delta_min={json_curto(delta)} "
+            f"delta_contagem={json_curto(contagem)}"
+        )
+
+    for lado, registros, exclusivos, fatais in (
+        ("main", m, so_m, fatais_m),
+        ("obra", o, so_o, fatais_o),
+    ):
+        for cid, mes in sorted(exclusivos):
+            print(f"SO_{lado.upper()} colab={cid} mes={mes}")
+
+        for (cid, mes), dado in sorted(registros.items()):
+            if dado["tipo"] == "erro":
+                print(
+                    f"ERRO lado={lado} colab={cid} mes={mes} "
+                    f"etapa={dado['etapa']} "
+                    f"erro={json_curto(dado['erro'])}"
+                )
+
+        for erro in fatais:
+            print(f"FATAL lado={lado} erro={json_curto(erro)}")
+
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"INCOMPLETO {type(exc).__name__}: {exc}", file=sys.stderr)
+        sys.exit(2)
+```
+
+**Lançador**
+
+- Gravar a sonda em `logs/sombra/`. O `--rodar` produz `logs/<rotulo>.out` (`bin/sombra.sh:618-628`).
+- Tempo estimado de 25–75 minutos por lado, supondo 1.500 pares e 1–3 segundos por apuração, com um núcleo (`bin/sombra.sh:183`). Duração e tamanho real da frota [nao verificado].
+- Memória estimada de 1 GiB para a sonda e 512 MiB para o comparador [nao verificado].
+- Adotado o instante do aval, 21/12 às 16:52, para o parâmetro `agora` de ambas as passadas (`app/ponto/services/fechamento.py:850`). Execução nas duas árvores [nao verificado].
 
 ## 21/12 18:15 · sessao d224c1a302d4 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1092,30 +1662,4 @@ A segunda pausa válida pertence ao produto, inclusive na validação de geometr
 
 O histórico registra um colaborador com duas pausas em outubro. Incidência atual [nao verificado]. Contar templates, vínculos, colaboradores e dias das competências abertas 11/12 com despacho Comercial, escala não marcada e duas pausas no DNA, aplicando as guardas reais da pré-assinalação. Comparar main/tr4/cura nas três testemunhas, contabilizando diferenças de HE, intra, trabalho e banco, com exportadas excluídas. (`app/docs/BACKLOG.md:1409`, `app/ponto/motor_calculo_v2.py:2109-2162,3833-3872,4044-4110`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:97-112`)
 
-## 21/12 16:26 · sessao 6ba4361c2887 · - · - · origem=Ronald (tmux)
-
-**A — continuar.** A tr4 introduziu uma regressão financeira ao descontar as duas pausas no trabalhado e conservar apenas uma no limite comercial mensal. (app/ponto/motor_calculo_v2.py:2144-2162,3646-3665,3810-3817)
-
-| Minutos | Main reconstruída pelo x_4 | Tr4 | Regra |
-|---|---:|---:|---:|
-| Trabalhado | 780 | 610 | 610 |
-| Limite HE | 635 + 85 = 720 | 635 | 550 |
-| HE | 60 | 0 | 60 |
-
-A main devolvia ao limite até 85 minutos de intra suprimida, pois `intervalo_declarado_do_dia` ainda retorna somente a primeira pausa. Mesmo que o perfil alterasse o suprimido, o limite histórico seria no máximo 720, garantindo HE ≥ 60. A execução independente da main está [nao verificado]. (app/escala/utils.py:2362-2392, app/ponto/motor_calculo_v2.py:2071,3810-3817)
-
-**Cura proposta:** quando o período tiver `pausa_pre_assinalada_min is not None`, o mensal comercial deve obter seu previsto pela autoridade já utilizada no 12x36, `_jornada_do_dia(dia)`, e aplicar `_limite_com_suprimido`. Para fixas o previsto já desconta todas as pausas. Para duração o carimbo complementa uma única vez o previsto bruto. Deve preservar a recusa de HE quando o juiz responde zero. (app/escala/utils.py:2456-2478, app/ponto/motor_calculo_v2.py:1385-1459,2050-2055,3260-3265)
-
-**Censo dos limites do motor**
-
-- Comercial mensal, 3814-3815, única subtração direta da primeira pausa. (app/ponto/motor_calculo_v2.py:3795-3817)
-- Devolução do suprimido, 2071, usa o leitor da primeira pausa, mas o carimbo com intra zero encerra o método antes dessa leitura. Saldo externo à fatia. (app/ponto/motor_calculo_v2.py:1489-1517,2053-2055, app/escala/utils.py:2362-2392)
-- 12x36 já utiliza previsto da autoridade. (app/ponto/motor_calculo_v2.py:3260-3265)
-- Comercial avulso usa referência de 480 minutos. O mensal regrava sua HE. (app/ponto/motor_calculo_v2.py:3694-3695,3728-3744)
-- Partido utiliza previsto da autoridade e sua própria régua. (app/ponto/motor_calculo_v2.py:3529-3542)
-- Pontualidade e O73 utilizam marcos para identificar bordas. (app/ponto/motor_calculo_v2.py:2416-2538,3104-3107)
-- Banco e DSR mensal consomem a HE apurada. (app/ponto/motor_calculo_v2.py:3851-3864,3897-3915)
-
-Selar o caso de duas pausas nas três testemunhas, incluindo o mutante que recoloca o limite de uma pausa, torna verificável a correção dessa divergência. (app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:97-112) A ausência de outros contraexemplos futuros permanece [nao verificado].
-
-_6236 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6237 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
