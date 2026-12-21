@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 19:22** · publicado em **21/12/2026 19:22** (UTC-3)
+> Ultima resposta processada: **21/12/2026 19:26** · publicado em **21/12/2026 19:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 19:26 · sessao 376eb9b89ab7 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e inteira | onde: app/ponto/motor_calculo_v2.py:1350
+
+**TR6 construída.** A dedução da duração carimbada passou a ter um helper único, compartilhado pelo teto de pontualidade e pelo limite de HE. (`app/ponto/motor_calculo_v2.py:1350,2034,2060`)
+
+### RED → cura
+
+- Base `9ba9e8f21`: R1 falhou nos dois motores, cobrando 30 minutos com déficit zero. (`r.md:5,32`)
+- Após a cura, 10 testes passaram na execução isolada sem banco. (`r.md:78-80`) [nao verificado]
+
+### Mutantes exercitados
+
+| Mutante | Resultado local |
+|---|---|
+| M1 — retirar a dedução do teto | R1 falhou |
+| M2 — deduzir também a pausa fixa | R3 falhou |
+| M3 — retirar `getattr` | AttributeError |
+| M4 — retirar guarda de turno aberto | R4 falhou |
+| M5 — retirar abatimento parcial | R5 falhou |
+| M6 — excluir minutos fora da janela | Selo L-093 falhou |
+
+Evidências em `r.md:89-94`.
+
+**Entrega:** [r.md](/tmp/tmp.mMRoGXbpdW/r.md), com logs RED e verde. [nao verificado]
+
+A matriz ORM foi escrita em `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:585`. Sua execução, a certificação formal e a sonda das competências 11/12 permanecem **[nao verificado]**.
 
 ## 21/12 19:22 · sessao 30565b10251d · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -2502,68 +2530,4 @@ O limite Comercial permanece em 480 minutos quando a escala cruza a meia-noite. 
 
 A tolerância indevida para supressão de 10 minutos e a ausência de indenização na faixa de 4h–6h são divergências anteriores à obra. O aval preserva os dias sem pré-assinalação. (`app/docs/LEIS.md:80`; `app/ponto/motor_calculo_v2.py:69,3185-3198,3655-3658`; `app/ponto/calculador/periodo.py:305-331`; `x_1_aval_1652.txt`, item 1)
 
-## 21/12 16:52 · sessao da2aefa7d311 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: achado | proximo: disponibilizar a arvore tr4 para completar a sonda | onde: app/ponto/motor_calculo_v2.py:2098-2166
-
-A função `_pausa_pre_assinalada` está ausente da cópia entregue. As linhas indicadas contêm `_intervalos_na_janela` e `_intra_real`. Sua assinatura, dependências e retorno na tr4 estão [nao verificado].
-
-A sonda abaixo verifica os dois pré-requisitos, preservando a LEI-AKITA 8 (`CLAUDE.md:28-29`).
-
-```python
-import logging
-
-from django.db import connection, transaction
-
-from colaboradores.models import Empresa
-from folha.export import competencia_entregue
-from ponto.motor_calculo_v2 import MotorComercial
-
-logging.disable(logging.CRITICAL)
-
-with transaction.atomic():
-    with connection.cursor() as cursor:
-        cursor.execute("SET TRANSACTION READ ONLY")
-
-    empresas = list(Empresa.objects.values_list('pk', flat=True))
-
-    for mes in (11, 12):
-        exportadas = {
-            eid for eid in empresas
-            if competencia_entregue(eid, mes, 2026)
-        }
-        abertas = set(empresas) - exportadas
-
-        print('EXPORTACAO', 202600 + mes,
-              len(abertas), len(exportadas))
-
-    presente = callable(
-        getattr(MotorComercial, '_pausa_pre_assinalada', None)
-    )
-    print('FUNCAO_REAL', int(presente))
-
-    if not presente:
-        raise SystemExit(1)
-
-print('FIM')
-```
-
-**Leituras da sonda**
-
-- Empresas — `app/colaboradores/models.py:40`.
-- Exportação vigente por empresa e competência, pelo juiz real — `app/folha/export.py:668-706`.
-- Existência da função no motor Comercial — `app/ponto/motor_calculo_v2.py:3484`.
-
-**Endereços para completar a contagem**
-
-- Regime Comercial decidido pela fábrica `get_motor`, inclusive o redirecionamento de turnos partidos — `app/ponto/motor_calculo_v2.py:3928-4005`.
-- Vínculo do dia — `app/escala/alimentacao.py:346-370`.
-- Pausas do DNA congelado — `app/escala/models.py:1313-1355`.
-- Marca de indenização — `app/escala/models.py:107`.
-- Carregamento de vínculo e células no motor — `app/ponto/motor_calculo_v2.py:906,2562`.
-
-O envelope permite executar código da candidata em PROD mediante `SONDA_ARVORE`, com a role de leitura (`bin/sonda_leitura.sh:226-240`).
-
-**Saldo:** situação das exportações 11/12, colaboradores elegíveis e dias por estrato [nao verificado]. A contagem definitiva depende do corpo real da função da tr4.
-
-_6243 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6244 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
