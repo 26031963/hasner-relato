@@ -1,7 +1,655 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 08:10** · publicado em **21/12/2026 08:11** (UTC-3)
+> Ultima resposta processada: **21/12/2026 08:13** · publicado em **21/12/2026 08:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 08:13 · sessao 4a64ebd5a5b7 · NOTURNO-NAO-APURADO · leitura · origem=Code
+
+RESUMO: verde | proximo: rodar a sonda | onde: app/ponto/services/fechamento.py:648
+
+```python
+import json
+from collections import Counter, defaultdict
+from contextlib import ExitStack
+from datetime import timedelta
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from escala.servico_jornada import turno_cruza_meia_noite
+from escala.utils import marcos_dna_periodo
+from folha.export import _rubricas_map
+from folha.models import ExportacaoDominio
+from ponto import motor_calculo_v2 as motor
+from ponto.calculador.nucleo import periodos_do_resultado
+from ponto.calculador.regras import particionar_ft
+from ponto.janelas import janela_fechamento, periodo_apuracao
+from ponto.models import DiaPago, FechamentoMensal
+from ponto.services import fechamento
+from ponto.turnos import _data_do_turno
+
+MES, ANO = 12, 2026
+INI, FIM = periodo_apuracao(MES, ANO, 21)
+EPS = 0.00001
+MINIMO_LEGAL = 0.6  # 0,01 hora; app/docs/RELATO.md:13115
+
+FONTE_REGRA = (
+    "app/docs/CORTES.md:755; app/docs/CORTES.md:766; "
+    "app/ponto/motor_calculo_v2.py:1089"
+)
+
+
+def emitir(tipo, dados, fonte):
+    print(tipo, json.dumps(
+        dict(dados, fonte=fonte),
+        ensure_ascii=False, default=str, sort_keys=True,
+    ))
+
+
+def suspeita_d1(m, dia, p):
+    # Triagem conservadora pela geometria da vespera.
+    # app/ponto/turnos.py:255 e :1241.
+    _, dia_juiz = m._dia_do_turno_do_par(p.entrada)
+    if dia_juiz is not None and dia_juiz != dia:
+        return "D+1: divergencia de dia do turno [nao verificado]"
+
+    if p.saida is None or timezone.localdate(p.entrada) != dia:
+        return None
+
+    ontem = dia - timedelta(days=1)
+    previsto = m._previsto_do_dia(ontem)
+    if previsto is None:
+        return "insumo da vespera indisponivel [nao verificado]"
+    if previsto <= 0:
+        return None
+
+    marcos = marcos_dna_periodo(
+        m._colab_do_calculo, ontem, ontem,
+        celulas=m.celulas_alimentadas,
+    ).get(ontem)
+
+    if not marcos:
+        leitor = getattr(m, "_marcos_do_dia_fn", None)
+        marcos = leitor(ontem) if callable(leitor) else None
+
+    if not marcos or not all(marcos[:2]):
+        return "marcos da vespera indisponiveis [nao verificado]"
+
+    if turno_cruza_meia_noite(*marcos[:2]):
+        dia_geometrico = _data_do_turno(
+            SimpleNamespace(timestamp=p.entrada),
+            marcos[:2],
+            SimpleNamespace(timestamp=p.saida),
+        )
+        if dia_geometrico == ontem:
+            return "D+1: possivel fragmento da vespera [nao verificado]"
+
+    return None
+
+
+def apurar(colab, agora):
+    intervalos = {}
+    janelas = {}
+    mudancas = {}
+    apuracoes = []
+
+    bloquear = motor.MotorBase._dia_sem_previsto_fora_da_janela
+    janela_original = motor.MotorBase._janela_do_dia
+    compor = fechamento.apurar_por_fatia
+
+    def observar_janela(self, entrada, saida=None):
+        j = janela_original(self, entrada, saida)
+        janelas[id(self), entrada, saida] = (self, j)
+        return j
+
+    def observar_periodo(original):
+        def calcular(self, entrada, saida, intervalos=(), **kwargs):
+            pausas = tuple(intervalos or ())
+            p = original(self, entrada, saida, pausas, **kwargs)
+            registro_pausas[id(p)] = (p, pausas)
+            return p
+        return calcular
+
+    registro_pausas = intervalos
+
+    def observar_bloqueio(self, dia, entrada, p):
+        antes = len(self._sem_previsto_fora)
+        legal = float(p.minutos_noturnos_legais or 0)
+        e, s = p.efetivo_entrada, p.efetivo_saida
+
+        bloquear(self, dia, entrada, p)
+
+        motivos = []
+        if len(self._sem_previsto_fora) != antes:
+            if self.eh_feriado(dia):
+                return
+            caso, novo = "folga", legal
+        else:
+            if not (p.entrada and e and s
+                    and p.entrada < e and p.entrada < s):
+                return
+
+            caso, novo = "entrada", None
+            registro = intervalos.get(id(p))
+            janela = janelas.get((id(self), p.entrada, p.saida))
+            j = janela[1] if janela and janela[0] is self else None
+
+            if j is None:
+                motivos.append("janela original indisponivel")
+            else:
+                if j["dia"] != dia:
+                    motivos.append("D+1: dia da janela diverge da apuracao")
+                if not (
+                    isinstance(self, (motor.Motor12x36, motor.MotorComercial))
+                    and self.CAUDA_DO_TURNO_QUE_CRUZA_NO_TRABALHADO
+                    and turno_cruza_meia_noite(j["hi"], j["hf"])
+                ):
+                    motivos.append("fora do alcance do aval 1915")
+
+            if registro and registro[0] is p:
+                pausas = self._intervalos_na_janela(
+                    p.entrada, s, registro[1],
+                )
+                _, novo = self.calcular_noturnas(p.entrada, s, pausas)
+            else:
+                motivos.append("pausa original indisponivel")
+
+        decisoes = getattr(self, "_he_decisoes", None)
+        estado = (
+            "incerto" if decisoes is None
+            else decisoes.get(dia) or "pendente"
+        )
+
+        if estado not in ("nao", "pendente"):
+            motivos.append("decisao HE incerta ou incompatível")
+
+        # Analisa a vespera somente para candidatos a deficit.
+        if novo is None or novo - float(p.minutos_noturnos_legais or 0) > EPS:
+            risco = suspeita_d1(self, dia, p)
+            if risco:
+                motivos.append(risco)
+
+        mudancas[id(p)] = {
+            "periodo": p,
+            "caso": caso,
+            "novo": novo,
+            "estado": estado,
+            "fator": self.fator_hora_noturna,
+            "motivos": motivos,
+        }
+
+    def observar_composicao(*args, **kwargs):
+        ap = compor(*args, **kwargs)
+        if (args[0].pk == colab.pk
+                and kwargs.get("competencia") == (ANO, MES)
+                and kwargs.get("carregar_bordas_da_geometria")):
+            apuracoes.append(ap)
+        return ap
+
+    with ExitStack() as patches:
+        for classe in (
+            motor.Motor12x36,
+            motor.MotorTurnoPartido,
+            motor.MotorComercial,
+        ):
+            patches.enter_context(patch.object(
+                classe, "calcular_periodo",
+                observar_periodo(classe.calcular_periodo),
+            ))
+
+        patches.enter_context(patch.object(
+            motor.MotorBase, "_janela_do_dia", observar_janela,
+        ))
+        patches.enter_context(patch.object(
+            motor.MotorBase, "_dia_sem_previsto_fora_da_janela",
+            observar_bloqueio,
+        ))
+        patches.enter_context(patch.object(
+            fechamento, "apurar_por_fatia", observar_composicao,
+        ))
+
+        mensais = fechamento.recalcular_fechamento_mes(
+            MES, ANO,
+            empresa_id=colab.empresa_id,
+            colaborador_ids=[colab.pk],
+            somente_leitura=True,
+            lavrar_dias_pagos=False,
+            retornar_objeto=True,
+            calcular_devido=True,
+            propagar_falha=True,
+            agora=agora,
+        )
+
+    if colab.pk not in mensais or len(apuracoes) != 1:
+        return None
+
+    return mensais[colab.pk], apuracoes[0], mudancas
+
+
+def linhas(colab, leitura, rubrica):
+    mensal, ap, mudancas = leitura
+    r = ap.resultado
+
+    _, feriados, _ = particionar_ft(
+        colab, r, ap.contexto_por_periodo_ft, {},
+        competencia=(ANO, MES),
+    )
+    promovido = {
+        id(f.periodo): f.minutos_noturnos_legais for f in feriados
+    }
+
+    por_dia = defaultdict(list)
+    atuais = defaultdict(float)
+    pares = Counter()
+
+    for p in periodos_do_resultado(r):
+        dia = r.dia_da_jornada[id(p)]
+        por_dia[dia].append(p)
+        atuais[dia] += float(
+            promovido.get(id(p), p.minutos_noturnos_legais) or 0
+        )
+        if p.saida is not None:
+            pares[p.entrada, p.saida] += 1
+
+    lavra = defaultdict(list)
+    for dia, tipo, horas in DiaPago.objects.filter(
+        colaborador=colab, mes=MES, ano=ANO, versao="motor",
+    ).values_list("data", "tipo", "horas_noturnas"):
+        if tipo == DiaPago.TIPO_DIA:
+            lavra[dia].append(float(horas or 0) * 60)
+
+    gravado = FechamentoMensal.objects.filter(
+        colaborador=colab, mes=MES, ano=ANO,
+    ).first()
+
+    total_lavra = round(sum(sum(v) for v in lavra.values()) / 60, 2)
+    concilia_mes = (
+        gravado is not None
+        and abs(total_lavra - float(gravado.horas_noturnas or 0)) < EPS
+        and abs(total_lavra - float(mensal.horas_noturnas or 0)) < EPS
+    )
+
+    for dia, ps in sorted(por_dia.items()):
+        if not INI <= dia <= FIM:
+            continue
+
+        candidatos = [
+            (p, mudancas[id(p)]) for p in ps if id(p) in mudancas
+        ]
+        if not candidatos:
+            continue
+
+        motivos = {
+            motivo
+            for _, m in candidatos
+            for motivo in m["motivos"]
+        }
+        admin = set()
+
+        fechados = sorted(
+            (p.entrada, p.saida) for p in ps if p.saida is not None
+        )
+
+        if any(p.turno_aberto or p.saida is None for p in ps):
+            admin.add("par aberto: conferir batida faltante")
+
+        if (any(pares[par] > 1 for par in fechados)
+                or any(s > e2 for (_, s), (e2, _) in
+                       zip(fechados, fechados[1:]))):
+            admin.add(
+                "par repetido ou sobreposto: conferir batidas e pareamento"
+            )
+
+        if any(id(p) in promovido for p, _ in candidatos):
+            motivos.add("promocao de feriado")
+
+        pago = lavra[dia][0] if len(lavra[dia]) == 1 else None
+        if (pago is None or abs(pago - atuais[dia]) >= EPS
+                or not concilia_mes):
+            motivos.add("DiaPago/mensal sem conciliacao")
+
+        codigo = getattr(rubrica, "codigo_fopag", None)
+        if not codigo or getattr(rubrica, "tipo", None) != "horas":
+            motivos.add("rubrica adicional_noturno ausente ou unidade invalida")
+
+        delta = relogio = None
+        if all(m["novo"] is not None for _, m in candidatos):
+            parcelas = [
+                (float(m["novo"]) - float(p.minutos_noturnos_legais or 0),
+                 m["fator"])
+                for p, m in candidatos
+            ]
+            delta = sum(v for v, _ in parcelas)
+            relogio = sum(v / fator for v, fator in parcelas)
+            if any(v < -EPS for v, _ in parcelas):
+                motivos.add("variacao negativa no candidato")
+        else:
+            motivos.add("deficit nao quantificavel")
+
+        if delta is not None and abs(delta) < EPS and not (motivos or admin):
+            continue
+
+        # Categorias mutuamente exclusivas por colaborador e dia.
+        # app/docs/CORTES.md:755; app/docs/PROMPTS.md:3992.
+        motivos.update(admin)
+        confirmado = None
+
+        if any(m.startswith("D+1:") for m in motivos):
+            categoria = "EXCLUIDO"
+        elif admin:
+            categoria = "ADMIN BATIDA L-099"
+        elif motivos:
+            categoria = "EXCLUIDO"
+        elif delta <= EPS:
+            continue
+        elif delta + EPS < MINIMO_LEGAL:
+            categoria = "EXCLUIDO"
+            motivos.add("abaixo de 0,01 hora")
+            confirmado = delta
+        else:
+            categoria = "DP"
+            confirmado = delta
+
+        yield {
+            "categoria": categoria,
+            "colab_id": colab.pk,
+            "empresa_id": colab.empresa_id,
+            "data": dia,
+            "rubrica": codigo,
+            "casos": sorted({m["caso"] for _, m in candidatos}),
+            "he": sorted({m["estado"] for _, m in candidatos}),
+            "motivos": sorted(motivos),
+            "minutos_legais": confirmado,
+            "minutos_relogio": relogio if confirmado is not None else None,
+            "estimativa_bruta_nao_confirmada": (
+                delta if confirmado is None else None
+            ),
+        }
+
+
+def resumo(registros):
+    confirmados = [
+        x["minutos_legais"] for x in registros
+        if x["minutos_legais"] is not None
+    ]
+    estimativas = [
+        x["estimativa_bruta_nao_confirmada"] for x in registros
+        if x["estimativa_bruta_nao_confirmada"] is not None
+    ]
+    return {
+        "linhas_colab_dia": len(registros),
+        "colabs_distintos": len({x["colab_id"] for x in registros}),
+        "linhas_deficit_confirmado": len(confirmados),
+        "minutos_legais_confirmados": round(sum(confirmados), 6),
+        "linhas_com_estimativa_nao_confirmada": len(estimativas),
+        "minutos_legais_estimativa_bruta": (
+            round(sum(estimativas), 6) if estimativas else None
+        ),
+        "linhas_sem_estimativa": (
+            len(registros) - len(confirmados) - len(estimativas)
+        ),
+    }
+
+
+def main():
+    if connection.settings_dict["NAME"] != "sombra":
+        raise SystemExit("Esta sonda exige o banco sombra.")
+
+    agora = timezone.now()
+    registros = []
+    sem_apuracao = []
+    rubricas = {}
+
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+            )
+
+        exportacoes = list(ExportacaoDominio.objects.filter(
+            mes=MES, ano=ANO,
+        ).values_list("pk", "empresa_id"))
+
+        emitir("EXP", {
+            "mes": MES,
+            "ano": ANO,
+            "existe": bool(exportacoes),
+            "quantidade": len(exportacoes),
+            "id_empresa": exportacoes,
+        }, "app/folha/models.py:75")
+
+        colabs = list(fechamento.universo_da_competencia(
+            MES, ANO,
+        ).select_related("empresa").order_by("pk"))
+
+        for colab in colabs:
+            empresa_id = colab.empresa_id
+
+            if janela_fechamento(MES, ANO, colab.empresa) != (INI, FIM):
+                sem_apuracao.append(colab.pk)
+                emitir("SEM_APURACAO", {
+                    "colab_id": colab.pk,
+                    "motivo": "corte da empresa diverge de 21",
+                }, "app/ponto/janelas.py:66")
+                continue
+
+            if empresa_id not in rubricas:
+                rubricas[empresa_id] = _rubricas_map(
+                    colab.empresa
+                ).get("adicional_noturno")
+
+                rub = rubricas[empresa_id]
+                emitir("RUB", {
+                    "empresa_id": empresa_id,
+                    "codigo": getattr(rub, "codigo_fopag", None),
+                    "tipo": getattr(rub, "tipo", None),
+                }, "app/folha/export.py:1154")
+
+            try:
+                with transaction.atomic():
+                    leitura = apurar(colab, agora)
+                    if leitura is not None:
+                        registros.extend(list(linhas(
+                            colab, leitura, rubricas[empresa_id],
+                        )))
+            except Exception as exc:
+                sem_apuracao.append(colab.pk)
+                emitir("SEM_APURACAO", {
+                    "colab_id": colab.pk,
+                    "motivo": type(exc).__name__,
+                    "estado": "[nao verificado]",
+                }, "app/ponto/services/fechamento.py:1562")
+                continue
+
+            if leitura is None:
+                sem_apuracao.append(colab.pk)
+                emitir("SEM_APURACAO", {
+                    "colab_id": colab.pk,
+                    "motivo": "apuracao indisponivel [nao verificado]",
+                }, "app/ponto/services/fechamento.py:991")
+
+        grupos = defaultdict(list)
+        excluidos = defaultdict(list)
+
+        for x in registros:
+            grupos[x["categoria"]].append(x)
+            if x["categoria"] == "EXCLUIDO":
+                excluidos[tuple(x["motivos"])].append(x)
+
+        emitir("COBERTURA", {
+            "inicio": INI,
+            "fim": FIM,
+            "universo": len(colabs),
+            "apurados": len(colabs) - len(sem_apuracao),
+            "sem_apuracao": len(sem_apuracao),
+            "estado": "incompleto" if sem_apuracao else "medido",
+        }, "app/ponto/services/fechamento.py:505")
+
+        emitir("TOTAL", resumo(registros), FONTE_REGRA)
+
+        for categoria in ("DP", "ADMIN BATIDA L-099", "EXCLUIDO"):
+            emitir("CONTAGEM", dict(
+                resumo(grupos[categoria]), categoria=categoria,
+            ), "app/docs/PROMPTS.md:3992; app/docs/LEIS.md:124")
+
+        for motivos, itens in sorted(excluidos.items()):
+            emitir("CONTAGEM_EXCLUIDOS", dict(
+                resumo(itens), motivos=motivos,
+            ), FONTE_REGRA)
+
+        for x in sorted(registros, key=lambda v: (
+            v["categoria"], v["empresa_id"], v["colab_id"], v["data"],
+        )):
+            saida = dict(x)
+            for campo in (
+                "minutos_legais",
+                "minutos_relogio",
+                "estimativa_bruta_nao_confirmada",
+            ):
+                if saida[campo] is not None:
+                    saida[campo] = round(saida[campo], 6)
+
+            if x["categoria"] == "DP":
+                saida["reconferir_he_antes_de_lancar"] = True
+
+            emitir(x["categoria"], saida, FONTE_REGRA)
+
+
+main()
+```
+
+**Diferenças para x_1**
+
+- Competência 12/2026, universo integral do fechamento e janela de 21/11 a 20/12. `app/ponto/janelas.py:22`, `app/ponto/services/fechamento.py:505`.
+- Removidos os PKs e as exclusões nominais da competência anterior. D+1 passa por triagem conservadora pela geometria da véspera. A atribuição definitiva permanece [nao verificado]. `app/ponto/turnos.py:255`.
+- Aplicado o alcance do aval 1915 e mantido o mínimo de 0,01 hora legal. `app/docs/CORTES.md:766`, `app/docs/RELATO.md:13115`.
+- Par aberto, repetido ou sobreposto encaminhado para conferência administrativa, inclusive possível duplicação estrutural. `app/docs/PROMPTS.md:3992`, `app/docs/RELATO.md:13116`.
+- Rubrica resolvida por empresa, contagens por destino e consulta `ExportacaoDominio` da competência 12. `app/folha/export.py:1154`, `app/folha/models.py:75`.
+- Roteiro elaborado somente por leitura. Quantidades, exportação existente e execução na sombra [nao verificado].
+
+## 21/12 08:12 · sessao 1ee39cfa5cfe · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: limpo | bloqueia 0 | fila 0 | proximo: liberar cl1d | onde: app/ponto/services/fechamento.py:319
+
+**1. Bloqueio curado.** O juiz do dia recebe `escalas_ata=None` e volta a ler os vínculos geradores das células, inclusive os do pad. O motor conserva sua alimentação explícita e seu teto. (`fechamento.py:276-290,318-324,463-464`; `turnos.py:1596-1607,1905`).
+
+- Partido: teto de 0 h, com os dois períodos preservados. (`motor_calculo_v2.py:3172`; `test_premarcacao_sem_marcos.py:314-327`).
+- Plantão: teto de 8 h preservado. (`motor_calculo_v2.py:3806`).
+- 12x36: teto de 3 h e controle de 420 minutos preservados. (`motor_calculo_v2.py:826,3024`; `test_premarcacao_sem_marcos.py:233,576-581`).
+
+Igualdade monetária integral em produção [nao verificado].
+
+**2. RED correto e mutante morto.** O teste usa a geradora encerrada em 20/10, presente na célula do pad e ausente da lista de vínculos passada à competência. Confere os papéis e a recusa tanto do juiz do dia quanto do motor. (`test_premarcacao_sem_marcos.py:243-288`). [nao verificado]
+
+- Controle: 357 testes verdes. (`x_4_placar.txt:1`). [nao verificado]
+- RED: falha nominal no teste exigido. (`x_4_placar.txt:2`). [nao verificado]
+- M_ata: falha nominal no mesmo teste. (`x_4_placar.txt:3`). [nao verificado]
+- Volta integral: 21.141 testes, zero vermelhos, zero fora da catraca, Ruff verde. (`x_5_volta.txt:1`). [nao verificado]
+
+A revisão efetivamente usada na execução do RED é identificada pelo enunciado. Sua confirmação independente [nao verificado].
+
+**3. Escopo atendido conforme a entrega.** A cura e o novo RED correspondem ao corte literal da cl1d. (`fechamento.py:319`; `test_premarcacao_sem_marcos.py:235-288`; `x_2_construtor.md:3-5,44`). O diff isolado contra a cl1c [nao verificado], pois a cópia carece de metadados Git.
+
+| Medida | Resultado | Evidência |
+|---|---:|---|
+| Dívida J | 29 | `test_contract_no_batida_date.py:173-344,409` |
+| Catraca | 47 | `test_medida_turno_do_par.py:131` |
+| B1 de `apurar_por_fatia` | 1 | `test_medida_turno_do_par.py:294` |
+
+**4. Dinheiro.** Há um caminho de alteração potencial em relação à base, decorrente da cura original da cl1. Na sobreposição A/B/A, o filtro pela jornada recupera o par de 468 minutos para D. Essa apuração alimenta o fechamento mensal e a lavratura de DiaPago. (`fechamento.py:452-455,1048-1051,1462-1469,1507-1509`; `test_composicao_de_fatias_e_total.py:335-374`).
+
+Nenhuma regressão monetária adicional identificada na cura da cl1d. Impacto monetário efetivo em produção [nao verificado].
+
+**Veredito:** o bloqueio da cl1c está resolvido e o placar fornecido satisfaz o recorte da última volta. (`fechamento.py:319`; `x_4_placar.txt:1-3`; `x_5_volta.txt:1`).
+
+## 21/12 08:12 · sessao 5e788c014c3d · ORDEM-VIVA-1912-1012 · leitura · origem=Code
+
+RESUMO: diverge 3 | proximo: colher O50, despachar as listas e corrigir as tres travas omitidas | onde: app/docs/RELATO.md:1150,1726,1689; app/docs/CORTES.md:931
+
+## Divergências de fundo — 3
+
+1. **FOLGA-TRABALHADA-RESOLVE** espera também a DIA-DA-BATIDA-JUIZ-UNICO. A ORDEM-CADASTRO-CELULA recebeu a parte das travas da COMPETENCIA, mas a dependência da DIA continua. `app/docs/RELATO.md:1726,1202`
+
+2. **ATA-X-TURNO-PAUSA** espera também a fatia da entrada única do juiz da DIA. O contrato do acusador registra expressamente essa dependência. `app/docs/RELATO.md:1689`
+
+3. **EC141** tem passo próprio de leitura e construção suspensa. A comp 01 foi decidida pelo cadastro, com nova sonda em 05/01 e eventual saldo devolvido ao Ronald. Falta explicitar essa condição na raia nova. `app/docs/CORTES.md:929,931`
+
+## Contagem e redação
+
+- A raia anterior tem efetivamente quatro obras. A nova tem onze. `app/docs/BACKLOG.md:9`; `x_1_aval_0815.txt:2`.
+- Na VAO, cabe preservar a ressalva de que o sítio `:2691` já passou para a DIA. O restante permanece na ESMERIL-V2 até o 20/20. `app/docs/BACKLOG.md:2416`
+- As menções antigas à INTERVALO na EC141 e à COMPETENCIA na FOLGA precisam ser atualizadas conforme os cortes posteriores. `app/docs/BACKLOG.md:2026,1160`; `app/docs/CORTES.md:929,931`
+
+## 1. Conferência dos fatos
+
+| Fato | Resultado | Lastro |
+|---|---|---|
+| COMPETENCIA encerrada às 02:12 | Confere. Sem pouso. | `app/docs/RELATO.md:1202` |
+| VAO estacionada | Confere, com a ressalva do sítio `:2691`. | `app/docs/BACKLOG.md:2416` |
+| NOTURNO solta desde 20/12 19:06 | Confere. | `app/docs/CORTES.md:925` |
+| e4 sobre a INTERVALO | Confere. Patch guardado sem commit, com falhas herdadas da INTERVALO. | `app/docs/RELATO.md:12643,12664` |
+| P14 e O38 pousadas | Confere. Às 03:06 e 03:55, respectivamente. | `app/docs/BACKLOG.md:1143,1500` |
+| ABSOLVIDA e BUG-ORFAO no emissor | Confere a origem da cura. | `app/docs/RELATO.md:1772,1926` |
+| ORDEM-CADASTRO sem PROXIMO | O anexo x_3 omite esse arquivo. Inexistência em produção [nao verificado]. | |
+| `!` da NOTURNO | Existe. A reconstrução está autorizada dentro do escopo dos cortes citados. | `app/docs/PROMPTS.md:2838`; `app/docs/CORTES.md:755,766` |
+
+Quanto à O50, o erro do módulo inexistente e o relançamento das 00:44 estão registrados. O `bloqueia 0` das 00:50, a ausência do novo `r.rc` e sua causa dependem do dado do aval e do laudo original [nao verificado]. `app/docs/RELATO.md:1133,1150`
+
+## 2. LOTE — solta
+
+Nenhum dos 16 sítios registrados da DIA fora do motor pertence a `validacao.py` ou `materializacao.py`. Também não aparece interseção com os escopos documentados da O50, c420 e RF2b. `app/docs/RELATO.md:1172,1124`; `app/docs/CORTES.md:931,932`
+
+O juiz que o contrato da LOTE consome já existe. `app/docs/RELATO.md:1720`; `app/ponto/turnos.py:3070`
+
+**Nenhum grupo da DIA demonstrado como impedimento.** A exclusividade dos dois arquivos no contrato da LOTE e os diffs completos das obras em voo ficam [nao verificado].
+
+## 3. BUG-ORFAO — entrada única
+
+A fatia é **MOTOR-LE-O-TURNO**, incorporada como k/N da DIA-DA-BATIDA-JUIZ-UNICO. Unifica a entrada do juiz usada pelo espelho, fechamento e C9, com os casos da MOTOR como portão.
+
+Estado: pendente, depois das classes fora do motor e antes dos 14 sítios do motor. `app/docs/CORTES.md:855-856,928`; `app/docs/RELATO.md:1192`
+
+Os dois sítios de `disputa_emissao.py` estão registrados na dívida J. A atribuição específica ao grupo (a) consta do aval fornecido, com seu contrato integral [nao verificado]. `app/ponto/tests/test_contract_no_batida_date.py:172-174`
+
+## 4. A-TELA-PARTE-2 — continua travada
+
+A leitura `at1`, colhida às 19:27, decidiu que o botão Resolver dia e o texto do calendário dividem juiz com a FOLGA, tornando A-TELA uma fatia posterior ao pouso dela. `app/docs/RELATO.md:3595`
+
+O contrato da FOLGA exige precisamente a alteração da oferta desse botão. O código concentra a decisão em `resolver_dia_oferecido`, consumida pelo calendário e pelo template. `app/docs/BACKLOG.md:1160,2187`; `app/colaboradores/services/calendario.py:93-105,897-901`; `app/templates/colaboradores/partials/_calendario_grade.html:154`
+
+Dossiê original em `logs/` [nao verificado].
+
+## 5. Travas da raia nova
+
+| Obra | Travada por | Lastro |
+|---|---|---|
+| DIA-DA-BATIDA-JUIZ-UNICO | Pré-requisito: colheita cl1d, grupos em curso e vaga para os restantes. | `app/docs/RELATO.md:1246`; `app/docs/CORTES.md:931` |
+| O50-CELULA-APOS-DESLIGAMENTO | Nada para colher pelo laudo, conforme item (1). | `x_1_aval_0815.txt:3`; `app/docs/RELATO.md:1150` |
+| NOTURNO-NAO-APURADO | Vaga de construtor. Lista liberada. | `app/docs/CORTES.md:925`; `x_1_aval_0815.txt:4` |
+| LOTE-CONHECE-A-IRMA | Vaga. | `app/docs/RELATO.md:1172,1246` |
+| ABSOLVIDA-PELA-FOLGA | Pré-requisito: grupo (a) da DIA. | `x_1_aval_0815.txt:6`; `app/docs/RELATO.md:1772` |
+| BUG-ORFAO-COM-PAR | Pré-requisito: grupo (a) e entrada única da DIA. | `x_1_aval_0815.txt:6`; `app/docs/CORTES.md:856` |
+| ORDEM-CADASTRO-CELULA | Vaga. | `app/docs/BACKLOG.md:2217`; `app/docs/CORTES.md:931` |
+| FOLGA-TRABALHADA-RESOLVE | Pré-requisito: ORDEM-CADASTRO-CELULA e DIA. | `app/docs/RELATO.md:1202,1726` |
+| A-TELA-PARTE-2 | Pré-requisito: FOLGA. | `app/docs/RELATO.md:3595` |
+| ATA-X-TURNO-PAUSA | Pré-requisito: NOTURNO e entrada única da DIA. | `x_1_aval_0815.txt:8`; `app/docs/RELATO.md:1689` |
+| EC141-JORNADA-42H-1012-1110 | Pré-requisito: roteiro da lista DP. Lei: construção suspensa, ressonda em 05/01. | `app/docs/RELATO.md:1246`; `app/docs/CORTES.md:929,931` |
+
+As travas declaradas mortas conferem. A jan4 encerrou sem pouso, a INTERVALO encerrou e a COMPETENCIA transferiu K1 à ORDEM-CADASTRO. `app/docs/RELATO.md:1146,1202`; `app/docs/CORTES.md:925`
+
+## 6. Colisão com a lei
+
+Nenhuma colisão demonstrada, respeitados os limites seguintes.
+
+- **PRECEDENCIA:** SELOS-LENTOS, B3, ESMERIL e PISTA-PESO conservam prioridade nas vagas elegíveis. `app/docs/CORTES.md:843`
+- **PROIBIDOS:** motor somente no `!` específico. Exportada, escala e vínculo sujeitos à PARADA 2. As listas seguem liberadas. `CLAUDE.md:119,190-193`
+- **PETREA:** c420 exige mão única, opus final e `APROVA-DIFF`, já registrados no despacho. `CLAUDE.md:301-303`; `app/docs/RELATO.md:1245`
+- **VAGAS:** duas, conforme configuração da cópia. `bin/codex_vagas.conf:1`
+- **L-117:** as correções decorrem dos contratos e cortes existentes. `app/docs/LEIS.md:140`
+
+**Limite da conferência:** laudos originais, diffs das cópias em voo, contagens atuais de produção e arquivos de `logs/` [nao verificado]. Nenhum arquivo foi alterado.
 
 ## 21/12 08:10 · sessao 98d982ab14f3 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -759,176 +1407,4 @@ Igualdade monetária de crédito e fechamento por perfil [nao verificado]. A sel
 
 **Decisão:** um bloqueio na alimentação da ata do juiz do dia. Nenhum achado novo para a fila. (`app/ponto/services/fechamento.py:307`; `CLAUDE.md:162-168`)
 
-## 21/12 03:11 · sessao 261b985316ac · O38 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutante e suite | onde: app/chamados/services/validacao.py:948
-
-### Decisões
-
-- **D1.** A escolha sem batida materializada recebe a mensagem “Pergunta validada. Nenhuma marcação foi criada com esta escolha.” A frase anterior permanece para batida criada. `app/chamados/services/validacao.py:948-952`
-- **D2.** Uma frase e um teste. A asserção existente sobre ponto gravado permanece válida por inspeção. O teste da O199 exige a mensagem de FOLGA no aceite. `app/chamados/tests/test_validar_diz_o_seu.py:87,107-123` e `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:287-299`
-- **D3.** Zero juízes novos. A mensagem consulta o vínculo `batidas_plantadas` já persistido pelo escritor. `app/ponto/models.py:45-49` e `app/chamados/services/materializacao.py:1745-1749`
-
-### RED-CERTO
-
-O teste novo chama `validar_pergunta`, exige sucesso, materialização sem batida e ausência de “ponto gravado” na mensagem. `app/chamados/tests/test_validar_diz_o_seu.py:107-123`
-
-Comando exato, a partir de `app/`:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test chamados.tests.test_validar_diz_o_seu.ValidarDizOSeu.test_05_RED_escolha_sem_batida_nao_diz_ponto_gravado --settings=config.settings.ci --noinput
-```
-
-**Mutante:** remove o retorno específico da escolha, fazendo a execução alcançar novamente a mensagem “ponto gravado no espelho”. A asserção da linha 122 deve falhar [nao verificado].
-
-```diff
-diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -948,3 +948,0 @@
--    if perg.tipo_resposta == 'escolha' and not perg.batidas_plantadas.exists():
--        return {'ok': True, 'estado': 'validada',
--                'msg': 'Pergunta validada. Nenhuma marcação foi criada com esta escolha.', 'erros': [], 'irmas': irmas}
-```
-
-### Conferência
-
-- `python3 -m py_compile` passou nos dois arquivos alterados. [nao verificado]
-- `git diff --check` passou. [nao verificado]
-- Mutante conferido com `git apply --check --recount --unidiff-zero`.
-- Árvore entregue com apenas os dois arquivos autorizados modificados e sem bytecode gerado.
-- RED, GREEN e execução do mutante [nao verificado]. Certificação reservada ao Code e ao opus verificador.
-
-**LEI-AKITA:** origem=app/chamados/services/validacao.py:948, testemunha=app/ponto/models.py:45, RED=app/chamados/tests/test_validar_diz_o_seu.py:107, quem-mais-le=app/chamados/services/acoes_disputa.py:77-81, app/chamados/services/declaracao_texto.py:749, app/ponto/services/veredito_celula.py:315, juizes novos=0, padrao=Single Source of Truth.
-
-## 21/12 02:56 · sessao 8ffab41bfab6 · BO-ROTULO-FILA-DO-VERIF-RF2 · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code rodar recorte, mutantes e volta | onde: app/chamados/services/fio.py:419
-
-Construção concluída sobre `ac613c244f794668fe14897c7551c0dfd2b86fa2`. Compilação bem-sucedida. Resultado dos testes e morte dos mutantes [nao verificado].
-
-## Decisões
-
-- **D1 — Escritor do par.** `_PerguntaDoApp` expõe os dois atributos por propriedades de leitura. A carga compartilha essa representação entre o fio, a janela e a consulta, utilizando `DecisaoPergunta.leitura` sobre a instância original. Zero atribuições ao par na carga, conforme inspeção AST. `app/chamados/services/fio.py:314-330,419-424`.
-
-- **D2 — Endpoint.** Import de `partial` movido para o módulo. `q_vivas` começa na posição 587, satisfazendo a janela de 600 caracteres do selo. `app/chamados/services/pergunta_no_app.py:21,54`, `app/chamados/tests/test_contract_pergunta_viva.py:159`.
-
-- **D3 — Col265.** Os dois auxiliares passaram a integrar o ambiente compartilhado do dublê mediante o carregador existente. `app/chamados/tests/test_raiz_disputa_col265.py:95-97`, `app/chamados/tests/e4_apoio.py:14-20`. O código confirma a ausência anterior dos nomes. O traceback fornecido termina antes da exceção final, cuja confirmação permanece [nao verificado].
-
-- **D4 — Preservação.** As curas B1, B2 e B3 e suas asserções foram preservadas em `app/api/tests/test_rotulo_da_espera_no_app.py:428,477,497,522`. O comportamento em execução permanece [nao verificado].
-
-## Prova
-
-`python3 -m py_compile` concluído com código 0. Cache temporário removido. `git diff --check` limpo.
-
-O diff contém três arquivos:
-
-- `app/chamados/services/fio.py:314`
-- `app/chamados/services/pergunta_no_app.py:21`
-- `app/chamados/tests/test_raiz_disputa_col265.py:95`
-
-Comando do recorte para o Code, a partir da raiz da cópia:
-
-```bash
-bash bin/suite.sh --dir "$PWD" --only "chamados.tests.test_raiz_disputa_col265 folha.tests.test_retrato_porta_pelo_motivo chamados.tests.test_contract_pergunta_viva core.tests.test_contract_escritores_estado chamados.tests.test_e3_porta_A_escritor_do_par api.tests.test_rotulo_da_espera_no_app"
-```
-
-Os nove vermelhos da i9 constituem os REDs desta volta. As asserções existentes foram preservadas.
-
-## Mutantes
-
-Ambos conferidos com `git apply --check --recount --unidiff-zero`. Execução dos testes sobre os mutantes [nao verificado]. [nao verificado]
-
-### D1 — Restaurar a escrita em memória
-
-Deve reativar P13 e SETE. `app/core/tests/test_contract_escritores_estado.py:203-210`, `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:244-247`.
-
-```diff
-diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -419 +419,4 @@
--            p = _PerguntaDoApp(p, DecisaoPergunta.leitura(p))
-+            leitura = DecisaoPergunta.leitura(p)
-+            p.resposta_colab = leitura.resposta_colab
-+            p.respondida_em = leitura.respondida_em
-+            p = _PerguntaDoApp(p, leitura)
-```
-
-### D3 — Retirar o auxiliar do dublê
-
-Deve reproduzir a falha de resolução de `_abertas_por_container`, chamado em `app/chamados/services/fio.py:154`, nos ensaios col265.
-
-```diff
-diff --git a/app/chamados/tests/test_raiz_disputa_col265.py b/app/chamados/tests/test_raiz_disputa_col265.py
---- a/app/chamados/tests/test_raiz_disputa_col265.py
-+++ b/app/chamados/tests/test_raiz_disputa_col265.py
-@@ -95 +95 @@
--                for nome in ('_abertas_por_container', '_disputas_e_abertas_por_container',
-+                for nome in ('_disputas_e_abertas_por_container',
-```
-
-LEI-AKITA: origem=app/chamados/services/fio.py:419, testemunha=chamados.juizes.pergunta_viva, RED=volta_i9 e app/api/tests/test_rotulo_da_espera_no_app.py, quem-mais-le=censo do brief, juizes novos=0, padrao=Single Source of Truth.
-
-## 21/12 02:49 · sessao 7ba7144b2bd0 · BO-ROTULO-FILA-DO-VERIF-RF2 · leitura · origem=Code
-
-RESUMO: a | da_i9 9 | da_base 0 | onde: app/chamados/services/fio.py:154
-
-**Os nove vermelhos são atribuíveis à i9.** Há três causas localizadas, e uma reaplicação literal da i9 sobre a main viva conservaria essas causas. `app/chamados/services/fio.py:154,277,404-405`, `app/chamados/services/pergunta_no_app.py:45-54`.
-
-## 1. Classificação dos vermelhos
-
-| Teste e casos | Quantidade | Origem | Teste na main `c63a2ec85` |
-|---|---:|---|---|
-| `test_RED_col265_passivo_com_ancora_publica_decisao` — ambos os subtestes | 2 | i9 | Existe. Causa ausente. `app/chamados/tests/test_raiz_disputa_col265.py:155` |
-| `test_RED_col265_passivo_e_misto_preservam_os_dias_sem_leitura` | 1 | i9 | Existe. Causa ausente. `app/folha/tests/test_retrato_porta_pelo_motivo.py:422-430` |
-| `test_RED_col265_validar_exige_a_pergunta_do_modal_viva_e_sem_ato_no_instante` | 1 | i9 | Existe. Causa ausente. `app/chamados/tests/test_raiz_disputa_col265.py:174-175` |
-| `test_controle_col265_sem_ancora_conserva_desconhecimento` — resposta branca e outro ato | 2 | i9 | Existe. Causa ausente. `app/chamados/tests/test_raiz_disputa_col265.py:160-165` |
-| `test_endpoint_do_app_filtra_por_q_vivas` | 1 | i9 | Existe. A asserção em questão passa por inspeção. `app/chamados/tests/test_contract_pergunta_viva.py:142-160` |
-| `test_nenhum_escritor_fora_do_censo` | 1 | i9 | Existe. Causa ausente. `app/core/tests/test_contract_escritores_estado.py:203-210` |
-| `test_o_par_so_se_escreve_nos_sete` | 1 | i9 | Existe. Causa ausente. `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:244-247` |
-
-Conferidos os mesmos testes por `git show c63a2ec85:<arquivo>`. O resultado de uma execução integral na main está [nao verificado].
-
-### Col265 — seis erros
-
-O dublê carrega exatamente três funções do fio em seu ambiente. A i9 extraiu duas dependências adicionais, `_abertas_por_container` e `_universo_das_disputas_do_fio`, que ficaram ausentes desse ambiente. `app/chamados/tests/test_raiz_disputa_col265.py:94-96`, `app/chamados/tests/e4_apoio.py:14-20`, `app/chamados/services/fio.py:154,277`.
-
-Na base e na main viva, os respectivos corpos estavam contidos nas funções carregadas pelo dublê. A análise indica erro de resolução de nome no ensaio. A exceção final do traceback está [nao verificado]. `7ee6c8afc:app/chamados/services/fio.py:137-158,268-284`, `c63a2ec85:app/chamados/services/fio.py:137-158,260-276`.
-
-### Endpoint — um vermelho
-
-O teste procura literalmente `q_vivas` nos primeiros 600 caracteres da função. A posição inicial da palavra, contada a partir de `def`, é: [nao verificado]
-
-| Versão | Posição | Asserção | Referência |
-|---|---:|---|---|
-| Main viva | 551 | Passa | `c63a2ec85:app/chamados/services/pergunta_no_app.py:45-54` |
-| Base i8 | 576 | Passa | `7ee6c8afc:app/chamados/services/pergunta_no_app.py:45-53` |
-| i9 | 621 | Falha | `app/chamados/services/pergunta_no_app.py:45-54` |
-
-A inclusão de `hoje=None` e do import de `partial` pela i9 deslocou o filtro para fora da janela textual. O controle vermelho de x_2 é compatível com essa regressão. `app/chamados/tests/test_contract_pergunta_viva.py:158-160`, `app/chamados/services/pergunta_no_app.py:45-54`.
-
-## 2. Selos de escritores — dois vermelhos
-
-A i9 introduziu um novo sítio de atribuição ao par, dentro de `carga_dos_cartoes_do_fio`. `app/chamados/services/fio.py:401-405`.
-
-- **P13:** a atribuição a `respondida_em` casa diretamente com a expressão regular do censo. `app/core/tests/test_contract_escritores_estado.py:165-183`.
-- **SETE:** ambas as atribuições são detectadas pela varredura AST, e o sítio está ausente das permissões de escrita e memória. `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:50-63,132-139,213-233`.
-
-A main viva liga a carga diretamente ao agrupamento das perguntas, sem essas duas atribuições. O censo da base permanece coerente quanto a esse sítio. `c63a2ec85:app/chamados/services/fio.py:330-349`.
-
-Se forem mantidas as atribuições em memória, será necessário declarar e justificar o sítio nos dois selos. A persistência indevida do par está [nao verificado]. `app/core/tests/test_contract_escritores_estado.py:203-210`, `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:224-233`.
-
-## 3. Decisão pelo LAÇO
-
-**DECIDIDO PELA LEI CLAUDE.md 7b, PARADA 3(c): CONTINUAR | contestavel.** `CLAUDE.md:212-219`.
-
-Refazer a junção sobre `c63a2ec85`, com cura localizada das três causas identificadas, e repetir o recorte e a volta. A intervenção preserva os REDs de B1, B2 e B3 exigidos pelo laço_i8. `app/api/tests/test_rotulo_da_espera_no_app.py:428,477,497,522`.
-
-- **Reduzir:** deixaria pendentes as obrigações do laço_i8. `CLAUDE.md:163-167`.
-- **Redesenhar:** as causas identificadas admitem correções localizadas, de acordo com MENOS-E-MAIS. `CLAUDE.md:175-179`.
-- **Pouso:** condicionado à suite verde. `CLAUDE.md:171-174`. [nao verificado]
-
-Custo executado da cura e resultado da nova volta [nao verificado].
-
-_6067 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6070 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
