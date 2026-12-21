@@ -1,7 +1,233 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 11:48** · publicado em **21/12/2026 11:47** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:51** · publicado em **21/12/2026 11:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 11:51 · sessao 53413f3f5fd8 · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO em banco de teste e Chromium | onde: app/manage.py:11
+
+## Cura entregue na cópia
+
+- A volta preserva empresa, mês e ano em POST comum, HTMX e na lista de HE. (`app/folha/views.py:147-155`, `:278`)
+- As duas telas apresentam a ação conforme `estado_da_porta`. O polling atualiza o botão e descarta respostas atrasadas. (`app/folha/views.py:324-357`, `app/templates/folha/_estado_da_porta.html:11-39`)
+- O percurso de geração conserva o download, os avisos e a trilha do operador. (`app/folha/views.py:293-322`)
+
+## Censo das dez voltas
+
+| Situação | Destino | Onde |
+|---|---|---|
+| Sem permissão | Dashboard | `views.py:129` |
+| Método inválido | Exportar | `views.py:131` |
+| Entrada inválida | Exportar | `views.py:143` |
+| Conferência ou recusa | Tripla preservada | `views.py:172` |
+| Integração inválida | Tripla preservada | `views.py:179` |
+| Sem fechamento | Tripla preservada | `views.py:202` |
+| Todos retidos por HE | Lista com volta parametrizada | `views.py:278` |
+| Sem eventos | Tripla preservada | `views.py:279` |
+| Layout inválido | Tripla preservada | `views.py:283` |
+| TXT gerado | Attachment | `views.py:306` |
+
+As guardas de autenticação e empresa inexistente continuam nas linhas 125 e 146 de `app/folha/views.py`.
+
+## RED e mutantes
+
+Os ensaios de origem reproduzem empresa 4, competências 11 e 12/2026, calendário em 21/12, dois cliques humanos e execução do job entre eles. (`app/folha/tests/test_fechamento_para_folha.py:634-778`)
+
+| Mutante solicitado | Asserção que deve detectá-lo |
+|---|---|
+| Restaurar redirect sem parâmetros | Seletores na volta real. `test_fechamento_para_folha.py:734` |
+| Remover polling ou fixar rótulo | Pedido GET e transição para Gerar TXT. `test_fechamento_para_folha.py:748` |
+| Disparar POST automaticamente quando pronta | Ausência de POST antes do clique e zero exportações. `test_fechamento_para_folha.py:752-759` |
+| Suprimir proteção contra resposta atrasada | Aborto e conservação do novo recorte. `test_fechamento_para_folha.py:407` |
+
+Cobertura adicional das recusas, HE e cinco estados em `app/folha/tests/test_porta_sem_beco.py:99`, `:463`, `app/folha/tests/test_he_retem_so_o_colab.py:312` e `app/folha/tests/test_porta_estado_na_tela.py:33`.
+
+**Validação pendente.** A tentativa de executar a suíte parou na importação de `django.core`. A sintaxe Python e JavaScript foi conferida. RED, verde e mutantes no banco de teste e Chromium permanecem [nao verificado]. (`app/manage.py:11-15`)
+
+## RELATO — invalidação de TXT
+
+Reabrir período atua sobre a tranca, a fila e os fechamentos aprovados. O escritor da invalidação já existe e exige motivo, preservando conteúdo, hash e autoria. Falta a ação administrativa que o invoque e trate a vigência de um TXT invalidado sem substituta. (`app/ponto/services/fechamento.py:1791-1811`, `app/folha/models.py:143-171`, `app/folha/export.py:700-706`)
+
+Respondem L-092, L-113 e O99. (`app/docs/LEIS.md:127`, `:160-161`, `app/docs/BACKLOG.md:1435`)
+
+**Entrega:** diff disponível para o wrapper. Foi necessário adaptar também o mock de `app/folha/tests/test_raiox_dias_deriva.py:68`. O commit único fica a cargo do wrapper, conforme a proibição expressa de `git commit` no brief.
+
+## 21/12 11:51 · sessao 13570c2d405f · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado | proximo: resolver a reversao conjunta 11/12 antes do apply | onde: app/docs/BACKLOG.md:1654,1845
+
+## (a) Rito do mensal
+
+**A porta do recálculo existe. A reversão completa para 11/12 está pendente.** Os dois scripts de reversão fixam a competência 10/2026. `bin/snapshot_relavratura_10_2026.py:25,62`; `bin/restore_relavratura_10_2026.py:32-33`.
+
+| Ordem | Ato | Referência |
+|---|---|---|
+| 1 | Conferir exportação, tranca e guarda por empresa | `app/ponto/services/fechamento.py:1880-1932` |
+| 2 | Fotografar FM e DiaPago das duas competências e provar a reversão | `app/docs/BACKLOG.md:1654,1845` |
+| 3 | Executar o recálculo 11, depois 12 | `app/ponto/management/commands/recalcular_fechamento.py:77-132` |
+| 4 | Provar preservação por hash e publicar prova de frota | `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-24` |
+| 5 | Carimbar a conferência e colher PODE-EMITIR | `app/folha/porta_export.py:1367-1407` |
+
+### Snapshot e reversão
+
+Lacunas dos instrumentos existentes:
+
+- **Competência e caminho fixos.** Nenhum parâmetro de mês ou ano nos scripts. O snapshot geral também sobrescreve o JSON de destino. `bin/snapshot_relavratura_10_2026.py:25,62-64`; `bin/restore_relavratura_10_2026.py:31-34`.
+- **FM incompleto.** Faltam `motivos_espelho`, `causa_espelho`, `previsto_em` e `derivado_em`. O escritor atual grava os quatro. `app/docs/BACKLOG.md:1845`; `app/ponto/services/fechamento.py:1431-1434`.
+- **DiaPago incompleto.** A foto e a volta abrangem `motor`. Desde a comp 10 o recálculo também tenta lavrar `oraculo`. `bin/snapshot_relavratura_10_2026.py:34`; `bin/restore_relavratura_10_2026.py:85-86`; `app/ponto/services/fechamento.py:1495-1532`.
+- **Restore pode falhar em FM aprovado.** O script usa `save()`, sujeito à recusa do modelo. Seu DRY apenas monta os objetos diários. `bin/restore_relavratura_10_2026.py:66-81`; `app/ponto/models.py:498-508`.
+- O par `snapshot_o263_comp10.py` / `restore_o263_comp10.py` já resolve a FK por `attname` e protege a foto contra sobrescrita, mas tem competência e alvo fixos, além das lacunas de campos do FM e da versão oráculo. `bin/snapshot_o263_comp10.py:40-66,81-83`; `bin/restore_o263_comp10.py:23-27,50-56`.
+
+A reversão mensal tem a seguinte interface existente (`app/ponto/services/fechamento.py:1698-1756`):
+
+```python
+restaurar_fechamento(
+    cid, mes, 2026, campos_anteriores,
+    motivo="Reversao INTERVALO-PRE-ASSINALADO-CONTRATO",
+    retornar_motivo=True,
+)
+```
+
+Essa operação repõe campos de um FM existente, exige motivo, recusa competência na guarda e atualiza o carimbo de alteração. A recuperação do DiaPago e das linhas nascidas continua dependendo da reversão conjunta. `app/ponto/services/fechamento.py:1724-1756`.
+
+**PAREI no snapshot anterior.** Comando completo de snapshot/restore 11/12, parametrizado e com round-trip comprovado, [nao verificado].
+
+### Comandos do recálculo, condicionados à reversão pronta
+
+Conferência seca:
+
+```bash
+docker exec saas_core python manage.py tenant_command recalcular_fechamento --schema=juliani --mes 11 --ano 2026
+docker exec saas_core python manage.py tenant_command recalcular_fechamento --schema=juliani --mes 12 --ano 2026
+```
+
+Se todas as empresas passarem pela conferência de escopo do item (b):
+
+```bash
+docker exec saas_core python manage.py tenant_command recalcular_fechamento --schema=juliani --mes 11 --ano 2026 --apply
+docker exec saas_core python manage.py tenant_command recalcular_fechamento --schema=juliani --mes 12 --ano 2026 --apply
+```
+
+Sem `--empresa`, o escritor percorre a união dos universos das empresas. Havendo empresa protegida, usar `--empresa ID` somente nos alvos liberados. `--colabs` vazio seleciona a competência inteira. `app/ponto/management/commands/recalcular_fechamento.py:77-97,110-132`; `app/ponto/services/fechamento.py:550-566`.
+
+O JSON produzido pelo apply é posterior à escrita e cobre as rubricas do FM. A ausência desse arquivo pode ocorrer mesmo após o recálculo. `app/ponto/management/commands/recalcular_fechamento.py:57-70,117-150`.
+
+## (b) Guarda e hash
+
+**Divergência importante em relação à premissa da pergunta.** A guarda vigente protege as empresas com exportação vigente na competência cadastrada. A cópia contém somente `(9, 2026)` na `GUARDA_COMPETENCIA`. A L-113 permite recalcular competências exportadas sem essa guarda, inclusive trancadas ou pagas. `app/ponto/services/fechamento.py:39-53,700-710,855-857,1920-1932`.
+
+Portanto, para cumprir o corte solicitado, a seleção anterior ao apply precisa consultar:
+
+- `competencia_entregue(empresa_id, mes, ano)` — `app/folha/export.py:668-708`.
+- `competencia_trancada(empresa_id, mes, ano)` — `app/ponto/services/fechamento.py:1832-1838`.
+- `GUARDA_COMPETENCIA` — `app/ponto/services/fechamento.py:39-53`.
+
+A preservação automática de exportadas/trancadas 11/12 por uma flag específica do recálculo está [nao verificado]. Os estados atuais dessas competências também estão [nao verificado].
+
+**Hash antes/depois:**
+
+- FM por empresa/competência — `lavrar_dias_pagos.Command()._hash_dos_fechamentos(empresa, mes, ano)`. `app/ponto/management/commands/lavrar_dias_pagos.py:54-80`.
+- TXT — comparar o `hash_sha256` registrado com `hash_do_txt(conteudo)` e preservar o conjunto de registros. `app/folha/export.py:568-579`; `app/folha/models.py:75-86,143-163`.
+- DiaPago — conferir a integridade das linhas das versões motor e oráculo. O hash integral diário reutilizável por competência está [nao verificado]. `bin/snapshot_relavratura_10_2026.py:34-43,66`; `app/ponto/services/fechamento.py:1495-1532`.
+
+Valores dos hashes de PROD: [nao verificado].
+
+## (c) PODE-EMITIR por empresa
+
+Depois do recálculo e da prova de frota, a porta existente para renovar a conferência é:
+
+```bash
+docker exec saas_core python manage.py tenant_command selo_leitores_no_mesmo_numero --schema=juliani --mes 11 --ano 2026 --origem manual
+docker exec saas_core python manage.py tenant_command selo_leitores_no_mesmo_numero --schema=juliani --mes 12 --ano 2026 --origem manual
+```
+
+O comando mede e lavra o carimbo das empresas ativas. `--empresa ID` restringe a conferência. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:66-94,250-257`.
+
+`estado_da_porta` exige carimbo de hoje, da tentativa vigente concluída, com zero divergência. `app/folha/porta_export.py:1367-1407`.
+
+### Sonda de leitura
+
+Payload para o envelope existente, seguindo a mesma chamada de `classificar_export` usada pelo gerador. Inclui as verificações de fechamento, integração, linhas e layout da porta real. `app/folha/views.py:165-213,255-283`.
+
+```python
+from collections import Counter
+from colaboradores.models import Empresa
+from ponto.models import FechamentoMensal
+from ponto.services.fechamento import recalcular_fechamento_mes
+from folha.export import (
+    classificar_export, montar_linhas_export,
+    validar_layout_dominio, codigo_no_sistema_dominio,
+)
+from folha.porta_export import estado_da_porta, PRONTA
+
+for mes in (11, 12):
+    for emp in Empresa.objects.order_by("pk"):
+        try:
+            gravados = dict(FechamentoMensal.objects.filter(
+                colaborador__empresa=emp, mes=mes, ano=2026,
+                status__in=("aberto", "aprovado"),
+            ).values_list("colaborador_id", "turnos_abertos"))
+
+            fechs = list(recalcular_fechamento_mes(
+                mes, 2026, empresa_id=emp.pk,
+                somente_leitura=True, retornar_objeto=True,
+            ).values())
+
+            itens = classificar_export(
+                emp, mes, 2026, fechamentos=fechs,
+                abertos_gravados=gravados,
+            )
+            entra = sum(i["status"] == "entra" for i in itens)
+            fora = Counter(
+                i["motivo"] for i in itens if i["status"] == "fora"
+            )
+            e = estado_da_porta(emp, mes, 2026)
+            carimbo = e["carimbo"]
+            motivos = []
+
+            if e["codigo"] != PRONTA:
+                motivos.append(e["codigo"])
+            if not gravados:
+                motivos.append("sem_fechamento")
+
+            try:
+                codigo_no_sistema_dominio(emp)
+                linhas, _ = montar_linhas_export(
+                    emp, mes, 2026, itens=itens, fechamentos=fechs,
+                )
+                if not linhas:
+                    motivos.append("sem_eventos")
+                if validar_layout_dominio(linhas):
+                    motivos.append("layout_invalido")
+            except ValueError:
+                motivos.append("integracao_ou_montagem")
+
+            print(
+                f"PODE-EMITIR emp{emp.pk} {mes:02d}/2026 "
+                f"{'SIM' if not motivos else 'NAO'} "
+                f"porta={e['codigo']} "
+                f"carimbo={carimbo.data_ref if carimbo else '-'} "
+                f"universo={len(itens)} entra={entra} "
+                f"fica={sum(fora.values())} motivos_fica={dict(fora)} "
+                f"impedimentos={motivos}"
+            )
+        except Exception as exc:
+            print(f"PODE-EMITIR emp{emp.pk} {mes:02d}/2026 "
+                  f"[nao verificado] erro={type(exc).__name__}")
+```
+
+Execução pelo Code em PROD, com o payload salvo por ele:
+
+```bash
+bin/sonda_leitura.sh /caminho/sonda_pode_emitir.py
+```
+
+O envelope executa `tenant_command shell --schema=juliani` e aceita um único arquivo Python, sem `--sombra` para PROD. `bin/sonda_leitura.sh:56-71,235-240`.
+
+`he_sem_decisao` já integra os motivos retornados pelo juiz real. `app/folha/export.py:1110-1152`.
+
+**PODE-EMITIR 11 e 12 por empresa, contagens e motivos atuais:** [nao verificado]. Sonda acima conferida por leitura do código, execução [nao verificado].
 
 ## 21/12 11:48 · sessao 6b16e8930f27 · O121 · leitura · origem=Code
 
@@ -1344,86 +1570,4 @@ A lei responde:
 
 **DECIDIDO PELA LEI ENTRADA-DE-OBRA: registrar a leitura no RELATO, sem abrir obra de invalidação.** O anexo não apresenta caso real de TXT emitido por engano [nao verificado]. Aplica-se a saída existente e a avaliação de impacto. [CLAUDE.md:233](CLAUDE.md:233), [app/docs/CORTES.md:927](app/docs/CORTES.md:927).
 
-## 21/12 11:23 · sessao 302192aa7bde · PORTA-MEDE-A-QUE-VAI-SAIR · leitura · origem=Code
-
-RESUMO: achado | proximo: aviso e lista ao DP | onde: app/folha/models.py:143
-
-### (a) Reabrir período resolve?
-
-**Não.** A reabertura exige permissão e motivo, registra a auditoria, desativa a tranca e devolve os fechamentos aprovados ao estado aberto. A `ExportacaoDominio` permanece intacta. (`app/ponto/views.py:1546-1574`, `app/ponto/services/fechamento.py:1791-1811`)
-
-A competência continua exportada enquanto houver TXT vigente válido, conforme o juiz `competencia_entregue`. (`app/ponto/services/fechamento.py:1894-1903`, `app/folha/export.py:700-706`)
-
-### (b) O que falta para invalidar pela tela?
-
-- Já existe o escritor único `invalidar`, com motivo obrigatório, data, autoria, antes/depois e preservação do conteúdo e hash. (`app/folha/models.py:143-171`)
-- Falta expor a ação ao administrador autorizado. O histórico oferece apenas download e PDF. O comando `regerar_txt_dominio` invalida o anterior quando registra um substituto. (`app/templates/folha/historico_exportacoes.html:26-32`, `app/folha/management/commands/regerar_txt_dominio.py:118-129`)
-- Para cumprir integralmente a LEI-AKITA 7, falta garantir autoria obrigatória e atomicidade entre invalidação e auditoria. Hoje `por=None` é aceito e uma falha na auditoria pode ser engolida. (`CLAUDE.md:26-28`, `app/folha/models.py:143-170`, `app/core/observ.py:94-110`)
-- Há outro achado de código. O juiz da competência reconhece a revogação sem substituta, mas o histórico ainda classificaria esse arquivo como vigente e ofereceria seu download. (`app/folha/export.py:703-706`, `app/folha/models.py:203-226`, `app/folha/views.py:578-605`)
-
-### (c) Qual lei responde?
-
-- **L-092 — NÃO RESPONDE à invalidação.** “COMPETENCIA EXPORTADA NAO MUDA O GRAVADO”. Disciplina o gravado, com alcance posteriormente restringido às competências guardadas. (`app/docs/LEIS.md:127`, `app/docs/LEIS.md:161`)
-- **L-113 — RESPONDE à substituição.** “Se o export ficou diferente, refaz.” Preserva a versão anterior e a trilha. A autorização para revogação isolada pelo administrador permanece sem definição expressa nessa lei. (`app/docs/LEIS.md:160`)
-- **O99 — RESPONDE à invalidação com substituição.** “TXT novo com hash, anterior invalidado pela porta e nunca apagado”. Prevê correção comprovada antes do pagamento/importação e encaminhamento da diferença ao DP depois do pagamento. (`app/docs/BACKLOG.md:1435`)
-
-A semântica da revogação sem substituta já está implementada no juiz K6, que passa a considerar a competência não entregue. (`app/folha/export.py:668-706`)
-
-### (d) ENTRADA-DE-OBRA — três perguntas
-
-1. **Já faz?** A substituição com invalidação existe. A revogação isolada tem suporte no modelo, faltando a ação humana pela tela. (`app/folha/models.py:143-171`, `app/folha/urls.py:20-36`)
-2. **Quanto afeta?** O caso de origem registra dois cliques, zero TXT e zero colaboradores afetados (anexo fornecido `x_1_aval.txt:3-4`). Impacto específico de TXT gerado por engano: **[nao verificado]**.
-3. **Cabe na origem?** Aviso e lista ao DP permitem tratar a ocorrência operacional, verificando se houve importação ou pagamento. A alteração efetiva de vigência exige o escritor existente. (`CLAUDE.md:175-180`, `app/docs/BACKLOG.md:1435`, `app/folha/models.py:143-171`)
-
-**DECIDIDO PELA LEI ENTRADA-DE-OBRA-1112-1620: saída simples, aviso e lista ao DP | contestável.** Falta impacto comprovado para abrir obra. (`CLAUDE.md:233-238`)
-
-**Histórico total:** TXT gerados [nao verificado]. TXT invalidados [nao verificado].
-
-
-
-## 21/12 11:22 · sessao aef9f42817d6 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | proximo: construtor na primeira vaga livre, sobre a e5c, com brief corrigido | onde: app/docs/RELATO.md:1409
-
-**AVAL CONFERIDO — INTERVALO-CONSTROI-JA-2112-1120.** Verde para construção, com as correções de redação abaixo. O `!` explícito e o corte Ronald satisfazem as condições de autorização do motor. `CLAUDE.md:119,189-192,208-211` [nao verificado]
-
-### 1. Conferência da lei viva
-
-- **O49, L-031 e L-032:** conferem. Pausa não batida, marca False, desconta o cadastrado, sem indenização nem HE decorrente da pausa. Marca True preserva a indenização do suprimido. `app/docs/BACKLOG.md:1513` · `app/docs/LEIS.md:79-82`
-- **Adendo da O54:** preservar o dia pagável quando falta somente a batida do intervalo, com a pergunta aberta sem bloquear a folha. `app/docs/BACKLOG.md:1522`
-- **Revogações:** o corte atual supera expressamente a opção A de 19/12, a espera de trilha do E3-METADE e a proibição de leitura da flag da O60, nos limites desta fatia. `app/docs/CORTES.md:823` · `app/docs/PROMPTS.md:38` · `app/docs/BACKLOG.md:1545` · `CLAUDE.md:208-211`
-- **L-110:** RED pela regra, DIFF e comparação com holerite como impacto. Confere. `app/docs/LEIS.md:138`
-
-### 2. Correções de redação
-
-1. **Batida a menor.** O 2207 está corretamente citado. Escrever que o comportamento vigente fica preservado nesta fatia. A divergência preexistente da tolerância de 10 minutos perante a L-031 complemento continua fora deste escopo, conforme a conferência anterior. `app/docs/PROMPTS.md:3704` · `app/docs/LEIS.md:80` · `app/ponto/motor_calculo_v2.py:3084` · `app/docs/RELATO.md:1394`
-2. **Brief x_2.** Substituir a abertura sobre a main após o pouso da NOTURNO pela construção imediata sobre `34becde3f`, cópia e5c. A dependência entre as duas obras permanece no pouso. A base está confirmada documentalmente em `app/docs/RELATO.md:1409`.
-3. **Escala marcada.** A preservação minuto a minuto deve ser aferida contra a base e5c para isolar o efeito desta fatia. `app/docs/RELATO.md:1409-1410` · `app/docs/LEIS.md:138`
-4. **Sonda.** A origem dos números históricos é a parte B de x_3, conforme o anexo fornecido. A atribuição a x_1 no texto de x_2 está incorreta. [nao verificado]
-
-### 3. Base e contagens
-
-A volta_e5c está registrada como verde às 11:09, sobre `34becde3f`, com 21.170 testes contabilizados, 104 skipped, 28 xfail e zero vermelhos. `app/docs/RELATO.md:1415`
-
-A identidade Git da cópia e o resultado original da execução estão [nao verificado].
-
-| Medida | Conferência |
-|---|---|
-| 165 pessoas, 369 h, 159 com pausa fixa | Coincide com x_3. [nao verificado] |
-| 116 marcadas pagas pelo DP, 74 sem diferença | Coincide com x_3. [nao verificado] |
-| Cerca de 24 não marcadas pagas pelo DP | Coincide com x_3. [nao verificado] |
-| Quantas das 165 zeram, três casos escolhidos e impacto da comp. 12 | [nao verificado] |
-
-Os REDs te#187 e te#177 correspondem aos casos de origem da O49. `app/docs/BACKLOG.md:1513`
-
-### 4. Cuidados obrigatórios do brief
-
-- Preservar a invariante HE/intra ajustando trabalhado e base da HE conjuntamente com a indenização. `app/ponto/motor_calculo_v2.py:2018-2056,3093-3094`
-- Garantir coerência do desconto com o noturno e os segmentos consumidos pelo cálculo. A projeção de x_2 precisa dessa conferência antes de servir como DIFF conclusivo. `app/ponto/motor_calculo_v2.py:2087-2123,1114-1125` · `app/ponto/calculador/alimentacao.py:37-79`
-- Excluir SDF e competências exportadas do ato de escrita, com reversão capturada antes do recálculo. `app/docs/LEIS.md:81,144` · `CLAUDE.md:189-192`
-
-**PROIBIDO:** nenhum conflito impeditivo identificado no aval, considerando as correções acima e seu escopo literal. `CLAUDE.md:29-32,119,162-174,189-192`
-
-**DECISÃO:** seguir para construção. A aprovação do pouso permanece condicionada ao PRONTO da fatia. `CLAUDE.md:162-174` [nao verificado]
-
-_6177 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6179 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
