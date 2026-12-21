@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 10:07** · publicado em **21/12/2026 10:07** (UTC-3)
+> Ultima resposta processada: **21/12/2026 10:12** · publicado em **21/12/2026 10:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 10:12 · sessao 244cf8438bb3 · - · - · origem=Ronald (tmux)
+
+**Subtotal 12/12 fichas nominais:** 10 permanecem, 0 saíram, 0 duplicadas internas e 2 com violação ou cura [nao verificado]. Base nominal x_2, conferida em `app/docs/RELATO.md:3747`.
+
+| ID | Pergunta e camada do leitor irregular | Disposição e código vivo |
+|---|---|---|
+| FE05 | Oferta de agendamento, C3 | Permanece. `app/ferias/models.py:233-234`, `app/templates/ferias/saldo.html:46`. |
+| FE06 | Venda e quantidade, C3 | [nao verificado]. O preview calcula quantidade solicitada e consulta teto publicado. `app/core/views_ia.py:544-552`, `app/ferias/models.py:237-242`, `app/ferias/services.py:337-357`. |
+| FE07 | Elegibilidade da exclusão, C3/porta | Permanece. A porta decide pela contagem do mesmo conjunto de estados vivos. `app/ferias/models.py:245-246,296-307`, `app/ferias/services.py:881-894`. |
+| FE08 | Oferta de cancelamento comum, C3 | Permanece no template. `app/templates/ferias/saldo.html:70-77`, `app/ferias/models.py:334-341`, `app/ferias/views.py:846`. Escritor sob trava possui universo próprio. `app/ferias/services.py:661-674`. |
+| FE09 | Estado elegível para cancelamento administrativo, C3/porta | Permanece. A fila declara a duplicidade entre `RECUSA_*` e `pode_cancelar_admin`. `app/docs/BACKLOG.md:2558`, `app/ferias/models.py:296-307,344-355`, `app/ferias/services.py:695-696`. A cura `96796e7a` impediu cancelamento duplo e preservou a dívida da regra. `app/docs/BACKLOG.md:2321`. |
+| FE25 | Seleção dos períodos vencendo, C3 | Permanece. `app/ferias/views.py:65-75,761-776`, `app/relatorios/services.py:312-321`, `app/ferias/models.py:255-261`. |
+| PA03 | Universo pago/devido e classificação, C2/C3 | [nao verificado]. Comando mede lista explícita e correção de folgas mede competências afetadas pela edição. Ambos chamam autoridade de recálculo. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-144`, `app/escala/folgas.py:794-853`. |
+| PA10 | Oferta de cancelamento, C3 | Permanece. A vista de autoria filtra enviadas e não canceladas antes de decidir `not p.feito_em`. A porta decide pela mesma condição nesse universo. `app/pautas/services.py:322-338,352-371`, `app/pautas/views.py:58`. |
+| CF02 | Ordem dos elos encadeados, C3 | Permanece. A sombra percorre novamente o grafo de gatilhos, exigindo mesma ordem. `app/config/crons.py:1962-2007,2077-2095`. Igualdade integral do universo simulado [nao verificado]. |
+| IN06 | Recorte temporal aceito, C3 | Permanece. A autoridade devolve `data_fim` e o template transmite `hoje`, alterando o recorte do detalhe e PDF. `app/inteligencia/views.py:32-51,72,166-199,240,517`, `app/templates/inteligencia/index.html:33,255`. |
+| IN07 | Custo VT e custo VA, C3 | Permanece. VT possui autoridade `custo_mensal` em `app/colaboradores/models.py:821-826`, repetida em `app/inteligencia/views.py:152,460`. VA possui dois respondedores, painel e detalhe em `app/inteligencia/views.py:155-160,474-481`. Autoridade VA independente [nao verificado]. |
+| IN08 | Limiar de alerta HE, C3 | Permanece. Mesmo limiar `horas_extras__gt=10` no painel e detalhe. `app/inteligencia/views.py:126,388`. |
+
+**Contagem C3 neste recorte:** 10 fichas, 11 perguntas componentes se contabilizados VT e VA individualmente. Dessas, três pertencem às nove perguntas do x_1 — FE05, FE08 e FE25/TELA-107. As outras oito são adicionais. As fórmulas de CO18/CO48 incidem nos mesmos sítios de custo da IN07. `app/inteligencia/views.py:147-161,451-486`.
+
+TELA-49 e envio de confirmação possuem perguntas diferentes das 35 fichas nominais. `app/ferias/models.py:98-105`, `app/templates/relatorios/ferias_vencendo.html:50-53`, `app/ferias/views.py:938-956`, `app/templates/ferias/_secao_colab.html:124-125`. Correspondência com as demais 588 fichas da P0 [nao verificado].
+
+PA10 tem escritas humanas e automáticas de `feito_em` e `lido_em` em funções distintas do mesmo service. O tripwire existente considera o arquivo como escritor canônico. A equivalência dos atos humano e automático para contagem de C0 requer resolução [nao verificado]. `app/pautas/services.py:245-258,274-319`, `app/pautas/tests/test_contract_um_escritor.py:18-19,41-60`.
+
+## 21/12 10:11 · sessao f9df125ba133 · - · - · origem=Ronald (tmux)
+
+| ID | Pergunta | Camada e disposição | Prova viva |
+|---|---|---|---|
+| H15 | Quantos minutos fixos de HE declara o template? | C1 autoridade, **permanece**. Camada formal do produtor de DNA [nao verificado]. | O produtor repete a conversão do juiz, sendo chamado pela porta de geração. `app/escala/models.py:319-333`, `app/ponto/management/commands/gerar_celulas.py:128-131,349`, `app/ponto/portas/celula.py:1419,1471,1480`. |
+| NE2 | Qual o limite da âncora? | C1, **permanece**, dois respondedores elementares, um usado no caminho C3. | `app/escala/models.py:1085-1118`, `app/escala/services/fase_na_tela.py:23-25`. |
+| NC4 | Qual resposta admite validação em lote sob trava? | C2 autoridade, C3 CLI, **permanece**. | O CLI usa classe genérica, que aceita escolha afirmativa em A, enquanto o lote a classifica em C. `app/chamados/juizes.py:2244-2257`, `app/chamados/services/validacao.py:1223,1244,1347-1383`, `app/chamados/management/commands/validar_classe_a.py:41,79-82,128-132`. |
+| NK25 | Qual associação de código é inequívoca e qual unidade fica? | C1 autoridade, C3 PDF, **permanece** quanto ao rótulo. | O vínculo recusa catálogo ambíguo, porém o PDF escolhe descrição por sobrescrita do dicionário quando não há FK. A unidade vem corretamente de `r.tipo`. `app/folha/rubricas.py:11-31`, `app/folha/models.py:54-61,261-277`, `app/folha/pdf_export.py:86-101,117-119`. |
+| NK28 | Quando a tentativa é falha, divergente ou zero? | C2/C3, **[nao verificado]**. | Sítio atual consome estado publicado. Prova de ocorrência histórica ou cura ausente. `app/folha/porta_export.py:1237-1254,1367,1428-1434`, `app/docs/RELATO.md:1790`. |
+| NK30 | Como repartir vigências e combinar resultados? | C2 autoridade, C3 consumidor, **saiu**. | Extração de `apurar_por_fatia` descrita em `app/ponto/services/fechamento.py:167-209`, chamado pela folha `:991-994` e pelo espelho `app/ponto/services/espelho.py:1223-1229`. Ramo sem vigência preserva universo explicitamente autorizado de batidas `:1231-1246`. A data de retirada posterior ao P0 [nao verificado]. |
+| NK31 | Quando aplicações empatam e qual consequência? | C1 autoridade, C3 apresentação, **permanece**. | Contador considera apenas linhas ativas, enquanto juiz exige vigência na competência. Alerta anuncia piso legal mesmo quando uma linha não é vigente. `app/core/services/aplicacao_convencao.py:51-64`, `app/core/views_config.py:377-385`, `app/core/regua_cct.py:254-274`, `app/templates/core/config/aplicacoes.html:47-51,67-71`. |
+
+**Subtotal C5:** cinco permanecem, uma saiu, uma [nao verificado], zero duplicadas.
+
+**NE2.** `teto_da_ancora`, função autônoma que retorna uma data, repete a expressão interna de `recusa_ancora_futura`. O único chamador direto encontrado é `ancora_da_marcacao`, que alimenta `fase_sugerida` e a view. A tela consome a âncora proposta. `app/escala/services/fase_na_tela.py:23-37,72,86`, `app/colaboradores/views_fase.py:60,64,119-134`, `app/templates/colaboradores/partials/_fase_12x36.html:19,26,34,38,43`. Leitores diretos da recusa canônica são a porta de vínculo e comando retroativo. `app/colaboradores/services/vinculo.py:162-165`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:185-189`.
+
+Contar NE2 uma vez, na pergunta elementar C1, com o recálculo situado no caminho C3. Impacto produtivo [nao verificado].
 
 ## 21/12 10:07 · sessao 184af391904d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1341,123 +1384,4 @@ Os quatro vínculos estão atualmente ativos, sem fim e cobrindo os 214 dias. A 
 
 A identidade entre o roteiro raspado x_1 e o executável x_4, cujo hash foi informado no cabeçalho de `x_2_corrida_sem_celula.txt:1`, permanece [nao verificado].
 
-## 21/12 09:43 · sessao 056a16861ca0 · NOTURNO-NAO-APURADO · construtor · origem=Code
-
-RESUMO: curado | proximo: Code rodar módulo na pista | onde: app/ponto/tests/test_o280_bateria_da_lei.py:5534
-
-**Causa confirmada pela fonte: defeito do teste.** [nao verificado]
-
-- `lavrar()` usa `versao='motor'` por padrão. `app/ponto/services/dia_pago.py:164`
-- Cada lavratura constrói novas instâncias e, numa transação, apaga as linhas anteriores e executa `bulk_create()`. A substituição com novo PK faz parte do desenho do escritor. `app/ponto/services/dia_pago.py:377,393-395`
-- A chave utilizada na correção corresponde à restrição de unicidade do modelo. `app/ponto/models.py:391`
-
-## Diff entregue
-
-`app/ponto/tests/test_o280_bateria_da_lei.py:5534`
-
-```diff
-- linha.refresh_from_db()
-+ linha = DiaPago.objects.get(colaborador=self.c['D12'], mes=10, ano=2026, data=d, versao='motor')
-```
-
-A asserção de `horas_noturnas` permanece integral, com `places=4`, na linha 5535.
-
-## Censo e RED
-
-- Único `refresh_from_db()` introduzido no diff da e5: o corrigido na linha 5534.
-- Os outros dois encontrados nos cinco módulos referem-se a objetos distintos. `app/ponto/tests/test_o280_bateria_da_lei.py:1989`, `app/ponto/tests/test_he100_dia_sem_previsto.py:103`.
-- O contrato existente de lavrar duas vezes exige substituição sem duplicação de linhas. `app/ponto/tests/test_dia_pago_soma.py:159-166`.
-- **Mutante da e5b:** restaurar `linha.refresh_from_db()`. O anexo x_1 evidencia o ERROR `DiaPago.DoesNotExist` nessa linha.
-- **Mutante da regra e5:** remover o portão do par duplicado em `app/ponto/calculador/periodo.py:739-745`. A asserção do contador em `app/ponto/tests/test_o280_bateria_da_lei.py:5530` deve falhar. Execução isolada desse mutante [nao verificado].
-
-## Suite real [nao verificado]
-
-Sintaxe e `git diff --check` passaram. Django real [nao verificado]. O wrapper proíbe banco, Docker e rede, e o Python local não dispõe de `django.core` (`app/manage.py:11`).
-
-Comando para a sessão, após o commit: [nao verificado]
-
-```bash
-bash ../bin/suite.sh \
-  --dir /home/ronald/wt-codex-noturno-nao-apurado-082411 \
-  --only "ponto.tests.test_o280_bateria_da_lei" \
-  --parallel 1
-```
-
-Porta canônica: `bin/suite.sh:26,226-232,895-896`.
-
-**LEI-AKITA:** origem=app/ponto/tests/test_o280_bateria_da_lei.py:5534, testemunha=app/ponto/services/dia_pago.py:393-395, RED=anexo x_1, quem-mais-le=app/ponto/tests/test_dia_pago_soma.py:173, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11).
-
-Diff de uma linha entregue na cópia, sem commit. HEAD permanece `908e0c76478a897c7c35d01158a2dce478af8401`. Certificação pelo Code e opus pendente.
-
-## 21/12 09:42 · sessao 2a90a8ef8679 · LOTE-CONHECE-A-IRMA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 2 | fila 2 | proximo: RED do reuso pela porta e contador na sombra | onde: app/chamados/services/materializacao.py:1755
-
-### 1. Classificação — conforme
-
-- Zero batidas próximas permite A. Uma única batida permite A somente pelo elo da irmã. Duas ou mais ocorrências físicas mantêm B, inclusive quando compartilham o mesmo elo. (`app/chamados/services/validacao.py:1385–1389`)
-- O universo exclui retratadas e usa limites inclusivos de ±60 minutos sobre `slot.ts`, inclusive na madrugada seguinte. (`app/ponto/turnos.py:3017–3024`, `app/chamados/services/validacao.py:1380–1386`)
-- Envelope, AM/PM e resposta vigente continuam exigidos. (`app/chamados/services/validacao.py:1367–1382`)
-
-### 2. Autoridade — conforme no recorte
-
-A identidade é compartilhada pelos cinco critérios exigidos. A eleição conserva suas condições de elegibilidade e o inventário das candidatas para a trava. (`app/chamados/services/materializacao.py:140–171`, `:216`, `:2333`)
-
-Todos os leitores solicitados consomem o classificador:
-
-| Leitor | Evidência |
-|---|---|
-| Fila | `app/chamados/services/validacao.py:1438` |
-| Proposta, contador e prévia | `app/chamados/views_cobrar.py:306`, `:371`, `:384` |
-| Chat | `app/core/views_ia.py:140` |
-| Classe da mensageria | `app/api/views_mensageria.py:560` |
-
-**Fila de saldo, dois achados preexistentes:**
-
-- O CLI possui classificação paralela, inclusive no `--apply`. Usa tolerância de cinco minutos e confirmação afirmativa, sem consultar o conflito do lote. (`app/chamados/management/commands/validar_classe_a.py:41`, `:125–130`, `app/chamados/juizes.py:2127–2136`, `:2255`)
-- `_situacao_da_irma`, do contador BUG-PAR-103, deriva separadamente a irmã, escolhendo a primeira por PK sem conferir o sufixo da pausa. (`app/chamados/services/materializacao.py:308–320`, `:369`)
-
-Ambos antecedem a cura e seguem para o ESMERIL conforme o PRINCIPIO. (`CLAUDE.md:168–170`, `x_1_diff.patch`)
-
-### 3. Trava e paridade — preservadas
-
-- A classificação é repetida após adquirir a trava do colaborador e reler a pergunta. (`app/chamados/services/validacao.py:1235–1248`)
-- A guarda de paridade continua recusando o plantio quando a vizinha ofende e inexiste preenchimento legítimo de furo. (`app/chamados/services/materializacao.py:1595–1598`, `:1630–1679`)
-- A consulta de conflito propaga `DatabaseError`. O teste conserva a verificação da própria instância da exceção. (`app/chamados/services/validacao.py:1385–1389`, `app/chamados/tests/test_fila_validar_lote.py:264–280`)
-- Há capturas preexistentes na derivação da grade e no recálculo, com registro da falha. (`app/chamados/services/materializacao.py:575–581`, `app/chamados/services/validacao.py:851–858`)
-
-### 4. RED e regressão — conformes
-
-O placar fornecido registra:
-
-- Controle: **96 testes, OK**. (`x_4_placar.txt:1`) [nao verificado]
-- RED: **13 falhas**. (`x_4_placar.txt:2`)
-- Inteira: **21.168 testes, OK**, 104 skips e 28 falhas esperadas, no hash solicitado. (`x_5_volta.txt:19–21`, `:30`) [nao verificado]
-
-Das 13 falhas, 12 correspondem às testemunhas da cura. A outra corresponde ao teste de infraestrutura cujo mock foi adaptado de `.exists()` para a nova consulta. A confirmação dos tracebacks individuais está [nao verificado]. [nao verificado]
-
-O teste vizinho de propagação preservou a asserção da exceção e acrescentou conferências da consulta efetivamente utilizada. Nenhuma asserção preexistente foi afrouxada no diff fornecido. (`app/chamados/tests/test_fila_validar_lote.py:274–280`, `:322–325`)
-
-### 5. Bloqueios
-
-**B1 — dúvida concreta de perda do elo da irmã por reúso.**
-
-A porta de produção permite inverter o tipo de uma batida preservando seu `pergunta_origem`. (`app/ponto/views.py:3482–3489`, `app/ponto/services/flip_batida.py:46–53`)
-
-Considere uma saída às 12h45, vinculada à irmã, posteriormente invertida para E, e uma volta declarada às 13h:
-
-- A l1 admite A pela identidade do elo. (`app/chamados/services/validacao.py:1387`)
-- O escritor pode reutilizar essa E dentro de ±20 minutos, passando diretamente pelo ramo de reúso. (`app/chamados/juizes.py:241–253`, `app/chamados/services/materializacao.py:1578–1596`)
-- O escritor transfere o elo à pergunta da volta. O juiz posterior aceita o vínculo dentro da janela. (`app/chamados/services/materializacao.py:1755–1759`, `app/chamados/juizes.py:262–284`, `:812–816`)
-
-A base recusava esse item no lote. A reprodução integral pela porta e sua ocorrência no acervo estão [nao verificado]. O caminho identificado justifica bloquear por dúvida de integridade até a prova exigida pelo PRINCIPIO. (`CLAUDE.md:162–167`)
-
-**B2 — portão obrigatório pendente.**
-
-O contador de irmã ambígua na sombra é exigido pelo contrato. Sua execução está [nao verificado]. (`app/docs/BACKLOG.md:2942`)
-
-**Dinheiro e exportadas:** permanecem as guardas K6 e do escritor da batida. Impacto monetário das 50 perguntas e regressão efetiva em produção estão [nao verificado]. (`app/chamados/services/validacao.py:214–228`, `:876–879`, `app/ponto/registro_batida.py:200–223`)
-
-O próximo passo é reproduzir B1 pela porta real, exigindo a preservação do elo da irmã, e colher o contador obrigatório da sombra. (`CLAUDE.md:162–167`, `app/docs/BACKLOG.md:2942`)
-
-_6131 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6133 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
