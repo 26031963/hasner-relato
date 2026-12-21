@@ -1,7 +1,272 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 18:59** · publicado em **21/12/2026 18:59** (UTC-3)
+> Ultima resposta processada: **21/12/2026 19:02** · publicado em **21/12/2026 19:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 19:02 · sessao c980b18fbdba · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 0 | proximo: PAREI ! pelo teto de pontualidade da pausa por duracao | onde: app/ponto/motor_calculo_v2.py:1328-1354
+
+**A cura da intrajornada está correta no seu fundamento. O bloqueio está na aplicação da L-093 à pausa pré-assinalada por duração.** O motor desconta a pausa do trabalhado, corrige o limite de HE, mas utiliza o previsto bruto no teto da pontualidade. (`app/ponto/motor_calculo_v2.py:2050-2055,1328-1354`)
+
+## 1. Impacto por competência
+
+Cada célula contém **colaboradores / dias / delta mensal em minutos**. Os dias são contados pelo campo `mes` da competência. NV = [nao verificado].
+
+| Rubrica | Comp. 11 | Comp. 12 |
+|---|---:|---:|
+| Intrajornada indenizada | 129 / NV / −26.344,8 | 127 / NV / −25.071,0 |
+| Trabalhadas | 136 / NV / −28.805,4 | 145 / NV / −27.361,2 |
+| Noturnas | 33 / 141 / −8.887,8 | 35 / 151 / −9.227,4 |
+| Atraso | 26 / 52 / +1.474,8 | 28 / 49 / +1.175,4 |
+| Saída antecipada | 20 / 36 / +928,8 | 19 / 26 / +807,0 |
+| HE / HE100 / HE100 feriado¹ | 2 / 2 / −130,2 | 0 / 0 / 0 |
+| HE100 noturna | 1 / 1 / −60,0 | 0 / 0 / 0 |
+| Banco de horas | 53 / NV / −8.963,4 | 65 / NV / −9.273,0 |
+
+Fonte: agregação das linhas fornecidas em `x_1_mes.txt:3-825` e `x_2_dias_outras.txt:2-463`, com os totais conciliados contra o resumo dos anexos, linha 1.
+
+¹ As três rubricas representam os mesmos dois eventos de HE. Somá-las triplicaria o impacto.
+
+Os 968 dias do resumo não podem ser repartidos integralmente por competência, pois faltam as linhas diárias de trabalhadas e intrajornada. (`x_1_mes.txt:1`) Distribuição [nao verificado].
+
+## 2. Intrajornada e trabalhadas
+
+**Regra:** CLT art. 71 e 74 §2º, CCT PR000251/2026 cláusulas 35 e 36, O49, L-031 e L-032. A pré-assinalação autorizada pelo cadastro desconta o intervalo e zera sua indenização. A pausa efetivamente batida a menor segue a regra do suprimido. (`app/docs/LEIS.md:79-82,684-685`; `app/docs/BACKLOG.md:1513,2937`)
+
+A decomposição de todos os deltas mensais dessas duas rubricas é:
+
+| Classe observada | Comp. 11 — colabs / intra / trabalhadas | Comp. 12 — colabs / intra / trabalhadas |
+|---|---:|---:|
+| Reduções iguais | 106 / −22.754,4 / −22.754,4 | 107 / −20.551,2 / −20.551,2 |
+| Trabalhadas reduzem menos | 6 / −940,2 / −724,8 | 4 / −550,2 / −375,0 |
+| Trabalhadas reduzem mais | 17 / −2.650,2 / −3.922,2 | 15 / −3.849,6 / −4.491,6 |
+| Apenas trabalhadas | 7 / 0 / −1.404,0 | 19 / 0 / −1.943,4 |
+| Apenas intrajornada | 0 / 0 / 0 | 1 / −120,0 / 0 |
+
+Agregação de `x_1_mes.txt:3-825`. Dias por classe [nao verificado].
+
+As causas previstas pelo contrato explicam essas diferentes relações:
+
+- **Reduções iguais:** pausa integral anteriormente contabilizada como trabalho e indenização. Caso F01. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:321-326`)
+- **Reduções menores ou intra isolada:** pausa fixa parcialmente alcançada ou com recorte vazio. (`app/ponto/motor_calculo_v2.py:2156-2162`; `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:391-427`)
+- **Reduções maiores ou trabalhadas isoladas:** o desconto cadastrado e a indenização antiga obedecem a critérios diferentes, inclusive piso e duração do turno. (`app/ponto/motor_calculo_v2.py:2092-2099,3181-3206`; `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:473-481,509-517`)
+
+**Verdicto:** efeitos compatíveis com a cura. O enquadramento individual exige cadastro, carimbo e batidas de cada dia [nao verificado]. Dono de eventual cadastro incorreto ou batida incompleta segue a L-099. (`app/docs/LEIS.md:124`)
+
+## 3. Noturnas — efeito da própria cura
+
+O escritor existente desconta a interseção do intervalo com o período noturno e depois aplica o fator da hora noturna. A L-036 e a cláusula 38(d) da CCT determinam hora de 60 minutos no 12x36 abrangido pela convenção. (`app/ponto/motor_calculo_v2.py:1113-1135`; `app/docs/LEIS.md:85-86,667,687`)
+
+| Tipo de redução diária | Comp. 11 — colabs / dias / min | Comp. 12 — colabs / dias / min |
+|---|---:|---:|
+| 60 minutos | 18 / 91 / −5.460,00 | 20 / 89 / −5.340,00 |
+| 68,5714 minutos, fator 60/52,5 | 15 / 50 / −3.428,57 | 14 / 53 / −3.634,29 |
+| 34,2857 minutos | 0 / 0 / 0 | 1 / 7 / −240,00 |
+| Outros recortes parciais | 0 / 0 / 0 | 2 / 2 / −13,53 |
+| **Total diário** | **33 / 141 / −8.888,57** | **35 / 151 / −9.227,81** |
+
+Fonte: `x_2_dias_outras.txt:2-463`. Nas duas últimas linhas de classes há sobreposição de colaboradores.
+
+O N01 exige expressamente a redução de 420 para 360 minutos noturnos de relógio no 12x36. Para pausa por duração, o contrato determina o desconto primeiro do diurno. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:289-306,335-341`; `app/ponto/motor_calculo_v2.py:2175-2194`)
+
+**Verdicto:** efeito autorizado da INTERVALO. O desconto decorre da nova pausa entregue ao escritor existente. (`app/ponto/motor_calculo_v2.py:3171-3175,3214,3638-3642,3671`) A comparação literal independente com o patch proibido da NOTURNO permanece [nao verificado]. O verificador fornecido registra interseção zero em `x_3_verif_tr5b.md`, seção 5.
+
+## 4. Pontualidade — bloqueio
+
+A classificação depende da modalidade da pausa:
+
+- **Fixa:** o previsto já desconta as pausas cadastradas. A redução do trabalhado pode revelar um déficit real que a main ocultava. (`app/escala/utils.py:2456-2484`)
+- **Por duração:** o previsto permanece bruto. O motor corrige essa base para HE, enquanto a pontualidade continua consultando o previsto bruto. (`app/escala/utils.py:2395-2399`; `app/ponto/motor_calculo_v2.py:2048-2055,1328-1346`)
+
+O mecanismo do aumento está em `_aplicar_teto_pontualidade`. O atraso e a antecipada são inicialmente julgados contra os marcos. Depois, sua soma é limitada pelo previsto menos o trabalhado e repartida proporcionalmente. (`app/ponto/motor_calculo_v2.py:2580-2594,1331-1354`)
+
+### Três casos concretos da comp. 11
+
+| Colaborador / dia | Δ atraso | Δ antecipada | Δ soma |
+|---|---:|---:|---:|
+| col331 — 04/11 | +50,65 | +9,36 | +60,01 |
+| col373 — 22/10 | +60,00 | 0 | +60,00 |
+| col1022 — 13/11 | +50,92 | +19,08 | +70,00 |
+
+Fontes: `x_2_dias_outras.txt:76-77,111,438-439`.
+
+O col331 evidencia o rateio proporcional. O col373 acumula quatro dias com +60 minutos de atraso, coincidindo com os −240 minutos trabalhados do mês. (`x_2_dias_outras.txt:111-114`; `x_1_mes.txt:229-230`)
+
+A modalidade da pausa e o déficit efetivamente devido nesses três dias permanecem [nao verificado].
+
+### Contraprova pela regra
+
+Considere um dia que satisfaça as guardas da pré-assinalação, com escala 07h–19h, pausa por duração de 60 minutos, janela de HE desligada e batidas 07h30–19h30.
+
+| Grandeza | Minutos |
+|---|---:|
+| Previsto líquido pela regra | 660 |
+| Trabalhado líquido | 660 |
+| Déficit efetivo, L-093 | 0 |
+| Previsto consultado pelo teto atual | 720 |
+| Teto calculado pelo motor | 60 |
+| Atraso bruto que o teto permite cobrar | 30 |
+
+A cobrança de 30 minutos viola a L-093, que limita o desconto ao déficit efetivo. A conta é demonstrável estaticamente pelas linhas `app/ponto/motor_calculo_v2.py:1328-1354,2050-2055,2369-2373`. Execução dessa contraprova [nao verificado].
+
+**Dono: MOTOR — estrutural, L-099.**
+
+O universo medido de aumento da pontualidade é:
+
+| Competência | Colabs distintos | Dias distintos | Δ mensal | Δ diário |
+|---|---:|---:|---:|---:|
+| 11 | 36 | 76 | +2.403,60 | +2.404,97 |
+| 12 | 38 | 65 | +1.982,40 | +1.983,97 |
+
+Fonte: `x_1_mes.txt:3-825`; `x_2_dias_outras.txt:2-463`.
+
+**O subconjunto efetivamente cobrado a maior dentro desse universo é [nao verificado].** O anexo não identifica quais dias receberam `pausa_pre_assinalada_duracao`.
+
+## 5. Extras e banco
+
+- **HE de feriado:** col502, 20/11, −60 min e col829, 20/11, −70 min. Coerente com a redução da base trabalhada e a regra de dobra que exclui o suprimido indenizado. (`x_2_dias_outras.txt:152-157,264-274`; `app/ponto/motor_calculo_v2.py:2004-2026,3762-3784`)
+- **HE100 noturna:** col922, 02/11, −60 min, acompanhado de −68,5714 minutos noturnos legais. Coerente com o desconto de uma hora física. (`x_2_dias_outras.txt:350-351`; `app/ponto/motor_calculo_v2.py:1149-1157`)
+- **Banco:** o Comercial calcula base trabalhada semanal menos extras pagos e jornada proporcional. A redução do trabalhado explica a queda do saldo, independentemente do aumento da pontualidade. Na dobra, todo o dia é excluído do crédito de banco. (`app/ponto/motor_calculo_v2.py:3736-3741,3768-3769,3857-3875`)
+
+A CCT cláusula 37 disciplina a compensação semanal. A adequação dos acordos individuais dos colaboradores afetados é [nao verificado]. (`app/docs/LEIS.md:686`)
+
+**Verdicto:** efeitos derivados coerentes com os caminhos existentes. A conferência exata por dia e regime depende dos insumos ausentes [nao verificado].
+
+## 6. PAREI !
+
+A L-110 exige certificação pela regra. O verde da matriz anterior não resolve o defeito da pontualidade, pois as testemunhas centrais verificam trabalhadas, intra, HE e limite, sem asserção das duas rubricas de pontualidade. (`app/docs/LEIS.md:138`; `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:129-199`)
+
+**Reprovo a cura integral por um bloqueio estrutural.** Para cumprir o item 4 do aval, o número disponível da comp. 11 é **36 colaboradores, 76 dias e +2.404,97 minutos diários de pontualidade**, universo a investigar. A medida exata da cobrança indevida é [nao verificado]. (`x_5_aval_1652.txt:5`; `x_2_dias_outras.txt:2-463`)
+
+Próximo passo autorizado pelo aval: decisão do Ronald sobre o PAREI, com a identificação dos dias carimbados por duração e comparação dos respectivos tetos bruto e líquido. A L-094 e a L-092 permanecem aplicáveis ao rito financeiro. (`x_5_aval_1652.txt:5,8`; `app/docs/LEIS.md:114,127`)
+
+**Limites da conferência:** aval e dados de sombra consultados pelos anexos fornecidos. CCT original, banco, logs e reexecução [nao verificado]. Uma janela de leitura excedeu a dieta, em `app/ponto/motor_calculo_v2.py:1213-1367`. Nenhum arquivo foi alterado.
+
+## 21/12 19:02 · sessao 45d2b879c691 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 5 | proximo: conferir a juncao e preparar uma bateria realmente exclusiva no tempo 2 | onde: app/docs/RELATO.md:11176
+
+## 1. AUTOPSIA host_cb1
+
+**O bloqueio é o pouso do cb1.** As duas rodadas terminaram com o mesmo selo no teto, sem certificação verde. `app/docs/RELATO.md:1381`, `bin/suite_impacto_host.sh:47-64`.
+
+| Medida | Rodada 1 | Rodada 2 |
+|---|---:|---:|
+| Largada | 12:36:51 | 12:49:30 |
+| Fim | 12:48:30 | 13:00:34 |
+| Duração da bateria | 699 s | 664 s |
+| Teto atingido pelo censo | 420 s | 420 s |
+| Carga inicial, 1 min | 4,86 | 7,05 |
+| Carga final, 1 min | 11,36 | 22,25 |
+| Registros de alheias | 8.844 | 998 |
+| RC selo / bateria | 124 / 71 | 124 / 71 |
+
+Fonte dos números: anexo `x_4_host_cb1.txt`, `rodadas.txt:1-4`, `volta.out.rodada1:1`, `volta.out.rodada2:1`.
+
+**Quem concorria pela VM:** PIRAMIDE-DOS-JUIZES, `wt-piramide-jp4`. Na primeira rodada aparecem os PIDs 263259 e 263265. Na segunda, 596868 e 596882. O RELATO identifica o responsável pelos relances como o laço `na_pista` de `volta_jp4/lanca.sh`, PID 3200693, ativo desde 09:03, encerrado às 13:40:35. `app/docs/RELATO.md:1504`.
+
+Os números de alheias incluem amostras repetidas e processos do próprio comboio, porque o filtro compara PGID. A contribuição individual de cada processo para a carga permanece [nao verificado]. `x_4_host_cb1.txt`, `lanca.sh:7-19`.
+
+### A cura está dentro do cb1?
+
+**Fora do cb1, conforme o registro explícito da montagem.**
+
+| Referência | Evidência registrada |
+|---|---|
+| Base `d2f39f18a` | Main da montagem do comboio. |
+| `1cb984406` | Junção de `b242ece3e` e `628705481`, sem PROVA-POR-ENTRADA. |
+| `02c97484d` | Porteiro da PROVA-POR-ENTRADA, em `wt-codex-esmeril-da-fabrica-084849`, base `aa325ef3a`. |
+
+`app/docs/RELATO.md:1357`, `:1381`.
+
+A cópia disponibilizada não possui metadados Git nem os diretórios de logs. Os diffs contra `d2f39f18a` e `21f353f1f916406fcf9f8f30117038d0ef53f2d4`, assim como os blobs exatos do cb1 e de p1, ficam [nao verificado].
+
+O código disponível ainda exige execução e contagem das 168 mutações. Monta os arquivos de `bin/` e `app/core/esteira_vigia.py`. `bin/tests/test_censo_antes_da_vaga.sh:25-34`, `:137-160`, `:2231-2232`.
+
+A volta_p1 e seu verificador foram interrompidos antes da execução, ambos rc 9. Faltam volta, verificador, junção, inteira, opus final com APROVA-DIFF e pouso. `app/docs/RELATO.md:1357`, `:1361`.
+
+### A ordem a/b colide?
+
+**Colisão condicional.** O cb1 pode pousar primeiro se conseguir bateria integral verde com VM exclusiva. As duas quedas anteriores ocorreram sob concorrência, portanto a capacidade do selo de passar sozinho continua [nao verificado]. [nao verificado]
+
+A PROVA-POR-ENTRADA permite aproveitar a prova certificada da main exclusivamente na volta do meio. Pre-opus e pouso continuam executando todos os mutantes, com teto de 420 s. Antecipar p1 não resolveria, por si, o requisito de host integral do cb1. `app/docs/PROMPTS.md:4161`.
+
+Se o cb1 reprovar novamente nas condições de exclusividade do V2, aplica-se o item (iv), PAREI somente dessa obra. A autorização de seguir para o item seguinte deve respeitar a exceção de reprovação por código do próprio V2. Caso a prioridade absoluta seja interpretada como impeditiva desse pouso seguinte, a divergência de ordem volta ao chat. O cb1 permanece impedido de pousar sem verde. `app/docs/LEIS.md:62`, `:133`, `app/docs/RELATO.md:11176`.
+
+## 2. Outros selos da bateria
+
+| Selo | Evidência disponível |
+|---|---|
+| `test_censo_antes_da_vaga.sh` | 420 s, rc 124 nas duas rodadas. Anexo x_4. |
+| `test_b3_solta_sozinho.sh` | Já atingiu 300 s na PISTA-PESO. `RELATO.md:1244`. |
+| `test_hook_stop_borda.sh` | Já atingiu 300 s na PIRAMIDE e no cj4. `RELATO.md:1352`, `:2052`. |
+| `test_codex_n_vagas.sh` | 375 → 243 s na prova nv1. `RELATO.md:2389`. |
+
+Os tempos individuais dos demais selos do cb1 estão [nao verificado]. O executor disponível interrompe a bateria no primeiro rc diferente de zero e só publica a contagem agregada no verde. `bin/suite_impacto_host.sh:18-69`.
+
+### Método dos 375 → 243 s
+
+- Commit da cura nv1 `e90303660`. `app/docs/RELATO.md:1881`.
+- Custo identificado na sondagem de descritores de todo `git` e `python3`, usada pelo caso `lease_fds`. Na cópia disponível, a sondagem está em `bin/tests/test_codex_n_vagas.sh:198-205`, `:283`, `:317`, com a asserção consumidora em `:684-695`.
+- A cura trabalha a leitura agregada dos descritores. A implementação exata do commit está [nao verificado]. `app/docs/RELATO.md:2446`.
+- Foram preservados 57 casos e 88 mutantes, com M1 e M2 mortos pela razão esperada. `app/docs/RELATO.md:2389`.
+
+**Correção de medida:** 375 e 243 s representam uma rodada de cada. A mesma base também deu 257 s. O ganho de 132 s ainda precisa de confirmação após o pouso. `app/docs/RELATO.md:2588`.
+
+## 3. Conferência do V2 contra o vivo
+
+### REGRA DO TETO
+
+Cabe no rito vigente, com as seguintes precisões.
+
+- **(i) e (ii):** a exclusividade durante a bateria de host já foi autorizada. A a11 registrou 143 selos verdes e soltou a trava enquanto a suite continuava na pista3. O limite novo de largada é `< 5`, substituindo o `< 8` da regra anterior. `app/docs/CORTES.md:875`, `app/docs/RELATO.md:3805`, `:11176`.
+- O `na_vez` simples usa flock. A exclusividade contra lançadores externos depende da conduta da sessão. A implementação atual de `vm_so_minha.sh` está [nao verificado]. `app/docs/RELATO.md:1378`, `:1383`.
+- **(iii):** confirmar que o rc 71 corresponde efetivamente ao teto de um selo. Outros problemas de montagem também produzem rc 71. `bin/suite_impacto_host.sh:37-59`, `bin/volta_intermediaria.sh:17-30`.
+- **(iv):** as duas rodadas antigas não satisfazem a exclusividade exigida pelo V2. A repetição única deve ocorrer dentro dessa condição. A ordem de chegada permanece subordinada à precedência escrita. `app/docs/CORTES.md:926`, anexo `x_1_aval_v2.txt`, itens (i)-(iv).
+
+**Correta a escrita na skill após o pouso do cb1.** A regra vale desde o tempo 2 por conduta. Sua incorporação em `.claude/skills/suite-e-pistas/SKILL.md` exige construtor Codex, mão única, opus final completo e APROVA-DIFF. `CLAUDE.md:293-305`.
+
+### PAREI ! do FOCO
+
+São **9 linhas**, sendo duas do tempo 2 e sete do tempo 3. A redação do PRONTO do V2 precisa dessa correção.
+
+| `app/docs/RELATO.md` | Obra | Espera |
+|---:|---|---|
+| 9 | DIA-DA-BATIDA-JUIZ-UNICO | Tempo 3 |
+| 10 | LOTE-CONHECE-A-IRMA | Tempo 3 |
+| 11 | RESOLVER-F1 | Tempo 3 |
+| 12 | ESMERIL-DA-FABRICA | **Tempo 2** |
+| 13 | PIRAMIDE-DOS-JUIZES | Tempo 3 |
+| 14 | O121 | Tempo 3 |
+| 15 | O199-DEVOLVE-O-BOTAO-DA-FOLGA | Tempo 3 |
+| 16 | TELA-DO-COLAB-NAVEGADOR-V2 | Tempo 3 |
+| 17 | SELOS-LENTOS-CENSO-300 | **Tempo 2** |
+
+Texto da espera correspondente: `espera o tempo 2 do TXT-ECONOMIA-PRODUTO-V2-2112-1858` ou `espera o tempo 3 do TXT-ECONOMIA-PRODUTO-V2-2112-1858`.
+
+### Marcador RAIAS
+
+Com o ponteiro atualmente registrado em `app/docs/BACKLOG.md:8`, a forma proposta é:
+
+```html
+<!-- RAIAS ORDEM-VIVA-1912-1012: TEMPO1=INTERVALO-PRE-ASSINALADO-CONTRATO,REV1-REVERSAO-11-12;TEMPO2=SELOS-LENTOS-CENSO-300,ENTRADA-DE-OBRA-1112-1620,ESMERIL-DA-FABRICA,PISTA-PESO,PUBLICADOR-NUMA-PASSADA,CUSTO-DE-COORDENACAO-TURNOS-1012-0235,LIMPEZA-3-ORIGEM-1212-2010,REGISTRO-LIMPO;TEMPO3=O121,DIA-DA-BATIDA-JUIZ-UNICO,RESOLVER-F1,LOTE-CONHECE-A-IRMA,O199-DEVOLVE-O-BOTAO-DA-FOLGA,TELA-DO-COLAB-NAVEGADOR-V2,PIRAMIDE-DOS-JUIZES,VINCULO-DE-HOJE-FORA-DO-CENSO;PAREI=ESMERIL-V2,O243 --> [nao verificado]
+```
+
+- O parser exige uma linha, partes `NOME=`, IDs separados por vírgula e partes separadas por `;`. `bin/rc_sem_colher.py:170`, `:679-700`.
+- O carimbo precisa coincidir com o `ORDEM-VIVA-TOPO` válido. Se o ponteiro passar ao V2, deve-se registrar o item aberto correspondente e recarimbar ambos no mesmo commit. `bin/rc_sem_colher.py:828-858`, `bin/hook_stop_fila1.py:247-284`.
+- REV1 é registrada na obra INTERVALO. PROVA-POR-ENTRADA e runner pertencem à ESMERIL. A ordem entre essas fatias continua regida pelo aval. `app/docs/BACKLOG.md:2938`, `:3001`, `app/docs/PROMPTS.md:4168`.
+- As raias identificam cabeças independentes. O sequenciamento temporal depende da conduta e dos PAREI vigentes. `bin/rc_sem_colher.py:717-726`, `:799-823`.
+
+## Fila 5
+
+1. Corrigir as nove esperas do FOCO. `app/docs/RELATO.md:9-17`.
+2. Atualizar marcador e carimbo das RAIAS conforme o ponteiro vigente. `bin/rc_sem_colher.py:828-858`.
+3. Aplicar a exclusividade desde o tempo 2 e registrar a regra na skill após o pouso. `CLAUDE.md:293-305`. [nao verificado]
+4. Medir todos os selos e confirmar o ganho nv1 em VM vazia. `app/docs/RELATO.md:2588`.
+5. Completar a conferência documental de p1 e do cb1 com os diffs e logs ausentes da cópia. [nao verificado]
+
+O bloqueio identificado segura exclusivamente o pouso do cb1. O tempo 1 segue pelo aval INTERVALO-FECHA-2112-1652. `app/docs/PROMPTS.md:4190-4191`.
 
 ## 21/12 18:59 · sessao 65fb7a176b14 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1756,117 +2021,4 @@ Controle verde, RED e M1–M3 mortos pelo host, com sete testes verdes na pista 
 
 O placar comprova as testemunhas selecionadas. Os dois bloqueios acima permanecem descobertos. (`bin/tests/test_reversao_o263.sh:302-308,477`)
 
-## 21/12 16:44 · sessao 55f601e75637 · PORTA-MEDE-A-QUE-VAI-SAIR · leitura · origem=Code
-
-RESUMO: achado | proximo: B — reduzir à cura da volta parametrizada e certificar o recorte | onde: app/folha/views.py:148
-
-**DECIDIDO PELA LEI — ENTRADA-COM-APETITE, item (5): B | contestavel.** O teto de duas voltas foi excedido. Cabe reduzir a entrega, conforme `app/docs/CORTES.md:927` e `app/docs/BACKLOG.md:2537`.
-
-### 1. Julgamento do B1
-
-**Saldo da autoridade da porta.**
-
-- A corrida nasce na leitura do pedido seguida da consulta à trava, dentro de `app/folha/porta_export.py:1383-1389`.
-- O polling anterior já consumia essa autoridade, conforme o diff fornecido e `app/folha/porta_export.py:1427-1431`.
-- A candidata acrescenta o risco de apresentar um botão com ação incorreta. Reprodução pela porta de produção, dinheiro errado ou exportação indevida [nao verificado]. Aplica-se o critério de prova de `CLAUDE.md:162-167`.
-- **Dono:** DIA-DA-BATIDA-JUIZ-UNICO, grupo (b), responsável pelo arquivo, conforme `app/docs/RELATO.md:1377` e `app/docs/BACKLOG.md:2537`.
-
-### 2. Impedimento adicional ao pouso integral [nao verificado]
-
-A candidata deixa **`bloco_do_estado` órfão de produção**. O diff retira seus chamadores e conserva a função, inclusive um teste que inspeciona seu código (`app/folha/views.py:348-358`, `:421`, `app/folha/porta_export.py:1420`, `app/folha/tests/test_b1_portao_he_nasce_desligado.py:73`).
-
-A L-111 exige a retirada do órfão no mesmo commit. O arquivo necessário para isso está proibido nesta fatia. Portanto, p1–p7 integralmente encontram um impedimento independente do B1 (`app/docs/LEIS.md:139`, `CLAUDE.md:168`, `app/docs/BACKLOG.md:2537`).
-
-### 3. Recorte que deve pousar
-
-| Destino | Entrega |
-|---|---|
-| POUSA, após certificação | Volta com empresa, mês e ano, incluindo recusas comuns e HTMX. `app/folha/views.py:148-166`, `app/core/respostas.py:173-192` |
-| POUSA, após certificação | Recusa integral por HE, mensagem, trilha e volta parametrizada. `app/folha/views.py:267-274`, `app/folha/tests/test_he_retem_so_o_colab.py:312-337` |
-| SAI — dona PORTA | Novo GET, sincronização dos botões, swap integral e atualização dos retidos. Recuperar os chamadores anteriores de `bloco_do_estado` no recorte. `app/folha/views.py:320-499`, `app/templates/folha/_estado_da_porta.html:1-58` |
-| SALDO — dona DIA (b) | Corrida interna da autoridade. `app/folha/porta_export.py:1388`, `app/docs/RELATO.md:1377` |
-
-Esse recorte cura diretamente a perda de empresa e competência registrada no caso de origem, utilizando os testes de recusa já escritos. (`x_3_aval.txt:2-4`, `app/folha/tests/test_porta_sem_beco.py:99-160`, `:471-500`).
-
-A certificação de um subconjunto com hash próprio [nao verificado].
-
-### 4. Pode pousar agora?
-
-**Não.**
-
-- **DIFF:** existe o diff fornecido da candidata integral. Falta conferir o recorte efetivamente escolhido.
-- **Inteira:** os 21.194 testes verdes são reportados pelo verif_p7. Certificação independente e inteira do recorte [nao verificado]. O certificado exige o SHA que pousa (`bin/pista_certifica.sh:54-56`).
-- **Opus final:** obrigatório por mão única, pois o diff toca `folha/`. Laudo final [nao verificado]. (`CLAUDE.md:159-174`, `bin/mao_unica.py:233-242`).
-- **APROVA-DIFF:** a exigência mecânica do recibo por digest alcança `bin/`, migrations e petrea. A mão única deste recorte exige opus final. (`bin/disjuntor.py:2587-2606`).
-- **FOCO-NO-TXT-2112-1145:** texto e condições de vigência [nao verificado].
-
-**Próximo passo:** recortar a entrega, registrar os saldos com seus donos e certificar a árvore reduzida pelo rito de pouso, sem abrir p8 de cura. (`app/docs/CORTES.md:927`, `CLAUDE.md:168-174`).
-
-Nenhum arquivo foi criado, editado ou apagado.
-
-## 21/12 16:40 · sessao deeb25ae4773 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 0 | proximo: certificar a corrida dentro da autoridade de estado e encaminhar ao responsável pela porta | onde: app/folha/porta_export.py:1388
-
-## P7 — As duas curas conferem
-
-- **Ordem:** o estado é lido antes da classificação. A conclusão da mesma tentativa durante `dias_que_seguram` conserva `EM_CONFERENCIA` e permite outro polling. (`app/folha/views.py:379-380`)
-- **Detalhes abertos:** a restauração usa a chave do motivo e suporta a reordenação dos grupos e o fechamento pelo operador. (`app/templates/folha/_estado_da_porta.html:18-35`, `app/folha/tests/test_fechamento_para_folha.py:682-718`)
-- `_estado_na_tela` devolve `(texto, contexto)` e possui um único chamador efetivo. (`app/folha/views.py:344`, `:379`)
-
-## B1 — Corrida residual dentro de `estado_da_porta`
-
-Existe outra intercalação capaz de interromper o polling quando a conferência termina verde. [nao verificado]
-
-1. O GET lê o pedido ainda `EM_CURSO`. (`app/folha/porta_export.py:1383`)
-2. O job conclui com zero, grava carimbo e estado e libera a trava. (`app/folha/porta_export.py:1275-1278`, `:1002`)
-3. O GET consulta `tentativa_morta` com o pedido anteriormente carregado. A trava já liberada produz diagnóstico de processo morto. (`app/folha/porta_export.py:1317-1320`, `:1388`)
-4. O estado devolvido é `FALHA`. A tela apresenta **Conferir números** e encerra o polling, embora a tentativa esteja concluída em zero. (`app/folha/porta_export.py:1389`, `app/folha/views.py:328-343`, `app/templates/folha/_estado_da_porta.html:48`)
-
-Um clique nesse botão pode gerar o TXT, pois o POST volta a consultar a autoridade, agora pronta. Isso contraria o objetivo de o rótulo informar a ação do clique. (`app/folha/porta_export.py:1457-1462`, `:833-835`, `x_6_aval.txt:5`)
-
-A corrida é deduzida do código. Reprodução concorrente e ocorrência em produção [nao verificado]. O teste da p7 exercita a conclusão durante a classificação, deixando essa janela interna descoberta. (`app/folha/tests/test_fechamento_para_folha.py:600-620`)
-
-A cura pertence à autoridade existente. O aval proíbe alterar esse arquivo nesta fatia, portanto requer encaminhamento ao responsável pela porta. (`x_6_aval.txt:6`, `CLAUDE.md:29-30`)
-
-## Censo das dez voltas
-
-| Saída | Resultado | Evidência |
-|---|---|---|
-| Sem permissão | Dashboard | `app/folha/views.py:129` |
-| Método inválido | Exportar | `app/folha/views.py:131` |
-| Entrada inválida | Guarda original | `app/folha/views.py:143` |
-| Conferência ou divergência | Tripla preservada | `app/folha/views.py:166` |
-| Integração inválida | Tripla preservada | `app/folha/views.py:173` |
-| Sem fechamento | Tripla preservada | `app/folha/views.py:196` |
-| Retenção integral por HE | HTML com volta parametrizada | `app/folha/views.py:274` |
-| Sem eventos | Tripla preservada | `app/folha/views.py:275` |
-| Layout inválido | Tripla preservada | `app/folha/views.py:279` |
-| Sucesso | Attachment | `app/folha/views.py:303-318` |
-
-A seleção efetiva permanece limitada às empresas visíveis. (`app/folha/views.py:94-105`, `app/colaboradores/queries.py:78-87`)
-
-## Demais verificações
-
-| Verificação | Resultado |
-|---|---|
-| LEI-AKITA 2 | Verde. Rótulos derivados da autoridade e elegibilidade derivada do universo publicado. `app/folha/views.py:324-343`, `:384`, `:416` |
-| Swap integral nas duas telas | Verde. `app/folha/views.py:421-484`, `app/templates/folha/_estado_da_porta.html:48` |
-| Outra empresa e competência | Verde. Descarte anterior ao swap. `app/templates/folha/_estado_da_porta.html:23-25` |
-| Sem aninhamento da prévia | Verde. `outerHTML` sobre `.previa-porta`. `app/templates/folha/_estado_da_porta.html:48` |
-| GET sem `ver_folha` | 404 para usuário autenticado. `app/folha/views.py:348-358` |
-| POST sem `editar_folha` | Recusado. `app/folha/views.py:128-129` |
-| Ano zero | Recusado antes da classificação. `app/folha/views.py:367-369` |
-| Clique humano | Verde. Teste exige zero POST antes do clique e somente GET durante polling. `app/folha/tests/test_fechamento_para_folha.py:993-1002` |
-| Envelope p3/p4 | Verde. Defaults preservados, registrador único e HTML 200 para recusa integral por HE. `app/core/respostas.py:125-192`, `app/folha/tests/test_he_retem_so_o_colab.py:312-337` |
-| Custo do polling | Caminho examinado de leitura, utilizando classificação existente. Custo real [nao verificado]. `app/folha/fora_da_folha.py:150-178`, `app/folha/export.py:1127` |
-
-## Escopo e placar
-
-- Os diffs fornecidos respeitam os proibidos relativos a `porta_export.py` e rotas. A rota existente consta em `app/folha/urls.py:25` e sua existência na base está registrada em `x_7_conferencia.md`. Comparação independente com o HEAD base [nao verificado], por ausência de metadados Git.
-- Controle verde, RED vermelho, M1–M13 mortos, incluindo M12 e M13. (`x_4_placar.txt:1-15`) [nao verificado]
-- Volta integral reporta 21.194 testes, rc=0, para o SHA solicitado. (`x_5_volta.txt:19-39`) [nao verificado]
-
-Execução independente dos testes e conferência em produção [nao verificado]. Nenhum arquivo criado, editado ou apagado. [nao verificado]
-
-_6239 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6241 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
