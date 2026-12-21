@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 11:17** · publicado em **21/12/2026 11:16** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:17** · publicado em **21/12/2026 11:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 11:17 · sessao abad7fed4d47 · LOTE-CONHECE-A-IRMA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 1 | fila 2 | proximo: RED do reuso pela chave exata | onde: app/ponto/registro_batida.py:199
+
+### 1. B1 da l1 — fecha o caso do flip
+
+- A irmã invertida passa para B. O executor reclassifica inclusive sob a trava compartilhada com o flip. (`validacao.py:1224,1245,1389`, `ponto/services/flip_batida.py:22–25`)
+- O teste HTTP usa as portas reais, confirma a inversão e exige a preservação do elo original. O teste em memória exige também que a ação de validação jamais seja chamada. (`test_fila_validar_lote.py:525–547,139–189`) [nao verificado]
+- Controle com 98 testes verdes, RED com quatro falhas e mutante morto pelas mesmas quatro testemunhas, incluindo a porta HTTP. Os tracebacks individuais estão [nao verificado]. (`x_4_placar.txt:1–3`) [nao verificado]
+
+### 2. Identidade e leitores — conformes
+
+Os cinco critérios de identidade são compartilhados. A eleição da irmã conserva suas condições de elegibilidade. O par projetado já exigia tipos complementares na l1. (`materializacao.py:140–171,250`, anexo `x_8`)
+
+O slot fornece o tipo derivado pelo próprio materializador. Uma irmã com tipo vazio ou igual ao slot passa para B, independentemente de ter sofrido flip. Um par S/S já era recusado pelo escritor do par. A ocorrência desses casos no acervo está [nao verificado]. (`juizes.py:428–435`, `ponto/models.py:29`, `materializacao.py:150,250`)
+
+Proposta, contador, prévia, chat, mensageria e executor recebem a mesma classificação. (`validacao.py:1224,1245,1440`, `views_cobrar.py:306,371,384`, `core/views_ia.py:140`, `api/views_mensageria.py:560`)
+
+### 3. Testes e regressão — conformes [nao verificado]
+
+Nenhuma asserção preexistente afrouxada no delta da l2. O teste de falha da consulta continua exigindo a própria instância da exceção. (`x_8`, `test_fila_validar_lote.py:320–336`) [nao verificado]
+
+A inteira registra **21.170 testes, OK**, 104 skips e 28 falhas esperadas, no SHA solicitado. (`x_5_volta.txt:19–21,30–39`) [nao verificado]
+
+### 4. Bloqueio residual — reúso com tipos complementares no mesmo instante
+
+Contraexemplo estático para a porta real, com os demais requisitos satisfeitos. Irmã S gravada às 13h, volta E declarada às 13h e nenhuma vizinha E nas 12 horas de cada lado.
+
+1. A l2 admite A pela identidade e pelos tipos complementares. (`validacao.py:1385–1391`)
+2. A guarda de paridade exclui batidas exatamente no instante do plantio. (`materializacao.py:116–120`)
+3. `registrar_batida` devolve a irmã existente pela chave colaborador/instante, mesmo com tipo oposto, antes de julgar a colisão. (`ponto/registro_batida.py:195–201`)
+4. O materializador pode transferir o elo à volta. O juiz final aceita o vínculo pela janela temporal, sem exigir igualdade de tipo. (`materializacao.py:1756–1760`, `juizes.py:262–287,812–816`)
+
+A base recusava esse item no lote. A reprodução HTTP desse contraexemplo e sua ocorrência no acervo estão [nao verificado]. A dúvida concreta de integridade bloqueia pelo PRINCIPIO. (`CLAUDE.md:162–167`)
+
+**Dinheiro e exportada:** K6 permanece aplicado antes da escrita e reconferido depois do ato. Impacto monetário efetivo [nao verificado]. (`validacao.py:810–813,876–879`) [nao verificado]
+
+### 5. Saldo e contador
+
+- Fila 1 — classificação paralela do CLI. (`management/commands/validar_classe_a.py:41,127–130`)
+- Fila 2 — `_situacao_da_irma` escolhe a primeira por PK sem conferir a instância da pausa. (`materializacao.py:309–320`)
+
+**B2:** o contador de multiplicidade física pode conservar sua regra. Se também mede irmãs únicas liberáveis, precisa incorporar a exigência de tipos complementares da l2. Sua implementação e medida na sombra estão [nao verificado]. (`validacao.py:1385–1389`, `app/docs/BACKLOG.md:2942`)
 
 ## 21/12 11:17 · sessao 49067e3229f0 · NOTURNO-NAO-APURADO · verificador · origem=Code
 
@@ -2498,26 +2542,4 @@ Apenas os dias de turno que cruza no 12x36 e Comercial entram nesse alcance. Nas
 
 Há uma classe limítrofe a conferir: recuperar entrada pode acionar o desconto de pausa pelo limiar de duração integral, reduzindo indiretamente a base HE. `app/ponto/motor_calculo_v2.py:3094-3115,3560-3573`. Frequência e dinheiro em produção [nao verificado].
 
-## 21/12 10:16 · sessao 643a5fa5c4e5 · - · - · origem=Ronald (tmux)
-
-Seis ERROR têm a mesma causa: o mock de `_janela_do_par` devolve cinco elementos, enquanto os dois motores passaram a pedir e desempacotar seis. A porta real mantém a aridade determinada pelas opções. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:492`, `app/ponto/motor_calculo_v2.py:1961-1989,3084,3541`.
-
-| Teste | ERROR | Regra preservada | [nao verificado]
-|---|---:|---|
-| `test_RED_pausa_que_cruza_o_marco_abate_so_a_parte_da_base` | 2 | Integral 760, base 700, pausa na base 20, suprimido 40. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:514-522` |
-| `test_RED_pausa_que_cruza_o_marco_com_previsto_zero_preserva_a_base_bruta` | 2 | Piso do Art. 71 sobre base bruta 720 quando previsto é zero. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:529-533`, `app/ponto/calculador/regras.py:841-859` |
-| `test_a_pausa_que_comeca_ou_termina_no_marco_fica_do_lado_certo` | 2 | Pausa após marco abate zero da base, pausa anterior abate 20. Indenização respectivamente 60 e 40. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:535-543` |
-
-Esses testes guardam L-031, L-032, L-097 emendada e o aval específico RAMO2-B-C2-RESPOSTA-PAUSA-2611-1600. `app/docs/LEIS.md:79,82,117`, `app/docs/PROMPTS.md:3071`.
-
-**Ajuste mínimo** em `app/ponto/tests/test_ramo2b_c2_base_da_he.py:492`, acrescentar a sexta ponta ao mock:
-
-```python
-return_value=(entrada, saida, 0, 0, marco, entrada)
-```
-
-A fixture começa no próprio marco, às 19:00. A recuperação autorizada de entrada não altera suas medidas. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:474-477`, `app/ponto/motor_calculo_v2.py:3087-3126,3545-3584`.
-
-Preservar todas as asserções e o contrato de quatro e cinco elementos dos demais chamadores. `app/ponto/tests/test_ramo2b_c2x_janela.py:28-42`. Resultado após o ajuste [nao verificado].
-
-_6155 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6156 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
