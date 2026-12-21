@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 12:32** · publicado em **21/12/2026 12:33** (UTC-3)
+> Ultima resposta processada: **21/12/2026 12:35** · publicado em **21/12/2026 12:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 12:35 · sessao 5604f476ee44 · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar controle e mutante x_2 em Chromium | onde: app/folha/tests/test_fechamento_para_folha.py:461
+
+**Decisão (a), preservar a guarda.** O `afterSwap` protege os botões após a substituição. O `beforeSwap` impede a substituição do bloco de estado. (`app/templates/folha/_estado_da_porta.html:18-34`)
+
+O novo teste entrega a resposta atrasada entre a alteração dos seletores e a notificação `change`, enquanto o alvo antigo permanece conectado. Também verifica o texto e o estado da nova competência nas duas telas. (`app/folha/tests/test_fechamento_para_folha.py:461-526`)
+
+**Mutante x_2:** apagar `evento.detail.shouldSwap = false;`. A falha esperada é a igualdade entre os estados anterior e posterior à resposta atrasada. (`app/folha/tests/test_fechamento_para_folha.py:517`)
+
+Sintaxe Python e `git diff --check` conferidos. Diff entregue somente no arquivo de testes, com as asserções anteriores preservadas. (`app/folha/tests/test_fechamento_para_folha.py:420-526`)
+
+Verde e morte do mutante **[nao verificado]**. O ambiente não disponibiliza Chromium nem `django.core` para executar o ensaio. A ocorrência natural da ordem adversarial também permanece [nao verificado]. [nao verificado]
 
 ## 21/12 12:32 · sessao 412dc05da83b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1353,31 +1367,4 @@ ModuleNotFoundError: No module named 'django.core'
 
 `LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2113, testemunha=app/escala/models.py:1313 e app/ponto/juiz_batida.py:136, RED=app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:86, quem-mais-le=app/ponto/calculador/alimentacao.py:37 e app/ponto/services/fechamento.py:1449, juizes novos=0, padrao=Single Writer Principle`
 
-## 21/12 11:38 · sessao ebafc36fb0c9 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: vermelho | proximo: relancar a inteira_cb1 uma vez | onde: app/core/tests/smoke_feriado_chromium.js:226
-
-**Triagem dos nove vermelhos**
-
-| Nº | Teste | Classificação e motivo | [nao verificado]
-|---|---|---|
-| 1 | Aviso F2 — aprovar | INFRA provável. `KeyError: 'pronto'` na medição após recarga. `app/ponto/tests/test_aviso_abono_portas_f2.py:524,606` |
-| 2 | Aviso F2 — cancelar | INFRA provável. Mesma falha da sonda. `app/ponto/tests/test_aviso_abono_portas_f2.py:524,606` |
-| 3 | Aviso F2 — rejeitar | INFRA provável. Mesma falha da sonda. `app/ponto/tests/test_aviso_abono_portas_f2.py:524,606` |
-| 4 | MORDE exceção na medição | **INFRA.** Chromium esgotou o prazo antes da exceção simulada. `app/core/tests/smoke_feriado_chromium.js:226`; `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:765` |
-| 5 | Histórico HTMX — feriado | INFRA provável. Mesmo instrumento Chromium, traceback incompleto. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:571,707` |
-| 6 | Histórico HTMX — batida | INFRA provável. Mesmo instrumento Chromium, causa específica [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:571,712` |
-| 7 | MORDE comparação de estilo | INFRA possível. A medição pode estourar o prazo ou falhar na comparação de padding. Asserção efetiva [nao verificado]. `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:203,210`; `app/core/tests/smoke_processo.py:70` |
-| 8 | MORDE sonda pauta lida | INFRA provável. Antecedente registrado de falha do instrumento no mesmo teste. `app/docs/RELATO.md:9997` |
-| 9 | MORDE câmera alternativa | INFRA provável. `NotAllowedError` é injetado deliberadamente pelo teste. A asserção que falhou permanece [nao verificado]. `app/ponto/tests/test_camera_alternativa_previa.py:43,180` |
-
-**Evidências decisivas**
-
-- Nos três erros de aviso F2, a recusa de permissão e o estado esperado já haviam passado pelas asserções. A falha ocorre na leitura da sonda, cujo resultado inicial pode sair sem a chave `pronto`. `app/ponto/tests/test_aviso_abono_portas_f2.py:506,521,606`; `app/core/tests/smoke_feriado_chromium.js:33,226`.
-- Pauta e câmera já falharam juntas em outra inteira cuja repetição passou na mesma árvore. `app/docs/RELATO.md:13547,13565,13511`.
-- A main retornou `rc=71`, com zero testes executados. Comparação dos vermelhos com a main [nao verificado]. `x_3_rc_main.txt:1`. [nao verificado]
-- A cópia entregue não contém metadados Git para comparar o comboio com sua base. A relação causal de cada vermelho com o diff permanece [nao verificado].
-
-**Despacho:** relançar a inteira_cb1 uma vez, no mesmo SHA, preservando todos os testes e recolhendo os tracebacks completos. Há precedente de recuperação por repetição em `app/docs/RELATO.md:13511`. A atribuição de qualquer vermelho à OBRA permanece [nao verificado].
-
-_6188 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6189 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
