@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 14:21:03.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (0.7 MB). Acoes na janela: **13**.
+**Medido em 21/12/2026 14:25:41.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (0.8 MB). Acoes na janela: **17**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 14:22:56 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 14:22:53 | Bash |  | `sed -n 5,200p logs/PORTA-MEDE-A-QUE-VAI-SAIR/recorte_p4/lanca.sh \| grep -n "volta\\|verif\\|exit" \| cut -c1-250; ls -la logs/PORTA-MEDE-A-QUE-VAI-SAIR/volta_p4 logs/PORTA-MEDE-A-QUE-VAI-SAIR/verif_p4; pgrep -af lanca.sh \| cut -c1-200` |
+| 14:22:50 | Bash | Registra colheita do recorte_p4 no RELATO | `python3 - <<'EOF' p='app/docs/RELATO.md' s=open(p).read() a='- 14:20 colhido CURA-O-REV1-JA-2112-1413 r.rc' i=s.index(a); j=s.index('\n',i) s=s[:j+1]+'- 14:24 colhido PORTA-MEDE-A-QUE-VAI-SAIR recorte_p4/r.rc (14:22 rc=0): controle verde 97 OK (be16e3cb9), RED vermelho (11 falhas), M1-M9 mortos; volta_p4 e verif_p4 seguem pelo mesmo lanca.\n'+s[j+1:] open(p,'w').write(s) EOF python3 bin/rc_sem_col ...` |
+| 14:22:45 | Bash |  | `D=logs/PORTA-MEDE-A-QUE-VAI-SAIR/recorte_p4; cat $D/r.rc; cat $D/*.v; ls $D; tail -3 $D/controle.log; tail -3 $D/RED.log; grep -n "volta_p4\\|verif_p4" $D/lanca.sh \| head` |
 | 14:19:57 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 14:19:52 | Bash | Separa a marca de colheita em linha própria | `python3 - <<'EOF' p='app/docs/RELATO.md' s=open(p).read() a='- 14:20 retomada pelo "segue" do Ronald: PAREI ! CLEAR do topo marcado RESPONDIDA. colhido CURA-O-REV1-JA-2112-1413 r.rc (14:18 rc=0) (conferencia): ' assert a in s s=s.replace(a,'- 14:20 retomada pelo "segue" do Ronald: PAREI ! CLEAR do topo marcado RESPONDIDA.\n- 14:20 colhido CURA-O-REV1-JA-2112-1413 r.rc (14:18 rc=0) conferencia: ')  ...` |
 | 14:19:48 | Bash |  | `grep -n "colhido\\|superado\\|avais" bin/rc_sem_colher.py \| head -30` |
