@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 13:12** · publicado em **21/12/2026 13:13** (UTC-3)
+> Ultima resposta processada: **21/12/2026 13:19** · publicado em **21/12/2026 13:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 13:19 · sessao c7e39183a7d6 · - · - · origem=Ronald (tmux)
+
+- **O199 confirmada.** BACKLOG.md:1657 registra pouso `447bb013a`, aceite pela porta `declarar_dia` e fechamento do chamado.
+- **O246 confirmada.** BACKLOG.md:1681 registra backfill em lote, um ato por dia, competência aberta. Está fechada e arquivada desde 18/12, `[SEM PROVA]`.
+- **FOLGA-CONTESTA-DIZ-MANDAR-PARA-CADASTRO confirmada.** BACKLOG.md:1724 registra aval de 23/10 e fechamento sem construção em 11/12.
+- **Ressalva ao item 4.** O contador `escala_nao_descreve_o_dia` existe e inclui a folga validada que continua acusando. A inclusão na tela Cadastro x Realidade de cada dia permanece `[nao verificado]`. `app/chamados/services/vigia_fio.py:271-274`, `:419-427`, `:218-226`.
+- **Corrigir item 5.** INTERVALO-FILA-DO-OPUS existe em BACKLOG.md:2984, mas sua referência trata do aceite de folga fixa no template via `salvar_tipo` (`app/chamados/services/limbo_folgas.py:66-86`, `app/escala/models.py:356-360`). O aceite O199 lança a folga avulsa por outra porta (`app/ponto/services/declarar_dia.py:179-211`, `app/escala/folgas.py:318-361`). Recusa da O199 por intervalo `[nao verificado]`.
+- **FOCO preservado.** O registro pode preceder a execução posterior ao PODE-EMITIR, respeitando `app/docs/PROMPTS.md:4180` e `app/docs/RELATO.md:1-9`. A posição da TELA-DO-COLAB na fila da cópia permanece `[nao verificado]`.
 
 ## 21/12 13:12 · sessao c36f636cd08a · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
 
@@ -1415,14 +1424,4 @@ Preservar o piso dos dias alheios ao ato em `app/escala/tests/test_f3_beco1_cada
 
 A cópia já contém prova de alteração da folga com TXT entregue fora da guarda, recálculo mensal e TXT anterior preservado. `app/escala/tests/test_folga_alcanca_o_dia.py:239-263`. Resultado executado na sombra [nao verificado].
 
-## 21/12 11:44 · sessao 506fca728366 · - · - · origem=Ronald (tmux)
-
-Censo K6 e dia-entregue encaminhado ao agente principal, incluindo chamadas indiretas, aliases, recusa das metades de intervalo, oferta administrativa da tarefa, revisão par-relâmpago e julgamento sem-par.
-
-Atenção adicional à guarda F6 em `app/ponto/janelas.py:87`, consumida pelo plantio em `app/ponto/registro_batida.py:208`. A alteração exclusiva de K6 pode deixar a validação humana bloqueada pelo status do mensal individual.
-
-Os selos da validação, materialização compartilhada, tarefa e revisão foram identificados e enviados com as referências e as distinções necessárias entre atos individuais e lotes.
-
-Nenhum arquivo foi modificado. [nao verificado por inspeção de status do Git]
-
-_6192 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6193 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
