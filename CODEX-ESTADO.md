@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 21:30** · publicado em **20/12/2026 21:30** (UTC-3)
+> Ultima resposta processada: **20/12/2026 21:35** · publicado em **20/12/2026 21:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 21:35 · sessao 7b7ac06cc13b · O38 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar os cinco vermelhos e os mutantes | onde: app/chamados/tests/test_bug_par_sem_banco.py:235
+
+**O38 dz12 — cura entregue na cópia.**
+
+A leitura da origem demonstrou duas falhas na montagem dos testes: [nao verificado]
+
+- **Par sem banco:** `_relato_de_reuso` existe em `materializacao.py:1504`. A extração por AST agora carrega essa função real no ambiente do teste. `test_bug_par_sem_banco.py:235` [nao verificado]
+- **Primeira entrada:** o escritor real retorna uma `Batida` com a marca de criação. O dublê foi ajustado a esse contrato, conforme D3. `ponto/registro_batida.py:223-230`, `test_dia_batida_c1.py:318-320`
+
+**Os cinco vermelhos**
+
+| RED | Causa e correção esperada |
+|---|---|
+| Par sem banco | Dependência ausente no ambiente AST, agora carregada. `test_bug_par_sem_banco.py:235` |
+| Primeira entrada no corte 25 | Dublê incompleto, agora representa criação. `test_dia_batida_c1.py:357` |
+| Dia confirmado | Mesma correção do produtor simulado. `test_dia_batida_c1.py:360` |
+| Dia do pedido | Mesma correção do produtor simulado. `test_dia_batida_c1.py:363` |
+| Falha da nota | A criação permite concluir a materialização e conferir o registro da falha. `test_dia_batida_c1.py:348-366` |
+
+**Mutantes:** `marca_ignorada` elimina a coleta da batida criada para rollback, cuja asserção permanece em `test_bug_par_sem_banco.py:252`. Os mutantes B1, B2 e B3 permanecem em `e4c_f5_voltaD_mutantes.py:48-57`. Testes novos: zero. [nao verificado]
+
+**Prova estática:** sintaxe dos dois arquivos alterados, Ruff 0.17.4 verde com `ruff.toml:5` e 19 âncoras únicas compiladas. A versão declarada é 0.16.4 (`requirements.txt:34`). [nao verificado]
+
+Controle, morte dos mutantes e suíte [nao verificado]. Commit reservado à sessão pela proibição expressa do cabeçalho. [nao verificado]
+
+LEI-AKITA: origem=composicao do relato factual (validacao.py/materializacao.py), testemunha=retorno da materializacao, RED=os 5 vermelhos da volta_dz11, quem-mais-le=inline/lote/primeira entrada/par sem banco, juizes novos=0, padrao=Single Source of Truth
 
 ## 20/12 21:30 · sessao 87464d2c5ff0 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -3651,106 +3680,4 @@ A cópia lida ainda consulta a lavra antes do atomic e compõe K9 diretamente co
 
 
 
-## 20/12 20:58 · sessao 5bd4c272fe83 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · leitura · origem=Code
-
-RESUMO: pronto | proximo: reproduzir os dois REDs no instrumento existente e segurar mi7 | onde: app/docs/BACKLOG.md:1840
-
-## 1. O que o instrumento faz hoje
-
-**O deploy encerra a convivência de versões, mas permite que ela aconteça durante a publicação.** `bin/deploy.sh:4-14,298-353`.
-
-| Componente | Comportamento atual |
-|---|---|
-| Publicação | O bind-mount expõe os arquivos novos enquanto os módulos antigos permanecem residentes. `bin/deploy.sh:4-14` |
-| Precedente | O BUG 110 documenta exatamente um `TypeError` por incompatibilidade de assinatura entre chamador e juiz. `bin/deploy.sh:10-14` |
-| Reload conjunto | HUP nas três cascas, com espera pela saída dos PIDs antigos. As requisições em curso podem terminar durante a troca. `bin/deploy.sh:302-353` |
-| Portões | Conferência de migrations, estáticos, prova de casca e selo de reciclagem antes do HUP. `bin/deploy.sh:153-217,249-296` |
-| Prova posterior | Executa `django.test.Client` em processo próprio, depois do reload. `bin/deploy.sh:373-397` |
-
-O `--reload-copia` encurta a janela desde o BUG 143. A própria cadeia ainda executa operações entre a cópia e a chamada ao deploy. `bin/molde_fatia/cadeia.sh:36-49`.
-
-### Limitação do selo existente
-
-`bin/import_tardio_contra_o_ar.py`:
-
-- Obtém o commit publicado pelo `deploy.stamp` ou `COMMIT_NO_AR`. `bin/import_tardio_contra_o_ar.py:45-55`.
-- Localiza imports tardios mediante AST e consulta os arquivos históricos com `git show`. `bin/import_tardio_contra_o_ar.py:64-81,141-147`.
-- Compara a existência dos símbolos no módulo histórico. `bin/import_tardio_contra_o_ar.py:101-130,164-202`.
-
-A assinatura antiga possui `validar_pergunta`, porém desconhece `motivo_implausivel`. A existência do símbolo satisfaria a comparação atual. Há ainda um agravante específico: o checador pula módulos que exportam `__getattr__`, como `validacao.py`. `app/chamados/services/validacao.py:705-707,1282-1290`, `bin/import_tardio_contra_o_ar.py:187-190`.
-
-O selo de host comprova que acusa um símbolo historicamente ausente mediante `COMMIT_NO_AR`. O contador posterior reconhece `ImportError`, deixando o `TypeError` dessa classe fora da contagem. `bin/tests/test_import_tardio_contra_o_ar.sh:33-44`, `bin/importerror_na_janela.sh:34-49`.
-
-## 2. Menor cura na origem — MENOS-E-MAIS
-
-**Primeira candidata: preservar a compatibilidade dos contratos durante a publicação, usando o deploy existente.** `bin/deploy.sh:10-14,302-353`, `CLAUDE.md:175-180`.
-
-A janela começa na primeira escrita sobre o bind-mount e termina quando os workers antigos efetivamente saem. Antecipar o HUP reduz a exposição. Uma requisição anterior ao HUP ainda pode alcançar um import tardio durante a drenagem. `bin/deploy.sh:4-14,302-353`.
-
-A solução mínima a conferir é publicar em duas etapas:
-
-1. Publicar primeiro os módulos fornecedores, com a assinatura compatível e os símbolos novos disponíveis, preservando as chamadas antigas. A exigência de motivo deve continuar centralizada no escritor. `app/chamados/services/validacao.py:705-707,794-810`, `app/docs/BACKLOG.md:1143`.
-2. Depois da substituição comprovada dos workers, publicar os consumidores novos pelo mesmo deploy. `bin/deploy.sh:330-353`, `app/docs/LEIS.md:135`.
-
-A viabilidade integral dessa divisão, incluindo dependências transitivas e retorno à versão anterior, permanece [nao verificado].
-
-**Quanto ao instrumento:** completar o selo existente com a verificação de compatibilidade dos argumentos efetivamente passados e dos símbolos utilizados é uma extensão candidata. Comparar assinaturas por igualdade produziria acusações até por acréscimos opcionais compatíveis. A comparação precisa demonstrar que a chamada nova cabe na assinatura anterior. `bin/import_tardio_contra_o_ar.py:64-81,101-130`, `app/chamados/services/validacao.py:705-707`.
-
-Isso detecta a incompatibilidade. A garantia geral contra misturas arbitrárias exigiria que cada processo lesse uma geração estável de código até sua saída. A existência de uma solução assim na infraestrutura atual está [nao verificado].
-
-Pela MENOS-E-MAIS, testar primeiro o fracionamento compatível evita abrir outro mecanismo de publicação. `CLAUDE.md:175-180`, `app/docs/CORTES.md:922`.
-
-## 3. A P14 pode pousar já?
-
-| Opção | Veredito e custo |
-|---|---|
-| Mi7 integral + deploy imediato | **Bloqueia.** A janela continua aberta durante a publicação e a drenagem. `bin/deploy.sh:298-353` |
-| Fornecedores primeiro, consumidores depois | Candidata à saída existente. Custa dois pousos, provas de compatibilidade e ordem inversa no retorno. A segurança da transição está [nao verificado]. |
-| Chamador tolerante ao módulo antigo | Possível mediante tratamento explícito de capacidade anterior, com recusa segura da confirmação implausível e resolução antecipada dos símbolos antes de escrever. A compatibilidade funcional está [nao verificado]. |
-| Reload antes de qualquer requisição | O HUP atual mantém atendimento e permite concluir requisições em curso. Uma porta existente que assegure exclusão integral de requisições antes da publicação está [nao verificado]. `bin/deploy.sh:302-311` |
-| `--restart` | Exige motivo, recusa com cron em curso e pode interromper atendimento. A batida de chão é inviolável. `bin/deploy.sh:66-76,308-322`, `CLAUDE.md:120-121` |
-
-**Proibitivo para a tolerância:** simplesmente retirar o argumento novo permitiria novamente a confirmação sem motivo pelo escritor antigo. Reutilizar indiscriminadamente a declaração textual antiga também manteria `confirmar_implausivel=True`. `app/chamados/services/validacao.py:794-810`, `app/chamados/services/declaracao_texto.py:747-749`.
-
-**Veredito:** segurar o pouso da mi7 até a prova da saída compatível. O teto contratual também segue [nao verificado]. `CLAUDE.md:162-167`, `app/docs/CORTES.md:922`.
-
-## 4. Dono e cláusula pétrea
-
-| Caminho | Dono da construção |
-|---|---|
-| `bin/import_tardio_contra_o_ar.py` | Codex, conforme a lista fechada. `bin/codex_pergunta.sh:345-359` |
-| `bin/tests/test_import_tardio_contra_o_ar.sh` | Opus, por nomear exclusivamente `deploy.sh` dentre os itens pétreos. `bin/tests/test_import_tardio_contra_o_ar.sh:14,28`, `bin/codex_pergunta.sh:351-357` |
-| `bin/deploy.sh` | Opus, residual expressamente excluído do Codex. `CLAUDE.md:297-300` |
-
-Todo diff que toca a pétrea exige mão única, opus final completo e `APROVA-DIFF`. `CLAUDE.md:301-303`.
-
-O destino é **EXCECAO-DE-IMPORT-TARDIO-VIRA-INSTRUMENTO**, cujo pouso próprio já está registrado. O vizinho DEPLOY-RESPAWN-SEM-PORTAO permanece responsável pelo renascimento de workers após crash ou timeout, ainda com frequência por medir. `app/docs/BACKLOG.md:1840,2580`.
-
-## 5. REDs pelas portas reais
-
-### RED 1 — assinatura incompatível
-
-1. Em processo isolado com a versão anterior, fazer GET autenticado em `chamados:conferir_data_pergunta`. O import de `validacao` antecede a guarda do método HTTP. `app/chamados/urls.py:19`, `app/chamados/views.py:1343-1349`.
-2. Preservar o módulo residente e disponibilizar o chamador mi7. Fazer POST de validação inline com gestor autorizado e pergunta plausível. A porta chega a `acao_validar_pergunta`. `app/chamados/views_cobrar.py:154-162,226`.
-3. Resultado esperado no código incompatível: `TypeError` ao passar `motivo_implausivel` ao escritor antigo. `app/chamados/services/acoes_disputa.py:25-31` (mi7, anexo x_2), `app/chamados/services/validacao.py:705-707`.
-
-Repetir pelo Resolver, com `acao_f1a=validar_hora`, alcançando o segundo chamador. `app/ponto/views.py:3583-3596`, `app/ponto/services/veredito_celula.py:310-316` (mi7, anexo x_2).
-
-### RED 2 — símbolo ausente
-
-1. Fazer POST em `chamados:validar_inline` com permissão geral, porém fora da área do chamado. A resposta 403 ocorre depois do import de `acoes_disputa` e antes do import de `fio`. `app/chamados/views_cobrar.py:154-162`.
-2. Manter `acoes_disputa` residente e carregar `fio` da mi7 pela porta `chamados:fio_colaborador`. `app/chamados/views.py:694-709`.
-3. Enviar `acao=aplicar_declaracao_texto`. Espera-se `ImportError` de `acao_aplicar_declaracao_texto`. `app/chamados/services/fio.py:829` (mi7, anexo x_2).
-4. Repetir com `acao=regularizar_disputa`, conferindo também os efeitos persistidos, pois `avisar_regularizacao` é importado após materialização e auditoria. `app/chamados/services/fio.py:946-954` (mi7, anexo x_2).
-
-Os controles devem cobrir versão antiga integral, mi7 integral e as duas direções de mistura admitidas pela transição. Conferir validação plausível, recusa sem motivo, trilha antes do plantio e ausência de escrita duplicada. `app/docs/BACKLOG.md:1143`, `app/chamados/services/validacao.py:815-885` (mi7, anexo x_2).
-
-Execução dos REDs, incidência em produção e duração real da janela da P14 [nao verificado].
-
-## Encaminhamento
-
-`PUXA P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO -> EXCECAO-DE-IMPORT-TARDIO-VIRA-INSTRUMENTO: incompatibilidade de assinatura e símbolo durante publicação.` `.claude/skills/fila-e-dossie/SKILL.md:35`, `app/docs/BACKLOG.md:1840`.
-
-Primeiro provar a menor saída pelo deploy existente. O instrumento pousa em ato próprio pela L-105. `app/docs/LEIS.md:133-135`.
-
-_5955 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5956 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
