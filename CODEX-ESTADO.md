@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 15:49** · publicado em **21/12/2026 15:49** (UTC-3)
+> Ultima resposta processada: **21/12/2026 15:54** · publicado em **21/12/2026 15:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 15:54 · sessao 5ae6a0962fb8 · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED, controle e mutantes | onde: app/folha/views.py:379
+
+**B1 — cura entregue.** O GET lê o estado da porta antes da classificação, conservando o polling durante a conferência. (`app/folha/views.py:379-380`)
+
+**Fila 1 — cura entregue.** Os listeners existentes preservam a abertura dos detalhes pela chave do motivo, inclusive quando os grupos mudam de ordem. (`app/templates/folha/_estado_da_porta.html:18-35`)
+
+**RED-CERTO**
+
+- B1: conclusão intercalada nos dois sentidos da elegibilidade. Mutante: mover a leitura do estado para depois da classificação. (`app/folha/tests/test_fechamento_para_folha.py:560-681`)
+- Fila 1: abertura, reordenação e fechamento dos detalhes nas duas telas. Mutante: remover a restauração de `open`. (`app/folha/tests/test_fechamento_para_folha.py:682-718`)
+
+Sintaxe Python verificada. Ruff indisponível. RED, controle, mutantes e execução no navegador [nao verificado].
+
+LEI-AKITA: origem=app/folha/views.py:379, testemunha=app/folha/porta_export.py:1367, RED=app/folha/tests/test_fechamento_para_folha.py:615, quem-mais-le=app/templates/folha/exportar.html:62 e app/templates/folha/index.html:135, juizes novos=0, padrao=reconciliacao level-triggered (app/docs/GLOSSARIO.md:13).
 
 ## 21/12 15:49 · sessao 8665b63118b4 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
 
@@ -735,18 +752,4 @@ As 291 respostas, 51 pessoas, 134 marcos opostos e 27 relógios não tocados sã
 - A referência à escala antiga infratora concerne à edição do template. O199 declara `FolgaDia` por outra porta. Quantas recusas atingirão as 291 respostas está [nao verificado]. `app/chamados/services/limbo_folgas.py:66-86`, `app/ponto/services/declarar_dia.py:179-210`
 - O38 consta fechada e sua exigência de motivo e mensagem verdadeira é compatível com o botão proposto. `app/docs/BACKLOG.md:1502`
 
-## 21/12 13:20 · sessao 86752d0ae50f · - · - · origem=Ronald (tmux)
-
-**Guarda e testemunha confirmadas.** A guarda exclui integralmente `invalida` e conserva os demais bloqueios. A testemunha classifica `FOLGA_CONTESTA` como escape que não planta batida, retornando `invalida`. `app/chamados/services/fio.py:476-482`, `app/chamados/services/materializacao.py:693-702,985-999`.
-
-**Quatro leitores diretos em produção:**
-
-- Modal e cartão de detalhe, pelas tags. `app/chamados/templatetags/chamados_tags.py:291-301`, `app/templates/chamados/partials/modal_fio.html:285`, `app/templates/chamados/partials/_pergunta_card.html:54`.
-- Disponibilidade do cartão na Central, consumida pelo Retrato e retenção. `app/chamados/services/fio.py:537`, `app/chamados/services/tarefa_do_dia.py:1035-1059`, `app/folha/portas_retencao.py:304,344`.
-- Resolver dia do calendário, com veto independente de `invalida`. Alterar somente a guarda conservará esta restrição. `app/colaboradores/services/calendario.py:127-134`.
-
-Os links do Retrato levam à Central com o texto “Validar no fio”, enquanto o Resolver dia possui POST avulso à validação e rótulo de horário. `app/chamados/services/tarefa_do_dia.py:917-922`, `app/templates/folha/_retrato_o_que_fazer.html:71-87`, `app/templates/ponto/partials/_veredito_dia.html:11-32`.
-
-Selos pertinentes identificados em `app/chamados/tests/test_botao_do_dia_c17.py:43-53`, `app/folha/tests/test_os6_botao_do_dia_c4.py:72-99`, `app/folha/tests/test_os6_botao_do_dia_c2.py:297-324`, `app/ponto/tests/test_resolver_f1a_grade.py:182-196,221-229`, `app/folha/tests/test_retrato_destinos_no_core.py:66-97`.
-
-_6213 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6214 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
