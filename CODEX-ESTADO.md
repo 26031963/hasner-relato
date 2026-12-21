@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 08:46** · publicado em **21/12/2026 08:48** (UTC-3)
+> Ultima resposta processada: **21/12/2026 08:51** · publicado em **21/12/2026 08:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 08:51 · sessao 025980deafb3 · NOTURNO-NAO-APURADO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar selos integrados, inteira e sombra | onde: app/manage.py:11
+
+**Cura e5 entregue na cópia, sem commit**, conforme a proibição expressa do wrapper. [nao verificado]
+
+- HEAD confirmado: `fe01d16da862d6efbdfd9466c8933de5712aaf36`.
+- SHA-256 do diff: `ad37b79539c98dc606389309e2280a1be1a47bee43da6a7c04a678329c081cb3`.
+- Oito arquivos alterados, todos autorizados.
+
+### Cura
+
+- Noturno devido na FT bloqueada, conservando a decisão de HE. `app/ponto/motor_calculo_v2.py:1659`
+- Recuperação da entrada no alcance V2, conservando a base recortada da HE. `app/ponto/motor_calculo_v2.py:1956`
+- Proteção contra duplicação do par cru na mesma jornada. `app/ponto/motor_calculo_v2.py:2766`
+- Transporte do adicional ao calculador e conservação na releitura. `app/ponto/calculador/alimentacao.py:380`, `app/ponto/calculador/periodo.py:780`
+
+### RED e verde [nao verificado]
+
+Execução isolada com `PYTHONDONTWRITEBYTECODE=1 python3 -B`, carregando as funções reais e substituindo em memória as dependências indisponíveis do Django.
+
+| Execução | Resultado |
+| "---" | "---" |
+| RED antes da cura | 5 testes, 9 falhas | [nao verificado]
+| Reexecução sobre a base | 7 testes, 11 falhas | [nao verificado]
+| Candidata e5 | 7 testes, OK | [nao verificado]
+
+Testemunhas em `app/ponto/tests/test_ramo2b_turno_que_cruza.py:304`, `app/ponto/tests/test_he100_dia_sem_previsto.py:367` e `app/ponto/tests/test_o280_bateria_da_lei.py:5559`.
+
+### Mutantes finais
+
+Todos executados em memória, com retorno 1.
+
+| Mutante | Resultado observado |
+|---|---|
+| Restaurar entrada recortada | 360 em vez de 390 |
+| Recuperar entrada diurna | 390 em vez de 360 |
+| Recuperar entrada do Partido | 390 em vez de 360 |
+| Usar entrada recuperada na base HE | HE indevida de 30 min |
+| Usar base HE no teto de pontualidade | Desconto indevido de 30 min |
+| Zerar noturno da FT | 0 em vez de 240 |
+| Liberar demais horas da FT | 240 min indevidos |
+| Retirar projeção do adicional | `KeyError: horas_noturnas` |
+| Retirar proteção do motor | 411,4286 em vez de 205,7143 min legais |
+| Retirar portão da releitura | Contador de duplicação zero |
+| Zerar adicional na releitura | 0 em vez de 205,7143 |
+| Usar entrada integral no leitor da base HE | Base 390 em vez de 360 |
+
+Testes correspondentes em `app/ponto/tests/test_ramo2b_turno_que_cruza.py:326`, `:344`, `:355`, `app/ponto/tests/test_he100_dia_sem_previsto.py:370` e `app/ponto/tests/test_o280_bateria_da_lei.py:5585`, `:5600`.
+
+O valor de 205,7143 minutos pertence à fixture sintética de 180 minutos de relógio × 8/7. A unidade dos 205 minutos de produção permanece [nao verificado].
+
+### Selos e pendências
+
+- Composição congelada e contagens estruturais passaram em memória. `app/core/tests/test_medida_turno_do_par.py:492`, `:518`
+- Censo da geradora passou em memória. `app/escala/tests/test_contract_juiz_escala.py:220`
+- Escritor único do noturno, sete testes passaram em memória. `app/ponto/tests/test_noturno_sitio_unico.py:107`
+- Compilação dos oito arquivos e `git diff --check` passaram.
+- Módulos integrados, API e inteira [nao verificado]. `python3 manage.py test ... --settings=config.settings_test` retornou `ModuleNotFoundError: No module named 'django.core'`. `app/manage.py:11`
+- Ruff e mypy [nao verificado]. Ambos indisponíveis no Python local.
+- DIFF por colaborador e rubrica das competências 11 e 12 [nao verificado].
+
+### LEI-AKITA
+
+LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:1598,1961,2766, testemunha=app/ponto/calculador/alimentacao.py:380, RED=app/ponto/tests/test_ramo2b_turno_que_cruza.py:326 e app/ponto/tests/test_o280_bateria_da_lei.py:5585, quem-mais-le=app/ponto/calculador/periodo.py:739; app/ponto/services/dia_pago.py:238; app/folha/porta_export.py:341; app/ponto/janela_he.py:203, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11).
+
+**Certificação RED-CERTO e APROVA-DIFF pendentes do Code e do opus verificador.**
 
 ## 21/12 08:46 · sessao 060fbe79c0fa · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -2780,20 +2848,4 @@ Preservar as regressões de eleição de irmãs respondidas e ambíguas (`app/ch
 
 O contador `irma ambigua` na sombra antes é pedido explícito em `app/docs/BACKLOG.md:2940`. Sua execução e os RED/mutantes permanecem [nao verificado].
 
-## 21/12 08:19 · sessao 6b388d0fc251 · - · - · origem=Ronald (tmux)
-
-**LOTE solta.** O RELATO das 08:17 registra a liberação, conforme o corte 0815. Não encontrei interseção nos arquivos de produção declarados pelas obras em voo. (`app/docs/RELATO.md:1`, `:1173`, `:1125`, `:1245–1249`)
-
-| Obra | Conferência |
-|---|---|
-| DIA (a) | Nove arquivos no patch fornecido, nenhum dos seis arquivos do contrato LOTE. O `turnos.py` é dependência funcional, exigindo prova após junção. (`app/ponto/tests/test_contract_no_batida_date.py:172–238`) |
-| DIA (b)/(d)/cl1 | Nenhum sítio J mapeado em `validacao.py` ou `materializacao.py`. O grupo (d) toca `export.py`, cl1d toca `fechamento.py`. (`app/docs/RELATO.md:1172–1173`, `:1250–1251`, `app/docs/CORTES.md:931`) |
-| O50 c21 | Três arquivos de produção, `leitor_celula.py`, `supra_juiz.py`, `previsto_cego.py`. (`app/docs/RELATO.md:1123–1125`) |
-| ESMERIL c420 | Selo `bin/tests/test_censo_antes_da_vaga.sh:810`. (`app/docs/CORTES.md:932`) |
-| RF2b | `fio.py`, projeção da resposta e testes associados; nenhum sítio conhecido em comum. (`app/docs/RELATO.md:3`, `:1211–1212`, `:1228`) |
-
-Os diffs integrais de (b)/(d)/cl1, O50, ESMERIL e RF2b, assim como os logs citados, estão [nao verificado]. A cópia não contém metadados Git para confirmação independente do hash [nao verificado].
-
-P14 e O38 já pousaram. (`app/docs/BACKLOG.md:1143`, `app/docs/RELATO.md:1229`) A construção do LOTE fica liberada, respeitada a fila das duas vagas. (`app/docs/RELATO.md:1247`)
-
-_6094 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6095 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
