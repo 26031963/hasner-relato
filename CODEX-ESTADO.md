@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 19:34** · publicado em **21/12/2026 19:35** (UTC-3)
+> Ultima resposta processada: **21/12/2026 19:41** · publicado em **21/12/2026 19:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 19:41 · sessao b12f140030ba · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: verde | proximo: leitura Codex dos dois selos; construtor condicionado ao rc da volta_rev4b e ao corte estimado de 1/3 | onde: app/docs/RELATO.md:11199
+
+## 1. Fatos e números
+
+- **`test_hook_stop_borda.sh`: confere.** Derrubou a volta_jp4 da PIRAMIDE às 09:03, rc 71, teto de 300 s, com a VM carregada. Também atingiu o teto na host_cj4. Ausência de obra dona específica [nao verificado]. `app/docs/RELATO.md:1354,2054`.
+- **`test_b3_solta_sozinho.sh`: confere.** B3-SOLTA-INSTAVEL fechada em 20/12 às 01:28, após 142 selos verdes. Nova queda colhida em 21/12 às 02:08, teto de 300 s, carga 7–10 na largada e 12 no fim. `app/docs/BACKLOG.md:1201`, `app/docs/RELATO.md:1246,1592`.
+- **Correção de redação dos 375 → 243 s.** Foram duas rodadas individuais, com 57 casos, 88 mutantes e M1/M2 mortos pelo motivo esperado. A redução observada foi de 35,2%, mas a mesma base também deu 257 s, cuja comparação com 243 s representa 5,4%. Ganho confirmado após pouso [nao verificado]. `app/docs/RELATO.md:2391,2590`.
+- O método nv1 atacou o custo da sondagem de descritores dos processos git e python3, consumida pelo caso `lease_fds`, mediante leitura agregada. Aplicabilidade aos dois novos selos [nao verificado]. `app/docs/RELATO.md:1871,2448`.
+
+## 2. Comboio e ordem
+
+- **cb1 `1cb984406`: confere.** A cadeia documental registra nv1 em `e90303660`, sua inclusão na in1 e as recomposições até cb1. Integridade dos respectivos blobs [nao verificado]. `app/docs/RELATO.md:1883,2261,2269,861,1269,1276,1383`.
+- O FOCO-NO-TXT-2112-1145 e o V2 preservam a precedência do TXT. O novo aval autoriza expressamente antecipar a construção da letra d, condicionada à disponibilidade de uma vaga e à liberação da VM pela REV1. `app/docs/PROMPTS.md:4180,4190-4193`; anexo x_1.
+- A volta_rev4b foi relançada às 19:20 sobre `cba5e88bc` e seguia nos selos de host às 19:29. Seu rc posterior [nao verificado]. A REV1 toca `bin/ensaio_reversao_o263_sombra.sh`, justificando a bateria do cb1 após a junção com a main nova. `app/docs/RELATO.md:11194-11199`.
+- Ajustar a redação da espera da SELOS-LENTOS para refletir a exceção de construção no tempo 1. Bateria e pouso continuam subordinados ao tempo 2. `app/docs/RELATO.md:19`, `app/docs/PROMPTS.md:4191-4193`; anexo x_1.
+
+## 3. Leis
+
+**CLÁUSULA PÉTREA — Codex construtor, opus confere.** Ambos os selos nomeiam integrantes da JUIZ-FECHADA entregues ao Codex. A SELOS-LENTOS-CENSO-300 foi aberta em 13/12, após o corte 0950. A autorização excepcional CURAS-PELO-OPUS de 18/12 atendia às curas anteriores ao pouso da PÉTREA. O rito vigente exige MÃO ÚNICA, opus final completo e APROVA-DIFF antes do merge. `CLAUDE.md:293-307`, `bin/codex_pergunta.sh:338-359`, `bin/tests/test_hook_stop_borda.sh:35,661`, `bin/tests/test_b3_solta_sozinho.sh:25`, `app/docs/RELATO.md:213`, `app/docs/PROMPTS.md:3983`.
+
+**REGRA DO TETO — confere.** Desde o tempo 2, VM exclusiva da largada ao rc, carga de 1 min inferior a 5, registro da queda e uma repetição exclusiva, seguida de PAREI ! da obra se reincidir. A conferência do V2 já registrou o bloqueio específico do pouso do cb1. `app/docs/PROMPTS.md:4193`, `app/docs/RELATO.md:11190`, anexo x_5.
+
+**PROIBIDO — confere.**
+
+- Aumentar teto ou retirar selo da bateria. `app/docs/CORTES.md:767`.
+- Pular ou amostrar mutantes, preservando casos e razões das mortes. `app/docs/BACKLOG.md:1535`, `app/docs/PROMPTS.md:3983`.
+- Tocar os dois juízes, antecipar pouso ao cb1, disputar recursos do TXT ou alterar o dial. Anexos x_1 e x_5, `app/docs/PROMPTS.md:4191-4193`.
+
+## 4. Correções e conclusão
+
+O objetivo de até 200 s por selo está correto. No tempo 1, o corte de pelo menos um terço será uma **estimativa da leitura**, cuja confirmação medida pertence ao tempo 2. `app/docs/PROMPTS.md:4193`; anexo x_1.
+
+As omissões do TETO-HOST vencido, da ordem anterior da n9 e do defeito de máscara são justificadas. `app/docs/CORTES.md:742`, `app/docs/PROMPTS.md:3982-3983`, `app/docs/RELATO.md:201`, `app/docs/BACKLOG.md:1204`. A irrelevância integral das demais obras omitidas [nao verificado].
+
+**Divergências de LEI identificadas: zero.** Segue a conferência verde, com as precisões acima. `CLAUDE.md:293-307`, `app/docs/PROMPTS.md:4191-4193`.
+
+Validação independente do hash HEAD e dos logs brutos [nao verificado].
 
 ## 21/12 19:34 · sessao 4e78ba234f5e · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -2548,35 +2588,4 @@ A última linha mantém uma dívida anterior, pois o previsto desconta ambas as 
 - Para feriado, controle explícito em `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:157-198`. E07/S19 com uma fixa 60 produz 660/0/HE100 660 no Comercial não marcado e 720/60/HE100 660 no marcado. No ciclo 12x36 compensado, HE100 é zero nos dois. (`app/ponto/motor_calculo_v2.py:1027-1048,2004-2026,3220-3266,3762-3790`)
 - Os testes novos devem estender `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:97-112` às somas mensais e à lavra real, pois `_testemunhas` atualmente testa motor, rubricas e releitura. A execução desses novos testes permanece [nao verificado].
 
-## 21/12 16:57 · sessao 5554ad94dda0 · - · - · origem=Ronald (tmux)
-
-### Comercial — resultados da leitura
-
-O limite transitório por período é 480 minutos, ajustado pela pausa por duração ou pelo suprimido. O mensal zera essas HE e recalcula pelo DNA, descontando somente a primeira pausa. (`app/ponto/motor_calculo_v2.py:3607,3694-3704,3740-3748,3795-3829`)
-
-Para jornada prevista 07:00–19:00 e batidas E07:00/S20:00:
-
-| Cadastro | Trabalhado | Intra | Limite pela regra | HE pela regra | Limite/HE tr4 Comercial |
-|---|---:|---:|---:|---:|---:|
-| Fixa 60, False | 720 | 0 | 660 | 60 | 660/60 |
-| Duas fixas 85+85, False | 610 | 0 | 550 | 60 | **635/0 — falha** |
-| Duração 60, False | 720 | 0 | 660 | 60 | 660/60 |
-| Duração 90, False | 690 | 0 | 630 | 60 | 630/60 |
-| Duração 60, True | 780 | 60 | 720 | 60 | 720/60 |
-| Duração 90, True | 780 | 90 | 720 | 60 | 720/60 |
-| Duração 30, True | 780 | 60 | 720 | 60 | 720/60 |
-
-Contas estáticas pelas regras L-031/L-032 e pelos cortes, com as guardas satisfeitas. (`app/docs/LEIS.md:79-82`, `app/escala/utils.py:2456-2478`, `app/ponto/motor_calculo_v2.py:2050-2071,2092-2099,2143-2193,3638-3665,3810-3829`)
-
-**Controles adicionais**
-
-- Cadastro legado por duração de 30 minutos, False. L-032 determina desconto declarado, 750 trabalhados, intra zero, limite 690 e HE 60. O piso devido de 60 gera pendência de cadastro ao DP. A escrita já recusa cadastro novo abaixo do piso. (`app/docs/PROMPTS.md:3744,4175`, `app/escala/models.py:598-607,830-835`, `app/relatorios/pendencias.py:138-166`, `app/escala/views.py:344-353`)
-- DNA antigo fixo conserva suas janelas pelas chaves dos marcos, inclusive sem `intervalo_livre`. DNA de duração sem a chave recebe explicitamente a resposta `dna sem modo de intervalo` e conserva a apuração anterior sem carimbo. (`app/escala/models.py:1313-1353`, `app/ponto/juiz_batida.py:420-423`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:119-130`)
-- Duas pausas marcadas, sem batida de intervalo, constituem controle de preservação da main. Comercial paga 60 HE, mas as releituras e 12x36 calculam 145, pois acrescentam somente 85 dos 170 indenizados ao previsto 550. Essa divergência antecede o carimbo. (`app/escala/utils.py:2385-2394`, `app/ponto/motor_calculo_v2.py:2071,3264-3265,3814-3817`, `app/ponto/calculador/periodo.py:415,520`)
-- Comercial em turno cruzando meia-noite apresenta a mesma falha estrutural de autoridade, com fallback de 480. Em DNA legado 19:00–07:00, pausa 01:00–02:00 e batidas exatas, a regra dá 660 trabalhados, intra e HE zero. O limite mensal 480 gera HE 180. Cadastro padrão novo cruzando meia-noite é recusado, porém `horarios_por_dia` admite a geometria por override. Execução [nao verificado]. (`app/escala/models.py:362-380,676-719`, `app/ponto/motor_calculo_v2.py:3810-3829`)
-- A dobra de feriado é decidida pelo escritor existente antes do limite mensal, com `continue`. (`app/ponto/motor_calculo_v2.py:2004-2025,3760-3785`)
-- O tratamento do previsto zero deve seguir a guarda de 12x36, que recusa excedente sem previsto conhecido, inclusive ao consumir a dedução de duração. (`app/ponto/motor_calculo_v2.py:3260-3265`)
-
-Execução independente e incidência produtiva [nao verificado].
-
-_6246 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6247 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
