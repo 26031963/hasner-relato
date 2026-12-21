@@ -1,7 +1,199 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 01:09** · publicado em **21/12/2026 01:10** (UTC-3)
+> Ultima resposta processada: **21/12/2026 01:13** · publicado em **21/12/2026 01:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 01:13 · sessao 71b825b4cc8a · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar REDs, mutantes e suite, seguido do opus verificador | onde: app/chamados/services/acoes_disputa.py:30
+
+## D1 — Os 13 hunks B
+
+Aplicados integralmente, conforme x_1 e a partição de x_2. [nao verificado]
+
+| Arquivo | Hunk original | Local na cópia curada |
+|---|---|---|
+| acoes_disputa.py | -21,6 | app/chamados/services/acoes_disputa.py:30 |
+| acoes_disputa.py | -37,7 | app/chamados/services/acoes_disputa.py:47 |
+| acoes_disputa.py | -150,20 | app/chamados/services/acoes_disputa.py:189 |
+| declaracao_texto.py | -744,6 | app/chamados/services/declaracao_texto.py:747 |
+| fio.py | -816,7 | app/chamados/services/fio.py:819 |
+| fio.py | -825,6 | app/chamados/services/fio.py:828 |
+| fio.py | -947,22 | app/chamados/services/fio.py:953 |
+| validacao.py | -113,7 | app/chamados/services/validacao.py:116 |
+| views.py | -509,9 | app/chamados/views.py:512 |
+| veredito_celula.py | -310,6 | app/ponto/services/veredito_celula.py:313 |
+| _pergunta_card.html | -83,6 | app/templates/chamados/partials/_pergunta_card.html:86 |
+| modal_fio.html | -303,6 | app/templates/chamados/partials/modal_fio.html:306 |
+| _veredito_dia.html | -24,6 | app/templates/ponto/partials/_veredito_dia.html:27 |
+
+As adaptações de contexto ocorreram exclusivamente nos três hunks de `acoes_disputa.py`, cujas coordenadas na BASE são -27,6, -43,7 e -185,20, em decorrência dos fornecedores já introduzidos em `acoes_disputa.py:13-16,131-157`. O corpo dos 13 hunks corresponde ao de x_1.
+
+## D2 — L-111
+
+As duas cópias antigas foram retiradas. O grep de produção devolveu as seguintes ocorrências:
+
+```text
+$ rg -n --glob '*.py' --glob '!**/tests/**' 'def avisar_regularizacao|avisar_regularizacao\(ch, d, resultado\)|Supervisao regularizou:|Supervisao resolveu sua disputa|Situacao parcialmente regularizada|Sua situacao foi regularizada' .
+
+./chamados/services/fio.py:954:            avisar_regularizacao(ch, d, resultado)
+./chamados/services/acoes_disputa.py:131:def avisar_regularizacao(ch, d, resultado):
+./chamados/services/acoes_disputa.py:136:        titulo_web = 'Sua situacao foi regularizada'
+./chamados/services/acoes_disputa.py:138:        corpo_fcm = 'Supervisao resolveu sua disputa #%s.' % d.pk
+./chamados/services/acoes_disputa.py:140:        titulo_web = titulo_fcm = 'Situacao parcialmente regularizada'
+./chamados/services/acoes_disputa.py:147:            corpo_web = 'Supervisao regularizou: %s' % motivos_txt
+./chamados/services/acoes_disputa.py:189:    avisar_regularizacao(ch, d, resultado)
+```
+
+As emissões web e FCM estão concentradas em `app/chamados/services/acoes_disputa.py:150,155`.
+
+## D3 e D4 — REDs deduzidos da BASE
+
+Todos os resultados abaixo são deduções estáticas. A execução e a morte dos mutantes permanecem [nao verificado].
+
+Os caminhos abreviados da tabela referem-se a `app/chamados/tests/`.
+
+| Teste | RED esperado na BASE | Mutante | [nao verificado]
+|---|---|---|
+| test_validacao_implausivel.py:93 `test_implausivel_com_confirmar_valida_e_materializa` | O POST fundamentado recebe aviso, pois a casca descarta o motivo. | M1 |
+| test_implausivel_exige_motivo.py:169 `test_RED_detalhe_recusa_post_legado_e_exige_motivo` | Campo ausente e aceite fundamentado recusado. | M1 |
+| test_implausivel_exige_motivo.py:172 `test_RED_fio_exige_motivo` | Campo ausente e aceite fundamentado recusado. | M1 |
+| test_implausivel_exige_motivo.py:175 `test_RED_modal_fio_exige_motivo` | Campo ausente e aceite fundamentado recusado. | M1 |
+| test_implausivel_exige_motivo.py:320 `test_RED_mistura_inline_B_e_escritor_A` | A tentativa com motivo devolve zero validadas. | M1 |
+| test_implausivel_exige_motivo.py:359 `test_RED_mistura_resolver_B_e_escritor_A` | O Resolver descarta o motivo e devolve erro. | M2 |
+| test_implausivel_exige_motivo.py:419 `test_RED_declaracao_texto_implausivel_fica_respondida_no_cartao` | A declaração solicita confirmação automática e produz o aviso de motivo ausente. A casca também deixa de chamar a ação comum. | M3 |
+| test_implausivel_exige_motivo.py:437 `test_RED_declaracao_texto_implausivel_pelo_modal` | A ação fica fora do despachante do fio. | M3, M5 |
+| test_implausivel_exige_motivo.py:451 `test_RED_declaracao_texto_modal_respeita_permissao_do_chamado` | A ação cai em `Nada a fazer.` em vez da recusa de permissão. | M5 |
+| test_implausivel_exige_motivo.py:553 `test_RED_regularizar_detalhe_avisa_so_quando_grava` | Push indevido sem materialização e helper sem chamada. | M4 | [nao verificado]
+| test_implausivel_exige_motivo.py:557 `test_RED_regularizar_modal_avisa_so_quando_grava` | Push indevido sem materialização e helper sem chamada. | M4 | [nao verificado]
+| test_implausivel_exige_motivo.py:590 `test_RED_regularizar_detalhe_avisa_parcial_e_total` | O aviso parcial recebe texto de conclusão total. | M4 |
+| test_implausivel_exige_motivo.py:593 `test_RED_regularizar_modal_avisa_parcial_e_total` | O aviso parcial recebe texto de conclusão total. | M4 |
+| test_implausivel_exige_motivo.py:596 `test_RED_modal_motivo_irregistravel_desfaz_ato` | O motivo irregistrável é descartado pela casca e produz a mensagem de motivo ausente. | M1 |
+| test_saida_noturna_c45_sem_banco.py:211 `test_RED_irma_pronta_chega_ao_regularizar_apos_colisao_unitaria` | O helper existente recebe zero chamadas. | M4 |
+
+O positivo de D3 foi restaurado, incluindo a recusa sem carimbo antes da tentativa fundamentada. O comentário intermediário da mi7a foi retirado. `app/chamados/tests/test_validacao_implausivel.py:93-112`.
+
+Os testes preservam a verificação de repetição do POST, com contagem da auditoria, comparação da persistência e chamadas únicas dos pushes. `app/chamados/tests/test_implausivel_exige_motivo.py:515-545`.
+
+O teste sem banco executa o helper real da fonte com um `Mock(wraps=...)`, permitindo distinguir a chamada centralizada dos pushes legados. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:254-264`.
+
+## D5 — Mistura B + A
+
+- Inline — GET de conferência seguido dos POSTs reais de validação plausível, implausível sem motivo e implausível com motivo. `app/chamados/tests/test_implausivel_exige_motivo.py:112-117,320-346`.
+- Resolver — mesmo GET, controle plausível e POSTs de recusa e aceite fundamentado. `app/chamados/tests/test_implausivel_exige_motivo.py:119-167,359-373`.
+- Declaração e regularização — os testes carregam previamente `acoes_disputa` e observam as funções fornecidas em A com `wraps`, pela execução das portas reais. `app/chamados/tests/test_implausivel_exige_motivo.py:419-449,485-545`.
+
+A comprovação executada dessas misturas permanece [nao verificado].
+
+## LEI-AKITA
+
+LEI-AKITA: origem=app/chamados/services/validacao.py:705-837, testemunha=validar_pergunta, RED=app/chamados/tests/test_implausivel_exige_motivo.py:169-175,320,359,419,437,451,553,557,590,593,596, quem-mais-le=app/chamados/services/acoes_disputa.py:27-31 app/chamados/services/declaracao_texto.py:747 app/chamados/services/fio.py:819,828,954 app/chamados/views.py:512 app/ponto/services/veredito_celula.py:310-316 e os tres templates do motivo, juizes novos=0, padrao=escritor unico
+
+## Mutantes
+
+Os cinco blocos abaixo passaram individualmente em `git apply --check --recount` sobre a cópia curada. A execução dos testes mutantes cabe ao Code [nao verificado]. [nao verificado]
+
+### M1 — Suprimir o transporte do motivo na casca comum
+
+```diff
+diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
+--- a/app/chamados/services/acoes_disputa.py
++++ b/app/chamados/services/acoes_disputa.py
+@@ -27,7 +27,6 @@
+         r = validar_pergunta(
+             request.POST.get('pergunta_id', ''), request.user,
+             confirmar_implausivel=(request.POST.get('confirmar_implausivel') == '1'),
+-            motivo_implausivel=request.POST.get('motivo_implausivel', ''),
+             disputa=d, request=request, sem_reabrir=sem_reabrir, cartao_esperado=cartao_esperado)
+     except AtoDoPlantioMudou as e:
+         # APROVA-INTEGRACAO-F5 (2): traducao na BORDA, nao fallback. A porta recusou sob a trava porque o
+```
+
+### M2 — Suprimir o transporte do motivo no Resolver
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -310,7 +310,6 @@
+             resultado = validar_pergunta(
+                 p.pk, request.user, request=request, disputa=p.disputa, somente_pergunta=True,
+                 confirmar_implausivel=request.POST.get('confirmar_implausivel') == '1',
+-                motivo_implausivel=request.POST.get('motivo_implausivel', ''),
+                 sem_reabrir=p.disputa.fechada_em is not None,
+             )
+             return resultado['ok'], ' '.join(resultado['erros']) or resultado['msg']
+```
+
+### M3 — Restaurar a confirmação automática da declaração textual
+
+```diff
+diff --git a/app/chamados/services/declaracao_texto.py b/app/chamados/services/declaracao_texto.py
+--- a/app/chamados/services/declaracao_texto.py
++++ b/app/chamados/services/declaracao_texto.py
+@@ -744,6 +744,6 @@
+             aceita = perg.resposta_colab or ''
+     # F5 v6 item 2 (CONTRATO-V2 (1)): a validacao roda em outro atomic; ela confere, sob a trava dela, que a resposta
+     # vigente e a que este ato gravou/aceitou.
+-    r = validar_pergunta(perg.pk, autor, disputa=d, request=request,
++    r = validar_pergunta(perg.pk, autor, confirmar_implausivel=True, disputa=d, request=request,
+                          resposta_esperada=aceita)
+     return {'ok': bool(r.get('ok')), 'estado': r.get('estado'), 'msg': r.get('msg') or '', 'pergunta_id': perg.pk}
+```
+
+### M4 — Duplicar o aviso de regularização nas duas portas
+
+```diff
+diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
+--- a/app/chamados/services/acoes_disputa.py
++++ b/app/chamados/services/acoes_disputa.py
+@@ -187,6 +187,7 @@
+     registrar_log(request, 'regularizar_disputa_granular', 'DisputaSupervisao', d.pk,
+         'Mat=%s Pend=%s Fechada=%s Erros=%s' % (_n_mat, _pend, _fechada, len(_erros)))
+     avisar_regularizacao(ch, d, resultado)
++    avisar_regularizacao(ch, d, resultado)
+     if _n_mat == 0 and _pend == 0:
+         return resp('aviso', 'Nenhuma pergunta validada para materializar.')
+     if _fechada:
+diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
+--- a/app/chamados/services/fio.py
++++ b/app/chamados/services/fio.py
+@@ -952,6 +952,7 @@
+                 f'Mat={_n_mat} Pend={_pend} Fechada={_fechada} Erros={len(_erros)}')
+             from chamados.services.acoes_disputa import avisar_regularizacao
+             avisar_regularizacao(ch, d, resultado)
++            avisar_regularizacao(ch, d, resultado)
+             if _n_mat == 0 and _pend == 0:
+                 return _resp_parcial('aviso', 'Nenhuma pergunta validada para materializar.')
+             if _fechada:
+```
+
+### M5 — Mutante complementar para o teste de permissão [nao verificado]
+
+Retira a declaração textual do portão do fio, tornando inacessíveis a conferência de permissão e a ação fornecida por A.
+
+```diff
+diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
+--- a/app/chamados/services/fio.py
++++ b/app/chamados/services/fio.py
+@@ -816,7 +816,7 @@
+     # disputa aberta. Sem estar na lista, a acao caia no "Nada a fazer" do fim,
+     # que e a mesma classe 112/109 (recusa muda) que o UI-4 veio curar.
+     if acao in ('validar_pergunta', 'regularizar_disputa',
+-                'reabrir_disputa_admin', 'recusar_pergunta', 'corrigir_resposta', 'aplicar_declaracao_texto'):
++                'reabrir_disputa_admin', 'recusar_pergunta', 'corrigir_resposta'):
+         from chamados.utils import pode_agir_chamado
+         from core.auditoria import registrar_log
+         try:
+```
+
+## Prova executada
+
+- `python3 -m py_compile` dos nove arquivos Python alterados, rc=0. Cache temporário removido.
+- `git diff --check`, rc=0.
+- `git status --short` registrou exclusivamente os 12 arquivos autorizados.
+
+Construção concluída sobre a BASE indicada. Suite, REDs executados, morte dos mutantes e certificação final [nao verificado]. Commit reservado à sessão. [nao verificado]
 
 ## 21/12 01:09 · sessao 905cbcb81e9d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -686,82 +878,4 @@ Preservar os seis RED registrados em `x_4_placar_i7.txt:2`, presentes em `app/ap
 
 A reprodução do placar na main e na candidata i8 permanece [nao verificado]. A conclusão desta leitura é de independência de x_1.
 
-## 21/12 00:50 · sessao cc38d0276c45 · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: opus final c21 | onde: app/escala/services/leitor_celula.py:39
-
-## 1. Equivalência da migração — confirmada
-
-A autoridade extraída responde exatamente à conjunção anterior: demissão preenchida, dia estritamente posterior e situação efetivamente desligada. `app/escala/services/leitor_celula.py:39-46`; `app/colaboradores/services/desligamento.py:36-41`.
-
-O carregador conserva os mesmos insumos, inclusive a exigência de batida atribuída ao próprio dia. `app/ponto/supra_juiz.py:222-252`.
-
-Na lavra nominal, todo integrante de `desligados` necessariamente satisfaz `esta_desligado`. O ramo diário também exige essa condição antes de percorrer as batidas. Portanto, o filtro adicional de efetivação é redundante nesse universo. `app/escala/services/previsto_cego.py:148-168`.
-
-Cadastro de controle, com demissão em 30/11 e dia consultado em 01/12:
-
-| Situação | Predicado anterior | Predicado novo |
-|---|---|---|
-| Ativo | Falso | Falso |
-| Afastado | Falso | Falso |
-| Desligado | Verdadeiro | Verdadeiro |
-| Desligado sem data | Falso | Falso |
-
-Prova pela implementação de `esta_desligado` e pela seleção nominal. `app/colaboradores/services/desligamento.py:36-41`; `app/escala/services/previsto_cego.py:148-150`.
-
-R3 materializa esses controles, acrescentando o desligado com ausência aprovada. `app/escala/tests/test_o143_batida_sem_vinculo.py:300-326`.
-
-## 2. `_fora` — equivalência e custo
-
-A antiga classe `DENTRO` armazenada para o ativo tinha `apos_demissao=False`, permitindo a execução das bordas. O código novo alcança diretamente as mesmas bordas, mantendo inclusive a hipótese de admissão posterior ao dia consultado. Nenhuma diferença de resposta para cadastro constante. `x_1_diff.patch`; `app/escala/services/leitor_celula.py:31-32,49-74`.
-
-O custo adicional é de processamento Python. `esta_desligado` recebe um mapa de situação e retorna antes dos ramos que consultam o banco. A consulta de existência de batidas continua limitada a uma por leitura posterior efetivada. `app/colaboradores/services/desligamento.py:36-54`; `app/escala/services/leitor_celula.py:52-66`.
-
-A fotografia cadastral passa a ser tomada na criação de `_fora`, enquanto a versão anterior lia a situação no primeiro dia posterior. Uma alteração em memória entre esses dois momentos poderia produzir diferença. Não encontrei produtor dessa alteração nos caminhos examinados. A fábrica relê o colaborador antes de criar seu juiz. `app/escala/services/leitor_celula.py:49-57,509-524`; `app/ponto/services/dia_pago.py:477-487`; `app/ponto/services/cartorio.py:1302,1487,1633`; `app/chamados/services/fabrica_da_celula.py:414-416`.
-
-Existe atualização de situação em memória nas portas que releem o dono sob trava, mas sua incidência sobre a mesma instância durante uma leitura T4.2 permanece [nao verificado]. `app/chamados/services/trava_do_colaborador.py:146-159`.
-
-## 3. Censo dos consumidores
-
-| Consumidor | Resultado |
-|---|---|
-| Cartório | Lê `_fora` e reutiliza o juiz no carregador. `app/ponto/services/cartorio.py:1302,1336-1338` |
-| Dia pago | Lê `fora_vinculo`. `app/ponto/services/dia_pago.py:477-481` |
-| Fábrica | Lê `apos_demissao` e confirma batida própria. `app/chamados/services/fabrica_da_celula.py:416-422` |
-| Comando supra_juiz | Lê o carregador. `app/ponto/management/commands/supra_juiz.py:155-157` |
-| Emitir furo retroativo | Lê o carregador. `app/ponto/management/commands/emitir_furo_retroativo.py:79-80` |
-| E6 | Consome o insumo cadastral e decide o dono. `app/ponto/management/commands/e6_oraculo.py:102-104,195-206` |
-| Cadastro realidade | Ambos os carregadores delegam. A C14 revalida o fato retornado. `app/escala/services/cadastro_realidade.py:202,1358-1379` |
-
-**F1 da c20 curado nos três sítios de produção previstos.** `app/escala/services/leitor_celula.py:57`; `app/ponto/supra_juiz.py:229`; `app/escala/services/previsto_cego.py:150,166`.
-
-## 4. Certificação
-
-| Prova | Resultado informado |
-|---|---|
-| RED | 3 FAIL em R1, pelas comparações duplicadas |
-| M1 | R1 mordeu |
-| M2 | R1 mordeu |
-| M3 | R1 mordeu |
-| M4 | R3 mordeu |
-| M5 | R2 mordeu |
-
-Os testes correspondem às decisões exigidas. `x_5_placar.txt:3-8`; `app/escala/tests/test_o143_batida_sem_vinculo.py:42-60,287-326`.
-
-O controle registra 410 testes verdes. A volta registra 21.137 testes, zero vermelhos e Ruff zero. `x_5_placar.txt:2`; `x_6_volta.txt:1`. [nao verificado]
-
-R5 sela a distinção entre passivo global e batida própria, inclusive o orçamento de uma consulta seguida de zero. R7 amplia a população e os dias, conservando consultas e idempotência. `app/escala/tests/test_o143_batida_sem_vinculo.py:419-449,1013-1047`.
-
-- **LEI-AKITA:** a entrega declara `padrao=Single Source of Truth`, correspondente à extração e ao vocabulário vigente. `app/docs/GLOSSARIO.md:11`; `app/escala/services/leitor_celula.py:39-57`. Presença no corpo do commit [nao verificado].
-- **Juízes novos:** zero no diff fornecido, que extrai a condição do T4.2 existente. `app/escala/services/leitor_celula.py:39-66`.
-- **Dinheiro:** nenhuma alteração de valor identificada pela equivalência das classes consumidas pela grade da folha e pelo dia pago. O teste da exportada compara integralmente o acervo. `app/folha/export.py:329-338`; `app/ponto/services/dia_pago.py:477-487`; `app/escala/tests/test_o143_batida_sem_vinculo.py:780-799`. DIFF monetário em produção [nao verificado].
-
-## Fila
-
-**F1 — Predicado residual em instrumento legado.** O comando `fechar_vinculo_de_desligado` seleciona desligados efetivados, exige data preenchida e conta células com `data__gt=c.data_demissao`. Reproduz a condição cadastral em SQL para diagnóstico. Está fora do caminho decisório migrado. Destino: unificação dos instrumentos de diagnóstico. `app/colaboradores/management/commands/fechar_vinculo_de_desligado.py:35-51`.
-
-**F2 — Regularizar a prova do recorte.** RED e M1–M5 têm um ERROR adicional de módulo inexistente. As asserções esperadas falham, mas M1 e M3 apresentam também falhas funcionais inesperadas para restaurações literais de predicados equivalentes. Conferir os patches efetivos e repetir o recorte sem o defeito do script. `x_5_placar.txt:1-8`. Execução de M6/M7 [nao verificado].
-
-**Parecer:** a equivalência está demonstrada para os caminhos produtivos examinados. Nenhuma regressão material identificada na fatia. Certificação do corpo do commit pendente no opus final. `app/escala/services/leitor_celula.py:39-74`; `app/escala/services/previsto_cego.py:148-179`; `app/ponto/supra_juiz.py:222-252`; `CLAUDE.md:58-66`.
-
-_6019 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6020 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
