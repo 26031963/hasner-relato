@@ -1,7 +1,138 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 00:41** · publicado em **21/12/2026 00:42** (UTC-3)
+> Ultima resposta processada: **21/12/2026 00:44** · publicado em **21/12/2026 00:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 00:44 · sessao 90233d988e80 · ORDEM-VIVA-1912-1012 · leitura · origem=Code
+
+RESUMO: diverge | proximo: corrigir as duas travas mortas comprovadas e conferir os produtores da jp4 | onde: app/docs/RELATO.md:1536,2150,643
+
+## 1. Conferência de disponibilidade — 21/12 00:42
+
+- Último HEAD registrado: `f5b2f93bd`, em 20/12, com colheitas até 21:34. `app/docs/HANDOFF-SESSAO.md:5`.
+- `bin/trava_teste.sh --quem`, às 00:41:23, retornou `volta-sozinha:1659797`, da BO-ROTULO-FILA-DO-VERIF-RF2, desde 00:04:06. O PID não apareceu no `ps` da cópia às 00:42:48. Ocupação efetiva da VM [nao verificado]. Leitor: `bin/trava_teste.sh:28`.
+- A cópia não contém `logs/` nem metadados Git. Existência atual dos arquivos `.rc`, processos de produção, jobs das pistas e vagas de construtor [nao verificado].
+
+A precedência vigente dá a primeira vaga andável à cadeia SELOS-LENTOS → ESMERIL e à PISTA-PESO. A referência atual é `app/docs/CORTES.md:838`.
+
+## 2. Conferência por obra
+
+### PUBLICADOR-NUMA-PASSADA — TRAVA MORTA [nao verificado]
+
+**Prova.** A `inteira_cj2/r.rc` saiu às 10:42 de 20/12 com rc=9, cancelada antes de rodar e superada pela cj4. A cj4 virou cj5 às 14:36. O pouso_in1 também foi superado às 19:29 pela in2. `app/docs/RELATO.md:1534-1539,1713-1714,797`.
+
+**Espera verdadeira.** O pouso da SEM-TRANSBORDO-VM da PISTA-PESO. A st2 `48e1643e6`, sobre `2327d979d`, caiu por infraestrutura às 02:49, rc=71, e seus verificadores e inteira ficaram sem abrir. A cura prévia segue pelo pouso_in2, cuja inteira verde foi colhida às 20:35. A situação posterior da host_in2 [nao verificado]. `app/docs/RELATO.md:1115,1200-1202,814,920,2073`.
+
+**PROXIMO pronto:**
+
+> - 21/12 00:42: p6 espera SEM-TRANSBORDO-VM no ar; cj2 superada, ultimo comboio registrado in2 -- travada por: pouso da PISTA-PESO [nao verificado]
+
+**Passo andável.** A p6 deve recompor a p2 `b47b63aad` sobre a main após o pouso da PISTA-PESO e repetir volta, verificador e inteira. Reusar a cadeia p5 como molde, com `bin/suite.sh --volta`. Existência do lançador específico [nao verificado]. A PISTA-PESO tem precedência para a própria retomada. `app/docs/RELATO.md:107,920-922,2073`, `bin/suite.sh:27`, `app/docs/CORTES.md:838`.
+
+**RELATO pronto:**
+
+> - 21/12 00:42 PUBLICADOR-NUMA-PASSADA: TRAVA MORTA, inteira_cj2 rc=9 (20/12 10:42); espera o pouso da PISTA-PESO, cuja cura depende do comboio in2; p6 depois desse pouso. [nao verificado]
+
+### CUSTO-DE-COORDENACAO-TURNOS-1012-0235 — ESPERA VIVA
+
+**Prova.** O instrumento pousou em `77853afbf` em 17/12 às 12:30. Em 18/12 às 17:06 havia zero ocorrências de processo de fundo vivo na trilha e nos 885 agentes examinados. O corte exige o primeiro efeito real. `app/docs/RELATO.md:11757,13538`, `app/docs/CORTES.md:803`.
+
+O produtor do evento permanece previsto em `medir_b1`, que devolve `disparo=False` quando encontra um filho vivo e registra o motivo no estado do agente. `bin/disjuntor.py:690-720`. Ocorrências posteriores a 18/12 17:06 [nao verificado].
+
+**Passo andável.** Conferir a trilha do disjuntor e o estado dos agentes. Encontrado o efeito, registrar arquivo e hora e encerrar. A espera atual é válida. Nenhuma etapa de construção decorre desse corte. `app/docs/BACKLOG.md:2989`, `app/docs/CORTES.md:803`.
+
+**RELATO pronto:**
+
+> - 21/12 00:42 CUSTO-DE-COORDENACAO-TURNOS-1012-0235: ESPERA VIVA pelo primeiro efeito real do item 2; ultimo censo 18/12 17:06, 0 em 885 agentes; efeito posterior [nao verificado].
+
+### VAO-DA-JORNADA-JUIZ — ESPERA VIVA
+
+**Prova.** Existe PROXIMO no anexo x_4, que registra a obra estacionada até 20/20. O RELATO também registra a criação do arquivo às 22:50. O último placar disponível continua 19/20. `x_4_proximo_VAO-DA-JORNADA-JUIZ.md:1-5`, `app/docs/RELATO.md:10144`, `app/docs/HANDOFF-SESSAO.md:34`.
+
+O antigo impedimento pelo pouso da DIA caiu em 05/12 às 18:24, mas o corte TRES-NUM estabeleceu a vez da ESMERIL-V2 após 20/20. `app/docs/RELATO.md:2035`, `app/docs/PROMPTS.md:3545`, `app/docs/BACKLOG.md:2416`.
+
+**Passo andável.** Construtor Codex após 20/20, reutilizando o DOSSIE colhido às 22:28, com um sítio e zero perguntas de lei. Base histórica `aa0fc4cf2`; base de execução será a main disponível na ocasião. O `!` do motor acompanha o sítio :2691. `app/docs/RELATO.md:9576,9580,5296`. Lançador específico [nao verificado].
+
+**RELATO pronto:**
+
+> - 21/12 00:42 VAO-DA-JORNADA-JUIZ: ESPERA VIVA, PROXIMO existente; fatia da ESMERIL-V2 sem vez antes do 20/20, ultimo placar 19/20; DOSSIE pronto.
+
+### PIRAMIDE-DOS-JUIZES — ESPERA VIVA documental
+
+**Prova.** A jp4 `a032ea33c`, sobre `72b4c4691`, foi despachada em 20/12 às 16:49 para volta na pista e três verificadores Codex. `app/docs/RELATO.md:643`, `x_5_proximo_PIRAMIDE-DOS-JUIZES.md:1`.
+
+RCs, jobs e produtores atuais dos três verificadores [nao verificado]. A existência do despacho permite reconhecer a espera registrada, mas seu veredito operacional atual permanece [nao verificado].
+
+**Passo andável condicionado à colheita.**
+
+- Se os três verificadores estiverem verdes, bateria de host, inteira, opus final com APROVA-DIFF e pouso próprio. [nao verificado]
+- Se a volta tiver sido interrompida e os produtores desapareceram, retomar a cadeia jp4 sobre a árvore `a032ea33c`, conferindo a recomposição necessária.
+
+Fonte: `x_5_proximo_PIRAMIDE-DOS-JUIZES.md:1`, `app/docs/RELATO.md:643`. Os lançadores específicos [nao verificado]. Cabe na vaga compatível após a precedência de `app/docs/CORTES.md:838`.
+
+A P1 foi respondida pela opção B em 19/12 às 19:45. P1 e P2 estão fechadas. `app/docs/RELATO.md:54`, `app/docs/BACKLOG.md:2406`. L-117 manda a fila seguir, `app/docs/LEIS.md:140`.
+
+**RELATO pronto:**
+
+> - 21/12 00:42 PIRAMIDE-DOS-JUIZES: ultimo despacho jp4 a032ea33c, 20/12 16:49; produtores e rcs atuais [nao verificado]; conferir volta e tres verificadores para retomar a P3; P1 respondida.
+
+### CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA — TRAVA MORTA
+
+**Prova.** O opus final da tf1 `568e1ba29` terminou às 18:19 com REPROVADO DESENHO. A tf2 `291417fb5`, árvore `6768d4ee`, foi entregue às 18:49 e também reprovada por desenho às 18:57. `app/docs/RELATO.md:2031,2144,2150`.
+
+**Espera verdadeira.** Resposta à lei da tf2, às 18:56, sobre a validade temporal do pouso para `cabecas()`, incluindo obras reabertas. `app/docs/RELATO.md:597`.
+
+**PROXIMO pronto:**
+
+> - 21/12 00:42: tf1 superada pela tf2 291417fb5, opus final REPROVADO DESENHO -- travada por: lei: CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA tf2 (RELATO.md:597)
+
+**Passo andável.** Após a resposta, retomar a mesma cópia em `291417fb5`, com construtor opus para a parte pétrea, RED, mutantes e novo opus final. `app/docs/RELATO.md:2033,2144,2150`. A obra já tem destino no runner da ESMERIL, registrado em `app/docs/BACKLOG.md:2645,2997`. Sua admissão depende da vez da obra dona.
+
+**RELATO pronto:**
+
+> - 21/12 00:42 CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA: TRAVA MORTA, opus tf1 encerrado 18:19 e tf2 REPROVADO DESENHO 18:57; espera a lei tf2 do RELATO:597.
+
+## 3. B3-SOLTA-INSTAVEL
+
+**FEITA**, comprovada documentalmente. A bateria da volta_cl1 fechou em 19/12 às 23:39, com 142 selos verdes e o selo B3 dentro do teto. A volta saiu rc=0 em 20/12 às 01:17. O efeito foi registrado às 01:28. `app/docs/RELATO.md:1116,1124`.
+
+O ESTADO já começa por `**FECHADA** 20/12 01:28`, conforme o vocabulário do hook. `app/docs/BACKLOG.md:1198`, `bin/hook_stop_fila1.py:66,175-177`.
+
+**Texto exato para BACKLOG.md:9**, retirando exclusivamente B3-SOLTA-INSTAVEL:
+
+```html
+<!-- RAIAS ORDEM-VIVA-1912-1012: INSTRUMENTO=SELOS-LENTOS-CENSO-300,ESMERIL-DA-FABRICA,PISTA-PESO,PUBLICADOR-NUMA-PASSADA,CUSTO-DE-COORDENACAO-TURNOS-1012-0235,PIRAMIDE-DOS-JUIZES,LIMPEZA-3-ORIGEM-1212-2010,REGISTRO-LIMPO;PRODUTO=DIA-DA-BATIDA-JUIZ-UNICO,COMPETENCIA-PAGA-UM-JUIZ,VAO-DA-JORNADA-JUIZ,EC141-JORNADA-42H-1012-1110;PAREI=ESMERIL-V2,O243 --> [nao verificado]
+```
+
+## 4. TRAVA-VENCIDA-0512-1306
+
+A dona está em `app/docs/BACKLOG.md:2468`. O aval literal está em `app/docs/PROMPTS.md:3537`. As fatias existentes estão em:
+
+- `app/docs/BACKLOG.md:1529-1530` — TRAVA-VENCIDA-JUIZ-CEGO-UI-RESCISAO e TRAVA-VENCIDA-FONTE.
+- `app/docs/BACKLOG.md:1540` — E4B-PROXIMO-ARMADA-VELHA.
+- `app/docs/BACKLOG.md:2963` — VIGIA-OCIOSA-LE-SO-A-1A-LINHA.
+
+**Texto pronto para anexar à prova da família:**
+
+> 21/12 00:42 — Casos ORDEM-VIVA-TRAVA-MORTA-2112-0045: PUBLICADOR retido por rc=9 de comboio superado (RELATO:1536,797); a propria CUSTO-OBRA-PRONTA-ACORDA conserva opus final tf1 em voo depois das reprovacoes tf1 e tf2 (RELATO:2031,2150). B3 FECHADA com efeito medido continua em RAIAS (BACKLOG:9,1198). Controles: CUSTO-TURNOS espera evento real (RELATO:13538); VAO espera 20/20 (HANDOFF-SESSAO:34); PIRAMIDE jp4 tem despacho registrado, produtores atuais [nao verificado] (RELATO:643). Anexar às fatias existentes da TRAVA-VENCIDA, destino runner da ESMERIL. [nao verificado]
+
+## 5. Divergências do aval
+
+| Premissa | Conferência |
+|---|---|
+| B3 feita e ainda na ORDEM VIVA | Confere. `BACKLOG.md:9,1198` |
+| PUBLICADOR espera comboio desfeito | Confere. A sequência chegou à in2. `RELATO.md:1536,1714,797` | [nao verificado]
+| CUSTO-TURNOS espera evento | Confere. `RELATO.md:13538` |
+| VAO sem PROXIMO | Diverge. `x_4_proximo_VAO-DA-JORNADA-JUIZ.md:1-5`, `RELATO.md:10144` |
+| PIRAMIDE com lei P1 aberta | Diverge. Respondida em 19/12 19:45. `RELATO.md:54` |
+| Três verificadores jp4 ainda vivos | [nao verificado]. Último despacho em `RELATO.md:643`. |
+| EC141 espera sua lei e COMPETENCIA | Lei registrada em `RELATO.md:431`, INTERVALO encerrada em `CORTES.md:920`. Exclusividade dessas duas esperas [nao verificado]. |
+| Opus final da ACORDA em voo | Diverge. Tf2 reprovada às 18:57, com lei pendente. `RELATO.md:597,2150` |
+| Vagas atualmente ociosas | [nao verificado]. |
+
+**Conclusão:** duas travas mortas comprovadas, duas esperas válidas e uma espera com situação operacional pendente de verificação. Nenhum despacho imediato de construção ficou comprovado pelo material disponível. `RELATO.md:1536,2150,13538,643`, `HANDOFF-SESSAO.md:34`.
+
+Conferência devolvida ao chat conforme o aval. Nenhum arquivo foi criado, editado ou apagado.
 
 ## 21/12 00:41 · sessao 885991105b9d · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
 
@@ -1075,13 +1206,4 @@ Incidência em produção [nao verificado]. Nenhuma escrita realizada. Uma janel
 
 - Preservar c30, inclusive mutante `regen_trava_sem_cobranca` (`app/ponto/tests/test_e4b_c5_sem_banco.py:1504-1506`, `app/chamados/tests/e4b_c7_mutantes.py:155`). Preservar E2 da m9 com dois callbacks, sentinela da Empresa correta e teto de quatro consultas dos callbacks (`f309e69d…/app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:332-342`). Execução dos testes e mutantes [nao verificado].
 
-## 21/12 00:11 · sessao 9188f21cc13d · - · - · origem=Ronald (tmux)
-
-- Item (3) confirmado literalmente: “CABE NA ORIGEM? vira CABE EM SAIDA QUE JA EXISTE?: lista ao DP, porta do admin, validacao de cadastro, aviso simples ou caso na bateria do motor v3; cabendo, e isso.” `app/docs/CORTES.md:922`
-- A consulta existente localiza cabeças não canceladas pela âncora e pelo marcador da pauta. A m9 consulta suas filhas TI → DP, separando os itens pelos delimitadores existentes. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:125-140`, m9 `:145-162`.
-- Para o DP, enumerar esses itens sem `col<ID>`, com PK da cabeça, PK da filha, âncora, data de criação, texto e dias, incluindo pautas feitas. A unicidade atual do nome não comprova titularidade histórica. `app/pautas/models.py:60-64,83-104`, `app/colaboradores/views.py:1430`, m9 `pauta_folga_nao_definida_exportada.py:165-175`.
-- A lista pode ser montada por consulta avulsa baseada nas consultas existentes, sem script novo. O `--dry` não inventaria todas as legadas, pois consulta o beco atual e a m9 pula empresas sem dias. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104-129`, m9 `:133-135,180-190`. Comando específico de inventário B4 e lista efetiva [nao verificado].
-- A saída administrativa resolve a pendência de identidade, mas a inferência por nome atual ainda permite supressão indevida ou duplicação nas execuções da m9. O envio isolado da lista não corrige esse comportamento. m9 `pauta_folga_nao_definida_exportada.py:165-178`.
-- HEAD da worktree m9 conferido por `git rev-parse HEAD`, `f309e69d14c3995d5860419b4f8980311a88d729`. Correspondência com o bloqueio B4 confirmada pelo código m9 `:155-178`.
-
-_5997 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5998 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
