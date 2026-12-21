@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 11:30** · publicado em **21/12/2026 11:30** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:35** · publicado em **21/12/2026 11:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 11:35 · sessao d1bae1bd6901 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar o aval com as correcoes de redacao e despachar ga4/gb2 na vez | onde: app/docs/RELATO.md:2
+
+**Aval conferido, sem bloqueio de lei.** A opção (a) responde integralmente ao PAREI das 11:23. A exceção de teto é válida exclusivamente para ga4 e gb2. (`app/docs/RELATO.md:2`, `app/docs/CORTES.md:927-928,931`)
+
+### 1. ga4
+
+Confere. A PK 72 deve aparecer uma única vez em 21/11, conforme o julgamento registrado. Os 88 segundos superam o piso de 60 segundos. Preservam-se os demais selos de C2/C3, conforme L-002, L-085 e L-110. (`app/docs/RELATO.md:1420,1428`, `app/ponto/turnos.py:124-138,3105-3114`, `app/ponto/management/commands/detectar_par_relampago.py:13`, `app/docs/LEIS.md:60,119,138`)
+
+### 2. gb2 — classificação conferida
+
+| Família | Classificação | Evidência |
+|---|---|---|
+| calculador_regras | FORMA | `app/ponto/tests/test_calculador_regras.py:171,187` |
+| o140_furo_lavrado | FORMA | `app/ponto/tests/test_o140_furo_lavrado.py:81,97,107,157,160,171,175` |
+| porta_do_export | FORMA | `app/folha/tests/test_porta_do_export.py:502-512` |
+| feriado_um_juiz | FORMA | `app/ponto/tests/test_feriado_um_juiz.py:916-934` |
+| ramo2b_c2u_export | ASSERÇÃO | `app/ponto/tests/test_ramo2b_c2u_export.py:22-34` |
+
+**4 FORMA + 1 ASSERÇÃO**, conforme x_2 e o registro das 11:23. (`app/docs/RELATO.md:1428`)
+
+### 3. Trava do gb2
+
+Confere. A proibição de dia desconhecido reter TXT ou derrubar mensal está expressa no MOTOR-14-VOLTA, que mantém as demais condições do DIA-POR-CLASSE. O texto integral deste último está [nao verificado]. (`app/docs/CORTES.md:928`)
+
+A necessidade da trava é demonstrável pelo código. A testemunha de HE chama `_dia_de` e sua eventual recusa pode alcançar `medir`. Uma exceção na lavratura motor provoca rollback da transação que inclui o mensal. (`app/folha/porta_export.py:346,586-591`, `app/ponto/services/fechamento.py:1100-1105,1487-1491`)
+
+Para certificar o gb2, medir os três contadores exigidos pelo aval nas competências 11 e 12, empresas 2, 3 e 4. Mensais derrubados e pessoas retiradas do TXT devem ser zero. Resultados da sombra [nao verificado].
+
+### 4. Correções de redacão e contagem
+
+- Especificar **cinco famílias de fixtures**, das quais quatro exigem adequação do insumo e uma exige correção da expectativa. (`app/docs/RELATO.md:1428`)
+- Distinguir os cinco arquivos de produção do gb dos três sítios J cuja baixa foi projetada para esse grupo. (`app/docs/RELATO.md:1272,1377`)
+- Atualizar as referências do RELATO em x_2: 1180 → 1183, 1285 → 1287, 1334 → 1337, 1365 → 1368 e 1374 → 1377. (`app/docs/RELATO.md:1183,1287,1337,1368,1377`)
+- Os cinco chamadores diretos de D2 do gb2 conferem. A sexta referência corresponde à adequação de um mock. (`app/ponto/tests/test_e4b_c5_sem_banco.py:1246-1248`)
+
+### 5. Destino
+
+Registrar o aval, manter gd e cl1 seguindo e respeitar a vez da NOTURNO e da INTERVALO. Se ga4 ou gb2 esgotarem a última volta, aplicar o item (4) e nomear o saldo J. (`app/docs/RELATO.md:1-2`, `app/docs/CORTES.md:927-928`)
+
+Certificação das cópias, mutantes, DIFF, opus final, pouso e J efetivo permanecem [nao verificado]. [nao verificado]
 
 ## 21/12 11:30 · sessao 47fbe38d1972 · NOTURNO-NAO-APURADO · leitura · origem=Code
 
@@ -3573,16 +3616,4 @@ A medida fica na parte A como investigação de leitura, conforme `app/docs/PROM
 - O wrapper seleciona a sombra, executa Python no schema `juliani` sob a role leitora e aceita uma árvore alternativa de código. `bin/sonda_leitura.sh:64-94`, `:226-240`.
 - Os IDs das 165 pessoas, das aproximadamente 24 pagas pelo DP e seus valores individuais estão ausentes do dado fornecido. A proporção que zerará e os três casos individuais permanecem [nao verificado].
 
-## 21/12 10:22 · sessao 1806173ef970 · - · - · origem=Ronald (tmux)
-
-**Medida à parte — col63, 01/12.**
-
-- A L-032 determina que a pausa batida fora da hora exata, mas dentro do envelope de 90 minutos, é intervalo. Fora do envelope, a L-032 não basta para decidir. `app/docs/LEIS.md:82`.
-- O juiz existente `parear_turnos` já reconhece PAUSA-DESLOCADA, mediante continuidade, distância das bordas e retorno em até três horas. `app/ponto/turnos.py:1464-1487`. O alinhamento da grade consome os papéis desse turno e associa cada par à pausa cadastrada. `app/escala/utils.py:524-535,579-585,617-630`.
-- A porta humana do fato trabalhado é o POST `ponto:veredito_celula`. Ela aceita um dia completo sem acrescentar batidas e recusa um dia ambíguo. `app/ponto/urls.py:58`, `app/ponto/services/veredito_celula.py:398-407,469-471`.
-- Existindo pergunta viva, o Resolver F1A permite validá-la pela porta existente. O materializador reutiliza a batida apurável e encerra a pendência correspondente. `app/ponto/services/veredito_celula.py:268-316`, `app/chamados/services/materializacao.py:1565-1581`. Isso não comprova a regularização do dia inteiro.
-- A regularização externa pula horários já existentes e permite corrigir ou remover marcações mediante confirmação do colaborador. `app/chamados/services/regularizacao_ext.py:37-44,61-72,127-169`. A edição humana da célula usa os marcos do vínculo. `app/ponto/portas/celula.py:663-675`. Nenhuma dessas portas comprova a aceitação das quatro batidas verdadeiras do col63.
-
-**Conclusão:** falta colher os quatro horários efetivos, DNA da célula, turno pareado/materializado, sobras e perguntas vivas. A porta que efetivamente resolve col63 permanece [nao verificado]. A L-032 responde condicionalmente à distância das marcas. O teste existente F7d descreve uma pausa deslocada aceita pelo pareador e F7e fixa a geometria de borda ainda problemática. `app/ponto/tests/test_o280_bateria_da_lei.py:3815-3887`.
-
-_6164 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6165 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
