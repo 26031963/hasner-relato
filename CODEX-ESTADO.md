@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 20:26** · publicado em **21/12/2026 20:26** (UTC-3)
+> Ultima resposta processada: **21/12/2026 20:33** · publicado em **21/12/2026 20:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 20:33 · sessao 3f77dcb47c0e · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: verde | proximo: complemento tr6c somente no teste, volta e verificador | onde: app/ponto/tests/test_contract_juiz_batida.py:355
+COMPLEMENTO-TR6C: cabe
+
+## Parte A — Aval confere
+
+- **Indenização zero até quatro horas.** O corte INTERVALO-TURNO-CURTO cita expressamente a pausa sem horário. A extensão à pausa com horário e flag True é coerente com a L-031, que indeniza somente o suprimido, e com o piso legal zero até 240 minutos. (app/docs/CORTES.md:759, app/docs/LEIS.md:79, app/escala/models.py:16).
+- **Desconto somente do pedaço alcançado.** É precisamente a opção (A) do DOIS-DAS-OITO, item 2. A L-032 estabelece a regra geral e o corte determina seu alcance. (app/docs/PROMPTS.md:3990, app/docs/LEIS.md:82).
+- **Impacto confere com a pergunta.** 2 colaboradores, 6 dias, 360 minutos na primeira questão. 18 colaboradores, 23 dias na segunda. (app/docs/RELATO.md:3). Medição independente em produção [nao verificado].
+- **B3.** A linha DESENHO e a marca RESPONDIDA estão registradas conforme a PARADA 4. A autorização exige o novo opus final aprovado. (app/docs/RELATO.md:1, app/docs/RELATO.md:3, .claude/skills/paradas-e-avais/SKILL.md:29).
+
+Ajuste de redação: explicitar que a inteira verde precede o opus final, sobre a árvore que será aprovada. (.claude/skills/cura-e-selos/SKILL.md:50).
+
+## Parte B — Escopo do complemento
+
+**Argumento contrário:** o aval 1920 determina a opção (b) se a tr6 reprovar. O teto de apetite e a literalidade do corte impedem outra volta de cura. (app/docs/PROMPTS.md:4194, app/docs/CORTES.md:927, CLAUDE.md:31).
+
+**Argumento decisivo:** o precedente tr5b ocorreu sob o mesmo apetite de uma volta. O controle vermelho por uma assertiva de teste foi corrigido exclusivamente no teste, seguido de volta e verificador verdes. A reprovação material veio posteriormente, na classificação da pontualidade. (app/docs/RELATO.md:11172, :11173, :11174, :11188, :11189, :11195).
+
+O caso atual tem fundamento ainda mais direto:
+
+- O próprio censo manda reler a lista quando sua contagem mudar. As revisões de 10 para 11, 11 para 12 e 12 para 13 documentam essa operação. (app/ponto/tests/test_contract_juiz_batida.py:343-356).
+- O novo auxiliar privado soma a duração já carimbada nos períodos. Responde uma **PARTE** do dia, compartilhada pelo teto da pontualidade e pelo limite de HE. (x_6, app/ponto/motor_calculo_v2.py:2034, :1350, :2060).
+- A autoridade declarada do PAR continua sendo `MotorBase.calcular_periodo`. As guardas das portas públicas e da ausência de `calcular_dia` devem permanecer integrais. (app/core/juizes.py:1221, app/ponto/tests/test_contract_juiz_batida.py:332-375).
+
+**DECIDIDO PELA LEI:** cabe o tr6c exclusivamente para atualizar o censo de 13 para 14, incluindo a mensagem da assertiva e o comentário da releitura, seguindo o precedente tr5b e o rito da volta intermediária. (CLAUDE.md:149, app/ponto/tests/test_contract_juiz_batida.py:351-356).
+
+Seguem volta e verificador. A opção (b) permanece obrigatória caso a tr6 reprove materialmente. (app/docs/PROMPTS.md:4194).
+
+A aprovação da tr6c, os resultados posteriores e o inteiro teor da árvore 460820fc9 estão [nao verificado].
 
 ## 21/12 20:26 · sessao 54b20e131cff · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -1649,91 +1681,4 @@ Nenhum arquivo `do_opus` está previsto no brief. (`bin/codex_pergunta.sh:351-35
 
 **Conclusão:** o corte pode seguir. A junção concreta e o fechamento dos ARQUIVOS do orquestrador dependem dos objetos Git e dos contratos ausentes da cópia. [nao verificado]
 
-## 21/12 18:48 · sessao 1eb5a0c57fa4 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | fila 0 | proximo: DIFF das comps 11 e 12 contra a main | onde: app/ponto/motor_calculo_v2.py:3792
-
-## 1. Limite mensal do Comercial — verde [nao verificado]
-
-O Comercial passou a consultar `_jornada_do_dia(dia)` e aplicar `_limite_com_suprimido` exclusivamente quando existe carimbo de pré-assinalação. É a mesma composição utilizada pelo 12x36. (`app/ponto/motor_calculo_v2.py:3792-3800,3259-3265`)
-
-A autoridade desconta ambas as pausas fixas e o carimbo por duração é deduzido uma única vez. (`app/escala/utils.py:2456-2478`, `app/ponto/motor_calculo_v2.py:2050-2055`)
-
-**Valores em minutos, conforme a regra de x_5:**
-
-| Caso | Trabalhado | Intra | Limite | HE | Teste | [nao verificado]
-|---|---:|---:|---:|---:|---|
-| F04 | 550 | 0 | 550 | 0 | T:453-456 |
-| F05 | 610 | 0 | 550 | 60 | T:458-461 |
-| N01 | 660 | 0 | 660 | 0 | T:289-306 |
-| N02 | 660 | 0 | 660 | 0 | T:549-552 |
-
-T = `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py`.
-
-As quatro contas conferem. O teste observa o limite efetivamente retornado, o período, o total mensal, a lavratura de `DiaPago` e ambas as releituras. (`T:109-120,138-199`) [nao verificado]
-
-## 2. Preservação da main — verde [nao verificado]
-
-O ramo `else` reproduz o texto removido da main em x_1 e da tr4 em x_2, descontada a indentação e a anonimização do anexo. (`app/ponto/motor_calculo_v2.py:3801-3827`)
-
-Os oito controles exigidos afirmam os seguintes valores T/I/L/H:
-
-| Caso | Regra | Controle preservado | Onde |
-|---|---|---|---|
-| F06 Comercial | 780/170/720/60 | Motor 780/170/720/60, releituras 780/170/635/145 | T:463-471 |
-| F06 12x36 | 780/170/720/60 | 780/170/635/145 | T:470-471 |
-| G03/G04, ambos | 670/10/670/0 | 670/0/660/0 | T:493-500 |
-| Q06, ambos | 360/15/360/0 | 360/0/360/0 | T:519-522 |
-
-Todos exigem ausência do carimbo e documentam a regra e o saldo fora do `!`. As respectivas asserções são obrigatórias. (`T:148,463-471,493-500,519-522`)
-
-## 3. O177 e feriado — verde [nao verificado]
-
-- O177 conserva os leitores de todas as pausas cadastradas e efetivamente batidas. (`app/ponto/juiz_batida.py:151-178,384-397`)
-- A dobra continua executando `_escrever_dobra_do_dia` antes do limite ordinário, preservando o `continue`. O feriado PREVISTO segue pelo limite normal. (`app/ponto/motor_calculo_v2.py:3762-3791`)
-- H01/H02 exigem 660 minutos de HE100 de feriado no Comercial, banco de −7,33h e HE zero no 12x36 CLT. (`T:554-566`)
-
-## 4. Previsto zero — verde [nao verificado]
-
-Ambos os motores incrementam `_dias_sem_previsto` em uma unidade no respectivo ramo ordinário e calculam o excedente como trabalhado menos ele próprio quando o previsto é zero. (`app/ponto/motor_calculo_v2.py:3260-3265,3796-3800`)
-
-A busca pelo contador encontrou leitores nos testes, incluindo a caracterização de sua acumulação por chamada. Nenhum leitor financeiro de produção foi localizado. (`app/ponto/tests/test_e3_completa_o_marco_manda.py:153`, `app/ponto/tests/test_o280_bateria_da_lei.py:2891-2913`)
-
-O RED específico exige HE zero nos dois motores e M14 morre. A igualdade do incremento está comprovada estaticamente. O RED novo não afirma diretamente o contador. (`T:575-581`, `x_7_placar.txt:16`)
-
-## 5. DOIS-BANG-V3 e escopo — verde [nao verificado]
-
-- A HE continua partindo da base trabalhada dos períodos apurados. Z01/Z02 exigem zero HE e intra na ausência de batidas. (`app/ponto/motor_calculo_v2.py:3738-3750`, `T:568-573`)
-- A alteração funcional da tr5 está circunscrita ao limite mensal Comercial carimbado. (`x_2_diff_tr5.patch:1`, `app/ponto/motor_calculo_v2.py:3792-3827`)
-- Interseção literal das adições não vazias com x_a **= 0**, pelo cotejo dos patches fornecidos. (`x_1_diff.patch`, `x_a_noturno_proibida.patch:1`, `app/ponto/motor_calculo_v2.py:1960-2002,3171-3188,3638-3655`)
-- A tr5b preserva a assertiva de 360 minutos noturnos do N01 no 12x36 e todas as restantes testemunhas nos dois motores. M15 confirma a correção de escopo. (`T:289-306`, `x_7_placar.txt:17`)
-- Cadastro, tela, escala, vínculo e fechamento estão fora dos arquivos alterados nos diffs apresentados. (`x_1_diff.patch:1`, `x_2_diff_tr5.patch:1`)
-
-## 6. Dinheiro
-
-**Tr5 contra tr4, nos casos da matriz Comercial:**
-
-| Caso | Δ HE50 | Δ HE100 |
-|---|---:|---:|
-| F04 | 0 | 0 |
-| F05 | +60 min | 0 |
-| N01 | −120 min | −60 min |
-| N02 | −120 min | −120 min |
-
-Contas derivadas dos limites anteriores e corrigidos e da repartição em 120 minutos de HE50. (`app/ponto/motor_calculo_v2.py:3792-3840`, `x_5_matriz.md`, seção 5)
-
-As rubricas atingidas são `hora_extra_diurna` e `hora_extra_100_diurna`, com efeitos derivados no banco e no reflexo DSR. No diff integral da obra também podem mudar trabalhadas, intrajornada indenizada e adicional noturno em razão do desconto pré-assinalado. (`app/folha/export.py:453-462`, `app/ponto/motor_calculo_v2.py:3644-3669,3861-3914`)
-
-O dado registra um colaborador na te548 em 13/12. Totais reais, colaboradores atingidos e valores das competências 11/12 permanecem **[nao verificado]**. (`x_6_aval_1652.txt:2`)
-
-A integridade das exportadas exige a exclusão dessas competências no ato de recálculo. A porta existente admite recálculo de exportadas sob determinadas condições. Exclusão efetiva em produção **[nao verificado]**. (`app/ponto/services/fechamento.py:746-775`)
-
-## Certificação
-
-O placar final registra 271 testes verdes, RED com cinco falhas e M1–M15 mortos. A volta registra 21.231 testes, rc=0, para o hash solicitado. (`x_7_placar.txt:1-17`, `x_8_volta.txt:19-39`) [nao verificado]
-
-**Bloqueios da fatia: zero.** O bloqueio anterior das duas pausas está corrigido. (`app/ponto/motor_calculo_v2.py:3792-3800`, `T:453-461`)
-
-A cópia não disponibiliza metadados Git. Ancestralidade independente e reexecução dos testes **[nao verificado]**. [nao verificado]
-
-_6257 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6258 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
