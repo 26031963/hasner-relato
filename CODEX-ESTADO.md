@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 00:54** · publicado em **21/12/2026 00:54** (UTC-3)
+> Ultima resposta processada: **21/12/2026 00:59** · publicado em **21/12/2026 00:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 00:59 · sessao 10c9c1ce2898 · O38 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutantes e volta dz16 | onde: app/chamados/services/validacao.py:1324
+
+### Redução de escopo
+
+- Retiradas a fotografia dos motivos e a comparação textual. O aviso identifica pelo PK a irmã cuja pendência foi confirmada na releitura e apresenta a recusa como fato da tentativa deste clique. `validacao.py:893,1023-1032,1273,1284,1324-1325`.
+- O desfecho factual da pergunta validada permanece idêntico ao da base. Os contratos K6 e espera_163 foram preservados. `validacao.py:1326-1360`, `materializacao.py:2150-2154,2195-2202`.
+- Dublês c45 e resolver_f1a restaurados à versão anterior à dz13. A c48 reutiliza o dublê do resolver. `test_saida_noturna_c45_sem_banco.py:88-89`, `test_resolver_f1a.py:48-52`, `test_saida_noturna_c48_sem_banco.py:18`.
+
+### RED-CERTO
+
+O teste `test_RED_o38_causa_da_irma_vetada_sem_carimbo` cobre as 16 combinações. Na base, o novo assert da linha 696 deve falhar porque o aviso apresenta a causa diretamente, sem explicitar a tentativa e a pendência relida. `test_validar_diz_o_desfecho.py:639-721`. [nao verificado]
+
+| Mutante | Falha esperada |
+|---|---|
+| `o38_recibo_sem_pk` — retirar o PK do aviso | Linha 695 |
+| `o38_recibo_sem_pendencia` — retirar a confirmação textual da pendência relida | Linha 696 |
+
+Substituídos os mutantes da causa vigente no registro existente. `e4c_f5_voltaD_mutantes.py:48-61`.
+
+### Prova
+
+Sintaxe Python, âncoras dos mutantes e igualdade do desfecho próprio com a base conferidas em memória. `validacao.py:1326-1360`.
+
+RED executado, morte efetiva dos mutantes, suíte e Ruff [nao verificado]. [nao verificado]
+
+### Saldo
+
+B1 residual e atualidade da causa entre tentativas concorrentes seguem ao ESMERIL, com reentrada por impacto medido. Casos individuais de cadastro e batida seguem à lista do administrador. `CORTES.md:736`, `LEIS.md:124`.
+
+### Mensagem para commit da sessão [nao verificado]
+
+Commit reservado à sessão conforme `bin/codex_pergunta.sh:962`.
+
+```text
+O38 dz16: reduzir o aviso das irmas ao recibo factual do clique
+
+LEI-AKITA: origem=validacao.py aviso das irmas, testemunha=releitura da pendencia na porta, RED=test_RED_o38_causa_da_irma_vetada_sem_carimbo, quem-mais-le=inline/lote e acao_validar_pergunta, juizes novos=0, padrao=Single Source of Truth
+```
+
+
 
 ## 21/12 00:54 · sessao 57a0adbdd944 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
 
@@ -1016,12 +1059,4 @@ Nenhum arquivo foi alterado.
 
 A localização do teto na cópia consultada é `app/docs/RELATO.md:852`. Nenhum arquivo foi alterado.
 
-## 21/12 00:37 · sessao ce57aef9a1bf · - · - · origem=Ronald (tmux)
-
-**Teto estourado.** O contrato registrado limita D7 a uma fatia, um sítio e uma volta (`app/docs/RELATO.md:852`, na cópia consultada). O anexo x_3, §2, especifica uma volta construtora. O contrato vizinho da COMPETENCIA distingue expressamente uma volta de verificador (`app/docs/RELATO.md:869`).
-
-A volta vermelha também conta para o LACO-SUITE, independentemente de chegar ao verificador (`CLAUDE.md:212-218`). As três voltas fornecidas esgotaram o teto. A decisão CONTINUAR deve ser substituída por REDUZIR ou ENCERRAR (`app/docs/CORTES.md:922`).
-
-Recomendo **ENCERRAR a fatia sem pouso**, considerando as duas regressões comprovadas no anexo x_2 e a ausência de prova de um recorte verde separável. O encerramento da fatia conserva registrada a dívida estrutural exigida pelo corte DIA-DA-BATIDA-DIVIDA-A-ZERO (`app/docs/CORTES.md:786-791`).
-
-_6010 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6011 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
