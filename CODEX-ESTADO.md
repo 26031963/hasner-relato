@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 01:27** · publicado em **21/12/2026 01:29** (UTC-3)
+> Ultima resposta processada: **21/12/2026 01:30** · publicado em **21/12/2026 01:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 01:30 · sessao 875370b2686d · O38 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 0 | proximo: encerrar sem pouso pelo teto da dz16 | onde: app/chamados/services/acoes_disputa.py:35
+
+## 1. Desfecho factual — aprovado
+
+O delta dz15 → dz16 preserva integralmente o bloco que decide autoria, contagem, reaproveitamento, folga e prova de batida. `validacao.py:1326-1360`.
+
+As provas permanecem:
+
+- Autoria, espelho e contagem após intervenção de outro administrador. `test_validar_diz_o_desfecho.py:625-629`.
+- Preservação do registro nos 16 cenários de K6 e espera_163. `test_validar_diz_o_desfecho.py:647-721`.
+- Reaproveitamento, folga e retratação. `test_validar_diz_o_desfecho.py:775-874`.
+
+Nenhum enfraquecimento dessas asserções identificado no delta fornecido.
+
+## 2. Aviso das irmãs
+
+| Superfície | Parecer | Evidência |
+|---|---|---|
+| Inline | Recibo factual | `views_cobrar.py:230-253` |
+| Lote | Recibo factual | `validacao.py:1436-1467` |
+| Copiloto | Repassa o recibo | `_copiloto.html:256-261` |
+| Chat | Repassa o recibo | `views_ia.py:206-208` |
+| Detalhe | Frase antiga | `views.py:534` |
+| Fio | Frase antiga | `services/fio.py:891` |
+
+**BLOQUEIA 1 — contrato do recibo incompleto nos consumidores expressamente exigidos pelo item 2.**
+
+Detalhe e fio chamam `aviso_das_irmas` sem `releitura=True`. Recebem a formulação no presente, acompanhada da causa e da ação sugerida. `acoes_disputa.py:35-36`, `validacao.py:1027-1033`.
+
+Contraexemplo concreto: uma irmã recusada por competência aprovada produz nesses consumidores a frase `seguem sem gravar:`, seguida do diagnóstico do catálogo. O próprio teste exige essa forma antiga para detalhe e fio, reservando a identificação temporal da tentativa aos agregadores. `test_validar_diz_o_desfecho.py:966-977`, `catalogo/recusa.py:54-58`.
+
+Classifico pelo descumprimento textual do recibo exigido no item 2. A atualidade da causa entre tentativas concorrentes permanece matéria do B1 remetido ao ESMERIL.
+
+## 3. Limpeza — aprovado
+
+A busca na cópia encontrou zero referências restantes a `motivos_no_ato` e aos dois mutantes retirados. O acumulador conserva apenas o erro nominal. `validacao.py:1268-1284`.
+
+Os dublês c45 e resolver_f1a perderam as adaptações específicas da fotografia. A c48 reutiliza o segundo. `test_saida_noturna_c45_sem_banco.py:88-89`, `test_resolver_f1a.py:48-52`, `test_saida_noturna_c48_sem_banco.py:12-20`.
+
+Nenhum leitor remanescente da chave removida foi encontrado.
+
+## 4. RED e mutantes
+
+| Prova | Parecer |
+|---|---|
+| RED | A frase da dz15 falha no novo requisito textual da linha 696. |
+| M1 | A remoção do PK compromete as asserções das linhas 695-696. |
+| M2 | A remoção da pendência relida compromete a linha 696. |
+
+As mutações correspondem aos requisitos do recibo. `e4c_f5_voltaD_mutantes.py:48-61`, `test_validar_diz_o_desfecho.py:695-705`.
+
+O placar registra 16 falhas do teste dos vetos em cada execução RED, M1 e M2. Os tracebacks individuais que confirmariam as linhas efetivamente atingidas estão [nao verificado]. `x_5_placar.txt:2-4`. [nao verificado]
+
+A volta fornecida registra 21.020 testes verdes e Ruff zero. `x_6_volta.txt:1`. [nao verificado]
+
+## 5. Classes de regressão
+
+| Classe | Parecer sobre o delta |
+|---|---|
+| Segundo juiz | Ausente. Mantém os juízes existentes. `validacao.py:1318-1323` |
+| Consulta extra | Retirada a consulta da fotografia. `validacao.py:889-896` |
+| Campo com dois significados | Ausente na redução. `validacao.py:1261-1284` |
+| Relógio fora da borda | Nenhuma leitura de relógio acrescentada pelo delta. `validacao.py:995-1034` |
+| Selo sem mordida | M1 e M2 apresentam falhas no placar. `x_5_placar.txt:3-4` |
+| Competência exportada | Veto K6 preservado antes da materialização. `materializacao.py:2150-2154` |
+
+Custo global de consultas, dados de produção e hash Git independente [nao verificado].
+
+**Saldo do laço:** B1 residual e pendências anteriores seguem ao ESMERIL, conforme `x_8_laco_dz15.md`, seção 4.
+
+Somente leitura. Houve uma solicitação de janela de 157 linhas, com saída truncada, acima do limite solicitado. Nenhum arquivo alterado.
 
 ## 21/12 01:27 · sessao fa1ff7d4e6d1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1462,28 +1536,4 @@ A L-111 permite apagar a função que perdeu o último chamador de produção. `
 
 A obra deve ficar sem nova fatia construtora, com dívida pendente e retomada condicionada a caso e impacto demonstrados. `app/docs/CORTES.md:788-791,922`.
 
-## 21/12 00:52 · sessao 32abab8bd03c · - · - · origem=Ronald (tmux)
-
-**Catraca da obra:** 30 ocorrências J, incluindo 14 no motor e 16 externas. Censo real em memória sobre 804 arquivos, sem divergência entre o inventário e o código. `app/ponto/tests/test_contract_no_batida_date.py:391-410,430-437,600-606`.
-
-**Catraca AST complementar:** 9 pareadores e 47 derivações, respectivamente 9 e 99 ocorrências. A1=6, A2=15, B1=44, B2=165. `app/core/tests/test_medida_turno_do_par.py:131-132,191-304,518-550`.
-
-Inventário J por origem:
-
-- `app/chamados/services/disputa_emissao.py:810-811`
-- `app/escala/utils.py:1969`
-- `app/folha/export.py:518`
-- `app/ponto/calculador/nucleo.py:141,241`
-- `app/ponto/janelas.py:96`
-- `app/ponto/motor_calculo_v2.py:626,734-735,1054,1399,1485,2306,2346,2371,2451,2453,2463,2663,2691`
-- `app/ponto/propositor.py:364` — D7, jan4, V3-BATERIA conforme anexo.
-- `app/ponto/services/cartorio.py:1437`
-- `app/ponto/services/credito_parcial.py:77`
-- `app/ponto/services/dia_pago.py:132`
-- `app/ponto/services/fechamento.py:253,1031,1077,1946` — duas expressões na última linha.
-
-A dívida mantém a célula turno/marcos vermelha. `app/core/contratos_estruturais.py:225-231`.
-
-Identidade do HEAD da main [nao verificado]. A cópia não disponibiliza metadados Git.
-
-_6024 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6025 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
