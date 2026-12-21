@@ -1,7 +1,94 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 18:41** · publicado em **21/12/2026 18:42** (UTC-3)
+> Ultima resposta processada: **21/12/2026 18:48** · publicado em **21/12/2026 18:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 18:48 · sessao 1eb5a0c57fa4 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: verde | fila 0 | proximo: DIFF das comps 11 e 12 contra a main | onde: app/ponto/motor_calculo_v2.py:3792
+
+## 1. Limite mensal do Comercial — verde [nao verificado]
+
+O Comercial passou a consultar `_jornada_do_dia(dia)` e aplicar `_limite_com_suprimido` exclusivamente quando existe carimbo de pré-assinalação. É a mesma composição utilizada pelo 12x36. (`app/ponto/motor_calculo_v2.py:3792-3800,3259-3265`)
+
+A autoridade desconta ambas as pausas fixas e o carimbo por duração é deduzido uma única vez. (`app/escala/utils.py:2456-2478`, `app/ponto/motor_calculo_v2.py:2050-2055`)
+
+**Valores em minutos, conforme a regra de x_5:**
+
+| Caso | Trabalhado | Intra | Limite | HE | Teste | [nao verificado]
+|---|---:|---:|---:|---:|---|
+| F04 | 550 | 0 | 550 | 0 | T:453-456 |
+| F05 | 610 | 0 | 550 | 60 | T:458-461 |
+| N01 | 660 | 0 | 660 | 0 | T:289-306 |
+| N02 | 660 | 0 | 660 | 0 | T:549-552 |
+
+T = `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py`.
+
+As quatro contas conferem. O teste observa o limite efetivamente retornado, o período, o total mensal, a lavratura de `DiaPago` e ambas as releituras. (`T:109-120,138-199`) [nao verificado]
+
+## 2. Preservação da main — verde [nao verificado]
+
+O ramo `else` reproduz o texto removido da main em x_1 e da tr4 em x_2, descontada a indentação e a anonimização do anexo. (`app/ponto/motor_calculo_v2.py:3801-3827`)
+
+Os oito controles exigidos afirmam os seguintes valores T/I/L/H:
+
+| Caso | Regra | Controle preservado | Onde |
+|---|---|---|---|
+| F06 Comercial | 780/170/720/60 | Motor 780/170/720/60, releituras 780/170/635/145 | T:463-471 |
+| F06 12x36 | 780/170/720/60 | 780/170/635/145 | T:470-471 |
+| G03/G04, ambos | 670/10/670/0 | 670/0/660/0 | T:493-500 |
+| Q06, ambos | 360/15/360/0 | 360/0/360/0 | T:519-522 |
+
+Todos exigem ausência do carimbo e documentam a regra e o saldo fora do `!`. As respectivas asserções são obrigatórias. (`T:148,463-471,493-500,519-522`)
+
+## 3. O177 e feriado — verde [nao verificado]
+
+- O177 conserva os leitores de todas as pausas cadastradas e efetivamente batidas. (`app/ponto/juiz_batida.py:151-178,384-397`)
+- A dobra continua executando `_escrever_dobra_do_dia` antes do limite ordinário, preservando o `continue`. O feriado PREVISTO segue pelo limite normal. (`app/ponto/motor_calculo_v2.py:3762-3791`)
+- H01/H02 exigem 660 minutos de HE100 de feriado no Comercial, banco de −7,33h e HE zero no 12x36 CLT. (`T:554-566`)
+
+## 4. Previsto zero — verde [nao verificado]
+
+Ambos os motores incrementam `_dias_sem_previsto` em uma unidade no respectivo ramo ordinário e calculam o excedente como trabalhado menos ele próprio quando o previsto é zero. (`app/ponto/motor_calculo_v2.py:3260-3265,3796-3800`)
+
+A busca pelo contador encontrou leitores nos testes, incluindo a caracterização de sua acumulação por chamada. Nenhum leitor financeiro de produção foi localizado. (`app/ponto/tests/test_e3_completa_o_marco_manda.py:153`, `app/ponto/tests/test_o280_bateria_da_lei.py:2891-2913`)
+
+O RED específico exige HE zero nos dois motores e M14 morre. A igualdade do incremento está comprovada estaticamente. O RED novo não afirma diretamente o contador. (`T:575-581`, `x_7_placar.txt:16`)
+
+## 5. DOIS-BANG-V3 e escopo — verde [nao verificado]
+
+- A HE continua partindo da base trabalhada dos períodos apurados. Z01/Z02 exigem zero HE e intra na ausência de batidas. (`app/ponto/motor_calculo_v2.py:3738-3750`, `T:568-573`)
+- A alteração funcional da tr5 está circunscrita ao limite mensal Comercial carimbado. (`x_2_diff_tr5.patch:1`, `app/ponto/motor_calculo_v2.py:3792-3827`)
+- Interseção literal das adições não vazias com x_a **= 0**, pelo cotejo dos patches fornecidos. (`x_1_diff.patch`, `x_a_noturno_proibida.patch:1`, `app/ponto/motor_calculo_v2.py:1960-2002,3171-3188,3638-3655`)
+- A tr5b preserva a assertiva de 360 minutos noturnos do N01 no 12x36 e todas as restantes testemunhas nos dois motores. M15 confirma a correção de escopo. (`T:289-306`, `x_7_placar.txt:17`)
+- Cadastro, tela, escala, vínculo e fechamento estão fora dos arquivos alterados nos diffs apresentados. (`x_1_diff.patch:1`, `x_2_diff_tr5.patch:1`)
+
+## 6. Dinheiro
+
+**Tr5 contra tr4, nos casos da matriz Comercial:**
+
+| Caso | Δ HE50 | Δ HE100 |
+|---|---:|---:|
+| F04 | 0 | 0 |
+| F05 | +60 min | 0 |
+| N01 | −120 min | −60 min |
+| N02 | −120 min | −120 min |
+
+Contas derivadas dos limites anteriores e corrigidos e da repartição em 120 minutos de HE50. (`app/ponto/motor_calculo_v2.py:3792-3840`, `x_5_matriz.md`, seção 5)
+
+As rubricas atingidas são `hora_extra_diurna` e `hora_extra_100_diurna`, com efeitos derivados no banco e no reflexo DSR. No diff integral da obra também podem mudar trabalhadas, intrajornada indenizada e adicional noturno em razão do desconto pré-assinalado. (`app/folha/export.py:453-462`, `app/ponto/motor_calculo_v2.py:3644-3669,3861-3914`)
+
+O dado registra um colaborador na te548 em 13/12. Totais reais, colaboradores atingidos e valores das competências 11/12 permanecem **[nao verificado]**. (`x_6_aval_1652.txt:2`)
+
+A integridade das exportadas exige a exclusão dessas competências no ato de recálculo. A porta existente admite recálculo de exportadas sob determinadas condições. Exclusão efetiva em produção **[nao verificado]**. (`app/ponto/services/fechamento.py:746-775`)
+
+## Certificação
+
+O placar final registra 271 testes verdes, RED com cinco falhas e M1–M15 mortos. A volta registra 21.231 testes, rc=0, para o hash solicitado. (`x_7_placar.txt:1-17`, `x_8_volta.txt:19-39`) [nao verificado]
+
+**Bloqueios da fatia: zero.** O bloqueio anterior das duas pausas está corrigido. (`app/ponto/motor_calculo_v2.py:3792-3800`, `T:453-461`)
+
+A cópia não disponibiliza metadados Git. Ancestralidade independente e reexecução dos testes **[nao verificado]**. [nao verificado]
 
 ## 21/12 18:41 · sessao 0ea52d3dacca · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1643,23 +1730,4 @@ Ausência de outros contraexemplos futuros [nao verificado].
 
 **Veredito:** conservar a prova e os casos da regra, encerrar a candidata sem pouso dentro do teto vigente. A cura estrutural tem endereço conhecido, mas outra volta dependeria de novo corte de apetite. (app/docs/CORTES.md:927; app/docs/BACKLOG.md:2937)
 
-## 21/12 16:26 · sessao fdd3dee0270c · - · - · origem=Ronald (tmux)
-
-**A — continuar.** O limite comercial da tr4 suprime 60 minutos de HE devida, que o ramo anterior preservava. Demonstração estática pelo diff fornecido e `app/ponto/motor_calculo_v2.py:3645-3665,3804-3823`.
-
-| Minutos | Main reconstruída | Tr4 | Regra |
-|---|---:|---:|---:|
-| Trabalho | 780 | 610 | 610 |
-| Intra indenizada | 170 | 0 | 0 |
-| Limite HE | 720 | 635 | 550 |
-| HE | **60** | **0** | **60** |
-
-A main calculava mínimo cadastrado de 170, mas devolvia ao limite somente 85, pois `intervalo_declarado_do_dia` ainda lê a primeira pausa. Assim, 635 + min(170,85) = 720. A tr4 desconta ambas do trabalho, zera intra, mas conserva o limite de 635. Execução independente da main [nao verificado]. (`app/ponto/juiz_batida.py:164-178`, `app/ponto/motor_calculo_v2.py:958-960,1489-1517,2071,2094-2099,3810-3817`, `app/escala/utils.py:2362-2394`)
-
-Cura mínima: no limite bruto comercial, quando houver carimbo de pré-assinalação fixa, subtrair o cadastro integral carimbado em `pausa_pre_assinalada_min`. A duração já sai pela porta `_limite_com_suprimido`. Preservar a distinção entre o cadastro integral que determina o previsto e a interseção que determina o trabalhado. (`app/ponto/motor_calculo_v2.py:2048-2052,2161-2162,2192-2193,3810-3817`)
-
-A segunda pausa válida pertence ao produto, inclusive na validação de geometria, no DNA e no previsto histórico de 550. Bloqueá-la no cadastro exigiria novo corte e deixaria o DNA existente por tratar. (`app/escala/models.py:730-755,796,1313-1353`, `app/escala/tests/test_previsto_desconta_as_duas_pausas.py:44-63`, `app/docs/BACKLOG.md:1409,1420`)
-
-O histórico registra um colaborador com duas pausas em outubro. Incidência atual [nao verificado]. Contar templates, vínculos, colaboradores e dias das competências abertas 11/12 com despacho Comercial, escala não marcada e duas pausas no DNA, aplicando as guardas reais da pré-assinalação. Comparar main/tr4/cura nas três testemunhas, contabilizando diferenças de HE, intra, trabalho e banco, com exportadas excluídas. (`app/docs/BACKLOG.md:1409`, `app/ponto/motor_calculo_v2.py:2109-2162,3833-3872,4044-4110`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:97-112`)
-
-_6237 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6238 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
