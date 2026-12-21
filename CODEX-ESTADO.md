@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 20:45** · publicado em **21/12/2026 20:45** (UTC-3)
+> Ultima resposta processada: **21/12/2026 20:53** · publicado em **21/12/2026 20:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 20:53 · sessao e3b1bd3eed2d · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e verificador | onde: bin/tests/test_reversao_o263.sh:351
+
+**Entrega rev5**
+
+- DRY e APPLY exercitados com `subTest`, dublês reiniciados e sequências próprias de estados. `bin/tests/test_reversao_o263.sh:359-374`
+- Alvo congelado `[1, 2, 3]`, universo atual `[2, 3, 4]`. `bin/tests/test_reversao_o263.sh:30,354-356`
+- Exclusões únicas com filtros exatos, nenhuma recriação, porta de restauração sem chamadas e transação encerrada sem erro. Rollback exigido somente no DRY. `bin/tests/test_reversao_o263.sh:375-391`
+
+**RED-CERTO**
+
+`bash bin/tests/test_reversao_o263.sh` — 14 testes verdes, RC 0. `bin/tests/test_reversao_o263.sh:351-391`
+
+Mutante executado em memória com `if dry or not mensais:` em `bin/restore_o263_comp10.py:170`.
+
+- Antes da alteração: RC 0.
+- Após a alteração: RC 1, falha no APPLY em `bin/tests/test_reversao_o263.sh:391`.
+
+```text
+AssertionError: Expected 'set_rollback' to not have been called. Called 1 times.
+Calls: [call(True)].
+FAILED (failures=1)
+```
+
+Mutante adicional de consulta ao universo vivo falhou nos dois modos, RC 1. `bin/tests/test_reversao_o263.sh:375`
+
+Somente o selo foi editado. SHA-256 dos instrumentos e do ensaio conferidos antes e depois, idênticos. `bin/restore_o263_comp10.py:1`, `bin/snapshot_o263_comp10.py:1`, `bin/ensaio_reversao_o263_sombra.sh:1`
+
+Certificação pelo Code e pelo opus [nao verificado].
+
+LEI-AKITA: origem=bin/tests/test_reversao_o263.sh:351, testemunha=bin/restore_o263_comp10.py:140-176, RED=test_RED_foto_vazia_alvo_congelado, quem-mais-le=bin/suite_impacto_host.sh:438, juizes novos=0, padrao=n/a (instrumento)
 
 ## 21/12 20:45 · sessao f34c34eee8b6 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -746,30 +779,4 @@ Evidências em `r.md:89-94`.
 
 A matriz ORM foi escrita em `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:585`. Sua execução, a certificação formal e a sonda das competências 11/12 permanecem **[nao verificado]**.
 
-## 21/12 19:22 · sessao 30565b10251d · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: diverge 2 | proximo: corrigir a redacao e seguir tr6; colher volta_rev4b | onde: app/ponto/motor_calculo_v2.py:1318, app/docs/RELATO.md:3596 e :11195
-
-**5 itens conferem, 2 divergem por precisao tecnica ou referencia. Nenhuma divergencia de lei.**
-
-- **a. CONFERE.** A L-093 estabelece o teto aritmetico da pontualidade. A L-TETO-USA-O-TRABALHADO-REAL mora em `app/docs/PROMPTS.md:14` e determina o uso do trabalhado anterior à janela de HE. O motor implementa isso somando `minutos_trabalhados` e `minutos_fora_janela`. (`app/docs/LEIS.md:113`, `app/ponto/motor_calculo_v2.py:1325-1336`).
-
-- **b. DIVERGE — precisao tecnica.** `_jornada_do_dia` consulta `_previsto_do_dia`, portanto a autoridade de origem e comum. Entretanto, `_jornada_do_dia` tem fallback para o template e `_limite_com_suprimido` recompõe o intervalo indenizado. O juiz atual expressamente ignora `intervalo_duracao_min`. O teto deve consumir o **previsto liquido da tr5 antes da recomposicao do suprimido**, reutilizando a informacao da pausa por duracao e preservando `None`, zero e o rateio da L-093. (`app/ponto/motor_calculo_v2.py:1318-1344,1445-1449,2051-2056`, `app/escala/utils.py:2395-2399`). A implementacao exata da tr5b fica [nao verificado].
-
-- **c. CONFERE.** Comp 11: 4 colabs, 11 dias, 180,74 min. Comp 12: 3 colabs, 10 dias, 143,14 min. Os arredondamentos para 181 e 143 conferem. (`app/docs/RELATO.md:11193`). Logs originais [nao verificado].
-
-- **d. CONFERE.** Classe B da comp 11: 32 colabs, 65 dias, deficit real na pausa fixa, excesso residual de 0,07 min. (`app/docs/RELATO.md:11193`).
-
-- **e. CONFERE.** INTERVALO-DUAS-LACUNAS determina recompor a parte fechada e descontar a pausa por duracao primeiro da base e do trecho diurno. ENTRADA-IGUAL-SAIDA-V2 preserva a pontualidade pela lei do trabalhado real. (`app/docs/CORTES.md:820,766`).
-
-- **f. DIVERGE — referencia.** O precedente correto e `app/docs/RELATO.md:3596`, com a volta_j3b verde em `:3667`. A porta `--limpa-montagens` existe e protege a arvore viva. (`bin/suite.sh:43-102`). O RELATO ja registra a limpeza com rc 0 e o relance volta_rev4b → verif_rev4b sobre `cba5e88bc`. (`app/docs/RELATO.md:11194-11195`). Estado atual da volta [nao verificado].
-
-- **g. CONFERE.** O aval explicito da tr6 atende à zona inviolavel do motor e permanece no escopo da cura. A L-117 permite corte literal do Ronald. INTERVALO e REV1 pertencem ao tempo 1 do TXT-ECONOMIA-PRODUTO-V2, e a REV1 tem pouso proprio pela L-105. (`CLAUDE.md:119,189-198`, `app/docs/LEIS.md:140,133`, `app/docs/PROMPTS.md:3700,4190,4192-4193`).
-
-**Ajuste adicional de referencia:** em x_1, o PAREI da INTERVALO esta em `app/docs/RELATO.md:2`, e nao na linha 1.
-
-**Encaminhamento:** seguir tr6 pelo mesmo aval, conservando o rito de DIFF e opus final. Para x_2, o relance ja consta em `app/docs/RELATO.md:11195`.
-
-Hash Git e logs brutos [nao verificado]. Nenhum arquivo alterado.
-
-_6262 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6263 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
