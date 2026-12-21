@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 17:46:41.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (7.1 MB). Acoes na janela: **268**.
+**Medido em 21/12/2026 17:51:41.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (7.2 MB). Acoes na janela: **269**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 17:48:00 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 17:42:57 | Bash |  | `grep -aE "ROTA\|job=" logs/PORTA-MEDE-A-QUE-VAI-SAIR/inteira_p8r/suite.log \| head -3; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 ...` |
 | 17:37:52 | Bash | Registra a falha de infra e espera | `H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md'; s=open(p).read() a='colhido REV1-REVERSAO-11-12 recorte_rev3/r.rc' i=s.index(a); j=s.index('\n',i) s=s[:j+1]+f'- {h} colhido PORTA-MEDE-A-QUE-VAI-SAIR pouso_p8r/r.rc (17:37 rc=2): falha de infraestrutura, nao de codigo -- inteira_p8r rc=71 (a montagem recusou a copia: app/staticfiles vazio). Fiz o collectsta ...` |
 | 17:37:31 | Bash | Enche o staticfiles e relança a inteira e o pouso da p8r | `O=logs/PORTA-MEDE-A-QUE-VAI-SAIR; W=/home/ronald/wt-codex-porta-mede-a-que-vai-sair-113148; docker run --rm -v $W/app:/app saas-hasner-core:latest python manage.py collectstatic --noinput --settings=config.settings.ci 2>&1 \| tail -2; ls $W/app/staticfiles \| wc -l; git -C $W status --porcelain --untracked-files=no for f in r.rc suite.log vermelhos.txt; do mv $O/inteira_p8r/$f $O/inteira_p8r/$f.in ...` |
