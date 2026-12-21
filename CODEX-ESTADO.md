@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 11:44** · publicado em **21/12/2026 11:43** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:44** · publicado em **21/12/2026 11:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 11:44 · sessao 94015d23a7cc · - · - · origem=Ronald (tmux)
+
+**Censo K9 — `competencia_fechada_para_celula`**
+
+O predicado combina TXT vigente e holerite publicado do próprio colaborador. `fontes=True` discrimina ambos. `app/folha/export.py:729-738`.
+
+### A — Atos administrativos
+
+- Alterar vínculo individual, `app/colaboradores/views.py:428,478` → alias `_regen`, `app/colaboradores/services/vinculo.py:352-368`. Mensagem de recusa parcial anexada ao sucesso.
+- Vincular calendário individual, `app/colaboradores/views.py:220,252-265` → `app/escala/folgas.py:231,308`. A recusa da regeneração fica sem aviso ao usuário.
+- Aceitar resposta de folga, `app/chamados/views.py:534` → `app/chamados/services/acoes_disputa.py:27` → `app/chamados/services/validacao.py:596,809` → `app/ponto/services/declarar_dia.py:191-198`. Grava folga, porém pode informar “celula de ... nao foi re-lavrada”. O mensal é chamado também em `app/chamados/services/validacao.py:635-636`.
+- Tornar feriado dia de trabalho, `app/ponto/views.py:3666,3702-3716` → `app/ponto/portas/celula.py:711-725`. Recusa “Nao foi possivel tornar ... dia de trabalho -- ... competencia LAVRADA por ...”.
+
+A regeneração existente usa `app/ponto/portas/celula.py:251,336,467-476`, encaminhando pelo `_o_chao_do_dia_mudou`, que rejulga e agenda mensal por competência em `app/ponto/portas/celula.py:480,543,568-580,1400`.
+
+**Divergência da cópia:** o Plano confirmado já abre a guarda com `apesar_da_lavra=motivo`, inclusive sem TXT e com holerite publicado. `app/escala/views_plano_folgas.py:172-175,245-252`, `app/escala/folgas.py:393-414`. O mensal já é recomposto individualmente em `app/escala/folgas.py:839-845`. Há selo explícito permitindo holerite publicado em `app/escala/tests/test_folga_alcanca_o_dia.py:185-205`, portanto o veto exigido pelo aval precisa ser coberto expressamente.
+
+### B — Avisos e contagens
+
+- `app/ponto/management/commands/gerar_celulas.py:213,228`, composição da mensagem de lavra.
+- `app/escala/services/vigencia_impossivel.py:42-48`.
+- `app/ponto/management/commands/tripwire_celulas.py:321,349`.
+- `app/chamados/management/commands/auditar_invariantes_chamados.py:149,376,400,426,923,939,1483,1579`, incluindo aliases `_ce`, `_ce8b`, `_ce_a4`.
+- `app/ponto/management/commands/aplicar_col900.py:64-75`, fotografia de reversão.
+- Registro existente em `app/core/juizes.py:355-362`, `app/core/contratos_estruturais.py:363-365`, `app/docs/CORTES.json:791-793`.
+
+### C — Guardas automáticas, comandos e lotes
+
+- Guarda compartilhada, `app/ponto/management/commands/gerar_celulas.py:182`, deve preservar a semântica para esses leitores.
+- Regeneração por comando, `app/ponto/management/commands/gerar_celulas.py:323`.
+- Correção retroativa, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:82,231`.
+- Reversão, `app/ponto/portas/celula.py:1345-1347`, consumida por `app/ponto/management/commands/aplicar_col900.py:188`.
+- Permuta, `app/ponto/portas/celula.py:1046-1051`, e troca, `app/ponto/portas/celula.py:907`. View chamadora [nao verificado].
+- Cartório O66, `app/ponto/services/cartorio.py:1314,1487,1634`.
+- Signals de vigência e âncora, `app/escala/signals.py:73,81,125,132`.
+- Regeneração futura, `app/ponto/services/cadastro_futuro.py:65,95`.
+- Foto de calendário, `app/escala/folgas.py:231,461,572`, incluindo cron `app/escala/management/commands/lavrar_foto_folgas.py:170`.
+- Aplicação a todos os vínculos, `app/escala/views.py:611,644-659`.
+- Edição de template para frota, `app/escala/services/cadastro_tipo.py:325,354`.
+- Ajuste automático, `app/escala/services/escala_auto_executor.py:107,147`.
+- Feriado e município do posto, `app/colaboradores/services/vinculo.py:943,992`.
+- Passivo com porta explícita, `app/chamados/services/passivo_validado.py:549`, `app/ponto/portas/regen_exportada.py:279-286`.
+
+O autor sozinho não distingue o ato administrativo de lote. `app/ponto/management/commands/censo_fase_12x36.py:428` chama o executor do vínculo com autor.
+
+### Selos a inverter
+
+- `app/ponto/tests/test_hx_regen_nao_toca_exportado.py:68-89,191-208` — ato humano sobre TXT vigente e extensão de alcance.
+- `app/ponto/tests/test_kaua_feriado_pela_tela.py:224-237,310-317` — trocar recusa por sucesso, trilha e consequência mensal.
+- `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:330-351` — vínculo individual exige DNA velho e mensagem de dias recusados.
+
+Preservar o piso dos dias alheios ao ato em `app/escala/tests/test_f3_beco1_cadastro_entrou.py:93-135`. Preservar as guardas por pessoa, fonte, comandos, lotes e reversão em `app/folha/tests/test_k6_fechada_para_celula.py:67-118`, `app/ponto/tests/test_contract_competencia_lavrada.py:61-136`, `app/ponto/tests/test_reverter_exportada_sem_banco.py:530-554`, `app/ponto/tests/test_cadastro_futuro_c4.py:84-90` e `app/ponto/tests/test_porta_celula_dia.py:159-178,226-242`.
+
+A cópia já contém prova de alteração da folga com TXT entregue fora da guarda, recálculo mensal e TXT anterior preservado. `app/escala/tests/test_folga_alcanca_o_dia.py:239-263`. Resultado executado na sombra [nao verificado].
 
 ## 21/12 11:44 · sessao 506fca728366 · - · - · origem=Ronald (tmux)
 
@@ -1596,137 +1651,4 @@ A execução comparativa desse contraexemplo [nao verificado]. O bloqueio decorr
 
 O bloqueio acima independe do DIFF das competências 11 e 12. Sua confirmação cabe à sessão pela porta mensal, respeitando o limite de voltas do aval x_4.
 
-## 21/12 11:17 · sessao ccd1ad903484 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | proximo: registrar as decisoes de lei e o teto de voltas, guardar os briefs ga4/gb2 | onde: app/docs/LEIS.md:60
-
-## 1. Grupo (a) — PK 72
-
-**DECIDIDO PELA LEI L-002, L-085 e L-110: publicar a PK 72 em 21/11, conforme o juiz do dia | contestavel** (`app/docs/LEIS.md:60,119,138`).
-
-- O par de 88 segundos supera o piso de 60 segundos. O julgamento relatado em x_2 é válido segundo o predicado vigente. (`app/ponto/turnos.py:124-138`)
-- A autoridade atribui cada batida ao turno que a reclama. A marca sem reclamante conserva o dia em que aconteceu. (`app/ponto/turnos.py:3027-3036,3105-3114`)
-- A célula soberana determina o previsto e os marcos congelados. A atribuição da ocorrência pertence ao juiz do turno. (`app/docs/LEIS.md:71`, `CLAUDE.md:125-133`)
-- D3 protege os testes que exprimem a regra. A expectativa civil de C3 deve ser corrigida para cumprir a L-110 e o objetivo explícito da obra. A publicação da PK 72, identificada uma única vez, deve continuar sendo exigida. (`app/docs/CORTES.md:793,931`, `app/escala/tests/test_razao_sobra_fonte.py:151-161` conforme x_1/x_2)
-
-**Teto — ga3 já excedeu o vigente.** DIA-POR-CLASSE estabelece uma volta por fatia, reafirmada pelo MOTOR-14-VOLTA. RESPOSTAS-DA-MANHA concede uma segunda volta especificamente à cl1. A ga3 é a terceira construção do grupo (a). (`app/docs/RELATO.md:1180,1285,1334,1365`, `app/docs/CORTES.md:928,931`)
-
-Pelo APETITE, cabe reduzir ao saldo certificável dentro do teto ou encerrar a fatia com a dívida remanescente. Uma quarta volta exige corte expresso. (`app/docs/CORTES.md:927-928`)
-
-O texto integral de DIA-POR-CLASSE está [nao verificado]. Seu teto está registrado em `app/docs/RELATO.md:1180` e reafirmado em `app/docs/CORTES.md:928`.
-
-## 2. Grupo (b) — classificação das incompatibilidades
-
-| Fixture | Classificação | Correção |
-|---|---|---|
-| `app/ponto/tests/test_calculador_regras.py:171,187` | FORMA | Entregar o terceiro elemento `d0` nos pares fechado e aberto. Preservar minutos e paridade. |
-| `app/ponto/tests/test_o140_furo_lavrado.py:81,97,107,157,160,171,175` | FORMA | Entregar o mapa por identidade dos períodos. Preservar todas as asserções sobre `furo_apurado`. |
-| `app/folha/tests/test_porta_do_export.py:502-512` | FORMA | Entregar `dia_da_jornada` para ambos os períodos. A ausência de mapa exercitada pelo teste é a da régua, cujo contador está em `app/ponto/services/dia_pago.py:371-388`. |
-| `app/ponto/tests/test_ramo2b_c2u_export.py:22-34` | ASSERCAO | A expectativa exige expressamente a derivação civil. Aplicar a decisão abaixo. |
-| `app/ponto/tests/test_feriado_um_juiz.py:916-934` | FORMA | Fornecer `contadores={}`, conforme a forma dos insumos produzidos em `app/ponto/calculador/alimentacao.py:57-82`. |
-
-**DECIDIDO PELA LEI L-001, L-002 e L-110: recusar a atribuição civil do período sem resposta do juiz e declarar cobertura incompleta | contestavel** (`app/docs/LEIS.md:59-60,138`).
-
-Em `test_ramo2b_c2u_export.py:22-34`, substituir a expectativa civil por uma testemunha de cobertura incompleta. Acrescentar o controle com mapa completo e preservar a aferição do teto de HE pelo dia atribuído. (`app/folha/porta_export.py:319-371`)
-
-### Controle de a91a5e5eb
-
-**Cai por inspeção do diff fornecido.** Há três recusas determinísticas nos insumos antigos.
-
-- Pares de dois elementos levantam `ValueError` em `app/ponto/calculador/nucleo.py:115-120` de x_4.
-- Períodos sem mapa levantam `RecusaDeProcedencia` em `app/ponto/services/dia_pago.py:112-119` de x_4.
-- Insumos sem `contadores` levantam `KeyError` em `app/ponto/calculador/alimentacao.py:441` de x_4.
-
-A chamada da testemunha de HE também propaga a recusa ao `medir`, cuja chamada a `he_acima_do_teto_por_dia` está em `app/folha/porta_export.py:586-591`.
-
-Há um limite adicional a conferir antes da certificação. A recusa da lavratura motor provoca rollback do mensal pelo caminho existente (`app/ponto/services/fechamento.py:1487-1491`). O corte proíbe que dia desconhecido retenha TXT ou derrube mensal (`app/docs/CORTES.md:928`). O efeito real em produção está [nao verificado].
-
-O commit a91a5e5eb consta no `app/docs/RELATO.md:1374`. A execução do controle e a identidade dos bytes desse commit estão [nao verificado]. A cópia fornecida ainda contém as derivações anteriores ao patch (`app/ponto/calculador/nucleo.py:141`, `app/ponto/services/dia_pago.py:132`).
-
-## 3. Rascunhos dos briefs
-
-### ga4 — wt 074844
-
-Base 93dbb0120 com a cura não commitada de x_1. Rascunho condicionado à resolução do teto. (`app/docs/RELATO.md:1334`, `app/docs/CORTES.md:927-928`; HEAD atual [nao verificado])
-
-**ARQUIVOS:**
-
-- `app/escala/utils.py`
-- `app/escala/tests/test_razao_sobra_fonte.py`
-- `app/ponto/tests/test_contract_no_batida_date.py`
-- `app/core/tests/test_medida_turno_do_par.py`
-
-**DECISOES**
-
-- D1. Conservar a cura B1 de x_1, validando as sobras alinhadas e livres pelo mesmo mapa de identidades. (`app/ponto/turnos.py:3027-3036`)
-- D2. Corrigir C3 exclusivamente quanto à linha de publicação da PK 72. Exigir sua presença única em 21/11, com a razão correspondente. Preservar os demais selos de C2/C3. (`app/escala/tests/test_razao_sobra_fonte.py:151-161`, x_1)
-- D3. Entregar os três mutantes isolados, M_disputa, M_sobra e M_reconc, com as testemunhas de x_2. Catracas somente descem. (`app/docs/CORTES.md:796,931`)
-- D4. Certificar pela porta da grade, avulso e lote, e pelos módulos DN de x_3. O DIFF das competências 10–12 pertence à junção. (`app/escala/utils.py:2488`, `app/docs/RELATO.md:1365`)
-
-**leitores:**
-
-- Grade e razões da sobra, `app/escala/utils.py:1028-1058,2234-2235,2488`.
-- Cobertura parcial, `app/escala/utils.py:1372-1374,2002-2003`.
-- Cartório, `app/ponto/services/cartorio.py:818,1629`.
-- Disputa e vigia, `app/chamados/services/disputa_emissao.py:786-812`, `app/ponto/services/vigia_pareador_celula.py:84-113`.
-
-**escritores:**
-
-- Mapa do dia julgado por PK, `app/ponto/turnos.py:3105-3114,3226`.
-- Publicação da sobra, `app/escala/utils.py:1904,1983-1986`, com substituição pelo caminho de x_1.
-
-**RED**
-
-- B1, PK 83: publicação única em 21/11 pela porta de produção.
-- C3, PK 72: igualdade entre dia julgado e dia publicado, nos dois modos de alimentação. [nao verificado]
-
-Ambos os REDs estão relatados em x_2 (`app/escala/tests/test_razao_sobra_fonte.py:86-125,151-161`). Certificação final [nao verificado].
-
-### gb2 — wt 074846
-
-Base a91a5e5eb, registrada em `app/docs/RELATO.md:1374`. Rascunho para eventual segunda volta, sujeito ao mesmo teto (`app/docs/CORTES.md:928`).
-
-**ARQUIVOS:**
-
-- `app/ponto/tests/test_calculador_regras.py`
-- `app/ponto/tests/test_o140_furo_lavrado.py`
-- `app/folha/tests/test_porta_do_export.py`
-- `app/ponto/tests/test_ramo2b_c2u_export.py`
-- `app/ponto/tests/test_feriado_um_juiz.py`
-- `app/chamados/tests/test_o66_classe_c_memoria.py`
-- `app/chamados/tests/test_e3_pos_suite_sem_banco.py`
-- `app/ponto/tests/test_c7_razao_sobra_sem_banco.py`
-- `app/ponto/tests/test_e3_nb_impressao_memoria.py`
-- `app/ponto/tests/test_ausencia_ata_dispensa.py`
-- `app/ponto/tests/test_e4b_c5_sem_banco.py`
-- `app/folha/porta_export.py`, se necessária a correção da propagação da recusa pela porta existente.
-
-**DECISOES**
-
-- D1. Corrigir as quatro famílias FORMA da tabela, preservando suas asserções. Corrigir C2U pela decisão de lei acima. (`app/docs/LEIS.md:60,138`)
-- D2. Adequar os cinco chamadores à assinatura sem `Batida` de x_4 e alimentar o mock do juiz existente. (`app/chamados/tests/test_o66_classe_c_memoria.py:177`, `app/chamados/tests/test_e3_pos_suite_sem_banco.py:185`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:141`, `app/ponto/tests/test_e3_nb_impressao_memoria.py:201`, `app/ponto/tests/test_ausencia_ata_dispensa.py:162`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1246-1248`)
-- D3. Preservar a primeira PK apurável em ordem cronológica como autoridade do piso de adesão, inclusive quando seu dia supera o menor dia do mapa. (`app/ponto/turnos.py:3017,3158-3160,3187,3113`)
-- D4. Conferir a recusa pela porta completa. Usar o caminho existente de cobertura não medida com motivo. Eventual falha do mensal deve bloquear a certificação do grupo e ser registrada na junção. (`app/folha/porta_export.py:586-591,623-625`, `app/ponto/services/fechamento.py:1487-1491`, `app/docs/CORTES.md:928`)
-- D5. Executar N e NM de x_5, com os cinco mutantes isolados e testemunhas comportamentais. Preservar as baixas das catracas de x_4. (`app/docs/CORTES.md:796,931`)
-
-**leitores:**
-
-- Piso de adesão do cartório, `app/ponto/services/cartorio.py:1437,1749`.
-- Alimentação e núcleo, `app/ponto/calculador/alimentacao.py:87-102,518-524`, `app/ponto/calculador/nucleo.py:119-141`.
-- Lavratura e testemunhas, `app/ponto/services/dia_pago.py:198,250,262,276`, `app/folha/porta_export.py:108,346`.
-- Calendário, `app/colaboradores/services/calendario.py:414`.
-
-**escritores:**
-
-- Dia julgado da batida, `app/ponto/turnos.py:3105-3114`.
-- Mapa do período, `app/ponto/motor_calculo_v2.py:3011`.
-- Composição e entrega à lavratura, `app/ponto/services/fechamento.py:124,1466,1523`.
-- Persistência do DiaPago, `app/ponto/services/dia_pago.py:394-395`.
-
-**RED**
-
-Conservar os REDs de x_4 para período sem dia, recusa sem substituição da lavratura, cobertura incompleta do oráculo e piso do cartório. Acrescentar o RED C2U contra a derivação civil e certificar a cobertura incompleta pela porta. (`app/ponto/tests/test_ramo2b_c2u_export.py:22-34`, `app/ponto/tests/test_o116_lavratura_le_o_dia_do_motor.py:64-103` conforme x_4)
-
-**Perguntas de lei: 0.** A pendência é de autorização para exceder o teto de construção. (`app/docs/CORTES.md:927-928,931`, `CLAUDE.md:193-202`)
-
-_6173 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6174 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
