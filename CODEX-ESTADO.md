@@ -1,9 +1,625 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 01:59** · publicado em **21/12/2026 01:58** (UTC-3)
+> Ultima resposta processada: **21/12/2026 02:00** · publicado em **21/12/2026 02:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 21/12 01:59 · sessao 8d0b337e0125 · - · - · origem=Ronald (tmux)
+## 21/12 02:00 · sessao cdb8661ef6b1 · EC141-JORNADA-42H-1012-1110 · leitura · origem=Code
+
+RESUMO: diverge | divergencias 1 | roteiro pronto | proximo: acertar a redacao do impacto no chat e rodar a sonda | onde: x_3_saida_1712b.txt:33
+
+# PARTE A — Conferência do aval
+
+## 1. Os 16 PA — confere
+
+| Aval | Decisões respondidas | Prova |
+|---|---|---|
+| EC141-FECHA-PA-1012-1812 | PA1–PA8, PA11–PA14 e PA16 | `app/docs/PROMPTS.md:3680`, `app/docs/RELATO.md:4417,4427,4429` |
+| EC141-MOTOR-1112-0815 | PA15, zero minutos de dobra pela CCT examinada | `app/docs/PROMPTS.md:3733`, `app/docs/RELATO.md:4884` |
+| EC141-PA9-PA10-1112-1250 | PA9, TXT em horas e divisor 210 no Domínio. PA10, liquidação na folha seguinte com origem dezembro | `app/docs/PROMPTS.md:3751`, `app/docs/RELATO.md:4980,12219,12221` |
+
+São 16 decisões respondidas. A linha `lei:` ainda conserva a pendência anterior aos avais. Cabe registrá-la como respondida. `app/docs/RELATO.md:431–432`, `CLAUDE.md:193–210`.
+
+## 2. INTERVALO — confere
+
+Encerrada sem pouso em 20/12 às 19:06. A linha da EC141 permanece com a trava antiga. `app/docs/BACKLOG.md:2026,2935`, `app/docs/CORTES.md:920`, `app/docs/LEIS.md:585`.
+
+## 3. Motor e TXT — confere
+
+- A fábrica produtiva seleciona `relogio` ou `legais`. A opção `semanal_44` tem implementação no motor, sem chamador produtivo encontrado que a selecione. `app/core/regua_cct.py:39–40,374–380,448–459`, `app/ponto/motor_calculo_v2.py:3405–3476,3928,4003`.
+- O comercial apura HE diária pelos marcos da jornada. `JORNADA_SEMANAL_MINUTOS` é definido em 3493 e consumido exclusivamente na conta do saldo do banco, em 3745. `app/ponto/motor_calculo_v2.py:3676–3749`.
+- O saldo é gravado no fechamento mensal e levado à linha de ajuste do DiaPago. Também é consumido pelo painel e pela rescisão. `app/ponto/services/fechamento.py:1365,1457`, `app/ponto/services/dia_pago.py:381–384`, `app/templates/ponto/partials/painel_fechamento.html:37–38`, `app/folha/services/rescisao.py:71–85`.
+- O TXT lê o `FechamentoMensal` gravado. A enumeração das rubricas exclui o saldo do banco. `app/folha/export.py:823–849,388–397,419–475`.
+
+Trocar exclusivamente a constante de 44 h por 42 h alteraria o saldo do banco comercial, sem alterar a HE exportada. `app/ponto/motor_calculo_v2.py:3493,3717–3749`, `app/folha/export.py:453–466`.
+
+## 4. Impacto — uma divergência de redação
+
+| Indicador da sonda anterior | Resultado |
+|---|---:|
+| Universo | 599 |
+| Medidos pelo teto semanal | 191 |
+| Medidos com batida incompleta | 131 |
+| Passam de zero a HE semanal positiva | 15 |
+| Delta agregado misto versus 44 h | 1.737,95733 min |
+| HE semanal adicional no cenário misto | 2.992,54904 min |
+
+Fonte: `x_3_saida_1712b.txt:26,33`.
+
+Os **15** são os novos positivos, enquanto os **1.738 minutos** correspondem ao delta de todos os medidos. Como o delta individual máximo é `600/7` minutos, pelo menos 21 colaboradores tiveram delta positivo. A quantidade exata está [nao verificado]. `x_2_roteiro_1712b.py`, função `somar`; `x_4_laudo_1712b.md:3`; `x_3_saida_1712b.txt:33`.
+
+Redação corrigida para o aval: **15 colaboradores passam a ter HE semanal; aumento agregado de 1.738 minutos na simulação.**
+
+## 5. Commit e306d1243
+
+O registro local identifica `e306d1243` na worktree `wt-ec141-main-1330`, contendo os três commits de cadastro sobre a main. As voltas subsequentes foram interrompidas por infraestrutura. `app/docs/RELATO.md:13106,13115,13420,13477`.
+
+A existência do objeto no host foi informada no enunciado. A cópia disponível carece de metadados Git, portanto a presença do commit no histórico atual da main e a integridade dos diffs de `construtor_cad1` e `construtor_cad3` permanecem [nao verificado]. [nao verificado]
+
+# PARTE B — Roteiro da sonda
+
+A sonda conserva a metodologia de `x_2` para a HE residual, aplicando o valor absoluto acima do teto de `17880/7` minutos. Para os repousos, utiliza o realizado da autoridade do espelho e a previsão da célula. Turnos incompletos conservam os minutos apuráveis e os dias indeterminados. `x_5_dossie_v2.md`, C1; `app/ponto/services/espelho.py:250,262,1031`; `app/escala/models.py:1844–1847`.
+
+Para a lista C, o previsto do tipo vivo é projetado em memória pela função oficial. Os ciclos 12×36 e 24×48 têm todas as fases possíveis examinadas. O catálogo é global e a contagem de ativos fica restrita às empresas 2, 3 e 4. `app/escala/models.py:952–1004,1399–1445`, `app/escala/utils.py:2395`, `app/escala/alimentacao.py:332`, `app/escala/views.py:126–131`.
+
+O banco de horas é consultado pela autoridade mensal utilizada pelo cartão na competência 12. `app/ponto/services/fechamento.py:2166–2174`, `app/relatorios/cartao_pela_celula.py:55–68,107`.
+
+```python
+import json
+import logging
+import sys
+
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+from fractions import Fraction
+from types import SimpleNamespace
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Colaborador  # app/colaboradores/models.py:283
+from core.constants import isento_ponto  # app/core/constants.py:13
+from escala.alimentacao import (
+    celulas_do_periodo,  # app/escala/alimentacao.py:54
+    folgas_do_periodo,  # app/escala/alimentacao.py:83
+    vinculo_do_dia,  # app/escala/alimentacao.py:240
+    vinculos_do_dia_carregado,  # app/escala/alimentacao.py:332
+)
+from escala.models import (
+    TipoEscala,  # app/escala/models.py:23
+    EscalaColaborador,  # app/escala/models.py:1007
+)
+from escala.utils import minutos_previstos_do_dia  # app/escala/utils.py:2395
+from ponto.calculador.regras import (
+    intermitente_do_tipo,  # app/ponto/calculador/regras.py:366
+    particionar_ft,  # app/ponto/calculador/regras.py:398
+)
+from ponto.janelas import janela_fechamento  # app/ponto/janelas.py:66
+from ponto.motor_calculo_v2 import (
+    ResultadoMes,  # app/ponto/motor_calculo_v2.py:289
+    _trabalhado_da_base_da_he,  # app/ponto/motor_calculo_v2.py:281
+)
+from ponto.services.espelho import (
+    autoridade_do_periodo,  # app/ponto/services/espelho.py:1031
+    datas_anomalia_janela,  # app/ponto/services/espelho.py:250
+    _realizado_do_dia_tela,  # app/ponto/services/espelho.py:262
+)
+from ponto.services.fechamento import (
+    universo_da_competencia,  # app/ponto/services/fechamento.py:505
+    fechamento_lido,  # app/ponto/services/fechamento.py:2166
+)
+from ponto.turnos import (
+    turnos_do_colab,  # app/ponto/turnos.py:1864
+    dias_encerrados,  # app/ponto/turnos.py:2094
+)
+
+MES, ANO = 12, 2026
+EMPRESAS = (2, 3, 4)
+SEG, DOM = date(2026, 12, 14), date(2026, 12, 20)
+SEMANA = tuple(SEG + timedelta(days=i) for i in range(7))
+DIAS = frozenset(SEMANA)
+
+TETO = Fraction(2 * 2640 + 5 * 2520, 7)
+CICLOS_COM_TETO = frozenset({"5x2", "6x1", "semanal", "personalizado"})
+
+total = Counter()
+saldo = Counter()
+falhas_colabs = set()
+falhas_tipos = set()
+residual_soma = Fraction(0)
+
+
+def emitir(tabela, **dados):
+    print(json.dumps(
+        {"tabela": tabela, **dados},
+        ensure_ascii=False,
+        allow_nan=False,
+    ))
+
+
+def numerico(valor):
+    return round(float(valor), 6) if valor is not None else None
+
+
+def minutos(valor):
+    return Fraction(str(round(valor, 9)))
+
+
+def datas_string(datas):
+    return [d.isoformat() for d in sorted(datas)]
+
+
+def nao_mediu(ref, alvo, motivo, excecao=None, **dados):
+    if "colab_pk" in ref:
+        falhas_colabs.add(ref["colab_pk"])
+    if "tipo_pk" in ref:
+        falhas_tipos.add(ref["tipo_pk"])
+
+    emitir(
+        "nao_mediu",
+        **ref,
+        alvo=alvo,
+        motivo=motivo,
+        excecao=excecao,
+        **dados,
+    )
+
+
+def tentar(ref, alvo, funcao):
+    # Savepoint de leitura por operação, como em x_2.
+    # A mensagem da exceção pode conter nome ou outro dado pessoal.
+    try:
+        with transaction.atomic():
+            return funcao()
+    except Exception as exc:
+        nao_mediu(ref, alvo, "falha_da_autoridade", type(exc).__name__)
+        return None
+
+
+def carregar(pessoa):
+    celulas = celulas_do_periodo([pessoa.pk], SEG, DOM)
+
+    # Lista INTEIRA, exigida pelo leitor do previsto.
+    # app/escala/utils.py:2415–2420
+    escalas = list(pessoa.escalas.select_related("tipo_escala"))
+
+    vinculos = {
+        d: vinculo_do_dia(pessoa.pk, d, escalas, celulas)
+        for d in SEMANA
+    }
+
+    folgas = folgas_do_periodo(
+        [v.pk for v in vinculos.values() if v is not None],
+        SEG, DOM,
+    )
+
+    grade = {}
+    trabalha = {}
+
+    for d, v in vinculos.items():
+        if v is None or intermitente_do_tipo(v.tipo_escala):
+            trabalha[d] = None
+            grade[d] = None
+            continue
+
+        # Celula soberana, fallback oficial.
+        # app/escala/models.py:1216–1243
+        trabalha[d] = v.eh_dia_trabalho(
+            d, celulas=celulas, folgas=folgas,
+        )
+
+        if trabalha[d] is True:
+            grade[d] = minutos_previstos_do_dia(
+                pessoa, d,
+                celulas=celulas,
+                folgas=folgas,
+                escalas=escalas,
+            ) or None
+        else:
+            grade[d] = 0 if trabalha[d] is False else None
+
+    return celulas, escalas, vinculos, trabalha, grade
+
+
+def medir_he(pessoa, aut, dias_teto):
+    # Mesma base e mesma partição de x_2.
+    # app/ponto/motor_calculo_v2.py:281,3652,3736
+    # app/ponto/services/fechamento.py:1216
+    resultado = aut.resultado
+    dono = resultado.dia_da_jornada
+
+    normais = [
+        p for p in resultado.periodos
+        if dono[id(p)] in dias_teto
+    ]
+    folgas = [
+        p for p in resultado.periodos_ft
+        if dono[id(p)] in dias_teto
+    ]
+
+    dias_em_dobra = {
+        dono[id(p)] for p in normais
+        if p.minutos_extra_100_feriado > 0
+    }
+    normais = [
+        p for p in normais
+        if dono[id(p)] not in dias_em_dobra
+    ]
+
+    _, _, ft_comum = particionar_ft(
+        pessoa,
+        ResultadoMes(periodos_ft=folgas, dia_da_jornada=dono),
+        aut.contexto_por_periodo_ft,
+        {},
+        competencia=(ANO, MES),
+    )
+
+    base = minutos(sum(
+        _trabalhado_da_base_da_he(p) for p in normais
+    ))
+    base += minutos(
+        60 * ResultadoMes(periodos=ft_comum).horas_trabalhadas
+    )
+
+    diarios = ResultadoMes(periodos=[
+        p for p in normais
+        if not any(a.startswith("HE semanal:") for a in p.alertas)
+    ])
+
+    diaria = minutos(
+        60 * (diarios.horas_extra_50 + diarios.horas_extra_100)
+    )
+    residual = max(Fraction(0), base - TETO - diaria)
+
+    return base, diaria, residual
+
+
+def faixa_repousos(trabalho, sem_trabalho):
+    minimo = len(sem_trabalho)
+    maximo = len(DIAS - trabalho)
+
+    if maximo < 2:
+        deficit = "sim"
+    elif minimo >= 2:
+        deficit = "nao"
+    else:
+        deficit = "indeterminado"
+
+    return {
+        "repousos": minimo if minimo == maximo else None,
+        "repousos_min": minimo,
+        "repousos_max": maximo,
+        "menos_de_dois": deficit,
+        "dias_trabalho": datas_string(trabalho),
+        "dias_sem_trabalho": datas_string(sem_trabalho),
+        "dias_indeterminados": datas_string(
+            DIAS - trabalho - sem_trabalho
+        ),
+    }
+
+
+def medir_repousos(pessoa, aut, carga, agora):
+    celulas, escalas, vinculos, trabalha, grade = carga
+    resultado = aut.resultado
+    dono = resultado.dia_da_jornada
+
+    # Autoridade do pareador e do encerramento.
+    # O corte inclui a jornada iniciada no domingo.
+    turnos = turnos_do_colab(pessoa, SEG, DOM, ate=agora)
+    encerramento = dias_encerrados(
+        pessoa, SEG, DOM,
+        agora=agora,
+        celulas=celulas,
+        turnos=turnos,
+        motivos=True,
+    )
+
+    periodos = [
+        p for p in resultado.periodos + resultado.periodos_ft
+        if dono[id(p)] in DIAS
+    ]
+
+    trabalho_real = {
+        dono[id(p)] for p in periodos
+        if p.minutos_trabalhados > 0 or p.minutos_fora_janela > 0
+    }
+
+    abertos = {
+        dono[id(p)] for p in periodos if p.turno_aberto
+    }
+    anomalias = datas_anomalia_janela(
+        resultado.anomalias, SEG, DOM,
+    )
+    cobertos = set().union(
+        aut.efeitos["justificadas"],
+        aut.efeitos["suprimidas"],
+        aut.efeitos["dia_inteiro"],
+    )
+
+    previstos = {
+        d for d in SEMANA
+        if trabalha[d] is True
+        or (trabalha[d] is None and d in aut.previstas)
+    }
+
+    batida_pendente = defaultdict(set)
+    cadastro_pendente = defaultdict(set)
+    sem_trabalho = set()
+    isento = isento_ponto(pessoa)
+
+    for d in SEMANA:
+        # Mesmo leitor utilizado na linha do espelho.
+        real = _realizado_do_dia_tela(
+            pessoa, d, turnos, escalas, celulas,
+        )
+
+        if real.minutos is not None and real.minutos > 0:
+            trabalho_real.add(d)
+
+        if d in abertos or real.aberto:
+            batida_pendente[d].add("turno_aberto")
+
+        if d in anomalias:
+            batida_pendente[d].add("anomalia_do_motor")
+
+        if (
+            encerramento[d] is not None
+            and (d in previstos or not real.sem_turno)
+        ):
+            batida_pendente[d].add(encerramento[d])
+
+        if vinculos[d] is None:
+            cadastro_pendente[d].add("vinculo_sem_resposta")
+        elif grade[d] is None:
+            cadastro_pendente[d].add("grade_sem_resposta")
+
+        if (
+            d in previstos
+            and d not in trabalho_real
+            and d not in cobertos
+            and not isento
+        ):
+            batida_pendente[d].add("previsto_sem_trabalho_apuravel")
+
+        if (
+            d not in trabalho_real
+            and not real.sem_turno
+            and not real.aberto
+        ):
+            batida_pendente[d].add("turno_sem_minutos_positivos")
+
+        if d in trabalho_real:
+            continue
+
+        if isento:
+            cadastro_pendente[d].add("isento_sem_prova_de_trabalho")
+            continue
+
+        if batida_pendente.get(d):
+            continue
+
+        if d in cobertos or (
+            trabalha[d] is False and vinculos[d] is not None
+        ):
+            sem_trabalho.add(d)
+
+    # Repouso pela célula materializada.
+    # app/escala/models.py:1844–1847
+    trabalho_celula = set()
+    repouso_celula = set()
+
+    for d in SEMANA:
+        cel = celulas.get((pessoa.pk, d))
+
+        if cel is not None and cel.trabalha is True:
+            trabalho_celula.add(d)
+        elif cel is not None and cel.trabalha is False:
+            repouso_celula.add(d)
+
+    motivos = {
+        d.isoformat(): sorted(batida_pendente[d])
+        for d in sorted(batida_pendente)
+        if batida_pendente[d]
+    }
+    cadastro = {
+        d.isoformat(): sorted(cadastro_pendente[d])
+        for d in sorted(cadastro_pendente)
+        if cadastro_pendente[d]
+    }
+
+    return {
+        "apuravel": faixa_repousos(trabalho_real, sem_trabalho),
+        "celula": faixa_repousos(trabalho_celula, repouso_celula),
+        "incompleta": "sim" if motivos else "nao",
+        "motivo_incompleta": motivos,
+        "cadastro_indeterminado": cadastro,
+        "dias_cobertos_ausencia": datas_string(DIAS & cobertos),
+        "dias_sem_celula": datas_string(
+            d for d in SEMANA
+            if (pessoa.pk, d) not in celulas
+        ),
+    }
+
+
+def sondar(pessoa, janela, agora):
+    global residual_soma
+
+    ref = {
+        "colab_pk": pessoa.pk,
+        "empresa_pk": pessoa.empresa_id,
+    }
+
+    carga = tentar(ref, "grade_e_vinculo", lambda: carregar(pessoa))
+
+    ini, fim = janela
+    aut = tentar(
+        ref,
+        "autoridade_do_periodo",
+        lambda: autoridade_do_periodo(
+            pessoa, min(ini, SEG), max(fim, DOM),
+            competencia=(ANO, MES),
+        ),
+    )
+
+    if carga is None or aut is None:
+        total["a_nao_mediu"] += 1
+        total["b_nao_mediu"] += 1
+
+        nao_mediu(
+            ref, "lista_a", "insumo_sem_resposta",
+            incompleta="indeterminada",
+        )
+        nao_mediu(
+            ref, "lista_b", "insumo_sem_resposta",
+            incompleta="indeterminada",
+        )
+        return
+
+    celulas, escalas, vinculos, trabalha, grade = carga
+
+    b = tentar(
+        ref, "lista_b",
+        lambda: medir_repousos(pessoa, aut, carga, agora),
+    )
+
+    if b is None:
+        total["b_nao_mediu"] += 1
+    else:
+        emitir("lista_b", **ref, **b)
+
+        if b["incompleta"] == "sim":
+            total["batida_incompleta"] += 1
+
+        for fonte in ("apuravel", "celula"):
+            deficit = b[fonte]["menos_de_dois"]
+            total["b_" + fonte + "_" + deficit] += 1
+
+            if b[fonte]["repousos"] is None:
+                nao_mediu(
+                    ref, "lista_b",
+                    "repousos_indeterminados_" + fonte,
+                    incompleta=b["incompleta"],
+                    dias=b[fonte]["dias_indeterminados"],
+                    motivo_incompleta=b["motivo_incompleta"],
+                )
+
+    ciclos = {
+        d: (
+            "intermitente" if intermitente_do_tipo(v.tipo_escala)
+            else v.tipo_escala.tipo_ciclo
+        )
+        for d, v in vinculos.items()
+        if v is not None
+    }
+
+    dias_teto = {
+        d for d, ciclo in ciclos.items() if ciclo in CICLOS_COM_TETO
+    }
+    dias_sem_regime = DIAS - {
+        d for d, ciclo in ciclos.items() if ciclo
+    }
+
+    if isento_ponto(pessoa):
+        total["a_fora_do_teto"] += 1
+        return
+
+    if not dias_teto:
+        if dias_sem_regime:
+            total["a_nao_mediu"] += 1
+            nao_mediu(
+                ref, "lista_a", "regime_semanal_sem_resposta",
+                dias=datas_string(dias_sem_regime),
+                incompleta=b["incompleta"] if b else "indeterminada",
+            )
+        else:
+            total["a_fora_do_teto"] += 1
+        return
+
+    medida = tentar(
+        ref, "lista_a",
+        lambda: medir_he(pessoa, aut, dias_teto),
+    )
+
+    if medida is None:
+        total["a_nao_mediu"] += 1
+        return
+
+    base, diaria, residual = medida
+
+    cadastro_indeterminado = {
+        d for d in dias_teto if grade[d] is None
+    } | dias_sem_regime
+
+    incompleta = b["incompleta"] if b else "indeterminada"
+    motivos = b["motivo_incompleta"] if b else {
+        "semana": ["apuracao_de_repousos_sem_resposta"]
+    }
+
+    parcial = (
+        incompleta != "nao"
+        or bool(cadastro_indeterminado)
+    )
+
+    # Em semana parcial, zero apurável não autoriza afirmar zero final.
+    valor_apuravel = residual if residual > 0 or not parcial else None
+    valor_final = None if parcial else residual
+
+    emitir(
+        "lista_a",
+        **ref,
+        ciclos=sorted(set(ciclos.values()) - {None}),
+        dias_teto=datas_string(dias_teto),
+        teto_misto_min=numerico(TETO),
+        base_apuravel_min=numerico(base),
+        he_diaria_apuravel_min=numerico(diaria),
+        residual_apuravel_min=numerico(valor_apuravel),
+        residual_min=numerico(valor_final),
+        situacao="parcial" if parcial else "medida",
+        incompleta=incompleta,
+        motivo_incompleta=motivos,
+        dias_cadastro_indeterminado=datas_string(
+            cadastro_indeterminado
+        ),
+        vinculo_misto=len({
+            v.pk for v in vinculos.values() if v is not None
+        }) > 1,
+    )
+
+    total["a_medida_parcial" if parcial else "a_medida_completa"] += 1
+
+    if residual > 0:
+        residual_soma += residual
+        total["a_positivos_apuraveis"] += 1
+
+        if not parcial:
+            total["a_positivos_completos"] += 1
+
+    if parcial:
+        nao_mediu(
+            ref, "lista_a", "residual_final_indeterminado",
+            incompleta=incompleta,
+            motivo_incompleta=motivos,
+            dias_cadastro_indeterminado=datas_string(
+                cadastro_indeterminado
+            ),
+        )
+
+
+def projetar_tipo(tipo):
+    # Projeção do cadastro em memória.
+    # Nenhuma instância será persistida.
+    #
+    # app/escala/models.py:1007,1216,1399–1445,1523–1546
+    # app/escala/utils.py:2307,2395
+    if intermitente_do_tipo(tipo):
+        return None
+
+    fases = {"12x36": 2, "24x48": 3}.get(tipo.tipo_ciclo, 1)
+    pessoa_virtual = SimpleName
+
+[truncado em 20000 de 27898 caracteres]
+
+## 21/12 01:59 · sessao 8d0b337e0125 · DIA-DA-BATIDA-JUIZ-UNICO · sonda · origem=Code
 
 RESUMO: casos 59 | juiz certo 16 | juiz errado 12 | indecidivel 31 | proximo: corrigir o reconhecimento da continuidade do plantao no juiz | onde: app/ponto/turnos.py:1283
 
@@ -1655,196 +2271,4 @@ Existe um contraexemplo lógico para uma fotografia de acervo com divergência e
 
 [truncado em 20000 de 22492 caracteres]
 
-## 21/12 01:13 · sessao 71b825b4cc8a · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar REDs, mutantes e suite, seguido do opus verificador | onde: app/chamados/services/acoes_disputa.py:30
-
-## D1 — Os 13 hunks B
-
-Aplicados integralmente, conforme x_1 e a partição de x_2. [nao verificado]
-
-| Arquivo | Hunk original | Local na cópia curada |
-|---|---|---|
-| acoes_disputa.py | -21,6 | app/chamados/services/acoes_disputa.py:30 |
-| acoes_disputa.py | -37,7 | app/chamados/services/acoes_disputa.py:47 |
-| acoes_disputa.py | -150,20 | app/chamados/services/acoes_disputa.py:189 |
-| declaracao_texto.py | -744,6 | app/chamados/services/declaracao_texto.py:747 |
-| fio.py | -816,7 | app/chamados/services/fio.py:819 |
-| fio.py | -825,6 | app/chamados/services/fio.py:828 |
-| fio.py | -947,22 | app/chamados/services/fio.py:953 |
-| validacao.py | -113,7 | app/chamados/services/validacao.py:116 |
-| views.py | -509,9 | app/chamados/views.py:512 |
-| veredito_celula.py | -310,6 | app/ponto/services/veredito_celula.py:313 |
-| _pergunta_card.html | -83,6 | app/templates/chamados/partials/_pergunta_card.html:86 |
-| modal_fio.html | -303,6 | app/templates/chamados/partials/modal_fio.html:306 |
-| _veredito_dia.html | -24,6 | app/templates/ponto/partials/_veredito_dia.html:27 |
-
-As adaptações de contexto ocorreram exclusivamente nos três hunks de `acoes_disputa.py`, cujas coordenadas na BASE são -27,6, -43,7 e -185,20, em decorrência dos fornecedores já introduzidos em `acoes_disputa.py:13-16,131-157`. O corpo dos 13 hunks corresponde ao de x_1.
-
-## D2 — L-111
-
-As duas cópias antigas foram retiradas. O grep de produção devolveu as seguintes ocorrências:
-
-```text
-$ rg -n --glob '*.py' --glob '!**/tests/**' 'def avisar_regularizacao|avisar_regularizacao\(ch, d, resultado\)|Supervisao regularizou:|Supervisao resolveu sua disputa|Situacao parcialmente regularizada|Sua situacao foi regularizada' .
-
-./chamados/services/fio.py:954:            avisar_regularizacao(ch, d, resultado)
-./chamados/services/acoes_disputa.py:131:def avisar_regularizacao(ch, d, resultado):
-./chamados/services/acoes_disputa.py:136:        titulo_web = 'Sua situacao foi regularizada'
-./chamados/services/acoes_disputa.py:138:        corpo_fcm = 'Supervisao resolveu sua disputa #%s.' % d.pk
-./chamados/services/acoes_disputa.py:140:        titulo_web = titulo_fcm = 'Situacao parcialmente regularizada'
-./chamados/services/acoes_disputa.py:147:            corpo_web = 'Supervisao regularizou: %s' % motivos_txt
-./chamados/services/acoes_disputa.py:189:    avisar_regularizacao(ch, d, resultado)
-```
-
-As emissões web e FCM estão concentradas em `app/chamados/services/acoes_disputa.py:150,155`.
-
-## D3 e D4 — REDs deduzidos da BASE
-
-Todos os resultados abaixo são deduções estáticas. A execução e a morte dos mutantes permanecem [nao verificado].
-
-Os caminhos abreviados da tabela referem-se a `app/chamados/tests/`.
-
-| Teste | RED esperado na BASE | Mutante | [nao verificado]
-|---|---|---|
-| test_validacao_implausivel.py:93 `test_implausivel_com_confirmar_valida_e_materializa` | O POST fundamentado recebe aviso, pois a casca descarta o motivo. | M1 |
-| test_implausivel_exige_motivo.py:169 `test_RED_detalhe_recusa_post_legado_e_exige_motivo` | Campo ausente e aceite fundamentado recusado. | M1 |
-| test_implausivel_exige_motivo.py:172 `test_RED_fio_exige_motivo` | Campo ausente e aceite fundamentado recusado. | M1 |
-| test_implausivel_exige_motivo.py:175 `test_RED_modal_fio_exige_motivo` | Campo ausente e aceite fundamentado recusado. | M1 |
-| test_implausivel_exige_motivo.py:320 `test_RED_mistura_inline_B_e_escritor_A` | A tentativa com motivo devolve zero validadas. | M1 |
-| test_implausivel_exige_motivo.py:359 `test_RED_mistura_resolver_B_e_escritor_A` | O Resolver descarta o motivo e devolve erro. | M2 |
-| test_implausivel_exige_motivo.py:419 `test_RED_declaracao_texto_implausivel_fica_respondida_no_cartao` | A declaração solicita confirmação automática e produz o aviso de motivo ausente. A casca também deixa de chamar a ação comum. | M3 |
-| test_implausivel_exige_motivo.py:437 `test_RED_declaracao_texto_implausivel_pelo_modal` | A ação fica fora do despachante do fio. | M3, M5 |
-| test_implausivel_exige_motivo.py:451 `test_RED_declaracao_texto_modal_respeita_permissao_do_chamado` | A ação cai em `Nada a fazer.` em vez da recusa de permissão. | M5 |
-| test_implausivel_exige_motivo.py:553 `test_RED_regularizar_detalhe_avisa_so_quando_grava` | Push indevido sem materialização e helper sem chamada. | M4 | [nao verificado]
-| test_implausivel_exige_motivo.py:557 `test_RED_regularizar_modal_avisa_so_quando_grava` | Push indevido sem materialização e helper sem chamada. | M4 | [nao verificado]
-| test_implausivel_exige_motivo.py:590 `test_RED_regularizar_detalhe_avisa_parcial_e_total` | O aviso parcial recebe texto de conclusão total. | M4 |
-| test_implausivel_exige_motivo.py:593 `test_RED_regularizar_modal_avisa_parcial_e_total` | O aviso parcial recebe texto de conclusão total. | M4 |
-| test_implausivel_exige_motivo.py:596 `test_RED_modal_motivo_irregistravel_desfaz_ato` | O motivo irregistrável é descartado pela casca e produz a mensagem de motivo ausente. | M1 |
-| test_saida_noturna_c45_sem_banco.py:211 `test_RED_irma_pronta_chega_ao_regularizar_apos_colisao_unitaria` | O helper existente recebe zero chamadas. | M4 |
-
-O positivo de D3 foi restaurado, incluindo a recusa sem carimbo antes da tentativa fundamentada. O comentário intermediário da mi7a foi retirado. `app/chamados/tests/test_validacao_implausivel.py:93-112`.
-
-Os testes preservam a verificação de repetição do POST, com contagem da auditoria, comparação da persistência e chamadas únicas dos pushes. `app/chamados/tests/test_implausivel_exige_motivo.py:515-545`.
-
-O teste sem banco executa o helper real da fonte com um `Mock(wraps=...)`, permitindo distinguir a chamada centralizada dos pushes legados. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:254-264`.
-
-## D5 — Mistura B + A
-
-- Inline — GET de conferência seguido dos POSTs reais de validação plausível, implausível sem motivo e implausível com motivo. `app/chamados/tests/test_implausivel_exige_motivo.py:112-117,320-346`.
-- Resolver — mesmo GET, controle plausível e POSTs de recusa e aceite fundamentado. `app/chamados/tests/test_implausivel_exige_motivo.py:119-167,359-373`.
-- Declaração e regularização — os testes carregam previamente `acoes_disputa` e observam as funções fornecidas em A com `wraps`, pela execução das portas reais. `app/chamados/tests/test_implausivel_exige_motivo.py:419-449,485-545`.
-
-A comprovação executada dessas misturas permanece [nao verificado].
-
-## LEI-AKITA
-
-LEI-AKITA: origem=app/chamados/services/validacao.py:705-837, testemunha=validar_pergunta, RED=app/chamados/tests/test_implausivel_exige_motivo.py:169-175,320,359,419,437,451,553,557,590,593,596, quem-mais-le=app/chamados/services/acoes_disputa.py:27-31 app/chamados/services/declaracao_texto.py:747 app/chamados/services/fio.py:819,828,954 app/chamados/views.py:512 app/ponto/services/veredito_celula.py:310-316 e os tres templates do motivo, juizes novos=0, padrao=escritor unico
-
-## Mutantes
-
-Os cinco blocos abaixo passaram individualmente em `git apply --check --recount` sobre a cópia curada. A execução dos testes mutantes cabe ao Code [nao verificado]. [nao verificado]
-
-### M1 — Suprimir o transporte do motivo na casca comum
-
-```diff
-diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
---- a/app/chamados/services/acoes_disputa.py
-+++ b/app/chamados/services/acoes_disputa.py
-@@ -27,7 +27,6 @@
-         r = validar_pergunta(
-             request.POST.get('pergunta_id', ''), request.user,
-             confirmar_implausivel=(request.POST.get('confirmar_implausivel') == '1'),
--            motivo_implausivel=request.POST.get('motivo_implausivel', ''),
-             disputa=d, request=request, sem_reabrir=sem_reabrir, cartao_esperado=cartao_esperado)
-     except AtoDoPlantioMudou as e:
-         # APROVA-INTEGRACAO-F5 (2): traducao na BORDA, nao fallback. A porta recusou sob a trava porque o
-```
-
-### M2 — Suprimir o transporte do motivo no Resolver
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -310,7 +310,6 @@
-             resultado = validar_pergunta(
-                 p.pk, request.user, request=request, disputa=p.disputa, somente_pergunta=True,
-                 confirmar_implausivel=request.POST.get('confirmar_implausivel') == '1',
--                motivo_implausivel=request.POST.get('motivo_implausivel', ''),
-                 sem_reabrir=p.disputa.fechada_em is not None,
-             )
-             return resultado['ok'], ' '.join(resultado['erros']) or resultado['msg']
-```
-
-### M3 — Restaurar a confirmação automática da declaração textual
-
-```diff
-diff --git a/app/chamados/services/declaracao_texto.py b/app/chamados/services/declaracao_texto.py
---- a/app/chamados/services/declaracao_texto.py
-+++ b/app/chamados/services/declaracao_texto.py
-@@ -744,6 +744,6 @@
-             aceita = perg.resposta_colab or ''
-     # F5 v6 item 2 (CONTRATO-V2 (1)): a validacao roda em outro atomic; ela confere, sob a trava dela, que a resposta
-     # vigente e a que este ato gravou/aceitou.
--    r = validar_pergunta(perg.pk, autor, disputa=d, request=request,
-+    r = validar_pergunta(perg.pk, autor, confirmar_implausivel=True, disputa=d, request=request,
-                          resposta_esperada=aceita)
-     return {'ok': bool(r.get('ok')), 'estado': r.get('estado'), 'msg': r.get('msg') or '', 'pergunta_id': perg.pk}
-```
-
-### M4 — Duplicar o aviso de regularização nas duas portas
-
-```diff
-diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
---- a/app/chamados/services/acoes_disputa.py
-+++ b/app/chamados/services/acoes_disputa.py
-@@ -187,6 +187,7 @@
-     registrar_log(request, 'regularizar_disputa_granular', 'DisputaSupervisao', d.pk,
-         'Mat=%s Pend=%s Fechada=%s Erros=%s' % (_n_mat, _pend, _fechada, len(_erros)))
-     avisar_regularizacao(ch, d, resultado)
-+    avisar_regularizacao(ch, d, resultado)
-     if _n_mat == 0 and _pend == 0:
-         return resp('aviso', 'Nenhuma pergunta validada para materializar.')
-     if _fechada:
-diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -952,6 +952,7 @@
-                 f'Mat={_n_mat} Pend={_pend} Fechada={_fechada} Erros={len(_erros)}')
-             from chamados.services.acoes_disputa import avisar_regularizacao
-             avisar_regularizacao(ch, d, resultado)
-+            avisar_regularizacao(ch, d, resultado)
-             if _n_mat == 0 and _pend == 0:
-                 return _resp_parcial('aviso', 'Nenhuma pergunta validada para materializar.')
-             if _fechada:
-```
-
-### M5 — Mutante complementar para o teste de permissão [nao verificado]
-
-Retira a declaração textual do portão do fio, tornando inacessíveis a conferência de permissão e a ação fornecida por A.
-
-```diff
-diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -816,7 +816,7 @@
-     # disputa aberta. Sem estar na lista, a acao caia no "Nada a fazer" do fim,
-     # que e a mesma classe 112/109 (recusa muda) que o UI-4 veio curar.
-     if acao in ('validar_pergunta', 'regularizar_disputa',
--                'reabrir_disputa_admin', 'recusar_pergunta', 'corrigir_resposta', 'aplicar_declaracao_texto'):
-+                'reabrir_disputa_admin', 'recusar_pergunta', 'corrigir_resposta'):
-         from chamados.utils import pode_agir_chamado
-         from core.auditoria import registrar_log
-         try:
-```
-
-## Prova executada
-
-- `python3 -m py_compile` dos nove arquivos Python alterados, rc=0. Cache temporário removido.
-- `git diff --check`, rc=0.
-- `git status --short` registrou exclusivamente os 12 arquivos autorizados.
-
-Construção concluída sobre a BASE indicada. Suite, REDs executados, morte dos mutantes e certificação final [nao verificado]. Commit reservado à sessão. [nao verificado]
-
-_6039 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6040 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
