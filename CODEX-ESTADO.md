@@ -1,7 +1,522 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 08:21** · publicado em **21/12/2026 08:20** (UTC-3)
+> Ultima resposta processada: **21/12/2026 08:22** · publicado em **21/12/2026 08:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 08:22 · sessao 171134f2b893 · NOTURNO-NAO-APURADO · leitura · origem=Code
+
+## BRIEF
+
+**PAPEL:** construir.  
+**OBRA:** NOTURNO-NAO-APURADO.  
+**CONSTRUTOR:** Codex e5.  
+**BASE:** MAIN `81417fa8f6c2d0d13fc89e499046abf32665fdc1`, hash informado no pedido [nao verificado] pelo Git local.  
+**AVAL:** ORDEM-PRODUTO-2112-0815, item (2). **Teto de uma volta**, conforme x_4 e `app/docs/PROMPTS.md:4157`.
+
+Reconstruir a cura pela regra vigente sobre a MAIN. A INTERVALO-PRE-ASSINALADO-CONTRATO encerrou sem pouso em 20/12 às 19:06. Seu código experimental não integra esta base. `app/docs/CORTES.md:386`.
+
+### 1. O que aproveitar da e4
+
+| Cura da e4 | Decisão sobre a MAIN |
+|---|---|
+| Mypy, quatro erros | Descartar o hunk de x_5 que introduz `Sequence`, `_TrechoDaJornada` e anotações para `pares_por_dia`, `trechos_abertos_por_dia` e `_intervalo_preparado`. A MAIN calcula o período diretamente em um único laço. Esses objetos intermediários pertenciam à INTERVALO. `app/ponto/motor_calculo_v2.py:2659`, `:2743`; `app/docs/RELATO.md:12652`. |
+| Censo do juiz de escala | Preservar `TOMADORES = {}`. O tomador em `_cadastro_intervalo_da_jornada` era da INTERVALO. `app/escala/tests/test_contract_juiz_escala.py:70`, `:235`; `app/docs/RELATO.md:158`, `:12652`. |
+| Catraca da composição | Preservar o registro da MAIN. As três funções acrescentadas em x_5 — `_pausas_do_dna`, `_pausas_nominais`, `cadastro_intervalo_do_dia` — pertenciam à composição experimental da INTERVALO. A MAIN usa `_time`, `intervalo_cadastrado` e `periodos_do_dia`. `app/core/tests/test_medida_turno_do_par.py:133`; `app/ponto/juiz_batida.py:136`, `:225`, `:267`. |
+| Anti-vacuidade da API | Preservar inicialmente a fixture 19:00–07:01. A entrada já está no marco. A igualdade 11,0 = 11,0 também ocorreu na volta_c56 da INTERVALO. A MAIN documenta autoridade 12,02 e leitor 12,0 contra foto 11,0. Executar o selo. `app/api/tests/test_espelho_app_fonte_e_geometria.py:96`, `:115`, `:120`; `app/docs/RELATO.md:12672`. |
+| Relógio riscado | Aproveitar a correção de x_5, com gabarito 735/366/0/0 e as duas pontas presentes, sem relógios riscados no turno que cruza. Esta é a correção da e4 atribuída à NOTURNO. `app/colaboradores/tests/test_relogio_riscado_calendario.py:141`, `:155`; `app/docs/RELATO.md:12652`, `:12673`. |
+
+### 2. Alcance da construção e arquivos
+
+**Regra autorizada**
+
+- Folga trabalhada paga o adicional noturno das horas efetivamente trabalhadas, inclusive com HE recusada ou pendente. A decisão de HE conserva seu efeito sobre a HE. `app/docs/CORTES.md:755`; `app/docs/PROMPTS.md:299`.
+- A entrada anterior ao marco tem o mesmo alcance da saída, exclusivamente no 12x36 e Comercial cujo turno previsto cruza a meia-noite. Vale para trabalhado e noturno. Partido permanece fora. Pontualidade pela lei de 01/10. `app/docs/CORTES.md:766`; `app/docs/PROMPTS.md:14`.
+- O `!` do motor é exclusivamente NOTURNO-NAO-APURADO-V2-2311-1700, aplicado ao efeito dos dois cortes posteriores acima e à proteção do pagamento duplicado expressamente determinada para esta obra. `app/docs/PROMPTS.md:2838`, `:3969`, `:3980`; `app/docs/RELATO.md:13125`.
+
+**ARQUIVOS: produção autorizada**
+
+- `app/ponto/motor_calculo_v2.py`
+- `app/ponto/calculador/alimentacao.py`
+- `app/ponto/calculador/periodo.py`
+- `app/ponto/janela_he.py`, somente se necessário no recorte da entrada já autorizado. `app/docs/CORTES.md:755`.
+
+**Sítios da MAIN para a cura**
+
+1. **Folga bloqueada.** `_dia_sem_previsto_fora_da_janela` recebe o período já calculado, zera suas rubricas e colapsa o carimbo para impedir que o oráculo libere HE indevida. Preservar exclusivamente o noturno devido da folga, empregando `_por_folga` e a medida noturna existente. Manter bloqueio da HE, pendência e demais rubricas conforme o cadastro e a decisão vigente. `app/ponto/motor_calculo_v2.py:1594`, `:1622`, `:1656`, `:1670`.
+
+2. **Entrada.** Reutilizar o predicado da saída em `_saida_efetiva`, que já consulta `turno_cruza_meia_noite` e a habilitação do regime. Aplicar a recuperação da entrada em `_janela_do_par` com a mesma resposta da autoridade. Preservar piso, teto, vigência, extra fixa e classificação da HE. `app/ponto/motor_calculo_v2.py:1860`, `:1900`, `:1944`, `:1950`; `app/ponto/janela_he.py:107`.
+
+3. **Base da HE.** Preservar a geometria recortada das duas pontas para medir a HE, inclusive quando somente a entrada é recuperada. O trabalhado e o noturno recebem o trecho autorizado pelo V2. Conferir os cálculos do 12x36, Comercial e o juiz de pontualidade, que ainda usa a entrada recortada. `app/ponto/motor_calculo_v2.py:1976`, `:1987`, `:3054`, `:3146`, `:3510`, `:3578`, `:3600`, `:3845`.
+
+4. **Leitores.** A alimentação segmenta pelas pontas efetivas e pela base da HE. A releitura recalcula trabalho, intervalo e noturno. Ambos precisam conservar o significado das duas geometrias. Para a FT bloqueada, a alimentação deve transportar o noturno devido mesmo com o par colapsado, preservando outras parcelas do mesmo dia. `app/ponto/calculador/alimentacao.py:133`, `:157`, `:169`, `:370`, `:537`; `app/ponto/calculador/periodo.py:755`.
+
+5. **Duplicação.** A soma do motor inclui todos os objetos de `periodos_ft`. A releitura já possui a identidade do par cru por jornada e o portão B-P4b. Impedir que a recuperação do noturno da folga produza duas parcelas pagáveis desde o motor, e conservar a deduplicação na releitura. `app/ponto/motor_calculo_v2.py:324`, `:342`, `:2776`; `app/ponto/calculador/periodo.py:707`, `:737`.
+
+A projeção existente de `rubricas_ft` e a lavratura do adicional da folga já oferecem os caminhos de consumo. `app/ponto/calculador/regras.py:803`, `:977`; `app/ponto/services/dia_pago.py:238`, `:255`, `:281`.
+
+**ARQUIVOS: testes autorizados** [nao verificado]
+
+- `app/ponto/tests/test_he100_dia_sem_previsto.py` — folga bloqueada, autorizada e lavraturas motor/oráculo. `:69`, `:203`, `:214`.
+- `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py` — entrada e jornada noturna. `:185`, `:191`.
+- `app/ponto/tests/test_ramo2b_turno_que_cruza.py` — alcance, Comercial, Partido e DiaPago. `:243`, `:261`, `:279`, `:285`, `:291`.
+- `app/ponto/tests/test_o280_bateria_da_lei.py` — I28, P4c e RED do par repetido em FT. `:5042`, `:5133`, `:5383`.
+- `app/colaboradores/tests/test_relogio_riscado_calendario.py` — gabarito e apresentação das pontas. `:127`.
+
+**ARQUIVOS: proibidos**
+
+- `app/ponto/juiz_batida.py`, `app/ponto/turnos.py`, `app/core/juizes.py`, `app/escala/`, `app/chamados/` e demais caminhos de julgamento, escala e vínculo. `app/docs/CORTES.md:755`, `:766`; `app/docs/PROMPTS.md:4157`.
+- `app/core/tests/test_medida_turno_do_par.py`, `app/escala/tests/test_contract_juiz_escala.py`, `app/core/tests/test_contract_mypy.py`, `app/mypy.ini` e `app/api/tests/test_espelho_app_fonte_e_geometria.py`. São controles a executar sobre a MAIN. `app/docs/RELATO.md:12652`, `:12672-12673`.
+- `app/ponto/services/fechamento.py`, `app/ponto/services/dia_pago.py`, `app/ponto/calculador/regras.py` e escritores de folha. Os leitores existentes oferecem a passagem necessária à rubrica. `app/ponto/calculador/regras.py:977`; `app/ponto/services/dia_pago.py:238`.
+- Qualquer outro arquivo de produção, instrumento, configuração ou dial, assim como competência exportada. Proibidos juiz novo, reforma de intervalo, mudança da decisão de HE e cura da atribuição D+1. `app/docs/CORTES.md:755`, `:766`; `app/docs/LEIS.md:140`; `app/docs/PROMPTS.md:4157`.
+
+A emenda do item (1) da L-097 está autorizada para o pouso. `app/docs/CORTES.md:330`, `:755`. Nenhuma lei nova, conforme L-117. `app/docs/LEIS.md:140`.
+
+### 3. REDs pela REGRA, antes do código
+
+Escrever cadastro, batidas e resposta esperada antes da implementação, nos termos da L-110. `app/docs/LEIS.md:138`.
+
+**Entrada, alcance e pontualidade**
+
+| Caso | Resposta esperada pela regra |
+|---|---|
+| 12x36 previsto 23:00–05:00, batidas 22:30–04:30, sem pausa | 360 min trabalhados, 360 min noturnos de relógio, desconto de pontualidade zero. `app/docs/CORTES.md:766`; `app/docs/PROMPTS.md:14`. |
+| Previsto 23:00–05:00, batidas 22:30–05:00, sem pausa, HE pendente ou recusada | 390 min trabalhados e noturnos de relógio, HE paga zero. Repetir em 12x36 e Comercial. `app/docs/CORTES.md:755`, `:766`. |
+| Controle diurno 12x36, previsto 07:00–19:00, batidas 06:51–19:06, piso zero, HE pendente | 720 trabalhados, 15 fora da janela, dois relógios riscados. `app/colaboradores/tests/test_relogio_riscado_calendario.py:127`; `app/docs/CORTES.md:766`. |
+| Partido previsto atravessando meia-noite | Entrada antecipada continua submetida ao recorte vigente. Preservar também o controle da saída. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:146`, `:279`; `app/docs/CORTES.md:766`. |
+| 12x36 previsto 16:00–04:00, batidas 15:51–04:06 | 735 trabalhados, 366 noturnos de relógio, zero minutos fora do trabalhado, HE paga zero. As pendências das pontas são 9 e 6 min. Nenhum relógio riscado nas três telas. `app/colaboradores/tests/test_relogio_riscado_calendario.py:141`, `:155`; `app/docs/CORTES.md:766`. |
+
+A conversão da hora noturna segue a régua aplicável ao cadastro, inclusive CLT art. 73, art. 59-A, CCT e L-035/L-036. Preservar adicional, redução e prorrogação próprios de cada instrumento. `app/docs/LEIS.md:85-86`, `:667`, `:687`; `app/core/regua_cct.py:185`, `:470`.
+
+**Folga trabalhada**
+
+Caso sintético, folga com escala certa, janela vigente, par 22:00–02:00 e nenhuma pausa descontada. Com HE recusada e, separadamente, pendente, o adicional incide sobre 240 minutos noturnos de relógio. Em cadastro com fator 8/7, são `240 × 8/7` minutos legais. Em cadastro que afasta a redução, são 240 minutos legais. HE paga zero; previsto zero; bloqueio da FT e pendência conforme a decisão existente. `app/docs/CORTES.md:755`; `app/docs/LEIS.md:85-86`; `app/ponto/tests/test_he100_dia_sem_previsto.py:69`.
+
+Cobrir também autorizado, folga diurna e feriado isolado sem folga como controles. Conferir a rubrica efetivamente lavrada no motor e no oráculo. `app/ponto/tests/test_he100_dia_sem_previsto.py:214`, `:220`; `app/ponto/services/dia_pago.py:238`, `:261`.
+
+**RED obrigatório — col200, 30/10**
+
+O registro da cópia descreve o mesmo par **02:00–06:00 devolvido duas vezes em FT**, sem batida repetida, faltando a entrada do turno. Os dois somavam zero. A recuperação da folga faria pagar 205 minutos duplicados. `app/docs/RELATO.md:13125`, `:14701`.
+
+- Pela CLT art. 4, L-099 e L-110, a parcela física deve ser computada uma única vez. Para o valor registrado, **205 minutos uma vez, jamais 410**. `app/ponto/tests/test_o280_bateria_da_lei.py:5383`; `app/docs/RELATO.md:13125`; `app/docs/LEIS.md:124`, `:138`.
+- Cadastro individual, pausa, unidade exata dos 205 minutos e decisão de HE desse dia [nao verificado]. Reproduzir a forma medida com fixture sintética declarada e gabarito calculado pela regra, usando dois objetos do mesmo par cru e da mesma jornada. `app/ponto/tests/test_o280_bateria_da_lei.py:5446`, `:5450`.
+- Exigir o adicional uma única vez na soma do motor, na releitura e na lavratura. HE recusada ou pendente continua zero. A duplicação é ESTRUTURA, conforme o registro da obra. `app/ponto/motor_calculo_v2.py:342`; `app/ponto/calculador/periodo.py:737`; `app/ponto/services/dia_pago.py:238`; `app/docs/RELATO.md:13125`.
+- Controle com dois pares físicos distintos, para que o portão não descarte trabalho legítimo. A identidade é o par cru no dia da jornada. `app/ponto/calculador/periodo.py:628`, `:713`, `:737`.
+
+### 4. Os sete vizinhos da e3
+
+Rejulgar pelo V2 os gabaritos que registravam a entrada recortada, conforme x_1.
+
+| Teste na MAIN | Resposta pela regra | [nao verificado]
+|---|---|
+| `test_noturno_v4_janela_dia_do_turno.py:185`, `:191` | NOITE_COMUM 18:55–07:00, 725 min, fora 0; par 17:58–06:26, 748 min, fora 0; conservar o outro par de 295 min. `:82`, `:98`. |
+| `test_ramo2b_turno_que_cruza.py:262` | RED6: 17:50–05:50, 720 trabalhados, 420 noturnos de relógio, fora 0, HE 0. `:109`. |
+| `test_ramo2b_turno_que_cruza.py:265`, `:301` | RED7: 17:58–06:26, 748 trabalhados, 420 noturnos de relógio, fora 0, HE 0. DiaPago recebe `(748 + 295)/60` horas trabalhadas. `:113`, `:291`. |
+| `test_o280_bateria_da_lei.py:5207` | I28: primeiro par 18:51–07:04 = 733 min; segundo 11 min; total 744. Conservar gêmeo HE11 e pino v2 HE0, dia, CxR e intra. `:5133`, `:5254`. |
+| `test_o280_bateria_da_lei.py:5076` | P4c: no turno noturno 19:00–07:00, par 17:30–18:30 passa a ter 60 min trabalhados. Conservar o selo do portão de inversão usando caso diurno fora do alcance V2, com premissa que efetivamente inverta. `:5042`, `:5082`. |
+
+Todos os novos gabaritos decorrem de `app/docs/CORTES.md:766`. Execução sobre a candidata e5 [nao verificado].
+
+### 5. Mutantes da regra
+
+Registrar os mutantes na abertura da construção.
+
+| Mutante | RED que deve matar |
+|---|---|
+| Restaurar `e = e_anterior`, a entrada recortada | Entrada noturna recuperada; relógio voltaria a 726. `app/colaboradores/tests/test_relogio_riscado_calendario.py:155`. |
+| Recuperar entrada também em turno que não cruza | Controle diurno perde os 15 min fora da janela. `app/colaboradores/tests/test_relogio_riscado_calendario.py:134`. |
+| Recuperar entrada do Partido | Controle de alcance do Partido. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:279`. |
+| Usar a ponta recuperada na base da HE sem autorização | RED de HE pendente/recusada e controles de base. `app/ponto/motor_calculo_v2.py:1976`, `:3054`, `:3510`; `app/docs/CORTES.md:766`. |
+| Usar trabalhado recortado no teto de pontualidade | 23:00–05:00 com 22:30–04:30, desconto devido zero. `app/docs/PROMPTS.md:14`; `app/docs/CORTES.md:766`. |
+| Voltar a zerar o noturno na FT bloqueada | REDs de folga pendente e recusada. `app/ponto/motor_calculo_v2.py:1656`. |
+| Liberar as demais rubricas junto com o noturno | RED de HE bloqueada. `app/ponto/tests/test_he100_dia_sem_previsto.py:69`. |
+| Eliminar a passagem do adicional da FT bloqueada ao oráculo | Divergência entre as duas lavraduras. `app/ponto/calculador/alimentacao.py:370`, `:537`. |
+| Retirar a proteção contra a cópia do par cru | RED nominal da FT paga duas vezes. `app/docs/RELATO.md:13125`; `app/ponto/calculador/periodo.py:737`. |
+
+Aplicar RED-CERTO e testes de fatia. Executar os mutantes uma vez na cadeia que abre o opus final, pelo MUTANTE-SO-NO-FIM-1712-1745. `app/docs/CORTES.md:760`.
+
+### 6. Rescaldo de x_3
+
+Os quatro FAIL herdados da INTERVALO reapareceram juntos na volta_c56: mypy, tomador da geradora, composição congelada e anti-vacuidade 11,0 = 11,0. O registro posterior destinou essas quatro curas à INTERVALO c57 e somente o relógio à NOTURNO. `app/docs/RELATO.md:12652`, `:12672`, `:12673`, `:12678`.
+
+Executar os quatro selos na e5 e exigir ausência desses FAIL. Se houver erro novo de mypy causado pela implementação autorizada, curá-lo na origem. Preservar os gabaritos e contratos existentes. `app/core/tests/test_contract_mypy.py:19`, `:25`; `app/escala/tests/test_contract_juiz_escala.py:235`; `app/core/tests/test_medida_turno_do_par.py:488`; `app/api/tests/test_espelho_app_fonte_e_geometria.py:120`.
+
+### 7. Arquivos em comum e espera
+
+| Obra em voo | Arquivos em comum com a e5 |
+|---|---|
+| DIA grupo (a) — `disputa_emissao.py`, `escala/utils.py`, `vigia_pareador_celula.py`, `turnos.py` | Nenhum no escopo declarado da e5. Sítios da MAIN em `app/ponto/tests/test_contract_no_batida_date.py:172`, `:232`; `app/ponto/services/vigia_pareador_celula.py:111`; `app/ponto/turnos.py:1864`. |
+| O50 | Nenhum entre os arquivos identificados da c21: `leitor_celula.py`, `supra_juiz.py`, `previsto_cego.py`. `app/docs/RELATO.md:1123`, `:1125`. |
+| ESMERIL c420 | Nenhum. A fatia trata do selo `test_censo_antes_da_vaga.sh`. `app/docs/CORTES.md:932`. |
+| RF2b | Nenhum comprovado pelos sítios registrados de fio e testes. Relação integral dos arquivos do diff RF2b [nao verificado]. `app/docs/RELATO.md:3`, `:1247`. |
+
+**Espera da e5:** nenhuma dependência de pouso por arquivo comum comprovada entre essas quatro frentes. Respeitar a fila de vagas já despachadas, c420, ga, gb, gd e rf2b, e a precedência vigente. `app/docs/RELATO.md:1247`; `app/docs/CORTES.md:843`; x_4.
+
+A futura fatia da DIA que toca o motor exige coordenação de junção pelo arquivo comum `motor_calculo_v2.py`. Seu `!` dos 14 sítios pertence à DIA. `app/docs/CORTES.md:928`.
+
+### 8. Entrega e teto
+
+Uma volta de construção e verificação sobre a MAIN. Entregar diff restrito, RED pela regra, recorte verde, mutantes mortos, inteira e evidências para opus final. O DIFF das competências 11 e 12 deve ser por colaborador e rubrica, exclusivamente em sombra, preservando a competência exportada. `app/docs/CORTES.md:755`, `:760`; `CLAUDE.md:307`. Medida de produção atual [nao verificado].
+
+Se o teto terminar com vermelho ou achado, declarar o resultado e o sítio exato, conforme ORDEM-PRODUTO-2112-0815 (x_4; `app/docs/PROMPTS.md:4157`). Nenhuma ampliação de escopo ou lei nova. `app/docs/LEIS.md:140`.
+
+**A PRIMEIRA linha do `r.md` é obrigatoriamente:**
+
+`RESUMO: verde|vermelho|achado | proximo: <passo> | onde: arquivo:linha` [nao verificado]
+
+## 21/12 08:22 · sessao 1d8e4eb14a9b · ORDEM-CADASTRO-CELULA · leitura · origem=Code
+
+RESUMO: achado | proximo: construtor oc1, pela origem dos escritores, com reserva dos arquivos em comum | onde: app/ponto/portas/celula.py:267-357
+
+## 1. Estado vivo
+
+**A obra está solta e continua necessária.** A COMPETENCIA-PAGA-UM-JUIZ encerrou sem pouso. A ORDEM-CADASTRO-CELULA recebe suas travas e o K1, incluindo as três pendências do verificador m11. `app/docs/RELATO.md:1203`, `app/docs/BACKLOG.md:2217,2552`.
+
+A cópia examinada está no diretório do hash informado. A identidade Git está [nao verificado], pois a cópia não contém `.git`.
+
+### Escritores com a ordem já implantada
+
+| Entrada | Ordem encontrada |
+|---|---|
+| Plano de folgas, individual e lote | Empresas por PK → Colaboradores por PK → vínculos. É o exemplo mais próximo do contrato da obra. `app/escala/views_plano_folgas.py:115-124,135-244`. |
+| PAR relâmpago | Empresas por PK → Colaborador → Batidas por PK. `app/ponto/services/par_relampago_na_lista.py:172-188`. |
+| Regeneração autorizada de exportada | Empresa → Colaborador → conferência da empresa → fechamento mensal. `app/ponto/portas/regen_exportada.py:146-159`. |
+| Recálculo por evento | Empresa → Colaborador → releitura da empresa. `app/ponto/services/fechamento.py:2310-2331`. |
+| Ausência | Empresa → Colaborador → ausência, quando entra sem a trava do colaborador. Há adiamento da lavra na entrada que já possui essa trava. `app/ponto/services/ausencia.py:115-140`. |
+| TXT | Empresa antes da montagem e gravação da entrega, dentro do atomic. `app/folha/views.py:126-157,173-221`. |
+
+As autoridades reutilizáveis já existem. `travar_entrega` adquire e registra a trava da Empresa, `exigir_entrega_travada` confere inclusive a ordem, e `PerguntaDisputa.trava_na_ordem` adquire a coleção de Colaboradores por PK antes das demais entidades do fio. `app/folha/export.py:599-665`, `app/chamados/models.py:3230-3309`.
+
+### Escritores com ordem incompleta ou invertida
+
+| Origem | Situação viva |
+|---|---|
+| `regenerar_celulas_vinculo` | Empresa → Colaborador somente quando há cobrança viva. A entrada pode chegar com vínculo ou célula já escritos ou travados. `app/ponto/portas/celula.py:267-284`. |
+| `editar_dia` | Colaborador antes da célula, com consulta de competência anterior à aquisição. `app/ponto/portas/celula.py:707-737`. |
+| Troca e permuta de plantão | Colaboradores antes das células e cartas, sem aquisição prévia de Empresa. `app/ponto/portas/celula.py:868-889,1159-1181`. |
+| Cadastro futuro | Trava CelulaDia antes de regenerar. `app/ponto/services/cadastro_futuro.py:8-34,52-67`. |
+| Folga manual, alteração e lote | Grava FolgaDia antes da regeneração, sem a ordem integral. `app/escala/folgas.py:348-361,425-470`. |
+| Fotografia mensal de folgas | Trava vínculo antes de escrever fotografia e regenerar. `app/escala/folgas.py:171-177,209-234`. |
+| Sincronização futura de calendário | Vínculo → célula → regeneração. `app/escala/folgas.py:667-689`. |
+| Calendário em lote | Vínculos previamente carregados, gravados e regenerados sucessivamente no atomic. `app/escala/views.py:625-655`. |
+| Reparentar folgas | Seleciona o destino antes da unidade atômica e escreve a folga antes de regenerar. `app/escala/folgas.py:520-592`. |
+| Executor de vínculo | Atomic externo, com escritas anteriores à aquisição integral das travas. `app/colaboradores/services/vinculo.py:198-367`. |
+| Trocar calendário do vínculo | Grava vínculo antes da fotografia. `app/colaboradores/services/vinculo.py:478-495`. |
+| Fechar e reabrir vigência | Atualiza vigência antes da regeneração. `app/colaboradores/services/vinculo.py:660-692,757-780`. |
+| Snapshot do vínculo | Vínculo → célula → regeneração. `app/colaboradores/services/vinculo.py:1053-1074`. |
+| ESCALA-AUTO e desfazimento | Altera cadastro antes da ordem integral. `app/escala/services/escala_auto_executor.py:101-107,144-148`, `app/colaboradores/services/vinculo.py:1168-1177`. |
+| Corrigir escala retroativa | Cria ou corrige vínculo antes da lavra. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:197-245`. |
+| Propagação de template | Grava template antes de percorrer os colaboradores e regenerar suas células. `app/escala/services/cadastro_tipo.py:309-384`. |
+| Declaração de folga | Adquire Colaborador e prossegue para a escrita da folga. A regeneração pode pedir Empresa posteriormente. `app/chamados/services/validacao.py:589-597`, `app/ponto/services/declarar_dia.py:188-193`. |
+| Desligamento | Adquire Colaboradores por PK e entidades do fio antes de fechar vínculos, sem Empresa. `app/colaboradores/services/desligamento.py:156-181,232`. |
+| Transferência de empresa | Trava Colaborador, faltando a aquisição ordenada das empresas de origem e destino. `app/colaboradores/services/colaborador.py:70-91,152-161`. |
+
+### Saldo recebido da COMPETENCIA
+
+| Família herdada | Cura requerida |
+|---|---|
+| **B1 — origens** | Completar as entradas acima, incluindo os signals de vigência e âncora. A trava precisa anteceder o `save` que dispara o signal. `app/docs/RELATO.md:13-14,25`, `app/escala/signals.py:34-134`. |
+| **B2 — transferência** | Adquirir origem e destino por PK antes do Colaborador, reler e conferir o universo. `app/docs/RELATO.md:21`, `app/colaboradores/services/colaborador.py:72-91,152-161`. |
+| **B3 — publicador** | Coordenar a publicação do holerite pela Empresa, incluindo a releitura da titularidade. Hoje a trava demonstrada é do lote. `app/holerite/management/commands/processar_lote_holerite.py:124-147`. |
+| **B5 — abandono** | Já adquire Empresas por PK. Falta garantir o universo ordenado dos Colaboradores e a releitura dos candidatos. `app/ponto/management/commands/marcar_abandono_provisorio.py:71-105`. |
+| Cron `gerar_celulas` | Atomic abrangendo a frota, com regenerações sucessivas por colaborador. Existe o contraexemplo de Empresas adquiridas em ordem inversa. `app/ponto/management/commands/gerar_celulas.py:316-325,345-352`, `app/docs/RELATO.md:13`. |
+| Cron `lavrar_foto_folgas` | Reproduz a aquisição vínculo → regeneração. `app/escala/management/commands/lavrar_foto_folgas.py:161-170`, `app/escala/folgas.py:171-177,231-234`. |
+| Três caminhos | Feriado do posto, município do posto e signal de alteração/exclusão de feriado. `app/colaboradores/services/feriado_do_posto.py:364-372`, `app/colaboradores/services/estrutura.py:66-79`, `app/core/signals.py:28-43`. |
+
+O ciclo estrutural já pode ser demonstrado pelas aquisições explícitas.
+
+- Cadastro segura CelulaDia ou vínculo e pede Colaborador durante a regeneração. `app/ponto/services/cadastro_futuro.py:52-67`, `app/ponto/portas/celula.py:267-284`.
+- Edição segura Colaborador e pede CelulaDia. `app/ponto/portas/celula.py:707-737`.
+
+Ocorrência efetiva de deadlock em produção e censo universal das travas implícitas [nao verificado].
+
+## 2. ENTRADA-DE-OBRA
+
+| Pergunta | Resposta |
+|---|---|
+| **Já faz?** | Parcialmente. As autoridades de trava existem, mas a origem dos atos de cadastro ainda admite inversão de ordem. `app/folha/export.py:599-665`, `app/ponto/services/cadastro_futuro.py:52-67`. |
+| **Quanto afeta?** | 15 colaboradores e 106 dia-colab contrafactuais na fatia f1. `app/docs/BACKLOG.md:2217`, `app/docs/RELATO.md:761,773`. |
+| **Cabe na origem?** | Sim. Antecipar a aquisição das travas nas portas de escrita e regenerar com cadastro relido resolve a classe. `app/docs/BACKLOG.md:2217`, `CLAUDE.md:175-180`. |
+
+A medida apresentada supera o limite de dez colaboradores da entrada. Dinheiro efetivamente alterado, incidência real das corridas e distribuição por competência [nao verificado]. `CLAUDE.md:233-238`.
+
+A decisão original de entrada permanece válida. A dependência da COMPETENCIA morreu pelo encerramento, e os conflitos com a DIA são julgados pelos arquivos compartilhados. `app/docs/RELATO.md:1203`, `app/docs/CORTES.md:931`, `.claude/skills/raias-e-pouso/SKILL.md:36-39`.
+
+**DECIDIDO PELA LEI L-001/L-007 e pelo contrato BACKLOG:2217: curar a classe na origem, reutilizando as autoridades de trava existentes | contestavel.** `app/docs/LEIS.md:59,65`.
+
+## 3. Mínimo para soltar a FOLGA
+
+A FOLGA precisa de duas garantias desta dona.
+
+1. **B1 do ft6:** declaração de folga e Resolver compartilham a ordem Empresa → Colaborador → entidades do ato, com releitura de empresa, vínculo e jurisdição sob a trava. Hoje o Resolver começa pelo Colaborador, assim como a declaração. `app/ponto/services/veredito_celula.py:368-380`, `app/chamados/services/validacao.py:589-597`.
+
+2. **B2 do ft6:** aprovação individual, aprovação em lote, tranca, TXT, publicação e marca de pagamento externo compartilham a serialização exigida pelo ato até o commit. Aprovação e tranca ainda apresentam escritas sem essa coordenação. `app/ponto/services/fechamento.py:1621-1661,1759-1811`, `app/folha/views.py:126-157`.
+
+### K1 indispensável
+
+O K6 vivo responde pela existência de exportação vigente. O K9 acrescenta a proteção por holerite publicado. A marca externa contratada ainda está pendente. `app/folha/export.py:668-741`, `app/docs/BACKLOG.md:2217,2552`.
+
+A entrega do K1 deve cumprir:
+
+- Cadastro pela tela, com trilha e desfazimento, para a competência 10 das empresas 2, 3 e 4. `app/docs/CORTES.md:657`.
+- Cobertura histórica anterior a setembro de 2026 conforme o complemento registrado. `app/docs/BACKLOG.md:2552`.
+- Carga e reversão com uma Empresa por transação, releitura sob trava e repetição segura. `app/docs/RELATO.md:9,1181`.
+- Preservação das jurisdições do K6, F6, C20 e K9, consumindo a autoridade contratada para pagamento externo. `app/folha/export.py:668-741`, `app/ponto/janelas.py:87-104`, `app/chamados/juizes.py:1092-1106`.
+
+O portão da LU2-06 também é saldo recebido. Os consumidores da espinha examinados ainda consultam a entrega por K6, e a prévia de cobrança apresenta somente exportada e sem data. `app/chamados/models.py:405-416`, `app/chamados/services/fio.py:1044-1058,1634-1645`, `app/chamados/views_cobrar.py:78-115`.
+
+A FOLGA conserva suas próprias responsabilidades sobre natureza efetiva da folga, paridade, inversão das marcas, lavratura e exclusividade do POST avulso. A atribuição do dia e o universo apurável dependem da DIA. `app/escala/utils.py:1228-1253`, `app/ponto/turnos.py:2992-3054`, `app/ponto/services/veredito_celula.py:349-542`, `app/ponto/views.py:3564-3573`.
+
+**Liberação mínima:** B1/B2 do ft6 certificados nas entradas compartilhadas, incluindo a proteção por pagamento externo. A homologação das entradas da DIA permanece condição própria da FOLGA. `app/docs/BACKLOG.md:1160,2217`, anexo `x_4_contrato_ft6_folga.md`, seção 2.
+
+Os cinco dias de cinco colaboradores da competência 12 seguem imediatamente para a lista do DP, conforme o corte recebido. `x_2_aval_0815.txt:7`. Identificação individual desses dias [nao verificado].
+
+## 4. Arquivos em comum com obras em voo
+
+| Obra | Interseção e consequência |
+|---|---|
+| DIA (a) | `app/chamados/services/disputa_emissao.py:786-811`. Conferir interseção caso a adoção do K1 alcance esse consumidor. Outros arquivos exatos do grupo [nao verificado]. |
+| DIA (b) | Possível interseção em `app/ponto/services/cartorio.py`. A lista integral do grupo está [nao verificado]. `app/docs/RELATO.md:1198`, `app/docs/CORTES.md:931`. |
+| DIA (d) | **Conflito em `app/folha/export.py`**, sítio da DIA em `:478` e autoridade de travas em `:599-665`. `app/docs/RELATO.md:1203`. |
+| DIA cl1 | **Conflito em `app/ponto/services/fechamento.py`**, apuração em `:167` e coordenação da aprovação/tranca em `:1621-1661,1759-1811`. `app/docs/CORTES.md:931`. |
+| O50 c21 | Escopo registrado em `app/escala/services/leitor_celula.py`, `app/ponto/supra_juiz.py` e `app/escala/services/previsto_cego.py`. Interseção com o núcleo da oc1 [nao verificado]. `app/docs/RELATO.md:1123-1125,1258`. |
+| ESMERIL c420 | Instrumento `bin/tests/test_censo_antes_da_vaga.sh:810`. Interseção com arquivos de produto da oc1 [nao verificado]. `app/docs/CORTES.md:932`. |
+| RF2b | **Interseção em `app/chamados/services/fio.py`** quando a oc1 adaptar a espinha ao K1. `app/docs/RELATO.md:3,1203`. |
+| NOTURNO | Escopo do motor em `app/ponto/motor_calculo_v2.py:1950`. Interseção com as origens de cadastro [nao verificado]. `app/docs/RELATO.md:12554,12652`. |
+
+Os diffs integrais das cópias em voo estão [nao verificado]. A reserva deve ser feita por arquivo, incluindo testes, conforme `.claude/skills/raias-e-pouso/SKILL.md:36-39`.
+
+## 5. Linha proposta do PROXIMO.md
+
+> PROXIMO: construtor_oc1 → RED-CERTO + mutantes → verificador → junção + inteira + opus final | SOLTA pela ORDEM-PRODUTO-2112-0815 item (5) | TRAVA VIVA: fila de vaga c420/ga/gb/gd/rf2b, reserva de fechamento.py cl1, export.py gd e fio.py rf2b; conferir demais arquivos comuns antes da escrita | DONA DA DEPENDÊNCIA: FOLGA-TRABALHADA-RESOLVE.
+
+Fundamento: `x_2_aval_0815.txt:7,9`, `app/docs/RELATO.md:1247`, `app/docs/CORTES.md:931`. A existência do novo PROXIMO.md está [nao verificado].
+
+## BRIEF
+
+**OBRA:** ORDEM-CADASTRO-CELULA  
+**PAPEL:** construir  
+**FATIA:** oc1  
+**BASE:** main vigente na abertura, em cópia própria. `CLAUDE.md:31-32`.  
+**RITO:** mão única, por concorrência e pelos caminhos tocados. `CLAUDE.md:159-174`.
+
+### Escopo
+
+Adquirir todas as Empresas necessárias, por PK crescente, depois todos os Colaboradores envolvidos, por PK crescente, antes da primeira escrita ou trava de vínculo, folga ou célula. Reler o universo sob as travas e regenerar com os objetos relidos. Reutilizar a autoridade de aquisição e conferência já existente. `app/docs/BACKLOG.md:2217`, `app/folha/export.py:599-665`, `app/chamados/models.py:3230-3309`.
+
+Cobrir as origens enumeradas na seção 1, transferência, publicador, abandono, crons e três caminhos. Se a releitura revelar Empresa ou Colaborador novo, reiniciar a unidade transacional com o universo completo. Evitar aquisição tardia que reproduza o ciclo registrado. `app/docs/RELATO.md:13-14,21,25`.
+
+**Preservar o comportamento do c30.** A trava necessária deve ser adquirida na origem. O ramo de regeneração sem cobrança viva conserva a ausência de despacho e de aquisição adicional própria da lavra. Adaptar o selo para distinguir essas duas responsabilidades. `app/ponto/tests/test_e4b_c5_sem_banco.py:1490-1512`, `app/chamados/tests/e4b_c7_mutantes.py:151-154`.
+
+Incluir K1, a ordem da carga e reversão por Empresa e a fila recebida de C11/F1 e do portão LU2-06. A m11 guardada serve de referência histórica, com certificação refeita sobre a main. `app/docs/RELATO.md:9,1181,1203`.
+
+### Arquivos de partida
+
+Comece pelos recortes abaixo. Explore somente o que faltar, conforme `app/docs/CORTES.md:873`.
+
+| Arquivos | Recorte |
+|---|---|
+| `app/ponto/portas/celula.py` | 267-357, 707-737, 868-889, 1159-1181 |
+| `app/ponto/services/cadastro_futuro.py` | 8-67 |
+| `app/escala/folgas.py` | 171-234, 348-361, 425-470, 520-689 |
+| `app/colaboradores/services/vinculo.py` | 198-367, 478-495, 660-692, 757-780, 928-998, 1053-1074, 1168-1177 |
+| `app/escala/services/cadastro_tipo.py` | 309-384 |
+| `app/colaboradores/services/colaborador.py` | 70-91, 152-161 |
+| `app/folha/export.py` | 599-741 |
+| `app/ponto/services/fechamento.py` | 1621-1661, 1759-1811, 2310-2331 |
+| `app/holerite/management/commands/processar_lote_holerite.py` | 124-147 |
+| `app/ponto/management/commands/gerar_celulas.py` | 316-325, 345-352 |
+| `app/ponto/management/commands/marcar_abandono_provisorio.py` | 71-105 |
+
+Completar e reservar os caminhos residuais da seção 1. Conferir os arquivos comuns da seção 4 antes da escrita. `.claude/skills/raias-e-pouso/SKILL.md:36-39`.
+
+### RED pela regra e mutantes
+
+Casos propostos para escrever antes da cura, com execução pela porta real. `CLAUDE.md:22-29,159-174`.
+
+| RED | Resposta exigida | Mutante que deve morrer |
+|---|---|---|
+| Cadastro futuro concorrente com edição da célula | Ambos progridem com ordem compatível e estado final serializável. `app/ponto/services/cadastro_futuro.py:52-67`, `app/ponto/portas/celula.py:707-737`. | Adquirir Colaborador depois de CelulaDia. |
+| Lote de calendário/template, empresas e colaboradores em ordem inversa | Todo o universo de Empresas antecede o de Colaboradores, ambos por PK. `app/escala/views.py:625-655`, `app/escala/services/cadastro_tipo.py:342-373`. | Ordenar apenas os colaboradores; intercalar Empresa e Colaborador. |
+| Transferência concorrente com regeneração | Origem e destino protegidos, cadastro relido, operação integral ou reiniciada. `app/colaboradores/services/colaborador.py:72-91,152-161`. | Trava somente do destino; reutilização de objeto antigo. |
+| Cron de célula e fotografia de folga | Ausência do ciclo Empresa × Empresa e Empresa × vínculo. `app/ponto/management/commands/gerar_celulas.py:345-352`, `app/escala/folgas.py:171-177,231-234`. | Atomic da frota com aquisição sucessiva fora de ordem. |
+| Sem cobrança viva | Cadastro protegido na origem; c29/c30 preservam comportamento da lavra. `app/ponto/tests/test_e4b_c5_sem_banco.py:1490-1512`. | Omitir trava da origem; duplicar trava ou despacho na regeneração. |
+| Aprovação, tranca, publicação ou TXT vence a corrida com Resolver | Releitura sob trava impede o ato de correção indevido. `app/ponto/services/fechamento.py:1621-1661,1759-1811`, `app/folha/views.py:126-157`. | Consulta protetiva somente antes do atomic. |
+| Carga K1 de E1/E2, falha em E2 e rerun | E1 concluída, E2 revertida integralmente, retomada sem duplicação de marca ou trilha. Repetir no desfazimento. `app/docs/RELATO.md:9,1181`. | Atomic global; trilha duplicada; manifestação de marca que não recebeu commit. |
+| K1 e consumidores | Pagamento externo exerce a proteção contratada; entrega e holerite conservam seus significados. `app/docs/BACKLOG.md:2552`, `app/folha/export.py:668-741`. | Consumidor consulta somente K6; guarda F1 permite backfill de competência paga fora. |
+
+Os testes de concorrência devem comprovar as fronteiras transacionais e a aquisição efetiva com `TransactionTestCase`, tomando como referência `app/escala/tests/test_atomicidade_plano_folgas.py:13-45`.
+
+**RED da base por comportamento obrigatório.** A m11 encerrou por apresentar três erros de importação como RED. Reproduzir o defeito pela porta existente na base, com asserção da regra violada. `app/docs/RELATO.md:1203`, `CLAUDE.md:22-23`.
+
+### PRONTO
+
+- Censo das entradas e dos leitores coberto, travas certificadas e mutantes mortos. `CLAUDE.md:159-174`.
+- Regressões de rollback, c29/c30 e guardas de exportação preservadas. `app/ponto/tests/test_cadastro_futuro_c3.py:111-195`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1490-1512`.
+- B1/B2 do ft6 demonstrados nas entradas compartilhadas. `app/ponto/services/veredito_celula.py:368-380`, `app/ponto/services/fechamento.py:1621-1661`.
+- Portão LU2-06 conferido com destinos dos chamados, medida diante de 1.134/620 e hash da competência 09 preservado. `app/docs/CORTES.md:657`.
+- Recorte, verificador Codex, junção sobre a main, inteira verde e opus final. `CLAUDE.md:171-174`, `.claude/skills/raias-e-pouso/SKILL.md:40-45`.
+
+**Teto proposto para oc1:** uma fatia integral e uma volta de verificador, com reavaliação pela regra vigente se excedido. Teto anterior próprio da ORDEM-CADASTRO-CELULA [nao verificado]. `app/docs/CORTES.md:927`.
+
+**PROIBIDO:** tocar dados de escala, vínculo ou competência exportada, ampliar a jurisdição dos juízes, alterar o motor ou introduzir lei nova. `x_2_aval_0815.txt:10`, `CLAUDE.md:189-203`, `app/docs/LEIS.md:140`.
+
+Linha de commit proposta, conforme `CLAUDE.md:58-65` e `app/docs/GLOSSARIO.md:12`.
+
+```text
+LEI-AKITA: origem=escritores de cadastro e celula, testemunha=travar_entrega/trava_na_ordem, RED=ordem dos escritores e fronteiras transacionais, quem-mais-le=censo das entradas e consumidores, juizes novos=0, padrao=escritor unico
+```
+
+**Estado da leitura:** nenhum arquivo alterado. Testes, mutantes, dados de produção e diffs das cópias em voo [nao verificado]. Uma consulta de `app/folha/export.py:599-741` excedeu a janela solicitada, embora a saída tenha sido limitada a 115 linhas.
+
+**Perguntas de lei: 0.** `app/docs/LEIS.md:59-65,140`.
+
+
+
+[truncado em 20000 de 20154 caracteres]
+
+## 21/12 08:21 · sessao 68af3a7fee9c · LOTE-CONHECE-A-IRMA · leitura · origem=Code
+
+RESUMO: achado | proximo: despachar construtor l1 na vez da vaga | onde: app/chamados/services/validacao.py:1381
+
+## 1. Arquivos em comum e precedência
+
+**LOTE SOLTA.** Nenhum arquivo em comum identificado nos escopos de produção das obras em voo. O RELATO das 08:17 já registra essa liberação. (`app/docs/RELATO.md:1`, `x_3_aval_0815.txt:5`)
+
+| Obra | Conferência |
+|---|---|
+| DIA (a) | Interseção vazia com os nove arquivos do patch x_4. A relação de dependência pelo juiz do turno permanece. (`app/ponto/registro_batida.py:57`, `x_4_diff_dia_ga.patch`, hunk `ponto/turnos.py:3024`) |
+| DIA (b) | Nenhum sítio de produção em comum no mapa das classes. (`app/docs/RELATO.md:1173`, `app/docs/CORTES.md:931`) |
+| DIA (d) | Trabalha em `folha/export.py`. (`app/docs/CORTES.md:931`) |
+| DIA cl1d | Trabalha em `fechamento.py` e seu RED. (`app/docs/RELATO.md:1250–1251`) |
+| O50 c21 | Produção em `leitor_celula.py`, `supra_juiz.py` e `previsto_cego.py`. Junção já registrada. (`app/docs/RELATO.md:1123–1125`, `:1258`) |
+| ESMERIL c420 | Trabalha no selo `test_censo_antes_da_vaga.sh`. (`app/docs/CORTES.md:932`, `bin/tests/test_censo_antes_da_vaga.sh:810`) |
+| RF2b | Trabalha na projeção do texto da resposta em `fio.py` e testes associados. (`app/docs/RELATO.md:3`, `:1228`) |
+
+Os diffs integrais de (b), (d), cl1d, O50, c420 e RF2b, inclusive seus arquivos de teste, estão [nao verificado]. Os logs solicitados de `conferencia_0745` e `mapa_classes_b` foram conferidos pelas respectivas colheitas registradas. (`app/docs/RELATO.md:1247`, `:1172–1173`)
+
+**Main:** P14 e O38 já pousaram, inclusive com alterações na família de validação. A construção deve partir da cópia atual, preservando esses pousos. (`app/docs/BACKLOG.md:1143`, `app/docs/RELATO.md:1214`, `:1229`, `CLAUDE.md:29–30`) A confirmação independente do hash `81417fa8f6c2d0d13fc89e499046abf32665fdc1` é [nao verificado], pois a cópia veio sem metadados Git.
+
+**Despacho:** nenhuma trava de arquivo comprovada. Respeitar a fila das duas vagas e conferir novamente as interseções na junção. (`app/docs/RELATO.md:1247`, `x_3_aval_0815.txt:9`)
+
+## 2. ENTRADA-DE-OBRA
+
+**Já faz? Não.** Qualquer batida apurável dentro de ±60 minutos manda a pergunta para B, inclusive a irmã única. (`app/chamados/services/validacao.py:1380–1383`)
+
+**Quanto afeta?** (`x_2_medida.txt:7–10`, dado fornecido)
+
+- 50 perguntas de 27 colaboradores, acima do limiar de 10. (`CLAUDE.md:233–238`)
+- 27,78% dos 180 conflitos e 1,98% do universo de 2.526 perguntas.
+- 43 voltas e 7 saídas.
+- Setembro 5, outubro 15, novembro 29, dezembro 1.
+- Permanecem 130 conflitos das demais classes.
+
+Dias distintos, quantidade efetivamente materializável e impacto monetário estão [nao verificado]. O lote também possui teto de 200 perguntas. (`app/chamados/services/validacao.py:1418–1446`)
+
+**Cabe na origem? Sim.** A cura cabe no classificador existente, compartilhando a identidade da irmã que o materializador já conhece. (`app/chamados/services/validacao.py:1347–1383`, `app/chamados/services/materializacao.py:140–162`)
+
+**DECIDIDO PELA LEI `app/docs/BACKLOG.md:2940`:** exatamente uma irmã gravada como única batida apurável próxima permite a classe A, satisfeitos os demais requisitos | contestavel.
+
+A obra passa na ENTRADA-DE-OBRA. Pergunta de lei dispensada pela decisão escrita, conforme L-117. (`CLAUDE.md:193–203`, `:233–238`, `app/docs/LEIS.md:140`)
+
+## BRIEF
+
+**PAPEL: construir — LOTE-CONHECE-A-IRMA, l1.** Aplicar o contrato já decidido na origem da classificação. (`app/docs/BACKLOG.md:2940`)
+
+### ARQUIVOS
+
+| Arquivo | Trabalho |
+|---|---|
+| `app/chamados/services/validacao.py:1381` | Corrigir a classificação do conflito. |
+| `app/chamados/services/materializacao.py:140` | Extrair e compartilhar a identidade da metade irmã, preservando a eleição para plantio. |
+| `app/chamados/services/validacao.py:1179`, `:1272`, `:1314` | Adequar os textos ao critério vigente. |
+| `app/templates/chamados/partials/_lote_preview.html:14` e `app/templates/chamados/painel_gestao.html:17` | Adequar a descrição do lote e retirar o valor obsoleto de 30 minutos, conforme a autoridade de `validacao.py:1298`. |
+| `app/chamados/tests/test_fila_validar_lote.py:73` | RED da classificação e da porta real. |
+| `app/chamados/tests/test_bug_par_projetado.py:175` | Regresso das guardas do par. |
+
+### Contrato técnico
+
+- Compartilhar os cinco critérios de identidade — PK distinto, mesma disputa, mesmo `data_evento`, motivo complementar e mesmo sufixo de `instancia_marco`. (`app/chamados/services/materializacao.py:137–162`)
+- Preservar a elegibilidade própria do plantio, incluindo resposta vigente, ausência de materialização, pertencimento ao fato, exclusão de voo e `candidatas_lidas`. (`app/chamados/services/materializacao.py:140–162`)
+- No lote, ler a irmã pelo elo `Batida.pergunta_origem`. Contar batidas físicas, inclusive quando duas apontam para a mesma pergunta. (`app/ponto/models.py:45–49`, `app/docs/BACKLOG.md:2940`)
+- Preservar o universo apurável, a janela inclusiva de ±60 minutos, o instante do slot, o envelope e a resposta vigente. (`app/ponto/turnos.py:2992–3024`, `app/chamados/services/validacao.py:1367–1383`)
+- Preservar a reclassificação sob a trava do colaborador e a decisão final do escritor. (`app/chamados/services/validacao.py:1235–1247`, `app/chamados/services/materializacao.py:1583–1671`)
+
+### RED — resposta da regra antes do código
+
+Todos os casos abaixo pressupõem resposta vigente, marco e envelope conformes.
+
+| Caso | Resposta esperada |
+|---|---|
+| Nenhuma batida próxima | A |
+| Uma única irmã pela identidade completa | A |
+| Uma irmã exatamente a ±60 minutos | A |
+| Uma irmã e outra batida apurável próxima | B |
+| Duas irmãs gravadas, inclusive com o mesmo elo | B |
+| Motivo complementar, outra pausa | B |
+| Motivo complementar, outra disputa ou dia | B |
+| Mesmo motivo ou batida sem elo de origem | B |
+| Irmã e batida retratada | A |
+| Apenas batida retratada | A |
+| Batida alheia exatamente a ±60 minutos | B |
+| Batida alheia a 60 minutos e 1 segundo | A |
+
+Fundamento da matriz: `app/docs/BACKLOG.md:2940`, `app/chamados/services/materializacao.py:137–162`, `app/ponto/turnos.py:2992–3024`, `app/chamados/services/validacao.py:1370–1383`.
+
+**Provas pela porta real:**
+
+1. Espelho E 08:00, S 12:00, S 17:00. Resposta de volta às 13:00 e S 12:00 originada da saída da própria pausa. Esperado: A, validação, plantio E 13:00, irmã preservada e sequência E–S–E–S. (`app/chamados/services/materializacao.py:96–129`, `app/chamados/tests/test_fila_validar_lote.py:155–163`)
+2. Após a prévia, nasce outra batida próxima, inclusive no intervalo entre a primeira classificação e a trava. Esperado: recusa do item sem plantio. (`app/chamados/services/validacao.py:1223–1247`)
+3. Irmã única próxima, vizinha distante do mesmo tipo, marco apagado e ausência de preenchimento legítimo de furo. Esperado: classe A, recusa pelo escritor, validação devolvida e nenhuma nova batida. (`app/chamados/services/materializacao.py:1586–1660`, `app/chamados/services/validacao.py:286–313`, `:870–885`)
+4. Intervalo noturno com instante do slot na madrugada seguinte. Esperado: classificação pela janela desse instante. (`app/chamados/services/validacao.py:1372–1383`)
+
+### Mutantes
+
+- Suprimir qualquer critério da identidade da irmã. (`app/chamados/services/materializacao.py:140–162`)
+- Aceitar qualquer irmã próxima, ignorar outra batida ou deduplicar pelo elo da pergunta. (`app/docs/BACKLOG.md:2940`, `app/ponto/models.py:45–49`)
+- Trocar limites inclusivos por estritos, incluir retratadas ou voltar à data civil para derivar o instante. (`app/ponto/turnos.py:2992–3024`, `app/chamados/services/validacao.py:1372–1383`)
+- Silenciar falha da consulta. Adaptar o mock atual de `.exists()` à consulta efetivamente executada, preservando a prova de propagação de `DatabaseError`. (`app/chamados/tests/test_fila_validar_lote.py:113–126`)
+- Retirar a reclassificação sob trava ou desarmar a guarda de paridade. (`app/chamados/services/validacao.py:1235–1247`, `app/chamados/tests/test_bug_par_projetado.py:175–203`)
+
+### Leitores e escritores
+
+- Fila, contador, prévia e chat. (`app/chamados/services/validacao.py:1432`, `app/chamados/views_cobrar.py:306`, `:371`, `:384`, `app/core/views_ia.py:140`)
+- Fila da mensageria. (`app/api/views_mensageria.py:560`)
+- Eleição para plantio e preservação de irmãs em voo. (`app/chamados/services/materializacao.py:206`, `:2323`)
+- Executor comum, ação de validação e escritor da batida. (`app/chamados/services/validacao.py:1183`, `app/chamados/services/acoes_disputa.py:19`, `app/ponto/registro_batida.py:171`)
+
+O CLI `validar_classe_a` usa outra classificação. (`app/chamados/management/commands/validar_classe_a.py:37–42`)
+
+### LEI-AKITA proposta
+
+`LEI-AKITA: origem=app/chamados/services/validacao.py:1381, testemunha=app/chamados/services/materializacao.py:140 + app/ponto/models.py:45 + app/ponto/turnos.py:2992, RED=app/chamados/tests/test_fila_validar_lote.py:73 (a construir), quem-mais-le=app/chamados/services/validacao.py:1223 + :1244 + :1432 + app/chamados/views_cobrar.py:384 + app/core/views_ia.py:140 + app/api/views_mensageria.py:560 + app/chamados/services/materializacao.py:206 + :2323, juizes novos=0, padrao=juiz unico`
+
+Padrão existente em `app/docs/GLOSSARIO.md:12` e `app/docs/PLANO-PADROES.md:55–67`.
+
+**Portão:** RED-CERTO, mutantes, inteira da cópia, contador de irmã ambígua na sombra antes do pouso e opus final. (`app/docs/BACKLOG.md:2940`, `app/docs/LEIS.md:149`) Execuções e resultados [nao verificado].
+
+perguntas de lei: 0 (`app/docs/BACKLOG.md:2940`)
+
+Exigir de mim: a **PRIMEIRA linha do r.md** é `RESUMO: verde|vermelho|achado | proximo: <passo> | onde: arquivo:linha`. [nao verificado]
+
+## 21/12 08:21 · sessao cee657f6b5b2 · - · - · origem=Ronald (tmux)
+
+**Travas herdadas da COMPETENCIA:** B1 abrange as dez entradas, dois crons, quatro entradas residuais e três caminhos adicionais. B2 abrange transferência, B3 publicação de holerite e B5 abandono provisório. A divisão e a transferência integral estão registradas em `app/docs/RELATO.md:13-14,21,25`.
+
+- A transferência por cadastro grava `empresa_id` pela porta `salvar_inteiro`, que trava somente o colaborador. Deve adquirir origem e destino por PK antes de reler o colaborador. `app/colaboradores/views.py:1432,1458-1465`, `app/colaboradores/services/colaborador.py:72-91,152-161`.
+- O publicador trava o lote quando marca publicado, após a gravação dos documentos em outro atomic. `app/holerite/management/commands/processar_lote_holerite.py:124-147`, `app/holerite/motor.py:409-436`.
+- O abandono já trava todas as Empresas candidatas por PK. Falta demonstrar a ordenação de todos os colaboradores e a releitura após as travas. `app/ponto/management/commands/marcar_abandono_provisorio.py:22,71-105`.
+- O cron de células percorre colaboradores num atomic global e também cria células sem trava prévia dos colaboradores. `app/ponto/management/commands/gerar_celulas.py:316-325,345-352`, `app/ponto/portas/celula.py:1415-1491`.
+- O cron da foto adquire vínculo antes de regenerar. `app/escala/management/commands/lavrar_foto_folgas.py:161-170`, `app/escala/folgas.py:171-177,231-234`.
+- Trocas e permutas travam colaboradores e cartas antes das células, sem Empresa no topo. `app/ponto/portas/celula.py:862-888,1152-1183`.
+- Aplicação coletiva de calendário, correção retroativa e reparentar folga ainda escrevem antes da regeneração sem adquirir Empresa e colaboradores no topo. `app/escala/views.py:625-655`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:192-244`, `app/escala/folgas.py:534-547,562-576`.
+
+**Mínimo para a FOLGA:** a declaração concorre com o Resolver, que atualmente inicia pela trava do colaborador. As duas entradas precisam compartilhar a ordenação Empresa → Colaborador, com releitura da natureza e jurisdição. `app/chamados/services/validacao.py:589-597`, `app/ponto/services/declarar_dia.py:188-193`, `app/ponto/services/veredito_celula.py:368-401`.
+
+A aprovação individual, aprovação em lote e tranca atualmente não compartilham a trava da entrega. `app/ponto/services/fechamento.py:1621-1661,1759-1790`, `app/ponto/views.py:1283-1344,1385-1393,1487-1543`. A entrada necessária deve serializar esses atos com a correção, TXT, publicação e marca paga fora. A infraestrutura existente é `app/folha/export.py:599-665`, `app/chamados/models.py:3230-3309`, e o padrão Empresa → Colaborador → Batida `app/ponto/services/par_relampago_na_lista.py:172-188`.
+
+**K1:** herança autorizada, guardada na m11 sem pouso. Cadastro da competência 10 das empresas 2/3/4 pela tela, trilha, desfazimento, carga histórica anteriores a 09/2026. Carga e desfazimento por Empresa, uma transação por vez. `app/docs/BACKLOG.md:2552`, `app/docs/CORTES.md:657`, `app/docs/RELATO.md:1170-1171,1203`. O duplo K10/K6 C11 e F1 e o portão LU2-06 continuam como saldo documentado. O destino dos chamados, medida 1.134/620 e hash da competência 09 estão [nao verificado].
+
+**RED obrigatório:** comportamento pela porta real na base, com rollback, aquisição por PK, transferências concorrentes, precedência da proteção sobre a correção e liberação efetiva de trava entre Empresas da carga. A prova anterior por erro de import foi expressamente reprovada. `app/docs/RELATO.md:1203`, `CLAUDE.md:158-174`. Execução dos REDs, mutantes e certificação do censo global [nao verificado].
 
 ## 21/12 08:21 · sessao 9bdd1a7810cc · - · - · origem=Ronald (tmux)
 
@@ -1639,46 +2154,4 @@ O DP deve conciliar o lançamento manual com a rubrica posteriormente apurada, p
 
 **Pendência para o DP:** obter os cinco pares `(colaborador_id, data)`, suas batidas, minutos apurados, estado da HE e rubrica efetiva. Esses dados individuais estão [nao verificado].
 
-## 21/12 08:10 · sessao d328bbdf54ba · - · - · origem=Ronald (tmux)
-
-**LOTE** solta para a fila de vaga. Os 16 sítios da DIA fora do motor estão enumerados em `app/docs/RELATO.md:1172`, sem `validacao.py` ou `materializacao.py`. O50-c21 e RF2b também não apresentam esses arquivos nos respectivos escopos documentados (`RELATO.md:1122`, `1246`; `CORTES.md:931`). Diffs completos e testes compartilhados [nao verificado].
-
-- P14 fechada após pouso às 03:06 (`app/docs/RELATO.md:1251`).
-- O38 pousada em `a682f237e`, deploy às 03:55:50 (`app/docs/RELATO.md:1228`).
-- ABSOLVIDA toca `disputa_emissao.py` e `fabrica_da_celula.py` (`app/docs/RELATO.md:1772`).
-- BUG-ORFAO volta ao emissor (`app/docs/RELATO.md:1926`), onde os dois sítios J constam em `app/ponto/tests/test_contract_no_batida_date.py:172-174`. A atribuição desses sítios especificamente ao grupo (a) [nao verificado] sem o texto integral do aval 0205.
-
-**Entrada única** é a fatia k/N da DIA que incorporou MOTOR-LE-O-TURNO, encerrada sem pouso. Unifica a entrada do juiz utilizada pelo espelho, fechamento e C9, com os REDs e casos da MOTOR. Aguarda as classes fora do motor, conforme `app/docs/CORTES.md:855-856`, `928` e `app/docs/RELATO.md:1192`, `1246`.
-
-A jan4 encerrou sem pouso (`RELATO.md:1146`). APP-MSG-0 pousou e soltou ABSOLVIDA (`RELATO.md:1070`, `1496`). DESLIGADO teve sua fatia de prevenção pousada (`RELATO.md:13203`), restando o tratamento do passivo (`BACKLOG.md:2370`). Dependência desse passivo para BUG-ORFAO [nao verificado]. [nao verificado]
-
-A lista de competências entregues segue vinculada ao `!` (`BACKLOG.md:2748`; `RELATO.md:1986`).
-
-## 21/12 08:10 · sessao 55a3034b76a8 · - · - · origem=Ronald (tmux)
-
-- Rubrica `adicional_noturno` vem de `FechamentoMensal.horas_noturnas`; seu código efetivo é resolvido por empresa, com fallback global. TXT usa horas centesimais. `app/folha/export.py:35-45`, `:461`, `:844-854`, `:1154-1161`.
-- Minutos legais = minutos de relógio descontados os intervalos × fator 1 ou 60/52,5. O campo mensal divide por 60 e arredonda em duas casas. `app/ponto/motor_calculo_v2.py:1089-1112`, `:324-341`, `app/ponto/services/fechamento.py:1215`.
-- Excluir diferença inferior a 0,6 minuto legal (0,01 h), conforme lista anterior. `app/docs/RELATO.md:13115`.
-- Folga com HE recusada ou pendente e entrada antecipada somente em turno previsto que cruza meia-noite, 12x36 ou Comercial. `app/docs/CORTES.md:755`, `:766`, `app/escala/servico_jornada.py:104`.
-- Par aberto/repetido segue ao admin. Duplicação causada pelo motor também exige tratamento estrutural e bloqueia lançamento. `app/docs/PROMPTS.md:3992`, `app/docs/RELATO.md:13116`.
-- HE autorizada posteriormente pode recompor o noturno. Registrar estado efetivamente lido pelo motor, distinguindo consulta ausente de decisão pendente. `app/ponto/motor_calculo_v2.py:1569-1592`, `:1613-1620`, `:1880-1893`.
-- Conciliação diária usa minutos legais armazenados como horas sem arredondamento diário; a mensal usa duas casas. `app/ponto/services/dia_pago.py:197-203`, `:238-240`, `app/ponto/models.py:332`, `:418`.
-
-## 21/12 08:10 · sessao 2442e6aadd2c · - · - · origem=Ronald (tmux)
-
-- NOTURNO solta desde 20/12 19:06 e reconstrução sobre a main procede. O e4 herdou falhas da INTERVALO, ficando o patch guardado sem commit. `app/docs/CORTES.md:925`, `app/docs/RELATO.md:802,12529,12643,12664`.
-- O `!` NOTURNO-NAO-APURADO-V2-2311-1700 existe e autoriza a cura dentro do mesmo pareamento. Os cortes posteriores explicitam folga e entrada, limitando esta aos turnos Comercial e 12x36 que cruzam meia-noite. O diff completo do e4 permanece [nao verificado]. `app/docs/PROMPTS.md:2838`, `app/docs/CORTES.md:755,766`, `CLAUDE.md:119`.
-- NOTURNO **travada por: vaga** para construção. Lista de leitura liberada pelo x1. `app/docs/CORTES.md:925`.
-- ATA-X-TURNO-PAUSA **travada por: entrada única da DIA + NOTURNO**. O aval omite a primeira dependência, expressamente registrada em `app/docs/RELATO.md:1689`. ABONO já pousou (`app/docs/BACKLOG.md:2330`). O pouso exige também 10/10 pausas explicadas e dinheiro igual, pelo `!` próprio (`app/docs/CORTES.md:531`).
-- EC141 **travada por: roteiro da lista DP** conforme x3. A leitura é imediata e a comp 01 foi decidida pelo cadastro. Construção permanece suspensa, com nova medida em 05/01 e sobra remetida ao chat. `app/docs/CORTES.md:929,931`. A menção antiga à INTERVALO no `app/docs/BACKLOG.md:2026` é redação residual. A precedência da B3 para trabalhos que tomem vaga segue escrita em `app/docs/CORTES.md:843`.
-- O código confirma recorte da entrada e tratamento da saída em `app/ponto/janela_he.py:107,174`. A EC141 confirma o uso de `legais` na régua CCT (`app/core/regua_cct.py:378`) e do teto semanal no saldo de banco (`app/ponto/motor_calculo_v2.py:3745`).
-
-## 21/12 08:09 · sessao ede47457eb5e · - · - · origem=Ronald (tmux)
-
-- Folga comum trabalhada paga noturno com HE pendente ou recusada. A entrada antecipada entra somente em turno previsto que cruza a meia-noite, nos motores 12x36 e Comercial. `app/docs/CORTES.md:755`, `app/docs/CORTES.md:766`.
-- Reutilizar `turno_cruza_meia_noite(j['hi'], j['hf'])` e a flag `CAUDA_DO_TURNO_QUE_CRUZA_NO_TRABALHADO`, conforme o tratamento da saída. `app/ponto/motor_calculo_v2.py:1944`.
-- Detectar possível D+1 consultando `_data_do_turno` com os marcos previstos da véspera. Excluir quando a resposta indicar véspera, mas a apuração atribuir o período ao dia civil. `app/ponto/turnos.py:292`, `app/ponto/turnos.py:1241`. A certeza da atribuição individual permanece [nao verificado].
-- Par aberto, repetido ou sobreposto impede lançamento manual e segue para conferência administrativa. `app/docs/LEIS.md:124`, `app/docs/RELATO.md:13115`.
-- Resolver rubrica por empresa, com fallback global. `app/folha/export.py:1154`. Excluir diferenças inferiores a 0,6 minuto legal, conforme o critério de 0,01 hora do anexo x₂. [nao verificado]
-
-_6081 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6085 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
