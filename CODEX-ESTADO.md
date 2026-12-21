@@ -1,7 +1,187 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 08:51** · publicado em **21/12/2026 08:51** (UTC-3)
+> Ultima resposta processada: **21/12/2026 08:58** · publicado em **21/12/2026 08:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 08:58 · sessao f6f97baf957b · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
+
+RESUMO: lista | proximo: DP, fechar 3/4 sem construtor | onde: CLAUDE.md:233-238
+
+**Decisão:** a GRADE ainda produz previsto positivo após o desligamento efetivado, mas a incidência medida é de **5 colaboradores, 322 dias e 158.590 minutos**, sem nenhuma competência ENTREGUE pelo K6 no universo medido. Aplica-se a saída simples da ENTRADA-DE-OBRA. (`app/escala/utils.py:2395-2436`, `CLAUDE.md:233-238`, x_1, CONTAGEM `previsto_positivo`.)
+
+## 1. Medição por classe e competência
+
+As referências `x_1:N` seguem a numeração do anexo colado, contando o comentário inicial como linha 1. Identifico também as classes para permitir a conferência de cada número. A correspondência com a numeração física do arquivo original está [nao verificado].
+
+### Universo examinado
+
+Cada valor representa **colaboradores distintos / dias-colaborador** na respectiva competência.
+
+| Classe | 10 | 11 | 12 | 01 | Total distinto | Fonte |
+|---|---:|---:|---:|---:|---:|---|
+| Posterior | 358/10.196 | 412/11.933 | 441/12.784 | 441/13.671 | 441/48.584 | x_1:34 |
+| Previsto positivo | 5/92 | 4/76 | 4/74 | 4/80 | 5/322 | x_1:35 |
+| Previsto zero | 357/10.104 | 412/11.857 | 441/12.710 | 441/13.591 | 441/48.262 | x_1:36 |
+| O66 cura | 347/9.886 | 400/11.589 | 428/12.402 | 428/13.268 | 428/47.145 | x_1:38 |
+| O66 DP | 11/310 | 12/344 | 13/382 | 13/403 | 13/1.439 | x_1:39 |
+| Batida própria | 4/21 | 2/8 | 1/1 | 0/0 | 6/30 | x_1:40 |
+| Sem batida própria | 358/10.175 | 412/11.925 | 441/12.783 | 441/13.671 | 441/48.554 | x_1:41 |
+| Célula trabalha | 72/1.109 | 81/1.131 | 49/324 | 4/80 | 150/2.644 | x_1:43 |
+| Célula folga | 57/557 | 76/642 | 60/1.006 | 22/242 | 139/2.447 | x_1:44 |
+| Sem célula | 285/8.530 | 328/10.160 | 383/11.454 | 437/13.349 | 437/43.493 | x_1:45 |
+
+Autoridades consultadas: `app/escala/services/leitor_celula.py:39-67`, `app/escala/alimentacao.py:54-81`, `app/ponto/turnos.py:3380-3383`.
+
+### Previsto positivo pela GRADE
+
+Cada valor representa **colaboradores / dias / minutos de previsto**.
+
+| Classe | 10 | 11 | 12 | 01 | Fonte |
+|---|---:|---:|---:|---:|---|
+| Todos os positivos | 5/92/41.910 | 4/76/38.550 | 4/74/37.430 | 4/80/40.700 | x_1:35 |
+| O66 cura | 3/46/22.260 | 2/30/18.900 | 2/30/18.900 | 2/32/20.160 | x_1:38 |
+| O66 DP | 2/46/19.650 | 2/46/19.650 | 2/44/18.530 | 2/48/20.540 | x_1:39 |
+| Com batida própria | 1/18/7.560 | 1/7/2.940 | 0/0/0 | 0/0/0 | x_1:40 |
+| Sem batida própria | 5/74/34.350 | 4/69/35.610 | 4/74/37.430 | 4/80/40.700 | x_1:41 |
+
+Os 322 dias positivos têm `celula_trabalha=True`. Nenhum positivo foi encontrado em dia de folga ou sem célula. (`app/escala/models.py:1216-1243`, `app/escala/utils.py:2421-2436`, x_1:43-45.)
+
+O impacto está concentrado em duas empresas.
+
+| Empresa | Colabs distintos | Dias positivos | Minutos |
+|---|---:|---:|---:|
+| 2 — O66 cura | 3 | 138 | 80.220 |
+| 4 — O66 DP | 2 | 184 | 78.370 |
+| **Total** | **5** | **322** | **158.590** |
+
+Fonte: x_1:35,38-39 e x_5:3, `ESTRATOS previsto_positivo`.
+
+### Motor e assinaturas
+
+| Classe | 10 | 11 | 12 | 01 | Fonte |
+|---|---:|---:|---:|---:|---|
+| FT motor | 0 | 0 | 0 | 0 | x_1:46 |
+| HE motor | 0 | 0 | 0 | 0 | x_1:48 |
+| Furo motor — colabs/dias/previsto | 5/75/34.770 | 4/69/35.610 | 4/74/37.430 | 4/80/40.700 | x_1:47 |
+| FT folha | 0 | 0 | 0 | 0 | x_1:50 |
+| FT comum | 0 | 0 | 0 | 0 | x_1:51 |
+| HE feriado vinda de FT | 0 | 0 | 0 | 0 | x_1:52 |
+| A8 e A2 em dia posterior | 0 | 0 | 0 | 0 | x_1:54-55 |
+| A8 e A2 sustentadas exclusivamente por posteriores | 0 | 0 | 0 | 0 | x_1:56-57 |
+
+**Furo:** 5 colaboradores, 298 dias e 148.510 minutos de previsto da GRADE. O valor monetário da falta calculada pelo motor está [nao verificado]. A sonda mede a presença em `resultado.datas_falta` e soma o previsto daqueles dias. (`app/ponto/motor_calculo_v2.py:2891-2911`, x_1:47, x_2, `medir_motor`.)
+
+A ausência de A8/A2 posteriores foi verificada pelo juiz existente, incluindo a retirada contrafactual das células posteriores em memória. (`app/ponto/services/esmeril_espelho.py:81-132`, x_1:54-57, x_2, `medir_assinaturas`.)
+
+### Lavratura e falta decidida
+
+| Medida | 10 | 11 | 12 | 01 | Total | Fonte |
+|---|---:|---:|---:|---:|---:|---|
+| Dias com linha lavrada | 171 | 247 | 342 | 157 | 917 | x_1:34,62 |
+| Previsto lavrado, min | 83.130 | 117.910 | 155.220 | 71.210 | 427.470 | x_1:34 |
+| Linhas em dias de GRADE positiva | 62 | 46 | 0 | 0 | 108 | x_1:35 |
+| Previsto lavrado nesses dias, min | 28.230 | 19.650 | 0 | 0 | 47.880 | x_1:35 |
+| Previsto lavrado com GRADE zero, min | 54.900 | 98.260 | 155.220 | 71.210 | 379.590 | x_1:36 |
+| Falta decidida e lavrada, colabs/dias/min | 2/2/860 | 0/0/0 | 0/0/0 | 0/0/0 | 2/2/860 | x_1:53,59 |
+
+Os 917 dias lavrados resultam de `48.584 − 47.667`. A quantidade distinta de colaboradores com alguma linha lavrada está [nao verificado]. As FT e HE lavradas somam zero. (`app/ponto/services/dia_pago.py:930-953`, `app/ponto/models.py:333-374`, x_1:34,58-62.)
+
+Das duas faltas decididas em outubro:
+
+- Empresa 4, competência aberta, **420 minutos**, com previsto positivo.
+- Empresa 2, competência marcada como paga, **440 minutos**, com previsto atual zero.
+
+Fonte: `app/folha/export.py:169-181`, x_1:53,59 e x_5:2.
+
+### Passado, hoje e futuro
+
+A referência temporal é 21/12/2026, às 08:47, conforme x_1:4. As competências 10, 11 e 12 são integralmente passadas. A competência 01 começa naquele dia. (`app/ponto/janelas.py:66-69`, x_1:5-33.)
+
+| Medida | Passado | Hoje, 21/12 | Futuro |
+|---|---:|---:|---:|
+| Dias posteriores | 34.913 | 441 | 13.230 |
+| Colabs com previsto positivo | 5 | 4 | 4 |
+| Dias com previsto positivo | 242 | 4 | 76 |
+| Minutos de previsto positivo | 117.890 | 2.150 | 38.550 |
+| Furo motor, dias | 218 | 4 | 76 |
+| Batida própria, dias | 30 | 0 | 0 |
+| Linhas lavradas | 760 | 14 | 143 |
+| Previsto lavrado, min | 356.260 | 6.500 | 64.710 |
+| Falta decidida, dias/min | 2/860 | 0/0 | 0/0 |
+
+Fontes: x_1:34-35,40,47,53,62 e x_5:2-3. Na competência 01, a classe `falta_motor_furo` coincide integralmente com a classe `previsto_positivo`, permitindo deduzir sua divisão temporal.
+
+Os furos futuros são resultado da apuração da janela integral. A autoridade da falta decidida é consultada separadamente. (`app/ponto/motor_calculo_v2.py:2878-2904`, `app/folha/export.py:169-181`.)
+
+### Competência ENTREGUE — K6
+
+**Zero dias e zero colaboradores em competência ENTREGUE**, em todas as classes das quatro competências medidas. (x_1:34-63, `por_entrega.exportada`.)
+
+Em outubro, as empresas 2 e 3 possuem marco `paga`, com K6 falso. Nesse estrato estão 46 dias de previsto positivo, equivalentes a 22.260 minutos, dos quais 9.000 minutos de previsto lavrado. Há ainda os 440 minutos de falta decidida com GRADE zero. (`app/ponto/services/fechamento.py:1880-1905`, `app/folha/export.py:668-692`, x_1:9,13,35,53.)
+
+O holerite publicado participa da guarda K9, consultada por colaborador. Dinheiro incorreto efetivamente pago, proteção K9 individual e erro causal em TXT anterior estão [nao verificado]. (`app/folha/export.py:709-740`, x_1:34-63, `erro_causal_no_txt_exportado`.)
+
+## 2. ENTRADA-DE-OBRA — fatia 3/4
+
+| Pergunta | Parecer |
+|---|---|
+| **1. JÁ FAZ?** | Parcialmente. O T4.1 apresenta previsto zero em `fora_vinculo`. A GRADE ainda resolve vínculo, trabalho e marcos, permitindo previsto positivo posterior. (`app/escala/services/leitor_celula.py:525-528`, `app/escala/utils.py:2421-2436`, x_1:35.) |
+| **2. QUANTO AFETA?** | Cinco colaboradores e 322 dias, com FT, HE e A8/A2 posteriores zerados. O limite de abertura de obra por incidência deixou de ser atingido e nenhuma competência medida tem K6 verdadeiro. (`CLAUDE.md:233-238`, x_1:35,46-48,54-57.) |
+| **3. CABE NA ORIGEM?** | Sim. A autoridade da GRADE possui sítio único para o previsto e a 2/4 entregou o predicado cadastral. A correção dos casos individuais cabe na conferência do vínculo pelo DP. A seleção vigente já considera sua cobertura temporal. (`app/escala/utils.py:2395`, `app/escala/services/leitor_celula.py:39-46`, `app/escala/alimentacao.py:282-298`.) |
+
+**Fecha a 3/4 sem construtor e encaminha lista ao DP.** A lacuna semântica permanece registrada. A decisão de reduzir o escopo decorre da ENTRADA-DE-OBRA e da revisão expressamente determinada para a O50. (`CLAUDE.md:233-238`, `app/docs/CORTES.md:889,927`.)
+
+Uma eventual correção estrutural precisaria considerar também a alimentação do motor. O espelho constrói os dias previstos em `previstas_do_periodo`, e o fechamento tem seu próprio cursor de `eh_dia_trabalho`. Ambos são consumidores pertinentes da semântica. (`app/escala/alimentacao.py:396-432`, `app/ponto/services/espelho.py:1125-1131`, `app/ponto/services/fechamento.py:961-978`.)
+
+**4/4 —** lista ao DP para o nascimento excepcional, pois os 6 colaboradores/30 dias com batida própria já têm célula e lavratura, conforme a interseção de x_1:40,45,62. A proteção contra novos nascimentos sem batida ainda carece da medida dos nascimentos efetivos. A competência 01 contém 322 células posteriores sem batida, de estoque, em pelo menos 22 colaboradores (x_1:40,43-44), cuja data de criação está [nao verificado]. A guarda da escrita e o passivo devem ser avaliados pelo contrato existente de `app/docs/BACKLOG.md:1515-1516`, `app/docs/CORTES.md:888-894` e `app/ponto/portas/celula.py:1415-1473`.
+
+## 3. Saída simples
+
+**Texto para o DP**
+
+> Conferir o cadastro de vínculo de cinco colaboradores desligados que ainda apresentam jornada prevista após o desligamento efetivado.
+>
+> - Empresa 2 — três colaboradores, 138 dias e 80.220 minutos.
+> - Empresa 4 — dois colaboradores, 184 dias e 78.370 minutos.
+>
+> Conferir também as duas faltas decididas em outubro, de 420 e 440 minutos. Preservar as decisões existentes, o passivo da O66 e as guardas da lavratura. Encaminhar os fatos com batida própria pela C14 e pela pauta do DP existente.
+
+Fontes: x_1:35,38-40,53,59, x_5:3, `app/escala/services/previsto_cego.py:150-170`, `app/chamados/services/fabrica_da_celula.py:413-445`, `app/docs/LEIS.md:124`.
+
+A relação nominal e a existência das pautas individuais estão [nao verificado]. A saída raspada contém os agregados por empresa. A C14 aplica ainda seus próprios limites de janela e elegibilidade. (`app/escala/services/previsto_cego.py:137-170,199-205`.)
+
+**Linha proposta para o BACKLOG** (`app/docs/BACKLOG.md:1516`):
+
+> 21/12 — fatia 3/4 FECHADA SEM CONSTRUTOR pela ENTRADA-DE-OBRA. Medida f3: previsto positivo pós-desligamento 5 colabs/322 dias/158.590 min; furo 5/298; FT, HE, A8/A2 posteriores e K6 entregue = 0. Lista DP, emp2 e emp4; conferir duas faltas decididas em 10. Passivo preservado. Fatia 4/4: nascimento excepcional com lista existente; incidência de novos nascimentos sem batida [nao verificado]. Fonte: x_1:35,38-40,43-63; CLAUDE.md:233-238.
+
+## 4. Contradições e LEI-AKITA 8
+
+**Números históricos.** O x_3 registra 108 colaboradores/2.546 células `trabalha=True` e 4.811 células posteriores no estoque de 11/11. A corrida atual encontra 150 colaboradores/2.644 células `trabalha=True` e 5.091 células posteriores nas quatro janelas selecionadas. São fotografias com recortes temporais distintos. A variação de estoque em universo idêntico está [nao verificado]. (`app/docs/BACKLOG.md:1516`, x_1:43-45.)
+
+Os 4, 2 e 1 colaboradores com batida posterior das competências 10, 11 e 12 coincidem com o x_3. A invariância das respostas afirmada pelo x_4 exige comparação entre bases, ausente nesta medida. (`app/docs/CORTES.md:927`, x_1:40, x_4, seção “O que a fatia promete”.)
+
+### Conferência dos universos
+
+As partições de dias fecham aritmeticamente.
+
+| Partição | Soma | Fonte |
+|---|---:|---|
+| Positivo + zero + indeterminado | 322 + 48.262 + 0 = 48.584 | x_1:34-37 |
+| O66 cura + DP | 47.145 + 1.439 = 48.584 | x_1:34,38-39 |
+| Com batida + sem batida + indeterminada | 30 + 48.554 + 0 = 48.584 | x_1:34,40-42 |
+| Célula trabalha + folga + ausência de célula | 2.644 + 2.447 + 43.493 = 48.584 | x_1:34,43-45 |
+| Com lavratura + sem lavratura | 917 + 47.667 = 48.584 | x_1:34,62 |
+
+Há quatro ressalvas de universo, conforme LEI-AKITA 8 (`CLAUDE.md:29-30`).
+
+- **Universo da folha:** dos 322 dias positivos, somente **1 dia/660 minutos** pertence ao universo mensal da folha. Os demais 321 dias/157.930 minutos estão fora dele. O impacto financeiro do escritor mensal precisa respeitar esse recorte. (`app/ponto/services/fechamento.py:505-565`, x_1:35, x_5:3.)
+- **O66 DP:** os 13 colaboradores da classe global e os 6 com batida própria nas datas medidas respondem a perguntas diferentes. O T4.2 consulta existência de batida apurável posterior, enquanto a carga atribui cada batida ao dia da jornada. (`app/escala/services/leitor_celula.py:49-67`, `app/ponto/turnos.py:3380-3383`, x_1:39-40.)
+- **Rótulo impreciso:** `ft_sem_escala_certa` mede o balde `comum` da partição. Esse balde também pode receber intermitentes. A contagem atual é zero, portanto o erro de rótulo está demonstrado no roteiro e não produz diferença numérica nesta corrida. (`app/ponto/calculador/regras.py:370-376,398-455`, x_2, `medir_particao` e `CLASSES`, x_1:51.)
+- **Cobertura da medição:** `medicao_indeterminada=0`, mas o total de `falhas_da_sonda` previsto pelo roteiro não aparece no anexo podado. O contador também precisa ser interpretado pelos campos efetivamente testados em sua classe. Cobertura de todos os campos omitidos está [nao verificado]. (x_1:63, x_2, `CLASSES` e `contagens_finais`.)
+
+**Parecer final:** os totais sustentam a saída simples para a 3/4. A distinção entre estoque histórico, incidência da GRADE, universo mensal da folha e fatos encaminháveis ao DP é indispensável para decidir a 4/4. (`CLAUDE.md:29-30,233-238`, `app/docs/CORTES.md:764,927`, x_1:34-45, x_5:3.)
+
+Nenhum arquivo foi criado, editado ou apagado.
 
 ## 21/12 08:51 · sessao 025980deafb3 · NOTURNO-NAO-APURADO · construtor · origem=Code
 
@@ -2808,44 +2988,4 @@ Os diffs integrais das cópias em voo estão [nao verificado]. A trava se julga 
 - Nenhuma sobreposição comprovada entre o e5 mínimo e DIA grupo (a), O50, c420 ou RF2b. Os sítios da DIA estão em `app/ponto/tests/test_contract_no_batida_date.py:172`, `:232`, `app/ponto/services/vigia_pareador_celula.py:111` e `app/ponto/turnos.py:1864`. O50 está registrado em `app/docs/RELATO.md:1125`, c420 em `app/docs/CORTES.md:932` e RF2b em `app/docs/CORTES.md:931`, com despacho em `app/docs/RELATO.md:1247`. Diff integral das obras em voo [nao verificado].
 - O e5 deve respeitar a fila de vagas já despachadas e a precedência de instrumento, sem adicionar dependência de pouso por arquivo comum. `app/docs/RELATO.md:1247`, `app/docs/CORTES.md:843`.
 
-## 21/12 08:19 · sessao d314b053f217 · - · - · origem=Ronald (tmux)
-
-**BRIEF técnico para l1**
-
-- Corrigir `classe_do_lote` na origem da classificação (`app/chamados/services/validacao.py:1347–1383`), reaproveitando a identidade de irmã de `app/chamados/services/materializacao.py:137–161`. Preservar os filtros de elegibilidade do plantio, inclusive resposta vigente, ausência de materialização, pertencimento ao fato, exclusão de voo e `candidatas_lidas`.
-- Exatamente uma batida irmã apurável entra na exceção. Contar batidas, inclusive duas ligadas à mesma pergunta de origem. `app/docs/BACKLOG.md:2940`, `app/ponto/models.py:45–49`.
-- Adequar textos da recusa, classificação e interface. `app/chamados/services/validacao.py:1179`, `:1272`, `:1314`, `app/templates/chamados/partials/_lote_preview.html:14`, `app/templates/chamados/painel_gestao.html:17`.
-
-**Respostas esperadas antes do código**
-
-| Caso | Resultado |
-|---|---|
-| Nenhuma próxima | A |
-| Exatamente uma irmã | A |
-| Irmã exatamente a ±60 min | A |
-| Irmã e batida retratada | A |
-| Só batida retratada | A |
-| Irmã e outra batida apurável | B |
-| Duas batidas ligadas à mesma irmã | B |
-| Outra disputa, dia, motivo, sufixo ou PK igual | B |
-| Batida próxima sem elo | B |
-| Batida alheia exatamente a ±60 min | B |
-| Batida alheia a 60 min + 1 s | A |
-
-Fundamento da matriz: `app/docs/BACKLOG.md:2940`, `app/chamados/services/materializacao.py:137–161`, `app/chamados/services/validacao.py:1370–1383`, `app/ponto/turnos.py:2992–3024`.
-
-Provar pelo POST real da prévia que a irmã única entra no lote, a metade faltante grava e a irmã permanece intacta. Inserir uma batida alheia entre prévia e execução, inclusive entre a recusa barata e a classificação sob trava, e exigir recusa sem escrita. Demonstrar também que a irmã única admite a classificação A quando a paridade permanece quebrada, mas o materializador recusa o plantio. `app/chamados/tests/test_fila_validar_lote.py:155–163`, `app/chamados/services/validacao.py:1223–1247`, `app/chamados/services/materializacao.py:1583–1671`.
-
-**Mutantes a matar**
-
-- Retirar cada critério da identidade, aceitar qualquer irmã próxima ou ignorar a segunda batida. `app/chamados/services/materializacao.py:137–161`, `app/docs/BACKLOG.md:2940`.
-- Deduplicar pelo elo de origem, excluir os limites de 60 minutos, incluir retratadas ou usar instante civil em lugar do slot. `app/ponto/models.py:45–49`, `app/ponto/turnos.py:2992–3024`, `app/chamados/services/validacao.py:1372–1383`.
-- Suprimir a propagação de `DatabaseError`, retirar a reclassificação sob trava ou desarmar a paridade. `app/chamados/tests/test_fila_validar_lote.py:113–126`, `app/chamados/services/validacao.py:1235–1247`, `app/chamados/tests/test_bug_par_projetado.py:175–203`.
-
-O teste de falha de consulta usa atualmente `.exists()`. Adaptar o mock à consulta efetivamente avaliada, preservando a prova da propagação da exceção. `app/chamados/tests/test_fila_validar_lote.py:113–126`.
-
-Preservar as regressões de eleição de irmãs respondidas e ambíguas (`app/chamados/tests/test_bug_par_projetado.py:1362–1401`) e o vínculo do texto da recusa com o envelope vigente (`app/chamados/tests/test_ui_resposta_diz_o_que_e.py:459–474`).
-
-O contador `irma ambigua` na sombra antes é pedido explícito em `app/docs/BACKLOG.md:2940`. Sua execução e os RED/mutantes permanecem [nao verificado].
-
-_6095 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6096 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
