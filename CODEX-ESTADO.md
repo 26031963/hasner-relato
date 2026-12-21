@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 10:25** · publicado em **21/12/2026 10:26** (UTC-3)
+> Ultima resposta processada: **21/12/2026 10:33** · publicado em **21/12/2026 10:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 10:33 · sessao 654019bb0922 · NOTURNO-NAO-APURADO · verificador · origem=Code
+
+RESUMO: verde | proximo: aplicar as correcoes abaixo e abrir somente a e5c | onde: app/docs/CORTES.md:766
+
+### 1. Conferência do aval
+
+- **O ! existe e cobre a volta.** PROMPTS.md:2838 autoriza o motor e CORTES.md:755, item (3), alcança a recuperação da entrada e seus efeitos comprovados sobre a pausa.
+- A segunda volta está expressamente autorizada pelo corte Ronald, registrado em PROMPTS.md:4170 e BACKLOG.md:2146.
+- Corrigir `RELATO:1` para `app/docs/RELATO.md:3`, onde consta o PAREI das 10:15, respondido às 10:35.
+
+### 2. Contagem dos vermelhos
+
+| Classe | Quantidade | Evidência |
+|---|---:|---|
+| ERROR de mock | 6 | test_ramo2b_c2_base_da_he.py:492-543 |
+| FAIL de entrada | 2 | test_janela_he_saida.py:82-104 |
+| FAIL de pausa e segmentos | 4 | test_ramo2b_c2h_saida.py:247-283 |
+| FAIL de releitura | 2 | test_ramo2b_c2u_escopo.py:38-58 |
+| **Total** | **14** | app/docs/RELATO.md:3 |
+
+### 3. Correção material da autópsia
+
+A expressão «o menor ajuste dos 14 vermelhos está nos testes» precisa respeitar integralmente o item (2) de x_1. Cinco dos oito FAIL receberiam, pela proposta de x_2, expectativas com pausa descontada aumentada de 20 para 30 minutos. Isso contraria a invariante expressa do novo aval. `app/docs/CORTES.md:766`; `app/docs/LEIS.md:138`.
+
+Pela conta que preserva a pausa anterior:
+
+| Caso | Trabalhado | Pausa descontada |
+|---|---:|---:|
+| Entrada 18h51, duas pontas | 675 | 60 |
+| Entrada 18h51, sem cauda | 669 | 60 |
+| Pausa colada, 12x36 e Comercial | 800 | 20 |
+| Releitura até 00h20 | 340 | 0 |
+| Releitura até 07h20 | 740 | 20 |
+
+Contas derivadas das batidas e expectativas em `test_janela_he_saida.py:82-104`, `test_ramo2b_c2h_saida.py:228-283` e `test_ramo2b_c2u_escopo.py:38-58`. Execução na e5c [nao verificado].
+
+**Redação corrigida para o construtor:** se a recuperação da entrada mudar HE **ou pausa descontada**, corrigir o efeito no motor, dentro do mesmo !, preservando também a coerência dos segmentos e da releitura. Os gatilhos limítrofes de 360 e 240 minutos existem. `app/ponto/motor_calculo_v2.py:3053-3093,3509-3549`.
+
+### 4. Testemunhas
+
+As três testemunhas nomeadas em x_1 coincidem com x_2. A presença e integridade das novas fixtures na e5b [nao verificado]. A cópia disponível contém a geometria anterior e ainda usa cinco retornos em `_janela_do_par`. `app/ponto/motor_calculo_v2.py:1950-1973`.
+
+### 5. Portão
+
+Mantidos o DIFF das competências 11 e 12 antes do opus, a emenda da L-097 no pouso, o rito completo e a intangibilidade das exportadas. `app/docs/CORTES.md:755,766`; `CLAUDE.md:159-176`.
+
+Resultado da inteira, mutantes, impacto efetivo por rubrica, col200 em produção e contagem da lista da competência 12 [nao verificado].
+
+**Aval verde com as correções acima.** Uma única e5c. Se voltar vermelha, aplica-se a opção (b), conforme `app/docs/PROMPTS.md:4170`.
 
 ## 21/12 10:25 · sessao 2c7ef77cad94 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1738,126 +1788,4 @@ Após o pouso da P3, incorporar os achados efetivos da guarda, reconciliar as 35
 
 **P4 fechada até concluir essa medida.** `app/docs/CORTES.md:919-920`.
 
-## 21/12 10:06 · sessao 3f26dd9f619e · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-## (1) Mutantes -U0
-
-Os cinco patches reconstituem os comportamentos descritos em `x_2_construtor_gd.md:9-13`, com as linhas removidas conferidas na cópia em `app/folha/export.py:501-530`. Identidade textual com os mutantes em memória e aplicação na pista [nao verificado].
-
-**Selecionar presença pelo dia do turno** — `app/folha/export.py:516-520`.
-
-```diff
-# mut: Selecionar presença pelo dia do turno
---- a/app/folha/export.py
-+++ b/app/folha/export.py
-@@ -516,0 +517 @@
-+        dias_julgados = dia_das_batidas(por_colab[cid], ini - _dt.timedelta(days=1), fim)
-@@ -519,2 +520,2 @@
--            d = _tz.localdate(b.timestamp)
--            if any(a <= d <= z for a, z in faixas):
-+            d = dias_julgados.get(b.pk)
-+            if d is not None and any(a <= d <= z for a, z in faixas):
-```
-
-**Consultar batidas cruas** — preserva os filtros de colaborador e janela, retirando a exclusão de retratadas (`app/folha/export.py:501,517`, `app/ponto/turnos.py:3016-3024`).
-
-```diff
-# mut: Consultar batidas cruas
---- a/app/folha/export.py
-+++ b/app/folha/export.py
-@@ -501 +501,2 @@
--    from ponto.turnos import batidas_apuraveis, dia_das_batidas
-+    from ponto.models import Batida
-+    from ponto.turnos import dia_das_batidas
-@@ -517 +518,2 @@
--        for b in batidas_apuraveis(por_colab[cid], de, ate):
-+        for b in Batida.objects.filter(colaborador=por_colab[cid], timestamp__gte=de,
-+                                       timestamp__lte=ate).order_by('timestamp'):
-```
-
-**Remover recorte da competência** — `app/folha/export.py:509`.
-
-```diff
-# mut: Remover recorte da competência
---- a/app/folha/export.py
-+++ b/app/folha/export.py
-@@ -509 +509 @@
--            (max(ag.data_inicio, ini), min(ag.data_fim, fim)))
-+            (ag.data_inicio, ag.data_fim))
-```
-
-**Substituir o mapa do juiz pela data civil** — `app/folha/export.py:501,519-530`.
-
-```diff
-# mut: Substituir o mapa do juiz pela data civil
---- a/app/folha/export.py
-+++ b/app/folha/export.py
-@@ -501 +501 @@
--    from ponto.turnos import batidas_apuraveis, dia_das_batidas
-+    from ponto.turnos import batidas_apuraveis
-@@ -529,2 +529 @@
--            por_batida = dia_das_batidas(por_colab[cid], ini - _dt.timedelta(days=1), fim)
--            turnos[cid] = sorted({por_batida[pk] for pk in batidas_retidas if pk in por_batida})
-+            turnos[cid] = sorted(dias)
-```
-
-**Usar timestamp.date()** — `app/folha/export.py:519`.
-
-```diff
-# mut: Usar timestamp.date()
---- a/app/folha/export.py
-+++ b/app/folha/export.py
-@@ -519 +519 @@
--            d = _tz.localdate(b.timestamp)
-+            d = b.timestamp.date()
-```
-
-## (2) RED
-
-Lista de produção para retorno à base `5a7e7f6c6`, conforme x_1 (`app/folha/export.py:518,527-528`).
-
-```text
-app/folha/export.py
-```
-
-**O RED literal passou nos três casos novos**, conforme a execução relatada em `x_2_construtor_gd.md:17`. O diff de produção contém somente alterações de comentários. [nao verificado]
-
-Para a fila, usar como `RED.patch` o mutante **Selecionar presença pelo dia do turno**. A testemunha exige retenção pela presença de 07/11 e endereço do turno de 06/11 (`app/folha/tests/test_retrato_portas_ferias_com_batida.py:79-91`).
-
-## (3) N e NM
-
-N proposto reúne as duas testemunhas novas, as catracas obrigatórias e os vizinhos identificados do gate do TXT e dos consumidores de suas datas.
-
-| Inclusão | Evidência |
-|---|---|
-| Testemunhas | `app/folha/tests/test_ferias_com_batida.py:197,206`, `app/folha/tests/test_retrato_portas_ferias_com_batida.py:76` |
-| Catracas | `app/ponto/tests/test_contract_no_batida_date.py:244`, `app/core/tests/test_medida_turno_do_par.py:31`, `app/ponto/tests/test_tripwire_bocais_apuracao.py:16,29` |
-| Gate e precedência | `app/folha/tests/test_classificar_export.py:37`, `app/folha/tests/test_codigo_dominio_invalido.py:154`, `app/folha/tests/test_contrato_export_um_juiz.py:129`, `app/folha/tests/test_cadastro_zero_com_batida.py:94` |
-| Demais leitores diretos do gate | `app/folha/tests/test_inventario_competencia.py:153`, `app/folha/tests/test_dono_cadastral_do_dia.py:392`, `app/folha/tests/test_he_retem_so_o_colab.py:170`, `app/folha/tests/test_integracao.py:147`, `app/folha/tests/test_lei_desligado_nao_trava.py:64`, `app/folha/tests/test_rescisao_modulo_proprio.py:29`, `app/folha/tests/test_txt_le_a_celula_e_o_juiz.py:271`, `app/ponto/tests/test_feriado_um_juiz.py:826`, `app/ponto/tests/test_feriado_um_juiz_porta.py:176`, `app/chamados/tests/test_e3_portas_tarefa.py:370` |
-| Contagem, fechamento e lavra | `app/ponto/tests/test_fech_tique_pelo_juiz.py:88`, `app/folha/tests/test_raiox_dias_deriva.py:40-42`, `app/folha/tests/test_retrato_folha_contador.py:297`, `app/folha/tests/test_retrato_folha_quadros.py:1467-1478`, `app/folha/tests/test_retrato_por_que_por_dia.py:349-356` |
-| Portas e publicação | `app/folha/tests/test_retrato_destinos_no_core.py:76`, `app/folha/tests/test_retrato_porta_pelo_motivo.py:178,218`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:387-406`, `app/folha/tests/test_os6_botao_do_dia_c3.py:243`, `app/folha/tests/test_os6_botao_do_dia_c6.py:176-177` |
-
-```text
-N="folha.tests.test_ferias_com_batida folha.tests.test_retrato_portas_ferias_com_batida ponto.tests.test_contract_no_batida_date core.tests.test_medida_turno_do_par ponto.tests.test_tripwire_bocais_apuracao folha.tests.test_classificar_export folha.tests.test_codigo_dominio_invalido folha.tests.test_contrato_export_um_juiz folha.tests.test_cadastro_zero_com_batida folha.tests.test_inventario_competencia folha.tests.test_dono_cadastral_do_dia folha.tests.test_he_retem_so_o_colab folha.tests.test_integracao folha.tests.test_lei_desligado_nao_trava folha.tests.test_rescisao_modulo_proprio folha.tests.test_txt_le_a_celula_e_o_juiz ponto.tests.test_feriado_um_juiz ponto.tests.test_feriado_um_juiz_porta chamados.tests.test_e3_portas_tarefa ponto.tests.test_fech_tique_pelo_juiz folha.tests.test_raiox_dias_deriva folha.tests.test_retrato_folha_contador folha.tests.test_retrato_folha_quadros folha.tests.test_retrato_por_que_por_dia folha.tests.test_retrato_destinos_no_core folha.tests.test_retrato_porta_pelo_motivo folha.tests.test_os6_fio_unico_sem_banco folha.tests.test_os6_botao_do_dia_c3 folha.tests.test_os6_botao_do_dia_c6"
-NM="folha.tests.test_ferias_com_batida"
-```
-
-**NM mínimo por leitura estática, um módulo.** A borda 20–21/11 testemunha quatro mutantes, e a saída retratada testemunha o quinto.
-
-| Mutante | Falha esperada em `test_ferias_com_batida.py` |
-|---|---|
-| Selecionar presença pelo dia do turno | Dezembro perde a retenção da saída — `app/folha/tests/test_ferias_com_batida.py:211-214` |
-| Consultar batidas cruas | Retém a saída retratada — `app/folha/tests/test_ferias_com_batida.py:200-204` |
-| Remover recorte da competência | Retém as duas datas — `app/folha/tests/test_ferias_com_batida.py:215` |
-| Substituir mapa do juiz pela data civil | Dezembro recebe turno 21/11 — `app/folha/tests/test_ferias_com_batida.py:216` |
-| Usar timestamp.date() | Perde a presença física de 20/11 — `app/folha/tests/test_ferias_com_batida.py:132-137,214-215`, `app/config/settings/base.py:94-96` |
-
-Veredito efetivo de N, NM, RED e dos cinco patches na pista [nao verificado]. Exaustividade dos leitores indiretos [nao verificado].
-
-**Exigência para a primeira linha de `r.md`**, no molde `RESUMO: verde|vermelho|achado | proximo: <passo> | onde: arquivo:linha`. [nao verificado]
-
-```text
-RESUMO: achado | proximo: aplicar os cinco patches e rodar N/NM na pista | onde: app/folha/export.py:519
-```
-
-_6148 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6149 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
