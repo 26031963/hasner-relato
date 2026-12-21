@@ -1,7 +1,603 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 21:03** · publicado em **20/12/2026 21:04** (UTC-3)
+> Ultima resposta processada: **20/12/2026 21:08** · publicado em **20/12/2026 21:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 21:08 · sessao adcd5b4b1d63 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED, mutantes, selos e Ruff | onde: app/chamados/services/fabrica_da_celula.py:419
+
+**Cura entregue em três arquivos.**
+
+- D1: complementação da pauta ordinária viva, inclusive com prazo, pela porta pública que preserva sua identidade e registra a atualização. `app/chamados/services/fabrica_da_celula.py:435`, `app/pautas/services.py:216`
+- D2: revalidação da batida apurável atribuída ao dia, sob a trava do colaborador. `app/chamados/services/fabrica_da_celula.py:389`, `app/chamados/services/fabrica_da_celula.py:413`
+
+**RED e mutantes esperados**
+
+| Teste | Mutante | [nao verificado]
+|---|---|
+| T17 | Restaurar o filtro de pauta sem prazo ou o UPDATE restrito a prazo nulo. A entrega esperada pelo DP falha. `app/escala/tests/test_o143_batida_sem_vinculo.py:558` |
+| T18 | Retirar a revalidação da batida apurável. A fábrica entrega o diagnóstico retratado. `app/escala/tests/test_o143_batida_sem_vinculo.py:604` |
+
+**Validação:** sintaxe dos três arquivos e `git diff --check` passaram. Ruff indisponível no ambiente. RED, mutantes, T15/T16 e selos aguardam certificação [nao verificado].
+
+Commit pendente pela proibição expressa de `git commit` e escrita em `.git*` no brief. [nao verificado]
+
+LEI-AKITA: origem=fabrica_da_celula (entrega do fato posterior), testemunha=batidas_apuraveis + porta publica da Pauta, RED=T17 T18, quem-mais-le=lista de pautas, chip, C14, juizes novos=0, padrao=escritor unico
+
+## 20/12 21:07 · sessao 45f7d25e0ccd · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
+
+RESUMO: lacuna | proximo: executar a sonda na sombra com a arvore da m9 | onde: app/folha/export.py:728
+
+A cópia contém K6 e K9, mas a implementação de K10 documentada para a m9 está ausente. A pauta também conserva o formato legado baseado em nome. A correspondência integral com `f309e69d1` está [nao verificado]. `app/folha/export.py:668-740` `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:112-140`
+
+## 1. Contrato das colunas
+
+| Coluna | Medida |
+|---|---|
+| Classe | B1–B5 do verif_m9 e filhas de identidade indeterminada. |
+| Competência | Janela da empresa e competência do fato. `app/ponto/janelas.py:66-72` `app/ponto/services/fechamento.py:1979` |
+| Colabs únicos | PKs distintos nos resultados das funções reais. |
+| Dias únicos | Pares distintos `(colaborador_id, data)`. |
+| Minutos | Jornada prevista líquida desses pares, como medida de exposição. `app/escala/utils.py:2395-2436` |
+| Dinheiro exportado errado | [nao verificado]. O TXT fornece quantidades de rubricas em dias e horas centesimais. `app/folha/export.py:34-43,224-256` |
+
+### Alcance por bloqueio
+
+| Classe | Universo medido pela sonda |
+|---|---|
+| B1 | Estoque gerado alcançável, com subconjunto de K9 aberta e oferta real do botão de feriado. `app/ponto/services/cadastro_futuro.py:8-34` `app/colaboradores/services/calendario.py:879-881` |
+| B2 | Células geradas cuja K9 atual permite edição e para as quais existe outra empresa com K9 impeditiva na competência daquele dia. `app/folha/export.py:709-740` |
+| B3 | Titulares dos documentos e candidatos registrados pelo motor dos lotes, incluindo o censo de documentos em lotes sem carimbo final. `app/holerite/motor.py:373-411,489-508` |
+| B4 | Dias retornados pelo juiz do beco em competência entregue. `app/escala/services/cadastro_realidade.py:492-609` |
+| B5 | Dias examináveis após turnos abertos no universo do abandono. `app/ponto/turnos.py:1864-1879` `app/ponto/management/commands/marcar_abandono_provisorio.py:41-105` |
+| Legadas | Filhas das cabeças da pauta cuja identificação histórica não pode ser certificada. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:125-140` |
+
+**B1, B2, B3 e B5:** incidência histórica das corridas e respectivos prejuízos são impossíveis de quantificar pela trilha fornecida. A sonda mede exposição potencial. [nao verificado]
+
+**B4:** a identidade histórica das filhas legadas e a ocorrência efetiva de supressões ou duplicações permanecem [nao verificado]. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:112-140`
+
+## 2. Sonda completa
+
+Executar pelo mecanismo `bin/sonda_leitura.sh --sombra`, sobre a árvore desejada. `bin/sonda_leitura.sh:225-240`
+
+O script consulta o estoque atual nas janelas históricas. A configuração do relógio para alcançar células geradas de competências anteriores constitui uma medida contrafactual sobre esse estoque. `app/ponto/services/cadastro_futuro.py:8-34`
+
+A disponibilidade e a assinatura de K10 na árvore da m9, assim como a execução integral da sonda, estão [nao verificado].
+
+```python
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+from functools import lru_cache
+from io import StringIO
+import json
+import re
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Colaborador, Empresa
+from colaboradores.services.calendario import contexto_calendario
+from chamados.catalogo.motor import VIVOS, COBRANCA
+from chamados.juizes import competencia_do_chamado
+from chamados.models import ChamadoColaborador, PerguntaDisputa
+from escala.services.cadastro_realidade import (
+    dias_folga_nao_definida_sem_porta,
+)
+from escala.utils import minutos_previstos_do_dia
+from folha.export import (
+    competencia_entregue,
+    competencia_fechada_para_celula,
+    classificar_export,
+    hash_do_txt,
+)
+from folha.models import ExportacaoDominio
+from folha.services.vigia_txt import q1_vigente_x_gravado
+from holerite.models import Holerite, LoteHolerite
+from pautas.models import Pauta
+from pautas.management.commands.pauta_folga_nao_definida_exportada import MARCA
+from pautas.management.commands.pauta_pago_x_devido_exportada import (
+    Command as PagoDevido,
+)
+from ponto.janelas import janela_atual, janela_fechamento
+from ponto.models import FechamentoMensal
+from ponto.portas.regen_exportada import hash_do_gravado
+from ponto.services.cadastro_futuro import alcance_celulas_geradas
+from ponto.services.fechamento import (
+    competencia_do_fato,
+    universo_da_competencia,
+)
+from ponto.turnos import turnos_do_colab
+
+
+NV = "[nao verificado]"
+ANO = 2026
+MESES = (9, 10, 11, 12)
+
+# Implementacao mencionada pelo anexo m9 e RELATO.md:4869.
+# Ausente na copia examinada. Nenhum substituto local para K10.
+try:
+    from folha.services.competencia_paga import competencia_ja_paga
+except ModuleNotFoundError as exc:
+    if exc.name != "folha.services.competencia_paga":
+        raise
+    competencia_ja_paga = None
+
+
+def emitir(tipo, **dados):
+    print(tipo, json.dumps(
+        dados, ensure_ascii=False, default=str, sort_keys=True
+    ))
+
+
+def dias_entre(ini, fim):
+    return (
+        ini + timedelta(days=n)
+        for n in range(max(0, (fim - ini).days + 1))
+    )
+
+
+def como_data(valor):
+    return date.fromisoformat(valor) if isinstance(valor, str) else valor
+
+
+def main():
+    agora = timezone.localtime()
+    hoje = agora.date()
+    print("timezone.localtime =", agora.isoformat())
+    print("K10_disponivel =", competencia_ja_paga is not None)
+
+    empresas = list(Empresa.objects.order_by("pk"))
+    colabs = {
+        c.pk: c
+        for c in Colaborador.objects.select_related("empresa")
+    }
+
+    pares = defaultdict(set)
+    titulares = defaultdict(set)
+    legadas = defaultdict(set)
+    universos = defaultdict(set)
+
+    # Autoridades reais: folha/export.py:668-740.
+    @lru_cache(maxsize=None)
+    def k6(eid, mes):
+        return competencia_entregue(eid, mes, ANO)
+
+    @lru_cache(maxsize=None)
+    def k9(eid, mes, cid):
+        return competencia_fechada_para_celula(eid, mes, ANO, cid)
+
+    @lru_cache(maxsize=None)
+    def k10(eid, mes):
+        if competencia_ja_paga is None:
+            return NV
+        return competencia_ja_paga(eid, mes, ANO)
+
+    @lru_cache(maxsize=None)
+    def minutos(cid, dia):
+        return minutos_previstos_do_dia(colabs[cid], dia)
+
+    def resumo_pares(conjunto):
+        return {
+            "colabs_unicos": len({cid for cid, _ in conjunto}),
+            "dias_unicos": len(conjunto),
+            "datas_civis_distintas": len({d for _, d in conjunto}),
+            "minutos_previstos": sum(
+                minutos(cid, d) for cid, d in conjunto
+            ),
+        }
+
+    def hash_txt_09():
+        # Registros vigentes e historicos, sem expor o TXT.
+        # folha/models.py:75-100; folha/export.py:568.
+        return {
+            r.pk: (
+                r.empresa_id,
+                r.hash_sha256,
+                hash_do_txt(r.conteudo) if r.conteudo else None,
+                r.invalidada_em,
+                r.substituida_por_id,
+            )
+            for r in ExportacaoDominio.objects.filter(
+                mes=9, ano=ANO
+            )
+        }
+
+    txt_antes = hash_txt_09()
+
+    gravados_09 = set(
+        FechamentoMensal.objects.filter(mes=9, ano=ANO)
+        .values_list("colaborador_id", flat=True)
+    )
+    gravado_antes = {
+        cid: hash_do_gravado(colabs[cid], 9, ANO)
+        for cid in gravados_09
+    }
+
+    # 1. Censo das guardas no universo real da competencia.
+    # ponto/services/fechamento.py:505-566.
+    for emp in empresas:
+        for mes in MESES:
+            ids = set(
+                universo_da_competencia(mes, ANO, emp.pk)
+                .values_list("pk", flat=True)
+            )
+            universos[mes].update(ids)
+
+            grupos = defaultdict(list)
+            for cid in sorted(ids):
+                respostas = (
+                    k6(emp.pk, mes),
+                    k9(emp.pk, mes, cid),
+                    k10(emp.pk, mes),
+                )
+                grupos[respostas].append(cid)
+
+            for (entregue, fechada, paga), cids in grupos.items():
+                emitir(
+                    "GUARDAS",
+                    empresa_id=emp.pk,
+                    competencia=mes,
+                    K6=entregue,
+                    K9=fechada,
+                    K10=paga,
+                    colabs_unicos=len(cids),
+                    colab_ids=cids,
+                )
+
+    # Chamados vivos pela competencia real de seu fato.
+    # chamados/catalogo/motor.py:24-29
+    # chamados/juizes.py:2651-2673.
+    chamados_medidos = set()
+
+    chamados = ChamadoColaborador.objects.filter(
+        status_local__in=VIVOS
+    ).select_related("colaborador__empresa")
+
+    for ch in chamados.iterator():
+        cc = competencia_do_chamado(ch)
+        if cc is None or cc.ano != ANO or cc.mes not in MESES:
+            continue
+
+        eid = ch.colaborador.empresa_id
+        cid = ch.colaborador_id
+
+        entregue = k6(eid, cc.mes)
+        fechada = k9(eid, cc.mes, cid)
+        paga = k10(eid, cc.mes)
+
+        chamados_medidos.add(ch.pk)
+        emitir(
+            "CHAMADO_VIVO",
+            chamado_id=ch.pk,
+            colab_id=cid,
+            empresa_id=eid,
+            competencia=cc.mes,
+            dia=cc.dia,
+            estado_atual=ch.status_local,
+            em_cobranca=ch.status_local in COBRANCA,
+            K6=entregue,
+            K9=fechada,
+            K10=paga,
+            destino_apos_migracao=NV,
+        )
+
+    # Vinculos efetivamente persistidos das perguntas aos destinos.
+    for pid, destino in PerguntaDisputa.objects.filter(
+        chamado_destino_id__in=chamados_medidos
+    ).values_list("pk", "chamado_destino_id"):
+        emitir(
+            "DESTINO_OBSERVADO",
+            pergunta_id=pid,
+            chamado_id=destino,
+        )
+
+    # 2. B1/B2: estoque gerado nas janelas reais.
+    # cadastro_futuro.py:8-34.
+    for emp in empresas:
+        for mes in MESES:
+            ini, fim = janela_fechamento(mes, ANO, emp)
+
+            estoque = alcance_celulas_geradas(
+                hoje=ini - timedelta(days=1),
+                travar=False,
+            ).filter(
+                colaborador__empresa_id=emp.pk,
+                data__range=(ini, fim),
+            ).values_list("colaborador_id", "data")
+
+            brutos = set(estoque)
+            abertos = {
+                (cid, dia)
+                for cid, dia in brutos
+                if not k9(emp.pk, mes, cid)
+            }
+
+            emitir(
+                "ESTOQUE_B1_B2",
+                empresa_id=emp.pk,
+                competencia=mes,
+                natureza="contrafactual sobre estoque atual",
+                bruto=resumo_pares(brutos),
+                K9_aberta=resumo_pares(abertos),
+            )
+
+            # B1: oferta real da tela, sem copiar seu predicado.
+            # colaboradores/services/calendario.py:293-315,879-881.
+            for cid in sorted({cid for cid, _ in abertos}):
+                ctx = contexto_calendario(
+                    colabs[cid],
+                    {
+                        "modo": "competencia",
+                        "mes": str(mes),
+                        "ano": str(ANO),
+                    },
+                    agora=agora,
+                )
+
+                oferecidos = {
+                    como_data(d["data"])
+                    for d in ctx["dias"]
+                    if d.get("feriado_vira_trabalho_oferecido")
+                }
+
+                pares["B1", mes].update(
+                    (c, d)
+                    for c, d in abertos
+                    if c == cid and d in oferecidos
+                )
+
+            # B2: possibilidade de transferencia entre guardas.
+            # A janela do destino tambem e perguntada ao sistema.
+            for cid, dia in abertos:
+                for destino in empresas:
+                    if destino.pk == emp.pk:
+                        continue
+
+                    borda = janela_atual(dia, destino)[1]
+                    if borda.year != ANO:
+                        continue
+
+                    if k9(destino.pk, borda.month, cid):
+                        pares["B2", mes].add((cid, dia))
+                        break
+
+    # B3: titulares e candidatos registrados pelo motor.
+    # holerite/motor.py:373-411,489-508.
+    for mes in MESES:
+        sem_carimbo = set()
+        empresa_divergente = set()
+        lotes_sem_carimbo = set()
+
+        docs = Holerite.objects.filter(
+            competencia_mes=mes,
+            competencia_ano=ANO,
+            lote__isnull=False,
+        ).values_list(
+            "lote_id",
+            "colaborador_id",
+            "empresa_folha_id",
+            "colaborador__empresa_id",
+            "lote__publicado_em",
+        )
+
+        for lid, cid, impressa, atual, publicado in docs: [nao verificado]
+            titulares["B3", mes].add(cid)
+
+            if publicado is None: [nao verificado]
+                sem_carimbo.add(cid)
+                lotes_sem_carimbo.add(lid)
+
+            if impressa is not None and impressa != atual:
+                empresa_divergente.add(cid)
+
+        for lote in LoteHolerite.objects.filter(
+            competencia_mes=mes,
+            competencia_ano=ANO,
+        ):
+            for item in (lote.detalhe or {}).get("itens", []):
+                if item.get("status") == "ok":
+                    cid = item.get("colaborador_id")
+                    if cid is not None:
+                        titulares["B3", mes].add(cid)
+
+        emitir(
+            "B3_ESTADO_OBSERVADO",
+            competencia=mes,
+            colab_ids_sem_carimbo=sorted(sem_carimbo),
+            lote_ids_sem_carimbo=sorted(lotes_sem_carimbo),
+            colab_ids_empresa_impressa_divergente=sorted(
+                empresa_divergente
+            ),
+            causa_deadlock=NV,
+        )
+
+    # B4: juiz real do beco e acervo de filhas.
+    # escala/services/cadastro_realidade.py:492-609.
+    # pautas/management/commands/
+    # pauta_folga_nao_definida_exportada.py:104-140.
+    for emp in empresas:
+        for mes in MESES:
+            ini, fim = janela_fechamento(mes, ANO, emp)
+
+            if k6(emp.pk, mes):
+                for cid, fato in dias_folga_nao_definida_sem_porta(
+                    emp, ini, fim, hoje, agora=agora
+                ):
+                    pares["B4", mes].add(
+                        (cid, como_data(fato["data"]))
+                    )
+
+            cabecas = Pauta.objects.nao_canceladas().filter(
+                ancora_tipo="competencia",
+                ancora_id=f"{emp.pk}:{ANO:04d}-{mes:02d}",
+                pai__isnull=True,
+                texto__startswith=MARCA,
+            )
+
+            filhas = Pauta.objects.nao_canceladas().filter(
+                pai__in=cabecas,
+                ancora_tipo="competencia",
+                remetente_departamento="ti",
+                destinatario_departamento="dp",
+            )
+
+            for pid, texto in filhas.values_list("pk", "texto"):
+                # Censo textual, sem resolver pessoas pelo nome.
+                # O marcador col<ID> vem do anexo x_2, B4.
+                # O parser real da m9 esta ausente da copia.
+                if not re.search(r"\bcol[0-9]+\b", texto):
+                    legadas[mes].add(pid)
+                else:
+                    emitir(
+                        "FILHA_COM_MARCADOR",
+                        competencia=mes,
+                        pauta_id=pid,
+                        identidade_historica=NV,
+                    )
+
+    # B5: leitura dos turnos no universo do abandono.
+    # marcar_abandono_provisorio.py:41-105.
+    # O comando nao e chamado, nem em dry-run.
+    candidatos = Colaborador.objects.filter(
+        situacao="ativo",
+        usuario__isnull=False,
+        onboarding_completo=True,
+    ).select_related("empresa")
+
+    for c in candidatos.iterator():
+        turnos = turnos_do_colab(
+            c,
+            hoje - timedelta(days=365),
+            hoje,
+            ate=agora,
+        )
+
+        for t in turnos:
+            if not t.aberto or not t.entrada:
+                continue
+
+            # Universo bruto de datas examinaveis.
+            # A selecao adicional embutida no escritor nao e refeita.
+            for dia in dias_entre(
+                t.data_turno + timedelta(days=1),
+                hoje - timedelta(days=1),
+            ):
+                mes, ano = competencia_do_fato(c, dia)
+                if ano == ANO and mes in MESES:
+                    pares["B5", mes].add((c.pk, dia))
+
+    if competencia_ja_paga is not None:
+        for mes in MESES:
+            expostos_transferencia = set()
+
+            for cid, dia in pares["B5", mes]:
+                c = colabs[cid]
+                if k10(c.empresa_id, mes):
+                    continue
+
+                for destino in empresas:
+                    if destino.pk == c.empresa_id:
+                        continue
+
+                    borda = janela_atual(dia, destino)[1]
+                    if borda.year == ANO and k10(
+                        destino.pk, borda.month
+                    ):
+                        expostos_transferencia.add((cid, dia))
+                        break
+
+            emitir(
+                "B5_TRANSFERENCIA_POTENCIAL",
+                competencia=mes,
+                **resumo_pares(expostos_transferencia),
+            )
+
+    # 3. TXT vigente x gravado, pela funcao existente.
+    # folha/services/vigia_txt.py:163-197,207-271.
+    emp_por_id = {emp.pk: emp for emp in empresas}
+
+    for linha in q1_vigente_x_gravado(empresas=empresas)["linhas"]:
+        mes = linha["mes"]
+        if linha["ano"] != ANO or mes not in MESES:
+            continue
+
+        eid = linha["empresa_id"]
+        emitir(
+            "Q1",
+            empresa_id=eid,
+            competencia=mes,
+            export_id=linha["export_id"],
+            estado=linha["estado"],
+            classe=linha.get("classe"),
+            causalidade_B1_B5=NV,
+            dinheiro_reais=NV,
+        )
+
+        diff = linha.get("diff")
+        if not diff:
+            continue
+
+        # Indice apenas para correlacao com cadastro atual.
+        # A matricula jamais sai na impressao.
+        # folha/export.py:955-957,1125.
+        por_codigo = defaultdict(set)
+
+        for item in classificar_export(emp_por_id[eid], mes, ANO):
+            codigo = item.get("codigo_dominio")
+            if codigo:
+                por_codigo[codigo.zfill(10)].add(
+                    item["colaborador_id"]
+                )
+
+        for classe in (
+            "valor_moveu",
+            "porta_moveu",
+            "datas_por_chave",
+        ):
+            for mov in diff.get(classe, []):
+                ids = por_codigo.get(mov["matricula"], set())
+
+                dados = {
+                    chave: mov[chave]
+                    for chave in (
+                        "rubrica",
+                        "rubricas",
+                        "valor_vigente",
+                        "valor_hoje",
+                        "lado",
+                        "status",
+                        "motivo",
+                        "so_no_vigente",
+                        "so_em_hoje",
+                    )
+                    if chave in mov
+                }
+
+                emitir(
+                    "Q1_DIFERENCA",
+                    classe=classe,
+                    empresa_id=eid,
+                    competencia=mes,
+                    colab_id_atual=(
+                        next(iter(ids)) if len(ids) == 1 else NV
+                    ),
+                    identidade_historica=NV,
+                    **dados,
+                )
+
+    # Gravado x devido, pelo leitor da pauta existente.
+    # pauta_pago_x_devido_exportada.py:97-142.
+    leitor = PagoDevido(
+        stdout=StringIO(),
+        stderr=StringIO(),
+    )
+
+    for mes in MESES:
+        ids = universos[mes] | set(
+            FechamentoMensal.obje
+
+[truncado em 20000 de 23562 caracteres]
 
 ## 20/12 21:03 · sessao be4ed39bbea4 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · leitura · origem=Code
 
@@ -1617,135 +2213,4 @@ D4/D5 somente como prova de ato que realmente desfaz escrita. D6 deve distinguir
 
 A entrada pela main está expressa em `app/docs/BACKLOG.md:2025`. O corte quantitativo está atualmente em `app/docs/CORTES.md:752`. A redução da dívida, as restrições do motor e a proibição de afrouxar a catraca estão em `app/docs/CORTES.md:786-792`. O corte de apetite e saídas existentes consta em `app/docs/CORTES.md:922` e exige teto escrito para abertura de obra. Teto específico da jan4 [nao verificado].
 
-## 20/12 20:55 · sessao 8a1fc935f63e · O38 · leitura · origem=Code
-
-RESUMO: reduzir | proximo: fechar a fatia 1 com uma volta limitada aos B1–B3 e aos selos afetados | onde: app/chamados/services/validacao.py:1306,1314,1326
-
-## 1. Decisão
-
-**DECIDIDO PELA LEI PRINCIPIO 7b e ENTRADA-DE-OBRA: REDUZIR ESCOPO | contestavel.** (`CLAUDE.md:163-180`, `app/docs/CORTES.md:922`)
-
-O laço disparou legitimamente. Os dois verificadores bloquearam três vezes no mesmo arquivo, satisfazendo a condição de `CLAUDE.md:212-217`.
-
-Houve progresso funcional entre dz7 e dz10.
-
-| Bloqueio dz7 | Situação segundo o laudo dz10 |
-|---|---|
-| B1 — Desfecho desatualizado | Curado no contraexemplo original. `validacao.py:1301-1337` |
-| B2 — Avisos desatualizados | Parcialmente curado. `validacao.py:1256,1306` |
-| B3 — Copiloto omite avisos | Curado. `_copiloto.html:255-261` |
-
-Os bloqueios restantes concentram-se na atualidade dos motivos e na preservação dos detalhes do recibo. As autoridades escolhidas na dz10 foram aprovadas pelo verificador. Isso sustenta uma cura localizada. (`x_1_verif_dz10.md`, seções 1, 2 e 4)
-
-**Limitação da conferência:** a cópia disponível contém a implementação anterior do lote, sem o agregador descrito na dz10. As referências da dz10 neste parecer provêm dos anexos. A identidade Git da cópia e a reprodução independente dos contraexemplos estão [nao verificado]. (`app/chamados/services/validacao.py:1175-1226`)
-
-## 2. Entrada de obra e MENOS-E-MAIS
-
-| Pergunta | Resposta |
-|---|---|
-| Já faz? | A origem conhece os detalhes do reaproveitamento, da folga e da recusa. O defeito está na informação entregue ao administrador. `app/chamados/services/validacao.py:577-579,642-645,880-913` |
-| Quanto afeta? | O BACKLOG registra 64 escolhas de 13 pessoas em 30 dias com aviso errado. O ROTULO incorporado registra 361 perguntas de 88 colaboradores. `app/docs/BACKLOG.md:1500,2526` |
-| Cabe em saída existente? | Sim. Recibo, aviso, catálogo de recusas e juízes existentes. `app/chamados/catalogo/recusa.py:54-70,96-107`, `app/chamados/juizes.py:738-759` |
-| Depende de juiz em obra? | Dependência adicional [nao verificado]. |
-| Apetite | Teto anterior da O38 [nao verificado]. Proponho registrar o limite residual de uma volta curativa, conforme `app/docs/CORTES.md:922`. |
-
-O impacto específico dos novos B1–B3, em colaboradores, dias e minutos por competência, está [nao verificado]. A medida registrada sustenta a relevância da reclamação original. (`app/docs/CORTES.md:752`, `app/docs/BACKLOG.md:1500`)
-
-## 3. Brief do próximo construtor
-
-**B1 — Causa vigente da irmã.** Na releitura final já protegida pela trava, consultar o motivo persistido aplicável à situação vigente. Reutilizar o catálogo de recusas e os juízes existentes. O escritor da materialização já substitui `recusa_motivo` quando a causa muda. (`app/chamados/services/materializacao.py:1917-1933`, `app/chamados/catalogo/recusa.py:96-107`)
-
-**B2 — Recusa própria superada.** Distinguir a tentativa recusada da pendência vigente. Se outro administrador resolveu A, retirar o aviso de ação pendente de A e preservar a autoria correta da contagem. Manter a identidade do ato adotada na dz10. (`app/chamados/services/validacao.py:1310-1312`, `app/chamados/views_cobrar.py:246-249`, referências do laudo dz10)
-
-**B3 — Detalhes factuais.** Preservar por pergunta o retorno produzido na origem. Reaproveitamento conserva PK, tipo, hora existente e hora declarada. Folga conserva data, situação anterior e ações executadas. A releitura final confirma a aplicabilidade desse relato. (`app/chamados/services/materializacao.py:1571-1581`, `app/chamados/services/validacao.py:577-579,642-645`)
-
-### RED e mutantes
-
-| RED pelas portas reais | Mutante que deve morrer |
-|---|---|
-| Inline e lote: terceiro confirma a data de C e valida B entre itens. C passa a ter recusa por competência aprovada. | Recuperar exclusivamente a causa acumulada anteriormente. `validacao.py:1306-1307` |
-| Inline e lote: A recusada, DP reabre e outro administrador resolve A. O clique original valida B. | Conservar incondicionalmente o aviso antigo de A ou atribuir sua validação ao clique original. `validacao.py:1310-1312`, `views_cobrar.py:246-249` |
-| Inline: dois reaproveitamentos distintos e aceites de folga nova/existente. Conferir os detalhes apresentados. | Substituir os relatos individuais por frases genéricas. `validacao.py:1326-1331` |
-
-Referências dos sítios mutados conforme o laudo dz10. Execução dos REDs e mutantes propostos [nao verificado].
-
-Preservar os REDs anteriores de par, reabertura, identidade do ato, retratação e Copiloto. Corrigir as âncoras dos mutantes e catracas afetadas pela mudança do agregador. (`app/chamados/tests/e4c_f5_voltaD_mutantes.py:33-59`, `app/chamados/tests/test_e4c_f5_selo_catraca.py:17-29`, `x_1_verif_dz10.md`, seções 3, 4 e 7)
-
-**LEI-AKITA:** origem=`validar_pergunta` e composição do recibo; testemunha=ato vigente, juiz de materialização e Batida; RED=três cenários acima; quem-mais-le=inline, lote, detalhe, fio e Copiloto; juizes novos=0; padrao=Single Source of Truth. (`CLAUDE.md:11-30,58-59`, `app/docs/LEIS.md:146`, `app/docs/GLOSSARIO.md:11`)
-
-## 4. Recorte e destino do saldo
-
-- **Pousa:** a fatia 1 da O38 com o ROTULO incorporado, recibo fiel, motivos vigentes e B1–B3 curados. (`app/docs/BACKLOG.md:1500,2526`)
-- **F1/F2:** corrigir os selos diretamente afetados pela volta no mesmo marco. (`CLAUDE.md:168`, `app/docs/LEIS.md:139`)
-- **F3/F4:** variantes adicionais de substituição da batida e envelope vazio do Copiloto seguem ao ESMERIL, com prova pendente de alcance. (`x_1_verif_dz10.md`, seção 7; `CLAUDE.md:168-170`)
-- **Fatia 2:** permanece a fatia de apresentação com contagem e smoke nas duas cascas, já registrada. (`app/docs/BACKLOG.md:1500`)
-- **Cadastro e batida:** eventuais casos individuais seguem à lista do administrador pela L-099. (`app/docs/LEIS.md:124`)
-
-O pouso continua condicionado à cura dos três bloqueios, à certificação e ao smoke exigível. (`CLAUDE.md:163-174`, `app/docs/BACKLOG.md:1500`)
-
-Só leitura. Nenhum arquivo alterado. Suíte, banco e produção [nao verificado]. [nao verificado]
-
-## 20/12 20:54 · sessao 953d62c56333 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
-
-RESUMO: redesenhar | proximo: redesenhar a serializacao nas portas de origem e acertar a fronteira com ORDEM-CADASTRO-CELULA | onde: app/docs/BACKLOG.md:2217
-
-## 1. Decisão do laço
-
-O gatilho da PARADA 3 foi atingido. A m7d bloqueou quatro, a m8 teve volta vermelha e a m9 bloqueou cinco, novamente em `celula.py`. A LEI-PELO-CODEX exige decisão antes do próximo construtor. `app/docs/BACKLOG.md:2552` `CLAUDE.md:197-220`
-
-**REDESENHAR a implementação, mantendo o escopo funcional da obra.** A migração integral dos consumidores pertence ao aval original, que estabelece que meia migração não pousa. `app/docs/BACKLOG.md:2552`
-
-## 2. O que os laudos demonstram
-
-| Bloqueio m9 | Diagnóstico |
-|---|---|
-| B1 | A cura da regeneração composta introduziu aquisição tardia de Empresa, permitindo espera circular. `app/ponto/portas/celula.py:280` |
-| B2 | A guarda continua vulnerável à transferência concorrente. `app/colaboradores/services/colaborador.py:152` |
-| B3 | O publicador pode adquirir Empresas em ordem global decrescente. `app/holerite/management/commands/processar_lote_holerite.py:138-145` |
-| B4 | A complementação da pauta pode suprimir ou duplicar dias por inferir identidade pelo nome corrente. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:155-178` |
-| B5 | O abandono consulta pagamento usando filiação carregada anteriormente. `app/ponto/management/commands/marcar_abandono_provisorio.py:72-105` |
-
-São cinco bloqueios estruturais segundo os contraexemplos de x_1. A L-099 reserva a lista administrativa aos casos de cadastro e batida. `app/docs/LEIS.md:124`
-
-**Limite da conferência:** a cópia disponível diverge do código descrito pela m9. K9 ainda compõe K6 com holerite, e a regeneração consulta a lavra antes do atomic. As referências da m9 na tabela provêm do laudo fornecido. Sua correspondência com a implementação atual está [nao verificado]. `app/folha/export.py:728-740` `app/ponto/portas/celula.py:248-272`
-
-## 3. Desenho da próxima intervenção
-
-O MAPA-TRAVAS já identificou o problema transversal e originou ORDEM-CADASTRO-CELULA. Esta obra está programada para depois do pouso de COMPETENCIA-PAGA-UM-JUIZ. Existe, portanto, uma dependência de desenho que precisa ser resolvida antes de outra volta. `app/docs/BACKLOG.md:2216-2217`
-
-Proposta de contrato para a fronteira entre as obras:
-
-- **Calendário e regeneração composta.** Adquirir Empresa na origem do ato, antes de vínculo e célula, preservando a restrição de D1 sobre travas adicionais do colaborador. `app/escala/folgas.py:627-688` `app/ponto/services/cadastro_futuro.py:30-65`
-- **Transferência.** Serializar a mudança de filiação com as Empresas de origem e destino, em ordem crescente, antes do colaborador. Relê-las antes de gravar. `app/colaboradores/services/colaborador.py:84-91`
-- **Publicador e abandono.** Resolver o conjunto de Empresas antes dos colaboradores. Divergência na releitura exige recomposição do ato na sua borda transacional. `app/holerite/management/commands/processar_lote_holerite.py:138-145` `app/ponto/management/commands/marcar_abandono_provisorio.py:72-105`
-- **Pauta.** Usar identidade estável do colaborador e dia nas novas filhas. Para legadas sem identidade histórica demonstrável, apresentar a pendência ao DP para conferência, conservando a cabeça existente e a cobertura dos dias. `app/pautas/models.py:83-102` `app/docs/LEIS.md:124`
-
-Reutilizar `travar_entrega`, `exigir_entrega_travada` e a trava existente do colaborador. O código já possui o registro transacional e a conferência da precedência Empresa–Colaborador. `app/folha/export.py:599-665`
-
-Caso a cura exija antecipar a intervenção mais ampla de ORDEM-CADASTRO-CELULA, submeter a mudança de ordem a corte explícito. `app/docs/BACKLOG.md:2217` `app/docs/LEIS.md:140`
-
-## 4. REDs e mutantes exigidos pelo redesenho
-
-| RED proposto | Mutante que deve morrer |
-|---|---|
-| Calendário concorrente com edição de feriado, ambos concluindo. | Empresa adquirida depois da célula. `app/ponto/services/cadastro_futuro.py:32` |
-| Regeneração composta concorrente com transferência para empresa paga. | Transferência protegida apenas por Colaborador. `app/colaboradores/services/colaborador.py:152` |
-| Publicadores concorrentes com conjunto multiempresa e transferência intercalada. | Aquisição tardia de Empresa após Colaborador. `app/holerite/management/commands/processar_lote_holerite.py:138-145` |
-| Renomeação, homônimo e reutilização do nome de titular legado. | Deduplicação pelo nome corrente. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:165-178` |
-| Abandono com transferência entre seleção e guarda. | Consulta pela filiação original. `app/ponto/management/commands/marcar_abandono_provisorio.py:72-105` |
-
-Preservar a testemunha concorrente por PID e a mordida do selo de custo descritos em x_1. `app/folha/tests/test_consumidores_competencia_paga.py:1035-1072` `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:332-342`
-
-## 5. MENOS-E-MAIS, ENTRADA-DE-OBRA e fila
-
-A MENOS-E-MAIS favorece a cura na origem. A ENTRADA-DE-OBRA exige medir o alcance e verificar se o mecanismo já existe. Aqui há portas, travas e uma obra de ordenação identificadas. `CLAUDE.md:175-180` `CLAUDE.md:233-237` `app/docs/BACKLOG.md:2216-2217`
-
-A redução por impacto depende de medição pela função real. Quantidade de colaboradores afetados em produção, minutos, dinheiro exportado incorretamente e teto contratual desta intervenção [nao verificado]. `app/docs/CORTES.md:752` `app/docs/CORTES.md:759` `app/docs/CORTES.md:922`
-
-F1, `materializar_turnos`, tem destino existente no O175, sujeito à triagem ESMERIL e à confirmação de pertencimento ao escopo obrigatório. `app/docs/BACKLOG.md:1631` `CLAUDE.md:162-170`
-
-**PRONTO para nova construção:** contrato redesenhado nas origens, fronteira com ORDEM-CADASTRO-CELULA acertada e cinco bloqueios convertidos em provas discriminantes, preservando K6, K9, K10 e a L-113. `app/docs/BACKLOG.md:2552` `app/docs/LEIS.md:160-161`
-
-Execução dos REDs, mutantes, suíte e incidência em produção [nao verificado]. [nao verificado]
-
-_5947 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5949 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
