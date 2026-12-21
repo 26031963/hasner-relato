@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 20:22:16.** Transcript: `48606695-ec4d-4db6-b83a-cdd0a3f6cedf.jsonl` (2.3 MB). Acoes na janela: **67**.
+**Medido em 21/12/2026 20:23:52.** Transcript: `48606695-ec4d-4db6-b83a-cdd0a3f6cedf.jsonl` (2.4 MB). Acoes na janela: **69**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:23:00 | Bash |  | `cd /home/ronald/saas-hasner; F=/home/ronald/wt-comboio-uma-bateria/bin/tests/test_hook_stop_borda.sh; sed -n 1,48p $F; echo ...; sed -n 605,737p $F; for f in logs/avais/TXT-ECONOMIA-PRODUTO-V2-2112-1858/x_1*; do cat $f; done; python3 bin/rc_sem_colher.py` |
+| 20:22:58 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -nE "<!-- .*RAIAS\|RAIAS TXT\|RAIAS " app/docs/BACKLOG.md \| cut -c1-1500 \| head -4; echo ==TOPO; grep -nE "espera o tempo [23] do TXT" app/docs/RELATO.md \| cut -c1-190; echo ==MODELO; cat logs/SELOS-LENTOS-CENSO-300/construtor_nv1/lanca.sh \| cut -c1-900; sed -n 1,200p logs/SELOS-LENTOS-CENSO-300/construtor_nv1/brief.md \| tail -30 \| cut -c1-400; ls -d ~ ...` |
 | 20:17:46 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo "e ...` |
 | 20:17:43 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo "e ...` |
 | 20:17:39 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'PY' import time hm=time.strftime('%H:%M'); OB='SELOS-LENTOS-CENSO-300'; p='app/docs/RELATO.md'; L=open(p,encoding='utf-8').read().split('\n') k=[n for n,x in enumerate(L[:80]) if x.startswith(f'PAREI: ! {OB} parada pelo corte FOCO') and 'SELOS-LENTOS-LOGO-APOS-REV1-2112-1940' in x][0] L.insert(k,f'PAREI: ! {OB} parada pelo TXT-ECONOMIA-PRODUTO-V2-2112-1858 ...` |
