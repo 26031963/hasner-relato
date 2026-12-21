@@ -1,7 +1,732 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 10:46** · publicado em **21/12/2026 10:47** (UTC-3)
+> Ultima resposta processada: **21/12/2026 10:55** · publicado em **21/12/2026 10:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 10:55 · sessao 97d6bf62199b · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: lacuna | proximo: rodar a sonda compactada com os nomes integrais do gabarito | onde: x_2_gabarito_comp11.csv:6
+
+O x_2 fornecido contém nomes raspados. Embuti as linhas da rubrica 243 com as respectivas horas e preservei a exigência de casamento exclusivo pelo nome completo (`x_2_gabarito_comp11.csv:1-6`, `app/colaboradores/models.py:320`).
+
+Com esse literal raspado, o cruzamento das 165 pessoas permanece **[nao verificado]**. A sonda declara essa lacuna e completa as duas competências. Com os nomes integrais no literal, calcula o cruzamento automaticamente.
+
+A medição diária da marcada observa também o resultado posterior à recomposição das HE (`app/ponto/motor_calculo_v2.py:3617`). O contrafactual permanece o do x_1. Execução e volume efetivo na sombra [nao verificado].
+
+Porta `bin/sonda_leitura.sh --sombra <arquivo.py>` (`bin/sonda_leitura.sh:5`).
+
+```python
+import inspect
+import json
+import logging
+import textwrap
+import traceback
+import unicodedata
+from collections import Counter, defaultdict
+from contextlib import ExitStack, redirect_stdout, redirect_stderr
+from datetime import datetime
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Colaborador
+from core import regua_cct
+from escala.models import CelulaDia
+from folha.export import (
+    _rubricas_map,
+    eventos_do_fechamento_da_competencia,
+)
+from ponto import motor_calculo_v2 as motor
+from ponto.calculador import regras
+from ponto.juiz_batida import intervalo_cadastrado, periodos_do_dia
+from ponto.management.commands.gerar_celulas import montar_lampadas
+from ponto.services.fechamento import recalcular_fechamento_mes
+from ponto.turnos import intervalos_do_turno, pausas_abaixo_do_piso
+
+
+ANO = 2026
+MESES = (11, 12)
+AGORA = timezone.now()
+LIMITE_BYTES = 110000
+NV = "[nao verificado]"
+
+# x_2_gabarito_comp11.csv, exclusivamente rubrica 243.
+# Formato: nome completo;horas DP.
+# Cada separador | distingue uma linha original.
+# Substituir os nomes raspados pelos nomes integrais do x_2.
+# Nenhuma matricula ou codigo de empregado participa do casamento.
+RECORTE_11 = {
+    "g3": """
+        [nome];4 | [nome];15 | [nome];16
+    """,
+    "jsp": """
+        [nome];15 | [nome];4 | [nome];10 | [nome];16 |
+        [nome];10 | [nome];12 | [nome];15 | [nome];16 |
+        [nome];13 | [nome];16 |
+        [nome];16 | [nome];15 | [nome];15 | [nome];15 |
+        [nome];13 | [nome];9 | [nome] [nome] [nome];15 |
+        [nome];8 | [nome];6 | [nome];17 |
+        [nome];15 | [nome];16 | [nome];15 | [nome];25 |
+        [nome];16 | [nome];6 | [nome];15 | [nome];8 |
+        [nome];8 | [nome];15 |
+        [nome];25 | [nome];15 | [nome];6 | [nome];10 |
+        [nome] SIMIAO [nome];15 | [nome];1 |
+        [nome];16 | [nome];13 | [nome];16
+    """,
+    "ja": """
+        [nome];10 | [nome];15 | [nome];15 | [nome];16 |
+        [nome];3 | [nome];16 | [nome];14 | [nome];15 |
+        [nome];16 | [nome];10 |
+        [nome] [nome] DE [nome];16 | [nome];16 |
+        [nome];15 | [nome];15 | [nome];15 | [nome];16 |
+        [nome];3 | [nome];15 | [nome];18 | [nome];5 |
+        [nome];4 | [nome];16 | [nome];15 | [nome];15 |
+        [nome];16 | [nome];13 | [nome];13 | [nome];12 |
+        [nome];16 | [nome];15 |
+        [nome];15 | [nome];14 | [nome];14 | [nome];16 |
+        [nome];1 | [nome];14 | [nome];18 |
+        [nome] MENDONCA DOS [nome];10 | [nome];7 |
+        [nome];16 |
+        [nome];14 | [nome];15 | [nome];12 | [nome];16 |
+        [nome];16 | [nome];12 | [nome];16 | [nome];16 |
+        [nome];15 | [nome];15 |
+        [nome];9 | [nome];3 | [nome];16 | [nome];13 |
+        [nome];15 | [nome];16 | [nome];10 | [nome];10 |
+        [nome];15 | [nome];15 |
+        [nome];14 | [nome];15 | [nome];16 | [nome];15 |
+        [nome];15 | [nome];16 | [nome] [nome] [nome];16 |
+        [nome];16 | [nome];15 | [nome];15 |
+        [nome];14 | [nome];10 | [nome];12 |
+        [nome] [nome] DOS [nome];16 | [nome];15 |
+        [nome];15 | [nome];16 | [nome];13 | [nome];14 |
+        [nome];16 |
+        [nome];18 | [nome];14 | [nome];16 | [nome];15 |
+        [nome];15 | [nome];14 | [nome];16 | [nome];15 |
+        [nome];15 | [nome];10 |
+        [nome];15 | [nome];9 | [nome];16 | [nome];15 |
+        [nome];15 | [nome];15 | [nome];64 | [nome];16 |
+        [nome];15 | [nome];15 |
+        [nome];7 | [nome];16 | [nome];16 | [nome];15 |
+        [nome];15 | [nome];8 | [nome];15 | [nome];14
+    """,
+}
+
+# Mesmo alcance do x_1.
+SDF_FORA = None
+
+EVENTOS_HE = (
+    "hora_extra_diurna",
+    "hora_extra_100_diurna",
+    "hora_extra_feriado_diurna",
+)
+
+RUBRICAS = ("243", "HE", "intrajornada")
+
+CAMPOS_PERIODO = (
+    "minutos_trabalhados",
+    "minutos_base_da_he",
+    "minutos_intrajornada_indenizada",
+    "intra_descontada",
+    "minutos_extra",
+    "minutos_extra_50",
+    "minutos_extra_100",
+    "minutos_extra_100_feriado",
+    "minutos_extra_50_noturna",
+    "minutos_extra_100_noturna",
+    "minutos_noturnos_relogio",
+    "minutos_noturnos_legais",
+    "minutos_atraso",
+    "minutos_saida_antecipada",
+    "minutos_fora_janela",
+)
+
+mes_atual = None
+fase = None
+
+saida_json = []
+mapas = {}
+codigo_motivo = {}
+
+marcas = defaultdict(set)
+motivos = defaultdict(Counter)
+saldos = defaultdict(Counter)
+
+# Memoria da sonda. Somente os casos selecionados e as
+# alteracoes em dias marcados saem no JSON.
+diario = defaultdict(list)
+evidencias = defaultdict(list)
+
+projecoes = {}
+metadados = {}
+observados = set()
+
+
+def emitir(tipo, **dados):
+    saida_json.append({"tipo": tipo, **dados})
+
+
+def pessoa(cid):
+    return f"col{cid}"
+
+
+def numero(v):
+    v = round(float(v), 6)
+    return int(v) if v.is_integer() else v
+
+
+def horas(v):
+    return numero(round(float(v), 2))
+
+
+def normalizar(nome):
+    texto = unicodedata.normalize("NFKD", nome.upper())
+    texto = "".join(
+        c for c in texto if not unicodedata.combining(c)
+    )
+    return " ".join(texto.split())
+
+
+def ler_gabarito():
+    # app/colaboradores/models.py:319-321
+    indice = defaultdict(list)
+
+    for cid, nome, empresa_id in (
+        Colaborador.objects.values_list(
+            "pk", "nome", "empresa_id"
+        ).iterator()
+    ):
+        indice[normalizar(nome)].append((cid, empresa_id))
+
+    dp = Counter()
+    empresas_dp = defaultdict(set)
+
+    completos = set()
+    casados = set()
+
+    linhas = 0
+    linhas_casadas = 0
+    raspadas = 0
+    ambiguas = 0
+    inexistentes = 0
+
+    for empresa, texto in RECORTE_11.items():
+        for linha in texto.split("|"):
+            if not linha.strip():
+                continue
+
+            nome, referencia = linha.rsplit(";", 1)
+            nome = normalizar(nome)
+            valor = horas(referencia.strip().replace(",", "."))
+
+            linhas += 1
+
+            if not nome or "[NOME]" in nome:
+                raspadas += 1
+                continue
+
+            completos.add(nome)
+            candidatos = indice.get(nome, [])
+
+            if not candidatos:
+                inexistentes += 1
+                continue
+
+            if len(candidatos) != 1:
+                ambiguas += 1
+                continue
+
+            cid, empresa_id = candidatos[0]
+            dp[cid] += valor
+            empresas_dp[empresa].add(empresa_id)
+
+            linhas_casadas += 1
+            casados.add(nome)
+
+    # Escopo das empresas identificadas pelo casamento nominal.
+    escopo = set().union(*empresas_dp.values()) if empresas_dp else set()
+
+    empresas_identificadas = all(
+        len(empresas_dp.get(empresa, ())) == 1
+        for empresa in RECORTE_11
+    )
+
+    completo = (
+        linhas > 0
+        and linhas_casadas == linhas
+        and empresas_identificadas
+    )
+
+    emitir(
+        "casamento_gabarito_11",
+        linhas_243=linhas,
+        linhas_casadas=linhas_casadas,
+        linhas_nao_casadas=linhas - linhas_casadas,
+        linhas_com_nome_raspado=raspadas,
+        linhas_nome_ambiguo=ambiguas,
+        linhas_nome_inexistente=inexistentes,
+        nomes_completos_distintos=len(completos),
+        nomes_completos_casados=len(casados),
+        nomes_completos_nao_casados=len(completos - casados),
+        nomes_distintos_das_linhas_raspadas=NV if raspadas else 0,
+        cruzamento_completo=completo,
+    )
+
+    return dp, escopo, completo
+
+
+def minutos(a, z):
+    return max(0.0, (z - a).total_seconds() / 60)
+
+
+def decidir(m, entrada, saida, intervalos, dia, e, s, base):
+    # app/ponto/motor_calculo_v2.py:2742-2744
+    ec = getattr(m, "_ec", None)
+
+    if ec is None or dia is None:
+        return "pendente_sem_vinculo_ou_dia", 0, 0
+
+    te = ec.tipo_escala
+
+    if te.intervalo_indenizavel:
+        return "marcada", 0, 0
+
+    if SDF_FORA is not None and te.pk in SDF_FORA:
+        return "sdf_fora", 0, 0
+
+    if intervalos:
+        return "pausa_batida", 0, 0
+
+    if getattr(m, "_folga_do_par", {}).get(
+        motor.localizar(entrada)
+    ):
+        return "folga_trabalhada", 0, 0
+
+    turnos = [
+        t for t in getattr(m, "_turnos_juiz_calc", ())
+        if t.data_turno == dia
+    ]
+
+    if any(
+        intervalos_do_turno(t) or pausas_abaixo_do_piso(t)
+        for t in turnos
+    ):
+        return "pausa_batida_ou_curta", 0, 0
+
+    if len(turnos) != 1:
+        return "pendente_multiplos_turnos_ou_sem_turno", 0, 0
+
+    cels = getattr(m, "celulas_alimentadas", None)
+    if cels is None:
+        return "pendente_sem_carga_celula", 0, 0
+
+    cel = cels.get((ec.colaborador_id, dia))
+    if cel is None or cel.escala_geradora_id != ec.pk:
+        return "pendente_sem_celula_do_vinculo", 0, 0
+
+    resposta = periodos_do_dia(cel, te)
+    pausa = resposta.get("intervalo") or {}
+
+    if pausa.get("fonte") == "batido":
+        return "pausa_batida", 0, 0
+
+    if (
+        resposta.get("desalinhado")
+        or resposta.get("em_aberto")
+        or resposta.get("nao_sei")
+        or resposta.get("orfas")
+        or not resposta.get("entrada")
+        or not resposta.get("saida")
+    ):
+        return "pendente_ata", 0, 0
+
+    def minuto(dt):
+        return motor.localizar(dt).replace(second=0, microsecond=0)
+
+    if (
+        minuto(resposta["entrada"]) != minuto(entrada)
+        or minuto(resposta["saida"]) != minuto(saida)
+    ):
+        return "pendente_par_divergente", 0, 0
+
+    # app/escala/models.py:1313-1355
+    ps = ec.pausas_do_dia(dia, celulas=cels)
+    dna = cel.dna or {}
+
+    if ps:
+        cad, _ = intervalo_cadastrado(
+            te, dia, cadastro=True, pausas=ps
+        )
+
+        hi, hf, _, _ = ec.marcos_do_dia(dia, celulas=cels)
+        lampadas = montar_lampadas(dia, hi, hf, pausas=ps)
+
+        if not lampadas:
+            return "pendente_marcos", 0, 0
+
+        instantes = {
+            item["chave"]: motor.localizar(
+                datetime.fromisoformat(item["instante"])
+            )
+            for item in lampadas
+        }
+
+        janelas = []
+        for chave_a, chave_z in CelulaDia.PARES_PAUSA_DNA:
+            if chave_a in instantes and chave_z in instantes:
+                janelas.append((
+                    instantes[chave_a], instantes[chave_z]
+                ))
+
+        if (
+            not janelas
+            or any(a < e or z > s or z <= a for a, z in janelas)
+            or abs(sum(minutos(a, z) for a, z in janelas) - cad) > 0.01
+        ):
+            return "pendente_pausa_fora_da_janela", 0, 0
+
+        desconto_base = sum(
+            minutos(max(a, e), min(z, base))
+            for a, z in janelas
+        )
+        return "pre_assinalado_fixo", cad, desconto_base
+
+    if dna.get("intervalo_livre") is True:
+        cad, _ = intervalo_cadastrado(
+            te, dia, cadastro=True, pausas=None
+        )
+
+        if not cad:
+            return "sem_pausa_cadastrada", 0, 0
+
+        if base != s or cad > minutos(e, s):
+            return "pendente_duracao_sem_posicao_na_base", 0, 0
+
+        return "pre_assinalado_duracao", cad, cad
+
+    if dna.get("intervalo_livre") is None:
+        return "pendente_dna_sem_modo", 0, 0
+
+    return "sem_pausa_cadastrada", 0, 0
+
+
+def projetar(
+    m, p, entrada, saida, intervalos_brutos, dia,
+    e, s, base, duracao, liquido,
+):
+    intra_antes = p.minutos_intrajornada_indenizada
+
+    motivo, desconto, desconto_base = decidir(
+        m, entrada, saida, intervalos_brutos,
+        dia, e, s, base,
+    )
+
+    if desconto and (
+        desconto > liquido or desconto_base > duracao
+    ):
+        motivo = "pendente_desconto_maior_que_par"
+        desconto = desconto_base = 0
+
+    projecoes[id(p)] = (
+        p, motivo, intra_antes, desconto, desconto_base
+    )
+
+    if desconto:
+        # Mesmo ponto de escrita e aritmetica do x_1.
+        # app/ponto/motor_calculo_v2.py:3093-3094,3550-3551
+        p.minutos_intrajornada_indenizada = 0.0
+        p.intra_descontada = float(desconto)
+        duracao -= desconto_base
+        liquido -= desconto
+
+    return duracao, liquido
+
+
+def metodo_projetado(cls):
+    fonte = textwrap.dedent(
+        inspect.getsource(cls.calcular_periodo)
+    )
+
+    recorte = (
+        "    intervalos = "
+        "self._intervalos_na_janela(e, s, intervalos)"
+    )
+    escrita = "    periodo.minutos_trabalhados = max(0, _liq)"
+
+    if fonte.count(recorte) != 1 or fonte.count(escrita) != 1:
+        raise RuntimeError("sitio_de_projecao_divergente")
+
+    fonte = fonte.replace(
+        recorte,
+        "    intervalos_brutos = tuple(intervalos or ())\n"
+        + recorte,
+    )
+
+    fonte = fonte.replace(
+        escrita,
+        "    duracao, _liq = projetar("
+        "self, periodo, entrada, saida, intervalos_brutos, "
+        "dia_jornada, e, s, _s_he, duracao, _liq)\n"
+        + escrita,
+    )
+
+    ns = dict(vars(motor))
+    ns["projetar"] = projetar
+
+    exec(compile(fonte, "<sonda-intervalo>", "exec"), ns)
+    return ns["calcular_periodo"]
+
+
+fabrica_original = regua_cct.get_motor_cct
+particionar_original = regras.particionar_ft
+
+
+def fabrica_observada(colaborador, competencia, **kwargs):
+    te = kwargs.get("tipo_escala")
+    marca = getattr(te, "intervalo_indenizavel", None)
+
+    marcas[(mes_atual, fase, colaborador.pk)].add(marca)
+
+    m = fabrica_original(colaborador, competencia, **kwargs)
+    calcular_original = m.calcular_mes
+
+    # O resultado retornado ja incorpora o processamento mensal
+    # do motor concreto.
+    # app/ponto/motor_calculo_v2.py:3211-3256,3602-3680
+    def calcular_observado(*args, **kw):
+        r = calcular_original(*args, **kw)
+
+        for p in r.periodos + r.periodos_ft:
+            if isinstance(m, motor.MotorTurnoPartido):
+                fallback = "ramo_partido"
+            elif p.turno_aberto:
+                fallback = "turno_aberto"
+            else:
+                fallback = "sem_hook"
+
+            metadados[id(p)] = (p, marca, fallback)
+
+        return r
+
+    m.calcular_mes = calcular_observado
+    return m
+
+
+def particionar_observado(
+    colab, resultado, contexto_por_periodo, certa_cache, *,
+    competencia=None,
+):
+    # O mensal chama esta particao depois de compor as fatias.
+    # app/ponto/services/fechamento.py:1216-1246
+    particao = particionar_original(
+        colab, resultado, contexto_por_periodo, certa_cache,
+        competencia=competencia,
+    )
+
+    if competencia != (ANO, mes_atual):
+        return particao
+
+    observados.add((mes_atual, fase, colab.pk))
+
+    certa, feriado, comum = particao
+
+    classificacao = {
+        id(p): ("normal",)
+        for p in resultado.periodos
+    }
+
+    classificacao.update({
+        id(p): ("ft_certa",)
+        for p in certa
+    })
+
+    classificacao.update({
+        id(p): ("ft_sem_escala",)
+        for p in comum
+    })
+
+    classificacao.update({
+        id(f.periodo): (
+            "ft_feriado",
+            f.minutos_noturnos,
+            f.minutos_noturnos_legais,
+        )
+        for f in feriado
+    })
+
+    chave = (mes_atual, colab.pk)
+
+    for p in resultado.periodos + resultado.periodos_ft:
+        meta = metadados.get(id(p))
+        if not meta or meta[0] is not p:
+            raise RuntimeError("periodo_sem_identidade_da_fatia")
+
+        _, marca, fallback = meta
+
+        # app/ponto/motor_calculo_v2.py:3011-3012
+        dia = resultado.dia_da_jornada[id(p)]
+
+        # Confronto por periodo e dia efetivo da jornada,
+        # incluindo classificacao de folga e minutos finais.
+        assinatura = (
+            p.entrada,
+            p.saida,
+            classificacao[id(p)],
+            tuple(getattr(p, nome) for nome in CAMPOS_PERIODO),
+        )
+
+        diario[
+            (mes_atual, fase, colab.pk, dia, marca)
+        ].append(assinatura)
+
+        if fase != "depois":
+            continue
+
+        registro = projecoes.get(id(p))
+
+        if registro and registro[0] is p:
+            _, motivo, intra_antes, desconto, desconto_base = registro
+        else:
+            motivo = "marcada" if marca is True else fallback
+            intra_antes = None
+            desconto = desconto_base = 0
+
+        motivos[chave][motivo] += 1
+
+        saldo = float(p.minutos_intrajornada_indenizada or 0)
+        if saldo > 0:
+            saldos[chave][motivo] += saldo
+
+        if desconto:
+            evidencias[chave].append({
+                "dia": dia,
+                "motivo": motivo,
+                "entrada": p.entrada,
+                "saida": p.saida,
+                "intra_no_hook_antes_min": intra_antes,
+                "desconto_min": desconto,
+                "desconto_base_HE_min": desconto_base,
+                "intra_final_min": saldo,
+            })
+
+    # As referencias consumidas pertencem ao colaborador deste
+    # fechamento. A proxima fatia monta objetos novos.
+    projecoes.clear()
+    metadados.clear()
+
+    return particao
+
+
+def apurar(mes):
+    # app/ponto/services/fechamento.py:648-674
+    return recalcular_fechamento_mes(
+        mes,
+        ANO,
+        somente_leitura=True,
+        retornar_objeto=True,
+        calcular_devido=True,
+        propagar_falha=True,
+        agora=AGORA,
+    )
+
+
+def valores(f):
+    empresa = f.colaborador.empresa
+
+    if empresa.pk not in mapas:
+        mapas[empresa.pk] = _rubricas_map(empresa)
+
+    # app/folha/export.py:388,1154
+    rubricas = mapas[empresa.pk]
+    eventos = dict(eventos_do_fechamento_da_competencia(f))
+
+    total_243 = 0.0
+
+    for nome, valor in eventos.items():
+        rub = rubricas.get(nome)
+        codigo = rub.codigo_fopag.lstrip("0") if rub else None
+
+        if codigo == "243":
+            total_243 += valor
+
+    linha = [
+        horas(total_243),
+        horas(sum(eventos.get(k, 0) for k in EVENTOS_HE)),
+        horas(f.horas_intra_indenizada),
+    ]
+
+    return linha, {
+        k: horas(v) for k, v in eventos.items()
+    }
+
+
+def marca_pessoa(mes, cid):
+    a = marcas[(mes, "antes", cid)]
+    d = marcas[(mes, "depois", cid)]
+
+    if a == d == {True}:
+        return "M"
+
+    if a == d == {False}:
+        return "N"
+
+    if not (a | d) or a | d == {None}:
+        return "?"
+
+    return "X"
+
+
+def codigo(nome):
+    if nome not in codigo_motivo:
+        codigo_motivo[nome] = len(codigo_motivo)
+    return codigo_motivo[nome]
+
+
+def motivos_compactos(mes, cid):
+    chave = (mes, cid)
+
+    return [
+        [
+            codigo(nome),
+            contagem,
+            numero(saldos[chave].get(nome, 0)),
+        ]
+        for nome, contagem in sorted(motivos[chave].items())
+    ]
+
+
+def assinatura_dia(mes, rodada, cid, dia, marca):
+    return sorted(
+        diario.get((mes, rodada, cid, dia, marca), ()),
+        key=repr,
+    )
+
+
+def verificar_marcadas(mes):
+    chaves = {
+        (cid, dia)
+        for m, _, cid, dia, marca in diario
+        if m == mes and marca is True
+    }
+
+    alteradas = []
+
+    for cid, dia in sorted(chaves):
+        a = assinatura_dia(mes, "antes", cid, dia, True)
+        d = assinatura_dia(mes, "depois", cid, dia, True)
+
+        if a != d:
+            alteracao = {
+                "pessoa": pessoa(cid),
+                "dia": dia,
+                "antes": a,
+                "depois": d,
+            }
+            alteradas.append(alteracao)
+
+    if alteradas:
+
+[truncado em 20000 de 31882 caracteres]
 
 ## 21/12 10:46 · sessao b3f5e31830e7 · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
 
@@ -1814,29 +2539,4 @@ O contador fecha sobre esse universo nominal comprovado. A cobertura exaustiva d
 
 Total comprovado neste recorte, fora das perguntas de outros exploradores, de três perguntas violadas de C0 — visto, assinatura e aviso — e quatro de C3 — AP20, HL07, HL27 e HL31.
 
-## 21/12 10:12 · sessao 244cf8438bb3 · - · - · origem=Ronald (tmux)
-
-**Subtotal 12/12 fichas nominais:** 10 permanecem, 0 saíram, 0 duplicadas internas e 2 com violação ou cura [nao verificado]. Base nominal x_2, conferida em `app/docs/RELATO.md:3747`.
-
-| ID | Pergunta e camada do leitor irregular | Disposição e código vivo |
-|---|---|---|
-| FE05 | Oferta de agendamento, C3 | Permanece. `app/ferias/models.py:233-234`, `app/templates/ferias/saldo.html:46`. |
-| FE06 | Venda e quantidade, C3 | [nao verificado]. O preview calcula quantidade solicitada e consulta teto publicado. `app/core/views_ia.py:544-552`, `app/ferias/models.py:237-242`, `app/ferias/services.py:337-357`. |
-| FE07 | Elegibilidade da exclusão, C3/porta | Permanece. A porta decide pela contagem do mesmo conjunto de estados vivos. `app/ferias/models.py:245-246,296-307`, `app/ferias/services.py:881-894`. |
-| FE08 | Oferta de cancelamento comum, C3 | Permanece no template. `app/templates/ferias/saldo.html:70-77`, `app/ferias/models.py:334-341`, `app/ferias/views.py:846`. Escritor sob trava possui universo próprio. `app/ferias/services.py:661-674`. |
-| FE09 | Estado elegível para cancelamento administrativo, C3/porta | Permanece. A fila declara a duplicidade entre `RECUSA_*` e `pode_cancelar_admin`. `app/docs/BACKLOG.md:2558`, `app/ferias/models.py:296-307,344-355`, `app/ferias/services.py:695-696`. A cura `96796e7a` impediu cancelamento duplo e preservou a dívida da regra. `app/docs/BACKLOG.md:2321`. |
-| FE25 | Seleção dos períodos vencendo, C3 | Permanece. `app/ferias/views.py:65-75,761-776`, `app/relatorios/services.py:312-321`, `app/ferias/models.py:255-261`. |
-| PA03 | Universo pago/devido e classificação, C2/C3 | [nao verificado]. Comando mede lista explícita e correção de folgas mede competências afetadas pela edição. Ambos chamam autoridade de recálculo. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-144`, `app/escala/folgas.py:794-853`. |
-| PA10 | Oferta de cancelamento, C3 | Permanece. A vista de autoria filtra enviadas e não canceladas antes de decidir `not p.feito_em`. A porta decide pela mesma condição nesse universo. `app/pautas/services.py:322-338,352-371`, `app/pautas/views.py:58`. |
-| CF02 | Ordem dos elos encadeados, C3 | Permanece. A sombra percorre novamente o grafo de gatilhos, exigindo mesma ordem. `app/config/crons.py:1962-2007,2077-2095`. Igualdade integral do universo simulado [nao verificado]. |
-| IN06 | Recorte temporal aceito, C3 | Permanece. A autoridade devolve `data_fim` e o template transmite `hoje`, alterando o recorte do detalhe e PDF. `app/inteligencia/views.py:32-51,72,166-199,240,517`, `app/templates/inteligencia/index.html:33,255`. |
-| IN07 | Custo VT e custo VA, C3 | Permanece. VT possui autoridade `custo_mensal` em `app/colaboradores/models.py:821-826`, repetida em `app/inteligencia/views.py:152,460`. VA possui dois respondedores, painel e detalhe em `app/inteligencia/views.py:155-160,474-481`. Autoridade VA independente [nao verificado]. |
-| IN08 | Limiar de alerta HE, C3 | Permanece. Mesmo limiar `horas_extras__gt=10` no painel e detalhe. `app/inteligencia/views.py:126,388`. |
-
-**Contagem C3 neste recorte:** 10 fichas, 11 perguntas componentes se contabilizados VT e VA individualmente. Dessas, três pertencem às nove perguntas do x_1 — FE05, FE08 e FE25/TELA-107. As outras oito são adicionais. As fórmulas de CO18/CO48 incidem nos mesmos sítios de custo da IN07. `app/inteligencia/views.py:147-161,451-486`.
-
-TELA-49 e envio de confirmação possuem perguntas diferentes das 35 fichas nominais. `app/ferias/models.py:98-105`, `app/templates/relatorios/ferias_vencendo.html:50-53`, `app/ferias/views.py:938-956`, `app/templates/ferias/_secao_colab.html:124-125`. Correspondência com as demais 588 fichas da P0 [nao verificado].
-
-PA10 tem escritas humanas e automáticas de `feito_em` e `lido_em` em funções distintas do mesmo service. O tripwire existente considera o arquivo como escritor canônico. A equivalência dos atos humano e automático para contagem de C0 requer resolução [nao verificado]. `app/pautas/services.py:245-258,274-319`, `app/pautas/tests/test_contract_um_escritor.py:18-19,41-60`.
-
-_6152 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6153 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
