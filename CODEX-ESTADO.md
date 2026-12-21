@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 13:34** · publicado em **21/12/2026 13:33** (UTC-3)
+> Ultima resposta processada: **21/12/2026 13:34** · publicado em **21/12/2026 13:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 13:34 · sessao bc891e757fe0 · TELA-DO-COLAB-NAVEGADOR-V2-2112-1326 · leitura · origem=Code
+
+RESUMO: verde | proximo: registrar e aguardar PODE-EMITIR comp 11 e O199 | onde: app/docs/BACKLOG.md:2717
+
+**Aval conferido.** A fatia cabe nas fronteiras autorizadas, com os ajustes de contrato abaixo. A ordem está respaldada por `app/docs/BACKLOG.md:2938`.
+
+### (a) Confirmar Batidas
+
+- Os dois ícones apontam para `chamados:regularizacao_painel`, a tela de lotes da supervisão. `app/templates/core/dashboard_colaborador_v2.html:66-70`, `app/templates/core/dashboard_colaborador.html:121-131`, `app/chamados/urls.py:51`.
+- A tela exige `_is_gestor` e competência de supervisão. Se a condição falhar, devolve `Http404`. `app/chamados/views_regularizacao.py:19-30`.
+- Os outros links encontrados pertencem ao fio da gestão e à edição dos lotes. `app/templates/chamados/fio_colaborador.html:19`, `app/chamados/views.py:693-700`, `app/templates/chamados/regularizacao_editar.html:74`.
+- A confirmação efetiva já existe no Meu Atendimento, com os botões Confirmar e Recusar para os lotes do próprio colaborador. `app/chamados/views.py:656-659`, `app/templates/chamados/meu_atendimento.html:7-29`, `app/chamados/views_regularizacao.py:192-225`.
+
+**Conclusão:** retirar os dois ícones resolve o acesso indevido identificado, preservando a permissão e o link da supervisão. A ausência de outros possíveis 404 na totalidade dos links dos dashboards permanece [nao verificado].
+
+### (b) Duplo envio da resposta
+
+**O problema existe no código.**
+
+- A pergunta viva usa POST tradicional, com botão Enviar/Reenviar habilitado. `app/templates/chamados/partials/_card_atendimento.html:79-85,165-179`.
+- A trava existente atende outras operações, como declaração de hora e escapes sem pergunta viva. `app/templates/chamados/meu_atendimento.html:407-459`.
+- O escritor canônico é `responder_pergunta_disputa_core`, chamado pela view por meio da entrada existente. `app/chamados/views.py:1314-1322`, `app/chamados/services/disputa_emissao.py:1636-1642,1791-1798`.
+- **A repetição ainda aceita pelo servidor não é idempotente.** Atualiza `respondida_em` e grava outro ato na trilha. Há teste de caracterização explícito desse comportamento. `app/chamados/services/disputa_emissao.py:1700-1703,1733-1741,1754-1761`, `app/chamados/tests/test_porta_resposta_pergunta.py:196-223`.
+- Decidir se a repetição constitui novo evento é uma questão de lei já registrada. O aval delimita a cura ao envio pela tela. `app/core/contratos_estruturais.py:566-570`, `x_1_aval.txt:7`.
+
+**Encaixe da trava:** bloquear a submissão efetiva após as confirmações, mostrar *Enviando* e restaurar botão, texto e estado de envio no evento `pageshow`. Já existe tratamento de retorno pelo histórico na própria tela. `app/templates/chamados/meu_atendimento.html:390-406`.
+
+Há uma particularidade importante. Os caminhos que chamam `f.submit()` também precisam passar pela trava, pois contornam o evento normal de submissão. O cancelamento da confirmação deve deixar o botão disponível. `app/templates/core/_dialogo.html:228-243`, `app/templates/chamados/meu_atendimento.html:254-271,477-497`.
+
+O botão deve nascer habilitado para que a falha do script novo preserve o envio existente. A correção da resposta após recarga continua sendo parte do contrato do formulário. `app/templates/chamados/partials/_card_atendimento.html:102-109,165-168`.
+
+### (c) Primeiro acesso
+
+| Caminho | Comportamento atual | Prova |
+|---|---|---|
+| Bater ponto | Abre onboarding sem `next` | `app/ponto/views.py:260-263` |
+| Conclusão normal | Força retorno para `/` | `app/templates/core/onboarding.html:309-323` |
+| Configurar depois | Conclui e recarrega; a view redireciona ao dashboard | `app/templates/core/onboarding.html:120-125`, `app/core/views.py:444-445` |
+
+A cura cabe no transporte do destino pelo GET de entrada e na resolução do retorno pelo onboarding. O juiz `destino_volta` já existe e é exigido pelo corte TELA-JUIZ-DESTINO. `app/core/respostas.py:32-95`, `app/docs/CORTES.md:740`.
+
+Restringir o destino às rotas de bater ponto, mantendo o dashboard como padrão, permite atender ambos os modos de conclusão. Os pontos de intervenção antecedem a triagem e o POST da batida. `app/ponto/urls.py:11-12`, `app/ponto/views.py:261-291`, `app/core/views.py:438-485`.
+
+### (d) Lei viva, PROIBIDO e ordem
+
+- **Escopo compatível.** Os três itens cabem nos pontos de navegação e interação identificados. A TRIAGEM-OFFLINE-SEM-CAMERA permanece com a sua obra dona, registrada como revertida após o smoke do iPhone. `app/docs/BACKLOG.md:2715`.
+- **Escritor único preservado.** O desenho respeita L-007 e a questão de lei aberta sobre repetição da resposta. `app/docs/LEIS.md:65`, `app/core/contratos_estruturais.py:566-570`.
+- **Ordem confirmada.** O199 está explicitamente à frente da TELA-DO-COLAB, depois de PODE-EMITIR comp 11. `app/docs/BACKLOG.md:2938`.
+- **Correção de registro.** Nesta cópia, APP-MENSAGENS ainda contém o registro anterior, sem a descrição desta fatia de 13:26. `app/docs/BACKLOG.md:2717`.
+- Pela classificação por caminho, a alteração em `app/ponto/views.py` exige o rito de mão única quando chegar sua vez. `CLAUDE.md:159-174`.
+
+### (e) MENOS-E-MAIS / ENTRADA-DE-OBRA
+
+| Pergunta | Conferência |
+|---|---|
+| JÁ FAZ? | Os três defeitos estão presentes nos pontos de código descritos acima. |
+| QUANTO AFETA? | Segundo Ronald, 11 pessoas e 43 toques; 77 pessoas e 163 perguntas repetidas três vezes ou mais; 2 pessoas no primeiro acesso. `x_1_aval.txt:2` (dado fornecido). |
+| CABE NA ORIGEM? | Sim, nos dois dashboards, formulário de resposta e redirecionamento de entrada/saída do onboarding. |
+| DEPENDE DE JUIZ EM OBRA? | Há juiz de destino existente. A fatia pertence à APP-MENSAGENS. `app/core/respostas.py:32-95`, `app/docs/BACKLOG.md:2717`. |
+
+O item (3), isoladamente, tem impacto inferior a dez colaboradores. Seu encaixe é na fatia de tela da obra existente, conforme o aval. Sobreposição entre as populações, quantidade de colab-dias e impacto financeiro [nao verificado]. `CLAUDE.md:233-238`, `x_1_aval.txt:1-2`.
+
+**Ajuste de contrato:** explicitar o apetite de **uma fatia de tela (1/1)**, conforme ENTRADA-COM-APETITE-V2. `app/docs/CORTES.md:927`.
+
+### RED e PRONTO
+
+Quando chegar a vez, os testes devem cobrir a retirada da rota indevida dos dois dashboards, submissão única por toque repetido, reenvio após recarga, retorno pelo histórico e os dois caminhos de conclusão do onboarding. `x_1_aval.txt:3-8`, `CLAUDE.md:21-22`. [nao verificado]
+
+**Segue o FOCO.** Agora cabe somente o registro. `app/docs/BACKLOG.md:2938`.
+
+RED executado, VERDE executado, deploy, smoke e confirmação independente do hash Git [nao verificado]. Conferência realizada somente por leitura. [nao verificado]
 
 ## 21/12 13:34 · sessao ea510a283667 · - · - · origem=Ronald (tmux)
 
@@ -771,120 +843,4 @@ A regra da entrada antecipada alcança turnos que cruzam meia-noite, em 12x36 e 
 
 Nos excluídos D+1, três linhas também apresentam anomalias de pareamento, devendo passar pela conferência administrativa prevista para esses casos. `app/docs/PROMPTS.md:3992`, `app/docs/LEIS.md:124`.
 
-## 21/12 11:58 · sessao 2f9329b40efc · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: vermelho | proximo: executar RED mensal e medir a trava na sombra antes da juncao | onde: app/ponto/services/fechamento.py:1490
-
-### Entrega gb2
-
-- As quatro famílias FORMA receberam os insumos exigidos. As asserções anteriores foram preservadas, conforme conferência por AST. (`app/ponto/tests/test_calculador_regras.py:171`, `app/ponto/tests/test_o140_furo_lavrado.py:82`, `app/folha/tests/test_porta_do_export.py:504`, `app/ponto/tests/test_feriado_um_juiz.py:935`)
-- Os cinco chamadores e o mock adicional foram adequados à assinatura vigente do cartório. (`app/ponto/services/cartorio.py:1279`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1247`)
-- A primeira PK cronológica permanece como autoridade do piso de adesão. (`app/ponto/services/cartorio.py:1430`)
-- A porta declara `sem_dia_da_jornada` na medição e no carimbo, preservando a contagem de falhas efetivamente medidas. (`app/folha/porta_export.py:600-603,732,823`)
-
-### Bloqueio do mensal
-
-**Há rollback do mensal no caminho da recusa.** O fechamento grava o mensal dentro da transação que a recusa da lavratura manda reverter. (`app/ponto/services/fechamento.py:1104,1405,1487-1491`)
-
-Acrescentei o RED `test_RED_dia_desconhecido_preserva_mensal_e_lavratura_anterior`. Ele exige que o mensal de quatro horas sobreviva e que a lavratura anterior seja preservada. A execução formal desse RED permanece [nao verificado]. (`app/ponto/tests/test_feriado_um_juiz.py:615-631`)
-
-O bloqueio fica registrado para a junção, pois `fechamento.py` está fora dos ARQUIVOS autorizados.
-
-Períodos sem dia, mensais derrubados e pessoas retiradas do TXT nas competências 11 e 12, empresas 2, 3 e 4: [nao verificado].
-
-### Evidências e certificação pendente
-
-| Ensaio | Resultado |
-|---|---|
-| C2U, corpos atuais executados em memória | Passou (`app/ponto/tests/test_ramo2b_c2u_export.py:24`) |
-| C2U, porta restaurada à base | RED por `RecusaDeProcedencia` (`app/folha/porta_export.py:593`) |
-| DiaPagoCivil | RED por publicação civil em 06/11 (`app/ponto/tests/test_ramo2b_c2u_export.py:52`) |
-| NucleoDiaCivil | Duas falhas comportamentais (`app/ponto/tests/test_e6_oraculo_julga_impar.py:151,207`) |
-| NucleoAceitaSemDia | Duas falhas por ausência da recusa (`app/ponto/tests/test_e6_oraculo_julga_impar.py:172,182`) |
-| AlimentacaoSemGuarda | Falha por ausência da recusa (`app/ponto/tests/test_e6_oraculo_julga_impar.py:188`) |
-| CartorioAdesaoCivil | Divergência no recorte executado em memória. Testemunha completa [nao verificado]. (`app/ponto/tests/test_pisos_adesao_f5.py:134-148`) |
-| Catracas | Quatro testes estáticos passaram em ensaio com `SimpleTestCase` substituído por `unittest.TestCase`. (`app/core/tests/test_medida_turno_do_par.py:490,516,546`, `app/ponto/tests/test_contract_no_batida_date.py:428`) |
-
-N e NM foram tentados. O ambiente carece de `django.core`, `django.db` e `django.test`. A certificação formal permanece [nao verificado]. (`app/manage.py:11`, `app/ponto/precedencia.py:43`)
-
-### Mutantes para a sessão
-
-Aplicar isoladamente, restaurando a cura entre os ensaios.
-
-```diff
-# CartorioAdesaoCivil
---- a/app/ponto/services/cartorio.py
-+++ b/app/ponto/services/cartorio.py
-@@ -1429,2 +1429,4 @@
--    from ponto.turnos import dia_das_batidas
--    adesao = next(iter(dia_das_batidas(c, None, None).values()), None)
-+    from ponto.models import Batida
-+    _p = Batida.objects.filter(
-+        colaborador=c, retratada_em__isnull=True).order_by('timestamp').first()
-+    adesao = _tz.localdate(_p.timestamp) if _p else None
-```
-
-```diff
-# NucleoDiaCivil
---- a/app/ponto/calculador/nucleo.py
-+++ b/app/ponto/calculador/nucleo.py
-@@ -120 +120 @@
--            k = str(_dia_do_par)
-+            k = str(_e.date())
-```
-
-```diff
-# NucleoAceitaSemDia
---- a/app/ponto/calculador/nucleo.py
-+++ b/app/ponto/calculador/nucleo.py
-@@ -115,3 +115,5 @@
--            if len(_par) < 3 or _par[2] is None:
--                raise ValueError('cobertura incompleta: par sem dia_da_jornada')
--            _e, _s, _dia_do_par = _par[:3]
-+            if len(_par) >= 3:
-+                _e, _s, _dia_do_par = _par[0], _par[1], _par[2]
-+            else:
-+                _e, _s = _par
-+                _dia_do_par = None
-@@ -120 +122 @@
--            k = str(_dia_do_par)
-+            k = str(_dia_do_par) if _dia_do_par is not None else str(_e.date())
-```
-
-```diff
-# AlimentacaoSemGuarda
---- a/app/ponto/calculador/alimentacao.py
-+++ b/app/ponto/calculador/alimentacao.py
-@@ -441,2 +440,0 @@
--    if insumos['contadores'].get('sem_dia_da_jornada'):
--        raise RecusaDeProcedencia('cobertura incompleta: sem_dia_da_jornada nos períodos do motor')
-```
-
-```diff
-# DiaPagoCivil
---- a/app/ponto/services/dia_pago.py
-+++ b/app/ponto/services/dia_pago.py
-@@ -114,3 +113,0 @@
--    dia = mapa.get(id(p)) if mapa is not None else None
--    if dia is None:
--        raise RecusaDeProcedencia('sem_dia_da_jornada: período sem dia atribuído pelo motor')
-@@ -119 +116 @@
--    return dia
-+    return timezone.localtime(p.entrada).date()
-```
-
-### Handback
-
-Os 12 arquivos autorizados estão modificados na cópia, com sintaxe validada e `git diff --check` limpo. Mantive o HEAD `a91a5e5eb9d888fd3df642b7cc17cb97f51cfc56`, respeitando a proibição expressa de commit pelo construtor. A formalização do commit cabe à porta do wrapper. (`bin/codex_pergunta.sh:104-107`)
-
-Mensagem proposta para o commit: [nao verificado]
-
-```text
-DIA-DA-BATIDA-JUIZ-UNICO gb2: adequa insumos e declara cobertura incompleta
-
-LEI-AKITA: origem=folha/porta_export.py::medir, testemunha=ResultadoMes.dia_da_jornada via dia_pago._dia_de, RED=test_ramo2b_c2u_export, quem-mais-le=lavrar/conferir/calendario/fechamento, juizes novos=0, padrao=fonte unica
-```
-
-**Grupo bloqueado para certificação até a verificação da trava do mensal.** (`app/ponto/services/fechamento.py:1490`)
-
-_6199 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6200 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
