@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 19:47** · publicado em **21/12/2026 19:46** (UTC-3)
+> Ultima resposta processada: **21/12/2026 20:02** · publicado em **21/12/2026 20:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 20:02 · sessao 496bff2d4652 · - · - · origem=Ronald (tmux)
+
+**Reuso aplicável, economia temporal [nao verificado].**
+
+- `_arv`: reunir árvore e fixture de projeto num molde, copiando ambos com um `cp -r`. Elimina dois processos externos por chamada, preservando cópias privadas. (`bin/tests/test_b3_solta_sozinho.sh:280-292`)
+- `_G`: eliminar a montagem duplicada dos quatro trees e obter os OIDs durante a construção de `_ESQ`. Economia de nove Git por parte. (`bin/tests/test_b3_solta_sozinho.sh:261-285`)
+- `_pad`: montar os quatro blocos determinísticos de 3, 30, 40 e 60 registros em variáveis e acrescentá-los com `printf`. Economia nominal de 49 Python entre casos, controles e mutantes incrementais. Preservar os 682 bytes por registro e anexar ao inode corrente. (`bin/tests/test_b3_solta_sozinho.sh:1576-1585`, `:1611`, `:1658-1745`, `:2427-2432`)
+- Já existem cache de compilação por conteúdo, molde de código com hardlinks, geração de transcripts em Bash e controle único por caso. (`bin/tests/test_b3_solta_sozinho.sh:304-328`, `:1888-1934`, `:2195-2269`)
+- Preservar chamadas de `commit-tree` do `_merge`, cuja segunda chamada é alvo explícito da prova de preparo. (`bin/tests/test_b3_solta_sozinho.sh:2494-2518`)
+- Preservar processos das portas, rastros, arquivos de estado, relógio dos handbacks e identidade/fronteiras dos transcripts. (`bin/tests/test_b3_solta_sozinho.sh:1588-1606`, `:1669-1711`, `:1952-2074`)
+
+A fração do tempo total eliminada permanece **[nao verificado]**.
+
+## 21/12 20:01 · sessao eb5d330fb9c1 · - · - · origem=Ronald (tmux)
+
+**Inventário confirmado:** 81 casos, 81 controles, 101 mutantes distintos (96 de `disjuntor.py`, 5 de `hook_stop_fila1.py`) e 26 autoprovas. São 289 execuções de funções de caso no percurso esperado. (`bin/tests/test_b3_solta_sozinho.sh:44,1562-1570,1847-1848,1926-1935,2269,2279-2506,2515-2674`)
+
+| Parte | Casos | Controles | Mutantes | Autos |
+|---|---:|---:|---:|---:|
+| 0 | 27 | 27 | 35 | 7 |
+| 1 | 27 | 27 | 30 | 11 |
+| 2 | 27 | 27 | 36 | 8 |
+
+Contagem pela associação explícita das partes aos casos e pelas chamadas dos mutantes e autoprovas. (`bin/tests/test_b3_solta_sozinho.sh:1853-1887,2279-2674`)
+
+**Custo adicional do executor:**
+
+- 208 cópias de árvore por hardlinks, 81 cópias de rastro do controle. (`bin/tests/test_b3_solta_sozinho.sh:2220,2238`)
+- 127 Python para aplicar mutações e 127 para comparar rastros. (`bin/tests/test_b3_solta_sozinho.sh:2222-2230,2244`)
+- Três moldes com três comandos de cópia e um de compilação cada. (`bin/tests/test_b3_solta_sozinho.sh:2195-2204`)
+- Sete Python adicionais nas provas de normalização. (`bin/tests/test_b3_solta_sozinho.sh:2152,2178-2192`)
+
+Os sete casos incrementais totalizam 242 chamadas Python feitas pelo selo e 38 cópias `_arv`, considerando casos, controles e seus três mutantes até o passo esperado. (`bin/tests/test_b3_solta_sozinho.sh:1576-1846,2425-2432`)
+
+O comentário sobre 0,3 s de montagem e os pesos 271/272/271 registra uma estimativa anterior. A duração da cópia atual e a economia temporal superior a um terço permanecem [nao verificado]. (`bin/tests/test_b3_solta_sozinho.sh:1851-1852`)
+
+## 21/12 20:01 · sessao 38deb0302767 · - · - · origem=Ronald (tmux)
+
+**Tempo fixo nominal: 9 s somados nas três partes**, com mutantes morrendo nos passos nomeados previstos.
+
+| Caso | Execuções que esgotam prazo | Espera |
+|---|---:|---:|
+| `c_git_oserror_nao_perde_outra` | Caso, controle, `retorno-descartado` | 3 × 1 s |
+| `c_estado_ilegivel_recusa` | Caso e controle | 2 × 1 s |
+| `c_rearma_parcial` | Caso e controle | 2 × 2 s |
+
+Referências: `bin/tests/test_b3_solta_sozinho.sh:743,790,980,2359,2362,2443,2444`; `bin/disjuntor.py:379-386`; `app/core/esteira_vigia.py:850-863`.
+
+Esses 9 s distribuem-se em 3, 2 e 4 s nas partes concorrentes (`bin/tests/test_b3_solta_sozinho.sh:1854,1861,1868`). O impacto no relógio integral é [nao verificado].
+
+O pai dorme 0,05 s por sondagem, conforme o término dos filhos (`bin/tests/test_b3_solta_sozinho.sh:114-119`). Git tem teto de 10 s por consulta (`bin/disjuntor.py:1495,1516`), sem evidência de esgotamento real. A sonda git124 devolve 124 imediatamente (`bin/tests/test_b3_solta_sozinho.sh:2621`).
+
+Preservar integralmente as esperas deliberadas, o DIFF com trava ocupada, os mtimes retroativos e a quebra da segunda chamada de `commit-tree`, testemunhada pelo executor (`bin/tests/test_b3_solta_sozinho.sh:818,825,832,2515-2518`). Percentual temporal recuperável [nao verificado].
 
 ## 21/12 19:47 · sessao 7b759f975bf6 · - · - · origem=Ronald (tmux)
 
@@ -2068,177 +2122,4 @@ RESUMO: verde | proximo: certificação pelo Code | onde: bin/ensaio_reversao_o2
 
 Selo integral e ensaio em sombra [nao verificado].
 
-## 21/12 17:54 · sessao 1856b6bfec83 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar controle, RED e mutantes | onde: app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:289
-
-- Noturno de 360 minutos restrito ao 12x36. Todas as demais assertivas preservadas nos dois motores (293–306).
-- As outras assertivas de noturno já pertencem exclusivamente ao 12x36 (309–313 e 336–341). Nenhuma correção adicional necessária.
-- Mutante de escopo — retirar a guarda `if not comercial` (300), restaurando a condição da falha relatada em x_1.
-
-Sintaxe e `git diff --check` aprovados. Diff restrito ao arquivo autorizado. Suíte e mutantes [nao verificado]. [nao verificado]
-
-## 21/12 17:17 · sessao ce28094f66aa · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, recorte e mutantes | onde: app/ponto/motor_calculo_v2.py:3792
-
-## Entrega tr5
-
-Cura construída sobre a base `4dbab7e355b759d01d8e3bdba322f196cd72b798`, com alterações nos dois arquivos autorizados.
-
-- Comercial com carimbo passa pela autoridade `_jornada_do_dia` e por `_limite_com_suprimido`, incluindo a guarda de previsto zero.
-- O ramo legado conserva o texto da base, descontada a indentação do `else`. A comparação por AST confirmou a preservação integral do restante do motor, inclusive a dobra de feriado. (`app/ponto/motor_calculo_v2.py:3768-3827`)
-- Foram escritas as 78 células da matriz e preservados os 25 métodos de teste anteriores. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:201-569`)
-
-LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:3792, testemunha=_jornada_do_dia e _limite_com_suprimido, RED=F04/F05/N01/N02, quem-mais-le=ResultadoMes/DiaPago/reler/rubricas_por_dia, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11)
-
-## RED do limite mensal
-
-Ensaio isolado do laço mensal real, com entradas da matriz, executado antes e depois da cura. Valores em minutos, na ordem limite/HE. (`app/ponto/motor_calculo_v2.py:3792-3827`)
-
-| Célula Comercial | tr4 — RED | tr5 |
-|---|---:|---:|
-| F04 | 635/0 | 550/0 |
-| F05 | 635/0 | 550/60 |
-| N01 | 480/180 | 660/0 |
-| N02 | 420/240 | 660/0 |
-
-## Matriz das 78 células
-
-**Verde** indica a expectativa pela regra escrita no teste. A execução dos testes Django permanece [nao verificado]. [nao verificado]
-
-T = `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py`.
-
-| Caso | T/I/L/H pela regra | Comercial | 12x36 | Mutante proposto | Onde |
-|---|---|---|---|---|---|
-| F01 | 660/0/660/0 | verde | verde | Omitir desconto fixo | T:316 | [nao verificado]
-| F02 | 720/0/660/60 | verde | verde | Apagar excedente real após desconto | T:310 | [nao verificado]
-| F03 | 780/60/720/60 | verde | verde | Omitir devolução do supriminido ao limite | T:443 | [nao verificado]
-| F04 | 550/0/550/0 | verde | verde | Limitar à primeira pausa | T:448 | [nao verificado]
-| F05 | 610/0/550/60 | verde | verde | Limitar à primeira pausa | T:453 | [nao verificado]
-| F06 | 780/170/720/60 | controle-main | controle-main | Aplicar cura sem carimbo ou devolver 170 ao limite do 12x36 | T:458 |
-| D01 | 750/0/690/60 | verde | verde | Substituir duração legada pelo piso | T:468 | [nao verificado]
-| D02 | 720/0/660/60 | verde | verde | Omitir dedução da duração no limite | T:323 | [nao verificado]
-| D03 | 690/0/630/60 | verde | verde | Limitar duração a 60 | T:473 | [nao verificado]
-| D04 | 780/60/720/60 | verde | verde | Omitir piso na indenização | T:478 | [nao verificado]
-| D05 | 780/60/720/60 | verde | verde | Descontar duração apesar da marca | T:237 | [nao verificado]
-| D06 | 780/90/720/60 | verde | verde | Limitar indenização a 60 | T:483 | [nao verificado]
-| G01 | 700/40/700/0 | verde | verde | Zerar indenização pela marca False | T:263 | [nao verificado]
-| G02 | 700/40/700/0 | verde | verde | Indenizar integralmente apesar do gozo | T:271 | [nao verificado]
-| G03 | 670/10/670/0 | controle-main | controle-main | Retirar tolerância nesta fatia | T:488 |
-| G04 | 670/10/670/0 | controle-main | controle-main | Retirar tolerância nesta fatia | T:488 |
-| G05 | 660/0/660/0 | verde | verde | Descontar marco cadastrado além do gozo | T:279 | [nao verificado]
-| G06 | 660/0/660/0 | verde | verde | Indenizar apesar do gozo integral | T:497 | [nao verificado]
-| Q01 | 150/0/720/0 | verde | verde | Descontar duração abaixo de 240min | T:349,356 | [nao verificado]
-| Q02 | 240/0/720/0 | verde | verde | Trocar `<= 240` por `< 240` | T:362,374 | [nao verificado]
-| Q03 | 181/0/660/0 | verde | verde | Estender a guarda até 241min | T:368,380 | [nao verificado]
-| Q04 | 300/0/660/0 | verde | verde | Omitir desconto na jornada de 360min | T:504 | [nao verificado]
-| Q05 | 345/0/345/0 | verde | verde | Deduzir duração duas vezes | T:509 | [nao verificado]
-| Q06 | 360/15/360/0 | controle-main | controle-main | Habilitar indenização a 360min nesta fatia | T:514 |
-| Q07 | 240/0/660/0 | verde | verde | Condicionar pausa fixa a par superior a 360min | T:519 | [nao verificado]
-| V01 | 480/0/420/60 | verde | verde | Descontar integralmente a pausa parcial | T:386 | [nao verificado]
-| V02 | 450/0/420/30 | verde | verde | Apagar carimbo quando a interseção é vazia | T:399 | [nao verificado]
-| V03 | 540/0/660/0 | verde | verde | Descontar pausa fora do par | T:412 | [nao verificado]
-| V04 | 0/0/660/0 | verde | verde | Ignorar pausa que cobre todo o par | T:525 | [nao verificado]
-| A01 | 660/0/660/0 | verde | verde | Ler pausa atual em vez do DNA | T:338 | [nao verificado]
-| A02 | 720/0/660/60 | verde | verde | Exigir modo explícito apesar dos marcos fixos | T:532 | [nao verificado]
-| A03 | 780/60/720/60 | verde | verde | Presumir modo duração no DNA antigo | T:537 | [nao verificado]
-| A04 | 780/60/720/60 | verde | verde | Zerar indenização da escala marcada sem modo | T:537 | [nao verificado]
-| N01 | 660/0/660/0 | verde | verde | Retomar referência de 480min no Comercial | T:289 | [nao verificado]
-| N02 | 660/0/660/0 | verde | verde | Omitir autoridade ou deduzir duração duas vezes | T:544 | [nao verificado]
-| H01 | C: 660/0/—/660, 12: 660/0/660/0 | verde | verde | Sobrescrever dobra ou forçá-la no 12x36 | T:549 | [nao verificado]
-| H02 | C: 720/60/—/660, 12: 720/60/720/0 | verde | verde | Incluir suprimido na dobra ou forçá-la no 12x36 | T:549 | [nao verificado]
-| Z01 | 0/0/—/0 | verde | verde | Fabricar HE do previsto sem par | T:563 | [nao verificado]
-| Z02 | 0/0/—/0 | verde | verde | Fabricar HE ou intra sem par | T:563 | [nao verificado]
-
-**Total: 70 verdes esperadas e oito controles-main.**
-
-## Controles de preservação
-
-| Caso | Resposta afirmada da main |
-|---|---|
-| F06 Comercial | Motor/mensal/lavra 780/170/720/60. Releituras 780/170/635/145. (T:458) |
-| F06 12x36 | 780/170/635/145. (T:458) |
-| G03/G04, ambos | 670/0/660/0. (T:488) |
-| Q06, ambos | 360/0/360/0. (T:514) |
-
-Os quatro controles contêm a resposta da regra e a expressão `saldo: fora do ! desta fatia`.
-
-## Mutantes da cura
-
-No ensaio isolado do laço mensal, foram observadas as seguintes alterações em memória.
-
-- Voltar ao limite legado reproduz os quatro REDs originais. (T:289,448,453,544)
-- Retirar `_limite_com_suprimido` elimina a HE real de D02. (T:323)
-- Ignorar o carimbo altera F06 Comercial de 60 para 145 minutos de HE. (T:458)
-- Deduzir duração duas vezes fabrica 60 minutos de HE em N02. (T:544)
-- Retirar a guarda de previsto zero fabrica 720 minutos de HE. Foi acrescentado um teste específico dessa guarda nos dois motores, além das 78 células. (T:570) [nao verificado]
-
-## Testemunhas e verificação
-
-`_testemunhas` passou a conferir o limite efetivamente calculado, `PeriodoCalculo`, as propriedades mensais de `ResultadoMes`, `DiaPago` persistido pela porta real de lavratura e as duas releituras (T:138-199, `app/ponto/services/fechamento.py:1449-1480`).
-
-Sintaxe dos dois arquivos e `git diff --check` conferidos. RED-CERTO integral, suíte, lavraturas efetivamente executadas e mutantes certificados pelo Code permanecem [nao verificado]. Nenhum acesso a banco ou recálculo das competências foi realizado. [nao verificado]
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-
-
-## 21/12 17:15 · sessao b446b2151157 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
-
-RESUMO: verde | fila 0 | proximo: encaminhar p8r ao pouso | onde: app/folha/views.py:147
-
-## 1. Recorte p8r conferido
-
-Os dois chamadores de produção de `bloco_do_estado` foram recuperados. O mock e o teste de contrato voltaram a ter produtor efetivo. L-111 satisfeita. (`app/folha/views.py:335`, `:396`, `app/folha/tests/test_raiox_dias_deriva.py:68`, `app/folha/tests/test_b1_portao_he_nasce_desligado.py:73`)
-
-O polling voltou ao bloco de estado a cada cinco segundos durante a conferência. Os formulários recuperaram os rótulos anteriores. Nenhum resíduo da sincronização retirada foi encontrado nos sítios examinados. (`app/templates/folha/_estado_da_porta.html:1`, `app/templates/folha/index.html:132`, `app/folha/views.py:462`)
-
-## 2. Censo das dez saídas
-
-| Situação | Resultado | Evidência |
-|---|---|---|
-| Sem permissão | Dashboard | `app/folha/views.py:129` |
-| Método inválido | Exportar | `app/folha/views.py:131` |
-| Entrada inválida | Guarda original | `app/folha/views.py:143` |
-| Conferência ou divergência | Tripla preservada | `app/folha/views.py:166` |
-| Integração inválida | Tripla preservada | `app/folha/views.py:173` |
-| Sem fechamento | Tripla preservada | `app/folha/views.py:196` |
-| Retenção integral por HE | HTML, trilha e volta parametrizada | `app/folha/views.py:274` |
-| Sem eventos | Tripla preservada | `app/folha/views.py:275` |
-| Layout inválido | Tripla preservada | `app/folha/views.py:279` |
-| Sucesso | Attachment | `app/folha/views.py:302` |
-
-As cinco recusas parametrizadas compartilham `recusou`. O destino explícito prevalece sobre o contexto de volta informado pelo cliente. (`app/folha/views.py:147-150`, `app/core/respostas.py:86-95`, `:185-192`)
-
-## 3. Verificação adversarial
-
-- **Outra empresa:** a volta deriva da empresa do POST. A seleção efetiva respeita o conjunto de empresas visíveis. O teste original de troca de recorte permanece. (`app/folha/views.py:94-105`, `:147`, `app/folha/tests/test_fechamento_para_folha.py:383-391`)
-- **Sem fechamento e sem permissão:** guardas preservadas, com testemunhas específicas. (`app/folha/tests/test_porta_sem_beco.py:147-162`, `:493-499`)
-- **HE integral:** o envelope grava uma única recusa e devolve HTTP 200 com mensagem, dias retidos e link parametrizado, nos dois tipos de POST. (`app/core/respostas.py:164-174`, `app/folha/tests/test_he_retem_so_o_colab.py:318-337`)
-- **Demais portas:** os defaults `redirect_htmx=False` e `corpo_html=None` preservam o contrato anterior. (`app/core/respostas.py:125-126`, `:173-192`)
-- **Clique humano:** os testes de origem preservam a seleção após o primeiro clique e exigem ausência de exportação antes do segundo. (`app/folha/tests/test_fechamento_para_folha.py:597-638`)
-- **Autoridade:** o GET consulta `bloco_do_estado`, e o POST continua submetido a `abrir_a_porta`. A classificação adicional no bloco permanece condicionada a PRONTA e HE habilitada. (`app/folha/views.py:164`, `:335`, `app/folha/porta_export.py:1428-1462`)
-
-## 4. Placar do recorte
-
-| Ensaio | Resultado reportado |
-|---|---|
-| Controle | 93 testes verdes | [nao verificado]
-| RED | 9 falhas, 2 erros |
-| M1 | Morto |
-| M5 | Morto |
-| M6 | Morto |
-| M8 | Morto |
-
-Fonte: `x_4_placar.txt:1-6`.
-
-A inteira certificada para `596f5281a2d2cf989b120ebb5a237b9ac362b07f` reporta **21.188 testes, rc=0, VOLTA_VERDE**. (`x_5_volta.txt:19-39`)
-
-## 5. Veredito
-
-Zero bloqueios novos identificados no recorte apresentado. A corrida interna permanece saldo da DIA (b), e a sincronização dos botões permanece saldo da PORTA, conforme a redução autorizada. (`app/folha/porta_export.py:1383-1389`, `app/templates/folha/index.html:132`, `app/docs/CORTES.md:927`)
-
-A rota existente está em `app/folha/urls.py:25`. A comparação integral independente com `02ba3306c` permanece [nao verificado], pois a cópia carece de metadados Git. Execução independente dos testes e conferência em produção [nao verificado].
-
-_6251 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6254 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
