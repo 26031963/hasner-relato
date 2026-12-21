@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 09:14** · publicado em **21/12/2026 09:14** (UTC-3)
+> Ultima resposta processada: **21/12/2026 09:15** · publicado em **21/12/2026 09:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 09:15 · sessao c3bf1386339c · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+**RESUMO: construção entregue nos sete arquivos do brief. Certificação integral pendente.**
+
+### Cura
+
+- A ocasião intermediária chega exclusivamente ao censo, preservando o isolamento e o teto de 420 s. (bin/suite_impacto.py:303, bin/suite_impacto_host.sh:49,234)
+- O porteiro exige ancestralidade na main, recibos integrais vinculados à mesma árvore e igualdade dos bytes das entradas, incluindo dependências tardias. (bin/tests/test_censo_antes_da_vaga.sh:167,254,311)
+- As 168 declarações históricas foram preservadas. As oito famílias de origem e as oito de controle continuam obrigatórias. Os mutantes cobertos recebem recibo próprio e o SHA da prova sai no log. (bin/tests/test_censo_antes_da_vaga.sh:341,2819)
+
+### Resultados locais
+
+| Teste | Resultado observado | [nao verificado]
+|---|---|
+| Porteiro | RC 3 diagnóstico, `falhas=0`, 15 mutantes novos produziram vermelho por asserção. [Log](</tmp/tmp.JEbZSwbssB/porteiro-final.log:17>) |
+| Impacto | 88 testes, RC 0. [Log](</tmp/tmp.JEbZSwbssB/suite-impacto.log:3>) | [nao verificado]
+| Volta intermediária | RC 0. [Log](</tmp/tmp.JEbZSwbssB/volta-rc.log:41>) |
+| Motivo | 44/44 itens, RC 0. [Log](</tmp/tmp.JEbZSwbssB/suite-motivo.log:1>) | [nao verificado]
+| Host mundo | Contrato do executor passou. A prova real de montagem foi bloqueada pelo kernel. [Log](</tmp/tmp.JEbZSwbssB/mundo.log:2>) | [nao verificado]
+| Censo integral | Duas tentativas encerradas pelo teto de 420 s, RC 124. [Log final](</tmp/tmp.JEbZSwbssB/censo-integral-final.log:17>) |
+
+O ajuste final de busca antecipada do blob do selo foi submetido novamente ao teste isolado do porteiro. A execução histórica integral dessa última revisão permanece [nao verificado]. [nao verificado]
+
+### RED e mutantes
+
+Os mutantes exercitam as seguintes retiradas de regra.
+
+- Dispensar sempre, executar sempre e ignorar diferenças na entrada direta, no import tardio e no escritor. (bin/tests/test_censo_antes_da_vaga.sh:587-597)
+- Aceitar Git com RC de falha, ignorar módulo novo e escolher certificado mais antigo. (bin/tests/test_censo_antes_da_vaga.sh:599-604)
+- Aceitar ausência de host integral, motivo final ou commit fora da main. (bin/tests/test_censo_antes_da_vaga.sh:606-613)
+- Aceitar recibo falso, contar cobertos como executados, trocar o SHA publicado e omitir uma família. (bin/tests/test_censo_antes_da_vaga.sh:620-666)
+- Perder a indicação intermediária, repassá-la a outro selo ou suprimir a publicação da prova. (bin/tests/test_suite_impacto.py:710)
+
+O teste de encaminhamento também produziu RC 1 por asserção contra os três arquivos de execução da base. [nao verificado]
+
+### Prova e fechamento
+
+O RELATO identifica o pouso `72b4c4691` e a bateria de host da ABONO. A cópia disponibilizada carece dos recibos brutos necessários para estabelecer a identidade da árvore certificada. O SHA certificado mais recente permanece **[nao verificado]**. (app/docs/RELATO.md:661-662)
+
+A certificação pelo Code, opus final, APROVA-DIFF, pouso, efeito antes/depois e julgamento das voltas a16c/pr7 permanecem [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=bin/tests/test_censo_antes_da_vaga.sh::_mutante e bin/suite_impacto_host.sh::selos_host, testemunha=PROVA-POR-ENTRADA-2112-0845 e Git da main certificada, RED=igual-dispensa/diferente-executa/indisponivel-executa, quem-mais-le=censo do brief, juizes novos=0, padrao=Architecture Conformance Test (armadilha: selar a FORMA e nao o SIGNIFICADO).
 
 ## 21/12 09:14 · sessao 553b49faa4bd · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
 
@@ -3696,39 +3739,4 @@ def sondar_semana(pessoa, comp, semana, recorte, carga, aut, agora):
 
 [truncado em 20000 de 51444 caracteres]
 
-## 21/12 08:27 · sessao 509aa71af07c · NOTURNO-NAO-APURADO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: conciliar os totais da lista comp 11 e reconferir o aval para liberar e5 | onde: app/docs/BACKLOG.md:2146
-
-**1. Compatibilidade do aval com a lei viva — verde** [nao verificado]
-
-- A lista ao DP está expressamente autorizada pelo corte 1505. A entrada antecipada segue o alcance definido pelo V2-1915. `app/docs/CORTES.md:755,766`.
-- Par aberto e repetido destinados ao admin respeitam a L-099. A exclusão de D+1 respeita o escopo do corte 1505. `app/docs/LEIS.md:124`, `app/docs/CORTES.md:755`.
-- Horas de relógio e reduzidas são compatíveis com o cálculo existente, observada a CCT aplicável. A rubrica consome as horas noturnas e o pagamento cabe ao Domínio. `app/ponto/motor_calculo_v2.py:1089`, `app/folha/export.py:461`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:44`.
-- Preservar gravado, TXT e motor durante a montagem da lista respeita o escopo literal do aval e a L-113. `CLAUDE.md:31`, `app/docs/LEIS.md:160`, `app/docs/PROMPTS.md:3992`.
-
-**2. Entrega registrada — vermelho**
-
-Há uma divergência numérica comprovável nos próprios documentos.
-
-| Contagem | Linhas |
-|---|---:|
-| Universo declarado no aval | 131 |
-| Soma dos cinco grupos enumerados no aval | 128 |
-| Contador exigido pelo item 2 | 129 |
-| Entrega registrada (111 + 13 + 4) | 128 |
-
-Fontes — `x_aval.txt:6,8`, `app/docs/BACKLOG.md:2146`.
-
-Falta conciliar uma linha perante o contador exigido de 129. O escopo literal e o cumprimento da entrega são condições expressas. `CLAUDE.md:31,164`.
-
-- Listas separadas e cabeçalho do admin confirmados. `x_lista_estrutura.md:2-9`.
-- Colunas completas do DP, unicidade por colaborador/dia, ausência de reais/CPF/id no conteúdo, motivo das exclusões D+1, totais por empresa no RELATO e preservação efetiva do gravado/TXT/motor — [nao verificado].
-
-**3. Compatibilidade com a cura e5 — verde** [nao verificado]
-
-A proibição de tocar o motor restringe-se à fatia lista. O `! NOTURNO-NAO-APURADO-V2-2311-1700` autoriza expressamente a cura no motor, dentro do seu escopo. A ordem de 21/12 manda reconstruir sobre a main. `app/docs/PROMPTS.md:2838,3992,4157`.
-
-**Única divergência comprovada:** o contador da entrega. A causa da diferença permanece [nao verificado]. Resolvida a conciliação, o aval da lista é compatível com o prosseguimento da e5. `app/docs/BACKLOG.md:2146`, `app/docs/PROMPTS.md:4157`.
-
-_6107 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6108 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
