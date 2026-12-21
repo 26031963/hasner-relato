@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 19:44** · publicado em **21/12/2026 19:44** (UTC-3)
+> Ultima resposta processada: **21/12/2026 19:47** · publicado em **21/12/2026 19:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 19:47 · sessao 7b759f975bf6 · - · - · origem=Ronald (tmux)
+
+**B3: 81 casos, 81 controles, 101 mutantes e 26 autoprovas**, em três partes paralelas. Inventários conferidos em `bin/tests/test_b3_solta_sozinho.sh:43`, `:1562–1570`, `:1847–1874`, `:2279–2674`. Os vetores por caso, por prefixo de mutante e o contrato nominal de cada mutante foram enviados ao agente principal.
+
+A montagem já reutiliza o esqueleto Git, gera handbacks em Bash, compartilha arquivos imutáveis por hardlink, usa cache de compilação pelo conteúdo e reutiliza o controle instrumentado por caso. (`:280–327`, `:1888–1935`, `:2195–2276`)
+
+A eliminação do repositório redundante `_G` economizaria nove chamadas Git por parte, 27 ao todo. (`:262–284`). Sob a premissa de custo uniforme por chamada Git, Python e cópia, representa aproximadamente **0,65–0,74%** das chamadas nominais consideradas, antes dos demais custos. A fração de tempo real permanece [nao verificado]. **Não passa de um terço pela estimativa.**
+
+As esperas deliberadas somam nominalmente nove segundos de trabalho, repartidos em 3, 2 e 4 segundos pelas três partes. (`:743–749`, `:777–795`, `:975–982`, `bin/disjuntor.py:378–386`, `app/core/esteira_vigia.py:850–861`). O timeout Git de dez segundos é um limite por operação. (`bin/disjuntor.py:1495–1516`). O tempo total de execução na VM [nao verificado].
+
+Nenhum arquivo foi criado, editado ou apagado.
 
 ## 21/12 19:44 · sessao 19b6e55e889a · - · - · origem=Ronald (tmux)
 
@@ -2229,93 +2241,4 @@ Zero bloqueios novos identificados no recorte apresentado. A corrida interna per
 
 A rota existente está em `app/folha/urls.py:25`. A comparação integral independente com `02ba3306c` permanece [nao verificado], pois a cópia carece de metadados Git. Execução independente dos testes e conferência em produção [nao verificado].
 
-## 21/12 17:03 · sessao f3facd351194 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | proximo: construtor_tr5 e construtor_rev3 | onde: app/docs/PROMPTS.md:4190
-
-## 1. Conferência do aval
-
-**CONFERE. Nenhum bloqueio de lei ou de ! identificado.** O corte autoriza exatamente mais uma volta para cada fatia, dentro do FOCO vigente. (PROMPTS.md:4180,4183,4190; x_1_aval.txt:1-11)
-
-| Premissa | Veredito | Evidência |
-|---|---|---|
-| Novo apetite tr5 e rev3 | Verde | PROMPTS.md:4190; BACKLOG.md:2938 | [nao verificado]
-| Teto anterior esgotado | Verde | CORTES.md:927; BACKLOG.md:2938 | [nao verificado]
-| Limite mensal Comercial desconta somente a primeira pausa | Verde | motor_calculo_v2.py:3688-3701 na main; :3814 na tr4, segundo x_6 | [nao verificado]
-| `_jornada_do_dia` como autoridade | Verde | motor_calculo_v2.py:1434-1448; LEIS.md:75 | [nao verificado]
-| `_limite_com_suprimido` | Verde | motor_calculo_v2.py:2018-2055 | [nao verificado]
-| 12x36 já utiliza ambos os métodos | Verde | motor_calculo_v2.py:3146-3152 | [nao verificado]
-| O127, te548, um colaborador | Verde | BACKLOG.md:1405 | [nao verificado]
-| O177 encerrada | Verde | BACKLOG.md:1635 | [nao verificado]
-| FERIADO-SEM-LIMITE-DO-SUPRIMIDO no ar | Verde | BACKLOG.md:2159 | [nao verificado]
-| DOIS-BANG-V3 substitui V2 integralmente | Verde | PROMPTS.md:3667-3668 | [nao verificado]
-
-A divergência de numeração está corretamente resolvida. A referência :3814 pertence à tr4, conforme x_6. Na main, o sítio equivalente está em `app/ponto/motor_calculo_v2.py:3688-3701`.
-
-O V3 também proíbe indenização originada somente da diferença entre previsto e trabalhado. Essa proibição continua vigente. (PROMPTS.md:3668)
-
-## 2. Matriz e as oito divergências preexistentes
-
-**A decisão da sessão é compatível com o aval integral.** O item (2) contém uma formulação abrangente, mas o item (1) determina expressamente preservar a main nos dias sem pausa pré-assinalada. A cláusula PROIBIDO reforça essa delimitação do !. (x_1_aval.txt:3-4,9)
-
-| Células | Quantidade | Destino |
-|---|---:|---|
-| F04, F05, N01, N02 — Comercial | 4 | Cura na tr5 |
-| F06 — ambos os motores | 2 | Preserva-main |
-| G03/G04 — ambos os motores | 4 | Preserva-main |
-| Q06 — ambos os motores | 2 | Preserva-main |
-| **Total** | **12** | |
-
-Classificação conforme x_7 e decisão registrada no recorte x_4, RELATO.md:11151-11152.
-
-A preexistência das oito divergências encontra respaldo na main:
-
-- F06: o previsto desconta ambas as pausas, mas a devolução ao limite considera somente a primeira. (`app/escala/utils.py:2385-2394,2456-2478`)
-- G03/G04: a tolerância de dez minutos permanece na indenização, contrariando a L-031 complemento. (`motor_calculo_v2.py:69,3084,3541`; `LEIS.md:80`)
-- Q06: os ramos de indenização conservam a guarda superior a 360 minutos. (`motor_calculo_v2.py:3070-3075,3538`; `app/escala/models.py:6-20`)
-
-As oito células devem continuar como casos de preservação, documentando o resultado exigido pela regra e a divergência financeira preexistente. Curá-las nesta volta ampliaria o !. (x_1_aval.txt:3-4,9; recorte x_4, RELATO.md:11152)
-
-A matriz contém 39 cenários × 2 motores = 78 células, conforme x_7. Execução dos novos casos [nao verificado].
-
-## 3. Reversão
-
-**Confere a natureza dos dois bloqueios da rev2**, conforme o laudo x_8 e `RELATO.md:11169` da cópia.
-
-| Bloqueio | Natureza |
-|---|---|
-| Perda de cobertura integrada snapshot/restore/rollback | Teste, conforme x_8, `bin/tests/test_reversao_o263.sh:302-308` |
-| Repetição de falha de carga | Teste, conforme x_8, `bin/tests/test_reversao_o263.sh:114-164,477` |
-
-A trava de produção está confirmada nos dois instrumentos. Ambos exigem `saas_hasner` nas configurações e na conexão. (`bin/snapshot_o263_comp10.py:34-35`; `bin/restore_o263_comp10.py:17-18`)
-
-O ensaio autorizado deve recuperar a cobertura integrada nas competências 11 e 12, incluindo a divergência forçada com rollback integral, preservando essas travas. (x_1_aval.txt:7)
-
-A execução independente da rev2 e os arquivos de teste específicos dessa candidata [nao verificado]. [nao verificado]
-
-## 4. Sequência e PODE-EMITIR
-
-O comando `selo_leitores_no_mesmo_numero` existe, aceita competência e empresa e exige zero divergências para o verde. (`app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:63-94,360-388`)
-
-A porta exige carimbo válido da tentativa concluída e correspondente à competência. (`app/folha/porta_export.py:1367-1407`)
-
-A sequência autorizada é:
-
-1. Recorte, volta, verificador, DIFF 11/12, opus final, inteira e pouso próprio. (x_1_aval.txt:5; RELATO.md:6) [nao verificado]
-2. Após ambos os pousos, snapshot 11/12, recálculo, selo verde e PODE-EMITIR comp 11. (x_1_aval.txt:9-10; RELATO.md:6) [nao verificado]
-3. A p8r segue independentemente do PODE-EMITIR. (BACKLOG.md:2537; PROMPTS.md:4190)
-4. Se a tr5 reprovar, PAREI ! com colaboradores, dias e minutos da comp 11 medidos na sombra pela função real. (x_1_aval.txt:6)
-
-Atualização do PROXIMO da PORTA-MEDE [nao verificado].
-
-## 5. Integridade da evidência
-
-Os recortes fornecidos de PROMPTS, BACKLOG, RELATO e PROXIMO têm coleta declarada de 21/12 às 17:01. (x_2_prompts.txt:1; x_3_backlog.txt:1; x_4_relato.txt:1; x_5_proximo.txt:1)
-
-O RELATO da cópia apresenta numeração diferente do recorte x_4. As colheitas de 16:55 e 17:00 estão comprovadas documentalmente pelo recorte, cuja referência é RELATO.md:11149-11152.
-
-Identidade Git, ancestralidade das candidatas, execução independente dos 21.210 testes, alcance financeiro atual e estado do banco [nao verificado]. [nao verificado]
-
-**Aval verde. Seguem os dois construtores dentro do corte de 16:52.** (PROMPTS.md:4190; recorte x_4, RELATO.md:11147-11152) [nao verificado]
-
-_6250 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6251 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
