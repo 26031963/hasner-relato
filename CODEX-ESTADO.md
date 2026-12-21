@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 12:30** · publicado em **21/12/2026 12:29** (UTC-3)
+> Ultima resposta processada: **21/12/2026 12:32** · publicado em **21/12/2026 12:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 12:32 · sessao 412dc05da83b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED, mutantes e suite de reversao | onde: app/ponto/tests/test_reversao_mensal.py:39
+
+**Construção entregue na cópia.**
+
+- Snapshot parametrizado por competência e tenant, com alvo congelado pelo universo do recálculo e proteção contra sobrescrita. `bin/snapshot_o263_comp10.py:124-155`
+- Cobertura dos 28 derivados do FM, identidade, administração e carimbos. `bin/snapshot_o263_comp10.py:84-107`
+- Reversão pela porta canônica, reposição diária das duas versões, preservação de `lavrado_em` e DRY com rollback conferido. `bin/restore_o263_comp10.py:140-177`
+
+Sintaxe, importação dos instrumentos, argumentos obrigatórios e completude estática conferidos. O selo de banco e os mutantes permanecem **[nao verificado]**. O ambiente da cópia não disponibiliza `django.core`.
+
+### RED e mutantes para o Code
+
+| Selo | Mutante a aplicar |
+|---|---|
+| Completude, linha 39 | Voltar a `CAMPOS` ou excluir qualquer derivado. |
+| Entrada executável, linha 55 | Remover argumento obrigatório ou guarda de ambiente. |
+| Competências, linha 215 | Fixar competência, alvo ou permitir sobrescrita. |
+| Round-trip, linha 241 | Converter JSON em texto, omitir `derivado_em`, usar `save()` no aprovado, perder ajuste, oráculo ou carimbo histórico. |
+| Foto vazia, linha 268 | Recalcular o alvo na reversão ou manter linhas nascidas. |
+| Identidades, linhas 288 e 319 | Retirar validação ou aceitar FM desaparecido. |
+| Recusas, linhas 332 e 347 | Ignorar recusa, aceitar retorno parcial ou retirar conferência no banco. |
+| Atomicidade, linha 355 | Retirar a transação ou transformar DRY em montagem de objetos. |
+| Guarda, linha 370 | Suprimir a consulta dos marcos ou a recusa da competência guardada. |
+
+Referência dos selos: `app/ponto/tests/test_reversao_mensal.py`.
+
+### Comandos para o ato autorizado
+
+Com os dois instrumentos disponíveis juntos em `/tmp`, no ambiente do core (`bin/snapshot_o263_comp10.py:157-207`, `bin/restore_o263_comp10.py:186-210`).
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH=/app
+export DJANGO_SETTINGS_MODULE=config.settings.saas
+
+for mes in 11 12; do
+    python /tmp/snapshot_o263_comp10.py --schema juliani --mes "$mes" --ano 2026 || break
+    python /tmp/restore_o263_comp10.py --schema juliani --mes "$mes" --ano 2026 --dry || break
+done
+```
+
+Conferir o escopo e os marcos impressos pelo DRY antes do recálculo. `bin/snapshot_o263_comp10.py:173-189`
+
+Para efetivar a reversão, se necessária (`bin/restore_o263_comp10.py:186-205`).
+
+```bash
+python /tmp/restore_o263_comp10.py --schema juliani --mes 11 --ano 2026 --apply
+python /tmp/restore_o263_comp10.py --schema juliani --mes 12 --ano 2026 --apply
+```
+
+Certificação pelo Code e verificação Opus pendentes. Situação efetiva das empresas em PROD **[nao verificado]**.
 
 ## 21/12 12:30 · sessao 36ab5f0567d2 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1326,14 +1380,4 @@ RESUMO: vermelho | proximo: relancar a inteira_cb1 uma vez | onde: app/core/test
 
 **Despacho:** relançar a inteira_cb1 uma vez, no mesmo SHA, preservando todos os testes e recolhendo os tracebacks completos. Há precedente de recuperação por repetição em `app/docs/RELATO.md:13511`. A atribuição de qualquer vermelho à OBRA permanece [nao verificado].
 
-## 21/12 11:38 · sessao 57e46aeac16a · - · - · origem=Ronald (tmux)
-
-**Aviso abono f2 — três ERROR (aprovar, cancelar e rejeitar): provável INFRA/sonda.**
-
-- As três recusas HTTP 403 e a preservação do estado da ausência passaram. O erro ocorreu na leitura de `medidas['pronto']`. `app/ponto/tests/test_aviso_abono_portas_f2.py:515-524,606`.
-- A sonda registra `pronto` antes e depois da recarga. O executor Chromium pode devolver JSON de falha sem essa chave, inclusive ao atingir seu prazo interno de 30 segundos. `app/ponto/tests/test_aviso_abono_portas_f2.py:659,669-678,695-696`, `app/core/tests/smoke_feriado_chromium.js:33,42-54,225-232`.
-- O motivo específico da falha da sonda e o diff contra a base estão [nao verificado].
-
-**Próximo passo:** relançar a inteira uma vez. Se repetir, colher o JSON completo de `medidas` para diagnosticar o teste. `app/ponto/tests/test_aviso_abono_portas_f2.py:606,696`.
-
-_6187 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6188 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
