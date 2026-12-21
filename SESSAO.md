@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 00:00:03.** Transcript: `19d3bdf9-be4a-4742-a761-d9235b4413ed.jsonl` (8.0 MB). Acoes na janela: **303**.
+**Medido em 21/12/2026 00:05:29.** Transcript: `19d3bdf9-be4a-4742-a761-d9235b4413ed.jsonl` (8.0 MB). Acoes na janela: **304**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:00:47 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 23:55:41 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 23:55:36 | Bash | Record O38 dz15 volta result | `P=logs/O38; cat $P/volta_dz15/r.rc; cat $P/recorte_dz15/*.v 2>/dev/null \| cut -c1-200; cat $P/recorte_dz15/r.rc 2>/dev/null H=$(date +%H:%M); python3 - "$H" "$(cut -c1-80 $P/volta_dz15/r.rc)" <<'EOF' import sys; H,V=sys.argv[1:3] p='app/docs/RELATO.md'; L=open(p).read().split('\n') idx=max(i for i,l in enumerate(L[:1200]) if l.startswith('- 2')) L[idx+1:idx+1]=[f"- {H} colhido O38 volta_dz15/r.rc ...` |
 | 23:53:34 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
