@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 15:55:23.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (3.5 MB). Acoes na janela: **140**.
+**Medido em 21/12/2026 16:00:19.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (3.5 MB). Acoes na janela: **141**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 15:55:25 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 15:55:18 | Bash | Monta e lança recorte_p7 com q.md, registra no RELATO | `O=logs/PORTA-MEDE-A-QUE-VAI-SAIR; mkdir -p $O/recorte_p7 $O/volta_p7 $O/verif_p7; python3 - <<'EOF' O='logs/PORTA-MEDE-A-QUE-VAI-SAIR' s=open(O+'/recorte_p6/lanca.sh').read() rep=[('recorte p6 (controle + RED = codigo da p5 + 11 mutantes: M1-M9 da p4 e M10-M11 da p6)','recorte p7 (controle + RED = codigo da p6 + 13 mutantes: M1-M11 e M12-M13 da p7)'), ('P=$O/recorte_p6; L=$O/volta_p6; V=$O/verif_p ...` |
 | 15:54:58 | Bash | Commit da p7 e confere os textos dos mutantes antigos | `cd /home/ronald/wt-codex-porta-mede-a-que-vai-sair-113148 && grep -rn "_estado_na_tela" app --include=*.py \| grep -v /tests/; git add app/folha/views.py app/templates/folha/_estado_da_porta.html app/folha/tests/test_fechamento_para_folha.py && git commit -q -F - <<'EOF' PORTA-MEDE-A-QUE-VAI-SAIR p7: GET da previa le o estado da porta antes da classificacao; retidos abertos sobrevivem ao poll O ve ...` |
 | 15:54:48 | Bash |  | `head -20 logs/PORTA-MEDE-A-QUE-VAI-SAIR/construtor_p7/r.md; cd /home/ronald/wt-codex-porta-mede-a-que-vai-sair-113148 && git diff --stat && git diff -- app/folha/views.py app/templates/folha/_estado_da_porta.html` |
