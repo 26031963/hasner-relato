@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 00:15** · publicado em **21/12/2026 00:16** (UTC-3)
+> Ultima resposta processada: **21/12/2026 00:24** · publicado em **21/12/2026 00:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 00:24 · sessao 4c0c03801bae · - · - · origem=Ronald (tmux)
+
+**Diverge por entrada residual de B1.** O cron `gerar_celulas` percorre os colaboradores por PK dentro de uma transação única. Na m9, cada regeneração adquire a respectiva Empresa. Pode adquirir E3 antes de E2 e entrar em espera circular com o calendário m10, que adquire E2 antes de E3. `app/ponto/management/commands/gerar_celulas.py:306-352`, `app/config/crons.py:467`, wt-m9 `app/ponto/portas/celula.py:272-293`. Isso aciona o teto do V3. Incidência em produção [nao verificado].
+
+- **Leis:** zero lei nova, conforme L-117 e o corte literal Ronald. Alterações de ordem e releitura dispensam `!`. O ciclo residual impede pouso pelo PRINCIPIO. `app/docs/LEIS.md:140`, `CLAUDE.md:162-192,207-211`.
+- **B4:** retirar somente a associação pelo nome atual, preservando deduplicação pela chave `col<ID>`. Emitir os dias correntes sem cobertura por ID explícito, com segunda execução idempotente. A identidade histórica indeterminada segue ao DP. Pode haver trabalho administrativo adicional quando a legada e a nova filha dizem respeito à mesma pessoa e dia. Preservar os registros antigos integralmente. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:112-140`, wt-m9 mesmo arquivo `:145-203`. Alterar o teste m9 que exige reconhecer o dia antigo pelo nome (`app/folha/tests/test_consumidores_competencia_paga.py:672-690` da wt).
+- **Lista DP:** consulta existente `Pauta.objects.nao_canceladas()` por âncora de competência e pelas duas marcas da m9, seguida de `ja.respostas.nao_canceladas().filter(remetente_departamento='ti', destinatario_departamento='dp')`. Enumerar todas as cabeças e itens sem ID expresso, inclusive feitos. Campos disponíveis `app/pautas/models.py:60-64,83-104`. O `--dry` gera o beco corrente e a tela DP limita resultados. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104-129`, wt-m9 mesmo arquivo `:145-162`, `app/pautas/views.py:29-68`. Comando dedicado ao inventário [nao verificado].
+- **F1:** `materializar_turnos` permanece uma lacuna semântica do novo cadastro K10. O mesmo comando já permite a escrita no vivo quando inexiste TXT ou holerite publicado. É avulso sob ordem, mas sua classificação deve respeitar a obrigação de migração integral. `app/ponto/management/commands/materializar_turnos.py:37-48`, `app/config/crons.py:1514`, `app/docs/BACKLOG.md:2552`, `app/docs/CORTES.md:652`.
+
+HEAD da worktree real m9 confirmado por `git rev-parse HEAD`, `f309e69d14c3995d5860419b4f8980311a88d729`, também registrado em `app/docs/RELATO.md:812`.
+
+## 21/12 00:22 · sessao 39755979bc2c · - · - · origem=Ronald (tmux)
+
+**Diverge.** O V3 acolhe os três apontamentos do x_2, porém seu comboio deixa entradas adicionais:
+
+- Cron `gerar_celulas`, diário às 05:50. Percorre colaboradores por PK dentro do mesmo atomic, podendo adquirir E3 antes de E2, enquanto a m10 possui E2 e espera E3. `app/config/crons.py:467` `app/ponto/management/commands/gerar_celulas.py:321-325,345-352` `wt-m9/app/ponto/portas/celula.py:279-290`
+- Cron `lavrar_foto_folgas`, diário às 05:47. Adquire vínculo antes da regeneração, enquanto o calendário corrigido adquire Empresa antes do vínculo. `app/config/crons.py:466` `app/escala/management/commands/lavrar_foto_folgas.py:163-171` `app/escala/folgas.py:175-177,231-234,308-314` `wt-m9/app/ponto/portas/celula.py:279-290`
+- `trocar_plantao` e `permutar_plantoes` adquirem colaboradores e células antes de pedir Empresa pela edição, criando ciclo com edição autônoma. `app/ponto/portas/celula.py:872,886,907,1160,1180,1237` `wt-m9/app/ponto/portas/celula.py:726-736,896,910,932,1185,1205,1262`. Chamadores em produção [nao verificado].
+- Aplicação de calendário em lote compõe várias trocas dentro de um atomic. A correção por vínculo isolado deixa aquisição intercalada de Empresas. `app/escala/views.py:611,625,642-655`
+- Correção retroativa e reparentar folgas chegam ao suplemento futuro sem antecipar Empresa. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:242-245` `app/escala/folgas.py:562-575` `app/escala/management/commands/reparentar_folgas.py:22-34` `app/ponto/services/cadastro_futuro.py:52-66`
+
+Serializar a transferência em B2 também exige tratar a janela em que uma porta lê E3, a transferência para E2 confirma, a porta adquire E3 e depois tenta E2. A edição, regeneração autônoma e reversão da m9 têm essa aquisição tardia. `wt-m9/app/ponto/portas/celula.py:279-290,726-736,1381-1389`
+
+Os dois crons constituem regressões estruturais suficientes para bloquear o comboio e estourar o teto. Incidência em produção [nao verificado].
+
+Dieta de leitura: houve uma chamada `sed -n '260,429p' app/escala/folgas.py | head -n 120`, com 120 linhas apresentadas, embora o intervalo solicitado ao `sed` excedesse o limite. Nenhum arquivo alterado.
+
+## 21/12 00:21 · sessao c4a3e61bf9d3 · - · - · origem=Ronald (tmux)
+
+Minutas e referências enviadas ao agente principal.
+
+- HEAD da m9 confirmado como `f309e69d14c3995d5860419b4f8980311a88d729`, coincidente com `app/docs/RELATO.md:812`.
+- Identidade Git da cópia viva [nao verificado].
+- ESTADO proposto com 295 caracteres, incluindo a divergência e espaços externos. `bin/backlog_estado.py:22,47-59`
+- Fatia 2/2 retida, com nome canônico, após `app/docs/BACKLOG.md:3377`.
+- Construção em série na worktree da obra, condicionada ao novo corte. `app/docs/CORTES.md:704,709` `app/docs/PISTA.md:48-54`
+
+Nenhum arquivo alterado.
 
 ## 21/12 00:15 · sessao ec75d14ec6f7 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
 
@@ -1058,349 +1097,4 @@ A asserção que deve falhar na dz12 está na linha **676**. O mutante `o38_caus
 
 LEI-AKITA: origem=releitura da causa no agregador (validacao.py), testemunha=erro devolvido pelo materializador no ato, RED=irma C vetada pelo K6 e pela espera das 163 nas duas portas, quem-mais-le=inline/lote/copiloto/chat, juizes novos=0, padrao=Single Source of Truth
 
-## 20/12 22:08 · sessao a9e9d3c199ae · BO-ROTULO-FILA-DO-LAUDO-J1 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2
-
-## 1. B1 da rd4 — CURADO
-
-O caso que bloqueava a volta anterior agora tem tratamento explícito.
-
-| Envelope vigente do C19 | Rótulo na gaveta |
-|---|---|
-| `rota='porta_app'` | Colab · Responder no app |
-| `rota=None, nao_sei=True` | Colab · não sei agora (autoridade sem resposta) |
-| Ausência conhecida de ação do Colab | Colab · sem ação exigível |
-
-`app/folha/retrato_folha.py:1155-1162,595-600`.
-
-O leitor consulta `carga_da_tarefa` e projeta o resultado por `porta_da_tarefa`. O significado de `nao_sei` vem do envelope publicado pelo C19. Existe somente um mapeamento do novo texto. `app/chamados/services/tarefa_do_dia.py:1198-1212`, `app/folha/retrato_folha.py:1153-1162`.
-
-Quando o envelope contém simultaneamente `porta_app` e `nao_sei=True`, prevalece o rótulo da ação disponível. No contraexemplo da rd4, com `rota=None`, a negativa certa está excluída. `app/chamados/services/tarefa_do_dia.py:1208`, `app/folha/retrato_folha.py:1156-1161`.
-
-### RED — confirmado
-
-O teste atravessa: [nao verificado]
-
-- O produtor canônico `montar_linhas`, com foto mista Admin/Colab sem aviso cadastral. `app/folha/tests/test_dono_cadastral_do_dia.py:125-129,519-526`.
-- A perda das lâmpadas e a indisponibilidade da autoridade do calendário, exigindo do próprio C19 o envelope `('nao_sei', None, True)`. `app/folha/tests/test_dono_cadastral_do_dia.py:529-535`.
-- A URL real `colaboradores:painel_colaborador`, com resposta HTTP 200. `app/folha/tests/test_dono_cadastral_do_dia.py:131-137`, `app/colaboradores/urls.py:48`.
-- A presença do desconhecimento no resumo e no HTML, a ausência de `sem ação exigível` e a integridade da foto persistida. `app/folha/tests/test_dono_cadastral_do_dia.py:537-543`.
-
-O mutante M10 remove precisamente o tratamento de `nao_sei`. Sua morte individual está registrada no placar. `app/folha/retrato_folha.py:1158-1159`, `x_4_placar.txt:3`.
-
-## 2. Concordância dos leitores
-
-| Leitor | Resultado para o contraexemplo |
-|---|---|
-| Resumo da gaveta, «O que destrava» | `Colab · não sei agora (autoridade sem resposta)` |
-| Detalhe diário da gaveta | Mesmo texto |
-| Resumo do Retrato, PDF e raio-X | `Admin (1)` e `Colab (1)` |
-| LED e seu `title` | Mesmo rótulo dos donos publicados | [nao verificado]
-
-`app/folha/retrato_folha.py:595-600,640-644,679,1163-1170,1225-1248`, `app/folha/views_retrato.py:287,444-454,536`, `app/templates/folha/_retrato_o_que_fazer.html:36-38,92-96`, `app/templates/core/_led.html:17`.
-
-Os dois textos de ação vigente da gaveta compartilham o mesmo resultado de `portas_e_dias_da_linha`. O resumo, o PDF e o raio-X apresentam os donos lavrados e acrescentam zero consultas ao C19 por linha. Nenhum desses leitores apresenta a negativa certa para o desconhecimento vigente do contraexemplo. `app/colaboradores/views.py:1088-1092`, `app/folha/retrato_folha.py:612-644,672-679`.
-
-## 3. Fila do construtor
-
-**FILA 1 — Duplicação da carga C19.**
-
-Confirmada. Uma abertura de gaveta pode construir duas cargas, uma para os verbos administrativos e outra para as datas Colab. Ambas recebem o mesmo `agora`. O processamento dos dias é memorizado dentro de cada carga. `app/folha/retrato_folha.py:1120,1153-1155`, `app/folha/portas_retencao.py:295-301`, `app/chamados/services/tarefa_do_dia.py:708-775`.
-
-Classificação mantida como fila. Custo SQL efetivo e latência em produção [nao verificado].
-
-**FILA 2 — Contagem dos donos no recorte temporal.**
-
-Confirmada. `no_periodo` reduz dias e saldo, enquanto `_datas_por_dono` conta as publicações de toda a competência. A divergência visual registrada na rd4 permanece. `app/folha/retrato_folha.py:622-629,1492-1498`, `x_7_laudo_rd4.md`.
-
-Classificação mantida como fila, conforme D4 do brief fornecido.
-
-## 4. Demais consumidores e regressões
-
-- **Juízes novos: zero.** O C19 permanece registrado como autoridade. A contagem utiliza os donos diários publicados, e os quatro leitores compartilham `_rotulo_do_dono_publicado`. `app/core/juizes.py:313`, `app/folha/retrato_folha.py:612-644,679,1155,1225`.
-- **Filtro, cor e agrupamento:** continuam utilizando o dono agregado. `app/folha/retrato_folha.py:578,672-679,701,744-778,815`.
-- **Sonda dos botões:** continua lendo os estados administrativos por `somente_estados=True`, com retorno anterior à consulta vigente das datas Colab. Seu placar ainda contabiliza `sem_acao_exigivel` nesse universo administrativo. `app/folha/management/commands/sondar_botoes_do_retrato.py:69-80,108-109`, `app/folha/retrato_folha.py:1135-1136`.
-- **Legado e dono único:** preservados pelos casos de teste de uma publicação parcial, linha legada e único dono em vários dias. `app/folha/tests/test_retrato_folha_quadros.py:114-170`, `app/folha/tests/test_dono_cadastral_do_dia.py:420-431`.
-- **Escrita:** a cura atua no rótulo em memória. O RED exige que a foto permaneça íntegra após a leitura. `app/folha/retrato_folha.py:1162-1171`, `app/folha/tests/test_dono_cadastral_do_dia.py:542-543`.
-
-Nenhuma regressão adicional demonstrada na volta fornecida. `x_5_volta.txt:1`.
-
-## 5. Prova fornecida
-
-| Prova | Resultado |
-|---|---|
-| Controle | 233 testes, verde | [nao verificado]
-| RED | Uma falha esperada |
-| M10 | Uma falha esperada |
-| Volta inteira | 21.084 testes, zero vermelhos | [nao verificado]
-| Fora da catraca / Ruff | 0 / 0 |
-
-`x_4_placar.txt:1-3`, `x_5_volta.txt:1`.
-
-A sonda da rd4 abrange 16 retratos e 1.169 bloqueadas, com zero bloqueadas sem dono agregado gravado. `x_9_sonda_rd4.md:7-35`. Ocorrências posteriores e presença do contraexemplo de desconhecimento em produção [nao verificado].
-
-Verificação realizada por leitura. Execução independente dos testes e confirmação independente do hash [nao verificado]. [nao verificado]
-
-## 20/12 22:07 · sessao 6c0f40a1f6fc · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code roda a rede RED-CERTO e opus confere APROVA-DIFF | onde: bin/trava_teste.sh:138
-
-O verde desta entrega refere-se à sintaxe e ao diff. A execução dos selos, dos REDs e dos mutantes permanece [nao verificado]. [nao verificado]
-
-## 1. Bloqueantes tratados
-
-| Bloqueante | Cura | Evidência |
-|---|---|---|
-| B1 | Push sem `CODEX_OBRA` identifica a obra pelo diretório herdado da worktree de origem. | `bin/trava_teste.sh:138` |
-| B2 | Consulta com guarda compartilhada não bloqueante. Retorna `INDETERMINADA`, rc 76, quando a guarda está ocupada. A limpeza persistente pertence ao escritor. | `bin/trava_teste.sh:193`, `bin/trava_teste.sh:253`, `bin/trava_teste.sh:275` |
-| B3 | O selo observa aberturas do inode da VM por inotify, incluindo aquisição transitória por `fcntl.flock`. | `bin/tests/test_handoff_sessao.sh:382`, `bin/tests/test_handoff_sessao.sh:399` |
-| B4 | Ambos os scripts são copiados e reapontados antes da primeira execução do handoff. A presença do caminho global aborta o selo. | `bin/tests/test_handoff_sessao.sh:172`, `bin/tests/test_handoff_sessao.sh:179` |
-
-A decisão técnica de B1 aproveita o diretório de trabalho já herdado pelo hook, dentro do escopo dos quatro arquivos autorizados. `bin/hooks.sh:75`, `bin/pre-push.sh:50`, `bin/pre-push.sh:142`, `bin/trava_teste.sh:138`.
-
-O handoff já interpreta a falha da consulta como `INDETERMINADA`. `bin/handoff_sessao.sh:263-273`.
-
-## 2. REDs
-
-| RED | Regra cobrada | Onde |
-|---|---|---|
-| Push | M chega primeiro, mas o push prioritário entra na classe 1, registra `ESMERIL-DA-FABRICA` e recebe a vez antes de M. | `bin/tests/test_trava_teste.sh:272-295` |
-| Consulta inicial | Consulta e handoff preservam a ausência de arquivos de estado numa VM ainda sem pedidos. | `bin/tests/test_handoff_sessao.sh:193-205` |
-| Consulta passiva | Bilhete morto desaparece da foto. O estado persistente conserva conteúdo, inode e mtime até a atuação do escritor. | `bin/tests/test_handoff_sessao.sh:357-403` |
-| Guarda presa | Processo vivo segura a guarda exclusiva e recebe SIGSTOP. Exige rc 76 na consulta e conclusão do handoff dentro do timeout. | `bin/tests/test_handoff_sessao.sh:409-425` |
-| Espiada | A permanece inscrito e parado após a cessão de H. O observador do inode exige ausência de abertura da trava durante a consulta e o handoff. | `bin/tests/test_handoff_sessao.sh:312-399` |
-
-O RED da guarda confirma a parada por `waitpid(WUNTRACED)`. O da espiada possui controle positivo de abertura do mesmo inode. `bin/tests/test_handoff_sessao.sh:391`, `bin/tests/test_handoff_sessao.sh:416`.
-
-## 3. Mutantes
-
-Os alvos das substituições abaixo foram conferidos como ocorrências únicas no código. A morte efetiva dos mutantes permanece [nao verificado].
-
-### Herdados
-
-| Mutante | Troca literal | RED |
-|---|---|---|
-| M1 | `return bilhete["classe"], bilhete["seq"]` → `return bilhete["seq"]` | Precedência |
-| M2 | `return bilhete["classe"], bilhete["seq"]` → `return bilhete["classe"], -bilhete["seq"]` | FIFO |
-| M3 | `if vivo(b) and b["prazo"] > agora` → `if b["prazo"] > agora` | Morte |
-
-`bin/trava_teste.sh:163`, `bin/trava_teste.sh:186`, `bin/tests/test_trava_teste.sh:252-314`.
-
-**M4 — aquisição pelo executável**, em `bin/handoff_sessao.sh:263`.
-
-Trocar
-
-```bash
-if _vm=$(bash "$RAIZ/bin/trava_teste.sh" --quem); then
-```
-
-por
-
-```bash
-if _vm=$(flock -n /tmp/juliani_db_test.lock true; bash "$RAIZ/bin/trava_teste.sh" --quem); then
-```
-
-Mordida esperada pela abertura do inode isolado. `bin/tests/test_handoff_sessao.sh:174`, `bin/tests/test_handoff_sessao.sh:399`.
-
-### Novos
-
-**M5 — perda da origem do push.** `bin/trava_teste.sh:138`.
-
-Trocar
-
-```python
-copia = os.getcwd() if rotulo == "pre-push" else ( [nao verificado]
-```
-
-por
-
-```python
-copia = (
-```
-
-RED da classe, identidade e precedência do push. `bin/tests/test_trava_teste.sh:290-295`.
-
-**M6 — consulta bloqueante.** `bin/trava_teste.sh:261`.
-
-Trocar
-
-```python
-fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
-```
-
-por
-
-```python
-fcntl.flock(fd, fcntl.LOCK_SH)
-```
-
-RED do processo parado dentro da guarda. `bin/tests/test_handoff_sessao.sh:416-425`.
-
-**M7 — publicação pela consulta.** `bin/trava_teste.sh:262`.
-
-Trocar
-
-```python
-        return quem(le_estado()[1])
-```
-
-por
-
-```python
-        _, estado = le_estado()
-        estado["fila"] = fila_viva(estado)
-        publica(arquivo_fila, json.dumps(estado) + "\n")
-        return quem(estado)
-```
-
-RED da preservação do estado persistente. `bin/tests/test_handoff_sessao.sh:357-403`.
-
-**M8 — criação de guarda pela consulta.** `bin/trava_teste.sh:255`.
-
-Trocar
-
-```python
-fd = arquivo_guarda.open("r")
-```
-
-por
-
-```python
-fd = arquivo_guarda.open("a+")
-```
-
-RED da consulta inicial. `bin/tests/test_handoff_sessao.sh:193-205`.
-
-**M9 — aquisição transitória por Python.** `bin/trava_teste.sh:235`.
-
-Trocar
-
-```python
-def quem(estado):
-    dono = dono_lock()
-```
-
-por
-
-```python
-def quem(estado):
-    fd = tenta_vez()
-    if fd is not None:
-        os.close(fd)
-    dono = dono_lock()
-```
-
-RED da abertura do inode, mesmo que o fd seja fechado antes da resposta. `bin/tests/test_handoff_sessao.sh:382-399`.
-
-## 4. Isolamento e FILA 4
-
-- Os reapontamentos precedem a primeira execução do handoff, inclusive quando o selo é transplantado para a base do RED. `bin/tests/test_handoff_sessao.sh:172-200`.
-- O selo da trava utiliza `iso.lock` e o push de teste utiliza um executável local fictício. `bin/tests/test_trava_teste.sh:101-113`, `bin/tests/test_trava_teste.sh:272-289`.
-- Por inspeção, o veredito dos selos da FILA 4 conserva suas cobranças. As fixtures continuam recebendo `INDETERMINADA` e suas asserções examinam outros campos do handoff. `bin/tests/test_hook_stop_borda.sh:234-240`, `bin/tests/test_hook_stop_borda.sh:361-365`, `bin/tests/test_disco_estado.sh:578-584`. Resultado em execução [nao verificado].
-
-## 5. Conferência local
-
-- `bash -n` aprovado nos quatro arquivos da fatia.
-- Sintaxe dos blocos Python aprovada por compilação em memória.
-- `git diff --check` aprovado.
-- Diff restrito a `bin/trava_teste.sh`, `bin/tests/test_trava_teste.sh` e `bin/tests/test_handoff_sessao.sh`.
-
-Commit pendente por força da proibição expressa de `git commit` no cabeçalho do wrapper. APROVA-DIFF pendente. `CLAUDE.md:301-303`. [nao verificado]
-
-LEI-AKITA: origem=bin/trava_teste.sh (classe e --quem), testemunha=fila da VM pelo --quem, RED=bin/tests/test_trava_teste.sh e bin/tests/test_handoff_sessao.sh, quem-mais-le=pre-push/handoff/PreCompact, juizes novos=0, padrao=n/a (instrumento)
-
-## 20/12 22:05 · sessao b073b87929f3 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: sessao executar RED-CERTO, mutantes, ruff e volta | onde: app/ponto/propositor.py:359
-
-## 1. Cura D7
-
-Implementada a seleção das batidas apuráveis pelas PKs atribuídas ao dia consultado por `dia_das_batidas`. Preservadas a ordenação, os slots e a decisão conservadora. [app/ponto/propositor.py:341–366](ponto/propositor.py:341)
-
-O reconciliador continua consumindo a mesma função. Nenhum juiz novo foi introduzido. `app/chamados/reconciliador.py:90-116`
-
-## 2. RED-CERTO
-
-Os testes registram batidas pela porta de produção, conferem o mapa canônico e materializam os turnos pelo núcleo, com relógio congelado. `app/chamados/tests/test_turno_aberto_veto_posicional.py:18-73`
-
-| Caso | Resultado exigido | Teste — linha | [nao verificado]
-|---|---|---:|
-| R7a | Saída das 07h da véspera não preenche a entrada de D | 75 |
-| R7b | Saída em D+1 alimenta a seleção de D | 88 |
-| Testemunha 327 | Marca das 00h da véspera não inviabiliza o dia completo | 101 |
-| C7a | Dia diurno completo derruba a premissa | 117 |
-| C7b | Furo real mantém a cobrança | 127 |
-| C7c | Conservadorismo noturno e consulta sem dia | 88, 134 |
-| C7d | Saída retratada não completa o dia | 144 |
-
-Arquivo de todos os casos: [test_turno_aberto_veto_posicional.py](chamados/tests/test_turno_aberto_veto_posicional.py:75).
-
-A chamada direta à função posicional real confirmou as geometrias de R7a, da testemunha 327 e de C7d. A execução integrada dos REDs, sua alcançabilidade e o verde após a cura permanecem **[nao verificado]** por determinação do brief. [nao verificado]
-
-## 3. Catraca rem medida
-
-Censo real de 804 arquivos, antes e depois da cura. `app/core/medida_turno_do_par.py:335-453`
-
-| Medida | Base | Cura |
-|---|---:|---:|
-| Pareadores | 9 | 9 |
-| Derivações de dia | 47 | 46 |
-| B1 | 44 | 43 |
-| B2 | 165 | 164 |
-| Ocorrências de derivação | 99 | 98 |
-
-A única derivação extinta foi `ponto/propositor.py::dia_posicional_completo`, B1. Conferidas a identidade da composição restante e a classificação dos candidatos.
-
-Atualizados os números e registros em `app/core/tests/test_medida_turno_do_par.py:131-132,229,286`. O inventário civil perdeu exclusivamente os dois registros associados ao sítio removido. `app/ponto/tests/test_contract_no_batida_date.py:312`
-
-## 4. Mutantes
-
-Cada texto de origem abaixo casa exatamente uma vez em `app/ponto/propositor.py`. A sintaxe das quatro substituições foi conferida.
-
-| Mutante | Antes | Depois | Teste que deve matá-lo | [nao verificado]
-|---|---|---|---|
-| M1 | `dias.get(b.pk) == dia` | `_tzp.localdate(b.timestamp) == dia` | R7a, R7b |
-| M2 | `dias.get(b.pk) == dia` | `b.pk in dias` | R7a, pela asserção das marcas selecionadas |
-| M3 | `return bool(r['confiavel'] and r['furo_tipo'] is None)` | `return True` | C7b, C7c |
-| M4 | `return bool(r['confiavel'] and r['furo_tipo'] is None)` | `return False` | C7a |
-
-Sítios `app/ponto/propositor.py:362,366`. Morte efetiva dos mutantes **[nao verificado]**.
-
-### Mutante complementar C7d
-
-Para exercer especificamente a reintrodução de retratadas, substituir o bloco único de `app/ponto/propositor.py:359-362`.
-
-**Antes**
-
-```python
-    dias = dia_das_batidas(colab, dia, dia)
-    marcas = [_tzp.localtime(b.timestamp).strftime('%H:%M')
-              for b in batidas_apuraveis(colab).filter(pk__in=dias)
-              if dias.get(b.pk) == dia]
-```
-
-**Depois**
-
-```python
-    from ponto.models import Batida
-    dias = dia_das_batidas(colab, dia, dia)
-    universo = (batidas_apuraveis(colab).filter(pk__in=dias) |
-                Batida.objects.filter(colaborador=colab, retratada_em__isnull=False))
-    marcas = [_tzp.localtime(b.timestamp).strftime('%H:%M')
-              for b in universo.order_by('timestamp')
-              if dias.get(b.pk) == dia or (b.retratada_em is not None and _tzp.localdate(b.timestamp) == dia)]
-```
-
-Alvo único e sintaxe conferidos. Morte esperada por C7d, ainda **[nao verificado]**.
-
-## 5. Entrega e pendências
-
-- Quatro arquivos autorizados alterados. Sintaxe Python conferida e `git diff --check` limpo.
-- Ruff bloqueado por ausência do executável e do módulo Python no ambiente. Resultado do Ruff **[nao verificado]**.
-- RED, mutantes, selos e suíte reservados à sessão, conforme instrução expressa. [nao verificado]
-- Commit reservado à sessão devido à proibição expressa de `git commit` e escrita em `.git*` nesta cópia. [nao verificado]
-
-LEI-AKITA: origem=propositor.dia_posicional_completo, testemunha=turnos.dia_das_batidas, RED=test_turno_aberto_veto_posicional.py, quem-mais-le=chamados.reconciliador, juizes novos=0, padrao=juiz unico
-
-_5981 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5984 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
