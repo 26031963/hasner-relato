@@ -1,7 +1,104 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 20:53** · publicado em **21/12/2026 20:53** (UTC-3)
+> Ultima resposta processada: **21/12/2026 20:55** · publicado em **21/12/2026 20:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 20:55 · sessao 71f85e12f6fb · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: opcao (b) do aval 1920 | onde: app/ponto/motor_calculo_v2.py:1351
+
+## 1. L-093 — bloqueio no arredondamento
+
+Os casos do aval conferem pela regra, em minutos.
+
+| Caso | Previsto líquido | Trabalhado real | Desconto |
+|---|---:|---:|---:|
+| R1 — 07:30–19:30 | 660 | 660 | 0 |
+| R2 — 07:30–19:00 | 660 | 630 | 30 |
+| R3 — pausa fixa | 660 | 630 | 30 |
+| R4 — dia aberto | 720 | 690 | 0 |
+| R5 — abono parcial de 15 min | 660 | 630 | 15 |
+
+Fontes: `app/ponto/motor_calculo_v2.py:1272-1359`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:597-613,669-700`.
+
+**Contraexemplo à garantia literal da L-093:** escala 07–19, duração 60, batidas 07:30:01–18:29:59.
+
+- Trabalhado líquido: 599,966667 min.
+- Déficit real: 60,033333 min.
+- Atraso e antecipada arredondados individualmente: 30,02 + 30,02 = **60,04 min**.
+
+O rateio conserva o excesso sobre o teto, inclusive quando comparado ao déficit arredondado de 60,03. Trata-se de limitação herdada do arredondamento anterior, demonstrável também na pré-assinalação por duração. (`app/ponto/motor_calculo_v2.py:1351-1359,2592-2604`)
+
+Demais casos adversariais:
+
+- **Partido:** 630 trabalhados, carimbo único de 60, teto 30. A matriz usa o segundo par como portador. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:619-662`)
+- **Previsto zero:** teto zero. **None:** conserva o desconto anterior, conforme L-093. (`app/ponto/motor_calculo_v2.py:1332-1351`, `app/docs/LEIS.md:113`)
+- **Meia-noite:** 19:30–07:00, com base integral e duração 60, resulta em 630 trabalhados e teto 30. (`app/escala/utils.py:2430-2440`, `app/ponto/motor_calculo_v2.py:1350-1351`)
+- **HE fora da janela:** 630 trabalhados mais 30 bloqueados resultam em déficit zero. (`app/ponto/motor_calculo_v2.py:1348-1351`)
+
+## 2. Helper e trabalhado real — verde [nao verificado]
+
+O helper único soma os carimbos. O teto e o limite da HE consomem essa mesma soma, cada qual em sua fórmula. O trabalhado do teto continua incluindo os minutos bloqueados pela janela. (`app/ponto/motor_calculo_v2.py:1348-1351,2034-2036,2060-2062`)
+
+## 3. Leitores — bloqueio no dia misto
+
+`regras.py` empresta o método do motor e transporta a duração exclusivamente no primeiro período. `periodo.py` soma duração, trabalhado e minutos fora da janela sobre `_carimbados`. (`app/ponto/calculador/regras.py:115,288-290`, `app/ponto/calculador/periodo.py:822-830`)
+
+**A igualdade com o motor falha para um resultado misto recebido pelos leitores.**
+
+| Período do mesmo dia | Trabalhado | Duração carimbada |
+|---|---:|---:|
+| Normal, 07:30–19:00 | 630 | 60 |
+| Folga trabalhada, 19:00–19:30 | 30 | 0 |
+
+Com previsto bruto 720:
+
+- Motor considera somente `resultado.periodos` e devolve teto 30.
+- Releitura considera `_trabalho + _folga` e devolve teto zero.
+
+A diferença decorre dos universos efetivamente consumidos. (`app/ponto/motor_calculo_v2.py:1193-1203`, `app/ponto/calculador/periodo.py:822-830`). Ocorrência desse resultado misto em produção **[nao verificado]**.
+
+Há ainda uma diferença herdada para `None`. `pontualidade_do_dia` preserva essa resposta, enquanto `pontualidade_no_dia` a converte em zero. (`app/ponto/calculador/regras.py:129-136`, `app/ponto/calculador/periodo.py:474`)
+
+Nenhum outro chamador direto de produção do teto foi localizado além das três chamadas do motor e da fronteira do calculador. (`app/ponto/motor_calculo_v2.py:3132,3603,3938`, `app/ponto/calculador/regras.py:289`)
+
+## 4. Selo da fronteira — verde [nao verificado]
+
+A AST encontra o helper pelo argumento `ps`, independentemente do nome do método. O caso fabricado usa `qualquer_nome`. As duas igualdades, campos faltantes e campos excedentes, continuam exatas. (`app/ponto/tests/test_fronteira_pontualidade_completa.py:55-65,87-92,105-127`)
+
+P5 morreu nas duas asserções pertinentes. (`x_7_placar.txt:28`)
+
+## 5. Escopo contra tr5b — verde [nao verificado]
+
+- O diff funcional do motor está circunscrito ao teto e à extração da soma antes existente no limite da HE. (`x_2_diff_tr6.patch`, `app/ponto/motor_calculo_v2.py:1350-1351,2034-2036,2060`)
+- Intra, trabalhadas, noturno, extras e banco preservam a apuração da tr5b pelo cotejo do diff.
+- Interseção literal das adições não vazias com x_a = **0**. (`x_2_diff_tr6.patch`, `x_a_noturno_proibida.patch`, `x_9_verif_tr5b.md`, seção 5)
+- Cadastro, escala, vínculo e fechamento estão fora dos arquivos alterados em x_1. Preservação efetiva das competências exportadas em produção **[nao verificado]**.
+
+## 6. Dinheiro — fila 1
+
+| Competência | Colaboradores na sonda anterior | Desconto indevido |
+|---|---:|---:|
+| 11/2026 | 4 | 181 min |
+| 12/2026 | 3 | 143 min |
+
+Fonte: `x_5_aval_1920.txt:3`.
+
+A rubrica atingida pela tr6 é `atraso_diurno`, evento **8069 — HORAS FALTAS PARCIAL**, que soma atraso e saída antecipada. (`app/folha/export.py:400-416,465-466`)
+
+Sonda posterior com zero colaboradores, DIFF monetário das demais rubricas, lista individual para o DP e valores em reais **[nao verificado]**.
+
+## 7. Tr6c — verde no selo, fila 2 na prova por hash [nao verificado]
+
+O `rg` confirma os 14 ajudantes privados em `MotorBase`. O comentário RELIDO descreve fielmente o helper e seus dois chamadores. A igualdade exata e o conjunto de portas públicas permanecem. (`app/ponto/tests/test_contract_juiz_batida.py:118-155,330-366`, `app/ponto/motor_calculo_v2.py:2034-2036`)
+
+As últimas cinco linhas do placar conferem, conforme o recorte declarado. Controle verde, RED e M1–M3 mortos. (`x_7_placar.txt:29-33`) [nao verificado]
+
+A exclusividade da alteração desde `460820fc9` é declarada em x_c. Verificação independente dos hashes **[nao verificado]**, pois a cópia não disponibiliza metadados Git.
+
+**Certificação fornecida:** recorte com 367 testes verdes e volta de 21.235 testes, rc=0, no hash solicitado. (`x_7_placar.txt:1`, `x_8_volta.txt:20-39`) [nao verificado]
+
+Os dois contraexemplos são estáticos. Sua incidência e seu impacto financeiro em produção permanecem **[nao verificado]**.
 
 ## 21/12 20:53 · sessao e3b1bd3eed2d · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -751,32 +848,4 @@ Sonda pós-tr6 zerada, DIFF das demais rubricas, lista ao DP e inteira da tr6 [n
 
 Hash dos commits [nao verificado], pois a cópia não contém metadados Git. Conferência realizada em leitura somente. [nao verificado]
 
-## 21/12 19:26 · sessao 376eb9b89ab7 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e inteira | onde: app/ponto/motor_calculo_v2.py:1350
-
-**TR6 construída.** A dedução da duração carimbada passou a ter um helper único, compartilhado pelo teto de pontualidade e pelo limite de HE. (`app/ponto/motor_calculo_v2.py:1350,2034,2060`)
-
-### RED → cura
-
-- Base `9ba9e8f21`: R1 falhou nos dois motores, cobrando 30 minutos com déficit zero. (`r.md:5,32`)
-- Após a cura, 10 testes passaram na execução isolada sem banco. (`r.md:78-80`) [nao verificado]
-
-### Mutantes exercitados
-
-| Mutante | Resultado local |
-|---|---|
-| M1 — retirar a dedução do teto | R1 falhou |
-| M2 — deduzir também a pausa fixa | R3 falhou |
-| M3 — retirar `getattr` | AttributeError |
-| M4 — retirar guarda de turno aberto | R4 falhou |
-| M5 — retirar abatimento parcial | R5 falhou |
-| M6 — excluir minutos fora da janela | Selo L-093 falhou |
-
-Evidências em `r.md:89-94`.
-
-**Entrega:** [r.md](/tmp/tmp.mMRoGXbpdW/r.md), com logs RED e verde. [nao verificado]
-
-A matriz ORM foi escrita em `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:585`. Sua execução, a certificação formal e a sonda das competências 11/12 permanecem **[nao verificado]**.
-
-_6263 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6264 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
