@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 14:13** · publicado em **21/12/2026 14:13** (UTC-3)
+> Ultima resposta processada: **21/12/2026 14:18** · publicado em **21/12/2026 14:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 14:18 · sessao 277e827a6e11 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: verde | proximo: construtor rev1 | onde: app/ponto/tests/test_reversao_mensal.py:24
+
+**Aval conferido.** A cura imediata cabe na LEI-AKITA 6 e permanece dentro do FOCO, pois a reversão é pré-requisito do recálculo mensal. (CLAUDE.md:24-25, app/docs/RELATO.md:1473-1474)
+
+**Defeito confirmado no código.**
+
+- O teste procura o instrumento em dois caminhos. Se ambos estiverem ausentes, o `next()` dispara `StopIteration` durante a carga do módulo. (app/ponto/tests/test_reversao_mensal.py:23-28)
+- A pista fotografa `app/`. A montagem da VM também entrega `app/` e os complementos declarados, sem montar o `bin/` da cópia. (bin/suite.sh:607-610,893-896, bin/arvore_do_push.sh:50-82)
+
+**Ajustes de redação.**
+
+- Falha de carga deve encerrar o recorte imediatamente com rc não zero. Para cumprir o RED exigido, ainda será necessário demonstrar a falha funcional esperada e a morte dos mutantes. (CLAUDE.md:22-23,307, app/docs/LEIS.md:103)
+- Paralelismo entre rev1 e tr1 respeita um run por banco. A volta precede o verificador. (CLAUDE.md:143-150)
+- Mutantes são devidos na cadeia que abre o opus final, conforme o corte vigente. (app/docs/CORTES.md:760)
+
+**Limite do PROIBIDO.** Código da fábrica abrange os instrumentos compartilhados de execução e coordenação, incluindo suite, montagem, wrapper, disjuntor e runner. A cura pode adequar a localização do instrumento de reversão ou executar sua parte dependente de `bin/` como selo de host, preservando toda a cobertura e as operações de snapshot/restauração. (app/docs/CORTES.md:751, CLAUDE.md:31-34, bin/suite.sh:843-854, bin/restore_o263_comp10.py:140-176)
+
+**[nao verificado]** O RELATO das 13:46, `RED.log`, `lanca.sh`, as 40 repetições, o PID, a identidade Git da cópia e a redação integral do FOCO no CORTES não estão verificáveis nesta cópia.
+
+Nenhuma divergência comprovada impede o item (1). O verde é da conferência do aval. O PRONTO da rev1 permanece [nao verificado]. [nao verificado]
 
 ## 21/12 14:13 · sessao ac28682bf339 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -728,18 +751,4 @@ Arquivos necessários para esses sete casos:
 
 Recenso após a correção [nao verificado].
 
-## 21/12 12:18 · sessao 4c91cea55845 · - · - · origem=Ronald (tmux)
-
-| Teste | Classe | Causa | Correção | [nao verificado]
-|---|---|---|---|
-| `test_MORDE_intra_e_HE_nao_caem_na_mesma_hora_no_dia_lavrado` | A | A fixture tem pausa declarada 11h–12h e marca omitida, cujo default é `False`. A cura desconta a pré-assinalada e zera a intra indenizada. `app/ponto/tests/test_dia_pago_soma.py:46–65`, `app/escala/models.py:107`, `app/ponto/motor_calculo_v2.py:2133–2170`, `app/ponto/motor_calculo_v2.py:3190–3230`. | Declarar `intervalo_indenizavel=True` na fixture, preservando as três asserções originais: 1h intra e zero HE no d1, 1h HE real no d2. `app/ponto/tests/test_dia_pago_soma.py:168–180`. |
-| `test_G03_substituto_dia_assumido_e_normal_sem_HE100_e_deixa_de_ser_folga_trabalhada` | A | Controle e substituto têm escala 19h–07h, pausa 23h–00h, marca `False`. O controle permanece em FT, que a cura exclui do desconto. A troca torna o substituto dia normal, com DNA e ata reconstituídos. O desconto noturno de 60 minutos explica 6,857142857 contra 8 horas legais. `app/ponto/tests/test_o10b_editar_dia_troca.py:79–93`, `app/ponto/tests/test_o10b_editar_dia_troca.py:171–187`, `app/ponto/portas/celula.py:736–759`, `app/ponto/portas/celula.py:523–549`, `app/ponto/motor_calculo_v2.py:2123`, `app/ponto/motor_calculo_v2.py:1107–1116`. | Manter o controle FT como contraexemplo e acrescentar controle de dia normal, mesma escala, batidas e data, com âncora 03/11. Preservar igualdade exata do AN com esse controle e HE100/FT zero no dia assumido. Fixar também AN legal de 360/52,5 e 420/52,5 respectivamente. A própria lei exige AN/intra de dia normal. `app/ponto/tests/test_o10b_editar_dia_troca.py:7–8`, `app/ponto/portas/celula.py:817–819`, `app/ponto/tests/test_o10b_editar_dia_troca.py:171–187`. |
-
-Arquivos a tocar:
-
-- `app/ponto/tests/test_dia_pago_soma.py:46`
-- `app/ponto/tests/test_o10b_editar_dia_troca.py:171`
-
-Execução após essas correções [nao verificado].
-
-_6203 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6204 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
