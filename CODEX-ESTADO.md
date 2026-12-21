@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 08:31** · publicado em **21/12/2026 08:32** (UTC-3)
+> Ultima resposta processada: **21/12/2026 08:35** · publicado em **21/12/2026 08:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 08:35 · sessao bfdea17e7222 · NOTURNO-NAO-APURADO · verificador · origem=Code
+
+RESUMO: verde | proximo: gravar confere.rc pelo escritor existente e liberar construtor_e5 na vez da fila, com brief_e5 pronto | onde: app/docs/PROMPTS.md:4160
+
+## 1. Reconferência do 1025 — VERDE [nao verificado]
+
+A única divergência do laudo das 08:27 está respondida pelo corte 0835, que fixa expressamente o contador em 128. `x_aval_0835.txt:2`
+
+| Contagem | Resultado |
+|---|---:|
+| Contador corrigido | 128 |
+| Classes: 91 + 22 + 2 + 12 + 1 | 128 |
+| Destinos: 111 + 13 + 4 | 128 |
+| Divergência restante | 0 |
+
+Fontes: `x_aval_0835.txt:2`, `app/docs/BACKLOG.md:2146`, `app/docs/RELATO.md:13155` (recorte fornecido).
+
+A entrega registrada cumpre o contador corrigido do 1025. A ressonda com zero diferença também consta do RELATO fornecido. `app/docs/RELATO.md:13151,13155`
+
+Permanecem **[nao verificado]** os detalhes individuais das listas, a exatidão dos totais por empresa, os motivos individuais das exclusões, a preservação efetiva do gravado, TXT e motor e a execução da ressonda. Pelo item (2) do 0835, essas pendências de verificação não seguram código. `x_aval_0835.txt:3`
+
+## 2. Compatibilidade do 0835 com a regra viva — VERDE [nao verificado]
+
+- **Item (4), PARADA 3.** Compatível. A regra viva prevê corrigir e registrar divergência respondida pela lei escrita e prosseguir, preservando a reconferência obrigatória. `CLAUDE.md:193-225`
+- **Item (5), ENTRADA-DE-OBRA.** Compatível. Remedir o impacto no dia e encerrar pela saída simples quando houver menos de 10 colaboradores e nenhum dinheiro errado exportado respeita o critério vigente. Continuam aplicáveis as demais perguntas de entrada e o teto da obra. `CLAUDE.md:233-238`, `app/docs/CORTES.md:757,868,927`
+- **Gravado, TXT e exportada.** Compatível com a L-113. A proibição específica delimita os atos autorizados nesta obra, preservando o regime geral de recálculo e as guardas vigentes. `app/docs/LEIS.md:160-161`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-44`
+- **Preservar a trava e limitar o ! do motor.** Compatível com a LEI-AKITA, a PARADA 2 e o próprio ! do NOTURNO. `CLAUDE.md:26-32,189-192`, `app/docs/PROMPTS.md:2838`
+- **Reconferência real.** O item (3) respeita a exigência de laudo verde com prova da chamada real pelo escritor existente. `CLAUDE.md:223-225`, `bin/disjuntor.py:3686-3726`
+
+## 3. Itens 1 e 3 do laudo anterior — VERDE [nao verificado]
+
+- A lista ao DP, a regra de folga trabalhada, o alcance da entrada antecipada e o destino dos pares abertos e repetidos continuam compatíveis com os cortes e a L-099. `app/docs/CORTES.md:755,766`, `app/docs/LEIS.md:124`
+- As horas de relógio e reduzidas permanecem compatíveis com o cálculo existente e a rubrica do Domínio. `app/ponto/motor_calculo_v2.py:1089`, `app/folha/export.py:461`
+- A cura e5 permanece autorizada dentro do ! existente, reconstruída sobre a main. O 0835 reafirma expressamente o teto de uma volta e o alcance do motor. `app/docs/PROMPTS.md:2838,4157`, `x_aval_0835.txt:4,7`
+
+**Nota:** o literal independente do item (2) do 0815 permanece [nao verificado]. Seus limites estão expressamente incorporados ao 0835. `x_aval_0835.txt:4`
+
+**Conclusão:** os dois avais conferem. A e5 pode abrir conforme a fila e o rito de gravação existente, com registro do contador 128 no RELATO. `x_aval_0835.txt:4,8`
+
+Gravação do recibo e estado efetivo do construtor: [nao verificado].
 
 ## 21/12 08:31 · sessao fa8a31ea7b04 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -2408,65 +2449,4 @@ O commit fica reservado ao wrapper pela proibição expressa nas REGRAS. SHA do 
 
 **Encerrado conforme D4**, pois a medição integral superou 360 s. Certificação e pouso pendentes **[nao verificado]**. [nao verificado]
 
-## 21/12 08:16 · sessao 414100bd9c97 · BO-ROTULO-FILA-DO-VERIF-RF2 · construtor · origem=Code
-
-## RF2 — cura construída, certificação pendente
-
-**Base conferida:** `4d7a522c175e33f4605d5f97ec75756ad5f20d67`. Árvore `a3f751dcf74afc91d59f9c2d7ae025db6b05f757`.
-
-Somente os três arquivos autorizados foram alterados.
-
-- Texto vigente da projeção, instante do ato e instância ORM preservada. (`app/chamados/services/fio.py:314–330`)
-- RED pelo GET, com controle de textos divergentes, julgamento C6 e validação pelo ato. (`app/api/tests/test_rotulo_da_espera_no_app.py:206–260`)
-- Convergência no GET seguinte à janela consulta–prefetch, tanto na resposta quanto na correção. (`app/api/tests/test_rotulo_da_espera_no_app.py:534–602`)
-- Órfão `perguntas_julgadas` removido, preservadas as três asserções. (`app/folha/tests/test_os6_botao_do_dia_c6.py:319–326`)
-
-## Evidências de execução
-
-Prova complementar em memória, executando os corpos reais da redução, do wrapper e da espera. (`app/chamados/models.py:5024–5077,5150–5163`, `app/chamados/services/fio.py:252–264,314–330`)
-
-| Execução | Casos | Falhas | RC |
-|---|---:|---:|---:|
-| Base | 7 | 5 | 1 |
-| Cura | 7 | 0 | 0 |
-| Mutante | 7 | 5 | 1 |
-
-**Mutante M1:** restaurar `return self._leitura.resposta_colab` em `app/chamados/services/fio.py:326`. Executado em memória. Reproduziu as cinco falhas da base, incluindo `07:13` entregue quando a projeção estava vazia.
-
-**RED pelo GET e módulos:** [nao verificado]. A tentativa antes da cura e a execução posterior dos sete módulos pararam na importação do Django.
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
-  api.tests.test_rotulo_da_espera_no_app \
-  chamados.tests.test_e4c_f2_leitura_do_ato \
-  chamados.tests.test_e4c_f5_opus_models \
-  folha.tests.test_os6_botao_do_dia_c6 \
-  api.tests.test_chamados_v2_destino \
-  api.tests.test_f2_teto_consultas_app \
-  api.tests.test_hx_api_chamado_vivo \
-  --settings=config.settings_test
-```
-
-Resultado: `ModuleNotFoundError: No module named 'django.core'`, rc 1. (`app/manage.py:11–16`)
-
-Ruff: `command not found`, rc 127 [nao verificado]. Compilação em memória dos três Python e `git diff --check` passaram.
-
-## Censo dos leitores
-
-- GET do app, janela, C6, espera e correção. (`app/chamados/services/janela_colab.py:94–99`, `app/chamados/services/pergunta_no_app.py:86–89`, `app/api/views.py:1098,1124,1152`, `app/chamados/juizes.py:1599`)
-- Web, fio administrativo e modelo conservam o caminho de carga convencional. (`app/chamados/views.py:235`, `app/chamados/services/fio.py:349–351,517,567`, `app/chamados/models.py:2725`)
-- Aviso, cobrança e consulta avulsa conservam a consulta convencional. (`app/chamados/services/aviso_pendencia.py:9`, `app/chamados/services/cobranca.py:48`, `app/api/views.py:2471`)
-
-## Entrega à sessão coordenadora
-
-Linha para o corpo do commit, conforme `CLAUDE.md:55–65` e `app/docs/GLOSSARIO.md:11`.
-
-```text
-LEI-AKITA: origem=chamados/services/fio.py:325, testemunha=DecisaoPergunta.composta, RED=test_RED_RF2_GET_le_instante_do_ato_e_texto_da_projecao, quem-mais-le=GET app/web/C6/janela/fio/cobranca/aviso, juizes novos=0, padrao=Single Source of Truth
-```
-
-Registrar na E4D a janela consulta–prefetch aceita pelo aval 2112-0745. (`app/docs/BACKLOG.md:2433`)
-
-Novo SHA, RED-CERTO pelo GET, inteira e opus final permanecem **[nao verificado]**, sujeitos à execução pelo Code. O commit ficou a cargo do wrapper, conforme as restrições expressas do despacho. [nao verificado]
-
-_6090 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6091 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
