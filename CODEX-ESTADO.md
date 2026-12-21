@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 10:15** · publicado em **21/12/2026 10:15** (UTC-3)
+> Ultima resposta processada: **21/12/2026 10:17** · publicado em **21/12/2026 10:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 10:17 · sessao 5ce42e2996cf · - · - · origem=Ronald (tmux)
+
+Os oito FAIL decorrem diretamente da recuperação de entrada em `app/ponto/motor_calculo_v2.py:1981-1982`, autorizada pelo corte posterior `app/docs/CORTES.md:766`.
+
+| Vermelhos | Expectativa revista pela regra |
+|---|---|
+| `test_janela_he_saida.py:90,103` (2) | Trabalhado 675 e 669, respectivamente. HE zero. Base 660. |
+| `test_ramo2b_c2h_saida.py:256` (2) | `(790,700,30,40)` — trabalhado, base, pausa descontada, indenização. |
+| `test_ramo2b_c2h_saida.py:272` (2) | Entrada 18:40, pausa 18:50–19:20. Segmentos integral/base 790/700, pausas 30/20. |
+| `test_ramo2b_c2u_escopo.py:47` (2) | Pausa carimbada 18:50–19:20 nos dois casos. Até 00:20, `(340,0)`; até 07:20, `(730,30)`. |
+
+Cálculos deduzidos de `app/ponto/motor_calculo_v2.py:3088-3126,3545-3584`, `app/ponto/calculador/alimentacao.py:152-185` e `app/ponto/calculador/periodo.py:759-771`. Execução das expectativas revistas [nao verificado].
+
+O menor ajuste compatível com o aval é atualizar essas expectativas antigas, preservando as asserções de HE, recorte de base, pausa e concordância entre leitores. Forçar os números antigos pela produção contrariaria `app/docs/CORTES.md:766` e a L-110, `app/docs/LEIS.md:138`.
+
+Apenas os dias de turno que cruza no 12x36 e Comercial entram nesse alcance. Nas fixtures vermelhas, a antecipação é anterior às 22h, sem ganho de noturno pela entrada recuperada. `app/escala/servico_jornada.py:104-111`, `app/ponto/motor_calculo_v2.py:1092-1114`.
+
+Há uma classe limítrofe a conferir: recuperar entrada pode acionar o desconto de pausa pelo limiar de duração integral, reduzindo indiretamente a base HE. `app/ponto/motor_calculo_v2.py:3094-3115,3560-3573`. Frequência e dinheiro em produção [nao verificado].
+
+## 21/12 10:16 · sessao 643a5fa5c4e5 · - · - · origem=Ronald (tmux)
+
+Seis ERROR têm a mesma causa: o mock de `_janela_do_par` devolve cinco elementos, enquanto os dois motores passaram a pedir e desempacotar seis. A porta real mantém a aridade determinada pelas opções. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:492`, `app/ponto/motor_calculo_v2.py:1961-1989,3084,3541`.
+
+| Teste | ERROR | Regra preservada | [nao verificado]
+|---|---:|---|
+| `test_RED_pausa_que_cruza_o_marco_abate_so_a_parte_da_base` | 2 | Integral 760, base 700, pausa na base 20, suprimido 40. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:514-522` |
+| `test_RED_pausa_que_cruza_o_marco_com_previsto_zero_preserva_a_base_bruta` | 2 | Piso do Art. 71 sobre base bruta 720 quando previsto é zero. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:529-533`, `app/ponto/calculador/regras.py:841-859` |
+| `test_a_pausa_que_comeca_ou_termina_no_marco_fica_do_lado_certo` | 2 | Pausa após marco abate zero da base, pausa anterior abate 20. Indenização respectivamente 60 e 40. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:535-543` |
+
+Esses testes guardam L-031, L-032, L-097 emendada e o aval específico RAMO2-B-C2-RESPOSTA-PAUSA-2611-1600. `app/docs/LEIS.md:79,82,117`, `app/docs/PROMPTS.md:3071`.
+
+**Ajuste mínimo** em `app/ponto/tests/test_ramo2b_c2_base_da_he.py:492`, acrescentar a sexta ponta ao mock:
+
+```python
+return_value=(entrada, saida, 0, 0, marco, entrada)
+```
+
+A fixture começa no próprio marco, às 19:00. A recuperação autorizada de entrada não altera suas medidas. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:474-477`, `app/ponto/motor_calculo_v2.py:3087-3126,3545-3584`.
+
+Preservar todas as asserções e o contrato de quatro e cinco elementos dos demais chamadores. `app/ponto/tests/test_ramo2b_c2x_janela.py:28-42`. Resultado após o ajuste [nao verificado].
 
 ## 21/12 10:15 · sessao 16ba80576820 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -1247,215 +1288,4 @@ Padrão registrado em `app/docs/GLOSSARIO.md:11`.
 
 Selos existentes cobrem concorrência entre duas passagens, queda imediatamente antes do GO, encadeamento e devolução à sessão. `bin/tests/test_acorda.sh:155-162,217-270,723-811`. Há cobertura de RC refeito, trilha incompleta, pendência vencida e falha anterior a sucesso consumido. `bin/tests/test_rc_sem_colher.sh:945-955,1079-1111`. Execução dos selos e ocorrência em produção [nao verificado].
 
-## 21/12 10:00 · sessao 290a63367f2a · LOTE-CONHECE-A-IRMA · construtor · origem=Code
-
-RESUMO: achado | proximo: rodar RED HTTP, ruff e recorte na sessao | onde: app/chamados/tests/test_fila_validar_lote.py:525
-
-**B1 — cura construída na cópia.** A identidade compartilhada passa a exigir tipos complementares quando informados. O lote consulta o tipo físico atual da batida e o tipo do slot fornecido pelo próprio materializador. (`app/chamados/services/materializacao.py:140–150,250`, `app/chamados/services/validacao.py:1389`)
-
-### RED e mutante
-
-| Execução em memória | Resultado |
-|---|---|
-| Base `f008a7439` | 5 testes, 3 falhas |
-| Cura | 5 testes, OK | [nao verificado]
-| Mutante | 5 testes, 3 falhas | [nao verificado]
-
-As testemunhas estão em `app/chamados/tests/test_fila_validar_lote.py:78,115,139`. A prova em memória executa os corpos reais da view, do flip e do lote, com persistência simulada.
-
-Saída do RED pela porta em memória:
-
-```text
-AssertionError: Expected 'mock' to not have been called.
-Called 1 times.
-Ran 5 tests
-FAILED (failures=3)
-```
-
-**Mutante para a sessão**, em `app/chamados/services/materializacao.py:150`:
-
-```diff
-- and (tipos is None or set(tipos) == {'S', 'E'}))
-+ )
-```
-
-A reprodução HTTP integral foi escrita antes da cura e exige a preservação do elo no caso 12h45 → 13h. (`app/chamados/tests/test_fila_validar_lote.py:525–547`)
-
-### Pendências de execução
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
-  chamados.tests.test_fila_validar_lote \
-  chamados.tests.test_bug_par_projetado \
-  --settings=config.settings.ci
-```
-
-Resultado: `ModuleNotFoundError: No module named 'django.core'` (`app/manage.py:11`). RED e verde HTTP integrais [nao verificado].
-
-Ruff indisponível no ambiente. Sintaxe Python dos quatro arquivos e `git diff --check` passaram.
-
-### LEI-AKITA
-
-`LEI-AKITA: origem=app/chamados/services/validacao.py:1389, testemunha=app/chamados/services/materializacao.py:140,250+app/chamados/juizes.py:428, RED=app/chamados/tests/test_fila_validar_lote.py:139,525, quem-mais-le=app/chamados/services/validacao.py:1224,1245,1440+app/chamados/views_cobrar.py:306,371,384+app/core/views_ia.py:140+app/api/views_mensageria.py:560+app/chamados/services/materializacao.py:167,2334, juizes novos=0, padrao=juiz unico`
-
-Escritores conferidos em `app/chamados/services/materializacao.py:1756–1760`, `app/ponto/registro_batida.py:330` e `app/ponto/services/flip_batida.py:46–53`.
-
-**HEAD:** `f008a743986487407bf27feb80de0dab56788511`. Novo SHA pendente da sessão, conforme a proibição expressa de commit pelo construtor.
-
-Perguntas de lei: 0.
-
-## 21/12 10:00 · sessao 2077b56648d7 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | proximo: abrir as leituras do orquestrador e do censo das camadas 0 e 3 | onde: app/docs/CORTES.md:776
-
-## 1. Conferência do aval
-
-**Verde para a conduta, com as correções de redação abaixo.** O corte Ronald autoriza a mudança de prioridade e de escopo, respeitados os portões existentes. `CLAUDE.md:207-225`, `app/docs/LEIS.md:140`.
-
-A cópia permite conferir o código e os registros documentais. A leitura direta dos `logs/<OBRA>/PROXIMO.md`, dos laudos e do `RUNNER.md` está **[nao verificado]**, assim como o estado posterior ao último registro do RELATO.
-
-| Ponto | Conferência e redação corrigida |
-|---|---|
-| Vagas | Duas vagas, conforme `bin/codex_vagas.conf:1` e `app/docs/CORTES.md:811`. O empréstimo temporário é compatível com a exigência de brief fechado e pré-requisito pousado. `.claude/skills/fila-e-dossie/SKILL.md:16-21`. |
-| Raias | O marcador ainda contém somente INSTRUMENTO, PRODUTO e PAREI. A raia PRODUTO reproduz a ordem do 0815. Falta inscrever ESPINHA e FABRICA pelo corte novo. `app/docs/BACKLOG.md:9`. |
-| Pousos | O pacote de instrumentos pode seguir pelo corte específico, com árvore certificada, bateria, opus final e APROVA-DIFF. `.claude/skills/raias-e-pouso/SKILL.md:41-49`, `CLAUDE.md:301-303`. |
-| Ordem da VM | Depois do comboio, PROVA-POR-ENTRADA → runner → PIRAMIDE → VINCULO → PISTA-PESO. Respeitar a volta_a16c e a volta_jp4 que já estavam autorizadas a terminar. `app/docs/RELATO.md:1335,1346`, anexo `x_1_aval.txt`, item (3). |
-| Numeração do runner | O mapa escrito anteriormente chama o orquestrador de **etapa 3**. O corte das 10:00 chama-o de etapa 2. Corrigir a redação para identificar a etapa pelo nome e pelo corte RUNNER-ORQUESTRADOR-1812-1345, imediatamente após o registro do job. Reconciliar a numeração no RUNNER.md. `app/docs/CORTES.md:776,799`. |
-| Referência do 0930 | O molde vigente é COMBOIO-POUSA-JA-**V2**-1312-1306. A referência da bateria antecipada é `bin/suite.sh:269-274,888`. Ambas as correções já constam de `app/docs/RELATO.md:1339` e `app/docs/PROMPTS.md:3880`. |
-
-A contagem de 10 pousos em 24 horas e sua distribuição por pista permanecem **[nao verificado]**.
-
-### A lei da PIRAMIDE
-
-**Sim. Deve ser marcada RESPONDIDA.**
-
-- `app/docs/RELATO.md:503` contém a abertura antiga da P1, após o fechamento da P0 com 1.031 faces b.
-- `app/docs/RELATO.md:90` identifica expressamente a pergunta de camada e registra a resposta pela opção B.
-- `app/docs/CORTES.md:379,876-880` contém o corte que autoriza a leitura direta da autoridade do fato, com composição declarada, sem ciclo e sem recálculo.
-- A referência `RELATO:499` do aval 0930 está desatualizada. Essa linha contém uma parada do motor, enquanto a entrada antiga da PIRAMIDE está na 503.
-
-Redação corrigida para a linha 503:
-
-> RESPONDIDA por PIRAMIDE-P1-OPCAO-B-1912-1945 (opção B, CORTES.md:379,876). P1 fechada pela camada aberta. Lote da P4 atualizado pelo PIRAMIDE-LOTE-POR-CAMADA-V3-2012-1525.
-
-É necessário o literal `RESPONDIDA por`, pois o juiz de estacionamento exclui as linhas com essa marca. `bin/hook_stop_fila1.py:1744,1762`.
-
-## 2. Estado da FABRICA
-
-| Obra ou fatia | Estado registrado | Próximo passo e dependência |
-|---|---|---|
-| **Comboio** — SELOS-LENTOS, ENTRADA-DE-OBRA e ESMERIL t3 | cb1 montado às 09:49, commit `1cb984406`. Três laudos finais APROVADO, digest `eca31fcf`. `app/docs/RELATO.md:1355-1357`. | Terminar inteira e host, colher e pousar. Esperado pela PROVA-POR-ENTRADA. Pouso ainda **[nao verificado]**. |
-| **PROVA-POR-ENTRADA-2112-0845** | Fatia da ESMERIL construída em `wt-codex-esmeril-da-fabrica-084849`, commit `02c97484d`, sete arquivos, 15 mutantes novos e 168 históricos preservados. `app/docs/RELATO.md:1315,1331`. | Relançar `volta_p1` → `verif_p1` depois do comboio. Ambas foram paradas ainda na fila por corte às 09:28. Depois, junção, inteira, opus final, APROVA-DIFF e pouso. `app/docs/RELATO.md:1335-1338`. |
-| **Runner / ESMERIL-DA-FABRICA** | Fatia registro do job, candidata a16c `1dd5b7446`. A a16 redesenhou o registro para sair do caminho do job. A a16c acrescentou a guarda dos três `rmdir`. `app/docs/RELATO.md:1784,1841,2167-2169`. | `volta_a16c` → `verif_a16c` → rito de pouso. A volta anterior caiu por infraestrutura. O orquestrador espera o registro pousar. `app/docs/RELATO.md:1251,1346`, `app/docs/CORTES.md:346,776-778`. |
-| **PIRAMIDE-DOS-JUIZES** | P0, P1 e P2 fechadas. P3 construída, jp4 `a032ea33c` recomposta sobre `72b4c4691`. A volta caiu por teto de selo de host e foi relançada. `app/docs/BACKLOG.md:2408`, `app/docs/RELATO.md:679,1326`. | Terminar `volta_jp4`, colher os três verificadores e seguir ao pouso. P4 espera o censo completo por camada. `app/docs/CORTES.md:385,918-921`. |
-
-A `volta_a16c` é, portanto, o teste do **registro do job**. A t3 do comboio trata da trava da VM por chegada. `app/docs/RELATO.md:1784,2169,1355`.
-
-**Quem espera pelo orquestrador:** o residual da ACORDA-FATIA2 e da CUSTO-DE-COORDENACAO, já destinado à ESMERIL. `app/docs/BACKLOG.md:2415,2991`. Depois vêm as etapas de isolamento. `app/docs/CORTES.md:799`.
-
-Nenhuma das quatro frentes acima tem construção nova comprovadamente pronta para ocupar vaga agora. Seus passos imediatos são teste, verificação, pouso ou leitura. `app/docs/RELATO.md:1331,1335,1346,1355-1357`, `app/docs/CORTES.md:778,918`.
-
-## 3. Briefs de LEITURA do item (4)
-
-### A. ESMERIL-DA-FABRICA — orquestrador
-
-**PAPEL** `Codex leitura, somente leitura`.
-
-**Onde está o mapa:** `logs/ESMERIL-DA-FABRICA/mapa_runner/r.md` e `logs/ESMERIL-DA-FABRICA/RUNNER.md`, conforme `app/docs/RELATO.md:13395` e `app/docs/CORTES.md:798-802`. O mapa de sete etapas registrado em CORTES é:
-
-1. Registro do job, fatia a.
-2. Registro na pétrea, fatia b.
-3. Orquestrador.
-4. Isolamento da volta.
-5. Isolamento da inteira.
-6. Desligamento dos leitores X.
-7. Política nos juízes.
-
-`app/docs/CORTES.md:799`. O quadro atual e sua eventual renumeração estão **[nao verificado]**.
-
-Já existe uma leitura dos contratos 3, 4 e 5, em `logs/ESMERIL-DA-FABRICA/contratos_345_1/r.md`. Reaproveitar e atualizar esse trabalho. `app/docs/RELATO.md:3714`.
-
-**DECISOES herdadas**
-
-- Registro durável, declaração imutável, escritor único e veredito escrito uma vez, com causa e evidência. `app/docs/CORTES.md:769`.
-- Orquestrador lê o registro, despacha o próximo passo e acorda a sessão quando houver decisão dela. Prioridade anterior ao isolamento. `app/docs/CORTES.md:775-777`.
-- Política de pétrea, B3, cota e vagas permanece nos juízes existentes. Construção somente depois do registro pousar. `app/docs/CORTES.md:778`.
-- A falha do registro preserva o rc do job. O redesenho a16 retira o registro do caminho do executor. `app/docs/RELATO.md:13442,1784`.
-- O caso de bateria antecipada entra como RED do isolamento da volta, conforme anexo `x_2_aval_0930.txt`, item (7).
-
-**Leitores e escritores conhecidos**
-
-| Sítio | Papel a conferir |
-|---|---|
-| `bin/acorda.py:93-115,195-247` | Escolha do passo, lançamento e escrita da trilha de disparos. |
-| `bin/rc_sem_colher.py:465-501` | Leitura de processos vivos e de rc/mtime para reconhecer colheita. |
-| `bin/hook_stop_fila1.py:1732-1774` | Juiz das obras estacionadas. |
-| `bin/suite.sh:269-274,888` | Portas de execução de teste e bateria. |
-| `app/docs/RELATO.md:13440-13444` | Contrato dos chamadores do registro: suite, volta, ACORDA, sombra, selos e entrada executa. |
-
-**Entrega pedida:** mapa dos leitores e escritores, contrato de entrada e saída, transições e casos RED de despacho duplicado, causa ausente, RC órfão, retomada e vaga livre com passo pronto. Fechar dependências de arquivos e perguntas de lei pelo rito do dossiê. `.claude/skills/fila-e-dossie/SKILL.md:32-35`.
-
-**PRONTO da construção futura:** comparação nas mesmas janelas dos 276 turnos e 1,208 ponto de cota, com zero passo parado quando há vaga disponível. `app/docs/CORTES.md:777`.
-
-### B. PIRAMIDE-DOS-JUIZES — censo das camadas 0 e 3
-
-**PAPEL** `Codex leitura, somente leitura`.
-
-**Onde está o contrato:** `app/docs/CORTES.md:918-921` manda complementar os achados da guarda com as perguntas e consumidores que ela não cobre. A matriz e o novo lote estão em `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:27-44,61-68`.
-
-**DECISOES herdadas**
-
-- Unidade do censo = pergunta respondida e sua função. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:25`.
-- Camada 0 = fato cru. Camada 3 = consumidor. Leitura direta permitida nas condições da matriz. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:9-11,30-44`.
-- Censo inclui recálculos fora dos dois padrões nominais da guarda, inclusive NE2. `app/docs/CORTES.md:918`.
-- Reconciliar obrigatoriamente as 35 fichas anteriores, com evidência de permanência, saída ou lacuna. A P4 recebe toda violação comprovada, da base para cima, uma pergunta por vez. `app/docs/CORTES.md:918-921`.
-
-**Leitores e escritores conhecidos para iniciar a leitura**
-
-- Fato `Batida`, autoridade de apuração `batidas_apuraveis` e consumidores de marcação que leem o cru por lei. `app/ponto/models.py:12`, `app/ponto/turnos.py:2992-3024`.
-- Fato holerite publicado e composição com competência entregue. `app/folha/export.py:709-741`.
-- Juiz `pode_agendar` e o template que reproduz seu predicado. `app/ferias/models.py:233-234`, `app/templates/ferias/saldo.html:46`.
-- CSV de holerites, que aplica igualdade de estado, e filtro universal da gaveta. `app/holerite/views.py:397,434,1070-1079`.
-
-O inventário completo dos escritores de fatos ainda é **[nao verificado]**.
-
-**Entrega pedida:** tabela com ficha, pergunta, camada, fonte, escritor, leitores, aresta, condição da matriz, prova e destino. Contar violações comprovadas nas camadas 0 e 3 e publicar lacunas separadamente. Quando a P3 pousar, incorporar seus achados, deduplicar e fechar os totais das quatro camadas antes da P4. `app/docs/CORTES.md:918-921`.
-
-## 4. Vagas
-
-**A vaga 2 continua emprestada à LOTE agora.**
-
-- Vaga 1: `construtor_ga3`, DIA.
-- Vaga 2: `construtor_l2`, LOTE.
-
-Ambas registradas em `app/docs/RELATO.md:1360-1361`.
-
-A próxima candidata prevista para construção na FABRICA é **ESMERIL-DA-FABRICA, orquestrador**, assim que o registro do job pousar e o contrato estiver fechado. Se surgir antes um bloqueio comprovado que exija nova volta de construção da PROVA, do registro ou da P3, a vaga será devolvida à respectiva obra no término da volta l2. `app/docs/CORTES.md:776-778`, `.claude/skills/fila-e-dossie/SKILL.md:16-21`, anexo `x_1_aval.txt`, item (2).
-
-O primeiro brief de construção efetivamente liberado permanece **[nao verificado]**. As duas leituras propostas já podem ser preparadas pelo item (4).
-
-## 5. Miudezas que ficam na fila do pacote
-
-| Registro | Conteúdo elegível |
-|---|---|
-| BO-ROTULO-GLPI-SELETOR-MORTO | Seletor cuja escolha é ignorada. `app/docs/BACKLOG.md:2736`. |
-| BO-ROTULO-REABRIR-RECUSADO / REABRIR-SO-NO-DETALHE | Oferta de ação recusada e coerência dos controles. `app/docs/BACKLOG.md:2737,2858`. |
-| BO-ROTULO-FILA-DA-FORMA | Residuais de apresentação e controles. `app/docs/BACKLOG.md:2742`. |
-| BO-ROTULO-FILA-DO-VERIF-RF2 | Residuais de comentário, rótulo, SLA, manual e textos crus. A fatia RF2 já pousou. `app/docs/BACKLOG.md:2740`, `app/docs/RELATO.md:1353`. |
-| BO-ROTULO-FILA-DO-LAUDO-J1 | Texto duplicado e apresentação de contagens. A rd5b já pousou. `app/docs/RELATO.md:1144`. |
-| UI-PILULA-HE-CENTRAL-SALDO | Residuais de exibição, título, competência e área de toque. `app/docs/BACKLOG.md:2298-2299`. |
-| UI-FRESCOR-SOME-EMPRESA-SEM-RETRATO | Aviso de ausência de retrato, registrado sem alcance medido. `app/docs/BACKLOG.md:2661`. |
-| UI-03-SETA-OFFLINE | Ajuste de navegação. `app/docs/BACKLOG.md:3413`. |
-| UI-ESCALA-REQUADRO e UI-ESCALA-REQUADRO-ESPELHO | Requadro, faixa e legenda visual, sujeitos aos portões POS-20 já inscritos. `app/docs/BACKLOG.md:3453-3454`. |
-| HJ-068 | Apresentação do fio lateral e histórico. `app/docs/BACKLOG.md:3465`. |
-| SAIDA-C58-ROTULO-ESTOQUE-ANTIGO | Correção de texto da medição. `app/docs/BACKLOG.md:3495`. |
-| JA12-FILA-DOS-LAUDOS, item 1 | Rótulo «Sem escala». `app/docs/BACKLOG.md:3504`. |
-| AVISO-12X36-CLAUSULA-LIGADA | Aviso na origem do cadastro. `app/docs/BACKLOG.md:3388`. |
-
-Há registros mistos que exigem classificação por achado. BO-ROTULO-RF2-FILA-DO-VERIF-I5 inclui abertura de chamado errado, e AVISO-ABONO-FILA-DO-VERIF-G2 inclui lote bloqueado apresentado como sucesso. O enquadramento desses achados na exceção grave do item (5) está **[nao verificado]**. `app/docs/BACKLOG.md:2516,2931`.
-
-O pacote aguarda comboio, DIA grupo (a) e NOTURNO, conforme anexo `x_1_aval.txt`, item (5). A enumeração exaustiva das miudezas ainda vivas nos PROXIMO está **[nao verificado]**.
-
-**Conclusão:** o aval está apto a seguir com as correções de redação apontadas. O despacho imediato da FABRICA é de leitura paralela ao teste, com construção do orquestrador condicionada ao pouso do registro do job. `app/docs/CORTES.md:776-778,918-921`.
-
-_6135 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6137 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
