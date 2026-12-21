@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 13:33:29.** Transcript: `3d5134d2-b87c-4e6c-8dd0-acb42270d738.jsonl` (7.9 MB). Acoes na janela: **278**.
+**Medido em 21/12/2026 13:38:53.** Transcript: `3d5134d2-b87c-4e6c-8dd0-acb42270d738.jsonl` (8.0 MB). Acoes na janela: **282**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 13:35:18 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 13:35:14 | Bash | Record TELA-DO-COLAB conferência green, commit | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys t=sys.argv[1]; p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=max(k for k in range(1425,min(len(L),1730)) if L[k][:4] in ('- 11','- 12','- 13')) L[i+1:i+1]=[f"- {t} colhido TELA-DO-COLAB-NAVEGADOR-V2-2112-1326 r.rc (13:34 rc=0): conferencia do aval verde; obra segue parada pelo FOCO ate o PODE-EMITIR comp 11 e a O199-DEVOLVE-O-BOTAO-DA-FO ...` |
+| 13:35:10 | Bash |  | `A=logs/avais/TELA-DO-COLAB-NAVEGADOR-V2-2112-1326; head -1 $A/r.md \| cut -c1-400` |
+| 13:35:05 | Bash |  | `cat /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b2h6d5jtc.output; python3 bin/rc_sem_colher.py; date +%H:%M` |
 | 13:32:24 | Bash | Update topo AVISO CLEAR line and handoff, commit | `python3 - <<'EOF' p='app/docs/RELATO.md'; L=open(p).read().split('\n') assert L[0].startswith('AVISO: CLEAR devido desde 12:18') L[0]=L[0].replace('AVISO: CLEAR devido desde 12:18','AVISO: CLEAR devido desde 13:32',1) L[0]=L[0].replace("(3) PORTA-MEDE -- recorte_p2 verde -> volta_p2 -> verif_p2 encadeados (commit 3c211ca14).","(3) PORTA-MEDE -- volta_p2 vermelha (recusa fora do envelope) curada no ...` |
 | 13:31:55 | Bash | Register the TELA-DO-COLAB aval (PROMPTS, BACKLOG, parked in topo), launch Codex conferência, commit | `ID=TELA-DO-COLAB-NAVEGADOR-V2-2112-1326; A=logs/avais/$ID; mkdir -p $A; cat > $A/x_1_aval.txt <<'EOF' aval Ronald: TELA-DO-COLAB-NAVEGADOR-V2-2112-1326 (21/12 13:26) -- fatia so de tela, registrada na linha APP-MENSAGENS (MSG-1..4) do BACKLOG. Versao unica; a de 13:03 nao foi colada. ENTRA DEPOIS da linha PODE-EMITIR comp 11 e DEPOIS do O199-DEVOLVE-O-BOTAO-DA-FOLGA-2112-1312; ate la so registrar, ...` |
 | 13:31:26 | Bash |  | `grep -n '^\| APP-MENSAGENS' app/docs/BACKLOG.md \| cut -c1-200; grep -n 'APP-MENSAGENS' app/docs/BACKLOG.md \| head -5 \| cut -c1-120` |
