@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 16:52** · publicado em **21/12/2026 16:53** (UTC-3)
+> Ultima resposta processada: **21/12/2026 16:54** · publicado em **21/12/2026 16:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 16:54 · sessao aa3c6dae8c2e · - · - · origem=Ronald (tmux)
+
+Regra confirmada para a matriz:
+
+- L-031 define a marca somente para pausa sem batida. L-032 desconta o cadastrado. Gozo parcial batido indeniza apenas o suprimido, independentemente da marca e sem tolerância. (`app/docs/LEIS.md:79-82`)
+- Duração sem horário sai do par acima de 240 minutos. Até 240 minutos, conta-se integralmente. Pausa fixa desconta apenas a interseção alcançada. (`app/docs/CORTES.md:759,820`; `app/docs/PROMPTS.md:3990`)
+- Piso legal de 0, 15 ou 60 minutos conforme duração. Cadastro novo abaixo do piso é recusado, salvo a exceção indicada para escala marcada. Legado abaixo do mínimo exige pendência ao DP. (`app/escala/models.py:6-20,599-610`; `app/docs/PROMPTS.md:3744`; `app/escala/tests/test_hpd_art71.py:291-318`)
+- DNA antigo com marcos fixos continua legível. Ausência do segundo par significa uma pausa. Ausência do modo e dos marcos de intervalo não autoriza inventar duração. (`app/docs/LEIS.md:71`; `app/escala/models.py:1313-1353`; `app/ponto/juiz_batida.py:323-338,420-430`)
+
+Falhas adicionais a considerar no Comercial, além das duas pausas de 85 minutos:
+
+| Cadastro não marcado | Batidas | Regra T/I/L/HE | Tr4 T/I/L/HE |
+|---|---|---|---|
+| 19h–07h, fixa 01h–02h | E19h/S07h+1 | 660/0/660/0 | 660/0/480/180 |
+| 19h–07h, duração 60 | E19h/S07h+1 | 660/0/660/0 | 660/0/420/240 |
+
+O limite Comercial permanece em 480 minutos quando a escala cruza a meia-noite. Ambos os casos são curáveis pelo item (1) do aval. (`app/ponto/motor_calculo_v2.py:3607,3795-3823,2050-2055`; `app/escala/utils.py:2456-2478`)
+
+A tolerância indevida para supressão de 10 minutos e a ausência de indenização na faixa de 4h–6h são divergências anteriores à obra. O aval preserva os dias sem pré-assinalação. (`app/docs/LEIS.md:80`; `app/ponto/motor_calculo_v2.py:69,3185-3198,3655-3658`; `app/ponto/calculador/periodo.py:305-331`; `x_1_aval_1652.txt`, item 1)
 
 ## 21/12 16:52 · sessao da2aefa7d311 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -825,27 +845,4 @@ O recorte deve colher o RC do selo de host em cada controle, RED e mutante. `bin
 
 LEI-AKITA: origem=app/ponto/tests/test_reversao_mensal.py:1, testemunha=bin/suite.sh:893, RED=bin/tests/test_reversao_o263.sh:454, quem-mais-le=bin/suite_impacto_host.sh:18, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
 
-## 21/12 14:27 · sessao 650cf9bc1ac4 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, suite e Ruff | onde: app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:213
-
-Diff dos seis arquivos entregue na cópia solicitada, sobre `62d8dea0ba8738b9f8302f6548f452179b9abd39`, sem commit.
-
-| Bloqueio | Resultado da sonda após a cura | Testemunha |
-|---|---|---|
-| B1 | HE 60 nos três leitores | `test_intervalo_pre_assinalado_contrato.py:213` |
-| B2 | Intra 0, DNA de 60 min | Mesmo arquivo:230 |
-| B3 | 150 min trabalhados | Mesmo arquivo:240,248 |
-| B4 | 480 trabalhados, desconto 20, HE 60 | Mesmo arquivo:255 |
-
-Os oito mutantes descritos no relatório produziram as divergências esperadas nas sondas em memória.
-
-**N12 preservado em 570 minutos.** Interseção literal com as adições do x_3 igual a zero, tanto contra tr1 quanto contra a main. (`app/ponto/motor_calculo_v2.py:1346,2160`)
-
-Controle False sem vínculo restaurado. (`app/ponto/tests/test_intervalo_universal.py:73`)
-
-**Pendência do Code:** execução dos testes Django, inteira e Ruff [nao verificado]. [nao verificado]
-
-[Relatório r.md completo, incluindo as contas e os mutantes](/tmp/tmp.8uFd7Wkh1e/r.md)
-
-_6224 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6225 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
