@@ -1,7 +1,112 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 01:08** · publicado em **21/12/2026 01:08** (UTC-3)
+> Ultima resposta processada: **21/12/2026 01:09** · publicado em **21/12/2026 01:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 01:09 · sessao 905cbcb81e9d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: confere | proximo: abrir a classe data_local × JUIZO PARALELO, com 1 sitio | onde: app/ponto/services/fechamento.py:253
+
+## 1. Conferência do corte Ronald
+
+**Confere o item (2) do TRES-RESPOSTAS-2112-0105.**
+
+- A unidade é o sítio da dívida `DIVIDA_DIA_DA_BATIDA`, definido pela combinação de arquivo, função, expressão AST e ordinal. O registro contém 30 sítios J, distribuídos em 16 fora do motor e 14 no motor. (`app/ponto/tests/test_contract_no_batida_date.py:110-137,173-345,391-410`)
+- A célula **turno/marcos × um juiz por pergunta** declara essa dívida entre suas exceções e permanece vermelha enquanto houver J. O selo específico é `test_celula_vermelha_enquanto_houver_divida`. (`app/core/contratos_estruturais.py:225-231`, `app/ponto/tests/test_contract_no_batida_date.py:600-606`)
+- A catraca de 47 contabiliza 44 funções B1 e três sítios nomeados. Seu teto continua vigente, com registro obrigatório das identidades e ocorrências medidas no mesmo commit da cura. (`app/core/medida_turno_do_par.py:10-19,425-438`, `app/core/tests/test_medida_turno_do_par.py:131-132,518-550`)
+
+**Lei viva:** os cortes são compatíveis. O objetivo de zerar J continua de pé, com o formato por classe determinado pelo x_2, a unidade corrigida pelo x_1 e o motor suspenso até o rescaldo. Permanecem as proibições de juiz novo, afrouxamento da catraca e intervenção em exportada, escala ou vínculo sem autorização. (`app/docs/CORTES.md:786-792`, `x_1_aval_tres.txt:3-5`, `x_2_aval_por_classe.txt:2-6`)
+
+## 2. MAPA DAS CLASSES
+
+Adoto o nome terminal da chamada como parte da forma AST. Assim, `data_local` e `localdate` constituem classes distintas. Os 16 sítios têm papel J no registro existente. (`app/ponto/tests/test_contract_no_batida_date.py:15-19,49-65,136-137,173-345`)
+
+| Classe AST × papel | Sítios e funções | n |
+|---|---|---:|
+| `data_local(...)` × JUIZO PARALELO | `app/ponto/services/fechamento.py:253` — `apurar_por_fatia` | **1** |
+| `localdate(...)` × JUIZO PARALELO | `app/folha/export.py:518` — `dias_ferias_com_batida`<br>`app/ponto/propositor.py:364` — `dia_posicional_completo` **(D7, bateria v3, parado)**<br>`app/ponto/services/cartorio.py:1428` — `_julgar_colab_corpo` | 3 |
+| `.date()` direto × JUIZO PARALELO | `app/escala/utils.py:1969` — `montar_grade_prevista_periodo_por_turno`<br>`app/ponto/calculador/nucleo.py:141,241` — `minutos_do_oraculo`<br>`app/ponto/services/fechamento.py:1946` — `_so_a_data`, ramo naive | 4 |
+| `localtime(...).date()` × JUIZO PARALELO | `app/chamados/services/disputa_emissao.py:810,811` — `_orfao_resolvido_cross_meianoite`<br>`app/ponto/janelas.py:96` — `competencia_fechada`<br>`app/ponto/services/credito_parcial.py:77` — `dia_do_periodo`<br>`app/ponto/services/dia_pago.py:132` — `_dia_de`<br>`app/ponto/services/fechamento.py:1031,1077` — `recalcular_fechamento_mes`<br>`app/ponto/services/fechamento.py:1946` — `_so_a_data`, ramo aware | 8 |
+| EXIBICAO | Total no registro J (`app/ponto/tests/test_contract_no_batida_date.py:410`) | 0 |
+| ENTRADA DO PAR | Total no registro J (`app/ponto/tests/test_contract_no_batida_date.py:410`) | 0 |
+| **TOTAL FORA DO MOTOR** | | **16** |
+
+D7 identificado no RELATO como o coletor do propositor. Sua suspensão alcança a abertura integral da classe `localdate`, enquanto vigorar o corte atual. (`app/docs/RELATO.md:852`, `x_1_aval_tres.txt:3`, `x_2_aval_por_classe.txt:3`)
+
+### Leitores, escritas e dinheiro
+
+| Sítio | Leitores e escritas identificadas | Efeito |
+|---|---|---|
+| Disputa emissão | Emissores de regularização e criação de `DisputaSupervisao`. (`app/chamados/services/disputa_emissao.py:881-894,1192,1219,1275`) | Cobrança |
+| Escala utils | Grade, montagem da ata e cartório. (`app/escala/utils.py:2013-2049,2061-2067`) | Dinheiro indireto |
+| Folha export | Retenção do TXT e retrato da folha. (`app/folha/export.py:910-911,999-1009`, `app/folha/retrato_folha.py:1403-1404`) | Exportação |
+| Calculador núcleo | Alimentação, rubricas diárias e DIFF. (`app/ponto/calculador/alimentacao.py:518-524`, `app/ponto/management/commands/diff_calculador.py:448`) | Cálculo e diagnóstico |
+| Janelas | Registro, flip e materialização. (`app/ponto/registro_batida.py:208`, `app/ponto/services/flip_batida.py:43`, `app/chamados/services/materializacao.py:928`) | Guarda de escrita |
+| Propositor | Reconciliador e retratação de chamado. (`app/chamados/reconciliador.py:114,119,562-607`) | Cobrança |
+| Cartório | Supra-juiz e lavratura da célula. (`app/ponto/supra_juiz.py:345`, `app/ponto/services/cartorio.py:1629,1749`) | Cobrança |
+| Crédito parcial | Fechamento mensal. (`app/ponto/services/fechamento.py:1265-1268`) | Dinheiro direto |
+| DiaPago | Lavratura diária e alimentação do calculador. (`app/ponto/services/dia_pago.py:151,198,250,276`, `app/ponto/calculador/alimentacao.py:379-404`) | Dinheiro direto |
+| Fechamento | Composição da apuração, mensal, DiaPago e recálculo por evento. (`app/ponto/services/fechamento.py:423-440,1076-1084,1449-1466,2022,2207`) | Dinheiro direto |
+
+Censo completo de outros escritores concorrentes e impacto atual em produção [nao verificado].
+
+### MOTOR-14 — parados até o rescaldo
+
+| Função | Sítios em `app/ponto/motor_calculo_v2.py` | n |
+|---|---|---:|
+| `_periodos_pelo_marco` | 626, 734, 735 | 3 |
+| `_dia_do_turno_do_par` | 1054 | 1 |
+| `_previsto_do_dia` | 1399 | 1 |
+| `_intervalo_descontado_no_dia` | 1485 | 1 |
+| `_julgar_pontualidade` | 2306, 2346, 2371, 2451, 2453, 2463 | 6 |
+| `calcular_mes` | 2663, 2691 | 2 |
+| **Total** | `app/ponto/tests/test_contract_no_batida_date.py:299-310` | **14** |
+
+**SOMA: fora 16 + motor 14 = 30. Confere com a dívida J.** (`app/docs/BACKLOG.md:1930`, `app/ponto/tests/test_contract_no_batida_date.py:391-410`)
+
+## 3. Primeira fatia — brief do construtor
+
+**Classe escolhida:** `data_local(...) × JUIZO PARALELO`. É a menor classe completa do RESTO, com um único sítio J. (`app/ponto/tests/test_contract_no_batida_date.py:338-339`)
+
+### RED
+
+O caso de origem da obra é o col673 em 22/10, com o par indevido de três minutos registrado no BACKLOG. Sua cura anterior consta no corte de 18/12. (`app/docs/BACKLOG.md:1930`, `app/docs/CORTES.md:775`) Nova conferência em produção [nao verificado].
+
+Para esta classe, o RED discriminante proposto usa:
+
+- Vínculos sobrepostos A/B/A, com os dias D e D+2 atribuídos a A, e D+1 a B.
+- Plantão de A em D, das 23:50 às 07:50, com E/S às 00:02 e 07:50 de D+1.
+- O juiz atribui ambas as marcas a D. O filtro civil atual exclui as duas da fatia A, pois D+1 é dia interior atribuído a B. (`app/ponto/services/fechamento.py:280-333,352-358,394-396`, `app/ponto/tests/test_instrumentos_dia_do_turno.py:114-148`)
+
+**Teste a construir:** `test_RED_entrada_e_saida_na_madrugada_pertencem_a_fatia_da_vespera`, junto de `FatiaFiltraPeloDiaLocalTest`. Deve exigir ambas as PKs na fatia A e 468 minutos apropriados uma única vez a D. Vermelho previsto no código atual e verde após a cura. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:266-305`)
+
+Execução do RED e dos mutantes [nao verificado].
+
+A célula estrutural continua vermelha ao término desta fatia, pois restarão 29 sítios J. (`app/ponto/tests/test_contract_no_batida_date.py:600-606`)
+
+### Mutantes
+
+| Mutante | O que deve fazê-lo cair |
+|---|---|
+| Restaurar a seleção pelo dia civil | As duas marcas da madrugada desaparecem da fatia A. (`app/ponto/services/fechamento.py:394-396`) |
+| Usar o dia julgado também no recorte físico da carga | Controles de borda do pad e virada de vínculo. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:306-329`, `app/ponto/tests/test_ramo2_heranca_vao.py:424-437`) |
+| Apropriar o mesmo par nas duas fatias | Asserção de total único e mapa diário. (`app/ponto/services/fechamento.py:423-440`) |
+
+### DECISÕES
+
+1. Reutilizar a autoridade existente do dia por PK, compartilhando o julgamento da carga. Considerar os caminhos que recebem dados em memória e preservar a identidade das marcas. (`app/ponto/turnos.py:3027-3054,3105-3114,3380-3383`)
+2. Distinguir o dia atribuído à jornada da projeção civil necessária à geometria. Preservar pad, ordem cronológica e ata, com e sem `batidas_da_geometria` fornecidas. (`app/ponto/services/fechamento.py:253-264,384-417`)
+3. Baixar o sítio J de ordinal 1. Mantida uma única ocorrência `_data_local(b.timestamp)` para carga P, renumerar seu registro de 2 para 1. (`app/ponto/tests/test_contract_no_batida_date.py:120-127,338-339`)
+4. Registrar a contagem B1 efetivamente medida. A função `apurar_por_fatia` tem duas ocorrências registradas e pode continuar na catraca de 47 com uma ocorrência legítima. (`app/core/tests/test_medida_turno_do_par.py:236,294`)
+5. Preservar os controles de fuso e borda física, provar a ausência de dupla apropriação e medir o impacto em dinheiro antes do pouso. (`app/ponto/tests/test_composicao_de_fatias_e_total.py:291-329`, `app/docs/LEIS.md:119`, `x_2_aval_por_classe.txt:6`)
+
+**ARQUIVOS:** `app/ponto/services/fechamento.py:253-417`, `app/ponto/tests/test_composicao_de_fatias_e_total.py:266-329`, `app/ponto/tests/test_contract_no_batida_date.py:338-339`, `app/core/tests/test_medida_turno_do_par.py:236,294`.
+
+**TETO:** uma volta de verificador. Juiz existente, motor vedado. (`x_1_aval_tres.txt:3-5`, `x_2_aval_por_classe.txt:3-6`)
+
+**EFEITO ESPERADO: J 30 → 29.** A catraca secundária pode permanecer em 47, com baixa da ocorrência B1 medida. (`app/ponto/tests/test_contract_no_batida_date.py:338-410`, `app/core/tests/test_medida_turno_do_par.py:236,294`)
+
+Disponibilidade atual dos arquivos compartilhados, execução dos testes, DIFF e hash efetivo da cópia [nao verificado]. Entrega em texto, respeitando o papel de leitura. [nao verificado]
 
 ## 21/12 01:08 · sessao 31acb23f2626 · - · - · origem=Ronald (tmux)
 
@@ -659,124 +764,4 @@ R5 sela a distinção entre passivo global e batida própria, inclusive o orçam
 
 **Parecer:** a equivalência está demonstrada para os caminhos produtivos examinados. Nenhuma regressão material identificada na fatia. Certificação do corpo do commit pendente no opus final. `app/escala/services/leitor_celula.py:39-74`; `app/escala/services/previsto_cego.py:148-179`; `app/ponto/supra_juiz.py:222-252`; `CLAUDE.md:58-66`.
 
-## 21/12 00:47 · sessao be4e10eadbb0 · O38 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 5 | proximo: RED F6 → espera_163 → F6 com motivo persistido idêntico | onde: app/chamados/services/validacao.py:1330
-
-A dz15 cura os 16 cenários novos, mas permanece uma variante do B1 em que a causa vigente muda sem alterar o texto persistido. `test_validar_diz_o_desfecho.py:624-698`, `validacao.py:1330`, `x_6_volta.txt:1`.
-
-## 0. Contrato dos retornos
-
-**Sem bloqueio.**
-
-- Os retornos antecipados sem `motivos_no_ato` trazem erros vazios. Os retornos com irmãs nominais passam pela construção da foto. `validacao.py:762-830,887-905,916-1004`.
-- A foto e a separação dos erros usam o mesmo `dono_do_erro`. A principal também entra explicitamente em `donos`, cobrindo o erro nominal sintetizado por `erros_da_pergunta`. `validacao.py:125-163,900-905`.
-- O contrato anterior da casca poderia produzir `KeyError` se entregasse uma irmã nominal sem a foto. Nenhum produtor desse retorno foi encontrado nas portas reais examinadas. `validacao.py:1254-1257,1270-1286`.
-
-| Porta | Consumo |
-|---|---|
-| Inline e lote | Recolhem a foto e fazem a releitura. `views_cobrar.py:230-240`, `validacao.py:1444-1462` |
-| Detalhe e fio | Recebem a mensagem formatada pela ação. `views.py:534`, `fio.py:891`, `acoes_disputa.py:34-38` |
-| Copiloto e chat | Consomem o resultado agregado. `_copiloto.html:249-261`, `views_ia.py:181-209` |
-
-## 1. Trava e posição da foto
-
-**Sem bloqueio demonstrado.**
-
-As duas portas agregadoras mantêm a trava do colaborador durante a chamada inteira de `acao_validar_pergunta`, incluindo a foto. `views_cobrar.py:219-230`, `validacao.py:1427-1444`.
-
-A foto sucede a devolução da validação, o laço da disputa e sua cauda de fechamento. Os escritores síncronos de recusa do materializador executam antes dela. `validacao.py:875-905`, `materializacao.py:1565-1566,1935-1937,2292,2521-2533`.
-
-Após a foto, a validação relê carimbos, registra auditoria e compõe o retorno. `validacao.py:908-1004`, `core/auditoria.py:8-22`.
-
-Existem callbacks posteriores ao commit, mas um escritor de motivo alcançado por eles que produza recibo incorreto está [nao verificado]. `chamados/signals.py:252-265,398-403`.
-
-## 2. B1 residual — igualdade textual sem identidade da tentativa
-
-**BLOQUEIA 1.**
-
-A comparação da linha 1330 identifica mudanças no conteúdo da coluna. Uma nova recusa pelo mesmo texto é indistinguível da ausência de alteração. O próprio escritor canônico omite a gravação quando o motivo coincide. `validacao.py:1330`, `materializacao.py:1931-1937`.
-
-### Contraexemplo pelas portas de produção
-
-Considere C, irmã anteriormente validada, sem materialização, integrante das 163, cuja hora declarada diverge do marco. É o estado exercitado pelo RED novo. `test_validar_diz_o_desfecho.py:636-648`.
-
-1. **Competência aprovada, sem entrega K6.** Uma tentativa anterior de materializar C devolve F6 e grava o motivo M de competência aprovada. F6 precede a espera das 163. `materializacao.py:1042-1047,1682-1698,1736-1738,2292`, `registro_batida.py:206-210`.
-2. O DP reabre a competência pela porta real. O escritor altera os campos de aprovação do mensal. `ponto/views.py:1457-1480`, `ponto/services/fechamento.py:1681-1687`.
-3. O administrador valida A. C agora cai na espera das 163, conserva M e fornece o erro de espera. A foto guarda M. `materializacao.py:2195-2202`, `validacao.py:889-905`.
-4. Entre os itens, o DP aprova novamente o mensal elegível. Outro administrador valida B pelo detalhe. O laço tenta C novamente e devolve F6, com o mesmo texto M, pois competência, instante e situação de aprovação coincidem. `_carimbar_recusa` considera o motivo idêntico. `ponto/views.py:1530-1538`, `ponto/janelas.py:101-105`, `views.py:534`, `materializacao.py:1931-1937,2503-2524`.
-5. Na releitura do clique original, C continua sem materialização. Como `perg.recusa_motivo == motivo_no_ato`, o recibo apresenta a espera das 163, embora a tentativa posterior tenha sido recusada por F6. `juizes.py:1698-1702`, `validacao.py:1317-1333`.
-
-A janela entre itens existe nas duas portas. O RED anterior já emprega o mecanismo de outro administrador validar B antes da releitura final. `views_cobrar.py:230-240`, `validacao.py:1444-1462`, `test_validar_diz_o_desfecho.py:588-613`.
-
-**O contraexemplo é demonstrável pelo código dos escritores reais.** A ocorrência efetiva em produção e sua execução como teste estão [nao verificado]. [nao verificado]
-
-O RED anterior de `COMPETENCIA_APROVADA` permanece correto porque nele o motivo muda de conteúdo. `test_validar_diz_o_desfecho.py:597-622`, `validacao.py:1330`, `x_6_volta.txt:1`.
-
-## 3. REDs novos e mutantes
-
-| Verificação | Parecer |
-|---|---|
-| Duas portas, dois vetos, quatro motivos | 16 combinações. `test_validar_diz_o_desfecho.py:628-632` |
-| K6 | Exportação criada e guarda real exercitada. `test_validar_diz_o_desfecho.py:650-667`, `materializacao.py:2150-2154` |
-| Espera das 163 | Pertencimento injetado, derivação e veto reais. `test_validar_diz_o_desfecho.py:650-667`, `materializacao.py:819-827,2198-2202` |
-| Preservação do registro e espelho | Asserções explícitas de validação, materialização, motivo e batidas. `test_validar_diz_o_desfecho.py:669-674` |
-
-Os motivos anteriores são injetados diretamente. Representam as categorias de dados pretendidas, embora as duas sentinelas curtas de paridade e data sejam simplificações dos textos dos produtores. `test_validar_diz_o_desfecho.py:628,640`, `materializacao.py:1627-1632,2172-2178`.
-
-A linha **676** verifica o PK da irmã. A causa nominal é exigida na linha **680**. O placar comprova 16 falhas na dz12, mas o traceback individual está [nao verificado]. `test_validar_diz_o_desfecho.py:675-680`, `x_5_placar.txt:2`.
-
-O mutante `o38_causa_veto_sem_carimbo` deve morrer na linha 680, pois restaura precisamente a seleção do motivo anterior. Sua morte individual executada está [nao verificado]. `e4c_f5_voltaD_mutantes.py:59-61`.
-
-O novo `else` abrange exclusivamente `espera_163`. O laço contém exatamente os dois vetos esperados. `test_validar_diz_o_desfecho.py:630,684-687`.
-
-## 4. Exposição de texto
-
-**FILA nova 1 — ampliação do texto bruto.**
-
-Para K6 e espera com motivo anterior contendo identificação do administrador, a cura elimina essa identificação do aviso. Se o motivo persistido mudar posteriormente, ele continua sujeito ao comportamento anterior do catálogo. `validacao.py:1133-1134,1330`, `test_validar_diz_o_desfecho.py:689-694`, `catalogo/recusa.py:96-107`.
-
-Há, porém, uma ampliação do conteúdo apresentado quando se escolhe o erro bruto. O escritor limita `recusa_motivo` a 240 caracteres, enquanto o agregador novo pode devolver o erro integral. `materializacao.py:1908`, `validacao.py:1330`.
-
-Contraexemplo concreto de entrada aceita pela produção. Uma resposta `data_hora` com prefixo válido no formato, data impossível e texto adicional maior que 240 caracteres passa pelo crivo da resposta. O parser recusa e inclui a resposta integral no erro. O catálogo preserva esse texto desconhecido, agora alcançando também o recibo agregado e o chat. `views.py:1296-1315`, `disputa_emissao.py:1623-1625`, `materializacao.py:1784-1798`, `catalogo/recusa.py:107`, `views_ia.py:206-209`.
-
-Ampliação de público autorizado ou exposição efetiva de identificação pessoal em produção [nao verificado].
-
-## 5. Classes de regressão
-
-| Classe | Parecer |
-|---|---|
-| Segundo juiz de materialização | Nenhum acrescentado pelo delta. A comparação textual defeituosa está no B1 acima. `validacao.py:1317-1333` |
-| Campo com dois significados | A tupla nominal fica no acumulador interno. O retorno público `irmas` continua sendo lista de erros. `validacao.py:948-1004,1270-1286,1326-1333` |
-| Relógio fora da borda | Nenhuma nova leitura de relógio na foto. `validacao.py:896-905` |
-| Competência exportada | O delta acrescenta leitura da pergunta. O veto K6 permanece no escritor, antes da materialização. `validacao.py:904`, `materializacao.py:2150-2154` |
-| Consulta adicional | **FILA nova 2.** Uma consulta agrupada por tentativa com erros, dentro do laço de itens. `validacao.py:896-905,1407-1448` |
-
-Um lote com dez tentativas que produzam erros pode acrescentar dez consultas, independentemente de quantas irmãs cada tentativa alcance. O custo medido está [nao verificado]. `validacao.py:896-905,1407-1448`.
-
-## 6. Dz15 — foto, dublês e M1
-
-- **A.** A hipótese de `get` por dono corresponde à dz14. Na cópia dz15 há `dict.fromkeys(donos)` seguido de uma consulta `filter().values_list()`. O dono ausente conserva a chave com `None`, evitando o `DoesNotExist` daquela implementação. `validacao.py:900-905`, `x_9_volta_dz14.txt:1-4`.
-- **B.** O `None` permite recolher a irmã nominal. Para um dono inexistente na releitura final, não há pergunta iterada que possa fabricar uma causa. `validacao.py:1275,1317-1333`.
-- **C.** Os dublês reproduzem adequadamente essa operação específica. Aceitam `pk__in` com conjunto e devolvem pares. A ordem é irrelevante para `dict.update`. A semântica geral do ORM, inclusive combinações inválidas de `flat`, permanece além da cobertura desses dublês. `test_cef_c1_sem_banco.py:80-96`, `test_saida_noturna_c45_sem_banco.py:32-55,88-92`, `test_resolver_f1a.py:33-56`, `test_resolver_passa_na_frente.py:77`.
-- **D.** Nenhum ramo exclusivo de teste foi acrescentado à produção para essa consulta. `validacao.py:896-905`. [nao verificado]
-- **E.** M1 morreu efetivamente. O teste 01 exige a chave `999999: None`, ausente quando se substitui `dict.fromkeys(donos)` por `{}`. `test_validar_diz_o_seu.py:61`, `x_5_placar.txt:3`. [nao verificado]
-
-O número máximo real de donos por tentativa está [nao verificado]. O seletor pode alcançar todas as irmãs validadas e ainda não materializadas da disputa. `materializacao.py:2405-2413`.
-
-## 7. Placar e decisão
-
-| Prova fornecida | Resultado |
-|---|---|
-| Controle | 550 verdes. `x_5_placar.txt:1` |
-| RED dz12 | 16 falhas e 1 erro. `x_5_placar.txt:2` |
-| M1 | 1 falha. `x_5_placar.txt:3` |
-| Volta dz15 | 21.020 testes, zero vermelhos, Ruff zero. `x_6_volta.txt:1` | [nao verificado]
-
-Fila total de cinco, considerando as duas ressalvas novas e as três herdadas do laudo dz12 — procedência da batida substituída, envelope vazio do Copiloto e fatia 2. `validacao.py:1351-1357`, `views_cobrar.py:301-303`, `app/docs/BACKLOG.md:1499`.
-
-**O pouso permanece bloqueado pelo B1 na sequência F6 → espera_163 → F6.** O próximo RED deve comprovar a causa vigente nas duas portas quando a tentativa posterior conserva exatamente o motivo persistido anterior. `validacao.py:1330`. [nao verificado]
-
-Hash confirmado independentemente, execução independente dos testes e dados efetivos de produção [nao verificado]. [nao verificado]
-
-_6018 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6019 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
