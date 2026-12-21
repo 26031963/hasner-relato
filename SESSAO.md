@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 13:23:46.** Transcript: `3d5134d2-b87c-4e6c-8dd0-acb42270d738.jsonl` (7.7 MB). Acoes na janela: **270**.
+**Medido em 21/12/2026 13:28:19.** Transcript: `3d5134d2-b87c-4e6c-8dd0-acb42270d738.jsonl` (7.8 MB). Acoes na janela: **273**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 13:26:02 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 13:25:58 | Bash | Read recorte_p3 result, record, commit | `cat logs/PORTA-MEDE-A-QUE-VAI-SAIR/recorte_p3/r.rc; cut -c1-110 logs/PORTA-MEDE-A-QUE-VAI-SAIR/recorte_p3/placar.txt; T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys t=sys.argv[1]; p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=max(k for k in range(1425,min(len(L),1720)) if L[k][:4] in ('- 11','- 12','- 13')) L[i+1:i+1]=[f"- {t} colhido PORTA-MEDE-A-QUE-VAI-SAIR recorte_p3/r.rc (13:25  ...` |
+| 13:25:53 | Bash |  | `cat /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bxtfock8o.output; date +%H:%M` |
 | 13:22:03 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 13:22:00 | Bash | Record the O199 conferência outcome and contract emenda, commit | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys t=sys.argv[1] p='app/docs/BACKLOG.md'; L=open(p).read().split('\n') i=next(k for k,l in enumerate(L) if l.startswith('\| O199-DEVOLVE-O-BOTAO-DA-FOLGA ')) L[i]=L[i].replace("; ate la so registro e conferencia do Codex \|", f"; ate la so registro. CONFERENCIA 21/12 13:21 vermelha, corrigida pelo proprio texto do aval (item 1 'os demais bloqueios c ...` |
 | 13:21:47 | Bash |  | `cat logs/avais/O199-DEVOLVE-O-BOTAO-DA-FOLGA-2112-1312/r.md \| cut -c1-600 \| head -60` |
