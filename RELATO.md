@@ -11120,6 +11120,8 @@ DESPACHO INSTRUMENTO-SO-COM-EFEITO-0312-1515 (15:13): auditoria de instrumentos 
 - 14:20 retomada pelo "segue" do Ronald: PAREI ! CLEAR do topo marcado RESPONDIDA.
 - 14:20 colhido CURA-O-REV1-JA-2112-1413 r.rc (14:18 rc=0) conferencia: RESUMO verde (defeito StopIteration na carga confirmado, app/ponto/tests/test_reversao_mensal.py:23-28; ajuste: falha de carga encerra com rc != 0 e RED funcional + mutantes seguem devidos); grava-confere recusou -- CODEX_OBRA=INTERVALO-PRE-ASSINALADO-CONTRATO nao vincula o aval (cabecalho em PROMPTS.md:4188 nao nomeia a obra) -- nada gravado; construtor_rev2 ja em voo desde 14:16 (pid 1995907), nao depende do confere.
 - 14:24 colhido PORTA-MEDE-A-QUE-VAI-SAIR recorte_p4/r.rc (14:22 rc=0): controle verde 97 OK (be16e3cb9), RED vermelho (11 falhas), M1-M9 mortos; volta_p4 e verif_p4 seguem pelo mesmo lanca.
+- 14:33 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_tr2/r.rc (14:27 rc=0): achado, cura B1-B4 em 6 arquivos (oraculo, periodo e alimentacao leem a deducao e a intra do carimbo do motor; B3 par <= 240 sem desconto por duracao; B4 so o trecho alcancado); N12 570, intersecao com a NOTURNO 0. Commit 2478c3ef2 na wt 125651. recorte_tr2 (controle, RED = codigo da tr1, M1-M7 um por bloqueio e por leitor; carga sem OK/FAILED = vermelho sem repetir) -> volta_tr2 -> verif_tr2 encadeados (logs/INTERVALO-PRE-ASSINALADO-CONTRATO/recorte_tr2/lanca.sh, q.md escrito antes).
+- 14:38 colhido REV1-REVERSAO-11-12 construtor_rev2/r.rc (14:27 rc=0): achado, opcao (b) -- a parte que roda os instrumentos de bin/ vira selo de host bin/tests/test_reversao_o263.sh (dubles nas fronteiras Django), a pista segue com ORM e porta reais em test_reversao_mensal; ensaio local do Codex controle 0, RED 1, M1-M3 1. Commit 478dacb5e na wt 121816. recorte_rev2 (cada caso = selo de host da copia + pista, UMA vez; carga = vermelho c=7) -> volta_rev2 -> verif_rev2 encadeados (logs/REV1-REVERSAO-11-12/recorte_rev2/lanca.sh, q.md escrito antes).
 - 13:40 colhido RESOLVER-PASSA-NA-FRENTE c4/r.rc (13:37 rc=0): c4 commitada na copia 1de84edef (porta do Resolver pergunta ao _C20, achados 3 e 4); red_c4 lancado 13:39
 - 13:40 colhido PISTA3-NA-ESTEIRA ver_c21/r.rc (13:34 rc=0): BLOQUEIA 2 -- (1) conversao 3/75 sem mordida no --volta, (2) frase do verde da inteira de pouso promete alem da pista; c22 pela sessao (instrumento, lista fechada) e selos lancados
 - 13:40 DESPACHO FIODUP-B3-0312-1340: c7 -> Codex construtor | RED-CERTO -> sessao | opus final -> opus (mao unica)
@@ -16831,6 +16833,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**21/12 14:29:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6ab1670502 (194 car., na trilha privada)
 
 **21/12 14:16:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:30ec07e825 (6717 car., na trilha privada)
 
