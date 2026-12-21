@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 03:32** · publicado em **21/12/2026 03:35** (UTC-3)
+> Ultima resposta processada: **21/12/2026 03:55** · publicado em **21/12/2026 03:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 03:55 · sessao 6bfc8877e9e1 · BO-ROTULO-FILA-DO-VERIF-RF2 · verificador · origem=Code
+
+RESUMO: limpo | bloqueia 0 | fila 0 | proximo: opus final | onde: app/chamados/services/fio.py:419
+
+## 1. As três causas do laço i9
+
+**Curadas pela origem.**
+
+| Causa | Veredito | Evidência |
+|---|---|---|
+| Escritor do par em memória | Curada | `fio.py:314-330,419` |
+| `q_vivas` fora da janela | Curada | `pergunta_no_app.py:21,46-54` |
+| Dependências ausentes no dublê col265 | Curada | `test_raiz_disputa_col265.py:94-97`, `e4_apoio.py:14-20` |
+
+Os censos de escritores e a asserção dos 600 caracteres permanecem íntegros. `test_contract_escritores_estado.py:203-210`, `test_e3_porta_A_escritor_do_par.py:244-247`, `test_contract_pergunta_viva.py:158-160`.
+
+O placar fornecido confirma a eficácia das curas.
+
+- Controle com 399 testes verdes. `x_4_placar.txt:1` [nao verificado]
+- RED com três falhas esperadas. `x_4_placar.txt:2`
+- M1 com os dois selos de escrita mordendo. `x_4_placar.txt:3`
+- M2 com os seis erros do col265 reproduzidos. `x_4_placar.txt:4`
+
+## 2. Equivalência da leitura entre i9 e i10
+
+**Preservada.** As propriedades devolvem exatamente os dois valores de `DecisaoPergunta.leitura(p)` que a i9 atribuía à instância ORM. A mesma representação segue para o fio, a consulta e a janela. `app/chamados/services/fio.py:314-330,419-424`.
+
+Conferência dos leitores
+
+- **GET v2:** os campos serializados recebem o par reduzido. `resposta_display` continua recorrendo à leitura da sequência carregada, inclusive ao tratamento do passivo. `app/api/views.py:1150-1152`, `app/chamados/models.py:4477-4500,5024-5055`.
+- **Detalhe HTML:** continua pela carga convencional, sem ativar `_PerguntaDoApp`. `app/chamados/views.py:235-236`, `app/chamados/services/fio.py:350-353,425-426`.
+- **Porta de correção:** permanece na carga convencional e no mesmo juiz de disponibilidade. `app/chamados/models.py:2700-2706,2725-2729`.
+- **Janela:** recebe as mesmas instâncias usadas na consulta, com reaproveitamento do julgamento C6. `app/chamados/services/janela_colab.py:94-126`, `app/chamados/juizes.py:964-976`.
+- **Demais leitores de `consulta_do_app`:** conservam o caminho convencional. `app/chamados/services/pergunta_no_app.py:82-83`.
+
+A distinção entre texto da projeção e texto do ato continua relevante para o estoque divergente previsto pelos selos F5. A equivalência i9/i10 está preservada também nesse ponto. A ocorrência desse estoque em produção está [nao verificado]. `app/chamados/models.py:5150-5163`, `app/chamados/tests/test_e4c_f2_leitura_do_ato.py:546-569`.
+
+## 3. Preservação de B1, B2 e B3
+
+| Cura | Veredito | Testemunha |
+|---|---|---|
+| B1 — reabertura antes da consulta | Preservada | `app/chamados/services/fio.py:355-380`, `app/api/tests/test_rotulo_da_espera_no_app.py:428-458` |
+| B2 — resposta entre consulta e prefetch | Preservada | `app/chamados/services/fio.py:305-330,419`, `app/api/tests/test_rotulo_da_espera_no_app.py:477-495` |
+| B2 — correção entre consulta e prefetch | Preservada | `app/api/tests/test_rotulo_da_espera_no_app.py:497-520` |
+| B3 — carga e julgamento únicos por PK | Preservada | `app/chamados/services/pergunta_no_app.py:86-89`, `app/api/tests/test_rotulo_da_espera_no_app.py:522-561` |
+
+As entregas da main viva também estão presentes na cópia.
+
+- **mi7a2c:** exigência de motivo e registro da confirmação antes do plantio. `app/chamados/services/validacao.py:795-842`.
+- **O50 c20:** complemento da pauta viva e exigência do fato apurável do dia posterior. `app/chamados/services/fabrica_da_celula.py:416-445`.
+- **rd5:** preservação do desconhecimento na gaveta. `app/folha/retrato_folha.py:1155-1162`, `app/folha/tests/test_dono_cadastral_do_dia.py:519-543`.
+
+## 4. Delta inteiro e regressões
+
+Nenhuma regressão bloqueante identificada nos caminhos conferidos. Os leitores convencionais conservam a carga anterior, inclusive o teto de consultas e a identidade compartilhada por chamado e disputa. `app/api/tests/test_rotulo_da_espera_no_app.py:380-395`.
+
+A volta fornecida registra **21.168 testes, zero vermelhos e Ruff zero**, no hash solicitado. `x_5_volta.txt:1`. [nao verificado]
+
+A conferência independente da ancestralidade Git e o laudo x_8 estão [nao verificado].
+
+**DECIDIDO PELO PRINCIPIO:** liberado para o opus final, pelo rito aplicável à concorrência. `CLAUDE.md:162-174`.
 
 ## 21/12 03:32 · sessao b20703001994 · O38 · verificador · origem=Code
 
@@ -1897,17 +1959,4 @@ A sequência de execução do motor permanece :2663 sozinho, :2691 sozinho, dema
 - O `!` explícito de Ronald satisfaz a zona inviolável dentro dos 14 sítios autorizados. L-117 admite cortes literais de Ronald, como x_1. `CLAUDE.md:118-119,189-192`, `app/docs/LEIS.md:140`.
 - O texto literal anterior de DIA-POR-CLASSE e TRES-RESPOSTAS está [nao verificado]. As proibições descritas no x_3 são compatíveis com x_1 e com as limitações do aval em `CLAUDE.md:189-192`.
 
-## 21/12 01:47 · sessao ba3207af96ad · - · - · origem=Ronald (tmux)
-
-**Questão 3 — confere. Divergências comprovadas: 0.**
-
-- O mapa guarda somente marcas com `tipo` iniciado por `E`, associando seu instante ao dia do turno. `app/ponto/motor_calculo_v2.py:987-998`.
-- O sítio `:2663` aplica o dia civil quando falta resposta do mapa. O sítio `:2691` substitui o dia pela herança do período anterior, sob as condições de distância, cobertura e virada. `app/ponto/motor_calculo_v2.py:2660-2692`.
-- A dívida soma 14 sítios do motor e 16 externos, totalizando 30. `app/ponto/tests/test_contract_no_batida_date.py:173-174,238,244,251,255,258,299-345,391-410`.
-- A catraca da dívida é `test_registro_por_sitio`. A célula permanece vermelha enquanto houver dívida. `app/ponto/tests/test_contract_no_batida_date.py:431-437,600-606`.
-- O contador secundário `derivacoes_de_dia` registra 47 itens, sendo 44 funções B1 e três sítios nomeados. `app/core/medida_turno_do_par.py:10-19,425-438`, `app/core/tests/test_medida_turno_do_par.py:131-132,518-550`. Seu leitor no ESTADO é `bin/turno_do_par_estado.py:24-43`.
-- D7 é o filtro civil do coletor posicional. O reconciliador importa o coletor na linha 113 e o chama na 114. `app/ponto/propositor.py:341-368`, `app/chamados/reconciliador.py:107-116`. O contrato jan4 registra exclusivamente D7, ainda com delta e RED pendentes. `app/docs/RELATO.md:852`.
-
-Execução das catracas e identidade Git efetiva da cópia [nao verificado].
-
-_6052 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6053 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
