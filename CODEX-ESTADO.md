@@ -1,7 +1,306 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 10:00** · publicado em **21/12/2026 10:00** (UTC-3)
+> Ultima resposta processada: **21/12/2026 10:03** · publicado em **21/12/2026 10:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 10:03 · sessao 692ea0687fa6 · - · - · origem=Ronald (tmux)
+
+### Reconciliação nominal das 35 fichas
+
+P0 registrou 4.344 candidatos, 1.031 faces b e 124 fichas relativas a dinheiro, com 51 recálculos em 34 fichas. HL31 completa as 35. A lista nominal foi conferida na P2, mas seu conteúdo integral nesta cópia permanece [nao verificado]. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:9-12`; `app/docs/RELATO.md:4293,4302,4321,3736`.
+
+| Ficha | Evidência anterior | Reconciliação |
+|---|---|---|
+| FE05 | Violação registrada na P3. `app/docs/RELATO.md:1068` | Conferência atual pelo agente principal |
+| HL31 | Divergência CSV/gaveta. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:51-52` | Conferência atual pelo agente principal |
+| FE07 | Coordenada deslocada, registrada na P2. `app/docs/RELATO.md:3736` | Lacuna de pergunta, função e coordenada atual [nao verificado] |
+| NK28 | Conferência V2 não comprovou violação. `app/docs/RELATO.md:1779` | Lacuna [nao verificado] |
+| CO45 | Conferência V2 não comprovou violação. `app/docs/RELATO.md:1779` | Lacuna [nao verificado] |
+| 30 posições restantes | Lote nominal de 35 registrado em `app/docs/RELATO.md:3736` | Identidades e situação individual [nao verificado] |
+
+NE2 aparece expressamente no corte vigente. Seu vínculo com qualquer posição das 35 permanece [nao verificado]. `app/docs/CORTES.md:918`.
+
+### Evolução registrada da P3
+
+- P3a registrou 101/103 perguntas classificadas, 26 arestas e três passivos, FE05, HL31 e `status_do_dia_lavrado`. `app/docs/RELATO.md:1060`.
+- P3d registrou 175 arestas, zero ciclos e uma aresta proibida no passivo, após seguir auxiliares. `app/docs/RELATO.md:1750`.
+- JP4 ainda consta em volta. `app/docs/RELATO.md:3,1326`.
+
+| Ficha | Pergunta | Camada | Fonte | Escritor | Leitores | Aresta e condição | Prova e destino |
+|---|---|---|---|---|---|---|---|
+| D4 | Qual o status do dia? | 2, composição | Status lavrado, encerramento, turno, natureza A2 | `lavrar_veredito` | Calendário, espelho, painel e API | 2→0/1/2, conforme pergunta inteira ou composição distinta | `app/ponto/status_dia.py:17-25,219,272,282-299,308,324-325`; `app/ponto/turnos.py:3358-3378`; `app/core/juizes.py:203-207,888,910`; `app/core/services/painel_op.py:308`; `app/api/views.py:1467`. Identidade com alguma das 35 e aresta exata do passivo [nao verificado]. Incorporar após P3. |
+
+O mapa disponível registra autoridades por pergunta. `app/docs/MAPA-JUIZES.md:1,58`. Correspondência nominal com o inventário externo P0/P2 [nao verificado]. O fechamento das quatro camadas permanece condicionado à reconciliação e à extração dos achados da P3 pelo corte vigente. `app/docs/CORTES.md:918-920`.
+
+## 21/12 10:02 · sessao f385bcaf5f87 · - · - · origem=Ronald (tmux)
+
+O contrato do registro está estabelecido em `app/docs/CORTES.md:769` e `app/docs/RELATO.md:13433,13443-13447`. Sua implementação a16, esquema e API permanecem **[nao verificado]** na cópia.
+
+Desde a leitura anterior, houve redesenho para retirar o registro do caminho do executor, preservando o RC e acrescentando garantias de identidade do recibo, posse da trava da sombra e árvore executada. `app/docs/RELATO.md:3717,1787,1800-1815`.
+
+Pontos de integração comprovados:
+
+- Executor e RC bruto: `bin/codex_admissao.py:148-176,288-306`.
+- Motivo, recibo e trilha legados: `bin/codex_pergunta.sh:522-535,569-599,874-890`.
+- Veredito da volta: `bin/volta_intermediaria.sh:68-109`.
+- Julgamento dos selos: `bin/suite_impacto_host.sh:16-67`.
+- Porta e posse da trava da sombra: `bin/sombra.sh:571-596,618-628` e `bin/sombra_trava.sh:21-39`.
+
+O despacho futuro depende do registro terminado com veredito único, causa e evidência. RC bruto sem decisão da porta nunca fornece verde. Falha do registro preserva o RC original e conta como descoberta. `app/docs/CORTES.md:769`; `app/docs/RELATO.md:13433,13443-13447`.
+
+A a16c foi documentada em espera de julgamento e retomada da volta. Pouso e resultado final **[nao verificado]**. `app/docs/RELATO.md:1251,1364,2170-2172`.
+
+## 21/12 10:02 · sessao 8a7a55e32058 · - · - · origem=Ronald (tmux)
+
+- Juiz das obras estacionadas: `bin/hook_stop_fila1.py:1732-1777`. Consome RELATO e universo de obras andáveis, retorna travas `!` e `lei` por ID inteiro. O mapa vazio também significa leitura ausente. O orquestrador deverá preservar essa distinção.
+- Juízes existentes: prova de espera e censo (`bin/hook_stop_fila1.py:867-907,965-1020`), B3 (`bin/hook_stop_fila1.py:1687-1725`, `bin/commit_msg.sh:31-51`), B4 e orçamento (`bin/hook_stop_fila1.py:1871-1892`), pétrea e vagas (`bin/codex_pergunta.sh:322-358,618-623,729,745-770`).
+- Despacho remoto: ID aceito permanece válido mesmo com RC SSH adverso. A coleta exige recibo do mesmo job, SHA e evidência consistente. RED de retomada deverá demonstrar ausência de novo pedido após aceite. `bin/suite.sh:669-678,688-748`.
+- Bateria antecipada: `bin/suite.sh:269-274` executa seleção e bateria antes da trava da suite em `:888-896`. A volta final possui caminho semelhante em `bin/volta_intermediaria.sh:74-82`. RED pertence ao isolamento da volta, exigindo exclusividade desde o primeiro selo de host. O histórico registra bateria fora da vez e espera segurando trava em `app/docs/RELATO.md:1332-1340`.
+- RC: o executor preserva o RC do processo por arquivo temporário e espera integral. `bin/suite.sh:907-943`. RC remoto 3/75 pode ser traduzido para 1. `bin/suite.sh:391`. Causa e evidência devem acompanhar o RC bruto.
+- Dependência: a cópia mantém `flock -w` em `bin/trava_teste.sh:35-42`; o comboio com t3 está registrado em `app/docs/RELATO.md:1355`. Pouso atual e conjunto efetivo de arquivos em conflito [nao verificado].
+
+Nenhuma pergunta de lei nova identificada nesses trechos. Estado de produção e execução dos REDs [nao verificado].
+
+## 21/12 10:02 · sessao a3d1a34ebce4 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+## Handback — VOLTA 3, BLOQUEADA
+
+**BASE / HEAD:** `93dbb012052292daed8153787a307b055886691f`. SHA final do wrapper [nao verificado].
+
+A cura B1 foi construída e passou em memória pela porta de produção da grade. Porém, a testemunha da PK 72 revelou uma contradição entre D7 e uma asserção existente protegida por D3. (`app/escala/utils.py:1961-1990`, `app/escala/tests/test_razao_sobra_fonte.py:86-162`)
+
+### 1. B1 — RED e cura
+
+As sobras alinhadas e livres agora consultam o mesmo mapa julgado por identidade para determinar a linha de publicação. (`app/escala/utils.py:1965-1990`)
+
+Comando reproduzível em memória, executando a porta real `grade_espelho_janela` com a alimentação da fixture. (`app/escala/tests/test_razao_sobra_fonte.py:243-276`)
+
+```bash
+BASE=1 PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+import datetime as dt
+import os
+import subprocess
+import unittest
+from types import SimpleNamespace
+from chamados.tests.e4_catracas import FONTES_MUTADAS
+from ponto.tests.dia_batida_c1_apoio import arvore, executar
+
+if os.environ.get('BASE'):
+    FONTES_MUTADAS['escala/utils.py'] = subprocess.check_output(
+        ['git', 'show',
+         '93dbb012052292daed8153787a307b055886691f:app/escala/utils.py'],
+        text=True)
+
+arquivo = 'escala/tests/test_razao_sobra_fonte.py'
+ns = {'dt': dt, 'SimpleNamespace': SimpleNamespace,
+      'MemoryTestCase': unittest.TestCase}
+executar(arquivo, [no for no in arvore(arquivo).body
+                  if getattr(no, 'name', '') == 'DiaDaSobraTest'], ns)
+suite = unittest.TestSuite([ [nao verificado]
+    ns['DiaDaSobraTest'](
+        'test_sobra_alinhada_sem_reclamante_conserva_o_dia_julgado')
+])
+raise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()) [nao verificado]
+PY
+```
+
+**RED na base**, avulso e em lote. (`app/escala/tests/test_razao_sobra_fonte.py:119`)
+
+```text
+AssertionError: Lists differ: [] != ['07:20']
+Ran 1 test
+FAILED (failures=2)
+```
+
+**Verde na cura**, mesmo comando sem `BASE=1`. (`app/escala/tests/test_razao_sobra_fonte.py:86-125`)
+
+```text
+Ran 1 test in 0.398s
+OK
+```
+
+O mutante específico desse RED restaura a publicação das sobras alinhadas pela data do envelope, conforme a implementação da base.
+
+### 2. Bloqueio comprovado — PK 72
+
+O julgamento real da fixture existente respondeu:
+
+| Dia julgado | PKs | Estado |
+|---|---|---|
+| 20/11 | 71 | Aberto |
+| 21/11 | 72, 73 | Fechado |
+
+A segunda jornada tem duração de 88 segundos. O piso vigente para recusar o par é de 60 segundos. (`app/ponto/turnos.py:106-138`, `app/ponto/management/commands/detectar_par_relampago.py:13`)
+
+Acrescentei a comparação pedida entre o dia julgado da PK 72 e sua publicação. Na base ela resultou em duas falhas. (`app/escala/tests/test_razao_sobra_fonte.py:156`)
+
+```text
+AssertionError: Lists differ: ['2026-11-20'] != ['2026-11-21']
+```
+
+Na cura, essa comparação passa e a asserção antiga falha. (`app/escala/tests/test_razao_sobra_fonte.py:158`)
+
+```text
+AssertionError: Lists differ: ['06:54'] != []
+```
+
+**D7 exige 21/11, enquanto C3 exige 20/11.** A asserção antiga foi preservada conforme D3. A resolução dessa divergência exige um corte.
+
+### 3. B2 — patches isolados
+
+Os três patches abaixo foram gerados contra o conteúdo final da cópia. Execução dos mutantes reservada ao recorte da sessão [nao verificado].
+
+**M_disputa** — restaura as datas civis como critério da cobrança.
+
+Testemunha indicada para matá-lo: `DiaDaCobrancaTest.test_entrada_atrasada_e_saida_na_madrugada_resolvem_so_o_plantao`. (`app/chamados/tests/test_cross_meianoite_nucleo.py:87-99`)
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -801,6 +801,7 @@
+     # o par E22:00 -> S00:30(almoco) como "cross-meia-noite resolvido" num
+     # noturno SEM saida real ⇒ chamado_orfao_e_regularizavel devolvia False e
+     # o orfao legitimo nunca virava pergunta de regularizacao.
++    from django.utils import timezone as _tz
+     from ponto.turnos import _limites_civis_do_turno_aberto, turnos_do_colab
+     turnos = turnos_do_colab(colaborador, dref - _d.timedelta(days=2), dref + _d.timedelta(days=3))
+     if saida_sem_entrada:
+@@ -816,8 +817,9 @@
+             continue
+         if (t.saida.timestamp - t.entrada.timestamp) > _d.timedelta(hours=26):
+             continue
+-        if t.cross_meianoite and (t.data_turno == dref
+-                                 or (saida_sem_entrada and inicio <= t.saida.timestamp < fim)):
++        de = _tz.localtime(t.entrada.timestamp).date()
++        ds = _tz.localtime(t.saida.timestamp).date()
++        if de != ds and dref in (de, ds):
+             return True
+     return False
+ 
+```
+
+**M_sobra** — restaura a escolha civil da linha.
+
+Testemunha indicada: `DiaDaSobraTest.test_sobra_da_madrugada_e_da_linha_reclamante_inclusive_na_borda`, especialmente as PKs 51 e 53. (`app/escala/tests/test_razao_sobra_fonte.py:164-220`)
+
+```diff
+--- a/app/escala/utils.py
++++ b/app/escala/utils.py
+@@ -1965,15 +1965,9 @@
+     _idx_por_data = {ref - datetime.timedelta(days=_i): _i for _i in range(dias)}
+     _sobras = [(loc, True) for loc in _sobras_alinhadas]
+     _sobras.extend((loc, False) for loc, ocupado in zip(locs, consumed) if not ocupado)
+-    _dias_das_marcas = {}
+-    if _sobras:
+-        from ponto.turnos import dia_das_batidas
+-
+-        _dias_das_marcas = dia_das_batidas(colab, _ini_al, ref, batidas_apresentadas=[loc[3] for loc, _ in _sobras],
+-                                         dias_julgados=_dias_julgados)
+     _sobras_por_linha = {d: [] for d in _idx_por_data}
+     for _loc, _alinhada in _sobras:
+-        _dia_sobra = _dias_das_marcas[identidade_batida(_loc[3])]
++        _dia_sobra = _loc[0].date()
+         _idx = _idx_por_data.get(_dia_sobra)
+         if _idx is None:
+             continue
+```
+
+**M_reconc** — restaura a procura da linha da sobra pela posição da ponta e pela virada, substituindo a procura por identidade.
+
+Testemunha indicada: `DiaDaSobraTest.test_sobra_da_madrugada_e_da_linha_reclamante_inclusive_na_borda`. O subcaso E21h/S08h monta somente D, com saída fora do envelope. O mutante procurará a saída em D+1, que está fora da janela, deixando a ponta apagada. (`app/escala/tests/test_razao_sobra_fonte.py:222-241`)
+
+```diff
+--- a/app/escala/utils.py
++++ b/app/escala/utils.py
+@@ -2100,7 +2100,6 @@
+     # cai no `tipo`. Convergente, nao oscilante: selo `test_a_ata_CURADA_mantem_o_par_fechado`.
+     # ------------------------------------------------------------------
+     from ponto.motor_calculo_v2 import MotorBase as _MB_rec
+-    _linha_da_sobra = {identidade_batida(loc[3]): d for d, sobras in _sobras_por_linha.items() for loc in sobras}
+     for _t in _turnos_juiz:
+         # (a) o turno esta FECHADO pelo JUIZ, com as duas bordas.
+         if _t.aberto or _t.entrada is None or _t.saida is None or _t.data_turno is None:
+@@ -2112,6 +2111,9 @@
+         if _ixt is None or len(_ptas) < 2:
+             continue
+         _cl_t = dias_out[_ixt].get('celulas') or []
++        _ix_s = _ixt
++        if getattr(_t, 'cross_meianoite', False):
++            _ix_s = _idx_por_data.get(_t.data_turno + datetime.timedelta(days=1))
+         _abs_t = _abs_por_data.get(_t.data_turno) or []
+         _bordas = [(_ptas[0], _t.entrada), (_ptas[-1], _t.saida)]
+         # (d) CADASTRO QUE NAO DESCREVE O DIA FICA EXATAMENTE COMO ESTA -- L-084, as DUAS pontas a
+@@ -2134,9 +2136,8 @@
+             _inst_t = timezone.localtime(_batida_t.timestamp)
+             if _slot_t >= len(_cl_t):
+                 continue
++            _ix_orf = _ixt if _i_borda == 0 else _ix_s
+             _id_t = identidade_batida(_batida_t)
+-            _dia_orf = _linha_da_sobra.get(_id_t)
+-            _ix_orf = _idx_por_data.get(_dia_orf)
+             if _ix_orf is None or not dias_out[_ix_orf]['orfas']:
+                 continue
+             # (b) a celula da ponta esta MISSING -- celula com batida real fica INTACTA.
+@@ -2146,6 +2147,7 @@
+             # (c) a borda esta DECLARADA orfa daquele dia -- so se move o que a grade jogou fora;
+             # nunca se fabrica batida (`ponto/registro_batida.py` segue o chokepoint unico).
+             _hhmm_t = _inst_t.strftime('%H:%M')
++            _dia_orf = _t.data_turno + datetime.timedelta(days=_ixt - _ix_orf)
+             _lista_orf = _sobras_por_linha[_dia_orf]
+             _ocorrencia = next((loc for loc in _lista_orf if identidade_batida(loc[3]) == _id_t), None)
+             if _ocorrencia is None:
+```
+
+### 4. Placar local
+
+| Recorte executado | Resultado |
+|---|---|
+| B1 | 1 verde (`app/escala/tests/test_razao_sobra_fonte.py:86`) |
+| C3 | 2 falhas de subcaso pela PK 72 (`app/escala/tests/test_razao_sobra_fonte.py:158`) |
+| Reivindicação e reconciliação | Verde (`app/escala/tests/test_razao_sobra_fonte.py:164`) |
+| C1 | 10 verdes (`app/escala/tests/test_dia_batida_c1.py:18`) |
+| Disputa e vigia em memória | 4 verdes (`app/chamados/tests/test_cross_meianoite_nucleo.py:58`, `app/ponto/tests/test_vigia_pareador_celula.py:17`) |
+| Catraca de datas | 11 verdes (`app/ponto/tests/test_contract_no_batida_date.py:426`) |
+| Catraca de derivações | 43 verdes (`app/core/tests/test_medida_turno_do_par.py:465`) |
+
+As catracas conservaram seus registros. O recorte da grade também retornou `([], [])` na comparação de sítios registrados. (`app/ponto/tests/test_contract_no_batida_date.py:228-239`, `app/core/tests/test_medida_turno_do_par.py:133-134`)
+
+A execução integral dos módulos Django ficou [nao verificado]. A tentativa retornou `ModuleNotFoundError: No module named 'django.test'`. Ruff retornou `No module named ruff` e permanece [nao verificado].
+
+### 5. Censo e linha para o commit [nao verificado]
+
+- Escritor da autoridade por identidade — `app/ponto/turnos.py:3116-3133`.
+- Leitores da sobra na grade e cobertura parcial — `app/escala/utils.py:1053-1058,1372-1374,2003-2006`.
+- Lavra — `app/ponto/services/cartorio.py:1629,2206`.
+- Campos diários do fechamento — `app/ponto/services/dia_pago.py:399-428`.
+
+```text
+LEI-AKITA: origem=escala/utils.py::montar_grade_prevista_periodo_por_turno, testemunha=ponto/turnos.py::dia_das_batidas, RED=test_sobra_alinhada_sem_reclamante_conserva_o_dia_julgado, quem-mais-le=grade/cobertura parcial/cartorio/dia_pago, juizes novos=0, padrao=Single Source of Truth
+```
+
+Padrão registrado em `app/docs/GLOSSARIO.md:11`.
+
+**Conclusão:** B1 demonstrado, B2 entregue para execução isolada. A volta permanece bloqueada pela incompatibilidade comprovada entre D7 e a testemunha C3 da PK 72. (`app/escala/tests/test_razao_sobra_fonte.py:151-161`)
+
+## 21/12 10:02 · sessao a321bd184a36 · - · - · origem=Ronald (tmux)
+
+**ACORDA e RC SEM COLHER**
+
+- ACORDA recebe plano publicado pela porta do construtor, valida SHA e caminhos, encontra o primeiro passo pendente e encadeia operações mecânicas autorizadas. `bin/acorda.py:12-14,44-105`.
+- Admissão reutiliza dial da main, titular da lease e porta pétrea. A passagem serializa despachos e grava `SHA_PLANO`, `RESERVADO` e `LANCADO` com sincronização em disco. `bin/acorda.py:109-113,116-192,215-245`.
+- RC SEM COLHER consulta planos, trilha, recibos, RELATO, BACKLOG e processos. A identidade atual depende de caminho e mtime, com janela de 24 horas e pendência de 180 segundos desde a publicação do plano. `bin/rc_sem_colher.py:76-86,229-276,287-410,465-501,874-926`.
+
+**RED para a próxima etapa**
+
+| Caso | Exigência e evidência |
+|---|---|
+| Duplicação | Queda depois de entregar GO, antes de LANCADO, seguida de republicação após expirar a reserva. Recuperar a identidade do executor sem repetir o despacho. `bin/acorda.py:195-212,242-245`; `bin/rc_sem_colher.py:358-369,399-404`. |
+| Causa ausente | RC sem veredito durável e causa comprovada deve chegar à sessão. A seleção atual lê o primeiro token do RC. `bin/acorda.py:81-105`; `bin/rc_sem_colher.py:487-501`. |
+| RC órfão | Recibo preexistente sem identidade válida não autoriza salto na cadeia. `bin/acorda.py:98-105`. |
+| Retomada | Conservar tentativas distintas mesmo com caminhos iguais. Hoje o histórico bloqueia caminhos independentemente do mtime, enquanto a colheita reconhece recibos mais novos. `bin/rc_sem_colher.py:365-368,386-398`. |
+| Vaga disponível | Consultar admissão existente e despachar o passo elegível, inclusive após envelhecer o plano. Hoje o plano acima de 180 segundos retorna à sessão. `bin/acorda.py:233-245`; `bin/rc_sem_colher.py:399-404`. |
+
+Selos existentes cobrem concorrência entre duas passagens, queda imediatamente antes do GO, encadeamento e devolução à sessão. `bin/tests/test_acorda.sh:155-162,217-270,723-811`. Há cobertura de RC refeito, trilha incompleta, pendência vencida e falha anterior a sucesso consumido. `bin/tests/test_rc_sem_colher.sh:945-955,1079-1111`. Execução dos selos e ocorrência em produção [nao verificado].
 
 ## 21/12 10:00 · sessao 290a63367f2a · LOTE-CONHECE-A-IRMA · construtor · origem=Code
 
@@ -2747,60 +3046,4 @@ def executar():
 - A efetivação cadastral possui trilha estrita com `valor_depois['efetivado_em']` e `historico_vinculo_id`. `app/colaboradores/services/desligamento.py:230-232,260-266`. A leitura existente dessa trilha usa `esta_desligado(filtro=True, relacao='valor_depois')` e o último evento por colaborador. `app/chamados/services/trilha_reabertura.py:45-65`.
 - O intervalo entre `efetivado_em` e o `LogAuditoria.criado_em` abrange a gravação, sem identificar seu instante exato. Cronologia interna a esse intervalo [nao verificado]. `app/colaboradores/services/desligamento.py:156-184,230-266`, `app/core/models.py:307`.
 
-## 21/12 09:02 · sessao 33c619872eab · - · - · origem=Ronald (tmux)
-
-**Cadastro e correção**
-
-- Conferir `Colaborador.situacao`, `data_demissao` e `EscalaColaborador.data_inicio`, `data_fim`, `ativa` (app/colaboradores/models.py:323-325; app/escala/models.py:1007-1013).
-- Tela Editar Colaborador, por PK, exibe o desligamento e usa a porta `executar_desligamento`, que encerra os vínculos ativos na data informada (app/colaboradores/urls.py:50-53; app/templates/colaboradores/editar.html:269-292; app/colaboradores/services/desligamento.py:230-232).
-- Para corrigir vínculo remanescente, existe `encerrar_vinculo(ec, data_fim, autor=..., motivo=...)`, com validação de vigência e trilha antes/depois. A porta já serve ao backfill de desligados (app/colaboradores/services/vinculo.py:854-880; app/colaboradores/management/commands/fechar_vinculo_de_desligado.py:52-61). O admin de vínculos é somente leitura (app/escala/admin.py:31-49).
-- A tela de desvinculação encerra na data de hoje (app/escala/views.py:488-514). Para correção retroativa, existe `corrigir_vinculo_retroativo` (app/colaboradores/services/vinculo.py:1012-1019).
-
-**Carimbo de desligamento**
-
-O executor registra `efetivado_em` no JSON `LogAuditoria.valor_depois`, vinculado ao registro de `HistoricoVinculo` (app/colaboradores/services/desligamento.py:256-266). A leitura existente da cronologia em `classificar_vivos_desligados` consulta os eventos `editar/Colaborador` pelo predicado real `esta_desligado`, ordena por `criado_em, pk` e utiliza `parse_datetime` e `timezone.is_aware` para interpretar `efetivado_em` (app/chamados/services/trilha_reabertura.py:45-64). Essa função inteira mede chamados vivos, mas documenta a autoridade temporal empregada pelo código.
-
-Os carimbos `HistoricoVinculo.criado_em` e `LogAuditoria.criado_em` são `auto_now_add` (app/colaboradores/models.py:584; app/core/models.py:307). `Colaborador.atualizado_em` é genérico (app/colaboradores/models.py:381).
-
-A intenção agendada escreve a data antecipadamente, preservando a situação até a efetivação (app/colaboradores/services/desligamento.py:191-205). Deve ser distinguida da efetivação. Ausência de evento inequívoco, histórico legado e horário de commit exato ficam [nao verificado].
-
-## 21/12 09:02 · sessao 52f003a83099 · - · - · origem=Ronald (tmux)
-
-- Use `dia_posterior_ao_desligamento` para selecionar os dias e `_fora` para classificação O66. São autoridades distintas da batida própria por dia. `app/escala/services/leitor_celula.py:39-67`.
-- Use `janela_fechamento`, `celulas_do_periodo` e `CargaDaJanela(...).dia_das_batidas(pessoa, ate=agora)`. `app/ponto/janelas.py:66-69`, `app/escala/alimentacao.py:54-80`, `app/ponto/turnos.py:3380-3383`.
-- A absence de batida é a resposta da apuração corrente. O estado histórico no instante do nascimento está [nao verificado]. `app/ponto/turnos.py:2992-3024,3158-3163,3202-3232`.
-- As travas da x_3 são compatíveis com o executor real. `bin/sonda_leitura.sh:39-71,235-240`.
-- A incidência dos nascimentos efetivos ainda está [nao verificado]. A medida da f3 contém estoque de células. A decisão da 4/4 depende do roteiro novo. `app/docs/CORTES.md:888-894`, `CLAUDE.md:233-238`, `x_1:43-45`.
-
-Nenhum arquivo alterado.
-
-## 21/12 09:02 · sessao 0219ce79e69c · - · - · origem=Ronald (tmux)
-
-- `CelulaDia.gerada_em` é o campo de nascimento, `auto_now_add=True`. A regeneração preserva esse instante. `app/escala/models.py:1860-1875`.
-- `gerar_celulas_periodo` cria a célula em `app/ponto/portas/celula.py:1467-1473`. A guarda atual consulta vigência e atividade da escala, sem consumir T4.2 ou consultar batida própria. `app/ponto/portas/celula.py:1435-1473`.
-- `origem='gerada'` também é escrita pela regeneração, tornando indeterminada a distinção entre esses dois escritores. `app/ponto/portas/celula.py:344-346,1467-1473`.
-- `origem='editada'` pode representar nascimento ou edição posterior. A trilha `editar_dia` permite identificar nascimento humano pelo `valor_antes=None`, conforme `app/ponto/portas/celula.py:648-655,742-769`.
-- A trilha da efetivação fornece `efetivado_em`, consultado pela autoridade existente em `app/chamados/services/trilha_reabertura.py:45-64`. O ato antecede a gravação e a trilha sucede a cascata. O instante exato do commit está [nao verificado]. `app/colaboradores/services/desligamento.py:156-185,230-266`.
-- O DP deve conferir inclusive vínculos ativos começando depois da demissão, expressamente recusados pela rotina de encerramento. `app/colaboradores/services/vinculo.py:883-893`.
-
-Os números de nascimentos efetivos e suas origens individuais em PROD estão [nao verificado].
-
-## 21/12 09:02 · sessao f99b339faa0c · - · - · origem=Ronald (tmux)
-
-- **Conferência do DP por PK:** `/colaboradores/<pk>/editar/`, que exibe o desligamento, e `/colaboradores/vincular/<pk>/painel/`, para conferir o vínculo e histórico. Verificar `situacao`, `data_demissao`, `data_inicio`, `data_fim` e `ativa`. (`app/colaboradores/urls.py:12,50`, `app/templates/colaboradores/editar.html:281-294`, `app/colaboradores/models.py:323-325`, `app/escala/models.py:1007-1013`).
-- **Porta de correção:** `encerrar_vinculo(ec, data_fim, *, autor=None, motivo='')`, com validação e trilha. O desvínculo disponível na tela fixa o dia de hoje. A existência de tela para corrigir retroativamente apenas `data_fim` está [nao verificado]. (`app/colaboradores/services/vinculo.py:854-880`, `app/escala/views.py:490-514`).
-- **Carimbo do desligamento:** `HistoricoVinculo.criado_em`, gravado na transação de efetivação. Filtrar pelo colaborador, data da demissão e motivo `desligamento`, identificando a efetivação pelo evento emitido em `_efetivar`, distinguindo a intenção agendada. (`app/colaboradores/models.py:584`, `app/colaboradores/services/desligamento.py:155,184,195-205,230-234,258-266`).
-- A confirmação estruturada adicional existe em `LogAuditoria.valor_depois`, que registra `efetivado_em`, `historico_vinculo_id`, situação e data da demissão. Para registros legados sem evidência inequívoca, marcar [nao verificado]. (`app/core/models.py:285-308`, `app/colaboradores/services/desligamento.py:263-266`).
-
-O instante exato do commit está [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
-
-## 21/12 09:01 · sessao 0d1c6c836c3c · - · - · origem=Ronald (tmux)
-
-- T4.2 deve ser chamado por `dia_posterior_ao_desligamento(pessoa, dia)`. O predicado consulta desligamento efetivado conforme `esta_desligado`, que julga a situação gravada. (`app/escala/services/leitor_celula.py:39-46`, `app/colaboradores/services/desligamento.py:27-54`.)
-- Carregar `celulas_do_periodo([pessoa.pk], ini, fim)` e `CargaDaJanela([pessoa], ini, fim).dia_das_batidas(pessoa, ate=agora)`. O primeiro retorna células persistidas, o segundo permite agrupar PKs pelo dia atribuído pelo juiz. (`app/escala/alimentacao.py:54-80`, `app/ponto/turnos.py:3295-3318,3380-3383`, `app/escala/services/previsto_cego.py:155-170`.)
-- A ausência de batida é contemporânea à medição. O `ate` filtra timestamp no universo atualmente apurável, de modo que a ausência histórica no instante da criação permanece [nao verificado]. (`app/ponto/turnos.py:2992-3024,3156-3165`.)
-- O escritor `gerar_celulas_periodo` ainda admite nascimento por vigência declarada, sem consultar T4.2. Fim de vínculo correto corta esse caminho por `vinculo_cobre_a_data`. (`app/ponto/portas/celula.py:1415-1473`, `app/escala/alimentacao.py:197-224`.)
-- `origem='gerada'` é compartilhada pelos escritores de geração e regeneração. Uma edição pode criar uma célula ou mudar sua origem atual. A identificação inequívoca do escritor de nascimento permanece [nao verificado]. (`app/ponto/portas/celula.py:346,749-755,1468-1471`.)
-- O estoque fornecido soma 5.061 células posteriores sem batida própria, distribuídas em 1.645, 1.765, 1.329 e 322. A incidência de nascimentos após a gravação do desligamento ou o pouso permanece [nao verificado]. (`x_1:40,43-45,62`.) [nao verificado]
-
-_6117 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6122 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
