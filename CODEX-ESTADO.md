@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 01:19** · publicado em **21/12/2026 01:19** (UTC-3)
+> Ultima resposta processada: **21/12/2026 01:24** · publicado em **21/12/2026 01:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 01:24 · sessao 9abdd20be432 · BO-ROTULO-FILA-DO-VERIF-RF2 · leitura · origem=Code
+
+RESUMO: decisao (a) | proximo: i9 restrita, REDs nas fronteiras e unificacao com a janela | onde: app/chamados/services/fio.py:320-380
+
+**DECIDIDO PELA LEI CLAUDE.md, 7b PRINCIPIO: CONTINUAR | contestavel.** A i8 resolveu a duplicação principal, mas permanece uma entrega obrigatória incompleta e duas dúvidas sobre coerência. `app/chamados/services/fio.py:342-381`, `CLAUDE.md:162-167`.
+
+### 1. B1 e B2 bloqueiam?
+
+| Achado | Comparação com a main pelo diff fornecido | Decisão |
+|---|---|---|
+| B1 — eleição anterior ao nascimento da pergunta | A main carregava primeiro as perguntas. Admitia a incoerência inversa. A i8 introduziu outra ordem, capaz de apresentar uma pergunta nova sem disputa eleita. `app/api/views.py:996-1018`, `app/chamados/services/fio.py:320-380` | Bloqueia por dúvida de regressão. |
+| B2 — coluna antiga e ato novo | A consulta anterior já separava a leitura ORM do prefetch. A mistura entre `resposta_colab`, `respondida_em` e `resposta_display` era possível na main. `app/chamados/services/pergunta_no_app.py:51-61`, `app/chamados/models.py:4477-4482`, `app/api/views.py:1146-1148` | Bloqueia por dúvida quanto à coerência do novo rótulo. |
+
+A reprodução das duas corridas está **[nao verificado]**. Os produtores existem, respectivamente na reabertura administrativa e na correção pelo colaborador. `app/chamados/services/acoes_disputa.py:271-285`, `app/chamados/models.py:2788-2815`.
+
+O PRINCIPIO exige reprodução por porta de produção ou dado real para caracterizar bug provado. Também estabelece regressão, mistura silenciosa de dados e dúvida como fundamentos autônomos de bloqueio. `CLAUDE.md:162-167`.
+
+O caráter transitório da inconsistência reduz sua gravidade. A porta de correção revalida a disponibilidade sob trava. `app/chamados/models.py:2788-2815`. Dano financeiro, exportada atingida e ocorrência das corridas em produção **[nao verificado]**.
+
+### 2. B3 — separar os dois casos
+
+- **Janela: bloqueia por T2.** A mesma pergunta pode ser julgada pelo C6 na seleção dos chamados antigos encerrados e novamente na consulta unificada. Existe inclusive teste da primeira passagem pelo juiz. `app/chamados/services/janela_colab.py:84-103`, `app/chamados/tests/test_c1_janela_colab.py:139-149`, `app/chamados/services/pergunta_no_app.py:64-67`.
+- **O318: domínio legítimo distinto.** Julga a canônica do fato e a possibilidade de declarar o marco mediante as guardas existentes. A releitura das perguntas existe, mas esse caminho não executa outro C6. Portanto, cabe FILA nomeada para compartilhamento dos insumos. `app/chamados/services/declaracao_texto.py:259-287,497-507,612-620`, `app/chamados/services/fio.py:1592-1603`.
+
+O texto integral de D1 e T2 está **[nao verificado]**. A decisão sobre T2 utiliza seu requisito expresso no enunciado e a confirmação pelo código.
+
+### 3. Decisão e custo
+
+| Opção | Julgamento |
+|---|---|
+| **(a) CONTINUAR** | Menor intervenção admissível. Reproduzir B1/B2 pelas portas existentes e compartilhar as instâncias com a janela, conservando seus critérios. `CLAUDE.md:24-25,162-167` |
+| **(b) REDUZIR ESCOPO e pousar i8** | Menor custo imediato, porém deixaria T2 incompleto e as dúvidas de coerência abertas. `CLAUDE.md:164-167` |
+| **(c) REDESENHAR** | Maior custo estrutural. Ampliaria novamente a carga que a i8 acabou de unificar. `app/chamados/services/fio.py:320-381`, `CLAUDE.md:175-179` |
+
+Inverter a ordem das consultas desloca a fronteira da corrida. Uma consulta única precisaria abranger disputas, perguntas e atos. Sua viabilidade sem complexidade adicional está **[nao verificado]**. `app/chamados/services/fio.py:292-360`.
+
+`REPEATABLE READ` seria uma alteração do mecanismo de concorrência da rota, sujeita ao rito proporcional. O GET também carimba notas como lidas, circunstância relevante para o desenho transacional. `CLAUDE.md:171-179`, `app/api/views.py:1019-1021`.
+
+**Impacto e teto.** O BACKLOG registra 380 colaboradores e 3.687 chamados para o problema original do rótulo. `app/docs/BACKLOG.md:2738`. O alcance específico de B1–B3 e o custo executado das opções estão **[nao verificado]**. O corte exige medir o impacto e respeitar o teto contratado. `app/docs/CORTES.md:752,922`. Teto disponível para i9 **[nao verificado]**. A abertura do construtor depende dessa conferência.
+
+### 4. Brief i9 em seis linhas
+
+1. **DECISOES:** preservar a união da i8, o C6 e os universos existentes, com O318 em FILA. `fio.py:342-381`, `app/chamados/services/declaracao_texto.py:612-620`.
+2. **RED B1:** executar reabertura administrativa entre eleição e carga, exigindo coerência entre pergunta, disputa e espera. `app/chamados/services/acoes_disputa.py:271-285`.
+3. **RED B2:** executar resposta e correção entre consulta principal e prefetch, comparando main e i8 pelos campos serializados. `app/chamados/services/fio.py:292-303`, `app/api/views.py:1146-1157`.
+4. **RED B3:** GET de chamado antigo encerrado com pergunta viva, exigindo uma carga e um julgamento frio por PK. `app/chamados/tests/test_c1_janela_colab.py:139-149`.
+5. Compartilhar as instâncias desde a seleção das candidatas da janela, com o mesmo horizonte do C6 e aproveitamento do memo existente. `app/chamados/services/janela_colab.py:74-103`, `app/chamados/juizes.py:936-978`.
+6. **ARQUIVOS:** `app/api/views.py:996-1018`, `app/chamados/services/fio.py:292-381`, `app/chamados/services/janela_colab.py:50-105`, `app/chamados/services/pergunta_no_app.py:45-83`, `app/api/tests/test_rotulo_da_espera_no_app.py:265-394`.
+
+Procedimento somente leitura. A busca inicial foi ampla e houve releitura pontual de `app/api/views.py:1019-1025`. Suite, mutantes e hash **[nao verificado]**.
 
 ## 21/12 01:19 · sessao e41ef28f10f6 · BO-ROTULO-FILA-DO-VERIF-RF2 · verificador · origem=Code
 
@@ -1073,16 +1124,4 @@ A dz15 integral continua bloqueada. A certificação independente do recorte est
 
 Somente leitura. Nenhum arquivo alterado. Hash Git independente, banco, logs e execução de testes [nao verificado]. Houve duas janelas de leitura de 129 e 125 linhas, além de uma busca inicial excessivamente ampla. [nao verificado]
 
-## 21/12 00:51 · sessao 2503e4cf1a61 · - · - · origem=Ronald (tmux)
-
-- A catraca continua obrigatória até zero, com turno/marcos verde e contratos estruturais 20/20. O aval do motor é restrito aos 14 sítios, com DIFF 10/11/12 antes do pouso. `app/docs/CORTES.md:786–791,845,850–855`
-- A entrada exige medir a classe pela função real, incluindo colaboradores, dias e minutos por competência. A estratificação requer falsos positivos e negativos zerados. `CLAUDE.md:233–238`, `app/docs/CORTES.md:752,759`
-- A quarta pergunta exige verificar dependência de juiz ainda em unificação por outra obra. `app/docs/CORTES.md:863–865`
-- O apetite escrito é obrigatório. Esgotado, cabe redução ao teto ou encerramento pela saída existente. `app/docs/CORTES.md:922`
-- Cadastro e batida seguem à lista do DP, com validação na origem ou aviso simples. `app/docs/LEIS.md:124`, `CLAUDE.md:168–180`
-- Sem sítio elegível, cabe propor encerramento sem pouso da intervenção atual, registrar destinos no RELATO e BACKLOG e manter explícita a dívida pendente. O PRONTO global continua por cumprir. `app/docs/CORTES.md:790,920,922`, `CLAUDE.md:238`
-- O padrão AKITA aplicável é `padrao=juiz unico`. Os casos devem ser escritos pela regra antes do código. `app/docs/GLOSSARIO.md:12`, `app/docs/LEIS.md:146`, `CLAUDE.md:39–45,58–66`
-
-Nenhum arquivo foi alterado.
-
-_6021 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6022 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
