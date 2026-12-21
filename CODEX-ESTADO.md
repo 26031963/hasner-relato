@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 11:19** · publicado em **21/12/2026 11:19** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:22** · publicado em **21/12/2026 11:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 11:22 · sessao aef9f42817d6 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: verde | proximo: construtor na primeira vaga livre, sobre a e5c, com brief corrigido | onde: app/docs/RELATO.md:1409
+
+**AVAL CONFERIDO — INTERVALO-CONSTROI-JA-2112-1120.** Verde para construção, com as correções de redação abaixo. O `!` explícito e o corte Ronald satisfazem as condições de autorização do motor. `CLAUDE.md:119,189-192,208-211` [nao verificado]
+
+### 1. Conferência da lei viva
+
+- **O49, L-031 e L-032:** conferem. Pausa não batida, marca False, desconta o cadastrado, sem indenização nem HE decorrente da pausa. Marca True preserva a indenização do suprimido. `app/docs/BACKLOG.md:1513` · `app/docs/LEIS.md:79-82`
+- **Adendo da O54:** preservar o dia pagável quando falta somente a batida do intervalo, com a pergunta aberta sem bloquear a folha. `app/docs/BACKLOG.md:1522`
+- **Revogações:** o corte atual supera expressamente a opção A de 19/12, a espera de trilha do E3-METADE e a proibição de leitura da flag da O60, nos limites desta fatia. `app/docs/CORTES.md:823` · `app/docs/PROMPTS.md:38` · `app/docs/BACKLOG.md:1545` · `CLAUDE.md:208-211`
+- **L-110:** RED pela regra, DIFF e comparação com holerite como impacto. Confere. `app/docs/LEIS.md:138`
+
+### 2. Correções de redação
+
+1. **Batida a menor.** O 2207 está corretamente citado. Escrever que o comportamento vigente fica preservado nesta fatia. A divergência preexistente da tolerância de 10 minutos perante a L-031 complemento continua fora deste escopo, conforme a conferência anterior. `app/docs/PROMPTS.md:3704` · `app/docs/LEIS.md:80` · `app/ponto/motor_calculo_v2.py:3084` · `app/docs/RELATO.md:1394`
+2. **Brief x_2.** Substituir a abertura sobre a main após o pouso da NOTURNO pela construção imediata sobre `34becde3f`, cópia e5c. A dependência entre as duas obras permanece no pouso. A base está confirmada documentalmente em `app/docs/RELATO.md:1409`.
+3. **Escala marcada.** A preservação minuto a minuto deve ser aferida contra a base e5c para isolar o efeito desta fatia. `app/docs/RELATO.md:1409-1410` · `app/docs/LEIS.md:138`
+4. **Sonda.** A origem dos números históricos é a parte B de x_3, conforme o anexo fornecido. A atribuição a x_1 no texto de x_2 está incorreta. [nao verificado]
+
+### 3. Base e contagens
+
+A volta_e5c está registrada como verde às 11:09, sobre `34becde3f`, com 21.170 testes contabilizados, 104 skipped, 28 xfail e zero vermelhos. `app/docs/RELATO.md:1415`
+
+A identidade Git da cópia e o resultado original da execução estão [nao verificado].
+
+| Medida | Conferência |
+|---|---|
+| 165 pessoas, 369 h, 159 com pausa fixa | Coincide com x_3. [nao verificado] |
+| 116 marcadas pagas pelo DP, 74 sem diferença | Coincide com x_3. [nao verificado] |
+| Cerca de 24 não marcadas pagas pelo DP | Coincide com x_3. [nao verificado] |
+| Quantas das 165 zeram, três casos escolhidos e impacto da comp. 12 | [nao verificado] |
+
+Os REDs te#187 e te#177 correspondem aos casos de origem da O49. `app/docs/BACKLOG.md:1513`
+
+### 4. Cuidados obrigatórios do brief
+
+- Preservar a invariante HE/intra ajustando trabalhado e base da HE conjuntamente com a indenização. `app/ponto/motor_calculo_v2.py:2018-2056,3093-3094`
+- Garantir coerência do desconto com o noturno e os segmentos consumidos pelo cálculo. A projeção de x_2 precisa dessa conferência antes de servir como DIFF conclusivo. `app/ponto/motor_calculo_v2.py:2087-2123,1114-1125` · `app/ponto/calculador/alimentacao.py:37-79`
+- Excluir SDF e competências exportadas do ato de escrita, com reversão capturada antes do recálculo. `app/docs/LEIS.md:81,144` · `CLAUDE.md:189-192`
+
+**PROIBIDO:** nenhum conflito impeditivo identificado no aval, considerando as correções acima e seu escopo literal. `CLAUDE.md:29-32,119,162-174,189-192`
+
+**DECISÃO:** seguir para construção. A aprovação do pouso permanece condicionada ao PRONTO da fatia. `CLAUDE.md:162-174` [nao verificado]
 
 ## 21/12 11:19 · sessao 5638acabb877 · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
 
@@ -3011,13 +3056,4 @@ O registro anterior do corte indica 9 colaboradores e 862 minutos de noturno na 
 
 **Conclusão:** corrigir o contrato do mock, adequar as oito expectativas à regra já autorizada e conferir o efeito limítrofe antes do pouso. A base normativa está nos cortes existentes, observada a L-117. `app/docs/CORTES.md:755,766`; `app/docs/LEIS.md:140`
 
-## 21/12 10:18 · sessao b8166cf0387e · - · - · origem=Ronald (tmux)
-
-- **HE zero, noturno recuperado:** folga com previsto zero, janela ativa e autorização pendente ou recusada conserva o adicional, mantendo bloqueado o trabalhado e a HE. Feriado isolado conserva o bloqueio integral. `app/ponto/motor_calculo_v2.py:1624-1678`, `app/docs/CORTES.md:755`.
-- **Turnos que cruzam a meia-noite, 12x36 e Comercial:** a entrada recuperada aumenta o trabalhado líquido e o noturno quando incide na janela noturna. A base da HE conserva o marco de entrada e a pausa dentro dos marcos. `app/docs/CORTES.md:766`, `app/ponto/motor_calculo_v2.py:3084-3133`, `:3541-3588`.
-- Nos oito FAIL, os valores divergentes representam a aplicação da regra superveniente da entrada. A HE dos exemplos permanece zero onde testada, com base de 700 minutos no c2h. `app/ponto/tests/test_janela_he_saida.py:85-104`, `app/ponto/tests/test_ramo2b_c2h_saida.py:247-284`, `app/docs/CORTES.md:766`.
-- Há possibilidade de alteração indireta da base quando a recuperação atravessa o limiar de desconto de pausa. Incidência concreta [nao verificado]. `app/ponto/motor_calculo_v2.py:3100-3115`, `:3563-3573`.
-- O adicional chega à rubrica 25 em horas legais. A conversão usa 8/7 ou 1 conforme a régua cadastrada. HE noturna permanece subconjunto da HE exportada. `app/ponto/motor_calculo_v2.py:1106-1115`, `app/ponto/services/fechamento.py:1215-1244`, `app/folha/export.py:441-462`, `app/docs/LEIS.md:85-86`.
-- O impacto financeiro efetivo da e5b por colaborador, competência e valor monetário permanece [nao verificado].
-
-_6157 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6158 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
