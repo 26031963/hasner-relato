@@ -1,7 +1,190 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 01:47** · publicado em **21/12/2026 01:47** (UTC-3)
+> Ultima resposta processada: **21/12/2026 01:49** · publicado em **21/12/2026 01:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 01:49 · sessao bdc806491a39 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: confere | divergencias 0 | proximo: registrar o aval, guardar r14b e colher cl1 | onde: app/docs/BACKLOG.md:1930
+
+## 1. Termos da lei viva
+
+**DIA-DA-BATIDA-DIVIDA-A-ZERO-1812-1410 — confere.**
+
+- “OBJETIVO: zerar a catraca DIVIDA_DIA_DA_BATIDA [...] cada sitio deixa de derivar o dia da batida e pergunta ao juiz ponto/turnos.py::dia_das_batidas, um sitio por vez, o motor so lendo o juiz que ja existe.” (`app/docs/CORTES.md:788`)
+- “O ! do motor (motor_calculo_v2.py) vale so para os 14 sitios da catraca, cada um trocando a derivacao propria pela leitura do juiz; nada alem disso no motor.” (`app/docs/CORTES.md:789`)
+- “PROIBIDO: juiz novo; afrouxar a catraca ou a allowlist; mudar regra de calculo junto com a troca do sitio.” (`app/docs/CORTES.md:791`)
+
+O PRONTO exige dívida zero, célula verde, 20/20 e DIFF das competências 10, 11 e 12 antes de cada pouso que toque o motor. (`app/docs/CORTES.md:790`)
+
+**MOTOR-VIRA-FATIA-V4-1912-1150 — confere.**
+
+- Item (1): “MOTOR-LE-O-TURNO encerrada sem pouso, como a PAR; vira fatia k/N da DIA-DA-BATIDA-JUIZ-UNICO (nome canonico).” O portão recebe os 11 pares inteiros do HJ-026, os três domingos da comp 10, col879 de 16/10, col988 e os contraexemplos de verif_n1v e verif_n1y. “A entrada unica do juiz para as portas vem antes dos 14 sitios do motor.” (`app/docs/CORTES.md:851`)
+- Item (2): “Mantido do 1020: os 14 sitios do motor no ! de 10/12 (COMBOIO-PELA-REGRA-1012-2130) sob as 4 invariantes; os 6 desenhos colhidos valem”. (`app/docs/CORTES.md:852`)
+
+As quatro invariantes são:
+
+1. “sem juiz novo”
+2. “sem default fora do juiz nem data civil (sem dia = nao sei)”
+3. “L-031/L-032/CLT 58 par.1, indenizacao SO pela flag”
+4. “DIFF sombra + opus final”
+
+(`app/docs/PROMPTS.md:3700`)
+
+**DOIS-DO-TOPO-0612-2005, item (1) — confere.**
+
+“PAREI ! motor-2691: :2691 fica no ACHADO-MOTORBASE-VAO-6H, dono VAO-DA-JORNADA-JUIZ (BACKLOG, aval QUATRO-B-0412-1335 item 3); a fatia 1 PAR segue com os 13.” (`app/docs/PROMPTS.md:3609`)
+
+**TRES-NUM-0512-1830, item (3) — confere.**
+
+“VAO-DA-JORNADA-JUIZ vira fatia da ESMERIL-V2, sem vez antes do 20/20”. (`app/docs/PROMPTS.md:3545`; `app/docs/BACKLOG.md:2416`)
+
+O novo corte resolve expressamente a dependência circular de :2691. (`x_1_aval_motor14_volta.txt:4`; `app/ponto/tests/test_contract_no_batida_date.py:307-310,600-606`)
+
+**ENTRADA-DE-OBRA-1112-1620 — confere.**
+
+“nenhuma obra nova abre [...] sem o Codex responder, com arquivo:linha” às perguntas:
+
+- “JA FAZ?”
+- “QUANTO AFETA?”
+- “CABE NA ORIGEM?”
+
+(`CLAUDE.md:233-238`)
+
+A lei viva inclui a quarta pergunta sobre dependência de juiz em obra e a emenda de apetite, que exige teto escrito e prioriza saídas existentes. (`app/docs/CORTES.md:863,922`)
+
+**L-085 — confere.**
+
+“A JORNADA PERTENCE AO DIA DE INICIO, inclusive para domingo, feriado, contagem de semana e DSR: hora depois da meia-noite herda o dia em que o plantao COMECOU, e nunca cria trabalho no dia seguinte”. (`app/docs/LEIS.md:119`)
+
+## 2. Conferência dos números
+
+| Medida | Comp 10 | Comp 11 | Comp 12 | Total |
+|---|---:|---:|---:|---:|
+| Pares | 8.143 | 8.424 | 8.122 | **24.689** |
+| MUDO, mesmo dia | 31 | 28 | 34 | **93** |
+| MUDO, outro dia | 2 | 6 | 7 | **15** |
+| MUDO, fora de turno | 2 | 0 | 0 | **2** |
+| HERANCA | 9 | 14 | 19 | **42** |
+
+Fonte integral das somas: `x_2_r14b.out:3-77`.
+
+- Sem resposta do mapa: 93 + 15 + 2 = **110**.
+- Conhecidos pelo juiz: 93 + 15 = **108**.
+- Os dois desconhecidos são col277, ambos com zero minuto. (`x_2_r14b.out:15-17`)
+
+Todos os números conferem.
+
+### Casos nominados
+
+| Caso | Dia usado → dia do juiz | Minutos | Prova |
+|---|---|---:|---|
+| col354, 24/09 | 24/09 → 23/09 | 475 | x_2:19 |
+| col354, 25/09 | 25/09 → 24/09 | 476 | x_2:20 |
+| col999, 10/11 | 10/11 → 09/11 | 479 | x_2:44 |
+| col999, 11/11 | 11/11 → 10/11 | 467 | x_2:45 |
+| col922, 26/10 | 25/10 → 26/10 | 970 | x_2:33 |
+| col922, 28/10 | 27/10 → 28/10 | 964 | x_2:35 |
+| col922, 16/12 | 15/12 → 16/12 | 990 | x_2:61 |
+| col627, 18/12 | 17/12 → 18/12 | 653 | x_2:58 |
+| col220, 20/12 | 19/12 → 20/12 | 913 | x_2:49 |
+
+Os 13 candidatos de madrugada também são identificáveis entre as ocorrências HERANCA com minutos positivos e horário anterior às 07h, distribuídos em 2 + 3 + 8. (`x_2_r14b.out:5-13,24-37,49-67`)
+
+Que sejam efetivamente retornos de pausa, que os cinco casos sejam jornadas inteiras e qual seja o impacto no fechamento [nao verificado]. A saída contém marcas, dias e minutos, sem a reconstrução integral das jornadas.
+
+## 3. Sítios e catracas
+
+| Sítio | Conferência |
+|---|---|
+| `app/ponto/motor_calculo_v2.py:996` | Confere. O filtro guarda marcas cujo tipo começa por E. |
+| `app/ponto/motor_calculo_v2.py:2663` | Confere. Na ausência de resposta do mapa, usa `entrada_local.date()`. |
+| `app/ponto/motor_calculo_v2.py:2691` | Confere. Atribui `_prev_dj`, herdando o dia anterior sob as condições do intervalo e da geometria. |
+
+O comportamento completo consta em `app/ponto/motor_calculo_v2.py:987-998,2660-2692`.
+
+### Dívida J
+
+| Função do motor | Sítios | Quantidade |
+|---|---|---:|
+| `_periodos_pelo_marco` | 626, 734, 735 | 3 |
+| `_dia_do_turno_do_par` | 1054 | 1 |
+| `_previsto_do_dia` | 1399 | 1 |
+| `_intervalo_descontado_no_dia` | 1485 | 1 |
+| `_julgar_pontualidade` | 2306, 2346, 2371, 2451, 2453, 2463 | 6 |
+| `calcular_mes` | 2663, 2691 | 2 |
+| **Total motor** | | **14** |
+
+Os 16 sítios externos também conferem com o registro AST, totalizando **J = 30**. (`app/ponto/tests/test_contract_no_batida_date.py:173-174,238,244,251,255,258,299-345,391-410`)
+
+Instrumentos vivos:
+
+- `test_registro_por_sitio`, catraca que compara o registro com as ocorrências AST. (`app/ponto/tests/test_contract_no_batida_date.py:431-437`)
+- `test_celula_vermelha_enquanto_houver_divida`, que mantém a célula vermelha enquanto J for positivo. (`app/ponto/tests/test_contract_no_batida_date.py:600-606`)
+- `derivacoes_de_dia`, contador secundário de 47, composto por 44 funções B1 e três sítios nomeados. (`app/core/medida_turno_do_par.py:10-19,425-438`; `app/core/tests/test_medida_turno_do_par.py:131-132,518-550`)
+- `ler`, leitor do contador no ESTADO. (`bin/turno_do_par_estado.py:24-43`)
+
+Execução dinâmica das catracas [nao verificado].
+
+### D7
+
+Confere o sítio civil do coletor posicional em `app/ponto/propositor.py:341-368`. O reconciliador importa o coletor na linha 113 e o chama na 114. (`app/chamados/reconciliador.py:113-114`)
+
+O mapa fornecido identifica D7 na bateria v3, parado. (`x_3_mapa_classes_b.md:20,27`) O RELATO confirma que D7 é o único restante da jan4, ainda com delta e RED pendentes. (`app/docs/RELATO.md:852,871-878`)
+
+A inscrição nominal de D7 no registro original da bateria v3 [nao verificado].
+
+## 4. O38 e mi7b
+
+| Referência | Conferência |
+|---|---|
+| `app/chamados/services/validacao.py:912-913` | Retorno genérico “Pergunta validada e ponto gravado no espelho.” |
+| `app/chamados/services/acoes_disputa.py:60-74` | Consumidor da mensagem. |
+| `app/chamados/services/declaracao_texto.py:747-749` | Consumidor da mensagem. |
+| `app/ponto/services/veredito_celula.py:310-315` | Consumidor da mensagem. |
+| `app/chamados/tests/test_validar_diz_o_seu.py:87` | Exige a frase no caso de horário. |
+| `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:289-290` | Exige a ausência da frase na recusa de folga. |
+
+Os dois testes controlam a frase em situações distintas. A escolha pode ser materializada sem criar batida, conforme `app/chamados/services/materializacao.py:1865-1884,2184-2196`.
+
+**A ordem proposta é compatível.** A partição da P14 separa fornecedores da mi7a e consumidores da mi7b. Depois do pouso da mi7b, a correção pode ser localizada no retorno da origem, preservando os consumidores e os controles existentes. (`app/docs/RELATO.md:850,858-859,875-876`; `app/chamados/services/validacao.py:912-913`)
+
+O diff efetivo da mi7b, seus hunks específicos e seu pouso [nao verificado]. [nao verificado]
+
+O fechamento da O38 às 01:32 [nao verificado]. A cópia registra o estado anterior da O38 e da ROTULO incorporada. O novo aval determina expressamente a redução e a devolução da ROTULO à linha própria. (`app/docs/BACKLOG.md:1500,2526`; `app/docs/RELATO.md:882-884,936`; `x_1_aval_motor14_volta.txt:6`)
+
+## 5. Compatibilidade com a lei viva
+
+- **Zona inviolável:** o ! é explícito, restrito aos 14 sítios e às quatro invariantes. Satisfaz o requisito de aval explícito do motor. (`CLAUDE.md:118-119,189-192`; `app/docs/CORTES.md:789,852`)
+- **L-117:** a moratória admite lei por corte literal do Ronald. As alterações de ordem estão expressas no aval. (`app/docs/LEIS.md:140`; `x_1_aval_motor14_volta.txt:2-5`)
+- **Proibições anteriores:** o aval preserva juiz único, catraca e competência exportada. O mapa fornecido também registra a proteção de escala e vínculo sem autorização. (`x_1_aval_motor14_volta.txt:2,7`; `x_3_mapa_classes_b.md:11`) O texto literal integral dos dois avais de 21/12 [nao verificado].
+- **Classe `localdate`:** contém três sítios, incluindo D7. A retirada expressa de D7 para o último passo constitui a exceção de ordem determinada pelo novo corte. (`x_3_mapa_classes_b.md:20`; `x_1_aval_motor14_volta.txt:2,5`)
+- **ORDEM-VIVA:** a DIA está à frente da raia PRODUTO, respeitada a precedência da cadeia de instrumentos quando houver passo andável. (`app/docs/BACKLOG.md:9,2025`)
+
+### cl1 em voo
+
+A cl1 continua na ordem autorizada. Sua classe tem um único sítio externo ao motor, em `app/ponto/services/fechamento.py:253`.
+
+O construtor relata uso do juiz existente, conservação da geometria civil e baixa esperada de J de 30 para 29, com os 14 sítios do motor preservados. (`x_4_construtor_cl1.md:5-8,24-32`)
+
+RED-CERTO, morte comportamental dos mutantes, suite e impacto financeiro da cl1 [nao verificado]. [nao verificado]
+
+## 6. Passos andáveis
+
+| Passo | Insumo ou condição |
+|---|---|
+| 1. Guardar r14b e registrar o aval conferido | Sessão com acesso à VM e registro em CORTES/BACKLOG. O destino já está determinado. `x_1_aval_motor14_volta.txt:1,9` |
+| 2. Colher cl1 | Code executar RED-CERTO, mutantes, suite, medida de impacto e certificação. Baixa J30→29 após pouso. `x_4_construtor_cl1.md:1,18,24-32` | [nao verificado]
+| 3. Preparar as demais classes externas | Brief por classe, RED, leitores, escritos, impacto e teto de uma volta. D7 reservado para o fim. `app/ponto/tests/test_contract_no_batida_date.py:173-345`; `x_1_aval_motor14_volta.txt:2,5` |
+| 4. Preparar a entrada única e o portão MOTOR | Incorporar os casos do V4 e seus REDs. Pouso antes dos sítios do motor, conforme a ordem. `app/docs/CORTES.md:850-852` |
+| 5. Escrever os casos RED de :2663 | Determinar pela L-085 e pelas jornadas completas a resposta dos 15 casos de outro dia, começando pelos quatro discriminantes nominais. Listar os dois desconhecidos. `x_1_aval_motor14_volta.txt:3`; `app/docs/LEIS.md:119` |
+| 6. Preparar o dossiê de :2691 | Cinco casos nominais, 13 candidatos de madrugada e confirmação do dia de início. Se a autoridade errar, curá-la antes da retirada da herança. `x_1_aval_motor14_volta.txt:4` |
+| 7. Preparar contrato novo de D7 | Colher o delta, estabelecer RED e atualizar seu destino. Construção por último. `app/docs/RELATO.md:852,871-878`; `x_1_aval_motor14_volta.txt:5` |
+| 8. Atualizar o registro da O38 e da ROTULO | A sobra da O38 espera o pouso da mi7b. A ROTULO pode passar pelas perguntas de entrada. `x_1_aval_motor14_volta.txt:6`; `app/docs/CORTES.md:922` |
+
+A sequência de execução do motor permanece :2663 sozinho, :2691 sozinho, demais 12 agrupados por função e D7 por último. Cada fatia que toque o motor exige DIFF 10/11/12 e teto de uma volta. (`x_1_aval_motor14_volta.txt:2,5,8`)
+
+**Conclusão:** zero divergências demonstradas. A identificação Git efetiva do HEAD [nao verificado], pois a cópia não disponibilizou o repositório Git. A conferência utilizou somente a cópia e os anexos fornecidos.
 
 ## 21/12 01:47 · sessao cfad4269472d · - · - · origem=Ronald (tmux)
 
@@ -1695,18 +1878,4 @@ A primeira classe, distinguindo o terminal `data_local` de `localdate`, tem um s
 
 O RED proposto usa sobreposição alternada A/B/A, com jornada noturna de D atribuída a A e ambas as marcas na madrugada de D+1, dia interno atribuído a B. Pelo filtro atual, A perde as marcas (`app/ponto/services/fechamento.py:279-333,384-396`). Preservar os controles da borda física e da representação UTC/local (`app/ponto/tests/test_composicao_de_fatias_e_total.py:291-329`). Execução do RED [nao verificado].
 
-## 21/12 01:07 · sessao 7c07052c8fe2 · - · - · origem=Ronald (tmux)
-
-**Confere no desenho de x_1.** O cron conserva uma transação para a frota e pede Empresa pela ordem dos colaboradores quando há cobrança viva. A carga por Empresa elimina sua aquisição de uma segunda Empresa enquanto retém a primeira. `app/ponto/management/commands/gerar_celulas.py:316-325,345-352`; `app/ponto/portas/celula.py:259-278`.
-
-As portas K1 adquirem a Empresa e depois escrevem exclusivamente a marca e sua trilha estrita. Assim, enquanto o cron espera determinada Empresa, sua unidade de carga pode concluir sem esperar pelas Empresas retidas pelo cron. A prova depende de commits efetivos por Empresa, inclusive no desfazimento. `wt-m9/app/folha/services/competencia_paga.py:100-144`; `wt-m9/app/core/observ.py:94-154`; `wt-m9/app/folha/export.py:599-628`.
-
-O construtor precisa ajustar também o assert de ordem global da reversão no RED anterior aos dois citados em x_3. Os testes de fronteira transacional devem verificar commits reais, pois atualmente pertencem a uma `TestCase`. `wt-m9/app/folha/tests/test_competencia_ja_paga.py:30,376-382,425-491`.
-
-A carga histórica tem autorização específica e limite anterior a setembro de 2026. A marcação de outubro das empresas 2, 3 e 4 continua pelo cadastro na tela. `app/docs/BACKLOG.md:2552`; `app/docs/CORTES.md:652`; `wt-m9/app/folha/management/commands/carregar_competencias_pagas.py:18-19,80-84,110-111`.
-
-As travas de Empresa preexistentes no vivo permanecem. As ampliações da m9 fora das portas K1 seguem para ORDEM-CADASTRO-CELULA conforme x_2. `app/ponto/portas/celula.py:259-278`; `wt-m9/app/ponto/portas/celula.py:268-295`; `app/docs/BACKLOG.md:2217`.
-
-Implementação da redução, execução dos REDs, ausência global de ciclos por travas implícitas e cumprimento efetivo do portão LU2-06 [nao verificado].
-
-_6034 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6035 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
