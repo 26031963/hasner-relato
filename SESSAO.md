@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 16:37:53.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (4.0 MB). Acoes na janela: **171**.
+**Medido em 21/12/2026 16:43:20.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (4.1 MB). Acoes na janela: **175**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 16:40:55 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 16:40:50 | Bash | Despacha o laço de apetite da PORTA-MEDE e registra | `O=logs/PORTA-MEDE-A-QUE-VAI-SAIR; L=$O/laco_p7; mkdir -p $L; cp $O/verif_p6/r.md $L/x_1_verif_p6.md; cp $O/verif_p7/r.md $L/x_2_verif_p7.md; cp $O/construtor_p4/x_3_aval.txt $L/x_3_aval.txt; git -C /home/ronald/wt-codex-porta-mede-a-que-vai-sair-113148 diff 02ba3306c 5fb7cf28d > $L/x_4_diff.patch; cp $O/recorte_p7/placar.txt $L/x_5_placar_p7.txt cat > $L/q.md <<'EOF' PAPEL: leitura. OBRA: PORTA-ME ...` |
+| 16:40:28 | Bash |  | `grep -n "^\| PORTA-MEDE-A-QUE-VAI-SAIR " app/docs/BACKLOG.md \| cut -c1-20; grep -n "^\| PORTA-MEDE-A-QUE-VAI-SAIR " app/docs/BACKLOG.md \| grep -oiE ".{150}apetite.{200}" \| head -3; git -C /home/ronald/wt-codex-porta-mede-a-que-vai-sair-113148 diff --stat 02ba3306c HEAD -- app/folha/porta_export.py` |
+| 16:40:22 | Bash |  | `head -30 logs/PORTA-MEDE-A-QUE-VAI-SAIR/verif_p7/r.md` |
 | 16:37:27 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 16:37:23 | Bash | Colhe volta_p7 e registra | `O=logs/PORTA-MEDE-A-QUE-VAI-SAIR; cat $O/volta_p7/r.rc; H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md' s=open(p).read() a='colhido INTERVALO-PRE-ASSINALADO-CONTRATO laco_tr4/r.rc' i=s.index(a); j=s.index('\n',i) s=s[:j+1]+f'- {h} colhido PORTA-MEDE-A-QUE-VAI-SAIR volta_p7/r.rc (16:37 rc=0): volta verde sobre 5fb7cf28d; verif_p7 encadeado no mesmo lanca.\n ...` |
 | 16:33:29 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
