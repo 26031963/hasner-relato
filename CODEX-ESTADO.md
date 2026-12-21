@@ -1,7 +1,72 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 16:27** · publicado em **21/12/2026 16:27** (UTC-3)
+> Ultima resposta processada: **21/12/2026 16:40** · publicado em **21/12/2026 16:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 16:40 · sessao deeb25ae4773 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 0 | proximo: certificar a corrida dentro da autoridade de estado e encaminhar ao responsável pela porta | onde: app/folha/porta_export.py:1388
+
+## P7 — As duas curas conferem
+
+- **Ordem:** o estado é lido antes da classificação. A conclusão da mesma tentativa durante `dias_que_seguram` conserva `EM_CONFERENCIA` e permite outro polling. (`app/folha/views.py:379-380`)
+- **Detalhes abertos:** a restauração usa a chave do motivo e suporta a reordenação dos grupos e o fechamento pelo operador. (`app/templates/folha/_estado_da_porta.html:18-35`, `app/folha/tests/test_fechamento_para_folha.py:682-718`)
+- `_estado_na_tela` devolve `(texto, contexto)` e possui um único chamador efetivo. (`app/folha/views.py:344`, `:379`)
+
+## B1 — Corrida residual dentro de `estado_da_porta`
+
+Existe outra intercalação capaz de interromper o polling quando a conferência termina verde. [nao verificado]
+
+1. O GET lê o pedido ainda `EM_CURSO`. (`app/folha/porta_export.py:1383`)
+2. O job conclui com zero, grava carimbo e estado e libera a trava. (`app/folha/porta_export.py:1275-1278`, `:1002`)
+3. O GET consulta `tentativa_morta` com o pedido anteriormente carregado. A trava já liberada produz diagnóstico de processo morto. (`app/folha/porta_export.py:1317-1320`, `:1388`)
+4. O estado devolvido é `FALHA`. A tela apresenta **Conferir números** e encerra o polling, embora a tentativa esteja concluída em zero. (`app/folha/porta_export.py:1389`, `app/folha/views.py:328-343`, `app/templates/folha/_estado_da_porta.html:48`)
+
+Um clique nesse botão pode gerar o TXT, pois o POST volta a consultar a autoridade, agora pronta. Isso contraria o objetivo de o rótulo informar a ação do clique. (`app/folha/porta_export.py:1457-1462`, `:833-835`, `x_6_aval.txt:5`)
+
+A corrida é deduzida do código. Reprodução concorrente e ocorrência em produção [nao verificado]. O teste da p7 exercita a conclusão durante a classificação, deixando essa janela interna descoberta. (`app/folha/tests/test_fechamento_para_folha.py:600-620`)
+
+A cura pertence à autoridade existente. O aval proíbe alterar esse arquivo nesta fatia, portanto requer encaminhamento ao responsável pela porta. (`x_6_aval.txt:6`, `CLAUDE.md:29-30`)
+
+## Censo das dez voltas
+
+| Saída | Resultado | Evidência |
+|---|---|---|
+| Sem permissão | Dashboard | `app/folha/views.py:129` |
+| Método inválido | Exportar | `app/folha/views.py:131` |
+| Entrada inválida | Guarda original | `app/folha/views.py:143` |
+| Conferência ou divergência | Tripla preservada | `app/folha/views.py:166` |
+| Integração inválida | Tripla preservada | `app/folha/views.py:173` |
+| Sem fechamento | Tripla preservada | `app/folha/views.py:196` |
+| Retenção integral por HE | HTML com volta parametrizada | `app/folha/views.py:274` |
+| Sem eventos | Tripla preservada | `app/folha/views.py:275` |
+| Layout inválido | Tripla preservada | `app/folha/views.py:279` |
+| Sucesso | Attachment | `app/folha/views.py:303-318` |
+
+A seleção efetiva permanece limitada às empresas visíveis. (`app/folha/views.py:94-105`, `app/colaboradores/queries.py:78-87`)
+
+## Demais verificações
+
+| Verificação | Resultado |
+|---|---|
+| LEI-AKITA 2 | Verde. Rótulos derivados da autoridade e elegibilidade derivada do universo publicado. `app/folha/views.py:324-343`, `:384`, `:416` |
+| Swap integral nas duas telas | Verde. `app/folha/views.py:421-484`, `app/templates/folha/_estado_da_porta.html:48` |
+| Outra empresa e competência | Verde. Descarte anterior ao swap. `app/templates/folha/_estado_da_porta.html:23-25` |
+| Sem aninhamento da prévia | Verde. `outerHTML` sobre `.previa-porta`. `app/templates/folha/_estado_da_porta.html:48` |
+| GET sem `ver_folha` | 404 para usuário autenticado. `app/folha/views.py:348-358` |
+| POST sem `editar_folha` | Recusado. `app/folha/views.py:128-129` |
+| Ano zero | Recusado antes da classificação. `app/folha/views.py:367-369` |
+| Clique humano | Verde. Teste exige zero POST antes do clique e somente GET durante polling. `app/folha/tests/test_fechamento_para_folha.py:993-1002` |
+| Envelope p3/p4 | Verde. Defaults preservados, registrador único e HTML 200 para recusa integral por HE. `app/core/respostas.py:125-192`, `app/folha/tests/test_he_retem_so_o_colab.py:312-337` |
+| Custo do polling | Caminho examinado de leitura, utilizando classificação existente. Custo real [nao verificado]. `app/folha/fora_da_folha.py:150-178`, `app/folha/export.py:1127` |
+
+## Escopo e placar
+
+- Os diffs fornecidos respeitam os proibidos relativos a `porta_export.py` e rotas. A rota existente consta em `app/folha/urls.py:25` e sua existência na base está registrada em `x_7_conferencia.md`. Comparação independente com o HEAD base [nao verificado], por ausência de metadados Git.
+- Controle verde, RED vermelho, M1–M13 mortos, incluindo M12 e M13. (`x_4_placar.txt:1-15`) [nao verificado]
+- Volta integral reporta 21.194 testes, rc=0, para o SHA solicitado. (`x_5_volta.txt:19-39`) [nao verificado]
+
+Execução independente dos testes e conferência em produção [nao verificado]. Nenhum arquivo criado, editado ou apagado. [nao verificado]
 
 ## 21/12 16:27 · sessao e379e54ef3bf · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -773,76 +838,4 @@ Controle verde, RED vermelho, M1–M4 mortos. A volta completa reporta 21.191 te
 
 Execução independente dos testes, ocorrência dos dois bloqueios em produção e impacto em colaboradores [nao verificado]. [nao verificado]
 
-## 21/12 13:34 · sessao bc891e757fe0 · TELA-DO-COLAB-NAVEGADOR-V2-2112-1326 · leitura · origem=Code
-
-RESUMO: verde | proximo: registrar e aguardar PODE-EMITIR comp 11 e O199 | onde: app/docs/BACKLOG.md:2717
-
-**Aval conferido.** A fatia cabe nas fronteiras autorizadas, com os ajustes de contrato abaixo. A ordem está respaldada por `app/docs/BACKLOG.md:2938`.
-
-### (a) Confirmar Batidas
-
-- Os dois ícones apontam para `chamados:regularizacao_painel`, a tela de lotes da supervisão. `app/templates/core/dashboard_colaborador_v2.html:66-70`, `app/templates/core/dashboard_colaborador.html:121-131`, `app/chamados/urls.py:51`.
-- A tela exige `_is_gestor` e competência de supervisão. Se a condição falhar, devolve `Http404`. `app/chamados/views_regularizacao.py:19-30`.
-- Os outros links encontrados pertencem ao fio da gestão e à edição dos lotes. `app/templates/chamados/fio_colaborador.html:19`, `app/chamados/views.py:693-700`, `app/templates/chamados/regularizacao_editar.html:74`.
-- A confirmação efetiva já existe no Meu Atendimento, com os botões Confirmar e Recusar para os lotes do próprio colaborador. `app/chamados/views.py:656-659`, `app/templates/chamados/meu_atendimento.html:7-29`, `app/chamados/views_regularizacao.py:192-225`.
-
-**Conclusão:** retirar os dois ícones resolve o acesso indevido identificado, preservando a permissão e o link da supervisão. A ausência de outros possíveis 404 na totalidade dos links dos dashboards permanece [nao verificado].
-
-### (b) Duplo envio da resposta
-
-**O problema existe no código.**
-
-- A pergunta viva usa POST tradicional, com botão Enviar/Reenviar habilitado. `app/templates/chamados/partials/_card_atendimento.html:79-85,165-179`.
-- A trava existente atende outras operações, como declaração de hora e escapes sem pergunta viva. `app/templates/chamados/meu_atendimento.html:407-459`.
-- O escritor canônico é `responder_pergunta_disputa_core`, chamado pela view por meio da entrada existente. `app/chamados/views.py:1314-1322`, `app/chamados/services/disputa_emissao.py:1636-1642,1791-1798`.
-- **A repetição ainda aceita pelo servidor não é idempotente.** Atualiza `respondida_em` e grava outro ato na trilha. Há teste de caracterização explícito desse comportamento. `app/chamados/services/disputa_emissao.py:1700-1703,1733-1741,1754-1761`, `app/chamados/tests/test_porta_resposta_pergunta.py:196-223`.
-- Decidir se a repetição constitui novo evento é uma questão de lei já registrada. O aval delimita a cura ao envio pela tela. `app/core/contratos_estruturais.py:566-570`, `x_1_aval.txt:7`.
-
-**Encaixe da trava:** bloquear a submissão efetiva após as confirmações, mostrar *Enviando* e restaurar botão, texto e estado de envio no evento `pageshow`. Já existe tratamento de retorno pelo histórico na própria tela. `app/templates/chamados/meu_atendimento.html:390-406`.
-
-Há uma particularidade importante. Os caminhos que chamam `f.submit()` também precisam passar pela trava, pois contornam o evento normal de submissão. O cancelamento da confirmação deve deixar o botão disponível. `app/templates/core/_dialogo.html:228-243`, `app/templates/chamados/meu_atendimento.html:254-271,477-497`.
-
-O botão deve nascer habilitado para que a falha do script novo preserve o envio existente. A correção da resposta após recarga continua sendo parte do contrato do formulário. `app/templates/chamados/partials/_card_atendimento.html:102-109,165-168`.
-
-### (c) Primeiro acesso
-
-| Caminho | Comportamento atual | Prova |
-|---|---|---|
-| Bater ponto | Abre onboarding sem `next` | `app/ponto/views.py:260-263` |
-| Conclusão normal | Força retorno para `/` | `app/templates/core/onboarding.html:309-323` |
-| Configurar depois | Conclui e recarrega; a view redireciona ao dashboard | `app/templates/core/onboarding.html:120-125`, `app/core/views.py:444-445` |
-
-A cura cabe no transporte do destino pelo GET de entrada e na resolução do retorno pelo onboarding. O juiz `destino_volta` já existe e é exigido pelo corte TELA-JUIZ-DESTINO. `app/core/respostas.py:32-95`, `app/docs/CORTES.md:740`.
-
-Restringir o destino às rotas de bater ponto, mantendo o dashboard como padrão, permite atender ambos os modos de conclusão. Os pontos de intervenção antecedem a triagem e o POST da batida. `app/ponto/urls.py:11-12`, `app/ponto/views.py:261-291`, `app/core/views.py:438-485`.
-
-### (d) Lei viva, PROIBIDO e ordem
-
-- **Escopo compatível.** Os três itens cabem nos pontos de navegação e interação identificados. A TRIAGEM-OFFLINE-SEM-CAMERA permanece com a sua obra dona, registrada como revertida após o smoke do iPhone. `app/docs/BACKLOG.md:2715`.
-- **Escritor único preservado.** O desenho respeita L-007 e a questão de lei aberta sobre repetição da resposta. `app/docs/LEIS.md:65`, `app/core/contratos_estruturais.py:566-570`.
-- **Ordem confirmada.** O199 está explicitamente à frente da TELA-DO-COLAB, depois de PODE-EMITIR comp 11. `app/docs/BACKLOG.md:2938`.
-- **Correção de registro.** Nesta cópia, APP-MENSAGENS ainda contém o registro anterior, sem a descrição desta fatia de 13:26. `app/docs/BACKLOG.md:2717`.
-- Pela classificação por caminho, a alteração em `app/ponto/views.py` exige o rito de mão única quando chegar sua vez. `CLAUDE.md:159-174`.
-
-### (e) MENOS-E-MAIS / ENTRADA-DE-OBRA
-
-| Pergunta | Conferência |
-|---|---|
-| JÁ FAZ? | Os três defeitos estão presentes nos pontos de código descritos acima. |
-| QUANTO AFETA? | Segundo Ronald, 11 pessoas e 43 toques; 77 pessoas e 163 perguntas repetidas três vezes ou mais; 2 pessoas no primeiro acesso. `x_1_aval.txt:2` (dado fornecido). |
-| CABE NA ORIGEM? | Sim, nos dois dashboards, formulário de resposta e redirecionamento de entrada/saída do onboarding. |
-| DEPENDE DE JUIZ EM OBRA? | Há juiz de destino existente. A fatia pertence à APP-MENSAGENS. `app/core/respostas.py:32-95`, `app/docs/BACKLOG.md:2717`. |
-
-O item (3), isoladamente, tem impacto inferior a dez colaboradores. Seu encaixe é na fatia de tela da obra existente, conforme o aval. Sobreposição entre as populações, quantidade de colab-dias e impacto financeiro [nao verificado]. `CLAUDE.md:233-238`, `x_1_aval.txt:1-2`.
-
-**Ajuste de contrato:** explicitar o apetite de **uma fatia de tela (1/1)**, conforme ENTRADA-COM-APETITE-V2. `app/docs/CORTES.md:927`.
-
-### RED e PRONTO
-
-Quando chegar a vez, os testes devem cobrir a retirada da rota indevida dos dois dashboards, submissão única por toque repetido, reenvio após recarga, retorno pelo histórico e os dois caminhos de conclusão do onboarding. `x_1_aval.txt:3-8`, `CLAUDE.md:21-22`. [nao verificado]
-
-**Segue o FOCO.** Agora cabe somente o registro. `app/docs/BACKLOG.md:2938`.
-
-RED executado, VERDE executado, deploy, smoke e confirmação independente do hash Git [nao verificado]. Conferência realizada somente por leitura. [nao verificado]
-
-_6219 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6220 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
