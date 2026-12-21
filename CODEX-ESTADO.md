@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 00:12** · publicado em **21/12/2026 00:12** (UTC-3)
+> Ultima resposta processada: **21/12/2026 00:13** · publicado em **21/12/2026 00:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 00:13 · sessao 55f9e2f8110f · - · - · origem=Ronald (tmux)
+
+**Diverge quanto à exaustividade de B1 e ao pouso isolado da m10.** [nao verificado]
+
+- Reabrir vigência existe e pertence à família do fechamento. Ambas escrevem o vínculo no atomic antes do suplemento de regeneração. `app/colaboradores/services/vinculo.py:668-692,757-780`
+- As cinco origens estão confirmadas. `app/escala/folgas.py:667-688` `app/colaboradores/services/vinculo.py:488-493,668-692,1053-1071` `app/escala/services/cadastro_tipo.py:342-372`
+- Os três caminhos adiados conservam aquisição tardia de Empresa. O signal de feriado é suficiente para demonstrar B1 fora da m10, quando há célula futura gerada e vínculo aplicável. `app/core/signals.py:28-43` `app/ponto/services/cadastro_futuro.py:30-33,52-66,94-96` `m9/app/ponto/portas/celula.py:279-293,726-761`
+- Outras bordas exigem classificação. A declaração de folga adquire Colaborador antes de Empresa, permitindo ciclo E×Colaborador. O desfazer da ESCALA-AUTO adquire célula antes da regeneração, permitindo ciclo E×célula. `app/ponto/services/declarar_dia.py:188-193` `app/escala/folgas.py:305-314,353-360` `app/colaboradores/services/vinculo.py:1168-1177` `app/escala/services/escala_auto_executor.py:144-148`
+- Antecipar Empresas em ordem crescente no template pode introduzir uma inversão E×E com a alteração do município, que percorre vínculos pela ordem dos colaboradores. A correção isolada precisa demonstrar ausência de regressão antes de pousar. `app/escala/services/cadastro_tipo.py:342-356` `app/colaboradores/services/estrutura.py:66-79` `app/colaboradores/services/vinculo.py:989-998`
+- A worktree m9 tem HEAD `f309e69d14c3995d5860419b4f8980311a88d729`. A diferença de implementação é verificável na guarda anterior ao atomic do vivo e na aquisição de Empresa dentro do atomic da m9. `app/ponto/portas/celula.py:248-267` `m9/app/ponto/portas/celula.py:272-293`
+
+Incidência em produção [nao verificado]. Nenhuma escrita realizada. Uma janela de exploração de `app/escala/signals.py:1-145` ultrapassou o limite de aproximadamente 120 linhas informado.
 
 ## 21/12 00:12 · sessao 4ae023d362d7 · - · - · origem=Ronald (tmux)
 
@@ -1313,168 +1326,4 @@ Regressão adicional nos demais consumidores [nao verificado].
 
 Verificação em leitura, sem alterar arquivos e sem subagentes. Houve uma janela solicitada de 145 linhas sem justificativa prévia e sobreposição em trechos truncados. Identidade Git independente, execução independente da suíte e ocorrências em produção [nao verificado]. [nao verificado]
 
-## 20/12 22:03 · sessao acf184e8f61f · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
-
-RESUMO: bloqueia 0, fila 8 | proximo: aceitar a c20 na verificação da fatia 1/4 | onde: app/chamados/services/fabrica_da_celula.py:413-445.
-
-## 1. Bloqueios da c19
-
-**B1 — Curado na origem.** A seleção agora admite pautas ordinárias vivas com prazo. Exclui somente as que já contêm o diagnóstico posterior completo e possuem prazo. A complementação grava sobre o identificador existente. `app/chamados/services/fabrica_da_celula.py:338-349,435-440`
-
-T17 percorre a lavra, o desligamento, o registro da batida e a consulta à aba do DP. Exige o mesmo identificador, o novo texto, o novo prazo, uma única pauta e a trilha de atualização. `app/escala/tests/test_o143_batida_sem_vinculo.py:558-602`
-
-**B2 — Curado na origem.** Após adquirir a trava, a fábrica relê o colaborador e exige uma batida apurável atribuída ao dia investigado. A classe `POS_DEMISSAO_CURA` deixou de ser suficiente para emitir a pauta. `app/chamados/services/fabrica_da_celula.py:389-422`
-
-T18 retrata pela porta real antes da aquisição da trava. Exercita também o caso em que sobra uma batida futura e exige ausência de pauta. `app/escala/tests/test_o143_batida_sem_vinculo.py:604-647`
-
-### A autoridade da batida
-
-O percurso de `_batida_apuravel_no_dia` é correto.
-
-- `CargaDaJanela.dia_das_batidas` delega ao carregador histórico compartilhado. `app/ponto/turnos.py:3341-3383`
-- O carregador consulta `batidas_apuraveis` e aplica o corte `timestamp <= ate`. `app/ponto/turnos.py:3158-3165`
-- A exclusão das retratadas pertence à porta de apuração. `app/ponto/turnos.py:2992-3025`
-- O dia resulta da atribuição feita pelo juiz dos turnos, inclusive para saídas noturnas. `app/ponto/turnos.py:3105-3113,3225-3234`
-- A porta de retração adquire a mesma trava do colaborador antes de alterar a batida. `app/ponto/registro_batida.py:346-357,392-400`
-
-Os dois contraexemplos da c19 estão fechados pela leitura do código. Reexecução independente [nao verificado].
-
-## 2. Bloqueios anteriores
-
-| Bloqueio | Parecer na c20 |
-|---|---|
-| B1 da c16 — Texto falso | Curado. Pauta, detalhe e agrupador compartilham `texto_c14`. T10 confere inclusive o HTML. `app/escala/services/previsto_cego.py:64-70`, `app/escala/tests/test_o143_batida_sem_vinculo.py:320-343` |
-| B2 da c16 — Pauta viva sem prazo | Curado. T11 exige identidade preservada, prazo, contador e idempotência. `app/escala/tests/test_o143_batida_sem_vinculo.py:345-365` |
-| B3 da c16 — C14 promovida sobrevive à retração | Curado. A lista exige a batida atualmente atribuída ao dia. `app/escala/services/cadastro_realidade.py:1365-1379` |
-| B4 da c16 — Horizonte divergente | Curado para o insumo posterior ao desligamento. Ambas as cargas recebem o corte temporal. `app/ponto/supra_juiz.py:229-235`, `app/escala/services/cadastro_realidade.py:1355` |
-| B5 da c16 — Consulta cadastral por dia | Curado no ramo C14 posterior. `app/escala/services/cadastro_realidade.py:1342-1360`, `app/ponto/management/commands/e6_oraculo.py:198-203` |
-| B1 da c18 — Fechamento entre seleção e escrita | Curado. T15 exige nova pauta após falhar a complementação. `app/escala/tests/test_o143_batida_sem_vinculo.py:440-500` |
-| B2 da c18 — Reativação entre medida e trava | Curado. T16 exercita a reativação pela porta real em dois momentos. `app/escala/tests/test_o143_batida_sem_vinculo.py:502-556` |
-
-Reprodução executada dos contraexemplos antigos [nao verificado].
-
-## 3. D9 — Escritor, prazo e concorrência
-
-### O prazo anterior protege a alteração do DP?
-
-**Sim, quanto à sobrescrita.** O UPDATE exige simultaneamente o identificador, a condição de pauta viva e o valor anterior de `prazo`. Se o prazo tiver mudado para outro valor, o UPDATE afeta zero linhas. `app/pautas/services.py:216-230`
-
-Existe uma ressalva. Se o prazo mudar enquanto a pauta continua viva, a fábrica interpreta a falha da complementação como necessidade de criar outra pauta. Nesse cenário, haveria duas vivas para o colaborador. `app/chamados/services/fabrica_da_celula.py:437-445`
-
-As rotas atuais do DP permitem criar, responder, marcar lida, marcar feita e cancelar. A existência de uma porta real de edição do prazo de uma pauta existente está [nao verificado]. `app/pautas/urls.py:7-15`, `app/pautas/views.py:72-126`
-
-Classifico a hipótese de duplicação por alteração concorrente de prazo como **fila**, diante dos escritores encontrados.
-
-### Quem escreve e em que ordem?
-
-| Caminho | Ordem |
-|---|---|
-| Fábrica O50/O143 | Colaborador → pauta → contador. `app/chamados/services/fabrica_da_celula.py:413-445` |
-| DP marca lida ou feita | Pauta → contador. `app/pautas/services.py:245-293` |
-| Sistema fecha ou autor cancela | Pauta → contador. `app/pautas/services.py:297-338` |
-| Escrita manual e resposta | Criação → contador. `app/pautas/services.py:203-241` |
-| Agrupador E4B | Contador DP → âncoras de competência → criação. `app/chamados/services/fecho_runtime.py:130-142` |
-
-Duas fábricas para o mesmo colaborador ficam serializadas pela trava da linha, adquirida antes da seleção. `app/chamados/models.py:3301-3306`, `app/chamados/services/fabrica_da_celula.py:413-437`
-
-A escrita manual possui texto livre e pode reproduzir o marcador cadastral. Essa possibilidade já está registrada como dívida congelada. `app/pautas/views.py:72-82`, `app/docs/BACKLOG.md:2777`
-
-### Porta canônica, identidade e contador
-
-A complementação está no módulo proprietário da Pauta, dentro de transação atômica, e utiliza a mesma `_trilha` e `lavrar` de `escrever`. `app/pautas/services.py:203-241`
-
-Preserva identificador, âncora, autoria, destinatário e leitura, pois altera somente texto e prazo. O contador cadastral continua reconhecendo a pauta e contando colaboradores distintos. O contador departamental é recalculado. `app/pautas/services.py:224-228,400-413`, `app/chamados/services/fabrica_da_celula.py:338-349,374-386`
-
-O nome `complementar_pauta_sem_prazo` ficou impreciso. Atualmente a função complementa também pautas com prazo anterior conhecido. É ajuste de nomenclatura para a fila. `app/pautas/services.py:216-224`
-
-## 4. Selo da fábrica
-
-A mordida original foi preservada quanto à atomicidade, ordem das chamadas, argumentos da trava e do juiz e saídas antecipadas. A complementação ficou vinculada à condição que decide se deverá haver criação. `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:205-264,338-399`
-
-Há cobertura estrutural incompleta sobre os argumentos da seleção complementar e a presença obrigatória das novas guardas. T16, T17 e T18 oferecem cobertura funcional desses caminhos. `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:212-264`, `app/escala/tests/test_o143_batida_sem_vinculo.py:502-647`
-
-## 5. D10/D11 — C14, horizonte e consumidores
-
-Para quem permanece ativo, a mudança observável é a retirada da C14 ordinária superada pela retração ou pela regularização do vínculo. O novo insumo de desligamento exige simultaneamente data posterior, desligamento efetivado e batida atribuída ao dia. `app/escala/services/cadastro_realidade.py:1365-1379`, `app/ponto/supra_juiz.py:225-243`
-
-O horizonte corrigido é o desse insumo. O oráculo de horas e os turnos conservam suas respectivas janelas. `app/ponto/management/commands/e6_oraculo.py:154-173`
-
-| Consumidor | Consequência |
-|---|---|
-| Teto/C9 | Pode publicar CADASTRO onde anteriormente publicava BATIDA. `app/ponto/services/teto_na_lista.py:63-86` |
-| CXR/C12 | Pode mudar o dono publicado do item do motor. `app/ponto/services/cxr_na_lista.py:93-103` |
-| Censo de fase | Pode mudar o dono lavrado. A decisão de cura antecede essa composição. `app/ponto/management/commands/censo_fase_12x36.py:268-302` |
-| Férias com batida | Pode mudar a coluna de dono do relatório. `app/ferias/management/commands/listar_ferias_com_batida.py:41-70` |
-| Pautas de discordantes | O universo permanece restrito a colaboradores ativos. `app/ponto/services/pautas_dos_discordantes.py:77-81` |
-
-As mudanças de dono são coerentes com a nova precedência cadastral do juiz. `app/ponto/management/commands/e6_oraculo.py:100-115`
-
-**Dinheiro, retenção e exportação.**
-
-- C5 exclui desligados e C11 seleciona ativos. `app/escala/services/cadastro_realidade.py:168-175,538-541`
-- O aviso cadastral da retenção continua consultando o defeito de folga. `app/folha/portas_retencao.py:375-388`
-- O teste do acervo compara integralmente células, fechamentos mensais e exportações Domínio antes e depois da lavra. `app/escala/tests/test_o143_batida_sem_vinculo.py:649-668`
-- O PDF diagnóstico e o CSV do E6 podem apresentar os novos donos. `app/escala/services/cadastro_realidade.py:1493-1497`, `app/ponto/management/commands/e6_oraculo.py:396-399,463-469`
-
-Quantidade de dias alterados, impacto monetário, impacto na retenção e identidade do TXT entregue em produção [nao verificado].
-
-## 6. D12/T14 — Consultas
-
-T14 mede a lista nas seguintes expansões.
-
-| Pessoas | Dias por pessoa | Ocorrências |
-|---:|---:|---:|
-| 2 | 1 | 2 |
-| 2 | 3 | 6 |
-| 3 | 3 | 9 |
-
-Exige o mesmo número inicial de consultas nas três configurações e confere os donos publicados. `app/escala/tests/test_o143_batida_sem_vinculo.py:409-438`
-
-A carga cadastral agora é agrupada por empresa. O ramo posterior usa os dados já carregados, dispensando a consulta cadastral individual por dia. `app/escala/services/cadastro_realidade.py:1342-1360`, `app/ponto/management/commands/e6_oraculo.py:198-203`
-
-A prova abrange uma empresa e vínculos 6x1, com o esmeril substituído durante a chamada da lista. Constância para a frota heterogênea [nao verificado]. `app/escala/tests/test_o143_batida_sem_vinculo.py:93-95,409-438`
-
-## 7. Adequações de selos e mutantes
-
-As três adequações principais preservam as asserções materiais.
-
-- **Fábrica:** conserva as contraprovas de ordem, argumentos e atomicidade. `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:338-399`
-- **O66:** conserva os vereditos, as classes T4.2 e a reação à retração. `app/chamados/tests/test_o66_classe_c_memoria.py:110-114,283-317`
-- **Teto:** conserva a falha provocada no segundo dia, a saída com erro e a ausência de resultado parcial. `app/ponto/tests/test_col129_teto_vira_lista.py:117-137`
-
-O selo de conflito da C14 também conserva a verificação da consulta ao dia e do dono compartilhado pelas assinaturas. `app/escala/tests/test_o143_batida_sem_vinculo.py:1105-1127`
-
-### Placar da c20
-
-| Mutante | Falhas informadas | Mordida material |
-|---|---:|---|
-| M17a | 1 | Seleção volta a omitir a pauta com prazo. |
-| M17b | 1 | UPDATE deixa de complementar a pauta com prazo. |
-| M18 | 2 | Fato retratado volta a gerar pauta. |
-
-`x_5_placar.txt:3-5`, `app/escala/tests/test_o143_batida_sem_vinculo.py:558-647`
-
-As falhas informadas correspondem aos testes que exercitam diretamente cada decisão. As mensagens exatas das asserções, necessárias para excluir definitivamente uma morte acidental, estão [nao verificado]. [nao verificado]
-
-O placar dos oito mutantes da c17 também está [nao verificado].
-
-## 8. Fila
-
-1. Fechamento pelo DP usando a apresentação anterior de uma pauta recém-complementada. `app/pautas/services.py:273-293`
-2. Pauta residual após retração ou correção posterior à entrega. `app/escala/services/cadastro_realidade.py:1378-1379`, `app/escala/management/commands/lavrar_previsto_cego.py:60-64`
-3. Avaliar a necessidade de reacender a leitura quando o diagnóstico muda. `app/pautas/services.py:224-228,410-413`
-4. Apertar o selo estrutural dos argumentos da seleção complementar e das novas guardas. `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:209-264`
-5. Medir consultas dos consumidores unitários e da lista heterogênea. `app/ponto/supra_juiz.py:205-235`, `app/escala/tests/test_o143_batida_sem_vinculo.py:409-438`
-6. Recuperar a certificação dos oito mutantes da c17. [nao verificado]
-7. Ajustar o nome da porta de complementação. `app/pautas/services.py:216`
-8. Tratar eventual conflito concorrente de prazo que deixe a pauta selecionada viva, caso exista ou seja introduzida uma porta de edição. `app/pautas/services.py:224-230`, `app/chamados/services/fabrica_da_celula.py:437-445`
-
-## Parecer final
-
-**C20 aceita pelo verificador.** O dado fornecido registra controle com 405 testes verdes, RED com três falhas nos testes T17/T18, os três mutantes mortos e volta integral com **21.098 testes, zero vermelhos e Ruff zero**. `x_5_placar.txt:1-5`, `x_6_volta.txt:1` [nao verificado]
-
-Verificação realizada exclusivamente por leitura, sem subagentes, execução de testes ou alteração de arquivos. A leitura de `app/pautas/views.py:1-130` ultrapassou o limite aproximado solicitado.
-
-A identidade Git da cópia não pôde ser confirmada pela ausência do repositório Git. Incidência em produção e certificação independente dos testes [nao verificado]. [nao verificado]
-
-_5979 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5980 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
