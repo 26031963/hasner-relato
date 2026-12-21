@@ -960,6 +960,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 21:55 colhido ESMERIL-DA-FABRICA rede_t1/r.rc (20:01 rc=0): selos verdes na copia, red_trava e red_handoff vermelhos na base, M1-M4 mortos; o verificador nao tinha sido aberto (PROXIMO das 20:05 mascarou o rc)
 - 21:55 DESPACHO ESMERIL-DA-FABRICA: verif_t1 (TRAVA-DA-VM-POR-CHEGADA, diff 02f8a79ea..2a5fd86d2) -> Codex verificador; depois opus final com APROVA-DIFF (petrea) e pouso proprio de instrumento
 - 21:55 TRAVA-DA-VM-POR-CHEGADA: confere_orfa cumprida (medida_f21c superada 21:31, volta_i7 preservada); a fatia segue na ESMERIL (verif_t1)
+- 21:58 colhido DIA-DA-BATIDA-JUIZ-UNICO sonda_d7b/r.rc (21:48 rc=0): achado, completa=1 (1016 colabs por competencia) -- 60 dias coletor x juiz em 10-12/2026, 54 das retratadas, 6 dias/2760 min de pertencimento; 4 turnos abertos em 7 janelas; 0 TXT; ENTRADA-DE-OBRA: segue construtor jan4 so pela obrigacao estrutural (1 sitio B1 na catraca, propositor.py:361-369)
+- 21:58 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: construtor_jan4 (D7: coletor le batidas_apuraveis + dia_das_batidas; R7a/R7b/C7a-d; catraca 47->46) -> Codex construtor (wt-codex-dia-da-batida-juiz-unico-215556 sobre ab35ecbba)
+- 21:58 colhido ESMERIL-DA-FABRICA verif_t1/r.rc (21:53 rc=0): bloqueia 4, fila 4 -- B1 pre-push perde a classe da obra (trava_teste.sh:130-156), B2 --quem escreve estado e pode ficar preso (:175-259, PreCompact), B3 RED da espiada so ve o executavel flock, B4 ensaio do M4 alcanca /tmp/juliani_db_test.lock
+- 21:58 DESPACHO ESMERIL-DA-FABRICA: construtor_t2 (B1-B4 do verif_t1, RED de cada contra-exemplo) -> Codex construtor (wt-codex-esmeril-da-fabrica-193551 sobre 2a5fd86d2; censo fechado depois de corrigir o rotulo DECISOES; pycache da copia removido)
+- 21:58 colhido O50-CELULA-APOS-DESLIGAMENTO volta_c20/r.rc (21:50 rc=0): verde, 21098 testes, 0 vermelhos, ruff 0; recorte_c20 e verif_c20 seguem pela cadeia
+- 22:00 colhido O38 volta_dz12/r.rc (21:59 rc=0): verde -- volta da dz12 sem vermelhos, ruff 0; verif_dz12 aberto pela cadeia (Codex)
 - 22:01 colhido PISTA-PESO construtor_c10/r.rc (21:58 rc=0): uma linha no selo; test_rm_com_guarda.sh passou na copia. Volta e verificador da c10 em cadeia sobre d7c8be77d, na vez da VM.
 - 22:08 colhido O38 construtor_dz1/r.rc (22:02 rc=0): diff lido inteiro, cumpre as oito decisoes; commit b3607aa6a, juncao com a P14 e a REABRIR em 6681fdd11.
 - 22:08 DESPACHO O38: recorte com 8 mutantes e volta nas pistas -> Codex verificador verif_dz1, que abre so com os dois verdes.
@@ -1054,6 +1060,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 23:55 PRE-APROVADO (a): recorte_c7 e volta_c7 da O50 cancelados antes de rodar, volta superada pela c8 (logs/O50-CELULA-APOS-DESLIGAMENTO/recorte_c7/CANCELADA.txt)
 - 23:55 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: c8, entrega travada antes do colaborador no Resolver e censo dos chamadores das duas portas -> Codex construtor (construtor_c8, base 2394296e0)
 - 23:56 colhido O50-CELULA-APOS-DESLIGAMENTO diff_c7/r.rc (23:56 rc=0): refeito com uma transacao por pessoa, 0 erro de trava, previsto igual em toda empresa e competencia, 0 nao desligado muda, 6 desligados mudam so em realizado ou classe do dia; 0 celula criada na base e na cura, coerente com a sonda_c4 (conferido 23:56): os 25 dias sao anteriores a janela do gerador e ja tem celula, 0 dentro dela
+- 22:05 colhido O50-CELULA-APOS-DESLIGAMENTO recorte_c20/r.rc (21:59 rc=0): controle verde, RED vermelho, M17a M17b M18 mortos; com a volta_c20 verde, verif_c20 abre pela cadeia (Codex)
 - 00:04 colhido FOLGA-TRABALHADA-RESOLVE volta_ft3/r.rc (00:02 rc=1): 20970 testes, 7 vermelhos de uma linha so, veredito_celula.py:373 calcula a data civil sem perguntar a data_local; a guarda esta certa, a fonte nao. recorte_ft3 cancelado antes de terminar (superado).
 - 00:04 PUXADA FOLGA-TRABALHADA-RESOLVE -> vaga 2
 - 00:04 DESPACHO FOLGA-TRABALHADA-RESOLVE: ft4, a data civil vem do juiz existente e o sitio ganha registro -> Codex construtor
@@ -16369,6 +16376,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 21:57:28 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6019e7e2ed (44 car., na trilha privada)
+
+**20/12 21:57:22 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6019e7e2ed (44 car., na trilha privada)
+
+**20/12 21:56:59 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6019e7e2ed (44 car., na trilha privada)
 
 **20/12 20:56:04 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:f08a89fd04 (29 car., na trilha privada)
 
