@@ -6,10 +6,23 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 07:45:28.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (20.1 MB). Acoes na janela: **734**.
+**Medido em 21/12/2026 07:48:28.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (20.4 MB). Acoes na janela: **747**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:48:20 | Bash |  | `python3 - <<'EOF' import re,os D='logs/DIA-DA-BATIDA-JUIZ-UNICO/conferencia_0745/r.md' t=open(D,encoding='utf-8').read() com=t[t.index('### Decisões comuns aos briefs B1–B4'):t.index('### B1.')] secs={} for k,nxt in (('B1','### B2.'),('B2','### B3.'),('B3','### B4.'),('B4','### Paralelismo')): s=t[t.index('### '+k+'.'):t.index(nxt)] arq=s[s.index('**ARQUIVOS:**'):] arq=arq[:arq.index('**DECIS')] i ...` |
+| 07:48:12 | Bash |  | `D=logs/DIA-DA-BATIDA-JUIZ-UNICO/conferencia_0745; sed -n '55,84p' $D/r.md \| cut -c1-260; grep -n 'ARQUIVOS\\|DECISOES\\|BASE\\|perguntas de lei' $D/r.md \| head -20` |
+| 07:48:06 | Bash |  | `D=logs/DIA-DA-BATIDA-JUIZ-UNICO/conferencia_0745; sed -n '3,54p;172,184p;251,290p' $D/r.md \| cut -c1-330` |
+| 07:48:04 | Bash |  | `D=logs/DIA-DA-BATIDA-JUIZ-UNICO/conferencia_0745; wc -c $D/r.md; grep -n '^RESUMO\\|^## \\|^### ' $D/r.md \| head -30` |
+| 07:48:02 | Bash |  | `tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bpl5n2gmc.output; python3 bin/rc_sem_colher.py; echo r=$?` |
+| 07:47:46 | Bash | Commitar o registro do corte CENSO-420-JA | `git add app/docs/RELATO.md app/docs/PROMPTS.md app/docs/CORTES.json app/docs/CORTES.md app/docs/LEIS.md && git commit -q -F - <<'EOF' RELATO+PROMPTS+CORTES+LEIS: corte CENSO-420-JA-2112-0750 registrado (linha ATO no indice); construtor_c420 e conferencia_0750 no Codex LEI-AKITA: origem=app/docs (registro), testemunha=CORTES.json, RED=bin/tests/test_leis_indice.sh, quem-mais-le=gerar_cortes/hook_st ...` |
+| 07:47:41 | Bash | Registrar o corte CENSO-420-JA e lancar a conferencia | `T=$(date +%H:%M); D=logs/ESMERIL-DA-FABRICA/conferencia_0750; mkdir -p $D; cp logs/ESMERIL-DA-FABRICA/construtor_c420/x_2_aval_0750.txt $D/x_1_aval_0750.txt; cp logs/ESMERIL-DA-FABRICA/censo_420/r.md $D/x_2_leitura_censo_420.md; cp logs/ESMERIL-DA-FABRICA/construtor_c420/brief.md $D/x_3_brief_c420.md cat > $D/q.md <<'EOF' PAPEL: leitura (conferencia de aval). OBRA: ESMERIL-DA-FABRICA. O aval CENSO ...` |
+| 07:47:04 | Bash | Lancar o construtor Codex da censo_420 | `W=$(cat /tmp/claude-1001/s/173691722424/scratchpad/wt_c420.txt); D=logs/ESMERIL-DA-FABRICA/construtor_c420; mkdir -p $D cp logs/ESMERIL-DA-FABRICA/censo_420/r.md $D/x_1_leitura_censo_420.md cat > $D/x_2_aval_0750.txt <<'EOF' aval Ronald: CENSO-420-JA-2112-0750 (21/12 07:50) -- corte Ronald. Obra ESMERIL-DA-FABRICA, fatia censo_420; cura (a) decidida 01:37 (TRES-PARADAS-1912-0850). Objetivo: test_c ...` |
+| 07:46:43 | Bash | Criar a copia do construtor da censo_420 sobre a main | `H=$(git rev-parse HEAD); W=/home/ronald/wt-codex-esmeril-da-fabrica-$(date +%H%M%S); git worktree add --detach $W $H 2>&1 \| tail -1; git -C $W rev-parse HEAD; echo $W > /tmp/claude-1001/s/173691722424/scratchpad/wt_c420.txt; echo $H` |
+| 07:46:39 | Bash |  | `E=logs/ESMERIL-DA-FABRICA; c=$(ls -td $E/construtor_*/ \| head -1); echo $c; cat $c/lanca.sh; ls $c; sed -n '1,12p' $c/brief.md \| cut -c1-200; git worktree list \| grep -i esmeril \| head` |
+| 07:46:35 | Bash |  | `sed -n '325,360p' bin/codex_pergunta.sh \| cut -c1-200` |
+| 07:46:33 | Bash |  | `sed -n '5,67p' logs/ESMERIL-DA-FABRICA/censo_420/r.md \| cut -c1-400; grep -n 'petrea()\\|petrea ()' -A12 bin/codex_pergunta.sh \| grep -n 'tests\\|censo' \| head` |
+| 07:46:31 | Bash |  | `E=logs/ESMERIL-DA-FABRICA; ls $E/censo_420/; head -3 $E/PROXIMO.md \| cut -c1-300; grep -n 'censo_antes_da_vaga' bin/codex_pergunta.sh \| head -5; grep -n '^## \\|^### \\|^\*\*3\\|^3' $E/censo_420/r.md \| head -20` |
 | 07:43:41 | Bash | Atualizar o aviso de clear no topo do RELATO | `sed -i '1s/^AVISO: CLEAR devido desde 06:42$/AVISO: CLEAR devido desde 07:41/' app/docs/RELATO.md && head -1 app/docs/RELATO.md` |
 | 07:43:26 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
 | 07:43:24 | Bash | Gerar o handoff da sessao | `bash bin/handoff_sessao.sh >/dev/null 2>&1; echo h=$? $(wc -l < app/docs/HANDOFF-SESSAO.md)` |

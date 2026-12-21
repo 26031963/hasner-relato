@@ -594,6 +594,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `EC141-SOLTA-E-MEDE-2112-0155` (aval de obra de 21/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `EC141-REDACAO-2112-0210` (aval de obra de 21/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `RESPOSTAS-DA-MANHA-2112-0745` (aval de obra de 21/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `CENSO-420-JA-2112-0750` (aval de obra de 21/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 
 ## CORTES que viraram lei
 
