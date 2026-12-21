@@ -6,10 +6,20 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 00:42:06.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (1.9 MB). Acoes na janela: **63**.
+**Medido em 21/12/2026 00:46:54.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (2.6 MB). Acoes na janela: **73**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:46:51 | Bash |  | `D=logs/BO-ROTULO-FILA-DO-VERIF-RF2/volta_i7; cat $D/volta.porque; echo ---; cat $D/volta.log; echo; cat $D/lanca.sh; tail -5 $D/carga.txt` |
+| 00:46:48 | Bash |  | `D=logs/BO-ROTULO-FILA-DO-VERIF-RF2/volta_i7; ls -la $D; tail -15 $D/*.log 2>/dev/null \| tail -30; ls /home/ronald \| grep -i 'rf2\\|i7'` |
+| 00:46:43 | Bash |  | `D=logs/BO-ROTULO-FILA-DO-VERIF-RF2; cat $D/verif_i7/r.rc; ls -t $D \| head; head -5 $D/PROXIMO.md; ls -t $D/recorte_i7 2>/dev/null \| head; cat $D/recorte_i7/r.rc $D/recorte_i7/placar.txt 2>/dev/null; cat $D/volta_i7/r.rc 2>/dev/null` |
+| 00:46:40 | Bash |  | `cat /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bbyhaia3a.output` |
+| 00:44:32 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo fim=$? t=$t; date +%H:%M` |
+| 00:44:24 | Bash | Rodar o refaz.sh do recorte_c21 e registrar no RELATO | `P=logs/O50-CELULA-APOS-DESLIGAMENTO/recorte_c21; cat $P/placar.txt; setsid nohup bash $P/refaz.sh > $P/refaz.out 2>&1 < /dev/null & sleep 2; T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1] p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') i=next(k for k,l in enumerate(L) if 'colhido COMPETENCIA-PAGA-UM-JUIZ conferencia_m10d/r.rc' in l) L.insert(i+1,f"- {T} colh ...` |
+| 00:44:15 | Bash |  | `D=logs/O50-CELULA-APOS-DESLIGAMENTO; cat $D/verif_c21/r.rc; ls $D/verif_c21; cat $D/recorte_c21/r.rc 2>/dev/null; cat $D/recorte_c21/refaz.sh; pgrep -af recorte_c21 \| head` |
+| 00:44:00 | Bash |  | `cat /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bfv5syd1y.output; python3 bin/rc_sem_colher.py` |
+| 00:42:35 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo fim=$? t=$t; date +%H:%M` |
+| 00:42:22 | Bash | Registrar a divergencia da conferencia_m10d como PAREI no topo do RELATO | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1] p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') parei=(f"PAREI: ! COMPETENCIA-PAGA-UM-JUIZ \| espera Ronald -- (21/12 {T}) a conferencia_m10d (logs/COMPETENCIA-PAGA-UM-JUIZ/conferencia_m10d/r.md) diverge do corte COMPETENCIA-REDUZ-2112-0035 em 2 pontos: " "(1) K1 -- a marca externa de competencia paga (modelo Co ...` |
 | 00:41:55 | Bash |  | `sed -n 120,200p logs/COMPETENCIA-PAGA-UM-JUIZ/conferencia_m10d/r.md` |
 | 00:41:55 | Bash |  | `grep -n -i 'opç\\|opca\\|(a)\\|(b)\\|pergunta\\|propost\\|alternativ' logs/COMPETENCIA-PAGA-UM-JUIZ/conferencia_m10d/r.md \| head -30` |
 | 00:41:35 | Bash |  | `wc -c logs/COMPETENCIA-PAGA-UM-JUIZ/conferencia_m10d/r.md; head -120 logs/COMPETENCIA-PAGA-UM-JUIZ/conferencia_m10d/r.md` |

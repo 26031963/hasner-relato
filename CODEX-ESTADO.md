@@ -1,7 +1,127 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 00:44** · publicado em **21/12/2026 00:45** (UTC-3)
+> Ultima resposta processada: **21/12/2026 00:47** · publicado em **21/12/2026 00:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 00:47 · sessao be4e10eadbb0 · O38 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 5 | proximo: RED F6 → espera_163 → F6 com motivo persistido idêntico | onde: app/chamados/services/validacao.py:1330
+
+A dz15 cura os 16 cenários novos, mas permanece uma variante do B1 em que a causa vigente muda sem alterar o texto persistido. `test_validar_diz_o_desfecho.py:624-698`, `validacao.py:1330`, `x_6_volta.txt:1`.
+
+## 0. Contrato dos retornos
+
+**Sem bloqueio.**
+
+- Os retornos antecipados sem `motivos_no_ato` trazem erros vazios. Os retornos com irmãs nominais passam pela construção da foto. `validacao.py:762-830,887-905,916-1004`.
+- A foto e a separação dos erros usam o mesmo `dono_do_erro`. A principal também entra explicitamente em `donos`, cobrindo o erro nominal sintetizado por `erros_da_pergunta`. `validacao.py:125-163,900-905`.
+- O contrato anterior da casca poderia produzir `KeyError` se entregasse uma irmã nominal sem a foto. Nenhum produtor desse retorno foi encontrado nas portas reais examinadas. `validacao.py:1254-1257,1270-1286`.
+
+| Porta | Consumo |
+|---|---|
+| Inline e lote | Recolhem a foto e fazem a releitura. `views_cobrar.py:230-240`, `validacao.py:1444-1462` |
+| Detalhe e fio | Recebem a mensagem formatada pela ação. `views.py:534`, `fio.py:891`, `acoes_disputa.py:34-38` |
+| Copiloto e chat | Consomem o resultado agregado. `_copiloto.html:249-261`, `views_ia.py:181-209` |
+
+## 1. Trava e posição da foto
+
+**Sem bloqueio demonstrado.**
+
+As duas portas agregadoras mantêm a trava do colaborador durante a chamada inteira de `acao_validar_pergunta`, incluindo a foto. `views_cobrar.py:219-230`, `validacao.py:1427-1444`.
+
+A foto sucede a devolução da validação, o laço da disputa e sua cauda de fechamento. Os escritores síncronos de recusa do materializador executam antes dela. `validacao.py:875-905`, `materializacao.py:1565-1566,1935-1937,2292,2521-2533`.
+
+Após a foto, a validação relê carimbos, registra auditoria e compõe o retorno. `validacao.py:908-1004`, `core/auditoria.py:8-22`.
+
+Existem callbacks posteriores ao commit, mas um escritor de motivo alcançado por eles que produza recibo incorreto está [nao verificado]. `chamados/signals.py:252-265,398-403`.
+
+## 2. B1 residual — igualdade textual sem identidade da tentativa
+
+**BLOQUEIA 1.**
+
+A comparação da linha 1330 identifica mudanças no conteúdo da coluna. Uma nova recusa pelo mesmo texto é indistinguível da ausência de alteração. O próprio escritor canônico omite a gravação quando o motivo coincide. `validacao.py:1330`, `materializacao.py:1931-1937`.
+
+### Contraexemplo pelas portas de produção
+
+Considere C, irmã anteriormente validada, sem materialização, integrante das 163, cuja hora declarada diverge do marco. É o estado exercitado pelo RED novo. `test_validar_diz_o_desfecho.py:636-648`.
+
+1. **Competência aprovada, sem entrega K6.** Uma tentativa anterior de materializar C devolve F6 e grava o motivo M de competência aprovada. F6 precede a espera das 163. `materializacao.py:1042-1047,1682-1698,1736-1738,2292`, `registro_batida.py:206-210`.
+2. O DP reabre a competência pela porta real. O escritor altera os campos de aprovação do mensal. `ponto/views.py:1457-1480`, `ponto/services/fechamento.py:1681-1687`.
+3. O administrador valida A. C agora cai na espera das 163, conserva M e fornece o erro de espera. A foto guarda M. `materializacao.py:2195-2202`, `validacao.py:889-905`.
+4. Entre os itens, o DP aprova novamente o mensal elegível. Outro administrador valida B pelo detalhe. O laço tenta C novamente e devolve F6, com o mesmo texto M, pois competência, instante e situação de aprovação coincidem. `_carimbar_recusa` considera o motivo idêntico. `ponto/views.py:1530-1538`, `ponto/janelas.py:101-105`, `views.py:534`, `materializacao.py:1931-1937,2503-2524`.
+5. Na releitura do clique original, C continua sem materialização. Como `perg.recusa_motivo == motivo_no_ato`, o recibo apresenta a espera das 163, embora a tentativa posterior tenha sido recusada por F6. `juizes.py:1698-1702`, `validacao.py:1317-1333`.
+
+A janela entre itens existe nas duas portas. O RED anterior já emprega o mecanismo de outro administrador validar B antes da releitura final. `views_cobrar.py:230-240`, `validacao.py:1444-1462`, `test_validar_diz_o_desfecho.py:588-613`.
+
+**O contraexemplo é demonstrável pelo código dos escritores reais.** A ocorrência efetiva em produção e sua execução como teste estão [nao verificado]. [nao verificado]
+
+O RED anterior de `COMPETENCIA_APROVADA` permanece correto porque nele o motivo muda de conteúdo. `test_validar_diz_o_desfecho.py:597-622`, `validacao.py:1330`, `x_6_volta.txt:1`.
+
+## 3. REDs novos e mutantes
+
+| Verificação | Parecer |
+|---|---|
+| Duas portas, dois vetos, quatro motivos | 16 combinações. `test_validar_diz_o_desfecho.py:628-632` |
+| K6 | Exportação criada e guarda real exercitada. `test_validar_diz_o_desfecho.py:650-667`, `materializacao.py:2150-2154` |
+| Espera das 163 | Pertencimento injetado, derivação e veto reais. `test_validar_diz_o_desfecho.py:650-667`, `materializacao.py:819-827,2198-2202` |
+| Preservação do registro e espelho | Asserções explícitas de validação, materialização, motivo e batidas. `test_validar_diz_o_desfecho.py:669-674` |
+
+Os motivos anteriores são injetados diretamente. Representam as categorias de dados pretendidas, embora as duas sentinelas curtas de paridade e data sejam simplificações dos textos dos produtores. `test_validar_diz_o_desfecho.py:628,640`, `materializacao.py:1627-1632,2172-2178`.
+
+A linha **676** verifica o PK da irmã. A causa nominal é exigida na linha **680**. O placar comprova 16 falhas na dz12, mas o traceback individual está [nao verificado]. `test_validar_diz_o_desfecho.py:675-680`, `x_5_placar.txt:2`.
+
+O mutante `o38_causa_veto_sem_carimbo` deve morrer na linha 680, pois restaura precisamente a seleção do motivo anterior. Sua morte individual executada está [nao verificado]. `e4c_f5_voltaD_mutantes.py:59-61`.
+
+O novo `else` abrange exclusivamente `espera_163`. O laço contém exatamente os dois vetos esperados. `test_validar_diz_o_desfecho.py:630,684-687`.
+
+## 4. Exposição de texto
+
+**FILA nova 1 — ampliação do texto bruto.**
+
+Para K6 e espera com motivo anterior contendo identificação do administrador, a cura elimina essa identificação do aviso. Se o motivo persistido mudar posteriormente, ele continua sujeito ao comportamento anterior do catálogo. `validacao.py:1133-1134,1330`, `test_validar_diz_o_desfecho.py:689-694`, `catalogo/recusa.py:96-107`.
+
+Há, porém, uma ampliação do conteúdo apresentado quando se escolhe o erro bruto. O escritor limita `recusa_motivo` a 240 caracteres, enquanto o agregador novo pode devolver o erro integral. `materializacao.py:1908`, `validacao.py:1330`.
+
+Contraexemplo concreto de entrada aceita pela produção. Uma resposta `data_hora` com prefixo válido no formato, data impossível e texto adicional maior que 240 caracteres passa pelo crivo da resposta. O parser recusa e inclui a resposta integral no erro. O catálogo preserva esse texto desconhecido, agora alcançando também o recibo agregado e o chat. `views.py:1296-1315`, `disputa_emissao.py:1623-1625`, `materializacao.py:1784-1798`, `catalogo/recusa.py:107`, `views_ia.py:206-209`.
+
+Ampliação de público autorizado ou exposição efetiva de identificação pessoal em produção [nao verificado].
+
+## 5. Classes de regressão
+
+| Classe | Parecer |
+|---|---|
+| Segundo juiz de materialização | Nenhum acrescentado pelo delta. A comparação textual defeituosa está no B1 acima. `validacao.py:1317-1333` |
+| Campo com dois significados | A tupla nominal fica no acumulador interno. O retorno público `irmas` continua sendo lista de erros. `validacao.py:948-1004,1270-1286,1326-1333` |
+| Relógio fora da borda | Nenhuma nova leitura de relógio na foto. `validacao.py:896-905` |
+| Competência exportada | O delta acrescenta leitura da pergunta. O veto K6 permanece no escritor, antes da materialização. `validacao.py:904`, `materializacao.py:2150-2154` |
+| Consulta adicional | **FILA nova 2.** Uma consulta agrupada por tentativa com erros, dentro do laço de itens. `validacao.py:896-905,1407-1448` |
+
+Um lote com dez tentativas que produzam erros pode acrescentar dez consultas, independentemente de quantas irmãs cada tentativa alcance. O custo medido está [nao verificado]. `validacao.py:896-905,1407-1448`.
+
+## 6. Dz15 — foto, dublês e M1
+
+- **A.** A hipótese de `get` por dono corresponde à dz14. Na cópia dz15 há `dict.fromkeys(donos)` seguido de uma consulta `filter().values_list()`. O dono ausente conserva a chave com `None`, evitando o `DoesNotExist` daquela implementação. `validacao.py:900-905`, `x_9_volta_dz14.txt:1-4`.
+- **B.** O `None` permite recolher a irmã nominal. Para um dono inexistente na releitura final, não há pergunta iterada que possa fabricar uma causa. `validacao.py:1275,1317-1333`.
+- **C.** Os dublês reproduzem adequadamente essa operação específica. Aceitam `pk__in` com conjunto e devolvem pares. A ordem é irrelevante para `dict.update`. A semântica geral do ORM, inclusive combinações inválidas de `flat`, permanece além da cobertura desses dublês. `test_cef_c1_sem_banco.py:80-96`, `test_saida_noturna_c45_sem_banco.py:32-55,88-92`, `test_resolver_f1a.py:33-56`, `test_resolver_passa_na_frente.py:77`.
+- **D.** Nenhum ramo exclusivo de teste foi acrescentado à produção para essa consulta. `validacao.py:896-905`. [nao verificado]
+- **E.** M1 morreu efetivamente. O teste 01 exige a chave `999999: None`, ausente quando se substitui `dict.fromkeys(donos)` por `{}`. `test_validar_diz_o_seu.py:61`, `x_5_placar.txt:3`. [nao verificado]
+
+O número máximo real de donos por tentativa está [nao verificado]. O seletor pode alcançar todas as irmãs validadas e ainda não materializadas da disputa. `materializacao.py:2405-2413`.
+
+## 7. Placar e decisão
+
+| Prova fornecida | Resultado |
+|---|---|
+| Controle | 550 verdes. `x_5_placar.txt:1` |
+| RED dz12 | 16 falhas e 1 erro. `x_5_placar.txt:2` |
+| M1 | 1 falha. `x_5_placar.txt:3` |
+| Volta dz15 | 21.020 testes, zero vermelhos, Ruff zero. `x_6_volta.txt:1` | [nao verificado]
+
+Fila total de cinco, considerando as duas ressalvas novas e as três herdadas do laudo dz12 — procedência da batida substituída, envelope vazio do Copiloto e fatia 2. `validacao.py:1351-1357`, `views_cobrar.py:301-303`, `app/docs/BACKLOG.md:1499`.
+
+**O pouso permanece bloqueado pelo B1 na sequência F6 → espera_163 → F6.** O próximo RED deve comprovar a causa vigente nas duas portas quando a tentativa posterior conserva exatamente o motivo persistido anterior. `validacao.py:1330`. [nao verificado]
+
+Hash confirmado independentemente, execução independente dos testes e dados efetivos de produção [nao verificado]. [nao verificado]
 
 ## 21/12 00:44 · sessao 90233d988e80 · ORDEM-VIVA-1912-1012 · leitura · origem=Code
 
@@ -1188,22 +1308,4 @@ Conferência realizada em leitura. O vivo corresponde à cópia fornecida pelo h
 
 Incidência em produção [nao verificado]. Nenhuma escrita realizada. Uma janela de exploração de `app/escala/signals.py:1-145` ultrapassou o limite de aproximadamente 120 linhas informado.
 
-## 21/12 00:12 · sessao 4ae023d362d7 · - · - · origem=Ronald (tmux)
-
-- **m10 pode constituir fatia verificável na worktree, mas seu pouso isolado no vivo diverge.** O publicador do HEAD trava o lote e carimba a publicação diretamente (`app/holerite/management/commands/processar_lote_holerite.py:124-131`). A m9 introduz Empresas → Colaboradores → Empresas posteriores, fazendo surgir B3 (`f309e69d…/app/holerite/management/commands/processar_lote_holerite.py:138-147`).
-
-- A antecipação de Empresas permite outro encontro com B3. Calendário multiempresa segura E2 e espera E3. Publicador, após transferência 3→2, segura E3 e pede E2 após travar o titular. O ciclo é possível mesmo antes de adquirir vínculos ou células (`app/escala/folgas.py:667-688`, `f309e69d…/app/holerite/management/commands/processar_lote_holerite.py:139-145`). Frequência e impacto efetivos [nao verificado].
-
-- B2 permanece após a releitura. A transferência salva sob trava de Colaborador sem Empresa (`app/colaboradores/services/colaborador.py:84-91,152-161`). A m9 dispensa a trava adicional de Colaborador na regeneração composta sem cobrança (`f309e69d…/app/ponto/portas/celula.py:272-293`). Se a origem antecipar Empresas e descobrir nova filiação, deve recompor o atomic inteiro sem aquisição tardia. Isso protege B1, preserva D1 e deixa a serialização da transferência para a fatia seguinte.
-
-- B5 permanece com a fotografia antiga dos candidatos. O vivo consulta K6 e a m9 consulta K10, ambos com o mesmo `colab.empresa_id` selecionado antes das travas (`app/ponto/management/commands/marcar_abandono_provisorio.py:71-105`, `f309e69d…/app/ponto/management/commands/marcar_abandono_provisorio.py:72-105`).
-
-- F1 continua fila de consumidor legado (`app/ponto/management/commands/materializar_turnos.py:33-48`, `app/ponto/services/fechamento.py:1884-1901`, `app/config/crons.py:1514`).
-
-- A cópia `f309e69d14c3995d5860419b4f8980311a88d729` existe e corresponde materialmente à m9, incluindo T8a/b/d em `app/folha/tests/test_consumidores_competencia_paga.py:1075-1236` e os bloqueios acima. A identidade do HEAD da worktree nominal [nao verificado].
-
-- Nos REDs, reutilizar a testemunha PostgreSQL de concorrência com PIDs distintos, `pg_blocking_pids`, tabela bloqueada e sentinela da Empresa (`f309e69d…/app/folha/tests/test_consumidores_competencia_paga.py:1035-1072`). T8a preserva ausência da trava adicional de Colaborador (`:1075-1097`). T8b transfere antes da primeira trava e não cobre transferência posterior à consulta K9 (`:1101-1132`). T8d usa dublê do motor e testa a fase final do publicador (`:1208-1236`).
-
-- Preservar c30, inclusive mutante `regen_trava_sem_cobranca` (`app/ponto/tests/test_e4b_c5_sem_banco.py:1504-1506`, `app/chamados/tests/e4b_c7_mutantes.py:155`). Preservar E2 da m9 com dois callbacks, sentinela da Empresa correta e teto de quatro consultas dos callbacks (`f309e69d…/app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:332-342`). Execução dos testes e mutantes [nao verificado].
-
-_5998 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5999 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
