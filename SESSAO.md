@@ -6,10 +6,19 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 00:57:33.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (3.6 MB). Acoes na janela: **121**.
+**Medido em 21/12/2026 01:01:53.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (3.8 MB). Acoes na janela: **130**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 01:01:24 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo fim=$? t=$t; date +%H:%M` |
+| 01:01:07 | Bash | Lancar recorte, volta e verificador da dz16 e registrar | `O=logs/O38; P=$O/recorte_dz16; mkdir -p $O/volta_dz16 $O/verif_dz16; echo 9ced8f8bab569f2619073f59cd97768970c4a590 > $P/sha sed -e 's#recorte_dz15#recorte_dz16#; s#volta_dz15#volta_dz16#; s#verif_dz15#verif_dz16#' $O/recorte_dz15/comum.sh > $P/comum.sh sed -e 's#recorte_dz15/comum.sh#recorte_dz16/comum.sh#; s#2f8d5dd7461318b05a739a4cac24faf4ceb5adb6#2c77f85248b0123e0fdc719974cf64f0d7e12d8a#' $O/re ...` |
+| 01:00:39 | Bash |  | `head -c 2500 logs/O38/verif_dz15/q.md` |
+| 01:00:31 | Bash | Commitar a dz16 na copia e gerar os patches dos mutantes | `cd /home/ronald/wt-codex-o38-195853 && git add app/chamados/services/validacao.py app/chamados/tests/e4c_f5_voltaD_mutantes.py app/chamados/tests/test_saida_noturna_c45_sem_banco.py app/chamados/tests/test_validar_diz_o_desfecho.py app/chamados/tests/test_validar_diz_o_seu.py app/ponto/tests/test_resolver_f1a.py && git commit -q -F - <<'EOF' O38 dz16: reduzir o aviso das irmas ao recibo factual do ...` |
+| 01:00:20 | Bash |  | `cd /home/ronald/wt-codex-o38-195853 && sed -n 40,75p app/chamados/tests/e4c_f5_voltaD_mutantes.py; cat /home/ronald/saas-hasner/logs/O38/recorte_dz15/mut/M1.patch \| head -20` |
+| 01:00:16 | Bash |  | `P=logs/O38/recorte_dz15; cat $P/fila.sh; ls $P/mut; grep -n 'o38_recibo_sem_pk\\|o38_recibo_sem_pendencia\\|o38_causa' /home/ronald/wt-codex-o38-195853/app/chamados/tests/e4c_f5_voltaD_mutantes.py \| head; git log -1 --format=%H ee680e409` |
+| 01:00:12 | Bash |  | `P=logs/O38/recorte_dz15; ls $P \| head -40; cat $P/lanca.sh 2>/dev/null \| head -30; cat $P/comum.sh 2>/dev/null` |
+| 01:00:07 | Bash |  | `D=logs/O38/construtor_dz16; head -c 3000 $D/r.md; echo; git -C /home/ronald/wt-codex-o38-195853 log --oneline -2 \| cat; git -C /home/ronald/wt-codex-o38-195853 status --short \| head; git -C /home/ronald/wt-codex-o38-195853 diff --stat 2c77f8524 HEAD \| tail -8` |
+| 00:59:57 | Bash |  | `cat /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b9viv4vn1.output; python3 bin/rc_sem_colher.py` |
 | 00:55:47 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo fim=$? t=$t; date +%H:%M` |
 | 00:55:42 | Bash | Registrar o 3o impedimento da COMPETENCIA como PAREI no topo | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1] p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') L.insert(0,f"PAREI: ! COMPETENCIA-PAGA-UM-JUIZ \| espera Ronald -- (21/12 {T}) a conferencia_m10e (logs/COMPETENCIA-PAGA-UM-JUIZ/conferencia_m10e/r.md) confere os 2 impedimentos do m10d pelo V2 (marcar/desfazer adquirem 1 Empresa so; pauta como o vivo) e acha um 3o ...` |
 | 00:55:26 | Bash |  | `D=logs/COMPETENCIA-PAGA-UM-JUIZ/conferencia_m10e; wc -c $D/r.md; head -c 4000 $D/r.md` |
