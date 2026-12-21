@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 22:08** · publicado em **20/12/2026 22:08** (UTC-3)
+> Ultima resposta processada: **20/12/2026 22:13** · publicado em **20/12/2026 22:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 22:13 · sessao 8f8d067262a1 · O38 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutantes, Ruff e volta | onde: app/chamados/services/validacao.py:1326
+
+### Cura entregue
+
+- O agregador conserva, por PK, o erro devolvido pelo materializador e reconhece alterações posteriores do motivo registrado. `validacao.py:900,1271,1326`
+- Preservado o cenário de atualização por outro administrador. `test_validar_diz_o_desfecho.py:574-622`
+
+### RED e mutante
+
+O novo teste cobre K6 e espera das 163 pelas duas portas, incluindo motivo vazio, paridade, divergência de data e identificação anterior de administrador. `test_validar_diz_o_desfecho.py:624-689` [nao verificado]
+
+A asserção que deve falhar na dz12 está na linha **676**. O mutante `o38_causa_veto_sem_carimbo` restaura a leitura incondicional de `perg.recusa_motivo`. `e4c_f5_voltaD_mutantes.py:59-61`
+
+### Conferência
+
+- Sintaxe Python conferida nos três arquivos. As 19 âncoras dos mutantes são únicas e compiláveis. `e4c_f5_voltaD_mutantes.py:13-62`
+- RED, morte dos mutantes e suíte reservados à sessão. Ruff indisponível no ambiente. [nao verificado] [nao verificado]
+- Commit reservado à sessão pela proibição expressa do wrapper. [nao verificado]
+- Desvio da dieta de leitura em duas janelas, `CLAUDE.md:1-147` e `test_validar_diz_o_desfecho.py:1-146`.
+
+LEI-AKITA: origem=releitura da causa no agregador (validacao.py), testemunha=erro devolvido pelo materializador no ato, RED=irma C vetada pelo K6 e pela espera das 163 nas duas portas, quem-mais-le=inline/lote/copiloto/chat, juizes novos=0, padrao=Single Source of Truth
 
 ## 20/12 22:08 · sessao a9e9d3c199ae · BO-ROTULO-FILA-DO-LAUDO-J1 · verificador · origem=Code
 
@@ -3323,18 +3347,4 @@ Execução dos REDs, resultado das suites repartidas, tempo de janela e incidên
 
 As assinaturas e definições das métricas foram encaminhadas ao agente principal.
 
-## 20/12 21:03 · sessao 178f1de1f676 · - · - · origem=Ronald (tmux)
-
-**B3.** A cópia confirma a gravação dos documentos em uma transação anterior ao carimbo final do lote. As travas descritas pela m9 estão ausentes desse trecho. `app/holerite/motor.py:409-411` `app/holerite/management/commands/processar_lote_holerite.py:124-147`
-
-Medir exposição pelos IDs dos titulares das publicações e dos candidatos registrados no placar (`detalhe['itens']`, `status == 'ok'`). Contabilizar separadamente titulares com documentos vinculados a lote sem `publicado_em`. A incidência de deadlock, seus dias, minutos e valores monetários fica [nao verificado]. `app/holerite/motor.py:373-376,391-395,432-433,489-508` `app/holerite/models.py:103-125,173-182`
-
-**B4.** Chamar `dias_folga_nao_definida_sem_porta(emp, ini, fim, hoje, agora=agora)`. O retorno contém ID do colaborador e data ISO, permitindo deduplicar dia-colab e calcular a exposição sob a guarda real. `app/escala/services/cadastro_realidade.py:492-498,597-609`
-
-A cópia ainda gera filhas identificadas pelo nome e pula a cabeça existente. A identificação `col<ID>` pertence ao anexo m9. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:112-140` `x_2_verif_m9.md:B4`
-
-Selecionar filhas não canceladas das cabeças marcadas, com remetente TI e destinatário DP, inclusive as feitas. Contabilizar IDs das filhas cuja identificação histórica esteja indeterminada. Atribuir colabs ou dia-colab legados pela unicidade do nome atual fica [nao verificado]. `app/pautas/models.py:60-64,72-104` `app/pautas/services.py:215-223`
-
-A função real `minutos_previstos_do_dia` fornece jornada prevista líquida. Retorna zero também quando o trabalho do dia é indeterminado, portanto esse resultado não demonstra ausência de impacto financeiro. `app/escala/utils.py:2395-2436`
-
-_5964 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5965 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
