@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 16:54** · publicado em **21/12/2026 16:54** (UTC-3)
+> Ultima resposta processada: **21/12/2026 16:55** · publicado em **21/12/2026 16:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 16:55 · sessao 6c922807128f · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: diverge 1 | proximo: corrigir referencia de linha e seguir matriz e rev3 | onde: app/ponto/motor_calculo_v2.py:3698
+
+**a. DIVERGE — somente a referência de linha.** Na cópia, a linha 3814 pertence ao `MotorPlantao`. O limite mensal do Comercial desconta somente a primeira pausa em `app/ponto/motor_calculo_v2.py:3688-3701`.
+
+O diagnóstico da tr4 confere com o registro. No caso de duas pausas de 85 minutos, a main dava HE 60 e a tr4 dá HE zero. B1–B4 verdes e 21.210 testes verdes também estão registrados. (`app/docs/BACKLOG.md:2938`, `app/docs/RELATO.md:11155-11158`). A execução independente da tr4 está [nao verificado].
+
+**b. CONFERE.** Os dois métodos existem.
+
+- `_jornada_do_dia` consulta o previsto da autoridade. (`app/ponto/motor_calculo_v2.py:1434-1450`)
+- `_limite_com_suprimido` acrescenta somente o suprimido indenizado até o limite anteriormente descontado. (`app/ponto/motor_calculo_v2.py:2018-2056`)
+- O 12x36 já combina os dois, preservando a guarda de previsto zero para evitar HE indevida. (`app/ponto/motor_calculo_v2.py:3146-3152`)
+- A autoridade do previsto desconta ambas as pausas. (`app/escala/utils.py:2456-2478`)
+
+**c. CONFERE.** A O127 registra fechamento sem obra em 13/12 às 06:36, com medida na sombra de **1 colaborador**, sendo `te548` o único dos 341 modelos com segundo intervalo. (`app/docs/BACKLOG.md:1405`). A incidência atual da regressão nas competências 11 e 12 está [nao verificado].
+
+**d. CONFERE.**
+
+- O177 está fechada desde 11/12 às 17:07. (`app/docs/BACKLOG.md:1635`)
+- FERIADO-SEM-LIMITE-DO-SUPRIMIDO consta como no ar desde 29/11. A dobra tem ramo próprio, anterior ao limite diário comercial. (`app/docs/BACKLOG.md:2159`, `app/ponto/motor_calculo_v2.py:3645-3667`)
+- DOIS-BANG-V3-1012-1520 substitui integralmente o V2-1012-1503 e proíbe HE ou indenização nascer da diferença entre previsto e trabalhado. (`app/docs/PROMPTS.md:3667-3668`)
+
+**e. CONFERE.**
+
+- O selo mora em `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:63-94`. Mede por empresa e competência, com veredito verde ou vermelho em `:374-388`.
+- A linha `PODE-EMITIR` por empresa é exigida pelo FOCO e consta do roteiro registrado em `app/docs/PROMPTS.md:4180` e `app/docs/RELATO.md:1480`.
+- O juiz da liberação é `estado_da_porta`, cujo estado `PRONTA` exige tentativa concluída e carimbo válido com zero divergência. (`app/folha/porta_export.py:1367-1407`)
+
+**f. CONFERE pelo registro.** Os dois bloqueios são de cobertura integrada e encerramento imediato na falha de carga. (`app/docs/RELATO.md:11165`, `app/docs/PROMPTS.md:4188`)
+
+A trava de produção existe nos dois instrumentos da cópia, conferindo tanto as configurações quanto a conexão viva:
+
+- `bin/snapshot_o263_comp10.py:34-35`
+- `bin/restore_o263_comp10.py:17-18`
+
+A preservação dessas guardas na candidata rev2 está [nao verificado]. O ensaio integrado exigido no item (5) responde aos dois bloqueios registrados.
+
+**g. CONFERE — nenhuma contradição de lei identificada.**
+
+- **FOCO.** A reversão integra o caminho necessário ao TXT, expressamente autorizada no corte das 14:13. (`app/docs/PROMPTS.md:4180,4188`, `app/docs/RELATO.md:1480-1482`)
+- **Apetite.** O novo corte literal concede uma volta adicional, suprindo a condição registrada às 16:28 e 16:47. (`app/docs/CORTES.md:927`, `app/docs/RELATO.md:11158,11165`)
+- **L-117.** A cura aplica L-031/L-032 mediante corte literal, dentro da moratória. (`app/docs/LEIS.md:79-82`, `:140`)
+- **Zona inviolável.** O aval explícito restringe o motor à fatia autorizada. A matriz anterior ao código cumpre a LEI-AKITA 13. (`CLAUDE.md:119`, `:189-192`, `:39-45`, `app/docs/PROMPTS.md:4183`)
+- **P8r.** O despacho das 16:44 está registrado. (`app/docs/RELATO.md:11163`)
+
+**Segue sem PAREI.** Corrigir a referência ao sítio do Comercial, conservar a guarda de previsto zero do 12x36 e executar a volta autorizada de cada fatia. (`app/ponto/motor_calculo_v2.py:3698-3701`, `:3146-3152`, `app/docs/CORTES.md:927`).
 
 ## 21/12 16:54 · sessao aa3c6dae8c2e · - · - · origem=Ronald (tmux)
 
@@ -812,37 +860,4 @@ RESUMO: achado | proximo: Code executar Ruff e módulo | onde: app/folha/tests/t
 
 Diff entregue na cópia. `git diff --check` passou. [nao verificado]
 
-## 21/12 14:27 · sessao 3933561646ec · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar pista, host, RED e mutantes | onde: app/ponto/tests/test_reversao_mensal.py:1
-
-**Cura entregue pela opção (b).** A montagem de `app/` em `/app` está definida em `bin/suite.sh:893`. O selo de host carrega os instrumentos da própria candidata, enquanto a pista exercita a porta canônica e o ORM reais. `bin/tests/test_reversao_o263.sh:90`, `app/ponto/tests/test_reversao_mensal.py:212`
-
-### Ensaio local
-
-| Caso | RC | Testemunha |
-|---|---:|---|
-| Controle | 0 | 14 testes executados | [nao verificado]
-| RED `2bd2ef330` | 1 | `bin/tests/test_reversao_o263.sh:454` |
-| M1 — retirar `oraculo` | 1 | `bin/tests/test_reversao_o263.sh:235` |
-| M2 — trocar `x` por `w` | 1 | `bin/tests/test_reversao_o263.sh:268` |
-| M3 — substituir a guarda por `if False:` | 1 | `bin/tests/test_reversao_o263.sh:403` |
-
-Ensaio local com dublês nas fronteiras Django. Certificação pelo Code e execução da parte Django **[nao verificado]**.
-
-### Comandos para o Code
-
-```bash
-W=/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-121816
-
-PYTHONDONTWRITEBYTECODE=1 bash "$W/bin/tests/test_reversao_o263.sh"
-
-bash "$W/bin/suite.sh" --dir "$W" --parallel 1 \ [nao verificado]
-  --only ponto.tests.test_reversao_mensal
-```
-
-O recorte deve colher o RC do selo de host em cada controle, RED e mutante. `bin/tests/test_reversao_o263.sh:477`
-
-LEI-AKITA: origem=app/ponto/tests/test_reversao_mensal.py:1, testemunha=bin/suite.sh:893, RED=bin/tests/test_reversao_o263.sh:454, quem-mais-le=bin/suite_impacto_host.sh:18, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
-
-_6225 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6226 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
