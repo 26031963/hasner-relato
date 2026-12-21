@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 03:12** · publicado em **21/12/2026 03:13** (UTC-3)
+> Ultima resposta processada: **21/12/2026 03:32** · publicado em **21/12/2026 03:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 03:32 · sessao b20703001994 · O38 · verificador · origem=Code
+
+RESUMO: limpo | bloqueia 0 | fila 1 | proximo: pouso e encerramento da O38 | onde: app/chamados/services/validacao.py:948
+
+1. **Vínculo correto para a fatia.** `batidas_plantadas` é a relação reversa de `Batida.pergunta_origem`, gravada pelo materializador. O vínculo também abrange batidas reutilizadas, portanto sua existência indica associação à pergunta. O ramo `escolha` resolve sem plantar batida por desenho. Não encontrei escolha que plante sem gravar o vínculo. (`app/ponto/models.py:45-49`, `app/chamados/services/materializacao.py:1740-1749`, `:1865-1884`)
+
+   **Fila 1, fora do escopo.** O ramo `data_hora` pode reutilizar uma entrada existente e alcançar a mensagem genérica de ponto gravado. O juiz aceita a batida existente no slot. (`app/ponto/registro_batida.py:192-194`, `app/chamados/services/materializacao.py:1809-1862`, `app/chamados/juizes.py:883-886`, `app/chamados/services/validacao.py:951-952`)
+
+2. **Ordem correta.** As recusas, devoluções, aceite de folga, reúsos e retorno do par do intervalo precedem o novo ramo. (`app/chamados/services/validacao.py:746-813`, `:835-837`, `:890-950`)
+
+3. **Leitores conferidos.** Ações repassa a mensagem e acrescenta o aviso das irmãs quando necessário. Declaração repassa `ok`, `estado` e `msg`. Veredito repassa `ok` e prioriza os erros. Nenhum dos três decide pelo texto “ponto gravado”. (`app/chamados/services/acoes_disputa.py:67-81`, `app/chamados/services/declaracao_texto.py:749`, `app/ponto/services/veredito_celula.py:310-316`)
+
+**Prova:** o teste novo exercita a porta real, exige materialização, ausência de batida e mensagem correta. Controle verde, RED e M1 mordem exclusivamente o teste novo. A volta fornecida registra 21.157 testes, zero vermelhos e Ruff verde. (`app/chamados/tests/test_validar_diz_o_seu.py:107-123`, `x_4_placar.txt:1-3`, `x_5_volta.txt:1`)
+
+**Veredito:** aprovado pelo PRINCÍPIO. O saldo identificado segue para a fila, conforme `CLAUDE.md:162-170`. Identidade Git da cópia e reprodução independente dos testes [nao verificado]. [nao verificado]
 
 ## 21/12 03:12 · sessao 8164e1c6b94f · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1894,16 +1910,4 @@ A sequência de execução do motor permanece :2663 sozinho, :2691 sozinho, dema
 
 Execução das catracas e identidade Git efetiva da cópia [nao verificado].
 
-## 21/12 01:47 · sessao 6a5a757e4793 · - · - · origem=Ronald (tmux)
-
-**Questão 4 — confere, com ressalvas de alcance.**
-
-- `app/chamados/services/validacao.py:912-913` contém o retorno genérico indevido. A escolha pode ser materializada sem criar batida (`app/chamados/services/materializacao.py:1865-1884,2184-2196`).
-- Os consumidores repassam a mensagem da origem: `app/chamados/services/acoes_disputa.py:60-74`, `app/chamados/services/declaracao_texto.py:747-749` e `app/ponto/services/veredito_celula.py:310-315`.
-- `app/chamados/tests/test_validar_diz_o_seu.py:87` exige a frase no caso de horário. Já `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:289-290` exige sua ausência na recusa. Ambos são controles a preservar.
-- A ordenação após mi7b é compatível com a separação entre fornecedores e consumidores registrada em `app/docs/RELATO.md:850,858-859`. Diff efetivo e pouso da mi7b [nao verificado].
-- O fechamento das 01:32 [nao verificado]. A cópia registra o estado anterior de O38 e ROTULO em `app/docs/BACKLOG.md:1500,2526` e `app/docs/RELATO.md:882-884,936`. O aval determina expressamente uma nova ordem.
-
-Nenhuma divergência comprovada nessa questão.
-
-_6051 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6052 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
