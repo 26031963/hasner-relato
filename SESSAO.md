@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 03:35:10.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (14.8 MB). Acoes na janela: **504**.
+**Medido em 21/12/2026 03:41:01.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (14.8 MB). Acoes na janela: **507**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:40:36 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
+| 03:40:32 | Bash |  | `tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bgpb4n3k9.output; python3 bin/rc_sem_colher.py; echo r=$?` |
+| 03:35:29 | Bash | Registrar a recusa e armar a espera | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1]; p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') i=next(k for k,l in enumerate(L) if 'superado O38 inteira_dz17/r.rc (03:33 rc=2)' in l) L.insert(i+1,f"- {T} superado O38 inteira_dz17/r.rc (03:34 rc=3): suite 'pouso' so certifica pelo bin/suite.sh da propria copia; pouso_dz17 caiu junto (rc=2, sem merge); relanc ...` |
 | 03:34:51 | Bash | Relançar a inteira e o pouso da O38 | `O=logs/O38; setsid nohup bash $O/inteira_dz17/lanca.sh > $O/inteira_dz17/setsid.out 2>&1 < /dev/null & cd /home/ronald/saas-hasner && setsid nohup bash logs/O38/pouso_dz17/lanca.sh > logs/O38/pouso_dz17/setsid.out 2>&1 < /dev/null & cd /home/ronald/saas-hasner; sleep 20; head -5 logs/O38/inteira_dz17/suite.log \| cut -c1-200; ls logs/O38/inteira_dz17/` |
 | 03:34:36 | Bash | Trocar a inteira da O38 para o suite.sh da cópia | `O=logs/O38; sleep 11; cat $O/pouso_dz17/r.rc; mv $O/inteira_dz17/r.rc $O/inteira_dz17/r.rc.suitesh; mv $O/pouso_dz17/r.rc $O/pouso_dz17/r.rc.suitesh; sed -i 's#bash bin/suite.sh --dir#bash /home/ronald/wt-codex-o38-030740/bin/suite.sh --dir#' $O/inteira_dz17/lanca.sh; cat $O/inteira_dz17/lanca.sh \| cut -c1-160; grep -n "suite.sh" logs/P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO/pouso_mi7b/lanca.sh \| he ...` |
 | 03:34:28 | Bash |  | `tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b4m3v06l8.output; python3 bin/rc_sem_colher.py; echo r=$?; head -3 logs/O38/inteira_dz17/suite.log` |
