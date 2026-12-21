@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 10:12** · publicado em **21/12/2026 10:11** (UTC-3)
+> Ultima resposta processada: **21/12/2026 10:12** · publicado em **21/12/2026 10:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 10:12 · sessao eafd1aef3baf · - · - · origem=Ronald (tmux)
+
+**16 fichas reconciliadas nominalmente.** 6 permanecem, 1 saiu, 4 duplicam outras fichas e 5 têm comprovação semântica pendente.
+
+| ID | Camada do sítio | Disposição e prova |
+|---|---:|---|
+| CO18 | 3 | Duplicada de IN07. Os dias úteis já vêm da autoridade. O recálculo é do custo mensal de VT. `app/inteligencia/views.py:148,152,452,460`, `app/colaboradores/models.py:821-826,993-1006` |
+| CO45 | 3 | [nao verificado]. CSV por competência e ativos, consulta pessoal de todas as competências. `app/colaboradores/views.py:2044-2046,2072` |
+| CO48 | 3 | Duplicada de IN07 nos sítios R. `app/inteligencia/views.py:152,460`, `app/colaboradores/models.py:826` |
+| AP12 | 0 | Duplicada de HL26 quanto ao visto. A guarda de acesso distingue expressamente API e web. `app/api/views.py:1215-1218,1235-1240`, `app/holerite/views.py:1236-1249,1296` |
+| AP13 | 0 | Duplicada de HL28. `app/api/views.py:1274-1291`, `app/holerite/views.py:1521-1537` |
+| AP20 | 3 | Permanece. Opções de hora filtradas pelo consumidor, repetindo a recusa de `OUTRO_MOTIVO`. `app/api/views.py:2480-2487,2500`, `app/chamados/services/disputa_emissao.py:1604-1622` |
+| AP24 | 3 | [nao verificado]. Agregação de prontidão por snapshot ou consulta ao juiz, sem equivalência indevida demonstrada. `app/api/views_mensageria.py:206-245,261-314`, `app/inteligencia/calculadores.py:182-235` |
+| AP28 | 3 | [nao verificado]. Ausência de código e validade numérica são perguntas distintas. Adesão já consulta sua autoridade. `app/api/views_mensageria.py:1234-1263,1289-1302`, `app/colaboradores/services/cadastro.py:53-60`, `app/folha/export.py:989-997` |
+| RL09 | 3 | Saiu pela LIMPEZA-1. Script removido e ausência de medição preservada nos leitores. `app/docs/LAPIDES.md:1010`, `app/docs/CORTES.md:747`, `app/folha/porta_export.py:691-700`, `bin/placar_code.sh:330-332` |
+| RL18 | 3 | [nao verificado]. Escolha explícita de IDs distinta da seleção por situação. `app/relatorios/views.py:1263-1269`, `app/relatorios/services.py:124-130,247`, `app/relatorios/lote_espelho.py:200-208` |
+| HL07 | 3 | Permanece. Matriz conta pessoa com documento sem ciência, resumo/drawer considera primeira sequência. Primeira assinada e segunda sem ciência produzem âmbar e zero pessoas sem ciência no resumo. `app/holerite/matriz.py:59-76,154-160,207,262-265,455-475`, `app/holerite/views.py:295-305`, `app/templates/holerite/_quadrinho_celula.html:13-15` |
+| HL23 | 1/2 | [nao verificado]. Guardas vivas, mas publicação incremental e substituição avulsa são atos distintos. `app/holerite/views.py:1169-1201`, `app/holerite/motor.py:433-448,490-510` |
+| HL26 | 0 | Permanece. Dois escritores do primeiro visto. `app/holerite/views.py:1296`, `app/api/views.py:1239-1240` |
+| HL27 | 3 | Permanece na oferta da ciência. JS habilita por clique, independentemente da prova que o servidor consulta. `app/templates/holerite/meus.html:24-36,49-55`, `app/holerite/views.py:1486-1503,1526` |
+| HL28 | 0 | Permanece. Dois escritores da assinatura. `app/holerite/views.py:1533-1537`, `app/api/views.py:1287-1291` |
+| HL31 | 3 | Permanece. CSV diverge do filtro universal. `app/holerite/views.py:397-413,434,1079`, `app/holerite/matriz.py:379-380` |
+
+**Camada 0 adicional.** O carimbo de aviso do holerite possui três escritores vivos. `app/holerite/models.py:134-135`, `app/holerite/servicos.py:112-114`, `app/holerite/views.py:1762-1772`, `app/holerite/management/commands/lembrar_holerites.py:94-104`. A operação representa um push entregue ao titular. As rotas estão em `app/holerite/urls.py:14-15,39`. A execução automática do lembrete em produção permanece [nao verificado], conforme `app/config/crons.py:1495`.
+
+Total comprovado neste recorte, fora das perguntas de outros exploradores, de três perguntas violadas de C0 — visto, assinatura e aviso — e quatro de C3 — AP20, HL07, HL27 e HL31.
 
 ## 21/12 10:12 · sessao 244cf8438bb3 · - · - · origem=Ronald (tmux)
 
@@ -1306,82 +1333,4 @@ Regressão fora do recorte detectada pela inteira fornecida: **zero**. (`x_5_vol
 
 **Conclusão:** C1 e C2 conferem. A volta 2 recuperou os cinco vermelhos. O pouso fica condicionado à dúvida de autoridade da sobra alinhada, aos três mutantes atualizados e à medição obrigatória de impacto. (`CLAUDE.md:162-174`) [nao verificado]
 
-## 21/12 09:45 · sessao ddde9707828a · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
-
-RESUMO: fecha | proximo: lista ao DP dos 4 colabs, sem construtor | onde: app/colaboradores/services/vinculo.py:883-893.
-
-## 1. A f4b corrigiu os dois defeitos?
-
-**Sim, ambos.**
-
-- A contagem `sem_batida_apos_carimbo` passou a usar diretamente `relacao_carimbo == "depois"`. Resultado de 214 células em quatro colaboradores. `x_1_roteiro_f4b.md:895-946`, `x_2_corrida_sem_celula.txt:582`. [nao verificado]
-- A seleção do ato passou a exigir correspondência com o episódio histórico corrente, respeitando reativações e exigindo uma única trilha qualificada. `x_1_roteiro_f4b.md:350-423`. [nao verificado]
-
-A sonda procurou as chaves no lugar correto. O escritor atual grava `efetivado_em` e `historico_vinculo_id` em `valor_depois`, pelo mesmo modelo e ação consultados pela f4b. `app/colaboradores/services/desligamento.py:260-266`, `app/core/observ.py:137-152`.
-
-**A ausência está no dado estruturado das trilhas observadas.** Exemplos concretos:
-
-| Colab PK | HISTORICO PK | TRILHA PK | Duas chaves |
-|---:|---:|---:|---|
-| 955 | 2009 | 597832 | Ausentes |
-| 393 | 2426 | 790004 | Ausentes |
-| 970 | 2386 | 776805 | Ausentes |
-| 510 | 2661 | 939659 | Ausentes |
-| 41 | 2925 | 1034470 | Ausentes |
-
-Fontes: `x_2_corrida_sem_celula.txt:5-7,80-83,150-153,533-539`.
-
-O caso 651 reforça o diagnóstico. Sete históricos e sete trilhas candidatas, todas sem as duas chaves. Trocar a última candidata por outra continuaria sem identificar o ato estruturado. `x_2_corrida_sem_celula.txt:16-22,86-92`.
-
-Confirmados os totais do x_3, incluindo as 5.091 cronologias indeterminadas. A primeira trilha de edição nula também decorre de a sonda consultar edições somente para células de origem `editada`. Todas estavam registradas como `gerada`. `x_3_celulas_agregadas.txt:6-20`, `x_1_roteiro_f4b.md:803-811`.
-
-## 2. As 214 células
-
-| Colab PK | Empresa PK | Comp. 12/2026 | Comp. 01/2027 | Trabalha | Folga | Total |
-|---:|---:|---:|---:|---:|---:|---:|
-| 393 | 2 | 30 | 31 | 31 | 30 | 61 |
-| 970 | 2 | 30 | 31 | 31 | 30 | 61 |
-| 510 | 4 | 30 | 31 | 42 | 19 | 61 |
-| 41 | 4 | 0 | 31 | 26 | 5 | 31 |
-| **Total** | **2 empresas** | **90** | **124** | **130** | **84** | **214** |
-
-Fonte: `x_2_corrida_sem_celula.txt:574-582`.
-
-Todas as 214 estão:
-
-- Sem batida própria.
-- Com competência aberta e `universo_folha=False`.
-- Com origem `gerada`.
-- Nascidas antes do pouso informado da 2/4. [nao verificado]
-- Classificadas em 122 `pos_demissao_cura` e 92 `pos_demissao_dp`.
-
-Fonte: `x_2_corrida_sem_celula.txt:580-582`.
-
-São nascimentos posteriores ao carimbo cadastral e também aos históricos não agendados correspondentes. `gerada_em` é o carimbo de criação da célula. Tanto o gerador quanto o regenerador podem criar uma célula ausente. `app/escala/models.py:1860-1867`, `app/ponto/portas/celula.py:345-357,1467-1473`.
-
-A efetivação estruturada, o instante do commit e o escritor exclusivo desses nascimentos permanecem **[nao verificado]**. [nao verificado]
-
-A explicação cadastral observável é esta:
-
-| Colab PK | Vínculo PK | Demissão | Início do vínculo |
-|---:|---:|---|---|
-| 393 | 340 | 13/05/2026 | 21/07/2026 |
-| 970 | 1444 | 18/10/2026 | 20/10/2026 |
-| 510 | 737 | 06/02/2026 | 22/05/2026 |
-| 41 | 720 | 12/11/2023 | 21/05/2026 |
-
-Os quatro vínculos estão atualmente ativos, sem fim e cobrindo os 214 dias. A vigência ao nascer permanece [nao verificado]. `x_2_corrida_sem_celula.txt:574-577`.
-
-## 3. ENTRADA-DE-OBRA
-
-- **JÁ FAZ?** Parcialmente. O T4.2 trata os dias posteriores à demissão na leitura. O gerador continua criando pela vigência do vínculo, sem consultar a condição pós-demissão ou a batida própria antes do nascimento. `app/escala/services/leitor_celula.py:39-67,524-528`, `app/ponto/portas/celula.py:1453-1473`.
-- **QUANTO AFETA?** Quatro colaboradores e 214 dias no estrato posterior ao carimbo. Zero desses dias em competência atualmente exportada. Valor monetário efetivamente errado [nao verificado]. As 5.091 células representam o estoque posterior à data de demissão, cuja cronologia do ato continua indeterminada. `x_2_corrida_sem_celula.txt:582`, `x_3_celulas_agregadas.txt:2-21`.
-- **CABE NA ORIGEM?** Sim. A porta de desligamento recusa encerrar vínculos cujo início seja posterior à demissão, classificando expressamente esses casos como cadastro a resolver. A porta de vínculo também já veta novos vínculos de desligados. `app/colaboradores/services/vinculo.py:120-127,650,693-699,883-893`.
-
-**DECISÃO — fechar a fatia 4/4 sem construtor**, encaminhando os quatro vínculos ao DP. O impacto observado cabe no limite de `CLAUDE.md:233-238`, reforçado por `app/docs/CORTES.md:757,927`.
-
-**LACO.** A terceira corrida ampla não se justifica. Caso seja indispensável aprofundar a cronologia, o conserto mínimo é medir separadamente o nascimento frente ao `HistoricoVinculo.criado_em` não agendado e procurar a ligação estruturada pelo PK do histórico, como faz `app/colaboradores/views.py:320-325`. A efetivação exata permanecerá [nao verificado] enquanto faltar sua evidência original.
-
-A identidade entre o roteiro raspado x_1 e o executável x_4, cujo hash foi informado no cabeçalho de `x_2_corrida_sem_celula.txt:1`, permanece [nao verificado].
-
-_6133 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6134 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
