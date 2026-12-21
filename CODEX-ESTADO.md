@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 09:02** · publicado em **21/12/2026 09:01** (UTC-3)
+> Ultima resposta processada: **21/12/2026 09:02** · publicado em **21/12/2026 09:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 09:02 · sessao a52c68fdb000 · - · - · origem=Ronald (tmux)
+
+- Nascimento da célula medido por `CelulaDia.gerada_em`, campo `auto_now_add=True` preservado nas reescritas. `app/escala/models.py:1860-1875`. Unicidade colaborador/data em `app/escala/models.py:1991-1998`.
+- Escritores de nascimento: `gerar_celulas_periodo` em `app/ponto/portas/celula.py:1460-1473`, regeneração em `:343-348` e edição humana em `:749-758`. Ambos os escritores automáticos gravam `origem='gerada'`, impossibilitando atribuição individual ao cron pelo campo. Edição também altera a origem de células preexistentes.
+- Para identificar nascimento humano, consultar a primeira trilha `LogAuditoria(acao='editar_dia', modelo='CelulaDia', objeto_id=cel.pk)`. `valor_antes=None` demonstra criação, enquanto um estado anterior com origem gerada demonstra edição posterior. A gravação da trilha é obrigatória. `app/ponto/portas/celula.py:648-655,742-772`.
+- T4.2 julga o cadastro em `app/escala/services/leitor_celula.py:39-46`. O escritor exige cobertura da vigência, sem consultar T4.2 diretamente. `app/ponto/portas/celula.py:1460-1473`, `app/escala/alimentacao.py:213-224`.
+- A efetivação cadastral possui trilha estrita com `valor_depois['efetivado_em']` e `historico_vinculo_id`. `app/colaboradores/services/desligamento.py:230-232,260-266`. A leitura existente dessa trilha usa `esta_desligado(filtro=True, relacao='valor_depois')` e o último evento por colaborador. `app/chamados/services/trilha_reabertura.py:45-65`.
+- O intervalo entre `efetivado_em` e o `LogAuditoria.criado_em` abrange a gravação, sem identificar seu instante exato. Cronologia interna a esse intervalo [nao verificado]. `app/colaboradores/services/desligamento.py:156-184,230-266`, `app/core/models.py:307`.
+
+## 21/12 09:02 · sessao 33c619872eab · - · - · origem=Ronald (tmux)
+
+**Cadastro e correção**
+
+- Conferir `Colaborador.situacao`, `data_demissao` e `EscalaColaborador.data_inicio`, `data_fim`, `ativa` (app/colaboradores/models.py:323-325; app/escala/models.py:1007-1013).
+- Tela Editar Colaborador, por PK, exibe o desligamento e usa a porta `executar_desligamento`, que encerra os vínculos ativos na data informada (app/colaboradores/urls.py:50-53; app/templates/colaboradores/editar.html:269-292; app/colaboradores/services/desligamento.py:230-232).
+- Para corrigir vínculo remanescente, existe `encerrar_vinculo(ec, data_fim, autor=..., motivo=...)`, com validação de vigência e trilha antes/depois. A porta já serve ao backfill de desligados (app/colaboradores/services/vinculo.py:854-880; app/colaboradores/management/commands/fechar_vinculo_de_desligado.py:52-61). O admin de vínculos é somente leitura (app/escala/admin.py:31-49).
+- A tela de desvinculação encerra na data de hoje (app/escala/views.py:488-514). Para correção retroativa, existe `corrigir_vinculo_retroativo` (app/colaboradores/services/vinculo.py:1012-1019).
+
+**Carimbo de desligamento**
+
+O executor registra `efetivado_em` no JSON `LogAuditoria.valor_depois`, vinculado ao registro de `HistoricoVinculo` (app/colaboradores/services/desligamento.py:256-266). A leitura existente da cronologia em `classificar_vivos_desligados` consulta os eventos `editar/Colaborador` pelo predicado real `esta_desligado`, ordena por `criado_em, pk` e utiliza `parse_datetime` e `timezone.is_aware` para interpretar `efetivado_em` (app/chamados/services/trilha_reabertura.py:45-64). Essa função inteira mede chamados vivos, mas documenta a autoridade temporal empregada pelo código.
+
+Os carimbos `HistoricoVinculo.criado_em` e `LogAuditoria.criado_em` são `auto_now_add` (app/colaboradores/models.py:584; app/core/models.py:307). `Colaborador.atualizado_em` é genérico (app/colaboradores/models.py:381).
+
+A intenção agendada escreve a data antecipadamente, preservando a situação até a efetivação (app/colaboradores/services/desligamento.py:191-205). Deve ser distinguida da efetivação. Ausência de evento inequívoco, histórico legado e horário de commit exato ficam [nao verificado].
+
+## 21/12 09:02 · sessao 52f003a83099 · - · - · origem=Ronald (tmux)
+
+- Use `dia_posterior_ao_desligamento` para selecionar os dias e `_fora` para classificação O66. São autoridades distintas da batida própria por dia. `app/escala/services/leitor_celula.py:39-67`.
+- Use `janela_fechamento`, `celulas_do_periodo` e `CargaDaJanela(...).dia_das_batidas(pessoa, ate=agora)`. `app/ponto/janelas.py:66-69`, `app/escala/alimentacao.py:54-80`, `app/ponto/turnos.py:3380-3383`.
+- A absence de batida é a resposta da apuração corrente. O estado histórico no instante do nascimento está [nao verificado]. `app/ponto/turnos.py:2992-3024,3158-3163,3202-3232`.
+- As travas da x_3 são compatíveis com o executor real. `bin/sonda_leitura.sh:39-71,235-240`.
+- A incidência dos nascimentos efetivos ainda está [nao verificado]. A medida da f3 contém estoque de células. A decisão da 4/4 depende do roteiro novo. `app/docs/CORTES.md:888-894`, `CLAUDE.md:233-238`, `x_1:43-45`.
+
+Nenhum arquivo alterado.
+
+## 21/12 09:02 · sessao 0219ce79e69c · - · - · origem=Ronald (tmux)
+
+- `CelulaDia.gerada_em` é o campo de nascimento, `auto_now_add=True`. A regeneração preserva esse instante. `app/escala/models.py:1860-1875`.
+- `gerar_celulas_periodo` cria a célula em `app/ponto/portas/celula.py:1467-1473`. A guarda atual consulta vigência e atividade da escala, sem consumir T4.2 ou consultar batida própria. `app/ponto/portas/celula.py:1435-1473`.
+- `origem='gerada'` também é escrita pela regeneração, tornando indeterminada a distinção entre esses dois escritores. `app/ponto/portas/celula.py:344-346,1467-1473`.
+- `origem='editada'` pode representar nascimento ou edição posterior. A trilha `editar_dia` permite identificar nascimento humano pelo `valor_antes=None`, conforme `app/ponto/portas/celula.py:648-655,742-769`.
+- A trilha da efetivação fornece `efetivado_em`, consultado pela autoridade existente em `app/chamados/services/trilha_reabertura.py:45-64`. O ato antecede a gravação e a trilha sucede a cascata. O instante exato do commit está [nao verificado]. `app/colaboradores/services/desligamento.py:156-185,230-266`.
+- O DP deve conferir inclusive vínculos ativos começando depois da demissão, expressamente recusados pela rotina de encerramento. `app/colaboradores/services/vinculo.py:883-893`.
+
+Os números de nascimentos efetivos e suas origens individuais em PROD estão [nao verificado].
 
 ## 21/12 09:02 · sessao f99b339faa0c · - · - · origem=Ronald (tmux)
 
@@ -2814,193 +2861,4 @@ LEI-AKITA: origem=escritores de cadastro e celula, testemunha=travar_entrega/tra
 
 [truncado em 20000 de 20154 caracteres]
 
-## 21/12 08:21 · sessao 68af3a7fee9c · LOTE-CONHECE-A-IRMA · leitura · origem=Code
-
-RESUMO: achado | proximo: despachar construtor l1 na vez da vaga | onde: app/chamados/services/validacao.py:1381
-
-## 1. Arquivos em comum e precedência
-
-**LOTE SOLTA.** Nenhum arquivo em comum identificado nos escopos de produção das obras em voo. O RELATO das 08:17 já registra essa liberação. (`app/docs/RELATO.md:1`, `x_3_aval_0815.txt:5`)
-
-| Obra | Conferência |
-|---|---|
-| DIA (a) | Interseção vazia com os nove arquivos do patch x_4. A relação de dependência pelo juiz do turno permanece. (`app/ponto/registro_batida.py:57`, `x_4_diff_dia_ga.patch`, hunk `ponto/turnos.py:3024`) |
-| DIA (b) | Nenhum sítio de produção em comum no mapa das classes. (`app/docs/RELATO.md:1173`, `app/docs/CORTES.md:931`) |
-| DIA (d) | Trabalha em `folha/export.py`. (`app/docs/CORTES.md:931`) |
-| DIA cl1d | Trabalha em `fechamento.py` e seu RED. (`app/docs/RELATO.md:1250–1251`) |
-| O50 c21 | Produção em `leitor_celula.py`, `supra_juiz.py` e `previsto_cego.py`. Junção já registrada. (`app/docs/RELATO.md:1123–1125`, `:1258`) |
-| ESMERIL c420 | Trabalha no selo `test_censo_antes_da_vaga.sh`. (`app/docs/CORTES.md:932`, `bin/tests/test_censo_antes_da_vaga.sh:810`) |
-| RF2b | Trabalha na projeção do texto da resposta em `fio.py` e testes associados. (`app/docs/RELATO.md:3`, `:1228`) |
-
-Os diffs integrais de (b), (d), cl1d, O50, c420 e RF2b, inclusive seus arquivos de teste, estão [nao verificado]. Os logs solicitados de `conferencia_0745` e `mapa_classes_b` foram conferidos pelas respectivas colheitas registradas. (`app/docs/RELATO.md:1247`, `:1172–1173`)
-
-**Main:** P14 e O38 já pousaram, inclusive com alterações na família de validação. A construção deve partir da cópia atual, preservando esses pousos. (`app/docs/BACKLOG.md:1143`, `app/docs/RELATO.md:1214`, `:1229`, `CLAUDE.md:29–30`) A confirmação independente do hash `81417fa8f6c2d0d13fc89e499046abf32665fdc1` é [nao verificado], pois a cópia veio sem metadados Git.
-
-**Despacho:** nenhuma trava de arquivo comprovada. Respeitar a fila das duas vagas e conferir novamente as interseções na junção. (`app/docs/RELATO.md:1247`, `x_3_aval_0815.txt:9`)
-
-## 2. ENTRADA-DE-OBRA
-
-**Já faz? Não.** Qualquer batida apurável dentro de ±60 minutos manda a pergunta para B, inclusive a irmã única. (`app/chamados/services/validacao.py:1380–1383`)
-
-**Quanto afeta?** (`x_2_medida.txt:7–10`, dado fornecido)
-
-- 50 perguntas de 27 colaboradores, acima do limiar de 10. (`CLAUDE.md:233–238`)
-- 27,78% dos 180 conflitos e 1,98% do universo de 2.526 perguntas.
-- 43 voltas e 7 saídas.
-- Setembro 5, outubro 15, novembro 29, dezembro 1.
-- Permanecem 130 conflitos das demais classes.
-
-Dias distintos, quantidade efetivamente materializável e impacto monetário estão [nao verificado]. O lote também possui teto de 200 perguntas. (`app/chamados/services/validacao.py:1418–1446`)
-
-**Cabe na origem? Sim.** A cura cabe no classificador existente, compartilhando a identidade da irmã que o materializador já conhece. (`app/chamados/services/validacao.py:1347–1383`, `app/chamados/services/materializacao.py:140–162`)
-
-**DECIDIDO PELA LEI `app/docs/BACKLOG.md:2940`:** exatamente uma irmã gravada como única batida apurável próxima permite a classe A, satisfeitos os demais requisitos | contestavel.
-
-A obra passa na ENTRADA-DE-OBRA. Pergunta de lei dispensada pela decisão escrita, conforme L-117. (`CLAUDE.md:193–203`, `:233–238`, `app/docs/LEIS.md:140`)
-
-## BRIEF
-
-**PAPEL: construir — LOTE-CONHECE-A-IRMA, l1.** Aplicar o contrato já decidido na origem da classificação. (`app/docs/BACKLOG.md:2940`)
-
-### ARQUIVOS
-
-| Arquivo | Trabalho |
-|---|---|
-| `app/chamados/services/validacao.py:1381` | Corrigir a classificação do conflito. |
-| `app/chamados/services/materializacao.py:140` | Extrair e compartilhar a identidade da metade irmã, preservando a eleição para plantio. |
-| `app/chamados/services/validacao.py:1179`, `:1272`, `:1314` | Adequar os textos ao critério vigente. |
-| `app/templates/chamados/partials/_lote_preview.html:14` e `app/templates/chamados/painel_gestao.html:17` | Adequar a descrição do lote e retirar o valor obsoleto de 30 minutos, conforme a autoridade de `validacao.py:1298`. |
-| `app/chamados/tests/test_fila_validar_lote.py:73` | RED da classificação e da porta real. |
-| `app/chamados/tests/test_bug_par_projetado.py:175` | Regresso das guardas do par. |
-
-### Contrato técnico
-
-- Compartilhar os cinco critérios de identidade — PK distinto, mesma disputa, mesmo `data_evento`, motivo complementar e mesmo sufixo de `instancia_marco`. (`app/chamados/services/materializacao.py:137–162`)
-- Preservar a elegibilidade própria do plantio, incluindo resposta vigente, ausência de materialização, pertencimento ao fato, exclusão de voo e `candidatas_lidas`. (`app/chamados/services/materializacao.py:140–162`)
-- No lote, ler a irmã pelo elo `Batida.pergunta_origem`. Contar batidas físicas, inclusive quando duas apontam para a mesma pergunta. (`app/ponto/models.py:45–49`, `app/docs/BACKLOG.md:2940`)
-- Preservar o universo apurável, a janela inclusiva de ±60 minutos, o instante do slot, o envelope e a resposta vigente. (`app/ponto/turnos.py:2992–3024`, `app/chamados/services/validacao.py:1367–1383`)
-- Preservar a reclassificação sob a trava do colaborador e a decisão final do escritor. (`app/chamados/services/validacao.py:1235–1247`, `app/chamados/services/materializacao.py:1583–1671`)
-
-### RED — resposta da regra antes do código
-
-Todos os casos abaixo pressupõem resposta vigente, marco e envelope conformes.
-
-| Caso | Resposta esperada |
-|---|---|
-| Nenhuma batida próxima | A |
-| Uma única irmã pela identidade completa | A |
-| Uma irmã exatamente a ±60 minutos | A |
-| Uma irmã e outra batida apurável próxima | B |
-| Duas irmãs gravadas, inclusive com o mesmo elo | B |
-| Motivo complementar, outra pausa | B |
-| Motivo complementar, outra disputa ou dia | B |
-| Mesmo motivo ou batida sem elo de origem | B |
-| Irmã e batida retratada | A |
-| Apenas batida retratada | A |
-| Batida alheia exatamente a ±60 minutos | B |
-| Batida alheia a 60 minutos e 1 segundo | A |
-
-Fundamento da matriz: `app/docs/BACKLOG.md:2940`, `app/chamados/services/materializacao.py:137–162`, `app/ponto/turnos.py:2992–3024`, `app/chamados/services/validacao.py:1370–1383`.
-
-**Provas pela porta real:**
-
-1. Espelho E 08:00, S 12:00, S 17:00. Resposta de volta às 13:00 e S 12:00 originada da saída da própria pausa. Esperado: A, validação, plantio E 13:00, irmã preservada e sequência E–S–E–S. (`app/chamados/services/materializacao.py:96–129`, `app/chamados/tests/test_fila_validar_lote.py:155–163`)
-2. Após a prévia, nasce outra batida próxima, inclusive no intervalo entre a primeira classificação e a trava. Esperado: recusa do item sem plantio. (`app/chamados/services/validacao.py:1223–1247`)
-3. Irmã única próxima, vizinha distante do mesmo tipo, marco apagado e ausência de preenchimento legítimo de furo. Esperado: classe A, recusa pelo escritor, validação devolvida e nenhuma nova batida. (`app/chamados/services/materializacao.py:1586–1660`, `app/chamados/services/validacao.py:286–313`, `:870–885`)
-4. Intervalo noturno com instante do slot na madrugada seguinte. Esperado: classificação pela janela desse instante. (`app/chamados/services/validacao.py:1372–1383`)
-
-### Mutantes
-
-- Suprimir qualquer critério da identidade da irmã. (`app/chamados/services/materializacao.py:140–162`)
-- Aceitar qualquer irmã próxima, ignorar outra batida ou deduplicar pelo elo da pergunta. (`app/docs/BACKLOG.md:2940`, `app/ponto/models.py:45–49`)
-- Trocar limites inclusivos por estritos, incluir retratadas ou voltar à data civil para derivar o instante. (`app/ponto/turnos.py:2992–3024`, `app/chamados/services/validacao.py:1372–1383`)
-- Silenciar falha da consulta. Adaptar o mock atual de `.exists()` à consulta efetivamente executada, preservando a prova de propagação de `DatabaseError`. (`app/chamados/tests/test_fila_validar_lote.py:113–126`)
-- Retirar a reclassificação sob trava ou desarmar a guarda de paridade. (`app/chamados/services/validacao.py:1235–1247`, `app/chamados/tests/test_bug_par_projetado.py:175–203`)
-
-### Leitores e escritores
-
-- Fila, contador, prévia e chat. (`app/chamados/services/validacao.py:1432`, `app/chamados/views_cobrar.py:306`, `:371`, `:384`, `app/core/views_ia.py:140`)
-- Fila da mensageria. (`app/api/views_mensageria.py:560`)
-- Eleição para plantio e preservação de irmãs em voo. (`app/chamados/services/materializacao.py:206`, `:2323`)
-- Executor comum, ação de validação e escritor da batida. (`app/chamados/services/validacao.py:1183`, `app/chamados/services/acoes_disputa.py:19`, `app/ponto/registro_batida.py:171`)
-
-O CLI `validar_classe_a` usa outra classificação. (`app/chamados/management/commands/validar_classe_a.py:37–42`)
-
-### LEI-AKITA proposta
-
-`LEI-AKITA: origem=app/chamados/services/validacao.py:1381, testemunha=app/chamados/services/materializacao.py:140 + app/ponto/models.py:45 + app/ponto/turnos.py:2992, RED=app/chamados/tests/test_fila_validar_lote.py:73 (a construir), quem-mais-le=app/chamados/services/validacao.py:1223 + :1244 + :1432 + app/chamados/views_cobrar.py:384 + app/core/views_ia.py:140 + app/api/views_mensageria.py:560 + app/chamados/services/materializacao.py:206 + :2323, juizes novos=0, padrao=juiz unico`
-
-Padrão existente em `app/docs/GLOSSARIO.md:12` e `app/docs/PLANO-PADROES.md:55–67`.
-
-**Portão:** RED-CERTO, mutantes, inteira da cópia, contador de irmã ambígua na sombra antes do pouso e opus final. (`app/docs/BACKLOG.md:2940`, `app/docs/LEIS.md:149`) Execuções e resultados [nao verificado].
-
-perguntas de lei: 0 (`app/docs/BACKLOG.md:2940`)
-
-Exigir de mim: a **PRIMEIRA linha do r.md** é `RESUMO: verde|vermelho|achado | proximo: <passo> | onde: arquivo:linha`. [nao verificado]
-
-## 21/12 08:21 · sessao cee657f6b5b2 · - · - · origem=Ronald (tmux)
-
-**Travas herdadas da COMPETENCIA:** B1 abrange as dez entradas, dois crons, quatro entradas residuais e três caminhos adicionais. B2 abrange transferência, B3 publicação de holerite e B5 abandono provisório. A divisão e a transferência integral estão registradas em `app/docs/RELATO.md:13-14,21,25`.
-
-- A transferência por cadastro grava `empresa_id` pela porta `salvar_inteiro`, que trava somente o colaborador. Deve adquirir origem e destino por PK antes de reler o colaborador. `app/colaboradores/views.py:1432,1458-1465`, `app/colaboradores/services/colaborador.py:72-91,152-161`.
-- O publicador trava o lote quando marca publicado, após a gravação dos documentos em outro atomic. `app/holerite/management/commands/processar_lote_holerite.py:124-147`, `app/holerite/motor.py:409-436`.
-- O abandono já trava todas as Empresas candidatas por PK. Falta demonstrar a ordenação de todos os colaboradores e a releitura após as travas. `app/ponto/management/commands/marcar_abandono_provisorio.py:22,71-105`.
-- O cron de células percorre colaboradores num atomic global e também cria células sem trava prévia dos colaboradores. `app/ponto/management/commands/gerar_celulas.py:316-325,345-352`, `app/ponto/portas/celula.py:1415-1491`.
-- O cron da foto adquire vínculo antes de regenerar. `app/escala/management/commands/lavrar_foto_folgas.py:161-170`, `app/escala/folgas.py:171-177,231-234`.
-- Trocas e permutas travam colaboradores e cartas antes das células, sem Empresa no topo. `app/ponto/portas/celula.py:862-888,1152-1183`.
-- Aplicação coletiva de calendário, correção retroativa e reparentar folga ainda escrevem antes da regeneração sem adquirir Empresa e colaboradores no topo. `app/escala/views.py:625-655`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:192-244`, `app/escala/folgas.py:534-547,562-576`.
-
-**Mínimo para a FOLGA:** a declaração concorre com o Resolver, que atualmente inicia pela trava do colaborador. As duas entradas precisam compartilhar a ordenação Empresa → Colaborador, com releitura da natureza e jurisdição. `app/chamados/services/validacao.py:589-597`, `app/ponto/services/declarar_dia.py:188-193`, `app/ponto/services/veredito_celula.py:368-401`.
-
-A aprovação individual, aprovação em lote e tranca atualmente não compartilham a trava da entrega. `app/ponto/services/fechamento.py:1621-1661,1759-1790`, `app/ponto/views.py:1283-1344,1385-1393,1487-1543`. A entrada necessária deve serializar esses atos com a correção, TXT, publicação e marca paga fora. A infraestrutura existente é `app/folha/export.py:599-665`, `app/chamados/models.py:3230-3309`, e o padrão Empresa → Colaborador → Batida `app/ponto/services/par_relampago_na_lista.py:172-188`.
-
-**K1:** herança autorizada, guardada na m11 sem pouso. Cadastro da competência 10 das empresas 2/3/4 pela tela, trilha, desfazimento, carga histórica anteriores a 09/2026. Carga e desfazimento por Empresa, uma transação por vez. `app/docs/BACKLOG.md:2552`, `app/docs/CORTES.md:657`, `app/docs/RELATO.md:1170-1171,1203`. O duplo K10/K6 C11 e F1 e o portão LU2-06 continuam como saldo documentado. O destino dos chamados, medida 1.134/620 e hash da competência 09 estão [nao verificado].
-
-**RED obrigatório:** comportamento pela porta real na base, com rollback, aquisição por PK, transferências concorrentes, precedência da proteção sobre a correção e liberação efetiva de trava entre Empresas da carga. A prova anterior por erro de import foi expressamente reprovada. `app/docs/RELATO.md:1203`, `CLAUDE.md:158-174`. Execução dos REDs, mutantes e certificação do censo global [nao verificado].
-
-## 21/12 08:21 · sessao 9bdd1a7810cc · - · - · origem=Ronald (tmux)
-
-- O laço da MAIN calcula cada período diretamente e não contém a implementação de pausas preparadas da INTERVALO da qual dependiam as quatro correções mypy de e4. `app/ponto/motor_calculo_v2.py:2659`, `:2743`
-- A composição congelada não contém as três funções acrescentadas por e4. O juiz calcula as pausas internamente. Não importar aquelas funções nem alterar a catraca por causa delas. `app/core/tests/test_medida_turno_do_par.py:133`, `app/ponto/juiz_batida.py:267`
-- O censo da MAIN espera zero tomadores. Manter o gabarito. `app/escala/tests/test_contract_juiz_escala.py:70`, `:125`
-- Aplicar o predicado existente da cauda às duas pontas de 12x36 e Comercial, separando entrada integral da entrada da base HE, inclusive nos leitores e no julgamento da pontualidade comercial. `app/ponto/motor_calculo_v2.py:1944`, `:1950`, `:3057`, `:3513`, `:3600`, `app/ponto/calculador/alimentacao.py:169`, `app/ponto/calculador/periodo.py:759`
-- Preservar o adicional noturno na folga bloqueada sem liberar as demais rubricas bloqueadas. Preservar também na releitura e na projeção da partição FT. `app/ponto/motor_calculo_v2.py:1656`, `app/ponto/calculador/periodo.py:774`, `app/ponto/calculador/alimentacao.py:371`
-- Deduplicar exclusivamente a parcela recuperada, pela identidade dia e par cru, ainda no motor. O total v2 soma ambos os objetos, e o deduplicador existente da releitura cobre o par colapsado. `app/ponto/motor_calculo_v2.py:342`, `app/ponto/calculador/periodo.py:692`, `:737`
-- RED do par de 30/10, 02:00–06:00, devolvido duas vezes apesar de inexistir batida duplicada. Adicional de 205 minutos uma vez, jamais 410. Unidade exata e cadastro da pausa [nao verificado]. `app/docs/RELATO.md:13125`
-
-## 21/12 08:20 · sessao 075d54618fa1 · - · - · origem=Ronald (tmux)
-
-**Achado:** a ordem está presente no Plano de Folgas confirmado, porém ainda falta nas origens compartilhadas. A regeneração adquire Empresa e Colaborador somente quando há cobrança viva, potencialmente depois de escritas e travas de vínculo ou célula. `app/escala/views_plano_folgas.py:115-124`, `app/ponto/portas/celula.py:267-284`.
-
-| Escritor | Estado na cópia |
-|---|---|
-| Plano de Folgas avulso/lote | Empresas ordenadas → colaboradores ordenados → vínculos relidos. Revalidação de empresa transferida precisa de prova. `app/escala/views_plano_folgas.py:115-124,135-174,182-244` |
-| Edição de dia | Colaborador → célula. Guarda exportada consultada anteriormente. `app/ponto/portas/celula.py:707-737` |
-| Troca e permuta | Colaboradores por PK → cartas → células. Empresa ausente. `app/ponto/portas/celula.py:868-889,1159-1181` |
-| Vínculo | Escrita antes da aquisição pela regeneração. `app/colaboradores/services/vinculo.py:198-226,244-367` |
-| Fechar vigência | UPDATE antes do suplemento futuro. `app/colaboradores/services/vinculo.py:660-692` |
-| Calendário no vínculo | SAVE antes da sincronização. `app/colaboradores/services/vinculo.py:478-495` |
-| Snapshot e desfazer ajuste | Vínculo → célula, sem aquisição prévia de Empresa/Colaborador. `app/colaboradores/services/vinculo.py:1053-1074,1168-1177` |
-| Folga manual, alteração e lote | Foto gravada antes da regeneração. `app/escala/folgas.py:350-361,425-470` |
-| Declaração e validação | Colaborador ou universo do fio adquiridos antes da declaração. Empresa ausente. `app/ponto/services/declarar_dia.py:180-194`, `app/chamados/services/validacao.py:589-597` |
-| Foto mensal/futura | Trava vínculo inicialmente. Futura trava células e continua com objeto anterior. `app/escala/folgas.py:173-175,209-234,667-689` |
-| Cadastro futuro | Células por `(colaborador,data)` antes de regenerar. `app/ponto/services/cadastro_futuro.py:8-34,52-67` |
-| Template | SAVE antes da propagação. Laço passado ordenado por colaborador, futuro sem ordenação global das Empresas. `app/escala/services/cadastro_tipo.py:309-329,342-384` |
-| ESCALA-AUTO | Alteração/desfazimento precede regeneração. `app/escala/services/escala_auto_executor.py:101-107,144-148` |
-| Desligamento | Colaboradores ordenados e universo de atendimento antes de fechar vínculos. Empresa ausente nessa entrada. `app/colaboradores/services/desligamento.py:156-181,232` |
-| Cron de células | Atomic da frota, regen individual por colaborador; gerador cria células sem aquisição prévia. `app/ponto/management/commands/gerar_celulas.py:316-325,345-352`, `app/ponto/portas/celula.py:1436-1498` |
-
-Entradas adicionais comprovadas são o calendário aplicado ao tipo em lote, reparentamento de folgas, correção retroativa, sinais após SAVE e alteração da flag de feriado. `app/escala/views.py:625-655`, `app/escala/folgas.py:520-592`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:197-245`, `app/escala/signals.py:34-83,86-134`, `app/colaboradores/services/vinculo.py:897-998`.
-
-**REDs e controles existentes**
-
-- Plano de Folgas testa Empresa → Colaborador → vínculo em `TransactionTestCase`. Ampliar para várias empresas, vários colaboradores e transferência concorrente. `app/escala/tests/test_atomicidade_plano_folgas.py:13-45`.
-- Snapshot testa vínculo → célula. Precisa cobrir a coordenação anterior à primeira trava. `app/ponto/tests/test_cadastro_futuro_c3.py:272-283`.
-- c29 preserva ausência de despacho desnecessário ao cartório. c30 verifica ausência de trava de colaborador no ramo sem cobrança. Distinguir aquisição obrigatória na origem da aquisição tardia ou redundante na regeneração, preservando a guarda de custo. `app/ponto/tests/test_e4b_c5_sem_banco.py:1490-1512`, `app/chamados/tests/e4b_c7_mutantes.py:151-154`.
-- Preservar rollback de vínculo, template e município. `app/ponto/tests/test_cadastro_futuro_c3.py:111-195`.
-
-A ordem canônica e as autoridades existentes estão em `app/folha/export.py:599-665` e `app/chamados/models.py:3239-3306`. O saldo herdado, incluindo os dois crons, entradas residuais e aquisição tardia após transferência consta de `app/docs/RELATO.md:12-13,25`.
-
-Execução dos testes, cobertura universal e frequência real de concorrências [nao verificado]. Nenhum arquivo alterado. [nao verificado]
-
-_6099 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6103 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
