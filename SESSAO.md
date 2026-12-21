@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 04:03:45.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (16.2 MB). Acoes na janela: **575**.
+**Medido em 21/12/2026 04:08:48.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (16.3 MB). Acoes na janela: **577**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:06:14 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
+| 04:06:10 | Bash |  | `tail -2 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bmwhalf8l.output; python3 bin/rc_sem_colher.py; echo r=$?` |
 | 04:01:31 | Bash | Conferir os laudos in5 e registrar | `for o in SELOS-LENTOS-CENSO-300 ENTRADA-DE-OBRA-1112-1620; do f=logs/$o/final/laudo_in5.md; echo "$o: $(head -1 $f) $(grep -c db9d3a3ef6d519cfe19d17c6031de94547e58610 $f) $(grep -cx "APROVA-DIFF $o guardado=386d55de71a537376bf02b01ba4c31315bcd7a0a58578e2e05e155782708413c" $f)"; done; T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1]; p='app/docs/RELATO.md' L=open(p,encoding='utf-8' ...` |
 | 04:01:22 | Bash | Atualizar o aviso de clear e gerar o handoff | `sed -i '1s/^AVISO: CLEAR devido desde 02:57$/AVISO: CLEAR devido desde 03:57/' app/docs/RELATO.md; head -1 app/docs/RELATO.md; bash bin/handoff_sessao.sh >/dev/null 2>&1; echo handoff=$?` |
 | 04:01:08 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
