@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 15:32** · publicado em **21/12/2026 15:32** (UTC-3)
+> Ultima resposta processada: **21/12/2026 15:36** · publicado em **21/12/2026 15:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 15:36 · sessao 85be19c5ac80 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, recorte e mutantes | onde: app/ponto/motor_calculo_v2.py:2161
+
+**B4 residual curado na origem.** O carimbo conserva o cadastro histórico mesmo com interseção vazia. Comercial e 12x36 reconhecem a pré-assinalação pelo carimbo presente, permitindo desconto zero e intra zero. (`app/ponto/motor_calculo_v2.py:2161,3173,3640`)
+
+### REDs e mutantes
+
+| Caso | Resultado exigido | Mutante |
+|---|---|---|
+| B4 Comercial (`test_intervalo_pre_assinalado_contrato.py:297`) | Trabalho 450, desconto 0, intra 0, limite 420, HE 30 | Recolocar o carimbo dentro de `if janelas` ou restaurar a decisão pela veracidade da tupla no Comercial. |
+| B4 12x36 (`test_intervalo_pre_assinalado_contrato.py:311`) | Trabalho 540, desconto 0, intra 0, HE 0 | Recolocar o carimbo dentro de `if janelas` ou restaurar a decisão pela veracidade da tupla no 12x36. |
+| 240 min, ambos os motores (`test_intervalo_pre_assinalado_contrato.py:255,269`) | Desconto 0, trabalho 240 | `<= 240` → `< 240`. |
+| 241 min, ambos os motores (`test_intervalo_pre_assinalado_contrato.py:262,276`) | Desconto 60, trabalho 181 | `<= 240` → `<= 241`. |
+
+Os casos de fronteira têm verde esperado na BASE, que já contém a guarda correta (`app/ponto/motor_calculo_v2.py:2169`). A morte dos mutantes depende da execução pelo Code [nao verificado].
+
+### Entrega
+
+- Diff limitado aos dois arquivos autorizados.
+- Sintaxe Python e `git diff --check` aprovados.
+- Os 21 métodos existentes foram preservados integralmente por comparação AST. Seis testes foram acrescentados (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:255-320`).
+- Suite, RED executado, mutantes e impacto em produção [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2161, testemunha=app/docs/LEIS.md:79-82, RED=app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:297,311, quem-mais-le=app/ponto/calculador/alimentacao.py:150-153 e periodo.py:761-781, juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12).
 
 ## 21/12 15:32 · sessao 9ac205c6d9e0 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -668,30 +694,4 @@ Selos pertinentes identificados em `app/chamados/tests/test_botao_do_dia_c17.py:
 - **Corrigir item 5.** INTERVALO-FILA-DO-OPUS existe em BACKLOG.md:2984, mas sua referência trata do aceite de folga fixa no template via `salvar_tipo` (`app/chamados/services/limbo_folgas.py:66-86`, `app/escala/models.py:356-360`). O aceite O199 lança a folga avulsa por outra porta (`app/ponto/services/declarar_dia.py:179-211`, `app/escala/folgas.py:318-361`). Recusa da O199 por intervalo `[nao verificado]`.
 - **FOCO preservado.** O registro pode preceder a execução posterior ao PODE-EMITIR, respeitando `app/docs/PROMPTS.md:4180` e `app/docs/RELATO.md:1-9`. A posição da TELA-DO-COLAB na fila da cópia permanece `[nao verificado]`.
 
-## 21/12 13:12 · sessao c36f636cd08a · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar suite e mutantes, opus verificar | onde: app/core/respostas.py:123
-
-**Cura entregue na cópia.** O parâmetro `redirect_htmx=True` centraliza a persistência da mensagem, o toast e o `HX-Redirect` no envelope, com uma única chamada ao registrador da recusa (`app/core/respostas.py:161-186`). A view utiliza esse parâmetro em `app/folha/views.py:150`.
-
-**RED-CERTO**
-
-- Selo AST existente vermelho antes da cura, verde depois da cura e vermelho com o mutante que restaura `messages.error` na view (`app/core/tests/test_contrato_recusa_critica.py:138`). Conferência isolada por AST, com quatro testes verdes.
-- Teste existente reforçado para exigir uma única linha de recusa com usuário e motivo, toast correspondente e mensagem persistida (`app/folha/tests/test_porta_sem_beco.py:99-127`).
-- Mutantes comportamentais para o Code — retirar `redirect_htmx=True`, suprimir a mensagem persistida ou duplicar `registrar`. Cada alteração deve derrubar o teste reforçado. Execução Django [nao verificado]. [nao verificado]
-
-**Censo das voltas**
-
-| Saída | Código | Testemunha |
-|---|---|---|
-| Conferência pendente ou divergente | `folha/views.py:166` | `test_porta_sem_beco.py:99` |
-| Integração, fechamento, eventos e layout | `folha/views.py:173,196,273,277` | `test_porta_sem_beco.py:471` |
-| Guardas anteriores à tripla válida | `folha/views.py:128-146` | `test_porta_sem_beco.py:147` |
-| Retidos por HE | `folha/views.py:269` | `test_he_retem_so_o_colab.py:312` |
-| Segundo clique gera o TXT | `folha/views.py:316` | `test_fechamento_para_folha.py:851,854` |
-
-LEI-AKITA: origem=app/core/respostas.py:123, testemunha=app/core/recusa_critica.py:70, RED=app/core/tests/test_contrato_recusa_critica.py:138, quem-mais-le=app/templates/folha/exportar.html:10 e index.html:62 e _estado_da_porta.html:39, juizes novos=0, padrao=escritor unico (app/docs/GLOSSARIO.md:12).
-
-Certificação da suite completa e dos mutantes comportamentais pelo Code, seguida da verificação opus [nao verificado]. [nao verificado]
-
-_6211 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6212 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
