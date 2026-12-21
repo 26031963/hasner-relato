@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 20:02:11.** Transcript: `48606695-ec4d-4db6-b83a-cdd0a3f6cedf.jsonl` (1.9 MB). Acoes na janela: **51**.
+**Medido em 21/12/2026 20:07:26.** Transcript: `48606695-ec4d-4db6-b83a-cdd0a3f6cedf.jsonl` (2.0 MB). Acoes na janela: **53**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:07:25 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'PY' import time hm=time.strftime('%H:%M'); OB='SELOS-LENTOS-CENSO-300'; p='app/docs/RELATO.md'; L=open(p,encoding='utf-8').read().split('\n'); i=[n for n,x in enumerate(L) if f'colhido {OB} perfil_borda/r.rc' in x][0] L.insert(i+1,f'- {hm} colhido {OB} perfil_b3_solta/r.rc (20:07 rc=0): test_b3_solta_sozinho.sh NAO constroi. 81 casos, 101 mutantes, 26 auto ...` |
+| 20:04:44 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'PY' import time hm=time.strftime('%H:%M'); OB='SELOS-LENTOS-CENSO-300'; p='app/docs/RELATO.md'; L=open(p,encoding='utf-8').read().split('\n'); i=[n for n,x in enumerate(L) if f'colhido {OB} perfil_dois_selos/r.rc' in x][0] L.insert(i+1,f'- {hm} colhido {OB} perfil_borda/r.rc (20:04 rc=0): test_hook_stop_borda.sh NAO constroi (aval 1940: so com corte de um  ...` |
 | 19:59:31 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo "e ...` |
 | 19:59:29 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo "e ...` |
 | 19:59:25 | Bash |  | `cd /home/ronald/saas-hasner; S=$PWD/logs/SELOS-LENTOS-CENSO-300; Q=$S/perfil_dois_selos; H=$(git rev-parse 1cb984406); J=$(ls -t logs/codex/SELOS-LENTOS-CENSO-300_20261221_1939*.jsonl \| head -1); tail -n 3 $Q/codex.out \| cut -c1-300 python3 - "$J" "$Q/parcial.md" <<'PY' import json,sys o=[] for l in open(sys.argv[1],encoding='utf-8',errors='replace'): try: d=json.loads(l) except ValueError: cont ...` |

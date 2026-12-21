@@ -1,7 +1,107 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 20:04** · publicado em **21/12/2026 20:04** (UTC-3)
+> Ultima resposta processada: **21/12/2026 20:07** · publicado em **21/12/2026 20:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 20:07 · sessao 2d26a073aa80 · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
+
+RESUMO: achado de montagem repetida, economia temporal [nao verificado] | proximo: b3_solta ?% nao | onde: bin/tests/test_b3_solta_sozinho.sh:263-289
+
+**Decisão:** ainda não há prova de economia superior a um terço. O anexo x_4 comprova quedas no teto de 300 s. O custo individual das operações permanece [nao verificado]. (`logs/EC141-JORNADA-42H-1012-1110/volta_cad7/volta.log:6`, `bin/suite_impacto_host.sh:19`)
+
+## 1. Inventário
+
+| Parte | Casos | Controles | Mutantes | Autoprovas |
+|---|---:|---:|---:|---:|
+| 0 | 27 | 27 | 35 | 7 |
+| 1 | 27 | 27 | 30 | 11 |
+| 2 | 27 | 27 | 36 | 8 |
+| **Total** | **81** | **81** | **101** | **26** |
+
+São **289 execuções de funções de caso** no percurso esperado. Os 101 mutantes compreendem 96 de `disjuntor.py` e cinco de `hook_stop_fila1.py`. (`bin/tests/test_b3_solta_sozinho.sh:1853-1887,1926-1935,2269,2279-2674`)
+
+Inventário nominal no código:
+
+- Casos de solta, desenho, independência, árvores, merge, rearme e clear, incluindo `c_achado_solta` e `c_rearma_parcial`. Lista literal completa em `bin/tests/test_b3_solta_sozinho.sh:1562-1570`.
+- Sete incrementais: `c_inc_append_lido`, `c_inc_posicao_corrompida`, `c_inc_inode_novo`, `c_inc_handback_dividido`, `c_inc_agente_novo`, `c_inc_meta_muda`, `c_inc_le_so_o_novo`. (`bin/tests/test_b3_solta_sozinho.sh:1847-1848`)
+- Mutantes declarados individualmente por `_mutante`, com nome, arquivo, substituição, caso e passo de morte. Inventário integral em `bin/tests/test_b3_solta_sozinho.sh:2279-2491,2504-2506`.
+- Autoprovas C4, C5, C6 e C7, incluindo reversões do comparador. (`bin/tests/test_b3_solta_sozinho.sh:2515-2674`)
+
+## 2. Onde vai o tempo
+
+**Espera fixa nominal de 9 s, somada entre as partes.**
+
+| Espera deliberada | Multiplicação |
+|---|---:|
+| `c_git_oserror_nao_perde_outra`, trava do estado | 3 × 1 s |
+| `c_estado_ilegivel_recusa`, trava do estado | 2 × 1 s |
+| `c_rearma_parcial`, trava do RELATO | 2 × 2 s |
+
+(`bin/tests/test_b3_solta_sozinho.sh:743,790,980,2359,2362,2443-2444`, `bin/disjuntor.py:379-386`, `app/core/esteira_vigia.py:850-863`)
+
+As partes concorrem. O pai sonda seu término a cada 0,05 s. O Git tem prazo de 10 s por consulta, cujo esgotamento normal está [nao verificado]. (`bin/tests/test_b3_solta_sozinho.sh:114-119,228-231`, `bin/disjuntor.py:1495-1516`)
+
+**Processos por operação, contagem estática:**
+
+| Operação | Python | Git | Cópia de árvore |
+|---|---:|---:|---:|
+| `_arv` | 0 | 0 | 1 |
+| `_parada` / `_armada` | 2 | 0 | 0 |
+| `_merge` com MH | 1 | 2, mais 3 se HEAD ausente | 0 |
+| `_solta` | 2 | 2, mais 3 se HEAD ausente | 0 |
+| `_tree_docs` | 0 | 5 | 0 |
+| Controle, além do caso | 0 | 0 | 1 por hardlinks |
+| Mutante, além do caso | 2 | 0 | 1 por hardlinks |
+
+(`bin/tests/test_b3_solta_sozinho.sh:261-292,335-369,2220-2244`)
+
+Contagem nominal agregada dos comandos disparados pelo selo, seguindo os passos previstos:
+
+| Parcela | Python | Git | `_arv` |
+|---|---:|---:|---:|
+| 81 casos completos | ≈690 | 433 | 117 |
+| 81 controles | ≈690 | 433 | 117 |
+| 101 mutantes até a morte esperada | ≈601 | ≈376 | ≈124 |
+| 26 autoprovas | ≈92 | ≈70 | 22 |
+
+(`bin/tests/test_b3_solta_sozinho.sh:372-1846,2279-2674`)
+
+Além disso, o executor dispara 127 Python para substituições, 127 para comparações e 208 `cp -rl`. A quantidade efetiva de Git dentro das portas julgadas permanece [nao verificado]. (`bin/tests/test_b3_solta_sozinho.sh:2220-2244`, `bin/disjuntor.py:1516`)
+
+## 3. Reuso pelo método nv1
+
+| Sítio | Reuso candidato | Economia por contagem |
+|---|---|---:|
+| `:261-285` | Obter TA–TD durante a construção do próprio esqueleto | 27 Git nas três partes |
+| `:287-292` | Molde conjunto de árvore e projeto, com cópias privadas | 2 comandos externos por `_arv` |
+| `:1576-1585` | Pré-montar os blocos determinísticos de 3, 30, 40 e 60 registros | 49 lançamentos Python nominais |
+| `:2086-2145` | Comparador persistente por parte, com rastros frescos | Até 124 lançamentos Python, estimado |
+
+Arquivo de todos os sítios: `bin/tests/test_b3_solta_sozinho.sh`.
+
+Já existem molde de código com hardlinks, cache de compilação por conteúdo, montagem dos handbacks em Bash e controle único por caso. (`bin/tests/test_b3_solta_sozinho.sh:304-328,1888-1934,2195-2269`)
+
+## 4. Fração recuperável
+
+- **Contagem:** aproximadamente 760 comandos de montagem, 27 Git e 49 Python recuperáveis mediante os três primeiros candidatos.
+- **Estimativa por quantidade de processos:** cerca de 15% das invocações contabilizadas, chegando a aproximadamente 18% com o comparador persistente. (`bin/tests/test_b3_solta_sozinho.sh:263-289,1576-1585,2086-2145,2220-2244`)
+
+Essas proporções medem invocações. O custo temporal de cada parcela e a parte crítica das três execuções concorrentes estão [nao verificado].
+
+**Passa de um terço do tempo integral? [nao verificado].**
+
+## 5. O que preservar
+
+- Estado, refs, permissões, inodes e arquivos independentes de cada cenário. (`bin/tests/test_b3_solta_sozinho.sh:569-576,686-701,1669-1711`)
+- Intercalações durante o Git, identidade da chamada, publicação do estado e rastros completos. (`bin/tests/test_b3_solta_sozinho.sh:1077-1139,1247-1291,1952-2074`)
+- A segunda chamada de `commit-tree`, cuja quebra é testemunha explícita da autoprova C4. (`bin/tests/test_b3_solta_sozinho.sh:2515-2518`)
+- Prazos deliberados, timestamps vivos, anexação e leitura incremental. (`bin/tests/test_b3_solta_sozinho.sh:777-798,1588-1606,1739-1846`)
+
+## 6. Encaminhamento
+
+**Não encaminhar ao construtor pelo corte de 1/3 nesta rodada.** A contagem identifica montagem eliminável, mas a economia no relógio permanece [nao verificado].
+
+Leitura somente. Selo não executado. Nenhum arquivo criado, editado ou apagado.
 
 ## 21/12 20:04 · sessao 16aa62dd07e2 · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
 
@@ -2178,39 +2278,4 @@ if __name__ == "__main__":
 - Memória estimada de 1 GiB para a sonda e 512 MiB para o comparador [nao verificado].
 - Adotado o instante do aval, 21/12 às 16:52, para o parâmetro `agora` de ambas as passadas (`app/ponto/services/fechamento.py:850`). Execução nas duas árvores [nao verificado].
 
-## 21/12 18:15 · sessao d224c1a302d4 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | proximo: corrigir redacao e registrar ordem pos-PODE-EMITIR | onde: CLAUDE.md:208
-
-**(a) FOCO — confere.**
-
-O aval é corte Ronald explícito de ORDEM, válido nos seus limites. O cb1 recebe a primeira vaga depois do PODE-EMITIR da comp 11. Até lá, segue estacionado, sem colheita, relance ou passo novo. CLAUDE.md:208-211; app/docs/PROMPTS.md:4180; app/docs/RELATO.md:17.
-
-**(b) MOTIVO — confere com duas ressalvas.**
-
-- cb1 = `1cb984406`, base `d2f39f18a`, árvore `c964b72ff`. app/docs/RELATO.md:1381.
-- Inteira verde, 21.184 testes, zero vermelhos, às 12:01:34, no mesmo SHA. x_4_rcs_cb1.txt:3. [nao verificado]
-- As três aprovações do opus final constam do RELATO, com digest `eca31fcf`. app/docs/RELATO.md:1383.
-- **Fila 1:** x_5 comprova diretamente o APROVA-DIFF da ESMERIL no cb1. Os laudos individuais das outras duas obras estão [nao verificado].
-- **Fila 2:** o pouso caiu às 13:00:38 por bateria de host sem verde, rc=2. Host rc=71, carga final 22,25, alheias=998. x_4_rcs_cb1.txt:1-2. O rc=71 admite outras causas de infraestrutura além de timeout. A causalidade exclusiva atribuída à carga está [nao verificado]. bin/suite_impacto_host.sh:17-55.
-- O selo lento derrubou voltas da VINCULO, ESMERIL e RF2, conforme registrado. app/docs/RELATO.md:1195,1227,1282,1408.
-
-**(c) Rito — compatível mediante correção.**
-
-**Fila 3:** substituir a redação do item (2) por:
-
-> Depois do PODE-EMITIR, juntar em cópia sobre a main de então. Certificar a árvore resultante caso a certificação anterior deixe de corresponder. Se mudar o digest guardado, exigir opus final completo, com revisão do delta e APROVA-DIFF da junção em cada uma das três obras. Pousar somente com inteira certificada, bateria de host verde e ensaio aprovado. Merge e deploy num ato só, em pouso próprio de instrumento. [nao verificado]
-
-Fundamento: CLAUDE.md:171-174,294-303; bin/disjuntor.py:2587-2604,2654-2681; .claude/skills/raias-e-pouso/SKILL.md:41-50; app/docs/LEIS.md:133-135.
-
-O item (3) e o PROIBIDO cabem no rito. A repetição única por infraestrutura preserva a regra da bateria exclusiva. Manter carga inferior a 8 na largada e ausência de bateria alheia. Vermelho de código impede o pouso e exige registrar a causa, observando a regra de separação do comboio. app/docs/PROMPTS.md:4163,4167; app/docs/CORTES.md:875; .claude/skills/raias-e-pouso/SKILL.md:44-45.
-
-**(d) IMPACTO — parcialmente verificável.**
-
-O escopo registrado das três obras é de instrumento e conduta. app/docs/BACKLOG.md:1534,2980,3001.
-
-**Fila 4:** a cópia não contém metadados Git. O diff efetivo `d2f39f18a..1cb984406`, a ausência de alterações em `ponto/` e `folha/` e o impacto de 0 colabs/0 min ficam [nao verificado].
-
-**Decisão:** aval de ordem admissível, com as correções acima. As provas pendentes devem ser conferidas na retomada autorizada do cb1, antes do pouso. CLAUDE.md:208-227,301-303; app/docs/PROMPTS.md:4180.
-
-_6255 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6256 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
