@@ -1,7 +1,150 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 12:04** · publicado em **21/12/2026 12:04** (UTC-3)
+> Ultima resposta processada: **21/12/2026 12:18** · publicado em **21/12/2026 12:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 12:18 · sessao 0482fa578097 · - · - · origem=Ronald (tmux)
+
+Os sete casos são **A**, com origem no novo `MotorBase._pausa_pre_assinalada`. As duas chamadas `.date()` acrescentaram uma função B1 e duas ocorrências ao censo. `app/ponto/motor_calculo_v2.py:2184-2185`, `app/core/medida_turno_do_par.py:197-228`.
+
+- A catraca proíbe aumentos. Deve-se corrigir o recorte geométrico usando a divisão por horas cheias do cálculo noturno existente, preservando a classificação diurna/noturna. `app/core/tests/test_medida_turno_do_par.py:33-42`, `app/ponto/motor_calculo_v2.py:173-195`.
+- Os mutantes de candidato amplo e chamada morta herdam o contador elevado. O mutante de baixa subtrai 1 de 48 e chega aos 47 registrados, explicando a ausência da exceção. `app/core/tests/test_medida_turno_do_par.py:625-632,768-774,907-913`.
+- Registrar o candidato A2 `_pausa_pre_assinalada` em `CLASSIFICAR` após corrigir o recorte e medir novamente. `app/core/tests/test_medida_turno_do_par.py:306-314,616-623`.
+- O selo de chamados reutiliza a catraca e recupera-se com a mesma correção. `app/chamados/tests/test_e3_c8c_sem_banco.py:153-164`.
+- Os dois sítios seriam P pela finalidade geométrica, caso mantidos. Eliminados pela reutilização da geometria existente, dispensam novas entradas no registro. `app/ponto/tests/test_contract_no_batida_date.py:142-144,296-297,431-437`.
+
+Arquivos necessários para esses sete casos:
+
+- `app/ponto/motor_calculo_v2.py:2184`
+- `app/core/tests/test_medida_turno_do_par.py:306`
+
+Recenso após a correção [nao verificado].
+
+## 21/12 12:18 · sessao 4c91cea55845 · - · - · origem=Ronald (tmux)
+
+| Teste | Classe | Causa | Correção | [nao verificado]
+|---|---|---|---|
+| `test_MORDE_intra_e_HE_nao_caem_na_mesma_hora_no_dia_lavrado` | A | A fixture tem pausa declarada 11h–12h e marca omitida, cujo default é `False`. A cura desconta a pré-assinalada e zera a intra indenizada. `app/ponto/tests/test_dia_pago_soma.py:46–65`, `app/escala/models.py:107`, `app/ponto/motor_calculo_v2.py:2133–2170`, `app/ponto/motor_calculo_v2.py:3190–3230`. | Declarar `intervalo_indenizavel=True` na fixture, preservando as três asserções originais: 1h intra e zero HE no d1, 1h HE real no d2. `app/ponto/tests/test_dia_pago_soma.py:168–180`. |
+| `test_G03_substituto_dia_assumido_e_normal_sem_HE100_e_deixa_de_ser_folga_trabalhada` | A | Controle e substituto têm escala 19h–07h, pausa 23h–00h, marca `False`. O controle permanece em FT, que a cura exclui do desconto. A troca torna o substituto dia normal, com DNA e ata reconstituídos. O desconto noturno de 60 minutos explica 6,857142857 contra 8 horas legais. `app/ponto/tests/test_o10b_editar_dia_troca.py:79–93`, `app/ponto/tests/test_o10b_editar_dia_troca.py:171–187`, `app/ponto/portas/celula.py:736–759`, `app/ponto/portas/celula.py:523–549`, `app/ponto/motor_calculo_v2.py:2123`, `app/ponto/motor_calculo_v2.py:1107–1116`. | Manter o controle FT como contraexemplo e acrescentar controle de dia normal, mesma escala, batidas e data, com âncora 03/11. Preservar igualdade exata do AN com esse controle e HE100/FT zero no dia assumido. Fixar também AN legal de 360/52,5 e 420/52,5 respectivamente. A própria lei exige AN/intra de dia normal. `app/ponto/tests/test_o10b_editar_dia_troca.py:7–8`, `app/ponto/portas/celula.py:817–819`, `app/ponto/tests/test_o10b_editar_dia_troca.py:171–187`. |
+
+Arquivos a tocar:
+
+- `app/ponto/tests/test_dia_pago_soma.py:46`
+- `app/ponto/tests/test_o10b_editar_dia_troca.py:171`
+
+Execução após essas correções [nao verificado].
+
+## 21/12 12:18 · sessao a5de5cc6c448 · - · - · origem=Ronald (tmux)
+
+Os cinco ERROR são **classe A**, todos introduzidos pelo acesso direto a `ec.colaborador_id` na nova função `_pausa_pre_assinalada` (`app/ponto/motor_calculo_v2.py:2128`).
+
+| Teste | Classe | Causa e correção | [nao verificado]
+|---|---|---|
+| `test_alimentacao_do_chamador_chega_ao_vinculo` | A | `_Vinculo` mínimo sem identidade, mapa sentinela não vazio. Preservar integralmente a asserção sobre a alimentação (`app/ponto/tests/test_motor_folga_pergunta_ao_vinculo.py:15`, `:80`). |
+| `test_RED_c10_R3_antecipada_sem_trabalhado_tambem_exige_dono` | A | Helper possui vínculo sem identidade e mapa vazio. Preservar valores `(0, 7)` e recusa do oráculo (`app/ponto/tests/test_feriado_um_juiz.py:425`, `:532`). |
+| `test_RED_c7_oraculo_recusa_par_de_4h_sem_procedencia` | A | Mesmo helper. Preservar as quatro horas e recusa sem procedência (`app/ponto/tests/test_feriado_um_juiz.py:425`, `:586`). |
+| `test_RED_pdf_comp12_le_a_apuracao_da_tela_com_a_vespera_inteira` | A | Vínculo mínimo criado pelo helper, mapa vazio. Preservar os períodos e igualdade PDF/tela (`app/ponto/tests/test_ramo2_heranca_vao.py:75`, `:700`, `:725`). |
+| `test_RED_pdf_e_espelho_leem_o_mesmo_corte_quando_o_vinculo_ativo_cobre_a_vespera` | A | Vínculos sem identidade e mapa não vazio com célula somente de DNA. Preservar os três subcasos e igualdade PDF/tela (`app/ponto/tests/test_ramo2_heranca_vao.py:617`, `:630`, `:636`, `:675`). |
+
+Correção comum em `app/ponto/motor_calculo_v2.py:2125`. Reutilizar o padrão de guarda anterior do leitor da ata (`:627`), obtendo `cid = getattr(ec, 'colaborador_id', None)` e retornando `()` se `not cels or not isinstance(cid, int)`. Consultar o mapa usando `(cid, dia)` apenas após a guarda, preservando as verificações de geradora e ata (`:2129`). O contrato do mapa identifica ausência da célula quando falta a chave (`app/escala/models.py:1222`).
+
+Arquivo a tocar para estes cinco casos: **`app/ponto/motor_calculo_v2.py`**. Reexecução e resultado da base [nao verificado].
+
+## 21/12 12:17 · sessao c9e4932a65c3 · INTERVALO-PRE-ASSINALADO-CONTRATO · censo · origem=Code
+
+RESUMO: achado | proximo: parametrizar o par O263 e provar a reversao em banco de teste antes do apply 11/12 | onde: bin/snapshot_o263_comp10.py:40-83, bin/restore_o263_comp10.py:23-56
+
+## BRIEF
+
+ARQUIVOS: `bin/snapshot_o263_comp10.py`, `bin/restore_o263_comp10.py`, `app/ponto/tests/test_reversao_mensal.py` (selo proposto).
+
+TAREFA:
+
+1. Parametrizar o par O263 com `--mes` e `--ano` obrigatórios, caminho da foto por competência e escopo correspondente ao recálculo. Reutilizar `universo_da_competencia`, incluindo colaboradores ainda sem FM. Congelar o alvo na foto e preservar a proteção contra sobrescrita. `bin/snapshot_o263_comp10.py:40-83`, `app/ponto/services/fechamento.py:550-566,749-753`.
+
+2. Desacoplar a foto de `aplicar_09_corte_b.CAMPOS`. Reutilizar a serialização por tipo e `attname` do próprio snapshot para ambas as tabelas, com campos concretos do modelo e exclusões explícitas. Preservar Decimal, JSON, NULL, booleanos, datas e FKs. `app/docs/BACKLOG.md:1845`, `bin/snapshot_o263_comp10.py:42-63`.
+
+3. Cobrir os 28 campos derivados do FM, incluindo `motivos_espelho`, `causa_espelho`, `previsto_em` e `derivado_em`, além de fotografar `atualizado_em`. Registrar identidade e campos administrativos para conferir sua preservação. `app/ponto/services/fechamento.py:1407-1434`, `app/ponto/models.py:403-495`.
+
+4. Restaurar FM existente por `restaurar_fechamento`, com motivo e `retornar_motivo=True`. Passar `derivado_em` explicitamente, inclusive quando NULL. Conferir todos os campos devolvidos e abortar diante de recusa. O contrato existente renova `atualizado_em` na reversão, portanto esse carimbo deve ter expectativa própria no teste. `app/ponto/services/fechamento.py:1698-1756`.
+
+5. Fotografar e repor DiaPago nas versões `motor` e `oraculo`, incluindo linhas de ajuste, procedência, `detalhe`, `furo_apurado` e `lavrado_em`. Preservar o carimbo original na reconstrução e comprovar isso no banco, pois o campo é `auto_now`. `app/ponto/models.py:320-392`, `app/ponto/services/fechamento.py:1495-1532`, `app/ponto/services/dia_pago.py:735-744`.
+
+6. Remover FM nascido após a foto somente no alvo registrado. Substituir as linhas de ambas as versões de DiaPago nesse mesmo alvo, inclusive quando a foto original tinha zero linhas. Executar a volta conjunta em transação atômica. `bin/restore_o263_comp10.py:40-56`.
+
+7. Validar competência, tenant, alvo e identidade das linhas antes da escrita. FM anteriormente fotografado que desapareceu deve produzir recusa explícita, eliminando o `continue` silencioso. `bin/restore_o263_comp10.py:29-50`.
+
+8. Fazer o DRY provar a execução do caminho real de restauração em transação revertida no banco de teste. Conferir igualdade com a foto dentro da transação e igualdade com o estado anterior ao DRY após o rollback. Manter a proteção de ambiente das entradas executáveis e tornar as funções testáveis por importação. `bin/restore_o263_comp10.py:17-18,34-56`, `app/docs/BACKLOG.md:1845`.
+
+9. Entregar o selo verde e o comando executável de snapshot/DRY/restore para cada competência. Conferir o escopo autorizado antes de fotografar e aplicar. `app/ponto/management/commands/recalcular_fechamento.py:77-132`, `app/docs/BACKLOG.md:1845`.
+
+RED:
+
+- Duas competências consecutivas e outro ano, com fotos independentes. Segunda tentativa sobre o mesmo arquivo deve recusar a sobrescrita. `bin/snapshot_o263_comp10.py:40,81-85`.
+- FM aberto e aprovado, com valores diferentes em todos os campos derivados. Exercitar JSON preenchido, vazio e NULL, carimbos preenchidos e NULL, preservando aprovação e observação. `app/ponto/models.py:403-508`.
+- DiaPago motor e oráculo com valores distintos, ajustes sem data, JSON aninhado, furo nos três estados e carimbo histórico. Comparar campo a campo após consultar novamente o banco. `app/ponto/models.py:320-392`.
+- Colaborador sem FM na foto, com FM e DiaPago nascidos durante o recálculo. A reversão deve devolver a ausência original. `bin/snapshot_o263_comp10.py:65-66`, `bin/restore_o263_comp10.py:52-56`.
+- Colaborador fora do alvo, outra empresa, outra competência e versão diária distinta das duas alcançadas preservados integralmente. `app/ponto/services/fechamento.py:749-753,1495-1532`.
+- Foto incompatível, identidade divergente, FM desaparecido ou recusa da guarda devem abortar sem restauração parcial. `bin/restore_o263_comp10.py:29-50`, `app/ponto/services/fechamento.py:1728-1756`.
+- Falha durante a reposição diária deve desfazer também a restauração mensal. DRY e restore efetivo devem exercitar o mesmo caminho. `bin/restore_o263_comp10.py:34-56`.
+- Selo de completude confrontando os campos fotografados com os campos concretos do modelo e os campos escritos pelo recálculo, com exclusões declaradas. `app/docs/BACKLOG.md:1845`.
+
+MUTANTES:
+
+- Reintroduzir competência ou alvo fixo. `bin/snapshot_o263_comp10.py:40-41`.
+- Voltar à lista `CAMPOS` emprestada ou converter JSON por `str()`. `bin/snapshot_o263_comp10.py:56-58`.
+- Retirar qualquer dos quatro campos novos ou omitir `derivado_em` na chamada da reversão. `app/ponto/services/fechamento.py:1431-1434,1738`.
+- Fotografar ou restaurar somente motor, perder linha de ajuste, deixar `lavrado_em` renovado. `bin/restore_o263_comp10.py:54-56`, `app/ponto/models.py:386-387`.
+- Voltar a `save()` sobre FM aprovado, ignorar recusa ou pular FM desaparecido. `bin/restore_o263_comp10.py:46-50`, `app/ponto/models.py:501-508`.
+- Retirar filtro de competência, versão ou alvo na exclusão, retirar atomicidade ou transformar DRY em simples montagem de objetos. `bin/restore_o263_comp10.py:34-56`.
+- Permitir sobrescrita da foto. `bin/snapshot_o263_comp10.py:81-83`.
+
+### CENSO
+
+leitores:
+
+- `bin/snapshot_o263_comp10.py:53-66` — leitor do FM, DiaPago motor e ausência original de FM.
+- `bin/restore_o263_comp10.py:24-34` — leitor da foto e validador dos IDs.
+- `bin/snapshot_relavratura_10_2026.py:25-43` — instrumento anterior, com competência fixa e FK capturada pelo nome do campo.
+- `bin/restore_relavratura_10_2026.py:36-60` — instrumento anterior, com resolução da FK pela representação textual.
+- `app/ponto/management/commands/lavrar_dias_pagos.py:54-80` — hash do FM por empresa e competência, derivado dos campos concretos.
+- `app/folha/export.py:1221-1245` — lê `previsto_em` e `causa_espelho` na prontidão.
+- `app/colaboradores/services/calendario.py:398-417` — lê dinheiro diário lavrado.
+- `app/folha/porta_export.py:595-615` — conferência entre mensal e diário.
+
+escritores:
+
+- `app/ponto/services/fechamento.py:1186-1199` — cria FM ausente.
+- `app/ponto/services/fechamento.py:1378-1434` — grava FM nos ramos `save()` e `update()`.
+- `app/ponto/services/fechamento.py:1442-1532` — chama a lavratura diária motor e oráculo.
+- `app/ponto/services/dia_pago.py:367-395` — monta dias e ajuste, substituindo as linhas da versão.
+- `app/ponto/services/fechamento.py:1698-1756` — escritor existente de reversão mensal, com motivo, guarda e retorno da recusa.
+- `bin/restore_o263_comp10.py:40-56` — reversão conjunta existente, incluindo exclusão dos mensais nascidos.
+- `bin/restore_relavratura_10_2026.py:66-86` — reversão anterior com exclusão abrangente da competência.
+
+decisoes:
+
+- `app/docs/BACKLOG.md:1845` — a cura registrada exige serialização por tipo, cobertura dos campos novos e round-trip no banco de teste. A tupla do apply da 09 tem escopo próprio.
+- `bin/snapshot_o263_comp10.py:42-50,81-85` — escolher o par O263 pela resolução de FK com `attname`, serialização diária existente e proteção da foto.
+- `app/ponto/services/fechamento.py:1728-1756` — utilizar a porta de reversão preservando seu contrato de guarda e carimbo de alteração.
+- `app/ponto/services/dia_pago.py:735-744` — a reversão diária inclui o carimbo histórico de lavratura.
+- `app/ponto/services/fechamento.py:39-53,1920-1932` — a guarda cadastrada na cópia contém somente 09/2026.
+- `app/folha/export.py:668-708`, `app/ponto/services/fechamento.py:1832-1838` — consultar os juízes existentes de entrega e tranca para delimitar o ato autorizado.
+- `app/ponto/management/commands/recalcular_fechamento.py:110-132` — utilizar a porta mensal existente após a prova da reversão.
+
+leis lidas:
+
+- MENOS-E-MAIS — cura mínima no instrumento existente. `CLAUDE.md:175-180`.
+- L-007 — escritor canônico e trilha. `app/docs/LEIS.md:65`.
+- L-095 — dinheiro diário lavrado e compartilhado pelos leitores. `app/docs/LEIS.md:115`.
+- L-105 — instrumento em pouso próprio. `app/docs/LEIS.md:133`.
+- L-113 — recálculo, preservação do TXT anterior e respeito à guarda vigente. `app/docs/LEIS.md:160`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`.
+- L-114 — certificação por casos em banco de teste. `app/docs/LEIS.md:159`.
+- FOCO-NO-TXT, item 5 — reversão anterior ao recálculo de 11 e 12, conforme `x_2_aval_foco.txt:7-8` fornecido no pedido.
+
+Round-trip executado, hashes e situação efetiva das empresas em PROD: [nao verificado].
+
+perguntas de lei: 0
 
 ## 21/12 12:04 · sessao 8615a1985ca0 · NOTURNO-NAO-APURADO · sonda · origem=Code
 
@@ -1122,475 +1265,4 @@ RESUMO: vermelho | proximo: relancar a inteira_cb1 uma vez | onde: app/core/test
 
 O diff contra a base permanece [nao verificado]. O escopo instrumental previsto para o comboio consta em `app/docs/RELATO.md:3`.
 
-## 21/12 11:35 · sessao d1bae1bd6901 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o aval com as correcoes de redacao e despachar ga4/gb2 na vez | onde: app/docs/RELATO.md:2
-
-**Aval conferido, sem bloqueio de lei.** A opção (a) responde integralmente ao PAREI das 11:23. A exceção de teto é válida exclusivamente para ga4 e gb2. (`app/docs/RELATO.md:2`, `app/docs/CORTES.md:927-928,931`)
-
-### 1. ga4
-
-Confere. A PK 72 deve aparecer uma única vez em 21/11, conforme o julgamento registrado. Os 88 segundos superam o piso de 60 segundos. Preservam-se os demais selos de C2/C3, conforme L-002, L-085 e L-110. (`app/docs/RELATO.md:1420,1428`, `app/ponto/turnos.py:124-138,3105-3114`, `app/ponto/management/commands/detectar_par_relampago.py:13`, `app/docs/LEIS.md:60,119,138`)
-
-### 2. gb2 — classificação conferida
-
-| Família | Classificação | Evidência |
-|---|---|---|
-| calculador_regras | FORMA | `app/ponto/tests/test_calculador_regras.py:171,187` |
-| o140_furo_lavrado | FORMA | `app/ponto/tests/test_o140_furo_lavrado.py:81,97,107,157,160,171,175` |
-| porta_do_export | FORMA | `app/folha/tests/test_porta_do_export.py:502-512` |
-| feriado_um_juiz | FORMA | `app/ponto/tests/test_feriado_um_juiz.py:916-934` |
-| ramo2b_c2u_export | ASSERÇÃO | `app/ponto/tests/test_ramo2b_c2u_export.py:22-34` |
-
-**4 FORMA + 1 ASSERÇÃO**, conforme x_2 e o registro das 11:23. (`app/docs/RELATO.md:1428`)
-
-### 3. Trava do gb2
-
-Confere. A proibição de dia desconhecido reter TXT ou derrubar mensal está expressa no MOTOR-14-VOLTA, que mantém as demais condições do DIA-POR-CLASSE. O texto integral deste último está [nao verificado]. (`app/docs/CORTES.md:928`)
-
-A necessidade da trava é demonstrável pelo código. A testemunha de HE chama `_dia_de` e sua eventual recusa pode alcançar `medir`. Uma exceção na lavratura motor provoca rollback da transação que inclui o mensal. (`app/folha/porta_export.py:346,586-591`, `app/ponto/services/fechamento.py:1100-1105,1487-1491`)
-
-Para certificar o gb2, medir os três contadores exigidos pelo aval nas competências 11 e 12, empresas 2, 3 e 4. Mensais derrubados e pessoas retiradas do TXT devem ser zero. Resultados da sombra [nao verificado].
-
-### 4. Correções de redacão e contagem
-
-- Especificar **cinco famílias de fixtures**, das quais quatro exigem adequação do insumo e uma exige correção da expectativa. (`app/docs/RELATO.md:1428`)
-- Distinguir os cinco arquivos de produção do gb dos três sítios J cuja baixa foi projetada para esse grupo. (`app/docs/RELATO.md:1272,1377`)
-- Atualizar as referências do RELATO em x_2: 1180 → 1183, 1285 → 1287, 1334 → 1337, 1365 → 1368 e 1374 → 1377. (`app/docs/RELATO.md:1183,1287,1337,1368,1377`)
-- Os cinco chamadores diretos de D2 do gb2 conferem. A sexta referência corresponde à adequação de um mock. (`app/ponto/tests/test_e4b_c5_sem_banco.py:1246-1248`)
-
-### 5. Destino
-
-Registrar o aval, manter gd e cl1 seguindo e respeitar a vez da NOTURNO e da INTERVALO. Se ga4 ou gb2 esgotarem a última volta, aplicar o item (4) e nomear o saldo J. (`app/docs/RELATO.md:1-2`, `app/docs/CORTES.md:927-928`)
-
-Certificação das cópias, mutantes, DIFF, opus final, pouso e J efetivo permanecem [nao verificado]. [nao verificado]
-
-## 21/12 11:30 · sessao 47fbe38d1972 · NOTURNO-NAO-APURADO · leitura · origem=Code
-
-RESUMO: achado | proximo: executar DIFF na sombra das comps 11 e 12 e conferir N12 | onde: app/ponto/motor_calculo_v2.py:1338
-
-O blob do motor da cópia é `2c6116374cc5e590b5617481d1837c72bf5a8237`, correspondente à base do delta x_1. A sonda reconstrói o motor e5c integralmente em memória mediante o patch embutido e exige o hash de destino `61ac2eb96`. `x_1_delta_motor_e5.patch:3`
-
-A pontualidade diária é capturada dentro da apuração mensal, inclusive após o crédito de atraso no próprio dia. `app/ponto/services/fechamento.py:1164-1165,1265-1271`
-
-O veredito considera alterações individuais nas duas competências e o bloqueante sintético N12. A contagem `pessoas_outras` considera exclusivamente PKs da sombra, sem duplicar pessoas presentes nas duas competências. A execução e os resultados estão [nao verificado].
-
-```python
-import datetime as dt
-import hashlib
-import inspect
-import json
-import logging
-import re
-import sys
-
-from collections import defaultdict
-from contextlib import contextmanager, redirect_stdout, redirect_stderr
-from decimal import Decimal
-from pathlib import Path
-from types import ModuleType
-
-sys.dont_write_bytecode = True
-
-from django.db import connection, transaction
-from django.utils import timezone
-
-from colaboradores.models import Empresa
-from escala.models import TipoEscala
-from folha.export import (
-    _rubricas_map,
-    datas_falta,
-    eventos_do_fechamento_da_competencia,
-)
-from ponto import motor_calculo_v2 as motor
-from ponto.services import fechamento as servico
-from ponto.services.credito_parcial import abater_no_proprio_dia
-from ponto.services.dia_pago import _dia_de
-
-
-ANO = 2026
-MESES = (11, 12)
-BASE = "2c6116374cc5e590b5617481d1837c72bf5a8237"
-ALVO = "61ac2eb96"
-
-# x_1_delta_motor_e5.patch, integral.
-DELTA = r"""@@ -236,8 +236,9 @@ class PeriodoCalculo:
-     # meia-noite, a cauda DEPOIS do marco de saida CONTA no trabalhado e no noturno -- ela ja esta DENTRO de
-     # `minutos_trabalhados` -- e a L-097 so CLASSIFICA a HE dela. A base do excedente e da dobra e o trecho
-     # ate o marco, liquido da pausa nesse trecho. Com os dois campos em `None`, a base e `minutos_trabalhados`.
--    # `MotorBase._escrever_base_da_he` grava minutos e instante juntos. O leitor dos minutos e
--    # `_trabalhado_da_base_da_he`. O oraculo recorta os segmentos pelo instante em `segmentos_do_motor`.
-+    # V2 (CORTES.md:766): a entrada também pode ser recuperada. `entrada_da_base_da_he` conserva
-+    # o marco de entrada nesse caso. `_escrever_base_da_he` grava a medida e as pontas juntas;
-+    # `_trabalhado_da_base_da_he` lê a medida e `segmentos_do_motor` lê as pontas.
-     # Historia da retirada do ganho noturno: docs/LAPIDES.md#lap-74 (L-111).
-     minutos_base_da_he: Optional[float] = None
-     saida_da_base_da_he: Optional[datetime.datetime] = None
-@@ -260,10 +261,12 @@ class PeriodoCalculo:
-     # col81 25/09, 59,8 min numa jornada de 5h20.
-     intra_descontada: float = 0.0
-     alertas: List[str] = field(default_factory=list)
-+    entrada_da_base_da_he: Optional[datetime.datetime] = None
-
-     def __post_init__(self):
--        # L-007: o construtor valida os dois campos pela porta de escrita.
--        MotorBase._escrever_base_da_he(self, self.minutos_base_da_he, self.saida_da_base_da_he)
-+        # L-007: o construtor valida a base da HE pela porta de escrita.
-+        MotorBase._escrever_base_da_he(self, self.minutos_base_da_he, self.saida_da_base_da_he,
-+                                     self.entrada_da_base_da_he)
-
-     @property
-     def horas_trabalhadas(self) -> float:
-@@ -1137,7 +1140,8 @@ class MotorBase:
-         # leitores da base (`_trabalhado_da_base_da_he`, `segmentos_do_motor`): campo ausente = par sem cauda.
-         _fim_base = getattr(periodo, 'saida_da_base_da_he', None)
-         not_50, not_100 = he_noturna(
--            entrada=periodo.entrada, saida=periodo.saida if _fim_base is None else _fim_base,
-+            entrada=getattr(periodo, 'entrada_da_base_da_he', None) or periodo.entrada,
-+            saida=periodo.saida if _fim_base is None else _fim_base,
-             extra_50_min=periodo.minutos_extra_50, extra_100_min=periodo.minutos_extra_100,
-             prorrogacao=self.prorrogacao_noturna_pos5h,
-             intervalos=periodo.intervalos_do_motor)
-@@ -1656,10 +1660,14 @@ class MotorBase:
-         periodo.minutos_fora_janela = float(periodo.minutos_fora_janela or 0) + _m
-         # RAMO2-B c2: a base da HE volta a `None` (= le o trabalhado, que agora e zero), nunca fica com o numero velho.
-         self._escrever_base_da_he(periodo, None, None)
--        for _f in ('minutos_trabalhados', 'minutos_noturnos_relogio',
--                   'minutos_noturnos_legais', 'minutos_extra',
-+        # NOTURNO-FOLGA-E-ENTRADA-1712-1505 (CORTES.md:755): a FT deve o adicional
-+        # já medido, seja a HE pendente ou recusada. Feriado isolado conserva o bloqueio.
-+        _zerar: tuple[str, ...] = ('minutos_trabalhados', 'minutos_extra',
-                    'minutos_extra_50', 'minutos_extra_100', 'minutos_extra_100_feriado', 'minutos_extra_50_noturna',
--                   'minutos_extra_100_noturna', 'minutos_intrajornada_indenizada'):
-+                   'minutos_extra_100_noturna', 'minutos_intrajornada_indenizada')
-+        if not _por_folga:
-+            _zerar += ('minutos_noturnos_relogio', 'minutos_noturnos_legais')
-+        for _f in _zerar:
-             setattr(periodo, _f, 0.0)
-         # A TESTEMUNHA LE O MESMO PAR (L-099, LEI-AKITA 2): o oraculo (`alimentacao.py::segmentos_do_motor`) monta os
-         # segmentos de `efetivo_entrada/efetivo_saida`, nao de `minutos_*` -- MEDIDO na sombra: ele pagava o dia que
-@@ -1941,16 +1949,20 @@ class MotorBase:
-         if _passou_teto:
-             self._acusa_cadastro_x_realidade(
-                 j['dia'], 'saida fora da janela de HE', saida, j['hf'], fora)
--        from escala.servico_jornada import turno_cruza_meia_noite
--        if (com_base_da_he and self.CAUDA_DO_TURNO_QUE_CRUZA_NO_TRABALHADO
--                and turno_cruza_meia_noite(j['hi'], j['hf'])):
-+        if self._pontas_do_turno_que_cruza_no_trabalhado(j, com_base_da_he):
-             return saida, 0.0, marco
-         return marco, fora, marco
-
--    def _janela_do_par(self, entrada, saida=None, *, com_base_da_he=False):
-+    def _pontas_do_turno_que_cruza_no_trabalhado(self, janela, com_base_da_he):
-+        from escala.servico_jornada import turno_cruza_meia_noite
-+        return (com_base_da_he and self.CAUDA_DO_TURNO_QUE_CRUZA_NO_TRABALHADO
-+                and turno_cruza_meia_noite(janela['hi'], janela['hf']))
-+
-+    def _janela_do_par(self, entrada, saida=None, *, com_base_da_he=False, com_entrada_da_base=False):
-         """As DUAS pontas que contam, com UMA leitura de cadastro e UM julgamento da L-084. -> (e, s, fe, fs)
-
--        Com `com_base_da_he=True` -> (e, s, fe, fs, s_he). A ARIDADE e decidida SO pela opcao (RAMO2-B c2x): o
-+        Com `com_base_da_he=True` -> (e, s, fe, fs, s_he). Com `com_entrada_da_base=True`,
-+        acrescenta-se e_he (V2, CORTES.md:766). A ARIDADE e decidida SO pela opcao (RAMO2-B c2x): o
-         chamador que nao pede (o Partido, com o corpo do main) recebe os quatro valores do main e a saida no marco.
-         `s_he` e ate onde a base da HE le (RAMO2-B, `_saida_efetiva`): `== s` fora do turno que cruza com cauda; no
-         que cruza, o marco -- e a cauda so entra com a opcao E a flag `CAUDA_DO_TURNO_QUE_CRUZA_NO_TRABALHADO` da
-@@ -1963,33 +1975,42 @@ class MotorBase:
-         que o corte de 28/09 18:5x pediu para poder decidir.
-         """
-         j = self._janela_do_dia(entrada, saida)
--        e, fe = self._entrada_efetiva(entrada, saida, _j=j)
-+        e_he, fe = self._entrada_efetiva(entrada, saida, _j=j)
-+        e = e_he
-+        # V2: a mesma autorização da cauda alcança a entrada; a base conserva o recorte.
-+        if fe and self._pontas_do_turno_que_cruza_no_trabalhado(j, com_base_da_he):
-+            e, fe = entrada, 0.0
-         s, fs, s_he = self._saida_efetiva(entrada, saida, _j=j, com_base_da_he=com_base_da_he)
-         if not com_base_da_he:
-             return e, s, fe, fs
-         if s is not None and s_he != s:
-             # o marco fica DENTRO do par efetivo: par todo depois do marco = base vazia (`s_he = e`), todo cauda.
-             s_he = min(max(s_he, e), s)
-+        if com_entrada_da_base:
-+            return e, s, fe, fs, s_he, e_he
-         return e, s, fe, fs, s_he
-
-     @staticmethod
--    def _escrever_base_da_he(periodo, base_min, saida_da_base):
--        """Porta unica dos minutos e do instante da base da HE (LEI-AKITA 7).
-+    def _escrever_base_da_he(periodo, base_min, saida_da_base, entrada_da_base=None):
-+        """Porta única da medida e das pontas da base da HE (LEI-AKITA 7).
-
--        Os dois ficam em `None` no par sem cauda. Ambos sao preenchidos para o par com cauda.
--        A porta rejeita com `ValueError` um campo isolado antes de gravar.
-+        Medida e saída são preenchidas juntas quando a base difere do par integral. A entrada
-+        é preenchida quando difere da entrada efetiva. A porta rejeita campos isolados.
-         """
--        if (base_min is None) != (saida_da_base is None):
-+        if (base_min is None) != (saida_da_base is None) or (base_min is None and entrada_da_base is not None):
-             raise ValueError('base da HE: minutos e instante vao juntos, recebido %r' % ((base_min, saida_da_base),))
-         periodo.minutos_base_da_he = None if base_min is None else float(base_min)
-         periodo.saida_da_base_da_he = saida_da_base
-+        periodo.entrada_da_base_da_he = entrada_da_base
-
--    def _gravar_base_da_he(self, periodo, base_min, s, s_he):
--        """Entrega a porta a medida liquida do chamador e o marco do par com cauda."""
--        if s_he is None or s_he == s:
-+    def _gravar_base_da_he(self, periodo, base_min, e, s, e_he, s_he):
-+        """Carimba a base líquida e as pontas recortadas, inclusive quando só a entrada foi recuperada."""
-+        if s_he is None or (s_he == s and e_he == e):
-             self._escrever_base_da_he(periodo, None, None)
-             return
--        self._escrever_base_da_he(periodo, base_min, s_he)
-+        # Par inteiro antes do marco: a base é vazia, ancorada dentro do par efetivo.
-+        entrada_da_base = min(e_he, s_he) if e_he != e else None
-+        self._escrever_base_da_he(periodo, base_min, s_he, entrada_da_base)
-
-     def _escrever_dobra_do_dia(self, periodos):
-         """Grava a dobra do feriado nos pares de UM dia, sem o suprimido. -> minutos de HE 100 do dia
-@@ -2657,6 +2678,7 @@ class MotorBase:
-         self._dia_turno_juiz_calc = _dia_turno_juiz
-         self._l084_do_dia_acusado = set()
-         _dia_jornada_por_periodo = {}
-+        _ft_bloqueadas_vistas: set[tuple] = set()
-         for entrada, saida in periodos:
-             entrada_local = localizar(entrada)
-             _par = (entrada_local, localizar(saida))
-@@ -2739,10 +2761,19 @@ class MotorBase:
-             # `localizar(entrada)`, e e por essa chave que a janela pergunta -- assim `data_jornada` (cauda
-             # herdada da 29/07, turno que cruza a meia-noite) nao se reconstroi num segundo lugar.
-             self._folga_do_par[localizar(entrada)] = bool(folga_do_vinculo or folga_pelo_dia)
-+            # RELATO.md:13125, col200 30/10: o mesmo par cru na mesma jornada só paga uma FT.
-+            # O portão alcança a parcela cujo noturno foi preservado pelo bloqueio da L-097.
-+            chave_ft = (data_jornada, _par)
-+            if self._folga_do_par[entrada_local] and chave_ft in _ft_bloqueadas_vistas:
-+                continue
-             periodo = self.calcular_periodo(
-                 entrada, saida, intervalos_por_entrada.get(entrada, ()), dia_jornada=data_jornada)
-             _dia_jornada_por_periodo[id(periodo)] = data_jornada
-             self._dia_sem_previsto_fora_da_janela(data_jornada, entrada, periodo)
-+            if (self._folga_do_par[entrada_local] and saida is not None
-+                    and periodo.efetivo_entrada == periodo.efetivo_saida
-+                    and periodo.minutos_noturnos_legais > 0):
-+                _ft_bloqueadas_vistas.add(chave_ft)
-
-             # CELULA F1 sitio 1 (14/09): o dia e de folga pelo VINCULO -- quem responde e
-             # EscalaColaborador.eh_dia_trabalho (a celula do dia; sem celula, a fase declarada
-@@ -3050,30 +3081,30 @@ class Motor12x36(MotorBase):
-         # JANELA DE HE, AS DUAS PONTAS (L-097 + BLOQUEIO TOTAL, aval Ronald 30/09 15:1x): a entrada que
-         # CONTA pode ser o MARCO de entrada e a saida que CONTA pode ser o MARCO de saida -- e ai duracao,
-         # noturnas, excedente e pontualidade seguem sozinhos, sem um segundo lugar onde descontar nada.
--        e, s, _min_fora_janela, _min_fora_saida, _s_he = self._janela_do_par(
--            localizar(entrada), localizar(saida), com_base_da_he=True)
--        # RAMO2-B: a cauda do turno que cruza conta no trabalhado e no noturno (`s` e a batida); a base da HE --
--        # excedente, dobra -- e o trecho ate o marco `_s_he`, MEDIDO (c2), e a pausa sai da metade onde ela cai.
--        duracao = (_s_he - e).total_seconds() / 60
-+        e, s, _min_fora_janela, _min_fora_saida, _s_he, _e_he = self._janela_do_par(
-+            localizar(entrada), localizar(saida), com_base_da_he=True, com_entrada_da_base=True)
-+        # V2 (CORTES.md:766): as duas pontas podem contar no trabalhado e no noturno. Excedente,
-+        # dobra e intervalo indenizado leem o trecho recortado da base da HE.
-+        duracao = (_s_he - _e_he).total_seconds() / 60
-         _liq = (s - e).total_seconds() / 60    # o trabalhado INTEGRAL, com a cauda -- medido, nunca base + cauda
--        # O272: o intervalo conta so a parte dentro da janela -- UM recorte, antes do carimbo,
--        # para que soma, carimbo e noturno leiam o MESMO par.
--        intervalos = self._intervalos_na_janela(e, s, intervalos)
-+        # O272 e V2 (CORTES.md:766): a pausa conserva o recorte anterior à recuperação da entrada.
-+        # O mesmo recorte alimenta desconto, carimbo, noturno e releitura.
-+        intervalos = self._intervalos_na_janela(_e_he, s, intervalos)
-         self._carimbar_segmento(periodo, e, s, intervalos)
--        _itv_base = intervalos if _s_he == s else self._intervalos_na_janela(e, _s_he, intervalos)
-+        _base_integral = _e_he == e and _s_he == s
-+        _itv_base = intervalos if _base_integral else self._intervalos_na_janela(_e_he, _s_he, intervalos)
-         # Intrajornada — se turno > 6h (360min), obrigatória
--        # RAMO2-B c2m (L-032 + L-097 emenda (b)): o gatilho que tira a pausa julgada do trabalhado e o par INTEGRAL
--        # `_liq` -- com a cauda --, e a pausa sai da metade onde cai: a da base tambem da base. Sem cauda `_liq` e
--        # `duracao` sao o mesmo numero e nada se move; com cauda curta a base de 350 nao esconde a pausa da cauda.
--        if _liq > 360:
-+        # RAMO2-B c2m (L-032 + L-097 emenda (b)) + V2: o gatilho inclui a cauda, desde a entrada
-+        # da base. A entrada recuperada aumenta o trabalhado e o noturno, sem acionar o desconto.
-+        if (s - _e_he).total_seconds() / 60 > 360:
-             # Art.71 §4 CLT (pos Reforma 13.467/2017): indeniza somente
-             # o periodo suprimido da intrajornada minima.
-             # Fix 16/05/2026: calcula intra real e indeniza so o que faltou.
-             intra_real = self._intra_real(intervalos)
--            _intra_base = intra_real if _s_he == s else self._intra_real(_itv_base)
-+            _intra_base = intra_real if _base_integral else self._intra_real(_itv_base)
-             suprimido = 0
-             if duracao > 360:   # o minimo do Art.71 se mede na BASE (c2f); sem cauda, base == integral
--                _minimo = self._intra_minima(e, duracao)
-+                _minimo = self._intra_minima(_e_he, duracao)
-                 # RAMO2-B c2f (aval RAMO2-B-C2-RESPOSTA-PAUSA-2611-1600, L-032 + L-031 + L-097 emendada): o gozo que
-                 # abate o minimo do Art.71 e a pausa DENTRO da base; a pausa da cauda nao e o intervalo, so reduz o
-                 # trabalhado.
-@@ -3091,7 +3122,7 @@ class Motor12x36(MotorBase):
-                 )
-                 periodo.minutos_intrajornada_indenizada = suprimido
-         periodo.minutos_trabalhados = max(0, _liq)
--        self._gravar_base_da_he(periodo, max(0, duracao), s, _s_he)
-+        self._gravar_base_da_he(periodo, max(0, duracao), e, s, _e_he, _s_he)
-         # o minuto que a janela tirou nao desaparece: ele viaja para o teto da L-093
-         periodo.minutos_fora_janela = float(_min_fora_janela or 0) + float(_min_fora_saida or 0)
-         # Noturnas
-@@ -3143,12 +3174,12 @@ class Motor12x36(MotorBase):
-             # outra regra: e a recusa de declarar hora extra sem saber qual era a jornada. O contrario
-             # (limite 0) transformaria o dia inteiro em HE por falta de cadastro, que e o erro mais
-             # caro possivel para quem recebe.
--            _prev_dia = self._jornada_do_dia(e)
-+            _prev_dia = self._jornada_do_dia(_e_he)
-             if not _prev_dia:
-                 self._dias_sem_previsto += 1
-             # BUG-HE-INTRA-DOBRADA: o previsto do juiz e LIQUIDO; o suprimido indenizado entra no
-             # limite, senao a mesma hora sai como HE e como intra.
--            extra = duracao - (self._limite_com_suprimido(_prev_dia, [periodo], e)
-+            extra = duracao - (self._limite_com_suprimido(_prev_dia, [periodo], _e_he)
-                                if _prev_dia else duracao)
-             # A6-CURA / bug A (aval Ronald 19/09): Art. 58 par.1 CLT + Sumula 366 tambem no 12x36 -- variacao de ate
-             # 10 min no dia nao e extraordinaria; passou do teto, conta INTEGRAL. Mesmo teto (TOLERANCIA_HE_MIN_DIA) que o [nao verificado]
-@@ -3506,11 +3537,11 @@ class MotorComercial(MotorBase):
-         # JANELA DE HE, AS DUAS PONTAS (L-097 + BLOQUEIO TOTAL, aval Ronald 30/09 15:1x): a entrada que
-         # CONTA pode ser o MARCO de entrada e a saida que CONTA pode ser o MARCO de saida -- e ai duracao,
-         # noturnas, excedente e pontualidade seguem sozinhos, sem um segundo lugar onde descontar nada.
--        e, s, _min_fora_janela, _min_fora_saida, _s_he = self._janela_do_par(
--            localizar(entrada), localizar(saida), com_base_da_he=True)
--        # RAMO2-B: a cauda do turno que cruza conta no trabalhado e no noturno (`s` e a batida); a base da HE --
--        # trecho ate o marco `_s_he`, MEDIDO (c2), e a pausa sai da metade onde ela cai.
--        duracao = (_s_he - e).total_seconds() / 60
-+        e, s, _min_fora_janela, _min_fora_saida, _s_he, _e_he = self._janela_do_par(
-+            localizar(entrada), localizar(saida), com_base_da_he=True, com_entrada_da_base=True)
-+        # V2 (CORTES.md:766): as duas pontas podem contar no trabalhado e no noturno. Excedente,
-+        # dobra e intervalo indenizado leem o trecho recortado da base da HE.
-+        duracao = (_s_he - _e_he).total_seconds() / 60
-         _liq = (s - e).total_seconds() / 60    # o trabalhado INTEGRAL, com a cauda -- medido, nunca base + cauda
-         # desconta intrajornada registrada
-         # BUG 100 (09/09) -- ARMADILHA DA TROCA. O guard era
-@@ -3520,24 +3551,25 @@ class MotorComercial(MotorBase):
-         # exatamente no caso que a Sumula 437 existe para punir -- quem nao
-         # gozou intervalo NENHUM. A pergunta nunca foi "ha batidas?": e'
-         # "a jornada passou de 4h?". [nao verificado]
--        # O272: o intervalo conta so a parte dentro da janela -- UM recorte, antes do carimbo,
--        # para que soma, carimbo e noturno leiam o MESMO par.
--        intervalos = self._intervalos_na_janela(e, s, intervalos)
-+        # O272 e V2 (CORTES.md:766): a pausa conserva o recorte anterior à recuperação da entrada.
-+        # O mesmo recorte alimenta desconto, carimbo, noturno e releitura.
-+        intervalos = self._intervalos_na_janela(_e_he, s, intervalos)
-  
-
-[truncado em 20000 de 46304 caracteres]
-
-## 21/12 11:28 · sessao 506e0f54f830 · LOTE-CONHECE-A-IRMA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar HTTP, módulos completos, Ruff e conferir mutante | onde: app/chamados/services/materializacao.py:151
-
-**Cura entregue.** A identidade compartilhada exige instantes distintos, inclusive quando os tipos são complementares. A irmã S às 13h mantém a volta E às 13h em B. (`materializacao.py:140–151,251–252`, `validacao.py:1388–1391`)
-
-### RED na base
-
-Base `76c601c8a3ba254611109ec3fb99a72f362352ad`.
-
-Comando executado antes da cura, carregando a classe de testes em memória através da AST, sem banco. [nao verificado]
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
-import ast
-import datetime
-import unittest
-from pathlib import Path
-from types import SimpleNamespace
-from unittest.mock import patch
-
-arquivo = 'chamados/tests/test_fila_validar_lote.py'
-arvore = ast.parse(Path(arquivo).read_text())
-classe = next(n for n in arvore.body
-              if isinstance(n, ast.ClassDef)
-              and n.name == 'LoteIrmaMemoriaTest')
-ambiente = dict(
-    __name__='chamados.tests.test_fila_validar_lote',
-    datetime=datetime, MemoryTestCase=unittest.TestCase,
-    SimpleNamespace=SimpleNamespace, patch=patch,
-    DatabaseError=type('DatabaseError', (Exception,), {}),
-)
-exec(compile(ast.Module(body=[classe], type_ignores=[]),
-             arquivo, 'exec'), ambiente)
-suite = unittest.TestSuite([ [nao verificado]
-    ambiente[classe.name]('test_RED_lote_recusa_irma_no_instante_do_plantio')
-])
-raise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()) [nao verificado]
-PY
-```
-
-Saída relevante do RED (`test_fila_validar_lote.py:212`):
-
-```text
-AssertionError: Expected 'mock' to not have been called.
-Called 1 times.
-
-Ran 1 test
-FAILED (failures=1)
-```
-
-### Controle e mutante
-
-- **Controle:** 7 testes em memória, todos verdes. [nao verificado]
-- **Mutante:** uma falha, precisamente no RED novo. Os outros seis testes permaneceram verdes. (`test_fila_validar_lote.py:78,115,125,139,191,216`, `test_bug_par_projetado.py:56`) [nao verificado]
-
-Mutante reproduzível em `materializacao.py:150–151`:
-
-```diff
--            and (tipos is None or set(tipos) == {'S', 'E'})
--            and (instantes is None or instantes[0] != instantes[1]))
-+            and (tipos is None or set(tipos) == {'S', 'E'}))
-```
-
-O teste HTTP está escrito em `test_fila_validar_lote.py:577–594`. Sua execução, os módulos Django completos e o Ruff estão pendentes [nao verificado]. O ambiente não dispõe de `django.contrib` nem de Ruff. [nao verificado]
-
-### LEI-AKITA
-
-LEI-AKITA: origem=app/chamados/services/validacao.py:1388+app/chamados/services/materializacao.py:140, testemunha=app/ponto/registro_batida.py:199–201, RED=app/chamados/tests/test_fila_validar_lote.py:191,577, quem-mais-le=validacao.py:1224,1245,1441+views_cobrar.py:306,371,384+core/views_ia.py:140+api/views_mensageria.py:560+materializacao.py:168,251, juizes novos=0, padrao=juiz unico (GLOSSARIO.md:12).
-
-**Handback:** três arquivos modificados, `git diff --check` verde. O HEAD permanece na base por força da proibição de commit do wrapper. A homologação cabe ao Code e ao Opus. [nao verificado]
-
-## 21/12 11:27 · sessao 7eb35ecfd283 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: limpo | bloqueia 0 | fila 0 | proximo: opus final | onde: app/folha/export.py:519
-
-### 1. Autoridade única e baixa da dívida
-
-**Reclassificação honesta.** A implementação distingue corretamente as duas perguntas.
-
-- Presença física em férias pela data local da batida apurável, recortada pela competência. (`app/folha/export.py:509-521`)
-- Dia do turno pelo mapa de PKs de `dia_das_batidas`, cuja carga usa `batidas_apuraveis`. (`app/folha/export.py:529-530`, `app/ponto/turnos.py:3050-3054`, `app/ponto/turnos.py:3158`)
-
-A baixa de **30 para 29 J** corresponde à reclassificação de um único sítio. O contrato continua fiscalizando sua identidade e a catraca lexical mantém sua ocorrência B1. (`app/ponto/tests/test_contract_no_batida_date.py:244,409,431-437`, `app/core/tests/test_medida_turno_do_par.py:272,521-553`)
-
-### 2. Testemunhas e mutantes
-
-As testemunhas executam o classificador que efetivamente decide a entrada no TXT e a montagem das portas do Retrato, com fontes sintéticas e resposta do juiz injetada. (`app/folha/tests/test_ferias_com_batida.py:156-216`, `app/folha/tests/test_retrato_portas_ferias_com_batida.py:76-92`, `app/folha/export.py:828-845`)
-
-| Mutante | Motivo da morte |
-|---|---|
-| M_turno | Perde a retenção pela presença física do dia 07/11 e na competência de dezembro. `test_retrato_portas_ferias_com_batida.py:82`, `test_ferias_com_batida.py:214` |
-| M_cruas | Retém indevidamente a saída retratada. `test_ferias_com_batida.py:197-204` |
-| M_recorte | Inclui as duas datas físicas em cada competência. `test_ferias_com_batida.py:211-215` |
-| M_mapa | Publica a data civil como dia do turno, contrariando a asserção do endereço julgado. `test_ferias_com_batida.py:216`, `test_retrato_portas_ferias_com_batida.py:84` |
-| M_date | A entrada local de 20/11 às 23h50 passa para 21/11 em UTC, perdendo a retenção em novembro. `test_ferias_com_batida.py:132-137,214`, `app/config/settings/base.py:94-96` |
-
-Os cinco vermelhos registrados são coerentes com essas falhas. O ponto exato de cada asserção falhada e a identidade textual dos mutantes executados [nao verificado]. (`x_4_placar.txt:2-6`)
-
-O RED por M_turno satisfaz o caso adversarial previsto em D7, diante da implementação já correta descrita em D8. (`x_4_placar.txt:2`, `app/folha/export.py:517-530`)
-
-### 3. Afrouxamento e regressão
-
-Nenhuma asserção anterior foi afrouxada no diff fornecido. Os controles existentes permanecem e os novos exigem status, motivo, datas civis, dias julgados e destinos das portas. (`app/folha/tests/test_ferias_com_batida.py:79-111,197-216`, `app/folha/tests/test_retrato_portas_ferias_com_batida.py:76-92`)
-
-- Controle N: 753 testes, OK. (`x_4_placar.txt:1`) [nao verificado]
-- Volta: 21.160 testes, zero vermelhos, zero fora da catraca, Ruff zero. (`x_5_volta.txt:1`) [nao verificado]
-
-### 4. Dinheiro, competência exportada e gravação
-
-O diff de produção altera exclusivamente comentários. A decisão de retenção, a seleção da competência e a publicação dos dias conservam a mesma lógica. Nenhuma alteração econômica ou de gravação decorre desse diff. (`app/folha/export.py:501-533,1001-1012`)
-
-Impacto medido nas competências 10/11/12, identidade Git independente da cópia e opus final [nao verificado].
-
-**Veredito:** nenhum achado bloqueante pelo PRINCÍPIO. Segue ao opus final, obrigatório pelo rito de mão única. (`CLAUDE.md:159-174`)
-
-_6181 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6185 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
