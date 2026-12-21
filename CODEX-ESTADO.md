@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 13:44** · publicado em **21/12/2026 13:44** (UTC-3)
+> Ultima resposta processada: **21/12/2026 14:03** · publicado em **21/12/2026 14:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 14:03 · sessao 4fd6bfdfddaa · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO e mutantes | onde: app/folha/views.py:269
+
+- **B1:** elegibilidade atualizada pela resposta do polling nas duas telas. `app/folha/views.py:353`, `app/templates/folha/_estado_da_porta.html:27`.
+- **B2:** recusa integral por HE encaminhada ao envelope, com gravação única, lista de retidos e link de volta. `app/folha/views.py:269`, `app/core/respostas.py:165`.
+
+### RED-CERTO
+
+| Bloqueio | Testemunha | Mutante |
+|---|---|---|
+| B1 | `test_poll_atualiza_elegibilidade_quando_o_retrato_de_he_muda`, em `app/folha/tests/test_fechamento_para_folha.py:560` | Substituir `semElegivel` por `false`. Falha esperada na transição elegível → retido. |
+| B2 | `test_todos_retidos_mostram_o_que_decidir_sem_gerar_registro`, em `app/folha/tests/test_he_retem_so_o_colab.py:312` | Restaurar `return HttpResponse(corpo)`. Falha esperada na exigência da linha de recusa. |
+
+Sintaxe Python conferida. Execução da BASE, cura, mutantes e suite [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/folha/views.py:269,353, testemunha=app/folha/porta_export.py:1367 e app/folha/export.py:879, RED=testes acima, quem-mais-le=app/templates/folha/index.html:135 e app/templates/folha/exportar.html:62, juizes novos=0, padrao=fonte unica (app/docs/GLOSSARIO.md:11).
 
 ## 21/12 13:44 · sessao 123884934e8f · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
 
@@ -635,100 +653,4 @@ Correção comum em `app/ponto/motor_calculo_v2.py:2125`. Reutilizar o padrão d
 
 Arquivo a tocar para estes cinco casos: **`app/ponto/motor_calculo_v2.py`**. Reexecução e resultado da base [nao verificado].
 
-## 21/12 12:17 · sessao c9e4932a65c3 · INTERVALO-PRE-ASSINALADO-CONTRATO · censo · origem=Code
-
-RESUMO: achado | proximo: parametrizar o par O263 e provar a reversao em banco de teste antes do apply 11/12 | onde: bin/snapshot_o263_comp10.py:40-83, bin/restore_o263_comp10.py:23-56
-
-## BRIEF
-
-ARQUIVOS: `bin/snapshot_o263_comp10.py`, `bin/restore_o263_comp10.py`, `app/ponto/tests/test_reversao_mensal.py` (selo proposto).
-
-TAREFA:
-
-1. Parametrizar o par O263 com `--mes` e `--ano` obrigatórios, caminho da foto por competência e escopo correspondente ao recálculo. Reutilizar `universo_da_competencia`, incluindo colaboradores ainda sem FM. Congelar o alvo na foto e preservar a proteção contra sobrescrita. `bin/snapshot_o263_comp10.py:40-83`, `app/ponto/services/fechamento.py:550-566,749-753`.
-
-2. Desacoplar a foto de `aplicar_09_corte_b.CAMPOS`. Reutilizar a serialização por tipo e `attname` do próprio snapshot para ambas as tabelas, com campos concretos do modelo e exclusões explícitas. Preservar Decimal, JSON, NULL, booleanos, datas e FKs. `app/docs/BACKLOG.md:1845`, `bin/snapshot_o263_comp10.py:42-63`.
-
-3. Cobrir os 28 campos derivados do FM, incluindo `motivos_espelho`, `causa_espelho`, `previsto_em` e `derivado_em`, além de fotografar `atualizado_em`. Registrar identidade e campos administrativos para conferir sua preservação. `app/ponto/services/fechamento.py:1407-1434`, `app/ponto/models.py:403-495`.
-
-4. Restaurar FM existente por `restaurar_fechamento`, com motivo e `retornar_motivo=True`. Passar `derivado_em` explicitamente, inclusive quando NULL. Conferir todos os campos devolvidos e abortar diante de recusa. O contrato existente renova `atualizado_em` na reversão, portanto esse carimbo deve ter expectativa própria no teste. `app/ponto/services/fechamento.py:1698-1756`.
-
-5. Fotografar e repor DiaPago nas versões `motor` e `oraculo`, incluindo linhas de ajuste, procedência, `detalhe`, `furo_apurado` e `lavrado_em`. Preservar o carimbo original na reconstrução e comprovar isso no banco, pois o campo é `auto_now`. `app/ponto/models.py:320-392`, `app/ponto/services/fechamento.py:1495-1532`, `app/ponto/services/dia_pago.py:735-744`.
-
-6. Remover FM nascido após a foto somente no alvo registrado. Substituir as linhas de ambas as versões de DiaPago nesse mesmo alvo, inclusive quando a foto original tinha zero linhas. Executar a volta conjunta em transação atômica. `bin/restore_o263_comp10.py:40-56`.
-
-7. Validar competência, tenant, alvo e identidade das linhas antes da escrita. FM anteriormente fotografado que desapareceu deve produzir recusa explícita, eliminando o `continue` silencioso. `bin/restore_o263_comp10.py:29-50`.
-
-8. Fazer o DRY provar a execução do caminho real de restauração em transação revertida no banco de teste. Conferir igualdade com a foto dentro da transação e igualdade com o estado anterior ao DRY após o rollback. Manter a proteção de ambiente das entradas executáveis e tornar as funções testáveis por importação. `bin/restore_o263_comp10.py:17-18,34-56`, `app/docs/BACKLOG.md:1845`.
-
-9. Entregar o selo verde e o comando executável de snapshot/DRY/restore para cada competência. Conferir o escopo autorizado antes de fotografar e aplicar. `app/ponto/management/commands/recalcular_fechamento.py:77-132`, `app/docs/BACKLOG.md:1845`.
-
-RED:
-
-- Duas competências consecutivas e outro ano, com fotos independentes. Segunda tentativa sobre o mesmo arquivo deve recusar a sobrescrita. `bin/snapshot_o263_comp10.py:40,81-85`.
-- FM aberto e aprovado, com valores diferentes em todos os campos derivados. Exercitar JSON preenchido, vazio e NULL, carimbos preenchidos e NULL, preservando aprovação e observação. `app/ponto/models.py:403-508`.
-- DiaPago motor e oráculo com valores distintos, ajustes sem data, JSON aninhado, furo nos três estados e carimbo histórico. Comparar campo a campo após consultar novamente o banco. `app/ponto/models.py:320-392`.
-- Colaborador sem FM na foto, com FM e DiaPago nascidos durante o recálculo. A reversão deve devolver a ausência original. `bin/snapshot_o263_comp10.py:65-66`, `bin/restore_o263_comp10.py:52-56`.
-- Colaborador fora do alvo, outra empresa, outra competência e versão diária distinta das duas alcançadas preservados integralmente. `app/ponto/services/fechamento.py:749-753,1495-1532`.
-- Foto incompatível, identidade divergente, FM desaparecido ou recusa da guarda devem abortar sem restauração parcial. `bin/restore_o263_comp10.py:29-50`, `app/ponto/services/fechamento.py:1728-1756`.
-- Falha durante a reposição diária deve desfazer também a restauração mensal. DRY e restore efetivo devem exercitar o mesmo caminho. `bin/restore_o263_comp10.py:34-56`.
-- Selo de completude confrontando os campos fotografados com os campos concretos do modelo e os campos escritos pelo recálculo, com exclusões declaradas. `app/docs/BACKLOG.md:1845`.
-
-MUTANTES:
-
-- Reintroduzir competência ou alvo fixo. `bin/snapshot_o263_comp10.py:40-41`.
-- Voltar à lista `CAMPOS` emprestada ou converter JSON por `str()`. `bin/snapshot_o263_comp10.py:56-58`.
-- Retirar qualquer dos quatro campos novos ou omitir `derivado_em` na chamada da reversão. `app/ponto/services/fechamento.py:1431-1434,1738`.
-- Fotografar ou restaurar somente motor, perder linha de ajuste, deixar `lavrado_em` renovado. `bin/restore_o263_comp10.py:54-56`, `app/ponto/models.py:386-387`.
-- Voltar a `save()` sobre FM aprovado, ignorar recusa ou pular FM desaparecido. `bin/restore_o263_comp10.py:46-50`, `app/ponto/models.py:501-508`.
-- Retirar filtro de competência, versão ou alvo na exclusão, retirar atomicidade ou transformar DRY em simples montagem de objetos. `bin/restore_o263_comp10.py:34-56`.
-- Permitir sobrescrita da foto. `bin/snapshot_o263_comp10.py:81-83`.
-
-### CENSO
-
-leitores:
-
-- `bin/snapshot_o263_comp10.py:53-66` — leitor do FM, DiaPago motor e ausência original de FM.
-- `bin/restore_o263_comp10.py:24-34` — leitor da foto e validador dos IDs.
-- `bin/snapshot_relavratura_10_2026.py:25-43` — instrumento anterior, com competência fixa e FK capturada pelo nome do campo.
-- `bin/restore_relavratura_10_2026.py:36-60` — instrumento anterior, com resolução da FK pela representação textual.
-- `app/ponto/management/commands/lavrar_dias_pagos.py:54-80` — hash do FM por empresa e competência, derivado dos campos concretos.
-- `app/folha/export.py:1221-1245` — lê `previsto_em` e `causa_espelho` na prontidão.
-- `app/colaboradores/services/calendario.py:398-417` — lê dinheiro diário lavrado.
-- `app/folha/porta_export.py:595-615` — conferência entre mensal e diário.
-
-escritores:
-
-- `app/ponto/services/fechamento.py:1186-1199` — cria FM ausente.
-- `app/ponto/services/fechamento.py:1378-1434` — grava FM nos ramos `save()` e `update()`.
-- `app/ponto/services/fechamento.py:1442-1532` — chama a lavratura diária motor e oráculo.
-- `app/ponto/services/dia_pago.py:367-395` — monta dias e ajuste, substituindo as linhas da versão.
-- `app/ponto/services/fechamento.py:1698-1756` — escritor existente de reversão mensal, com motivo, guarda e retorno da recusa.
-- `bin/restore_o263_comp10.py:40-56` — reversão conjunta existente, incluindo exclusão dos mensais nascidos.
-- `bin/restore_relavratura_10_2026.py:66-86` — reversão anterior com exclusão abrangente da competência.
-
-decisoes:
-
-- `app/docs/BACKLOG.md:1845` — a cura registrada exige serialização por tipo, cobertura dos campos novos e round-trip no banco de teste. A tupla do apply da 09 tem escopo próprio.
-- `bin/snapshot_o263_comp10.py:42-50,81-85` — escolher o par O263 pela resolução de FK com `attname`, serialização diária existente e proteção da foto.
-- `app/ponto/services/fechamento.py:1728-1756` — utilizar a porta de reversão preservando seu contrato de guarda e carimbo de alteração.
-- `app/ponto/services/dia_pago.py:735-744` — a reversão diária inclui o carimbo histórico de lavratura.
-- `app/ponto/services/fechamento.py:39-53,1920-1932` — a guarda cadastrada na cópia contém somente 09/2026.
-- `app/folha/export.py:668-708`, `app/ponto/services/fechamento.py:1832-1838` — consultar os juízes existentes de entrega e tranca para delimitar o ato autorizado.
-- `app/ponto/management/commands/recalcular_fechamento.py:110-132` — utilizar a porta mensal existente após a prova da reversão.
-
-leis lidas:
-
-- MENOS-E-MAIS — cura mínima no instrumento existente. `CLAUDE.md:175-180`.
-- L-007 — escritor canônico e trilha. `app/docs/LEIS.md:65`.
-- L-095 — dinheiro diário lavrado e compartilhado pelos leitores. `app/docs/LEIS.md:115`.
-- L-105 — instrumento em pouso próprio. `app/docs/LEIS.md:133`.
-- L-113 — recálculo, preservação do TXT anterior e respeito à guarda vigente. `app/docs/LEIS.md:160`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`.
-- L-114 — certificação por casos em banco de teste. `app/docs/LEIS.md:159`.
-- FOCO-NO-TXT, item 5 — reversão anterior ao recálculo de 11 e 12, conforme `x_2_aval_foco.txt:7-8` fornecido no pedido.
-
-Round-trip executado, hashes e situação efetiva das empresas em PROD: [nao verificado].
-
-perguntas de lei: 0
-
-_6201 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6202 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
