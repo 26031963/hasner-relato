@@ -1,7 +1,122 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 11:22** · publicado em **21/12/2026 11:23** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:24** · publicado em **21/12/2026 11:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 11:24 · sessao 6d6ab75b3730 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar aval e despachar fatia 1/2 na primeira vaga prevista | onde: app/folha/views.py:162
+
+## 1. Conferência do aval
+
+**Aval confere, com ajuste de redação em “TODA volta”.**
+
+- O desdobramento em duas fatias respeita o escopo literal do corte Ronald. A obra já está registrada no BACKLOG. [CLAUDE.md:31](CLAUDE.md:31), [CLAUDE.md:207](CLAUDE.md:207), [app/docs/BACKLOG.md:2537](app/docs/BACKLOG.md:2537).
+- A fatia 2/2 preserva o aval de 28/11: medir também a competência anterior enquanto estiver sem TXT vigente, usando a autoridade existente. O `--rollout` atualmente seleciona somente a competência corrente. [app/docs/PROMPTS.md:3238](app/docs/PROMPTS.md:3238), [app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:80](app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:80).
+- **934 s conferidos**, equivalentes a 15 min e 34 s, para `selo_leitores_no_mesmo_numero`. O custo adicional da fatia 2/2 permanece [nao verificado]. [app/config/crons_duracao.json:87](app/config/crons_duracao.json:87).
+- A fatia 1/2 tem defeito funcional demonstrável no código, corte explícito e apetite definido de duas voltas. Cabe na obra existente, considerando as emendas à ENTRADA-DE-OBRA. [app/folha/views.py:162](app/folha/views.py:162), [app/docs/CORTES.md:868](app/docs/CORTES.md:868), [app/docs/CORTES.md:927](app/docs/CORTES.md:927).
+
+Contagem do anexo coerente internamente. Empresa 4, competências 11 e 12, dois cliques, duas conferências verdes, zero TXT, zero colaboradores e zero minutos de diferença reportada. Fonte: `x_1_aval.txt:3-4`. Confirmação independente em produção [nao verificado].
+
+## 2. Defeito confirmado
+
+`gerar_dominio_txt` chama `abrir_a_porta` e, quando recebe a mensagem de bloqueio, retorna para `folha:exportar` sem parâmetros. O destino explícito é preservado por `resposta_acao`. [app/folha/views.py:155](app/folha/views.py:155), [app/folha/views.py:162](app/folha/views.py:162), [app/core/respostas.py:175](app/core/respostas.py:175).
+
+Sem os parâmetros GET, `_seletores_folha` deixa a empresa sem seleção e assume mês e ano do calendário. A causa descrita no aval está confirmada. [app/folha/views.py:88](app/folha/views.py:88).
+
+Já existem rota de estado e atualização a cada cinco segundos durante a conferência. A fatia pode aproveitar essa infraestrutura. [app/folha/urls.py:25](app/folha/urls.py:25), [app/templates/folha/_estado_da_porta.html:1](app/templates/folha/_estado_da_porta.html:1).
+
+## 3. As duas telas
+
+| Tela | Origem do POST |
+|---|---|
+| `folha:index` | [app/templates/folha/index.html:87](app/templates/folha/index.html:87) |
+| `folha:exportar` | Formulário produzido pela prévia carregada em [app/templates/folha/exportar.html:30](app/templates/folha/exportar.html:30) e montado em [app/folha/views.py:464](app/folha/views.py:464). |
+
+A prévia também é carregada no index. Portanto, há duas telas e dois sítios produtores de formulário a conferir. [app/templates/folha/index.html:96](app/templates/folha/index.html:96), [app/folha/views.py:466](app/folha/views.py:466).
+
+## 4. Censo das voltas
+
+São **10 retornos explícitos** em `gerar_dominio_txt`, oito dos quais apontam para a exportação.
+
+| Situação | Linha |
+|---|---|
+| Sem permissão | [views.py:129](app/folha/views.py:129) |
+| Método diferente de POST | [views.py:131](app/folha/views.py:131) |
+| Competência ou empresa inválida | [views.py:142](app/folha/views.py:142) |
+| Conferência bloqueia | [views.py:162](app/folha/views.py:162) |
+| Integração inválida | [views.py:171](app/folha/views.py:171) |
+| Sem fechamento | [views.py:196](app/folha/views.py:196) |
+| Todos retidos por HE, com link de volta | [views.py:274](app/folha/views.py:274) |
+| Sem eventos | [views.py:275](app/folha/views.py:275) |
+| Layout inválido | [views.py:281](app/folha/views.py:281) |
+| Download do TXT | [views.py:320](app/folha/views.py:320) |
+
+**Redação a corrigir:** toda volta à exportação com empresa e competência válidas deve preservar o trio. As recusas de acesso e entradas inválidas seguem suas guardas. O sucesso entrega o arquivo por download. [app/folha/views.py:128](app/folha/views.py:128), [app/folha/views.py:138](app/folha/views.py:138), [app/folha/views.py:304](app/folha/views.py:304).
+
+Testes existentes relevantes para o RED e a regressão: [nao verificado]
+
+- Clique, disparo e retorno da conferência — [test_porta_sem_beco.py:69](app/folha/tests/test_porta_sem_beco.py:69).
+- Segundo clique com TXT — [test_porta_sem_beco.py:393](app/folha/tests/test_porta_sem_beco.py:393).
+- Seletores das duas telas — [test_volta_do_fechamento.py:125](app/folha/tests/test_volta_do_fechamento.py:125).
+- Atualização automática do estado — [test_porta_estado_na_tela.py:54](app/folha/tests/test_porta_estado_na_tela.py:54).
+- Retenção integral por HE — [test_he_retem_so_o_colab.py:312](app/folha/tests/test_he_retem_so_o_colab.py:312).
+- POST inválido — [test_post_sanitizado_folha.py:19](app/folha/tests/test_post_sanitizado_folha.py:19).
+
+Execução dos testes [nao verificado]. [nao verificado]
+
+## 5. Invalidação de TXT — leitura à parte
+
+**Reabrir período não resolve.** A ação desativa a tranca, registra motivo e autoria, devolve chamados à fila e fechamentos ao estado aberto. [app/ponto/services/fechamento.py:1791](app/ponto/services/fechamento.py:1791).
+
+A invalidação tem escritor único, motivo obrigatório, data, autoria na trilha e preservação do conteúdo e hash. O chamador de produção encontrado é `regerar_txt_dominio`, que substitui o TXT anterior. [app/folha/models.py:143](app/folha/models.py:143), [app/folha/management/commands/regerar_txt_dominio.py:127](app/folha/management/commands/regerar_txt_dominio.py:127).
+
+Falta expor uma ação administrativa autorizada que invoque esse escritor com motivo e usuário. Há também um detalhe a resolver nessa eventual ação: o histórico filtra pelo registro mais recente, enquanto `competencia_entregue` considera a invalidação sem substituta. [app/folha/urls.py:20](app/folha/urls.py:20), [app/folha/models.py:192](app/folha/models.py:192), [app/folha/export.py:703](app/folha/export.py:703).
+
+A lei responde:
+
+- **L-092:** proteção da competência exportada, conforme suas emendas. [app/docs/LEIS.md:127](app/docs/LEIS.md:127).
+- **L-113:** permite correção conforme a guarda, preservando TXT anterior, trilha e aviso ao DP. [app/docs/LEIS.md:160](app/docs/LEIS.md:160), [app/docs/LEIS.md:161](app/docs/LEIS.md:161).
+- **O99:** estabelece substituição com hash e invalidação pela porta, preservando o anterior. [app/docs/BACKLOG.md:1435](app/docs/BACKLOG.md:1435).
+
+**DECIDIDO PELA LEI ENTRADA-DE-OBRA: registrar a leitura no RELATO, sem abrir obra de invalidação.** O anexo não apresenta caso real de TXT emitido por engano [nao verificado]. Aplica-se a saída existente e a avaliação de impacto. [CLAUDE.md:233](CLAUDE.md:233), [app/docs/CORTES.md:927](app/docs/CORTES.md:927).
+
+## 21/12 11:23 · sessao 302192aa7bde · PORTA-MEDE-A-QUE-VAI-SAIR · leitura · origem=Code
+
+RESUMO: achado | proximo: aviso e lista ao DP | onde: app/folha/models.py:143
+
+### (a) Reabrir período resolve?
+
+**Não.** A reabertura exige permissão e motivo, registra a auditoria, desativa a tranca e devolve os fechamentos aprovados ao estado aberto. A `ExportacaoDominio` permanece intacta. (`app/ponto/views.py:1546-1574`, `app/ponto/services/fechamento.py:1791-1811`)
+
+A competência continua exportada enquanto houver TXT vigente válido, conforme o juiz `competencia_entregue`. (`app/ponto/services/fechamento.py:1894-1903`, `app/folha/export.py:700-706`)
+
+### (b) O que falta para invalidar pela tela?
+
+- Já existe o escritor único `invalidar`, com motivo obrigatório, data, autoria, antes/depois e preservação do conteúdo e hash. (`app/folha/models.py:143-171`)
+- Falta expor a ação ao administrador autorizado. O histórico oferece apenas download e PDF. O comando `regerar_txt_dominio` invalida o anterior quando registra um substituto. (`app/templates/folha/historico_exportacoes.html:26-32`, `app/folha/management/commands/regerar_txt_dominio.py:118-129`)
+- Para cumprir integralmente a LEI-AKITA 7, falta garantir autoria obrigatória e atomicidade entre invalidação e auditoria. Hoje `por=None` é aceito e uma falha na auditoria pode ser engolida. (`CLAUDE.md:26-28`, `app/folha/models.py:143-170`, `app/core/observ.py:94-110`)
+- Há outro achado de código. O juiz da competência reconhece a revogação sem substituta, mas o histórico ainda classificaria esse arquivo como vigente e ofereceria seu download. (`app/folha/export.py:703-706`, `app/folha/models.py:203-226`, `app/folha/views.py:578-605`)
+
+### (c) Qual lei responde?
+
+- **L-092 — NÃO RESPONDE à invalidação.** “COMPETENCIA EXPORTADA NAO MUDA O GRAVADO”. Disciplina o gravado, com alcance posteriormente restringido às competências guardadas. (`app/docs/LEIS.md:127`, `app/docs/LEIS.md:161`)
+- **L-113 — RESPONDE à substituição.** “Se o export ficou diferente, refaz.” Preserva a versão anterior e a trilha. A autorização para revogação isolada pelo administrador permanece sem definição expressa nessa lei. (`app/docs/LEIS.md:160`)
+- **O99 — RESPONDE à invalidação com substituição.** “TXT novo com hash, anterior invalidado pela porta e nunca apagado”. Prevê correção comprovada antes do pagamento/importação e encaminhamento da diferença ao DP depois do pagamento. (`app/docs/BACKLOG.md:1435`)
+
+A semântica da revogação sem substituta já está implementada no juiz K6, que passa a considerar a competência não entregue. (`app/folha/export.py:668-706`)
+
+### (d) ENTRADA-DE-OBRA — três perguntas
+
+1. **Já faz?** A substituição com invalidação existe. A revogação isolada tem suporte no modelo, faltando a ação humana pela tela. (`app/folha/models.py:143-171`, `app/folha/urls.py:20-36`)
+2. **Quanto afeta?** O caso de origem registra dois cliques, zero TXT e zero colaboradores afetados (anexo fornecido `x_1_aval.txt:3-4`). Impacto específico de TXT gerado por engano: **[nao verificado]**.
+3. **Cabe na origem?** Aviso e lista ao DP permitem tratar a ocorrência operacional, verificando se houve importação ou pagamento. A alteração efetiva de vigência exige o escritor existente. (`CLAUDE.md:175-180`, `app/docs/BACKLOG.md:1435`, `app/folha/models.py:143-171`)
+
+**DECIDIDO PELA LEI ENTRADA-DE-OBRA-1112-1620: saída simples, aviso e lista ao DP | contestável.** Falta impacto comprovado para abrir obra. (`CLAUDE.md:233-238`)
+
+**Histórico total:** TXT gerados [nao verificado]. TXT invalidados [nao verificado].
+
+
 
 ## 21/12 11:22 · sessao aef9f42817d6 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -2943,117 +3058,4 @@ Os demais números da sonda são aritmeticamente compatíveis com os agregados f
 
 Nenhum teste executado nem arquivo alterado. Resultados dos REDs e dados individuais de produção [nao verificado]. [nao verificado]
 
-## 21/12 10:20 · sessao 4855c51e7288 · - · - · origem=Ronald (tmux)
-
-Censo concluído por leitura estática.
-
-- **Resolver dia**: o formulário envia POST para `ponto:veredito_celula`, com `colab`, `data`, `motivo` e `veredito=trabalhou`. O despachante ensaia em memória, escreve a combinação vencedora por `flip_tipo` e `registrar_batida`, recompõe o turno, fecha o fio e registra a trilha. `app/templates/ponto/partials/_veredito_dia.html:47-54`, `app/ponto/urls.py:58`, `app/ponto/views.py:3611-3625`, `app/ponto/services/veredito_celula.py:398-501,526-537`.
-- **Cron e fila humana**: `avaliar_fila` compartilha `grade_dia`, `dia_perfeito` e `com_flips`. Julga o antes/depois do flip e possui fallback existente pela célula. A fila mostra os humanos e o contador de automáticos. O cron das 07:49 usa `--competencia --apply`, escreve os flips aprovados pelo escritor existente e registra ocorrências. `app/ponto/services/flip_auto.py:258-328`, `app/ponto/views.py:3544-3555`, `app/config/crons.py:756`, `app/ponto/management/commands/flip_automatico.py:33-91`.
-- **Proteção do cron**: comparar o conjunto de `(pk,tipo)` que chegaria à escrita. Uma quantidade igual pode esconder substituição de candidatos. A classificação também pode mudar pela passagem ao fallback. `app/ponto/services/flip_auto.py:310-327`, `app/ponto/management/commands/flip_automatico.py:38-50`.
-- **Leitores do contrato de grade**: calendário, PDF, fechamento, espelho e mapa de divergência também chamam `grade_espelho_janela`. Preservar a semântica das leituras reais, com a alimentação de batidas de ensaio explicitamente localizada. `app/escala/utils.py:2488-2507`, `app/colaboradores/services/calendario.py:442-449`, `app/relatorios/pdf_espelho.py:276-285`, `app/ponto/services/fechamento.py:597-607`, `app/ponto/services/espelho.py:508-513`, `app/ponto/management/commands/mapa_divergencia.py:39-41`.
-
-**REDs propostos pela porta**
-
-Fixture real de banco `TestCase`, adaptando `app/ponto/tests/test_veredito_celula.py:19-44` e o POST com toast de `app/ponto/tests/test_veredito_view.py:60-74`. Escala sintética 06–18, pausa 14–15, ambos os dias de trabalho, competência aberta, usuário admin autorizado, célula com DNA dos marcos. O ciclo efetivo e as flags das batidas de col502 não estão demonstrados [nao verificado]. Materializar os turnos antes do POST e afirmar a existência da linha fechada e suas duas bordas, conforme `app/ponto/tests/test_nucleo_recompute.py:58-68`.
-
-- 09/12: `06:00 E, 18:02 S` → `06:00 E, 14:00 S, 15:00 E, 18:02 S`. Exatamente duas novas.
-- 13/12: `06:01 E, 13:01 S, 18:11 S` → `06:01 E, 13:01 S, 14:01 E, 18:11 S`. Exatamente uma nova; ausência de `15:00`.
-
-Horários e resultados esperados provêm do aval raspado [nao verificado em execução]. Afirmar toast de sucesso, identidade/horários/tipos das reais preservados, batidas novas manuais de intervalo aprovadas pelo admin e repetição idempotente. `app/ponto/services/veredito_celula.py:483-501`, `app/ponto/tests/test_veredito_celula.py:51-62`.
-
-Mutantes que devem morrer: usar turno gravado durante ensaio, aceitar sobras, completar pela hora fixa quando há ponta real, retipar/mover batidas reais para obter sucesso, escrever quantidade indevida de marcas e ampliar o conjunto de flips automáticos. `app/ponto/services/simular_dia.py:5-23`, `app/ponto/services/veredito_celula.py:429-471`, `app/ponto/services/flip_auto.py:310-327`.
-
-Nenhum teste executado e nenhuma alteração na cópia. [nao verificado]
-
-## 21/12 10:18 · sessao 43722904486a · NOTURNO-NAO-APURADO · leitura · origem=Code
-
-RESUMO: achado | proximo: corrigir o mock de 5 pontas e atualizar as 8 expectativas pelo aval de 17/12 | onde: app/ponto/tests/test_ramo2b_c2_base_da_he.py:492; app/docs/CORTES.md:766
-
-## 1. Autópsia dos 14 vermelhos
-
-Há duas causas distintas. Os seis ERROR decorrem de uma incompatibilidade de aridade. Os oito FAIL decorrem da recuperação da entrada autorizada pelo corte de 17/12. `app/ponto/motor_calculo_v2.py:1981-1989,3084,3541`
-
-### Seis ERROR
-
-O mock em `app/ponto/tests/test_ramo2b_c2_base_da_he.py:492` devolve cinco elementos. O diff passou a exigir seis nos motores 12x36 e Comercial, acrescentando a entrada da base da HE. `app/ponto/motor_calculo_v2.py:3084-3085,3541-3542`
-
-| Teste e subcasos | Regra que protege | [nao verificado]
-|---|---|
-| `test_RED_pausa_que_cruza_o_marco_abate_so_a_parte_da_base` — 12x36 e Comercial (2) | Integral 760, base 700, pausa na base 20, indenização 40. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:514-522` |
-| `test_RED_pausa_que_cruza_o_marco_com_previsto_zero_preserva_a_base_bruta` — 12x36 e Comercial (2) | Com previsto zero, o piso incide sobre a base bruta de 720 minutos. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:529-533` |
-| `test_a_pausa_que_comeca_ou_termina_no_marco_fica_do_lado_certo` — 07:00–07:20 e 06:40–07:00 (2) | Gozo dentro da base de 0 e 20 minutos, indenização de 60 e 40, respectivamente. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:535-543` |
-
-**Veredito pela regra:** os seis casos protegem a L-031, a L-032, o art. 71 §4 da CLT e a decisão específica RAMO2-B-C2-RESPOSTA-PAUSA-2611-1600. A evidência de x_2 termina no desempacotamento, antes da apuração da pausa. Violação dessas regras pelos seis ERROR [nao verificado]. `app/docs/LEIS.md:79,82,117`; `app/docs/PROMPTS.md:3071`
-
-### Oito FAIL
-
-A linha causal comum é `e, fe = entrada, 0.0`, em `app/ponto/motor_calculo_v2.py:1982`. Ela recupera a entrada integral, conservando `_e_he` como início da base da HE. A saída mantém o alcance anterior do RAMO2-B. `app/ponto/motor_calculo_v2.py:1952-1959,1978-1989`
-
-| Teste e subcasos | Mecanismo da falha | [nao verificado]
-|---|---|
-| `test_RED_as_duas_pontas_juntas_nao_geram_HE` (1) | Recupera 9 minutos antes das 19h. Trabalhado 666 → 675; base líquida 660. A asserção de HE zero passou antes do FAIL. `app/ponto/tests/test_janela_he_saida.py:82-91` |
-| `test_RED_so_a_entrada_18h51_conta_do_marco` (1) | Recupera os mesmos 9 minutos, sem cauda de saída. Trabalhado 660 → 669. `app/ponto/tests/test_janela_he_saida.py:100-104` |
-| `test_pausa_colada_na_entrada_efetiva_e_a_mesma_do_motor` — 12x36 e Comercial (2) | Entrada 18:40 recuperada acrescenta 20 minutos brutos e 10 de pausa descontada. Trabalhado 780 → 790; pausa 20 → 30; base 700 e indenização 40. `app/ponto/tests/test_ramo2b_c2h_saida.py:228-256`; `app/ponto/motor_calculo_v2.py:3090-3126,3557-3584` |
-| `test_segmentos_descontam_a_pausa_colada_na_entrada_efetiva` — 12x36 e Comercial (2) | Entrada efetiva passa de 19:00 para 18:40. O intervalo integral passa a começar às 18:50. O FAIL ocorre antes da medição dos segmentos. `app/ponto/tests/test_ramo2b_c2h_saida.py:266-283`; `app/ponto/motor_calculo_v2.py:3092-3095,3557-3560` |
-| `test_releitura_e_alimentacao_seguem_desconto_do_motor` — fim 00:00 e 07:00 (2) | O carimbo da pausa passa de 19:00–19:20 para 18:50–19:20. O FAIL antecede a releitura e a alimentação. `app/ponto/tests/test_ramo2b_c2u_escopo.py:38-58`; `app/ponto/motor_calculo_v2.py:3092-3105` |
-
-## 2. Julgamento pela regra — L-110
-
-**Os oito FAIL guardam expectativas de entrada superadas pelo aval vigente.** O corte ENTRADA-IGUAL-SAIDA-V2-1712-1915 autoriza a entrada anterior ao marco no trabalhado e no noturno, para turnos que cruzam a meia-noite no 12x36 e no Comercial. `app/docs/CORTES.md:766`
-
-A autorização alcança inclusive as antecipações diurnas das fixtures. O critério escrito é o horário do **turno previsto**, cuja autoridade verifica `hf <= hi`. `app/escala/servico_jornada.py:104-111`
-
-A L-097 continua exigindo classificação da HE pela janela. As regras de pausa dentro da base e indenização continuam aplicáveis pela L-031, L-032 e pelo aval de 26/11. `app/docs/LEIS.md:79,82,117`; `app/docs/PROMPTS.md:3071`
-
-Portanto, restaurar os oito números antigos pelo motor violaria o corte posterior. Certificá-los novamente exige aplicar a regra vigente, conforme a L-110. `app/docs/CORTES.md:766`; `app/docs/LEIS.md:138`
-
-## 3. Menor ajuste para recuperar a inteira
-
-**Nos seis ERROR**, alterar uma linha da fixture:
-
-`app/ponto/tests/test_ramo2b_c2_base_da_he.py:492`
-
-```diff
-- return_value=(entrada, saida, 0, 0, marco)
-+ return_value=(entrada, saida, 0, 0, marco, entrada)
-```
-
-A entrada da fixture já coincide com o marco das 19h. Todas as asserções permanecem válidas pela regra. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:474-477,514-543`
-
-**Nos oito FAIL**, atualizar as expectativas e os comentários pela emenda autorizada.
-
-| Local | Expectativa derivada da regra vigente |
-|---|---|
-| `app/ponto/tests/test_janela_he_saida.py:90,103` | Trabalhado 675 e 669. Preservar HE zero. |
-| `app/ponto/tests/test_ramo2b_c2h_saida.py:256` | `(790, 700, 30, 40)`. Preservar HE zero na releitura. |
-| `app/ponto/tests/test_ramo2b_c2h_saida.py:272-283` | Entrada 18:40, pausa 18:50–19:20. Medidas integral/base 790/700, pausas 30/20, divergências zero. |
-| `app/ponto/tests/test_ramo2b_c2u_escopo.py:42-58` | Pausa carimbada desde 18:50 nos dois casos. Até 00:20, `(340, 0)`; até 07:20, `(730, 30)`. |
-
-Valores derivados dos portões de desconto e das duas pontas da base. `app/ponto/motor_calculo_v2.py:3088-3126,3545-3584`; `app/ponto/calculador/alimentacao.py:152-185`; `app/ponto/calculador/periodo.py:759-773`
-
-Preservar integralmente as testemunhas:
-
-- **Col200, par cru:** uma única parcela de `180 × 8/7` minutos legais, sem duplicação na releitura. `app/ponto/tests/test_o280_bateria_da_lei.py:5585-5611`
-- **Folga noturna:** 240 minutos de relógio, adicional pela régua cadastrada, bloqueio de HE preservado. `app/ponto/tests/test_he100_dia_sem_previsto.py:370-395`
-- **Entrada noturna:** 390 minutos trabalhados e noturnos, base 360, HE zero, teto de pontualidade respeitado e controle dos regimes excluídos. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:326-365`
-
-O menor ajuste identificado para os 14 vermelhos está nos testes. O retorno efetivo ao verde e a inteira integrada [nao verificado]. [nao verificado]
-
-## 4. Dinheiro se a e5b pousar como está
-
-| Classe de dia | Efeito deduzido do código |
-|---|---|
-| Folga noturna bloqueada, HE pendente ou recusada | Passa a pagar adicional noturno. Trabalhadas, FT pagável e HE continuam zeradas pelo bloqueio. `app/ponto/motor_calculo_v2.py:1660-1678` |
-| Mesmo par cru repetido na mesma jornada de folga bloqueada | Adicional contado uma vez. Na fixture sintética do col200, 205,7143 minutos legais. `app/ponto/motor_calculo_v2.py:2764-2776`; `app/ponto/tests/test_o280_bateria_da_lei.py:5585-5598` |
-| Turno que cruza com entrada antecipada | Aumenta o trabalhado líquido e, quando houver sobreposição noturna, o adicional conforme CCT. A HE continua calculada pela base recortada. `app/ponto/motor_calculo_v2.py:1092-1115,3088-3133,3545-3588` |
-| Antecipação diurna dos oito FAIL | Aumenta o trabalhado líquido. A própria cabeça recuperada está fora da faixa noturna das 22h–05h. `app/ponto/motor_calculo_v2.py:82-119`; `app/ponto/tests/test_janela_he_saida.py:82-104` |
-
-O adicional chega à lavratura e à rubrica 25 do TXT. O fator de redução é 8/7 ou 1 conforme o cadastro. `app/ponto/services/dia_pago.py:203,238-240`; `app/folha/export.py:437-462`; `app/ponto/motor_calculo_v2.py:1110-1115`
-
-**Ressalva de alcance monetário:** recuperar a entrada pode fazer o par ultrapassar o gatilho de desconto de pausa de 360 minutos no 12x36 ou 240 no Comercial. Nessa classe limítrofe, a pausa dentro da base passa a ser descontada e a HE pode cair indiretamente. Isso merece conferência pelo alcance do aval, que destina a entrada recuperada ao trabalhado e ao noturno. `app/ponto/motor_calculo_v2.py:3099-3115,3563-3573`; `app/docs/CORTES.md:766`
-
-O registro anterior do corte indica 9 colaboradores e 862 minutos de noturno na competência 11. `app/docs/CORTES.md:766` O impacto efetivo da e5b nas competências 11 e 12, os valores em reais, a unidade dos 205 minutos de produção do col200 e a incidência da classe limítrofe [nao verificado].
-
-**Conclusão:** corrigir o contrato do mock, adequar as oito expectativas à regra já autorizada e conferir o efeito limítrofe antes do pouso. A base normativa está nos cortes existentes, observada a L-117. `app/docs/CORTES.md:755,766`; `app/docs/LEIS.md:140`
-
-_6158 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6160 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
