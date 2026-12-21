@@ -1,7 +1,121 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 21:41** · publicado em **20/12/2026 21:41** (UTC-3)
+> Ultima resposta processada: **20/12/2026 21:48** · publicado em **20/12/2026 21:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 21:48 · sessao a2d9d3cad897 · DIA-DA-BATIDA-JUIZ-UNICO · sonda · origem=Code
+
+RESUMO: achado | proximo: construtor jan4 restrito à retirada de 1 derivação | onde: app/ponto/propositor.py:361-369
+
+## 1. A sonda completou?
+
+**Sim. `completa: 1`.** A saída raspada de `d7.py` registra 1.016 colaboradores processados em cada uma das três competências, conforme o critério de aceite do anexo `x_1`.
+
+O erro da versão anterior era de sonda. A concatenação de lista com tupla em `exemplo()` foi corrigida com `chain()`. A exceção efetivamente responsável pelo rc=1 anterior permanece [nao verificado]. `x_1_d7.py:348-355`, conforme diagnóstico anexado.
+
+A execução independente em PROD e a identidade Git da cópia permanecem [nao verificado].
+
+## 2. Medida por competência
+
+Todos os números abaixo vêm da saída raspada fornecida de `d7.py`.
+
+### Completude posicional
+
+Valores em **colaboradores / dias / minutos previstos**. `app/ponto/propositor.py:341-369`, `app/ponto/turnos.py:2992-3055`, `app/escala/utils.py:2395-2485`.
+
+| Indicador | 10/2026 | 11/2026 | 12/2026 |
+|---|---:|---:|---:|
+| Completos atual | 332 / 4.718 / 2.527.737 | 333 / 4.720 / 2.532.202 | 324 / 4.308 / 2.250.465 |
+| Completos juiz | 333 / 4.717 / 2.527.755 | 332 / 4.729 / 2.537.972 | 324 / 4.316 / 2.257.353 |
+| 1 → 0 | 6 / 8 / 3.870 | 8 / 9 / 4.440 | 3 / 5 / 720 |
+| 0 → 1 | 7 / 7 / 3.888 | 15 / 18 / 10.210 | 6 / 13 / 7.608 |
+| Delta total | 13 / 15 / 7.758 | 22 / 27 / 14.650 | 9 / 18 / 8.328 |
+| Efeito das retratadas | 11 / 13 / 6.858 | 21 / 26 / 14.230 | 8 / 15 / 6.888 |
+| Efeito de dia no universo apurável | 2 / 2 / 900 | 1 / 1 / 420 | 1 / 3 / 1.440 |
+
+Dos **60 dias** com mudança de veredito, **54 (90%)** decorrem da diferença de universo das retratadas. Restam **6 dias e 2.760 minutos previstos** atribuíveis à mudança de pertencimento mantendo o universo apurável. `app/ponto/turnos.py:2992-3055`.
+
+### Turnos abertos e reconciliador
+
+Valores em **colaboradores / dias de consulta / turnos / minutos previstos**. `app/chamados/reconciliador.py:90-116`.
+
+| Indicador | 10/2026 | 11/2026 | 12/2026 |
+|---|---:|---:|---:|
+| Turnos abertos | 181 / 451 / 495 / 182.786 | 184 / 396 / 416 / 175.528 | 327 / 646 / 664 / 308.981 |
+| Abertos completos atual | 34 / 105 / 126 / 44.052 | 19 / 31 / 34 / 12.648 | 16 / 36 / 36 / 14.600 |
+| Abertos completos juiz | 32 / 103 / 124 / 42.672 | 17 / 29 / 32 / 11.988 | 16 / 36 / 36 / 14.600 |
+| Abertos afetados, 1 → 0 | 2 / 2 / 2 / 1.380 | 2 / 2 / 2 / 660 | 0 |
+| Abertos afetados, 0 → 1 | 0 | 0 | 0 |
+| Janelas consultadas | 189 / 829 / 529 / 296.654 | 189 / 729 / 430 / 275.838 | 327 / 1.077 / 680 / 419.500 |
+| Janelas vetadas atual | 35 / 169 / 126 / 65.486 | 18 / 49 / 34 / 16.676 | 17 / 57 / 39 / 21.940 |
+| Janelas vetadas juiz | 33 / 166 / 124 / 64.106 | 16 / 45 / 32 / 16.016 | 17 / 57 / 39 / 21.940 |
+| Vetada → visível | 2 / 3 / 2 / 1.380 | 2 / 4 / 2 / 660 | 0 |
+| Visível → vetada | 0 | 0 | 0 |
+
+São **4 turnos que ganham visibilidade em 7 janelas**, envolvendo 2.040 minutos previstos dos turnos afetados. `app/chamados/reconciliador.py:90-116`.
+
+### R7a e R7b
+
+Valores em **colaboradores / dias / batidas / minutos previstos**. `app/ponto/propositor.py:277-369`, `app/ponto/turnos.py:1864-1880,3027-3055`.
+
+| Indicador | 10/2026 | 11/2026 | 12/2026 |
+|---|---:|---:|---:|
+| R7a | 104 / 797 / 799 / 30.180 | 103 / 840 / 841 / 28.080 | 110 / 837 / 837 / 40.680 |
+| R7b | 179 / 2.361 / 4.341 / 1.484.904 | 187 / 2.531 / 4.605 / 1.606.824 | 202 / 2.395 / 4.332 / 1.494.652 |
+| R7a com delta 1 → 0 | 0 | 0 | 0 |
+| R7b com delta 0 → 1 | 0 | 0 | 0 |
+| R7a remoção isolada muda veredito | 0 | 0 | 0 |
+| R7b inclusão isolada muda veredito | 0 | 0 | 0 |
+
+### Exposição financeira
+
+O juiz de competência entregue exige TXT vigente. `app/folha/export.py:668-707`.
+
+| Indicador | 10/2026 | 11/2026 | 12/2026 |
+|---|---:|---:|---:|
+| Dias afetados em competência entregue | 0 | 0 | 0 |
+| Dias afetados com fechamento exportado | 0 | 0 | 0 |
+| Dias afetados com matrícula no TXT vigente | 0 | 0 | 0 |
+| Matrícula indeterminada | 0 | 0 | 0 |
+| Comparações de TXT realizadas | 0 | 0 | 0 |
+
+`comparacoes_txt: []` nas três competências. O delta de conteúdo do TXT, os minutos efetivamente corrigidos e o dinheiro exportado errado permanecem **[nao verificado]**. A montagem do TXT opera sobre o fechamento gravado. `app/folha/export.py:802-857`.
+
+## 3. Testemunhas e RED
+
+**Zero testemunhas produtivas pelos indicadores de remoção ou inclusão isolada de R7a/R7b.** Os seguintes exemplos raspados demonstram a divergência de pertencimento, todos com veredito `false → false`. `app/ponto/propositor.py:361-369`, `app/ponto/turnos.py:3027-3055`.
+
+| Caso | colab_id | Dia |
+|---|---:|---|
+| R7a | 27 | 2026-10-16 |
+| R7a | 27 | 2026-11-05 |
+| R7a | 27 | 2026-12-09 |
+| R7b | 27 | 2026-09-21 |
+| R7b | 27 | 2026-10-21 |
+| R7b | 27 | 2026-11-22 |
+
+O construtor tem os seguintes casos de regra para preparar:
+
+- **R7a.** Cadastro vigente com turno na véspera terminando às 07h de D, seguido de jornada diurna em D. A saída das 07h pertence a D−1 pelo mapa de PKs. Preparar D com furo de entrada e marca próxima à saída esperada. O coletor atual pode preencher indevidamente ambos os slots. Pelo juiz, D permanece incompleto. `app/ponto/propositor.py:341-369`, `app/ponto/turnos.py:3027-3055`. Alcançabilidade pela porta real [nao verificado].
+- **R7b.** Cadastro noturno, entrada em D e saída em D+1. Conferir que ambas as PKs pertencem a D e alimentam o coletor. Preservar o resultado conservador para slots que atravessam a meia-noite. `app/ponto/turnos.py:3027-3055`, `app/ponto/propositor.py:287-294,361-369`.
+
+**Há uma testemunha funcional adicional de D7:** colab_id **327**, dia **2026-09-26**, com veredito `false → true`. A marca das 00h pertence a 25/09 e as outras quatro pertencem a 26/09, todas apuráveis. O caso permite propor um RED de pertencimento fora do recorte específico das 07h. O cadastro exato desse colaborador permanece [nao verificado]. `app/ponto/propositor.py:307-338,361-369`, `app/ponto/turnos.py:3027-3055`.
+
+## 4. Decisão pela ENTRADA-DE-OBRA
+
+| Pergunta | Resposta |
+|---|---|
+| JÁ FAZ? | O juiz existe. O coletor ainda deriva o dia civil por conta própria. `app/ponto/propositor.py:361-365`, `app/ponto/turnos.py:3027-3055` |
+| QUANTO AFETA? | Efeito de dia em 2, 1 e 1 colaboradores por competência. Zero mudanças isoladas R7a/R7b e zero exposição a TXT vigente. Abaixo do corte de dez. `CLAUDE.md:233-237`, `app/docs/CORTES.md:752` |
+| CABE EM SAÍDA EXISTENTE? | A lista ao DP atende casos de dado. A derivação paralela permanece uma dívida estrutural expressamente abrangida pela DIA. `app/docs/LEIS.md:124`, `app/docs/CORTES.md:786-791` |
+
+**Decisão: segue construtor jan4 exclusivamente pela obrigação estrutural do contrato x_2.** O número que decide essa obrigação é **1 sítio de derivação B1 ainda existente**, registrado na catraca. `app/core/tests/test_medida_turno_do_par.py:229,287`, `app/docs/CORTES.md:788-791`.
+
+Os **6 dias de efeito de pertencimento, zero REDs isolados R7a/R7b e zero exposição financeira encontrada** determinam o encerramento de qualquer cura adicional pela medida. Vale o teto de uma fatia, um sítio e uma volta, com RED pela regra antes da alteração. `CLAUDE.md:14-24,233-237`, `app/docs/CORTES.md:752,922`.
+
+A lista integral ao DP por colab_id/dia permanece [nao verificado], pois a saída fornecida contém agregados e amostras.
+
+Nenhum arquivo foi criado, editado ou apagado.
 
 ## 20/12 21:41 · sessao 94e456edf670 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
 
@@ -3472,163 +3586,4 @@ Verificação exclusivamente por leitura, sem subagentes, execução de testes o
 
 A identidade Git da cópia, indisponível como repositório, e a incidência dos bloqueios em produção estão [nao verificado].
 
-## 20/12 20:59 · sessao 2e5a4a4ccb22 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: lacuna | proximo: fechar o RED e medir o delta funcional de D7 sobre a main | onde: app/ponto/propositor.py:365
-
-# BRIEF — DIA-DA-BATIDA-JUIZ-UNICO — jan4
-
-**Papel:** Codex construtor, em cópia da main HEAD. A INTERVALO está fechada sem pouso e a DIA ocupa a primeira posição da raia PRODUTO, respeitada a precedência dos instrumentos. `app/docs/CORTES.md:920`, `app/docs/BACKLOG.md:8-9,2025`.
-
-A identidade do HEAD informado [nao verificado]. A cópia disponibilizada não contém metadados Git.
-
-## 1. Escopo decidido pela medida
-
-**D7 é o único item remanescente como obrigação estrutural.** A saída de D2–D6 está registrada expressamente no RELATO. A sonda x_3 encerra D1. `app/docs/RELATO.md:801`, `x_3_sonda_2012d.md:8`.
-
-A jan4 fica limitada à conferência e à retirada da derivação própria de dia em `dia_posicional_completo`, condicionada à prova pela regra. O delta produtivo dessa troca permanece [nao verificado]. `app/ponto/propositor.py:341-369`, `app/docs/CORTES.md:788-791`.
-
-### Medida por competência
-
-Valores em **colaboradores/dias de fato**, conforme as sondas fornecidas. Reprodução independente em produção [nao verificado].
-
-| Item | 10/2026 | 11/2026 | 12/2026 | Natureza da medida |
-|---|---:|---:|---:|---|
-| D1 | 0/0 | 0/0 | 0/0 | Parcial encontrado após completar a auditoria. |
-| D2 | 508/5.009 | 533/4.126 | 496/4.007 | Chamados persistidos. |
-| D3 | 525/4.941 | 566/4.965 | 527/5.454 | Disputas com fato. |
-| D3 | 176/682 | 265/1.080 | 367/1.958 | Órfãos regularizáveis. |
-| D4 | 12/360 | 12/372 | 12/360 | Limite potencial de exposição em dias de calendário. |
-| D5 | 0/0 | 0/0 | 0/0 | Efeito produtivo direto. |
-| D6 | 510/4.625 | 547/4.461 | 491/4.408 | Perguntas de hora. |
-| D6 | 0/0 | 0/0 | 0/0 | Mudança de veto encontrada. |
-| D7 | 181/451 | 184/396 | 325/647 | Turnos abertos. |
-| D7 | 34/105 | 19/31 | 16/36 | Dias completos pelo coletor atual. |
-| D7 | 189/829 | 189/729 | 325/1.077 | Janela do reconciliador. |
-| D7 | 35/169 | 18/49 | 17/56 | Janela vetada pelo coletor atual. |
-
-Fonte: `x_2_sonda_2012b.md:23-48`, `x_3_sonda_2012d.md:8`.
-
-Em D7, os minutos previstos dos turnos abertos são 182.786, 175.528 e 310.381, respectivamente. Minutos efetivamente corrigidos, exportações comprovadamente erradas e diferença funcional entre os coletores permanecem [nao verificado]. `x_2_sonda_2012b.md:33-50`.
-
-## 2. ENTRADA-DE-OBRA e MENOS-E-MAIS
-
-Aplicar as perguntas de entrada, a saída simples existente, o corte de dez colaboradores e a separação por dono da L-099. `CLAUDE.md:159-180,233-237`, `app/docs/CORTES.md:752,862-865,922`, `app/docs/LEIS.md:124`.
-
-| Item | Decisão e destino |
-|---|---|
-| **D1** | **SAI.** Os 530 atos auditados e as 381 pendências classificadas resultaram em zero parciais nas três competências. Defeito estrutural residual segue ao ESMERIL. `x_3_sonda_2012d.md:8`, `app/ponto/services/veredito_celula.py:490-535`. |
-| **D2** | **SAI.** A exposição foi medida, mas o envio indevido de push permanece [nao verificado]. A classe histórica tem dona, O-OUTBOX-PUSH-ANTES-DO-COMMIT. `app/docs/BACKLOG.md:2251`, `app/ponto/management/commands/detectar_ausencias.py:790-799`. |
-| **D3** | **SAI.** A regularização do acervo cabe à porta existente. Os três casos sem âncora forte seguem em lista ao DP, pela L-099. A proteção transacional dos transportes vai à O-OUTBOX. `app/chamados/services/disputa_emissao.py:845-893,2054-2086`, `app/chamados/services/pergunta_no_app.py:275-297`. |
-| **D4** | **SAI.** Os 12 colaboradores por competência representam exposição potencial. Ocorrência efetiva [nao verificado]. A restauração da instância era condição da atomicidade introduzida na jan3. Saldo estrutural ao ESMERIL. `app/ponto/services/veredito_celula.py:513-524`, `app/colaboradores/signals.py:86-102`. |
-| **D5** | **SAI como construção.** A fábrica existente atende à regra. A prova pela porta real acompanha a obra que voltar a exercer esse caminho. `app/chamados/services/fabrica_da_celula.py:180-222`. |
-| **D6** | **SAI.** Zero casos elegíveis encontrados. Cobertura do ramo legado fica no ESMERIL, vinculada à futura alteração da testemunha. O produtor atual já impede pergunta de hora sem dia forte. `app/chamados/services/materializacao.py:913-929`, `app/chamados/tests/test_plantio_noturno_mais1.py:198-208`. |
-| **D7** | **FICA como obrigação estrutural.** Existe juiz canônico para a pergunta. Retirar o cálculo próprio do leitor pertence à própria DIA. Qualquer cura adicional depende da medida do delta. `app/ponto/propositor.py:341-369`, `app/ponto/turnos.py:3027-3055`, `app/docs/CORTES.md:788-791`. |
-
-### Apetite da jan4
-
-Teto proposto para este contrato **uma fatia, um sítio de derivação, uma volta construtora**. O teto específico anterior da jan4 [nao verificado]. A exigência do teto escrito já consta do corte vigente de entrada. `app/docs/CORTES.md:922`.
-
-## 3. Arquivos da construção
-
-| Arquivo | Intervenção |
-|---|---|
-| `app/ponto/propositor.py:341-369` | Fazer `dia_posicional_completo` consumir a atribuição canônica por PK do juiz existente. |
-| `app/chamados/tests/test_turno_aberto_veto_posicional.py:17-60` | RED de pertencimento na virada, controles de veto e furo real. |
-| `app/core/tests/test_medida_turno_do_par.py:131-132,229,287,518-550` | Registrar a diminuição real da catraca e a composição restante. |
-| `app/ponto/tests/test_contract_no_batida_date.py:313-314,410,432-437` | Retirar do inventário a ocorrência efetivamente eliminada pelo código. |
-
-**Leitor a conferir:** `app/chamados/reconciliador.py:90-116`, que exige a completude posicional pelo dia de cada turno aberto.
-
-**Autoridade:** `app/ponto/turnos.py:3027-3055`. Consumir `dia_das_batidas`, selecionando as PKs pertencentes ao dia consultado. Preservar ordenação, slots e o caráter conservador da segunda opinião. `app/ponto/propositor.py:277-338`.
-
-## 4. Zonas invioláveis
-
-- `app/ponto/motor_calculo_v2.py` permanece fora dos arquivos da jan4. Qualquer intervenção exige o **! de Ronald** correspondente ao sítio e à regra. O aval dos 14 sítios da dívida possui escopo delimitado. `CLAUDE.md:118-139`, `app/docs/CORTES.md:788-791,850-855`.
-- Preservar batida de chão, seus escritores, CPF e nome completo, convenção de fuso, fonte única da grade, DNA congelado da célula e universo de batidas apuráveis. `CLAUDE.md:118-139`.
-- Preservar as regras de cálculo, vínculos, escalas e gravado de competência exportada. `CLAUDE.md:118-139`, `app/docs/CORTES.md:791,922`.
-
-D7 pode ser executado integralmente fora do motor. `app/ponto/propositor.py:341-369`, `app/ponto/turnos.py:3027-3055`.
-
-## 5. RED-CERTO
-
-Escrever os casos antes da alteração, demonstrar o vermelho na main pela asserção da regra e obter controle verde após a cura. Neutralizar na preparação as guardas que possam produzir falso verde. `CLAUDE.md:20-21,37-45`, `app/docs/PROMPTS.md:3224-3225`.
-
-### Casos da jan4
-
-| Caso | Resposta exigida |
-|---|---|
-| R7a — saída da véspera | Uma saída civilmente às 07h de D, reclamada pelo turno de D−1, não completa os slots de D. |
-| R7b — pertencimento na virada | Uma marca reclamada pelo turno de D é selecionada pelo dia atribuído pelo juiz, inclusive quando ocorrida em D+1. |
-| C7a — controle completo | Dia diurno posicionalmente completo continua derrubando a premissa do turno aberto. |
-| C7b — furo real | Turno realmente incompleto conserva a cobrança. |
-| C7c — conservador | Caso noturno ambíguo e caso sem dia conservam o comportamento previsto. |
-| C7d — universo | Marca retratada permanece fora do universo apurável. |
-
-Preparar as marcas e os turnos pela produção real, conferir o mapa de PKs e exercer o consumidor do reconciliador. `app/ponto/turnos.py:3027-3055`, `app/ponto/propositor.py:277-369`, `app/chamados/reconciliador.py:90-116`, `app/chamados/tests/test_turno_aberto_veto_posicional.py:49-60`.
-
-Alcançabilidade e execução dos novos REDs [nao verificado].
-
-### REDs retirados da jan4
-
-- R1–R4, relativos ao rollback do Resolver e dos avisos, acompanham a questão transacional da O-OUTBOX e a eventual retomada de D1. `app/ponto/services/veredito_celula.py:490-535`, `app/docs/BACKLOG.md:2251`.
-- R5 acompanha o saldo de D4 no ESMERIL. `app/colaboradores/signals.py:86-102`.
-- R6 acompanha a cobertura legada de D6. `app/chamados/services/materializacao.py:913-929`.
-
-A presença do arquivo novo da jan3 `test_guarda_f6_dia_julgado.py` na base da construção [nao verificado]. Ele não foi localizado na cópia consultada.
-
-## 6. Mutantes
-
-Substituições literais propostas para a implementação de D7.
-
-| Mutante | Troca | Prova |
-|---|---|---|
-| M1 | `dias.get(b.pk) == dia` → `_tzp.localdate(b.timestamp) == dia` | R7a/R7b |
-| M2 | `dias.get(b.pk) == dia` → `b.pk in dias` | R7a |
-| M3 | `return bool(r['confiavel'] and r['furo_tipo'] is None)` → `return True` | C7b/C7c |
-| M4 | `return bool(r['confiavel'] and r['furo_tipo'] is None)` → `return False` | C7a |
-
-Sítio e controles. `app/ponto/propositor.py:365-369`, `app/chamados/tests/test_turno_aberto_veto_posicional.py:49-60`.
-
-P1–P3 do laço original seguem à O-OUTBOX, P4 sai com D1, P5 acompanha D4 e P6 acompanha D6. `app/ponto/management/commands/detectar_ausencias.py:790-799`, `app/chamados/services/disputa_emissao.py:2054-2086`, `app/ponto/services/veredito_celula.py:513-524`, `app/chamados/services/materializacao.py:913-929`.
-
-Morte dos mutantes [nao verificado].
-
-## 7. F4 e catraca no mesmo rebase
-
-O RELATO atribui expressamente F4 ao registro da catraca no rebase. A volta jan3 apresentou seis vermelhos decorrentes da baixa de 47 para 46 derivações. `app/docs/RELATO.md:1193,1315`.
-
-A leitura executou o censo AST real em memória, sem escrita, sobre 804 arquivos. A substituição lexical simulada da ocorrência-alvo confirmou:
-
-| Contador | Antes | Simulação |
-|---|---:|---:|
-| Pareadores | 9 | 9 |
-| Derivações de dia | 47 | 46 |
-| B1 | 44 | 43 |
-| B2 | 165 | 164 |
-| Ocorrência em `dia_posicional_completo` | 1 | 0 |
-
-A única retirada foi a derivação B1 de `ponto/propositor.py::dia_posicional_completo`. A identidade do conjunto restante foi conservada na simulação. `app/core/medida_turno_do_par.py:335-445`, `app/core/tests/test_medida_turno_do_par.py:518-550`.
-
-Os valores esperados dos dois `id_restante` não constam do envelope transcrito. Sua igualdade literal permanece [nao verificado].
-
-**Portão da volta:**
-
-- Remedir pela função real depois da implementação, retirando exclusivamente as ocorrências extintas.
-- Atualizar números, sítios e ocorrências no mesmo rebase. `app/core/tests/test_medida_turno_do_par.py:131-132,229,287,518-550`.
-- Preservar as provas históricas de F4. `app/ponto/tests/test_instrumentos_dia_do_turno.py:114-184`, `app/ponto/tests/test_selo_f4_universo_do_dia.py:68-119`, `app/chamados/tests/test_selo_f4_fatia4.py:87-153`.
-- Exigir RED-CERTO, mutantes mortos, volta e inteira verdes sobre a mesma base. `app/docs/PROMPTS.md:3224-3225`, `CLAUDE.md:307`.
-
-A catraca da implementação futura e a suite da jan4 permanecem [nao verificado]. [nao verificado]
-
-## 8. LEI-AKITA
-
-`LEI-AKITA: origem=propositor.dia_posicional_completo, testemunha=turnos.dia_das_batidas, RED=test_turno_aberto_veto_posicional.py, quem-mais-le=chamados.reconciliador, juizes novos=0, padrao=juiz unico`
-
-`CLAUDE.md:10-24,58-65`, `app/docs/GLOSSARIO.md:12`, `app/docs/LEIS.md:146`.
-
-**Lacuna final:** falta o delta funcional de D7 nas competências 10/11/12 para autorizar eventual cura adicional pela medida. A conferência estrutural da catraca tem alvo delimitado e verificável na cópia. `app/docs/CORTES.md:752,788-791`, `x_2_sonda_2012b.md:64`.
-
-Nenhum arquivo foi criado, alterado ou apagado nesta leitura. O brief foi entregue em texto, conforme a restrição da tarefa.
-
-_5957 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5958 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
