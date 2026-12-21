@@ -1,7 +1,113 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 02:09** · publicado em **21/12/2026 02:09** (UTC-3)
+> Ultima resposta processada: **21/12/2026 02:11** · publicado em **21/12/2026 02:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 02:11 · sessao 1cfea7772f72 · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | proximo: encerrar pela saida (3), encaminhar K1 a ORDEM-CADASTRO-CELULA | onde: x_8_placar.txt:2
+
+## 1. Achados
+
+**BLOQUEIA 1 — RED da BASE inválido como prova comportamental.**
+
+O controle passou 463 testes, mas o RED apresentou somente três erros em 0,001 s. Os três módulos importam entidades introduzidas pela própria m11. A falha é compatível com erro de importação. O traceback exato está [nao verificado]. A exigência de RED comportamental permanece sem comprovação. [nao verificado]
+
+`x_8_placar.txt:1-2`, `app/folha/tests/test_competencia_ja_paga.py:23-24`, `app/folha/tests/test_competencia_paga_lote2.py:16-18`, `app/folha/tests/test_consumidores_competencia_paga.py:27`, `CLAUDE.md:21`.
+
+**FILA 1 — Consulta redundante no C11.** Quando a competência anterior está aberta, a seleção consulta K10 e o C11 consulta novamente a mesma tripla. São quatro consultas em vez de duas para essa mesma pergunta. Impacto temporal e violação de teto específico [nao verificado].
+
+`app/ponto/services/he_pendente_lavrado.py:344`, `app/escala/services/cadastro_realidade.py:644-648`, `app/folha/services/competencia_paga.py:53-59`.
+
+**FILA 2 — Consulta redundante no F1.** `marcos_da_competencia` consulta K6 e depois K10 consulta K6 novamente, inclusive quando o primeiro resultado já confirmou exportação. Impacto temporal [nao verificado].
+
+`app/ponto/management/commands/materializar_turnos.py:38-44`, `app/ponto/services/fechamento.py:1899`, `app/folha/services/competencia_paga.py:65`.
+
+**FILA 3 — Portão LU2-06 permanece pendente.** Uma competência marcada externamente pode sair da cobrança enquanto a espinha continua consultando K6. A prévia também omite o contador `paga_fora`. O destino dos chamados excluídos, a lista do DP e a medida de sombra estão [nao verificado].
+
+`app/chamados/models.py:416`, `app/chamados/services/fio.py:1655`, `app/chamados/services/cobranca_folha.py:70`, `app/chamados/views_cobrar.py:107-115`, `app/docs/CORTES.md:652`.
+
+## 2. Escopo literal e travas
+
+Pelos diffs fornecidos, as novas aquisições explícitas de Empresa estão restritas a:
+
+| Porta | Evidência |
+|---|---|
+| Marcar | `app/folha/services/competencia_paga.py:109` |
+| Desfazer | `app/folha/services/competencia_paga.py:131` |
+| Carga | `app/folha/management/commands/carregar_competencias_pagas.py:102` |
+| Reversão da carga | `app/folha/management/commands/carregar_competencias_pagas.py:153` |
+
+Após adquirir a Empresa, essas portas leem e escrevem a marca e sua trilha estrita. Nenhuma adquire explicitamente outro dono. `app/folha/services/competencia_paga.py:110-144`, `app/core/observ.py:138-154`.
+
+B4 preserva o encerramento diante de cabeça existente e identifica os novos itens por `col<ID>`. O mutante incremental não está na produção fornecida. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:125-144`.
+
+Os diffs fornecidos preservam o motor e as fronteiras de trava do vivo. Juiz adicional ao K10 autorizado não identificado. Comparação independente com a BASE e o motor [nao verificado].
+
+## 3. Carga e desfazimento
+
+**Confere.**
+
+- Um atomic por Empresa, planejamento sob a trava e saída antes da próxima Empresa. `app/folha/management/commands/carregar_competencias_pagas.py:100-110`.
+- Unicidade parcial da marca ativa e retorno idempotente da marca existente. `app/folha/models.py:96-100`, `app/folha/services/competencia_paga.py:109-121`.
+- Manifesto efetivo apurado pelo UUID persistido. Reversão pela interseção de UUID, tripla e marca ativa. `app/folha/management/commands/carregar_competencias_pagas.py:113-118,134-157`.
+
+O ciclo anterior com `gerar_celulas` fica eliminado pelas fronteiras explícitas. Se o cron detém E2 e espera E1, a carga consegue concluir E1 antes de solicitar E2. `app/ponto/management/commands/gerar_celulas.py:323-352`, `app/ponto/portas/celula.py:280-285`, `app/folha/management/commands/carregar_competencias_pagas.py:100-110`. Ciclos envolvendo locks implícitos [nao verificado].
+
+Os dois REDs da carga usam `TransactionTestCase`, callbacks `on_commit`, falha na segunda trilha de E2 e conferência do rerun. A unidade transacional é efetivamente testada. `app/folha/tests/test_competencia_ja_paga.py:431,458-538`.
+
+## 4. Consumidores e dinheiro
+
+| Consumidor | Autoridade conferida |
+|---|---|
+| Cobrança | `app/chamados/services/cobranca_folha.py:68` |
+| Retrato HE | `app/ponto/services/he_pendente_lavrado.py:344` |
+| Central HE | `app/ponto/services/gestao_he.py:479` |
+| Ponta pequena | `app/ponto/services/ponta_pequena.py:62`, `app/ponto/portas/he.py:396` |
+| K9 | `app/folha/export.py:731` |
+| Geração de células, via K9 | `app/ponto/management/commands/gerar_celulas.py:184` |
+| C11 | `app/escala/services/cadastro_realidade.py:647` |
+| Abandono | `app/ponto/management/commands/marcar_abandono_provisorio.py:100` |
+| Tela do TXT, releitura instrumental | `app/folha/views.py:158` |
+| Relatórios, via central | `app/templates/relatorios/index.html:127` |
+| F1 | `app/ponto/management/commands/materializar_turnos.py:40` |
+| Pauta | `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101` |
+
+K10 delega a vigência ao K6 e consulta a marca ativa. K9 conserva a autoridade individual do holerite. Nenhum segundo predicado de pagamento foi identificado nesses consumidores. `app/folha/services/competencia_paga.py:53-70`, `app/folha/export.py:731-739`.
+
+**Deltas identificáveis pelos testes sintéticos:** [nao verificado]
+
+- TXT aberto, competência 10/2026, corte alterado de 21 para 15 antes da trava. A data da falta exportada passa a ser 17/09 em lugar de 18/10, mantendo uma falta no cenário apresentado. `app/folha/tests/test_competencia_paga_lote2.py:115-134`.
+- Marca externa sem TXT. O fechamento continua autorizando recálculo, de 123 para 0 horas na fixture, conforme o comportamento autorizado. `app/folha/tests/test_competencia_paga_lote2.py:137-146`, `app/docs/RELATO.md:1692`.
+- Vigia TXT conserva a eleição pelo maior `(gerado_em, pk)`, usando o acervo já carregado. `app/folha/models.py:234-264`, `app/folha/services/vigia_txt.py:200-215,300`.
+
+Alteração monetária real, hash da 09, quantidade de colaboradores afetados e valores de competências exportadas ou abertas [nao verificado].
+
+## 5. Migration e escritor único
+
+A 0014 depende da 0013 presente na cópia. Seus campos, FKs e unicidade parcial correspondem ao modelo. A reversão retira o modelo do estado da migration, preservando fisicamente o histórico. A reaplicação confere colunas, índice parcial e FKs. `app/folha/migrations/0014_competenciapagaforadosistema.py:10-95`, `app/folha/models.py:77-100`.
+
+Admin delega integralmente às portas de marcação e desfazimento. O censo reconhece escrita direta, aliases e `super().save_model`. Os selos exercitam essas mutações. `app/folha/admin.py:37,48-56`, `app/core/portas.py:512`, `app/core/censo_escritas.py:609-629`, `app/folha/tests/test_chokepoint_folha_gate.py:91-162`.
+
+## 6. Placar e classes de regressão
+
+| Mutante | Resultado informado e motivo compatível com o teste | [nao verificado]
+|---|---|
+| M1 | 2 falhas, commits por Empresa. `app/folha/tests/test_competencia_ja_paga.py:476,511` |
+| M2 | 2 falhas, ausência da trava. `app/folha/tests/test_competencia_ja_paga.py:269,541` |
+| M3 | 2 falhas, marca externa deixa de proteger a anterior. `app/folha/tests/test_consumidores_competencia_paga.py:113,123` |
+| M4 | 1 falha, imputação pelo nome. `app/folha/tests/test_consumidores_competencia_paga.py:339` |
+| M5 | 1 falha, backfill indevidamente permitido. `app/folha/tests/test_consumidores_competencia_paga.py:527` |
+
+Todos os cinco mutantes apresentam falhas de teste, sem erros registrados no placar. O RED da BASE constitui a exceção bloqueante. `x_8_placar.txt:2-7`. [nao verificado]
+
+A volta integral informa 21.194 testes, zero vermelhos e ruff zero. `x_9_volta.txt:1`. [nao verificado]
+
+Segundo juiz e campo com duplo significado não identificados nos trechos examinados. Os relógios dos testes de janela estão congelados e os testes de commit usam competências fixas. `app/folha/tests/test_consumidores_competencia_paga.py:77,525`, `app/folha/tests/test_competencia_ja_paga.py:476-478`. Censo temporal integral [nao verificado].
+
+**Destino:** teto atingido. Encerrar conforme saída (3), com K1 destinado à ORDEM-CADASTRO-CELULA, seguindo o aval. `x_6_aval_v2.md:4`, `app/docs/CORTES.md:922`.
+
+Revisão somente em leitura. A janela `app/folha/export.py:580-740` excedeu a dieta solicitada.
 
 ## 21/12 02:09 · sessao 007d87423561 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1683,78 +1789,4 @@ O ganho adicional com reaproveitamento dos payloads, sondas Python pelo forno e 
 
 O PRINCIPIO preserva cura na origem, RED primeiro e escopo literal. `CLAUDE.md:171-174`. Os cortes posteriores conferidos mudam precedência e ordenação da VM, mantendo a bateria de host do instrumento. `app/docs/CORTES.md:834-838,899,921`.
 
-## 21/12 01:30 · sessao 875370b2686d · O38 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 0 | proximo: encerrar sem pouso pelo teto da dz16 | onde: app/chamados/services/acoes_disputa.py:35
-
-## 1. Desfecho factual — aprovado
-
-O delta dz15 → dz16 preserva integralmente o bloco que decide autoria, contagem, reaproveitamento, folga e prova de batida. `validacao.py:1326-1360`.
-
-As provas permanecem:
-
-- Autoria, espelho e contagem após intervenção de outro administrador. `test_validar_diz_o_desfecho.py:625-629`.
-- Preservação do registro nos 16 cenários de K6 e espera_163. `test_validar_diz_o_desfecho.py:647-721`.
-- Reaproveitamento, folga e retratação. `test_validar_diz_o_desfecho.py:775-874`.
-
-Nenhum enfraquecimento dessas asserções identificado no delta fornecido.
-
-## 2. Aviso das irmãs
-
-| Superfície | Parecer | Evidência |
-|---|---|---|
-| Inline | Recibo factual | `views_cobrar.py:230-253` |
-| Lote | Recibo factual | `validacao.py:1436-1467` |
-| Copiloto | Repassa o recibo | `_copiloto.html:256-261` |
-| Chat | Repassa o recibo | `views_ia.py:206-208` |
-| Detalhe | Frase antiga | `views.py:534` |
-| Fio | Frase antiga | `services/fio.py:891` |
-
-**BLOQUEIA 1 — contrato do recibo incompleto nos consumidores expressamente exigidos pelo item 2.**
-
-Detalhe e fio chamam `aviso_das_irmas` sem `releitura=True`. Recebem a formulação no presente, acompanhada da causa e da ação sugerida. `acoes_disputa.py:35-36`, `validacao.py:1027-1033`.
-
-Contraexemplo concreto: uma irmã recusada por competência aprovada produz nesses consumidores a frase `seguem sem gravar:`, seguida do diagnóstico do catálogo. O próprio teste exige essa forma antiga para detalhe e fio, reservando a identificação temporal da tentativa aos agregadores. `test_validar_diz_o_desfecho.py:966-977`, `catalogo/recusa.py:54-58`.
-
-Classifico pelo descumprimento textual do recibo exigido no item 2. A atualidade da causa entre tentativas concorrentes permanece matéria do B1 remetido ao ESMERIL.
-
-## 3. Limpeza — aprovado
-
-A busca na cópia encontrou zero referências restantes a `motivos_no_ato` e aos dois mutantes retirados. O acumulador conserva apenas o erro nominal. `validacao.py:1268-1284`.
-
-Os dublês c45 e resolver_f1a perderam as adaptações específicas da fotografia. A c48 reutiliza o segundo. `test_saida_noturna_c45_sem_banco.py:88-89`, `test_resolver_f1a.py:48-52`, `test_saida_noturna_c48_sem_banco.py:12-20`.
-
-Nenhum leitor remanescente da chave removida foi encontrado.
-
-## 4. RED e mutantes
-
-| Prova | Parecer |
-|---|---|
-| RED | A frase da dz15 falha no novo requisito textual da linha 696. |
-| M1 | A remoção do PK compromete as asserções das linhas 695-696. |
-| M2 | A remoção da pendência relida compromete a linha 696. |
-
-As mutações correspondem aos requisitos do recibo. `e4c_f5_voltaD_mutantes.py:48-61`, `test_validar_diz_o_desfecho.py:695-705`.
-
-O placar registra 16 falhas do teste dos vetos em cada execução RED, M1 e M2. Os tracebacks individuais que confirmariam as linhas efetivamente atingidas estão [nao verificado]. `x_5_placar.txt:2-4`. [nao verificado]
-
-A volta fornecida registra 21.020 testes verdes e Ruff zero. `x_6_volta.txt:1`. [nao verificado]
-
-## 5. Classes de regressão
-
-| Classe | Parecer sobre o delta |
-|---|---|
-| Segundo juiz | Ausente. Mantém os juízes existentes. `validacao.py:1318-1323` |
-| Consulta extra | Retirada a consulta da fotografia. `validacao.py:889-896` |
-| Campo com dois significados | Ausente na redução. `validacao.py:1261-1284` |
-| Relógio fora da borda | Nenhuma leitura de relógio acrescentada pelo delta. `validacao.py:995-1034` |
-| Selo sem mordida | M1 e M2 apresentam falhas no placar. `x_5_placar.txt:3-4` |
-| Competência exportada | Veto K6 preservado antes da materialização. `materializacao.py:2150-2154` |
-
-Custo global de consultas, dados de produção e hash Git independente [nao verificado].
-
-**Saldo do laço:** B1 residual e pendências anteriores seguem ao ESMERIL, conforme `x_8_laco_dz15.md`, seção 4.
-
-Somente leitura. Houve uma solicitação de janela de 157 linhas, com saída truncada, acima do limite solicitado. Nenhum arquivo alterado.
-
-_6044 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6045 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
