@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 16:59** · publicado em **21/12/2026 16:59** (UTC-3)
+> Ultima resposta processada: **21/12/2026 17:01** · publicado em **21/12/2026 17:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 17:01 · sessao 913023e3cb05 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar o recorte e executar o ensaio na sombra | onde: bin/ensaio_reversao_o263_sombra.sh:174
+
+### Entrega
+
+- Ensaio integrado das competências 11 e 12, com foto real, recálculo, restore, conferência dos 28 derivados e rollback provocado. `bin/ensaio_reversao_o263_sombra.sh:174-222`
+- Porta canônica de recálculo `recalcular_fechamento_mes`. `app/ponto/services/fechamento.py:648`
+- **Guarda de produção intacta.** A opção (ii) usa a importação dos instrumentos expressamente prevista pela guarda, dentro do tenant preparado por `--rodar`. `bin/snapshot_o263_comp10.py:45-52`, `bin/sombra.sh:625-627`
+- Carga única em `setUpModule`, com encerramento imediato em caso de erro. `bin/tests/test_reversao_o263.sh:98-111`
+
+### Placar local
+
+| Caso | RC | Testemunha |
+|---|---:|---|
+| Controle | 0 | 14 testes em `bin/tests/test_reversao_o263.sh:483` |
+| RED `2bd2ef330` | 5 | Carga em `bin/tests/test_reversao_o263.sh:98` |
+| M1 — retirar `oraculo` | 1 | `bin/tests/test_reversao_o263.sh:250` |
+| M2 — trocar `x` por `w` | 1 | `bin/tests/test_reversao_o263.sh:283` |
+| M3 — substituir a guarda por `if False:` | 1 | `bin/tests/test_reversao_o263.sh:418` |
+| M4 — deslocar `conferir_restaurado` para fora do `atomic` | [nao verificado] | `bin/ensaio_reversao_o263_sombra.sh:164` |
+
+A falha de carga induzida separadamente em cada instrumento produziu RC 5, um erro de módulo e zero testes iniciados. `bin/tests/test_reversao_o263.sh:98-111`
+
+M4 será confrontado com uma foto cujo decimal tem três casas, provocando divergência após a escrita. A conferência posterior exige igualdade integral dos mensais e diários, inclusive IDs e carimbos. `bin/ensaio_reversao_o263_sombra.sh:140-164`
+
+### Comando exato para a sessão de sombra
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 bash /home/ronald/wt-codex-intervalo-pre-assinalado-contrato-121816/bin/ensaio_reversao_o263_sombra.sh /home/ronald/saas-hasner
+```
+
+Ensaio, pista Django e certificação pelo Code e verificador [nao verificado].
+
+LEI-AKITA: origem=bin/tests/test_reversao_o263.sh:98, testemunha=bin/sombra.sh:625, RED=bin/tests/test_reversao_o263.sh:98, quem-mais-le=app/ponto/tests/test_reversao_mensal.py:245, juizes novos=0, padrao=n/a (instrumento)
 
 ## 21/12 16:59 · sessao 3a895f83cdb2 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1072,23 +1108,4 @@ Os diffs fornecidos restringem as alterações ao motor, calculador e testes. Ca
 
 **Veredito:** permanece um bloqueio financeiro na decisão de pausa fixa com interseção vazia. A cura deve preservar explicitamente o zero dessa decisão e selar o excedente real pela regra. (app/ponto/motor_calculo_v2.py:2160-2164; app/docs/PROMPTS.md:3990)
 
-## 21/12 15:06 · sessao e8cbf56ab706 · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e verificação opus | onde: app/folha/views.py:355
-
-**B1 residual:** o polling reutiliza a renderização da prévia. Estado, contadores e retidos são atualizados no mesmo swap. O botão lê `universo['entram']`. (`app/folha/views.py:349-359`, `app/templates/folha/_estado_da_porta.html:39`)
-
-**Fila 1:** a guarda compartilhada utiliza `ano_ou`. Ano zero é recusado antes da classificação. (`app/folha/views.py:373-383`)
-
-| Item | RED esperado na BASE | Mutante |
-|---|---|---|
-| B1 | `test_poll_atualiza_elegibilidade_quando_o_retrato_de_he_muda` — contadores ausentes no fragmento e desatualizados no navegador. (`app/folha/tests/test_fechamento_para_folha.py:605-648`) | Remover `hx-target="closest .previa-porta"` do polling. |
-| Fila 1 | `test_poll_recusa_ano_zero_sem_erro` — classificação recebe ano inválido. (`app/folha/tests/test_fechamento_para_folha.py:656`, `app/ponto/janelas.py:28`) | Substituir `ano_ou` por `int_ou`, sem limite de ano. |
-
-**Verificação:** sintaxe Python, guarda `ano_ou` e `git diff --check` passaram. Suíte, RED e morte dos mutantes [nao verificado]. O ambiente não possui `django.test`. [nao verificado]
-
-LEI-AKITA: origem=app/folha/views.py:355, testemunha=app/folha/fora_da_folha.py:151, RED=app/folha/tests/test_fechamento_para_folha.py:560, quem-mais-le=app/templates/folha/exportar.html:62 e app/templates/folha/index.html:135, juizes novos=0, padrao=Single Source of Truth (app/docs/GLOSSARIO.md:11).
-
-Diff entregue na cópia.
-
-_6229 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6230 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
