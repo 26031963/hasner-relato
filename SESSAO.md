@@ -6,10 +6,27 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 01:58:24.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (9.3 MB). Acoes na janela: **316**.
+**Medido em 21/12/2026 02:04:03.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (9.6 MB). Acoes na janela: **333**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 02:03:58 | Bash |  | `C=logs/DIA-DA-BATIDA-JUIZ-UNICO/conferencia_par1; sed -n '1,3p;15,25p;75,85p;210,230p' $C/x_4_arquivos_obras_vivas.txt` |
+| 02:03:34 | Bash | Montar os anexos da conferencia do aval DIA-EM-PARALELO | `O=logs/DIA-DA-BATIDA-JUIZ-UNICO; C=$O/conferencia_par1; mkdir -p $C cat > $C/x_1_aval.txt <<'EOF' aval Ronald: DIA-EM-PARALELO-2112-0205 (21/12 02:05) -- corte Ronald; obra DIA-DA-BATIDA-JUIZ-UNICO. Muda so o ritmo das fatias de fora do motor. O resto do MOTOR-14-VOLTA-2112-0145 e do DIA-POR-CLASSE-2112-0055 vale como esta. Motivo: hoje a segunda classe so comeca depois que a primeira pousar, e ca ...` |
+| 02:02:07 | Bash | Armar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
+| 02:01:59 | Bash | Lancar a corrida da sonda EC141 e registrar o PAREI da divergencia | `V=logs/EC141-JORNADA-42H-1012-1110/listas_comp12/corrida; sed -i "4s#.*#for i in \$(seq 1920); do { ! pgrep -f 'sombra.sh --bloco' >/dev/null \&\& awk '{exit !(\$1<6)}' /proc/loadavg; } \&\& break; /usr/bin/sleep 15; done#" $V/lanca.sh; sed -n 4p $V/lanca.sh; bash -n $V/lanca.sh && setsid nohup bash $V/lanca.sh > $V/setsid.out 2>&1 < /dev/null & sleep 1; T=$(date +%H:%M); python3 - "$T" <<'EOF' im ...` |
+| 02:01:40 | Bash | Extrair o roteiro e montar a corrida da sonda com espera | `C=logs/EC141-JORNADA-42H-1012-1110/listas_comp12; V=$C/corrida; mkdir -p $V; awk '/^```python/{f=1;next} f&&/^```/{exit} f' $C/roteiro.md > $V/roteiro.py; wc -l $V/roteiro.py; python3 -c "import ast;ast.parse(open('$V/roteiro.py').read())" && echo ast-ok; grep -nE '\.save\(\|\.update\(\|\.delete\(\|create\(\|bulk_' $V/roteiro.py \| head cat > $V/lanca.sh <<EOF #!/bin/bash # EC141-SOLTA-E-MEDE item ...` |
+| 02:01:29 | Bash |  | `grep -n 'trancar\\|lock\\|flock' bin/sonda_leitura.sh \| head` |
+| 02:01:21 | Bash |  | `E=logs/EC141-JORNADA-42H-1012-1110; cat $E/sonda_1712b/corrida/lanca.sh; git branch -a --contains e306d1243 2>/dev/null \| head -3; git log --oneline -3 e306d1243` |
+| 02:01:10 | Bash |  | `C=logs/EC141-JORNADA-42H-1012-1110/listas_comp12; wc -c $C/roteiro.md; awk '/^```python/{f=1;next} /^```/{f=0} !f' $C/roteiro.md \| head -c 7000` |
+| 02:01:07 | Bash |  | `head -2 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bwqpag27z.output` |
+| 02:00:59 | Bash |  | `tail -4 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bwqpag27z.output` |
+| 01:59:49 | Bash | Registrar os casos do motor e armar a espera unica | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1] p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') i=next(k for k,l in enumerate(L) if 'colhido COMPETENCIA-PAGA-UM-JUIZ recorte_m11' in l) L.insert(i+1,f"- {T} colhido DIA-DA-BATIDA-JUIZ-UNICO casos_m14/r.rc (01:59 rc=0): 59 casos pela L-085 (sem nome): juiz certo 16, juiz errado 12, indecidivel 31; :2663 = 15 out ...` |
+| 01:59:30 | Read |  | `/home/ronald/saas-hasner/logs/DIA-DA-BATIDA-JUIZ-UNICO/casos_m14/r.md` |
+| 01:59:28 | Bash |  | `D=logs/DIA-DA-BATIDA-JUIZ-UNICO/casos_m14; wc -c $D/r.md; head -c 6000 $D/r.md` |
+| 01:59:25 | Bash |  | `head -3 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bjzzzgswx.output` |
+| 01:59:22 | Bash |  | `tail -4 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bjzzzgswx.output` |
+| 01:59:08 | Bash | Armar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
+| 01:59:01 | Bash |  | `tail -4 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bda52xgn4.output` |
 | 01:53:41 | Bash | Registrar o recorte m11 e armar a espera | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1] p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') i=next(k for k,l in enumerate(L) if 'DESPACHO EC141-SOLTA-E-MEDE-2112-0155' in l) L.insert(i+1,f"- {T} colhido COMPETENCIA-PAGA-UM-JUIZ recorte_m11/r.rc (01:53 rc=0): controle 463 OK; RED 3 erros (os 3 modulos novos de teste nao importam sem a producao: RED por imp ...` |
 | 01:53:31 | Bash |  | `O=logs/COMPETENCIA-PAGA-UM-JUIZ; cat $O/recorte_m11/r.rc $O/recorte_m11/placar.txt \| cut -c1-250; cat $O/volta_m11/r.rc 2>&1; cat /proc/loadavg` |
 | 01:53:26 | Bash |  | `python3 bin/rc_sem_colher.py; echo r=$?` |
