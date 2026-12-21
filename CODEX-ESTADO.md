@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 15:36** · publicado em **21/12/2026 15:36** (UTC-3)
+> Ultima resposta processada: **21/12/2026 15:49** · publicado em **21/12/2026 15:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 15:49 · sessao 8665b63118b4 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: corrigir a ordem de leitura no polling e testar a conclusão concorrente | onde: app/folha/views.py:383
+
+## Bloqueio
+
+**B1 residual — o último polling pode publicar elegibilidade desatualizada.**
+
+Contra-exemplo deduzido do código:
+
+1. O GET classifica um colaborador ainda retido por HE. (`app/folha/views.py:383`, `app/folha/export.py:1127`)
+2. O job corrige o retrato e conclui a conferência. (`app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:255-257`)
+3. O mesmo GET lê `PRONTA`, usando o universo obtido anteriormente. (`app/folha/views.py:418`, `:326-349`)
+4. O botão permanece bloqueado e o polling termina, apesar de existir colaborador elegível. (`app/templates/folha/_estado_da_porta.html:27-39`)
+
+A inversão elegível → retido também pode publicar a classificação anterior. O teste atual conclui a medição antes de solicitar o fragmento final, deixando essa intercalação descoberta. (`app/folha/tests/test_fechamento_para_folha.py:599-603`)
+
+**Cura:** ordenar a leitura do estado antes da classificação e exercitar a conclusão do job entre essas duas leituras. Ocorrência em produção [nao verificado].
+
+## Conferência da p6
+
+| Verificação | Resultado |
+|---|---|
+| Swap de estado, contadores e retidos | Verde estrutural nas duas telas. `views.py:418-480` | [nao verificado]
+| Descarte antes do swap | Verde. `_estado_da_porta.html:18-22` | [nao verificado]
+| Aninhamento de `.previa-porta` | Verde. Substituição por `outerHTML`. `_estado_da_porta.html:39` | [nao verificado]
+| GET sem `ver_folha` | 404 para usuário autenticado. `views.py:355-365` |
+| Ano zero | Curado. `views.py:370-375`, `core/sanitiza.py:34-35` |
+| Clique humano | Verde. `test_fechamento_para_folha.py:929-949` | [nao verificado]
+| LEI-AKITA 2 | Rótulo derivado da autoridade existente. `views.py:326-349` |
+
+O GET consulta a classificação, os dias retidos e a exportação vigente. O caminho examinado é de leitura. Custo real por poll [nao verificado]. (`app/folha/fora_da_folha.py:150-178`, `app/folha/export.py:700-706`, `app/folha/porta_export.py:1006-1019`)
+
+## Censo das dez voltas
+
+| Saída | Resultado | Evidência em `app/folha/views.py` |
+|---|---|---|
+| Sem permissão | Dashboard | :129 |
+| Método inválido | Exportar | :131 |
+| Entrada inválida | Guarda original | :143 |
+| Conferência ou divergência | Tripla preservada | :166 |
+| Integração inválida | Tripla preservada | :173 |
+| Sem fechamento | Tripla preservada | :196 |
+| Retenção integral por HE | HTML com volta parametrizada | :274 |
+| Sem eventos | Tripla preservada | :275 |
+| Layout inválido | Tripla preservada | :279 |
+| Sucesso | Attachment | :302-318 |
+
+A seleção efetiva continua limitada às empresas visíveis. (`app/folha/views.py:94-105`, `app/colaboradores/queries.py:78-87`)
+
+**B2 de p3 curado.** A recusa integral por HE grava uma única linha e devolve HTTP 200 com mensagem, dias, links e volta parametrizada, pelo endpoint comum às duas telas. Os defaults `redirect_htmx=False` e `corpo_html=None` conservam o comportamento dos demais chamadores. (`app/core/respostas.py:125-192`, `app/folha/tests/test_he_retem_so_o_colab.py:312-337`)
+
+## Fila 1
+
+O swap integral recria os elementos `<details>` fechados a cada polling, interrompendo a consulta de uma lista de retidos aberta pelo operador durante a conferência. (`app/folha/views.py:448-471`, `app/templates/folha/_estado_da_porta.html:39`). Reprodução independente no navegador [nao verificado].
+
+## Escopo e placar
+
+- A rota existente consta em `app/folha/urls.py:25`. Os diffs fornecidos respeitam a proibição de alterar `porta_export.py` e criar rotas. Comparação independente com o HEAD base [nao verificado], pois a cópia carece de metadados Git.
+- Controle verde, RED vermelho e M1–M11 mortos. (`x_4_placar.txt:1-13`) [nao verificado]
+- Volta integral de 21.193 testes com rc=0. (`x_5_volta.txt:19-21`, `:30-39`) [nao verificado]
+
+Execução independente dos testes e confirmação em produção [nao verificado]. [nao verificado]
 
 ## 21/12 15:36 · sessao 85be19c5ac80 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -685,13 +749,4 @@ Os links do Retrato levam à Central com o texto “Validar no fio”, enquanto 
 
 Selos pertinentes identificados em `app/chamados/tests/test_botao_do_dia_c17.py:43-53`, `app/folha/tests/test_os6_botao_do_dia_c4.py:72-99`, `app/folha/tests/test_os6_botao_do_dia_c2.py:297-324`, `app/ponto/tests/test_resolver_f1a_grade.py:182-196,221-229`, `app/folha/tests/test_retrato_destinos_no_core.py:66-97`.
 
-## 21/12 13:19 · sessao c7e39183a7d6 · - · - · origem=Ronald (tmux)
-
-- **O199 confirmada.** BACKLOG.md:1657 registra pouso `447bb013a`, aceite pela porta `declarar_dia` e fechamento do chamado.
-- **O246 confirmada.** BACKLOG.md:1681 registra backfill em lote, um ato por dia, competência aberta. Está fechada e arquivada desde 18/12, `[SEM PROVA]`.
-- **FOLGA-CONTESTA-DIZ-MANDAR-PARA-CADASTRO confirmada.** BACKLOG.md:1724 registra aval de 23/10 e fechamento sem construção em 11/12.
-- **Ressalva ao item 4.** O contador `escala_nao_descreve_o_dia` existe e inclui a folga validada que continua acusando. A inclusão na tela Cadastro x Realidade de cada dia permanece `[nao verificado]`. `app/chamados/services/vigia_fio.py:271-274`, `:419-427`, `:218-226`.
-- **Corrigir item 5.** INTERVALO-FILA-DO-OPUS existe em BACKLOG.md:2984, mas sua referência trata do aceite de folga fixa no template via `salvar_tipo` (`app/chamados/services/limbo_folgas.py:66-86`, `app/escala/models.py:356-360`). O aceite O199 lança a folga avulsa por outra porta (`app/ponto/services/declarar_dia.py:179-211`, `app/escala/folgas.py:318-361`). Recusa da O199 por intervalo `[nao verificado]`.
-- **FOCO preservado.** O registro pode preceder a execução posterior ao PODE-EMITIR, respeitando `app/docs/PROMPTS.md:4180` e `app/docs/RELATO.md:1-9`. A posição da TELA-DO-COLAB na fila da cópia permanece `[nao verificado]`.
-
-_6212 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6213 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
