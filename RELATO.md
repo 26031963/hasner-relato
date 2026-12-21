@@ -953,6 +953,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 21:40 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: sonda_d7b (d7.py corrigida em prod pelo envelope; decide construtor jan4 ou saida simples) -> Codex sonda
 - 21:44 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO volta_mi7a/r.rc (21:38 rc=1): vermelho -- 21121 testes, 1 FAIL do teste novo (test_implausivel_exige_motivo.py:418, rota detalhe_local: toast real 'vinculada a este chamado' em views.py:507, o teste espera o texto do modal_fio, fio.py:834); recorte_mi7a controle com o mesmo 1 FAIL; ruff 0
 - 21:44 DESPACHO P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO: construtor_mi7a2 (so o teste le a mensagem de cada rota; producao intocada; divergencia de texto entre rotas vai ao ESMERIL) -> Codex construtor (wt-codex-p14-...-210744 sobre 0e6b62aa9)
+- 21:48 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO construtor_mi7a2/r.rc (21:41 rc=0): achado, bloqueia 0, fila 1 -- so o teste: toast esperado por rota (views.py:507, fio.py:834); fila = texto divergente das duas rotas (ESMERIL); commit 08b75fdff na copia
+- 21:48 DESPACHO P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO: recorte_mi7a2 (controle, RED = services da main, M1-M5) + volta_mi7a2 -> pista; verif_mi7a2 -> Codex pela cadeia; recorte_mi7a/verif_mi7a superados quando gravarem rc
+- 21:50 colhido O38 recorte_dz12/r.rc (21:43 rc=0): controle verde, RED vermelho; volta_dz12 e verif_dz12 seguem pela cadeia
 - 22:01 colhido PISTA-PESO construtor_c10/r.rc (21:58 rc=0): uma linha no selo; test_rm_com_guarda.sh passou na copia. Volta e verificador da c10 em cadeia sobre d7c8be77d, na vez da VM.
 - 22:08 colhido O38 construtor_dz1/r.rc (22:02 rc=0): diff lido inteiro, cumpre as oito decisoes; commit b3607aa6a, juncao com a P14 e a REABRIR em 6681fdd11.
 - 22:08 DESPACHO O38: recorte com 8 mutantes e volta nas pistas -> Codex verificador verif_dz1, que abre so com os dois verdes.
