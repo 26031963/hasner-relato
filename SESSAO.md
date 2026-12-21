@@ -6,10 +6,20 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 16:27:23.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (3.8 MB). Acoes na janela: **158**.
+**Medido em 21/12/2026 16:32:22.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (3.9 MB). Acoes na janela: **168**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 16:28:26 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 16:28:13 | Bash | Commit do registro da decisão do laço | `bash bin/handoff_sessao.sh >/dev/null; git add app/docs/RELATO.md app/docs/BACKLOG.md app/docs/HANDOFF-SESSAO.md && git commit -q -F - <<'EOF' RELATO+BACKLOG: INTERVALO laco_tr4 -- DECIDIDO PELA LEI ENTRADA-COM-APETITE-V2 item (5): B reduzir, tr4 sem pouso verif_tr4 provou regressao de HE com duas pausas fixas no Comercial (motor_calculo_v2.py:3814); o LACO (c) disparou (mesmo arquivo, 1 -> 1) e o ...` |
+| 16:28:08 | Bash | Tira o pipe da célula do BACKLOG | `python3 - <<'EOF' p='app/docs/BACKLOG.md' L=open(p).read().split('\n') a='B reduzir \| contestavel -- candidata tr4' assert L[2937].count(a)==1 L[2937]=L[2937].replace(a,'B reduzir, contestavel -- candidata tr4') open(p,'w').write('\n'.join(L)) EOF sed -n 2938p app/docs/BACKLOG.md \| awk -F'\|' '{print NF}'; git diff --stat app/docs/BACKLOG.md` |
+| 16:28:04 | Bash | Aplica a decisão do laço no BACKLOG, RELATO e PROXIMO | `H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys h=sys.argv[1] p='app/docs/BACKLOG.md' L=open(p).read().split('\n') i=2937 assert L[i].startswith('\| INTERVALO-PRE-ASSINALADO-CONTRATO \|'), L[i][:60] c=L[i].split('\|') c[2]=(f' 21/12 {h} DECIDIDO PELA LEI ENTRADA-COM-APETITE-V2-2012-1905 item (5) (CORTES.md:927; apetite 3 voltas nesta linha, gastas 4: tr1-tr4): B reduzir \| contestavel -- ' 'ca ...` |
+| 16:27:52 | Bash |  | `sed -n 2938p app/docs/BACKLOG.md \| awk -F'\|' '{print NF; for(i=2;i<=4;i++) print i": "substr($i,1,140)}'` |
+| 16:27:37 | Bash |  | `sed -n 2938p app/docs/BACKLOG.md \| grep -oiE ".{200}(teto\|apetite\|voltas).{250}" \| head -5` |
+| 16:27:35 | Bash |  | `grep -n "\| INTERVALO-PRE-ASSINALADO-CONTRATO \\|^\| \*\*INTERVALO-PRE-ASSINALADO-CONTRATO" app/docs/BACKLOG.md \| cut -c1-120 \| head; grep -n "INTERVALO-SAI-DA-NOTURNO-2112-1245" app/docs/CORTES.md app/docs/PROMPTS.md \| cut -c1-120 \| head -3; cat logs/INTERVALO-PRE-ASSINALADO-CONTRATO/laco_tr4/x_5_aval_1245.txt \| cut -c1-1500` |
+| 16:27:33 | Bash |  | `sed -n 927p app/docs/CORTES.md \| fold -w 300 \| sed -n 2,12p; grep -n "INTERVALO-PRE-ASSINALADO-CONTRATO" app/docs/BACKLOG.md \| grep -i "apetite\\|volta" \| cut -c1-300 \| head -5` |
+| 16:27:30 | Bash |  | `sed -n 925,928p app/docs/CORTES.md \| cut -c1-700; echo ---; sed -n 2937p app/docs/BACKLOG.md \| cut -c1-900` |
+| 16:27:27 | Bash |  | `cat logs/INTERVALO-PRE-ASSINALADO-CONTRATO/laco_tr4/r.md` |
 | 16:23:57 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 16:23:51 | Bash | Despacha o laço Codex leitura da INTERVALO e registra | `O=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; L=$O/laco_tr4; mkdir -p $L; cp $O/verif_tr3/r.md $L/x_1_verif_tr3.md; cp $O/verif_tr4/r.md $L/x_2_verif_tr4.md; cp $O/construtor_tr4/brief.md $L/x_3_brief_tr4.md; git -C /home/ronald/wt-codex-intervalo-pre-assinalado-contrato-125651 diff 1e6bb5eb2 4dbab7e35 > $L/x_4_diff.patch; cp $O/construtor_tr4/x_2_aval_1245.txt $L/x_5_aval_1245.txt; ls -la $L/x_4_diff ...` |
 | 16:23:31 | Bash |  | `sed -n 1,30p logs/WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA/laco_c9/q.md \| cut -c1-250` |
