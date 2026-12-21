@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 17:03** · publicado em **21/12/2026 17:03** (UTC-3)
+> Ultima resposta processada: **21/12/2026 17:15** · publicado em **21/12/2026 17:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 17:15 · sessao b446b2151157 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: verde | fila 0 | proximo: encaminhar p8r ao pouso | onde: app/folha/views.py:147
+
+## 1. Recorte p8r conferido
+
+Os dois chamadores de produção de `bloco_do_estado` foram recuperados. O mock e o teste de contrato voltaram a ter produtor efetivo. L-111 satisfeita. (`app/folha/views.py:335`, `:396`, `app/folha/tests/test_raiox_dias_deriva.py:68`, `app/folha/tests/test_b1_portao_he_nasce_desligado.py:73`)
+
+O polling voltou ao bloco de estado a cada cinco segundos durante a conferência. Os formulários recuperaram os rótulos anteriores. Nenhum resíduo da sincronização retirada foi encontrado nos sítios examinados. (`app/templates/folha/_estado_da_porta.html:1`, `app/templates/folha/index.html:132`, `app/folha/views.py:462`)
+
+## 2. Censo das dez saídas
+
+| Situação | Resultado | Evidência |
+|---|---|---|
+| Sem permissão | Dashboard | `app/folha/views.py:129` |
+| Método inválido | Exportar | `app/folha/views.py:131` |
+| Entrada inválida | Guarda original | `app/folha/views.py:143` |
+| Conferência ou divergência | Tripla preservada | `app/folha/views.py:166` |
+| Integração inválida | Tripla preservada | `app/folha/views.py:173` |
+| Sem fechamento | Tripla preservada | `app/folha/views.py:196` |
+| Retenção integral por HE | HTML, trilha e volta parametrizada | `app/folha/views.py:274` |
+| Sem eventos | Tripla preservada | `app/folha/views.py:275` |
+| Layout inválido | Tripla preservada | `app/folha/views.py:279` |
+| Sucesso | Attachment | `app/folha/views.py:302` |
+
+As cinco recusas parametrizadas compartilham `recusou`. O destino explícito prevalece sobre o contexto de volta informado pelo cliente. (`app/folha/views.py:147-150`, `app/core/respostas.py:86-95`, `:185-192`)
+
+## 3. Verificação adversarial
+
+- **Outra empresa:** a volta deriva da empresa do POST. A seleção efetiva respeita o conjunto de empresas visíveis. O teste original de troca de recorte permanece. (`app/folha/views.py:94-105`, `:147`, `app/folha/tests/test_fechamento_para_folha.py:383-391`)
+- **Sem fechamento e sem permissão:** guardas preservadas, com testemunhas específicas. (`app/folha/tests/test_porta_sem_beco.py:147-162`, `:493-499`)
+- **HE integral:** o envelope grava uma única recusa e devolve HTTP 200 com mensagem, dias retidos e link parametrizado, nos dois tipos de POST. (`app/core/respostas.py:164-174`, `app/folha/tests/test_he_retem_so_o_colab.py:318-337`)
+- **Demais portas:** os defaults `redirect_htmx=False` e `corpo_html=None` preservam o contrato anterior. (`app/core/respostas.py:125-126`, `:173-192`)
+- **Clique humano:** os testes de origem preservam a seleção após o primeiro clique e exigem ausência de exportação antes do segundo. (`app/folha/tests/test_fechamento_para_folha.py:597-638`)
+- **Autoridade:** o GET consulta `bloco_do_estado`, e o POST continua submetido a `abrir_a_porta`. A classificação adicional no bloco permanece condicionada a PRONTA e HE habilitada. (`app/folha/views.py:164`, `:335`, `app/folha/porta_export.py:1428-1462`)
+
+## 4. Placar do recorte
+
+| Ensaio | Resultado reportado |
+|---|---|
+| Controle | 93 testes verdes | [nao verificado]
+| RED | 9 falhas, 2 erros |
+| M1 | Morto |
+| M5 | Morto |
+| M6 | Morto |
+| M8 | Morto |
+
+Fonte: `x_4_placar.txt:1-6`.
+
+A inteira certificada para `596f5281a2d2cf989b120ebb5a237b9ac362b07f` reporta **21.188 testes, rc=0, VOLTA_VERDE**. (`x_5_volta.txt:19-39`)
+
+## 5. Veredito
+
+Zero bloqueios novos identificados no recorte apresentado. A corrida interna permanece saldo da DIA (b), e a sincronização dos botões permanece saldo da PORTA, conforme a redução autorizada. (`app/folha/porta_export.py:1383-1389`, `app/templates/folha/index.html:132`, `app/docs/CORTES.md:927`)
+
+A rota existente está em `app/folha/urls.py:25`. A comparação integral independente com `02ba3306c` permanece [nao verificado], pois a cópia carece de metadados Git. Execução independente dos testes e conferência em produção [nao verificado].
 
 ## 21/12 17:03 · sessao f3facd351194 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -1073,30 +1130,4 @@ O swap integral recria os elementos `<details>` fechados a cada polling, interro
 
 Execução independente dos testes e confirmação em produção [nao verificado]. [nao verificado]
 
-## 21/12 15:36 · sessao 85be19c5ac80 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, recorte e mutantes | onde: app/ponto/motor_calculo_v2.py:2161
-
-**B4 residual curado na origem.** O carimbo conserva o cadastro histórico mesmo com interseção vazia. Comercial e 12x36 reconhecem a pré-assinalação pelo carimbo presente, permitindo desconto zero e intra zero. (`app/ponto/motor_calculo_v2.py:2161,3173,3640`)
-
-### REDs e mutantes
-
-| Caso | Resultado exigido | Mutante |
-|---|---|---|
-| B4 Comercial (`test_intervalo_pre_assinalado_contrato.py:297`) | Trabalho 450, desconto 0, intra 0, limite 420, HE 30 | Recolocar o carimbo dentro de `if janelas` ou restaurar a decisão pela veracidade da tupla no Comercial. |
-| B4 12x36 (`test_intervalo_pre_assinalado_contrato.py:311`) | Trabalho 540, desconto 0, intra 0, HE 0 | Recolocar o carimbo dentro de `if janelas` ou restaurar a decisão pela veracidade da tupla no 12x36. |
-| 240 min, ambos os motores (`test_intervalo_pre_assinalado_contrato.py:255,269`) | Desconto 0, trabalho 240 | `<= 240` → `< 240`. |
-| 241 min, ambos os motores (`test_intervalo_pre_assinalado_contrato.py:262,276`) | Desconto 60, trabalho 181 | `<= 240` → `<= 241`. |
-
-Os casos de fronteira têm verde esperado na BASE, que já contém a guarda correta (`app/ponto/motor_calculo_v2.py:2169`). A morte dos mutantes depende da execução pelo Code [nao verificado].
-
-### Entrega
-
-- Diff limitado aos dois arquivos autorizados.
-- Sintaxe Python e `git diff --check` aprovados.
-- Os 21 métodos existentes foram preservados integralmente por comparação AST. Seis testes foram acrescentados (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:255-320`).
-- Suite, RED executado, mutantes e impacto em produção [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2161, testemunha=app/docs/LEIS.md:79-82, RED=app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:297,311, quem-mais-le=app/ponto/calculador/alimentacao.py:150-153 e periodo.py:761-781, juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12).
-
-_6231 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6232 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
