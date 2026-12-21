@@ -1,7 +1,504 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 11:17** · publicado em **21/12/2026 11:18** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:19** · publicado em **21/12/2026 11:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 11:19 · sessao 5638acabb877 · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
+
+RESUMO: lacuna no casamento nominal, impacto mensal medido | proximo: corrigir o casamento por nome completo e repetir o contraste das 165 | onde: sonda.py (saída):2,6
+
+As referências `sonda.py (saída):N` correspondem à numeração do dado fornecido, começando pelo JSON `esquema` na linha 1.
+
+## 1. Conferência da execução
+
+- A execução terminou com `FIM ok` e zero bytes incidentais suprimidos. `sonda.py (saída):12,13`
+- Foram comparadas 654 pessoas na comp. 11 e 603 na comp. 12, com universo idêntico entre as passadas de cada competência. `sonda.py (saída):4,9`
+
+O casamento com o gabarito apresentou o seguinte resultado. `sonda.py (saída):2`
+
+| Situação | Quantidade |
+|---|---:|
+| Linhas DP da rubrica 243 | 150 |
+| Casadas | 0 |
+| Raspadas, segundo a execução | 0 |
+| Ambíguas | 0 |
+| Inexistentes | 150 |
+| Cruzamento completo | Não |
+
+O anexo disponível contém nomes mascarados, inclusive na rubrica 243. A causa da falha no casamento da execução original permanece [nao verificado]. `x_1_gabarito_comp11.csv:6`
+
+## 2. Impacto mensal por rubrica
+
+Valores em horas decimais. Fonte mensal declarada em `fechamento.py:648`, `export.py:388` e `export.py:1154`. Totais conferidos pela soma dos valores individuais fornecidos em `sonda.py (saída):3,4,8,9`.
+
+| Comp. | Rubrica | Antes | Depois | Delta |
+|---|---|---:|---:|---:|
+| 11 | 243 | 2.338,86 | 1.874,28 | −464,58 |
+| 11 | HE | 1.563,04 | 1.560,87 | −2,17 |
+| 11 | Intrajornada | 2.343,51 | 1.878,93 | −464,58 |
+| 12 | 243 | 2.270,95 | 1.828,10 | −442,85 |
+| 12 | HE | 428,03 | 428,03 | 0 |
+| 12 | Intrajornada | 2.278,55 | 1.835,70 | −442,85 |
+| **11 + 12** | **243** | **4.609,81** | **3.702,38** | **−907,43** |
+| **11 + 12** | **HE** | **1.991,07** | **1.988,90** | **−2,17** |
+| **11 + 12** | **Intrajornada** | **4.622,06** | **3.714,63** | **−907,43** |
+
+Houve alteração mensal em 132 pessoas na comp. 11 e 131 na comp. 12. Nenhuma pessoa teve aumento de HE. Na comp. 11, as reduções de HE ocorreram em col502 (17,41 → 16,41) e col829 (4,67 → 3,50). `sonda.py (saída):3,4,8,9`
+
+## 3. Contraste das 165 pessoas
+
+**A coorte histórica de 165 pessoas ficou sem reconstrução.** O cruzamento nominal falhou integralmente. `sonda.py (saída):2,6`
+
+Para o universo observável de pessoas exclusivamente em escala N, com 243 positiva antes, obtive os seguintes valores. `sonda.py (saída):3,6`
+
+| Resultado | Pessoas | Horas 243 antes | Horas 243 depois |
+|---|---:|---:|---:|
+| Zeraram | 73 | 257,70 | 0 |
+| Permaneceram positivas | 114 | 360,40 | 189,52 |
+| **Total de candidatos N** | **187** | **618,10** | **189,52** |
+
+Das 114 remanescentes, 51 tiveram redução parcial e 63 conservaram o saldo. A redução total nos 187 candidatos foi de 428,58 h. `sonda.py (saída):3,6`
+
+### Motivos dos 114 candidatos remanescentes
+
+Contagem por código com saldo intrajornada final positivo. Uma pessoa pode apresentar mais de um motivo. `sonda.py (saída):3,10`
+
+| Código | Motivo | Pessoas |
+|---:|---|---:|
+| 1 | Pausa batida | 68 |
+| 11 | Pausa batida ou curta | 4 |
+| 2 | Pendente múltiplos turnos ou sem turno | 28 |
+| 6 | Pendente pausa fora da janela | 4 |
+| 9 | Pendente ATA | 21 |
+| 12 | Pendente duração sem posição na base | 3 |
+| 13 | Pendente sem célula do vínculo | 1 |
+| 5 | Folga trabalhada | 13 |
+| 7 | Sem pausa cadastrada | 1 |
+
+São 70 pessoas distintas com motivo de pausa batida ou curta e 52 com algum dos motivos pendentes acima. A distinção exata entre batida a menor e outras ocorrências de pausa batida, assim como o efeito de SDF, permanece [nao verificado]. `sonda.py (saída):3,10,11`
+
+## 4. Escala MARCADA
+
+| Medida | Comp. 11 | Comp. 12 |
+|---|---:|---:|
+| Pessoas exclusivamente marcadas | 161 | 170 |
+| Pessoas marcadas com alteração mensal | **0** | **0** |
+| Dias marcados com período observado | 2.126 | 2.076 |
+| Dias marcados alterados | **0** | **0** |
+
+**Zero alteração nos 4.202 dias marcados observados.** A cobertura diária declarada compreende períodos finais observados e partição FT. `sonda.py (saída):4,9,11`
+
+## 5. Lista ao DP
+
+**0 pessoas identificadas, lista incompleta.** As 150 linhas DP da rubrica 243 ficaram sem casamento nominal. Os nomes e as horas correspondentes das pessoas em escala N que receberam 243 pelo DP permanecem [nao verificado]. `sonda.py (saída):2,5`
+
+## 6. Três candidatos a caso-de-origem
+
+Os três zeraram 15 h de 243 e 15 h de intrajornada na comp. 11, mantendo HE em zero. `sonda.py (saída):3,7`
+
+| Pessoa | Dia | Entrada | Saída | Característica observada |
+|---|---|---|---|---|
+| col154 | 01/11/2026 | 19:03:21 | 02/11 06:56:07 | Pré-assinalado fixo, 60 min |
+| col424 | 02/11/2026 | 06:29:13 | 18:28:04 | Pré-assinalado por duração, 60 min |
+| col511 | 02/11/2026 | 19:00:32 | 03/11 07:01:40 | Pré-assinalado fixo, 60 min |
+
+Nos três dias exemplificados, a intrajornada no hook era de 60 minutos. O desconto aplicado à pausa e à base da HE foi de 60 minutos, resultando em intrajornada final zero. `sonda.py (saída):7` [nao verificado]
+
+O cadastro integral, as demais batidas brutas e o pertencimento à coorte histórica das 165 permanecem [nao verificado].
+
+## 7. Demonstrativo individual completo, em formato compacto
+
+Cada número de pessoa representa o sufixo de `colNN`. Um valor isolado significa o mesmo valor antes e depois. `a>b` significa antes → depois. Para cada rubrica, as pessoas presentes no respectivo bloco mensal e ausentes da relação abaixo têm 0 → 0. `sonda.py (saída):1,3,8`
+
+### Comp. 11 — rubrica 243
+
+`sonda.py (saída):3`
+
+```text
+0.17: 246 920 1044
+0.18: 28 1001
+0.19: 205
+0.2: 384 967
+0.21: 572
+0.24: 255 1042
+0.26: 723
+0.29: 726 961
+0.3: 1037
+0.34: 992 1015
+0.36: 885
+0.4: 69
+0.45: 371
+0.46: 941
+0.5: 881
+0.53: 248
+0.56: 516
+0.61: 406
+0.71: 203
+0.75: 51
+0.8: 918
+0.83: 238
+0.84: 87
+0.93: 923
+0.95: 898
+1: 79 116 168 204 239 277 278 373 549 587 592 735 741
+   749 784 787 827 935 964 998 1008 1012 1014 1018
+   1020 1026 1036
+1.02: 165
+1.16: 529
+1.19: 296
+1.2: 878
+1.22: 1035
+1.28: 909
+1.31: 919
+1.37: 884
+1.47: 89
+1.56: 266
+1.6: 985
+1.79: 282
+2: 428 1013 1031 1048
+2.36: 256
+2.48: 369
+3: 29 450 1019
+3.8: 826
+4: 137 1011 1041
+4.1: 82
+5: 114 207 348
+6: 134 347 389 821 1010
+7: 332 1028
+7.22: 999
+8: 61 141 150 1021
+8.32: 252
+9: 101 254 978 1017
+10: 63 97 159 639 866
+11: 294 496 932
+12: 335 454 566 989
+13: 80 100 170 364 407 948
+14: 92 94 115 190 198 276 281 290 300 342 455 456
+    473 558 658 750 872 979
+15: 49 50 56 70 123 125 131 139 157 166 195 237 249
+    251 253 284 351 360 396 398 411 414 523 552 556
+    557 570 579 626 668 673 719 737 835 854 887 891
+    965 971 982
+16: 27 62 78 84 169 173 197 280 341 394 425 464
+    475 478 482 551 625 654 747 860 871 956 972 974
+20: 129 451
+22: 155
+
+1>0: 40 67 98 152 174 193 218 219 224 235 259 272
+     362 467 469 472 476 503 618 648 707 820 836
+     844 848 852 910 924 940 960 1007
+1.19>0.19: 631
+1.2>0: 507
+1.2>0.2: 908 1046
+1.27>0.27: 217
+1.49>0.49: 243
+1.53>0.53: 857
+1.54>0.37: 1024
+1.9>0.9: 930
+2>0: 151 220 355 438 515 833 838 850 874 902 913 975 1039
+2>1: 130 769
+2.15>0.95: 712
+2.18>1.01: 493
+2.22>1.22: 444
+2.24>1.24: 877
+2.98>1.98: 822
+3>0: 247 363 439 564 864 944 953 1000
+3>1: 32
+3>2: 320 583 599 911
+3.02>0.35: 118
+3.04>2.04: 788
+3.22>0.22: 171
+3.44>2.44: 634
+3.5>0: 1022
+3.5>0.5: 876
+4>0: 202 879 947 1038
+4>1: 331 521 945 993
+4>3: 567
+4.5>2.5: 869
+4.63>3.63: 841
+4.73>0.73: 736
+4.8>0.8: 382
+5>0: 146 983
+5>1: 949
+5>2: 446
+5>4: 60 1023
+5.55>1.55: 334
+6>0: 859 925 1002
+7>6: 110
+7.29>1.29: 962
+8>0: 85 365
+8>1: 346 622
+8>2: 670
+8>7: 263
+8.22>3.72: 996
+9>3: 934
+10>0: 610
+10>2: 830
+10.5>2.33: 829
+11>1: 416
+12>9: 888
+13>0: 969
+13>3: 340
+13>8: 442
+13.53>12.53: 988
+14>0: 976
+14>1: 399
+15>0: 154 424 511 739 952
+16>3: 287
+17>1: 112
+17>5: 922
+```
+
+### Comp. 11 — HE
+
+`sonda.py (saída):3`
+
+```text
+0.19: 1022  | 0.93: 69    | 2.31: 655
+3.12: 924   | 3.63: 950   | 3.79: 564
+4.02: 985   | 4.09: 43    | 4.2: 206
+5.01: 215   | 5.96: 444 1020
+6.65: 569   | 6.67: 174   | 6.79: 522
+6.88: 617   | 6.94: 81 819
+6.98: 242   | 6.99: 917 1046
+7: 1044     | 7.02: 549   | 7.04: 362
+7.08: 583   | 7.2: 220    | 7.29: 1036
+7.31: 468   | 7.32: 349 990
+7.33: 310   | 7.38: 1023  | 7.4: 749
+7.76: 967   | 7.91: 1000  | 8.09: 784
+8.28: 735   | 8.51: 592   | 8.8: 1063
+9.11: 263   | 9.98: 622   | 10.28: 191
+10.93: 60   | 11.03: 371  | 11.52: 107
+11.63: 618  | 12.29: 903  | 13.17: 631
+13.5: 259   | 13.56: 243  | 13.57: 944
+13.62: 297  | 13.67: 491  | 13.81: 962
+13.83: 415  | 13.85: 235  | 13.89: 217
+13.91: 369  | 13.97: 992  | 13.98: 598
+13.99: 212  | 14: 600 968
+14.03: 814  | 14.04: 727  | 14.07: 911
+14.1: 933   | 14.13: 327  | 14.25: 1026
+14.35: 390  | 14.41: 825  | 14.42: 577
+14.43: 392  | 14.48: 575  | 14.51: 919
+14.53: 961  | 14.57: 1001 | 14.59: 1024
+14.62: 214  | 14.65: 529  | 14.68: 204
+14.8: 205   | 14.85: 476  | 15.11: 826
+15.29: 82   | 15.91: 899  | 15.99: 879
+16.19: 207  | 16.84: 469  | 17.88: 224
+17.99: 200  | 18.33: 789  | 19.05: 87
+19.78: 788  | 19.87: 996  | 20.06: 988
+20.09: 446  | 20.3: 114   | 20.55: 301
+20.6: 89    | 20.61: 648  | 20.7: 278
+20.71: 245  | 20.76: 849  | 20.82: 384
+21: 218 474 | 21.06: 587 991
+21.15: 822  | 21.2: 203   | 21.57: 382
+22.13: 865  | 23.2: 922   | 31.74: 346
+32.65: 610  | 33.09: 923
+
+4.67>3.5: 829
+17.41>16.41: 502
+```
+
+### Comp. 11 — intrajornada
+
+Reproduz os valores individuais da 243 acima, com duas exceções. `sonda.py (saída):3`
+
+| Pessoa | Antes | Depois |
+|---|---:|---:|
+| col709 | 1,65 | 1,65 |
+| col868 | 3,00 | 3,00 |
+
+### Comp. 12 — rubrica 243
+
+`sonda.py (saída):8`
+
+```text
+0.17: 345 435 444
+0.18: 200 1050
+0.19: 726 784
+0.21: 874
+0.22: 109
+0.3: 415
+0.32: 892
+0.34: 600 885
+0.36: 283
+0.4: 51
+0.43: 67 841
+0.47: 371
+0.48: 43
+0.53: 205
+0.54: 598
+0.56: 1063
+0.58: 1099
+0.63: 631 898
+0.71: 1046
+0.78: 406
+0.79: 87
+0.85: 1042
+0.87: 822
+0.9: 877
+0.99: 238
+1: 99 206 369 428 490 838 861 911 968 1013 1055 1075
+1.06: 493
+1.17: 1024
+1.19: 562
+1.2: 82 592
+1.21: 1070
+1.23: 1008
+1.25: 282
+1.27: 116
+1.32: 881
+1.53: 1018
+1.55: 529
+1.67: 879
+1.7: 202
+1.89: 1035
+2: 114 450 532 707 827 919 1052 1093 1094
+2.05: 256
+2.22: 950
+2.6: 985
+2.71: 89
+2.76: 826
+3: 60 254 737 979 986 990 1012
+3.81: 634
+4: 207 932 1017
+4.12: 988
+4.24: 869
+5: 61 80 134 253 1080 1088 1092
+6: 125 455
+7: 159 626 1071
+8: 556 1068
+9: 335 347 451 468
+9.95: 137
+10: 169 290
+11: 29 50 92 94 101 340 414 425 673 872 1066
+12: 56 78 396 398 658 891 971 978 1059
+13: 27 115 168 280 294 300 341 364 456 478 496
+    566 570 639 747 887 948 974 989
+13.75: 549
+14: 62 84 97 110 139 141 170 173 190 197 198 249
+    276 281 351 360 407 464 475 482 551 552 579 654
+    668 835 888 972 1019 1041 1048 1054
+15: 49 70 100 123 150 157 166 195 237 251 284 342
+    394 411 523 557 625 719 750 854 866 871 965
+    982 1010 1021 1028
+16.04: 252
+22: 129 155
+
+1>0: 32 59 63 85 106 130 193 196 204 215 241 303
+     310 355 384 452 515 612 648 845 876 899 903
+     930 935 1000 1003 1031 1053 1069 1078 1089
+     1106 1108 1112
+1.19>0.19: 947
+1.2>0: 712
+1.39>0.39: 1040
+1.56>0.56: 217
+2>0: 108 392 438 439 446 466 618 735 902 953 1005 1036 1098
+2>1: 220 349 908
+2.19>1.19: 962
+2.21>1.21: 1032
+2.27>0.27: 165
+2.27>1.27: 243
+2.4>0: 376
+2.71>1.71: 246
+3>0: 171 235 259 416 583 833 834 913 1038 1051
+3>1: 55 152 469 521 567 787 1061
+3>2: 334 844 995
+3.2>0.2: 983
+3.51>2.34: 266
+3.75>0: 1067
+4>0: 76 516 622 934 960
+4>1: 218
+4>2: 502
+4.45>0.95: 999
+5>0: 146
+5>1: 1044
+5>2: 287
+5>4: 956
+5.21>2.21: 788
+6>0: 39
+6.19>4.19: 670
+6.69>5.69: 382
+6.95>0.95: 1057
+7>2: 331
+8>0: 40
+8>5: 346
+8>7: 348
+8.18>5.51: 118
+8.45>0.95: 996
+8.59>5.09: 1060
+9.33>1.17: 1074
+9.33>2.33: 829
+10>0: 511 608
+10>6: 610
+10.87>0.87: 857
+11>0: 365
+11>1: 830
+11.17>1.17: 112
+13>0: 739 1002
+13>12: 442 454
+14>0: 859 952
+14>6: 860
+14.2>3.2: 922
+15>0: 154 424 976
+15>2: 399
+17>10: 131
+20.89>19.89: 263
+```
+
+### Comp. 12 — HE
+
+`sonda.py (saída):8`
+
+```text
+0.26: 468  | 0.31: 217  | 0.36: 865
+0.47: 988  | 0.7: 1060  | 0.81: 69
+1.01: 200  | 1.66: 822 879
+1.82: 950  | 1.85: 1074 | 2.04: 968
+2.09: 469  | 2.29: 1050 | 2.48: 877
+2.62: 489  | 2.93: 833  | 3.14: 243
+3.95: 43   | 3.98: 307  | 4.04: 849
+4.05: 985  | 4.14: 735  | 4.63: 444
+5: 1055    | 5.01: 263  | 5.02: 207
+5.22: 107  | 5.86: 1053 | 6: 504 1020
+6.17: 618  | 6.63: 587  | 6.97: 81
+7: 218     | 7.04: 114  | 7.14: 961
+7.2: 155   | 7.25: 622 749
+7.27: 89   | 7.29: 446  | 7.31: 529
+7.34: 204 990 996 1001
+7.36: 789  | 7.39: 349  | 7.43: 205
+7.44: 1024 | 7.46: 384  | 7.48: 82
+7.53: 220  | 7.61: 911  | 7.63: 962
+7.92: 131  | 8.01: 903  | 8.04: 1084
+8.07: 1047 | 8.09: 358  | 8.12: 826
+8.51: 922  | 8.63: 958  | 8.69: 999
+8.92: 899  | 9: 857     | 9.17: 221
+9.33: 592  | 11.54: 1036
+33.38: 923
+```
+
+### Comp. 12 — intrajornada
+
+Reproduz os valores individuais da 243 acima, com duas exceções. `sonda.py (saída):8`
+
+| Pessoa | Antes | Depois |
+|---|---:|---:|
+| col642 | 3,60 | 3,60 |
+| col868 | 4,00 | 4,00 |
+
+## 8. Cobertura e pendências
+
+A sonda cobriu a comparação mensal de 654 pessoas na comp. 11 e 603 na comp. 12, com os totais individuais conciliados. Dessas, 266 e 241, respectivamente, apresentam zero nas três rubricas em ambas as passadas. `sonda.py (saída):3,4,8,9`
+
+Ficaram pendentes:
+
+- Reconstrução da coorte histórica das 165 pessoas e suas 369 h.
+- Casamento das 150 linhas do DP e identificação da lista de escalas N.
+- Confirmação dos três casos-de-origem dentro da coorte histórica.
+- Cobertura específica de SDF e noturno.
+
+Essas quatro pendências permanecem [nao verificado], conforme `sonda.py (saída):2,5,6,7,11`.
+
+**Resultado da sonda:** redução de 907,43 h na rubrica 243 nas duas competências, sem aumento individual de HE e com zero alteração nos dias marcados observados. O contraste específico com o DP continua pendente. `sonda.py (saída):2,4,6,9,11`
 
 ## 21/12 11:17 · sessao abad7fed4d47 · LOTE-CONHECE-A-IRMA · verificador · origem=Code
 
@@ -2523,23 +3020,4 @@ O registro anterior do corte indica 9 colaboradores e 862 minutos de noturno na 
 - O adicional chega à rubrica 25 em horas legais. A conversão usa 8/7 ou 1 conforme a régua cadastrada. HE noturna permanece subconjunto da HE exportada. `app/ponto/motor_calculo_v2.py:1106-1115`, `app/ponto/services/fechamento.py:1215-1244`, `app/folha/export.py:441-462`, `app/docs/LEIS.md:85-86`.
 - O impacto financeiro efetivo da e5b por colaborador, competência e valor monetário permanece [nao verificado].
 
-## 21/12 10:17 · sessao 5ce42e2996cf · - · - · origem=Ronald (tmux)
-
-Os oito FAIL decorrem diretamente da recuperação de entrada em `app/ponto/motor_calculo_v2.py:1981-1982`, autorizada pelo corte posterior `app/docs/CORTES.md:766`.
-
-| Vermelhos | Expectativa revista pela regra |
-|---|---|
-| `test_janela_he_saida.py:90,103` (2) | Trabalhado 675 e 669, respectivamente. HE zero. Base 660. |
-| `test_ramo2b_c2h_saida.py:256` (2) | `(790,700,30,40)` — trabalhado, base, pausa descontada, indenização. |
-| `test_ramo2b_c2h_saida.py:272` (2) | Entrada 18:40, pausa 18:50–19:20. Segmentos integral/base 790/700, pausas 30/20. |
-| `test_ramo2b_c2u_escopo.py:47` (2) | Pausa carimbada 18:50–19:20 nos dois casos. Até 00:20, `(340,0)`; até 07:20, `(730,30)`. |
-
-Cálculos deduzidos de `app/ponto/motor_calculo_v2.py:3088-3126,3545-3584`, `app/ponto/calculador/alimentacao.py:152-185` e `app/ponto/calculador/periodo.py:759-771`. Execução das expectativas revistas [nao verificado].
-
-O menor ajuste compatível com o aval é atualizar essas expectativas antigas, preservando as asserções de HE, recorte de base, pausa e concordância entre leitores. Forçar os números antigos pela produção contrariaria `app/docs/CORTES.md:766` e a L-110, `app/docs/LEIS.md:138`.
-
-Apenas os dias de turno que cruza no 12x36 e Comercial entram nesse alcance. Nas fixtures vermelhas, a antecipação é anterior às 22h, sem ganho de noturno pela entrada recuperada. `app/escala/servico_jornada.py:104-111`, `app/ponto/motor_calculo_v2.py:1092-1114`.
-
-Há uma classe limítrofe a conferir: recuperar entrada pode acionar o desconto de pausa pelo limiar de duração integral, reduzindo indiretamente a base HE. `app/ponto/motor_calculo_v2.py:3094-3115,3560-3573`. Frequência e dinheiro em produção [nao verificado].
-
-_6156 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6157 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
