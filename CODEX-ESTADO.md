@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 19:42** · publicado em **21/12/2026 19:42** (UTC-3)
+> Ultima resposta processada: **21/12/2026 19:44** · publicado em **21/12/2026 19:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 19:44 · sessao 19b6e55e889a · - · - · origem=Ronald (tmux)
+
+**Método nv1 — nenhum dos dois selos demonstrou redução superior a 1/3.** A fração integral em produção permanece [nao verificado].
+
+- **Borda:** 462 Stops completos, cada qual preservando processo próprio, checagem do RELATO e transição sob trava. Cache de compilação por conteúdo e molde imutável podem reduzir trabalho repetido. Os 164 s nominais de espera permanecem. (`bin/tests/test_hook_stop_borda.sh:49–77,623–644,666–685,724–731`; `bin/hook_stop_fila1.py:1081–1095,1827–1857`)
+- **B3:** já reutiliza esqueleto Git, código compilado por SHA256, molde por hardlinks, controle por caso e shims implementados com builtins. A eliminação de `_G` redundante economizaria 27 chamadas Git nas três partes. O cache da árvore vazia depende da identidade e existência do objeto no repositório, incluindo o cenário SHA256. (`bin/tests/test_b3_solta_sozinho.sh:262–291,346–363,569–570,1888–1935,2048–2069,2195–2277`)
+- As consultas Git das provas, publicações, decisões intercaladas e rastros de falha precisam conservar suas execuções. (`bin/disjuntor.py:1495–1518,2045–2050,2115–2125,2510–2559`; `bin/tests/test_b3_solta_sozinho.sh:2215–2267,2514–2518`)
+
+Os cálculos detalhados e premissas relativas de custo foram encaminhados ao agente principal.
+
+## 21/12 19:43 · sessao c2feb26ea5c3 · - · - · origem=Ronald (tmux)
+
+**Borda — 18 casos, 46 mutantes, 18 controles, 82 execuções de casos.** `bin/tests/test_hook_stop_borda.sh:609–734`.
+
+- Tempo fixo nominal de **164 s**. FIFO dos dois mutantes, 60 s. Trava, 40 s. Descritor vazado, 60 s. Coleta sob trava, 4 s. `bin/tests/test_hook_stop_borda.sh:79–125,222–242,270–284,569–608`; `bin/hook_stop_fila1.py:1081–1094,1133–1176`.
+- O caso `casos_borda` sozinho executa 462 Stops nas sete rodadas, com 462 processos Python adicionais do checador de RELATO. `bin/tests/test_hook_stop_borda.sh:49–77,638–644`; `bin/hook_stop_fila1.py:1827–1857`.
+- Molde de código reutilizável reduziria nominalmente 206 chamadas externas de preparação. Um interpretador de patch persistente poderia reduzir outras 45. `bin/tests/test_hook_stop_borda.sh:623–638`.
+- Premissa de custo uniforme por processo, computando a parcela variável, rende limites estimados de **7,42%** e **9,04%**, respectivamente. O tempo fixo reduz essas frações. O custo relativo da cópia de árvore e a fração real são [nao verificado].
+- **Não construir pela régua de um terço.** A evidência fornecida não demonstra economia superior ao limiar. As tabelas completas e critérios individuais dos 46 mutantes foram encaminhados ao agente principal.
 
 ## 21/12 19:42 · sessao db5c8e921f86 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2298,285 +2318,4 @@ Identidade Git, ancestralidade das candidatas, execução independente dos 21.21
 
 **Aval verde. Seguem os dois construtores dentro do corte de 16:52.** (PROMPTS.md:4190; recorte x_4, RELATO.md:11147-11152) [nao verificado]
 
-## 21/12 17:01 · sessao 913023e3cb05 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar o recorte e executar o ensaio na sombra | onde: bin/ensaio_reversao_o263_sombra.sh:174
-
-### Entrega
-
-- Ensaio integrado das competências 11 e 12, com foto real, recálculo, restore, conferência dos 28 derivados e rollback provocado. `bin/ensaio_reversao_o263_sombra.sh:174-222`
-- Porta canônica de recálculo `recalcular_fechamento_mes`. `app/ponto/services/fechamento.py:648`
-- **Guarda de produção intacta.** A opção (ii) usa a importação dos instrumentos expressamente prevista pela guarda, dentro do tenant preparado por `--rodar`. `bin/snapshot_o263_comp10.py:45-52`, `bin/sombra.sh:625-627`
-- Carga única em `setUpModule`, com encerramento imediato em caso de erro. `bin/tests/test_reversao_o263.sh:98-111`
-
-### Placar local
-
-| Caso | RC | Testemunha |
-|---|---:|---|
-| Controle | 0 | 14 testes em `bin/tests/test_reversao_o263.sh:483` |
-| RED `2bd2ef330` | 5 | Carga em `bin/tests/test_reversao_o263.sh:98` |
-| M1 — retirar `oraculo` | 1 | `bin/tests/test_reversao_o263.sh:250` |
-| M2 — trocar `x` por `w` | 1 | `bin/tests/test_reversao_o263.sh:283` |
-| M3 — substituir a guarda por `if False:` | 1 | `bin/tests/test_reversao_o263.sh:418` |
-| M4 — deslocar `conferir_restaurado` para fora do `atomic` | [nao verificado] | `bin/ensaio_reversao_o263_sombra.sh:164` |
-
-A falha de carga induzida separadamente em cada instrumento produziu RC 5, um erro de módulo e zero testes iniciados. `bin/tests/test_reversao_o263.sh:98-111`
-
-M4 será confrontado com uma foto cujo decimal tem três casas, provocando divergência após a escrita. A conferência posterior exige igualdade integral dos mensais e diários, inclusive IDs e carimbos. `bin/ensaio_reversao_o263_sombra.sh:140-164`
-
-### Comando exato para a sessão de sombra
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 bash /home/ronald/wt-codex-intervalo-pre-assinalado-contrato-121816/bin/ensaio_reversao_o263_sombra.sh /home/ronald/saas-hasner
-```
-
-Ensaio, pista Django e certificação pelo Code e verificador [nao verificado].
-
-LEI-AKITA: origem=bin/tests/test_reversao_o263.sh:98, testemunha=bin/sombra.sh:625, RED=bin/tests/test_reversao_o263.sh:98, quem-mais-le=app/ponto/tests/test_reversao_mensal.py:245, juizes novos=0, padrao=n/a (instrumento)
-
-## 21/12 16:59 · sessao 3a895f83cdb2 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: matriz pronta | celulas 78, falham 12 | proximo: construtor_tr5 | onde: app/ponto/motor_calculo_v2.py:3795-3823
-
-**Das 12 células com divergência perante a regra, quatro são curáveis pelo item (1) do aval.** As outras oito apresentam divergências anteriores à tr4, em dias sem pré-assinalação sujeitos à preservação da main. (app/ponto/motor_calculo_v2.py:69,2071,3197,3657,3814; x_1_aval_1652.txt, item 1)
-
-## 1. Matriz pela regra
-
-### Fundamentos
-
-| Situação | Regra |
-|---|---|
-| Escala não marcada, pausa cadastrada sem batida | Descontar a pausa cadastrada do trabalhado. Intra indenizada zero. Pagar o excedente efetivamente comprovado. (app/docs/LEIS.md:79-82) |
-| Escala marcada, pausa sem batida | Indenizar o suprimido. Devolver ao limite ordinário o intervalo que saiu do previsto, evitando duplicidade com HE. (app/docs/LEIS.md:79; app/ponto/motor_calculo_v2.py:2028-2071) |
-| Pausa efetivamente batida | Descontar o gozo. Indenizar somente o suprimido, independentemente da marca e sem tolerância na indenização. (app/docs/LEIS.md:80) |
-| Duas pausas | Ambas integram o cadastro e o previsto líquido do dia. (app/docs/LEIS.md:82; app/escala/models.py:1313-1353; app/escala/utils.py:2456-2478) |
-| Piso do art. 71 | Até 240min, zero. Acima de 240 até 360min, 15min. Acima de 360min, 60min. Cadastro inferior ao piso exige tratamento da irregularidade cadastral. (app/escala/models.py:6-20,599-610; app/docs/PROMPTS.md:3744) |
-| Duração sem horário | Até 240min, sem batida de pausa, contar integralmente o par. Acima desse corte, descontar a duração cadastrada quando aplicável. (app/docs/CORTES.md:759) |
-| Pausa fixa parcialmente alcançada | Descontar somente a interseção com o par efetivo. O excedente segue a regra normal de HE. (app/docs/PROMPTS.md:3990) |
-| Duração em turno misto | Descontar primeiro da base e do trecho diurno. (app/docs/CORTES.md:820) |
-| DNA antigo | Preservar os marcos históricos legíveis. Ausência do modo do intervalo, sem marcos que o comprovem, deixa a modalidade indeterminada. (app/docs/LEIS.md:71; app/escala/models.py:1313-1353; app/ponto/juiz_batida.py:420-424) |
-| Feriado em dobra | Preservar o juízo da dobra e a exclusão do suprimido já indenizado. (app/docs/PROMPTS.md:2956; x_1_aval_1652.txt, item 1) |
-| HE | Exige trabalho efetivo comprovado. O previsto, por si, é insuficiente. (app/docs/PROMPTS.md:3668) |
-
-### Convenção numérica
-
-Todas as contas estão em minutos. Cada resultado tem a forma **T / I / L / H**, sendo:
-
-- **T** — trabalhado.
-- **I** — intrajornada indenizada.
-- **L** — limite da HE ordinária.
-- **H** — HE devida no dia e contribuição desse dia para o total mensal de HE.
-
-O limite é diário, aplicado durante a apuração mensal. As propriedades do resultado somam as HE dos períodos. (app/ponto/motor_calculo_v2.py:359-367,3736-3823)
-
-Para os casos ordinários, consideram-se dia previsto, par efetivo admitido pelo juiz, janela de HE desligada, ausência de feriado e demais guardas satisfeitas. São condições propostas para os casos da matriz, conforme a porta existente `apurar_intervalo`. (app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:22-89)
-
-## 2. As três testemunhas
-
-| Testemunha | Autoridade e leitura |
-|---|---|
-| Dia na apuração | `PeriodoCalculo`, em `Motor12x36.calcular_periodo` e `MotorComercial.calcular_periodo`. O Comercial consolida a HE diária em `calcular_mes`. (app/ponto/motor_calculo_v2.py:3171-3207,3259-3278,3638-3665,3694-3704,3736-3823) |
-| HE mensal | `ResultadoMes` e o recálculo diário dentro do mensal Comercial. O fechamento grava as horas extras e a intra do resultado. (app/ponto/motor_calculo_v2.py:359-367,3795-3823; app/ponto/services/fechamento.py:1216-1221,1271) |
-| Gravado/exibido | `DiaPago`, versão `motor`, lavrado pelo fechamento e consumido pelo espelho. (app/ponto/services/fechamento.py:1449-1480; app/ponto/services/dia_pago.py:377-396; app/ponto/services/espelho.py:800-854) |
-
-Há duas testemunhas adicionais de consistência já ensaiadas pela tr4.
-
-- `periodo.reler`, que reconstitui o período e recalcula seu excesso. (app/ponto/calculador/periodo.py:415-420,762-782,858-884)
-- `alimentacao.rubricas_por_dia` → `regras.do_dia`, que alimenta a lavra do oráculo. (app/ponto/calculador/alimentacao.py:150-153,609-621; app/ponto/calculador/regras.py:865-879; app/ponto/services/fechamento.py:1499-1532)
-
-O `_testemunhas` existente verifica o motor, `reler` e `rubricas_por_dia`. A matriz exige também verificar explicitamente o total mensal e a lavra efetiva de `DiaPago`. (app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:97-112)
-
-## 3. Matriz financeira
-
-São **39 cenários × 2 motores = 78 células**. Cada célula exige as três testemunhas, além das duas releituras de consistência.
-
-Nas tabelas, **=** significa que as contas estáticas da tr4 coincidem com a regra. **M** identifica o resultado final do motor, que alimenta o mensal e a lavra. **R/O** identifica `reler` e as rubricas do oráculo. Execução independente dos casos [nao verificado].
-
-### A. Uma e duas pausas fixas
-
-Cadastro-base 07:00–19:00. `False` significa escala não marcada. `True` significa marcada.
-
-| Caso | Cadastro e batidas | Regra T/I/L/H | Comercial tr4 | 12x36 tr4 | Prova |
-|---|---|---:|---|---|---|
-| F01 | False, 11–12. E07/S19 | 660/0/660/0 | = confere | = confere | motor_calculo_v2.py:2143-2162,3810-3823 |
-| F02 | False, 11–12. E07/S20 | 720/0/660/60 | = confere | = confere | motor_calculo_v2.py:2050-2055,3260-3278,3810-3823 |
-| F03 | True, 11–12. E07/S20 | 780/60/720/60 | = confere | = confere | motor_calculo_v2.py:2071,2123,3190-3200,3654-3658 |
-| F04 | False, 10:00–11:25 e 14:00–15:25. E07/S19 | 550/0/550/0 | M 550/0/**635**/0; R/O =. **Falha** | = confere | escala/utils.py:2456-2478; motor_calculo_v2.py:3814-3817 |
-| F05 | False, mesmas duas pausas. E07/S20 | 610/0/550/60 | M 610/0/**635/0**; R/O =. **Falha** | = confere | motor_calculo_v2.py:2143-2162,3814-3823; calculador/periodo.py:415 |
-| F06 | True, mesmas duas pausas. E07/S20 | 780/170/720/60 | M =; R/O 780/170/635/145. **Falha anterior** | 780/170/635/145. **Falha anterior** | ponto/juiz_batida.py:161-178; escala/utils.py:2385-2394,2456-2478; motor_calculo_v2.py:2071,3260-3278 |
-
-**F04 e F05 são o bloqueio das duas pausas.** F04 demonstra o limite incorreto mesmo quando a HE é zero. F05 demonstra a consequência financeira de 60min de HE perdida no fechamento Comercial. (app/ponto/motor_calculo_v2.py:3814-3823)
-
-### B. Pausa cadastrada por duração
-
-Cadastro-base 07:00–19:00, E07/S20, modo duração comprovado pelo DNA.
-
-| Caso | Cadastro | Regra T/I/L/H | Comercial tr4 | 12x36 tr4 | Prova |
-|---|---|---:|---|---|---|
-| D01 | False, 30min, legado abaixo do piso | 750/0/690/60 | = confere | = confere | motor_calculo_v2.py:2165-2193,2050-2055 |
-| D02 | False, 60min | 720/0/660/60 | = confere | = confere | motor_calculo_v2.py:2192-2193,2050-2055 |
-| D03 | False, 90min | 690/0/630/60 | = confere | = confere | motor_calculo_v2.py:2167-2193,3817 |
-| D04 | True, 30min | 780/60/720/60 | = confere | = confere | motor_calculo_v2.py:2073-2098,2123 |
-| D05 | True, 60min | 780/60/720/60 | = confere | = confere | motor_calculo_v2.py:2071,3190-3200,3654-3658 |
-| D06 | True, 90min | 780/90/720/60 | = confere | = confere | motor_calculo_v2.py:2073-2098,3190-3200,3654-3658 |
-
-**D01 exige cadastro legado.** A criação normal de uma escala não marcada com duração de 30min abaixo do piso de 60min é recusada. O legado exige pendência cadastral ao DP. O corte 0912 estabelece o devido de 60min, enquanto a L-032 estabelece a dedução da duração cadastrada. Uma autorização para presumir outros 30min de descanso pré-assinalado [nao verificado]. (app/escala/models.py:599-610; app/docs/PROMPTS.md:3744; app/docs/LEIS.md:82; app/relatorios/pendencias.py:150-165)
-
-### C. Gozo efetivamente batido
-
-Cadastro 07:00–19:00, pausa fixa 11:00–12:00.
-
-| Caso | Marca e batidas | Regra T/I/L/H | Comercial tr4 | 12x36 tr4 | Prova |
-|---|---|---:|---|---|---|
-| G01 | False. E07/S11/E11:20/S19 | 700/40/700/0 | = confere | = confere | test_intervalo_pre_assinalado_contrato.py:156-163; motor_calculo_v2.py:3654-3658 |
-| G02 | True. E07/S11/E11:20/S19 | 700/40/700/0 | = confere | = confere | test_intervalo_pre_assinalado_contrato.py:164-171; motor_calculo_v2.py:3190-3200 |
-| G03 | False. E07/S11/E11:50/S19 | 670/10/670/0 | 670/0/660/0. **Falha anterior** | 670/0/660/0. **Falha anterior** | LEIS.md:80; motor_calculo_v2.py:69,3197,3657 |
-| G04 | True. E07/S11/E11:50/S19 | 670/10/670/0 | 670/0/660/0. **Falha anterior** | 670/0/660/0. **Falha anterior** | calculador/periodo.py:331; calculador/regras.py:872-874 |
-| G05 | False. E07/S12/E13/S19 | 660/0/660/0 | = confere | = confere | test_intervalo_pre_assinalado_contrato.py:172-180; motor_calculo_v2.py:2129-2136 |
-| G06 | True. E07/S12/E13/S19 | 660/0/660/0 | = confere | = confere | LEIS.md:80,82; motor_calculo_v2.py:3190-3200,3654-3658 |
-
-G03/G04 documentam a tolerância indevida na indenização, expressamente identificada na L-031 complemento. A tr4 preserva essa condição anterior à obra. (app/docs/LEIS.md:80; x_4_diff_tr4.patch)
-
-### D. Jornada curta
-
-Q01–Q04 têm previsto bruto 07:00–19:00 e cadastro de duração de 60min. Q05/Q06 têm jornada planejada de 07:00–13:00 e duração de 15min.
-
-| Caso | Cadastro e batidas | Regra T/I/L/H | Comercial tr4 | 12x36 tr4 | Prova |
-|---|---|---:|---|---|---|
-| Q01 | False, duração60. E07/S09:30 | 150/0/720/0 | = confere | = confere | test_intervalo_pre_assinalado_contrato.py:240-254 |
-| Q02 | False, duração60. E07/S11 | 240/0/720/0 | = confere | = confere | test_intervalo_pre_assinalado_contrato.py:255-261,269-275 |
-| Q03 | False, duração60. E07/S11:01 | 181/0/660/0 | = confere | = confere | test_intervalo_pre_assinalado_contrato.py:262-268,276-282 |
-| Q04 | False, duração60. E07/S13 | 300/0/660/0 | = confere | = confere | motor_calculo_v2.py:2168-2193,3179,3646 |
-| Q05 | False, duração15. E07/S13 | 345/0/345/0 | = confere | = confere | escala/models.py:6-20; motor_calculo_v2.py:2168-2193 |
-| Q06 | True, duração15. E07/S13 | 360/15/360/0 | 360/0/360/0. **Falha anterior** | 360/0/360/0. **Falha anterior** | escala/models.py:6-20; LEIS.md:79; motor_calculo_v2.py:3185,3654 |
-| Q07 | False, fixa08–09, previsto07–19. E07/S12 | 240/0/660/0 | = confere | = confere | motor_calculo_v2.py:2143-2162,3179,3646 |
-
-O corte de 240min incide especificamente sobre a duração sem horário. Uma pausa fixa alcançada mantém seu desconto. (app/docs/CORTES.md:759; app/ponto/motor_calculo_v2.py:2143-2173)
-
-### E. Pausa vazia ou parcialmente alcançada
-
-| Caso | Cadastro e batidas | Regra T/I/L/H | Comercial tr4 | 12x36 tr4 | Prova |
-|---|---|---:|---|---|---|
-| V01 | False, legado previsto10–18, pausa18–19. E10/S18:20 | 480/0/420/60 | = confere | = confere | test_intervalo_pre_assinalado_contrato.py:283-296; motor_calculo_v2.py:2161-2162,3260-3265 |
-| V02 | Mesmo cadastro. E10/S17:30 | 450/0/420/30 | = confere | = confere | test_intervalo_pre_assinalado_contrato.py:297-310; motor_calculo_v2.py:3260-3278 |
-| V03 | False, previsto07–19, pausa17–18. E07/S16 | 540/0/660/0 | = confere | = confere | test_intervalo_pre_assinalado_contrato.py:311-320; motor_calculo_v2.py:3638-3658 |
-| V04 | False, previsto07–19, pausa11–12. E11:15/S11:45 | 0/0/660/0 | = confere | = confere | motor_calculo_v2.py:2249-2253; calculador/periodo.py:287-304; calculador/nucleo.py:141-149 |
-
-V01/V02 reproduzem o legado do B4. V04 pressupõe que o par efetivo fechado seja admitido pelo juiz. No caso de interseção vazia, a decisão continua carimbada com os minutos do cadastro, mesmo com desconto zero. (app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:283-320; app/ponto/motor_calculo_v2.py:2161-2162)
-
-### F. DNA histórico e forma antiga
-
-| Caso | Cadastro e batidas | Regra T/I/L/H | Comercial tr4 | 12x36 tr4 | Prova |
-|---|---|---:|---|---|---|
-| A01 | False, DNA11–12, template atual10–11:30. E07/S19 | 660/0/660/0 | = confere | = confere | test_intervalo_pre_assinalado_contrato.py:230-238; escala/models.py:1313-1353 |
-| A02 | False, DNA só com hi/hf/hii/hfi, sem `intervalo_livre`, pausa11–12, ata antiga alinhável. E07/S20 | 720/0/660/60 | = confere | = confere | ponto/juiz_batida.py:262-297,323-338; motor_calculo_v2.py:2143-2162 |
-| A03 | False, duração60 no template, DNA sem modo e sem marcos de pausa. E07/S20 | Preservação main, 780/60/720/60 | = confere | = confere | ponto/juiz_batida.py:420-424; motor_calculo_v2.py:2165-2166 |
-| A04 | True, mesmo DNA antigo. E07/S20 | Preservação main, 780/60/720/60 | = confere | = confere | ponto/juiz_batida.py:420-424; motor_calculo_v2.py:2123 |
-
-A02 tem evidência histórica suficiente para pré-assinalação fixa. A03/A04 conservam a apuração vigente porque a modalidade antiga é indeterminada. A possibilidade de recuperar essa modalidade em produção [nao verificado]. (app/escala/models.py:1313-1353; app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:119-130)
-
-### G. Turno cruzando meia-noite
-
-Cadastro do dia 19:00–07:00. No Comercial, utilizar override semanal de horário ou reproduzir cadastro legado. O cadastro padrão Comercial que cruza meia-noite é recusado. (app/escala/models.py:362-380,676-719)
-
-| Caso | Cadastro e batidas | Regra T/I/L/H | Comercial tr4 | 12x36 tr4 | Prova |
-|---|---|---:|---|---|---|
-| N01 | False, fixa01–02. E19/S07 D+1 | 660/0/660/0 | M 660/0/**480/180**; R/O =. **Falha** | = confere | motor_calculo_v2.py:3607,3795-3823; test_intervalo_pre_assinalado_contrato.py:181-192 |
-| N02 | False, duração60. E19/S07 D+1 | 660/0/660/0 | M 660/0/**420/240**; R/O =. **Falha** | = confere | motor_calculo_v2.py:2050-2055,2192-2193,3607,3810-3817 |
-
-São dois contraexemplos adicionais, estáticos, da mesma origem do bloqueio. O limite mensal Comercial conserva a referência de 480min quando o horário cruza meia-noite. Incidência desse cadastro em produção e execução do override [nao verificado]. (app/ponto/motor_calculo_v2.py:3795-3817)
-
-### H. Feriado e ausência de par
-
-No Comercial, cenário de feriado em dobra. No 12x36, regime CLT com feriado compensado.
-
-| Caso | Cadastro e batidas | Regra Comercial | Regra 12x36 | Comercial tr4 | 12x36 tr4 | Prova |
-|---|---|---:|---:|---|---|---|
-| H01 | False, fixa11–12, E07/S19, feriado | 660/0/—/660 HE100 | 660/0/660/0 | = confere | = confere | motor_calculo_v2.py:2004-2026,3232-3266,3762-3785 |
-| H02 | True, fixa11–12, E07/S19, feriado | 720/60/—/660 HE100 | 720/60/720/0 | = confere | = confere | motor_calculo_v2.py:2004-2026,3232-3266,3762-3785 |
-| Z01 | False, fixa11–12, previsto07–19, nenhuma batida | 0/0/—/0 | 0/0/—/0 | = confere | = confere | motor_calculo_v2.py:2770,2852-2888,3740-3744 |
-| Z02 | True, mesmo cadastro, nenhuma batida | 0/0/—/0 | 0/0/—/0 | = confere | = confere | motor_calculo_v2.py:2770,2852-2888,3740-3744 |
-
-Nos casos em dobra, deve-se verificar a rubrica específica de HE100 de feriado e o banco congelado, conforme os selos existentes. (app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:157-198)
-
-## 4. Testes para o construtor [nao verificado]
-
-**Arquivo T:** `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py`.
-
-Os nomes abaixo sem referência a uma definição existente são propostas de testes. Cada caso deve alcançar os dois motores, aproveitando os métodos existentes e parametrizando o cadastro quando necessário. A porta atual e o verificador de testemunhas estão em T:22-89,97-112. [nao verificado]
-
-| Célula | Teste existente de base ou novo teste a incluir em T | [nao verificado]
-|---|---|
-| F01 | Existente `test_RED_invariante_he_intra_dobrada`, T:206 |
-| F02 | Existente `test_RED_excedente_real_nao_marcada`, T:200 |
-| F03 | Novo `test_MATRIZ_fixa_marcada_com_excedente` |
-| F04 | Novo `test_RED_duas_pausas_fixas_limite_sem_excedente` |
-| F05 | Novo `test_RED_duas_pausas_fixas_excedente_real` |
-| F06 | Novo controle `test_MATRIZ_duas_pausas_marcada_preserva_main` |
-| D01 | Novo `test_MATRIZ_duracao_abaixo_piso_legado` |
-| D02 | Existente `test_RED_excedente_real_nao_marcada_por_duracao`, T:213 |
-| D03 | Novo `test_MATRIZ_duracao_acima_piso_com_excedente` |
-| D04 | Novo `test_MATRIZ_duracao_marcada_abaixo_piso` |
-| D05 | Existente `test_MORDE_te177_duracao_marcada`, T:133, ampliado para S20 |
-| D06 | Novo `test_MATRIZ_duracao_marcada_acima_piso` |
-| G01 | Existente `test_MORDE_batida_a_menor_nao_marcada`, T:156 |
-| G02 | Existente `test_MORDE_batida_a_menor_marcada`, T:164 |
-| G03/G04 | Novo controle `test_MATRIZ_batida_50_minutos_preserva_main`, com subcaso por marca |
-| G05 | Existente `test_MORDE_pausa_integralmente_batida`, T:172 |
-| G06 | Novo `test_MATRIZ_pausa_integralmente_batida_marcada` |
-| Q01 | Existentes `test_RED_duracao_em_jornada_curta_12x36` e `_comercial`, T:240,248 |
-| Q02/Q03 | Existentes os quatro `test_MORDE_duracao_em_240_minutos_*` e `test_MORDE_duracao_em_241_minutos_*`, T:255-281 |
-| Q04 | Novo `test_MATRIZ_duracao_em_360_minutos` |
-| Q05 | Novo `test_MATRIZ_jornada_prevista_seis_horas_duracao_15` |
-| Q06 | Novo controle `test_MATRIZ_jornada_curta_marcada_preserva_main` |
-| Q07 | Novo `test_MATRIZ_jornada_curta_pausa_fixa_alcancada` |
-| V01 | Existente `test_RED_pausa_fixa_parcialmente_alcancada`, T:283 |
-| V02 | Existente `test_RED_pausa_fixa_fora_do_par_comercial`, T:297 |
-| V03 | Existente `test_RED_pausa_fixa_fora_do_par_12x36`, T:311 |
-| V04 | Novo `test_MATRIZ_pausa_fixa_ocupa_par_inteiro` |
-| A01 | Existente `test_RED_pausa_fixa_do_dna_congelado`, T:230 |
-| A02 | Novo `test_MATRIZ_dna_fixo_antigo_sem_modo` |
-| A03/A04 | Novo `test_MATRIZ_dna_duracao_sem_modo_preserva_main`, subcaso por marca |
-| N01 | Existente `test_RED_cruza_meia_noite_nao_marcada`, T:181, com novo subcaso Comercial |
-| N02 | Novo `test_RED_duracao_cruza_meia_noite_limite_autoridade` |
-| H01/H02 | Novo `test_MATRIZ_feriado_preserva_dobra_por_regime`, subcaso por marca e motor |
-| Z01/Z02 | Novo `test_MATRIZ_sem_batidas_sem_he`, subcaso por marca e motor |
-
-Para D01, reutilizar o padrão de reprodução de cadastro legado já empregado em `apurar_intervalo` (T:46-50) e o selo de piso em `app/escala/tests/test_hpd_art71.py:291-318`.
-
-### Selos existentes que continuam obrigatórios
-
-- Duração sem vínculo e controle da marca `False`: `app/ponto/tests/test_intervalo_universal.py:60-78`.
-- Pausa batida recortada a zero e duração sem posição na base: `test_MORDE_pausa_batida_recortada_a_zero` e `test_MORDE_duracao_sem_posicao_na_base`, T:322-340.
-- Duração em turno misto: `test_RED_duracao_em_turno_misto_desconta_do_diurno`, T:222-229.
-- O177, idempotência da dobra e congelamento do banco: `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:157-198`.
-- Leitor financeiro único da marca: `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:165-184`.
-- Previsto com duas pausas: `app/escala/tests/test_previsto_desconta_as_duas_pausas.py:44-63`.
-
-## 5. Células para cura na tr5
-
-| Célula | Limite tr4 | Limite exigido | HE tr4 → regra |
-|---|---:|---:|---:|
-| F04 Comercial | 635 | 550 | 0 → 0 |
-| F05 Comercial | 635 | 550 | 0 → 60 |
-| N01 Comercial | 480 | 660 | 180 → 0 |
-| N02 Comercial | 420 | 660 | 240 → 0 |
-
-Todas têm a mesma origem em `app/ponto/motor_calculo_v2.py:3795-3823`.
-
-A condição da cura é a presença do carimbo `pausa_pre_assinalada_min is not None`. Nessa condição, o limite mensal deve partir da autoridade `_jornada_do_dia(dia)` e passar por `_limite_com_suprimido`, incluindo a dedução por duração uma única vez e respeitando a recusa quando não houver previsto. (app/ponto/motor_calculo_v2.py:1444-1459,2050-2055,3260-3265; x_1_aval_1652.txt, item 1)
-
-### Divergências preexistentes
-
-| Células | Divergência | Quantidade |
-|---|---|---:|
-| F06 Comercial e 12x36 | Devolução ao limite limitada à primeira pausa | 2 |
-| G03/G04 Comercial e 12x36 | Supressão de 10min zerada pela tolerância | 4 |
-| Q06 Comercial e 12x36 | Portão de indenização acima de 360min | 2 |
-| **Total** | | **8** |
-
-Essas divergências estão em caminhos sem pré-assinalação. Curá-las financeiramente nesta volta conflitaria com a ordem de preservar a ma
-
-[truncado em 20000 de 20733 caracteres]
-
-_6248 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6250 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
