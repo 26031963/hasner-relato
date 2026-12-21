@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 13:04:24.** Transcript: `3d5134d2-b87c-4e6c-8dd0-acb42270d738.jsonl` (7.2 MB). Acoes na janela: **244**.
+**Medido em 21/12/2026 13:08:36.** Transcript: `3d5134d2-b87c-4e6c-8dd0-acb42270d738.jsonl` (7.3 MB). Acoes na janela: **246**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 13:08:35 | Bash |  | `O=logs/PORTA-MEDE-A-QUE-VAI-SAIR; cat $O/verif_p2/r.rc $O/volta_p2/r.rc; tail -30 $O/volta_p2/volta.log \| cut -c1-200` |
+| 13:05:49 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 13:00:44 | Bash | Mark ESMERIL rc only, commit, rearm wait | `bash /tmp/claude-1001/s/969517791432/scratchpad/marca_foco.sh ESMERIL-DA-FABRICA pouso_cb1 13:00 2; git add app/docs/RELATO.md logs/ESMERIL-DA-FABRICA/PROXIMO.md 2>/dev/null; git commit -q -F - <<'EOF' RELATO: marca ESMERIL pouso_cb1 (fora do FOCO, so marca) Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> EOF M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py  ...` |
 | 13:00:37 | Bash | Record the conferência, commit, rearm the single wait | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys t=sys.argv[1]; p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=max(k for k in range(1425,min(len(L),1700)) if L[k][:4] in ('- 11','- 12','- 13')) L[i+1:i+1]=[f"- {t} colhido INTERVALO-SAI-DA-NOTURNO-2112-1245 r.rc (13:00 rc=0): conferencia do aval verde (proximo = remontar so a INTERVALO sobre a main, ja em voo no construtor_tr1); grava-co ...` |
 | 13:00:27 | Bash |  | `A=logs/avais/INTERVALO-SAI-DA-NOTURNO-2112-1245; head -1 $A/r.md \| cut -c1-400; cat $A/grava_confere.out \| tail -3` |
