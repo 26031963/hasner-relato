@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 20/12/2026 22:27:37.** Transcript: `19d3bdf9-be4a-4742-a761-d9235b4413ed.jsonl` (3.7 MB). Acoes na janela: **138**.
+**Medido em 20/12/2026 22:30:32.** Transcript: `19d3bdf9-be4a-4742-a761-d9235b4413ed.jsonl` (3.7 MB). Acoes na janela: **140**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:30:32 | Bash |  | `cat logs/O50-CELULA-APOS-DESLIGAMENTO/inteira_c20/r.rc; S=$(cat logs/O50-CELULA-APOS-DESLIGAMENTO/juncao_c20/sha); git diff --stat ab35ecbba $S \| tail -1; git diff --name-only ab35ecbba $S \| grep -vE '^app/(escala\|chamados\|ponto\|colaboradores\|core\|templates\|folha)/' ; git diff --name-only ab35ecbba $S \| grep -cE 'migrations\|^bin/'; ls logs/ABONO-LE-O-CATALOGO/final; python3 bin/disjuntor ...` |
+| 22:28:04 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 22:22:58 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 22:22:48 | Bash | Record ESMERIL verif_t2 and junction | `sleep 5; head -3 logs/ESMERIL-DA-FABRICA/inteira_t2/suite.log; H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys; H=sys.argv[1] p='app/docs/RELATO.md'; L=open(p).read().split('\n') idx=max(i for i,l in enumerate(L[:1200]) if l.startswith('- 2')) L[idx+1:idx+1]=[f"- {H} colhido ESMERIL-DA-FABRICA verif_t2/r.rc (22:22 rc=0): achado, bloqueia 0, fila 7 -- B1-B4 fecham; fila: origem do push com GIT_ ...` |
 | 22:22:31 | Bash | Build ESMERIL junction over main and launch full suite | `E=$PWD/logs/ESMERIL-DA-FABRICA; S=62870548117bed96218b92a52c38438fc4d5588c; J=$E/juncao_t2; I=$E/inteira_t2; mkdir -p $J $I; git merge-tree --write-tree HEAD $S >/dev/null 2>&1; echo conflito=$?; WJ=/home/ronald/wt-esmeril-juncao-t2; git worktree add --detach $WJ $S > $J/wt.out 2>&1 && mkdir -p $WJ/app/logs $WJ/app/media $WJ/app/staticfiles; printf 'Juncao t2: ESMERIL-DA-FABRICA fatia TRAVA-DA-VM- ...` |
