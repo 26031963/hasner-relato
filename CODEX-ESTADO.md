@@ -1,7 +1,319 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 11:28** · publicado em **21/12/2026 11:28** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:30** · publicado em **21/12/2026 11:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 11:30 · sessao 47fbe38d1972 · NOTURNO-NAO-APURADO · leitura · origem=Code
+
+RESUMO: achado | proximo: executar DIFF na sombra das comps 11 e 12 e conferir N12 | onde: app/ponto/motor_calculo_v2.py:1338
+
+O blob do motor da cópia é `2c6116374cc5e590b5617481d1837c72bf5a8237`, correspondente à base do delta x_1. A sonda reconstrói o motor e5c integralmente em memória mediante o patch embutido e exige o hash de destino `61ac2eb96`. `x_1_delta_motor_e5.patch:3`
+
+A pontualidade diária é capturada dentro da apuração mensal, inclusive após o crédito de atraso no próprio dia. `app/ponto/services/fechamento.py:1164-1165,1265-1271`
+
+O veredito considera alterações individuais nas duas competências e o bloqueante sintético N12. A contagem `pessoas_outras` considera exclusivamente PKs da sombra, sem duplicar pessoas presentes nas duas competências. A execução e os resultados estão [nao verificado].
+
+```python
+import datetime as dt
+import hashlib
+import inspect
+import json
+import logging
+import re
+import sys
+
+from collections import defaultdict
+from contextlib import contextmanager, redirect_stdout, redirect_stderr
+from decimal import Decimal
+from pathlib import Path
+from types import ModuleType
+
+sys.dont_write_bytecode = True
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Empresa
+from escala.models import TipoEscala
+from folha.export import (
+    _rubricas_map,
+    datas_falta,
+    eventos_do_fechamento_da_competencia,
+)
+from ponto import motor_calculo_v2 as motor
+from ponto.services import fechamento as servico
+from ponto.services.credito_parcial import abater_no_proprio_dia
+from ponto.services.dia_pago import _dia_de
+
+
+ANO = 2026
+MESES = (11, 12)
+BASE = "2c6116374cc5e590b5617481d1837c72bf5a8237"
+ALVO = "61ac2eb96"
+
+# x_1_delta_motor_e5.patch, integral.
+DELTA = r"""@@ -236,8 +236,9 @@ class PeriodoCalculo:
+     # meia-noite, a cauda DEPOIS do marco de saida CONTA no trabalhado e no noturno -- ela ja esta DENTRO de
+     # `minutos_trabalhados` -- e a L-097 so CLASSIFICA a HE dela. A base do excedente e da dobra e o trecho
+     # ate o marco, liquido da pausa nesse trecho. Com os dois campos em `None`, a base e `minutos_trabalhados`.
+-    # `MotorBase._escrever_base_da_he` grava minutos e instante juntos. O leitor dos minutos e
+-    # `_trabalhado_da_base_da_he`. O oraculo recorta os segmentos pelo instante em `segmentos_do_motor`.
++    # V2 (CORTES.md:766): a entrada também pode ser recuperada. `entrada_da_base_da_he` conserva
++    # o marco de entrada nesse caso. `_escrever_base_da_he` grava a medida e as pontas juntas;
++    # `_trabalhado_da_base_da_he` lê a medida e `segmentos_do_motor` lê as pontas.
+     # Historia da retirada do ganho noturno: docs/LAPIDES.md#lap-74 (L-111).
+     minutos_base_da_he: Optional[float] = None
+     saida_da_base_da_he: Optional[datetime.datetime] = None
+@@ -260,10 +261,12 @@ class PeriodoCalculo:
+     # col81 25/09, 59,8 min numa jornada de 5h20.
+     intra_descontada: float = 0.0
+     alertas: List[str] = field(default_factory=list)
++    entrada_da_base_da_he: Optional[datetime.datetime] = None
+
+     def __post_init__(self):
+-        # L-007: o construtor valida os dois campos pela porta de escrita.
+-        MotorBase._escrever_base_da_he(self, self.minutos_base_da_he, self.saida_da_base_da_he)
++        # L-007: o construtor valida a base da HE pela porta de escrita.
++        MotorBase._escrever_base_da_he(self, self.minutos_base_da_he, self.saida_da_base_da_he,
++                                     self.entrada_da_base_da_he)
+
+     @property
+     def horas_trabalhadas(self) -> float:
+@@ -1137,7 +1140,8 @@ class MotorBase:
+         # leitores da base (`_trabalhado_da_base_da_he`, `segmentos_do_motor`): campo ausente = par sem cauda.
+         _fim_base = getattr(periodo, 'saida_da_base_da_he', None)
+         not_50, not_100 = he_noturna(
+-            entrada=periodo.entrada, saida=periodo.saida if _fim_base is None else _fim_base,
++            entrada=getattr(periodo, 'entrada_da_base_da_he', None) or periodo.entrada,
++            saida=periodo.saida if _fim_base is None else _fim_base,
+             extra_50_min=periodo.minutos_extra_50, extra_100_min=periodo.minutos_extra_100,
+             prorrogacao=self.prorrogacao_noturna_pos5h,
+             intervalos=periodo.intervalos_do_motor)
+@@ -1656,10 +1660,14 @@ class MotorBase:
+         periodo.minutos_fora_janela = float(periodo.minutos_fora_janela or 0) + _m
+         # RAMO2-B c2: a base da HE volta a `None` (= le o trabalhado, que agora e zero), nunca fica com o numero velho.
+         self._escrever_base_da_he(periodo, None, None)
+-        for _f in ('minutos_trabalhados', 'minutos_noturnos_relogio',
+-                   'minutos_noturnos_legais', 'minutos_extra',
++        # NOTURNO-FOLGA-E-ENTRADA-1712-1505 (CORTES.md:755): a FT deve o adicional
++        # já medido, seja a HE pendente ou recusada. Feriado isolado conserva o bloqueio.
++        _zerar: tuple[str, ...] = ('minutos_trabalhados', 'minutos_extra',
+                    'minutos_extra_50', 'minutos_extra_100', 'minutos_extra_100_feriado', 'minutos_extra_50_noturna',
+-                   'minutos_extra_100_noturna', 'minutos_intrajornada_indenizada'):
++                   'minutos_extra_100_noturna', 'minutos_intrajornada_indenizada')
++        if not _por_folga:
++            _zerar += ('minutos_noturnos_relogio', 'minutos_noturnos_legais')
++        for _f in _zerar:
+             setattr(periodo, _f, 0.0)
+         # A TESTEMUNHA LE O MESMO PAR (L-099, LEI-AKITA 2): o oraculo (`alimentacao.py::segmentos_do_motor`) monta os
+         # segmentos de `efetivo_entrada/efetivo_saida`, nao de `minutos_*` -- MEDIDO na sombra: ele pagava o dia que
+@@ -1941,16 +1949,20 @@ class MotorBase:
+         if _passou_teto:
+             self._acusa_cadastro_x_realidade(
+                 j['dia'], 'saida fora da janela de HE', saida, j['hf'], fora)
+-        from escala.servico_jornada import turno_cruza_meia_noite
+-        if (com_base_da_he and self.CAUDA_DO_TURNO_QUE_CRUZA_NO_TRABALHADO
+-                and turno_cruza_meia_noite(j['hi'], j['hf'])):
++        if self._pontas_do_turno_que_cruza_no_trabalhado(j, com_base_da_he):
+             return saida, 0.0, marco
+         return marco, fora, marco
+
+-    def _janela_do_par(self, entrada, saida=None, *, com_base_da_he=False):
++    def _pontas_do_turno_que_cruza_no_trabalhado(self, janela, com_base_da_he):
++        from escala.servico_jornada import turno_cruza_meia_noite
++        return (com_base_da_he and self.CAUDA_DO_TURNO_QUE_CRUZA_NO_TRABALHADO
++                and turno_cruza_meia_noite(janela['hi'], janela['hf']))
++
++    def _janela_do_par(self, entrada, saida=None, *, com_base_da_he=False, com_entrada_da_base=False):
+         """As DUAS pontas que contam, com UMA leitura de cadastro e UM julgamento da L-084. -> (e, s, fe, fs)
+
+-        Com `com_base_da_he=True` -> (e, s, fe, fs, s_he). A ARIDADE e decidida SO pela opcao (RAMO2-B c2x): o
++        Com `com_base_da_he=True` -> (e, s, fe, fs, s_he). Com `com_entrada_da_base=True`,
++        acrescenta-se e_he (V2, CORTES.md:766). A ARIDADE e decidida SO pela opcao (RAMO2-B c2x): o
+         chamador que nao pede (o Partido, com o corpo do main) recebe os quatro valores do main e a saida no marco.
+         `s_he` e ate onde a base da HE le (RAMO2-B, `_saida_efetiva`): `== s` fora do turno que cruza com cauda; no
+         que cruza, o marco -- e a cauda so entra com a opcao E a flag `CAUDA_DO_TURNO_QUE_CRUZA_NO_TRABALHADO` da
+@@ -1963,33 +1975,42 @@ class MotorBase:
+         que o corte de 28/09 18:5x pediu para poder decidir.
+         """
+         j = self._janela_do_dia(entrada, saida)
+-        e, fe = self._entrada_efetiva(entrada, saida, _j=j)
++        e_he, fe = self._entrada_efetiva(entrada, saida, _j=j)
++        e = e_he
++        # V2: a mesma autorização da cauda alcança a entrada; a base conserva o recorte.
++        if fe and self._pontas_do_turno_que_cruza_no_trabalhado(j, com_base_da_he):
++            e, fe = entrada, 0.0
+         s, fs, s_he = self._saida_efetiva(entrada, saida, _j=j, com_base_da_he=com_base_da_he)
+         if not com_base_da_he:
+             return e, s, fe, fs
+         if s is not None and s_he != s:
+             # o marco fica DENTRO do par efetivo: par todo depois do marco = base vazia (`s_he = e`), todo cauda.
+             s_he = min(max(s_he, e), s)
++        if com_entrada_da_base:
++            return e, s, fe, fs, s_he, e_he
+         return e, s, fe, fs, s_he
+
+     @staticmethod
+-    def _escrever_base_da_he(periodo, base_min, saida_da_base):
+-        """Porta unica dos minutos e do instante da base da HE (LEI-AKITA 7).
++    def _escrever_base_da_he(periodo, base_min, saida_da_base, entrada_da_base=None):
++        """Porta única da medida e das pontas da base da HE (LEI-AKITA 7).
+
+-        Os dois ficam em `None` no par sem cauda. Ambos sao preenchidos para o par com cauda.
+-        A porta rejeita com `ValueError` um campo isolado antes de gravar.
++        Medida e saída são preenchidas juntas quando a base difere do par integral. A entrada
++        é preenchida quando difere da entrada efetiva. A porta rejeita campos isolados.
+         """
+-        if (base_min is None) != (saida_da_base is None):
++        if (base_min is None) != (saida_da_base is None) or (base_min is None and entrada_da_base is not None):
+             raise ValueError('base da HE: minutos e instante vao juntos, recebido %r' % ((base_min, saida_da_base),))
+         periodo.minutos_base_da_he = None if base_min is None else float(base_min)
+         periodo.saida_da_base_da_he = saida_da_base
++        periodo.entrada_da_base_da_he = entrada_da_base
+
+-    def _gravar_base_da_he(self, periodo, base_min, s, s_he):
+-        """Entrega a porta a medida liquida do chamador e o marco do par com cauda."""
+-        if s_he is None or s_he == s:
++    def _gravar_base_da_he(self, periodo, base_min, e, s, e_he, s_he):
++        """Carimba a base líquida e as pontas recortadas, inclusive quando só a entrada foi recuperada."""
++        if s_he is None or (s_he == s and e_he == e):
+             self._escrever_base_da_he(periodo, None, None)
+             return
+-        self._escrever_base_da_he(periodo, base_min, s_he)
++        # Par inteiro antes do marco: a base é vazia, ancorada dentro do par efetivo.
++        entrada_da_base = min(e_he, s_he) if e_he != e else None
++        self._escrever_base_da_he(periodo, base_min, s_he, entrada_da_base)
+
+     def _escrever_dobra_do_dia(self, periodos):
+         """Grava a dobra do feriado nos pares de UM dia, sem o suprimido. -> minutos de HE 100 do dia
+@@ -2657,6 +2678,7 @@ class MotorBase:
+         self._dia_turno_juiz_calc = _dia_turno_juiz
+         self._l084_do_dia_acusado = set()
+         _dia_jornada_por_periodo = {}
++        _ft_bloqueadas_vistas: set[tuple] = set()
+         for entrada, saida in periodos:
+             entrada_local = localizar(entrada)
+             _par = (entrada_local, localizar(saida))
+@@ -2739,10 +2761,19 @@ class MotorBase:
+             # `localizar(entrada)`, e e por essa chave que a janela pergunta -- assim `data_jornada` (cauda
+             # herdada da 29/07, turno que cruza a meia-noite) nao se reconstroi num segundo lugar.
+             self._folga_do_par[localizar(entrada)] = bool(folga_do_vinculo or folga_pelo_dia)
++            # RELATO.md:13125, col200 30/10: o mesmo par cru na mesma jornada só paga uma FT.
++            # O portão alcança a parcela cujo noturno foi preservado pelo bloqueio da L-097.
++            chave_ft = (data_jornada, _par)
++            if self._folga_do_par[entrada_local] and chave_ft in _ft_bloqueadas_vistas:
++                continue
+             periodo = self.calcular_periodo(
+                 entrada, saida, intervalos_por_entrada.get(entrada, ()), dia_jornada=data_jornada)
+             _dia_jornada_por_periodo[id(periodo)] = data_jornada
+             self._dia_sem_previsto_fora_da_janela(data_jornada, entrada, periodo)
++            if (self._folga_do_par[entrada_local] and saida is not None
++                    and periodo.efetivo_entrada == periodo.efetivo_saida
++                    and periodo.minutos_noturnos_legais > 0):
++                _ft_bloqueadas_vistas.add(chave_ft)
+
+             # CELULA F1 sitio 1 (14/09): o dia e de folga pelo VINCULO -- quem responde e
+             # EscalaColaborador.eh_dia_trabalho (a celula do dia; sem celula, a fase declarada
+@@ -3050,30 +3081,30 @@ class Motor12x36(MotorBase):
+         # JANELA DE HE, AS DUAS PONTAS (L-097 + BLOQUEIO TOTAL, aval Ronald 30/09 15:1x): a entrada que
+         # CONTA pode ser o MARCO de entrada e a saida que CONTA pode ser o MARCO de saida -- e ai duracao,
+         # noturnas, excedente e pontualidade seguem sozinhos, sem um segundo lugar onde descontar nada.
+-        e, s, _min_fora_janela, _min_fora_saida, _s_he = self._janela_do_par(
+-            localizar(entrada), localizar(saida), com_base_da_he=True)
+-        # RAMO2-B: a cauda do turno que cruza conta no trabalhado e no noturno (`s` e a batida); a base da HE --
+-        # excedente, dobra -- e o trecho ate o marco `_s_he`, MEDIDO (c2), e a pausa sai da metade onde ela cai.
+-        duracao = (_s_he - e).total_seconds() / 60
++        e, s, _min_fora_janela, _min_fora_saida, _s_he, _e_he = self._janela_do_par(
++            localizar(entrada), localizar(saida), com_base_da_he=True, com_entrada_da_base=True)
++        # V2 (CORTES.md:766): as duas pontas podem contar no trabalhado e no noturno. Excedente,
++        # dobra e intervalo indenizado leem o trecho recortado da base da HE.
++        duracao = (_s_he - _e_he).total_seconds() / 60
+         _liq = (s - e).total_seconds() / 60    # o trabalhado INTEGRAL, com a cauda -- medido, nunca base + cauda
+-        # O272: o intervalo conta so a parte dentro da janela -- UM recorte, antes do carimbo,
+-        # para que soma, carimbo e noturno leiam o MESMO par.
+-        intervalos = self._intervalos_na_janela(e, s, intervalos)
++        # O272 e V2 (CORTES.md:766): a pausa conserva o recorte anterior à recuperação da entrada.
++        # O mesmo recorte alimenta desconto, carimbo, noturno e releitura.
++        intervalos = self._intervalos_na_janela(_e_he, s, intervalos)
+         self._carimbar_segmento(periodo, e, s, intervalos)
+-        _itv_base = intervalos if _s_he == s else self._intervalos_na_janela(e, _s_he, intervalos)
++        _base_integral = _e_he == e and _s_he == s
++        _itv_base = intervalos if _base_integral else self._intervalos_na_janela(_e_he, _s_he, intervalos)
+         # Intrajornada — se turno > 6h (360min), obrigatória
+-        # RAMO2-B c2m (L-032 + L-097 emenda (b)): o gatilho que tira a pausa julgada do trabalhado e o par INTEGRAL
+-        # `_liq` -- com a cauda --, e a pausa sai da metade onde cai: a da base tambem da base. Sem cauda `_liq` e
+-        # `duracao` sao o mesmo numero e nada se move; com cauda curta a base de 350 nao esconde a pausa da cauda.
+-        if _liq > 360:
++        # RAMO2-B c2m (L-032 + L-097 emenda (b)) + V2: o gatilho inclui a cauda, desde a entrada
++        # da base. A entrada recuperada aumenta o trabalhado e o noturno, sem acionar o desconto.
++        if (s - _e_he).total_seconds() / 60 > 360:
+             # Art.71 §4 CLT (pos Reforma 13.467/2017): indeniza somente
+             # o periodo suprimido da intrajornada minima.
+             # Fix 16/05/2026: calcula intra real e indeniza so o que faltou.
+             intra_real = self._intra_real(intervalos)
+-            _intra_base = intra_real if _s_he == s else self._intra_real(_itv_base)
++            _intra_base = intra_real if _base_integral else self._intra_real(_itv_base)
+             suprimido = 0
+             if duracao > 360:   # o minimo do Art.71 se mede na BASE (c2f); sem cauda, base == integral
+-                _minimo = self._intra_minima(e, duracao)
++                _minimo = self._intra_minima(_e_he, duracao)
+                 # RAMO2-B c2f (aval RAMO2-B-C2-RESPOSTA-PAUSA-2611-1600, L-032 + L-031 + L-097 emendada): o gozo que
+                 # abate o minimo do Art.71 e a pausa DENTRO da base; a pausa da cauda nao e o intervalo, so reduz o
+                 # trabalhado.
+@@ -3091,7 +3122,7 @@ class Motor12x36(MotorBase):
+                 )
+                 periodo.minutos_intrajornada_indenizada = suprimido
+         periodo.minutos_trabalhados = max(0, _liq)
+-        self._gravar_base_da_he(periodo, max(0, duracao), s, _s_he)
++        self._gravar_base_da_he(periodo, max(0, duracao), e, s, _e_he, _s_he)
+         # o minuto que a janela tirou nao desaparece: ele viaja para o teto da L-093
+         periodo.minutos_fora_janela = float(_min_fora_janela or 0) + float(_min_fora_saida or 0)
+         # Noturnas
+@@ -3143,12 +3174,12 @@ class Motor12x36(MotorBase):
+             # outra regra: e a recusa de declarar hora extra sem saber qual era a jornada. O contrario
+             # (limite 0) transformaria o dia inteiro em HE por falta de cadastro, que e o erro mais
+             # caro possivel para quem recebe.
+-            _prev_dia = self._jornada_do_dia(e)
++            _prev_dia = self._jornada_do_dia(_e_he)
+             if not _prev_dia:
+                 self._dias_sem_previsto += 1
+             # BUG-HE-INTRA-DOBRADA: o previsto do juiz e LIQUIDO; o suprimido indenizado entra no
+             # limite, senao a mesma hora sai como HE e como intra.
+-            extra = duracao - (self._limite_com_suprimido(_prev_dia, [periodo], e)
++            extra = duracao - (self._limite_com_suprimido(_prev_dia, [periodo], _e_he)
+                                if _prev_dia else duracao)
+             # A6-CURA / bug A (aval Ronald 19/09): Art. 58 par.1 CLT + Sumula 366 tambem no 12x36 -- variacao de ate
+             # 10 min no dia nao e extraordinaria; passou do teto, conta INTEGRAL. Mesmo teto (TOLERANCIA_HE_MIN_DIA) que o [nao verificado]
+@@ -3506,11 +3537,11 @@ class MotorComercial(MotorBase):
+         # JANELA DE HE, AS DUAS PONTAS (L-097 + BLOQUEIO TOTAL, aval Ronald 30/09 15:1x): a entrada que
+         # CONTA pode ser o MARCO de entrada e a saida que CONTA pode ser o MARCO de saida -- e ai duracao,
+         # noturnas, excedente e pontualidade seguem sozinhos, sem um segundo lugar onde descontar nada.
+-        e, s, _min_fora_janela, _min_fora_saida, _s_he = self._janela_do_par(
+-            localizar(entrada), localizar(saida), com_base_da_he=True)
+-        # RAMO2-B: a cauda do turno que cruza conta no trabalhado e no noturno (`s` e a batida); a base da HE --
+-        # trecho ate o marco `_s_he`, MEDIDO (c2), e a pausa sai da metade onde ela cai.
+-        duracao = (_s_he - e).total_seconds() / 60
++        e, s, _min_fora_janela, _min_fora_saida, _s_he, _e_he = self._janela_do_par(
++            localizar(entrada), localizar(saida), com_base_da_he=True, com_entrada_da_base=True)
++        # V2 (CORTES.md:766): as duas pontas podem contar no trabalhado e no noturno. Excedente,
++        # dobra e intervalo indenizado leem o trecho recortado da base da HE.
++        duracao = (_s_he - _e_he).total_seconds() / 60
+         _liq = (s - e).total_seconds() / 60    # o trabalhado INTEGRAL, com a cauda -- medido, nunca base + cauda
+         # desconta intrajornada registrada
+         # BUG 100 (09/09) -- ARMADILHA DA TROCA. O guard era
+@@ -3520,24 +3551,25 @@ class MotorComercial(MotorBase):
+         # exatamente no caso que a Sumula 437 existe para punir -- quem nao
+         # gozou intervalo NENHUM. A pergunta nunca foi "ha batidas?": e'
+         # "a jornada passou de 4h?". [nao verificado]
+-        # O272: o intervalo conta so a parte dentro da janela -- UM recorte, antes do carimbo,
+-        # para que soma, carimbo e noturno leiam o MESMO par.
+-        intervalos = self._intervalos_na_janela(e, s, intervalos)
++        # O272 e V2 (CORTES.md:766): a pausa conserva o recorte anterior à recuperação da entrada.
++        # O mesmo recorte alimenta desconto, carimbo, noturno e releitura.
++        intervalos = self._intervalos_na_janela(_e_he, s, intervalos)
+  
+
+[truncado em 20000 de 46304 caracteres]
 
 ## 21/12 11:28 · sessao 506e0f54f830 · LOTE-CONHECE-A-IRMA · construtor · origem=Code
 
@@ -3273,15 +3585,4 @@ A medida fica na parte A como investigação de leitura, conforme `app/docs/PROM
 
 **Conclusão:** falta colher os quatro horários efetivos, DNA da célula, turno pareado/materializado, sobras e perguntas vivas. A porta que efetivamente resolve col63 permanece [nao verificado]. A L-032 responde condicionalmente à distância das marcas. O teste existente F7d descreve uma pausa deslocada aceita pelo pareador e F7e fixa a geometria de borda ainda problemática. `app/ponto/tests/test_o280_bateria_da_lei.py:3815-3887`.
 
-## 21/12 10:21 · sessao 19bd39aef98e · - · - · origem=Ronald (tmux)
-
-- Cadastro `app/escala/models.py:107`; leitor de duração e horário `app/ponto/juiz_batida.py:136-188`; juiz retorna janela realmente batida, fonte, duração cadastrada e flag em `:374-438`.
-- Motor ignora expressamente a flag em `app/ponto/motor_calculo_v2.py:925-930`. A indenização nasce em `:3068-3094`, `:3530-3551` e, para os gaps de turno partido, `:3253-3297`.
-- Sítio proposto para decisão única em `MotorBase`, junto de `_intra_minima` (`:2058-2084`), consumido pelos cálculos de período antes de gravar duração, base HE e indenização. Usar pausa declarada pelo dia efetivo (`app/escala/models.py:1313-1355`) e distinguir pausa realmente batida antes do recorte. Preservar a invariante de `motor_calculo_v2.py:2018-2056` e a tolerância vigente da pausa curta.
-- O mensal recebe a soma de intra (`app/ponto/motor_calculo_v2.py:384-391`, `app/ponto/services/fechamento.py:1271`), incluindo FT. TXT consome os campos mensais (`app/folha/export.py:437-462`) e mapeia empresa/global (`:1154-1161`).
-- Oráculo e releitura precisam ser conferidos pelos mesmos insumos (`app/ponto/calculador/periodo.py:747-771`, `app/ponto/calculador/alimentacao.py:600-622`), evitando duplicação da decisão. O oráculo é gravado separadamente (`app/ponto/services/fechamento.py:1493-1530`).
-- Quantidades, identidades das pessoas e distribuição dos motivos residuais [nao verificado].
-
-Uma janela exploratória de 151 linhas excedeu a dieta. Reportado ao agente principal. Nenhum arquivo criado ou alterado.
-
-_6163 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6164 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
