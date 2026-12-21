@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 20:34** · publicado em **21/12/2026 20:35** (UTC-3)
+> Ultima resposta processada: **21/12/2026 20:36** · publicado em **21/12/2026 20:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 20:36 · sessao efc122889533 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: verde | proximo: tr6c, recorte com mutante, volta e opus em paralelo, inteira apos verificador verde | onde: app/ponto/tests/test_contract_juiz_batida.py:355
+
+**CONFERÊNCIA DO BRIEF**
+
+- **Fato confere.** Uma falha em 21.235 testes, por 13 != 14. O ajudante adicional é `_pausa_por_duracao_do_dia`. (app/docs/RELATO.md:11219).
+- **Item (1) — verde.** O brief exige a releitura. O ajudante é privado, soma a duração carimbada nos períodos recebidos e atende ao teto da pontualidade e ao limite de HE. Responde uma PARTE do dia, com autoridade do PAR. (x_7_brief_tr6c.md:8, x_5_motor_tr6.patch:31, app/docs/CORTES.md:479).
+- **Item (2) — verde.** As quatro atualizações anteriores, 8→10→11→12→13, têm comentário RELIDO. O brief segue esse molde, atualizando também a mensagem da assertiva. (app/ponto/tests/test_contract_juiz_batida.py:338-356).
+- **PROIBIDOS — verde.** O brief restringe a escrita ao teste, preserva a igualdade exata, o varredor e as demais assertivas, dentro da própria tr6. (x_7_brief_tr6c.md:1-2, :12, :24). [nao verificado]
+- **Item (3) — pendente do recorte.** O mutante com ajudante adicional não declarado deverá ficar vermelho. (x_1_aval.txt:3, app/ponto/tests/test_contract_juiz_batida.py:355).
+
+**Correção de redação:** o 14º ajudante está demonstrado em x_3 e x_5. O x_4 contém o censo anterior. No RELIDO, convém citar também o aval específico TR6-SELO-DO-CENSO-2112-2036. (x_7_brief_tr6c.md:5, :9, x_1_aval.txt:1).
+
+**RITMO — verde.** O corte literal de Ronald autoriza a mudança pontual da ordem de SUITE-ANTES-DO-OPUS. Abrir o opus em paralelo à volta e largar a inteira após o verificador verde está expressamente autorizado. (x_1_aval.txt:5, CLAUDE.md:209-211, .claude/skills/cura-e-selos/SKILL.md:50-51).
+
+O pouso exige inteira verde e aprovação final da árvore correspondente, inclusive para a liberação do B3. (CLAUDE.md:171-173, .claude/skills/paradas-e-avais/SKILL.md:29-30).
+
+**Pendências:** diff do tr6c, mutante, hashes do motor e calculador, nova volta, verificador, inteira e opus final [nao verificado].
 
 ## 21/12 20:34 · sessao 4a3d84cc49c2 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1362,129 +1382,4 @@ Próximo passo autorizado pelo aval: decisão do Ronald sobre o PAREI, com a ide
 
 **Limites da conferência:** aval e dados de sombra consultados pelos anexos fornecidos. CCT original, banco, logs e reexecução [nao verificado]. Uma janela de leitura excedeu a dieta, em `app/ponto/motor_calculo_v2.py:1213-1367`. Nenhum arquivo foi alterado.
 
-## 21/12 19:02 · sessao 45d2b879c691 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 5 | proximo: conferir a juncao e preparar uma bateria realmente exclusiva no tempo 2 | onde: app/docs/RELATO.md:11176
-
-## 1. AUTOPSIA host_cb1
-
-**O bloqueio é o pouso do cb1.** As duas rodadas terminaram com o mesmo selo no teto, sem certificação verde. `app/docs/RELATO.md:1381`, `bin/suite_impacto_host.sh:47-64`.
-
-| Medida | Rodada 1 | Rodada 2 |
-|---|---:|---:|
-| Largada | 12:36:51 | 12:49:30 |
-| Fim | 12:48:30 | 13:00:34 |
-| Duração da bateria | 699 s | 664 s |
-| Teto atingido pelo censo | 420 s | 420 s |
-| Carga inicial, 1 min | 4,86 | 7,05 |
-| Carga final, 1 min | 11,36 | 22,25 |
-| Registros de alheias | 8.844 | 998 |
-| RC selo / bateria | 124 / 71 | 124 / 71 |
-
-Fonte dos números: anexo `x_4_host_cb1.txt`, `rodadas.txt:1-4`, `volta.out.rodada1:1`, `volta.out.rodada2:1`.
-
-**Quem concorria pela VM:** PIRAMIDE-DOS-JUIZES, `wt-piramide-jp4`. Na primeira rodada aparecem os PIDs 263259 e 263265. Na segunda, 596868 e 596882. O RELATO identifica o responsável pelos relances como o laço `na_pista` de `volta_jp4/lanca.sh`, PID 3200693, ativo desde 09:03, encerrado às 13:40:35. `app/docs/RELATO.md:1504`.
-
-Os números de alheias incluem amostras repetidas e processos do próprio comboio, porque o filtro compara PGID. A contribuição individual de cada processo para a carga permanece [nao verificado]. `x_4_host_cb1.txt`, `lanca.sh:7-19`.
-
-### A cura está dentro do cb1?
-
-**Fora do cb1, conforme o registro explícito da montagem.**
-
-| Referência | Evidência registrada |
-|---|---|
-| Base `d2f39f18a` | Main da montagem do comboio. |
-| `1cb984406` | Junção de `b242ece3e` e `628705481`, sem PROVA-POR-ENTRADA. |
-| `02c97484d` | Porteiro da PROVA-POR-ENTRADA, em `wt-codex-esmeril-da-fabrica-084849`, base `aa325ef3a`. |
-
-`app/docs/RELATO.md:1357`, `:1381`.
-
-A cópia disponibilizada não possui metadados Git nem os diretórios de logs. Os diffs contra `d2f39f18a` e `21f353f1f916406fcf9f8f30117038d0ef53f2d4`, assim como os blobs exatos do cb1 e de p1, ficam [nao verificado].
-
-O código disponível ainda exige execução e contagem das 168 mutações. Monta os arquivos de `bin/` e `app/core/esteira_vigia.py`. `bin/tests/test_censo_antes_da_vaga.sh:25-34`, `:137-160`, `:2231-2232`.
-
-A volta_p1 e seu verificador foram interrompidos antes da execução, ambos rc 9. Faltam volta, verificador, junção, inteira, opus final com APROVA-DIFF e pouso. `app/docs/RELATO.md:1357`, `:1361`.
-
-### A ordem a/b colide?
-
-**Colisão condicional.** O cb1 pode pousar primeiro se conseguir bateria integral verde com VM exclusiva. As duas quedas anteriores ocorreram sob concorrência, portanto a capacidade do selo de passar sozinho continua [nao verificado]. [nao verificado]
-
-A PROVA-POR-ENTRADA permite aproveitar a prova certificada da main exclusivamente na volta do meio. Pre-opus e pouso continuam executando todos os mutantes, com teto de 420 s. Antecipar p1 não resolveria, por si, o requisito de host integral do cb1. `app/docs/PROMPTS.md:4161`.
-
-Se o cb1 reprovar novamente nas condições de exclusividade do V2, aplica-se o item (iv), PAREI somente dessa obra. A autorização de seguir para o item seguinte deve respeitar a exceção de reprovação por código do próprio V2. Caso a prioridade absoluta seja interpretada como impeditiva desse pouso seguinte, a divergência de ordem volta ao chat. O cb1 permanece impedido de pousar sem verde. `app/docs/LEIS.md:62`, `:133`, `app/docs/RELATO.md:11176`.
-
-## 2. Outros selos da bateria
-
-| Selo | Evidência disponível |
-|---|---|
-| `test_censo_antes_da_vaga.sh` | 420 s, rc 124 nas duas rodadas. Anexo x_4. |
-| `test_b3_solta_sozinho.sh` | Já atingiu 300 s na PISTA-PESO. `RELATO.md:1244`. |
-| `test_hook_stop_borda.sh` | Já atingiu 300 s na PIRAMIDE e no cj4. `RELATO.md:1352`, `:2052`. |
-| `test_codex_n_vagas.sh` | 375 → 243 s na prova nv1. `RELATO.md:2389`. |
-
-Os tempos individuais dos demais selos do cb1 estão [nao verificado]. O executor disponível interrompe a bateria no primeiro rc diferente de zero e só publica a contagem agregada no verde. `bin/suite_impacto_host.sh:18-69`.
-
-### Método dos 375 → 243 s
-
-- Commit da cura nv1 `e90303660`. `app/docs/RELATO.md:1881`.
-- Custo identificado na sondagem de descritores de todo `git` e `python3`, usada pelo caso `lease_fds`. Na cópia disponível, a sondagem está em `bin/tests/test_codex_n_vagas.sh:198-205`, `:283`, `:317`, com a asserção consumidora em `:684-695`.
-- A cura trabalha a leitura agregada dos descritores. A implementação exata do commit está [nao verificado]. `app/docs/RELATO.md:2446`.
-- Foram preservados 57 casos e 88 mutantes, com M1 e M2 mortos pela razão esperada. `app/docs/RELATO.md:2389`.
-
-**Correção de medida:** 375 e 243 s representam uma rodada de cada. A mesma base também deu 257 s. O ganho de 132 s ainda precisa de confirmação após o pouso. `app/docs/RELATO.md:2588`.
-
-## 3. Conferência do V2 contra o vivo
-
-### REGRA DO TETO
-
-Cabe no rito vigente, com as seguintes precisões.
-
-- **(i) e (ii):** a exclusividade durante a bateria de host já foi autorizada. A a11 registrou 143 selos verdes e soltou a trava enquanto a suite continuava na pista3. O limite novo de largada é `< 5`, substituindo o `< 8` da regra anterior. `app/docs/CORTES.md:875`, `app/docs/RELATO.md:3805`, `:11176`.
-- O `na_vez` simples usa flock. A exclusividade contra lançadores externos depende da conduta da sessão. A implementação atual de `vm_so_minha.sh` está [nao verificado]. `app/docs/RELATO.md:1378`, `:1383`.
-- **(iii):** confirmar que o rc 71 corresponde efetivamente ao teto de um selo. Outros problemas de montagem também produzem rc 71. `bin/suite_impacto_host.sh:37-59`, `bin/volta_intermediaria.sh:17-30`.
-- **(iv):** as duas rodadas antigas não satisfazem a exclusividade exigida pelo V2. A repetição única deve ocorrer dentro dessa condição. A ordem de chegada permanece subordinada à precedência escrita. `app/docs/CORTES.md:926`, anexo `x_1_aval_v2.txt`, itens (i)-(iv).
-
-**Correta a escrita na skill após o pouso do cb1.** A regra vale desde o tempo 2 por conduta. Sua incorporação em `.claude/skills/suite-e-pistas/SKILL.md` exige construtor Codex, mão única, opus final completo e APROVA-DIFF. `CLAUDE.md:293-305`.
-
-### PAREI ! do FOCO
-
-São **9 linhas**, sendo duas do tempo 2 e sete do tempo 3. A redação do PRONTO do V2 precisa dessa correção.
-
-| `app/docs/RELATO.md` | Obra | Espera |
-|---:|---|---|
-| 9 | DIA-DA-BATIDA-JUIZ-UNICO | Tempo 3 |
-| 10 | LOTE-CONHECE-A-IRMA | Tempo 3 |
-| 11 | RESOLVER-F1 | Tempo 3 |
-| 12 | ESMERIL-DA-FABRICA | **Tempo 2** |
-| 13 | PIRAMIDE-DOS-JUIZES | Tempo 3 |
-| 14 | O121 | Tempo 3 |
-| 15 | O199-DEVOLVE-O-BOTAO-DA-FOLGA | Tempo 3 |
-| 16 | TELA-DO-COLAB-NAVEGADOR-V2 | Tempo 3 |
-| 17 | SELOS-LENTOS-CENSO-300 | **Tempo 2** |
-
-Texto da espera correspondente: `espera o tempo 2 do TXT-ECONOMIA-PRODUTO-V2-2112-1858` ou `espera o tempo 3 do TXT-ECONOMIA-PRODUTO-V2-2112-1858`.
-
-### Marcador RAIAS
-
-Com o ponteiro atualmente registrado em `app/docs/BACKLOG.md:8`, a forma proposta é:
-
-```html
-<!-- RAIAS ORDEM-VIVA-1912-1012: TEMPO1=INTERVALO-PRE-ASSINALADO-CONTRATO,REV1-REVERSAO-11-12;TEMPO2=SELOS-LENTOS-CENSO-300,ENTRADA-DE-OBRA-1112-1620,ESMERIL-DA-FABRICA,PISTA-PESO,PUBLICADOR-NUMA-PASSADA,CUSTO-DE-COORDENACAO-TURNOS-1012-0235,LIMPEZA-3-ORIGEM-1212-2010,REGISTRO-LIMPO;TEMPO3=O121,DIA-DA-BATIDA-JUIZ-UNICO,RESOLVER-F1,LOTE-CONHECE-A-IRMA,O199-DEVOLVE-O-BOTAO-DA-FOLGA,TELA-DO-COLAB-NAVEGADOR-V2,PIRAMIDE-DOS-JUIZES,VINCULO-DE-HOJE-FORA-DO-CENSO;PAREI=ESMERIL-V2,O243 --> [nao verificado]
-```
-
-- O parser exige uma linha, partes `NOME=`, IDs separados por vírgula e partes separadas por `;`. `bin/rc_sem_colher.py:170`, `:679-700`.
-- O carimbo precisa coincidir com o `ORDEM-VIVA-TOPO` válido. Se o ponteiro passar ao V2, deve-se registrar o item aberto correspondente e recarimbar ambos no mesmo commit. `bin/rc_sem_colher.py:828-858`, `bin/hook_stop_fila1.py:247-284`.
-- REV1 é registrada na obra INTERVALO. PROVA-POR-ENTRADA e runner pertencem à ESMERIL. A ordem entre essas fatias continua regida pelo aval. `app/docs/BACKLOG.md:2938`, `:3001`, `app/docs/PROMPTS.md:4168`.
-- As raias identificam cabeças independentes. O sequenciamento temporal depende da conduta e dos PAREI vigentes. `bin/rc_sem_colher.py:717-726`, `:799-823`.
-
-## Fila 5
-
-1. Corrigir as nove esperas do FOCO. `app/docs/RELATO.md:9-17`.
-2. Atualizar marcador e carimbo das RAIAS conforme o ponteiro vigente. `bin/rc_sem_colher.py:828-858`.
-3. Aplicar a exclusividade desde o tempo 2 e registrar a regra na skill após o pouso. `CLAUDE.md:293-305`. [nao verificado]
-4. Medir todos os selos e confirmar o ganho nv1 em VM vazia. `app/docs/RELATO.md:2588`.
-5. Completar a conferência documental de p1 e do cb1 com os diffs e logs ausentes da cópia. [nao verificado]
-
-O bloqueio identificado segura exclusivamente o pouso do cb1. O tempo 1 segue pelo aval INTERVALO-FECHA-2112-1652. `app/docs/PROMPTS.md:4190-4191`.
-
-_6259 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6260 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
