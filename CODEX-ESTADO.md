@@ -1,7 +1,265 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 01:13** · publicado em **21/12/2026 01:14** (UTC-3)
+> Ultima resposta processada: **21/12/2026 01:19** · publicado em **21/12/2026 01:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 01:19 · sessao e41ef28f10f6 · BO-ROTULO-FILA-DO-VERIF-RF2 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 5 | proximo: corrigir as fronteiras da fotografia compartilhada | onde: app/chamados/services/fio.py:320-380
+
+# Laudo da i8 — BO-ROTULO-FILA-DO-VERIF-RF2
+
+A i8 elimina a duplicação das duas cargas principais da i6. Ainda existem leituras independentes capazes de produzir uma resposta incoerente no mesmo GET. `app/api/views.py:996-1018`, `app/chamados/services/fio.py:320-380`.
+
+O anexo x_5 registra 21.155 testes verdes e Ruff zero. A cópia disponível não contém metadados Git. Certificação independente do hash e comparação direta com a main [nao verificado]. A comparação abaixo utiliza x_7 e o código disponível. `x_5_volta.txt:1`. [nao verificado]
+
+## 1. Paridade do rótulo com o detalhe web
+
+Com dados estáveis, para o titular comum, os dois caminhos utilizam o mesmo predicado de espera. `app/api/views.py:1122`, `app/chamados/views.py:223-236`.
+
+| Situação | Resultado |
+|---|---|
+| Disputa própria eleita | Mesma espera. `app/chamados/services/fio.py:268-284` |
+| Disputa própria não eleita | A pergunta viva pode aparecer no payload sem determinar o rótulo. `app/api/tests/test_rotulo_da_espera_no_app.py:179-188` |
+| Disputa externa eleita | Perguntas externas excluídas do corpo. `app/chamados/services/fio.py:273-283` |
+| Disputa fechada | Excluída do universo da espera do colaborador. `app/chamados/services/fio.py:339-342` |
+| Destino distinto | Prevalece o destino. Na ausência dele, o container. `app/chamados/services/fio.py:98-118` |
+| Chamado silenciado | Ausente do GET e com rótulo de estado no detalhe. `app/chamados/services/janela_colab.py:66-69`, `app/chamados/views.py:223-236` |
+| GLPI correspondente ao registro local | Mesmo predicado de espera. `app/chamados/views.py:279-291` |
+
+**Exceção autorizada:** o titular que também é gestor recebe «Falta a sua resposta» no GET e «Com o DP» no detalhe de um chamado aberto com pergunta pendente. O teste exigido pelo brief preserva essa divergência. `app/chamados/views.py:38-41,223-226`, `app/api/tests/test_rotulo_da_espera_no_app.py:419-426`, `x_3_brief.md:25`.
+
+### FILA 1 — Colisão de identificadores GLPI
+
+Chamado interno #42 e chamado #7 com `ticket_id_glpi=42`. O detalhe GLPI redireciona para #42, enquanto o GET serializa #7. Defeito anterior à obra. `app/chamados/views.py:244-250`, `app/api/views.py:1116-1122`.
+
+Ocorrência em produção [nao verificado].
+
+## 2. Instâncias, correção e coerência
+
+A substituição por PK saiu do GET. As perguntas presentes nos dois universos são as mesmas instâncias, julgadas antecipadamente pelo C6. A correção é calculada antes do rótulo. `app/chamados/services/fio.py:347-381`, `app/chamados/services/pergunta_no_app.py:64-83`, `app/api/views.py:1094-1122`.
+
+### BLOQUEIA 1 — A disputa pode mudar entre a eleição e a carga das perguntas
+
+**Contraexemplo com a porta administrativa existente.**
+
+1. O GET encontra chamado aberto, visível, com uma única disputa fechada. Carrega as disputas e determina os IDs das abertas. `app/api/views.py:996-1008`, `app/chamados/services/fio.py:137-158,320-321`.
+2. O administrador reabre essa disputa e cria uma conversa sem destino explícito. A porta grava ambos os atos dentro da transação. `app/chamados/services/acoes_disputa.py:271-285`, `app/chamados/models.py:2655-2669,3443-3452`.
+3. A consulta unificada carrega a pergunta nova, pelo universo do app. Entretanto, a disputa continua ausente de `disputas_abertas_ids`, calculado anteriormente. `app/chamados/services/fio.py:342-360`.
+4. A pergunta entra na lista, mas fica fora de `perguntas_do_fio`. Sem destino explícito, também não elege a disputa pelo caminho alternativo. `app/chamados/services/fio.py:176-190,365-380`, `app/api/views.py:1010-1018`.
+
+Resultado deduzido para esse GET:
+
+| Campo | Resultado |
+|---|---|
+| `perguntas_disputa` | Contém a pergunta pendente |
+| `status_display` | Com o DP |
+| `disputa_id` | `null` |
+| `pode_solicitar_correcao` | `False` |
+
+`app/api/views.py:1091-1122,1131-1157`.
+
+O RED de nascimento intervém **depois** da carga completa das perguntas. A fronteira entre disputas e perguntas permanece descoberta. `app/api/tests/test_rotulo_da_espera_no_app.py:265-283,311-335`.
+
+Classificação por regressão da coerência exigida pela volta, com produtor identificado. Reprodução executada e frequência em produção [nao verificado].
+
+### BLOQUEIA 2 — Uma instância pode carregar a coluna antiga e o ato novo
+
+A carga faz a consulta principal das perguntas e o prefetch de decisões em operações separadas. `app/chamados/services/fio.py:292-303`.
+
+**Contraexemplo:** única conversa respondida com «Confirmo.», ainda viva e corrigível.
+
+1. A consulta principal lê `resposta_colab='Confirmo.'` e `respondida_em` preenchido. `app/chamados/services/fio.py:296-298`.
+2. Antes do prefetch, o titular solicita correção. A porta grava a reabertura na sequência, limpa a resposta e incrementa o contador da disputa. `app/api/views.py:2654-2670`, `app/chamados/models.py:2788-2815`, `app/chamados/services/disputa_emissao.py:1834-1839,1871-1892`.
+3. O prefetch recebe a reabertura nova. `DecisaoPergunta.leitura` reduz a sequência e encontra resposta retirada. `app/chamados/models.py:5038-5055,5067-5077`.
+4. A espera usa a leitura composta, enquanto o payload continua expondo as colunas antigas. `app/chamados/services/fio.py:248-260`, `app/chamados/models.py:5150-5163`, `app/api/views.py:1146-1148`.
+
+| Campo | Resultado deduzido |
+|---|---|
+| `status_display` | Falta a sua resposta |
+| `resposta_colab` | Confirmo. |
+| `respondida_em` | Instante antigo |
+| `resposta_display` | Vazio |
+| `pode_solicitar_correcao` | `False` |
+
+`app/chamados/models.py:2700-2706,4477-4482`, `app/api/views.py:1122,1146-1157`.
+
+O POST de resposta entre essas operações também produz a variante inversa, com texto novo em `resposta_display` e colunas antigas vazias. `app/chamados/services/disputa_emissao.py:1700-1703,1735-1740`, `app/chamados/models.py:4477-4482`.
+
+T1 intervém após o prefetch. T4 intervém antes do carregador inteiro. Nenhum dos dois sela essa fronteira. `app/api/tests/test_rotulo_da_espera_no_app.py:265-309,396-417`.
+
+Classificação por mistura de fotografias na entrega obrigatória do rótulo. Execução da corrida [nao verificado].
+
+## 3. Consumidores de `status_display`
+
+O código do web utiliza o filtro `espera`, que delega ao mesmo `rotulo_para_pessoa`. As cores dependem de `status_local`. `app/chamados/templatetags/chamados_tags.py:72-79`, `app/templates/chamados/detalhe_local.html:45-54`, `app/templates/chamados/detalhe.html:38-47`, `app/templates/chamados/partials/_card_atendimento.html:18-24`.
+
+O GET continua fornecendo o código em `status` e o texto em `status_display`. `app/api/views.py:1120-1122`.
+
+A busca na cópia não encontrou consumidor JS ou nativo desse campo. Compatibilidade das comparações, filtros e cores do aplicativo instalado [nao verificado].
+
+## 4. Custo
+
+A duplicação da consulta da tranca por pergunta morta, identificada na i6, foi eliminada no cenário de T3. As perguntas compartilham o lote de tranca e os resultados do C6. `app/chamados/services/pergunta_no_app.py:64-67`, `app/chamados/juizes.py:963-978,1308-1332`.
+
+Permanecem os seguintes caminhos dependentes do tamanho do universo.
+
+| Caminho | Número de consultas |
+|---|---|
+| Followups ordenados novamente no laço | Uma por chamado, além do prefetch inicial. `app/api/views.py:996,1103` |
+| Autor de followup com FK fria | Uma por followup com autor. `app/api/views.py:1111` |
+| Resposta `posto_dropdown` ou `escala_dropdown` | Uma por pergunta respondida desse tipo. `app/chamados/models.py:4483-4495` |
+| Fallback do C6 para a classificação da falta | Pelo menos uma consulta de ausências por pergunta que alcance esse degrau. `app/chamados/juizes.py:1666-1673`, `app/escala/servico_jornada.py:347-351` |
+| O318 | Uma execução de `_marcos_faltantes` por dia distinto e duas consultas adicionais quando há fatos com perguntas, incluindo decisões. `app/chamados/services/declaracao_texto.py:599-620` |
+
+As contagens são derivadas do código. Medição integral em produção [nao verificado].
+
+### FILA 2 — O lote novo paga tranca inclusive pelas previamente excluídas pelo SQL
+
+Contraexemplo construível pelas portas existentes: disputa aberta com uma conversa pendente e cinco perguntas datadas, já validadas, de competências distintas. A emissão agrega perguntas de novos dias à mesma disputa. A validação pode conservar a disputa aberta enquanto houver pendências. `app/chamados/services/disputa_emissao.py:720-775`, `app/chamados/services/validacao.py:165-180`, `app/chamados/services/materializacao.py:2285-2306`.
+
+Na main, as validadas ficavam fora da consulta do app. No C6, a validação também retorna antes da tranca. Na i8, o lote recebe todas elas e prepara a tranca antes de executar esse primeiro degrau. `app/chamados/models.py:4277-4280`, `app/chamados/juizes.py:1328-1330,1599-1606`, `app/chamados/services/fio.py:342-360`.
+
+Nesse cenário, são cinco consultas de competência, uma por competência distinta, contra zero nesse caminho anterior. Pode haver mais uma consulta de Empresa e as consultas em lote do toque humano. `app/chamados/juizes.py:1163-1208,1212-1218`, `app/ponto/services/fechamento.py:1823-1829`.
+
+T3 utiliza cinco dias consecutivos com a mesma tranca. Seu teto não cobre essa ampliação do universo. `app/api/tests/test_rotulo_da_espera_no_app.py:247-263`.
+
+O número dessas disputas em produção [nao verificado].
+
+## 5. POST e demais rotas
+
+| Rota | Retorno |
+|---|---|
+| POST chamados v2 | Status da operação e aviso. `app/api/views.py:966-985` |
+| POST abrir chamado | ID, aviso e classificação. `app/api/views.py:2138-2146` |
+| POST responder pergunta | Status, ID e instante da resposta. `app/api/views.py:2598-2602` |
+| POST solicitar correção | Status e contador de reaberturas. `app/api/views.py:2666-2670` |
+| GET disputa/perguntas | Perguntas, respondidas e histórico. `app/api/views.py:2531-2541` |
+| Chamados v1 | HTTP 410. `app/api/views.py:867-872` |
+
+O único produtor de `status_display` de chamado encontrado na API é o GET v2. Os demais produtores localizados pertencem a ausências, justificativas, férias e benefícios. `app/api/views.py:1122,1852,2025,2177,2210`.
+
+## 6. Teste OS6 [nao verificado]
+
+**Preservado.** Continua executando o laço real do serializador para disputa própria e externa. As três asserções originais permanecem sobre ID, disponibilidade de correção e rótulo. `app/folha/tests/test_os6_botao_do_dia_c6.py:301-326`.
+
+O teste utiliza cartão sem perguntas e simula a disponibilidade de correção. Sua cobertura permanece nesse recorte. `app/folha/tests/test_os6_botao_do_dia_c6.py:312-321`.
+
+### FILA 3 — Resíduo da estratégia da i6
+
+O ambiente artificial do teste ainda injeta `perguntas_julgadas={}`. A chave ficou ociosa após a retirada do mapa por PK. `app/folha/tests/test_os6_botao_do_dia_c6.py:319`, `app/api/views.py:1094-1096`.
+
+## 7. RED, mutantes e classes de reprovação
+
+O placar registra controle verde, RED com 21 falhas e os quatro mutantes mortos. `x_4_placar.txt:1-6`. [nao verificado]
+
+| Prova | Falhas | Motivo compatível com o código |
+|---|---:|---|
+| RED | 21 | Ausência da nova espera, duplicação das cargas e ordem anterior da correção. `app/api/tests/test_rotulo_da_espera_no_app.py:88-188,204-263,285-378,396-426` |
+| M1 | 6 | Volta das cargas independentes, com incoerência e julgamento adicional. `app/api/tests/test_rotulo_da_espera_no_app.py:222-239,285-378,396-417` |
+| M2 | 2 | Descarte do memo da morta, permitindo novo julgamento frio. `app/api/tests/test_rotulo_da_espera_no_app.py:222-224,252-263,348-378` |
+| M3 | 1 | Perda da pergunta viva da disputa não eleita. `app/api/tests/test_rotulo_da_espera_no_app.py:185-188` |
+| M4 | 1 | Perda da morta excluída por `q_vivas`, cuja passagem pelo C6 é exigida. `app/api/tests/test_rotulo_da_espera_no_app.py:148-157` |
+
+Os nomes das falhas são compatíveis com os mecanismos dos mutantes. A asserção exata que falhou em cada execução [nao verificado].
+
+R10 e T3 podem falhar pelo requisito de calcular a correção antes do rótulo ou pela contagem de julgamentos, antes de alcançar a asserção de quantidade de consultas. Portanto, o RED registrado não prova isoladamente a regressão do número de consultas. `app/api/tests/test_rotulo_da_espera_no_app.py:208-224,239,263`.
+
+| Classe | Julgamento |
+|---|---|
+| Segundo juiz | Nenhum novo localizado. C6, C21 e o predicado de espera permanecem as autoridades. `app/chamados/services/pergunta_no_app.py:65-67`, `app/chamados/services/fio.py:234-260` |
+| Segundo escritor | Nenhum novo escritor de pergunta, disputa ou folha identificado. A escrita de leitura das notas e o `get_or_create` do sistema são preexistentes. `app/api/views.py:1020-1021`, `app/chamados/juizes.py:1403-1409`, `app/core/utils.py:6-18` |
+| Relógio fora da borda | Permanece. FILA 4. |
+| Derivação paralela | A espera reutiliza o predicado existente. A fotografia continua fragmentada nos BLOQUEIAS 1–3. `app/api/views.py:1122`, `app/chamados/services/fio.py:234-245` |
+| Selo sem mordida | Os mutantes fornecidos possuem asserções pertinentes. As fronteiras dos BLOQUEIAS 1–3 ficaram descobertas. `app/api/tests/test_rotulo_da_espera_no_app.py:204-283,396-417` |
+| Campo com dois significados | `status_display` representa o estado ou a espera, conforme o predicado aprovado. Compatibilidade nativa [nao verificado]. `app/chamados/services/verbos.py:162-167` |
+
+### FILA 4 — Relógio ainda lido dentro dos julgamentos
+
+O GET não fixa um `agora` compartilhado. O C6 pode ler `localdate()` e o classificador da falta pode ler `now()` durante a avaliação de cada pergunta. `app/api/views.py:1010`, `app/chamados/juizes.py:649-661,1666-1673`, `app/escala/servico_jornada.py:385-389`.
+
+Contraexemplo: GET atravessando o instante de fim do turno de perguntas que alcançam o fallback. Uma pode ser julgada antes do teto e outra depois. Trata-se de uma limitação preexistente do caminho avulso. Ocorrência efetiva [nao verificado].
+
+## 8. Resolução de x_9 e independência da REABRIR
+
+| Achado da i6 | Situação na i8 |
+|---|---|
+| Resposta concorrente entre as duas antigas cargas | Curado naquela fronteira. Permanece BLOQUEIA 2. `app/api/tests/test_rotulo_da_espera_no_app.py:285-309` |
+| Pergunta nascida entre as cargas | Curado quando nasce após a carga completa. Permanece BLOQUEIA 1. `app/api/tests/test_rotulo_da_espera_no_app.py:311-335` |
+| Memo aquecido pelo rótulo antes da correção | Curado. A união recebe C6 previamente e a correção vem primeiro. `app/chamados/services/pergunta_no_app.py:64-67`, `app/api/views.py:1096,1122` |
+| Colisão GLPI | FILA 1 |
+| Tranca repetida por morta datada | Curada no recorte de T3. Permanece FILA 2. `app/api/tests/test_rotulo_da_espera_no_app.py:252-263` |
+
+**REABRIR:** nenhum dos sete símbolos enumerados em x_8 aparece no caminho acrescentado pelo delta. A i8 utiliza as autoridades existentes e os parâmetros introduzidos pela própria obra. `app/api/views.py:954-957,1006-1010`, `app/chamados/services/fio.py:161-190,306-381`.
+
+Três dos nomes pesquisados continuam existindo em código da cópia, com consumidores próprios:
+
+- `corrigiveis_sob_a_trava`. `app/chamados/services/acoes_disputa.py:105`, `app/chamados/views.py:1473-1476`.
+- `recobrar_questionario`. `app/chamados/services/disputa_emissao.py:1987`, `app/chamados/views.py:1492-1493`.
+- `respostas_que_o_reabrir_apaga`. `app/chamados/templatetags/chamados_tags.py:251-268`.
+
+A independência funcional do delta está sustentada pela leitura. Certificação da ausência integral de resíduos específicos de rq1–rq5 na árvore, mediante comparação independente com a main [nao verificado].
+
+`pode_solicitar_correcao` conserva o predicado anterior. Seus resultados concorrentes podem divergir da main, inclusive deliberadamente em T2, que preserva o julgamento anterior à reabertura da competência. `app/chamados/models.py:2700-2706`, `app/api/tests/test_rotulo_da_espera_no_app.py:348-378`.
+
+## 9. Cumprimento de x_10 e do brief
+
+| Decisão | Julgamento |
+|---|---|
+| D1 | Parcial. União principal implementada, unicidade global descumprida. BLOQUEIAS 1–3. |
+| D2 | Preservada nos caminhos sem os parâmetros novos. `app/chamados/services/fio.py:178-190,361-381` |
+| D3 | Cumprida no GET. `app/api/views.py:1006-1018,1094-1096` |
+| D4 | Cumprida para o universo principal. `app/chamados/services/pergunta_no_app.py:64-67`, `app/api/views.py:1096,1122` |
+| D5 | Paridade estável condicionada à continência de `q_vivas`. Ver FILA 5. |
+| D6 | O delta fornecido não altera juízes, models, views do detalhe, templates ou bin/. Conferência Git independente [nao verificado]. |
+
+### BLOQUEIA 3 — O GET ainda pode carregar e julgar a mesma pergunta duas vezes
+
+Há uma leitura adicional anterior à união, na própria janela de visibilidade. Para chamado encerrado fora da competência corrente com candidata de destino explícito, a janela carrega as perguntas, seus atos, a tranca e executa C6. `app/api/views.py:996`, `app/chamados/services/janela_colab.py:74-103`.
+
+**Contraexemplo já coberto em outro teste:** chamado encerrado antigo mantido visível por uma pergunta viva. O teste existente demonstra expressamente a passagem dessa pergunta pelo C6 durante a seleção da janela. `app/chamados/tests/test_c1_janela_colab.py:139-149`.
+
+Depois, o GET carrega novamente a pergunta pelo universo da consulta compartilhada e executa outro julgamento frio. `app/api/views.py:1006-1010`, `app/chamados/services/fio.py:348-360`, `app/chamados/services/pergunta_no_app.py:64-67`.
+
+São duas cargas de instâncias e pelo menos dois julgamentos frios daquela pergunta. A exigência expressa de T2 de um único julgamento por pergunta no GET não foi cumprida nesse caminho. `x_3_brief.md:21`.
+
+**O318 também conserva sua leitura independente.** Quando há marco faltante, a projeção consulta o domínio do fato e obtém outras instâncias, incluindo outro prefetch de decisões. A escolha da canônica e a guarda da validação podem, portanto, observar um ato posterior ao da união. `app/api/views.py:1064-1081`, `app/chamados/services/declaracao_texto.py:259-287,497-507,612-620`, `app/chamados/services/fio.py:1592-1603`.
+
+A lista, o rótulo e a correção principais compartilham as instâncias fornecidas pela união. A seleção dos cartões e os marcos O318 continuam sujeitos a outras fotografias. Classificação por entrega obrigatória D1/T2 incompleta. `CLAUDE.md:162-169`, `x_3_brief.md:12,21`.
+
+## 10. Eleição pelo destino
+
+Com dados estáveis, os dois caminhos elegem a mesma disputa. `app/chamados/services/fio.py:161-190,349-357`.
+
+| Caso | Resultado |
+|---|---|
+| Pergunta morta | Continua candidata ao cabeçalho |
+| Disputa externa | Continua candidata ao cabeçalho |
+| Várias perguntas candidatas | Vence a de maior PK |
+| Disputa própria aberta do container | Tem precedência sobre o destino |
+| Desempate entre disputas do container | `-aberta_em`, `-pk` |
+
+`app/chamados/services/fio.py:153-190,353-357`.
+
+A anotação `no_universo` restringe as perguntas que serão julgadas, enquanto a eleição recebe a lista completa de candidatas. A propriedade `aberta` equivale a `fechada_em is None`. `app/chamados/services/fio.py:354-360,380`, `app/chamados/models.py:2078-2080`.
+
+A presença de destinos externos válidos no estoque atual [nao verificado]. As portas atuais recusam costura para outro colaborador. `app/chamados/services/fio.py:2134-2150`.
+
+A equivalência sob alteração concorrente da disputa permanece comprometida pelo BLOQUEIA 1.
+
+## 11. Mortas, conteúdo e ordem
+
+A ordem continua determinada por dia, ausência de dia e PK. A partição continua delegando ao C21 e ao estado da disputa. `app/chamados/services/ordem_perguntas.py:1-3`, `app/chamados/services/pergunta_no_app.py:110-122`.
+
+Julgar todas as mortas pode encarecer o GET, conforme FILA 2.
+
+### FILA 5 — O resultado depende de `q_vivas` conter efetivamente todas as vivas
+
+Existe um contraexemplo lógico para uma fotografia de acervo com divergência entre ato e projeção:
+
+- Pergunta datada, sem validação, com resposta vigente na se
+
+[truncado em 20000 de 22492 caracteres]
 
 ## 21/12 01:13 · sessao 71b825b4cc8a · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
 
@@ -827,55 +1085,4 @@ Somente leitura. Nenhum arquivo alterado. Hash Git independente, banco, logs e e
 
 Nenhum arquivo foi alterado.
 
-## 21/12 00:51 · sessao 85ad77490432 · BO-ROTULO-FILA-DO-VERIF-RF2 · leitura · origem=Code
-
-RESUMO: A | proximo: recorte+volta+verificador | onde: app/chamados/services/fio.py:306
-
-## 1. Dependências de x_1
-
-**Nenhuma.** Os contratos consumidos por i8 já existem na main ou são introduzidos pelo próprio x_2. `app/api/views.py:1006`, `app/chamados/services/fio.py:306`, `app/chamados/services/pergunta_no_app.py:45` (i8).
-
-O grep das linhas acrescentadas por x_2 retornou zero ocorrências de `pendentes_a_cobrar`, `respostas_que_o_reabrir_retira`, `perguntas_da_disputa_no_fio`, `reabrir_tem_pendentes`, `corrigiveis_sob_a_trava`, `recobrar_questionario` e `respostas_que_o_reabrir_apaga`. Conferência dos consumidores em `app/api/views.py:1006` e `app/chamados/services/fio.py:342` (i8).
-
-### Prova pelo grep na main 86c488ede
-
-| Símbolos consumidos por x_2 | Existência na main |
-|---|---|
-| `aguarda_o_colaborador`, `pode_solicitar_correcao` | `app/chamados/services/fio.py:226`, `:255` |
-| `rotulo_para_pessoa`, inclusive argumento de espera | `app/chamados/services/verbos.py:162` |
-| Eleição, âncora, carga de perguntas | `app/chamados/services/fio.py:98`, `:161`, `:284`, `:298` |
-| `perguntas_por_disputa`, inclusive inicialização vazia | `app/chamados/services/fio.py:322` |
-| C6, cálculo frio, lote da tranca, identidade | `app/chamados/juizes.py:936`, `:1595`, `:1308`, `:1349` |
-| Consulta e partição do app | `app/chamados/services/pergunta_no_app.py:45`, `:70`, `:106` |
-
-Os argumentos `perguntas_carregadas` e `perguntas` da carga unificada e a anotação `no_universo` nascem no próprio x_2. `app/chamados/services/fio.py:161`, `:306`, `:355`, `app/chamados/services/pergunta_no_app.py:45` (i8).
-
-### Conferência dos testes [nao verificado]
-
-| Casos de i8 | Fundamento existente na main |
-|---|---|
-| R1–R9, paridade com o detalhe | `app/chamados/views.py:223`, `app/chamados/templatetags/chamados_tags.py:73`, `app/templates/chamados/detalhe_local.html:45` |
-| R10 e T3, custo de vivas e mortas | `app/chamados/juizes.py:1308`, `:1595`, `app/chamados/models.py:4232` |
-| T1, resposta após carga | `app/api/views.py:2540` |
-| T1, pergunta nascida por reabertura | `app/chamados/services/acoes_disputa.py:241`, `:277` |
-| T1, correção entre cargas | `app/chamados/models.py:2731`, `app/chamados/services/disputa_emissao.py:1801` |
-| T2, reabertura da competência | `app/ponto/views.py:1546` |
-| T5, leitores sem fotografia | `app/chamados/services/fio.py:298`, `app/chamados/services/pergunta_no_app.py:70` |
-
-A fixture `dar_vinculo` também consta da main em `app/chamados/tests/_vinculo_do_dia.py:15`. O teste AST declara seu próprio ambiente em `app/folha/tests/test_os6_botao_do_dia_c6.py:318` (i8).
-
-O possível ponto de cruzamento é o RED da reabertura administrativa. Ele aciona a porta de disputa fechada e verifica o nascimento da pergunta e sua apresentação pela API. A porta já existe na main. `app/api/tests/test_rotulo_da_espera_no_app.py:311` (i8), `app/chamados/services/acoes_disputa.py:241` (main).
-
-## 2. Ajuste do construtor
-
-**Dispensado.** A carga unificada e os leitores usados pela obra estão completos no delta próprio. `app/chamados/services/fio.py:306`, `app/chamados/services/pergunta_no_app.py:70` (i8).
-
-## 3. Veredito
-
-**A — seguir com recorte + volta + verificador.**
-
-Preservar os seis RED registrados em `x_4_placar_i7.txt:2`, presentes em `app/api/tests/test_rotulo_da_espera_no_app.py:229`, `:252`, `:285`, `:311`, `:337`, `:396` (i8).
-
-A reprodução do placar na main e na candidata i8 permanece [nao verificado]. A conclusão desta leitura é de independência de x_1.
-
-_6020 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6021 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
