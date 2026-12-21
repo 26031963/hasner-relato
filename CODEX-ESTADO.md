@@ -1,7 +1,172 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 10:33** · publicado em **21/12/2026 10:33** (UTC-3)
+> Ultima resposta processada: **21/12/2026 10:40** · publicado em **21/12/2026 10:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 10:40 · sessao 7d1cdd71049b · NOTURNO-NAO-APURADO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes, módulos e Ruff | onde: app/ponto/tests/test_ramo2b_c2u_escopo.py:75
+
+**Cura construída nos cinco arquivos autorizados.** A certificação permanece pendente por ausência do Django e do Ruff no ambiente.
+
+### 6 ERROR
+
+Mock corrigido de cinco para seis elementos, preservando todas as asserções. Conferência estática confirmou que essa foi a única alteração no arquivo. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:492`
+
+### 8 FAIL
+
+As contas foram escritas nos testes antes da alteração das expectativas. Todas coincidem com D4 e com o corte `app/docs/CORTES.md:766`.
+
+Valores em minutos. T = trabalhado, N = noturno de relógio, B = base da HE, P = pausa descontada, I = indenização.
+
+| Teste e referência | Conta pela regra | Antigo → novo | [nao verificado]
+|---|---|---|
+| Duas pontas — `test_janela_he_saida.py:82` | T = 735−60, N=360, B=660, P=60, I=0, HE=0 | 666 → 675 |
+| Só entrada — `test_janela_he_saida.py:103` | T = 729−60, N=360, B=660, P=60, I=0, HE=0 | 660 → 669 |
+| Pausa colada 12x36 — `test_ramo2b_c2h_saida.py:247` | T = 820−20, N=420, B=700, P=20, I=40, HE=0 | 780 → 800 |
+| Pausa colada Comercial — `test_ramo2b_c2h_saida.py:247` | Mesma conta, HE avulsa=180 e HE na releitura=0 | 780 → 800 |
+| Segmentos 12x36 — `test_ramo2b_c2h_saida.py:269` | T=800, N=420, B=700, P=20, I=40, HE=0 | 780 → 800 |
+| Segmentos Comercial — `test_ramo2b_c2h_saida.py:269` | T=800, N=420, B=700, P=20, I=40, HE avulsa=180 e releitura=0 | 780 → 800 |
+| Releitura 00h20 — `test_ramo2b_c2u_escopo.py:44` | T=340, N=140, B=300, P=0, I=0, HE=0 | 320 → 340 |
+| Releitura 07h20 — `test_ramo2b_c2u_escopo.py:44` | T=760−20, N=560, B=700, P=20, I=40, HE=0 | 720 → 740 |
+
+### Cura do motor
+
+O recorte da pausa e seus gatilhos passam a usar a entrada da base da HE, conservando a cauda de saída. As mudanças estão restritas aos dois ramos autorizados. `app/ponto/motor_calculo_v2.py:3092`, `:3099`, `:3556`, `:3562`.
+
+### RED limítrofe
+
+Novo teste em `app/ponto/tests/test_ramo2b_c2u_escopo.py:75`.
+
+| Regime | Entrada no marco | Entrada recuperada | Pausa | HE |
+|---|---:|---:|---:|---:|
+| 12x36 | 360 | 361 | 0 | 0 |
+| Comercial | 240 | 241 | 0 | 0 |
+
+O teste exige também o minuto adicional de noturno, a base preservada e a coerência dos segmentos e da releitura. [nao verificado]
+
+**Mutante D1 para a sessão executar**
+
+```diff
+- if (s - _e_he).total_seconds() / 60 > 360:
++ if _liq > 360:
+
+- if (s - _e_he).total_seconds() / 60 > 240:
++ if _liq > 240:
+```
+
+Falha esperada com o mutante: desconto indevido dos 20 minutos de pausa, reduzindo o trabalhado para 341 e 221 minutos, respectivamente. Morte efetiva do mutante [nao verificado].
+
+### Verificação
+
+Comando tentado antes e depois da cura:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
+  ponto.tests.test_ramo2b_c2u_escopo.EscopoDaCaudaTest.test_RED_entrada_recuperada_nao_aciona_gatilho_da_pausa \
+  --settings=config.settings_test --noinput
+```
+
+Ambas as tentativas terminaram com código 1:
+
+```text
+ModuleNotFoundError: No module named 'django.core'
+```
+
+- Sintaxe Python dos cinco arquivos e `git diff --check` passaram.
+- RED/verde e os sete módulos solicitados [nao verificado]. [nao verificado]
+- Ruff indisponível (`No module named ruff`).
+- As três testemunhas permanecem intactas, conforme o diff. `test_o280_bateria_da_lei.py:5491`, `test_he100_dia_sem_previsto.py:370`, `test_ramo2b_turno_que_cruza.py:326`.
+
+### Handback
+
+`LEI-AKITA: origem=motor_calculo_v2.py:3092,3556, testemunha=CORTES.md:766, RED=test_ramo2b_c2u_escopo.py:75, quem-mais-le=alimentacao.py:35,42; periodo.py:747; regras.py:394,440; porta_export.py:353, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (GLOSSARIO.md:11)`
+
+HEAD conferido: `efe868a4f92fc0885335db609f0e847554061fd6`.
+
+O diff está na cópia. O commit fica a cargo da sessão, conforme a proibição expressa de `git commit` nas regras do wrapper. [nao verificado]
+
+## 21/12 10:39 · sessao b7bc71791c81 · RESOLVER-F1 · construtor · origem=Code
+
+**RESOLVER-F1, fatia 2/2 — construção entregue na cópia.** Os sete arquivos autorizados foram modificados.
+
+**HEAD:** `323acadc3097cd7c9d423fcc21eed32a49d96352`. A regra expressa do wrapper proíbe o commit pelo construtor.
+
+### Cura
+
+- Ambas as passagens do pareador recebem o histórico com as batidas ensaiadas, preservando as ocorrências exteriores à janela. (`app/escala/utils.py:1458-1468,1622,2074`)
+- A ponta faltante é calculada pela duração cadastrada e pela ocorrência casada pela grade. (`app/ponto/services/veredito_celula.py:428-474`)
+- O automático conserva sua alimentação anterior. A medição dos flips fica com a sessão. (`app/ponto/services/flip_auto.py:310-327`)
+- `dia_perfeito` conserva as exigências de ausência de órfãs, marcos completos e tipos compatíveis. (`app/ponto/services/simular_dia.py:12-24`)
+
+### REDs entregues
+
+| Caso | Resultado exigido pelo teste | Sítio | [nao verificado]
+|---|---|---|
+| 09/12 | 14:00 S e 15:00 E | `test_veredito_view.py:379` |
+| 13/12 | 14:01 E | `test_veredito_view.py:384` |
+| Espelhado | 13:40 S | `test_veredito_view.py:391` |
+| Histórico exterior | Preservação e exclusão de retratada | `test_veredito_view.py:399` |
+| Órfã | Recusa sem alteração das batidas | `test_veredito_view.py:424` |
+| Tipo incompatível | Recusa sem alteração das batidas | `test_veredito_view.py:436` |
+
+Os casos positivos conferem identidade das reais, aprovação das novas, julgamento final e idempotência. (`app/ponto/tests/test_veredito_view.py:330-377`)
+
+### Execução e bloqueio
+
+**Comando executado contra a base, antes da cura**
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
+  ponto.tests.test_veredito_view.VereditoPausaViewTest \
+  --settings=config.settings_test
+```
+
+Saída, rc 1, em `app/manage.py:11`
+
+```text
+ModuleNotFoundError: No module named 'django.core'
+```
+
+Os quatro módulos solicitados foram chamados após a cura e encontraram o mesmo bloqueio. RED e GREEN pela porta permanecem [nao verificado].
+
+O diagnóstico isolado das funções reais apresentou os seguintes resultados (`app/ponto/turnos.py:1177`, `app/escala/utils.py:617`, `app/ponto/services/simular_dia.py:12`).
+
+| Caso | Alimentação gravada | Alimentação ensaiada |
+|---|---|---|
+| 09/12 | Recusa, duas órfãs | Perfeito |
+| 13/12 | Recusa, uma órfã | Perfeito |
+| Espelhado | Recusa, uma órfã | Perfeito |
+
+A projeção `com_flips` apresentou `AttributeError` por ausência de `colaborador_id` na base e passou após a cura. (`app/ponto/tests/test_flip_auto.py:8`, `app/ponto/services/simular_dia.py:27-35`)
+
+- **AST:** passou nos sete arquivos. [nao verificado]
+- **`git diff --check`:** rc 0.
+- **Ruff:** indisponível no ambiente, `ruff: command not found`.
+
+### Mutantes para a sessão
+
+Cada alteração abaixo é independente. A morte dos mutantes permanece [nao verificado].
+
+| Sítio | Diff do mutante | Testemunha |
+|---|---|---|
+| `escala/utils.py:1622` | `- batidas_exibicao=historico_ensaio` → `+ batidas_exibicao=None` | 09/12 e 13/12 |
+| `escala/utils.py:2074` | Mesma substituição no parecer final | Conferência do turno candidato, `test_veredito_view.py:366-373` |
+| `veredito_celula.py:454` | `- alvo = vb.timestamp ...` → `+ alvo = dt` | 13/12 |
+| `veredito_celula.py:451` | `- vb = ocupantes.get(viz_idx)` → `+ vb = min(base, key=lambda b: abs(b.timestamp - abs_mk[viz_idx][1]))` | Espelhado |
+| `simular_dia.py:13` | `- or dd.get('orfas')` | Recusa de órfã |
+| `simular_dia.py:22-23` | Remover a recusa por tipo incompatível | Recusa de tipo |
+| `escala/utils.py:1465-1466` | Substituir a consulta exterior por `historico_ensaio = []` | Conservação do histórico |
+| `veredito_celula.py:458` | Substituir `pk=-(idx + 1)` por `pk=-1` | Identidade das duas sintéticas |
+| `simular_dia.py:33-35` | Remover os metadados acrescentados ao stand-in | RED de `com_flips` |
+
+### LEI-AKITA
+
+```text
+LEI-AKITA: origem=escala/utils.py:1602,1622,2074, testemunha=ponto/turnos.py:1864,3229, RED=test_veredito_view.py:379,384,391,399,424,436 e test_flip_auto.py:8, quem-mais-le=Resolver, fila e cron flip_automatico, calendario, PDF, fechamento, espelho, mapa_divergencia, juizes novos=0, padrao=juiz unico
+```
+
+Padrão registrado em `app/docs/GLOSSARIO.md:12`. Medida de sombra, certificação pelo Code e opus final pendentes [nao verificado].
 
 ## 21/12 10:33 · sessao 654019bb0922 · NOTURNO-NAO-APURADO · verificador · origem=Code
 
@@ -1523,269 +1688,4 @@ PA10 tem escritas humanas e automáticas de `feito_em` e `lido_em` em funções 
 
 Contar NE2 uma vez, na pergunta elementar C1, com o recálculo situado no caminho C3. Impacto produtivo [nao verificado].
 
-## 21/12 10:07 · sessao 184af391904d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-## 1. Mutantes
-
-Reconstruí cinco mutantes a partir de x_2. Os cinco passaram individualmente por `git apply --check --recount --unidiff-zero` sobre os arquivos da cópia. Os nomes foram atribuídos neste recorte. O conteúdo exato dos mutantes originais em memória e a certificação do SHA permanecem [nao verificado].
-
-```diff
-# mut: CartorioAdesaoCivil
---- a/app/ponto/services/cartorio.py
-+++ b/app/ponto/services/cartorio.py
-@@ -1429,2 +1429,4 @@
--    from ponto.turnos import dia_das_batidas
--    adesao = next(iter(dia_das_batidas(c, None, None).values()), None)
-+    from ponto.models import Batida
-+    _p = Batida.objects.filter(
-+        colaborador=c, retratada_em__isnull=True).order_by('timestamp').first()
-+    adesao = _tz.localdate(_p.timestamp) if _p else None
-```
-
-Testemunha comportamental em `app/ponto/tests/test_pisos_adesao_f5.py:134-138`.
-
-```diff
-# mut: NucleoDiaCivil
---- a/app/ponto/calculador/nucleo.py
-+++ b/app/ponto/calculador/nucleo.py
-@@ -120 +120 @@
--            k = str(_dia_do_par)
-+            k = str(_e.date())
-```
-
-Testemunhas em `app/ponto/tests/test_e6_oraculo_julga_impar.py:151-170` e `:207-214`.
-
-```diff
-# mut: NucleoAceitaSemDia
---- a/app/ponto/calculador/nucleo.py
-+++ b/app/ponto/calculador/nucleo.py
-@@ -115,3 +115,5 @@
--            if len(_par) < 3 or _par[2] is None:
--                raise ValueError('cobertura incompleta: par sem dia_da_jornada')
--            _e, _s, _dia_do_par = _par[:3]
-+            if len(_par) >= 3:
-+                _e, _s, _dia_do_par = _par[0], _par[1], _par[2]
-+            else:
-+                _e, _s = _par
-+                _dia_do_par = None
-@@ -120 +122 @@
--            k = str(_dia_do_par)
-+            k = str(_dia_do_par) if _dia_do_par is not None else str(_e.date())
-```
-
-Testemunhas em `app/ponto/tests/test_e6_oraculo_julga_impar.py:172-186`.
-
-```diff
-# mut: AlimentacaoSemGuarda
---- a/app/ponto/calculador/alimentacao.py
-+++ b/app/ponto/calculador/alimentacao.py
-@@ -441,2 +440,0 @@
--    if insumos['contadores'].get('sem_dia_da_jornada'):
--        raise RecusaDeProcedencia('cobertura incompleta: sem_dia_da_jornada nos períodos do motor')
-```
-
-Testemunha em `app/ponto/tests/test_e6_oraculo_julga_impar.py:188-205`.
-
-```diff
-# mut: DiaPagoCivil
---- a/app/ponto/services/dia_pago.py
-+++ b/app/ponto/services/dia_pago.py
-@@ -114,3 +113,0 @@
--    dia = mapa.get(id(p)) if mapa is not None else None
--    if dia is None:
--        raise RecusaDeProcedencia('sem_dia_da_jornada: período sem dia atribuído pelo motor')
-@@ -119 +116 @@
--    return dia
-+    return timezone.localtime(p.entrada).date()
-```
-
-Este mutante cobre os três casos de x_2 relativos a DiaPago, testemunhas e lavratura. Todos passam pelo mesmo ponto em `app/ponto/services/dia_pago.py:112-119,181,233,245,259` e `app/folha/porta_export.py:109,351`.
-
-A restituição civil mesmo quando existe mapa permite reproduzir também a falha de atribuição das rubricas relatada em x_2. `app/ponto/tests/test_dia_pago_soma.py:297-345`.
-
-## 2. RED
-
-Retornar à base `5a7e7f6c6` os cinco arquivos de produção do diff x_1, conservando os testes da cura.
-
-| Arquivo | Ponto revertido |
-|---|---|
-| `app/ponto/services/cartorio.py` | 1429-1430 |
-| `app/ponto/calculador/nucleo.py` | 115-120 |
-| `app/ponto/calculador/alimentacao.py` | 439-443 |
-| `app/ponto/services/dia_pago.py` | 112-119 |
-| `app/folha/porta_export.py` | 107-115 |
-
-**O RED literal é suficiente por inspeção.** Os novos testes exigem a recusa de pares e períodos sem dia, comportamento ausente na base mostrada em x_1. `app/ponto/tests/test_e6_oraculo_julga_impar.py:172-205`, `app/ponto/tests/test_o116_lavratura_le_o_dia_do_motor.py:64-103`, `app/ponto/tests/test_dia_pago_soma.py:327-345`.
-
-O veredito do RED na pista permanece [nao verificado].
-
-## 3. N e NM
-
-Recorte proposto com testemunhas, catracas e vizinhos dos pontos alterados, incluindo fixtures incompatíveis identificados na leitura.
-
-```text
-N="ponto.tests.test_pisos_adesao_f5 ponto.tests.test_e6_oraculo_julga_impar ponto.tests.test_o116_lavratura_le_o_dia_do_motor ponto.tests.test_dia_pago_soma ponto.tests.test_contract_no_batida_date core.tests.test_medida_turno_do_par ponto.tests.test_calculador_regras ponto.tests.test_o140_furo_lavrado folha.tests.test_porta_do_export ponto.tests.test_ramo2b_c2u_export ponto.tests.test_feriado_um_juiz ponto.tests.test_feriado_um_juiz_porta ponto.tests.test_feriado_sem_limite_do_suprimido ponto.tests.test_ramo2b_turno_que_cruza ponto.tests.test_ramo2_heranca_vao ponto.tests.test_ramo2b_porta_7a_testemunha ponto.tests.test_ramo2b_c2_base_da_he ponto.tests.test_ramo2b_c2u_escopo ponto.tests.test_ramo2b_c2t_escopo ponto.tests.test_ramo2b_c2h_saida ponto.tests.test_bob_b2_abono_feriado_guarda ponto.tests.test_s5b_porta_unica ponto.tests.test_s5b_vinculo_do_dia_efeito ponto.tests.test_s5b_regra_pontualidade ponto.tests.test_esmeril_espelho ponto.tests.test_lote_de_celulas_nao_troca_de_colaborador ponto.tests.test_o280_bateria_da_lei ponto.tests.test_v3_dobra_split_noturno_porta ponto.tests.test_e6_oraculo_le_a_retratacao ponto.tests.test_motor_partido_dia_do_turno ponto.tests.test_e6_turno_nao_cresce_sem_fim ponto.tests.test_razao_sobra_fechamento ponto.tests.test_chamador_do_calculador_aplica_a_janela ponto.tests.test_he100_dia_sem_previsto ponto.tests.test_selo_b5d_retratada_fora_do_juizo ponto.tests.test_selo_b5u_nunca_bateu_ve_ausencia ponto.tests.test_cartorio_nb_readesao ponto.tests.test_bo_inss_nunca_bateu_le_a_precedencia ponto.tests.test_c1_cartorio_pergunta_a_juiza ponto.tests.test_celula_concorde_meio_turno ponto.tests.test_hx_nbat_dia_turno ponto.tests.test_hx_cartorio_universo ponto.tests.test_veredito_celula ponto.tests.test_selo_chokepoint_escrita ponto.tests.test_grade_v5_cartorio_rejulga_a_exportada chamados.tests.test_o66_classe_c_memoria chamados.tests.test_e3_pos_suite_sem_banco ponto.tests.test_c7_razao_sobra_sem_banco ponto.tests.test_e3_nb_impressao_memoria ponto.tests.test_ausencia_ata_dispensa ponto.tests.test_e4b_c5_sem_banco chamados.tests.test_o317_passivo_pela_porta chamados.tests.test_o317_b1_lavra_unica relatorios.tests.test_lavratura_parcial"
-NM="ponto.tests.test_e6_oraculo_julga_impar ponto.tests.test_contract_no_batida_date"
-```
-
-### Cobertura de NM por inspeção
-
-| Mutante | Módulo que deve matá-lo |
-|---|---|
-| CartorioAdesaoCivil | `test_contract_no_batida_date.py:316,428-434` |
-| NucleoDiaCivil | `test_e6_oraculo_julga_impar.py:151-170` |
-| NucleoAceitaSemDia | `test_e6_oraculo_julga_impar.py:172-186` |
-| AlimentacaoSemGuarda | `test_e6_oraculo_julga_impar.py:188-205` |
-| DiaPagoCivil | `test_contract_no_batida_date.py:322,428-434` |
-
-NM usa a catraca para reduzir o conjunto a dois módulos. Para morte exclusivamente comportamental, o conjunto de testemunhas é `test_pisos_adesao_f5`, `test_e6_oraculo_julga_impar` e `test_o116_lavratura_le_o_dia_do_motor`, pelos casos citados junto aos patches. A minimalidade empírica e os cinco vereditos na pista permanecem [nao verificado].
-
-### Referências dos vizinhos de N
-
-Considerando os arquivos sob `app/ponto/tests/`:
-
-- Calculador e alimentação — `test_s5b_porta_unica.py:26,50`, `test_s5b_vinculo_do_dia_efeito.py:97,111`, `test_s5b_regra_pontualidade.py:653`, `test_esmeril_espelho.py:121`, `test_lote_de_celulas_nao_troca_de_colaborador.py:106,114`, `test_o280_bateria_da_lei.py:3093`, `test_v3_dobra_split_noturno_porta.py:61`, `test_e6_oraculo_le_a_retratacao.py:22`, `test_motor_partido_dia_do_turno.py:168`, `test_e6_turno_nao_cresce_sem_fim.py:159`, `test_razao_sobra_fechamento.py:127`, `test_chamador_do_calculador_aplica_a_janela.py:99`, `test_he100_dia_sem_previsto.py:299`.
-- Ramos e lavratura — `test_ramo2b_c2u_escopo.py:52`, `test_ramo2b_c2t_escopo.py:39`, `test_ramo2b_c2h_saida.py:100`, `test_ramo2b_c2_base_da_he.py:191,775`, `test_ramo2_heranca_vao.py:218,223`, `test_ramo2b_turno_que_cruza.py:299`, `test_ramo2b_porta_7a_testemunha.py:53`, `test_feriado_sem_limite_do_suprimido.py:471`, `test_feriado_um_juiz_porta.py:443,1327`, `test_bob_b2_abono_feriado_guarda.py:154`.
-- Cartório e adesão — `test_selo_b5d_retratada_fora_do_juizo.py:89`, `test_selo_b5u_nunca_bateu_ve_ausencia.py:134`, `test_cartorio_nb_readesao.py:11`, `test_bo_inss_nunca_bateu_le_a_precedencia.py:103`, `test_c1_cartorio_pergunta_a_juiza.py:31`, `test_celula_concorde_meio_turno.py:31`, `test_hx_nbat_dia_turno.py:40`, `test_hx_cartorio_universo.py:34`, `test_veredito_celula.py:131`, `test_selo_chokepoint_escrita.py:151,463`, `test_grade_v5_cartorio_rejulga_a_exportada.py:95,107`.
-
-Demais leitores em `app/chamados/tests/test_o317_passivo_pela_porta.py:693`, `app/chamados/tests/test_o317_b1_lavra_unica.py:96-111` e `app/relatorios/tests/test_lavratura_parcial.py:173`.
-
-A completude do censo transitivo permanece [nao verificado].
-
-## 4. Achados que comprometem o controle
-
-A leitura revela incompatibilidades que precisam aparecer no resultado do recorte.
-
-| Fixture | Incompatibilidade com a cura |
-|---|---|
-| `app/ponto/tests/test_calculador_regras.py:171,187` | Pares de dois elementos. |
-| `app/ponto/tests/test_o140_furo_lavrado.py:81,97,107,157,160,171,175` | Períodos sem mapa. |
-| `app/folha/tests/test_porta_do_export.py:502` | Período sem mapa. |
-| `app/ponto/tests/test_ramo2b_c2u_export.py:22-34` | Exige expressamente a derivação civil. |
-| `app/ponto/tests/test_feriado_um_juiz.py:916-934` | Insumos sem `contadores`, exigidos em `alimentacao.py:441`. |
-
-Cinco fixtures ainda passam o argumento `Batida`, retirado da assinatura de `app/ponto/services/cartorio.py:1279`.
-
-- `app/chamados/tests/test_o66_classe_c_memoria.py:177`
-- `app/chamados/tests/test_e3_pos_suite_sem_banco.py:185`
-- `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:141`
-- `app/ponto/tests/test_e3_nb_impressao_memoria.py:201`
-- `app/ponto/tests/test_ausencia_ata_dispensa.py:162`
-
-Há também mock sem a nova dependência `dia_das_batidas` em `app/ponto/tests/test_e4b_c5_sem_banco.py:1246-1248`, requerida em `app/ponto/services/cartorio.py:1429`.
-
-**Controle verde [nao verificado].** [nao verificado]
-
-Exijo de mim que a PRIMEIRA linha do `r.md` siga literalmente este molde.
-
-`RESUMO: verde|vermelho|achado | proximo: <passo> | onde: arquivo:linha` [nao verificado]
-
-## 21/12 10:07 · sessao dbe4deb2d22c · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: lacuna | proximo: recuperar o inventário nominal P0/P2 e incorporar os achados da P3 após o pouso | onde: app/docs/CORTES.md:918-921
-
-## 1. Placar comprovado nesta leitura
-
-| Camada | Violações comprovadas | Total fechado |
-|---|---:|---|
-| 0 — Fato cru | 0 nos fatos examinados | [nao verificado] |
-| 1 — Juiz de fato | Espera consolidação da P3 | [nao verificado] |
-| 2 — Juiz composto | Espera consolidação da P3 | [nao verificado] |
-| 3 — Consumidor | **9 perguntas**, demonstradas abaixo | [nao verificado] |
-
-A unidade de contagem é a pergunta respondida e sua função. A matriz e o lote vigente estão em `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:25-44,61-68`.
-
-## 2. Camada 0 — censo dos fatos examinados
-
-| Ficha | Pergunta | Camada | Fonte | Escritor | Leitores | Aresta | Condição da matriz | Prova | Destino |
-|---|---|---:|---|---|---|---|---|---|---|
-| Batida | Qual marcação foi registrada? | 0 | `app/ponto/models.py:25-72` | `app/ponto/registro_batida.py:171-230,330-469` | `app/ponto/turnos.py:2992-3024` | 0→0, 1→0 | C, P | Escritor confere duplicata. Juiz seleciona universo apurável. | Conforme |
-| Holerite | Há documento publicado? | 0 | `app/holerite/models.py:103-123` | `app/holerite/motor.py:490-510`, `app/holerite/views.py:1192-1202` | `app/folha/export.py:709-741` | 2→0 | C | O fato responde uma metade da composição K9. ADR:46 | Conforme |
-| Lote de holerites | Quando foi publicado? | 0 | `app/holerite/models.py:7-30` | `app/holerite/management/commands/processar_lote_holerite.py:124-147` | `app/folha/export.py:709-741` | 2→0 | C | Carimbo e relacionamento lidos diretamente. | Conforme |
-| Ciência de holerite | O titular confirmou ciência? | 0 | `app/holerite/models.py:192-201` | `app/holerite/views.py:1517-1545`, `app/api/views.py:1268-1300` | `app/holerite/matriz.py:455-489` | 0→0, 1→0 | C, P | `get_or_create` na escrita; ciência como fato do ciclo. | Conforme nas arestas examinadas |
-| TXT entregue | Qual exportação está registrada? | 0 | `app/folha/models.py:75-101` | `app/folha/models.py:145-188` | `app/folha/export.py:668-706` | 1→0 | P | Juiz de entrega lê o registro de exportação. | Conforme |
-| Célula editada | Qual decisão humana foi registrada? | 0 | `app/escala/models.py:1793-1801,1837-1861` | `app/ponto/portas/celula.py:729-758` | `app/escala/models.py:1216-1244` | 0→0 | C | Identidade e idempotência da edição. | Conforme |
-| Ausência | Qual ausência foi declarada e decidida? | 0 | `app/ponto/models.py:665-779` | `app/ponto/services/ausencia.py:704-748,793-839,1307-1331` | `app/ponto/turnos.py:2867-2901` | 1→0 | P | Juiz lê ausência gravada para determinar cobertura. | Conforme |
-| Vínculo | Qual vínculo foi cadastrado? | 0 | `app/escala/models.py:1007-1039` | `app/colaboradores/services/vinculo.py:285-328,854-873,1002-1018` | `app/escala/alimentacao.py:240-295` | 1→0 | P | Juiz determina vigência sobre fatos cadastrados. | Conforme |
-| Histórico do vínculo | Qual evento cadastral ocorreu? | 0 | `app/colaboradores/models.py:548-582` | `app/colaboradores/services/historico_vinculo.py:7-27` | `app/colaboradores/views.py:313-316` | 0→0, 3→0 | C, C | Identidade na escrita e exibição do evento. | Conforme |
-| Tipo de escala | Quais horários foram declarados? | 0 | `app/escala/models.py:23-79` | `app/escala/services/cadastro_tipo.py:143-185,300-309` | `app/escala/models.py:1246-1249` | 1→0 | P | Leitura dos marcos declarados. | Conforme |
-| Folga pontual | Qual folga foi lançada? | 0 | `app/escala/models.py:1740-1763` | `app/escala/folgas.py:355-385` | Inventário completo [nao verificado] | 0→0 | C | Identidade e idempotência do lançamento. | Completar leitores |
-| Silêncio do chamado | Até quando foi silenciado? | 0 | `app/chamados/models.py:104` | `app/chamados/services/arquivo.py:161-172,202-211` | `app/chamados/models.py:561-565` | 0→0, 1→0 | C, P | Escrita idempotente e juiz temporal do silêncio. | Conforme |
-
-**Projeções que exigem classificação por pergunta.** Os escritores demonstram a natureza derivada de `TurnoMaterializado`, `DiaPago` e dos campos calculados de `CelulaDia` e `FechamentoMensal`. Atribuir camada 0 indiscriminadamente a esses registros distorceria o censo. `app/ponto/nucleo.py:40-71`, `app/ponto/services/dia_pago.py:380-396`, `app/ponto/portas/celula.py:1453-1484,1646-1726`, `app/ponto/services/fechamento.py:1168-1224`.
-
-## 3. Camada 3 — violações comprovadas
-
-Os IDs TELA pertencem ao inventário disponível no BACKLOG. Sua correspondência com os IDs nominais da P0 permanece [nao verificado].
-
-| Ficha | Pergunta | Camada | Fonte | Escritor dos insumos | Leitores | Aresta | Condição violada | Prova | Destino |
-|---|---|---:|---|---|---|---|---|---|---|
-| **FE05** | Pode agendar férias? | 3 | `app/ferias/models.py:233-234` | `app/ferias/services.py:563-603,661-675` | `app/templates/ferias/saldo.html:46` | 3→0/1 | C, resposta recalculada | Mesmo predicado `status == 'adquirido' and dias_saldo > 0`. | P4 |
-| **HL31** | Quais pessoas pertencem ao filtro da célula? | 3 | `app/holerite/views.py:397-410`, `app/core/filtro.py:159-205` | `app/holerite/motor.py:490-510` | `app/holerite/views.py:434,1070-1079` | 3→ universo publicado | Regra de negócio refeita | CSV usa igualdade de estado e perde os agrupamentos do filtro universal. | P4 |
-| **TELA-26** | O silêncio do chamado continua vigente? | 3 | `app/chamados/models.py:561-565` | `app/chamados/services/arquivo.py:161-172,202-211` | `app/templates/chamados/partials/_busca_arquivados.html:48` | 3→0 | C, predicado próprio | Repete `silenciado_ate > agora`. | P4 |
-| ID P0 [nao verificado] | Quais batidas são apuráveis para obter a última marca viva? | 3 | `app/ponto/turnos.py:2992-3024` | `app/ponto/registro_batida.py:171-230` | `app/colaboradores/services/ficha.py:145-148`, `app/ponto/services/deslogados.py:174-186` | 3→0 | C, universo recalculado | Reproduz `retratada_em__isnull=True`. A autoridade aceita a vida inteira do colaborador. | P4 |
-| ID P0 [nao verificado] | O colaborador já aderiu ao ponto? | 3 | `app/ponto/services/adesao.py:46-61` | `app/ponto/registro_batida.py:171-230` | `app/ponto/services/faltas_de_hoje.py:51-59`, `app/ponto/services/deslogados.py:159-165` | 3→0 | C, predicado próprio | Os contadores reconstroem por `exists()` a existência de batida viva. | P4 |
-| **TELA-49** | O período de férias está vencido? | 3 | `app/ferias/models.py:98-105` | `app/ferias/services.py:367-402` | `app/templates/relatorios/ferias_vencendo.html:50-53` | 3→0 | C, regra temporal recalculada | Template usa `<= hoje`. Juiz usa `< hoje`. | P4 |
-| **TELA-107** | O período está vencendo nos próximos 60 dias? | 3 | `app/ferias/models.py:252-261` | `app/ferias/services.py:367-402` | `app/relatorios/services.py:298-323` | 3→ estado gravado e prazo | Predicado próprio | Seleção do PDF usa estado gravado e limite. O próprio PDF usa `vencendo` para colorir, na linha 352. | P4 |
-| ID P0 [nao verificado] | Pode enviar agendamento para confirmação? | 3 | `app/ferias/views.py:936-956` | `app/ferias/services.py:897-931` | `app/templates/ferias/_secao_colab.html:124-125` | 3→0 | C, condição da ação repetida | Predicados equivalentes no domínio declarado em `app/ferias/models.py:317-327`. | P4 |
-| ID P0 [nao verificado] | Pode oferecer cancelamento normal do agendamento? | 3 | `app/ferias/models.py:334-341` | `app/ferias/services.py:661-675` | `app/templates/ferias/saldo.html:70-77` | 3→ estado gravado | Condição da ação recalculada | Exibe pelo estado `agendado`. A outra tela usa o juiz temporal para oferecer a mesma ação. `app/ferias/views.py:846`, `app/templates/ferias/_secao_colab.html:159-160`. | P4 |
-
-### Contraprovas estáticas
-
-- **HL31.** Uma linha hipotética no estado `lido`, com filtro `chip=sem_ciencia`, pertence ao conjunto da gaveta e fica fora do CSV. Resultado lógico de uma linha contra zero. `app/core/filtro.py:68-91,185-192`, `app/holerite/matriz.py:368-382`, `app/holerite/views.py:1077-1079`.
-- **TELA-49.** Com saldo positivo, período aquisitivo encerrado e limite de concessão igual a hoje, o juiz devolve `adquirido` e o template exibe `Vencido!`. `app/ferias/models.py:98-105`, `app/templates/relatorios/ferias_vencendo.html:50-53`.
-- **TELA-107.** Período com limite anterior a hoje e estado ainda gravado como `adquirido` entra pelo filtro do PDF e sai pelo juiz `vencendo`. `app/relatorios/services.py:318-319`, `app/ferias/models.py:101-105,255-261`.
-
-Ocorrência efetiva desses exemplos em produção [nao verificado].
-
-## 4. Camada 3 — controles conformes
-
-| Ficha | Pergunta | Fonte | Escritor | Leitor | Aresta e condição | Destino |
-|---|---|---|---|---|---|---|
-| Marcação | Qual marcação ocorreu? | `app/ponto/models.py:25-43` | `app/ponto/registro_batida.py:171-230` | `app/core/cell.py:7-18`, `app/ponto/views.py:208-224` | 3→0 C, leitura expressamente autorizada pelo ADR:46-48 | Controle negativo |
-| Apuração | Quantas batidas apuráveis existem? | `app/ponto/turnos.py:2992-3024` | `app/ponto/registro_batida.py:171-230` | `app/core/views.py:106-114` | 3→1 C, juiz responde a pergunta | Controle negativo |
-| FE05, leitor conforme | Pode agendar? | `app/ferias/models.py:233-234` | `app/ferias/services.py:563-603` | `app/templates/ferias/_secao_colab.html:57` | 3→ autoridade da pergunta | Controle negativo |
-| TELA-63 | Quais totais constam do espelho? | `app/ponto/services/espelho.py:54-121,1364-1375` | `app/ponto/services/fechamento.py:1239-1242,1385` | `app/relatorios/pdf_espelho.py:239-250` | 3→ composição do espelho, transporte dos valores | Controle negativo |
-
-## 5. Reconciliação obrigatória das 35 fichas
-
-A P0 registrou 4.344 candidatos, 124 fichas relativas a dinheiro e 51 sítios de recálculo em 34 fichas. HL31 completa o conjunto de 35. O RELATO registra a conferência da lista nominal pela P2. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:9-12`, `app/docs/RELATO.md:3736,4293,4302,4321`.
-
-O conteúdo dos laudos nominais em `logs/PIRAMIDE-DOS-JUIZES` está indisponível nesta cópia [nao verificado].
-
-| Ficha anterior | Disposição | Evidência |
-|---|---|---|
-| FE05 | **Permanece** | `app/templates/ferias/saldo.html:46`, `app/ferias/models.py:234` |
-| HL31 | **Permanece** | `app/holerite/views.py:434,1079` |
-| FE07 | Lacuna | Coordenada deslocada já registrada na P2. `app/docs/RELATO.md:3736` |
-| NK28 | Lacuna | Violação sem comprovação na conferência V2. `app/docs/RELATO.md:1779` |
-| CO45 | Lacuna | Violação sem comprovação na conferência V2. `app/docs/RELATO.md:1779` |
-| 30 fichas restantes | Lacuna nominal | Identidades e correspondências individuais [nao verificado] |
-
-**Subtotal da reconciliação** — 2 permanências comprovadas, 0 saídas comprovadas e 33 lacunas. As sete outras perguntas demonstradas neste censo ainda podem corresponder a fichas da P0 [nao verificado].
-
-## 6. Evolução em relação às leituras anteriores
-
-| Registro anterior | Situação nesta cópia |
-|---|---|
-| P2 — 35 fichas conferidas | FE05 e HL31 reconfirmadas. Inventário nominal restante indisponível. `app/docs/RELATO.md:3736` |
-| P3a — 101 de 103 perguntas classificadas, 26 arestas | Passivos registrados FE05, HL31 e `status_do_dia_lavrado`. `app/docs/RELATO.md:1060` |
-| P3d — 175 arestas, zero ciclos | Uma aresta proibida registrada após seguir auxiliares. `app/docs/RELATO.md:1750`. Prova nominal final [nao verificado] |
-| JP4 | Consta em espera da volta e verificadores. `app/docs/RELATO.md:3,1326` |
-
-A linha `lei:` da P1 já consta como RESPONDIDA nesta cópia. `app/docs/RELATO.md:503`.
-
-## 7. Lacunas restantes
-
-- **NE2.** Inclusão expressamente exigida pelo corte, com identidade, função, leitores e camada [nao verificado]. `app/docs/CORTES.md:918`.
-- **Escritores de fatos.** A exaustividade do inventário permanece [nao verificado]. Há, por exemplo, caminhos distintos de gravação de aviso de holerite que merecem cotejo. `app/holerite/servicos.py:78-133`, `app/holerite/views.py:1743-1778`.
-- **Competência pré-selecionada.** O registro aponta leitura esperada de `janela_atual`, enquanto o seletor usa mês civil. A equivalência das perguntas requer confirmação pelo corte. `app/core/juizes.py:835-836`, `app/folha/views.py:100-109`, `app/ponto/janelas.py:72-76`.
-- **Impacto produtivo, financeiro e quantidade de colaboradores afetados.** [nao verificado].
-
-## 8. Entrada da P4
-
-Após o pouso da P3, incorporar os achados efetivos da guarda, reconciliar as 35 fichas individualmente, deduplicar pelas perguntas e funções e fechar os totais das quatro camadas. A ordem da P4 permanece da base para cima, respeitando as obras donas e os limites de autorização. `app/docs/CORTES.md:918-921`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:61-68`.
-
-**P4 fechada até concluir essa medida.** `app/docs/CORTES.md:919-920`.
-
-_6149 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6151 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
