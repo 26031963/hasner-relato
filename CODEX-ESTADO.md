@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 16:44** · publicado em **21/12/2026 16:44** (UTC-3)
+> Ultima resposta processada: **21/12/2026 16:47** · publicado em **21/12/2026 16:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 16:47 · sessao d6dcf3ce8127 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 0 | proximo: recuperar cobertura integrada e encerrar na primeira falha de carga | onde: bin/tests/test_reversao_o263.sh:302
+
+### 1. Cobertura da rev1 — BLOQUEIA
+
+| Testemunha anterior | Situação na rev2 |
+|---|---|
+| Completude dos 28 derivados | Preservada. `app/ponto/tests/test_reversao_mensal.py:30-37`, `bin/tests/test_reversao_o263.sh:206-219` |
+| Conversão dos campos | Dividida entre campos Django reais e serialização no host. `app/ponto/tests/test_reversao_mensal.py:39-60`, `bin/tests/test_reversao_o263.sh:206-219` |
+| Versões motor e oráculo | Preservada nos filtros do instrumento e nas operações ORM da pista. `bin/tests/test_reversao_o263.sh:235-241`, `app/ponto/tests/test_reversao_mensal.py:252-266` |
+| Abertura exclusiva `x` | Preservada com arquivo real, segunda abertura recusada e bytes conferidos. `bin/tests/test_reversao_o263.sh:266-270` |
+| Competências independentes | Parcial. O universo real permanece testado, mas a restauração dos valores distintos de cada competência passou a usar mocks. `app/ponto/tests/test_reversao_mensal.py:196-201`, `bin/tests/test_reversao_o263.sh:252-276` |
+| Guarda, recusa e retorno parcial | Preservados os testes das decisões e chamadas. Perdeu-se a conferência do rollback real provocado pelo instrumento após a primeira escrita aceita. `bin/tests/test_reversao_o263.sh:394-408`, `app/ponto/tests/test_reversao_mensal.py:268-283` |
+| Foto vazia e universo alterado | Parcial. O host cobra o alvo congelado e exercita DRY. Saiu o APPLY real após desligamento e entrada de colaboradores. `x_8_diff_rev2.patch:135`, `bin/tests/test_reversao_o263.sh:336-351` |
+| Snapshot, restauração e rollback conjuntos | **Cobertura integrada perdida.** A pista reproduz as operações ORM e o host recebe estados previamente fabricados. `app/ponto/tests/test_reversao_mensal.py:245-266`, `bin/tests/test_reversao_o263.sh:284-308` |
+
+A rev1 conferia o banco durante a execução do próprio restore. Essa testemunha saiu no último hunk do teste mensal. (`x_8_diff_rev2.patch:135`) [nao verificado]
+
+### 2. Candidata e falha de carga — BLOQUEIA
+
+A origem dos instrumentos está correta. O selo determina a raiz pelo próprio caminho, carrega os dois módulos por caminho explícito e a bateria compartilhada seleciona os selos da candidata. (`bin/tests/test_reversao_o263.sh:5-24,90-96,162-164`, `bin/suite_impacto_host.sh:433-440`)
+
+A falha de carga produz RC diferente de zero. Entretanto, cada `setUp` carrega novamente os instrumentos e `unittest.main` roda sem `failfast`. Uma falha persistente de importação pode ser repetida nos testes seguintes, contrariando a saída imediata exigida pelo aval. (`bin/tests/test_reversao_o263.sh:114-164,477`, `x_6_aval.txt:5`)
+
+O encerramento imediato pelo lançador externo do recorte permanece [nao verificado].
+
+### 3. Contraexemplo adversarial
+
+Considere deslocar `conferir_restaurado(...)` para depois da saída de `transaction.atomic()`, mantendo o rollback do DRY dentro da transação. (`bin/restore_o263_comp10.py:169-175`)
+
+- **Instrumento real:** o DRY conferiria o estado já revertido e falharia. No APPLY, uma divergência seria detectada depois da efetivação das escritas. (`bin/restore_o263_comp10.py:122-137,169-175`)
+- **Host:** continuaria recebendo os estados programados `antes, depois, antes`. A asserção das chamadas de `estado` não verifica se a conferência ocorreu dentro da transação. (`bin/tests/test_reversao_o263.sh:301-334`)
+- **Pista:** continuaria executando sua própria sequência correta de operações ORM. (`app/ponto/tests/test_reversao_mensal.py:247-266`)
+
+O contraexemplo demonstra estaticamente a perda da testemunha integrada. A execução desse mutante permanece [nao verificado].
+
+### 4. Fábrica compartilhada — VERDE pelo diff fornecido [nao verificado]
+
+A rev2 altera somente o teste mensal e acrescenta o selo de host. Os diffs fornecidos preservam suite, montagem, wrapper, disjuntor e runner. (`x_8_diff_rev2.patch:1`, `x_1_diff.patch:1`, `app/docs/CORTES.md:751`)
+
+A solução respeita a montagem existente de `app/` em `/app`. (`bin/suite.sh:607-610,893`)
+
+A identidade Git e a integralidade dos diffs estão [nao verificado], pois a cópia está sem metadados Git acessíveis.
+
+### 5. Dinheiro e exportada — VERDE quanto ao código [nao verificado]
+
+A rev2 modifica exclusivamente testes. A restauração continua usando a porta existente, inclusive sua trilha para competências exportadas. (`x_8_diff_rev2.patch:1`, `bin/restore_o263_comp10.py:153-158`, `app/ponto/services/fechamento.py:1744-1756`)
+
+Ausência de alterações nos dados de produção das competências 11 e 12 [nao verificado].
+
+### Placar recebido
+
+Controle verde, RED e M1–M3 mortos pelo host, com sete testes verdes na pista em cada caso. A volta inteira registra 21.191 testes, 143 selos de host verdes e RC 0. (`x_4_placar.txt:1-5`, `x_5_volta.txt:29-39`) [nao verificado]
+
+O placar comprova as testemunhas selecionadas. Os dois bloqueios acima permanecem descobertos. (`bin/tests/test_reversao_o263.sh:302-308,477`)
 
 ## 21/12 16:44 · sessao 55f601e75637 · PORTA-MEDE-A-QUE-VAI-SAIR · leitura · origem=Code
 
@@ -816,22 +873,4 @@ O teste universal substituiu o caso com escala fake e ausência de vínculo pelo
 
 **Veredito:** transplante isolado e N12 conformes. Os quatro bloqueios impedem certificar a regra financeira e a igualdade entre leitores. (`app/ponto/calculador/regras.py:857-871`, `app/ponto/motor_calculo_v2.py:2153-2184`)
 
-## 21/12 14:03 · sessao 4fd6bfdfddaa · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED-CERTO e mutantes | onde: app/folha/views.py:269
-
-- **B1:** elegibilidade atualizada pela resposta do polling nas duas telas. `app/folha/views.py:353`, `app/templates/folha/_estado_da_porta.html:27`.
-- **B2:** recusa integral por HE encaminhada ao envelope, com gravação única, lista de retidos e link de volta. `app/folha/views.py:269`, `app/core/respostas.py:165`.
-
-### RED-CERTO
-
-| Bloqueio | Testemunha | Mutante |
-|---|---|---|
-| B1 | `test_poll_atualiza_elegibilidade_quando_o_retrato_de_he_muda`, em `app/folha/tests/test_fechamento_para_folha.py:560` | Substituir `semElegivel` por `false`. Falha esperada na transição elegível → retido. |
-| B2 | `test_todos_retidos_mostram_o_que_decidir_sem_gerar_registro`, em `app/folha/tests/test_he_retem_so_o_colab.py:312` | Restaurar `return HttpResponse(corpo)`. Falha esperada na exigência da linha de recusa. |
-
-Sintaxe Python conferida. Execução da BASE, cura, mutantes e suite [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/folha/views.py:269,353, testemunha=app/folha/porta_export.py:1367 e app/folha/export.py:879, RED=testes acima, quem-mais-le=app/templates/folha/index.html:135 e app/templates/folha/exportar.html:62, juizes novos=0, padrao=fonte unica (app/docs/GLOSSARIO.md:11).
-
-_6221 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6222 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
