@@ -1,7 +1,657 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 20:55** · publicado em **21/12/2026 20:55** (UTC-3)
+> Ultima resposta processada: **21/12/2026 20:58** · publicado em **21/12/2026 20:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 20:58 · sessao 3d5bcc54b234 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: sessao rodar a sonda na sombra e conferir os remanescentes antes do PODE-EMITIR [nao verificado] | onde: bin/sombra.sh:618
+
+```python
+import json
+import logging
+import sys
+from collections import defaultdict
+from contextlib import ExitStack, redirect_stdout, redirect_stderr
+from datetime import datetime, timedelta
+from io import StringIO
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.db import connection, transaction
+
+from ponto.models import DiaPago, FechamentoMensal
+from ponto.motor_calculo_v2 import (
+    MotorBase,
+    Motor12x36,
+    MotorComercial,
+    MotorTurnoPartido,
+    localizar,
+)
+from ponto.juiz_batida import intervalo_cadastrado
+from ponto.turnos import intervalos_do_turno, pausas_abaixo_do_piso
+from ponto.services import fechamento, dia_pago
+
+
+ANO = 2026
+MES = 11
+AGORA = datetime.fromisoformat("2026-12-21T16:52:00-03:00")
+ALVOS = {255, 282}
+NV = "[nao verificado]"
+UM_DIA = timedelta(days=1)
+MOTOR = "app/ponto/motor_calculo_v2.py"
+
+# Linhas dos returns da funcao ORIGINAL nesta copia.
+RETORNOS = {
+    2120: "SEM_CONTEXTO_OU_REGIME",
+    2122: "BATIDA_OU_FOLGA",
+    2126: "SEM_ALIMENTACAO",
+    2129: "SEM_CELULA_DO_VINCULO",
+    2131: "SEM_ATA",
+    2134: "MARCADA",
+    2141: "TURNOS_OU_PAUSA",
+    2147: "ATA_BATIDA_OU_IRREGULAR",
+    2149: "ATA_INCOMPLETA",
+    2152: "PAR_DIVERGE_DA_ATA",
+    2172: "FIXA_RECORTE",
+    2173: "JANELAS_FIXAS_INVALIDAS",
+    2176: "SEM_DURACAO_NO_DNA",
+    2180: "DURACAO_ATE_4H",
+    2183: "DURACAO_SEM_BASE_INTEGRAL",
+    2204: "DURACAO_APLICADA",
+}
+
+
+class ErroSonda(RuntimeError):
+    pass
+
+
+def serializar(registro):
+    return "JSONDUMP " + json.dumps(
+        registro, allow_nan=False, sort_keys=True
+    )
+
+
+def emitir(**registro):
+    print(serializar(registro), flush=True)
+
+
+def erro_seguro(exc):
+    # Mensagens de excecoes externas podem conter dados pessoais.
+    tb = exc.__traceback__
+    while tb and tb.tb_next:
+        tb = tb.tb_next
+
+    return {
+        "tipo": type(exc).__name__,
+        "codigo": str(exc) if isinstance(exc, ErroSonda) else NV,
+        "linha": tb.tb_lineno if tb else None,
+    }
+
+
+def arred(valor):
+    return round(float(valor), 9)
+
+
+def pares_normalizados(pares):
+    return {
+        (localizar(a), localizar(z))
+        for a, z in pares
+        if a is not None and z is not None and a <= z
+    }
+
+
+def pares_do_turno(turno):
+    # Le as duas classes de pares ja julgados.
+    # app/ponto/turnos.py:525-549
+    return pares_normalizados(
+        list(intervalos_do_turno(turno))
+        + list(pausas_abaixo_do_piso(turno))
+    )
+
+
+def detalhe_guarda(linha, dados):
+    # A linha e a causa primária. Os detalhes leem os operandos
+    # da guarda efetivamente alcancada.
+    if linha == 2120:
+        if dados["ec"] is None:
+            return "SEM_VINCULO"
+        if dados["dia"] is None:
+            return "SEM_DIA"
+        return "REGIME_EXCLUIDO"
+
+    if linha == 2122:
+        return "INTERVALOS" if dados["intervalos"] else "FOLGA"
+
+    if linha == 2126:
+        return "SEM_MAPA" if not dados["cels"] else "CID_INVALIDO"
+
+    if linha == 2129:
+        return (
+            "SEM_CELULA" if dados["cel"] is None
+            else "OUTRO_VINCULO"
+        )
+
+    if linha == 2141:
+        turnos = dados["turnos"]
+        if not turnos:
+            return "SEM_TURNO"
+        if len(turnos) != 1:
+            return "MULTIPLOS_TURNOS"
+        if intervalos_do_turno(turnos[0]):
+            return "PAUSA_BATIDA"
+        if pausas_abaixo_do_piso(turnos[0]):
+            return "PAUSA_ABAIXO_DO_PISO"
+        return NV
+
+    if linha == 2147:
+        resposta = dados["resposta"]
+        if dados["pausa"].get("fonte") == "batido":
+            return "ATA_BATIDA"
+        if resposta["desalinhado"]:
+            return "DESALINHADO"
+        return "EM_ABERTO"
+
+    if linha == 2149:
+        resposta = dados["resposta"]
+        return "+".join(
+            k for k, condicao in (
+                ("NAO_SEI", resposta["nao_sei"]),
+                ("ORFAS", resposta["orfas"]),
+                ("SEM_ENTRADA", not resposta["entrada"]),
+                ("SEM_SAIDA", not resposta["saida"]),
+            ) if condicao
+        )
+
+    if linha == 2183:
+        if not dados["cadastrado"]:
+            return "SEM_VALOR_CADASTRADO"
+        if dados["s"] != dados["s_he"]:
+            return "CAUDA_FORA_DA_BASE"
+        return "DURACAO_MAIOR_QUE_PAR"
+
+    return ""
+
+
+def apurar(cid):
+    original_pausa = MotorBase._pausa_pre_assinalada
+    original_minima = MotorBase._intra_minima
+    original_fatias = fechamento.apurar_por_fatia
+    original_forma = fechamento._forma_da_leitura
+    recalcular = fechamento.recalcular_fechamento_mes
+
+    chamadas = {}
+    minimas = {}
+    contexto_por_periodo = {}
+    contextos_por_dia = defaultdict(list)
+    captura = {}
+
+    def pausa(self, periodo, intervalos, dia, e, s, s_he):
+        observado = {}
+
+        def trace_local(frame, evento, arg):
+            if evento == "return":
+                observado["linha"] = frame.f_lineno
+                observado["dados"] = dict(frame.f_locals)
+            return trace_local
+
+        def trace_global(frame, evento, arg):
+            if frame.f_code is original_pausa.__code__:
+                frame.f_trace_lines = False
+                return trace_local
+            return None
+
+        anterior = sys.gettrace()
+        try:
+            sys.settrace(trace_global)
+            retorno = original_pausa(
+                self, periodo, intervalos, dia, e, s, s_he
+            )
+        finally:
+            sys.settrace(anterior)
+
+        linha = observado.get("linha")
+        if linha not in RETORNOS:
+            raise ErroSonda("return_da_pausa_desconhecido")
+
+        dados = observado["dados"]
+        chamadas[id(periodo)] = {
+            "periodo": periodo,
+            "dia": dia,
+            "motor": type(self).__name__,
+            "linha": linha,
+            "motivo": RETORNOS[linha],
+            "detalhe": detalhe_guarda(linha, dados),
+            "vazia": not bool(retorno),
+            "intervalos_batidos": pares_normalizados(intervalos or ()),
+            "ata_batida": (
+                (dados.get("pausa") or {}).get("fonte") == "batido"
+            ),
+        }
+        return retorno
+
+    def minima(self, quando, bruto_min=None):
+        valor = original_minima(self, quando, bruto_min)
+        chamador = sys._getframe(1)
+        dados = chamador.f_locals
+
+        # Consome o minimo realmente retornado ao escritor da intra.
+        # motor:3199,3400-3416,3666.
+        if chamador.f_code in (
+            Motor12x36.calcular_periodo.__code__,
+            MotorComercial.calcular_periodo.__code__,
+        ):
+            p = dados["periodo"]
+            minimas[id(p)] = {
+                "periodo": p,
+                "minimo": valor,
+                "pares_partido": set(),
+            }
+
+        elif chamador.f_code is MotorTurnoPartido.calcular_mes.__code__:
+            p = dados["p_prox"]
+            par = dados["_par"]
+            pares = pares_do_turno(dados["_t_saida"])
+            minimas[id(p)] = {
+                "periodo": p,
+                "minimo": valor,
+                "pares_partido": {par} if par in pares else set(),
+            }
+
+        return valor
+
+    def fatias(
+        colab, ini, fim, batidas, escalas, celulas,
+        montar_motor, **kwargs
+    ):
+        with ExitStack() as stack:
+
+            def montar(esc, fatia_ini, fatia_fim):
+                # Le a cobertura decidida pelo escritor.
+                # fechamento.py:330-342
+                chamador = sys._getframe(1)
+                dias = set(chamador.f_locals["_dias_da_fatia"])
+
+                motor = montar_motor(esc, fatia_ini, fatia_fim)
+                calcular = motor.calcular_mes
+
+                def calcular_capturado(*args, **kw):
+                    if kw.get("escala_colaborador") is not esc:
+                        raise ErroSonda("vinculo_da_fatia_divergente")
+
+                    resultado = calcular(*args, **kw)
+                    ctx = SimpleNamespace(
+                        motor=motor,
+                        esc=esc,
+                        te=esc.tipo_escala,
+                        celulas=celulas,
+                        turnos=tuple(
+                            getattr(motor, "_turnos_juiz_calc", ()) or ()
+                        ),
+                    )
+
+                    for dia in dias:
+                        contextos_por_dia[dia].append(ctx)
+
+                    for p in resultado.periodos + resultado.periodos_ft:
+                        if id(p) in contexto_por_periodo:
+                            raise ErroSonda("periodo_em_duas_fatias")
+                        contexto_por_periodo[id(p)] = ctx
+
+                    return resultado
+
+                stack.enter_context(
+                    patch.object(motor, "calcular_mes", calcular_capturado)
+                )
+                return motor
+
+            return original_fatias(
+                colab, ini, fim, batidas, escalas, celulas,
+                montar, **kwargs
+            )
+
+    def colher(objeto, retornar_objeto):
+        chamador = sys._getframe(1)
+        if chamador.f_code is recalcular.__code__:
+            dados = chamador.f_locals
+
+            if dados.get("fechamento") is objeto:
+                resultado = dados["resultado"]
+                captura.update(
+                    colab=dados["colab"],
+                    janela=(dados["_data_ini"], dados["_data_fim"]),
+                    resultado=resultado,
+                    insumos=dict(
+                        periodos=resultado.periodos,
+                        ft_certa=dados["_ft_certa"],
+                        ft_feriado=dados["_ft_feriado"],
+                        ft_sem_escala=dados["_ft_sem_escala"],
+                        orfaos_por_dia=dados["_orfaos_por_dia"],
+                        faltas_por_dia=dados["_faltas_por_dia"],
+                        atraso_por_dia=dados["_atrasos_dia"],
+                        credito_por_dia=dados["_creditos_dia"],
+                        reflexo_dsr=objeto.horas_reflexo_dsr,
+                        banco=objeto.saldo_banco_horas,
+                        abono_por_dia=dados["_abono_dia"],
+                        previsto_por_dia=dados["_prev_dia_m"],
+                        realizado_por_dia=dados["_real_dia_m"],
+                        dia_da_jornada=resultado.dia_da_jornada,
+                        furos_do_motor=dados["_furos_afirmaveis"],
+                        regua_por_dia=dados["_regua_por_dia"],
+                        versao_motor=dados["_carimbo_regua"],
+                    ),
+                )
+
+        return original_forma(objeto, retornar_objeto)
+
+    with (
+        patch.object(MotorBase, "_pausa_pre_assinalada", pausa),
+        patch.object(MotorBase, "_intra_minima", minima),
+        patch.object(fechamento, "apurar_por_fatia", fatias),
+        patch.object(fechamento, "_forma_da_leitura", colher),
+    ):
+        leitura = recalcular(
+            MES, ANO,
+            colaborador_ids=[cid],
+            somente_leitura=True,
+            lavrar_dias_pagos=False,
+            retornar_objeto=True,
+            propagar_falha=True,
+            agora=AGORA,
+        )
+
+    if cid not in leitura:
+        raise ErroSonda("fechamento_ausente")
+
+    if not captura or captura["colab"].pk != cid:
+        raise ErroSonda("apuracao_corrente_ausente")
+
+    captura.update(
+        chamadas=chamadas,
+        minimas=minimas,
+        contexto_por_periodo=contexto_por_periodo,
+        contextos_por_dia=contextos_por_dia,
+    )
+    return captura
+
+
+def diario_em_memoria(captura):
+    # Mesmo destino em memoria de x_2 e x_3.
+    # app/ponto/services/dia_pago.py:377-396
+    linhas = []
+    destino = SimpleNamespace(
+        filter=lambda **kw: SimpleNamespace(delete=lambda: None),
+        bulk_create=linhas.extend,
+    )
+
+    with patch.object(DiaPago, "objects", new=destino):
+        total = dia_pago.lavrar(
+            captura["colab"], MES, ANO,
+            versao="motor",
+            **captura["insumos"],
+        )
+
+    diario = {
+        p.data: p for p in linhas if p.tipo == DiaPago.TIPO_DIA
+    }
+    ajustes = sum(p.tipo == DiaPago.TIPO_AJUSTE for p in linhas)
+
+    if ajustes != 1 or len(diario) + 1 != total or total != len(linhas):
+        raise ErroSonda("lavra_incompleta_ou_duplicada")
+
+    return diario
+
+
+def pares_batidos_do_periodo(p, ctx, captura):
+    chamada = captura["chamadas"].get(id(p))
+    minimo = captura["minimas"].get(id(p))
+    pares = set()
+
+    if chamada:
+        pares.update(chamada["intervalos_batidos"])
+
+    if minimo:
+        pares.update(minimo["pares_partido"])
+
+    if p.saida is not None:
+        for turno in ctx.turnos:
+            pares.update(
+                (a, z) for a, z in pares_do_turno(turno)
+                if p.entrada <= a <= z <= p.saida
+            )
+
+    return pares
+
+
+def identificar_A(p, ctx, captura, chamadas_do_dia):
+    chamada = captura["chamadas"].get(id(p))
+    minimo = captura["minimas"].get(id(p))
+    pares = pares_batidos_do_periodo(p, ctx, captura)
+
+    batido = arred(ctx.motor._intra_real(pares))
+    minimo_min = float(minimo["minimo"]) if minimo else NV
+
+    if pares and minimo:
+        curta = batido < minimo_min
+    elif minimo is None or (chamada and chamada["ata_batida"]):
+        curta = NV
+    else:
+        curta = False
+
+    if chamada:
+        motivo = chamada["motivo"]
+        detalhe = chamada["detalhe"]
+        linha = chamada["linha"]
+        vazia = chamada["vazia"]
+    else:
+        motivo = (
+            "NAO_CHAMADA_NO_PERIODO"
+            if chamadas_do_dia else "NAO_CHAMADA"
+        )
+        detalhe = type(ctx.motor).__name__
+        linha = None
+        vazia = None
+
+    return dict(
+        vinculo=ctx.esc.pk,
+        tipo_escala=ctx.te.pk,
+        motor=type(ctx.motor).__name__,
+        folga_trabalhada=bool(p.folga_trabalhada),
+        minutos=arred(p.minutos_intrajornada_indenizada),
+        motivo=motivo,
+        detalhe=detalhe,
+        linha_return=linha,
+        retorno_vazio=vazia,
+        grupo="BATIDA_A_MENOR" if curta is True else "DEMAIS",
+        batida_a_menor=curta,
+        pausa_batida_min=batido if pares else (
+            NV if chamada and chamada["ata_batida"] else 0.0
+        ),
+        minimo_motor_min=minimo_min,
+        pausa_descontada_min=arred(p.intra_descontada or 0),
+    )
+
+
+def modalidade(ctx, cid, dia):
+    # Cadastro do DIA, inclusive quando houve batida.
+    # escala/models.py:252-259,1313-1355
+    cel = (ctx.celulas or {}).get((cid, dia))
+    dna = (cel.dna or {}) if cel is not None else {}
+    pausas = ctx.esc.pausas_do_dia(dia, celulas=ctx.celulas)
+
+    if pausas:
+        modo = "FIXA"
+        cad, _ = intervalo_cadastrado(
+            ctx.te, dia, cadastro=True, pausas=pausas
+        )
+        fonte = "DNA" if cel is not None else "TEMPLATE"
+    else:
+        livre = (
+            dna.get("intervalo_livre") if cel is not None
+            else ctx.te._intervalo_livre()
+        )
+        fonte = "DNA" if cel is not None else "TEMPLATE"
+
+        if livre is True:
+            cad, _ = intervalo_cadastrado(
+                ctx.te, dia, cadastro=True, pausas=None
+            )
+            modo = "DURACAO" if cad else "DURACAO_SEM_VALOR"
+        elif livre is False:
+            modo, cad = "SEM_PAUSA", 0
+        else:
+            modo, cad = NV, NV
+
+    return dict(
+        modalidade=modo,
+        modalidade_template=ctx.te.intervalo_modo,
+        fonte_modalidade=fonte,
+        pausa_cadastrada_min=cad,
+        vinculo=ctx.esc.pk,
+        tipo_escala=ctx.te.pk,
+        motor=type(ctx.motor).__name__,
+        celula_vinculo=cel.escala_geradora_id if cel else None,
+    )
+
+
+def medir_B(cid, dia, ps, contextos, captura, diario):
+    linha = diario.get(dia)
+    atraso = float(getattr(linha, "horas_atraso", 0) or 0) * 60
+    antecipada = (
+        float(getattr(linha, "horas_saida_antecipada", 0) or 0) * 60
+    )
+    trabalhado = sum(
+        float(p.minutos_trabalhados or 0)
+        + float(p.minutos_fora_janela or 0)
+        for p in ps
+    )
+
+    pares = set()
+    ata_batida = False
+
+    for p in ps:
+        ctx = captura["contexto_por_periodo"][id(p)]
+        pares.update(pares_batidos_do_periodo(p, ctx, captura))
+
+        chamada = captura["chamadas"].get(id(p))
+        ata_batida |= bool(chamada and chamada["ata_batida"])
+
+        # Le o turno que efetivamente contem a entrada do periodo.
+        for turno in ctx.turnos:
+            if any(
+                localizar(b.timestamp) == p.entrada
+                for b in turno.batidas
+            ):
+                pares.update(pares_do_turno(turno))
+
+    batida = True if pares else (NV if ata_batida else False)
+
+    registro = dict(
+        dia=dia.isoformat(),
+        modalidade=NV,
+        pausa_batida=batida,
+        pausa_batida_min=arred(MotorBase._intra_real(pares))
+        if pares else (NV if ata_batida else 0.0),
+        previsto_bruto_min=NV,
+        previsto_motor_min=NV,
+        previsto_liquido_min=NV,
+        trabalhado_min=arred(trabalhado),
+        atraso_min=arred(atraso),
+        antecipada_min=arred(antecipada),
+        excesso_min=NV,
+    )
+
+    if len(contextos) != 1:
+        registro["motivo_medicao"] = (
+            "SEM_FATIA" if not contextos else "MULTIPLAS_FATIAS"
+        )
+        registro["modalidades"] = [
+            modalidade(ctx, cid, dia) for ctx in contextos
+        ]
+        return registro
+
+    ctx = contextos[0]
+    registro.update(modalidade(ctx, cid, dia))
+    modo = registro["modalidade"]
+    cad = registro["pausa_cadastrada_min"]
+
+    # Autoridade do previsto que o proprio motor consulta (motor:1390-1447).
+    previsto = ctx.motor._previsto_do_dia(dia)
+    if previsto is None:
+        registro["motivo_medicao"] = "PREVISTO_INDISPONIVEL"
+        return registro
+
+    previsto = float(previsto)
+    registro["previsto_motor_min"] = previsto
+
+    if previsto == 0:
+        bruto = liquido = 0.0
+    else:
+        hi, hf, _, _ = ctx.esc.marcos_do_dia(
+            dia, celulas=ctx.celulas
+        )
+        bruto = float(ctx.te._jornada_bruta_cadastro(hi, hf))
+        registro["previsto_bruto_min"] = bruto
+
+        if modo == NV or bruto < previsto:
+            registro["motivo_medicao"] = "PREVISTO_OU_MODO_DIVERGENTE"
+            return registro
+
+        if modo == "DURACAO":
+            # A duracao cadastrada sai UMA vez, inclusive com batida.
+            # escala/utils.py:2470-2485; motor:2058-2062.
+            if previsto != bruto:
+                registro["motivo_medicao"] = "DURACAO_PREVISTO_NAO_BRUTO"
+                return registro
+
+            liquido = max(0.0, bruto - float(cad))
+        else:
+            liquido = previsto
+
+    deficit = max(0.0, liquido - trabalhado)
+    excesso = max(0.0, atraso + antecipada - deficit)
+
+    registro.update(
+        previsto_bruto_min=arred(bruto),
+        previsto_liquido_min=arred(liquido),
+        deficit_real_min=arred(deficit),
+        excesso_min=arred(excesso),
+    )
+    return registro
+
+
+def medir_colab(cid, captura, diario):
+    ini, fim = captura["janela"]
+    resultado = captura["resultado"]
+
+    todos = defaultdict(list)
+    normais = defaultdict(list)
+    linhas_por_dia = defaultdict(list)
+
+    for p in resultado.periodos + resultado.periodos_ft:
+        dia = resultado.dia_da_jornada.get(id(p))
+        if dia is None or not ini <= dia <= fim:
+            raise ErroSonda("periodo_sem_dia_valido")
+
+        if id(p) not in captura["contexto_por_periodo"]:
+            raise ErroSonda("periodo_sem_vinculo_capturado")
+
+        todos[dia].append(p)
+
+    if sum(map(len, todos.values())) != len({
+        id(p) for ps in todos.values() for p in ps
+    }):
+        raise ErroSonda("periodo_final_duplicado")
+
+    for p in resultado.periodos:
+        normais[resultado.dia_da_jornada[id(p)]].append(p)
+
+    for chamada in captura["chamadas"].values():
+        linhas_por_dia[chamada["dia"]].append(chamada["linha"])
+
+    casos_A, casos
+
+[truncado em 20000 de 31944 caracteres]
 
 ## 21/12 20:55 · sessao 71f85e12f6fb · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -789,63 +1439,4 @@ Cumprimento futuro dessas condições e hash Git da cópia [nao verificado].
 
 Conferência realizada em leitura somente.
 
-## 21/12 19:32 · sessao 87ada9bb9ba1 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: completar o repasse do carimbo ao calculador dentro da tr6 | onde: app/ponto/calculador/regras.py:160
-
-**O aval confere com as leis vigentes. O motor da tr6 atende à precisão técnica do item b. O vermelho decorre da fronteira incompleta do calculador, cuja correção cabe no próprio aval.** (`app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:4194`, `app/ponto/calculador/regras.py:160`).
-
-### 1. Conferência do aval
-
-- **L-093 — confere.** Teto diário pela diferença entre previsto e trabalhado, preservando zero, `None` e rateio proporcional. `app/docs/LEIS.md:113`.
-- **L-TETO-USA-O-TRABALHADO-REAL — confere.** A soma de `minutos_trabalhados` e `minutos_fora_janela` permanece no diff. `app/docs/PROMPTS.md:14`, `app/ponto/motor_calculo_v2.py:1334` (vivo).
-- **ENTRADA-IGUAL-SAIDA-V2-1712-1915 — confere.** Alcance restrito ao turno que cruza a meia-noite, no 12x36 e Comercial. O diff x_7 preserva os métodos da janela. `app/docs/CORTES.md:766`, `app/ponto/motor_calculo_v2.py:1860,1900,1950`.
-- **INTERVALO-FECHA-2112-1652 — confere.** A tr6 é a volta adicional expressamente autorizada pelo corte das 19:20, com o encaminhamento para a opção (b) em caso de reprovação. `app/docs/PROMPTS.md:4190,4194`, `app/docs/BACKLOG.md:2939`.
-- **Zona inviolável e L-117 — conferem.** Existe autorização explícita para o motor, limitada ao teto da pontualidade, aplicando lei existente. `CLAUDE.md:119,189-198`, `app/docs/LEIS.md:140`, `app/docs/PROMPTS.md:4194`.
-
-### 2. Item b — implementação do motor aprovada em leitura
-
-A tr6 extrai `_pausa_por_duracao_do_dia` e reutiliza essa informação tanto no teto quanto em `_limite_com_suprimido`. O teto calcula o previsto líquido antes da recomposição do suprimido, exatamente como exigia a conferência anterior. `app/ponto/motor_calculo_v2.py:1350-1351,2034-2036,2060-2063` (x_7, linhas pós-diff).
-
-| Caso | Previsto líquido | Trabalhado | Teto |
-|---|---:|---:|---:|
-| Duração, 07:30–19:30 | 660 | 660 | 0 |
-| Duração, 07:30–19:00 | 660 | 630 | 30 |
-| Pausa fixa, mesmo déficit | 660 | 630 | 30 |
-
-Os três resultados conferem aritmeticamente com os testes acrescentados em `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:585` (x_7).
-
-As guardas de dia aberto, abono parcial, previsto zero e `None` estão contempladas no diff. Execução dos testes e RED anterior ao código [nao verificado]. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:608` (x_7).
-
-### 3. Sonda — números conferem
-
-| Competência | Classe | Colabs | Dias | Excesso (min) |
-|---|---|---:|---:|---:|
-| 11 | A | 4 | 11 | 180,74 |
-| 12 | A | 3 | 10 | 143,14 |
-| 11 | B | 32 | 65 | 0,07 |
-| 12 | B | 35 | 55 | 0,08 |
-
-Fonte `x_8_sonda_rc.txt:2` e `app/docs/RELATO.md:11194`. Conferem os arredondamentos de 181 e 143 minutos do aval, os 141 dias, zero erros, classe C zerada e rc=0.
-
-**Correções de referência.** O resultado da sonda está no `RELATO.md:11194`, e o PAREI da INTERVALO está na linha 3 da cópia consultada, na linha 4 do x_4.
-
-### 4. Calculador — cabe no aval vigente
-
-**Não exige aval novo.** Transportar o carimbo `pausa_pre_assinalada_duracao` até o teto emprestado atende ao OBJETIVO e aos PROIBIDO do corte 1920. `app/docs/PROMPTS.md:4194`, `CLAUDE.md:189-198`.
-
-A lacuna é concreta:
-
-- `_PeriodoPontualidade` carece do campo e `pontualidade_do_dia` recebe seis elementos por período. `app/ponto/calculador/regras.py:160,221,278`.
-- `pontualidade_no_dia` também reconstrói essa tupla sem a duração carimbada. `app/ponto/calculador/periodo.py:465-470`.
-- O helper do x_7 interpreta campo ausente como zero, permitindo que o calculador continue usando o previsto bruto em dias por duração. `app/ponto/motor_calculo_v2.py:2036` (x_7).
-
-Cabe transportar o carimbo existente pelos dois caminhos do calculador, exclusivamente para a pontualidade, preservando o mesmo teto e a mesma autoridade. O selo de fronteira também precisa alcançar a leitura deslocada para o helper, pois atualmente inspeciona diretamente `_aplicar_teto_pontualidade`. `app/ponto/tests/test_fronteira_pontualidade_completa.py:68,92`.
-
-### 5. Condição de pronto
-
-Sonda pós-tr6 zerada, DIFF das demais rubricas, lista ao DP e inteira da tr6 [nao verificado]. O rito permanece o registrado em `app/docs/RELATO.md:11197` e no x_5. Se a tr6 reprovar, opção (b) diretamente, conforme `app/docs/PROMPTS.md:4194`.
-
-Hash dos commits [nao verificado], pois a cópia não contém metadados Git. Conferência realizada em leitura somente. [nao verificado]
-
-_6264 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6265 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
