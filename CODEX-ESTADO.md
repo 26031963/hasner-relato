@@ -1,7 +1,194 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 21:03** · publicado em **20/12/2026 21:02** (UTC-3)
+> Ultima resposta processada: **20/12/2026 21:03** · publicado em **20/12/2026 21:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 21:03 · sessao be4ed39bbea4 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · leitura · origem=Code
+
+RESUMO: lacuna | proximo: executar os REDs de mistura com a particao de 9 hunks em mi7a e 13 em mi7b | onde: app/chamados/services/acoes_disputa.py:25-31
+
+**A partição é viável pela leitura dos contratos.** Exige dividir `acoes_disputa.py` e `validacao.py` por hunk. Publicar esses dois arquivos integralmente no primeiro pouso reproduziria a incompatibilidade de assinatura. A comprovação executada das misturas permanece [nao verificado]. `app/chamados/services/acoes_disputa.py:25-31`.
+
+## 1. Partição exata de x_3
+
+As coordenadas dos hunks abaixo são as do lado antigo do diff fornecido.
+
+| Arquivo | Hunk | Pouso | Conteúdo e referência na mi7 | [nao verificado]
+|---|---:|---|---|
+| `acoes_disputa.py` | -10,6 | A | Acrescenta `acao_aplicar_declaracao_texto`, linhas 13-16. |
+| `acoes_disputa.py` | -21,6 | B | Transporta `motivo_implausivel`, linhas 27-31. |
+| `acoes_disputa.py` | -37,7 | B | Trata explicitamente o estado novo, linhas 47-48. |
+| `acoes_disputa.py` | -121,6 | A | Acrescenta `avisar_regularizacao`, linhas 131-157. |
+| `acoes_disputa.py` | -150,20 | B | Ativa o aviso novo no detalhe, linha 189. |
+| `declaracao_texto.py` | -744,6 | B | Retira confirmação automática, linhas 747-749. |
+| `fio.py` | -816,7 | B | Admite a ação de declaração textual, linhas 818-819. |
+| `fio.py` | -825,6 | B | Importa e chama a ação nova, linhas 828-830. |
+| `fio.py` | -947,22 | B | Importa e chama o aviso novo, linhas 953-954. |
+| `validacao.py` | -54,7 | A | Registra o estado novo em `ESTADOS`, linha 57. |
+| `validacao.py` | -113,7 | B | Altera a mensagem que orienta a confirmação, linhas 114-118. |
+| `validacao.py` | -704,7 | A | Acrescenta argumento opcional à assinatura, linhas 705-707. |
+| `validacao.py` | -721,6 | A | Documenta o argumento novo, linha 724. |
+| `validacao.py` | -795,6 | A | Exige motivo válido, linhas 799-806. |
+| `validacao.py` | -802,6 | A | Registra trilha antes do carimbo, linhas 814-837. |
+| `validacao.py` | -847,6 | A | Retira trilha quando o aceite é devolvido, linhas 880-885. |
+| `validacao.py` | -868,11 | A | Evita segunda trilha do aceite implausível, linhas 907-912. |
+| `app/chamados/views.py` | -509,9 | B | Delega declaração textual, linhas 511-513. |
+| `app/ponto/services/veredito_celula.py` | -310,6 | B | Transporta motivo ao escritor, linhas 310-316. |
+| `app/templates/chamados/partials/_pergunta_card.html` | -83,6 | B | Campo de motivo, linhas 83-91. |
+| `app/templates/chamados/partials/modal_fio.html` | -303,6 | B | Campo de motivo, linhas 303-311. |
+| `app/templates/ponto/partials/_veredito_dia.html` | -24,6 | B | Campo de motivo no Resolver, linhas 24-33. |
+
+Os cinco primeiros arquivos da tabela estão em `app/chamados/services/`. A distribuição contabiliza os 22 hunks do `x_3_mi7_producao.diff` fornecido.
+
+Dois cuidados determinam o recorte:
+
+- A mensagem de `frase_implausivel` fica em B para preservar a orientação anterior enquanto os formulários antigos estiverem publicados. `app/chamados/services/validacao.py:114-118`.
+- A extração de `avisar_regularizacao` fica em A, e sua ativação fica em B. Ativá-la em A já mudaria o comportamento dos pushes da regularização. `app/chamados/services/acoes_disputa.py:131-189`.
+
+### Dependências transitivas
+
+| Consumidor | Cadeia de dependência |
+|---|---|
+| Detalhe, fio, modal, inline | `views.py:517-534`, `views.py:701-708,988-991`, `fio.py:871-885` e `views_cobrar.py:154-162,226` → `acoes_disputa.py:19-31` → `validacao.py:705-707`. |
+| Validação em lote | `validacao.py:1197,1244` importa tardiamente a própria casca de `acoes_disputa.py:25-31`, que retorna ao escritor. As assinaturas continuam compatíveis. |
+| Declaração textual | `views.py:512` e `fio.py:829` → `acoes_disputa.py:14` → `declaracao_texto.py:678,747-749` → `validacao.py:705-707`. |
+| Consulta da declaração | `declaracao_texto.py:695` → `fio.py:2303-2314` → `declaracao_texto.instancia_do_motivo`. O ciclo tardio já existe e os símbolos permanecem disponíveis. |
+| Regularização | `views.py:503-508` → `acoes_disputa.py:189`. `fio.py:946-954` também passa a importar o aviso após materialização e auditoria. |
+| Pushes | `acoes_disputa.py:143-157` importa tardiamente os fornecedores existentes `push_utils.py:114-118`, `catalogo/query.py:34-41` e `fcm_utils.py:101-106`. |
+| Trilha obrigatória | `validacao.py:817-837` → `app/core/observ.py:35-42,94-162`, cuja API existente devolve o registro ou `None`. |
+| Resolver | `app/ponto/views.py:3583-3596` → `app/ponto/services/veredito_celula.py:255,310-316` → `validacao.py:705-707`. |
+
+Os caminhos abreviados da tabela referem-se a `app/chamados/`, com os serviços em `app/chamados/services/`.
+
+Os templates são consumidores de B. O detalhe inclui `_pergunta_card.html` em `app/templates/chamados/detalhe_local.html:290`, o modal é renderizado em `app/chamados/views.py:964`, e a grade inclui `_veredito_dia.html` em `app/templates/colaboradores/partials/_calendario_grade.html:158`. Nenhum dos três hunks introduz tag Python nova.
+
+## 2. Prova de compatibilidade
+
+### Mi7a com consumidores antigos
+
+**A assinatura permanece retrocompatível.** `motivo_implausivel` é acrescentado como argumento exclusivamente nomeado, com valor padrão vazio. Todas as chamadas antigas continuam admissíveis sintaticamente. `app/chamados/services/validacao.py:705-707`.
+
+**Para a operação plausível, o caminho permanece equivalente.**
+
+- Os blocos novos dependem de `imp`, e o aceite de folga conserva sua porta. `app/chamados/services/validacao.py:795-837`.
+- A auditoria convencional mantém os argumentos e a descrição anteriores. `app/chamados/services/validacao.py:907-912`, x_3.
+- Os dois símbolos acrescentados em A ainda não recebem chamadas pelas portas antigas. `app/chamados/services/acoes_disputa.py:13-16,131-157`, x_3.
+
+**Para a confirmação implausível sem motivo, a recusa acontece antes do carimbo e do plantio.** A leitura, a trava e o juiz antecedem a exigência de motivo, que retorna antes da escrita do aceite. `app/chamados/services/validacao.py:741-806,842-875`.
+
+Os consumidores antigos sabem comunicar a recusa:
+
+- `acao_validar_pergunta` possui tratamento genérico preexistente de `ok=False`, devolvendo aviso com `r['msg']`. `app/chamados/services/acoes_disputa.py:67-68`.
+- O Resolver devolve `resultado['ok']` e a mensagem. `app/ponto/services/veredito_celula.py:310-316`.
+- A declaração textual antiga ainda solicita confirmação automática. O escritor A recusa essa confirmação por ausência de motivo. A declaração pode ter criado a pergunta ou gravado a resposta em atomic anterior, portanto a garantia é ausência de aceite e plantio implausível. `app/chamados/services/declaracao_texto.py:684-749`, x_3.
+
+As chamadas preexistentes de correção, CLI e API também continuam admissíveis, pois utilizam a assinatura antiga e consultam o resultado. `app/chamados/services/acoes_disputa.py:400,463-474`, `app/chamados/management/commands/validar_classe_a.py:115,132-133`, `app/api/foto_recebida.py:62,96-98`.
+
+### Mi7b com mi7a residente
+
+Os símbolos e a assinatura que B exige já estarão disponíveis tanto nos módulos A residentes quanto nos módulos B carregados posteriormente. A declaração textual também conserva sua assinatura própria. `app/chamados/services/acoes_disputa.py:13-16,27-31,131-157`, `app/chamados/services/validacao.py:705-707`, `app/chamados/services/declaracao_texto.py:670-678`.
+
+| Mistura | Resultado deduzido do código |
+|---|---|
+| Consumidor base + fornecedor A | Compatível. Confirmação implausível sem motivo recusada. `validacao.py:799-806`. |
+| Consumidor A + fornecedor B | Compatível. A chamada antiga continua válida, com a mesma recusa centralizada. `validacao.py:705-707,799-806`. |
+| Consumidor B + fornecedor A | Compatível. Argumento e símbolos já existem. `acoes_disputa.py:13-31,131-157`. |
+| Consumidor B + fornecedor base | **Quebra.** `TypeError` em `acoes_disputa.py:30` e `app/ponto/services/veredito_celula.py:313`. `ImportError` em `app/chamados/views.py:512` e `fio.py:829,953`. |
+
+Durante a janela de B, um formulário novo atendido por consumidor A pode ter seu motivo ignorado e sofrer recusa segura. Um formulário antigo atendido por consumidor B também será recusado se tentar confirmar sem motivo. `app/chamados/services/acoes_disputa.py:27-31`, x_3, `app/chamados/services/validacao.py:799-806`.
+
+### Publicação e retorno
+
+A janela de A ainda contém workers integralmente antigos, capazes de executar o comportamento vulnerável anterior. A garantia de exigência de motivo em todos os workers começa com a substituição comprovada desses processos. `bin/deploy.sh:4-14,302-353`.
+
+A condição entre os pousos precisa conferir efetivamente os PIDs das três cascas. O próprio deploy admite continuar quando não consegue listar os workers anteriores, e a prova de rota usa processo próprio. Uma saída geral `OK` isoladamente é insuficiente para comprovar essa condição. `bin/deploy.sh:334-353,373-397`.
+
+No retorno, a ordem compatível é reverter B, executar o deploy e comprovar a saída dos consumidores B. Somente depois pode ser revertido A. Permanecer em A preserva a cura centralizada. Reverter A integralmente restaura a vulnerabilidade original. `bin/deploy.sh:330-353`, `app/chamados/services/validacao.py:795-806`, x_3.
+
+## 3. Testes por metade [nao verificado]
+
+A cópia carece de metadados Git e x_3 exclui testes. A distribuição abaixo é por dependência funcional dos testes presentes. A identidade histórica de cada hunk de teste permanece [nao verificado]. [nao verificado]
+
+### Mi7a
+
+Em `app/chamados/tests/test_implausivel_exige_motivo.py`:
+
+| Linhas | Prova |
+|---|---|
+| 149-166 | Recusa sem motivo, espaços, limite de tamanho e aceite com trilha. |
+| 167-198 | Preservação da validação plausível e do aceite de folga. |
+| 412-425 | Motivo irregistrável recusa o ato e permite nova tentativa. |
+| 427-467 | Trilha anterior ao plantio e aos pushes. | [nao verificado]
+| 469-495 | Retirada da trilha quando o aceite é devolvido. |
+
+Regressões diretas do escritor que precisam acompanhar A:
+
+- `app/chamados/tests/test_service_validar_puro.py:86-94`.
+- `app/chamados/tests/test_bug31_irma_orfa.py:90-94`.
+- `app/chamados/tests/test_bug_par_projetado.py:334-354`.
+- `app/chamados/tests/test_e3_porta_A_reabrir_nao_planta_segunda.py:125-126,178-179`.
+- Selo de estados do escritor em `app/chamados/tests/test_porta_validacao_pergunta.py:140-165`.
+
+**Há um ajuste intermediário obrigatório na suite.** O teste `test_implausivel_com_confirmar_valida_e_materializa` exige sucesso pela porta do detalhe. Em A, a casca antiga ignora até o motivo enviado no POST. A expectativa intermediária deve demonstrar recusa e ausência de carimbo/materialização. Em B, restaura-se o teste positivo com motivo explícito. Simplesmente postergar a alteração desse teste deixaria sua expectativa incompatível com A. `app/chamados/tests/test_validacao_implausivel.py:75-103`.
+
+### Mi7b
+
+Em `app/chamados/tests/test_implausivel_exige_motivo.py`:
+
+| Linhas | Prova |
+|---|---|
+| 111-147 | Detalhe, fio, modal e Resolver, incluindo formulário, POST legado e aceite fundamentado. |
+| 200-292 | Declaração textual no detalhe e modal, incluindo permissão. |
+| 294-386 | Regularização sem falso aviso e avisos parcial e total nas duas portas. |
+| 394-410 | Motivo irregistrável pela porta modal. |
+
+Também acompanham B:
+
+- Teste positivo da confirmação pelo detalhe. `app/chamados/tests/test_validacao_implausivel.py:75-103`.
+- Prova sem banco da regularização e dos pushes, dependente da efetiva chamada de `avisar_regularizacao`. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:211-263`.
+- Controles de declaração plausível e idempotência. `app/chamados/tests/test_declaracao_texto.py:69-80`.
+- Controles de renderização e anúncio da reabertura. `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:100-165`, `app/chamados/tests/test_e4c_f5_voltaC3_reabrir.py:104-119`.
+
+### REDs de mistura exigidos pelos pousos
+
+| RED de x_1 §5 | Controle vermelho | Prova exigida em A | Prova exigida em B |
+|---|---|---|---|
+| Assinatura, inline | Residir `validacao` base pelo GET de conferência de data, depois carregar `acoes_disputa` B. | Consumidor antigo com escritor A valida plausível e recusa implausível sem motivo. | Mesma sequência com A residente e consumidor B, incluindo aceite com motivo. |
+| Assinatura, Resolver | Residir `validacao` base e carregar Resolver B. | Resolver antigo com escritor A, mesmos controles de plausibilidade e recusa. | Resolver B com escritor A residente, sem exceção de assinatura. |
+| Símbolo, declaração | Residir `acoes_disputa` base pelo POST inline fora da área, depois carregar fio B. | Símbolo novo disponível e comportamento antigo do detalhe preservado, com a recusa centralizada. | Fio e detalhe B contra `acoes_disputa` A residente, com permissão e declaração implausível recusada. |
+| Símbolo, regularização | Mesma residência anterior, com `acao=regularizar_disputa`. | Regularização antiga mantém seus efeitos e avisos. | Helper A resolve o import de B, com avisos corretos e sem duplicação de escrita. |
+
+Portas e pontos exatos dos REDs:
+
+- Residência de `validacao`: `app/chamados/urls.py:19`, `app/chamados/views.py:1343-1349`.
+- Inline: `app/chamados/views_cobrar.py:154-162,226`, `app/chamados/services/acoes_disputa.py:25-31`.
+- Resolver: `app/ponto/views.py:3583-3596`, `app/ponto/services/veredito_celula.py:310-316`.
+- Residência de `acoes_disputa`: `app/chamados/views_cobrar.py:154-162`.
+- Fio: `app/chamados/views.py:694-709`, `app/chamados/services/fio.py:829,946-954`.
+
+**O segundo RED de regularização precisa conferir persistência e repetição do POST.** A importação incompatível ocorre depois do materializador e do registro de auditoria. A ausência de escrita duplicada após uma falha real permanece [nao verificado]. `app/chamados/services/fio.py:946-954`.
+
+## 4. Veredito MENOS-E-MAIS
+
+A saída de dois pousos permanece a candidata de menor custo da tabela de x_1 §3. Existe uma partição dos hunks de produção que elimina as incompatibilidades de contrato nas direções admitidas pela publicação ordenada. `app/chamados/services/validacao.py:705-707`, `app/chamados/services/acoes_disputa.py:13-16,131-157`.
+
+O selo atual é insuficiente como prova dessa partição. Compara existência de símbolos, pula módulos com `__getattr__` e o contador posterior reconhece `ImportError`. `bin/import_tardio_contra_o_ar.py:187-202`, `bin/importerror_na_janela.sh:34-49`.
+
+Se os REDs demonstrarem inviabilidade da divisão, a próxima candidata da tabela é a tolerância explícita do chamador, com recusa segura e resolução dos símbolos antes de escrever. Suprimir o argumento novo reintroduziria a confirmação sem motivo pelo escritor base. A viabilidade dessa alternativa permanece [nao verificado]. `app/chamados/services/validacao.py:799-806`, `app/chamados/services/fio.py:946-954`, x_3.
+
+**Decisão: segurar o pouso.** O recorte está definido, mas faltam as suites intermediárias, o RED de cada mistura e a prova da ordem de retorno. O PRINCIPIO exige suite verde antes de cada pouso e determina que a dúvida bloqueia. `CLAUDE.md:162-175`. [nao verificado]
+
+Execução dos REDs, resultado das suites repartidas, tempo de janela e incidência em produção [nao verificado]. Nenhum arquivo foi criado, editado ou apagado.
+
+## 20/12 21:03 · sessao 61cc409e3557 · - · - · origem=Ronald (tmux)
+
+- **B1/B2:** `alcance_celulas_geradas(hoje=..., travar=False)` retorna o estoque de células geradas futuras. Classificar pelos limites de `janela_fechamento` e calcular minutos com `minutos_previstos_do_dia`. Exposição histórica efetiva [nao verificado]. `app/ponto/services/cadastro_futuro.py:8-34`, `app/ponto/janelas.py:66-69`, `app/escala/utils.py:2395-2435`.
+- **B1:** cruzar com o booleano `feriado_vira_trabalho_oferecido` retornado por `contexto_calendario`, sem reproduzir seu predicado. `app/colaboradores/services/calendario.py:293-315,879-881`.
+- **B5:** `turnos_do_colab` retorna os turnos julgados, incluindo `data_turno`, `entrada.timestamp` e `aberto`. O universo de dias examináveis é D+1 até ontem. A seleção adicional está embutida no comando escritor. `app/ponto/turnos.py:43,1864-1879`, `app/ponto/management/commands/marcar_abandono_provisorio.py:41-105`.
+- O dry-run do abandono efetua escritas e rollback. A sonda não deve chamá-lo. `app/ponto/management/commands/marcar_abandono_provisorio.py:34-39,104-112,121-128`.
+- A cópia consultada ainda usa K6 no abandono. A implementação K10 da m9 está [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:98-101`.
+
+As assinaturas e definições das métricas foram encaminhadas ao agente principal.
 
 ## 20/12 21:03 · sessao 178f1de1f676 · - · - · origem=Ronald (tmux)
 
@@ -1561,66 +1748,4 @@ F1, `materializar_turnos`, tem destino existente no O175, sujeito à triagem ESM
 
 Execução dos REDs, mutantes, suíte e incidência em produção [nao verificado]. [nao verificado]
 
-## 20/12 20:53 · sessao aff7b03ee97d · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · leitura · origem=Code
-
-RESUMO: instrumento | proximo: encaminhar a recorrencia ao instrumento de deploy existente, reproduzir a janela e segurar mi8 | onde: app/docs/BACKLOG.md:1840
-
-## 1. O deploy impede a coexistência de versões? [nao verificado]
-
-**NÃO. O bloqueio permanece procedente.**
-
-- O bind-mount disponibiliza o código novo enquanto os módulos antigos continuam residentes. O BUG 110 documenta precisamente um `TypeError` causado por essa mistura. `bin/deploy.sh:4-14`.
-- O deploy normal usa HUP gracioso. Cada worker termina a requisição em curso antes de ser substituído. O script aguarda até 90 segundos pela saída dos workers antigos. `bin/deploy.sh:298-353`.
-- A prova de rota acontece posteriormente, em outro processo. `bin/deploy.sh:373-397`.
-
-A comparação entre a cópia e o mi7 descrito no anexo confirma a incompatibilidade de assinatura. O `validar_pergunta` antigo desconhece `motivo_implausivel`, argumento introduzido pelos chamadores novos segundo x_1. `app/chamados/services/validacao.py:705-707`, `app/chamados/services/acoes_disputa.py:25-31` (mi7), `app/ponto/services/veredito_celula.py:310-316` (mi7).
-
-A reprodução efetiva com módulos misturados permanece [nao verificado].
-
-## 2. A classe já foi tratada?
-
-**SIM. Há precedentes e instrumentos registrados.**
-
-| Precedente | Saída adotada |
-|---|---|
-| BUG 110 | Reload conjunto das três cascas. `bin/deploy.sh:10-14,24-28`. |
-| BUG 128 | Desativação da reciclagem por contagem. `app/docs/LAPIDES.md:453-459`. |
-| BUG 143 | Reload imediatamente após a cópia. `bin/deploy.sh:77-82`. |
-| L-107 | Merge e deploy no mesmo ato, reduzindo a janela. `app/docs/LEIS.md:135`, `app/docs/LAPIDES.md:71-79`. |
-| REABRIR-QUESTIONARIO-DESTRUTIVO | Encerrada após rq8 pela saída existente, o botão Cobrar resposta. `app/docs/BACKLOG.md:3343`, `app/docs/RELATO.md:784-790`. |
-
-**A REABRIR é a obra mencionada pelo verificador.** O laudo rq7 encontrou símbolo ausente e o rq8 encontrou comportamento antigo no módulo residente. A decisão anterior reconheceu expressamente a mesma classe de incompatibilidade. `app/docs/RELATO.md:790`.
-
-A cura geral continua incompleta. O selo existente verifica símbolos ausentes nos imports tardios, enquanto a P14 também apresenta incompatibilidade na assinatura de uma função existente. `bin/import_tardio_contra_o_ar.py:164-202`, `app/chamados/services/validacao.py:705-707`.
-
-Já existem dois destinos registrados na fila de instrumento:
-
-- `EXCECAO-DE-IMPORT-TARDIO-VIRA-INSTRUMENTO`. `app/docs/BACKLOG.md:1840`.
-- `DEPLOY-RESPAWN-SEM-PORTAO`, que trata outro caminho de publicação pelo disco durante a residência de código anterior. `app/docs/BACKLOG.md:2580`.
-
-## 3. ENTRADA-DE-OBRA e MENOS-E-MAIS
-
-- **(1) Já faz?** A porta atual permite confirmar uma hora implausível sem motivo. `app/chamados/services/validacao.py:794-797`.
-- **(2) Quanto afeta?** O impacto histórico é irreconstruível pela trilha existente. `app/docs/BACKLOG.md:1143`. Quantidade de colaboradores e minutos [nao verificado].
-- **(3) Cabe em saída existente?** Sim, a correção de produto cabe na própria `validar_pergunta`, com motivo obrigatório e trilha, conforme a entrada aprovada da P14. `app/docs/BACKLOG.md:1143`.
-- **(5) Apetite.** O corte vigente exige teto escrito no contrato. A P14 chegou à mi7, mas seu teto contratual permanece [nao verificado]. `app/docs/CORTES.md:922`.
-
-## 4. Decisão
-
-**DECIDIDO PELA LEI L-107, L-105, PRINCIPIO e MENOS-E-MAIS — instrumento | contestável.** `app/docs/LEIS.md:133-135`, `CLAUDE.md:162-180`.
-
-Encaminhar a recorrência à fila de deploy existente, com RED que reproduza os dois casos: assinatura incompatível e símbolo ausente, mantendo um módulo anterior residente enquanto o chamador novo é carregado. O caso deve alcançar as portas reais identificadas pelo verificador. `app/chamados/views.py:1343-1349`, `app/chamados/views_cobrar.py:154-162`.
-
-Segurar o pouso da mi7 e a abertura da mi8 até conferir o teto e resolver o bloqueio de publicação. Preservar como contrato da P14 a correção simples já aprovada na porta canônica. `app/docs/CORTES.md:922`, `app/docs/BACKLOG.md:1143`, `CLAUDE.md:162-180`.
-
-## 20/12 20:53 · sessao f3ce25132113 · - · - · origem=Ronald (tmux)
-
-**Recomendação: REDESENHAR o protocolo transacional da guarda de pagamento, mantendo o escopo obrigatório.** A migração integral está expressamente exigida pelo aval original. A mesma obra já retirou o selo AST e redesenhou o selo comportamental, conservando o escopo integral. `app/docs/BACKLOG.md:2552`, `app/docs/PROMPTS.md:2328`.
-
-- Reaproveitar o contrato de `ORDEM-CADASTRO-CELULA`, que prevê travas na origem dos atos de cadastro e releitura dos objetos. Sua execução integral está programada depois do pouso da competência paga. A eventual antecipação exige explicitar a mudança de ordem. `app/docs/BACKLOG.md:2216-2217`.
-- Curar a identidade histórica necessária à cobertura da pauta. A fila existente `EMIS-PAUTA-DEDUP` pode receber o saldo independente de unicidade e remedição. `app/docs/BACKLOG.md:1087`.
-- Curar B5 mantendo a unidade transacional do abandono. A mudança dessa unidade e seu custo têm destino próprio. `app/docs/BACKLOG.md:1932`, `app/docs/BACKLOG.md:3367`.
-- Encaminhar F1 como complemento da O175 pelo ESMERIL. Seu contrato já exige recusar competência exportada ou paga. A incidência atual e inclusão em D1–D6 estão [nao verificado]. `app/docs/BACKLOG.md:1631`.
-- Preservar a separação já decidida para Furo4 e SAIDA-NOTURNA-D3. `app/docs/BACKLOG.md:2552`, `app/docs/BACKLOG.md:3362`.
-
-_5945 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5947 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
