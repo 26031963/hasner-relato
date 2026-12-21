@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 10:21** · publicado em **21/12/2026 10:20** (UTC-3)
+> Ultima resposta processada: **21/12/2026 10:22** · publicado em **21/12/2026 10:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 10:22 · sessao 6d1dff39e9f5 · - · - · origem=Ronald (tmux)
+
+- A sonda deve usar `recalcular_fechamento_mes(somente_leitura=True, retornar_objeto=True, calcular_devido=True, propagar_falha=True, agora=...)`. Essa porta deriva o mensal com o motor e mantém a leitura nas competências guardadas. `app/ponto/services/fechamento.py:648-676`.
+- A comparação deve usar `eventos_do_fechamento_da_competencia` e `_rubricas_map`, pois a correspondência intrajornada → 243 pode variar por empresa. `app/folha/export.py:388-397`, `:453-462`, `:1154-1161`.
+- A base de HE precisa sofrer o mesmo desconto preassinalado simultaneamente ao zeramento da indenização. Alterar somente a indenização recoloca o intervalo no excedente. `app/ponto/motor_calculo_v2.py:2018-2056`, `:3080-3094`, `:3533-3551`.
+- O ensaio pode injetar a mesma política temporariamente nos dois métodos de cálculo por período das famílias contínuas, usando `patch.object` e deixando as contas posteriores originais. Os casos ambíguos precisam constar como pendentes da projeção. [nao verificado]
+- O wrapper seleciona a sombra, executa Python no schema `juliani` sob a role leitora e aceita uma árvore alternativa de código. `bin/sonda_leitura.sh:64-94`, `:226-240`.
+- Os IDs das 165 pessoas, das aproximadamente 24 pagas pelo DP e seus valores individuais estão ausentes do dado fornecido. A proporção que zerará e os três casos individuais permanecem [nao verificado].
+
+## 21/12 10:22 · sessao 1806173ef970 · - · - · origem=Ronald (tmux)
+
+**Medida à parte — col63, 01/12.**
+
+- A L-032 determina que a pausa batida fora da hora exata, mas dentro do envelope de 90 minutos, é intervalo. Fora do envelope, a L-032 não basta para decidir. `app/docs/LEIS.md:82`.
+- O juiz existente `parear_turnos` já reconhece PAUSA-DESLOCADA, mediante continuidade, distância das bordas e retorno em até três horas. `app/ponto/turnos.py:1464-1487`. O alinhamento da grade consome os papéis desse turno e associa cada par à pausa cadastrada. `app/escala/utils.py:524-535,579-585,617-630`.
+- A porta humana do fato trabalhado é o POST `ponto:veredito_celula`. Ela aceita um dia completo sem acrescentar batidas e recusa um dia ambíguo. `app/ponto/urls.py:58`, `app/ponto/services/veredito_celula.py:398-407,469-471`.
+- Existindo pergunta viva, o Resolver F1A permite validá-la pela porta existente. O materializador reutiliza a batida apurável e encerra a pendência correspondente. `app/ponto/services/veredito_celula.py:268-316`, `app/chamados/services/materializacao.py:1565-1581`. Isso não comprova a regularização do dia inteiro.
+- A regularização externa pula horários já existentes e permite corrigir ou remover marcações mediante confirmação do colaborador. `app/chamados/services/regularizacao_ext.py:37-44,61-72,127-169`. A edição humana da célula usa os marcos do vínculo. `app/ponto/portas/celula.py:663-675`. Nenhuma dessas portas comprova a aceitação das quatro batidas verdadeiras do col63.
+
+**Conclusão:** falta colher os quatro horários efetivos, DNA da célula, turno pareado/materializado, sobras e perguntas vivas. A porta que efetivamente resolve col63 permanece [nao verificado]. A L-032 responde condicionalmente à distância das marcas. O teste existente F7d descreve uma pausa deslocada aceita pelo pareador e F7e fixa a geometria de borda ainda problemática. `app/ponto/tests/test_o280_bateria_da_lei.py:3815-3887`.
 
 ## 21/12 10:21 · sessao 19bd39aef98e · - · - · origem=Ronald (tmux)
 
@@ -946,82 +967,4 @@ O mock de `ponto.turnos` também exige atenção em `app/ponto/tests/test_e4b_c5
 
 Vizinhos relevantes enviados ao agente principal, com respectivas referências.
 
-## 21/12 10:05 · sessao c9cedc9c76eb · - · - · origem=Ronald (tmux)
-
-Mutante único para os três casos DiaPago, testemunhas e lavratura. A reprodução compatível com as cinco falhas relatadas ignora o mapa, inclusive quando completo (`app/ponto/tests/test_dia_pago_soma.py:312-316,327-345`). A implementação original em memória permanece [nao verificado].
-
-```diff
-# mut: dia_pago_civil
---- a/app/ponto/services/dia_pago.py
-+++ b/app/ponto/services/dia_pago.py
-@@ -114,3 +113,0 @@
--    dia = mapa.get(id(p)) if mapa is not None else None
--    if dia is None:
--        raise RecusaDeProcedencia('sem_dia_da_jornada: período sem dia atribuído pelo motor')
-@@ -119 +116 @@
--    return dia
-+    return timezone.localtime(p.entrada).date()
-```
-
-O ponto é compartilhado pelas testemunhas (`app/folha/porta_export.py:109,351`) e pelas quatro classes de período da lavratura (`app/ponto/services/dia_pago.py:181,233,245,259`). NM comportamental `ponto.tests.test_o116_lavratura_le_o_dia_do_motor` (`:53-111`).
-
-Achado no controle: `ponto.tests.test_ramo2b_c2u_export:22-34` exige expressamente o fallback civil que a cura removeu. Outros fixtures sem mapa em `app/ponto/tests/test_o140_furo_lavrado.py:81,97,107,157,160,171,175` e `app/folha/tests/test_porta_do_export.py:502`. Veredito na pista [nao verificado].
-
-## 21/12 10:04 · sessao be8cd428bbdd · - · - · origem=Ronald (tmux)
-
-### Mutantes
-
-```diff
-# mut: NucleoDiaCivil
---- a/app/ponto/calculador/nucleo.py
-+++ b/app/ponto/calculador/nucleo.py
-@@ -120 +120 @@
--            k = str(_dia_do_par)
-+            k = str(_e.date())
-```
-
-Testemunhas em `app/ponto/tests/test_e6_oraculo_julga_impar.py:151-170,207-214`.
-
-```diff
-# mut: NucleoAceitaSemDia
---- a/app/ponto/calculador/nucleo.py
-+++ b/app/ponto/calculador/nucleo.py
-@@ -115,3 +115,5 @@
--            if len(_par) < 3 or _par[2] is None:
--                raise ValueError('cobertura incompleta: par sem dia_da_jornada')
--            _e, _s, _dia_do_par = _par[:3]
-+            if len(_par) >= 3:
-+                _e, _s, _dia_do_par = _par[0], _par[1], _par[2]
-+            else:
-+                _e, _s = _par
-+                _dia_do_par = None
-@@ -120 +122 @@
--            k = str(_dia_do_par)
-+            k = str(_dia_do_par) if _dia_do_par is not None else str(_e.date())
-```
-
-Testemunhas em `app/ponto/tests/test_e6_oraculo_julga_impar.py:172-186`.
-
-```diff
-# mut: AlimentacaoSemGuarda
---- a/app/ponto/calculador/alimentacao.py
-+++ b/app/ponto/calculador/alimentacao.py
-@@ -441,2 +440,0 @@
--    if insumos['contadores'].get('sem_dia_da_jornada'):
--        raise RecusaDeProcedencia('cobertura incompleta: sem_dia_da_jornada nos períodos do motor')
-```
-
-Testemunha em `app/ponto/tests/test_e6_oraculo_julga_impar.py:188-205`.
-
-NM comum aos três mutantes é `ponto.tests.test_e6_oraculo_julga_impar`, pelos casos acima. Execução na pista [nao verificado].
-
-### Controle
-
-Há incompatibilidades estáticas dos fixtures do controle com a cura.
-
-- Pares de dois elementos em `app/ponto/tests/test_calculador_regras.py:171,187` acionam a recusa de `app/ponto/calculador/nucleo.py:115-116`.
-- Fixture sem `contadores` em `app/ponto/tests/test_feriado_um_juiz.py:916-917,932-934` aciona `KeyError` em `app/ponto/calculador/alimentacao.py:441`.
-
-Vizinhos com respectivas linhas de leitura direta já enviados ao coordenador. Controle integral [nao verificado].
-
-_6144 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6146 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
