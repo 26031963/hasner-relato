@@ -6,10 +6,16 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 04:47:39.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (16.6 MB). Acoes na janela: **597**.
+**Medido em 21/12/2026 04:52:59.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (17.3 MB). Acoes na janela: **603**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:49:58 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
+| 04:49:52 | Bash |  | `cat /tmp/juliani_db_test.lock.quem; bash /home/ronald/saas-hasner/bin/trava_teste.sh --quem 2>&1 \| head -3; for p in $(fuser /tmp/juliani_db_test.lock 2>/dev/null); do echo "$p $(tr '\0' ' ' </proc/$p/cmdline \| cut -c1-150)"; done` |
+| 04:49:50 | Bash |  | `grep -n 'flock\\|LOCK\\|na_vez()' logs/ESMERIL-DA-FABRICA/vm_so_minha.sh \| head; ls -l /proc/1410955/fd/7 2>/dev/null` |
+| 04:49:48 | Bash |  | `cat logs/SELOS-LENTOS-CENSO-300/host_in5/lanca.sh \| cut -c1-300; pstree -ap 1410955 \| head -15 \| cut -c1-200` |
+| 04:49:46 | Bash |  | `D=logs/SELOS-LENTOS-CENSO-300/host_in5; stat -c '%y %n' $D/*; tail -c 600 $D/setsid.out; grep -o 'H=[^;]*\\|> *[^ ;]*' $D/lanca.sh \| head -5; pgrep -af 'host_in5\|bateria' \| head -5` |
+| 04:49:41 | Bash |  | `tail -2 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b2zl9wrqz.output; python3 bin/rc_sem_colher.py; echo r=$?; ls logs/SELOS-LENTOS-CENSO-300/host_in5/ logs/SELOS-LENTOS-CENSO-300/pouso_in5/ 2>&1 \| head; uptime` |
 | 04:44:37 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
 | 04:44:33 | Bash |  | `tail -2 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bhq2i2lnk.output; python3 bin/rc_sem_colher.py; echo r=$?` |
 | 04:39:31 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
