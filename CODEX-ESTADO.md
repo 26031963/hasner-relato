@@ -1,7 +1,163 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 00:53** · publicado em **21/12/2026 00:52** (UTC-3)
+> Ultima resposta processada: **21/12/2026 00:54** · publicado em **21/12/2026 00:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 00:54 · sessao 57a0adbdd944 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
+
+RESUMO: diverge | proximo: devolver impedimento 3 ao chat | onde: /home/ronald/wt-codex-competencia-paga-um-juiz-195854/app/folha/management/commands/carregar_competencias_pagas.py:85
+
+## 0. Conferência do V2
+
+A cópia m9 foi localizada em `/home/ronald/wt-codex-competencia-paga-um-juiz-195854`, com o HEAD `f309e69d1` indicado em `app/docs/RELATO.md:812`. Uso `m9/` como prefixo dessa árvore.
+
+**Os dois impedimentos anteriores estão respondidos pelo V2, mas a implementação da carga revela um terceiro.**
+
+1. **K1 — Confere para marcar e desfazer.** A exceção autoriza a aquisição de Empresa pelas portas da marca. Ambas adquirem uma única Empresa e prosseguem para a escrita da marca e sua trilha. `m9/app/folha/services/competencia_paga.py:101-144`.
+
+2. **Pauta — Confere.** Restaurar o encerramento da rodada diante de cabeça existente elimina a corrida introduzida pela complementação incremental da m9. Os descobertos passam à lista do DP, conforme x_1. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:125-131`; `m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:185-203`.
+
+### Impedimento 3 — A carga adquire várias Empresas na mesma transação
+
+A exceção literal do V2 exige adquirir a Empresa da marca e nada depois dela. A carga da m9 funciona assim:
+
+- O `handle` inteiro é atômico. `m9/app/folha/management/commands/carregar_competencias_pagas.py:61-62`.
+- Adquire **todas as Empresas**, em ordem de PK, antes de calcular quais marcas precisam ser criadas. Uma segunda carga, sem nenhuma marca a criar, também adquire todas elas. `m9/app/folha/management/commands/carregar_competencias_pagas.py:23-36,85-97`.
+- A reversão adquire todas as Empresas do manifesto antes de selecionar as marcas ainda ativas. Há RED que exige expressamente esse comportamento. `m9/app/folha/management/commands/carregar_competencias_pagas.py:113-128`; `m9/app/folha/tests/test_competencia_ja_paga.py:425-457`.
+
+Fatiar a transação por Empresa altera outro contrato existente. O RED exige reversão integral do estoque quando falha a segunda escrita da trilha, tanto na aplicação quanto no desfazimento. `m9/app/folha/tests/test_competencia_ja_paga.py:459-491`.
+
+Um ciclo novo causado pela carga ordenada está [nao verificado]. A divergência demonstrada é de **escopo literal**, conforme LEI-AKITA 9 e PRINCIPIO. `CLAUDE.md:26-27,162-169`.
+
+O corte precisa decidir se a exceção compreende o conjunto ordenado de Empresas da carga, preservando sua atomicidade integral, ou se a própria atomicidade da carga será revista.
+
+**PAREI no item 0, impedimento 3**, conforme a instrução de conferência do V2.
+
+## 21/12 00:54 · sessao dd8a22b5aa83 · - · - · origem=Ronald (tmux)
+
+**B4 e pauta conferem.** O V2 restaura a interrupção da rodada diante de cabeça existente, inclusive feita pelo DP, eliminando a complementação introduzida na m9. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:125-145`; `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:185-203`.
+
+- Manter K10, fonte, ambas as marcas de cabeça e a identidade explícita `col<ID> - nome`. Eliminar `Count`, consulta por nome atual e fallback `chave=pessoa`. `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:29-43,111-124,144-178`.
+- Adaptar T8c para encaminhar 25/10 e 26/10 à lista DP, preservando integralmente a cabeça e filhas legadas. Segunda rodada idêntica. Cobrir nome reutilizado, renomeação, homônimo e texto legado coincidente com `col<ID>`. `wt-m9/app/folha/tests/test_consumidores_competencia_paga.py:607-691`.
+- Manter C11 corrente paga e conferência cadastral em leitura, preservando `agora` da main. `wt-m9/app/escala/services/cadastro_realidade.py:539-559,626-660,1121`; `app/escala/services/cadastro_realidade.py:573`.
+
+A consulta enviada ao agente principal usa `tenant_command shell` com transação `READ ONLY`, K10, o predicado C11 e cobertura exclusivamente por ID explícito. Produz referências das legadas e pares descobertos `col<ID>/data` para âncoras já pautadas. `bin/sombra.sh:138,255-260`; `app/pautas/models.py:60-64,83-104`; `app/escala/services/cadastro_realidade.py:492-498,597-609`.
+
+Terceiro impedimento na pauta [nao verificado]. Lista efetiva, cardinalidade e resultados dos testes [nao verificado]. [nao verificado]
+
+## 21/12 00:53 · sessao c071e61d0a6c · - · - · origem=Ronald (tmux)
+
+RESUMO: sem-sitio | proximo: registrar encerramento sem pouso da jan4 e manter a divida em fila | onde: app/docs/CORTES.md:922
+
+## 1. Catraca viva
+
+**30 sítios J — 14 no motor e 16 fora.** Censo executado em memória sobre 804 arquivos, com zero divergência entre código e inventário. `app/ponto/tests/test_contract_no_batida_date.py:391-410,430-437`
+
+| Instrumento | Número na cópia |
+|---|---:|
+| `DIVIDA_DIA_DA_BATIDA` | 30 |
+| Pareadores | 9 |
+| Derivações de dia | 47 |
+| Censo B1 | 44 |
+| Censo B2 | 165 |
+
+Referências dos dois instrumentos: `app/ponto/tests/test_contract_no_batida_date.py:410`, `app/core/tests/test_medida_turno_do_par.py:131-132,518-550`.
+
+Selos obrigatórios:
+
+- `ContractNoBatidaDateTest.test_registro_por_sitio` — `app/ponto/tests/test_contract_no_batida_date.py:430-437`.
+- `test_celula_vermelha_enquanto_houver_divida` — `app/ponto/tests/test_contract_no_batida_date.py:600-606`.
+- `CatracaTurnoDoParTest.test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit` — `app/core/tests/test_medida_turno_do_par.py:518-533`.
+
+A célula turno/marcos permanece declarada vermelha, com o PRONTO global em aberto. `app/core/contratos_estruturais.py:225-231`, `app/docs/CORTES.md:790`
+
+### 16 sítios fora do motor
+
+| Nº | Sítio | Situação |
+|---:|---|---|
+| 1 | `app/chamados/services/disputa_emissao.py:810` | Guarda da entrada do órfão |
+| 2 | `app/chamados/services/disputa_emissao.py:811` | Guarda da saída do órfão |
+| 3 | `app/escala/utils.py:1969` | Jornada intermitente |
+| 4 | `app/folha/export.py:518` | Presença em férias, gate do TXT |
+| 5 | `app/ponto/calculador/nucleo.py:141` | Oráculo, fallback do par sem dia |
+| 6 | `app/ponto/calculador/nucleo.py:241` | Oráculo, fallback da sequência |
+| 7 | `app/ponto/janelas.py:96` | Tentado na jan1–jan3 |
+| 8 | `app/ponto/propositor.py:364` | **D7 — jan4–jan6 — V3-BATERIA** |
+| 9 | `app/ponto/services/cartorio.py:1437` | Piso da adesão |
+| 10 | `app/ponto/services/credito_parcial.py:77` | Consumidor de períodos do motor |
+| 11 | `app/ponto/services/dia_pago.py:132` | Consumidor de períodos do motor |
+| 12 | `app/ponto/services/fechamento.py:253` | Seleção da fatia |
+| 13 | `app/ponto/services/fechamento.py:1031` | Presença em dias órfãos |
+| 14 | `app/ponto/services/fechamento.py:1077` | Dia do período órfão |
+| 15 | `app/ponto/services/fechamento.py:1946` | `timezone.localtime(quando).date()` |
+| 16 | `app/ponto/services/fechamento.py:1946` | `quando.date()` |
+
+Inventário oficial e histórico das tentativas: `app/ponto/tests/test_contract_no_batida_date.py:173-174,238,244,251-258,314,320-345`, `app/docs/RELATO.md:3403-3415,852`, anexo `x_3_proximo.md:1-9`.
+
+### 14 sítios do motor — zona !
+
+Todos em `app/ponto/motor_calculo_v2.py`:
+
+| Função | Sítios |
+|---|---|
+| `_periodos_pelo_marco` | :626, :734, :735 |
+| `_dia_do_turno_do_par` | :1054 |
+| `_previsto_do_dia` | :1399 |
+| `_intervalo_descontado_no_dia` | :1485 |
+| `_julgar_pontualidade` | :2306, :2346, :2371, :2451, :2453, :2463 |
+| `calcular_mes` | :2663, :2691 |
+
+O ! existente autoriza exclusivamente a troca dessas derivações pela leitura do juiz, sob as invariantes do corte e DIFF 10/11/12 antes do pouso. `app/ponto/tests/test_contract_no_batida_date.py:299-310`, `app/docs/CORTES.md:789-791,845,850-855`
+
+### Destinos da jan4
+
+- **V3-BATERIA:** D7 permanece como dívida viva na origem `app/ponto/propositor.py:364`. Anexo `x_3_proximo.md:1`.
+- **ESMERIL:** custo de cargas e regressão do tripwire, conforme encerramento fornecido. O chokepoint está em `app/chamados/services/disputa_emissao.py:138-167`. Anexo `x_3_proximo.md:1-7`, `app/docs/BACKLOG.md:1935`.
+- D1–D6 saíram do contrato anterior. São saldos de verificação, transação e cobertura tratados por seus respectivos destinos. `app/docs/RELATO.md:809,840,852`.
+
+A baixa efetiva da jan4 na main permanece [nao verificado]. O censo da cópia ainda encontra D7.
+
+## 2. ENTRADA-DE-OBRA e MENOS-E-MAIS
+
+**Nenhum sítio demonstrou passar pela entrada com o dado disponível.** Aplicam-se a medida estratificada, a saída existente, a origem e a dependência de outras obras. `CLAUDE.md:175-180,233-238`, `app/docs/CORTES.md:752,759,863-865,922`
+
+| Candidato | Motivo para segurar a construção |
+|---|---|
+| Disputa | Já consulta `turnos_do_colab`. O delta próprio das duas guardas civis e o custo da troca estão [nao verificado]. `app/chamados/services/disputa_emissao.py:786-812,875-882` |
+| Grade | A derivação participa da jornada intermitente e tem leitores vivos. Impacto [nao verificado]. `app/escala/utils.py:1969,2252` |
+| Férias | A derivação participa do gate do TXT. Impacto [nao verificado]. `app/folha/export.py:518,523-530,910` |
+| Janelas | A guarda hoje verifica tanto o dia civil quanto o dia julgado. A tentativa jan1–jan3 encontrou bloqueio transacional. `app/ponto/janelas.py:87-104`, `app/docs/RELATO.md:1547,3415,852` |
+| Cartório | Participa da decisão de adesão. Impacto [nao verificado]. `app/ponto/services/cartorio.py:1437,1749` |
+| Crédito parcial | A mesma migração já consta como encerrada pela medida. Novo impacto [nao verificado]. `app/docs/BACKLOG.md:2373`, `app/ponto/services/credito_parcial.py:77` |
+| DiaPago e fechamento | Participam da atribuição de períodos, rubricas ou competências. Delta funcional [nao verificado]. `app/ponto/services/dia_pago.py:109-132`, `app/ponto/services/fechamento.py:253,1031,1077,1935-1947` |
+
+### Menor raio para eventual nova leitura
+
+**`app/ponto/calculador/nucleo.py:141`**, fallback civil dos pares sem dia.
+
+- **Já faz?** Os caminhos atuais de alimentação entregam o dia atribuído pelo mapa. A compatibilidade com pares de dois elementos continua expressamente implementada e testada. `app/ponto/calculador/alimentacao.py:91-103`, `app/ponto/calculador/nucleo.py:120-141`, `app/ponto/tests/test_calculador_regras.py:171,187`.
+- **Quanto afeta?** Colaboradores, dias, minutos e TXT nas competências 10/11/12 [nao verificado].
+- **Cabe na origem?** A troca seria localizada, porém a retirada da compatibilidade depende de comprovar seus consumidores. A função continua viva, inclusive no oráculo independente. `app/ponto/management/commands/e6_oraculo.py:163`, `app/ponto/calculador/alimentacao.py:518,522`.
+- **MENOS-E-MAIS:** conservar a implementação até demonstrar o defeito e sua incidência. `CLAUDE.md:175-180`, `app/docs/LEIS.md:139`.
+
+### D7 e o apetite consumido
+
+O dado mais recente registra **6 dias de pertencimento e zero TXT**, seguido de três voltas para um teto de uma. Anexo `x_3_proximo.md:1-9`, `app/docs/RELATO.md:852`.
+
+A última volta registra 230 consultas para teto 224 e um vermelho do tripwire. Anexo `x_3_proximo.md:3`, `app/ponto/tests/test_selo_chokepoint_escrita.py:291`, `app/core/tests/test_tripwire_contagem_de_pendencia.py:368-381`.
+
+**DECIDIDO PELA LEI ENTRADA-COM-APETITE-V2 (3)(5): encerrar a fatia sem pouso | contestável.** `app/docs/CORTES.md:922`
+
+## 3. Saída simples e estado proposto
+
+- **DP:** encaminhar os casos individualizados de CADASTRO/BATIDA, incluindo a lista residual de D3 prevista no contrato. Identidades e quantidade atualmente elegível [nao verificado]. `app/docs/RELATO.md:852`, `app/docs/LEIS.md:124`.
+- **V3:** conservar os casos pela regra de D7. `app/docs/BACKLOG.md:1768`, `app/chamados/tests/test_turno_aberto_veto_posicional.py:75-115`.
+- **ESMERIL:** conservar os laudos das duas regressões no destino existente. `app/docs/BACKLOG.md:1935`, anexo `x_3_proximo.md:1`.
+- **DIA:** **ABERTA POR DÍVIDA — SEM CONSTRUTOR — AGUARDA MEDIDA DE SÍTIO ELEGÍVEL.** Fatia jan4 encerrada. Catraca 30, PRONTO global pendente. `app/docs/CORTES.md:786-791,922`.
+
+O brief de construção fica sem aplicação nesta entrada. Nova fatia depende de caso demonstrado e teto escrito próprio. `app/docs/CORTES.md:922`.
+
+Nenhum arquivo criado, editado ou apagado. Identidade Git do HEAD da main, execução da suíte e reprodução em produção [nao verificado]. [nao verificado]
 
 ## 21/12 00:53 · sessao cdeaa7b02583 · - · - · origem=Ronald (tmux)
 
@@ -868,160 +1024,4 @@ A volta vermelha também conta para o LACO-SUITE, independentemente de chegar ao
 
 Recomendo **ENCERRAR a fatia sem pouso**, considerando as duas regressões comprovadas no anexo x_2 e a ausência de prova de um recorte verde separável. O encerramento da fatia conserva registrada a dívida estrutural exigida pelo corte DIA-DA-BATIDA-DIVIDA-A-ZERO (`app/docs/CORTES.md:786-791`).
 
-## 21/12 00:37 · sessao a3e3bd261ed6 · - · - · origem=Ronald (tmux)
-
-**Registro retido por divergência.** O corte literal elimina toda aquisição nova de Empresa, mas a marca externa da LU2-06 depende das portas `marcar` e `desfazer`, que adquirem essa trava. A pauta incremental também introduz cenário concorrente ausente no vivo. `wt-m9/app/folha/services/competencia_paga.py:37-42,100-144`, `wt-m9/app/folha/admin.py:48-56`, `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104-203`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:125-145`.
-
-Minutas completas, consulta DP em transação somente leitura e respectivas referências foram transmitidas ao agente principal. O estado proposto da COMPETENCIA tem 272 caracteres e o da ORDEM, 192, contando espaços extremos. `bin/backlog_estado.py:22,47-59`.
-
-O corte de redução decorre de ordem literal e do teto já vigente. Não exige lei nova, nem `!` para o trabalho autorizado exclusivamente em código. A incompatibilidade do cadastro exige reconciliação do escopo antes do construtor. `CLAUDE.md:189-192,204-211`, `app/docs/LEIS.md:140`, `app/docs/CORTES.md:652,922`.
-
-Nenhum arquivo foi alterado. Contagem e identidade efetiva das legadas [nao verificado].
-
-## 21/12 00:34 · sessao bc7d2d43f34e · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: continuar | proximo: medir e suprimir a consulta dispensável no desempate da emissão, curar o tripwire e repetir os selos 148/224 | onde: app/chamados/services/disputa_emissao.py:138
-
-## 1. Decisão pela lei viva
-
-**CONTINUAR**, com a próxima volta restrita às duas regressões. O LACO-SUITE disparou corretamente. A obra segue viva pelo corte DIA-DA-BATIDA-DIVIDA-A-ZERO, cujo PRONTO exige catraca zero e 20/20 contratos verdes. `CLAUDE.md:212-218`, `app/docs/CORTES.md:786-791`, `app/docs/BACKLOG.md:1930`
-
-A MENOS-E-MAIS favorece eliminar a consulta dispensável na função existente. A ENTRADA-DE-OBRA mantém a cura na obra dona do juiz. `CLAUDE.md:175-180`, `CLAUDE.md:233-238`, `app/docs/CORTES.md:862-864`
-
-O teto de voltas da obra permanece [nao verificado]. O Code deve conferi-lo antes de despachar o construtor, conforme a regra mais recente de apetite. `app/docs/CORTES.md:922`
-
-## 2. O que as voltas demonstram
-
-| Volta | Queries | Excesso sobre 224 | Prova |
-|---|---:|---:|---|
-| Jan4 | 238 | 14 | Informado, sem laudo [nao verificado] |
-| Jan5 | 233 | 9 | Anexo x_1 |
-| Jan6 | 230 | 6 | Anexo x_2 |
-
-O teto continua 224, com folga zero na medição histórica registrada ao lado do número. `app/ponto/tests/test_selo_chokepoint_escrita.py:291`
-
-Executei a função real `censo()` na cópia. Os resultados coincidem com o laudo x_3. `app/core/medida_turno_do_par.py:447`
-
-| Medida | Cópia |
-|---|---:|
-| Arquivos | 804 |
-| Pareadores | 9 |
-| Derivações | 46 |
-| B1 | 43 |
-| B2 | 164 |
-
-O registro real `DIVIDA_DIA_DA_BATIDA` contém 29 sítios J, sendo 14 no motor e 15 fora dele. A catraca continua aberta. `app/ponto/tests/test_contract_no_batida_date.py:387-406`
-
-## 3. Onde procurar as seis queries
-
-**O RED da jan6 exercita outra classe de chamado.**
-
-Os três FICAM são `batida_ausente`, classificados como `FATO_FALTA_DESCOBERTA`. O lote introduzido na jan6 seleciona `FATO_TURNO_ABERTO`, classe do novo teste dos três chamados de turno aberto. `app/ponto/tests/test_selo_chokepoint_escrita.py:512-524`, `app/chamados/catalogo/premissa.py:59`, `app/chamados/reconciliador.py:1957-1978`, `app/chamados/tests/test_turno_aberto_veto_posicional.py:134-158`
-
-O caminho candidato dentro da escrita é:
-
-1. `registrar_batida` grava a batida. `app/ponto/registro_batida.py:221`
-2. O signal aciona o cartório, que pode fabricar a pergunta. `app/ponto/signals.py:168`, `app/ponto/services/cartorio.py:1164-1183`
-3. A emissão deriva o chamado destino e, diante de vários candidatos, chama `_desempatar_pelo_turno`. `app/chamados/services/fabrica_da_celula.py:160-176`, `app/chamados/services/disputa_emissao.py:230-242`
-4. O desempate consulta o juiz do turno antes de descobrir que nenhum candidato possui chave de entrada para casar. `app/chamados/services/disputa_emissao.py:138-167`
-
-### Custo estático de uma passagem pelo desempate
-
-| Leitura | SELECTs possíveis | Origem |
-|---|---:|---|
-| Turno materializado | 1 | `app/chamados/reconciliador.py:98-105` |
-| Escala vigente sem geradora | 2 | `app/escala/servico_jornada.py:41-66` |
-| Batidas apuráveis | 1 | `app/ponto/turnos.py:3168-3173` |
-| Células | 1 | `app/ponto/turnos.py:3210-3214` |
-| Vínculos | 1 | `app/escala/alimentacao.py:150-162` |
-| **Total condicionado** | **6** | |
-
-A composição coincide aritmeticamente com o excesso da jan6. Sua ocorrência efetiva no selo e o diferencial SQL contra a base da obra estão [nao verificado]. A cópia disponibilizada não contém histórico Git consultável.
-
-Há também um custo por candidato na derivação do destino, com `exists()` e possível carregamento da FK da célula. A introdução desse custo pela obra está [nao verificado]. `app/chamados/services/disputa_emissao.py:230-239`, `app/chamados/juizes.py:102-103`
-
-A participação de `reconciliar_fantasmas` no caminho do selo está [nao verificado]. O sítio indicado pertence à varredura do comando. `app/ponto/management/commands/reconciliar_fantasmas.py:226-227`
-
-## 4. Brief do próximo construtor
-
-### A. Curar o desempate na origem
-
-Antecipar em `_desempatar_pelo_turno` a devolução dos candidatos quando todos têm `chave_do_turno` igual a `None`. A decisão existente já devolve essa lista após consultar o núcleo. `app/chamados/services/disputa_emissao.py:138-167`, `app/chamados/juizes.py:2457-2464`
-
-Executei a função real em memória, com leitor controlado do núcleo, comparando a condição proposta com o código atual. [nao verificado]
-
-| Caso | Chamadas atuais | Proposta | Resultado |
-|---|---:|---:|---|
-| Três sem chave | 1 | 0 | Mesma lista |
-| Um candidato com chave correspondente | 1 | 1 | Mesmo destino |
-| Dois estágios da mesma entrada | 1 | 1 | Mesmo destino |
-| Chave sem casamento | 1 | 1 | Mesma lista |
-
-`app/chamados/services/disputa_emissao.py:102-167`
-
-Primeiro medir a base e a candidata pelo `registrar_batida` real, com zero, um e três chamados. Agrupar as consultas pela pilha de execução e registrar quantas cargas do juiz cada chamador paga. A economia efetiva deverá ser demonstrada pelo selo. `app/ponto/tests/test_selo_chokepoint_escrita.py:501-534`
-
-### B. Curar o tripwire na origem
-
-Executei `contagens_por_status()` da cópia. O resultado reproduz exatamente o vermelho do anexo x_2: [nao verificado]
-
-```text
-retratar_premissa_morta_colab:1963 — VIVOS, conforme=False
-```
-
-`app/core/tests/test_tripwire_contagem_de_pendencia.py:287`, `app/chamados/reconciliador.py:1963`
-
-A lei distingue o ciclo de vida VIVOS da pendência publicada por `qs_na_fila`, que exclui registrados e silenciados. A reconciliação precisa alcançar o universo do ciclo de vida. `app/docs/CORTES.md:550-551`, `app/chamados/services/painel.py:158-190`
-
-Eliminar a necessidade da contagem `len(candidatos) > 1`, coletando os dias para qualquer cardinalidade. Conservar a carga preguiçosa após as recusas de escala e marcos, evitando custo adicional para o candidato único. A substituição experimental em memória eliminou o achado do AST. O custo SQL do protótipo permanece [nao verificado]. `app/chamados/reconciliador.py:1957-1978`, `app/ponto/propositor.py:350-360`
-
-## 5. RED, mutantes e portão
-
-| RED exigido | Mutante que deve morrer |
-|---|---|
-| Três candidatos sem chave, mesma ambiguidade e zero chamadas ao núcleo. `app/chamados/tests/test_selo_desempate_destino.py:86-115` | Retirar a recusa antecipada. |
-| Lote com zero, um e três candidatos, preservando o caminho avulso e compartilhando a carga. `app/chamados/tests/test_turno_aberto_veto_posicional.py:134-158` | Restaurar `carga = None` no reconciliador. |
-| Reconciliação de premissa morta de registrado ou silenciado. `app/chamados/catalogo/motor.py:24-29,111` | Trocar o universo VIVOS por `qs_na_fila`. |
-| Tripwire sem sítio novo. `app/core/tests/test_tripwire_contagem_de_pendencia.py:368-381` | Restaurar `len(candidatos) > 1`. |
-
-**PRONTO da volta:**
-
-- Um FICA ≤148 e três FICAM ≤224, com respectivamente três e quatro registros de `on_commit`. `app/ponto/tests/test_selo_chokepoint_escrita.py:277,291,309-310`
-- Confirmar os três chamados efetivamente vivos. O selo atual exige apenas pelo menos um. `app/ponto/tests/test_selo_chokepoint_escrita.py:531-534`
-- Suíte verde, tripwire verde e mutantes mortos no rito vigente. `CLAUDE.md:162-174`, `app/docs/CORTES.md:755`
-- Preservar o juiz existente e os universos apuráveis. Achados laterais comprovados seguem pelo ESMERIL e pela L-099. `app/docs/CORTES.md:786-791`, `app/docs/LEIS.md:124`, `CLAUDE.md:162-174`
-
-**Teto 224 mantido.** C8 exige justificar por escrito qualquer aumento e manda retirar o incremento em caso de dúvida. `PLANO_PISCADA.md:10-15`
-
-A causa exata das seis consultas adicionais e o sucesso da cura na suíte permanecem [nao verificado]. As medições desta leitura foram realizadas em memória, sem alteração de arquivos. [nao verificado]
-
-## 21/12 00:33 · sessao 3a55d621cc72 · - · - · origem=Ronald (tmux)
-
-**Achado de origem** — os 3 chamados FICAM são `batida_ausente` e têm contexto sem `entrada_timestamp`. A classe é `FATO_FALTA_DESCOBERTA`, portanto o lote restrito a `FATO_TURNO_ABERTO` não os seleciona diretamente. `app/ponto/tests/test_selo_chokepoint_escrita.py:512-524`; `app/chamados/catalogo/premissa.py:59`; `app/chamados/reconciliador.py:1957-1978`.
-
-O desempate da emissão é candidato mais preciso. Quando nenhum candidato tem chave de entrada, consulta o turno e depois devolve os candidatos originais. Antecipar essa recusa usando `chave_do_turno` preserva o resultado e evita a consulta. `app/chamados/services/disputa_emissao.py:138-167`; `app/chamados/juizes.py:2457-2464`.
-
-Executei em memória as funções reais com leitor ORM controlado: [nao verificado]
-
-| Caso | Atual | Protótipo |
-|---|---:|---:|
-| Três candidatos sem chave, mesma lista devolvida | 1 chamada ao núcleo | 0 |
-| Um candidato com chave correspondente, escolhido corretamente | 1 | 1 |
-
-A passagem avulsa pelo núcleo pode custar seis SELECTs: um de turno materializado, dois de escala vigente sem geradora e três do carregador canônico. A atribuição desse custo à suíte permanece [nao verificado]. `app/chamados/reconciliador.py:98-105`; `app/ponto/propositor.py:350-360`; `app/escala/servico_jornada.py:41-66`; `app/ponto/turnos.py:3168-3227`.
-
-**Tripwire** — executei as funções AST reais da cópia. Resultado exato: 25 sítios não conformes, 24 declarados e somente o novo `retratar_premissa_morta_colab:1963`. Remover em memória o limiar `len(candidatos)>1` e coletar os dias de qualquer cardinalidade elimina o novo achado. `app/core/tests/test_tripwire_contagem_de_pendencia.py:287-355`.
-
-A cura deve manter VIVOS no ciclo de vida. O juiz da fila exclui registrados e silenciados, enquanto o motor permite reconciliar registrados. `app/chamados/catalogo/motor.py:24-29,111`; `app/chamados/services/painel.py:188-190`.
-
-**RED e mutantes propostos**
-
-- Três candidatos sem chave, destino ambíguo preservado e nenhuma chamada a `turnos_abertos_de`. Mutante remove a recusa antecipada. `app/chamados/tests/test_selo_desempate_destino.py:54-95`.
-- Lote com zero, um e três candidatos. Preservar leitura preguiçosa após a guarda de escala e marcos, carga compartilhada e descarte ao final. Mutante força recarga individual. `app/ponto/propositor.py:350-360`; `app/chamados/reconciliador.py:1915-1933`; `app/chamados/tests/test_turno_aberto_veto_posicional.py:134-158`.
-- Premissa morta de pai registrado ou silenciado continua reconciliada. Mutante substitui VIVOS por `qs_na_fila`. A fixture existente de pai com filho terminal permite adaptar o caso. `app/chamados/tests/test_jv3_reconciliar_vira_vigia.py:59-68,183-187`.
-
-S141 é um comando de varredura, com julgamento por data na linha 227. Sua participação no caminho medido permanece [nao verificado]. `app/ponto/management/commands/reconciliar_fantasmas.py:143,226-227`.
-
-Nenhum arquivo foi criado ou alterado. Base Git indisponível e delta SQL efetivo [nao verificado].
-
-_6007 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6010 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
