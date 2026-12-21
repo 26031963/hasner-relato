@@ -1,7 +1,211 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 18:48** · publicado em **21/12/2026 18:48** (UTC-3)
+> Ultima resposta processada: **21/12/2026 18:59** · publicado em **21/12/2026 18:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 18:59 · sessao 65fb7a176b14 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 5 | proximo: corrigir o registro dos tres tempos e preparar a juncao cb1 | onde: app/docs/BACKLOG.md:9
+
+## PARTE A — Conferência do aval
+
+### A1. Ordem e lei
+
+**O aval cabe na lei viva.** É corte Ronald de ORDEM, conforme a PARADA 3(b), e dispensa lei nova pela L-117. (`CLAUDE.md:208-211`, `app/docs/LEIS.md:140`)
+
+- **Tempo 1:** compatível com o FOCO e sua atualização pelo INTERVALO-FECHA. NOTURNO encerrada, PORTA-MEDE pousada, INTERVALO e REV1 ainda no caminho do PODE-EMITIR. (`app/docs/PROMPTS.md:4180,4189-4190`, `app/docs/BACKLOG.md:2537,2938`)
+- **Tempo 2:** respeita a primeira vaga do cb1, a exclusividade da bateria de host e a carga < 8. (`app/docs/PROMPTS.md:4163,4191`)
+- **Tempo 3:** o reposicionamento da PIRAMIDE e do VINCULO é autorizado pelo novo corte de ordem. As dependências técnicas de cada obra continuam exigíveis. (`CLAUDE.md:208-211`, `app/docs/PROMPTS.md:4168`)
+
+### A2. Conferência dos fatos
+
+| Item | Veredito |
+|---|---|
+| PROVA-POR-ENTRADA | Confere. Commit `02c97484d`, volta_p1 interrompida na fila com rc 9, retomada depois do cb1. `app/docs/RELATO.md:1357,1361-1364` |
+| Registro do job | Confere. a16c, commit `1dd5b7446`, rc 71 por teto do selo. Deve receber a main e voltar depois da PROVA-POR-ENTRADA. `app/docs/RELATO.md:1392,1408` |
+| Orquestrador | Confere. É a **etapa 3**, após o registro do job. Contrato mais recente `contrato_orq1`, já colhido, com zero perguntas de lei. `app/docs/RELATO.md:1398`, `app/docs/CORTES.md:775-779,799` |
+| PIRAMIDE | Confere o registro das 13:41, rc 9 da volta_jp4 e dos três verificadores. O PROXIMO foi escrito. Seu conteúdo integral permanece [nao verificado]. `app/docs/RELATO.md:1504` |
+| RESOLVER-F1 | Confere o relançamento da volta_f2b após a queda de infraestrutura da f2. O rc 1 da f2b consta do aval fornecido, mas está [nao verificado]. `app/docs/RELATO.md:1455,1466` |
+| LOTE | Confere a falha de infraestrutura da volta_l3, causada por outro job do mesmo SHA. O rc 71 do seu lançador está [nao verificado]. A pista registrou rc 72. `app/docs/RELATO.md:1453,1467` |
+| O121 | Confere. censo_c1 rc 0 às 11:48, apenas marcado, pendente de leitura. `app/docs/RELATO.md:1471` |
+| DIA | ga4 e gb2 têm rc 0 de **construtor**, pendentes de colheita. gd tem opus final APROVADO, bloqueia 0. `app/docs/RELATO.md:1457,1470,1478` |
+| O199 e TELA | Ambas registradas e conferidas, na ordem indicada. A inexistência dos respectivos PROXIMO está [nao verificado]. `app/docs/RELATO.md:1499-1503` |
+
+A emenda da O199 procede. A porta aceita folga antes da consulta à entrega, portanto a entrada deve consultar dia do fato e entrega mediante o juiz existente antes de aceitar. (`app/chamados/services/validacao.py:808-813`, `app/docs/BACKLOG.md:2939`)
+
+### A3. Correções de redação e registro
+
+**Fila 1 — PAREI do topo.**
+
+Substituir as cláusulas de espera conforme a tabela, preservando a identificação das obras e o histórico das linhas. (`app/docs/RELATO.md:9-17`, `CLAUDE.md:187`)
+
+| Linha do RELATO | Texto da espera |
+|---|---|
+| 12 — ESMERIL-DA-FABRICA | `espera o tempo 2 do TXT-ECONOMIA-PRODUTO-2112-1855` |
+| 17 — SELOS-LENTOS-CENSO-300 | `espera o tempo 2 do TXT-ECONOMIA-PRODUTO-2112-1855` |
+| 9 — DIA-DA-BATIDA-JUIZ-UNICO | `espera o tempo 3 do TXT-ECONOMIA-PRODUTO-2112-1855` |
+| 10 — LOTE-CONHECE-A-IRMA | Idem tempo 3 |
+| 11 — RESOLVER-F1 | Idem tempo 3 |
+| 13 — PIRAMIDE-DOS-JUIZES | Idem tempo 3 |
+| 14 — O121 | Idem tempo 3 |
+| 15 — O199-DEVOLVE-O-BOTAO-DA-FOLGA | Idem tempo 3 |
+| 16 — TELA-DO-COLAB-NAVEGADOR-V2 | Idem tempo 3 |
+
+São **2 linhas do tempo 2 e 7 linhas do tempo 3**. Na abertura de cada tempo, registrar `RESPONDIDA por` nas linhas correspondentes para desestacioná-las. (`app/docs/RELATO.md:9-17`, `CLAUDE.md:187`)
+
+**Fila 2 — Marcador RAIAS.**
+
+Linha exata proposta, usando o ponteiro existente e exclusivamente IDs presentes no bloco OBRAS da cópia.
+
+```html
+<!-- RAIAS ORDEM-VIVA-1912-1012: TEMPO1=INTERVALO-PRE-ASSINALADO-CONTRATO;TEMPO2=SELOS-LENTOS-CENSO-300,ENTRADA-DE-OBRA-1112-1620,ESMERIL-DA-FABRICA,PISTA-PESO,CUSTO-DE-COORDENACAO-TURNOS-1012-0235,LIMPEZA-3-ORIGEM-1212-2010,REGISTRO-LIMPO;TEMPO3=O121,DIA-DA-BATIDA-JUIZ-UNICO,RESOLVER-F1,LOTE-CONHECE-A-IRMA,O199-DEVOLVE-O-BOTAO-DA-FOLGA,TELA-DO-COLAB-NAVEGADOR-V2,PIRAMIDE-DOS-JUIZES,VINCULO-DE-HOJE-FORA-DO-CENSO -->
+```
+
+A sintaxe corresponde à regex e ao parser, com carimbo igual ao `ORDEM-VIVA-TOPO`. O frescor exige marcador e ponteiro commitados, com veredito `ok` do ponteiro. (`bin/rc_sem_colher.py:170,679-714,828-859`, `app/docs/BACKLOG.md:8,2027`)
+
+Ajustes necessários na representação:
+
+- REV1 consta do corte da INTERVALO. PROVA-POR-ENTRADA, registro do job e orquestrador são fatias da ESMERIL. Representá-las nos respectivos PROXIMO, sob as obras donas. (`app/docs/BACKLOG.md:2938,3001`, `app/docs/PROMPTS.md:4161,4190`)
+- **PUBLICADOR-NUMA-PASSADA está fora do bloco OBRAS**, na linha 3391, depois de `OBRAS:FIM` na 3004. Para incluí-la no marcador, primeiro recolocar seu registro existente dentro do bloco. Sua posição no tempo 2 é entre PISTA-PESO e CUSTO. (`app/docs/BACKLOG.md:9,3004,3391`, `bin/rc_sem_colher.py:701-714`)
+- B3-SOLTA-INSTAVEL está fechada e sai da sequência executável. (`app/docs/BACKLOG.md:1200`)
+- O juiz interpreta cabeças de raias. A autorização para virar de tempo continua sendo o corte escrito e as respectivas paradas do topo. (`bin/rc_sem_colher.py:717-729,808-811`)
+
+**Fila 3 — Precisões de estado.**
+
+- No item 3(a), registrar ga4/gb2 como construtores entregues, ainda por colher. Reservar APROVADA para gd. (`app/docs/RELATO.md:1457,1470,1478`)
+- No item 3(b), confirmar os dois rc diretamente nos arquivos quando chegar a vez. Sua comprovação integral está [nao verificado].
+- Na PIRAMIDE, preservar os rc 9 superados como histórico ao rearmar a volta, seguindo o procedimento já usado na própria obra. (`app/docs/RELATO.md:1352,1504`)
+- Explicitar que a reprovação de economia libera o produto, mas o orquestrador aguarda o registro do job efetivamente pousado. (`app/docs/CORTES.md:776-778`)
+
+### A4. Divergências de lei
+
+**Zero divergências de lei encontradas.** Mantêm-se o escopo literal dos `!`, a proteção do gravado exportado, o rito de pouso próprio e a aprovação do diff guardado. (`CLAUDE.md:189-192,293-303`, `app/docs/LEIS.md:127,133,135,140`)
+
+## PARTE B — Preparação do tempo 2
+
+### B1. Junção do cb1 — fila 4
+
+Tentei o equivalente de leitura:
+
+```bash
+git merge-tree --trivial-merge d2f39f18a 8bf8b90600d38d6527a960abbcfdc87be0a3790b 1cb984406
+```
+
+Resultado: `fatal: not a git repository (or any of the parent directories): .git`.
+
+A cópia disponibilizada carece dos objetos Git necessários. A lista efetiva de conflitos, os três lados de cada arquivo e o digest resultante estão **[nao verificado]**.
+
+O que está documentado:
+
+- cb1 `1cb984406`, base `d2f39f18a`, árvore `c964b72ff`.
+- Digest guardado com prefixo `eca31fcf`, oito caminhos guardados.
+- Os três opus finais aprovaram esse digest. (`app/docs/RELATO.md:1381-1383`)
+
+Arquivos identificáveis para a conferência da junção:
+
+| Arquivo | Encaixe proposto |
+|---|---|
+| `CLAUDE.md` | Integrar as emendas da ENTRADA-DE-OBRA com a lei viva da main, preservando APETITE e revisão por classe. `app/docs/CORTES.md:927`, `CLAUDE.md:212-238` |
+| `bin/trava_teste.sh` | Preservar a precedência por classe e a chegada dentro dela. `app/docs/CORTES.md:926` |
+| `bin/handoff_sessao.sh` | Integrar o leitor da vez da VM sem permitir que a sondagem fure a fila. `app/docs/RELATO.md:77-78`, `bin/handoff_sessao.sh:263-270` |
+| `bin/tests/test_trava_teste.sh` e `bin/tests/test_handoff_sessao.sh` | Preservar os casos da fatia t3. `app/docs/BACKLOG.md:3001` |
+| `bin/tests/test_censo_antes_da_vaga.sh` | Preservar os 168 mutantes e o teto vigente, conferindo a cura de custo. `app/docs/BACKLOG.md:1534`, `app/docs/PROMPTS.md:4161` |
+
+A ocorrência de conflito nesses arquivos permanece [nao verificado].
+
+**Decisão sobre nova inteira e opus**
+
+São duas verificações distintas, conforme x_6.
+
+- Certificação da inteira acompanha a árvore que efetivamente pousará. Se a árvore resultante não estiver certificada, rodar nova inteira. (`.claude/skills/raias-e-pouso/SKILL.md:41-45`)
+- O digest cobre o diff inteiro entre a base e a árvore candidata, excluindo `app/docs/` comum. Se mudar, exige opus final completo com revisão do delta e novo APROVA-DIFF de **cada uma das três obras**. (`bin/disjuntor.py:2587-2605,2654-2681`)
+
+Se o digest coincidir, o recibo anterior atende essa guarda. A igualdade real e a possibilidade de reaproveitar a certificação estão [nao verificado].
+
+### B2. Brief do construtor do orquestrador — fila 5
+
+**OBRA: ESMERIL-DA-FABRICA — etapa 3**
+
+O contrato vigente é o RUNNER-ORQUESTRADOR-1812-1345, sucedido pelo `contrato_orq1` de 21/12. O conteúdo integral de `fatia3_mapa/r.md`, `fatia3b_contrato/r.md` e `contrato_orq1/r.md` está [nao verificado]. A colheita do último registra dez REDs e zero perguntas de lei. (`app/docs/CORTES.md:775-779`, `app/docs/RELATO.md:1393,1398`)
+
+**Base obrigatória:** HEAD após o pouso do a16c, com a interface real do escritor do registro do job. (`app/docs/CORTES.md:769,776-778`)
+
+#### ARQUIVOS
+
+Proposta provisória de escrita, a fechar sobre a interface pousada:
+
+- `bin/runner_orquestrador.py` — módulo da etapa 3 do runner [nao verificado quanto ao nome definitivo].
+- `bin/tests/test_runner_orquestrador.py` — selo dos casos da etapa 3 [nao verificado quanto ao nome definitivo].
+
+Fontes de leitura e reaproveitamento:
+
+- `bin/acorda.py:44-105,215-245` — plano, sucessão mecânica, reserva e lançamento.
+- `bin/rc_sem_colher.py:324-410,717-729` — acompanhamento do passo e cabeças de raia.
+- `bin/codex_admissao.py:224-309` — admissão e titularidade de vaga.
+- Contrato do registro durável — `app/docs/CORTES.md:769`.
+
+#### CENSO
+
+**LEITORES**
+
+- Orquestrador lê identidade, comando, insumos, árvore, estado e veredito do registro do job.
+- Lê o próximo passo declarado e consulta os juízes existentes de admissão, ordem e necessidade de decisão. (`app/docs/CORTES.md:769,775-778`, `bin/acorda.py:44-105,239-245`)
+
+**ESCRITORES**
+
+- O registro do job possui escritor único para reserva, execução, término e causa.
+- O orquestrador solicita execução pelas portas existentes e encaminha a decisão à sessão quando necessária. (`app/docs/CORTES.md:769,776`, `bin/acorda.py:218-245`)
+
+**DECISOES**
+
+- D1 — Consumir estado durável do job como autoridade, com identidade e árvore conferidas. (`app/docs/CORTES.md:769`)
+- D2 — Despachar o próximo passo mecânico autorizado, respeitando a ordem e a admissão vigentes. (`app/docs/CORTES.md:776-778`)
+- D3 — Garantir uma única reserva e um único lançamento, inclusive em concorrência ou retomada. (`bin/tests/test_acorda.sh:217-270`)
+- D4 — Acordar a sessão quando houver lei, laço, divergência, pouso ou decisão pendente. (`app/docs/CORTES.md:775-776`)
+- D5 — Preservar o veredito e sua causa do registro, consultando os juízes responsáveis pela política. (`app/docs/CORTES.md:769,778`)
+- D6 — Manter isolamento da volta para a etapa 4. (`app/docs/CORTES.md:799`, `app/docs/RELATO.md:1398`)
+
+**LEIS LIDAS**
+
+L-001, L-002, L-003, L-007, L-105, L-107, L-117, PRINCIPIO e PARADA 3, CLÁUSULA PÉTREA, RUNNER-REGISTRO-DO-JOB e RUNNER-ORQUESTRADOR. (`app/docs/LEIS.md:59-65,133-140`, `CLAUDE.md:158-239,293-303`, `app/docs/CORTES.md:769,775-779`)
+
+**Perguntas de lei: 0.** Conforme a colheita do contrato mais recente. (`app/docs/RELATO.md:1398`)
+
+#### RED descrito
+
+Dez casos propostos a partir dos selos que o contrato cita:
+
+1. Job verde autorizado dispara seu sucessor. [nao verificado]
+2. Job alheio não dispara a cadeia.
+3. Job vermelho não promove o próximo passo como verde. [nao verificado]
+4. Dois orquestradores concorrentes produzem um único lançamento.
+5. Queda entre reserva e execução preserva a identidade e impede duplicação.
+6. Cadeia mecânica completa segue sem intervenção da sessão.
+7. Lei, `!`, pouso ou opus exigem a decisão correspondente. [nao verificado]
+8. Job de outra árvore ou tentativa não satisfaz a dependência corrente.
+9. Passo executável com vaga disponível avança mesmo após espera prolongada.
+10. Um resultado verde consumido não oculta o vermelho de outra etapa. [nao verificado]
+
+Os casos reaproveitam as testemunhas já existentes. (`bin/tests/test_acorda.sh:179-270,723-811`, `bin/tests/test_rc_sem_colher.sh:945-955,1079-1111`)
+
+A correspondência literal com os dez casos do contrato original permanece [nao verificado].
+
+#### JUIZ-FECHADA
+
+Os dois caminhos novos propostos estão fora da lista nominal. Se o selo nomear algum arquivo da JUIZ-FECHADA, passa a ser pétreo pelo próprio juiz. (`bin/codex_pergunta.sh:345-358`)
+
+Os selos existentes `bin/tests/test_acorda.sh` e `bin/tests/test_rc_sem_colher.sh`, caso sejam alterados, são pétreos por nomearem arquivos da lista. Ambos estão na parte entregue ao Codex, com mão única, opus final e APROVA-DIFF. (`bin/tests/test_acorda.sh:59-63`, `bin/tests/test_rc_sem_colher.sh:82-90`, `CLAUDE.md:297-303`)
+
+Nenhum arquivo `do_opus` está previsto no brief. (`bin/codex_pergunta.sh:351-356`)
+
+#### PRONTO
+
+- RED evidenciado, controles verdes e mutantes correspondentes mortos. (`CLAUDE.md:22-23`)
+- Medição antes/depois nas mesmas janelas, com referência de 276 turnos e 1,208 ponto de cota.
+- Zero passo andável de obra parado com vaga livre. (`app/docs/CORTES.md:777`)
+- Rito de pouso próprio de instrumento, com aprovação do diff guardado. (`app/docs/LEIS.md:133`, `bin/disjuntor.py:2654-2681`)
+
+**Conclusão:** o corte pode seguir. A junção concreta e o fechamento dos ARQUIVOS do orquestrador dependem dos objetos Git e dos contratos ausentes da cópia. [nao verificado]
 
 ## 21/12 18:48 · sessao 1eb5a0c57fa4 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -1665,69 +1869,4 @@ A seleção efetiva permanece limitada às empresas visíveis. (`app/folha/views
 
 Execução independente dos testes e conferência em produção [nao verificado]. Nenhum arquivo criado, editado ou apagado. [nao verificado]
 
-## 21/12 16:27 · sessao e379e54ef3bf · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: regressão de HE provada por leitura estática, teto de voltas esgotado | proximo: B — reduzir escopo à bateria e à lista do DP, sem pouso da tr4 | onde: app/ponto/motor_calculo_v2.py:3814; app/docs/CORTES.md:927
-
-**DECIDIDO PELA LEI ENTRADA-COM-APETITE-V2: B | contestavel.**
-
-O apetite registrado é de três voltas. A tr4 já ultrapassa esse teto. O corte vigente permite redução ou encerramento pela saída existente. O aval x_5 autoriza a recomposição sobre a main, mantendo o mesmo `!` da fatia. (app/docs/BACKLOG.md:2937; app/docs/CORTES.md:927; x_5_aval_1245.txt:1-8)
-
-### 1. Main × tr4 — regressão financeira
-
-Para duas pausas fixas de 85 minutos, previsto 07–19, batidas E07/S20, sob as guardas do contraexemplo:
-
-| Minutos | Main reconstruída | Tr4 | Regra |
-|---|---:|---:|---:|
-| Trabalhado | 780 | 610 | 610 |
-| Intra indenizada | 170 | 0 | 0 |
-| Limite HE | 720 | 635 | 550 |
-| **HE** | **60** | **0** | **60** |
-
-Prova da conta:
-
-- **Main:** o limite era `720 − 85 + min(170,85) = 720`. O leitor do intervalo declarado devolvia somente a primeira pausa. (app/ponto/motor_calculo_v2.py:2071,3810-3817; app/escala/utils.py:2362-2394; app/ponto/juiz_batida.py:164-178)
-- **Tr4:** o trabalhado perde 170 minutos, a intra fica zerada e o limite conserva 635. (app/ponto/motor_calculo_v2.py:2144-2162,3646-3664,3810-3823)
-- **Regra:** o previsto líquido de 550 já possui testemunha na casa. (app/escala/tests/test_previsto_desconta_as_duas_pausas.py:44-63; app/docs/LEIS.md:79-82)
-
-O leitor defeituoso é anterior à obra, mas a perda dos 60 minutos de HE foi introduzida pela obra. É bloqueio pelo PRINCIPIO. (CLAUDE.md:158-167)
-
-Execução independente da main e ancestralidade Git [nao verificado].
-
-### 2. Censo do motor e cura tecnicamente disponível
-
-| Sítio | Resultado do censo |
-|---|---|
-| motor_calculo_v2.py:3814-3815 | Única subtração direta da primeira pausa no limite. |
-| motor_calculo_v2.py:2071 | Devolução do suprimido consulta leitor que considera somente a primeira. Com intra zero carimbada, o retorno ocorre em :2053-2055. |
-| motor_calculo_v2.py:3260-3265 | 12x36 já utiliza o previsto da autoridade. |
-| motor_calculo_v2.py:3694-3695,3728-3744 | Comercial por período usa referência própria, posteriormente recalculada pelo mensal. |
-| motor_calculo_v2.py:3529-3542 | Partido utiliza o previsto da autoridade e está fora da pré-assinalação desta fatia. |
-
-A cura de A seria fazer o mensal comercial, quando houver carimbo, partir de `_jornada_do_dia(dia)` e consumir `_limite_com_suprimido`. Nas fixas, o previsto já é líquido das duas pausas. Na duração, a dedução carimbada completa o limite bruto uma única vez. O desconto alcançado pertence ao trabalhado. (app/ponto/motor_calculo_v2.py:1449-1459,2050-2055,2161-2162; app/escala/utils.py:2456-2478)
-
-O RED exigiria 610 trabalhados, 170 descontados, intra zero e HE 60 nas três testemunhas, matando a restauração do limite de uma só pausa. (app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:97-112)
-
-Ausência de outros contraexemplos futuros [nao verificado].
-
-### 3. Redução de escopo e donos
-
-| Destino | Conteúdo |
-|---|---|
-| **Fica na bateria** | B1–B4, inclusive DNA histórico, fronteiras 240/241 e interseção vazia. Dono: V3-BATERIA-DE-CASOS-PELA-REGRA/O280. (app/docs/BACKLOG.md:1770; app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:213-320) |
-| **Sai do pouso** | A implementação financeira candidata, enquanto persistir a regressão. Dono: ESTRUTURA. (app/docs/LEIS.md:124; CLAUDE.md:162-170) |
-| **Lista ao DP** | Casos reais afetados, classificados por causa e competência, após medição. (app/docs/CORTES.md:925,927) |
-
-**Padrão:** `Single Source of Truth` / fonte única. A decisão publicada pelo motor alimenta as testemunhas e elimina a derivação paralela. (app/docs/GLOSSARIO.md:11,26; app/docs/PLANO-PADROES.md:55-67; app/docs/LEIS.md:146)
-
-### 4. MENOS-E-MAIS e ENTRADA-DE-OBRA
-
-- **JÁ FAZ?** O cadastro e o previsto suportam duas pausas válidas. A apuração comercial da tr4 falha nessa classe. (app/escala/models.py:730-755; app/escala/utils.py:2456-2478; app/ponto/motor_calculo_v2.py:3814)
-- **QUANTO AFETA?** Colaboradores, dias e impacto financeiro das duas pausas pré-assinaladas [nao verificado].
-- **CABE NA ORIGEM?** A validação existente já recusa geometria inválida. Proibir duas pausas válidas exigiria mudança do contrato e deixaria o DNA histórico por tratar. Cabe aviso simples ao DP, sem efeito liberatório sobre o bloqueio financeiro. (app/escala/models.py:730-755,1313-1353; CLAUDE.md:175-180)
-
-**Roteiro de contagem:** nas competências 11/12 abertas, selecionar dias do Comercial com escala não marcada, duas pausas no DNA e elegibilidade pela função real `_pausa_pre_assinalada`. Contar colaboradores únicos, dias e diferenças de trabalhado, HE e intra entre main e candidata. Estratificar por competência e excluir exportadas do apply. (app/ponto/motor_calculo_v2.py:2101-2162; app/docs/CORTES.md:757,764; x_5_aval_1245.txt:5)
-
-**Veredito:** conservar a prova e os casos da regra, encerrar a candidata sem pouso dentro do teto vigente. A cura estrutural tem endereço conhecido, mas outra volta dependeria de novo corte de apetite. (app/docs/CORTES.md:927; app/docs/BACKLOG.md:2937)
-
-_6238 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6239 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
