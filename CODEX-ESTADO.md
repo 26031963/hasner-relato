@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 13:20** · publicado em **21/12/2026 13:20** (UTC-3)
+> Ultima resposta processada: **21/12/2026 13:21** · publicado em **21/12/2026 13:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 13:21 · sessao 7991ba562f0c · O199-DEVOLVE-O-BOTAO-DA-FOLGA-2112-1312 · leitura · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o aval, registrar e aguardar PODE-EMITIR comp 11 | onde: app/chamados/services/validacao.py:807-813
+
+**A origem do defeito está confirmada.** O bloqueante é que abrir a exceção para folga em `invalida` pode liberar competência entregue. A porta atual aceita folga antes de consultar K6, que por sua vez cobre somente metades de intervalo. A correção deve usar o juiz existente, conforme a proibição do próprio aval. `app/chamados/services/validacao.py:807-813`, `app/chamados/services/materializacao.py:872-894`.
+
+### (a) Guarda — confirmado
+
+`pode_validar_pergunta_no_fio` exclui todo estado `invalida`, além de espera, indisponibilidade, competência entregue, ausência de dia do fato e pendência do admin. `app/chamados/services/fio.py:476-482`.
+
+### (b) Porta — confirmado com ressalva
+
+- `_e_aceite_de_folga` reconhece `FOLGA_CONTESTA`. `_aceitar_a_folga` usa `data_evento` e declara um único dia pela porta existente, com tratamento de recusa e concorrência. `app/chamados/services/validacao.py:509-645`.
+- O ramo de folga já existente também pode carimbar a pergunta antes da consulta de entrega. `app/chamados/services/validacao.py:555-579,807-813`.
+- O teste atual realiza quatro aceites antes de conferir a unicidade da folga. O fechamento de todas as irmãs com um único clique ainda exige o RED previsto no aval. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:171-199`.
+
+### (c) Censo de leitores
+
+**Quatro chamadas diretas em produção.**
+
+| Leitor | Referência |
+|---|---|
+| Filtro do modal | `app/chamados/templatetags/chamados_tags.py:294` |
+| Tag do cartão | `app/chamados/templatetags/chamados_tags.py:301` |
+| Disponibilidade na Central | `app/chamados/services/fio.py:537` |
+| Resolver dia | `app/colaboradores/services/calendario.py:129` |
+
+**Consumidores desses leitores**
+
+- Modal e cartão de detalhe, ambos com formulário de validação. `app/templates/chamados/partials/modal_fio.html:285,325`, `app/templates/chamados/partials/_pergunta_card.html:54-55,114`.
+- Views que alimentam os cartões e sua atualização. `app/chamados/views.py:439,584,964,1450`, `app/chamados/services/fio.py:852`.
+- Central, Retrato e retenção da folha. A Central publica o link de navegação “Validar no fio”. `app/chamados/services/tarefa_do_dia.py:917-922,1035-1059`, `app/folha/portas_retencao.py:281-345`, `app/folha/retrato_folha.py:1107-1120`, `app/folha/fora_da_folha.py:257,309,353`.
+- Resolver dia possui veto adicional por aplicabilidade e formulário próprio de validação de hora. A exceção na guarda, isoladamente, conserva esse veto. `app/colaboradores/services/calendario.py:127-134`, `app/templates/ponto/partials/_veredito_dia.html:11-32`.
+
+**Selos e testes atingidos** [nao verificado]
+
+- `app/chamados/tests/test_fio_k6_sem_banco.py:31-43`
+- `app/chamados/tests/test_botao_do_dia_c17.py:29-53`
+- `app/folha/tests/test_os6_botao_do_dia_c2.py:100,297-324`
+- `app/folha/tests/test_os6_botao_do_dia_c4.py:78-99`
+- `app/ponto/tests/test_resolver_f1a_grade.py:182-196,221-229`
+- `app/folha/tests/test_retrato_destinos_no_core.py:66-97`
+
+### (d) Testemunha — confirmado
+
+O derivador de plantio trata `FOLGA_CONTESTA` como resposta de escape, devolve timestamp nulo e a testemunha converte esse resultado em `invalida`. `app/chamados/services/materializacao.py:693-702,997-999`.
+
+O mesmo estado abrange relógio não tocado, marco oposto e batida retratada. `app/chamados/services/materializacao.py:712-720,747-755,1004-1006`.
+
+### (e) Registros citados
+
+- **O199** — pouso `447bb013a`, registrado como NO AR. `app/docs/BACKLOG.md:1657`.
+- **FOLGA-CONTESTA-DIZ-MANDAR-PARA-CADASTRO** — aval de 23/10, encerrado sem construção em 11/12. `app/docs/BACKLOG.md:1724`.
+- **O246** — backfill em lote, um ato por dia, arquivado em 18/12, com reabertura condicionada a caso real. `app/docs/BACKLOG.md:1681`.
+- **Cadastro x Realidade** — existe o contador `escala_nao_descreve_o_dia` para folga validada que continua acusando. A presença efetiva de cada caso na lista permanece [nao verificado]. `app/chamados/services/vigia_fio.py:252-274,419-427`.
+- **INTERVALO-FILA-DO-OPUS** — existe, mas a referência à recusa por escala infratora pertence ao aceite de folga fixa no template. A O199 passa pela declaração avulsa. A incidência dessa recusa na O199 está [nao verificado]. `app/docs/BACKLOG.md:2984`, `app/chamados/services/limbo_folgas.py:66-86`, `app/ponto/services/declarar_dia.py:179-211`.
+
+### (f) Lei viva e FOCO
+
+**Emenda necessária ao item (1).** Consultar o dia do fato e a entrega pelo juiz existente, tanto na testemunha como na porta, antes de aceitar ou carimbar folga. A testemunha atualmente devolve `invalida` antes da checagem posterior de competência. O juiz reutilizável já existe em `app/chamados/services/materializacao.py:856-869,987-999,1041-1043`. A cura na origem e a autoridade compartilhada são exigidas por `CLAUDE.md:10-14` e `app/docs/LEIS.md:55-56`.
+
+O RED deve incluir competência entregue, ausência de dia do fato, POST direto recusado, um clique fechando as irmãs e preservação dos demais inválidos. `CLAUDE.md:19-24`, `app/chamados/services/validacao.py:807-813`.
+
+O FOCO determina registro agora e execução somente após PODE-EMITIR da comp 11. A posição registrada da TELA-DO-COLAB está [nao verificado]. `app/docs/PROMPTS.md:4180`, `app/docs/RELATO.md:1-9`.
+
+Antes da abertura, o contrato necessita do teto de fatias ou voltas exigido pelo corte ENTRADA-COM-APETITE. `app/docs/CORTES.md:927`.
+
+**Decisão:** corrigir pelo escopo e pela lei escrita, sem pergunta de lei nova, e seguir o FOCO. `CLAUDE.md:193-203,222-227`.
+
+As 291 respostas, 51 pessoas, 134 marcos opostos e 27 relógios não tocados são os números fornecidos por Ronald. Recontagem, dias distintos, impacto em produção e execução dos testes [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
 
 ## 21/12 13:20 · sessao d3cc69853490 · - · - · origem=Ronald (tmux)
 
@@ -1147,217 +1218,4 @@ Registros e contratos encontrados na lista inicial do aval:
 
 [truncado em 20000 de 40537 caracteres]
 
-## 21/12 11:47 · sessao fefcefb807ba · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar mutantes e suite DN | onde: app/escala/tests/test_razao_sobra_fonte.py:86
-
-## Entrega ga4
-
-- **B1:** cura do anexo x_2 aplicada integralmente. Sobras alinhadas e livres consultam o mesmo mapa julgado por identidade. (`app/escala/utils.py:1965-1990`)
-- **C3:** PK 72 publicada uma única vez em 21/11, com sua razão correspondente. Demais asserções preservadas. (`app/escala/tests/test_razao_sobra_fonte.py:151-162`)
-- **Catracas:** registros conferidos em memória, com 9 pareadores e 46 derivações. (`app/core/tests/test_medida_turno_do_par.py:133,519-535`)
-
-**BASE/HEAD:** `93dbb012052292daed8153787a307b055886691f`. Alterações entregues na cópia. O commit cabe à sessão, conforme proibição expressa do wrapper. SHA final [nao verificado]. (`bin/codex_pergunta.sh:962-964`)
-
-## 1. RED-CERTO
-
-Comando reproduzível a partir de `app/`. Executar com `BASE=1` e depois com `BASE=0`.
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 BASE=1 python3 - <<'PY'
-import datetime as dt
-import os
-import subprocess
-import unittest
-from types import SimpleNamespace
-from chamados.tests.e4_catracas import FONTES_MUTADAS
-from ponto.tests.dia_batida_c1_apoio import arvore, executar
-
-if os.environ.get('BASE') == '1':
-    FONTES_MUTADAS['escala/utils.py'] = subprocess.check_output([
-        'git', 'show',
-        '93dbb012052292daed8153787a307b055886691f:app/escala/utils.py'
-    ], text=True)
-
-arquivo = 'escala/tests/test_razao_sobra_fonte.py'
-ns = {'dt': dt, 'SimpleNamespace': SimpleNamespace,
-      'MemoryTestCase': unittest.TestCase}
-executar(arquivo, [no for no in arvore(arquivo).body
-                  if getattr(no, 'name', '') == 'DiaDaSobraTest'], ns)
-suite = unittest.TestSuite(ns['DiaDaSobraTest'](nome) for nome in ( [nao verificado]
-    'test_sobra_alinhada_sem_reclamante_conserva_o_dia_julgado',
-    'test_sobra_alinhada_na_ponta_fim_conserva_a_linha_da_regua',
-))
-raise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()) [nao verificado]
-PY
-```
-
-**RED observado na base**, nos modos avulso e lote.
-
-```text
-B1: AssertionError: Lists differ: [] != ['07:20']
-C3: AssertionError: Lists differ: ['2026-11-20'] != ['2026-11-21']
-
-Ran 2 tests
-FAILED (failures=4)
-```
-
-(`app/escala/tests/test_razao_sobra_fonte.py:119,156`)
-
-**Verde observado na cura.** [nao verificado]
-
-```text
-Ran 2 tests in 0.369s
-OK
-```
-
-O mutante específico de B1 restaura a publicação da sobra alinhada pelo dia do envelope. A substituição em memória pela fonte da base reproduziu os quatro REDs indicados acima. (`app/escala/utils.py:1961-1990`)
-
-## 2. Placar da execução local
-
-| Recorte em memória | Resultado | Onde |
-|---|---:|---|
-| DiaDaSobraTest | 3 verdes | `app/escala/tests/test_razao_sobra_fonte.py:85` |
-| PausaRazaoSobraTest | 1 verde | `app/escala/tests/test_razao_sobra_fonte.py:361` |
-| PredicadoSobraNaBordaTest | 5 verdes | `app/escala/tests/test_sobra_na_borda_nao_vira_intervalo.py:425` |
-| C1 | 10 verdes | `app/escala/tests/test_dia_batida_c1.py:18` |
-| Disputa | 3 verdes | `app/chamados/tests/test_cross_meianoite_nucleo.py:58` |
-| Vigia | 1 verde | `app/ponto/tests/test_vigia_pareador_celula.py:17` |
-| Catraca de datas | 11 verdes | `app/ponto/tests/test_contract_no_batida_date.py:426` |
-| Catraca de derivações | 43 verdes | `app/core/tests/test_medida_turno_do_par.py:465` |
-
-**Pendências da certificação:**
-
-- Suite DN integral pelo Django [nao verificado]. O ambiente retornou `ModuleNotFoundError: No module named 'django.test'`. [nao verificado]
-- Ruff [nao verificado]. Retornou `No module named ruff`.
-- O teste de setembro da suíte DN também contém uma expectativa de sobra na linha D para batidas separadas por 88 segundos. O resultado dessa fixture com a cura está [nao verificado]. (`app/escala/tests/test_sobra_na_borda_nao_vira_intervalo.py:48-56,233-246`)
-
-## 3. Mutantes isolados
-
-Os três patches foram gerados contra a fonte final da cópia. Sua execução e certificação pela sessão estão [nao verificado].
-
-**M_disputa**
-
-Testemunha indicada: `DiaDaCobrancaTest.test_entrada_atrasada_e_saida_na_madrugada_resolvem_so_o_plantao`. (`app/chamados/tests/test_cross_meianoite_nucleo.py:87-99`)
-
-```diff
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -801,6 +801,7 @@
-     # o par E22:00 -> S00:30(almoco) como "cross-meia-noite resolvido" num
-     # noturno SEM saida real ⇒ chamado_orfao_e_regularizavel devolvia False e
-     # o orfao legitimo nunca virava pergunta de regularizacao.
-+    from django.utils import timezone as _tz
-     from ponto.turnos import _limites_civis_do_turno_aberto, turnos_do_colab
-     turnos = turnos_do_colab(colaborador, dref - _d.timedelta(days=2), dref + _d.timedelta(days=3))
-     if saida_sem_entrada:
-@@ -816,8 +817,9 @@
-             continue
-         if (t.saida.timestamp - t.entrada.timestamp) > _d.timedelta(hours=26):
-             continue
--        if t.cross_meianoite and (t.data_turno == dref
--                                 or (saida_sem_entrada and inicio <= t.saida.timestamp < fim)):
-+        de = _tz.localtime(t.entrada.timestamp).date()
-+        ds = _tz.localtime(t.saida.timestamp).date()
-+        if de != ds and dref in (de, ds):
-             return True
-     return False
- 
-```
-
-**M_sobra**
-
-Testemunha indicada: `DiaDaSobraTest.test_sobra_da_madrugada_e_da_linha_reclamante_inclusive_na_borda`, PKs 51 e 53. (`app/escala/tests/test_razao_sobra_fonte.py:164-220`)
-
-```diff
---- a/app/escala/utils.py
-+++ b/app/escala/utils.py
-@@ -1965,15 +1965,9 @@
-     _idx_por_data = {ref - datetime.timedelta(days=_i): _i for _i in range(dias)}
-     _sobras = [(loc, True) for loc in _sobras_alinhadas]
-     _sobras.extend((loc, False) for loc, ocupado in zip(locs, consumed) if not ocupado)
--    _dias_das_marcas = {}
--    if _sobras:
--        from ponto.turnos import dia_das_batidas
--
--        _dias_das_marcas = dia_das_batidas(colab, _ini_al, ref, batidas_apresentadas=[loc[3] for loc, _ in _sobras],
--                                         dias_julgados=_dias_julgados)
-     _sobras_por_linha = {d: [] for d in _idx_por_data}
-     for _loc, _alinhada in _sobras:
--        _dia_sobra = _dias_das_marcas[identidade_batida(_loc[3])]
-+        _dia_sobra = _loc[0].date()
-         _idx = _idx_por_data.get(_dia_sobra)
-         if _idx is None:
-             continue
-```
-
-**M_reconc**
-
-Testemunha indicada: `DiaDaSobraTest.test_sobra_da_madrugada_e_da_linha_reclamante_inclusive_na_borda`, subcaso E21h/S08h com janela restrita ao dia D. (`app/escala/tests/test_razao_sobra_fonte.py:222-241`)
-
-```diff
---- a/app/escala/utils.py
-+++ b/app/escala/utils.py
-@@ -2100,7 +2100,6 @@
-     # cai no `tipo`. Convergente, nao oscilante: selo `test_a_ata_CURADA_mantem_o_par_fechado`.
-     # ------------------------------------------------------------------
-     from ponto.motor_calculo_v2 import MotorBase as _MB_rec
--    _linha_da_sobra = {identidade_batida(loc[3]): d for d, sobras in _sobras_por_linha.items() for loc in sobras}
-     for _t in _turnos_juiz:
-         # (a) o turno esta FECHADO pelo JUIZ, com as duas bordas.
-         if _t.aberto or _t.entrada is None or _t.saida is None or _t.data_turno is None:
-@@ -2112,6 +2111,9 @@
-         if _ixt is None or len(_ptas) < 2:
-             continue
-         _cl_t = dias_out[_ixt].get('celulas') or []
-+        _ix_s = _ixt
-+        if getattr(_t, 'cross_meianoite', False):
-+            _ix_s = _idx_por_data.get(_t.data_turno + datetime.timedelta(days=1))
-         _abs_t = _abs_por_data.get(_t.data_turno) or []
-         _bordas = [(_ptas[0], _t.entrada), (_ptas[-1], _t.saida)]
-         # (d) CADASTRO QUE NAO DESCREVE O DIA FICA EXATAMENTE COMO ESTA -- L-084, as DUAS pontas a
-@@ -2134,9 +2136,8 @@
-             _inst_t = timezone.localtime(_batida_t.timestamp)
-             if _slot_t >= len(_cl_t):
-                 continue
-+            _ix_orf = _ixt if _i_borda == 0 else _ix_s
-             _id_t = identidade_batida(_batida_t)
--            _dia_orf = _linha_da_sobra.get(_id_t)
--            _ix_orf = _idx_por_data.get(_dia_orf)
-             if _ix_orf is None or not dias_out[_ix_orf]['orfas']:
-                 continue
-             # (b) a celula da ponta esta MISSING -- celula com batida real fica INTACTA.
-@@ -2146,6 +2147,7 @@
-             # (c) a borda esta DECLARADA orfa daquele dia -- so se move o que a grade jogou fora;
-             # nunca se fabrica batida (`ponto/registro_batida.py` segue o chokepoint unico).
-             _hhmm_t = _inst_t.strftime('%H:%M')
-+            _dia_orf = _t.data_turno + datetime.timedelta(days=_ixt - _ix_orf)
-             _lista_orf = _sobras_por_linha[_dia_orf]
-             _ocorrencia = next((loc for loc in _lista_orf if identidade_batida(loc[3]) == _id_t), None)
-             if _ocorrencia is None:
-```
-
-## 4. Censo
-
-| Autoridade ou leitor | Onde |
-|---|---|
-| Mapa julgado por identidade | `app/ponto/turnos.py:3116-3133` |
-| Grade e razões | `app/escala/utils.py:1028-1058,2221-2222,2475-2494` |
-| Cobertura parcial | `app/escala/utils.py:1372-1374,2004-2006` |
-| Cartório | `app/ponto/services/cartorio.py:818,1629` |
-| DiaPago | `app/ponto/services/dia_pago.py:399-428` |
-| Disputa e vigia | `app/chamados/services/disputa_emissao.py:786-824`, `app/ponto/services/vigia_pareador_celula.py:84-103` |
-
-## 5. Mensagem para o commit único [nao verificado]
-
-```text
-DIA-DA-BATIDA-JUIZ-UNICO ga4: sobras no dia julgado
-
-LEI-AKITA: origem=escala/utils.py::montar_grade_prevista_periodo_por_turno, testemunha=ponto/turnos.py::dia_das_batidas, RED=test_sobra_alinhada_sem_reclamante_conserva_o_dia_julgado+test_sobra_alinhada_na_ponta_fim_conserva_a_linha_da_regua, quem-mais-le=grade/cobertura parcial/cartorio/dia_pago/disputa/vigia, juizes novos=0, padrao=Single Source of Truth
-```
-
-Padrão registrado em `app/docs/GLOSSARIO.md:11`.
-
-Certificação final pelo Code e verificador [nao verificado].
-
-_6195 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6196 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
