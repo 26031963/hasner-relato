@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 19:26** · publicado em **21/12/2026 19:27** (UTC-3)
+> Ultima resposta processada: **21/12/2026 19:32** · publicado em **21/12/2026 19:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 19:32 · sessao 87ada9bb9ba1 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: completar o repasse do carimbo ao calculador dentro da tr6 | onde: app/ponto/calculador/regras.py:160
+
+**O aval confere com as leis vigentes. O motor da tr6 atende à precisão técnica do item b. O vermelho decorre da fronteira incompleta do calculador, cuja correção cabe no próprio aval.** (`app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:4194`, `app/ponto/calculador/regras.py:160`).
+
+### 1. Conferência do aval
+
+- **L-093 — confere.** Teto diário pela diferença entre previsto e trabalhado, preservando zero, `None` e rateio proporcional. `app/docs/LEIS.md:113`.
+- **L-TETO-USA-O-TRABALHADO-REAL — confere.** A soma de `minutos_trabalhados` e `minutos_fora_janela` permanece no diff. `app/docs/PROMPTS.md:14`, `app/ponto/motor_calculo_v2.py:1334` (vivo).
+- **ENTRADA-IGUAL-SAIDA-V2-1712-1915 — confere.** Alcance restrito ao turno que cruza a meia-noite, no 12x36 e Comercial. O diff x_7 preserva os métodos da janela. `app/docs/CORTES.md:766`, `app/ponto/motor_calculo_v2.py:1860,1900,1950`.
+- **INTERVALO-FECHA-2112-1652 — confere.** A tr6 é a volta adicional expressamente autorizada pelo corte das 19:20, com o encaminhamento para a opção (b) em caso de reprovação. `app/docs/PROMPTS.md:4190,4194`, `app/docs/BACKLOG.md:2939`.
+- **Zona inviolável e L-117 — conferem.** Existe autorização explícita para o motor, limitada ao teto da pontualidade, aplicando lei existente. `CLAUDE.md:119,189-198`, `app/docs/LEIS.md:140`, `app/docs/PROMPTS.md:4194`.
+
+### 2. Item b — implementação do motor aprovada em leitura
+
+A tr6 extrai `_pausa_por_duracao_do_dia` e reutiliza essa informação tanto no teto quanto em `_limite_com_suprimido`. O teto calcula o previsto líquido antes da recomposição do suprimido, exatamente como exigia a conferência anterior. `app/ponto/motor_calculo_v2.py:1350-1351,2034-2036,2060-2063` (x_7, linhas pós-diff).
+
+| Caso | Previsto líquido | Trabalhado | Teto |
+|---|---:|---:|---:|
+| Duração, 07:30–19:30 | 660 | 660 | 0 |
+| Duração, 07:30–19:00 | 660 | 630 | 30 |
+| Pausa fixa, mesmo déficit | 660 | 630 | 30 |
+
+Os três resultados conferem aritmeticamente com os testes acrescentados em `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:585` (x_7).
+
+As guardas de dia aberto, abono parcial, previsto zero e `None` estão contempladas no diff. Execução dos testes e RED anterior ao código [nao verificado]. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:608` (x_7).
+
+### 3. Sonda — números conferem
+
+| Competência | Classe | Colabs | Dias | Excesso (min) |
+|---|---|---:|---:|---:|
+| 11 | A | 4 | 11 | 180,74 |
+| 12 | A | 3 | 10 | 143,14 |
+| 11 | B | 32 | 65 | 0,07 |
+| 12 | B | 35 | 55 | 0,08 |
+
+Fonte `x_8_sonda_rc.txt:2` e `app/docs/RELATO.md:11194`. Conferem os arredondamentos de 181 e 143 minutos do aval, os 141 dias, zero erros, classe C zerada e rc=0.
+
+**Correções de referência.** O resultado da sonda está no `RELATO.md:11194`, e o PAREI da INTERVALO está na linha 3 da cópia consultada, na linha 4 do x_4.
+
+### 4. Calculador — cabe no aval vigente
+
+**Não exige aval novo.** Transportar o carimbo `pausa_pre_assinalada_duracao` até o teto emprestado atende ao OBJETIVO e aos PROIBIDO do corte 1920. `app/docs/PROMPTS.md:4194`, `CLAUDE.md:189-198`.
+
+A lacuna é concreta:
+
+- `_PeriodoPontualidade` carece do campo e `pontualidade_do_dia` recebe seis elementos por período. `app/ponto/calculador/regras.py:160,221,278`.
+- `pontualidade_no_dia` também reconstrói essa tupla sem a duração carimbada. `app/ponto/calculador/periodo.py:465-470`.
+- O helper do x_7 interpreta campo ausente como zero, permitindo que o calculador continue usando o previsto bruto em dias por duração. `app/ponto/motor_calculo_v2.py:2036` (x_7).
+
+Cabe transportar o carimbo existente pelos dois caminhos do calculador, exclusivamente para a pontualidade, preservando o mesmo teto e a mesma autoridade. O selo de fronteira também precisa alcançar a leitura deslocada para o helper, pois atualmente inspeciona diretamente `_aplicar_teto_pontualidade`. `app/ponto/tests/test_fronteira_pontualidade_completa.py:68,92`.
+
+### 5. Condição de pronto
+
+Sonda pós-tr6 zerada, DIFF das demais rubricas, lista ao DP e inteira da tr6 [nao verificado]. O rito permanece o registrado em `app/docs/RELATO.md:11197` e no x_5. Se a tr6 reprovar, opção (b) diretamente, conforme `app/docs/PROMPTS.md:4194`.
+
+Hash dos commits [nao verificado], pois a cópia não contém metadados Git. Conferência realizada em leitura somente. [nao verificado]
 
 ## 21/12 19:26 · sessao 376eb9b89ab7 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2510,24 +2569,4 @@ A preservação dessas guardas na candidata rev2 está [nao verificado]. O ensai
 
 **Segue sem PAREI.** Corrigir a referência ao sítio do Comercial, conservar a guarda de previsto zero do 12x36 e executar a volta autorizada de cada fatia. (`app/ponto/motor_calculo_v2.py:3698-3701`, `:3146-3152`, `app/docs/CORTES.md:927`).
 
-## 21/12 16:54 · sessao aa3c6dae8c2e · - · - · origem=Ronald (tmux)
-
-Regra confirmada para a matriz:
-
-- L-031 define a marca somente para pausa sem batida. L-032 desconta o cadastrado. Gozo parcial batido indeniza apenas o suprimido, independentemente da marca e sem tolerância. (`app/docs/LEIS.md:79-82`)
-- Duração sem horário sai do par acima de 240 minutos. Até 240 minutos, conta-se integralmente. Pausa fixa desconta apenas a interseção alcançada. (`app/docs/CORTES.md:759,820`; `app/docs/PROMPTS.md:3990`)
-- Piso legal de 0, 15 ou 60 minutos conforme duração. Cadastro novo abaixo do piso é recusado, salvo a exceção indicada para escala marcada. Legado abaixo do mínimo exige pendência ao DP. (`app/escala/models.py:6-20,599-610`; `app/docs/PROMPTS.md:3744`; `app/escala/tests/test_hpd_art71.py:291-318`)
-- DNA antigo com marcos fixos continua legível. Ausência do segundo par significa uma pausa. Ausência do modo e dos marcos de intervalo não autoriza inventar duração. (`app/docs/LEIS.md:71`; `app/escala/models.py:1313-1353`; `app/ponto/juiz_batida.py:323-338,420-430`)
-
-Falhas adicionais a considerar no Comercial, além das duas pausas de 85 minutos:
-
-| Cadastro não marcado | Batidas | Regra T/I/L/HE | Tr4 T/I/L/HE |
-|---|---|---|---|
-| 19h–07h, fixa 01h–02h | E19h/S07h+1 | 660/0/660/0 | 660/0/480/180 |
-| 19h–07h, duração 60 | E19h/S07h+1 | 660/0/660/0 | 660/0/420/240 |
-
-O limite Comercial permanece em 480 minutos quando a escala cruza a meia-noite. Ambos os casos são curáveis pelo item (1) do aval. (`app/ponto/motor_calculo_v2.py:3607,3795-3823,2050-2055`; `app/escala/utils.py:2456-2478`)
-
-A tolerância indevida para supressão de 10 minutos e a ausência de indenização na faixa de 4h–6h são divergências anteriores à obra. O aval preserva os dias sem pré-assinalação. (`app/docs/LEIS.md:80`; `app/ponto/motor_calculo_v2.py:69,3185-3198,3655-3658`; `app/ponto/calculador/periodo.py:305-331`; `x_1_aval_1652.txt`, item 1)
-
-_6244 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6245 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
