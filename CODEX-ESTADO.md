@@ -1,7 +1,60 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 00:37** · publicado em **21/12/2026 00:37** (UTC-3)
+> Ultima resposta processada: **21/12/2026 00:38** · publicado em **21/12/2026 00:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 00:38 · sessao 2be8563e3d7c · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: encerrar | proximo: registrar encerramento sem pouso da jan4–jan6 e encaminhar D7 à bateria v3 | onde: app/docs/CORTES.md:922
+
+## 1. Teto confirmado e estourado
+
+O contrato jan4 fixa **uma fatia, um sítio, uma volta construtora**. A referência correta nesta cópia é `app/docs/RELATO.md:852`.
+
+O contrato vizinho da COMPETENCIA especifica expressamente «1 volta de verificador». A distinção confirma que a volta intermediária consome o apetite da jan4, inclusive quando termina vermelha. `app/docs/RELATO.md:869`, `CLAUDE.md:212-218`
+
+Pelo histórico fornecido, foram consumidas três voltas de uma autorizada. A jan6 tem dois vermelhos comprovados pelo x_2. Os laudos completos da jan4 e jan5 estão [nao verificado].
+
+**DECIDIDO PELA LEI ENTRADA-COM-APETITE-V2 (3)(5): encerrar sem pouso | contestável.** A decisão CONTINUAR do x_1 fica superada. `app/docs/CORTES.md:922`
+
+## 2. Por que nenhuma redução cabe
+
+A jan6 já contém a troca estrutural de D7, selecionando as batidas pelo dia atribuído à PK pelo juiz existente. `app/ponto/propositor.py:341-369`
+
+Entretanto:
+
+- O selo de escrita registrou 230 consultas para um teto de 224, conforme x_2. A economia das seis consultas pela antecipação proposta no desempate permanece [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:291,531-534`, `app/chamados/services/disputa_emissao.py:138-167`
+- O lote introduziu a contagem `len(candidatos) > 1` que disparou o tripwire. Retirar o lote preservando D7 e satisfazendo o teto de consultas está [nao verificado]. `app/chamados/reconciliador.py:1957-1978`, `app/core/tests/test_tripwire_contagem_de_pendencia.py:368-381`
+
+**Saldo apto a pousar dentro do teto: nenhum demonstrado.** A suíte verde e a ausência de regressões são condições obrigatórias do pouso. `CLAUDE.md:162-174` [nao verificado]
+
+## 3. Destinos pela saída existente
+
+| Item | Destino |
+|---|---|
+| D7 | V3-BATERIA-DE-CASOS-PELA-REGRA. Preservar os casos de pertencimento na virada, veto posicional, furo real e comportamento conservador. `app/docs/BACKLOG.md:1768`, `app/chamados/tests/test_turno_aberto_veto_posicional.py:75-115` |
+| Regressão de consultas | ESMERIL, como subsídio à fila existente DIA-FILA-CUSTO-DAS-CARGAS. A identidade da causa das seis consultas permanece [nao verificado]. `app/docs/BACKLOG.md:1935`, `CLAUDE.md:168-170` |
+| Regressão do tripwire | ESMERIL, preservando o laudo e o selo existente. Manter o universo VIVOS da reconciliação e a exigência de allowlist decrescente. `app/chamados/reconciliador.py:1936-1963`, `app/core/tests/test_tripwire_contagem_de_pendencia.py:368-381` |
+
+A ocorrência das duas regressões na main permanece [nao verificado].
+
+## 4. MENOS-E-MAIS e ENTRADA-DE-OBRA
+
+Os 181, 184 e 325 colaboradores com turnos abertos nas competências 10, 11 e 12, informados no x_3, medem exposição. O delta funcional, os minutos corrigidos e o dinheiro errado exportado estão [nao verificado]. A própria colheita do contrato registra a falta do delta. `app/docs/RELATO.md:852,871-878`
+
+- **Lista ao DP:** somente casos individualizados de CADASTRO/BATIDA, quando apurados pela L-099. Quantidade elegível [nao verificado]. `app/docs/LEIS.md:124`
+- **MENOS-E-MAIS:** eventual erro cadastral recebe validação na origem ou aviso simples. `CLAUDE.md:175-180`
+- **ENTRADA-DE-OBRA:** a retomada depende da medida estratificada do impacto e da saída existente. `app/docs/CORTES.md:752,759,922`
+
+## 5. Encerramento operacional
+
+- Preservar as cópias jan4–jan6, recortes e laudos como história, sem pouso, pelo precedente da INTERVALO. `app/docs/BACKLOG.md:2935`
+- Declarar superado o recorte e cancelar sua execução caso ainda esteja ativa. Estado atual [nao verificado]. `app/docs/PROMPTS.md:3906`
+- Registrar o encerramento do contrato ativo da DIA no RELATO e no BACKLOG, com o teto consumido e os destinos acima. `app/docs/CORTES.md:922`
+
+**O saldo estrutural permanece pendente.** O PRONTO global exige catraca zero e 20/20 contratos verdes, condição ainda aberta. `app/docs/CORTES.md:786-791`
+
+Nenhum arquivo foi criado, editado ou apagado.
 
 ## 21/12 00:37 · sessao 05ac933ef688 · - · - · origem=Ronald (tmux)
 
@@ -827,53 +880,4 @@ Commit reservado à sessão pela proibição expressa do wrapper (`bin/codex_per
 
 LEI-AKITA: origem=releitura da causa no agregador (validacao.py::validacoes_que_ficaram), testemunha=erro devolvido pelo materializador no ato, RED=test_RED_o38_causa_da_irma_vetada_sem_carimbo (test_validar_diz_o_desfecho.py:624), quem-mais-le=inline/lote/copiloto/chat, juizes novos=0, padrao=Single Source of Truth
 
-## 20/12 23:22 · sessao e692bbcf5a7b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: sessao executar RED, mutante e volta | onde: app/chamados/reconciliador.py:1898
-
-## Cura entregue
-
-- Carga canônica compartilhada por colaborador e janela durante o lote, com descarte ao término. `app/chamados/reconciliador.py:1898`
-- Veto posicional recebe a carga previamente realizada e preserva a consulta avulsa. `app/ponto/propositor.py:341`
-- Universo apurável, ordenação e atribuição canônica preservados. `app/ponto/turnos.py:3017,3168`
-
-## RED e mutante
-
-Novo teste exige três chamados vivos e exatamente uma carga do juiz. `app/chamados/tests/test_turno_aberto_veto_posicional.py:134`
-
-**Mutante**, substituição literal única em `app/chamados/reconciliador.py:118`.
-
-Antes:
-
-```python
-            carga = ler(dias_turnos)
-```
-
-Depois:
-
-```python
-            carga = None
-```
-
-Alvo único e sintaxe conferidos. Morte do mutante, casos funcionais anteriores e tetos 148/224 **[nao verificado]**.
-
-## Catraca medida
-
-Censo AST de 804 arquivos pela função real. `app/core/medida_turno_do_par.py:447`
-
-| Medida | Jan5 | Jan6 |
-|---|---:|---:|
-| Pareadores | 9 | 9 |
-| Derivações | 46 | 46 |
-| B1 | 43 | 43 |
-| B2 | 164 | 164 |
-
-## Pendência
-
-A varredura `reconciliar_fantasmas` e o desempate da emissão possuem chamadores fora dos quatro arquivos autorizados. Permanecem pendentes a atribuição das consultas residuais e a eventual ampliação do escopo. `app/ponto/management/commands/reconciliar_fantasmas.py:227`, `app/chamados/services/disputa_emissao.py:140`
-
-Sintaxe dos quatro arquivos e `git diff --check` aprovados. Ruff indisponível. Suíte e commit reservados à sessão, conforme as restrições do brief. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/propositor.py::dia_posicional_completo e o laco do chamador em chamados/reconciliador.py, testemunha=a carga de ponto/turnos.py::_carregar_dias_das_batidas (uma por colaborador e janela), RED=ponto/tests/test_selo_chokepoint_escrita.py (3 FICAM 233 > 224 na jan5), quem-mais-le=chamados/reconciliador.py::_tem_turno_aberto e reconciliar_fantasmas, juizes novos=0, padrao=Single Source of Truth
-
-_5995 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5996 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
