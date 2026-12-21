@@ -1,7 +1,641 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 21:08** · publicado em **20/12/2026 21:07** (UTC-3)
+> Ultima resposta processada: **20/12/2026 21:08** · publicado em **20/12/2026 21:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 21:08 · sessao c02c1e170b0a · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: pronto | proximo: executar a sonda em prod e fechar o RED de D7 pelo resultado | onde: app/ponto/propositor.py:341-369
+
+### O que cada número mede
+
+| Indicador | Medida e fundamento |
+|---|---|
+| Completos atual × juiz | Pares únicos `(colab_id, dia)` com veredito verdadeiro, usando a mesma atribuição posicional. `app/ponto/propositor.py:277-369` |
+| `1_para_0` e `0_para_1` | Mudanças efetivas de completude nos dois sentidos. `app/ponto/propositor.py:365-369`, `app/ponto/turnos.py:3027-3055` |
+| Turnos abertos afetados | Turnos materializados com entrada e sem saída cujo dia muda de veredito. `app/chamados/reconciliador.py:90-116` |
+| Janelas afetadas | Mudanças efetivas na resposta do reconciliador, considerando conjuntamente os turnos de D−1 e D. `app/chamados/reconciliador.py:84-116` |
+| Minutos previstos | Jornada líquida prevista, somada uma vez por colaborador-dia em cada indicador. `app/escala/utils.py:2395-2484` |
+| R7a | Saída julgada pertencente à véspera, ocorrida entre 07h00 e 07h59 locais de D. `app/ponto/turnos.py:1864-1880,3105-3113` |
+| R7b | Marca ocorrida em D+1 e atribuída a D pelo juiz. `app/ponto/turnos.py:3027-3055` |
+| Exposição financeira | Dias afetados em competência com TXT vigente e presença da matrícula atual no TXT entregue. `app/folha/export.py:668-707,1119-1124` |
+| Delta no TXT | Comparação das duas projeções de exportação sobre o gravado existente. `app/folha/export.py:802-853` |
+
+**Achado importante para D7:** o coletor atual consulta `Batida.objects` diretamente, enquanto o juiz exclui as retratadas. A sonda mede também a contribuição dessa diferença de universo para o delta. `app/ponto/propositor.py:362-365`, `app/ponto/turnos.py:2992-3025`.
+
+A substituição exata do trecho coletor em memória passou pela compilação Python na cópia. A execução integral, os novos REDs e os resultados produtivos permanecem [nao verificado]. [nao verificado]
+
+### Sonda completa
+
+```python
+import datetime as dt
+import inspect
+import json
+import logging
+from collections import defaultdict
+from functools import lru_cache
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.db.models import Q
+from django.utils import timezone
+
+from colaboradores.models import Colaborador, Empresa
+from ponto.models import Batida, TurnoMaterializado, FechamentoMensal
+from ponto.janelas import janela_fechamento
+from ponto import propositor
+from ponto.turnos import (
+    batidas_apuraveis,
+    dia_das_batidas,
+    turnos_do_colab,
+)
+from chamados.reconciliador import turnos_abertos_de
+from escala.utils import minutos_previstos_do_dia
+from folha.export import (
+    competencia_entregue,
+    partes_da_linha,
+    montar_linhas_export,
+    conteudo_do_txt,
+    hash_do_txt,
+)
+
+
+ANO = 2026
+MESES = (10, 11, 12)
+UM = dt.timedelta(days=1)
+LIMITE_EXEMPLOS = 10
+
+logging.disable(logging.CRITICAL)
+
+contexto = {"etapa": "inicio", "colab_id": None}
+
+# app/ponto/propositor.py:341-369
+# Executa o coletor original e prepara uma variante somente em memoria.
+# Slots, escala, ordenacao, confiabilidade e veredito continuam
+# sendo executados pelo corpo original da funcao.
+coletor_atual = propositor.dia_posicional_completo
+
+TRECHO_ATUAL = """    viz = (dia - _dtp.timedelta(days=1), dia, dia + _dtp.timedelta(days=1))
+    marcas = [_tzp.localtime(b.timestamp).strftime('%H:%M')
+              for b in Batida.objects.filter(
+                  colaborador=colab, timestamp__date__in=viz).order_by('timestamp')
+              if _tzp.localdate(b.timestamp) == dia]"""
+
+TRECHO_JUIZ = """    marcas = [_tzp.localtime(b.timestamp).strftime('%H:%M')
+              for b in batidas_por_dia.get(dia, ())]"""
+
+
+def preparar_coletor():
+    fonte = inspect.getsource(coletor_atual)
+    assinatura = "def dia_posicional_completo(colab, dia):"
+
+    if fonte.count(TRECHO_ATUAL) != 1 or fonte.count(assinatura) != 1:
+        raise RuntimeError("Fonte D7 diferente da copia conferida")
+
+    fonte = fonte.replace(
+        assinatura,
+        "def dia_posicional_completo(colab, dia, batidas_por_dia):",
+        1,
+    ).replace(TRECHO_ATUAL, TRECHO_JUIZ, 1)
+
+    ambiente = dict(coletor_atual.__globals__)
+    exec(compile(fonte, "<sonda-d7-em-memoria>", "exec"), ambiente)
+    return ambiente["dia_posicional_completo"]
+
+
+def somente_select(execute, sql, params, many, context):
+    if many or sql.lstrip().split(None, 1)[0].upper() != "SELECT":
+        raise RuntimeError("SQL fora de SELECT")
+    return execute(sql, params, many, context)
+
+
+def preparar_conexao():
+    # bin/sonda_leitura.sh:38-43,139-142,234-240
+    if not connection.get_autocommit():
+        raise RuntimeError("Esperado shell em autocommit")
+
+    with connection.cursor() as cursor:
+        cursor.execute("""
+            SELECT current_user, current_database(), current_schema(),
+                   current_setting('default_transaction_read_only'),
+                   current_setting('transaction_read_only')
+        """)
+        role, banco, schema, padrao, leitura = cursor.fetchone()
+
+        if (role, banco, schema, padrao, leitura) != (
+            "leitor", "saas_hasner", "juliani", "on", "on"
+        ):
+            raise RuntimeError("Contexto de producao leitor divergente")
+
+        # Apenas parametros da sessao, por SELECT.
+        cursor.execute("""
+            SELECT set_config('statement_timeout', '60s', false),
+                   set_config(
+                       'default_transaction_isolation',
+                       'repeatable read',
+                       false
+                   )
+        """)
+
+
+GRUPOS = (
+    "completos_atual",
+    "completos_juiz",
+    "dias_1_para_0",
+    "dias_0_para_1",
+    "dias_delta",
+    "efeito_retratadas_no_civil",
+    "efeito_dia_com_universo_apuravel",
+    "turnos_abertos",
+    "abertos_completos_atual",
+    "abertos_completos_juiz",
+    "abertos_dia_1_para_0",
+    "abertos_dia_0_para_1",
+    "abertos_dia_delta",
+    "janelas_reconciliador",
+    "janelas_vetadas_atual",
+    "janelas_vetadas_juiz",
+    "janelas_vetada_para_visivel",
+    "janelas_visivel_para_vetada",
+    "turnos_ganham_visibilidade",
+    "turnos_perdem_visibilidade",
+    "R7a",
+    "R7b",
+    "R7a_com_delta_1_para_0",
+    "R7b_com_delta_0_para_1",
+    "R7a_remocao_isolada_muda_veredito",
+    "R7b_inclusao_isolada_muda_veredito",
+    "dias_afetados",
+    "afetados_competencia_entregue",
+    "afetados_fechamento_exportado",
+    "afetados_matricula_no_txt_vigente",
+    "afetados_matricula_txt_indeterminada",
+)
+
+
+def novo_grupo():
+    return {
+        "dias": set(),
+        "turnos": set(),
+        "batidas": set(),
+        "minutos_previstos": 0,
+    }
+
+
+def resumir(grupo):
+    return {
+        "colaboradores": len({cid for cid, _ in grupo["dias"]}),
+        "dias": len(grupo["dias"]),
+        "turnos": len(grupo["turnos"]),
+        "batidas": len(grupo["batidas"]),
+        "minutos_previstos": grupo["minutos_previstos"],
+    }
+
+
+def agrupar_pelo_juiz(batidas, mapa):
+    # app/ponto/turnos.py:3027-3055
+    grupos = defaultdict(list)
+    for batida in batidas:
+        dia = mapa.get(batida.pk)
+        if dia is not None:
+            grupos[dia].append(batida)
+    return grupos
+
+
+@lru_cache(maxsize=None)
+def entrega(empresa_id, mes):
+    # app/folha/export.py:668-707,1119-1124
+    registro = competencia_entregue(
+        empresa_id, mes, ANO, registro=True
+    )
+    if registro is None:
+        return None, None
+
+    conteudo = registro.conteudo or ""
+
+    if hash_do_txt(conteudo) != registro.hash_sha256:
+        return registro, None
+
+    partes = [
+        partes_da_linha(linha)
+        for linha in conteudo.splitlines()
+    ]
+
+    if any(p is None for p in partes):
+        return registro, None
+
+    matriculas = {
+        p["matricula"] for p in partes
+        if p["reg"] == "10"
+        and p["competencia"] == f"{ANO}{mes:02d}"
+    }
+
+    return registro, matriculas
+
+
+def selecionar_exemplos(amostras):
+    resultado = []
+    vistos = set()
+
+    # Alterna categorias para preservar testemunhas dos dois sentidos
+    # e dos dois casos RED, respeitando o teto total.
+    for indice in range(LIMITE_EXEMPLOS):
+        for lista in amostras.values():
+            if indice >= len(lista):
+                continue
+
+            exemplo = lista[indice]
+            chave = (exemplo["colab_id"], exemplo["data"])
+            if chave in vistos:
+                continue
+
+            vistos.add(chave)
+            resultado.append(exemplo)
+
+            if len(resultado) == LIMITE_EXEMPLOS:
+                return resultado
+
+    return resultado
+
+
+def medir():
+    variante = preparar_coletor()
+
+    medidas = {
+        mes: {grupo: novo_grupo() for grupo in GRUPOS}
+        for mes in MESES
+    }
+    amostras = {mes: defaultdict(list) for mes in MESES}
+    cobertura = {mes: defaultdict(int) for mes in MESES}
+    cortes = {mes: set() for mes in MESES}
+    cache_juiz = {}
+    entregues_afetadas = set()
+
+    colaboradores = (
+        Colaborador.objects.select_related("empresa")
+        .only(
+            "id",
+            "empresa",
+            "empresa__dia_inicio_competencia",
+            "codigo_dominio",
+        )
+        .order_by("pk")
+    )
+
+    total_colabs = colaboradores.count()
+    processados = 0
+
+    for colab in colaboradores.iterator(chunk_size=100):
+        cid = colab.pk
+        contexto.update(etapa="carga", colab_id=cid)
+
+        # app/ponto/janelas.py:22-34,47-65
+        janelas = {
+            mes: janela_fechamento(mes, ANO, colab.empresa)
+            for mes in MESES
+        }
+
+        mes_por_dia = {}
+        for mes, (ini, fim) in janelas.items():
+            cortes[mes].add((ini.isoformat(), fim.isoformat()))
+            for deslocamento in range((fim - ini).days + 1):
+                mes_por_dia[ini + dt.timedelta(days=deslocamento)] = mes
+
+        inicio = min(mes_por_dia)
+        final = max(mes_por_dia)
+
+        # O juiz carrega o historico apuravel internamente e inclui PKs
+        # reclamadas pelos turnos, inclusive alem do pad.
+        # app/ponto/turnos.py:3027-3055,3140-3246
+        mapa = dia_das_batidas(colab, inicio - UM, final + UM)
+
+        cruas = list(
+            Batida.objects.filter(colaborador_id=cid)
+            .filter(
+                Q(timestamp__date__range=(inicio - UM, final + UM))
+                | Q(pk__in=list(mapa))
+            )
+            .only("id", "timestamp", "tipo", "retratada_em")
+            .order_by("timestamp")
+        )
+
+        vivas = batidas_apuraveis(colab, batidas=cruas)
+
+        if set(mapa) - {b.pk for b in vivas}:
+            raise RuntimeError("PK julgada ausente do universo apuravel")
+
+        civil = defaultdict(list)
+        civil_vivas = defaultdict(list)
+
+        for batida in cruas:
+            civil[timezone.localtime(batida.timestamp).date()].append(
+                batida
+            )
+
+        for batida in vivas:
+            civil_vivas[
+                timezone.localtime(batida.timestamp).date()
+            ].append(batida)
+
+        juiz = agrupar_pelo_juiz(vivas, mapa)
+
+        # Exatamente o universo consultado pelo reconciliador.
+        # app/chamados/reconciliador.py:90-101
+        abertos = defaultdict(list)
+        for pk, dia in (
+            TurnoMaterializado.objects.filter(
+                colaborador_id=cid,
+                entrada__isnull=False,
+                saida__isnull=True,
+                data_turno__range=(inicio - UM, final),
+            )
+            .values_list("pk", "data_turno")
+        ):
+            abertos[dia].append(pk)
+
+        @lru_cache(maxsize=None)
+        def previsto(dia):
+            return minutos_previstos_do_dia(colab, dia)
+
+        @lru_cache(maxsize=None)
+        def vereditos(dia):
+            antigo = coletor_atual(colab, dia)
+            canonico = variante(colab, dia, juiz)
+            cache_juiz[cid, dia] = canonico
+            return antigo, canonico
+
+        def registrar(mes, grupo, dia, turnos=(), batidas=()):
+            item = medidas[mes][grupo]
+            chave = (cid, dia)
+
+            if chave not in item["dias"]:
+                item["dias"].add(chave)
+                item["minutos_previstos"] += previsto(dia)
+
+            item["turnos"].update(turnos)
+            item["batidas"].update(batidas)
+
+        def exemplo(mes, dia, categorias, r7a=(), r7b=(),
+                    janela=None):
+            dias = (dia,) if janela is None else (dia - UM, dia)
+            marcas = {}
+
+            for d in dias:
+                for b in civil.get(d, ()) + juiz.get(d, ()):
+                    marcas[b.pk] = b
+
+            item = {
+                "colab_id": cid,
+                "data": dia.isoformat(),
+                "categorias": categorias,
+                "atual": vereditos(dia)[0],
+                "juiz": vereditos(dia)[1],
+                "R7a_pks": list(r7a),
+                "R7b_pks": list(r7b),
+                "batidas": [
+                    {
+                        "pk": b.pk,
+                        "local": timezone.localtime(
+                            b.timestamp
+                        ).isoformat(),
+                        "tipo_gravado": b.tipo,
+                        "dia_juiz": (
+                            mapa[b.pk].isoformat()
+                            if b.pk in mapa else None
+                        ),
+                        "retratada": b.retratada_em is not None,
+                    }
+                    for b in sorted(
+                        marcas.values(),
+                        key=lambda b: (b.timestamp, b.pk),
+                    )
+                ],
+            }
+
+            if janela is not None:
+                item["janela"] = janela
+
+            for categoria in categorias:
+                lista = amostras[mes][categoria]
+                if len(lista) < LIMITE_EXEMPLOS:
+                    lista.append(item)
+
+        contexto["etapa"] = "R7"
+
+        # R7a exige a SAIDA julgada do turno, independentemente
+        # do tipo gravado na batida.
+        # app/ponto/turnos.py:43,1864-1880
+        candidatos_r7a = []
+        r7b_por_dia = defaultdict(list)
+
+        for batida in vivas:
+            instante = timezone.localtime(batida.timestamp)
+            dia_civil = instante.date()
+            atribuido = mapa.get(batida.pk)
+
+            if atribuido != dia_civil - UM:
+                continue
+
+            if atribuido in mes_por_dia:
+                r7b_por_dia[atribuido].append(batida.pk)
+
+            if dia_civil in mes_por_dia and instante.hour == 7:
+                candidatos_r7a.append((dia_civil, batida.pk))
+
+        r7a_por_dia = defaultdict(list)
+
+        if candidatos_r7a:
+            saidas = {
+                (t.data_turno, t.saida.pk)
+                for t in turnos_do_colab(
+                    colab, inicio - UM, final
+                )
+                if t.saida is not None
+            }
+
+            for dia, pk in candidatos_r7a:
+                if (dia - UM, pk) in saidas:
+                    r7a_por_dia[dia].append(pk)
+
+        afetados = set()
+
+        contexto["etapa"] = "dias"
+
+        for dia, mes in sorted(mes_por_dia.items()):
+            cobertura[mes]["dias_calendario"] += 1
+
+            if dia not in civil and dia not in juiz and dia not in abertos:
+                # Sem marcas nos dois universos, ambos devolvem False.
+                # app/ponto/propositor.py:366-367
+                cobertura[mes]["sem_marcas_nos_dois"] += 1
+                continue
+
+            cobertura[mes]["dias_comparados_pelas_funcoes"] += 1
+
+            atual, canonico = vereditos(dia)
+            ids_abertos = abertos.get(dia, ())
+            tags = []
+
+            if atual:
+                registrar(mes, "completos_atual", dia)
+            if canonico:
+                registrar(mes, "completos_juiz", dia)
+
+            # Diagnostico da contribuicao do universo de retratadas.
+            sem_retratadas = atual
+            if len(civil.get(dia, ())) != len(civil_vivas.get(dia, ())):
+                sem_retratadas = variante(colab, dia, civil_vivas)
+
+            if atual != sem_retratadas:
+                registrar(mes, "efeito_retratadas_no_civil", dia)
+
+            if sem_retratadas != canonico:
+                registrar(mes, "efeito_dia_com_universo_apuravel", dia)
+
+            if atual != canonico:
+                sentido = "1_para_0" if atual else "0_para_1"
+                registrar(mes, "dias_" + sentido, dia)
+                registrar(mes, "dias_delta", dia)
+                afetados.add(dia)
+                tags.append(sentido)
+
+            if ids_abertos:
+                registrar(mes, "turnos_abertos", dia, ids_abertos)
+
+                if atual:
+                    registrar(
+                        mes, "abertos_completos_atual", dia, ids_abertos
+                    )
+                if canonico:
+                    registrar(
+                        mes, "abertos_completos_juiz", dia, ids_abertos
+                    )
+
+                if atual != canonico:
+                    registrar(
+                        mes, "abertos_dia_" + sentido, dia, ids_abertos
+                    )
+                    registrar(
+                        mes, "abertos_dia_delta", dia, ids_abertos
+                    )
+
+            r7a = r7a_por_dia.get(dia, ())
+            r7b = r7b_por_dia.get(dia, ())
+
+            if r7a:
+                registrar(mes, "R7a", dia, batidas=r7a)
+                tags.append("R7a")
+
+                if atual and not canonico:
+                    registrar(
+                        mes, "R7a_com_delta_1_para_0", dia, batidas=r7a
+                    )
+
+                # Prova isolada: retira apenas as saidas R7a.
+                restantes = [
+                    b for b in civil.get(dia, ())
+                    if b.pk not in r7a
+                ]
+
+                if atual and not variante(colab, dia, {dia: restantes}):
+                    registrar(
+                        mes,
+                        "R7a_remocao_isolada_muda_veredito",
+                        dia,
+                        batidas=r7a,
+                    )
+                    tags.append("R7a_isolado")
+
+            if r7b:
+                registrar(mes, "R7b", dia, batidas=r7b)
+                tags.append("R7b")
+
+                if not atual and canonico:
+                    registrar(
+                        mes, "R7b_com_delta_0_para_1", dia, batidas=r7b
+                    )
+
+                # Prova isolada: inclui apenas as marcas R7b.
+                inclusao = sorted(
+                    list(civil.get(dia, ())) + [
+                        b for b in juiz.get(dia, ()) if b.pk in r7b
+                    ],
+                    key=lambda b: b.timestamp,
+                )
+
+                if not atual and variante(colab, dia, {dia: inclusao}):
+                    registrar(
+                        mes,
+                        "R7b_inclusao_isolada_muda_veredito",
+                        dia,
+                        batidas=r7b,
+                    )
+                    tags.append("R7b_isolado")
+
+            if tags:
+                exemplo(mes, dia, tags, r7a, r7b)
+
+        # Exerce o consumidor REAL nos dois cenarios.
+        # app/chamados/reconciliador.py:84-116
+        contexto["etapa"] = "reconciliador"
+
+        consultas = {
+            dia
+            for d in abertos
+            for dia in (d, d + UM)
+            if dia in mes_por_dia
+        }
+
+        for dia in sorted(consultas):
+            mes = mes_por_dia[dia]
+            candidatos = (
+                list(abertos.get(dia - UM, ()))
+                + list(abertos.get(dia, ()))
+            )
+
+            registrar(mes, "janelas_reconciliador", dia, candidatos)
+
+            with patch.object(
+                propositor, "dia_posicional_completo",
+                new=lambda c, d: vereditos(d)[0],
+            ):
+                antes = turnos_abertos_de(colab, dia)
+
+            with patch.object(
+                propositor, "dia_posicional_completo",
+                new=lambda c, d: vereditos(d)[1],
+            ):
+                depois = turnos_aber
+
+[truncado em 20000 de 27391 caracteres]
+
+## 20/12 21:08 · sessao acc2765bb50f · O38 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e suite | onde: app/chamados/services/validacao.py:1312
+
+**O38 dz11 — cura entregue na cópia.**
+
+- **B1:** causa vigente da irmã relida do `recusa_motivo` persistido. `validacao.py:1312`
+- **B2:** aviso superado retirado, preservando a autoria da validação. `validacao.py:1320,1324,1451`, `views_cobrar.py:249`
+- **B3:** relatos individuais de reaproveitamento e folga preservados. `materializacao.py:1504`, `validacao.py:1245,1340-1343`
+
+**REDs e mutantes**
+
+| RED | Mutante |
+|---|---|
+| `test_validar_diz_o_desfecho.py:574` | Recupera a causa acumulada anteriormente. |
+| `test_validar_diz_o_desfecho.py:624` | Conserva o aviso superado ou ignora a identidade do ato. |
+| `test_validar_diz_o_desfecho.py:676` | Descarta o relato factual individual. |
+
+Mutantes e âncoras históricas corrigidos em `e4c_f5_voltaD_mutantes.py:33-58`. Catraca atualizada em `test_e4c_f5_selo_catraca.py:25`.
+
+**Prova estática:** sete arquivos Python compilados, 18 âncoras únicas e Ruff verde com `ruff.toml:5`. Utilizei a versão local 0.17.4, enquanto a dependência declarada é 0.16.4 (`requirements.txt:34`). [nao verificado]
+
+Execução dos REDs, morte dos mutantes e suíte [nao verificado]. [nao verificado]
+
+Commit reservado à sessão pela proibição expressa do cabeçalho. [nao verificado]
+
+LEI-AKITA: origem=validar_pergunta e composicao do recibo, testemunha=ato vigente + juiz de materializacao + Batida, RED=tres cenarios do laco_dz10, quem-mais-le=inline/lote/detalhe/fio/Copiloto, juizes novos=0, padrao=Single Source of Truth
 
 ## 20/12 21:08 · sessao adcd5b4b1d63 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
@@ -2181,36 +2815,4 @@ O corte precisa autorizar precisamente esse recorte de Empresa/releitura nas ori
 
 A cópia diverge da m9 fornecida. Ainda há consulta de K9 antes do atomic de regeneração, composição K9 com K6 e selo de custo que exige um callback, sob teto de quatro consultas. `app/ponto/portas/celula.py:248-267`, `app/folha/export.py:730-738`, `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:320-337`. Os resultados executados na m9 estão [nao verificado].
 
-## 20/12 20:57 · sessao 2d28e4012bd4 · - · - · origem=Ronald (tmux)
-
-- **Ordem:** a DIA abre jan4 sobre a main. INTERVALO encerrada sem pouso, substituído o item 3 do corte anterior. `app/docs/CORTES.md:920`; `app/docs/BACKLOG.md:8-9,2025`.
-- **Entrada:** `CLAUDE.md:233-237` exige verificar se já faz, quantos colaboradores/dias afeta e se saída simples resolve. Menos de dez colaboradores sem dinheiro exportado errado vai ao DP. `app/docs/CORTES.md:752,862-865,922` acrescenta medição no laço, dependência de juiz em obra, saídas existentes e teto escrito. Teto específico da DIA [nao verificado].
-- **MENOS-E-MAIS:** aproveitar portas existentes, validação na origem e aviso simples. Saldo de cadastro/batida vai ao DP, saldo fora do marco ao ESMERIL. `CLAUDE.md:159-180`; `app/docs/LEIS.md:124`. Push histórico pré-commit tem dona O-OUTBOX, cuja trilha de atos desfeitos inexiste. `app/docs/BACKLOG.md:2251`.
-- **Zonas:** motor exige ! literal, batida de chão nunca barrada, escritor único, CPF/nome completo, UTC no banco e UTC-3 na apresentação, grade fonte única, DNA congelado da célula, universo apurável excluindo retratadas. `CLAUDE.md:118-139,189-192`. Os 14 sítios de motor têm aval delimitado nas invariantes do corte anterior. Nenhum dos D2–D7 propostos exige diretamente motor. `app/docs/CORTES.md:845-852`.
-- **RED-CERTO:** caso pela regra antes do código; prova no HEAD pela asserção esperada, identificar guardas que dão falso verde, mutante específico; registro por teste. `CLAUDE.md:20-21,37-45`; `app/docs/PROMPTS.md:3224-3225`. Mutantes na cadeia que abre o opus final. `app/docs/CORTES.md:755`. O arquivo `app/ponto/tests/test_guarda_f6_dia_julgado.py` citado no anexo está ausente na cópia [nao verificado quanto à jan3].
-- **F4:** preservar cinco provas dos instrumentos, incluindo entrada reclamada pela véspera, mapa publicado, autópsia dos dois blocos 468/460 minutos, ausência explícita de dia para retratada e controle diurno de 480 minutos. `app/ponto/tests/test_instrumentos_dia_do_turno.py:114-184`. Preservar universo do dia e adesão. `app/ponto/tests/test_selo_f4_universo_do_dia.py:68-119`; `app/chamados/tests/test_selo_f4_fatia4.py:87-153`.
-- **Catraca:** a obra mantém objetivo de zerar dívida, 20/20, sem juiz novo, afrouxamento do selo ou mudança de cálculo. DIFF das três competências antes de pouso que toque motor. `app/docs/CORTES.md:788-791`. Registro das ocorrências e composição no mesmo commit. `app/core/tests/test_medida_turno_do_par.py:33-43`.
-- **Padrão:** `juiz unico` e `escritor unico` são aliases válidos do Single Writer Principle. `app/docs/GLOSSARIO.md:12`; `app/docs/PLANO-PADROES.md:56-58`; `CLAUDE.md:58-65`.
-
-## 20/12 20:57 · sessao e6c3a25ed012 · - · - · origem=Ronald (tmux)
-
-### Conferência da main
-
-- **D1 — sai.** O código ainda admite ações parciais no retorno `if erros and not acoes`, mas x_3 informa 530 atos auditados, zero parciais e 381/381 pendências classificadas. `app/ponto/services/veredito_celula.py:490-535`. Validação independente [nao verificado].
-- **D2 — condição transacional do laço, fora da contagem de cura autônoma.** Exposição de 508/5.009, 533/4.126 e 496/4.007 colaboradores/dias. Incidência de push indevido [nao verificado]. O emissor síncrono permanece em `app/ponto/management/commands/detectar_ausencias.py:790-799`. A classe histórica pertence à O-OUTBOX. `app/docs/BACKLOG.md:2251`.
-- **D3 — mesma condição de D2.** Acervo regularizável de 176/682, 265/1.080 e 367/1.958, pelo predicado existente. `app/chamados/services/disputa_emissao.py:845-893`. Encaminhar pela porta `app/chamados/services/pergunta_no_app.py:275-297`, com os três registros sem dia forte ao DP. O emissor síncrono WebPush/FCM está em `app/chamados/services/disputa_emissao.py:2054-2086`. Incidência de notificações indevidas [nao verificado].
-- **D4 — condição de integridade da instância.** Universo potencial 12/360, 12/372, 12/360, incidência efetiva [nao verificado]. O sinal altera a instância, a porta não a restaura nos dois rollbacks e a view reutiliza o objeto. `app/colaboradores/signals.py:86-102`, `app/colaboradores/services/colaborador.py:126-136`, `app/ponto/services/veredito_celula.py:513-524`, `app/ponto/views.py:3612-3628`.
-- **D5 — prova obrigatória, efeito produtivo direto zero.** Usar a fábrica existente, que verifica adesão e silencia a emissão. `app/chamados/services/fabrica_da_celula.py:180-222`. Teste existente em `app/chamados/tests/test_e4a2_nunca_bateu.py:293-298`.
-- **D6 — zero casos elegíveis, prova legada apenas.** A testemunha atual chama F6 com o dia declarado, sem consulta pela tentativa. `app/chamados/services/materializacao.py:913-929`. O produtor já rejeita pergunta de hora sem dia do turno, como prova `app/chamados/tests/test_plantio_noturno_mais1.py:198-208`. Não fabricar estado legado como caso produtivo.
-
-O arquivo jan3 `test_guarda_f6_dia_julgado.py` está ausente na cópia [nao verificado quanto ao conteúdo do anexo]. Há testes existentes de rollback e independência do lote por falha de consulta em `app/ponto/tests/test_veredito_view.py:164-223`.
-
-### RED e mutantes sobre a main
-
-Para D2/D3, um `atomic` exterior que execute o emissor produtivo real, observe o nascimento do chamado ou repasse e depois provoque rollback permite provar a classe mesmo sem reintroduzir D1. Interceptar apenas os transportes. Controle positivo após commit exterior, autocommit, savepoint e silêncio com previsão. Mutantes P1/P2 devem chamar diretamente os respectivos callbacks e P3 deve romper `_PUSH_SILENCIADO`. Sítios `app/ponto/management/commands/detectar_ausencias.py:790-831`, `app/chamados/services/disputa_emissao.py:2042-2086`. O teste existente de previsão silenciada está em `app/chamados/tests/test_e4b_classe_e_memoria.py:749-762`. Execução [nao verificado].
-
-D4/D5 somente como prova de ato que realmente desfaz escrita. D6 deve distinguir um teste unitário do ramo legado da prova pela porta real. P4 ligado à ampliação de rollback da jan3 depende de D1 e sai com ele. `app/ponto/services/veredito_celula.py:513-524`, `app/chamados/services/materializacao.py:978-1047`.
-
-A entrada pela main está expressa em `app/docs/BACKLOG.md:2025`. O corte quantitativo está atualmente em `app/docs/CORTES.md:752`. A redução da dívida, as restrições do motor e a proibição de afrouxar a catraca estão em `app/docs/CORTES.md:786-792`. O corte de apetite e saídas existentes consta em `app/docs/CORTES.md:922` e exige teto escrito para abertura de obra. Teto específico da jan4 [nao verificado].
-
-_5949 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5951 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
