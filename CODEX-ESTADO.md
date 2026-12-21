@@ -1,7 +1,209 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 10:55** · publicado em **21/12/2026 10:55** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:17** · publicado em **21/12/2026 11:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 11:17 · sessao 49067e3229f0 · NOTURNO-NAO-APURADO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 1 | fila 0 | proximo: conferir a pontualidade do par inteiro antes do marco pela porta mensal | onde: app/ponto/motor_calculo_v2.py:1338
+
+## 1. Invariante da pausa — conforme
+
+O delta e5c preserva o recorte anterior à recuperação da entrada, inclusive nos gatilhos de 360 e 240 minutos. A base da HE e o cálculo da indenização continuam usando `_e_he`. `motor_calculo_v2.py:3092-3125,3556-3583`.
+
+- Entrada atrasada: `_e_he == e`, portanto o recorte permanece equivalente. `janela_he.py:107-139`.
+- Turno sem cauda: a recuperação exclusiva da entrada conserva a base da HE. `motor_calculo_v2.py:2005-2013`.
+- Partido: permanece com quatro retornos e seu próprio recorte. `motor_calculo_v2.py:3229-3239`.
+
+Uma pausa inteiramente anterior ao marco será excluída do desconto e do carimbo. Isso preserva a pausa anteriormente descontada, conforme a decisão expressa da conferência x_7, inclusive no caso parcialmente sobreposto de 18:50–19:20. `test_ramo2b_c2h_saida.py:270-293`.
+
+Não identifiquei alteração da pausa fora da classe da entrada recuperada. `motor_calculo_v2.py:1978-1985,3092,3556`.
+
+## 2. As oito expectativas e os seis ERROR — conformes
+
+| Caso | Subtestes | Trabalhado antigo → novo | Pausa preservada | Referência |
+|---|---:|---:|---:|---|
+| Duas pontas | 1 | 666 → 675 | 60 | `test_janela_he_saida.py:88` |
+| Só entrada | 1 | 660 → 669 | 60 | `test_janela_he_saida.py:106` |
+| Pausa colada e segmentos | 4 | 780 → 800 | 20 | `test_ramo2b_c2h_saida.py:248,272` |
+| Releitura até 00h20 | 1 | 320 → 340 | 0 | `test_ramo2b_c2u_escopo.py:47` |
+| Releitura até 07h20 | 1 | 720 → 740 | 20 | `test_ramo2b_c2u_escopo.py:51` |
+
+As contas escritas coincidem com a tabela da conferência. A precedência cronológica da escrita dos comentários [nao verificado].
+
+O mock ganhou exclusivamente o sexto elemento. As asserções permanecem intactas no delta x_8. `test_ramo2b_c2_base_da_he.py:492-543`.
+
+## 3. RED, mutantes e testemunhas — conformes
+
+O RED chama `calcular_periodo` dos dois motores reais, verifica trabalhado, noturno, base, pausa, indenização e HE, além dos segmentos e da releitura. `test_ramo2b_c2u_escopo.py:75-113`.
+
+Segundo o placar fornecido:
+
+- Controle: 325 testes, verde. `x_5_placar.txt:1`. [nao verificado]
+- RED: oito falhas, duas do teste limítrofe. `x_5_placar.txt:2`. [nao verificado]
+- MUT_360 e MUT_240: ambos mortos pelo teste limítrofe. `x_5_placar.txt:3-4`. [nao verificado]
+
+As três testemunhas estão intactas no delta e5c. `test_o280_bateria_da_lei.py:5491`, `test_he100_dia_sem_previsto.py:370`, `test_ramo2b_turno_que_cruza.py:326`.
+
+## 4. Bloqueante — possível movimento na saída antecipada
+
+O próprio caso alterado do N12 oferece o contraexemplo: escala 19:00–07:00, previsto 660 minutos, batidas 17:30–18:30. `test_o280_bateria_da_lei.py:1171,5058-5063`.
+
+Pela leitura do motor, considerando dia previsto e sem abono:
+
+| Medida em minutos | Base fe01d16da | e5c |
+|---|---:|---:|
+| Trabalhado | 0 | 60 |
+| Fora da janela | 90 | 0 |
+| Trabalhado + fora | 90 | 60 |
+| Teto da saída antecipada | 570 | 600 |
+
+A diferença nasce porque o trabalhado antigo era limitado a zero, enquanto os minutos fora da janela correspondiam à distância integral até o marco. A recuperação passa a contar os 60 minutos efetivamente compreendidos no par. `motor_calculo_v2.py:3124-3127,1338-1345`; diff x_1.
+
+**A conta indica possível aumento de 30 minutos no desconto de saída antecipada**, campo gravado pelo fechamento e consumido pela exportação. `fechamento.py:1269,1417`; `folha/export.py:464`.
+
+A execução comparativa desse contraexemplo [nao verificado]. O bloqueio decorre da dúvida material sobre dinheiro fora do alcance autorizado, conforme `CLAUDE.md:162-167` e `CORTES.md:766`.
+
+## 5. Demais portões
+
+- Os gatilhos modificados pela e5c estão dentro do `!`. `CORTES.md:755,766`; `motor_calculo_v2.py:3092-3099,3556-3562`.
+- A inteira retornou verde, com 21.170 testes, 104 pulados e 28 falhas esperadas. `x_6_volta.txt:19-21`. [nao verificado]
+- Alteração efetiva de competência exportada, impacto nominal em produção e Ruff [nao verificado].
+
+O bloqueio acima independe do DIFF das competências 11 e 12. Sua confirmação cabe à sessão pela porta mensal, respeitando o limite de voltas do aval x_4.
+
+## 21/12 11:17 · sessao ccd1ad903484 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | proximo: registrar as decisoes de lei e o teto de voltas, guardar os briefs ga4/gb2 | onde: app/docs/LEIS.md:60
+
+## 1. Grupo (a) — PK 72
+
+**DECIDIDO PELA LEI L-002, L-085 e L-110: publicar a PK 72 em 21/11, conforme o juiz do dia | contestavel** (`app/docs/LEIS.md:60,119,138`).
+
+- O par de 88 segundos supera o piso de 60 segundos. O julgamento relatado em x_2 é válido segundo o predicado vigente. (`app/ponto/turnos.py:124-138`)
+- A autoridade atribui cada batida ao turno que a reclama. A marca sem reclamante conserva o dia em que aconteceu. (`app/ponto/turnos.py:3027-3036,3105-3114`)
+- A célula soberana determina o previsto e os marcos congelados. A atribuição da ocorrência pertence ao juiz do turno. (`app/docs/LEIS.md:71`, `CLAUDE.md:125-133`)
+- D3 protege os testes que exprimem a regra. A expectativa civil de C3 deve ser corrigida para cumprir a L-110 e o objetivo explícito da obra. A publicação da PK 72, identificada uma única vez, deve continuar sendo exigida. (`app/docs/CORTES.md:793,931`, `app/escala/tests/test_razao_sobra_fonte.py:151-161` conforme x_1/x_2)
+
+**Teto — ga3 já excedeu o vigente.** DIA-POR-CLASSE estabelece uma volta por fatia, reafirmada pelo MOTOR-14-VOLTA. RESPOSTAS-DA-MANHA concede uma segunda volta especificamente à cl1. A ga3 é a terceira construção do grupo (a). (`app/docs/RELATO.md:1180,1285,1334,1365`, `app/docs/CORTES.md:928,931`)
+
+Pelo APETITE, cabe reduzir ao saldo certificável dentro do teto ou encerrar a fatia com a dívida remanescente. Uma quarta volta exige corte expresso. (`app/docs/CORTES.md:927-928`)
+
+O texto integral de DIA-POR-CLASSE está [nao verificado]. Seu teto está registrado em `app/docs/RELATO.md:1180` e reafirmado em `app/docs/CORTES.md:928`.
+
+## 2. Grupo (b) — classificação das incompatibilidades
+
+| Fixture | Classificação | Correção |
+|---|---|---|
+| `app/ponto/tests/test_calculador_regras.py:171,187` | FORMA | Entregar o terceiro elemento `d0` nos pares fechado e aberto. Preservar minutos e paridade. |
+| `app/ponto/tests/test_o140_furo_lavrado.py:81,97,107,157,160,171,175` | FORMA | Entregar o mapa por identidade dos períodos. Preservar todas as asserções sobre `furo_apurado`. |
+| `app/folha/tests/test_porta_do_export.py:502-512` | FORMA | Entregar `dia_da_jornada` para ambos os períodos. A ausência de mapa exercitada pelo teste é a da régua, cujo contador está em `app/ponto/services/dia_pago.py:371-388`. |
+| `app/ponto/tests/test_ramo2b_c2u_export.py:22-34` | ASSERCAO | A expectativa exige expressamente a derivação civil. Aplicar a decisão abaixo. |
+| `app/ponto/tests/test_feriado_um_juiz.py:916-934` | FORMA | Fornecer `contadores={}`, conforme a forma dos insumos produzidos em `app/ponto/calculador/alimentacao.py:57-82`. |
+
+**DECIDIDO PELA LEI L-001, L-002 e L-110: recusar a atribuição civil do período sem resposta do juiz e declarar cobertura incompleta | contestavel** (`app/docs/LEIS.md:59-60,138`).
+
+Em `test_ramo2b_c2u_export.py:22-34`, substituir a expectativa civil por uma testemunha de cobertura incompleta. Acrescentar o controle com mapa completo e preservar a aferição do teto de HE pelo dia atribuído. (`app/folha/porta_export.py:319-371`)
+
+### Controle de a91a5e5eb
+
+**Cai por inspeção do diff fornecido.** Há três recusas determinísticas nos insumos antigos.
+
+- Pares de dois elementos levantam `ValueError` em `app/ponto/calculador/nucleo.py:115-120` de x_4.
+- Períodos sem mapa levantam `RecusaDeProcedencia` em `app/ponto/services/dia_pago.py:112-119` de x_4.
+- Insumos sem `contadores` levantam `KeyError` em `app/ponto/calculador/alimentacao.py:441` de x_4.
+
+A chamada da testemunha de HE também propaga a recusa ao `medir`, cuja chamada a `he_acima_do_teto_por_dia` está em `app/folha/porta_export.py:586-591`.
+
+Há um limite adicional a conferir antes da certificação. A recusa da lavratura motor provoca rollback do mensal pelo caminho existente (`app/ponto/services/fechamento.py:1487-1491`). O corte proíbe que dia desconhecido retenha TXT ou derrube mensal (`app/docs/CORTES.md:928`). O efeito real em produção está [nao verificado].
+
+O commit a91a5e5eb consta no `app/docs/RELATO.md:1374`. A execução do controle e a identidade dos bytes desse commit estão [nao verificado]. A cópia fornecida ainda contém as derivações anteriores ao patch (`app/ponto/calculador/nucleo.py:141`, `app/ponto/services/dia_pago.py:132`).
+
+## 3. Rascunhos dos briefs
+
+### ga4 — wt 074844
+
+Base 93dbb0120 com a cura não commitada de x_1. Rascunho condicionado à resolução do teto. (`app/docs/RELATO.md:1334`, `app/docs/CORTES.md:927-928`; HEAD atual [nao verificado])
+
+**ARQUIVOS:**
+
+- `app/escala/utils.py`
+- `app/escala/tests/test_razao_sobra_fonte.py`
+- `app/ponto/tests/test_contract_no_batida_date.py`
+- `app/core/tests/test_medida_turno_do_par.py`
+
+**DECISOES**
+
+- D1. Conservar a cura B1 de x_1, validando as sobras alinhadas e livres pelo mesmo mapa de identidades. (`app/ponto/turnos.py:3027-3036`)
+- D2. Corrigir C3 exclusivamente quanto à linha de publicação da PK 72. Exigir sua presença única em 21/11, com a razão correspondente. Preservar os demais selos de C2/C3. (`app/escala/tests/test_razao_sobra_fonte.py:151-161`, x_1)
+- D3. Entregar os três mutantes isolados, M_disputa, M_sobra e M_reconc, com as testemunhas de x_2. Catracas somente descem. (`app/docs/CORTES.md:796,931`)
+- D4. Certificar pela porta da grade, avulso e lote, e pelos módulos DN de x_3. O DIFF das competências 10–12 pertence à junção. (`app/escala/utils.py:2488`, `app/docs/RELATO.md:1365`)
+
+**leitores:**
+
+- Grade e razões da sobra, `app/escala/utils.py:1028-1058,2234-2235,2488`.
+- Cobertura parcial, `app/escala/utils.py:1372-1374,2002-2003`.
+- Cartório, `app/ponto/services/cartorio.py:818,1629`.
+- Disputa e vigia, `app/chamados/services/disputa_emissao.py:786-812`, `app/ponto/services/vigia_pareador_celula.py:84-113`.
+
+**escritores:**
+
+- Mapa do dia julgado por PK, `app/ponto/turnos.py:3105-3114,3226`.
+- Publicação da sobra, `app/escala/utils.py:1904,1983-1986`, com substituição pelo caminho de x_1.
+
+**RED**
+
+- B1, PK 83: publicação única em 21/11 pela porta de produção.
+- C3, PK 72: igualdade entre dia julgado e dia publicado, nos dois modos de alimentação. [nao verificado]
+
+Ambos os REDs estão relatados em x_2 (`app/escala/tests/test_razao_sobra_fonte.py:86-125,151-161`). Certificação final [nao verificado].
+
+### gb2 — wt 074846
+
+Base a91a5e5eb, registrada em `app/docs/RELATO.md:1374`. Rascunho para eventual segunda volta, sujeito ao mesmo teto (`app/docs/CORTES.md:928`).
+
+**ARQUIVOS:**
+
+- `app/ponto/tests/test_calculador_regras.py`
+- `app/ponto/tests/test_o140_furo_lavrado.py`
+- `app/folha/tests/test_porta_do_export.py`
+- `app/ponto/tests/test_ramo2b_c2u_export.py`
+- `app/ponto/tests/test_feriado_um_juiz.py`
+- `app/chamados/tests/test_o66_classe_c_memoria.py`
+- `app/chamados/tests/test_e3_pos_suite_sem_banco.py`
+- `app/ponto/tests/test_c7_razao_sobra_sem_banco.py`
+- `app/ponto/tests/test_e3_nb_impressao_memoria.py`
+- `app/ponto/tests/test_ausencia_ata_dispensa.py`
+- `app/ponto/tests/test_e4b_c5_sem_banco.py`
+- `app/folha/porta_export.py`, se necessária a correção da propagação da recusa pela porta existente.
+
+**DECISOES**
+
+- D1. Corrigir as quatro famílias FORMA da tabela, preservando suas asserções. Corrigir C2U pela decisão de lei acima. (`app/docs/LEIS.md:60,138`)
+- D2. Adequar os cinco chamadores à assinatura sem `Batida` de x_4 e alimentar o mock do juiz existente. (`app/chamados/tests/test_o66_classe_c_memoria.py:177`, `app/chamados/tests/test_e3_pos_suite_sem_banco.py:185`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:141`, `app/ponto/tests/test_e3_nb_impressao_memoria.py:201`, `app/ponto/tests/test_ausencia_ata_dispensa.py:162`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1246-1248`)
+- D3. Preservar a primeira PK apurável em ordem cronológica como autoridade do piso de adesão, inclusive quando seu dia supera o menor dia do mapa. (`app/ponto/turnos.py:3017,3158-3160,3187,3113`)
+- D4. Conferir a recusa pela porta completa. Usar o caminho existente de cobertura não medida com motivo. Eventual falha do mensal deve bloquear a certificação do grupo e ser registrada na junção. (`app/folha/porta_export.py:586-591,623-625`, `app/ponto/services/fechamento.py:1487-1491`, `app/docs/CORTES.md:928`)
+- D5. Executar N e NM de x_5, com os cinco mutantes isolados e testemunhas comportamentais. Preservar as baixas das catracas de x_4. (`app/docs/CORTES.md:796,931`)
+
+**leitores:**
+
+- Piso de adesão do cartório, `app/ponto/services/cartorio.py:1437,1749`.
+- Alimentação e núcleo, `app/ponto/calculador/alimentacao.py:87-102,518-524`, `app/ponto/calculador/nucleo.py:119-141`.
+- Lavratura e testemunhas, `app/ponto/services/dia_pago.py:198,250,262,276`, `app/folha/porta_export.py:108,346`.
+- Calendário, `app/colaboradores/services/calendario.py:414`.
+
+**escritores:**
+
+- Dia julgado da batida, `app/ponto/turnos.py:3105-3114`.
+- Mapa do período, `app/ponto/motor_calculo_v2.py:3011`.
+- Composição e entrega à lavratura, `app/ponto/services/fechamento.py:124,1466,1523`.
+- Persistência do DiaPago, `app/ponto/services/dia_pago.py:394-395`.
+
+**RED**
+
+Conservar os REDs de x_4 para período sem dia, recusa sem substituição da lavratura, cobertura incompleta do oráculo e piso do cartório. Acrescentar o RED C2U contra a derivação civil e certificar a cobertura incompleta pela porta. (`app/ponto/tests/test_ramo2b_c2u_export.py:22-34`, `app/ponto/tests/test_o116_lavratura_le_o_dia_do_motor.py:64-103` conforme x_4)
+
+**Perguntas de lei: 0.** A pendência é de autorização para exceder o teto de construção. (`app/docs/CORTES.md:927-928,931`, `CLAUDE.md:193-202`)
 
 ## 21/12 10:55 · sessao 97d6bf62199b · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -2318,225 +2520,4 @@ A fixture começa no próprio marco, às 19:00. A recuperação autorizada de en
 
 Preservar todas as asserções e o contrato de quatro e cinco elementos dos demais chamadores. `app/ponto/tests/test_ramo2b_c2x_janela.py:28-42`. Resultado após o ajuste [nao verificado].
 
-## 21/12 10:15 · sessao 16ba80576820 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: achado | proximo: incorporar os achados da guarda após o pouso da jp4 e fechar as lacunas de prova | onde: app/docs/CORTES.md:918-921
-
-## 1. Placar da reconciliação
-
-A lista nominal recuperada pelo x_2 coincide com o lote de 35 fichas registrado pela P2. A permanência agora exige violação comprovada, conforme o corte V3. `app/docs/RELATO.md:3747`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:61-68`.
-
-| Disposição | Fichas |
-|---|---:|
-| Permanecem | 22 |
-| Saíram | 2 |
-| Duplicadas | 4 |
-| Lacunas de prova | 7 |
-| **Total reconciliado** | **35** |
-
-**Lacunas nominais = 0.** A soma fecha sobre os 35 IDs do x_2, com as provas individualizadas abaixo.
-
-## 2. Reconciliação ficha a ficha
-
-A camada indicada corresponde ao papel da função onde ocorre a violação. Quando necessário, indico também a camada da autoridade consultada, seguindo `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:24-40`.
-
-### Colaboradores e API
-
-| ID | Pergunta | Camada | Disposição e sítio vivo |
-|---|---|---|---|
-| CO18 | Quantos dias úteis multiplicam VT e VA? | 3 | **Duplicada de IN07.** Os dias úteis já vêm da autoridade. O recálculo encontrado é o do custo do VT. `app/inteligencia/views.py:148,152,452,460`, `app/colaboradores/models.py:821-826,993-1006`. |
-| CO45 | Que lançamentos entram na conferência, CSV e consulta pessoal? | 3 | **[nao verificado].** CSV por competência e ativos, consulta pessoal de todas as competências. Equivalência dos universos e cura histórica sem prova. `app/colaboradores/views.py:2044-2046,2072`, `app/docs/RELATO.md:1790`. |
-| CO48 | Que linha de VT e valor de VA entram na configuração? | 3 | **Duplicada de IN07** quanto aos sítios R, que repetem o custo. A configuração permanece em `app/colaboradores/views.py:2269-2293,2310-2341`. A fórmula está em `app/inteligencia/views.py:152,460`, `app/colaboradores/models.py:826`. |
-| AP12 | De quem é o PDF e quando o download sela o visto? | 0/3 | **Duplicada de HL26** quanto ao primeiro visto. As guardas de acesso dos canais possuem recortes próprios. `app/api/views.py:1215-1218,1235-1240`, `app/holerite/views.py:1236-1249,1296`. |
-| AP13 | Quando o titular pode assinar ciência? | 0/3 | **Duplicada de HL28** quanto ao ato persistente da ciência. `app/api/views.py:1274-1291`, `app/holerite/views.py:1521-1537`. |
-| AP20 | Que opção de hora é ofertável? | 3 | **Permanece.** `_opcoes_servidas` reproduz a recusa de `OUTRO_MOTIVO` da guarda da resposta. `app/api/views.py:2480-2487,2500`, `app/chamados/services/disputa_emissao.py:1604-1622`. |
-| AP24 | Quando prontidão vem de snapshot, empresa ao vivo ou frota? | 3 | **[nao verificado].** Os caminhos agregam recortes diferentes e consultam vereditos publicados. A equivalência necessária para provar o recálculo permanece aberta. `app/api/views_mensageria.py:206-245,261-314`, `app/inteligencia/calculadores.py:182-235`. |
-| AP28 | Quem aparece sem plano, adesão ou código cadastral? | 3 | **Permanece** pela componente adesão, com os leitores irregulares identificados no x_1. A API já consulta `ids_com_adesao`. O R histórico relativo à validade do código continua [nao verificado], pois código ausente e código inválido são perguntas distintas. `app/api/views_mensageria.py:1234-1263,1289-1302`, `app/ponto/services/faltas_de_hoje.py:55`, `app/ponto/services/deslogados.py:161`, `app/colaboradores/services/cadastro.py:53-60`. |
-
-### Relatórios e holerite
-
-| ID | Pergunta | Camada | Disposição e sítio vivo |
-|---|---|---|---|
-| RL09 | Em qual universo medir e publicar divergência? | 3 | **Saiu.** LIMPEZA-1 retirou `bin/gate_cobranca.sh`. Os leitores atuais preservam a ausência de medição como `None` ou `?`. `app/docs/LAPIDES.md:1010`, `app/docs/CORTES.md:747`, `app/folha/porta_export.py:691-700`, `bin/placar_code.sh:330-332`. |
-| RL18 | Que pessoas compõem o lote conforme situação? | 3 | **[nao verificado].** Seleção explícita de IDs e seleção por situação representam recortes diferentes. `app/relatorios/views.py:1263-1269`, `app/relatorios/services.py:124-130,247`, `app/relatorios/lote_espelho.py:200-208`. |
-| HL07 | Quem conta como publicado, ausente ou transferido? | 3 | **Permanece.** Com primeira sequência assinada e segunda sem ciência, a matriz pode produzir âmbar e o resumo indicar zero sem ciência. `app/holerite/matriz.py:59-76,154-160,207,262-265,455-475`, `app/holerite/views.py:295-305`. |
-| HL23 | Quando avulso publica ou substitui? | 1/2 | **[nao verificado].** Substituição avulsa e publicação incremental possuem guardas e atos distintos. A identidade do R histórico permanece sem demonstração. `app/holerite/views.py:1169-1201`, `app/holerite/motor.py:433-448,490-510`. |
-| HL26 | Que entrega carimba sessão ou visto? | 0 | **Permanece.** Dois escritores do primeiro visto. `app/holerite/views.py:1296`, `app/api/views.py:1239-1240`. |
-| HL27 | Que fato satisfaz a prova de entrega? | 3 | **Permanece.** O JavaScript habilita a ação de ciência pelo clique, enquanto a porta consulta a prova de entrega. `app/templates/holerite/meus.html:24-36,49-55`, `app/holerite/views.py:1486-1503,1526`. |
-| HL28 | Quando o titular assina e qual ato único fica? | 0 | **Permanece.** Dois escritores da assinatura. `app/holerite/views.py:1533-1537`, `app/api/views.py:1287-1291`. |
-| HL31 | Que estados entram no CSV da célula? | 3 | **Permanece.** CSV usa igualdade individual de estado onde a gaveta usa o conjunto de estados do filtro. `app/holerite/views.py:397-413,434,1079`, `app/holerite/matriz.py:379-380`. |
-
-### Férias
-
-| ID | Pergunta | Camada | Disposição e sítio vivo |
-|---|---|---|---|
-| FE05 | Qual ciclo permite oferecer agendamento? | 3 | **Permanece.** O template repete `pode_agendar`. `app/ferias/models.py:233-234`, `app/templates/ferias/saldo.html:46`. |
-| FE06 | Quando oferecer venda e qual quantidade gravar? | 3 | **[nao verificado].** A prévia consulta o teto publicado e calcula a quantidade solicitada. Equivalência integral com o predicado de oferta sem prova. `app/core/views_ia.py:544-552`, `app/ferias/models.py:237-242`, `app/ferias/services.py:337-357`. |
-| FE07 | Que ciclo pode ser excluído? | 3, porta | **Permanece.** Coordenada recuperada. A porta reproduz a condição de inexistência de agendamentos vivos. `app/ferias/models.py:245-246,296-307`, `app/ferias/services.py:881-894`. |
-| FE08 | Qual agendamento oferece cancelamento comum? | 3 | **Permanece.** `saldo.html` oferece pelo estado gravado, sem considerar o início do gozo conforme o juiz temporal. `app/templates/ferias/saldo.html:70-77`, `app/ferias/models.py:334-341`, `app/ferias/views.py:846`. |
-| FE09 | Que estado admite correção administrativa? | 3, porta | **Permanece.** Duplicidade entre `RECUSA_*` e `pode_cancelar_admin` expressamente registrada. A cura `96796e7a` impediu cancelamento duplo, mas a regra duplicada segue aberta. `app/ferias/models.py:344-355`, `app/ferias/services.py:695-696`, `app/docs/BACKLOG.md:2321,2558`. |
-| FE25 | Que empresa e situação selecionam o PDF? | 3 | **Permanece.** Lista e PDF recompõem o filtro de vencendo, e há repetição também no recorte sem agendamento. `app/ferias/views.py:40,65-75`, `app/relatorios/services.py:312-321`, `app/ferias/models.py:255-261`. |
-
-### Pautas, configuração e inteligência
-
-| ID | Pergunta | Camada | Disposição e sítio vivo |
-|---|---|---|---|
-| PA03 | Que universo compara pago e devido e em qual grupo cai a pessoa? | 2/3 | **[nao verificado].** O comando mede lista explícita e o corretor de folgas mede competências afetadas pela edição. Ambos consultam o recálculo de fechamento. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-144`, `app/escala/folgas.py:794-853`. |
-| PA10 | Quando gravar leitura, conclusão automática ou cancelamento? | 3 | **Permanece** pela oferta de cancelamento. A view repete `not p.feito_em` no universo que a porta já verifica. `app/pautas/views.py:58`, `app/pautas/services.py:322-338,352-371`. |
-| CF02 | Que elos rodam depois da raiz, com qual ordem? | 3 | **Permanece** no componente de ordenação. A sombra reconstrói o percurso dos gatilhos cuja ordem deve acompanhar a cadeia real. `app/config/crons.py:1962-2007,2077-2095`. |
-| IN06 | Que datas e empresa o painel aceita ou assume? | 3 | **Permanece.** Autoridade devolve `data_fim`, mas o template transmite `hoje`, podendo alterar o recorte do detalhe. `app/inteligencia/views.py:32-51,72,240,517`, `app/templates/inteligencia/index.html:33,255`. |
-| IN07 | Quais valores de VA e VT compõem total e detalhe? | 3 | **Permanece.** VT repete `custo_mensal` e VA possui duas fórmulas respondedoras do custo. `app/colaboradores/models.py:821-826`, `app/inteligencia/views.py:152-160,460-481`. |
-| IN08 | Que indicadores e limites de jornada entram no detalhe e PDF? | 3 | **Permanece.** Limiar de extras acima de dez horas repetido no painel e detalhe. `app/inteligencia/views.py:126,388`. |
-
-### Fichas c5
-
-| ID | Pergunta | Camada | Disposição e sítio vivo |
-|---|---|---|---|
-| H15 | Quantos minutos fixos de HE declara a escala? | 1, autoridade | **Permanece.** O produtor de DNA repete a conversão do juiz e é efetivamente chamado pela porta da célula. Camada formal do produtor [nao verificado]. `app/escala/models.py:319-333`, `app/ponto/management/commands/gerar_celulas.py:128-131,349`, `app/ponto/portas/celula.py:1419,1471,1480`. |
-| NE2 | Qual é a data-limite da âncora do vínculo? | 1, com caminho consumidor 3 | **Permanece.** Dois respondedores da mesma expressão. `app/escala/models.py:1113`, `app/escala/services/fase_na_tela.py:23-25`. |
-| NC4 | Qual resposta admite validação em lote sob trava? | 3 | **Permanece.** O comando usa o juiz genérico, que classifica em A escolha afirmativa classificada em C pelo juiz específico do lote. `app/chamados/juizes.py:2244-2257`, `app/chamados/services/validacao.py:1347-1383`, `app/chamados/management/commands/validar_classe_a.py:41,79-82`. |
-| NK25 | Quando a associação do código é inequívoca e qual unidade fica? | 3 | **Permanece.** O PDF escolhe descrição arbitrariamente quando a associação é ambígua e a FK está ausente. `app/folha/rubricas.py:11-31`, `app/folha/pdf_export.py:86-101`, `app/folha/models.py:54-61,261-277`. |
-| NK28 | Quando a tentativa é falha, divergente ou zero? | 2/3 | **[nao verificado].** Leitor atual consome `estado_da_porta`. Ocorrência do R histórico e cura correspondente sem prova. `app/folha/porta_export.py:1237-1254,1367,1428-1434`, `app/docs/RELATO.md:1790`. |
-| NK30 | Como repartir vigências e combinar resultados? | 2/3 | **Saiu.** Ambos os caminhos consultam `apurar_por_fatia`. O ramo sem vigência preserva o universo de batidas da tela por corte explícito. `app/ponto/services/fechamento.py:167-209,991-994`, `app/ponto/services/espelho.py:1223-1246`. Commit específico posterior ao P0 [nao verificado]. |
-| NK31 | Quando aplicações empatam e qual consequência? | 3 | **Permanece.** A apresentação considera todas as aplicações ativas, mas o juiz exige vigência na competência. `app/core/services/aplicacao_convencao.py:51-64`, `app/core/regua_cct.py:254-274`, `app/templates/core/config/aplicacoes.html:47-51,67-71`. |
-
-**Conferência do subtotal:** 22 + 2 + 4 + 7 = **35**.
-
-HL19 permanece uma remissão a HL31, conforme x_2, e a divergência do CSV continua demonstrada em `app/holerite/views.py:1079`.
-
-## 3. Casamento das nove perguntas do x_1
-
-| Pergunta | Correspondência no lote nominal | Prova viva |
-|---|---|---|
-| Pode agendar férias? | **FE05, mesma** | `app/ferias/models.py:234`, `app/templates/ferias/saldo.html:46` |
-| Quem pertence ao filtro da célula? | **HL31, mesma** | `app/holerite/views.py:434,1079` |
-| Silêncio continua vigente? | **TELA-26, nova perante as 35** | `app/chamados/models.py:561-565`, `app/templates/chamados/partials/_busca_arquivados.html:48` |
-| Quais batidas apuráveis determinam a última marca viva? | **Nova perante as 35** | `app/ponto/turnos.py:2992-3024`, `app/colaboradores/services/ficha.py:145`, `app/ponto/services/deslogados.py:174-175` |
-| Já aderiu ao ponto? | **AP28, mesma componente** | `app/ponto/services/adesao.py:48-65`, `app/api/views_mensageria.py:1254-1263`, `app/ponto/services/faltas_de_hoje.py:55`, `app/ponto/services/deslogados.py:161` |
-| Período está vencido? | **TELA-49, nova expressão de apresentação perante as 35**, relacionada ao estado selecionado em FE25 | `app/ferias/models.py:98-105`, `app/templates/relatorios/ferias_vencendo.html:50-53` |
-| Período está vencendo nos próximos 60 dias? | **FE25 / TELA-107, mesma componente** | `app/ferias/views.py:65`, `app/relatorios/services.py:319,352`, `app/ferias/models.py:255-261` |
-| Pode enviar para confirmação? | **Nova perante as 35** | `app/ferias/views.py:946-956`, `app/templates/ferias/_secao_colab.html:124-125` |
-| Pode oferecer cancelamento normal? | **FE08, mesma** | `app/ferias/models.py:340-341`, `app/templates/ferias/saldo.html:70-77` |
-
-**Subtotal do casamento:** cinco correspondências com o lote nominal e quatro perguntas adicionais. O inventário nominal das demais 588 fichas da P0 permanece [nao verificado]. Portanto, a novidade perante toda a P0 permanece [nao verificado].
-
-## 4. NE2
-
-| Elemento | Identificação |
-|---|---|
-| Pergunta | Qual é a data-limite admissível da âncora? |
-| Autoridade | `EscalaColaborador.recusa_ancora_futura`, que calcula o limite em `app/escala/models.py:1085-1118`. |
-| Respondedor redundante | `teto_da_ancora(hoje, data_inicio)`, função autônoma que devolve a mesma data em `app/escala/services/fase_na_tela.py:23-25`. |
-| Leitor direto do redundante | `ancora_da_marcacao`, `app/escala/services/fase_na_tela.py:28-37`. |
-| Leitores indiretos | `fase_sugerida`, `app/escala/services/fase_na_tela.py:72,86`, e `app/colaboradores/views_fase.py:60,64,119-134`. |
-| Leitores da autoridade | `app/colaboradores/services/vinculo.py:162-165`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:185-189`. |
-| Apresentação | `app/templates/colaboradores/partials/_fase_12x36.html:19,26,34,38,43`, `app/templates/colaboradores/painel_vinculo.html:172-174`. |
-
-**Classificação:** pergunta elementar de camada 1, com segundo respondedor utilizado pelo caminho de camada 3. A identidade é contada uma vez, na camada 1. `app/escala/models.py:1113`, `app/escala/services/fase_na_tela.py:23-37`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:24`.
-
-Consumidores dinâmicos ou externos [nao verificado].
-
-## 5. Camada 0 — revisão do censo anterior
-
-O x_4 demonstra irregularidades de escrita que o x_1 deixou fora do placar. A L-007 exige escritor canônico por estado. `app/docs/LEIS.md:65`.
-
-| Pergunta violada | Escritores vivos | Ficha |
-|---|---|---|
-| Quando ocorreu o primeiro visto do holerite? | `app/holerite/views.py:1296`, `app/api/views.py:1239-1240` | HL26 / AP12 |
-| Quando foi registrada a ciência? | `app/holerite/views.py:1533-1537`, `app/api/views.py:1287-1291` | HL28 / AP13 |
-| Quando houve aviso bem-sucedido do holerite? | `app/holerite/servicos.py:112-114`, `app/holerite/views.py:1762-1772`, `app/holerite/management/commands/lembrar_holerites.py:94-104` | Adicional ao lote de 35 |
-
-**Camada 0 = 3 perguntas violadas, envolvendo sete sítios de escrita.**
-
-O universo examinado compreende as 12 perguntas factuais do x_1, acrescidas de primeiro visto e aviso de holerite. Das 14, três possuem irregularidade comprovada. As outras onze correspondem aos fatos abaixo, nos sítios examinados.
-
-| Fato | Referência |
-|---|---|
-| Batida | `app/ponto/models.py:25-72`, `app/ponto/registro_batida.py:171-230` |
-| Publicação de holerite | `app/holerite/models.py:103-123`, `app/holerite/motor.py:490-510` |
-| Lote de holerites | `app/holerite/models.py:7-30` |
-| TXT entregue | `app/folha/models.py:75-101,145-188` |
-| Célula editada | `app/escala/models.py:1793-1801,1837-1861` |
-| Ausência | `app/ponto/models.py:665-779` |
-| Vínculo | `app/escala/models.py:1007-1039` |
-| Histórico do vínculo | `app/colaboradores/models.py:548-582` |
-| Tipo de escala | `app/escala/models.py:23-79` |
-| Folga pontual | `app/escala/models.py:1740-1763`, `app/ponto/precedencia.py:226-250`, `app/escala/alimentacao.py:83-104` |
-| Silêncio do chamado | `app/chamados/models.py:104,561-565` |
-
-Duas questões de escrita ainda merecem classificação:
-
-- Publicação avulsa e incremental, com identidade dos atos [nao verificado]. `app/holerite/views.py:1169-1201`, `app/holerite/motor.py:433-510`.
-- Leitura e conclusão de pauta, com operações humanas e automáticas numa mesma porta. A equivalência de seus atos para efeito da contagem permanece [nao verificado]. `app/pautas/services.py:245-319`, `app/pautas/tests/test_contract_um_escritor.py:18-19,35-60`.
-
-## 6. Camada 3 — contador fechado do universo reconciliado
-
-Às nove perguntas do x_1 somam-se as seguintes quinze, deduplicadas pelos sítios e perguntas comprovados.
-
-| Pergunta adicional | Ficha | Prova |
-|---|---|---|
-| Opção de hora ofertável | AP20 | `app/api/views.py:2480-2487` |
-| Universo de documentos e ciência | HL07 | `app/holerite/matriz.py:154-160,262-265` |
-| Prova de entrega para oferecer ciência | HL27 | `app/templates/holerite/meus.html:49-55` |
-| Elegibilidade de exclusão de período | FE07 | `app/ferias/services.py:881-894` |
-| Elegibilidade da correção administrativa | FE09 | `app/ferias/services.py:695-696` |
-| Oferta de cancelamento de pauta | PA10 | `app/pautas/views.py:58` |
-| Ordem dos elos encadeados | CF02 | `app/config/crons.py:2077-2095` |
-| Recorte temporal do painel | IN06 | `app/inteligencia/views.py:32-51`, `app/templates/inteligencia/index.html:255` |
-| Custo do VT | IN07 / CO18 / CO48 | `app/inteligencia/views.py:152,460`, `app/colaboradores/models.py:821-826` |
-| Custo do VA | IN07 | `app/inteligencia/views.py:155-160,474-481` |
-| Limiar de alerta de HE | IN08 | `app/inteligencia/views.py:126,388` |
-| Elegibilidade da validação em lote | NC4 | `app/chamados/management/commands/validar_classe_a.py:41`, `app/chamados/services/validacao.py:1347-1383` |
-| Associação de rubrica no PDF | NK25 | `app/folha/pdf_export.py:86-101` |
-| Consequência do empate de aplicações | NK31 | `app/core/services/aplicacao_convencao.py:51-64`, `app/core/regua_cct.py:254-274` |
-| Competência pré-selecionada | Pendência já registrada | `app/core/juizes.py:837-838`, `app/folha/views.py:100-109`, `app/ponto/janelas.py:36-45,72-75` |
-
-A última pendência possui contraprova estática. Em empresa com corte dia 21, no dia 21/12 a competência corrente termina em janeiro, enquanto o seletor assume dezembro. `app/ponto/janelas.py:22-45`, `app/folha/views.py:100-103`.
-
-**Camada 3 = 9 + 15 = 24 perguntas violadas.** IN07 contribui com duas perguntas componentes independentes, VT e VA. NE2 está reservado à camada 1 e H15 aguarda classificação do produtor derivado. `app/inteligencia/views.py:152-160,460-481`, `app/escala/services/fase_na_tela.py:23-25`, `app/ponto/management/commands/gerar_celulas.py:128-131`.
-
-## 7. Totais por camada
-
-| Camada | Contador comprovado | Universo contado |
-|---|---:|---|
-| 0 — Fato cru | **3** | Perguntas de escrita comprovadamente violadas entre os 14 fatos e carimbos examinados. |
-| 3 — Consumidor | **24** | União deduplicada das nove perguntas do x_1, das violações consumidoras demonstradas na reconciliação das 35 e da competência pré-selecionada. |
-| **Total C0 + C3** | **27** | As 27 perguntas individualizadas nas seções 3, 5 e 6. |
-
-O contador fecha sobre esse universo nominal comprovado. A cobertura exaustiva das 623 fichas da P0 e de todos os escritores e consumidores da aplicação permanece [nao verificado]. O P0 registrou 1.031 faces em 623 fichas. `app/docs/RELATO.md:90,503,4332`.
-
-## 8. Reservado para depois do pouso da jp4 [nao verificado]
-
-- Extrair as arestas proibidas, ciclos, respondedores redundantes e recalculadores efetivamente encontrados pela guarda. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:69-78`.
-- Reconciliar as 101 de 103 perguntas classificadas na P3a, o passivo de `status_do_dia_lavrado` e as 175 arestas da P3d, com uma proibida registrada e zero cicl
-
-[truncado em 20000 de 20887 caracteres]
-
-## 21/12 10:12 · sessao eafd1aef3baf · - · - · origem=Ronald (tmux)
-
-**16 fichas reconciliadas nominalmente.** 6 permanecem, 1 saiu, 4 duplicam outras fichas e 5 têm comprovação semântica pendente.
-
-| ID | Camada do sítio | Disposição e prova |
-|---|---:|---|
-| CO18 | 3 | Duplicada de IN07. Os dias úteis já vêm da autoridade. O recálculo é do custo mensal de VT. `app/inteligencia/views.py:148,152,452,460`, `app/colaboradores/models.py:821-826,993-1006` |
-| CO45 | 3 | [nao verificado]. CSV por competência e ativos, consulta pessoal de todas as competências. `app/colaboradores/views.py:2044-2046,2072` |
-| CO48 | 3 | Duplicada de IN07 nos sítios R. `app/inteligencia/views.py:152,460`, `app/colaboradores/models.py:826` |
-| AP12 | 0 | Duplicada de HL26 quanto ao visto. A guarda de acesso distingue expressamente API e web. `app/api/views.py:1215-1218,1235-1240`, `app/holerite/views.py:1236-1249,1296` |
-| AP13 | 0 | Duplicada de HL28. `app/api/views.py:1274-1291`, `app/holerite/views.py:1521-1537` |
-| AP20 | 3 | Permanece. Opções de hora filtradas pelo consumidor, repetindo a recusa de `OUTRO_MOTIVO`. `app/api/views.py:2480-2487,2500`, `app/chamados/services/disputa_emissao.py:1604-1622` |
-| AP24 | 3 | [nao verificado]. Agregação de prontidão por snapshot ou consulta ao juiz, sem equivalência indevida demonstrada. `app/api/views_mensageria.py:206-245,261-314`, `app/inteligencia/calculadores.py:182-235` |
-| AP28 | 3 | [nao verificado]. Ausência de código e validade numérica são perguntas distintas. Adesão já consulta sua autoridade. `app/api/views_mensageria.py:1234-1263,1289-1302`, `app/colaboradores/services/cadastro.py:53-60`, `app/folha/export.py:989-997` |
-| RL09 | 3 | Saiu pela LIMPEZA-1. Script removido e ausência de medição preservada nos leitores. `app/docs/LAPIDES.md:1010`, `app/docs/CORTES.md:747`, `app/folha/porta_export.py:691-700`, `bin/placar_code.sh:330-332` |
-| RL18 | 3 | [nao verificado]. Escolha explícita de IDs distinta da seleção por situação. `app/relatorios/views.py:1263-1269`, `app/relatorios/services.py:124-130,247`, `app/relatorios/lote_espelho.py:200-208` |
-| HL07 | 3 | Permanece. Matriz conta pessoa com documento sem ciência, resumo/drawer considera primeira sequência. Primeira assinada e segunda sem ciência produzem âmbar e zero pessoas sem ciência no resumo. `app/holerite/matriz.py:59-76,154-160,207,262-265,455-475`, `app/holerite/views.py:295-305`, `app/templates/holerite/_quadrinho_celula.html:13-15` |
-| HL23 | 1/2 | [nao verificado]. Guardas vivas, mas publicação incremental e substituição avulsa são atos distintos. `app/holerite/views.py:1169-1201`, `app/holerite/motor.py:433-448,490-510` |
-| HL26 | 0 | Permanece. Dois escritores do primeiro visto. `app/holerite/views.py:1296`, `app/api/views.py:1239-1240` |
-| HL27 | 3 | Permanece na oferta da ciência. JS habilita por clique, independentemente da prova que o servidor consulta. `app/templates/holerite/meus.html:24-36,49-55`, `app/holerite/views.py:1486-1503,1526` |
-| HL28 | 0 | Permanece. Dois escritores da assinatura. `app/holerite/views.py:1533-1537`, `app/api/views.py:1287-1291` |
-| HL31 | 3 | Permanece. CSV diverge do filtro universal. `app/holerite/views.py:397-413,434,1079`, `app/holerite/matriz.py:379-380` |
-
-**Camada 0 adicional.** O carimbo de aviso do holerite possui três escritores vivos. `app/holerite/models.py:134-135`, `app/holerite/servicos.py:112-114`, `app/holerite/views.py:1762-1772`, `app/holerite/management/commands/lembrar_holerites.py:94-104`. A operação representa um push entregue ao titular. As rotas estão em `app/holerite/urls.py:14-15,39`. A execução automática do lembrete em produção permanece [nao verificado], conforme `app/config/crons.py:1495`.
-
-Total comprovado neste recorte, fora das perguntas de outros exploradores, de três perguntas violadas de C0 — visto, assinatura e aviso — e quatro de C3 — AP20, HL07, HL27 e HL31.
-
-_6153 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6155 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

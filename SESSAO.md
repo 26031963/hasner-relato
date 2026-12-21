@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 11:11:42.** Transcript: `04160704-77ea-4637-a3c5-1c42405c7576.jsonl` (1.5 MB). Acoes na janela: **55**.
+**Medido em 21/12/2026 11:16:45.** Transcript: `04160704-77ea-4637-a3c5-1c42405c7576.jsonl` (1.7 MB). Acoes na janela: **59**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 11:12:34 | Bash |  | `bash bin/handoff_sessao.sh > /dev/null 2>&1; echo rc=$?; T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1] p='app/docs/RELATO.md'; s=open(p).read() linha=(f'PAREI: ! CLEAR \| espera Ronald -- (21/12 {T}) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Seguem sozinhos com rc em arquivo: ' 'DIA lei_ga3gb (Codex: PK72 D7xC3 + 5 fixtures do gb + briefs ga4/gb2) e volta_gdb -> verif_ ...` |
+| 11:12:23 | Bash |  | `D=logs/DIA-DA-BATIDA-JUIZ-UNICO; L=$D/lei_ga3gb; cat > $L/q.md <<'EOF' PAPEL: leitura. Obra DIA-DA-BATIDA-JUIZ-UNICO, grupos (a) e (b) do DIA-EM-PARALELO. LEI-PELO-CODEX item (a): responda pela LEI VIVA (LEIS.md, CORTES.md, BACKLOG.md, CLAUDE.md zonas inviolaveis e juiz unico; laudos so como fatos), com arquivo:linha, ANTES de qualquer pergunta subir ao Ronald. (1) ga3 (x_2 secao 2, diff nao commi ...` |
+| 11:11:56 | Bash |  | `D=logs/DIA-DA-BATIDA-JUIZ-UNICO; L=$D/lei_ga3gb; mkdir -p $L; WA=/home/ronald/wt-codex-dia-da-batida-juiz-unico-074844; WB=/home/ronald/wt-codex-dia-da-batida-juiz-unico-074846; git -C $WA log --oneline -1; git -C $WA status --short \| head -5; git -C $WB log --oneline -1; git -C $WA diff 93dbb012052292daed8153787a307b055886691f > $L/x_1_diff_ga3_nao_commitado.patch; wc -l $L/x_1_diff_ga3_nao_comm ...` |
+| 11:11:43 | Bash |  | `D=logs/DIA-DA-BATIDA-JUIZ-UNICO; grep -n -E '^#\|^# mut:\|^```' $D/mutantes_gb/r.md \| head -40; awk '/^## 2/,0' $D/mutantes_gb/r.md \| head -60 \| cut -c1-600; cat $D/mutantes_gb/q.md \| cut -c1-900; grep -oE 'wt-[a-z0-9-]+' $D/construtor_gb/lanca.sh 2>/dev/null \| head -1; ls -d /home/ronald/wt-codex-dia-da-batida-juiz-unico-*` |
 | 11:11:38 | Bash |  | `uptime; nproc; cat logs/DIA-DA-BATIDA-JUIZ-UNICO/recorte_gd/comum.sh \| cut -c1-900; echo; cat logs/DIA-DA-BATIDA-JUIZ-UNICO/recorte_gd/fila.sh \| cut -c1-600; ls logs/DIA-DA-BATIDA-JUIZ-UNICO/recorte_gd/mut; grep -n -iE 'teto\|volta' logs/DIA-DA-BATIDA-JUIZ-UNICO/construtor_ga3/brief.md \| head -8 \| cut -c1-300` |
 | 11:11:28 | Bash |  | `D=logs/DIA-DA-BATIDA-JUIZ-UNICO; sed -n 59,83p $D/construtor_ga3/r.md \| cut -c1-700; sed -n 189,260p $D/construtor_ga3/r.md \| cut -c1-500; git -C $(grep -oE '/home/ronald/wt-[^ ]+' $D/construtor_ga3/lanca.sh \| head -1) log --oneline -2 2>/dev/null; grep -oE '/home/ronald/wt-[^ "]+' $D/construtor_ga3/lanca.sh \| head -2` |
 | 11:11:26 | Bash |  | `D=logs/DIA-DA-BATIDA-JUIZ-UNICO; grep -n '^#' $D/construtor_ga3/r.md; awk '/^### [3-9]\|^## /&&NR>5{p=1} p' $D/construtor_ga3/r.md \| head -80 \| cut -c1-500` |
