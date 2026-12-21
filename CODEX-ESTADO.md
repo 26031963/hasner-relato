@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 08:27** · publicado em **21/12/2026 08:27** (UTC-3)
+> Ultima resposta processada: **21/12/2026 08:31** · publicado em **21/12/2026 08:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 08:31 · sessao fa8a31ea7b04 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+## DIA-DA-BATIDA-JUIZ-UNICO — B2
+
+**Cura construída na cópia, com certificação pendente.**
+
+Base confirmada: `5a7e7f6c67165aa3a22b6d55a1c6550c042a6632`. Alterados os 11 arquivos autorizados, conforme `git diff --name-only`. O SHA da cura depende do commit pelo wrapper.
+
+### Entrega
+
+| Sítio | Cura |
+|---|---|
+| Cartório | Piso de adesão pelo dia atribuído à primeira PK apurável. `cartorio.py:1430` |
+| Núcleo | Dia atribuído obrigatório nos pares julgados. Ausência declara cobertura incompleta. `nucleo.py:115` |
+| Alimentação | Recusa de rubricas com períodos sem dia atribuído. `alimentacao.py:440` |
+| DiaPago | Recusa antes da substituição da lavratura quando falta autoridade. `dia_pago.py:112,376` |
+| Testemunhas | Ausência declarada na comparação espelho–DiaPago e na medição do teto de HE. `porta_export.py:115,351` |
+
+**Baixa efetiva de três J:** 30 → 27. O segundo instrumento passou de B1=44 para 43 e de 47 para 46 derivações. `test_contract_no_batida_date.py:407`, `test_medida_turno_do_par.py:131-132`. [nao verificado]
+
+### RED e mutantes
+
+Execuções com `PYTHONDONTWRITEBYTECODE=1 python3 -`, carregando as funções reais em memória e substituindo as dependências de infraestrutura indisponíveis.
+
+| Caso | Base | Cura | Mutante |
+|---|---|---|---|
+| Cartório, ambas as marcas em D+1 | Piso D+1 | Piso D | Restaurar primeira marca pela data civil reproduz D+1. `test_pisos_adesao_f5.py:134` |
+| Núcleo, dia ausente | 2 falhas | 4 testes OK | Restaurar derivação civil ou aceitar pares sem dia. Mutantes vermelhos. `test_e6_oraculo_julga_impar.py:151-187` | [nao verificado]
+| Alimentação, cobertura incompleta | 1 falha | 1 OK | Remover guarda de `sem_dia_da_jornada`. Vermelho. `test_e6_oraculo_julga_impar.py:188` |
+| DiaPago, mapa ausente | 4 subcasos vermelhos | 3 testes OK | Restaurar `_dia_de` pela entrada civil. Vermelho. `test_o116_lavratura_le_o_dia_do_motor.py:53-69` | [nao verificado]
+| Testemunhas | 2 falhas | 2 OK | Restaurar o dia civil. Ambas vermelhas. `test_o116_lavratura_le_o_dia_do_motor.py:71-103` |
+| Lavratura, ORM em memória | 4 subcasos vermelhos | 2 testes OK | Restaurar dia civil. 5 falhas, incluindo a atribuição das rubricas. `test_dia_pago_soma.py:297-345` | [nao verificado]
+
+O caso integrado do cartório e a preservação da lavratura em banco real permanecem **[nao verificado]**.
+
+### Verificações
+
+- Catracas em memória — `Ran 54 tests`, `OK`.
+- Pareamento reservado do oráculo — `Ran 7 tests`, `OK`.
+- Sintaxe dos 11 Python alterados e `git diff --check` — aprovados.
+- Ruff — `ruff: command not found`.
+- Módulos solicitados — tentativa na base e na cura interrompida por `ModuleNotFoundError: No module named 'django.core'`. `manage.py:11`.
+
+Comando dos módulos:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
+  ponto.tests.test_pisos_adesao_f5 \
+  ponto.tests.test_e6_oraculo_julga_impar \
+  ponto.tests.test_o116_lavratura_le_o_dia_do_motor \
+  ponto.tests.test_dia_pago_soma \
+  ponto.tests.test_contract_no_batida_date \
+  core.tests.test_medida_turno_do_par --noinput
+```
+
+### Pendências para a junção
+
+- Adequar os fixtures externos que ainda entregam pares ou períodos sem dia atribuído. `test_calculador_regras.py:171,187`, `test_o140_furo_lavrado.py:81,97,107,157,160,171,175`, `folha/tests/test_porta_do_export.py:502`.
+- A apropriação dos órfãos permanece na raia cl1d. `fechamento.py:1076-1081`.
+- DIFF de impacto das competências 10, 11 e 12, suíte inteira, revisão Code e opus final **[nao verificado]**. [nao verificado]
+
+### Linha para o commit [nao verificado]
+
+```text
+LEI-AKITA: origem=cartorio._julgar_colab_corpo/nucleo.minutos_do_oraculo/dia_pago._dia_de, testemunha=dia_das_batidas/ResultadoMes.dia_da_jornada, RED=test_pisos_adesao_f5/test_e6_oraculo_julga_impar/test_o116_lavratura_le_o_dia_do_motor/test_dia_pago_soma, quem-mais-le=processar_cartorio/julgar_celula/diff_calculador/periodo_do_dia/fechamento/porta_export, juizes novos=0, padrao=Duplicated business logic / logic drift
+```
+
+Censo dos leitores em `processar_cartorio.py:69`, `cartorio.py:2498`, `diff_calculador.py:448-451`, `periodo.py:350`, `fechamento.py:1231,1466,1523` e `porta_export.py:109,351`. Padrão registrado em `docs/GLOSSARIO.md:28`.
+
+**Estado: construção entregue, aguardando certificação e junção.**
 
 ## 21/12 08:27 · sessao e1c8846a1d0a · EC141-JORNADA-42H-1012-1110 · leitura · origem=Code
 
@@ -2398,530 +2469,4 @@ Registrar na E4D a janela consulta–prefetch aceita pelo aval 2112-0745. (`app/
 
 Novo SHA, RED-CERTO pelo GET, inteira e opus final permanecem **[nao verificado]**, sujeitos à execução pelo Code. O commit ficou a cargo do wrapper, conforme as restrições expressas do despacho. [nao verificado]
 
-## 21/12 08:13 · sessao 4a64ebd5a5b7 · NOTURNO-NAO-APURADO · leitura · origem=Code
-
-RESUMO: verde | proximo: rodar a sonda | onde: app/ponto/services/fechamento.py:648
-
-```python
-import json
-from collections import Counter, defaultdict
-from contextlib import ExitStack
-from datetime import timedelta
-from types import SimpleNamespace
-from unittest.mock import patch
-
-from django.db import connection, transaction
-from django.utils import timezone
-
-from escala.servico_jornada import turno_cruza_meia_noite
-from escala.utils import marcos_dna_periodo
-from folha.export import _rubricas_map
-from folha.models import ExportacaoDominio
-from ponto import motor_calculo_v2 as motor
-from ponto.calculador.nucleo import periodos_do_resultado
-from ponto.calculador.regras import particionar_ft
-from ponto.janelas import janela_fechamento, periodo_apuracao
-from ponto.models import DiaPago, FechamentoMensal
-from ponto.services import fechamento
-from ponto.turnos import _data_do_turno
-
-MES, ANO = 12, 2026
-INI, FIM = periodo_apuracao(MES, ANO, 21)
-EPS = 0.00001
-MINIMO_LEGAL = 0.6  # 0,01 hora; app/docs/RELATO.md:13115
-
-FONTE_REGRA = (
-    "app/docs/CORTES.md:755; app/docs/CORTES.md:766; "
-    "app/ponto/motor_calculo_v2.py:1089"
-)
-
-
-def emitir(tipo, dados, fonte):
-    print(tipo, json.dumps(
-        dict(dados, fonte=fonte),
-        ensure_ascii=False, default=str, sort_keys=True,
-    ))
-
-
-def suspeita_d1(m, dia, p):
-    # Triagem conservadora pela geometria da vespera.
-    # app/ponto/turnos.py:255 e :1241.
-    _, dia_juiz = m._dia_do_turno_do_par(p.entrada)
-    if dia_juiz is not None and dia_juiz != dia:
-        return "D+1: divergencia de dia do turno [nao verificado]"
-
-    if p.saida is None or timezone.localdate(p.entrada) != dia:
-        return None
-
-    ontem = dia - timedelta(days=1)
-    previsto = m._previsto_do_dia(ontem)
-    if previsto is None:
-        return "insumo da vespera indisponivel [nao verificado]"
-    if previsto <= 0:
-        return None
-
-    marcos = marcos_dna_periodo(
-        m._colab_do_calculo, ontem, ontem,
-        celulas=m.celulas_alimentadas,
-    ).get(ontem)
-
-    if not marcos:
-        leitor = getattr(m, "_marcos_do_dia_fn", None)
-        marcos = leitor(ontem) if callable(leitor) else None
-
-    if not marcos or not all(marcos[:2]):
-        return "marcos da vespera indisponiveis [nao verificado]"
-
-    if turno_cruza_meia_noite(*marcos[:2]):
-        dia_geometrico = _data_do_turno(
-            SimpleNamespace(timestamp=p.entrada),
-            marcos[:2],
-            SimpleNamespace(timestamp=p.saida),
-        )
-        if dia_geometrico == ontem:
-            return "D+1: possivel fragmento da vespera [nao verificado]"
-
-    return None
-
-
-def apurar(colab, agora):
-    intervalos = {}
-    janelas = {}
-    mudancas = {}
-    apuracoes = []
-
-    bloquear = motor.MotorBase._dia_sem_previsto_fora_da_janela
-    janela_original = motor.MotorBase._janela_do_dia
-    compor = fechamento.apurar_por_fatia
-
-    def observar_janela(self, entrada, saida=None):
-        j = janela_original(self, entrada, saida)
-        janelas[id(self), entrada, saida] = (self, j)
-        return j
-
-    def observar_periodo(original):
-        def calcular(self, entrada, saida, intervalos=(), **kwargs):
-            pausas = tuple(intervalos or ())
-            p = original(self, entrada, saida, pausas, **kwargs)
-            registro_pausas[id(p)] = (p, pausas)
-            return p
-        return calcular
-
-    registro_pausas = intervalos
-
-    def observar_bloqueio(self, dia, entrada, p):
-        antes = len(self._sem_previsto_fora)
-        legal = float(p.minutos_noturnos_legais or 0)
-        e, s = p.efetivo_entrada, p.efetivo_saida
-
-        bloquear(self, dia, entrada, p)
-
-        motivos = []
-        if len(self._sem_previsto_fora) != antes:
-            if self.eh_feriado(dia):
-                return
-            caso, novo = "folga", legal
-        else:
-            if not (p.entrada and e and s
-                    and p.entrada < e and p.entrada < s):
-                return
-
-            caso, novo = "entrada", None
-            registro = intervalos.get(id(p))
-            janela = janelas.get((id(self), p.entrada, p.saida))
-            j = janela[1] if janela and janela[0] is self else None
-
-            if j is None:
-                motivos.append("janela original indisponivel")
-            else:
-                if j["dia"] != dia:
-                    motivos.append("D+1: dia da janela diverge da apuracao")
-                if not (
-                    isinstance(self, (motor.Motor12x36, motor.MotorComercial))
-                    and self.CAUDA_DO_TURNO_QUE_CRUZA_NO_TRABALHADO
-                    and turno_cruza_meia_noite(j["hi"], j["hf"])
-                ):
-                    motivos.append("fora do alcance do aval 1915")
-
-            if registro and registro[0] is p:
-                pausas = self._intervalos_na_janela(
-                    p.entrada, s, registro[1],
-                )
-                _, novo = self.calcular_noturnas(p.entrada, s, pausas)
-            else:
-                motivos.append("pausa original indisponivel")
-
-        decisoes = getattr(self, "_he_decisoes", None)
-        estado = (
-            "incerto" if decisoes is None
-            else decisoes.get(dia) or "pendente"
-        )
-
-        if estado not in ("nao", "pendente"):
-            motivos.append("decisao HE incerta ou incompatível")
-
-        # Analisa a vespera somente para candidatos a deficit.
-        if novo is None or novo - float(p.minutos_noturnos_legais or 0) > EPS:
-            risco = suspeita_d1(self, dia, p)
-            if risco:
-                motivos.append(risco)
-
-        mudancas[id(p)] = {
-            "periodo": p,
-            "caso": caso,
-            "novo": novo,
-            "estado": estado,
-            "fator": self.fator_hora_noturna,
-            "motivos": motivos,
-        }
-
-    def observar_composicao(*args, **kwargs):
-        ap = compor(*args, **kwargs)
-        if (args[0].pk == colab.pk
-                and kwargs.get("competencia") == (ANO, MES)
-                and kwargs.get("carregar_bordas_da_geometria")):
-            apuracoes.append(ap)
-        return ap
-
-    with ExitStack() as patches:
-        for classe in (
-            motor.Motor12x36,
-            motor.MotorTurnoPartido,
-            motor.MotorComercial,
-        ):
-            patches.enter_context(patch.object(
-                classe, "calcular_periodo",
-                observar_periodo(classe.calcular_periodo),
-            ))
-
-        patches.enter_context(patch.object(
-            motor.MotorBase, "_janela_do_dia", observar_janela,
-        ))
-        patches.enter_context(patch.object(
-            motor.MotorBase, "_dia_sem_previsto_fora_da_janela",
-            observar_bloqueio,
-        ))
-        patches.enter_context(patch.object(
-            fechamento, "apurar_por_fatia", observar_composicao,
-        ))
-
-        mensais = fechamento.recalcular_fechamento_mes(
-            MES, ANO,
-            empresa_id=colab.empresa_id,
-            colaborador_ids=[colab.pk],
-            somente_leitura=True,
-            lavrar_dias_pagos=False,
-            retornar_objeto=True,
-            calcular_devido=True,
-            propagar_falha=True,
-            agora=agora,
-        )
-
-    if colab.pk not in mensais or len(apuracoes) != 1:
-        return None
-
-    return mensais[colab.pk], apuracoes[0], mudancas
-
-
-def linhas(colab, leitura, rubrica):
-    mensal, ap, mudancas = leitura
-    r = ap.resultado
-
-    _, feriados, _ = particionar_ft(
-        colab, r, ap.contexto_por_periodo_ft, {},
-        competencia=(ANO, MES),
-    )
-    promovido = {
-        id(f.periodo): f.minutos_noturnos_legais for f in feriados
-    }
-
-    por_dia = defaultdict(list)
-    atuais = defaultdict(float)
-    pares = Counter()
-
-    for p in periodos_do_resultado(r):
-        dia = r.dia_da_jornada[id(p)]
-        por_dia[dia].append(p)
-        atuais[dia] += float(
-            promovido.get(id(p), p.minutos_noturnos_legais) or 0
-        )
-        if p.saida is not None:
-            pares[p.entrada, p.saida] += 1
-
-    lavra = defaultdict(list)
-    for dia, tipo, horas in DiaPago.objects.filter(
-        colaborador=colab, mes=MES, ano=ANO, versao="motor",
-    ).values_list("data", "tipo", "horas_noturnas"):
-        if tipo == DiaPago.TIPO_DIA:
-            lavra[dia].append(float(horas or 0) * 60)
-
-    gravado = FechamentoMensal.objects.filter(
-        colaborador=colab, mes=MES, ano=ANO,
-    ).first()
-
-    total_lavra = round(sum(sum(v) for v in lavra.values()) / 60, 2)
-    concilia_mes = (
-        gravado is not None
-        and abs(total_lavra - float(gravado.horas_noturnas or 0)) < EPS
-        and abs(total_lavra - float(mensal.horas_noturnas or 0)) < EPS
-    )
-
-    for dia, ps in sorted(por_dia.items()):
-        if not INI <= dia <= FIM:
-            continue
-
-        candidatos = [
-            (p, mudancas[id(p)]) for p in ps if id(p) in mudancas
-        ]
-        if not candidatos:
-            continue
-
-        motivos = {
-            motivo
-            for _, m in candidatos
-            for motivo in m["motivos"]
-        }
-        admin = set()
-
-        fechados = sorted(
-            (p.entrada, p.saida) for p in ps if p.saida is not None
-        )
-
-        if any(p.turno_aberto or p.saida is None for p in ps):
-            admin.add("par aberto: conferir batida faltante")
-
-        if (any(pares[par] > 1 for par in fechados)
-                or any(s > e2 for (_, s), (e2, _) in
-                       zip(fechados, fechados[1:]))):
-            admin.add(
-                "par repetido ou sobreposto: conferir batidas e pareamento"
-            )
-
-        if any(id(p) in promovido for p, _ in candidatos):
-            motivos.add("promocao de feriado")
-
-        pago = lavra[dia][0] if len(lavra[dia]) == 1 else None
-        if (pago is None or abs(pago - atuais[dia]) >= EPS
-                or not concilia_mes):
-            motivos.add("DiaPago/mensal sem conciliacao")
-
-        codigo = getattr(rubrica, "codigo_fopag", None)
-        if not codigo or getattr(rubrica, "tipo", None) != "horas":
-            motivos.add("rubrica adicional_noturno ausente ou unidade invalida")
-
-        delta = relogio = None
-        if all(m["novo"] is not None for _, m in candidatos):
-            parcelas = [
-                (float(m["novo"]) - float(p.minutos_noturnos_legais or 0),
-                 m["fator"])
-                for p, m in candidatos
-            ]
-            delta = sum(v for v, _ in parcelas)
-            relogio = sum(v / fator for v, fator in parcelas)
-            if any(v < -EPS for v, _ in parcelas):
-                motivos.add("variacao negativa no candidato")
-        else:
-            motivos.add("deficit nao quantificavel")
-
-        if delta is not None and abs(delta) < EPS and not (motivos or admin):
-            continue
-
-        # Categorias mutuamente exclusivas por colaborador e dia.
-        # app/docs/CORTES.md:755; app/docs/PROMPTS.md:3992.
-        motivos.update(admin)
-        confirmado = None
-
-        if any(m.startswith("D+1:") for m in motivos):
-            categoria = "EXCLUIDO"
-        elif admin:
-            categoria = "ADMIN BATIDA L-099"
-        elif motivos:
-            categoria = "EXCLUIDO"
-        elif delta <= EPS:
-            continue
-        elif delta + EPS < MINIMO_LEGAL:
-            categoria = "EXCLUIDO"
-            motivos.add("abaixo de 0,01 hora")
-            confirmado = delta
-        else:
-            categoria = "DP"
-            confirmado = delta
-
-        yield {
-            "categoria": categoria,
-            "colab_id": colab.pk,
-            "empresa_id": colab.empresa_id,
-            "data": dia,
-            "rubrica": codigo,
-            "casos": sorted({m["caso"] for _, m in candidatos}),
-            "he": sorted({m["estado"] for _, m in candidatos}),
-            "motivos": sorted(motivos),
-            "minutos_legais": confirmado,
-            "minutos_relogio": relogio if confirmado is not None else None,
-            "estimativa_bruta_nao_confirmada": (
-                delta if confirmado is None else None
-            ),
-        }
-
-
-def resumo(registros):
-    confirmados = [
-        x["minutos_legais"] for x in registros
-        if x["minutos_legais"] is not None
-    ]
-    estimativas = [
-        x["estimativa_bruta_nao_confirmada"] for x in registros
-        if x["estimativa_bruta_nao_confirmada"] is not None
-    ]
-    return {
-        "linhas_colab_dia": len(registros),
-        "colabs_distintos": len({x["colab_id"] for x in registros}),
-        "linhas_deficit_confirmado": len(confirmados),
-        "minutos_legais_confirmados": round(sum(confirmados), 6),
-        "linhas_com_estimativa_nao_confirmada": len(estimativas),
-        "minutos_legais_estimativa_bruta": (
-            round(sum(estimativas), 6) if estimativas else None
-        ),
-        "linhas_sem_estimativa": (
-            len(registros) - len(confirmados) - len(estimativas)
-        ),
-    }
-
-
-def main():
-    if connection.settings_dict["NAME"] != "sombra":
-        raise SystemExit("Esta sonda exige o banco sombra.")
-
-    agora = timezone.now()
-    registros = []
-    sem_apuracao = []
-    rubricas = {}
-
-    with transaction.atomic():
-        with connection.cursor() as cursor:
-            cursor.execute(
-                "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-            )
-
-        exportacoes = list(ExportacaoDominio.objects.filter(
-            mes=MES, ano=ANO,
-        ).values_list("pk", "empresa_id"))
-
-        emitir("EXP", {
-            "mes": MES,
-            "ano": ANO,
-            "existe": bool(exportacoes),
-            "quantidade": len(exportacoes),
-            "id_empresa": exportacoes,
-        }, "app/folha/models.py:75")
-
-        colabs = list(fechamento.universo_da_competencia(
-            MES, ANO,
-        ).select_related("empresa").order_by("pk"))
-
-        for colab in colabs:
-            empresa_id = colab.empresa_id
-
-            if janela_fechamento(MES, ANO, colab.empresa) != (INI, FIM):
-                sem_apuracao.append(colab.pk)
-                emitir("SEM_APURACAO", {
-                    "colab_id": colab.pk,
-                    "motivo": "corte da empresa diverge de 21",
-                }, "app/ponto/janelas.py:66")
-                continue
-
-            if empresa_id not in rubricas:
-                rubricas[empresa_id] = _rubricas_map(
-                    colab.empresa
-                ).get("adicional_noturno")
-
-                rub = rubricas[empresa_id]
-                emitir("RUB", {
-                    "empresa_id": empresa_id,
-                    "codigo": getattr(rub, "codigo_fopag", None),
-                    "tipo": getattr(rub, "tipo", None),
-                }, "app/folha/export.py:1154")
-
-            try:
-                with transaction.atomic():
-                    leitura = apurar(colab, agora)
-                    if leitura is not None:
-                        registros.extend(list(linhas(
-                            colab, leitura, rubricas[empresa_id],
-                        )))
-            except Exception as exc:
-                sem_apuracao.append(colab.pk)
-                emitir("SEM_APURACAO", {
-                    "colab_id": colab.pk,
-                    "motivo": type(exc).__name__,
-                    "estado": "[nao verificado]",
-                }, "app/ponto/services/fechamento.py:1562")
-                continue
-
-            if leitura is None:
-                sem_apuracao.append(colab.pk)
-                emitir("SEM_APURACAO", {
-                    "colab_id": colab.pk,
-                    "motivo": "apuracao indisponivel [nao verificado]",
-                }, "app/ponto/services/fechamento.py:991")
-
-        grupos = defaultdict(list)
-        excluidos = defaultdict(list)
-
-        for x in registros:
-            grupos[x["categoria"]].append(x)
-            if x["categoria"] == "EXCLUIDO":
-                excluidos[tuple(x["motivos"])].append(x)
-
-        emitir("COBERTURA", {
-            "inicio": INI,
-            "fim": FIM,
-            "universo": len(colabs),
-            "apurados": len(colabs) - len(sem_apuracao),
-            "sem_apuracao": len(sem_apuracao),
-            "estado": "incompleto" if sem_apuracao else "medido",
-        }, "app/ponto/services/fechamento.py:505")
-
-        emitir("TOTAL", resumo(registros), FONTE_REGRA)
-
-        for categoria in ("DP", "ADMIN BATIDA L-099", "EXCLUIDO"):
-            emitir("CONTAGEM", dict(
-                resumo(grupos[categoria]), categoria=categoria,
-            ), "app/docs/PROMPTS.md:3992; app/docs/LEIS.md:124")
-
-        for motivos, itens in sorted(excluidos.items()):
-            emitir("CONTAGEM_EXCLUIDOS", dict(
-                resumo(itens), motivos=motivos,
-            ), FONTE_REGRA)
-
-        for x in sorted(registros, key=lambda v: (
-            v["categoria"], v["empresa_id"], v["colab_id"], v["data"],
-        )):
-            saida = dict(x)
-            for campo in (
-                "minutos_legais",
-                "minutos_relogio",
-                "estimativa_bruta_nao_confirmada",
-            ):
-                if saida[campo] is not None:
-                    saida[campo] = round(saida[campo], 6)
-
-            if x["categoria"] == "DP":
-                saida["reconferir_he_antes_de_lancar"] = True
-
-            emitir(x["categoria"], saida, FONTE_REGRA)
-
-
-main()
-```
-
-**Diferenças para x_1**
-
-- Competência 12/2026, universo integral do fechamento e janela de 21/11 a 20/12. `app/ponto/janelas.py:22`, `app/ponto/services/fechamento.py:505`.
-- Removidos os PKs e as exclusões nominais da competência anterior. D+1 passa por triagem conservadora pela geometria da véspera. A atribuição definitiva permanece [nao verificado]. `app/ponto/turnos.py:255`.
-- Aplicado o alcance do aval 1915 e mantido o mínimo de 0,01 hora legal. `app/docs/CORTES.md:766`, `app/docs/RELATO.md:13115`.
-- Par aberto, repetido ou sobreposto encaminhado para conferência administrativa, inclusive possível duplicação estrutural. `app/docs/PROMPTS.md:3992`, `app/docs/RELATO.md:13116`.
-- Rubrica resolvida por empresa, contagens por destino e consulta `ExportacaoDominio` da competência 12. `app/folha/export.py:1154`, `app/folha/models.py:75`.
-- Roteiro elaborado somente por leitura. Quantidades, exportação existente e execução na sombra [nao verificado].
-
-_6089 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6090 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
