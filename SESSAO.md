@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 03:22:18.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (13.8 MB). Acoes na janela: **481**.
+**Medido em 21/12/2026 03:27:36.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (13.8 MB). Acoes na janela: **484**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:23:58 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
+| 03:23:54 | Bash |  | `cat /proc/loadavg; ls logs/O38/recorte_dz17/ logs/BO-ROTULO-FILA-DO-VERIF-RF2/recorte_i10/ \| head -30` |
+| 03:23:50 | Bash |  | `tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b736b55hn.output; python3 bin/rc_sem_colher.py; echo r=$?; cat logs/O38/recorte_dz17/r.rc logs/BO-ROTULO-FILA-DO-VERIF-RF2/recorte_i10/r.rc 2>&1` |
 | 03:18:45 | Bash | Rearmar a espera unica | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo fim=$r t=$t; date +%H:%M` |
 | 03:18:40 | Bash |  | `tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bipdtlwsb.output; python3 bin/rc_sem_colher.py; echo r=$?` |
 | 03:13:35 | Bash | Registrar o PAREI da cl1 e armar a espera | `T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1]; p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') assert L[0].startswith('AVISO: CLEAR devido') L.insert(1,f"PAREI: ! DIA-DA-BATIDA-JUIZ-UNICO \| espera Ronald -- ({T} 21/12) TETO de 1 volta de verificador (DIA-POR-CLASSE-2112-0055) gasto na fatia cl1 (fechamento.py::apurar_por_fatia, sitio J :338): verif_cl1c bl ...` |
