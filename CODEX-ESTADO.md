@@ -1,7 +1,140 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 01:30** · publicado em **21/12/2026 01:30** (UTC-3)
+> Ultima resposta processada: **21/12/2026 01:36** · publicado em **21/12/2026 01:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 01:36 · sessao 230c1754cbf2 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: a | proximo: baratear o selo existente, preservar os 168 mutantes e medir sob carga normal | onde: app/docs/CORTES.md:817
+
+**A lei já decidiu expressamente pela opção (a)** no corte TRES-PARADAS-1912-0850. O teto de 420 s permanece até haver medida com folga para reduzi-lo a 300 s. `app/docs/CORTES.md:762,817`
+
+## 1. Onde o selo gasta tempo
+
+O selo executa oito famílias de casos na origem, oito no controle e 168 mutantes, distribuídos em quatro lotes paralelos. São **184 execuções de famílias**, cada uma contendo várias verificações. Cada mutante percorre sua família de casos. `bin/tests/test_censo_antes_da_vaga.sh:28-33,136-165,2245-2567`
+
+| Família | Passadas | Chamadas `_dj` por passada |
+|---|---:|---:|
+| rc, incluindo aval | 113 | 253 |
+| pretool | 23 | 84 |
+| topo | 9 | 21 |
+| papel | 3 | 0 |
+| import | 5 | 9 |
+| linha | 8 | 3 |
+| pertenca | 12 | 21 |
+| caminho | 11 | 0 |
+
+Contagem estática nominal dos casos e seus auxiliares em `bin/tests/test_censo_antes_da_vaga.sh:810-1472,1549-2130,2260-2567`.
+
+Incluindo a preparação dos quatro lotes, são aproximadamente **31.043 pedidos ao executor `_dj`**, dos quais cerca de 29.800 executam o CLI do disjuntor ou sua variante com injeção. Condicionais dos mutantes podem alterar a contagem efetiva. `bin/tests/test_censo_antes_da_vaga.sh:700-750,1036-1040,1488-1494,2260-2567`
+
+A família `casos_rc` concentra aproximadamente 92% desses pedidos. Cada uma de suas 113 passadas chama também toda a bateria de aval. `bin/tests/test_censo_antes_da_vaga.sh:955-956,981-1472`
+
+### Custo fixo e dependência da VM
+
+| Componente | Achado | Referência |
+|---|---|---|
+| Interpretador Python | O próprio selo identifica a subida e compilação do interpretador como grande custo histórico. O forno existente reaproveita código compilado e isola cada execução por fork. | `bin/tests/test_censo_antes_da_vaga.sh:220-232,477-486` |
+| Git | A conferência faz quatro consultas Git no caminho normal, cada uma sujeita ao limite de 10 s. | `bin/disjuntor.py:1495-1518,3481-3490` |
+| Wrapper | Zero chamadas ao wrapper real. Há 12 execuções do stub de `codex_pergunta.sh`. | `bin/tests/test_censo_antes_da_vaga.sh:658-686,1759-1778` |
+| Sleep | Quatro sleeps de 0,3 s por passada de `casos_papel`, somando 3,6 s nominais nas três passadas. | `bin/tests/test_censo_antes_da_vaga.sh:1759-1778` |
+| Leitura | `read -t 1` preserva atualmente o fragmento recebido e admite até 60 tentativas. | `bin/tests/test_censo_antes_da_vaga.sh:533-550` |
+| Trava | Há contenção sintética no caso de concorrência do topo, com espera limitada a 40 × 0,05 s por tentativa de escrita. | `bin/tests/test_censo_antes_da_vaga.sh:1846-1861`, `app/core/esteira_vigia.py:851-866` |
+
+A espera pela trava da suite Django ocorre posteriormente. O teto de 420 s envolve diretamente o Bash do selo dentro do isolamento de host, sem configuração própria de cpuset nesse caminho. `bin/suite.sh:255-277,887-894`, `bin/suite_impacto_host.sh:47-48,189-221`
+
+O volume de trabalho é determinado pelo código. Sua duração depende do escalonamento dos processos, CPU e I/O disponíveis. A parcela dos 420 s atribuível a outras suites, ao Codex ou a cada operação individual permanece **[nao verificado]**.
+
+Os anexos x_2 a x_5 demonstram estouros do censo. O x_1 demonstra estouro de outro selo, `test_hook_stop_borda.sh`. Os 878 s de x_6 antecedem a cura da leitura parcial. A duração atual, após as otimizações presentes nesta cópia, permanece **[nao verificado]**.
+
+## 2. Origem do teto de 420 s
+
+Existe origem escrita.
+
+- **Aval SELOS-LENTOS-TETO-1312-1115**, de 13/12, institui os 420 s exclusivos para o censo. `app/docs/PROMPTS.md:3873`
+- O BACKLOG registra pouso no commit `9a9ce8eb9`, com candidata de 168 mutantes em 362,8 s. `app/docs/BACKLOG.md:1531` O conteúdo histórico do commit permanece [nao verificado], pois a cópia está sem metadados Git.
+- A implementação mantém 300 s como padrão e 420 s para esse selo. `bin/suite_impacto_host.sh:18-27`
+
+**Há selo que copia o número.** `bin/tests/test_suite_impacto.py:957-972` cobra literalmente os 420 s e os 300 s dos demais. O teste seguinte repete os 420 s e confere o rc 71 e a interrupção da bateria. `bin/tests/test_suite_impacto.py:974-987`
+
+## 3. Qual cura e seu custo
+
+### (a) Baratear o selo — DECIDIDO PELA LEI
+
+A primeira oportunidade está no trabalho acessório repetido pelas 113 passadas de `casos_rc`, incluindo toda a bateria de aval. `bin/tests/test_censo_antes_da_vaga.sh:810-1472`
+
+Duas possibilidades dentro do instrumento existente, preservando todos os casos:
+
+- Reaproveitar por lote os payloads determinísticos gerados por `_pl_agent` e `_pl_bash`. São 1.021 pedidos nominais ao gerador, cujos bytes podem ser reaproveitados mantendo cada julgamento independente. `bin/tests/test_censo_antes_da_vaga.sh:1478-1489,1549-2050`
+- Aproveitar o forno existente para as sondas Python que ainda sobem interpretadores avulsos, preservando a execução de origem. `bin/tests/test_censo_antes_da_vaga.sh:1738-1749,2055-2099,2109`
+
+O A/B histórico registrado no BACKLOG reduziu a média de 336,8 para 285,4 s, economia de 51,4 s, com os mesmos casos. O ganho adicional dessas duas possibilidades permanece [nao verificado]. `app/docs/BACKLOG.md:1532`
+
+A lei exige todos os casos e os 168 mutantes, sem amostragem, com prova sob carga normal. `app/docs/BACKLOG.md:1532`, `app/docs/CORTES.md:817`
+
+### (b) Aumentar o teto
+
+O corte proíbe aumentar qualquer teto. A duração histórica de 878 s também antecede a cura da leitura. `app/docs/CORTES.md:762`, `app/docs/PROMPTS.md:3983`
+
+Um hipotético teto de 900 s acrescentaria oito minutos à tentativa e deixaria apenas 22 s de margem sobre aquele episódio. Sua suficiência atual permanece [nao verificado].
+
+O número autorizado é **420 s agora, 300 s quando a medida demonstrar folga**. `app/docs/CORTES.md:762`
+
+### (c) Selecionar individualmente o selo pelo diff
+
+Existe precedente escrito dessa intenção no corte de 10/12. O item foi posteriormente encaminhado à etapa 3 da ESMERIL. `app/docs/PROMPTS.md:3641`, `app/docs/CORTES.md:803`
+
+A regra operacional vigente seleciona a bateria inteira pelos caminhos do diff. O corte posterior específico do censo proíbe retirá-lo da bateria. `CLAUDE.md:146-150`, `app/docs/CORTES.md:741,762`
+
+O custo seria alterar o seletor e suas provas de cobertura. A economia por volta permanece [nao verificado]. `bin/suite_impacto.py:199-217`, `bin/tests/test_suite_impacto.py:740-798`
+
+**A resposta do PRINCIPIO é (a)**, pela cura na origem, RED primeiro e escopo literal do aval. `CLAUDE.md:11-13,22-23,171-174`
+
+## 4. MAPA.md permite dispensar a bateria?
+
+**Não.**
+
+O seletor considera qualquer caminho sob `app/docs/`, inclusive `MAPA.md`. O comportamento é cobrado por selo próprio. `bin/suite_impacto.py:199-217`, `bin/tests/test_suite_impacto.py:740-749`
+
+A regra viva está em `CLAUDE.md:146-150`. Pular teste exigiria `!` expresso. `CLAUDE.md:189-192` [nao verificado]
+
+Há precedente autorizado de reservar a VM durante a bateria de host da ESMERIL e liberar a fila imediatamente após seu término. `app/docs/CORTES.md:870`
+
+Essa é a saída provisória compatível com a lei escrita enquanto se comprova a cura do selo existente.
+
+## 21/12 01:35 · sessao 6fa479d0f892 · - · - · origem=Ronald (tmux)
+
+A cura registrada no HEAD é **A**, com meta de 300 s, 168 mutantes preservados e execução integral dos casos. O BACKLOG registra essa cura em 90bcd7bdb como **NO AR SEM EFEITO**. A duração desse HEAD em produção permanece [nao verificado]. (app/docs/BACKLOG.md:1532)
+
+- São 184 unidades em quatro lotes paralelos, incluindo oito famílias de origem, oito de controle e 168 mutantes. (bin/tests/test_censo_antes_da_vaga.sh:28-34,136-165)
+- A contagem nominal é de aproximadamente 31 mil pedidos `_dj`, dos quais 28.589 vêm das 113 passadas de `casos_rc`, incluindo `casos_aval_rc`. A quantidade efetivamente executada varia quando uma prova intermediária falha. (bin/tests/test_censo_antes_da_vaga.sh:810-1472,2220-2567)
+- Há 3,6 s acumulados de sleeps explícitos nas três passadas de `casos_papel`, usando doze wrappers simulados. (bin/tests/test_censo_antes_da_vaga.sh:1759-1781,2460)
+- O forno já evita recompilar o CLI a cada chamada. Ainda cria processos separados, inclusive para gerar payloads JSON determinísticos que podem ser reaproveitados por lote, preservando cada julgamento. (bin/tests/test_censo_antes_da_vaga.sh:220-232,470-486,1478-1489)
+- O timeout abrange diretamente o selo de host. A trava da suíte Django ocorre depois, no caminho do container. (bin/suite_impacto_host.sh:47-48,bin/suite.sh:255-275,887-894)
+
+O ganho adicional com reaproveitamento dos payloads, sondas Python pelo forno e redução do custo de seu protocolo depende de medição [nao verificado]. Toda execução pode manter os casos e mutantes existentes. (bin/tests/test_censo_antes_da_vaga.sh:1478-1489,1738-1749,2055-2099,2109,533-550)
+
+## 21/12 01:34 · sessao b96a19c87ff4 · - · - · origem=Ronald (tmux)
+
+**Opção (a)**, pelo corte `SELOS-LENTOS-JA-1712-2020` e sua atualização `TRES-PARADAS-1912-0850`. Baratear o selo existente preservando os 168 mutantes e o teto de 420 s, com prova sob carga normal da fábrica. Reduzir para 300 s somente após medida com folga. `app/docs/CORTES.md:762`, `app/docs/CORTES.md:817`.
+
+- O A/B registrado aponta média de 336,8 → 285,4 s, economia de 51,4 s (15,3%). A prova da duração sob carga atual permanece [nao verificado]. `app/docs/BACKLOG.md:1532`.
+- Aumentar o teto ou retirar o selo da bateria está expressamente proibido. `app/docs/CORTES.md:762`, `app/docs/PROMPTS.md:3983`.
+- O corte anterior de 10/12 previa seleção individual dos selos pelo diff. `app/docs/PROMPTS.md:3641`. Revogação literal desse item [nao verificado]. A regra operacional posterior seleciona a bateria inteira pelos quatro caminhos e a vedação específica de 17/12 resolve o caso atual. `CLAUDE.md:146-150`, `app/docs/CORTES.md:741`, `app/docs/CORTES.md:762`.
+- **MAPA.md não tem dispensa vigente.** O seletor verifica `app/docs/` literalmente, sem distinguir arquivo gerado, e seu selo exige a bateria para `app/docs/x`. `bin/suite_impacto.py:199-217`, `bin/tests/test_suite_impacto.py:740-749`. Pular teste exige `!`. `CLAUDE.md:189-192`.
+- Enquanto a cura não pousa, há precedente de exclusividade da VM apenas durante a bateria de host, liberando a fila quando ela termina. `app/docs/CORTES.md:870`.
+
+## 21/12 01:33 · sessao 75dda67c4371 · - · - · origem=Ronald (tmux)
+
+**Escolha (a).** O corte TRES-PARADAS-1912-0850 manda explicitamente baratear o selo, preservando os 168 mutantes e o teto de 420 s, com medição sob carga normal da fábrica. `app/docs/CORTES.md:817`.
+
+- **Origem do teto.** Aval SELOS-LENTOS-TETO-1312-1115, registrado em `app/docs/PROMPTS.md:3873`. Pouso registrado em 13/12 às 14:22, commit `9a9ce8eb9`, candidata o10 com 168 mutantes em 362,8 s. `app/docs/BACKLOG.md:1531`. Conteúdo histórico do commit [nao verificado], pois a cópia não possui repositório Git acessível.
+- **Selos que copiam o número.** `bin/tests/test_suite_impacto.py:957-972` exige exatamente 420 s para o censo e 300 para os demais. `:974-987` repete 420 s, exige rc 71, mensagem de timeout e interrupção da bateria.
+- **Custo de (a).** O registro do A/B anterior aponta 336,8 → 285,4 s, redução de 51,4 s (15,3%), com os mesmos casos. `app/docs/BACKLOG.md:1532`. Ganho adicional atual [nao verificado].
+- **Custo de (b).** Elevar o teto mantém o trabalho e permite maior duração da tentativa. O aval CURAS-PELO-OPUS-1812-0120 proíbe elevar teto e permite 420 → 300 somente com folga medida. `app/docs/PROMPTS.md:3983`. Uma execução historicamente registrada em 878 s, anterior à correção de leitura, não fundamenta um novo teto atual [nao verificado].
+- **Custo de (c).** Evitaria o custo desse selo nas voltas dispensadas, mas exige alteração da regra vigente e contraria o corte que proíbe tirar selo da bateria. `app/docs/CORTES.md:762`, `app/docs/PROMPTS.md:3983`. A regra atual manda executar a bateria quando o diff toca `app/docs/`, inclusive MAPA.md, e exige a bateria inteira no pre-opus e no pouso. `CLAUDE.md:146-150`, `.claude/skills/suite-e-pistas/SKILL.md:20-23`.
+
+O PRINCIPIO preserva cura na origem, RED primeiro e escopo literal. `CLAUDE.md:171-174`. Os cortes posteriores conferidos mudam precedência e ordenação da VM, mantendo a bateria de host do instrumento. `app/docs/CORTES.md:834-838,899,921`.
 
 ## 21/12 01:30 · sessao 875370b2686d · O38 · verificador · origem=Code
 
@@ -1383,157 +1516,4 @@ O corte precisa decidir se a exceção compreende o conjunto ordenado de Empresa
 
 **PAREI no item 0, impedimento 3**, conforme a instrução de conferência do V2.
 
-## 21/12 00:54 · sessao dd8a22b5aa83 · - · - · origem=Ronald (tmux)
-
-**B4 e pauta conferem.** O V2 restaura a interrupção da rodada diante de cabeça existente, inclusive feita pelo DP, eliminando a complementação introduzida na m9. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:125-145`; `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:185-203`.
-
-- Manter K10, fonte, ambas as marcas de cabeça e a identidade explícita `col<ID> - nome`. Eliminar `Count`, consulta por nome atual e fallback `chave=pessoa`. `wt-m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:29-43,111-124,144-178`.
-- Adaptar T8c para encaminhar 25/10 e 26/10 à lista DP, preservando integralmente a cabeça e filhas legadas. Segunda rodada idêntica. Cobrir nome reutilizado, renomeação, homônimo e texto legado coincidente com `col<ID>`. `wt-m9/app/folha/tests/test_consumidores_competencia_paga.py:607-691`.
-- Manter C11 corrente paga e conferência cadastral em leitura, preservando `agora` da main. `wt-m9/app/escala/services/cadastro_realidade.py:539-559,626-660,1121`; `app/escala/services/cadastro_realidade.py:573`.
-
-A consulta enviada ao agente principal usa `tenant_command shell` com transação `READ ONLY`, K10, o predicado C11 e cobertura exclusivamente por ID explícito. Produz referências das legadas e pares descobertos `col<ID>/data` para âncoras já pautadas. `bin/sombra.sh:138,255-260`; `app/pautas/models.py:60-64,83-104`; `app/escala/services/cadastro_realidade.py:492-498,597-609`.
-
-Terceiro impedimento na pauta [nao verificado]. Lista efetiva, cardinalidade e resultados dos testes [nao verificado]. [nao verificado]
-
-## 21/12 00:53 · sessao c071e61d0a6c · - · - · origem=Ronald (tmux)
-
-RESUMO: sem-sitio | proximo: registrar encerramento sem pouso da jan4 e manter a divida em fila | onde: app/docs/CORTES.md:922
-
-## 1. Catraca viva
-
-**30 sítios J — 14 no motor e 16 fora.** Censo executado em memória sobre 804 arquivos, com zero divergência entre código e inventário. `app/ponto/tests/test_contract_no_batida_date.py:391-410,430-437`
-
-| Instrumento | Número na cópia |
-|---|---:|
-| `DIVIDA_DIA_DA_BATIDA` | 30 |
-| Pareadores | 9 |
-| Derivações de dia | 47 |
-| Censo B1 | 44 |
-| Censo B2 | 165 |
-
-Referências dos dois instrumentos: `app/ponto/tests/test_contract_no_batida_date.py:410`, `app/core/tests/test_medida_turno_do_par.py:131-132,518-550`.
-
-Selos obrigatórios:
-
-- `ContractNoBatidaDateTest.test_registro_por_sitio` — `app/ponto/tests/test_contract_no_batida_date.py:430-437`.
-- `test_celula_vermelha_enquanto_houver_divida` — `app/ponto/tests/test_contract_no_batida_date.py:600-606`.
-- `CatracaTurnoDoParTest.test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit` — `app/core/tests/test_medida_turno_do_par.py:518-533`.
-
-A célula turno/marcos permanece declarada vermelha, com o PRONTO global em aberto. `app/core/contratos_estruturais.py:225-231`, `app/docs/CORTES.md:790`
-
-### 16 sítios fora do motor
-
-| Nº | Sítio | Situação |
-|---:|---|---|
-| 1 | `app/chamados/services/disputa_emissao.py:810` | Guarda da entrada do órfão |
-| 2 | `app/chamados/services/disputa_emissao.py:811` | Guarda da saída do órfão |
-| 3 | `app/escala/utils.py:1969` | Jornada intermitente |
-| 4 | `app/folha/export.py:518` | Presença em férias, gate do TXT |
-| 5 | `app/ponto/calculador/nucleo.py:141` | Oráculo, fallback do par sem dia |
-| 6 | `app/ponto/calculador/nucleo.py:241` | Oráculo, fallback da sequência |
-| 7 | `app/ponto/janelas.py:96` | Tentado na jan1–jan3 |
-| 8 | `app/ponto/propositor.py:364` | **D7 — jan4–jan6 — V3-BATERIA** |
-| 9 | `app/ponto/services/cartorio.py:1437` | Piso da adesão |
-| 10 | `app/ponto/services/credito_parcial.py:77` | Consumidor de períodos do motor |
-| 11 | `app/ponto/services/dia_pago.py:132` | Consumidor de períodos do motor |
-| 12 | `app/ponto/services/fechamento.py:253` | Seleção da fatia |
-| 13 | `app/ponto/services/fechamento.py:1031` | Presença em dias órfãos |
-| 14 | `app/ponto/services/fechamento.py:1077` | Dia do período órfão |
-| 15 | `app/ponto/services/fechamento.py:1946` | `timezone.localtime(quando).date()` |
-| 16 | `app/ponto/services/fechamento.py:1946` | `quando.date()` |
-
-Inventário oficial e histórico das tentativas: `app/ponto/tests/test_contract_no_batida_date.py:173-174,238,244,251-258,314,320-345`, `app/docs/RELATO.md:3403-3415,852`, anexo `x_3_proximo.md:1-9`.
-
-### 14 sítios do motor — zona !
-
-Todos em `app/ponto/motor_calculo_v2.py`:
-
-| Função | Sítios |
-|---|---|
-| `_periodos_pelo_marco` | :626, :734, :735 |
-| `_dia_do_turno_do_par` | :1054 |
-| `_previsto_do_dia` | :1399 |
-| `_intervalo_descontado_no_dia` | :1485 |
-| `_julgar_pontualidade` | :2306, :2346, :2371, :2451, :2453, :2463 |
-| `calcular_mes` | :2663, :2691 |
-
-O ! existente autoriza exclusivamente a troca dessas derivações pela leitura do juiz, sob as invariantes do corte e DIFF 10/11/12 antes do pouso. `app/ponto/tests/test_contract_no_batida_date.py:299-310`, `app/docs/CORTES.md:789-791,845,850-855`
-
-### Destinos da jan4
-
-- **V3-BATERIA:** D7 permanece como dívida viva na origem `app/ponto/propositor.py:364`. Anexo `x_3_proximo.md:1`.
-- **ESMERIL:** custo de cargas e regressão do tripwire, conforme encerramento fornecido. O chokepoint está em `app/chamados/services/disputa_emissao.py:138-167`. Anexo `x_3_proximo.md:1-7`, `app/docs/BACKLOG.md:1935`.
-- D1–D6 saíram do contrato anterior. São saldos de verificação, transação e cobertura tratados por seus respectivos destinos. `app/docs/RELATO.md:809,840,852`.
-
-A baixa efetiva da jan4 na main permanece [nao verificado]. O censo da cópia ainda encontra D7.
-
-## 2. ENTRADA-DE-OBRA e MENOS-E-MAIS
-
-**Nenhum sítio demonstrou passar pela entrada com o dado disponível.** Aplicam-se a medida estratificada, a saída existente, a origem e a dependência de outras obras. `CLAUDE.md:175-180,233-238`, `app/docs/CORTES.md:752,759,863-865,922`
-
-| Candidato | Motivo para segurar a construção |
-|---|---|
-| Disputa | Já consulta `turnos_do_colab`. O delta próprio das duas guardas civis e o custo da troca estão [nao verificado]. `app/chamados/services/disputa_emissao.py:786-812,875-882` |
-| Grade | A derivação participa da jornada intermitente e tem leitores vivos. Impacto [nao verificado]. `app/escala/utils.py:1969,2252` |
-| Férias | A derivação participa do gate do TXT. Impacto [nao verificado]. `app/folha/export.py:518,523-530,910` |
-| Janelas | A guarda hoje verifica tanto o dia civil quanto o dia julgado. A tentativa jan1–jan3 encontrou bloqueio transacional. `app/ponto/janelas.py:87-104`, `app/docs/RELATO.md:1547,3415,852` |
-| Cartório | Participa da decisão de adesão. Impacto [nao verificado]. `app/ponto/services/cartorio.py:1437,1749` |
-| Crédito parcial | A mesma migração já consta como encerrada pela medida. Novo impacto [nao verificado]. `app/docs/BACKLOG.md:2373`, `app/ponto/services/credito_parcial.py:77` |
-| DiaPago e fechamento | Participam da atribuição de períodos, rubricas ou competências. Delta funcional [nao verificado]. `app/ponto/services/dia_pago.py:109-132`, `app/ponto/services/fechamento.py:253,1031,1077,1935-1947` |
-
-### Menor raio para eventual nova leitura
-
-**`app/ponto/calculador/nucleo.py:141`**, fallback civil dos pares sem dia.
-
-- **Já faz?** Os caminhos atuais de alimentação entregam o dia atribuído pelo mapa. A compatibilidade com pares de dois elementos continua expressamente implementada e testada. `app/ponto/calculador/alimentacao.py:91-103`, `app/ponto/calculador/nucleo.py:120-141`, `app/ponto/tests/test_calculador_regras.py:171,187`.
-- **Quanto afeta?** Colaboradores, dias, minutos e TXT nas competências 10/11/12 [nao verificado].
-- **Cabe na origem?** A troca seria localizada, porém a retirada da compatibilidade depende de comprovar seus consumidores. A função continua viva, inclusive no oráculo independente. `app/ponto/management/commands/e6_oraculo.py:163`, `app/ponto/calculador/alimentacao.py:518,522`.
-- **MENOS-E-MAIS:** conservar a implementação até demonstrar o defeito e sua incidência. `CLAUDE.md:175-180`, `app/docs/LEIS.md:139`.
-
-### D7 e o apetite consumido
-
-O dado mais recente registra **6 dias de pertencimento e zero TXT**, seguido de três voltas para um teto de uma. Anexo `x_3_proximo.md:1-9`, `app/docs/RELATO.md:852`.
-
-A última volta registra 230 consultas para teto 224 e um vermelho do tripwire. Anexo `x_3_proximo.md:3`, `app/ponto/tests/test_selo_chokepoint_escrita.py:291`, `app/core/tests/test_tripwire_contagem_de_pendencia.py:368-381`.
-
-**DECIDIDO PELA LEI ENTRADA-COM-APETITE-V2 (3)(5): encerrar a fatia sem pouso | contestável.** `app/docs/CORTES.md:922`
-
-## 3. Saída simples e estado proposto
-
-- **DP:** encaminhar os casos individualizados de CADASTRO/BATIDA, incluindo a lista residual de D3 prevista no contrato. Identidades e quantidade atualmente elegível [nao verificado]. `app/docs/RELATO.md:852`, `app/docs/LEIS.md:124`.
-- **V3:** conservar os casos pela regra de D7. `app/docs/BACKLOG.md:1768`, `app/chamados/tests/test_turno_aberto_veto_posicional.py:75-115`.
-- **ESMERIL:** conservar os laudos das duas regressões no destino existente. `app/docs/BACKLOG.md:1935`, anexo `x_3_proximo.md:1`.
-- **DIA:** **ABERTA POR DÍVIDA — SEM CONSTRUTOR — AGUARDA MEDIDA DE SÍTIO ELEGÍVEL.** Fatia jan4 encerrada. Catraca 30, PRONTO global pendente. `app/docs/CORTES.md:786-791,922`.
-
-O brief de construção fica sem aplicação nesta entrada. Nova fatia depende de caso demonstrado e teto escrito próprio. `app/docs/CORTES.md:922`.
-
-Nenhum arquivo criado, editado ou apagado. Identidade Git do HEAD da main, execução da suíte e reprodução em produção [nao verificado]. [nao verificado]
-
-## 21/12 00:53 · sessao cdeaa7b02583 · - · - · origem=Ronald (tmux)
-
-**2. Portão LU2-06**
-
-- **Espinha: não está comprovada a conclusão exigida.** B2b permanece pendente (`app/docs/BACKLOG.md:842`), com apenas F0 pousado (`app/docs/BACKLOG.md:2498`). A guarda das perguntas vivas e a costura continuam consultando K6 (`app/chamados/models.py:416`, `app/chamados/services/fio.py:1058,1655`, `app/chamados/services/vigia_fio.py:853-861`). A correspondência histórica exata com `fio.py:815` está [nao verificado].
-- **Destino dos chamados: não.** K10 recusa pagamentos externos e conta `paga_fora` (`wt-m9/app/chamados/services/cobranca_folha.py:62-72`), mas a prévia exclui esses chamados do envio sem expor o contador ou alterar seu estado (`app/chamados/views_cobrar.py:76-114`).
-- **Medida real antes/depois: [nao verificado].** Os 1.134 chamados e 620 colaboradores são resultados de simulação (`app/docs/RELATO-ARQUIVO.md:45711`).
-
-Ambas as pendências condicionam somente o pouso, conforme x_1 e `app/docs/CORTES.md:652`. A construção pode prosseguir.
-
-## 21/12 00:53 · sessao 875927f91f54 · - · - · origem=Ronald (tmux)
-
-**sem-sitio — nenhum sítio restante demonstrou passar pela entrada com o dado disponível.**
-
-- **Propositor:** D7 é o candidato já tentado e encaminhado à bateria V3 pelo anexo x_1. `app/ponto/propositor.py:341-369`.
-- **Órfão na virada:** já consulta o pareador canônico e conserva a guarda do cruzamento civil. O delta particular dessa guarda permanece [nao verificado]. `app/chamados/services/disputa_emissao.py:786-812,875-882`.
-- **Crédito parcial:** o leitor existe em `app/ponto/services/fechamento.py:1265`. A mesma migração foi encerrada sem obra pela medida histórica registrada no `app/docs/BACKLOG.md:2373`. Novo impacto [nao verificado].
-- **Grade, férias, cartório:** funções vivas, com efeito potencial na grade, retenção do TXT e adesão. Seus deltas estão [nao verificado]. `app/escala/utils.py:1969,2252`, `app/folha/export.py:518,523-530,910`, `app/ponto/services/cartorio.py:1437,1749`.
-- **Competência e fechamento:** a guarda verifica ambos os dias, civil e atribuído ao turno. As outras derivações entram na seleção de fatias, períodos órfãos e competências de recálculo. Impacto [nao verificado]. `app/ponto/janelas.py:97-104`, `app/ponto/services/fechamento.py:253,1031,1077,1935-1947`.
-- **DiaPago:** o fallback documentado atua quando falta o mapa do período. A lavratura consome a função. Impacto [nao verificado]. `app/ponto/services/dia_pago.py:109-131,198,250,262,276`.
-
-**Menor raio aparente para futura conferência:** o fallback de calendário em pares sem dia em `app/ponto/calculador/nucleo.py:141`. Os caminhos atuais fornecem o dia pelo mapa (`app/ponto/calculador/alimentacao.py:91-103`, `app/ponto/calculador/periodo.py:611-615,755`), mas a compatibilidade com tuplas de dois elementos segue expressamente documentada e testada. `app/ponto/calculador/nucleo.py:120-141`, `app/ponto/tests/test_calculador_regras.py:171,187`.
-
-A L-111 permite apagar a função que perdeu o último chamador de produção. `minutos_do_oraculo` permanece viva, inclusive pelo ramo independente de sequência. `app/docs/LEIS.md:139`, `app/ponto/management/commands/e6_oraculo.py:163`, `app/ponto/management/commands/diff_calculador.py:448`, `app/ponto/calculador/alimentacao.py:518,522`. Nenhuma deleção integral foi justificada. Incidência do fallback e autorização para remover a compatibilidade [nao verificado].
-
-A obra deve ficar sem nova fatia construtora, com dívida pendente e retomada condicionada a caso e impacto demonstrados. `app/docs/CORTES.md:788-791,922`.
-
-_6025 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6029 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
