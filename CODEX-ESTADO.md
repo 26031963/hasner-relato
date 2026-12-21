@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 09:26** · publicado em **21/12/2026 09:27** (UTC-3)
+> Ultima resposta processada: **21/12/2026 09:40** · publicado em **21/12/2026 09:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 09:40 · sessao 2ea48b0e950d · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o na_vez e reconferir antes da bateria do comboio | onde: x_2:14-39
+
+## 1. Reconferência dos seis defeitos
+
+| Defeito do laudo anterior | Veredito | Evidência e contraexemplo |
+|---|---|---|
+| (1) Largada sem trava | **CURADO EM PARTE** | O esgotamento agora retorna 75 antes de largar. Porém, se o chamador já tiver o fd 7 aberto em outro arquivo e a abertura da trava falhar, o `flock` poderá adquirir o arquivo errado e produzir `ok=1`. `x_2:25-32` |
+| (2) Espera ilimitada | **CURADO EM PARTE** | O `while` interno desapareceu, mas 2.880 esperas de 600 segundos pelo flock podem somar 480 horas. Além disso, o `flock 8` da fila continua sem limite. `x_2:15,22-27` |
+| (3) FD vazado | **CURADO EM PARTE** | A falha normal do flock fecha o fd 7. Entretanto, uma interrupção que devolva o controle ao shell chamador antes da limpeza pode deixar o descritor aberto. Falta tratamento de sinais. `x_2:18,25-39` |
+| (4) Corrida com lançador direto | **NAO CURADO** | Um lançador direto pode entrar durante o próprio `sleep 1` que precede a largada. O invasor detectado gera somente registro, permitindo inclusive retorno 0. Isso ocorreu no teste isolado. `x_2:26,31-35,39`, `x_4:9,18` | [nao verificado]
+| (5) Soltura prematura em relançamento | **CURADO EM PARTE** | O marcador antigo com mtime de uma hora atrás foi corretamente ignorado. Porém, qualquer acréscimo àquele arquivo, preservando a linha `SELOS HOST: velho`, renova seu mtime e autoriza a soltura durante a nova bateria. `x_2:31,37`, `x_4:25` |
+| (6) Starvation | **CURADO EM PARTE** | A fila ordena os participantes cooperantes, mas uma senha órfã cujo PID permaneça vivo pode bloquear todos os seguintes. Também falta aplicar a precedência vigente das obras. `x_2:13-24`, `app/docs/CORTES.md:926` |
+
+## 2. Defeitos novos
+
+- **Fila:** `flock 8` é bloqueante e seu resultado é ignorado. Uma falha na aquisição permite continuar a alteração da fila sem exclusão mútua. `x_2:15-18,22`
+- **Poda:** `$$` identifica o shell original, inclusive quando a função é executada em subshell. Se esse subshell morrer e o shell original continuar vivo, sua senha permanece na frente. Reutilização de PID também pode preservar senha órfã. `x_2:16,21`
+- **Limpeza:** `exec 7>&- 2>/dev/null` fecha o fd 7 e redireciona permanentemente o stderr do shell chamador. Além disso, `_na_vez_sai $q ""` termina com status 1 porque o último teste recebe uma string vazia. `x_2:18,37` [nao verificado]
+- **Ancestralidade:** um descendente próprio reparentado pode ser classificado como INVASOR. Uma bateria alheia que comece e termine entre duas sondagens pode escapar completamente da denúncia. `x_2:19,35,38`
+- **Marcador:** `-nt` verifica a data do arquivo inteiro. Uma escrita posterior pode validar conteúdo antigo. A referência temporal também é criada antes do `sleep 1`, e o sucesso de `mktemp` e `touch` não é conferido. `x_2:21,31,37`
+
+## 3. O comando ainda pode largar sem a trava?
+
+**SIM.** Há caminho por falha da abertura do arquivo da trava com fd 7 previamente aberto em outro arquivo. O fluxo normal de esgotamento foi corrigido. Na largada nominal, o shell supervisor conserva o flock e o filho fecha sua cópia do fd 7 expressamente. `x_2:25-32`
+
+## 4. Atendimento ao corte de Ronald
+
+**Denunciar o invasor é insuficiente.** O próprio teste comprova que houve INVASOR e a tentativa A terminou com rc 0. `x_4:7-9,17-19` [nao verificado]
+
+Dentro do `na_vez`, falta conferir a aquisição válida da trava, repetir a checagem imediatamente antes da largada e incorporar a invasão ao veredito, conservando a trava até o término efetivo da bateria própria. `x_2:25-39`
+
+A garantia global exige também que todos os lançadores da sessão obedeçam à mesma trava. Um lançador direto continua capaz de executar a bateria antes da trava interna da suite. `bin/suite.sh:269-274,888`, `bin/suite_impacto.py:302-303`
+
+O teste isolado demonstrou a sequência A, B, C, a denúncia do invasor e a fila vazia ao final. A exclusão mútua global na VM permanece [nao verificado]. `x_4:6-25` [nao verificado]
+
+**Aval da reconferência: VERMELHO.** `x_2:14-39`
 
 ## 21/12 09:26 · sessao 5e9d3792ad74 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -3591,45 +3630,4 @@ Base informada `fe01d16da862d6efbdfd9466c8933de5712aaf36`. Commit reservado ao w
 
 LEI-AKITA: origem=app/chamados/services/validacao.py:1385, testemunha=app/chamados/services/materializacao.py:140 + app/ponto/models.py:45 + app/ponto/turnos.py:2992, RED=app/chamados/tests/test_fila_validar_lote.py:77 + app/chamados/tests/test_bug_par_projetado.py:213, quem-mais-le=validacao.py:1224 + :1245 + :1438 + views_cobrar.py:306 + :371 + :384 + core/views_ia.py:140 + api/views_mensageria.py:560 + materializacao.py:216 + :2333, juizes novos=0, padrao=juiz unico.
 
-## 21/12 08:35 · sessao bfdea17e7222 · NOTURNO-NAO-APURADO · verificador · origem=Code
-
-RESUMO: verde | proximo: gravar confere.rc pelo escritor existente e liberar construtor_e5 na vez da fila, com brief_e5 pronto | onde: app/docs/PROMPTS.md:4160
-
-## 1. Reconferência do 1025 — VERDE [nao verificado]
-
-A única divergência do laudo das 08:27 está respondida pelo corte 0835, que fixa expressamente o contador em 128. `x_aval_0835.txt:2`
-
-| Contagem | Resultado |
-|---|---:|
-| Contador corrigido | 128 |
-| Classes: 91 + 22 + 2 + 12 + 1 | 128 |
-| Destinos: 111 + 13 + 4 | 128 |
-| Divergência restante | 0 |
-
-Fontes: `x_aval_0835.txt:2`, `app/docs/BACKLOG.md:2146`, `app/docs/RELATO.md:13155` (recorte fornecido).
-
-A entrega registrada cumpre o contador corrigido do 1025. A ressonda com zero diferença também consta do RELATO fornecido. `app/docs/RELATO.md:13151,13155`
-
-Permanecem **[nao verificado]** os detalhes individuais das listas, a exatidão dos totais por empresa, os motivos individuais das exclusões, a preservação efetiva do gravado, TXT e motor e a execução da ressonda. Pelo item (2) do 0835, essas pendências de verificação não seguram código. `x_aval_0835.txt:3`
-
-## 2. Compatibilidade do 0835 com a regra viva — VERDE [nao verificado]
-
-- **Item (4), PARADA 3.** Compatível. A regra viva prevê corrigir e registrar divergência respondida pela lei escrita e prosseguir, preservando a reconferência obrigatória. `CLAUDE.md:193-225`
-- **Item (5), ENTRADA-DE-OBRA.** Compatível. Remedir o impacto no dia e encerrar pela saída simples quando houver menos de 10 colaboradores e nenhum dinheiro errado exportado respeita o critério vigente. Continuam aplicáveis as demais perguntas de entrada e o teto da obra. `CLAUDE.md:233-238`, `app/docs/CORTES.md:757,868,927`
-- **Gravado, TXT e exportada.** Compatível com a L-113. A proibição específica delimita os atos autorizados nesta obra, preservando o regime geral de recálculo e as guardas vigentes. `app/docs/LEIS.md:160-161`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-44`
-- **Preservar a trava e limitar o ! do motor.** Compatível com a LEI-AKITA, a PARADA 2 e o próprio ! do NOTURNO. `CLAUDE.md:26-32,189-192`, `app/docs/PROMPTS.md:2838`
-- **Reconferência real.** O item (3) respeita a exigência de laudo verde com prova da chamada real pelo escritor existente. `CLAUDE.md:223-225`, `bin/disjuntor.py:3686-3726`
-
-## 3. Itens 1 e 3 do laudo anterior — VERDE [nao verificado]
-
-- A lista ao DP, a regra de folga trabalhada, o alcance da entrada antecipada e o destino dos pares abertos e repetidos continuam compatíveis com os cortes e a L-099. `app/docs/CORTES.md:755,766`, `app/docs/LEIS.md:124`
-- As horas de relógio e reduzidas permanecem compatíveis com o cálculo existente e a rubrica do Domínio. `app/ponto/motor_calculo_v2.py:1089`, `app/folha/export.py:461`
-- A cura e5 permanece autorizada dentro do ! existente, reconstruída sobre a main. O 0835 reafirma expressamente o teto de uma volta e o alcance do motor. `app/docs/PROMPTS.md:2838,4157`, `x_aval_0835.txt:4,7`
-
-**Nota:** o literal independente do item (2) do 0815 permanece [nao verificado]. Seus limites estão expressamente incorporados ao 0835. `x_aval_0835.txt:4`
-
-**Conclusão:** os dois avais conferem. A e5 pode abrir conforme a fila e o rito de gravação existente, com registro do contador 128 no RELATO. `x_aval_0835.txt:4,8`
-
-Gravação do recibo e estado efetivo do construtor: [nao verificado].
-
-_6110 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6111 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
