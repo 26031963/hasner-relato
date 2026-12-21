@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 11:39** · publicado em **21/12/2026 11:39** (UTC-3)
+> Ultima resposta processada: **21/12/2026 11:41** · publicado em **21/12/2026 11:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 11:41 · sessao 2f195fe00bbb · O121 · verificador · origem=Code
+
+RESUMO: verde | proximo: censo do item (1), com as correções abaixo | onde: app/ponto/services/veredito_celula.py:266
+
+**Aval conferido.** O defeito está demonstrado no código e o `!` cobre literalmente a alteração pretendida. (app/docs/LEIS.md:160, CLAUDE.md:189, anexo x_1_aval.txt:1)
+
+### Defeito
+
+- **Confirmado:** `resolver_horario` recusa competência entregue antes de validar a hora. A chamada pela tela está em app/ponto/views.py:3596 e a recusa em app/ponto/services/veredito_celula.py:266.
+- **Confirmado:** o juiz consultado em app/ponto/management/commands/gerar_celulas.py:182 alimenta a guarda que impede a regeneração em app/ponto/portas/celula.py:251 e :336.
+- **Assimetria confirmada:** o caminho de trabalhou, faltou e justificado consulta a tranca, sem a mesma recusa por entrega. (app/ponto/services/veredito_celula.py:350, :376)
+- **Correção de redação:** o Plano de Folgas confirmado já utiliza `apesar_da_lavra`. O caminho da declaração de folga ainda passa pela guarda. O RED deve identificar precisamente a porta defeituosa. (app/escala/views_plano_folgas.py:168, app/escala/folgas.py:393, :308, app/ponto/services/declarar_dia.py:191)
+
+### Lei e alcance do `!`
+
+- O100, O44 grupo C e L-113 sustentam a correção e a substituição do TXT, preservando seu histórico. (app/docs/BACKLOG.md:1434, app/docs/CORTES.md:446, app/docs/LEIS.md:160)
+- A regra de Pauta DP sem tocar o gravado consta no CLAUDE.md:196. A L-113 prevalece fora da `GUARDA_COMPETENCIA`, mantendo aviso ao DP com os dois números. A REGEN-EM-EXPORTADA permanece obrigatória para a competência guardada, excluída deste aval. (app/docs/LEIS.md:161, .claude/skills/dinheiro-e-exportacao/SKILL.md:30)
+- Os cortes FORA163 e U163 efetivamente bloqueiam plantio em competência entregue. O novo corte os supera somente no ato autorizado do admin, preservando as listas históricas. (app/docs/CORTES.json:2094, :2110, anexo x_1_aval.txt:8)
+- K6 e K9 permanecem válidos. K9 inclui o holerite publicado do próprio colaborador. Atenção ao `apesar_da_lavra`, que atualmente esvazia toda a guarda. (app/docs/CORTES.json:786, :791, app/folha/export.py:709, app/ponto/portas/celula.py:248)
+- A O121 já registra o leitor não migrado e a inversão dos seis selos. Sua redação antiga também retirava a recusa por tranca. A presente fatia preserva expressamente a tranca. (app/docs/BACKLOG.md:1411, :1207, anexo x_1_aval.txt:9)
+
+### Impacto
+
+**239 colaboradores, 959 dias, 0 min, competência 11.** Fonte declarada no anexo x_1_aval.txt:4, sonda `portas11` de 21/12 às 10:39.
+
+A contagem independente e quantos desses dias efetivamente perdem a porta após o primeiro TXT estão [nao verificado]. O item (1) deve fechar essa medida.
+
+**Segue o censo.** Nenhuma nova pergunta de lei ou `!` é necessária dentro do escopo conferido. (CLAUDE.md:209, anexo x_1_aval.txt:1)
 
 ## 21/12 11:39 · sessao 96ee86489567 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2570,87 +2599,4 @@ Pertencimento das três pessoas às 165 divergências DP [nao verificado].
 
 **Aval B(1) parcial.** Os resultados observados sustentam redução da 243 no trecho disponível. O fechamento do universo e o aval integral permanecem [nao verificado].
 
-## 21/12 10:40 · sessao 7d1cdd71049b · NOTURNO-NAO-APURADO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes, módulos e Ruff | onde: app/ponto/tests/test_ramo2b_c2u_escopo.py:75
-
-**Cura construída nos cinco arquivos autorizados.** A certificação permanece pendente por ausência do Django e do Ruff no ambiente.
-
-### 6 ERROR
-
-Mock corrigido de cinco para seis elementos, preservando todas as asserções. Conferência estática confirmou que essa foi a única alteração no arquivo. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:492`
-
-### 8 FAIL
-
-As contas foram escritas nos testes antes da alteração das expectativas. Todas coincidem com D4 e com o corte `app/docs/CORTES.md:766`.
-
-Valores em minutos. T = trabalhado, N = noturno de relógio, B = base da HE, P = pausa descontada, I = indenização.
-
-| Teste e referência | Conta pela regra | Antigo → novo | [nao verificado]
-|---|---|---|
-| Duas pontas — `test_janela_he_saida.py:82` | T = 735−60, N=360, B=660, P=60, I=0, HE=0 | 666 → 675 |
-| Só entrada — `test_janela_he_saida.py:103` | T = 729−60, N=360, B=660, P=60, I=0, HE=0 | 660 → 669 |
-| Pausa colada 12x36 — `test_ramo2b_c2h_saida.py:247` | T = 820−20, N=420, B=700, P=20, I=40, HE=0 | 780 → 800 |
-| Pausa colada Comercial — `test_ramo2b_c2h_saida.py:247` | Mesma conta, HE avulsa=180 e HE na releitura=0 | 780 → 800 |
-| Segmentos 12x36 — `test_ramo2b_c2h_saida.py:269` | T=800, N=420, B=700, P=20, I=40, HE=0 | 780 → 800 |
-| Segmentos Comercial — `test_ramo2b_c2h_saida.py:269` | T=800, N=420, B=700, P=20, I=40, HE avulsa=180 e releitura=0 | 780 → 800 |
-| Releitura 00h20 — `test_ramo2b_c2u_escopo.py:44` | T=340, N=140, B=300, P=0, I=0, HE=0 | 320 → 340 |
-| Releitura 07h20 — `test_ramo2b_c2u_escopo.py:44` | T=760−20, N=560, B=700, P=20, I=40, HE=0 | 720 → 740 |
-
-### Cura do motor
-
-O recorte da pausa e seus gatilhos passam a usar a entrada da base da HE, conservando a cauda de saída. As mudanças estão restritas aos dois ramos autorizados. `app/ponto/motor_calculo_v2.py:3092`, `:3099`, `:3556`, `:3562`.
-
-### RED limítrofe
-
-Novo teste em `app/ponto/tests/test_ramo2b_c2u_escopo.py:75`.
-
-| Regime | Entrada no marco | Entrada recuperada | Pausa | HE |
-|---|---:|---:|---:|---:|
-| 12x36 | 360 | 361 | 0 | 0 |
-| Comercial | 240 | 241 | 0 | 0 |
-
-O teste exige também o minuto adicional de noturno, a base preservada e a coerência dos segmentos e da releitura. [nao verificado]
-
-**Mutante D1 para a sessão executar**
-
-```diff
-- if (s - _e_he).total_seconds() / 60 > 360:
-+ if _liq > 360:
-
-- if (s - _e_he).total_seconds() / 60 > 240:
-+ if _liq > 240:
-```
-
-Falha esperada com o mutante: desconto indevido dos 20 minutos de pausa, reduzindo o trabalhado para 341 e 221 minutos, respectivamente. Morte efetiva do mutante [nao verificado].
-
-### Verificação
-
-Comando tentado antes e depois da cura:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
-  ponto.tests.test_ramo2b_c2u_escopo.EscopoDaCaudaTest.test_RED_entrada_recuperada_nao_aciona_gatilho_da_pausa \
-  --settings=config.settings_test --noinput
-```
-
-Ambas as tentativas terminaram com código 1:
-
-```text
-ModuleNotFoundError: No module named 'django.core'
-```
-
-- Sintaxe Python dos cinco arquivos e `git diff --check` passaram.
-- RED/verde e os sete módulos solicitados [nao verificado]. [nao verificado]
-- Ruff indisponível (`No module named ruff`).
-- As três testemunhas permanecem intactas, conforme o diff. `test_o280_bateria_da_lei.py:5491`, `test_he100_dia_sem_previsto.py:370`, `test_ramo2b_turno_que_cruza.py:326`.
-
-### Handback
-
-`LEI-AKITA: origem=motor_calculo_v2.py:3092,3556, testemunha=CORTES.md:766, RED=test_ramo2b_c2u_escopo.py:75, quem-mais-le=alimentacao.py:35,42; periodo.py:747; regras.py:394,440; porta_export.py:353, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (GLOSSARIO.md:11)`
-
-HEAD conferido: `efe868a4f92fc0885335db609f0e847554061fd6`.
-
-O diff está na cópia. O commit fica a cargo da sessão, conforme a proibição expressa de `git commit` nas regras do wrapper. [nao verificado]
-
-_6170 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6171 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
