@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 22:35** · publicado em **20/12/2026 22:36** (UTC-3)
+> Ultima resposta processada: **20/12/2026 22:38** · publicado em **20/12/2026 22:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 22:38 · sessao caee6b34090c · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: sessao executar ruff, mutante, volta e commit | onde: app/ponto/propositor.py:359
+
+## Cura
+
+- `batidas_e_dias` expõe as batidas e o mapa canônico da mesma carga. [turnos.py:3057](ponto/turnos.py:3057)
+- O coletor consome essa lista em memória, eliminando o SELECT redundante. [propositor.py:359](ponto/propositor.py:359)
+- C7d permanece protegido pelo filtro `retratada_em__isnull=True` e pela ordenação por timestamp da carga original. [turnos.py:3017](ponto/turnos.py:3017), [turnos.py:3165](ponto/turnos.py:3165)
+- As asserções da jan4 foram preservadas integralmente. [test_turno_aberto_veto_posicional.py:75](chamados/tests/test_turno_aberto_veto_posicional.py:75)
+
+## RED e mutante
+
+Os dois REDs existentes cobrem a regressão de consultas com os tetos originais de 148 e 224. [test_selo_chokepoint_escrita.py:526](ponto/tests/test_selo_chokepoint_escrita.py:526)
+
+**Mutante: reintroduzir a segunda consulta.** Substituição literal única em `app/ponto/propositor.py:359`.
+
+Antes:
+
+```python
+    batidas, dias = batidas_e_dias(colab, dia, dia)
+```
+
+Depois:
+
+```python
+    from ponto.turnos import batidas_apuraveis
+    batidas, dias = batidas_e_dias(colab, dia, dia)
+    batidas = batidas_apuraveis(colab).filter(pk__in=dias)
+```
+
+Alvo único e sintaxe conferidos. Morte do mutante, verde dos casos da jan4 e contagem efetiva de queries **[nao verificado]**. [nao verificado]
+
+## Catraca medida
+
+Censo AST executado sobre 804 arquivos. [medida_turno_do_par.py:335](core/medida_turno_do_par.py:335)
+
+| Medida | Jan4 | Jan5 |
+|---|---:|---:|
+| Pareadores | 9 | 9 |
+| Derivações | 46 | 46 |
+| B1 | 43 | 43 |
+| B2 | 164 | 164 |
+
+Composição do juiz preservada.
+
+## Entrega
+
+- Sintaxe Python e `git diff --check` aprovados.
+- Ruff indisponível como executável e módulo Python. **[nao verificado]**
+- Selos e suíte reservados à sessão, conforme o brief. [nao verificado]
+- Commit reservado à sessão, pela proibição expressa de escrita em `.git*`. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/propositor.py::dia_posicional_completo, testemunha=a carga de ponto/turnos.py::_carregar_dias_das_batidas (batidas e dias da mesma leitura), RED=ponto/tests/test_selo_chokepoint_escrita.py (149 > 148 na jan4), quem-mais-le=chamados/reconciliador.py::_tem_turno_aberto e reconciliar_fantasmas, juizes novos=0, padrao=Single Source of Truth
 
 ## 20/12 22:35 · sessao d91e75cb533b · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · verificador · origem=Code
 
@@ -2900,26 +2955,4 @@ Commit reservado à sessão pela proibição expressa do cabeçalho. [nao verifi
 
 LEI-AKITA: origem=validar_pergunta e composicao do recibo, testemunha=ato vigente + juiz de materializacao + Batida, RED=tres cenarios do laco_dz10, quem-mais-le=inline/lote/detalhe/fio/Copiloto, juizes novos=0, padrao=Single Source of Truth
 
-## 20/12 21:08 · sessao adcd5b4b1d63 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED, mutantes, selos e Ruff | onde: app/chamados/services/fabrica_da_celula.py:419
-
-**Cura entregue em três arquivos.**
-
-- D1: complementação da pauta ordinária viva, inclusive com prazo, pela porta pública que preserva sua identidade e registra a atualização. `app/chamados/services/fabrica_da_celula.py:435`, `app/pautas/services.py:216`
-- D2: revalidação da batida apurável atribuída ao dia, sob a trava do colaborador. `app/chamados/services/fabrica_da_celula.py:389`, `app/chamados/services/fabrica_da_celula.py:413`
-
-**RED e mutantes esperados**
-
-| Teste | Mutante | [nao verificado]
-|---|---|
-| T17 | Restaurar o filtro de pauta sem prazo ou o UPDATE restrito a prazo nulo. A entrega esperada pelo DP falha. `app/escala/tests/test_o143_batida_sem_vinculo.py:558` |
-| T18 | Retirar a revalidação da batida apurável. A fábrica entrega o diagnóstico retratado. `app/escala/tests/test_o143_batida_sem_vinculo.py:604` |
-
-**Validação:** sintaxe dos três arquivos e `git diff --check` passaram. Ruff indisponível no ambiente. RED, mutantes, T15/T16 e selos aguardam certificação [nao verificado].
-
-Commit pendente pela proibição expressa de `git commit` e escrita em `.git*` no brief. [nao verificado]
-
-LEI-AKITA: origem=fabrica_da_celula (entrega do fato posterior), testemunha=batidas_apuraveis + porta publica da Pauta, RED=T17 T18, quem-mais-le=lista de pautas, chip, C14, juizes novos=0, padrao=escritor unico
-
-_5968 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5969 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
