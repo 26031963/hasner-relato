@@ -1,7 +1,118 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 22:22** · publicado em **20/12/2026 22:22** (UTC-3)
+> Ultima resposta processada: **20/12/2026 22:35** · publicado em **20/12/2026 22:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 22:35 · sessao d91e75cb533b · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 7 | proximo: pouso ordenado da mi7a2 e conferencia dos workers antes da mi7b | onde: bin/deploy.sh:330-353
+
+## 0. Correção da mi7a2
+
+**CONFERE.** O teste passou a exigir o contrato exato de cada rota. [nao verificado]
+
+| Rota | Mensagem esperada | Autoridade |
+|---|---|---|
+| `detalhe_local` | Nenhuma disputa aberta vinculada a este chamado. | `app/chamados/views.py:507` |
+| `modal_fio` | Nenhuma disputa aberta neste chamado. | `app/chamados/services/fio.py:834` |
+
+A comparação continua exigindo igualdade integral do toast, incluindo `tipo='erro'`. Permanecem as verificações de persistência, log único, avisos legados e ausência de chamada ao auxiliar novo. `app/chamados/tests/test_implausivel_exige_motivo.py:371-375,423-430`.
+
+O único vermelho de x_9 desapareceu. A volta registra 21.121 testes, zero vermelhos, zero fora da catraca e Ruff zero. `x_9_volta_mi7a.txt:1-2`, `x_5_volta.txt:1`. [nao verificado]
+
+## 1. Partição dos hunks
+
+**9/9 hunks de produção A conferidos. 0 hunks B no delta fornecido.** A correspondência com x_6 é a seguinte.
+
+| Arquivo | Hunk BASE | Linhas na mi7a2 |
+|---|---|---|
+| `acoes_disputa.py` | -10,6 | 13-16 |
+| `acoes_disputa.py` | -121,6 | 130-156 |
+| `validacao.py` | -54,7 | 57 |
+| `validacao.py` | -704,7 | 705-707 |
+| `validacao.py` | -721,6 | 724 |
+| `validacao.py` | -795,6 | 799-806 |
+| `validacao.py` | -802,6 | 814-837 |
+| `validacao.py` | -847,6 | 883-885 |
+| `validacao.py` | -868,11 | 907-912 |
+
+Ambos os arquivos pertencem a `app/chamados/services/`. Coordenadas conferidas contra x_1 e a partição de x_6.
+
+Os pontos reservados a B conservam seus contratos antigos.
+
+- `frase_implausivel`. `app/chamados/services/validacao.py:114-118`.
+- Confirmação automática da declaração textual. `app/chamados/services/declaracao_texto.py:747-749`.
+- Despacho e regularização do detalhe e do fio. `app/chamados/views.py:503-514`, `app/chamados/services/fio.py:818-834,946-969`.
+- Transporte da confirmação pelo Resolver. `app/ponto/services/veredito_celula.py:310-315`.
+- Formulários antigos. `app/templates/chamados/partials/_pergunta_card.html:85`, `app/templates/chamados/partials/modal_fio.html:305`, `app/templates/ponto/partials/_veredito_dia.html:24`.
+
+## 2. Compatibilidade com consumidores residentes
+
+**Nenhuma incompatibilidade de contrato encontrada no pouso A.** [nao verificado]
+
+- O argumento novo é exclusivamente nomeado e possui valor padrão. As chamadas antigas continuam admissíveis. `app/chamados/services/validacao.py:705-707`.
+- O estado `implausivel_sem_motivo` utiliza as chaves de retorno existentes. A casca antiga comunica a recusa pelo tratamento genérico de `ok=False`. `app/chamados/services/validacao.py:796-806`, `app/chamados/services/acoes_disputa.py:66-67`.
+- O Resolver lê `ok`, `erros` e `msg`. A declaração textual propaga `ok`, `estado` e `msg`. `app/ponto/services/veredito_celula.py:310-315`, `app/chamados/services/declaracao_texto.py:747-749`.
+- Os dois símbolos fornecedores são acrescentados sem ativação pelas portas antigas. Os avisos legados da regularização continuam pelos caminhos existentes. `app/chamados/services/acoes_disputa.py:13-16,130-156,188-205`, `app/chamados/services/fio.py:950-969`.
+
+A alteração funcional alcançada pelos consumidores antigos é a recusa da confirmação implausível sem motivo. O caminho plausível e o aceite de folga conservam suas portas. `app/chamados/services/validacao.py:795-837,907-912`.
+
+Durante a janela de publicação, workers integralmente antigos ainda podem executar a confirmação vulnerável. A exigência generalizada do motivo depende da substituição desses workers. `bin/deploy.sh:4-14,330-353`.
+
+Substituição efetiva dos workers em produção [nao verificado].
+
+## 3. REDs e mutantes
+
+### REDs de mistura
+
+| RED | Julgamento |
+|---|---|
+| Inline | Correto. POST real, controle plausível, recusa implausível e igualdade da foto. `app/chamados/tests/test_implausivel_exige_motivo.py:253-273`. |
+| Resolver | Correto. POST real, controle de materialização e toast exato da recusa. `app/chamados/tests/test_implausivel_exige_motivo.py:285-304`. |
+| Declaração textual | Correto. A proposta aceita pelo leitor da célula alcança o juiz da validação. Exige resposta preservada e ausência de aceite ou batida nova. `app/chamados/tests/test_implausivel_exige_motivo.py:307-357`. |
+| Regularização | RED correto de disponibilidade do fornecedor. Na BASE, a ausência de `avisar_regularizacao` faz o teste falhar antes do POST. O controle curado exercita ambas as portas reais, inclusive a repetição do POST. `app/chamados/tests/test_implausivel_exige_motivo.py:365-430`. |
+
+Os quatro aparecem como `FAIL` na BASE fornecida. A regularização possui uma limitação específica de prova, pois seu RED na BASE verifica primeiro a existência do símbolo. A preservação do comportamento das rotas é demonstrada pelo controle e pelo M3. `x_4_placar.txt:1-2,5`.
+
+### Mutantes
+
+| Mutante | Propriedade atingida pelo teste | Veredito | [nao verificado]
+|---|---|---|
+| M1 | Recusa obrigatória de motivo vazio nas portas reais. `test_implausivel_exige_motivo.py:111-127,253-354` | Morto |
+| M2 | Trilha anterior ao plantio e aos pushes. `test_implausivel_exige_motivo.py:183-251` | Morto | [nao verificado]
+| M3 | Preservação dos avisos legados durante A. `test_implausivel_exige_motivo.py:379-397,432-436` | Morto |
+| M4 | Falha do registro impede o aceite. `test_implausivel_exige_motivo.py:168-223` | Morto |
+| M5 | Retirada da trilha quando a validação é devolvida. `test_implausivel_exige_motivo.py:225-251` | Morto |
+
+Os cinco mutantes registram falhas nos testes pertinentes, conforme `x_4_placar.txt:3-7`. Os arquivos da tabela estão em `app/chamados/tests/`. [nao verificado]
+
+Tracebacks individuais das falhas e reprodução com módulos efetivamente residentes em processos de versões diferentes [nao verificado].
+
+## 4. ENTRADA-COM-APETITE-V2 (5)
+
+O corte vigente exige teto escrito e, quando ultrapassado, redução ou encerramento pela saída existente. `app/docs/CORTES.md:922`.
+
+O teto original da P14 permanece [nao verificado]. O registro da obra já estabelece a saída simples, motivo obrigatório na porta existente acompanhado da trilha. `app/docs/BACKLOG.md:1143`.
+
+**DECIDIDO PELA LEI ENTRADA-DE-OBRA (3)(5) e MENOS-E-MAIS: reduzir ao pouso da mi7a2, com zero novas voltas de construção deste recorte | contestavel.** `app/docs/CORTES.md:922`, `CLAUDE.md:175-178`.
+
+A confirmação fundamentada pelas interfaces depende da metade B. O encerramento integral da P14 ainda depende dessa entrega. `app/chamados/services/acoes_disputa.py:27-30`, `app/ponto/services/veredito_celula.py:310-315`.
+
+## 5. LEI-AKITA e PRINCIPIO
+
+- **Origem e escritor único — atendidos.** A exigência reside no escritor existente, que consulta o juiz existente. Juízes novos = 0. `app/chamados/services/validacao.py:795-837`, `app/docs/JUIZES.md:43`.
+- **Dinheiro — nenhum bloqueio identificado no delta.** A guarda K6 permanece antes do plantio e é reconferida depois do ato. Impacto financeiro real [nao verificado]. `app/chamados/services/validacao.py:811-813,876-882`.
+- **Mão dupla pelo recorte A.** Os caminhos atingidos estão fora da classificação padrão de mão única. A trava e a fronteira transacional existentes são preservadas. `bin/mao_unica.py:25-37,238-250`, `app/chamados/services/validacao.py:757-761`. Execução do classificador [nao verificado].
+- **Regressão funcional — verde.** Controle de 172 testes, cinco mutantes mortos e inteira de 21.121 testes verde. `x_4_placar.txt:1-7`, `x_5_volta.txt:1`. [nao verificado]
+
+**Condição entre pousos:** comprovar a saída dos workers antigos nas três cascas antes de publicar B. O deploy admite continuar quando não consegue listar os PIDs anteriores, e a prova de rota executa em processo próprio. `bin/deploy.sh:334-353,373-397`.
+
+### Fila
+
+- **+1 ESMERIL:** divergência textual preexistente entre detalhe e modal para disputa inexistente. `app/chamados/views.py:507`, `app/chamados/services/fio.py:834`.
+- Seis itens herdados do laudo anterior, registrados em `app/docs/BACKLOG.md:1143`. Conteúdo individual e eventual sobreposição [nao verificado].
+
+**Veredito: mi7a2 apta ao primeiro pouso ordenado, pelos contratos conferidos e pela volta fornecida.** `app/chamados/services/validacao.py:705-837`, `x_5_volta.txt:1`, `bin/deploy.sh:330-353`.
 
 ## 20/12 22:22 · sessao bb2381923785 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -2811,578 +2922,4 @@ Commit pendente pela proibição expressa de `git commit` e escrita em `.git*` n
 
 LEI-AKITA: origem=fabrica_da_celula (entrega do fato posterior), testemunha=batidas_apuraveis + porta publica da Pauta, RED=T17 T18, quem-mais-le=lista de pautas, chip, C14, juizes novos=0, padrao=escritor unico
 
-## 20/12 21:07 · sessao 45f7d25e0ccd · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
-
-RESUMO: lacuna | proximo: executar a sonda na sombra com a arvore da m9 | onde: app/folha/export.py:728
-
-A cópia contém K6 e K9, mas a implementação de K10 documentada para a m9 está ausente. A pauta também conserva o formato legado baseado em nome. A correspondência integral com `f309e69d1` está [nao verificado]. `app/folha/export.py:668-740` `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:112-140`
-
-## 1. Contrato das colunas
-
-| Coluna | Medida |
-|---|---|
-| Classe | B1–B5 do verif_m9 e filhas de identidade indeterminada. |
-| Competência | Janela da empresa e competência do fato. `app/ponto/janelas.py:66-72` `app/ponto/services/fechamento.py:1979` |
-| Colabs únicos | PKs distintos nos resultados das funções reais. |
-| Dias únicos | Pares distintos `(colaborador_id, data)`. |
-| Minutos | Jornada prevista líquida desses pares, como medida de exposição. `app/escala/utils.py:2395-2436` |
-| Dinheiro exportado errado | [nao verificado]. O TXT fornece quantidades de rubricas em dias e horas centesimais. `app/folha/export.py:34-43,224-256` |
-
-### Alcance por bloqueio
-
-| Classe | Universo medido pela sonda |
-|---|---|
-| B1 | Estoque gerado alcançável, com subconjunto de K9 aberta e oferta real do botão de feriado. `app/ponto/services/cadastro_futuro.py:8-34` `app/colaboradores/services/calendario.py:879-881` |
-| B2 | Células geradas cuja K9 atual permite edição e para as quais existe outra empresa com K9 impeditiva na competência daquele dia. `app/folha/export.py:709-740` |
-| B3 | Titulares dos documentos e candidatos registrados pelo motor dos lotes, incluindo o censo de documentos em lotes sem carimbo final. `app/holerite/motor.py:373-411,489-508` |
-| B4 | Dias retornados pelo juiz do beco em competência entregue. `app/escala/services/cadastro_realidade.py:492-609` |
-| B5 | Dias examináveis após turnos abertos no universo do abandono. `app/ponto/turnos.py:1864-1879` `app/ponto/management/commands/marcar_abandono_provisorio.py:41-105` |
-| Legadas | Filhas das cabeças da pauta cuja identificação histórica não pode ser certificada. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:125-140` |
-
-**B1, B2, B3 e B5:** incidência histórica das corridas e respectivos prejuízos são impossíveis de quantificar pela trilha fornecida. A sonda mede exposição potencial. [nao verificado]
-
-**B4:** a identidade histórica das filhas legadas e a ocorrência efetiva de supressões ou duplicações permanecem [nao verificado]. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:112-140`
-
-## 2. Sonda completa
-
-Executar pelo mecanismo `bin/sonda_leitura.sh --sombra`, sobre a árvore desejada. `bin/sonda_leitura.sh:225-240`
-
-O script consulta o estoque atual nas janelas históricas. A configuração do relógio para alcançar células geradas de competências anteriores constitui uma medida contrafactual sobre esse estoque. `app/ponto/services/cadastro_futuro.py:8-34`
-
-A disponibilidade e a assinatura de K10 na árvore da m9, assim como a execução integral da sonda, estão [nao verificado].
-
-```python
-from collections import Counter, defaultdict
-from datetime import date, timedelta
-from functools import lru_cache
-from io import StringIO
-import json
-import re
-
-from django.db import connection, transaction
-from django.utils import timezone
-
-from colaboradores.models import Colaborador, Empresa
-from colaboradores.services.calendario import contexto_calendario
-from chamados.catalogo.motor import VIVOS, COBRANCA
-from chamados.juizes import competencia_do_chamado
-from chamados.models import ChamadoColaborador, PerguntaDisputa
-from escala.services.cadastro_realidade import (
-    dias_folga_nao_definida_sem_porta,
-)
-from escala.utils import minutos_previstos_do_dia
-from folha.export import (
-    competencia_entregue,
-    competencia_fechada_para_celula,
-    classificar_export,
-    hash_do_txt,
-)
-from folha.models import ExportacaoDominio
-from folha.services.vigia_txt import q1_vigente_x_gravado
-from holerite.models import Holerite, LoteHolerite
-from pautas.models import Pauta
-from pautas.management.commands.pauta_folga_nao_definida_exportada import MARCA
-from pautas.management.commands.pauta_pago_x_devido_exportada import (
-    Command as PagoDevido,
-)
-from ponto.janelas import janela_atual, janela_fechamento
-from ponto.models import FechamentoMensal
-from ponto.portas.regen_exportada import hash_do_gravado
-from ponto.services.cadastro_futuro import alcance_celulas_geradas
-from ponto.services.fechamento import (
-    competencia_do_fato,
-    universo_da_competencia,
-)
-from ponto.turnos import turnos_do_colab
-
-
-NV = "[nao verificado]"
-ANO = 2026
-MESES = (9, 10, 11, 12)
-
-# Implementacao mencionada pelo anexo m9 e RELATO.md:4869.
-# Ausente na copia examinada. Nenhum substituto local para K10.
-try:
-    from folha.services.competencia_paga import competencia_ja_paga
-except ModuleNotFoundError as exc:
-    if exc.name != "folha.services.competencia_paga":
-        raise
-    competencia_ja_paga = None
-
-
-def emitir(tipo, **dados):
-    print(tipo, json.dumps(
-        dados, ensure_ascii=False, default=str, sort_keys=True
-    ))
-
-
-def dias_entre(ini, fim):
-    return (
-        ini + timedelta(days=n)
-        for n in range(max(0, (fim - ini).days + 1))
-    )
-
-
-def como_data(valor):
-    return date.fromisoformat(valor) if isinstance(valor, str) else valor
-
-
-def main():
-    agora = timezone.localtime()
-    hoje = agora.date()
-    print("timezone.localtime =", agora.isoformat())
-    print("K10_disponivel =", competencia_ja_paga is not None)
-
-    empresas = list(Empresa.objects.order_by("pk"))
-    colabs = {
-        c.pk: c
-        for c in Colaborador.objects.select_related("empresa")
-    }
-
-    pares = defaultdict(set)
-    titulares = defaultdict(set)
-    legadas = defaultdict(set)
-    universos = defaultdict(set)
-
-    # Autoridades reais: folha/export.py:668-740.
-    @lru_cache(maxsize=None)
-    def k6(eid, mes):
-        return competencia_entregue(eid, mes, ANO)
-
-    @lru_cache(maxsize=None)
-    def k9(eid, mes, cid):
-        return competencia_fechada_para_celula(eid, mes, ANO, cid)
-
-    @lru_cache(maxsize=None)
-    def k10(eid, mes):
-        if competencia_ja_paga is None:
-            return NV
-        return competencia_ja_paga(eid, mes, ANO)
-
-    @lru_cache(maxsize=None)
-    def minutos(cid, dia):
-        return minutos_previstos_do_dia(colabs[cid], dia)
-
-    def resumo_pares(conjunto):
-        return {
-            "colabs_unicos": len({cid for cid, _ in conjunto}),
-            "dias_unicos": len(conjunto),
-            "datas_civis_distintas": len({d for _, d in conjunto}),
-            "minutos_previstos": sum(
-                minutos(cid, d) for cid, d in conjunto
-            ),
-        }
-
-    def hash_txt_09():
-        # Registros vigentes e historicos, sem expor o TXT.
-        # folha/models.py:75-100; folha/export.py:568.
-        return {
-            r.pk: (
-                r.empresa_id,
-                r.hash_sha256,
-                hash_do_txt(r.conteudo) if r.conteudo else None,
-                r.invalidada_em,
-                r.substituida_por_id,
-            )
-            for r in ExportacaoDominio.objects.filter(
-                mes=9, ano=ANO
-            )
-        }
-
-    txt_antes = hash_txt_09()
-
-    gravados_09 = set(
-        FechamentoMensal.objects.filter(mes=9, ano=ANO)
-        .values_list("colaborador_id", flat=True)
-    )
-    gravado_antes = {
-        cid: hash_do_gravado(colabs[cid], 9, ANO)
-        for cid in gravados_09
-    }
-
-    # 1. Censo das guardas no universo real da competencia.
-    # ponto/services/fechamento.py:505-566.
-    for emp in empresas:
-        for mes in MESES:
-            ids = set(
-                universo_da_competencia(mes, ANO, emp.pk)
-                .values_list("pk", flat=True)
-            )
-            universos[mes].update(ids)
-
-            grupos = defaultdict(list)
-            for cid in sorted(ids):
-                respostas = (
-                    k6(emp.pk, mes),
-                    k9(emp.pk, mes, cid),
-                    k10(emp.pk, mes),
-                )
-                grupos[respostas].append(cid)
-
-            for (entregue, fechada, paga), cids in grupos.items():
-                emitir(
-                    "GUARDAS",
-                    empresa_id=emp.pk,
-                    competencia=mes,
-                    K6=entregue,
-                    K9=fechada,
-                    K10=paga,
-                    colabs_unicos=len(cids),
-                    colab_ids=cids,
-                )
-
-    # Chamados vivos pela competencia real de seu fato.
-    # chamados/catalogo/motor.py:24-29
-    # chamados/juizes.py:2651-2673.
-    chamados_medidos = set()
-
-    chamados = ChamadoColaborador.objects.filter(
-        status_local__in=VIVOS
-    ).select_related("colaborador__empresa")
-
-    for ch in chamados.iterator():
-        cc = competencia_do_chamado(ch)
-        if cc is None or cc.ano != ANO or cc.mes not in MESES:
-            continue
-
-        eid = ch.colaborador.empresa_id
-        cid = ch.colaborador_id
-
-        entregue = k6(eid, cc.mes)
-        fechada = k9(eid, cc.mes, cid)
-        paga = k10(eid, cc.mes)
-
-        chamados_medidos.add(ch.pk)
-        emitir(
-            "CHAMADO_VIVO",
-            chamado_id=ch.pk,
-            colab_id=cid,
-            empresa_id=eid,
-            competencia=cc.mes,
-            dia=cc.dia,
-            estado_atual=ch.status_local,
-            em_cobranca=ch.status_local in COBRANCA,
-            K6=entregue,
-            K9=fechada,
-            K10=paga,
-            destino_apos_migracao=NV,
-        )
-
-    # Vinculos efetivamente persistidos das perguntas aos destinos.
-    for pid, destino in PerguntaDisputa.objects.filter(
-        chamado_destino_id__in=chamados_medidos
-    ).values_list("pk", "chamado_destino_id"):
-        emitir(
-            "DESTINO_OBSERVADO",
-            pergunta_id=pid,
-            chamado_id=destino,
-        )
-
-    # 2. B1/B2: estoque gerado nas janelas reais.
-    # cadastro_futuro.py:8-34.
-    for emp in empresas:
-        for mes in MESES:
-            ini, fim = janela_fechamento(mes, ANO, emp)
-
-            estoque = alcance_celulas_geradas(
-                hoje=ini - timedelta(days=1),
-                travar=False,
-            ).filter(
-                colaborador__empresa_id=emp.pk,
-                data__range=(ini, fim),
-            ).values_list("colaborador_id", "data")
-
-            brutos = set(estoque)
-            abertos = {
-                (cid, dia)
-                for cid, dia in brutos
-                if not k9(emp.pk, mes, cid)
-            }
-
-            emitir(
-                "ESTOQUE_B1_B2",
-                empresa_id=emp.pk,
-                competencia=mes,
-                natureza="contrafactual sobre estoque atual",
-                bruto=resumo_pares(brutos),
-                K9_aberta=resumo_pares(abertos),
-            )
-
-            # B1: oferta real da tela, sem copiar seu predicado.
-            # colaboradores/services/calendario.py:293-315,879-881.
-            for cid in sorted({cid for cid, _ in abertos}):
-                ctx = contexto_calendario(
-                    colabs[cid],
-                    {
-                        "modo": "competencia",
-                        "mes": str(mes),
-                        "ano": str(ANO),
-                    },
-                    agora=agora,
-                )
-
-                oferecidos = {
-                    como_data(d["data"])
-                    for d in ctx["dias"]
-                    if d.get("feriado_vira_trabalho_oferecido")
-                }
-
-                pares["B1", mes].update(
-                    (c, d)
-                    for c, d in abertos
-                    if c == cid and d in oferecidos
-                )
-
-            # B2: possibilidade de transferencia entre guardas.
-            # A janela do destino tambem e perguntada ao sistema.
-            for cid, dia in abertos:
-                for destino in empresas:
-                    if destino.pk == emp.pk:
-                        continue
-
-                    borda = janela_atual(dia, destino)[1]
-                    if borda.year != ANO:
-                        continue
-
-                    if k9(destino.pk, borda.month, cid):
-                        pares["B2", mes].add((cid, dia))
-                        break
-
-    # B3: titulares e candidatos registrados pelo motor.
-    # holerite/motor.py:373-411,489-508.
-    for mes in MESES:
-        sem_carimbo = set()
-        empresa_divergente = set()
-        lotes_sem_carimbo = set()
-
-        docs = Holerite.objects.filter(
-            competencia_mes=mes,
-            competencia_ano=ANO,
-            lote__isnull=False,
-        ).values_list(
-            "lote_id",
-            "colaborador_id",
-            "empresa_folha_id",
-            "colaborador__empresa_id",
-            "lote__publicado_em",
-        )
-
-        for lid, cid, impressa, atual, publicado in docs: [nao verificado]
-            titulares["B3", mes].add(cid)
-
-            if publicado is None: [nao verificado]
-                sem_carimbo.add(cid)
-                lotes_sem_carimbo.add(lid)
-
-            if impressa is not None and impressa != atual:
-                empresa_divergente.add(cid)
-
-        for lote in LoteHolerite.objects.filter(
-            competencia_mes=mes,
-            competencia_ano=ANO,
-        ):
-            for item in (lote.detalhe or {}).get("itens", []):
-                if item.get("status") == "ok":
-                    cid = item.get("colaborador_id")
-                    if cid is not None:
-                        titulares["B3", mes].add(cid)
-
-        emitir(
-            "B3_ESTADO_OBSERVADO",
-            competencia=mes,
-            colab_ids_sem_carimbo=sorted(sem_carimbo),
-            lote_ids_sem_carimbo=sorted(lotes_sem_carimbo),
-            colab_ids_empresa_impressa_divergente=sorted(
-                empresa_divergente
-            ),
-            causa_deadlock=NV,
-        )
-
-    # B4: juiz real do beco e acervo de filhas.
-    # escala/services/cadastro_realidade.py:492-609.
-    # pautas/management/commands/
-    # pauta_folga_nao_definida_exportada.py:104-140.
-    for emp in empresas:
-        for mes in MESES:
-            ini, fim = janela_fechamento(mes, ANO, emp)
-
-            if k6(emp.pk, mes):
-                for cid, fato in dias_folga_nao_definida_sem_porta(
-                    emp, ini, fim, hoje, agora=agora
-                ):
-                    pares["B4", mes].add(
-                        (cid, como_data(fato["data"]))
-                    )
-
-            cabecas = Pauta.objects.nao_canceladas().filter(
-                ancora_tipo="competencia",
-                ancora_id=f"{emp.pk}:{ANO:04d}-{mes:02d}",
-                pai__isnull=True,
-                texto__startswith=MARCA,
-            )
-
-            filhas = Pauta.objects.nao_canceladas().filter(
-                pai__in=cabecas,
-                ancora_tipo="competencia",
-                remetente_departamento="ti",
-                destinatario_departamento="dp",
-            )
-
-            for pid, texto in filhas.values_list("pk", "texto"):
-                # Censo textual, sem resolver pessoas pelo nome.
-                # O marcador col<ID> vem do anexo x_2, B4.
-                # O parser real da m9 esta ausente da copia.
-                if not re.search(r"\bcol[0-9]+\b", texto):
-                    legadas[mes].add(pid)
-                else:
-                    emitir(
-                        "FILHA_COM_MARCADOR",
-                        competencia=mes,
-                        pauta_id=pid,
-                        identidade_historica=NV,
-                    )
-
-    # B5: leitura dos turnos no universo do abandono.
-    # marcar_abandono_provisorio.py:41-105.
-    # O comando nao e chamado, nem em dry-run.
-    candidatos = Colaborador.objects.filter(
-        situacao="ativo",
-        usuario__isnull=False,
-        onboarding_completo=True,
-    ).select_related("empresa")
-
-    for c in candidatos.iterator():
-        turnos = turnos_do_colab(
-            c,
-            hoje - timedelta(days=365),
-            hoje,
-            ate=agora,
-        )
-
-        for t in turnos:
-            if not t.aberto or not t.entrada:
-                continue
-
-            # Universo bruto de datas examinaveis.
-            # A selecao adicional embutida no escritor nao e refeita.
-            for dia in dias_entre(
-                t.data_turno + timedelta(days=1),
-                hoje - timedelta(days=1),
-            ):
-                mes, ano = competencia_do_fato(c, dia)
-                if ano == ANO and mes in MESES:
-                    pares["B5", mes].add((c.pk, dia))
-
-    if competencia_ja_paga is not None:
-        for mes in MESES:
-            expostos_transferencia = set()
-
-            for cid, dia in pares["B5", mes]:
-                c = colabs[cid]
-                if k10(c.empresa_id, mes):
-                    continue
-
-                for destino in empresas:
-                    if destino.pk == c.empresa_id:
-                        continue
-
-                    borda = janela_atual(dia, destino)[1]
-                    if borda.year == ANO and k10(
-                        destino.pk, borda.month
-                    ):
-                        expostos_transferencia.add((cid, dia))
-                        break
-
-            emitir(
-                "B5_TRANSFERENCIA_POTENCIAL",
-                competencia=mes,
-                **resumo_pares(expostos_transferencia),
-            )
-
-    # 3. TXT vigente x gravado, pela funcao existente.
-    # folha/services/vigia_txt.py:163-197,207-271.
-    emp_por_id = {emp.pk: emp for emp in empresas}
-
-    for linha in q1_vigente_x_gravado(empresas=empresas)["linhas"]:
-        mes = linha["mes"]
-        if linha["ano"] != ANO or mes not in MESES:
-            continue
-
-        eid = linha["empresa_id"]
-        emitir(
-            "Q1",
-            empresa_id=eid,
-            competencia=mes,
-            export_id=linha["export_id"],
-            estado=linha["estado"],
-            classe=linha.get("classe"),
-            causalidade_B1_B5=NV,
-            dinheiro_reais=NV,
-        )
-
-        diff = linha.get("diff")
-        if not diff:
-            continue
-
-        # Indice apenas para correlacao com cadastro atual.
-        # A matricula jamais sai na impressao.
-        # folha/export.py:955-957,1125.
-        por_codigo = defaultdict(set)
-
-        for item in classificar_export(emp_por_id[eid], mes, ANO):
-            codigo = item.get("codigo_dominio")
-            if codigo:
-                por_codigo[codigo.zfill(10)].add(
-                    item["colaborador_id"]
-                )
-
-        for classe in (
-            "valor_moveu",
-            "porta_moveu",
-            "datas_por_chave",
-        ):
-            for mov in diff.get(classe, []):
-                ids = por_codigo.get(mov["matricula"], set())
-
-                dados = {
-                    chave: mov[chave]
-                    for chave in (
-                        "rubrica",
-                        "rubricas",
-                        "valor_vigente",
-                        "valor_hoje",
-                        "lado",
-                        "status",
-                        "motivo",
-                        "so_no_vigente",
-                        "so_em_hoje",
-                    )
-                    if chave in mov
-                }
-
-                emitir(
-                    "Q1_DIFERENCA",
-                    classe=classe,
-                    empresa_id=eid,
-                    competencia=mes,
-                    colab_id_atual=(
-                        next(iter(ids)) if len(ids) == 1 else NV
-                    ),
-                    identidade_historica=NV,
-                    **dados,
-                )
-
-    # Gravado x devido, pelo leitor da pauta existente.
-    # pauta_pago_x_devido_exportada.py:97-142.
-    leitor = PagoDevido(
-        stdout=StringIO(),
-        stderr=StringIO(),
-    )
-
-    for mes in MESES:
-        ids = universos[mes] | set(
-            FechamentoMensal.obje
-
-[truncado em 20000 de 23562 caracteres]
-
-_5967 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5968 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
