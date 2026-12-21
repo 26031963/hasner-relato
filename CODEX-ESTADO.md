@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 01:54** · publicado em **21/12/2026 01:55** (UTC-3)
+> Ultima resposta processada: **21/12/2026 01:56** · publicado em **21/12/2026 01:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 01:56 · sessao cdd547bc2c12 · - · - · origem=Ronald (tmux)
+
+**C — por tipo de escala.** Projete todos os `TipoEscala` do catálogo global, utilizando um `EscalaColaborador` exclusivamente em memória, sem persistência. Para ciclos 12×36 e 24×48, simule respectivamente as duas e três fases possíveis. Para cada fase, consulte `eh_dia_trabalho` e `minutos_previstos_do_dia`, acumulando minutos e repousos somente quando todos os dias tiverem resposta. O intermitente fica indeterminado como carga contratual semanal. `app/escala/models.py:952–1004,1216,1399–1523`, `app/escala/utils.py:2395–2480`, `app/ponto/calculador/regras.py:366`.
+
+Conte os colaboradores atualmente ativos das empresas 2, 3 e 4 por meio de `vinculos_do_dia_carregado`, cuja autoridade também é usada na lista de tipos da aplicação. O universo global permite apresentar tipos com zero ativos no recorte. `app/escala/alimentacao.py:332–345`, `app/escala/views.py:126–131,166–186`, `app/colaboradores/models.py:323`.
+
+**B — repousos.** Considere trabalhado o dia publicado em `dia_da_jornada` com minutos trabalhados positivos ou minutos positivos fora da janela. Turno aberto, anomalia, ausência de batidas em dia previsto sem cobertura ou cadastro desconhecido deixam o resultado parcial. Pela célula, `trabalha=False` confirma repouso previsto, `True` confirma trabalho previsto e `None` ou célula ausente deixa a resposta indeterminada. `app/ponto/motor_calculo_v2.py:230–236,1325–1335,2780–2792`, `app/ponto/services/espelho.py:250,1031`, `app/ponto/services/efeito_ausencia.py:11–24,28,51–65`, `app/escala/models.py:1844–1847`.
+
+A execução da nova projeção no Django de produção está [nao verificado].
+
+## 21/12 01:56 · sessao a4f2f178ec04 · - · - · origem=Ronald (tmux)
+
+- O item 3 confere. As réguas produtivas selecionam `relogio` ou `legais`. O ramo `semanal_44` existe no motor, com seleção produtiva ausente na cópia pesquisada. `app/core/regua_cct.py:40,378,428–459`, `app/ponto/motor_calculo_v2.py:3405–3476,3928`.
+- `JORNADA_SEMANAL_MINUTOS` alimenta exclusivamente o saldo do banco, gravado no fechamento e na linha de ajuste do DiaPago. `app/ponto/motor_calculo_v2.py:3493,3717–3749`, `app/ponto/services/fechamento.py:1365,1457`, `app/ponto/services/dia_pago.py:384`.
+- O TXT lê o `FechamentoMensal` gravado e suas rubricas enumeradas, sem saldo do banco. `app/folha/export.py:823–849,388–397,419–475`.
+- Para medir o saldo mensal pela autoridade usada pelo cartão, chamar `fechamento_lido(pessoa, 12, 2026, agora=agora)` e ler `saldo_banco_horas`, registrando ausência de resposta. A porta respeita a guarda e usa objetos em memória no modo leitura. `app/ponto/services/fechamento.py:2166–2174,656–670,746,792–805`, `app/relatorios/cartao_pela_celula.py:55–68,107`.
+- Para a borda temporal da semana, existe `dias_encerrados(..., motivos=True)` com alimentação de células e resposta por dia. `app/ponto/turnos.py:2096–2122`.
+- A saída x_3 registra 15 pessoas que passam de zero para HE semanal positiva. O delta de 1.737,95733 minutos inclui também outras pessoas, totalizando pelo menos 21 afetadas pela redução do teto. A quantidade exata de afetados está [nao verificado].
 
 ## 21/12 01:54 · sessao c9aecb008231 · - · - · origem=Ronald (tmux)
 
@@ -1744,127 +1763,4 @@ A célula estrutural continua vermelha ao término desta fatia, pois restarão 2
 
 Disponibilidade atual dos arquivos compartilhados, execução dos testes, DIFF e hash efetivo da cópia [nao verificado]. Entrega em texto, respeitando o papel de leitura. [nao verificado]
 
-## 21/12 01:08 · sessao 31acb23f2626 · - · - · origem=Ronald (tmux)
-
-Os cinco sítios de `fechamento.py` pertencem ao papel **JUÍZO PARALELO**, conforme `app/ponto/tests/test_contract_no_batida_date.py:337-345`.
-
-| Forma AST | Sítios | n |
-|---|---|---:|
-| `data_local(...)` | `app/ponto/services/fechamento.py:253` — `apurar_por_fatia` | 1 |
-| `localtime(...).date()` | `:1031`, `:1077` — `recalcular_fechamento_mes`; `:1946` — `_so_a_data` | 3 |
-| `.date()` direta | `:1946` — `_so_a_data`, ramo naive | 1 |
-
-D7 é `dia_posicional_completo`, em `app/ponto/propositor.py:364`, identificado por `app/docs/RELATO.md:852`. Continua contado, parado na bateria v3 pelo anexo x1.
-
-**Primeira classe proposta** — chamada `data_local` aliased, com um sítio J. A forma está separadamente registrada em `app/ponto/tests/test_contract_no_batida_date.py:338-339`.
-
-O RED deve reproduzir os vínculos sobrepostos A/B/A, com A responsável por D e D+2, B por D+1. Plantão D 23:50–07:50, batidas D+1 00:02–07:50, pertencentes a D. O filtro civil atual elimina ambas da fatia A, que abrange D–D+2, e o ramo especial da virada exige quatro marcas. (`app/ponto/services/fechamento.py:280-310,327-358,394-396`, `app/ponto/tests/test_instrumentos_dia_do_turno.py:114-123`).
-
-RED proposto junto de `app/ponto/tests/test_composicao_de_fatias_e_total.py:291-334`. Exigir as duas PKs na fatia A e 468 minutos atribuídos uma única vez a D. Execução [nao verificado].
-
-Decisões:
-
-- Consultar o mapa existente por PK, compartilhando o julgamento da carga. (`app/ponto/turnos.py:3027-3054,3105-3114,3380-3383`).
-- Preservar projeção física P, pad, ordem cronológica e ata. (`app/ponto/services/fechamento.py:254-261,384-417`).
-- Preservar composição de períodos e mapa, provando ausência de dupla apropriação. (`app/ponto/services/fechamento.py:423-440`, `app/ponto/motor_calculo_v2.py:2709-2716`).
-- Baixar o J de `apurar_por_fatia`, renumerar o P restante de ocorrência 2 para 1. (`app/ponto/tests/test_contract_no_batida_date.py:120-127,338-339`).
-- B1 permanece com uma ocorrência em `apurar_por_fatia`, permitindo permanecerem 47 funções na catraca secundária. (`app/core/tests/test_medida_turno_do_par.py:236,294`).
-
-Mutantes propostos: retorno ao filtro civil, uso do dia atribuído para o recorte físico da carga e apropriação duplicada do par nas duas fatias. Controles em `app/ponto/tests/test_composicao_de_fatias_e_total.py:291-334`, `app/ponto/tests/test_ramo2_heranca_vao.py:424-452`.
-
-Caso de origem registrado col673: par indevido de três minutos após pergunta da saída, conforme `app/docs/BACKLOG.md:1930` e `app/docs/RELATO.md:14668`. Nova medição de produção [nao verificado].
-
-## 21/12 01:08 · sessao aa50edd77ace · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
-
-RESUMO: confere | proximo: registrar x_1(1) e abrir construtor da fatia unica sobre main | onde: m9/app/folha/management/commands/carregar_competencias_pagas.py:61-97
-
-`m9/` designa `/home/ronald/wt-codex-competencia-paga-um-juiz-195854`, com HEAD `f309e69d1`, conforme `app/docs/RELATO.md:812`.
-
-## 1. Impedimento 3 — fechado pelo desenho
-
-**A resposta (b) elimina o ciclo identificado.**
-
-- A marcação e o desfazimento adquirem a Empresa da marca e prosseguem somente com a escrita da marca e sua trilha. `m9/app/folha/services/competencia_paga.py:101-144`; `m9/app/core/observ.py:94-154`.
-- `travar_entrega` adquire uma Empresa por PK e mantém a trava até o commit. `m9/app/folha/export.py:599-628`.
-- O cron percorre colaboradores por ID, dentro de um atomic abrangendo a frota. Havendo cobrança viva, a regeneração adquire Empresa e depois Colaborador. `app/ponto/management/commands/gerar_celulas.py:316-325,345-352`; `app/ponto/portas/celula.py:268-279`.
-
-O contraexemplo da carga global é:
-
-```text
-Carga: adquire E1 → espera E2
-Cron:  adquire E2 → espera E1
-```
-
-A carga atual permite essa ordem. `m9/app/folha/management/commands/carregar_competencias_pagas.py:85-97`.
-
-Com x_1, a carga termina a marcação de E1 e libera sua trava antes de pedir E2. Mesmo que o cron detenha E2 e espere E1, a carga consegue concluir E1. A mesma prova vale para o desfazimento. A condição indispensável é retirar o atomic global do `handle` e realizar a consulta, escrita e trilha de cada Empresa dentro de seu próprio atomic. `m9/app/folha/management/commands/carregar_competencias_pagas.py:61-62,85-128`.
-
-A ausência de ciclo está demonstrada para as aquisições explícitas desse desenho. Censo global de locks implícitos [nao verificado].
-
-## 2. Rerun e manifesto
-
-**A chave existente basta para a idempotência.**
-
-- Já existe unicidade de `(empresa, mes, ano)` condicionada a `ativo=True`. `m9/app/folha/models.py:77-100`.
-- `_planejar` exclui marcas ativas e `marcar` relê sob a trava, devolvendo a existente sem repetir trilha. `m9/app/folha/management/commands/carregar_competencias_pagas.py:23-36`; `m9/app/folha/services/competencia_paga.py:108-121`.
-- Planejando dentro do atomic de cada Empresa, o rerun completa as competências faltantes e preserva o `carga_id` das marcas anteriores. `m9/app/folha/services/competencia_paga.py:109-121`.
-
-**Falta um ajuste mínimo no significado do manifesto.** Hoje ele grava previamente as triplas planejadas. Após falha parcial, pode conter triplas que ficaram sem commit. `m9/app/folha/management/commands/carregar_competencias_pagas.py:39-49,93-97`.
-
-Pela MENOS-E-MAIS, bastam os elementos existentes:
-
-- Um `carga_id` por rodada e manifesto prévio cobrindo as triplas autorizadas.
-- Planejamento definitivo de cada Empresa sob sua trava.
-- Apuração das triplas efetivamente marcadas pelo `carga_id` persistido, incluindo as posteriormente inativadas. Atualizar o manifesto ao terminar ou diante de falha tratada.
-- Reversão pela interseção de `carga_id`, tripla do manifesto e marca ainda ativa, como já existe.
-
-`m9/app/folha/models.py:90-100`; `m9/app/folha/management/commands/carregar_competencias_pagas.py:104-128`; `CLAUDE.md:175-180`.
-
-A recuperação após interrupção abrupta deve conferir o manifesto com as marcas persistidas daquele UUID. Sincronia do arquivo com o banco em todos os pontos de interrupção [nao verificado].
-
-## 3. Os REDs por Empresa
-
-Cabem os dois, com a nova unidade transacional.
-
-| RED existente na m9 | Nova cobrança |
-|---|---|
-| `app/folha/tests/test_competencia_ja_paga.py:425-457` | Cada Empresa é travada antes da consulta de suas marcas, inclusive quando todas já estão inativas. Libera a trava antes da próxima Empresa. |
-| `app/folha/tests/test_competencia_ja_paga.py:459-491` | E1 conclui integralmente. Falha na segunda trilha de E2 desfaz toda E2. Rerun completa E2 e as seguintes, preservando marcas e trilhas de E1. Repetir simetricamente no desfazimento, usando o manifesto original. |
-
-O RED de fronteira deve usar `TransactionTestCase` para demonstrar commits reais e matar o mutante do atomic global. A classe atual usa `TestCase`. `m9/app/folha/tests/test_competencia_ja_paga.py:30,495`; `m9/app/folha/export.py:599-628`.
-
-Também precisam mudar os asserts de ordem global em `:329-353,376-382`, preservando os casos de marca anterior, substituta, marca fora do manifesto, setembro intacto e reversão idempotente em `:384-424` do mesmo arquivo.
-
-Execução dos REDs e mutantes [nao verificado].
-
-## 4. Lei viva e LU2-06
-
-**Confere quanto à lei viva.**
-
-- **Escritor único:** admin e carga continuam delegando a `marcar` e `desfazer`, com motivo, ator e trilha. Preservar o selo de escritor único. `app/docs/LEIS.md:65`; `m9/app/folha/admin.py:48-56`; `m9/app/core/portas.py:78,512`.
-- **Juiz único:** K10 já está autorizado. Preservar K6, K9 e a distinção entre marca externa e exportação. `app/docs/BACKLOG.md:2552`; `app/docs/RELATO.md:1692`.
-- **PROIBIDO:** as aquisições novas fora das portas da marca seguem para ORDEM-CADASTRO-CELULA, que espera este pouso. As travas existentes do vivo continuam, inclusive no cron, exportação e abandono. `app/docs/BACKLOG.md:2217`; `app/ponto/portas/celula.py:278`; `app/folha/views.py:157`; `app/ponto/management/commands/marcar_abandono_provisorio.py:77`.
-- **LU2-06:** a carga histórica permanece limitada a 08/2026. A competência 10 das Empresas 2, 3 e 4 nasce pela tela, com trilha e desfazimento. `m9/app/folha/management/commands/carregar_competencias_pagas.py:19,80-84,110-111`; `app/docs/CORTES.md:652`.
-
-**O portão de pouso permanece em aberto.** A espinha ainda consulta K6 nos pontos examinados, e a prévia omite o contador `paga_fora` já produzido pelo leitor da m9. `app/chamados/models.py:405-416`; `app/chamados/services/fio.py:1056-1058,1652-1655`; `app/chamados/views_cobrar.py:78-115`; `m9/app/chamados/services/cobranca_folha.py:68-70`.
-
-Chegada da espinha à condição exigida, destinos dos chamados vivos, medida contra 1.134/620 e hash da 09 [nao verificado]. São condições do `app/docs/CORTES.md:652`.
-
-## 5. DECISOES adicionais do brief
-
-Sobre o brief de x_4:
-
-1. **Carga e reversão por Empresa:** retirar atomic global, planejar/reler sob a trava local, preservar UUID e manifesto conforme item 2. Tocar `m9/app/folha/management/commands/carregar_competencias_pagas.py:23-128`.
-2. **REDs por Empresa:** incluir falha parcial, rerun, manifesto efetivo e liberação real da trava. Tocar `m9/app/folha/tests/test_competencia_ja_paga.py:314-491`.
-3. **Contrato K10:** ajustar o docstring que hoje exige serialização de todos os escritores, refletindo a redução autorizada e as fronteiras do vivo. Preservar escritores e selo. `m9/app/folha/services/competencia_paga.py:37-46,101-144`; `m9/app/core/portas.py:512`; `m9/app/folha/tests/test_chokepoint_folha_gate.py:64-77`.
-4. **B4:** retirar imputação pelo nome e restaurar encerramento diante de cabeça existente. Descobertos e legadas indeterminadas vão à lista do DP. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:125-131`; `m9/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:145-203`.
-5. **F1 e consumidores:** recompor sobre main conforme x_2, incluindo a guarda K10 antes do backfill e preservando os marcos de exportação e holerite. `app/ponto/management/commands/materializar_turnos.py:37-48`; `app/docs/RELATO.md:1692`.
-6. **Portão e saldo:** conferir LU2-06 antes do pouso e registrar integralmente as travas adiadas na ORDEM-CADASTRO-CELULA. `app/docs/CORTES.md:652`; `app/docs/BACKLOG.md:2217`.
-
-**Parecer: registrar x_1(1), manter o teto de uma fatia e uma volta de verificador.** O impedimento 3 tem solução dentro do corte recebido. `m9/app/folha/management/commands/carregar_competencias_pagas.py:61-128`; anexo `x_1_aval_tres.txt:2`.
-
-Construção e pouso [nao verificado]. [nao verificado]
-
-Conferência realizada somente em leitura. A janela `m9/app/folha/tests/test_competencia_ja_paga.py:350-491` excedeu a dieta solicitada. Nenhum arquivo foi alterado.
-
-_6036 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6038 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
