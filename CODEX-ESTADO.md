@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 02:56** · publicado em **21/12/2026 02:56** (UTC-3)
+> Ultima resposta processada: **21/12/2026 03:11** · publicado em **21/12/2026 03:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 03:11 · sessao 261b985316ac · O38 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutante e suite | onde: app/chamados/services/validacao.py:948
+
+### Decisões
+
+- **D1.** A escolha sem batida materializada recebe a mensagem “Pergunta validada. Nenhuma marcação foi criada com esta escolha.” A frase anterior permanece para batida criada. `app/chamados/services/validacao.py:948-952`
+- **D2.** Uma frase e um teste. A asserção existente sobre ponto gravado permanece válida por inspeção. O teste da O199 exige a mensagem de FOLGA no aceite. `app/chamados/tests/test_validar_diz_o_seu.py:87,107-123` e `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:287-299`
+- **D3.** Zero juízes novos. A mensagem consulta o vínculo `batidas_plantadas` já persistido pelo escritor. `app/ponto/models.py:45-49` e `app/chamados/services/materializacao.py:1745-1749`
+
+### RED-CERTO
+
+O teste novo chama `validar_pergunta`, exige sucesso, materialização sem batida e ausência de “ponto gravado” na mensagem. `app/chamados/tests/test_validar_diz_o_seu.py:107-123`
+
+Comando exato, a partir de `app/`:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py test chamados.tests.test_validar_diz_o_seu.ValidarDizOSeu.test_05_RED_escolha_sem_batida_nao_diz_ponto_gravado --settings=config.settings.ci --noinput
+```
+
+**Mutante:** remove o retorno específico da escolha, fazendo a execução alcançar novamente a mensagem “ponto gravado no espelho”. A asserção da linha 122 deve falhar [nao verificado].
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -948,3 +948,0 @@
+-    if perg.tipo_resposta == 'escolha' and not perg.batidas_plantadas.exists():
+-        return {'ok': True, 'estado': 'validada',
+-                'msg': 'Pergunta validada. Nenhuma marcação foi criada com esta escolha.', 'erros': [], 'irmas': irmas}
+```
+
+### Conferência
+
+- `python3 -m py_compile` passou nos dois arquivos alterados. [nao verificado]
+- `git diff --check` passou. [nao verificado]
+- Mutante conferido com `git apply --check --recount --unidiff-zero`.
+- Árvore entregue com apenas os dois arquivos autorizados modificados e sem bytecode gerado.
+- RED, GREEN e execução do mutante [nao verificado]. Certificação reservada ao Code e ao opus verificador.
+
+**LEI-AKITA:** origem=app/chamados/services/validacao.py:948, testemunha=app/ponto/models.py:45, RED=app/chamados/tests/test_validar_diz_o_seu.py:107, quem-mais-le=app/chamados/services/acoes_disputa.py:77-81, app/chamados/services/declaracao_texto.py:749, app/ponto/services/veredito_celula.py:315, juizes novos=0, padrao=Single Source of Truth.
 
 ## 21/12 02:56 · sessao 8ffab41bfab6 · BO-ROTULO-FILA-DO-VERIF-RF2 · construtor · origem=Code
 
@@ -1930,170 +1972,4 @@ A volta fornecida registra 21.156 testes, zero vermelhos, zero fora da catraca e
 
 Nenhum arquivo criado, editado ou apagado.
 
-## 21/12 01:39 · sessao 16da3152122f · BO-ROTULO-FILA-DO-VERIF-RF2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes e suite | onde: app/chamados/services/fio.py:314
-
-Construção da i9 entregue sobre a base `7ee6c8afc3d317c52933f2bf6c1c06e2c7322abc`, conferida por `git rev-parse HEAD`.
-
-A compilação dos seis arquivos solicitados terminou com rc 0. A execução dos testes e a morte dos mutantes permanecem **[nao verificado]**. [nao verificado]
-
-## Decisões
-
-**D1.** Preservada a união do universo do app com as perguntas das disputas eleitas, acrescentando as candidatas da janela. O C6 permanece a autoridade de vitalidade. `app/chamados/services/fio.py:342-406`, `app/chamados/services/pergunta_no_app.py:66-89`.
-
-**D2 — B1.** A consulta inicial conserva as disputas sem perguntas. As disputas apontadas pelas perguntas carregadas substituem suas instâncias anteriores antes da eleição definitiva e da composição do fio. A reabertura administrativa ocorrida entre as consultas passa a integrar a mesma fotografia utilizada pelo cartão. `app/chamados/services/fio.py:337-362`.
-
-**D3 — B2.** O par `resposta_colab` e `respondida_em` em memória recebe o resultado de `DecisaoPergunta.leitura` antes do julgamento C6. Essa projeção alimenta a espera, a correção e o serializador. `app/chamados/services/fio.py:401-405`, `app/chamados/services/fio.py:263-269`, `app/api/views.py:1098-1152`.
-
-**D4 — B3.** A janela fornece ao GET a fotografia compartilhada. A consulta do app reúne as perguntas por PK, incluindo as exclusivas da janela, e aquece o memo existente com o mesmo `hoje` utilizado pela janela, pela correção e pelo rótulo. O caminho tradicional da janela conserva suas consultas. `app/chamados/services/janela_colab.py:87-129`, `app/chamados/services/pergunta_no_app.py:66-89`, `app/api/views.py:996-1012`, `app/chamados/juizes.py:936-978`.
-
-**D5.** Preservados os critérios de eleição, a precedência do destino, a ordenação e a partição do app. A paridade executada com a i8 permanece **[nao verificado]**. `app/chamados/services/fio.py:157-195`, `app/chamados/services/pergunta_no_app.py:69-89`, `app/api/views.py:1013-1020,1159-1161`.
-
-A carga SQL passou a incluir candidatas à eleição de container antes de conhecer a vencedora. O recorte do universo julgado é realizado depois da eleição. O custo dessa ampliação permanece **[nao verificado]**. `app/chamados/services/fio.py:342-362,387-406`.
-
-## RED-CERTO
-
-**T1 — B1.** `test_RED_i9_B1_reabertura_antes_da_consulta_das_perguntas` executa a reabertura administrativa real imediatamente antes da consulta ORM das perguntas. Exige a pergunta recém-nascida, sua disputa eleita, a espera do titular e a indisponibilidade de correção. Na i8, a falha esperada é `disputa_id=None`. `app/api/tests/test_rotulo_da_espera_no_app.py:428-458`.
-
-**T2 — B2, resposta.** `test_RED_i9_B2_resposta_entre_consulta_e_prefetch` executa o POST real de resposta entre a consulta principal e o prefetch. Exige texto, instante, apresentação, rótulo e disponibilidade de correção coerentes. Na i8, a falha esperada é a coluna de resposta vazia. `app/api/tests/test_rotulo_da_espera_no_app.py:460-495`.
-
-**T2 — B2, correção.** `test_RED_i9_B2_correcao_entre_consulta_e_prefetch` executa a solicitação real de correção na mesma fronteira. Exige a retirada do texto e do instante, a espera do titular e a indisponibilidade de nova correção. Na i8, a falha esperada é a exposição de «Confirmo.» após a retirada da resposta pelo ato. `app/api/tests/test_rotulo_da_espera_no_app.py:497-520`.
-
-**T3 — B3.** `test_RED_i9_B3_encerrado_antigo_carrega_e_julga_uma_vez_por_pk` exercita dois chamados antigos encerrados, com disputas aberta e fechada. Inclui uma pergunta morta exclusiva do universo da janela. Exige uma materialização ORM e um julgamento frio por PK, além do conteúdo dos cartões. Na i8, a falha esperada é a repetição de PKs carregadas. `app/api/tests/test_rotulo_da_espera_no_app.py:522-561`.
-
-**T4.** Os testes anteriores e suas asserções foram preservados. R1–R10, titular gestor, C1, OS6, paridade dos leitores e tetos de consultas permanecem pendentes da execução pelo Code. `app/api/tests/test_rotulo_da_espera_no_app.py:103-426`, `app/chamados/tests/test_c1_janela_colab.py:139-228`, `app/folha/tests/test_os6_botao_do_dia_c6.py:301-326`.
-
-## Comandos para certificação pelo Code
-
-Recorte de controle, incluindo os testes anteriores e os quatro REDs novos. [nao verificado]
-
-```bash
-copia=/home/ronald/wt-codex-bo-rotulo-fila-do-verif-rf2-012503
-bash "$copia/bin/suite.sh" --dir "$copia" --only "\ [nao verificado]
-api.tests.test_rotulo_da_espera_no_app \
-api.tests.test_chamados_v2_destino \
-api.tests.test_f2_teto_consultas_app \
-chamados.tests.test_c1_janela_colab \
-chamados.tests.test_c2_endpoints_janela \
-chamados.tests.test_contract_pergunta_viva \
-chamados.tests.test_pergunta_no_app \
-chamados.tests.test_e4c_f5_82c3c_cartao_misto \
-folha.tests.test_os6_botao_do_dia \
-folha.tests.test_os6_botao_do_dia_c2 \
-folha.tests.test_os6_botao_do_dia_c3 \
-folha.tests.test_os6_botao_do_dia_c4 \
-folha.tests.test_os6_botao_do_dia_c5 \
-folha.tests.test_os6_botao_do_dia_c6"
-```
-
-Recorte RED, para a base contendo os testes novos e para cada mutante aplicado individualmente à i9. [nao verificado]
-
-```bash
-copia=/home/ronald/wt-codex-bo-rotulo-fila-do-verif-rf2-012503
-classe=api.tests.test_rotulo_da_espera_no_app.RotuloDaEsperaNoAppTest
-
-bash "$copia/bin/suite.sh" --dir "$copia" --only "\ [nao verificado]
-$classe.test_RED_i9_B1_reabertura_antes_da_consulta_das_perguntas \
-$classe.test_RED_i9_B2_resposta_entre_consulta_e_prefetch \
-$classe.test_RED_i9_B2_correcao_entre_consulta_e_prefetch \
-$classe.test_RED_i9_B3_encerrado_antigo_carrega_e_julga_uma_vez_por_pk"
-```
-
-Execução dos comandos **[nao verificado]**.
-
-## Mutantes
-
-Os três patches passaram individualmente por `git apply --check --recount --unidiff-zero`, com rc 0, sobre a árvore entregue. A morte pelos testes permanece **[nao verificado]**. [nao verificado]
-
-### M1 — Volta a eleger antes da carga
-
-Deve morrer em T1 pela perda da disputa recém-reaberta. `app/api/tests/test_rotulo_da_espera_no_app.py:428-458`.
-
-```diff
-diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -338,5 +338,5 @@
-             chamado_ids=chamado_ids, historico_de=(colaborador_id,),
-         )
--        por_pk = {d.pk: d for d in carregadas}
-+        carga_disputas = _universo_das_disputas_do_fio((colaborador_id,), carregadas, abertas_por_container)
-         proprio = Q(disputa__colaborador_id=colaborador_id)
-         no_app = proprio & PerguntaDisputa.q_vivas()
-@@ -353,12 +353,4 @@
-             no_app=Case(When(no_app, then=Value(True)), default=Value(False), output_field=BooleanField()),
-         ))
--        for p in perguntas:
--            if p.disputa.chamado_id is not None:
--                por_pk[p.disputa_id] = p.disputa
--            else:
--                por_pk.pop(p.disputa_id, None)
--        carregadas = sorted(por_pk.values(), key=lambda d: (d.aberta_em, d.pk), reverse=True)
--        abertas_por_container = _abertas_por_container(carregadas)
--        carga_disputas = _universo_das_disputas_do_fio((colaborador_id,), carregadas, abertas_por_container)
-     todas_disputas, disputas_proprias, disputas_abertas_ids, disputas_fechadas_ids = carga_disputas
-     # ANCORA NO CHAMADO DO DIA, nao no chamado da disputa. `chamado_destino`
-```
-
-### M2 — Volta a expor as colunas cruas
-
-Retira o alinhamento da projeção em memória ao ato carregado. Deve morrer nas duas variantes de T2. `app/api/tests/test_rotulo_da_espera_no_app.py:477-520`.
-
-```diff
-diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -321,5 +321,5 @@
-     """
-     from django.db.models import BooleanField, Case, Q, Value, When
--    from chamados.models import DecisaoPergunta, PerguntaDisputa
-+    from chamados.models import PerguntaDisputa
-
-     # S81+S93-2 — anexa disputas (abertas E fechadas). Quando ha mais de
-@@ -397,11 +397,4 @@
-             if na_janela:
-                 cartoes_antigos[cartao].append(p)
--            if not (p.no_app or p.disputa_id in abertas_ids or na_janela):
--                continue
--            # As instâncias vivem só neste GET. A projeção em memória recebe
--            # o par do ato carregado antes do C6, da correção e do payload.
--            leitura = DecisaoPergunta.leitura(p)
--            p.resposta_colab = leitura.resposta_colab
--            p.respondida_em = leitura.respondida_em
-         perguntas_carregadas.extend(perguntas_do_fio)
-     elif disputas_abertas_ids or disputas_fechadas_ids:
-```
-
-### M3 — Faz a janela julgar novamente
-
-Descarta o memo das instâncias compartilhadas imediatamente antes da decisão de visibilidade. Deve morrer na contagem dos julgamentos frios de T3. `app/api/tests/test_rotulo_da_espera_no_app.py:559-561`.
-
-```diff
-diff --git a/app/chamados/services/janela_colab.py b/app/chamados/services/janela_colab.py
---- a/app/chamados/services/janela_colab.py
-+++ b/app/chamados/services/janela_colab.py
-@@ -111,4 +111,8 @@
-             for p in perguntas_do_cartao:
-                 por_chamado[chamado_que_lista(p)].append(p)
-+        else:
-+            for ps in por_chamado.values():
-+                for p in ps:
-+                    p.__dict__.pop('_pv_memo', None)
-         with tranca_da_consulta(perguntas_do_cartao) if fotografia is None else nullcontext():
-             com_pergunta.update(pk for pk, ps in por_chamado.items() if fio_vivo(ps, hoje=hoje))
-```
-
-## Prova local e limites
-
-`python3 -m py_compile` terminou com rc 0 nos seis arquivos indicados, usando `PYTHONDONTWRITEBYTECODE=1` e um diretório temporário para o bytecode, removido após a compilação. `git diff --check` também terminou com rc 0.
-
-O `git status --short` confirmou cinco arquivos modificados, todos dentro do escopo. O teste C1 existente foi conservado. Houve uma janela de conferência de 135 linhas em `app/api/tests/test_rotulo_da_espera_no_app.py:417-551`, excedendo a dieta de leitura.
-
-**FILA O318 — compartilhamento dos insumos da projeção por marco.** Permanece fora desta volta, conforme D1. `app/api/views.py:1066-1091`, `app/chamados/services/declaracao_texto.py:612-620`.
-
-LEI-AKITA: origem=app/chamados/services/fio.py:314; testemunha=app/chamados/juizes.py:936; RED=app/api/tests/test_rotulo_da_espera_no_app.py:428; quem-mais-le=app/chamados/views.py:235, app/chamados/models.py:2725, app/chamados/services/aviso_pendencia.py:9, app/chamados/services/cobranca.py:48; juizes novos=0; padrao=Single Source of Truth.
-
-Certificação funcional, custo executado e ocorrência das corridas em produção **[nao verificado]**.
-
-_6049 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6050 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
