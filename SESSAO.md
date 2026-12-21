@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 18:28:54.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (8.1 MB). Acoes na janela: **321**.
+**Medido em 21/12/2026 18:34:05.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (8.1 MB). Acoes na janela: **323**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 18:30:59 | Bash | Registra o recorte da rev4 e espera | `R=logs/REV1-REVERSAO-11-12; cat $R/recorte_rev4/r.rc; grep -E "^E_" $R/recorte_rev4/placar.txt \| cut -c1-150; H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md'; s=open(p).read() a='colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_tr5b/r.rc' k=s.index(a); j=s.index('\n',k) s=s[:j+1]+f'- {h} colhido REV1-REVERSAO-11-12 recorte_rev4/r.rc (18:30 rc=0): control ...` |
+| 18:29:51 | Bash | Registra o recorte da tr5b e espera | `O=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; cat $O/recorte_tr5b/r.rc; head -2 $O/recorte_tr5b/placar.txt \| cut -c1-150; grep M15 $O/recorte_tr5b/placar.txt \| cut -c1-200; H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md'; s=open(p).read() a='colhido COMBOIO-DEPOIS-DO-TXT-2112-1815 r.rc' k=s.index(a); j=s.index('\n',k) s=s[:j+1]+f'- {h} colhido INTERVALO-PRE- ...` |
 | 18:26:21 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 18:21:18 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 18:16:14 | Bash | Registra a conferência e espera | `A=logs/avais/COMBOIO-DEPOIS-DO-TXT-2112-1815; sed -n '/(d) IMPACTO/,$p' $A/r.md \| head -12; cat > $A/item2_corrigido.txt <<'EOF' Item (2) corrigido pela conferencia (r.md fila 3; CLAUDE.md:171-174,294-303; bin/disjuntor.py:2587-2604,2654-2681; raias-e-pouso SKILL:41-50): Depois do PODE-EMITIR, juntar em copia sobre a main de entao; se a certificacao anterior deixar de corresponder, certificar a a ...` |
