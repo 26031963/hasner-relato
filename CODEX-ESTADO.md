@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 13:34** · publicado em **21/12/2026 13:34** (UTC-3)
+> Ultima resposta processada: **21/12/2026 13:44** · publicado em **21/12/2026 13:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 13:44 · sessao 123884934e8f · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 0 | proximo: corrigir elegibilidade após polling e gravação da recusa integral por HE | onde: app/templates/folha/_estado_da_porta.html:31
+
+## Bloqueios
+
+**B1 — O polling conserva a elegibilidade anterior à conferência.**
+
+A prévia grava `data-elegivel` inicialmente. O polling atualiza o estado da porta, mas continua usando aquele valor para esconder ou desabilitar o formulário. (`app/folha/views.py:502`, `app/templates/folha/_estado_da_porta.html:31-33`)
+
+Contra-exemplo: uma empresa com um único colaborador retido por HE, cujo retrato é corrigido durante a medição. A conferência termina verde, o colaborador passa a elegível, mas o botão permanece escondido. O próprio job atualiza o retrato antes de concluir. (`app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:254-257`, `app/folha/tests/test_he_retem_so_o_colab.py:396-410`)
+
+O teste atual mantém a elegibilidade constante durante o polling. Falta exercitar sua mudança nos dois sentidos. (`app/folha/tests/test_fechamento_para_folha.py:528-558`)
+
+**B2 — A recusa integral por HE escapa do contrato de gravação.**
+
+Quando todos estão retidos, a view devolve diretamente `HttpResponse` com a lista e o link de volta. Esse ramo não passa pelo envelope nem pelo registrador de recusa. Fere a LEI-AKITA 7 e o contrato da ação crítica. (`app/folha/views.py:263-272`, `app/core/recusa_critica.py:9-14`, `CLAUDE.md:26-28`)
+
+O selo AST deixa passar esse caso porque procura respostas com status explícito ≥ 400 e chamadas de mensagens de erro. O teste de HE confirma a lista e a ausência de TXT, mas não exige uma linha de recusa. (`app/core/tests/test_contrato_recusa_critica.py:58-71`, `app/folha/tests/test_he_retem_so_o_colab.py:312-331`)
+
+## Censo das dez voltas
+
+| Saída | Resultado | Evidência |
+|---|---|---|
+| Sem permissão | Dashboard | `app/folha/views.py:129` |
+| Método inválido | Exportar | `app/folha/views.py:131` |
+| Entrada inválida | Guarda original | `app/folha/views.py:143` |
+| Conferência ou divergência | Tripla preservada | `app/folha/views.py:166` |
+| Integração inválida | Tripla preservada | `app/folha/views.py:173` |
+| Sem fechamento | Tripla preservada | `app/folha/views.py:196` |
+| Todos retidos por HE | Link preserva tripla, B2 | `app/folha/views.py:272` |
+| Sem eventos | Tripla preservada | `app/folha/views.py:273` |
+| Layout inválido | Tripla preservada | `app/folha/views.py:277` |
+| Sucesso | Attachment | `app/folha/views.py:300` |
+
+A preservação dos seletores vale para empresas visíveis. Empresas inativas e de diagnóstico continuam excluídas pela autoridade existente. (`app/folha/views.py:94-105`, `app/colaboradores/queries.py:78-87`)
+
+## Demais verificações
+
+- **LEI-AKITA 2 — verde.** Os cinco rótulos derivam de `estado_da_porta`. A regra temporal permanece na autoridade original. (`app/folha/views.py:324-348`, `app/folha/porta_export.py:1367-1407`)
+- **Outra empresa e competência — verde.** P2 exercita a resposta atrasada antes do aborto, com o alvo conectado. M3 morreu nas duas telas. (`app/folha/tests/test_fechamento_para_folha.py:484-526`, `x_4_placar.txt:5`)
+- **Clique humano — verde.** O polling envia GET e atualiza os botões. Os testes exigem zero POST e zero exportação antes do segundo clique. (`app/folha/tests/test_fechamento_para_folha.py:823-849`)
+- **PROIBIDOS — verde.** O diff base→HEAD não altera `porta_export.py` nem `urls.py`. A rota de estado já existia na base. (`app/folha/urls.py:25`, `app/folha/porta_export.py:1448-1462`)
+- **Sem fechamento e sem permissão — verde.** As guardas permanecem e possuem testemunhas. (`app/folha/tests/test_porta_sem_beco.py:154-162`, `:493-499`)
+- **Envelope p3 — verde nos cinco ramos de `recusou`.** `redirect_htmx=False` conserva o retorno anterior dos demais chamadores. O registrador é chamado uma vez antes da resposta comum ou HTMX. (`app/core/respostas.py:125`, `:157-186`, `app/folha/tests/test_porta_sem_beco.py:111-127`)
+
+## Placar recebido
+
+Controle verde, RED vermelho, M1–M4 mortos. A volta completa reporta 21.191 testes com sucesso. (`x_4_placar.txt:1-6`, `x_5_volta.txt:19-21`) [nao verificado]
+
+Execução independente dos testes, ocorrência dos dois bloqueios em produção e impacto em colaboradores [nao verificado]. [nao verificado]
 
 ## 21/12 13:34 · sessao bc891e757fe0 · TELA-DO-COLAB-NAVEGADOR-V2-2112-1326 · leitura · origem=Code
 
@@ -679,168 +731,4 @@ Round-trip executado, hashes e situação efetiva das empresas em PROD: [nao ver
 
 perguntas de lei: 0
 
-## 21/12 12:04 · sessao 8615a1985ca0 · NOTURNO-NAO-APURADO · sonda · origem=Code
-
-RESUMO: achado (DP: 91 linhas, 29 colabs, 7.495,575504 minutos legais) | proximo: conferir col297 em 30/11 e validar HE antes do lançamento | onde: app/docs/CORTES.md:755, app/docs/CORTES.md:766, app/ponto/motor_calculo_v2.py:1089
-
-## (a) Contagem da competência 12/2026
-
-| Categoria | Linhas | Colabs | Minutos legais confirmados | Estimativa não confirmada |
-|---|---:|---:|---:|---:|
-| DP | 91 | 29 | 7.495,575504 | — |
-| ADMIN — BATIDA, L-099 | 22 | 14 | 0 | 219,372312 |
-| Excluídos | 2.685 | 296 | 0,502952 | 2.681,482819 |
-| **Total** | **2.798** | **317** | **7.496,078456** | **2.900,855131** |
-
-Fonte de todas as contagens: saída fornecida, `app/docs/PROMPTS.md:3992`, `app/docs/LEIS.md:124`, `app/ponto/motor_calculo_v2.py:1089`.
-
-- Cobertura de 21/11 a 20/12/2026 — 603 de 603 apurados. `app/ponto/services/fechamento.py:505`.
-- DP — 28 dias de folga e 63 de entrada. Todos da empresa 2. `app/docs/CORTES.md:755`, `app/docs/CORTES.md:766`.
-- ADMIN — 22 dias com par aberto, destinados à conferência de batidas pela L-099. `app/docs/LEIS.md:124`.
-
-### Excluídos por motivo
-
-| Motivo informado pela sonda | Linhas | Colabs | Minutos legais ou estimados |
-|---|---:|---:|---:|
-| Fora do alcance do aval 1915 | 2.675 | 287 | 0 |
-| D+1: divergência do dia do turno | 1 | 1 | 411,916210 |
-| D+1: possível fragmento da véspera | 5 | 5 | 1.126,913741 |
-| D+1 + par aberto | 1 | 1 | 178,082773 |
-| D+1 + par repetido ou sobreposto | 2 | 2 | 964,570095 |
-| Abaixo de 0,01 hora | 1 | 1 | 0,502952 |
-| **Total** | **2.685** | **296** | **2.681,985771** |
-
-Fonte de todas as linhas: `app/docs/CORTES.md:755`, `app/docs/CORTES.md:766`, `app/ponto/motor_calculo_v2.py:1089`. A geometria dos nove casos D+1 permanece [nao verificado].
-
-## (b) Lista do DP — a conferir
-
-Rubrica **25**, em **horas legais decimais**, com duas casas. O valor resulta de `minutos_legais ÷ 60`, respeitando a redução aplicável. `app/folha/export.py:34`, `app/folha/export.py:461`, `app/ponto/motor_calculo_v2.py:1110`, `app/docs/RELATO.md:13112`.
-
-Formato reconstruído pelo aval da comp 11 em `app/docs/PROMPTS.md:3992`. O anexo x_2 integral está [nao verificado].
-
-Todas as linhas abaixo são da empresa 2, datas de 2026, com fonte em `app/docs/CORTES.md:755`, `app/docs/CORTES.md:766` e `app/ponto/motor_calculo_v2.py:1089`.
-
-**Legenda:** F = folga, E = entrada, P = HE pendente, N = HE não. Durações h:min arredondadas para conferência. A coluna **Valor** contém a quantidade centesimal.
-
-| Colab | Dia | Rubrica | Relógio h:min | Legal h:min | Valor | Caso/HE |
-|---|---|---:|---:|---:|---:|---|
-| col231 | 17/12 | 25 | 6:00 | 6:00 | 5,99 | F/P |
-| col245 | 13/12 | 25 | 1:42 | 1:57 | 1,95 | F/P |
-| col245 | 20/12 | 25 | 1:35 | 1:48 | 1,81 | F/P |
-| col269 | 15/12 | 25 | 0:15 | 0:15 | 0,25 | F/N |
-| col281 | 14/12 | 25 | 7:00 | 7:00 | 7,00 | F/P |
-| col297 | 23/11 | 25 | 0:09 | 0:10 | 0,17 | E/P |
-| col297 | 26/11 | 25 | 0:06 | 0:06 | 0,11 | E/N |
-| col297 | 27/11 | 25 | 0:06 | 0:07 | 0,11 | E/N |
-| col297 | 29/11 | 25 | 1:00 | 1:09 | 1,14 | E/P |
-| **col297** | **30/11** | **25** | **0:01** | **0:01** | **0,01** | **E/N — conferir** |
-| col297 | 03/12 | 25 | 0:02 | 0:02 | 0,04 | E/N |
-| col297 | 04/12 | 25 | 0:10 | 0:11 | 0,18 | E/N |
-| col297 | 11/12 | 25 | 0:09 | 0:10 | 0,17 | E/P |
-| col297 | 14/12 | 25 | 5:06 | 5:50 | 5,83 | F/P |
-| col297 | 16/12 | 25 | 1:00 | 1:09 | 1,14 | E/P |
-| col327 | 04/12 | 25 | 2:00 | 2:18 | 2,29 | F/P |
-| col366 | 24/11 | 25 | 6:00 | 6:00 | 6,00 | F/P |
-| col382 | 22/11 | 25 | 0:04 | 0:05 | 0,08 | E/N |
-| col382 | 24/11 | 25 | 0:05 | 0:05 | 0,09 | E/N |
-| col382 | 25/11 | 25 | 0:04 | 0:04 | 0,07 | E/N |
-| col382 | 29/11 | 25 | 0:04 | 0:05 | 0,08 | E/N |
-| col382 | 30/11 | 25 | 0:02 | 0:03 | 0,04 | E/N |
-| col382 | 07/12 | 25 | 0:04 | 0:05 | 0,08 | E/N |
-| col390 | 04/12 | 25 | 0:36 | 0:41 | 0,68 | F/P |
-| col390 | 11/12 | 25 | 0:41 | 0:46 | 0,77 | F/P |
-| col407 | 17/12 | 25 | 0:38 | 0:38 | 0,63 | F/P |
-| col407 | 19/12 | 25 | 0:36 | 0:36 | 0,60 | F/P |
-| col489 | 14/12 | 25 | 6:00 | 6:51 | 6,85 | F/P |
-| col491 | 21/11 | 25 | 0:10 | 0:11 | 0,19 | E/N |
-| col491 | 22/11 | 25 | 0:10 | 0:11 | 0,19 | E/N |
-| col491 | 23/11 | 25 | 0:10 | 0:11 | 0,19 | E/P |
-| col491 | 24/11 | 25 | 0:10 | 0:11 | 0,19 | E/N |
-| col491 | 25/11 | 25 | 0:08 | 0:10 | 0,16 | E/N |
-| col491 | 27/11 | 25 | 0:07 | 0:08 | 0,13 | E/N |
-| col491 | 28/11 | 25 | 0:09 | 0:11 | 0,18 | E/N |
-| col491 | 30/11 | 25 | 0:09 | 0:11 | 0,18 | E/N |
-| col491 | 02/12 | 25 | 0:10 | 0:11 | 0,19 | E/N |
-| col491 | 04/12 | 25 | 0:10 | 0:11 | 0,19 | E/N |
-| col491 | 05/12 | 25 | 0:10 | 0:11 | 0,19 | E/N |
-| col491 | 06/12 | 25 | 0:10 | 0:11 | 0,19 | E/N |
-| col491 | 07/12 | 25 | 0:10 | 0:11 | 0,19 | E/N |
-| col491 | 09/12 | 25 | 0:10 | 0:11 | 0,19 | E/N |
-| col491 | 11/12 | 25 | 0:10 | 0:11 | 0,19 | E/N |
-| col491 | 12/12 | 25 | 0:10 | 0:11 | 0,19 | E/N |
-| col491 | 13/12 | 25 | 0:10 | 0:11 | 0,19 | E/N |
-| col491 | 14/12 | 25 | 0:10 | 0:11 | 0,19 | E/N |
-| col491 | 18/12 | 25 | 1:00 | 1:09 | 1,14 | E/P |
-| col491 | 19/12 | 25 | 1:00 | 1:09 | 1,14 | E/P |
-| col594 | 12/12 | 25 | 5:59 | 5:59 | 5,99 | F/P |
-| col601 | 24/11 | 25 | 0:10 | 0:10 | 0,16 | E/N |
-| col601 | 26/11 | 25 | 0:10 | 0:10 | 0,16 | E/N |
-| col601 | 28/11 | 25 | 0:09 | 0:09 | 0,15 | E/N |
-| col601 | 30/11 | 25 | 0:09 | 0:09 | 0,15 | E/N |
-| col601 | 02/12 | 25 | 0:09 | 0:09 | 0,15 | E/N |
-| col601 | 03/12 | 25 | 3:15 | 3:15 | 3,25 | F/P |
-| col601 | 04/12 | 25 | 0:06 | 0:06 | 0,10 | E/N |
-| col601 | 06/12 | 25 | 0:07 | 0:07 | 0,11 | E/N |
-| col601 | 08/12 | 25 | 0:10 | 0:10 | 0,16 | E/N |
-| col601 | 10/12 | 25 | 0:07 | 0:07 | 0,12 | E/N |
-| col601 | 12/12 | 25 | 0:02 | 0:02 | 0,03 | E/N |
-| col601 | 14/12 | 25 | 0:09 | 0:09 | 0,15 | E/N |
-| col601 | 16/12 | 25 | 0:07 | 0:07 | 0,12 | E/N |
-| col601 | 18/12 | 25 | 0:10 | 0:10 | 0,16 | E/N |
-| col822 | 04/12 | 25 | 0:56 | 1:04 | 1,07 | F/P |
-| col834 | 19/12 | 25 | 7:00 | 7:00 | 7,00 | F/P |
-| col841 | 22/11 | 25 | 6:02 | 6:02 | 6,03 | F/P |
-| col852 | 18/12 | 25 | 6:05 | 6:05 | 6,08 | F/P |
-| col865 | 15/12 | 25 | 0:10 | 0:11 | 0,19 | E/P |
-| col923 | 14/12 | 25 | 0:01 | 0:01 | 0,02 | E/P |
-| col934 | 23/11 | 25 | 0:25 | 0:25 | 0,41 | E/P |
-| col934 | 25/11 | 25 | 0:15 | 0:15 | 0,25 | E/P |
-| col934 | 29/11 | 25 | 0:15 | 0:15 | 0,24 | E/P |
-| col956 | 15/12 | 25 | 6:56 | 6:56 | 6,93 | F/P |
-| col992 | 22/11 | 25 | 0:08 | 0:09 | 0,16 | E/N |
-| col992 | 29/11 | 25 | 0:05 | 0:05 | 0,09 | E/N |
-| col992 | 01/12 | 25 | 0:35 | 0:40 | 0,67 | E/P |
-| col992 | 03/12 | 25 | 0:04 | 0:05 | 0,08 | E/N |
-| col992 | 04/12 | 25 | 0:08 | 0:09 | 0,15 | E/N |
-| col992 | 08/12 | 25 | 0:36 | 0:41 | 0,68 | E/P |
-| col992 | 09/12 | 25 | 0:05 | 0:06 | 0,10 | E/N |
-| col992 | 10/12 | 25 | 0:09 | 0:10 | 0,17 | E/N |
-| col992 | 11/12 | 25 | 0:07 | 0:08 | 0,13 | E/N |
-| col992 | 15/12 | 25 | 0:40 | 0:45 | 0,76 | E/P |
-| col1026 | 20/12 | 25 | 0:50 | 0:57 | 0,96 | F/P |
-| col1031 | 22/11 | 25 | 6:00 | 6:00 | 6,00 | F/P |
-| col1031 | 24/11 | 25 | 5:54 | 5:54 | 5,90 | F/P |
-| col1038 | 28/11 | 25 | 7:00 | 7:00 | 7,00 | F/P |
-| col1039 | 22/11 | 25 | 0:06 | 0:06 | 0,10 | F/N |
-| col1097 | 17/12 | 25 | 5:59 | 5:59 | 5,99 | F/P |
-| col1097 | 19/12 | 25 | 7:00 | 7:00 | 7,00 | F/P |
-| col1099 | 19/12 | 25 | 0:03 | 0:03 | 0,05 | F/P |
-| **Total** | | | | | **124,92** | |
-
-O total antes dos arredondamentos individuais é 124,926258 horas legais. As 91 linhas trazem `reconferir_he_antes_de_lancar=true`, das quais 41 têm HE pendente. Fonte: saída fornecida, `app/ponto/motor_calculo_v2.py:1089`, `app/folha/export.py:42`.
-
-## (c) ExportacaoDominio
-
-**Não existe para a competência 12/2026**, segundo o registro EXP fornecido.
-
-`existe=false`, `quantidade=0`, `id_empresa=[]`.
-
-Fonte: `app/folha/models.py:75`.
-
-## (d) Conferência das regras de x_3
-
-| Regra | Resultado | Evidência |
-|---|---|---|
-| Déficit inferior a 1 minuto | **Achado — col297, 30/11** | 0,676076 minuto legal, 0,591567 minuto de relógio, incluído no DP |
-| Partido | [nao verificado] | A saída omite o tipo de motor e a geometria do turno |
-| D+1 | 9 linhas excluídas | A atribuição efetiva ao dia do turno permanece [nao verificado] |
-
-Fontes: `app/docs/CORTES.md:755`, `app/docs/CORTES.md:766`, `app/ponto/motor_calculo_v2.py:1039`, `app/ponto/motor_calculo_v2.py:1089`.
-
-**A divergência de corte precisa ser resolvida.** O registro da comp 11 documenta exclusão abaixo de **0,01 hora**, equivalente a 0,6 minuto. Col297 tem 0,011268 hora. Se prevalecer a exclusão de todo déficit inferior a 1 minuto indicada no pedido, essa linha deve sair, restando **90 linhas, 29 colabs e 7.494,899428 minutos legais**. O texto integral de x_3 permanece [nao verificado]. `app/docs/RELATO.md:13115`.
-
-A regra da entrada antecipada alcança turnos que cruzam meia-noite, em 12x36 e Comercial, excluindo Partido. A conferência individual exige os campos de escala e dia do turno. `app/docs/CORTES.md:766`.
-
-Nos excluídos D+1, três linhas também apresentam anomalias de pareamento, devendo passar pela conferência administrativa prevista para esses casos. `app/docs/PROMPTS.md:3992`, `app/docs/LEIS.md:124`.
-
-_6200 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6201 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
