@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 02:38:17.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (11.6 MB). Acoes na janela: **399**.
+**Medido em 21/12/2026 02:41:10.** Transcript: `ea9c14be-2c9f-48df-8bc5-35f949c85ab1.jsonl` (11.6 MB). Acoes na janela: **401**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 02:39:10 | Bash | Rearmar a espera unica | `grep fim= /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bgziek2wy.output; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; ...` |
+| 02:39:04 | Bash |  | `tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bgziek2wy.output` |
 | 02:33:48 | Bash |  | `head -3 /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bgziek2wy.output; tail -2 logs/DIA-DA-BATIDA-JUIZ-UNICO/construtor_cl1c/codex.out` |
 | 02:33:44 | Bash | Lancar o construtor cl1c, registrar e armar a espera | `N=logs/DIA-DA-BATIDA-JUIZ-UNICO/construtor_cl1c; setsid nohup bash $N/lanca.sh > $N/setsid.out 2>&1 < /dev/null & sleep 15; tail -2 /home/ronald/saas-hasner/logs/DIA-DA-BATIDA-JUIZ-UNICO/construtor_cl1c/codex.out; cd /home/ronald/saas-hasner; T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys T=sys.argv[1] p='app/docs/RELATO.md' L=open(p,encoding='utf-8').read().split('\n') i=next(k for k,l in en ...` |
 | 02:33:32 | Bash | Mover D9 e D10 para o bloco DECISOES do brief | `N=logs/DIA-DA-BATIDA-JUIZ-UNICO/construtor_cl1c; python3 - $N <<'EOF' import sys p=sys.argv[1]+'/brief.md'; L=open(p).read().rstrip('\n').split('\n') add=[l for l in L if l.startswith('- D9 ') or l.startswith('- D10:')] L=[l for l in L if l not in add and l.strip()!='' or l.strip()=='' ] L=[l for l in L if l not in add] k=max(i for i,l in enumerate(L) if l.startswith('- D') and i<next(j for j,x in ...` |
