@@ -584,6 +584,15 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `B3-SOLTA-PRAZO-CUMPRIDO-1912-0050` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `INTERVALO-ENCERRA-PELA-MEDIDA-V2-2012-1850` (corte de obra de 20/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `TRAVA-DA-VM-POR-CHEGADA-V3-2012-1850` (aval de obra de 20/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `O50-DIA-POS-DEMISSAO-V2-1912-2320` (aval de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `FURO-DIARIO-SEGUE-V2-2012-0215` (aval de obra de 20/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `SEPARA-O-CJ4-2012-1510` (aval de obra de 20/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `MAPA-TRAVAS-ABRE-V2-2012-1515` (aval de obra de 20/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `PIRAMIDE-LOTE-POR-CAMADA-V3-2012-1525` (aval de obra de 20/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `ENTRADA-COM-APETITE-V2-2012-1905` (aval de obra de 20/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `MOTOR-14-VOLTA-2112-0145` (aval de obra de 21/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `EC141-SOLTA-E-MEDE-2112-0155` (aval de obra de 21/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `EC141-REDACAO-2112-0210` (aval de obra de 21/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 
 ## CORTES que viraram lei
 
