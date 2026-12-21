@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 23:22** · publicado em **20/12/2026 23:21** (UTC-3)
+> Ultima resposta processada: **20/12/2026 23:39** · publicado em **20/12/2026 23:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 23:39 · sessao c82260ea560f · O38 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutantes e volta dz15 | onde: app/chamados/services/validacao.py:903
+
+### Cura
+
+- **D1.** Chave ausente na foto causaria `KeyError` no agregador. O valor `None` permite recolher o erro sem atribuir motivo registrado a uma pergunta inexistente. O formatador recebe os textos dos erros. `validacao.py:1275,1286,1317-1333,1014-1019`.
+- **D2.** Uma consulta `filter(pk__in=...).values_list(...)` preenche a foto dos motivos existentes. Os dublês da c45 e do resolver agora suportam essa leitura. A c48 utiliza o dublê do resolver. `validacao.py:900-905`, `test_saida_noturna_c45_sem_banco.py:88-92`, `test_resolver_f1a.py:52-56`, `test_saida_noturna_c48_sem_banco.py:18-20`.
+- **D3.** RED K6 e seu mutante preservados. `test_validar_diz_o_desfecho.py:624`, `e4c_f5_voltaD_mutantes.py:59-61`.
+- **D4.** Todas as asserções dos testes 01, 03 e 04 foram preservadas. O teste 01 exige adicionalmente `None` para o dono sintético. `test_validar_diz_o_seu.py:61,75-106`. [nao verificado]
+
+### Mutantes
+
+- `o38_causa_veto_sem_carimbo` — restaurar `motivo_irma = perg.recusa_motivo`. O RED K6 deve falhar na asserção da causa nominal. `validacao.py:1330`, `test_validar_diz_o_desfecho.py:680`.
+- Remover o preenchimento dos donos ausentes, substituindo `dict.fromkeys(donos)` por `{}`. O teste 01 deve falhar na comparação da foto. `validacao.py:903`, `test_validar_diz_o_seu.py:61`. [nao verificado]
+
+### Prova
+
+Sintaxe Python dos arquivos conferida em memória. Âncoras dos dois mutantes únicas e substituições compiláveis. `validacao.py:903,1330`.
+
+Suíte, Ruff e morte efetiva dos mutantes [nao verificado]. [nao verificado]
+
+Commit reservado à sessão pela proibição expressa do wrapper (`bin/codex_pergunta.sh:962`).
+
+LEI-AKITA: origem=releitura da causa no agregador (validacao.py::validacoes_que_ficaram), testemunha=erro devolvido pelo materializador no ato, RED=test_RED_o38_causa_da_irma_vetada_sem_carimbo (test_validar_diz_o_desfecho.py:624), quem-mais-le=inline/lote/copiloto/chat, juizes novos=0, padrao=Single Source of Truth
 
 ## 20/12 23:22 · sessao e692bbcf5a7b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1619,28 +1645,4 @@ A lista integral ao DP por colab_id/dia permanece [nao verificado], pois a saíd
 
 Nenhum arquivo foi criado, editado ou apagado.
 
-## 20/12 21:41 · sessao 94e456edf670 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 1 | proximo: Code commitar e certificar a volta | onde: app/chamados/tests/test_implausivel_exige_motivo.py:423
-
-### Entrega mi7a2
-
-- Mensagem esperada por rota, com comparação exata do toast e comentário citando cada produtor. `app/chamados/tests/test_implausivel_exige_motivo.py:371-376,423-424`.
-- Demais asserções preservadas. O diff altera exclusivamente esse teste. `app/chamados/tests/test_implausivel_exige_motivo.py:365-430`.
-
-### Prova
-
-- Sintaxe Python, `git diff --check` e Ruff 0.17.4 com `app/ruff.toml:1-9` passaram. Ruff 0.16.4, fixado em `app/requirements.txt:34`, permanece [nao verificado].
-- Mutante: restaurar a mensagem única na asserção da linha 424 reproduz o vermelho de x_1. Execução dos REDs, mutantes e suite [nao verificado]. [nao verificado]
-- Commit reservado à sessão pela restrição do wrapper (`bin/codex_pergunta.sh:962`).
-
-### Fila ESMERIL
-
-Divergência textual preexistente para disputa inexistente:
-
-- `detalhe_local`: “Nenhuma disputa aberta vinculada a este chamado.” (`app/chamados/views.py:507`).
-- `modal_fio`: “Nenhuma disputa aberta neste chamado.” (`app/chamados/services/fio.py:834`).
-
-LEI-AKITA: origem=teste novo da mi7a (test_implausivel_exige_motivo.py:418), testemunha=toast de cada rota (views.py:507, fio.py:834), RED=o vermelho da volta_mi7a, quem-mais-le=detalhe_local/modal_fio, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
-
-_5976 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5977 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
