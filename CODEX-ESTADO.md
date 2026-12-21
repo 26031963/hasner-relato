@@ -1,7 +1,652 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 09:15** · publicado em **21/12/2026 09:16** (UTC-3)
+> Ultima resposta processada: **21/12/2026 09:22** · publicado em **21/12/2026 09:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 09:22 · sessao ceefa5ce84b0 · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
+
+## MÉTODO
+
+- **Universo e estoque:** preservar as quatro competências da x_2, usando `janela_fechamento`, `celulas_do_periodo` e `dia_posterior_ao_desligamento`. Campos cadastrais `empresa_id`, `situacao`, `data_admissao` e `data_demissao`. (app/ponto/janelas.py:66-69; app/escala/alimentacao.py:54-81; app/escala/services/leitor_celula.py:39-46; app/colaboradores/models.py:321-325)
+- **Nascimento e proveniência:** ler `data`, `trabalha`, `origem`, `escala_geradora_id`, `gerada_em`, `regenerada_em`, `editada_em` e a primeira trilha de edição. (app/escala/models.py:1838-1891; app/ponto/portas/celula.py:345-357,648-655,748-769)
+- **Batidas, O66 e folha:** chamar `CargaDaJanela.dia_das_batidas`, `_fora`, `universo_da_competencia` e `marcos_da_competencia`. (app/ponto/turnos.py:3380-3383; app/escala/services/leitor_celula.py:49-67; app/ponto/services/fechamento.py:505-566,1880-1906)
+- **Carimbo cadastral:** emitir todas as trilhas candidatas `editar/Colaborador`, com os campos estruturados solicitados. A comparação cadastral usa a última candidata compatível com a demissão corrente, respeitada eventual reativação. (app/core/models.py:296-307; app/chamados/services/trilha_reabertura.py:57-64)
+- **Ato efetivado:** localizar o último episódio do `HistoricoVinculo` por `criado_em, pk`, excluindo agendamentos. Exigir correspondência de colaborador, demissão, `historico_vinculo_id` e coerência temporal entre efetivação, histórico, auditoria e eventual reativação. Sem candidata comprovada e única, a cronologia permanece indeterminada. (app/colaboradores/services/desligamento.py:191-205,260-266,315-339; app/colaboradores/models.py:570-589)
+- **CABE NA ORIGEM:** para os quatro PKs informados, ler `EscalaColaborador.data_inicio`, `data_fim`, `ativa` e `colaborador_id` pela FK `escala_geradora`. Consultar `vinculo_cobre_a_data` e comparar início com demissão. A vigência histórica ao nascer permanece [nao verificado]. (app/escala/models.py:1007-1013,1850-1854; app/escala/alimentacao.py:197-224; app/colaboradores/services/vinculo.py:666-679,883-893)
+- **Execução:** preservar as travas PROD, role leitor, schema `juliani` e transação `REPEATABLE READ, READ ONLY`. Falhas de consulta são identificadas e encerram a sonda com código diferente de zero. (bin/sonda_leitura.sh:39-59,235-240; x_2 fornecido)
+
+Execução do roteiro sucessor em PROD e conferência do hash da cópia [nao verificado].
+
+```python
+"""
+O50-CELULA-APOS-DESLIGAMENTO — f4, refazer sonda.
+
+Sucessor de x_2_sonda_f4.py conforme secao 5 de x_1_confere_f4.md.
+
+ENTRADA-DE-OBRA: CLAUDE.md:233-238.
+LEI-AKITA 8: CLAUDE.md:29-30.
+Contrato: app/docs/CORTES.md:887-894.
+
+Executar pelo bin/sonda_leitura.sh, em PROD, role leitor.
+
+TRILHA: todas as candidatas cadastrais.
+HISTORICO: episodios de desligamento, agendamento e reativacao.
+EPISODIO: evidencia usada na selecao do ato corrente.
+CELULA: estoque sobrevivente e cronologia.
+CONTAGEM: medidas independentes de carimbo cadastral e ato.
+"""
+
+import io
+import json
+import logging
+import sys
+
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.db.models import Q
+from django.utils import timezone
+from django.utils.dateparse import parse_datetime
+
+from colaboradores.models import (
+    Colaborador,
+    Empresa,
+    HistoricoVinculo,
+)
+from colaboradores.services.desligamento import (
+    MARCA_AGENDAMENTO,
+    esta_desligado,
+)
+from core.models import LogAuditoria
+from escala.alimentacao import (
+    celulas_do_periodo,
+    vinculo_cobre_a_data,
+)
+from escala.services.leitor_celula import (
+    _fora,
+    dia_posterior_ao_desligamento,
+)
+from ponto.janelas import janela_fechamento
+from ponto.services.fechamento import (
+    marcos_da_competencia,
+    universo_da_competencia,
+)
+from ponto.turnos import CargaDaJanela
+
+
+NV = "[nao verificado]"
+
+[nome] = {
+    "empresa": "app/colaboradores/models.py:40-46",
+    "cadastro": "app/colaboradores/models.py:283-325",
+    "posterior": "app/escala/services/leitor_celula.py:39-46",
+    "o66": "app/escala/services/leitor_celula.py:49-67",
+    "celulas": "app/escala/alimentacao.py:54-81",
+    "criacao": "app/escala/models.py:1838-1891",
+    "gerador": "app/ponto/portas/celula.py:1415-1473",
+    "command": "app/ponto/management/commands/gerar_celulas.py:349",
+    "regenerador": "app/ponto/portas/celula.py:345-357",
+    "edicao": "app/ponto/portas/celula.py:742-769",
+    "estado_edicao": "app/ponto/portas/celula.py:648-655",
+    "desligado": "app/colaboradores/services/desligamento.py:27-46",
+    "agendamento": "app/colaboradores/services/desligamento.py:191-205",
+    "efetivacao": "app/colaboradores/services/desligamento.py:230-266",
+    "reativacao": "app/colaboradores/services/desligamento.py:315-339",
+    "historico": "app/colaboradores/models.py:548-589",
+    "escritor_historico": (
+        "app/colaboradores/services/historico_vinculo.py:20-27"
+    ),
+    "trilha": "app/core/models.py:296-307",
+    "leitura_efetivacao": (
+        "app/chamados/services/trilha_reabertura.py:57-64"
+    ),
+    "ligacao_historico": "app/colaboradores/views.py:315-325",
+    "vinculo": "app/escala/models.py:1007-1013,1850-1854",
+    "cobertura": "app/escala/alimentacao.py:197-224",
+    "fechar_vinculo": (
+        "app/colaboradores/services/vinculo.py:650,666-679,883-893"
+    ),
+    "batidas": "app/ponto/turnos.py:3295-3330,3380-3383",
+    "janela": "app/ponto/janelas.py:66-69",
+    "folha": "app/ponto/services/fechamento.py:505-566",
+    "marcos": "app/ponto/services/fechamento.py:1880-1906",
+    "travas": "bin/sonda_leitura.sh:39-59,235-240",
+    "entrada": "CLAUDE.md:233-238",
+}
+
+COMPETENCIAS = (
+    (2026, 10),
+    (2026, 11),
+    (2026, 12),
+    (2027, 1),
+)
+
+# PKs informados em x_1_confere_f4.md, secao 2.
+ALVOS_ORIGEM = frozenset((393, 970, 510, 41))
+
+SITUACOES = dict(Colaborador.SITUACAO_CHOICES)
+
+POUSO_INICIO = datetime(
+    2026, 12, 21, 8, 38,
+    tzinfo=ZoneInfo("America/Sao_Paulo"),
+)
+POUSO_FIM = POUSO_INICIO + timedelta(minutes=1)
+
+REGISTROS = []
+
+
+def emitir(prefixo, dados):
+    print(
+        prefixo + json.dumps(
+            dados,
+            ensure_ascii=False,
+            allow_nan=False,
+        ),
+        flush=True,
+    )
+
+
+def medir(ref, alvo, funcao):
+    # Savepoint e isolamento da saida dos leitores.
+    # Uma falha encerra a medicao, com alvo, fonte e tipo da excecao.
+    # O texto livre da excecao pode conter dados pessoais.
+    try:
+        with transaction.atomic():
+            with redirect_stdout(io.StringIO()):
+                with redirect_stderr(io.StringIO()):
+                    return funcao()
+    except Exception as exc:
+        emitir("FALHA ", {
+            **ref,
+            "alvo": alvo,
+            "fonte": [nome][alvo],
+            "excecao": type(exc).__name__,
+            "medicao_incompleta": True,
+            "resultado": NV,
+        })
+        raise SystemExit(1) from None
+
+
+def iso(valor):
+    return valor.isoformat() if valor is not None else None
+
+
+def interpretar_instante(valor):
+    # Mesmo contrato temporal de trilha_reabertura.py:57-64.
+    if valor is None:
+        return None, "nulo"
+
+    if isinstance(valor, str):
+        try:
+            valor = parse_datetime(valor)
+        except ValueError:
+            return None, "invalido"
+
+    if not isinstance(valor, datetime):
+        return None, "invalido"
+
+    if not timezone.is_aware(valor):
+        return None, "sem_timezone"
+
+    return valor, "valido"
+
+
+def instante(valor):
+    return interpretar_instante(valor)[0]
+
+
+def data_json(valor):
+    if valor is None:
+        return None, "nula"
+
+    if not isinstance(valor, str):
+        return None, "invalida"
+
+    try:
+        return date.fromisoformat(valor).isoformat(), "valida"
+    except ValueError:
+        return None, "invalida"
+
+
+def comparar(a, b):
+    if a is None or b is None:
+        return NV
+
+    if a < b:
+        return "antes"
+
+    if a > b:
+        return "depois"
+
+    return "igual"
+
+
+def ler_trilhas(ids):
+    # Universo de candidatas da x_2.
+    # app/chamados/services/trilha_reabertura.py:57-64.
+    return list(
+        LogAuditoria.objects.filter(
+            esta_desligado(
+                filtro=True,
+                relacao="valor_depois",
+            ),
+            modelo="Colaborador",
+            acao="editar",
+            objeto_id__in=ids,
+        ).order_by("criado_em", "pk").values(
+            "pk",
+            "objeto_id",
+            "criado_em",
+            "valor_antes__situacao",
+            "valor_depois",
+        )
+    )
+
+
+def ler_historicos(ids):
+    # O HistoricoVinculo tambem registra a intencao agendada.
+    # Usar a marca declarada pelo escritor.
+    # desligamento.py:24,191-205,260-266,315-339.
+    return list(
+        HistoricoVinculo.objects.filter(
+            colaborador_id__in=ids,
+            motivo__in=("desligamento", "reativacao"),
+        ).annotate(
+            agendado=Q(
+                motivo="desligamento",
+                obs__startswith=MARCA_AGENDAMENTO,
+            ),
+        ).order_by("criado_em", "pk").values(
+            "pk",
+            "colaborador_id",
+            "data",
+            "motivo",
+            "criado_em",
+            "agendado",
+        )
+    )
+
+
+def normalizar_trilha(linha):
+    depois = linha["valor_depois"]
+
+    if not isinstance(depois, dict):
+        raise ValueError(
+            "estrutura inesperada de valor_depois"
+        )
+
+    efetivado, estado_efetivado = interpretar_instante(
+        depois.get("efetivado_em")
+    )
+
+    if "efetivado_em" not in depois:
+        estado_efetivado = "chave_ausente"
+
+    demissao, estado_demissao = data_json(
+        depois.get("data_demissao")
+    )
+
+    historico_id = depois.get("historico_vinculo_id")
+
+    if "historico_vinculo_id" not in depois:
+        estado_historico = "chave_ausente"
+    elif historico_id is None:
+        estado_historico = "nulo"
+    elif type(historico_id) is int and historico_id > 0:
+        estado_historico = "valido"
+    else:
+        estado_historico = "invalido"
+        historico_id = None
+
+    antes = linha["valor_antes__situacao"]
+
+    if not isinstance(antes, str) or antes not in SITUACOES:
+        antes = None if antes is None else NV
+
+    return {
+        "colab_pk": linha["objeto_id"],
+        "trilha_pk": linha["pk"],
+        "carimbo": instante(linha["criado_em"]),
+        "situacao_antes": antes,
+        "data_demissao": demissao,
+        "estado_data_demissao": estado_demissao,
+        "tem_efetivado_em": "efetivado_em" in depois,
+        "efetivado_em": efetivado,
+        "estado_efetivado_em": estado_efetivado,
+        "historico_vinculo_id": historico_id,
+        "estado_historico_vinculo_id": estado_historico,
+    }
+
+
+def depois_da_reativacao(momento, reativacao):
+    if momento is None:
+        return False
+
+    if reativacao is None:
+        return True
+
+    volta = instante(reativacao["criado_em"])
+
+    return volta is not None and momento > volta
+
+
+def escolher_carimbo_cadastral(pessoa, trilhas, reativacao):
+    # Medida cadastral da x_2, com a borda da reativacao.
+    # A ultima candidata precisa concordar com o cadastro.
+    # A efetivacao nao participa desta medida.
+    if not trilhas:
+        return None
+
+    ultima = trilhas[-1]
+
+    if (
+        ultima["data_demissao"] != iso(pessoa.data_demissao)
+        or not depois_da_reativacao(
+            ultima["carimbo"], reativacao,
+        )
+    ):
+        return None
+
+    return ultima
+
+
+def escolher_ato(pessoa, episodio, reativacao, trilhas):
+    # Identidade estruturada escrita em desligamento.py:260-266.
+    # A reativacao encerra o episodio anterior:
+    # desligamento.py:315-339.
+    if (
+        not esta_desligado(pessoa)
+        or pessoa.data_demissao is None
+    ):
+        return None, "cadastro_sem_desligamento_corrente"
+
+    if episodio is None:
+        return None, "historico_ausente"
+
+    if episodio["motivo"] != "desligamento":
+        return None, "ultimo_episodio_reativacao"
+
+    if episodio["data"] != pessoa.data_demissao:
+        return None, "historico_diverge_da_demissao_corrente"
+
+    carimbo_historico = instante(episodio["criado_em"])
+
+    if not depois_da_reativacao(
+        carimbo_historico, reativacao,
+    ):
+        return None, "ordem_do_historico_indeterminada"
+
+    vinculadas = [
+        t for t in trilhas
+        if t["historico_vinculo_id"] == episodio["pk"]
+    ]
+
+    if not vinculadas:
+        return None, "trilha_do_historico_ausente"
+
+    qualificadas = []
+
+    for trilha in vinculadas:
+        efetivado = trilha["efetivado_em"]
+        carimbo = trilha["carimbo"]
+        antes = trilha["situacao_antes"]
+
+        if trilha["data_demissao"] != iso(episodio["data"]):
+            continue
+
+        # O ato parte de situacao anterior nao desligada.
+        # desligamento.py:57-62,96,263.
+        if antes not in SITUACOES:
+            continue
+
+        if esta_desligado(lote={pessoa.pk: antes}):
+            continue
+
+        if not depois_da_reativacao(
+            efetivado, reativacao,
+        ):
+            continue
+
+        if carimbo is None:
+            continue
+
+        # O instante do ato precede a criacao do historico,
+        # que precede a trilha de auditoria.
+        if not efetivado <= carimbo_historico <= carimbo:
+            continue
+
+        qualificadas.append(trilha)
+
+    if not qualificadas:
+        return None, "trilha_vinculada_sem_prova_temporal"
+
+    if len(qualificadas) != 1:
+        return None, "multiplas_trilhas_qualificadas"
+
+    return qualificadas[0], "ato_comprovado"
+
+
+def carregar_eventos(pessoas, ids, cache, ref):
+    # Uma emissao por colaborador no snapshot.
+    # O cache permanece valido em REPEATABLE READ.
+    faltantes = sorted(set(ids) - set(cache))
+
+    if not faltantes:
+        return
+
+    historicos = medir(
+        ref, "historico",
+        lambda: ler_historicos(faltantes),
+    )
+    linhas = medir(
+        ref, "trilha",
+        lambda: ler_trilhas(faltantes),
+    )
+
+    historicos_por_colab = defaultdict(list)
+    trilhas_por_colab = defaultdict(list)
+
+    for h in historicos:
+        cid = h["colaborador_id"]
+        historicos_por_colab[cid].append(h)
+
+        emitir("HISTORICO ", {
+            "empresa_pk": pessoas[cid].empresa_id,
+            "colab_pk": cid,
+            "historico_vinculo_id": h["pk"],
+            "motivo_evento": h["motivo"],
+            "data": iso(h["data"]),
+            "criado_em": iso(instante(h["criado_em"])),
+            "agendado": bool(h["agendado"]),
+        })
+
+    # Emitir TODAS as candidatas antes de selecionar qualquer ato.
+    # A saida contem exclusivamente os campos estruturados.
+    for linha in linhas:
+        trilha = normalizar_trilha(linha)
+        cid = trilha["colab_pk"]
+        trilhas_por_colab[cid].append(trilha)
+
+        emitir("TRILHA ", {
+            "empresa_pk": pessoas[cid].empresa_id,
+            **trilha,
+            "carimbo": iso(trilha["carimbo"]),
+            "efetivado_em": iso(trilha["efetivado_em"]),
+        })
+
+    for cid in faltantes:
+        pessoa = pessoas[cid]
+        historicos_colab = historicos_por_colab[cid]
+        trilhas = trilhas_por_colab[cid]
+
+        # Ordem de registro, pois a data de demissao pode ser
+        # retroativa. Agendamento nao consuma desligamento.
+        episodios = [
+            h for h in historicos_colab
+            if not h["agendado"]
+        ]
+
+        reativacoes = [
+            h for h in episodios
+            if h["motivo"] == "reativacao"
+        ]
+
+        episodio = episodios[-1] if episodios else None
+        reativacao = (
+            reativacoes[-1] if reativacoes else None
+        )
+
+        cadastral = escolher_carimbo_cadastral(
+            pessoa, trilhas, reativacao,
+        )
+
+        ato, prova = escolher_ato(
+            pessoa, episodio, reativacao, trilhas,
+        )
+
+        cache[cid] = {
+            "cadastral": cadastral,
+            "ato": ato,
+            "prova": prova,
+        }
+
+        emitir("EPISODIO ", {
+            "empresa_pk": pessoa.empresa_id,
+            "colab_pk": cid,
+            "data_demissao": iso(pessoa.data_demissao),
+            "n_trilhas_candidatas": len(trilhas),
+            "n_historicos": len(historicos_colab),
+            "ultimo_episodio_historico_pk": (
+                episodio["pk"] if episodio else None
+            ),
+            "ultimo_episodio_motivo": (
+                episodio["motivo"] if episodio else None
+            ),
+            "ultimo_episodio_data": (
+                iso(episodio["data"]) if episodio else None
+            ),
+            "ultima_reativacao_historico_pk": (
+                reativacao["pk"] if reativacao else None
+            ),
+            "ultima_reativacao_em": (
+                iso(instante(reativacao["criado_em"]))
+                if reativacao else None
+            ),
+            "trilha_cadastral_pk": (
+                cadastral["trilha_pk"] if cadastral else None
+            ),
+            "trilha_ato_pk": (
+                ato["trilha_pk"] if ato else None
+            ),
+            "historico_vinculo_id_do_ato": (
+                ato["historico_vinculo_id"] if ato else None
+            ),
+            "efetivado_em": (
+                iso(ato["efetivado_em"]) if ato else None
+            ),
+            "prova_do_ato": prova if ato else NV,
+            "criterio_selecao": prova,
+        })
+
+
+def ler_primeiras_edicoes(ids):
+    primeiras = {}
+
+    linhas = LogAuditoria.objects.filter(
+        modelo="CelulaDia",
+        acao="editar_dia",
+        objeto_id__in=ids,
+    ).order_by("criado_em", "pk").values(
+        "pk",
+        "objeto_id",
+        "criado_em",
+        "valor_antes",
+        "valor_depois__origem",
+    )
+
+    for linha in linhas:
+        primeiras.setdefault(linha["objeto_id"], linha)
+
+    return primeiras
+
+
+def cronologia(celula, evento):
+    nascimento = instante(celula.gerada_em)
+
+    cadastral = evento["cadastral"]
+    ato = evento["ato"]
+
+    carimbo_cadastral = (
+        cadastral["carimbo"] if cadastral else None
+    )
+    carimbo_ato = ato["carimbo"] if ato else None
+    efetivacao = ato["efetivado_em"] if ato else None
+
+    relacao = NV
+
+    # A cronologia qualificada usa exclusivamente a trilha
+    # estruturada correspondente ao episodio corrente.
+    if nascimento is not None and ato is not None:
+        if nascimento < efetivacao:
+            relacao = "antes_da_efetivacao"
+        elif nascimento > carimbo_ato:
+            relacao = "depois_do_carimbo"
+        else:
+            relacao = "intervalo_do_ato"
+
+    pos_pouso = NV
+
+    if nascimento is not None:
+        if nascimento < POUSO_INICIO:
+            pos_pouso = "antes"
+        elif nascimento >= POUSO_FIM:
+            pos_pouso = "depois"
+        else:
+            pos_pouso = "minuto_do_pouso"
+
+    return {
+        "gerada_em": iso(nascimento),
+
+        # Referencia cadastral independente.
+        "trilha_desligamento_em": iso(carimbo_cadastral),
+        "trilha_desligamento_pk": (
+            cadastral["trilha_pk"] if cadastral else None
+        ),
+        "relacao_carimbo": comparar(
+            nascimento, carimbo_cadastral,
+        ),
+
+        # Referencia do ato comprovado.
+        "trilha_ato_pk": (
+            ato["trilha_pk"] if ato else None
+        ),
+        "trilha_ato_em": iso(carimbo_ato),
+        "historico_vinculo_id_do_ato": (
+            ato["historico_vinculo_id"] if ato else None
+        ),
+        "efetivado_em": iso(efetivacao),
+        "relacao_efetivado_em": comparar(
+            nascimento, efetivacao,
+        ),
+        "relacao_carimbo_ato": comparar(
+            nascimento, carimbo_ato,
+        ),
+        "cronologia_nascimento": relacao,
+        "criterio_selecao_ato": evento["prova"],
+        "pouso_2_4": pos_pouso,
+    }
+
+
+def proveniencia(celula, primeira):
+    # app/escala/models.py:1848-1867.
+    # app/ponto/portas/celula.py:345-357,742-769.
+   
+
+[truncado em 20000 de 35818 caracteres]
 
 ## 21/12 09:15 · sessao c3bf1386339c · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -3001,742 +3646,4 @@ Censo dos leitores em `processar_cartorio.py:69`, `cartorio.py:2498`, `diff_calc
 
 **Estado: construção entregue, aguardando certificação e junção.**
 
-## 21/12 08:27 · sessao e1c8846a1d0a · EC141-JORNADA-42H-1012-1110 · leitura · origem=Code
-
-RESUMO: roteiro pronto | saída pelo stdout, como x_3, com quatro contagens para o RELATO | comp 12 preservada e comp 01 medida novamente em 05/01 | referência mensal C1 disponível, resposta literal das PA do DOSSIE_v3 [nao verificado] (app/docs/RELATO.md:4631-4633; bin/sonda_leitura.sh:235-240).
-
-```python
-import json
-import logging
-import sys
-
-from collections import Counter, defaultdict
-from datetime import date, timedelta
-from fractions import Fraction
-from types import SimpleNamespace
-
-from django.conf import settings
-from django.db import connection, transaction
-from django.utils import timezone
-
-from colaboradores.models import Colaborador, Empresa
-from core.constants import isento_ponto
-from escala.alimentacao import (
-    celulas_do_periodo,
-    folgas_do_periodo,
-    vinculo_do_dia,
-    vinculos_do_dia_carregado,
-)
-from escala.models import TipoEscala, EscalaColaborador
-from escala.utils import minutos_previstos_do_dia
-from ponto.calculador.regras import (
-    intermitente_do_tipo,
-    particionar_ft,
-)
-from ponto.janelas import janela_fechamento
-from ponto.motor_calculo_v2 import (
-    ResultadoMes,
-    _trabalhado_da_base_da_he,
-)
-from ponto.services.espelho import (
-    autoridade_do_periodo,
-    datas_anomalia_janela,
-    somar_periodos,
-    _realizado_do_dia_tela,
-)
-from ponto.services.fechamento import universo_da_competencia
-from ponto.turnos import turnos_do_colab, dias_encerrados
-
-
-EMPRESAS = (2, 3, 4)
-COMP12 = (2026, 12)
-COMP01 = (2027, 1)
-SEG12 = date(2026, 12, 14)
-DOM12 = date(2026, 12, 20)
-VIRADA = date(2026, 12, 16)
-
-MESES_CIVIS = (
-    (date(2026, 12, 1), date(2026, 12, 31)),
-    (date(2027, 1, 1), date(2027, 1, 31)),
-)
-
-TETO12 = Fraction(2 * 2640 + 5 * 2520, 7)
-TETO01 = Fraction(2520)
-
-FIXAS = frozenset({"5x2", "6x1", "semanal"})
-CICLICAS = {"12x36": 2, "24x48": 3}
-TETO_ANTERIOR = FIXAS | {"personalizado"}
-
-ACAO_PENDENTE = (
-    "Regularizar a pendencia e repetir a medida antes de concluir."
-)
-ACAO_A = (
-    "Conferir o residual comprovado, encaminhar pela via vigente "
-    "e ajustar o cadastro da comp 01."
-)
-ACAO_C1 = (
-    "Ajustar pelo cadastro para 42 h e dois repousos."
-)
-ACAO_C2 = (
-    "Conferir fase, carga e repousos mensais pelo cadastro "
-    "e pelas PA do dossie v3."
-)
-
-FONTE_AB = (
-    "app/ponto/services/espelho.py:54-119,250-290,1031-1230; "
-    "app/ponto/turnos.py:2094-2128; "
-    "app/ponto/motor_calculo_v2.py:281-365; "
-    "app/docs/CORTES.md:929"
-)
-FONTE_C = (
-    "app/escala/models.py:116-124,192-211,952-1004,"
-    "1216-1244,1399-1546; "
-    "app/escala/utils.py:2395-2485; "
-    "app/escala/alimentacao.py:54-108,240-298"
-)
-FONTE_PA = (
-    "app/docs/PROMPTS.md:3680,3751; "
-    "app/docs/RELATO.md:4631-4633; "
-    "resposta literal do DOSSIE_v3 [nao verificado]"
-)
-
-# Coortes raspadas de x_5 e x_6.
-# A nova medida conserva os casos anteriores, inclusive os regularizados.
-ANTERIOR_A = {
-    (2, pk) for pk in (
-        205, 252, 1036, 349, 587, 307, 266, 256, 221,
-        1007, 215, 1050, 922, 203, 869, 575, 43, 994,
-        1057, 985, 849, 833, 826, 990, 899,
-    )
-} | {
-    (3, pk) for pk in (996, 82, 87, 1060)
-}
-
-ANTERIOR_B = {
-    (2, pk) for pk in map(int, """
-        43 200 203 204 205 206 207 212 214 215 217 218
-        220 224 235 242 245 248 258 259 263 278 297 298
-        301 307 309 317 327 349 354 362 368 369 371 379
-        384 390 391 392 415 440 444 446 468 469 474 476
-        489 504 529 532 534 564 574 575 583 587 592 598
-        600 607 618 622 631 644 648 655 677 701 717 735
-        741 784 787 788 789 819 822 825 826 833 836 849
-        864 865 869 879 885 899 903 915 917 919 922 923
-        924 926 933 944 961 962 964 968 985 987 988 990
-        991 992 994 1000 1003 1005 1023 1026 1030 1036
-        1044 1046 1047 1050 1051 1053 1055 1057 1058
-        1077 1079 1081 1084 1085 1087 1090 1091 1098
-        1104 1105 1107 1109 1111
-    """.split())
-} | {
-    (3, pk) for pk in (
-        66, 75, 82, 83, 87, 107, 114, 129, 131, 155,
-        749, 829, 911, 996, 1001, 1024, 1060, 1074, 1113,
-    )
-} | {(4, 51), (4, 758)}
-
-contagens = defaultdict(Counter)
-contagem_c = Counter()
-distintos = defaultdict(set)
-pendencias = defaultdict(list)
-
-semanas_a = []
-semanas_b = []
-dias_a = []
-dias_b = []
-tipos_c1 = []
-tipos_c2 = []
-fases_c2 = []
-colabs_c2 = []
-
-
-def dias_entre(ini, fim):
-    return tuple(
-        ini + timedelta(days=i)
-        for i in range((fim - ini).days + 1)
-    )
-
-
-def numero(valor):
-    return round(float(valor), 6) if valor is not None else None
-
-
-def minutos(valor):
-    return Fraction(str(round(valor, 9)))
-
-
-def mostrar(valor):
-    if valor is None:
-        return "[nao verificado]"
-    if isinstance(valor, Fraction):
-        return str(numero(valor))
-    if isinstance(valor, bool):
-        return "sim" if valor else "nao"
-    if isinstance(valor, (tuple, list, set, frozenset)):
-        return ", ".join(str(x) for x in sorted(valor))
-    return str(valor).replace("|", r"\|").replace("\n", " ")
-
-
-def tabela(cabecalho, linhas):
-    return "\n".join([
-        "| " + " | ".join(cabecalho) + " |",
-        "| " + " | ".join("---" for _ in cabecalho) + " |",
-        *(
-            "| " + " | ".join(mostrar(v) for v in linha) + " |"
-            for linha in linhas
-        ),
-    ])
-
-
-def ref_pessoa(pessoa):
-    return pessoa.empresa_id, pessoa.pk, None
-
-
-def nao_mediu(lista, ref, motivo, dias=(), excecao=None):
-    pendencias[lista].append(
-        (*ref, motivo, tuple(sorted(dias)), excecao or "-", ACAO_PENDENTE)
-    )
-
-
-def tentar(lista, ref, alvo, funcao):
-    # Savepoint por operacao, conforme x_3_roteiro_comp12.py.
-    # Nunca emitir a mensagem da excecao.
-    try:
-        with transaction.atomic():
-            return funcao()
-    except Exception as exc:
-        nao_mediu(
-            lista, ref, alvo,
-            excecao=type(exc).__name__,
-        )
-        return None
-
-
-def ciclo(tipo):
-    if tipo is None:
-        return "indeterminado"
-    if intermitente_do_tipo(tipo):
-        return "intermitente"
-    valor = tipo.tipo_ciclo
-    if valor in FIXAS | set(CICLICAS) | {"personalizado"}:
-        return valor
-    return "indeterminado"
-
-
-def familia(tipo):
-    # app/escala/models.py:116-124,192-211,952-1004
-    c = ciclo(tipo)
-
-    if c in FIXAS:
-        return "c1"
-
-    if c in CICLICAS:
-        return "c2"
-
-    if c == "personalizado":
-        grade = tipo.horarios_por_dia
-
-        if (
-            tipo.ciclo_dias == 7
-            and isinstance(grade, dict)
-            and grade
-            and set(grade) <= set("0123456")
-        ):
-            return "c1"
-
-        if tipo.ciclo_dias and tipo.ciclo_dias != 7:
-            return "c2_indeterminado"
-
-    return "indeterminado"
-
-
-def carregar_grade(pessoa, dias, celulas, escalas, folgas):
-    vinculos = {}
-    trabalha = {}
-    grade = {}
-
-    for d in dias:
-        v = vinculo_do_dia(pessoa.pk, d, escalas, celulas)
-        vinculos[d] = v
-
-        if v is None or intermitente_do_tipo(v.tipo_escala):
-            trabalha[d] = None
-            grade[d] = None
-            continue
-
-        trabalha[d] = v.eh_dia_trabalho(
-            d, celulas=celulas, folgas=folgas,
-        )
-
-        if trabalha[d] is True:
-            grade[d] = minutos_previstos_do_dia(
-                pessoa, d,
-                celulas=celulas,
-                folgas=folgas,
-                escalas=escalas,
-            ) or None
-        else:
-            grade[d] = 0 if trabalha[d] is False else None
-
-    return SimpleNamespace(
-        celulas=celulas,
-        escalas=escalas,
-        folgas=folgas,
-        vinculos=vinculos,
-        trabalha=trabalha,
-        grade=grade,
-    )
-
-
-def carregar(pessoa, ini, fim):
-    # Lista INTEIRA dos vinculos.
-    # app/escala/utils.py:2415-2420
-    escalas = list(pessoa.escalas.select_related("tipo_escala"))
-    celulas = celulas_do_periodo([pessoa.pk], ini, fim)
-    folgas = folgas_do_periodo(
-        [v.pk for v in escalas], ini, fim,
-    )
-    return carregar_grade(
-        pessoa, dias_entre(ini, fim), celulas, escalas, folgas,
-    )
-
-
-def he_diaria(periodos):
-    diarios = ResultadoMes(periodos=[
-        p for p in periodos
-        if not any(a.startswith("HE semanal:") for a in p.alertas)
-    ])
-    return minutos(
-        60 * (diarios.horas_extra_50 + diarios.horas_extra_100)
-    )
-
-
-def medir_he(pessoa, aut, dias_teto, teto, comp):
-    # Mesma base e particao de x_3.
-    resultado = aut.resultado
-    dono = resultado.dia_da_jornada
-
-    normais = [
-        p for p in resultado.periodos
-        if dono[id(p)] in dias_teto
-    ]
-    folgas = [
-        p for p in resultado.periodos_ft
-        if dono[id(p)] in dias_teto
-    ]
-
-    dias_em_dobra = {
-        dono[id(p)] for p in normais
-        if p.minutos_extra_100_feriado > 0
-    }
-
-    normais = [
-        p for p in normais
-        if dono[id(p)] not in dias_em_dobra
-    ]
-
-    _, _, ft_comum = particionar_ft(
-        pessoa,
-        ResultadoMes(periodos_ft=folgas, dia_da_jornada=dono),
-        aut.contexto_por_periodo_ft,
-        {},
-        competencia=comp,
-    )
-
-    def componentes(norm, ft):
-        base = minutos(sum(
-            _trabalhado_da_base_da_he(p) for p in norm
-        ))
-        base += minutos(
-            60 * ResultadoMes(periodos=ft).horas_trabalhadas
-        )
-        return base, he_diaria(norm)
-
-    base, diaria = componentes(normais, ft_comum)
-    residual = max(Fraction(0), base - teto - diaria)
-
-    por_dia = {
-        d: componentes(
-            [p for p in normais if dono[id(p)] == d],
-            [p for p in ft_comum if dono[id(p)] == d],
-        )
-        for d in dias_teto
-    }
-
-    return base, diaria, residual, por_dia
-
-
-def faixa_repousos(dias, trabalho, sem_trabalho):
-    minimo = len(sem_trabalho)
-    maximo = len(dias - trabalho)
-
-    if maximo < 2:
-        deficit = "sim"
-    elif minimo >= 2:
-        deficit = "nao"
-    else:
-        deficit = "indeterminado"
-
-    return minimo, maximo, deficit
-
-
-def estado(d, trabalho, repouso):
-    if d in trabalho:
-        return "trabalho"
-    if d in repouso:
-        return "repouso"
-    return "indeterminado"
-
-
-def medir_repousos(pessoa, aut, carga, semana, recorte, agora, historica):
-    # Preserva o metodo de x_3 para a comp 12.
-    # Comp 01 usa os dias encerrados pela autoridade.
-    dias = set(semana)
-    ini, fim = min(recorte), max(recorte)
-    resultado = aut.resultado
-    dono = resultado.dia_da_jornada
-
-    turnos = turnos_do_colab(pessoa, ini, fim, ate=agora)
-    encerramento = dias_encerrados(
-        pessoa, ini, fim,
-        agora=agora,
-        celulas=carga.celulas,
-        turnos=turnos,
-        motivos=True,
-    )
-
-    observados = set(recorte) if historica else {
-        d for d in recorte if encerramento[d] is None
-    }
-
-    periodos = [
-        p for p in resultado.periodos + resultado.periodos_ft
-        if dono[id(p)] in observados
-    ]
-
-    trabalho_real = {
-        dono[id(p)] for p in periodos
-        if p.minutos_trabalhados > 0 or p.minutos_fora_janela > 0
-    }
-    abertos = {
-        dono[id(p)] for p in periodos if p.turno_aberto
-    }
-
-    anomalias = datas_anomalia_janela(
-        resultado.anomalias, ini, fim,
-    )
-    cobertos = set().union(
-        aut.efeitos["justificadas"],
-        aut.efeitos["suprimidas"],
-        aut.efeitos["dia_inteiro"],
-    )
-
-    motivos = defaultdict(set)
-    cadastro = defaultdict(set)
-    sem_trabalho = set()
-    trabalho_celula = set()
-    repouso_celula = set()
-    reais = {}
-
-    previstos = {
-        d for d in observados
-        if carga.trabalha[d] is True
-        or (
-            carga.trabalha[d] is None
-            and d in aut.previstas
-        )
-    }
-
-    for d in semana:
-        if d not in observados:
-            motivos[d].add(
-                encerramento.get(d) or "fora_do_recorte_encerrado"
-            )
-            continue
-
-        real = _realizado_do_dia_tela(
-            pessoa, d, turnos, carga.escalas, carga.celulas,
-        )
-        reais[d] = real.minutos
-
-        if real.minutos is not None and real.minutos > 0:
-            trabalho_real.add(d)
-
-        if d in abertos or real.aberto:
-            motivos[d].add("turno_aberto")
-
-        if d in anomalias:
-            motivos[d].add("anomalia_do_motor")
-
-        if encerramento[d] is not None and (
-            d in previstos or not real.sem_turno
-        ):
-            motivos[d].add(encerramento[d])
-
-        if carga.vinculos[d] is None:
-            cadastro[d].add("vinculo_sem_resposta")
-        elif carga.grade[d] is None:
-            cadastro[d].add("grade_sem_resposta")
-
-        if (
-            d in previstos
-            and d not in trabalho_real
-            and d not in cobertos
-            and not isento_ponto(pessoa)
-        ):
-            motivos[d].add("previsto_sem_trabalho_apuravel")
-
-        if (
-            d not in trabalho_real
-            and not real.sem_turno
-            and not real.aberto
-        ):
-            motivos[d].add("turno_sem_minutos_positivos")
-
-        cel = carga.celulas.get((pessoa.pk, d))
-
-        if cel is not None and cel.trabalha is True:
-            trabalho_celula.add(d)
-        elif cel is not None and cel.trabalha is False:
-            repouso_celula.add(d)
-        else:
-            cadastro[d].add("celula_sem_resposta")
-
-        if d in trabalho_real:
-            continue
-
-        if isento_ponto(pessoa):
-            cadastro[d].add("isento_sem_prova_de_trabalho")
-            continue
-
-        if motivos[d]:
-            continue
-
-        if d in cobertos or (
-            carga.trabalha[d] is False
-            and carga.vinculos[d] is not None
-        ):
-            sem_trabalho.add(d)
-
-    return SimpleNamespace(
-        celula=faixa_repousos(dias, trabalho_celula, repouso_celula),
-        batidas=faixa_repousos(dias, trabalho_real, sem_trabalho),
-        trabalho_celula=trabalho_celula,
-        repouso_celula=repouso_celula,
-        trabalho_real=trabalho_real,
-        sem_trabalho=sem_trabalho,
-        observados=observados,
-        motivos=motivos,
-        cadastro=cadastro,
-        reais=reais,
-        incompleta=any(motivos.values()),
-    )
-
-
-def contar(comp, chave, pessoa):
-    contagens[comp][chave] += 1
-    distintos[(comp, chave)].add(pessoa.pk)
-
-
-def acao_b(b):
-    if b is None:
-        return ACAO_PENDENTE
-
-    celula, batidas = b.celula[2], b.batidas[2]
-
-    if celula == "sim" and batidas == "sim":
-        return (
-            "Conciliar cadastro e trabalho efetivo; "
-            "tratar repousos pelo regime correspondente."
-        )
-
-    if celula == "sim":
-        return "Rever cadastro e conferir repousos efetivamente fruidos."
-
-    if batidas == "sim":
-        return "Conciliar trabalho efetivo e tratar repousos pelo regime."
-
-    if b.incompleta or "indeterminado" in (celula, batidas):
-        return ACAO_PENDENTE
-
-    return "Conferir regularizacao na nova leitura."
-
-
-def rotulo_comp(comp):
-    ano, mes = comp
-    return f"{ano}-{mes:02d}"
-
-
-def registrar_dias(
-    destino, pessoa, comp, semana, carga, aut, b, medida, acao,
-):
-    for d in semana:
-        v = carga.vinculos.get(d) if carga else None
-        observado = b is not None and d in b.observados
-        motivos = set()
-        trabalhado = None
-        realizado = None
-        diaria = None
-        base_dia = None
-        he_residual_dia = None
-        repouso_celula = "indeterminado"
-        repouso_batidas = "indeterminado"
-
-        if b is not None:
-            motivos.update(b.motivos.get(d, ()))
-            motivos.update(b.cadastro.get(d, ()))
-
-            repouso_celula = estado(
-                d, b.trabalho_celula, b.repouso_celula,
-            )
-            repouso_batidas = estado(
-                d, b.trabalho_real, b.sem_trabalho,
-            )
-        else:
-            motivos.add("apuracao_sem_resposta")
-
-        if observado and aut is not None:
-            # A soma oficial recorta pelo dia_da_jornada.
-            resultado = aut.resultado
-            rubricas = somar_periodos(resultado, dentro=(d, d))
-            trabalhado = minutos(60 * rubricas["total_trabalhadas"])
-
-            diaria = he_diaria([
-                p for p in resultado.periodos
-                if resultado.dia_da_jornada[id(p)] == d
-            ])
-            realizado = b.reais.get(d)
-
-            if trabalhado == 0 and (
-                b.motivos.get(d)
-                or repouso_batidas == "indeterminado"
-            ):
-                trabalhado = None
-
-            if diaria == 0 and b.motivos.get(d):
-                diaria = None
-
-        if medida is not None and d in medida[3]:
-            base_dia, he_residual_dia = medida[3][d]
-
-            if b is None or b.motivos.get(d):
-                if base_dia == 0:
-                    base_dia = None
-                if he_residual_dia == 0:
-                    he_residual_dia = None
-
-        destino.append((
-            rotulo_comp(comp),
-            semana[0],
-            pessoa.empresa_id,
-            pessoa.pk,
-            d,
-            v.pk if v else None,
-            v.tipo_escala_id if v else None,
-            ciclo(v.tipo_escala) if v else "indeterminado",
-            carga.grade.get(d) if carga else None,
-            trabalhado,
-            realizado,
-            diaria,
-            base_dia,
-            he_residual_dia,
-            repouso_celula,
-            repouso_batidas,
-            "sim" if motivos else "nao",
-            sorted(motivos),
-            ACAO_PENDENTE if motivos else acao,
-        ))
-
-
-def sondar_semana(pessoa, comp, semana, recorte, carga, aut, agora):
-    ref = ref_pessoa(pessoa)
-    chave = (pessoa.empresa_id, pessoa.pk)
-    historica = comp == COMP12
-    teto = TETO12 if historica else TETO01
-
-    contar(comp, "universo_colab_semana", pessoa)
-
-    b = None
-
-    if carga is not None and aut is not None:
-        b = tentar(
-            "b", ref, "repousos_sem_resposta",
-            lambda: medir_repousos(
-                pessoa, aut, carga, semana, recorte, agora, historica,
-            ),
-        )
-
-    if b is None:
-        contar(comp, "b_nao_mediu", pessoa)
-        nao_mediu("b", ref, "insumo_sem_resposta", semana)
-    else:
-        for fonte in ("celula", "batidas"):
-            deficit = getattr(b, fonte)[2]
-            contar(comp, f"b_{fonte}_{deficit}", pessoa)
-
-        if b.celula[2] == b.batidas[2] == "sim":
-            contar(comp, "b_ambas_sim", pessoa)
-
-        if b.incompleta:
-            contar(comp, "b_incompleta", pessoa)
-
-        if any(b.cadastro.values()):
-            contar(comp, "b_cadastro_pendente", pessoa)
-
-    selecionar_b = (
-        b is None
-        or b.celula[2] != "nao"
-        or b.batidas[2] != "nao"
-        or b.incompleta
-        or any(b.cadastro.values())
-        or (historica and chave in ANTERIOR_B)
-    )
-
-    if selecionar_b:
-        acao = acao_b(b)
-        semanas_b.append((
-            rotulo_comp(comp), semana[0], pessoa.empresa_id, pessoa.pk,
-            b.celula[:2] if b else None,
-            b.celula[2] if b else None,
-            b.batidas[:2] if b else None,
-            b.batidas[2] if b else None,
-            b.incompleta if b else None,
-            historica and chave in ANTERIOR_B,
-            acao,
-        ))
-
-    medida = None
-    parcial = True
-    situacao = "nao_mediu"
-
-    if carga is not None and aut is not None:
-        observados = (
-            b.observados if b is not None
-            else set(recorte) if historica else set()
-        )
-
-        ciclos = {
-            d: ciclo(carga.vinculos[d].tipo_escala)
-            for d in observados
-            if carga.vinculos[d] is not None
-        }
-
-        if historica:
-            dias_teto = {
-                d for d, c in ciclos.items() if c in TETO_ANTERIOR
-            }
-        else:
-            dias_teto = {
-                d for d in observados
-                if carga.vinculos[d] is not None
-                and familia(carga.vinculos[d].tipo_escala) == "c1"
-            }
-
-        sem_regime = {
-            d for d in observados
-            if d not in ciclos or ciclos[d] == "indeterminado"
-    
-
-[truncado em 20000 de 51444 caracteres]
-
-_6108 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6109 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
