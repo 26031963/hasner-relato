@@ -1,7 +1,211 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 22:58** · publicado em **20/12/2026 22:58** (UTC-3)
+> Ultima resposta processada: **20/12/2026 23:01** · publicado em **20/12/2026 23:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 23:01 · sessao 5b20dd5f4118 · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
+
+RESUMO: unificar na autoridade T4.2 o predicado de dia posterior ao desligamento efetivado, preparando o previsto zero e o nascimento protegido | proximo: construtor_c21 | onde: app/escala/services/leitor_celula.py:38
+
+## 1. O que a fatia 1/4 efetivamente entregou
+
+**DECIDIDO PELA LEI L-002, L-099 e LEI-AKITA 9 — conservar a entrega ao DP e prosseguir pelo juiz existente | contestavel.** `app/docs/LEIS.md:60,124`; `CLAUDE.md:30-32`.
+
+O contrato vigente contém quatro exigências e prevê expressamente quatro fatias de redesenho. `app/docs/CORTES.md:883-889`; `app/docs/BACKLOG.md:1514`.
+
+### As oito classes
+
+| Classe da c15 | Situação na cópia a00c91802 e prova |
+|---|---|
+| **1. Fotografia decisória desatualizada** | **Parcialmente protegida por código existente.** O Resolver relê empresa e situação sob C, mas a releitura ainda carece de `data_demissao`. O regenerador continua tomando C condicionalmente à existência de cobrança. Faltam a proteção da decisão de escrita posterior à demissão e seus selos. `app/ponto/services/veredito_celula.py:368-386`; `app/chamados/services/trava_do_colaborador.py:135-151`; `app/ponto/portas/celula.py:248-282,341-357`. |
+| **2. Inversão de travas** | **Pendente para a introdução do nascimento protegido.** O calendário percorre escritores num atomic exterior, o template regenera antes do suplemento e este trava células. A ordem coletiva dos colaboradores já tem autoridade própria. `app/escala/views.py:627-659`; `app/escala/services/cadastro_tipo.py:312-373`; `app/ponto/services/cadastro_futuro.py:52-66`; `app/chamados/models.py:3274-3306`. |
+| **3. Competência exportada** | **Protegida no encaminhamento ao DP.** A fábrica escreve pauta, inclusive quando a lavra identifica fato em competência entregue. O teste compara integralmente o acervo. A futura exceção de nascimento ainda precisa da guarda, pois o gerador ordinário cria células e completa DNA pelo vínculo vigente. `app/chamados/services/fabrica_da_celula.py:413-445`; `app/escala/tests/test_o143_batida_sem_vinculo.py:649-668`; `app/ponto/portas/celula.py:1453-1494`. |
+| **4. Universo incompleto do DP** | **Coberta.** A seleção nominal inclui empresas inativas e desligados isentos. Os desligados percorrem ramo próprio, com batida atribuída ao dia, inclusive fora das competências abertas e com vínculo vigente. `app/escala/services/previsto_cego.py:137-178,182-205`. |
+| **5. Classificação monetária indevida** | **Pendente.** O nascimento excepcional ainda inexiste. O motor usa a resposta negativa de trabalho na classificação de FT, enquanto A8/A2 podem comprometer a certeza da escala inteira. `app/ponto/portas/celula.py:1435-1473`; `app/ponto/motor_calculo_v2.py:2729-2778`; `app/ponto/services/esmeril_espelho.py:81-91,122-132`; `app/escala/services/escala_certa.py:35-51`. |
+| **6. Aviso falso de adiamento** | **Regressão a prevenir.** O adiamento excepcional da c15 ainda inexiste nesta base. O wizard conserva a transformação de recusas com dias positivos em aviso de competência lavrada. `app/escala/views_wizard.py:119-126`; `app/ponto/portas/celula.py:471-477`. |
+| **7. Geradora apagada e DNA órfão** | **Pendente.** Desfazer e restaurar snapshot podem apagar a geradora de célula automática. A FK usa `SET_NULL`, enquanto o DNA permanece congelado. A cura geral possui dona cadastrada. `app/colaboradores/services/vinculo.py:1053-1073,1168-1177`; `app/escala/models.py:1850-1858`; `app/docs/BACKLOG.md:2874`. |
+| **8. Segundo juiz do dono** | **Coberta quanto à decisão de dono.** O carregador entrega `data_desligamento_com_batida` ao juiz, que dá precedência ao CADASTRO. A C14 e a lista consomem sua resposta. Resta F1, a duplicação do predicado temporal que alimenta essa autoridade. `app/ponto/supra_juiz.py:215-248`; `app/ponto/management/commands/e6_oraculo.py:100-115,195-213`; `app/escala/services/previsto_cego.py:162-170`; `app/escala/services/cadastro_realidade.py:1384-1403`. |
+
+Portanto, as classes **4 e 8 são as entregas materiais da fatia 1/4**, com proteção da classe 3 no caminho específico da pauta. As demais obrigações continuam distribuídas pelos escritores e leitores da célula citados acima.
+
+### As quatro exigências do aval
+
+| Exigência | Situação |
+|---|---|
+| **1. Célula somente no dia da batida própria posterior** | **Pendente.** A geração automática e a edição ainda podem materializar célula pela vigência, independentemente desse fato. `app/ponto/portas/celula.py:341-348,726-750,1453-1473`. |
+| **2. Previsto zero** | **Parcial.** O leitor T4.1 já apresenta zero em `fora_vinculo`. A autoridade de trabalho ainda devolve `cel.trabalha` ou o cálculo aritmético, consumido pelo previsto. Vínculos posteriores sobrevivem ao desligamento. `app/escala/services/leitor_celula.py:517-523`; `app/escala/models.py:1234-1243`; `app/escala/utils.py:2421-2436`; `app/colaboradores/services/vinculo.py:883-893`. |
+| **3. Sem cobrança, fato preservado e O66 respeitada** | **Parcial.** O cartório já exclui desligados da emissão de cobrança. O66 conserva seus vereditos e a O143 encaminha o fato. Falta certificar a futura célula posterior perante esses contratos e a classificação monetária. `app/ponto/services/cartorio.py:2089-2090,2155`; `app/chamados/tests/test_o66_classe_c_memoria.py:283-317`; `app/chamados/services/fabrica_da_celula.py:413-445`. |
+| **4. C14 e pauta DP com prazo** | **Cumprida no código.** O comando lavra a relação nominal, a fábrica revalida o fato sob trava e a porta proprietária cria ou complementa a pauta com prazo e trilha. A lista reconsulta o fato atual. `app/escala/management/commands/lavrar_previsto_cego.py:34-88`; `app/chamados/services/fabrica_da_celula.py:413-445`; `app/pautas/services.py:215-230`; `app/escala/services/cadastro_realidade.py:1342-1403`. |
+
+A certificação independente da execução dos testes e mutantes está [nao verificado]. [nao verificado]
+
+## 2. As três fatias restantes
+
+Proponho a seguinte ordem por dependência de código, dentro do teto de quatro fatias registrado no BACKLOG. `app/docs/BACKLOG.md:1514`; `app/docs/CORTES.md:863,922`.
+
+| Fatia | Escopo e critério de pouso | [nao verificado]
+|---|---|
+| **2/4 — Autoridade do posterior** | Eliminar F1, extraindo do T4.2 o predicado cadastral compartilhado e migrando seus consumidores. Pouso independente, com identidade das respostas de negócio e preservação dos tetos de consultas. `app/escala/services/leitor_celula.py:38-67`; `app/ponto/supra_juiz.py:225-248`; `app/escala/services/previsto_cego.py:149-170`. |
+| **3/4 — Semântica do dia posterior e previsto zero** | Cumprir o item 2 e preparar o item 3. Tratar o dia posterior na autoridade do previsto, preservar o passivo, certificar O66 e impedir que o estado posterior produza FT artificial ou contamine A8/A2. `app/docs/CORTES.md:884-885`; `app/escala/models.py:1216-1280`; `app/ponto/services/esmeril_espelho.py:81-132`; `app/chamados/tests/test_o66_classe_c_memoria.py:283-317`. |
+| **4/4 — Nascimento e proteção da escrita** | Cumprir o item 1 pelas portas existentes, com batida própria atribuída, proteção da lavra, concorrência, edição, regeneração, integridade referencial, avisos verdadeiros e certificação final dos quatro itens. `app/docs/CORTES.md:883-889`; `app/ponto/portas/celula.py:248-357,726-758,1341-1367,1453-1494`. |
+
+A semântica precisa preceder o nascimento. Uma célula futura com `trabalha=False`, mesmo sem geradora, pode continuar encontrando vínculo vigente e alcançar o ramo de FT. `app/escala/alimentacao.py:282-298`; `app/ponto/motor_calculo_v2.py:2729-2778`.
+
+### F1 — o corte exato da 2/4
+
+Existem três manifestações da mesma decisão cadastral:
+
+- **Autoridade:** `_fora`, que combina data posterior e desligamento efetivado. `app/escala/services/leitor_celula.py:38-59`.
+- **Cópia no carregador:** `_insumos_do_vinculo`, que deriva `apos_demissao` e depois escolhe entre essa variável e a resposta T4.2. `app/ponto/supra_juiz.py:229-230,244-248`.
+- **Cópias na seleção nominal:** a elegibilidade até hoje e o filtro do dia da batida. `app/escala/services/previsto_cego.py:149-150,161-170`.
+
+A extração deve fornecer uma resposta cadastral pura, reutilizada pelo próprio `_fora`. Chamar o julgamento completo para cada candidato acrescentaria a consulta de existência de batidas que hoje pertence à classificação T4.2. `app/escala/services/leitor_celula.py:50-57`; `app/escala/tests/test_o143_batida_sem_vinculo.py:873-892`.
+
+Há duas perguntas com universos distintos que precisam ser preservados:
+
+- O cadastro determina se o dia é posterior ao desligamento efetivado. `app/colaboradores/services/desligamento.py:27-41`; `app/escala/services/leitor_celula.py:45-50`.
+- A O66 julga a classe do passivo considerando a existência de batida posterior, inclusive em outro dia. A entrega C14 exige batida atribuída àquela data específica. `app/chamados/tests/test_o66_classe_c_memoria.py:283-298`; `app/ponto/supra_juiz.py:231-243`.
+
+A questão da saída noturna interpretada pela meia-noite civil permanece para a certificação semântica da 3/4, pela L-085 e pelo contrato da O66. `app/docs/LEIS.md:119`; `app/escala/services/leitor_celula.py:54-57`; `app/escala/tests/test_o143_batida_sem_vinculo.py:697-713`.
+
+### Destino integral das filas x_3 e x_4
+
+| Fila | Destino |
+|---|---|
+| x_3 F1 | **2/4**, unificação obrigatória da autoridade. `app/ponto/supra_juiz.py:229-248`. |
+| x_3 F2 e x_4 item 1 | Diagnóstico anterior sobrescrito e fechamento pela apresentação anterior. DP/ESMERIL. A trilha conserva o texto anterior. `app/chamados/services/fabrica_da_celula.py:338-370`; `app/pautas/services.py:224-228,274-293`. |
+| x_3 F3 e x_4 item 2 | Pauta residual após reativação ou retração. DP/ESMERIL. A C14 já retira o fato superado. `app/escala/services/cadastro_realidade.py:1365-1379`; `app/escala/management/commands/lavrar_previsto_cego.py:60-64`. |
+| x_4 item 3 | Reacender leitura quando muda o diagnóstico. Saldo da pauta. `app/pautas/services.py:224-228,400-413`. |
+| x_3 F4 e x_4 item 5 | Medição de desempenho da O143-SALDO. Conservar os selos de consultas na 2/4. `app/docs/BACKLOG.md:3371`; `app/escala/tests/test_o143_batida_sem_vinculo.py:409-438,873-892`. |
+| x_3 F5 | Inclusão intencional do desligado isento. Fato individual ao DP pela L-099. `app/escala/services/previsto_cego.py:192-195`; `app/docs/LEIS.md:124`. |
+| x_3 F6 | Relógios da lavra e da revalidação sob trava. ESMERIL, mediante medição. `app/escala/management/commands/lavrar_previsto_cego.py:36-39`; `app/chamados/services/fabrica_da_celula.py:389-394,413-422`. |
+| x_3 F7 e x_4 itens 4 e 7 | Nomenclatura e aperfeiçoamento do selo na dona da pauta. `app/pautas/services.py:215-230`; `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:206-265`. |
+| x_4 item 6 | Recuperar certificação dos oito mutantes da c17 no portão final da cadeia. Certificação [nao verificado]. `app/docs/CORTES.md:755`. |
+| x_4 item 8 | Hipótese de alteração concorrente do prazo causando duas pautas vivas. Saldo da pauta, produtor distinto [nao verificado]. `app/pautas/services.py:224-230`; `app/chamados/services/fabrica_da_celula.py:437-445`. |
+
+### Dependências das fatias 3/4 e 4/4
+
+- A regra geral de exclusão de geradora pertence à **SETNULL-ORFA-DNA**. A 4/4 deve proteger especificamente seu passivo. `app/docs/BACKLOG.md:2874`.
+- A generalização da guarda da lavra e do protocolo de permuta pertence à **O10-B-FILA** e à **O10-D-PERMUTA-RECIPROCA**. As travas que a O50 introduzir precisam ser corretas desde seu nascimento. `app/docs/BACKLOG.md:2811-2812`; `CLAUDE.md:24-25,162-169`.
+- Eventual mudança da autoridade de turno do motor segue a **DIA-DA-BATIDA-JUIZ-UNICO**, com o aval específico exigido para o motor. `app/docs/BACKLOG.md:1930`; `app/docs/CORTES.md:863`; `CLAUDE.md:119`.
+- O encerramento geral de vínculos futuros permanece na **O50-DESLIGAR-ENCERRA-TUDO**. `app/docs/BACKLOG.md:1513`.
+- A aplicação sobre o estoque histórico requer DIFF e autorização própria. `app/docs/BACKLOG.md:1514`; `app/docs/CORTES.md:887-889`.
+
+## 3. ENTRADA-DE-OBRA da 2/4
+
+Aplico também a revisão por obra da ENTRADA-COM-APETITE-V2, que nomeia expressamente a O50 como primeira revisão. `app/docs/CORTES.md:922`.
+
+| Pergunta | Resposta |
+|---|---|
+| **JÁ FAZ OU É PRODUÇÃO?** | A resposta cadastral já existe e suas cópias são equivalentes no código lido. A pendência é estrutural, diretamente respondida pela L-002. `app/escala/services/leitor_celula.py:45-59`; `app/ponto/supra_juiz.py:229-230`; `app/docs/LEIS.md:60`. |
+| **QUANTO AFETA?** | Colaboradores, dias e minutos que mudariam de resposta especificamente pelo F1 [nao verificado]. A identidade das respostas constitui a propriedade esperada da migração. `app/docs/LEIS.md:138`. |
+| **CABE NA ORIGEM?** | Sim. Extração na autoridade T4.2 e substituição das cópias. Os fatos individuais continuam na C14 e na pauta existente. `app/escala/services/leitor_celula.py:38-67`; `app/docs/LEIS.md:59-60,124`. |
+| **DEPENDE DE JUIZ EM OBRA?** | A extração cadastral utiliza T4.2 e `esta_desligado`, ambos existentes. A autoridade de atribuição de batidas é consumida pela carga atual. `app/colaboradores/services/desligamento.py:27-55`; `app/ponto/supra_juiz.py:231-243`; `app/docs/CORTES.md:596,863`. |
+| **APETITE** | Quatro fatias no total, conforme o redesenho registrado. A 2/4 deve encerrar a duplicação, preservando o orçamento restante para semântica e escrita. `app/docs/BACKLOG.md:1514`; `app/docs/CORTES.md:922`. |
+
+**Medidas disponíveis para orientar as fatias seguintes**
+
+| Universo | Colaboradores | Dias/células | Fonte |
+|---|---:|---:|---|
+| Batida posterior, competência 10 | 4 | [nao verificado] | `app/docs/CORTES.md:922` |
+| Batida posterior, competência 11 | 2 | [nao verificado] | `app/docs/CORTES.md:922` |
+| Batida posterior, competência 12 | 1 | [nao verificado] | `app/docs/CORTES.md:922` |
+| Opção (b), sonda c4 | 1 | 25 anteriores, zero na corrente | `app/docs/CORTES.md:887` |
+| Estoque com `trabalha=True`, 11/11 | 108 | 2.546 células | `app/docs/BACKLOG.md:1514` |
+| Estoque posterior total, 11/11 | [nao verificado] | 4.811 células | `app/docs/BACKLOG.md:1514` |
+
+Os fatos individuais das competências 10–12 já têm saída simples adequada, a lista do DP entregue pela 1/4. Dinheiro exportado errado, incidência contemporânea do previsto positivo e necessidade quantitativa do nascimento excepcional [nao verificado]. `app/docs/CORTES.md:752,886-889,922`.
+
+**Parecer da entrada:** admitir a 2/4 como redução estrutural na própria origem da obra existente. As fatias 3/4 e 4/4 ficam sujeitas à medição por classe antes do respectivo construtor. A medida histórica sustenta a investigação do previsto positivo. `app/docs/CORTES.md:752,759,887,922`.
+
+## 4. BRIEF pronto para colar
+
+PAPEL: construir
+
+OBRA: O50-CELULA-APOS-DESLIGAMENTO, volta 21, fatia 2/4 do redesenho — autoridade única do dia posterior ao desligamento efetivado.
+
+BASE: a00c91802ef36ad4c57c48f06ceb86374e064a64 (hash fornecido, identidade Git independente [nao verificado]).
+
+ARQUIVOS: app/escala/services/leitor_celula.py app/ponto/supra_juiz.py app/escala/services/previsto_cego.py app/escala/tests/test_o143_batida_sem_vinculo.py
+
+Selos existentes: app/chamados/tests/test_o66_classe_c_memoria.py app/ponto/tests/test_fnd_pergunta_a_juiza.py. Preservar as asserções materiais. `app/chamados/tests/test_o66_classe_c_memoria.py:283-317`; `app/ponto/tests/test_fnd_pergunta_a_juiza.py:210-226`.
+
+Perguntas de lei: 0. A L-002 e o contrato vigente respondem à duplicação. `app/docs/LEIS.md:60,140`; `app/docs/CORTES.md:883-886`.
+
+### O FATO
+
+O F1 da c20 continua na base. O T4.2 responde se o dia é posterior ao desligamento efetivado, mas o carregador do dono e a seleção nominal reconstruíram essa decisão. `app/escala/services/leitor_celula.py:45-59`; `app/ponto/supra_juiz.py:229-248`; `app/escala/services/previsto_cego.py:149-170`.
+
+Comece pelos recortes abaixo e explore só o que faltar, conforme `app/docs/CORTES.md:868`.
+
+**Recorte A — app/escala/services/leitor_celula.py:43-59**
+
+```python
+def julgar(data, ata):
+    nonlocal classe_posterior
+    if demissao is not None and data > demissao:
+        if classe_posterior is None:
+            from colaboradores.services.desligamento import esta_desligado
+
+            classe_posterior = ClasseVinculo.DENTRO
+            if esta_desligado(colab):
+                from django.utils import timezone
+                from ponto.turnos import batidas_apuraveis
+
+                inicio = timezone.make_aware(
+                    _dt.datetime.combine(demissao + _dt.timedelta(days=1), _dt.time.min))
+                classe_posterior = (ClasseVinculo.POS_DEMISSAO_DP if batidas_apuraveis(colab, inicio).exists()
+                                   else ClasseVinculo.POS_DEMISSAO_CURA)
+        if classe_posterior.apos_demissao:
+            return classe_posterior
+```
+
+**Recorte B — app/ponto/supra_juiz.py:229-230,244-248**
+
+```python
+apos_demissao = (colaborador.data_demissao is not None and data > colaborador.data_demissao
+                 and esta_desligado(colaborador))
+```
+
+```python
+if ec is None:
+    return dict(insumos, folga_nao_definida=False, sem_vinculo_no_dia=True,
+                sem_vinculo_em_dia_de_trabalho=bool(celula is not None and celula.trabalha
+                                                   and not (apos_demissao if colaborador is not None
+                                                            else julgar_vinculo(data, celula.ata).apos_demissao)))
+```
+
+**Recorte C — app/escala/services/previsto_cego.py:149-150,165-168**
+
+```python
+desligados = [c for c in colabs if esta_desligado(c) and c.data_demissao is not None
+              and c.data_demissao < hoje and c.pk not in afastados]
+```
+
+```python
+for dia, marcas in sorted(por_dia.items()):
+    if not terceira[0] <= dia <= min(hoje, corrente[1]) or dia <= colab.data_demissao:
+        continue
+    dono = dono_da_divergencia(marcas, False, **cadastro(dia))
+```
+
+### DECISÕES
+
+**D1. Fonte.** Expôr pelo próprio `leitor_celula.py` o predicado cadastral hoje embutido em `_fora`, utilizando `esta_desligado`. A resposta é verdadeira quando existe data de demissão, o desligamento foi efetivado e o dia é estritamente posterior à demissão. Preservar a fotografia cadastral por leitura. `app/escala/services/leitor_celula.py:38-67`; `app/colaboradores/services/desligamento.py:27-41`.
+
+**D2. Consulta pura.** O predicado compartilhado utiliza os dados cadastrais já carregados. O julgamento das classes `POS_DEMISSAO_CURA` e `POS_DEMISSAO_DP`, incluindo seu cache, permanece no T4.2. `app/escala/services/leitor_celula.py:38-59`.
+
+**D3. Migração do carregador.** Consumir a autoridade compartilhada em `_insumos_do_vinculo`. Preservar a composição de todos os insumos, inclusive o protesto de trabalho sem vínculo e o fato atribuído ao dia. `app/ponto/supra_juiz.py:215-253`.
+
+**D4. Migração da lavra nominal.** Consumir o mesmo predicado na elegibilidade dos desligados e no filtro dos dias. Preservar as três competências, os limites de hoje, as exclusões ordinárias e a exceção de entrega ao DP. `app/escala/services/previsto_cego.py:137-205`.
+
+**D5. O66 e C14.** Preservar a distinção entre a classe do passivo julgada pelo T4.2 e a presença de batida própria atribuída ao dia que alimenta a C14. `app/chamados/tests/test_o66_classe_c_memoria.py:283-317`; `app/ponto/supra_juiz.py:231-243`.
+
+**D6. Censo dos leitores.** Conferir o cartório, `dia_pago`, fábrica da pauta, comandos `supra_juiz`, `emitir_furo_retroativo`, E6 e os dois carregadores da lista. `app/ponto/services/cartorio.py:1302,1336`; `app/ponto/services/dia_pago.py:477`; `app/chamados/services/fabrica_da_celula.py:416`; `app/ponto/management/commands/supra_juiz.py:155`; `app/ponto/management/commands/emitir_furo_retroativo.py:79`; `app/ponto/management/commands/e6_oraculo.py:199`; `app/escala/services/cadastro_realidade.py:202,1358`.
+
+**D7. Limite.** O pouso desta fatia conserva valores, células, DNA, atas, fechamentos, pautas e vereditos. A semântica de previsto zero e a proteção dos escritores
+
+[truncado em 20000 de 24466 caracteres]
 
 ## 20/12 22:58 · sessao 09f8caf7e4ee · - · - · origem=Ronald (tmux)
 
@@ -1989,45 +2193,4 @@ def medir(variante):
 
 [truncado em 20000 de 28298 caracteres]
 
-## 20/12 21:24 · sessao 661131520a75 · TRAVA-DA-VM-POR-CHEGADA · leitura · origem=Code
-
-RESUMO: confere | proximo: cancelar medida_f21c e preservar volta_i7 | onde: app/docs/BACKLOG.md:2935 e app/docs/BACKLOG.md:2738
-
-### 1. INTERVALO-PRE-ASSINALADO-CONTRATO — CANCELAR
-
-- FECHADA sem pouso desde 19:06. `app/docs/BACKLOG.md:2935`, `app/docs/CORTES.md:920`.
-- `roda_31b` concluiu a medida às 21:03, com a lista do DP completa, segundo `x_2_estado.txt:36`. A correspondente linha no RELATO está [nao verificado].
-- A `medida_f21c` aguardava `host_cj5`, também superada. `app/docs/RELATO.md:802`, `x_2_estado.txt:30`.
-- Nenhum consumidor de `medida_f21c/r.rc` localizado na cópia. As quatro obras dependentes foram liberadas. `app/docs/RELATO.md:776`. Consumidores externos à cópia [nao verificado].
-
-### 2. BO-ROTULO-FILA-DO-VERIF-RF2 — NÃO CANCELAR
-
-- A C6 fechou com os pousos `f14753762` e `464118b3a`. A RF2 é a obra posterior, ainda ABERTA. `app/docs/BACKLOG.md:2737-2738`, `app/docs/RELATO.md:1166,1309`.
-- A i7 foi construída sobre i6 + rq5. A REABRIR encerrou sem pouso. `app/docs/RELATO.md:1488,1497,790`.
-- A recomposição sem REABRIR registrada às 19:33 pertence à P14, conforme `app/docs/RELATO.md:791`. Recomposição equivalente da i7 ou fatia posterior [nao verificado].
-- A i7 permanece como caminho registrado da RF2, com `verif_i7` encadeado. Sua base precisa de recomposição, mas a substituição ainda carece de confirmação. `x_2_estado.txt:73-76`.
-
-### 3. Trava
-
-O titular registrado é **VINCULO-DE-HOJE-FORA-DO-CENSO/volta_pr7**, PID **1659835**, desde 20:49:34. Nenhum dos dois candidatos figura como titular. `x_2_estado.txt:24`, `bin/trava_teste.sh:28,35-41`.
-
-### 4. Cancelamento autorizado
-
-| Job | PID identificado | Decisão |
-|---|---:|---|
-| medida_f21c | 3333784 | Cancelar |
-| volta_i7 | 1659797, 1659801 | Preservar |
-
-Fonte: `x_2_estado.txt:8-9,22`. Outros descendentes do PID 3333784 [nao verificado].
-
-Linha proposta para o RELATO, após o cancelamento efetivo:
-
-```text
-- HH:MM superado INTERVALO-PRE-ASSINALADO-CONTRATO medida_f21c/r.rc (obra fechada sem pouso pelo INTERVALO-ENCERRA-PELA-MEDIDA-V2-2012-1850, lista DP concluida pela roda_31b)
-```
-
-Fundamento: `app/docs/CORTES.md:920`, `x_2_estado.txt:36`. Horário e rc efetivos [nao verificado].
-
-
-
-_5973 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5974 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
