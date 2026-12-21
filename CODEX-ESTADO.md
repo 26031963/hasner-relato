@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 08:16** · publicado em **21/12/2026 08:17** (UTC-3)
+> Ultima resposta processada: **21/12/2026 08:19** · publicado em **21/12/2026 08:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 08:19 · sessao d314b053f217 · - · - · origem=Ronald (tmux)
+
+**BRIEF técnico para l1**
+
+- Corrigir `classe_do_lote` na origem da classificação (`app/chamados/services/validacao.py:1347–1383`), reaproveitando a identidade de irmã de `app/chamados/services/materializacao.py:137–161`. Preservar os filtros de elegibilidade do plantio, inclusive resposta vigente, ausência de materialização, pertencimento ao fato, exclusão de voo e `candidatas_lidas`.
+- Exatamente uma batida irmã apurável entra na exceção. Contar batidas, inclusive duas ligadas à mesma pergunta de origem. `app/docs/BACKLOG.md:2940`, `app/ponto/models.py:45–49`.
+- Adequar textos da recusa, classificação e interface. `app/chamados/services/validacao.py:1179`, `:1272`, `:1314`, `app/templates/chamados/partials/_lote_preview.html:14`, `app/templates/chamados/painel_gestao.html:17`.
+
+**Respostas esperadas antes do código**
+
+| Caso | Resultado |
+|---|---|
+| Nenhuma próxima | A |
+| Exatamente uma irmã | A |
+| Irmã exatamente a ±60 min | A |
+| Irmã e batida retratada | A |
+| Só batida retratada | A |
+| Irmã e outra batida apurável | B |
+| Duas batidas ligadas à mesma irmã | B |
+| Outra disputa, dia, motivo, sufixo ou PK igual | B |
+| Batida próxima sem elo | B |
+| Batida alheia exatamente a ±60 min | B |
+| Batida alheia a 60 min + 1 s | A |
+
+Fundamento da matriz: `app/docs/BACKLOG.md:2940`, `app/chamados/services/materializacao.py:137–161`, `app/chamados/services/validacao.py:1370–1383`, `app/ponto/turnos.py:2992–3024`.
+
+Provar pelo POST real da prévia que a irmã única entra no lote, a metade faltante grava e a irmã permanece intacta. Inserir uma batida alheia entre prévia e execução, inclusive entre a recusa barata e a classificação sob trava, e exigir recusa sem escrita. Demonstrar também que a irmã única admite a classificação A quando a paridade permanece quebrada, mas o materializador recusa o plantio. `app/chamados/tests/test_fila_validar_lote.py:155–163`, `app/chamados/services/validacao.py:1223–1247`, `app/chamados/services/materializacao.py:1583–1671`.
+
+**Mutantes a matar**
+
+- Retirar cada critério da identidade, aceitar qualquer irmã próxima ou ignorar a segunda batida. `app/chamados/services/materializacao.py:137–161`, `app/docs/BACKLOG.md:2940`.
+- Deduplicar pelo elo de origem, excluir os limites de 60 minutos, incluir retratadas ou usar instante civil em lugar do slot. `app/ponto/models.py:45–49`, `app/ponto/turnos.py:2992–3024`, `app/chamados/services/validacao.py:1372–1383`.
+- Suprimir a propagação de `DatabaseError`, retirar a reclassificação sob trava ou desarmar a paridade. `app/chamados/tests/test_fila_validar_lote.py:113–126`, `app/chamados/services/validacao.py:1235–1247`, `app/chamados/tests/test_bug_par_projetado.py:175–203`.
+
+O teste de falha de consulta usa atualmente `.exists()`. Adaptar o mock à consulta efetivamente avaliada, preservando a prova da propagação da exceção. `app/chamados/tests/test_fila_validar_lote.py:113–126`.
+
+Preservar as regressões de eleição de irmãs respondidas e ambíguas (`app/chamados/tests/test_bug_par_projetado.py:1362–1401`) e o vínculo do texto da recusa com o envelope vigente (`app/chamados/tests/test_ui_resposta_diz_o_que_e.py:459–474`).
+
+O contador `irma ambigua` na sombra antes é pedido explícito em `app/docs/BACKLOG.md:2940`. Sua execução e os RED/mutantes permanecem [nao verificado].
+
+## 21/12 08:19 · sessao 6b388d0fc251 · - · - · origem=Ronald (tmux)
+
+**LOTE solta.** O RELATO das 08:17 registra a liberação, conforme o corte 0815. Não encontrei interseção nos arquivos de produção declarados pelas obras em voo. (`app/docs/RELATO.md:1`, `:1173`, `:1125`, `:1245–1249`)
+
+| Obra | Conferência |
+|---|---|
+| DIA (a) | Nove arquivos no patch fornecido, nenhum dos seis arquivos do contrato LOTE. O `turnos.py` é dependência funcional, exigindo prova após junção. (`app/ponto/tests/test_contract_no_batida_date.py:172–238`) |
+| DIA (b)/(d)/cl1 | Nenhum sítio J mapeado em `validacao.py` ou `materializacao.py`. O grupo (d) toca `export.py`, cl1d toca `fechamento.py`. (`app/docs/RELATO.md:1172–1173`, `:1250–1251`, `app/docs/CORTES.md:931`) |
+| O50 c21 | Três arquivos de produção, `leitor_celula.py`, `supra_juiz.py`, `previsto_cego.py`. (`app/docs/RELATO.md:1123–1125`) |
+| ESMERIL c420 | Selo `bin/tests/test_censo_antes_da_vaga.sh:810`. (`app/docs/CORTES.md:932`) |
+| RF2b | `fio.py`, projeção da resposta e testes associados; nenhum sítio conhecido em comum. (`app/docs/RELATO.md:3`, `:1211–1212`, `:1228`) |
+
+Os diffs integrais de (b)/(d)/cl1, O50, ESMERIL e RF2b, assim como os logs citados, estão [nao verificado]. A cópia não contém metadados Git para confirmação independente do hash [nao verificado].
+
+P14 e O38 já pousaram. (`app/docs/BACKLOG.md:1143`, `app/docs/RELATO.md:1229`) A construção do LOTE fica liberada, respeitada a fila das duas vagas. (`app/docs/RELATO.md:1247`)
+
+## 21/12 08:19 · sessao bcb879e7d0b8 · - · - · origem=Ronald (tmux)
+
+**ENTRADA-DE-OBRA — aprovada quanto aos três critérios**, com quantidade de dias ainda [nao verificado].
+
+- **Já faz? Não.** Qualquer batida apurável próxima retorna B, inclusive a irmã única. A exceção está expressamente decidida no BACKLOG atual, linha 2940. (`app/chamados/services/validacao.py:1380-1383`, `app/docs/BACKLOG.md:2940`)
+- **Quanto afeta?** 50 perguntas, 27 colaboradores, 43 voltas e 7 saídas. São 27,78% dos 180 conflitos e 1,98% do universo de 2.526 perguntas. Supera o limiar de 10 colaboradores. Dias distintos, quantas efetivamente gravarão e impacto monetário [nao verificado]. (`x_2_medida.txt:7-10`, anexo fornecido, `CLAUDE.md:233-238`)
+- **Cabe na origem? Sim.** Alterar `classe_do_lote` e compartilhar a identidade da irmã já implementada pelo materializador, preservando as respectivas elegibilidades, a janela inclusiva e o universo apurável. (`app/chamados/services/validacao.py:1347-1383`, `app/chamados/services/materializacao.py:137-161`, `app/ponto/models.py:45`, `app/ponto/turnos.py:2992-3024`)
+
+**DECIDIDO PELA LEI `app/docs/BACKLOG.md:2940`:** exatamente uma batida próxima ligada à irmã pelo `pergunta_origem` permite classe A, cumpridos os demais requisitos. Multiplicidade ou outra batida próxima mantém B. Perguntas de lei: zero. A L-117 permanece respeitada. (`CLAUDE.md:193-203`, `app/docs/LEIS.md:140`)
+
+Linha proposta para o construtor:
+
+`LEI-AKITA: origem=app/chamados/services/validacao.py:1381, testemunha=app/chamados/services/materializacao.py:140 + app/ponto/models.py:45 + app/ponto/turnos.py:2992, RED=app/chamados/tests/test_fila_validar_lote.py:73 (a construir), quem-mais-le=app/chamados/services/validacao.py:1223 + :1244 + :1432; app/chamados/views_cobrar.py:306 + :371 + :384; app/core/views_ia.py:140; app/api/views_mensageria.py:560; app/chamados/services/materializacao.py:206 + :2323, juizes novos=0, padrao=juiz unico`
+
+O padrão consta em `app/docs/GLOSSARIO.md:12` e seu uso é autorizado por `app/docs/PLANO-PADROES.md:55-67`. RED e mutantes, inteira da cópia, opus final e pouso pelo Code seguem `app/docs/LEIS.md:149`.
 
 ## 21/12 08:16 · sessao 8b02b7b43933 · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
 
@@ -1934,82 +2006,4 @@ Em 05/01, repetir a sonda, conservar a referência histórica e destacar o reman
 
 [truncado em 20000 de 20078 caracteres]
 
-## 21/12 07:45 · sessao 0179202796a1 · - · - · origem=Ronald (tmux)
-
-**A(1)** Confere a contagem corrigida, 3 + 4 + 6 + 1 = 14 sítios tratáveis, mais 2 reservados. Dívida J 30 → 16 quando todas as baixas ocorrerem. `app/ponto/tests/test_contract_no_batida_date.py:173-174,238,244,251-258,299-327,338-345`
-
-Divergência de redação sobre o pouso: a COMPETENCIA encerrou às 02:12 **sem pouso**, m11 guardada fora da main. A liberação de `folha/export.py` confere. `app/docs/BACKLOG.md:2552`, `app/docs/RELATO.md:1202`. Git log [nao verificado], cópia sem metadados Git.
-
-**A(2)** Confere. A autoridade existente recebe `escalas_ata=None` e carrega os vínculos das células, inclusive suas geradoras. `app/ponto/turnos.py:3027-3054,3140,3214-3225`; `app/docs/RELATO.md:4,1217`.
-
-**A(3)** Confere. O compositor cita nominalmente o item 1c e implementa instante e validação do ato, texto vigente da projeção e texto histórico do ato. `app/chamados/models.py:5150-5163`. Literal original [nao verificado], referenciado em `app/docs/PROMPTS.md:2657`. Unificação futura registrada em `app/docs/BACKLOG.md:2433`.
-
-**B4**
-
-PAPEL: construir  
-OBRA: BO-ROTULO-FILA-DO-VERIF-RF2  
-BASE: i10b `4d7a522c1`, cópia `/home/ronald/wt-codex-bo-rotulo-fila-do-verif-rf2-012503`, árvore `a3f751dcf74afc91d59f9c2d7ae025db6b05f757` (x_3 e x_4, `app/docs/RELATO.md:1227-1230`). SHA completo [nao verificado].
-
-ARQUIVOS:
-
-- `app/chamados/services/fio.py`
-- `app/api/tests/test_rotulo_da_espera_no_app.py`
-- `app/folha/tests/test_os6_botao_do_dia_c6.py`
-
-Censo do delta pelo x_3. Registro pela sessão em `app/docs/BACKLOG.md:2433`.
-
-DECISOES:
-
-- D1. RED pelo GET real, resposta só no ato e projeção vazia, espera igual à web. Controle com texto divergente e nova leitura após a corrida. `app/chamados/tests/test_e4c_f2_leitura_do_ato.py:535-569`.
-- D2. A propriedade do wrapper devolve o texto da projeção. Preservar os instantes do ato, o C6 e os leitores históricos. `app/chamados/models.py:5150-5163`, `app/chamados/services/fio.py:240-252`.
-- D3. Registrar a janela aceita de consulta/prefetch na linha da E4D. `app/docs/BACKLOG.md:2433`, x_1 item 3.
-- D4. Retirar `perguntas_julgadas={}` no mesmo commit, preservando os três asserts. `app/docs/LEIS.md:139`, `app/folha/tests/test_os6_botao_do_dia_c6.py:301-325`, x_3 F1.
-- D5. Mutante devolve texto do ato novamente. Ruff, recorte nos módulos dos três arquivos, `chamados.tests.test_e4c_f5_opus_models`, `chamados.tests.test_e4c_f2_leitura_do_ato`, `api.tests.test_chamados_v2_destino`, `api.tests.test_f2_teto_consultas_app`, `api.tests.test_hx_api_chamado_vivo`. Inteira e novo opus final de mão única. `CLAUDE.md:159-174`, x_1 item 3.
-- D6. PROIBIDOS do aval. Uma volta, nova reprovação por desenho estaciona na E4D. x_1 item 3.
-
-Perguntas de lei: 0.
-
-Paralelo com a, b, d e cl1d pelos arquivos delimitados no x_2 e x_3. Vagas e ocupação real [nao verificado].
-
-## 21/12 07:45 · sessao 19147aacbc3a · - · - · origem=Ronald (tmux)
-
-**A4 — Confere.** O corte anterior deixou o cadastro e o cálculo guardados, aguardando a escolha da comp 01. O aval x_1:1 escolhe cadastro, sem construtor. `app/docs/CORTES.md:927`, `app/docs/BACKLOG.md:2026`, `app/docs/RELATO.md:449`.
-
-**C — Roteiro para Code na VM**
-
-1. Reutilizar `logs/EC141-JORNADA-42H-1012-1110/listas_comp12/corrida/roteiro.py` e os TSV de x_5, preservando a seleção das empresas 2, 3 e 4. Executar `bin/sonda_leitura.sh <roteiro.py>` em produção, role `leitor`, com horário local e verificação de transação somente leitura. Renderizar o resultado em `lista_dp.md`. `bin/sonda_leitura.sh:4-15,35-45`, `app/docs/RELATO.md:1196-1203`.
-2. **A:** semana 14–20/12, residual por colaborador `max(0, base − 42h34min17s − HE diária reconhecida)`. Acrescentar linhas por dia com minutos, escala/vínculo, HE reconhecida, incompletude e motivo. O DP verifica o residual para liquidação pela via vigente e regulariza as pendências de batidas antes de concluir. Preservar a fórmula e os campos da sonda original. `x_6`, `app/ponto/services/espelho.py:54-119,1031-1080`, `app/ponto/motor_calculo_v2.py:208-285,313`.
-3. **B:** por colaborador/dia, registrar repouso pela célula e pela batida apurável, separadamente, com indeterminados. O DP concilia as fontes, resolve pendências e trata os repousos pelo regime correspondente. `app/ponto/services/espelho.py:1081-1129`, `app/escala/models.py:1216-1244`.
-4. **C1:** recontar todo o universo de tipos e respectivos colaboradores ativos. Escalas de semana fixa, incluindo personalizados de semana fixa comprovada, sinalizadas por previsto superior a 2.520 minutos ou menos de dois repousos. DP ajusta a grade cadastrada. `app/escala/models.py:25-42,449-468`, `app/escala/utils.py:2395-2485`.
-5. **C2:** 12x36, 24x48 e demais ciclos, por colaborador, vínculo e fase, somando os dias do mês completo. Aplicar literalmente o critério mensal do DOSSIE_v3/PA, que o Code deve conferir na VM. Limite mensal literal [nao verificado]. O divisor monetário 210 da PA9 não determina esse limite. `app/escala/models.py:1399-1500`, `app/docs/PROMPTS.md:3680,3751`. Sem regime/fase/marcos respondidos, registrar indeterminado.
-6. Repetir em 05/01, preservando a base histórica para comparação e destacando o que permanece na comp 01. Usar os dias encerrados nas medições de batidas e mês completo na avaliação cadastral dos ciclos. `x_1`, `app/ponto/janelas.py:22-34`.
-
-**Contagens históricas disponíveis** — 600 colaboradores. A: 14 completos/3.434 min e 15 incompletos/1.193 min parciais. B: 143 pela célula, 59 pelas batidas, 53 por ambos, respectivamente 13 e 168 indeterminados. C anterior: 314/408 tipos, 170 tipos com ativos/526 colaboradores. Banco: 176/600 com saldo diferente de zero. `app/docs/RELATO.md:1203`.
-
-Identidades, dia a dia, critério mensal literal do dossiê e novas contagens C1/C2 [nao verificado]. Nenhum arquivo criado ou alterado.
-
-## 21/12 07:45 · sessao 45433ce08046 · - · - · origem=Ronald (tmux)
-
-**A — item (5).** Confere a liberação das dependências de arquivo. A COMPETENCIA-PAGA-UM-JUIZ encerrou às 02:12 **sem pouso**, com m11 `799a61f00` guardada fora da main. O grupo (d) foi liberado expressamente. Dependências funcionais do juiz continuam pendentes. `app/docs/RELATO.md:1202`, `app/docs/BACKLOG.md:2552`. Histórico Git [nao verificado], pois a cópia não contém repositório Git.
-
-**D — textos para o PROXIMO**
-
-| Obra | Passo ou trava |
-|---|---|
-| BECO-FATIA-3-EXPORT-FORA | Completar medidas 11/12 e verificar entrega dos TXT. Serializar o construtor com grupo (d), ambos em `folha/export.py`. DINHEIRO 1 e lista antes. `RELATO.md:1858,1869,1921`, `BACKLOG.md:1550`, `.claude/skills/raias-e-pouso/SKILL.md:36-39`. |
-| DIA-FILA-ABANDONO-COMPETENCIA | Recompor ab4 sobre main, verificar junção, inteira, opus final APROVA-DIFF e pouso. Nenhum apply. A guarda vigente cobre entrega por TXT. `RELATO.md:720,1959,2302`, `BACKLOG.md:1932`, `app/folha/export.py:668-707`. |
-| FOLGA-TRABALHADA-RESOLVE | Contrato ft6 pronto. Trava DIA e ORDEM-CADASTRO-CELULA, que recebeu K1 e a ordem das travas. `RELATO.md:1572-1577,1709-1718`, `BACKLOG.md:1160,2217`. |
-| FURO-APURADO-FALSE-EM-VEZ-DE-NONE | Dossiê pronto, 328 linhas/296 pessoas. Espera cl1d/grupo (c) por `fechamento.py` e grupo (b) por `dia_pago.py`. Depois, brief de sete arquivos, sem migration. `RELATO.md:685-687`, `BACKLOG.md:1855`. |
-| SAIDA-NOTURNA-NO-DIA-CERTO | D1/D2 pousadas. D3 guardada em `129db3b1b`, espera K1/juiz de competência paga e ordem em ORDEM-CADASTRO-CELULA. `RELATO.md:5106,5114,7418-7420,9031`, `BACKLOG.md:3362`. |
-| COMPETENCIA-PAGA-UM-JUIZ | Terminal. K1 e fila de três itens transferidos à ORDEM-CADASTRO-CELULA. `RELATO.md:1202`, `BACKLOG.md:2552`. |
-
-Dependências adicionais registradas no BACKLOG:
-
-- ORDEM-CADASTRO-CELULA disponível para entrada e contrato com escopo acrescido de K1 e travas B1/B2/B3/B5. Base histórica m11, fila K10/K6 C11/F1 e portão LU2-06. P4-SYNC-FERIADO espera essa obra. `BACKLOG.md:2215,2217`.
-- RELAVRA-11-DOS-50 pode recompor foto/reversão após liberar os arquivos compartilhados pela DIA, com provas de TXT/hash/dinheiro. Situação atual dos 47 [nao verificado]. `BACKLOG.md:2429`.
-- E4B-NOS-24 registra 14 dias abertos aplicados e sete da competência 10 paga fora jamais aplicados. O portão de apply permanece dependente da solução de competência paga. `BACKLOG.md:2430`. [nao verificado]
-- CARTORIO-CALLBACK-ROBUSTO fechada em 13/12 e PAGA-COM-CHAMADO-EM-ANALISE absorvida. `BACKLOG.md:2553-2554`.
-
-Os caminhos curtos `BACKLOG.md` e `RELATO.md` acima correspondem aos arquivos em `app/docs/`.
-
-_6073 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6076 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
