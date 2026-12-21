@@ -1219,6 +1219,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 03:33 colhido O38 verif_dz17/r.rc (03:32 rc=0): limpo bloqueia 0 fila 1 (ramo data_hora que reusa entrada segue dizendo 'ponto gravado' -> FILA); mao dupla -> inteira_dz17 (wt-codex-o38-030740, 95e38ed6b) + pouso_dz17 armado (espera inteira certificada + ensaio; merge sobre 7888c3745, deploy, revert se falhar)
 - 03:34 superado O38 inteira_dz17/r.rc (03:33 rc=2): suite.sh recusou o motivo 'pre-pouso' (so 'pre-opus <OBRA>' ou 'pouso <OBRA>'); pouso_dz17 caiu junto (rc=2 inteira nao verde, sem merge); motivo corrigido para 'pouso O38', inteira e pouso relancados
 - 03:35 superado O38 inteira_dz17/r.rc (03:34 rc=3): suite 'pouso' so certifica pelo bin/suite.sh da propria copia; pouso_dz17 caiu junto (rc=2, sem merge); relancada pelo suite.sh da wt-codex-o38-030740 (pista3 job 1221033507_95e38ed6) e pouso rearmado
+- 03:44 colhido SELOS-LENTOS-CENSO-300 pouso_in2/r.rc (03:41 rc=9): host_in2 verde (142) mas a main andou fora de app/docs desde 02f8a79ea (35 arquivos, nenhum da obra), sem merge; juncao in3 = in2 sobre 7888c3745 (dbca5958b, arvore 32a59124e, digest guardado identico 386d55de) em wt-comboio-instrumento-in3; inteira_in3 (pista3) + host_in3 + pouso_in3 armados; opus final das duas obras (laudo_in3) em verificador
+- 03:46 SELOS-LENTOS-CENSO-300 final/laudo_in3.md: APROVADO bloqueia 0 fila 6 (patch identico ao da in2, digest 386d55de, test_claude_md_regras_preservadas rc=0 na copia); o laudo da ENTRADA foi recusado pelo laudo_nega (OBRA do verificador = SELOS), nao gravado pelo Code; verificador proprio OBRA: ENTRADA-DE-OBRA-1112-1620 despachado para laudo_in3 dela
+- 03:47 ENTRADA-DE-OBRA-1112-1620 final/laudo_in3.md: APROVADO bloqueia 0 fila 4 (patch identico, digest 386d55de, nada orfao); pouso_in3 espera so inteira_in3, host_in3 e o ensaio (msg do merge leva a linha LEI-AKITA)
 - 03:34 colhido BO-ROTULO-FILA-DO-VERIF-RF2 recorte_i10/r.rc (03:33 rc=0): controle 399 OK; RED (fio/pergunta_no_app da juncao) 3 vermelhos (endpoint, censo, par nos sete); M1 morto (censo+par), M2 morto (6 col265); volta_i10 e verif_i10 encadeados
 - 03:28 superado P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO pouso_mi7b/r.rc (03:06 rc=0): obra FECHADA (BACKLOG 03:06), sem proxima; sobra a O38 fatia unica na obra propria
 - 00:04 colhido FOLGA-TRABALHADA-RESOLVE volta_ft3/r.rc (00:02 rc=1): 20970 testes, 7 vermelhos de uma linha so, veredito_celula.py:373 calcula a data civil sem perguntar a data_local; a guarda esta certa, a fonte nao. recorte_ft3 cancelado antes de terminar (superado).
@@ -16536,6 +16539,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**21/12 03:45:35 disjuntor (NEGOU LAUDO)** -- agente a0d0b7a952d5681e4 -- Write -- alvo sha1:6970777979 (74 car., na trilha privada)
 
 **21/12 02:33:25 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:478b40d6d1 (50 car., na trilha privada)
 
