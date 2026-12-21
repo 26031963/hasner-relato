@@ -1391,6 +1391,8 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 10:20 superado LOTE-CONHECE-A-IRMA volta_l2/r.rc (10:19 rc=1): VOLTA_INFRA de fato -- Postgres da pista3 em recovery/not yet accepting (963 ERROR de conexao, 17143 testes); relancada como volta_l2b encadeada ao verif_l2 (espera o recorte_l2 em curso); inteira_cb1 roda no host pista, nao afetada
 - 10:21 colhido RESOLVER-E-INTERVALO-2112-1025 r.rc (10:21 rc=0): conferencia VERDE com 4 correcoes de redacao, aplicadas aqui: (1) A: "turno gravado no banco" = turno julgado a partir das batidas gravadas (escala/utils.py:1591, ponto/turnos.py:3158); (2) B: L031-BATIDA-CURTA e 1012-2207 (nao 2204) + complemento da L-031; "como hoje" na batida a menor = preservar o comportamento da main NESTA fatia (main tem tolerancia de 10 min, motor:3084; a L-031 nao tem) -- divergencia fica fora da fatia, sem obra nova; (3) a medida anterior (ENCERRA-PELA-MEDIDA-V2) cobriu 13 pessoas/18 dias mistos, comp 11 89/654, comp 12 sem cobertura; (4) o censo-NOTURNO foi RESPONDIDO as 08:35, o PAREI ! novo e das 10:15. B(2) travado atras da NOTURNO; A e B(1) ja no Codex (dossie_f2, sonda_b1)
 - 10:22 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_gd/r.rc (10:21 rc=0): controle verde (753 testes) e 5 mutantes mortos (M_turno = RED, M_cruas, M_recorte, M_mapa, M_date); volta_gd e verif_gd seguem encadeados
+- 10:27 colhido RESOLVER-F1 dossie_f2/r.rc (10:25 rc=0): achado -- origem escala/utils.py:1585-1607 (_parear recarrega as batidas gravadas; ensaio vira orfa); juiz unico = alimentacao em memoria ja existente (turnos.py:3140-3225); ponta faltante = real +/- duracao (veredito_celula.py:443-460); censo de 5 leitores (flip_auto, cron 07:49); REDs pela porta descritos; col63: L-032 responde dentro do envelope, porta = Resolver dia / PAUSA-DESLOCADA (turnos.py:1464-1487), o dia exato [nao verificado]
+- 10:27 construtor_f2 RESOLVER-F1 lancado (Codex, vaga da FABRICA emprestada pelo item (2) do ESPINHA-E-FABRICA; fura pelo item (5): admin sem saida); 1a tentativa recusada pelo DISJUNTOR CENSO (confere.rc ausente) -> recibo gravado por disjuntor.py --grava-confere (10:26 rc=0) e relancado; copia wt-codex-resolver-f1-* em 323acadc3; medida na sombra antes/depois depois do commit
 - 03:34 colhido BO-ROTULO-FILA-DO-VERIF-RF2 recorte_i10/r.rc (03:33 rc=0): controle 399 OK; RED (fio/pergunta_no_app da juncao) 3 vermelhos (endpoint, censo, par nos sete); M1 morto (censo+par), M2 morto (6 col265); volta_i10 e verif_i10 encadeados
 - 03:28 superado P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO pouso_mi7b/r.rc (03:06 rc=0): obra FECHADA (BACKLOG 03:06), sem proxima; sobra a O38 fatia unica na obra propria
 - 00:04 colhido FOLGA-TRABALHADA-RESOLVE volta_ft3/r.rc (00:02 rc=1): 20970 testes, 7 vermelhos de uma linha so, veredito_celula.py:373 calcula a data civil sem perguntar a data_local; a guarda esta certa, a fonte nao. recorte_ft3 cancelado antes de terminar (superado).
@@ -16708,6 +16710,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**21/12 10:26:11 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:35e3073d4a (37 car., na trilha privada)
 
 **21/12 10:06:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ca28f30dc5 (191 car., na trilha privada)
 
