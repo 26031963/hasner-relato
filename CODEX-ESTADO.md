@@ -1,7 +1,1013 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 08:22** · publicado em **21/12/2026 08:22** (UTC-3)
+> Ultima resposta processada: **21/12/2026 08:27** · publicado em **21/12/2026 08:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 08:27 · sessao e1c8846a1d0a · EC141-JORNADA-42H-1012-1110 · leitura · origem=Code
+
+RESUMO: roteiro pronto | saída pelo stdout, como x_3, com quatro contagens para o RELATO | comp 12 preservada e comp 01 medida novamente em 05/01 | referência mensal C1 disponível, resposta literal das PA do DOSSIE_v3 [nao verificado] (app/docs/RELATO.md:4631-4633; bin/sonda_leitura.sh:235-240).
+
+```python
+import json
+import logging
+import sys
+
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+from fractions import Fraction
+from types import SimpleNamespace
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Colaborador, Empresa
+from core.constants import isento_ponto
+from escala.alimentacao import (
+    celulas_do_periodo,
+    folgas_do_periodo,
+    vinculo_do_dia,
+    vinculos_do_dia_carregado,
+)
+from escala.models import TipoEscala, EscalaColaborador
+from escala.utils import minutos_previstos_do_dia
+from ponto.calculador.regras import (
+    intermitente_do_tipo,
+    particionar_ft,
+)
+from ponto.janelas import janela_fechamento
+from ponto.motor_calculo_v2 import (
+    ResultadoMes,
+    _trabalhado_da_base_da_he,
+)
+from ponto.services.espelho import (
+    autoridade_do_periodo,
+    datas_anomalia_janela,
+    somar_periodos,
+    _realizado_do_dia_tela,
+)
+from ponto.services.fechamento import universo_da_competencia
+from ponto.turnos import turnos_do_colab, dias_encerrados
+
+
+EMPRESAS = (2, 3, 4)
+COMP12 = (2026, 12)
+COMP01 = (2027, 1)
+SEG12 = date(2026, 12, 14)
+DOM12 = date(2026, 12, 20)
+VIRADA = date(2026, 12, 16)
+
+MESES_CIVIS = (
+    (date(2026, 12, 1), date(2026, 12, 31)),
+    (date(2027, 1, 1), date(2027, 1, 31)),
+)
+
+TETO12 = Fraction(2 * 2640 + 5 * 2520, 7)
+TETO01 = Fraction(2520)
+
+FIXAS = frozenset({"5x2", "6x1", "semanal"})
+CICLICAS = {"12x36": 2, "24x48": 3}
+TETO_ANTERIOR = FIXAS | {"personalizado"}
+
+ACAO_PENDENTE = (
+    "Regularizar a pendencia e repetir a medida antes de concluir."
+)
+ACAO_A = (
+    "Conferir o residual comprovado, encaminhar pela via vigente "
+    "e ajustar o cadastro da comp 01."
+)
+ACAO_C1 = (
+    "Ajustar pelo cadastro para 42 h e dois repousos."
+)
+ACAO_C2 = (
+    "Conferir fase, carga e repousos mensais pelo cadastro "
+    "e pelas PA do dossie v3."
+)
+
+FONTE_AB = (
+    "app/ponto/services/espelho.py:54-119,250-290,1031-1230; "
+    "app/ponto/turnos.py:2094-2128; "
+    "app/ponto/motor_calculo_v2.py:281-365; "
+    "app/docs/CORTES.md:929"
+)
+FONTE_C = (
+    "app/escala/models.py:116-124,192-211,952-1004,"
+    "1216-1244,1399-1546; "
+    "app/escala/utils.py:2395-2485; "
+    "app/escala/alimentacao.py:54-108,240-298"
+)
+FONTE_PA = (
+    "app/docs/PROMPTS.md:3680,3751; "
+    "app/docs/RELATO.md:4631-4633; "
+    "resposta literal do DOSSIE_v3 [nao verificado]"
+)
+
+# Coortes raspadas de x_5 e x_6.
+# A nova medida conserva os casos anteriores, inclusive os regularizados.
+ANTERIOR_A = {
+    (2, pk) for pk in (
+        205, 252, 1036, 349, 587, 307, 266, 256, 221,
+        1007, 215, 1050, 922, 203, 869, 575, 43, 994,
+        1057, 985, 849, 833, 826, 990, 899,
+    )
+} | {
+    (3, pk) for pk in (996, 82, 87, 1060)
+}
+
+ANTERIOR_B = {
+    (2, pk) for pk in map(int, """
+        43 200 203 204 205 206 207 212 214 215 217 218
+        220 224 235 242 245 248 258 259 263 278 297 298
+        301 307 309 317 327 349 354 362 368 369 371 379
+        384 390 391 392 415 440 444 446 468 469 474 476
+        489 504 529 532 534 564 574 575 583 587 592 598
+        600 607 618 622 631 644 648 655 677 701 717 735
+        741 784 787 788 789 819 822 825 826 833 836 849
+        864 865 869 879 885 899 903 915 917 919 922 923
+        924 926 933 944 961 962 964 968 985 987 988 990
+        991 992 994 1000 1003 1005 1023 1026 1030 1036
+        1044 1046 1047 1050 1051 1053 1055 1057 1058
+        1077 1079 1081 1084 1085 1087 1090 1091 1098
+        1104 1105 1107 1109 1111
+    """.split())
+} | {
+    (3, pk) for pk in (
+        66, 75, 82, 83, 87, 107, 114, 129, 131, 155,
+        749, 829, 911, 996, 1001, 1024, 1060, 1074, 1113,
+    )
+} | {(4, 51), (4, 758)}
+
+contagens = defaultdict(Counter)
+contagem_c = Counter()
+distintos = defaultdict(set)
+pendencias = defaultdict(list)
+
+semanas_a = []
+semanas_b = []
+dias_a = []
+dias_b = []
+tipos_c1 = []
+tipos_c2 = []
+fases_c2 = []
+colabs_c2 = []
+
+
+def dias_entre(ini, fim):
+    return tuple(
+        ini + timedelta(days=i)
+        for i in range((fim - ini).days + 1)
+    )
+
+
+def numero(valor):
+    return round(float(valor), 6) if valor is not None else None
+
+
+def minutos(valor):
+    return Fraction(str(round(valor, 9)))
+
+
+def mostrar(valor):
+    if valor is None:
+        return "[nao verificado]"
+    if isinstance(valor, Fraction):
+        return str(numero(valor))
+    if isinstance(valor, bool):
+        return "sim" if valor else "nao"
+    if isinstance(valor, (tuple, list, set, frozenset)):
+        return ", ".join(str(x) for x in sorted(valor))
+    return str(valor).replace("|", r"\|").replace("\n", " ")
+
+
+def tabela(cabecalho, linhas):
+    return "\n".join([
+        "| " + " | ".join(cabecalho) + " |",
+        "| " + " | ".join("---" for _ in cabecalho) + " |",
+        *(
+            "| " + " | ".join(mostrar(v) for v in linha) + " |"
+            for linha in linhas
+        ),
+    ])
+
+
+def ref_pessoa(pessoa):
+    return pessoa.empresa_id, pessoa.pk, None
+
+
+def nao_mediu(lista, ref, motivo, dias=(), excecao=None):
+    pendencias[lista].append(
+        (*ref, motivo, tuple(sorted(dias)), excecao or "-", ACAO_PENDENTE)
+    )
+
+
+def tentar(lista, ref, alvo, funcao):
+    # Savepoint por operacao, conforme x_3_roteiro_comp12.py.
+    # Nunca emitir a mensagem da excecao.
+    try:
+        with transaction.atomic():
+            return funcao()
+    except Exception as exc:
+        nao_mediu(
+            lista, ref, alvo,
+            excecao=type(exc).__name__,
+        )
+        return None
+
+
+def ciclo(tipo):
+    if tipo is None:
+        return "indeterminado"
+    if intermitente_do_tipo(tipo):
+        return "intermitente"
+    valor = tipo.tipo_ciclo
+    if valor in FIXAS | set(CICLICAS) | {"personalizado"}:
+        return valor
+    return "indeterminado"
+
+
+def familia(tipo):
+    # app/escala/models.py:116-124,192-211,952-1004
+    c = ciclo(tipo)
+
+    if c in FIXAS:
+        return "c1"
+
+    if c in CICLICAS:
+        return "c2"
+
+    if c == "personalizado":
+        grade = tipo.horarios_por_dia
+
+        if (
+            tipo.ciclo_dias == 7
+            and isinstance(grade, dict)
+            and grade
+            and set(grade) <= set("0123456")
+        ):
+            return "c1"
+
+        if tipo.ciclo_dias and tipo.ciclo_dias != 7:
+            return "c2_indeterminado"
+
+    return "indeterminado"
+
+
+def carregar_grade(pessoa, dias, celulas, escalas, folgas):
+    vinculos = {}
+    trabalha = {}
+    grade = {}
+
+    for d in dias:
+        v = vinculo_do_dia(pessoa.pk, d, escalas, celulas)
+        vinculos[d] = v
+
+        if v is None or intermitente_do_tipo(v.tipo_escala):
+            trabalha[d] = None
+            grade[d] = None
+            continue
+
+        trabalha[d] = v.eh_dia_trabalho(
+            d, celulas=celulas, folgas=folgas,
+        )
+
+        if trabalha[d] is True:
+            grade[d] = minutos_previstos_do_dia(
+                pessoa, d,
+                celulas=celulas,
+                folgas=folgas,
+                escalas=escalas,
+            ) or None
+        else:
+            grade[d] = 0 if trabalha[d] is False else None
+
+    return SimpleNamespace(
+        celulas=celulas,
+        escalas=escalas,
+        folgas=folgas,
+        vinculos=vinculos,
+        trabalha=trabalha,
+        grade=grade,
+    )
+
+
+def carregar(pessoa, ini, fim):
+    # Lista INTEIRA dos vinculos.
+    # app/escala/utils.py:2415-2420
+    escalas = list(pessoa.escalas.select_related("tipo_escala"))
+    celulas = celulas_do_periodo([pessoa.pk], ini, fim)
+    folgas = folgas_do_periodo(
+        [v.pk for v in escalas], ini, fim,
+    )
+    return carregar_grade(
+        pessoa, dias_entre(ini, fim), celulas, escalas, folgas,
+    )
+
+
+def he_diaria(periodos):
+    diarios = ResultadoMes(periodos=[
+        p for p in periodos
+        if not any(a.startswith("HE semanal:") for a in p.alertas)
+    ])
+    return minutos(
+        60 * (diarios.horas_extra_50 + diarios.horas_extra_100)
+    )
+
+
+def medir_he(pessoa, aut, dias_teto, teto, comp):
+    # Mesma base e particao de x_3.
+    resultado = aut.resultado
+    dono = resultado.dia_da_jornada
+
+    normais = [
+        p for p in resultado.periodos
+        if dono[id(p)] in dias_teto
+    ]
+    folgas = [
+        p for p in resultado.periodos_ft
+        if dono[id(p)] in dias_teto
+    ]
+
+    dias_em_dobra = {
+        dono[id(p)] for p in normais
+        if p.minutos_extra_100_feriado > 0
+    }
+
+    normais = [
+        p for p in normais
+        if dono[id(p)] not in dias_em_dobra
+    ]
+
+    _, _, ft_comum = particionar_ft(
+        pessoa,
+        ResultadoMes(periodos_ft=folgas, dia_da_jornada=dono),
+        aut.contexto_por_periodo_ft,
+        {},
+        competencia=comp,
+    )
+
+    def componentes(norm, ft):
+        base = minutos(sum(
+            _trabalhado_da_base_da_he(p) for p in norm
+        ))
+        base += minutos(
+            60 * ResultadoMes(periodos=ft).horas_trabalhadas
+        )
+        return base, he_diaria(norm)
+
+    base, diaria = componentes(normais, ft_comum)
+    residual = max(Fraction(0), base - teto - diaria)
+
+    por_dia = {
+        d: componentes(
+            [p for p in normais if dono[id(p)] == d],
+            [p for p in ft_comum if dono[id(p)] == d],
+        )
+        for d in dias_teto
+    }
+
+    return base, diaria, residual, por_dia
+
+
+def faixa_repousos(dias, trabalho, sem_trabalho):
+    minimo = len(sem_trabalho)
+    maximo = len(dias - trabalho)
+
+    if maximo < 2:
+        deficit = "sim"
+    elif minimo >= 2:
+        deficit = "nao"
+    else:
+        deficit = "indeterminado"
+
+    return minimo, maximo, deficit
+
+
+def estado(d, trabalho, repouso):
+    if d in trabalho:
+        return "trabalho"
+    if d in repouso:
+        return "repouso"
+    return "indeterminado"
+
+
+def medir_repousos(pessoa, aut, carga, semana, recorte, agora, historica):
+    # Preserva o metodo de x_3 para a comp 12.
+    # Comp 01 usa os dias encerrados pela autoridade.
+    dias = set(semana)
+    ini, fim = min(recorte), max(recorte)
+    resultado = aut.resultado
+    dono = resultado.dia_da_jornada
+
+    turnos = turnos_do_colab(pessoa, ini, fim, ate=agora)
+    encerramento = dias_encerrados(
+        pessoa, ini, fim,
+        agora=agora,
+        celulas=carga.celulas,
+        turnos=turnos,
+        motivos=True,
+    )
+
+    observados = set(recorte) if historica else {
+        d for d in recorte if encerramento[d] is None
+    }
+
+    periodos = [
+        p for p in resultado.periodos + resultado.periodos_ft
+        if dono[id(p)] in observados
+    ]
+
+    trabalho_real = {
+        dono[id(p)] for p in periodos
+        if p.minutos_trabalhados > 0 or p.minutos_fora_janela > 0
+    }
+    abertos = {
+        dono[id(p)] for p in periodos if p.turno_aberto
+    }
+
+    anomalias = datas_anomalia_janela(
+        resultado.anomalias, ini, fim,
+    )
+    cobertos = set().union(
+        aut.efeitos["justificadas"],
+        aut.efeitos["suprimidas"],
+        aut.efeitos["dia_inteiro"],
+    )
+
+    motivos = defaultdict(set)
+    cadastro = defaultdict(set)
+    sem_trabalho = set()
+    trabalho_celula = set()
+    repouso_celula = set()
+    reais = {}
+
+    previstos = {
+        d for d in observados
+        if carga.trabalha[d] is True
+        or (
+            carga.trabalha[d] is None
+            and d in aut.previstas
+        )
+    }
+
+    for d in semana:
+        if d not in observados:
+            motivos[d].add(
+                encerramento.get(d) or "fora_do_recorte_encerrado"
+            )
+            continue
+
+        real = _realizado_do_dia_tela(
+            pessoa, d, turnos, carga.escalas, carga.celulas,
+        )
+        reais[d] = real.minutos
+
+        if real.minutos is not None and real.minutos > 0:
+            trabalho_real.add(d)
+
+        if d in abertos or real.aberto:
+            motivos[d].add("turno_aberto")
+
+        if d in anomalias:
+            motivos[d].add("anomalia_do_motor")
+
+        if encerramento[d] is not None and (
+            d in previstos or not real.sem_turno
+        ):
+            motivos[d].add(encerramento[d])
+
+        if carga.vinculos[d] is None:
+            cadastro[d].add("vinculo_sem_resposta")
+        elif carga.grade[d] is None:
+            cadastro[d].add("grade_sem_resposta")
+
+        if (
+            d in previstos
+            and d not in trabalho_real
+            and d not in cobertos
+            and not isento_ponto(pessoa)
+        ):
+            motivos[d].add("previsto_sem_trabalho_apuravel")
+
+        if (
+            d not in trabalho_real
+            and not real.sem_turno
+            and not real.aberto
+        ):
+            motivos[d].add("turno_sem_minutos_positivos")
+
+        cel = carga.celulas.get((pessoa.pk, d))
+
+        if cel is not None and cel.trabalha is True:
+            trabalho_celula.add(d)
+        elif cel is not None and cel.trabalha is False:
+            repouso_celula.add(d)
+        else:
+            cadastro[d].add("celula_sem_resposta")
+
+        if d in trabalho_real:
+            continue
+
+        if isento_ponto(pessoa):
+            cadastro[d].add("isento_sem_prova_de_trabalho")
+            continue
+
+        if motivos[d]:
+            continue
+
+        if d in cobertos or (
+            carga.trabalha[d] is False
+            and carga.vinculos[d] is not None
+        ):
+            sem_trabalho.add(d)
+
+    return SimpleNamespace(
+        celula=faixa_repousos(dias, trabalho_celula, repouso_celula),
+        batidas=faixa_repousos(dias, trabalho_real, sem_trabalho),
+        trabalho_celula=trabalho_celula,
+        repouso_celula=repouso_celula,
+        trabalho_real=trabalho_real,
+        sem_trabalho=sem_trabalho,
+        observados=observados,
+        motivos=motivos,
+        cadastro=cadastro,
+        reais=reais,
+        incompleta=any(motivos.values()),
+    )
+
+
+def contar(comp, chave, pessoa):
+    contagens[comp][chave] += 1
+    distintos[(comp, chave)].add(pessoa.pk)
+
+
+def acao_b(b):
+    if b is None:
+        return ACAO_PENDENTE
+
+    celula, batidas = b.celula[2], b.batidas[2]
+
+    if celula == "sim" and batidas == "sim":
+        return (
+            "Conciliar cadastro e trabalho efetivo; "
+            "tratar repousos pelo regime correspondente."
+        )
+
+    if celula == "sim":
+        return "Rever cadastro e conferir repousos efetivamente fruidos."
+
+    if batidas == "sim":
+        return "Conciliar trabalho efetivo e tratar repousos pelo regime."
+
+    if b.incompleta or "indeterminado" in (celula, batidas):
+        return ACAO_PENDENTE
+
+    return "Conferir regularizacao na nova leitura."
+
+
+def rotulo_comp(comp):
+    ano, mes = comp
+    return f"{ano}-{mes:02d}"
+
+
+def registrar_dias(
+    destino, pessoa, comp, semana, carga, aut, b, medida, acao,
+):
+    for d in semana:
+        v = carga.vinculos.get(d) if carga else None
+        observado = b is not None and d in b.observados
+        motivos = set()
+        trabalhado = None
+        realizado = None
+        diaria = None
+        base_dia = None
+        he_residual_dia = None
+        repouso_celula = "indeterminado"
+        repouso_batidas = "indeterminado"
+
+        if b is not None:
+            motivos.update(b.motivos.get(d, ()))
+            motivos.update(b.cadastro.get(d, ()))
+
+            repouso_celula = estado(
+                d, b.trabalho_celula, b.repouso_celula,
+            )
+            repouso_batidas = estado(
+                d, b.trabalho_real, b.sem_trabalho,
+            )
+        else:
+            motivos.add("apuracao_sem_resposta")
+
+        if observado and aut is not None:
+            # A soma oficial recorta pelo dia_da_jornada.
+            resultado = aut.resultado
+            rubricas = somar_periodos(resultado, dentro=(d, d))
+            trabalhado = minutos(60 * rubricas["total_trabalhadas"])
+
+            diaria = he_diaria([
+                p for p in resultado.periodos
+                if resultado.dia_da_jornada[id(p)] == d
+            ])
+            realizado = b.reais.get(d)
+
+            if trabalhado == 0 and (
+                b.motivos.get(d)
+                or repouso_batidas == "indeterminado"
+            ):
+                trabalhado = None
+
+            if diaria == 0 and b.motivos.get(d):
+                diaria = None
+
+        if medida is not None and d in medida[3]:
+            base_dia, he_residual_dia = medida[3][d]
+
+            if b is None or b.motivos.get(d):
+                if base_dia == 0:
+                    base_dia = None
+                if he_residual_dia == 0:
+                    he_residual_dia = None
+
+        destino.append((
+            rotulo_comp(comp),
+            semana[0],
+            pessoa.empresa_id,
+            pessoa.pk,
+            d,
+            v.pk if v else None,
+            v.tipo_escala_id if v else None,
+            ciclo(v.tipo_escala) if v else "indeterminado",
+            carga.grade.get(d) if carga else None,
+            trabalhado,
+            realizado,
+            diaria,
+            base_dia,
+            he_residual_dia,
+            repouso_celula,
+            repouso_batidas,
+            "sim" if motivos else "nao",
+            sorted(motivos),
+            ACAO_PENDENTE if motivos else acao,
+        ))
+
+
+def sondar_semana(pessoa, comp, semana, recorte, carga, aut, agora):
+    ref = ref_pessoa(pessoa)
+    chave = (pessoa.empresa_id, pessoa.pk)
+    historica = comp == COMP12
+    teto = TETO12 if historica else TETO01
+
+    contar(comp, "universo_colab_semana", pessoa)
+
+    b = None
+
+    if carga is not None and aut is not None:
+        b = tentar(
+            "b", ref, "repousos_sem_resposta",
+            lambda: medir_repousos(
+                pessoa, aut, carga, semana, recorte, agora, historica,
+            ),
+        )
+
+    if b is None:
+        contar(comp, "b_nao_mediu", pessoa)
+        nao_mediu("b", ref, "insumo_sem_resposta", semana)
+    else:
+        for fonte in ("celula", "batidas"):
+            deficit = getattr(b, fonte)[2]
+            contar(comp, f"b_{fonte}_{deficit}", pessoa)
+
+        if b.celula[2] == b.batidas[2] == "sim":
+            contar(comp, "b_ambas_sim", pessoa)
+
+        if b.incompleta:
+            contar(comp, "b_incompleta", pessoa)
+
+        if any(b.cadastro.values()):
+            contar(comp, "b_cadastro_pendente", pessoa)
+
+    selecionar_b = (
+        b is None
+        or b.celula[2] != "nao"
+        or b.batidas[2] != "nao"
+        or b.incompleta
+        or any(b.cadastro.values())
+        or (historica and chave in ANTERIOR_B)
+    )
+
+    if selecionar_b:
+        acao = acao_b(b)
+        semanas_b.append((
+            rotulo_comp(comp), semana[0], pessoa.empresa_id, pessoa.pk,
+            b.celula[:2] if b else None,
+            b.celula[2] if b else None,
+            b.batidas[:2] if b else None,
+            b.batidas[2] if b else None,
+            b.incompleta if b else None,
+            historica and chave in ANTERIOR_B,
+            acao,
+        ))
+
+    medida = None
+    parcial = True
+    situacao = "nao_mediu"
+
+    if carga is not None and aut is not None:
+        observados = (
+            b.observados if b is not None
+            else set(recorte) if historica else set()
+        )
+
+        ciclos = {
+            d: ciclo(carga.vinculos[d].tipo_escala)
+            for d in observados
+            if carga.vinculos[d] is not None
+        }
+
+        if historica:
+            dias_teto = {
+                d for d, c in ciclos.items() if c in TETO_ANTERIOR
+            }
+        else:
+            dias_teto = {
+                d for d in observados
+                if carga.vinculos[d] is not None
+                and familia(carga.vinculos[d].tipo_escala) == "c1"
+            }
+
+        sem_regime = {
+            d for d in observados
+            if d not in ciclos or ciclos[d] == "indeterminado"
+    
+
+[truncado em 20000 de 51444 caracteres]
+
+## 21/12 08:27 · sessao 509aa71af07c · NOTURNO-NAO-APURADO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: conciliar os totais da lista comp 11 e reconferir o aval para liberar e5 | onde: app/docs/BACKLOG.md:2146
+
+**1. Compatibilidade do aval com a lei viva — verde** [nao verificado]
+
+- A lista ao DP está expressamente autorizada pelo corte 1505. A entrada antecipada segue o alcance definido pelo V2-1915. `app/docs/CORTES.md:755,766`.
+- Par aberto e repetido destinados ao admin respeitam a L-099. A exclusão de D+1 respeita o escopo do corte 1505. `app/docs/LEIS.md:124`, `app/docs/CORTES.md:755`.
+- Horas de relógio e reduzidas são compatíveis com o cálculo existente, observada a CCT aplicável. A rubrica consome as horas noturnas e o pagamento cabe ao Domínio. `app/ponto/motor_calculo_v2.py:1089`, `app/folha/export.py:461`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:44`.
+- Preservar gravado, TXT e motor durante a montagem da lista respeita o escopo literal do aval e a L-113. `CLAUDE.md:31`, `app/docs/LEIS.md:160`, `app/docs/PROMPTS.md:3992`.
+
+**2. Entrega registrada — vermelho**
+
+Há uma divergência numérica comprovável nos próprios documentos.
+
+| Contagem | Linhas |
+|---|---:|
+| Universo declarado no aval | 131 |
+| Soma dos cinco grupos enumerados no aval | 128 |
+| Contador exigido pelo item 2 | 129 |
+| Entrega registrada (111 + 13 + 4) | 128 |
+
+Fontes — `x_aval.txt:6,8`, `app/docs/BACKLOG.md:2146`.
+
+Falta conciliar uma linha perante o contador exigido de 129. O escopo literal e o cumprimento da entrega são condições expressas. `CLAUDE.md:31,164`.
+
+- Listas separadas e cabeçalho do admin confirmados. `x_lista_estrutura.md:2-9`.
+- Colunas completas do DP, unicidade por colaborador/dia, ausência de reais/CPF/id no conteúdo, motivo das exclusões D+1, totais por empresa no RELATO e preservação efetiva do gravado/TXT/motor — [nao verificado].
+
+**3. Compatibilidade com a cura e5 — verde** [nao verificado]
+
+A proibição de tocar o motor restringe-se à fatia lista. O `! NOTURNO-NAO-APURADO-V2-2311-1700` autoriza expressamente a cura no motor, dentro do seu escopo. A ordem de 21/12 manda reconstruir sobre a main. `app/docs/PROMPTS.md:2838,3992,4157`.
+
+**Única divergência comprovada:** o contador da entrega. A causa da diferença permanece [nao verificado]. Resolvida a conciliação, o aval da lista é compatível com o prosseguimento da e5. `app/docs/BACKLOG.md:2146`, `app/docs/PROMPTS.md:4157`.
+
+## 21/12 08:27 · sessao b9efcb299d1f · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | proximo: aplicar os oito patches e rodar o controle | onde: app/escala/tests/test_dia_batida_c1.py:131
+
+A cópia disponível contém os corpos anteriores à cura (`app/chamados/services/disputa_emissao.py:810`, `app/ponto/turnos.py:1864`). As coordenadas dos patches abaixo foram reconstruídas pelo lado `+` de x_1.
+
+A identidade exata com os mutantes executados em memória por x_2, a aplicação sobre `fff4262de` e os respectivos RCs na pista ficam [nao verificado].
+
+## 1. Mutantes
+
+**Disputa pela data civil** — `app/chamados/services/disputa_emissao.py:792`, `app/chamados/services/disputa_emissao.py:810`.
+
+```diff
+# mut: Disputa pela data civil
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -792,0 +793 @@
++    from django.utils import timezone as _tz
+@@ -810 +811,3 @@
+-        if t.cross_meianoite and t.data_turno == dref:
++        de = _tz.localtime(t.entrada.timestamp).date()
++        ds = _tz.localtime(t.saida.timestamp).date()
++        if de != ds and dref in (de, ds):
+```
+
+**Grade pela data civil** — `app/escala/utils.py:1981`.
+
+```diff
+# mut: Grade pela data civil
+--- a/app/escala/utils.py
++++ b/app/escala/utils.py
+@@ -1981 +1981 @@
+-        _dia_sobra = _dias_das_marcas[identidade_batida(locs[_k][3])]
++        _dia_sobra = locs[_k][0].date()
+```
+
+**Sobra alinhada pela data civil** — `app/escala/utils.py:1974`.
+
+```diff
+# mut: Sobra alinhada pela data civil
+--- a/app/escala/utils.py
++++ b/app/escala/utils.py
+@@ -1974 +1974 @@
+-        _dia_sobra = _dias_das_marcas[identidade_batida(_loc[3])]
++        _dia_sobra = _loc[0].date()
+```
+
+**Reconciliação pela data civil** — restaura a procura da saída em `data_turno + 1` quando `cross_meianoite`, conforme a base em `app/escala/utils.py:2124`, `app/escala/utils.py:2150` e `app/escala/utils.py:2160`.
+
+```diff
+# mut: Reconciliação pela data civil
+--- a/app/escala/utils.py
++++ b/app/escala/utils.py
+@@ -2122,0 +2123,3 @@
++        _ix_s = _ixt
++        if getattr(_t, 'cross_meianoite', False):
++            _ix_s = _idx_por_data.get(_t.data_turno + datetime.timedelta(days=1))
+@@ -2146,2 +2149 @@
+-            _dia_orf = _dias_das_marcas.get(_id_t)
+-            _ix_orf = _idx_por_data.get(_dia_orf)
++            _ix_orf = _ixt if _i_borda == 0 else _ix_s
+@@ -2156,0 +2159 @@
++            _dia_orf = _t.data_turno + datetime.timedelta(days=_ixt - _ix_orf)
+```
+
+**Vigia pela data civil** — restaura a busca civil por instante e a janela necessária para essa busca, conforme a base em `app/ponto/services/vigia_pareador_celula.py:67`, `app/ponto/services/vigia_pareador_celula.py:85` e `app/ponto/services/vigia_pareador_celula.py:111`.
+
+```diff
+# mut: Vigia pela data civil
+--- a/app/ponto/services/vigia_pareador_celula.py
++++ b/app/ponto/services/vigia_pareador_celula.py
+@@ -46,0 +47 @@
++    import datetime
+@@ -60,0 +62 @@
++    um = datetime.timedelta(days=1)
+@@ -63 +65 @@
+-    for cid, emp, data, ata in (CelulaDia.objects.filter(data__gte=ini_g, data__lte=fim_g,
++    for cid, emp, data, ata in (CelulaDia.objects.filter(data__gte=ini_g - um, data__lte=fim_g + um,
+@@ -70,3 +72 @@
+-        if not ini <= data <= fim:
+-            continue
+-        if orfas:
++        if orfas and ini <= data <= fim:
+@@ -77,0 +78,7 @@
++    def _dia_civil(ts, d):
++        """A data civil do instante `ts`, entre as tres em volta de `d`, por comparacao de INSTANTE."""
++        for dd in (d - um, d, d + um):
++            if ts < timezone.make_aware(datetime.datetime.combine(dd + um, datetime.time.min)):
++                return dd
++        return d + um
++
+@@ -90 +97 @@
+-            orfas, lamps = dias[t.data_turno]
++            lamps = dias[t.data_turno][1]
+@@ -99 +106,2 @@
+-                if hh in orfas:
++                orfas_civil = dias.get(_dia_civil(b.timestamp, t.data_turno), (set(), []))[0]
++                if hh in orfas_civil:
+```
+
+**Supressão do mapa julgado** — `app/ponto/turnos.py:3133` no lado curado de x_1.
+
+```diff
+# mut: Supressão do mapa julgado
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -3133 +3132,0 @@
+-        marcas.update({identidade_batida(b): out[b.pk] for b in apresentadas if getattr(b, 'pk', None) in out})
+```
+
+**Supressão da publicação em lote** — `app/ponto/turnos.py:3393` no lado curado de x_1.
+
+```diff
+# mut: Supressão da publicação em lote
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -3393,2 +3392,0 @@
+-        if dias_por_pk is not None:
+-            dias_por_pk.update(dias)
+```
+
+**Supressão da publicação avulsa** — `app/ponto/turnos.py:1880` no lado curado de x_1.
+
+```diff
+# mut: Supressão da publicação avulsa
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1880,2 +1879,0 @@
+-    if dias_por_pk is not None:
+-        dias_por_pk.update(dias)
+```
+
+## 2. RED
+
+Os quatro arquivos de produção de x_1 que devem voltar à base são os seguintes.
+
+```text
+app/chamados/services/disputa_emissao.py
+app/escala/utils.py
+app/ponto/services/vigia_pareador_celula.py
+app/ponto/turnos.py
+```
+
+Referências na base: `app/chamados/services/disputa_emissao.py:786`, `app/escala/utils.py:1409`, `app/ponto/services/vigia_pareador_celula.py:42`, `app/ponto/turnos.py:1864`.
+
+Os cinco arquivos de teste ficam na cura, incluindo os registros atualizados das duas catracas. `app/chamados/tests/test_cross_meianoite_nucleo.py:58`, `app/escala/tests/test_razao_sobra_fonte.py:85`, `app/ponto/tests/test_vigia_pareador_celula.py:17`, `app/core/tests/test_medida_turno_do_par.py:133`, `app/ponto/tests/test_contract_no_batida_date.py:427` (coordenadas de x_1/x_2).
+
+## 3. N e NM
+
+Seleção de controle proposta, com vizinhos dos pontos alterados. A execução integral permanece [nao verificado].
+
+```text
+N="chamados.tests.test_cross_meianoite_nucleo escala.tests.test_razao_sobra_fonte ponto.tests.test_vigia_pareador_celula core.tests.test_medida_turno_do_par ponto.tests.test_contract_no_batida_date chamados.tests.test_guard_cross_meianoite chamados.tests.test_orfao_data_turno ponto.tests.test_intervalo_fio_escopo escala.tests.test_dia_batida_c1 escala.tests.test_grade_por_turno escala.tests.test_grade_por_turno_override_ponta escala.tests.test_ata_x_turno_entrada escala.tests.test_saida_valida_vira_orfa escala.tests.test_saida_valida_cross_meia_noite escala.tests.test_juiz_do_par_ata_casa_pelo_turno escala.tests.test_sobra_na_borda_nao_vira_intervalo escala.tests.test_montador_realizado_pela_autoridade escala.tests.test_regua_invariante ponto.tests.test_atela_pergunta_sem_par ponto.tests.test_pareador_cluster_marco ponto.tests.test_c19_pergunta_propria ponto.tests.test_dia_batida_leitores_c10 ponto.tests.test_dia_das_batidas_estavel_na_janela ponto.tests.test_e4_carga_paridade ponto.tests.test_turnos_borda_direita ponto.tests.test_turnos_do_colab_troca_escala ponto.tests.test_premarcacao_sem_marcos ponto.tests.test_razao_sobra_c11_sem_banco chamados.tests.test_e3_c8b_sem_banco"
+NM="chamados.tests.test_cross_meianoite_nucleo escala.tests.test_razao_sobra_fonte ponto.tests.test_vigia_pareador_celula"
+```
+
+Vizinhança constatada:
+
+- **Disputa:** `app/chamados/tests/test_guard_cross_meianoite.py:30`, `app/chamados/tests/test_orfao_data_turno.py:45`, `app/ponto/tests/test_intervalo_fio_escopo.py:60`.
+- **Grade e reconciliação:** `app/escala/tests/test_dia_batida_c1.py:84`, `app/escala/tests/test_grade_por_turno.py:92`, `app/escala/tests/test_grade_por_turno_override_ponta.py:60`, `app/escala/tests/test_ata_x_turno_entrada.py:65`, `app/escala/tests/test_saida_valida_vira_orfa.py:74`, `app/escala/tests/test_saida_valida_cross_meia_noite.py:86`, `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:82`, `app/escala/tests/test_sobra_na_borda_nao_vira_intervalo.py:41`, `app/escala/tests/test_montador_realizado_pela_autoridade.py:53`, `app/escala/tests/test_regua_invariante.py:37`, `app/ponto/tests/test_atela_pergunta_sem_par.py:273`, `app/ponto/tests/test_pareador_cluster_marco.py:49`.
+- **Vigia:** `app/ponto/tests/test_c19_pergunta_propria.py:132`.
+- **Turnos e mapa:** `app/ponto/tests/test_dia_batida_leitores_c10.py:210`, `app/ponto/tests/test_dia_das_batidas_estavel_na_janela.py:52`, `app/ponto/tests/test_e4_carga_paridade.py:107`, `app/ponto/tests/test_turnos_borda_direita.py:37`, `app/ponto/tests/test_turnos_do_colab_troca_escala.py:53`, `app/ponto/tests/test_premarcacao_sem_marcos.py:410`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:169`, `app/chamados/tests/test_e3_c8b_sem_banco.py:577`.
+
+### Correspondência de NM
+
+| Mutante | Testemunha de x_1 | Falhas informadas em x_2 |
+|---|---|---:|
+| Disputa civil | `app/chamados/tests/test_cross_meianoite_nucleo.py:58` | 2 |
+| Grade civil | `app/escala/tests/test_razao_sobra_fonte.py:85` | 10 |
+| Sobra alinhada civil | `app/escala/tests/test_razao_sobra_fonte.py:85` | 2 |
+| Reconciliação civil | `app/escala/tests/test_razao_sobra_fonte.py:85` | 2 |
+| Vigia civil | `app/ponto/tests/test_vigia_pareador_celula.py:17` | 1 |
+| Supressão do mapa | `app/escala/tests/test_razao_sobra_fonte.py:85` | 10 |
+| Supressão em lote | `app/escala/tests/test_razao_sobra_fonte.py:85` | 5 |
+| Supressão avulsa | `app/escala/tests/test_razao_sobra_fonte.py:85` | 5 |
+
+NM reúne os três módulos das testemunhas informadas por x_2. Sua minimalidade empírica e a reprodução dessas contagens pelos patches entregues ficam [nao verificado].
+
+## Achado para o controle
+
+- A montagem parcial da grade em `app/escala/tests/test_dia_batida_c1.py:131` inicializa `orfas_por_data` e `_sobras_por_linha`. A cura passa a ler `_sobras_alinhadas` em `app/escala/utils.py:1967`. Há incompatibilidade estática entre o fixture e a cura. O resultado em execução fica [nao verificado].
+- `app/chamados/tests/test_guard_cross_meianoite.py:37` espera a absolvição de um chamado datado de D+1. A cura exige `t.data_turno == dref` em `app/chamados/services/disputa_emissao.py:810`. O resultado desse vizinho na pista fica [nao verificado].
+
+**Exigência final:** a PRIMEIRA linha do `r.md` é `RESUMO: verde|vermelho|achado | proximo: <passo> | onde: arquivo:linha`. [nao verificado]
+
+## 21/12 08:26 · sessao 1655e227ca1a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+## DIA-DA-BATIDA-JUIZ-UNICO — grupo (d)
+
+**Construção entregue na cópia. Dívida reduzida de 30 para 29 J**, conforme D8. A conversão civil permanece registrada como P, com o B1 lexical preservado. (`app/ponto/tests/test_contract_no_batida_date.py:244`, `app/core/tests/test_medida_turno_do_par.py:31`)
+
+### RED e mutantes
+
+| Caso | Mutante aplicado em memória | Resultado | [nao verificado]
+|---|---|---|
+| Entrada 06/11, saída 07/11 | Selecionar presença pelo dia do turno | FAIL — liberou indevidamente o TXT |
+| Saída retratada | Consultar batidas cruas | FAIL — retenção indevida |
+| Borda 20–21/11 | Remover recorte da competência | FAIL — ambas as datas em cada competência |
+| Porta do Calendário | Substituir o mapa do juiz pela data civil | FAIL — abriu o dia errado |
+| Virada UTC | Usar `timestamp.date()` | FAIL — perdeu a presença de 20/11 |
+
+Testemunhas em `app/folha/tests/test_retrato_portas_ferias_com_batida.py:76` e `app/folha/tests/test_ferias_com_batida.py:197,206`.
+
+A base literal passou nos três casos novos, como previsto em D8. O RED foi evidenciado pelos mutantes antes da reclassificação. A AST de produção permaneceu idêntica à base. (`app/folha/export.py:518-530`)
+
+### Execução
+
+Comando de host `PYTHONDONTWRITEBYTECODE=1 python3 -B -`, usando `unittest` com dublês de Django, fontes sintéticas e resolução de URL simulada.
+
+| Bateria | Saída |
+|---|---|
+| Folha, casos executáveis em memória | 7 testes — OK | [nao verificado]
+| `test_contract_no_batida_date` | 11 testes — OK | [nao verificado]
+| `test_medida_turno_do_par` | 43 testes — OK | [nao verificado]
+| Ruff dos cinco Python | rc 127 — comando indisponível |
+
+**Pendências de certificação:** módulos completos dependentes de Django e banco, DIFF das competências 10/11/12, inteira e opus final [nao verificado].
+
+### Censo de leitores
+
+- Gate do TXT — `app/folha/export.py:912,1001`.
+- Contagem e publicação — `app/folha/fora_da_folha.py:181,230,301`.
+- Lavra do Retrato — `app/folha/retrato_folha.py:1375,1403`.
+- Portas de retenção — `app/folha/portas_retencao.py:172,198,269`.
+
+`LEI-AKITA: origem=folha/export.py::dias_ferias_com_batida, testemunha=presenca fisica e dia_das_batidas, RED=presenca_noturna+retratada+borda, quem-mais-le=classificar_export+fora_da_folha+retrato_folha+portas_retencao, juizes novos=0, padrao=Architecture Conformance Test`
+
+**Base confirmada:** `5a7e7f6c67165aa3a22b6d55a1c6550c042a6632`.
+
+**SHA256 do diff:** `5a1b8e575deb69d6f2aa488c1dccb9c90ad9f0166c0772c9a324c440cbb3112c`.
+
+Commit reservado ao wrapper, conforme a proibição expressa desta volta. [nao verificado]
 
 ## 21/12 08:22 · sessao 171134f2b893 · NOTURNO-NAO-APURADO · leitura · origem=Code
 
@@ -1918,240 +2924,4 @@ main()
 - Rubrica resolvida por empresa, contagens por destino e consulta `ExportacaoDominio` da competência 12. `app/folha/export.py:1154`, `app/folha/models.py:75`.
 - Roteiro elaborado somente por leitura. Quantidades, exportação existente e execução na sombra [nao verificado].
 
-## 21/12 08:12 · sessao 1ee39cfa5cfe · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: limpo | bloqueia 0 | fila 0 | proximo: liberar cl1d | onde: app/ponto/services/fechamento.py:319
-
-**1. Bloqueio curado.** O juiz do dia recebe `escalas_ata=None` e volta a ler os vínculos geradores das células, inclusive os do pad. O motor conserva sua alimentação explícita e seu teto. (`fechamento.py:276-290,318-324,463-464`; `turnos.py:1596-1607,1905`).
-
-- Partido: teto de 0 h, com os dois períodos preservados. (`motor_calculo_v2.py:3172`; `test_premarcacao_sem_marcos.py:314-327`).
-- Plantão: teto de 8 h preservado. (`motor_calculo_v2.py:3806`).
-- 12x36: teto de 3 h e controle de 420 minutos preservados. (`motor_calculo_v2.py:826,3024`; `test_premarcacao_sem_marcos.py:233,576-581`).
-
-Igualdade monetária integral em produção [nao verificado].
-
-**2. RED correto e mutante morto.** O teste usa a geradora encerrada em 20/10, presente na célula do pad e ausente da lista de vínculos passada à competência. Confere os papéis e a recusa tanto do juiz do dia quanto do motor. (`test_premarcacao_sem_marcos.py:243-288`). [nao verificado]
-
-- Controle: 357 testes verdes. (`x_4_placar.txt:1`). [nao verificado]
-- RED: falha nominal no teste exigido. (`x_4_placar.txt:2`). [nao verificado]
-- M_ata: falha nominal no mesmo teste. (`x_4_placar.txt:3`). [nao verificado]
-- Volta integral: 21.141 testes, zero vermelhos, zero fora da catraca, Ruff verde. (`x_5_volta.txt:1`). [nao verificado]
-
-A revisão efetivamente usada na execução do RED é identificada pelo enunciado. Sua confirmação independente [nao verificado].
-
-**3. Escopo atendido conforme a entrega.** A cura e o novo RED correspondem ao corte literal da cl1d. (`fechamento.py:319`; `test_premarcacao_sem_marcos.py:235-288`; `x_2_construtor.md:3-5,44`). O diff isolado contra a cl1c [nao verificado], pois a cópia carece de metadados Git.
-
-| Medida | Resultado | Evidência |
-|---|---:|---|
-| Dívida J | 29 | `test_contract_no_batida_date.py:173-344,409` |
-| Catraca | 47 | `test_medida_turno_do_par.py:131` |
-| B1 de `apurar_por_fatia` | 1 | `test_medida_turno_do_par.py:294` |
-
-**4. Dinheiro.** Há um caminho de alteração potencial em relação à base, decorrente da cura original da cl1. Na sobreposição A/B/A, o filtro pela jornada recupera o par de 468 minutos para D. Essa apuração alimenta o fechamento mensal e a lavratura de DiaPago. (`fechamento.py:452-455,1048-1051,1462-1469,1507-1509`; `test_composicao_de_fatias_e_total.py:335-374`).
-
-Nenhuma regressão monetária adicional identificada na cura da cl1d. Impacto monetário efetivo em produção [nao verificado].
-
-**Veredito:** o bloqueio da cl1c está resolvido e o placar fornecido satisfaz o recorte da última volta. (`fechamento.py:319`; `x_4_placar.txt:1-3`; `x_5_volta.txt:1`).
-
-## 21/12 08:12 · sessao 5e788c014c3d · ORDEM-VIVA-1912-1012 · leitura · origem=Code
-
-RESUMO: diverge 3 | proximo: colher O50, despachar as listas e corrigir as tres travas omitidas | onde: app/docs/RELATO.md:1150,1726,1689; app/docs/CORTES.md:931
-
-## Divergências de fundo — 3
-
-1. **FOLGA-TRABALHADA-RESOLVE** espera também a DIA-DA-BATIDA-JUIZ-UNICO. A ORDEM-CADASTRO-CELULA recebeu a parte das travas da COMPETENCIA, mas a dependência da DIA continua. `app/docs/RELATO.md:1726,1202`
-
-2. **ATA-X-TURNO-PAUSA** espera também a fatia da entrada única do juiz da DIA. O contrato do acusador registra expressamente essa dependência. `app/docs/RELATO.md:1689`
-
-3. **EC141** tem passo próprio de leitura e construção suspensa. A comp 01 foi decidida pelo cadastro, com nova sonda em 05/01 e eventual saldo devolvido ao Ronald. Falta explicitar essa condição na raia nova. `app/docs/CORTES.md:929,931`
-
-## Contagem e redação
-
-- A raia anterior tem efetivamente quatro obras. A nova tem onze. `app/docs/BACKLOG.md:9`; `x_1_aval_0815.txt:2`.
-- Na VAO, cabe preservar a ressalva de que o sítio `:2691` já passou para a DIA. O restante permanece na ESMERIL-V2 até o 20/20. `app/docs/BACKLOG.md:2416`
-- As menções antigas à INTERVALO na EC141 e à COMPETENCIA na FOLGA precisam ser atualizadas conforme os cortes posteriores. `app/docs/BACKLOG.md:2026,1160`; `app/docs/CORTES.md:929,931`
-
-## 1. Conferência dos fatos
-
-| Fato | Resultado | Lastro |
-|---|---|---|
-| COMPETENCIA encerrada às 02:12 | Confere. Sem pouso. | `app/docs/RELATO.md:1202` |
-| VAO estacionada | Confere, com a ressalva do sítio `:2691`. | `app/docs/BACKLOG.md:2416` |
-| NOTURNO solta desde 20/12 19:06 | Confere. | `app/docs/CORTES.md:925` |
-| e4 sobre a INTERVALO | Confere. Patch guardado sem commit, com falhas herdadas da INTERVALO. | `app/docs/RELATO.md:12643,12664` |
-| P14 e O38 pousadas | Confere. Às 03:06 e 03:55, respectivamente. | `app/docs/BACKLOG.md:1143,1500` |
-| ABSOLVIDA e BUG-ORFAO no emissor | Confere a origem da cura. | `app/docs/RELATO.md:1772,1926` |
-| ORDEM-CADASTRO sem PROXIMO | O anexo x_3 omite esse arquivo. Inexistência em produção [nao verificado]. | |
-| `!` da NOTURNO | Existe. A reconstrução está autorizada dentro do escopo dos cortes citados. | `app/docs/PROMPTS.md:2838`; `app/docs/CORTES.md:755,766` |
-
-Quanto à O50, o erro do módulo inexistente e o relançamento das 00:44 estão registrados. O `bloqueia 0` das 00:50, a ausência do novo `r.rc` e sua causa dependem do dado do aval e do laudo original [nao verificado]. `app/docs/RELATO.md:1133,1150`
-
-## 2. LOTE — solta
-
-Nenhum dos 16 sítios registrados da DIA fora do motor pertence a `validacao.py` ou `materializacao.py`. Também não aparece interseção com os escopos documentados da O50, c420 e RF2b. `app/docs/RELATO.md:1172,1124`; `app/docs/CORTES.md:931,932`
-
-O juiz que o contrato da LOTE consome já existe. `app/docs/RELATO.md:1720`; `app/ponto/turnos.py:3070`
-
-**Nenhum grupo da DIA demonstrado como impedimento.** A exclusividade dos dois arquivos no contrato da LOTE e os diffs completos das obras em voo ficam [nao verificado].
-
-## 3. BUG-ORFAO — entrada única
-
-A fatia é **MOTOR-LE-O-TURNO**, incorporada como k/N da DIA-DA-BATIDA-JUIZ-UNICO. Unifica a entrada do juiz usada pelo espelho, fechamento e C9, com os casos da MOTOR como portão.
-
-Estado: pendente, depois das classes fora do motor e antes dos 14 sítios do motor. `app/docs/CORTES.md:855-856,928`; `app/docs/RELATO.md:1192`
-
-Os dois sítios de `disputa_emissao.py` estão registrados na dívida J. A atribuição específica ao grupo (a) consta do aval fornecido, com seu contrato integral [nao verificado]. `app/ponto/tests/test_contract_no_batida_date.py:172-174`
-
-## 4. A-TELA-PARTE-2 — continua travada
-
-A leitura `at1`, colhida às 19:27, decidiu que o botão Resolver dia e o texto do calendário dividem juiz com a FOLGA, tornando A-TELA uma fatia posterior ao pouso dela. `app/docs/RELATO.md:3595`
-
-O contrato da FOLGA exige precisamente a alteração da oferta desse botão. O código concentra a decisão em `resolver_dia_oferecido`, consumida pelo calendário e pelo template. `app/docs/BACKLOG.md:1160,2187`; `app/colaboradores/services/calendario.py:93-105,897-901`; `app/templates/colaboradores/partials/_calendario_grade.html:154`
-
-Dossiê original em `logs/` [nao verificado].
-
-## 5. Travas da raia nova
-
-| Obra | Travada por | Lastro |
-|---|---|---|
-| DIA-DA-BATIDA-JUIZ-UNICO | Pré-requisito: colheita cl1d, grupos em curso e vaga para os restantes. | `app/docs/RELATO.md:1246`; `app/docs/CORTES.md:931` |
-| O50-CELULA-APOS-DESLIGAMENTO | Nada para colher pelo laudo, conforme item (1). | `x_1_aval_0815.txt:3`; `app/docs/RELATO.md:1150` |
-| NOTURNO-NAO-APURADO | Vaga de construtor. Lista liberada. | `app/docs/CORTES.md:925`; `x_1_aval_0815.txt:4` |
-| LOTE-CONHECE-A-IRMA | Vaga. | `app/docs/RELATO.md:1172,1246` |
-| ABSOLVIDA-PELA-FOLGA | Pré-requisito: grupo (a) da DIA. | `x_1_aval_0815.txt:6`; `app/docs/RELATO.md:1772` |
-| BUG-ORFAO-COM-PAR | Pré-requisito: grupo (a) e entrada única da DIA. | `x_1_aval_0815.txt:6`; `app/docs/CORTES.md:856` |
-| ORDEM-CADASTRO-CELULA | Vaga. | `app/docs/BACKLOG.md:2217`; `app/docs/CORTES.md:931` |
-| FOLGA-TRABALHADA-RESOLVE | Pré-requisito: ORDEM-CADASTRO-CELULA e DIA. | `app/docs/RELATO.md:1202,1726` |
-| A-TELA-PARTE-2 | Pré-requisito: FOLGA. | `app/docs/RELATO.md:3595` |
-| ATA-X-TURNO-PAUSA | Pré-requisito: NOTURNO e entrada única da DIA. | `x_1_aval_0815.txt:8`; `app/docs/RELATO.md:1689` |
-| EC141-JORNADA-42H-1012-1110 | Pré-requisito: roteiro da lista DP. Lei: construção suspensa, ressonda em 05/01. | `app/docs/RELATO.md:1246`; `app/docs/CORTES.md:929,931` |
-
-As travas declaradas mortas conferem. A jan4 encerrou sem pouso, a INTERVALO encerrou e a COMPETENCIA transferiu K1 à ORDEM-CADASTRO. `app/docs/RELATO.md:1146,1202`; `app/docs/CORTES.md:925`
-
-## 6. Colisão com a lei
-
-Nenhuma colisão demonstrada, respeitados os limites seguintes.
-
-- **PRECEDENCIA:** SELOS-LENTOS, B3, ESMERIL e PISTA-PESO conservam prioridade nas vagas elegíveis. `app/docs/CORTES.md:843`
-- **PROIBIDOS:** motor somente no `!` específico. Exportada, escala e vínculo sujeitos à PARADA 2. As listas seguem liberadas. `CLAUDE.md:119,190-193`
-- **PETREA:** c420 exige mão única, opus final e `APROVA-DIFF`, já registrados no despacho. `CLAUDE.md:301-303`; `app/docs/RELATO.md:1245`
-- **VAGAS:** duas, conforme configuração da cópia. `bin/codex_vagas.conf:1`
-- **L-117:** as correções decorrem dos contratos e cortes existentes. `app/docs/LEIS.md:140`
-
-**Limite da conferência:** laudos originais, diffs das cópias em voo, contagens atuais de produção e arquivos de `logs/` [nao verificado]. Nenhum arquivo foi alterado.
-
-## 21/12 08:10 · sessao 98d982ab14f3 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-**Cura B1 entregue na cópia autorizada**, sobre a base `5a7e7f6c67165aa3a22b6d55a1c6550c042a6632`, nos nove arquivos previstos.
-
-### Resultado
-
-- **Disputa:** a cobrança segue o dia do turno julgado, inclusive quando ambas as batidas ocorrem na madrugada seguinte. `app/chamados/services/disputa_emissao.py:810`
-- **Grade e vigia:** as sobras seguem o mapa por identidade da batida, inclusive nas bordas da janela. `app/escala/utils.py:1970`, `app/ponto/services/vigia_pareador_celula.py:90`
-- **Catracas:** dívida J de **30 para 27**. Pareadores permanecem em 9 e derivações de dia passam de 47 para 46. `app/ponto/tests/test_contract_no_batida_date.py:406`, `app/core/tests/test_medida_turno_do_par.py:133`
-
-### RED e mutantes
-
-Execução em memória, com os corpos reais do código e alimentação controlada.
-
-| Execução | Falhas | Erros | RC |
-|---|---:|---:|---:|
-| Base | 11 | 0 | 1 |
-| Cura | 0 | 0 | 0 |
-| Disputa pela data civil | 2 | 0 | 1 |
-| Grade pela data civil | 10 | 0 | 1 |
-| Sobra alinhada pela data civil | 2 | 0 | 1 |
-| Reconciliação pela data civil | 2 | 0 | 1 |
-| Vigia pela data civil | 1 | 0 | 1 |
-| Supressão do mapa julgado | 10 | 0 | 1 |
-| Supressão da publicação em lote | 5 | 0 | 1 |
-| Supressão da publicação avulsa | 5 | 0 | 1 |
-
-Testemunhas em `app/chamados/tests/test_cross_meianoite_nucleo.py:58`, `app/escala/tests/test_razao_sobra_fonte.py:85` e `app/ponto/tests/test_vigia_pareador_celula.py:17`.
-
-As duas catracas passaram em memória, **54 testes verdes**, com os detectores e critérios originais. `app/core/tests/test_medida_turno_do_par.py:519`, `app/ponto/tests/test_contract_no_batida_date.py:427`
-
-### Censo de leitores
-
-Disputa, cartório, fechamento, espelho, calendário, PDF, simulação e reconciliador da grade. `app/chamados/services/disputa_emissao.py:879`, `app/ponto/services/cartorio.py:1388`, `app/ponto/services/fechamento.py:600`, `app/ponto/services/espelho.py:512`, `app/colaboradores/services/calendario.py:447`, `app/relatorios/pdf_espelho.py:280`, `app/ponto/services/simular_dia.py:7`, `app/ponto/management/commands/reconciliar_grade.py:117`
-
-`LEI-AKITA: origem=disputa_emissao.py:786 e escala/utils.py:1960, testemunha=dia_das_batidas e Turno.data_turno, RED=DiaDaCobrancaTest/DiaDaSobraTest/VigiaDiaJulgadoTest, quem-mais-le=censo acima, juizes novos=0, padrao=juiz unico`
-
-### Pendências de certificação
-
-- Ruff indisponível no ambiente. Sintaxe dos nove Python e `git diff --check` passaram.
-- Módulos Django completos bloqueados pela ausência de `django.test`. [nao verificado]
-- DIFF monetário das competências 10, 11 e 12 depende do banco, vedado neste despacho. [nao verificado]
-- Commit reservado ao wrapper pela proibição expressa de `git commit`. SHA do commit final e homologação Code/opus [nao verificado]. [nao verificado]
-
-**Perguntas de lei abertas: 0.**
-
-## 21/12 08:10 · sessao 58e8d3992337 · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
-
-RESUMO: achado | proximo: identificar nominalmente os 5 dias de 5 colabs da comp 12 para lançamento pelo DP | onde: x_2_medida.txt:21,28
-
-### (a) Contagem confirmada
-
-Na competência 12/2026, a medida registra:
-
-- 7 dias com pares fora da ordem, envolvendo 6 colaboradores.
-- **5 dias sem veredito humano, de 5 colaboradores distintos.**
-- 2 dias com veredito humano.
-- 5 de 5 dias-alvo medidos.
-
-`x_1_contrato_ft6.md:21`, `x_2_medida.txt:21,28`.
-
-A ausência de veredito humano da célula e o estado da decisão de HE são perguntas diferentes. O estado individual da HE está [nao verificado]. `app/ponto/portas/he.py:178-189`.
-
-### (b) Lista do DP — 21/11 a 20/12/2026
-
-| Caso | ID colab | Data | Minutos devidos | Rubrica | Unidade |
-|---|---|---|---|---|---|
-| 1 | [nao verificado] | [nao verificado] | [nao verificado] | 0200* | Horas decimais |
-| 2 | [nao verificado] | [nao verificado] | [nao verificado] | 0200* | Horas decimais |
-| 3 | [nao verificado] | [nao verificado] | [nao verificado] | 0200* | Horas decimais |
-| 4 | [nao verificado] | [nao verificado] | [nao verificado] | 0200* | Horas decimais |
-| 5 | [nao verificado] | [nao verificado] | [nao verificado] | 0200* | Horas decimais |
-
-Os cinco registros são posições na lista pendente de identificação. Os anexos fornecem contagens e totais financeiros agregados. `x_2_medida.txt:21,28,65-77`.
-
-\* Rubrica padrão da folga trabalhada remunerada a 100%. O enquadramento individual e a configuração efetiva da rubrica por empresa estão [nao verificado]. `app/folha/migrations/0008_folga_trabalhada_rubrica_200.py:1-10`, `app/folha/export.py:1154-1161`.
-
-**Caminho do dinheiro no código**
-
-- Motor: `resultado.periodos_ft`, campo `minutos_trabalhados`. `app/ponto/motor_calculo_v2.py:2752-2778`.
-- Partição pela escala certa, feriado e regime. `app/ponto/calculador/regras.py:370-455`.
-- Fechamento: `horas_folga_trabalhada = round(soma_minutos / 60, 2)`. `app/ponto/services/fechamento.py:1243-1244`.
-- Exportação: evento `folga_trabalhada_diurna`, rubrica padrão 200, formatada como 0200, em horas centesimais no TXT. `app/folha/export.py:34-45,458-460,840-849`.
-
-**Regra aplicável, conforme registrada na cópia**
-
-- Repouso trabalhado sem compensação: remuneração em dobro, conforme CLT art. 67, Lei 605/49 e Súmula 146, com L-086. `app/docs/FILA.md:19`, `app/docs/LEIS.md:120`.
-- Folga com escala certa: adicional de 100%. Sem escala certa, no caso de folga comum, as horas entram em trabalhadas sem esse adicional. `app/ponto/calculador/regras.py:370-377`, `app/ponto/services/fechamento.py:1243-1252`.
-- Noturno e intrajornada devidos seguem suas regras próprias, inclusive CLT arts. 71 e 73, CCT cl. 38-d quando aplicável, L-036 e L-084. `app/ponto/services/dia_pago.py:215-244`, `app/docs/LEIS.md:86,118`, `app/docs/PROMPTS.md:299`.
-
-**Limite da medida financeira**
-
-| Indicador da ordenação simulada | Delta em minutos | Fonte |
-|---|---:|---|
-| Horas trabalhadas, líquido | +548,4 | `x_2_medida.txt:77` |
-| Empresa 2 — rubrica 200 | 0 | `x_2_medida.txt:67` |
-| Empresa 2 — rubrica 243 | −49,8 | `x_2_medida.txt:68` |
-| Empresa 3 — rubrica 200 | −49,2 | `x_2_medida.txt:70` |
-
-O acréscimo de 548,4 minutos em trabalhadas é uma diferença agregada da simulação, envolvendo três colaboradores. Os minutos efetivamente lançáveis para cada um dos cinco casos estão [nao verificado]. `x_2_medida.txt:77`.
-
-### (c) Risco de pagamento duplicado
-
-**Existe risco.** A cura permitirá corrigir os pares mediante ato administrativo, e a autorização de HE pode liberar os minutos bloqueados pela L-097 e disparar novo cálculo da competência. `app/docs/BACKLOG.md:1160`, `app/ponto/motor_calculo_v2.py:1627-1629,1656-1675`, `app/ponto/portas/he.py:249-251`.
-
-O DP deve conciliar o lançamento manual com a rubrica posteriormente apurada, por colaborador e dia, antes do pagamento. A L-095 exige uma única lavratura financeira, e o exportador mantém a folga separada das demais HE para evitar duplicidade. `app/docs/LEIS.md:115`, `app/folha/export.py:454-460`.
-
-### (d) A competência 12 já foi exportada?
-
-- **Na medida fornecida:** nenhum dos sete dias com pares fora da ordem estava entregue ou protegido. `x_2_medida.txt:21`.
-- **Exportação vigente da competência inteira, no momento atual:** [nao verificado]. A confirmação depende do registro `ExportacaoDominio` vigente por empresa, mês e ano, consultado pela autoridade K6. `app/folha/export.py:668-709`.
-
-**Pendência para o DP:** obter os cinco pares `(colaborador_id, data)`, suas batidas, minutos apurados, estado da HE e rubrica efetiva. Esses dados individuais estão [nao verificado].
-
-_6085 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6089 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
