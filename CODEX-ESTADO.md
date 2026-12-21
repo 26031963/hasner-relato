@@ -1,7 +1,60 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 07:47** · publicado em **21/12/2026 07:48** (UTC-3)
+> Ultima resposta processada: **21/12/2026 07:49** · publicado em **21/12/2026 07:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 07:49 · sessao 89d5ddc0a883 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 1 (ambiente de teste) | proximo: Code executar RED-CERTO | onde: app/manage.py:11
+
+Cura aplicada em [fechamento.py:319](ponto/services/fechamento.py:319). O juiz do dia recebe `escalas_ata=None`. O motor conserva sua carga explícita e seu teto (`fechamento.py:463-464`).
+
+O [RED](ponto/tests/test_premarcacao_sem_marcos.py:235) protege os papéis e a recusa quando a geradora da véspera está fora da competência.
+
+**Resultados**
+
+| Verificação | Resultado |
+|---|---|
+| Ruff 0.17.4, disponível no cache local | All checks passed! |
+| Compilação dos dois arquivos | OK |
+| J (`test_contract_no_batida_date.py:409`) | 29, zero divergências |
+| Catraca (`test_medida_turno_do_par.py:131`) | 47 |
+| B1 de `apurar_por_fatia` | 1 |
+
+**RED e mutante**
+
+Comando executado antes da cura, depois da cura e com o mutante:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py test ponto.tests.test_premarcacao_sem_marcos.PremarcacaoSemMarcosTest.test_RED_fechamento_juiz_do_dia_le_geradora_da_vespera_fora_da_competencia --settings=config.settings.base --noinput
+```
+
+As três execuções retornaram rc 1:
+
+```text
+ModuleNotFoundError: No module named 'django.core'
+```
+
+Vermelho pela regra, verde após a cura e morte do mutante **[nao verificado]**. [nao verificado]
+
+Mutante aplicado e revertido: [nao verificado]
+
+```diff
+-                                  colab.pk, escalas_ata=None)
++                                  colab.pk, escalas_ata={colab.pk: escalas})
+```
+
+Os quatro módulos solicitados também foram chamados e pararam na mesma importação (`app/manage.py:11`).
+
+**Entrega para o commit** [nao verificado]
+
+Base: `8e9537b4260c9ff0fc2bbebcf1a0febcc862234e`. Diff nos dois arquivos autorizados. O commit fica pendente pela proibição expressa do wrapper.
+
+```text
+DIA cl1d: restaura a leitura das geradoras das células pelo juiz do dia
+
+LEI-AKITA: origem=app/ponto/services/fechamento.py::apurar_por_fatia, testemunha=ata do dia com os vinculos das celulas (turnos.py:1600-1604), RED=test_RED_fechamento_juiz_do_dia_le_geradora_da_vespera_fora_da_competencia, quem-mais-le=fechamento.py:1048 e espelho.py:1224, juizes novos=0, padrao=juiz unico
+```
 
 ## 21/12 07:47 · sessao 89168ea3876e · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -2088,14 +2141,4 @@ A prioridade é resolver os oito retornos de pausa positivos do juiz, incluindo 
 
 A investigação deve começar pela guarda de `app/ponto/turnos.py:1283-1286` e pelo reconhecimento de pausa em `app/ponto/turnos.py:1472-1499`. A confirmação dos predicados efetivamente acionados exige os marcos e papéis da ata ausentes do anexo. [nao verificado]
 
-## 21/12 01:56 · sessao cdd547bc2c12 · - · - · origem=Ronald (tmux)
-
-**C — por tipo de escala.** Projete todos os `TipoEscala` do catálogo global, utilizando um `EscalaColaborador` exclusivamente em memória, sem persistência. Para ciclos 12×36 e 24×48, simule respectivamente as duas e três fases possíveis. Para cada fase, consulte `eh_dia_trabalho` e `minutos_previstos_do_dia`, acumulando minutos e repousos somente quando todos os dias tiverem resposta. O intermitente fica indeterminado como carga contratual semanal. `app/escala/models.py:952–1004,1216,1399–1523`, `app/escala/utils.py:2395–2480`, `app/ponto/calculador/regras.py:366`.
-
-Conte os colaboradores atualmente ativos das empresas 2, 3 e 4 por meio de `vinculos_do_dia_carregado`, cuja autoridade também é usada na lista de tipos da aplicação. O universo global permite apresentar tipos com zero ativos no recorte. `app/escala/alimentacao.py:332–345`, `app/escala/views.py:126–131,166–186`, `app/colaboradores/models.py:323`.
-
-**B — repousos.** Considere trabalhado o dia publicado em `dia_da_jornada` com minutos trabalhados positivos ou minutos positivos fora da janela. Turno aberto, anomalia, ausência de batidas em dia previsto sem cobertura ou cadastro desconhecido deixam o resultado parcial. Pela célula, `trabalha=False` confirma repouso previsto, `True` confirma trabalho previsto e `None` ou célula ausente deixa a resposta indeterminada. `app/ponto/motor_calculo_v2.py:230–236,1325–1335,2780–2792`, `app/ponto/services/espelho.py:250,1031`, `app/ponto/services/efeito_ausencia.py:11–24,28,51–65`, `app/escala/models.py:1844–1847`.
-
-A execução da nova projeção no Django de produção está [nao verificado].
-
-_6057 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6058 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
