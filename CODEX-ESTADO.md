@@ -1,7 +1,189 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 21:16** · publicado em **20/12/2026 21:16** (UTC-3)
+> Ultima resposta processada: **20/12/2026 21:24** · publicado em **20/12/2026 21:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 21:24 · sessao 661131520a75 · TRAVA-DA-VM-POR-CHEGADA · leitura · origem=Code
+
+RESUMO: confere | proximo: cancelar medida_f21c e preservar volta_i7 | onde: app/docs/BACKLOG.md:2935 e app/docs/BACKLOG.md:2738
+
+### 1. INTERVALO-PRE-ASSINALADO-CONTRATO — CANCELAR
+
+- FECHADA sem pouso desde 19:06. `app/docs/BACKLOG.md:2935`, `app/docs/CORTES.md:920`.
+- `roda_31b` concluiu a medida às 21:03, com a lista do DP completa, segundo `x_2_estado.txt:36`. A correspondente linha no RELATO está [nao verificado].
+- A `medida_f21c` aguardava `host_cj5`, também superada. `app/docs/RELATO.md:802`, `x_2_estado.txt:30`.
+- Nenhum consumidor de `medida_f21c/r.rc` localizado na cópia. As quatro obras dependentes foram liberadas. `app/docs/RELATO.md:776`. Consumidores externos à cópia [nao verificado].
+
+### 2. BO-ROTULO-FILA-DO-VERIF-RF2 — NÃO CANCELAR
+
+- A C6 fechou com os pousos `f14753762` e `464118b3a`. A RF2 é a obra posterior, ainda ABERTA. `app/docs/BACKLOG.md:2737-2738`, `app/docs/RELATO.md:1166,1309`.
+- A i7 foi construída sobre i6 + rq5. A REABRIR encerrou sem pouso. `app/docs/RELATO.md:1488,1497,790`.
+- A recomposição sem REABRIR registrada às 19:33 pertence à P14, conforme `app/docs/RELATO.md:791`. Recomposição equivalente da i7 ou fatia posterior [nao verificado].
+- A i7 permanece como caminho registrado da RF2, com `verif_i7` encadeado. Sua base precisa de recomposição, mas a substituição ainda carece de confirmação. `x_2_estado.txt:73-76`.
+
+### 3. Trava
+
+O titular registrado é **VINCULO-DE-HOJE-FORA-DO-CENSO/volta_pr7**, PID **1659835**, desde 20:49:34. Nenhum dos dois candidatos figura como titular. `x_2_estado.txt:24`, `bin/trava_teste.sh:28,35-41`.
+
+### 4. Cancelamento autorizado
+
+| Job | PID identificado | Decisão |
+|---|---:|---|
+| medida_f21c | 3333784 | Cancelar |
+| volta_i7 | 1659797, 1659801 | Preservar |
+
+Fonte: `x_2_estado.txt:8-9,22`. Outros descendentes do PID 3333784 [nao verificado].
+
+Linha proposta para o RELATO, após o cancelamento efetivo:
+
+```text
+- HH:MM superado INTERVALO-PRE-ASSINALADO-CONTRATO medida_f21c/r.rc (obra fechada sem pouso pelo INTERVALO-ENCERRA-PELA-MEDIDA-V2-2012-1850, lista DP concluida pela roda_31b)
+```
+
+Fundamento: `app/docs/CORTES.md:920`, `x_2_estado.txt:36`. Horário e rc efetivos [nao verificado].
+
+
+
+## 20/12 21:23 · sessao 2aae6bff93b7 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
+
+RESUMO: diverge | proximo: acertar o alcance do corte e reconferir antes do construtor_m10 | onde: app/colaboradores/services/vinculo.py:757
+
+A opção (A) é compatível com a precedência das obras. A divergência está na lista incompleta das origens e na necessidade de explicitar a intervenção na porta de transferência para resolver B2. `app/docs/BACKLOG.md:2217` `app/colaboradores/services/colaborador.py:152-161`
+
+**Base conferida:** a cópia antecede a implementação descrita na m9. K9 ainda compõe exportação e holerite, e a regeneração consulta a lavra antes do atomic. A identidade do commit `f309e69d1` está [nao verificado]. Uso os anexos para os achados específicos da m9. `app/folha/export.py:728-740` `app/ponto/portas/celula.py:248-267`
+
+## 1. As cinco origens
+
+| Origem | Conferência na cópia |
+|---|---|
+| Salvar calendário | Confere. Trava vínculo e células antes da regeneração. `app/escala/folgas.py:667-688` |
+| Trocar calendário | Confere. Grava vínculo antes de sincronizar a fotografia. `app/colaboradores/services/vinculo.py:490-493` |
+| Fechar vigência | Confere. UPDATE anterior à regeneração. `app/colaboradores/services/vinculo.py:668-692` |
+| Restaurar snapshot | Confere. Travas explícitas de vínculo e células. `app/colaboradores/services/vinculo.py:1053-1071` |
+| Propagar template | Confere. Percorre vínculos ativos e vínculos com células futuras. `app/escala/services/cadastro_tipo.py:341-372` |
+
+**Omissão objetiva:** x_2 reúne fechar **e reabrir vigência** na mesma família. O corte cita somente o fechamento. A reabertura também executa UPDATE antes da regeneração, dentro do atomic. Acrescentar `app/colaboradores/services/vinculo.py:757-780` à quarta família do x_2, mantendo cinco famílias.
+
+**Exaustividade das cinco origens:** há outros caminhos na cópia que merecem resposta antes de fechar o alcance.
+
+- Propagação da marca de feriado do posto. Abre atomic, grava vínculo e chama regeneração. `app/colaboradores/services/feriado_do_posto.py:364-372` `app/colaboradores/services/vinculo.py:928-952`
+- Alteração de município do posto. Regenera vários vínculos dentro do ato de cadastro. `app/colaboradores/services/estrutura.py:66-79` `app/colaboradores/services/vinculo.py:989-998`
+- Alteração e exclusão de feriado. O signal alcança a mesma porta que seleciona células sob trava antes da regeneração. `app/core/signals.py:28-43` `app/ponto/services/cadastro_futuro.py:52-66,94-96`
+
+A cobertura desses caminhos na m9 está [nao verificado]. O contrato precisa demonstrar por que estão cobertos ou excluí-los com fundamento.
+
+## 2. Os cinco bloqueios
+
+| Bloqueio | Cabe somente nas cinco origens de (A)? | Cura exigida |
+|---|---|---|
+| **B1 — espera circular** | **Sim**, para o contraexemplo do calendário. | Adquirir previamente todas as Empresas pertinentes, reler e só então travar vínculo e célula. `app/escala/folgas.py:649-688` `app/ponto/services/cadastro_futuro.py:30-33` |
+| **B2 — transferência** | **Não.** | A transferência precisa adquirir Empresa de origem e destino, em PK crescente, antes da trava do colaborador que já existe. A porta atual consegue gravar a filiação sem essa serialização. `app/colaboradores/services/colaborador.py:84-91,152-161` `app/colaboradores/views.py:1432,1461` |
+| **B3 — publicador** | **Não.** | Resolver o conjunto completo de Empresas antes dos colaboradores. Se a releitura revelar outra Empresa, recompor o atomic. O publicador é uma borda própria. `app/holerite/management/commands/processar_lote_holerite.py:124-131` |
+| **B4 — identidade legada** | **Não.** | Identidade estável nos novos registros. Legadas sem titular demonstrável seguem para conferência do DP, preservando a cabeça e a cobertura. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:112-140` |
+| **B5 — abandono** | **Não.** | Reler filiação sob serialização e consultar o juiz pela competência do fato antes de criar a ausência adicional. `app/ponto/management/commands/marcar_abandono_provisorio.py:71-105` |
+
+B2–B5 podem integrar a cura funcional da COMPETENCIA-PAGA-UM-JUIZ sem antecipar a ordenação integral dos Colaboradores. Contudo, B2 exige explicitar a aquisição de Empresa na transferência, uma borda exterior às cinco citadas. B3 exige corrigir a aquisição das Empresas no publicador. O desenho desses dois reparos consta do x_4, seção 3. Sua implementação na m9 está [nao verificado]. [nao verificado]
+
+B3 admite correção na coordenação do publicador. Deve preservar a empresa impressa no documento e evitar alteração do motor. `app/holerite/motor.py:409-411,489-513`
+
+## 3. Citações e D1
+
+| Citação | Veredito |
+|---|---|
+| MAPA-TRAVAS, mãe da ORDEM-CADASTRO-CELULA pela f1 | **Confere.** `app/docs/BACKLOG.md:2216-2217` |
+| 15 colabs e 106 dia-colab | **Confere**, expressamente contrafactuais da f1. `app/docs/BACKLOG.md:2217` |
+| Precedência após o pouso da COMPETENCIA-PAGA | **Confere.** `app/docs/BACKLOG.md:2217` |
+| ENTRADA-COM-APETITE-V2 item (5) | **Confere.** Teto escrito no contrato. Estourado, reduzir ao que cabe ou encerrar pela saída do item (3). `app/docs/CORTES.md:922` |
+
+**D1** é a decisão técnica das 18:30 de 20/12. A regeneração da frota sem cobrança viva recebe a trava adicional de Empresa, preservando a ausência de trava adicional de Colaborador. A decisão protege o selo c30 e o mutante `regen_trava_sem_cobranca`. `app/docs/RELATO.md:745`
+
+O assert exato do c30 na cópia está em `app/ponto/tests/test_e4b_c5_sem_banco.py:1504-1506`.
+
+## 4. Lei viva
+
+- **L-117:** confere. Trata-se de corte literal de precedência e escopo, sem necessidade de L-NNN nova. `app/docs/LEIS.md:140` `CLAUDE.md:207-211`
+- **PARADA 2:** confere, desde que preservada a proibição de tocar motor, gravado de exportada ou dado de escala/vínculo sem `!`. `CLAUDE.md:189-192`
+- **PRINCIPIO:** os cinco bloqueios precisam de certificação. Uma redução que deixe bug estrutural provado no caminho impede o pouso. `CLAUDE.md:158-174` [nao verificado]
+- **MENOS-E-MAIS:** a antecipação parcial é coerente com curar na origem e reutilizar as travas existentes. A pendência de identidade histórica deve aproveitar a saída existente do DP. `CLAUDE.md:175-180` `app/folha/export.py:599-665` `app/docs/LEIS.md:124`
+
+O impacto real dos cinco bloqueios em colaboradores, dias, minutos e dinheiro exportado está [nao verificado]. Os números da f1 pertencem à ORDEM-CADASTRO-CELULA. `app/docs/BACKLOG.md:2217`
+
+## 5. Registros propostos
+
+### BACKLOG
+
+`app/docs/BACKLOG.md:2552`, célula ESTADO identificada pelo escritor `bin/backlog_estado.py:47-59`.
+
+Texto integral proposto, com preservação das condições vigentes e do teto, em 277 caracteres contando os espaços externos:
+
+```text
+LU2-06 16/11: comp 10 emp2/3/4 PAGA (admin, trilha, desfazivel). Pouso so apos espinha chamados/models.py:364 e fio.py:815. Lateral tela+sombra 1.134/620. TETO M10-2120: a m10 e mais uma volta de verificador. Estourado, reduzir ao que cabe ou encerrar pela saida do item (3).
+```
+
+Preservar o histórico no RELATO conforme L-109. `app/docs/LEIS.md:137`
+
+### CORTES
+
+Próxima linha da tabela, `app/docs/CORTES.md:923`, após o item de apetite em `:922`, seguindo o formato declarado em `:394-395`.
+
+Minuta do registro, sujeita ao acerto do texto literal com Ronald:
+
+```markdown
+| **COMPETENCIA-M10-OPCAO-A-2012-2120** | 2026-12-20 21:20 | conferencia diverge: aguarda acerto do alcance e reconferencia | COMPETENCIA-PAGA-UM-JUIZ | aval Ronald: COMPETENCIA-M10-OPCAO-A-2012-2120 -- corte Ronald; resposta (A); antecipacao parcial da aquisicao de Empresa, com releitura e D1 preservado; teto: a m10 e mais uma volta de verificador. |
+```
+
+A coluna da frase deverá receber o literal integral do corte corrigido. `app/docs/CORTES.md:394,920-922`
+
+### RELATO
+
+Proposta de registro da revisão de apetite, conforme `app/docs/CORTES.md:922`:
+
+> COMPETENCIA-PAGA-UM-JUIZ: revisão ENTRADA-COM-APETITE-V2. Teto Ronald: a m10 e mais uma volta de verificador. Conferência diverge na cobertura das origens e na explicitação da borda da transferência. Retorna ao chat. Segue a fila independente.
+
+## 6. Brief do construtor_m10
+
+**Despacho condicionado à reconferência do corte.** `CLAUDE.md:204-225`
+
+**ARQUIVOS:**
+
+- `app/escala/folgas.py`
+- `app/colaboradores/services/vinculo.py`
+- `app/escala/services/cadastro_tipo.py`
+- `app/ponto/services/cadastro_futuro.py`
+- `app/ponto/portas/celula.py`
+- `app/colaboradores/services/colaborador.py`
+- `app/holerite/management/commands/processar_lote_holerite.py`
+- `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py`
+- `app/ponto/management/commands/marcar_abandono_provisorio.py`
+- `app/folha/tests/test_consumidores_competencia_paga.py` — existência na m9 conforme x_3, [nao verificado] na cópia.
+
+Reutilizar `travar_entrega` e `exigir_entrega_travada`, com aquisição de todas as Empresas pertinentes antes das travas de vínculo e célula. `app/folha/export.py:599-665`
+
+### RED por origem
+
+Cada RED deve testemunhar concorrência real, falhando pela inversão da aquisição da Empresa. O controle deve concluir os dois atos e preservar D1. `CLAUDE.md:22-25` `app/docs/RELATO.md:745`
+
+| Caso | Motivo certo do vermelho |
+|---|---|
+| R1 — salvar calendário multiempresa | Trava vínculo/célula de qualquer titular antes de completar as travas das Empresas pertinentes. `app/escala/folgas.py:649-688` |
+| R2 — trocar calendário do vínculo | UPDATE do vínculo antecede a trava de Empresa. `app/colaboradores/services/vinculo.py:488-493` |
+| R3 — fechar e reabrir vigência, em dois subcasos | UPDATE de fechamento ou reabertura antecede a trava de Empresa. `app/colaboradores/services/vinculo.py:668-692,757-780` |
+| R4 — restaurar snapshot | Trava de vínculo ou célula antecede a de Empresa. `app/colaboradores/services/vinculo.py:1053-1071` |
+| R5 — propagar template multiempresa | Regeneração de um titular inicia antes da aquisição do conjunto das Empresas, incluindo titulares com células futuras. `app/escala/services/cadastro_tipo.py:341-372` |
+
+### Cinco certificações
+
+- **B1:** calendário × edição de feriado, ambos concluindo sem inversão. `app/escala/folgas.py:667-688`
+- **B2:** transferência concorrente A aberta → B paga, sem regenerar pela guarda obsoleta de A. `app/colaboradores/views.py:1432-1461`
+- **B3:** publicadores concorrentes multiempresa, com transferência intercalada, sem aquisição tardia de Empresa. `app/holerite/management/commands/processar_lote_holerite.py:124-131`
+- **B4:** renomeação, homônimo e reutilização de nome, sem supressão ou duplicação silenciosa de dias. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:112-140`
+- **B5:** transferência entre seleção e guarda do abandono, consultando K10 da filiação válida. `app/ponto/management/commands/marcar_abandono_provisorio.py:71-105`
+
+**Preservar os selos:** c30 sem trava adicional de Colaborador e E2 com teto de quatro consultas. `app/ponto/tests/test_e4b_c5_sem_banco.py:1504-1506` `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:320-335`
+
+**PROIBIDO:** lei nova, antecipação da ordenação integral dos Colaboradores, alterações de motor ou de gravado protegido, alteração de dado de escala/vínculo sem `!`, afrouxamento de selos, derivador paralelo e ampliação autônoma do escopo. `CLAUDE.md:11-28,189-192` `app/docs/BACKLOG.md:2217`
+
+**PRONTO:** cinco famílias com RED pelo motivo certo, reabertura incluída, cinco bloqueios certificados e teto no contrato e RELATO. A cobertura das demais bordas deve ser resolvida pela reconferência. Execução dos REDs, mutantes e suíte [nao verificado]. [nao verificado]
 
 ## 20/12 21:16 · sessao 516e0379eda4 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
 
@@ -2979,40 +3161,4 @@ O registro vigente confirma abertura da jan4 sobre a main após encerramento da 
 
 Nenhum acesso ao banco ou modificação de arquivo realizada.
 
-## 20/12 20:58 · sessao 35934b522c30 · - · - · origem=Ronald (tmux)
-
-**Parecer: pergunta de fronteira ao Ronald.**
-
-- A antecipação necessária é somente a aquisição do conjunto de Empresas, em ordem crescente, nas origens dos atos compostos antes de vínculo/célula. A ordenação global dos Colaboradores permanece atribuída à ORDEM-CADASTRO-CELULA, que está expressamente programada para depois desta obra. `app/docs/BACKLOG.md:2216-2217`
-- Corrigir apenas o calendário seria insuficiente. A troca do calendário pelo vínculo grava o vínculo antes de chamar a mesma sincronização, inclusive em lote multiempresa sob um único atomic. `app/colaboradores/services/vinculo.py:478-493`, `app/escala/views.py:627-651`
-- A restauração de snapshot também adquire vínculo e célula antes da regeneração, sendo alcançável pela recusa de escala. `app/colaboradores/services/vinculo.py:1053-1071`, `app/chamados/services/acoes_chamado.py:127-149`
-- L-001/L-002, LEI-AKITA 6, L-099 e L-113 determinam a cura estrutural na origem e a proteção dos valores. A atribuição dessa parcela a uma obra anterior exige resolver a ordem expressa no BACKLOG pelo rito da LEI-PELO-CODEX. `CLAUDE.md:11-25`, `CLAUDE.md:204-211`, `app/docs/LEIS.md:124`, `app/docs/LEIS.md:160-161`
-
-**Pergunta proposta:** autoriza antecipar somente Empresa antes das travas nas origens compostas para a m10, preservando D1, ou determina o pouso da ORDEM-CADASTRO-CELULA primeiro? A segunda opção envolve a obra de 15 colabs e 106 dia-colab contrafactuais, com provas próprias. Custo em horas de ambas [nao verificado]. `app/docs/BACKLOG.md:2217`
-
-O teto contratual também precisa ser escrito, conforme corte de aplicação imediata. O teto existente para m10 está [nao verificado]. `app/docs/CORTES.md:922`
-
-## 20/12 20:57 · sessao 4ff8ce449581 · - · - · origem=Ronald (tmux)
-
-### Alcance documentado
-
-| Medição | Evidência |
-|---|---|
-| 620 colaboradores mudariam de estado e 1.134 chamados vivos sairiam da cobrança ao marcar a competência 10 das empresas 2, 3 e 4 como paga. Cadastro simulado em memória. | `app/docs/RELATO-ARQUIVO.md:45711` |
-| FURO4: 73 ausências posteriores à entrega em 90 dias, sendo 50 aprovadas na competência 09. | `app/docs/BACKLOG.md:2552`, `app/docs/RELATO.md:13758` |
-| Estoque histórico da pauta do beco: 135 dias de 31 colaboradores na competência 09 exportada e 140 dias de 35 colaboradores na aberta. | `app/docs/RELATO-ARQUIVO.md:47855` |
-| Impacto m4: zero alterações cadastrais encontradas na trilha de 120 dias, cuja cobertura é incompleta. Universo de 4 empresas e 562 ativos. | `app/docs/RELATO.md:1557` |
-| 13 chamados vivos em análise de competências pagas no col824. | `app/docs/RELATO-ARQUIVO.md:60696` |
-| Dias e colaboradores efetivamente atingidos pelos cinco bloqueios da m9, minutos e dinheiro exportado errado. | [nao verificado] |
-
-A sonda mínima deve comparar os leitores pelas funções reais K6/K9/K10, usando a competência do fato, contabilizar colaboradores e dias únicos, separar pelo rótulo e pela causa, e medir deltas de rubrica pelo vigia de TXT existente. `app/folha/export.py:668-740`, `app/chamados/services/vigia_fio.py:839-859`, `app/folha/services/vigia_txt.py:207-271`, `app/docs/CORTES.md:752,759`. A implementação K10 da candidata é descrita em x₂, mas está ausente nesta cópia [nao verificado].
-
-O corte original exige repetir a medida na sombra com cadastro real, destino da cobrança e hash intacto da 09. Surpresa contra 1.134/620 exige PAREI. `app/docs/CORTES.md:652`.
-
-### Apetite
-
-O corte vigente exige teto numérico escrito no contrato, inclusive na revisão da próxima colheita do verificador de obra viva. Sem teto, não abre. `app/docs/CORTES.md:922`. Teto contratual desta obra [nao verificado]. `app/docs/BACKLOG.md:2552`.
-
-Padrão adequado às guardas nas portas de origem: `Policy Enforcement Point`. `app/docs/GLOSSARIO.md:33`.
-
-_5952 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5954 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
