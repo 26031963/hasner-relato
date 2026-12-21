@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 01:49** · publicado em **21/12/2026 01:49** (UTC-3)
+> Ultima resposta processada: **21/12/2026 01:54** · publicado em **21/12/2026 01:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 01:54 · sessao c9aecb008231 · - · - · origem=Ronald (tmux)
+
+**PA1–PA16:** Os três avais existem. FECHA-PA resolve 13 decisões, MOTOR resolve PA15 com zero minutos de dobra, PA9-PA10 resolve as duas restantes. A linha `lei:` permanece literalmente aberta no RELATO, embora as decisões posteriores estejam registradas. `app/docs/PROMPTS.md:3680,3733,3751`; `app/docs/RELATO.md:431,4417,4427,4429,4884,4980,12219,12221`.
+
+**INTERVALO:** encerrada sem pouso em 20/12 às 19:06. A trava antiga permanece na linha da EC141. `app/docs/BACKLOG.md:2935,2026`; `app/docs/CORTES.md:388,920`; `app/docs/LEIS.md:585`.
+
+**Impacto:** 15 novos positivos e 1.737,95733 minutos adicionais agregados, arredondados para 1.738. Se interpretado como 15 afetados ao todo, diverge. O máximo individual do delta é 600/7 minutos, portanto pelo menos 21 pessoas tiveram mudança positiva. `x_3_saida_1712b.txt:33`; `x_4_laudo_1712b.md:3`.
+
+**Commit:** `e306d1243` está documentado na worktree `wt-ec141-main-1330`, com três commits sobre a main e voltas posteriores interrompidas por infraestrutura. `app/docs/RELATO.md:13106,13115,13420,13477`. A cópia carece de metadados Git. A ancestralidade atual da main e a integridade dos diffs estão [nao verificado].
 
 ## 21/12 01:49 · sessao bdc806491a39 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1857,25 +1867,4 @@ Construção e pouso [nao verificado]. [nao verificado]
 
 Conferência realizada somente em leitura. A janela `m9/app/folha/tests/test_competencia_ja_paga.py:350-491` excedeu a dieta solicitada. Nenhum arquivo foi alterado.
 
-## 21/12 01:07 · sessao 70123affe656 · - · - · origem=Ronald (tmux)
-
-Confere a unidade **dívida J = 30 sítios**, sendo 16 fora do motor e 14 no motor. A chave é arquivo, escopo, expressão AST e ordinal; `_registro` expande ordinais, `DIVIDA_DIA_DA_BATIDA` filtra J (`app/ponto/tests/test_contract_no_batida_date.py:110-137,173-345,391-410`).
-
-A célula `turno/marcos × um juiz por pergunta` declara essa dívida em suas exceções e está vermelha (`app/core/contratos_estruturais.py:225-231`). Os selos garantem que exceção cheia impede o verde (`app/ponto/tests/test_contract_no_batida_date.py:600-606`, `app/core/tests/test_selo_contratos_estruturais.py:80-97`).
-
-A catraca de 47 continua com teto e registro obrigatório das baixas no mesmo commit (`app/core/medida_turno_do_par.py:425-438`, `app/core/tests/test_medida_turno_do_par.py:131-132,480-487,518-550`). O objetivo de zerar J, vedação de juiz novo e de afrouxamento estão em `app/docs/CORTES.md:786-792`.
-
-Os 14 do motor, suspensos conforme anexos x_1 e x_2:
-
-- `_periodos_pelo_marco`: `app/ponto/motor_calculo_v2.py:626,734,735` — 3.
-- `MotorBase._dia_do_turno_do_par`: `:1054` — 1.
-- `_previsto_do_dia`: `:1399` — 1.
-- `_intervalo_descontado_no_dia`: `:1485` — 1.
-- `_julgar_pontualidade`: `:2306,2346,2371,2451,2453,2463` — 6.
-- `calcular_mes`: `:2663,2691` — 2.
-
-A primeira classe, distinguindo o terminal `data_local` de `localdate`, tem um sítio em `app/ponto/services/fechamento.py:253`. A ocorrência vizinha `:255` é P, preserva a carga geométrica (`app/ponto/tests/test_contract_no_batida_date.py:338-339`). A função possui duas ocorrências B1 registradas atualmente (`app/core/tests/test_medida_turno_do_par.py:236,294`); a identidade da função deverá permanecer enquanto houver projeção civil B1 legítima. O delta preciso da catraca de 47 será medido na construção [nao verificado].
-
-O RED proposto usa sobreposição alternada A/B/A, com jornada noturna de D atribuída a A e ambas as marcas na madrugada de D+1, dia interno atribuído a B. Pelo filtro atual, A perde as marcas (`app/ponto/services/fechamento.py:279-333,384-396`). Preservar os controles da borda física e da representação UTC/local (`app/ponto/tests/test_composicao_de_fatias_e_total.py:291-329`). Execução do RED [nao verificado].
-
-_6035 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6036 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
