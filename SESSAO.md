@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 21/12/2026 14:30:47.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (1.2 MB). Acoes na janela: **35**.
+**Medido em 21/12/2026 14:35:57.** Transcript: `19de8a01-40eb-4c3e-a889-ed0604627d93.jsonl` (1.2 MB). Acoes na janela: **36**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 14:35:08 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 14:30:04 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 14:29:58 | Bash | Escreve e lança recorte_rev2 e registra no RELATO | `O=logs/REV1-REVERSAO-11-12; mkdir -p $O/recorte_rev2 $O/volta_rev2 $O/verif_rev2; cat > $O/verif_rev2/q.md <<'EOF' PAPEL: verificar. Obra INTERVALO-PRE-ASSINALADO-CONTRATO, fatia rev2 (reversao 11/12; aval CURA-O-REV1-JA-2112-1413 x_6, conferencia verde x_7). Commit 478dacb5e sobre a rev1 8baa9dedd: o teste do mensal deixa de procurar o instrumento de bin/ na pista (StopIteration na carga) e a par ...` |
 | 14:29:27 | Bash | Commit da cura rev2 na cópia da rev1 | `cd /home/ronald/wt-codex-intervalo-pre-assinalado-contrato-121816 && git add app/ponto/tests/test_reversao_mensal.py bin/tests/test_reversao_o263.sh && git commit -q -F - <<'EOF' INTERVALO-PRE-ASSINALADO-CONTRATO rev2: selo da reversao carrega fora do conteiner (aval CURA-O-REV1-JA-2112-1413) A pista monta so app/ (bin/suite.sh:893): o teste do mensal achava o instrumento de bin/ com next() e caia ...` |
