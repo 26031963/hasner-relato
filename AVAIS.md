@@ -1,4 +1,4 @@
-# AVAIS NA MESA — 7
+# AVAIS NA MESA — 8
 
 > Gerado por `bin/gerar_avais.py` a partir de `app/docs/PENDENTES_RONALD.json`.
 > **So itens ABERTOS.** Item respondido SOME daqui na proxima geracao -- a historia dele fica
@@ -13,10 +13,11 @@
 | 5 | `SMOKE-UI-VINCULO-MOSTRA-O-CALENDARIO` | **smoke** | 2026-11-16T15:00 | UI-VINCULO-MOSTRA-O-CALENDARIO NO AR (pouso 7849ee7d2, suite inteira 16462 OK, opus APROVA). Clique: Colaboradores > vincular > painel do vinculo, e tambem pelo retrato da folha (drawer, casca app); na caixa Calendario d | `aval Ronald: SMOKE-UI-VINCULO-MOSTRA-O-CALENDARIO ok` |
 | 6 | `RAMO2B-APPLY11-APLICADO-COM-DESVIO-DA-C4` | **!** | 2026-12-05T11:57 | **APLICADO em 11/2026 (competencia NAO exportada, DINHEIRO 1, pre-aprovado) e com DESVIO do DIFF c4 -- revise.** recalcular_fechamento --mes 11 --ano 2026 --apply empresas 1-4 apos o pouso da RAMO2-B-EM-TURNO-QUE-CRUZA ( | `Para reverter: restaurar os campos do snap.PRE.out (logs/RAMO2-B-EM-TURNO-QUE-CRUZA/apply11/) por colab, empresas 1-4, competencia 11/2026 -- ou responda 'aval Ronald: APPLY11-RAMO2B-FICA' se o desvio for o realinhamento esperado.` |
 | 7 | `REGEN-09-PREVISTO-612-935-APLICADO-REVISE` | **!** | 2026-12-06T17:54 | **APLICADO, revise** -- ! REGEN-09-PELO-DONO-0612-0115 + LIBERA-REGEN-09-0612-1530: porta REGEN-EM-EXPORTADA (regen_previsto_exato, pousada em 8076c2b2d), comp 09/2026 emp 2, so previsto_em de 612 e 935 (autor 651). DIFF | `reversao pela mesma porta (staff): tenant_command regen_previsto_exato --schema=juliani --empresa 2 --mes 9 --ano 2026 --autor 651 --colaborador 935 --motivo <motivo> --antes 2026-09-30T19:56:46.635332+00:00 --depois NULL --aplicar --snapshot <arq>; idem 612 com --antes 2026-09-30T19:56:52.034336+00` |
+| 8 | `SMOKE-RESOLVER-F1-COL502` | **smoke** | 2026-12-22T12:18 | Medida na sombra com a funcao real: 09/12 cria S 14:00 e E 15:00; 13/12 cria so E 14:01 (nunca 15:00). Universo da comp 12: 885 -> 1.078 dias resolvem, 0 regressao. | `smoke do Resolver OK -- 09/12 ficou com 14:00 e 15:00, 13/12 com 14:01   OU   AINDA FALHA: <o que a tela disse>` |
 
 ---
 
-Total no JSON: **273** · aberto **7** · respondido **106** · sem-motivo **160**.
+Total no JSON: **274** · aberto **8** · respondido **106** · sem-motivo **160**.
 
 > `sem-motivo` nao e "resolvido": e *"ninguem julgou este item"*. A ordem de 18:4x proibe
 > triar os 163 antigos, entao eles ficam ai, nomeados, em vez de serem chutados para um lado.
