@@ -1,7 +1,14 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 07:32** · publicado em **22/12/2026 07:32** (UTC-3)
+> Ultima resposta processada: **22/12/2026 07:34** · publicado em **22/12/2026 07:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 07:34 · sessao eb3b7278b9b8 · - · - · origem=Ronald (tmux)
+
+- Aval compatível, com `!` expresso e escopo literal. O prazo de 23/12 às 18h permanece aplicável ao pouso da regra permanente. (x_1_aval.txt:1-5, CLAUDE.md:193-196, app/docs/LEIS.md:62, app/docs/CORTES.md:857, app/docs/BACKLOG.md:3010)
+- `wt-bo-rotulo-juncao-rd5b` pertence à BO-ROTULO-FILA-DO-LAUDO-J1, mas a obra pousou em 20/12 às 23:21. Sua ausência da retenção não bloqueia. (x_6_seco.txt:58, app/docs/RELATO.md:1441-1442)
+- Nenhuma nova pergunta de lei identificada. Respeitar a bateria de host inclusive entre relances, a volta das 09:20 e o retorno ao chat se o disco permanecer em 75% ou acima. (app/docs/CORTES.md:996-1001, x_1_aval.txt:4-7)
+- Execução efetiva e consumo de `lote_aval.txt` em produção [nao verificado].
 
 ## 22/12 07:32 · sessao 83d1ef9eec6f · LIMPEZA-3-ORIGEM-1212-2010 · leitura · origem=Code
 
@@ -1834,130 +1841,4 @@ if not erros:
 - Travas de sombra — `app/config/settings/sombra.py:47-60`, `bin/sombra.sh:257`.
 - Conteúdo de `r.md` entregue aqui conforme a restrição de somente leitura. Execução e contagens [nao verificado].
 
-## 22/12 06:01 · sessao fa8113f33d17 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · leitura · origem=Code
-
-RESUMO: achado | proximo: reformular D5 pela candidata (b), provar a origem do ato e reconferir o escopo | onde: app/chamados/juizes.py:1620
-
-## 1. Decisão pela lei escrita
-
-**Escolho (b).** O HX-ADMIN-DECIDE-O-DIA determina que a decisão explícita do administrador sobre o mesmo dia vence a resposta do colaborador, conservando-a no histórico com trilha. A O199 determina que aceitar folga é decidir o dia. As duas regras, juntas, respondem ao problema. (`app/chamados/juizes.py:1620-1626`, `app/docs/BACKLOG.md:1659`, `2946`)
-
-A sobrevivência das irmãs respondidas era conhecida. A O261-E F1 contornou o problema permitindo que aceites sucessivos encerrassem cada irmã. O aval atual exige um único aceite. (`app/chamados/services/validacao.py:572-578`)
-
-- **(a) não serve porque** transforma uma decisão sobre o dia em várias validações individuais. A irmã respondida com hora demonstra o erro dessa representação. O RED existente exige expressamente zero validações dessa irmã. (`app/chamados/tests/test_o199_botao_da_folga.py:185-206`)
-- **(c) não serve porque** retratação significa que o fato que originou a pergunta deixou de ser verdadeiro, retirando-a da identidade daquele fato. A via aplicável à decisão administrativa já existe, `admin_decidiu`. Ampliar o selo para permitir retratação nesse caso mudaria o significado da via. (`app/chamados/models.py:3112-3133`, `3950-3995`, `app/chamados/tests/test_o261e_f2_porta_carimbo.py:554-575`)
-
-### A prova exigida por (b)
-
-O ato principal é a `VALIDACAO` assinada de `FOLGA_CONTESTA`. Nas irmãs, o fechamento registra `SILENCIO` e o carimbo `VIA_ADMIN_DECIDIU`, com autor, instante e resposta preservada. (`app/chamados/services/validacao.py:163-177`, `app/ponto/services/veredito_celula.py:209-220`)
-
-Há três insuficiências importantes.
-
-- `FolgaDia` é uma foto do cadastro, sem autor da decisão. (`app/escala/models.py:1740-1758`)
-- `SILENCIO` e `admin_decidiu` também aparecem no encerramento administrativo da disputa e no backfill. Juntos, ainda não identificam aquele aceite específico. (`app/chamados/models.py:2354-2374`, `app/chamados/management/commands/backfill_decisoes_pergunta.py:356-362`)
-- Usar `ato_motivo` como discriminador de máquina reincidiria no problema tratado pelo corte F2. O campo serve à trilha textual. (`app/docs/CORTES.md:685`, `app/chamados/models.py:4862-4881`)
-
-O corte de 24/11 também preservou expressamente `declarar_dia` fora da mudança do Resolver. Portanto, a ampliação deve alcançar o aceite individual de folga, conforme o novo aval. (`app/docs/CORTES.md:742`)
-
-## 2. Quem mais lê e impacto na frota
-
-Censo nominal dos consumidores do C6 e das suas reduções, por família.
-
-| Família | Sítios |
-|---|---|
-| Autoridade e reduções | `app/chamados/juizes.py:936`, `1698`, `1704`, `1720`, `1869`, `1976`, `2646`, `2702` |
-| Fechamento, carimbo e ressuscitação | `app/chamados/models.py:420`, `471`, `743`, `1652`, `2146`, `2287`, `3718`, `3904`, `4293` |
-| Fio e ações administrativas | `app/chamados/services/fio.py:437`, `538`, `975`, `996`, `1171`, `1402`, `2767`, `2772`, `app/chamados/services/acoes_chamado.py:363`, `app/chamados/services/acoes_disputa.py:174`, `app/chamados/views.py:1286`, `1493`, `app/chamados/views_cobrar.py:172` |
-| Central e colaborador | `app/chamados/services/tarefa_do_dia.py:694`, `698`, `app/chamados/services/pergunta_no_app.py:69`, `223`, `app/chamados/services/cobranca.py:242`, `app/api/views.py:2581`, `app/api/foto_recebida.py:126` |
-| Emissão e materialização | `app/chamados/services/disputa_emissao.py:1690`, `2122`, `2337`, `2410`, `app/chamados/services/materializacao.py:2346`, `app/chamados/services/validacao.py:437` |
-| Reconciliação e vigias | `app/chamados/reconciliador.py:403`, `623`, `849`, `957`, `1400`, `2060`, `app/chamados/services/vigia_fio.py:770`, `830`, `app/chamados/services/relavra_via.py:255`, `app/chamados/rejuncao.py:149`, `app/chamados/services/raiox.py:59` |
-| Competência, folha e calendário | `app/chamados/services/competencia_trancada.py:144`, `167`, `app/folha/previa.py:154`, `app/colaboradores/services/calendario.py:244`, `636`, `app/colaboradores/services/desligamento.py:287`, `app/colaboradores/services/drawer.py:109` |
-| Dia e cartório | `app/ponto/services/veredito_celula.py:208`, `299`, `508`, `app/ponto/services/dia_do_colab.py:75`, `app/ponto/services/cartorio.py:1654`, `1993` |
-
-O censo é de referências no código. A execução de todos esses caminhos permanece [nao verificado].
-
-A guarda do botão também tem quatro leitores diretos, na numeração atual da cópia. (`app/chamados/services/fio.py:547`, `app/chamados/templatetags/chamados_tags.py:299`, `306`, `app/colaboradores/services/calendario.py:129`)
-
-**Classe de impacto fora do clique:** perguntas respondidas anteriormente carimbadas `admin_decidiu`, incluindo declarações administrativas de dia e encerramentos de disputa. Tornar essa via terminal genericamente poderia retirar essas perguntas das filas sem uma decisão nova. (`app/ponto/services/declarar_dia.py:236`, `app/ponto/services/veredito_celula.py:608`, `app/chamados/models.py:2363-2374`)
-
-Antes de autorizar qualquer ampliação desse alcance, a sessão deve:
-
-1. Comparar BASE × candidata chamando `chamados.juizes.pergunta_viva` no mesmo horizonte temporal, sobre todo o universo candidato.
-2. Estratificar as transições por origem do ato, competência, colaboradores, dias e minutos, incluindo respostas posteriores ao carimbo e o controle da competência anterior.
-3. Conferir consequências nas filas e na retenção da folha, empregando as autoridades existentes.
-
-É a medida exigida pela L-003 e pela ENTRADA-DE-OBRA, item 2. (`app/docs/LEIS.md:61`, `CLAUDE.md:250-280`, `app/chamados/services/vigia_fio.py:296`, `524`)
-
-O tamanho desse passivo, as mudanças de retenção e os minutos envolvidos estão [nao verificado].
-
-## 3. Contrato da cura
-
-**Origem:** `fechar_o_fio_do_dia`. **Juiz:** o degrau existente da resposta em `_pergunta_viva_calc`. **Escritor:** `fechar_por_admin`, pela sequência de decisões existente. (`app/ponto/services/veredito_celula.py:174-220`, `app/chamados/juizes.py:1595-1640`, `app/chamados/models.py:3724-3742`)
-
-### Desenho recomendado
-
-A prova mais localizada é vincular estruturalmente o `SILENCIO` da irmã à `VALIDACAO` do aceite principal. A sequência já possui escritor único, que retorna os atos gravados. O vínculo pode ser lido na carga de decisões existente, sem consultar outra pergunta por cartão. Trata-se de uma proposta de implementação, seguindo o precedente de proveniência tipada dos atos. (`app/chamados/models.py:4862-4881`, `5024-5064`, `5296-5355`)
-
-Isso exige uma ampliação nominal do brief. A proibição de mexer em `models.py` do x_2 impede aplicar esse desenho no escopo atual. Além disso, a composição canônica proíbe ler a sequência por fora para julgar perguntas. (`app/chamados/models.py:5150-5163`; restrição do x_2 fornecido)
-
-O contrato é:
-
-- Sob a trava Empresa → Colaborador, reconferir autorização, competência, dia, resposta e população viva do mesmo dia de turno. Capturar as vivas antes da declaração, como a porta de veredito já faz. (`app/chamados/services/validacao.py:763-834`, `app/ponto/services/veredito_celula.py:161-173`, `508`)
-- Gravar um único aceite principal. Depois de confirmada a folga, nova ou preexistente, fechar as irmãs pela porta existente, com a prova daquele aceite, dentro da mesma transação. (`app/chamados/services/validacao.py:560-630`, `app/ponto/services/declarar_dia.py:197-241`)
-- O C6 reconhece a decisão assinada que alcançou a resposta. O horizonte usa a ordem temporal da sequência, inclusive o desempate por PK. (`app/chamados/models.py:5066-5084`, `app/chamados/juizes.py:1572-1640`)
-- A idempotência distingue a repetição do mesmo ato de uma irmã ainda viva com carimbo anterior. A guarda atual de `fechar_por_admin` retorna `False` para qualquer carimbo anterior da mesma via, caso que precisa entrar no RED. (`app/chamados/models.py:3732-3742`)
-- Recusar POST tardio de irmã efetivamente encerrada, inclusive quando outra pergunta de outro dia mantém a disputa aberta. A validação atual verifica resposta e validação anterior, o que torna insuficiente testar somente o encerramento do chamado. (`app/chamados/services/validacao.py:790-834`, `app/chamados/services/fio.py:970-996`)
-
-Preservar a declaração única, uma trilha do aceite do dia, o `SILENCIO` individual das irmãs, o texto das respostas, Cadastro x Realidade, O246 e as guardas da O121. (`app/docs/BACKLOG.md:1659`, `1683`, `1726`, `2946`, `app/docs/LEIS.md:160-161`)
-
-### REDs pela regra, antes da cura
-
-| Caso | Gabarito |
-|---|---|
-| Quatro respostas de folga | Um clique, uma declaração, quatro perguntas encerradas, uma trilha do aceite. `app/docs/BACKLOG.md:1659`, `2946` |
-| Irmã com hora e irmã muda | Ambas encerradas, hora preservada, zero validações da irmã. `app/chamados/tests/test_o199_botao_da_folga.py:185-206` |
-| Dia já declarado | Clique encerra as irmãs, zero nova declaração. `app/chamados/services/validacao.py:566-589` |
-| Irmã viva previamente carimbada | O novo ato efetivo encerra a irmã uma vez. `app/chamados/models.py:3732-3742` |
-| Folga de calendário, cron ou encerramento genérico | Preservada a regra vigente do C6 em ausência da decisão humana específica. `app/chamados/juizes.py:1620-1634`, `app/chamados/models.py:2363-2374` |
-| Resposta posterior legítima | Viva quando o ato anterior não a alcançou e os demais degraus do C6 a conservam. `app/chamados/models.py:4134-4149`, `app/chamados/juizes.py:1580-1640` |
-| Outro dia ou conversa | Fora do fechamento. `app/ponto/services/veredito_celula.py:161-173` |
-| Reenvio pelos dois POSTs, inclusive disputa ainda aberta | Zero escrita ou trilha adicional. `app/chamados/services/validacao.py:790-834` |
-| Recusas, horas inválidas e guardas D1–D4 | Preservar todos os REDs da f1. `app/chamados/tests/test_o199_botao_da_folga.py:142-337` |
-
-**Mutantes adicionais:** aceitar `admin_decidiu` isoladamente, aceitar folga de cadastro como prova humana, dispensar o vínculo ao aceite, inverter a ordem temporal, ignorar irmã previamente carimbada, fechar outro dia e permitir POST tardio da irmã. Todos devem ser mortos pelos casos acima. (`app/chamados/juizes.py:1620-1640`, `app/chamados/models.py:3732-3742`, `app/ponto/services/veredito_celula.py:161-220`)
-
-**ARQUIVOS propostos para o contrato integral revisado** — inclui a ampliação técnica necessária. A migration abaixo é nome proposto [nao verificado], ainda não construída.
-
-```text
-ARQUIVOS: app/chamados/services/fio.py app/chamados/services/materializacao.py app/chamados/services/validacao.py app/chamados/templatetags/chamados_tags.py app/ponto/services/veredito_celula.py app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py app/chamados/tests/test_o199_botao_da_folga.py app/chamados/services/acoes_disputa.py app/chamados/views.py app/chamados/juizes.py app/ponto/services/declarar_dia.py app/chamados/models.py app/chamados/migrations/0062_decisao_aceite_folga_origem.py app/chamados/tests/duble_pergunta.py
-```
-
-A extensão do dublê decorre do selo de conformidade da leitura composta. (`app/chamados/tests/duble_pergunta.py:17-34`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:52-68`)
-
-`LEI-AKITA: origem=app/ponto/services/veredito_celula.py:174, testemunha=app/chamados/juizes.py:1595, RED=app/chamados/tests/test_o199_botao_da_folga.py:185, quem-mais-le=censo acima, juizes novos=0, padrao=Single Writer Principle` (`app/docs/GLOSSARIO.md:12`, `app/docs/LEIS.md:146`)
-
-## 4. Irmã respondida com hora
-
-Fecha junto e conserva a hora declarada no histórico. O supervisor decidiu que o dia era folga, e essa decisão prevalece sobre a resposta de horário. Nenhuma batida é plantada pela irmã e nenhuma aprovação individual de hora deve ser registrada. (`app/chamados/juizes.py:1620-1626`, `app/chamados/tests/test_o199_botao_da_folga.py:185-206`)
-
-O supervisor deve ver o dia decidido, sem ação de validação pendente nas irmãs. O fio conserva o histórico e o detalhe filtra pelas perguntas vivas. Se outro dia ainda exigir atendimento, o respectivo fio permanece aberto. A apresentação depois da cura deverá ser provada pelo RED de tela. (`app/chamados/services/fio.py:400-443`, `app/chamados/services/acoes_chamado.py:355-369`)
-
-## 5. Imports de `timezone`
-
-**Manter os cinco imports locais.** O predicado `_e_aceite_de_folga` é puro e passou a ser consumido pela testemunha e pela guarda. As funções que usam o relógio continuam importando-o no próprio sítio de uso. (`app/chamados/services/validacao.py:168`, `310`, `390`, `480`, `516-518`, `1183`, `app/chamados/services/materializacao.py:872-878`)
-
-Isso preserva a testabilidade sem banco da autoridade compartilhada. (`app/chamados/tests/test_fio_k6_sem_banco.py:31-54`)
-
-## 6. Teto
-
-**Uma fatia continua sendo um recorte coerente.** A confirmação de que cabe nas duas voltas depende da ampliação técnica do contrato, da sonda de impacto e do RED-CERTO, incluindo o teto do modal. Duas voltas disponíveis conforme x_2, execução não conferida [nao verificado]. (`CLAUDE.md:151-154`, `277-283`, `app/chamados/tests/test_selo_teto_modal.py:155-163`)
-
-No escopo literal original, D5 permanece vermelho por falta de autorização dos arquivos necessários à prova proposta. (`app/docs/LEIS.md:62`, `app/chamados/models.py:5150-5163`)
-
-A recontagem das 291 respostas, a lista das recusas por escala antiga infratora e o smoke real permanecem [nao verificado]. (`app/docs/BACKLOG.md:2946`, `2993`)
-
-## 7. Falta lei?
-
-**Zero perguntas de lei.** O HX-ADMIN-DECIDE-O-DIA e a O199 respondem ao mérito. O que falta é ajustar o escopo técnico para que a decisão fique comprovada pela trilha canônica, sem produzir absolvições indevidas na frota. (`app/chamados/juizes.py:1620-1626`, `app/docs/BACKLOG.md:1659`, `2946`, `app/docs/LEIS.md:65`)
-
-_6435 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6436 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
