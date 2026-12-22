@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 05:02** · publicado em **22/12/2026 05:02** (UTC-3)
+> Ultima resposta processada: **22/12/2026 05:06** · publicado em **22/12/2026 05:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 05:06 · sessao 8c75b576f556 · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar BASE, K4 e K9 | onde: app/folha/tests/test_porta_sem_beco.py:402
+
+### Entrega
+
+- **K4:** teste acrescentado para exigir anterior PRONTA, corrente FALHA, rc 2 e resumo exclusivamente em 12/2026. `app/folha/tests/test_porta_sem_beco.py:402`
+- **K9:** teste acrescentado para exigir universos 12 em novembro (7+5) e 9 em dezembro (3+6). `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:299`
+
+Os hashes originais dos dois arquivos conferem após retirar exclusivamente os testes acrescentados. As asserções existentes foram preservadas. [nao verificado]
+
+### RED esperado
+
+- **K4:** substituir `falharam.append(tripla)` por `falharam.append((emp.pk, *competencias[0]))`. Falha esperada na asserção da linha 423, pois o resumo publica `empN 11/2026` quando exige `empN 12/2026`. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:285`
+- **K9:** substituir `+= v` por `= v`. Falha esperada na asserção da linha 312, com totais publicados 5 e 6 diante dos esperados 12 e 9. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:297`
+
+Mensagens efetivas dos dois REDs [nao verificado].
+
+### Execução
+
+- Sintaxe e conferência de alterações exclusivamente aditivas passaram.
+- K9 bloqueado no import com `ModuleNotFoundError: No module named 'django.test'`. `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:19`
+- Ruff indisponível. BASE dinâmica, K4, mutantes e suíte inteira [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:285, testemunha=app/folha/porta_export.py:1243, RED=K4/K9 [nao verificado], quem-mais-le=app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:380, juizes novos=0, padrao=selo (app/docs/GLOSSARIO.md:15)
+
+Nenhum commit realizado. Certificação pendente pelo Code. [nao verificado]
 
 ## 22/12 05:02 · sessao 4be11da373a4 · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -2817,26 +2845,4 @@ def main():
 
 [truncado em 20000 de 21847 caracteres]
 
-## 22/12 03:46 · sessao b1956c7bb309 · - · - · origem=Ronald (tmux)
-
-1. **A cadeia está confirmada**, com duas ressalvas. A margem da competência inclui o dia seguinte, portanto o defeito aparece quando a batida posterior ficou efetivamente fora das marcas fornecidas ao pareador. A recuperação exige saída absorvida, batida posterior, duração válida e respeito ao teto da jornada. `app/ponto/janelas.py:9-33`, `app/ponto/turnos.py:1151-1173`, `app/ponto/services/fechamento.py:858-870`
-
-   A geometria é julgada antes da classificação de folga. Dias normais também podem ficar abertos, mas BO-B pode creditar os pares fechados em `resultado.periodos`, mantendo o período aberto. A recuperação não percorre `periodos_ft`. `app/ponto/motor_calculo_v2.py:2664-2675,2794-2843,2863-2923`
-
-   A borda interna de vínculo também pode apresentar a condição, pois as batidas são recortadas pelos dias da fatia e respectivas margens. `app/ponto/services/fechamento.py:278-333,393-418`
-
-   No último dia do contrato, se houve batida posterior apurável, a mesma cura pode funcionar. Sem batida posterior, a O95 mantém o turno aberto. O ato de desligamento fecha vínculos e perguntas, mas a condição de fechamento da O95 permanece a existência de marca posterior. `app/colaboradores/services/desligamento.py:224-253`, `app/ponto/turnos.py:1155-1173`
-
-2. **Local mínimo da cura no caminho financeiro:** `app/ponto/motor_calculo_v2.py:556-559`, repassando `ultima_batida` ao `parear_turnos`. O parâmetro existente aceita um instante ou provedor preguiçoso. `app/ponto/turnos.py:1131-1149,1177-1184`
-
-   O provedor deve vir de quem conhece o colaborador e pode carregar a última batida apurável uma vez por apuração, aproveitando o ponto de composição `apurar_por_fatia`. `app/ponto/services/fechamento.py:167-169,224-226,342,413-418`, `app/ponto/turnos.py:2992-3024`
-
-   O juiz que já conhece o histórico completo está curado, mas seu resultado não alimenta diretamente a chamada financeira. `app/ponto/turnos.py:3140-3165,3220-3228,1958-1961`
-
-   Há também a geometria auxiliar do motor, usada inclusive nas viradas de vigência, que chama `turnos_de_batidas` sem o fato histórico. Deve-se examinar sua coerência na mesma fatia de obra. `app/ponto/motor_calculo_v2.py:971-998`, `app/ponto/turnos.py:1526-1544`, `app/ponto/services/fechamento.py:349-383`
-
-3. **Exportadas:** a sonda somente leitura sem lavratura calcula em memória. Pousar uma cura de código por si só não executa uma gravação, mas as reapurações subsequentes podem alterar mensal e DiaPago. A guarda da competência 09/2026 barra a escrita nas empresas que efetivamente exportaram. Para outras exportadas, a L-113 admite recálculo com preservação da fotografia TXT e Pauta DP quando os campos financeiros mudam. `app/ponto/services/fechamento.py:22-53,613-624,648-672,698-717,744-757,773-809,1371-1408,1441-1486,1547-1548`, `app/folha/models.py:143-162`
-
-   A situação efetiva das competências e empresas no banco permanece [nao verificado].
-
-_6396 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6397 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
