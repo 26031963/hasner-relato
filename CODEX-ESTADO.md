@@ -1,7 +1,146 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 21:02** · publicado em **21/12/2026 21:03** (UTC-3)
+> Ultima resposta processada: **21/12/2026 21:05** · publicado em **21/12/2026 21:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 21:05 · sessao 5f38398d30e1 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: obter ! proprio para corrigir o teto antes da emissao dos afetados | onde: app/ponto/motor_calculo_v2.py:1350
+
+## 1. A medida da sonda está correta?
+
+**Sim, para o conjunto B.** A L-093 limita a soma de atraso e saída antecipada ao déficit do dia. A L-TETO-USA-O-TRABALHADO-REAL exige o trabalhado anterior ao recorte da janela de HE. (`app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:14`)
+
+O previsto por duração é **bruto** no motor. O juiz desconta as pausas com horário, enquanto o previsto por duração conserva o intervalo entre os marcos. (`app/escala/utils.py:2433-2485`, `app/ponto/motor_calculo_v2.py:2058-2062`)
+
+A conta de `medir_B` em x_4 segue a regra:
+
+- Líquido = bruto − pausa cadastrada.
+- Trabalhado real = trabalhado + minutos fora da janela.
+- Déficit = máximo(0, líquido − trabalhado real).
+- Excesso = máximo(0, atraso + antecipada − déficit).
+
+A pausa efetivamente batida já foi descontada do trabalhado. (`app/ponto/motor_calculo_v2.py:3195-3219`, `app/ponto/motor_calculo_v2.py:3659-3679`, `app/ponto/motor_calculo_v2.py:1348-1351`)
+
+### Cinco dias refeitos à mão
+
+Todos os valores em minutos, com arredondamento somente na apresentação. (`x_1_dias.txt:2-120`)
+
+| Colab / dia | Previsto líquido | Déficit real | Atraso + antecipada | Excesso | Fonte |
+|---|---:|---:|---:|---:|---|
+| 87 — 31/10 | 500 − 70 = 430 | máx(0, 430 − 436,145867) = 0 | 63,85 | **63,850000** (maior) | x_1_dias.txt:5 |
+| 255 — 25/10 | 720 − 60 = 660 | 660 − 632,166383 = 27,833617 | 28,02 | **0,186383** (menor) | x_1_dias.txt:8 |
+| 522 — 25/10 | 480 − 60 = 420 | 420 − 412,775717 = 7,224283 | 14,93 | 7,705717 | x_1_dias.txt:78 |
+| 885 — 18/11 | 540 − 60 = 480 | 480 − 409,685433 = 70,314567 | 21,59 + 49,39 | 0,665433 | x_1_dias.txt:107 |
+| 932 — 25/10 | 720 − 60 = 660 | 660 − 640,863550 = 19,136450 | 79,14 | 60,003550 | x_1_dias.txt:109 |
+
+As cinco contas conferem. Em B_alvo, o col255 apresenta ainda três dias sem pausa batida, com aproximadamente 180 minutos de excesso aritmético. Estão fora do filtro B e da sua soma. (`x_1_dias.txt:12`, `:22`, `:30`)
+
+A cobertura integral da sonda e a reconstituição independente do trabalhado pelas batidas originais ficam [nao verificado].
+
+## 2. Main e diff da obra
+
+**Defeito preexistente pelo fluxo do código.** A tr6 desconta do previsto exclusivamente `pausa_pre_assinalada_duracao`, cujo valor inicial é zero. A pausa batida retorna antes de preencher esse campo. Assim, para B, o teto continua operando sobre o previsto bruto. (`app/ponto/motor_calculo_v2.py:273`, `:1350-1351`, `:2034-2036`, `:2121-2122`, `:2140-2147`, `:2202`)
+
+A alteração da tr6 alcança a pausa pré-assinalada sem batida, conforme os testes do teto. A previsão pelo código é de zero dias B alterados pela obra. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:597-613`)
+
+O DIFF registrado relata 21 dias alterados pela tr6 nas competências 11 e 12 contra a tr5b. A confirmação individual dos 57 dias B contra a main de hoje fica [nao verificado], pois a cópia não contém o DIFF individual nem o histórico Git. (`app/docs/RELATO.md:11212`)
+
+**Nenhuma regressão identificada em B.** O achado segue a fila de defeitos preexistentes. (`CLAUDE.md:162-168`)
+
+## 3. ENTRADA-DE-OBRA
+
+| Pergunta | Resposta |
+|---|---|
+| JÁ FAZ? | Não. O teto existe, mas usa previsto bruto nesses casos. `app/ponto/motor_calculo_v2.py:1350` |
+| QUANTO AFETA? | **11 pessoas, 57 dias e 1.140,72 minutos** na comp 11. Supera o corte de dez pessoas. `x_1_dias.txt:2-120`, `CLAUDE.md:235-236` |
+| CABE NA ORIGEM? | Não. Duração é modalidade válida de cadastro. O defeito está no cálculo do teto. `app/escala/models.py:252-259`, `:644-647`, `app/ponto/motor_calculo_v2.py:1350` |
+
+**Passou nas três perguntas. Cabe uma obra.** (`CLAUDE.md:233-238`) [nao verificado]
+
+Competências exportadas com o mesmo erro [nao verificado]. Falta medir B por competência exportada, contabilizando pessoas, dias, minutos de cada rubrica e diferença entre o valor exportado e o devido pela regra, para a Pauta DP. (`app/docs/LEIS.md:127`, `:161`)
+
+## 4. Escopo do aval e emissão
+
+**Precisa de um novo `!`.** O objetivo de x_3 está limitado à *“pausa pre-assinalada por duracao”*. O aval anterior preserva a pausa batida a menor como na main. A zona inviolável exige aval explícito e escopo literal. (`x_3_aval_1920.txt:1-2`, `x_2_aval_1120.txt:3`, `CLAUDE.md:119`, `:190-192`)
+
+**Precisa de cura antes da emissão dos afetados.** A liberação integral da comp 11 exige corrigir e recalcular os 11 colaboradores. Uma emissão parcial pode reter essas pessoas, conforme o PODE-EMITIR por empresa, que exige informar *“quantos entram, quantos ficam e por que”*. (`x_2_aval_1120.txt:8`)
+
+## Impacto por pessoa
+
+A soma considera somente os registros B, sem duplicar B_alvo.
+
+| Colab | Dias | Excesso (min) | Fonte |
+|---|---:|---:|---|
+| 87 | 6 | 225,51 | x_1_dias.txt:2-7 |
+| 255 | 2 | 10,23 | x_1_dias.txt:8-9 |
+| 282 | 1 | 2,37 | x_1_dias.txt:41 |
+| 327 | 2 | 56,98 | x_1_dias.txt:73-74 |
+| 522 | 24 | 328,31 | x_1_dias.txt:75-98 |
+| 819 | 1 | 0,93 | x_1_dias.txt:99 |
+| 865 | 2 | 30,67 | x_1_dias.txt:100-101 |
+| 885 | 6 | 18,69 | x_1_dias.txt:102-107 |
+| 932 | 2 | 102,69 | x_1_dias.txt:108-109 |
+| 933 | 10 | 357,60 | x_1_dias.txt:110-119 |
+| 934 | 1 | 6,74 | x_1_dias.txt:120 |
+| **11 pessoas** | **57** | **1.140,72** | x_1_dias.txt:2-120 |
+
+**Menor cura:** no teto existente, descontar uma única vez a duração cadastrada do dia também quando a pausa foi batida, pela autoridade cadastral existente, preservando o carimbo consumido pela HE e o rateio da pontualidade. (`app/ponto/motor_calculo_v2.py:1350`, `:2058-2062`, `app/ponto/juiz_batida.py:153-160`)
+
+## 21/12 21:04 · sessao af0b0bfb2988 · - · - · origem=Ronald (tmux)
+
+- **MULTIPLOS_TURNOS** — 30 pessoas, 54 dias, 3.310 minutos. A guarda exige exatamente um turno (`app/ponto/motor_calculo_v2.py:2139-2141`). A L-031/L-032 manda descontar a pausa cadastrada sem batida (`app/docs/LEIS.md:79-82`), sem exceção escrita para quantidade de turnos. `app/docs/CORTES.md:721` determina quando blocos pertencem à mesma jornada. **Dúvida que bloqueia a explicação exigida pelo aval**. Medir instantes, intervalos, DNA, ata e comparação com a base antes de distinguir CADASTRO, BATIDA ou DEFEITO [não verificado].
+- **EM_ABERTO** — 11 pessoas, 14 dias, 862 minutos. Falta entrada ou saída na ata (`app/ponto/juiz_batida.py:351-360`), impedindo a pré-assinalação (`app/ponto/motor_calculo_v2.py:2146-2147`). A L-088 determina pergunta em aberto (`app/docs/LEIS.md:122`). O corte manda recompor a parte fechada e encaminhar dias sem projeção ao admin (`app/docs/CORTES.md:820`). **BATIDA a conferir**, com eventual DEFEITO se a parte fechada estiver incorretamente apurada [não verificado].
+- **ORFAS** — 11 pessoas, 14 dias, 840 minutos. A ata contém órfãs (`app/ponto/juiz_batida.py:240-247`), fazendo a guarda retornar vazio (`app/ponto/motor_calculo_v2.py:2148-2149`). L-087 e L-088 determinam leitura da batida contra DNA e resolução de furos (`app/docs/LEIS.md:121-122`). **BATIDA a conferir**, confrontando a órfã e a jornada, pois a classificação estrutural pode estar errada [não verificado].
+- **ATA_BATIDA** — 2 pessoas, 3 dias, 192 minutos. A ata reconhece pausa, impedindo pré-assinalação (`app/ponto/juiz_batida.py:374-397`, `app/ponto/motor_calculo_v2.py:2143-2147`). A L-031 complemento manda indenizar déficit efetivo (`app/docs/LEIS.md:80`). A sonda inclui os três casos em DEMAIS apesar de duração batida desconhecida. **BATIDA a conferir**, medindo o par reconhecido e seu recorte na base para determinar se CERTO ou DEFEITO [não verificado].
+
+O juiz do dono requer insumos que x_1 não publica, como batida solta real, paridade, cadastro x realidade e fase (`app/ponto/management/commands/e6_oraculo.py:100-115`). 
+
+**CAUDA_FORA_DA_BASE** tem contradição comprovada entre a regra que manda descontar primeiro da base e do trecho diurno, inclusive na cauda (`app/docs/CORTES.md:820`), a guarda que rejeita `s != s_he` (`app/ponto/motor_calculo_v2.py:2181-2183`) e o teste que exige 60 minutos indenizados nesse caso (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:453-460`). O aval x_3 restringe alterações da tr6 à pontualidade. Resolver a contradição antes do pouso.
+
+Regressão contra a main por grupo [não verificado], pois esta cópia não contém repositório Git nem medida pareada dos dias.
+
+## 21/12 21:04 · sessao 826dcb0ff2d5 · - · - · origem=Ronald (tmux)
+
+**Entrada de obra aprovada.** A duração é um cadastro válido, com leitor e validação próprios. O defeito está no teto da pontualidade, que desconta do previsto apenas a duração da pausa pré-assinalada sem batida. A correção de cadastro não resolve essa aritmética. O impacto informado supera o corte de dez pessoas. `CLAUDE.md:233-238`, `app/escala/models.py:93-109`, `app/ponto/motor_calculo_v2.py:1350`, `app/ponto/motor_calculo_v2.py:2034-2036`.
+
+A incidência em competências exportadas permanece [nao verificado]. Falta medir, por competência, os colaboradores, dias, minutos por rubrica e a diferença entre o exportado e o devido pela regra. `app/docs/LEIS.md:127`, `app/docs/LEIS.md:161`.
+
+**Exige novo `!`.** O objetivo de x_3 delimita a pausa pré-assinalada por duração, enquanto x_2 preserva o tratamento das pausas batidas. O escopo do aval do motor é literal. `x_3_aval_1920.txt:1-2`, `x_2_aval_1120.txt:3`, `CLAUDE.md:119`, `CLAUDE.md:190-192`.
+
+A emissão integral da competência 11 deve esperar pela cura e pelo recálculo dos afetados. Uma emissão parcial deve identificar os colaboradores retidos e o motivo, por empresa. `x_2_aval_1120.txt:8`, `app/docs/PROMPTS.md:4180`.
+
+A menor cura é deduzir uma única vez a duração cadastrada do previsto bruto de cada dia por duração, inclusive quando a pausa foi batida, no teto existente de `app/ponto/motor_calculo_v2.py:1350`.
+
+## 21/12 21:04 · sessao 8ba07f426009 · - · - · origem=Ronald (tmux)
+
+**CAUDA_FORA_DA_BASE — DEFEITO bloqueante**, 23 dias, 3 pessoas, 1.380 min (x_1 anexado, col287/442/454). A guarda `s != s_he` impede integralmente o desconto quando há cauda após o marco de saída, mantendo a indenização anterior (`app/ponto/motor_calculo_v2.py:2182-2183`, `:3181-3209`). O corte manda expressamente descontar primeiro da base e do trecho diurno, inclusive em turno com cauda (`app/docs/CORTES.md:820`, `app/docs/PROMPTS.md:4035`). O próprio teste cristaliza resultado contrário à regra: jornada 19h–08h, 780 trabalhados, 60 de intrajornada, 0 descontados (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:453-460`). Pedido do aval por cumprir. Regressão contra main [nao verificado].
+
+**SEM_DURACAO_NO_DNA — CADASTRO**, col331, 1 dia, 60 min (x_1 anexado). Nenhuma pausa fixa encontrada e DNA sem declaração afirmativa de intervalo por duração (`app/ponto/motor_calculo_v2.py:2154`, `:2175-2176`). A célula congelada é a autoridade (`app/docs/LEIS.md:71`, `app/escala/models.py:1313-1355`). É preciso distinguir DNA sem modo de dia expressamente cadastrado sem pausa (`app/ponto/juiz_batida.py:419-427`). O teste de DNA antigo preserva o cálculo anterior (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:556-561`). Se a 243 é devida nesse dia [nao verificado].
+
+O49 e O54 determinam desconto cadastrado sem adicional ou indenização na escala não marcada (`app/docs/BACKLOG.md:1515`, `:1524`, `app/docs/LEIS.md:79-82`). O aval x_3 limita a intervenção da tr6 ao teto da pontualidade. O bloqueio da cauda precisa ser resolvido antes do pouso mediante o aval vigente, observando a opção autorizada de recuar a duração ao comportamento da main em caso de reprovação (`app/docs/BACKLOG.md:2940`, x_3 anexado).
+
+## 21/12 21:04 · sessao 9294547fc289 · - · - · origem=Ronald (tmux)
+
+A medida de B é coerente com L-093 e L-TETO-USA-O-TRABALHADO-REAL. O previsto de duração é bruto, pois o juiz desconta somente as janelas fixas, enquanto o trabalho real já desconta a pausa batida. O líquido é bruto menos duração cadastrada, uma única vez. `app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:14`, `app/escala/utils.py:2470-2485`, `app/ponto/motor_calculo_v2.py:2058-2062,3195-3219,3659-3679`.
+
+O teto atual lê o carimbo de pré-assinalação. A pausa batida retorna antes de produzir esse carimbo, consequentemente o teto permanece bruto. `app/ponto/motor_calculo_v2.py:1348-1359,2033-2036,2121-2122,2140-2147,2202`.
+
+A menor cura deve atuar exclusivamente no teto de pontualidade, lendo a duração cadastrada do dia pela autoridade existente quando a pausa foi batida. Alterar o carimbo consumido pela HE afetaria outro cálculo. `app/ponto/motor_calculo_v2.py:1350,2058-2062`, `app/ponto/juiz_batida.py:153-160`.
+
+A cobertura integral da sonda e a reprodução independente das batidas em produção ficam [nao verificado].
+
+## 21/12 21:04 · sessao 63be38a28206 · - · - · origem=Ronald (tmux)
+
+**Questão 2 — defeito preexistente, sem regressão identificada.**
+
+A pausa batida sai pelas guardas de `app/ponto/motor_calculo_v2.py:2121-2122`, `2140-2141` e `2146-2147`. Portanto, conserva `pausa_pre_assinalada_duracao = 0` (`:273`, `:2202`). O teto da tr6 desconta exclusivamente esse carimbo (`:2034-2036`, `:1350-1351`). Nos 57 dias B, permanece o teto calculado sobre o previsto bruto.
+
+Os leitores também recebem carimbo zero (`app/ponto/calculador/alimentacao.py:609-621`, `app/ponto/calculador/periodo.py:823-830`, `app/ponto/calculador/regras.py:285-290`). Os testes preservam expressamente a pausa batida (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:277-301`, `507-521`).
+
+O DIFF registrado em `app/docs/RELATO.md:11212` mostra alterações da tr6 sobre a tr5b restritas à pontualidade em 21 dias das competências 11 e 12. A igualdade numérica individual dos 57 dias contra a main permanece [nao verificado], pois a cópia não contém o histórico Git nem o DIFF individual.
+
+Conclusão estática: **bloqueia 0**.
 
 ## 21/12 21:02 · sessao e19c5ff88126 · - · - · origem=Ronald (tmux)
 
@@ -1253,90 +1392,4 @@ O dado raspado comprova o corte em 300 s, rc 124. Duração integral e custo de 
 
 **Não há prova de economia superior a um terço.** O brief de construção fica condicionado à medição integral das parcelas identificadas em `bin/tests/test_hook_stop_borda.sh:49,623–635`. Ganho temporal [nao verificado].
 
-## 21/12 20:02 · sessao 496bff2d4652 · - · - · origem=Ronald (tmux)
-
-**Reuso aplicável, economia temporal [nao verificado].**
-
-- `_arv`: reunir árvore e fixture de projeto num molde, copiando ambos com um `cp -r`. Elimina dois processos externos por chamada, preservando cópias privadas. (`bin/tests/test_b3_solta_sozinho.sh:280-292`)
-- `_G`: eliminar a montagem duplicada dos quatro trees e obter os OIDs durante a construção de `_ESQ`. Economia de nove Git por parte. (`bin/tests/test_b3_solta_sozinho.sh:261-285`)
-- `_pad`: montar os quatro blocos determinísticos de 3, 30, 40 e 60 registros em variáveis e acrescentá-los com `printf`. Economia nominal de 49 Python entre casos, controles e mutantes incrementais. Preservar os 682 bytes por registro e anexar ao inode corrente. (`bin/tests/test_b3_solta_sozinho.sh:1576-1585`, `:1611`, `:1658-1745`, `:2427-2432`)
-- Já existem cache de compilação por conteúdo, molde de código com hardlinks, geração de transcripts em Bash e controle único por caso. (`bin/tests/test_b3_solta_sozinho.sh:304-328`, `:1888-1934`, `:2195-2269`)
-- Preservar chamadas de `commit-tree` do `_merge`, cuja segunda chamada é alvo explícito da prova de preparo. (`bin/tests/test_b3_solta_sozinho.sh:2494-2518`)
-- Preservar processos das portas, rastros, arquivos de estado, relógio dos handbacks e identidade/fronteiras dos transcripts. (`bin/tests/test_b3_solta_sozinho.sh:1588-1606`, `:1669-1711`, `:1952-2074`)
-
-A fração do tempo total eliminada permanece **[nao verificado]**.
-
-## 21/12 20:01 · sessao eb5d330fb9c1 · - · - · origem=Ronald (tmux)
-
-**Inventário confirmado:** 81 casos, 81 controles, 101 mutantes distintos (96 de `disjuntor.py`, 5 de `hook_stop_fila1.py`) e 26 autoprovas. São 289 execuções de funções de caso no percurso esperado. (`bin/tests/test_b3_solta_sozinho.sh:44,1562-1570,1847-1848,1926-1935,2269,2279-2506,2515-2674`)
-
-| Parte | Casos | Controles | Mutantes | Autos |
-|---|---:|---:|---:|---:|
-| 0 | 27 | 27 | 35 | 7 |
-| 1 | 27 | 27 | 30 | 11 |
-| 2 | 27 | 27 | 36 | 8 |
-
-Contagem pela associação explícita das partes aos casos e pelas chamadas dos mutantes e autoprovas. (`bin/tests/test_b3_solta_sozinho.sh:1853-1887,2279-2674`)
-
-**Custo adicional do executor:**
-
-- 208 cópias de árvore por hardlinks, 81 cópias de rastro do controle. (`bin/tests/test_b3_solta_sozinho.sh:2220,2238`)
-- 127 Python para aplicar mutações e 127 para comparar rastros. (`bin/tests/test_b3_solta_sozinho.sh:2222-2230,2244`)
-- Três moldes com três comandos de cópia e um de compilação cada. (`bin/tests/test_b3_solta_sozinho.sh:2195-2204`)
-- Sete Python adicionais nas provas de normalização. (`bin/tests/test_b3_solta_sozinho.sh:2152,2178-2192`)
-
-Os sete casos incrementais totalizam 242 chamadas Python feitas pelo selo e 38 cópias `_arv`, considerando casos, controles e seus três mutantes até o passo esperado. (`bin/tests/test_b3_solta_sozinho.sh:1576-1846,2425-2432`)
-
-O comentário sobre 0,3 s de montagem e os pesos 271/272/271 registra uma estimativa anterior. A duração da cópia atual e a economia temporal superior a um terço permanecem [nao verificado]. (`bin/tests/test_b3_solta_sozinho.sh:1851-1852`)
-
-## 21/12 20:01 · sessao 38deb0302767 · - · - · origem=Ronald (tmux)
-
-**Tempo fixo nominal: 9 s somados nas três partes**, com mutantes morrendo nos passos nomeados previstos.
-
-| Caso | Execuções que esgotam prazo | Espera |
-|---|---:|---:|
-| `c_git_oserror_nao_perde_outra` | Caso, controle, `retorno-descartado` | 3 × 1 s |
-| `c_estado_ilegivel_recusa` | Caso e controle | 2 × 1 s |
-| `c_rearma_parcial` | Caso e controle | 2 × 2 s |
-
-Referências: `bin/tests/test_b3_solta_sozinho.sh:743,790,980,2359,2362,2443,2444`; `bin/disjuntor.py:379-386`; `app/core/esteira_vigia.py:850-863`.
-
-Esses 9 s distribuem-se em 3, 2 e 4 s nas partes concorrentes (`bin/tests/test_b3_solta_sozinho.sh:1854,1861,1868`). O impacto no relógio integral é [nao verificado].
-
-O pai dorme 0,05 s por sondagem, conforme o término dos filhos (`bin/tests/test_b3_solta_sozinho.sh:114-119`). Git tem teto de 10 s por consulta (`bin/disjuntor.py:1495,1516`), sem evidência de esgotamento real. A sonda git124 devolve 124 imediatamente (`bin/tests/test_b3_solta_sozinho.sh:2621`).
-
-Preservar integralmente as esperas deliberadas, o DIFF com trava ocupada, os mtimes retroativos e a quebra da segunda chamada de `commit-tree`, testemunhada pelo executor (`bin/tests/test_b3_solta_sozinho.sh:818,825,832,2515-2518`). Percentual temporal recuperável [nao verificado].
-
-## 21/12 19:47 · sessao 7b759f975bf6 · - · - · origem=Ronald (tmux)
-
-**B3: 81 casos, 81 controles, 101 mutantes e 26 autoprovas**, em três partes paralelas. Inventários conferidos em `bin/tests/test_b3_solta_sozinho.sh:43`, `:1562–1570`, `:1847–1874`, `:2279–2674`. Os vetores por caso, por prefixo de mutante e o contrato nominal de cada mutante foram enviados ao agente principal.
-
-A montagem já reutiliza o esqueleto Git, gera handbacks em Bash, compartilha arquivos imutáveis por hardlink, usa cache de compilação pelo conteúdo e reutiliza o controle instrumentado por caso. (`:280–327`, `:1888–1935`, `:2195–2276`)
-
-A eliminação do repositório redundante `_G` economizaria nove chamadas Git por parte, 27 ao todo. (`:262–284`). Sob a premissa de custo uniforme por chamada Git, Python e cópia, representa aproximadamente **0,65–0,74%** das chamadas nominais consideradas, antes dos demais custos. A fração de tempo real permanece [nao verificado]. **Não passa de um terço pela estimativa.**
-
-As esperas deliberadas somam nominalmente nove segundos de trabalho, repartidos em 3, 2 e 4 segundos pelas três partes. (`:743–749`, `:777–795`, `:975–982`, `bin/disjuntor.py:378–386`, `app/core/esteira_vigia.py:850–861`). O timeout Git de dez segundos é um limite por operação. (`bin/disjuntor.py:1495–1516`). O tempo total de execução na VM [nao verificado].
-
-Nenhum arquivo foi criado, editado ou apagado.
-
-## 21/12 19:44 · sessao 19b6e55e889a · - · - · origem=Ronald (tmux)
-
-**Método nv1 — nenhum dos dois selos demonstrou redução superior a 1/3.** A fração integral em produção permanece [nao verificado].
-
-- **Borda:** 462 Stops completos, cada qual preservando processo próprio, checagem do RELATO e transição sob trava. Cache de compilação por conteúdo e molde imutável podem reduzir trabalho repetido. Os 164 s nominais de espera permanecem. (`bin/tests/test_hook_stop_borda.sh:49–77,623–644,666–685,724–731`; `bin/hook_stop_fila1.py:1081–1095,1827–1857`)
-- **B3:** já reutiliza esqueleto Git, código compilado por SHA256, molde por hardlinks, controle por caso e shims implementados com builtins. A eliminação de `_G` redundante economizaria 27 chamadas Git nas três partes. O cache da árvore vazia depende da identidade e existência do objeto no repositório, incluindo o cenário SHA256. (`bin/tests/test_b3_solta_sozinho.sh:262–291,346–363,569–570,1888–1935,2048–2069,2195–2277`)
-- As consultas Git das provas, publicações, decisões intercaladas e rastros de falha precisam conservar suas execuções. (`bin/disjuntor.py:1495–1518,2045–2050,2115–2125,2510–2559`; `bin/tests/test_b3_solta_sozinho.sh:2215–2267,2514–2518`)
-
-Os cálculos detalhados e premissas relativas de custo foram encaminhados ao agente principal.
-
-## 21/12 19:43 · sessao c2feb26ea5c3 · - · - · origem=Ronald (tmux)
-
-**Borda — 18 casos, 46 mutantes, 18 controles, 82 execuções de casos.** `bin/tests/test_hook_stop_borda.sh:609–734`.
-
-- Tempo fixo nominal de **164 s**. FIFO dos dois mutantes, 60 s. Trava, 40 s. Descritor vazado, 60 s. Coleta sob trava, 4 s. `bin/tests/test_hook_stop_borda.sh:79–125,222–242,270–284,569–608`; `bin/hook_stop_fila1.py:1081–1094,1133–1176`.
-- O caso `casos_borda` sozinho executa 462 Stops nas sete rodadas, com 462 processos Python adicionais do checador de RELATO. `bin/tests/test_hook_stop_borda.sh:49–77,638–644`; `bin/hook_stop_fila1.py:1827–1857`.
-- Molde de código reutilizável reduziria nominalmente 206 chamadas externas de preparação. Um interpretador de patch persistente poderia reduzir outras 45. `bin/tests/test_hook_stop_borda.sh:623–638`.
-- Premissa de custo uniforme por processo, computando a parcela variável, rende limites estimados de **7,42%** e **9,04%**, respectivamente. O tempo fixo reduz essas frações. O custo relativo da cópia de árvore e a fração real são [nao verificado].
-- **Não construir pela régua de um terço.** A evidência fornecida não demonstra economia superior ao limiar. As tabelas completas e critérios individuais dos 46 mutantes foram encaminhados ao agente principal.
-
-_6268 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6274 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
