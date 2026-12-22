@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 07:25** · publicado em **22/12/2026 07:26** (UTC-3)
+> Ultima resposta processada: **22/12/2026 07:32** · publicado em **22/12/2026 07:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 07:32 · sessao 83d1ef9eec6f · LIMPEZA-3-ORIGEM-1212-2010 · leitura · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o vinculo das copias com as obras e reconferir o lote | onde: x_3_separa.py:31
+
+**1. Aval — verde.** O ato7 tem o `!` do Ronald e amplia expressamente a proteção das cópias citadas no PROXIMO. O ato avulso está autorizado. O pouso da regra permanente continua previsto para depois de 23/12 às 18h. (CLAUDE.md:193-196, app/docs/LEIS.md:62, app/docs/CORTES.md:857, app/docs/BACKLOG.md:3010, x_1_aval.txt:1-5, x_5_aval_ato6.txt:1)
+
+**2. Guarda — verde.** O diff mostra somente três alterações, título, data das refs e caminho do seco. A identidade dos arquivos efetivamente executados em produção permanece [nao verificado]. (x_2_diff_ato6_ato7.txt:1-12) [nao verificado]
+
+**3. Seleção — vermelho.** Situação dos bloqueios da primeira volta:
+
+- **24 horas:** ampliadas para 96 horas, incluindo o PROXIMO. A cobertura de todas as obras efetivamente em voo permanece [nao verificado]. (x_3_separa.py:14-20)
+- **Sem data:** ordenação corrigida. A retenção incondicional ainda depende de a obra pertencer a `viva`. Sem efeito no seco apresentado, cujas entradas têm data. (x_3_separa.py:39-41, x_6_seco.txt:1-909)
+- **Seco:** fornecido nesta volta, permitindo conferir nominalmente as exclusões. (x_6_seco.txt:1-909)
+
+### Bloqueio encontrado
+
+O agrupamento ainda perde cópias classificadas como `SEM-OBRA` quando o prefixo abreviado está ausente de `AL`. Também aceita diretamente uma classificação de obra incorreta. (x_3_separa.py:28-36)
+
+| Obra | Cópias ausentes da retenção | Evidência |
+|---|---|---|
+| SELOS-LENTOS-CENSO-300 | `wt-selos-lentos-cb1c` | Marcada NOVA2, de 22/12 às 00:24, vinculada à antiga SELOS-LENTOS. O corte vigente situa cb1c na CENSO-300. (x_6_seco.txt:810, app/docs/CORTES.md:996) |
+| O50 | `wt-o50-rec-c21-e` e `wt-o50-rec-c21-f` | Mesmo HEAD da candidata preservada, porém mais recentes. A junção `wt-o50-juncao-c21`, ainda mais nova, também está ausente. (x_6_seco.txt:212,561,603-604, x_4_ficam.txt:48-49) |
+| AVISO-ABONO | `wt-aviso-rec-g4-a` e `wt-aviso-rec-g4-b` | Mesmo HEAD da candidata das 11:53:08, com data posterior de 11:58:36. (x_6_seco.txt:49-50,69, x_4_ficam.txt:15-16) |
+
+O pertencimento dessas cópias aos respectivos recortes é sustentado pelos nomes e pelos HEADs registrados no seco. A confirmação pelos arquivos originais de cada etapa permanece [nao verificado].
+
+A proteção por PROXIMO está abrangente. A expansão de prefixos cobre, por exemplo, `wt-o121-rec-t6a` até `t6d`, todos preservados. Ainda há limitação quando o próprio prefixo corresponde a uma cópia existente ou recebe sufixo maior que dois caracteres sem hífen final. (x_3_separa.py:8-13,21-22, x_4_ficam.txt:114-117)
+
+A retenção das duas mais novas de DIA e INTERVALO está correta pelas datas fornecidas. (x_6_seco.txt:341-344,441-442, x_4_ficam.txt:79-82,101-102)
+
+**4. Volta ao chat.** Nenhuma nova pergunta de lei ou novo `!` é necessária para corrigir tecnicamente o lote. A seleção precisa de reconferência verde antes do ato7. Respeitar a bateria de host, inclusive entre relances, e a volta das 09:20. Se o `/` permanecer em 75% ou acima, voltar com os cinco maiores medidos novamente. (app/docs/LEIS.md:62, CLAUDE.md:239-242, app/docs/CORTES.md:1001, x_1_aval.txt:4-7)
 
 ## 22/12 07:25 · sessao c5ee61c94bf8 · LIMPEZA-3-ORIGEM-1212-2010 · leitura · origem=Code
 
@@ -1928,15 +1960,4 @@ A recontagem das 291 respostas, a lista das recusas por escala antiga infratora 
 
 **Zero perguntas de lei.** O HX-ADMIN-DECIDE-O-DIA e a O199 respondem ao mérito. O que falta é ajustar o escopo técnico para que a decisão fique comprovada pela trilha canônica, sem produzir absolvições indevidas na frota. (`app/chamados/juizes.py:1620-1626`, `app/docs/BACKLOG.md:1659`, `2946`, `app/docs/LEIS.md:65`)
 
-## 22/12 05:57 · sessao 4aaa2809ad07 · - · - · origem=Ronald (tmux)
-
-**Conclusão:** a candidata (b) responde ao aval, mediante prova do ato humano que alcançou a resposta. A folga lançada, isoladamente, é insuficiente. A extensão deve respeitar o corte que preservou `declarar_dia` fora do Resolver. (app/chamados/juizes.py:1620-1634; app/docs/CORTES.md:742; app/docs/BACKLOG.md:2946.)
-
-- A irmã deve conservar a resposta, inclusive uma hora divergente, na trilha do dia decidido. Sua validação individual e o plantio de batida seriam indevidos. (app/chamados/juizes.py:1620-1627; app/ponto/services/veredito_celula.py:209-220.)
-- A prova exige o aceite assinado de `FOLGA_CONTESTA`, o carimbo `admin_decidiu` e o ato de encerramento da irmã, temporalmente compatíveis. `FolgaDia` não guarda autor, `SILENCIO` também existe no fechamento de disputa e no backfill, e `ato_motivo` tem significado textual próprio. (app/chamados/services/validacao.py:163-177,566-619; app/escala/models.py:1740-1758; app/chamados/models.py:2354-2373,4871-4880; app/chamados/management/commands/backfill_decisoes_pergunta.py:356-362.)
-- Uma resposta nova que não tenha sido alcançada pelo ato humano continua sujeita ao C6. O POST tardio sobre irmã efetivamente encerrada deve ser recusado, inclusive se a disputa permanecer aberta por outro dia. (app/chamados/juizes.py:1572-1640; app/ponto/tests/test_resolver_passa_na_frente.py:330-339; app/chamados/services/fio.py:970-996; app/chamados/views.py:522-537.)
-- A prova de frota, o número dos casos históricos e o desempenho após a cura permanecem [nao verificado].
-
-Censo nominal e achados de carga enviados ao agente principal. Nenhum arquivo alterado.
-
-_6434 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6435 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
