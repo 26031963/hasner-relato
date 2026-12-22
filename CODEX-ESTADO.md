@@ -1,7 +1,219 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 20:42** · publicado em **22/12/2026 20:43** (UTC-3)
+> Ultima resposta processada: **22/12/2026 20:44** · publicado em **22/12/2026 20:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 20:44 · sessao 94cd9da8b0d0 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: verde | proximo: gerar os 13 patches e executar os rotulos nas pistas | onde: app/ponto/services/fechamento.py:256
+
+```python
+import difflib
+import sys
+from pathlib import Path
+
+F = 'app/ponto/services/fechamento.py'
+COMP = 'ponto.tests.test_composicao_de_fatias_e_total.FatiaFiltraPeloDiaLocalTest.'
+O85 = 'ponto.tests.test_o85_buraco_de_vinculo.DiaJulgadoDaFatiaEO85Test.'
+PRE = 'ponto.tests.test_premarcacao_sem_marcos.PremarcacaoSemMarcosTest.'
+CONTRATO = 'ponto.tests.test_contract_no_batida_date.ContractNoBatidaDateTest.test_registro_por_sitio'
+
+D10 = O85 + 'test_RED_D10_descoberta_certa_nao_basta_para_apropriar_o_envelope'
+D15 = O85 + 'test_RED_D15_FT_da_propria_passada_usa_dia_publicado'
+
+MUT = [
+    (1, F,
+     '                             and (dia_julgado in _dias_da_fatia\n'
+     '                                  or dia_julgado in (fatia_ini_busca, fatia_fim_busca))]\n',
+     '                             and (dia_fisico in _dias_da_fatia\n'
+     '                                  or dia_fisico in (fatia_ini_busca, fatia_fim_busca))]\n',
+     [O85 + 'test_RED_D2_plantao_de_A_nas_duas_portas_com_B_entre_as_celulas',
+      COMP + 'test_RED_D2_pk_julgada_na_vespera_entra_na_fatia_A']),
+
+    (2, F,
+     '    for batida, dia in batidas_geometria_com_dia:\n'
+     '        batidas_por_dia.setdefault(dia, []).append(batida)\n',
+     '    for batida, dia in batidas_geometria_com_dia:\n'
+     '        batidas_por_dia.setdefault(dias_das_batidas.get(batida.pk), []).append(batida)\n',
+     [PRE + 'test_RED_D5_geometria_fisica_independe_do_dia_julgado']),
+
+    (3, F,
+     '            batidas_fatia = [b for b, dia_fisico in batidas_com_dia\n'
+     '                             if fatia_ini_busca <= dia_fisico <= fatia_fim_busca\n'
+     '                             and (dia_julgado := dias_das_batidas.get(b.pk)) is not None\n'
+     '                             and (dia_julgado in _dias_da_fatia\n'
+     '                                  or dia_julgado in (fatia_ini_busca, fatia_fim_busca))]\n',
+     '            dias_por_instante = {b.timestamp: dias_das_batidas.get(b.pk) for b, _ in batidas_com_dia}\n'
+     '            batidas_fatia = [b for b, dia_fisico in batidas_com_dia\n'
+     '                             if fatia_ini_busca <= dia_fisico <= fatia_fim_busca\n'
+     '                             and (dia_julgado := dias_por_instante.get(b.timestamp)) is not None\n'
+     '                             and (dia_julgado in _dias_da_fatia\n'
+     '                                  or dia_julgado in (fatia_ini_busca, fatia_fim_busca))]\n',
+     [COMP + 'test_RED_D2_duas_pks_em_um_instante_conservam_os_dias_do_juiz']),
+
+    (4, F,
+     '    if dias_das_batidas is None:\n'
+     '        dias_das_batidas = dia_das_batidas(colab, ini, fim) if any(cargas) else {}\n',
+     '    if dias_das_batidas is None:\n'
+     '        from ponto.turnos import _carregar_dias_das_batidas\n'
+     '        dias_das_batidas = (_carregar_dias_das_batidas(\n'
+     '            [colab.pk], ini, fim, escalas_ata={colab.pk: escalas}\n'
+     '        ).get(colab.pk, ([], {}))[1] if any(cargas) else {})\n',
+     [PRE + 'test_RED_D_juiz_do_dia_le_geradora_da_vespera_fora_da_competencia']),
+
+    (5, F,
+     '                    chave = (motor.AUT_INTRA_MAX_S, tuple(id(e) for e in escalas),\n',
+     '                    chave = (tuple(id(e) for e in escalas),\n',
+     [PRE + 'test_RED_D_cargas_do_motor_so_compartilham_papeis_com_mesmo_teto']),
+
+    (6, F,
+     '            _com_batida = {_dias_das_batidas.get(b.pk) for b in batidas}\n',
+     '            _com_batida = {timezone.localtime(b.timestamp).date() for b in batidas}\n',
+     [O85 + 'test_RED_D7_dia_civil_da_saida_nao_dispara_passada_orfa',
+      O85 + 'test_RED_D8_orfaos_espacados_nao_dobram_plantao_coberto',
+      CONTRATO]),
+
+    (7, F,
+     '                _d_orf = _r_orfa.dia_da_jornada.get(id(_p_orf))\n',
+     '                _d_orf = timezone.localtime(_p_orf.entrada).date()\n',
+     [D10, D15, CONTRATO]),
+
+    (8, F,
+     '                _d_orf = _r_orfa.dia_da_jornada.get(id(_p_orf))\n',
+     '                _d_orf = resultado.dia_da_jornada.get(id(_p_orf))\n',
+     [O85 + 'test_controle_D9_orfao_verdadeiro_colado_na_vigencia', D10, D15]),
+
+    (9, F,
+     '                if _d_orf in _alvo:\n'
+     '                    _orfaos_por_dia[_d_orf] = (_orfaos_por_dia.get(_d_orf, 0.0)\n'
+     '                                               + (_p_orf.minutos_trabalhados or 0))\n',
+     '                _orfaos_por_dia[_d_orf] = (_orfaos_por_dia.get(_d_orf, 0.0)\n'
+     '                                           + (_p_orf.minutos_trabalhados or 0))\n',
+     [D10]),
+
+    (10, F,
+     '            for _p_orf in (list(_r_orfa.periodos) + list(_r_orfa.periodos_ft)):\n',
+     '            for _p_orf in _r_orfa.periodos:\n',
+     [D15]),
+
+    (11, F,
+     '    batidas = batidas_apuraveis(None, batidas=batidas)\n'
+     '    cargas = (batidas,) if batidas_da_geometria is None else (\n'
+     '        batidas, batidas_apuraveis(None, batidas=batidas_da_geometria))\n',
+     '    batidas = list(batidas)\n'
+     '    cargas = (batidas,) if batidas_da_geometria is None else (\n'
+     '        batidas, list(batidas_da_geometria))\n',
+     [COMP + 'test_controle_D12_universo_apuravel_precede_o_mapa']),
+
+    (12, F,
+     ['                             and (dia_julgado := dias_das_batidas.get(b.pk)) is not None\n',
+      '            _com_batida = {_dias_das_batidas.get(b.pk) for b in batidas}\n'],
+     ['                             and (dia_julgado := dias_das_batidas.get(b.pk, dia_fisico)) is not None\n',
+      '            _com_batida = {_dias_das_batidas.get(b.pk, timezone.localtime(b.timestamp).date()) for b in batidas}\n'],
+     [COMP + 'test_RED_D14_pk_sem_resposta_fica_fora_e_e_contada',
+      O85 + 'test_RED_D14_ausencia_de_resposta_nao_vira_orfao_pelo_dia_civil',
+      O85 + 'test_RED_D14_consulta_fresca_O85_exclui_pks_sem_resposta',
+      CONTRATO]),
+
+    (13, F,
+     '        if colab.pk not in barrados_na_leitura and batidas and escalas_periodo:\n',
+     '        if colab.pk not in barrados_na_leitura and batidas:\n',
+     [O85 + 'test_controle_D11_sem_cadastro_na_janela_nao_entra_no_O85']),
+]
+
+
+def main():
+    if len(sys.argv) != 3:
+        print(
+            'Uso: python3 -I script.py <raiz da copia> <pasta de saida>',
+            file=sys.stderr,
+        )
+        return 1
+
+    raiz, saida = map(Path, sys.argv[1:])
+    linhas_tsv = []
+
+    for n, arquivo, antigo, novo, rotulos in MUT:
+        try:
+            original = (raiz / arquivo).read_bytes().decode('utf-8')
+            originais = [antigo] if isinstance(antigo, str) else antigo
+            trocas = [novo] if isinstance(novo, str) else novo
+
+            if len(originais) != len(trocas):
+                raise ValueError('Quantidades de trechos diferentes')
+
+            alterado = original
+
+            for i, (a, b) in enumerate(zip(originais, trocas), 1):
+                ocorrencias = original.count(a)
+                if ocorrencias != 1:
+                    raise ValueError(
+                        f'Trecho {i}: esperado count=1, obtido {ocorrencias}'
+                    )
+                if alterado.count(a) != 1:
+                    raise ValueError(f'Trecho {i}: conflito entre substituicoes')
+
+                alterado = alterado.replace(a, b, 1)
+
+            if alterado == original:
+                raise ValueError('Mutacao sem alteracao textual')
+
+            compile(alterado, arquivo, 'exec')
+
+            patch = ''.join(difflib.unified_diff(
+                original.splitlines(keepends=True),
+                alterado.splitlines(keepends=True),
+                fromfile='a/' + arquivo,
+                tofile='b/' + arquivo,
+                n=3,
+            ))
+
+            if not patch:
+                raise ValueError('Diff vazio')
+
+            saida.mkdir(parents=True, exist_ok=True)
+            destino = saida / f'M_{n}.patch'
+            destino.write_bytes(patch.encode('utf-8'))
+            linhas_tsv.append(f"M_{n}\t{' '.join(rotulos)}\n")
+
+        except Exception as erro:
+            print(f'M_{n}: {arquivo}: {erro}', file=sys.stderr)
+            return 1
+
+    try:
+        (saida / 'rotulos.tsv').write_bytes(
+            ''.join(linhas_tsv).encode('utf-8')
+        )
+    except OSError as erro:
+        print(f'M_1 a M_13: rotulos.tsv: {erro}', file=sys.stderr)
+        return 1
+
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
+```
+
+| Mutante | Por que o teste deve cair | Há caminho em que sobrevive? | [nao verificado]
+|---|---|---|
+| M_1 | A perde as duas marcas do plantão e os 468 minutos. `test_composicao_de_fatias_e_total.py:312`, `test_o85_buraco_de_vinculo.py:315,320`. | **Sim.** Dia físico igual ao julgado. `fechamento.py:404-408`. |
+| M_2 | A marca deslocada pelo mapa sai da janela geométrica. A lista esperada `[10,11]` fica vazia. `test_premarcacao_sem_marcos.py:440`. | **Sim.** Quando as datas julgadas preservam a distribuição física. `fechamento.py:269-270`. |
+| M_3 | A segunda PK sobrescreve a primeira no mesmo instante. A lista esperada com uma marca fica vazia. `test_composicao_de_fatias_e_total.py:323`. | **Sim.** Instantes distintos ou PKs coincidentes com o mesmo dia julgado. `fechamento.py:404-408`. |
+| M_4 | O julgamento histórico perde a geradora encerrada em 20/10. A sequência de julgamentos esperada muda. `test_premarcacao_sem_marcos.py:291`, `turnos.py:3228-3239`. | **Sim.** Mapa fornecido previamente ou candidatos históricos iguais aos explícitos. `fechamento.py:261-262,1023`, `espelho.py:1234`. |
+| M_5 | No subcaso dos tetos diferentes, duas avaliações passam a uma. `test_premarcacao_sem_marcos.py:364-365`. | **Sim.** Tetos iguais ou demais componentes da chave diferentes. `fechamento.py:421-432`. |
+| M_6 | D7 dispara passada órfã indevida. D8 amplia o envelope até o dia civil do plantão coberto. `test_o85_buraco_de_vinculo.py:366,392`. | **Sim.** Dias civis e julgados coincidentes. `fechamento.py:1061-1063`. |
+| M_7 | D10 soma 468 minutos em dobro, elevando 948 para 1416. D15 perde o aviso esperado no `assertLogs` e a atribuição correta dos 240 minutos. `test_o85_buraco_de_vinculo.py:425,499-502`. | **Sim.** Entrada civil coincidente com o dia publicado e sem publicação ausente. `fechamento.py:1115-1121`. | [nao verificado]
+| M_8 | Os IDs dos períodos da passada órfã ficam sem resposta no mapa da fatia. D9 perde 240 minutos, D10 perde 480 e D15 perde 240. `test_o85_buraco_de_vinculo.py:403,425,502`. | **Sim.** Ausência de passada órfã ou de períodos atribuíveis. `fechamento.py:1064,1114-1121`. |
+| M_9 | Os 468 minutos já cobertos entram novamente no total, elevando 948 para 1416. `test_o85_buraco_de_vinculo.py:425`. | **Sim.** Todos os períodos publicados pertencem ao alvo. `fechamento.py:1119`. | [nao verificado]
+| M_10 | D15 perde os períodos FT e o aviso esperado por `assertLogs`. O total passa de 240 para zero. `test_o85_buraco_de_vinculo.py:499-502,506`. | **Sim.** Passada órfã sem períodos FT. `fechamento.py:1114`. |
+| M_11 | A PK retratada chega ao motor falso, alterando a lista esperada de marcas. `test_composicao_de_fatias_e_total.py:343`. | **Sim.** Inclusive D12 nas duas portas, pois ambas já filtram a carga. `fechamento.py:898`, `espelho.py:1082`. |
+| M_12 | A PK desconhecida entra na fatia, dispara passada órfã indevida ou amplia seu envelope. `test_composicao_de_fatias_e_total.py:332`, `test_o85_buraco_de_vinculo.py:466,482`. | **Sim.** Mapa completo. `fechamento.py:406,1061`. |
+| M_13 | A ausência de cadastro deixa de impedir a passada órfã. `test_o85_buraco_de_vinculo.py:434`. | **Sim.** Cadastro presente, ausência de batidas ou colaborador barrado. `fechamento.py:1060`. |
+
+M6, M7 e M12 têm também o selo estrutural que detecta a nova projeção civil em `test_contract_no_batida_date.py:432`.
+
+Os 13 mutantes passaram pela conferência de unicidade, `compile` e `git apply --check` em memória. Os 17 rótulos distintos tiveram classe e método confirmados na árvore. Morte efetiva dos mutantes e hash Git da cópia **[nao verificado]**.
 
 ## 22/12 20:42 · sessao 52d0a5154950 · CRON-NAO-CABE-SOMBRA-155-MIN · leitura · origem=Code
 
@@ -2036,18 +2248,4 @@ A consulta encaminhada conta pessoas e dias atualmente registrados como trabalho
 
 - Causa concreta no colaborador 938 [nao verificado]. Faltam atas antes/depois, cadastro de vínculo, FolgaDia e cobertura de ausência. Ausência utiliza `data` e `data_fim` inclusive, podendo ser dia único ou começar antes de dezembro e permanecer aberta. `app/ponto/models.py:754-764`; `app/ponto/turnos.py:2604-2612,2631-2652,2893-2924`. A ausência de edição da célula não exclui relavra de ata pelo cartório. `app/ponto/portas/celula.py:1670-1700`.
 
-## 22/12 19:08 · sessao 6255f606c820 · - · - · origem=Ronald (tmux)
-
-- **Origem provável do julgamento às 19:00:09.** `vigia_de_hora --apply`, executado a cada dez minutos, seleciona células com `trabalha=True` e chama o cartório quando algum marco venceu há 30 minutos. Independe de batida nova. O instante é capturado no início da execução. `app/config/crons.py:400-403`, `app/ponto/services/vigia_de_hora.py:23-31`, `app/ponto/services/vigia_de_hora.py:170-186`, `app/ponto/management/commands/vigia_de_hora.py:23-30`.
-
-- **Concorde** significa ausência de contradições registradas pelo classificador. Marcos pendentes ficam indeterminados. Uma batida anterior pode satisfazer os marcos vencidos enquanto a saída das 19h continua pendente até 19h30. `app/ponto/supra_juiz.py:262-274`, `app/escala/models.py:1782-1786`, `app/ponto/services/cartorio.py:934-993`.
-
-- **Caminho da alteração do mensal.** Cartório monta a grade viva, grava `ata.tipo_dia` e `ata.minutos_previstos`, lavra e carimba. A porta emite `EventoCelula` e agenda `recalcular_por_evento` após o commit. O leitor mensal prioriza a ata sobre `trabalha` e a autoridade de minutos. `app/ponto/services/cartorio.py:1383-1394`, `app/ponto/services/cartorio.py:770-790`, `app/ponto/services/cartorio.py:2201-2237`, `app/ponto/portas/celula.py:1557-1577`, `app/ponto/services/fechamento.py:2255-2297`, `app/escala/services/leitor_celula.py:523-560`.
-
-- O decréscimo simultâneo de dias e minutos exige saída da chave do mapa de previsto. Ata `tipo_dia='folga'` ou `'falta'`, ausência `SUPRIME` ou classificação `fora_vinculo` explicam essa forma. Ata de trabalho com zero minutos conserva a chave. `app/ponto/services/dia_pago.py:399-435`, `app/escala/services/leitor_celula.py:523-530`, `app/ponto/services/fechamento.py:1357-1358`.
-
-- Causas compatíveis incluem `FolgaDia`, mesmo com célula `trabalha=True`, e ciclo intermitente, cuja exceção declara que dia sem batida é folga. O teto temporal altera marcos julgados, sem alterar previsto. Em ciclo fixo, a grade respeita `cel.trabalha` e calcula os minutos antes das batidas. `app/escala/utils.py:1228-1255`, `app/escala/utils.py:1632-1635`, `app/escala/utils.py:1767-1807`, `app/escala/models.py:1216-1245`, `app/ponto/services/cartorio.py:968-993`.
-
-**[nao verificado]** Para determinar a causa individual de 938, faltam a ata de 22/12, ciclo e vínculo, `FolgaDia`, cobertura aprovada/justificativa, batidas apuráveis do turno inteiro e registro da execução da vigia. O horário fornecido é compatível com a vigia, mas não identifica o processo.
-
-_6551 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6552 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
