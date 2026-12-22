@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 14:24:45.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (20.6 MB). Acoes na janela: **667**.
+**Medido em 22/12/2026 14:30:16.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (20.6 MB). Acoes na janela: **669**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 14:28:01 | Bash | Espera única: acorda no próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 14:27:59 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py; T=logs/O121; P=logs/O199-DEVOLVE-O-BOTAO-DA-FOLGA; for r in $T/recorte_tela/r.rc $T/verif_tela/r.rc $T/inteira_tela/r.rc $P/recorte_v2b/r.rc $P/verif_v2/r.rc $T/medida_pronto/{outubro,porta_txt,tela3}/r.rc; do [ -s $r ] && echo "$(date -r $r +%T) $r $(cut -c1-400 $r)"; done; head -5 $T/recorte_tela/vermelhos.txt 2>/dev/null; exit 0` |
 | 14:23:52 | Bash |  | `cd /home/ronald/saas-hasner; N=$PWD/logs/O121/medida_pronto/tela3; mkdir -p $N python3 - $N <<'EOF' import sys s=open('/home/ronald/saas-hasner/logs/O121/medida_pronto/refaz/d2_tela.py').read() s=s.replace("# d2_tela.py: a tela","# d3_tela.py: a tela e a gaveta").replace("from folha.fora","from colaboradores.services.drawer import contexto_drawer\nfrom django.contrib.auth import get_user_model\nfr ...` |
 | 14:23:38 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 95,175p /home/ronald/wt-codex-o121-135500/app/colaboradores/services/drawer.py; grep -n "^def \\|drawer(" /home/ronald/wt-codex-o121-135500/app/colaboradores/services/drawer.py \| head; date; python3 bin/rc_sem_colher.py; exit 0` |
 | 14:23:35 | Bash |  | `cd /home/ronald/saas-hasner; grep -n -i "gaveta" logs/O121/final/laudo_j3_parcial.md logs/O121/tela_custo/r.md \| cut -c1-600; cd /home/ronald/wt-codex-o121-135500; grep -rn "com_resolver_f1a\\|contexto_calendario(" app --include=*.py \| grep -v /tests/ \| cut -c1-200; grep -rn "simular_trabalhou(" app --include=*.py \| grep -v /tests/ \| cut -c1-160` |
