@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 07:52** · publicado em **22/12/2026 07:52** (UTC-3)
+> Ultima resposta processada: **22/12/2026 07:58** · publicado em **22/12/2026 07:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 07:58 · sessao 3724600b518f · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · leitura · origem=Code
+
+RESUMO: verde | proximo: aplicar V2 com registro das respostas pela sessao | onde: app/docs/CORTES.md:980
+
+1. **Cura os dois vermelhos.** B3 conserva o recibo Codex e o censo conserva a prova de processo. Nenhum outro portão exige recibo Codex das leituras enumeradas no item (2). `bin/disjuntor.py:1701-1708,3883-3941,2654-2694`; `bin/hook_stop_fila1.py:867-907`
+
+2. **Leis preservadas.** Continuam obrigatórios os gatilhos do LAÇO por arquivo, suíte e classe, a medição de impacto e o teto de apetite. Sondas continuam no Codex. A PARADA 4, a L-126 e o verificador final Codex de mão dupla permanecem vigentes. `CLAUDE.md:208-289`; `app/docs/CORTES.md:973`; `app/docs/LEIS.md:149`; `.claude/skills/cura-e-selos/SKILL.md:55-57`; `.claude/skills/paradas-e-avais/SKILL.md:20-38`
+
+3. **Escrita direta recusada.** O hook aceita abrir o agente verificador, mas restringe sua escrita ao laudo final. A sessão grava a resposta recebida, conforme o próprio QUEIMA-OPUS. A decisão em si dispensa recibo do wrapper. `bin/disjuntor.py:4167-4195,2748-2787,3203-3229`; `app/docs/CORTES.md:980`
+
+4. **Sem necessidade de voltar ao chat**, seguindo esse rito de registro pela sessão. `app/docs/CORTES.md:980`; `CLAUDE.md:228-248`
+
+Economia efetiva de Codex e carga da VM: [nao verificado].
+
+## 22/12 07:57 · sessao 5e410598d201 · - · - · origem=Ronald (tmux)
+
+- Item (1) cura os dois vermelhos anteriores. A triagem exige sidecar de verificador Codex e SHA correspondente, e o censo exige processo vivo do wrapper. `bin/disjuntor.py:1701-1708,1952-1969`, `bin/hook_stop_fila1.py:867-907`.
+- O censo lê decisões, referências e perguntas cortadas por Ronald. A conferência de aval continua exigindo recibo Codex. O merge preserva B3 e APROVA-DIFF. `bin/disjuntor.py:3203-3229,3595-3683,3883-3941,2490-2559,2654-2694`.
+- **Vermelho adicional:** o hook aceita abrir o agente, mas impede que o verificador grave decisões em `logs/<OBRA>/`. Só o verificador final pode gravar seu laudo. Bash não é julgado nessa porta, porém a definição do agente proíbe essa escrita. A sessão pode registrar a decisão recebida no handback. `bin/disjuntor.py:2697-2711,2748-2787,4167-4195`, `.claude/agents/verificador.md:2-8`, `CLAUDE.md:213-239`.
+- Preservar também a verificação final Codex nas obras de mão dupla, conforme CODEX-ASSUME. `.claude/skills/cura-e-selos/SKILL.md:54-57`.
+
+## 22/12 07:57 · sessao 692b76510824 · - · - · origem=Ronald (tmux)
+
+- A L-126 permanece atendida, com opus final independente, pouso pelo Code e APROVA-DIFF quando exigível. `app/docs/LEIS.md:149`
+- O LAÇO mantém os gatilhos por arquivo, suíte e classe, a medição de impacto e o teto de apetite. A comparação por classe cabe na leitura de laudos autorizada pelo V2. `CLAUDE.md:214-234`, `app/docs/CORTES.md:772,882-887,942`
+- A revisão das obras vivas, as sondas e demais atividades Codex fora da lista expressa do V2 continuam sujeitas às regras existentes. `app/docs/CORTES.md:942,973`, `CLAUDE.md:327-330`
+- Permanecem válidos os limites de paralelismo, carga e prioridade da bateria. `app/docs/CORTES.md:972-986`
+- A obra CUSTO-DE-COORDENACAO permanece aberta para o primeiro efeito real do item 2. `app/docs/BACKLOG.md:3001`. Efeito em produção [nao verificado].
+
+## 22/12 07:56 · sessao dcc48e5ee2a3 · - · - · origem=Ronald (tmux)
+
+O item (1) cura a espera do censo, que exige processo vivo de `codex_pergunta.sh` com a obra exata e papel `censo` ou `leitura`. `bin/hook_stop_fila1.py:863-922`.
+
+O Stop não exige recibo Codex para decisões do LAÇO ou da ENTRADA-DE-OBRA. A espera geral usa PID ou arquivo, e as travas de lei usam a declaração vigente no RELATO. `bin/hook_stop_fila1.py:925-947,998-1016,1732-1802`.
+
+O B3 bloqueia exclusivamente o merge. A fila pendente não impede encerrar o turno. `bin/hook_stop_fila1.py:1926-1931`.
+
+A execução em produção permanece [nao verificado].
+
+## 22/12 07:53 · sessao d57f3c504c03 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: PAREI ! ampliar aval e resolver congelamento | onde: app/ponto/motor_calculo_v2.py:989
+
+**1. Lei viva.** A fatia, a ordem e o apetite conferem. O `!` tem escopo literal. Permanece exigido o DIFF das comps 10/11/12 antes do pouso no motor, que pode ser realizado em memória. `CLAUDE.md:193-196,273-283`, `app/docs/BACKLOG.md:1936`.
+
+**2. Sítio da cura.** A chamada está agora em `motor_calculo_v2.py:559-562`. A última batida histórica não chega ali. A carga é recortada por competência e fatia. A alimentação por atributo exige declaração no motor (`MotorBase.__init__`, linha 913) e contrato correspondente. Existe ainda o pareamento auxiliar da linha 989, usado nas viradas de vínculo, que também precisa receber o fato histórico. `app/ponto/services/fechamento.py:362-418,858-870`, `app/ponto/calculador/nucleo.py:403-410`, `app/ponto/turnos.py:1526-1544`.
+
+**3. Regravação automática.** A guarda cobre somente a 09 nas empresas efetivamente exportadas. A 10 e a 11 continuam sujeitas à L-113, apesar do congelamento da 11 para homologação. `app/docs/LEIS.md:160-161`, `app/docs/CORTES.md:779,964`, `app/ponto/services/fechamento.py:39-53`.
+
+- Cartório diário → alteração de ata/veredito → recálculo por evento após commit. `app/config/crons.py:671`, `app/ponto/portas/celula.py:1557-1577`, `app/ponto/services/fechamento.py:2242-2285`.
+- Cron de minuto → consumo de pedido pendente → recálculo da competência histórica. `app/config/crons.py:429`, `app/chamados/reconciliador.py:1744-1768`.
+
+Ocorrência efetiva após o pouso [nao verificado]. [nao verificado]
+
+**4. Volta ao chat.** Delimitar o novo `!` para alimentação e pareamento auxiliar. Resolver expressamente se a proibição de regravar 10/11 alcança os eventos automáticos vigentes. `CLAUDE.md:193-196`, `app/docs/CORTES.md:779,964`.
+
+A inclusão dos afetados da 09 no TXT exportado e o hash independente da cópia permanecem [nao verificado].
 
 ## 22/12 07:52 · sessao e568c5f44804 · - · - · origem=Ronald (tmux)
 
@@ -442,332 +500,4 @@ A retenção das duas mais novas de DIA e INTERVALO está correta pelas datas fo
 
 **4. Volta ao chat.** Nenhuma nova pergunta de lei ou novo `!` é necessária para corrigir tecnicamente o lote. A seleção precisa de reconferência verde antes do ato7. Respeitar a bateria de host, inclusive entre relances, e a volta das 09:20. Se o `/` permanecer em 75% ou acima, voltar com os cinco maiores medidos novamente. (app/docs/LEIS.md:62, CLAUDE.md:239-242, app/docs/CORTES.md:1001, x_1_aval.txt:4-7)
 
-## 22/12 07:25 · sessao c5ee61c94bf8 · LIMPEZA-3-ORIGEM-1212-2010 · leitura · origem=Code
-
-RESUMO: vermelho | proximo: conferir as 2 mais novas de cada obra em voo antes do ato7 | onde: x_3_separa.py:35
-
-**1. Aval — verde.** O `!` do Ronald autoriza o ato7. A proteção adicional das cópias citadas no PROXIMO é expressa no novo aval. A regra permanente continua com pouso previsto para depois de 23/12 às 18h. O ato avulso está autorizado. (CLAUDE.md:193, CLAUDE.md:213, app/docs/LEIS.md:62, app/docs/BACKLOG.md:3010, x_1_aval.txt:1-3)
-
-**2. Guarda — verde no diff fornecido.** As três alterações são título, data das refs e caminho do seco. A identidade dos arquivos efetivamente executados em produção permanece [nao verificado]. (x_2_diff_ato6_ato7.txt:1-12) [nao verificado]
-
-**3. Seleção — ressalva bloqueante na comprovação.**
-
-- PROXIMO: a regra protege toda cópia encontrada nos PROXIMO, independentemente da classificação de obra viva. Cumpre essa parte para os arquivos abrangidos pela busca. (x_3_separa.py:15-16)
-- Duas mais novas: a condição de obra em voo depende de `.rc` ou `lanca*.sh` modificados nas últimas 24 horas. Uma obra ainda em voo pode escapar desse critério. Além disso, `sem data` ordena antes das datas conhecidas na ordenação decrescente, podendo ocupar uma das duas vagas. (x_3_separa.py:8-14, x_3_separa.py:35)
-- DIA e INTERVALO têm duas cópias marcadas como mais novas, além das protegidas por PROXIMO. Ambas têm trabalho recente registrado. (x_4_ficam.txt:45-48, x_4_ficam.txt:64-67, app/docs/CORTES.md:955, app/docs/CORTES.md:974)
-
-**Cópia nominal indevidamente excluída:** [nao verificado]. Falta o seco completo, com obra e data de cada candidata. O anexo 4 demonstra quem ficou, mas não permite comprovar a correção integral do lote.
-
-O vermelho decorre da condição de retenção ainda sem comprovação. O excesso de retenção pode seguir para a fila. (app/docs/LEIS.md:62, x_1_aval.txt:3)
-
-**4. Volta ao chat:** nenhuma nova pergunta de lei nem novo `!` é necessário para conferir e corrigir tecnicamente a seleção dentro do aval. Respeitar a bateria de host, inclusive entre relances, e a volta das 09:20. Se o disco permanecer em 75% ou acima, voltar com os cinco maiores medidos novamente. (app/docs/CORTES.md:1002, CLAUDE.md:213, x_1_aval.txt:4-7)
-
-## 22/12 07:19 · sessao 000f0f5f233b · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: verde | proximo: registrar os dois DESENHO e conferir as arvores de pouso | onde: app/docs/RELATO.md:1-2
-
-**1. Teto, opção (b) — CONFERE.**
-
-- A redução de escopo é expressa. O aval preserva a L-093 e a L-032 e aceita o saldo dos dois dias na lista do DP. Duas pessoas ficam abaixo do corte de dez da ENTRADA-DE-OBRA. `app/docs/LEIS.md:82,113,607` e `CLAUDE.md:268-281`.
-- Os números conferem: 812,88 min arredondados para 813, contra 797,02. Col87 em 13/12 (5,54 min) e col865 em 21/11 (10,30 min), total de 15,84 min, arredondado para 16. Ambos mantêm o valor da main. `x_2_laudo_teto1.md:8-14`.
-- A sonda posterior ao opus confirmou a guarda de turno único e explicou os 27 pares sem fechamento. `app/docs/RELATO.md:1067`.
-- O DOIS-BANG-V3 sustenta a autoridade do juiz do turno. O próprio motor documenta essa autoridade. `app/docs/PROMPTS.md:3668` e `app/ponto/motor_calculo_v2.py:971-975`.
-
-**2. DIA, opção (a) — CONFERE.**
-
-O desenho corresponde à recusa descrita no opus. Foram 1.960 pares, zero caso sem dia julgado e zero bloqueio. A recusa foi exercitada pelos testes. `x_3_laudo_jgb3.md:4,11,23-25`. [nao verificado]
-
-A ressalva é que a cópia disponível ainda contém a derivação pela data de entrada em `app/ponto/calculador/nucleo.py:141`. A recusa em `:115` pertence à árvore candidata descrita pelo opus. Sua implementação direta nessa árvore está [nao verificado].
-
-**3. Destino do saldo do motor — CONFERE.**
-
-A migração cabe na DIA pela titularidade do juiz e pelo contrato das fatias do motor. A construção exige aval explícito que cubra o sítio, respeitando as quatro invariantes e a ordem vigente. `CLAUDE.md:123,194-195,273-274`, `app/docs/CORTES.md:869-871,941` e `app/docs/BACKLOG.md:1936`.
-
-**4. Plano de pouso — CONFERE, sujeito à identidade das árvores.** [nao verificado]
-
-| Parada | Certificação registrada |
-|---|---|
-| DIA | 57731a49f, 21.247 testes verdes. `app/docs/RELATO.md:1125` |
-| DIA + LOTE | a541ba611, 21.262 testes verdes. `app/docs/RELATO.md:1055` |
-| DIA + LOTE + teto | 66104b575, 21.319 testes verdes. `app/docs/RELATO.md:1072` |
-
-- A equivalência de cada árvore efetiva de pouso à respectiva árvore certificada permanece [nao verificado]. A conferência é obrigatória pelo rito. `.claude/skills/raias-e-pouso/SKILL.md:41-48`.
-- A LOTE tem fundamento próprio na L-105, opus aprovado e caso de origem conferido. O estado efetivo do seu B3 permanece [nao verificado]. `app/docs/LEIS.md:133`, `app/docs/RELATO.md:1065-1066,1079`.
-- Recalcular exclusivamente a comp 12 das nove pessoas, com foto anterior, cabe no aval. `app/docs/CORTES.md:958-963`. A comp 11 fica fora do ato. A guarda mecânica existente cobre somente setembro, portanto a preservação efetiva do gravado da 11 exige conferência antes e depois. `app/ponto/services/fechamento.py:39-52` e `app/docs/RELATO.md:1136`.
-
-**5. Divergência que precise voltar ao chat — NÃO.**
-
-As duas respostas resolvem as perguntas de desenho. Restam as conferências operacionais do rito de pouso. `app/docs/RELATO.md:1-2` e `.claude/skills/paradas-e-avais/SKILL.md:35-38`.
-
-## 22/12 07:06 · sessao 805b4a8a5d41 · RESOLVER-F1 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED pela porta, mutantes e suite | onde: app/ponto/services/veredito_celula.py:505
-
-**Cura construída nos três arquivos autorizados.**
-
-A base diverge da premissa D1. `Batida` não declara `criada_neste_toque=False`. Por isso, conferi a existência do atributo com `hasattr` antes da leitura direta. A recusa preserva o rollback, `ok=False`, `acoes=[]` e a mensagem exata de D2. (`app/ponto/models.py:12`, `app/ponto/registro_batida.py:185-226`, `app/ponto/services/veredito_celula.py:504-510`)
-
-**Testemunhas**
-
-| Caso | Teste | [nao verificado]
-|---|---|
-| Reuso ativo, caso B | `test_veredito_view.py:549` |
-| Retratadas | `test_veredito_view.py:543-547` |
-| Duplo clique | `test_veredito_view.py:381-384` |
-| Lote com dia repetido | `test_veredito_view.py:398-404` |
-| Vizinho resolvido antes | `test_veredito_view.py:406-440` |
-| Origem, 09/12 e 13/12 | `test_veredito_view.py:386-396` |
-
-O RED novo exige criação persistida às 06:05, devolução do PK da ativa das 06:11, erro referente às 06:10, fotografia integral restituída e fio sem chamada. Na BASE, a falha esperada é o toast de sucesso indevido. Execução [nao verificado]. (`app/ponto/tests/test_veredito_view.py:488-560`)
-
-**Mutantes**
-
-Novo contexto em `app/ponto/services/veredito_celula.py:502-513`.
-
-```python
-                        if gravada is None:
-                            raise ValueError(err or 'registrar_batida recusou')
-                        # O escritor atribui a marca somente na criação, e devolve reusos sem ela.
-                        if not hasattr(gravada, 'criada_neste_toque') or not gravada.criada_neste_toque:
-                            transaction.set_rollback(True)
-                            return {'ok': False, 'veredito': veredito, 'acoes': [],
-                                    'erros': ['Já existe uma batida em %s ou a menos de um minuto desse horário. '
-                                              'Confira as batidas antes de resolver o dia.'
-                                              % timezone.localtime(nb.timestamp).strftime('%d/%m/%Y às %H:%M')]}
-                        acoes.append('materializou %s %s' % (nb.tipo, timezone.localtime(nb.timestamp).strftime('%d/%m %H:%M')))
-                    except Exception as e:  # colisao S148 / guard competencia -- fail-loud
-                        erros.append('marco %s %s: %s' % (nb.tipo, timezone.localtime(nb.timestamp).strftime('%H:%M'), e))
-```
-
-- **M8** — remover o bloco da recusa.
-- **M9** — remover `transaction.set_rollback(True)`.
-- **M10** — chamar `fechar_o_fio_do_dia` antes do rollback da recusa.
-- **M11** — substituir somente a condição por `if gravada.retratada_em is not None:`. Falha esperada exclusivamente no RED da ativa.
-
-Resultados dos mutantes [nao verificado].
-
-**Conferência local**
-
-31 testes em memória passaram nos módulos `test_resolver_passa_na_frente` e `test_resolver_f1a`. O censo dos dublês foi atualizado em `app/ponto/tests/test_resolver_passa_na_frente.py:432,499-504`.
-
-Sintaxe dos três arquivos e `git diff --check` conferidos.
-
-Não rodaram os testes com banco, o RED pela porta, os mutantes, a suíte integral e a sombra. Certificação pendente do Code e do opus. [nao verificado]
-
-`LEI-AKITA: origem=app/ponto/services/veredito_celula.py:505, testemunha=app/ponto/registro_batida.py:226, RED=app/ponto/tests/test_veredito_view.py:549, quem-mais-le=app/ponto/services/resposta_batida.py:14 e app/chamados/services/materializacao.py:1695, juizes novos=0, padrao=escritor unico`
-
-(`app/docs/GLOSSARIO.md:12`)
-
-## 22/12 06:57 · sessao df08da3d024a · RESOLVER-F1 · leitura · origem=Code
-
-RESUMO: vermelho | proximo: RED pela porta e guarda de criacao efetiva na terceira e ultima volta | onde: app/ponto/services/veredito_celula.py:504-509
-
-## 1. Mesma classe?
-
-**Sim.**
-
-- **x_2, verif_f3, seção 5:** “O Resolver verifica somente se o retorno é `None`, contabiliza a materialização e prossegue para lavrar o veredito.”
-- **x_1, verif_f5, seção 3:** “O Resolver verifica `None` e `retratada_em`, mas contabiliza qualquer retorno ativo como `materializou`.”
-
-A f5 curou uma manifestação da classe. A autoridade que distingue criação de reaproveitamento já existe em `app/ponto/registro_batida.py:185-226`. O gatilho do LAÇO por classe está satisfeito. (`CLAUDE.md:223-234`, `app/docs/CORTES.md:880-883`)
-
-## 2. Alcançabilidade pela porta
-
-**Sim, inclusive com a batida ativa presente nas `reais`.** Há três situações distintas.
-
-### A. Ativa fora das reais
-
-`batidas_apuraveis` inclui todas as batidas ativas do colaborador dentro da janela. Uma batida do mesmo tipo pode escapar pela borda inicial ou final, até 60 segundos além da janela. Uma ativa no instante exato do alvo necessariamente pertence às `reais`, considerando o histórico existente no momento da consulta. (`app/ponto/turnos.py:2997-3029`, `app/ponto/services/veredito_celula.py:394-396,455-456`, `app/ponto/registro_batida.py:185-201`)
-
-Caso concreto proposto para teste: [nao verificado]
-
-- 14/12, escala fixa 00:00–04:00, sem pausa.
-- 13/12, folga, entrada ativa às 23:59:30.
-- 14/12, saída ativa às 04:00.
-
-A grade local recebe apenas a saída. Acrescenta a entrada sintética das 00:00 e o alinhamento preenche os dois marcos. O escritor devolve a entrada das 23:59:30. O ensaio completo continua sujeito à janela local e `dia_perfeito` aceita a grade pelos marcos. (`app/escala/utils.py:1462-1471,660-704,1870-1872`, `app/ponto/services/simular_dia.py:12-24`, `app/ponto/registro_batida.py:185-194`)
-
-### B. Ativa dentro das reais, mesmo tipo
-
-Este é o RED mais simples que proponho.
-
-**Escala fixa 06:02–10:00, pausa cadastrada 06:05–06:10.** Jornada inferior a quatro horas, permitida pelo piso do cadastro. (`app/escala/models.py:6-20,594-600,648-663`)
-
-| Hora | Batida real |
-|---|---|
-| 06:02 | E |
-| 06:11 | E |
-| 10:00 | S |
-
-Todas manuais, ativas, no dia 09/12, com competência aberta.
-
-1. A grade descarta a E das 06:11 pela deduplicação de mesmo tipo consecutivo em menos de dez minutos. (`app/escala/utils.py:1471-1484,1550`)
-2. Faltam as duas pontas da pausa. O Resolver propõe S às 06:05 e E às 06:10. (`app/ponto/services/veredito_celula.py:442-460`)
-3. No ensaio vencedor, a E das 06:11 é descartada atrás da sintética das 06:10. Os quatro marcos ficam preenchidos. Se o turno do juiz contiver a E excluída, o alinhamento recorre ao DP existente. (`app/escala/utils.py:450-466,660-704`)
-4. O escritor cria S às 06:05 e devolve E às 06:11 para o alvo das 06:10, exatamente no limite de 60 segundos. A f5 contabiliza ambas como materializadas. (`app/ponto/registro_batida.py:185-194,222-226`, `app/ponto/services/veredito_celula.py:499-509`)
-
-### C. Ativa dentro das reais, mesma chave e outro tipo
-
-Outro contraexemplo possível, em jornada noturna.
-
-Escala 22:00–06:00, pausa 03:00–05:51, célula de trabalho com ata inicialmente vazia.
-
-| Data e hora | Batida real |
-|---|---|
-| 09/12 22:00 | E |
-| 10/12 03:00 | S |
-| 10/12 05:51 | E |
-| 10/12 06:00 | E |
-
-A deduplicação elimina a última E da lista da grade. Fica faltando a saída das 06:00. (`app/escala/utils.py:1471-1484,1550,660-704`)
-
-Com a S sintética das 06:00, o PK negativo a ordena antes da E real de mesmo instante. O pareador pode fechar o turno de 09/12 e abrir o seguinte. A E excedente pertence à data civil seguinte, cuja linha está fora da grade publicada de um dia. (`app/ponto/services/veredito_celula.py:458-460`, `app/escala/utils.py:1462-1468,460-466,1986-1993`, `app/ponto/turnos.py:1424-1427,1493-1504`)
-
-O escritor encontra a E das 06:00 pela chave exata e a devolve. (`app/ponto/registro_batida.py:195-201`)
-
-**Os três casos são contraprovas construídas pela leitura.** Execução integral pelo POST [nao verificado].
-
-## 3. O que grava errado?
-
-| Efeito | Constatação |
-|---|---|
-| Batida | A materialização prometida pode ter instante ou tipo diferente da linha devolvida. `app/ponto/registro_batida.py:185-226` |
-| Minuto | No caso B, a volta existente é 06:11, embora o ato declare 06:10. A diferença no minuto apurado depende da valoração da pausa. `app/ponto/turnos.py:525-549,723-754` |
-| Célula e fio | O serviço prossegue para recompor turnos, fechar o fio e lavrar `trabalhou/admin` mesmo quando a materialização ficou incompleta. `app/ponto/services/veredito_celula.py:512,174-236,538-546` |
-| Dinheiro | O caminho pode alterar os insumos do fechamento. Valor efetivamente gravado por rubrica [nao verificado]. `app/ponto/registro_batida.py:228-229,267-280` |
-| Auditoria | A ação `materializou` é registrada como realizada. `app/ponto/services/veredito_celula.py:509,544-546` |
-
-No caso C, a conta esperada pela leitura do pareador é de 309 minutos com a saída ensaiada e 300 minutos com o turno aberto, sob as condições da fixture. Execução dessa diferença [nao verificado]. (`app/ponto/turnos.py:592-605,658-673,690-754`)
-
-## 4. Decisão dentro do teto
-
-**DECIDIDO PELA LEI — PRINCIPIO + MENOS-E-MAIS + ENTRADA-DE-OBRA (5): opção (a) | contestável.** (`CLAUDE.md:166-183,277-282`)
-
-Usar a terceira volta para concluir a guarda da mesma classe, aproveitando a transação e a recusa introduzidas na f5. O contrato da obra estabelece três voltas. Adoto o saldo de uma volta informado nesta pergunta. (`app/docs/BACKLOG.md:2577`, `app/docs/PROMPTS.md:4169`)
-
-### Impacto disponível
-
-| Competência | Retratadas em minuto cheio | Limite superior informado |
-|---|---:|---:|
-| 11 | 8 dias, 5 pessoas | 10 dias, 5 pessoas |
-| 12 | 1 dia, 1 pessoa | 1 dia, 1 pessoa |
-
-Fonte: `x_7_retratadas.txt:22-27`. São limites do recorte da sonda de retratadas, sem confirmação de candidatos vencedores.
-
-Reusos ativos, pessoas atingidas e minutos por competência [nao verificado].
-
-### Quando o número muda a decisão?
-
-| Resultado da sonda corrigida | Decisão |
-|---|---|
-| Zero dias | Mantém (a). Zero ocorrência medida não elimina a contraprova alcançável. |
-| 1 a 9 dias-colaborador | Mantém (a). Os bloqueios do PRINCÍPIO prevalecem sobre a redução por alcance. |
-| 10 ou mais dias-colaborador | Mantém (a). A contagem de pessoas distintas determina a aplicação do limite de impacto. |
-
-A lei estabelece o limite de **dez colaboradores**, condicionado à inexistência de dinheiro errado já exportado. A redução para lista ou aviso vale respeitando os bloqueios vigentes. (`CLAUDE.md:166-174,250-253,263-272`, `app/docs/CORTES.md:770`)
-
-A guarda pertence ao contrato de retorno do escritor. A integração da alimentação do juiz fica com a dona DIA-DA-BATIDA-JUIZ-UNICO, conforme a pergunta (4). (`CLAUDE.md:273-276`, `app/docs/BACKLOG.md:1936`)
-
-**Nenhuma lei nova é necessária.** L-025 define o universo apurável, L-030 define o escritor, L-099 disciplina o destino dos achados e o PRINCÍPIO disciplina o bloqueio. (`app/docs/LEIS.md:76,78,205`, `CLAUDE.md:166-183`)
-
-## 5. Cura, RED e mutante
-
-Substituir a condição de `app/ponto/services/veredito_celula.py:504` por:
-
-```python
-if not getattr(gravada, 'criada_neste_toque', False):
-```
-
-Conservar o rollback e o retorno imediato `ok=False`, `acoes=[]`. A marca é estabelecida exclusivamente após a criação e já possui leitores com esse padrão. (`app/ponto/registro_batida.py:222-226`, `app/ponto/services/resposta_batida.py:14`, `app/chamados/services/materializacao.py:1695`)
-
-**Texto exato da recusa:**
-
-> Já existe uma batida ativa ou retratada que impede criar a batida de 09/12/2026 às 06:10. Confira as batidas antes de resolver o dia.
-
-Formatar o instante de `nb.timestamp` com `%d/%m/%Y às %H:%M`. A mesma mensagem cobre os dois retornos idempotentes e conserva a testemunha de retratação existente. (`app/ponto/services/veredito_celula.py:504-508`, `app/ponto/tests/test_veredito_view.py:495-496`)
-
-### Censo dos dublês
-
-| Arquivo:linha | Providência |
-|---|---|
-| `app/ponto/tests/test_resolver_passa_na_frente.py:497-502` | O registrador fictício cria `NS` sem a marca. Acrescentar `criada_neste_toque=True`. Atualmente o teste verifica a recusa anterior ao escritor. |
-| `app/ponto/tests/test_resolver_passa_na_frente.py:202,213-214` | O `Mock()` genérico fica inacessível no arranjo de grade perfeita. Garantir que continue sem chamada. |
-| `app/ponto/tests/test_resolver_passa_na_frente.py:457-476` | O `create` fictício passa pelo registrador real, que já atribui a marca. |
-| `app/ponto/tests/test_resolver_f1a.py:190-195` | O dublê já declara `criada_neste_toque=True`. |
-| `app/ponto/tests/test_veredito_view.py:463-480` | O observador delega ao escritor real e preserva sua marca. |
-
-### RED pela porta
-
-Usar o caso B, adaptando escala, DNA e dados da fixture, com o POST existente de `app/ponto/tests/test_veredito_view.py:300-321`.
-
-Exigir:
-
-- Primeira ponta criada efetivamente.
-- Segunda chamada devolvendo o PK da ativa das 06:11, sem marca de criação.
-- Toast de erro com data e hora, `ok=False` e `acoes=[]`.
-- Fotografia integral restituída e `fechar_o_fio_do_dia` sem chamada.
-
-Reaproveitar o padrão de observação e fotografia dos REDs de retratada. (`app/ponto/tests/test_veredito_view.py:447-498`)
-
-**Mutante:** restaurar a guarda da f5, `if gravada.retratada_em is not None`. O RED da ativa deve matá-lo, enquanto os dois REDs da retratada continuam verdes. Execução [nao verificado].
-
-### Fluxos legítimos
-
-| Fluxo | Conferência |
-|---|---|
-| Duplo clique | O segundo ato relê as reais sob a trava e, estando completo, toma o caminho de dia já completo. `app/ponto/services/veredito_celula.py:367-399,404-406` |
-| Lote repetindo dia | A view deduplica `datas` antes de chamar o serviço. `app/ponto/views.py:3612-3614` |
-| Dia vizinho resolvido antes | O histórico apurável já contém suas batidas na próxima simulação. A atribuição cabe ao juiz. `app/ponto/services/veredito_celula.py:393-399`, `app/escala/utils.py:1462-1468` |
-
-Esses três fluxos têm caminho próprio de idempotência. Há um positivo de POST repetido em `app/ponto/tests/test_veredito_view.py:375-377`.
-
-**Ressalva:** a guarda pode recusar um dia que ficaria completo após criar somente a outra ponta. No caso B, trocando a E das 06:11 por 06:09:30, a sintética das 06:10 pode ser descartada pela própria grade vencedora. A f5 ainda tenta materializá-la. Essa recusa adicional é um custo da opção (a), que exige fidelidade integral ao plano submetido ao escritor. (`app/escala/utils.py:1474-1484`, `app/ponto/services/veredito_celula.py:469-474,499-509`)
-
-Ocorrência dessa variante em produção [nao verificado].
-
-`LEI-AKITA: origem=app/ponto/services/veredito_celula.py:504, testemunha=app/ponto/registro_batida.py:226, RED=POST com ativa reaproveitada na segunda ponta, quem-mais-le=censo acima, juizes novos=0, padrao=escritor unico` (`CLAUDE.md:62-69`, `app/docs/GLOSSARIO.md:12`)
-
-## 6. A sonda x_6 mede corretamente?
-
-**Parcialmente.** Ela chama o ensaio verdadeiro e reproduz a ordem das consultas de reaproveitamento sobre o histórico inicial. (`app/ponto/services/veredito_celula.py:393-474`, `app/ponto/registro_batida.py:185-201`)
-
-Há erros que comprometem a interpretação de `reusos`:
-
-- O dublê de flip registra a ação sem alterar o tipo consultado pela materialização seguinte. O escritor real altera o tipo antes desse passo. (`app/ponto/services/flip_batida.py:43-54`, `app/ponto/services/veredito_celula.py:489-501`)
-- As criações fictícias ficam fora do universo consultado pelas materializações seguintes. Isso pode omitir reusos entre duas pontas novas. (`app/ponto/registro_batida.py:185-226`)
-- `ALVO=None` restringe a medida às formas ES, ESS e EES com pausa e botão. A classe da colisão também alcança outras formas. (`x_6_sonda_agendada.txt`, `app/ponto/services/veredito_celula.py:387-474`)
-- `resolve_ensaio=True` significa que a execução chegou ao recompute interceptado. Pode haver reuso ativo ou erro parcial nessa chegada. (`app/ponto/services/veredito_celula.py:504-525`)
-- A sonda omite as guardas do escritor e simula flip com `autor=None`, caso recusado pelo flip real. (`app/ponto/registro_batida.py:202-210`, `app/ponto/services/flip_batida.py:18-19`)
-
-Corrigir a sonda existente para manter em memória o efeito sequencial de flips e criações, respeitar a precedência das consultas e contar dias-colaborador e pessoas distintas. A criação fictícia precisa trazer `criada_neste_toque=True` quando a sonda rodar sobre a guarda proposta. (`app/ponto/models.py:110-111`, `app/ponto/registro_batida.py:185-226`)
-
-Para atender ao LAÇO-MEDE-IMPACTO, falta também medir os minutos pela função real. A x_6 atual registra faltantes, órfãs e reusos. (`CLAUDE.md:250-253`, `app/escala/utils.py:2229-2247`)
-
-**Portanto, zero em `reusos` na x_6 atual seria insuficiente para encerrar o achado.**
-
-O placar da sombra, o RED executado, os mutantes e a conferência dos dois casos de origem pela tela permanecem [nao verificado]. O destino é a última volta autorizada, sujeito aos portões do aval. (`app/docs/BACKLOG.md:2577`, `CLAUDE.md:175-178,277-282`)
-
-Nenhum arquivo foi criado, editado ou apagado.
-
-## 22/12 06:56 · sessao 642cba12bb2e · - · - · origem=Ronald (tmux)
-
-**Guarda proposta:** `if not getattr(gravada, 'criada_neste_toque', False)` após a verificação de `None`, preservando rollback e retorno imediato. O mesmo atributo já é consumido por `getattr` em `app/chamados/services/materializacao.py:1695` e `app/ponto/services/resposta_batida.py:14`.
-
-**Texto ao admin:** “A batida de %s não foi criada porque já existe uma batida ativa ou retratada em %s. Confira essa batida antes de resolver o dia.” Informar a data e hora local do alvo e da batida encontrada. (`app/ponto/services/veredito_celula.py:498-508`)
-
-**Dublês:**
-
-- `app/ponto/tests/test_resolver_passa_na_frente.py:497-502` constrói retorno sem a marca. Deve declará-la verdadeira, embora o teste prove que a tranca antecede essa escrita (`:503-515`).
-- `app/ponto/tests/test_resolver_passa_na_frente.py:457-476` usa o escritor real sobre `create` simulado. A marca já é atribuída pelo escritor (`app/ponto/registro_batida.py:226`).
-- `app/ponto/tests/test_resolver_f1a.py:190-195` já devolve a marca verdadeira.
-- `app/ponto/tests/test_veredito_view.py:463-480` envolve o escritor real, preservando a marca.
-
-**RED pela porta:** escala 08:00–12:00, pausa 08:03–08:08. Reais manuais E08:00, E08:09, S12:00. A grade suprime E08:09 pelo dedup de dez minutos, deixando ambas as pontas da pausa faltantes. Ensaia S08:03 e E08:08. O escritor cria a primeira e devolve a E08:09 pela deduplicação inclusiva de 60 segundos. (`app/escala/utils.py:1470-1484,1550,217-255`, `app/ponto/services/veredito_celula.py:420-425,442-474`, `app/ponto/registro_batida.py:185-194`)
-
-Exigir pelo POST real a identidade da reutilizada, ausência da marca, erro com data/hora, `(ok=False, acoes=[])`, restituição da fotografia e fechamento do fio não chamado, conforme `app/ponto/tests/test_veredito_view.py:463-498`. Mutante que restaura a guarda f5 deve sobreviver aos REDs de retratada e morrer neste novo RED. Execução [nao verificado].
-
-**Caso exato de outro tipo:** escala noturna E20:00, S22:00, E00:00, S00:05. Reais E20:00, S22:00, E00:00, E00:05. A deduplicação retira a última E da grade original. A S sintética de 00:05 antecede a E de mesma chave na ordenação ensaiada, fecha o turno anterior, e a E física abre o dia seguinte, pois a atribuição à véspera exige `t < hf`. A régua do dia pode ficar perfeita apesar da E excedente pertencer à data seguinte. O escritor devolve a E de mesma chave. (`app/escala/utils.py:1464-1484,460-466,1757-1765,1986-1993`, `app/ponto/turnos.py:306-316,1363-1383,1409-1427,1493-1505,1954-1966`, `app/ponto/registro_batida.py:195-201`). Execução [nao verificado].
-
-**Fluxos legítimos:** duplo clique relê as apuráveis sob trava e, estando completo, nunca chega ao escritor (`app/ponto/services/veredito_celula.py:367-399,404-406`). Há testemunhas em `app/ponto/tests/test_veredito_celula.py:51-62` e `app/ponto/tests/test_veredito_view.py:375-377`. Lote elimina datas repetidas e invoca o ato individualmente (`app/ponto/views.py:3612-3614`). Dia vizinho previamente resolvido entra no histórico apurável, inclusive nas partes exteriores à janela (`app/escala/utils.py:1462-1468`). Dependência legítima de retorno reutilizado nesses fluxos [nao verificado].
-
-_6449 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6454 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
