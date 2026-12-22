@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 20:50:38.** Transcript: `a5918428-01c9-421e-875e-192c52a8b1e2.jsonl` (3.9 MB). Acoes na janela: **103**.
+**Medido em 22/12/2026 20:56:00.** Transcript: `a5918428-01c9-421e-875e-192c52a8b1e2.jsonl` (4.0 MB). Acoes na janela: **104**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:51:08 | Bash |  | `cd /home/ronald/saas-hasner; O=logs/DIA-DA-BATIDA-JUIZ-UNICO; cat $O/recorte_D/r.rc; tail -c 700 $O/recorte_D/RED.v; W2=$(cat $O/construtor_D2/copia.txt); C=$O/construtor_D2; git -C $W2 rev-parse --short HEAD cat > $C/brief.md <<E PAPEL: construir OBRA: DIA-DA-BATIDA-JUIZ-UNICO (aval DIA-POR-CAUSA-V3-2212-1300), causa D, fecho da mesma volta: os dubles de teste que a troca de contrato deixou para  ...` |
 | 20:46:03 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/O121/f2_t1/frota python3 -I - <<'E' import re,glob,json R='/home/ronald/saas-hasner/'; d=R+'logs/O121/f2_t1/frota/'; rx=re.compile(r'GET /colaboradores/(\d+)/calendario/\S* -> 200'); ids=set() for f in glob.glob(R+'app/logs/access-ui.log*'): for l in open(f,encoding='utf-8',errors='replace'): ids.update(rx.findall(l)) ids=sorted(map(int,ids)); print(len(ids)); s ...` |
 | 20:45:40 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/O121/f2_t1/frota; mkdir -p $D python3 -I - <<'E' import re,glob,statistics as st,json R='/home/ronald/saas-hasner/'; rx=re.compile(r'^(\S+) (\S+) .*GET /colaboradores/(\d+)/calendario/\S* -> 200 ([\d.]+)s') ant,dep=[],[] for f in sorted(glob.glob(R+'app/logs/access-ui.log*')): for l in open(f,encoding='utf-8',errors='replace'): m=rx.match(l) if m: (dep if (m[1], ...` |
 | 20:45:21 | Bash |  | `cd /home/ronald/saas-hasner; for p in 'colaboradores/[0-9]+/calendario/' 'colaboradores/[0-9]+/' ; do echo "$p: $(grep -ohE "/$p" app/logs/access-ui.log app/logs/access-ui.log.2026-12-{17,18,19,20,21} \| grep -oE '[0-9]+' \| sort -u \| wc -l)"; done; echo "so hoje calendario: $(grep -ohE '/colaboradores/[0-9]+/calendario/' app/logs/access-ui.log \| grep -oE '[0-9]+' \| sort -u \| wc -l)"; grep -m2 ...` |
