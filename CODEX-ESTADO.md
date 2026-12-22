@@ -1,7 +1,422 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 12:06** · publicado em **22/12/2026 12:09** (UTC-3)
+> Ultima resposta processada: **22/12/2026 12:17** · publicado em **22/12/2026 12:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 12:17 · sessao 883b9d97f62d · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code validar suite e opus final APROVA-DIFF | onde: bin/tests/test_rc_sem_colher.sh:1642
+
+**Resultado local: 116,85 s, rc 0.** Margem de 83,15 s sobre o teto de 200 s. (`rc-provas.f3ylRd/final/tempo:1`)
+
+### Inventário preservado
+
+| Unidades | Antes | Depois |
+|---|---:|---:|
+| Casos da raiz | 156 | 156 |
+| Controles | 156 | 156 |
+| Mutantes | 185 | 185 |
+| **Total** | **497** | **497** |
+
+Comparação literal confirmou os corpos dos casos e todas as âncoras e trocas dos mutantes. Foram executadas 382 unidades em paralelo e 115 em série, com até quatro trabalhadores. (`bin/tests/test_rc_sem_colher.sh:1262-1489,1609-1674`)
+
+### Medições
+
+Quatro núcleos disponíveis. Carga expressa pelos três valores de `loadavg`.
+
+| Execução | Duração | Carga inicial | Carga final |
+|---|---:|---|---|
+| Base fornecida | 207 s | [nao verificado] | [nao verificado] |
+| Base local | 233,33 s | 7,22 / 7,27 / 5,67 | 6,37 / 6,77 / 5,80 |
+| Cura final | **116,85 s** | 4,75 / 6,31 / 5,71 | 5,13 / 5,99 / 5,67 |
+
+Fontes: `x_2_tempos.txt:4-5`, `rc-antes.Us3Fn3/tempo-corrigido:1`, `rc-antes.Us3Fn3/carga-corrigida:1-3`, `rc-provas.f3ylRd/final/tempo:1`, `rc-provas.f3ylRd/final/carga:1-3`.
+
+A primeira medição local da base foi invalidada pela dependência ausente na fixture de medição. Repeti-a com a dependência presente e obtive rc 0. (`bin/disjuntor.py:216`, `rc-antes.Us3Fn3/saida:1-4`)
+
+### RED do próprio selo
+
+Três mutações em cópias temporárias independentes.
+
+| Mutação | Resultado |
+|---|---|
+| Forçar falha de `caso_orfao` na passagem da raiz | rc 2, 497 vereditos, unidade VERMELHO |
+| Suprimir o lançamento de `caso_orfao` após sua declaração | rc 2, 496 vereditos, SEM VEREDITO |
+| Matar o trabalhador com SIGKILL após publicar seu veredito verde | rc 2, 497 vereditos, trabalhador rc -9 | [nao verificado]
+
+Provas: `rc-provas.f3ylRd/falha/saida:1-4`, `some/saida:1-4`, `morto/saida:1-3` no mesmo diretório.
+
+### Fecho
+
+- TERM e KILL ensaiados com zero sobras nas raízes temporárias do selo. (`rc-provas.f3ylRd/sinal-TERM/prova:1`, `sinal-KILL/prova:1`)
+- `bash -n` e `git diff --check` verdes. Único arquivo alterado: `bin/tests/test_rc_sem_colher.sh`. (`rc-provas.f3ylRd/verificacao:1-6`)
+- Evidências em `/tmp/tmp.Ge3C97JL04/`. A remoção adicional das pastas de medição foi recusada pelo ambiente por falha na solicitação de aprovação.
+- Medição na VM vazia, suite integral e certificação Code/opus: [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=bin/tests/test_rc_sem_colher.sh:1262, testemunha=x_2_tempos.txt:4-5, RED=bin/tests/test_rc_sem_colher.sh:1508,1519,1625, quem-mais-le=bin/suite_impacto_host.sh:16-67 e bin/volta_intermediaria.sh:16-32 e bin/regua.sh:138-146, juizes novos=0, padrao=n/a (instrumento)
+
+## 22/12 12:17 · sessao 236f837ea7c5 · RESOLVER-F1 · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda dos dois dias | onde: app/ponto/services/veredito_celula.py:387
+
+## 1. Tela e GET
+
+O admin abre o **Calendário de Ponto** do colaborador e encontra a opção **Resolver dia** na célula correspondente. Para dezembro, o GET é:
+
+`GET /colaboradores/502/calendario/?mes=12&ano=2026&modo=mes`
+
+Referências: `app/config/urls.py:26`, `app/colaboradores/urls.py:24`, `app/colaboradores/views.py:2082`.
+
+O drawer de diagnóstico também utiliza esse componente, pelo GET `/colaboradores/colab/502/diagnostico-drawer/`. `app/colaboradores/urls.py:86`, `app/colaboradores/services/drawer.py:141–143`.
+
+Antes do clique:
+
+- **Trabalhou no horário da escala** apresenta uma explicação genérica. Os horários que serão materializados são calculados dentro do ato. `app/templates/ponto/partials/_veredito_dia.html:39–54`, `app/ponto/services/veredito_celula.py:387–476`.
+- Havendo perguntas de horário elegíveis, o painel também apresenta a pergunta, a hora declarada, a previsão de aplicação e, quando permitido, o botão **Validar**. `app/colaboradores/services/calendario.py:107–139`, `app/templates/ponto/partials/_veredito_dia.html:9–35`.
+- Quem monta o conteúdo é `contexto_calendario`, que chama `_ligar_resolver_f1a` e `_opcoes_resolver_f1a`. `app/colaboradores/services/calendario.py:142–165`, `app/colaboradores/services/calendario.py:898–904`.
+
+## 2. O GET escreve?
+
+| Estado | Constatação |
+|---|---|
+| Batidas, veredito e materialização | Os caminhos examinados do calendário são leitores. `app/colaboradores/views.py:2082–2117`, `app/ponto/services/dia_pago.py:930–953` |
+| Auditoria do Resolver | Gravada pelo ato de resolução. `app/ponto/services/veredito_celula.py:545–548` |
+| Sessão | A aplicação utiliza sessões em banco. A view do calendário não altera explicitamente a sessão. `app/config/settings/base.py:143`, `app/colaboradores/views.py:2082–2117`. Comportamento completo em produção [nao verificado]. |
+| Contadores | O resumo do calendário é calculado em memória. `app/colaboradores/services/calendario.py:906–925` |
+| Efeitos laterais | O render pode preencher caches de IA e pautas. Falhas capturadas por middlewares podem incrementar o contador de engolidos. Há configuração de access log. `app/core/context_processors_ia.py:22–29`, `app/pautas/context_processors.py:24–33`, `app/core/middleware.py:117–122`, `app/core/observ.py:73–84`, `app/gunicorn.conf.py:42` |
+
+## 3. Limite da conferência
+
+Existem testes especificamente para os dois resultados esperados. [nao verificado]
+
+| Dia | Batidas da fixture | Materialização esperada |
+|---|---|---|
+| 09/12/2026 | E 06:00, S 18:02 | S 14:00, E 15:00 |
+| 13/12/2026 | E 06:01, S 13:01, S 18:11 | E 14:01, com ausência de E 15:00 |
+
+`app/ponto/tests/test_veredito_view.py:386–396`.
+
+A segunda situação utiliza a saída real do intervalo somada à duração da pausa cadastrada. `app/ponto/services/veredito_celula.py:442–455`.
+
+**Sem clique**, é possível conferir a oferta da tela, as batidas existentes, os marcos e a combinação vencedora em memória, utilizando `grade_dia` e `dia_perfeito`. `app/ponto/services/veredito_celula.py:395–479`, `app/ponto/services/simular_dia.py:5–25`.
+
+O clique autorizado do admin e a leitura posterior comprovam a execução dos escritores, a criação efetiva das batidas, o encerramento do fio, a auditoria e o resultado apresentado no retorno. `app/ponto/services/veredito_celula.py:489–548`, `app/ponto/views.py:3613–3638`.
+
+O anexo fornecido contém o código da sonda, sem registros dos dois dias de col502. Resultado efetivo em produção [nao verificado].
+
+## 4. Script de leitura
+
+A sonda chama `contexto_calendario` e renderiza o próprio template do Resolver, sem requisição HTTP. Para calcular o plano de **Trabalhou**, reproduz a seleção de candidatos que está dentro do escritor, utilizando os juízes reais de escala e simulação. `app/colaboradores/views.py:2097`, `app/ponto/services/veredito_celula.py:395–479`.
+
+```python
+import datetime as dt
+import html
+import logging
+import re
+from types import SimpleNamespace
+
+from django.db import connection, transaction
+from django.template.loader import render_to_string
+from django.utils import timezone
+from django.utils.html import strip_tags
+
+from colaboradores.models import Colaborador
+from colaboradores.services.calendario import contexto_calendario
+from chamados.juizes import (
+    dia_da_pergunta_trancado,
+    pergunta_respondida,
+    pergunta_viva,
+    um_colaborador_por_identidade,
+)
+from chamados.models import DecisaoPergunta
+from ponto.catalogo.ausencias import choices_vigentes
+from ponto.services.veredito_celula import (
+    ORIGENS_INTOCAVEIS,
+    _abs_marcos,
+    _marcos_do_dia,
+    _perguntas_do_dia,
+)
+from ponto.services.simular_dia import (
+    grade_dia,
+    dia_perfeito,
+    com_flips,
+)
+from ponto.turnos import batidas_apuraveis, decidir_tipo_estrito
+
+CID = 502
+DIAS = {
+    dt.date(2026, 12, 9): [('S', '14:00'), ('E', '15:00')],
+    dt.date(2026, 12, 13): [('E', '14:01')],
+}
+
+# Evita imprimir dados pessoais presentes em mensagens de diagnóstico.
+logging.disable(logging.CRITICAL)
+
+
+def hora(ts):
+    return timezone.localtime(ts).strftime('%H:%M')
+
+
+def marca(b):
+    return b.tipo, hora(b.timestamp)
+
+
+def texto_sem_identidade(texto, col):
+    texto = html.unescape(strip_tags(texto))
+    if col.nome:
+        texto = re.sub(
+            re.escape(col.nome), 'col502', texto, flags=re.I
+        )
+    texto = re.sub(
+        r'(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)',
+        '[CPF removido]',
+        texto,
+    )
+    return ' '.join(texto.split())
+
+
+def plano(col, dia, agora):
+    # app/ponto/services/veredito_celula.py:386-414
+    _, marcos, pausas = _marcos_do_dia(col, dia)
+    j0 = timezone.make_aware(dt.datetime.combine(dia, dt.time.min))
+    j1 = j0 + dt.timedelta(days=2)
+
+    reais = list(
+        batidas_apuraveis(col, j0).filter(timestamp__lt=j1)
+    )
+
+    def grade(bs):
+        return grade_dia(
+            col, bs, dia,
+            agora=agora,
+            janela_ensaio=(j0, j1),
+        )
+
+    m0, d0 = grade(reais)
+
+    if d0.get('tipo_dia') != 'trabalho':
+        return 'escala sem trabalho', [], []
+
+    if dia_perfeito(m0, d0):
+        return 'dia ja completo', [], []
+
+    if not marcos or not marcos[0]:
+        return 'sem marcos', [], []
+
+    absolutos = _abs_marcos(dia, marcos, pausas=pausas)
+    indices = {
+        (tipo, ts.strftime('%H:%M')): (i, ts)
+        for i, (tipo, ts) in enumerate(absolutos)
+    }
+
+    print('Marcos:', [(tipo, hora(ts)) for tipo, ts in absolutos])
+
+    duracao = (
+        absolutos[2][1] - absolutos[1][1]
+        if len(absolutos) == 4 else None
+    )
+
+    # app/ponto/services/veredito_celula.py:418-426
+    flips = []
+    for b in reais:
+        if b.origem in ORIGENS_INTOCAVEIS or b.aprovada_por_id:
+            continue
+        tipo = decidir_tipo_estrito(
+            marcos, timezone.localtime(b.timestamp), b.tipo
+        )
+        if tipo != b.tipo:
+            flips.append((b, tipo))
+
+    # app/ponto/services/veredito_celula.py:428-460
+    def preenchimentos(ms, dd):
+        faltantes = []
+        ocupantes = {}
+
+        for i, c in enumerate(dd.get('celulas') or []):
+            if c is None or i >= len(ms):
+                continue
+
+            marco = indices.get((ms[i]['tipo'], ms[i]['hora']))
+            if marco is None:
+                continue
+
+            if c.get('missing'):
+                faltantes.append(marco)
+            elif i in dd['_ocupantes_ensaio']:
+                ocupantes[marco[0]] = dd['_ocupantes_ensaio'][i]
+
+        faltam = {i for i, _ in faltantes}
+        novas = []
+
+        for i, ts in faltantes:
+            tipo = absolutos[i][0]
+
+            if duracao is not None and i in (1, 2):
+                vizinho = 2 if i == 1 else 1
+                if vizinho not in faltam:
+                    b = ocupantes.get(vizinho)
+                    if b is None or b.tipo != absolutos[vizinho][0]:
+                        return None
+                    ts = (
+                        b.timestamp - duracao if i == 1
+                        else b.timestamp + duracao
+                    )
+
+            if not j0 <= ts < j1:
+                return None
+
+            novas.append(SimpleNamespace(
+                pk=-(i + 1),
+                colaborador_id=col.pk,
+                tipo=tipo,
+                timestamp=ts,
+                is_intervalo=len(absolutos) == 4 and i in (1, 2),
+                origem='sim',
+                aprovada_por_id=None,
+                criado_em=None,
+                retratada_em=None,
+            ))
+        return novas
+
+    # app/ponto/services/veredito_celula.py:461-479
+    for fl in ([flips] if flips else []) + [[]]:
+        base = com_flips(reais, fl)
+        m1, d1 = grade(base)
+
+        if dia_perfeito(m1, d1):
+            return 'simulacao perfeita', fl, []
+
+        novas = preenchimentos(m1, d1)
+
+        if novas and dia_perfeito(*grade(base + novas)):
+            return 'simulacao perfeita', fl, novas
+
+    return 'recusa: dia ambiguo', [], []
+
+
+def conferir(col, d, agora):
+    dia = d['data']
+    print('\ncol502', dia.isoformat())
+
+    # app/colaboradores/services/calendario.py:849-865
+    print('Status:', d['status'])
+    print('Batidas exibidas:', [marca(b) for b in d['batidas']])
+    print('Oferta:', d['resolver_dia_oferecido'])
+    print('Impedimento:', d.get('resolver_f1a_impedimento'))
+
+    # app/templates/colaboradores/partials/_calendario_grade.html:151-158
+    if d['resolver_dia_oferecido'] and not d.get(
+        'resolver_f1a_impedimento'
+    ):
+        painel = render_to_string(
+            'ponto/partials/_veredito_dia.html',
+            {
+                'colab_pk': col.pk,
+                'data': dia,
+                'volta': '/colaboradores/502/detalhe/',
+                'opcoes_f1a': d.get('resolver_f1a_opcoes', []),
+                'tipos_ausencia': [
+                    (k, r) for k, r in choices_vigentes()
+                    if k != 'falta'
+                ],
+                'csrf_token': 'NOTPROVIDED',
+            },
+        )
+        print('Painel:', texto_sem_identidade(painel, col))
+    else:
+        print('Painel Resolver indisponivel na grade.')
+
+    # app/ponto/services/veredito_celula.py:375-385
+    print(
+        'Competencia trancada:',
+        dia_da_pergunta_trancado(colaborador=col, dia=dia),
+    )
+
+    perguntas = um_colaborador_por_identidade(
+        _perguntas_do_dia(col, dia), {col.pk: col}
+    )
+    abertas = sum(
+        1 for p in perguntas
+        if pergunta_viva(p, agora=agora)
+        and not pergunta_respondida(
+            DecisaoPergunta.composta(p, agora=agora)
+        )
+    )
+    print('Motivo obrigatorio:', bool(abertas))
+
+    estado, flips, novas = plano(col, dia, agora)
+    previstas = [marca(b) for b in novas]
+
+    print('Plano:', estado)
+    print('Flips:', [
+        (b.tipo, tipo, hora(b.timestamp)) for b, tipo in flips
+    ])
+    print('Novas batidas propostas:', previstas)
+    print('Esperado:', DIAS[dia])
+    print(
+        'Concorda com esperado:',
+        estado == 'simulacao perfeita'
+        and not flips
+        and previstas == DIAS[dia],
+    )
+    print('Escrita efetiva: [nao verificado]')
+
+
+def executar():
+    # bin/sonda_leitura.sh:235-240
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute(
+                'SET TRANSACTION ISOLATION LEVEL '
+                'REPEATABLE READ, READ ONLY'
+            )
+            cursor.execute(
+                "SELECT current_user, current_database(), "
+                "current_setting('transaction_read_only')"
+            )
+            role, banco, leitura = cursor.fetchone()
+
+        if (
+            role != 'leitor'
+            or banco != 'saas_hasner'
+            or leitura != 'on'
+            or connection.schema_name != 'juliani'
+        ):
+            raise RuntimeError('Porta de leitura inesperada')
+
+        col = Colaborador.objects.select_related(
+            'posto__praca'
+        ).get(pk=CID)
+        agora = timezone.now()
+
+        # Mesma entrada da tela para administrador habilitado.
+        # app/colaboradores/views.py:2096-2097
+        ctx = contexto_calendario(
+            col,
+            {'mes': '12', 'ano': '2026', 'modo': 'mes'},
+            agora=agora,
+            com_resolver_f1a=True,
+        )
+
+        for d in ctx['dias']:
+            if d['data'] in DIAS:
+                conferir(col, d, agora)
+
+
+try:
+    executar()
+except Exception as exc:
+    print('col502: leitura falhou:', type(exc).__name__)
+    print('[nao verificado]')
+```
+
+**Limites da sonda**
+
+- A porta executa Django no schema `juliani`, com a role `leitor` e acesso ao PostgreSQL por rede própria. `bin/sonda_leitura.sh:23–25`, `bin/sonda_leitura.sh:235–240`.
+- O escritor real exige trava de linha e operações de gravação. A sonda calcula a proposta, enquanto a aceitação definitiva pelo escritor continua pendente, incluindo deduplicação e guardas de competência. `app/chamados/models.py:3304`, `app/ponto/registro_batida.py:171–235`.
+- O próprio wrapper mantém credenciais, GRANTs e trilha operacional. Sua execução também produziria esses efeitos administrativos previstos. `bin/sonda_leitura.sh:117–181`, `bin/sonda_leitura.sh:248–250`.
+
+Script entregue em texto. Execução em produção e resultados dos dois casos [nao verificado].
 
 ## 22/12 12:06 · sessao c867c03202f4 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
 
@@ -2711,98 +3126,4 @@ DIA-DA-BATIDA-JUIZ-UNICO ud1: alimentar fato posterior em cada fatia
 LEI-AKITA: origem=motor_calculo_v2.py::turnos_via_autoridade, testemunha=turnos.py::parear_turnos, RED=test_ultimo_dia_da_competencia.py, quem-mais-le=motores e composição por fatia, folha/TXT, espelho/tela/PDF/app, ficha/calendário, rescisão, autorização e retratos de HE/CXR, eventos e comandos de recálculo, leitores do gravado pelo censo, juizes novos=0, padrao=juiz unico
 ```
 
-## 22/12 08:24 · sessao 2972ba0adc8d · O121 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e volta completa | onde: app/colaboradores/services/calendario.py:443
-
-- Histórico apurável semeado nos dois cortes, com limite inclusivo e ordenação preservada. `app/colaboradores/services/calendario.py:440-446`.
-- D5 conferida. A carga consome a chave do corte solicitado e preserva a semente integral. `app/ponto/turnos.py:3161-3170` e `app/ponto/turnos.py:3364-3372`.
-- Consulta do vínculo ativo preservada. `app/colaboradores/services/calendario.py:531`.
-- Dublês corrigidos, com execução isolada dos dois testes em memória bem-sucedida. `app/chamados/tests/test_bug_par_projetado.py:77` e `app/chamados/tests/test_fila_validar_lote.py:149-200`.
-- AST e compilação passaram nos quatro arquivos autorizados. Asserções preexistentes conferidas por AST e preservadas.
-- Resultado esperado do selo de performance: 55 consultas. Medição e certificação RED-CERTO [nao verificado].
-
-LEI-AKITA: origem=app/colaboradores/services/calendario.py:440, testemunha=app/ponto/turnos.py:2997, RED=app/core/tests/test_selo_performance.py:436 + app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1321, quem-mais-le=app/escala/utils.py:1610 + app/ponto/status_dia.py:283 + app/colaboradores/services/calendario.py:172, juizes novos=0, padrao=Identity Map
-
-Padrão registrado em `app/docs/GLOSSARIO.md:31`.
-
-## Mutantes individuais
-
-Aplicar cada patch independentemente sobre a cura. Resultados esperados abaixo, execução [nao verificado].
-
-**(a) Retirar a semente de agora.** Deve falhar na comparação de custo (`app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1370`).
-
-```diff
---- a/app/colaboradores/services/calendario.py
-+++ b/app/colaboradores/services/calendario.py
-@@ -441,7 +441,6 @@
-         historico = sorted(batidas_apuraveis(colaborador, batidas=batidas_cruas),
-                            key=lambda b: (b.timestamp, b.pk))
-         _carga._batidas_lidas[None] = {colaborador.pk: historico}
--        _carga._batidas_lidas[agora] = {colaborador.pk: [b for b in historico if b.timestamp <= agora]}
- 
-     turnos_calendario = _carga.turnos(colaborador, ate=agora)
-     turnos_por_dia = {}
-```
-
-**(b) Semente sem corte.** Deve falhar pela presença das batidas posteriores (`app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1351`).
-
-```diff
---- a/app/colaboradores/services/calendario.py
-+++ b/app/colaboradores/services/calendario.py
-@@ -441,7 +441,7 @@
-         historico = sorted(batidas_apuraveis(colaborador, batidas=batidas_cruas),
-                            key=lambda b: (b.timestamp, b.pk))
-         _carga._batidas_lidas[None] = {colaborador.pk: historico}
--        _carga._batidas_lidas[agora] = {colaborador.pk: [b for b in historico if b.timestamp <= agora]}
-+        _carga._batidas_lidas[agora] = {colaborador.pk: historico}
- 
-     turnos_calendario = _carga.turnos(colaborador, ate=agora)
-     turnos_por_dia = {}
-```
-
-**(c) Corte exclusivo.** Deve falhar pela ausência da batida exatamente em agora (`app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1351`).
-
-```diff
---- a/app/colaboradores/services/calendario.py
-+++ b/app/colaboradores/services/calendario.py
-@@ -441,7 +441,7 @@
-         historico = sorted(batidas_apuraveis(colaborador, batidas=batidas_cruas),
-                            key=lambda b: (b.timestamp, b.pk))
-         _carga._batidas_lidas[None] = {colaborador.pk: historico}
--        _carga._batidas_lidas[agora] = {colaborador.pk: [b for b in historico if b.timestamp <= agora]}
-+        _carga._batidas_lidas[agora] = {colaborador.pk: [b for b in historico if b.timestamp < agora]}
- 
-     turnos_calendario = _carga.turnos(colaborador, ate=agora)
-     turnos_por_dia = {}
-```
-
-**(d) Semear batidas cruas.** Deve falhar pela inclusão da retratada (`app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1351`).
-
-```diff
---- a/app/colaboradores/services/calendario.py
-+++ b/app/colaboradores/services/calendario.py
-@@ -441,7 +441,7 @@
-         historico = sorted(batidas_apuraveis(colaborador, batidas=batidas_cruas),
-                            key=lambda b: (b.timestamp, b.pk))
-         _carga._batidas_lidas[None] = {colaborador.pk: historico}
--        _carga._batidas_lidas[agora] = {colaborador.pk: [b for b in historico if b.timestamp <= agora]}
-+        _carga._batidas_lidas[agora] = {colaborador.pk: [b for b in batidas_cruas if b.timestamp <= agora]}
- 
-     turnos_calendario = _carga.turnos(colaborador, ate=agora)
-     turnos_por_dia = {}
-```
-
-## 22/12 08:17 · sessao 90bc72a447f7 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | proximo: gravar conferencia e seguir o censo | onde: app/docs/CORTES.md:1087
-
-1. **Sim.** O V3 autoriza expressamente os dois casos que reprovaram o V2, incluindo mudanças no contador com zero minuto de diferença e novos casos da comp 12 confirmados pela regra. `CORTES.md:1087`, `fechamento.py:1273`, `turnos.py:1150-1173`.
-
-2. **Sim.** O DIFF é mensurável por pessoa, dia e rubrica, em minutos, nas três competências. `CORTES.md:1087`, `calculador/alimentacao.py:436-439`, `fechamento.py:648-671`, `BACKLOG.md:1936`.
-
-3. **Números coerentes.** 236,30 e 255,89 arredondam para 236 e 256 minutos. Os totais 939 e 92 coincidem com o impacto registrado, cuja decomposição independente permanece [nao verificado]. A 0200 corresponde ao evento de feriado, com cadastro efetivo da empresa [nao verificado]. `x_3_desenho.md:4`, `CORTES.md:1043,1084,1087`, `folha/export.py:437-457,1154-1161`.
-
-4. **Nada precisa voltar ao chat agora.** Os itens (1) a (5) continuam compatíveis com as regras vigentes. Qualquer delta fora do Pronto exige `PAREI !`. `LEIS.md:160-161`, `CORTES.md:783,1079-1087`, `CLAUDE.md:193-196`, `bin/codex_pergunta.sh:963`, `bin/disjuntor.py:3686-3696`.
-
-_6482 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6484 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
