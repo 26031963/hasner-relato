@@ -1,7 +1,156 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 12:43** · publicado em **22/12/2026 12:43** (UTC-3)
+> Ultima resposta processada: **22/12/2026 12:45** · publicado em **22/12/2026 12:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 12:45 · sessao ed938a863efb · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
+
+RESUMO: achado | proximo: decidir os 3 a situar e o circulo do 20/20 no chat | onde: app/core/contratos_estruturais.py:225
+
+## 1. Censo do registro J
+
+**29 lugares confirmados na cópia.** O registro contém 25 entradas J, uma delas com cinco ordinais. `_registro()` expande cada ordinal em uma chave independente e `DIVIDA_DIA_DA_BATIDA` seleciona as chaves J. `app/ponto/tests/test_contract_no_batida_date.py:304,390-409`.
+
+A identificação do HEAD pelo hash informado ficou [nao verificado], pois a cópia não contém metadados Git.
+
+Na tabela, **R** designa `app/ponto/tests/test_contract_no_batida_date.py`.
+
+| Nº | Arquivo e linha viva | Função | Expressão | Causa | Por quê | Registro |
+|---:|---|---|---|---|---|---|
+| 1 | app/chamados/services/disputa_emissao.py:810 | `_orfao_resolvido_cross_meianoite` | `_tz.localtime(t.entrada.timestamp).date()` | A SITUAR | Dia civil da entrada participa da supressão da cobrança. | R:173 |
+| 2 | app/chamados/services/disputa_emissao.py:811 | `_orfao_resolvido_cross_meianoite` | `_tz.localtime(t.saida.timestamp).date()` | A SITUAR | Dia civil da saída participa da mesma decisão. | R:174 |
+| 3 | app/escala/utils.py:1990 | `montar_grade_prevista_periodo_por_turno` | `locs[_k][0].date()` | F | Escolhe a linha que recebe a sobra. | R:238 |
+| 4 | app/folha/export.py:518 | `dias_ferias_com_batida` | `_tz.localdate(b.timestamp)` | A SITUAR | Determina presença física dentro das férias e retenção no TXT. | R:244 |
+| 5 | app/ponto/calculador/nucleo.py:220 | `minutos_do_oraculo` | `tu[0].date()` | SAI | Chave do agrupamento de minutos do oráculo. | R:254 |
+| 6 | app/ponto/janelas.py:96 | `competencia_fechada` | `_tz.localtime(timestamp).date()` | E | Escolhe competência civil para a guarda. | R:257 |
+| 7 | app/ponto/motor_calculo_v2.py:635 | `_periodos_pelo_marco` | `localizar(b.timestamp).date()` | B | Seleciona dias candidatos pela data civil. | R:298 |
+| 8 | app/ponto/motor_calculo_v2.py:743 | `_periodos_pelo_marco` | `localizar(e).date()` | B | Fallback civil no filtro de períodos. | R:299 |
+| 9 | app/ponto/motor_calculo_v2.py:744 | `_periodos_pelo_marco` | `localizar(k).date()` | B | Fallback civil no filtro de intervalos. | R:300 |
+| 10 | app/ponto/motor_calculo_v2.py:1060 | `MotorBase._dia_do_turno_do_par` | `_ent.date()` | A | Fallback de dia utilizado pela janela do par. | R:301 |
+| 11 | app/ponto/motor_calculo_v2.py:1470 | `MotorBase._previsto_do_dia` | `quando.date()` | A | Deriva do instante o dia do previsto. | R:302 |
+| 12 | app/ponto/motor_calculo_v2.py:1556 | `MotorBase._intervalo_descontado_no_dia` | `quando.date()` | A | Deriva do instante o dia do intervalo descontado. | R:303 |
+| 13 | app/ponto/motor_calculo_v2.py:2441 | `MotorBase._julgar_pontualidade` | `e.date()` | A | Consulta marcos do dia. | R:304, ordinal 1 |
+| 14 | app/ponto/motor_calculo_v2.py:2481 | `MotorBase._julgar_pontualidade` | `e.date()` | A | Monta o instante previsto da entrada. | R:304, ordinal 2 |
+| 15 | app/ponto/motor_calculo_v2.py:2506 | `MotorBase._julgar_pontualidade` | `e.date()` | A | Julga a volta do intervalo pelos marcos do dia. | R:304, ordinal 3 |
+| 16 | app/ponto/motor_calculo_v2.py:2586 | `MotorBase._julgar_pontualidade` | `e.date()` | A | Deriva início previsto na véspera. | R:304, ordinal 4 |
+| 17 | app/ponto/motor_calculo_v2.py:2588 | `MotorBase._julgar_pontualidade` | `e.date()` | A | Deriva início previsto no próprio dia. | R:304, ordinal 5 |
+| 18 | app/ponto/motor_calculo_v2.py:2598 | `MotorBase._julgar_pontualidade` | `localizar(entrada).date()` | A | Define a data do marco de saída. | R:305 |
+| 19 | app/ponto/motor_calculo_v2.py:2798 | `MotorBase.calcular_mes` | `entrada_local.date()` | B | Fallback civil na ausência de chave no mapa. | R:306 |
+| 20 | app/ponto/motor_calculo_v2.py:2826 | `MotorBase.calcular_mes` | `data_jornada = _prev_dj` | SAI | Herança por vão de até seis horas. | R:309 |
+| 21 | app/ponto/propositor.py:364 | `dia_posicional_completo` | `_tzp.localdate(b.timestamp)` | SAI | Seleciona marcas para julgar completude posicional. | R:313 |
+| 22 | app/ponto/services/cartorio.py:1437 | `_julgar_colab_corpo` | `_tz.localdate(_p.timestamp)` | G | Estabelece o piso de adesão pela primeira marca viva. | R:319 |
+| 23 | app/ponto/services/credito_parcial.py:77 | `dia_do_periodo` | `timezone.localtime(p.entrada).date()` | C | Agrupa atraso para abatimento do crédito no próprio dia. | R:323 |
+| 24 | app/ponto/services/dia_pago.py:132 | `_dia_de` | `timezone.localtime(p.entrada).date()` | C | Fallback civil sem resposta do mapa do motor. | R:326 |
+| 25 | app/ponto/services/fechamento.py:255 | `apurar_por_fatia` | `_data_local(b.timestamp)` | D | Atribuição das batidas à fatia do vínculo. | R:337 |
+| 26 | app/ponto/services/fechamento.py:1045 | `recalcular_fechamento_mes` | `timezone.localtime(b.timestamp).date()` | D | Descobre dias com batida fora dos dias cobertos. | R:341 |
+| 27 | app/ponto/services/fechamento.py:1091 | `recalcular_fechamento_mes` | `timezone.localtime(_p_orf.entrada).date()` | D | Atribui minutos do período órfão ao dia. | R:342 |
+| 28 | app/ponto/services/fechamento.py:1960 | `_so_a_data` | `timezone.localtime(quando).date()` | E | Normalização de datetime com fuso. | R:343 |
+| 29 | app/ponto/services/fechamento.py:1960 | `_so_a_data` | `quando.date()` | E | Normalização de datetime sem fuso. | R:344 |
+
+### Fechamento da contagem
+
+| Grupo | Lugares | Quantidade |
+|---|---|---:|
+| A | 10–18 | 9 |
+| B | 7–9, 19 | 4 |
+| C | 23–24 | 2 |
+| D | 25–27 | 3 |
+| E | 6, 28–29 | 3 |
+| F | 3 | 1 |
+| G | 22 | 1 |
+| SAI | 5, 20, 21 | 3 |
+| A SITUAR | 1, 2, 4 | 3 |
+| **Total** | | **29** |
+
+Contagem derivada de `app/ponto/tests/test_contract_no_batida_date.py:173-344,390-409`.
+
+A separação entre A e B confere. `calcular_mes` já entrega `dia_jornada` a `calcular_periodo`, enquanto `_dia_do_turno` limita as chaves do mapa às batidas gravadas como E. São os dois mecanismos descritos pelo aval. `app/ponto/motor_calculo_v2.py:993-1003,2877-2878`.
+
+## 2. Sobras, duplicatas e lugar estranho ao registro
+
+- **Fora do agrupamento completo:** zero. Todos os 29 lugares estão contemplados, incluindo SAI e A SITUAR. R:173-344.
+- **Contado duas vezes:** zero. Os dois ramos de `_so_a_data` ocupam a mesma linha física, mas possuem expressões e chaves distintas. `app/ponto/services/fechamento.py:1960` e R:343-344,399-404.
+- **Citado pelo aval e ausente do registro:** `data_de_adesao`, cuja expressão viva é `(tz or timezone).localdate(b.timestamp)`. `app/ponto/services/adesao.py:39-45`.
+
+A ausência de `data_de_adesao` se explica pelo detector. `_dotted()` resolve nomes e atributos encadeados, enquanto o receptor `(tz or timezone)` é uma expressão booleana. Essa forma também está ausente de `FORMAS_LEGADAS`. `app/core/medida_turno_do_par.py:86-92`, R:15,21-24,65-69,134-140.
+
+## 3. Os três lugares a situar
+
+### Chamados — dois lugares, uma decisão
+
+| Lugar | Estado no código | Obra dona e corte |
+|---|---|---|
+| app/chamados/services/disputa_emissao.py:810 | J vivo, dia civil da entrada. | DIA, antigo grupo (a). |
+| app/chamados/services/disputa_emissao.py:811 | J vivo, dia civil da saída. | DIA, antigo grupo (a). |
+
+A função já consulta `turnos_do_colab`, mas determina a supressão mediante `de != ds and dref in (de, ds)`. O consumidor devolve `turno_fechado_na_virada`. `app/chamados/services/disputa_emissao.py:801-814,877-882`.
+
+**Estado documentado da construção:** o grupo (a) chegou à construção, recebeu a exceção de última volta de DIA-GA-GB-ULTIMA-VOLTA-2112-1135 e terminou com a disputa excluída pelo verificador jga6. O bloqueio era calar um turno aberto quando outro turno do mesmo dia estivesse fechado na virada. `app/docs/RELATO.md:1712,1285` e `app/docs/PROMPTS.md:4178`.
+
+A obra correlata `BUG-ORFAO-COM-PAR` passou a fatia da própria DIA em 20/12. Seu contrato trata da prevenção da pergunta órfã pelo emissor. `app/docs/BACKLOG.md:3476` e `app/docs/RELATO.md:2650`.
+
+**Encaixe:** os dois ficam A SITUAR. Compartilham uma causa própria, a decisão de cobrança do turno na fábrica de perguntas. D trata da orfandade na apuração financeira por vínculo, comprovada em `app/ponto/services/fechamento.py:1045-1048,1090-1094`.
+
+### Folha — um lugar
+
+`app/folha/export.py:518`, `dias_ferias_com_batida`.
+
+- **Código:** a data civil identifica a batida fisicamente ocorrida durante férias. Depois, `dia_das_batidas` identifica os dias dos turnos das marcas retidas. `app/folha/export.py:517-528`.
+- **Efeito:** `classificar_export` usa esse resultado para atribuir `status='fora'` e `motivo='ferias_com_batida'`. `app/folha/export.py:910,999-1009`.
+- **Obra dona:** DIA, antigo grupo (d), liberado pelo item (1) de RESPOSTAS-DA-MANHA-2112-0745 após o encerramento da COMPETENCIA-PAGA-UM-JUIZ. `app/docs/CORTES.md:951`.
+- **Estado documentado:** construção gd, commit `9a3d7bc21` em cópia, verificador limpo e Opus final aprovado. A alteração do código de produção era comentário com AST igual. Faltavam junção, DIFF, inteira e pouso. `app/docs/RELATO.md:1802,1858,1863`.
+- **Estado da catraca desta cópia:** ainda J. R:244. Pouso posterior da gd [nao verificado]. [nao verificado]
+
+**Encaixe:** aproxima-se de E quanto à reclassificação J → P, preservando a operação civil. Entretanto, E foi delimitada como sem dinheiro, enquanto este lugar decide retenção no TXT. Seu estado documental é gd aprovado em cópia, com baixa ainda pendente no registro vivo. `app/docs/RELATO.md:1863` e `app/folha/export.py:999-1009`.
+
+## 4. Censo de `data_de_adesao`
+
+**Zero chamadores de produção encontrados na busca estática da cópia.**
+
+Os chamadores encontrados são quatro módulos de teste. [nao verificado]
+
+| Arquivo | Importação | Chamada |
+|---|---:|---:|
+| app/chamados/tests/test_c2_le_o_protesto_que_cobra.py | 27 | 57 |
+| app/chamados/tests/test_emissao_reata_orfa.py | 21 | 65 |
+| app/chamados/tests/test_orfa_sem_candidato.py | 27 | 49 |
+| app/ponto/tests/test_cobparc_v4_procedentes.py | 221 | 237 |
+
+A busca abrangeu a ocorrência literal do símbolo, importações do módulo, aliases, `getattr`, templates e comandos. Nenhum chamador adicional foi localizado. Nomes construídos dinamicamente em execução [nao verificado].
+
+Os consumidores de produção encontrados do módulo `ponto.services.adesao` importam `ids_com_adesao`.
+
+- `app/api/views_mensageria.py:1233`
+- `app/colaboradores/services/situacional.py:114`
+- `app/escala/services/furos_diarios.py:230`
+
+A função `data_de_adesao` continua existente, com os quatro chamadores de teste acima. Enquadra-se na L-111 pelo censo estático. `app/ponto/services/adesao.py:39-45`, `app/docs/LEIS.md:139`.
+
+Sua saída teria impacto **zero no contador J atual**, pois ela está ausente do registro. R:148-386,409.
+
+## 5. Pronto (c) — como a célula conta os três que saem
+
+| Lugar | Chave da dívida J | Dono pelo aval fornecido |
+|---|---|---|
+| Herança | R:309 | VAO-DA-JORNADA-JUIZ |
+| Agrupador do oráculo | R:254 | APOSENTA-ORACULO |
+| Completude posicional | R:313 | V3-BATERIA-DE-CASOS-PELA-REGRA |
+
+Os donos constam do anexo `x_1_aval.txt:13` fornecido na solicitação. Os históricos das obras estão em `app/docs/BACKLOG.md:2425,2951,1774`, respectivamente.
+
+O encadeamento do contador é este.
+
+1. `_registro()` insere os três lugares como chaves independentes. `DIVIDA_DIA_DA_BATIDA` contém todas as entradas J. R:390-409.
+2. A célula `('turno/marcos', 'um juiz por pergunta')` declara duas exceções, `PENDENTES_TURNO` e `DIVIDA_DIA_DA_BATIDA`, e `verde=False`. `app/core/contratos_estruturais.py:225-231`.
+3. `PENDENTES_TURNO` aponta para a tupla vazia existente em `PENDENTES['turno/marcos']`. `app/core/juizes.py:417-439,1397`.
+4. `_vazio()` importa a exceção e testa sua vacuidade. `test_celula_verde_tem_TODA_excecao_vazia` exige todas vazias. `test_celula_com_excecao_cheia_NAO_pode_estar_verde` recusa verde com qualquer exceção cheia. `app/core/tests/test_selo_contratos_estruturais.py:23-25,81-97`.
+5. `verdes()` soma uma unidade por célula declarada verde. `total()` calcula o denominador da matriz, e `linha_do_placar()` apresenta ambos. `app/core/contratos_estruturais.py:1043-1069`.
+
+**O círculo está confirmado.** Mesmo com os outros 26 lugares quitados, os três J restantes conservam a exceção cheia e impedem o verde dessa célula. A VAO, pelo seu registro e pelo novo aval, tem vez somente após o 20/20. `app/core/tests/test_selo_contratos_estruturais.py:90-97`, `app/docs/BACKLOG.md:2425`, anexo `x_1_aval.txt:13`.
+
+A contagem fecha, e a dependência circular permanece como decisão do chat.
+
+Pessoas, dias, minutos publicados e impacto financeiro de cada lugar [nao verificado]. Nenhum arquivo criado, editado ou apagado. [nao verificado]
 
 ## 22/12 12:43 · sessao ef91bb355f44 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
 
@@ -2817,108 +2966,4 @@ Patches sobre a cura, com três linhas de contexto. Compilação em memória dos
      return (True, None, f'Saida materializada para {j.colaborador.nome} em {hora_local(ts_saida, "%d/%m/%Y %H:%M")}. {n_fechados} chamado(s) fechado(s).', 'fila')
 ```
 
-## 22/12 09:04 · sessao 232cdb55e125 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | proximo: conferir concorrencia lote/evento e colher volta completa e DIFF 10/11/12 | onde: app/ponto/services/fechamento.py:867
-
-**O bloqueio é a possibilidade de o lote gravar dinheiro usando uma última batida que já foi alterada por outro ato.** É uma dúvida concreta de concorrência, abrangida pelo PRINCÍPIO. A reprodução concorrente está [nao verificado]. `CLAUDE.md:166-171`, `app/ponto/services/fechamento.py:861-886`.
-
-### 1. Escopo do aval
-
-**Dentro do ! do item (3).** O motor declara o atributo e entrega o argumento ao pareador existente. O cadastro do memo e sua alimentação externa respeitam o desenho autorizado. O pareamento auxiliar continua sem receber o fato, conforme determinado pelo aval. `app/ponto/motor_calculo_v2.py:563,849,991`, `app/ponto/calculador/nucleo.py:410`, `app/ponto/services/fechamento.py:345-348`.
-
-### 2. Escritores e leitores
-
-- O escritor do atributo é `apurar_por_fatia`, depois de construir cada motor. `app/ponto/services/fechamento.py:342-348`.
-- Os produtores financeiros são o lote da folha e o provedor do espelho. Ambos consultam `Max('timestamp')` por colaborador, sem limite de competência, incluindo pendentes e excluindo retratadas. `app/ponto/turnos.py:2993-3033`, `app/ponto/services/fechamento.py:863-868,1010`, `app/ponto/services/espelho.py:1227-1233`.
-- O consumidor efetivo é a O95, que compara instantes e exige uma marca estritamente posterior à saída absorvida. O juiz do histórico já recebe esse mesmo fato, respeitando a versão histórica consultada. `app/ponto/turnos.py:1141-1174,3164-3174,3225-3226`.
-- Os timestamps do banco são compatíveis com o contrato aware. `app/ponto/models.py:28`, `app/config/settings/base.py:96`.
-
-### 3. Paridade entre as portas
-
-Folha e espelho compartilham a alimentação por fatia. TXT, tela, PDF e app alcançam essas autoridades. `app/ponto/services/fechamento.py:1008-1010`, `app/ponto/services/espelho.py:1231-1233,1309`, `app/folha/views.py:203-210`, `app/ponto/views.py:162`, `app/relatorios/pdf_espelho.py:240-243`, `app/api/views.py:1314`.
-
-**A paridade integral ainda depende do momento da leitura.** O TXT consulta o contador de abertos gravado, e o cartão pode consumir DiaPago previamente lavrado. `app/folha/views.py:208`, `app/relatorios/cartao_pela_celula.py:337-386`.
-
-Há montadores externos sem o fato, incluindo órfãs, espelho sem vigência e esmeril. Este último inclusive persiste seu retrato e alimenta pautas. Uma divergência em minutos nesses caminhos está [nao verificado]. `app/ponto/services/fechamento.py:1071-1083`, `app/ponto/services/espelho.py:1249-1252`, `app/ponto/services/esmeril_espelho.py:193-217,367-375`.
-
-### 4. Provedores e atos de alteração
-
-Em execução sequencial, o lote consulta uma vez quando surge a primeira necessidade. A captura do PK na lambda protege contra troca de pessoa. O cache do espelho nasce a cada chamada da autoridade. `app/ponto/services/fechamento.py:861-868,1010`, `app/ponto/services/espelho.py:1225-1233`.
-
-Criação, retratação e exclusão entregam ao recálculo os dias afetados. O juiz compara as assinaturas do histórico anterior e posterior, podendo incluir uma jornada de outra competência. A revisão restaura e recalcula no próprio ato. `app/ponto/registro_batida.py:225-229,380-389,417-420,439-447`, `app/ponto/turnos.py:3255-3295`, `app/ponto/services/fechamento.py:2259-2301`.
-
-**B1 — Concorrência no lote.** O seguinte entrelaçamento é permitido pelo código:
-
-1. A pergunta do colaborador A carrega o máximo também de B.
-2. B grava uma posterior fora da janela da competência. Seu evento recalcula o dia anterior.
-3. O lote chega a B, reutiliza o máximo antigo e pode sobrescrever o mensal com o número anterior ao evento.
-
-A carga dos máximos precede a leitura individual de batidas. A proteção específica de escrita da competência guardada não serializa esse cálculo nas comps 10/11/12. O botão de recálculo alcança diretamente esse escritor. `app/ponto/services/fechamento.py:861-886,1010,1121-1154,1402,1430`, `app/ponto/views.py:1278`.
-
-Com a figura do col43, a diferença potencial é de aproximadamente 236,30 minutos. A retratação da única posterior permite o movimento inverso. A reprodução desse entrelaçamento por porta está [nao verificado]. `app/ponto/tests/test_ultimo_dia_da_competencia.py:132-140,183-187`.
-
-### 5. Guardas temporais
-
-| Caso | Julgamento |
-|---|---|
-| Última marca E | Permanece aberto. `app/ponto/turnos.py:1156-1160` |
-| Almoço sem posterior | Permanece aberto. `app/ponto/tests/test_ultimo_dia_da_competencia.py:178-181` |
-| Último dia de contrato sem posterior | Permanece aberto. `app/ponto/tests/test_ultimo_dia_da_competencia.py:261-268` |
-| Posterior meses depois | Confirma a saída antiga, respeitados o piso e o teto existentes. `app/ponto/turnos.py:1158-1174` |
-| Noturno com saída em D+1 | Pertence à jornada iniciada na competência. Teste exige 720 minutos. `app/ponto/tests/test_ultimo_dia_da_competencia.py:237-252` |
-
-Incidência real de posterior distante envolvendo novo contrato está [nao verificado].
-
-### 6. Saldo do pareamento auxiliar
-
-- **L-084 do dia.** Se as duas pontas do dia estiverem afastadas mais de três horas e o último turno auxiliar continuar aberto, falta a saída para reconhecer o deslocamento. Um par intermediário pode sofrer recorte de HE indevido. Na figura do col924, em dia trabalhado com janela ativa, a entrada 14:11:16 está 28min44s antes do marco 14:40. Esse minuto pode ficar fora do pagamento pela ausência do julgamento completo do dia. A variante trabalhada está [nao verificado]. `app/ponto/motor_calculo_v2.py:1830-1866,1957-1966`, `app/ponto/janela_he.py:107-139`.
-- **Teto da pontualidade.** O auxiliar aberto impede a dedução da duração cadastrada da pausa batida. Se as demais condições de elegibilidade forem satisfeitas, o teto fica maior em até essa duração, permitindo desconto excessivo de atraso ou saída antecipada. Produtor efetivo dessa combinação no recorte está [nao verificado]. `app/ponto/motor_calculo_v2.py:1155-1203,1382-1414`.
-- **Pré-assinalação.** O leitor exige um único turno auxiliar sem pares de pausa e uma ata fechada com pontas coincidentes. No E–S simples, transformar a última S em borda não cria um par S–E. A simples ausência do fato no auxiliar, portanto, não demonstra diferença de pausa. Um caso efetivo envolvendo mudança dos pares marcados está [nao verificado]. `app/ponto/motor_calculo_v2.py:2185-2218`, `app/ponto/turnos.py:781-868`.
-
-### 7. Testes e mutantes [nao verificado]
-
-Os testes entram pelo escritor mensal **em modo leitura** e pela autoridade do espelho, comparando minutos e horas mensais. As marcas são semeadas com `bulk_create`, deixando a reatividade dos atos fora dessa bateria. `app/ponto/tests/test_ultimo_dia_da_competencia.py:77-98,109-118`.
-
-O placar fornecido informa os seguintes resultados.
-
-| Mutante | Motivo da queda |
-|---|---|
-| RED, M_a, M_e | Minutos dos casos de origem e da borda interna. `app/ponto/tests/test_ultimo_dia_da_competencia.py:132-176` |
-| M_b | Posterior retratada. `app/ponto/tests/test_ultimo_dia_da_competencia.py:183-187` |
-| M_c | Fechamento indevido sem posterior e perda da consulta esperada. `app/ponto/tests/test_ultimo_dia_da_competencia.py:151-161,178-193,261-268` |
-| M_d | Primeira fatia privada do fato. `app/ponto/tests/test_ultimo_dia_da_competencia.py:163-176` |
-| M_f | Quantidade de consultas. `app/ponto/tests/test_ultimo_dia_da_competencia.py:151-161` |
-| M_g | Mistura entre colaboradores. `app/ponto/tests/test_ultimo_dia_da_competencia.py:189-193` |
-| M_h | Teto de duração. `app/ponto/tests/test_ultimo_dia_da_competencia.py:208-220` |
-
-M_f tem finalidade de desempenho. M_c também alcança a asserção de desempenho. O placar não traz os tracebacks das asserções efetivamente atingidas [nao verificado].
-
-### 8. Os 630 e 570 minutos de x_6
-
-O diagnóstico permite explicar os dois números.
-
-- **Aberto, dia trabalhado:** R3 recupera o par E–S até a última saída e transporta seus 630 minutos trabalhados. A indenização de intra calculada no período temporário não é transportada para o período aberto. `app/ponto/turnos.py:592-604`, `app/ponto/motor_calculo_v2.py:2962-2989`.
-- **Fechado:** o período passa pelo cálculo integral de intrajornada. Os 630 minutos continuam sendo trabalhados, mas 60 minutos de intra suprimida saem da HE100 de feriado pela regra `FERIADO-SEM-LIMITE-DO-SUPRIMIDO`. Restam 570 na rubrica de dobra. `app/ponto/motor_calculo_v2.py:3679-3692,783-822`, `app/ponto/services/dia_pago.py:139-158`.
-
-Em x_6 a guarda impede justamente esse fechamento, pois 630 ultrapassam o teto de 600 minutos. `app/ponto/turnos.py:73-90,1168-1170`, `app/ponto/tests/test_ultimo_dia_da_competencia.py:208-220`.
-
-**Contraexemplo adicional para medir:** na montagem A de x_6, deslocar a E de 01:30 para 02:30. Com as demais condições preservadas, o par de 570 minutos passa a caber no teto. A expectativa aritmética é HE100 de 570 quando aberto e 510 quando fechado, com 60 de intra indenizada. Esse resultado pela porta e sua ocorrência real estão [nao verificado]. `app/ponto/motor_calculo_v2.py:2973-2989,3679-3692,783-822`.
-
-### 9. Dinheiro, competência guardada e conclusão
-
-A guarda da 09 permanece vigente. O diff não contém ordem de recálculo de competência. `app/ponto/services/fechamento.py:39-53,870-874,1123-1153`, `x_1_diff.patch`.
-
-A mudança de contador desacompanhada de minutos está autorizada pelo V3. Os deltas finais de 10, 11 e 12, por rubrica e dia, estão [nao verificado]. `x_2_aval.txt:10`.
-
-**Fila 3**
-
-1. Saldo do pareamento auxiliar, com medida em minutos e ! próprio. `app/ponto/motor_calculo_v2.py:991`.
-2. Montadores externos e retratos persistidos que permanecem sem alimentação do fato. `app/ponto/services/esmeril_espelho.py:193-217,375`.
-3. Medida do dia trabalhado dentro do teto, incluindo intra indenizada e HE100. `app/ponto/motor_calculo_v2.py:3679-3692`.
-
-**Próximo portão:** resolver B1, colher a volta completa e julgar o DIFF exigido pelo Pronto literal do V3. `CLAUDE.md:166-177`, `x_2_aval.txt:10`.
-
-Ressalva da inspeção. Fiz somente leitura, mas excedi a dieta na janela iniciada em `app/ponto/turnos.py:430` e houve sobreposição de janelas em `app/ponto/services/fechamento.py:1121`.
-
-_6488 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6489 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
