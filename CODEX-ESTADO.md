@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 17:26** · publicado em **22/12/2026 17:26** (UTC-3)
+> Ultima resposta processada: **22/12/2026 17:45** · publicado em **22/12/2026 17:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 17:45 · sessao 4d013d38bcca · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: verde | proximo: despachar dossie ao Codex papel censo | onde: app/docs/CORTES.md:1077
+
+**1. Compatibilidade.** Nenhum impedimento à leitura identificado. O V2 reserva expressamente conferência e censo ao Codex. A recomendação do dossiê volta ao chat. As decisões formais de ENTRADA-DE-OBRA, LACO e lei cabem ao Opus. A prioridade está autorizada pelo corte atual, preservando os trabalhos em voo. `CORTES.md:1077-1078,1232-1236`; `CLAUDE.md:273-276`.
+
+**2. Citações conferidas.**
+
+| Referência | Resultado |
+|---|---|
+| O1, item (4) | Procede. TXT recusa com lista se os comparadores divergirem. `BACKLOG.md:1441` |
+| PORTA-MEDE-O-MES | Procede. Preserva veredito e carimbo. `CORTES.md:1039-1045` |
+| GERAR-TXT-NAO-FECHA | Procede. Geração é fotografia, tranca é ato próprio. `CORTES.md:960-968` |
+| HE-RETEM-SO-O-COLAB | Procede. Emenda o item **2** da L-097. O índice que diz item 1 está incorreto. `CORTES.md:781`; `LEIS.md:117,615` |
+| DINHEIRO 2 | Procede. Aviso ao DP com os dois números. `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-36` |
+
+Os quatro do OMITI procedem. O OITO V2 permanece vigente, o anterior foi substituído, TXT-TELA preserva o contrato da tela e FOCO teve sua condição cumprida. `CORTES.md:1129-1137,1049`; `BACKLOG.md:2544`.
+
+O dossiê deverá considerar também o TETO-PAUSA item (6), cuja exceção alcança somente as seis pessoas autorizadas. Isso permite a leitura e condiciona eventual construção. `CORTES.md:990,1224-1226`.
+
+**3. Pronto.** Cabe integralmente em leitura. O Codex devolve o texto pelo wrapper e a sessão registra PROXIMO e RELATO. Construção exige novo aval. `.claude/skills/codex-e-agentes/SKILL.md:16-20,34-35`; `CORTES.md:1234-1236`.
+
+O conteúdo literal das DECISÕES 1 e 2 do mapa anterior permanece [nao verificado]. O registro de sua devolução consta em `app/docs/RELATO.md:1023`.
 
 ## 22/12 17:26 · sessao 7ab140aab463 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
 
@@ -1576,40 +1600,4 @@ Os dias retidos pela folha e os dias que efetivamente passam pela simulação do
 
 Isso permite 31 dias retidos com pouquíssimos ensaios caros. A condição concreta de col717, inclusive seu histórico, suas perguntas, seus fechos e quantos candidatos foram simulados, está [nao verificado].
 
-## 22/12 13:30 · sessao 95a29a40e0c7 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
-
-RESUMO: achado | proximo: rodar RED, suite e mutante | onde: app/chamados/tests/test_o199_botao_da_folga.py:516
-
-**D1 — Confirmada.** A fixture criava o DNA sem ata. Os leitores extraem os marcos das lâmpadas lavradas e se abstêm quando a régua está vazia (`app/escala/services/leitor_celula.py:523`, `:548` e `app/chamados/services/materializacao.py:522`, `:540`).
-
-**D2 — Corrigida.** A fixture agora chama `lavrar_veredito` com as quatro lâmpadas do DNA, seguindo os testes existentes (`app/chamados/tests/test_o199_botao_da_folga.py:521`, `:528` e `app/chamados/tests/test_hx_crivo_relogio.py:60`).
-
-**D3 — Conferida.** O teste do TXT vigente também usa a fixture e conserva todas as suas asserções, inclusive a declaração de folga e a preservação do hash (`app/chamados/tests/test_o199_botao_da_folga.py:211`). O resultado da execução está [nao verificado].
-
-**RED-CERTO**
-
-Na BASE, o anexo x_2 registra os dois subtestes vermelhos. Após a correção, esperam-se os três motivos originais — `marco oposto`, `default do relogio` e `retratada` (`app/chamados/tests/test_o199_botao_da_folga.py:539`). Verde [nao verificado].
-
-**MUTANTE**
-
-Liberar toda resposta `invalida` deverá derrubar os três subtestes na asserção `assertFalse` da linha 553. Diff conferido com `git apply --check`, sem aplicação.
-
-```diff
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -488,7 +488,7 @@
- 
-         # F6 continua permitindo o toque de horário. Para a folga, o estado
-         # bloqueada_competencia é o veto do ato individual da O121.
--        return _e_aceite_de_folga(pergunta) == (estado == 'invalida')
-+        return estado == 'invalida' or not _e_aceite_de_folga(pergunta)
-     return True
- 
- 
-```
-
-**LEI-AKITA** juizes novos=0 | padrao=Single Writer Principle (`app/chamados/tests/test_o199_botao_da_folga.py:529`).
-
-Validação estática concluída. AST e `git diff --check` passaram. Diff restrito ao ajudante `_celula_com_marcos`, com sete inserções e uma remoção. Execução com banco e morte do mutante [nao verificado].
-
-_6521 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6522 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
