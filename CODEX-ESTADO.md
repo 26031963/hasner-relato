@@ -1,7 +1,995 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 03:46** · publicado em **22/12/2026 03:47** (UTC-3)
+> Ultima resposta processada: **22/12/2026 03:49** · publicado em **22/12/2026 03:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 03:49 · sessao 9655bcb4bede · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO: achado 2 | proximo: censar comps 09 a 12 e levar a medida à DIA-DA-BATIDA-JUIZ-UNICO | onde: app/ponto/motor_calculo_v2.py:556-559
+
+## 1. Causa, alcance e bordas
+
+**A cadeia está confirmada pelos dois casos do anexo x_1 e pelo código.**
+
+- O pareador absorve a saída próxima ao marco de intervalo. `app/ponto/turnos.py:1363-1383`
+- A recuperação O95 exige uma batida posterior, uma duração válida e respeito ao teto da jornada. `app/ponto/turnos.py:1151-1173`
+- O motor omite o parâmetro `ultima_batida`, limitando o conhecimento do pareador às marcas recebidas. `app/ponto/motor_calculo_v2.py:556-559`
+- A O142 entrega esse conhecimento histórico ao pareador utilizado por `turnos_do_colab`. `app/ponto/turnos.py:1864-1878,1958-1961,3220-3228`
+
+Pelo anexo x_1, com decisões de HE vazias e feriado aplicável, o impacto dos dois casos é compatível com essa causa. `app/ponto/motor_calculo_v2.py:1629-1676,3568-3573`
+
+| Colaborador | Dia | Horas realizadas | HE100 gravada | Minutos perdidos |
+|---|---|---:|---:|---:|
+| col43 | 20/11 | 3,9383475 | 0 | 236,30 |
+| col924 | 20/11 | 7,3806394 | 3,1157722 | 255,89 |
+| **Total** | | | | **492,19** |
+
+Uma distinção importante é que a carga da competência 11 já inclui o dia 21/11. O defeito depende de a batida posterior estar fora da carga efetivamente entregue ao pareador. O anexo confirma batidas posteriores no histórico dos dois colaboradores. A data da primeira batida posterior está [nao verificado]. `app/ponto/janelas.py:9-33`, `app/ponto/services/fechamento.py:858-870`
+
+| Alcance | Resultado |
+|---|---|
+| Dia normal | Sim. O pareamento antecede a classificação de folga. `app/ponto/motor_calculo_v2.py:2663-2675,2794-2843` |
+| Folga trabalhada e feriado | Sim. A recuperação BO-B percorre exclusivamente `resultado.periodos`, deixando `periodos_ft` de fora. `app/ponto/motor_calculo_v2.py:2841-2868` |
+| Noturno | Sim. O período aberto pode impedir o cálculo do adicional noturno. `app/ponto/motor_calculo_v2.py:3564-3592` |
+| Borda interna de vínculo | Sim. Cada fatia recebe seus próprios dias e margens. `app/ponto/services/fechamento.py:278-333,393-418` |
+| Último dia do contrato | A cura funciona se houver batida posterior apurável. Na ausência dessa batida, a O95 conserva o aberto, inclusive após o desligamento. `app/ponto/turnos.py:1155-1173`, `app/colaboradores/services/desligamento.py:224-253` |
+
+Nos dias normais, BO-B pode recuperar minutos trabalhados e conservar o rótulo de aberto. Portanto, o censo precisa medir o efeito financeiro efetivo da cura em cada pessoa-dia. `app/ponto/motor_calculo_v2.py:2841-2923`
+
+## 2. Quem consome o período aberto
+
+| Consumidor | Comportamento atual | Fonte |
+|---|---|---|
+| Mensal | Soma as rubricas apuradas e conta `turnos_abertos`, inclusive os de folga. | `app/ponto/services/fechamento.py:1215-1251,1272-1278` |
+| DiaPago | Cria a linha diária, inclusive quando os minutos do período são zero. | `app/ponto/services/dia_pago.py:191-211,249-283` |
+| Oráculo | Recebe a geometria do motor. Par sem saída marca o dia como ímpar e deixa de somar seus minutos. | `app/ponto/services/fechamento.py:1500-1532`, `app/ponto/calculador/nucleo.py:142-148` |
+| Prontidão | Usa realizado e abono da grade sobre o previsto. Pode estar satisfeita apesar da perda financeira. | `app/folha/export.py:329-339,1249-1258` |
+| Espelho/PDF | Apresenta os abertos e também lê os valores lavrados. | `app/ponto/services/espelho.py:371-385,634-637,841-847,1364-1380` |
+| Pauta DP | Pode publicar a data em aberto entre os colaboradores elegíveis ao TXT. | `app/ponto/services/dias_em_aberto.py:77-85,109-129` |
+
+**Há acusação, mas o bloqueio do TXT por essa causa específica é insuficiente.**
+
+- `turno_aberto` integra as travas de aprovação. `app/folha/export.py:945-966`
+- A elegibilidade ao TXT utiliza o veredito da célula para julgar `furo_espelho`. `app/folha/export.py:1096-1102,1487-1493`
+- A testemunha `espelho_x_dia_pago` pode encontrar a diferença financeira. Ela e o contador `dias_em_aberto` ficam fora da soma das falhas bloqueantes. `app/folha/porta_export.py:75,101-125,623-627,713-724,763-780`
+
+Consequentemente, mensal, DiaPago, oráculo e TXT podem concordar sobre um valor deficitário e permitir a exportação. A passagem efetiva dos dois colaboradores pelo TXT está [nao verificado]. `app/folha/export.py:1487-1493`, `app/folha/porta_export.py:713-780`
+
+## 3. Menor sítio da cura
+
+O sítio que já conhece o histórico inteiro é `_carregar_dias_das_batidas`. Ele entrega o instante da última batida a `_turnos_do_colab_puro`, que já utiliza `ultima_batida`. `app/ponto/turnos.py:3140-3165,3220-3228,1958-1961`
+
+Para o caminho financeiro atual, proponho:
+
+- **Provedor fora do motor:** `apurar_por_fatia`, que conhece o colaborador e pode obter a última batida apurável uma vez por apuração, preguiçosamente. `app/ponto/services/fechamento.py:167-169,224-226,342,413-418`
+- **Entrega ao pareador:** `app/ponto/motor_calculo_v2.py:556-559`, acrescentando `ultima_batida` à chamada existente.
+
+O parâmetro já aceita instante ou callable. O pareador permanece puro. `app/ponto/turnos.py:1131-1149,1177-1184`
+
+**A entrega explícita nessa porta exige aval literal do Ronald.** Existe ainda a geometria auxiliar de `_turnos_do_juiz`, usada inclusive nas viradas de vínculo, cuja chamada também omite o fato histórico. A entrada única deverá garantir coerência entre ambas. `CLAUDE.md:123`, `app/ponto/motor_calculo_v2.py:971-998`, `app/ponto/turnos.py:1526-1544`
+
+### Competência exportada
+
+A sonda calcula em memória com `somente_leitura=True`, `lavrar_dias_pagos=False` e `calcular_devido=True`. `app/ponto/services/fechamento.py:648-672,744-757`
+
+Reapurações posteriores em modo de escrita podem alterar mensal e DiaPago. A guarda da competência 09/2026 protege as empresas efetivamente exportadas. Nas demais entregues, a L-113 prevê preservação da fotografia TXT e Pauta DP com a diferença financeira. `app/ponto/services/fechamento.py:22-53,613-624,773-809,1371-1408,1547-1548`
+
+A situação de exportação das competências examinadas está [nao verificado].
+
+## 4. x_4 e a DIA-DA-BATIDA-JUIZ-UNICO
+
+**O diff x_4 deixa intacta a causa dos dois casos.**
+
+Ele torna obrigatória a atribuição do dia da jornada. Os dois períodos abertos demonstrados em x_1 já possuem dia atribuído. A geometria sem saída continua produzindo zero minuto naquele período para o núcleo do oráculo. `app/ponto/calculador/alimentacao.py:93-106,424-444`, `app/ponto/calculador/nucleo.py:119-148`
+
+A cura pertence à **DIA-DA-BATIDA-JUIZ-UNICO**. O corte dessa obra já identifica a divergência entre as entradas do juiz de turno nas bordas de competência. `app/docs/CORTES.md:868-873`
+
+O aval de 21/12 restringe as alterações no motor aos 14 sítios nomeados. A inclusão do fato histórico na linha 558 precisa estar expressamente contemplada. `app/docs/CORTES.md:941`, `CLAUDE.md:123`
+
+## 5. ENTRADA-DE-OBRA
+
+| Pergunta | Resposta |
+|---|---|
+| **(1) Já faz ou é produção?** | Defeito de cálculo reproduzido em x_1, na porta financeira do pareador. `CLAUDE.md:260-262`, `app/ponto/motor_calculo_v2.py:556-559` |
+| **(2) Quanto afeta?** | Dois colaboradores identificados, 492,19 minutos somados. O censo restrito de x_1 encontra quatro dias dessa classe causal na comp 11. Frota completa, pessoas distintas nesses quatro dias, demais competências e dinheiro exportado [nao verificado]. `CLAUDE.md:263-269` |
+| **(3) Cabe em saída existente?** | Caso na bateria do motor v3 e lista ao DP se forem menos de dez colaboradores e sem dinheiro errado exportado. `CLAUDE.md:268-272` |
+| **(4) Depende de juiz em obra?** | Sim. Destino em fatia k/N da DIA-DA-BATIDA-JUIZ-UNICO. `CLAUDE.md:273-276`, `app/docs/CORTES.md:868-873` |
+| **(5) Apetite?** | Proposto **uma fatia, uma volta**, casos de origem como portão e DIFF das comps 10, 11 e 12. Estourado o teto, reduzir ao que cabe ou encerrar pela saída do item 3. `CLAUDE.md:277-283`, `app/docs/CORTES.md:941` |
+
+`CASO-DE-ORIGEM: col43, 20/11/2026, comp 11 -> 3,9383475 h HE100 feriado; col924, 20/11/2026, comp 11 -> 7,380639444444445 h HE100 feriado.`
+
+Valores esperados pela regra, a partir de x_1. Replay após a cura [nao verificado]. `CLAUDE.md:46-49`, `app/docs/LEIS.md:117,120`
+
+## 6. Sonda SELECT
+
+A sonda abaixo compara duas apurações reais, com a mesma carga, parâmetros, momento de apuração e resolução de fatias. Na segunda, fornece exclusivamente `ultima_batida` à porta financeira.
+
+Os minutos perdidos representam a diferença de trabalho apurado. As rubricas são classificadas pelo `particionar_ft` e pelo cálculo real de dobra. Isso permite contar também os casos de geometria corrigida cujo trabalhado já tenha sido recuperado por BO-B. `app/ponto/services/fechamento.py:1222-1251`, `app/ponto/calculador/regras.py:398-455`, `app/ponto/services/dia_pago.py:139-157`, `app/ponto/motor_calculo_v2.py:2841-2923`
+
+```python
+from collections import Counter, defaultdict
+from contextlib import ExitStack, redirect_stdout, redirect_stderr
+from io import StringIO
+from unittest.mock import patch
+import logging
+import re
+
+from django.db import connections
+from django.utils import timezone
+
+from ponto import motor_calculo_v2 as m
+from ponto import turnos as t
+from ponto.calculador import regras
+from ponto.janelas import (
+    janela_fechamento,
+    limites_das_batidas_da_apuracao,
+)
+from ponto.services import fechamento as f
+from ponto.services.dia_pago import dobra_da_folga_feriado
+
+
+ANO = 2026
+MESES = (9, 10, 11, 12)
+EPS = 0.000001
+
+
+class EscritaProibida(BaseException):
+    pass
+
+
+def somente_select(execute, sql, params, many, context):
+    texto = sql.lstrip().upper()
+
+    if (
+        not re.match(r"SELECT\b", texto)
+        or re.search(
+            r"\bFOR\s+(UPDATE|SHARE|NO KEY UPDATE|KEY SHARE)\b",
+            texto,
+        )
+        or re.search(r"\bINTO\b", texto)
+    ):
+        raise EscritaProibida()
+
+    return execute(sql, params, many, context)
+
+
+def rubricas_por_dia(c, mes, ap):
+    # fechamento.py:1222-1251
+    # dia_pago.py:191-211,249-283
+    r = ap.resultado
+    certa, feriado, comum = regras.particionar_ft(
+        c, r, ap.contexto_por_periodo_ft, {},
+        competencia=(ANO, mes),
+    )
+
+    dias = defaultdict(Counter)
+
+    def somar(p, rubrica, minutos, noturno):
+        d = r.dia_da_jornada[id(p)]
+        dias[d]["trabalhado"] += p.minutos_trabalhados
+        dias[d][rubrica] += minutos
+        dias[d]["noturno"] += noturno
+
+    for p in r.periodos:
+        somar(
+            p, "normais",
+            p.minutos_trabalhados,
+            p.minutos_noturnos_legais,
+        )
+        d = r.dia_da_jornada[id(p)]
+        dias[d]["feriado"] += p.minutos_extra_100_feriado
+        dias[d]["he_noturna"] += (
+            p.minutos_extra_50_noturna
+            + p.minutos_extra_100_noturna
+        )
+
+    for p in comum:
+        somar(
+            p, "normais",
+            p.minutos_trabalhados,
+            p.minutos_noturnos_legais,
+        )
+
+    for p in certa:
+        somar(
+            p, "folga_trabalhada",
+            p.minutos_trabalhados,
+            p.minutos_noturnos_legais,
+        )
+
+    for ff, he, noturna in dobra_da_folga_feriado(
+        feriado, r.dia_da_jornada
+    ):
+        somar(ff.periodo, "feriado", he, ff.minutos_noturnos_legais)
+        d = r.dia_da_jornada[id(ff.periodo)]
+        dias[d]["he_noturna"] += noturna
+
+    return dias
+
+
+def replay(c, mes, ultima, corrigir, agora):
+    ap_real = f.apurar_por_fatia
+    turn_real = m.turnos_via_autoridade
+    parear_real = t.parear_turnos
+
+    apuracao = None
+    fatia_por_motor = {}
+    carga_fatia = {}
+    carga_comp = set()
+    dias_por_entrada = defaultdict(set)
+    abertos = set()
+    fechados = set()
+
+    def ap(colab, ini, fim, batidas, escalas,
+           celulas, montar_motor, **kw):
+
+        nonlocal apuracao
+        carga_comp.update(b.pk for b in batidas)
+
+        def montar(esc, a, z):
+            motor = montar_motor(esc, a, z)
+            fatia = (esc.pk, a, z)
+            fatia_por_motor[id(motor)] = fatia
+
+            calcular_real = motor.calcular_mes
+
+            def calcular(bs, *args, **kwargs):
+                carga_fatia[fatia] = {b.pk for b in bs}
+                r = calcular_real(bs, *args, **kwargs)
+
+                for p in r.periodos + r.periodos_ft:
+                    chave = (fatia, m.localizar(p.entrada))
+                    dias_por_entrada[chave].add(
+                        r.dia_da_jornada[id(p)]
+                    )
+
+                return r
+
+            motor.calcular_mes = calcular
+            return motor
+
+        apuracao = ap_real(
+            colab, ini, fim, batidas, escalas,
+            celulas, montar, **kw,
+        )
+        return apuracao
+
+    def turn(motor, batidas):
+        fatia = fatia_por_motor.get(id(motor))
+
+        if fatia is None:
+            return turn_real(motor, batidas)
+
+        def parear_com_fato(bs, *args, **kw):
+            # motor_calculo_v2.py:556-559
+            if bs is batidas:
+                kw["ultima_batida"] = ultima
+            return parear_real(bs, *args, **kw)
+
+        if corrigir:
+            with patch.object(t, "parear_turnos", parear_com_fato):
+                turnos = turn_real(motor, batidas)
+        else:
+            turnos = turn_real(motor, batidas)
+
+        for x in turnos:
+            if x.entrada is None:
+                continue
+
+            entrada = m.localizar(x.entrada.timestamp)
+
+            if x.saida is not None and not x.aberto:
+                fechados.add((
+                    fatia, entrada,
+                    m.localizar(x.saida.timestamp),
+                ))
+                continue
+
+            last = x.batidas[-1] if x.batidas else None
+
+            # turnos.py:1151-1173
+            if (
+                x.aberto
+                and x.saida is None
+                and last is not None
+                and last.tipo == "S"
+                and getattr(last, "_intra_dur", False)
+                and ultima > last.timestamp
+            ):
+                abertos.add((
+                    fatia, entrada,
+                    m.localizar(last.timestamp),
+                ))
+
+        return turnos
+
+    with (
+        patch.object(f, "apurar_por_fatia", ap),
+        patch.object(m, "turnos_via_autoridade", turn),
+    ):
+        f.recalcular_fechamento_mes(
+            mes, ANO,
+            colaborador_ids=[c.pk],
+            somente_leitura=True,
+            lavrar_dias_pagos=False,
+            calcular_devido=True,
+            retornar_objeto=True,
+            propagar_falha=True,
+            agora=agora,
+        )
+
+    if apuracao is None:
+        raise RuntimeError("apuracao ausente")
+
+    rubricas = (
+        rubricas_por_dia(c, mes, apuracao)
+        if abertos or corrigir else {}
+    )
+
+    return {
+        "abertos": abertos,
+        "fechados": fechados,
+        "dias": dias_por_entrada,
+        "rubricas": rubricas,
+        "carga_comp": carga_comp,
+        "carga_fatia": carga_fatia,
+    }
+
+
+def motivo_borda(c, fatia, saida, limite, base):
+    # janelas.py:12-19
+    # fechamento.py:393-418,858-870
+    posterior = (
+        t.batidas_apuraveis(c)
+        .filter(timestamp__gt=saida)
+        .order_by("timestamp", "pk")
+        .values_list("pk", "timestamp")
+        .first()
+    )
+
+    if posterior is None:
+        raise RuntimeError("fato posterior desapareceu")
+
+    pk, instante = posterior
+
+    if instante > limite:
+        return "fim_competencia"
+
+    if (
+        pk in base["carga_comp"]
+        and pk not in base["carga_fatia"][fatia]
+    ):
+        return "borda_vinculo"
+
+    return "outro"
+
+
+def sondar(c, mes, agora):
+    ini, fim = janela_fechamento(mes, ANO, c.empresa)
+    _, limite = limites_das_batidas_da_apuracao(ini, fim)
+
+    ultima = (
+        t.batidas_apuraveis(c)
+        .order_by("-timestamp", "-pk")
+        .values_list("timestamp", flat=True)
+        .first()
+    )
+
+    if ultima is None:
+        return []
+
+    base = replay(c, mes, ultima, False, agora)
+
+    if not base["abertos"]:
+        return []
+
+    cura = replay(c, mes, ultima, True, agora)
+    casos = defaultdict(set)
+
+    # Mesmo vínculo/fatia, entrada e saída que foi absorvida.
+    confirmados = base["abertos"] & cura["fechados"]
+
+    for fatia, entrada, saida in sorted(confirmados):
+        chave = (fatia, entrada)
+
+        # Dia efetivamente atribuído pelo motor.
+        dias = (
+            base["dias"].get(chave, set())
+            | cura["dias"].get(chave, set())
+        )
+
+        for dia in sorted(dias):
+            motivo = motivo_borda(
+                c, fatia, saida, limite, base,
+            )
+            casos[dia].add(motivo)
+
+    linhas = []
+
+    for dia in sorted(casos):
+        antes = base["rubricas"].get(dia, Counter())
+        depois = cura["rubricas"].get(dia, Counter())
+
+        campos = (
+            "normais",
+            "feriado",
+            "folga_trabalhada",
+            "noturno",
+            "he_noturna",
+        )
+
+        deltas = {
+            campo: depois[campo] - antes[campo]
+            for campo in campos
+        }
+
+        minutos = max(
+            0.0,
+            depois["trabalhado"] - antes["trabalhado"],
+        )
+
+        rubricas = sorted(
+            campo for campo in campos[:4]
+            if abs(deltas[campo]) > EPS
+        )
+
+        if abs(deltas["he_noturna"]) > EPS:
+            rubricas = sorted(set(rubricas) | {"noturno"})
+
+        linhas.append((
+            dia,
+            minutos,
+            ",".join(rubricas) or "sem_delta",
+            ",".join(sorted(casos[dia])),
+            deltas,
+        ))
+
+    return linhas
+
+
+def main():
+    agora = timezone.now()
+    nivel_log = logging.root.manager.disable
+    logging.disable(logging.CRITICAL)
+
+    try:
+        with ExitStack() as guardas:
+            for alias in sorted(connections):
+                guardas.enter_context(
+                    connections[alias].execute_wrapper(
+                        somente_select
+                    )
+                )
+
+            # Universo real do fechamento, sem seleção de alvos.
+            # fechamento.py:505-566
+            for mes in MESES:
+                pessoas = set()
+                pessoas_com_delta = set()
+                dias = 0
+                minutos = 0.0
+                erros = 0
+
+                frota = (
+                    f.universo_da_competencia(mes, ANO)
+                    .select_related("empresa")
+                    .order_by("pk")
+                )
+
+                for c in frota.iterator():
+                    try:
+                        with (
+                            redirect_stdout(StringIO()),
+                            redirect_stderr(StringIO()),
+                        ):
+                            linhas = sondar(c, mes, agora)
+
+                        for dia, min_perdidos, rubricas, motivo, ds in linhas:
+                            pessoas.add(c.pk)
+                            dias += 1
+                            minutos += min_perdidos
+
+                            if rubricas != "sem_delta":
+                                pessoas_com_delta.add(c.pk)
+
+                            print(
+                                "DIA", f"{mes:02d}", dia, c.pk,
+                                f"min_perdidos={min_perdidos:.6f}",
+                                f"rubricas={rubricas}",
+                                f"borda={motivo}",
+                                "delta_min=" + str({
+                                    k: round(v, 6)
+                                    for k, v in ds.items()
+                                }),
+                            )
+
+                    except (Exception, EscritaProibida) as exc:
+                        erros += 1
+                        print(
+                            "ERRO", f"{mes:02d}",
+                            c.pk, type(exc).__name__,
+                        )
+
+                print(
+                    "TOTAL", f"{mes:02d}",
+                    "pessoas", len(pessoas),
+                    "pessoas_com_delta", len(pessoas_com_delta),
+            
+
+[truncado em 20000 de 21055 caracteres]
+
+## 22/12 03:49 · sessao f2f17b25f8b2 · - · - · origem=Ronald (tmux)
+
+RESUMO: achado 1 | proximo: executar sonda da frota 09–12 e encaminhar a cura como fatia da DIA | onde: app/ponto/motor_calculo_v2.py:556-559
+
+## 1. Cadeia causal
+
+**Confirmada, com ressalvas de alcance.**
+
+- A saída próxima ao marco de intervalo pode ser absorvida como pausa. A O95 recupera essa saída quando existe batida apurável posterior, respeitados o piso e o teto de duração da jornada. `app/ponto/turnos.py:1091-1173,1363-1383`
+- A O142 entregou ao juiz dos turnos a última batida histórica. A porta do motor continua chamando o mesmo pareador sem esse argumento. `app/ponto/turnos.py:1958-1961,3224-3225`, `app/ponto/motor_calculo_v2.py:556-559`
+- O defeito antecede o julgamento de folga e feriado. Portanto, pode atingir dias normais, folgas trabalhadas e jornadas noturnas. `app/ponto/motor_calculo_v2.py:2663-2843`
+
+Há uma diferença importante para o dinheiro. A recuperação BO-B consegue salvar minutos de pares fechados dentro dos períodos comuns abertos. Ela percorre exclusivamente `resultado.periodos`, deixando de fora `resultado.periodos_ft`. Assim, a perda geométrica pode existir sem perda integral das horas normais. `app/ponto/motor_calculo_v2.py:2844-2925`
+
+| Situação | Alcançada pelo defeito? | Fonte |
+|---|---|---|
+| Último dia da competência | Sim, quando a posterior fica fora do recorte. | `app/ponto/janelas.py:9-33` |
+| Borda de vínculo dentro da competência | Sim, quando o recorte da fatia exclui a posterior. | `app/ponto/services/fechamento.py:278-333,393-418` |
+| Último dia de contrato com posterior apurável | Pode ocorrer. | `app/ponto/turnos.py:1155-1173` |
+| Último dia de contrato sem posterior apurável | A O95 mantém o turno aberto. | `app/ponto/turnos.py:1155-1173` |
+
+**Precisão sobre o corte 21.** A carga alcança o dia 21/11 às 23:59:59. O x_1 comprova a existência de batida histórica posterior à última da fatia. A existência de batida especificamente em 21/11 está [nao verificado]. `app/ponto/janelas.py:9-33`, `app/ponto/services/fechamento.py:858-870`
+
+## 2. Quem lê e quem acusa
+
+| Leitor | Consequência |
+|---|---|
+| Mensal | Soma as rubricas e conta períodos abertos, inclusive os de folga trabalhada, ressalvada a sobra vinculada à entrada. `app/ponto/services/fechamento.py:1215-1251,1272-1278` |
+| DiaPago | Recebe o período com duração zero e pode lavrar o dia zerado. `app/ponto/services/dia_pago.py:191-210,249-283` |
+| Oráculo | Recebe a geometria do motor. Pode reproduzir a mesma perda e concordar integralmente com o motor. `app/ponto/services/fechamento.py:1493-1532`, `app/ponto/calculador/alimentacao.py:89-108` |
+| Prontidão | Lê o realizado da ata limitado ao previsto. A perda financeira em folga pode passar despercebida. `app/folha/export.py:1248-1283`, `app/ponto/services/dia_pago.py:414-434` |
+| Aprovação | Acusa `turno_aberto` pelo contador mensal. `app/folha/export.py:945-965` |
+| TXT | A retenção consulta os vereditos da célula. Os argumentos `turnos_abertos` e `inconsistencias` são ignorados nesse julgamento. `app/folha/export.py:1467-1493` |
+| Porta do TXT | Publica `dias_em_aberto` e divergências entre espelho e DiaPago, excluindo essas medidas do contador de falhas bloqueantes. `app/folha/porta_export.py:713-727,762-780` |
+| Espelho | Publica abertos, realizado do juiz e pago da lavratura. O mensal com contador zerado pode suprimir os candidatos abertos. `app/ponto/services/espelho.py:362-386,830-854,1373-1380` |
+| Pauta DP | Pode emitir pauta dos dias abertos dos elegíveis ao TXT, respeitando os dias já decididos e as demais condições da lista. `app/ponto/services/dias_em_aberto.py:104-131`, `app/pautas/management/commands/pauta_dia_em_aberto.py:96-108,137-145` |
+
+**Conclusão:** há acusação possível no mensal, aprovação, espelho e pauta. O período aberto, por si só, pode atravessar a emissão do TXT. `app/folha/export.py:1487-1493`, `app/folha/views.py:198-239`
+
+O estado desses portões para col43 e col924 em particular está [nao verificado].
+
+## 3. Menor sítio da cura
+
+O sítio que já conhece o histórico é `_carregar_dias_das_batidas`. Ele entrega a última batida à função `_turnos_do_colab_puro`, que alimenta `ultima_batida` no pareador. `app/ponto/turnos.py:3224-3225,1958-1961`
+
+No caminho do dinheiro, a menor porta comum ao escritor e ao espelho é `apurar_por_fatia`. Ela possui o colaborador e pode alimentar um provedor preguiçoso da última batida apurável, compartilhado pelas fatias. Atualmente recebe o histórico recortado. `app/ponto/services/fechamento.py:167,252-256,393-418,991-993`, `app/ponto/services/espelho.py:1223-1228`
+
+**A passagem explícita do fato exige alcançar a zona inviolável em `app/ponto/motor_calculo_v2.py:556-559`.** A porta auxiliar de atribuição do dia também precisa receber a mesma alimentação, em `app/ponto/motor_calculo_v2.py:986` e `app/ponto/turnos.py:1526-1544`.
+
+O pareador já aceita valor ou callable em `ultima_batida`. A consulta pertence ao chamador que conhece o colaborador. `app/ponto/turnos.py:1131-1159,1177-1179`
+
+### Competência exportada
+
+- A sonda em modo `somente_leitura=True`, `lavrar_dias_pagos=False`, `calcular_devido=True` deriva os valores em memória. `app/ponto/services/fechamento.py:648-672,744-810`
+- Um recálculo posterior em modo de escrita pode alterar mensal e DiaPago de competências exportadas e gerar Pauta DP pela diferença. `app/ponto/services/fechamento.py:699-717,1378-1532,1547-1549`
+- A guarda específica da competência 09 veta a escrita nas empresas efetivamente abrangidas. `app/ponto/services/fechamento.py:22-46,771-780`
+
+O estado efetivo de exportação das empresas está [nao verificado].
+
+## 4. DIA-DA-BATIDA-JUIZ-UNICO
+
+O anexo x_4 foi fornecido vazio. O efeito do diff em voo está [nao verificado].
+
+Na cópia examinada, o tratamento da virada de vínculo já existe, mas a omissão de `ultima_batida` permanece. `app/ponto/services/fechamento.py:348-418`, `app/ponto/motor_calculo_v2.py:556-559`
+
+**A cura pertence à DIA como fatia k/N.** O corte MOTOR-VIRA-FATIA-V4 identifica expressamente a borda da competência como problema de alimentação do mesmo juiz e determina a entrada única antes dos 14 sítios do motor. `app/docs/CORTES.md:868-875`
+
+## 5. ENTRADA-DE-OBRA
+
+**(1) Já faz ou é produção?** Erro de alimentação do pareador pelo motor. `app/ponto/motor_calculo_v2.py:556-559`
+
+**(2) Quanto afeta?** O x_1 demonstra os seguintes dois casos na competência 11.
+
+| ID | Dia | Gravado | Pela regra | Perdidos |
+|---|---|---:|---:|---:|
+| 43 | 20/11 | 0 h | 3,938348 h | 236,300850 min |
+| 924 | 20/11 | 3,115772 h | 7,380639 h | 255,892033 min |
+| **Total** | | | | **492,192883 min** |
+
+Valores derivados do x_1 fornecido, cuja classificação é compatível com `app/ponto/services/fechamento.py:1222-1242`.
+
+O censo restrito do x_1 conta quatro pessoa-dias com essa combinação de causas na competência 11. O alcance na frota inteira, as pessoas distintas e o dinheiro errado já exportado estão [nao verificado]. O limiar de entrada exige essa medição. `CLAUDE.md:264-270`
+
+**(3) Cabe em saída existente?** Lista ao DP para os casos pendentes e casos de origem na bateria do motor v3. A decisão depende do resultado da estratificação. `CLAUDE.md:270-273`, `app/docs/CORTES.md:872`
+
+**(4) Depende de juiz em obra?** Sim. Fatia da DIA-DA-BATIDA-JUIZ-UNICO. `CLAUDE.md:274-276`, `app/docs/CORTES.md:868-875`
+
+**(5) Teto proposto:** uma fatia, uma volta. RED pela porta real do dinheiro, cobrindo os casos de origem, dia normal, borda de vínculo e ausência de posterior no último dia de contrato. Se exceder o teto, aplicar a saída prevista na entrada de obra. `CLAUDE.md:277-283`, `app/docs/CORTES.md:941`, `app/ponto/tests/test_o95_pausa_so_absorve_quem_voltou.py:58-111`
+
+**CASO-DE-ORIGEM:** col43 20/11/2026, comp 11 → 3,9383475 h HE100 feriado; col924 20/11/2026, comp 11 → 7,380639444444445 h HE100 feriado. Valores do x_1, pela regra de feriado aplicável e ausência de recusa informada. `app/docs/LEIS.md:117,120`, `app/ponto/motor_calculo_v2.py:1649-1655`, `CLAUDE.md:46-49`
+
+## 6. Sonda SELECT
+
+A sonda percorre o universo real do escritor, por competência e ID crescentes. Compara duas derivações independentes, introduzindo `ultima_batida` exclusivamente na chamada real do pareador pela porta do motor. `app/ponto/services/fechamento.py:505-568,648-672`, `app/ponto/motor_calculo_v2.py:506-559`
+
+A seleção dos casos exige a mesma entrada, a mesma saída absorvida, o mesmo recorte e o fechamento obtido com o fato histórico. Os minutos perdidos correspondem à diferença positiva de trabalhado apurado. As rubricas recebem suas diferenças próprias, inclusive quando a recuperação BO-B já salvou o trabalhado. `app/ponto/turnos.py:1151-1173`, `app/ponto/motor_calculo_v2.py:2844-2925`, `app/ponto/calculador/regras.py:398-455`
+
+Execução da sonda [nao verificado].
+
+```python
+from collections import Counter, defaultdict
+from contextlib import ExitStack, redirect_stdout, redirect_stderr
+from unittest.mock import patch
+import io
+import logging
+import re
+
+from django.db import connections
+from django.utils import timezone
+
+from ponto import motor_calculo_v2 as m
+from ponto import turnos as t
+from ponto.calculador import regras
+from ponto.janelas import janela_fechamento
+from ponto.services import fechamento as f
+from ponto.services.dia_pago import dobra_da_folga_feriado
+
+ANO = 2026
+MESES = (9, 10, 11, 12)
+RUBRICAS = ("normais", "feriado", "folga_trabalhada", "noturno")
+EPS = 1e-6
+
+
+class EscritaProibida(BaseException):
+    pass
+
+
+def somente_select(execute, sql, params, many, context):
+    texto = sql.lstrip().upper()
+    if not texto.startswith("SELECT ") or re.search(
+        r"\bFOR\s+(UPDATE|SHARE|NO\s+KEY\s+UPDATE|KEY\s+SHARE)\b",
+        texto,
+    ):
+        raise EscritaProibida()
+    return execute(sql, params, many, context)
+
+
+def periodos(r):
+    return list(r.periodos) + list(r.periodos_ft)
+
+
+def replay(cid, mes, ultima, corrigido, agora):
+    geometria = {}
+    resultados = {}
+    apuracao = {}
+    ativo = []
+
+    ap_real = f.apurar_por_fatia
+    calc_real = m.MotorBase.calcular_mes
+    turn_real = m.turnos_via_autoridade
+    parear_real = t.parear_turnos
+
+    def ap(colab, ini, fim, batidas, escalas, celulas,
+           montar_motor, **kw):
+        apuracao["ultima_comp"] = max(
+            (m.localizar(b.timestamp) for b in batidas),
+            default=None,
+        )
+        a = ap_real(
+            colab, ini, fim, batidas, escalas, celulas,
+            montar_motor, **kw
+        )
+        apuracao["resultado"] = a
+        return a
+
+    def calcular(self, batidas, data_ini, data_fim,
+                 tipo_escala=None, escala_colaborador=None,
+                 colaborador_id=None):
+        escopo = (
+            getattr(escala_colaborador, "pk", None),
+            data_ini, data_fim,
+        )
+        ultima_bruta = max(
+            (m.localizar(b.timestamp) for b in batidas),
+            default=None,
+        )
+
+        ativo.append((escopo, ultima_bruta))
+        try:
+            r = calc_real(
+                self, batidas, data_ini, data_fim,
+                tipo_escala=tipo_escala,
+                escala_colaborador=escala_colaborador,
+                colaborador_id=colaborador_id,
+            )
+        finally:
+            ativo.pop()
+
+        resultados[escopo] = r
+        return r
+
+    def turn(motor, batidas):
+        if not ativo:
+            return turn_real(motor, batidas)
+
+        escopo, ultima_bruta = ativo[-1]
+
+        def parear(bs, *args, **kw):
+            bs = list(bs)
+            recorte = tuple(sorted(
+                m.localizar(b.timestamp) for b in bs
+            ))
+
+            if corrigido:
+                kw["ultima_batida"] = ultima
+
+            ts = parear_real(bs, *args, **kw)
+
+            for x in ts:
+                if x.entrada is None or not x.batidas:
+                    continue
+
+                last = x.batidas[-1]
+
+                if corrigido:
+                    if x.aberto or x.saida is None:
+                        continue
+                    z = m.localizar(x.saida.timestamp)
+                else:
+                    if not (
+                        x.aberto
+                        and x.saida is None
+                        and last.tipo == "S"
+                        and getattr(last, "_intra_dur", False)
+                    ):
+                        continue
+
+                    z = m.localizar(last.timestamp)
+                    if ultima is None or ultima <= z:
+                        continue
+
+                chave = (
+                    escopo, recorte, x.data_turno,
+                    m.localizar(x.entrada.timestamp), z,
+                )
+                geometria[chave] = ultima_bruta
+
+            return ts
+
+        with patch.object(t, "parear_turnos", parear):
+            return turn_real(motor, batidas)
+
+        # A chamada real continua decidindo os marcos,
+        # a ata e os limites de duração.
+
+    with (
+        patch.object(f, "apurar_por_fatia", ap),
+        patch.object(m.MotorBase, "calcular_mes", calcular),
+        patch.object(m, "turnos_via_autoridade", turn),
+    ):
+        f.recalcular_fechamento_mes(
+            mes, ANO,
+            colaborador_ids=[cid],
+            somente_leitura=True,
+            lavrar_dias_pagos=False,
+            calcular_devido=True,
+            retornar_objeto=True,
+            propagar_falha=True,
+            agora=agora,
+        )
+
+    return geometria, resultados, apuracao
+
+
+def valores_por_dia(colab, mes, passada):
+    _, resultados, dados = passada
+    a = dados["resultado"]
+    r = a.resultado
+    mapa = r.dia_da_jornada
+    valores = defaultdict(Counter)
+
+    certa, feriado, comum = regras.particionar_ft(
+        colab, r, a.contexto_por_periodo_ft, {},
+        competencia=(ANO, mes),
+    )
+
+    # Mesma composição das rubricas de DiaPago.
+    # ponto/services/dia_pago.py:191-283
+    def somar(p, rubrica, noturno, dobra=0):
+        v = valores[mapa[id(p)]]
+        trab = p.minutos_trabalhados or 0
+
+        v["trabalhado"] += trab
+        v[rubrica] += dobra if rubrica == "feriado" else trab
+        v["noturno"] += noturno or 0
+
+    for p in r.periodos:
+        somar(p, "normais", p.minutos_noturnos_legais)
+        valores[mapa[id(p)]]["feriado"] += (
+            p.minutos_extra_100_feriado or 0
+        )
+
+    for p in certa:
+        somar(p, "folga_trabalhada", p.minutos_noturnos_legais)
+
+    for p in comum:
+        somar(p, "normais", p.minutos_noturnos_legais)
+
+    for ff, he, _ in dobra_da_folga_feriado(feriado, mapa):
+        somar(ff.periodo, "feriado", ff.minutos_noturnos_legais, he)
+
+    # O85: horas dos dias sem vínculo coberto entram
+    # diretamente em trabalhadas.
+    # ponto/services/fechamento.py:1070-1083
+    for (ec_id, ini, fim), ro in resultados.items():
+        if ec_id is not None:
+            continue
+
+        for p in periodos(ro):
+            dia = m.localizar(p.entrada).date()
+            if ini <= dia <= fim and dia not in a.dias_cobertos:
+                trab = p.minutos_trabalhados or 0
+                valores[dia]["trabalhado"] += trab
+                valores[dia]["normais"] += trab
+
+    return valores
+
+
+def candidatos(base, cura, ini_comp, fim_comp):
+    abertos, rb, dados = base
+    fechados, rc, _ = cura
+
+    dias = defaultdict(set)
+
+    for chave in sorted(
+        abertos.keys() & fechados.keys(),
+        key=lambda k: (k[2], k[3], k[4], k[0][0] or 0),
+    ):
+        escopo, recorte, dia_turno, entrada, saida = chave
+        ec_id, ini_fatia, fim_fatia = escopo
+
+        dia = dia_turno
+
+        if ec_id is None:
+            dia = entrada.date()
+            if dia in dados["resultado"].dias_cobertos:
+                continue
+        else:
+            # Preferência pelo dia publicado pelo motor. [nao verificado]
+            encontrados = []
+            for resultados in (rc, rb):
+                r = resultados.get(escopo)
+                if r is None:
+                    continue
+                for p in periodos(r):
+                    if m.localizar(p.entrada) == entrada and (
+                        p.saida is None
+                        or m.localizar(p.saida) == saida
+                    ):
+                        encontrados.append(
+                            r.dia_da_jornada[id(p)]
+                        )
+
+            if encontrados:
+                dia = encontrados[0]
+
+        if not (
+            ini_comp <= dia <= fim_comp
+            and ini_fatia <= dia <= fim_fatia
+        ):
+            continue
+
+        ultima_comp = dados["ultima_comp"]
+        ultima_bruta = abertos[chave]
+
+        if ultima_bruta and ultima_bruta > saida:
+            motivo = "outro"
+        elif ultima_comp and ultima_comp <= saida:
+            motivo = "fim_da_competencia"
+        elif ultima_comp and ultima_comp > saida:
+            motivo = "borda_de_vinculo"
+        else:
+            motivo = "outro"
+
+        dias[dia].add(motivo)
+
+    return dias
+
+
+def main():
+    nivel_log = logging.root.manager.disable
+    logging.disable(logging.CRITICAL)
+    agora = timezone.now()
+
+    try:
+        with ExitStack() as guardas:
+            for alias in sorted(connections):
+                guardas.enter_context(
+                    connections[alias].execute_wrapper(
+                        somente_select
+                    )
+                )
+
+            for mes in MESES:
+                pessoas = set()
+                total_dias = 0
+                total_minutos = 0.0
+                erros = 0
+
+                frota = f.universo_da_competencia(
+                    mes, ANO
+                ).select_related("empresa").order_by("pk")
+
+                for colab in frota.iterator():
+                    cid = colab.pk
+
+                    try:
+                        ini, fim = janela_fechamento(
+                            mes, ANO, colab.empresa
+                        )
+
+                        ultima = (
+                            t.batidas_apuraveis(colab)
+                            .order_by("-timestamp", "-pk")
+                            .values_list("timestamp", flat=True)
+                            .first()
+                        )
+
+                        if ultima is None:
+                            continue
+
+                        ultima = m.localizar(ultima)
+
+                        # Suprime eventual saída nominal dos serviços.
+                        with (
+                            redirect_stdout(io.StringIO()),
+                            redirect_stderr(io.StringIO()),
+                        ):
+                            base = replay(
+                                cid, mes, ultima, False, agora
+                            )
+
+                            if not base[0]:
+                                continue
+
+                            cura = replay(
+                                cid, mes, ultima, True, agora
+                            )
+
+                            afetados = candidatos(
+                                base, cura, ini, fim
+                            )
+
+                            if not afetados:
+                                continue
+
+                            antes = valores_por_dia(
+                                colab, mes, base
+                            )
+                            depois = valores_por_dia(
+                                colab, mes, cura
+                            )
+
+                        for dia in sorted(afetados):
+                            delta = {
+                                rubrica: depois[dia][rubrica]
+                                - antes[dia][rubrica]
+                                for rubrica in RUBRICAS
+                            }
+
+                            perdidos = max(
+                                0.0,
+                                depois[dia]["trabalhado"]
+                                - antes[dia]["trabalhado"],
+                            )
+
+                            rubricas = ",".join(
+                                f"{nome}={delta[nome]:+.6f}"
+                                for nome in RUBRICAS
+                  
+
+[truncado em 20000 de 21847 caracteres]
 
 ## 22/12 03:46 · sessao b1956c7bb309 · - · - · origem=Ronald (tmux)
 
@@ -905,60 +1893,4 @@ RESUMO: vermelho | proximo: usar a mesma leitura de carga para autorizar e regis
 
 Execução efetiva e pouso [nao verificado]. [nao verificado]
 
-## 22/12 02:02 · sessao 5cd3aa89631a · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o registro da largada e da parada, garantir a exclusividade entre relances e reconferir | onde: x_6_lancador_novo.sh.txt:21
-
-## 1. Aval V2 — verde [nao verificado]
-
-- Resolve a abertura do tempo 3 na segunda queda. `x_1_aval.txt:6; app/docs/PROMPTS.md:4199`
-- Resolve o aceite dos tempos censurados, autorizando expressamente o teto atingido como medida. `x_1_aval.txt:5`
-- Nenhuma contradição identificada com as leis consultadas. O corte literal autoriza as duas emendas, preservando as demais restrições. `CLAUDE.md:207-211; app/docs/LEIS.md:62,140; app/docs/CORTES.md:778,943,948`
-
-## 2. Cumprimento pelo lançador
-
-| Exigência | Conferência |
-|---|---|
-| Relançar selo que atingiu o teto | Verde. `x_6_lancador_novo.sh.txt:25-30` | [nao verificado]
-| Relançar MUNDO que esgotou o teto | Verde. `x_6_lancador_novo.sh.txt:25-30` | [nao verificado]
-| mktemp para | Verde. `bin/suite_impacto_host.sh:41-43,379; x_6_lancador_novo.sh.txt:25-26` |
-| Conferir VM depois da trava | Verde. `x_4_vm_so_minha.sh.txt:11-15; x_6_lancador_novo.sh.txt:11,15` | [nao verificado]
-| rc 1 para | Verde. `x_6_lancador_novo.sh.txt:26` | [nao verificado]
-| Terceira queda do mesmo selo para | Verde. Contador por selo. `x_6_lancador_novo.sh.txt:28-29` | [nao verificado]
-| Registro das três quedas | Parcial. A carga registrada é coletada antes da conferência efetiva da largada. `x_4_vm_so_minha.sh.txt:14-15; x_6_lancador_novo.sh.txt:15,21,28` |
-| Tetos, selos e arquivos de bin/ preservados | O lançador não contém alterações nesses arquivos. A identidade da árvore é conferida somente no fim. `x_6_lancador_novo.sh.txt:7,15,32; bin/suite_impacto_host.sh:18-26` |
-
-**Desvios restantes:**
-
-- O `PAREI !` e a linha por relance no RELATO não são produzidos pelo lançador. Ele grava `queda_$k.rc`, `rodadas.txt` e `r.rc`. A integração externa permanece [nao verificado]. `x_1_aval.txt:5,8; x_6_lancador_novo.sh.txt:23,29-33`
-- O porteiro libera a trava entre rodadas. A proibição de novas largadas nesse intervalo depende da sessão. Seu cumprimento permanece [nao verificado]. `x_1_aval.txt:6; x_4_vm_so_minha.sh.txt:5,19; x_6_lancador_novo.sh.txt:17-19`
-
-## 3. Segurança do encerramento
-
-- **Relançar para sempre:** com identidade correta do selo e universo fixo, a terceira queda limita os relances. Entretanto, a espera pelas condições de largada e os retornos 75 podem se repetir indefinidamente. `x_6_lancador_novo.sh.txt:17-20,28-29`
-- **Sair sem `r.rc`:** pode. O `cd` falho encerra antes da instalação do trap. O trap também aceita um `r.rc` anterior. `x_6_lancador_novo.sh.txt:5-6`
-- **Dar `rc=0` no novo `r.rc` sem `SELOS HOST: N verde`:** não, pelo caminho normal. A ausência do marcador converte zero em 72. `x_6_lancador_novo.sh.txt:32-33` [nao verificado]
-
-Execução efetiva da host_cb1c e pouso [nao verificado]. [nao verificado]
-
-## 22/12 01:59 · sessao 9bcf9a0a8ace · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | proximo: retirar as duas guardas de cauda e ajustar o teste antes do portao (4) | onde: app/ponto/motor_calculo_v2.py:1167-1168
-
-1. **Sim, contradiz x_1.** O item (1) autoriza toda pausa por duração batida e descontada. O item (2) não exclui cauda. Pelo dado de x_7, a exclusão deixaria col255 com 29,28 minutos indevidos, reduzindo o alcance para 8 pessoas e 57 dias, descumprindo o PRONTO. Retirá-la restaura o alcance original do `!`. `app/docs/CORTES.md:951-955,962`, `x_7_correcao_da_cauda.md:4`.
-
-2. **Sim, a conta é 20 minutos.** A saída efetiva inclui a cauda, `_liq` mede o par integral e `intra_real` é subtraída antes de gravar `minutos_trabalhados`. `app/ponto/motor_calculo_v2.py:2013-2015,3187-3231`.
-
-   - Previsto líquido = 720 − 60 = 660.
-   - Trabalhado líquido = 700 − 60 = 640.
-   - Teto = 660 − 640 = **20 minutos**. `app/docs/LEIS.md:82,113,117`.
-
-   Nenhuma geometria elegível produz perdão indevido por causa da cauda. O déficit legal é a obrigação contratual líquida menos o trabalho real líquido, inclusive a cauda. A lei de 01/10 determina expressamente essa base. `app/docs/PROMPTS.md:14`, `app/ponto/motor_calculo_v2.py:1388-1406`.
-
-   O teste existente dessa geometria exige 40 minutos e dedução zero. Deve passar a exigir 20 minutos e dedução 60. `app/ponto/tests/test_teto_pausa_batida.py:351-356`.
-
-3. **Sim, basta a guarda `intra_descontada > 0`**, considerando os quatro dias com pausa batida zero informados em x_7. O campo nasce zerado e recebe a soma da pausa descontada. A pré-assinalação também possui guarda própria de exclusão. `app/ponto/motor_calculo_v2.py:263-267,1162-1166,3217-3218,3674-3675`. Os carimbos individuais dos quatro dias estão [nao verificado].
-
-4. **Cabe na mesma volta, sem texto novo do Ronald.** A LEI-AKITA 6 manda curar o bug provado no caminho. A LEI-AKITA 9 exige o alcance literal do aval, e o PRINCIPIO bloqueia PRONTO descumprido. `CLAUDE.md:24-25,31-32,162-165`. A correção antecede o portão (4), cuja execução está [nao verificado]. Se o DIFF ultrapassar o universo autorizado, vale a parada sem segunda volta. `app/docs/CORTES.md:957,961`.
-
-_6377 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6379 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
