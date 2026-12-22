@@ -1,7 +1,165 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 21:33** · publicado em **21/12/2026 21:33** (UTC-3)
+> Ultima resposta processada: **21/12/2026 21:35** · publicado em **21/12/2026 21:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 21:35 · sessao 81c809d970af · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: corrigir o teto onde a pausa ja saiu do trabalhado e medir os casos duvidosos | onde: app/ponto/motor_calculo_v2.py:1334
+
+## 1. Regra e dimensão do achado
+
+A L-093 limita a pontualidade ao déficit efetivo. A L-032 determina que a pausa cadastrada saia da jornada. O motor consulta o previsto pelos marcos da escala, mas o modo DURAÇÃO não emite marcos de intervalo, fazendo o previsto permanecer bruto. (`app/docs/LEIS.md:82,113`, `app/escala/models.py:335-354`, `app/escala/utils.py:2434-2485`).
+
+| Classe original | Comp. | Pessoas | Dias | Main (min) | Déficit líquido (min) | Excesso (min) |
+|---|---:|---:|---:|---:|---:|---:|
+| BATIDA | 11 | 11 | 57 | 1.934,74 | 794,02 | 1.140,72 |
+| BATIDA | 12 | 9 | 58 | 2.266,96 | 797,02 | 1.469,94 |
+| MARCADA | 11 | 37 | 86 | 4.074,98 | 2.193,98 | 1.881,00 |
+| MARCADA | 12 | 42 | 79 | 3.175,45 | 1.869,02 | 1.306,43 |
+| MULTIPLOS_TURNOS | 11 | 2 | 18 | 908,21 | 0,00 | 908,21 |
+| MULTIPLOS_TURNOS | 12 | 1 | 15 | 978,33 | 154,26 | 824,07 |
+| DURACAO_ATE_4H | 11 | 3 | 12 | 502,10 | 241,61 | 260,49 |
+| DURACAO_ATE_4H | 12 | 1 | 1 | 120,00 | 60,00 | 60,00 |
+| EM_ABERTO | 11 | 2 | 3 | 927,59 | 747,59 | 180,00 |
+| EM_ABERTO | 12 | 0 | 0 | 0,00 | 0,00 | 0,00 |
+| CAUDA_FORA_DA_BASE | 11 | 0 | 0 | 0,00 | 0,00 | 0,00 |
+| CAUDA_FORA_DA_BASE | 12 | 2 | 4 | 209,31 | 79,71 | 129,60 |
+
+Fonte da tabela: anexo `x_1_dias.txt:2-177` (comp. 11) e `x_1_dias.txt:178-334` (comp. 12), numerado a partir do cabeçalho fornecido. Competência 21–20 conforme `app/docs/LEIS.md:77`. O excesso é aritmético, sujeito aos vereditos abaixo.
+
+## 2. BATIDA — ERRADA
+
+O trabalhado já exclui a pausa efetivamente batida. Tanto o 12x36 quanto o Comercial subtraem a intrajornada real antes de gravar os minutos trabalhados. O previsto correspondente deve ser líquido da pausa contratual. (`app/ponto/motor_calculo_v2.py:3061-3096,3525-3553`, `app/docs/LEIS.md:80,82,113`).
+
+**Conferência manual:**
+
+| Pessoa/dia | Déficit devido | Main | Excesso |
+|---|---:|---:|---:|
+| Col522 — 22/10 | max(0, 480 − 60 − 424,8241) = 0 | 14,94 | 14,94 |
+| Col1058 — 03/12 | max(0, 540 − 60 − 490,9095) = 0 | 49,09 | 49,09 |
+
+Fonte: `x_1_dias.txt:34,258`.
+
+Achado demonstrado pela geometria informada: **115 dias e 2.610,66 minutos de cobrança acima do teto líquido**, nas duas competências. (`x_1_dias.txt:2-334`, `app/docs/LEIS.md:113`).
+
+## 3. MARCADA — DÚVIDA
+
+A indenização do intervalo suprimido não cria obrigação de trabalhar a jornada bruta. Há inclusive um selo da L-093 que reconhece como presença o intervalo efetivamente trabalhado e indenizado. (`app/docs/LEIS.md:79-82,113`, `app/ponto/tests/test_o280_bateria_da_lei.py:3400-3412`).
+
+Existem duas situações relevantes:
+
+- **Supressão efetiva comprovada:** o déficit é `max(0, bruto − pausa − trabalhado)`. Cobrar acima dele é ERRADO.
+- **Pré-assinalação com dedução integral da pausa:** previsto e trabalhado perdem a mesma duração. O déficit permanece `max(0, bruto − trabalhado original)`.
+
+A segunda situação está expressamente contemplada para marca sem trilha. O motor da cópia ignora a flag de indenização por determinação anterior. (`app/docs/CORTES.md:823`, `app/ponto/motor_calculo_v2.py:925-930`).
+
+**Conferência manual:**
+
+| Pessoa/dia | Déficit se pausa trabalhada | Déficit se pré-assinalada | Main |
+|---|---:|---:|---:|
+| Col50 — 05/11 | 660 − 637,1227 = 22,88 | 82,88 | 79,61 |
+| Col94 — 07/12 | max(0, 660 − 705,2008) = 0 | 14,80 | 10,28 |
+
+Fonte: `x_1_dias.txt:2,179`.
+
+O déficit contra o bruto nos registros com trabalhado legível soma 4.098,82 min na comp. 11 e 3.174,06 min na comp. 12. Há respectivamente dois e cinco valores de trabalhado raspados. O total bruto exato é [nao verificado].
+
+**Falta medir:** gozo efetivo, cadastro declarado com trilha, rubrica de indenização e base da HE. A ausência de batida não comprova essas condições. A indenização da main também tem gatilhos de duração. (`app/ponto/motor_calculo_v2.py:3068-3092,3530-3549`).
+
+## 4. MULTIPLOS_TURNOS — ERRADA na geometria informada
+
+O adaptador entrega pares independentes por turno. O vão entre eles fica fora da soma do trabalhado. O próprio motor distingue o vão entre turnos da intrajornada interna. (`app/ponto/adaptador_motor.py:61-82`, `app/ponto/motor_calculo_v2.py:3264-3279,1334-1336`).
+
+Se a pausa cadastrada pertence ao envelope bruto previsto desse dia, o teto deve usar o líquido. (`app/docs/LEIS.md:82,113`).
+
+| Pessoa/dia | Déficit devido | Main | Excesso |
+|---|---:|---:|---:|
+| Col346 — 31/10 | max(0, 720 − 60 − 702,8699) = 0 | 17,13 | 17,13 |
+| Col87 — 02/12 | 500 − 70 − 285,8409 = 144,16 | 214,16 | 70,00 |
+
+Fonte: `x_1_dias.txt:25,278`.
+
+São 33 dias e 1.732,28 min de excesso nessa geometria. A confirmação de que todos os vãos correspondem ao mesmo dia contratual e de que o previsto contém a pausa exige os pares e marcos do DNA. [nao verificado]
+
+## 5. DURACAO_ATE_4H — CERTA para previsto de até 4h
+
+O piso legal é zero até 240 minutos. O corte de 17/12 determina que o dia interrompido em até quatro horas, sem pausa batida, conte inteiro. (`app/escala/models.py:6-19`, `app/docs/CORTES.md:759`).
+
+| Pessoa/dia | Déficit contra bruto | Main |
+|---|---:|---:|
+| Col655 — 31/10 | 240 − 232,7494 = 7,25 | 7,25 |
+| Col504 — 24/10 | 360 − 238,7622 = 121,24 | 119,51 |
+
+Fonte: `x_1_dias.txt:125,29`.
+
+- **Previsto de 240:** CERTA. Na comp. 11, são 2 pessoas, 8 dias, 24,57 min cobrados para 30,30 min de déficit bruto.
+- **Previsto superior a 240 e realizado curto:** DÚVIDA quanto ao teto. O corte preserva o trabalhado integral, enquanto a L-110 determina a independência do previsto em relação ao realizado. Para col504, é preciso confirmar a obrigação contratual do dia de 360 minutos e o cadastro de 60 minutos, já apontado para confirmação no O270.
+
+(`x_1_dias.txt:29-32,125,127,147-152`, `app/docs/CORTES.md:759`, `app/docs/LEIS.md:138`, `app/docs/BACKLOG.md:1761`).
+
+### Dias classificados incorretamente
+
+Constam como MARCADA, embora tenham previsto de quatro horas e nenhuma pausa batida:
+
+| Pessoa/dia | Previsto | Pausa | Trabalhado | Main |
+|---|---:|---:|---:|---:|
+| Col885 — 21/11 | 240 | 60 | 213,55 | 20,21 |
+| Col885 — 12/12 | 240 | 60 | 221,86 | 18,14 |
+| Col1107 — 18/12 | 240 | 15 | 197,31 | 42,69 |
+
+Fonte: `x_1_dias.txt:308,317,334`, `app/docs/CORTES.md:759`.
+
+Também devem ser examinados pela exceção do realizado curto col558 (21/11), col1066 (19/12) e col933 (13/12), todos com trabalhado inferior a 240 minutos. (`x_1_dias.txt:238,268,328`).
+
+Transferindo os seis registros, a comp. 12 passa a ter:
+
+| Classe | Pessoas | Dias | Main (min) |
+|---|---:|---:|---:|
+| MARCADA | 37 | 73 | 1.667,36 |
+| DURACAO_ATE_4H | 6 | 7 | 1.628,09 |
+
+Fonte: reclassificação aritmética do anexo `x_1_dias.txt:178-334` pela regra de `app/docs/CORTES.md:759`.
+
+## 6. EM_ABERTO — DÚVIDA
+
+Se o turno está efetivamente aberto, a pontualidade devida é zero. A guarda já existe na main. O crédito da parte fechada pode ser calculado separadamente. (`app/docs/BACKLOG.md:1459`, `app/ponto/motor_calculo_v2.py:1233-1271`, `app/docs/CORTES.md:820`).
+
+| Pessoa/dia | Déficit aritmético bruto | Main | Devido se aberto |
+|---|---:|---:|---:|
+| Col655 — 26/10 | 343,81 | 343,81 | 0 |
+| Col865 — 23/10 | 283,44 | 283,44 | 0 |
+
+Fonte: `x_1_dias.txt:124,155`.
+
+**Falta medir:** ata, pares efetivos, `turno_aberto` e crédito da parte fechada. Se confirmada a abertura, os 927,59 min dos três dias da comp. 11 são indevidos. A correspondência entre a classificação da sonda e a guarda do motor é [nao verificado].
+
+## 7. CAUDA_FORA_DA_BASE — DÚVIDA
+
+O motor registra o trabalhado integral, incluindo a cauda, e separa a base da HE. O corte determina que a pausa por duração saia primeiro da base e do trecho diurno. (`app/ponto/motor_calculo_v2.py:3054-3099`, `app/docs/CORTES.md:820`).
+
+| Pessoa/dia | Déficit bruto | Déficit líquido | Main |
+|---|---:|---:|---:|
+| Col442 — 21/11 | 16,89 | 0,00 | 16,89 |
+| Col442 — 05/12 | 139,71 | 79,71 | 139,71 |
+
+Fonte: `x_1_dias.txt:206-207`.
+
+**Falta medir:** extensão da base, cauda, parte alcançada da pausa e quanto já foi retirado do trabalhado. São 129,60 min em disputa na comp. 12. (`app/docs/CORTES.md:820`, `x_1_dias.txt:206-209`).
+
+## 8. Forma da cura
+
+A cura deve consumir a decisão do juiz existente sobre a pausa devida e comparar previsto e trabalhado em bases equivalentes. (`app/docs/CORTES.md:807`, `app/docs/BACKLOG.md:2940`).
+
+- Aplicar o teto líquido aos dias BATIDA.
+- Aplicá-lo aos MULTIPLOS_TURNOS cuja geometria contratual esteja confirmada.
+- Resolver a classificação e as condições pendentes de MARCADA, dias interrompidos, EM_ABERTO e CAUDA antes de alterar seus valores.
+
+O rateio entre atraso e antecipada segue a proporção prevista na L-093. O DIFF deve demonstrar o alcance exclusivo dos casos com cobrança indevida. (`app/docs/LEIS.md:113`, `app/ponto/motor_calculo_v2.py:1337-1344`, `app/docs/CORTES.md:807`).
+
+**Conclusão:** trocar indiscriminadamente o previsto bruto pelo líquido alcançaria também dias em que a pausa cadastrada não era devida. A cura seletiva é necessária. (`app/docs/CORTES.md:759`).
+
+Relatório entregue somente por leitura. Hash da cópia [nao verificado].
 
 ## 21/12 21:33 · sessao 98592b886278 · - · - · origem=Ronald (tmux)
 
@@ -1734,82 +1892,4 @@ Certificação pelo Code e pelo opus [nao verificado].
 
 LEI-AKITA: origem=bin/tests/test_reversao_o263.sh:351, testemunha=bin/restore_o263_comp10.py:140-176, RED=test_RED_foto_vazia_alvo_congelado, quem-mais-le=bin/suite_impacto_host.sh:438, juizes novos=0, padrao=n/a (instrumento)
 
-## 21/12 20:45 · sessao f34c34eee8b6 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: recuperar a testemunha de APPLY da foto vazia com alvo congelado | onde: bin/tests/test_reversao_o263.sh:351
-
-## 1. Cobertura da rev1
-
-| Cobertura | Parecer | Testemunha atual |
-|---|---|---|
-| 28 derivados | Verde | `app/ponto/tests/test_reversao_mensal.py:30-37` |
-| Conversão dos campos reais | Verde | `app/ponto/tests/test_reversao_mensal.py:39-60` |
-| Motor e oráculo | Verde | `bin/tests/test_reversao_o263.sh:246-265` |
-| Abertura exclusiva `x` | Verde | `bin/tests/test_reversao_o263.sh:267-291` |
-| Guarda e identidade do restore | Verde | `bin/tests/test_reversao_o263.sh:368-424,450-465` |
-| Snapshot e restore integrados | Recuperada | `bin/ensaio_reversao_o263_sombra.sh:174-222` |
-| Rollback real após divergência | Recuperada | `bin/ensaio_reversao_o263_sombra.sh:140-171` |
-| APPLY da foto vazia com universo alterado | **Bloqueia** | `bin/tests/test_reversao_o263.sh:351-366` |
-
-**Bloqueio 1.** O verificador da rev2 registrou a perda do APPLY real da foto vazia após desligamento e entrada de colaboradores. O host atual exercita esse cenário somente em DRY. O ensaio integrado exige mensais e diários presentes na foto. Portanto, aquela cobertura permanece perdida. `x_7_verif_rev2.md:13`, `bin/tests/test_reversao_o263.sh:351-366`, `bin/ensaio_reversao_o263_sombra.sh:114`
-
-Contraexemplo adversarial: trocar `if dry:` por `if dry or not mensais:` imediatamente antes de `transaction.set_rollback(True)`. Um APPLY de foto vazia reverteria as exclusões indevidamente. O caso vazio do host, a pista e os ensaios apresentados continuariam verdes. Contraexemplo estático, execução [nao verificado]. `bin/restore_o263_comp10.py:170-171`, `bin/tests/test_reversao_o263.sh:351-366`, `app/ponto/tests/test_reversao_mensal.py:245-266`, `bin/ensaio_reversao_o263_sombra.sh:114`
-
-## 2. Controle integrado e M4 — VERDE [nao verificado]
-
-Os sete passos foram registrados como OK em ambas as competências.
-
-| Passo | 11/2026 | 12/2026 |
-|---|---:|---:|
-| Foto — alvo | 654 | 603 |
-| Recálculo — processados | 654 | 603 |
-| Restore APPLY | OK | OK |
-| Conferência dos derivados | 17.192 valores | 16.660 valores |
-| Divergência provocada e rollback | OK | OK |
-| DRY e rollback | OK | OK |
-| Independência das competências e integridade da foto | OK | OK |
-
-`x_9_ensaio_controle.log:4-7,74-82,210-219`
-
-**M4 morreu pela causa esperada.** Passou pela foto, recálculo, APPLY normal e conferência. A divergência provocada chegou à comparação posterior e produziu `AssertionError: rollback APPLY: FM=False DiaPago=False`, com RC 1. `x_a_ensaio_M4.log:74-110`, `x_4_placar.txt:7` [nao verificado]
-
-O código exige a mensagem específica de divergência mensal e compara integralmente FM e DiaPago após o rollback, inclusive IDs e carimbos. A testemunha integrada recupera o contraexemplo original da rev2. `bin/ensaio_reversao_o263_sombra.sh:140-171`
-
-### Achado de fila 1 — recusas do oráculo
-
-O controle registrou 65 recusas de lavratura na competência 11 e 126 na 12. A porta contabiliza colaboradores processados mesmo diante de `RecusaDeProcedencia` do oráculo. O ensaio comprova a reversão, mas o sucesso integral da relavratura do oráculo permanece [nao verificado]. `x_9_ensaio_controle.log:9-73,84-209`, `app/ponto/services/fechamento.py:1533-1559`
-
-A origem dessas recusas na base ou na candidata permanece [nao verificado].
-
-## 3. Carga e origem dos instrumentos — VERDE [nao verificado]
-
-- O host resolve a raiz da candidata pelo próprio caminho e carrega os instrumentos por caminho explícito. `bin/tests/test_reversao_o263.sh:5-24,89-96`
-- A carga ocorre uma vez em `setUpModule`, antes dos testes. O RED registra RC 5. `bin/tests/test_reversao_o263.sh:98-111`, `x_4_placar.txt:2`
-- O ensaio copia os instrumentos da candidata e confere a origem dos módulos importados. `bin/ensaio_reversao_o263_sombra.sh:21-27,71-75`
-- Controle, RED e M1–M3 apresentam os resultados esperados. `x_4_placar.txt:1-5`
-
-## 4. Fábrica e isolamento — VERDE pelo diff fornecido [nao verificado]
-
-Suite, montagem, wrapper, disjuntor e runner estão fora dos arquivos alterados nos diffs apresentados. `x_1_diff.patch:1`, `x_8_diff_rev3.patch:1,245`, `x_b_construtor_rev4.md:4-5`, `app/docs/CORTES.md:751`
-
-A guarda de produção permanece nas duas entradas executáveis. Antes de importar os instrumentos, o ensaio exige banco efetivo `sombra`, tenant `juliani` e ausência de transação externa. `bin/snapshot_o263_comp10.py:45-67,195`, `bin/restore_o263_comp10.py:198`, `bin/ensaio_reversao_o263_sombra.sh:59-75`
-
-A porta existente monta o app da candidata em leitura somente e utiliza as configurações da sombra. `bin/sombra.sh:182-192,618-628`, `app/config/settings/sombra.py:47-51`
-
-## 5. Rev4 — VERDE [nao verificado]
-
-A guarda `${ESTAGIO:?}` está presente nos argumentos do trap, conforme a correção apresentada. `$SONDA` está em `rm -f`, permitido pelo selo. `bin/ensaio_reversao_o263_sombra.sh:19`, `bin/tests/test_rm_com_guarda.sh:4-9`, `x_b_construtor_rev4.md:4-11`
-
-Executei somente o varredor em memória, em leitura: **233 scripts, zero violações** do contrato de `rm` recursivo e `rmdir`. `bin/tests/test_rm_com_guarda.sh:23-60`
-
-A volta da rev4 registra o SHA solicitado, 21.191 testes, 143 selos de host verdes e RC 0. `x_5_volta.txt:29-39` [nao verificado]
-
-## 6. Dinheiro e exportada — VERDE quanto ao código [nao verificado]
-
-O restore continua pela porta canônica, incluindo a trilha de competência exportada. Os diffs apresentados preservam a lógica de cálculo e de exportação. `bin/restore_o263_comp10.py:153-158`, `app/ponto/services/fechamento.py:1744-1756`, `x_8_diff_rev3.patch:1`
-
-Estado efetivo dos dados em produção e identidade Git independente da cópia [nao verificado].
-
-**Conclusão:** os dois defeitos centrais da rev2 foram corrigidos e a guarda da rev4 está conforme. Permanece o bloqueio de cobertura do APPLY da foto vazia, pelo requisito explícito de preservar toda a cobertura da rev1. `bin/ensaio_reversao_o263_sombra.sh:140-222`, `bin/tests/test_reversao_o263.sh:98-111,351-366`
-
-_6281 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6282 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
