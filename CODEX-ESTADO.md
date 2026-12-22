@@ -1,7 +1,216 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 08:24** · publicado em **22/12/2026 08:24** (UTC-3)
+> Ultima resposta processada: **22/12/2026 08:29** · publicado em **22/12/2026 08:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 08:29 · sessao c9e6536604dc · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED, mutantes, suite e DIFF 10/11/12 | onde: app/ponto/services/fechamento.py:345
+
+**Entrega ud1 construída.** [r.md completo](</tmp/tmp.yLFAYdzF6O/r.md>).
+
+## Stat
+
+```text
+app/ponto/calculador/nucleo.py                    |   1 +
+app/ponto/motor_calculo_v2.py                    |   4 +++-
+app/ponto/services/espelho.py                    |  10 ++++++++--
+app/ponto/services/fechamento.py                 |  21 +++++++++++++++++++--
+app/ponto/turnos.py                              |   9 +++++++++
+app/ponto/tests/test_ultimo_dia_da_competencia.py | 280 + (novo)
+
+6 files changed, 320 insertions(+), 5 deletions(-)
+```
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D1 | Kwarg e anotação sem valor. `app/ponto/motor_calculo_v2.py:563,849` |
+| D2 | Escritor único por fatia, precedido de `exige_memos`. `app/ponto/services/fechamento.py:345-348` |
+| D3 | Memo `sob_demanda`. `app/ponto/calculador/nucleo.py:410` |
+| D4 | Agregação pelo universo apurável. `app/ponto/turnos.py:3027-3033` |
+| D5 | Lote preguiçoso na folha e cache individual no espelho. `app/ponto/services/fechamento.py:860-870,1010`, `app/ponto/services/espelho.py:1227-1232` |
+| D6 | Argumento opcional, órfã e sem vigência pelos caminhos existentes. `app/ponto/services/fechamento.py:345,1073`, `app/ponto/services/espelho.py:1247` |
+| D7 | Contagens AST de `.date()` e `parear_turnos` preservadas. `app/ponto/services/fechamento.py:1007-1010`, `app/ponto/motor_calculo_v2.py:559-563` |
+| D8 | Testes pelas portas de produção. `app/ponto/tests/test_ultimo_dia_da_competencia.py:92-98` |
+| D9 | Guarda vigente preservada. `app/ponto/services/fechamento.py:39-53` |
+
+## RED e controles
+
+Os 15 testes estão em `app/ponto/tests/test_ultimo_dia_da_competencia.py`.
+
+| Caso | Expectativa | Linha |
+|---|---|---:|
+| col43 | 236,30 min | 132 |
+| col924 | 442,84 min | 142 |
+| Lote | Dois casos corretos, uma agregação | 151 |
+| Borda interna | 236,30 min na primeira fatia | 163 |
+| Almoço sem posterior | Aberto | 178 |
+| Posterior retratada | Aberto | 183 |
+| Posterior de outro colaborador | Aberto | 189 |
+| Pausa com volta | 480 min e zero agregações | 195 |
+| Acima do teto | Aberto | 208 |
+| Par degenerado | Aberto | 220 |
+| Meio do mês | 236,30 min | 226 |
+| Noturno de fim | 720 min | 235 |
+| Turno de fim+1 | Zero | 252 |
+| Último dia do contrato | Aberto | 259 |
+| Segunda rodada | Idêntica à primeira | 268 |
+
+Adotei tolerância de um segundo na medida bruta, pois os horários fornecidos do col924 somam 442,85 min, enquanto a sonda publica 442,84 min. `app/ponto/tests/test_ultimo_dia_da_competencia.py:109-118`.
+
+## Mutantes individuais
+
+Todos partem da cura. Resultados esperados, execução **[nao verificado]**.
+
+**(a) Retirar o kwarg.** RED dos casos de origem, linhas 132 e 142 do teste novo. [nao verificado]
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -559,8 +559,7 @@
+     return parear_turnos(batidas, marcos_intervalo=_mi, marcos_borda=_mb, marcos_por_dia=_mpd,
+                          intra_max_s=motor.AUT_INTRA_MAX_S,
+                          cont_max_s=motor.AUT_CONT_MAX_S,
+-                         papel_por_minuto=_papel,
+-                         ultima_batida=getattr(motor, 'ultima_batida', None))
++                         papel_por_minuto=_papel)
+ 
+ 
+ def _periodos_via_autoridade(motor, batidas):
+```
+
+**(b) Universo cru.** A posterior retratada fecha indevidamente o turno, linha 183.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -3027,8 +3027,9 @@
+ def ultimas_batidas_apuraveis(colaborador_ids):
+     """Ultimo instante apuravel de cada colaborador do lote, sem corte de janela."""
+     from django.db.models import Max
+-
+-    linhas = (batidas_apuraveis(None).filter(colaborador_id__in=colaborador_ids)
++    from ponto.models import Batida
++
++    linhas = (Batida.objects.filter(colaborador_id__in=colaborador_ids)
+               .order_by().values('colaborador_id').annotate(ultima=Max('timestamp')))
+     return {linha['colaborador_id']: linha['ultima'] for linha in linhas}
+ 
+```
+
+**(c) Agora como fato posterior.** Fecha indevidamente o almoço, linha 178.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -345,7 +345,7 @@
+             if ultima_batida is not None:
+                 from ponto.calculador.nucleo import exige_memos as _exige_memos
+                 _exige_memos(motor)
+-                motor.ultima_batida = ultima_batida
++                motor.ultima_batida = timezone.now()
+             from core.regua_cct import impressao_da_regua as _impressao_da_regua
+             _carimbo_regua = _impressao_da_regua(motor)
+             from core.regua_cct import fonte_da_regua as _fonte_da_regua
+```
+
+**(d) Alimentar somente a última fatia.** Perde os minutos da primeira fatia, linha 163.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -342,7 +342,7 @@
+         from escala.alimentacao import celulas_do_ato as _celulas_do_ato
+         with _celulas_do_ato(escalas, ini, fim, celulas):
+             motor = montar_motor(esc, fatia_ini, fatia_fim)
+-            if ultima_batida is not None:
++            if ultima_batida is not None and esc is escalas[-1]:
+                 from ponto.calculador.nucleo import exige_memos as _exige_memos
+                 _exige_memos(motor)
+                 motor.ultima_batida = ultima_batida
+```
+
+**(e) Alimentar somente a folha.** Divergência do espelho nos casos de origem, linhas 132 e 142.
+
+```diff
+--- a/app/ponto/services/espelho.py
++++ b/app/ponto/services/espelho.py
+@@ -1229,7 +1229,7 @@
+ 
+         _ap = _apurar_por_fatia(colaborador, ini, fim, batidas, _escalas, _celulas, _montar_motor,
+                                 competencia=competencia, celulas_da_geometria=_celulas_da_geometria,
+-                                carregar_bordas_da_geometria=True, ultima_batida=_ultima_batida)
++                                carregar_bordas_da_geometria=True)
+         resultado, motor = _ap.resultado, _ap.motor
+         regua_por_fatia = _ap.regua_por_fatia
+         contexto_por_periodo_ft = _ap.contexto_por_periodo_ft
+```
+
+**(f) Consulta por pessoa.** Duas agregações em lugar de uma, linha 151.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -858,14 +858,8 @@
+     # Recusas da lavra do oráculo por colaborador/competência. Um dia BUG-144 basta para recusar a lavra (R1).
+     tentativas_oraculo = recusas_oraculo = falhas_tecnicas_oraculo = 0
+     from ponto.turnos import ultimas_batidas_apuraveis
+-    # A primeira pergunta do pareador carrega o lote; o laco ja avaliou o queryset.
+-    _ultimas_batidas_lote = None
+-
+     def _ultima_batida_do_colab(colaborador_id):
+-        nonlocal _ultimas_batidas_lote
+-        if _ultimas_batidas_lote is None:
+-            _ultimas_batidas_lote = ultimas_batidas_apuraveis([c.pk for c in colabs_do_laco])
+-        return _ultimas_batidas_lote.get(colaborador_id)
++        return ultimas_batidas_apuraveis([colaborador_id]).get(colaborador_id)
+ 
+     for colab in colabs_do_laco:
+         if colab.empresa_id in empresas_guardadas_na_escrita:
+```
+
+**(g) Usar a última batida de outra pessoa do lote.** Fecha indevidamente o turno do col43, linha 189.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -865,7 +865,7 @@
+         nonlocal _ultimas_batidas_lote
+         if _ultimas_batidas_lote is None:
+             _ultimas_batidas_lote = ultimas_batidas_apuraveis([c.pk for c in colabs_do_laco])
+-        return _ultimas_batidas_lote.get(colaborador_id)
++        return max(_ultimas_batidas_lote.values(), default=None)
+ 
+     for colab in colabs_do_laco:
+         if colab.empresa_id in empresas_guardadas_na_escrita:
+```
+
+## Recorte
+
+- `ponto.tests.test_ultimo_dia_da_competencia`.
+- Contrato e composição — `test_s5b_porta_unica`, `test_composicao_de_fatias_e_total`, `test_contract_no_batida_date`, `test_medida_turno_do_par`, `test_tripwire_b5j_universo_de_apuracao`.
+- Geometria e dinheiro — `test_o142_turno_invariante_na_janela`, `test_o316_par_de_um_minuto_nao_e_par`, `test_dupla_contagem_dia20`, `test_feriado_um_juiz`, `test_feriado_um_juiz_porta`, `test_selo_turnos_abertos_gravados`.
+- Performance — `test_selo_chokepoint_escrita`, `test_selo_performance`, `test_e4cal_l1_calendario_le_o_d4`.
+
+Referências dos módulos e do censo registradas no [r.md](</tmp/tmp.yLFAYdzF6O/r.md>).
+
+## Verificação
+
+Sintaxe das seis fontes compilada em memória. `git diff --check` sem ocorrência. Os sete diffs de mutação também passaram pela análise de sintaxe.
+
+RED na BASE, execução dos testes, morte dos mutantes, suíte, tetos efetivos e DIFF por minuto e rubrica das competências 10/11/12 **[nao verificado]**. Certificação reservada à sessão. [nao verificado]
+
+Houve truncamento da saída inicial de leitura, com pequena sobreposição nas janelas retomadas de `fechamento.py`.
+
+## Mensagem de commit sugerida [nao verificado]
+
+```text
+DIA-DA-BATIDA-JUIZ-UNICO ud1: alimentar fato posterior em cada fatia
+
+LEI-AKITA: origem=motor_calculo_v2.py::turnos_via_autoridade, testemunha=turnos.py::parear_turnos, RED=test_ultimo_dia_da_competencia.py, quem-mais-le=motores e composição por fatia, folha/TXT, espelho/tela/PDF/app, ficha/calendário, rescisão, autorização e retratos de HE/CXR, eventos e comandos de recálculo, leitores do gravado pelo censo, juizes novos=0, padrao=juiz unico
+```
 
 ## 22/12 08:24 · sessao 2972ba0adc8d · O121 · construtor · origem=Code
 
@@ -494,13 +703,4 @@ RESUMO: vermelho | proximo: voltar ao chat sobre a triagem do B3 | onde: bin/dis
 
 Ritmo de consumo e efeito em produção: [nao verificado].
 
-## 22/12 07:50 · sessao 15b3aefd02d8 · - · - · origem=Ronald (tmux)
-
-- **Vaga:** o CENSO verifica conteúdo do brief, independentemente da autoria. Exige, separadamente, conferência real do aval pelo Codex verificador, preservada no item 1 do aval. `bin/disjuntor.py:3203–3229`, `:3883–3941`, `:3630–3634`.
-- **Merge:** exige identificação da obra, estado B3 e, quando guardado, recibo do opus final. `bin/disjuntor.py:2490–2559`, `:2654–2694`.
-- **Divergência B3:** a triagem obrigatória exige sidecar Codex verificador. O Opus de recorte/volta deixa de alimentar o contador da terceira volta procedente. `.claude/skills/cura-e-selos/SKILL.md:39–49`, `bin/disjuntor.py:1701–1708`, `:1952–1969`.
-- O PAREI censo só prova espera mediante wrapper Codex vivo em papel leitura/censo. Isso deixa de liberar antecipadamente o Stop, mas fila pendente permite encerrar. `bin/hook_stop_fila1.py:863–905`, `:1904–1931`. Fechar previamente o brief permite abrir o construtor. `bin/disjuntor.py:3902–3935`.
-
-Produção [nao verificado].
-
-_6464 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6465 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
