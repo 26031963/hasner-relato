@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 17:25** · publicado em **22/12/2026 17:24** (UTC-3)
+> Ultima resposta processada: **22/12/2026 17:26** · publicado em **22/12/2026 17:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 17:26 · sessao 7ab140aab463 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: verde | proximo: executar roteiro avalizado | onde: x_5_roteiro.txt:26 [nao verificado]
+
+**Brecha fechada.** A linha 26 exige a foto e recusa qualquer `AVISO`. Sem isso, a linha 28 encerra com `rc=12`, impedindo o verde da linha 29 (x_5_roteiro.txt:26-29; app/ponto/management/commands/recalcular_fechamento.py:141-151).
+
+Execução em produção [nao verificado].
 
 ## 22/12 17:25 · sessao f8da8bdefc02 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
 
@@ -1604,94 +1612,4 @@ Liberar toda resposta `invalida` deverá derrubar os três subtestes na asserç�
 
 Validação estática concluída. AST e `git diff --check` passaram. Diff restrito ao ajudante `_celula_com_marcos`, com sete inserções e uma remoção. Execução com banco e morte do mutante [nao verificado].
 
-## 22/12 13:19 · sessao 742a52ef1c5b · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar RED-CERTO, mutantes, recorte e opus final | onde: app/chamados/services/validacao.py:521
-
-## Cura construída
-
-- Irmãs respondidas com folga recebem validação assinada. Respostas divergentes recebem RECUSA com a resposta preservada, seguida de SILENCIO. `app/chamados/services/validacao.py:521`
-- Os dois ramos do aceite compartilham o ajudante e a fronteira de rollback. `app/chamados/services/validacao.py:599`
-- A trava inclui perguntas, disputas e chamados das irmãs antes do primeiro carimbo. `app/chamados/services/validacao.py:605`
-- O aceite reconfere o escopo sob a trava do colaborador. `app/chamados/services/validacao.py:804`
-
-LEI-AKITA: origem=app/chamados/services/validacao.py:549, testemunha=app/chamados/juizes.py:1595, RED=app/chamados/tests/test_o199_botao_da_folga.py:268, quem-mais-le=app/chamados/services/tarefa_do_dia.py:194 e app/ponto/services/veredito_celula.py:170, juizes novos=0, padrao=Single Writer Principle
-
-## RED-CERTO
-
-B = [test_o199_botao_da_folga.py](chamados/tests/test_o199_botao_da_folga.py)  
-A = [test_o199_aceite_de_folga_decide_o_dia.py](chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py)
-
-| RED | Sítio | Falha esperada na BASE |
-|---|---|---|
-| 1 | B:268, A:175 | Irmãs de folga permanecem vivas após o primeiro clique |
-| 2, 3 | B:238 | Irmãs respondidas sobrevivem. A muda é controle |
-| 4, 9 | B:367 | O aceite de folga preexistente deixa irmãs vivas. A declaração avulsa é controle |
-| 5 | B:278 | Carimbo anterior conserva a irmã viva e a trava omite o conjunto da outra disputa |
-| 6 | B:317 | A segunda declaração encontra irmãs ainda vivas |
-| 7, 8 | B:341 | As irmãs seguem vivas e disponíveis para nova validação |
-| 10 | B:391 | Ausência da sequência RECUSA/SILENCIO no relógio lógico |
-| D3 | B:405 | Aceite prossegue sem conferir o retorno da reabertura |
-| 11 | B:195–565, A:144–302 | Bateria da f1 preservada |
-
-Execução dos REDs e resultado da candidata **[nao verificado]**.
-
-## Mutantes
-
-Os 13 diffs foram preparados em texto e analisados por AST. Aplicar individualmente sobre a candidata. Morte esperada:
-
-| Mutante em `validacao.py` | RED que deve matar |
-|---|---|
-| M1 — linha 529, substituir condição por `if True` | B:238 |
-| M2 — linha 529, substituir por `if False` | B:268 |
-| M3 — linha 612, dispensar chamada do ajudante | B:268 |
-| M4 — linha 612, acrescentar `not ja_folga and` | B:367 |
-| M5 — mover o savepoint da linha 599 para imediatamente antes do ramo da linha 617, deixando os carimbos e o ajudante fora dele | B:317 |
-| M6 — linha 603, substituir `_perguntas_do_dia` pelo queryset de todas as vivas do colaborador, sem dia/conversa | B:341 |
-| M7 — linha 535, substituir a reabertura por `n = int(recusar_pergunta(irma.pk, autor, motivo)['ok'])` | B:238 |
-| M8 — linha 541, chamar `fechar_por_admin(autor, quando=quando)` sem a decisão SILENCIO | B:238 |
-| M9 — linhas 535–545, executar fechamento e SILENCIO antes da RECUSA | B:238 |
-| M10 — remover chamada da linha 612 e executar o ajudante em `veredito_celula.py:207`, sobre as respondidas vivas, inclusive na declaração avulsa | B:367, primeira metade |
-| M11 — retirar o veto `if n != 1` da linha 537 | B:405 |
-| M12 — linha 540, substituir `instante_do_silencio` por `timezone.now()` | B:391 |
-| M13 — linha 604, substituir `perguntas = [perg, *candidatas]` por `perguntas = [perg]` | B:278 |
-
-Morte dos mutantes **[nao verificado]**.
-
-## Censo
-
-Chamadores de `reabrir_para_correcao`, incluindo o novo:
-
-- `app/chamados/models.py:2811`
-- `app/chamados/views.py:1487`
-- `app/chamados/services/materializacao.py:1413`
-- `app/chamados/management/commands/curar_perguntas_em_limbo.py:71`
-- `app/chamados/services/validacao.py:1141`
-- `app/chamados/services/validacao.py:535`
-
-O censo AST conservou os cinco sítios de escrita declarados em `app/chamados/tests/test_porta_validacao_pergunta.py:73`. Nenhum selo vermelho identificado pela leitura dos contratos de escrita do par e do carimbo. `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:45`, `app/chamados/tests/test_o261e_f2_porta_carimbo.py:554`. Execução dos selos **[nao verificado]**.
-
-## Rótulos do recorte
-
-```text
-chamados.tests.test_o199_botao_da_folga
-chamados.tests.test_o199_aceite_de_folga_decide_o_dia
-chamados.tests.test_selo_teto_modal
-chamados.tests.test_f5_contrato_v2_itens_3_5
-chamados.tests.test_e3_porta_A_reabrir
-chamados.tests.test_e3_porta_A_escritor_do_par
-chamados.tests.test_e4c_f5_selo_par_ato_coluna
-chamados.tests.test_e4c_f5_selo_chamada
-chamados.tests.test_porta_validacao_pergunta
-chamados.tests.test_o261e_f2_porta_carimbo
-chamados.tests.test_e4c_f5_validacao_plantio
-chamados.tests.test_e1_v7_catracas
-```
-
-## Entrega
-
-Os três arquivos autorizados foram alterados. AST e `git diff --check` conferidos. HEAD permanece na BASE.
-
-Ruff e execução ORM indisponíveis nesta máquina. Suite, teto do modal, RED-CERTO e certificação permanecem **[nao verificado]**, a cargo do Code e do opus final. [nao verificado]
-
-_6520 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6521 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
