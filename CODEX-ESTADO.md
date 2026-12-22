@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 08:29** · publicado em **22/12/2026 08:29** (UTC-3)
+> Ultima resposta processada: **22/12/2026 08:41** · publicado em **22/12/2026 08:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 08:41 · sessao 2903bc0c6b59 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar os seis testes e os mutantes | onde: app/ponto/tests/test_ultimo_dia_da_competencia.py:208
+
+**Ud2 construída.**
+
+- D1 — imports movidos para dentro dos provedores. `app/ponto/services/fechamento.py:866` e `app/ponto/services/espelho.py:1228`.
+- D2 — montagem corrigida com duração de 630 minutos, teto de 600 e saída absorvida como pausa. As asserções foram preservadas. `app/ponto/tests/test_ultimo_dia_da_competencia.py:208`.
+
+**Conferência local**
+
+- Quatro testes passaram após reproduzirem o ImportError da base. `app/ponto/tests/test_razao_sobra_fechamento.py:161`.
+- Sonda isolada do pareador confirmou turno aberto e saída absorvida. `app/ponto/turnos.py:1168`.
+- Quinto teste bloqueado pela ausência de `django.db`. `app/chamados/veredito_lavrado.py:90`.
+- Teste integrado do teto e certificação dos mutantes [nao verificado]. [nao verificado]
+
+**Mutante (h)**
+
+Diff conferido com `git apply --check`. A remoção da guarda deve fechar o turno e derrubar `test_acima_do_teto_da_jornada`, em `app/ponto/tests/test_ultimo_dia_da_competencia.py:219`.
+
+```diff
+diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1165,9 +1165,6 @@
+             _declara_degenerado(t.entrada, _last)
+             out.append(t)
+             continue
+-        if dur_s > teto_s:
+-            out.append(t)
+-            continue
+         out.append(t._replace(
+             saida=_last, aberto=False,
+             cross_meianoite=data_local(_last.timestamp) != t.data_turno))
+```
+
+Os diffs dos mutantes (a)–(g) não vieram nos anexos. Sua aplicabilidade permanece [nao verificado].
+
+Diff da ud2 restrito aos três arquivos autorizados.
 
 ## 22/12 08:29 · sessao c9e6536604dc · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -689,18 +729,4 @@ O pouso isolado pode conservar os valores, mas eventos posteriores podem regrav�
 - A L-113 prevalece fora da guarda. Somente 09 está guardada, nas empresas efetivamente exportadas. 10 recalcula pela L-113. O congelamento da 11 está escrito, porém sem guarda no fechamento. `app/docs/LEIS.md:127,160-161`, `app/docs/BACKLOG.md:2180`, `app/docs/CORTES.md:964`, `app/ponto/services/fechamento.py:39-53,744-793`.
 - Volta ao chat a garantia de preservação das comps 10/11 diante da reapuração automática e o portão de DIFF. Inclusão dos afetados da 09 no TXT efetivamente exportado [nao verificado].
 
-## 22/12 07:50 · sessao 97dd1f1a391b · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · leitura · origem=Code
-
-RESUMO: vermelho | proximo: voltar ao chat sobre a triagem do B3 | onde: bin/disjuntor.py:1701
-
-1. **Lei:** o corte literal autoriza a troca temporária no CODEX item 2, LAÇO, LEI-PELO-CODEX e ENTRADA-DE-OBRA. Preserva a L-126 e a aprovação exclusiva de Ronald nas decisões de desenho. Continuam valendo as restrições de carga e bateria do QUEIMA-OPUS. `app/docs/LEIS.md:140,149`, `CLAUDE.md:208-259,327-335`, `app/docs/CORTES.md:979-984`.
-
-2. **Hook:** aceita `subagent_type: verificador`, `PAPEL: verificar`, obra identificada e modelo herdado da sessão Opus. Recusa `general-purpose` com esse papel ou modelo divergente da sessão. `bin/disjuntor.py:4167-4195`.
-
-3. **Portões:** o CENSO exige conteúdo do brief e conferência real do aval pelo Codex. O merge cobra B3 e, quando aplicável, APROVA-DIFF do opus final. `bin/disjuntor.py:3883-3941,2490-2559,2654-2694`.
-
-4. **Volta ao chat:** a triagem obrigatória exige recibo do wrapper Codex verificador. Com Opus, o B3 perde o contador de três voltas procedentes, contrariando a preservação do portão. O PAREI por censo também perde a prova de espera. `.claude/skills/cura-e-selos/SKILL.md:47-50`, `bin/disjuntor.py:1701-1708,1952-1969`, `bin/hook_stop_fila1.py:863-905,1904-1931`.
-
-Ritmo de consumo e efeito em produção: [nao verificado].
-
-_6465 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6466 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
