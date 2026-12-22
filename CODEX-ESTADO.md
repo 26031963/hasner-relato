@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 17:14** · publicado em **22/12/2026 17:14** (UTC-3)
+> Ultima resposta processada: **22/12/2026 17:19** · publicado em **22/12/2026 17:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 17:19 · sessao 079342c0aee5 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: vermelho | proximo: completar a prova e a medicao das quatro empresas antes de liberar o apply | onde: x_5_roteiro.txt:26
+
+**1. Aval de fundo — verde.** A emenda fecha a divergência do teto. O V3 também está expressamente emendado. Não encontrei outro corte vivo que proíba a regravação dessas seis pessoas, condicionada à ausência de TXT vigente. (app/docs/CORTES.md:790,991,1101-1109,1212; app/docs/LEIS.md:160-161).
+
+**2. Correções — completas no aval.** Os 917,4 min conferem. Entraram a medição por empresa e a atualização da lista do DP. (x_1_aval.txt:2; x_4_previsto.txt:1-6; app/docs/RELATO.md:1016).
+
+**3. Homologação — coerente.** Os quatro deltas da 8069 são −2,4, −313,8, −102,6 e −6,6 min. O rótulo permanece autorizado. A diferença efetiva contra cada holerite continua [nao verificado]. (app/docs/CORTES.md:976; x_1_aval.txt:2; x_4_previsto.txt:2-6).
+
+**4. Roteiro — vermelho.**
+
+- O apply restringe a escrita aos seis IDs da comp. 11. A foto tem escopo nominal e nenhuma exportação é chamada. (x_5_roteiro.txt:12-21; app/ponto/services/fechamento.py:755-763).
+- **Bloqueio principal:** o roteiro termina verde pelo contador e hash da 09, sem medir as quatro empresas com `selo_leitores_no_mesmo_numero`. Zero no contador ainda admite falhas próprias por empresa. (x_5_roteiro.txt:24-26; app/folha/porta_export.py:769-780; app/docs/CORTES.md:1214).
+- A linha 16 ignora o RC da sonda da foto. A linha 21 também pode retornar sucesso parcial, pois o serviço captura exceções por colaborador. (app/ponto/services/fechamento.py:1573-1583).
+- A trava de repetição funciona sequencialmente. Falta exclusão atômica contra duas largadas simultâneas. (x_5_roteiro.txt:4-6,21).
+- Faltam no roteiro a publicação do Pronto, a lista atualizada do DP e a trilha em PENDENTES. O conteúdo dos auxiliares `estado.py`, `compara.py` e `ids.py` está [nao verificado]. (app/docs/CORTES.md:1212-1214; .claude/skills/dinheiro-e-exportacao/SKILL.md:20-24).
+
+**5. Paradas e citações.** Nenhum `!` adicional é necessário para o escopo autorizado. TXT vigente, contador positivo ou porta divergente/em falha exigem as paradas previstas. O roteiro incompleto deve ser corrigido antes do verde. (CLAUDE.md:193-215; app/docs/CORTES.md:1212-1214).
+
+**Erros de citação:** o teto está na linha 991, HOMOLOGA na 976 e COMP11-SEM-TRAVA na 790. Os minutos anteriores estão em app/docs/RELATO.md:21 e os atuais na 1016. São erros de referência, sem divergência de fundo residual no aval.
 
 ## 22/12 17:14 · sessao ddf19431e26b · TELA-DO-COLAB-NAVEGADOR-V2 · construtor · origem=Code
 
@@ -2520,210 +2542,4 @@ Os resultados são deduções estáticas. RED executado, resultado da fixture co
 
 [truncado em 20000 de 27794 caracteres]
 
-## 22/12 13:07 · sessao 4aef3a7a24d6 · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
-
-RESUMO: achado | proximo: construtor F apos pouso da O121, com RED pela regra e uma volta | onde: app/escala/utils.py:1994
-
-# Dossiê F — destino da sobra na grade
-
-## 1. Mapa e veredito
-
-**A dívida é real e a cura envolve mais que a atribuição da sobra livre.** Há cinco pontos dependentes do mesmo significado de dia.
-
-| Lugar | Decisão atual |
-|---|---|
-| `app/escala/utils.py:1874-1929` | A sobra do alinhamento pertence à linha que a produziu. |
-| `app/escala/utils.py:1991-2012` | A sobra livre pertence à data civil. Nessa linha pode ocupar um slot de intervalo, virar órfã ou desaparecer pelo recorte da janela. |
-| `app/escala/utils.py:2025-2028` | A cobertura de ausência recebe as sobras agrupadas pela linha escolhida. |
-| `app/escala/utils.py:2150-2230` | A reconciliação procura a entrada no dia do turno e a saída noturna no dia seguinte. |
-| `app/ponto/services/vigia_pareador_celula.py:84-114` | O vigia procura a sobra na data civil da borda. |
-
-O sistema já acerta quando a marca é devidamente casada, quando o dia civil coincide com o julgado e quando a sobra livre pertence efetivamente ao dia civil. A classe restante tem dois escritores do significado de dia, contrariando a L-085 e o contrato de T1. (`app/escala/utils.py:1874-1929,1991-2012`; `app/ponto/turnos.py:3041-3069`)
-
-A exposição medida é de **23 pessoas em 88 dias na competência 11 e 34 pessoas em 169 dias na competência 12**, sobre o universo informado de 601 pessoas. (`app/docs/RELATO.md:1059`)
-
-Há um achado adicional ao laudo antigo. Mudar a linha da sobra da madrugada também exige transportar seu deslocamento temporal para a cobertura parcial. Hoje `batidas_reais_do_dia` interpreta a hora da órfã como minuto da própria data. Uma S às 02:00 de D+1, transportada para D, passaria a ser interpretada como minuto 120 de D em vez de 1560. (`app/ponto/turnos.py:2770-2805`)
-
-A cópia contém o registro textual de 29 sítios J. O sítio F continua registrado. O hash da árvore e a composição exata main + O121 são os informados no pedido, sem confirmação independente por metadados Git. (`app/ponto/tests/test_contract_no_batida_date.py:238,409`; [nao verificado])
-
-## 2. Censo de escritores e leitores
-
-### 2.1. Escritores e decisões internas
-
-| Função ou valor | Escritor | Leitor imediato |
-|---|---|---|
-| Dia por PK | `app/ponto/turnos.py:3119-3129,3240-3246` | `dia_das_batidas`, recortes individuais e `CargaDaJanela`. |
-| Vínculo do dia | `app/escala/utils.py:1434-1450` | Montagem da régua, dia de trabalho e overlays. |
-| `consumed`, ocorrências alinhadas e ocupantes | `app/escala/utils.py:608-704` | Os dois builders. |
-| `orfas_por_data`, `_sobras_por_linha` | `app/escala/utils.py:1928-1929` | Montagem de `dias_out`. |
-| `orfas`, slot I, `_sobras_por_linha` | `app/escala/utils.py:1991-2012` | Ausência, reconciliação, razões e ata. |
-| Limpeza de órfãs por folga, ausência e recorte | `app/escala/utils.py:1007-1025,1228-1253,1334-1344` | Grade publicada. |
-| Direções das ocorrências | `app/escala/utils.py:1256-1272,2025-2028` | `batidas_reais_do_dia`, juiz da parcial. |
-| `_saidas_da_parcial` | `app/escala/utils.py:1372-1374` | `_dar_razao_as_sobras`. |
-| Retirada de sobra para acender ponta | `app/escala/utils.py:2186-2230` | Grade, ata e ensaio. |
-| `razoes_orfas` | `app/escala/utils.py:1028-1059`; `app/escala/orfa_classe.py:79-120` | Ata e leitores de apresentação. |
-| `minutos_realizados`, estado aberto e sem turno | `app/escala/utils.py:2231-2259` | Cartório, apresentação e classificação. |
-| `n_orfas`, `orfas`, `razoes_orfas`, lâmpadas da ata | `app/ponto/services/cartorio.py:770-818` | Porta de lavra e leitores da ata. |
-| `CelulaDia.ata` | `app/ponto/portas/celula.py:1697-1776` | Acervo gravado. |
-| Contagem do vigia | `app/ponto/services/vigia_pareador_celula.py:44-116` | Command e alarme. |
-
-A classificação de sobra já conserva `batida_id`, instante, data da linha, tipo, hora e razão. Essa representação permite transportar a ocorrência inteira. (`app/escala/orfa_classe.py:111-120`)
-
-### 2.2. Chamadores diretos da grade viva
-
-| Porta | Chamadores de produção localizados |
-|---|---|
-| `montar_grade_prevista_periodo_por_turno` | Dispatcher em `app/escala/utils.py:2282`; detector de par-relâmpago em `app/ponto/management/commands/detectar_par_relampago.py:85-93`. |
-| `montar_grade_prevista_periodo` | Cartório em `app/ponto/services/cartorio.py:1397`; reconciliador em `app/ponto/management/commands/reconciliar_grade.py:117`; contrato de render em `app/escala/utils.py:2542`. |
-| `montar_grade_prevista` | Builder legacy em `app/escala/utils.py:1112`. |
-| `grade_espelho_janela` | Espelho em `app/ponto/services/espelho.py:510-512`; calendário em `app/colaboradores/services/calendario.py:538-543`; PDF em `app/relatorios/pdf_espelho.py:277-280`; fechamento em `app/ponto/services/fechamento.py:603-606`; simulador em `app/ponto/services/simular_dia.py:5-9`; alias `_contrato` em `app/ponto/management/commands/mapa_divergencia.py:40`. |
-| `grade_dia` | Simulação do Trabalhou em `app/ponto/services/veredito_celula.py:407-409`; flip automático em `app/ponto/services/flip_auto.py:312-313`. |
-
-O simulador decide se um candidato deixa o dia perfeito examinando também a existência de órfãs. Portanto, a mudança da linha pode afetar a oferta e a aceitação do candidato. (`app/ponto/services/simular_dia.py:12-23`; `app/ponto/services/veredito_celula.py:410-414`)
-
-### 2.3. Leitores da ata e efeitos publicados [nao verificado]
-
-| Campo ou consumidor | Referências |
-|---|---|
-| Vinculação da sobra à batida por PK, com tratamento de foto legada | `app/escala/services/leitor_celula.py:254-334` |
-| Grade lavrada | `app/escala/services/leitor_celula.py:553-556` |
-| Quantidade de batidas e status | `app/ponto/status_dia.py:166-188`; `app/ponto/services/cartorio.py:1702-1708` |
-| Fato do dia, classificação e narrativa | `app/ponto/supra_juiz.py:371,595-612` |
-| Trabalho em dia sem trabalho | `app/chamados/juizes.py:575` |
-| Ponta faltante e pergunta correspondente | `app/escala/orfa_classe.py:49-55`; `app/ponto/services/cartorio.py:842-850,1680-1683` |
-| Papel da batida na ata | `app/ponto/juiz_batida.py:229-247`; `app/ponto/turnos.py:1747-1819` |
-| Espelho e anomalias | `app/ponto/services/espelho.py:255-259,523,715,781-798,879` |
-| Turnos abertos publicados | `app/ponto/services/espelho.py:371-403,636` |
-| Fechamento e sobras vinculadas | `app/ponto/services/fechamento.py:593-616,1289` |
-| Calendário | `app/colaboradores/services/calendario.py:533-545,786,835-843` |
-| PDF | `app/relatorios/pdf_espelho.py:266-280,401,585` |
-| Contagem de sobras no dia do colaborador | `app/ponto/services/dia_do_colab.py:158-160` |
-| Causa da retenção | `app/folha/causas.py:73,123,154-184`; `app/folha/export.py:1274-1276` |
-| Bordas do realizado | `app/ponto/services/bordas_realizado.py:49-68` |
-| Cluster espúrio | `app/ponto/services/cluster_espurio.py:31-38,156-213` |
-| Esmeril | `app/ponto/services/esmeril_espelho.py:142-166,280-302` |
-| Furos diários e ranking | `app/escala/services/furos_diarios.py:12-34,135,183`; `app/ponto/portas/celula.py:1932-1948` |
-| Materialização de chamado | `app/chamados/services/materializacao.py:467,527-528,577-578` |
-| Propositor, análise de dia | `app/ponto/propositor.py:39-61` |
-| Proposta de reorganização | `app/ponto/management/commands/propor_reorganizacao.py:65,104` |
-| Tripwire de sobra na borda | `app/ponto/management/commands/tripwire_celulas.py:135-197,266-298` |
-
-O leitor `orfas_e_isencao_da_ata` também existe em `app/relatorios/cartao_pela_celula.py:271-289`. A busca nominal encontrou os testes `app/relatorios/tests/test_cartao_pela_celula.py:159-166` e `app/ponto/tests/test_razao_sobra_porta_pdf.py:180`, com zero chamadores de produção encontrados. A exclusão desse sítio é matéria separada de L-111.
-
-### 2.4. Commands, cron e templates
-
-| Caminho | Referência |
-|---|---|
-| `reconciliar_grade`, 06:19 | `app/config/crons.py:503` |
-| `tripwire_celulas`, 06:05 | `app/config/crons.py:470` |
-| `detectar_cluster_espurio`, 06:24 | `app/config/crons.py:647` |
-| `detectar_par_relampago`, 06:26 | `app/config/crons.py:656` |
-| `processar_cartorio --apply`, 06:27 | `app/config/crons.py:671` |
-| `supra_juiz`, 07:31 | `app/config/crons.py:648` |
-| `flip_automatico`, 07:49 | `app/config/crons.py:756` |
-| `apurar_furos_diarios`, encadeado ao cartório | `app/config/crons.py:1650` |
-| `vigia_pareador_celula --alarme` | `app/config/crons.py:1912`; `app/ponto/management/commands/vigia_pareador_celula.py:38-52` |
-| HTML do espelho | `app/templates/ponto/espelho.html:155-162,181,259-266` |
-| HTML do calendário | `app/templates/colaboradores/partials/_calendario_grade.html:141` |
-
-A frequência efetiva de execução em produção é [nao verificado].
-
-### 2.5. Caminho legacy
-
-O dispatcher conserva o rollback por `GRADE_POR_TURNO=False`. O valor padrão da configuração é verdadeiro. O valor em produção é [nao verificado]. (`app/config/settings/base.py:166`; `app/escala/utils.py:2278-2287`)
-
-O legacy tem o mesmo problema na conservação civil e um segundo problema de geometria. Cada segmento monta e recorta suas próprias linhas antes da união. Uma sobra julgada de outro segmento precisa chegar à linha destinatária, inclusive na troca para dia sem vínculo. (`app/escala/utils.py:837-849,1090-1118`)
-
-O registro atual classifica o sítio legacy como E, sob a premissa de que a sobra não tem turno reclamante. O código apenas verifica `consumed`. Essa premissa é insuficiente. (`app/ponto/tests/test_contract_no_batida_date.py:233`; `app/escala/utils.py:840-848`)
-
-**Conclusão do censo:** há uma dívida J registrada na causa F e uma derivação legacy cuja classificação E necessita prova ou remoção da derivação na mesma construção. O censo acima cobre referências estáticas localizadas, inclusive aliases explícitos. Eventuais chamadas construídas dinamicamente e o universo efetivamente executado são [nao verificado].
-
-## 3. Leis e cortes herdados
-
-| Lei | Aplicação na F |
-|---|---|
-| L-002 | Tela, ata, PDF e contadores consomem a autoridade comum. `app/docs/LEIS.md:60` |
-| L-007 | Escritor canônico da ata e trilha de alteração. `app/docs/LEIS.md:65` |
-| L-025 | Universo apurável exclui retratadas. Exibição conserva a marcação crua. `app/docs/LEIS.md:76` |
-| L-031 e L-032 | Conservar a regra de intervalo e a distinção entre intervalo e sobra. `app/docs/LEIS.md:79-82` |
-| L-084 | Cadastro incoerente com as duas pontas conserva o tratamento próprio. `app/docs/LEIS.md:118` |
-| L-085 | Jornada pertence ao dia de início julgado. `app/docs/LEIS.md:119` |
-| L-088 e L-089 | Furo, falta e efeito de ausência conservam seus significados. `app/docs/LEIS.md:122-123` |
-| L-090 | Competência conforme cadastro da empresa. `app/docs/LEIS.md:125` |
-| L-099 | Coerência e idempotência, com dono da divergência. `app/docs/LEIS.md:124` |
-| L-102 e L-103 | Sem turno pareado conserva palavra e zero declarado nos respectivos consumidores. `app/docs/LEIS.md:130-131` |
-| L-110 e L-114 | RED pela regra, DIFF como medida de impacto. `app/docs/LEIS.md:138,159` |
-| L-111 | Zero chamador comprovado implica retirada da resposta morta. `app/docs/LEIS.md:139` |
-| L-113 | Preservação da trilha, TXT anterior e DIFF antes de ato de frota. `app/docs/LEIS.md:160` |
-| L-115 | Preservar saída posicional após pausa fechada, raio do marco e L-084. `app/docs/LEIS.md:158` |
-| L-123 | Declarar o padrão realizado pela cura. `app/docs/LEIS.md:146` |
-| L-132 | Respeitar a divisão das jornadas na troca de vínculo. `app/docs/LEIS.md:155` |
-
-Cortes específicos:
-
-- **PDF-SEM-REGRA-PROPRIA.** Marca reclamada aparece no dia do juiz. Marca sem reclamante aparece no dia em que aconteceu, pela resposta da autoridade. (`app/docs/CORTES.md:430`)
-- **PARCIAL-BORDA-V2-2511.** S no início e E no fim da ausência parcial estão fora, com precisão de minuto. (`app/docs/CORTES.md:750`)
-- **LEIS-AGRUPA-87-0612-1900.** A consulta de tentativa também pertence ao juiz do dia da batida. (`app/docs/CORTES.md:759`)
-- **DIVIDA-A-ZERO-1812-1410 e MOTOR-14-VOLTA-2112-0145.** Juiz novo proibido, regra de cálculo protegida, catraca protegida, competência exportada intocada nesta obra. Dia desconhecido sem derrubar mensal ou reter TXT. (`app/docs/CORTES.md:809-815,946`)
-- **DIA-POR-CAUSA-V2-2212-1250.** F em uma construção após D, E e G e após o pouso da O121. A e B permanecem aguardando seu próprio aval. (`x_1_aval.txt:5-15`, texto fornecido) [nao verificado]
-
-## 4. Contrato de entrada
-
-O dia deve sair de **`ponto.turnos._dia_das_batidas_puro`**, já consumida por `dia_das_batidas` e pela carga. A resposta pública tem unidade `date`, indexada por PK da ocorrência. (`app/ponto/turnos.py:3041-3069,3119-3129`)
-
-| Aspecto | Contrato |
-|---|---|
-| Fonte | Histórico da pessoa julgado com células, DNA e vínculos. `app/ponto/turnos.py:3154-3240` |
-| Universo | Marca apurável, incluindo pendente de DP. `app/ponto/turnos.py:2997-3029` |
-| Exclusão | Retratada sai da apuração. `app/ponto/turnos.py:3022-3029` |
-| Identificação | PK por ocorrência. `app/ponto/turnos.py:3058-3063` |
-| Janela | Histórico inteiro, resposta recortada com pad de dois dias anteriores e um posterior, incluindo membros dos turnos apresentados. `app/ponto/turnos.py:1848-1861,3241-3246` |
-| Escala | Vínculo vigente pela juíza, DNA congelado e cadastro como alimentação. `app/escala/utils.py:1434-1450,1568-1586,1780-1781` |
-| Grade | `locs` com instante local, tipo, flag de intervalo e ocorrência. Peneira E/S e deduplicação existente. `app/escala/utils.py:1478-1493,1549-1555` |
-| Ensaio | Histórico substituído em memória no intervalo ensaiado. PK sintética negativa distingue as marcas. `app/escala/utils.py:1460-1476`; `app/ponto/services/veredito_celula.py:467` |
-
-Distinções indispensáveis:
-
-1. PK conhecida e reclamada recebe `data_turno`.
-2. PK conhecida sem reclamante recebe do próprio juiz o dia em que aconteceu.
-3. PK ausente da resposta permanece desconhecida.
-
-A terceira condição difere semanticamente da segunda. (`app/ponto/turnos.py:3084-3110,3119-3129,3241-3246`)
-
-### Carga e custo
-
-A grade já realiza dois julgamentos:
-
-- Pré-passagem com as células carregadas, inclusive reserva do intermitente. (`app/escala/utils.py:1603-1628`)
-- Julgamento com a ata formada pela montagem corrente. (`app/escala/utils.py:2062-2078`)
-
-O carregador já devolve o par `(turnos, dias)`. A perda da resposta do dia ocorre nas duas portas que devolvem somente `turnos`. (`app/ponto/turnos.py:1880-1885,3240-3248,3389-3397`)
-
-**Desenho proposto:** transportar os dois resultados já produzidos em cada passagem. O incremento de consulta para obter o mapa dessa mesma passagem é zero por construção. A pré-passagem alimenta o destino das sobras e o julgamento seguinte alimenta a reconciliação e o realizado. (`app/ponto/turnos.py:3240-3248`; `app/escala/utils.py:1603-1628,2078,2231-2242`)
-
-Não há medida de consultas executadas nesta cópia. O ganho real, regressão de custo ou diferença entre os mapas das duas passagens é [nao verificado]. O teste de carga já distingue ata gravada de ata montada. (`app/ponto/tests/test_razao_sobra_c11_sem_banco.py:119-170`)
-
-## 5. Matriz de casos pela regra
-
-Casos construídos abaixo. D representa o dia previsto do turno. Minutos brutos são diferenças dos instantes nos casos especificados, sem pausa. Os resultados atribuídos ao código são deduções de leitura. Execução dos casos e RED observado são [nao verificado].
-
-| Caso | Cadastro e batidas | Regra e RED exigido | Resposta do código atual |
-|---|---|---|---|
-| F1 | D 23:50–07:50. E00:02/S07:50 de D+1 | 468 min brutos em D. Marcos cumpridos em D, nenhuma transferência para D+1. Controle L-085. `app/docs/LEIS.md:119` | As marcas cabem no envelope e podem acender os marcos em D. `app/escala/utils.py:661-704` |
-| F2 | Mesmo cadastro, sem pausa. E01:30/S07:50 de D+1, ambas reclamadas por D | 380 min brutos em D. Entrada tardia reconciliada em D. RED pela grade pública. `app/docs/LEIS.md:119,158` | Entrada a 100 min do marco, fora do raio de 90. Sobra livre em D+1 e reconciliação da entrada em D. `app/escala/utils.py:1409,661-665,1994,2176-2188` |
-| F3 | D 19:00–07:00 com intervalo livre. E19:00, E06:54 espúria sem reclamante, S06:55 de D+1 | Par bruto de 715 min. Espúria em D+1, sem intervalo fabricado. RED distingue PK da borda e PK espúria. `app/docs/LEIS.md:76,79,119`; `app/docs/CORTES.md:430` | O alinhamento pode deixar a espúria na linha produtora D. O teste existente procura 06:54 como órfã de D. `app/escala/tests/test_sobra_na_borda_nao_vira_intervalo.py:233-246` |
-| F4 | N em 20/12. E01:30/S07:50 de 21/12. Corte 21 | As duas marcas de F2 pertencem à competência 12. RED consulta ambas as competências e a janela terminada em 20/12. `app/docs/LEIS.md:119,125` | A sobra livre segue 21/12 ou fica fora da grade terminada em 20/12. `app/escala/utils.py:1994-1997` |
-| F5 | Vínculo A noturno até D, B diurno desde D+1. Marcas de F2 | 380 min brutos da jornada de A. A sobra reclamada fica em A, sem fato fabricado em B. `app/docs/LEIS.md:119,155` | O endereço civil da sobra é a linha de D+1. `app/escala/utils.py:1994-2012` |
-| F6 | A seguido de B. D 19:00–07:00. E19:00/S02:00; novo par E06:00/S08:50 de D+1 julgado em B | 420 min brutos em D e 170 em D+1. RED por PK e vínculo impede arrastar o novo par à véspera. `app/docs/LEIS.md:155` | Destino residual depende de consumo posicional e data civil. Resultado integral [nao verificado]. `app/escala/utils.py:1874-1929,1994` |
-| F7 | S09:00 de D+1 genuinamente sem entrada e sem turno anterior reclamante | Marca conservada em D+1, zero de trabalho pareado. Controle de ausência de reclamante. `app/docs/LEIS.md:130-131`; `app/docs/CORTES.md:430` | Controle existente espera exatamente uma órfã na linha seguinte. `app/escala/tests/test_razao_sobra_fonte.py:113-130` |
-| F8 | Duas ocorrências de PK distinta no mesmo minuto, sobreviventes do dedup existente, com direções opostas | Cada ocorrência conserva identidade, direção e dia do juiz. RED impede colapso por HH:MM ou remoção da ocorrência errada. `app/ponto/turnos.py:3058-3063` | Há conservação por lista e reconciliação por identidade, mas a direção temporal da linha e o destino podem divergir. `app/escala/utils.py:608-615,1256-1272,2186-2230` |
-| F9 | Turno noturno D, parcial aprovada de 02:00–03:00 da madrugada seguinte, S residual às 02:00 | S encosta no início e está fora. RED irmão com E02:00 está dentro. Ambos recebem deslocamento 1560 desde D. `app/docs/CORTES.md:750`; `app/ponto/turnos.py:2739-2767` | A sobra na linha D recebe apenas 120 em `batidas_reais_do_dia`. `app/ponto/turnos.py:2801-2804` |
-| F10 | PK retratada | Fora do julgamento e conservada na apresentação crua. Controle L-025. `app/docs/LEIS.md:76` | O intermitente e o ensaio filtram explicitamente. O reconciliador passa `c.batidas.all()` para a grade, exigindo controle da fronteira geral. `app/escala/utils.py:1464,1549-1555`; `app/ponto/management/commands/reconciliar_grade.py:117` |
-| F11 | PK apurável fornecida à grade, sem resposta no mapa do juiz | Declarar desconhecida, conservar existência e identidade, sem produzir dinheiro ou acusação por dia presumido. RED por ausência explícita de resposta. `app/ponto/turnos.py:3084-3110`; `app/docs/CORTES.md:946` | Sobra livre cai na data civil sem distinguir ausência de resposta. `app/escala/utils.py:1994-2012` |
-| F12 | Dia diurno, E08:00/S17:00, cadastro correspondente; sobras do próprio dia, se houver | Mesma grade, mesmos minutos, mesma ata e mesma cobrança. Controle de idempotência. `app/docs/LEIS.md:124,138` | A data civil coincide com o dia julgado. `app/escala/utils.py:1994`; `app/ponto/turnos.py:3119-3129` |
-| F13 | Duas pontas a mais de três horas dos marcos | Preservar a classe CADASTRO, lâmpadas e realizado segundo L-084. Controle. `app/docs/LEIS.md:118` | Há guarda explícita na reconciliação. `app/escala/utils.py:2171-2174` |
-| F14 | Sobra carimbada de intervalo, com slot I livre; repetir sem slot livre | O destino é o dia do juiz e o critério de ocupação conti
-
-[truncado em 20000 de 34610 caracteres]
-
-_6517 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6518 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
