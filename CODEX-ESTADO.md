@@ -1,7 +1,106 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 18:31** · publicado em **22/12/2026 18:31** (UTC-3)
+> Ultima resposta processada: **22/12/2026 18:51** · publicado em **22/12/2026 18:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 18:51 · sessao c53016a1c744 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: verde | proximo: conferir as guardas por empresa e competencia, gerar reversao e executar o item (2) | onde: app/ponto/services/fechamento.py:1894
+
+O aval é executável pelo escritor existente, desde que as guardas do próprio aval sejam conferidas antes da escrita. O comando isolado não as garante integralmente. `app/ponto/services/fechamento.py:704-710,754-763`.
+
+## 1. Cortes e leis vigentes
+
+**As emendas nomeadas conferem.**
+
+| Corte | Trecho literal decisivo |
+|---|---|
+| TETO-PAUSA-BATIDA | “A comp 11 NAO se recalcula: ela esta em homologacao com o Gabriel.” `app/docs/CORTES.md:994` |
+| GRAVADO-DA-11-OPCAO-A | “para o resto da comp 11 o item (6) segue.” `app/docs/CORTES.md:1225` |
+| ULTIMO-DIA V3, item (1) | “Esta obra nao manda recalcular nada; evento recalcula sozinho pela L-113”. `app/docs/CORTES.md:1105` |
+| ULTIMO-DIA V3, Proibido | “recalcular competencia por ordem desta obra”. `app/docs/CORTES.md:1112` |
+| HOMOLOGA-COMP11 | “diferenca ja conhecida, nao corrigir”, mantendo a lista do DP. `app/docs/CORTES.md:979` |
+
+**Demais disposições examinadas:**
+
+- **PORTA-MEDE-O-MES:** “Proibido: juiz novo, mudar valor, carimbo ou veredito da porta”. Recalcular pelo escritor existente e medir novamente respeita o contrato da medição. `app/docs/CORTES.md:1041-1044`.
+- **COMP11-SEM-TRAVA:** “a regra nova vale para todos os meses abertos”. O evento continua autorizado e o novo aval acrescenta o pouso como ocasião de regravação. `app/docs/CORTES.md:793`.
+- **GERAR-TXT-NAO-FECHA:** “mudar competencia trancada, holerite publicado do proprio colaborador ou competencia na GUARDA_COMPETENCIA; cron ou lote passar a escrever em mes antigo”. As guardas permanecem obrigatórias. O recálculo manual expressamente autorizado utiliza um comando existente. `app/docs/CORTES.md:969`, `app/ponto/management/commands/recalcular_fechamento.py:6-12`.
+- **FOLHA-ESTRATIFICA:** “Proibido: tocar gravado de competencia exportada; reabrir a FOLHA-ONLINE com outro nome.” A regravação operacional cabe na L-121. `app/docs/CORTES.md:792`, `app/docs/LEIS.md:144`.
+- **L-092 e L-113:** “A L-113 VENCE FORA DA GUARDA”. A guarda atual contém somente a 09/2026. `app/docs/LEIS.md:127,160-161`, `app/ponto/services/fechamento.py:39-53`.
+- **L-121:** “reconstruir pela PORTA as projecoes da competencia NAO exportada”. Sustenta a regravação. `app/docs/LEIS.md:144`.
+- **L-124:** “o passado fica FOTO ate fato novo”. O horizonte e o julgamento das células continuam preservados. `app/docs/LEIS.md:147`.
+- **OITO-DA-01 V2:** “Proibido: construir ou curar; gravar em banco ou em arquivo de producao”. A proibição pertence àquela leitura. O item (2) constitui autorização específica de produção. `app/docs/CORTES.md:1135`.
+- **HE-RETEM-SO-O-COLAB:** “RETEM SO O COLAB, nunca a empresa” refere-se à HE pendente. O degrau seguinte ainda depende de contrato e aval para construção. `app/docs/CORTES.md:782`, `app/docs/LEIS.md:140`.
+
+Os proibidos nominais dos avais 1705 e 1720 pertencem às respectivas ordens já cumpridas. `app/docs/CORTES.md:1214-1216,1224-1227`.
+
+Nenhuma disposição adicional impeditiva foi identificada nos cortes examinados.
+
+## 2. DINHEIRO e cláusula pétrea
+
+**Confere.**
+
+- DINHEIRO 1 autoriza “apply de dinheiro (recalculo, relavratura, cura do motor)” com reversão, exportada intacta e prova de frota. `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-24`.
+- ESPELHO-ONLINE determina “mudou o calculo, o numero muda” e “a lista do que mudou, gerada NO ATO”. A lista também deve chegar ao DP. `.claude/skills/dinheiro-e-exportacao/SKILL.md:25-29`.
+- DINHEIRO 2 e 3 preservam a guarda e o contrato do TXT vigente. `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-44`.
+- A skill integra a pétrea. O rito exige “MAO UNICA, com opus final completo e `APROVA-DIFF` antes do merge”. O Codex pode construir a alteração em obra nova. `CLAUDE.md:345-356`.
+
+A alteração textual posterior é compatível com a vigência imediata expressamente determinada pelo corte.
+
+## 3. Comportamento do comando
+
+**Atende à regravação da competência inteira pelo universo do escritor.**
+
+“Vazio = a competencia inteira.” `app/ponto/management/commands/recalcular_fechamento.py:96-97,113,130-132`.
+
+| Caso | Comportamento |
+|---|---|
+| Pessoa aprovada | Regrava os valores e preserva o carimbo. “`status='aprovado'` NAO barra”. `app/ponto/services/fechamento.py:725-728` |
+| Holerite publicado | Pode regravar. A guarda do holerite é consultável separadamente. `app/ponto/services/fechamento.py:704-710`, `app/folha/export.py:732-737` |
+| Competência trancada | Pode regravar. “nem `exportada`, nem `trancada`, nem `paga`”. `app/ponto/services/fechamento.py:710` |
+| Pessoa de outra empresa | Excluída pelo `filter(empresa_id=empresa_id)`. `app/ponto/services/fechamento.py:569-572` |
+| Pessoa da empresa sem vínculo de escala na janela | Integra o universo conforme situação e desligamento. A ausência de escala limita a apuração, sem excluir automaticamente o mensal. `app/ponto/services/fechamento.py:569-572,1033-1044` |
+
+**Escritas efetivas:**
+
+- Mensal, inclusive carimbos de atualização, mesmo sem diferença monetária. `app/ponto/services/fechamento.py:1419-1449`.
+- DiaPago motor e oráculo. A lavratura executa `delete()` e `bulk_create()`. `app/ponto/services/fechamento.py:1463-1500,1511-1546`, `app/ponto/services/dia_pago.py:394-395`.
+- Célula, aprovação e pergunta permanecem sem escrita direta nesse caminho. `app/ponto/services/fechamento.py:846,1401-1406,1419-1500`, anexo 3, seção 2.
+
+A leitura coerente de “onde a conta lida ja mudou” é por empresa × competência, conforme o item (1) e o recálculo integral do item (2). O escritor relavra também o DiaPago, projeção financeira abrangida pela L-121. `app/docs/LEIS.md:144`, `app/ponto/services/fechamento.py:1459-1461`.
+
+**Condições de execução:** consultar entrega, tranca, guarda e holerites, garantindo essas condições durante a escrita. O registro das 18:21 informa “nenhuma na 11, 12 ou 01/2027” quanto a holerites publicados. Estado atual [nao verificado]. `app/docs/RELATO.md:1022`, `app/ponto/services/fechamento.py:1894-1917`.
+
+A reversão precisa ser anterior e incluir mensal e DiaPago. A fotografia JSON do próprio comando é gravada depois do recálculo. Existe instrumento anterior apropriado. `app/ponto/management/commands/recalcular_fechamento.py:130-151`, `bin/snapshot_o263_comp10.py:132-154`.
+
+## 4. Competências 12 e 01/2027
+
+A regra financeira alcança igualmente as três competências abertas. `app/docs/CORTES.md:793`, `app/docs/LEIS.md:144`.
+
+A distinção existente é de alcance automático da medição. “A anterior primeiro”, enquanto estiver sem TXT vigente. Em 22/12, a corrente é 01/2027 e a anterior é 12/2026. A 11 exige medição explícita. `app/docs/CORTES.md:978,1041`, `app/ponto/services/he_pendente_lavrado.py:341-346`.
+
+## 5. Números e citações
+
+| Referência do aval | Conferência |
+|---|---|
+| Conferência vermelha do 1830 | Confere. `app/docs/RELATO.md:1022`. |
+| Censo com 7 bloqueios | Confere, B1–B7 do anexo 3. `app/docs/RELATO.md:1020`. |
+| RELATO:4 | Confere, PAREI das 18:26. `app/docs/RELATO.md:4`. |
+| DECISAO 1 | Confere com a pergunta sobre alcance da L-121 às competências anteriores, no anexo 4. `app/docs/LEIS.md:144`. |
+| 1 pessoa, 92 min | Confere. `app/docs/CORTES.md:1110`. |
+| 161 pessoas em 17/12 | Confere. `app/docs/CORTES.md:792`. |
+| Atualização da lista às 17:32 | Confere. `app/docs/RELATO.md:1039`. |
+| Cerca de 21 min por competência | Confere como custo medido da porta: 21,1 min somando as quatro empresas. Custo conjunto de regravação e medição [nao verificado]. `app/docs/RELATO.md:26`. |
+
+## 6. Fila de redação e execução
+
+- Explicitar na regra do pouso que a competência inteira pode ser regravada quando a conta mudar, incluindo a relavratura de DiaPago. O escritor atual atualiza também linhas cujos minutos permaneceram iguais. `app/ponto/services/fechamento.py:1419-1500`.
+- Precisar “sem medir o passado”, pois a ordem exige medir a própria comp 11 depois do apply. `app/docs/CORTES.md:1041,1215`.
+- Distinguir o custo da medição do custo adicional da regravação. `app/docs/CORTES.md:1040,1045`.
+- No degrau seguinte, considerar que o contador atual pertence à competência inteira. A proposta pode ser elaborada em somente leitura, com teto, preservando a decisão de construção para outro aval. `app/docs/CORTES.md:1042,1236`, `CLAUDE.md:277-281`.
+
+**Verde para a ordem**, com conferência das guardas exigidas e reversão anterior à execução. O resultado efetivo de produção permanece [nao verificado]. [nao verificado]
 
 ## 22/12 18:31 · sessao 54c383b42a5e · TELA-DO-COLAB-NAVEGADOR-V2 · verificador · origem=Code
 
@@ -1499,20 +1598,4 @@ CASO-DE-ORIGEM: clique individual encerra as perguntas do dia e declara uma folg
 
 **Execução RED/verde, morte dos mutantes e suíte inteira [nao verificado].** Certificação pendente do Code e do opus final. [nao verificado]
 
-## 22/12 16:31 · sessao 9ae57f5b3729 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · verificador · origem=Code
-
-RESUMO: verde | proximo: despachar a ultima volta curta | onde: app/docs/RELATO.md:4
-
-1. **Recorte autorizado.** Os cinco itens restringem o aceite e reutilizam os juízes existentes. Permanecem obrigatórias as recusas de competência entregue, POST direto e demais respostas inválidas. `app/docs/BACKLOG.md:2949`; `app/chamados/juizes.py:936`.
-
-2. **Teto e ordem conferem.** A exceção tem precedente literal na DIA ga/gb. O TUDO-ANDA autoriza construção antecipada em cópia própria. A restrição posterior da DIA-POR-CAUSA-V3 é específica da DIA. `app/docs/PROMPTS.md:4178`, `:3677`; `app/docs/CORTES.md:1191`.
-
-3. **TELA-DO-COLAB:** a emenda é coerente com a ordem original e preserva seu escopo. `app/docs/PROMPTS.md:4185`.
-
-4. **Pronto e opção (b) alcançáveis.** A terceira verificação procedente ou a primeira reprovação final dispara B3. Encerrar sem pouso respeita esse bloqueio. Eventual rejunção exige certificar a árvore resultante. `bin/disjuntor.py:151-152`; `.claude/skills/paradas-e-avais/SKILL.md:20-28`; `.claude/skills/raias-e-pouso/SKILL.md:40-43`.
-
-5. **Nenhum novo `!` necessário para o recorte.** A guarda de competência entregue continua sendo condição de pouso. B3 e B4 estão registrados na fatia 2/3 da O121. A eficácia das guardas na futura árvore permanece [nao verificado]. `CLAUDE.md:193-196`; `app/docs/BACKLOG.md:1414`.
-
-6. **Volta ao chat:** nenhuma divergência de fundo demonstrada. **Correção de referência:** os quatro avais citados constam em `app/docs/PROMPTS.md:3677`, `:4178`, `:4184-4185`. As linhas do `fio.py` do laudo pertencem a outra árvore. Na cópia atual, a validação está em `app/chamados/services/fio.py:943-981`. O diff exato da árvore citada permanece [nao verificado].
-
-_6529 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6530 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
