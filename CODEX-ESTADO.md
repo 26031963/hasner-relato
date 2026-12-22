@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 05:33** · publicado em **22/12/2026 05:34** (UTC-3)
+> Ultima resposta processada: **22/12/2026 05:36** · publicado em **22/12/2026 05:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 05:36 · sessao 255347b6b480 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: verde | fila 0 | proximo: certificar os portões da sessão e o cb1 | onde: CLAUDE.md:175 [nao verificado]
+
+## 1. K4 e K9 — bloqueios encerrados
+
+- **K4 morto.** O teste executa o comando real com `rollout=True`, dublando somente `medir`. Exercita o juiz, a gravação do carimbo e o resumo reais. Exige novembro PRONTA, dezembro FALHA, rc 2 e resumo exclusivamente de dezembro. `app/folha/tests/test_porta_sem_beco.py:403-424`
+- **K9 morto.** Executa o comando real com quatro medições, exige novembro = 12 e dezembro = 9. O escritor é dublado, mas devolve o resultado do juiz real. A soma e a impressão são reais. `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:134-158,299-313`
+
+Pelas alterações dos mutantes descritas em x_2, as falhas esperadas são precisamente:
+
+- K4 — novembro aparece no resumo onde deveria aparecer dezembro. `app/folha/tests/test_porta_sem_beco.py:423`
+- K9 — aparecem 5 e 6 em lugar de 12 e 9. `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:312`
+
+X_5 confirma a morte de cada mutante pelo respectivo teste novo. A linha efetiva do traceback está [nao verificado]. [nao verificado]
+
+## 2. Certificação
+
+| Prova | Resultado informado |
+|---|---|
+| Controle | OK |
+| RED | 13 falhas, incluindo os dois testes novos | [nao verificado]
+| Mutantes | 9 mortos, 0 vivos |
+| Volta | 21.258 testes OK | [nao verificado]
+| Ruff | rc 0 |
+
+Fonte: anexo `x_5_recorte.txt:1-11`.
+
+O resultado é compatível com o esperado. A execução independente e os logs completos estão [nao verificado].
+
+## 3. Escopo da m2
+
+Os hashes dos quatro arquivos da cópia conferem com os pós-imagens de x_1. A m2 apresentada acrescenta os dois testes, com as asserções exigidas e datas fixas. `app/folha/tests/test_porta_sem_beco.py:403-424`, `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:299-313`
+
+Nenhuma alteração de produção ou afrouxamento de asserção aparece na entrega fornecida. A comparação independente m1→m2 e a ausência de arquivos fora do diff estão [nao verificado], pois a cópia não contém metadados Git.
+
+## 4. Saldo antes do pouso [nao verificado]
+
+Além dos portões de sessão enumerados na pergunta:
+
+- Completar o **CASO-DE-ORIGEM** no PRONTO, com competência exata e resultado observado. `CLAUDE.md:46-49`
+- Cumprir o **cb1**, conforme x_4. Realização [nao verificado].
+- A parte (2) permanece pendente, sujeita à ordem do grupo (b) prevista no aval. O contador ainda é executado por alvo. `app/folha/porta_export.py:691-699`
+
+A ressalva de x_3 sobre exceção na seleção inicial permanece como possibilidade de interrupção explícita da rodada. Ocorrência real [nao verificado]. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:89-95,121-128`
+
+**Aval da parte (1) verde.** Os dois bloqueios de prova de x_3 estão encerrados. Nenhum achado adicional demonstrado que satisfaça o critério de bloqueio do PRINCÍPIO. `CLAUDE.md:166-178` [nao verificado]
 
 ## 22/12 05:33 · sessao a5aa479e4d87 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -2141,117 +2189,4 @@ A presença de pergunta viva específica na fixture do POST também permanece [n
 
 **Entrega somente leitura.** Sonda, REDs, medida de impacto e cura executada [nao verificado].
 
-## 22/12 04:49 · sessao 369ad4048d37 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: achado | proximo: repetir a volta p1 com VM exclusiva e teto de 420 s intacto | onde: app/docs/PROMPTS.md:4193
-
-## 1. Quando a p1 dispensa os mutantes
-
-Somente na volta intermediária, quando existe uma prova certificada na história da `main` e os 17 arquivos de entrada, incluindo o próprio selo, coincidem byte a byte. As oito famílias de origem e as oito de controle continuam rodando. (`bin/tests/test_censo_antes_da_vaga.sh:28-34,132-140,167-215,311-323`)
-
-Qualquer diferença ou ausência de prova faz executar os 168 mutantes. Pre-opus e pouso sempre executam todos. (`bin/tests/test_censo_antes_da_vaga.sh:311-323,712-717,2819-2837`)
-
-**A primeira volta da p1 precisa executar os 168 mutantes.** O porteiro exige que o blob do próprio selo já exista na história da `main`. O cb1 foi montado sem a PROVA-POR-ENTRADA. (`bin/tests/test_censo_antes_da_vaga.sh:254-265`, `app/docs/RELATO.md:1522`)
-
-A prova tem três componentes.
-
-| Quem publica | Recibo exigido |
-|---|---|
-| Selo e executor de host | `mutantes_executados=168 mutantes_por_prova=0 mutantes_mortos=168 sha=<SHA>` e `SELOS HOST: N verde(s)` | [nao verificado]
-| Certificador da pista | `CERTIFICA sha=<SHA> ... rc=0 oom=0` |
-| Sessão, na colheita do pouso | Registro de pouso verde com `deploy ok` e commit identificável no RELATO da `main` | [nao verificado]
-
-Fontes: `bin/tests/test_censo_antes_da_vaga.sh:223-309,325-371`, `bin/suite_impacto_host.sh:66-81`, `bin/pista_certifica.sh:114`, `bin/colher_rc.py:128-169`.
-
-O leitor procura os recibos em `logs/<OBRA>/{host*,inteira*,pouso*}`. A chave da prova é o commit pousado, ancestral da `main`, com a mesma árvore Git certificada pelo host e pela pista. O reaproveitamento depende da igualdade dos bytes das entradas. (`bin/tests/test_censo_antes_da_vaga.sh:199-323`)
-
-**Lacuna adicional:** `rc_verde()` aceita exclusivamente o conteúdo `0`. O lançador real de x_6 grava `rc=0 <sha> ...`, formato que o juiz geral de colheita aceita. A p1 rejeitaria esse recibo. (`bin/tests/test_censo_antes_da_vaga.sh:216-221`, `bin/rc_sem_colher.py:314-315`, `x_6_host_cb1c.txt:36-38`)
-
-## 2. Tempo integral
-
-| Registro | Tempo observado |
-|---|---:|
-| p1b, amostras de presença do selo | 418 s até a última amostra (`x_4_amostras.txt:123` e seguintes) |
-| p1b, corte efetivo | 420 s (`x_2_volta_p1b.log:5`) |
-| p1b, volta até o encerramento | 674 s (`x_2_volta_p1b.log:47`) |
-| cb1c, bateria completa de 143 selos | 2.900 s, carga inicial 2,32 (`app/docs/RELATO.md:995`) |
-| Censo anterior na main | 323,5 s, 168 mutantes mortos (`app/docs/RELATO.md:1975`) |
-| Censo anterior na candidata o10 | 362,8 s (`app/docs/RELATO.md:7834`) |
-| Tentativa c420 | 601,84 s e 389,67 s, cargas 16 e 8,5 (`app/docs/RELATO.md:1479`) |
-
-**A p1 inteira cabe em 420 s com a VM vazia?** [nao verificado]. O cb1c demonstra que a versão anterior passou dentro do teto. O construtor da p1 registrou dois estouros de 420 s. (`app/docs/RELATO.md:995,1498`)
-
-## 3. Caminho aceito hoje
-
-- **(a) Rodar integralmente fora da volta e reaproveitar a prova antes do pouso:** recusado pelo requisito de ancestralidade e certificação na `main`. (`bin/tests/test_censo_antes_da_vaga.sh:254-323`)
-- **(b) Dispensar esse selo da bateria da volta:** recusado. O executor percorre os selos de host e mantém o teto de 420 s também nas ocasiões finais. (`bin/suite_impacto_host.sh:20-59`, `bin/volta_intermediaria.sh:72-81`)
-- **(c) Repetir a volta com VM exclusiva:** caminho escrito e disponível. Carga de um minuto abaixo de 5, exclusividade da largada ao rc, uma repetição com VM vazia e, persistindo o teto, `PAREI !` com números. (`app/docs/PROMPTS.md:4193`)
-
-O antigo aval que permitia prova integral separada, TETO-HOST-1212-0715, tinha prazo de 72 horas. A PROVA-POR-ENTRADA proíbe expressamente prova fora da main e retirada do selo. (`app/docs/CORTES.md:755`, `app/docs/PROMPTS.md:4161`)
-
-## 4. PIRÂMIDE jp4
-
-A jp4 anterior executou a bateria de host e caiu no selo da borda. (`app/docs/RELATO.md:1493`)
-
-Para a cópia `8ab6a1f38`, a entrada na bateria depende do diff contra `d54524b946c2cc2f518de3ae792ca382bd900115` e dos arquivos ignorados nos escopos `bin/`, `.claude/`, `app/docs/` e `CLAUDE.md`. O diff específico dessa cópia está [nao verificado]. (`x_8_lancador.txt:3,12`, `bin/suite_impacto.py:199-217`)
-
-Se entrar na bateria e alcançar o censo, estará sujeita ao mesmo teto de 420 s. Se terminar dentro dele, [nao verificado]. (`bin/suite_impacto_host.sh:20-59`)
-
-## 5. Comandos na ordem
-
-Comandos para a sessão executora. Nenhum foi executado nesta leitura.
-
-**I — Conferir identidade e escopo.** (`x_8_lancador.txt:3,11-12`, `bin/suite_impacto.py:187-217`)
-
-```bash
-W=/home/ronald/wt-esmeril-juncao-p1
-J=/home/ronald/wt-piramide-juncao-jp4
-B=d54524b946c2cc2f518de3ae792ca382bd900115
-
-git -C "$W" rev-parse HEAD
-git -C "$W" status --porcelain
-git -C "$J" rev-parse HEAD
-git -C "$J" diff --name-status --find-renames "$B" HEAD
-git -C "$J" ls-files --others --ignored --exclude-standard -- bin/ .claude/ app/docs/ CLAUDE.md
-```
-
-Conferir os hashes indicados no enunciado, p1 limpa e o gatilho de host da jp4.
-
-**II — Medir o selo integral isoladamente, caso se queira conhecer sua duração real.** Essa execução produz uma medida diagnóstica. A certificação continua exigindo a bateria e o pouso. (`bin/tests/test_censo_antes_da_vaga.sh:688-717,325-371`)
-
-```bash
-cd "$W"
-env -u SO_CASOS -u SO_BIN PYTHONDONTWRITEBYTECODE=1 \
-  /usr/bin/time -f 'tempo_s=%e rc=%x' \
-  bash bin/tests/test_censo_antes_da_vaga.sh
-```
-
-Conferir `rc=0`, `mutantes_executados=168`, `mutantes_mortos=168` e o SHA integral de p1.
-
-**III — Relançar a volta oficial em uma etapa nova**, preservando o recibo da p1b. Usar a mesma porta e os mesmos tetos do lançador fornecido. (`x_8_lancador.txt:7-11`, `app/docs/PROMPTS.md:4193`)
-
-```bash
-cd /home/ronald/saas-hasner
-. logs/ESMERIL-DA-FABRICA/vm_so_minha.sh
-E=$PWD/logs/ESMERIL-DA-FABRICA/volta_p1c
-```
-
-Nome de etapa proposto, existência [nao verificado]. Com a VM reservada exclusivamente:
-
-```bash
-awk '{exit !($1<5)}' /proc/loadavg
-pgrep -af 'bin/codex_pergunta\.sh|bin/sombra\.sh|bin/sonda_leitura\.sh'
-
-na_vez "$E" timeout -k 60 14400 \
-  bash "$W/bin/volta_intermediaria.sh" "$W" "$B" "$E/volta"
-```
-
-Conferir carga inferior a 5 inclusive após adquirir a vez, ausência dos processos concorrentes durante a bateria e `VOLTA_VERDE`, `rc=0` no log. (`x_6_host_cb1c.txt:13-22`, `bin/volta_intermediaria.sh:88-110`)
-
-**IV — Com a volta verde**, seguir verificador, junção, inteira, opus final com APROVA-DIFF e pouso. Os comandos específicos desses lançadores estão [nao verificado]. A sequência está registrada em `app/docs/RELATO.md:1498`.
-
-Antes de considerar a prova reutilizável, conferir também a compatibilidade do formato dos `r.rc` com o leitor da p1. (`bin/tests/test_censo_antes_da_vaga.sh:216-235`)
-
-A cópia disponibilizada permitiu a leitura do código, mas não contém os metadados Git necessários para consultar os dois commits diretamente. [nao verificado] [nao verificado]
-
-_6408 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6409 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
