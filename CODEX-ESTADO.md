@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 05:50** · publicado em **22/12/2026 05:52** (UTC-3)
+> Ultima resposta processada: **22/12/2026 05:57** · publicado em **22/12/2026 05:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 05:57 · sessao 4aaa2809ad07 · - · - · origem=Ronald (tmux)
+
+**Conclusão:** a candidata (b) responde ao aval, mediante prova do ato humano que alcançou a resposta. A folga lançada, isoladamente, é insuficiente. A extensão deve respeitar o corte que preservou `declarar_dia` fora do Resolver. (app/chamados/juizes.py:1620-1634; app/docs/CORTES.md:742; app/docs/BACKLOG.md:2946.)
+
+- A irmã deve conservar a resposta, inclusive uma hora divergente, na trilha do dia decidido. Sua validação individual e o plantio de batida seriam indevidos. (app/chamados/juizes.py:1620-1627; app/ponto/services/veredito_celula.py:209-220.)
+- A prova exige o aceite assinado de `FOLGA_CONTESTA`, o carimbo `admin_decidiu` e o ato de encerramento da irmã, temporalmente compatíveis. `FolgaDia` não guarda autor, `SILENCIO` também existe no fechamento de disputa e no backfill, e `ato_motivo` tem significado textual próprio. (app/chamados/services/validacao.py:163-177,566-619; app/escala/models.py:1740-1758; app/chamados/models.py:2354-2373,4871-4880; app/chamados/management/commands/backfill_decisoes_pergunta.py:356-362.)
+- Uma resposta nova que não tenha sido alcançada pelo ato humano continua sujeita ao C6. O POST tardio sobre irmã efetivamente encerrada deve ser recusado, inclusive se a disputa permanecer aberta por outro dia. (app/chamados/juizes.py:1572-1640; app/ponto/tests/test_resolver_passa_na_frente.py:330-339; app/chamados/services/fio.py:970-996; app/chamados/views.py:522-537.)
+- A prova de frota, o número dos casos históricos e o desempenho após a cura permanecem [nao verificado].
+
+Censo nominal e achados de carga enviados ao agente principal. Nenhum arquivo alterado.
+
+## 22/12 05:57 · sessao 74943bdfb64b · - · - · origem=Ronald (tmux)
+
+- **Manter os imports locais de `timezone`.** O predicado canônico compara somente o código da resposta e é consumido por testemunhas que podem ser importadas sem Django. Os cinco escritores importam o relógio onde efetivamente precisam dele. `app/chamados/services/validacao.py:168,310,390,480,516,1183`; `app/chamados/services/materializacao.py:872-878`; `app/chamados/tests/test_fio_k6_sem_banco.py:31-54`.
+- **(a) não serve porque** validação é ato individual registrado e encerramento do dia é outro ato. A irmã com resposta de hora deve encerrar sem `VALIDACAO`, conforme o RED existente. `app/chamados/services/validacao.py:19-26`; `app/chamados/tests/test_o199_botao_da_folga.py:185-206`.
+- **(c) não serve porque** retratação remove definitivamente a identidade do fato. A via pertinente já existe, `admin_decidiu`. `app/chamados/models.py:3112-3133,3950-3964`; `app/chamados/tests/test_o261e_f2_porta_carimbo.py:554-575`.
+- **(b)** deve reconhecer no C6 a decisão explícita sobre o dia, preservando resposta posterior. A porta atual já grava `SILENCIO` com resposta, autor, instante e motivo `dia_decidido_pelo_admin`. Carimbo isolado é insuficiente, pois a outra porta também carimba a via. `app/chamados/juizes.py:1615-1640`; `app/ponto/services/veredito_celula.py:217-220`; `app/chamados/models.py:2363-2372`.
+- A prova pela sequência deve passar pela composição canônica. Alterar `LeituraComposta` implica ampliar os arquivos autorizados, incluindo o dublê e seu contrato. `app/chamados/models.py:5150-5163`; `app/chamados/tests/duble_pergunta.py:17-34`; `app/chamados/tests/test_e4c_f5_duble_conforme.py:52-64`.
+- A mesma porta atende declaração pelo chat e os três vereditos da célula. A O246 também foi autorizada pela declaração por dia. Qualquer alteração de alcance exige comparar a frota pela função C6 real. `app/core/intake.py:76-89`; `app/ponto/services/veredito_celula.py:608`; `app/ponto/services/declarar_dia.py:236`; `app/docs/BACKLOG.md:1683`. Contagens [nao verificado].
+
+## 22/12 05:56 · sessao ca28889f123d · - · - · origem=Ronald (tmux)
+
+**DECIDIDO PELA LEI: candidata (b), com prova específica do ato humano de aceite.** O HX-ADMIN-DECIDE-O-DIA protege a resposta, salvo decisão explícita do administrador sobre aquele dia. A exceção preserva resposta, histórico e autoria. O aval atual manda fechar todas as irmãs em um único aceite. `app/chamados/juizes.py:1620-1626`, `app/docs/BACKLOG.md:2946`.
+
+- **(a) Não serve porque** fechar o dia exige decidir o destino também da irmã respondida com hora. Validá-la registraria aprovação de horário que o supervisor não fez. A validação tem escritor único e sentido próprio. `app/chamados/services/validacao.py:20-35`.
+- **(c) Não serve porque** retratação declara que desapareceu o fato original, retira a pergunta da identidade daquele fato e permite nascimento de outra pergunta caso retorne. A ação realizada foi decisão administrativa. `app/chamados/models.py:3103-3133`, `3985-3995`.
+- A insuficiência da decisão da folga era conhecida. A O261-E F1 contornava a sobrevivência das irmãs com aceites sucessivos. O aval atual exige a cura dessa insuficiência. `app/chamados/services/validacao.py:572-578`.
+- `admin_decidiu` isolado, mesmo com SILENCIO assinado, é insuficiente. O encerramento administrativo genérico usa ambos sem necessariamente decidir o dia. `app/chamados/models.py:2148-2183`, `2360-2370`. A foto de folga igualmente não demonstra decisão humana. `app/escala/models.py:1740-1756`.
+- A prova deve ligar o ato explícito de folga ao dia, autor, carimbo e horizonte da resposta. Resposta posterior validamente recebida não pode ser encerrada por ato anterior. `app/chamados/juizes.py:1580-1626`. Evitar derivar autoridade de `ato_motivo`, destinado à trilha. `app/chamados/models.py:4864-4883`.
+- Atenção ao corte específico do Resolver. Este autorizava a sua via sem arrastar `declarar_dia`, particularmente falta. O novo aval autoriza o aceite de folga, preservando as demais declarações. `app/docs/CORTES.md:742`.
+- O log existente `val_perg_folga*` é posterior ao fechamento e pode falhar sem abortar. Não constitui prova crítica suficiente na forma atual. `app/chamados/services/validacao.py:579-584`, `612-617`, `app/core/auditoria.py:8-26`. O escritor único suporta registro estrito com autor e valores estruturados. `app/core/observ.py:94-144`.
+- Medir antes de avançar pelo juiz real `pergunta_viva`, inclusive o passivo que mudaria. Estratificar por competência, pessoas, dias e minutos, testando o filtro no universo inteiro e na competência anterior. `app/docs/LEIS.md:61`, `CLAUDE.md:250-280`.
+- Manter as importações locais do relógio preserva o predicado puro e o acesso dos leitores sem Django. `app/chamados/services/validacao.py:1-18`, `168`, `310`, `390`, `480`, `516`, `1183`.
+- Há teto para uma fatia, duas voltas, conforme dado fornecido. RED-CERTO precede o verificador, mutantes rodam na cadeia que abre o opus final. `CLAUDE.md:151-154`, `277-283`, `app/docs/CORTES.md:773`.
+
+A lei existente responde. O desenho técnico deve provar o ato sem criar juiz, novo escritor de estado ou derivação paralela. `app/docs/LEIS.md:59-65`, `146`.
 
 ## 22/12 05:50 · sessao a37668fb1c65 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
 
@@ -1912,42 +1949,4 @@ Padrão registrado em `app/docs/GLOSSARIO.md:15`.
 
 Perguntas de lei: 0.
 
-## 22/12 05:01 · sessao 5f7414e5bcf7 · - · - · origem=Ronald (tmux)
-
-**Cópia contém m1.** O `--rollout` seleciona empresas ativas em rollout, fixa o dia uma vez e mede todas as anteriores sem TXT vigente, depois todas as correntes. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:72-100`
-
-- Em 22/12, corte até 22 implica anterior 12/2026 e corrente 01/2027. Corte posterior implica anterior 11/2026 e corrente 12/2026. `app/ponto/janelas.py:34-83`. Recorte real, IDs e quantidade [nao verificado].
-- A rodada tem N+A alvos, sendo N empresas ativas em rollout e A anteriores sem TXT vigente. `app/ponto/services/he_pendente_lavrado.py:330-346`; `app/folha/export.py:668-708`.
-- O comando real é `python manage.py tenant_command selo_leitores_no_mesmo_numero --schema=juliani --rollout --origem cron`. Em `--rodar`, basta `call_command('selo_leitores_no_mesmo_numero', rollout=True, origem='cron')`, pois o shell já está no tenant. `bin/sombra.sh:625-627`.
-- Usar `SOMBRA_ARVORE=<copia>/app` na chamada do `bin/sombra.sh` da árvore viva, com script em `logs/sombra/`. Mount somente leitura, `app/logs` e `app/media` em tmpfs, guarda pelo nome do banco, servidor dedicado e settings fixos. `bin/sombra.sh:80,170-192,618-628`; `app/config/settings/sombra.py:30-51`.
-- O bloco da sombra usa relógio real. `bin/sombra.sh:471-509`. Para fixar o dia do ensaio, aplicar `freezegun.freeze_time` com instante de 22/12/2026 no fuso de São Paulo, `tick=True`, seguindo a receita de `bin/regua_calendario.sh:29-34`. Usar relógio monotônico para duração. Dependência em `app/requirements.txt:43`.
-- Para duração por alvo, instrumentar o context manager real `pe.trava_da_medicao`, mantendo o `yield` original e cronometrando sua duração, inclusive assunção e conclusão. `app/folha/porta_export.py:970-1004`; `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:214-276`. Instrumentar também `pe.medir` para contar as chamadas e duração da medição real.
-- Provar `estado_da_porta(... )['codigo'] == PRONTA` e `conferir(...) == ''`, registrando os estados anteriores e posteriores, por alvo. O juiz exige carimbo do mesmo dia, tentativa concluída e correspondente, valor zero. `app/folha/porta_export.py:824-837,1367-1407`.
-- Escreve pedido e carimbo em `MetricaSnapshot`, retrato de HE quando aplicável e ainda sem TXT vigente, além do fechamento de tentativas mortas e possíveis recusas críticas no log. `app/folha/porta_export.py:784-821,1257-1283,1333-1354`; `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:30-61,121-122,265-269`; `app/core/recusa_critica.py:70-86`.
-- A própria porta `--rodar` importa a lavra de prod, gravando dois snapshots na sombra. `bin/sombra.sh:136-166,624`. O próximo `--refazer` completo elimina os efeitos da sonda mediante nova restauração do dump. `bin/sombra.sh:348-358,391-402,427-431`. A recuperação exata do instante anterior [nao verificado].
-- Capturar stdout/stderr do selo em memória e publicar apenas contagens, IDs e duração. Exigir `FIM_OK` da sonda, pois `--rodar` executa um `echo` após a pipeline do container. `bin/sombra.sh:625-628`. Há handlers de logging ligados ao console, que também devem ser filtrados. `app/config/settings/saas.py:119-190`.
-
-Leitura exclusivamente local. Uma janela de leitura, `app/folha/porta_export.py:1356-1489`, excedeu o limite em 14 linhas. Nenhum arquivo foi alterado.
-
-## 22/12 05:01 · sessao 2ee4fe68c548 · - · - · origem=Ronald (tmux)
-
-O corredor projetado na cópia termina às 09:13:52. O selo é o último elo do cartório. Acrescentar 21 minutos resulta em 09:34:52. Aplicando também a folga de 50% ao acréscimo bruto, o cenário de estresse termina às 09:45:22, sem sucessor encadeado. A concorrência efetiva com outros crons está [nao verificado]. `app/config/crons.py:1933-1936`, `app/config/orcamento_cron.py:32-50`, `app/config/crons_duracao.json:87`.
-
-O medidor existente recebe a duração integral das rodadas, agrupadas pela chave global `selo_leitores_no_mesmo_numero`, aplica o p95 de sete dias × 1,5 e piso de 30 segundos. O script de projeção enviado ao agente principal reutiliza essa função sem escrever arquivos. `bin/crons_duracao.py:29-40,69-101,118-129`.
-
-Há ainda um possível bloqueio na sombra da virada. O orçamento atual de 200 minutos tem teto de 225 minutos. Se os 21 minutos brutos também se reproduzirem integralmente no bloco da sombra, com folga de 50%, o novo orçamento ultrapassará o teto. O acréscimo efetivo está [nao verificado]. `app/config/crons_duracao.json:91`, `app/config/crons.py:235-243,291-304`.
-
-Nenhum arquivo foi alterado.
-
-## 22/12 05:01 · sessao 008a0f22ce4c · - · - · origem=Ronald (tmux)
-
-- O clique real chega a `folha:gerar_txt` pelo formulário (`app/templates/folha/index.html:87,134`), pela rota `app/folha/urls.py:21` e pela view `gerar_dominio_txt`, que abre transação, valida empresa e competência, chama `travar_entrega` e `abrir_a_porta` (`app/folha/views.py:125-165`).
-- Cronometrar `folha.porta_export.abrir_a_porta` antes e depois. O serviço verifica o estado, registra o pedido quando necessário e agenda o subprocesso no commit (`app/folha/porta_export.py:1448-1493`). A chamada retorna imediatamente enquanto o job mede.
-- Para medir a espera anterior, executar também o comando real `selo_leitores_no_mesmo_numero` com empresa, mês, ano, origem `clique` e tentativa do pedido. Usar transação com rollback para preservar o estado necessário ao ensaio de rollout. A duração do boot, do `nice` e da atualização visual permanece [nao verificado]. `app/folha/porta_export.py:1197-1235,1479-1493`.
-- Após o rollout, exigir `estado_da_porta()['codigo'] == PRONTA`, resposta vazia de `abrir_a_porta` e duração inferior ou igual a 20 segundos. O retorno vazio libera a montagem do TXT, cujo tempo completo permanece [nao verificado]. `app/folha/porta_export.py:824-837,1367-1407`, `app/folha/views.py:165-311`.
-
-A rota da sombra usa `SOMBRA_ARVORE` e `--rodar`, e a técnica encontrada para congelamento com relógio avançando usa `freeze_time(..., tick=True)` (`bin/sombra.sh:179-191,618-628`, `bin/regua_calendario.sh:32-34`). O bloco de crons da sombra não configura congelamento explícito (`bin/sombra.sh:477-518`). Cronometrar com `time.clock_gettime(time.CLOCK_MONOTONIC)`.
-
-Nenhum arquivo foi alterado. Uma janela de leitura, `app/folha/porta_export.py:1366-1505`, excedeu o limite solicitado.
-
-_6412 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6415 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
