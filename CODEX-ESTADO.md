@@ -1,7 +1,143 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 23:14** · publicado em **21/12/2026 23:15** (UTC-3)
+> Ultima resposta processada: **21/12/2026 23:21** · publicado em **21/12/2026 23:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 23:21 · sessao b66e04ea994d · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code verificar D14 e autorizar o escritor de justificativas para D12 | onde: app/ponto/services/justificativa.py:379
+
+## D14 — Entregue
+
+- Os dois defaults passam a `ato_humano=False`. `app/ponto/services/declarar_dia.py:135`, `:163`.
+- A prévia e a confirmação do chat declaram explicitamente o ato avulso. Um lote reduzido a um dia durante a prévia conserva a proteção K6. `app/core/views_ia.py:743`, `:760`, `:793`.
+- A intenção de declarar falta conserva seu caminho anterior. `app/ponto/services/declarar_dia.py:184`, `:239`.
+
+## RED e verificação
+
+Três novos testes, com relógio congelado: [nao verificado]
+
+- Prévia sem autorização explícita recusa. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:351`.
+- Escritor sem autorização explícita recusa. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:362`.
+- Lote reduzido a um dia conserva K6 na confirmação. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:374`.
+
+O caso de origem permanece no selo existente. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:134`, `:137`, `:142`.
+
+Reproduzida em memória a passagem indevida dos defaults da base. Após a cura, seis verificações comportamentais passaram, incluindo a intenção de falta. Os cinco mutantes abaixo produziram falhas de asserção em memória.
+
+O recorte de 110 testes sem banco passou. A certificação integrada, o RED-CERTO pelo Code e a sombra permanecem [nao verificado]. [nao verificado]
+
+## D12 — Impedimento de escopo
+
+Parei após D14, conforme a exigência de entregar portas inteiras.
+
+Os escritores de aprovação de justificativa e saída retroativa ainda chegam à guarda F6. Para completar os demais atos do Resolver, é necessário incluir `app/ponto/services/justificativa.py` em ARQUIVOS. `app/ponto/services/justificativa.py:379`, `:708`, `app/ponto/registro_batida.py:203`, `app/ponto/janelas.py:102`.
+
+Portas pendentes:
+
+- Demais ações do Resolver. `app/ponto/services/veredito_celula.py:261`.
+- Central, inclusive aceite avulso de folga. `app/chamados/services/acoes_disputa.py:19`.
+- Vínculo. `app/colaboradores/services/vinculo.py:199`.
+- Revisão de par relâmpago. `app/ponto/services/par_relampago_na_lista.py:323`.
+- Cobrança humana. `app/chamados/services/cobrar_dia.py:16`.
+
+D9 e D10 conservam o alcance de troca, permuta e Plano de Folgas. `app/ponto/portas/celula.py:862`, `:1157`, `app/escala/folgas.py:473`.
+
+## Recorte para o Code
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python manage.py test \
+  ponto.tests.test_o121_gerar_txt_nao_fecha \
+  ponto.tests.test_declarar_dia \
+  core.tests.test_ia_declarar_dia \
+  ponto.tests.test_o198_falta_em_dia_sem_jornada \
+  chamados.tests.test_o199_aceite_de_folga_decide_o_dia \
+  ponto.tests.test_resolver_f1a \
+  ponto.tests.test_contract_no_batida_date \
+  core.tests.test_medida_turno_do_par \
+  chamados.tests.test_e3_c8b_sem_banco \
+  ponto.tests.test_cadastro_futuro_sem_banco \
+  chamados.tests.test_bug_par_sem_banco \
+  ponto.tests.test_saida_noturna_c48_sem_banco
+```
+
+LEI-AKITA: origem=app/core/views_ia.py:743, testemunha=app/ponto/services/declarar_dia.py:112, RED=app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:351, quem-mais-le=app/chamados/services/validacao.py:582 e :598, juizes novos=0, padrao=Single Writer Principle
+
+## Mutantes novos — D14
+
+### M29 — Restaurar default permissivo da prévia
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:351`.
+
+```diff
+--- a/app/ponto/services/declarar_dia.py
++++ b/app/ponto/services/declarar_dia.py
+@@ -135,3 +135,3 @@
+-def checar_declaracao(*, colaborador, dias, tipo, ato_humano=False):
++def checar_declaracao(*, colaborador, dias, tipo, ato_humano=True):
+     """O DRY-RUN. Nao escreve nada. -> {'ok', 'aceitos', 'recusados', 'erros'}
+
+```
+
+### M30 — Restaurar default permissivo do escritor
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:362`.
+
+```diff
+--- a/app/ponto/services/declarar_dia.py
++++ b/app/ponto/services/declarar_dia.py
+@@ -163,3 +163,3 @@
+-def declarar_dia(*, colaborador, dias, tipo, autor, request=None, ato_humano=False):
++def declarar_dia(*, colaborador, dias, tipo, autor, request=None, ato_humano=True):
+     """A ESCRITA do lote. -> {'ok', 'feitos', 'recusados', 'acoes', 'erros'}
+
+```
+
+### M31 — Retirar autorização da prévia humana
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:137`.
+
+```diff
+--- a/app/core/views_ia.py
++++ b/app/core/views_ia.py
+@@ -744,3 +744,3 @@
+     d = juiz_de(estado['intencao'])(colaborador=colab, dias=lidos['dias'],
+-                                    tipo=tipo, ato_humano=ato_humano)
++                                    tipo=tipo, ato_humano=False)
+     fora = ' '.join('%s ficou de fora (%s).' % (rotulo_do_dia(dia), motivo)
+```
+
+### M32 — Retirar autorização da confirmação humana
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:137`.
+
+```diff
+--- a/app/core/views_ia.py
++++ b/app/core/views_ia.py
+@@ -791,4 +791,4 @@
+     r = escritor_de(acao)(colaborador=colab, dias=dias, tipo=tipo,
+                           autor=request.user, request=request,
+-                          ato_humano=proposta.get('ato_humano', False))
++                          ato_humano=False)
+     quem = request.user.get_full_name() or request.user.username
+```
+
+### M33 — Promover lote filtrado a ato avulso
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:374`.
+
+```diff
+--- a/app/core/views_ia.py
++++ b/app/core/views_ia.py
+@@ -791,4 +791,4 @@
+     r = escritor_de(acao)(colaborador=colab, dias=dias, tipo=tipo,
+                           autor=request.user, request=request,
+-                          ato_humano=proposta.get('ato_humano', False))
++                          ato_humano=True)
+     quem = request.user.get_full_name() or request.user.username
+```
+
+A execução integrada dos cinco mutantes permanece [nao verificado].
 
 ## 21/12 23:14 · sessao f17a0bb14b35 · O121 · construtor · origem=Code
 
@@ -3632,109 +3768,4 @@ Permanece o critério de encerramento da SELOS-LENTOS-CENSO-300 de todos os selo
 
 **Parecer final: aval V2 verde; borda1 bloqueada tecnicamente; cb1 segue pelo item (3).** `x_1_aval.txt:4-7`, `x_7_verif_borda1.md:3`. [nao verificado]
 
-## 21/12 21:53 · sessao 3cf4ce34e8f8 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-bloqueia 1 | fila 1
-
-**Bloqueio 1 — O executor aceita uma morte por motivo alheio como mutante morto.** Os mutantes `handoff-lista-rele` e `handoff-proximo-rele` aceitam `rc=124` como prova de releitura do FIFO. Qualquer atraso que esgote o timeout produz exatamente o diagnóstico aceito, inclusive antes da primeira leitura. O executor aceita esse diagnóstico mesmo acompanhado de outras falhas. A propriedade de conferir o motivo da morte fica incompleta justamente nas execuções paralelizadas. (`bin/tests/test_hook_stop_borda.sh:233-239,638-642,693-696`, `bin/handoff_sessao.sh:36-43`, `CLAUDE.md:167-171`)
-
-## 1. Censo e identidade
-
-Conferência integral por reconstrução em memória da versão anterior a partir de x_1.
-
-| Elemento | Antes | Depois |
-|---|---:|---:|
-| Casos | 18 | 18 |
-| Controles | 18 | 18 |
-| Mutantes | 46 | 46 |
-| Total | 82 | 82 |
-
-- Hash reconstruído da base: `5ac35eb78ffe492c0abc1b0ccac8184cb2d0e5ce`.
-- Hash da cópia atual: `c3e990431fbeadc84035057ab42cb0fb89aa5368`.
-
-Ambos coincidem com os identificadores dos blobs de x_1. Os nomes, corpos dos casos, asserções, arquivos, âncoras, substituições e associações dos mutantes foram preservados. Foram acrescentadas 46 expressões de motivo esperado e alterado o executor dos controles e mutantes. (`bin/tests/test_hook_stop_borda.sh:40-605,608-642,662-772`)
-
-A associação independente desses blobs aos commits completos está [nao verificado]. [nao verificado]
-
-## 2. Esperas e prazos
-
-| Espera proposital | Individual antes | Individual depois | Referência |
-|---|---:|---:|---|
-| Caso, controle, `borda-sem-trava`, `prazo-cala` | 5 s cada | 5 s cada | `bin/tests/test_hook_stop_borda.sh:269-282,703-710` |
-| `borda-sem-prazo` | 20 s | 20 s | `bin/tests/test_hook_stop_borda.sh:274,707` |
-| Dois mutantes do FIFO | 30 s cada | 30 s cada | `bin/tests/test_hook_stop_borda.sh:233,693-696` |
-| `trava-presa-na-queda` | 12 × 5 s | 12 × 5 s | `bin/tests/test_hook_stop_borda.sh:90-119,718-722` |
-| Caso, controle e dois mutantes da coleta | 1 s cada | 1 s cada | `bin/tests/test_hook_stop_borda.sh:579-604,761-768` |
-
-O prazo normal da borda permanece em 5 s. (`bin/hook_stop_fila1.py:1081-1096`)
-
-A soma nominal das esperas passa de 164 s sequenciais para uma parcela sobreposta de aproximadamente 60 s. A duração efetiva está [nao verificado]. (`bin/tests/test_hook_stop_borda.sh:664-666,922-934`)
-
-Demais limites preservados:
-
-- `chaves`: 30 s para a morte no `diz` e 60 s para a exceção. (`bin/tests/test_hook_stop_borda.sh:111,118`)
-- `b3`: 60 s por fase, três fases. (`bin/tests/test_hook_stop_borda.sh:248-249`)
-- `trava` livre e `limpeza`: 20 s. (`bin/tests/test_hook_stop_borda.sh:280,291`)
-- `prova`, `porta` e `handoff`: 60 s. (`bin/tests/test_hook_stop_borda.sh:324-326,343,360`)
-- Teto da bateria: 300 s. (`bin/suite_impacto_host.sh:18-28,47-48`)
-
-## 3. Veredito dos filhos
-
-| Ocorrência | Veredito |
-|---|---|
-| Filho do executor morto por sinal ou com rc diferente de zero | Falha |
-| Resultado ausente, ilegível, inválido ou arquivo irregular | Falha |
-| Controle com rc diferente de zero | Falha |
-| Âncora ausente, montagem ou sintaxe inválida | Falha |
-| Mutante sobrevivente | Falha |
-| Mutante com rc 1 e diagnóstico esperado | Morto |
-
-Conferido em `bin/tests/test_hook_stop_borda.sh:608-642,876-895`.
-
-A última condição contém o bloqueio descrito acima. A coincidência textual do diagnóstico pode aceitar uma causa alheia.
-
-**Fila 1 — Fragilidade anterior ao diff.** Os 58 Stops intermediários de `casos_borda` têm seus retornos ignorados. Um Stop morto nesse trecho pode conservar a contagem esperada de avisos e deixar o caso verde. (`bin/tests/test_hook_stop_borda.sh:48,60-61`)
-
-## 4. Isolamento
-
-| Recurso | Conferência |
-|---|---|
-| Pasta, cwd, resultado e saída | Exclusivos por execução. `bin/tests/test_hook_stop_borda.sh:645-659,857-873` |
-| BACKLOG, RELATO, trilha, TSV e trava | Derivados da raiz temporária do caso. `bin/hook_stop_fila1.py:25-34,1070-1096` |
-| Estado e travas do disjuntor e orçamento | Derivados da mesma raiz. `bin/disjuntor.py:138-140,210-211,375-402`, `bin/hook_stop_fila1.py:1048-1049,1317-1327` |
-| FIFO e fotografia do handoff | FIFO próprio e `TMPDIR` exclusivo. `bin/tests/test_hook_stop_borda.sh:223-234,649-650`, `bin/handoff_sessao.sh:21-25` |
-| Escritor do FIFO | `kill` dirigido ao PID obtido por `$!`. `bin/tests/test_hook_stop_borda.sh:229-234` |
-| `HOME` e ambiente herdado | Compartilhados. Alterações de variáveis dos filhos ficam nos respectivos ambientes. `bin/tests/test_hook_stop_borda.sh:36-37,649,869` |
-| Código fonte e base do checador | Leitura compartilhada pelos casos originais. Cópias próprias nos controles e mutantes. `bin/tests/test_hook_stop_borda.sh:609-627,653`, `bin/hook_stop_fila1.py:1832-1834` |
-
-A tabela de processos continua visível dentro do ambiente da bateria. A limpeza seleciona pelo ID da sessão criada para cada execução. O hook também possui consultas globais a `ps` e `/proc`, condicionadas aos caminhos de orçamento e prova. (`bin/tests/test_hook_stop_borda.sh:832-852,868`, `bin/hook_stop_fila1.py:438-465,884-903`)
-
-O handoff consulta configuração Git e executa `git fetch`. A bateria isola a rede. Configuração efetiva do `HOME`, interferência externa e portas em uso estão [nao verificado]. (`bin/handoff_sessao.sh:36-43`, `bin/suite_impacto_host.sh:218-220`)
-
-## 5. Carga
-
-O pico possível é **13 execuções simultâneas**, pois as 12 selecionadas largam antes da primeira execução da fila restante. (`bin/tests/test_hook_stop_borda.sh:664-666,922-934`)
-
-- Vermelho falso por atraso de escalonamento é possível nos timeouts de parede.
-- Verde falso por timeout alheio é possível nos mutantes apontados no bloqueio. [nao verificado]
-- Frequência desses efeitos e duração sob carga inferior a 5 estão [nao verificado]. (`bin/tests/test_hook_stop_borda.sh:233-239,274-281,638-642`)
-
-## 6. Limpeza
-
-TERM e INT têm tratamento explícito. O pai adota órfãos, recolhe os processos da sessão e remove a raiz temporária. (`bin/tests/test_hook_stop_borda.sh:793-855,917-956`)
-
-O teto da bateria envia TERM e concede 5 s antes de KILL. A limpeza dentro dessa janela está [nao verificado]. A bateria possui ainda isolamento de PID e `/tmp` privado. (`bin/suite_impacto_host.sh:47-48,218-220`)
-
-## 7. Consumidores
-
-- A bateria continua enumerando o selo por `test_*.sh` e julgando pelo rc. (`bin/suite_impacto_host.sh:18-67`)
-- A régua continua executando-o e exigindo rc 0. (`bin/regua.sh:138-145`)
-- A volta intermediária preserva a interpretação do rc da bateria. (`bin/volta_intermediaria.sh:16-28`)
-- O selo de processos continua compatível com a ausência de `pgrep`. (`bin/selo_espera_por_processo.sh:35-43`)
-- A mensagem final, rc 0/2 e modo `SO_CASOS` com rc 3 foram preservados. (`bin/tests/test_hook_stop_borda.sh:944-951`)
-
-**Decisão:** pelo PRINCIPIO, devolver a borda1 para sanar o bloqueio do motivo esperado. O problema está no veredito da própria fatia. (`CLAUDE.md:167-171`)
-
-Bateria, duração real, RED-CERTO dinâmico e limpeza observada permanecem [nao verificado], conforme o corte de somente leitura. Nenhum selo ou bateria foi executado.
-
-_6313 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6314 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
