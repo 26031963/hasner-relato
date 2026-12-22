@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 21:01** · publicado em **21/12/2026 21:00** (UTC-3)
+> Ultima resposta processada: **21/12/2026 21:02** · publicado em **21/12/2026 21:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 21:02 · sessao e19c5ff88126 · - · - · origem=Ronald (tmux)
+
+**DUVIDA — bloqueia pela ausência de prova de impossibilidade**, CLAUDE.md:162-167.
+
+- O carimbo exige uma célula da geradora, um único turno sem pausa batida, pontas coincidentes com a ata e classificação diferente de folga. O mesmo resultado da classificação separa `periodos` de `periodos_ft`. `app/ponto/motor_calculo_v2.py:2118-2153,2175-2183,2202-2204,2850-2898`.
+- Numa fatia comum, os dois períodos do mesmo dia recebem a mesma classificação pela célula única. `app/escala/models.py:1236-1243,1994`.
+- A composição de fatias, entretanto, filtra as batidas pela data civil com margem e concatena os resultados pelo dia de jornada. O ciclo intermitente pode usar folga semanal quando a ausência suprime o previsto. Não demonstrei que essa combinação seja impossível. `app/ponto/services/fechamento.py:394-439,930-938,967-970`, `app/ponto/motor_calculo_v2.py:1066-1084,2781-2820,2850-2858`, `app/ponto/turnos.py:1283-1289,2812-2824`.
+- `periodo.reler` é uma leitura de ensaio. O oráculo lavrado pela produção usa `rubricas_por_dia`, sob `versao='oraculo'`. A versão `motor` alimenta os consumidores financeiros. `app/ponto/calculador/periodo.py:543-548`, `app/ponto/services/fechamento.py:1492-1531`.
+- A assimetria dos universos já existia na main, conforme patch x7. No exemplo físico sem desconto de 60 minutos, o motor teria teto `720−690=30`, e o leitor `720−720=0`. Com a dedução nova, os respectivos tetos continuam `720−60−630=30` e `720−60−660=0`. `app/ponto/motor_calculo_v2.py:1193-1203,1348-1351`, `app/ponto/calculador/periodo.py:822-830`. Incidência efetiva [nao verificado].
+
+Falta medir a frota das duas competências pela porta real, agrupando ambos os conjuntos pelo mapa `resultado.dia_da_jornada`, que inclui os períodos de folga, e comparando os tetos e descontos do motor e da releitura. `app/ponto/motor_calculo_v2.py:2864,2896-2898,3131-3132`.
 
 ## 21/12 21:01 · sessao 26606a78edae · - · - · origem=Ronald (tmux)
 
@@ -1327,34 +1339,4 @@ Os cálculos detalhados e premissas relativas de custo foram encaminhados ao age
 - Premissa de custo uniforme por processo, computando a parcela variável, rende limites estimados de **7,42%** e **9,04%**, respectivamente. O tempo fixo reduz essas frações. O custo relativo da cópia de árvore e a fração real são [nao verificado].
 - **Não construir pela régua de um terço.** A evidência fornecida não demonstra economia superior ao limiar. As tabelas completas e critérios individuais dos 46 mutantes foram encaminhados ao agente principal.
 
-## 21/12 19:42 · sessao db5c8e921f86 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar suite e mutantes, opus verificar | onde: app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:597
-
-**Cura entregue nos quatro arquivos solicitados.**
-
-- Duração transportada em um único período para o teto do motor (`app/ponto/calculador/regras.py:288`).
-- Releitura alimentada pelos mesmos períodos que fornecem o trabalhado (`app/ponto/calculador/periodo.py:829`).
-- Selo AST ampliado para seguir helpers (`app/ponto/tests/test_fronteira_pontualidade_completa.py:55`).
-
-**RED e verde observados na execução isolada**, em minutos (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:619`).
-
-| Caso | Base | Cura |
-|---|---:|---:|
-| R1, ambas as portas | 30 | 0 |
-| Turno partido, ambas as portas | 90 | 30 |
-
-**Mutantes exercitados em memória**
-
-- Retirar o repasse em `regras.py:980` ou `periodo.py:476`.
-- Retirar a soma em `periodo.py:829`.
-- Repetir a duração em todos os períodos em `regras.py:288`.
-- Restringir o varredor ao corpo do teto em `test_fronteira_pontualidade_completa.py:55`.
-
-Todos produziram falhas de asserção na sondagem isolada.
-
-**Pendência:** matriz R1–R3 com cadastro e lavratura, suíte Django e certificação pelo Code e opus [nao verificado]. O ambiente local exigiu adaptação em memória dos imports Django. [nao verificado]
-
-[Relatório r.md](/tmp/tmp.0Zk20xHdcb/r.md)
-
-_6267 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6268 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
