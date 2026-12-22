@@ -1,7 +1,255 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 06:30** · publicado em **22/12/2026 06:31** (UTC-3)
+> Ultima resposta processada: **22/12/2026 06:51** · publicado em **22/12/2026 06:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 06:51 · sessao 999dd7b41121 · - · - · origem=Ronald (tmux)
+
+**Sonda x_6 parcialmente correta.** Executa o ensaio real do Resolver e reproduz a precedência dos retornos do escritor sobre o histórico inicial. (`app/ponto/services/veredito_celula.py:393-474`, `app/ponto/registro_batida.py:185-201`)
+
+Há cinco limitações:
+
+- O flip simulado não altera o histórico que a consulta seguinte lê. Pode produzir falsos positivos ou negativos em `reusos`. (`app/ponto/services/veredito_celula.py:489-501`, `app/ponto/services/flip_batida.py:43-54`)
+- Novas batidas simuladas não entram no histórico consultado pelas próximas materializações. (`app/ponto/registro_batida.py:222-226`)
+- `autor=None` seria recusado pelo flip real, e as guardas de competência do escritor são omitidas pela sonda. (`app/ponto/services/flip_batida.py:18-19`, `app/ponto/registro_batida.py:202-210`)
+- `resolve_ensaio=True` significa chegada à recomposição interceptada. A resolução completa e o impacto financeiro permanecem [nao verificado]. (`app/ponto/services/veredito_celula.py:512,525-548`)
+- `ALVO=None` restringe a amostra a ES/ESS/EES, com pausa e botão conhecido. A tela pode retornar oferta desconhecida (`None`) devido a falha de leitura, sem que a sonda a conte entre as exceções. (`app/colaboradores/services/calendario.py:437-439,615-617,696-704,900-901`)
+
+Para medir corretamente, atualizar em memória as batidas após cada flip e criação fictícia, respeitar a ordem por timestamp da consulta e contar pares distintos colaborador/dia por retorno ativo ou retratado. (`app/ponto/models.py:110-111`, `app/ponto/registro_batida.py:185-226`) Se executar sobre a futura guarda, a nova fictícia precisa de `criada_neste_toque=True`. (`app/ponto/registro_batida.py:226`)
+
+Zero na sonda atual não excluiria a classe. Os números da coorte original e os reusos ativos ainda estão [nao verificado]. O limite superior de retratadas fornecido em x_7 não equivale a reusos efetivamente alcançados.
+
+A parte cron usa a mesma janela do comando quando há empresas ativas, mas mede propostas. Escritas efetivas passam ainda pelas guardas do flip. (`app/ponto/management/commands/flip_automatico.py:24-33,64-85`) O antes/depois requer as duas versões sobre as mesmas chaves da mesma sombra [nao verificado].
+
+## 22/12 06:50 · sessao 6383fcaa5558 · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code reproduzir os dois REDs ORM e conferir o teto de consultas | onde: app/colaboradores/services/calendario.py:444
+
+## D1 — Recusa da relavra
+
+A captura agora alcança a lavra do veredito na célula. A recusa chega ao envelope com o motivo original e o rollback do ato inteiro. `app/ponto/services/veredito_celula.py:250`, `:633`.
+
+Outras exceções dentro de `fechar_o_fio_do_dia`:
+
+| Exceção | Comportamento |
+|---|---|
+| `UniversoMudouSobATrava` | Propaga e desfaz o ato. `app/chamados/models.py:3273` |
+| `ColaboradorNaoTravado` | Propaga e desfaz o ato. `app/chamados/models.py:5330` |
+| Religação de pergunta sem trilha | Caso alcance o reconciliador, a exceção conserva sua propagação. `app/chamados/services/fio.py:1196` |
+| Falha nas consultas do fio ou do aviso | Propaga através do atomic do dia. `app/ponto/services/veredito_celula.py:187`, `:664` |
+
+A execução ORM dos dois selos de falha da consulta do aviso permanece [nao verificado].
+
+## D2 — Oferta compartilhada
+
+Encontrei uma diferença concreta na alimentação dos marcos. Quando falta o DNA, a leitura avulsa de `escala_vigente` pode receber a geradora nomeada pela célula, inclusive se pertencer a outro colaborador. O índice da carga omitia essa geradora. Completei o índice e mantive a consulta à mesma autoridade. `app/escala/servico_jornada.py:44`, `app/ponto/turnos.py:3385`, `app/ponto/services/veredito_celula.py:50`.
+
+Também restaurei a leitura própria do pareador no corte de `agora` e completei a carga do Resolver com as marcas cruas, inclusive as retratadas. `app/colaboradores/services/calendario.py:428`, `:444`.
+
+**A causa específica do `False` em x_1 permanece [nao verificado].** O predicado depende do status D4, da precedência e da disponibilidade do último recurso, antes da apresentação dos impedimentos do Trabalhou. `app/colaboradores/services/calendario.py:95`, `:812`, `:996`.
+
+### Conta de consultas
+
+| Leitura | Base | Cura |
+|---|---:|---:|
+| Histórico apurável até agora | Compartilhada | 1 |
+| Histórico completo | 1 | 1, incluindo as marcas cruas |
+| Existência de retratadas | 1 | 0 |
+| Marcas candidatas ao simulador | 0 ou 1 | 0 |
+
+A conta estática dessas leituras passa de 2–3 para 2 consultas. Na fixture com vínculo próprio, o complemento da geradora utiliza os vínculos já carregados. `app/core/tests/test_selo_performance.py:301`, `app/colaboradores/services/calendario.py:444`, `app/ponto/services/veredito_celula.py:50`.
+
+Teto de 55 consultas e contagem SQL efetiva [nao verificado].
+
+## D3 — Conferência das leituras
+
+| Leitura | Paridade conferida |
+|---|---|
+| Célula | Mesmo colaborador, mesma data e mesma célula gravada. `app/ponto/services/veredito_celula.py:35`, `app/ponto/turnos.py:3333` |
+| Vínculo do dia | Mesma geradora e mesma autoridade de vigência, com o complemento acima. `app/escala/servico_jornada.py:44`, `app/ponto/services/veredito_celula.py:50` |
+| Vínculo ativo | Filtro `ativa=True` sobre os vínculos do colaborador, ordenados por `-data_inicio`. `app/colaboradores/services/calendario.py:525`, `app/escala/models.py:1150` |
+| Batidas da grade | Histórico apurável, corte inclusivo em `agora`, ordenação do carregador. `app/ponto/turnos.py:3157`, `:3341` |
+| Batidas do flip | Histórico vivo completo, ordenado por instante e PK. `app/colaboradores/services/calendario.py:445`, `app/ponto/turnos.py:3246` |
+| Batidas do Trabalhou | Marcas cruas, recortadas pelo próprio simulador em `[j0, j1)`, ordenadas por timestamp. `app/ponto/services/veredito_celula.py:397` |
+| Retratadas | Projeção da mesma autoridade de exibição. `app/colaboradores/services/calendario.py:448`, `app/ponto/turnos.py:3117` |
+| Fechos | Fontes por pessoa e competência, tranca e guarda por empresa e competência, F6 por pessoa e competência. `app/ponto/services/fechamento.py:2038`, `:2048`, `:2073` |
+
+## D4 — RED-CERTO
+
+As asserções dos dois testes de x_1 foram preservadas. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:775`, `:870`.
+
+Acrescentei dois ensaios sem banco:
+
+| Ensaio | Base | Cópia | Mutante |
+|---|---|---|---|
+| Recusa na lavra da célula, `app/ponto/tests/test_resolver_f1a.py:927` | RuntimeError escapa | Passou | M150 produz o mesmo RuntimeError |
+| Marcos alimentados pela geradora nomeada, `app/ponto/tests/test_resolver_f1a.py:865` | Marcos divergem | Passou | M151 produz a divergência |
+
+**62 testes sem banco passaram** no recorte Resolver, C8C e RelogioEDesconhecimentoLU3. `app/ponto/tests/test_resolver_f1a.py:62`, `app/chamados/tests/test_e3_c8c_sem_banco.py:15`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:689`.
+
+AST, compilação dos quatro arquivos alterados e conferência de nomes globais sem definição concluídas sem apontamentos. Certificação pelo Code, suite integral e caso de origem [nao verificado]. [nao verificado]
+
+## Mutantes
+
+### M150 — Deixa escapar a recusa da primeira lavra
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -246,10 +246,7 @@
+         _nota.anexar_ocorrencia(chamado_id, trilha, tipo='dia_decidido_pelo_admin', autor_user=autor)
+     # O ato da pergunta lê o fio anterior. A premissa do chamado lê a lavra deste ato.
+     if cel is not None and veredito is not None:
+-        try:
+-            cel.lavrar_veredito(via='admin', veredito=veredito, ator=autor)
+-        except RuntimeError as erro:
+-            raise _RecusaDaRelavra(str(erro)) from erro
++        cel.lavrar_veredito(via='admin', veredito=veredito, ator=autor)
+     # SELO-FECHAR3-INSTAVEL (aval 28/10 08:3x, (a)): dia ainda furado para a folha -> o gate deixa fechar so com OUTRA
+     # cobranca viva (dedup); quem sobrevive e o que o C8 responde (a mais nova), e quem pergunta a ele e o gate
+     # (O261-E-F1-CLASSE-4 item 2) -- a ordem da lista nao decide.
+```
+
+### M151 — Retira o complemento da geradora
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -44,15 +44,7 @@
+         return cel, (_t(mk.get('hi')), _t(mk.get('hf')), _t(mk.get('hii')), _t(mk.get('hfi'))), _ps
+     # S127: vinculo do dia = autoridade unica escala_vigente (janela data_inicio..data_fim).
+     from escala.servico_jornada import escala_vigente
+-    if carga is None:
+-        ec = escala_vigente(colaborador, data)
+-    else:
+-        vinculos = {v.pk: v for v in carga.vinculos_de(colaborador.pk)}
+-        # A leitura avulsa leva a geradora nomeada pela célula, inclusive
+-        # quando ela pertence a outro colaborador. Complete o mesmo índice.
+-        if cel is not None and cel.escala_geradora_id and cel.escala_geradora_id not in vinculos:
+-            vinculos[cel.escala_geradora_id] = cel.escala_geradora
+-        ec = escala_vigente(colaborador, data, celulas={(colaborador.pk, data): cel}, escalas_por_id=vinculos)
++    ec = escala_vigente(colaborador, data) if carga is None else carga.vinculo(colaborador, data)
+     if ec and ec.tipo_escala and ec.tipo_escala.hora_inicio:
+         return cel, tuple(ec.tipo_escala.marcos_do_dia(data)), ec.tipo_escala.pausas_do_dia(data)
+     return cel, None, ()
+```
+
+Esse mutante derruba o novo ensaio de paridade dos marcos. A mordida específica do vermelho ORM de holerite permanece [nao verificado].
+
+### M143 — Contexto atualizado
+
+```diff
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -997,8 +997,7 @@
+                                          if _oferta_conhecida else None)
+     # C19 também consome TT11. Só as duas telas carregam a apresentação depois de ler TT11.
+     if com_resolver_f1a and _oferta_conhecida:
+-        _ligar_resolver_f1a(colaborador, dias, hoje, agora, _perguntas_f1a, carga=_carga, memo_fechos=memo_fechos,
+-                            batidas_cruas=batidas_cruas)
++        _ligar_resolver_f1a(colaborador, dias, hoje, agora, _perguntas_f1a, memo_fechos=memo_fechos)
+
+     # Resumo real do período
+     resumo = {
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2034,8 +2034,7 @@
+             competencias.setdefault(competencia_do_fato(colaborador, fato), fato)
+     # Memo apenas da leitura corrente. Guardar as fontes por competência,
+     # e não a resposta composta: outro fato do mesmo ato pode ter TXT.
+-    if memo is None:
+-        memo = {}
++    memo = {}
+     fontes = {}
+     for comp in competencias:
+         chave = ('fontes', empresa_id, colaborador.pk, *comp)
+```
+
+Dos diffs fornecidos, M143 teve alteração de contexto. M144–M148 conservam seus sítios, conforme x_2. Os contextos originais de M96–M142 e M149 estão ausentes dos anexos [nao verificado].
+
+**Entrega parcial.** D1 possui reprodução local da recusa. D2 possui a correção comprovada da divergência dos marcos, mas falta demonstrar a resolução do vermelho original de holerite. `app/ponto/tests/test_resolver_f1a.py:865`, `:927`.
+
+LEI-AKITA: origem=app/ponto/services/veredito_celula.py:250 e :50, testemunha=app/colaboradores/services/calendario.py:444, RED=app/ponto/tests/test_resolver_f1a.py:865 e :927, quem-mais-le=app/ponto/services/declarar_dia.py:236 e app/chamados/services/validacao.py:573, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11).
+
+perguntas de lei: 0
+
+## 22/12 06:48 · sessao d408003e8b27 · RESOLVER-F1 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: RED pela porta para devolução de batida ativa | onde: app/ponto/services/veredito_celula.py:499-509
+
+### 1. Bloqueio de x_3 — curado
+
+O `set_rollback(True)` seguido de `return` desfaz as escritas anteriores do ato e impede a recomposição, o fechamento do fio e a auditoria posterior. (`app/ponto/services/veredito_celula.py:367,504-512,538-546`)
+
+Com uma transação externa saudável, o `atomic()` interno usa seu próprio savepoint. O rollback fica contido nele. A fotografia consultada após a recusa, dentro de um `TestCase`, reforça essa conclusão. (`app/ponto/tests/test_veredito_view.py:281,497`)
+
+O teste comprova a criação efetiva da primeira ponta e a restituição da fotografia anterior. A fotografia não inclui explicitamente `Justificativa` nem todas as categorias de auditoria. A cobertura específica dessas escritas permanece [nao verificado]. (`app/ponto/tests/test_veredito_view.py:447-461,487-498`)
+
+### 2. Chamadores — recusa tratada
+
+| Porta | Comportamento |
+|---|---|
+| Tela avulsa | Toast de erro com o motivo. `app/ponto/views.py:3613-3638` |
+| Lote | Contabiliza a recusa e apresenta erro ou aviso. `app/ponto/views.py:3619-3650` |
+| Chat | A declaração de falta transforma `ok=False` em recusa. `app/ponto/services/declarar_dia.py:214-219,243-248` |
+| Fila de flip e cron | Consomem `avaliar_fila`, sem chamar o despachante do Resolver. `app/ponto/views.py:3552`, `app/ponto/management/commands/flip_automatico.py:23-33` |
+
+No lote misto, a reconciliação posterior ainda percorre o intervalo inteiro. O registro HTTP da própria recusa também permanece devido. (`app/ponto/views.py:3623-3627`, `app/core/respostas.py:164-166`)
+
+### 3. BLOQUEIO 1 — materialização fictícia de batida ativa
+
+O escritor possui três retornos relevantes.
+
+| Retorno | Escrita efetiva |
+|---|---|
+| Mesmo tipo em ±60 segundos | Reutiliza a existente. `app/ponto/registro_batida.py:185-194` |
+| Mesma chave, inclusive outro tipo | Reutiliza a existente. `app/ponto/registro_batida.py:195-201` |
+| Nova batida | Cria e marca `criada_neste_toque=True`. `app/ponto/registro_batida.py:222-226` |
+
+O Resolver verifica `None` e `retratada_em`, mas contabiliza qualquer retorno ativo como `materializou`. Também não confirma o tipo, o instante ou o turno efetivamente atendido. (`app/ponto/services/veredito_celula.py:499-509`)
+
+**Contraprova proposta pela porta.** Jornada começando às 00:00, com uma entrada ativa às 23:59:30 da véspera. Essa entrada fica fora do lote local ensaiado, mas dentro da deduplicação do escritor. O candidato sintético das 00:00 pode ser substituído pela entrada anterior. (`app/ponto/services/veredito_celula.py:393-399`, `app/escala/utils.py:1462-1471`, `app/ponto/registro_batida.py:185-194`)
+
+Reprodução completa pelo POST [nao verificado]. É uma dúvida concreta de materialização silenciosamente divergente, bloqueante pelo PRINCIPIO. (`CLAUDE.md:166-171`)
+
+### 4. REDs e mutantes
+
+| Mutante | Testemunha correta segundo x_7 |
+|---|---|
+| M7 | Identidades apuráveis nas duas passagens. `app/ponto/tests/test_veredito_view.py:506-537` |
+| M8 | Recusa da retratada. `app/ponto/tests/test_veredito_view.py:492-496` |
+| M9 | Restituição da fotografia após criar a primeira ponta. `app/ponto/tests/test_veredito_view.py:487-497` |
+| M10 | Fechamento do fio não chamado. `app/ponto/tests/test_veredito_view.py:498` |
+
+Os nomes das falhas em x_7 correspondem às testemunhas esperadas. As linhas exatas das falhas durante a execução estão [nao verificado].
+
+O acerto f5 completa o dublê com `retratada_em=None`, preservando as asserções do c5b. (`app/ponto/tests/test_resolver_passa_na_frente.py:458,478-484`)
+
+Placar fornecido de 21.256 testes, controle verde e zero mutantes vivos. Execução independente [nao verificado]. Nenhum afrouxamento de asserção identificado no diff x_1. [nao verificado]
+
+### 5. Mesma classe?
+
+**mesma classe? sim.** A aceitação de uma linha devolvida pelo escritor como prova de materialização continua presente para batidas ativas. (`app/ponto/services/veredito_celula.py:504-509`, `app/ponto/registro_batida.py:193-201`)
+
+### 6. Dinheiro e zonas protegidas
+
+Na recusa por retratada, o rollback também elimina o agendamento transacional do mensal. (`app/ponto/registro_batida.py:228-229,267-280`, `app/ponto/services/fechamento.py:2282-2284`)
+
+As guardas de competência permanecem presentes. Contudo, os retornos idempotentes antecedem a guarda do escritor, reforçando a dúvida do bloqueio acima. (`app/ponto/registro_batida.py:193-210`, `app/ponto/janelas.py:87-105`)
+
+Alteração monetária efetiva, de competência exportada, escala ou vínculo [nao verificado]. O diff x_1 não altera diretamente seus escritores.
+
+### 7. ENTRADA-DE-OBRA (4) — FILA 1
+
+Há compatibilização semântica obrigatória no merge com a O121. A guarda atual do Resolver consulta a tranca, enquanto a O121 altera a autoridade que determina quando o ato humano pode entrar. (`app/ponto/services/veredito_celula.py:374-376`, `app/docs/PROMPTS.md:4179`, `app/docs/RELATO.md:995`)
+
+O merge deve preservar a guarda da O121 antes de qualquer escrita vencedora, inclusive nas jornadas que atravessam competências, junto com a atomicidade da RESOLVER-F1. (`app/ponto/services/veredito_celula.py:479-508`, `CLAUDE.md:273-276`)
+
+Conflito concreto entre os dois diffs [nao verificado]. A integração fica na fila do merge.
+
+**Decisão desta volta.** Um bloqueio pela mesma classe de materialização fictícia, agora envolvendo retornos ativos. A medida na sombra permanece para a sessão posterior, conforme o corte solicitado.
+
+Nenhum arquivo criado, editado ou apagado.
 
 ## 22/12 06:30 · sessao 2b5ca414d401 · O121 · leitura · origem=Code
 
@@ -1785,194 +2033,4 @@ Resultados dos testes [nao verificado]. Nenhum arquivo foi alterado. [nao verifi
 
 **Perguntas de lei: 0.** A redução está expressamente prevista no LAÇO e o encaixe técnico cabe à PARADA 5. (`CLAUDE.md:231-236`; `.claude/skills/paradas-e-avais/SKILL.md:40-46`)
 
-## 22/12 05:31 · sessao a614777a9e79 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · verificador · origem=Code
-
-RESUMO: verde | proximo: abrir construtor f1 sobre a t11 da O121 | onde: app/docs/RELATO.md:997
-
-## 1. Reconferência de x_4 contra x_5
-
-| Item | Resultado |
-|---|---|
-| D1 | Atendido. Exceção exclusiva da folga, preservando a F6 dos demais casos. `app/chamados/services/materializacao.py:885-892,1067-1069` |
-| D2/D3 | Atendidos. Contexto avulso, autoridade existente, veto antes do carimbo, ordem das travas e releitura explicitados. `app/chamados/services/validacao.py:214-229,758-817`, `app/ponto/services/declarar_dia.py:197-221` |
-| ARQUIVOS | Atendido. As duas entradas solicitadas foram incluídas. `app/chamados/services/acoes_disputa.py:19-32`, `app/chamados/views.py:514-534` |
-| RED | Atendido. Itens 9–14 incorporam as provas solicitadas, inclusive a repetição do clique. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1212-1240`, `app/chamados/services/validacao.py:788-789` |
-| PRONTO | Atendido. Incorpora deploy, smoke real, recontagem, lista para a dona, Cadastro x Realidade e O246. `app/docs/BACKLOG.md:1683,1726,2993` |
-| Escritores | Os quatro sítios conferem na BASE. `app/chamados/services/validacao.py:165`, `app/ponto/services/declarar_dia.py:221`, `app/escala/folgas.py:478`, `app/ponto/services/veredito_celula.py:218` |
-
-**Ajustes exclusivamente de redação**, resolvíveis no próprio brief:
-
-- Em D2, substituir “com o mesmo ato_humano que o chamador ja passa” por “com o contexto avulso definido em D2/D3”. O parágrafo acrescentado já estabelece essa obrigação. `app/chamados/services/validacao.py:214-229,758-761`
-- Completar CASO-DE-ORIGEM com “competência [nao verificado]”. `app/chamados/services/validacao.py:526-528`
-- Completar o censo dos escritores com “encerramento pela porta canônica `app/chamados/models.py:3724`”.
-- Nas referências aos anexos fornecidos, corrigir “aval x_2” para “aval x_1” e “corte x_6” para “corte x_7”. `app/docs/PROMPTS.md:4179,4184`
-
-## 2. Competência entregue
-
-**DECIDIDO PELA LEI L-113 e pelo corte GERAR-TXT-NAO-FECHA-2112-1140.**
-
-O corte contém o `!` para o gravado da pessoa atingida pelo ato individual do admin em mês com TXT gerado e não trancado. A L-113 sustenta essa autorização e preserva as proteções aplicáveis. `app/docs/PROMPTS.md:4179`, `app/docs/LEIS.md:160-161`
-
-A BASE confirma a distinção:
-
-- K6 identifica TXT vigente. `app/folha/export.py:668-706`
-- O ato individual consulta tranca, holerite próprio e GUARDA_COMPETENCIA. `app/ponto/services/fechamento.py:2007-2046`
-- A declaração avulsa de folga já utiliza essa autoridade. `app/ponto/services/declarar_dia.py:109-117`
-
-O aval posterior x_1 preserva o veto de competência. Sua aplicação deve seguir a autoridade vigente para esse ato, conforme o rito de decisão de escopo pela lei escrita. O aceite individual está coberto e o caminho genérico continua sujeito ao K6. `CLAUDE.md:209-215`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1212-1240`
-
-**Perguntas de lei novas: zero.** `CLAUDE.md:197-207`
-
-## 3. Abertura
-
-O PODE-EMITIR e o pouso do cb1 estão registrados. A construção dependente da O121, com uma fatia e duas voltas, está autorizada. O B3 da DIA ordena o merge. `app/docs/RELATO.md:2,8-10,93,997,1000,1074`, `CLAUDE.md:273-282`
-
-Restam a implementação e as provas do construtor e do verificador, inclusive os dois POSTs, Central, encerramento das irmãs e idempotência. `app/chamados/services/fio.py:537,970-981`, `app/chamados/juizes.py:1615-1640`
-
-Resultados dos RED, recontagem das 291, incidência da escala infratora e smoke real [nao verificado].
-
-**Pode abrir o construtor.** `app/docs/RELATO.md:997`
-
-## 22/12 05:29 · sessao 249ec946de58 · - · - · origem=Ronald (tmux)
-
-RESUMO: achado | proximo: retirar D3 integralmente, com RED e mutante, na mesma volta | onde: bin/suite_impacto_host.sh:72
-
-## 1. Mesma classe? Sim.
-
-Regressão no contrato entre a bateria de host e seus consumidores.
-
-- **B1:** «repassa ao selo da CANDIDATA sem ver se ele conhece o argumento». Quebra do contrato de entrada. `x_1_laudo_p2.md:4`, `bin/suite_impacto_host.sh:49`.
-- **B2:** «imprime PROVA-POR-ENTRADA no meio da bateria». Quebra do contrato de saída, transformando vermelho em infra. `x_2_laudo_p3.md:4`, `bin/volta_intermediaria.sh:24`.
-
-O LACO dispara também pelo critério original de mesmo arquivo e contagem de bloqueios 1 → 1. `CLAUDE.md:216-227`.
-
-## 2. ENTRADA-DE-OBRA (2) — impacto medido
-
-| Medição | Minutos de VM | Fonte |
-|---|---:|---|
-| Volta cl2, 142 selos verdes | 94,50 | `app/docs/RELATO.md:1899` |
-| Bateria cb1c, 143 selos verdes, carga 2,32 | 48,33 | `app/docs/RELATO.md:989` |
-| Censo da base, carga 8,5 | 6,49 | `app/docs/RELATO.md:1473` |
-| Censo c420 abandonado, carga 16 | 10,03 | `app/docs/RELATO.md:1473` |
-
-O acionamento alcança inclusive mudanças exclusivamente documentais. A pr7 sofreu três quedas pelo teto do censo após regeneração de `app/docs/MAPA.md`. `bin/suite_impacto.py:199-218`, `app/docs/RELATO.md:1362`.
-
-- Frequência geral registrada em levantamento anterior: 60 voltas em oito dias, equivalentes a 7,5/dia. `app/docs/RELATO.md:8493`.
-- Frequência diária das voltas que acionam especificamente a bateria de host: **[nao verificado]**.
-- Economia efetiva da PROVA-POR-ENTRADA por volta: **[nao verificado]**.
-
-## 3. Teto e consumo
-
-- **Teto:** uma volta e 420 s para o selo. `x_4_aval_0845.txt:4`, `x_4_aval_0845.txt:6`, `app/docs/PROMPTS.md:4161`.
-- O BACKLOG registra a fatia no tempo 2. A meta de 200 s pertence à SELOS-LENTOS-CENSO-300. `app/docs/BACKLOG.md:3008`.
-- **Consumo demonstrado:** uma volta aberta, zero voltas executadas e concluídas. A volta_p1 foi cancelada ainda na fila, antes de começar. `app/docs/RELATO.md:1492-1499`.
-
-As duas leituras antecipadas acionam o LACO, porém integram a mesma volta. O brief p3 declara expressamente essa continuidade e o rito define a bateria antes do verificador. `x_3_brief_p3.md:2`, `CLAUDE.md:150-154`, `CLAUDE.md:216-227`.
-
-Execução posterior da bateria desta fatia **[nao verificado]**.
-
-## 4. Decisão
-
-**DECIDIDO PELA LEI L-081 E ENTRADA-DE-OBRA (5): RETIRAR D3 | contestavel.** `app/docs/LEIS.md:110`, `CLAUDE.md:278-281`.
-
-D3 nasceu da fila do primeiro laudo. O aval exige a identificação do commit que serviu de prova, registrada pelo resumo do censo. `x_1_laudo_p2.md:11`, `x_3_brief_p3.md:11`, `x_4_aval_0845.txt:2`. [nao verificado]
-
-Retirar D3 é a cura mais restritiva em escopo e a mais simples em comportamento. Guardar o motivo em variável produziria um diff menor, mantendo a funcionalidade adicional. `app/docs/LEIS.md:110`, `CLAUDE.md:179-184`.
-
-**A retirada volta exatamente à saída da main? Não.** Recupera o contrato do prefixo vermelho. A saída verde continua trazendo o resumo do censo seguido de `SELOS HOST: N verde(s)`, conforme necessário à prova e ao recibo integral. `bin/suite_impacto_host.sh:54-67` da cópia, `bin/suite_impacto_host.sh:65-87` em x_5.
-
-## 5. Censo fechado dos leitores encontrados
-
-| Leitor | Efeito da saída nova |
-|---|---|
-| `bin/volta_intermediaria.sh:18-28` — `_roda_host` | B2 confirmado estaticamente. O motivo antecipado quebra o prefixo exigido para rc 1. |
-| `bin/volta_intermediaria.sh:84-107` | Outro efeito possível de D3: um caminho contendo ` <- ` pode inflar a contagem de labels. O veredito é calculado pelo rc. |
-| `bin/suite_impacto.py:302-306` | Repassa diagnóstico ao stderr e julga pelo rc. |
-| `bin/vizinhos_da_volta.py:27-33` | Repassa o resultado do seletor. |
-| `bin/suite.sh:267-283` | Separa diagnóstico em `.porque` da seleção de labels pelo stdout. |
-| `bin/tests/test_censo_antes_da_vaga.sh:248-277` em x_5 | Exige resumo integral, contagem de selos verdes e identidade da árvore. D3 fica fora dos prefixos reconhecidos. |
-| `bin/tests/test_censo_antes_da_vaga.sh:294-343` em x_5 | Vincula recibos ao pouso colhido e à árvore certificada. |
-| `bin/acorda.py:82`, `bin/rc_sem_colher.py:219-221,313-315` | Leitores genéricos de rc dos recibos. |
-
-Testemunhas existentes do contrato:
-
-- `bin/tests/test_suite_impacto.py:957-1043`.
-- `bin/tests/test_suite_impacto_host_mundo.sh:132,351-359`.
-- `bin/tests/test_volta_intermediaria_rc.sh:54-77`.
-
-**Outro achado:** o resumo integral e o resumo por prova são distinguíveis pelos campos `mutantes_executados` e `mutantes_por_prova`, enquanto `SELOS HOST: N verde(s)` sozinho é indistinguível. O lançador externo de pouso mencionado na fila 4 de x_1 precisa ser conferido. Sua implementação está **[nao verificado]**. `bin/tests/test_censo_antes_da_vaga.sh:262-277` em x_5.
-
-Há ainda uma regressão estática na fixture `test_ocasiao_positiva_so_no_censo_da_volta`. Ela espera receber o argumento positivo, embora o selo fictício careça do ramo que D1 passou a exigir. `bin/tests/test_suite_impacto.py:707` em x_5, `bin/suite_impacto_host.sh:48-51` em x_5.
-
-## 6. Patch exato proposto
-
-Sobre a p3 fornecida em x_5.
-
-**A. Executor — `bin/suite_impacto_host.sh:72`**
-
-```diff
--          'PROVA-POR-ENTRADA: '*) printf '%s\n' "$linha" ;;
-```
-
-Preservar a captura de `resumo_censo` e sua publicação após todos os selos verdes. `bin/suite_impacto_host.sh:65-87` em x_5.
-
-**B. Porteiro — retirada integral de D3**
-
-No hunk `+118,849` de `bin/tests/test_censo_antes_da_vaga.sh` em x_5:
-
-- Excluir `sem_dispensa`, o parâmetro `diagnostico` e a função local `diferente`. Substituir os retornos de `diferente(...)` por `False` e os de `sem_dispensa(...)` por `""`.
-- Excluir a variável acumuladora `motivo` de `certificado` e suas atribuições.
-- Retirar `diagnostico=diagnostico` das chamadas e `diagnostico=True` da chamada de `decidir` no `__main__`.
-- Excluir `fixture_motivo`, `caso_motivo`, suas chamadas, o mutante `sem-motivo` e os imports exclusivos desses casos.
-- Atualizar as âncoras textuais dos mutantes `dispensa-sempre`, `executa-sempre` e `motivo-final` às assinaturas resultantes. Preservar suas testemunhas.
-
-As comparações e condições de dispensa de D1/D2 permanecem exigidas pelo aval. `x_4_aval_0845.txt:2-4`.
-
-**C. RED e mutante**
-
-- Substituir `_motivo_integral` e seu mutante de presença obrigatória do motivo pelo teste de preservação do contrato de saída. `bin/tests/test_suite_impacto_host_mundo.sh:429` em x_5.
-- Na fixture Python, acrescentar o ramo real `0/|1/--volta-intermediaria)` que D1 reconhece. `bin/tests/test_suite_impacto.py:707` em x_5.
-- Selo fictício do censo emite motivo e resumo integral, sai 0. `test_z_vermelho.sh` sai 1.
-- Pela porta real `volta_intermediaria.sh --somente-host <wt> --volta-intermediaria`, exigir rc 1 e saída iniciada por `SELOS HOST: test_z_vermelho.sh vermelho`. Sem o selo vermelho, exigir rc 0, resumo integral e contagem verde, sem motivo. [nao verificado]
-- **Mutante:** reinserir exatamente a linha removida em A. A testemunha deve cair por rc 71 no cenário vermelho.
-
-O RED atende à condição de classificação de `bin/volta_intermediaria.sh:24`.
-
-**Testes a rodar na mesma volta** [nao verificado]
-
-```bash
-SO_CASOS=casos_porteiro bash bin/tests/test_censo_antes_da_vaga.sh
-bash bin/tests/test_suite_impacto_host_mundo.sh
-bash bin/tests/test_volta_intermediaria_rc.sh
-bash bin/tests/test_suite_impacto.sh
-```
-
-Também `bash -n` nos arquivos shell tocados, conforme `x_3_brief_p3.md`. Depois, bateria intermediária, verificador e portões integrais previstos no aval. `CLAUDE.md:150-154`, `app/docs/PROMPTS.md:4161`.
-
-LEI-AKITA proposta — `juizes novos=0 padrao=n/a (instrumento)`. `app/docs/LEIS.md:146`.
-
-**Perguntas de lei: 0.** A lei resolve a redução de escopo. `CLAUDE.md:231-236`, `app/docs/LEIS.md:110`.
-
-Nenhum arquivo foi escrito. Resultado do RED, mutante, testes e economia após a retirada **[nao verificado]**. [nao verificado]
-
-## 22/12 05:27 · sessao 25eb23bdfaf2 · - · - · origem=Ronald (tmux)
-
-**Saída da bateria.** A retirada de D3 restabelece o contrato de classificação dos vermelhos. A saída verde ainda inclui o resumo do censo, exigido pela prova e pelo recibo integral. A main imprime somente `SELOS HOST: N verde(s)` no sucesso (`bin/suite_impacto_host.sh:54-67`, x_5, `bin/suite_impacto_host.sh:65-87`).
-
-Leitores identificados:
-
-- `bin/volta_intermediaria.sh:18-28` — classifica pelo rc e pelo prefixo no erro.
-- `bin/volta_intermediaria.sh:84-107` — contabiliza labels procurando ` <- ` e registra o veredito pelo rc. D3 pode inflar a contagem caso o nome de uma entrada contenha esse separador.
-- `bin/suite_impacto.py:302-306` — repassa a saída ao stderr e julga pelo rc.
-- `bin/vizinhos_da_volta.py:27-33` — repassa o rc do seletor.
-- `bin/suite.sh:267-283` — separa stderr diagnóstico de stdout seleção e julga pelo rc.
-- x_5, `bin/tests/test_censo_antes_da_vaga.sh:248-277` — leitor dos recibos filtra os prefixos conhecidos e exige resumo integral, contagem verde e identidade da árvore.
-- `bin/acorda.py:82`, `bin/rc_sem_colher.py:219-221,313-315` — leitores genéricos de rc.
-- `bin/tests/test_suite_impacto.py:710-714,740-757,957-1043,1099-1157`, `bin/tests/test_suite_impacto_host_mundo.sh:132,351-359`, `bin/tests/test_volta_intermediaria_rc.sh:54-77` — testemunhas dos contratos.
-- Lançadores externos de recibos — [nao verificado]. x_1, fila 4, identifica a insuficiência da contagem verde isolada. [nao verificado]
-
-**Achado adicional.** O teste `test_ocasiao_positiva_so_no_censo_da_volta`, introduzido em x_5, `bin/tests/test_suite_impacto.py:710`, usa uma fixture sem o ramo reconhecido pelo novo `grep` da D1. A expectativa de receber `--volta-intermediaria` contradiz `bin/suite_impacto_host.sh:48-51` do mesmo diff. Corrigir a fixture com um ramo real e executar esse teste. Execução [nao verificado].
-
-Nenhum arquivo foi escrito e nenhum teste executado. [nao verificado]
-
-_6424 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6427 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
