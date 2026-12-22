@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 08:41** · publicado em **22/12/2026 08:42** (UTC-3)
+> Ultima resposta processada: **22/12/2026 08:51** · publicado em **22/12/2026 08:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 08:51 · sessao c98ee9760a2c · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar teste e mutante | onde: app/ponto/tests/test_ultimo_dia_da_competencia.py:212
+
+- D1 aplicada com `trabalha=False` e comentário explicativo. [nao verificado]
+- Sintaxe e `git diff --check` OK. Alteração restrita a `app/ponto/tests/test_ultimo_dia_da_competencia.py:211-212`.
+- Mutante: remover o bloco `if dur_s > teto_s` em `app/ponto/turnos.py:1168-1170`. Pelo anexo x_2, a asserção deve falhar com 570 minutos.
+- RED informado da BASE: `0 != 630.0`. Execução do teste e do mutante [nao verificado]. A máquina não possui banco. [nao verificado]
 
 ## 22/12 08:41 · sessao 2903bc0c6b59 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -722,11 +731,4 @@ O segundo pareamento também omite a última batida e responde pela virada de v�
 
 O pouso isolado pode conservar os valores, mas eventos posteriores podem regravá-los. Ocorrência efetiva e pedidos pendentes [nao verificado]. Voltar ao chat para resolver a proibição absoluta de tocar o gravado frente aos caminhos automáticos vigentes. [nao verificado]
 
-## 22/12 07:52 · sessao 6e1265f1204b · - · - · origem=Ronald (tmux)
-
-- O `!` literal autoriza a linha 556. Fatia, ordem e apetite são compatíveis com a obra. `CLAUDE.md:123,193-196,273-283`, `app/docs/BACKLOG.md:1936`.
-- Divergência de portão. Continua exigido DIFF das comps 10, 11 e 12 antes de cada pouso que toque o motor. O novo aval menciona apenas 12. `app/docs/CORTES.md:942`.
-- A L-113 prevalece fora da guarda. Somente 09 está guardada, nas empresas efetivamente exportadas. 10 recalcula pela L-113. O congelamento da 11 está escrito, porém sem guarda no fechamento. `app/docs/LEIS.md:127,160-161`, `app/docs/BACKLOG.md:2180`, `app/docs/CORTES.md:964`, `app/ponto/services/fechamento.py:39-53,744-793`.
-- Volta ao chat a garantia de preservação das comps 10/11 diante da reapuração automática e o portão de DIFF. Inclusão dos afetados da 09 no TXT efetivamente exportado [nao verificado].
-
-_6466 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6467 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
