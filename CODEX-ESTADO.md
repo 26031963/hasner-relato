@@ -1,7 +1,122 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 19:09** · publicado em **22/12/2026 19:09** (UTC-3)
+> Ultima resposta processada: **22/12/2026 19:11** · publicado em **22/12/2026 19:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 19:11 · sessao 3d1157fb6171 · POUSO-REGRAVA · leitura · origem=Code
+
+RESUMO: achado | proximo: conferir a ata de 22/12 antes e depois da lavra | onde: app/ponto/services/dia_pago.py:414
+
+### 1. Quem escreve o previsto mensal?
+
+`recalcular_fechamento_mes` grava os dois campos a partir do mapa produzido por `por_dia_da_grade`:
+
+- `minutos_previstos = sum(_prev_dia_m.values())`
+- `dias_previstos = len(_prev_dia_m)`
+
+Fonte: `app/ponto/services/fechamento.py:1336-1358`.
+
+A grade privilegia `ata.tipo_dia` e `ata.minutos_previstos` da célula. Na ausência desses dados, consulta `trabalha` e a autoridade do previsto diário. `app/escala/services/leitor_celula.py:532-547`.
+
+| Condição | Efeito no previsto mensal | Fonte |
+|---|---|---|
+| Feriado | Retira quando vira folga da escala | `app/escala/models.py:1524-1553` |
+| Folga lançada (`FolgaDia`) | Retira | `app/escala/utils.py:1249-1253` |
+| Folga compensatória, abono, atestado comum | Conservam, pelo efeito `ABONA` | `app/ponto/catalogo/ausencias.py:95-104` |
+| INSS, suspensão, feriado-folga | Retiram, pelo efeito `SUPRIME` | `app/ponto/catalogo/ausencias.py:89-94` |
+| Falta aprovada | Retira, pois vira `tipo_dia='falta'` | `app/escala/utils.py:1338-1345` |
+| Concorde | Nenhuma subtração direta | `app/ponto/services/dia_pago.py:414-434` |
+| Dia em aberto e teto temporal | Conservam o previsto | `app/ponto/services/cartorio.py:968-992` |
+| Fora do vínculo, folga, dia indefinido, sem célula | Excluídos do mapa | `app/escala/services/leitor_celula.py:527-533`, `app/ponto/services/dia_pago.py:414-415` |
+
+Existe também a porta de restauração literal do mensal. `app/ponto/services/fechamento.py:1712-1763`.
+
+### 2. Por que concorde às 19:00:09?
+
+O candidato é o `vigia_de_hora`, executado a cada dez minutos. Ele julga células de trabalho quando há marcos vencidos há pelo menos 30 minutos, independentemente de nova batida. `app/config/crons.py:400-403`, `app/ponto/services/vigia_de_hora.py:170-186`, `app/ponto/services/cartorio.py:934-965`.
+
+**Concorde significa ausência de contradições detectadas.** Os marcos ainda pendentes ficam fora do julgamento temporal. `app/escala/models.py:1782-1786`, `app/ponto/services/cartorio.py:968-992`.
+
+O executor efetivo das 19:00:09 e as condições individuais do 938 estão [nao verificado]. Faltam o log da vigia, a ata, o DNA e as batidas apuráveis do turno inteiro.
+
+### 3. Como um dia desaparece?
+
+O caminho compatível com o evento informado é:
+
+`cartório → ata → salvar_e_emitir → recalcular_por_evento → mensal individual → grade_da_celula → por_dia_da_grade`.
+
+`app/ponto/services/cartorio.py:2201-2237`, `app/ponto/portas/celula.py:1557-1577`, `app/ponto/services/fechamento.py:2256-2298`.
+
+**A perda simultânea de um dia e 720 minutos indica redução líquida do mapa de previsto.** Uma entrada de trabalho com zero minutos continua contando um dia. Para desaparecer, a entrada precisa ficar fora dos tipos `trabalho|ausencia` ou receber efeito `SUPRIME`. `app/ponto/services/dia_pago.py:414-429`.
+
+A ata de uma célula pode dizer `folga` mesmo com `trabalha=True`, por exemplo, pelo overlay de `FolgaDia`. `app/escala/utils.py:1249-1253`.
+
+[nao verificado] Qual entrada desapareceu efetivamente. A coincidência de horários não identifica o dia com certeza. Também falta consultar ausências pelo campo correto, `data`, inclusive registros anteriores a dezembro ainda vigentes. `app/ponto/models.py:755-759`, `app/ponto/turnos.py:2893-2924`.
+
+### 4. Regra ou defeito?
+
+A regra geral é expressa:
+
+> “previsto nao depende de realizado”
+
+`CLAUDE.md:42-43`, LEI-AKITA 13, L-110 em `app/docs/LEIS.md:138`.
+
+Há exceções declaradas:
+
+- `SUPRIME`: “dia sai do previsto; paga outro (INSS) ou nao ha jornada”. `app/ponto/catalogo/ausencias.py:9-19`.
+- Intermitente: o previsto deriva do realizado, e dia sem convocação/batida é folga. `app/escala/utils.py:1632-1635`.
+- Geradora fora da vigência: vínculo não responde pelo dia, com dono CADASTRO. `app/escala/alimentacao.py:281-298`.
+
+Há uma inconsistência específica na falta aprovada. A documentação de `por_dia_da_grade` determina que `DESCONTA` conserva o previsto, mas seu filtro exclui `tipo_dia='falta'`. `app/ponto/services/dia_pago.py:405-425`, `app/escala/utils.py:1338-1345`. A L-088 define falta como dia previsto sem trabalho e sem justificativa. `app/docs/LEIS.md:122`.
+
+O enquadramento do 938 permanece [nao verificado].
+
+### 5. Muda dinheiro?
+
+A redução isolada dos dois campos aumenta potencialmente o percentual de prontidão. `app/folha/export.py:1221-1258`.
+
+HE, falta, atraso e banco têm apuração própria. O TXT consome essas rubricas e as datas de falta decidida. `app/ponto/services/fechamento.py:1232-1285`, `app/ponto/services/fechamento.py:1379`, `app/folha/export.py:419-475`, `app/folha/export.py:843-859`.
+
+Pode mudar a emissão se o `concorde` liberar a única retenção do colaborador ou se a causa subjacente alterar as rubricas calculadas. `app/folha/export.py:1093-1098`, `app/folha/export.py:1468-1494`.
+
+Impacto financeiro efetivo no 938 [nao verificado].
+
+### 6. Classe e consulta
+
+Se uma jornada fixa, válida e exigível desapareceu apenas pelo julgamento, a classe é **ESTRUTURA**, conforme L-099. `app/docs/LEIS.md:124`.
+
+Uma única sonda ORM, não executada, para contar pessoas e dias atualmente nessa configuração, usando a mesma derivação do mensal (`app/folha/export.py:329-338`, `app/ponto/services/dia_pago.py:399-435`):
+
+```python
+from collections import Counter
+from ponto.models import FechamentoMensal
+from escala.models import CelulaDia
+from folha.export import grade_do_fechamento
+from ponto.services.dia_pago import por_dia_da_grade
+
+pares, classes = set(), Counter()
+
+for f in FechamentoMensal.objects.filter(mes=1, ano=2027):
+    grade = grade_do_fechamento(f)
+    _, previsto, _ = por_dia_da_grade(grade)
+    dias = {d['data']: d for d in grade['dias']}
+
+    for c in CelulaDia.objects.filter(
+        colaborador_id=f.colaborador_id,
+        data__in=dias,
+        trabalha=True,
+        origem='gerada',
+        veredito='concorde',
+    ):
+        if c.data not in previsto:
+            pares.add((c.colaborador_id, c.data))
+            d = dias[c.data]
+            classes[d['tipo_dia'], d.get('ausencia_efeito')] += 1
+
+print(len({p for p, d in pares}), len(pares), classes)
+```
+
+Essa sonda mede a foto atual. A quantidade de supressões indevidas e o delta histórico exigem as atas e os insumos anteriores à lavra. [nao verificado]
 
 ## 22/12 19:09 · sessao 8c0fa743cdb8 · - · - · origem=Ronald (tmux)
 
@@ -1292,28 +1407,4 @@ Na comp 11 sem TXT vigente, universo elegível declarado, medir **zero pessoas c
 
 
 
-## 22/12 17:04 · sessao fe7edb266042 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
-
-RESUMO: vermelho | proximo: explicitar a emenda do TETO-PAUSA-BATIDA | onde: app/docs/CORTES.md:990
-
-1. **Escopo correto.** `--colabs` restringe o universo aos seis IDs na competência 11. Grava `FechamentoMensal` e substitui `DiaPago` nas versões motor e oráculo. Sem TXT vigente, não escreve célula, pauta, chamado, notificação ou exportação. `--empresa 2` é facultativo. (`app/ponto/services/fechamento.py:755-765,1200-1214,1419-1562`; `app/ponto/services/dia_pago.py:394-395`).
-
-2. **Reversão suficiente para os valores.** O snapshot aceita novembro e `--colabs`. Guarda todos os campos do mensal e as lavras diárias, exceto seus IDs. A restauração renova `atualizado_em` e recria IDs diários. Não fotografa células, pautas ou carimbos da porta. (`bin/snapshot_o263_comp10.py:23-35,97-109,124-169`; `bin/restore_o263_comp10.py:122-168`).
-
-3. **Juiz correto.** `competencia_entregue(2,11,2026)` pergunta pelo TXT vigente. Só carimbo de porta resulta em `False`, como no anexo 2. Repetir a consulta antes do apply. (`app/folha/export.py:668-704`).
-
-4. **Divergência de fundo.** A L-113 permite recalcular a 11 e somente a 09 consta da guarda. Contudo, o TETO-PAUSA-BATIDA de 22/12 restringiu o recálculo manual após seu pouso à 12, pela homologação da 11. Seu alcance está circunscrito àquela obra, mas o novo recálculo incorpora seus efeitos. Convém emendá-lo expressamente. A emenda do V3 fecha. A HOMOLOGA permanece coerente se a lista do DP for atualizada contra os holerites. (`app/docs/LEIS.md:160`; `app/ponto/services/fechamento.py:39`; `app/docs/CORTES.md:789,975,990,1101`; `app/docs/RELATO.md:1367`).
-
-5. **Medição.** Rodar `selo_leitores_no_mesmo_numero --mes 11 --ano 2026 --empresa N`, para N de 1 a 4. Grava carimbo e tentativa, sem emitir TXT. Cabe no aval. Também pode atualizar o retrato de HE e encerrar tentativas mortas do schema. `medir()` isolada apenas devolve os números. (`app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:36-99,119,253-257`; `app/folha/porta_export.py:374,784,1257-1283,1341`).
-
-6. **Pronto alcançável, condicionado à medida.** O contador atravessa todas as empresas ativas e considera elegíveis e retidos por HE. O anexo 2 apresenta também divergências em 789 e 985, fora dos seis contados naquele instante. Sua elegibilidade posterior é [nao verificado]. O zero na sombra não garante as cinco testemunhas próprias das quatro empresas em produção. (`app/relatorios/management/commands/cartao_x_txt_divergentes.py:52-76`; `app/folha/porta_export.py:713-780`).
-
-7. **Aval e correções.**
-
-   - Nenhum `!` adicional para o recálculo nominal sem TXT vigente, cumprida a prova de frota, reversão, hashes e trilha em PENDENTES. TXT vigente exige a parada mandada pelo aval. (`CLAUDE.md:193-215`; `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-24,30-39`).
-   - O mapa precisa preservar a advertência da própria função `divergencia`: trocar o gravado pela mesma leitura online pode tornar o comparador tautológico. O TXT já usa essa leitura. (`app/relatorios/cartao_pela_celula.py:207-234`; `app/folha/views.py:203-210`). Frequência histórica das recusas [nao verificado].
-   - **Erro de contagem:** os seis deltas raspados somam 917,4 minutos absolutos, sem duplicar HE 100 nas chaves agregadas. Os 932 misturam a diferença anterior de 328 minutos do col522 com a atual de 313,8 (anexo 2, `app/docs/RELATO.md:20`).
-
-Volta ao chat a omissão do corte do teto, para explicitar o alcance da regravação durante a homologação. O restante é executável pela porta existente, sob as condições acima.
-
-_6534 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6535 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
