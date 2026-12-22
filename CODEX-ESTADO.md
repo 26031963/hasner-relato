@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 20:14** · publicado em **22/12/2026 20:14** (UTC-3)
+> Ultima resposta processada: **22/12/2026 20:23** · publicado em **22/12/2026 20:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 20:23 · sessao bcd797d1de13 · GESTAO-DE-CAMPO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar os selos, M8 e suite; opus final | onde: app/core/views_gestao_campo.py:10
+
+**Cura entregue:** uma linha de produção alterada. AST, compilação em memória e `git diff --check` passaram (`app/core/views_gestao_campo.py:10`).
+
+**Leitores:**
+
+- Endereço oculto — `app/core/views_gestao_campo.py:14`.
+- Chamados — `app/chamados/views.py:681`.
+- Quadro SUPERVISÃO, consumidor do contexto — `app/templates/chamados/meu_atendimento.html:50`.
+
+**Custo no navegador:** previsão de zero consultas adicionais no render completo. `tem_acao` usa `get_all_permissions()` (`app/colaboradores/mixins.py:331`), leitura que a tela já solicita pelo processador de contexto da IA (`app/config/settings/base.py:84`, `app/core/context_processors_ia.py:30`, `app/core/ia_acoes.py:69`). O cache de permissões do Django permite reutilizar essa leitura. Contagem efetiva de SQL [nao verificado].
+
+**M8 — mutante que restaura a ordem antiga**, com três linhas de contexto:
+
+```diff
+--- a/app/core/views_gestao_campo.py
++++ b/app/core/views_gestao_campo.py
+@@ -7,7 +7,7 @@ from core.utils import carimbo_app
+ 
+ 
+ def gestao_campo_liberada(request):
+-    return tem_acao(request.user, 'gestao_campo') and carimbo_app(request) is not None
++    return carimbo_app(request) is not None and tem_acao(request.user, 'gestao_campo')
+ 
+ 
+ def gestao_campo(request):
+```
+
+Quem mata M8 é `test_MORDE_nenhuma_rota_responde_sem_sessao`, conforme o RED fornecido em x_2 (`app/core/tests/test_rota_pede_sessao.py:265`). Execução após a cura e resultado dos 13 testes existentes [nao verificado].
+
+except/fallback novos no diff: 0, esperado 0 (`app/core/views_gestao_campo.py:10`).
+
+LEI-AKITA: origem=app/core/views_gestao_campo.py:10, testemunha=app/colaboradores/mixins.py:322, RED=app/core/tests/test_rota_pede_sessao.py:265, quem-mais-le=app/chamados/views.py:681, juizes novos=0, padrao=porta / gate do pai (app/docs/GLOSSARIO.md:33).
 
 ## 22/12 20:14 · sessao 7013433496d5 · O121 · censo · origem=Code
 
@@ -2541,152 +2577,4 @@ C resolve a igualdade no instante da primeira entrega. Depois dela, uma correç�
 
 [truncado em 20000 de 26277 caracteres]
 
-## 22/12 17:47 · sessao 10ab76f170e4 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 6 | proximo: confirmar o bloqueio pela sessao conforme x_3 | onde: app/chamados/services/fio.py:480
-
-## 1. Bloqueios da volta anterior
-
-| Achado | Veredito nesta volta |
-|---|---|
-| B1 — Troca entre hora e folga | **Corrigido.** A intenção do formulário é comparada com a resposta relida sob trava. `app/chamados/services/fio.py:986,997-1009` |
-| B2 — Pergunta morta decide o dia | **Corrigido na escrita pelo modal.** Permanece uma divergência entre oferta e execução, descrita abaixo. `app/chamados/services/fio.py:433-443,480-494,1002-1003` |
-| B3 — Publicação ou tranca concorrente | **FILA.** A última volta restringe a entrada e conserva a fronteira de escrita. `app/chamados/services/fio.py:986-1009` |
-| B4 — Folga preexistente sob férias | **FILA.** Continua o desvio de `checar_declaracao` quando `ja_folga=True`. `app/chamados/services/validacao.py:591,615,631` |
-| B5 — Cartões vizinhos desatualizados | **Corrigido.** O detalhe perde o aceite coletivo e o modal atualiza o fio completo. `app/chamados/templatetags/chamados_tags.py:314`, `app/chamados/views.py:534`, `app/chamados/services/fio.py:866-870` |
-
-### B6 — BLOQUEIA. O modal pode oferecer aceite de folga que o próprio POST recusa
-
-**Produtor real:** a aprovação do fechamento pode criar uma tranca sem exigir TXT. O encerramento das disputas pode ocorrer posteriormente, em processo próprio, ou conservar uma disputa com outras perguntas vivas. `app/ponto/views.py:1300-1393`, `app/ponto/services/fechamento.py:1773-1802`, `app/chamados/services/competencia_trancada.py:165-184,305-334`.
-
-Caminho demonstrado pelo código:
-
-1. O colaborador responde `FOLGA_CONTESTA` enquanto a pergunta está viva. `app/chamados/services/disputa_emissao.py:1688-1740`.
-2. A competência é trancada, sem TXT nem holerite publicado. O C6 passa a considerar morta a pergunta cujo dia não recebeu toque administrativo posterior. `app/chamados/juizes.py:1092-1115,1603-1606`.
-3. Enquanto a disputa permanece aberta, o modal continua carregando essa pergunta. A filtragem pelo C6 ocorre somente nas disputas fechadas. `app/chamados/services/fio.py:433-443`.
-4. A guarda da O121 consulta a tranca somente quando há entrega no ato. Sem TXT e sem holerite, a testemunha chega ao estado `invalida` por ser resposta de escape. `app/ponto/services/fechamento.py:2059-2074`, `app/chamados/services/materializacao.py:707-715,1035-1040`.
-5. A guarda visual permite a folga inválida e renderiza **Aceitar folga do dia**. `app/chamados/services/fio.py:488-493`, `app/templates/chamados/partials/modal_fio.html:285-326`.
-6. O POST recém-alterado pergunta ao C6 e responde **Pergunta invalida.** `app/chamados/services/fio.py:1002-1003`.
-
-O botão pode continuar aparecendo após a recusa, pois a resposta renderiza novamente o mesmo universo do modal. `app/chamados/services/fio.py:866-870,433-443`.
-
-A regressão é da oferta de folga introduzida pela obra, combinada com a nova guarda da última volta. O caso sem TXT tem relevância própria, pois a base O121 possui testes que exigem a possibilidade de declaração e validação avulsas nessa condição. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:567-581,663-676`.
-
-Ocorrência efetiva em produção [nao verificado].
-
-## 2. Recorte autorizado
-
-| Item de x_4 | Conferência |
-|---|---|
-| 1. Retorno de `views.py` à chamada da base | O trecho chama `acao_validar_pergunta` sem `ato_humano`. `app/chamados/views.py:534` |
-| 2. Guarda do cartão exclui folga | Construído conforme pedido. `app/chamados/templatetags/chamados_tags.py:310-314` |
-| 3. Formulário envia a intenção | Construído conforme pedido. `app/templates/chamados/partials/modal_fio.html:325` |
-| 4. Leitura e conferência da intenção sob trava | Construído conforme pedido. `app/chamados/services/fio.py:986-1006` |
-| 5. Consulta ao C6 também na disputa aberta | Construído conforme pedido, com a divergência visual B6. `app/chamados/services/fio.py:976,1002-1003` |
-
-Os cinco pontos estão presentes. A identidade integral de `views.py` com a base, a contagem exata do delta e a ausência de outras alterações nesta volta estão [nao verificado]. A cópia não disponibiliza metadados Git.
-
-## 3. Matriz do formulário
-
-Considerando pergunta pertencente ao cartão, disputa no mesmo estado e demais guardas satisfeitas:
-
-| Campo enviado | Resposta relida | Resultado |
-|---|---|---|
-| Ausente | Hora | Validação ordinária de horário. |
-| `1` | Hora | Recusa por mudança da resposta. |
-| Ausente | Folga | Recusa por mudança da resposta. |
-| `1` | Folga viva | Entra no aceite individual. |
-| `1` | Folga morta | Pergunta inválida. |
-| Valor diferente de `1` | Hora | Validação ordinária de horário. |
-| Valor diferente de `1` | Folga | Recusa por mudança da resposta. |
-
-A matriz decorre da comparação literal do campo, da consulta ao C6 e da conferência anterior à chamada da validação. `app/chamados/services/fio.py:986-1009`.
-
-Uma tela anterior ao deploy, cujo formulário omita o campo, segue a primeira ou a terceira linha da matriz conforme a resposta encontrada. `app/chamados/services/fio.py:986,1004-1006`.
-
-O detalhe ignora esse campo e entra pela validação genérica, que recusa folga antes dos carimbos. `app/chamados/views.py:534`, `app/chamados/services/validacao.py:818-823`.
-
-## 4. Escrita antes da recusa e ordem das travas
-
-Com campo ausente e resposta transformada em folga, a porta toma a trava do colaborador, relê a pergunta e recusa antes de chamar `acao_validar_pergunta`. Portanto, preserva a validação, as decisões das irmãs e a declaração do dia. `app/chamados/services/fio.py:986-1009`.
-
-Existe uma escrita anterior ao processamento do POST. A entrada do modal marca as notas do colaborador como lidas pelo DP. Esse comportamento já pertence à casca. `app/chamados/views.py:914-916`, `app/chamados/services/nota.py:126-133`.
-
-Para a folga autorizada, a ordem observada é Empresa → Colaborador → Disputas → Chamados → Perguntas. As chamadas posteriores retomam as travas da mesma Empresa e do mesmo colaborador. `app/chamados/services/fio.py:992-1009`, `app/chamados/services/validacao.py:831-845,599-603`, `app/chamados/models.py:3239-3256`, `app/folha/export.py:599-618`.
-
-## 5. Vitalidade da pergunta
-
-Uma resposta ordinária de folga, respondida e ainda pendente, conserva a vitalidade pelo C6 enquanto estiver fora dos vetos de identidade, validação, tranca e decisão humana. A comparação com a luz do marco também conserva a resposta sem horário comparável. `app/chamados/juizes.py:1595-1639,1546-1557`.
-
-O problema demonstrado em B6 é justamente a diferença entre essa autoridade e a guarda que desenha o botão das perguntas de disputa aberta.
-
-O RED da pergunta retratada constrói diretamente a identidade terminal. Ele comprova o comportamento pretendido do POST sobre esse acervo. A produção específica da mesma retratação pelos chamadores de `remover_motivo` citados no laudo anterior permanece [nao verificado]. `app/chamados/tests/test_o199_botao_da_folga.py:268-297`.
-
-## 6. Telas
-
-| Tela | O supervisor encontra | Comportamento |
-|---|---|---|
-| Modal do fio | Resposta, frase sobre decisão do dia e botão **Aceitar folga do dia** quando permitido. | Aceite individual, com re-render do fio inteiro. Ressalva B6. `app/chamados/templatetags/chamados_tags.py:212-214`, `app/templates/chamados/partials/modal_fio.html:285-326`, `app/chamados/services/fio.py:866-870` |
-| Detalhe | Resposta com indicação de validação pendente e possibilidade de rejeição. | O aceite foi retirado conforme o recorte. POST direto recebe recusa. `app/templates/chamados/partials/_pergunta_card.html:27-54,126-139`, `app/chamados/templatetags/chamados_tags.py:314`, `app/chamados/services/validacao.py:821-823` |
-| Central | Destino para o cartão quando a pergunta está viva e possui formulário. | Abre o modal e posiciona a pergunta. O lote genérico recusa folga e conserva os pendentes. `app/chamados/services/fio.py:539-553`, `app/chamados/services/tarefa_do_dia.py:1054-1073`, `app/templates/chamados/painel_gestao.html:474-484,555-569`, `app/chamados/views_cobrar.py:226-235` |
-| Drawer do calendário, Resolver dia | A resposta pode aparecer sob o rótulo de hora declarada, acompanhada do motivo da impossibilidade de validação. | O estado `invalida` impede a ação `validar_hora`. O aceite de folga fica no fio. `app/colaboradores/services/calendario.py:119-135`, `app/templates/ponto/partials/_veredito_dia.html:9-32` |
-
-O detalhe fica sem instrução específica para abrir o aceite no fio. Isso decorre do recorte autorizado que retirou o botão daquele cartão. `app/templates/chamados/partials/_pergunta_card.html:27-55,126-139`.
-
-## 7. Quem mais lê as guardas
-
-- `pode_validar_no_cartao` é lida pelo partial do detalhe, tanto na carga da página quanto na devolução HTMX do cartão. `app/templates/chamados/partials/_pergunta_card.html:54`, `app/templates/chamados/detalhe_local.html:290`, `app/chamados/views.py:439`.
-- `pode_validar_pergunta_no_fio` alimenta o filtro do modal, a guarda do cartão, a consulta de destinos da Central e o Resolver dia. `app/chamados/templatetags/chamados_tags.py:296-314`, `app/chamados/services/fio.py:550-552`, `app/colaboradores/services/calendario.py:110,129`.
-- Central e Resolver dia filtram vitalidade antes de oferecer suas ações. O modal conserva o universo histórico das disputas abertas, origem da divergência B6. `app/chamados/services/fio.py:433-443,539-542`, `app/colaboradores/services/calendario.py:700-704`.
-
-## 8. Testes [nao verificado]
-
-- Os dois REDs de troca de resposta exercitam o escritor da resposta do colaborador, conferem a tela inicialmente apresentada e comparam as fotografias após a recusa. São capazes de detectar a volta da autorização pelo conteúdo encontrado no POST. `app/chamados/tests/test_o199_botao_da_folga.py:226-266`.
-- O RED da pergunta morta comprova a recusa e preservação das decisões, porém verifica a oferta visual somente **antes** da retratação. Por isso não detecta o botão que continua aparecendo depois da morte. `app/chamados/tests/test_o199_botao_da_folga.py:268-297`.
-- Os testes de tranca sempre semeiam TXT. Falta cobertura da divergência B6, que depende justamente da ausência de TXT. `app/chamados/tests/test_o199_botao_da_folga.py:584-614`.
-- A inversão dos casos do detalhe é coerente com o corte. Os testes continuam exigindo o aceite, o encerramento das irmãs e o rollback pelo modal, acrescidos da recusa no detalhe. `app/chamados/tests/test_o199_botao_da_folga.py:179-224,305-330,362-373,414-438`.
-- A exclusão de `lido_dp_em` da fotografia das notas corresponde à escrita real da entrada do modal. `app/chamados/tests/test_o199_botao_da_folga.py:129-134`, `app/chamados/views.py:914-916`.
-
-Os três mutantes pedidos nos itens 2, 4 e 5 têm testes candidatos para matá-los. A execução vermelha dos mutantes, o RED contra a implementação anterior e os resultados da suíte inteira estão [nao verificado]. [nao verificado]
-
-## 9. Classes de reprovação
-
-| Classe | Resultado |
-|---|---|
-| Segundo juiz | O reconhecimento da folga, C6 e guarda da competência continuam reutilizando suas autoridades. `app/chamados/services/validacao.py:518-520,585,604`, `app/chamados/services/fio.py:1002` |
-| Segundo escritor | A validação, reabertura, silêncio e declaração continuam pelas portas existentes. `app/chamados/services/validacao.py:523-548,625-669` |
-| Relógio fora da borda | Os instantes dos carimbos e do silêncio são obtidos dentro do ato travado. `app/chamados/services/validacao.py:172,542,593-626` |
-| Derivação paralela | **B6.** A oferta visual deixa de reconhecer uma parte da recusa da escrita. `app/chamados/services/fio.py:480-494,1002-1003` |
-| Ordem das travas | A ordem individual permanece preservada, com a concorrência externa de B3 em fila. `app/chamados/services/validacao.py:831-845,599-603` |
-| Campo com dois significados | `aceite_de_folga` expressa a intenção do formulário. O código persistido comprova a natureza da resposta. `app/chamados/services/fio.py:986,1004-1006` |
-
-A seleção das irmãs exclui conversas. As portas examinadas de emissão de conversa usam escolhas próprias ou data e hora, e a emissão de perguntas de horário sem dia do turno é recusada. `app/ponto/services/veredito_celula.py:170-180`, `app/chamados/services/acoes_disputa.py:302-308`, `app/chamados/services/disputa_emissao.py:453-469,1547-1553`.
-
-## 10. Fila consolidada
-
-- **FILA 1 — B3.** Publicação concorrente do holerite e tranca concorrente. Produtores reais nas portas de publicação e aprovação. A última volta restringe o aceite, sem ampliar o intercalamento anterior. `app/holerite/management/commands/processar_lote_holerite.py:124-145`, `app/ponto/views.py:1393`, `app/chamados/services/validacao.py:585-667`. Dona indicada em `app/docs/BACKLOG.md:1414`.
-- **FILA 2 — B4.** Folga suprimida por férias. O produtor real é o agendamento de férias, que preserva a folga anteriormente lançada. O aceite de folga preexistente continua pulando a conferência da declaração. Defeito da base conforme o recorte, sem agravamento identificado pela última volta. `app/ferias/models.py:432-449`, `app/ponto/precedencia.py:558-580`, `app/chamados/services/validacao.py:591,615-667`.
-- **FILA 3 — Oferta da principal com impedimento de irmã.** A materialização produz pendência administrativa, e o clique de folga consulta todas as irmãs vivas. A Central consulta a pergunta selecionada. A recusa preserva o ato inteiro. `app/chamados/services/materializacao.py:1609-1610`, `app/chamados/services/validacao.py:604-614`, `app/chamados/services/fio.py:539-553`.
-- **FILA 4 — Recálculo ordinário após commit.** O aceite utiliza a porta de declaração que agenda o efeito mensal. Falha efetiva em produção [nao verificado]. `app/escala/folgas.py:466-467`, `app/ponto/portas/celula.py:1449-1462`, `app/ponto/services/fechamento.py:2385-2399`.
-- **FILA 5 — Consultas do detalhe por cartão.** Cada cartão chama a testemunha sem compartilhar o memo usado pelo modal e pela Central. `app/templates/chamados/partials/_pergunta_card.html:47`, `app/chamados/templatetags/chamados_tags.py:161-166`, `app/chamados/services/fio.py:533,583,710-711`.
-- **FILA 6 — Aviso do lote misto.** A porta retorna os avisos, porém a interface prioriza a contagem quando houve algum sucesso. `app/chamados/views_cobrar.py:226-235`, `app/templates/chamados/partials/_lista_chamados.html:156-167`.
-
-## 11. Aval x_3
-
-| Exigência | Resultado |
-|---|---|
-| (1) Última volta limitada ao recorte | Cinco alterações presentes. B6 permanece. `app/chamados/services/fio.py:480-494,986-1009`, `app/chamados/views.py:534`, `app/chamados/templatetags/chamados_tags.py:314`, `app/templates/chamados/partials/modal_fio.html:325` |
-| (2) Construção sobre a árvore da O121 e pouso posterior | Compatível com a dependência técnica da O121 e com a regra de ordem de pouso. Ancestralidade e pouso efetivo [nao verificado]. `app/docs/PROMPTS.md:3677,4179` |
-| (3) TELA-DO-COLAB-NAVEGADOR-V2 pode construir em paralelo | Despacho efetivo [nao verificado]. |
-| RED e mutantes | Cobertura estática dos três novos casos conferida. Execução [nao verificado]. |
-| Um verificador, inteira e Opus final | Este é o laudo desta volta. Demais execuções [nao verificado]. |
-| Preservação da competência entregue | O código distingue ato individual autorizado pela O121 de validação genérica e consulta os vetos existentes. Preservação efetiva do TXT e dos valores de produção [nao verificado]. `app/chamados/services/validacao.py:818-834`, `app/ponto/services/fechamento.py:2059-2074` |
-| Job do construtor, DESPACHO no RELATO e ausência de cancelamentos | [nao verificado]. |
-
-A lei de bloqueio e a regra de encerramento por teto constam em `CLAUDE.md:169-177,222-237`. O aval original resumido consta em `app/docs/PROMPTS.md:4184`. A conferência integral do novo aval contra seu registro em CORTES permanece [nao verificado].
-
-**Conclusão:** B1, o caminho de escrita de B2 e B5 foram corrigidos. B6 requer confirmação pela sessão, conforme a condição de encerramento prevista em x_3. `app/chamados/services/fio.py:433-443,480-494,986-1009`, `app/chamados/views.py:534`.
-
-Verificação exclusivamente estática. Hash, resultados dos ensaios, contagens de produção e recontagem após o aceite [nao verificado]. Nenhum arquivo foi criado, editado ou apagado.
-
-_6542 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6543 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
