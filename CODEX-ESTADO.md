@@ -1,7 +1,129 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 05:27** · publicado em **22/12/2026 05:27** (UTC-3)
+> Ultima resposta processada: **22/12/2026 05:29** · publicado em **22/12/2026 05:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 05:29 · sessao 249ec946de58 · - · - · origem=Ronald (tmux)
+
+RESUMO: achado | proximo: retirar D3 integralmente, com RED e mutante, na mesma volta | onde: bin/suite_impacto_host.sh:72
+
+## 1. Mesma classe? Sim.
+
+Regressão no contrato entre a bateria de host e seus consumidores.
+
+- **B1:** «repassa ao selo da CANDIDATA sem ver se ele conhece o argumento». Quebra do contrato de entrada. `x_1_laudo_p2.md:4`, `bin/suite_impacto_host.sh:49`.
+- **B2:** «imprime PROVA-POR-ENTRADA no meio da bateria». Quebra do contrato de saída, transformando vermelho em infra. `x_2_laudo_p3.md:4`, `bin/volta_intermediaria.sh:24`.
+
+O LACO dispara também pelo critério original de mesmo arquivo e contagem de bloqueios 1 → 1. `CLAUDE.md:216-227`.
+
+## 2. ENTRADA-DE-OBRA (2) — impacto medido
+
+| Medição | Minutos de VM | Fonte |
+|---|---:|---|
+| Volta cl2, 142 selos verdes | 94,50 | `app/docs/RELATO.md:1899` |
+| Bateria cb1c, 143 selos verdes, carga 2,32 | 48,33 | `app/docs/RELATO.md:989` |
+| Censo da base, carga 8,5 | 6,49 | `app/docs/RELATO.md:1473` |
+| Censo c420 abandonado, carga 16 | 10,03 | `app/docs/RELATO.md:1473` |
+
+O acionamento alcança inclusive mudanças exclusivamente documentais. A pr7 sofreu três quedas pelo teto do censo após regeneração de `app/docs/MAPA.md`. `bin/suite_impacto.py:199-218`, `app/docs/RELATO.md:1362`.
+
+- Frequência geral registrada em levantamento anterior: 60 voltas em oito dias, equivalentes a 7,5/dia. `app/docs/RELATO.md:8493`.
+- Frequência diária das voltas que acionam especificamente a bateria de host: **[nao verificado]**.
+- Economia efetiva da PROVA-POR-ENTRADA por volta: **[nao verificado]**.
+
+## 3. Teto e consumo
+
+- **Teto:** uma volta e 420 s para o selo. `x_4_aval_0845.txt:4`, `x_4_aval_0845.txt:6`, `app/docs/PROMPTS.md:4161`.
+- O BACKLOG registra a fatia no tempo 2. A meta de 200 s pertence à SELOS-LENTOS-CENSO-300. `app/docs/BACKLOG.md:3008`.
+- **Consumo demonstrado:** uma volta aberta, zero voltas executadas e concluídas. A volta_p1 foi cancelada ainda na fila, antes de começar. `app/docs/RELATO.md:1492-1499`.
+
+As duas leituras antecipadas acionam o LACO, porém integram a mesma volta. O brief p3 declara expressamente essa continuidade e o rito define a bateria antes do verificador. `x_3_brief_p3.md:2`, `CLAUDE.md:150-154`, `CLAUDE.md:216-227`.
+
+Execução posterior da bateria desta fatia **[nao verificado]**.
+
+## 4. Decisão
+
+**DECIDIDO PELA LEI L-081 E ENTRADA-DE-OBRA (5): RETIRAR D3 | contestavel.** `app/docs/LEIS.md:110`, `CLAUDE.md:278-281`.
+
+D3 nasceu da fila do primeiro laudo. O aval exige a identificação do commit que serviu de prova, registrada pelo resumo do censo. `x_1_laudo_p2.md:11`, `x_3_brief_p3.md:11`, `x_4_aval_0845.txt:2`. [nao verificado]
+
+Retirar D3 é a cura mais restritiva em escopo e a mais simples em comportamento. Guardar o motivo em variável produziria um diff menor, mantendo a funcionalidade adicional. `app/docs/LEIS.md:110`, `CLAUDE.md:179-184`.
+
+**A retirada volta exatamente à saída da main? Não.** Recupera o contrato do prefixo vermelho. A saída verde continua trazendo o resumo do censo seguido de `SELOS HOST: N verde(s)`, conforme necessário à prova e ao recibo integral. `bin/suite_impacto_host.sh:54-67` da cópia, `bin/suite_impacto_host.sh:65-87` em x_5.
+
+## 5. Censo fechado dos leitores encontrados
+
+| Leitor | Efeito da saída nova |
+|---|---|
+| `bin/volta_intermediaria.sh:18-28` — `_roda_host` | B2 confirmado estaticamente. O motivo antecipado quebra o prefixo exigido para rc 1. |
+| `bin/volta_intermediaria.sh:84-107` | Outro efeito possível de D3: um caminho contendo ` <- ` pode inflar a contagem de labels. O veredito é calculado pelo rc. |
+| `bin/suite_impacto.py:302-306` | Repassa diagnóstico ao stderr e julga pelo rc. |
+| `bin/vizinhos_da_volta.py:27-33` | Repassa o resultado do seletor. |
+| `bin/suite.sh:267-283` | Separa diagnóstico em `.porque` da seleção de labels pelo stdout. |
+| `bin/tests/test_censo_antes_da_vaga.sh:248-277` em x_5 | Exige resumo integral, contagem de selos verdes e identidade da árvore. D3 fica fora dos prefixos reconhecidos. |
+| `bin/tests/test_censo_antes_da_vaga.sh:294-343` em x_5 | Vincula recibos ao pouso colhido e à árvore certificada. |
+| `bin/acorda.py:82`, `bin/rc_sem_colher.py:219-221,313-315` | Leitores genéricos de rc dos recibos. |
+
+Testemunhas existentes do contrato:
+
+- `bin/tests/test_suite_impacto.py:957-1043`.
+- `bin/tests/test_suite_impacto_host_mundo.sh:132,351-359`.
+- `bin/tests/test_volta_intermediaria_rc.sh:54-77`.
+
+**Outro achado:** o resumo integral e o resumo por prova são distinguíveis pelos campos `mutantes_executados` e `mutantes_por_prova`, enquanto `SELOS HOST: N verde(s)` sozinho é indistinguível. O lançador externo de pouso mencionado na fila 4 de x_1 precisa ser conferido. Sua implementação está **[nao verificado]**. `bin/tests/test_censo_antes_da_vaga.sh:262-277` em x_5.
+
+Há ainda uma regressão estática na fixture `test_ocasiao_positiva_so_no_censo_da_volta`. Ela espera receber o argumento positivo, embora o selo fictício careça do ramo que D1 passou a exigir. `bin/tests/test_suite_impacto.py:707` em x_5, `bin/suite_impacto_host.sh:48-51` em x_5.
+
+## 6. Patch exato proposto
+
+Sobre a p3 fornecida em x_5.
+
+**A. Executor — `bin/suite_impacto_host.sh:72`**
+
+```diff
+-          'PROVA-POR-ENTRADA: '*) printf '%s\n' "$linha" ;;
+```
+
+Preservar a captura de `resumo_censo` e sua publicação após todos os selos verdes. `bin/suite_impacto_host.sh:65-87` em x_5.
+
+**B. Porteiro — retirada integral de D3**
+
+No hunk `+118,849` de `bin/tests/test_censo_antes_da_vaga.sh` em x_5:
+
+- Excluir `sem_dispensa`, o parâmetro `diagnostico` e a função local `diferente`. Substituir os retornos de `diferente(...)` por `False` e os de `sem_dispensa(...)` por `""`.
+- Excluir a variável acumuladora `motivo` de `certificado` e suas atribuições.
+- Retirar `diagnostico=diagnostico` das chamadas e `diagnostico=True` da chamada de `decidir` no `__main__`.
+- Excluir `fixture_motivo`, `caso_motivo`, suas chamadas, o mutante `sem-motivo` e os imports exclusivos desses casos.
+- Atualizar as âncoras textuais dos mutantes `dispensa-sempre`, `executa-sempre` e `motivo-final` às assinaturas resultantes. Preservar suas testemunhas.
+
+As comparações e condições de dispensa de D1/D2 permanecem exigidas pelo aval. `x_4_aval_0845.txt:2-4`.
+
+**C. RED e mutante**
+
+- Substituir `_motivo_integral` e seu mutante de presença obrigatória do motivo pelo teste de preservação do contrato de saída. `bin/tests/test_suite_impacto_host_mundo.sh:429` em x_5.
+- Na fixture Python, acrescentar o ramo real `0/|1/--volta-intermediaria)` que D1 reconhece. `bin/tests/test_suite_impacto.py:707` em x_5.
+- Selo fictício do censo emite motivo e resumo integral, sai 0. `test_z_vermelho.sh` sai 1.
+- Pela porta real `volta_intermediaria.sh --somente-host <wt> --volta-intermediaria`, exigir rc 1 e saída iniciada por `SELOS HOST: test_z_vermelho.sh vermelho`. Sem o selo vermelho, exigir rc 0, resumo integral e contagem verde, sem motivo. [nao verificado]
+- **Mutante:** reinserir exatamente a linha removida em A. A testemunha deve cair por rc 71 no cenário vermelho.
+
+O RED atende à condição de classificação de `bin/volta_intermediaria.sh:24`.
+
+**Testes a rodar na mesma volta** [nao verificado]
+
+```bash
+SO_CASOS=casos_porteiro bash bin/tests/test_censo_antes_da_vaga.sh
+bash bin/tests/test_suite_impacto_host_mundo.sh
+bash bin/tests/test_volta_intermediaria_rc.sh
+bash bin/tests/test_suite_impacto.sh
+```
+
+Também `bash -n` nos arquivos shell tocados, conforme `x_3_brief_p3.md`. Depois, bateria intermediária, verificador e portões integrais previstos no aval. `CLAUDE.md:150-154`, `app/docs/PROMPTS.md:4161`.
+
+LEI-AKITA proposta — `juizes novos=0 padrao=n/a (instrumento)`. `app/docs/LEIS.md:146`.
+
+**Perguntas de lei: 0.** A lei resolve a redução de escopo. `CLAUDE.md:231-236`, `app/docs/LEIS.md:110`.
+
+Nenhum arquivo foi escrito. Resultado do RED, mutante, testes e economia após a retirada **[nao verificado]**. [nao verificado]
 
 ## 22/12 05:27 · sessao 25eb23bdfaf2 · - · - · origem=Ronald (tmux)
 
@@ -2183,217 +2305,4 @@ O mensal arredonda cada rubrica a duas casas decimais de hora. A diferença entr
 
 Leitura exclusivamente da cópia e dos anexos. Sem alterações de arquivos.
 
-## 22/12 04:14 · sessao a74bc91974c8 · O121 · leitura · origem=Code
-
-RESUMO: vermelho | proximo: reduzir: t11 fecha as portas avulsas e retira a migracao D22 e o calendario parcial | onde: app/ponto/services/fechamento.py:2068
-
-## 1. Quanto afeta e caso de origem
-
-| Medida | Evidência |
-|---|---|
-| 959 dias | Universo registrado no aval. `app/docs/PROMPTS.md:4179` |
-| 239 colaboradores | Informados pelo laudo t9, x_1 §8. Medição pela função real [nao verificado]. |
-| Colaboradores e dias por competência e causa | [nao verificado] |
-| Minutos por competência | [nao verificado] |
-| Quantos permanecem retidos depois da t10 | [nao verificado] |
-| Estratificação com zero falsos positivos e negativos, conferida na competência anterior | [nao verificado] |
-
-A dimensão informada justifica examinar a cura estrutural. Falta a medição necessária para aplicar conclusivamente o limite de dez colaboradores por competência. `app/docs/CORTES.md:757,927`
-
-**CASO-DE-ORIGEM:** empresa 2, competência 11/2026, validar a hora e definir a folga das duas pessoas retidas, refazer seus gravados, incluí-las no segundo TXT e conservar o conteúdo e o hash do primeiro TXT e o gravado das demais pessoas. Há três reproduções construídas desse contrato. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:139,142,147,299-354`
-
-**Melhorou em produção? [nao verificado].** Os três testes de origem não aparecem entre os vermelhos fornecidos em x_4. O resultado individual deles, os quatro testes pulados e a sonda de remedida estão [nao verificado]. [nao verificado]
-
-O caso de origem continua sendo portão para a próxima volta e para o pouso. `app/docs/CORTES.md:768`
-
-## 2. Teto
-
-**Não encontrei teto escrito especificamente para GERAR-TXT-NAO-FECHA** nos registros indicados. `app/docs/BACKLOG.md:1413`, `app/docs/PROMPTS.md:4179`
-
-O x_1 propõe onze voltas e menciona apetite de três verificações. A existência desse segundo limite no aval reproduzido está [nao verificado].
-
-**Proponho onze voltas totais para esta fatia, contando as dez consumidas.** Uma última construção concentra a conservação dos fechados, a classe oferta/escrita e a certificação das portas avulsas. Se reprovar novamente, aplica-se o encerramento ou a redução ao que estiver integralmente certificado. `app/docs/CORTES.md:927`, `CLAUDE.md:162-172`
-
-## 3. Decisão de escopo
-
-**DECIDIDO PELA LEI L-002, L-123 e ENTRADA-COM-APETITE-V2 — reduzir | contestável.** `app/docs/LEIS.md:60,146`, `app/docs/CORTES.md:927`
-
-O gatilho por classe procede. B1 da t8 e D39 da t9 apresentam a mesma divergência de autoridade entre oferta e confirmação. F3 da t8 e D38 da t9 apresentam a perda da informação sobre dias recusados. `app/chamados/services/tarefa_do_dia.py:613-623`, `app/ponto/views.py:1678`, `app/ponto/services/justificativa.py:380-384`, `app/ponto/services/declarar_dia.py:219-225,263-277`
-
-### Fatia 1/3 — candidata ao pouso após t11 [nao verificado]
-
-| Porta | Contrato a completar |
-|---|---|
-| Resolver horário avulso | Validar, corrigir, devolver e encerrar silêncio pela porta existente. `app/ponto/services/veredito_celula.py:290-335` |
-| Duas escritas DP | Aprovar justificativa e materializar saída, com F6 por competência. `app/ponto/services/justificativa.py:380-384,754-760` |
-| Trabalhou avulso e flip | D31 completa, incluindo oferta, juiz do turno, relavra e atomicidade. `app/ponto/services/veredito_celula.py:521-599`, `app/ponto/services/flip_batida.py:39-101` |
-| Folga avulsa pelo chat | Dia declarado e rejulgamento dos extras permitidos, com recusas visíveis. `app/ponto/services/declarar_dia.py:195-225`, `app/escala/folgas.py:403-432` |
-| Troca integralmente permitida de calendário | Oferta e confirmação com o mesmo alcance, sem efeitos sobre competências protegidas. `app/escala/folgas.py:102-172`, `app/colaboradores/services/vinculo.py:510-551` |
-| Feriado vira trabalho | Oferta e escritor existentes alinhados. `app/colaboradores/services/calendario.py:840-845`, `app/ponto/views.py:3705-3713` |
-| Revisão C13 | Lista e confirmação lendo os mesmos verbos. `app/ponto/services/par_relampago_na_lista.py:397-398,445-458` |
-| Listas administrativas e gaveta da retenção | Publicar exclusivamente destinos efetivamente utilizáveis. `app/chamados/services/tarefa_do_dia.py:932-993,1053-1074` |
-
-O Plano de Folgas é uma saída existente com aval próprio, inclusive para correção de cadastro em competência entregue. Seus selos distinguem holerite sem TXT e competência guardada. A autorização da O121 não se propaga para esse contrato. `app/docs/CORTES.md:737`, `app/escala/tests/test_folga_alcanca_o_dia.py:185,239,267`
-
-### Fatia 2/3 — D22 integral
-
-Retirar a migração inteira da D22:
-
-- Central, incluindo validação, aceite de folga e aprovação individual de exceção. `app/chamados/services/acoes_disputa.py:27`, `app/chamados/services/validacao.py:516,759,815`, `app/chamados/services/acoes_chamado.py:46`
-- Vínculo geral, regeneração passada, futura e pós-vínculo. `app/colaboradores/services/vinculo.py:358-373`
-- Cobrança humana e seus efeitos no cartório. `app/chamados/services/cobrar_dia.py:41`, `app/ponto/services/cartorio.py:1427,1683`
-
-A Central conserva sua autorização legada. A lista administrativa deve usar a ação avulsa existente no calendário quando esta estiver efetivamente disponível. Para os demais verbos, conserva-se a recusa ou indicação de indisponibilidade. `app/chamados/services/tarefa_do_dia.py:947-950,1053-1074`, `app/colaboradores/services/calendario.py:126-132`
-
-O aceite de folga da Central já possui interseção registrada com a O199-DEVOLVE-O-BOTAO-DA-FOLGA. A execução dessa parte respeita a ordem e o contrato daquela obra. `app/docs/BACKLOG.md:2943`
-
-### Fatia 3/3 — calendário parcial
-
-Retirar a aplicação parcial quando o plano mistura dias permitidos e protegidos. A oferta e o POST precisam recusar conjuntamente essa modalidade antes de salvar o calendário global do vínculo. `app/escala/folgas.py:158-172`, `app/colaboradores/services/vinculo.py:510-516`
-
-Essa redução deixa B3 como dívida explícita da modalidade parcial. Seu fechamento futuro exige conservação da foto fechada, aplicação da fase sobre a foto composta e proteção contra reconciliação posterior pelo cron. `app/escala/folgas.py:163-169,283-298`, `app/escala/management/commands/lavrar_foto_folgas.py:164-170`
-
-**D33 e a proteção do escritor automático permanecem na t11.** Mesmo uma troca integralmente permitida pode atualmente invalidar mensais de outras competências pelo signal. `app/escala/signals.py:138-146`, `app/ponto/services/fechamento.py:2056-2068`
-
-As fatias 2/3 e 3/3 ficam registradas como saldo estrutural. Sua abertura exige a própria medição, teto e conferência de dependências. `CLAUDE.md:168-172`, `app/docs/CORTES.md:867-872,927`
-
-## 4. Censo da classe D38/D39
-
-### Divergências que a t11 precisa fechar
-
-| Oferta ou resposta | Escrita correspondente e divergência |
-|---|---|
-| Aprovar no painel DP, `app/ponto/views.py:1678` e `app/templates/ponto/partials/painel_justificativa.html:51-62` | A escrita consulta `conferir_f6=j.saida_informada is not None`. `app/ponto/services/justificativa.py:380-384` |
-| GET de materializar saída, `app/ponto/views.py:3350` | Omite a F6 já determinável para o próprio turno. O POST consulta também o instante informado. `app/ponto/services/justificativa.py:754-760` |
-| Flip no calendário, `app/templates/colaboradores/partials/_calendario_grade.html:141` | Oferta depende da permissão genérica. O escritor consulta fechos e F6 antes e depois da mudança de geometria. `app/ponto/services/flip_batida.py:47-58,84-89` |
-| Flip na fila humana, `app/ponto/views.py:3560-3562`, `app/templates/ponto/flip_fila.html:17` | Segunda oferta do mesmo escritor, igualmente sem o impedimento conhecido. |
-| Trabalhou no Resolver, `app/colaboradores/services/calendario.py:148-165`, `app/templates/ponto/partials/_veredito_dia.html:54` | A oferta verifica a tranca do acervo. O escritor verifica também os demais fechos e F6 das marcas envolvidas. `app/ponto/services/veredito_celula.py:521-527` |
-| Declaração de folga pelo chat, `app/core/views_ia.py:801` | Os dias extras recusados ficam em `acoes`, que a frase omite. `app/ponto/services/declarar_dia.py:219-225,263-277` |
-| Troca de calendário, `app/colaboradores/services/vinculo.py:530-541` | A chamada direta de regeneração não coleta `barrados`. A resposta reúne apenas plano e extras. |
-| Extensão futura do calendário, `app/colaboradores/services/vinculo.py:549-551` | Sincronização filtra dias protegidos e devolve somente quantidade. `app/escala/folgas.py:819-846` |
-| Destinos administrativos de VALIDAR/DECIDIR, `app/chamados/services/tarefa_do_dia.py:932-993` | Publicam a Central, cuja testemunha permanece legada. `app/chamados/services/fio.py:458-473,534-539` |
-| Publicação direta e vigente da retenção, `app/folha/portas_retencao.py:304,344,392` | Todos esses caminhos precisam receber a mesma decisão de disponibilidade do destino, inclusive a serialização que chama `_ofertas_da_retencao` diretamente. |
-
-Há ainda duas fronteiras de resposta e escrita na D31:
-
-- O ramo de dia já perfeito pode prosseguir para o fechamento do fio sem passar pela composição consultada no plantio. Deve consultar os impedimentos do ato antes de qualquer escrita protegida. `app/ponto/services/veredito_celula.py:445,521,587`
-- A relavra pode levantar `RuntimeError` por ausência de lavra. Os POSTs tratam retornos ordinários. A recusa precisa chegar ao envelope existente após o rollback. `app/ponto/services/fechamento.py:2278-2290`, `app/ponto/views.py:3495-3497,3621-3631`
-
-### Consumidores conferidos
-
-- Resolver horário, testemunha e plantio compartilham a composição F6. `app/colaboradores/services/calendario.py:126-132`, `app/chamados/services/validacao.py:823-825`, `app/chamados/services/materializacao.py:942-949,1043-1069,1710-1746`
-- Feriado vira trabalho compartilha a oferta da própria grade e a composição. `app/ponto/views.py:3705-3713`, `app/ponto/portas/celula.py:767`
-- Revisão C13 compartilha `verbos_do_sinal`. `app/ponto/services/par_relampago_na_lista.py:305-365,397-398,445-458`
-- Plano de Folgas devolve as recusas pelos retornos individuais e coletivos. `app/escala/views_plano_folgas.py:172-176,245-254`
-
-A tranca do acervo do Resolver já participa tanto da oferta quanto do POST. O selo de toque O44 sem TXT em `test_o121_gerar_txt_nao_fecha.py:474-487` exerce diretamente `validar_pergunta`, uma entrada distinta. Preservar os contratos das respectivas portas. `app/chamados/juizes.py:1092-1106`, `app/ponto/services/veredito_celula.py:266-271`
-
-Exaustividade dinâmica dos chamadores e reprodução dos contraexemplos [nao verificado].
-
-## 5. Vermelhos novos da t10
-
-O controle fornecido registra 16 falhas e quatro erros. Os oito vermelhos adicionais pertencem aos selos abaixo. `x_4_vermelhos_t10.txt` (anexo).
-
-### Origem comum
-
-| Sítio | Cura pela autoridade existente |
-|---|---|
-| `app/ponto/services/flip_batida.py:76` | `app/ponto/turnos.py::dia_do_turno_da_batida`, linha 3070, inclusive para marca sem turno reclamante. |
-| `app/ponto/services/flip_batida.py:90-93` | `app/ponto/turnos.py::julgar_evento_da_batida`, linha 3246, e `::dias_do_salvamento`, linha 3288, para todos os dias afetados. |
-| `app/ponto/services/veredito_celula.py:529,538` | `app/ponto/turnos.py::dia_do_turno_da_celula`, linha 3099, e os dias julgados pelo evento da batida. A competência civil do instante passa por `app/ponto/services/fechamento.py::competencia_do_fato`, linha 1979. |
-
-O instante civil continua necessário à F6 da outra competência na virada. A obtenção dos dias de turno e a deduplicação das competências devem respeitar essas autoridades. `app/ponto/services/fechamento.py:2038-2053`, `app/docs/LEIS.md:119`
-
-| Vermelho | Classificação |
-|---|---|
-| `test_a_classificar_publicado_sem_entrar_como_criterio_amplo` | Registro `CLASSIFICAR`, remedir após a cura de produto. `app/core/tests/test_medida_turno_do_par.py:306,616` |
-| `test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit` | Produto. `app/core/tests/test_medida_turno_do_par.py:518` |
-| `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` | Produto. `app/core/tests/test_medida_turno_do_par.py:548` |
-| `test_MORDE_candidato_amplo_novo_e_publicado_sem_travar_a_catraca` | Produto. `app/core/tests/test_medida_turno_do_par.py:768` |
-| `test_MORDE_chamada_morta_no_juiz_exige_registro_da_composicao` | Produto. `app/core/tests/test_medida_turno_do_par.py:625` |
-| `test_MORDE_numero_curado_pede_registro_no_mesmo_commit` | Produto. `app/core/tests/test_medida_turno_do_par.py:907` |
-| `test_registro_por_sitio` | Produto nas derivações novas. Atualizar somente o registro residual J/P/E fundamentado. `app/ponto/tests/test_contract_no_batida_date.py:143-148,431-437` |
-| `test_selo_turno_sem_derivacao_nova` | Produto. `app/chamados/tests/test_e3_c8c_sem_banco.py:153-164` |
-
-**Teto da catraca: 47 derivações.** Depois da cura, registrar os números e sítios efetivamente medidos no mesmo commit. `app/core/tests/test_medida_turno_do_par.py:131-132,191,249,480-486`
-
-Número resultante [nao verificado].
-
-## 6. Contrato t11
-
-### D41 — Redução efetiva
-
-Retirar D22 e aplicação parcial de calendário nos limites da seção 3, incluindo as respectivas ofertas. Conservar o caminho integralmente permitido, inclusive escolha do calendário padrão e extensão futura.
-
-**RED:** GET do painel e POST de calendário misto, com opção explícita e padrão. Recusa datada, igualdade integral do vínculo, fotos, células e mensais. Repetir com tranca+TXT, holerite e guarda. Manter os positivos de calendário integral. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:147-167,169-250`
-
-### D42 — D33 e proteção automática da foto
-
-Corrigir `invalidar_previsto` no escritor existente, com o alcance efetivo do ato. Preservar os mensais protegidos e os mensais alheios ao ato. Manter a ordem empresa → colaborador → vínculo. `app/ponto/services/fechamento.py:2056-2068`, `app/colaboradores/services/vinculo.py:493-516`
-
-Proteger a foto automática na origem, preservando a natureza aditiva do cron e as folgas manuais. `app/escala/folgas.py:247-298`, `app/escala/management/commands/lavrar_foto_folgas.py:91-125,164-170`
-
-**RED:** fotografia integral antes/depois, inclusive competência protegida fora do mês editado, seguida do comando real. Dia ausente e foto de origem anterior permanecem conservados. Manter os contratos legados do invalidadores. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:193-222`, `app/escala/tests/test_foto_folga_continua.py:125-155,199-207`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:149-189`
-
-### D43 — D38, resposta completa
-
-Propagar cada recusa de plano, regeneração direta, extras e extensão futura até a resposta existente. O chat conserva o sucesso da declaração realizada e publica data e motivo dos dias recusados. `app/ponto/services/declarar_dia.py:219-225,263-277`, `app/colaboradores/services/vinculo.py:530-551`
-
-**RED:** POST real de declaração em mês que sai do defeito, com extra protegido. Exigir data e motivo na frase recebida, além da conservação do dia recusado. Estender à resposta JSON/HTMX do calendário. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:740-765,224-229`
-
-### D44 — D39, mesma oferta e mesma escrita
-
-Aplicar a composição existente às ofertas identificadas na seção 4, com o mesmo contexto e dados conhecidos. Distinguir a informação disponível no GET daquela que somente chega com o horário ou a simulação da confirmação.
-
-**RED:** GET e POST nas duas portas DP, nos dois botões de flip e no Trabalhou. Virada 20–21, competência 11 com TXT, competência 12 aprovada sem TXT. Ambos os pontos de entrada exibem o impedimento conhecido e conservam o gravado. `app/ponto/tests/test_resolver_f1a.py:754,810,871,917`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:576-660`
-
-### D45 — D31 e os oito selos novos
-
-Ler os juízes existentes dos dias julgados. Conferir todas as competências afetadas, inclusive quando a alteração de uma marca desloca o turno de outra. Garantir rollback integral nas recusas, inclusive falha da relavra, e devolvê-las pelo envelope existente. `app/ponto/turnos.py:3246-3293`, `app/ponto/services/veredito_celula.py:565-599`
-
-Conferir também o pós-veredito, que reapura o intervalo e grava `FuroDiario`. Excluir efeitos sobre dias protegidos pela autorização desta fatia. `app/ponto/views.py:3634-3637`, `app/colaboradores/services/pos_vinculo.py:72-91`
-
-**RED:** caso de mudança de associação de outra PK, dia já perfeito com fecho protegido, falha do mensal e virada com segunda competência vetada. Selar lote e flip automático sem a autorização avulsa. `app/ponto/tests/test_resolver_f1a.py:786,810,828,843,871`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:501,518,544`
-
-### D46 — D34 e D40
-
-Construir o caso administrativo real de ausência aprovada e fato incompatível, sem perguntas vivas do colaborador. A fixture atual deixa perguntas faltantes e, pela precedência, recebe `colab`. `app/chamados/services/tarefa_do_dia.py:376-383,827-852`
-
-Explicitar o contexto dos consumidores de `_carga`. Retenção administrativa usa a autorização avulsa pertinente, produtor de pautas e avisos conservam o contexto legado. `app/folha/fora_da_folha.py:67,242,349`, `app/ponto/services/pautas_dos_discordantes.py:85-95`
-
-**RED:** ação administrativa antes/depois do TXT, com destino realmente executável pelo POST. Comparar calendário, lista e gaveta. Selar também a seleção do produtor de pautas. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:788-805`, `app/ponto/tests/test_o320_pauta_dos_discordantes.py:73-98`
-
-### D47 — D35
-
-Reusar a leitura da foto e das origens gravadas. `app/escala/folgas.py:127-130,194-207`
-
-**RED:** preservar o selo de uma consulta por calendário/mês e o teste de crescimento do custo. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:208-250`
-
-### D48 — D36
-
-Completar o dublê de relógio com `is_naive`, conforme o molde existente. `app/chamados/tests/e3_lu3_apoio.py:45-47`, `app/ponto/tests/test_resolver_f1a.py:75`
-
-**RED:** os quatro erros de grade do controle fornecido, mantendo as asserções originais. `app/ponto/tests/test_resolver_f1a_grade.py:179-202`
-
-### ARQUIVOS
-
-Escopo proposto de escrita, agrupado pelas decisões acima.
-
-| Grupo | Arquivos |
-|---|---|
-| D41–D43 | `app/escala/folgas.py`, `app/escala/signals.py`, `app/escala/management/commands/lavrar_foto_folgas.py`, `app/colaboradores/services/vinculo.py`, `app/colaboradores/views.py`, `app/ponto/services/fechamento.py`, `app/ponto/services/declarar_dia.py`, `app/core/views_ia.py` |
-| D44–D45 | `app/ponto/views.py`, `app/ponto/services/flip_batida.py`, `app/ponto/services/veredito_celula.py`, `app/colaboradores/services/calendario.py`, `app/colaboradores/services/pos_vinculo.py`, `app/templates/colaboradores/partials/_calendario_grade.html`, `app/templates/ponto/flip_fila.html`, `app/templates/ponto/partials/_veredito_dia.html` |
-| D46–D47 | `app/folha/fora_da_folha.py`, `app/folha/portas_retencao.py`, `app/folha/retrato_folha.py`, `app/chamados/services/tarefa_do_dia.py`, `app/ponto/services/pautas_dos_discordantes.py` |
-| Selos | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py`, `app/ponto/tests/test_resolver_f1a.py`, `app/ponto/tests/test_contract_no_batida_date.py`, `app/core/tests/test_medida_turno_do_par.py`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py`, `app/escala/tests/test_foto_folga_continua.py`, `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py`, `app/ponto/tests/test_o320_pauta_dos_discordantes.py`, `app/folha/tests/test_os6_fio_unico_sem_banco.py`, `app/chamados/tests/e3_lu3_apoio.py` |
-
-### leitores:
-
-- Fechos e competência do fato: `app/folha/export.py:668,709`, `app/ponto/services/fechamento.py:1979,2007`, `app/ponto/janelas.py:87-105`.
-- Dia do turno e efeitos de mudança: `app/ponto/turnos.py:3070,3099,3246,3288`.
-- Calendário e foto: `app/escala/folgas.py:102,194,795`, `app/colaboradores/views.py:321-327`.
-- Oferta das ações: todos os sítios censados na seção 4.
-- Contexto administrati
-
-[truncado em 20000 de 22673 caracteres]
-
-_6405 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6406 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
