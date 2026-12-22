@@ -1001,6 +1001,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 23:55 colhido O121 construtor_t6/r.rc (23:51 rc=0): nove vermelhos curados (7 cenarios, 2 catracas), nenhuma porta nova; commit 8cc12ce5a so na copia. Comp 11 x gabarito: 319 no TXT, 203 no gabarito, 142 pares iguais; divergentes 0025 75, 0200 32, 0243 71, 8069 82, 8792 22, 0284/0251/0286 10 (so no holerite); 15 linhas do gabarito sem par de nome
 - 03:23 DIA-DA-BATIDA-JUIZ-UNICO: fatos4_comp12b (sonda em prod, so leitura): nos 5 dias medidos (727 25/11; 922 15/12 e 20/12; 220 19/12; 474 17/12) a batida da hora prevista de saida, depois da meia-noite, ficou no dia seguinte: 727 26/11 00:00 (previsto 00:00), 922 16/12 07:09 e 21/12 07:05 (previsto 07:00), 220 20/12 07:00 (previsto 06:00), 474 18/12 01:00 (previsto 01:00). O turno fecha antes da hora e o dia sai furo. Hipotese, a conferir no DIFF da jgb3 (comp 12) antes de por na lista do DP: e a classe da DIA
 - 04:21 colhido INTERVALO-PRE-ASSINALADO-CONTRATO leitura_diff_teto1/r.rc (04:19 rc=0): o portao do aval passou (9 pessoas, so 8069, so para baixo); a meta de 797 nao: 813 min, por 15,86 min de col87 13/12 e col865 21/11. Quatro dos dez dias da 11 sao feriado, fora por texto do aval. Nos outros a guarda exata nao se prova lendo; sonda na sombra roda a funcao real e anota a linha (guarda_dos_dias)
+- 11:43 colhido PIRAMIDE-DOS-JUIZES construtor_p5/r.rc (11:41 rc=0): uma linha, commit 9148e53a3; copia de medida em wt-piramide-juncao-p5 e os dois selos tocados em selos_p5. A volta completa espera a fila da sombra drenar, para a VM ficar so dela
 - 11:39 colhido PARA-O-TESTE-DA-PIRAMIDE-2112-1340 r.rc (11:39 rc=0): conferencia verde; a parada de 21/12 era temporaria e a ordem de hoje permite construtor. Recibo gravado e PIRAMIDE-DOS-JUIZES p5 relancada no Codex
 - 11:37 colhido PIRAMIDE-DOS-JUIZES construtor_p5/r.rc (11:37 rc=2): recusa na porta, Codex nao chamado: o aval PARA-O-TESTE-DA-PIRAMIDE-2112-1340 nunca foi conferido. DESPACHO PIRAMIDE-DOS-JUIZES: conferencia do aval, inclusive se a ordem de hoje permite construtor novo -> Codex verificador; a p5 so relanca com ela verde
 - 11:37 O121 recorte_mut_j3: o M141 nao vale como mutante: so troca o escape do acento pela letra, a regra e a mesma, e o modulo nem importa (SyntaxError de encoding). Sai da conta e vai nomeado no pedido ao opus
@@ -17448,6 +17449,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**22/12 11:43:40 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:512842df68 (1387 car., na trilha privada)
 
 **22/12 11:37:17 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:659bc92065 (45 car., na trilha privada)
 
