@@ -1,7 +1,150 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 04:14** · publicado em **22/12/2026 04:14** (UTC-3)
+> Ultima resposta processada: **22/12/2026 04:19** · publicado em **22/12/2026 04:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 04:19 · sessao 8f82df674484 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado | proximo: conferir o carimbo de elegibilidade dos dois dias da comp 12 | onde: app/ponto/motor_calculo_v2.py:1153
+
+**O portão do DIFF passou. A meta financeira ficou 15,86 minutos aquém da lista.** O dado permite explicar quatro exclusões por feriado. As outras oito dependem de fatos que os anexos não apresentam. `app/docs/CORTES.md:955-957`, `x_4_regua.txt:1-20`.
+
+## 1. Os 12 dias que não caíram
+
+| Comp. | Colaborador | Dia | Queda esperada (min) | Causa |
+|---|---|---|---:|---|
+| 12 | col87 | 13/12 | 5,54 | Domingo, sem HE. Guarda efetiva [nao verificado]. `app/ponto/motor_calculo_v2.py:1161-1201` |
+| 12 | col865 | 21/11 | 10,30 | Borda de feriado. Guarda efetiva [nao verificado]. `app/ponto/motor_calculo_v2.py:1179` |
+| 11 | col87 | 25/10 | 4,66 | Domingo, sem HE. Elegibilidade [nao verificado]. `app/ponto/motor_calculo_v2.py:1074-1078` |
+| 11 | col87 | 27/10 | 58,33 | Trabalhado lavrado inferior ao da lista. Elegibilidade [nao verificado]. `app/ponto/motor_calculo_v2.py:1398` |
+| 11 | col87 | 30/10 | 60,62 | Mesmo caso, com intrajornada indenizada. Guarda efetiva [nao verificado]. `app/ponto/motor_calculo_v2.py:3672-3692` |
+| 11 | col87 | 31/10 | 63,85 | Mesmo caso. Guarda efetiva [nao verificado]. `app/ponto/motor_calculo_v2.py:3672-3692` |
+| 11 | col87 | 15/11 | 4,74 | **Feriado.** HE 100% de feriado registrada. `app/ponto/motor_calculo_v2.py:1179-1180` |
+| 11 | col327 | 15/11 | 50,40 | **Feriado.** Mesma exclusão. `app/ponto/motor_calculo_v2.py:1179-1180` |
+| 11 | col522 | 02/11 | 14,93 | **Feriado.** Mesma exclusão. `app/ponto/motor_calculo_v2.py:1179-1180` |
+| 11 | col865 | 22/10 | 15,91 | Trabalhado lavrado inferior ao da lista. Guarda efetiva [nao verificado]. `app/ponto/motor_calculo_v2.py:1398` |
+| 11 | col865 | 19/11 | 14,76 | Borda de feriado. Guarda efetiva [nao verificado]. `app/ponto/motor_calculo_v2.py:1179` |
+| 11 | col933 | 20/11 | 3,18 | **Feriado.** Mesma exclusão. `app/ponto/motor_calculo_v2.py:1179-1180` |
+
+Dados da tabela em `x_5_dias_que_nao_cairam.txt:1-12` e `x_4_regua.txt:2-20`.
+
+### O que o código prova
+
+- **Feriados.** As quatro datas têm a rubrica específica de HE de feriado e constam do calendário nacional do código. O aval exclui expressamente esses dias. A primeira guarda efetivamente acionada durante a execução permanece [nao verificado]. `app/core/views_config.py:119-121`, `app/ponto/motor_calculo_v2.py:1041`, `app/docs/CORTES.md:955`.
+- **Borda de feriado.** A guarda consulta o próprio dia da jornada. Estar na véspera ou no dia seguinte ao feriado é insuficiente para excluir a cura. `app/ponto/motor_calculo_v2.py:1035-1041`, `app/ponto/motor_calculo_v2.py:1179`.
+- **Domingo.** O domingo pode ser dia previsto. A folga é julgada pelo vínculo e pela escala. Inclusive col522 em 13/12 teve redução de 13,68 minutos, conforme x_3. `app/ponto/motor_calculo_v2.py:1066-1078`, `app/ponto/motor_calculo_v2.py:2862-2870`.
+- **Janela de HE.** O teto inclui `minutos_fora_janela` no trabalhado real. A existência de cauda também é compatível com a cura. `app/ponto/motor_calculo_v2.py:1158`, `app/ponto/motor_calculo_v2.py:1398-1400`.
+- **Tolerância.** Atua na formação das pontas, antes do teto. Uma alteração de tolerância é desnecessária para reduzir uma pontualidade positiva mediante o novo teto. `app/ponto/motor_calculo_v2.py:2392-2396`, `app/ponto/motor_calculo_v2.py:1385-1413`.
+
+### Hipóteses para os oito restantes
+
+As guardas que ainda precisam ser verificadas são:
+
+- Quantidade de períodos, FT, pausa efetivamente descontada e pré-assinalação. `app/ponto/motor_calculo_v2.py:1161-1169`.
+- Divergência entre as pontas do turno do juiz e o período financeiro. `app/ponto/motor_calculo_v2.py:1170-1177`.
+- DNA sem modo livre, célula ausente, geradora divergente ou pausa fixa naquele dia. `app/ponto/motor_calculo_v2.py:1181-1201`.
+- Composição de fatias por vínculo, que apura cada fatia antes de concatenar seus períodos. `app/ponto/services/fechamento.py:413-440`.
+
+A ocorrência individual de qualquer dessas hipóteses é [nao verificado].
+
+O caminho O73 do calculador pode dispensar uma nova aplicação do teto, pois recebe as pontas financeiras já julgadas pelo motor. Contudo, a sonda x_8 lê o resultado do motor pelo fechamento e pelo `DiaPago`. Portanto, esse desvio do calculador não explica o DIFF apresentado. `app/ponto/calculador/regras.py:235-236`, `app/ponto/calculador/regras.py:289-305`, `app/ponto/services/dia_pago.py:197-210`.
+
+### O que distingue os vizinhos
+
+Os quatro vizinhos têm resultados compatíveis precisamente com a dedução da pausa cadastrada:
+
+| Vizinho | Teto líquido (min) | 8069 após a cura (min) |
+|---|---:|---:|
+| col87 05/12 | 39,06 | 39,06 |
+| col87 09/11 | 0,00 | 0,00 |
+| col327 10/11 | 48,43 | 48,43 |
+| col522 21/10 | 0,95 | 0,95 |
+
+`x_2_lista.txt:3,34,38,92`, `x_5_dias_que_nao_cairam.txt:13-16`, `app/ponto/motor_calculo_v2.py:1398-1413`.
+
+Os 12 dias compartilham a classificação BATIDA e o excesso calculado pela sonda antiga. Nenhuma guarda exclusiva comum aos 12 pode ser identificada pelos campos fornecidos. [nao verificado]
+
+## 2. Quanto é devido nos dois dias da comp 12?
+
+A regra do aval determina o teto líquido para pausa por duração, batida e descontada, desde que o dia seja elegível. `app/docs/CORTES.md:954-955`.
+
+| Conta em minutos | col87 — 13/12 | col865 — 21/11 |
+|---|---:|---:|
+| Previsto informado pela lista | 500,00 | 480,00 |
+| Pausa cadastrada | 70,00 | 60,00 |
+| Trabalhado informado | 423,3327 | 419,3741 |
+| Teto bruto | 76,67 | 60,63 |
+| Teto líquido | **6,67** | **0,63** |
+| 8069 atual | 12,21 | 10,93 |
+| Redução condicionada à elegibilidade | **5,54** | **10,30** |
+
+`x_2_lista.txt:93,96`, `x_5_dias_que_nao_cairam.txt:1-2`, `app/ponto/motor_calculo_v2.py:1398-1405`.
+
+No col87, a indenização de 11,4577 minutos coincide ainda com `70 − 58,5423`, reforçando a hipótese de pausa batida reconhecida pelo motor. `x_2_lista.txt:93`, `x_5_dias_que_nao_cairam.txt:1`, `app/ponto/motor_calculo_v2.py:3672-3688`.
+
+**Se os dois dias satisfazem o predicado do aval, o devido é o da lista.** Se incidem numa exclusão legítima, permanece o valor atual. A elegibilidade concreta dos dois dias é [nao verificado].
+
+## 3. Cabe no mesmo teto?
+
+Se houver uma recusa indevida dentro de `_pausa_duracao_para_teto`, o ajuste cabe no sítio autorizado. O calculador já recebe a duração decidida pelo motor e empresta o mesmo método de teto. `app/ponto/motor_calculo_v2.py:1380-1384`, `app/ponto/calculador/alimentacao.py:335-337`, `app/ponto/calculador/regras.py:116,297-302`.
+
+Para decidir isso, falta a captura, por dia, de:
+
+- `prev`, `pausa_duracao_teto_min`, `minutos_trabalhados`, `minutos_fora_janela` e pontas antes do rateio. `app/ponto/motor_calculo_v2.py:1375-1405`.
+- Períodos normais, FT, turnos do juiz, `intra_descontada`, DNA, vínculo e janelas cadastradas. `app/ponto/motor_calculo_v2.py:1161-1201`.
+
+A necessidade de corrigir outro trecho do motor é [nao verificado]. O aval limita o trabalho a uma volta. `app/docs/CORTES.md:961`.
+
+**Frase para a lista do DP enquanto faltar essa confirmação:**
+
+> Comp. 12 — col87, 13/12, e col865, 21/11. Mantidos respectivamente 12,21 e 10,93 minutos na 8069. A lista preliminar projetava 6,67 e 0,63 minutos. Diferença de 15,84 minutos pendente de comprovação da elegibilidade à cura autorizada. [nao verificado]
+
+## 4. Os 27 fechamentos ausentes
+
+A exclusão ocorre **antes do laço de colaboradores**. `recalcular_fechamento_mes` seleciona `universo_da_competencia` e o restringe aos IDs solicitados. `app/ponto/services/fechamento.py:749-753,854`.
+
+O predicado exclui quem tem `situacao='desligado'` e:
+
+- `data_demissao` anterior ao início da competência da própria empresa, ou
+- `data_demissao` nula.
+
+`app/ponto/services/fechamento.py:559-566`, `app/colaboradores/services/desligamento.py:39-48`, `app/ponto/janelas.py:66-69`.
+
+A guarda de competência também pode excluir apurações, porém na cópia ela abrange somente setembro de 2026. As exceções são propagadas quando `propagar_falha=True`, como na sonda. `app/ponto/services/fechamento.py:39-53,792,1561-1569`.
+
+**Consulta mínima**, para os IDs de x_6:
+
+```python
+Colaborador.objects.filter(pk__in=ids).values(
+    'pk', 'situacao', 'data_demissao',
+    'empresa_id', 'empresa__dia_inicio_competencia',
+)
+```
+
+Comparar cada demissão com `janela_fechamento(mes, 2026, empresa)[0]`. A causa individual dos 27 pares é [nao verificado].
+
+Esse predicado independe de qualquer campo alterado pela cura. `app/ponto/services/fechamento.py:563`, `app/ponto/motor_calculo_v2.py:1409-1413`.
+
+## 5. Portão do aval e meta financeira
+
+**Portão verde para os pares efetivamente comparados.** Na comp 12, os nove colaboradores que mudaram foram col87, col137, col255, col522, col865, col885, col933, col1058 e col1059. Só atraso e saída antecipada diminuíram, ambos compondo a 8069. `x_3_comparacao.txt:1-2`, `x_4_regua.txt:1`, `app/folha/export.py:416,465-466`.
+
+| Medida | Minutos |
+|---|---:|
+| 8069 original nos 58 dias da lista | 2.266,96 |
+| Redução esperada | 1.469,94 |
+| Saldo esperado | 797,02 |
+| Redução diária medida | 1.454,08 |
+| **Saldo efetivo nos 58 dias** | **812,88** |
+| Redução somada pelos campos mensais | 1.454,40 |
+
+`x_2_lista.txt:59-116`, `x_3_comparacao.txt`, `x_4_regua.txt:1-10`.
+
+O mensal arredonda cada rubrica a duas casas decimais de hora. A diferença entre a redução diária e mensal é de 0,32 minuto, compatível com esse arredondamento. `app/ponto/services/fechamento.py:1268-1269`.
+
+**A meta de 797 minutos não foi atingida.** Mesmo a margem máxima de arredondamento dos nove campos mensais alterados, 5,40 minutos, é inferior à diferença de 15,86 minutos. `app/docs/CORTES.md:962`, `app/ponto/services/fechamento.py:1268-1269`.
+
+Leitura exclusivamente da cópia e dos anexos. Sem alterações de arquivos.
 
 ## 22/12 04:14 · sessao a74bc91974c8 · O121 · leitura · origem=Code
 
@@ -2269,42 +2412,4 @@ RESUMO: achado | proximo: Code conferir D28–D30 e D32 | onde: app/escala/folga
 
 Suite ORM, certificação RED-CERTO e Opus [nao verificado]. [nao verificado]
 
-## 22/12 03:35 · sessao 3519e6334ad5 · RESOLVER-F1 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir mutante sobrevivente e rodar inteira | onde: app/ponto/tests/test_resolver_passa_na_frente.py:197
-
-**Encaixe concluído.**
-
-- D1. Dublê executa a função real `batidas_apuraveis`, preservando o filtro de retratadas e o argumento `batidas=` (`app/ponto/tests/test_resolver_passa_na_frente.py:197`, `app/ponto/turnos.py:3019`).
-- D2. Ambiente AST recebe `historico_ensaio=None` (`app/escala/tests/test_dia_batida_c1.py:129`).
-- D3. Apenas os dois arquivos autorizados foram modificados, sem alterar asserções. `git diff --check` passou. [nao verificado]
-
-**Execução local**
-
-```text
-Base: 26 testes, FAILED (errors=15) [nao verificado]
-Cura: 26 testes, OK [nao verificado]
-```
-
-Comando nas duas execuções:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest \
-  ponto.tests.test_resolver_passa_na_frente \
-  escala.tests.test_dia_batida_c1
-```
-
-**D5. Mutante sobrevivente.** Removi, em memória, os filtros de retratada dos dois caminhos de `batidas_apuraveis` (`app/ponto/turnos.py:3019-3022`). Os 26 testes continuaram verdes. Uma sonda isolada confirmou o contrato do dublê corrigido.
-
-Suite inteira e certificação [nao verificado]. [nao verificado]
-
-Commit pendente por proibição expressa do wrapper. Mensagem para a sessão: [nao verificado]
-
-```text
-Encaixar dublês no contrato do Resolver F1
-
-OBRA: RESOLVER-F1
-LEI-AKITA: origem=app/ponto/tests/test_resolver_passa_na_frente.py:197 e app/escala/tests/test_dia_batida_c1.py:129, testemunha=app/ponto/turnos.py:2997 e app/escala/utils.py:1458, RED=os 15 de x_1, quem-mais-le=app/ponto/services/veredito_celula.py:359 e app/ponto/tests/dia_batida_c1_apoio.py:37, juizes novos=0, padrao=Single Source of Truth / Aggregate Root
-```
-
-_6386 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6387 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
