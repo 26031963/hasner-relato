@@ -1,7 +1,134 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 13:30** · publicado em **22/12/2026 13:31** (UTC-3)
+> Ultima resposta processada: **22/12/2026 13:47** · publicado em **22/12/2026 13:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 13:47 · sessao e77f2c55abc9 · O121 · censo · origem=Code
+
+RESUMO: a oferta de Trabalhou repete a grade e o julgamento do histórico por candidato, e a validação de hora perde o memo dos fechos | proximo: alimentar os mesmos juízes com uma carga por abertura | onde: app/colaboradores/services/calendario.py:197-237
+
+## 1. Consultas repetidas
+
+A sonda mede somente `contexto_calendario`. A seleção das pessoas e a contagem dos dias retidos acontecem anteriormente. `x_3_sonda.py:14-26`
+
+### A. Simulação de Trabalhou
+
+Cada dia oferecido, sem veto inicial, chama `simular_trabalhou`. A função pode montar a grade de uma a cinco vezes, conforme os candidatos de preenchimento e flip. `app/colaboradores/services/calendario.py:201-211`, `app/ponto/services/veredito_celula.py:388-489`
+
+| Função | Tabela lida | Frequência por ensaio da grade |
+|---|---|---|
+| `montar_grade_prevista_periodo_por_turno` | EscalaColaborador, TipoEscala, CelulaDia | Duas consultas. Recarrega os vínculos da pessoa e as células da janela. `app/escala/utils.py:1437-1445` |
+| `marcos_dna_periodo`, `pausas_dna_periodo` | CelulaDia | Duas consultas do DNA já disponível. `app/escala/utils.py:1566-1567` |
+| `folgas_do_periodo` | FolgaDia | Uma consulta, abrangendo meses inteiros. `app/escala/utils.py:1586`, `app/escala/alimentacao.py:83-104` |
+| `_parear` → `_carregar_dias_das_batidas` | CelulaDia, EscalaColaborador, TipoEscala | Duas chamadas por ensaio. Cada chamada, quando há contexto histórico, faz uma consulta de células e uma ou duas de vínculos. `app/escala/utils.py:1625,2078`, `app/ponto/turnos.py:3196-3222`, `app/escala/alimentacao.py:145-158` |
+| `_aplicar_folgas_foto` | FolgaDia | Uma consulta das folgas lançadas da pessoa. `app/escala/utils.py:1244-1248`, `app/ponto/precedencia.py:226-245` |
+| `_marcar_ausencias` | Ausencia, Justificativa, TipoAusencia | Duas consultas mais uma condicional, quando existe cobertura de ausência. `app/escala/utils.py:1305-1325`, `app/ponto/catalogo/ausencias.py:240-280` |
+| `_dar_razao_as_sobras` → `cxr_lavrado` | MetricaSnapshot | Até uma consulta por ensaio que precise dessa classificação. `app/escala/utils.py:1028-1053`, `app/ponto/services/cxr_na_lista.py:152-179` |
+
+Ainda existe leitura adicional de células no ramo intermitente, para ampliar a janela da reserva. `app/escala/utils.py:1615-1623`
+
+**A multiplicação importante é dias × ensaios × leituras da grade.** O número efetivo de ensaios e consultas de cada pessoa da sonda permanece [nao verificado].
+
+### B. Validação da pergunta de horário
+
+`_opcoes_resolver_f1a` consulta `estado_aplicacao_pergunta` para cada resposta de horário apresentada pela tarefa. `app/colaboradores/services/calendario.py:116-133`
+
+- `_k6_que_barra` e `_competencia_que_barra` chamam `motivo_que_barra_ato_humano` sem memo compartilhado. Uma aplicação simples pode passar três vezes pela composição, e o caminho de aplicação do par pode passar nove vezes, com retornos antecipados dependendo do resultado. `app/chamados/services/materializacao.py:890-955,1017-1083`
+- Cada consulta nova das fontes custa uma ou duas consultas a `ExportacaoDominio` e uma a `Holerite`, com o lote publicado. Quando necessário, consulta também `PeriodoFechado` ou a F6, que lê `Empresa` e `FechamentoMensal`. Repetem-se as fontes da mesma pessoa e competência. `app/folha/export.py:696-742`, `app/folha/models.py:203-222`, `app/ponto/services/fechamento.py:2040-2077`, `app/ponto/janelas.py:49-60,87-105`
+- `_ts_tipo_do_plantio` chama `_tipo_pelo_marco`, `_marcos_da_regua` condicionalmente e `_ajustar_saida_overnight`. Reconsulta células e vínculos para cada derivação da hora. Essas consultas também se repetem ao derivar a irmã. `app/chamados/services/materializacao.py:522-606,721-780`, `app/chamados/juizes.py:308-344`
+- `_batidas_na_janela_do_plantio` faz uma ou duas consultas a `Batida`. `_vizinha_mesmo_tipo` faz duas por chamada. `_plantio_preenche_furo_na_data` consulta uma `CelulaDia` da pergunta. `app/chamados/services/materializacao.py:96-130,435-486,1091-1100`
+- `par_do_intervalo` pode consultar a pergunta irmã e suas decisões, derivar novamente o horário, consultar sua batida existente e repetir quatro consultas de vizinhança para as duas metades. A colisão acrescenta leitura de `Batida` e pode consultar a escala. `app/chamados/services/materializacao.py:154-176,198-270`, `app/ponto/registro_batida.py:124-154`
+- `motivo_implausivel_validacao` pode recorrer à escala ativa e ao tipo de escala para encontrar o marco esperado. `app/chamados/juizes.py:2090-2158,2265`, `app/colaboradores/services/calendario.py:131`
+
+### C. Outras consultas recorrentes do calendário
+
+| Função | Custo |
+|---|---|
+| `flips_de` | Uma consulta a LogAuditoria por dia com batidas. `app/colaboradores/services/calendario.py:825`, `app/ponto/services/flip_batida.py:132-142` |
+| `procedencia` | Uma consulta a PerguntaDisputa, com decisões e autor, por dia com marca originada de pergunta. `app/colaboradores/services/calendario.py:831`, `app/ponto/services/procedencia_batida.py:34-53`, `app/chamados/models.py:4205-4224` |
+| `classificar_presenca_turno` | Uma a quatro consultas a PingGeo por entrada. `app/colaboradores/services/calendario.py:910`, `app/ponto/presenca.py:29-80` |
+| `agrupado_sob_pai_vivo` | Uma consulta ao ChamadoColaborador por filho examinado. Pode repetir o mesmo pai. `app/colaboradores/services/calendario.py:658-663`, `app/chamados/models.py:904-925` |
+| `pergunta_viva` | Chamada avulsa por pergunta. Condicionalmente consulta ausência, célula, escala, turnos e lastro da materialização. `app/colaboradores/services/calendario.py:700`, `app/chamados/juizes.py:1595-1691,751-893`, `app/escala/servico_jornada.py:280-405` |
+| `dias_trancados` dentro de C6 | A tranca possui memo por competência. A procura de toque humano pode repetir até cinco consultas de trilha, células e chamados, quando o toque continua ausente. `app/chamados/juizes.py:1199-1219,1380-1509` |
+
+## 2. Trabalho caro em memória
+
+O custo mais evidente é o julgamento de **todo o histórico da pessoa por ensaio**.
+
+- `simular_trabalhou` filtra o histórico apurável inteiro a cada dia candidato. `app/ponto/services/veredito_celula.py:402-405`
+- A grade reconstrói e ordena esse histórico, substituindo a janela pelas marcas reais ou simuladas. `app/escala/utils.py:1459-1473`
+- Cada um dos dois pareamentos percorre o histórico, recompõe as células e os papéis da ata, segmenta os vínculos, copia marcas e executa o pareador antes de recortar o resultado pedido. `app/ponto/turnos.py:3185-3236,1886-1972`
+- A carga da tarefa também monta todas as tarefas da janela na primeira solicitação de um dia. Esse trabalho já é memoizado. `app/chamados/services/tarefa_do_dia.py:767-773`
+- A composição de decisões da pergunta e o julgamento C6 são repetidos sobre as perguntas da janela. O prefetch economiza consultas, mas permanece a redução das decisões. `app/colaboradores/services/calendario.py:688-702`, `app/chamados/models.py:5150-5162`
+
+A sonda não permite distinguir tempo de SQL, montagem de objetos ORM e CPU dos juízes. [nao verificado]
+
+## 3. O que pertence à O121
+
+Os caminhos da O121 identificáveis nesta cópia são:
+
+- Composição dos fechos para o ato humano e sua aplicação às ofertas de feriado, flip, Trabalhou e validação de horário. `app/ponto/services/fechamento.py:2012-2020`, `app/colaboradores/services/calendario.py:126,162-234,942`
+- Ensaio antecipado de Trabalhou para publicar impedimentos antes do POST, inclusive os da virada de competência. `app/colaboradores/services/calendario.py:201-227`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:748-773`
+- Guarda ampliada da testemunha de aplicação da pergunta, mediante `ato_humano=True`. `app/chamados/services/materializacao.py:895-904,1031-1041`
+- Alimentação do histórico cru e apurável na entrada do calendário. `app/colaboradores/services/calendario.py:432-444`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1498-1548`
+
+O pareador, o simulador, a derivação da hora e as consultas ordinárias de apresentação já possuem consumidores ou antecedentes no código. A comparação exata, função por função, contra a árvore sem a obra está [nao verificado].
+
+## 4. Alimentação existente e passagem que falta
+
+| Alimentação existente | Situação |
+|---|---|
+| `memo_fechos` | Já chega ao flip, à oferta de Trabalhou e à carga da tarefa. `_opcoes_resolver_f1a` não o entrega a `estado_aplicacao_pergunta`. `app/colaboradores/services/calendario.py:126,184,201,216,234-237` |
+| `CargaDaJanela` | Já chega a `_marcos_do_dia`. `simular_trabalhou` recebe apenas `batidas`, e `grade_dia` deixa de transmitir a carga ao construtor da grade. `app/colaboradores/services/calendario.py:209-211`, `app/ponto/services/simular_dia.py:5-9` |
+| `celulas=` para DNA | Já existe em `marcos_dna_periodo` e `pausas_dna_periodo`. O construtor chama ambos sem repassar `_cels_gr`. `app/escala/utils.py:28-47,85-102,1566-1567` |
+| `batidas_lidas`, `celulas_lidas`, `escalas_ata` | Existem no carregador histórico e são utilizados pela carga e pelo flip. O `_parear` dos ensaios usa `turnos_do_colab` sem essas alimentações. `app/ponto/turnos.py:3145-3222,3380-3389`, `app/escala/utils.py:1606-1611` |
+| `carga_da_vida` | Já alimenta C6 em lote, inclusive ausências, testemunhas, trilha, vínculos e grades. O calendário inicial chama `_pv` avulso. A tarefa utiliza a carga. `app/chamados/services/carga_pergunta_viva.py:67-162`, `app/colaboradores/services/calendario.py:700`, `app/chamados/services/tarefa_do_dia.py:690-699` |
+| `carga=` no plantio | `_ts_tipo_do_plantio`, `_tipo_pelo_marco` e `_ajustar_saida_overnight` já aceitam alimentação. `_estado_pelo_derivador` chama a derivação avulsa. `app/chamados/services/materializacao.py:689,739,778,1026` |
+| `pings_por_batida` | Já existe carga plural de PingGeo. O calendário omite `pings=`. `app/ponto/presenca.py:19-29`, `app/colaboradores/services/calendario.py:910` |
+
+## 5. Menor desenho
+
+Proponho três intervenções de alimentação, mantendo as funções decisoras existentes.
+
+**Primeira — aproveitar o memo dos fechos.** Propagar `memo_fechos` desde `_opcoes_resolver_f1a` por `estado_aplicacao_pergunta`, `entrega_que_barra_a_validacao`, `_k6_que_barra` e `_competencia_que_barra`. Conservar as chaves atuais e a composição completa de todos os dias atingidos pelo ato. `app/colaboradores/services/calendario.py:107-139`, `app/chamados/services/validacao.py:214-229`, `app/chamados/services/materializacao.py:890-955`, `app/ponto/services/fechamento.py:2035-2077`
+
+**Segunda — aproveitar a carga da simulação.** Fazer a carga chegar de `simular_trabalhou` a `grade_dia`, aproveitar os mapas de DNA e alimentar os pareamentos com células históricas e vínculos já lidos. Introduzir alimentação das folgas lançadas, cobertura de ausência, catálogo e justificativas. Cada ensaio continua reconstruindo as marcas e atas específicas do seu candidato, com o mesmo universo histórico. `app/ponto/services/veredito_celula.py:388-489`, `app/ponto/services/simular_dia.py:5-9`, `app/escala/utils.py:1437-1473,1566-1625,2022-2078`
+
+**Terceira — aproveitar as cargas das perguntas.** Alimentar C6 e o derivador de hora pelas interfaces existentes. Completar a alimentação das buscas de marcas e irmãs preservando seus filtros, ordenação, desempates e distinção entre marca crua e apurável. `app/chamados/services/carga_pergunta_viva.py:67-162`, `app/chamados/services/materializacao.py:96-176,689-780,1091-1100`
+
+### Provas de igualdade
+
+Estender os testes existentes para comparar o contexto integral, as ofertas e os resultados do POST, com consultas capturadas para 1, 5 e 31 dias candidatos. [nao verificado]
+
+- `test_memo_da_oferta_preserva_a_composicao_e_custa_por_competencia` e `test_leitura_dos_fechos_da_tarefa_custa_por_pessoa_e_competencia`. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1380,1460`
+- `test_calendario_reusa_historico_no_corte_inclusivo_sem_mudar_turnos` e `test_alimentada_e_igual_a_do_banco_e_nao_consulta_celula`. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1498`, `app/escala/tests/test_grade_alimentada.py:45`
+- Casos de virada, holerite, tranca, relavra e preservação dos fatos na recusa. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:690-837,879,934,1656-1672`
+- Igualdade das opções C19 e chegada do formulário ao escritor. `app/ponto/tests/test_resolver_f1a_grade.py:208-273`
+
+### Risco de memo velho
+
+O POST relê a empresa sob as travas e consulta novamente fechos e marcas. O lote pode escrever um dia antes de julgar o seguinte. Portanto, proponho cargas locais à abertura e cargas novas sob a trava de cada ato de escrita. `app/ponto/services/veredito_celula.py:274-304,512-548`, `app/ponto/views.py:3630-3643`
+
+Há precedente explícito para esse risco. C20 conserva somente o resultado positivo de toque humano, pois uma resposta negativa pode deixar de valer dentro do próprio pedido. Também há memo associado à aquisição da trava. `app/chamados/juizes.py:1285-1292,1382-1414`
+
+A igualdade após qualquer alteração proposta precisa ser demonstrada pelos testes. [nao verificado] [nao verificado]
+
+## 6. Por que algumas pessoas quase não pagam
+
+Medianas dos três tempos e contagens fornecidos:
+
+| Pessoa | Dias retidos | Sem obra | Com obra | Diferença |
+|---|---:|---:|---:|---:|
+| col534 | 31 | 104 consultas / 1.206 ms | 975 / 2.642 ms | +871 consultas |
+| col717 | 31 | 43 / 130 ms | 42 / 139 ms | −1 consulta |
+| col926 | 25 | 138 / 1.391 ms | 1.180 / 7.994 ms | +1.042 consultas |
+| col82 | 9 | 231 / 1.531 ms | 587 / 5.839 ms | +356 consultas |
+
+`x_1_com_a_obra.txt:4-7,16`, `x_2_sem_a_obra.txt:4-7,16`
+
+Os dias retidos pela folha e os dias que efetivamente passam pela simulação do calendário têm predicados diferentes. A folha seleciona por motivo de retenção. O calendário exige oferta do Resolver, status admitido, dia passado e ausência dos vetos iniciais. A testemunha de horário depende ainda das perguntas e respostas presentes. `app/folha/fora_da_folha.py:129-168`, `app/colaboradores/services/calendario.py:93-104,191-237`
+
+Isso permite 31 dias retidos com pouquíssimos ensaios caros. A condição concreta de col717, inclusive seu histórico, suas perguntas, seus fechos e quantos candidatos foram simulados, está [nao verificado].
 
 ## 22/12 13:30 · sessao 95a29a40e0c7 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
 
@@ -3128,367 +3255,4 @@ Provas: `rc-provas.f3ylRd/falha/saida:1-4`, `some/saida:1-4`, `morto/saida:1-3` 
 
 LEI-AKITA: origem=bin/tests/test_rc_sem_colher.sh:1262, testemunha=x_2_tempos.txt:4-5, RED=bin/tests/test_rc_sem_colher.sh:1508,1519,1625, quem-mais-le=bin/suite_impacto_host.sh:16-67 e bin/volta_intermediaria.sh:16-32 e bin/regua.sh:138-146, juizes novos=0, padrao=n/a (instrumento)
 
-## 22/12 12:17 · sessao 236f837ea7c5 · RESOLVER-F1 · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar a sonda dos dois dias | onde: app/ponto/services/veredito_celula.py:387
-
-## 1. Tela e GET
-
-O admin abre o **Calendário de Ponto** do colaborador e encontra a opção **Resolver dia** na célula correspondente. Para dezembro, o GET é:
-
-`GET /colaboradores/502/calendario/?mes=12&ano=2026&modo=mes`
-
-Referências: `app/config/urls.py:26`, `app/colaboradores/urls.py:24`, `app/colaboradores/views.py:2082`.
-
-O drawer de diagnóstico também utiliza esse componente, pelo GET `/colaboradores/colab/502/diagnostico-drawer/`. `app/colaboradores/urls.py:86`, `app/colaboradores/services/drawer.py:141–143`.
-
-Antes do clique:
-
-- **Trabalhou no horário da escala** apresenta uma explicação genérica. Os horários que serão materializados são calculados dentro do ato. `app/templates/ponto/partials/_veredito_dia.html:39–54`, `app/ponto/services/veredito_celula.py:387–476`.
-- Havendo perguntas de horário elegíveis, o painel também apresenta a pergunta, a hora declarada, a previsão de aplicação e, quando permitido, o botão **Validar**. `app/colaboradores/services/calendario.py:107–139`, `app/templates/ponto/partials/_veredito_dia.html:9–35`.
-- Quem monta o conteúdo é `contexto_calendario`, que chama `_ligar_resolver_f1a` e `_opcoes_resolver_f1a`. `app/colaboradores/services/calendario.py:142–165`, `app/colaboradores/services/calendario.py:898–904`.
-
-## 2. O GET escreve?
-
-| Estado | Constatação |
-|---|---|
-| Batidas, veredito e materialização | Os caminhos examinados do calendário são leitores. `app/colaboradores/views.py:2082–2117`, `app/ponto/services/dia_pago.py:930–953` |
-| Auditoria do Resolver | Gravada pelo ato de resolução. `app/ponto/services/veredito_celula.py:545–548` |
-| Sessão | A aplicação utiliza sessões em banco. A view do calendário não altera explicitamente a sessão. `app/config/settings/base.py:143`, `app/colaboradores/views.py:2082–2117`. Comportamento completo em produção [nao verificado]. |
-| Contadores | O resumo do calendário é calculado em memória. `app/colaboradores/services/calendario.py:906–925` |
-| Efeitos laterais | O render pode preencher caches de IA e pautas. Falhas capturadas por middlewares podem incrementar o contador de engolidos. Há configuração de access log. `app/core/context_processors_ia.py:22–29`, `app/pautas/context_processors.py:24–33`, `app/core/middleware.py:117–122`, `app/core/observ.py:73–84`, `app/gunicorn.conf.py:42` |
-
-## 3. Limite da conferência
-
-Existem testes especificamente para os dois resultados esperados. [nao verificado]
-
-| Dia | Batidas da fixture | Materialização esperada |
-|---|---|---|
-| 09/12/2026 | E 06:00, S 18:02 | S 14:00, E 15:00 |
-| 13/12/2026 | E 06:01, S 13:01, S 18:11 | E 14:01, com ausência de E 15:00 |
-
-`app/ponto/tests/test_veredito_view.py:386–396`.
-
-A segunda situação utiliza a saída real do intervalo somada à duração da pausa cadastrada. `app/ponto/services/veredito_celula.py:442–455`.
-
-**Sem clique**, é possível conferir a oferta da tela, as batidas existentes, os marcos e a combinação vencedora em memória, utilizando `grade_dia` e `dia_perfeito`. `app/ponto/services/veredito_celula.py:395–479`, `app/ponto/services/simular_dia.py:5–25`.
-
-O clique autorizado do admin e a leitura posterior comprovam a execução dos escritores, a criação efetiva das batidas, o encerramento do fio, a auditoria e o resultado apresentado no retorno. `app/ponto/services/veredito_celula.py:489–548`, `app/ponto/views.py:3613–3638`.
-
-O anexo fornecido contém o código da sonda, sem registros dos dois dias de col502. Resultado efetivo em produção [nao verificado].
-
-## 4. Script de leitura
-
-A sonda chama `contexto_calendario` e renderiza o próprio template do Resolver, sem requisição HTTP. Para calcular o plano de **Trabalhou**, reproduz a seleção de candidatos que está dentro do escritor, utilizando os juízes reais de escala e simulação. `app/colaboradores/views.py:2097`, `app/ponto/services/veredito_celula.py:395–479`.
-
-```python
-import datetime as dt
-import html
-import logging
-import re
-from types import SimpleNamespace
-
-from django.db import connection, transaction
-from django.template.loader import render_to_string
-from django.utils import timezone
-from django.utils.html import strip_tags
-
-from colaboradores.models import Colaborador
-from colaboradores.services.calendario import contexto_calendario
-from chamados.juizes import (
-    dia_da_pergunta_trancado,
-    pergunta_respondida,
-    pergunta_viva,
-    um_colaborador_por_identidade,
-)
-from chamados.models import DecisaoPergunta
-from ponto.catalogo.ausencias import choices_vigentes
-from ponto.services.veredito_celula import (
-    ORIGENS_INTOCAVEIS,
-    _abs_marcos,
-    _marcos_do_dia,
-    _perguntas_do_dia,
-)
-from ponto.services.simular_dia import (
-    grade_dia,
-    dia_perfeito,
-    com_flips,
-)
-from ponto.turnos import batidas_apuraveis, decidir_tipo_estrito
-
-CID = 502
-DIAS = {
-    dt.date(2026, 12, 9): [('S', '14:00'), ('E', '15:00')],
-    dt.date(2026, 12, 13): [('E', '14:01')],
-}
-
-# Evita imprimir dados pessoais presentes em mensagens de diagnóstico.
-logging.disable(logging.CRITICAL)
-
-
-def hora(ts):
-    return timezone.localtime(ts).strftime('%H:%M')
-
-
-def marca(b):
-    return b.tipo, hora(b.timestamp)
-
-
-def texto_sem_identidade(texto, col):
-    texto = html.unescape(strip_tags(texto))
-    if col.nome:
-        texto = re.sub(
-            re.escape(col.nome), 'col502', texto, flags=re.I
-        )
-    texto = re.sub(
-        r'(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)',
-        '[CPF removido]',
-        texto,
-    )
-    return ' '.join(texto.split())
-
-
-def plano(col, dia, agora):
-    # app/ponto/services/veredito_celula.py:386-414
-    _, marcos, pausas = _marcos_do_dia(col, dia)
-    j0 = timezone.make_aware(dt.datetime.combine(dia, dt.time.min))
-    j1 = j0 + dt.timedelta(days=2)
-
-    reais = list(
-        batidas_apuraveis(col, j0).filter(timestamp__lt=j1)
-    )
-
-    def grade(bs):
-        return grade_dia(
-            col, bs, dia,
-            agora=agora,
-            janela_ensaio=(j0, j1),
-        )
-
-    m0, d0 = grade(reais)
-
-    if d0.get('tipo_dia') != 'trabalho':
-        return 'escala sem trabalho', [], []
-
-    if dia_perfeito(m0, d0):
-        return 'dia ja completo', [], []
-
-    if not marcos or not marcos[0]:
-        return 'sem marcos', [], []
-
-    absolutos = _abs_marcos(dia, marcos, pausas=pausas)
-    indices = {
-        (tipo, ts.strftime('%H:%M')): (i, ts)
-        for i, (tipo, ts) in enumerate(absolutos)
-    }
-
-    print('Marcos:', [(tipo, hora(ts)) for tipo, ts in absolutos])
-
-    duracao = (
-        absolutos[2][1] - absolutos[1][1]
-        if len(absolutos) == 4 else None
-    )
-
-    # app/ponto/services/veredito_celula.py:418-426
-    flips = []
-    for b in reais:
-        if b.origem in ORIGENS_INTOCAVEIS or b.aprovada_por_id:
-            continue
-        tipo = decidir_tipo_estrito(
-            marcos, timezone.localtime(b.timestamp), b.tipo
-        )
-        if tipo != b.tipo:
-            flips.append((b, tipo))
-
-    # app/ponto/services/veredito_celula.py:428-460
-    def preenchimentos(ms, dd):
-        faltantes = []
-        ocupantes = {}
-
-        for i, c in enumerate(dd.get('celulas') or []):
-            if c is None or i >= len(ms):
-                continue
-
-            marco = indices.get((ms[i]['tipo'], ms[i]['hora']))
-            if marco is None:
-                continue
-
-            if c.get('missing'):
-                faltantes.append(marco)
-            elif i in dd['_ocupantes_ensaio']:
-                ocupantes[marco[0]] = dd['_ocupantes_ensaio'][i]
-
-        faltam = {i for i, _ in faltantes}
-        novas = []
-
-        for i, ts in faltantes:
-            tipo = absolutos[i][0]
-
-            if duracao is not None and i in (1, 2):
-                vizinho = 2 if i == 1 else 1
-                if vizinho not in faltam:
-                    b = ocupantes.get(vizinho)
-                    if b is None or b.tipo != absolutos[vizinho][0]:
-                        return None
-                    ts = (
-                        b.timestamp - duracao if i == 1
-                        else b.timestamp + duracao
-                    )
-
-            if not j0 <= ts < j1:
-                return None
-
-            novas.append(SimpleNamespace(
-                pk=-(i + 1),
-                colaborador_id=col.pk,
-                tipo=tipo,
-                timestamp=ts,
-                is_intervalo=len(absolutos) == 4 and i in (1, 2),
-                origem='sim',
-                aprovada_por_id=None,
-                criado_em=None,
-                retratada_em=None,
-            ))
-        return novas
-
-    # app/ponto/services/veredito_celula.py:461-479
-    for fl in ([flips] if flips else []) + [[]]:
-        base = com_flips(reais, fl)
-        m1, d1 = grade(base)
-
-        if dia_perfeito(m1, d1):
-            return 'simulacao perfeita', fl, []
-
-        novas = preenchimentos(m1, d1)
-
-        if novas and dia_perfeito(*grade(base + novas)):
-            return 'simulacao perfeita', fl, novas
-
-    return 'recusa: dia ambiguo', [], []
-
-
-def conferir(col, d, agora):
-    dia = d['data']
-    print('\ncol502', dia.isoformat())
-
-    # app/colaboradores/services/calendario.py:849-865
-    print('Status:', d['status'])
-    print('Batidas exibidas:', [marca(b) for b in d['batidas']])
-    print('Oferta:', d['resolver_dia_oferecido'])
-    print('Impedimento:', d.get('resolver_f1a_impedimento'))
-
-    # app/templates/colaboradores/partials/_calendario_grade.html:151-158
-    if d['resolver_dia_oferecido'] and not d.get(
-        'resolver_f1a_impedimento'
-    ):
-        painel = render_to_string(
-            'ponto/partials/_veredito_dia.html',
-            {
-                'colab_pk': col.pk,
-                'data': dia,
-                'volta': '/colaboradores/502/detalhe/',
-                'opcoes_f1a': d.get('resolver_f1a_opcoes', []),
-                'tipos_ausencia': [
-                    (k, r) for k, r in choices_vigentes()
-                    if k != 'falta'
-                ],
-                'csrf_token': 'NOTPROVIDED',
-            },
-        )
-        print('Painel:', texto_sem_identidade(painel, col))
-    else:
-        print('Painel Resolver indisponivel na grade.')
-
-    # app/ponto/services/veredito_celula.py:375-385
-    print(
-        'Competencia trancada:',
-        dia_da_pergunta_trancado(colaborador=col, dia=dia),
-    )
-
-    perguntas = um_colaborador_por_identidade(
-        _perguntas_do_dia(col, dia), {col.pk: col}
-    )
-    abertas = sum(
-        1 for p in perguntas
-        if pergunta_viva(p, agora=agora)
-        and not pergunta_respondida(
-            DecisaoPergunta.composta(p, agora=agora)
-        )
-    )
-    print('Motivo obrigatorio:', bool(abertas))
-
-    estado, flips, novas = plano(col, dia, agora)
-    previstas = [marca(b) for b in novas]
-
-    print('Plano:', estado)
-    print('Flips:', [
-        (b.tipo, tipo, hora(b.timestamp)) for b, tipo in flips
-    ])
-    print('Novas batidas propostas:', previstas)
-    print('Esperado:', DIAS[dia])
-    print(
-        'Concorda com esperado:',
-        estado == 'simulacao perfeita'
-        and not flips
-        and previstas == DIAS[dia],
-    )
-    print('Escrita efetiva: [nao verificado]')
-
-
-def executar():
-    # bin/sonda_leitura.sh:235-240
-    with transaction.atomic():
-        with connection.cursor() as cursor:
-            cursor.execute(
-                'SET TRANSACTION ISOLATION LEVEL '
-                'REPEATABLE READ, READ ONLY'
-            )
-            cursor.execute(
-                "SELECT current_user, current_database(), "
-                "current_setting('transaction_read_only')"
-            )
-            role, banco, leitura = cursor.fetchone()
-
-        if (
-            role != 'leitor'
-            or banco != 'saas_hasner'
-            or leitura != 'on'
-            or connection.schema_name != 'juliani'
-        ):
-            raise RuntimeError('Porta de leitura inesperada')
-
-        col = Colaborador.objects.select_related(
-            'posto__praca'
-        ).get(pk=CID)
-        agora = timezone.now()
-
-        # Mesma entrada da tela para administrador habilitado.
-        # app/colaboradores/views.py:2096-2097
-        ctx = contexto_calendario(
-            col,
-            {'mes': '12', 'ano': '2026', 'modo': 'mes'},
-            agora=agora,
-            com_resolver_f1a=True,
-        )
-
-        for d in ctx['dias']:
-            if d['data'] in DIAS:
-                conferir(col, d, agora)
-
-
-try:
-    executar()
-except Exception as exc:
-    print('col502: leitura falhou:', type(exc).__name__)
-    print('[nao verificado]')
-```
-
-**Limites da sonda**
-
-- A porta executa Django no schema `juliani`, com a role `leitor` e acesso ao PostgreSQL por rede própria. `bin/sonda_leitura.sh:23–25`, `bin/sonda_leitura.sh:235–240`.
-- O escritor real exige trava de linha e operações de gravação. A sonda calcula a proposta, enquanto a aceitação definitiva pelo escritor continua pendente, incluindo deduplicação e guardas de competência. `app/chamados/models.py:3304`, `app/ponto/registro_batida.py:171–235`.
-- O próprio wrapper mantém credenciais, GRANTs e trilha operacional. Sua execução também produziria esses efeitos administrativos previstos. `bin/sonda_leitura.sh:117–181`, `bin/sonda_leitura.sh:248–250`.
-
-Script entregue em texto. Execução em produção e resultados dos dois casos [nao verificado].
-
-_6502 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6503 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
