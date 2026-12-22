@@ -1,7 +1,129 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 09:04** · publicado em **22/12/2026 09:04** (UTC-3)
+> Ultima resposta processada: **22/12/2026 09:14** · publicado em **22/12/2026 09:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 09:14 · sessao f473ef9b2096 · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/ponto/services/fechamento.py:2323
+
+O121 j3 implementada nos quatro arquivos autorizados.
+
+- D1 — Caixa de seleção disponível para o lote, preservando o veto avulso de Trabalhou. `_calendario_grade.html:157`.
+- D2 — Consulta ao universo somente quando o ato humano produz zero lavras. `fechamento.py:2323`.
+- D3 — `RuntimeError` e `ValueError` da relavra retornam recusa com rollback integral. `justificativa.py:818`.
+- D4 — Oito testes novos e a inversão da asserção existente. `test_o121_gerar_txt_nao_fecha.py:829,837,1145,1160,1169,1178,1220,1223,1226`. [nao verificado]
+
+AST, compilação em memória dos três arquivos Python e `git diff --check` passaram. RED, execução dos mutantes e suíte [nao verificado]. [nao verificado]
+
+**Observação D4(iii)** — A aprovação com somente TXT da competência 11 relavra exclusivamente a competência 11. Esse caso é de preservação em j2 pela leitura de `justificativa.py:332-354`. Sua execução e possíveis recusas anteriores estão [nao verificado].
+
+LEI-AKITA: origem=fechamento.py:2323 e justificativa.py:818 e _calendario_grade.html:157, testemunha=fechamento.py:505, RED=test_o121_gerar_txt_nao_fecha.py:837,1145,1169,1178,1220,1223, quem-mais-le=justificativa.py:344,457; flip_batida.py:107; veredito_celula.py:382,661; views.py:3376,3632; calendario.py:227; fechamento.py:752, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11)
+
+## Mutantes independentes
+
+Patches sobre a cura, com três linhas de contexto. Compilação em memória dos mutantes Python conferida. Resultado de execução [nao verificado].
+
+**(a)** Reintroduzir o veto na caixa. RED esperado em `test_o121_gerar_txt_nao_fecha.py:829,872`.
+
+```diff
+--- a/app/templates/colaboradores/partials/_calendario_grade.html
++++ b/app/templates/colaboradores/partials/_calendario_grade.html
+@@ -154,7 +154,9 @@
+     {% if pode_veredito and dia.resolver_dia_oferecido %}{# VEREDITO-CELULA #}
+     <div style="margin-top:3px;text-align:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;">
+       {% if not dia.resolver_f1a_impedimento %}
++      {% if not dia.trabalhou_impedimento %}
+       <input type="checkbox" name="datas" value="{{ dia.data|date:'Y-m-d' }}" form="lote-veredito" title="Selecionar este dia para resolver em lote" style="margin:0;">
++      {% endif %}
+       {% include 'ponto/partials/_veredito_dia.html' with colab_pk=colaborador.pk data=dia.data volta=volta_url opcoes_f1a=dia.resolver_f1a_opcoes trabalhou_impedimento=dia.trabalhou_impedimento %}
+       {% endif %}
+       <button type="button" title="Abrir Pauta DP sobre este dia (leva colaborador e data)" onclick="hxPautasAbrir('dp', {colab: {{ colaborador.pk }}, data: '{{ dia.data|date:'Y-m-d' }}'})" style="cursor:pointer;font-size:9px;padding:1px 3px;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;font-weight:700;line-height:1.2;white-space:nowrap;">DP</button>
+```
+
+**(b)** Retirar a consulta ao universo e sua saída autorizada. RED esperado em `test_o121_gerar_txt_nao_fecha.py:1145,1169,1178`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2320,12 +2320,6 @@
+         lavrados, barrados = recalcular_fechamento_mes(
+             _m, _a, colaborador_ids=[colaborador.pk], motivo_exportada=motivo,
+             propagar_falha=True, retornar_barrados=True)
+-        if (not lavrados and ato_humano
+-                and not universo_da_competencia(_m, _a, colaborador.empresa_id).filter(pk=colaborador.pk).exists()):
+-            _log.getLogger(__name__).info(
+-                'fechamento por evento: colab=%s fora do universo da competencia=%02d/%s motivo=%s',
+-                colaborador.pk, _m, _a, motivo)
+-            return
+         if not lavrados and (ato_humano or barrados.get(colaborador.pk) != 'competencia_entregue'):
+             raise RuntimeError('evento %s sem lavra: colab=%s competencia=%02d/%s veto=%s'
+                                % (motivo, colaborador.pk, _m, _a, barrados.get(colaborador.pk)))
+```
+
+**(c)** Aceitar qualquer zero lavras no ato humano. RED esperado em `test_o121_gerar_txt_nao_fecha.py:1226`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2320,8 +2320,7 @@
+         lavrados, barrados = recalcular_fechamento_mes(
+             _m, _a, colaborador_ids=[colaborador.pk], motivo_exportada=motivo,
+             propagar_falha=True, retornar_barrados=True)
+-        if (not lavrados and ato_humano
+-                and not universo_da_competencia(_m, _a, colaborador.empresa_id).filter(pk=colaborador.pk).exists()):
++        if not lavrados and ato_humano:
+             _log.getLogger(__name__).info(
+                 'fechamento por evento: colab=%s fora do universo da competencia=%02d/%s motivo=%s',
+                 colaborador.pk, _m, _a, motivo)
+```
+
+**(d)** Deixar escapar `RuntimeError`. RED esperado nas duas rotas em `test_o121_gerar_txt_nao_fecha.py:1220`.
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -817,7 +817,7 @@
+             valor_depois={'batida_id': batida_s.pk, 'chamados_fechados': n_fechados})
+         try:
+             _relavrar_justificativa_avulsa(j, entregues, motivo='saída materializada #%s' % j.pk)
+-        except (RuntimeError, ValueError) as erro:
++        except ValueError as erro:
+             _tx.set_rollback(True)
+             return (False, None, str(erro), 'form')
+ 
+```
+
+**(e)** Deixar escapar `ValueError`. RED esperado nas duas rotas em `test_o121_gerar_txt_nao_fecha.py:1223`.
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -817,7 +817,7 @@
+             valor_depois={'batida_id': batida_s.pk, 'chamados_fechados': n_fechados})
+         try:
+             _relavrar_justificativa_avulsa(j, entregues, motivo='saída materializada #%s' % j.pk)
+-        except (RuntimeError, ValueError) as erro:
++        except RuntimeError as erro:
+             _tx.set_rollback(True)
+             return (False, None, str(erro), 'form')
+ 
+```
+
+**(f)** Retornar a recusa permitindo a gravação parcial. RED esperado na comparação da foto após o POST avulso em `test_o121_gerar_txt_nao_fecha.py:1216`.
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -818,7 +818,6 @@
+         try:
+             _relavrar_justificativa_avulsa(j, entregues, motivo='saída materializada #%s' % j.pk)
+         except (RuntimeError, ValueError) as erro:
+-            _tx.set_rollback(True)
+             return (False, None, str(erro), 'form')
+ 
+     return (True, None, f'Saida materializada para {j.colaborador.nome} em {hora_local(ts_saida, "%d/%m/%Y %H:%M")}. {n_fechados} chamado(s) fechado(s).', 'fila')
+```
 
 ## 22/12 09:04 · sessao 232cdb55e125 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -921,23 +1043,4 @@ O B3 bloqueia exclusivamente o merge. A fila pendente não impede encerrar o tur
 
 A execução em produção permanece [nao verificado].
 
-## 22/12 07:53 · sessao d57f3c504c03 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: vermelho | proximo: PAREI ! ampliar aval e resolver congelamento | onde: app/ponto/motor_calculo_v2.py:989
-
-**1. Lei viva.** A fatia, a ordem e o apetite conferem. O `!` tem escopo literal. Permanece exigido o DIFF das comps 10/11/12 antes do pouso no motor, que pode ser realizado em memória. `CLAUDE.md:193-196,273-283`, `app/docs/BACKLOG.md:1936`.
-
-**2. Sítio da cura.** A chamada está agora em `motor_calculo_v2.py:559-562`. A última batida histórica não chega ali. A carga é recortada por competência e fatia. A alimentação por atributo exige declaração no motor (`MotorBase.__init__`, linha 913) e contrato correspondente. Existe ainda o pareamento auxiliar da linha 989, usado nas viradas de vínculo, que também precisa receber o fato histórico. `app/ponto/services/fechamento.py:362-418,858-870`, `app/ponto/calculador/nucleo.py:403-410`, `app/ponto/turnos.py:1526-1544`.
-
-**3. Regravação automática.** A guarda cobre somente a 09 nas empresas efetivamente exportadas. A 10 e a 11 continuam sujeitas à L-113, apesar do congelamento da 11 para homologação. `app/docs/LEIS.md:160-161`, `app/docs/CORTES.md:779,964`, `app/ponto/services/fechamento.py:39-53`.
-
-- Cartório diário → alteração de ata/veredito → recálculo por evento após commit. `app/config/crons.py:671`, `app/ponto/portas/celula.py:1557-1577`, `app/ponto/services/fechamento.py:2242-2285`.
-- Cron de minuto → consumo de pedido pendente → recálculo da competência histórica. `app/config/crons.py:429`, `app/chamados/reconciliador.py:1744-1768`.
-
-Ocorrência efetiva após o pouso [nao verificado]. [nao verificado]
-
-**4. Volta ao chat.** Delimitar o novo `!` para alimentação e pareamento auxiliar. Resolver expressamente se a proibição de regravar 10/11 alcança os eventos automáticos vigentes. `CLAUDE.md:193-196`, `app/docs/CORTES.md:779,964`.
-
-A inclusão dos afetados da 09 no TXT exportado e o hash independente da cópia permanecem [nao verificado].
-
-_6469 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6470 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
