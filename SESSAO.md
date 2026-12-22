@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 02:52:25.** Transcript: `eb33fc5f-2a2f-4c7b-a531-a632e96df820.jsonl` (6.4 MB). Acoes na janela: **159**.
+**Medido em 22/12/2026 02:57:54.** Transcript: `eb33fc5f-2a2f-4c7b-a531-a632e96df820.jsonl` (6.5 MB). Acoes na janela: **161**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 02:55:13 | Bash | Espera única pelo próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 02:55:11 | Bash |  | `cd /home/ronald/saas-hasner; date '+%H:%M:%S'; cut -d' ' -f1-3 /proc/loadavg; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/870cb527-b91a-4851-bf75-58f79745b6a8/tasks/bnxtvyu5q.output; I=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; H=logs/SELOS-LENTOS-CENSO-300/host_cb1c; for f in $I/recorte_teto1b $I/volta_teto1b logs/O121/recorte_t8 $H; do echo "== $f: $(cat $f/r.rc 2>/dev/nul ...` |
 | 02:50:03 | Bash | Espera única pelo próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 02:50:01 | Bash |  | `cd /home/ronald/saas-hasner; date '+%H:%M:%S'; cut -d' ' -f1-3 /proc/loadavg; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/870cb527-b91a-4851-bf75-58f79745b6a8/tasks/bf8k3lchl.output; I=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; H=logs/SELOS-LENTOS-CENSO-300/host_cb1c; for f in $I/recorte_teto1b $I/volta_teto1b logs/O121/recorte_t8 $H; do echo "== $f: $(cat $f/r.rc 2>/dev/nul ...` |
 | 02:44:55 | Bash | Espera única pelo próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
