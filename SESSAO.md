@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 10:31:13.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (6.9 MB). Acoes na janela: **206**.
+**Medido em 22/12/2026 10:36:44.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (7.0 MB). Acoes na janela: **209**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 10:31:54 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/11cd8aa9-99f6-418d-800f-2bd9c8db1dfb/tasks/b5vk7wjed.output; python3 bin/rc_sem_colher.py; echo rc=$?` |
+| 10:31:52 | Bash | Espera única: acorda no próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 10:31:50 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/11cd8aa9-99f6-418d-800f-2bd9c8db1dfb/tasks/b5vk7wjed.output; python3 bin/rc_sem_colher.py; echo rc=$?; D=logs/DIA-DA-BATIDA-JUIZ-UNICO; for f in $D/recorte_ud5 $D/diff_ud5 logs/O121/medida_pronto logs/ESMERIL-DA-FABRICA/volta_p2 logs/RESOLVER-F1/medida_373; do [ -f $f/r.rc ] && echo "$f: $(cut  ...` |
 | 10:31:02 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 1412,1414p app/docs/BACKLOG.md \| awk -F'\|' '{for(i=1;i<=NF;i++) printf "%d:[%s] ", i, substr($i,1,60); print ""}' python3 - <<'EOF' import json,datetime h=datetime.datetime.now().strftime('%H:%M') p='app/docs/CORTES.json'; raw=open(p,encoding='utf-8').read(); d=json.loads(raw) ID='GERAR-TXT-NAO-FECHA-2112-1140'; assert not any(e['id']==ID for e in d) f=open('l ...` |
 | 10:30:46 | Bash |  | `cd /home/ronald/saas-hasner; C=$PWD/logs/O121/medida_pronto; S=0b1d2ae6767fe0703a22dc0c43afa955b5baf577; mkdir -p $C; cp logs/avais/GERAR-TXT-NAO-FECHA-2112-1140/x_1_aval.txt $C/x_1_aval.txt; sed -n '/^## 6\. Sonda/,$p' logs/O121/censo_c1/r.md > $C/x_2_roteiro_antigo.md; sed -n '/^## P1/,/^# RESPOSTAS/p;/^## 2\./,/^## 4\./p' logs/O121/final/laudo_j3.md > $C/x_3_laudo.md; cp logs/DIA-DA-BATIDA-JUIZ ...` |
 | 10:30:29 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/avais/GERAR-TXT-NAO-FECHA-2112-1140/x_1_aval.txt \| cut -c1-3500; echo "== lanca censo"; cat logs/DIA-DA-BATIDA-JUIZ-UNICO/ultimo_dia/censo/lanca.sh 2>/dev/null \|\| ls logs/DIA-DA-BATIDA-JUIZ-UNICO/ultimo_dia/censo; cat logs/O121/censo_c1/lanca.sh \| cut -c1-900; echo "== cortes"; python3 - <<'EOF' import json d=json.load(open('app/docs/CORTES.json')); print( ...` |
