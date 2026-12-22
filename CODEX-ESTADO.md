@@ -1,7 +1,266 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 06:08** · publicado em **22/12/2026 06:09** (UTC-3)
+> Ultima resposta processada: **22/12/2026 06:14** · publicado em **22/12/2026 06:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 06:14 · sessao 396680ec7d3f · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar os vermelhos de x_1, o teto de 55 consultas e os mutantes | onde: app/core/tests/test_selo_performance.py:432
+
+# O121 — Entrega t11d
+
+## 1. Julgamento dos 22 vermelhos
+
+### A. ASCII e análise estática
+
+| Vermelho | Julgamento | Decisão e prova |
+|---|---|---|
+| `_FailedTest` de `test_foto_folga_continua` | Produção errada, corrigida na t11c | D42. Declaração ASCII e escape Unicode compatíveis. `app/escala/management/commands/lavrar_foto_folgas.py:1`, `:97` |
+| `test_command_com_empresa_default_e_declarado_por_empresa` | Produção errada, corrigida na t11c | D42. Mesmo erro de importação. `app/chamados/tests/test_contract_crons.py:27` |
+| `test_vulture_zero` | Produção errada no arquivo ilegível | D42. Arquivo legível. Resultado integral do vulture [nao verificado]. `app/core/tests/test_contract_esmeril.py:26` |
+| `test_mypy_zero` | Produção errada no arquivo ilegível | D42. Arquivo legível. Resultado integral do mypy [nao verificado]. `app/core/tests/test_contract_mypy.py:19` |
+
+Confirmei a compilação pelos bytes dos 19 módulos de produção autorizados. A inspeção estática de imports e variáveis encontrou candidatos que possuem consumidores, inclusive em comprehensions. A reexportação de `triagem_batida` tem contrato de compatibilidade. `app/escala/folgas.py:136`, `app/ponto/services/fechamento.py:2088`, `app/ponto/views.py:237`, `app/ponto/utils_turno_orfao.py:46`.
+
+Os executáveis mypy e vulture estão indisponíveis nesta chamada. A tipagem integral e o esmeril permanecem [nao verificado].
+
+### B. Produção
+
+| Vermelho | Julgamento | Decisão e cura |
+|---|---|---|
+| `test_calendario` | Produção errada | D44 e D47. Carga histórica compartilhada, consulta dos fechos por competência e reutilização dos vínculos já carregados. `app/colaboradores/services/calendario.py:168`, `:442`, `:523` |
+| `test_erro_de_banco_engolido_na_LEITURA_da_competencia_nao_desfaz_a_aprovacao` | Produção errada | D42 e D45. Separação dos dois adaptadores sobre a autoridade existente. `app/ponto/services/fechamento.py:1979`, `:2136` |
+| `test_censo_das_portas_e_allowlist_ZERO` | Produção errada | D43. As seis recusas passaram pelo envelope existente, inclusive JSON e respostas HTTP de erro. `app/colaboradores/views.py:229`, `:234`, `:242`, `:250`, `:273`, `:277` |
+| `test_catraca_por_identidade_e_ramo` | Produção errada | D43 e D45. As respostas de recusa declaram `volta_padrao`. `app/colaboradores/views.py:267` |
+
+Os quatro selos originais ficam sem edição.
+
+### C. Dublês, selos e atomicidade
+
+| Vermelho | Julgamento | Decisão e prova |
+|---|---|---|
+| `test_RED_primeira_entrada_grava_e_registra_falha_da_nota` | Teste errado | D45. Dublê recebe `ato_humano`. `app/chamados/tests/test_dia_batida_c1.py:321`, `:361` |
+| `test_escritor_primeira_entrada_fora_da_guarda_do_intervalo_no_corte_25` | Teste errado | D45. Mesma assinatura. `app/chamados/tests/test_dia_batida_c1.py:352` |
+| `test_primeira_entrada_nao_compara_dia_do_pedido_com_inicio_do_vinculo` | Teste errado | D45. Mesma assinatura. `app/chamados/tests/test_dia_batida_c1.py:358` |
+| `test_primeira_entrada_usa_o_dia_confirmado_em_vez_do_inicio_do_vinculo` | Teste errado | D45. Mesma assinatura. `app/chamados/tests/test_dia_batida_c1.py:355` |
+| `test_testemunha_ve_competencia_do_dia_forte_da_saida_overnight` | Teste errado | D45. Dublê de `_k6_que_barra` recebe `ato_humano`. `app/chamados/tests/test_dia_batida_c1.py:416` |
+| `test_RED_escolha_das_19h_chega_ao_dp_com_intervalo_de_duas_horas` | Teste errado | D44. Dublê fornece as leituras utilizadas pela aprovação avulsa. `app/ponto/tests/test_justificativa_entrada_c13.py:144`, `:205` |
+| `test_RED_formulario_vence_em_48h_e_saida_chega_ao_escritor` | Teste errado | D44. Mesmo dublê. `app/ponto/tests/test_justificativa_entrada_c13.py:192` |
+| `test_RED_resposta_a_pendente_atualiza_a_entrada_para_a_escolhida` | Teste errado | D44. Mesmo dublê. `app/ponto/tests/test_justificativa_entrada_c13.py:216` |
+| `test_RED_lote_preserva_o_primeiro_dia_quando_a_consulta_do_segundo_falha` | Produção errada | D45. A captura ampla de `RuntimeError` permitia continuar até o terceiro dia, esgotando o dublê. `app/ponto/views.py:3631`, `app/ponto/tests/test_veredito_view.py:194` |
+| `test_RED_resolver_desfaz_o_ato_quando_a_consulta_do_aviso_falha` | Produção errada | D45. A mesma captura convertia a exceção esperada em recusa ordinária. `app/ponto/views.py:3631`, `app/ponto/tests/test_veredito_view.py:164` |
+| `test_MUTANTE_sem_despacho_morre` | Teste errado | D45. Atualizado o trecho literal da chamada que o mutante elimina. `app/colaboradores/tests/test_feriado_matriz_p1.py:75` |
+| `test_contagem_dos_asserts_igual_ao_main` | Teste errado | D44. Transferida a asserção relativa ao holerite próprio para o selo da O121. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1204` |
+
+### D. Diagrama
+
+Os dois vermelhos referentes ao diagrama são de artefato gerado desatualizado. A geração pertence à sessão, conforme o brief.
+
+- `test_MORDE_o_mmd_commitado_bate_com_o_codigo`. `app/core/tests/test_selo_diagrama_do_codigo.py:44`.
+- `test_MORDE_uma_aresta_a_mais_no_mmd_derruba_o_selo`. `app/core/tests/test_selo_diagrama_do_codigo.py:85`.
+
+Resultado após geração [nao verificado].
+
+## 2. B1 — Consultas do calendário
+
+| Leitura | Custo anterior | Custo após a cura, pela leitura |
+|---|---|---|
+| Histórico do dia do turno e do evento de cada batida | Dois carregamentos por batida | Um histórico compartilhado com a apresentação |
+| Empresa do colaborador | Consulta separada | Carregada na consulta do colaborador |
+| Vínculo ativo | Consulta separada | Reutilizado da carga do calendário |
+| TXT e holerite | Duas ou três consultas por chamada | Duas ou três por pessoa e competência |
+| F6 | Duas consultas por chamada | Duas por pessoa e competência |
+| Tranca e guarda | Repetição por chamada quando pertinentes | Uma leitura de cada autoridade por empresa e competência |
+| Marcas candidatas ao Trabalhou | Consulta por dia | Uma carga da janela |
+
+Fontes: `app/colaboradores/services/calendario.py:168`, `:214`, `:442`, `:523`; `app/colaboradores/views.py:2139`; `app/ponto/services/fechamento.py:2040`, `:2048`, `:2056`, `:2073`; `app/folha/export.py:695`, `:735`; `app/ponto/janelas.py:97`.
+
+Na fixture de uma batida do selo, a estimativa estática é a eliminação de oito consultas redundantes, chegando a 55. A contagem SQL efetiva permanece [nao verificado]. `app/core/tests/test_selo_performance.py:301`, `:432`.
+
+A grade do simulador continua sendo consultada para cada simulação pertinente. Seu custo SQL residual em calendários maiores está [nao verificado]. `app/ponto/services/veredito_celula.py:393`.
+
+O memo conserva separadamente as fontes de cada competência. Assim, uma leitura anterior de competência livre não dispensa a conferência de um ato posterior que também alcance um TXT. Há selo específico para essa composição e para a repetição da consulta. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1220`.
+
+## 3. B2 e C7 — Atomicidade
+
+**B2.** A falha injetada em `competencias_do_fato` alcançava antecipadamente a guarda da aprovação avulsa. O teste havia sido construído para interromper a leitura do carimbo dentro de seu savepoint. [nao verificado]
+
+O adaptador singular agora chama diretamente `competencias_do_intervalo`, a mesma autoridade utilizada pelo plural. A recusa verdadeira continua sendo consultada antes da aprovação. O carimbo conserva seu isolamento transacional existente. `app/ponto/services/fechamento.py:1979`, `:2136`; `app/ponto/services/justificativa.py:380`, `:451`; `app/ponto/tests/test_justificativa_encerra_origem.py:364`.
+
+**C7.** A ordem das consultas do aviso permanece a exigida pelos dois testes. A captura de `RuntimeError` foi deslocada para a relavra mensal, onde a recusa desfaz o ato e chega ao envelope. A falha da consulta do aviso volta a propagar através do atomic do próprio dia. `app/ponto/services/veredito_celula.py:630`, `:632`, `:645`; `app/ponto/views.py:3631`.
+
+As asserções dos dois selos permanecem integralmente exigidas. `app/ponto/tests/test_veredito_view.py:164`, `:194`.
+
+## 4. Registro das asserções
+
+- **D45:** os cinco testes C1 conservam suas asserções. Foram completadas as assinaturas dos dublês. `app/chamados/tests/test_dia_batida_c1.py:321`, `:416`.
+- **D44:** os três testes C13 conservam a aprovação, o horário escolhido, o par e a duração exigidos. `app/ponto/tests/test_justificativa_entrada_c13.py:144`, `:177`.
+- **D45:** o mutante `sem_despacho` elimina a chamada atual de `julgar_celula`, incluindo o argumento `ato_humano` introduzido pela obra. A asserção de morte foi conservada. `app/colaboradores/tests/test_feriado_matriz_p1.py:75`, `:151`.
+- **D44:** a asserção excedente do C8B exigia que a carga avulsa barrasse exclusivamente a pessoa com holerite publicado. Sua substituta usa um holerite real da própria pessoa, com o segundo colaborador livre. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1204`.
+- **D44 e D47:** acrescentada a exigência de uma leitura das fontes por competência na entrada normal do calendário, além da conservação da composição entre competências. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1220`.
+- **D43:** acrescentadas as exigências de status HTTP, usuário e motivo registrado nas recusas do calendário. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1258`.
+
+A contagem pelo próprio algoritmo do selo C8B voltou a **89 asserções**. `app/chamados/tests/test_e3_c8b_sem_banco.py:480`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:40`.
+
+## 5. Censo D44
+
+| Oferta | Escrita | Selo |
+|---|---|---|
+| DP aprovar — `app/ponto/views.py:1678` | `app/ponto/services/justificativa.py:380` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:939` |
+| Materializar saída — `app/ponto/views.py:3351` | `app/ponto/services/justificativa.py:754` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:983` |
+| Flip no calendário — `app/colaboradores/services/calendario.py:180` | `app/ponto/services/flip_batida.py:68` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:775` |
+| Flip na fila — `app/ponto/views.py:3570` | `app/ponto/services/flip_batida.py:68` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:817` |
+| Trabalhou — `app/colaboradores/services/calendario.py:200` | `app/ponto/services/veredito_celula.py:507` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:748` |
+| Seleção em lote — `app/templates/colaboradores/partials/_calendario_grade.html:157` | `app/ponto/views.py:3631` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:801` |
+| Folga pelo chat — `app/core/views_ia.py:801` | `app/ponto/services/declarar_dia.py:221` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1144` |
+| Calendário — `app/colaboradores/views.py:352` | `app/colaboradores/services/vinculo.py:510` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:171` |
+| Extensão futura — `app/colaboradores/views.py:282` | `app/escala/folgas.py:833` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:368` |
+| Resolver horário — `app/colaboradores/services/calendario.py:126` | `app/ponto/services/veredito_celula.py:272` | `app/ponto/tests/test_resolver_f1a.py:475` |
+| Feriado vira trabalho — `app/colaboradores/services/calendario.py:934` | `app/ponto/portas/celula.py:767` | `app/ponto/tests/test_kaua_feriado_pela_tela.py:105` |
+| Revisão C13 — `app/ponto/services/par_relampago_na_lista.py:397` | `app/ponto/services/par_relampago_na_lista.py:454` | `app/ponto/tests/test_revisar_par_relampago.py:347` |
+| Plano de Folgas — `app/escala/views_plano_folgas.py:135` | `app/escala/folgas.py:479` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:141` |
+
+A redução das listas administrativas da D46 permanece vigente. `app/folha/fora_da_folha.py:67`, `app/folha/portas_retencao.py:298`, `app/chamados/services/tarefa_do_dia.py:1012`.
+
+Certificação das portas e do caso de origem [nao verificado].
+
+## 6. Mutantes
+
+### M143 — Repete as leituras por marca e por competência
+
+Restaura a carga avulsa por marca e elimina o reaproveitamento das fontes. RED esperado no teto de consultas e no selo que exige uma leitura das fontes na entrada normal do calendário. `app/core/tests/test_selo_performance.py:432`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1220`.
+
+```diff
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -997,3 +997,3 @@
+     if com_resolver_f1a and _oferta_conhecida:
+-        _ligar_resolver_f1a(colaborador, dias, hoje, agora, _perguntas_f1a, carga=_carga, memo_fechos=memo_fechos)
++        _ligar_resolver_f1a(colaborador, dias, hoje, agora, _perguntas_f1a, memo_fechos=memo_fechos)
+ 
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2036,4 +2036,3 @@
+-    if memo is None:
+-        memo = {}
++    memo = {}
+     fontes = {}
+```
+
+### M144 — Volta a atravessar o adaptador plural na guarda
+
+RED esperado, justificativa retorna a `pendente` diante da falha injetada na leitura do carimbo. `app/ponto/tests/test_justificativa_encerra_origem.py:364`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -1979,7 +1979,3 @@
+ def competencia_do_fato(colaborador, quando):
+     """(mes, ano) da competencia que contem `quando`. -> tupla. Fato de UM dia."""
+-    from ponto.services.dia_pago import competencias_do_intervalo
+-
+-    # A guarda do ato lê a mesma autoridade sem atravessar o adaptador
+-    # plural do carimbo invalidar_fechamento, cujo erro é isolado por savepoint.
+-    dia = _so_a_data(quando)
+-    return competencias_do_intervalo(dia, dia, getattr(colaborador, 'empresa', None))[0]
++    return competencias_do_fato(colaborador, quando)[0]
+```
+
+### M145 — Recusa HTTP fora do envelope
+
+RED esperado, violação do censo e ausência da linha de recusa. `app/core/tests/test_contrato_recusa_critica.py:133`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1258`.
+
+```diff
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -228,6 +228,3 @@
+     if request.method != 'POST':
+-        resp = resposta_acao(request, ok=False, msg='Método não permitido.', volta_padrao=volta_padrao,
+-                             corpo_html='Método não permitido.', recusas=[{'colab': cid}])
+-        resp.status_code = 405
+-        return resp
++        return HttpResponse(status=405)
+     if not tem_acao(request.user, 'editar_escalas'):
+```
+
+### M146 — Restaura a resposta legada
+
+RED esperado, desvio de identidade e ramo em `vincular_folga`. `app/core/tests/test_selo_volta_ao_contexto.py:632`.
+
+```diff
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -266,3 +266,3 @@
+         if request.headers.get('HX-Request') == 'true':
+-            return resposta_acao(request, ok=False, msg=str(erro), volta_padrao=volta_padrao, recusas=recusas)
++            return resposta_acao(request, ok=False, msg=str(erro), recusas=recusas)
+         if barrados:
+```
+
+### M147 — Captura novamente a falha da consulta do aviso
+
+RED esperado, exceção deixa de propagar no avulso e o lote continua após a falha do segundo dia. `app/ponto/tests/test_veredito_view.py:164`, `:194`.
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -3630,5 +3630,8 @@
+     for data in sorted(set(datas)):
+-        r = _vc(colaborador=colab, data=data, veredito=veredito, autor=request.user,
+-                tipo_ausencia=(request.POST.get('tipo_ausencia') or None), request=request, motivo=motivo,
+-                ato_humano=veredito == 'trabalhou' and len(datas) == 1)
++        try:
++            r = _vc(colaborador=colab, data=data, veredito=veredito, autor=request.user,
++                    tipo_ausencia=(request.POST.get('tipo_ausencia') or None), request=request, motivo=motivo,
++                    ato_humano=veredito == 'trabalhou' and len(datas) == 1)
++        except RuntimeError as erro:
++            r = {'ok': False, 'erros': [str(erro)], 'acoes': []}
+         if r['ok']:
+```
+
+### M148 — A carga avulsa volta à leitura K6 legada
+
+RED esperado, a carga deixa de distinguir a pessoa com holerite publicado. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1204`.
+
+```diff
+--- a/app/chamados/services/tarefa_do_dia.py
++++ b/app/chamados/services/tarefa_do_dia.py
+@@ -613,3 +613,3 @@
+             from ponto.janelas import janela_atual
+-            if self._ato_humano:
++            if False and self._ato_humano:
+                 from ponto.services.fechamento import motivo_que_barra_ato_humano
+```
+
+### Mutante anterior `sem_despacho`
+
+O trecho atualizado ocorre exatamente uma vez e o texto mutado compila. `app/ponto/portas/celula.py:569`, `app/colaboradores/tests/test_feriado_matriz_p1.py:75`.
+
+```diff
+-                        julgar_celula(colaborador, _d, apply_=True, forcar=True, **({'ato_humano': True} if ato_humano else {}))
++                        None
+```
+
+Os cinco diffs fornecidos em x_2, M114, M134 e M140–M142, conservam seus contextos nos respectivos arquivos. A correspondência literal dos demais mutantes M96–M139 depende dos diffs originais ausentes dos anexos recebidos [nao verificado].
+
+Certificação das mortes dos mutantes M143–M148 e do `sem_despacho` [nao verificado].
+
+## 7. Conferências locais
+
+- 122 testes sem banco executados com sucesso no recorte dos dublês, C8B, C8C e Resolver. `app/chamados/tests/test_dia_batida_c1.py:321`, `app/ponto/tests/test_justificativa_entrada_c13.py:144`, `app/chamados/tests/test_e3_c8b_sem_banco.py:480`, `app/ponto/tests/test_resolver_f1a.py:835`.
+- Repetição de 16 testes C13 e C8C concluída com sucesso após os ajustes finais. `app/ponto/tests/test_justificativa_entrada_c13.py:192`, `app/chamados/tests/test_e3_c8c_sem_banco.py:153`.
+- Seis seletores estruturais passaram no ensaio em memória, preservando a catraca de 47 e a identidade das portas. `app/core/tests/test_medida_turno_do_par.py:492`, `:518`, `:548`, `:616`; `app/ponto/tests/test_contract_no_batida_date.py:431`; `app/core/tests/test_selo_volta_ao_contexto.py:632`.
+- Censo de recusas com zero violações no ensaio AST. `app/core/tests/test_contrato_recusa_critica.py:133`.
+- Alimentação da grade exercitada em memória. A renderização integral ficou bloqueada pela indisponibilidade de `django.template` nesta máquina. `app/ponto/tests/test_resolver_f1a_grade.py:25`, `:168`.
+- Todos os 13 Python modificados compilam pelos bytes. `git diff --check` sem apontamentos.
+
+**Pendências para o Code:** teto SQL de 55, execução ORM dos selos, mypy, vulture, mutantes, suite integral, diagrama e caso de origem [nao verificado]. [nao verificado]
+
+Entrega na cópia, sem commit. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/fechamento.py:2012 e app/ponto/services/flip_batida.py:39, testemunha=app/colaboradores/services/calendario.py:141, RED=app/core/tests/test_selo_performance.py:432 e app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1220, quem-mais-le=app/chamados/services/tarefa_do_dia.py:612 e app/ponto/services/justificativa.py:380, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11).
+
+perguntas de lei: 0
 
 ## 22/12 06:08 · sessao 7afddd574da7 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · leitura · origem=Code
 
@@ -1825,608 +2084,4 @@ Selo `app/ponto/tests/test_resolver_f1a.py:949`.
 
 [truncado em 20000 de 38070 caracteres]
 
-## 22/12 05:07 · sessao d3a0298565c6 · PORTA-MEDE-A-QUE-VAI-SAIR · leitura · origem=Code
-
-RESUMO: achado | proximo: medir a m1 na sombra antes do pouso | onde: app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:79
-
-## 1. Selo da manhã na sombra
-
-O comando correspondente ao cron é:
-
-```bash
-python manage.py tenant_command selo_leitores_no_mesmo_numero \
-  --schema=juliani --rollout --origem cron
-```
-
-O seletor da m1 já está na cópia. Seleciona empresas ativas em rollout, fixa a data uma vez e mede todas as anteriores sem TXT vigente antes das correntes. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:79-100, app/config/crons.py:1933-1936`
-
-### Universo e custo
-
-| Medida | Resultado |
-|---|---|
-| Empresas ativas em rollout | N |
-| Anteriores sem TXT vigente | A |
-| Alvos da rodada | N + A |
-| Empresa 2, espera anterior informada | 576 s |
-| Quatro empresas, espera anterior informada | 1.260 s |
-| Duração individual dos demais alvos | [nao verificado] |
-
-Recorte pelo código em `app/ponto/services/he_pendente_lavrado.py:330-346`. Tempos informados em `x_3_aval.txt:2`.
-
-Se N=4, haverá entre quatro e oito alvos. A quantidade efetiva e os IDs elegíveis estão [nao verificado].
-
-Em 22/12/2026, o corte de cada empresa determina a competência:
-
-| Corte | Anterior | Corrente |
-|---|---|---|
-| Até dia 22 | 12/2026 | 01/2027 |
-| Após dia 22 | 11/2026 | 12/2026 |
-
-`app/ponto/janelas.py:34-83`
-
-### Entrada pela porta existente
-
-Na sessão autorizada a executar o ensaio:
-
-```bash
-cd /home/ronald/saas-hasner
-
-COPIA=/home/ronald/codex_ws/c0243aaf84d3ab054f4c63962c6ff6b0bf989f4b
-
-bin/sombra.sh --conferir
-
-SOMBRA_ARVORE="$COPIA/app" bin/sombra.sh \
-  --rodar medida_selo.py porta_m1
-```
-
-- `--conferir` verifica carimbo do dia, status e existência do banco. `bin/sombra.sh:545-570,598`
-- `--rodar` procura o script em `logs/sombra/`, toma a trava e entra no schema `juliani`. `bin/sombra.sh:618-628`
-- `SOMBRA_ARVORE` monta a cura em `/app:ro`, com logs e media em tmpfs. A cópia precisa ter esses pontos de montagem. `bin/sombra.sh:179-192`
-- O banco e servidor são fixados em `sombra` e `sombra_db`, com guarda adicional antes do comando. `app/config/settings/sombra.py:30-51, bin/sombra.sh:80`
-- A própria porta repõe a lavra, mediante leitura de prod e gravação na sombra. `bin/sombra.sh:136-166,624`
-
-**Achado sobre o relógio:** o `--bloco` da sombra usa o relógio real. A receita disponível para congelamento com avanço do tempo é `freezegun.freeze_time(..., tick=True)`. O roteiro aplica essa receita à manhã de 22/12/2026. `bin/sombra.sh:477-518, bin/regua_calendario.sh:29-34, app/requirements.txt:43`
-
-### Persistência e recuperação
-
-O selo grava:
-
-- Pedido, tentativa e carimbo diário por empresa e competência, em `MetricaSnapshot`. `app/folha/porta_export.py:784-821,1136-1193,1257-1283`
-- Retrato de HE quando aplicável e quando ainda não existe TXT vigente. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:30-61`
-- Fechamento de tentativas mortas e eventuais recusas críticas no log. `app/folha/porta_export.py:1333-1354, app/core/recusa_critica.py:70-86`
-
-O próximo `--refazer` completo basta para eliminar as modificações do ensaio, pois recria o banco a partir do dump e reaplica a máscara. Restaurar exatamente o instante anterior ao ensaio exigiria uma cópia daquele instante, cuja existência está [nao verificado]. `bin/sombra.sh:348-358,391-402,572-585`
-
-## 2. Tempo do clique
-
-O caminho real é:
-
-```text
-Gerar TXT
-  → folha:gerar_txt
-  → gerar_dominio_txt
-  → travar_entrega
-  → porta_export.abrir_a_porta
-      → estado_da_porta
-      → pedir
-      → on_commit(disparar)
-          → selo_leitores_no_mesmo_numero
-```
-
-`app/templates/folha/index.html:87, app/folha/urls.py:21, app/folha/views.py:127-166, app/folha/porta_export.py:1448-1493`
-
-Devem sair três tempos por empresa elegível:
-
-- **Antes, resposta do clique:** `abrir_a_porta`, partindo de `SEM_MEDICAO`.
-- **Antes, espera pela conferência:** execução do selo real, adotando a tentativa aberta pelo clique.
-- **Depois:** `abrir_a_porta`, partindo de `PRONTA`, incluindo o custo de `travar_entrega`.
-
-`app/folha/porta_export.py:1197-1235,1448-1483`
-
-O clique anterior responde enquanto a medição prossegue em segundo plano. Os 9,6 minutos informados representam a espera pela conferência. O tempo de entrega completa do TXT permanece [nao verificado], pois a view ainda executa trabalho após abrir a porta. `app/folha/views.py:165-311, x_3_aval.txt:2`
-
-**Acima de 20 segundos depois da medida, volta ao chat.** `x_3_aval.txt:10`
-
-## 3. Corredor da manhã
-
-Projeção com o orçamento existente na cópia:
-
-| Elo | Fim orçado |
-|---|---:|
-| `vigiar_fio_morto` | 08:38:33 |
-| `vigiar_carimbo_sem_registro` | 08:39:45 |
-| `vigiar_ausencia_x_veredito` | 08:40:15 |
-| `vigia_pareador_celula` | 08:40:45 |
-| `lavrar_cxr_do_motor` | 08:58:18 |
-| `selo_leitores_no_mesmo_numero` | 09:13:52 |
-| Selo acrescido dos 21 min | 09:34:52 |
-| Selo acrescido dos 21 min com folga de 50% | 09:45:22 |
-
-Projeção derivada de `app/config/crons.py:671,1861,1899-1936, app/config/crons_duracao.json:87,113-123, app/config/orcamento_cron.py:32-50`.
-
-O selo é o último elo. Portanto, **zero sucessores encadeados são empurrados** pela extensão dele. A concorrência efetiva com os outros trabalhos da manhã está [nao verificado]. `app/config/crons.py:1933-1936`
-
-O placar das 08:40 tem 87 segundos de folga em relação ao fim orçado do vigia. O término efetivo do vigia e a leitura do carimbo naquele horário estão [nao verificado]. `app/config/crons.py:801-803, app/core/management/commands/pipeline_placar.py:87-110,148-149`
-
-### Qual número entra no orçamento
-
-O medidor existente é `bin/crons_duracao.py`. Ele calcula, para a chave global `selo_leitores_no_mesmo_numero`:
-
-```text
-orçamento_s = max(30, round(p95(durações integrais) × 1,5))
-```
-
-Usa as corridas dos últimos sete dias, com exit 0 ou 2. A amostra é a rodada completa. `bin/crons_duracao.py:29-40,69-101`
-
-O orçamento atual é 934 s. O cenário de 21 minutos adicionais representa 2.194 s projetados, ou 2.824 s aplicando a folga também ao acréscimo bruto. O orçamento novo efetivamente medido está [nao verificado]. `app/config/crons_duracao.json:87, x_3_aval.txt:8`
-
-Há um segundo corredor a conferir. A sombra da virada tem orçamento de 11.986 s e teto de 225 minutos. Se os 21 minutos adicionais também ocorrerem integralmente nesse bloco, com folga de 50%, o orçamento projetado passa a 232 minutos. O custo efetivo desse bloco está [nao verificado]. `app/config/crons_duracao.json:91, app/config/crons.py:235-243,291-304`
-
-## 4. Scripts prontos
-
-Os três scripts abaixo são entregues como texto, para execução posterior na sessão autorizada. Sua execução está [nao verificado].
-
-### Script 1 — `medida_clique.py`
-
-**Grava temporariamente na sombra, com rollback.** O ensaio anterior retira apenas os dois registros diários da porta daquele alvo, abre um pedido real e executa o corpo do job. O rollback descarta os gravados e o callback que dispararia o subprocesso. A fase posterior usa o carimbo deixado pelo rollout. `app/folha/porta_export.py:938-947,1095-1123,1448-1462`
-
-```python
-import io
-import math
-import time
-
-from django.core.management import call_command
-from django.db import transaction
-from django.utils import timezone
-
-from folha import porta_export as pe
-from folha.export import travar_entrega
-from inteligencia.models import MetricaSnapshot
-
-
-def clock():
-    return time.clock_gettime(time.CLOCK_MONOTONIC)
-
-
-def ms(t):
-    return math.ceil((clock() - t) * 1000)
-
-
-def medir_clique(alvos, fase, emitir):
-    ruins = 0
-
-    for emp, mes, ano in alvos:
-        with transaction.atomic():
-            t = clock()
-            travar_entrega(emp.pk)
-            trava_ms = ms(t)
-
-            estado = pe.estado_da_porta(emp, mes, ano)
-            abertura_ms = espera_ms = -1
-            rc = 0
-            pronta = False
-
-            if fase == 0 and estado["codigo"] != pe.EM_CONFERENCIA:
-                MetricaSnapshot.objects.filter(
-                    escopo="empresa",
-                    escopo_id=emp.pk,
-                    data_ref=timezone.localdate(),
-                    chave__in=[
-                        pe.chave_do_pedido(mes, ano),
-                        pe.chave_do_carimbo(mes, ano),
-                    ],
-                ).delete()
-
-                assert pe.estado_da_porta(
-                    emp, mes, ano
-                )["codigo"] == pe.SEM_MEDICAO
-
-                t = clock()
-                barra = pe.abrir_a_porta(emp, mes, ano)
-                abertura_ms = trava_ms + ms(t)
-
-                pedido = pe.estado_da_porta(emp, mes, ano)
-                assert barra
-                assert pedido["codigo"] == pe.EM_CONFERENCIA
-
-                try:
-                    call_command(
-                        pe.CMD_DA_MEDICAO,
-                        empresa=emp.pk,
-                        mes=mes,
-                        ano=ano,
-                        origem="clique",
-                        tentativa=pedido["pedido"].detalhe["tentativa"],
-                        stdout=io.StringIO(),
-                        stderr=io.StringIO(),
-                    )
-                except SystemExit as exc:
-                    rc = int(exc.code or 0)
-
-                espera_ms = trava_ms + ms(t)
-                pronta = pe.estado_da_porta(
-                    emp, mes, ano
-                )["codigo"] == pe.PRONTA
-
-            elif fase == 1 and estado["codigo"] == pe.PRONTA:
-                t = clock()
-                barra = pe.abrir_a_porta(emp, mes, ano)
-                abertura_ms = trava_ms + ms(t)
-                espera_ms = abertura_ms
-                pronta = not barra
-
-            transaction.set_rollback(True)
-
-        ruim = (
-            not pronta or rc != 0 or
-            (fase == 1 and abertura_ms > 20000)
-        )
-        ruins += int(ruim)
-
-        emitir(
-            "CLIQUE", fase, emp.pk, mes, ano,
-            abertura_ms, espera_ms, rc,
-            int(pronta), int(ruim)
-        )
-
-    emitir("CLIQUE_FIM_OK", fase, len(alvos), ruins)
-    return ruins
-```
-
-A fase 0 mede o corpo do job na mesma conexão e transação do ensaio. Boot do subprocesso, `nice`, contenção externa e atualização visual estão [nao verificado]. O subprocesso real está definido em `app/folha/porta_export.py:1479-1493`.
-
-### Script 2 — `medida_selo.py`
-
-**Grava na sombra.** Executa o antes, a rodada real da m1 e o depois sob a mesma trava da sombra. Instrumenta a duração sem substituir a medição ou seu veredito. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:214-286`
-
-```python
-import io
-import logging
-import math
-import runpy
-import sys
-import time
-
-from contextlib import (
-    ExitStack, contextmanager, redirect_stdout, redirect_stderr,
-)
-from datetime import date, datetime
-from unittest.mock import patch
-from zoneinfo import ZoneInfo
-
-from django.conf import settings
-from django.core.management import call_command
-from django.db import connection
-from django.utils import timezone
-from freezegun import freeze_time
-
-from colaboradores.models import Empresa
-from folha import porta_export as pe
-from folha.export import competencia_entregue
-from folha.models import ExportacaoDominio
-from ponto.janelas import janela_anterior, janela_atual
-
-from relatorios.management.commands.selo_leitores_no_mesmo_numero import (
-    Command,
-)
-
-HOJE = date(2026, 12, 22)
-
-sa_ext = sys.stdout
-
-
-def emitir(*campos):
-    print(*campos, file=sa_ext, flush=True)
-
-
-def clock():
-    return time.clock_gettime(time.CLOCK_MONOTONIC)
-
-
-def ms(t):
-    return math.ceil((clock() - t) * 1000)
-
-
-def chave(emp, mes, ano):
-    return emp.pk, mes, ano
-
-
-def tentativa(emp, mes, ano):
-    pedido = pe.estado_da_porta(emp, mes, ano)["pedido"]
-    return pedido.detalhe.get("tentativa") if pedido else None
-
-
-def txts():
-    return list(
-        ExportacaoDominio.objects.order_by("pk").values_list(
-            "pk", "hash_sha256", "invalidada_em"
-        )
-    )
-
-
-def rodar():
-    assert settings.DATABASES["default"]["HOST"] == "sombra_db"
-
-    with connection.cursor() as cursor:
-        cursor.execute("SELECT current_database(), current_schema()")
-        assert cursor.fetchone() == ("sombra", "juliani")
-
-    assert timezone.localdate() == HOJE
-
-    anteriores, correntes = [], []
-    empresas = list(
-        Empresa.objects.filter(
-            ativa=True, em_rollout=True
-        ).order_by("id")
-    )
-
-    for emp in empresas:
-        _, anterior = janela_anterior(HOJE, emp)
-        _, corrente = janela_atual(HOJE, emp)
-
-        entregue = competencia_entregue(
-            emp.pk, anterior.month, anterior.year
-        )
-
-        emitir(
-            "EMP", emp.pk,
-            anterior.month, anterior.year,
-            corrente.month, corrente.year,
-            int(entregue)
-        )
-
-        if not entregue:
-            anteriores.append(
-                (emp, anterior.month, anterior.year)
-            )
-
-        correntes.append(
-            (emp, corrente.month, corrente.year)
-        )
-
-    alvos = anteriores + correntes
-    esperados = [chave(*a) for a in alvos]
-    anteriores_ids = {chave(*a) for a in anteriores}
-    originais = {chave(*a): tentativa(*a) for a in alvos}
-    txt_antes = txts()
-
-    clique = runpy.run_path(
-        "/sombra/medida_clique.py"
-    )["medir_clique"]
-
-    ruim_antes = clique(anteriores, 0, emitir)
-
-    medir_real = pe.medir
-    trava_real = pe.trava_da_medicao
-    seletor_real = Command._alvos
-
-    medicoes, tempos, pegou_trava, numeros = {}, {}, {}, {}
-
-    def selecionar(self, opcoes):
-        encontrados = seletor_real(self, opcoes)
-        assert [chave(*a) for a in encontrados] == esperados
-        return encontrados
-
-    def medir(emp, mes, ano):
-        k = chave(emp, mes, ano)
-        t = clock()
-        try:
-            r = medir_real(emp, mes, ano)
-            numeros[k] = (
-                r["universo"],
-                -1 if r["falhas"] is None else r["falhas"],
-            )
-            return r
-        finally:
-            medicoes[k] = ms(t)
-
-    @contextmanager
-    def trava(emp, mes, ano, **kw):
-        k = chave(emp, mes, ano)
-        t = clock()
-        try:
-            with trava_real(emp, mes, ano, **kw) as pegou:
-                pegou_trava[k] = int(pegou)
-                yield pegou
-        finally:
-            tempos[k] = (ms(t), ms(inicio_rodada))
-
-    saida = io.StringIO()
-    rc = 0
-
-    with (
-        patch.object(Command, "_alvos", selecionar),
-        patch.object(pe, "medir", medir),
-        patch.object(pe, "trava_da_medicao", trava),
-    ):
-        inicio_rodada = clock()
-        try:
-            call_command(
-                pe.CMD_DA_MEDICAO,
-                rollout=True,
-                origem="cron",
-                stdout=saida,
-                stderr=io.StringIO(),
-            )
-        except SystemExit as exc:
-            rc = int(exc.code or 0)
-
-        rodada_ms = ms(inicio_rodada)
-
-    prontas = 0
-    anterior_pronta = 0
-
-    for emp, mes, ano in alvos:
-        k = chave(emp, mes, ano)
-        e = pe.estado_da_porta(emp, mes, ano)
-        pedido = e["pedido"]
-
-        pronta = (
-            e["codigo"] == pe.PRONTA
-            and pe.conferir(emp, mes, ano) == ""
-        )
-
-        nova = bool(
-            pedido
-            and pedido.detalhe.get("origem") == "cron"
-            and pedido.detalhe.get("tentativa") != originais[k]
-        )
-
-        comprovada = pronta and nova and k in medicoes
-        prontas += int(comprovada)
-        anterior_pronta += int(
-            comprovada and k in anteriores_ids
-        )
-
-        duracao, fim = tempos.get(k, (-1, -1))
-        universo, falhas = numeros.get(k, (-1, -1))
-
-        emitir(
-            "ALVO", *k, int(k in anteriores_ids),
-            pegou_trava.get(k, 0),
-            medicoes.get(k, -1), duracao, fim,
-            universo, falhas, int(pronta), int(nova)
-        )
-
-    verde = int("SELO VERDE:" in saida.getvalue()) [nao verificado]
-    sem_veredito = int(
-        "SELO SEM VEREDITO" in saida.getvalue()
-    )
-
-    emitir(
-        "RODADA", rodada_ms, rc, verde, sem_veredito, [nao verificado]
-        len(alvos), len(medicoes), prontas
-    )
-
-    ruim_depois = clique(anteriores, 1, emitir)
-
-    txt_igual = int(txt_antes == txts())
-
-    volta_chat = int(
-        rc != 0 or not verde or sem_veredito [nao verificado]
-        or len(alvos) != prontas
-        or ruim_depois != 0 or not txt_igual
-    )
-
-    assert timezone.localdate() == HOJE
-
-    emitir(
-        "TOTAL", len(empresas), len(anteriores),
-        len(correntes), anterior_pronta,
-        ruim_antes, ruim_depois, txt_igual, volta_chat
-    )
-
-
-captura = io.StringIO()
-
-try:
-    with (
-        ExitStack() as stack,
-        redirect_stdout(captura),
-        redirect_stderr(captura),
-        freeze_time(
-            datetime(
-                2026, 12, 22, 8, 0,
-                tzinfo=ZoneInfo("America/Sao_Paulo"),
-            ),
-            tick=True,
-        ),
-    ):
-        loggers = [logging.getLogger()] + [
-            l for l in logging.Logger.manager.loggerDict.values()
-            if isinstance(l, logging.Logger)
-        ]
-
-        handlers = {h for l in loggers for h in l.handlers}
-
-        for h in handlers:
-            if isinstance(h, logging.StreamHandler) and not isinstance(
-                h, logging.FileHandler
-            ):
-                stack.enter_context(patch.object(h, "stream", captura))
-
-        rodar()
-
-except (Exception, KeyboardInterrupt):
-    emitir("ERRO", 1)
-    raise SystemExit(1)
-
-emitir("FIM_OK")
-```
-
-**Leitura da saída**
-
-| Linha | Campos |
-|---|---|
-| `EMP` | ID, anterior, corrente, TXT anterior vigente |
-| `CLIQUE` | Fase, ID, mês, ano, abertura ms, espera ms, rc, pronta, ruim |
-| `ALVO` | ID, mês, ano, anterior, trava, medição ms, alvo inteiro ms, fim relativo ms, universo, falhas, pronta, tentativa nova |
-| `RODADA` | Total ms, rc, verde, sem veredito, alvos, medidos, comprovados | [nao verificado]
-| `TOTAL` | Empresas, anteriores elegíveis, correntes, anteriores comprovadas, ruins antes/depois, TXT preservado, volta ao chat |
-
-A comprovação emprega o juiz real `estado_da_porta` e exige tentativa nova do cron, carimbo correspondente e `conferir` vazio. `app/folha/porta_export.py:824-837,1367-1407`
-
-O `FIM_OK` indica conclusão da coleta. O resultado de negócio está nos campos `RODADA` e `TOTAL`, pois uma rodada compartilhada também pode retornar sem exit vermelho. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:395-407`
-
-### Script 3 — `medida_corredor.py`
-
-**Somente leitura.** Reutiliza o p95, a folga e o piso do medidor existente. Substitui o orçamento apenas em memória para projetar o corredor. `bin/crons_duracao.py:69-101, app/config/orcamento_cron.py:32-50`
-
-```python
-import sys
-import math
-import importlib.util
-
-from datetime import date, datetime
-from pathlib import Path
-from zoneinfo import ZoneInfo
-
-raiz = Path(sys.argv[1]).resolve()
-amostras = [
-    math.ceil(int(v) / 1000)
-    for v in sys.argv[2:]
-]
-assert amostras and all(v > 0 for v in amostras)
-
-spec = importlib.util.spec_from_file_location(
-    "medidor", raiz / "bin/crons_duracao.py"
-)
-medidor = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(medidor)
-
-from config import crons
-from config.orcamento_cron import (
-    corrente_com_prazos, duracao_s,
-    _disparos_fixos, dias_da_semana,
-)
-
-dia = date(2026, 12, 22)
-fuso = ZoneInfo("America/Sao_Paulo")
-zero = int(datetime(2026, 12, 22, tzinfo=fuso).timestamp())
-
-nome = "selo_leitores_no_mesmo_numero"
-antigo = duracao_s(nome)
-p95 = medidor.p95(amostras)
-novo = max(medidor.PISO_S, round(p95 * medidor.FOLGA))
-
-print("ORCAMENTO", len(amostras), p95, novo, math.ceil(novo / 60))
-
-for caso, valor in (
-    (0, antigo),
-    (1, novo),
-    (2, antigo + 21 * 60),
-    (3, antigo + round(21 * 60 * medidor.FOLGA)),
-):
-    crons.DUR_MAX_S[nome] = valor
-
-    for cmd, _, _, prazo, _, _ in corrente_com_prazos(
-        "processar_cartorio", dia, fuso
-    ):
-        inicio = prazo - zero
-        fim = inicio + duracao_s(cmd)
-
-  
-
-[truncado em 20000 de 22933 caracteres]
-
-_6417 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6418 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
