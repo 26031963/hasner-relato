@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 21:53** · publicado em **21/12/2026 21:52** (UTC-3)
+> Ultima resposta processada: **21/12/2026 21:57** · publicado em **21/12/2026 21:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 21:57 · sessao c1818af76eba · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: verde | proximo: aplicar item (3), preparar cb1 sem borda1 | onde: x_1_aval.txt:4 [nao verificado]
+
+## 1. Divergência de LEI corrigida
+
+| Trecho do V2 | Veredito |
+|---|---|
+| Item (4) | **Verde.** Bateria → inteira → opus final completo → pouso. `x_1_aval.txt:5` | [nao verificado]
+| PROIBIDO | **Verde.** Veda expressamente opus final antes da bateria e da inteira verdes. `x_1_aval.txt:6` | [nao verificado]
+| PRONTO | **Verde.** Exige bateria e inteira verdes, seguidas da aprovação do opus. `x_1_aval.txt:7` | [nao verificado]
+
+Os três trechos agora respeitam a SUITE-ANTES-DO-OPUS e o rito do comboio. O recibo por obra também atende à cláusula pétrea. `.claude/skills/cura-e-selos/SKILL.md:50-57`, `app/docs/BACKLOG.md:3366`, `.claude/skills/codex-e-agentes/SKILL.md:29-33`.
+
+## 2. Encaixe técnico — laudo x_7
+
+O laudo cobre os quatro pontos solicitados em `x_1_aval.txt:2`.
+
+| Ponto | Conferência |
+|---|---|
+| 18 casos e 46 mutantes iguais | **Confere pelo laudo.** Preservados também os 18 controles, nomes, corpos e associações. `x_7_verif_borda1.md:9-21` |
+| Mesmas esperas individuais | **Confere pelo laudo.** A sobreposição reduz a espera acumulada, preservando os prazos individuais. `x_7_verif_borda1.md:25-43` |
+| Filho morto ou sem resultado conta como falha | **Bloqueia.** O executor trata essas ocorrências como falha, porém aceita `rc=124` alheio à mutação como prova de morte nos dois mutantes do FIFO. `x_7_verif_borda1.md:3,47-58` |
+| Isolamento de pasta e trava | **Conferido estaticamente.** Raízes, resultados, travas e FIFO próprios. O isolamento efetivamente observado em execução está [nao verificado]. `x_7_verif_borda1.md:64-76` |
+
+O bloqueio é procedente. O timeout de 30 s pode vencer antes da primeira leitura do FIFO, inclusive durante operações Git anteriores à leitura, produzindo o diagnóstico aceito pelo mutante. `bin/tests/test_hook_stop_borda.sh:234-239`, `bin/handoff_sessao.sh:36-43`.
+
+A associação independente dos blobs examinados aos commits `59bbe3153` e cb1 está [nao verificado]. A cópia disponível contém o executor serial. `x_7_verif_borda1.md:16-21`, `bin/tests/test_hook_stop_borda.sh:616-638`.
+
+**Vale o item (3).** A borda1 retorna à fatia própria para cura e nova verificação. O cb1 conserva sua primeira bateria depois do PODE-EMITIR, sem a borda1. `x_1_aval.txt:4-5`, `x_5_aval.txt:1-4`, `.claude/skills/cura-e-selos/SKILL.md:42-44`.
+
+## 3. Divergência de LEI residual
+
+**Nenhuma nova encontrada.** A retirada da borda1 está expressamente autorizada e é compatível com a separação de fatia reprovada prevista no comboio. `x_1_aval.txt:4`, `x_4_aval.txt:4`, `.claude/skills/raias-e-pouso/SKILL.md:41-45`.
+
+Permanece o critério de encerramento da SELOS-LENTOS-CENSO-300 de todos os selos em até 200 s, com a VM vazia. O pouso do cb1 sem a borda1 permite continuar a obra. `x_3_aval.txt:9`, `x_1_aval.txt:4-5`, `app/docs/BACKLOG.md:1536`.
+
+**Parecer final: aval V2 verde; borda1 bloqueada tecnicamente; cb1 segue pelo item (3).** `x_1_aval.txt:4-7`, `x_7_verif_borda1.md:3`. [nao verificado]
 
 ## 21/12 21:53 · sessao 3cf4ce34e8f8 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -1811,22 +1850,4 @@ def main():
 
 [truncado em 20000 de 21216 caracteres]
 
-## 21/12 21:06 · sessao 4ccef66320de · - · - · origem=Ronald (tmux)
-
-**REGIME_EXCLUIDO — 6 pessoas, 38 dias, 2.280 minutos** (x_1, motor:2120).
-
-- A guarda exclui expressamente `MotorIntermitente`. Esse regime não possui jornada ordinária prevista, e herda a indenização do `Motor12x36`. `app/ponto/motor_calculo_v2.py:2119`, `:4004`, `:3199`.
-- Sem intervalo declarado, a indenização por supressão é devida pelo Art. 71. Com pausa declarada e não marcada, L-031/L-032 mandam descontar. `app/docs/LEIS.md:79-82`.
-- O cadastro admite duração mesmo no intermitente. O campo tem default de 60 minutos, portanto esse valor isoladamente não prova pré-assinalação. `app/escala/models.py:94-109`, `:241-259`, `app/escala/services/cadastro_tipo.py:240-248`. A ata pode interpretar duração em DNA sem marcos. `app/ponto/juiz_batida.py:407-419`.
-- **Destino pendente de comprovação.** Medir declaração de pausa, DNA, convocação e par efetivo dos 38 dias. Se inexistir pausa declarada, CERTO. Se houver pausa contratada válida, a exclusão contradiz o aval x_2. Regressão contra main [nao verificado].
-- Cinco dias de dois colaboradores apresentam FT=True (348 e 830). O aval S5b afirma que intermitente nunca é folga trabalhada. A fábrica verifica ciclo **ou** base, enquanto o julgamento da folga verifica somente ciclo e admite fallback pelos dias semanais. `app/docs/PROMPTS.md:15`, `app/ponto/motor_calculo_v2.py:4087`, `:2738`, `:2851-2862`. Medir ambos os campos e calendário. Possível defeito anterior [nao verificado].
-
-**FOLGA — 11 pessoas, 18 dias, 1.080 minutos** (x_1, motor:2122).
-
-- O motor consulta a folga antes de calcular o período. `app/ponto/motor_calculo_v2.py:2851-2873`.
-- A regra expressa manda indenizar intervalo suprimido em folga trabalhada. `app/docs/PROMPTS.md:299`, `app/ponto/services/dia_pago.py:216-240`. O teste exige indenização em folga de 10h sem pausa. `app/ponto/tests/test_s5b_regra_pontualidade.py:426-442`.
-- **CERTO**, considerando a folga indicada pelo dado. Se o DP identificar calendário incorreto, o destino será CADASTRO pela L-099. `app/docs/LEIS.md:124`.
-
-O registro do aval posterior preserva os dias sem pausa pré-assinalada como na main. `app/docs/RELATO.md:11161`. A comparação efetiva com a main está [nao verificado], pois a cópia não contém histórico Git.
-
-_6294 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6295 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
