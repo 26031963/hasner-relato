@@ -1,7 +1,106 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 22:16** · publicado em **21/12/2026 22:17** (UTC-3)
+> Ultima resposta processada: **21/12/2026 22:18** · publicado em **21/12/2026 22:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 22:18 · sessao b7fcd6862573 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: resolver o alcance da L-093 no dia misto; inteira em paralelo | onde: app/docs/LEIS.md:113
+
+## 1. Leitores do oráculo
+
+**O fundamento financeiro do aval procede.**
+
+- `app/ponto/services/fechamento.py:1493-1532` confirma que o calculador grava a versão `oraculo`, separada por versão e savepoint.
+- `app/folha/porta_export.py:290` lê efetivamente `motor`, mas especificamente para medir o carimbo da régua. A prova financeira está nas linhas 451, 614-615 e 676-677, juntamente com o padrão `versao='motor'` de `app/ponto/services/dia_pago.py:634-645`.
+
+Há leitores capazes de alcançar `oraculo` fora do calculador:
+
+| Leitor | Finalidade | Referência |
+|---|---|---|
+| Foto E4B | Auditoria e cerca de alterações | `app/chamados/services/foto_e4b.py:155-174,300` |
+| R5 | Medição de idempotência | `bin/r5_idempotencia_frota.py:64-69` |
+| Backfill de furos | Apuração por versão | `app/ponto/management/commands/apurar_furo_da_exportada.py:56-66,99-100` |
+| Lavratura avulsa | Contagem por versão solicitada | `app/ponto/management/commands/lavrar_dias_pagos.py:52,142-144` |
+
+Nenhum desses caminhos identificados entrega as rubricas do oráculo ao:
+
+- **TXT:** usa o fechamento mensal (`app/folha/export.py:455-466`).
+- **Espelho:** usa o leitor cuja versão padrão é `motor` (`app/ponto/services/espelho.py:464-468`, `app/ponto/services/dia_pago.py:930-953`).
+- **Holerite:** publica o PDF recebido (`app/holerite/motor.py:497-507`).
+- **Portão de emissão:** mede a versão `motor` (`app/folha/porta_export.py:451,615,677`).
+
+## 2. Valores pela lei
+
+**B1 — 420 minutos: correto nas condições do contraexemplo.**
+
+480 minutos de jornada menos 60 de pausa resultam em 420 minutos noturnos de relógio quando a prorrogação está ativa. Fundamento: L-032, CLT art. 74 §2º, L-035, CLT art. 73 §5º e Súmula 60 II (`app/docs/LEIS.md:82,85`, `app/ponto/motor_calculo_v2.py:82-118`).
+
+A condição da prorrogação importa. A CCT PR000251/2026, cláusula 10, tem interpretação cadastrada sem prorrogação. A cláusula 38-d disciplina a unidade da hora no 12x36. `.claude/skills/cct-vigilantes-londrina/SKILL.md:25-35`.
+
+**B2 — 30 minutos: existe divergência com a redação literal da L-093.**
+
+- Considerando somente a jornada normal: `660 − 630 = 30`.
+- Considerando todo o trabalhado do mesmo dia: `max(0, 660 − 630 − 420) = 0`.
+
+A L-093 estabelece o teto pelo trabalhado **do dia**, e a L-TETO-USA-O-TRABALHADO-REAL manda considerar o trabalho real. A exclusão expressa da FT desse teto misto não foi localizada. `app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:14`.
+
+O motor efetivamente aplica o teto sobre `resultado.periodos`, enquanto a releitura reúne trabalho e folga. Isso explica a diferença técnica. `app/ponto/motor_calculo_v2.py:1180-1186,1334-1336`, `app/ponto/calculador/periodo.py:811-825`.
+
+A lei que exclui pontualidade **da própria FT** também preserva sua intra indenizada. Ela não resolve expressamente o abatimento da FT no teto de um dia misto. `app/docs/PROMPTS.md:299`.
+
+Portanto, afirmar que 30 é inequivocamente o número da lei escrita exige esclarecer esse alcance. A ocorrência real da combinação na b1 permanece [nao verificado].
+
+## 3. Interseção com a NOTURNO
+
+**O item (2) do x_1 cabe no x_4.** O corte proíbe incorporar alterações da NOTURNO e permite resolver conflitos pela regra da INTERVALO. Substituir a mesma linha antiga da main é compatível com esse escopo. Anexo `x_4_aval_1245.txt:3-4`, `app/docs/PROMPTS.md:4183`.
+
+Continuam exigidas as provas:
+
+- Zero linhas adicionadas em comum.
+- N12 com saída antecipada de 570 minutos.
+- Contas do G03 reconferidas pela regra.
+
+A realização dessas provas na b1 [nao verificado]. `app/docs/PROMPTS.md:4183`.
+
+## 4. Saldo e portões
+
+O destino proposto cabe na EMENDA-V3 **para saldo elegível**. A comparação com o oráculo é termômetro pela L-114, e saldo de ESTRUTURA pode virar fatia da mesma obra. `app/docs/LEIS.md:159`, `CLAUDE.md:168-174`, `app/docs/BACKLOG.md:3396`.
+
+A emenda também conserva como bloqueantes a regressão criada, o bug provado no caminho e a dúvida. A ausência de efeito financeiro direto, isoladamente, não encerra essa classificação. `CLAUDE.md:162-167`.
+
+O corte x_1 pode substituir a parada anterior do x_3 dentro de seu escopo. Permanecem:
+
+- Inteira verde da árvore que pousa. [nao verificado]
+- Opus final posterior à inteira, por mão única.
+- Conferência dos achados e respeito ao `!` do motor.
+
+`CLAUDE.md:159-174,189-192`, `.claude/skills/cura-e-selos/SKILL.md:42-54`, `.claude/skills/raias-e-pouso/SKILL.md:41-45`.
+
+## 5. Veredito
+
+- **Lei:** esclarecer se a FT do mesmo dia integra o trabalhado da L-093. `app/docs/LEIS.md:113`.
+- **Encaixe técnico:** a separação do oráculo e a interpretação da interseção com a NOTURNO procedem. `app/ponto/services/fechamento.py:1493-1532`, `app/docs/PROMPTS.md:4183`.
+- **Prova pendente:** conferência do item (3), diff da b1, incidência por dia nas competências 11 e 12, inteira do hash e opus final [nao verificado].
+
+A íntegra do commit `220d058f6` e os números de impacto informados no x_1 não puderam ser confirmados independentemente nesta cópia [nao verificado].
+
+## 21/12 22:17 · sessao 24267f8c0328 · O121 · construtor · origem=Code
+
+RESUMO: vermelho | proximo: Code executa RED de origem, selos de banco e mutantes | onde: app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:121
+
+**Entrega parcial construída.** [r.md com o recorte e 17 diffs isolados](/tmp/tmp.afQVPCHsKI/r.md).
+
+- Validação avulsa de horário pelo Resolver, incluindo oferta, materialização, célula e mensal. `app/ponto/services/veredito_celula.py:249`
+- Feriado vira dia de trabalho, com oferta e escrita submetidas aos três fechos. `app/ponto/portas/celula.py:663`
+- RED local reproduziu a recusa antiga. Após a cura, 65 testes sem banco passaram, além de 16 testes adicionais. `app/ponto/tests/test_resolver_f1a.py:460`
+- Os mutantes locais de K6, oferta, fechos, lote, julgamento, mensal e retrato falharam pelas asserções esperadas. `r.md:49`
+
+**Pendências.** Central, demais ações do Resolver, folga genérica, calendário, vínculo, revisão de par relâmpago e cobrança humana. A execução do caso de origem com banco, os mutantes restantes e a conferência dos 959 dias permanecem [nao verificado].
+
+Troca e permuta, assim como a autorização histórica do Plano de Folgas, seguem fora da migração desta entrega. `app/ponto/portas/celula.py:840`, `app/ponto/portas/celula.py:1135`, `app/escala/folgas.py:393`
+
+LEI-AKITA: juizes novos=0, padrao=Single Writer Principle. `app/ponto/services/fechamento.py:2007`
 
 ## 21/12 22:16 · sessao a6ec7093919a · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1634,230 +1733,4 @@ Nenhuma dessas portas oferece retenção declaratória de pessoa por competênci
 
 Estados, protestos e pendências efetivos dos 11 IDs em produção são [não verificado].
 
-## 21/12 21:40 · sessao b4126040eefe · REV1-REVERSAO-11-12 · verificador · origem=Code
-
-RESUMO: verde | proximo: certificar e pousar INTERVALO b1, depois REV1 | onde: CLAUDE.md:207 [nao verificado]
-
-## 1. REV4 com teste faltante — VERDE [nao verificado]
-
-A EMENDA-V3-1212-2015 admite saldo elegível, mas mantém como bloqueio a entrega obrigatória descumprida. O corte Ronald das 20:50 autoriza expressamente reclassificar **este caso específico** como saldo. A decisão é válida pela L-117. `CLAUDE.md:158-170`, `app/docs/BACKLOG.md:3394`, `app/docs/LEIS.md:140`, `x_1_aval.txt:2`.
-
-O verif_rev4b demonstra falta de cobertura. O contraexemplo exige modificar o `if dry:` do restore para produzir o defeito. O APPLY normal e o rollback integrado passaram segundo o laudo. `x_3_verif_rev4b.md:14-18,26-38`.
-
-A cópia disponível contém os instrumentos antigos, fixados na competência 10. A ausência de defeito na rev4 foi avaliada pelo laudo fornecido. Verificação independente de `cba5e88bc` [nao verificado]. `bin/snapshot_o263_comp10.py:40-41`, `bin/restore_o263_comp10.py:25-26`.
-
-Destino correto do saldo: fatia da REV1 no BACKLOG, depois do PODE-EMITIR. `CLAUDE.md:168-170`, `x_1_aval.txt:2`.
-
-## 2. Trava das fotos — VERDE [nao verificado]
-
-A trava cobre operacionalmente o cenário do contraexemplo. Exigir mensais acima de zero exclui a condição vazia que faria o mutante reverter indevidamente as exclusões. A proibição de restaurar foto vazia fecha essa utilização até a fatia pousar. `x_3_verif_rev4b.md:16-18`, `x_1_aval.txt:3`.
-
-Permanece faltando a prova automatizada do APPLY vazio com universo alterado. A igualdade das contagens também não demonstra, por si, a identidade dos registros. `x_3_verif_rev4b.md:14-18`.
-
-## 3. Reaproveitamento da bateria de host — VERDE CONDICIONAL [nao verificado]
-
-A regra geral exige bateria completa no pouso. O corte das 20:50 autoriza aproveitar a bateria da volta_rev4b mediante identidade dos três caminhos especificados. `app/docs/CORTES.md:746`, `x_1_aval.txt:4`.
-
-O resultado informado das 21:35, diff vazio e RC 0, satisfaz a condição para a main medida. A bateria anterior registrou 143 selos verdes. `x_3_verif_rev4b.md:67`.
-
-Para a junção com b1, vale o reaproveitamento se a identidade de `bin/`, `.claude/` e `CLAUDE.md` continuar satisfeita. A ausência de alteração em `bin/` pela b1 foi informada. A identidade dos outros dois caminhos após a junção [nao verificado].
-
-Registrar a prova no RELATO. Se a condição falhar, voltar ao chat antes de outra bateria. A inteira da árvore que efetivamente pousará continua obrigatória. `x_1_aval.txt:4,8`, `.claude/skills/raias-e-pouso/SKILL.md:42-46`.
-
-## 4. Ordem dos pousos — VERDE, com atualização factual [nao verificado]
-
-**INTERVALO b1 primeiro, REV1 depois, em pousos próprios.** A ordem expressa do corte permanece vigente. O encaixe da REV1 sobre a nova candidata é decisão técnica do Code. `x_1_aval.txt:5`, `CLAUDE.md:207-211`.
-
-Caducaram:
-
-- A aprovação da árvore `498cc358a` como fundamento do próximo pouso. A tr6c ficou bloqueada e o BACKLOG determina a opção (b) em caso de reprovação. `x_4_triagem_tr6c.md:5-25`, `app/docs/BACKLOG.md:2940`.
-- A utilização de eventual pouso armado da tr6c. Sua existência atual [nao verificado]. [nao verificado]
-- O aproveitamento automático do parecer final anterior para certificar a b1. A aprovação deve corresponder à árvore efetiva, com nova inteira e opus final pelo rito. `.claude/skills/paradas-e-avais/SKILL.md:20-31`, `.claude/skills/cura-e-selos/SKILL.md:50-57`.
-
-Na REV1, o `APROVA-DIFF` deve corresponder ao diff que pousará, gravado pelo verificador final da própria obra. A sessão não pode substituir esse escritor. `bin/disjuntor.py:2587-2603,2654-2694,2697-2707`.
-
-## 5. Portões do recálculo e do PODE-EMITIR
-
-**Antes do recálculo:**
-
-- [ ] INTERVALO e REV1 no ar, na ordem autorizada, com os respectivos portões verdes. `x_1_aval.txt:5,8-9`.
-- [ ] Fotos das competências 11 e 12, individualmente, com colabs, mensais e diários acima de zero e totais iguais aos do banco naquele instante. Divergência implica `PAREI !`. `x_1_aval.txt:3`.
-- [ ] Lista individual dos não marcados que permanecem com rubrica 243, com o motivo de cada caso. `x_1_aval.txt:6`.
-- [ ] Reversão e condições aplicáveis à competência exportada respeitadas. `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-39`.
-
-**Leituras paralelas e conclusão antes do PODE-EMITIR:**
-
-- [ ] Conferir os quatro dias de col255 e col282. Confirmada a modalidade, registrar no alto da lista do DP com os minutos. `x_1_aval.txt:6`.
-- [ ] Col504 na lista de cadastro do DP. `x_1_aval.txt:6`, `app/docs/LEIS.md:124`.
-- [ ] Lista das 11 pessoas provadas retidas, com pessoa, dia e minutos, acrescida dos casos confirmados por `teto_classes`. Citar a lista no PODE-EMITIR e marcar o PAREI como RESPONDIDA. `x_2_resposta_teto.txt:1`.
-- [ ] Recálculo concluído, prova de frota e selo dos leitores. Só então registrar `PODE-EMITIR` da competência 11. `x_1_aval.txt:9`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-24`.
-
-Cumprimento efetivo desses portões [nao verificado].
-
-## Classificação final
-
-- **LEI:** o excesso do teto identificado na tr6c contraria a L-093. A resposta das 21:30 já decidiu o tratamento para a emissão da 11. A cura do teto fica para depois, com novo `!`. `app/docs/LEIS.md:113`, `x_2_resposta_teto.txt:1`.
-- **Encaixe técnico:** substituir tr6c por b1, atualizar a junção, certificar as árvores, conferir o reaproveitamento do host e registrar o saldo. `CLAUDE.md:207-211`.
-- **Volta ao chat:** condição do host descumprida, falha na trava das fotos ou necessidade de novo `!` do motor. Segura-se somente o item dependente. `x_1_aval.txt:3-4,8-9`, `CLAUDE.md:187-203`.
-
-O aval permanece conforme a lei viva, interpretado com a resposta posterior das 21:30 e a caducidade técnica da aprovação da tr6c. `CLAUDE.md:207-225`, `x_2_resposta_teto.txt:1`, `app/docs/BACKLOG.md:2940`.
-
-## 21/12 21:35 · sessao 81c809d970af · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: corrigir o teto onde a pausa ja saiu do trabalhado e medir os casos duvidosos | onde: app/ponto/motor_calculo_v2.py:1334
-
-## 1. Regra e dimensão do achado
-
-A L-093 limita a pontualidade ao déficit efetivo. A L-032 determina que a pausa cadastrada saia da jornada. O motor consulta o previsto pelos marcos da escala, mas o modo DURAÇÃO não emite marcos de intervalo, fazendo o previsto permanecer bruto. (`app/docs/LEIS.md:82,113`, `app/escala/models.py:335-354`, `app/escala/utils.py:2434-2485`).
-
-| Classe original | Comp. | Pessoas | Dias | Main (min) | Déficit líquido (min) | Excesso (min) |
-|---|---:|---:|---:|---:|---:|---:|
-| BATIDA | 11 | 11 | 57 | 1.934,74 | 794,02 | 1.140,72 |
-| BATIDA | 12 | 9 | 58 | 2.266,96 | 797,02 | 1.469,94 |
-| MARCADA | 11 | 37 | 86 | 4.074,98 | 2.193,98 | 1.881,00 |
-| MARCADA | 12 | 42 | 79 | 3.175,45 | 1.869,02 | 1.306,43 |
-| MULTIPLOS_TURNOS | 11 | 2 | 18 | 908,21 | 0,00 | 908,21 |
-| MULTIPLOS_TURNOS | 12 | 1 | 15 | 978,33 | 154,26 | 824,07 |
-| DURACAO_ATE_4H | 11 | 3 | 12 | 502,10 | 241,61 | 260,49 |
-| DURACAO_ATE_4H | 12 | 1 | 1 | 120,00 | 60,00 | 60,00 |
-| EM_ABERTO | 11 | 2 | 3 | 927,59 | 747,59 | 180,00 |
-| EM_ABERTO | 12 | 0 | 0 | 0,00 | 0,00 | 0,00 |
-| CAUDA_FORA_DA_BASE | 11 | 0 | 0 | 0,00 | 0,00 | 0,00 |
-| CAUDA_FORA_DA_BASE | 12 | 2 | 4 | 209,31 | 79,71 | 129,60 |
-
-Fonte da tabela: anexo `x_1_dias.txt:2-177` (comp. 11) e `x_1_dias.txt:178-334` (comp. 12), numerado a partir do cabeçalho fornecido. Competência 21–20 conforme `app/docs/LEIS.md:77`. O excesso é aritmético, sujeito aos vereditos abaixo.
-
-## 2. BATIDA — ERRADA
-
-O trabalhado já exclui a pausa efetivamente batida. Tanto o 12x36 quanto o Comercial subtraem a intrajornada real antes de gravar os minutos trabalhados. O previsto correspondente deve ser líquido da pausa contratual. (`app/ponto/motor_calculo_v2.py:3061-3096,3525-3553`, `app/docs/LEIS.md:80,82,113`).
-
-**Conferência manual:**
-
-| Pessoa/dia | Déficit devido | Main | Excesso |
-|---|---:|---:|---:|
-| Col522 — 22/10 | max(0, 480 − 60 − 424,8241) = 0 | 14,94 | 14,94 |
-| Col1058 — 03/12 | max(0, 540 − 60 − 490,9095) = 0 | 49,09 | 49,09 |
-
-Fonte: `x_1_dias.txt:34,258`.
-
-Achado demonstrado pela geometria informada: **115 dias e 2.610,66 minutos de cobrança acima do teto líquido**, nas duas competências. (`x_1_dias.txt:2-334`, `app/docs/LEIS.md:113`).
-
-## 3. MARCADA — DÚVIDA
-
-A indenização do intervalo suprimido não cria obrigação de trabalhar a jornada bruta. Há inclusive um selo da L-093 que reconhece como presença o intervalo efetivamente trabalhado e indenizado. (`app/docs/LEIS.md:79-82,113`, `app/ponto/tests/test_o280_bateria_da_lei.py:3400-3412`).
-
-Existem duas situações relevantes:
-
-- **Supressão efetiva comprovada:** o déficit é `max(0, bruto − pausa − trabalhado)`. Cobrar acima dele é ERRADO.
-- **Pré-assinalação com dedução integral da pausa:** previsto e trabalhado perdem a mesma duração. O déficit permanece `max(0, bruto − trabalhado original)`.
-
-A segunda situação está expressamente contemplada para marca sem trilha. O motor da cópia ignora a flag de indenização por determinação anterior. (`app/docs/CORTES.md:823`, `app/ponto/motor_calculo_v2.py:925-930`).
-
-**Conferência manual:**
-
-| Pessoa/dia | Déficit se pausa trabalhada | Déficit se pré-assinalada | Main |
-|---|---:|---:|---:|
-| Col50 — 05/11 | 660 − 637,1227 = 22,88 | 82,88 | 79,61 |
-| Col94 — 07/12 | max(0, 660 − 705,2008) = 0 | 14,80 | 10,28 |
-
-Fonte: `x_1_dias.txt:2,179`.
-
-O déficit contra o bruto nos registros com trabalhado legível soma 4.098,82 min na comp. 11 e 3.174,06 min na comp. 12. Há respectivamente dois e cinco valores de trabalhado raspados. O total bruto exato é [nao verificado].
-
-**Falta medir:** gozo efetivo, cadastro declarado com trilha, rubrica de indenização e base da HE. A ausência de batida não comprova essas condições. A indenização da main também tem gatilhos de duração. (`app/ponto/motor_calculo_v2.py:3068-3092,3530-3549`).
-
-## 4. MULTIPLOS_TURNOS — ERRADA na geometria informada
-
-O adaptador entrega pares independentes por turno. O vão entre eles fica fora da soma do trabalhado. O próprio motor distingue o vão entre turnos da intrajornada interna. (`app/ponto/adaptador_motor.py:61-82`, `app/ponto/motor_calculo_v2.py:3264-3279,1334-1336`).
-
-Se a pausa cadastrada pertence ao envelope bruto previsto desse dia, o teto deve usar o líquido. (`app/docs/LEIS.md:82,113`).
-
-| Pessoa/dia | Déficit devido | Main | Excesso |
-|---|---:|---:|---:|
-| Col346 — 31/10 | max(0, 720 − 60 − 702,8699) = 0 | 17,13 | 17,13 |
-| Col87 — 02/12 | 500 − 70 − 285,8409 = 144,16 | 214,16 | 70,00 |
-
-Fonte: `x_1_dias.txt:25,278`.
-
-São 33 dias e 1.732,28 min de excesso nessa geometria. A confirmação de que todos os vãos correspondem ao mesmo dia contratual e de que o previsto contém a pausa exige os pares e marcos do DNA. [nao verificado]
-
-## 5. DURACAO_ATE_4H — CERTA para previsto de até 4h
-
-O piso legal é zero até 240 minutos. O corte de 17/12 determina que o dia interrompido em até quatro horas, sem pausa batida, conte inteiro. (`app/escala/models.py:6-19`, `app/docs/CORTES.md:759`).
-
-| Pessoa/dia | Déficit contra bruto | Main |
-|---|---:|---:|
-| Col655 — 31/10 | 240 − 232,7494 = 7,25 | 7,25 |
-| Col504 — 24/10 | 360 − 238,7622 = 121,24 | 119,51 |
-
-Fonte: `x_1_dias.txt:125,29`.
-
-- **Previsto de 240:** CERTA. Na comp. 11, são 2 pessoas, 8 dias, 24,57 min cobrados para 30,30 min de déficit bruto.
-- **Previsto superior a 240 e realizado curto:** DÚVIDA quanto ao teto. O corte preserva o trabalhado integral, enquanto a L-110 determina a independência do previsto em relação ao realizado. Para col504, é preciso confirmar a obrigação contratual do dia de 360 minutos e o cadastro de 60 minutos, já apontado para confirmação no O270.
-
-(`x_1_dias.txt:29-32,125,127,147-152`, `app/docs/CORTES.md:759`, `app/docs/LEIS.md:138`, `app/docs/BACKLOG.md:1761`).
-
-### Dias classificados incorretamente
-
-Constam como MARCADA, embora tenham previsto de quatro horas e nenhuma pausa batida:
-
-| Pessoa/dia | Previsto | Pausa | Trabalhado | Main |
-|---|---:|---:|---:|---:|
-| Col885 — 21/11 | 240 | 60 | 213,55 | 20,21 |
-| Col885 — 12/12 | 240 | 60 | 221,86 | 18,14 |
-| Col1107 — 18/12 | 240 | 15 | 197,31 | 42,69 |
-
-Fonte: `x_1_dias.txt:308,317,334`, `app/docs/CORTES.md:759`.
-
-Também devem ser examinados pela exceção do realizado curto col558 (21/11), col1066 (19/12) e col933 (13/12), todos com trabalhado inferior a 240 minutos. (`x_1_dias.txt:238,268,328`).
-
-Transferindo os seis registros, a comp. 12 passa a ter:
-
-| Classe | Pessoas | Dias | Main (min) |
-|---|---:|---:|---:|
-| MARCADA | 37 | 73 | 1.667,36 |
-| DURACAO_ATE_4H | 6 | 7 | 1.628,09 |
-
-Fonte: reclassificação aritmética do anexo `x_1_dias.txt:178-334` pela regra de `app/docs/CORTES.md:759`.
-
-## 6. EM_ABERTO — DÚVIDA
-
-Se o turno está efetivamente aberto, a pontualidade devida é zero. A guarda já existe na main. O crédito da parte fechada pode ser calculado separadamente. (`app/docs/BACKLOG.md:1459`, `app/ponto/motor_calculo_v2.py:1233-1271`, `app/docs/CORTES.md:820`).
-
-| Pessoa/dia | Déficit aritmético bruto | Main | Devido se aberto |
-|---|---:|---:|---:|
-| Col655 — 26/10 | 343,81 | 343,81 | 0 |
-| Col865 — 23/10 | 283,44 | 283,44 | 0 |
-
-Fonte: `x_1_dias.txt:124,155`.
-
-**Falta medir:** ata, pares efetivos, `turno_aberto` e crédito da parte fechada. Se confirmada a abertura, os 927,59 min dos três dias da comp. 11 são indevidos. A correspondência entre a classificação da sonda e a guarda do motor é [nao verificado].
-
-## 7. CAUDA_FORA_DA_BASE — DÚVIDA
-
-O motor registra o trabalhado integral, incluindo a cauda, e separa a base da HE. O corte determina que a pausa por duração saia primeiro da base e do trecho diurno. (`app/ponto/motor_calculo_v2.py:3054-3099`, `app/docs/CORTES.md:820`).
-
-| Pessoa/dia | Déficit bruto | Déficit líquido | Main |
-|---|---:|---:|---:|
-| Col442 — 21/11 | 16,89 | 0,00 | 16,89 |
-| Col442 — 05/12 | 139,71 | 79,71 | 139,71 |
-
-Fonte: `x_1_dias.txt:206-207`.
-
-**Falta medir:** extensão da base, cauda, parte alcançada da pausa e quanto já foi retirado do trabalhado. São 129,60 min em disputa na comp. 12. (`app/docs/CORTES.md:820`, `x_1_dias.txt:206-209`).
-
-## 8. Forma da cura
-
-A cura deve consumir a decisão do juiz existente sobre a pausa devida e comparar previsto e trabalhado em bases equivalentes. (`app/docs/CORTES.md:807`, `app/docs/BACKLOG.md:2940`).
-
-- Aplicar o teto líquido aos dias BATIDA.
-- Aplicá-lo aos MULTIPLOS_TURNOS cuja geometria contratual esteja confirmada.
-- Resolver a classificação e as condições pendentes de MARCADA, dias interrompidos, EM_ABERTO e CAUDA antes de alterar seus valores.
-
-O rateio entre atraso e antecipada segue a proporção prevista na L-093. O DIFF deve demonstrar o alcance exclusivo dos casos com cobrança indevida. (`app/docs/LEIS.md:113`, `app/ponto/motor_calculo_v2.py:1337-1344`, `app/docs/CORTES.md:807`).
-
-**Conclusão:** trocar indiscriminadamente o previsto bruto pelo líquido alcançaria também dias em que a pausa cadastrada não era devida. A cura seletiva é necessária. (`app/docs/CORTES.md:759`).
-
-Relatório entregue somente por leitura. Hash da cópia [nao verificado].
-
-_6301 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6303 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
