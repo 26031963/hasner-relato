@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 02:39:58.** Transcript: `eb33fc5f-2a2f-4c7b-a531-a632e96df820.jsonl` (6.4 MB). Acoes na janela: **155**.
+**Medido em 22/12/2026 02:42:12.** Transcript: `eb33fc5f-2a2f-4c7b-a531-a632e96df820.jsonl` (6.4 MB). Acoes na janela: **155**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
