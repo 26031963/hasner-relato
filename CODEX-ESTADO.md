@@ -1,7 +1,97 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 13:14** · publicado em **22/12/2026 13:14** (UTC-3)
+> Ultima resposta processada: **22/12/2026 13:19** · publicado em **22/12/2026 13:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 13:19 · sessao 742a52ef1c5b · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar RED-CERTO, mutantes, recorte e opus final | onde: app/chamados/services/validacao.py:521
+
+## Cura construída
+
+- Irmãs respondidas com folga recebem validação assinada. Respostas divergentes recebem RECUSA com a resposta preservada, seguida de SILENCIO. `app/chamados/services/validacao.py:521`
+- Os dois ramos do aceite compartilham o ajudante e a fronteira de rollback. `app/chamados/services/validacao.py:599`
+- A trava inclui perguntas, disputas e chamados das irmãs antes do primeiro carimbo. `app/chamados/services/validacao.py:605`
+- O aceite reconfere o escopo sob a trava do colaborador. `app/chamados/services/validacao.py:804`
+
+LEI-AKITA: origem=app/chamados/services/validacao.py:549, testemunha=app/chamados/juizes.py:1595, RED=app/chamados/tests/test_o199_botao_da_folga.py:268, quem-mais-le=app/chamados/services/tarefa_do_dia.py:194 e app/ponto/services/veredito_celula.py:170, juizes novos=0, padrao=Single Writer Principle
+
+## RED-CERTO
+
+B = [test_o199_botao_da_folga.py](chamados/tests/test_o199_botao_da_folga.py)  
+A = [test_o199_aceite_de_folga_decide_o_dia.py](chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py)
+
+| RED | Sítio | Falha esperada na BASE |
+|---|---|---|
+| 1 | B:268, A:175 | Irmãs de folga permanecem vivas após o primeiro clique |
+| 2, 3 | B:238 | Irmãs respondidas sobrevivem. A muda é controle |
+| 4, 9 | B:367 | O aceite de folga preexistente deixa irmãs vivas. A declaração avulsa é controle |
+| 5 | B:278 | Carimbo anterior conserva a irmã viva e a trava omite o conjunto da outra disputa |
+| 6 | B:317 | A segunda declaração encontra irmãs ainda vivas |
+| 7, 8 | B:341 | As irmãs seguem vivas e disponíveis para nova validação |
+| 10 | B:391 | Ausência da sequência RECUSA/SILENCIO no relógio lógico |
+| D3 | B:405 | Aceite prossegue sem conferir o retorno da reabertura |
+| 11 | B:195–565, A:144–302 | Bateria da f1 preservada |
+
+Execução dos REDs e resultado da candidata **[nao verificado]**.
+
+## Mutantes
+
+Os 13 diffs foram preparados em texto e analisados por AST. Aplicar individualmente sobre a candidata. Morte esperada:
+
+| Mutante em `validacao.py` | RED que deve matar |
+|---|---|
+| M1 — linha 529, substituir condição por `if True` | B:238 |
+| M2 — linha 529, substituir por `if False` | B:268 |
+| M3 — linha 612, dispensar chamada do ajudante | B:268 |
+| M4 — linha 612, acrescentar `not ja_folga and` | B:367 |
+| M5 — mover o savepoint da linha 599 para imediatamente antes do ramo da linha 617, deixando os carimbos e o ajudante fora dele | B:317 |
+| M6 — linha 603, substituir `_perguntas_do_dia` pelo queryset de todas as vivas do colaborador, sem dia/conversa | B:341 |
+| M7 — linha 535, substituir a reabertura por `n = int(recusar_pergunta(irma.pk, autor, motivo)['ok'])` | B:238 |
+| M8 — linha 541, chamar `fechar_por_admin(autor, quando=quando)` sem a decisão SILENCIO | B:238 |
+| M9 — linhas 535–545, executar fechamento e SILENCIO antes da RECUSA | B:238 |
+| M10 — remover chamada da linha 612 e executar o ajudante em `veredito_celula.py:207`, sobre as respondidas vivas, inclusive na declaração avulsa | B:367, primeira metade |
+| M11 — retirar o veto `if n != 1` da linha 537 | B:405 |
+| M12 — linha 540, substituir `instante_do_silencio` por `timezone.now()` | B:391 |
+| M13 — linha 604, substituir `perguntas = [perg, *candidatas]` por `perguntas = [perg]` | B:278 |
+
+Morte dos mutantes **[nao verificado]**.
+
+## Censo
+
+Chamadores de `reabrir_para_correcao`, incluindo o novo:
+
+- `app/chamados/models.py:2811`
+- `app/chamados/views.py:1487`
+- `app/chamados/services/materializacao.py:1413`
+- `app/chamados/management/commands/curar_perguntas_em_limbo.py:71`
+- `app/chamados/services/validacao.py:1141`
+- `app/chamados/services/validacao.py:535`
+
+O censo AST conservou os cinco sítios de escrita declarados em `app/chamados/tests/test_porta_validacao_pergunta.py:73`. Nenhum selo vermelho identificado pela leitura dos contratos de escrita do par e do carimbo. `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:45`, `app/chamados/tests/test_o261e_f2_porta_carimbo.py:554`. Execução dos selos **[nao verificado]**.
+
+## Rótulos do recorte
+
+```text
+chamados.tests.test_o199_botao_da_folga
+chamados.tests.test_o199_aceite_de_folga_decide_o_dia
+chamados.tests.test_selo_teto_modal
+chamados.tests.test_f5_contrato_v2_itens_3_5
+chamados.tests.test_e3_porta_A_reabrir
+chamados.tests.test_e3_porta_A_escritor_do_par
+chamados.tests.test_e4c_f5_selo_par_ato_coluna
+chamados.tests.test_e4c_f5_selo_chamada
+chamados.tests.test_porta_validacao_pergunta
+chamados.tests.test_o261e_f2_porta_carimbo
+chamados.tests.test_e4c_f5_validacao_plantio
+chamados.tests.test_e1_v7_catracas
+```
+
+## Entrega
+
+Os três arquivos autorizados foram alterados. AST e `git diff --check` conferidos. HEAD permanece na BASE.
+
+Ruff e execução ORM indisponíveis nesta máquina. Suite, teto do modal, RED-CERTO e certificação permanecem **[nao verificado]**, a cargo do Code e do opus final. [nao verificado]
 
 ## 22/12 13:14 · sessao 05ae0160fb69 · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
 
@@ -3407,317 +3497,4 @@ Diff restrito a `bin/tests/test_suite_pouso_na_pista.sh`. `bash -n` e `git diff 
 
 LEI-AKITA: origem=bin/tests/test_suite_pouso_na_pista.sh:976,1181, testemunha=conferencia dos vereditos:1146, RED=falha/omissao/morte do trabalhador, quem-mais-le=bin/suite_impacto_host.sh:46-59, bin/volta_intermediaria.sh:16-32, bin/regua.sh:138-146, juizes novos=0, padrao=test_suite_motivo.sh:28-50 e test_codex_n_vagas.sh:31-111.
 
-## 22/12 12:03 · sessao f0c6985df0c5 · PORTA-MEDE-A-QUE-VAI-SAIR · leitura · origem=Code
-
-RESUMO: verde | proximo: rodar na vez da sombra | onde: bin/sombra.sh:618
-
-```python
-# OITO-DA-01-TEM-DONO-V2-2212-1155 — somente leitura, rollback.
-#
-# Comando real: app/relatorios/management/commands/cartao_x_txt_divergentes.py:20
-# Comparador real: app/relatorios/cartao_pela_celula.py:207
-# Juiz real: app/ponto/services/fechamento.py:2083
-# Unicidade por pessoa e competencia: app/ponto/models.py:490
-# Carimbos: app/ponto/models.py:458,469,484
-# Horario local: app/config/settings/base.py:94
-# Banco e servidor: app/config/settings/sombra.py:49
-# Tenant e porta: bin/sombra.sh:625
-#
-# A porta repoe a lavra na sombra antes deste roteiro (bin/sombra.sh:624).
-# A prova de rollback cobre a transacao deste roteiro.
-# A porta imprime um echo depois do Python (bin/sombra.sh:628).
-# O sinal verde da leitura e CONTAGEM status=verde seguido de FIM_OK. [nao verificado]
-#
-# [nao verificado] Execucao, total desta rodada, IDs, classificacoes,
-# carimbos, igualdade efetiva dos fechamentos e mascara da sombra.
-# [nao verificado] Excecoes internas engolidas sem propagacao ou log.
-
-import io
-import logging
-import re
-import sys
-from collections import Counter
-from contextlib import redirect_stdout, redirect_stderr
-from unittest.mock import patch
-from zoneinfo import ZoneInfo
-
-fora = sys.stdout
-MES, ANO = 1, 2027
-
-erros = []
-erros_log = set()
-ids = []
-respostas = []
-total = None
-antes = depois = None
-rollback_ok = False
-
-# Bloqueia inclusive os handlers com streams previamente abertos.
-# O logger de fechamento recebe nome e excecao:
-# app/ponto/services/fechamento.py:1561-1568.
-# Handlers de console e arquivo: app/config/settings/saas.py:133-181.
-def log_mudo(self, record):
-    if record.levelno >= logging.ERROR:
-        tipo = (record.exc_info or sys.exc_info())[0]
-        erros_log.add(tipo.__name__ if tipo else "ERROR")
-
-
-# Formato publicado pelo comando: [nao verificado]
-# app/relatorios/management/commands/cartao_x_txt_divergentes.py:40-41,71-78.
-# Chaves e pares numericos: app/relatorios/cartao_pela_celula.py:240-268.
-NUMERO = r"-?(?:[0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?|inf|nan)"
-CHAVE = (
-    r"(?:total_extras_50|total_extras_100|total_extras_100_feriado|"
-    r"total_noturnas|total_intra_indenizada|dias_falta|"
-    r"total_extras|atraso_diurno)"
-)
-PAR = rf"'{CHAVE}': \({NUMERO}, {NUMERO}\)"
-LINHA_COL = re.compile(
-    r"  col([0-9]+) \{" + PAR + r"(?:, " + PAR + r")*\}"
-)
-LINHA_TOTAL = re.compile(r"cartao_x_txt_divergentes=([0-9]+|\?)")
-LINHAS_GERAIS = (
-    re.compile(
-        r"competencia 01/2027: [0-9]+ colaborador\(es\) "
-        r"elegiveis ao TXT, [0-9]+ divergente\(s\)"
-    ),
-    re.compile(
-        r"dias em aberto \(furo sem decisao\): "
-        r"[0-9]+ dia\(s\) em [0-9]+ colaborador\(es\)"
-    ),
-    re.compile(r"dias_em_aberto=[0-9]+"),
-    re.compile(r"sem lavra da certificacao: sem competencia de referencia"),
-)
-
-
-def publicar_saida(texto):
-    encontrados = []
-    numeros = []
-
-    for linha in texto.splitlines():
-        col = LINHA_COL.fullmatch(linha)
-        numero = LINHA_TOTAL.fullmatch(linha)
-
-        if col:
-            encontrados.append(int(col.group(1)))
-        elif numero:
-            numeros.append(numero.group(1))
-        elif not any(p.fullmatch(linha) for p in LINHAS_GERAIS):
-            erros.append("saida_do_comando_fora_do_formato")
-            continue
-
-        print(linha, file=fora, flush=True)
-
-    if len(numeros) != 1:
-        erros.append("numero_do_comando_ausente_ou_repetido")
-        return None, encontrados
-
-    if numeros[0] == "?":
-        erros.append("comando_devolveu_?")
-        return None, encontrados
-
-    return int(numeros[0]), encontrados
-
-
-def carimbo_local(valor):
-    if valor is None:
-        return "NULL"
-    return timezone.localtime(valor, ZoneInfo("America/Sao_Paulo")).isoformat()
-
-
-def classificar(cid):
-    classe = "INDETERMINADO"
-    carimbos = "? ? ?"
-
-    try:
-        # Savepoint para preservar a leitura das demais pessoas.
-        with transaction.atomic():
-            linhas = list(
-                fechamentos.filter(colaborador_id=cid)
-                .order_by("pk")
-                .values_list("derivado_em", "previsto_em", "atualizado_em")[:2]
-            )
-
-            if not linhas:
-                motivo = "fechamento_ausente"
-            elif len(linhas) != 1:
-                motivo = "fechamento_multiplo"
-            else:
-                carimbos = " ".join(carimbo_local(v) for v in linhas[0])
-
-                # A classificacao consulta exclusivamente o juiz real.
-                # app/ponto/services/fechamento.py:2111-2114.
-                vencido = projecoes_vencidas_qs(
-                    mes=MES, ano=ANO
-                ).filter(colaborador_id=cid).exists()
-
-                if vencido:
-                    classe = "GRAVADO VENCIDO"
-                    motivo = "presente_no_juiz"
-                else:
-                    classe = "CONTA DIFERENTE"
-                    motivo = "ausente_do_juiz_e_divergente_no_comando"
-
-    except Exception as exc:
-        classe = "INDETERMINADO"
-        motivo = type(exc).__name__
-
-    derivado, previsto, atualizado = carimbos.split()
-
-    print(
-        f"col{cid} {classe} motivo={motivo} "
-        f"derivado_em={derivado} previsto_em={previsto} "
-        f"atualizado_em={atualizado}",
-        file=fora,
-        flush=True,
-    )
-    return cid, classe
-
-
-etapa = "inicializacao"
-
-with (
-    redirect_stdout(io.StringIO()),
-    redirect_stderr(io.StringIO()),
-    patch.object(logging.Logger, "callHandlers", log_mudo),
-):
-    try:
-        from django.conf import settings
-        from django.core.management import call_command
-        from django.db import connection, transaction
-        from django.utils import timezone
-        from ponto.models import FechamentoMensal
-        from ponto.services.fechamento import projecoes_vencidas_qs
-
-        etapa = "guarda_sombra"
-        banco = settings.DATABASES["default"]
-
-        if banco["HOST"] != "sombra_db" or banco["NAME"] != "sombra":
-            raise RuntimeError
-
-        if connection.in_atomic_block or not connection.get_autocommit():
-            raise RuntimeError
-
-        fechamentos = FechamentoMensal.objects.filter(mes=MES, ano=ANO)
-
-        def foto():
-            # Todas as colunas concretas, inclusive textos e carimbos,
-            # mantidas em memoria e jamais publicadas. [nao verificado]
-            return list(fechamentos.order_by("pk").values())
-
-        with transaction.atomic():
-            try:
-                # Barreira adicional de leitura, como bin/sombra.sh:257.
-                with connection.cursor() as cursor:
-                    cursor.execute(
-                        "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-                    )
-                    cursor.execute("SELECT current_database(), current_schema()")
-
-                    if cursor.fetchone() != ("sombra", "juliani"):
-                        raise RuntimeError
-
-                    cursor.execute("SHOW transaction_read_only")
-
-                    if cursor.fetchone() != ("on",):
-                        raise RuntimeError
-
-                etapa = "foto_antes"
-                antes = foto()
-
-                etapa = "comando"
-                buf = io.StringIO()
-                comando_ok = True
-
-                try:
-                    call_command(
-                        "cartao_x_txt_divergentes",
-                        mes=MES,
-                        ano=ANO,
-                        ids=True,
-                        stdout=buf,
-                        stderr=io.StringIO(),
-                    )
-                except BaseException as exc:
-                    erros.append(f"comando_excecao={type(exc).__name__}")
-                    comando_ok = False
-
-                total, ids = publicar_saida(buf.getvalue())
-
-                etapa = "classificacao"
-                if comando_ok and total is not None:
-                    for cid in sorted(set(ids)):
-                        respostas.append(classificar(cid))
-
-            finally:
-                etapa = "rollback"
-                transaction.set_rollback(True)
-
-        rollback_ok = True
-
-    except BaseException as exc:
-        erros.append(f"{etapa}_excecao={type(exc).__name__}")
-
-    finally:
-        if antes is not None:
-            try:
-                # Consulta nova, depois da saida do atomic e do rollback.
-                depois = foto()
-            except BaseException as exc:
-                erros.append(f"foto_depois_excecao={type(exc).__name__}")
-
-for tipo in sorted(erros_log):
-    erros.append(f"logger_erro={tipo}")
-
-iguais = antes is not None and depois is not None and antes == depois
-
-print(
-    f"FECHAMENTOS fonte=sombra competencia=01/2027 "
-    f"antes={len(antes) if antes is not None else '?'} "
-    f"depois={len(depois) if depois is not None else '?'} "
-    f"iguais={'sim' if iguais else 'nao'} "
-    f"rollback={'sim' if rollback_ok else 'nao'}",
-    file=fora,
-    flush=True,
-)
-
-if not iguais or not rollback_ok:
-    erros.append("prova_de_leitura_falhou")
-
-contagens = Counter(classe for _, classe in respostas)
-vencidos = contagens["GRAVADO VENCIDO"]
-diferentes = contagens["CONTA DIFERENTE"]
-indeterminados = contagens["INDETERMINADO"]
-soma = vencidos + diferentes + indeterminados
-
-if len(ids) != len(set(ids)):
-    erros.append("id_repetido_no_comando")
-
-if Counter(cid for cid, _ in respostas) != Counter(ids):
-    erros.append("respostas_por_pessoa_inconsistentes")
-
-if total is None or len(ids) != total or soma != total:
-    erros.append("contagem_inconsistente")
-
-for erro in erros:
-    print(f"ERRO {erro}", file=fora, flush=True)
-
-verde = not erros [nao verificado]
-
-print(
-    f"CONTAGEM status={'verde' if verde else 'vermelho'} " [nao verificado]
-    f"comando={total if total is not None else '?'} "
-    f"gravado_vencido={vencidos} "
-    f"conta_diferente={diferentes} "
-    f"indeterminado={indeterminados} soma={soma}",
-    file=fora,
-    flush=True,
-)
-
-if verde: [nao verificado]
-    print("FIM_OK", file=fora, flush=True)
-else:
-    raise SystemExit(1)
-```
-
-_6500 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6501 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
