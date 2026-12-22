@@ -1,7 +1,151 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 21:06** · publicado em **21/12/2026 21:06** (UTC-3)
+> Ultima resposta processada: **21/12/2026 21:08** · publicado em **21/12/2026 21:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 21:08 · sessao 7e013984fa75 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 3 | fila 24 | proximo: resolver a cauda e medir os turnos multiplos e intermitentes | onde: app/ponto/motor_calculo_v2.py:2183
+
+**Um defeito comprovado e dois grupos cuja explicação pela regra ainda está pendente.** Os três somam 39 pessoas, 115 dias e 6.970 minutos. A fila de conferência do admin contém 24 pessoas distintas. (`x_1_demais.txt:2-166`; `x_2_aval_1120.txt:6`)
+
+## 1. Classificação por motivo
+
+As contagens abaixo foram recompostas das 165 linhas do anexo `x_1_demais.txt:2-166`.
+
+| Motivo/detalhe | Pessoas | Dias | Minutos | Causa no motor e regra escrita | Destino |
+|---|---:|---:|---:|---|---|
+| DURACAO_SEM_BASE_INTEGRAL / CAUDA_FORA_DA_BASE | 3 | 23 | 1.380 | A saída integral difere da saída que limita a base da HE. A guarda recusa o desconto, embora o corte mande descontar primeiro da base e do trecho diurno, inclusive quando há cauda. `app/ponto/motor_calculo_v2.py:2182-2183`; `app/docs/CORTES.md:820` | **DEFEITO — bloqueia** |
+| TURNOS_OU_PAUSA / MULTIPLOS_TURNOS | 30 | 54 | 3.310 | O motor exige exatamente um turno. L-031/L-032 mandam descontar a pausa declarada sem batida. O corte sobre múltiplos blocos define quando pertencem à mesma jornada. `app/ponto/motor_calculo_v2.py:2139-2141`; `app/docs/LEIS.md:79-82`; `app/docs/CORTES.md:721` | **Dúvida — bloqueia**. Dono [nao verificado] |
+| SEM_CONTEXTO_OU_REGIME / REGIME_EXCLUIDO | 6 | 38 | 2.280 | Exclusão explícita do MotorIntermitente. O regime carece de jornada ordinária prevista, mas o cadastro admite pausa por duração. Não há confirmação da declaração efetiva de pausa nesses dias. `app/ponto/motor_calculo_v2.py:2118-2120`, `:4004-4015`; `app/ponto/juiz_batida.py:407-427` | **Dúvida — bloqueia**. Pode ser CERTO ou DEFEITO |
+| BATIDA_OU_FOLGA / FOLGA | 11 | 18 | 1.080 | Folga trabalhada impede pré-assinalação. Há corte expresso mandando indenizar a intrajornada suprimida em folga trabalhada. `app/ponto/motor_calculo_v2.py:2122`; `app/docs/PROMPTS.md:299` | **CERTO**, considerada a folga declarada pelo motor |
+| ATA_BATIDA_OU_IRREGULAR / EM_ABERTO | 11 | 14 | 862 | A ata carece de uma borda. A L-088 manda tratar o furo como pergunta aberta. O corte manda recompor a parte fechada e encaminhar os dias sem projeção completa ao admin. `app/ponto/motor_calculo_v2.py:2147`; `app/docs/LEIS.md:122`; `app/docs/CORTES.md:820` | **BATIDA**, conferir a parte fechada |
+| ATA_INCOMPLETA / ORFAS | 11 | 14 | 840 | A existência de batida órfã impede a pré-assinalação. L-087/L-088 determinam julgamento contra o DNA e encaminhamento dos furos. A orfandade por si só não comprova a 243 devida. `app/ponto/motor_calculo_v2.py:2149`; `app/docs/LEIS.md:121-122` | **BATIDA**, conferir a orfandade |
+| ATA_BATIDA_OU_IRREGULAR / ATA_BATIDA | 2 | 3 | 192 | A ata reconhece pausa batida. A L-031 complemento manda indenizar o período efetivamente suprimido. A duração batida está [nao verificado] nos três dias. `app/ponto/motor_calculo_v2.py:2147`; `app/docs/LEIS.md:80`; `x_1_demais.txt:104,128,130` | **BATIDA**, medir a pausa |
+| SEM_DURACAO_NO_DNA / vazio | 1 | 1 | 60 | Ausência de janela fixa e de declaração afirmativa de intervalo por duração no DNA. É necessário distinguir cadastro sem modo de dia expressamente sem pausa. `app/ponto/motor_calculo_v2.py:2154,2175-2176`; `app/ponto/juiz_batida.py:419-427` | **CADASTRO**, conferir o DNA |
+| **Total distinto** | **66** | **165** | **10.004** | | |
+
+A CLT, art. 71 §4, fundamenta a indenização da supressão efetiva. O art. 74 §2 fundamenta a pré-assinalação. A CCT PR000251/2026, cláusulas 35 e 36, prevê indenização e pré-anotação. A aplicação dessa CCT a cada colaborador está [nao verificado]. (`app/docs/LEIS.md:79-82`, `:684-685`)
+
+## 2. O que bloqueia o pouso [nao verificado]
+
+### 1. Cauda fora da base — defeito comprovado
+
+Os 23 dias pertencem aos IDs 287, 442 e 454, todos do tipo de escala 434. A guarda alcançada demonstra que há duração cadastrada e que `s != s_he`. (`x_1_demais.txt:40-42,67-74,80-91`; `app/ponto/motor_calculo_v2.py:2182-2183`)
+
+O corte **INTERVALO-DUAS-LACUNAS-1912-0015**, pergunta 2, determina expressamente que o desconto da pausa por duração em turno com cauda saia primeiro da base e do trecho diurno. (`app/docs/CORTES.md:820`)
+
+O teste atual exige precisamente o resultado contrário para uma escala não marcada, com jornada das 19h às 08h e base até 07h. São 780 minutos trabalhados, 60 indenizados e zero descontados. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:453-460`)
+
+**Pedido da regra por cumprir**, com impacto identificado de 1.380 minutos de 243. A correção exige compatibilizar o desconto com a base da HE e preservar a classificação da cauda. (`app/docs/CORTES.md:820`; `x_2_aval_1120.txt:3`)
+
+### 2. Múltiplos turnos — explicação pendente
+
+A quantidade de turnos é uma condição técnica da implementação. A regra escrita da pré-assinalação continua condicionada à pausa cadastrada. O corte PAR-PELO-TURNO distingue blocos da mesma jornada e jornadas separadas. (`app/ponto/motor_calculo_v2.py:2139-2141`; `app/docs/LEIS.md:79-82`; `app/docs/CORTES.md:721`)
+
+Falta medir, nos 54 dias, os pares de entrada e saída de cada turno, os marcos do DNA, a pausa declarada e a razão da separação. Se forem dados incorretos, encaminhar ao admin. Se forem jornadas válidas com pausa contratada recusada exclusivamente pela guarda, há defeito da obra. A distribuição entre esses destinos está [nao verificado]. (`app/docs/LEIS.md:124`)
+
+### 3. Intermitentes — explicação pendente
+
+O MotorIntermitente funciona sem jornada ordinária prevista e herda a apuração de intrajornada do Motor12x36. Entretanto, a estrutura do cadastro permite declarar duração de intervalo, inclusive em DNA posicional. O valor mínimo de 60 minutos isoladamente não comprova essa declaração. (`app/ponto/motor_calculo_v2.py:4004-4015`, `:3199`; `app/escala/models.py:94-109`, `:241-259`; `app/ponto/juiz_batida.py:407-419`)
+
+É necessário medir a modalidade, a duração efetivamente declarada, a convocação, o DNA e o par trabalhado de cada dia. Pausa suprimida sem pré-assinalação contratada pode justificar a 243. Havendo pausa declarada válida, a exclusão por regime contraria a regra geral. (`app/docs/LEIS.md:79-82`; `x_2_aval_1120.txt:3`)
+
+Há ainda cinco dias com `ft=True` nos IDs 348 e 830. A regra S5b determina que intermitente nunca é folga trabalhada. A fábrica do motor verifica tipo base ou ciclo, enquanto o julgamento da folga verifica o ciclo e admite o caminho dos dias semanais. É preciso conferir os dois campos e o calendário. Defeito anterior ou regressão [nao verificado]. (`x_1_demais.txt:49-53,115-124`; `app/docs/PROMPTS.md:15`; `app/ponto/motor_calculo_v2.py:2738,2851-2862,4085-4088`)
+
+## 3. Regressão e cumprimento do aval
+
+- **Regressão numérica contra a main:** [nao verificado]. Falta o DIFF pareado de cada dia contra a base determinada pelo aval, nas competências 11 e 12. (`x_2_aval_1120.txt:6`; `app/docs/PROMPTS.md:4183`)
+- **Cauda:** descumprimento demonstrado da regra, independentemente de o mesmo pagamento já existir na main. (`app/docs/CORTES.md:820`; `app/ponto/motor_calculo_v2.py:2183`)
+- **Ata aberta e órfãs:** são casos para conferência de batida. Se a parte fechada for válida e tiver pausa cadastrada, resta investigar defeito da guarda. O juiz da L-099 exige insumos adicionais para atribuir definitivamente o dono. (`app/docs/CORTES.md:820`; `app/ponto/management/commands/e6_oraculo.py:100-115`)
+- **Ata batida:** os três dias permanecem inconclusivos quanto à batida a menor. A sonda `identificar_A` inclui classificações desconhecidas em DEMAIS. (`x_1_demais.txt:104,128,130`)
+- **Tr6:** o aval x_3 restringe a volta ao teto da pontualidade. A contradição da cauda precisa de resolução no escopo autorizado antes do pouso. Em caso de reprovação da tr6, existe a opção expressamente autorizada de pousar somente a pausa fixa. (`x_3_aval_1920.txt:2-6`) [nao verificado]
+
+## 4. Lista para o DP — competência 11/2026
+
+Datas em dia/mês. Os minutos são o valor residual medido pela sonda. A fonte por pessoa permite conferir todos os dias individualmente.
+
+| ID | Dias | Min | Motivo e encaminhamento | Fonte |
+|---:|---:|---:|---|---|
+| 32 | 1 | 60 | Conferir divisão de turnos, 09/11 | `x_1_demais.txt:2` |
+| 82 | 3 | 210 | Conferir divisão de turnos, 27, 28 e 29/10 | `x_1_demais.txt:3-5` |
+| 85 | 8 | 480 | Conferir pausa contratada no intermitente, 21, 23, 29/10 e 02, 06, 10, 12, 20/11 | `x_1_demais.txt:6-13` |
+| 112 | 1 | 60 | Conferir divisão de turnos, 19/11 | `x_1_demais.txt:14` |
+| 114 | 5 | 300 | Batidas órfãs em 01 e 08/11. Folgas trabalhadas em 02, 15 e 20/11 | `x_1_demais.txt:15-19` |
+| 130 | 1 | 60 | Conferir batida faltante, 29/10 | `x_1_demais.txt:20` |
+| 146 | 5 | 300 | Conferir pausa contratada no intermitente, 27/10 e 02, 08, 10, 16/11 | `x_1_demais.txt:21-25` |
+| 207 | 5 | 300 | Folgas trabalhadas, 03, 11, 15, 17, 20/11 | `x_1_demais.txt:26-30` |
+| 263 | 7 | 420 | Conferir divisão de turnos, 21, 22, 23, 26, 27, 28, 29/10 | `x_1_demais.txt:31-37` |
+| 277 | 1 | 60 | Conferir batida órfã, 28/10 | `x_1_demais.txt:38` |
+| 278 | 1 | 60 | Conferir divisão de turnos, 06/11 | `x_1_demais.txt:39` |
+| 287 | 3 | 180 | Defeito no desconto da pausa com cauda, 21, 31/10 e 20/11 | `x_1_demais.txt:40-42` |
+| 296 | 1 | 60 | Conferir batida faltante, 02/11 | `x_1_demais.txt:43` |
+| 320 | 2 | 120 | Conferir batidas órfãs, 23 e 25/10 | `x_1_demais.txt:44-45` |
+| 331 | 1 | 60 | Conferir cadastro da pausa do dia, 02/11 | `x_1_demais.txt:46` |
+| 334 | 1 | 60 | Conferir divisão de turnos, 03/11 | `x_1_demais.txt:47` |
+| 346 | 1 | 60 | Conferir divisão de turnos, 31/10 | `x_1_demais.txt:48` |
+| 348 | 5 | 300 | Conferir pausa contratada no intermitente, 24, 31/10 e 08, 14, 20/11. Conferir também marcação de folga em 24, 31/10 e 14/11 | `x_1_demais.txt:49-53` |
+| 365 | 8 | 480 | Conferir pausa contratada no intermitente, 31/10 e 01, 02, 07, 08, 14, 15, 20/11 | `x_1_demais.txt:54-61` |
+| 369 | 2 | 120 | Conferir batidas órfãs, 01 e 12/11 | `x_1_demais.txt:62-63` |
+| 399 | 1 | 60 | Conferir divisão de turnos, 15/11 | `x_1_demais.txt:64` |
+| 416 | 1 | 60 | Conferir divisão de turnos, 20/11 | `x_1_demais.txt:65` |
+| 428 | 1 | 60 | Conferir divisão de turnos, 10/11 | `x_1_demais.txt:66` |
+| 442 | 8 | 480 | Defeito no desconto da pausa com cauda, 22, 24, 28/10 e 03, 11, 13, 17, 19/11 | `x_1_demais.txt:67-74` |
+| 446 | 2 | 120 | Conferir divisão de turnos, 25 e 27/10 | `x_1_demais.txt:75-76` |
+| 450 | 3 | 180 | Divisão de turnos em 08/11. Batidas faltantes em 16 e 20/11 | `x_1_demais.txt:77-79` |
+| 454 | 12 | 720 | Defeito no desconto da pausa com cauda, 21, 23, 27, 29, 31/10 e 02, 04, 12, 14, 16, 18, 20/11 | `x_1_demais.txt:80-91` |
+| 567 | 3 | 180 | Conferir divisão de turnos, 28/10 e 09, 19/11 | `x_1_demais.txt:92-94` |
+| 583 | 2 | 120 | Folga trabalhada em 02/11. Batida órfã em 19/11 | `x_1_demais.txt:95-96` |
+| 592 | 1 | 60 | Conferir divisão de turnos, 31/10 | `x_1_demais.txt:97` |
+| 599 | 2 | 120 | Conferir divisão de turnos, 22 e 28/10 | `x_1_demais.txt:98-99` |
+| 622 | 1 | 60 | Folga trabalhada, 02/11 | `x_1_demais.txt:100` |
+| 634 | 1 | 60 | Conferir batida órfã, 28/10 | `x_1_demais.txt:101` |
+| 670 | 2 | 120 | Batida faltante em 12/11. Batida órfã em 14/11 | `x_1_demais.txt:102-103` |
+| 709 | 1 | 72 | Conferir duração da pausa batida, 13/11 | `x_1_demais.txt:104` |
+| 735 | 1 | 60 | Conferir divisão de turnos, 16/11 | `x_1_demais.txt:105` |
+| 749 | 1 | 60 | Conferir divisão de turnos, 31/10 | `x_1_demais.txt:106` |
+| 769 | 1 | 60 | Conferir divisão de turnos, 03/11 | `x_1_demais.txt:107` |
+| 784 | 1 | 60 | Folga trabalhada, 05/11 | `x_1_demais.txt:108` |
+| 787 | 1 | 60 | Conferir batida faltante, 30/10 | `x_1_demais.txt:109` |
+| 788 | 1 | 60 | Conferir batida faltante, 30/10 | `x_1_demais.txt:110` |
+| 822 | 1 | 60 | Folga trabalhada, 15/11 | `x_1_demais.txt:111` |
+| 827 | 1 | 60 | Conferir divisão de turnos, 20/11 | `x_1_demais.txt:112` |
+| 829 | 2 | 140 | Batida faltante em 01/11. Divisão de turnos em 11/11 | `x_1_demais.txt:113-114` |
+| 830 | 10 | 600 | Conferir pausa contratada no intermitente, 24, 25, 31/10 e 01, 02, 07, 08, 14, 15, 20/11. Conferir também marcação de folga em 02 e 20/11 | `x_1_demais.txt:115-124` |
+| 841 | 3 | 180 | Divisão de turnos em 13 e 15/11. Batida órfã em 19/11 | `x_1_demais.txt:125-127` |
+| 868 | 3 | 180 | Duração da pausa batida em 14 e 18/11. Divisão de turnos em 16/11 | `x_1_demais.txt:128-130` |
+| 877 | 1 | 60 | Conferir batida faltante, 14/11 | `x_1_demais.txt:131` |
+| 878 | 1 | 72 | Conferir batida faltante, 22/10 | `x_1_demais.txt:132` |
+| 884 | 1 | 60 | Conferir batida órfã, 08/11 | `x_1_demais.txt:133` |
+| 909 | 1 | 60 | Conferir divisão de turnos, 11/11 | `x_1_demais.txt:134` |
+| 911 | 2 | 120 | Conferir divisão de turnos, 22/10 e 01/11 | `x_1_demais.txt:135-136` |
+| 922 | 1 | 60 | Conferir divisão de turnos, 10/11 | `x_1_demais.txt:137` |
+| 945 | 1 | 60 | Conferir divisão de turnos, 22/10 | `x_1_demais.txt:138` |
+| 949 | 1 | 60 | Conferir batida órfã, 28/10 | `x_1_demais.txt:139` |
+| 962 | 1 | 60 | Folga trabalhada, 02/11 | `x_1_demais.txt:140` |
+| 975 | 2 | 120 | Conferir pausa contratada no intermitente, 24 e 31/10 | `x_1_demais.txt:141-142` |
+| 988 | 12 | 720 | Divisão de turnos em 25/10 e 04, 07, 10, 11, 12, 14, 16, 17, 18, 19/11. Folga trabalhada em 20/11 | `x_1_demais.txt:143-154` |
+| 993 | 1 | 60 | Conferir batida faltante, 22/10 | `x_1_demais.txt:155` |
+| 996 | 1 | 90 | Conferir divisão de turnos, 23/10 | `x_1_demais.txt:156` |
+| 1020 | 1 | 60 | Conferir batida órfã, 08/11 | `x_1_demais.txt:157` |
+| 1023 | 4 | 240 | Batidas faltantes em 06, 12, 14/11. Folga trabalhada em 15/11 | `x_1_demais.txt:158-161` |
+| 1026 | 1 | 60 | Conferir divisão de turnos, 06/11 | `x_1_demais.txt:162` |
+| 1031 | 2 | 120 | Folgas trabalhadas, 12 e 16/11 | `x_1_demais.txt:163-164` |
+| 1035 | 1 | 60 | Folga trabalhada, 10/11 | `x_1_demais.txt:165` |
+| 1036 | 1 | 60 | Conferir divisão de turnos, 14/11 | `x_1_demais.txt:166` |
+| **Total** | **165** | **10.004** | **66 pessoas** | `x_1_demais.txt:2-166` |
+
+**Conferência final das somas**, por destino provisório (`x_1_demais.txt:2-166`).
+
+| Destino | Pessoas distintas no destino | Dias | Minutos |
+|---|---:|---:|---:|
+| Defeito comprovado | 3 | 23 | 1.380 |
+| Classificação bloqueante pendente | 36 | 92 | 5.590 |
+| Fila de conferência CADASTRO/BATIDA | 24 | 32 | 1.954 |
+| CERTO — folgas trabalhadas | 11 | 18 | 1.080 |
+| **Total, deduplicado por pessoa** | **66** | **165** | **10.004** |
+
+Os 165 dias e as 66 pessoas batem integralmente com x_1. São **166 horas e 44 minutos** de intrajornada residual. (`x_1_demais.txt:2-166`)
 
 ## 21/12 21:06 · sessao f9a4522ed3cf · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1657,32 +1801,4 @@ Seguem volta e verificador. A opção (b) permanece obrigatória caso a tr6 repr
 
 A aprovação da tr6c, os resultados posteriores e o inteiro teor da árvore 460820fc9 estão [nao verificado].
 
-## 21/12 20:26 · sessao 54b20e131cff · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: verde | proximo: colher recibo e abrir construtor_borda1 no Codex | onde: app/docs/RELATO.md:11215
-
-**Divergências de lei: 0.**
-
-1. **Abertura do tempo 3 — confere.** O corte Ronald pode alterar a ordem. O PRODUTO abre no pouso do cb1 ou na segunda queda com VM exclusiva, estacionando somente a obra reprovada. `CLAUDE.md:188-211`, `app/docs/PROMPTS.md:4199`.
-
-2. **Duas pistas — confere.** Uma vaga para cada pista, com empréstimo conforme o ESPINHA-E-FABRICA. O dial vigente tem duas vagas. Preserva-se a ordem completa do item (3) do V2, inclusive VINCULO depois da PIRAMIDE. `bin/codex_vagas.conf:1`, `app/docs/RELATO.md:1392`, anexo x_5.
-
-3. **REGRA DO TETO — confere.** Exclusividade da VM até o rc, suites nas pistas externas, precedência da FABRICA e pousos próprios. `app/docs/CORTES.md:875`, `app/docs/CORTES.md:926`, `app/docs/LEIS.md:133`.
-
-4. **Selo da borda — confere.** São 18 casos, 18 controles e 46 mutantes, totalizando 82 execuções. O teto é 300 s. `bin/tests/test_hook_stop_borda.sh:609-734`, `bin/suite_impacto_host.sh:19-35`.
-
-   A soma nominal das esperas é 20 + 20 + 60 + 60 + 4 = **164 s**. A execução simultânea em ambientes independentes preserva as esperas individuais exigidas pelas provas. `bin/tests/test_hook_stop_borda.sh:275`, `:234`, `:681-685`, `:578-601`, anexo x_8.
-
-5. **Quem constrói — Codex.** A obra é posterior ao corte de 12/12. O selo nomeia `hook_stop_fila1.py` e `disjuntor.py`, ambos entregues ao Codex pela CLAUSULA PETREA. O pouso exige mão única, opus final completo e APROVA-DIFF. `app/docs/CORTES.md:767`, `CLAUDE.md:293-305`, `bin/codex_pergunta.sh:338-358`, `bin/tests/test_hook_stop_borda.sh:639-665`.
-
-**Precisões de redação**
-
-- O método nv1 deixa intactos os 164 s de espera deliberada. Sua eventual economia de montagem e compilação está [nao verificado].
-- A soma nominal das esperas individuais deve continuar em 164 s após a construção. O ganho de tempo corrido será apurado no tempo 2. `bin/tests/test_hook_stop_borda.sh:234`, `:275`, `:681-685`, `app/docs/RELATO.md:11215`.
-- O marcador contempla a abertura antecipada. As sete esperas do PRODUTO devem contemplar também a segunda queda do cb1 com VM vazia. `app/docs/BACKLOG.md:9-10`, `app/docs/RELATO.md:12-19`.
-
-**[nao verificado]** O fim efetivo da bateria da REV1 às 20:09 consta do aval, sem recibo de execução fornecido. A duração após a paralelização e o cumprimento da meta de 200 s aguardam a medida do tempo 2.
-
-**AVAL VERDE.** Segue pelo construtor Codex encadeado ao recibo verde, conforme `app/docs/RELATO.md:11215`. Nenhum arquivo alterado.
-
-_6276 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6277 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
