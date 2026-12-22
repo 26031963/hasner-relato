@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 18:22:49.** Transcript: `ca56af74-7049-4f32-b34f-44abe5cf9b90.jsonl` (9.2 MB). Acoes na janela: **267**.
+**Medido em 22/12/2026 18:25:28.** Transcript: `ca56af74-7049-4f32-b34f-44abe5cf9b90.jsonl` (9.3 MB). Acoes na janela: **268**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 18:25:13 | Bash |  | `cd /home/ronald/saas-hasner; grep -ahv 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/ca56af74-7049-4f32-b34f-44abe5cf9b90/tasks/bcgb9z102.output; echo "== juiz agora"; python3 bin/rc_sem_colher.py; echo "rc=$?"; for f in logs/O121/f4_censo/r.rc logs/O121/f4_tempo/r.rc logs/O121/medida_pronto/ensaio5/ensaio.rc logs/TELA-DO-COLAB-NAVEGADOR-V2/recorte_v2/r.rc logs/TELA-DO-COLAB-NAVEGA ...` |
 | 18:21:55 | Bash | Espera única da sessão pelo próximo resultado | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 18:21:53 | Bash | Registra a conferência vermelha com a medida e vê o andamento | `cd /home/ronald/saas-hasner; python3 - <<'FIM' import subprocess hm=subprocess.run(['date','+%H:%M'],capture_output=True,text=True).stdout.strip() p='app/docs/RELATO.md'; t=open(p,encoding='utf-8').read(); b='O121 fatia 4/4, passo 1 (a), primeira medida em producao'; assert t.count(b)==1; j=t.rindex('\n- ',0,t.index(b))+1 t=t[:j]+f'''- {hm} colhido GERAR-GRAVA-A-CONTA-2212-1830 r.rc (18:20 rc=0):  ...` |
 | 18:21:27 | Bash | Mede em produção, só leitura, holerites publicados sem TXT vigente | `cd /home/ronald/saas-hasner; T=logs/O121/f4_tempo; cat > $T/holerite.py <<'FIM' # aval GERAR-GRAVA-A-CONTA: ha pessoa com holerite publicado em competencia sem TXT vigente? so leitura, sem nome from collections import Counter from django.db import connection, transaction from django.utils import timezone from django_tenants.utils import schema_context from folha.models import ExportacaoDominio fro ...` |
