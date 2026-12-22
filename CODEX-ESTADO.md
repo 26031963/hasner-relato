@@ -1,7 +1,207 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 04:52** · publicado em **22/12/2026 04:52** (UTC-3)
+> Ultima resposta processada: **22/12/2026 04:58** · publicado em **22/12/2026 04:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 04:58 · sessao 22e5ea61c93b · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 0 | proximo: m2 matar K4 e K9, certificar inteira, medir sombra e corredor antes do pouso | onde: app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:285
+
+### 1. Aval literal e escopo
+
+**Parte (1) cumprida no código apresentado.** O recorte seleciona empresas ativas em rollout, fixa a data uma vez e concatena todas as anteriores antes das correntes, preservando a ordem por empresa. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:81-100`
+
+- D1, D2 e D7 cumpridos pela seleção e pelo help. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:73-95`
+- D3 e D4 cumpridos pela identificação por tripla, universo por competência e máximo dos contadores da competência. A certificação tem duas lacunas, detalhadas no item 5. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:285-406`
+- D5 e D6 preservados nos caminhos de medição, recuperação e seleção explícita. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:96-112,243-279`
+- D8 exercitado pelo R6 invertido. `app/folha/tests/test_porta_sem_beco.py:308-323`
+- D9 respeitado pelo diff fornecido. A parte (2) continua pendente, pois `medir` ainda chama `cartao_x_txt_divergentes` a cada alvo. `app/folha/porta_export.py:691-699`
+
+A autoridade do valor, do carimbo e do veredito permanece a mesma. O clique conserva os argumentos explícitos e a tentativa. A apresentação do stdout também recebeu ajustes nas execuções manuais. `app/folha/porta_export.py:799,1237-1283,1479-1482`
+
+### 2. Competência anterior e integridade dos gravados
+
+O seletor reutiliza `competencias_a_lavrar`, que consulta K6 para a anterior imediata. TXT invalidado sem substituto devolve a competência ao recorte. Os dois seletores da corrente usam `janela_atual` e o mês e ano de seu término. `app/ponto/services/he_pendente_lavrado.py:330-346`, `app/ponto/services/gestao_he.py:455-458`, `app/folha/export.py:700-708`
+
+Quanto à persistência:
+
+| Situação | Efeito |
+|---|---|
+| TXT vigente | Retrato protegido pela nova consulta ao K6 sob trava de entrega. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:41-46` |
+| Competência trancada sem TXT vigente | Pode atualizar o snapshot de HE. `app/ponto/services/he_pendente_lavrado.py:238-257` |
+| Holerite publicado sem TXT vigente | Pode atualizar o snapshot de HE. A proteção do holerite pertence ao juiz da célula. `app/folha/export.py:711-740` |
+
+Os escritores alcançados pelo retrato atualizam `MetricaSnapshot`. A apuração chamada pela porta ocorre sem a função de revogação de decisões. `app/ponto/services/he_pendente_lavrado.py:125-183,238-257,287-311`
+
+Há proteção específica para o TXT entregue entre a seleção e a gravação. A rodada ainda pode medir o alvo selecionado antes dessa entrega, mas o retrato fica preservado. Existe teste desse contrato para retrato existente e inexistente. `app/folha/tests/test_he_retem_so_o_colab.py:426-465`
+
+### 3. Censo dos leitores
+
+| Leitor | Conferência |
+|---|---|
+| `pipeline_placar` | Lê nome, empresa, duração e exit do JSONL. Continua contando uma execução do cron, independentemente de quantas competências foram medidas. `app/core/management/commands/pipeline_placar.py:63-84` |
+| Vigia da porta | Percorre pedidos abertos e extrai mês e ano de cada registro. `app/folha/porta_export.py:1341-1353` |
+| Tela | Consulta estado com empresa, mês e ano. `app/folha/views.py:321-335` |
+| Recusa crítica | Registra empresa, competência e tentativa no objeto, contando uma recusa por transição vencida. `app/folha/porta_export.py:1073-1092`, `app/core/recusa_critica.py:108-139` |
+| Cron e scripts | O encadeador espera o carimbo do gatilho e encaminha o stdout ao log. O runner registra o resultado da execução. `bin/encadeado.sh:83-109`, `bin/cron_run.sh:13-26` |
+| Estado e medidor de duração | Consomem respectivamente o leitor da recusa crítica e os campos do JSONL. `bin/recusa_estado.py:60-75`, `bin/crons_duracao.py:100` |
+| Testes | O contrato literal de `SELO SEM VEREDITO` do clique permanece. O rollout usa `alvo(s)`. `app/folha/tests/test_porta_estado_na_tela.py:259`, `app/folha/tests/test_porta_sem_beco.py:445` |
+
+O placar das 08:40, sozinho, não certifica a conclusão de todos os alvos do selo. Os encadeados não integram `esperados()`, e o estado individual continua no registro da porta. `app/core/management/commands/pipeline_placar.py:40-54,112-150`
+
+### 4. Falha, compartilhamento e interrupção
+
+- Falha na anterior permite medir a corrente da mesma empresa e as demais. `app/folha/tests/test_porta_sem_beco.py:375-400`
+- Duas falhas da mesma empresa conservam suas identidades e identificam qual ficou sem registro. `app/folha/tests/test_porta_sem_beco.py:403-423`
+- Compartilhamento conserva a tentativa alheia e impede selo verde por ausência de medição. `app/folha/porta_export.py:1177-1188`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:399-407`
+- Interrupção ao iniciar as correntes preserva os carimbos anteriores já concluídos. `app/folha/tests/test_porta_sem_beco.py:449-468`
+- As chaves de pedido e carimbo incluem competência, empresa e dia. A conclusão verifica a identidade da tentativa. `app/folha/porta_export.py:938-947,1257-1283`
+
+O isolamento R8 abrange assumir, medir, concluir e recuperar a tentativa. Uma exceção durante a seleção inicial ainda interrompe a rodada explicitamente. Ocorrência desse caso em produção [nao verificado]. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:89-95,121-128,243-275`
+
+### 5. Mutantes vivos — dois bloqueios de certificação
+
+Pelo PRINCÍPIO, ambos atingem obrigações desta fatia e têm produtores nas portas de produção pertinentes. São lacunas de prova do comportamento correto presente na cura. `CLAUDE.md:166-178`
+
+**B1 — K4: identidade da falha devolvida pelo juiz.**
+
+- Efeito do mutante: a falha da corrente pode aparecer no resumo atribuída à anterior, inclusive duplicando a identificação de um alvo. O carimbo individual permanece correto. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:283-286,380-394`
+- Produtor real: `medir` pode devolver contador ausente; `resultado_de` então devolve `FALHOU_R`. `app/folha/porta_export.py:691-699,1243-1251`
+- RED faltante: mesma empresa, anterior válida em 11/2026 e corrente com `cartao_x_txt=None` em 12/2026. Pelo `call_command(CMD, rollout=True)`, exigir FALHA somente na corrente, anterior preservada, rc 2 e resumo nomeando exclusivamente `empN 12/2026`. O R8 atual testa exceção lançada e o teste preexistente de contador ausente usa competência explícita. `app/folha/tests/test_porta_sem_beco.py:375-400`, `app/folha/tests/test_porta_sem_beco_item2.py:180-186`
+- **Bloqueia D3/R8.** A lacuna permite certificar uma atribuição errada no diagnóstico da rodada. `CLAUDE.md:166-178`
+
+**B2 — K9: soma do universo por competência.**
+
+- Efeito do mutante: duas empresas medidas na mesma competência, com universos 7 e 5, publicariam 5 em vez de 12. O veredito continuaria calculado pelas divergências. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:296-305,346-348,376`
+- Produtor real: cada empresa devolve seu universo contado em `medir`. `app/folha/porta_export.py:532-544,717`
+- RED faltante: duas empresas na mesma competência pelo comando de rollout, com universos distintos, exigir sua soma; conservar uma segunda competência com total próprio. O teste atual de universo usa uma empresa por competência. `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:279-313`
+- **Bloqueia D4.** A prova faltante permite perda silenciosa de parte do universo publicado. `CLAUDE.md:166-178` [nao verificado]
+
+Conforme x_5, controle OK, RED com 11 falhas, sete mutantes mortos, dois vivos e ruff verde. A única falha da inteira foi atribuída ao vocabulário da base, corrigido posteriormente na main. O selo correspondente existe em `app/pautas/tests/test_contract_vocabulario.py:27-43`. A execução e a correção dos hashes informados não foram verificadas independentemente. A sessão precisa certificar a árvore final. `CLAUDE.md:175-178`
+
+### 6. Corredor da manhã — portão da sessão
+
+O selo é o último elo declarado da corrente do cartório. Não tem sucessor encadeado. `app/config/crons.py:1923-1936`
+
+Com a grade e as durações da cópia, aplicando os cinco minutos de folga inicial do orçamento, o trecho final fica assim:
+
+| Elo | Duração orçada | Fim projetado |
+|---|---:|---:|
+| `vigiar_fio_morto` | 375 s | 08:38:33 |
+| `vigiar_carimbo_sem_registro` | 72 s | 08:39:45 |
+| `vigiar_ausencia_x_veredito` | 30 s | 08:40:15 |
+| `vigia_pareador_celula` | 30 s | 08:40:45 |
+| `lavrar_cxr_do_motor` | 1.053 s | 08:58:18 |
+| `selo_leitores_no_mesmo_numero` | 934 s | 09:13:52 |
+| Selo com acréscimo de 21 min | 2.194 s | 09:34:52 |
+
+Projeção derivada de `app/config/crons.py:671,1805,1861,1899-1935`, `app/config/crons_duracao.json:38,66,87,113-123` e `app/config/orcamento_cron.py:32-50`. O prazo do encadeador limita a espera pelo carimbo do gatilho. `bin/encadeado.sh:88-101`
+
+Antes do pouso, a sessão deve medir: [nao verificado]
+
+- Duração real de cada alvo e da rodada completa, atualizando o orçamento pelo medidor existente. `bin/crons_duracao.py:100-122`
+- Fim efetivo do `vigiar_fio_morto`, cujo orçamento deixa 87 segundos até o placar das 08:40. Confirmar o carimbo de frota do dia e a leitura dos dois contadores pelo placar. `app/config/crons.py:801-803`, `app/core/management/commands/pipeline_placar.py:87-110,148-149`
+- Impacto sobre os demais trabalhos da manhã, incluindo os alertas a partir de 08:41. `app/config/crons.py:657,801-803`
+- Na sombra, estado da porta anterior por empresa elegível, duração do clique antes e depois, registro no RELATO e retorno ao chat se superar 20 segundos. Exigências do x_4, realização [nao verificado].
+
+O acréscimo efetivo de duração e a prontidão matinal em produção estão [nao verificado]. O pouso aguarda esses portões e o cb1, conforme x_4. [nao verificado]
+
+### 7. CASO-DE-ORIGEM
+
+`CASO-DE-ORIGEM: DP da empresa 2, 22/12/2026, competência anterior sem TXT vigente -> porta medida naquela manhã, clique encontra o carimbo do dia; 9,6 min antes, tempo depois a medir, acima de 20 s volta ao chat.`
+
+O mês e ano exatos do caso e o resultado posterior estão [nao verificado]. A linha decorre do objetivo de x_4 e do contrato de `CLAUDE.md:46-49`.
+
+**Limite da conferência:** a cópia não disponibilizou metadados Git para confirmar o diff independentemente. Houve também uma janela de leitura acima do teto solicitado em `app/ponto/services/he_pendente_lavrado.py:1`, sem justificativa prévia. Nenhum arquivo foi alterado.
+
+## 22/12 04:57 · sessao 9a67c1e5431a · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: abrir construtor p2 na vaga da FABRICA, como continuacao da volta autorizada | onde: app/docs/RELATO.md:997
+
+## 1. Bloqueio da conferência de ontem
+
+**Superado.** O cb1 pousou às 03:26, merge `241107949`, com 143 selos verdes na primeira rodada, carga inicial 2,32 e duração de 2.900 s. Os três opus finais aprovaram, com zero bloqueios. `app/docs/RELATO.md:1049-1050`
+
+As colisões de ordem foram resolvidas assim:
+
+- O PODE-EMITIR da comp 11 ocorreu às 23:43. A prioridade absoluta do cb1 foi cumprida. `app/docs/RELATO.md:8,1049`
+- O corte `TEMPO-NAO-PARA-O-CB1-V2-2212-0205` autorizou, exclusivamente para a host_cb1c, relances por tempo até três quedas do mesmo selo com VM vazia. Vedou abrir o tempo 3 na segunda queda. `app/docs/CORTES.md:996-1003`
+- O tempo 3 abriu pelo pouso. Agora FABRICA e PRODUTO têm uma vaga cada, com prioridade da FABRICA na VM. `app/docs/BACKLOG.md:9-10`
+- O PAREI da ESMERIL decorrente do FOCO está expressamente respondido. `app/docs/RELATO.md:90`
+
+O fecho da SELOS-LENTOS, com todos os selos em até 200 s, continua pendente de medição individual. `app/docs/PROMPTS.md:4193`, `x_5_proximos.txt:7-9`
+
+## 2. Legalidade do brief p2
+
+**D1 a D4 cabem no aval 0845 e na letra b do tempo 2.** A p1b terminou por infra, rc 71, antes do veredito de código. A correção do defeito demonstrado no leitor cabe na continuação da volta autorizada, pela regra de curar o bug encontrado no caminho. `app/docs/RELATO.md:997`, `app/docs/PROMPTS.md:4161,4193`, `CLAUDE.md:24-25`
+
+A denominação p2 deve representar essa continuação. Uma ampliação efetiva do apetite de uma volta exigiria decisão de Ronald. `CLAUDE.md:31-32,277-280`, `app/docs/PROMPTS.md:4161`
+
+### D2 — Equivalência da árvore
+
+**A D2 respeita a lei existente.**
+
+- O 0845 exige igualdade byte a byte do fecho de entrada com a main certificada. A D2 conserva essa condição. `app/docs/PROMPTS.md:4161`
+- A casa já compara a árvore aprovada com a árvore efetivamente pousada fora de `app/docs/`, mediante `git diff-tree`. Erro de Git significa informação indisponível. `bin/disjuntor.py:1526-1538,2577`
+- Os recibos raspados mostram exatamente essa situação no cb1, com árvores diferentes e sete caminhos divergentes, todos em `app/docs/`. `x_7_recibos_reais.txt:46-56`
+
+A D2 deve aplicar a fronteira precisa `app/docs/`, conservar a comparação de caminhos, blobs, tipos e modos, e recusar prova em caso de erro ou dúvida. A ancestralidade na main e a igualdade das 17 entradas continuam obrigatórias. `bin/tests/test_censo_antes_da_vaga.sh:167-215,254-323` — cópia p1.
+
+**Perguntas de lei para a D2: zero.** A decisão de encaixe técnico cabe ao Code pela lei existente. Qualquer ampliação da fronteira da certificação requer corte de Ronald. `CLAUDE.md:197-207,214-215`
+
+## 3. Regra do teto agora
+
+A volta_p1b caiu aos 420 s, executando os 168 mutantes, com carga chegando a 10,7. `app/docs/RELATO.md:997`
+
+Pela regra geral vigente:
+
+- Registrar selo, teto, carga e processos concorrentes, e repetir **uma vez** com VM exclusiva da largada ao rc, carga inicial inferior a 5. Os responsáveis pela subida da carga da p1b ficam [nao verificado]. `app/docs/PROMPTS.md:4193`
+- Se persistir a queda com a VM vazia, `PAREI !` somente da ESMERIL, com os números. `app/docs/PROMPTS.md:4193`
+- É proibido aumentar o teto, retirar selo, dispensar mutantes sem prova válida ou transformar timeout em verde. `app/docs/PROMPTS.md:4161`, `bin/suite_impacto_host.sh:19-60`
+
+A autorização excepcional de três quedas terminou com o cb1. `app/docs/CORTES.md:996-1003`
+
+## 4. Conferência do brief x_6
+
+Conferi também a cópia `/home/ronald/wt-codex-esmeril-da-fabrica-084849`. HEAD corresponde ao `02c97484dbbf10c37c7e3a90dc8686b2e68d69e1` e o status está limpo, conforme a base declarada no brief. `x_6_brief_p2.md:4-5`, `app/docs/RELATO.md:1553`
+
+As referências ao porteiro abaixo são da **cópia p1**, onde ele já existe.
+
+| Referência | Conferência |
+|---|---|
+| `bin/tests/test_censo_antes_da_vaga.sh:216-221` | Confere. `rc_verde` aceita exclusivamente `0` após `strip()`. |
+| `bin/tests/test_censo_antes_da_vaga.sh:237-251` | Confere. Exige linha integral, contagem dos selos e árvore inteira igual. |
+| `bin/tests/test_censo_antes_da_vaga.sh:254-309` | Confere. Compara também a árvore do `CERTIFICA` integralmente. |
+| `bin/rc_sem_colher.py:314-315` | Confere. Aceita o primeiro token `rc=0` ou `0`. |
+| `bin/suite_impacto_host.sh:66` | Corrigir referência. A emissão está na linha **67** da cópia viva e nas linhas **80-81** da p1. |
+| `bin/pista_certifica.sh:114` | Confere. Emite o `CERTIFICA` no formato apresentado em x_7. |
+| `app/docs/PROMPTS.md:4193` | Confere. Registra o V2, com a regra do teto geral. |
+| `app/docs/LEIS.md:60,146` | L-002 e L-123 conferem. |
+
+### D3 — Recibos reais
+
+| Elemento | Resultado |
+|---|---|
+| `r.rc` | Diverge. Os três recibos reais começam por `rc=0`, recusados pelo leitor atual. P1 `:216-221`. |
+| Sufixo do log | Confere para `volta.out` e `suite.log`. `certifica.txt` fica fora, mas o certificado também consta de `suite.log`. P1 `:223-234`, x_7. | [nao verificado]
+| `SELOS HOST: 143 verde(s)` | Formato conforme. P1 `:240-251`. | [nao verificado]
+| `CERTIFICA` | Formato conforme. Diverge a comparação da árvore. P1 `:302-305`. |
+| RELATO | **Diverge adicionalmente.** A linha real identifica o pouso e o merge, mas `deploy ok` consta do `r.rc`, enquanto o porteiro exige essa expressão no RELATO. P1 `:269-276`, `app/docs/RELATO.md:1049`, x_7. |
+
+A D3 deve vincular o `deploy ok` do recibo verde de pouso ao mesmo commit identificado no RELATO. Também deve corrigir a remissão a x_5 para x_7. `bin/tests/test_censo_antes_da_vaga.sh:269-296` — cópia p1.
+
+### RED, mutantes e entrega
+
+- Reaproveitar a fixture Git existente, hoje construída com `r.rc` igual a `0` e árvores idênticas. P1 `:448-489`
+- Os quatro mutantes novos devem morrer pelas testemunhas correspondentes. Preservar os 15 mutantes do porteiro e os 168 históricos. `app/docs/RELATO.md:1553`, P1 `:563-625`
+- `SO_CASOS=casos_porteiro` é a entrada isolada existente e termina com rc 3. Ela permite medir o porteiro, sem certificar o selo inteiro. P1 `:703-705`
+- O padrão pode ser `Architecture Conformance Test`, conforme `app/docs/GLOSSARIO.md:15`. Aplicar mão única, opus final completo e APROVA-DIFF. `CLAUDE.md:344-354`
+
+**Limite essencial:** o primeiro pouso da própria PROVA-POR-ENTRADA ainda necessita da execução integral dos 168 mutantes. O cb1 real não contém o porteiro da p1. A fixture do brief representa um pouso futuro com recibos equivalentes aos do cb1. `app/docs/RELATO.md:1577`, P1 `:260-265,311-323`
+
+O enquadramento para construir p2 está verde. A capacidade do selo integral de terminar em 420 s com VM vazia permanece [nao verificado]. [nao verificado]
+
+Nenhum arquivo foi alterado e nenhum teste foi executado. [nao verificado]
 
 ## 22/12 04:52 · sessao 8ad444343235 · RESOLVER-F1 · leitura · origem=Code
 
@@ -2609,66 +2809,4 @@ A cura pertence à DIA-DA-BATIDA-JUIZ-UNICO. Sua entrada única já contempla a 
 
 `CASO-DE-ORIGEM: col43, 20/11/2026, comp 11 -> 3,9383475 h HE100 feriado; col924, 20/11/2026, comp 11 -> 7,380639444444445 h HE100 feriado.` Valores derivados de x_1, pela dobra aplicável da L-086 e exceção da L-097, com decisões vazias. `CLAUDE.md:46-49`, `app/docs/LEIS.md:117,120`. Replay após a cura [nao verificado].
 
-## 22/12 03:45 · sessao 49ce94d76923 · - · - · origem=Ronald (tmux)
-
-**4. DIA-DA-BATIDA-JUIZ-UNICO.** O anexo x_4 está vazio, portanto o efeito do diff em voo está [nao verificado]. Na cópia, o motor ainda omite `ultima_batida`, enquanto `turnos_do_colab` entrega esse parâmetro. `app/ponto/motor_calculo_v2.py:556-559`, `app/ponto/turnos.py:1958-1961`.
-
-A cura pertence à DIA, que recebeu MOTOR-LE-O-TURNO como fatia k/N. O corte identifica expressamente a borda da competência como problema de alimentação do juiz. A entrada única precede os 14 sítios do motor. `app/docs/CORTES.md:868-875`, `app/docs/BACKLOG.md:1936,2565`.
-
-O aval vigente cobre os 14 sítios sob quatro invariantes, com teto de uma volta por fatia. A inclusão de uma alteração adicional precisa respeitar seu escopo literal. `app/docs/CORTES.md:863,941`, `CLAUDE.md:28-29`.
-
-**5. ENTRADA-DE-OBRA**
-
-1. **Já faz ou é produção?** Erro de alimentação do pareador pelo motor. `app/ponto/motor_calculo_v2.py:556-559`, `app/ponto/turnos.py:1120-1173,1958-1961`.
-2. **Quanto afeta?** x_1 demonstra dois casos individuais somando 492,192883 minutos perdidos na comp. 11. Seu censo conta quatro dias com essa combinação de causas no universo restrito de feriados em folga. Demais competências, pessoas distintas e exportação [nao verificado]. A regra exige censo por causa na frota, validação na competência anterior e limiar de dez colaboradores ou dinheiro errado exportado. `CLAUDE.md:264-270`.
-3. **Cabe em saída existente?** Lista ao DP para os casos pendentes de correção e bateria de casos pela regra. A lista comporta o destino dos casos quando aplicável o limiar. `CLAUDE.md:271-273`, `app/docs/CORTES.md:872`.
-4. **Depende de juiz em obra?** Sim. Fatia da DIA, conforme corte explícito. `CLAUDE.md:274-276`, `app/docs/CORTES.md:868-875`.
-5. **Apetite proposto:** uma fatia, uma volta. Se excedido, reduzir ao que cabe ou encaminhar os casos à saída existente. `CLAUDE.md:277-283`, `app/docs/CORTES.md:941`.
-
-`CASO-DE-ORIGEM: col43, 20/11/2026, comp 11 -> 3,9383475 h HE100 feriado; col924, 20/11/2026, comp 11 -> 7,380639444444445 h HE100 feriado.`
-
-Valores derivados do x_1 fornecido, sob as condições de feriado aplicável e ausência de recusa, conforme `app/docs/LEIS.md:117,120`, `app/ponto/motor_calculo_v2.py:1649-1655`, `app/ponto/services/fechamento.py:1222-1242`. A linha é exigida pelo `CLAUDE.md:46-49`.
-
-Nenhum arquivo foi alterado.
-
-## 22/12 03:44 · sessao ad8557dbfe6c · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar REDs, mutantes, suite e ruff | onde: app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:79
-
-**PORTA-MEDE-A-QUE-VAI-SAIR — parte (1) construída.**
-
-- Seleção por `competencias_a_lavrar`, com data única e ordem global das anteriores antes das correntes. `selo_leitores_no_mesmo_numero.py:87-95`
-- Os dois seletores de competência corrente leem a mesma autoridade de janela. `he_pendente_lavrado.py:341`, `gestao_he.py:455`
-- Diagnósticos identificados por empresa e competência, universo publicado por competência e agregação das divergências preservada. `selo_leitores_no_mesmo_numero.py:292-406` [nao verificado]
-
-## Mutantes para a sessão
-
-| Mutação | Teste que deve derrubá-la | [nao verificado]
-|---|---|
-| Intercalar anterior e corrente por empresa | `test_porta_sem_beco.py:340,449` |
-| Inverter para `correntes + anteriores` | `test_porta_sem_beco.py:308` |
-| Incluir a anterior incondicionalmente | `test_porta_sem_beco.py:308` |
-| Trocar K6 pela existência de registro de exportação | `test_porta_sem_beco.py:325` |
-| Indexar `falharam` somente por empresa | `test_porta_sem_beco.py:403` |
-| Indexar `texto` somente pela chave do diagnóstico | `test_selo_leitores_no_mesmo_numero.py:279` |
-| Ler a data dentro do laço de empresas | `test_porta_sem_beco.py:355` |
-
-## Verificação
-
-Sintaxe Python dos quatro arquivos e `git diff --check` passaram. A execução dos REDs na base e na cura parou na importação de `django.core` (`app/manage.py:11`). Ruff indisponível no ambiente. RED-CERTO e mutantes [nao verificado].
-
-## Mensagem para o commit da sessão [nao verificado]
-
-```text
-PORTA-MEDE-A-QUE-VAI-SAIR: medir anteriores pendentes no rollout
-
-LEI-AKITA: origem=selo_leitores_no_mesmo_numero.py::_alvos,
-testemunha=competencia_entregue e janelas,
-RED=test_porta_sem_beco.py e test_selo_leitores_no_mesmo_numero.py,
-quem-mais-le=cron, porta, tela, recusa critica e placar,
-juizes novos=0, padrao=Single Source of Truth
-```
-
-Commit reservado à sessão conforme `bin/codex_pergunta.sh:962-965`. Certificação e medição em sombra [nao verificado].
-
-_6390 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6392 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
