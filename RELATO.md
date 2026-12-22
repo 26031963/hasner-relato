@@ -1005,6 +1005,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 03:23 DIA-DA-BATIDA-JUIZ-UNICO: fatos4_comp12b (sonda em prod, so leitura): nos 5 dias medidos (727 25/11; 922 15/12 e 20/12; 220 19/12; 474 17/12) a batida da hora prevista de saida, depois da meia-noite, ficou no dia seguinte: 727 26/11 00:00 (previsto 00:00), 922 16/12 07:09 e 21/12 07:05 (previsto 07:00), 220 20/12 07:00 (previsto 06:00), 474 18/12 01:00 (previsto 01:00). O turno fecha antes da hora e o dia sai furo. Hipotese, a conferir no DIFF da jgb3 (comp 12) antes de por na lista do DP: e a classe da DIA
 - 04:21 colhido INTERVALO-PRE-ASSINALADO-CONTRATO leitura_diff_teto1/r.rc (04:19 rc=0): o portao do aval passou (9 pessoas, so 8069, so para baixo); a meta de 797 nao: 813 min, por 15,86 min de col87 13/12 e col865 21/11. Quatro dos dez dias da 11 sao feriado, fora por texto do aval. Nos outros a guarda exata nao se prova lendo; sonda na sombra roda a funcao real e anota a linha (guarda_dos_dias)
 - 14:58 colhido O199-DEVOLVE-O-BOTAO-DA-FOLGA recorte_v2c/r.rc (14:53 rc=0): controle 293 testes verdes; verificador v2 aberto
+- 16:38 O121: a leitura final das 15:59 se perdeu no clear, sem laudo gravado; aberta outra (opus verificador), em duas etapas: le o codigo agora e so grava o laudo com o resultado do ensaio4. Recortes da O199 (recorte_v3) e da TELA-DO-COLAB (recorte_v1) escritos e parados, esperando o commit de cada construtor
 - 16:34 SELOS-LENTOS-CENSO-300 travada por: pouso da ESMERIL-DA-FABRICA, que espera a O121. A linha era recarimbada a mao a cada 10 min; agora um lancador vivo (juncao_pos_esmeril) le o carimbo do deploy e, com a ESMERIL no ar, junta ad6cd243d sobre a main em copia, sem pouso, e grava o rc. Prazo de 48 h
 - 16:31 colhido O199-DEVOLVE-O-BOTAO-DA-FOLGA logs/avais/O199-ULTIMA-VOLTA-2212-1630/r.rc (16:31 rc=0): conferencia VERDE, nenhuma divergencia de fundo; carimbada (confere.rc). Construtor da ultima volta aberto (construtor_v3); TELA relancada (as duas primeiras aberturas cairam no wrapper: copia ausente e aval ainda sem carimbo)
 - 16:29 PUXADA TELA-DO-COLAB-NAVEGADOR-V2 -> vaga de construtor (construtor_v1, volta 1 de 2, base 1069bf8a6): solta pelo objetivo 3 do O199-ULTIMA-VOLTA-2212-1630; censo e conferencia ja verdes em logs/avais/TELA-DO-COLAB-NAVEGADOR-V2-2112-1326/r.md; pouso atras da O199. A outra vaga fica para a O199, que abre com a conferencia carimbada
@@ -17551,6 +17552,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**22/12 16:42:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0e89afe0b4 (1960 car., na trilha privada)
 
 **22/12 16:30:56 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6ebcd6047a (52 car., na trilha privada)
 
