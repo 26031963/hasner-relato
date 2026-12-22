@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 07:38** · publicado em **22/12/2026 07:37** (UTC-3)
+> Ultima resposta processada: **22/12/2026 07:40** · publicado em **22/12/2026 07:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 07:40 · sessao 23d0909a2e29 · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED, mutante e suite | onde: app/colaboradores/services/calendario.py:525
+
+- **D1:** Consulta da main restaurada e dívida preservada na lista do selo. `app/colaboradores/services/calendario.py:525`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:214`
+- **D2:** Dublê oferece `vinculos_por_id`. Teste isolado passou. `app/ponto/tests/test_resolver_f1a.py:884`
+- **D3:** Nenhum teto de consultas do calendário nasceu nesta obra. Os tetos preexistentes de 63 e 55 foram preservados. `app/colaboradores/tests/test_e4cal_l1_calendario_le_o_d4.py:52`, `app/core/tests/test_selo_performance.py:260`
+
+**RED e mutante:** A análise AST encontrou a chave ausente na base, presente após a correção e novamente ausente ao restaurar `next(... if vinculo.ativa)` em memória. `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:346`
+
+AST sem nomes indefinidos ou imports ociosos nos três arquivos autorizados. Diff conferido com três linhas de contexto. Certificação pelo Code e suíte inteira [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/colaboradores/services/calendario.py:525, testemunha=app/ponto/services/veredito_celula.py:50, RED=app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:346, quem-mais-le=app/colaboradores/views.py:2146, juizes novos=0, padrao=Architectural Invariants + Fitness Functions (app/docs/GLOSSARIO.md:14)
 
 ## 22/12 07:38 · sessao 908ec49530c3 · RESOLVER-F1 · verificador · origem=Code
 
@@ -1242,17 +1256,4 @@ Deve falhar `test_trabalhou_e_flip_devolvem_recusa_da_relavra_sem_gravar`, que e
 
 Aplicação e compilação aguardam validação consolidada pelo agente principal. [nao verificado]
 
-## 22/12 06:28 · sessao 6c63d35c9b27 · - · - · origem=Ronald (tmux)
-
-M86, M87, M94 e M143 permanecem aplicáveis e distintos. Diffs enviados ao agente principal e validados com `git apply --check --recount` e compilação em memória.
-
-Testes que devem falhar, por inspeção: [nao verificado]
-
-- M86 — `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1183`
-- M87 — `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:817`
-- M94 — `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:983`
-- M143 — `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1220`
-
-Execução dos testes [nao verificado]. [nao verificado]
-
-_6440 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6441 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
