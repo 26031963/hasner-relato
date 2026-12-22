@@ -1,7 +1,179 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 07:40** · publicado em **22/12/2026 07:41** (UTC-3)
+> Ultima resposta processada: **22/12/2026 07:50** · publicado em **22/12/2026 07:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 07:50 · sessao 5b27e0f45ea3 · - · - · origem=Ronald (tmux)
+
+Divergência material no B3. A triagem por chamada é obrigatória e o B3 mantém seus próprios termos (.claude/skills/cura-e-selos/SKILL.md:47-50). O contador de três voltas procedentes exige sidecar do wrapper e papel verificador (bin/disjuntor.py:152,1702-1708,1960-1967). O novo executor não alimenta esse contador, contrariando a preservação do portão (app/docs/CORTES.md:970). Volta ao chat.
+
+Os demais papéis podem ser substituídos pelo corte literal (app/docs/LEIS.md:140, CLAUDE.md:214), respeitando os limites do LACO, ENTRADA, decisões do Code e liberações exclusivas de Ronald (CLAUDE.md:215-242,250-289; .claude/skills/paradas-e-avais/SKILL.md:20-39). L-126 permanece atendida com opus final independente (app/docs/LEIS.md:149).
+
+## 22/12 07:49 · sessao e99376590b1c · - · - · origem=Ronald (tmux)
+
+**Q2 — Sim, pela leitura estática.** `subagent_type: verificador`, `PAPEL: verificar`, obra identificada e modelo Opus herdado de sessão Opus passam pelo juiz, que não distingue o assunto da leitura. `bin/disjuntor.py:4167-4195,4224`; `.claude/agents/verificador.md:5`.
+
+- Recusa `general-purpose` com papel verificar, `PAPEL: leitura|censo|sonda` sem despacho excepcional e modelo divergente da sessão. `bin/disjuntor.py:4175-4195`.
+- Verificador não final pode ler e devolver resultado, mas a escrita de laudo é exclusiva do final da própria obra. `bin/disjuntor.py:2748-2789`.
+- A abertura de verificador não exige censo de construtor. `bin/disjuntor.py:167,4385-4397`.
+- Perguntas de lei do brief vivo exigem corte Ronald. `bin/disjuntor.py:3203-3229`. A conferência de aval continua exigindo Codex verificador. `bin/disjuntor.py:3914-3929`.
+
+Execução efetiva em produção [nao verificado].
+
+## 22/12 07:49 · sessao dc59d2762a96 · O121 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutantes e suite inteira | onde: app/ponto/services/veredito_celula.py:388
+
+LEI-AKITA: juizes novos=0 padrao=Single Writer Principle  
+Referência `app/docs/GLOSSARIO.md:12`.
+
+## Entrega
+
+- Simulador único compartilhado pela oferta e pela escrita. `app/ponto/services/veredito_celula.py:388,544`
+- Recusa com rollback antes de `dias_do_salvamento`. `app/ponto/services/veredito_celula.py:595,603`
+- **0 consultas adicionais de histórico por dia oferecido**, pela leitura estática. Uma leitura de histórico por ato de escrita. Medição SQL e tetos [nao verificado]. `app/ponto/services/veredito_celula.py:403,409`, `app/escala/utils.py:1465`
+- Cron preservado. `app/ponto/services/flip_auto.py:312`
+- Novo RED de 09/12 exige igualdade entre oferta e escrita, com 14:00 S e 15:00 E. `app/ponto/tests/test_veredito_view.py:391`
+- Sete arquivos alterados, todos autorizados. AST e compilação aprovados. Zero marcas de conflito encontradas.
+
+## Verificação local
+
+- 56 testes Resolver em memória passaram. `app/ponto/tests/test_resolver_f1a.py:62`, `app/ponto/tests/test_resolver_passa_na_frente.py:120`
+- 22 testes adicionais de calendário e C8c passaram. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:689`, `app/chamados/tests/test_e3_c8c_sem_banco.py:15`
+- A execução ampliada de 86 testes teve um erro por ausência de `django.db`. `app/chamados/services/trava_do_colaborador.py:11`
+
+Certificação dos RED, morte dos mutantes, suíte inteira e tetos de 63 e 55 consultas [nao verificado]. [nao verificado]
+
+## Mutantes independentes
+
+### A — Retirar a janela do ensaio
+
+Testemunha `app/ponto/tests/test_veredito_view.py:386`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -405,7 +405,7 @@
+                    key=lambda b: (b.timestamp, b.pk))
+     from ponto.services.simular_dia import grade_dia, dia_perfeito  # HX-SIMULAR-DIA: juiz unico
+     def _grade(bs):
+-        return grade_dia(colaborador, bs, data, agora=agora, janela_ensaio=(j0, j1),
++        return grade_dia(colaborador, bs, data, agora=agora,
+                          historico_apuravel=historico)
+     _perfeito = dia_perfeito
+     marcos0, dd0 = _grade(reais)
+```
+
+### B — Restaurar o universo cru de `Batida.objects`
+
+Testemunha reforçada em `app/ponto/tests/test_veredito_view.py:475`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -391,7 +391,7 @@
+     `batidas`, quando fornecida, contém o histórico completo da carga.
+     A escrita lê o mesmo universo uma vez, sob a trava do colaborador.
+     """
+-    from ponto.turnos import batidas_apuraveis
++    from ponto.models import Batida
+     # SIMULACAO (padrao v3 par-relampago): a GRADE e a fonte unica do
+     # casamento marco x batida. Candidatos sao aplicados EM MEMORIA e so [nao verificado]
+     # o combo que deixa o dia PERFEITO e escrito. Nada perfeito = recusa
+@@ -400,7 +400,8 @@
+     tz = timezone.get_current_timezone()
+     j0 = timezone.make_aware(datetime.datetime.combine(data, datetime.time.min), tz)
+     j1 = j0 + datetime.timedelta(days=2)
+-    historico = list(batidas_apuraveis(colaborador, batidas=batidas))
++    historico = list(Batida.objects.filter(colaborador=colaborador).order_by('timestamp')
++                     if batidas is None else batidas)
+     reais = sorted((b for b in historico if j0 <= b.timestamp < j1),
+                    key=lambda b: (b.timestamp, b.pk))
+     from ponto.services.simular_dia import grade_dia, dia_perfeito  # HX-SIMULAR-DIA: juiz unico
+```
+
+### C — Procurar vizinho pelo raio de três horas
+
+Testemunha `app/ponto/tests/test_veredito_view.py:436`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -448,7 +448,7 @@
+                 ocupantes[marco[0]] = dd_['_ocupantes_ensaio'][i]
+         return faltantes, ocupantes
+ 
+-    def _novas(faltantes, ocupantes):
++    def _novas(bs, faltantes, ocupantes):
+         novas = []
+         indices_faltantes = {idx for idx, _ in faltantes}
+         for idx, dt in faltantes:
+@@ -457,9 +457,10 @@
+             if dur_int is not None and idx in (1, 2):
+                 viz_idx = 2 if idx == 1 else 1
+                 if viz_idx not in indices_faltantes:
+-                    vb = ocupantes.get(viz_idx)
+-                    if vb is None or vb.tipo != abs_mk[viz_idx][0]:
++                    viz = [b for b in bs if abs((b.timestamp - abs_mk[viz_idx][1]).total_seconds()) <= 3 * 3600]
++                    if not viz:
+                         return None
++                    vb = min(viz, key=lambda b: abs((b.timestamp - abs_mk[viz_idx][1]).total_seconds()))
+                     alvo = vb.timestamp - dur_int if idx == 1 else vb.timestamp + dur_int
+             if not j0 <= alvo < j1:
+                 return None
+@@ -475,7 +476,7 @@
+         if _perfeito(m1, dd1):
+             vencedor = (fl, []); break
+         falt, ocupantes = _faltantes_e_ocupantes(m1, dd1)
+-        novas = _novas(falt, ocupantes)
++        novas = _novas(base, falt, ocupantes)
+         if not novas:
+             continue
+         m2, dd2 = _grade(base + novas)
+```
+
+### D — Apagar a recusa de materialização reaproveitada
+
+Testemunhas `app/ponto/tests/test_veredito_view.py:586,589,592`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -591,13 +591,6 @@
+                                                         **opcoes_ato)
+                         if gravada is None:
+                             raise ValueError(err or 'registrar_batida recusou')
+-                        # O escritor atribui a marca somente na criação, e devolve reusos sem ela.
+-                        if not hasattr(gravada, 'criada_neste_toque') or not gravada.criada_neste_toque:
+-                            transaction.set_rollback(True)
+-                            return {'ok': False, 'veredito': veredito, 'acoes': [],
+-                                    'erros': ['Já existe uma batida em %s ou a menos de um minuto desse horário. '
+-                                              'Confira as batidas antes de resolver o dia.'
+-                                              % timezone.localtime(nb.timestamp).strftime('%d/%m/%Y às %H:%M')]}
+                         if ato_humano:
+                             from ponto.turnos import dias_do_salvamento
+                             dias_de_turno.update(dias_do_salvamento(gravada, criada=True))
+```
+
+### E — Reler o histórico no banco durante a oferta
+
+Testemunha `app/ponto/tests/test_veredito_view.py:422`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -406,7 +406,7 @@
+     from ponto.services.simular_dia import grade_dia, dia_perfeito  # HX-SIMULAR-DIA: juiz unico
+     def _grade(bs):
+         return grade_dia(colaborador, bs, data, agora=agora, janela_ensaio=(j0, j1),
+-                         historico_apuravel=historico)
++                         historico_apuravel=historico if batidas is None else None)
+     _perfeito = dia_perfeito
+     marcos0, dd0 = _grade(reais)
+     if dd0.get('tipo_dia') != 'trabalho':
+```
+
+Os cinco mutantes foram compilados em memória. Sua execução e morte ficam para a certificação do Code [nao verificado].
 
 ## 22/12 07:40 · sessao 23d0909a2e29 · O121 · construtor · origem=Code
 
@@ -853,407 +1025,4 @@ Conflito concreto entre os dois diffs [nao verificado]. A integração fica na f
 
 Nenhum arquivo criado, editado ou apagado.
 
-## 22/12 06:30 · sessao 2b5ca414d401 · O121 · leitura · origem=Code
-
-RESUMO: verde | proximo: aplicar cada mutante isoladamente e executar seu teste | onde: app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1183
-
-### M86
-
-Deve falhar o teste de custo por competência, pela repetição das consultas de veto. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1183`
-
-```diff
---- a/app/chamados/services/tarefa_do_dia.py
-+++ b/app/chamados/services/tarefa_do_dia.py
-@@ -617,8 +617,7 @@
-                 for c, dia in pares:
-                     fim = janela_atual(dia, c.empresa)[1]
-                     chave = (c.pk, fim.month, fim.year)
--                    if chave not in vetos:
--                        vetos[chave] = motivo_que_barra_ato_humano(c, dia, memo=getattr(self, '_memo_fechos', None))
-+                    vetos[chave] = motivo_que_barra_ato_humano(c, dia, memo=getattr(self, '_memo_fechos', None))
-                     if vetos[chave]:
-                         barrados.add((c.pk, dia))
-                 return barrados
-```
-
-### M87
-
-Deve falhar o teste que exige a aplicação da F6 também quando há TXT. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:817`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2058,7 +2058,7 @@
-                 memo[chave] = empresas_com_competencia_guardada(mes, ano, empresa_id=empresa_id)
-             if memo[chave]:
-                 return 'Competência %02d/%s protegida pela GUARDA_COMPETENCIA.' % (mes, ano)
--    if conferir_f6:
-+    if conferir_f6 and not entrega_no_ato:
-         from django.utils import timezone as tz
-         from ponto.janelas import competencia_fechada
-         import datetime as dt
-```
-
-### M94
-
-Deve falhar o teste que exige a aplicação da F6 em competência sem TXT. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:983`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2058,7 +2058,7 @@
-                 memo[chave] = empresas_com_competencia_guardada(mes, ano, empresa_id=empresa_id)
-             if memo[chave]:
-                 return 'Competência %02d/%s protegida pela GUARDA_COMPETENCIA.' % (mes, ano)
--    if conferir_f6:
-+    if False:
-         from django.utils import timezone as tz
-         from ponto.janelas import competencia_fechada
-         import datetime as dt
-```
-
-### M99
-
-Deve falhar o teste do Trabalhou avulso que exige o rejulgamento da célula. `app/ponto/tests/test_resolver_f1a.py:790`, asserção em `app/ponto/tests/test_resolver_f1a.py:346`.
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -624,7 +624,7 @@
-                 competencias.setdefault(competencia_do_fato(colaborador, instante), _so_a_data(instante))
-             if any(competencia_entregue(empresa_id, *comp) for comp in competencias):
-                 for dia_turno in sorted(dias_de_turno):
--                    julgar_celula(colaborador, dia_turno, apply_=True, forcar=True, ato_humano=True)
-+                    pass
-                 for dia in competencias.values():
-                     try:
-                         recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
-```
-
-### M100
-
-Deve falhar o teste do Trabalhou avulso que exige a relavra mensal. `app/ponto/tests/test_resolver_f1a.py:790`, asserção em `app/ponto/tests/test_resolver_f1a.py:348`.
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -626,13 +626,7 @@
-                 for dia_turno in sorted(dias_de_turno):
-                     julgar_celula(colaborador, dia_turno, apply_=True, forcar=True, ato_humano=True)
-                 for dia in competencias.values():
--                    try:
--                        recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
--                                              ato_humano=True, no_atomic_do_ato=True)
--                    except RuntimeError as erro:
--                        # D45: a recusa da relavra desfaz o ato e chega ao envelope.
--                        transaction.set_rollback(True)
--                        return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': [str(erro)]}
-+                    pass
-         # BUG 120: `objeto_id` e INTEIRO. Dia sem celula nao tem id, e a
-         # identidade vai no texto -- passar 'colab:data' aqui derrubava a
-         # escrita inteira pelo savepoint (ver core/observ.py::evento).
-```
-
-### M106
-
-Deve falhar o teste que exige a recusa do Trabalhou em lote sobre competência exportada. `app/ponto/tests/test_resolver_f1a.py:801`
-
-```diff
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -3630,7 +3630,7 @@
-     for data in sorted(set(datas)):
-         r = _vc(colaborador=colab, data=data, veredito=veredito, autor=request.user,
-                 tipo_ausencia=(request.POST.get('tipo_ausencia') or None), request=request, motivo=motivo,
--                ato_humano=veredito == 'trabalhou' and len(datas) == 1)
-+                ato_humano=veredito == 'trabalhou')
-         if r['ok']:
-             oks.append('%s: %s' % (data.strftime('%d/%m'), '; '.join(r['acoes']) or 'nada a escrever'))
-             datas_aviso.update(r['datas_aviso_abono'])
-```
-
-### M109
-
-Deve falhar o teste que exige a relavra dentro do atomic do ato. `app/ponto/tests/test_resolver_f1a.py:815`
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -628,7 +628,7 @@
-                 for dia in competencias.values():
-                     try:
-                         recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
--                                              ato_humano=True, no_atomic_do_ato=True)
-+                                              ato_humano=True, no_atomic_do_ato=False)
-                     except RuntimeError as erro:
-                         # D45: a recusa da relavra desfaz o ato e chega ao envelope.
-                         transaction.set_rollback(True)
-```
-
-### M123
-
-Deve falhar o teste que exige a publicação do impedimento na oferta do flip avulso. `app/ponto/tests/test_resolver_f1a.py:1071`
-
-```diff
---- a/app/colaboradores/services/calendario.py
-+++ b/app/colaboradores/services/calendario.py
-@@ -185,7 +185,7 @@
- 
-     for dia in dias:
-         for batida in dia.get('batidas', ()):
--            _, batida.flip_impedimento = ler_flip(batida)
-+            batida.flip_impedimento = ''
-     candidatos = [d for d in dias if d['data'] < hoje and
-                   (d['resolver_dia_oferecido'] or d['data'] in perguntas_por_dia)]
-     if not candidatos:
-```
-
-### M125
-
-Deve falhar o teste que exige conferir a F6 das marcas simuladas na virada. `app/ponto/tests/test_resolver_f1a.py:844`
-
-```diff
---- a/app/colaboradores/services/calendario.py
-+++ b/app/colaboradores/services/calendario.py
-@@ -219,7 +219,7 @@
-                 veto = erro
-                 if not veto:
-                     veto = motivo_que_barra_ato_humano(
--                        colaborador, d['data'], outros_dias=[b.timestamp for b, _ in flips] + [b.timestamp for b in novas],
-+                        colaborador, d['data'], outros_dias=[],
-                         conferir_f6=True, memo=memo_fechos)
-                     if not veto:
-                         for batida, _ in flips:
-```
-
-### M126
-
-Deve falhar o teste que exige publicar a recusa do simulador na oferta Trabalhou. `app/ponto/tests/test_resolver_f1a.py:861`
-
-```diff
---- a/app/colaboradores/services/calendario.py
-+++ b/app/colaboradores/services/calendario.py
-@@ -216,7 +216,7 @@
-                     _, marcos, pausas = _marcos_do_dia(colaborador, d['data'], carga=carga)
-                     flips, novas, erro = simular_trabalhou(colaborador, d['data'], marcos, pausas, agora=agora,
-                                                           batidas=batidas_janela)
--                veto = erro
-+                veto = ''
-                 if not veto:
-                     veto = motivo_que_barra_ato_humano(
-                         colaborador, d['data'], outros_dias=[b.timestamp for b, _ in flips] + [b.timestamp for b in novas],
-```
-
-### M131
-
-Deve falhar o teste que exige devolver a recusa da relavra sem gravar. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:872`
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -630,9 +630,7 @@
-                         recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
-                                               ato_humano=True, no_atomic_do_ato=True)
-                     except RuntimeError as erro:
--                        # D45: a recusa da relavra desfaz o ato e chega ao envelope.
--                        transaction.set_rollback(True)
--                        return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': [str(erro)]}
-+                        raise
-         # BUG 120: `objeto_id` e INTEIRO. Dia sem celula nao tem id, e a
-         # identidade vai no texto -- passar 'colab:data' aqui derrubava a
-         # escrita inteira pelo savepoint (ver core/observ.py::evento).
-```
-
-### M136
-
-Deve falhar o teste que exige conferir os dias de turno julgados, inclusive os distintos da data civil da batida. `app/ponto/tests/test_resolver_f1a.py:1071`
-
-```diff
---- a/app/ponto/services/flip_batida.py
-+++ b/app/ponto/services/flip_batida.py
-@@ -43,10 +43,8 @@
- 
-     if data_turno is None:
-         return 'Batida fora do universo de apuração.'
--    if dias_julgados is None:
--        dias_julgados = julgar_evento_da_batida(batida).dias
-     return motivo_que_barra_ato_humano(
--        colaborador, data_turno, outros_dias=(batida.timestamp, *dias_julgados),
-+        colaborador, data_turno, outros_dias=(batida.timestamp,),
-         conferir_f6=True, memo=memo)
- 
- 
-```
-
-### M143
-
-Deve falhar o teste que exige o reaproveitamento das consultas de fechamento por competência. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1220`
-
-```diff
-diff --git a/app/colaboradores/services/calendario.py b/app/colaboradores/services/calendario.py
---- a/app/colaboradores/services/calendario.py
-+++ b/app/colaboradores/services/calendario.py
-@@ -995,7 +995,7 @@
-                                          if _oferta_conhecida else None)
-     # C19 também consome TT11. Só as duas telas carregam a apresentação depois de ler TT11.
-     if com_resolver_f1a and _oferta_conhecida:
--        _ligar_resolver_f1a(colaborador, dias, hoje, agora, _perguntas_f1a, carga=_carga, memo_fechos=memo_fechos)
-+        _ligar_resolver_f1a(colaborador, dias, hoje, agora, _perguntas_f1a, memo_fechos=memo_fechos)
- 
-     # Resumo real do período
-     resumo = {
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2034,8 +2034,7 @@
-             competencias.setdefault(competencia_do_fato(colaborador, fato), fato)
-     # Memo apenas da leitura corrente. Guardar as fontes por competência,
-     # e não a resposta composta: outro fato do mesmo ato pode ter TXT.
--    if memo is None:
--        memo = {}
-+    memo = {}
-     fontes = {}
-     for comp in competencias:
-         chave = ('fontes', empresa_id, colaborador.pk, *comp)
-```
-
-### M145
-
-Deve falhar o teste que exige o registro da recusa de GET pelo envelope de resposta. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1263`
-
-```diff
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -227,10 +227,7 @@
-     from escala.models import EscalaColaborador, FolgaCalendario
-     volta_padrao = reverse('colaboradores:vincular')
-     if request.method != 'POST':
--        resp = resposta_acao(request, ok=False, msg='Método não permitido.', volta_padrao=volta_padrao,
--                             corpo_html='Método não permitido.', recusas=[{'colab': cid}])
--        resp.status_code = 405
--        return resp
-+        return HttpResponse(status=405)
-     if not tem_acao(request.user, 'editar_escalas'):  # J3: mesmo juiz do vincular_escala
-         resp = resposta_acao(request, ok=False, msg='Sem permissão para editar escalas.', volta_padrao=volta_padrao,
-                              corpo_html='Sem permissão para editar escalas.', recusas=[{'colab': cid}])
-```
-
----
-
-Os 14 mutantes passaram na verificação de aplicação com `git apply --check --recount` e na compilação em memória dos arquivos indicados nos diffs. Execução dos testes e confirmação independente do hash [nao verificado]. [nao verificado]
-
-Conteúdo de `r.md` entregue na resposta em cumprimento da regra de somente leitura.
-
-## 22/12 06:28 · sessao 7caf39f41c21 · - · - · origem=Ronald (tmux)
-
-M123, M125, M126, M136 e M145 permanecem vivos. Os cinco diffs enviados passaram em `git apply --check --recount`. Compilação integral e execução dos testes [nao verificado]. [nao verificado]
-
-- M123 — `app/ponto/tests/test_resolver_f1a.py:1071`
-- M125 — `app/ponto/tests/test_resolver_f1a.py:844`
-- M126 — `app/ponto/tests/test_resolver_f1a.py:861`
-- M136 — `app/ponto/tests/test_resolver_f1a.py:1071`
-- M145 — `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1263`
-
-## 22/12 06:28 · sessao e9d13c13facc · - · - · origem=Ronald (tmux)
-
-### M99
-
-Deve falhar `test_trabalhou_avulso_refaz_competencia_com_txt`, que exige o rejulgamento da célula (`app/ponto/tests/test_resolver_f1a.py:790`, asserção em `:346`).
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -624,7 +624,7 @@
-                 competencias.setdefault(competencia_do_fato(colaborador, instante), _so_a_data(instante))
-             if any(competencia_entregue(empresa_id, *comp) for comp in competencias):
-                 for dia_turno in sorted(dias_de_turno):
--                    julgar_celula(colaborador, dia_turno, apply_=True, forcar=True, ato_humano=True)
-+                    pass
-                 for dia in competencias.values():
-                     try:
-                         recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
-```
-
-### M100
-
-Deve falhar `test_trabalhou_avulso_refaz_competencia_com_txt`, que exige a relavra mensal (`app/ponto/tests/test_resolver_f1a.py:790`, asserção em `:348`).
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -626,13 +626,7 @@
-                 for dia_turno in sorted(dias_de_turno):
-                     julgar_celula(colaborador, dia_turno, apply_=True, forcar=True, ato_humano=True)
-                 for dia in competencias.values():
--                    try:
--                        recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
--                                              ato_humano=True, no_atomic_do_ato=True)
--                    except RuntimeError as erro:
--                        # D45: a recusa da relavra desfaz o ato e chega ao envelope.
--                        transaction.set_rollback(True)
--                        return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': [str(erro)]}
-+                    pass
-         # BUG 120: `objeto_id` e INTEIRO. Dia sem celula nao tem id, e a
-         # identidade vai no texto -- passar 'colab:data' aqui derrubava a
-         # escrita inteira pelo savepoint (ver core/observ.py::evento).
-```
-
-### M106
-
-Deve falhar `test_trabalhou_avulso_refaz_competencia_com_txt`, que exige a recusa do lote sobre competência exportada (`app/ponto/tests/test_resolver_f1a.py:801`).
-
-```diff
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -3630,7 +3630,7 @@
-     for data in sorted(set(datas)):
-         r = _vc(colaborador=colab, data=data, veredito=veredito, autor=request.user,
-                 tipo_ausencia=(request.POST.get('tipo_ausencia') or None), request=request, motivo=motivo,
--                ato_humano=veredito == 'trabalhou' and len(datas) == 1)
-+                ato_humano=veredito == 'trabalhou')
-         if r['ok']:
-             oks.append('%s: %s' % (data.strftime('%d/%m'), '; '.join(r['acoes']) or 'nada a escrever'))
-             datas_aviso.update(r['datas_aviso_abono'])
-```
-
-### M109
-
-Deve falhar `test_trabalhou_avulso_refaz_competencia_com_txt`, que exige a relavra no atomic do ato (`app/ponto/tests/test_resolver_f1a.py:815`).
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -628,7 +628,7 @@
-                 for dia in competencias.values():
-                     try:
-                         recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
--                                              ato_humano=True, no_atomic_do_ato=True)
-+                                              ato_humano=True, no_atomic_do_ato=False)
-                     except RuntimeError as erro:
-                         # D45: a recusa da relavra desfaz o ato e chega ao envelope.
-                         transaction.set_rollback(True)
-```
-
-### M131
-
-Deve falhar `test_trabalhou_e_flip_devolvem_recusa_da_relavra_sem_gravar`, que exige a tradução da exceção em recusa (`app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:872`).
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -630,9 +630,7 @@
-                         recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
-                                               ato_humano=True, no_atomic_do_ato=True)
-                     except RuntimeError as erro:
--                        # D45: a recusa da relavra desfaz o ato e chega ao envelope.
--                        transaction.set_rollback(True)
--                        return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': [str(erro)]}
-+                        raise
-         # BUG 120: `objeto_id` e INTEIRO. Dia sem celula nao tem id, e a
-         # identidade vai no texto -- passar 'colab:data' aqui derrubava a
-         # escrita inteira pelo savepoint (ver core/observ.py::evento).
-```
-
-Aplicação e compilação aguardam validação consolidada pelo agente principal. [nao verificado]
-
-_6441 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6444 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
