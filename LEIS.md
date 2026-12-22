@@ -605,6 +605,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `HOMOLOGA-11-CAUSAS-2212-0102` (aval de 22/12, causa das diferencas entre o holerite e o TXT da comp 11; sem lei nova)
 - `CODEX-LEITURA-ATE-0215-2212-0106` (aval de 22/12, excecao com hora marcada a REGRA-DO-TETO-CB1B-2212-0001: leitura no Codex ate 02:15; sem lei nova)
 - `TETO-PAUSA-BATIDA-2212-0110` (corte de 22/12 com ! do motor so para o teto da pontualidade na pausa por duracao batida; aplica L-093 e L-032, sem lei nova)
+- `QUEIMA-OPUS-2212-0140` (corte de 22/12, conduta com prazo ate 23/12 18:00: ate 5 verificadores opus em paralelo, que tambem conferem laudo; sem lei nova)
 
 ## CORTES que viraram lei
 
