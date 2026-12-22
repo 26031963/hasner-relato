@@ -1,7 +1,575 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 09:34** · publicado em **22/12/2026 09:35** (UTC-3)
+> Ultima resposta processada: **22/12/2026 10:40** · publicado em **22/12/2026 10:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 10:40 · sessao 61da7a477ca7 · O121 · censo · origem=Code
+
+RESUMO: achado | proximo: rodar as tres sondas na sombra | onde: app/ponto/services/fechamento.py:2358
+
+```python
+# a_origem.py
+import json
+import logging
+import re
+import sys
+import traceback
+from datetime import datetime
+from unittest.mock import patch
+
+from django.contrib.auth import get_user_model
+from django.db import connection, transaction
+from django.test import RequestFactory
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from colaboradores.models import Empresa
+from colaboradores.services.calendario import contexto_calendario
+from escala.alimentacao import vinculos_dos_dias
+from folha.models import ExportacaoDominio
+from folha.export import (
+    classificar_export, competencia_entregue, montar_linhas_export,
+    conteudo_do_txt, validar_layout_dominio, hash_do_txt,
+)
+from folha.fora_da_folha import dias_que_seguram
+from ponto.models import FechamentoMensal
+from ponto.services.declarar_dia import checar_declaracao, declarar_dia
+from ponto.services.fechamento import (
+    motivo_que_barra_ato_humano, recalcular_fechamento_mes,
+)
+from ponto.services.veredito_celula import resolver_horario
+
+AGORA = datetime.fromisoformat("2026-12-22T08:00:00-03:00")
+MES, ANO, EMPRESA = 11, 2026, 2
+
+
+def imprimir(chave, valor):
+    print(chave, json.dumps(valor, default=str, ensure_ascii=False), flush=True)
+
+
+class EscritaInterceptada(BaseException):
+    pass
+
+
+class FalhaRegistrada(BaseException):
+    pass
+
+
+def impedir_log(logger, registro):
+    if registro.exc_info or registro.levelno >= logging.ERROR:
+        raise FalhaRegistrada()
+
+
+class Cerca:
+    def __init__(self):
+        self.consultas = 0
+        self.travas = 0
+        self.estado = None
+        self.foto = None
+        self.ultimo = None
+
+    def __call__(self, execute, sql, params, many, context):
+        verbo = sql.lstrip().split()[0].upper()
+
+        if verbo in ("INSERT", "UPDATE", "DELETE"):
+            alvo = re.match(
+                r'\s*(?:INSERT\s+INTO|UPDATE|DELETE\s+FROM)\s+("[^"]+")',
+                sql, re.I,
+            )
+            self.ultimo = (
+                verbo, alvo.group(1) if alvo else "tabela_indeterminada"
+            )
+            raise EscritaInterceptada()
+
+        if verbo in ("SAVEPOINT", "RELEASE", "ROLLBACK"):
+            return execute(sql, params, many, context)
+
+        if verbo != "SELECT" or many:
+            raise RuntimeError("SQL inesperado")
+
+        self.consultas += 1
+
+        # Somente a aquisição física da trava é substituída.
+        # O registro das travas e as reconferências do escritor permanecem.
+        sql, n = re.subn(
+            r'\s+FOR\s+(?:NO\s+KEY\s+)?UPDATE\b.*$',
+            '', sql, flags=re.I,
+        )
+        self.travas += n
+
+        # Fonte de K6, inclusive a leitura de anotar_vigencia.
+        # folha/export.py:668; folha/models.py:203
+        tabela = connection.ops.quote_name(
+            ExportacaoDominio._meta.db_table
+        )
+        if self.estado is not None and tabela in sql:
+            prefixo = (
+                f'WITH {tabela} AS ('
+                f'SELECT * FROM "juliani".{tabela} '
+                'WHERE NOT (empresa_id = %s AND mes = %s AND ano = %s) '
+                'UNION ALL '
+                f'SELECT * FROM jsonb_populate_recordset('
+                f'NULL::"juliani".{tabela}, %s::jsonb)) '
+            )
+            linhas = [self.foto] if self.estado else []
+            params = (
+                EMPRESA, MES, ANO, json.dumps(linhas)
+            ) + tuple(params or ())
+            sql = prefixo + sql
+
+        return execute(sql, params, many, context)
+
+
+def esta_no_txt(colab, conteudo):
+    # Layout do registro 10. folha/export.py:34,802
+    prefixo = "10" + colab.codigo_dominio.strip().zfill(10)
+    return any(linha.startswith(prefixo) for linha in conteudo.splitlines())
+
+
+def historico():
+    return list(
+        ExportacaoDominio.objects.filter(
+            empresa_id=EMPRESA, mes=MES, ano=ANO,
+        ).order_by("pk").values_list("pk", "conteudo", "hash_sha256")
+    )
+
+
+def montar_foto(empresa):
+    # Mesmas funções e alimentação do gerador.
+    # folha/views.py:201,211,260,281
+    fechamentos = list(recalcular_fechamento_mes(
+        MES, ANO, empresa_id=empresa.pk,
+        somente_leitura=True, retornar_objeto=True,
+        propagar_falha=True, agora=AGORA,
+    ).values())
+
+    abertos = dict(FechamentoMensal.objects.filter(
+        colaborador__empresa=empresa, mes=MES, ano=ANO,
+        status__in=("aberto", "aprovado"),
+    ).values_list("colaborador_id", "turnos_abertos"))
+
+    itens = classificar_export(
+        empresa, MES, ANO, fechamentos=fechamentos,
+        abertos_gravados=abertos,
+    )
+    linhas, entra = montar_linhas_export(
+        empresa, MES, ANO, itens=itens, fechamentos=fechamentos,
+    )
+    if not linhas or validar_layout_dominio(linhas):
+        raise RuntimeError("Foto inicial sem linhas validas")
+
+    return conteudo_do_txt(linhas), set(entra)
+
+
+def tentar(cerca, porta, chamada):
+    cerca.ultimo = None
+    q0 = cerca.consultas
+    try:
+        with transaction.atomic():
+            try:
+                retorno = chamada()
+                # Projeta somente os campos seguros do retorno.
+                if isinstance(retorno, tuple):
+                    saida = {"ok": retorno[0]}
+                else:
+                    saida = {
+                        "ok": retorno["ok"],
+                        "feitos": retorno.get("feitos", []),
+                        "recusados": len(retorno.get("recusados", [])),
+                        "erros": len(retorno.get("erros", [])),
+                    }
+                imprimir("RETORNO", {"porta": porta, **saida})
+                return False
+            finally:
+                transaction.set_rollback(True)
+    except EscritaInterceptada as erro:
+        imprimir("INTERCEPTADA", {
+            "porta": porta,
+            "escrita": cerca.ultimo,
+            "pilha": [
+                (q.filename, q.lineno)
+                for q in traceback.extract_tb(erro.__traceback__)
+                if "/app/" in q.filename
+            ],
+            "retorno": "[nao verificado] interrompida antes do retorno",
+        })
+        return True
+    finally:
+        imprimir("CONSULTAS_ATO", {
+            "porta": porta, "total": cerca.consultas - q0,
+        })
+
+
+def coletar():
+    cerca = Cerca()
+
+    with schema_context("juliani"), transaction.atomic():
+        with connection.cursor() as cur:
+            cur.execute(
+                "SET TRANSACTION ISOLATION LEVEL "
+                "REPEATABLE READ, READ ONLY"
+            )
+            cur.execute("SELECT current_database(), current_schema(), current_user")
+            assert cur.fetchone() == ("sombra", "juliani", "leitor")
+            cur.execute("SHOW transaction_read_only")
+            assert cur.fetchone() == ("on",)
+
+        with connection.execute_wrapper(cerca):
+            empresa = Empresa.objects.get(pk=EMPRESA)
+            admin = get_user_model().objects.filter(
+                is_active=True, is_superuser=True,
+            ).order_by("pk").first()
+            assert admin is not None
+
+            inicial = historico()
+            vigente = competencia_entregue(
+                EMPRESA, MES, ANO, registro=True,
+            )
+
+            # Congela a seleção no estado anterior ao TXT.
+            cerca.estado = False
+            assert not competencia_entregue(EMPRESA, MES, ANO)
+
+            universo = dias_que_seguram(
+                empresa, MES, ANO, hoje=AGORA.date(),
+            )
+            pares = {
+                (cid, dia["data"])
+                for cid, (_, dias) in universo["dias"].items()
+                for dia in dias
+            }
+            assert pares
+            colabs = universo["colabs"]
+
+            imprimir("UNIVERSO", {
+                "empresa": EMPRESA, "dias": len(pares),
+                "pessoas": len({cid for cid, _ in pares}),
+            })
+
+            conteudo, entram = montar_foto(empresa)
+
+            # Quando a sombra já possui TXT vigente, usa o registro real.
+            # Caso contrário, oferece a foto construída em memória à fonte K6.
+            if vigente is None:
+                primeiro = conteudo
+                cerca.foto = {
+                    "id": -1, "empresa_id": EMPRESA,
+                    "mes": MES, "ano": ANO,
+                    "gerado_em": AGORA.isoformat(),
+                    "gerado_por_id": admin.pk,
+                    "nome_arquivo": "sonda.txt",
+                    "conteudo": primeiro,
+                    "hash_sha256": hash_do_txt(primeiro),
+                    "total_linhas": primeiro.count("\n"),
+                    "reexportacao": False,
+                    "invalidada_em": None,
+                    "invalidada_motivo": "",
+                    "substituida_por_id": None,
+                }
+                imprimir("PRIMEIRO_TXT", {
+                    "origem": "memoria", "registro_fisico": False,
+                })
+            else:
+                primeiro = vigente.conteudo
+                imprimir("PRIMEIRO_TXT", {
+                    "origem": "banco", "id": vigente.pk,
+                    "hash": vigente.hash_sha256,
+                })
+
+            candidatos_hora = []
+            candidatos_folga = []
+
+            # Oferta real do Resolver. calendario.py:107-142,365
+            for cid, c in sorted(colabs.items()):
+                if cid in entram or esta_no_txt(c, primeiro):
+                    continue
+
+                contexto = contexto_calendario(
+                    c, {"modo": "competencia", "mes": "11", "ano": "2026"},
+                    agora=AGORA, com_resolver_f1a=True,
+                )
+                for dia in contexto["dias"]:
+                    d = dia["data"]
+                    if (cid, d) not in pares:
+                        continue
+                    for opcao in dia.get("resolver_f1a_opcoes", ()):
+                        if opcao.get("acao") == "validar_hora":
+                            candidatos_hora.append((
+                                cid, d, opcao["alvo"],
+                                bool(opcao.get("aviso")),
+                            ))
+
+            # Juiz do vínculo e fonte única do defeito 6x1.
+            # escala/alimentacao.py:346; escala/models.py:1388
+            vinculos = vinculos_dos_dias(pares)
+            defeitos = {}
+
+            for cid, d in sorted(pares):
+                c = colabs[cid]
+                if cid in entram or esta_no_txt(c, primeiro):
+                    continue
+                ec = vinculos[cid, d]
+                if ec is None:
+                    continue
+                chave = ec.pk, d.year, d.month
+                if chave not in defeitos:
+                    defeitos[chave] = ec.defeito_folga_nao_definida(d)
+                if defeitos[chave]:
+                    previa = checar_declaracao(
+                        colaborador=c, dias=[d], tipo="folga",
+                        ato_humano=True,
+                    )
+                    assert not previa["erros"]
+                    if previa["ok"]:
+                        candidatos_folga.append((cid, d, ec.pk))
+
+            # Prioriza resposta sem confirmação de implausibilidade e
+            # pessoas com menos dias retidos, usando somente IDs e datas.
+            tamanho = {
+                cid: len(dias)
+                for cid, (_, dias) in universo["dias"].items()
+            }
+            candidatos_hora.sort(
+                key=lambda x: (x[3], tamanho[x[0]], x)
+            )
+            candidatos_folga.sort(
+                key=lambda x: (tamanho[x[0]], x)
+            )
+
+            caso = next(
+                ((h, f) for h in candidatos_hora
+                 for f in candidatos_folga if h[0] != f[0]),
+                None,
+            )
+            assert caso is not None, "Caso de origem indisponivel"
+
+            (cid_h, dia_h, pergunta, implausivel), (cid_f, dia_f, ec_id) = caso
+            hora, folga = colabs[cid_h], colabs[cid_f]
+
+            imprimir("CASO", {
+                "hora": {
+                    "id": cid_h, "dia": dia_h, "pergunta": pergunta,
+                    "aviso_implausivel": implausivel,
+                    "dias_retidos": tamanho[cid_h],
+                },
+                "folga": {
+                    "id": cid_f, "dia": dia_f, "ec": ec_id,
+                    "dias_retidos": tamanho[cid_f],
+                },
+                "ambos_fora_do_primeiro": True,
+            })
+
+            cerca.estado = True if vigente is None else None
+            registro = competencia_entregue(
+                EMPRESA, MES, ANO, registro=True,
+            )
+            assert registro is not None
+            imprimir("K6_COM", {"vigente": True, "id": registro.pk})
+
+            for c, dia in ((hora, dia_h), (folga, dia_f)):
+                imprimir("FECHO_HUMANO", {
+                    "id": c.pk, "dia": dia,
+                    "livre": not motivo_que_barra_ato_humano(c, dia),
+                })
+
+            previa = checar_declaracao(
+                colaborador=folga, dias=[dia_f], tipo="folga",
+                ato_humano=True,
+            )
+            assert not previa["erros"]
+            imprimir("PREVIA_FOLGA", {
+                "ok": previa["ok"],
+                "aceitos": previa["aceitos"],
+                "recusados": len(previa["recusados"]),
+            })
+
+            # Mesmo serviço chamado pelo POST do Resolver.
+            # ponto/views.py:3604-3615; veredito_celula.py:261
+            request = RequestFactory().post("/", {
+                "acao_f1a": "validar_hora", "alvo_f1a": pergunta,
+            })
+            request.user = admin
+            escrita_hora = tentar(cerca, "resolver_horario", lambda:
+                resolver_horario(
+                    hora, dia_h, "validar_hora", pergunta, request,
+                )
+            )
+
+            # Porta da declaração avulsa do chat.
+            # ponto/services/declarar_dia.py:163,199,221
+            escrita_folga = tentar(cerca, "declarar_dia", lambda:
+                declarar_dia(
+                    colaborador=folga, dias=[dia_f], tipo="folga",
+                    autor=admin, ato_humano=True,
+                )
+            )
+
+            cerca.estado = None
+            assert historico() == inicial
+
+            imprimir("RESULTADO", {
+                "hora_chegou_a_escrita": escrita_hora,
+                "folga_chegou_a_escrita": escrita_folga,
+                "historico_fisico_igual": True,
+                "primeiro_txt_fisico_existia": vigente is not None,
+                "hora_materializada": "[nao verificado]",
+                "folga_materializada": "[nao verificado]",
+                "ambos_no_segundo_txt": "[nao verificado]",
+                "preservacao_na_reexportacao_real": "[nao verificado]",
+                "consultas": cerca.consultas,
+                "travas_fisicas_interceptadas": cerca.travas,
+            })
+
+        transaction.set_rollback(True)
+
+    print("VEREDITO ACHADO origem_parcial PRONTO_integral=[nao verificado]")
+    print("FIM", flush=True)
+
+
+try:
+    with patch.object(timezone, "now", return_value=AGORA), \
+            patch.object(logging.Logger, "handle", impedir_log):
+        coletar()
+except BaseException as erro:
+    print("ERRO", type(erro).__name__, file=sys.stderr)
+    for q in traceback.extract_tb(erro.__traceback__):
+        print(f"{q.filename}:{q.lineno}", file=sys.stderr)
+    raise SystemExit(1) from None
+```
+
+```python
+# b_portas.py
+import json
+import logging
+import re
+import sys
+import traceback
+from collections import Counter, defaultdict
+from datetime import datetime
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from colaboradores.models import Empresa, Colaborador
+from colaboradores.services.calendario import contexto_calendario
+from chamados.services.tarefa_do_dia import ADMIN, carga_da_tarefa, porta_da_tarefa
+from chamados.services.validacao import entrega_que_barra_a_validacao
+from chamados.models import PerguntaDisputa
+from escala.alimentacao import vinculos_dos_dias
+from escala.models import EscalaColaborador, FolgaCalendario
+from escala.folgas import (
+    previa_folgas, meses_da_foto_do_calendario,
+    datas_que_o_calendario_manda, alcance_calendarios_de_folga,
+)
+from folha.models import ExportacaoDominio
+from folha.export import competencia_entregue
+from folha.fora_da_folha import dias_que_seguram
+from ponto.models import Justificativa
+from ponto.services.declarar_dia import checar_declaracao
+from ponto.services.fechamento import motivo_que_barra_ato_humano
+from ponto.services.par_relampago_na_lista import pendentes
+
+AGORA = datetime.fromisoformat("2026-12-22T08:00:00-03:00")
+MES, ANO = 11, 2026
+FATIA = "1/3"
+PENDENTES = "2/3+3/3"
+
+
+class FalhaRegistrada(BaseException):
+    pass
+
+
+def impedir_log(logger, registro):
+    if registro.exc_info or registro.levelno >= logging.ERROR:
+        raise FalhaRegistrada()
+
+
+def imprimir(chave, valor):
+    print(chave, json.dumps(valor, default=str, ensure_ascii=False), flush=True)
+
+
+class FonteTXT:
+    """Substitui somente as linhas da tabela de TXT da competência 11."""
+
+    def __init__(self, empresas):
+        self.estado = False
+        self.consultas = 0
+        self.leituras_txt = 0
+        self.registros = [
+            {
+                "id": -emp.pk, "empresa_id": emp.pk,
+                "mes": MES, "ano": ANO,
+                "gerado_em": AGORA.isoformat(),
+                "nome_arquivo": "sonda.txt",
+                "conteudo": "", "hash_sha256": "0" * 64,
+                "total_linhas": 0, "reexportacao": False,
+                "invalidada_em": None,
+                "invalidada_motivo": "",
+                "substituida_por_id": None,
+            }
+            for emp in empresas
+        ]
+
+    def __call__(self, execute, sql, params, many, context):
+        verbo = sql.lstrip().split()[0].upper()
+        if verbo in ("SAVEPOINT", "RELEASE", "ROLLBACK"):
+            return execute(sql, params, many, context)
+
+        if verbo != "SELECT" or many or re.search(
+            r"\bFOR\s+(?:NO\s+KEY\s+)?UPDATE\b", sql, re.I,
+        ):
+            raise RuntimeError("Escrita ou trava inesperada na leitura")
+
+        self.consultas += 1
+
+        # K6 consulta esta tabela; anotar_vigencia também.
+        # folha/export.py:698; folha/models.py:203
+        tabela = connection.ops.quote_name(
+            ExportacaoDominio._meta.db_table
+        )
+        if tabela in sql:
+            self.leituras_txt += 1
+            prefixo = (
+                f'WITH {tabela} AS ('
+                f'SELECT * FROM "juliani".{tabela} '
+                'WHERE NOT (mes = %s AND ano = %s) '
+                'UNION ALL '
+                f'SELECT * FROM jsonb_populate_recordset('
+                f'NULL::"juliani".{tabela}, %s::jsonb)) '
+            )
+            linhas = self.registros if self.estado else []
+            params = (
+                MES, ANO, json.dumps(linhas)
+            ) + tuple(params or ())
+            sql = prefixo + sql
+
+        return execute(sql, params, many, context)
+
+
+def motivo_publicavel(texto):
+    # Só publica razões de fecho reconhecíveis, sem transportar texto livre,
+    # nomes, respostas de perguntas ou conteúdo de chamados.
+    if not texto:
+        return "sem impedimento publicado" [nao verificado]
+
+    texto = str(texto).lower()
+    for trecho, categoria in (
+        ("trancad", "competencia_trancada"),
+        ("holerite", "holerite_publicado"),
+        ("guarda_competencia", "GUARDA_COMPETENCIA"),
+        ("entregue", "competencia_entregue"),
+        ("exportad", "competencia_exportada"),
+        ("sem vinculo", "sem_vinculo"),
+        ("ja e folga", "folga_existente"),
+        ("gerido por calendario", "folga_gerida_por_calendario"),
+        ("mais de", "teto_antiguidade"),
+        ("competencia fechada", "competencia_fechada"),
+        ("competência fechada", "competencia_fechada"),
+ 
+
+[truncado em 20000 de 56479 caracteres]
 
 ## 22/12 09:34 · sessao 721cafbae4fe · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1151,11 +1719,4 @@ RESUMO: verde | proximo: aplicar V2 com registro das respostas pela sessao | ond
 
 Economia efetiva de Codex e carga da VM: [nao verificado].
 
-## 22/12 07:57 · sessao 5e410598d201 · - · - · origem=Ronald (tmux)
-
-- Item (1) cura os dois vermelhos anteriores. A triagem exige sidecar de verificador Codex e SHA correspondente, e o censo exige processo vivo do wrapper. `bin/disjuntor.py:1701-1708,1952-1969`, `bin/hook_stop_fila1.py:867-907`.
-- O censo lê decisões, referências e perguntas cortadas por Ronald. A conferência de aval continua exigindo recibo Codex. O merge preserva B3 e APROVA-DIFF. `bin/disjuntor.py:3203-3229,3595-3683,3883-3941,2490-2559,2654-2694`.
-- **Vermelho adicional:** o hook aceita abrir o agente, mas impede que o verificador grave decisões em `logs/<OBRA>/`. Só o verificador final pode gravar seu laudo. Bash não é julgado nessa porta, porém a definição do agente proíbe essa escrita. A sessão pode registrar a decisão recebida no handback. `bin/disjuntor.py:2697-2711,2748-2787,4167-4195`, `.claude/agents/verificador.md:2-8`, `CLAUDE.md:213-239`.
-- Preservar também a verificação final Codex nas obras de mão dupla, conforme CODEX-ASSUME. `.claude/skills/cura-e-selos/SKILL.md:54-57`.
-
-_6472 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6473 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
