@@ -1001,6 +1001,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 23:55 colhido O121 construtor_t6/r.rc (23:51 rc=0): nove vermelhos curados (7 cenarios, 2 catracas), nenhuma porta nova; commit 8cc12ce5a so na copia. Comp 11 x gabarito: 319 no TXT, 203 no gabarito, 142 pares iguais; divergentes 0025 75, 0200 32, 0243 71, 8069 82, 8792 22, 0284/0251/0286 10 (so no holerite); 15 linhas do gabarito sem par de nome
 - 03:23 DIA-DA-BATIDA-JUIZ-UNICO: fatos4_comp12b (sonda em prod, so leitura): nos 5 dias medidos (727 25/11; 922 15/12 e 20/12; 220 19/12; 474 17/12) a batida da hora prevista de saida, depois da meia-noite, ficou no dia seguinte: 727 26/11 00:00 (previsto 00:00), 922 16/12 07:09 e 21/12 07:05 (previsto 07:00), 220 20/12 07:00 (previsto 06:00), 474 18/12 01:00 (previsto 01:00). O turno fecha antes da hora e o dia sai furo. Hipotese, a conferir no DIFF da jgb3 (comp 12) antes de por na lista do DP: e a classe da DIA
 - 04:21 colhido INTERVALO-PRE-ASSINALADO-CONTRATO leitura_diff_teto1/r.rc (04:19 rc=0): o portao do aval passou (9 pessoas, so 8069, so para baixo); a meta de 797 nao: 813 min, por 15,86 min de col87 13/12 e col865 21/11. Quatro dos dez dias da 11 sao feriado, fora por texto do aval. Nos outros a guarda exata nao se prova lendo; sonda na sombra roda a funcao real e anota a linha (guarda_dos_dias)
+- 12:06 colhido O121 recorte_mut_j3/r.rc (12:06 rc=1): 84 de 84 rodados, 83 mortos; o rc 1 e so o M141, mutante invalido (mesma regra, erro de encoding no import). Faltam para o Pronto a (b), (c), (d) e o ensaio da origem na sombra
+- 12:06 colhido SELOS-LENTOS-CENSO-300 construtor_pouso/r.rc (12:06 rc=0): 254,84 s -> 86,59 s medidos pelo construtor, 53 casos e 65 mutantes; conferido por mim que nenhum corpo de caso ou mutante mudou; commit 1544c84b2. Espera o construtor_rc para juntar e medir com a VM vazia
+- 12:04 colhido PORTA-MEDE-A-QUE-VAI-SAIR oito_da_01/roteiro/r.rc (12:03 rc=0): roteiro lido inteiro por mim (comando e juiz reais, transacao so leitura com rollback, foto antes e depois, so colNNN); gravado em logs/sombra/oito_da_01.py e armado atras do ensaio da O121
+- 12:03 DIA-DA-BATIDA-JUIZ-UNICO: opus final APROVADO na arvore aa92ce331 (final/laudo_ud5b.md), bloqueio 0; ele refez a conta do DIFF nas 1.960 linhas. POUSO armado (pouso_ud5), atras da RESOLVER-F1 e da PORTA; os 7 itens da fila no BACKLOG (DIA-ULTIMO-DIA-SALDO, ESMERIL-ULTIMO-DIA)
 - 12:00 colhido DIA-DA-BATIDA-JUIZ-UNICO diff_ud5/r.rc (11:45 rc=1): impacto.txt IDENTICO ao da ud4, pessoa por pessoa; rc 1 e o esperado (as 4 do contador caem na lista FORA do compara.py). Comp 11: so col43 +236,30, col789 +235,05, col924 +255,89, col985 +211,53, todas em 20/11. Comp 10: so col599 +91,68 no noturno. Comp 12: ninguem. So contador, zero minuto: col592 e col900 (10), col362 e col369 (11). Condicao do aval V3 cumprida. Colhido 14 min depois: a pasta da sonda_a1, escrita no mesmo minuto, o tirou da lista do juiz
 - 12:00 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: releitura final na arvore que pousa, 64ee36752 -> opus verificador (final/laudo_ud5b.md)
 - 11:59 colhido OITO-DA-01-TEM-DONO-V2-2212-1155 r.rc (11:59 rc=0): conferencia VERDE, recibo gravado; roteiro pedido ao Codex (oito_da_01/roteiro). A rodada fica atras do ensaio da O121
@@ -17461,6 +17465,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**22/12 12:04:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ecd2ef11af (637 car., na trilha privada)
 
 **22/12 11:43:40 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:512842df68 (1387 car., na trilha privada)
 

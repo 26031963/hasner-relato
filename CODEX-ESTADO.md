@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 12:03** · publicado em **22/12/2026 12:04** (UTC-3)
+> Ultima resposta processada: **22/12/2026 12:06** · publicado em **22/12/2026 12:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 12:06 · sessao c867c03202f4 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
+
+RESUMO: verde | proximo: certificacao pelo Code e opus verificador na VM vazia | onde: bin/tests/test_suite_pouso_na_pista.sh:1126
+
+## Inventário e tempo
+
+| Medida | Antes | Depois |
+|---|---:|---:|
+| Casos verdes | 53 | 53 |
+| Mutantes mortos | 65 | 65 |
+| Tempo local | 254,84 s | **86,59 s** |
+| Rc | 0 | 0 |
+
+Inventário original na BASE, linhas 879-888 e 1034-1216. Inventário entregue em `bin/tests/test_suite_pouso_na_pista.sh:976,1181,1404`.
+
+- Referência fornecida pelo anexo x_2, 239 s.
+- Medição local com quatro núcleos disponíveis. Carga de um minuto antes da cura, 4,48 → 15,41. Depois da cura, 12,72 → 7,58.
+- Economia local medida de 168,25 s. Cumprimento na VM vazia [nao verificado].
+
+## Cura
+
+- Até quatro trabalhadores, com fixture, HOME, TMPDIR e resultados próprios (`:109-144,1112-1143`).
+- Conferência de nomes, cardinalidade, vereditos individuais e rc dos trabalhadores (`:1117-1175,1404`).
+- Certificador original restaurado por unidade. Os 12 mutantes posteriores a `sha_do_log_ignorado` morreram pelo critério original (`:144,987-996,1350-1404`).
+- Guarda subreaper responsável pela coleta dos descendentes e limpeza da raiz (`:12-99`).
+
+## RED do próprio selo
+
+Mutações executadas em cópias temporárias descartadas.
+
+| Mutante introduzido | Resultado | Onde |
+|---|---|---|
+| Trocar o rc esperado de `caso_rota` de 0 para 99 | Rc 1, caso vermelho | `:479` |
+| Retornar antes de lançar `caso_rota` | Rc 1, 52 vereditos de 53 | `:1130` |
+| Matar o trabalhador com SIGKILL após publicar seu veredito | Rc 1, trabalhador rc 137 | `:1142` |
+
+**Limpeza medida:** SIGTERM, rc 143, 16 descendentes observados. SIGKILL, rc -9, 13 descendentes observados. Ambas terminaram com zero descendentes observados vivos e zero pastas temporárias restantes (`:12-99`).
+
+Diff restrito a `bin/tests/test_suite_pouso_na_pista.sh`. `bash -n` e `git diff --check` passaram. HEAD permaneceu na BASE informada.
+
+LEI-AKITA: origem=bin/tests/test_suite_pouso_na_pista.sh:976,1181, testemunha=conferencia dos vereditos:1146, RED=falha/omissao/morte do trabalhador, quem-mais-le=bin/suite_impacto_host.sh:46-59, bin/volta_intermediaria.sh:16-32, bin/regua.sh:138-146, juizes novos=0, padrao=test_suite_motivo.sh:28-50 e test_codex_n_vagas.sh:31-111.
 
 ## 22/12 12:03 · sessao f0c6985df0c5 · PORTA-MEDE-A-QUE-VAI-SAIR · leitura · origem=Code
 
@@ -2763,230 +2805,4 @@ RESUMO: verde | proximo: gravar conferencia e seguir o censo | onde: app/docs/CO
 
 4. **Nada precisa voltar ao chat agora.** Os itens (1) a (5) continuam compatíveis com as regras vigentes. Qualquer delta fora do Pronto exige `PAREI !`. `LEIS.md:160-161`, `CORTES.md:783,1079-1087`, `CLAUDE.md:193-196`, `bin/codex_pergunta.sh:963`, `bin/disjuntor.py:3686-3696`.
 
-## 22/12 08:15 · sessao 854072ad06e7 · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
-
-RESUMO: bloqueia 1 | proximo: resolver o Pronto do V2 e fechar o brief com os leitores omitidos | onde: app/ponto/services/fechamento.py:1273
-
-## 1. Conferência do desenho
-
-O argumento cabe na chamada existente de `parear_turnos`. A alimentação externa cabe na função comum aos dois montadores. A anotação de classe sem valor satisfaz a declaração exigida pelo selo e preserva o caráter `sob_demanda`. `app/ponto/motor_calculo_v2.py:559-562,832`, `app/ponto/services/fechamento.py:342`, `app/ponto/tests/test_s5b_porta_unica.py:1219-1224,1668-1669`.
-
-O bloqueio remanescente é o Pronto. O dado fornecido em x_3 aponta outros dois colaboradores, col362 e col369, com delta zero de minutos e alteração de `turnos_abertos`. Esse campo possui derivação e gravação próprias. A ocorrência em PROD está [nao verificado]. `app/ponto/services/fechamento.py:1273-1278,1420`.
-
-## 2. Leitores
-
-**Motor e composição**
-
-- app/ponto/motor_calculo_v2.py:586 -- muda -- adapta os turnos produzidos pelo pareador.
-- app/ponto/motor_calculo_v2.py:3175 -- muda -- geometria do 12x36 e suas subclasses.
-- app/ponto/motor_calculo_v2.py:3323 -- muda -- geometria do partido quando alcançar a guarda da pausa.
-- app/ponto/motor_calculo_v2.py:3634 -- muda -- geometria do comercial.
-- app/ponto/motor_calculo_v2.py:3977 -- muda -- geometria do plantão.
-- app/ponto/motor_calculo_v2.py:2740 -- muda -- recebe os períodos, anomalias e intervalos.
-- app/ponto/motor_calculo_v2.py:3356 -- muda -- cálculo mensal do partido.
-- app/ponto/motor_calculo_v2.py:3747 -- muda -- cálculo mensal do comercial.
-- app/ponto/motor_calculo_v2.py:989 -- nao muda -- pareamento auxiliar fora do aval desta fatia.
-- app/ponto/services/fechamento.py:342 -- muda -- chamada do montador por fatia.
-- app/ponto/services/fechamento.py:413 -- muda -- apuração pelo motor alimentado.
-- app/ponto/services/fechamento.py:991 -- muda -- consumidor da apuração na folha.
-- app/ponto/services/fechamento.py:1065 -- nao muda -- cálculo separado das órfãs.
-- app/ponto/services/espelho.py:1224 -- muda -- consumidor da apuração no espelho.
-- app/ponto/services/espelho.py:1242 -- nao muda -- cálculo separado sem vigência.
-- app/ponto/selecao_periodo.py:39 -- nao muda -- geometria com motor sem alimentação externa.
-- app/ponto/turnos.py:1960 -- nao muda -- juiz já recebe a última batida do universo.
-- app/core/regua_cct.py:484 -- nao muda -- transcrição da régua da fatia.
-- app/core/espelho_verdade.py:84 -- nao muda -- registro textual.
-
-**Folha, TXT, tela, PDF e app**
-
-- app/folha/views.py:204 -- muda -- TXT recebe rubricas calculadas em leitura.
-- app/folha/views.py:209 -- nao muda imediatamente -- carimbo do TXT lê `turnos_abertos` gravados.
-- app/ponto/services/fechamento.py:2172 -- muda -- leitura mensal deriva novamente fora da guarda.
-- app/ponto/views.py:1017 -- muda -- detalhe mensal online.
-- app/ponto/views.py:1278 -- muda -- botão Recalcular.
-- app/ponto/views.py:1506 -- muda -- leitura do fechamento individual.
-- app/ponto/services/espelho.py:396 -- muda -- geometria dos dias em aberto.
-- app/ponto/services/espelho.py:1302 -- muda -- autoridade comum do espelho.
-- app/ponto/services/espelho.py:1323 -- muda -- montagem dos dias.
-- app/ponto/views.py:162 -- muda -- tela administrativa.
-- app/api/views.py:818 -- nao muda -- API v1 devolve encaminhamento.
-- app/api/views.py:1314 -- muda -- montador mensal do app.
-- app/api/views.py:1346 -- muda -- API do espelho v2.
-- app/api/views.py:1964 -- muda -- espelho usado pela tela de justificativas.
-- app/colaboradores/services/ficha.py:201 -- muda -- ficha e horas do colaborador.
-- app/colaboradores/services/calendario.py:688 -- muda -- geometria para classificação dos dias abertos.
-- app/relatorios/pdf_espelho.py:241-244 -- muda -- PDF mensal e informacional recebem o espelho.
-- app/relatorios/cartao_pela_celula.py:65 -- muda -- totais provenientes de `fechamento_lido`.
-- app/relatorios/cartao_pela_celula.py:338 -- nao muda imediatamente -- recorte proveniente de DiaPago lavrado.
-- app/relatorios/cartao_pela_celula.py:351 -- nao muda imediatamente -- contagem mensal de abertos gravada.
-- app/relatorios/views.py:570-571 -- muda -- extrato parcial lê abertos do espelho.
-- app/relatorios/views.py:559 -- nao muda imediatamente -- rubricas do extrato vêm da lavratura.
-- app/folha/services/rescisao.py:104 -- muda -- coletor do cartão da rescisão.
-- app/folha/porta_export.py:77 -- muda -- compara competência apurada com DiaPago.
-- app/folha/porta_export.py:540 -- muda -- medição do portão lê o espelho.
-- app/folha/services/ranking_he.py:213 -- muda -- leitura online individual.
-- app/ponto/services/autorizacao_he_periodo.py:96 -- muda -- apuração usada na comparação da autorização de HE.
-- app/ponto/services/dias_em_aberto.py:115 -- muda -- passivo de dias em aberto pelo coletor do PDF.
-- app/ponto/services/cxr_na_lista.py:78 -- muda -- retrato de cadastro x realidade.
-- app/ponto/services/he_pendente_lavrado.py:86 -- muda -- retrato das pontas pendentes.
-
-**Eventos, crons e comandos**
-
-- app/ponto/services/fechamento.py:573,580 -- muda -- recálculo da frota.
-- app/ponto/services/fechamento.py:2228,2263 -- muda -- recálculo mensal por evento.
-- app/ponto/services/fechamento.py:2304 -- muda -- lavra de efeito mensal no ato.
-- app/ponto/services/fechamento.py:2357 -- muda -- recálculo na revisão.
-- app/ponto/registro_batida.py:276,419,446 -- muda -- salvamento, revisão e exclusão de batida.
-- app/ponto/portas/celula.py:1411,1577 -- muda -- eventos e lavra da célula.
-- app/ponto/portas/celula.py:1493 -- muda -- geração de células que agenda fechamento.
-- app/colaboradores/services/vinculo.py:1073,1176 -- muda -- alteração de vínculo que agenda mensal.
-- app/ponto/portas/he.py:250,549 -- muda -- decisão e revogação de HE.
-- app/chamados/services/validacao.py:636,853 -- muda -- validações com recálculo.
-- app/chamados/reconciliador.py:1760 -- muda -- efeito mensal do reconciliador.
-- app/chamados/services/foto_e4b.py:78,339 -- muda -- efeito e fotografia mensal.
-- app/ponto/portas/regen_exportada.py:286 -- muda -- recálculo pela porta existente de regeneração.
-- app/escala/folgas.py:788,839 -- muda -- comparação anterior/posterior das folgas corrigidas.
-- app/config/crons.py:467,671 -- muda -- geração de células e cartório, quando produzem evento de recálculo.
-- app/config/crons.py:438 -- muda -- scores com leitura mensal em `app/inteligencia/management/commands/calcular_scores.py:91`.
-- app/config/crons.py:1696 -- muda -- retrato de HE pendente.
-- app/config/crons.py:1923 -- muda -- retrato de cadastro x realidade.
-- app/config/crons.py:643 -- nao muda -- vigia dominical monta motor próprio.
-- app/config/crons.py:694 -- nao muda -- esmeril monta motor próprio.
-- app/ponto/management/commands/recalcular_fechamento.py:130 -- muda -- comando do escritor.
-- app/ponto/management/commands/lavrar_dias_pagos.py:108 -- muda -- backfill da lavratura.
-- app/folha/management/commands/simular_folha.py:123,130 -- muda -- recálculo e leitura para simulação.
-- app/pautas/management/commands/pauta_pago_x_devido_exportada.py:125 -- muda -- cálculo do devido.
-- app/ponto/services/diff_frota.py:84,87 -- muda -- comparação em memória.
-- app/ponto/management/commands/apurar_furo_da_exportada.py:111 -- muda -- apuração geométrica para o furo.
-- app/ponto/management/commands/plano_b_no_dinheiro.py:110 -- muda -- espia cálculo do escritor.
-- app/ponto/management/commands/folga_que_sumiu.py:70 -- muda -- espia cálculo do escritor.
-- app/ponto/management/commands/desvio_o68b.py:94 -- muda -- espia cálculo do escritor.
-- app/ponto/management/commands/diff_reclassificar_partido.py:194,256 -- muda -- calcula pelos regimes comparados.
-- app/ponto/management/commands/celula_veredito_velho.py:176 -- muda -- recálculo da frota.
-- app/ponto/management/commands/medir_p95_juiz_unico.py:62 -- muda -- mede recálculo da frota.
-- app/ponto/management/commands/aplicar_09_corte_b.py:143 -- nao muda -- guarda geométrica própria.
-- app/ponto/management/commands/aplicar_09_corte_b.py:230 -- muda -- caminho de recálculo, condicionado à guarda vigente.
-- app/ponto/management/commands/vigiar_motor_autoridade.py:58,65 -- nao muda -- ambos os lados do vigia usam motor sem o provedor.
-- app/ponto/management/commands/diff_calculador.py:150 -- muda -- lê autoridade do período.
-- app/ponto/management/commands/diff_calculador.py:382 -- nao muda -- segunda montagem destinada à classe.
-- app/ponto/management/commands/diff_janela_he.py:59 -- muda -- autoridade do período.
-- app/ponto/management/commands/aplicar_09_he_intra.py:87 -- muda -- autoridade do período.
-- app/ponto/management/commands/e6_oraculo.py:182,334 -- muda -- comparação pelo espelho.
-- app/ponto/management/commands/e6_piso_autopsia.py:66 -- muda -- comparação pelo espelho.
-- app/relatorios/management/commands/vinculo_do_dia_divergentes.py:68 -- muda -- mede o espelho.
-- app/relatorios/management/commands/pdf_x_espelho_divergentes.py:73,92 -- muda -- mede PDF e espelho.
-- app/relatorios/management/commands/diff_pdf_x_espelho.py:75-76 -- muda -- mede PDF e espelho.
-- app/relatorios/management/commands/cartao_x_txt_divergentes.py:63 -- muda -- mede o cartão.
-- app/relatorios/management/commands/diff_extrato_parcial.py:68 -- nao muda -- medidor com motor próprio.
-- app/ponto/management/commands/diff_espelho_alimentacao.py:58 -- nao muda -- medidor com motor próprio.
-- app/scripts/medir_custo_frota_razao.py:58 -- muda -- leitura em memória do escritor.
-- bin/diff_o118_col221.py:16 -- muda -- leitura em memória do escritor.
-- bin/r5_idempotencia_frota.py:117 -- muda -- recálculo para aferir idempotência.
-
-**Leitores diretos do gravado**
-
-- app/ponto/services/dia_pago.py:645,882,952 -- nao muda imediatamente -- somas e linhas previamente lavradas.
-- app/folha/export.py:832,903 -- nao muda imediatamente -- caminhos que consultam fechamentos gravados.
-- app/folha/retrato_folha.py:1299,1567 -- nao muda imediatamente -- retrato do gravado.
-- app/folha/services/vigia_pausa.py:116 -- nao muda imediatamente -- lê fechamentos existentes.
-- app/folha/services/ranking_he.py:111 -- nao muda imediatamente -- ranking sobre gravado.
-- app/folha/services/rescisao.py:104 -- nao muda imediatamente nas rubricas lavradas -- o coletor usa o modo parcial do cartão.
-- app/ponto/services/gestao_he.py:278 -- nao muda imediatamente -- gestão lê a soma de DiaPago.
-- app/colaboradores/services/detalhe.py:115 -- nao muda imediatamente -- fechamento gravado.
-- app/relatorios/views.py:76,147 -- nao muda imediatamente -- relatórios sobre mensal gravado.
-- app/inteligencia/resumo.py:36 -- nao muda imediatamente -- histórico mensal gravado.
-- app/inteligencia/management/commands/gerar_alertas.py:132 -- nao muda imediatamente -- HE gravada.
-- app/ponto/views.py:1104,1161 -- nao muda imediatamente -- listagens sobre fechamentos existentes.
-
-**Leitores diretos em testes, além das catracas** [nao verificado]
-
-- app/ponto/tests/test_teto_pareamento_motor.py:22,32,41 -- nao muda -- monta períodos sem o fato externo.
-- app/ponto/tests/test_motor_plantao_24x48.py:34 -- nao muda -- montagem isolada.
-- app/ponto/tests/test_motor_pula_intra.py:23,30,38 -- nao muda -- montagem isolada.
-- app/ponto/tests/test_bug100_intra_da_autoridade.py:182 -- nao muda -- contrato dos três valores.
-- app/ponto/tests/test_s125_selecao_periodo.py:26,29 -- nao muda -- mede geometria isolada.
-- app/ponto/tests/test_o68b_papel_da_ata_no_motor.py:112,126,161,191,472,573,661 -- nao muda -- chamadas sem o novo fato.
-- app/ponto/tests/test_premarcacao_sem_marcos.py:71,121,140,203,271,293,489,498,580 -- nao muda -- chamadas com geometria fornecida pelas fixtures.
-- app/ponto/tests/test_composicao_de_fatias_e_total.py:86,104,127,165,197,284 -- nao muda -- composição com motores simulados e argumento opcional.
-- app/ponto/tests/test_feriado_um_juiz.py:109,374,1109,1169,1253 -- nao muda -- apuração e substituições de teste sem o fato novo.
-- app/ponto/tests/test_feriado_um_juiz_porta.py:410,1084,1185 -- muda -- interceptações da apuração real que encaminham kwargs.
-- app/ponto/tests/test_ramo2_heranca_vao.py:142,160,183,248,334,361,392,398,417,522,743,758,837,841,937,958,977 -- nao muda -- testes da geometria e herança com entradas existentes.
-- app/ponto/tests/test_ramo2b_c2u_export.py:16 -- nao muda -- apuração sem fatias.
-- app/ponto/tests/test_razao_sobra_fechamento.py:143 -- nao muda -- substituição aceita `**kw`.
-- app/ponto/tests/test_razao_sobra_c11_sem_banco.py:271 -- nao muda enquanto o stub estiver fora da chamada -- aceita somente posicionais.
-- app/ponto/tests/test_carimbo_da_convencao.py:9 -- nao muda -- origem declarada do carimbo.
-- app/ponto/tests/test_he_pendente_identity_map.py:53 -- nao muda -- contador de consultas de célula na pilha.
-- app/ponto/tests/test_o116_lavratura_le_o_dia_do_motor.py:140 -- nao muda -- verifica composição do mapa de jornada.
-- app/escala/tests/test_contract_juiz_escala.py:81,249 -- nao muda -- autoridade responsável pelo vínculo.
-- app/folha/tests/test_e4_parte5_dinheiro.py:124 -- nao muda -- predicado cadastral sob vigilância.
-- app/ponto/tests/feriado_um_juiz_mutantes.py:408,857 -- nao muda na execução sobre a base histórica -- mutante possui assinatura restrita.
-
-**Omissões de x_2:** todos os leitores acima além dos treze caminhos enumerados no brief e dos montadores externos de sua seção 2. As omissões de maior alcance são o calendário, ficha, rescisão, justificativas do app, autorização de HE, retratos de HE/CXR, `fechamento_lido`, comandos de DIFF e leitores da lavratura. `app/colaboradores/services/calendario.py:688`, `app/folha/services/rescisao.py:104`, `app/api/views.py:1964`, `app/ponto/services/autorizacao_he_periodo.py:96`, `app/ponto/services/fechamento.py:2172`.
-
-Há uma correção importante na afirmação de paridade de x_2. Mesmo com os dois montadores alimentados, a apuração online, DiaPago lavrado e a contagem de abertos gravada podem estar temporalmente defasados. `app/relatorios/cartao_pela_celula.py:338-386`, `app/folha/views.py:204-210`.
-
-## 3. Escritores
-
-**Atributos do motor, em produção**
-
-- app/ponto/services/fechamento.py:159 -- injeta `_turnos_na_virada` temporariamente.
-- app/ponto/services/fechamento.py:365,381 -- substitui e restaura células na geometria da virada.
-- app/ponto/services/fechamento.py:987-988 -- alimenta células e ausências na fatia da folha.
-- app/ponto/services/fechamento.py:1063-1064 -- alimenta o motor das órfãs.
-- app/ponto/services/espelho.py:1191-1193 -- alimenta células, folgas e ausências.
-- app/ponto/services/espelho.py:1205,1214,1217 -- alimenta memos do previsto e intervalo.
-- app/ponto/services/esmeril_espelho.py:196 -- alimenta ausências integrais.
-- app/relatorios/management/commands/diff_extrato_parcial.py:67 -- alimenta ausências integrais.
-- app/ponto/management/commands/diff_espelho_alimentacao.py:54-57 -- alimenta células, folgas e ausências.
-- app/ponto/management/commands/aplicar_09_corte_b.py:140-141 -- alimenta vínculo e células.
-- app/ponto/management/commands/plano_b_no_dinheiro.py:101 -- substitui `calcular_mes` para inspeção.
-- app/ponto/management/commands/folga_que_sumiu.py:64 -- substitui `calcular_mes` para inspeção.
-- app/ponto/management/commands/diff_reclassificar_partido.py:155,227 -- substitui `calcular_mes` nos regimes comparados.
-- app/ponto/management/commands/desvio_o68b.py:88 -- substitui `calcular_mes` para inspeção.
-- app/ponto/management/commands/aplicar_09_he_intra.py:105,107,120 -- substitui e restaura método da classe durante a medição.
-
-O novo escritor será o ponto posterior à montagem da fatia. Na cópia o ponto ainda é apenas uma chamada de callback. As portas `exige_memos` atualmente estão nos próprios montadores. `app/ponto/services/fechamento.py:342,986`, `app/ponto/services/espelho.py:1190`.
-
-**Gravação do resultado**
-
-- app/ponto/services/fechamento.py:1192,1198 -- obtém ou cria o mensal.
-- app/ponto/services/fechamento.py:1215-1365 -- deriva os campos mensais do resultado composto.
-- app/ponto/services/fechamento.py:1385 -- persiste pelo `save`.
-- app/ponto/services/fechamento.py:1405-1433 -- persiste os campos calculados pelo `update`.
-- app/ponto/services/fechamento.py:1450 -- entrega o mesmo resultado à lavra de DiaPago.
-- app/ponto/services/fechamento.py:1513 -- entrega o resultado à lavra da versão `oraculo`.
-- app/ponto/services/dia_pago.py:394-395 -- substitui atomicamente as linhas da versão lavrada.
-- app/ponto/services/dia_pago.py:761,763 -- atualiza o furo apurado pela porta específica.
-- app/ponto/services/fechamento.py:1273 -- deriva separadamente `turnos_abertos`.
-
-A guarda vigente contempla apenas 09/2026. O caminho de leitura guardada devolve o mensal gravado, salvo o tratamento específico de coleta de furos. `app/ponto/services/fechamento.py:39-53,792-810`.
-
-## 4. Selos e catracas
-
-- app/ponto/tests/test_s5b_porta_unica.py:926-940 -- vermelho se a atribuição externa detectada ficar sem `exige_memos` anterior para o objeto.
-- app/ponto/tests/test_s5b_porta_unica.py:942-956 -- vermelho se o nome alimentado estiver ausente de `MEMOS_DO_MOTOR`.
-- app/ponto/tests/test_s5b_porta_unica.py:985-989 -- vermelho se a lista de `de_init` mudar.
-- app/ponto/tests/test_s5b_porta_unica.py:1121-1151 -- vermelho se o dono deixar de ler o memo declarado.
-- app/ponto/tests/test_s5b_porta_unica.py:1219-1224 -- vermelho se o motor recém-construído já possuir `ultima_batida` declarada como `sob_demanda`.
-- app/ponto/tests/test_s5b_porta_unica.py:1668-1669,1746-1764 -- vermelho se a escrita externa detectada usar nome ausente da superfície da classe. A anotação sem valor é reconhecida.
-- app/ponto/tests/test_composicao_de_fatias_e_total.py:51-64 -- vermelho se uma exigência indiscriminada de memos reais rejeitar os motores simulados usados na composição.
-- app/core/tests/test_medida_turno_do_par.py:259,496,522,552 -- vermelho se mudar a identidade ou contagem das chamadas registradas. Acrescentar somente o kwarg preserva a contagem.
-- app/core/tests/test_medida_turno_do_par.py:290,298 -- vermelho se crescerem as ocorrências B1 registradas.
-- app/ponto/tests/test_contract_no_batida_date.py:297,331-342,430-435 -- vermelho se nascer ou desaparecer ocorrência registrada sem ajuste correspondente.
-- app/ponto/tests/test_selo_chokepoint_escrita.py:344-353 -- vermelho se ultrapassar o teto de consultas ou alterar a contagem de `on_commit`.
-- app/core/tests/test_selo_performance.py:160,171,260,356-361 -- vermelho se as rotas ultrapassarem os tetos de 17, 24 e 55 consultas, respectivamente.
-- app/colaboradores/tests/test_e4cal_l1_calendario_le_o_d4.py:52,232-237 -- vermelho acima de 63 consultas na fixture.
-- app/ponto/tests/test_he_pendente_identity_map.py:116-125 -- vermelho se voltar consulta de célula por dia pelo vínculo já alimentado.
-- app/ponto/tests/test_tripwire_b5j_universo_de_apuracao.py:206-217 -- vermelho se aparecer universo cru ou crescer o contador de cópias do universo.
-- app/ponto/tests/test_tripwire_bocais_apuracao.py:14,29-34 -- vermelho se variar a contagem de consultas cruas nos bocais vigiados.
-- app/ponto/tests/test_contract_juiz_turno.py:37-49 -- vermelho se aparecer resposta própria à pergunta já julgada pela autoridade.
-- app/ponto/tests/test_contract_juiz_batida.py:329-335,355-375 -- vermelho se mudar a superfície registrada das portas do motor.
-- app/ponto/tests/test_contract_no_inline_turno_pairing.py:59-79 -- vermelho se nascer pareamento paralelo.
-- app/ponto/tests/test_s3_leitor_nao_chama_motor.py:234-278 -- vermelho se surgir leitor novo do motor ou ficar lista obsoleta.
-- app/ponto/tests/test_o116_lavratura_le_o_dia_do_motor.py:104-160 -- vermelho se a lavra perder o mapa de jornada ou a composição por mescla.
-- app/ponto/tests/test_selo_turnos_abertos_gravados.py:68-128 -- vermelho se o coletor substituir indevidamente a autoridade gravada ou surgir segunda derivação mensal.
-- app/ponto/tests/test_selo_gravado_um_escritor_em_lote.py:85-103 -- vermelho se aparecer escritor m
-
-[truncado em 20000 de 24467 caracteres]
-
-_6481 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6482 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
