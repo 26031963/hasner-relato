@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 05:29** · publicado em **22/12/2026 05:29** (UTC-3)
+> Ultima resposta processada: **22/12/2026 05:31** · publicado em **22/12/2026 05:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 05:31 · sessao a614777a9e79 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · verificador · origem=Code
+
+RESUMO: verde | proximo: abrir construtor f1 sobre a t11 da O121 | onde: app/docs/RELATO.md:997
+
+## 1. Reconferência de x_4 contra x_5
+
+| Item | Resultado |
+|---|---|
+| D1 | Atendido. Exceção exclusiva da folga, preservando a F6 dos demais casos. `app/chamados/services/materializacao.py:885-892,1067-1069` |
+| D2/D3 | Atendidos. Contexto avulso, autoridade existente, veto antes do carimbo, ordem das travas e releitura explicitados. `app/chamados/services/validacao.py:214-229,758-817`, `app/ponto/services/declarar_dia.py:197-221` |
+| ARQUIVOS | Atendido. As duas entradas solicitadas foram incluídas. `app/chamados/services/acoes_disputa.py:19-32`, `app/chamados/views.py:514-534` |
+| RED | Atendido. Itens 9–14 incorporam as provas solicitadas, inclusive a repetição do clique. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1212-1240`, `app/chamados/services/validacao.py:788-789` |
+| PRONTO | Atendido. Incorpora deploy, smoke real, recontagem, lista para a dona, Cadastro x Realidade e O246. `app/docs/BACKLOG.md:1683,1726,2993` |
+| Escritores | Os quatro sítios conferem na BASE. `app/chamados/services/validacao.py:165`, `app/ponto/services/declarar_dia.py:221`, `app/escala/folgas.py:478`, `app/ponto/services/veredito_celula.py:218` |
+
+**Ajustes exclusivamente de redação**, resolvíveis no próprio brief:
+
+- Em D2, substituir “com o mesmo ato_humano que o chamador ja passa” por “com o contexto avulso definido em D2/D3”. O parágrafo acrescentado já estabelece essa obrigação. `app/chamados/services/validacao.py:214-229,758-761`
+- Completar CASO-DE-ORIGEM com “competência [nao verificado]”. `app/chamados/services/validacao.py:526-528`
+- Completar o censo dos escritores com “encerramento pela porta canônica `app/chamados/models.py:3724`”.
+- Nas referências aos anexos fornecidos, corrigir “aval x_2” para “aval x_1” e “corte x_6” para “corte x_7”. `app/docs/PROMPTS.md:4179,4184`
+
+## 2. Competência entregue
+
+**DECIDIDO PELA LEI L-113 e pelo corte GERAR-TXT-NAO-FECHA-2112-1140.**
+
+O corte contém o `!` para o gravado da pessoa atingida pelo ato individual do admin em mês com TXT gerado e não trancado. A L-113 sustenta essa autorização e preserva as proteções aplicáveis. `app/docs/PROMPTS.md:4179`, `app/docs/LEIS.md:160-161`
+
+A BASE confirma a distinção:
+
+- K6 identifica TXT vigente. `app/folha/export.py:668-706`
+- O ato individual consulta tranca, holerite próprio e GUARDA_COMPETENCIA. `app/ponto/services/fechamento.py:2007-2046`
+- A declaração avulsa de folga já utiliza essa autoridade. `app/ponto/services/declarar_dia.py:109-117`
+
+O aval posterior x_1 preserva o veto de competência. Sua aplicação deve seguir a autoridade vigente para esse ato, conforme o rito de decisão de escopo pela lei escrita. O aceite individual está coberto e o caminho genérico continua sujeito ao K6. `CLAUDE.md:209-215`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1212-1240`
+
+**Perguntas de lei novas: zero.** `CLAUDE.md:197-207`
+
+## 3. Abertura
+
+O PODE-EMITIR e o pouso do cb1 estão registrados. A construção dependente da O121, com uma fatia e duas voltas, está autorizada. O B3 da DIA ordena o merge. `app/docs/RELATO.md:2,8-10,93,997,1000,1074`, `CLAUDE.md:273-282`
+
+Restam a implementação e as provas do construtor e do verificador, inclusive os dois POSTs, Central, encerramento das irmãs e idempotência. `app/chamados/services/fio.py:537,970-981`, `app/chamados/juizes.py:1615-1640`
+
+Resultados dos RED, recontagem das 291, incidência da escala infratora e smoke real [nao verificado].
+
+**Pode abrir o construtor.** `app/docs/RELATO.md:997`
 
 ## 22/12 05:29 · sessao 249ec946de58 · - · - · origem=Ronald (tmux)
 
@@ -2162,147 +2210,4 @@ Esse lote cru não tem produtor na porta de produção atualmente identificada. 
 
 Medida na sombra reservada à sessão posterior. Nenhum arquivo alterado.
 
-## 22/12 04:19 · sessao 8f82df674484 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: achado | proximo: conferir o carimbo de elegibilidade dos dois dias da comp 12 | onde: app/ponto/motor_calculo_v2.py:1153
-
-**O portão do DIFF passou. A meta financeira ficou 15,86 minutos aquém da lista.** O dado permite explicar quatro exclusões por feriado. As outras oito dependem de fatos que os anexos não apresentam. `app/docs/CORTES.md:955-957`, `x_4_regua.txt:1-20`.
-
-## 1. Os 12 dias que não caíram
-
-| Comp. | Colaborador | Dia | Queda esperada (min) | Causa |
-|---|---|---|---:|---|
-| 12 | col87 | 13/12 | 5,54 | Domingo, sem HE. Guarda efetiva [nao verificado]. `app/ponto/motor_calculo_v2.py:1161-1201` |
-| 12 | col865 | 21/11 | 10,30 | Borda de feriado. Guarda efetiva [nao verificado]. `app/ponto/motor_calculo_v2.py:1179` |
-| 11 | col87 | 25/10 | 4,66 | Domingo, sem HE. Elegibilidade [nao verificado]. `app/ponto/motor_calculo_v2.py:1074-1078` |
-| 11 | col87 | 27/10 | 58,33 | Trabalhado lavrado inferior ao da lista. Elegibilidade [nao verificado]. `app/ponto/motor_calculo_v2.py:1398` |
-| 11 | col87 | 30/10 | 60,62 | Mesmo caso, com intrajornada indenizada. Guarda efetiva [nao verificado]. `app/ponto/motor_calculo_v2.py:3672-3692` |
-| 11 | col87 | 31/10 | 63,85 | Mesmo caso. Guarda efetiva [nao verificado]. `app/ponto/motor_calculo_v2.py:3672-3692` |
-| 11 | col87 | 15/11 | 4,74 | **Feriado.** HE 100% de feriado registrada. `app/ponto/motor_calculo_v2.py:1179-1180` |
-| 11 | col327 | 15/11 | 50,40 | **Feriado.** Mesma exclusão. `app/ponto/motor_calculo_v2.py:1179-1180` |
-| 11 | col522 | 02/11 | 14,93 | **Feriado.** Mesma exclusão. `app/ponto/motor_calculo_v2.py:1179-1180` |
-| 11 | col865 | 22/10 | 15,91 | Trabalhado lavrado inferior ao da lista. Guarda efetiva [nao verificado]. `app/ponto/motor_calculo_v2.py:1398` |
-| 11 | col865 | 19/11 | 14,76 | Borda de feriado. Guarda efetiva [nao verificado]. `app/ponto/motor_calculo_v2.py:1179` |
-| 11 | col933 | 20/11 | 3,18 | **Feriado.** Mesma exclusão. `app/ponto/motor_calculo_v2.py:1179-1180` |
-
-Dados da tabela em `x_5_dias_que_nao_cairam.txt:1-12` e `x_4_regua.txt:2-20`.
-
-### O que o código prova
-
-- **Feriados.** As quatro datas têm a rubrica específica de HE de feriado e constam do calendário nacional do código. O aval exclui expressamente esses dias. A primeira guarda efetivamente acionada durante a execução permanece [nao verificado]. `app/core/views_config.py:119-121`, `app/ponto/motor_calculo_v2.py:1041`, `app/docs/CORTES.md:955`.
-- **Borda de feriado.** A guarda consulta o próprio dia da jornada. Estar na véspera ou no dia seguinte ao feriado é insuficiente para excluir a cura. `app/ponto/motor_calculo_v2.py:1035-1041`, `app/ponto/motor_calculo_v2.py:1179`.
-- **Domingo.** O domingo pode ser dia previsto. A folga é julgada pelo vínculo e pela escala. Inclusive col522 em 13/12 teve redução de 13,68 minutos, conforme x_3. `app/ponto/motor_calculo_v2.py:1066-1078`, `app/ponto/motor_calculo_v2.py:2862-2870`.
-- **Janela de HE.** O teto inclui `minutos_fora_janela` no trabalhado real. A existência de cauda também é compatível com a cura. `app/ponto/motor_calculo_v2.py:1158`, `app/ponto/motor_calculo_v2.py:1398-1400`.
-- **Tolerância.** Atua na formação das pontas, antes do teto. Uma alteração de tolerância é desnecessária para reduzir uma pontualidade positiva mediante o novo teto. `app/ponto/motor_calculo_v2.py:2392-2396`, `app/ponto/motor_calculo_v2.py:1385-1413`.
-
-### Hipóteses para os oito restantes
-
-As guardas que ainda precisam ser verificadas são:
-
-- Quantidade de períodos, FT, pausa efetivamente descontada e pré-assinalação. `app/ponto/motor_calculo_v2.py:1161-1169`.
-- Divergência entre as pontas do turno do juiz e o período financeiro. `app/ponto/motor_calculo_v2.py:1170-1177`.
-- DNA sem modo livre, célula ausente, geradora divergente ou pausa fixa naquele dia. `app/ponto/motor_calculo_v2.py:1181-1201`.
-- Composição de fatias por vínculo, que apura cada fatia antes de concatenar seus períodos. `app/ponto/services/fechamento.py:413-440`.
-
-A ocorrência individual de qualquer dessas hipóteses é [nao verificado].
-
-O caminho O73 do calculador pode dispensar uma nova aplicação do teto, pois recebe as pontas financeiras já julgadas pelo motor. Contudo, a sonda x_8 lê o resultado do motor pelo fechamento e pelo `DiaPago`. Portanto, esse desvio do calculador não explica o DIFF apresentado. `app/ponto/calculador/regras.py:235-236`, `app/ponto/calculador/regras.py:289-305`, `app/ponto/services/dia_pago.py:197-210`.
-
-### O que distingue os vizinhos
-
-Os quatro vizinhos têm resultados compatíveis precisamente com a dedução da pausa cadastrada:
-
-| Vizinho | Teto líquido (min) | 8069 após a cura (min) |
-|---|---:|---:|
-| col87 05/12 | 39,06 | 39,06 |
-| col87 09/11 | 0,00 | 0,00 |
-| col327 10/11 | 48,43 | 48,43 |
-| col522 21/10 | 0,95 | 0,95 |
-
-`x_2_lista.txt:3,34,38,92`, `x_5_dias_que_nao_cairam.txt:13-16`, `app/ponto/motor_calculo_v2.py:1398-1413`.
-
-Os 12 dias compartilham a classificação BATIDA e o excesso calculado pela sonda antiga. Nenhuma guarda exclusiva comum aos 12 pode ser identificada pelos campos fornecidos. [nao verificado]
-
-## 2. Quanto é devido nos dois dias da comp 12?
-
-A regra do aval determina o teto líquido para pausa por duração, batida e descontada, desde que o dia seja elegível. `app/docs/CORTES.md:954-955`.
-
-| Conta em minutos | col87 — 13/12 | col865 — 21/11 |
-|---|---:|---:|
-| Previsto informado pela lista | 500,00 | 480,00 |
-| Pausa cadastrada | 70,00 | 60,00 |
-| Trabalhado informado | 423,3327 | 419,3741 |
-| Teto bruto | 76,67 | 60,63 |
-| Teto líquido | **6,67** | **0,63** |
-| 8069 atual | 12,21 | 10,93 |
-| Redução condicionada à elegibilidade | **5,54** | **10,30** |
-
-`x_2_lista.txt:93,96`, `x_5_dias_que_nao_cairam.txt:1-2`, `app/ponto/motor_calculo_v2.py:1398-1405`.
-
-No col87, a indenização de 11,4577 minutos coincide ainda com `70 − 58,5423`, reforçando a hipótese de pausa batida reconhecida pelo motor. `x_2_lista.txt:93`, `x_5_dias_que_nao_cairam.txt:1`, `app/ponto/motor_calculo_v2.py:3672-3688`.
-
-**Se os dois dias satisfazem o predicado do aval, o devido é o da lista.** Se incidem numa exclusão legítima, permanece o valor atual. A elegibilidade concreta dos dois dias é [nao verificado].
-
-## 3. Cabe no mesmo teto?
-
-Se houver uma recusa indevida dentro de `_pausa_duracao_para_teto`, o ajuste cabe no sítio autorizado. O calculador já recebe a duração decidida pelo motor e empresta o mesmo método de teto. `app/ponto/motor_calculo_v2.py:1380-1384`, `app/ponto/calculador/alimentacao.py:335-337`, `app/ponto/calculador/regras.py:116,297-302`.
-
-Para decidir isso, falta a captura, por dia, de:
-
-- `prev`, `pausa_duracao_teto_min`, `minutos_trabalhados`, `minutos_fora_janela` e pontas antes do rateio. `app/ponto/motor_calculo_v2.py:1375-1405`.
-- Períodos normais, FT, turnos do juiz, `intra_descontada`, DNA, vínculo e janelas cadastradas. `app/ponto/motor_calculo_v2.py:1161-1201`.
-
-A necessidade de corrigir outro trecho do motor é [nao verificado]. O aval limita o trabalho a uma volta. `app/docs/CORTES.md:961`.
-
-**Frase para a lista do DP enquanto faltar essa confirmação:**
-
-> Comp. 12 — col87, 13/12, e col865, 21/11. Mantidos respectivamente 12,21 e 10,93 minutos na 8069. A lista preliminar projetava 6,67 e 0,63 minutos. Diferença de 15,84 minutos pendente de comprovação da elegibilidade à cura autorizada. [nao verificado]
-
-## 4. Os 27 fechamentos ausentes
-
-A exclusão ocorre **antes do laço de colaboradores**. `recalcular_fechamento_mes` seleciona `universo_da_competencia` e o restringe aos IDs solicitados. `app/ponto/services/fechamento.py:749-753,854`.
-
-O predicado exclui quem tem `situacao='desligado'` e:
-
-- `data_demissao` anterior ao início da competência da própria empresa, ou
-- `data_demissao` nula.
-
-`app/ponto/services/fechamento.py:559-566`, `app/colaboradores/services/desligamento.py:39-48`, `app/ponto/janelas.py:66-69`.
-
-A guarda de competência também pode excluir apurações, porém na cópia ela abrange somente setembro de 2026. As exceções são propagadas quando `propagar_falha=True`, como na sonda. `app/ponto/services/fechamento.py:39-53,792,1561-1569`.
-
-**Consulta mínima**, para os IDs de x_6:
-
-```python
-Colaborador.objects.filter(pk__in=ids).values(
-    'pk', 'situacao', 'data_demissao',
-    'empresa_id', 'empresa__dia_inicio_competencia',
-)
-```
-
-Comparar cada demissão com `janela_fechamento(mes, 2026, empresa)[0]`. A causa individual dos 27 pares é [nao verificado].
-
-Esse predicado independe de qualquer campo alterado pela cura. `app/ponto/services/fechamento.py:563`, `app/ponto/motor_calculo_v2.py:1409-1413`.
-
-## 5. Portão do aval e meta financeira
-
-**Portão verde para os pares efetivamente comparados.** Na comp 12, os nove colaboradores que mudaram foram col87, col137, col255, col522, col865, col885, col933, col1058 e col1059. Só atraso e saída antecipada diminuíram, ambos compondo a 8069. `x_3_comparacao.txt:1-2`, `x_4_regua.txt:1`, `app/folha/export.py:416,465-466`.
-
-| Medida | Minutos |
-|---|---:|
-| 8069 original nos 58 dias da lista | 2.266,96 |
-| Redução esperada | 1.469,94 |
-| Saldo esperado | 797,02 |
-| Redução diária medida | 1.454,08 |
-| **Saldo efetivo nos 58 dias** | **812,88** |
-| Redução somada pelos campos mensais | 1.454,40 |
-
-`x_2_lista.txt:59-116`, `x_3_comparacao.txt`, `x_4_regua.txt:1-10`.
-
-O mensal arredonda cada rubrica a duas casas decimais de hora. A diferença entre a redução diária e mensal é de 0,32 minuto, compatível com esse arredondamento. `app/ponto/services/fechamento.py:1268-1269`.
-
-**A meta de 797 minutos não foi atingida.** Mesmo a margem máxima de arredondamento dos nove campos mensais alterados, 5,40 minutos, é inferior à diferença de 15,86 minutos. `app/docs/CORTES.md:962`, `app/ponto/services/fechamento.py:1268-1269`.
-
-Leitura exclusivamente da cópia e dos anexos. Sem alterações de arquivos.
-
-_6406 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6407 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
