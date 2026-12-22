@@ -1,7 +1,251 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 21:51** · publicado em **21/12/2026 21:51** (UTC-3)
+> Ultima resposta processada: **21/12/2026 21:53** · publicado em **21/12/2026 21:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 21:53 · sessao 3cf4ce34e8f8 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+bloqueia 1 | fila 1
+
+**Bloqueio 1 — O executor aceita uma morte por motivo alheio como mutante morto.** Os mutantes `handoff-lista-rele` e `handoff-proximo-rele` aceitam `rc=124` como prova de releitura do FIFO. Qualquer atraso que esgote o timeout produz exatamente o diagnóstico aceito, inclusive antes da primeira leitura. O executor aceita esse diagnóstico mesmo acompanhado de outras falhas. A propriedade de conferir o motivo da morte fica incompleta justamente nas execuções paralelizadas. (`bin/tests/test_hook_stop_borda.sh:233-239,638-642,693-696`, `bin/handoff_sessao.sh:36-43`, `CLAUDE.md:167-171`)
+
+## 1. Censo e identidade
+
+Conferência integral por reconstrução em memória da versão anterior a partir de x_1.
+
+| Elemento | Antes | Depois |
+|---|---:|---:|
+| Casos | 18 | 18 |
+| Controles | 18 | 18 |
+| Mutantes | 46 | 46 |
+| Total | 82 | 82 |
+
+- Hash reconstruído da base: `5ac35eb78ffe492c0abc1b0ccac8184cb2d0e5ce`.
+- Hash da cópia atual: `c3e990431fbeadc84035057ab42cb0fb89aa5368`.
+
+Ambos coincidem com os identificadores dos blobs de x_1. Os nomes, corpos dos casos, asserções, arquivos, âncoras, substituições e associações dos mutantes foram preservados. Foram acrescentadas 46 expressões de motivo esperado e alterado o executor dos controles e mutantes. (`bin/tests/test_hook_stop_borda.sh:40-605,608-642,662-772`)
+
+A associação independente desses blobs aos commits completos está [nao verificado]. [nao verificado]
+
+## 2. Esperas e prazos
+
+| Espera proposital | Individual antes | Individual depois | Referência |
+|---|---:|---:|---|
+| Caso, controle, `borda-sem-trava`, `prazo-cala` | 5 s cada | 5 s cada | `bin/tests/test_hook_stop_borda.sh:269-282,703-710` |
+| `borda-sem-prazo` | 20 s | 20 s | `bin/tests/test_hook_stop_borda.sh:274,707` |
+| Dois mutantes do FIFO | 30 s cada | 30 s cada | `bin/tests/test_hook_stop_borda.sh:233,693-696` |
+| `trava-presa-na-queda` | 12 × 5 s | 12 × 5 s | `bin/tests/test_hook_stop_borda.sh:90-119,718-722` |
+| Caso, controle e dois mutantes da coleta | 1 s cada | 1 s cada | `bin/tests/test_hook_stop_borda.sh:579-604,761-768` |
+
+O prazo normal da borda permanece em 5 s. (`bin/hook_stop_fila1.py:1081-1096`)
+
+A soma nominal das esperas passa de 164 s sequenciais para uma parcela sobreposta de aproximadamente 60 s. A duração efetiva está [nao verificado]. (`bin/tests/test_hook_stop_borda.sh:664-666,922-934`)
+
+Demais limites preservados:
+
+- `chaves`: 30 s para a morte no `diz` e 60 s para a exceção. (`bin/tests/test_hook_stop_borda.sh:111,118`)
+- `b3`: 60 s por fase, três fases. (`bin/tests/test_hook_stop_borda.sh:248-249`)
+- `trava` livre e `limpeza`: 20 s. (`bin/tests/test_hook_stop_borda.sh:280,291`)
+- `prova`, `porta` e `handoff`: 60 s. (`bin/tests/test_hook_stop_borda.sh:324-326,343,360`)
+- Teto da bateria: 300 s. (`bin/suite_impacto_host.sh:18-28,47-48`)
+
+## 3. Veredito dos filhos
+
+| Ocorrência | Veredito |
+|---|---|
+| Filho do executor morto por sinal ou com rc diferente de zero | Falha |
+| Resultado ausente, ilegível, inválido ou arquivo irregular | Falha |
+| Controle com rc diferente de zero | Falha |
+| Âncora ausente, montagem ou sintaxe inválida | Falha |
+| Mutante sobrevivente | Falha |
+| Mutante com rc 1 e diagnóstico esperado | Morto |
+
+Conferido em `bin/tests/test_hook_stop_borda.sh:608-642,876-895`.
+
+A última condição contém o bloqueio descrito acima. A coincidência textual do diagnóstico pode aceitar uma causa alheia.
+
+**Fila 1 — Fragilidade anterior ao diff.** Os 58 Stops intermediários de `casos_borda` têm seus retornos ignorados. Um Stop morto nesse trecho pode conservar a contagem esperada de avisos e deixar o caso verde. (`bin/tests/test_hook_stop_borda.sh:48,60-61`)
+
+## 4. Isolamento
+
+| Recurso | Conferência |
+|---|---|
+| Pasta, cwd, resultado e saída | Exclusivos por execução. `bin/tests/test_hook_stop_borda.sh:645-659,857-873` |
+| BACKLOG, RELATO, trilha, TSV e trava | Derivados da raiz temporária do caso. `bin/hook_stop_fila1.py:25-34,1070-1096` |
+| Estado e travas do disjuntor e orçamento | Derivados da mesma raiz. `bin/disjuntor.py:138-140,210-211,375-402`, `bin/hook_stop_fila1.py:1048-1049,1317-1327` |
+| FIFO e fotografia do handoff | FIFO próprio e `TMPDIR` exclusivo. `bin/tests/test_hook_stop_borda.sh:223-234,649-650`, `bin/handoff_sessao.sh:21-25` |
+| Escritor do FIFO | `kill` dirigido ao PID obtido por `$!`. `bin/tests/test_hook_stop_borda.sh:229-234` |
+| `HOME` e ambiente herdado | Compartilhados. Alterações de variáveis dos filhos ficam nos respectivos ambientes. `bin/tests/test_hook_stop_borda.sh:36-37,649,869` |
+| Código fonte e base do checador | Leitura compartilhada pelos casos originais. Cópias próprias nos controles e mutantes. `bin/tests/test_hook_stop_borda.sh:609-627,653`, `bin/hook_stop_fila1.py:1832-1834` |
+
+A tabela de processos continua visível dentro do ambiente da bateria. A limpeza seleciona pelo ID da sessão criada para cada execução. O hook também possui consultas globais a `ps` e `/proc`, condicionadas aos caminhos de orçamento e prova. (`bin/tests/test_hook_stop_borda.sh:832-852,868`, `bin/hook_stop_fila1.py:438-465,884-903`)
+
+O handoff consulta configuração Git e executa `git fetch`. A bateria isola a rede. Configuração efetiva do `HOME`, interferência externa e portas em uso estão [nao verificado]. (`bin/handoff_sessao.sh:36-43`, `bin/suite_impacto_host.sh:218-220`)
+
+## 5. Carga
+
+O pico possível é **13 execuções simultâneas**, pois as 12 selecionadas largam antes da primeira execução da fila restante. (`bin/tests/test_hook_stop_borda.sh:664-666,922-934`)
+
+- Vermelho falso por atraso de escalonamento é possível nos timeouts de parede.
+- Verde falso por timeout alheio é possível nos mutantes apontados no bloqueio. [nao verificado]
+- Frequência desses efeitos e duração sob carga inferior a 5 estão [nao verificado]. (`bin/tests/test_hook_stop_borda.sh:233-239,274-281,638-642`)
+
+## 6. Limpeza
+
+TERM e INT têm tratamento explícito. O pai adota órfãos, recolhe os processos da sessão e remove a raiz temporária. (`bin/tests/test_hook_stop_borda.sh:793-855,917-956`)
+
+O teto da bateria envia TERM e concede 5 s antes de KILL. A limpeza dentro dessa janela está [nao verificado]. A bateria possui ainda isolamento de PID e `/tmp` privado. (`bin/suite_impacto_host.sh:47-48,218-220`)
+
+## 7. Consumidores
+
+- A bateria continua enumerando o selo por `test_*.sh` e julgando pelo rc. (`bin/suite_impacto_host.sh:18-67`)
+- A régua continua executando-o e exigindo rc 0. (`bin/regua.sh:138-145`)
+- A volta intermediária preserva a interpretação do rc da bateria. (`bin/volta_intermediaria.sh:16-28`)
+- O selo de processos continua compatível com a ausência de `pgrep`. (`bin/selo_espera_por_processo.sh:35-43`)
+- A mensagem final, rc 0/2 e modo `SO_CASOS` com rc 3 foram preservados. (`bin/tests/test_hook_stop_borda.sh:944-951`)
+
+**Decisão:** pelo PRINCIPIO, devolver a borda1 para sanar o bloqueio do motivo esperado. O problema está no veredito da própria fatia. (`CLAUDE.md:167-171`)
+
+Bateria, duração real, RED-CERTO dinâmico e limpeza observada permanecem [nao verificado], conforme o corte de somente leitura. Nenhum selo ou bateria foi executado.
+
+## 21/12 21:52 · sessao adf50b7526ec · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: recortar os sitios independentes do gb2 e medir a trava antes do pouso | onde: app/ponto/services/fechamento.py:1490
+
+## 1. O fato procede?
+
+**Sim. A leitura do código confirma o rollback do mensal por ausência do dia julgado.** O caminho é o seguinte.
+
+| Etapa | Código |
+|---|---|
+| Motor publica o mapa dos períodos | `app/ponto/motor_calculo_v2.py:3011` |
+| Fechamento compõe e recebe o resultado | `app/ponto/services/fechamento.py:124,991-994` |
+| Abre a transação que abrange mensal e lavraturas | `app/ponto/services/fechamento.py:1103-1105` |
+| Grava o mensal | `app/ponto/services/fechamento.py:1405` |
+| Entrega o resultado à lavratura motor | `app/ponto/services/fechamento.py:1449-1466` |
+| A lavratura pede o dia do período | `app/ponto/services/dia_pago.py:180-181` |
+| Mapa sem resposta levanta `RecusaDeProcedencia` | `app/ponto/services/dia_pago.py:112-119` |
+| O `except` captura a recusa e manda reverter a transação | `app/ponto/services/fechamento.py:1487-1491` |
+
+A lavratura anterior sobrevive porque a recusa antecede o `delete` e o `bulk_create`. O mensal novo é desfeito pela transação externa. (`app/ponto/services/dia_pago.py:180-181,376-378`)
+
+O RED acrescentado pelo gb2 exige mensal de quatro horas, um colaborador processado, motivo publicado e lavratura anterior preservada. O estado inicial do ensaio é de duas horas. A execução formal permanece [nao verificado]. (`app/ponto/tests/test_feriado_um_juiz.py:278-279,615-631`)
+
+### O que o rollback protege
+
+- Falha técnica na primeira lavratura, inclusive falha durante o `bulk_create`. O RED C5 exige a reversão do mensal e a preservação das duas lavraturas. (`app/ponto/tests/test_feriado_um_juiz.py:151-152,327-359`)
+- Atomicidade da revisão administrativa. Com `propagar_falha=True`, uma falha técnica pode desfazer também a revisão da batida e sua trilha. (`app/ponto/services/fechamento.py:1559-1566,2334-2357`; `app/ponto/tests/test_feriado_um_juiz.py:154-160,266-271`)
+- Isolamento do oráculo. Ele já possui savepoint próprio, contagem de recusas de procedência e tratamento distinto para falhas técnicas. (`app/ponto/services/fechamento.py:1493-1546`)
+
+**Há ainda um caminho anterior ao `except` examinado.** A partição da folga trabalhada consulta diretamente `resultado.dia_da_jornada[id(p)]`, e a dobra do feriado chama `_dia_de` durante a composição do mensal. A ausência do dia pode impedir a própria apuração mensal. (`app/ponto/calculador/regras.py:398-427`; `app/ponto/services/fechamento.py:1223-1238`; `app/ponto/services/dia_pago.py:134`)
+
+Esse segundo caminho precisa entrar na medida da trava.
+
+## 2. Cabe curar agora?
+
+**Minha leitura do aval é que o gb2 esgotou sua volta de construção.** O item (4) determina a redução aos sítios sustentáveis ou o encerramento com dívida nomeada diante de novo vermelho. O handback declara vermelho e o próprio brief determina que a falha encontrada em `fechamento.py` seja entregue à junção. (`x_1_construtor_gb2.md`, RESUMO; `x_2_aval_1135.txt`, item 4; `x_3_brief_gb2.md`, D4)
+
+| Caminho | Lei aplicável |
+|---|---|
+| Curar a recusa sem rollback do mensal | Obrigação funcional expressa no aval x_2 item (3) e em `app/docs/CORTES.md:928`. |
+| Abrir outra volta do gb2 | O teto já recebeu sua exceção expressa. O item (4) manda reduzir ou encerrar. `app/docs/CORTES.md:927` também limita a decisão após o teto. |
+| Pousar o subconjunto independente | Expressamente permitido pelo item (4), sujeito à certificação do recorte. |
+| Encerrar os sítios dependentes com dívida nomeada | Expressamente permitido pelo item (4), preservando a proibição de derrubar mensal ou reter TXT de `app/docs/CORTES.md:928`. |
+
+A LEI-AKITA 6 manda curar o bug provado no caminho. A LEI-AKITA 9 exige o escopo literal do aval. Neste caso, o corte específico do teto resolve o conflito operacional. (`CLAUDE.md:23-31`; `app/docs/CORTES.md:927`)
+
+**DECIDIDO PELA LEI — aplicar o item (4), recortar os sítios independentes e conservar a dívida dos demais.** O item (3) continua sendo a condição de pouso de qualquer solução que introduza a recusa na lavratura motor. A eventual incorporação da cura à junção exige demonstrar autorização naquele escopo. (`app/docs/CORTES.md:927-928,931`; aval x_2, itens 3 e 4)
+
+Existe uma questão de desenho adicional para a folga com dia desconhecido, cuja classificação interfere no próprio dinheiro mensal. O código exige o dia para decidir a rubrica e a dobra. A lei fornecida manda preservar o mensal, mas a resposta financeira dessa situação específica permanece [nao verificado]. (`app/ponto/calculador/regras.py:398-427`; `app/ponto/services/fechamento.py:1223-1238`)
+
+## 3. Sítios do grupo (b) que se sustentam
+
+| Sítio | Parecer |
+|---|---|
+| `cartorio.py::_julgar_colab_corpo` | **Independente.** Lê a primeira PK apurável pelo juiz. Preserva a ordem cronológica, inclusive quando o primeiro dia atribuído supera o menor dia do mapa. (`app/ponto/services/cartorio.py:1427-1430`; `app/ponto/turnos.py:3158-3160`; `app/ponto/tests/test_pisos_adesao_f5.py:134-148`) |
+| `nucleo.py::minutos_do_oraculo`, ramo dos pares | **Independente da cura do mensal.** Exige o terceiro elemento e usa o dia recebido. Deve conservar o teste do turno ímpar. (`app/ponto/calculador/nucleo.py:115-141`; `app/ponto/tests/test_e6_oraculo_julga_impar.py:151-185,207`) |
+| Guarda de `alimentacao.py::rubricas_por_dia` | Sustenta o sítio do núcleo, porque impede rubricas parciais. O fechamento já isola a recusa do oráculo. É necessário conferir também o consumidor `diff_calculador`, cuja chamada está fora do `try` da alimentação. (`app/ponto/calculador/alimentacao.py:95,441-442`; `app/ponto/services/fechamento.py:1500-1546`; `app/ponto/management/commands/diff_calculador.py:348,448-461`) |
+| `dia_pago.py::_dia_de` | **Dependente.** A recusa alcança o escritor do mensal e a composição do feriado. (`app/ponto/services/fechamento.py:1231,1449-1491`) |
+| `porta_export.py` | Complemento da recusa de `_dia_de`. O C2U depende dessa recusa para obter cobertura incompleta declarada. (`app/folha/porta_export.py:108-115,593-603`; `app/ponto/tests/test_ramo2b_c2u_export.py:24-56`) |
+| `credito_parcial.py` | Já estava diferido para depois do fechamento, pelo corte das 07:45. (`app/docs/CORTES.md:931`; `app/ponto/tests/test_contract_no_batida_date.py:322`) |
+
+Assim, há **dois sítios J candidatos ao pouso independente**, cartório e núcleo no ramo dos pares, com seus insumos, testes e registros correspondentes. A baixa certificada permanece [nao verificado]. O segundo sítio do núcleo, relativo ao ramo por sequência, continua registrado como J. (`app/docs/RELATO.md:6,1172`; `app/ponto/tests/test_contract_no_batida_date.py:249-254,318-324`)
+
+## 4. Rascunho condicional do brief da cura
+
+Este recorte só ganha execução se couber em autorização vigente de junção. A seguinte é a proposta técnica para cumprir o item (3).
+
+### ARQUIVOS
+
+- `app/ponto/services/fechamento.py:1449-1566` — fronteira transacional, resultado e contadores.
+- `app/ponto/services/dia_pago.py:108-119,376-378` — contrato da recusa e preservação da lavratura.
+- `app/folha/porta_export.py:593-637,732-737,823-826` — cobertura incompleta publicada.
+- `app/ponto/tests/test_feriado_um_juiz.py:151-160,615-631` — RED mensal e proteção das falhas técnicas.
+- `app/ponto/tests/test_dia_pago_soma.py:327-345` — preservação das linhas anteriores.
+- `app/ponto/tests/test_ramo2b_c2u_export.py:24-56` — cobertura e carimbo.
+- `app/folha/tests/test_porta_do_export.py:504` — regressões da porta.
+
+**O escopo acima resolve a recusa na lavratura de um mensal já apurado.** O tratamento da falta de dia durante a partição do feriado exige resolução própria, pela regra financeira vigente. (`app/ponto/calculador/regras.py:398-427`)
+
+### Decisões
+
+1. Usar savepoint para a lavratura motor. Capturar especificamente `RecusaDeProcedencia` na fronteira apropriada e preservar a transação do mensal. (`app/ponto/services/fechamento.py:1449-1500`)
+2. Preservar a reversão e a propagação das falhas técnicas, inclusive `ValueError` genérico. (`app/ponto/tests/test_feriado_um_juiz.py:151-160,672-700`)
+3. Contar mensal gravado com lavratura recusada, identificando competência, colaborador, versão e motivo. Impedir que entre em `lavras_completas`. (`app/ponto/services/fechamento.py:682-683,1550-1557`)
+4. Conferir os chamadores que interpretam `processados` como lavratura efetiva, especialmente `apos_lavra`, e os que reutilizam a prova da REGEN. (`app/ponto/services/fechamento.py:2230-2235,2258-2269`; `app/ponto/portas/regen_exportada.py:300-305`)
+5. Preservar a guarda de competência exportada e a autoridade do dia já existente. (`app/docs/LEIS.md:119,127`; `app/ponto/services/fechamento.py:1105-1125`)
+
+### O que impede mensal novo com diário velho de sair como número certo?
+
+**Hoje, a proteção é insuficiente para essa combinação.**
+
+- A porta compara a soma lavrada com o mensal e publica divergências, fora do escalar que governa o TXT. (`app/folha/porta_export.py:521-538,725-737`)
+- C2U exige `falhas=0` juntamente com os motivos de cobertura incompleta. O ensaio substitui a classificação de exportação e a medição cartão x TXT por respostas controladas. Portanto, a preservação efetiva da pessoa no TXT ainda carece de prova. (`app/ponto/tests/test_ramo2b_c2u_export.py:34-48`; `app/ponto/tests/test_ramo2b_porta_7a_testemunha.py:23-38`)
+- Calendário, espelho e app leem as linhas existentes. `rubricas_do_dia` declara `lavrada=True` pela presença da linha. Uma linha anterior preservada pode continuar sendo apresentada como lavrada. (`app/colaboradores/services/calendario.py:774-775,869-870`; `app/ponto/services/espelho.py:464-468`; `app/api/views.py:1420-1424`; `app/ponto/services/dia_pago.py:990-1013`)
+- Uma redistribuição entre dias pode conservar a soma mensal. Pela L-085 e pela L-095, a correção da atribuição diária também é obrigatória. (`app/docs/LEIS.md:119,115`)
+
+O brief completo precisa de uma **declaração de cobertura da lavratura associada ao ato mensal**, lida pelos consumidores do diário e publicada pela porta. O carimbo diário `lavrado_em` e o mensal `derivado_em` existem, mas a leitura atual do diário carece dessa conferência. (`app/ponto/models.py:385,469`; `app/ponto/services/dia_pago.py:913-936`)
+
+O mecanismo persistente apropriado para declarar essa recusa ainda está [nao verificado]. Se exigir campo novo e migração, o escopo precisará incluir `app/ponto/models.py:403`, a migração correspondente [nao verificado] e os consumidores atingidos. A LEI-AKITA 7 exige um escritor para esse estado. (`app/docs/LEIS.md:65`)
+
+### Escritores e leitores a conferir
+
+| Papel | Sítio |
+|---|---|
+| Escritor do dia julgado | `app/ponto/motor_calculo_v2.py:3011` |
+| Escritor mensal | `app/ponto/services/fechamento.py:1405` |
+| Escritor das linhas diárias | `app/ponto/services/dia_pago.py:376-378` |
+| Escritor do carimbo da porta | `app/folha/porta_export.py:798-836` |
+| TXT, classificação e montagem | `app/folha/export.py:826-850,903-907` |
+| Leitores diários e agregados | `app/ponto/services/dia_pago.py:617-638,832-936` |
+| Extrato, gestão de HE, cartão | `app/relatorios/views.py:559`; `app/ponto/services/gestao_he.py:278`; `app/relatorios/cartao_pela_celula.py:135` |
+
+### RED e mutantes
+
+| RED exigido | Mutante que deve morrer |
+|---|---|
+| Mensal 2 → 4 h, diário anterior preservado, motivo contado, inclusive em revisão | Restaurar `set_rollback(True)` na recusa ou propagá-la ao ato externo. (`app/ponto/tests/test_feriado_um_juiz.py:615-631`) |
+| Falha técnica reverte a primeira lavratura e o mensal | Tratar `Exception` ou `ValueError` como recusa de procedência. (`app/ponto/tests/test_feriado_um_juiz.py:151-160,672-700`) |
+| Período normal e cada classe de folga sem dia preservam a lavratura anterior | Publicar linha parcial ou derivar dia civil. (`app/ponto/tests/test_dia_pago_soma.py:327-345`) |
+| Cobertura incompleta com motivo no carimbo | Suprimir a contagem ou convertê-la em divergência que retenha TXT. (`app/ponto/tests/test_ramo2b_c2u_export.py:34-56`) |
+| Mensal novo e diário antigo, inclusive com somas iguais, apresentam cobertura incompleta | Considerar a presença de linha anterior prova de atualidade. (`app/ponto/services/dia_pago.py:935,1003`) |
+| Nova tentativa com mapa completo recupera a cobertura | Conservar indefinidamente o estado de recusa. (`app/ponto/services/dia_pago.py:376-378`) |
+
+Os dois últimos REDs são propostas de casos a construir. Sua execução está [nao verificado].
+
+### Perguntas de lei
+
+- **Recusa na lavratura com mensal validamente apurado:** respondida pelo item (3) do aval x_2 e por `app/docs/CORTES.md:928`.
+- **Dia desconhecido necessário à própria classificação financeira da folga:** lacuna concreta até demonstrar qual resposta financeira autorizada subsiste sem esse dia. (`app/ponto/calculador/regras.py:398-427`)
+- **Declaração de cobertura e encaixe dos leitores:** questão técnica subordinada à L-007 e à L-095. (`app/docs/LEIS.md:65,115`)
+
+## Conclusão
+
+Aplicaria o item (4) ao gb2, com dívida nomeada de `dia_pago._dia_de` e sua fronteira mensal. A cura descrita pelo item (3) permanece devida, sujeita ao escopo autorizado e à prova completa de cobertura. (`app/docs/CORTES.md:927-928`; aval x_2, itens 3 e 4)
+
+As três contagens exigidas na sombra das competências 11 e 12, empresas 2, 3 e 4, permanecem **[nao verificado]**. A certificação formal, os mutantes completos e a baixa efetiva de J também permanecem **[nao verificado]**.
+
+Nenhum arquivo foi alterado. O vínculo Git entre a cópia disponibilizada e o hash declarado está [nao verificado].
 
 ## 21/12 21:51 · sessao 423bbee8d61e · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -1585,101 +1829,4 @@ def main():
 
 O registro do aval posterior preserva os dias sem pausa pré-assinalada como na main. `app/docs/RELATO.md:11161`. A comparação efetiva com a main está [nao verificado], pois a cópia não contém histórico Git.
 
-## 21/12 21:05 · sessao 5f38398d30e1 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 1 | proximo: obter ! proprio para corrigir o teto antes da emissao dos afetados | onde: app/ponto/motor_calculo_v2.py:1350
-
-## 1. A medida da sonda está correta?
-
-**Sim, para o conjunto B.** A L-093 limita a soma de atraso e saída antecipada ao déficit do dia. A L-TETO-USA-O-TRABALHADO-REAL exige o trabalhado anterior ao recorte da janela de HE. (`app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:14`)
-
-O previsto por duração é **bruto** no motor. O juiz desconta as pausas com horário, enquanto o previsto por duração conserva o intervalo entre os marcos. (`app/escala/utils.py:2433-2485`, `app/ponto/motor_calculo_v2.py:2058-2062`)
-
-A conta de `medir_B` em x_4 segue a regra:
-
-- Líquido = bruto − pausa cadastrada.
-- Trabalhado real = trabalhado + minutos fora da janela.
-- Déficit = máximo(0, líquido − trabalhado real).
-- Excesso = máximo(0, atraso + antecipada − déficit).
-
-A pausa efetivamente batida já foi descontada do trabalhado. (`app/ponto/motor_calculo_v2.py:3195-3219`, `app/ponto/motor_calculo_v2.py:3659-3679`, `app/ponto/motor_calculo_v2.py:1348-1351`)
-
-### Cinco dias refeitos à mão
-
-Todos os valores em minutos, com arredondamento somente na apresentação. (`x_1_dias.txt:2-120`)
-
-| Colab / dia | Previsto líquido | Déficit real | Atraso + antecipada | Excesso | Fonte |
-|---|---:|---:|---:|---:|---|
-| 87 — 31/10 | 500 − 70 = 430 | máx(0, 430 − 436,145867) = 0 | 63,85 | **63,850000** (maior) | x_1_dias.txt:5 |
-| 255 — 25/10 | 720 − 60 = 660 | 660 − 632,166383 = 27,833617 | 28,02 | **0,186383** (menor) | x_1_dias.txt:8 |
-| 522 — 25/10 | 480 − 60 = 420 | 420 − 412,775717 = 7,224283 | 14,93 | 7,705717 | x_1_dias.txt:78 |
-| 885 — 18/11 | 540 − 60 = 480 | 480 − 409,685433 = 70,314567 | 21,59 + 49,39 | 0,665433 | x_1_dias.txt:107 |
-| 932 — 25/10 | 720 − 60 = 660 | 660 − 640,863550 = 19,136450 | 79,14 | 60,003550 | x_1_dias.txt:109 |
-
-As cinco contas conferem. Em B_alvo, o col255 apresenta ainda três dias sem pausa batida, com aproximadamente 180 minutos de excesso aritmético. Estão fora do filtro B e da sua soma. (`x_1_dias.txt:12`, `:22`, `:30`)
-
-A cobertura integral da sonda e a reconstituição independente do trabalhado pelas batidas originais ficam [nao verificado].
-
-## 2. Main e diff da obra
-
-**Defeito preexistente pelo fluxo do código.** A tr6 desconta do previsto exclusivamente `pausa_pre_assinalada_duracao`, cujo valor inicial é zero. A pausa batida retorna antes de preencher esse campo. Assim, para B, o teto continua operando sobre o previsto bruto. (`app/ponto/motor_calculo_v2.py:273`, `:1350-1351`, `:2034-2036`, `:2121-2122`, `:2140-2147`, `:2202`)
-
-A alteração da tr6 alcança a pausa pré-assinalada sem batida, conforme os testes do teto. A previsão pelo código é de zero dias B alterados pela obra. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:597-613`)
-
-O DIFF registrado relata 21 dias alterados pela tr6 nas competências 11 e 12 contra a tr5b. A confirmação individual dos 57 dias B contra a main de hoje fica [nao verificado], pois a cópia não contém o DIFF individual nem o histórico Git. (`app/docs/RELATO.md:11212`)
-
-**Nenhuma regressão identificada em B.** O achado segue a fila de defeitos preexistentes. (`CLAUDE.md:162-168`)
-
-## 3. ENTRADA-DE-OBRA
-
-| Pergunta | Resposta |
-|---|---|
-| JÁ FAZ? | Não. O teto existe, mas usa previsto bruto nesses casos. `app/ponto/motor_calculo_v2.py:1350` |
-| QUANTO AFETA? | **11 pessoas, 57 dias e 1.140,72 minutos** na comp 11. Supera o corte de dez pessoas. `x_1_dias.txt:2-120`, `CLAUDE.md:235-236` |
-| CABE NA ORIGEM? | Não. Duração é modalidade válida de cadastro. O defeito está no cálculo do teto. `app/escala/models.py:252-259`, `:644-647`, `app/ponto/motor_calculo_v2.py:1350` |
-
-**Passou nas três perguntas. Cabe uma obra.** (`CLAUDE.md:233-238`) [nao verificado]
-
-Competências exportadas com o mesmo erro [nao verificado]. Falta medir B por competência exportada, contabilizando pessoas, dias, minutos de cada rubrica e diferença entre o valor exportado e o devido pela regra, para a Pauta DP. (`app/docs/LEIS.md:127`, `:161`)
-
-## 4. Escopo do aval e emissão
-
-**Precisa de um novo `!`.** O objetivo de x_3 está limitado à *“pausa pre-assinalada por duracao”*. O aval anterior preserva a pausa batida a menor como na main. A zona inviolável exige aval explícito e escopo literal. (`x_3_aval_1920.txt:1-2`, `x_2_aval_1120.txt:3`, `CLAUDE.md:119`, `:190-192`)
-
-**Precisa de cura antes da emissão dos afetados.** A liberação integral da comp 11 exige corrigir e recalcular os 11 colaboradores. Uma emissão parcial pode reter essas pessoas, conforme o PODE-EMITIR por empresa, que exige informar *“quantos entram, quantos ficam e por que”*. (`x_2_aval_1120.txt:8`)
-
-## Impacto por pessoa
-
-A soma considera somente os registros B, sem duplicar B_alvo.
-
-| Colab | Dias | Excesso (min) | Fonte |
-|---|---:|---:|---|
-| 87 | 6 | 225,51 | x_1_dias.txt:2-7 |
-| 255 | 2 | 10,23 | x_1_dias.txt:8-9 |
-| 282 | 1 | 2,37 | x_1_dias.txt:41 |
-| 327 | 2 | 56,98 | x_1_dias.txt:73-74 |
-| 522 | 24 | 328,31 | x_1_dias.txt:75-98 |
-| 819 | 1 | 0,93 | x_1_dias.txt:99 |
-| 865 | 2 | 30,67 | x_1_dias.txt:100-101 |
-| 885 | 6 | 18,69 | x_1_dias.txt:102-107 |
-| 932 | 2 | 102,69 | x_1_dias.txt:108-109 |
-| 933 | 10 | 357,60 | x_1_dias.txt:110-119 |
-| 934 | 1 | 6,74 | x_1_dias.txt:120 |
-| **11 pessoas** | **57** | **1.140,72** | x_1_dias.txt:2-120 |
-
-**Menor cura:** no teto existente, descontar uma única vez a duração cadastrada do dia também quando a pausa foi batida, pela autoridade cadastral existente, preservando o carimbo consumido pela HE e o rateio da pontualidade. (`app/ponto/motor_calculo_v2.py:1350`, `:2058-2062`, `app/ponto/juiz_batida.py:153-160`)
-
-## 21/12 21:04 · sessao af0b0bfb2988 · - · - · origem=Ronald (tmux)
-
-- **MULTIPLOS_TURNOS** — 30 pessoas, 54 dias, 3.310 minutos. A guarda exige exatamente um turno (`app/ponto/motor_calculo_v2.py:2139-2141`). A L-031/L-032 manda descontar a pausa cadastrada sem batida (`app/docs/LEIS.md:79-82`), sem exceção escrita para quantidade de turnos. `app/docs/CORTES.md:721` determina quando blocos pertencem à mesma jornada. **Dúvida que bloqueia a explicação exigida pelo aval**. Medir instantes, intervalos, DNA, ata e comparação com a base antes de distinguir CADASTRO, BATIDA ou DEFEITO [não verificado].
-- **EM_ABERTO** — 11 pessoas, 14 dias, 862 minutos. Falta entrada ou saída na ata (`app/ponto/juiz_batida.py:351-360`), impedindo a pré-assinalação (`app/ponto/motor_calculo_v2.py:2146-2147`). A L-088 determina pergunta em aberto (`app/docs/LEIS.md:122`). O corte manda recompor a parte fechada e encaminhar dias sem projeção ao admin (`app/docs/CORTES.md:820`). **BATIDA a conferir**, com eventual DEFEITO se a parte fechada estiver incorretamente apurada [não verificado].
-- **ORFAS** — 11 pessoas, 14 dias, 840 minutos. A ata contém órfãs (`app/ponto/juiz_batida.py:240-247`), fazendo a guarda retornar vazio (`app/ponto/motor_calculo_v2.py:2148-2149`). L-087 e L-088 determinam leitura da batida contra DNA e resolução de furos (`app/docs/LEIS.md:121-122`). **BATIDA a conferir**, confrontando a órfã e a jornada, pois a classificação estrutural pode estar errada [não verificado].
-- **ATA_BATIDA** — 2 pessoas, 3 dias, 192 minutos. A ata reconhece pausa, impedindo pré-assinalação (`app/ponto/juiz_batida.py:374-397`, `app/ponto/motor_calculo_v2.py:2143-2147`). A L-031 complemento manda indenizar déficit efetivo (`app/docs/LEIS.md:80`). A sonda inclui os três casos em DEMAIS apesar de duração batida desconhecida. **BATIDA a conferir**, medindo o par reconhecido e seu recorte na base para determinar se CERTO ou DEFEITO [não verificado].
-
-O juiz do dono requer insumos que x_1 não publica, como batida solta real, paridade, cadastro x realidade e fase (`app/ponto/management/commands/e6_oraculo.py:100-115`). 
-
-**CAUDA_FORA_DA_BASE** tem contradição comprovada entre a regra que manda descontar primeiro da base e do trecho diurno, inclusive na cauda (`app/docs/CORTES.md:820`), a guarda que rejeita `s != s_he` (`app/ponto/motor_calculo_v2.py:2181-2183`) e o teste que exige 60 minutos indenizados nesse caso (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:453-460`). O aval x_3 restringe alterações da tr6 à pontualidade. Resolver a contradição antes do pouso.
-
-Regressão contra a main por grupo [não verificado], pois esta cópia não contém repositório Git nem medida pareada dos dias.
-
-_6292 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6294 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
