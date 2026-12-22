@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 21:49** · publicado em **21/12/2026 21:49** (UTC-3)
+> Ultima resposta processada: **21/12/2026 21:51** · publicado em **21/12/2026 21:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 21:51 · sessao 423bbee8d61e · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a ordem do opus final e conferir a candidata borda1 | onde: .claude/skills/cura-e-selos/SKILL.md:50
+
+## 1. Alcance das emendas
+
+As referências aos anexos `x_1` a `x_5` usam a numeração das linhas do dado fornecido, começando em `aval Ronald`.
+
+| Aval | Emenda e vigência |
+|---|---|
+| **x_2** | O item (4) muda quanto ao destino da borda1. Ela entra no cb1 e participa da mesma bateria. Permanecem integralmente os itens (1), (2) e (3), inclusive a abertura do PRODUTO após o pouso do cb1 ou sua segunda queda por teto com VM vazia. `x_1_aval.txt:1`, `x_2_aval.txt:2-5`, `app/docs/BACKLOG.md:10,1536`. |
+| **x_3** | O item (2)d passa a incluir a cura da borda na bateria do próprio cb1. Permanecem a meta de 200 s, a precedência da FABRICA, a ordem interna do PRODUTO e toda a REGRA DO TETO. A abertura do tempo 3 segue a emenda de x_2. `x_1_aval.txt:1,5`, `x_3_aval.txt:9-19`, `app/docs/BACKLOG.md:10,3005`. |
+| **x_4** | O item (3) recebe a borda1 dentro da obra SELOS-LENTOS-CENSO-300. Permanecem uma junção, uma inteira, uma bateria, aprovação da árvore candidata e pouso próprio, com retirada de fatia conflitante. `x_1_aval.txt:1,4`, `x_4_aval.txt:4`, `.claude/skills/raias-e-pouso/SKILL.md:41-49`. |
+| **x_5** | A autorização expressa de x_1 antecipa a montagem da junção originalmente prevista para depois do PODE-EMITIR. A primeira bateria e o pouso continuam posteriores ao PODE-EMITIR. `x_1_aval.txt:1,3,5-6`, `x_5_aval.txt:3-7`, `CLAUDE.md:208-211`. | [nao verificado]
+
+### Demais itens de x_4
+
+- **(1) e (2)** — Ordens anteriores de parada e pouso da RF2. Seu cumprimento está [nao verificado]. `x_4_aval.txt:2-3`. [nao verificado]
+- **(3)** — A ordem posterior de x_3 põe a PROVA-POR-ENTRADA depois do cb1. `x_3_aval.txt:5-8`.
+- **(4)** — Continua a reserva da main para `app/docs/`, limitada a 90 minutos desde a montagem. `x_4_aval.txt:5`.
+- **(5) e (6)** — Continuam a exclusividade da VM e a restrição ao construtor. A carga de largada passa de abaixo de 8 para abaixo de 5 no tempo 2. `x_4_aval.txt:6-7`, `x_3_aval.txt:10-14`.
+- **(7)** — A ordem das obras seguintes foi atualizada por x_3 e x_2. A pergunta de lei da PIRAMIDE e o caso RED do isolamento do runner seguem nos seus limites. `x_4_aval.txt:8`, `x_3_aval.txt:7-9,19`, `x_2_aval.txt:2-3`.
+
+## 2. Divergência de LEI
+
+**BLOQUEIO — opus final anterior à prova da junção.**
+
+O item (2) e o PRONTO de x_1 colocam o opus final durante o recálculo, reservando a bateria para depois do PODE-EMITIR. A SUITE-ANTES-DO-OPUS exige a inteira verde da árvore da obra antes do opus final. O rito pre-opus inclui a bateria de host. `x_1_aval.txt:3,5-7`, `.claude/skills/cura-e-selos/SKILL.md:50-57`, `.claude/skills/suite-e-pistas/SKILL.md:20-23`, `bin/volta_intermediaria.sh:74-81`.
+
+A ordem compatível com a lei viva é
+
+1. Depois do pouso da REV1, preparar a junção em cópia, quando cumprida a conferência da borda1. `x_1_aval.txt:2-3`, `.claude/skills/raias-e-pouso/SKILL.md:36-45`.
+2. Depois do PODE-EMITIR, obter uma bateria verde e inteira verde da junção candidata. `x_1_aval.txt:5-6`, `.claude/skills/suite-e-pistas/SKILL.md:20-23`.
+3. Opus finais completos, com APROVA-DIFF da mesma junção, seguidos pelo pouso. `CLAUDE.md:301-303`, `app/docs/BACKLOG.md:3366-3367`.
+
+### O selo borda é pétrea?
+
+**Sim.** O selo nomeia `hook_stop_fila1.py` e `disjuntor.py`, integrantes da JUIZ-FECHADA. Basta a referência no texto da base ou da candidata para classificá-lo como pétrea e mão única. `bin/tests/test_hook_stop_borda.sh:35,639,661`, `bin/codex_pergunta.sh:338-358`, `bin/mao_unica.py:254-290`.
+
+O Codex construtor cabe no rito vigente desta fatia. É obrigatória a aprovação final completa pelo opus. `app/docs/BACKLOG.md:1536`, `CLAUDE.md:297-305`, `app/docs/CORTES.md:749-750`.
+
+Pode haver uma rodada de verificação do comboio na mesma árvore, com **um recibo por obra declarada**. Um recibo único em nome de uma obra não satisfaz as demais. `bin/disjuntor.py:2654-2694`, `app/docs/BACKLOG.md:3367`.
+
+A correção anterior de x_5(2) é mencionada em x_3, mas o literal dessa conferência está [nao verificado]. O rito vigente exige o opus completo para pétrea e o digest do diff inteiro coberto. `x_3_aval.txt:6`, `CLAUDE.md:301-303`, `bin/disjuntor.py:2587-2605`.
+
+## 3. Encaixe técnico
+
+| Conferência de x_1(1) | Resultado |
+|---|---|
+| 18 casos | Confirmados na versão serial disponível. `bin/tests/test_hook_stop_borda.sh:609`. |
+| 46 mutantes | Confirmadas 46 chamadas, além dos 18 controles. `bin/tests/test_hook_stop_borda.sh:638-734`. |
+| Esperas | A referência inclui o prazo de 5 s da trava, o timeout de 20 s, o FIFO de 30 s e o prazo de 1 s da coleta. `bin/hook_stop_fila1.py:1081-1091`, `bin/tests/test_hook_stop_borda.sh:234,275,579`. |
+| Filhos mortos ou sem resultado | A candidata precisa distinguir falha de execução da morte esperada do mutante. Na versão serial, o mutante é julgado pelo retorno do caso. `bin/tests/test_hook_stop_borda.sh:622-635`. |
+| Isolamento concorrente | A versão serial reutiliza raízes por caso dentro de `_tmp`. A candidata precisa garantir uma raiz independente para cada execução concorrente, inclusive controles e mutantes. `bin/tests/test_hook_stop_borda.sh:37,53-54,271-275,623`. |
+
+A equivalência dessas quatro propriedades na candidata `59bbe3153`, seu diff contra o cb1 e o tempo resultante estão [nao verificado]. A cópia disponível apresenta os laços seriais em `bin/tests/test_hook_stop_borda.sh:616-638`.
+
+A meta de 200 s continua sendo critério de encerramento da obra. O teto do selo borda permanece em 300 s. Segunda queda por teto com VM vazia estaciona somente o cb1. `x_3_aval.txt:9-14`, `bin/suite_impacto_host.sh:18-27`, `x_1_aval.txt:5`.
+
+## 4. Validade do APROVA-DIFF durante mudanças de docs
+
+**Sim, condicionada à igualdade do digest coberto.**
+
+O digest é calculado sobre os registros em bytes do diff entre a base e a árvore candidata. Mudanças ordinárias em `app/docs/` são excluídas, preservando o recibo enquanto o restante do diff permanecer idêntico. Caminhos pétreos continuam cobertos. `bin/disjuntor.py:2576-2605`.
+
+A validade concreta depende do digest recalculado no merge, dos recibos de todas as obras e dos demais portões do pouso. `bin/disjuntor.py:2490-2500,2654-2694`. Os recibos reais estão [nao verificado].
+
+## Parecer
+
+**LEI:** devolver ao chat a antecipação do opus final prevista em x_1(2) e no PRONTO. `.claude/skills/cura-e-selos/SKILL.md:50-57`.
+
+**TÉCNICA:** colher o diff da borda1 para completar a conferência. Se bloquear, aplicar x_1(3) e seguir com o cb1 no horário previsto, sem a borda1. `x_1_aval.txt:4`.
 
 ## 21/12 21:49 · sessao 0a6894a4f71d · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1609,16 +1682,4 @@ O juiz do dono requer insumos que x_1 não publica, como batida solta real, pari
 
 Regressão contra a main por grupo [não verificado], pois esta cópia não contém repositório Git nem medida pareada dos dias.
 
-## 21/12 21:04 · sessao 826dcb0ff2d5 · - · - · origem=Ronald (tmux)
-
-**Entrada de obra aprovada.** A duração é um cadastro válido, com leitor e validação próprios. O defeito está no teto da pontualidade, que desconta do previsto apenas a duração da pausa pré-assinalada sem batida. A correção de cadastro não resolve essa aritmética. O impacto informado supera o corte de dez pessoas. `CLAUDE.md:233-238`, `app/escala/models.py:93-109`, `app/ponto/motor_calculo_v2.py:1350`, `app/ponto/motor_calculo_v2.py:2034-2036`.
-
-A incidência em competências exportadas permanece [nao verificado]. Falta medir, por competência, os colaboradores, dias, minutos por rubrica e a diferença entre o exportado e o devido pela regra. `app/docs/LEIS.md:127`, `app/docs/LEIS.md:161`.
-
-**Exige novo `!`.** O objetivo de x_3 delimita a pausa pré-assinalada por duração, enquanto x_2 preserva o tratamento das pausas batidas. O escopo do aval do motor é literal. `x_3_aval_1920.txt:1-2`, `x_2_aval_1120.txt:3`, `CLAUDE.md:119`, `CLAUDE.md:190-192`.
-
-A emissão integral da competência 11 deve esperar pela cura e pelo recálculo dos afetados. Uma emissão parcial deve identificar os colaboradores retidos e o motivo, por empresa. `x_2_aval_1120.txt:8`, `app/docs/PROMPTS.md:4180`.
-
-A menor cura é deduzir uma única vez a duração cadastrada do previsto bruto de cada dia por duração, inclusive quando a pausa foi batida, no teto existente de `app/ponto/motor_calculo_v2.py:1350`.
-
-_6291 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6292 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
