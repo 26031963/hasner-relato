@@ -1,7 +1,205 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 14:44** · publicado em **22/12/2026 14:45** (UTC-3)
+> Ultima resposta processada: **22/12/2026 15:03** · publicado em **22/12/2026 15:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 15:03 · sessao 9fd4d56dd69b · O199-DEVOLVE-O-BOTAO-DA-FOLGA · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 4 | proximo: reduzir a entrega conforme o teto de duas voltas e submeter os bloqueios ao Ronald | onde: app/chamados/services/validacao.py:818
+
+## Bloqueios
+
+### B1 — BLOQUEIA. O clique pode decidir uma resposta diferente da exibida
+
+Os formulários de horário e de folga enviam a mesma ação, `validar_pergunta`, e o mesmo identificador de pergunta. A distinção entre os atos é feita pela resposta encontrada no banco durante o POST. `app/templates/chamados/partials/_pergunta_card.html:109-115`, `app/templates/chamados/partials/modal_fio.html:320-326`, `app/chamados/views.py:534-538`.
+
+**Produtor real:** o colaborador pode corrigir sua resposta pela API ou pelo atendimento web enquanto a pergunta estiver viva. `app/api/views.py:2586-2595`, `app/chamados/views.py:1303-1326`, `app/chamados/services/disputa_emissao.py:1688-1740`.
+
+Caminho reproduzível por leitura:
+
+1. O supervisor abre uma pergunta com horário respondido.
+2. O colaborador troca a resposta por `FOLGA_CONTESTA`.
+3. O supervisor clica no botão anteriormente exibido para validar o horário.
+4. O POST identifica a resposta atual como folga e autoriza a declaração do dia, incluindo o encerramento das irmãs. `app/chamados/services/fio.py:986-1009`, `app/chamados/services/validacao.py:624-668`.
+
+A conferência sob trava compara duas leituras realizadas durante o POST. O conteúdo exibido ao supervisor fica fora dessa conferência. A direção inversa também permite que um botão de aceite de folga termine validando um horário. Fere a exigência de aceite individual consciente do aval. `app/chamados/services/validacao.py:818-859`, `app/chamados/services/validacao.py:876-907`.
+
+### B2 — BLOQUEIA. Pergunta retratada pode autorizar a decisão do dia
+
+Na disputa aberta, as duas entradas conferem a listagem da pergunta. A validação confere resposta e validação anterior, mas pode alcançar `_aceitar_a_folga` sem consultar a vitalidade da principal. `app/chamados/views.py:523-538`, `app/chamados/services/fio.py:973-1009`, `app/chamados/services/validacao.py:860-907`.
+
+**Produtor real:** `DisputaSupervisao.remover_motivo` retrata perguntas preservando suas respostas e pode manter a disputa aberta quando existem outros motivos. `app/chamados/models.py:2533-2569`.
+
+A retratação conserva o texto e os instantes de resposta. O C6 considera terminal a identidade retratada. Um POST atrasado pode, entretanto, carimbar essa pergunta, declarar folga e encerrar outras respostas do dia. O retorno negativo de `fechar_por_admin` da principal é ignorado. `app/chamados/models.py:3969-3973`, `app/chamados/models.py:5006-5007`, `app/chamados/juizes.py:1612-1613`, `app/chamados/services/validacao.py:625-676`.
+
+O alcance novo da regressão é a decisão coletiva do dia por uma pergunta que perdeu sua autoridade.
+
+### B3 — BLOQUEIA. A publicação do holerite pode passar entre o veto e a conclusão
+
+A folga individual toma as travas de Empresa e Colaborador. O escritor do holerite publica o lote sob trava da linha de `LoteHolerite`. São autoridades de serialização distintas. `app/chamados/services/validacao.py:830-844`, `app/folha/export.py:599-618`, `app/holerite/management/commands/processar_lote_holerite.py:124-147`.
+
+**Produtor real:** o processamento do lote cria os holerites e, posteriormente, publica o lote. `app/holerite/motor.py:504-511`, `app/holerite/management/commands/processar_lote_holerite.py:127-131`.
+
+No ramo de folga preexistente com célula já em folga:
+
+1. O aceite consulta o veto e encontra o holerite ainda não publicado. [nao verificado]
+2. O processamento concorrente publica o lote.
+3. O aceite grava as validações e os encerramentos sem uma nova conferência do veto. `app/chamados/services/validacao.py:585-591`, `app/chamados/services/validacao.py:624-667`.
+
+A tranca também possui escritor que altera `PeriodoFechado` sem adquirir `travar_entrega`. `app/ponto/views.py:1388-1393`, `app/ponto/services/fechamento.py:1773-1802`.
+
+A possibilidade de intercalamento está demonstrada pelo código. Ocorrência concorrente em produção [nao verificado].
+
+### B4 — BLOQUEIA. Folga lançada pode ser aceita quando o fato prevalecente é férias
+
+`o_dia_ja_e_folga` verifica a existência de uma linha de folga válida para o vínculo. A precedência de férias sobre folga é uma questão diferente, expressamente prevista no código. `app/ponto/services/declarar_dia.py:61-95`, `app/ponto/precedencia.py:244-271`, `app/ponto/precedencia.py:558-580`.
+
+**Produtor real:** o agendamento de férias admite sobreposição às folgas existentes, preservando as linhas suprimidas. `app/ferias/models.py:432-449`, `app/ponto/precedencia.py:558-580`.
+
+Quando `ja_folga=True`, o aceite pula `checar_declaracao` e, portanto, o veto de precedência. A pergunta de folga e as demais respostas vivas podem ser encerradas como se o dia tivesse sido decidido por folga. `app/chamados/services/validacao.py:591-668`, `app/ponto/services/declarar_dia.py:128-132`.
+
+Além disso, a cura da volta 2 verifica `CelulaDia.trabalha`, sem exigir que o dia tenha deixado de acusar. O contador específico de Cadastro x Realidade continua exigindo `estado == VALIDADA`, enquanto a pergunta validada e materializada retorna `RESOLVIDA`. O item 4 do aval permanece sem garantia nesse ramo. `app/chamados/services/validacao.py:636-649`, `app/chamados/models.py:3714-3716`, `app/chamados/services/vigia_fio.py:271-272`.
+
+Quantidade afetada [nao verificado].
+
+### B5 — BLOQUEIA. O detalhe mantém os cartões das irmãs desatualizados
+
+**Produtor real:** o botão individual do detalhe utiliza HTMX com substituição exclusiva do cartão clicado. A resposta renderiza somente aquela pergunta. `app/templates/chamados/partials/_pergunta_card.html:109-115`, `app/chamados/views.py:407-447`.
+
+O aceite agora encerra várias perguntas. Os cartões vizinhos permanecem exibindo as respostas e os botões anteriores, embora tenham sido encerrados pelo primeiro clique. É uma regressão visual decorrente da ampliação do alcance do ato. `app/chamados/services/validacao.py:523-548`, `app/chamados/services/validacao.py:624-626`.
+
+O modal já renderiza novamente o fio completo. `app/chamados/services/fio.py:866-870`.
+
+## Fila
+
+- **F1 — FILA.** A Central pode oferecer o aceite da principal quando outra pergunta viva do dia tem pendência administrativa ou divergência de data. A porta recusa corretamente o ato inteiro e informa o motivo. A oferta continua baseada na pergunta individual. `app/chamados/services/fio.py:480-494`, `app/chamados/services/validacao.py:604-614`.
+
+- **F2 — FILA.** O recálculo de folga em competência sem TXT permanece sujeito ao processamento após commit. Uma falha nesse processamento pode deixar o fechamento desatualizado após o sucesso do aceite. Esse comportamento vem da porta de fechamento utilizada pela O121. Falha efetiva em produção [nao verificado]. `app/escala/folgas.py:466-467`, `app/ponto/portas/celula.py:1450-1462`, `app/ponto/services/fechamento.py:2319-2352`, `app/ponto/services/fechamento.py:2385-2399`.
+
+- **F3 — FILA.** O memo introduzido na volta 2 atende Central e modal. O detalhe continua consultando a testemunha individualmente por cartão, sem compartilhar o memo. `app/chamados/services/fio.py:533-551`, `app/chamados/services/fio.py:710-711`, `app/chamados/templatetags/chamados_tags.py:161-166`.
+
+- **F4 — FILA.** O lote misto de horário e folga devolve os avisos no JSON, mas a interface apresenta somente a contagem quando alguma validação teve sucesso. O motivo específico do aceite individual fica omitido nesse resultado misto. `app/chamados/views_cobrar.py:227-235`, `app/templates/chamados/partials/_lista_chamados.html:154-168`.
+
+## 1. Escritores, leitores e significados
+
+| Campo | Escritores e leitores conferidos |
+|---|---|
+| `resposta_colab`, `respondida_em` | Resposta humana, resposta automática, recuperação pela trilha e reabertura. A leitura composta alimenta a tela e o C6. `app/chamados/services/disputa_emissao.py:1700-1740`, `:1834-1892`, `:1934-1975`, `app/chamados/models.py:5150-5163`. |
+| `FOLGA_CONTESTA` | Opção das perguntas de horário de entrada, saída e intervalo. O reconhecimento compara o código gravado. `app/chamados/catalogo/perguntas.py:47-61`, `:123-137`, `app/chamados/services/validacao.py:518-520`. |
+| `validada_em`, `validada_por` | `_carimbar_validacao` grava o aceite e sua linha `VALIDACAO`. Nova resposta, devolução e reabertura podem desfazê-lo. C6, estado e apresentação leem a composta. `app/chamados/services/validacao.py:164-180`, `:314`, `app/chamados/services/disputa_emissao.py:1713-1715`, `:1834`, `app/chamados/juizes.py:1599-1602`. |
+| `materializada_em`, `materializada_por`, `via_resolucao` | `_escrever_carimbo`, pelas portas do modelo. `admin_decidiu` representa encerramento administrativo, inclusive sem batida. `app/chamados/models.py:3724-3742`, `:3796-3800`, `:3950-3984`. |
+| `pendencia_admin`, `recusa_motivo` | Materialização de horário inconclusiva e resposta de escape. A guarda visual e a escrita de folga agora consultam a pendência. `app/chamados/services/materializacao.py:1607-1609`, `app/chamados/services/disputa_emissao.py:1719-1732`, `app/chamados/services/validacao.py:604-610`. |
+| `data_evento`, `conversa`, `data_conferida_em` | Nascimento, reapontamento e rechaveamento passam pela escrita do dia do fato. A conferência administrativa autoriza a divergência. `app/chamados/models.py:3432-3463`, `app/chamados/services/fio.py:1186-1193`, `:1486`, `app/chamados/services/validacao.py:1254-1260`. |
+| `FolgaDia` | Escritores manual e de calendário. O juiz da precedência distingue folga da pessoa e folga vinculada ao calendário. `app/escala/folgas.py:333-336`, `:540-545`, `app/ponto/precedencia.py:244-271`. |
+| `CelulaDia.trabalha`, DNA e carimbos de regeneração | A porta de regeneração é a escritora. O aceite verifica se resta célula em trabalho. `app/ponto/portas/celula.py:359-375`, `app/chamados/services/validacao.py:636-649`. |
+| Competência, TXT, tranca e holerite | A competência vem da janela do fato. K6 lê a exportação vigente e K9 agrega o holerite publicado da pessoa. `app/ponto/services/fechamento.py:1993-2000`, `:2026-2074`, `app/folha/export.py:700-739`. |
+
+Os carimbos são instantes. `data_evento` representa o dia do turno nas perguntas de fato e o dia civil da emissão nas conversas. A seleção das irmãs exclui conversas, mas a principal ainda é interpretada diretamente por `data_evento`. Produtor de conversa com resposta legal `FOLGA_CONTESTA` [nao verificado]. `app/chamados/juizes.py:346-350`, `app/ponto/services/veredito_celula.py:170-180`, `app/chamados/services/validacao.py:588-597`.
+
+## 2. Demais leitores da guarda e da testemunha
+
+| Leitor | Efeito |
+|---|---|
+| Modal e detalhe | Oferecem o rótulo **Aceitar folga do dia**. `app/chamados/templatetags/chamados_tags.py:212-214`, `:296-313`. |
+| Central | Pode publicar destino `com_botao` para a folga. `app/chamados/services/fio.py:547-554`, `app/chamados/services/tarefa_do_dia.py:1054-1073`. |
+| Resolver dia | Exige `aplicavel` ou `ja_satisfeita`. A folga permanece fora da validação de horário. `app/colaboradores/services/calendario.py:126-133`. |
+| Contador BUG-PAR | Continua utilizando a testemunha genérica e suas categorias K6. `app/chamados/services/materializacao.py:373-386`. |
+| Explicador | Usa os estados de recusa para explicar se houve efeito. `app/chamados/services/explicador.py:121-131`. |
+| Guarda de espera e plantio | Consulta o derivador de horário compartilhado. `app/chamados/services/materializacao.py:843-866`. |
+
+## 3. Matriz tela × porta
+
+| Estado | Resultado |
+|---|---|
+| Aplicável | Guarda permite. A declaração efetiva permanece sujeita à porta do dia. `app/chamados/services/fio.py:494`, `app/chamados/services/validacao.py:615-623`. |
+| Inválida | Folga liberada. Horário inválido barrado. `app/chamados/services/fio.py:488-493`. |
+| Espera | Guarda esconde. A resposta de folga retorna do derivador antes da lógica de espera de horário. `app/chamados/services/fio.py:485-487`, `app/chamados/services/materializacao.py:711-715`. |
+| Indisponível | Guarda esconde. Falha efetiva desse leitor durante um POST de folga [nao verificado]. `app/chamados/services/fio.py:470-487`. |
+| Competência entregue | A entrada genérica recusa. A individual aplica a autorização da O121. `app/chamados/services/validacao.py:820-823`, `app/docs/PROMPTS.md:4179`. |
+| Sem dia do fato | Recusa antes do carimbo. `app/chamados/services/materializacao.py:902-904`. |
+| Pendência administrativa | Principal e irmãs vivas vetam a escrita. Divergência visual residual em F1. `app/chamados/services/validacao.py:604-610`. |
+| Já folga | Aceita sem criar outra `FolgaDia`. Relavra quando encontra trabalho. `app/chamados/services/validacao.py:631-667`. |
+| Férias | Folga nova consulta a precedência. Folga preexistente apresenta B4. `app/ponto/services/declarar_dia.py:128-132`, `app/chamados/services/validacao.py:615-623`. |
+| Holerite publicado | Veto no estado consultado. Corrida demonstrada em B3. `app/ponto/services/fechamento.py:2067-2068`. |
+| TXT gerado | Individual permitido quando ausentes os vetos da O121. Tranca e GUARDA_COMPETENCIA com TXT impedem o ato. `app/ponto/services/fechamento.py:2059-2074`. |
+
+## 4. Outras perguntas e atomicidade
+
+- **Mesma folga, viva e respondida:** recebe `VALIDACAO` com autor e fechamento administrativo. `app/chamados/services/validacao.py:529-534`.
+- **Hora ou resposta divergente, viva e respondida:** recebe `RECUSA` com o texto anterior e autor, depois `SILENCIO`. A resposta vigente é limpa. `app/chamados/services/validacao.py:537-547`, `app/chamados/services/disputa_emissao.py:1834-1892`.
+- **Muda:** segue pela porta de encerramento do dia, com SILENCIO quando ainda estiver viva no momento do fechamento. `app/ponto/services/veredito_celula.py:217-232`.
+- **Outro dia, conversa ou pergunta morta:** fica fora da seleção das irmãs. `app/ponto/services/veredito_celula.py:170-180`, `app/chamados/services/validacao.py:596-604`.
+
+A hora recusada permanece no histórico, sem plantio de batida. O último SILENCIO produz `silencio_decidido`, sem ação de responder novamente. O ajudante utiliza diretamente a reabertura, evitando a porta que envia o aviso de resposta recusada. `app/chamados/services/tarefa_do_dia.py:180-194`, `app/chamados/services/validacao.py:537-547`, `:1180-1195`.
+
+Recusa da reabertura, falha da relavratura e recusa da declaração desfazem os carimbos e atos das irmãs pelo rollback. A auditoria geral admite falha de registro, e o recálculo ordinário apresenta a ressalva F2. `app/chamados/services/validacao.py:626-655`, `:683-690`, `app/core/auditoria.py:17-27`.
+
+## 5. Ordem das travas e concorrência
+
+| Concorrência | Resultado |
+|---|---|
+| Dois cliques individuais | Empresa → Colaborador → Disputas → Chamados → Perguntas. A segunda validação relê o estado vigente. `app/chamados/services/validacao.py:830-882`, `:599-603`, `app/chamados/models.py:3239-3256`. |
+| Clique × resposta do colaborador | Compartilham a trava do colaborador. A resposta posterior ao encerramento é recusada pelo C6. Permanece B1 para a resposta alterada antes do POST. `app/chamados/services/disputa_emissao.py:1656-1691`. |
+| Clique × geração do TXT | Compartilham a trava de Empresa. A antiga validação coletiva de folga sai antes da escrita. `app/folha/views.py:163`, `app/chamados/services/validacao.py:820-834`. |
+| Clique × publicação/tranca | B3. |
+| Clique × foto automática do calendário | A variante aditiva trava Empresa e Colaborador. A variante comum começa pela trava do vínculo. Serialização integral com o aceite [nao verificado]. `app/escala/folgas.py:251-284`. |
+
+## 6. Classes de reprovação
+
+| Classe | Resultado |
+|---|---|
+| Segundo juiz | Reconhecimento da folga, C6 e K6 reutilizados. `app/chamados/services/validacao.py:518-520`, `:585`, `:604`. |
+| Segundo escritor | Reutiliza as portas de validação, reabertura, carimbo e declaração. `app/chamados/services/validacao.py:523-548`, `:668-669`. |
+| Relógio fora da borda | A compensação RECUSA/SILENCIO utiliza os instantes sob trava e o juiz do último ato. `app/chamados/services/disputa_emissao.py:1855`, `app/chamados/models.py:5219-5264`. |
+| Derivação paralela | A testemunha ainda deriva o estado de horário para uma decisão de folga. A divergência de alcance permanece em F1 e B4. `app/chamados/services/materializacao.py:1035-1041`. |
+| Teste que não morde | Os testes das demais guardas injetam estados e o teste de desempenho restringe sua captura às fontes K9. `app/chamados/tests/test_o199_botao_da_folga.py:567-574`, `:754-796`. |
+| Ordem de trava | Ordem individual corrigida. Pendência B3. |
+| Campo com dois significados | Dia civil e dia do turno discriminados por `conversa`. `app/chamados/juizes.py:346-350`. |
+| Pouso antes do pré-requisito | Dependência da O121 demonstrada. Ancestralidade e pouso efetivo [nao verificado]. `app/chamados/services/materializacao.py:905-909`, `app/escala/folgas.py:422-470`. |
+
+## 7. Aval x_3
+
+| Item | Veredito |
+|---|---|
+| (1) | **Parcial.** Guarda de folga recuperada e demais vetos visuais preservados. Pendência da principal e das irmãs conferida na escrita. Permanecem B2 e B3. `app/chamados/services/fio.py:480-494`, `app/chamados/services/validacao.py:604-614`. |
+| (2) | **Parcial.** Rótulo correto e tradução da recusa pelo service. B1 e B5 permanecem. `app/chamados/templatetags/chamados_tags.py:212-214`, `app/chamados/services/acoes_disputa.py:68-74`. |
+| (3) | **Implementado no caminho ordinário.** Há testes de clique único, fechamento das irmãs, rollback e rejeição de horário inválido. Execução RED/verde [nao verificado]. `app/chamados/tests/test_o199_botao_da_folga.py:196-270`, `:319-341`, `:539-565`. |
+| (4) | **Incompleto.** Relavratura acrescentada, porém permanece B4. `app/chamados/services/validacao.py:631-655`, `app/chamados/services/vigia_fio.py:271-272`. |
+| (5) | **Parcial.** Validação coletiva de folga barrada. A medida e lista das escalas antigas infratoras entre as 291 respostas estão [nao verificado]. A obra dona consta em `app/docs/BACKLOG.md:2993`. |
+
+Deploy, smoke real e recontagem após o aceite [nao verificado]. [nao verificado]
+
+## 8. Desenho x_4
+
+O desenho (iii) está implementado quanto ao ajudante único, utilização nos dois ramos, seleção do mesmo dia, sequência RECUSA/SILENCIO e rollback. `app/chamados/services/validacao.py:523-548`, `:593-690`.
+
+As diferenças relevantes são a autorização da folga pelo conteúdo encontrado durante o POST, o tratamento especial da folga preexistente com relavratura e a persistência do cartão desatualizado no detalhe. B1, B4 e B5. `app/chamados/services/validacao.py:818-859`, `:631-655`, `app/chamados/views.py:416-447`.
+
+Os REDs descritos no desenho têm cobertura estática dos casos principais. Execução dos onze REDs e dos mutantes propostos [nao verificado].
+
+## 9. Consultas adicionais
+
+Com Empresa carregada, o primeiro acesso às fontes da guarda, por pessoa e competência, tem o seguinte custo estrutural.
+
+| Situação | Consultas da guarda |
+|---|---:|
+| Sem registro de TXT | 2 |
+| TXT vigente fora da guarda fixa | 4 |
+| TXT vigente na guarda fixa, sem veto anterior | 9 |
+
+Fontes do cálculo em `app/folha/export.py:700-739`, `app/folha/models.py:203-226`, `app/ponto/services/fechamento.py:1894-1917`, `:2049-2074`.
+
+Na volta 2, a Central e o modal compartilham essas leituras pelo memo. Para as demais perguntas da mesma pessoa e competência, o acréscimo dessas fontes é **zero consultas**. O detalhe continua pagando por cartão. `app/chamados/services/fio.py:533-551`, `:710-711`, `app/ponto/services/fechamento.py:2054-2074`, `app/chamados/templatetags/chamados_tags.py:166`.
+
+O total efetivo das páginas, incluindo carregamentos de relações e outros juízes, permanece [nao verificado]. O teto declarado do modal é 1238 consultas. `app/chamados/tests/test_selo_teto_modal.py:187`.
+
+## 10. Achados da volta 1
+
+| Achado x_5 | Situação neste hash |
+|---|---|
+| B1 — Aceite coletivo | **Corrigido.** Recusa explícita s
+
+[truncado em 20000 de 24160 caracteres]
 
 ## 22/12 14:44 · sessao 35345c43f164 · O121 · verificador · origem=Code
 
@@ -3467,153 +3665,4 @@ Identidade independente do hash e da base, mordida integral e tempos efetivos ab
 
 **Conclusão:** nenhum bloqueante adicional identificado na leitura da correção. Laudo entregue em texto, sem gravação de `r.md`.
 
-## 22/12 12:45 · sessao ed938a863efb · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
-
-RESUMO: achado | proximo: decidir os 3 a situar e o circulo do 20/20 no chat | onde: app/core/contratos_estruturais.py:225
-
-## 1. Censo do registro J
-
-**29 lugares confirmados na cópia.** O registro contém 25 entradas J, uma delas com cinco ordinais. `_registro()` expande cada ordinal em uma chave independente e `DIVIDA_DIA_DA_BATIDA` seleciona as chaves J. `app/ponto/tests/test_contract_no_batida_date.py:304,390-409`.
-
-A identificação do HEAD pelo hash informado ficou [nao verificado], pois a cópia não contém metadados Git.
-
-Na tabela, **R** designa `app/ponto/tests/test_contract_no_batida_date.py`.
-
-| Nº | Arquivo e linha viva | Função | Expressão | Causa | Por quê | Registro |
-|---:|---|---|---|---|---|---|
-| 1 | app/chamados/services/disputa_emissao.py:810 | `_orfao_resolvido_cross_meianoite` | `_tz.localtime(t.entrada.timestamp).date()` | A SITUAR | Dia civil da entrada participa da supressão da cobrança. | R:173 |
-| 2 | app/chamados/services/disputa_emissao.py:811 | `_orfao_resolvido_cross_meianoite` | `_tz.localtime(t.saida.timestamp).date()` | A SITUAR | Dia civil da saída participa da mesma decisão. | R:174 |
-| 3 | app/escala/utils.py:1990 | `montar_grade_prevista_periodo_por_turno` | `locs[_k][0].date()` | F | Escolhe a linha que recebe a sobra. | R:238 |
-| 4 | app/folha/export.py:518 | `dias_ferias_com_batida` | `_tz.localdate(b.timestamp)` | A SITUAR | Determina presença física dentro das férias e retenção no TXT. | R:244 |
-| 5 | app/ponto/calculador/nucleo.py:220 | `minutos_do_oraculo` | `tu[0].date()` | SAI | Chave do agrupamento de minutos do oráculo. | R:254 |
-| 6 | app/ponto/janelas.py:96 | `competencia_fechada` | `_tz.localtime(timestamp).date()` | E | Escolhe competência civil para a guarda. | R:257 |
-| 7 | app/ponto/motor_calculo_v2.py:635 | `_periodos_pelo_marco` | `localizar(b.timestamp).date()` | B | Seleciona dias candidatos pela data civil. | R:298 |
-| 8 | app/ponto/motor_calculo_v2.py:743 | `_periodos_pelo_marco` | `localizar(e).date()` | B | Fallback civil no filtro de períodos. | R:299 |
-| 9 | app/ponto/motor_calculo_v2.py:744 | `_periodos_pelo_marco` | `localizar(k).date()` | B | Fallback civil no filtro de intervalos. | R:300 |
-| 10 | app/ponto/motor_calculo_v2.py:1060 | `MotorBase._dia_do_turno_do_par` | `_ent.date()` | A | Fallback de dia utilizado pela janela do par. | R:301 |
-| 11 | app/ponto/motor_calculo_v2.py:1470 | `MotorBase._previsto_do_dia` | `quando.date()` | A | Deriva do instante o dia do previsto. | R:302 |
-| 12 | app/ponto/motor_calculo_v2.py:1556 | `MotorBase._intervalo_descontado_no_dia` | `quando.date()` | A | Deriva do instante o dia do intervalo descontado. | R:303 |
-| 13 | app/ponto/motor_calculo_v2.py:2441 | `MotorBase._julgar_pontualidade` | `e.date()` | A | Consulta marcos do dia. | R:304, ordinal 1 |
-| 14 | app/ponto/motor_calculo_v2.py:2481 | `MotorBase._julgar_pontualidade` | `e.date()` | A | Monta o instante previsto da entrada. | R:304, ordinal 2 |
-| 15 | app/ponto/motor_calculo_v2.py:2506 | `MotorBase._julgar_pontualidade` | `e.date()` | A | Julga a volta do intervalo pelos marcos do dia. | R:304, ordinal 3 |
-| 16 | app/ponto/motor_calculo_v2.py:2586 | `MotorBase._julgar_pontualidade` | `e.date()` | A | Deriva início previsto na véspera. | R:304, ordinal 4 |
-| 17 | app/ponto/motor_calculo_v2.py:2588 | `MotorBase._julgar_pontualidade` | `e.date()` | A | Deriva início previsto no próprio dia. | R:304, ordinal 5 |
-| 18 | app/ponto/motor_calculo_v2.py:2598 | `MotorBase._julgar_pontualidade` | `localizar(entrada).date()` | A | Define a data do marco de saída. | R:305 |
-| 19 | app/ponto/motor_calculo_v2.py:2798 | `MotorBase.calcular_mes` | `entrada_local.date()` | B | Fallback civil na ausência de chave no mapa. | R:306 |
-| 20 | app/ponto/motor_calculo_v2.py:2826 | `MotorBase.calcular_mes` | `data_jornada = _prev_dj` | SAI | Herança por vão de até seis horas. | R:309 |
-| 21 | app/ponto/propositor.py:364 | `dia_posicional_completo` | `_tzp.localdate(b.timestamp)` | SAI | Seleciona marcas para julgar completude posicional. | R:313 |
-| 22 | app/ponto/services/cartorio.py:1437 | `_julgar_colab_corpo` | `_tz.localdate(_p.timestamp)` | G | Estabelece o piso de adesão pela primeira marca viva. | R:319 |
-| 23 | app/ponto/services/credito_parcial.py:77 | `dia_do_periodo` | `timezone.localtime(p.entrada).date()` | C | Agrupa atraso para abatimento do crédito no próprio dia. | R:323 |
-| 24 | app/ponto/services/dia_pago.py:132 | `_dia_de` | `timezone.localtime(p.entrada).date()` | C | Fallback civil sem resposta do mapa do motor. | R:326 |
-| 25 | app/ponto/services/fechamento.py:255 | `apurar_por_fatia` | `_data_local(b.timestamp)` | D | Atribuição das batidas à fatia do vínculo. | R:337 |
-| 26 | app/ponto/services/fechamento.py:1045 | `recalcular_fechamento_mes` | `timezone.localtime(b.timestamp).date()` | D | Descobre dias com batida fora dos dias cobertos. | R:341 |
-| 27 | app/ponto/services/fechamento.py:1091 | `recalcular_fechamento_mes` | `timezone.localtime(_p_orf.entrada).date()` | D | Atribui minutos do período órfão ao dia. | R:342 |
-| 28 | app/ponto/services/fechamento.py:1960 | `_so_a_data` | `timezone.localtime(quando).date()` | E | Normalização de datetime com fuso. | R:343 |
-| 29 | app/ponto/services/fechamento.py:1960 | `_so_a_data` | `quando.date()` | E | Normalização de datetime sem fuso. | R:344 |
-
-### Fechamento da contagem
-
-| Grupo | Lugares | Quantidade |
-|---|---|---:|
-| A | 10–18 | 9 |
-| B | 7–9, 19 | 4 |
-| C | 23–24 | 2 |
-| D | 25–27 | 3 |
-| E | 6, 28–29 | 3 |
-| F | 3 | 1 |
-| G | 22 | 1 |
-| SAI | 5, 20, 21 | 3 |
-| A SITUAR | 1, 2, 4 | 3 |
-| **Total** | | **29** |
-
-Contagem derivada de `app/ponto/tests/test_contract_no_batida_date.py:173-344,390-409`.
-
-A separação entre A e B confere. `calcular_mes` já entrega `dia_jornada` a `calcular_periodo`, enquanto `_dia_do_turno` limita as chaves do mapa às batidas gravadas como E. São os dois mecanismos descritos pelo aval. `app/ponto/motor_calculo_v2.py:993-1003,2877-2878`.
-
-## 2. Sobras, duplicatas e lugar estranho ao registro
-
-- **Fora do agrupamento completo:** zero. Todos os 29 lugares estão contemplados, incluindo SAI e A SITUAR. R:173-344.
-- **Contado duas vezes:** zero. Os dois ramos de `_so_a_data` ocupam a mesma linha física, mas possuem expressões e chaves distintas. `app/ponto/services/fechamento.py:1960` e R:343-344,399-404.
-- **Citado pelo aval e ausente do registro:** `data_de_adesao`, cuja expressão viva é `(tz or timezone).localdate(b.timestamp)`. `app/ponto/services/adesao.py:39-45`.
-
-A ausência de `data_de_adesao` se explica pelo detector. `_dotted()` resolve nomes e atributos encadeados, enquanto o receptor `(tz or timezone)` é uma expressão booleana. Essa forma também está ausente de `FORMAS_LEGADAS`. `app/core/medida_turno_do_par.py:86-92`, R:15,21-24,65-69,134-140.
-
-## 3. Os três lugares a situar
-
-### Chamados — dois lugares, uma decisão
-
-| Lugar | Estado no código | Obra dona e corte |
-|---|---|---|
-| app/chamados/services/disputa_emissao.py:810 | J vivo, dia civil da entrada. | DIA, antigo grupo (a). |
-| app/chamados/services/disputa_emissao.py:811 | J vivo, dia civil da saída. | DIA, antigo grupo (a). |
-
-A função já consulta `turnos_do_colab`, mas determina a supressão mediante `de != ds and dref in (de, ds)`. O consumidor devolve `turno_fechado_na_virada`. `app/chamados/services/disputa_emissao.py:801-814,877-882`.
-
-**Estado documentado da construção:** o grupo (a) chegou à construção, recebeu a exceção de última volta de DIA-GA-GB-ULTIMA-VOLTA-2112-1135 e terminou com a disputa excluída pelo verificador jga6. O bloqueio era calar um turno aberto quando outro turno do mesmo dia estivesse fechado na virada. `app/docs/RELATO.md:1712,1285` e `app/docs/PROMPTS.md:4178`.
-
-A obra correlata `BUG-ORFAO-COM-PAR` passou a fatia da própria DIA em 20/12. Seu contrato trata da prevenção da pergunta órfã pelo emissor. `app/docs/BACKLOG.md:3476` e `app/docs/RELATO.md:2650`.
-
-**Encaixe:** os dois ficam A SITUAR. Compartilham uma causa própria, a decisão de cobrança do turno na fábrica de perguntas. D trata da orfandade na apuração financeira por vínculo, comprovada em `app/ponto/services/fechamento.py:1045-1048,1090-1094`.
-
-### Folha — um lugar
-
-`app/folha/export.py:518`, `dias_ferias_com_batida`.
-
-- **Código:** a data civil identifica a batida fisicamente ocorrida durante férias. Depois, `dia_das_batidas` identifica os dias dos turnos das marcas retidas. `app/folha/export.py:517-528`.
-- **Efeito:** `classificar_export` usa esse resultado para atribuir `status='fora'` e `motivo='ferias_com_batida'`. `app/folha/export.py:910,999-1009`.
-- **Obra dona:** DIA, antigo grupo (d), liberado pelo item (1) de RESPOSTAS-DA-MANHA-2112-0745 após o encerramento da COMPETENCIA-PAGA-UM-JUIZ. `app/docs/CORTES.md:951`.
-- **Estado documentado:** construção gd, commit `9a3d7bc21` em cópia, verificador limpo e Opus final aprovado. A alteração do código de produção era comentário com AST igual. Faltavam junção, DIFF, inteira e pouso. `app/docs/RELATO.md:1802,1858,1863`.
-- **Estado da catraca desta cópia:** ainda J. R:244. Pouso posterior da gd [nao verificado]. [nao verificado]
-
-**Encaixe:** aproxima-se de E quanto à reclassificação J → P, preservando a operação civil. Entretanto, E foi delimitada como sem dinheiro, enquanto este lugar decide retenção no TXT. Seu estado documental é gd aprovado em cópia, com baixa ainda pendente no registro vivo. `app/docs/RELATO.md:1863` e `app/folha/export.py:999-1009`.
-
-## 4. Censo de `data_de_adesao`
-
-**Zero chamadores de produção encontrados na busca estática da cópia.**
-
-Os chamadores encontrados são quatro módulos de teste. [nao verificado]
-
-| Arquivo | Importação | Chamada |
-|---|---:|---:|
-| app/chamados/tests/test_c2_le_o_protesto_que_cobra.py | 27 | 57 |
-| app/chamados/tests/test_emissao_reata_orfa.py | 21 | 65 |
-| app/chamados/tests/test_orfa_sem_candidato.py | 27 | 49 |
-| app/ponto/tests/test_cobparc_v4_procedentes.py | 221 | 237 |
-
-A busca abrangeu a ocorrência literal do símbolo, importações do módulo, aliases, `getattr`, templates e comandos. Nenhum chamador adicional foi localizado. Nomes construídos dinamicamente em execução [nao verificado].
-
-Os consumidores de produção encontrados do módulo `ponto.services.adesao` importam `ids_com_adesao`.
-
-- `app/api/views_mensageria.py:1233`
-- `app/colaboradores/services/situacional.py:114`
-- `app/escala/services/furos_diarios.py:230`
-
-A função `data_de_adesao` continua existente, com os quatro chamadores de teste acima. Enquadra-se na L-111 pelo censo estático. `app/ponto/services/adesao.py:39-45`, `app/docs/LEIS.md:139`.
-
-Sua saída teria impacto **zero no contador J atual**, pois ela está ausente do registro. R:148-386,409.
-
-## 5. Pronto (c) — como a célula conta os três que saem
-
-| Lugar | Chave da dívida J | Dono pelo aval fornecido |
-|---|---|---|
-| Herança | R:309 | VAO-DA-JORNADA-JUIZ |
-| Agrupador do oráculo | R:254 | APOSENTA-ORACULO |
-| Completude posicional | R:313 | V3-BATERIA-DE-CASOS-PELA-REGRA |
-
-Os donos constam do anexo `x_1_aval.txt:13` fornecido na solicitação. Os históricos das obras estão em `app/docs/BACKLOG.md:2425,2951,1774`, respectivamente.
-
-O encadeamento do contador é este.
-
-1. `_registro()` insere os três lugares como chaves independentes. `DIVIDA_DIA_DA_BATIDA` contém todas as entradas J. R:390-409.
-2. A célula `('turno/marcos', 'um juiz por pergunta')` declara duas exceções, `PENDENTES_TURNO` e `DIVIDA_DIA_DA_BATIDA`, e `verde=False`. `app/core/contratos_estruturais.py:225-231`.
-3. `PENDENTES_TURNO` aponta para a tupla vazia existente em `PENDENTES['turno/marcos']`. `app/core/juizes.py:417-439,1397`.
-4. `_vazio()` importa a exceção e testa sua vacuidade. `test_celula_verde_tem_TODA_excecao_vazia` exige todas vazias. `test_celula_com_excecao_cheia_NAO_pode_estar_verde` recusa verde com qualquer exceção cheia. `app/core/tests/test_selo_contratos_estruturais.py:23-25,81-97`.
-5. `verdes()` soma uma unidade por célula declarada verde. `total()` calcula o denominador da matriz, e `linha_do_placar()` apresenta ambos. `app/core/contratos_estruturais.py:1043-1069`.
-
-**O círculo está confirmado.** Mesmo com os outros 26 lugares quitados, os três J restantes conservam a exceção cheia e impedem o verde dessa célula. A VAO, pelo seu registro e pelo novo aval, tem vez somente após o 20/20. `app/core/tests/test_selo_contratos_estruturais.py:90-97`, `app/docs/BACKLOG.md:2425`, anexo `x_1_aval.txt:13`.
-
-A contagem fecha, e a dependência circular permanece como decisão do chat.
-
-Pessoas, dias, minutos publicados e impacto financeiro de cada lugar [nao verificado]. Nenhum arquivo criado, editado ou apagado. [nao verificado]
-
-_6508 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6509 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
