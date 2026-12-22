@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 16:43** · publicado em **22/12/2026 16:43** (UTC-3)
+> Ultima resposta processada: **22/12/2026 16:50** · publicado em **22/12/2026 16:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 16:50 · sessao a9bee5ca4c4a · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar suite e os tres mutantes da volta | onde: app/chamados/tests/test_o199_botao_da_folga.py:129
+
+- **T1:** auxiliar único exclui somente `lido_dp_em`, nome do campo nesta cópia. Preserva todos os demais campos, quantidade e ordem das notas. (`app/chamados/services/nota.py:59`, `app/chamados/tests/test_o199_botao_da_folga.py:129`)
+- **T2:** comparação integral da pergunta morta preservada. A fixture cria diretamente as perguntas, sem emitir nota de resposta. (`app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:99`, `app/chamados/tests/test_o199_botao_da_folga.py:295`)
+- **T3:** revisão integral concluída. A comparação dos POSTs tardios ocorre após o aceite e a repetição do POST. A classe usa relógio congelado, com dois casos que exercitam explicitamente instantes atrasados e adiantados. Nenhum outro ajuste identificado. (`app/chamados/tests/test_o199_botao_da_folga.py:31`, `:385`, `:457`, `:494`)
+
+**RED-CERTO:** os dois testes continuam exigindo a recusa antes da comparação das notas (`app/chamados/tests/test_o199_botao_da_folga.py:173`). RED na base anterior [nao verificado].
+
+Mutantes novos = 0. Permanecem os três da volta, relativos ao aceite pelo detalhe, à intenção enviada pelo modal e à guarda da pergunta morta (`app/chamados/views.py:534`, `app/chamados/services/fio.py:986`, `:1002`). Execução [nao verificado].
+
+Compilação em memória e verificação isolada do auxiliar passaram. Diff restrito ao arquivo autorizado. Suite Django [nao verificado]. [nao verificado]
+
+LEI-AKITA: juizes novos=0 e padrao=n/a (instrumento).
 
 ## 22/12 16:43 · sessao 7f763952c72a · TELA-DO-COLAB-NAVEGADOR-V2 · construtor · origem=Code
 
@@ -3126,242 +3142,4 @@ Todos os casos de virada abaixo usam corte 21 e jornada de 20/11, 19:00, até 21
 
 [truncado em 20000 de 34664 caracteres]
 
-## 22/12 12:58 · sessao 220d79601a4f · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
-
-RESUMO: achado | proximo: construir G depois do pouso da O121, D e E | onde: app/ponto/services/cartorio.py:1446
-
-## 1. Mapa do lugar
-
-**Dívida confirmada.** O cartório escolhe a primeira batida viva de toda a vida do colaborador, mas toma seu dia pela data civil. O piso correto já é respondido pelo juiz T1. (`app/ponto/services/cartorio.py:1444-1446`, `app/ponto/turnos.py:3041-3068`)
-
-O piso alimenta `em_operacao_desde`, que determina a pré-adoção no supra-juiz. Pode alterar a classificação de furo e a acusação de cadastro, com consequências para cobrança e retenção. (`app/ponto/services/cartorio.py:1754-1759`, `app/ponto/supra_juiz.py:344,415-449,535-537`, `app/folha/export.py:1416-1423`)
-
-Três consumidores irmãos já usam corretamente o histórico do juiz:
-
-| Consumidor | Leitura |
-|---|---|
-| Supra-juiz, comando | Primeira ocorrência do mapa histórico. `app/ponto/management/commands/supra_juiz.py:110-115` |
-| Emissor retroativo | Mesma leitura. `app/ponto/management/commands/emitir_furo_retroativo.py:60-65` |
-| Reconciliador da grade | Primeira ocorrência por colaborador, em lote. `app/ponto/management/commands/reconciliar_grade.py:104-107` |
-
-O cartório é acionado diariamente por empresa, pela vigia de hora a cada dez minutos e por eventos. (`app/config/crons.py:402,671`, `app/ponto/signals.py:114`, `app/chamados/signals.py:241`)
-
-**Alcance medido:** zero pessoas e zero dias divergentes nas competências 11 e 12, no universo informado de 601 pessoas. Sítio 9, anexo fornecido `x_3_medida.txt:5,18`. Frequência efetiva das chamadas em produção [nao verificado].
-
-## 2. Censo de leitores e escritores
-
-### Superfície diretamente atingida
-
-| Valor ou função | Escritor | Leitor |
-|---|---|---|
-| `_p` | Consulta da primeira batida viva | Conversão civil na linha seguinte. `app/ponto/services/cartorio.py:1444-1446` |
-| `adesao` | `_julgar_colab_corpo` | Guarda de histórico vazio e argumento do classificador. `app/ponto/services/cartorio.py:1446,1452,1758` |
-| `em_operacao_desde` | Argumento fornecido pelo consumidor | `classificar_dia`. `app/ponto/supra_juiz.py:257,344` |
-| `pre_adocao` | `classificar_dia` | Ramo de furo e ramo de cadastro sem vínculo. `app/ponto/supra_juiz.py:344,415,535` |
-| Dia por PK | `_dia_das_batidas_puro`, alimentado por T1 | `dia_das_batidas`. `app/ponto/turnos.py:3119-3128,3238-3247,3064-3068` |
-
-Os quatro fornecimentos produtivos de `em_operacao_desde` encontrados são o ramo nunca bateu, o ramo normal do cartório e os dois comandos irmãos. (`app/ponto/services/cartorio.py:1523,1758`, `app/ponto/management/commands/supra_juiz.py:197`, `app/ponto/management/commands/emitir_furo_retroativo.py:110`)
-
-### Chamadores produtivos
-
-`_julgar_colab_corpo` tem três entradas diretas dentro de `julgar_colab`, correspondentes à primeira passada, ao rejulgamento após reconciliação e à releitura após emissão. (`app/ponto/services/cartorio.py:1131,1166,1223`)
-
-Entradas de `julgar_colab` encontradas:
-
-- `app/ponto/management/commands/processar_cartorio.py:69`
-- `app/ponto/management/commands/celula_veredito_velho.py:172`
-- `app/ponto/management/commands/lavrar_status_competencia.py:56`
-- `app/escala/regua_defesa.py:690`
-- `app/ponto/services/cartorio.py:2516`
-
-Pela porta unitária `julgar_celula`, incluindo chamadas qualificadas pelo módulo:
-
-- `app/ponto/signals.py:114`
-- `app/chamados/signals.py:241`
-- `app/chamados/reconciliador.py:899,901`
-- `app/chamados/services/cobrar_dia.py:41`
-- `app/ponto/portas/celula.py:569`
-- `app/colaboradores/services/pos_vinculo.py:89`
-- `app/ponto/services/veredito_celula.py:295,660`
-- `app/ponto/services/justificativa.py:351`
-- `app/ponto/services/flip_batida.py:105`
-- `app/ponto/services/fechamento.py:2477`
-- `app/ponto/services/furos_sem_cobranca.py:128`
-- `app/ponto/services/vigia_de_hora.py:183`
-- `app/ponto/management/commands/rejulgar_ausencia_em_folga.py:78`
-- `app/ponto/management/commands/curar_residuo_bug115.py:146`
-
-A passagem adiada após commit também retorna pela porta unitária. (`app/ponto/services/cartorio.py:2461-2469`)
-
-### Valores derivados e persistência
-
-O piso é uma variável local. Os possíveis efeitos persistidos seguem pelas portas existentes:
-
-- Classificação, `out['cods']`, emissão e fábrica de perguntas. (`app/ponto/services/cartorio.py:1784-1787,2098-2144,1177-1192`)
-- `CelulaDia.protestos`, `veredito`, `veredito_via`, `veredito_em`, ata e status, pela porta de lavratura. (`app/ponto/portas/celula.py:1753-1790`)
-- Carimbo e insumos pela porta `carimbar`. (`app/ponto/portas/celula.py:1868-1889`)
-- `FURO_PRE_ADOCAO` integra a lista de protestos isentos de cobrança do colaborador. (`app/ponto/supra_juiz.py:49-51`)
-- Retenção do TXT, prévia e lista fora da folha leem a consequência lavrada. (`app/folha/export.py:1416-1423,1478`, `app/folha/previa.py:180`, `app/folha/fora_da_folha.py:125`)
-- Reconciliador de chamados e vigia de furos leem os protestos que autorizam cobrança. (`app/chamados/reconciliador.py:1082`, `app/ponto/services/furos_sem_cobranca.py:35,56`)
-
-Nenhuma referência direta ao piso foi encontrada em templates ou JavaScript. Chamadas dinâmicas externas à cópia [nao verificado].
-
-### Código sem chamador produtivo — pertence à E
-
-`data_de_adesao` chama `primeira_batida`; ambas conservam a derivação civil. (`app/ponto/services/adesao.py:31-45`)
-
-O censo estático encontrou apenas estes consumidores de teste: [nao verificado]
-
-- `app/chamados/tests/test_orfa_sem_candidato.py:27,49`
-- `app/chamados/tests/test_c2_le_o_protesto_que_cobra.py:27,57`
-- `app/chamados/tests/test_emissao_reata_orfa.py:21,65`
-- `app/ponto/tests/test_cobparc_v4_procedentes.py:221,237`
-- Dublê de `primeira_batida` em `app/ponto/tests/test_os6_turno_aberto_saida.py:514`.
-
-O mesmo módulo contém `ids_com_adesao`, com consumidores produtivos em `app/api/views_mensageria.py:1233`, `app/escala/services/furos_diarios.py:230` e `app/colaboradores/services/situacional.py:114`. A retirada pela L-111 cabe à causa E, conforme anexo 1, item (2). (`app/docs/LEIS.md:139`)
-
-## 3. Leis e cortes herdados
-
-| Lei | Aplicação em G |
-|---|---|
-| L-001, L-002, L-011 | Leitura da autoridade existente, sem derivação paralela nem juiz novo. `app/docs/LEIS.md:59-60,69` |
-| L-007 | Escrita pelos pontos canônicos de lavratura. `app/docs/LEIS.md:65` |
-| L-025 | Universo apurável exclui retratadas. `app/docs/LEIS.md:76` |
-| L-073, L-088 | Respeitar o encerramento do turno e o significado de furo. `app/docs/LEIS.md:102,122` |
-| L-085 | Jornada pertence ao dia de início. `app/docs/LEIS.md:119` |
-| L-026, L-090 | Competência pela janela do cadastro da empresa. `app/docs/LEIS.md:77,125` |
-| L-099 | Coerência entre os leitores, determinismo e idempotência. `app/docs/LEIS.md:124` |
-| L-101 | Cron de prazo delega ao juiz existente. `app/docs/LEIS.md:129` |
-| L-110 | Casos pela regra antes do código. DIFF mede impacto. `app/docs/LEIS.md:138` |
-| L-111 | Extinção das funções sem chamador produtivo. `app/docs/LEIS.md:139` |
-| L-112, L-132 | Início declarado do vínculo e separação das jornadas na troca. `app/docs/LEIS.md:162,155` |
-| L-123, L-124 | Padrão declarado e horizonte de relavratura. `app/docs/LEIS.md:146-147` |
-| L-092, L-094, L-113 | Proteções do gravado, DIFF e trilha, observadas as emendas. `app/docs/LEIS.md:114,127,160-161` |
-
-Cortes aplicáveis:
-
-- PDF-SEM-REGRA-PROPRIA estabelece o juiz como fonte do dia e o tratamento da marca sem turno reclamante. (`app/docs/CORTES.md:430`)
-- LEIS-AGRUPA-87-0612-1900 reforça o universo apurável e o dia dado pelo juiz. (`app/docs/CORTES.md:759`)
-- DIA-DA-BATIDA-DIVIDA-A-ZERO mantém as proibições de juiz novo, afrouxamento da catraca e mudança concomitante de cálculo. (`app/docs/CORTES.md:814`)
-- MOTOR-14-VOLTA mantém a proibição de tocar gravado exportado e o encerramento ao estourar o teto. (`app/docs/CORTES.md:946`)
-- DIA-POR-CAUSA-V2 determina G isolada, depois de D, E e do pouso da O121 nos arquivos envolvidos. Fonte: anexo 1, item (2). Registro independente desse novo aval na cópia [nao verificado]. [nao verificado]
-
-## 4. Contrato de entrada e custo
-
-**Autoridade:** `ponto.turnos.dia_das_batidas(c, None, None)`. O resultado é um mapa `{PK da batida: date}`, produzido pelo julgador histórico T1. (`app/ponto/turnos.py:3041-3068`, `app/core/juizes.py:408`)
-
-| Dimensão | Contrato |
-|---|---|
-| Unidade | Um colaborador, uma PK como identidade da marca. `app/ponto/turnos.py:3057,3064` |
-| Universo | Vida inteira, inclusive anterior à janela de células julgadas. `app/ponto/turnos.py:3172-3177,3181,3200-3207` |
-| Exclusões | Retratadas. Batida pendente de aprovação integra o universo. `app/ponto/turnos.py:2997-3029` |
-| Ordem | Instante crescente, desempate pela PK. `app/ponto/turnos.py:3176` |
-| Cadastro | Células, DNA, vínculos históricos e geradoras da janela histórica. `app/ponto/turnos.py:3209-3239` |
-| Seleção | Valor da primeira chave na ordem do mapa. `app/ponto/management/commands/supra_juiz.py:114-115` |
-| Marca sem turno reclamante | O próprio juiz publica o dia local dela. `app/ponto/turnos.py:3119-3128,52-55` |
-| Histórico vazio | Mapa vazio; piso ausente. `app/ponto/turnos.py:3200-3207,3065-3068` |
-
-**Custo estático da troca:**
-
-- Hoje, uma consulta `first()` por passada do corpo. (`app/ponto/services/cartorio.py:1444-1446`)
-- A carga histórica tem uma consulta de batidas, uma de células, uma de vínculos e eventual complemento de geradoras. São três ou quatro consultas explícitas de alimentação com histórico não vazio. (`app/ponto/turnos.py:3172-3177,3216,3229-3231`, `app/escala/alimentacao.py:75-80,150-162`)
-- Sem histórico, a saída ocorre depois da consulta de batidas. (`app/ponto/turnos.py:3206-3207`)
-- O DNA aproveita as células carregadas. (`app/ponto/turnos.py:3237`, `app/escala/utils.py:91-109`)
-- A grade já consulta T1, porém retorna turnos da janela e pode fornecer células próprias à carga. Isso exige cuidado ao tentar aproveitar essa leitura para obter o piso da vida inteira. (`app/escala/utils.py:1604-1611`, `app/ponto/turnos.py:1864-1884`)
-
-Custo SQL total, consultas indiretas, memória e tempo de pareamento [nao verificado]. A escala da carga cresce com o histórico. O orçamento deve ser medido por ato e por passada, incluindo as releituras do cartório. (`app/ponto/turnos.py:3199-3247`, `app/ponto/services/cartorio.py:1131,1166,1223`)
-
-## 5. Matriz pela regra antes do código
-
-D = dia de início declarado da jornada. Para a jornada noturna, considerar 23:50–07:50, sem pausa declarada. Os minutos da matriz são minutos brutos de relógio. A referência da jornada noturna está na fixture existente. (`app/ponto/tests/test_pisos_adesao_f5.py:38-61,71-76`)
-
-As respostas atuais abaixo são deduções da leitura. Execução dos casos novos e RED efetivo [nao verificado].
-
-| Caso e cadastro/batidas | Resposta pela regra | Código atual | RED exigido |
-|---|---|---|---|
-| G1. Primeira jornada diurna, E07:00/S19:00 em D | Piso D. Dias anteriores elegíveis são pré-adoção. L-085. | Piso D. | Controle de igualdade com os irmãos. `app/ponto/tests/test_pisos_adesao_f5.py:169-185` |
-| G2. Primeira jornada noturna, E00:02/S07:50 em D+1 | Piso D, 468 min brutos. L-085. | Piso D+1. Com fato corretamente reconhecido, o ramo de furo total fica fora. | Capturar `em_operacao_desde=D` e duas marcas em D pela porta real. `app/ponto/services/cartorio.py:1446,1706-1708,1758`, `app/ponto/supra_juiz.py:394-397` |
-| G3. Mesma escala, apenas E00:02 em D+1 | Piso D; jornada aberta, zero minuto de par fechado. L-085/L-088/L-103. | Piso D+1. | Piso correto e tratamento existente da ponta. `app/ponto/supra_juiz.py:519-531`, `app/docs/LEIS.md:131` |
-| G4. Mesma escala, apenas S07:50 em D+1 reclamada por T1 | Piso D; entrada faltante segue pela regra da ponta. | Piso D+1. | Conferir primeiro o dia pelo juiz real e depois o argumento da lavra. `app/ponto/turnos.py:3084-3110`, `app/ponto/services/cartorio.py:1446` |
-| G5. Primeira marca retratada em D−2; primeira viva diurna em D+2 | Piso D+2; D continua pré-adoção quando elegível. L-025. | Já acerta a exclusão. | Nenhuma retratada pode definir o piso. `app/ponto/tests/test_pisos_adesao_f5.py:142-167` |
-| G6. Sem marca viva, inclusive quando a única marca foi retratada | Piso ausente; conservar a precedência do ramo nunca bateu, inclusive cobertura e folga. | Entra nesse ramo. | Controle de trabalho, folga, cobertura e ausência de emissão. `app/ponto/services/cartorio.py:1452-1576` |
-| G7. Primeira PK é pausa solta S00:01 de D+1; par posterior pertence a D | Piso D+1, conforme a primeira marca. | Piso D+1. | Mutante `min(mapa.values())` deve morrer. `app/ponto/tests/test_pisos_adesao_f5.py:292-305` |
-| G8. Virada da competência, D=20/12, E00:02/S07:50 de 21/12, corte 21 | Piso 20/12; jornada de 468 min brutos pertence à comp. 12. L-085/L-090. | Piso 21/12, comp. 01 pela data civil. | Piso em dezembro; preservar as duas consultas de competência da O121. `app/docs/LEIS.md:119,125`, `app/ponto/services/fechamento.py:2026-2048` |
-| G9. A contém a jornada noturna de D; B diurno desde D+1 | Jornada reclamada por A dá piso D. Jornada nova de B pertence a B. L-085/L-132. | Primeira marca após meia-noite dá piso D+1. | Fixture com os dois vínculos, validando pela resposta de T1 e sem transferir par novo. `app/ponto/turnos.py:1927-1966`, `app/docs/LEIS.md:155` |
-| G10. A/B, par 22:00–02:00 e novo par 06:00–11:00 depois da troca | Piso D; 240 min em D e 300 em D+1. L-132. | Piso D pela primeira entrada civil. | Controle da primeira PK e da separação das jornadas. `app/docs/LEIS.md:155` |
-| G11. Primeira marca viva sem turno reclamante | Piso é o dia que T1 publica para a marca sem reclamante. | Coincide quando o juiz publica o civil. | Proibir fallback próprio e preservar a marca espúria. `app/ponto/turnos.py:3044-3046,3119-3128` |
-| G12. Falha técnica da carga histórica | Propagar a falha. Histórico vazio é uma resposta válida distinta. L-001/L-002. | A consulta civil pode responder sem executar o julgamento histórico. | Interpor exceção na autoridade e verificar ausência de lavratura fundada em piso inventado. `app/ponto/services/cartorio.py:1259-1286` |
-| G13. Primeira marca de jornada antiga, fora da janela atual | Piso continua o da primeira marca de toda a vida. | A consulta sem corte já conserva essa propriedade. | Julgar janela distante; matar mutante com mapa limitado a `d0,d1`. `app/ponto/services/cartorio.py:1444-1446`, `app/ponto/turnos.py:3181,3241-3245` |
-| G14. D−1 era dia previsto sem marca, antes da primeira jornada de G2 | Continua pré-adoção, quando satisfeitos os demais portões. | Mesmo resultado. | Controle de ausência de cobrança anterior à adesão. `app/ponto/supra_juiz.py:394-418` |
-| G15. Registro retroativo anterior à primeira marca ou retratação da primeira | A próxima carga deve escolher a nova primeira PK viva. | Reconsulta a primeira viva civil. | Interpor alterações antes/depois da leitura e exigir uma única fotografia ordenada para a escolha. `app/ponto/tests/test_pisos_adesao_f5.py:196-237,239-276` |
-
-**Distinção importante em G11/G12:** o mapa histórico integral começa com todas as PKs apuráveis e substitui os dias das reclamadas. Uma PK viva sem reclamante possui resposta do juiz; uma PK retratada fica fora da apuração. Uma falha técnica deve seguir a propagação existente. (`app/ponto/turnos.py:3172-3177,3201,3119-3128`, `app/ponto/services/cartorio.py:1259-1286`)
-
-### Ressalva à conclusão do laudo antigo
-
-O efeito do piso não fica limitado ao furo por ausência de fato. O supra-juiz também lê `not pre_adocao` no ramo de trabalho sem vínculo e previsto zero. É necessário um controle adversarial desse segundo leitor, inclusive com os portões da O121. Existência produtiva de uma combinação que altere seu resultado [nao verificado]. (`app/ponto/supra_juiz.py:535-537`, `app/ponto/services/cartorio.py:1314-1331`)
-
-## 6. Desenho mínimo da cura
-
-Substituir as linhas 1444–1446 pelo consumo do mapa histórico, seguindo os comandos irmãos:
-
-```python
-from ponto.turnos import dia_das_batidas
-
-dias_por_batida = dia_das_batidas(c, None, None)
-adesao = next(iter(dias_por_batida.values()), None)
-```
-
-Proposta fundada em `app/ponto/management/commands/supra_juiz.py:110-115` e `app/ponto/turnos.py:3064-3068,3119-3128,3176`.
-
-A leitura fica fora do laço das células. Retirar o parâmetro `Batida` do corpo privado e sua passagem por `_kw`, pois essa consulta é o uso vivo desse parâmetro. (`app/ponto/services/cartorio.py:1045,1114-1117,1289,1444-1446`)
-
-### Arquivos e testes [nao verificado]
-
-| Arquivo | Intervenção proposta |
-|---|---|
-| `app/ponto/services/cartorio.py:1444-1446` | Migrar a fonte do piso. |
-| `app/ponto/tests/test_pisos_adesao_f5.py:89-110,121-167,292-305` | Acrescentar a porta real do cartório à prova de igualdade dos pisos, mais casos G da matriz. |
-| `app/ponto/tests/test_contract_no_batida_date.py:319` | Retirar a entrada J quando sua expressão tiver desaparecido. |
-
-Dublês que executam o corpo real e precisam receber a nova fronteira de leitura, conforme necessário:
-
-- `app/chamados/tests/test_o66_classe_c_memoria.py:109,173,177`
-- `app/chamados/tests/test_e3_pos_suite_sem_banco.py:165,181,185`
-- `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:123,138-141`
-- `app/ponto/tests/test_ausencia_ata_dispensa.py:151,159-163`
-- `app/ponto/tests/test_e3_nb_impressao_memoria.py:161,196-201`
-- `app/ponto/tests/test_e4b_c5_sem_banco.py:1246,1279`
-- `app/ponto/tests/test_os6_turno_aberto_saida.py:504,528-529`
-
-A necessidade exata de ajuste de cada dublê será confirmada pela execução [nao verificado].
-
-Testes de proteção do entorno: [nao verificado]
-
-- Nunca bateu e readesão. `app/ponto/tests/test_cartorio_nb_readesao.py:11`, `app/ponto/tests/test_x1_folga_sem_adesao.py:83,254-323`.
-- Impressão, cobertura e status. `app/ponto/tests/test_selo_b5u_nunca_bateu_ve_ausencia.py:53-70`, `app/ponto/tests/test_e3_nb_impressao_memoria.py:250-293`.
-- Competência entregue e ato humano. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:631-660,1460-1498,1571-1672`.
-- Custo no caminho da batida. `app/ponto/tests/test_selo_chokepoint_escrita.py:343-354,491-534`.
-
-### Impressão e relavratura
-
-A impressão atual inclui as marcas vizinhas, cadastro e demais insumos, mas o piso absoluto não integra o hash. Existe saída por impressão igual antes da classificação. A sonda deve comparar a classificação forçada e a passagem ordinária, para verificar eventual estoque com classificação anterior. (`app/ponto/services/cartorio.py:504-594,1663-1691`)
-
-Proposta de escopo: conservar o mecanismo de impressão e tratar eventual estoque divergente pela relavratura autorizada e pelo horizonte existente. Necessidade de alterar o hash [nao verificado]. (`app/docs/LEIS.md:147`, `app/ponto/services/cartorio.py:1017-1021`)
-
-### Catracas e mutantes
-
-- Remover **somente o J** da linha 319. O P da carga civil vizinha continua legítimo. (`app/ponto/tests/test_contract_no_batida_date.py:318-320`, `app/ponto/services/cartorio.py:1619-1620`)
-- A catraca compara sítios efetivos com o registro e acusa registros obsoletos. (`app/ponto/tests/test_contract_no_batida_date.py:416-446`)
-- O registro da cópia contém 29 ocorrências J, consideradas as ordens múltiplas. G quita uma ocorrência. A célula estrutural continua vinculada ao saldo real. (`app/ponto/tests/test_contract_no_batida_date.py:298-344,390-409,599-605`, `app/core/contratos_estruturais.py:225-231`)
-- Mutantes obrigatórios: retorno ao civil; `min()` dos dias; primeira PK por ordem de inserção; recorte pela competência; inclusão de retratada; exceção transformada em histórico vazio; leitura por célula; perda das guardas de entrega. (`app/ponto/tests/test_pisos_adesao_f5.py:121-167,196-339`, `app/ponto/services/cartorio.py:1107-1119,1427-1435`)
-
-Nenhuma baixa de teto de consultas pode ser numericamente proposta com a evidência disponível. O próprio selo exige justificativa escrita para aumento. (`app/ponto/tests/test_selo_chokepoint_escrita.py:343-354`)
-
-## 7. Impacto em minutos e pessoas
-
-| Competência | Pessoas divergentes | Dias
-
-[truncado em 20000 de 24972 caracteres]
-
-_6512 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6513 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
