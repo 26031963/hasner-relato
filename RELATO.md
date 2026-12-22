@@ -984,6 +984,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 20:59 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO dossie_import_tardio/r.rc (20:58 rc=0): pronto -- PUXA P14 -> EXCECAO-DE-IMPORT-TARDIO-VIRA-INSTRUMENTO (BACKLOG:1840, pousa em ato proprio L-105; selo com deploy.sh e do opus); menor saida pela MENOS-E-MAIS = mi7 em dois pousos pelo deploy existente (fornecedores compativeis, depois consumidores); mi7 inteira segue segurada
 - 20:59 DESPACHO P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO: corte_mi7 (particao mi7a/mi7b hunk a hunk, prova das misturas, testes e REDs por pouso) -> Codex leitura
 - 23:55 colhido O121 construtor_t6/r.rc (23:51 rc=0): nove vermelhos curados (7 cenarios, 2 catracas), nenhuma porta nova; commit 8cc12ce5a so na copia. Comp 11 x gabarito: 319 no TXT, 203 no gabarito, 142 pares iguais; divergentes 0025 75, 0200 32, 0243 71, 8069 82, 8792 22, 0284/0251/0286 10 (so no holerite); 15 linhas do gabarito sem par de nome
+- 03:01 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_teto1b/r.rc (03:01 rc=0): nas pistas, controle verde, RED vermelho (58 falhas e 1 erro sem a cura) e 25 de 25 mutantes mortos sobre 95890f99f; volta inteira em marcha na pista (volta_teto1b)
 - 02:13 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_teto1b/r.rc (02:12 rc=0): cauda e releitura curadas; bloqueia 1, fila 1. O bloqueio: celula sem geradora com dois vinculos sobrepostos (app/ponto/services/fechamento.py:237 nao da dono a esse dia). Medido nas comps 11 e 12, frota: 343 dias de pausa por duracao com excesso, 0 sem geradora e 0 de outro vinculo (logs/intervalo_duracao_11_0.out, 11_1, 12_0, 12_1)
 - 02:08 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_teto1b/r.rc (02:07 rc=0): cauda, geradora nula e segunda releitura curadas, commit 95890f99f na copia; no motor so o ajudante do teto (app/ponto/motor_calculo_v2.py::_pausa_duracao_para_teto). Nas pistas: controle, RED, 25 mutantes e volta (recorte_teto1b); verificador Codex do ajuste no ar; diff_teto1 reaberto sobre 95890f99f
 - 02:08 superado INTERVALO-PRE-ASSINALADO-CONTRATO recorte_teto1/r.rc (02:08 rc=9): recorte de 5d8b0d235 encerrado por mim; controle verde, RED 48 falhas e 1 mutante morto (M3) antes disso
@@ -17197,6 +17198,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**22/12 03:01:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9bfa1a365a (889 car., na trilha privada)
 
 **22/12 01:58:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cb315c3dfb (2483 car., na trilha privada)
 
