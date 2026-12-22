@@ -606,6 +606,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `CODEX-LEITURA-ATE-0215-2212-0106` (aval de 22/12, excecao com hora marcada a REGRA-DO-TETO-CB1B-2212-0001: leitura no Codex ate 02:15; sem lei nova)
 - `TETO-PAUSA-BATIDA-2212-0110` (corte de 22/12 com ! do motor so para o teto da pontualidade na pausa por duracao batida; aplica L-093 e L-032, sem lei nova)
 - `QUEIMA-OPUS-2212-0140` (corte de 22/12, conduta com prazo ate 23/12 18:00: ate 5 verificadores opus em paralelo, que tambem conferem laudo; sem lei nova)
+- `TEMPO-NAO-PARA-O-CB1-2212-0200` (corte de 22/12, conduta: na bateria host_cb1c, selo que cai por tempo relanca sozinho com a VM vazia; selo vermelho para; 3 quedas do mesmo selo = PAREI !; sem lei nova)
 
 ## CORTES que viraram lei
 
