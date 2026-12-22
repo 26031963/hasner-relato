@@ -601,6 +601,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `CURAS-DA-12-PREPARO-2212-0000` (aval de 22/12, so leitura das duas curas do motor para a comp 12; sem lei nova)
 - `REGRA-DO-TETO-CB1B-2212-0001` (aval de 22/12, VM exclusiva para a bateria do cb1; sem lei nova)
 - `MEDIR-LOTE-CLASSE-A-2212-0029` (aval de 22/12, medicao do lote da classe A so na sombra; sem lei nova)
+- `PRE-AUDITORIA-20-20-2212-0038` (aval de 22/12, leitura dos lugares que faltam para o 20/20; sem lei nova)
 
 ## CORTES que viraram lei
 

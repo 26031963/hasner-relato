@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 00:39** · publicado em **22/12/2026 00:39** (UTC-3)
+> Ultima resposta processada: **22/12/2026 00:39** · publicado em **22/12/2026 00:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 00:39 · sessao 8ddd190905db · - · - · origem=Ronald (tmux)
+
+**D/F entregues ao agente principal.**
+
+- Comp. 12: 52 pessoas distintas, 157 dias, 6.750,05 min de 8069 na seleção fornecida. BATIDA representa 9 pessoas, 58 dias, 2.266,96 min lançados e 1.469,943453 min de excesso aritmético. Fonte: `x_2_dias.txt:178-334`.
+- A pergunta de lei efetivamente pendente é a inclusão da folga trabalhada no teto da jornada normal do mesmo dia. O universo anteriormente medido apresentou zero dias mistos entre 950 dias carimbados nas competências 11 e 12. Fonte: `app/docs/BACKLOG.md:2945`.
+- O RED da cura irmã na competência 12 está fora da seleção fornecida. A interseção completa permanece [nao verificado]. Fonte: `app/docs/BACKLOG.md:2940`.
+- Sonda completa encaminhada ao principal, usando a autoridade mensal real e a carga coletiva do pareador. Runtime e resultado de execução [nao verificado]. Fonte: `app/ponto/services/espelho.py:1031`, `app/ponto/turnos.py:3295`.
+
+Nenhum arquivo foi criado, alterado ou removido.
 
 ## 22/12 00:39 · sessao df6101752987 · - · - · origem=Ronald (tmux)
 
@@ -1784,92 +1795,4 @@ Classifique como dúvida os turnos abertos, órfãos, partidos e os dias cuja at
 
 O filtro de feriados pode usar `feriados_do_colab`, considerando o município do vínculo histórico. (`app/core/feriados.py:135-168`)
 
-## 21/12 23:31 · sessao e969a5f076f7 · O121 · leitura · origem=Code
-
-RESUMO: vermelho | proximo: corrigir 7 cenários de teste e 2 catracas | onde: app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:29
-
-**Diagnóstico: 7 (T), 2 (C), nenhum (P) demonstrado pelos nove vermelhos.** A execução após as correções permanece [nao verificado].
-
-## 1. Os três `test_gera_valida_*` — (T)
-
-| Teste | Causa comum | [nao verificado]
-|---|---|
-| `define_folga_e_gera_outra_foto` | Fixture incompatível com a retenção esperada. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:135` |
-| `declara_folga_e_gera_outra_foto` | Mesma fixture. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:140` |
-| `vincula_calendario_e_gera_outra_foto` | Mesma fixture, com problema adicional de relógio. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:144` |
-
-O x_1 registra os três colaboradores como `entra`. Os testes falharam antes de gerar o primeiro TXT. A classificação inicial exige duas retenções que o cenário montado não produz. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:247-249`.
-
-### Pessoa `hora`
-
-- Tem entrada às 14h, retorno do intervalo às 19h e saída às 23h. Falta exclusivamente a saída para intervalo. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:43`.
-- A L-033 libera a folha quando as pontas estão acesas e o único protesto é `FURO_PARCIAL` de pausa. Portanto, esse cenário permite `entra`, com `motivo=None`. `app/folha/export.py:958-959`, `:1322-1329`, `:1347`, `:1420-1423`.
-- **Correção mínima proposta:** montar um furo real de ponta, com outra pergunta legítima ainda sem resposta no mesmo dia. Por exemplo, registrar inicialmente apenas a saída das 23h, deixar a fábrica emitir os marcos faltantes e responder à pergunta `saida_sem_entrada`, instância `inicio`, com 14h. A retenção esperada passa a ser `furo_espelho`. Depois da validação, as pausas podem continuar pendentes pela L-033. O intervalo fixo declarado permite calcular os 480 minutos esperados. `app/chamados/services/declaracao_texto.py:43-47`, `app/chamados/services/fabrica_da_celula.py:68-74`, `app/folha/export.py:1096-1101`, `app/ponto/turnos.py:690-699`. Resultado integrado dessa fixture [nao verificado].
-
-### Pessoa `folga`
-
-- Tem as quatro batidas completas de uma jornada normal. A ausência de folga cadastrada mantém o 6x1 ligado por padrão. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:44`, `app/escala/models.py:1388-1397`.
-- O protesto `PREVISTO_COM_DIA_INDEFINIDO` por falta de folga pertence ao ramo do dia previsto sem batida. O cenário apresentado tem jornada realizada e marcos completos. `app/ponto/supra_juiz.py:394-441`, `:498-508`.
-- **Correção mínima proposta:** produzir uma divergência real que desapareça quando aquele dia virar folga. Por exemplo, cadastro de quatro horas com oito horas efetivamente trabalhadas, produzindo `REALIZADO_INFLADO`, veredito `discordante` e motivo de exportação `furo_espelho`. `app/ponto/supra_juiz.py:101`, `:581-584`, `app/escala/models.py:1769-1774`, `app/folha/export.py:1096-1101`.
-- **Falta ainda um dia normal trabalhado na competência.** Atualmente admissão, vínculo e única célula começam em 20/11. Depois de transformar esse único dia em folga trabalhada remunerada, `horas_trabalhadas` pode zerar, embora `horas_folga_trabalhada` seja positiva. A porta então encontra batidas com previsto mensal zero e retém por `cadastro_zero`. Acrescentar um dia anterior regularmente trabalhado e julgado na fixture dos três casos positivos. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:69-88`, `app/ponto/services/fechamento.py:1243-1251`, `app/folha/export.py:1030-1095`. Execução dessa correção [nao verificado].
-
-Preservar o cenário específico do teste de lote que depende de 19/11 anteceder a admissão. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:374-380`.
-
-**Relógio do calendário:** o `setUp` registra a resposta em 21/12, mas a variante recua para 30/11. A leitura temporal descarta respostas posteriores ao instante consultado. Congelar 30/11 desde a preparação dessa variante. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:27-59`, `:144`, `app/chamados/juizes.py:1583-1587`.
-
-## 2. Os três `*_recusa_validacao_e_conserva_fatos` — (T)
-
-| Teste | Asserção vermelha na cópia atual | [nao verificado]
-|---|---|
-| `tranca_recusa_validacao_e_conserva_fatos` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:421` |
-| `holerite_proprio_recusa_validacao_e_conserva_fatos` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:428` |
-| `guarda_recusa_validacao_e_conserva_fatos` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:438` |
-
-A lista `[]` contém os PKs das perguntas para as quais o calendário oferece efetivamente a ação `validar_hora`. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:117-122`.
-
-O cenário prepara uma pergunta respondida. O calendário registra perguntas vivas respondidas em `_perg_viva` e as ainda sem resposta em `_perg_aberta`. A primeira condição impede o último recurso e a segunda habilita o Resolver. Com apenas a pergunta respondida, ambas as vias de oferta ficam fechadas. `_ligar_resolver_f1a` deixa o dia fora de `ofertados`. `app/colaboradores/services/calendario.py:603-614`, `:178-183`, `:96-104`, `:147-159`.
-
-Esse comportamento tem selo próprio para a pergunta viva respondida. A autorização individual da O121 já chega à consulta da tarefa e ao estado de aplicação. `app/colaboradores/tests/test_calendario_ultimo_recurso_le_o_c6.py:61-63`, `app/colaboradores/services/calendario.py:126`, `:162`.
-
-**Correção mínima:** usar a fixture de furo com pergunta respondida e outra pergunta viva legitimamente aberta, conforme item 1. Manter as asserções de presença antes do fecho, ausência depois dele, recusa do POST e conservação integral dos fatos. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:419-452`.
-
-A existência de uma regressão da oferta causada especificamente pela geração do TXT está [nao verificado].
-
-## 3. `test_calendario_recusa_os_tres_fechos_inclusive_o_padrao_do_template` — (T)
-
-O próprio teste cria `PeriodoFechado(2, 11, 2026)` na linha 196, reabre a linha nas linhas 198-199 e tenta criar outra com a mesma chave na linha 216. A unicidade é permanente por empresa, mês e ano. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:196-216`, `app/ponto/models.py:985`.
-
-**Correção mínima:** reutilizar `periodo`, limpando `reaberto_em` para a segunda tranca. O escritor de produção já demonstra essa semântica de reutilização. `app/ponto/services/fechamento.py:1767-1778`.
-
-## 4. `test_MORDE_a_assinatura_exige_o_motivo_e_a_trilha_o_guarda` — (C)
-
-A proteção continua presente:
-
-- Os defaults são `apesar_da_lavra=''` e `ato_humano=False`. `app/ponto/portas/celula.py:140-143`.
-- A condição passou a ser `if apesar_da_lavra or ato_humano:`. O ramo ordinário continua consultando as competências lavradas e pulando os dias protegidos. `app/ponto/portas/celula.py:251-254`, `:354-358`.
-- O ato individual exige um único dia dentro do atomic e confere novamente tranca, holerite próprio e GUARDA_COMPETENCIA sob as travas. `app/ponto/portas/celula.py:177-179`, `:270-285`, `app/ponto/services/fechamento.py:2007-2022`.
-- A abertura histórica conserva a frase e o motivo na trilha. `app/ponto/portas/celula.py:462-476`.
-
-**Correção mínima:** atualizar a catraca para exigir a condição disjuntiva exata, os dois defaults fechados, o veto do ato individual e a trilha histórica. A asserção textual antiga está em `app/ponto/tests/test_contract_competencia_lavrada.py:128-133`.
-
-## 5. `test_gerar_foto_folgas_so_e_chamado_nos_sitios_declarados` — (C)
-
-A view passou a delegar a `trocar_calendario_de_folga`. A nova porta já chama a derivação única `datas_que_o_calendario_manda` e o escritor `_gerar_foto_folgas_no_ato`. `app/colaboradores/views.py:243-248`, `app/colaboradores/services/vinculo.py:508-526`.
-
-**Correção mínima:**
-
-- Retirar `colaboradores/views.py` da allowlist de `gerar_foto_folgas`, cuja chamada direta desapareceu. `app/escala/tests/test_foto_folga_continua.py:253-279`.
-- Selar também as chamadas ao escritor interno, nos sítios efetivos `app/escala/folgas.py:232`, `:780` e `app/colaboradores/services/vinculo.py:526`.
-- Conservar a igualdade entre sítios declarados e encontrados e a exclusividade da derivação existente. `app/escala/tests/test_foto_folga_continua.py:271-298`.
-
-## ARQUIVOS para o construtor
-
-| Arquivo | Alteração |
-|---|---|
-| `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py` | Sete vermelhos (T), fixture, relógio e reutilização de `PeriodoFechado`. |
-| `app/ponto/tests/test_contract_competencia_lavrada.py:123` | Catraca da abertura da lavra. |
-| `app/escala/tests/test_foto_folga_continua.py:253` | Allowlist e cobertura do escritor interno. |
-
-Confirmação dos nove verdes e dos mutantes após essas correções [nao verificado].
-
-_6334 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6335 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
