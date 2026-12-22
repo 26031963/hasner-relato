@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 06:57** · publicado em **22/12/2026 06:56** (UTC-3)
+> Ultima resposta processada: **22/12/2026 07:06** · publicado em **22/12/2026 07:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 07:06 · sessao 805b4a8a5d41 · RESOLVER-F1 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED pela porta, mutantes e suite | onde: app/ponto/services/veredito_celula.py:505
+
+**Cura construída nos três arquivos autorizados.**
+
+A base diverge da premissa D1. `Batida` não declara `criada_neste_toque=False`. Por isso, conferi a existência do atributo com `hasattr` antes da leitura direta. A recusa preserva o rollback, `ok=False`, `acoes=[]` e a mensagem exata de D2. (`app/ponto/models.py:12`, `app/ponto/registro_batida.py:185-226`, `app/ponto/services/veredito_celula.py:504-510`)
+
+**Testemunhas**
+
+| Caso | Teste | [nao verificado]
+|---|---|
+| Reuso ativo, caso B | `test_veredito_view.py:549` |
+| Retratadas | `test_veredito_view.py:543-547` |
+| Duplo clique | `test_veredito_view.py:381-384` |
+| Lote com dia repetido | `test_veredito_view.py:398-404` |
+| Vizinho resolvido antes | `test_veredito_view.py:406-440` |
+| Origem, 09/12 e 13/12 | `test_veredito_view.py:386-396` |
+
+O RED novo exige criação persistida às 06:05, devolução do PK da ativa das 06:11, erro referente às 06:10, fotografia integral restituída e fio sem chamada. Na BASE, a falha esperada é o toast de sucesso indevido. Execução [nao verificado]. (`app/ponto/tests/test_veredito_view.py:488-560`)
+
+**Mutantes**
+
+Novo contexto em `app/ponto/services/veredito_celula.py:502-513`.
+
+```python
+                        if gravada is None:
+                            raise ValueError(err or 'registrar_batida recusou')
+                        # O escritor atribui a marca somente na criação, e devolve reusos sem ela.
+                        if not hasattr(gravada, 'criada_neste_toque') or not gravada.criada_neste_toque:
+                            transaction.set_rollback(True)
+                            return {'ok': False, 'veredito': veredito, 'acoes': [],
+                                    'erros': ['Já existe uma batida em %s ou a menos de um minuto desse horário. '
+                                              'Confira as batidas antes de resolver o dia.'
+                                              % timezone.localtime(nb.timestamp).strftime('%d/%m/%Y às %H:%M')]}
+                        acoes.append('materializou %s %s' % (nb.tipo, timezone.localtime(nb.timestamp).strftime('%d/%m %H:%M')))
+                    except Exception as e:  # colisao S148 / guard competencia -- fail-loud
+                        erros.append('marco %s %s: %s' % (nb.tipo, timezone.localtime(nb.timestamp).strftime('%H:%M'), e))
+```
+
+- **M8** — remover o bloco da recusa.
+- **M9** — remover `transaction.set_rollback(True)`.
+- **M10** — chamar `fechar_o_fio_do_dia` antes do rollback da recusa.
+- **M11** — substituir somente a condição por `if gravada.retratada_em is not None:`. Falha esperada exclusivamente no RED da ativa.
+
+Resultados dos mutantes [nao verificado].
+
+**Conferência local**
+
+31 testes em memória passaram nos módulos `test_resolver_passa_na_frente` e `test_resolver_f1a`. O censo dos dublês foi atualizado em `app/ponto/tests/test_resolver_passa_na_frente.py:432,499-504`.
+
+Sintaxe dos três arquivos e `git diff --check` conferidos.
+
+Não rodaram os testes com banco, o RED pela porta, os mutantes, a suíte integral e a sombra. Certificação pendente do Code e do opus. [nao verificado]
+
+`LEI-AKITA: origem=app/ponto/services/veredito_celula.py:505, testemunha=app/ponto/registro_batida.py:226, RED=app/ponto/tests/test_veredito_view.py:549, quem-mais-le=app/ponto/services/resposta_batida.py:14 e app/chamados/services/materializacao.py:1695, juizes novos=0, padrao=escritor unico`
+
+(`app/docs/GLOSSARIO.md:12`)
 
 ## 22/12 06:57 · sessao df08da3d024a · RESOLVER-F1 · leitura · origem=Code
 
@@ -1849,20 +1908,4 @@ Censo nominal e achados de carga enviados ao agente principal. Nenhum arquivo al
 
 A lei existente responde. O desenho técnico deve provar o ato sem criar juiz, novo escritor de estado ou derivação paralela. `app/docs/LEIS.md:59-65`, `146`.
 
-## 22/12 05:50 · sessao a37668fb1c65 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
-
-RESUMO: vermelho | proximo: concluir D5 e rodar RED-CERTO | onde: app/chamados/tests/test_o261e_f2_porta_carimbo.py:543
-
-Construí a devolução do botão, os vetos de competência, o contexto avulso da O121 e os dois POSTs autorizados. `app/chamados/services/fio.py:478`, `app/chamados/services/validacao.py:552`, `app/chamados/views.py:536`.
-
-**D5 permanece bloqueada.** Encerrar as irmãs respondidas exige ampliar a lista de chamadores autorizados da via de identidade existente, num selo fora de ARQUIVOS. `app/chamados/tests/test_o261e_f2_porta_carimbo.py:543-575`.
-
-Verificação local:
-
-- 68 testes sem banco passaram. [nao verificado]
-- 11 erros adicionais foram reproduzidos na BASE.
-- RED ORM, mutantes e teto do modal [nao verificado].
-
-**Entrega:** alterações na cópia autorizada e [r.md](/tmp/tmp.fPEXq62clQ/r.md) com LEI-AKITA, RED esperados, mutantes e bloqueio de D5. Nenhum commit realizado. [nao verificado]
-
-_6431 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6432 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
