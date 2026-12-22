@@ -1,7 +1,656 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 01:50** · publicado em **22/12/2026 01:50** (UTC-3)
+> Ultima resposta processada: **22/12/2026 01:52** · publicado em **22/12/2026 01:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 01:52 · sessao dc96c6cb8439 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | proximo: executar a sonda na sombra | onde: app/ponto/services/fechamento.py:1377
+
+A sonda usa a frota do mensal existente, conforme x_3, e força a derivação corrente inclusive nas empresas guardadas. `app/ponto/models.py:490`, `app/ponto/services/fechamento.py:648-676`.
+
+Convenções da contagem:
+
+- `2.3-2.1`, `2.3-2.2` e `2.3-outros` identificam exclusivamente casos em que a atribuição da herança foi efetivamente executada. `app/ponto/motor_calculo_v2.py:2756`.
+- `1.4` e `3.1` são populações sobrepostas. A segunda exige confirmação pelos marcos da célula. `app/ponto/motor_calculo_v2.py:631-669`.
+- `6.1-6.2` usa o juiz de pontualidade que empresta o próprio teto do motor, com os marcos ancorados no dia julgado. `app/ponto/calculador/regras.py:90-130,177-291`.
+- A competência segue a janela do fechamento apurado. O detalhe conserva as datas civis e os dias julgados. `app/ponto/services/fechamento.py:859-871`.
+
+**Sonda integral, não executada.** Funcionamento em produção e correspondência dos números `colNN` com as PKs reais [nao verificado].
+
+```python
+import sys
+
+sys.dont_write_bytecode = True
+
+import io
+import logging
+
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import date, datetime, timedelta
+from functools import lru_cache
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from core.feriados import feriados_do_colab
+from escala.models import CelulaDia
+from escala.servico_jornada import (
+    escala_vigente,
+    marcos_turno,
+    turno_cruza_meia_noite,
+)
+from escala.utils import (
+    intervalo_declarado_do_dia,
+    minutos_previstos_do_dia,
+)
+from ponto.calculador.regras import pontualidade_do_dia
+from ponto.juiz_batida import (
+    intervalo_cadastrado,
+    periodos_do_dia,
+)
+from ponto.models import FechamentoMensal
+from ponto.motor_calculo_v2 import (
+    MotorBase,
+    MotorTurnoPartido,
+    localizar,
+)
+from ponto.services import fechamento
+from ponto.services.credito_parcial import (
+    abater_no_proprio_dia,
+    creditos_por_dia,
+    parciais_com_ponta_por_dia,
+)
+from ponto.turnos import dia_das_batidas, turnos_do_colab
+
+
+ANO = 2026
+MESES = (11, 12)
+AGORA = datetime.fromisoformat("2026-12-22T02:00:00-03:00")
+DIA = timedelta(days=1)
+
+FORMAS = (
+    "1.4",
+    "3.1",
+    "2.3-2.1",
+    "2.3-2.2",
+    "2.3-outros",
+    "5.2",
+    "6.0",
+    "6.1-6.2",
+    "6.4",
+    "sem_dia",
+)
+
+
+# Dado fornecido, x_1, secoes 0 e 4.
+def chave_nominal(cid, data):
+    return cid, date.fromisoformat(data)
+
+
+NOMEADOS_21 = {
+    chave_nominal(174, "2026-11-15"),
+    chave_nominal(382, "2026-12-18"),
+    chave_nominal(382, "2026-12-19"),
+    chave_nominal(382, "2026-12-20"),
+    chave_nominal(474, "2026-12-18"),
+    chave_nominal(474, "2026-12-19"),
+    chave_nominal(1069, "2026-12-09"),
+    chave_nominal(1102, "2026-12-19"),
+}
+
+NOMEADOS_22 = {
+    chave_nominal(922, "2026-10-26"),
+    chave_nominal(922, "2026-10-28"),
+    chave_nominal(922, "2026-12-16"),
+    chave_nominal(627, "2026-12-18"),
+    chave_nominal(220, "2026-12-20"),
+}
+
+
+class ErroSonda(RuntimeError):
+    pass
+
+
+def par(p):
+    return localizar(p.entrada), localizar(p.saida)
+
+
+def horas(e, s):
+    return f"{e.isoformat()}/{s.isoformat()}"
+
+
+def minuto(x):
+    return localizar(x).replace(second=0, microsecond=0)
+
+
+def numero(x):
+    return f"{float(x):.2f}"
+
+
+def trabalho(p):
+    return float(p.minutos_trabalhados or 0)
+
+
+def fechado(p):
+    return (
+        p.entrada is not None
+        and p.saida is not None
+        and localizar(p.saida) > localizar(p.entrada)
+        and not p.turno_aberto
+    )
+
+
+def apurar(mes, cid):
+    recalcular = fechamento.recalcular_fechamento_mes
+    forma_original = fechamento._forma_da_leitura
+    pontualidade_original = MotorBase._julgar_pontualidade
+
+    captura = {}
+    contextos = {}
+    batidas = {}
+    julgados = set()
+    partido_p1 = set()
+    partido_intra = set()
+
+    # Captura pelo mesmo portao do molde x_3.
+    # app/ponto/services/fechamento.py:1377,2159
+    def colher(objeto, retornar_objeto):
+        frame = sys._getframe(1)
+
+        if frame.f_code is recalcular.__code__:
+            x = frame.f_locals
+
+            if x.get("fechamento") is objeto:
+                r = x["resultado"]
+                publicados = [ [nao verificado]
+                    (p, r.dia_da_jornada[id(p)])
+                    for p in r.periodos + r.periodos_ft
+                ]
+
+                # Inclui os periodos do motor orfao efetivamente
+                # aproveitados na soma do mensal.
+                # fechamento.py:1034-1082
+                if x["_dias_orfaos"]:
+                    ro = x["_r_orfa"]
+                    alvos = set(x["_dias_orfaos"])
+
+                    publicados.extend( [nao verificado]
+                        (p, localizar(p.entrada).date())
+                        for p in ro.periodos + ro.periodos_ft
+                        if localizar(p.entrada).date() in alvos
+                    )
+
+                captura.update(
+                    colab=x["colab"],
+                    janela=(x["_data_ini"], x["_data_fim"]),
+                    publicados=publicados, [nao verificado]
+                    normais={id(p) for p in r.periodos},
+                    atrasos=dict(x["_atrasos_dia"]),
+                    creditos=dict(x["_creditos_dia"]),
+                    ausencias=dict(x["_dias_aus_inteira"]),
+                )
+
+                for b in x["batidas"]:
+                    batidas[b.pk] = b
+
+        return forma_original(objeto, retornar_objeto)
+
+    # Registra que o periodo passou pela pontualidade objeto [nao verificado]
+    # da construcao 7.
+    # motor_calculo_v2.py:2330,3671,3936
+    def colher_pontualidade(motor, periodo, entrada, saida, e):
+        julgados.add(id(periodo))
+        return pontualidade_original(
+            motor, periodo, entrada, saida, e
+        )
+
+    codigo_base = MotorBase.calcular_mes.__code__
+    codigo_partido = MotorTurnoPartido.calcular_mes.__code__
+
+    # Observacao adicional da EXPRESSAO executada.
+    # A atribuicao da heranca nao possui uma funcao propria.
+    # motor_calculo_v2.py:2728,2756,2809,3354,3433
+    def selecionar(frame, event, arg):
+        if event != "call":
+            return None
+
+        if frame.f_code is codigo_base:
+            anterior_herdado = None
+
+            for b in frame.f_locals["batidas"]:
+                batidas[b.pk] = b
+
+            def observar_base(frame, event, arg):
+                nonlocal anterior_herdado
+
+                if event != "line":
+                    return observar_base
+
+                x = frame.f_locals
+                linha = frame.f_lineno
+
+                if linha == 2728:
+                    anterior_herdado = None
+
+                elif linha == 2756:
+                    anterior_herdado = (
+                        x["_prev_par"],
+                        x["_prev_dj"],
+                    )
+
+                elif linha == 2809:
+                    p = x["periodo"]
+
+                    contextos[id(p)] = (
+                        p,
+                        x["self"],
+                        anterior_herdado,
+                    )
+
+                return observar_base
+
+            return observar_base
+
+        if frame.f_code is codigo_partido:
+
+            def observar_partido(frame, event, arg):
+                if event != "line":
+                    return observar_partido
+
+                x = frame.f_locals
+
+                if frame.f_lineno == 3354:
+                    partido_intra.add(id(x["p_atual"]))
+
+                elif frame.f_lineno == 3433 and x["_im"] == 0:
+                    primeiro = x["_periodo_do_marco"].get(0)
+                    if primeiro is not None:
+                        partido_p1.add(id(primeiro))
+
+                return observar_partido
+
+            return observar_partido
+
+        return None
+
+    trace_anterior = sys.gettrace()
+
+    with (
+        patch.object(fechamento, "_forma_da_leitura", new=colher),
+        patch.object(
+            MotorBase,
+            "_julgar_pontualidade",
+            new=colher_pontualidade,
+        ),
+    ):
+        try:
+            sys.settrace(selecionar)
+
+            leitura = recalcular(
+                mes,
+                ANO,
+                colaborador_ids=[cid],
+                somente_leitura=True,
+                lavrar_dias_pagos=False,
+                calcular_devido=True,
+                retornar_objeto=True,
+                propagar_falha=True,
+                agora=AGORA,
+            )
+        finally:
+            sys.settrace(trace_anterior)
+
+    if cid not in leitura or not captura:
+        raise ErroSonda("sem apuracao corrente")
+
+    if captura["colab"].pk != cid:
+        raise ErroSonda("captura de outro colaborador")
+
+    captura.update(
+        contextos=contextos,
+        batidas=batidas,
+        julgados=julgados,
+        partido_p1=partido_p1,
+        partido_intra=partido_intra,
+    )
+
+    return captura
+
+
+def medir(mes, captura):
+    colab = captura["colab"]
+    cid = colab.pk
+    ini, fim = captura["janela"]
+    publicados = captura["publicados"] [nao verificado]
+
+    casos = {}
+    inconclusivo = False
+
+    def incluir(forma, dia, identidade, minutos, detalhe):
+        chave = forma, dia, identidade
+        registro = (forma, cid, mes, dia, float(minutos), detalhe)
+
+        if chave in casos and casos[chave] != registro:
+            raise ErroSonda("periodo publicado em duplicidade divergente") [nao verificado]
+
+        casos[chave] = registro
+
+    # Juiz publico por PK, com margem para as duas bordas.
+    # app/ponto/turnos.py:3027-3054,3105-3114
+    mapa = dia_das_batidas(colab, ini - DIA, fim + DIA)
+    turnos = turnos_do_colab(colab, ini - DIA, fim + DIA)
+
+    batidas = dict(captura["batidas"])
+    papeis = defaultdict(set)
+    cabecas = {}
+    turnos_por_dia = defaultdict(list)
+
+    # Le os papeis lavrados pelo proprio pareador.
+    # app/ponto/turnos.py:873-895,1304,1940-1960
+    for t in turnos:
+        for b in t.batidas:
+            batidas[b.pk] = b
+
+            papel = getattr(b, "_papel_ata", None)
+            if papel in ("E", "S"):
+                papeis[b.pk].add(papel)
+
+        if t.entrada is not None:
+            papeis[t.entrada.pk].add("E")
+            turnos_por_dia[t.data_turno].append(t)
+
+        if t.saida is not None:
+            papeis[t.saida.pk].add("S")
+
+    for dia, ts in turnos_por_dia.items():
+        primeiro = min(ts, key=lambda t: localizar(t.entrada.timestamp))
+        cabecas[primeiro.entrada.pk] = primeiro
+
+    por_instante = defaultdict(dict)
+
+    for pk, b in batidas.items():
+        por_instante[localizar(b.timestamp)][pk] = b
+
+    def identificar(instante, papel):
+        nonlocal inconclusivo
+
+        candidatos = por_instante.get(localizar(instante), {})
+
+        if len(candidatos) == 1:
+            return next(iter(candidatos))
+
+        # Colisao: exige papel inequivoco em todas as PKs
+        # concorrentes. Nunca escolhe a primeira pelo timestamp.
+        compativeis = [
+            pk for pk in candidatos
+            if papeis[pk] == {papel}
+        ]
+
+        if (
+            len(compativeis) == 1
+            and all(len(papeis[pk]) == 1 for pk in candidatos)
+        ):
+            return compativeis[0]
+
+        inconclusivo = True
+        return None
+
+    # Juizes reais de vinculo, previsto, intervalo e virada.
+    # escala/servico_jornada.py:15-67,69-111
+    # escala/utils.py:2362-2438
+    @lru_cache(maxsize=None)
+    def vinculo(dia):
+        return escala_vigente(colab, dia)
+
+    @lru_cache(maxsize=None)
+    def previsto(dia):
+        return minutos_previstos_do_dia(colab, dia)
+
+    @lru_cache(maxsize=None)
+    def intervalo(dia):
+        return intervalo_declarado_do_dia(colab, dia)
+
+    @lru_cache(maxsize=None)
+    def marcos(dia):
+        ec = vinculo(dia)
+        if ec is None:
+            return None
+        return ec.marcos_do_dia(dia)
+
+    def cruza(dia):
+        m = marcos(dia)
+        return bool(m and turno_cruza_meia_noite(m[0], m[1]))
+
+    feriados = feriados_do_colab(
+        colab, ini - DIA, fim + DIA
+    )
+
+    por_dia_motor = defaultdict(list)
+    por_dia_juiz = defaultdict(list)
+    entrada_pk = {}
+
+    # Periodos efetivamente aproveitados pelo mensal.
+    # motor_calculo_v2.py:208-275,2807-2809
+    for p, publicado in publicados: [nao verificado]
+        if not ini <= publicado <= fim: [nao verificado]
+            raise ErroSonda("periodo fora da competencia")
+
+        por_dia_motor[publicado].append(p) [nao verificado]
+
+        if not fechado(p) and trabalho(p) <= 0:
+            continue
+
+        e, s = par(p)
+        pk = identificar(e, "E")
+
+        if pk is None:
+            continue
+
+        entrada_pk[id(p)] = pk
+        d = mapa.get(pk)
+
+        if d is None:
+            if trabalho(p) > 0:
+                incluir(
+                    "sem_dia", publicado, (pk, s), [nao verificado]
+                    trabalho(p),
+                    f"pk_entrada={pk},par={horas(e, s)}",
+                )
+            continue
+
+        por_dia_juiz[d].append(p)
+
+    for p, publicado in publicados: [nao verificado]
+        if not fechado(p):
+            continue
+
+        e, s = par(p)
+        pk = entrada_pk.get(id(p))
+
+        if pk is None:
+            continue
+
+        d = mapa.get(pk)
+        t = cabecas.get(pk)
+        contexto = captura["contextos"].get(id(p))
+
+        # 1.4, 3.1, 5.2 e 6.1/6.2:
+        # primeira entrada reconhecida pelo juiz, em D+1.
+        if (
+            d is not None
+            and t is not None
+            and t.saida is not None
+            and t.data_turno == d
+            and e.date() == d + DIA
+            and cruza(d)
+        ):
+            detalhe = (
+                f"par={horas(e, s)},"
+                f"juiz={d},motor={publicado}" [nao verificado]
+            )
+
+            # 1.4: tipo gravado divergente do papel da ata.
+            if (
+                batidas[pk].tipo == "S"
+                and getattr(t.entrada, "_papel_ata", None) == "E"
+            ):
+                incluir(
+                    "1.4", d, (pk, s), trabalho(p),
+                    detalhe + f",pk_entrada={pk},gravado=S,ata=E",
+                )
+
+                # 3.1: exige a ata da propria celula de D.
+                # juiz_batida.py:225-304
+                cel = CelulaDia.objects.filter(
+                    colaborador_id=cid, data=d
+                ).first()
+
+                if cel is not None and (cel.dna or {}).get("marcos"):
+                    resposta = periodos_do_dia(
+                        cel, None, com_intervalo=False
+                    )
+                    ent = resposta.get("entrada")
+
+                    if (
+                        ent is not None
+                        and not resposta.get("desalinhado")
+                        and not resposta.get("em_aberto")
+                        and minuto(ent) == minuto(e)
+                    ):
+                        incluir(
+                            "3.1", d, (pk, s), trabalho(p),
+                            detalhe + f",pk_entrada={pk},ata_dia={d}",
+                        )
+
+            # 5.2: compara respostas dos dois dias reais.
+            p0, p1 = previsto(d), previsto(d + DIA)
+            i0, i1 = intervalo(d), intervalo(d + DIA)
+
+            if p0 != p1 or i0 != i1:
+                incluir(
+                    "5.2", d, (pk, s), trabalho(p),
+                    detalhe + (
+                        f",P_D={p0},P_D1={p1},"
+                        f"I_D={i0},I_D1={i1}"
+                    ),
+                )
+
+            # 6.1/6.2: zero na pontualidade do motor
+            # e zero na rubrica diaria depois do credito.
+            # fechamento.py:1265-1269
+            atraso_publicado, _ = abater_no_proprio_dia(
+                {e.date(): captura["atrasos"].get(e.date(), 0)},
+                captura["creditos"],
+            )
+
+            if (
+                id(p) in captura["julgados"]
+                and not p.minutos_atraso
+                and atraso_publicado == 0
+                and p0 > 0
+            ):
+                ec = vinculo(d)
+                md = marcos(d)
+
+                absolutos = marcos_turno(
+                    ec.tipo_escala, d, ec=ec
+                )
+
+                # Conserva a cabeca e a ultima ponta do turno.
+                # O teto recebe o trabalho ja apurado e o
+                # trabalho fora da janela de HE.
+                # motor_calculo_v2.py:1335-1345
+                ps = por_dia_juiz[d]
+                saida_turno = localizar(t.saida.timestamp)
+
+                # Para a forma 6.1/6.2 o turno deve estar
+                # integralmente representado na apuracao.
+                if (
+                    len(turnos_por_dia[d]) != 1
+                    or any(not fechado(q) for q in ps)
+                    or min(par(q)[0] for q in ps) != e
+                    or max(par(q)[1] for q in ps) != saida_turno
+                    or not absolutos
+                ):
+                    inconclusivo = True
+                else:
+                    trab = sum(trabalho(q) for q in ps)
+                    fora = sum(
+                        float(q.minutos_fora_janela or 0)
+                        for q in ps
+                    )
+
+                    # Pergunta pelas pontas externas do plantao.
+                    # A funcao empresta tolerancia, L-084 e
+                    # L-093 do motor, sem duplicar essas regras.
+                    # calculador/regras.py:177-291
+                    atraso, antecipada, cxr = pontualidade_do_dia(
+                        d,
+                        [
+                            (
+                                e,
+                                saida_turno,
+                                absolutos[0][1],
+                                absolutos[-1][1],
+                                trab,
+                                fora,
+                            )
+                        ],
+                        previsto_min=p0,
+                        intervalo_marcos=md[2:4],
+                        ausencia_inteira=captura["ausencias"].get(d),
+                        parciais=parciais_com_ponta_por_dia(
+                            colab, d, d
+                        ).get(d, ()),
+                    )
+
+                    liquido, usado = abater_no_proprio_dia(
+                        {d: atraso},
+                        creditos_por_dia(colab, d, d),
+                    )
+
+                    if atraso > 0 and not cxr:
+                        incluir(
+                            "6.1-6.2", d, (pk, s), atraso,
+                            detalhe + (
+                                f",P={p0},T={numero(trab + fora)},"
+                                f"antecipada={numero(antecipada)},"
+                                f"credito_usado={numero(usado)},"
+                                f"atraso_liquido={numero(liquido)}"
+                            ),
+                        )
+
+        # 2.3: somente quando executou a heranca da linha 2756.
+        # motor_calculo_v2.py:2730-2772
+        if contexto is not None and contexto[2] is not None:
+            _, _, herdado = contexto
+            (e0, s0), dia_herdado = herdado
+
+            if s0 is not None and e0 < s0 <= e:
+                vao = (e - s0).total_seconds() / 60
+
+                if 0 <= vao < 360:
+                    k0 = identificar(e0, "E")
+                    k1 = identificar(s0, "S")
+                    k2 = identificar(s, "S")
+
+                    if None not in (k0, k1, k2):
+                        d0 = mapa.get(k0)
+                        d1 = mapa.get(pk)
+
+                        if (
+                            d0 is not None
+                            and d1 == d0 + DIA
+                            and mapa.get(k1) == d0
+                            and mapa.get(k2) == d1
+                            and e.date() == d1
+                            and publicado == dia_herdado == d0 [nao verificado]
+                           
+
+[truncado em 20000 de 29740 caracteres]
 
 ## 22/12 01:50 · sessao ec424375c4c7 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2052,15 +2701,4 @@ A suficiência de uma alteração exclusivamente no motor depende de a autoridad
 
 [truncado em 20000 de 43370 caracteres]
 
-## 22/12 00:39 · sessao 8ddd190905db · - · - · origem=Ronald (tmux)
-
-**D/F entregues ao agente principal.**
-
-- Comp. 12: 52 pessoas distintas, 157 dias, 6.750,05 min de 8069 na seleção fornecida. BATIDA representa 9 pessoas, 58 dias, 2.266,96 min lançados e 1.469,943453 min de excesso aritmético. Fonte: `x_2_dias.txt:178-334`.
-- A pergunta de lei efetivamente pendente é a inclusão da folga trabalhada no teto da jornada normal do mesmo dia. O universo anteriormente medido apresentou zero dias mistos entre 950 dias carimbados nas competências 11 e 12. Fonte: `app/docs/BACKLOG.md:2945`.
-- O RED da cura irmã na competência 12 está fora da seleção fornecida. A interseção completa permanece [nao verificado]. Fonte: `app/docs/BACKLOG.md:2940`.
-- Sonda completa encaminhada ao principal, usando a autoridade mensal real e a carga coletiva do pareador. Runtime e resultado de execução [nao verificado]. Fonte: `app/ponto/services/espelho.py:1031`, `app/ponto/turnos.py:3295`.
-
-Nenhum arquivo foi criado, alterado ou removido.
-
-_6354 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6355 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
