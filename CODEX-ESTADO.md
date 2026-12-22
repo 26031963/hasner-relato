@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 06:17** · publicado em **22/12/2026 06:17** (UTC-3)
+> Ultima resposta processada: **22/12/2026 06:22** · publicado em **22/12/2026 06:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 06:22 · sessao 54c80114032c · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar F821, teste de recusas e M146 | onde: app/colaboradores/views.py:226
+
+- **D1:** adicionada a importação local `from django.urls import reverse`. O diff contém exatamente uma linha acrescentada. `app/colaboradores/views.py:226`.
+- **D2:** análise AST e tabela de símbolos dos 13 arquivos Python tocados pela t11d encontrou zero referências globais indefinidas após a correção. A retirada da importação reproduziu exclusivamente o defeito original, em `app/colaboradores/views.py:227` da base.
+- **D3:** o teste existente acessa a view real pelo cliente Django. Foi preservado integralmente. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1262`, `:1264`, `app/colaboradores/urls.py:17`.
+
+### M146
+
+```diff
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -226,3 +226,2 @@
+-    from django.urls import reverse
+     from escala.models import EscalaColaborador, FolgaCalendario
+     volta_padrao = reverse('colaboradores:vincular')
+```
+
+RED esperado é F821 e `NameError` na primeira requisição do teste existente. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1264`.
+
+Certificação pelo Code do Ruff, teste e morte do mutante [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/colaboradores/services/vinculo.py:510, testemunha=app/colaboradores/views.py:261, RED=app/colaboradores/views.py:227 (base), juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12).
+
+Entrega na cópia, sem commit. [nao verificado]
 
 ## 22/12 06:17 · sessao 2cd11528527d · RESOLVER-F1 · construtor · origem=Code
 
@@ -1700,130 +1727,4 @@ LEI-AKITA: origem=bin/suite_impacto_host.sh:50, testemunha=bin/tests/test_censo_
 
 Perguntas de lei: 0.
 
-## 22/12 05:19 · sessao 203cb9fa1e21 · RESOLVER-F1 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e regressões | onde: app/ponto/services/veredito_celula.py:504
-
-## Cura
-
-A devolução de uma batida retratada agora provoca rollback do ato inteiro e retorno imediato com `ok=False` e `acoes=[]`, antes da recomposição e do fechamento do fio. (`app/ponto/services/veredito_celula.py:504-512`)
-
-Mensagem ao admin: “Há uma batida retratada em 09/12 às 14:00. Confira essa batida antes de resolver o dia.” (`app/ponto/services/veredito_celula.py:507-508`)
-
-LEI-AKITA: origem=app/ponto/services/veredito_celula.py:499, testemunha=app/ponto/registro_batida.py:195, RED=app/ponto/tests/test_veredito_view.py:500, quem-mais-le=censo da seção 4 de x_1, juizes novos=0, padrao=escritor unico
-
-## RED-CERTO
-
-Três testes escritos antes da cura, com relógio congelado pela fixture existente. (`app/ponto/tests/test_veredito_view.py:280`)
-
-| Teste | Resultado esperado na BASE | Testemunha | [nao verificado]
-|---|---|---|
-| Retratada às 14h | Sucesso indevido | `app/ponto/tests/test_veredito_view.py:500` |
-| Retratada às 15h | Sucesso indevido | `app/ponto/tests/test_veredito_view.py:503` |
-| Filtro nas duas passagens | Verde | `app/ponto/tests/test_veredito_view.py:506` |
-
-A segunda testemunha confere inclusive que o escritor criou efetivamente a primeira ponta antes da colisão. A fotografia integral e a observação da chamada de fechamento distinguem rollback ausente e rollback tardio. (`app/ponto/tests/test_veredito_view.py:487-498`)
-
-Resultados de execução [nao verificado].
-
-## Mutantes
-
-**M8 — restaurar a aceitação da retratada.** Deve morrer na asserção do toast dos dois primeiros REDs. (`app/ponto/tests/test_veredito_view.py:492`)
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -501,11 +501,6 @@
-                                                         data_turno=data if motivo is not None else None)
-                         if gravada is None:
-                             raise ValueError(err or 'registrar_batida recusou')
--                        if gravada.retratada_em is not None:
--                            transaction.set_rollback(True)
--                            return {'ok': False, 'veredito': veredito, 'acoes': [],
--                                    'erros': ['Há uma batida retratada em %s. Confira essa batida antes de resolver o dia.'
--                                              % timezone.localtime(nb.timestamp).strftime('%d/%m às %H:%M')]}
-                         acoes.append('materializou %s %s' % (nb.tipo, timezone.localtime(nb.timestamp).strftime('%d/%m %H:%M')))
-                     except Exception as e:  # colisao S148 / guard competencia -- fail-loud
-                         erros.append('marco %s %s: %s' % (nb.tipo, timezone.localtime(nb.timestamp).strftime('%H:%M'), e))
-```
-
-**M9 — recusar sem rollback.** Deve morrer na igualdade da fotografia do segundo RED. (`app/ponto/tests/test_veredito_view.py:497,503`)
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -502,7 +502,6 @@
-                         if gravada is None:
-                             raise ValueError(err or 'registrar_batida recusou')
-                         if gravada.retratada_em is not None:
--                            transaction.set_rollback(True)
-                             return {'ok': False, 'veredito': veredito, 'acoes': [],
-                                     'erros': ['Há uma batida retratada em %s. Confira essa batida antes de resolver o dia.'
-                                               % timezone.localtime(nb.timestamp).strftime('%d/%m às %H:%M')]}
-```
-
-**M10 — recusar depois de fechar o fio, mesmo com rollback.** Deve morrer na asserção `fechar.assert_not_called()`. (`app/ponto/tests/test_veredito_view.py:498`)
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -363,6 +363,7 @@
-     if veredito not in VEREDITOS:
-         return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': ['veredito invalido']}
-     acoes, erros = [], []
-+    recusa_retratada = None
-     datas_aviso_abono = []
-     with transaction.atomic():
-         from chamados.models import PerguntaDisputa as _PD_ordem
-@@ -502,10 +503,10 @@
-                         if gravada is None:
-                             raise ValueError(err or 'registrar_batida recusou')
-                         if gravada.retratada_em is not None:
--                            transaction.set_rollback(True)
--                            return {'ok': False, 'veredito': veredito, 'acoes': [],
--                                    'erros': ['Há uma batida retratada em %s. Confira essa batida antes de resolver o dia.'
--                                              % timezone.localtime(nb.timestamp).strftime('%d/%m às %H:%M')]}
-+                            recusa_retratada = {'ok': False, 'veredito': veredito, 'acoes': [],
-+                                                'erros': ['Há uma batida retratada em %s. Confira essa batida antes de resolver o dia.'
-+                                                          % timezone.localtime(nb.timestamp).strftime('%d/%m às %H:%M')]}
-+                            break
-                         acoes.append('materializou %s %s' % (nb.tipo, timezone.localtime(nb.timestamp).strftime('%d/%m %H:%M')))
-                     except Exception as e:  # colisao S148 / guard competencia -- fail-loud
-                         erros.append('marco %s %s: %s' % (nb.tipo, timezone.localtime(nb.timestamp).strftime('%H:%M'), e))
-@@ -540,6 +541,9 @@
-             veredito=veredito,
-             resumo=lambda a: 'Resolvido pelo admin na celula do dia (%s): %s.'
-                              % (veredito, '; '.join(a) or 'sem escrita'))
-+        if recusa_retratada is not None:
-+            transaction.set_rollback(True)
-+            return recusa_retratada
-         # BUG 120: `objeto_id` e INTEIRO. Dia sem celula nao tem id, e a
-         # identidade vai no texto -- passar 'colab:data' aqui derrubava a
-         # escrita inteira pelo savepoint (ver core/observ.py::evento).
-```
-
-**M7 — retirar o filtro das batidas ensaiadas.** Deve morrer na conferência das identidades entregues ao juiz. (`app/ponto/tests/test_veredito_view.py:533-536`)
-
-```diff
---- a/app/escala/utils.py
-+++ b/app/escala/utils.py
-@@ -1459,7 +1459,7 @@
-     if janela_ensaio is not None:
-         from ponto.turnos import batidas_apuraveis
-         inicio_ensaio, fim_ensaio = janela_ensaio
--        batidas = sorted((b for b in batidas_apuraveis(colab, batidas=batidas)
-+        batidas = sorted((b for b in batidas
-                           if inicio_ensaio <= b.timestamp < fim_ensaio),
-                          key=lambda b: (b.timestamp, b.pk))
-         historico_ensaio = list(batidas_apuraveis(colab).exclude(
-```
-
-## Conferência da entrega
-
-- Sintaxe Python conferida nos dois arquivos autorizados e nas quatro variantes dos mutantes, em memória. `git diff --check` passou. (`app/ponto/services/veredito_celula.py:504`, `app/ponto/tests/test_veredito_view.py:424`)
-- Diff limitado aos dois arquivos autorizados, com 120 linhas acrescentadas.
-- CASO-DE-ORIGEM col502 preservado nos testes existentes. (`app/ponto/tests/test_veredito_view.py:379-389`)
-
-REDs, execução dos mutantes, regressões, suíte inteira, sombra e conferência pela tela [nao verificado]. Certificação pendente do Code e do opus verificador. [nao verificado]
-
-_6419 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6420 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
