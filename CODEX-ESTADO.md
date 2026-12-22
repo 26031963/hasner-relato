@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 13:54** · publicado em **22/12/2026 13:54** (UTC-3)
+> Ultima resposta processada: **22/12/2026 13:55** · publicado em **22/12/2026 13:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 13:55 · sessao aa76603a301f · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: decidir sobre a mutacao em memoria | onde: app/ponto/turnos.py:1907
+
+**D1 bloqueada.** O ensaio com flip altera instâncias compartilhadas entre `reais` e `historico`.
+
+- `com_flips` preserva as instâncias das batidas sem flip (`app/ponto/services/simular_dia.py:35`).
+- `_marca_ecos_flush` altera `b._eco_flush` antes da cópia do pareador (`app/ponto/turnos.py:365`, `:379`, `:1907`, `:1954`).
+- Os ocupantes também podem referenciar essas instâncias (`app/escala/utils.py:1475`, `:1883`, `:2261`).
+
+Ensaio isolado por AST reproduziu `_eco_flush` mudando de `True` para `False` após o flip (`app/ponto/turnos.py:351`).
+
+AST e compile em memória passaram nos seis arquivos examinados. Parei conforme D1, sem editar arquivos. D2, D3, RED e mutantes pendentes.
+
+LEI-AKITA: origem=app/ponto/services/veredito_celula.py:474, testemunha=app/ponto/turnos.py:1907, RED=pendente, quem-mais-le=app/colaboradores/services/calendario.py:207, juizes novos=0, padrao=fitness function / selo
 
 ## 22/12 13:54 · sessao bd79126c20b2 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · verificador · origem=Code
 
@@ -3393,17 +3409,4 @@ O nome do recibo CONTINUA vindo do escritor real `disjuntor.py`, que grava `conf
 
 Laudo entregue em texto, respeitando a restrição de escrita. Uma consulta solicitou a janela 785–938 acima do limite da dieta, com saída recortada. `bin/tests/test_rc_sem_colher.sh:785`.
 
-## 22/12 12:23 · sessao a2bea4d50955 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e opus verificador | onde: bin/tests/test_rc_sem_colher.sh:1495
-
-- **D1:** `caso` voltou a executar sobre `$R`, com diagnóstico apontando para essa raiz. Controle e mutante usam cópias próprias (`bin/tests/test_rc_sem_colher.sh:1495-1510`).
-- **D2:** nenhum caso adicional precisou entrar na fila em série. Os casos sensíveis a processos do host já estão contemplados (`bin/tests/test_rc_sem_colher.sh:1611-1617`).
-- **RED:** um `bin/typing.py` defeituoso na raiz descartável produziu caso OK antes da correção e VERMELHO depois. O controle passou nas duas execuções (`bin/rc_sem_colher.py:148`, `bin/tests/test_rc_sem_colher.sh:97,1495-1499`).
-- **Mutante descrito:** retirar o ramo antecipado de `caso` e voltar a executá-lo com `$M`, reproduzindo o defeito demonstrado pelo RED (`bin/tests/test_rc_sem_colher.sh:1495-1498`).
-
-**Execução integral observada:** rc 0 em **136,24 s**, sob o teto de 300 s. Foram 497 vereditos, correspondentes a 156 casos, 156 controles e 185 mutantes. Carga de 7,46 no início e 7,23 no fim, com quatro CPUs. [Log](/tmp/tmp.Z2vWxaqy5N/rc-sem-colher-inteiro.log:1) · [Medição](/tmp/tmp.Z2vWxaqy5N/rc-sem-colher-inteiro.tempo:1) · `/proc/loadavg:1`.
-
-Único arquivo alterado: `bin/tests/test_rc_sem_colher.sh:1492-1511`.
-
-_6504 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6505 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
