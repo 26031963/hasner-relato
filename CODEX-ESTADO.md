@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 05:36** · publicado em **22/12/2026 05:35** (UTC-3)
+> Ultima resposta processada: **22/12/2026 05:39** · publicado em **22/12/2026 05:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 05:39 · sessao ce857ffb228f · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED e mutantes e completar a prova de montagem | onde: bin/tests/test_suite_impacto_host_mundo.sh:33
+
+## Cura
+
+- D3 retirada integralmente. O runner publica o resumo do censo somente após a bateria verde. (`bin/suite_impacto_host.sh:71`, `:83`)
+- Porteiro sem emissão do motivo, preservando a conferência das entradas e do SHA do recibo. (`bin/tests/test_censo_antes_da_vaga.sh:167`, `:301`, `:336`)
+- Dublê Python corrigido e seis casos negativos exigindo retorno e stderr vazios. (`bin/tests/test_suite_impacto.py:714`, `bin/tests/test_censo_antes_da_vaga.sh:666`, `:728`)
+- Preservados os 168 mutantes históricos, oito origens, oito controles e teto de 420 s. (`bin/tests/test_censo_antes_da_vaga.sh:34`, `bin/suite_impacto_host.sh:28`)
+
+## RED antes e depois
+
+| Testemunha | Antes | Depois |
+|---|---|---|
+| Porta real com censo verde seguido de selo vermelho | rc 71 | rc 1, diagnóstico inicial correto | [nao verificado]
+| Mundo sem encaminhamento do motivo | VERMELHO | VERDE | [nao verificado]
+| Porteiro com stderr vazio | VERMELHO | rc 3, falhas=0 |
+
+Evidências em `red-porta.out:8`, `red-mundo.out:1`, `red-porteiro.out:4`, `impacto-depois.out:5`, `mundo-depois.out:3` e `porteiro-depois.out:53`, sob `/tmp/tmp.sLMzWv9PJ5/`.
+
+## Mutantes
+
+- `mundo-motivo` — reinsere a impressão imediata no runner. VERMELHO. A mesma reinserção devolveu rc 71 no novo teste Python. (`mundo-depois.out:1`, `mutante-porta.out:8`) [nao verificado]
+- `porteiro-emite-motivo` — reintroduz a emissão em stderr quando a decisão intermediária retorna SHA vazio. Os seis casos produziram VERMELHO. (`porteiro-depois.out:31-36`)
+- Preservados os mutantes `sha-so-relato`, `sha-curto`, `sha-ausente`, `relato-diverge`, `sem-colheita` e `mundo-candidata-antiga`. Todos produziram VERMELHO. (`porteiro-depois.out:22-30`, `mundo-depois.out:2`)
+
+## Execução na cópia
+
+| Comando | Resultado |
+|---|---|
+| `bash -n` | OK (`syntax.out:1-3`) |
+| `SO_CASOS=casos_porteiro` | rc 3, falhas=0 (`porteiro-depois.out:53`) |
+| `test_suite_impacto_host_mundo.sh` | Contrato do executor OK, rc 1 por restrição do sandbox (`mundo-depois.out:3-4`) |
+| `python3 -B bin/tests/test_suite_impacto.py` | 89 testes, OK (`impacto-depois.out:3-5`) |
+| `test_volta_intermediaria_rc.sh` | OK (`volta-depois.out:41`) |
+
+O sandbox impediu a criação da worktree descartável em `/tmp/selos-worktree.XXXXXX`. A prova de montagem integral permanece [nao verificado].
+
+Diff restrito aos quatro arquivos autorizados. HEAD continua na BASE. (`verificacao-diff.out:1-10`)
+
+LEI-AKITA: origem=bin/suite_impacto_host.sh:71, testemunha=bin/volta_intermediaria.sh:24, RED=bin/tests/test_suite_impacto.py:743, quem-mais-le=bin/suite_impacto.py:303, juizes novos=0, padrao=Architecture Conformance Test (armadilha: selar a FORMA e nao o SIGNIFICADO)
+
+(`app/docs/GLOSSARIO.md:15`)
+
+Certificação pendente pelo Code e pelo opus verificador.
+
+Perguntas de lei: 0.
 
 ## 22/12 05:36 · sessao 255347b6b480 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
 
@@ -1862,331 +1911,4 @@ O enquadramento para construir p2 está verde. A capacidade do selo integral de 
 
 Nenhum arquivo foi alterado e nenhum teste foi executado. [nao verificado]
 
-## 22/12 04:52 · sessao 8ad444343235 · RESOLVER-F1 · leitura · origem=Code
-
-RESUMO: vermelho | proximo: encerrar: candidata sem pouso no teto declarado, medir alcance da colisão e registrar a saída | onde: app/ponto/services/veredito_celula.py:499-507
-
-## 1. Apetite
-
-O aval estabelece três **voltas de verificador** para a fatia 2/2. (`app/docs/PROMPTS.md:4169`, `app/docs/BACKLOG.md:2577`)
-
-| Etapa | Consumo do teto |
-|---|---|
-| Fatia 1/2, pousada em 05/12 | Pertence ao contrato anterior. `app/docs/BACKLOG.md:2577` |
-| `volta_f2`, rc 71 | Zero. O verificador sequer abriu. `app/docs/RELATO.md:1584-1590` |
-| `volta_f2b` / `verif_f2` | Há registro de rc 3, com leitura pendente. Consumo efetivo [nao verificado]. `app/docs/RELATO.md:1612` |
-| `verif_f3` | Um verificador com laudo fornecido em x_1. |
-
-**O teto está gasto segundo a declaração expressa de x_1, seção 7.** A comprovação individual das três voltas permanece [nao verificado]. A lei exclui do consumo a volta intermediária que falha antes do verificador. (`CLAUDE.md:150-153`)
-
-É esse teto declarado que adoto para decidir a saída. Se a conferência dos recibos demonstrar saldo, a cura pode ocupar uma volta restante, pelo mesmo contrato. (`CLAUDE.md:231-233,277-281`)
-
-## 2. Natureza do bloqueio
-
-**Defeito anterior, exposto pela cura**, conforme a comparação com a main fornecida na pergunta. A antiguidade foi informada pela sessão e permanece [nao verificado] independentemente.
-
-A cadeia na candidata está demonstrada pela leitura:
-
-- O ensaio exclui retratadas. (`app/ponto/services/veredito_celula.py:396`, `app/ponto/turnos.py:2997-3029`)
-- O escritor pode devolver uma retratada pela identidade exata de colaborador e instante. Esse retorno tem inclusive teste de contrato. (`app/ponto/registro_batida.py:195-201`, `app/ponto/tests/test_bater_mesma_chave_idempotente.py:51-58`)
-- O Resolver aceita esse retorno como materialização e prossegue para fechar o fio e lavrar. (`app/ponto/services/veredito_celula.py:499-507,533-537,235-236`)
-
-**Classificação pelo PRINCIPIO:** dúvida concreta que bloqueia. A reprodução integral pelo POST ou a ocorrência em dado real permanece [nao verificado]. Com o RED reproduzido, passa a ser bug provado no caminho da fatia, sujeito à LEI-AKITA 6, ainda que anterior. (`CLAUDE.md:22-23,166-171`)
-
-A cura amplia a classe de candidatos capazes de alcançar esse escritor. A interseção efetiva com retratadas nas competências 11 e 12 está [nao verificado].
-
-**CASO-DE-ORIGEM:** col502, comp 12, 09/12 → pausa 14:00–15:00; 13/12 → volta 14:01. Os testes representam os dois casos. A conferência na sombra e pela tela continua [nao verificado]. (`app/ponto/tests/test_veredito_view.py:379-389`, `CLAUDE.md:46-49`)
-
-## 3. Saída pela lei
-
-| Opção | Decisão |
-|---|---|
-| **(a) Corrigir o laço** | Exige nova verificação do comportamento transacional. É uma cura adicional que consome volta de verificador. `CLAUDE.md:175-179,277-281` |
-| **(b) Pousar com o bloqueio em lista** | Vedado enquanto subsistir a dúvida de gravação silenciosa. `CLAUDE.md:166-174` |
-| **(c) Encerrar sem pousar a candidata** | Cabe no teto declarado. Registrar a lista e a saída existente ao admin, precedidas da medida de alcance. `CLAUDE.md:250-253,270-282` |
-
-Uma redução que retirasse a materialização das pontas faltantes perderia os dois casos obrigatórios do aval. (`app/docs/BACKLOG.md:2577`, `app/ponto/tests/test_veredito_view.py:379-389`)
-
-**DECIDIDO PELA LEI — PRINCIPIO + ENTRADA-DE-OBRA (5): encerrar a candidata sem pouso, considerado o teto declarado | contestavel.** (`CLAUDE.md:166-174,277-282`) [nao verificado]
-
-A correção futura, caso dependa da mesma entrada do juiz em unificação, pertence à dona DIA-DA-BATIDA-JUIZ-UNICO, conforme a pergunta (4). (`CLAUDE.md:273-276`, `app/docs/BACKLOG.md:1936`)
-
-A quantidade de pessoas, dias e minutos deixados de fora pela colisão específica está [nao verificado]. Os 373 dias e 123 colaboradores são o alcance declarado da cura original. (`app/docs/BACKLOG.md:2577`)
-
-## 4. Censo das outras portas
-
-**Seis outros sítios com guarda explícita de `None`**, todos capazes de receber a retratada pela classe de retorno de mesma chave. (`app/ponto/registro_batida.py:186-201`)
-
-| Porta | Chamada e guarda | Classe |
-|---|---|---|
-| API de batida | `app/api/views.py:659-674` | Reenvio de toque com chave retratada |
-| API core | `app/api/views_core.py:648-663` | Idem |
-| Batida web | `app/ponto/services/triagem_batida.py:715-728` | Toque de chão |
-| Aprovar justificativa em lote | `app/ponto/views.py:1807-1824` | Saída informada na chave retratada |
-| Aprovar justificativa individual | `app/ponto/services/justificativa.py:379-394` | Saída informada na chave retratada |
-| Materializar saída retroativa pelo DP | `app/ponto/services/justificativa.py:708-723` | Saída declarada na chave retratada |
-
-As três portas de chão possuem contrato deliberado de reaproveitamento da identidade, inclusive devolvendo sucesso de registro anterior. (`app/ponto/services/resposta_batida.py:7-29`, `app/ponto/tests/test_bater_mesma_chave_idempotente.py:51-58`)
-
-**Demais chamadas relevantes encontradas no censo:**
-
-| Sítio | Tratamento |
-|---|---|
-| `app/chamados/services/acoes_chamado.py:44-52` | Aprovar exceção. Testa conflito. Pode receber retratada. |
-| `app/chamados/services/materializacao.py:1809-1828` | Materializar âncora. Testa conflito. Pode receber retratada. |
-| `app/chamados/services/regularizacao_ext.py:64-79` | Consulta previamente a chave exata e pula a existente. Colisão concorrente [nao verificado]. |
-| `app/chamados/services/materializacao.py:1685-1739` | Materializar resposta de hora. Possui recusa explícita por `retratada_em`. |
-| `app/ponto/management/commands/medir_p95_juiz_unico.py:92-95` | Instrumento de medição, exige criação efetiva. |
-
-A ocorrência real de cada classe permanece [nao verificado]. O censo fundamenta o alcance técnico, mantendo o aval restrito ao Resolver.
-
-## 5. Sonda para a sombra
-
-O planejamento completo está dentro de `veredito_celula`, com `_novas`, seleção do vencedor e escritores na mesma função. A chamada isolada de `grade_dia` fornece o julgamento, sem fornecer o plano vencedor completo. (`app/ponto/services/veredito_celula.py:398-499`)
-
-Portanto, cabe o **limite superior** solicitado, usando os marcos absolutos da autoridade existente. Há uma ressalva matemática: a ponta deslocada pode conservar segundos e também ser calculada por subtração da duração. Para cobrir essa classe inteira, a sonda publica adicionalmente um limite superior conservador que inclui os instantes das apuráveis deslocados pela duração, sem escolher ocupantes. (`app/ponto/services/veredito_celula.py:23-72,448-456`)
-
-Texto para `bin/sonda_leitura.sh --sombra <arquivo.py>`. Execução e resultados [nao verificado].
-
-```python
-from collections import defaultdict
-from datetime import datetime, time, timedelta
-
-from django.utils import timezone
-from django_tenants.utils import schema_context
-
-from colaboradores.models import Colaborador
-from ponto.janelas import janela_fechamento
-from ponto.models import Batida
-from ponto.services.veredito_celula import _marcos_do_dia, _abs_marcos
-from ponto.turnos import batidas_apuraveis
-
-UM_DIA = timedelta(days=1)
-
-
-def meia_noite(dia):
-    return timezone.make_aware(datetime.combine(dia, time.min))
-
-
-with schema_context('juliani'):
-    for mes in (11, 12):
-        minuto_cheio = set()
-        limite_superior = set()
-
-        colabs = Colaborador.objects.filter(
-            batidas__retratada_em__isnull=False,
-        ).select_related('empresa').distinct()
-
-        for colab in colabs.iterator():
-            ini, fim = janela_fechamento(mes, 2026, colab.empresa)
-
-            retratadas = Batida.objects.filter(
-                colaborador=colab,
-                retratada_em__isnull=False,
-                timestamp__gte=meia_noite(ini),
-                timestamp__lt=meia_noite(fim + 2 * UM_DIA),
-            )
-
-            por_dia = defaultdict(list)
-            for b in retratadas:
-                civil = timezone.localdate(b.timestamp)
-                for dia in (civil - UM_DIA, civil):
-                    if ini <= dia <= fim:
-                        por_dia[dia].append(b)
-
-            for dia, candidatas in sorted(por_dia.items()):
-                cel, marcos, pausas = _marcos_do_dia(colab, dia)
-                if not marcos or not marcos[0] or not pausas:
-                    continue
-
-                cadeia = _abs_marcos(dia, marcos, pausas=pausas)
-                cadastrados = {ts for _, ts in cadeia}
-                alvos_minuto = set(cadastrados)
-                alvos_amplos = set(cadastrados)
-
-                if len(cadeia) == 4:
-                    duracao = cadeia[2][1] - cadeia[1][1]
-                    alvos_minuto.update(ts + duracao for ts in cadastrados)
-                    alvos_amplos.update(alvos_minuto)
-
-                    j0 = meia_noite(dia)
-                    j1 = j0 + 2 * UM_DIA
-                    reais = batidas_apuraveis(colab, j0).filter(
-                        timestamp__lt=j1
-                    )
-                    for real in reais:
-                        alvos_amplos.update((
-                            real.timestamp - duracao,
-                            real.timestamp + duracao,
-                        ))
-
-                ids_minuto = []
-                ids_amplos = []
-
-                for b in candidatas:
-                    local = timezone.localtime(b.timestamp)
-                    if (local.second == local.microsecond == 0
-                            and b.timestamp in alvos_minuto):
-                        ids_minuto.append(b.pk)
-
-                    if b.timestamp in alvos_amplos:
-                        ids_amplos.append(b.pk)
-
-                chave = (colab.pk, dia)
-                if ids_minuto:
-                    minuto_cheio.add(chave)
-                    print('MINUTO_CHEIO', mes, colab.pk,
-                          dia.isoformat(), sorted(ids_minuto))
-
-                if ids_amplos:
-                    limite_superior.add(chave)
-                    print('LIMITE_SUPERIOR', mes, colab.pk,
-                          dia.isoformat(), sorted(ids_amplos))
-
-        for rotulo, pares in (
-            ('MINUTO_CHEIO', minuto_cheio),
-            ('LIMITE_SUPERIOR', limite_superior),
-        ):
-            print(rotulo, 'comp', mes,
-                  'dias', len(pares),
-                  'colabs', len({cid for cid, _ in pares}))
-
-print('FIM_OK')
-```
-
-A janela de competência vem de `janela_fechamento`. O censo inclui possíveis colisões em dias ainda não comprovados como resolvíveis, razão pela qual o segundo contador é um limite superior. (`app/ponto/janelas.py:66-69`, `app/ponto/services/veredito_celula.py:442-474`)
-
-| Medida | Comp 11 | Comp 12 |
-|---|---|---|
-| Colisões em candidatos vencedores | [nao verificado] | [nao verificado] |
-| Limite superior | [nao verificado] | [nao verificado] |
-| Minutos afetados | [nao verificado] | [nao verificado] |
-
-## 6. RED pela porta e RED do M7
-
-O primeiro RED exige erro no POST real e igualdade integral do estado anterior. O segundo caso, com retratada às 15:00, comprova adicionalmente a reversão da primeira ponta eventualmente gravada. A guarda atual `erros and not acoes` é insuficiente para essa atomicidade. (`app/ponto/services/veredito_celula.py:488-507,520-537`)
-
-Devem permanecer iguais:
-
-- Batidas, incluindo identidade, tipo, instante, aprovação e retratação.
-- Célula, veredito e ata.
-- Turnos materializados e fechamento mensal.
-- Chamados, disputas, perguntas, decisões, ocorrências e eventos da célula.
-- Trilha de veredito lavrado.
-
-O registro próprio da **recusa** continua devido pelo envelope HTTP. (`app/core/respostas.py:148-166`, `app/core/recusa_critica.py:70-88`)
-
-Diff proposto sobre a fixture existente em `app/ponto/tests/test_veredito_view.py:300-328,379-382,424`. Execução [nao verificado].
-
-```diff
---- a/app/ponto/tests/test_veredito_view.py
-+++ b/app/ponto/tests/test_veredito_view.py
-@@ -424,2 +424,91 @@
-+    def _conferir_recusa_retratada(self, hora, tipo):
-+        from chamados.models import (
-+            ChamadoColaborador, DecisaoPergunta, DisputaSupervisao,
-+            FollowupChamado, PerguntaDisputa,
-+        )
-+        from core.models import LogAuditoria
-+        from escala.models import EventoCelula
-+        from ponto import registro_batida
-+        from ponto.models import Batida, FechamentoMensal, TurnoMaterializado
-+
-+        dia = datetime.date(2026, 12, 9)
-+        cel, _ = self._preparar(dia, [('06:00', 'E'), ('18:02', 'S')])
-+        ts = timezone.make_aware(datetime.datetime.combine(
-+            dia, datetime.time.fromisoformat(hora)))
-+        Batida.objects.create(colaborador=self.colab, timestamp=ts,
-+            tipo=tipo, origem='app', retratada_em=timezone.now())
-+        ChamadoColaborador.objects.create(
-+            colaborador=self.colab, celula=cel, titulo='Conferir pausa',
-+            status_local='aberto', contexto_json={'data_turno': dia.isoformat()})
-+        consultas = [
-+            Batida.objects.filter(colaborador=self.colab),
-+            CelulaDia.objects.filter(colaborador=self.colab),
-+            TurnoMaterializado.objects.filter(colaborador=self.colab),
-+            FechamentoMensal.objects.filter(colaborador=self.colab),
-+            ChamadoColaborador.objects.filter(colaborador=self.colab),
-+            DisputaSupervisao.objects.filter(colaborador=self.colab),
-+            PerguntaDisputa.objects.filter(colaborador=self.colab),
-+            DecisaoPergunta.objects.filter(pergunta__colaborador=self.colab),
-+            FollowupChamado.objects.filter(chamado__colaborador=self.colab),
-+            EventoCelula.objects.filter(colaborador_id=self.colab.pk),
-+            LogAuditoria.objects.filter(acao='veredito_celula',
-+                modelo='CelulaDia', objeto_id=cel.pk),
-+        ]
-+
-+        def foto():
-+            return [list(q.order_by('pk').values()) for q in consultas]
-+
-+        antes = foto()
-+        with mock.patch.object(registro_batida, 'registrar_batida',
-+                               wraps=registro_batida.registrar_batida) as registrar:
-+            toast = self._post(dia)
-+        alvos = [c.args[1] for c in registrar.call_args_list]
-+        self.assertIn(ts, alvos)
-+        if hora == '15:00':
-+            self.assertLess(alvos.index(ts - datetime.timedelta(hours=1)),
-+                            alvos.index(ts))
-+        self.assertEqual(toast['tipo'], 'erro', toast)
-+        self.assertIn('retratada', toast['msg'].lower())
-+        self.assertEqual(foto(), antes)
-+
-+    def test_RED_resolver_recusa_retratada_14h(self):
-+        self._conferir_recusa_retratada('14:00', 'S')
-+
-+    def test_RED_resolver_desfaz_primeira_ponta_se_segunda_retratada(self):
-+        self._conferir_recusa_retratada('15:00', 'E')
-+
-+    def test_RED_grade_filtra_retratada_das_duas_passagens(self):
-+        from types import SimpleNamespace
-+        from ponto import turnos
-+        from ponto.models import Batida
-+        from ponto.services.simular_dia import dia_perfeito, grade_dia
-+
-+        dia = datetime.date(2026, 12, 9)
-+        _, reais = self._preparar(dia, [('06:00', 'E'), ('18:02', 'S')])
-+        j0 = timezone.make_aware(datetime.datetime.combine(dia, datetime.time.min))
-+        j1 = j0 + datetime.timedelta(days=2)
-+        Batida.objects.create(colaborador=self.colab, tipo='E', origem='app',
-+            retratada_em=timezone.now(), timestamp=j0 + datetime.timedelta(hours=12))
-+        novas = [
-+            SimpleNamespace(pk=pk, colaborador_id=self.colab.pk,
-+                tipo=tipo, timestamp=j0 + datetime.timedelta(hours=h),
-+                is_intervalo=True, origem='sim', aprovada_por_id=None,
-+                criado_em=None, retratada_em=None)
-+            for pk, h, tipo in ((-2, 14, 'S'), (-3, 15, 'E'))
-+        ]
-+        lote = self._batidas() + novas
-+        with mock.patch.object(turnos, '_turnos_do_colab_puro',
-+                               wraps=turnos._turnos_do_colab_puro) as julgar:
-+            grade = grade_dia(self.colab, lote, dia, agora=timezone.now(),
-+                              janela_ensaio=(j0, j1))
-+        ensaios = [c.args[3] for c in julgar.call_args_list
-+                   if any(b.origem == 'sim' for b in c.args[3])]
-+        self.assertEqual(len(ensaios), 2)
-+        esperados = set(reais) | {-2, -3}
-+        for bs in ensaios:
-+            self.assertEqual({b.pk for b in bs}, esperados)
-+            self.assertEqual(len(bs), len(esperados))
-+        self.assertTrue(dia_perfeito(*grade), grade)
-+
-     def test_resolver_recusa_orfa_sem_escrita(self):
-         dia = datetime.date(2026, 12, 9)
-```
-
-O terceiro teste é a testemunha específica do M7. Entrega a retratada diretamente no lote ensaiado e observa as duas passagens do juiz real, atingindo o filtro de `app/escala/utils.py:1462` e as chamadas de `app/escala/utils.py:1622,2074`. A morte do mutante após acrescentar o teste permanece [nao verificado].
-
-A presença de pergunta viva específica na fixture do POST também permanece [nao verificado]. O chamado aberto é criado explicitamente e a fotografia abrange as perguntas existentes.
-
-## 7. Cura mínima
-
-1. No laço `for nb in novas`, recusar `gravada is None` ou `gravada.retratada_em is not None`. (`app/ponto/services/veredito_celula.py:499-504`)
-2. Com retorno retratado, marcar rollback do `atomic()` existente e devolver imediatamente `ok=False`, `acoes=[]` e motivo explícito. (`app/ponto/services/veredito_celula.py:371-374,520-522`)
-3. A recusa deve preceder a recomposição, o fechamento do fio e a lavra. (`app/ponto/services/veredito_celula.py:507,533-537`)
-4. Preservar o contrato de idempotência do escritor existente. (`app/ponto/registro_batida.py:195-201`)
-5. `LEI-AKITA: origem=veredito_celula.py:499, testemunha=retorno de registrar_batida, RED=POST 09/12, quem-mais-le=item 4, juizes novos=0, padrao=escritor unico` (`CLAUDE.md:62-69`, `app/docs/GLOSSARIO.md:12`)
-
-**Entrega somente leitura.** Sonda, REDs, medida de impacto e cura executada [nao verificado].
-
-_6409 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6410 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
