@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 20:40** · publicado em **22/12/2026 20:40** (UTC-3)
+> Ultima resposta processada: **22/12/2026 20:41** · publicado em **22/12/2026 20:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 20:41 · sessao 456fab45326d · - · - · origem=Ronald (tmux)
+
+**3b — Mover o vizinho.** O primeiro horário admissível é 04:08 (00:13 + 233 min + 2 min), exigindo mover conjuntamente o `backup_all.sh`, a medição das 04:05, as métricas das 04:07 e os scores das 04:09, preservando a sequência declarada até o reload das 04:16. O selo B6 inclui os RAW. `app/config/crons.py:237-242,309,351-359,435-438`; `app/chamados/tests/test_contract_crons.py:354-373`.
+
+- O backup percorre os tenants serialmente, valida os arquivos e retém 14 dias. `scripts/backup_all.sh:5-8`; `scripts/backup_tenant.sh:4-17`.
+- A sombra agendada usa dump próprio. A modalidade `--refazer` sem `--dump-agora` continua lendo os backups. `bin/sombra.sh:330-344`; `app/config/crons.py:385-386`.
+- A janela de proteção do backup fecha todas as raias entre 03:40 e 04:45. Dinheiro nos dias úteis fecha desde 03:00. O integrador consulta essas portas, e o vigia consome a janela. `bin/trava.sh:25-38`; `bin/integrador.sh:18-23`; `app/core/esteira_vigia.py:64-65,382-390,572`.
+- Na medida da cópia, uma grade candidata seria 04:08 backup, 04:11 medição, 04:14 métricas, 04:17 scores, 04:25 reload. Permaneceria dentro da proteção até 04:45. Durações vivas e validação integral [nao verificado]. `app/config/crons_duracao.json:11-17,56`; `app/docs/CRONS.md:40`.
+
+**4 — Arquivos e dependências.** Mover a agenda toca `app/config/crons.py`, `app/docs/CRONS.md`, `app/docs/INFRA.md`, o selo que fixa 04:05 e referências do medidor. `app/docs/CRONS.md:7-10`; `app/docs/INFRA.md:58-63`; `app/core/tests/test_cron_mede_as_0405.py:16-20`; `bin/crons.sh:12`. Reavaliar também o piso 04:06 do noturno. `app/config/crons.py:635-639`.
+
+`crons.py` é exclusivo do opus. `CLAUDE.md:331-335`; `bin/codex_pergunta.sh:328,963`. A obra registrada CRON-15-FIM-B-0512-1102 também consome esse arquivo, e o registro explicita um escritor por vez. Ela serializa somente `pre_fechamento` e `health_crawl`. `app/docs/BACKLOG.md:888`; `app/docs/RELATO.md:11066`. Estado efetivo da obra e posse atual do arquivo [nao verificado].
+
+O portão por comando já foi registrado como obra SOMBRA-PORTAO-POR-COMANDO, mas requer alterar `bin/deploy.sh`, exclusivo do opus na pétrea. `app/docs/BACKLOG.md:920`; `bin/codex_pergunta.sh:351-358`; `CLAUDE.md:345-355`.
+
+**5 — Apetite proposto.** Esperar vale zero voltas de construção e uma de conferência. Mover a grade vale duas voltas. Encurtar na origem vale uma leitura do histórico existente e uma correção comprovada, teto de duas voltas. Alterar o portão pertence à obra já registrada. Estimativas [nao verificado].
+
+## 22/12 20:40 · sessao f23387cf20e9 · - · - · origem=Ronald (tmux)
+
+**3(c) — Encurtar o ensaio**
+
+- `--refazer --dump-agora` garante o banco de ensaio, faz sequencialmente os dumps juliani/public de produção, recria o banco sombra, restaura public e juliani (SHA-256 simultâneo ao restore juliani), captura classificação pré-máscara, aplica máscara geral, pessoal e selo, compara catálogo/migrations/completude e carimba REFEITA/DIVERGE. `bin/sombra.sh:327-432`, `:437-452`.
+- `--bloco` importa a lavra de produção, deriva a lista da própria árvore, ensaia comandos sequencialmente no mesmo banco, repõe lavra antes de cada comando, contabiliza resultados, carimba e publica captura quando OK. `bin/sombra.sh:454-542`.
+- Consultas de comparação somente leitura podem ser concorrentes, assim como potencialmente os dumps. Ganho e carga adicional em produção [nao verificado]. Restore, captura, máscaras e selo têm dependências de ordem. Os comandos do bloco compartilham estado, lavra e ordem da agenda, inclusive encadeados. Paralelizá-los genericamente mudaria a semântica do ensaio. `bin/sombra.sh:330-431`, `:490-512`; `app/config/crons.py:2049-2093`.
+- Já existem: duração total de cada cron (`bin/cron_run.sh:7-13`), espera individual da trava (`bin/sombra_trava.sh:17-31`), horário registrado após refazer e bloco (`bin/sombra.sh:430,530`) e segundos por comando, excluindo a reposição da lavra, em `resultado.tsv` e histórico diário (`bin/sombra.sh:504-524`). Atribuição dos 9.289 segundos às etapas [nao verificado].
+
+**3(d) — Alternativas existentes**
+
+- Incremental mantém a cobertura da janela, exige base completa do dia, mede sua duração e declara que o bloco não passou sobre a janela atualizada. `bin/sombra.sh:194-216`. A mudança para portão por comando tocado foi registrada em `app/docs/BACKLOG.md:920`; implementação [nao verificado].
+- `--refazer` sem `--dump-agora` usa os dumps existentes, exigindo dump do dia para divergência zero. Às 00:13 dependeria de backup anterior à agenda atual. `bin/sombra.sh:339-342,425`; `app/config/crons.py:227-242,309`.
+- `--sem-sombra "motivo"` existe como exceção do deploy, mas rotina foi expressamente proibida pelo aval da virada. `bin/deploy.sh:144-147`; `app/docs/PROMPTS.md:3467`.
+
+**Arquivos e apetite.** Medir o histórico existente pode tomar uma volta somente leitura. Otimizar a origem dependerá dos comandos identificados, seus serviços e provas de equivalência. Alterar a orquestração toca `bin/sombra.sh`, o isolamento de CPU é regido por `bin/recursos.sh:37-61` e mudar cobertura envolve `bin/deploy.sh`. Os arquivos específicos da cura e número de voltas [nao verificado].
+
+O precedente manda medir por comando e curar escala na origem (`app/docs/CORTES.md:602`). A agenda atual prevê decisão de agenda quando estourar os 225 minutos (`app/config/crons.py:239`). O achado de 22/12 está registrado como ainda sujeito à ENTRADA-DE-OBRA (`app/docs/BACKLOG.md:3527`).
 
 ## 22/12 20:40 · sessao 4401f5ee9a47 · - · - · origem=Ronald (tmux)
 
@@ -2012,259 +2048,4 @@ A distinção existente é de alcance automático da medição. “A anterior pr
 
 **Verde para a ordem**, com conferência das guardas exigidas e reversão anterior à execução. O resultado efetivo de produção permanece [nao verificado]. [nao verificado]
 
-## 22/12 18:31 · sessao 54c383b42a5e · TELA-DO-COLAB-NAVEGADOR-V2 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 1 | proximo: registrar a lacuna de teste e seguir o aval | onde: app/core/tests/test_tela_do_colab_navegador_chromium.py:325
-
-## 1. BLOQUEIA da volta 1 — fechado
-
-Considerando o aceite dos termos bem-sucedido e os seguintes resultados do POST de conclusão:
-
-| Resultado | Tela e mensagem | Segundo toque |
-|---|---|---|
-| 200, `ok:true` | Etapa 6, «Tudo pronto!». Redireciona após 1,5 segundo. | Botão da etapa 5 deixa de estar visível. |
-| 200, `ok:false` | Permanece na etapa 5, com mensagem de erro. | Repete aceite e conclusão. |
-| 403 | Mesmo comportamento de erro. | Nova tentativa. |
-| 500 com HTML | Mesmo comportamento de erro. | Nova tentativa. |
-| 302 para login, seguido de 200 com HTML | A leitura do JSON lança exceção. Permanece na etapa 5. | Se a sessão continuar vencida, falha novamente, já no aceite. |
-| Rede fora | Permanece na etapa 5, com mensagem de erro. | Nova tentativa quando houver conexão. |
-
-Fundamento para todos os ramos: `app/templates/core/onboarding.html:316-338`.
-
-A mensagem é «Não foi possível concluir. Tente novamente.», exibida por seis segundos. O botão permanece habilitado durante o erro. A navegação exige sucesso HTTP e `ok === true`. `app/templates/core/onboarding.html:151-155,310-312,327-338`
-
-O produtor real grava `onboarding_completo=True` antes de devolver `ok:true`. `app/core/views.py:486-488`
-
-## 2. Outro caminho de retorno
-
-O **Configurar depois** conserva a validação exclusivamente pelo status HTTP. `app/templates/core/onboarding.html:125-129`
-
-- No sucesso real, a conclusão grava a flag e Bater ponto prossegue. `app/core/views.py:487-488`, `app/ponto/views.py:263-281`
-- Em 403, 500 ou falha de rede, recarrega o primeiro acesso. `app/templates/core/onboarding.html:126-129`
-- Com sessão vencida e login devolvendo HTML 200, tenta navegar para Bater ponto, cuja proteção exige autenticação. `app/core/views.py:42-76,469-471`, `app/ponto/views.py:262-265`
-- Um retorno 200 com `ok:false` causaria nova ida ao primeiro acesso se a flag continuasse falsa. Produtor real desse retorno na conclusão [nao verificado]. `app/core/views.py:471-488`
-
-Outro ciclo entre Bater ponto e primeiro acesso com produtor real [nao verificado].
-
-## 3. Delta e repetição do aceite
-
-As alterações do delta apresentado correspondem à validação da conclusão, à mensagem de erro e ao acréscimo do teste de recuperação. `app/templates/core/onboarding.html:324-338`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:307-403`
-
-Dois aceites sequenciais atualizam o mesmo colaborador, sobrescrevendo a data do aceite e a versão vigente. O escritor salva campos específicos. Essa operação já existia na base, conforme o diff fornecido. `app/core/views.py:1098-1110`, `app/colaboradores/services/colaborador.py:126-137`
-
-Duplicação de registros ou corrupção decorrente dessas duas tentativas [nao verificado].
-
-## 4. Aval
-
-| Item | Resultado por leitura |
-|---|---|
-| (1) | Ícone retirado das duas telas. Confirmação legítima e link do fio preservados. `app/templates/core/dashboard_colaborador.html:109-121`, `app/templates/core/dashboard_colaborador_v2.html:53-65`, `app/templates/chamados/meu_atendimento.html:6-32`, `app/templates/chamados/fio_colaborador.html:19` |
-| (2) | Trava, texto Enviando, liberação pelo histórico e recuperação de exceção síncrona presentes. `app/templates/chamados/meu_atendimento.html:505-542` |
-| (3) | Origem transportada pelas duas rotas. Destino validado e utilizado nas duas conclusões bem-sucedidas. `app/ponto/urls.py:11-12`, `app/ponto/views.py:264-265`, `app/core/views.py:444-465`, `app/templates/core/onboarding.html:125-129,331-332` |
-| (4) | Asserções dos quatro comportamentos presentes. `app/core/tests/test_tela_do_colab_navegador.py:35-94`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:192-243,299-305` |
-
-Os PROIBIDOS estão preservados nos trechos conferidos frente ao diff apresentado. `app/templates/core/onboarding.html:160,226,274`, `app/templates/ponto/bater_ponto_v2.html:366`, `app/static/sw.js:33-36`, `app/chamados/views.py:1318`, `app/chamados/views_regularizacao.py:19-30`
-
-## 5. Teste acrescentado na volta 2 [nao verificado]
-
-Os casos 403 e 200 falso detectam a retirada da respectiva validação. O caso de rede isoladamente já encontrava o `catch` anterior, embora a mensagem tenha mudado. `app/core/tests/test_tela_do_colab_navegador_chromium.py:325-329,390-403`, `app/templates/core/onboarding.html:327-337`
-
-O teste usa a view e o template efetivos, executa seu handler e controla os temporizadores. As duas tentativas são sequenciais. `app/core/tests/test_tela_do_colab_navegador_chromium.py:314-323,351-379`
-
-**FILA 1 — Cobertura da sessão vencida.** Falta o caso 200 com HTML decorrente do redirecionamento para login. O produtor real é a conclusão protegida por autenticação e a view de login que renderiza HTML. A segunda tentativa do teste recebe sucesso simulado, independentemente do estado da sessão. `app/core/views.py:42-76,469-471`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:325-348`
-
-A comparação independente dos hashes, a execução RED/VERDE, o cumprimento da ordem FOCO, o deploy e os smokes no Safari e computador permanecem [nao verificado]. A fila anterior permanece registrada no x_4. [nao verificado]
-
-## 22/12 18:25 · sessao d7b6c8dba5bc · O121 · censo · origem=Code
-
-RESUMO: bloqueia 7 | fila 4 | proximo: fechar os bloqueios de concorrencia, lavratura e consumidores antes do construtor | onde: app/ponto/services/fechamento.py:1120
-
-Censo da O121, fatia 4/4. As referências dos trechos alterados pelo anexo 3 indicam as linhas propostas no diff. A aplicação física do patch e sua execução estão [nao verificado].
-
-O aval confere com a ENTRADA-DE-OBRA, itens (4) e (5), e declara expressamente a exceção ao item (2). O recorte é de duas voltas, com preservação da autoridade do dinheiro e do turno. `CLAUDE.md:255-285`, `app/docs/CORTES.md:1232-1240`, anexo 1.
-
-## 1. TRAVA
-
-A trava atual do Gerar TXT é da **empresa inteira**, inclusive entre competências distintas. É um `select_for_update(no_key=True)` mantido até o fim da transação do POST. O clique atual toma Empresa, enquanto o escritor mensal toma Colaborador por sua própria iniciativa somente no ramo da GUARDA_COMPETENCIA. `app/folha/views.py:126-175`, `app/folha/export.py:599-618`, `app/ponto/services/fechamento.py:1120-1152`.
-
-### Inventário dos escritores concorrentes
-
-| Produtor real | Trava | Efeito possível durante o clique |
-|---|---|---|
-| Botão Recalcular e comando `recalcular_fechamento` | Na competência aberta, somente as travas das linhas escritas | Sobrescrever mensal e DiaPago com uma apuração anterior à entrega. `app/ponto/views.py:1278`, `app/ponto/management/commands/recalcular_fechamento.py:130`, `app/ponto/services/fechamento.py:1211-1214` |
-| Evento de batida e efeito mensal de célula, com `serializar=True` | Empresa → Colaborador, antes da derivação | O efeito financeiro espera a entrega e relê os insumos. `app/ponto/registro_batida.py:267-277`, `app/ponto/portas/celula.py:1557-1577`, `app/ponto/services/fechamento.py:2325-2345` |
-| Decisão humana de HE | Colaborador no ato. Recálculo posterior sem `serializar=True` | Decisão e mensal podem mudar entre classificação e registro do TXT. `app/ponto/portas/he.py:151-167`, `:214`, `:249-250` |
-| Revogação da recusa automática de HE | Colaborador, linha de DecisaoHE e retrato HE. Empresa apenas na competência guardada | Relavra mensal e diária no próprio ato, concorrendo com a entrega da competência aberta. `app/ponto/portas/he.py:151-167`, `:501-550` |
-| Consumidor financeiro do EventoCelula de regeneração | Linha do EventoCelula | Deriva e grava sem adquirir Empresa ou Colaborador na competência aberta. `app/chamados/reconciliador.py:1744-1766` |
-| Cartório diário | Empresa → Colaborador, com releitura | Serializado com a entrega. `app/ponto/management/commands/processar_cartorio.py:69-71`, `app/ponto/services/cartorio.py:1064-1102` |
-| Cartório unitário chamado por ato que já tomou Colaborador | Colaborador. Pode adiar a lavra que exige Empresa | A lavra ordinária ainda pode escrever durante o clique. `app/ponto/services/cartorio.py:2444-2470`, `:2486-2508` |
-| Cron `gerar_celulas` | Atomic e travas das linhas criadas ou atualizadas | Nasce célula ausente ou completa DNA depois de a apuração do clique carregar as células. O mensal decorrente vem posteriormente. `app/ponto/management/commands/gerar_celulas.py:337-354`, `app/ponto/portas/celula.py:1451-1494` |
-| Regeneração ordinária por cadastro ou pelo cron de hoje | Empresa → Colaborador somente quando há cobrança viva. Demais casos usam as travas das escritas | Pode mudar DNA, trabalha e vínculo gerador depois da carga do clique. `app/ponto/management/commands/gerar_celulas.py:303-326`, `app/ponto/portas/celula.py:248-282`, `:345-356` |
-| Regeneração futura por cadastro | Travas das linhas CelulaDia | Pode mudar o previsto da competência corrente durante a apuração. `app/ponto/services/cadastro_futuro.py:8-31`, `:37-65` |
-| Edição ordinária de célula e permuta | Colaborador e linhas de célula | Podem modificar o previsto e a elegibilidade durante o clique. `app/ponto/portas/celula.py:728-758`, `:862-886`, `:1150-1180` |
-| Correção pelo Plano de Folgas | Empresa → Colaborador | Serializada, inclusive sua conclusão financeira. `app/escala/views_plano_folgas.py:115-123`, `:154`, `:214`, `app/escala/folgas.py:833-843` |
-| Atos avulsos do anexo 3 | Empresa → Colaborador | Flip, Resolver horário, Trabalhou, justificativa individual, feriado vira trabalho, folga avulsa e troca de calendário passam a respeitar a ordem comum. Anexo 3, `app/ponto/services/flip_batida.py:21`, `app/ponto/services/veredito_celula.py:265-297`, `:508-538`, `app/ponto/services/justificativa.py:301-328`, `app/ponto/portas/celula.py:752-775`, `app/ponto/services/declarar_dia.py:194-222`, `app/colaboradores/services/vinculo.py:487-510` |
-| Cron `lavrar_foto_folgas`, com o anexo 3 | Empresa → Colaborador → vínculo | O caminho aditivo reconfere a guarda sob as travas. Anexo 3, `app/escala/folgas.py:260-284`, `app/escala/management/commands/lavrar_foto_folgas.py:162-169` |
-| REGEN-EM-EXPORTADA e restauração humana C13 | Empresa → Colaborador, seguidas pelas travas próprias | Compartilham a trava da entrega. `app/ponto/portas/regen_exportada.py:124-152`, `app/ponto/services/par_relampago_na_lista.py:176-184` |
-| Invalidação de previsto e de fechamento | Update da linha mensal. Pode herdar travas do chamador | Pode apagar `previsto_em` ou `derivado_em` logo após a consolidação, ou ter sua invalidação sobrescrita pelo clique. Anexo 3, `app/ponto/services/fechamento.py:2095-2112`, base `app/ponto/services/fechamento.py:2036-2094` |
-| Aprovar, reabrir e trancar | Travas das escritas correspondentes | Carimbo ou estado da competência pode mudar entre a leitura e o registro do arquivo. `app/ponto/services/fechamento.py:1635-1689`, `:1773-1825` |
-
-**BLOQUEIA B1 — escritor mensal concorrente.** Caso concreto de intercalação, tendo col43 como exemplo do anexo 1:
-
-1. O botão Recalcular ou o consumidor financeiro do outbox deriva a conta antes da entrega.
-2. O Gerar TXT consolida a conta de 481,8 min e registra o arquivo.
-3. O outro escritor termina sua lavratura com a derivação anterior.
-4. O mensal e o DiaPago passam a representar aquela derivação. Se `_exportadas` foi consultado antes da entrega, também falta a Pauta DP correspondente.
-
-A ordem é permitida porque a leitura dos insumos e `_exportadas` antecede a transação individual, e a aquisição das travas comuns está restrita à guarda. A ocorrência dessa corrida em col43 em produção está [nao verificado]. `app/ponto/services/fechamento.py:760-763`, `:881-889`, `:1004-1008`, `:1118-1152`, `:1419-1500`, `:1561-1562`.
-
-**BLOQUEIA B2 — célula concorrente e ordem inversa das travas.** O cron das 05:50 pode criar ou enriquecer a célula depois da carga do Gerar TXT. A regeneração ordinária também pode alterar o DNA enquanto a empresa está travada, nos casos sem cobrança viva. Saem rubricas calculadas com uma versão da célula e fica gravada outra versão do fato. `app/config/crons.py:467`, `app/ponto/services/fechamento.py:846`, `app/ponto/portas/celula.py:268-282`, `:1465-1494`.
-
-Há risco de deadlock ao acrescentar a trava de Colaborador ao clique:
-
-- Gerar TXT segura Empresa e espera Colaborador.
-- Uma validação legada segura Colaborador pelo plantio, aceita a declaração de folga e entra na regeneração que exige Empresa quando existe cobrança viva.
-- Cada transação espera a outra.
-
-O produtor consta também da árvore com a fatia 1 aplicada. `app/chamados/services/validacao.py:757-760`, `app/chamados/services/materializacao.py:2360-2366`, anexo 3, `app/ponto/services/declarar_dia.py:194-222`, `app/ponto/portas/celula.py:296-305`.
-
-A ordem Empresa → colaboradores por PK crescente já existe e aceita um conjunto de pessoas. Segurar 250 colaboradores amplia a contenção. A duração e a ocorrência efetiva de deadlock estão [nao verificado]. `app/chamados/models.py:3277-3306`.
-
-### Escritores extraordinários
-
-**FILA F1.** Há ainda comandos de backfill, restauração e correção pontual, com travas próprias de linhas ou sem trava comum:
-
-- `DiaPago.retratar_exportada` e `apurar_furo_da_exportada`. Podem modificar grade, ajuste ou furo da diária recém-lavrada. `app/ponto/services/dia_pago.py:545-550`, `:618-629`, `:759-763`.
-- `restaurar_fechamento`, reversão de DNA e backfill de insumos. Podem repor valores ou insumos anteriores. `app/ponto/services/fechamento.py:1753-1765`, `app/ponto/portas/celula.py:1354-1367`, `:1856-1874`.
-- Restaurações por instrumentos de produção que apagam e recriam diárias. `bin/restore_o263_comp10.py:159-168`, `bin/restore_relavratura_10_2026.py:83-86`.
-
-São caminhos de manutenção extraordinária. Sua execução simultânea em produção está [nao verificado].
-
-## 2. EFEITO POR SINAL
-
-A escrita mensal em competência aberta usa `get_or_create` e depois `QuerySet.update`. A primeira criação passa pelo `save()` do modelo. A atualização financeira posterior não emite `post_save`. `app/ponto/services/fechamento.py:1211-1214`, `:1419-1448`, `app/ponto/models.py:497-508`.
-
-| Efeito | Escrita e consequência do rollback |
-|---|---|
-| Mensal | Valores derivados, previsto e `derivado_em`. Desfeitos pelo rollback externo. `app/ponto/services/fechamento.py:1419-1448` |
-| DiaPago motor | Substituição da lavratura, incluindo linha de ajuste. Desfeita junto do mensal. `app/ponto/services/dia_pago.py:367-395` |
-| DiaPago oráculo | Segunda versão, em savepoint próprio. Tratamento da falha no item 6. `app/ponto/services/fechamento.py:1511-1560` |
-| CelulaDia | O recálculo consome células e atas. As escritas de julgamento pertencem ao cartório e à porta da célula. `app/ponto/services/fechamento.py:846`, `:1000-1008`, `app/ponto/portas/celula.py:1557-1577` |
-| Pauta DP | Havendo TXT na consulta inicial e movimento financeiro, publica cabeça, filhas, trilha e ContadorPauta no atomic da lavratura. Tudo volta no rollback. `app/ponto/services/fechamento.py:619-630`, `:1200-1210`, `:1561-1562`, `app/chamados/services/passivo_validado.py:256-263`, `app/pautas/services.py:203-212`, `:400-415` |
-| Aviso ao DP na primeira emissão | A Pauta automática acima depende de `_exportadas`. Portanto, inexiste nesse ramo do escritor enquanto a empresa está sem TXT. `app/ponto/services/fechamento.py:1200-1210` |
-| Aprovação, trilha de emissão e TXT | Escritas explícitas da view, sujeitas ao atomic externo. `app/folha/views.py:235-300` |
-| Vigia do TXT | Cron posterior, que consulta o acervo e o gravado. `app/config/crons.py:1734-1736`, `app/folha/services/vigia_txt.py:207-244` |
-
-A busca pelos registros de receivers não encontrou assinaturas de `FechamentoMensal`, `DiaPago` ou `CelulaDia` que disparem esses efeitos. Os receivers relevantes de ponto escutam Batida, Ausencia, Justificativa e EscalaColaborador. `app/ponto/signals.py:84-114`, `:167-197`, `:314-323`, `app/escala/signals.py:137-148`. Receivers ou triggers externos à cópia [nao verificado].
-
-O `on_commit` que agenda mensal pertence ao evento de origem, e a emissão de EventoCelula pertence à escrita da célula. O recálculo mensal, por si, não percorre esses caminhos. `app/ponto/services/fechamento.py:2256-2301`, `app/ponto/portas/celula.py:1557-1577`.
-
-Logs Python podem permanecer mesmo com rollback. A trilha de auditoria no banco é best-effort em `registrar_log`, que captura exceções. `app/ponto/services/fechamento.py:1551-1558`, `app/core/auditoria.py:17-27`.
-
-**BLOQUEIA B7 — atualização da lista de homologação da comp 11.** O corte manda atualizar o arquivo do DP quando a nova lavratura altera os minutos. O escritor financeiro atual não possui esse consumidor no ramo aberto. O produtor identificado da lista é o procedimento de homologação documentado, cujo artefato fica em `logs/REV1-REVERSAO-11-12/arquivo_dp`. O mecanismo executável de atualização pelo clique está [nao verificado]. `app/docs/CORTES.md:978`, `:1224`, `app/ponto/services/fechamento.py:1200`, `:1561`.
-
-Esse efeito precisa ter caminho definido, inclusive para uma emissão desfeita. A Pauta DP automática da competência exportada tem outro contrato. `app/chamados/services/passivo_validado.py:168-215`.
-
-## 3. O QUE LEEM DEPOIS DA MUDANÇA
-
-### Aprovação
-
-**BLOQUEIA B3 — carimbo e guardas concorrentes.**
-
-Hoje a view calcula a conta online, carrega `abertos_gravados` e classifica. O `classificar_export` usa essa cópia gravada para produzir a trava `turno_aberto`, e a aprovação exige também que a pessoa já possua mensal. `app/folha/views.py:203-243`, `app/folha/export.py:945-965`.
-
-Dois casos demonstram o problema:
-
-| Antes do clique | Conta que será gravada | Aprovação usando o mapa antigo |
-|---|---|---|
-| 0 turnos abertos | 1 turno aberto | Aprova indevidamente |
-| 3 turnos abertos | 0 turnos abertos | Conserva indevidamente a recusa |
-
-O teste existente comprova precisamente os dois sentidos, inclusive a pessoa sem mensal. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:14-62`.
-
-O carimbo da primeira entrega precisa ler `turnos_abertos` do objeto que será persistido. A lista `entra` permanece a autoridade do universo e as demais travas da aprovação permanecem vigentes. `app/folha/export.py:873`, `:937-965`, anexo 1, emenda (3).
-
-Há outra corrida concreta. O botão Aprovar a competência chama `aprovar_lote` e depois `trancar_periodo`, sem travar Empresa. Pode estabelecer a tranca depois da conferência inicial do Gerar TXT e antes da sua escrita financeira. `app/ponto/views.py:1385-1393`, `app/ponto/services/fechamento.py:1773-1802`.
-
-A própria guarda geral cobre setembro nas empresas exportadas. A proibição da 09 inteira do novo aval exige excluir também a empresa sem TXT daquela competência. `app/ponto/services/fechamento.py:39-53`, `:1934-1946`, anexo 1.
-
-### Medição e retenção
-
-**BLOQUEIA B5 — cobertura da testemunha sobre quem efetivamente sai.**
-
-A medição atual percorre `classificar_export` sobre os mensais gravados, enquanto o clique classifica os mensais calculados ao vivo. `app/folha/porta_export.py:532-554`, `app/folha/views.py:203-210`, `app/folha/export.py:901-906`.
-
-Caso concreto permitido pelo produtor:
-
-- Uma pessoa fica fora da medição porque o mensal antigo tem zero horas e a autoridade do cadastro acusa `cadastro_zero`.
-- A conta atual do clique possui horas emitíveis e passa pela classificação.
-- O carimbo verde anterior jamais examinou as testemunhas daquela pessoa. [nao verificado]
-
-`app/folha/export.py:1028-1098`, `app/folha/porta_export.py:532-545`.
-
-Além disso, o comando do contador ignora empresas cuja classificação levanta `ValueError` e colaboradores desaparecidos no percurso, podendo publicar um escalar apesar da cobertura incompleta. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:51-76`.
-
-A nova composição precisa comprovar a cobertura dos elegíveis, conservar os detalhes das contradições individuais e distinguir a composição nova da antiga. O carimbo atual guarda um contador escalar de cartão × TXT e listas de diferenças, sem os dois valores de todas as pessoas examinadas. A testemunha do builder guarda apenas o ID. `app/folha/porta_export.py:548-591`, `:693-780`, `:793-820`.
-
-Logo, o construtor precisa resolver a seguinte dependência antes de usar simplesmente um carimbo positivo como autorização. A evidência da medição tem de responder pela conta e universo que efetivamente serão publicados. Os dois números da contradição de builder, por si só, estão [nao verificado]. [nao verificado]
-
-### Gate, placar, vigia e PODE-EMITIR
-
-**FILA F2.**
-
-| Consumidor | Consequência |
-|---|---|
-| Gate de cobrança | Item 3 continua exigindo `cartao_x_txt = 0`. Pode continuar vermelho enquanto houver gravado atrasado fora da emissão. `app/core/gate_cobranca.py:76-77` |
-| Coletor do gate | A função menciona `bin/gate_cobranca.sh`, mas a busca na cópia não encontrou esse script. Coletor efetivamente instalado [nao verificado]. `app/core/gate_cobranca.py:95-96` |
-| Placar | Executa o contador por competência e publica esperado zero. Conserva a utilidade diagnóstica. `bin/placar_code.sh:330-332` |
-| PODE-EMITIR | A publicação deve empregar o novo veredito impeditivo de medida, com retenções nominais. Os registros antigos preservam sua interpretação. `app/docs/RELATO.md:20-28`, `app/docs/CORTES.md:1216`, `app/folha/porta_export.py:1356-1407` |
-
-O vigia exige uma adaptação dentro do **B5**. Ele recompõe o TXT pelo gravado e pela classificação vigente. Uma pessoa retida por contradição real, cujo mensal antigo permanece intacto, pode reaparecer nessa recomposição se o novo motivo estiver disponível somente antes do primeiro TXT. O arquivo pode divergir imediatamente por composição do universo. `app/folha/services/vigia_txt.py:225-265`, `app/folha/export.py:743-791`.
-
-## 4. SEGUNDO GERAR TXT COM GRAVADO ATRASADO
-
-**FILA F3 — saldo expressamente excluído pelo aval.**
-
-Hoje o fluxo é este.
-
-1. Adquire a trava Empresa e consulta o carimbo do dia. `app/folha/views.py:162-166`.
-2. Se o carimbo está divergente, recusa a empresa. Se está ausente ou falhou, pede nova medição. `app/folha/porta_export.py:1394-1406`, `:1448-1462`.
-3. Se está pronto, deriva novamente a conta online, classifica e aprova usando os turnos abertos gravados. `app/folha/views.py:203-243`.
-4. Monta o TXT com a conta online. Os valores financeiros do mensal continuam anteriores. `app/folha/views.py:257-260`.
-5. Registra outro arquivo com `reexportacao=True`, guardando o anterior. O mais recente passa a ser o vigente. `app/folha/models.py:134-137`, `:174-188`.
-6. Se o arquivo divergir do que o gravado montaria, o vigia posterior aponta a diferença. `app/folha/services/vigia_txt.py:231-265`.
-
-Após o anexo 3, atos humanos individuais em competência entregue podem relavrar mensal e diária com aviso DP. Isso diminui determinadas ocorrências de gravado atrasado, preservando a possibilidade de existência do saldo. Anexo 3, `app/ponto/services/fechamento.py:2316-2346`.
-
-**Registro do saldo na O121:** segundo TXT com defasagem do gravado e repercussão na aprovação e no vigia. Quantidade atual de pessoas e minutos afetados [nao verificado].
-
-## 5. OS 30 SEGUNDOS
-
-**FILA F4 — medição do item (a), reservada à sessão.**
-
-| Camada | Configuração encontrada |
-|---|---|
-| Rota | `/exportar/gerar/`, servida pela UI. `app/folha/urls.py:21`, `Caddyfile:8-10` |
-| Gunicorn UI | 5 workers, `gthread`, 4 threads por worker, `timeout=30`, `graceful_timeout=30`. `app/gunicorn.conf.py:17-22` |
-| Proxy | Caddy, sem timeout de resposta explícito nesse bloco. `Caddyfile:7-18` |
-| Banco | PostgreSQL tenant-aware, sem `statement_timeout` ou `lock_timeout` configurados no bloco DATABASES. `app/config/settings/saas.py:83-92` |
-
-O `timeout=30` do Gunicorn `gthread` é um timeout de silêncio do worker. Um limite efetivo de 30 segundos por requisição está [nao verificado]. Tempos efetivos do proxy, do banco e de espera por locks na instalação em produção [nao verificado].
-
-O corte dos 20 segundos é um critério de tempo do clique. A cópia agenda a medição em `on_commit`, e a espera pela trava da medição ocorre no processo do selo, com prazo de assunção de 300 segundos. `app/docs/CORTES.md:1046`, `app/folha/porta_export.py:921`, `:1448-1462`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:208-210`.
-
-Se uma exceção atravessar o atomic do POST antes do commit, o banco desfaz suas escritas. Se a conexão HTTP se perder isoladamente, a conclusão do processamento e do commit depende do comportamento do servidor. O rollback causado por um timeout real da instalação está [nao verificado]. `app/folha/views.py:126`, `:175`.
-
-## 6. UMA DERIVAÇÃO SÓ
-
-**BLOQUEIA B4 — contrato do retorno e da escrita seletiva.**
-
-A combinação `somente_leitura=False, retornar_objeto=True` hoje devolve **um inteiro**, a quantidade de colaboradores processados. O mapa de objetos só é preenchido pelo ramo de leitura. `app/ponto/services/fechamento.py:654-689`, `:1387-1391`, `:1620-1623`.
-
-Também não basta escrever os objetos retornados pelo modo leitura. A lavratura diária depende dos períodos, partições, regência, mapas diários de faltas, atrasos, créditos, previsto, realizado e furos que o escritor conserva durante a derivação. `app/ponto/services/fechamento.py:1463-1500`.
-
-A ordem com
-
-[truncado em 20000 de 25996 caracteres]
-
-_6547 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6549 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
