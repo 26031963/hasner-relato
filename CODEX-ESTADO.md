@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 18:51** · publicado em **22/12/2026 18:51** (UTC-3)
+> Ultima resposta processada: **22/12/2026 18:55** · publicado em **22/12/2026 18:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 18:55 · sessao 0d261a779f58 · POUSO-REGRAVA-NA-SKILL · construtor · origem=Code
+
+RESUMO: verde | proximo: Code confere a prova e encaminha ao opus final | onde: .claude/skills/dinheiro-e-exportacao/SKILL.md:30
+
+**Prova executada:** selo retornou rc 1 com apenas a referência atualizada, acusando a falta dos três nomes novos. Com o parágrafo inserido, retornou rc 0, com 205 nomes preservados e 8 MORDE vermelhos (`bin/tests/test_claude_md_regras_preservadas.sh:68-72,223-224`).
+
+**Mutante:** apagar integralmente o parágrafo POUSO-REGRAVA, mantendo a referência atualizada. [nao verificado]
+
+**Nomes extraídos** (`bin/tests/test_claude_md_regras_preservadas.sh:54-56`):
+
+- `ESPELHO-ONLINE` — existente.
+- `L-121` — acrescentado.
+- `POUSO-REGRAVA` — acrescentado. [nao verificado]
+- `POUSO-REGRAVA-2212-1900` — acrescentado. [nao verificado]
+
+**Diff**
+
+```diff
+--- a/.claude/skills/dinheiro-e-exportacao/SKILL.md
++++ b/.claude/skills/dinheiro-e-exportacao/SKILL.md
+@@ -27,6 +27,12 @@
+      portao (nem o (a) reversao previa nem DIFF antecipado seguram o apply); a lista do que mudou, gerada NO ATO, e o efeito e
+      vai ao DP como Pauta DP, sem TXT de reposicao; a volta e o `git revert`. Vale tambem para a exportada SEM linha na
+      `GUARDA_COMPETENCIA` (item 2, L-113: a comp 10 pela GUARDA-10-B). A GUARDADA (linha na GUARDA_COMPETENCIA) segue o item 2.
++     POUSO-REGRAVA (corte Ronald POUSO-REGRAVA-2212-1900; e o passo de pouso da L-121, que alcanca a competencia anterior [nao verificado]
++     tambem): todo pouso que muda conta de folha regrava no mesmo marco, por este item 1 e pelo ESPELHO-ONLINE, toda [nao verificado]
++     competencia sem TXT vigente, sem tranca, fora da `GUARDA_COMPETENCIA` e sem holerite publicado em que a conta mudou, [nao verificado]
++     com a lista do que mudou gerada NO ATO, e depois mede a porta dessas competencias. Aval de pouso so deixa competencia [nao verificado]
++     de fora dizendo `corte Ronald` e o custo. Custo escrito: cada pouso de conta carrega a regravacao e a medida da porta, [nao verificado]
++     cerca de 21 min por competencia nas quatro empresas.
+   2. COMPETENCIA EXPORTADA (L-092), SO A COM LINHA NA `GUARDA_COMPETENCIA` (`ponto/services/fechamento.py`, cadastrada a
+      mao; hoje 09 de 2026 -- aval DINHEIRO-2-x-L113-2511, 25/11; a 10 saiu na GUARDA-10-B): exportada SEM linha recalcula pela L-113 (caminho
+      generico, TXT novo substitui e o anterior fica guardado), com DIFF de impacto publicado ANTES de ato de frota e aviso [nao verificado]
+--- a/bin/tests/claude_md_regras.ref
++++ b/bin/tests/claude_md_regras.ref
+@@ -113,6 +113,7 @@
+ L-114
+ L-116
+ L-117
+ L-118
++L-121
+ L-123
+ L-126
+ L-NNN
+@@ -159,6 +160,8 @@
+ PONTUALIDADE-SO-CONTRA-O-DIA-DECLARADO
+ PORTA-EXTRA-E-CONTADOR
+ POUSO-EM-COMBOIO [nao verificado]
++POUSO-REGRAVA [nao verificado]
++POUSO-REGRAVA-2212-1900 [nao verificado]
+ PRE-APROVADO
+ PRE-APROVADO-AMPLIA
+ PRE-APROVADOS
+```
+
+Conferência byte a byte contra a base confirmou exclusivamente as adições acima. Certificação pelo Code e opus final pendente.
 
 ## 22/12 18:51 · sessao c53016a1c744 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
 
@@ -1473,129 +1530,4 @@ Deve morrer em `app/core/tests/test_tela_do_colab_navegador.py:57,71` e `app/cor
      }
 ```
 
-## 22/12 16:40 · sessao fdbaccf542ce · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED, mutantes e suite inteira | onde: app/chamados/services/fio.py:986
-
-LEI-AKITA: origem=POST do fio, testemunha=_e_aceite_de_folga e pergunta_viva, RED=test_o199_botao_da_folga.py:255-261, quem-mais-le=modal e detalhe, juizes novos=0, padrao=juiz unico
-
-## Entrega
-
-- D1 — `app/chamados/views.py:534` restaurado byte a byte ao conteúdo de `1069bf8a6`.
-- D2 — `app/chamados/templatetags/chamados_tags.py:314` impede o aceite pelo detalhe.
-- D3 — `app/templates/chamados/partials/modal_fio.html:325` envia `aceite_de_folga=1` exclusivamente no formulário da folga.
-- D4 — `app/chamados/services/fio.py:986` lê a intenção do POST. A conferência sob trava permanece em `:1004-1006`.
-- D5 — `app/chamados/services/fio.py:1002` consulta a vitalidade também para folga em disputa aberta.
-
-Seis linhas adicionadas nos três arquivos de produção, além da restauração do `views.py`.
-
-**Confirmar implausível:** a classificação da folga devolve `impl=None`, conforme `app/chamados/templatetags/chamados_tags.py:212-214`. O modal usa sua própria tag em `app/templates/chamados/partials/modal_fio.html:285`.
-
-## RED-CERTO
-
-| Caso | Teste em `app/chamados/tests/test_o199_botao_da_folga.py` | Motivo esperado do RED |
-|---|---|---|
-| Hora → folga | :255 | A base aceita a resposta modificada. |
-| Folga → hora | :258 | A base interpreta o clique como validação de horário. |
-| Pergunta morta, disputa aberta | :261 | A base deixa o ato alcançar a validação. |
-| Detalhe | :210 | A base oferece o botão e autoriza o aceite. |
-
-Os testes das trocas utilizam a porta real de resposta do colaborador em `app/chamados/tests/test_o199_botao_da_folga.py:219`. A pergunta morta é preparada como acervo terminal em `:261`, com ocorrência em produção [nao verificado].
-
-## D6 — testes adaptados [nao verificado]
-
-Todos os POSTs de folga pelo modal passam pelo helper em `app/chamados/tests/test_o199_botao_da_folga.py:46`.
-
-Casos anteriormente exercitados pelo detalhe, agora com recusa e fotografia preservada, no mesmo arquivo.
-
-- Botão e destino da Central — `:210`.
-- Recusa da declaração — `:292`.
-- TXT vigente — `:298`.
-- Quatro folgas — `:355`.
-- Rollback das irmãs — `:407`.
-- Sem dia do fato — `:551`.
-- Tranca, folga nova e preexistente — `:603`, `:606`.
-- Holerite, folga nova e preexistente — `:609`, `:612`.
-- Guarda, folga nova e preexistente — `:615`, `:618`.
-- Pendência da principal — `:750`.
-- Pendência da irmã — `:763`.
-- Data em disputa — `:776`.
-
-Demais casos de POST pelo fio adaptados pelo helper em `:46`.
-
-- Encerramento do dia — `:325`.
-- Irmã com carimbo anterior — `:368`.
-- POSTs tardios — `:433`.
-- Folga declarada previamente — `:459`.
-- Ordem RECUSA/SILENCIO — `:483`.
-- Reabertura incompleta — `:497`.
-- Folga preexistente com TXT livre — `:522`.
-- Relavratura com TXT — `:802`.
-- Relavratura barrada — `:820`.
-- Falha mensal — `:833`.
-- Célula editada — `:842`.
-
-Nos dois casos de tranca, a recusa antecipada pelo C6 passa a ser exigida. A asserção do motivo específico continua exercitada pela porta de validação em `app/chamados/tests/test_o199_botao_da_folga.py:584-598`.
-
-CASO-DE-ORIGEM: clique individual encerra as perguntas do dia e declara uma folga, conforme teste em `app/chamados/tests/test_o199_botao_da_folga.py:325`.
-
-## Mutantes
-
-**D2** — deve morrer no teste do detalhe em `test_o199_botao_da_folga.py:210`. [nao verificado]
-
-```diff
---- a/app/chamados/templatetags/chamados_tags.py
-+++ b/app/chamados/templatetags/chamados_tags.py
-@@ -311,7 +311,7 @@
-     from chamados.services.fio import pode_validar_pergunta_no_fio
-     from chamados.services.validacao import _e_aceite_de_folga
- 
--    return not _e_aceite_de_folga(pergunta) and pode_validar_pergunta_no_fio(pergunta, resposta, ap)
-+    return pode_validar_pergunta_no_fio(pergunta, resposta, ap)
- 
- 
- @register.filter
-```
-
-**D4** — deve morrer nos dois testes de troca em `test_o199_botao_da_folga.py:255` e `:258`. [nao verificado]
-
-```diff
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -983,7 +983,7 @@
-             from chamados.services.acoes_disputa import acao_validar_pergunta
-             from chamados.services.validacao import _e_aceite_de_folga
-             from django.db import transaction as _tx_v5
--            folga_avulsa = request.POST.get('aceite_de_folga') == '1'
-+            folga_avulsa = _e_aceite_de_folga(_p)
-             empresa_id = _p.disputa.colaborador.empresa_id if folga_avulsa else None
-             with _tx_v5.atomic():
-                 # F5 v5 achado 3 (fechada no fio, CONTRATO-V2 (1)): a listagem, o dono, o estado da disputa (fechada x
-```
-
-**D5** — deve morrer no teste da pergunta morta em `test_o199_botao_da_folga.py:261`. [nao verificado]
-
-```diff
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -999,7 +999,7 @@
-                 if (_p is None or chamado_que_lista(_p) != ch.pk or _p.disputa.colaborador_id != colaborador.pk
-                         or (_p.disputa.fechada_em is not None) != _fechada_na_porta):
-                     return _resp_parcial('erro', 'Pergunta invalida.')
--                if (_fechada_na_porta or folga_avulsa) and not pergunta_viva(_p):
-+                if _fechada_na_porta and not pergunta_viva(_p):
-                     return _resp_parcial('erro', 'Pergunta invalida.')
-                 if (_e_aceite_de_folga(_p) != folga_avulsa
-                         or (folga_avulsa and _p.disputa.colaborador.empresa_id != empresa_id)):
-```
-
-## Conferência
-
-- AST e compilação em memória OK para os cinco arquivos Python autorizados, inclusive `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:144`, cujos testes chamam diretamente a porta e dispensaram alteração.
-- Os três mutantes têm alvo único e compilam.
-- `git diff --check` limpo. Cinco arquivos modificados, todos dentro do recorte autorizado.
-- Aval original localizado em `app/docs/PROMPTS.md:4184`. Registro literal da última volta em `CORTES.md` [nao verificado].
-
-**Execução RED/verde, morte dos mutantes e suíte inteira [nao verificado].** Certificação pendente do Code e do opus final. [nao verificado]
-
-_6530 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6531 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
