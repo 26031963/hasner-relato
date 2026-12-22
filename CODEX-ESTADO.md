@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 17:52** · publicado em **22/12/2026 17:53** (UTC-3)
+> Ultima resposta processada: **22/12/2026 17:57** · publicado em **22/12/2026 17:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 17:57 · sessao ef5086633dc7 · TELA-DO-COLAB-NAVEGADOR-V2 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e mutantes | onde: app/templates/core/onboarding.html:327
+
+**BLOQUEIA 1 — Cura aplicada.** A etapa 6 e a navegação exigem sucesso HTTP e `ok: true`. Em caso de falha, a etapa 5 apresenta “Não foi possível concluir. Tente novamente.” (`app/templates/core/onboarding.html:324-337`).
+
+O aceite repetido é operacionalmente seguro por leitura do escritor. Atualiza os campos existentes, incluindo o horário do novo aceite. A execução no servidor permanece [nao verificado]. (`app/core/views.py:1106-1108`, `app/colaboradores/services/colaborador.py:126-137`).
+
+**RED previsto**
+
+- HTTP 500, 403 e 200 com `ok: false` violam a asserção de ausência de navegação.
+- Rede fora já era tratada pelo `catch` da base. O RED previsto exige a mensagem orientando nova tentativa.
+
+Os quatro casos verificam também a etapa exibida, o botão habilitado e a segunda tentativa. (`app/core/tests/test_tela_do_colab_navegador_chromium.py:325-403`).
+
+**Mutantes**
+
+| Mutante | Patch em `app/templates/core/onboarding.html:327-329` | Asserção esperada |
+|---|---|---|
+| M5 | Remover `!conclusao.ok \|\|` | 403, teste linha 392 | [nao verificado]
+| M6 | Manter somente `!conclusao.ok` | 200 com `ok: false`, linha 392 |
+| M7 | Remover o `return` após `mostrarErro` | 403, linha 392 |
+
+**Verificação:** sintaxe Python conferida. As tentativas de execução antes e depois da cura foram interrompidas pela ausência de `django.core` (`app/manage.py:11`). RED por asserção, VERDE e mutantes executados [nao verificado].
+
+LEI-AKITA: origem=app/templates/core/onboarding.html:324, testemunha=app/core/views.py:487-488, RED=app/core/tests/test_tela_do_colab_navegador_chromium.py:307, quem-mais-le=Configurar depois (app/templates/core/onboarding.html:125-129), juizes novos=0, padrao=fonte unica (app/docs/GLOSSARIO.md:11)
 
 ## 22/12 17:52 · sessao 5ad95cc77ee0 · TELA-DO-COLAB-NAVEGADOR-V2 · verificador · origem=Code
 
@@ -1697,63 +1724,4 @@ Patches da cura para a versão mutada, com três linhas de contexto. Execução 
 
 A cura está na cópia de construção. Certificação RED-CERTO e APROVA-DIFF [nao verificado].
 
-## 22/12 14:03 · sessao 5d8679ba53b2 · O121 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code medir D3 e certificar RED/mutantes | onde: app/core/tests/test_selo_performance.py:287
-
-**D1 cumprida.** O reuso depende da lista inteira `flips` estar vazia. Entre as contas há somente leituras e preparação dos candidatos. O pareador reinicia `_eco_flush` a cada passagem. (`app/ponto/services/veredito_celula.py:411`, `app/ponto/turnos.py:365`, `:2491`).
-
-**D2 executada.** 44 testes passaram no recorte local (`app/ponto/tests/test_resolver_f1a.py:62`).
-
-| Caso | Grade antes | Depois |
-|---|---:|---:|
-| Preenchimento sem flip (`:865`) | 3 | 2 |
-| Dia perfeito (`:879`) | 1 | 1 |
-| Flip sem solução (`:890`) | 4 | 4 |
-| Flip incompleto com eco (`:893`) | 3 | 3 |
-
-RED observado pela contagem `3 != 2`. Os quatro casos conferem também o resultado do simulador. Os três últimos caracterizam comportamento preservado (`app/ponto/tests/test_resolver_f1a.py:865`).
-
-**D3 construída.** O selo cobra as consultas por pendência e verifica os dias efetivamente ensaiados no GET medido. Teto original 55, constante nova 0. (`app/core/tests/test_selo_performance.py:260`, `:287`, `:444`). Contagens reais em banco [nao verificado].
-
-### Mutante A
-
-Reusar a grade inicial inclusive no candidato com flip. Morre pela contagem do caso sem solução e pela resposta divergente do flip incompleto (`app/ponto/tests/test_resolver_f1a.py:946`, `:948`).
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -474,7 +474,7 @@
-         # Sem flips, a grade inicial ja julgou este candidato. Com flips,
-         # ate o candidato vazio precisa rejulgar: o ensaio anterior pode
-         # ter remarcado ecos de flush nas instancias compartilhadas.
--        m1, dd1 = _grade(base) if flips else (marcos0, dd0)
-+        m1, dd1 = marcos0, dd0
-         if _perfeito(m1, dd1):
-             vencedor = (fl, []); break
-         falt, ocupantes = _faltantes_e_ocupantes(m1, dd1)
-```
-
-### Mutante B
-
-Repetir sempre a conta. Morre com `3 != 2` (`app/ponto/tests/test_resolver_f1a.py:877`).
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -474,7 +474,7 @@
-         # Sem flips, a grade inicial ja julgou este candidato. Com flips,
-         # ate o candidato vazio precisa rejulgar: o ensaio anterior pode
-         # ter remarcado ecos de flush nas instancias compartilhadas.
--        m1, dd1 = _grade(base) if flips else (marcos0, dd0)
-+        m1, dd1 = _grade(base)
-         if _perfeito(m1, dd1):
-             vencedor = (fl, []); break
-         falt, ocupantes = _faltantes_e_ocupantes(m1, dd1)
-```
-
-AST e compile em memória passaram nos três arquivos autorizados. Medição D3, inteira e certificação final pendentes [nao verificado].
-
-LEI-AKITA: origem=app/ponto/services/veredito_celula.py:477, testemunha=app/ponto/services/simular_dia.py:5, RED=app/ponto/tests/test_resolver_f1a.py:877, quem-mais-le=app/colaboradores/services/calendario.py:207/:210; app/ponto/services/veredito_celula.py:547; app/chamados/tests/e3_lu3_apoio.py:156, juizes novos=0, padrao=fitness function / selo
-
-_6525 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6526 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
