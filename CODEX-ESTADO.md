@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 01:59** · publicado em **22/12/2026 01:59** (UTC-3)
+> Ultima resposta processada: **22/12/2026 02:02** · publicado em **22/12/2026 02:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 02:02 · sessao 5cd3aa89631a · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o registro da largada e da parada, garantir a exclusividade entre relances e reconferir | onde: x_6_lancador_novo.sh.txt:21
+
+## 1. Aval V2 — verde [nao verificado]
+
+- Resolve a abertura do tempo 3 na segunda queda. `x_1_aval.txt:6; app/docs/PROMPTS.md:4199`
+- Resolve o aceite dos tempos censurados, autorizando expressamente o teto atingido como medida. `x_1_aval.txt:5`
+- Nenhuma contradição identificada com as leis consultadas. O corte literal autoriza as duas emendas, preservando as demais restrições. `CLAUDE.md:207-211; app/docs/LEIS.md:62,140; app/docs/CORTES.md:778,943,948`
+
+## 2. Cumprimento pelo lançador
+
+| Exigência | Conferência |
+|---|---|
+| Relançar selo que atingiu o teto | Verde. `x_6_lancador_novo.sh.txt:25-30` | [nao verificado]
+| Relançar MUNDO que esgotou o teto | Verde. `x_6_lancador_novo.sh.txt:25-30` | [nao verificado]
+| mktemp para | Verde. `bin/suite_impacto_host.sh:41-43,379; x_6_lancador_novo.sh.txt:25-26` |
+| Conferir VM depois da trava | Verde. `x_4_vm_so_minha.sh.txt:11-15; x_6_lancador_novo.sh.txt:11,15` | [nao verificado]
+| rc 1 para | Verde. `x_6_lancador_novo.sh.txt:26` | [nao verificado]
+| Terceira queda do mesmo selo para | Verde. Contador por selo. `x_6_lancador_novo.sh.txt:28-29` | [nao verificado]
+| Registro das três quedas | Parcial. A carga registrada é coletada antes da conferência efetiva da largada. `x_4_vm_so_minha.sh.txt:14-15; x_6_lancador_novo.sh.txt:15,21,28` |
+| Tetos, selos e arquivos de bin/ preservados | O lançador não contém alterações nesses arquivos. A identidade da árvore é conferida somente no fim. `x_6_lancador_novo.sh.txt:7,15,32; bin/suite_impacto_host.sh:18-26` |
+
+**Desvios restantes:**
+
+- O `PAREI !` e a linha por relance no RELATO não são produzidos pelo lançador. Ele grava `queda_$k.rc`, `rodadas.txt` e `r.rc`. A integração externa permanece [nao verificado]. `x_1_aval.txt:5,8; x_6_lancador_novo.sh.txt:23,29-33`
+- O porteiro libera a trava entre rodadas. A proibição de novas largadas nesse intervalo depende da sessão. Seu cumprimento permanece [nao verificado]. `x_1_aval.txt:6; x_4_vm_so_minha.sh.txt:5,19; x_6_lancador_novo.sh.txt:17-19`
+
+## 3. Segurança do encerramento
+
+- **Relançar para sempre:** com identidade correta do selo e universo fixo, a terceira queda limita os relances. Entretanto, a espera pelas condições de largada e os retornos 75 podem se repetir indefinidamente. `x_6_lancador_novo.sh.txt:17-20,28-29`
+- **Sair sem `r.rc`:** pode. O `cd` falho encerra antes da instalação do trap. O trap também aceita um `r.rc` anterior. `x_6_lancador_novo.sh.txt:5-6`
+- **Dar `rc=0` no novo `r.rc` sem `SELOS HOST: N verde`:** não, pelo caminho normal. A ausência do marcador converte zero em 72. `x_6_lancador_novo.sh.txt:32-33` [nao verificado]
+
+Execução efetiva da host_cb1c e pouso [nao verificado]. [nao verificado]
 
 ## 22/12 01:59 · sessao 9bcf9a0a8ace · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -2522,20 +2558,4 @@ O121 compartilha `fechamento.py`, com conflito de significado pela guarda e pelo
 
 As âncoras, leitores, casos discriminantes e contratos para instrumentação de leitura foram enviados ao agente principal. Nenhum arquivo alterado. Sonda e testes não executados. [nao verificado]
 
-## 22/12 01:10 · sessao 5a9723507900 · - · - · origem=Ronald (tmux)
-
-Três sítios confirmados na cópia.
-
-| Sítio | Veredito |
-|---|---|
-| `app/ponto/janelas.py:96` | Reclassificar J→P após tornar explícitos os modos de guarda de marca e de data administrativa, conservando a competência física e a da jornada. |
-| `app/ponto/services/fechamento.py:1946` (aware) | Reclassificar J→P após restringir a normalização ao propósito civil e explicitar os dias julgados na porta de eventos. |
-| `app/ponto/services/fechamento.py:1946` (naive) | Mesma reclassificação, com contrato próprio para data administrativa sem fuso. |
-
-Os eventos produtivos de batida já transportam dias julgados em `app/ponto/registro_batida.py:267-277,435-447`. A seleção genérica permanece em `app/ponto/services/fechamento.py:2243`. REGEN e a coalescência de efeitos mensais são novidades relativamente ao desenho anterior (`app/ponto/services/fechamento.py:2258-2261,2280-2284`).
-
-A guarda dupla está selada em `app/ponto/tests/test_dia_batida_leitores_c4.py:19-39`. Referências normativas são L-030, L-085, L-090 e L-110 (`app/docs/LEIS.md:78,119,125,138`) e o corte vigente `app/docs/CORTES.md:934`, que também determina PROPOSITOR como último sítio da obra.
-
-Conflitos, leitores atuais, casos e sugestões para a sonda foram encaminhados ao agente principal. Impacto produtivo e registro histórico de tentativas administrativas [nao verificado]. Nenhum arquivo alterado.
-
-_6358 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6359 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
