@@ -1,7 +1,111 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 08:59** · publicado em **22/12/2026 08:59** (UTC-3)
+> Ultima resposta processada: **22/12/2026 09:04** · publicado em **22/12/2026 09:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 09:04 · sessao 232cdb55e125 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | proximo: conferir concorrencia lote/evento e colher volta completa e DIFF 10/11/12 | onde: app/ponto/services/fechamento.py:867
+
+**O bloqueio é a possibilidade de o lote gravar dinheiro usando uma última batida que já foi alterada por outro ato.** É uma dúvida concreta de concorrência, abrangida pelo PRINCÍPIO. A reprodução concorrente está [nao verificado]. `CLAUDE.md:166-171`, `app/ponto/services/fechamento.py:861-886`.
+
+### 1. Escopo do aval
+
+**Dentro do ! do item (3).** O motor declara o atributo e entrega o argumento ao pareador existente. O cadastro do memo e sua alimentação externa respeitam o desenho autorizado. O pareamento auxiliar continua sem receber o fato, conforme determinado pelo aval. `app/ponto/motor_calculo_v2.py:563,849,991`, `app/ponto/calculador/nucleo.py:410`, `app/ponto/services/fechamento.py:345-348`.
+
+### 2. Escritores e leitores
+
+- O escritor do atributo é `apurar_por_fatia`, depois de construir cada motor. `app/ponto/services/fechamento.py:342-348`.
+- Os produtores financeiros são o lote da folha e o provedor do espelho. Ambos consultam `Max('timestamp')` por colaborador, sem limite de competência, incluindo pendentes e excluindo retratadas. `app/ponto/turnos.py:2993-3033`, `app/ponto/services/fechamento.py:863-868,1010`, `app/ponto/services/espelho.py:1227-1233`.
+- O consumidor efetivo é a O95, que compara instantes e exige uma marca estritamente posterior à saída absorvida. O juiz do histórico já recebe esse mesmo fato, respeitando a versão histórica consultada. `app/ponto/turnos.py:1141-1174,3164-3174,3225-3226`.
+- Os timestamps do banco são compatíveis com o contrato aware. `app/ponto/models.py:28`, `app/config/settings/base.py:96`.
+
+### 3. Paridade entre as portas
+
+Folha e espelho compartilham a alimentação por fatia. TXT, tela, PDF e app alcançam essas autoridades. `app/ponto/services/fechamento.py:1008-1010`, `app/ponto/services/espelho.py:1231-1233,1309`, `app/folha/views.py:203-210`, `app/ponto/views.py:162`, `app/relatorios/pdf_espelho.py:240-243`, `app/api/views.py:1314`.
+
+**A paridade integral ainda depende do momento da leitura.** O TXT consulta o contador de abertos gravado, e o cartão pode consumir DiaPago previamente lavrado. `app/folha/views.py:208`, `app/relatorios/cartao_pela_celula.py:337-386`.
+
+Há montadores externos sem o fato, incluindo órfãs, espelho sem vigência e esmeril. Este último inclusive persiste seu retrato e alimenta pautas. Uma divergência em minutos nesses caminhos está [nao verificado]. `app/ponto/services/fechamento.py:1071-1083`, `app/ponto/services/espelho.py:1249-1252`, `app/ponto/services/esmeril_espelho.py:193-217,367-375`.
+
+### 4. Provedores e atos de alteração
+
+Em execução sequencial, o lote consulta uma vez quando surge a primeira necessidade. A captura do PK na lambda protege contra troca de pessoa. O cache do espelho nasce a cada chamada da autoridade. `app/ponto/services/fechamento.py:861-868,1010`, `app/ponto/services/espelho.py:1225-1233`.
+
+Criação, retratação e exclusão entregam ao recálculo os dias afetados. O juiz compara as assinaturas do histórico anterior e posterior, podendo incluir uma jornada de outra competência. A revisão restaura e recalcula no próprio ato. `app/ponto/registro_batida.py:225-229,380-389,417-420,439-447`, `app/ponto/turnos.py:3255-3295`, `app/ponto/services/fechamento.py:2259-2301`.
+
+**B1 — Concorrência no lote.** O seguinte entrelaçamento é permitido pelo código:
+
+1. A pergunta do colaborador A carrega o máximo também de B.
+2. B grava uma posterior fora da janela da competência. Seu evento recalcula o dia anterior.
+3. O lote chega a B, reutiliza o máximo antigo e pode sobrescrever o mensal com o número anterior ao evento.
+
+A carga dos máximos precede a leitura individual de batidas. A proteção específica de escrita da competência guardada não serializa esse cálculo nas comps 10/11/12. O botão de recálculo alcança diretamente esse escritor. `app/ponto/services/fechamento.py:861-886,1010,1121-1154,1402,1430`, `app/ponto/views.py:1278`.
+
+Com a figura do col43, a diferença potencial é de aproximadamente 236,30 minutos. A retratação da única posterior permite o movimento inverso. A reprodução desse entrelaçamento por porta está [nao verificado]. `app/ponto/tests/test_ultimo_dia_da_competencia.py:132-140,183-187`.
+
+### 5. Guardas temporais
+
+| Caso | Julgamento |
+|---|---|
+| Última marca E | Permanece aberto. `app/ponto/turnos.py:1156-1160` |
+| Almoço sem posterior | Permanece aberto. `app/ponto/tests/test_ultimo_dia_da_competencia.py:178-181` |
+| Último dia de contrato sem posterior | Permanece aberto. `app/ponto/tests/test_ultimo_dia_da_competencia.py:261-268` |
+| Posterior meses depois | Confirma a saída antiga, respeitados o piso e o teto existentes. `app/ponto/turnos.py:1158-1174` |
+| Noturno com saída em D+1 | Pertence à jornada iniciada na competência. Teste exige 720 minutos. `app/ponto/tests/test_ultimo_dia_da_competencia.py:237-252` |
+
+Incidência real de posterior distante envolvendo novo contrato está [nao verificado].
+
+### 6. Saldo do pareamento auxiliar
+
+- **L-084 do dia.** Se as duas pontas do dia estiverem afastadas mais de três horas e o último turno auxiliar continuar aberto, falta a saída para reconhecer o deslocamento. Um par intermediário pode sofrer recorte de HE indevido. Na figura do col924, em dia trabalhado com janela ativa, a entrada 14:11:16 está 28min44s antes do marco 14:40. Esse minuto pode ficar fora do pagamento pela ausência do julgamento completo do dia. A variante trabalhada está [nao verificado]. `app/ponto/motor_calculo_v2.py:1830-1866,1957-1966`, `app/ponto/janela_he.py:107-139`.
+- **Teto da pontualidade.** O auxiliar aberto impede a dedução da duração cadastrada da pausa batida. Se as demais condições de elegibilidade forem satisfeitas, o teto fica maior em até essa duração, permitindo desconto excessivo de atraso ou saída antecipada. Produtor efetivo dessa combinação no recorte está [nao verificado]. `app/ponto/motor_calculo_v2.py:1155-1203,1382-1414`.
+- **Pré-assinalação.** O leitor exige um único turno auxiliar sem pares de pausa e uma ata fechada com pontas coincidentes. No E–S simples, transformar a última S em borda não cria um par S–E. A simples ausência do fato no auxiliar, portanto, não demonstra diferença de pausa. Um caso efetivo envolvendo mudança dos pares marcados está [nao verificado]. `app/ponto/motor_calculo_v2.py:2185-2218`, `app/ponto/turnos.py:781-868`.
+
+### 7. Testes e mutantes [nao verificado]
+
+Os testes entram pelo escritor mensal **em modo leitura** e pela autoridade do espelho, comparando minutos e horas mensais. As marcas são semeadas com `bulk_create`, deixando a reatividade dos atos fora dessa bateria. `app/ponto/tests/test_ultimo_dia_da_competencia.py:77-98,109-118`.
+
+O placar fornecido informa os seguintes resultados.
+
+| Mutante | Motivo da queda |
+|---|---|
+| RED, M_a, M_e | Minutos dos casos de origem e da borda interna. `app/ponto/tests/test_ultimo_dia_da_competencia.py:132-176` |
+| M_b | Posterior retratada. `app/ponto/tests/test_ultimo_dia_da_competencia.py:183-187` |
+| M_c | Fechamento indevido sem posterior e perda da consulta esperada. `app/ponto/tests/test_ultimo_dia_da_competencia.py:151-161,178-193,261-268` |
+| M_d | Primeira fatia privada do fato. `app/ponto/tests/test_ultimo_dia_da_competencia.py:163-176` |
+| M_f | Quantidade de consultas. `app/ponto/tests/test_ultimo_dia_da_competencia.py:151-161` |
+| M_g | Mistura entre colaboradores. `app/ponto/tests/test_ultimo_dia_da_competencia.py:189-193` |
+| M_h | Teto de duração. `app/ponto/tests/test_ultimo_dia_da_competencia.py:208-220` |
+
+M_f tem finalidade de desempenho. M_c também alcança a asserção de desempenho. O placar não traz os tracebacks das asserções efetivamente atingidas [nao verificado].
+
+### 8. Os 630 e 570 minutos de x_6
+
+O diagnóstico permite explicar os dois números.
+
+- **Aberto, dia trabalhado:** R3 recupera o par E–S até a última saída e transporta seus 630 minutos trabalhados. A indenização de intra calculada no período temporário não é transportada para o período aberto. `app/ponto/turnos.py:592-604`, `app/ponto/motor_calculo_v2.py:2962-2989`.
+- **Fechado:** o período passa pelo cálculo integral de intrajornada. Os 630 minutos continuam sendo trabalhados, mas 60 minutos de intra suprimida saem da HE100 de feriado pela regra `FERIADO-SEM-LIMITE-DO-SUPRIMIDO`. Restam 570 na rubrica de dobra. `app/ponto/motor_calculo_v2.py:3679-3692,783-822`, `app/ponto/services/dia_pago.py:139-158`.
+
+Em x_6 a guarda impede justamente esse fechamento, pois 630 ultrapassam o teto de 600 minutos. `app/ponto/turnos.py:73-90,1168-1170`, `app/ponto/tests/test_ultimo_dia_da_competencia.py:208-220`.
+
+**Contraexemplo adicional para medir:** na montagem A de x_6, deslocar a E de 01:30 para 02:30. Com as demais condições preservadas, o par de 570 minutos passa a caber no teto. A expectativa aritmética é HE100 de 570 quando aberto e 510 quando fechado, com 60 de intra indenizada. Esse resultado pela porta e sua ocorrência real estão [nao verificado]. `app/ponto/motor_calculo_v2.py:2973-2989,3679-3692,783-822`.
+
+### 9. Dinheiro, competência guardada e conclusão
+
+A guarda da 09 permanece vigente. O diff não contém ordem de recálculo de competência. `app/ponto/services/fechamento.py:39-53,870-874,1123-1153`, `x_1_diff.patch`.
+
+A mudança de contador desacompanhada de minutos está autorizada pelo V3. Os deltas finais de 10, 11 e 12, por rubrica e dia, estão [nao verificado]. `x_2_aval.txt:10`.
+
+**Fila 3**
+
+1. Saldo do pareamento auxiliar, com medida em minutos e ! próprio. `app/ponto/motor_calculo_v2.py:991`.
+2. Montadores externos e retratos persistidos que permanecem sem alimentação do fato. `app/ponto/services/esmeril_espelho.py:193-217,375`.
+3. Medida do dia trabalhado dentro do teto, incluindo intra indenizada e HE100. `app/ponto/motor_calculo_v2.py:3679-3692`.
+
+**Próximo portão:** resolver B1, colher a volta completa e julgar o DIFF exigido pelo Pronto literal do V3. `CLAUDE.md:166-177`, `x_2_aval.txt:10`.
+
+Ressalva da inspeção. Fiz somente leitura, mas excedi a dieta na janela iniciada em `app/ponto/turnos.py:430` e houve sobreposição de janelas em `app/ponto/services/fechamento.py:1121`.
 
 ## 22/12 08:59 · sessao acf63207f093 · O121 · verificador · origem=Code
 
@@ -836,14 +940,4 @@ Ocorrência efetiva após o pouso [nao verificado]. [nao verificado]
 
 A inclusão dos afetados da 09 no TXT exportado e o hash independente da cópia permanecem [nao verificado].
 
-## 22/12 07:52 · sessao e568c5f44804 · - · - · origem=Ronald (tmux)
-
-**Q2 — vermelho.** A chamada autorizada está agora em `app/ponto/motor_calculo_v2.py:559-562`. A linha 556 alimenta o papel da ata.
-
-A última batida histórica não chega ao motor. O fechamento carrega a janela ampliada e recorta as fatias (`app/ponto/services/fechamento.py:858-870,393-418`). O provedor precisa nascer fora do motor. O pareador já aceita instante ou callable (`app/ponto/turnos.py:1131-1149,1177-1184`).
-
-A alimentação por atributo exige contrato I7 (`app/ponto/calculador/nucleo.py:403-410,434-454`). Por assinatura, exige propagação nos chamadores (`app/ponto/motor_calculo_v2.py:509,586,2651,3347,3741`).
-
-O segundo pareamento também omite a última batida e responde pela virada de vínculo e geometria dos pares (`app/ponto/motor_calculo_v2.py:974-989,2762-2769`, `app/ponto/turnos.py:1526-1544`, `app/ponto/services/fechamento.py:362-381`). A coerência desse sítio exige novo `!`. Seu impacto financeiro específico [nao verificado].
-
-_6468 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6469 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
