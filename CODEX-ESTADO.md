@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 07:19** · publicado em **22/12/2026 07:19** (UTC-3)
+> Ultima resposta processada: **22/12/2026 07:25** · publicado em **22/12/2026 07:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 07:25 · sessao c5ee61c94bf8 · LIMPEZA-3-ORIGEM-1212-2010 · leitura · origem=Code
+
+RESUMO: vermelho | proximo: conferir as 2 mais novas de cada obra em voo antes do ato7 | onde: x_3_separa.py:35
+
+**1. Aval — verde.** O `!` do Ronald autoriza o ato7. A proteção adicional das cópias citadas no PROXIMO é expressa no novo aval. A regra permanente continua com pouso previsto para depois de 23/12 às 18h. O ato avulso está autorizado. (CLAUDE.md:193, CLAUDE.md:213, app/docs/LEIS.md:62, app/docs/BACKLOG.md:3010, x_1_aval.txt:1-3)
+
+**2. Guarda — verde no diff fornecido.** As três alterações são título, data das refs e caminho do seco. A identidade dos arquivos efetivamente executados em produção permanece [nao verificado]. (x_2_diff_ato6_ato7.txt:1-12) [nao verificado]
+
+**3. Seleção — ressalva bloqueante na comprovação.**
+
+- PROXIMO: a regra protege toda cópia encontrada nos PROXIMO, independentemente da classificação de obra viva. Cumpre essa parte para os arquivos abrangidos pela busca. (x_3_separa.py:15-16)
+- Duas mais novas: a condição de obra em voo depende de `.rc` ou `lanca*.sh` modificados nas últimas 24 horas. Uma obra ainda em voo pode escapar desse critério. Além disso, `sem data` ordena antes das datas conhecidas na ordenação decrescente, podendo ocupar uma das duas vagas. (x_3_separa.py:8-14, x_3_separa.py:35)
+- DIA e INTERVALO têm duas cópias marcadas como mais novas, além das protegidas por PROXIMO. Ambas têm trabalho recente registrado. (x_4_ficam.txt:45-48, x_4_ficam.txt:64-67, app/docs/CORTES.md:955, app/docs/CORTES.md:974)
+
+**Cópia nominal indevidamente excluída:** [nao verificado]. Falta o seco completo, com obra e data de cada candidata. O anexo 4 demonstra quem ficou, mas não permite comprovar a correção integral do lote.
+
+O vermelho decorre da condição de retenção ainda sem comprovação. O excesso de retenção pode seguir para a fila. (app/docs/LEIS.md:62, x_1_aval.txt:3)
+
+**4. Volta ao chat:** nenhuma nova pergunta de lei nem novo `!` é necessário para conferir e corrigir tecnicamente a seleção dentro do aval. Respeitar a bateria de host, inclusive entre relances, e a volta das 09:20. Se o disco permanecer em 75% ou acima, voltar com os cinco maiores medidos novamente. (app/docs/CORTES.md:1002, CLAUDE.md:213, x_1_aval.txt:4-7)
 
 ## 22/12 07:19 · sessao 000f0f5f233b · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1919,13 +1939,4 @@ A recontagem das 291 respostas, a lista das recusas por escala antiga infratora 
 
 Censo nominal e achados de carga enviados ao agente principal. Nenhum arquivo alterado.
 
-## 22/12 05:57 · sessao 74943bdfb64b · - · - · origem=Ronald (tmux)
-
-- **Manter os imports locais de `timezone`.** O predicado canônico compara somente o código da resposta e é consumido por testemunhas que podem ser importadas sem Django. Os cinco escritores importam o relógio onde efetivamente precisam dele. `app/chamados/services/validacao.py:168,310,390,480,516,1183`; `app/chamados/services/materializacao.py:872-878`; `app/chamados/tests/test_fio_k6_sem_banco.py:31-54`.
-- **(a) não serve porque** validação é ato individual registrado e encerramento do dia é outro ato. A irmã com resposta de hora deve encerrar sem `VALIDACAO`, conforme o RED existente. `app/chamados/services/validacao.py:19-26`; `app/chamados/tests/test_o199_botao_da_folga.py:185-206`.
-- **(c) não serve porque** retratação remove definitivamente a identidade do fato. A via pertinente já existe, `admin_decidiu`. `app/chamados/models.py:3112-3133,3950-3964`; `app/chamados/tests/test_o261e_f2_porta_carimbo.py:554-575`.
-- **(b)** deve reconhecer no C6 a decisão explícita sobre o dia, preservando resposta posterior. A porta atual já grava `SILENCIO` com resposta, autor, instante e motivo `dia_decidido_pelo_admin`. Carimbo isolado é insuficiente, pois a outra porta também carimba a via. `app/chamados/juizes.py:1615-1640`; `app/ponto/services/veredito_celula.py:217-220`; `app/chamados/models.py:2363-2372`.
-- A prova pela sequência deve passar pela composição canônica. Alterar `LeituraComposta` implica ampliar os arquivos autorizados, incluindo o dublê e seu contrato. `app/chamados/models.py:5150-5163`; `app/chamados/tests/duble_pergunta.py:17-34`; `app/chamados/tests/test_e4c_f5_duble_conforme.py:52-64`.
-- A mesma porta atende declaração pelo chat e os três vereditos da célula. A O246 também foi autorizada pela declaração por dia. Qualquer alteração de alcance exige comparar a frota pela função C6 real. `app/core/intake.py:76-89`; `app/ponto/services/veredito_celula.py:608`; `app/ponto/services/declarar_dia.py:236`; `app/docs/BACKLOG.md:1683`. Contagens [nao verificado].
-
-_6433 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6434 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
