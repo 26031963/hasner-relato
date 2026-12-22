@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 15:48:33.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (24.1 MB). Acoes na janela: **789**.
+**Medido em 22/12/2026 15:53:33.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (24.1 MB). Acoes na janela: **791**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 15:49:32 | Bash | Espera única: acorda no próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 15:49:30 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py; E=logs/O121/medida_pronto/ensaio2; [ -s $E/ensaio.rc ] && cat $E/ensaio.rc; cut -c1-600 $E/rodar.out; exit 0` |
 | 15:44:26 | Bash | Espera única: acorda no próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 15:44:24 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import time h=time.strftime('%H:%M') p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read() i=s.index('AVISO: porta do TXT da comp 11 em producao diz pronta'); j=s.index('\n',i) s=s[:i]+f"AVISO ({h}): a porta do TXT da comp 11 diz pronta pela medida das 00:34, anterior ao pouso das 12:14; o comando dela, rodado em producao so leitura, da 6 divergen ...` |
 | 15:44:16 | Bash |  | `cd /home/ronald/saas-hasner; for f in logs/avais/HOMOLOGA-COMP11-2112-2352 logs/avais/HOMOLOGA-11-CAUSAS* logs/avais/PORTA-11-REPETE-EM-22*; do [ -d $f ] && { echo "== $f"; cat $f/x_1_aval.txt \| cut -c1-2500; }; done; echo "== conhecida"; grep -nE "nao corrigir\|folha (de novembro )?ja paga\|ja foi paga" app/docs/RELATO.md app/docs/CORTES.md \| cut -c1-600 \| head -10; date; exit 0` |
