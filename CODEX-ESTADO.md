@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 07:06** · publicado em **22/12/2026 07:07** (UTC-3)
+> Ultima resposta processada: **22/12/2026 07:19** · publicado em **22/12/2026 07:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 07:19 · sessao 000f0f5f233b · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: verde | proximo: registrar os dois DESENHO e conferir as arvores de pouso | onde: app/docs/RELATO.md:1-2
+
+**1. Teto, opção (b) — CONFERE.**
+
+- A redução de escopo é expressa. O aval preserva a L-093 e a L-032 e aceita o saldo dos dois dias na lista do DP. Duas pessoas ficam abaixo do corte de dez da ENTRADA-DE-OBRA. `app/docs/LEIS.md:82,113,607` e `CLAUDE.md:268-281`.
+- Os números conferem: 812,88 min arredondados para 813, contra 797,02. Col87 em 13/12 (5,54 min) e col865 em 21/11 (10,30 min), total de 15,84 min, arredondado para 16. Ambos mantêm o valor da main. `x_2_laudo_teto1.md:8-14`.
+- A sonda posterior ao opus confirmou a guarda de turno único e explicou os 27 pares sem fechamento. `app/docs/RELATO.md:1067`.
+- O DOIS-BANG-V3 sustenta a autoridade do juiz do turno. O próprio motor documenta essa autoridade. `app/docs/PROMPTS.md:3668` e `app/ponto/motor_calculo_v2.py:971-975`.
+
+**2. DIA, opção (a) — CONFERE.**
+
+O desenho corresponde à recusa descrita no opus. Foram 1.960 pares, zero caso sem dia julgado e zero bloqueio. A recusa foi exercitada pelos testes. `x_3_laudo_jgb3.md:4,11,23-25`. [nao verificado]
+
+A ressalva é que a cópia disponível ainda contém a derivação pela data de entrada em `app/ponto/calculador/nucleo.py:141`. A recusa em `:115` pertence à árvore candidata descrita pelo opus. Sua implementação direta nessa árvore está [nao verificado].
+
+**3. Destino do saldo do motor — CONFERE.**
+
+A migração cabe na DIA pela titularidade do juiz e pelo contrato das fatias do motor. A construção exige aval explícito que cubra o sítio, respeitando as quatro invariantes e a ordem vigente. `CLAUDE.md:123,194-195,273-274`, `app/docs/CORTES.md:869-871,941` e `app/docs/BACKLOG.md:1936`.
+
+**4. Plano de pouso — CONFERE, sujeito à identidade das árvores.** [nao verificado]
+
+| Parada | Certificação registrada |
+|---|---|
+| DIA | 57731a49f, 21.247 testes verdes. `app/docs/RELATO.md:1125` |
+| DIA + LOTE | a541ba611, 21.262 testes verdes. `app/docs/RELATO.md:1055` |
+| DIA + LOTE + teto | 66104b575, 21.319 testes verdes. `app/docs/RELATO.md:1072` |
+
+- A equivalência de cada árvore efetiva de pouso à respectiva árvore certificada permanece [nao verificado]. A conferência é obrigatória pelo rito. `.claude/skills/raias-e-pouso/SKILL.md:41-48`.
+- A LOTE tem fundamento próprio na L-105, opus aprovado e caso de origem conferido. O estado efetivo do seu B3 permanece [nao verificado]. `app/docs/LEIS.md:133`, `app/docs/RELATO.md:1065-1066,1079`.
+- Recalcular exclusivamente a comp 12 das nove pessoas, com foto anterior, cabe no aval. `app/docs/CORTES.md:958-963`. A comp 11 fica fora do ato. A guarda mecânica existente cobre somente setembro, portanto a preservação efetiva do gravado da 11 exige conferência antes e depois. `app/ponto/services/fechamento.py:39-52` e `app/docs/RELATO.md:1136`.
+
+**5. Divergência que precise voltar ao chat — NÃO.**
+
+As duas respostas resolvem as perguntas de desenho. Restam as conferências operacionais do rito de pouso. `app/docs/RELATO.md:1-2` e `.claude/skills/paradas-e-avais/SKILL.md:35-38`.
 
 ## 22/12 07:06 · sessao 805b4a8a5d41 · RESOLVER-F1 · construtor · origem=Code
 
@@ -1891,21 +1928,4 @@ Censo nominal e achados de carga enviados ao agente principal. Nenhum arquivo al
 - A prova pela sequência deve passar pela composição canônica. Alterar `LeituraComposta` implica ampliar os arquivos autorizados, incluindo o dublê e seu contrato. `app/chamados/models.py:5150-5163`; `app/chamados/tests/duble_pergunta.py:17-34`; `app/chamados/tests/test_e4c_f5_duble_conforme.py:52-64`.
 - A mesma porta atende declaração pelo chat e os três vereditos da célula. A O246 também foi autorizada pela declaração por dia. Qualquer alteração de alcance exige comparar a frota pela função C6 real. `app/core/intake.py:76-89`; `app/ponto/services/veredito_celula.py:608`; `app/ponto/services/declarar_dia.py:236`; `app/docs/BACKLOG.md:1683`. Contagens [nao verificado].
 
-## 22/12 05:56 · sessao ca28889f123d · - · - · origem=Ronald (tmux)
-
-**DECIDIDO PELA LEI: candidata (b), com prova específica do ato humano de aceite.** O HX-ADMIN-DECIDE-O-DIA protege a resposta, salvo decisão explícita do administrador sobre aquele dia. A exceção preserva resposta, histórico e autoria. O aval atual manda fechar todas as irmãs em um único aceite. `app/chamados/juizes.py:1620-1626`, `app/docs/BACKLOG.md:2946`.
-
-- **(a) Não serve porque** fechar o dia exige decidir o destino também da irmã respondida com hora. Validá-la registraria aprovação de horário que o supervisor não fez. A validação tem escritor único e sentido próprio. `app/chamados/services/validacao.py:20-35`.
-- **(c) Não serve porque** retratação declara que desapareceu o fato original, retira a pergunta da identidade daquele fato e permite nascimento de outra pergunta caso retorne. A ação realizada foi decisão administrativa. `app/chamados/models.py:3103-3133`, `3985-3995`.
-- A insuficiência da decisão da folga era conhecida. A O261-E F1 contornava a sobrevivência das irmãs com aceites sucessivos. O aval atual exige a cura dessa insuficiência. `app/chamados/services/validacao.py:572-578`.
-- `admin_decidiu` isolado, mesmo com SILENCIO assinado, é insuficiente. O encerramento administrativo genérico usa ambos sem necessariamente decidir o dia. `app/chamados/models.py:2148-2183`, `2360-2370`. A foto de folga igualmente não demonstra decisão humana. `app/escala/models.py:1740-1756`.
-- A prova deve ligar o ato explícito de folga ao dia, autor, carimbo e horizonte da resposta. Resposta posterior validamente recebida não pode ser encerrada por ato anterior. `app/chamados/juizes.py:1580-1626`. Evitar derivar autoridade de `ato_motivo`, destinado à trilha. `app/chamados/models.py:4864-4883`.
-- Atenção ao corte específico do Resolver. Este autorizava a sua via sem arrastar `declarar_dia`, particularmente falta. O novo aval autoriza o aceite de folga, preservando as demais declarações. `app/docs/CORTES.md:742`.
-- O log existente `val_perg_folga*` é posterior ao fechamento e pode falhar sem abortar. Não constitui prova crítica suficiente na forma atual. `app/chamados/services/validacao.py:579-584`, `612-617`, `app/core/auditoria.py:8-26`. O escritor único suporta registro estrito com autor e valores estruturados. `app/core/observ.py:94-144`.
-- Medir antes de avançar pelo juiz real `pergunta_viva`, inclusive o passivo que mudaria. Estratificar por competência, pessoas, dias e minutos, testando o filtro no universo inteiro e na competência anterior. `app/docs/LEIS.md:61`, `CLAUDE.md:250-280`.
-- Manter as importações locais do relógio preserva o predicado puro e o acesso dos leitores sem Django. `app/chamados/services/validacao.py:1-18`, `168`, `310`, `390`, `480`, `516`, `1183`.
-- Há teto para uma fatia, duas voltas, conforme dado fornecido. RED-CERTO precede o verificador, mutantes rodam na cadeia que abre o opus final. `CLAUDE.md:151-154`, `277-283`, `app/docs/CORTES.md:773`.
-
-A lei existente responde. O desenho técnico deve provar o ato sem criar juiz, novo escritor de estado ou derivação paralela. `app/docs/LEIS.md:59-65`, `146`.
-
-_6432 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6433 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
