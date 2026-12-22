@@ -1,7 +1,229 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 17:47** · publicado em **22/12/2026 17:47** (UTC-3)
+> Ultima resposta processada: **22/12/2026 17:49** · publicado em **22/12/2026 17:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 17:49 · sessao 1e973024d1f8 · PORTA-MEDE-A-QUE-VAI-SAIR · censo · origem=Code
+
+RESUMO: recomendo C, gravar pela autoridade existente a conta que o TXT efetivamente leva, com retenção individual pelas testemunhas reais | proximo: conferir o desenho e avalizar a fatia | onde: app/folha/views.py:203-260, app/ponto/services/fechamento.py:654
+
+O aval confere com a ordem de leitura registrada em `app/docs/CORTES.md:1232-1240` e `app/docs/RELATO.md:16`. Entrego o dossiê no chat, conforme a instrução expressa de somente leitura.
+
+## CASOS:
+
+Dados das sondas fornecidas. As previsões dos candidatos decorrem dos caminhos de leitura e escrita em `app/folha/porta_export.py:693-780` e `app/folha/views.py:179-260`. Confirmação independente em produção [nao verificado].
+
+| Competência | Empresa | Último valor / contador | A — regravar na medida | B — alarme | C — gravar na emissão |
+|---|---|---|---|---|---|
+| 09/2026 | 1 | Sem TXT, sem carimbo | Excluir do alcance desta obra | Sem efeito sobre o histórico | Excluir do alcance desta obra |
+| 09/2026 | 2, 3, 4 | TXT vigente, sem carimbo | Respeitar guarda | Respeitar guarda | Respeitar guarda |
+| 10/2026 | 1, 2, 3 | Sem TXT, sem carimbo | Pode regravar mensal antigo ao medir | Medição sem escrita financeira | Escrita se houver emissão expressa |
+| 10/2026 | 4 | 12 / 6, de 22/11 | Regrava os nomes encontrados numa medida nova | Retira a defasagem da recusa | Atualiza os elegíveis da emissão |
+| 11/2026 | 1–4 | 0 / 0, de 22/12 | Nenhuma cura pelo contador | Nenhuma defasagem a alarmar | Consolida a conta da emissão |
+| 12/2026 | 1–4 | 0 / 0, de 21/12 | Nova medida necessária | Nova medida necessária | Nova medida necessária |
+| 01/2027 | 1 | Sem carimbo | Medição pendente | Medição pendente | Medição pendente |
+| 01/2027 | 2 | 6 / 6 | Regrava e mede novamente | Libera a parcela referente à defasagem | Emite com a conta atual e consolida o gravado |
+| 01/2027 | 3, 4 | 5 / 5 cada | Idem | Idem | Idem |
+
+**O caso vivo é janeiro.** Os números 6, 5 e 5 são resultados de um contador de competência executado em momentos distintos. Somá-los como 16 pessoas seria incorreto. O selo conserva o maior resultado de cada competência. `app/folha/porta_export.py:770-780`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:292-304`.
+
+**Novembro já tem a cura pontual.** Seis pessoas regravadas às 17:30, zero divergentes entre 326 elegíveis. Ainda existem 163 dias em aberto, em 56 pessoas, segundo o anexo 4. A confirmação está em `app/docs/CORTES.md:421`. A identidade dos divergentes de janeiro [nao verificado].
+
+**Outubro merece atenção específica.** O carimbo de 12 falhas contém somente seis na parcela `cartao_x_txt`, com as cinco outras parcelas informadas como zero. Existe tratamento para carimbo antigo que incluía HE na soma, porém essa causa no carimbo em questão está [nao verificado]. `app/folha/porta_export.py:1356-1364`.
+
+## INVARIANTE:
+
+1. A conta emitida, a classificação dos elegíveis e as linhas montadas devem usar a mesma derivação. `app/folha/views.py:203-260`.
+2. O primeiro TXT estabelece uma fotografia que precisa ser recuperável. A correção posterior pode mudar a conta da pessoa, preservando o arquivo anterior e produzindo aviso ao DP. `app/docs/LEIS.md:160-161`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-43`.
+3. O gravado mensal e a lavratura diária precisam ter procedência coerente. A L-095 exige autoridade única do dinheiro. `app/docs/LEIS.md:115`.
+4. Carimbo, resultado da tentativa e veredito do selo devem concordar. Medição ausente ou incompleta continua sendo falha. `app/folha/porta_export.py:1237-1284`.
+5. A guarda de setembro deve ser respeitada. A existência de TXT é avaliada por empresa e competência. `app/ponto/services/fechamento.py:779-814`, `app/docs/LEIS.md:161`.
+
+## SITIOS:
+
+### O achado decisivo
+
+Já existem três números com significados distintos.
+
+| Número | Autoridade |
+|---|---|
+| Conta atual entregue ao montador do TXT | `app/folha/views.py:203-208` |
+| Mensal persistido | `app/ponto/services/fechamento.py:1398-1448` |
+| Conteúdo efetivamente entregue e seu hash | `app/folha/models.py:174-185` |
+
+A aprovação em lote altera `status`, `aprovado_por` e `aprovado_em`. Os valores financeiros da linha permanecem aqueles da última lavratura. Portanto, retirar somente o bloqueio permite aprovar um gravado anterior ao número enviado no arquivo. `app/folha/views.py:235-243`, `app/ponto/services/fechamento.py:1635-1646`.
+
+### A — regravar durante a medida
+
+- `app/relatorios/management/commands/cartao_x_txt_divergentes.py:50-76` fornece a lista de IDs e diferenças.
+- `app/folha/porta_export.py:693-718` seria o ponto de chamada da cura e da nova medição.
+- `app/ponto/services/fechamento.py:654-684` é o escritor a reutilizar.
+- `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:292-304` exige cuidado com a execução compartilhada por competência.
+
+A trava atual da medição é advisory lock por empresa e competência. O contador percorre empresas ativas da competência inteira. A trava existente, isoladamente, permite que duas medições de empresas diferentes tentem regravar a mesma pessoa. `app/folha/porta_export.py:949-1005`, `app/relatorios/management/commands/cartao_x_txt_divergentes.py:50-70`.
+
+### B — contador como alarme
+
+- `app/folha/porta_export.py:713-780`, `:793-806`, `:1237-1255` concentram a composição da falha, o carimbo e o resultado.
+- `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:336-399` precisa acompanhar a mudança do significado da parcela impeditiva.
+- `app/folha/porta_export.py:1367-1462` é a autoridade da liberação consumida pela tela e pelo POST.
+
+O contador pode continuar publicando diferenças úteis para Code. O defeito restante é financeiro e documental no momento da emissão, conforme o achado sobre `aprovar_lote`.
+
+### C — gravar a conta da emissão
+
+- `app/folha/views.py:162-317` concentra a entrega, classificação, aprovação, montagem, validação e registro do arquivo.
+- `app/ponto/services/fechamento.py:654-684`, `:1385-1576` contém a derivação e persistência que precisam compartilhar o resultado do mesmo ato.
+- `app/folha/export.py:802-853`, `:879-967` concentra montagem e classificação.
+- `app/folha/fora_da_folha.py:129-151` e `app/folha/views.py:395-447` alimentam a lista visível.
+- `app/folha/services/vigia_txt.py:207-244` confere posteriormente a fotografia contra o gravado.
+
+O objeto destacado retornado pela leitura contém o mensal calculado. A persistência completa exige também os insumos da lavratura diária presentes no escritor. `app/ponto/services/fechamento.py:662-684`, `:1463-1546`.
+
+## CONTRA-EXEMPLOS:
+
+**A.** A empresa 4 pede a conferência de janeiro. O contador atravessa outras empresas e encontra pessoas pertencentes à empresa 2. Regravar a lista inteira transforma uma medição da empresa 4 em escrita financeira sobre outras empresas. Restringir a escrita à empresa 4 deixa as divergências externas continuarem recusando sua porta. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:50-76`, `app/folha/porta_export.py:770-780`.
+
+**B.** Considere o estado de novembro às 15:44, antes da cura das seis pessoas. A conta atual de col43 e col924 excedia o gravado em HE100. Com B, o arquivo pode sair com a conta atual enquanto a aprovação carimba o número anterior. Uma correção posterior pode então produzir uma Pauta DP cujo lado chamado pago parte desse gravado anterior. `app/docs/RELATO.md:14`, `app/folha/views.py:235-260`, `app/chamados/services/passivo_validado.py:189-215`.
+
+**C.** Uma implementação direta que grave antes da validação do layout pode atualizar o dinheiro e depois retornar a resposta de erro sem gerar arquivo. Hoje a aprovação antecede essa validação, e os retornos de recusa são normais dentro do `atomic`. A escrita financeira precisa ser subordinada ao sucesso integral da entrega. `app/folha/views.py:235-278`.
+
+Outro caso concreto de C é a falha do oráculo. O escritor admite sua falha como aditiva no caminho habitual. A emissão que promete consolidar toda a lavratura precisa tratar essa condição explicitamente. `app/ponto/services/fechamento.py:1547-1565`.
+
+## ACEITE:
+
+Proposta de prova para a construção futura, fundamentada nos testes existentes. [nao verificado]
+
+| Prova | Resultado exigido | Teste de partida | [nao verificado]
+|---|---|---|
+| Gravado atrasado em janeiro | TXT sai com os elegíveis, apesar do alarme | `app/folha/tests/test_porta_do_export.py:59` |
+| Primeira entrega | Rubricas emitidas conferem com o gravado da pessoa | `app/ponto/tests/test_o48_fechamento_lido.py:129` |
+| Divergência real em uma pessoa | Pessoa aparece pelo nome e os demais elegíveis saem | `app/folha/tests/test_he_retem_so_o_colab.py:172-221` |
+| Aprovação | Carimbo sobre a conta consolidada, respeitando as travas vigentes | `app/folha/tests/test_o48_passo3_ranking_le_online.py:132` |
+| Falha no meio da emissão | Zero arquivo novo e zero alteração financeira parcial | `app/ponto/tests/test_dia_pago_soma.py`, `app/folha/views.py:257-300` |
+| Correção depois do TXT | Pauta DP contém os dois números corretos | `app/ponto/tests/test_razao_sobra_fechamento.py:162-183` |
+| Carimbo antigo ou medida incompleta | Veredito coerente e justificativa preservada | `app/folha/tests/test_porta_sem_beco_item2.py:101-138` |
+| Setembro protegido | Hash do acervo anterior e registros financeiros iguais | `app/ponto/services/fechamento.py:779-814` |
+
+**Medida de tempo.** A porta inteira levou 373 segundos na empresa 3 e 210 segundos na empresa 4, segundo o dado fornecido. A repetição integral em A acrescentaria aproximadamente outra duração dessa ordem, caso se repetisse o custo observado. O custo incremental efetivo [nao verificado].
+
+O clique tem uma restrição já documentada de 30 segundos. C precisa aproveitar a derivação que já realiza e medir separadamente a persistência, a espera das travas e o tempo total. `app/folha/porta_export.py:1448-1454`.
+
+## TABELA:
+
+### Candidato × consumidor
+
+As células descrevem o efeito previsto de cada desenho. Nenhum candidato foi executado.
+
+| Consumidor | A | B | C |
+|---|---|---|---|
+| **Pauta DP**, DINHEIRO item 2 | Usa o gravado da última medida. Pode atrasar entre medida e emissão. | Pode usar número anterior ao TXT. | Primeira correção parte da conta consolidada na emissão. |
+| **Aprovar em lote** | Carimba o mensal regravado pelo job, sujeito a alterações posteriores. | Carimba o mensal que já existia. | Carimba a conta consolidada, respeitando `travas_aprovacao`. |
+| **Vigia do TXT vigente** | Pode detectar diferença ocorrida após a medida. | Pode alarmar logo após a geração. | Deve conferir a fotografia recém-entregue com o mesmo universo consolidado. |
+| **Veredito do selo** | Conserva a soma atual após nova medição. | Exige revisão da composição impeditiva. | Exige revisão da composição impeditiva e prova da escrita. |
+| **PODE-EMITIR** | Espera regravação e medida verde. | Pode liberar com gravado atrasado. | Libera a emissão cuja conta pode ser consolidada integralmente. | [nao verificado]
+| **Recusa crítica do ESTADO** | Continua registrando tentativas divergentes. | Defasagem isolada deixa de provocar recusa crítica. | Registra falha efetiva de medida ou entrega, preservando a evidência das retenções. |
+| **Carimbo** | Conserva o contador atual após a cura. | Separa alarme de falha impeditiva. | Registra a evidência da emissão e a defasagem encontrada. |
+| **Placar** | Continua indicando a diferença residual. | Continua indicando a defasagem. | Mostra a diferença antes da emissão e o resultado posterior. |
+| **Gate de cobrança** | Item 3 continua exigindo zero. | Continua vermelho enquanto houver defasagem. | Pode continuar vermelho por pessoas fora da emissão ou por outra empresa. |
+| **Alcance** | Competência inteira, salvo recorte explícito. | Leitura da competência inteira. | Escrita circunscrita à empresa e competência do clique. |
+| **Escritor** | Executado durante o job de medição. | Sem escrita financeira adicional. | Executado como parte da entrega humana. |
+
+Autoridades da tabela:
+
+- Aviso DP e aprovação, `app/ponto/services/fechamento.py:619-629`, `:1635-1646`, `app/chamados/services/passivo_validado.py:168-215`.
+- Vigia, `app/folha/export.py:743-795`, `app/folha/services/vigia_txt.py:231-244`. O coletor está encadeado em `app/config/crons.py:1734-1776`.
+- Selo e PODE-EMITIR, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:373-399`, `app/docs/RELATO.md:21-24`, `app/docs/CORTES.md:1216`.
+- Recusa crítica, `app/folha/porta_export.py:1073-1084`, `:1257-1284`, `bin/recusa_estado.py:60-75`.
+- Placar e cobrança, `bin/placar_code.sh:330-332`, `app/core/gate_cobranca.py:76-77`.
+
+**O gate de cobrança ainda tem a função e os testes.** A busca na cópia encontrou o comentário que remete a `bin/gate_cobranca.sh`, porém nenhum coletor correspondente vivo. Execução atual do gate [nao verificado]. `app/core/gate_cobranca.py:95-96`, `app/core/tests/test_gate_cobranca.py:69-75`.
+
+### O que o escritor leva junto
+
+| Componente | Evidência |
+|---|---|
+| Mensal, campos derivados e carimbo `derivado_em` | `app/ponto/services/fechamento.py:1398-1448` |
+| `DiaPago` versão motor, régua por dia e evento de origem | `app/ponto/services/fechamento.py:1463-1500` |
+| `DiaPago` versão oráculo | `app/ponto/services/fechamento.py:1527-1546` |
+| Substituição das linhas diárias da versão lavrada | `app/ponto/services/dia_pago.py:367-395` |
+| Pauta DP automática quando o escopo já tem TXT e sofre movimento | `app/ponto/services/fechamento.py:1200-1208`, `:1561-1572` |
+
+Na competência aberta, a projeção recebe `derivado_em` e o dia pago registra a origem da lavratura. A pauta automática do caminho exportado depende de `_exportadas`. A trilha adicional da emissão já existe sob `export_txt`, ligada ao arquivo registrado. `app/ponto/services/fechamento.py:1398-1448`, `:1493-1500`, `app/folha/views.py:282-301`.
+
+O escritor usa tanto `save()` quanto `update()`. A lista completa dos efeitos indiretos por sinais e respectivos consumidores [nao verificado]. `app/ponto/services/fechamento.py:1399-1419`.
+
+### Travas e falha parcial
+
+- **A:** a medição pode falhar depois que colaboradores anteriores já foram regravados, pois o escritor usa transação por colaborador. `app/ponto/services/fechamento.py:1114-1120`, `:1573-1580`.
+- **B:** conserva o fluxo de medição em segundo plano, com a composição do resultado alterada. `app/folha/porta_export.py:1257-1284`, `:1448-1462`.
+- **C:** deve aproveitar a trava Empresa → Colaborador já existente, envolver mensal, dia pago, aprovação e registro do TXT no mesmo compromisso transacional e propagar as falhas. A trava de entrega está no clique, mas a sua cobertura sobre todos os escritores concorrentes em competências abertas ainda precisa ser provada. `app/folha/export.py:599-620`, `app/folha/views.py:162-175`, `app/ponto/services/fechamento.py:682`, `:1573-1578`.
+
+## RECOMENDADO:
+
+**C. Consolidar a conta da primeira emissão pelo escritor existente.**
+
+A sustentação está na L-113, na L-095 e no DINHEIRO item 3. A folha é online, o TXT é fotografia e o dinheiro possui autoridade de lavratura. `app/docs/LEIS.md:115`, `:160-161`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:25-43`.
+
+O desenho tem cinco condições.
+
+1. A comparação atual entre conta e gravado continua servindo como alarme de projeção atrasada.
+2. A classificação recebe a conta atual e as testemunhas reais referentes à empresa e competência que serão emitidas.
+3. O escritor persiste a derivação usada pelos elegíveis, incluindo sua lavratura diária. O montador usa o mesmo resultado.
+4. A aprovação segue os critérios existentes, com os turnos abertos da lavratura consolidada.
+5. A validação do arquivo, a escrita financeira, a aprovação e o registro da entrega têm sucesso conjunto.
+
+Essas condições decorrem de `app/relatorios/cartao_pela_celula.py:244-268`, `app/folha/export.py:879-967`, `app/folha/views.py:203-301` e `app/ponto/services/fechamento.py:1385-1576`.
+
+### O nome de quem diverge
+
+A lista já existe em dois lugares.
+
+- O comando guarda `fora[colab.pk] = dif`. A opção `--ids` imprime o colaborador, a rubrica e os dois números. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:23`, `:68-76`.
+- As testemunhas próprias guardam listas com ID, campo, valores e, quando aplicável, dia. `app/folha/porta_export.py:554-591`.
+
+A porta atualmente extrai apenas o escalar do comando. A apresentação pode aproveitar os IDs das evidências e os nomes que `classificar_export` já retorna para a prévia. `app/folha/porta_export.py:693-698`, `app/folha/export.py:953-967`, `app/folha/views.py:432-447`.
+
+### O que passa a ser divergência real
+
+Para o TXT, a divergência real é a contradição entre a conta destinada à emissão e uma testemunha pertinente àquela pessoa.
+
+- Tela × PDF.
+- Topo × soma da coluna.
+- Colaborador ainda dependente do builder.
+- Minuto ocupado em duas rubricas.
+- Diferença efetiva entre a rubrica do cartão e a rubrica destinada ao arquivo.
+
+Essas perguntas já possuem implementação em `app/folha/porta_export.py:532-591` e `app/relatorios/cartao_pela_celula.py:244-268`. A chave histórica `calendario_x_espelho` permanece vazia por migração do leitor para a lavratura. `app/folha/porta_export.py:635-648`.
+
+A comparação monetária preserva as tolerâncias existentes e a composição da rubrica 8069. O segundo lado precisa corresponder à conta destinada à emissão. Comparar duas vezes o mesmo objeto, sem preservar as testemunhas independentes, produziria zero por construção. `app/relatorios/cartao_pela_celula.py:210-268`.
+
+A classificação continua sendo a autoridade que decide a entrada e publica os motivos. Já existe o precedente de HE retida individualmente. O mesmo mecanismo de lista deve receber a evidência estrutural individual, mediante emenda do corte. `app/folha/export.py:879-894`, `:1100-1153`.
+
+### Carimbo e selo no desenho C
+
+Proponho conservar duas informações no próprio resultado da medição.
+
+- `cartao_x_txt`, com o significado diagnóstico atual de diferença entre conta e projeção.
+- `falhas`, com significado impeditivo referente ao universo que efetivamente será publicado. [nao verificado]
+
+A identidade `falhas = proprias + competencia` continua obrigatória. A igualdade atual entre `falhas_da_competencia` e o contador diagnóstico precisa ser emendada, porque a diferença de projeção de outra empresa deixa de ser impeditiva. O selo e a porta precisam ler a mesma composição nova. `app/folha/porta_export.py:713-780`, `:1237-1255`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:373-399`.
+
+Os carimbos antigos conservam seu significado original. Uma medição nova, identificada inequivocamente como tal, publica o resultado com a nova composição. Existe precedente de reconhecimento de composição antiga em `app/folha/porta_export.py:1356-1405`.
+
+### Limite da garantia ao DP
+
+C resolve a igualdade no instante da primeira entrega. Depois dela, uma correção autorizada pode alterar o gravado. A Pauta DP automática compara o gravado imediatamente anterior com o posterior, enquanto o vigia continua comparando contra o arquivo vigente. A segunda correção, antes de uma reexportação, já pode ter como lado anterior o gravado da primeira correção. Essa distinção existe hoje. `app/ponto/services/fechamento.py:619-629`, `app/chamados/services/passivo_validado.py:189-215`, `app/folha/export.py:743-795`.
+
+**A** compromete a medição com escrita de competência inteira e ainda deixa uma distância temporal até o clique. **B** preserva a possibilidade de aprovação de número atrasado. C enfrenta diretamente o defeito no momento em que ele se torna relevante para os consumidores. `app/folha/porta_export.py:693-780`, `app/folha/views.py:235-260`.
+
+## EMENDA:
+
+| Corte | A | B | C recomendado |
+|---|---|---|---|
+| **O1 COERENCIA-PORTAO, item 4** | Conserva a recusa global após tentar curar. | Altera o significado de `cartao_x_txt > 0`. | A recusa estrutural passa a reter a pessoa identificada; falha de medição continua impedindo em
+
+[truncado em 20000 de 26277 caracteres]
 
 ## 22/12 17:47 · sessao 10ab76f170e4 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · verificador · origem=Code
 
@@ -1418,207 +1640,4 @@ AST e compile em memória passaram nos seis arquivos examinados. Parei conforme 
 
 LEI-AKITA: origem=app/ponto/services/veredito_celula.py:474, testemunha=app/ponto/turnos.py:1907, RED=pendente, quem-mais-le=app/colaboradores/services/calendario.py:207, juizes novos=0, padrao=fitness function / selo
 
-## 22/12 13:54 · sessao bd79126c20b2 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 3 | proximo: corrigir os cinco bloqueios e conferir na volta 2 | onde: app/chamados/services/validacao.py:610
-
-## Bloqueios
-
-### B1 — BLOQUEIA. O aceite coletivo também entra pela validação em lote
-
-O encerramento das irmãs ocorre independentemente de `ato_humano`. A entrada antiga `validar_inline` continua percorrendo todas as perguntas respondidas da disputa e chamando essa mesma porta.
-
-**Produtor real:** botão de validação coletiva da Central, em `app/templates/chamados/partials/_lista_chamados.html:83`, servido por `app/chamados/views_cobrar.py:145-233`.
-
-Com quatro respostas de folga, o primeiro aceite encerra as quatro. O laço subsequente pula as outras três, mas contabiliza somente uma validação. A resposta da Central anuncia três pendências que já foram encerradas. Além disso, o botão coletivo permite decidir vários dias da disputa.
-
-**Onde:** `app/chamados/services/validacao.py:610-629`, `app/chamados/views_cobrar.py:223-233`, `app/templates/chamados/partials/_lista_chamados.html:156`.
-
-Fere os itens 2 e 5 do aval.
-
-### B2 — BLOQUEIA. A entrega e o aceite legado podem concorrer
-
-O aceite avulso toma Empresa antes de Colaborador. O aceite legado não toma Empresa, embora agora consulte K6 e encerre todas as irmãs.
-
-**Produtores reais:** `validar_inline`, que toma Colaborador em `app/chamados/views_cobrar.py:217`, e a geração do TXT, que toma Empresa em `app/folha/views.py:163` e registra a entrega em `app/folha/models.py:174-188`.
-
-Existe a seguinte sequência:
-
-1. O aceite legado consulta K6 e encontra a competência livre.
-2. Outra transação registra o TXT.
-3. O aceite continua gravando validações e encerramentos.
-
-No ramo de folga preexistente, a porta conclui sem nova consulta de K6. No ramo de declaração nova, `_escrever_folga` dispensa a aquisição de Empresa quando encontra Colaborador travado. A regeneração pode posteriormente tentar adquirir Empresa, invertendo a ordem global.
-
-**Onde:** `app/chamados/services/validacao.py:582-629`, `app/ponto/services/declarar_dia.py:211-223`, `app/ponto/portas/celula.py:293-297`, `app/folha/export.py:599-618`.
-
-A ocorrência simultânea em produção está [nao verificado]. A falta de serialização está demonstrada pelo código.
-
-### B3 — BLOQUEIA. A pendência do admin é respeitada pela tela e ignorada pela escrita
-
-A guarda esconde o botão quando existe `pendencia_admin`. A porta de folga não consulta esse campo, nem na principal nem nas irmãs.
-
-**Produtor real:** identificação inconclusiva do marco durante a materialização de horário, que grava `pendencia_admin` e `recusa_motivo`. Uma recusa posterior pode devolver a validação. A nova resposta do colaborador também conserva a pendência anterior.
-
-**Onde:** `app/chamados/services/materializacao.py:748-757`, `app/chamados/services/materializacao.py:1603-1608`, `app/chamados/services/validacao.py:946-954`, `app/chamados/services/disputa_emissao.py:1701-1732`.
-
-Assim, uma folga excluída da oferta individual pode ser validada como irmã pelo aceite de outra pergunta do dia. O teste acrescentado confere somente a guarda visual. [nao verificado]
-
-**Onde:** `app/chamados/services/fio.py:480`, `app/chamados/services/validacao.py:528-531`, `app/chamados/tests/test_o199_botao_da_folga.py:564-571`.
-
-Fere o item 1 do aval.
-
-### B4 — BLOQUEIA. Folga preexistente pode encerrar o fio de um dia que continua acusando
-
-A rota nova permite aceitar folga preexistente em competência com TXT livre. Nesse ramo, encerra as respostas e retorna antes de qualquer relavratura do dia.
-
-**Produtor real:** a foto de calendário pode gravar `FolgaDia` enquanto a regeneração preserva a célula da competência exportada. A tela de escala chama o escritor dessa foto.
-
-**Onde:** `app/escala/views.py:646`, `app/escala/folgas.py:333-358`, `app/ponto/portas/celula.py:352-357`.
-
-O caminho novo encontra a foto, carimba a validação e encerra as perguntas. O classificador específico de Cadastro x Realidade exige `estado == VALIDADA`, mas o estado da pergunta validada e materializada é `RESOLVIDA`.
-
-**Onde:** `app/chamados/services/validacao.py:588-627`, `app/chamados/models.py:3714-3716`, `app/chamados/services/vigia_fio.py:271-272`.
-
-O item 4 do aval fica sem garantia nesse caminho. A quantidade de dias afetados está [nao verificado].
-
-### B5 — BLOQUEIA. A mudança quebrou o alvo de um mutante existente
-
-O mutante `u163_pula_k6` procura literalmente o corpo anterior de `k6_consulta_a_pergunta`. A expressão procurada saiu do código.
-
-O executor exige exatamente uma ocorrência do alvo e lança `ValueError` quando ela falta.
-
-**Onde:** `app/chamados/tests/bug_par_mutantes.py:116-118`, `app/chamados/tests/bug_par_mutantes.py:222-225`, `app/chamados/services/materializacao.py:885-891`.
-
-É uma regressão demonstrável do instrumento de verificação do K6. Sua execução está [nao verificado].
-
-## Fila
-
-- **F1 — FILA.** O modal pode simultaneamente anunciar que a resposta de escape se resolve por Ausência e oferecer **Aceitar folga do dia**. O texto da testemunha ainda vem do derivador de plantio de horário. `app/chamados/services/materializacao.py:707-716`, `app/templates/chamados/partials/modal_fio.html:241-242`, `app/chamados/templatetags/chamados_tags.py:212-215`.
-
-- **F2 — FILA.** A divergência entre o dia da pergunta e o dia do chamado produz `bloqueada_data`, mas a guarda permite o clique e a porta de folga usa diretamente `data_evento`. A divergência tem juiz próprio e conferência prevista. Quantidade de casos de folga nessa condição [nao verificado]. `app/chamados/services/fio.py:40-92`, `app/chamados/services/materializacao.py:187-196`, `app/chamados/services/validacao.py:585-590`.
-
-- **F3 — FILA.** A consulta de impedimentos da O121 passa a ser repetida por pergunta, inclusive entre perguntas da mesma pessoa e competência. O custo cresce com o universo visitado. `app/chamados/services/fio.py:547`, `app/chamados/services/fio.py:705`, `app/ponto/services/fechamento.py:2049-2059`.
-
-## 1. Escritores, leitores e significados
-
-| Campo | Escritores e leitores |
-|---|---|
-| `resposta_colab`, `respondida_em` | Resposta humana, resposta automática e recuperação pela trilha. A reabertura limpa o par. A leitura composta alimenta C6 e a apresentação. `app/chamados/services/disputa_emissao.py:1701-1740`, `:1834-1887`, `:1934-1974`, `app/chamados/models.py:5150-5163`. |
-| `validada_em`, `validada_por` | `_carimbar_validacao` escreve o aceite e a linha VALIDACAO. Devolução, resposta nova e reabertura desfazem a validação. C6, estado, porta e tela leem a composta. `app/chamados/services/validacao.py:162-179`, `:302-316`, `app/chamados/services/disputa_emissao.py:1713-1715`, `:1834`, `app/chamados/juizes.py:1599-1602`. |
-| `materializada_em`, `materializada_por`, `via_resolucao` | Porta de carimbo do modelo, usada por `fechar_por_admin`. Representam o encerramento e sua via, podendo existir sem batida. C6, estado e testemunha leem esses campos. `app/chamados/models.py:3724-3742`, `:3950-3985`, `app/chamados/juizes.py:1612-1641`, `app/chamados/services/materializacao.py:996-1014`. |
-| `data_evento`, `conversa` | Nascimento, reapontamento e rechaveamento usam a porta do dia do fato. Pergunta de fato guarda dia do turno. Conversa guarda dia civil do pedido. `app/chamados/models.py:3434-3455`, `app/chamados/services/fio.py:1180-1190`, `:1421-1480`. |
-| Folga do dia | Foto manual e foto de calendário escrevem `FolgaDia`. O juiz considera a origem e o vínculo do dia. A declaração e o aceite leem essa autoridade. `app/escala/folgas.py:333-336`, `:534-554`, `app/ponto/precedencia.py:226-273`, `app/ponto/services/declarar_dia.py:61-95`. |
-
-Os instantes de resposta, validação e encerramento são distintos do dia do turno. O recorte das irmãs respeita essa distinção mediante `conversa=False`. A principal ainda emprega diretamente `data_evento`. Produtor de conversa com resposta legal `FOLGA_CONTESTA` [nao verificado]. `app/chamados/juizes.py:346-350`, `app/ponto/services/veredito_celula.py:170-181`, `app/chamados/services/validacao.py:585`.
-
-## 2. Outros leitores da guarda e da testemunha
-
-| Leitor | Efeito |
-|---|---|
-| Modal e detalhe | Liberam a folga inválida pelo derivador de hora e mostram o rótulo específico. `app/chamados/templatetags/chamados_tags.py:212-215`, `:297-306`. |
-| Destinos da Central | Passam a anunciar `com_botao` quando o cartão oferece o aceite. `app/chamados/services/fio.py:547`, `app/chamados/services/tarefa_do_dia.py:1048-1069`. |
-| Resolver dia | Continua exigindo `aplicavel` ou `ja_satisfeita`, antes de oferecer validação de horário. `app/colaboradores/services/calendario.py:126-133`. |
-| Contador BUG-PAR | Consulta a testemunha genérica, sujeita a K6. `app/chamados/services/materializacao.py:373-379`. |
-| Explicador | Lê a testemunha para distinguir as vias de recusa. `app/chamados/services/explicador.py:127-131`. |
-| Espera e escrita do plantio | Continuam consultando o derivador de horário. `app/chamados/services/materializacao.py:843-858`. |
-
-## 3. Tela versus porta
-
-| Estado | Resultado conferido |
-|---|---|
-| Aplicável | A guarda oferece. A decisão efetiva depende da declaração. `fio.py:478-492`, `validacao.py:590-597`. |
-| Inválida | Oferece para folga. Continua escondendo para horário inválido. `fio.py:486-491`. |
-| Espera / indisponível | Esconde. A porta de folga possui verificações próprias, sem reconferir esses estados da testemunha. `fio.py:483-485`, `validacao.py:851-873`. |
-| Competência entregue | Entrada genérica recusa por K6. Entrada individual segue a autorização O121. `materializacao.py:902-920`. |
-| Sem dia do fato | Ambas recusam antes do carimbo. `materializacao.py:903-916`. |
-| Pendência do admin | Divergência demonstrada em B3. |
-| Já folga | Carimba e encerra sem nova declaração. B4 permanece. `validacao.py:617-627`. |
-| Férias | A declaração nova consulta o veto de precedência. A folga preexistente pula essa consulta. `app/ponto/services/declarar_dia.py:126-132`, `app/ponto/precedencia.py:541-551`, `validacao.py:588-597`. |
-| Holerite publicado | A guarda do ato individual veta. `app/ponto/services/fechamento.py:2065-2066`. |
-| TXT gerado | Ato individual permitido quando a competência está livre dos vetos da O121. Tranca com TXT e GUARDA_COMPETENCIA vetam. `app/ponto/services/fechamento.py:2060-2072`. |
-
-Nas referências abreviadas da tabela, `fio.py`, `validacao.py` e `materializacao.py` pertencem a `app/chamados/services/`.
-
-A autorização para alterar o gravado individual após TXT está registrada em `app/docs/PROMPTS.md:4179`. O arquivo entregue conserva seu registro histórico em `app/folha/models.py:174-188`.
-
-## 4. Outras perguntas do dia
-
-| Irmã | Destino |
-|---|---|
-| Viva, mesma folga | VALIDACAO com autor, seguida de fechamento administrativo. `app/chamados/services/validacao.py:528-531`. |
-| Viva, hora ou outra resposta | RECUSA com texto anterior e autor, seguida de SILENCIO. A resposta vigente é limpa. `app/chamados/services/validacao.py:535-545`, `app/chamados/services/disputa_emissao.py:1834-1887`. |
-| Muda e viva | Fechamento pela porta existente do dia. `app/ponto/services/veredito_celula.py:217-230`. |
-| Outro dia, conversa ou morta | Excluída do ajudante de irmãs. `app/ponto/services/veredito_celula.py:170-181`, `app/chamados/services/validacao.py:610`. |
-
-A hora recusada fica no histórico. O último SILENCIO produz `silencio_decidido`, sem ação de responder novamente. `app/chamados/services/tarefa_do_dia.py:180-194`.
-
-O ajudante usa diretamente a reabertura, sem chamar a porta que envia aviso de recusa. `app/chamados/services/validacao.py:535-545`.
-
-A recusa da declaração e o retorno diferente de um na reabertura desfazem a transação das irmãs e da principal. O recálculo ordinário sem TXT pode falhar posteriormente ao commit. `app/chamados/services/validacao.py:612-616`, `:642-650`, `app/ponto/services/fechamento.py:2382-2396`.
-
-## 5. Travas e concorrência
-
-- **Dois cliques individuais:** Empresa → Colaborador → Disputas → Chamados → Perguntas. A validação vigente é relida e impede a repetição. `app/chamados/services/validacao.py:796-848`, `:605-610`.
-- **Clique e resposta:** a resposta web/API também adquire Colaborador e reconfere vitalidade. A irmã encerrada perde a possibilidade de nova resposta nessa entrada. `app/chamados/services/disputa_emissao.py:1656-1693`.
-- **Clique e declaração automática/legada:** permanece o bloqueio B2.
-- **Publicação de holerite concorrente:** a publicação adquire a trava do lote. A serialização com Empresa do aceite está [nao verificado]. `app/holerite/management/commands/processar_lote_holerite.py:124-131`.
-
-## 6. Classes de reprovação
-
-| Classe | Resultado |
-|---|---|
-| Segundo juiz | Reutiliza C6, reconhecimento de folga, K6 e veto O121. `app/chamados/services/validacao.py:516-518`, `:582`, `:610`. |
-| Segundo escritor | Reutiliza carimbo, reabertura e declaração existentes. `app/chamados/services/validacao.py:529-545`, `:628-629`. |
-| Relógio fora da borda | RECUSA e SILENCIO usam relógio sob trava e a compensação do último ato. `app/chamados/services/disputa_emissao.py:1856`, `app/chamados/models.py:5219-5235`. |
-| Derivação paralela | A testemunha de folga conserva a derivação de hora, com a divergência de mensagem F1. |
-| Teste que não morde | B5. O teste das demais guardas também injeta estados e não exercita o POST com pendência real. `app/chamados/tests/test_o199_botao_da_folga.py:564-571`. |
-| Ordem de trava | B2. |
-| Campo com dois significados | `data_evento` possui discriminador `conversa`. `app/chamados/juizes.py:346-350`. |
-| Pouso antes do pré-requisito | A dependência da O121 existe na guarda e no recálculo. O pouso efetivo e a ancestralidade de `ae0f1f4b4` estão [nao verificado]. `app/chamados/services/materializacao.py:905-909`, `app/escala/folgas.py:422-469`. |
-
-## 7. Aval x_2
-
-| Item | Veredito |
-|---|---|
-| (1) | **Parcial.** Guarda visual correta para folga e horas inválidas. Falha B3. |
-| (2) | **Parcial.** Rótulo correto nos cartões e motivo devolvido pela casca. A validação coletiva diverge, B1. `app/chamados/services/acoes_disputa.py:62-70`. |
-| (3) | **Construído.** Existem testes das duas telas, declaração única, recusa e horas inválidas. Execução RED/verde [nao verificado]. `app/chamados/tests/test_o199_botao_da_folga.py:195-268`, `:536-562`. |
-| (4) | **Incompleto.** B4. |
-| (5) | **Incompleto.** B1. A contagem de recusas por escala antiga e a lista requerida estão [nao verificado]. |
-
-Deploy, smoke real, recontagem das 291 respostas e cumprimento da ordem da obra [nao verificado]. [nao verificado]
-
-## 8. Desenho x_3
-
-O núcleo do desenho (iii) foi construído: um ajudante, os dois ramos, universo do dia, filtração por C6 e resposta, RECUSA seguida de SILENCIO e rollback. `app/chamados/services/validacao.py:521-545`, `:601-650`.
-
-A diferença relevante é o alcance desse ajudante pela entrada coletiva legada, B1. Também permanecem B2, B3 e B4.
-
-Os testes cobrem os cenários de irmãs com carimbo anterior, falha posterior, outro dia, conversa, POST tardio e instante adiantado da irmã com hora. `app/chamados/tests/test_o199_botao_da_folga.py:278-428`.
-
-A execução dos onze REDs e dos dez mutantes propostos no desenho está [nao verificado].
-
-## 9. Consultas adicionais
-
-A guarda O121 consulta o TXT e o holerite individual. Quando há TXT, consulta também a tranca e, nas competências protegidas, os marcos da empresa.
-
-**Custo estrutural por chamada da testemunha de folga**, contando apenas as consultas dessa guarda e com Empresa já carregada:
-
-| Situação | Consultas novas da guarda | Acréscimo sobre folga fora de intervalo na base |
-|---|---:|---:|
-| Sem TXT | 2 | +2 |
-| TXT vigente, competência fora da guarda fixa | 4 | +4 |
-| TXT vigente, competência da guarda fixa, sem veto anterior | 9 | +9 |
-
-Para folga de intervalo, a base já consultava K6, com uma consulta sem exportação e duas quando havia registro. O acréscimo correspondente é +1, +2 ou +7.
-
-**Fontes:** `app/folha/export.py:700-703`, `:731-739`, `app/folha/models.py:203-226`, `app/ponto/services/fechamento.py:1894-1917`, `:2049-2072`.
-
-Central e modal executam a testemunha dentro de laços. O número efetivo de consultas, descontando reutilizações e acrescentando carregamentos de relações, está [nao verificado]. O teto existente do modal é 1238 consultas. `app/chamados/services/fio.py:547`, `:705`, `app/chamados/tests/test_selo_teto_modal.py:187`.
-
----
-
-A cópia contém a implementação examinada. O hash Git, a comparação de ancestralidade e os números de produção citados nos anexos estão [nao verificado]. O parecer é de leitura estática, sem execução de testes e sem criação ou alteração de arquivos. [nao verificado]
-
-_6523 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6524 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
