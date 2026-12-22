@@ -1,7 +1,203 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 02:12** · publicado em **22/12/2026 02:13** (UTC-3)
+> Ultima resposta processada: **22/12/2026 03:28** · publicado em **22/12/2026 03:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 03:28 · sessao 258a0b73fab7 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver os itens (1) e (2) para acertar custo, ordem e equivalencia temporal | onde: app/docs/CORTES.md:1010
+
+## 1. Conferência do aval
+
+**O defeito de origem confere. Há divergências nas condições de execução.**
+
+| Referência | Conferência |
+|---|---|
+| Cron mede somente a corrente | Confere. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:84` |
+| Cartão x TXT mede a competência inteira | Confere. `app/folha/porta_export.py:693`, `app/relatorios/management/commands/cartao_x_txt_divergentes.py:50` |
+| Obra de origem 2811-1315 | Registro confere. `app/docs/PROMPTS.md:3238`, `app/docs/BACKLOG.md:2541` |
+| Aval 2112-1120 e divisão em fatias | Confere. `app/docs/PROMPTS.md:4176`, `app/docs/BACKLOG.md:2541` |
+| Aval atual | Confere com o literal fornecido. `app/docs/CORTES.md:1008-1020` |
+| Quatro arquivos de teste | Todos existem. `app/folha/tests/test_porta_sem_beco_cron.py:13`, `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:22`, `app/chamados/tests/test_contract_crons.py:17`, `app/folha/tests/test_porta_do_export.py:26` |
+| PROXIMO de 21/12 14:47 e laudos de pouso | [nao verificado] | [nao verificado]
+| Referência ao apetite em CORTES:927 | Linha desatualizada no BACKLOG. O corte está em `app/docs/CORTES.md:940` |
+
+Os dois avais de origem estão corroborados pelos registros. Seus arquivos literais em `logs/` estão [nao verificado].
+
+**Leis aplicáveis**
+
+- A medição vale pelo dia em que começa. O aval PORTA-11-REPETE-EM-22 confirma expressamente essa regra. `app/docs/CORTES.md:947`, `app/folha/porta_export.py:1378`.
+- L-003 exige a medição pela autoridade existente. L-007 exige escritor único. A reutilização de `medir`, `concluir` e `lavrar` é compatível com ambas. `app/docs/LEIS.md:61,65`.
+- L-097, emendada em 17/12, determina a retenção individual por HE. A ampliação do cron precisa preservar esse veredito. `app/docs/LEIS.md:117`.
+- L-092 deve ser lida com L-113 e seu complemento de 25/11. A exclusão da anterior entregue é o recorte deste cron. A regra geral de recálculo das exportadas continua regida pela L-113. `app/docs/LEIS.md:127,160-161`.
+- A dependência do grupo (b) está expressamente resolvida pelo item (3). A parte (1) pode preparar seu recorte independentemente. `app/docs/CORTES.md:1012`.
+- A equivalência exigida no item (2) carece de demonstração temporal. A implementação atual admite medições diferentes ao longo da rodada. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:285`.
+
+## 2. ENTRADA-DE-OBRA
+
+| Pergunta | Resposta |
+|---|---|
+| Já faz? | Parcialmente. Mede a corrente e dispara a conferência da anterior quando solicitada pelo DP. Falta antecipá-la pelo cron. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:84`, `app/folha/porta_export.py:1448` |
+| Quanto afeta? | Quatro empresas, 21 minutos de espera agregada e 9,6 minutos na empresa 2, conforme a medida declarada no aval. `app/docs/CORTES.md:1009`. Quantidade de colaboradores e dias afetados [nao verificado]. |
+| Cabe na origem? | Sim. É ampliação do recorte de um cron existente e está registrada como fatia da PORTA-DO-EXPORT-SEM-BECO. `app/docs/BACKLOG.md:2541` |
+| Depende de juiz em obra? | A parte (2) depende da liberação do arquivo da porta. `app/docs/CORTES.md:1012` |
+| Apetite | Duas voltas expressamente autorizadas. `app/docs/CORTES.md:1016` |
+
+A entrada tem pertinência funcional. Falta fechar a medida de impacto prevista em `CLAUDE.md:233-239` e o custo anterior à construção exigido pela origem em `app/docs/BACKLOG.md:2541`.
+
+## 3. Item (1) — Juízes e consumidores
+
+### Autoridades existentes
+
+- **TXT vigente:** `folha.export.competencia_entregue`, juiz K6. Consulta a tripla empresa/mês/ano, considera a vigência e exclui o TXT invalidado sem substituição. `app/folha/export.py:668-704`.
+- É também a autoridade do indicador `exportada` usado pelo fechamento. `app/ponto/services/fechamento.py:1899`.
+- **Competência anterior:** `ponto.janelas.janela_anterior(hoje, empresa)`. Respeita o corte cadastrado e a virada do ano. `app/ponto/janelas.py:78`.
+- Já existe exatamente a seleção corrente + anterior enquanto sem TXT vigente em `competencias_a_lavrar`. Sua ordem atual é corrente primeiro. `app/ponto/services/he_pendente_lavrado.py:330-348`.
+
+### Censo dos consumidores
+
+Abrevio `S` como `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py` e `P` como `app/folha/porta_export.py`.
+
+| Consumidor | Efeito da segunda competência |
+|---|---|
+| `_alvos` | É a origem do recorte. Deve produzir triplas distintas. `S:77-91` |
+| `competencias` | Já suporta várias competências. O conjunto ordenado serve à apresentação. `S:117,332` |
+| Vigia de abertos | Já percorre todas as tentativas abertas, inclusive de outros dias e competências. `P:1341-1353` |
+| Tentativa | UUID próprio por alvo. O UUID recebido pelo clique continua vinculado à sua tripla. `S:176-200` |
+| Trava | Já distingue schema, empresa e competência. `P:949-970` |
+| Unicidade diária | A chave contém competência e a restrição inclui chave, escopo, empresa e dia. As duas competências coexistem. `P:795-796,938-945`, `app/inteligencia/models.py:101-105` |
+| Contadores | Os próprios somam por alvo. Os da competência usam máximo por competência e depois somam competências. `S:277-293` |
+| Diagnóstico agregado | Listas de falhas e compartilhadas armazenam somente `emp.pk`. Flags guardam o último valor e declarações guardam IDs de empresas. A segunda competência exige identificação inequívoca do alvo. `S:171-174,264-312,361-385` |
+| `supra_juiz` | Tem seleção independente da anterior/corrente. Depende de `apurar_furos_diarios`. `app/ponto/management/commands/supra_juiz.py:80-91`, `app/config/crons.py:651,655` |
+| Tela | Consulta empresa/mês/ano explicitamente. `P:1428-1432` |
+| Placar | Mede a execução do cron pelo nome e escopo global `-`. `app/core/management/commands/pipeline_placar.py:112-140` |
+
+**Anterior primeiro:** é necessário ordenar todos os alvos anteriores antes dos correntes. Intercalar anterior/corrente por empresa permite que a corrente da primeira empresa consuma o tempo disponível antes da anterior das demais. O laço executa serialmente a ordem recebida. `S:176-254`.
+
+Uma interrupção depois de concluídas as anteriores preserva seus carimbos, pois cada conclusão é atômica e individual. Se a interrupção ocorrer antes, inexiste garantia de que todas amanheçam medidas. `P:1257-1283`.
+
+Há ainda uma limitação de alcance. Em 22/12, com a corrente em 01/2027, a anterior é 12/2026. A competência 11/2026 ainda pendente de TXT fica fora dessa seleção. `app/docs/CORTES.md:947`, `app/ponto/janelas.py:78`.
+
+## 4. Validade do carimbo durante o dia
+
+**O carimbo verde da manhã continua formalmente válido até a meia-noite, mesmo que seus insumos tenham mudado.** O leitor verifica dia, tripla, tentativa e resultado. `P:1382-1407`. [nao verificado]
+
+| Evento | Consequência |
+|---|---|
+| Virada do dia | Expira a medição anterior. `P:1382-1385` |
+| Novo pedido ou tentativa vigente | O verde anterior perde a autoridade. `P:1095-1123,1390-1398` | [nao verificado]
+| Batida registrada ou excluída | Aciona recálculo por evento. Invalidação geral do carimbo ausente no caminho localizado. `app/ponto/registro_batida.py:267-276,446` |
+| Decisão de HE | Aciona recálculo por evento e pode liberar colaborador depois da conferência. `app/ponto/portas/he.py:250`, `P:533` |
+| Recálculo | Pode alterar a lavratura usada na comparação. A porta continua julgando a fotografia diária. `app/ponto/services/fechamento.py:2228`, `P:1382-1407` |
+| Restauração de par-relâmpago | Invalidação explícita. Reabre a tentativa, encerra a antiga em curso e dispara medição após o commit. `app/ponto/services/par_relampago_na_lista.py:434-453,506` |
+| Deploy | Carimbo concluído segue elegível pela regra diária. Um processo morto pode produzir FALHA enquanto em curso. `P:1313-1329,1382-1407`, `bin/deploy.sh:103-117` |
+
+A lacuna de invalidar a foto após mudança no mesmo dia já possui registro próprio, PORTA-EXPORT-FOTO-NAO-INVALIDA. `app/docs/BACKLOG.md:2539`.
+
+Portanto, a parte (1) cumpre o objetivo de antecipar a medição quando esta termina e permanece válida pelo contrato atual. A atualidade dos números no instante do clique permanece sujeita à lacuna registrada. `P:1448-1462`, `app/docs/BACKLOG.md:2539`.
+
+## 5. Item (2) — Uma execução por competência
+
+**A interface disponível de `medir` não permite fornecer o resultado compartilhado.** O comando chama `medir(emp, mes, ano)`, que internamente executa o contador integral. `S:254`, `P:374,693`.
+
+A mudança limpa requer uma entrada explícita para compartilhar a medição ou outra composição da autoridade existente. Isso alcança `porta_export.py` e, consequentemente, espera o grupo (b). `app/docs/CORTES.md:1012`.
+
+Existem duas dificuldades para preservar o veredito literal.
+
+1. **Instante.** Cada chamada de `medir` captura seu próprio `agora`, empregado no espelho e no cartão x TXT. Compartilhar um resultado entre chamadas altera o instante observado pelas empresas posteriores. `P:379,540,547,693`.
+2. **Falhas transitórias.** Hoje, uma empresa pode receber `None` no contador e a seguinte obter zero. O código transforma `None` em FALHOU e segue para a próxima empresa. Compartilhar a primeira resposta propagaria a falha. Compartilhar zero poderia suprimir uma falha que hoje apareceria depois. `P:691-713,779-780,1243-1246`, `S:271-274`.
+
+A agregação atual usa especificamente o **maior** valor observado para cada competência, contemplando variação entre instantes. Uma execução única só garante igualdade entre os consumidores do resultado compartilhado. A equivalência com as várias observações atuais permanece por demonstrar. `S:285-291`.
+
+O corte precisa definir o instante da rodada e a política de falha compartilhada antes da construção. `app/docs/CORTES.md:1011,1013`.
+
+## 6. Corredor da manhã
+
+Há três divergências entre a pergunta e a cópia.
+
+- O selo é o **último elo** da corrente declarada. `app/config/crons.py:1933-1936`.
+- A duração gravada é **934 s**, em arquivo datado de 12/12. O valor de 1170 s está [nao verificado]. `app/config/crons_duracao.json:87,127`.
+- O orçamento regula o prazo para aguardar o carimbo do gatilho. O executor chama `cron_run.sh`, cujo comando roda diretamente. Timeout próprio de 1170 s está [nao verificado]. `app/config/orcamento_cron.py:45-50`, `bin/encadeado.sh:89-108`, `bin/cron_run.sh:11`.
+
+### Orçamento calculado pela cópia
+
+Cálculo estático com a última empresa do cartório às 07:22, duração de 87 s, folga de 300 s e soma dos elos declarados. `app/config/crons.py:671`, `app/config/crons_duracao.json:66`, `app/config/orcamento_cron.py:8,32-50`.
+
+| Elo ou marco | Duração orçada | Término orçado |
+|---|---:|---:|
+| Último cartório + folga | 387 s | 07:28:27 |
+| `lavrar_he_pendente` | 3284 s | 08:27:20 |
+| `vigiar_fio_morto` | 375 s | 08:38:33 |
+| `vigia_pareador_celula` | 30 s | 08:40:45 |
+| `lavrar_cxr_do_motor` | 1053 s | 08:58:18 |
+| `selo_leitores_no_mesmo_numero` | 934 s | 09:13:52 |
+| Selo com acréscimo integral de 21 min | 2194 s | **09:34:52** |
+
+Fontes dos elos e durações: `app/config/crons.py:1647-1936`, `app/config/crons_duracao.json:9-123`.
+
+**Resultado:** o acréscimo excede em 1260 s o orçamento atual do próprio selo. Elos posteriores afetados diretamente pelo encadeamento são zero. A sobreposição com os disparos de 09:05 e, nas segundas-feiras, 09:06 já aparece no orçamento original. `app/config/crons.py:698,795`.
+
+O contrato que exige o término de `vigiar_fio_morto` antes do placar das 08:40 permanece satisfeito se o aumento ocorrer somente no selo final. O teste geral de sobreposição examina disparos de horário fixo. `app/chamados/tests/test_contract_crons.py:324-374`, `app/config/orcamento_cron.py:67-81`.
+
+A referência à corrente das 06:28 está no aval anterior, mas a declaração viva é 06:27, 07:10 e 07:22. `app/docs/CORTES.md:947`, `app/config/crons.py:671`.
+
+Trava de 05:20 a 07:30 [nao verificado]. A guarda de horário localizada para Codex é de 06:00 a 07:30. `bin/codex_pergunta.sh:777`.
+
+O custo real após o cb1, a economia da parte (2) e a contenda efetiva do corredor estão [nao verificado].
+
+## 7. Censo para o brief e RED
+
+### Leitores e escritores
+
+| Parte | Sítio | Papel |
+|---|---|---|
+| 1 | `S:77-91` | Seleção dos alvos |
+| 1 | `app/folha/export.py:668` | Juiz de TXT vigente |
+| 1 | `app/ponto/janelas.py:72-84` | Juiz das janelas |
+| 1 | `P:1095,1206,1257` | Escritores da tentativa |
+| 1 | `P:784` | Escritor do carimbo |
+| 1 | `S:31-61` | Escrita do retrato de HE, protegida pelo K6 |
+| 1 | `P:824,1367,1448` | Leitores da porta |
+| 1 | `app/folha/views.py:161,323,395` | Consumidores da tela e do clique |
+| 1 | `bin/cron_run.sh:13,25` | Escritores da duração e conclusão do cron |
+| 1 | `app/core/recusa_critica.py:133`, `bin/recusa_estado.py:60` | Leitores das falhas da porta |
+| 2 | `P:374,693,779` | Medição e composição do resultado |
+| 2 | `app/relatorios/management/commands/cartao_x_txt_divergentes.py:26-76` | Contador da competência |
+| 2 | `app/folha/export.py:879` | Classificação da elegibilidade |
+| 2 | `app/relatorios/pdf_espelho.py:314` | Leitor do cartão |
+| 2 | `app/relatorios/cartao_pela_celula.py:207` | Comparador |
+| 2 | `bin/placar_code.sh:330` | Consumidor independente do contador |
+
+### Casos RED
+
+**`test_porta_sem_beco_cron.py:24-35`**
+
+- Preservar um único elo, universo por `em_rollout`, estágio e dependências.
+- Estender o teste de seleção efetiva em `app/folha/tests/test_porta_sem_beco.py:292` para anterior sem TXT, anterior com TXT vigente, TXT invalidado, virada de ano, cortes diferentes e empresa fora do rollout.
+- Provar todas as anteriores concluídas antes da primeira corrente e preservação após interrupção.
+
+**`test_selo_leitores_no_mesmo_numero.py:171-241`**
+
+- Duas competências para a mesma empresa, soma das falhas próprias e contagem única das falhas de cada competência.
+- Compartilhada em uma competência e medida na outra.
+- Resultado zero, divergente e `None`, inclusive quando o resultado muda entre duas observações da mesma competência.
+- Contagem das chamadas reais e prova da política temporal autorizada. O dublê atual devolve resultados por empresa, em `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:130`.
+
+**`test_contract_crons.py:324-374`**
+
+- Orçamento real do corredor com as duas competências.
+- Preservação dos prazos existentes e comprovação da conclusão do selo dentro do orçamento medido.
+
+**`test_porta_do_export.py:581-627`**
+
+- Dois carimbos válidos coexistentes em uma empresa.
+- Carimbo ausente, de ontem, de outra competência ou com medição falha continua recusando o TXT.
+- A view continua conferindo antes de montar o TXT.
+- A medição mantém sua autoridade única.
+
+Execução dos testes, tempo antes/depois do clique e prova em sombra [nao verificado]. [nao verificado]
+
+**Parecer final:** cabe na obra de origem. A abertura técnica fica pendente da confirmação do corredor e da resolução da equivalência temporal do item (2). O item (1) tem autoridades suficientes para um brief próprio, sujeito ao custo medido antes da construção. `app/docs/BACKLOG.md:2541`, `app/docs/CORTES.md:1012-1016`.
 
 ## 22/12 02:12 · sessao 35127ec9d5c7 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -2525,68 +2721,4 @@ Movimento financeiro efetivo, alteração de competência exportada e registros 
 
 **Destino final:** pelo teto de voltas, cabe retirar o saldo bloqueado do grupo (a) e certificar o grupo (b), conforme `CLAUDE.md:231-233` e `app/docs/CORTES.md:928`. A volta inteira da junção estava rodando no momento do anexo. Seu resultado permanece [nao verificado]. (`x_5_volta.txt:1`)
 
-## 22/12 01:12 · sessao a60dc5e69fd1 · - · - · origem=Ronald (tmux)
-
-## Pontualidade — 6 sítios confirmados
-
-Os seis registros correspondem a uma única função produtiva, `MotorBase._julgar_pontualidade`. A troca constitui uma fatia de J−6 e B1−6 ocorrências. As referências antigas de x4 avançaram 65 linhas. O diff histórico do corpo da função permanece [nao verificado]. `app/ponto/motor_calculo_v2.py:2330-2551`, `app/ponto/tests/test_contract_no_batida_date.py:305-306`, `app/core/tests/test_medida_turno_do_par.py:223,281`.
-
-| Sítio atual (antigo) | Decisão e efeito | Veredito |
-|---|---|---|
-| `motor_calculo_v2.py:2371` (2306) | Escolhe os marcos DNA pelo dia de `e`, entrada eventualmente recortada pela janela HE. Pode obter horário ou cadastro do vizinho. | Ler marcos do dia da entrada crua, julgado por T1. |
-| `:2411` (2346) | Constrói entrada prevista pela data de `e`, determinando distância, gate T8 e atraso. | Ancorar hora no dia julgado. |
-| `:2436` (2371) | Entrega dia civil de `e` ao alinhamento que identifica retorno da pausa. Pode cobrar retorno como cabeça da jornada. | Entregar dia julgado ao mesmo alinhamento. |
-| `:2516` (2451) | Se turno cruza e a entrada crua precede `hf`, escolhe a véspera como início previsto. | Ler dia julgado, independentemente da hora. |
-| `:2518` (2453) | Outra alternativa do mesmo predicado, escolhendo início civil. | Ler dia julgado. |
-| `:2528` (2463) | Para turno previsto sem virada, escolhe dia civil da entrada crua para ancorar saída. | Ler dia julgado. |
-
-Nos três últimos sítios, preservar a geometria da saída prevista, que avança um dia quando a autoridade `turno_cruza_meia_noite` responde verdadeiro, inclusive quando início e fim coincidem. A escolha do dia de início nos três ramos é dívida J. `app/ponto/motor_calculo_v2.py:2490-2531`, `app/escala/servico_jornada.py:104-111`.
-
-### Juiz e leitores
-
-O mensal já entrega `dia_jornada` a `calcular_periodo`, mas os chamadores comercial e 12x36 não o transportam até `_julgar_pontualidade`. O mapa interno existente é por instante de marcas gravadas `E`. A autoridade por PK é `dia_das_batidas`. A ausência de resposta exige desconhecimento declarado, sem data civil inventada nem trava do TXT. `app/ponto/motor_calculo_v2.py:988-999,2721-2722,2807-2809,3671,3925-3936`, `app/ponto/turnos.py:3027-3054`, `app/docs/CORTES.md:934`.
-
-Os seis locais escrevem indiretamente atraso, antecipada, alertas e acusação CADASTRO × REALIDADE. O73 e L-093 ainda podem retirar pontas internas, zerar e ratear valores. Consumidores conferidos `motor_calculo_v2.py:2315-2328,2535-2551,3022-3077,374`, `app/ponto/services/fechamento.py:1265-1269`, `app/ponto/services/dia_pago.py:291-298`, `app/ponto/services/espelho.py:117`, `app/folha/export.py:400-416`.
-
-Há precedente de ancoragem correta já implementado em `app/ponto/calculador/alimentacao.py:285-325` e `app/ponto/calculador/regras.py:251-262`.
-
-### Matriz pela regra
-
-D é o dia de início julgado.
-
-| Sítio | Cadastro e batidas | Dia, valor esperado e controle |
-|---|---|---|
-| 2371 | 12x36 CLT D 23:50–11:50, pausa04–05, E(D+1)00:20 S04 E05 S11:50, DNA D+1 distinto | D; previsto660, trabalho630, pausa60, atraso30, HE0, intra0, noturno251,43. Observar consulta do DNA de D. |
-| 2411 | 12x36 19–07, pausa23–00. E(D+1)00:30 S07; alternativa E02:30 S07 | D. Trabalho390/270, atraso270/390 pelo teto, antecipada0, CxR0. Controle sem intervalo declarado 21–03, E00:30 S03, T150/A0. |
-| 2436 | D21–07 partido, pausa00–03, E21 S00 E03 S07 | D, T420, A/SA0; ida às 00 e volta às 03 são pontas internas. Com entrada21:30, T390/A30. |
-| 2516 | D−1 com turno já encerrado, cadastro noturno 18:59–07, E(D)05:52 S18 | Nova jornada de D, marco previsto da saída D+1 07. Trabalho bruto728; pausa, FT e rubricas definitivas [nao verificado]. Controle legítimo E(D+1)00:20 S07:50 em turno D23:50–07:50 continua D. |
-| 2518 | 12x36 19–07, E18:51 S07:04 E07:32 S07:43, quando continuidade da cauda confirmada pelo juiz | A cauda pertence a D e o marco de saída é D+1 07. Com janela HE, autorização e demais condições, o valor segue L-097. Controle contra puxar automaticamente nova jornada após plantão fechado, caso col627 do anexo x3. Julgamento contemporâneo dessa geometria [nao verificado]. |
-| 2528 | Comercial 08–17, pausa12–13, E08 S12 E13 S(D+1)00:10 | D, trabalho910 se HE autorizada/desligada, A/SA0. Marco da saída D17. Teto pode esconder erro bruto, portanto verificar a âncora diretamente. |
-
-Fundamentos `app/docs/LEIS.md:71,75,79-82,85-86,113,117-122,155,693-694`, CLT art.58 §1 documentado em `motor_calculo_v2.py:48-69`. Os casos I27 estão escritos em `app/ponto/tests/test_o280_bateria_da_lei.py:4244-4347`; caso da cauda em `:5133-5185`; caso col616 em `app/ponto/turnos.py:258-284`. Execução atual [nao verificado].
-
-### Cruzamento com as curas
-
-Para todos os seis, a cura x7 compartilha os chamadores `MotorComercial.calcular_periodo` e `Motor12x36ComEscala.calcular_periodo` via super. Não compartilha o trecho de causa. A pausa modifica trabalhado e noturno antes da pontualidade, a qual lê pontas e marcos. `motor_calculo_v2.py:2114-2128,3126-3169,3593-3626,3671,3925-3936`.
-
-A cura x8 consome as pontas que os seis produzem, após O73, junto do trabalho real. É dependência de significado da 8069, com sítio aritmético separado. `motor_calculo_v2.py:1335-1345,2535-2551,3022-3077,3548,3882`, `app/ponto/calculador/regras.py:274-285`.
-
-Ordem proposta vinculada aos cortes: descanso primeiro, teto depois, DIA pelo portão, retirada do default, retirada da herança, função de pontualidade. `app/docs/BACKLOG.md:2940,1774`, `app/docs/CORTES.md:934,942`. Preservar os dois REDs nominais de descanso do anexo x7, RED de BATIDA por duração com T470/P480/A10/I20 do anexo x8 e I27a–g antes/depois. Impacto contemporâneo [nao verificado].
-
-### Obras em voo
-
-- DIA jga6: interseção textual nos registros de catraca e semântica na alimentação do calculador que lê o mapa por identidade. `app/ponto/tests/test_contract_no_batida_date.py:305-306`, `app/core/tests/test_medida_turno_do_par.py:281`, `app/ponto/calculador/alimentacao.py:285-325`.
-- O121: dependência de significado da apuração e dos eventos de recálculo que produzem as novas pontas. `app/ponto/services/fechamento.py:991,1265-1269,2207,2228,2334,2357`. Hunches em voo efetivos [nao verificado].
-- SELOS e LOTE: conflito concreto com estes seis lugares [nao verificado].
-
-### Medição
-
-Todos os pontos recebem `entrada`, `saida`, `periodo`, `e`. Nos três primeiros `e` é efetiva; nos dois ramos noturnos finais foi redefinida como entrada crua em `:2512`. Comparar o dia da expressão inteira de `:2516`, incluindo a subtração de um dia. Os ramos `:2516`, `:2518` e `:2528` são mutuamente exclusivos. `motor_calculo_v2.py:2330-2531`.
-
-Sonda observacional pode contar passagens, pessoas, períodos, dias afetados e minutos expostos. Diferença monetária exige executar as funções reais com a leitura candidata, pois L-084, O73 e L-093 podem ocultar ou redistribuir o efeito. Não somar exposições de seis linhas como incidências independentes. Identidade PK perdida ou instante ambíguo exige contagem de erro. `motor_calculo_v2.py:2315-2328,2535-2551,3022-3077`, `app/ponto/turnos.py:3043-3054`.
-
-Perguntas de lei novas nas seis ocorrências **0**. A questão distinta sobre FT no dia misto do teto segue registrada, com zero dias mistos em 950 dias carimbados na medida anterior. `app/docs/BACKLOG.md:2945`.
-
-Nenhum arquivo escrito ou modificado. Banco, logs e execução de testes [nao verificado]. [nao verificado]
-
-_6363 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6364 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
