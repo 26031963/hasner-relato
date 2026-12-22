@@ -1,7 +1,84 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 02:05** · publicado em **22/12/2026 02:05** (UTC-3)
+> Ultima resposta processada: **22/12/2026 02:07** · publicado em **22/12/2026 02:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 02:07 · sessao f81608269de5 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO, rodar suite Django e DIFF 11/12 na sombra, depois opus final | onde: app/ponto/motor_calculo_v2.py:1153
+
+LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:1153 e app/ponto/calculador/periodo.py:630, testemunha=app/escala/alimentacao.py:282 e app/ponto/juiz_batida.py:153, RED=app/ponto/tests/test_teto_pausa_batida.py:264,355,363,449, quem-mais-le=app/ponto/calculador/regras.py:235 e app/ponto/calculador/alimentacao.py:332, juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12)
+
+## 1. Cura
+
+- **D1 — Cauda.** Retiradas as duas guardas de cauda. A elegibilidade continua exigindo pausa batida e descontada. `app/ponto/motor_calculo_v2.py:1162`.
+- **D2 — Geradora.** A geradora nula aceita o vínculo vigente recebido pelo motor. A geradora preenchida e diferente continua recusada. O teste consulta o juiz existente para resolver o vínculo vigente. `app/ponto/motor_calculo_v2.py:1188`, `app/ponto/tests/test_teto_pausa_batida.py:449`.
+- **D3 — Releitura.** O trabalhado original fica guardado no período antes da primeira reescrita. As releituras seguintes usam esse valor no teto. `app/ponto/calculador/periodo.py:634,833`.
+
+## 2. RED primeiro e resultado posterior
+
+Valores em minutos, medidos em memória pelas funções reais de cálculo.
+
+T = `app/ponto/tests/test_teto_pausa_batida.py`.
+
+| Caso | Antes | Depois | Dedução | Teste | [nao verificado]
+|---|---:|---:|---:|---|
+| Cauda batida, 19:40–07:20 | 40 | 20 | 60 | T:355 |
+| Molde medido, 19:29–07:54 | 29 | 0 | 60 | T:363 |
+| Cauda sem pausa batida, com atraso | 20 | 20 | 0 | T:370 |
+| Geradora nula | 30 | 10 | 60 | T:449 |
+| Geradora de outro vínculo | 30 | 30 | 0 | T:463 |
+| Caso 14, segunda releitura | 390 | 330 | 0 | T:264 |
+
+No caso 14, ambas as releituras passaram a devolver 330. T:189,264.
+
+### Rubricas dos dias de cauda
+
+Valores iguais antes e depois da correção, na base da cópia e no ensaio com as três portas. T:195.
+
+| Caso | 0243 | 0025 | HE |
+|---|---:|---:|---:|
+| Cauda batida | 0 | 411,428571 | 0 |
+| Molde medido, CCT | 0 | 359 | 0 |
+| Cauda sem pausa batida | 60 | 480 | 0 |
+
+Identidade com a main de produção [nao verificado].
+
+## 3. Mutantes
+
+Todos os mutantes abaixo produziram falhas numéricas no ensaio em memória.
+
+| Mutante | Teste que morde | Mutado → esperado | [nao verificado]
+|---|---|---|
+| Repor as duas exclusões de cauda no motor:1162 | T:355 e :363 | 40 → 20 e 29 → 0 |
+| Exigir geradora igual a `ec.pk` no motor:1188 | T:449 | 30 → 10 |
+| Aceitar geradora de outro vínculo no motor:1188 | T:463 | 10 → 30 |
+| Ler `p.minutos_trabalhados` reescrito em periodo.py:639 | T:264 | 390 → 330 |
+| Retirar as exigências de desconto positivo e de intervalos reconhecidos no motor:1162 | T:370 | 0 → 20 |
+
+Mutantes executados em memória. Certificação RED-CERTO pelo Code [nao verificado].
+
+## 4. Execução
+
+- **89 testes verdes em memória**, sendo 14 do predicado, quatro da matriz focal e 71 unidades ou selos anteriores. A matriz focal recebeu objetos sintéticos no lugar do cadastro ORM e executou o cálculo real do período, `rubricas_por_dia` e `reler`. T:152,390. [nao verificado]
+- AST dos três arquivos e `git diff --check` sem erros. Confirmada identidade textual do motor fora de `_pausa_duracao_para_teto`. `app/ponto/motor_calculo_v2.py:1153`.
+- Runner Django tentado antes e depois da cura. Falhou no import de `django.core`, antes da coleta dos testes. `app/manage.py:11`.
+
+A suíte Django, a contagem de queries, a execução mensal integrada e o portão das competências 11/12 permanecem [nao verificado]. [nao verificado]
+
+## 5. Escopo da entrega
+
+Somente os três arquivos autorizados foram editados.
+
+- `app/ponto/motor_calculo_v2.py:1153`
+- `app/ponto/calculador/periodo.py:630`
+- `app/ponto/tests/test_teto_pausa_batida.py:152`
+
+PROCUREI: `_pausa_duracao_para_teto`, `_pontas_parcial`, `vinculo_do_dia`, `_trab_teto_motor` e os leitores da dedução.
+
+OMITI: execução integrada por indisponibilidade de Django e DIFF por ausência de acesso autorizado ao banco [nao verificado].
+
+ATALHO: nenhum na cura. Medições locais com infraestrutura substituída em memória, sujeitas à certificação do Code e do opus.
 
 ## 22/12 02:05 · sessao d202e2a51cf2 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -2522,29 +2599,4 @@ Uma sonda sobre a cópia atual pode medir divergências de atribuição e minuto
 
 As 31 ocorrências indecidíveis do anexo x_3 são pendências de fato documentadas, com cadastro e ata ausentes. As regras candidatas L-085, L-087, L-088, L-099, L-115 e L-132 respondem às classes após a conferência factual. `app/docs/LEIS.md:119,121-124,155,158`. Contagem contemporânea e resultado da sonda [nao verificado].
 
-## 22/12 01:11 · sessao b56e5022abf7 · - · - · origem=Ronald (tmux)
-
-**6 lugares confirmados**, todos com chamadores na apuração produtiva. Quatro construções pelo agrupamento de função, após a entrada única do juiz e as duas fatias isoladas de `calcular_mes`. `app/ponto/tests/test_contract_no_batida_date.py:299-304`, `app/docs/CORTES.md:934`.
-
-| Lugar atual | Linha do laudo | Veredito |
-|---|---:|---|
-| `_periodos_pelo_marco`, M:631 | 626 | Selecionar atas pelo dia julgado das PKs |
-| `_periodos_pelo_marco`, M:739 | 734 | Retirar substituição civil de períodos |
-| `_periodos_pelo_marco`, M:740 | 735 | Retirar substituição civil de intervalos |
-| `_dia_do_turno_do_par`, M:1055 | 1054 | Consumir resposta julgada, inclusive na janela |
-| `_previsto_do_dia`, M:1400 | 1399 | Receber dia da jornada explicitamente |
-| `_intervalo_descontado_no_dia`, M:1486 | 1485 | Receber dia da jornada explicitamente |
-
-M = `app/ponto/motor_calculo_v2.py`. A comparação comportamental exata com os commits anteriores permanece [nao verificado].
-
-**Achados adicionais**
-
-- O mapa atual guarda somente batidas de tipo gravado E, por timestamp, enquanto o juiz canônico responde por PK, inclusive marcas sem turno reclamante. `M:988-999`, `app/ponto/turnos.py:3027-3054,3105-3114`.
-- A REV1 já fornece `dia_jornada` para o feriado mensal. A janela e o cálculo avulso ainda dependem de M:1055. `M:1720-1738,3175,3630`.
-- M:1400 e M:1486 recebem instantes efetivos após a aplicação da janela, além de datas já julgadas. A transmissão deve preservar a identidade do período original. `M:3144,3214,3219,3354,3611,3649-3650`.
-- A cura do teto chama diretamente M:1400 e compartilha sua aritmética com o calculador. `M:1319,1335-1345`, `app/ponto/calculador/regras.py:115,129-136`.
-- A cura do descanso consome a geometria e os intervalos produzidos pelos outros lugares. `M:2114-2128,3126-3169,3593-3626`. As duas curas ficam separadas da troca do dia, conforme a restrição do corte. `app/docs/CORTES.md:934,942`.
-
-Os REDs, casos pela regra, leitores, detalhes das interferências e informações para instrumentação da sonda foram encaminhados ao agente principal. Contagens financeiras por lugar e execução dinâmica permanecem [nao verificado]. Nenhum arquivo alterado.
-
-_6361 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6362 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
