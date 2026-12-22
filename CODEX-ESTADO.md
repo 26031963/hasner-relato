@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 13:19** · publicado em **22/12/2026 13:20** (UTC-3)
+> Ultima resposta processada: **22/12/2026 13:30** · publicado em **22/12/2026 13:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 13:30 · sessao 95a29a40e0c7 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
+
+RESUMO: achado | proximo: rodar RED, suite e mutante | onde: app/chamados/tests/test_o199_botao_da_folga.py:516
+
+**D1 — Confirmada.** A fixture criava o DNA sem ata. Os leitores extraem os marcos das lâmpadas lavradas e se abstêm quando a régua está vazia (`app/escala/services/leitor_celula.py:523`, `:548` e `app/chamados/services/materializacao.py:522`, `:540`).
+
+**D2 — Corrigida.** A fixture agora chama `lavrar_veredito` com as quatro lâmpadas do DNA, seguindo os testes existentes (`app/chamados/tests/test_o199_botao_da_folga.py:521`, `:528` e `app/chamados/tests/test_hx_crivo_relogio.py:60`).
+
+**D3 — Conferida.** O teste do TXT vigente também usa a fixture e conserva todas as suas asserções, inclusive a declaração de folga e a preservação do hash (`app/chamados/tests/test_o199_botao_da_folga.py:211`). O resultado da execução está [nao verificado].
+
+**RED-CERTO**
+
+Na BASE, o anexo x_2 registra os dois subtestes vermelhos. Após a correção, esperam-se os três motivos originais — `marco oposto`, `default do relogio` e `retratada` (`app/chamados/tests/test_o199_botao_da_folga.py:539`). Verde [nao verificado].
+
+**MUTANTE**
+
+Liberar toda resposta `invalida` deverá derrubar os três subtestes na asserção `assertFalse` da linha 553. Diff conferido com `git apply --check`, sem aplicação.
+
+```diff
+--- a/app/chamados/services/fio.py
++++ b/app/chamados/services/fio.py
+@@ -488,7 +488,7 @@
+ 
+         # F6 continua permitindo o toque de horário. Para a folga, o estado
+         # bloqueada_competencia é o veto do ato individual da O121.
+-        return _e_aceite_de_folga(pergunta) == (estado == 'invalida')
++        return estado == 'invalida' or not _e_aceite_de_folga(pergunta)
+     return True
+ 
+ 
+```
+
+**LEI-AKITA** juizes novos=0 | padrao=Single Writer Principle (`app/chamados/tests/test_o199_botao_da_folga.py:529`).
+
+Validação estática concluída. AST e `git diff --check` passaram. Diff restrito ao ajudante `_celula_com_marcos`, com sete inserções e uma remoção. Execução com banco e morte do mutante [nao verificado].
 
 ## 22/12 13:19 · sessao 742a52ef1c5b · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
 
@@ -3455,46 +3491,4 @@ except Exception as exc:
 
 Script entregue em texto. Execução em produção e resultados dos dois casos [nao verificado].
 
-## 22/12 12:06 · sessao c867c03202f4 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-RESUMO: verde | proximo: certificacao pelo Code e opus verificador na VM vazia | onde: bin/tests/test_suite_pouso_na_pista.sh:1126
-
-## Inventário e tempo
-
-| Medida | Antes | Depois |
-|---|---:|---:|
-| Casos verdes | 53 | 53 |
-| Mutantes mortos | 65 | 65 |
-| Tempo local | 254,84 s | **86,59 s** |
-| Rc | 0 | 0 |
-
-Inventário original na BASE, linhas 879-888 e 1034-1216. Inventário entregue em `bin/tests/test_suite_pouso_na_pista.sh:976,1181,1404`.
-
-- Referência fornecida pelo anexo x_2, 239 s.
-- Medição local com quatro núcleos disponíveis. Carga de um minuto antes da cura, 4,48 → 15,41. Depois da cura, 12,72 → 7,58.
-- Economia local medida de 168,25 s. Cumprimento na VM vazia [nao verificado].
-
-## Cura
-
-- Até quatro trabalhadores, com fixture, HOME, TMPDIR e resultados próprios (`:109-144,1112-1143`).
-- Conferência de nomes, cardinalidade, vereditos individuais e rc dos trabalhadores (`:1117-1175,1404`).
-- Certificador original restaurado por unidade. Os 12 mutantes posteriores a `sha_do_log_ignorado` morreram pelo critério original (`:144,987-996,1350-1404`).
-- Guarda subreaper responsável pela coleta dos descendentes e limpeza da raiz (`:12-99`).
-
-## RED do próprio selo
-
-Mutações executadas em cópias temporárias descartadas.
-
-| Mutante introduzido | Resultado | Onde |
-|---|---|---|
-| Trocar o rc esperado de `caso_rota` de 0 para 99 | Rc 1, caso vermelho | `:479` |
-| Retornar antes de lançar `caso_rota` | Rc 1, 52 vereditos de 53 | `:1130` |
-| Matar o trabalhador com SIGKILL após publicar seu veredito | Rc 1, trabalhador rc 137 | `:1142` |
-
-**Limpeza medida:** SIGTERM, rc 143, 16 descendentes observados. SIGKILL, rc -9, 13 descendentes observados. Ambas terminaram com zero descendentes observados vivos e zero pastas temporárias restantes (`:12-99`).
-
-Diff restrito a `bin/tests/test_suite_pouso_na_pista.sh`. `bash -n` e `git diff --check` passaram. HEAD permaneceu na BASE informada.
-
-LEI-AKITA: origem=bin/tests/test_suite_pouso_na_pista.sh:976,1181, testemunha=conferencia dos vereditos:1146, RED=falha/omissao/morte do trabalhador, quem-mais-le=bin/suite_impacto_host.sh:46-59, bin/volta_intermediaria.sh:16-32, bin/regua.sh:138-146, juizes novos=0, padrao=test_suite_motivo.sh:28-50 e test_codex_n_vagas.sh:31-111.
-
-_6501 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6502 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
