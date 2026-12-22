@@ -1,7 +1,68 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 05:01** · publicado em **22/12/2026 05:01** (UTC-3)
+> Ultima resposta processada: **22/12/2026 05:02** · publicado em **22/12/2026 05:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 05:02 · sessao 4be11da373a4 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED e mutantes, seguido do verificador | onde: bin/tests/test_censo_antes_da_vaga.sh:216
+
+## Cura
+
+- **D1:** aceita `rc=0` ou `0` como primeiro token da primeira linha. (`bin/tests/test_censo_antes_da_vaga.sh:216`)
+- **D2:** compara as árvores fora de `app/docs/`, preservando a conferência de caminhos, blobs e modos. (`bin/tests/test_censo_antes_da_vaga.sh:224`)
+- **D3:** aceita o formato cb1c, vinculando o `deploy ok` do recibo ao SHA completo do pouso. (`bin/tests/test_censo_antes_da_vaga.sh:302`)
+
+## RED antes e depois
+
+| Execução | Resultado |
+|---|---|
+| Antes da cura | rc 2. `certificado()` devolveu vazio em vez do SHA do pouso. | [nao verificado]
+| Depois da cura | rc 3, `SO_CASOS falhas=0`. |
+| `bash -n` | rc 0. |
+
+A fixture com os recibos reais também exercitou a cadeia de lotes com famílias simuladas. Foram observadas 16 passagens de famílias e 168 mutantes cobertos pela prova na volta intermediária. (`bin/tests/test_censo_antes_da_vaga.sh:768-782`)
+
+## Mutantes novos
+
+Todos produziram VERMELHO por asserção na execução local.
+
+| Mutante | Testemunha |
+|---|---|
+| `rc-prefixo` | Aceitar qualquer token iniciado por `rc=`. |
+| `rc-zero-puro` | Recusar os formatos verdes com texto adicional. |
+| `arvore-ignora-tudo` | Aceitar byte, modo, adição ou remoção fora de `app/docs/`, independentemente no host e na inteira. |
+| `arvore-inteira` | Recusar o pouso cuja diferença é exclusivamente documental. | [nao verificado]
+| `rc-segunda-linha` | Aceitar verde após primeira linha vazia. | [nao verificado]
+| `rc-sem-verde` | Aceitar recibo vazio. | [nao verificado]
+| `deploy-so-relato` | Recusar o formato real do cb1c. | [nao verificado]
+| `deploy-sem-recibo` | Aceitar deploy ausente ou vinculado ao SHA errado. | [nao verificado]
+
+(`bin/tests/test_censo_antes_da_vaga.sh:681-703`)
+
+## Conferência D3 contra x_5
+
+| Formato | Resultado |
+|---|---|
+| Sufixos dos logs | Compatíveis. `volta.out` e `suite.log` são reconhecidos. (`:232-243`) | [nao verificado]
+| `SELOS HOST: 143 verde(s)` | Compatível. (`:246-261`) | [nao verificado]
+| `CERTIFICA sha=...` | Compatível. (`:315-321`) |
+| RELATO com hora e merge | Compatível. (`:279-288`) |
+| `deploy ok` | Divergência corrigida. No cb1c consta no `r.rc` do pouso. (`:302-313`) | [nao verificado]
+
+Referências da tabela em `bin/tests/test_censo_antes_da_vaga.sh`.
+
+## Escopo
+
+Somente o arquivo autorizado foi alterado. HEAD continua na base informada. O inventário mantém as 168 declarações históricas (`:2936` em diante) e o teto permanece em 420 s (`bin/suite_impacto_host.sh:28`).
+
+Selo integral, bateria de host e tempo real de execução não medidos [nao verificado]. Certificação pendente pelo Code e pelo opus verificador.
+
+LEI-AKITA: origem=bin/tests/test_censo_antes_da_vaga.sh:216, testemunha=bin/rc_sem_colher.py:314 e recibos x_5, RED=bin/tests/test_censo_antes_da_vaga.sh:603, quem-mais-le=bin/tests/test_censo_antes_da_vaga.sh:326, juizes novos=0, padrao=Architecture Conformance Test (armadilha: selar a FORMA e nao o SIGNIFICADO)
+
+Padrão registrado em `app/docs/GLOSSARIO.md:15`.
+
+Perguntas de lei: 0.
 
 ## 22/12 05:01 · sessao 5f7414e5bcf7 · - · - · origem=Ronald (tmux)
 
@@ -2778,18 +2839,4 @@ def main():
 
    A situação efetiva das competências e empresas no banco permanece [nao verificado].
 
-## 22/12 03:46 · sessao 68b8bbd96f7f · - · - · origem=Ronald (tmux)
-
-**Cadeia confirmada, com três ressalvas.**
-
-- A absorção de saída perto do marco de intervalo independe da classificação do dia. O95 exige última batida do tipo S absorvida, posterior estrita no universo apurável, duração plausível e par não degenerado. `app/ponto/turnos.py:1141-1173,1363-1383`.
-- A competência 11 com corte 21 inclui batidas até 21/11 às 23:59:59. O anexo demonstra que existe batida posterior fora da fatia, mas sua primeira ocorrência está [nao verificado]. `app/ponto/janelas.py:9-33`, `app/ponto/services/fechamento.py:868-870`.
-- O defeito também pode ocorrer na borda interna de vínculo devido ao recorte da fatia. No último dia contratual sem marca apurável posterior, O95 continua corretamente em aberto. O crédito BO-B pode recuperar minutos trabalhados em períodos normais, mas exclui `periodos_ft`. A perda financeira generalizada exige medição. `app/ponto/services/fechamento.py:278-333,393-418`, `app/ponto/motor_calculo_v2.py:2844-2925`.
-
-**Menor passagem da cura.** O carregador histórico já fornece a última marca a `_turnos_do_colab_puro`, que a entrega ao pareador. `app/ponto/turnos.py:3224-3225,1958-1961`. A porta comum do fechamento e espelho possui o colaborador, mas recebe batidas recortadas. Pode alimentar um provedor preguiçoso compartilhado pelas fatias, usando `batidas_apuraveis` e preservando a geometria. `app/ponto/services/fechamento.py:167,252-256,356,413,991-993`, `app/ponto/turnos.py:2992-3024`.
-
-Para passagem explícita pelo parâmetro existente, o ponto indispensável sob aval é **`app/ponto/motor_calculo_v2.py:556-559`**. A porta auxiliar de atribuição do dia exige coerência também em `app/ponto/motor_calculo_v2.py:986` e `app/ponto/turnos.py:1526,1544`. O motor não possui hoje alimentação desse fato.
-
-**Exportadas.** O modo `somente_leitura=True, lavrar_dias_pagos=False, calcular_devido=True` deriva em memória inclusive na 09 guardada. Em futura escrita, o código permite recálculo em exportadas e publica Pauta DP quando os campos mudam, preservando o TXT anterior. A guarda temporária da 09 veta escrita nas empresas que efetivamente exportaram. `app/ponto/services/fechamento.py:22-46,613-624,648-672,699-717,744-810,1371-1443,1547-1549`. A efetiva situação de exportação por empresa está [nao verificado].
-
-_6395 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6396 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
