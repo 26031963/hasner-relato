@@ -1,7 +1,124 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 05:31** · publicado em **22/12/2026 05:30** (UTC-3)
+> Ultima resposta processada: **22/12/2026 05:33** · publicado em **22/12/2026 05:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 05:33 · sessao a5aa479e4d87 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: achado | proximo: retirar D3 e provar o contrato de saida | onde: bin/suite_impacto_host.sh:72
+
+## 1. Mesma classe?
+
+**Sim.** Regressão de compatibilidade entre a bateria de host e seus chamadores.
+
+- B1: “repassa ao selo da CANDIDATA sem ver se ele conhece o argumento”. (`x_1_laudo_p2.md:4`)
+- B2: “selo vermelho depois do censo sai VOLTA_INFRA em vez de VOLTA_VERMELHA”. (`x_2_laudo_p3.md:4`)
+
+Ambos quebram o contrato da mesma porta. O LAÇO dispara também pelo arquivo coincidente e pela contagem de bloqueios, que permaneceu em 1. (`CLAUDE.md:217-226`)
+
+## 2. Quanto afeta?
+
+A bateria entra quando a volta toca `bin/`, `app/docs/`, `.claude/` ou `CLAUDE.md`. (`bin/suite_impacto.py:199-217`)
+
+| Medida disponível | Minutos |
+|---|---:|
+| Selo integral da base, carga 8,5 (`app/docs/RELATO.md:1545`) | 6,49 |
+| Experimento c420 encerrado, carga 16 (`app/docs/RELATO.md:1545`) | 10,03 |
+| Selo integral na main, carga 8–10 (`app/docs/RELATO.md:2041`) | 5,39 |
+| p1b interrompida pelo teto (`app/docs/RELATO.md:1008`) | 7,00 |
+
+O levantamento histórico registrou 60 voltas em oito dias, equivalentes a 7,5 voltas/dia no universo geral. (`app/docs/RELATO.md:8565`)
+
+- Quantas dessas voltas acionaram a bateria de host: [nao verificado].
+- Economia efetiva por volta com a PROVA-POR-ENTRADA: [nao verificado].
+- Tempo do porteiro da p3 em condições comparáveis: [nao verificado].
+
+O impacto operacional já está demonstrado pelas quatro interrupções da pr7 e pelas três da a16c. (`app/docs/RELATO.md:1489`)
+
+## 3. Teto e consumo
+
+**Teto de uma volta**, escrito no aval. O tempo máximo do selo continua em 420 s. (`app/docs/PROMPTS.md:4161`; `x_4_aval_0845.txt:4-6`)
+
+O BACKLOG registra a fatia e sua prioridade, além da meta de 200 s referente à SELOS-LENTOS. Contrato independente com teto adicional desta fatia: [nao verificado]. (`app/docs/BACKLOG.md:3008`)
+
+- Uma volta aberta e já consumida: p1, cuja tentativa p1b terminou por infraestrutura. (`app/docs/RELATO.md:1564`, `:1008`)
+- A primeira largada da p1 foi cancelada ainda na fila. (`app/docs/RELATO.md:1568`)
+- Duas leituras antecipadas do opus, ambas com bloqueio. A p3 foi expressamente definida como continuação da mesma volta. (`x_1_laudo_p2.md:2`; `x_2_laudo_p3.md:2`; `x_3_brief_p3.md:2`)
+
+**As leituras antecipadas contam para o LAÇO.** A contagem de voltas e a de leituras opus são distintas no rito de registro. Há três estados de construção, uma volta formal iniciada e nenhuma cadeia completa demonstrada. A definição contratual de consumo por entrega intermediária está [nao verificado]. O apetite de uma volta já foi alcançado. (`CLAUDE.md:217-233`; `.claude/skills/cura-e-selos/SKILL.md:58`)
+
+## 4. Decisão
+
+**DECIDIDO PELA LEI ENTRADA-DE-OBRA (3)(5), L-081 e LEI-AKITA 9: retirar D3 | contestavel.** (`CLAUDE.md:271-279`; `app/docs/LEIS.md:110`; `CLAUDE.md:26-27`)
+
+Guardar o motivo até o verde exige menos alterações textuais. Retirar D3 produz a solução mais simples e restritiva entre as que preservam a entrega aprovada. Encerrar seria a restrição máxima de escopo. O aval exige a identificação do commit que serviu de prova, enquanto o motivo da ausência de dispensa nasceu no brief da p3. (`bin/suite_impacto_host.sh:68-85`; `x_3_brief_p3.md:11`; `x_4_aval_0845.txt:2-3`)
+
+**A retirada não restaura a saída da main byte a byte.** Restaura o contrato de classificação dos vermelhos e mantém o resumo novo de certificação exigido pela obra. A linha `SELOS HOST: N verde(s)` continua sendo o fecho da bateria verde. (`bin/volta_intermediaria.sh:18-28`; `bin/suite_impacto_host.sh:83-85`; `bin/tests/test_censo_antes_da_vaga.sh:410-414`)
+
+## 5. Censo fechado dos leitores da cópia
+
+| Leitor | Contrato e efeito |
+|---|---|
+| `bin/volta_intermediaria.sh:18-28` | Classifica rc 1 pelo início da saída. D3 quebra esse contrato. |
+| `bin/volta_intermediaria.sh:87` | Conta labels pelo separador ` <- `. |
+| `bin/suite.sh:267-282` | Recolhe diagnóstico no `.porque` e propaga rc. |
+| `bin/vizinhos_da_volta.py:27-33` | Encaminha a volta ao seletor. |
+| `bin/suite_impacto.py:301-306` | Encaminha a saída do host ao stderr e propaga rc. |
+| `bin/tests/test_censo_antes_da_vaga.sh:235-239` | Lê o primeiro token do `r.rc`. |
+| `bin/tests/test_censo_antes_da_vaga.sh:247-278` | Seleciona linhas de recibo e exige resumo integral e contagem de selos. |
+| `bin/tests/test_censo_antes_da_vaga.sh:334-343` | Consome recibos de host e certificação da inteira. |
+| `bin/tests/test_suite_impacto_host_mundo.sh:355-380`, `:450-475`, `:490-507` | Confere saída, ocasião, motivo e candidata antiga. |
+| `bin/tests/test_suite_impacto.py:710-737`, `:1020-1050` | Confere propagação do argumento, prova, vermelho e diagnóstico. |
+| `bin/tests/test_volta_intermediaria_rc.sh:54-100` | Confere rc, diagnóstico e ocasião na porta. |
+
+Outros leitores em lançadores particulares de `logs/`: [nao verificado].
+
+**Achado adicional na saída D3:** um caminho contendo ` <- ` pode entrar no motivo e ser contado como label pelo wrapper. A emissão escapa quebras de linha, mas preserva esse separador. A retirada elimina também essa possibilidade. (`bin/tests/test_censo_antes_da_vaga.sh:169`, `:193-205`; `bin/volta_intermediaria.sh:87`)
+
+O resumo legítimo do censo contém somente contagens, SHA ou `indisponivel`. Sua publicação acontece após todos os selos verdes e é compatível com os leitores identificados. (`bin/tests/test_censo_antes_da_vaga.sh:410-414`; `bin/suite_impacto_host.sh:77-85`)
+
+**Outro achado concreto:** o dublê de `test_ocasiao_positiva_so_no_censo_da_volta` espera receber o argumento, mas não declara o ramo que o runner agora exige. A asserção da linha 720 deve falhar pela leitura estática. Execução [nao verificado]. (`bin/tests/test_suite_impacto.py:714-720`; `bin/suite_impacto_host.sh:48-50`)
+
+## 6. Patch descrito
+
+### Produção do instrumento
+
+Em `bin/suite_impacto_host.sh:72`, retirar exatamente:
+
+```diff
+-          'PROVA-POR-ENTRADA: '*) printf '%s\n' "$linha" ;;
+```
+
+Preservar a captura de `resumo_censo` e sua publicação após a bateria verde. (`bin/suite_impacto_host.sh:71`, `:84-85`)
+
+Em `bin/tests/test_censo_antes_da_vaga.sh`, retirar a implementação de D3 inteira:
+
+- Excluir `sem_dispensa` e `diferente`. Substituir suas chamadas pelos respectivos retornos `""` e `False`. (`:167-228`)
+- Remover o parâmetro `diagnostico` das três funções e respectivas chamadas. Excluir as atribuições de `motivo` em `certificado`. (`:280-362`)
+- Voltar a `print(decidir(raiz, *args))`. (`:421`)
+- Preservar os seis casos negativos de dispensa, passando a exigir retorno vazio e stderr vazio. Substituir o mutante `sem-motivo` por mutante que reintroduz a emissão. Ajustar as âncoras textuais dos mutantes afetadas pelas assinaturas. (`:670-693`, `:743-748`, `:824-838`)
+
+### RED e mutante
+
+1. No teste do mundo, manter um censo sintético que emite a antiga linha de motivo. Exigir resumo integral, fecho verde e ausência de encaminhamento do motivo. Substituir o mutante atual pela reinserção da linha removida. (`bin/tests/test_suite_impacto_host_mundo.sh:440-475`)
+2. Corrigir o dublê Python, incluindo nele o ramo `0/|1/--volta-intermediaria)`. Acrescentar o caso de censo verde com motivo seguido de `test_z_vermelho.sh`, pela porta real `--somente-host ... --volta-intermediaria`. Exigir rc 1 e saída começando pelo diagnóstico do selo vermelho. (`bin/tests/test_suite_impacto.py:714-737`)
+3. MORDE esperado: reinserir a impressão imediata produz rc 71 nesse caso. (`bin/volta_intermediaria.sh:24-28`)
+
+O arquivo Python precisa constar do brief da redução, pois já integra a obra e contém a testemunha incompatível com D1. (`x_5_diff_inteiro.patch`, `bin/tests/test_suite_impacto.py:710-737`)
+
+### Testes a rodar na cópia gravável [nao verificado]
+
+- `bash -n` nos shells alterados.
+- `SO_CASOS=casos_porteiro bash bin/tests/test_censo_antes_da_vaga.sh`, esperando rc 3 e `SO_CASOS falhas=0`. (`bin/tests/test_censo_antes_da_vaga.sh:949-952`)
+- `bash bin/tests/test_suite_impacto_host_mundo.sh`.
+- `python3 -B bin/tests/test_suite_impacto.py`.
+- `bash bin/tests/test_volta_intermediaria_rc.sh`.
+
+Depois dos REDs e mutantes, colher a bateria e seguir os portões do aval, preservando os 168 mutantes históricos, oito origens, oito controles e o teto de 420 s. (`bin/tests/test_censo_antes_da_vaga.sh:34`; `bin/suite_impacto_host.sh:27`; `app/docs/PROMPTS.md:4161`)
+
+Resultados dos testes [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
+
+**Perguntas de lei: 0.** A redução está expressamente prevista no LAÇO e o encaixe técnico cabe à PARADA 5. (`CLAUDE.md:231-236`; `.claude/skills/paradas-e-avais/SKILL.md:40-46`)
 
 ## 22/12 05:31 · sessao a614777a9e79 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · verificador · origem=Code
 
@@ -2137,77 +2254,4 @@ Antes de considerar a prova reutilizável, conferir também a compatibilidade do
 
 A cópia disponibilizada permitiu a leitura do código, mas não contém os metadados Git necessários para consultar os dois commits diretamente. [nao verificado] [nao verificado]
 
-## 22/12 04:44 · sessao f49b7e397336 · RESOLVER-F1 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: conferir colisão da ponta sintética com batida retratada pela porta existente | onde: app/ponto/services/veredito_celula.py:499-504
-
-**1. Cura na origem — verde.** [nao verificado]
-
-- As duas passagens de `_parear` recebem `historico_ensaio`, pela alimentação existente até `_turnos_do_colab_puro`. Nenhum juiz ou escritor novo. (`app/escala/utils.py:1602-1607,1622,2074`, `app/ponto/turnos.py:1864-1883,3156-3159,3229`)
-- O histórico apurável exterior a `[j0, j1)` é conservado. As marcas interiores são substituídas pelas ensaiadas, excluindo retratadas. (`app/escala/utils.py:1458-1468`, `app/ponto/turnos.py:3019-3029`)
-
-**2. Ponta faltante — verde.** [nao verificado]
-
-- Usa o ocupante casado pela grade e a duração cadastrada. Duas pontas ausentes usam os marcos cadastrados. A busca por proximidade foi eliminada. (`app/escala/utils.py:1877-1880`, `app/ponto/services/veredito_celula.py:428-460`)
-- O `KeyError` apontado não tem produtor identificado. `_idx_por_data` cobre todas as linhas devolvidas, inclusive folgas e dias com seis marcos. Cada linha recebe `_ocupantes_ensaio`, mesmo vazio. (`app/escala/utils.py:1941-1986,2255-2261`)
-- Órfã, tipo incompatível e candidato fora da janela impedem a escolha daquele candidato. Sem vencedor, a recusa antecede os escritores. (`app/ponto/services/simular_dia.py:12-24`, `app/ponto/services/veredito_celula.py:452-499`)
-- A recusa específica por alvo fora da janela tem cobertura pela porta [nao verificado].
-
-**3. Outros leitores — verde pela leitura.** [nao verificado]
-
-Somente o Resolver fornece uma janela de ensaio efetiva. O automático fornece `None`, conservando a seleção anterior do builder e a alimentação do pareador. (`app/ponto/services/veredito_celula.py:399`, `app/ponto/services/flip_auto.py:312-314`, `app/escala/utils.py:1602-1607,2274-2282`)
-
-Calendário, PDF, fechamento, espelho e mapa de divergências continuam pelo contrato anterior. (`app/colaboradores/services/calendario.py:447`, `app/relatorios/pdf_espelho.py:280`, `app/ponto/services/fechamento.py:600`, `app/ponto/services/espelho.py:512`, `app/ponto/management/commands/mapa_divergencia.py:104-105`)
-
-A equivalência na sombra permanece [nao verificado], conforme o corte desta volta.
-
-**4. REDs e regressões — verde no recorte apresentado.** [nao verificado]
-
-| Mutante | Testemunha que o matou, segundo x_6 |
-|---|---|
-| M1 e M2 | Casos de origem e conferência do turno ensaiado (`app/ponto/tests/test_veredito_view.py:366-389`) |
-| M3 | Volta às 14:01 e caso espelhado (`app/ponto/tests/test_veredito_view.py:384-397`) |
-| M4 | Caso espelhado (`app/ponto/tests/test_veredito_view.py:391-397`) |
-| M5 | `test_perfeito`, testemunha unitária da órfã (`app/ponto/tests/test_flip_auto.py:24-30`) |
-| M6 | Recusa pela porta e testes de tipo (`app/ponto/tests/test_veredito_view.py:436`, `app/ponto/tests/test_veredito_celula.py:64`) |
-
-Os positivos passam pelo POST real, conferem batidas gravadas, julgamento anterior à escrita e idempotência. (`app/ponto/tests/test_veredito_view.py:317-377`)
-
-A f3 adapta os dublês ao contrato sem afrouxar asserções. (`app/ponto/tests/test_resolver_passa_na_frente.py:79-80,197,438,472`, `app/escala/tests/test_dia_batida_c1.py:129`, diff x_1)
-
-O único vermelho da inteira, conforme x_9, é o selo de vocabulário. A atribuição à base e as inteiras posteriores verdes são informações do anexo, sem confirmação independente [nao verificado].
-
-**5. BLOQUEIO 1 — possível materialização fictícia sobre batida retratada.**
-
-Há uma dúvida concreta no caminho corrigido.
-
-Considere a fixture de 09/12, acrescentando uma batida retratada exatamente às **14:00**, em vez das 12:00 utilizadas pelo teste existente. (`app/ponto/tests/test_veredito_view.py:379-382,410-412`)
-
-- O ensaio exclui a retratada e pode aprovar uma nova saída sintética às 14:00. (`app/escala/utils.py:1462-1464`, `app/ponto/services/veredito_celula.py:444-474`)
-- O escritor existente devolve a batida retratada quando encontra a mesma chave de colaborador e instante. (`app/ponto/registro_batida.py:195-201`)
-- O Resolver verifica somente se o retorno é `None`, contabiliza a materialização e prossegue para lavrar o veredito. (`app/ponto/services/veredito_celula.py:499-507,533-537,235-236`)
-
-A execução desse cenário pelo POST está [nao verificado]. **Bloqueia por dúvida concreta de gravação silenciosa na própria fatia**, conforme `CLAUDE.md:166-171`. A sessão deve conferir se o ato pode declarar resolvido um dia cuja pausa continua faltando.
-
-As guardas de competência permanecem presentes. Escala, vínculo e motor estão fora dos arquivos modificados do diff. Impacto monetário efetivo [nao verificado]. (`app/ponto/services/veredito_celula.py:375-376,479-503`, `app/ponto/registro_batida.py:206-210`)
-
-**6. FILA 1 — M7 sobrevivente.**
-
-O RED existente já introduz uma retratada, mas ela é excluída na consulta inicial do Resolver. Os flips preservam os metadados e as sintéticas nascem com `retratada_em=None`. (`app/ponto/tests/test_veredito_view.py:410-422`, `app/ponto/services/veredito_celula.py:396,458-460`, `app/ponto/services/simular_dia.py:33-35`)
-
-Falta uma prova do contrato de `grade_dia`, fornecendo diretamente um lote ensaiado com uma retratada e verificando sua ausência nas duas passagens do juiz. (`app/ponto/services/simular_dia.py:5-9`, `app/escala/utils.py:1462,1622,2074`)
-
-Esse lote cru não tem produtor na porta de produção atualmente identificada. **M7 isoladamente vai à fila**, pelo critério expresso do PRINCIPIO para reprodução somente em memória. (`CLAUDE.md:169-173`)
-
-**7. ENTRADA-DE-OBRA.**
-
-- **(1)** Defeito de produção registrado no aval. Alcance declarado de 373 dias e 123 pessoas. (`app/docs/PROMPTS.md:4169`, `app/docs/BACKLOG.md:2577`)
-- **(3)** Cabe na porta existente, Resolver dia → Trabalhou. (`app/ponto/views.py:3611-3625`)
-- **(4)** Vira fatia da **DIA-DA-BATIDA-JUIZ-UNICO**, pois altera a alimentação do juiz de turnos que a dona ainda unifica. (`CLAUDE.md:273-276`, `app/docs/BACKLOG.md:1936`, `app/ponto/turnos.py:1864-1883`)
-- **(5)** Teto escrito de três voltas, nesta terceira. Esgotado o teto, aplica-se redução ou encerramento pela saída existente, sujeito ao bloqueio acima. (`app/docs/BACKLOG.md:2577`, `CLAUDE.md:277-282`)
-
-`CASO-DE-ORIGEM: col502, 09/12 e 13/12, comp 12 -> 09/12 materializa 14:00 S e 15:00 E; 13/12 materializa 14:01 E; reais preservadas e segundo ato idempotente.` (`app/ponto/tests/test_veredito_view.py:355-389`, `CLAUDE.md:46-47`)
-
-Medida na sombra reservada à sessão posterior. Nenhum arquivo alterado.
-
-_6407 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6408 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
