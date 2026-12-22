@@ -1,7 +1,667 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 22:56** · publicado em **21/12/2026 22:56** (UTC-3)
+> Ultima resposta processada: **21/12/2026 22:58** · publicado em **21/12/2026 22:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 22:58 · sessao 8261d0153212 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: verde | proximo: sessao executar a sonda apos o recalculo | onde: app/ponto/services/fechamento.py:991
+
+## Critério e segurança da leitura
+
+- **Competência:** `janela_fechamento`, respeitando o corte de cada empresa. `app/ponto/janelas.py:21-69`
+- **Universo:** pares colaborador-competência de `FechamentoMensal`, conforme a frota do anexo x_1. `app/ponto/models.py:403-490`
+- **Carimbo:** sua presença delimita o universo histórico do laudo. A duração é calculada pelo DNA, pelas batidas e pelo recorte efetivo recebido na entrada da decisão. `app/ponto/motor_calculo_v2.py:2087-2148`
+- **Dia das batidas:** `dia_das_batidas`, pela autoridade do turno. `app/ponto/turnos.py:3027-3052`
+- **Rubricas gravadas:** leitura direta do `DiaPago` versão `motor`. `app/ponto/services/dia_pago.py:198-299,373-396`
+
+**Pode rodar em PROD por leitura pura.** A sonda utiliza a alimentação real do fechamento e interrompe deliberadamente sua execução depois da apuração das fatias, em memória. A chamada também recebe `somente_leitura=True` e `lavrar_dias_pagos=False`. A escrita do mensal e a lavratura estão em etapas posteriores. `app/ponto/services/fechamento.py:746,991-994,1371-1385,1441-1486`
+
+A execução efetiva em PROD e a reprodução numérica dos oito dias estão [nao verificado].
+
+## Sonda — quatro partes, um único script
+
+```python
+# PARTE 1/4 — Configuração, identificação e saída.
+
+import json
+import logging
+import math
+import traceback
+from collections import defaultdict
+from datetime import date, timedelta
+from pathlib import Path
+from unittest.mock import patch
+from functools import wraps
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from escala.models import CelulaDia, EscalaColaborador
+from ponto import juiz_batida
+from ponto.janelas import janela_fechamento
+from ponto.management.commands.gerar_celulas import montar_lampadas
+from ponto.models import DiaPago, FechamentoMensal
+from ponto.motor_calculo_v2 import MotorBase, localizar
+from ponto.services import fechamento
+from ponto.turnos import (
+    TETO_PAUSA_SEGUNDOS,
+    batidas_apuraveis,
+    dia_das_batidas,
+    turnos_do_colab,
+)
+
+ANO = 2026
+MESES = (11, 12)
+SEIS_HORAS = timedelta(hours=6)
+UM_MINUTO = timedelta(minutes=1)
+
+# Os oito dias do anexo x_2, pela competência indicada no laudo.
+LAUDO = {
+    11: {
+        (174, date(2026, 11, 14)),
+        (220, date(2026, 11, 10)),
+        (220, date(2026, 11, 12)),
+        (820, date(2026, 11, 3)),
+    },
+    12: {
+        (474, date(2026, 12, 17)),
+        (727, date(2026, 11, 25)),
+        (922, date(2026, 12, 15)),
+        (220, date(2026, 12, 19)),
+    },
+}
+
+resumo = {
+    mes: {
+        "pares": 0,
+        "pares_apurados": 0,
+        "carimbados": set(),
+        "achados": set(),
+        "erros": 0,
+    }
+    for mes in MESES
+}
+
+contexto = {}
+erros = 0
+excecoes_vistas = []
+
+
+class ErroSonda(RuntimeError):
+    pass
+
+
+class FimCaptura(Exception):
+    pass
+
+
+def emitir(**registro):
+    print(
+        "JSONDUMP " + json.dumps(
+            registro, sort_keys=True, allow_nan=False
+        ),
+        flush=True,
+    )
+
+
+def erro(exc=None, *, origem=None):
+    global erros
+
+    if exc is not None:
+        if any(exc is anterior for anterior in excecoes_vistas):
+            return
+        excecoes_vistas.append(exc)
+
+    erros += 1
+    mes = contexto.get("comp")
+    if mes in resumo:
+        resumo[mes]["erros"] += 1
+
+    quadros = traceback.extract_tb(exc.__traceback__) if exc else []
+    quadro = quadros[-1] if quadros else None
+
+    emitir(
+        tipo="erro",
+        **contexto,
+        origem=origem,
+        classe=type(exc).__name__ if exc else "LogError",
+        arquivo=Path(quadro.filename).name if quadro else None,
+        linha=quadro.lineno if quadro else None,
+        mensagem=str(exc) if isinstance(exc, ErroSonda) else None,
+    )
+
+
+def vigiar(fn):
+    @wraps(fn)
+    def chamada(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except Exception as exc:
+            erro(exc, origem=fn.__qualname__)
+            raise
+    return chamada
+
+
+def vigiar_sql(execute, sql, params, many, context):
+    try:
+        return execute(sql, params, many, context)
+    except Exception as exc:
+        erro(exc, origem="SQL")
+        raise
+
+
+def log_sanitizado(logger, registro):
+    # Registra falhas internas sem publicar mensagens nominais.
+    origem = f"{registro.module}:{registro.lineno}"
+    if registro.levelno >= logging.ERROR:
+        exc = registro.exc_info[1] if registro.exc_info else None
+        erro(exc, origem=origem)
+    elif registro.levelno >= logging.WARNING:
+        emitir(tipo="aviso", **contexto, origem=origem)
+
+
+def instante(dt):
+    return localizar(dt).isoformat() if dt is not None else None
+
+
+def minuto_local(dt):
+    return localizar(dt).replace(second=0, microsecond=0)
+
+
+def minutos(a, z):
+    return (localizar(z) - localizar(a)).total_seconds() / 60
+
+
+def batida_json(b, mapa):
+    dia = mapa.get(b.pk)
+    return {
+        "batida_id": b.pk,
+        "tipo": b.tipo,
+        "hora_local": instante(b.timestamp),
+        "dia_turno": dia.isoformat() if dia else None,
+    }
+
+
+# PARTE 2/4 — Captura da apuração real, exclusivamente em memória.
+
+def apurar(mes, cid, agora):
+    original_apurar = fechamento.apurar_por_fatia
+    original_pausa = MotorBase._pausa_pre_assinalada
+
+    captura = {}
+    chamadas = {}
+
+    def observar_pausa(motor, periodo, intervalos, dia, e, s):
+        # Conserva os argumentos da decisão antes da publicação.
+        # motor_calculo_v2.py:3120-3128,3580-3595
+        chamadas[id(periodo)] = (
+            periodo, dia, localizar(e), localizar(s), motor._ec
+        )
+        return original_pausa(motor, periodo, intervalos, dia, e, s)
+
+    def observar_apuracao(colab, ini, fim, *args, **kwargs):
+        apuracao = original_apurar(colab, ini, fim, *args, **kwargs)
+        captura.update(
+            colab=colab,
+            ini=ini,
+            fim=fim,
+            resultado=apuracao.resultado,
+        )
+        # fechamento.py:991-994
+        raise FimCaptura()
+
+    with (
+        patch.object(
+            MotorBase, "_pausa_pre_assinalada", observar_pausa
+        ),
+        patch.object(
+            fechamento, "apurar_por_fatia", observar_apuracao
+        ),
+    ):
+        try:
+            fechamento.recalcular_fechamento_mes(
+                mes, ANO,
+                colaborador_ids=[cid],
+                somente_leitura=True,
+                lavrar_dias_pagos=False,
+                calcular_devido=True,
+                propagar_falha=True,
+                agora=agora,
+            )
+        except FimCaptura:
+            pass
+
+    if not captura or captura["colab"].pk != cid:
+        raise ErroSonda("apuracao ausente")
+
+    colab = captura["colab"]
+    ini, fim = janela_fechamento(mes, ANO, colab.empresa)
+
+    if (ini, fim) != (captura["ini"], captura["fim"]):
+        raise ErroSonda("janela diverge da apuracao")
+
+    resultado = captura["resultado"]
+    dias = defaultdict(list)
+
+    for p in resultado.periodos + resultado.periodos_ft:
+        # Exclusivamente presença do carimbo para o censo.
+        # motor_calculo_v2.py:2147
+        if p.pausa_pre_assinalada_min is None:
+            continue
+
+        dia = resultado.dia_da_jornada[id(p)]
+        if not ini <= dia <= fim:
+            raise ErroSonda("carimbo fora da competencia")
+
+        chamada = chamadas[id(p)]
+        if chamada[1] != dia:
+            raise ErroSonda("dia do carimbo diverge da jornada")
+
+        dias[dia].append(chamada)
+
+    return colab, ini, fim, dias
+
+
+# PARTE 3/4 — Batidas, pausa independente e dinheiro lavrado.
+
+def marca_da_ata(colab, dt):
+    alvo = minuto_local(dt)
+    marcas = [
+        b for b in batidas_apuraveis(
+            colab, alvo, alvo + UM_MINUTO
+        )
+        if minuto_local(b.timestamp) == alvo
+    ]
+    if len(marcas) != 1:
+        raise ErroSonda("luz da ata sem batida apuravel unica")
+    return marcas[0]
+
+
+def identificar(colab, dia):
+    cel = CelulaDia.objects.select_related(
+        "escala_geradora__tipo_escala"
+    ).get(colaborador_id=colab.pk, data=dia)
+
+    ec = cel.escala_geradora
+    if ec is None:
+        raise ErroSonda("dia carimbado sem geradora")
+
+    # As bordas vêm da ata, com data e hora local.
+    # juiz_batida.py:225-236,344-360
+    ata = juiz_batida.periodos_do_dia(
+        cel, ec.tipo_escala, com_intervalo=False
+    )
+
+    if (
+        ata["desalinhado"]
+        or ata["em_aberto"]
+        or not ata["entrada"]
+        or not ata["saida"]
+    ):
+        raise ErroSonda("ata sem bordas validas")
+
+    saida_real = marca_da_ata(colab, ata["saida"])
+    s = localizar(saida_real.timestamp)
+
+    # A própria marca da saída fica excluída.
+    # A busca atravessa meia-noite e fronteira de competência.
+    posteriores = [
+        b for b in batidas_apuraveis(
+            colab, s, s + SEIS_HORAS
+        ).order_by("timestamp", "pk")
+        if localizar(b.timestamp) > s
+    ]
+
+    if not posteriores:
+        return None
+
+    return cel, ec, ata, saida_real, posteriores
+
+
+def geometria(colab, dia, dados, chamadas, ini, fim):
+    cel, ec, ata, saida_real, posteriores = dados
+    entrada_real = marca_da_ata(colab, ata["entrada"])
+    s = localizar(saida_real.timestamp)
+
+    # Autoridade do vínculo sobre o DNA da célula.
+    # escala/models.py:1245-1285,1313-1355
+    cels = {(colab.pk, dia): cel}
+    dna = cel.dna or {}
+
+    if not dna.get("marcos"):
+        raise ErroSonda("carimbado sem marcos no DNA")
+
+    hi, hf, _, _ = ec.marcos_do_dia(dia, celulas=cels)
+    pausas = ec.pausas_do_dia(dia, celulas=cels)
+
+    if not hi or not hf or not pausas:
+        raise ErroSonda("pausa fixa ausente do DNA")
+
+    # A data dos marcos, inclusive os da madrugada,
+    # vem da função real do gerador.
+    # gerar_celulas.py:36-70
+    luzes = montar_lampadas(dia, hi, hf, pausas=pausas)
+    marcos = {
+        luz["chave"]: localizar(
+            __import__("datetime").datetime.fromisoformat(
+                luz["instante"]
+            )
+        )
+        for luz in luzes
+    }
+
+    janelas = [
+        (marcos[a], marcos[z])
+        for a, z in CelulaDia.PARES_PAUSA_DNA
+        if a in marcos and z in marcos
+    ]
+
+    if (
+        len(janelas) != len(pausas)
+        or any(a >= z for a, z in janelas)
+        or any(z > a for (_, z), (a, _) in zip(janelas, janelas[1:]))
+    ):
+        raise ErroSonda("geometria invalida da pausa do DNA")
+
+    cadastrado = sum(minutos(a, z) for a, z in janelas)
+
+    # Interseção aritmética das janelas do DNA com as pontas
+    # efetivas recebidas pela decisão, para cada par carimbado.
+    # motor_calculo_v2.py:2145-2148,2197-2208,3136-3152,3601-3608
+    tirou = 0.0
+    recortes = []
+
+    for _, _, e, z, ec_do_par in chamadas:
+        if ec_do_par is None or ec_do_par.pk != ec.pk:
+            raise ErroSonda("vinculo do par diverge da celula")
+
+        desconto = sum(
+            max(0.0, minutos(max(a, e), min(b, z)))
+            for a, b in janelas
+        )
+        tirou += desconto
+        recortes.append({
+            "entrada_efetiva": instante(e),
+            "saida_efetiva": instante(z),
+            "desconto_min": desconto,
+        })
+
+    mapa = dia_das_batidas(colab, ini, fim + timedelta(days=2))
+    pks_dia = [pk for pk, d in mapa.items() if d == dia]
+
+    batidas_dia = list(
+        batidas_apuraveis(colab)
+        .filter(pk__in=pks_dia)
+        .order_by("timestamp", "pk")
+    )
+
+    # Vão até a primeira marca e até a entrada de outro
+    # trecho reconhecido pelo juiz, inclusive com tipos trocados.
+    turnos = turnos_do_colab(
+        colab, dia, dia + timedelta(days=2)
+    )
+
+    entradas = sorted(
+        localizar(t.entrada.timestamp)
+        for t in turnos
+        if t.entrada is not None
+        and s < localizar(t.entrada.timestamp) <= s + SEIS_HORAS
+    )
+
+    vao_primeira = minutos(s, posteriores[0].timestamp)
+    vao_trecho = minutos(s, entradas[0]) if entradas else None
+
+    return {
+        "entrada_real_da_ata": instante(entrada_real.timestamp),
+        "batidas_dia": [batida_json(b, mapa) for b in batidas_dia],
+        "batidas_ate_6h_depois": [
+            batida_json(b, mapa) for b in posteriores
+        ],
+        "pausa_cadastrada": [
+            {"inicio": instante(a), "fim": instante(z)}
+            for a, z in janelas
+        ],
+        "pausa_cadastrada_min": cadastrado,
+        "pausa_cadastrada_tirou_min": tirou,
+        "recortes": recortes,
+        "vao_ate_primeira_batida_min": vao_primeira,
+        "primeira_batida_dentro_teto": (
+            vao_primeira * 60 <= TETO_PAUSA_SEGUNDOS
+        ),
+        "vao_entre_trechos_min": vao_trecho,
+        "vao_entre_trechos_dentro_teto": (
+            vao_trecho * 60 <= TETO_PAUSA_SEGUNDOS
+            if vao_trecho is not None else None
+        ),
+        "teto_pausa_min": TETO_PAUSA_SEGUNDOS / 60,
+    }
+
+
+def dinheiro(cid, mes, dia):
+    # Leitura do que ficou gravado depois do recálculo.
+    # ponto/models.py:312-340,374-383
+    linha = DiaPago.objects.get(
+        colaborador_id=cid,
+        mes=mes,
+        ano=ANO,
+        data=dia,
+        tipo=DiaPago.TIPO_DIA,
+        versao="motor",
+    )
+
+    campos = {
+        "trabalhado": "horas_trabalhadas",
+        "adicional_noturno": "horas_noturnas",
+        "atraso": "horas_atraso",
+        "saida_antecipada": "horas_saida_antecipada",
+        "intra": "horas_intra_indenizada",
+    }
+
+    valores = {}
+
+    for nome, campo in campos.items():
+        valor = float(getattr(linha, campo)) * 60
+        if not math.isfinite(valor):
+            raise ErroSonda("rubrica nao finita")
+        valores[nome] = valor
+
+    return {
+        "motor_gravado_min": valores,
+        "lavrado_em": instante(linha.lavrado_em),
+    }
+
+
+# PARTE 4/4 — Transação, frota e consolidação.
+
+def executar():
+    if not connection.get_autocommit():
+        raise ErroSonda("sessao precisa iniciar em autocommit")
+
+    with transaction.atomic(durable=True):
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SET TRANSACTION ISOLATION LEVEL "
+                "REPEATABLE READ, READ ONLY"
+            )
+            cursor.execute("SHOW transaction_read_only")
+            if cursor.fetchone()[0] != "on":
+                raise ErroSonda("transacao nao esta READ ONLY")
+
+            cursor.execute("SELECT current_database(), current_schema()")
+            banco, schema = cursor.fetchone()
+
+        agora = timezone.now()
+
+        frota = list(
+            FechamentoMensal.objects.filter(
+                ano=ANO, mes__in=MESES
+            ).order_by("colaborador_id", "mes")
+            .values_list("colaborador_id", "mes")
+        )
+
+        emitir(
+            tipo="inicio",
+            banco=banco,
+            schema=schema,
+            ano=ANO,
+            meses=MESES,
+            agora=instante(agora),
+            pares=len(frota),
+            leitura="READ ONLY",
+        )
+
+        if not frota:
+            raise ErroSonda("frota vazia")
+
+        for cid, mes in frota:
+            contexto.clear()
+            contexto.update(
+                id=cid, comp=mes, etapa="apuracao"
+            )
+            r = resumo[mes]
+            r["pares"] += 1
+
+            try:
+                with transaction.atomic():
+                    colab, ini, fim, dias = apurar(mes, cid, agora)
+            except Exception as exc:
+                erro(exc)
+                continue
+
+            r["pares_apurados"] += 1
+            r["carimbados"].update((cid, d) for d in dias)
+
+            for dia, chamadas in sorted(dias.items()):
+                contexto.update(
+                    dia=dia.isoformat(), etapa="identificacao"
+                )
+
+                try:
+                    with transaction.atomic():
+                        dados = identificar(colab, dia)
+                except Exception as exc:
+                    erro(exc)
+                    continue
+
+                if dados is None:
+                    continue
+
+                chave = (cid, dia)
+                r["achados"].add(chave)
+
+                registro = {
+                    "tipo": "dia",
+                    "id": cid,
+                    "comp": mes,
+                    "dia": dia.isoformat(),
+                    "saida_ata": instante(dados[2]["saida"]),
+                    "saida_real_da_ata": instante(dados[3].timestamp),
+                    "novo": chave not in LAUDO[mes],
+                    "geometria": "[nao verificado]",
+                    "lavra": "[nao verificado]",
+                }
+
+                contexto["etapa"] = "geometria"
+                try:
+                    with transaction.atomic():
+                        registro["geometria"] = geometria(
+                            colab, dia, dados, chamadas, ini, fim
+                        )
+                except Exception as exc:
+                    erro(exc)
+
+                contexto["etapa"] = "DiaPago"
+                try:
+                    with transaction.atomic():
+                        registro["lavra"] = dinheiro(cid, mes, dia)
+                except Exception as exc:
+                    erro(exc)
+
+                emitir(**registro)
+
+        transaction.set_rollback(True)
+
+
+def lista_dias(chaves):
+    return [
+        {"id": cid, "dia": dia.isoformat()}
+        for cid, dia in sorted(chaves)
+    ]
+
+
+try:
+    with (
+        patch.object(logging.Logger, "callHandlers", log_sanitizado),
+        patch.object(
+            juiz_batida,
+            "periodos_do_dia",
+            vigiar(juiz_batida.periodos_do_dia),
+        ),
+        patch.object(
+            EscalaColaborador,
+            "marcos_do_dia",
+            vigiar(EscalaColaborador.marcos_do_dia),
+        ),
+        patch.object(
+            EscalaColaborador,
+            "pausas_do_dia",
+            vigiar(EscalaColaborador.pausas_do_dia),
+        ),
+        connection.execute_wrapper(vigiar_sql),
+    ):
+        executar()
+except Exception as exc:
+    erro(exc, origem="fatal")
+finally:
+    contexto.clear()
+    final = {}
+
+    for mes, r in resumo.items():
+        achados = r["achados"]
+        pessoas = {cid for cid, _ in achados}
+
+        final[mes] = {
+            "pares": r["pares"],
+            "pares_apurados": r["pares_apurados"],
+            "dias_carimbados": len(r["carimbados"]),
+            "dias": len(achados),
+            "pessoas_distintas": len(pessoas),
+            "dias_novos": lista_dias(achados - LAUDO[mes]),
+            "dias_do_laudo_nao_encontrados": lista_dias(
+                LAUDO[mes] - achados
+            ),
+            "mais_de_10_pessoas": len(pessoas) > 10,
+            "erros": r["erros"],
+        }
+
+    emitir(
+        tipo="resumo",
+        por_competencia=final,
+        dias=sum(s["dias"] for s in final.values()),
+        dias_carimbados=sum(
+            s["dias_carimbados"] for s in final.values()
+        ),
+        parei_comp11=final[11]["mais_de_10_pessoas"],
+        erros=erros,
+    )
+
+    print(f"FIM-DA-SONDA erros={erros}", flush=True)
+
+if erros:
+    raise SystemExit(2)
+```
+
+## Leitura do resultado
+
+- `dias_carimbados` é o denominador correspondente aos 950 do laudo. Sua igualdade depois do recálculo está [nao verificado].
+- `dias_novos` identifica os acréscimos à lista do DP por competência, conforme o item (4) do anexo x_3. [nao verificado]
+- O vão até a primeira batida aparece mesmo quando o juiz ainda não reconhece um segundo trecho. O teto vem da constante de 3 horas da casa. `app/ponto/turnos.py:389,1864-1881`
+- A comparação de seis horas usa o instante da batida real que acendeu a saída da ata, cuja resolução é de um minuto. A implementação exata desse limite na sonda anterior está [nao verificado]. `app/ponto/juiz_batida.py:89-120`
+
+**Decisão operacional conforme x_3:** acrescentar os novos dias da competência 11 à lista do DP. Acima de dez pessoas distintas nessa competência, **PAREI !** com os números. O resultado de PROD permanece [nao verificado].
+
+Sonda entregue como texto para `r.md`, respeitando a restrição de somente leitura.
 
 ## 21/12 22:56 · sessao 9dd04fc0a5dc · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -2747,77 +3407,4 @@ As três contagens exigidas na sombra das competências 11 e 12, empresas 2, 3 e
 
 Nenhum arquivo foi alterado. O vínculo Git entre a cópia disponibilizada e o hash declarado está [nao verificado].
 
-## 21/12 21:51 · sessao 423bbee8d61e · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a ordem do opus final e conferir a candidata borda1 | onde: .claude/skills/cura-e-selos/SKILL.md:50
-
-## 1. Alcance das emendas
-
-As referências aos anexos `x_1` a `x_5` usam a numeração das linhas do dado fornecido, começando em `aval Ronald`.
-
-| Aval | Emenda e vigência |
-|---|---|
-| **x_2** | O item (4) muda quanto ao destino da borda1. Ela entra no cb1 e participa da mesma bateria. Permanecem integralmente os itens (1), (2) e (3), inclusive a abertura do PRODUTO após o pouso do cb1 ou sua segunda queda por teto com VM vazia. `x_1_aval.txt:1`, `x_2_aval.txt:2-5`, `app/docs/BACKLOG.md:10,1536`. |
-| **x_3** | O item (2)d passa a incluir a cura da borda na bateria do próprio cb1. Permanecem a meta de 200 s, a precedência da FABRICA, a ordem interna do PRODUTO e toda a REGRA DO TETO. A abertura do tempo 3 segue a emenda de x_2. `x_1_aval.txt:1,5`, `x_3_aval.txt:9-19`, `app/docs/BACKLOG.md:10,3005`. |
-| **x_4** | O item (3) recebe a borda1 dentro da obra SELOS-LENTOS-CENSO-300. Permanecem uma junção, uma inteira, uma bateria, aprovação da árvore candidata e pouso próprio, com retirada de fatia conflitante. `x_1_aval.txt:1,4`, `x_4_aval.txt:4`, `.claude/skills/raias-e-pouso/SKILL.md:41-49`. |
-| **x_5** | A autorização expressa de x_1 antecipa a montagem da junção originalmente prevista para depois do PODE-EMITIR. A primeira bateria e o pouso continuam posteriores ao PODE-EMITIR. `x_1_aval.txt:1,3,5-6`, `x_5_aval.txt:3-7`, `CLAUDE.md:208-211`. | [nao verificado]
-
-### Demais itens de x_4
-
-- **(1) e (2)** — Ordens anteriores de parada e pouso da RF2. Seu cumprimento está [nao verificado]. `x_4_aval.txt:2-3`. [nao verificado]
-- **(3)** — A ordem posterior de x_3 põe a PROVA-POR-ENTRADA depois do cb1. `x_3_aval.txt:5-8`.
-- **(4)** — Continua a reserva da main para `app/docs/`, limitada a 90 minutos desde a montagem. `x_4_aval.txt:5`.
-- **(5) e (6)** — Continuam a exclusividade da VM e a restrição ao construtor. A carga de largada passa de abaixo de 8 para abaixo de 5 no tempo 2. `x_4_aval.txt:6-7`, `x_3_aval.txt:10-14`.
-- **(7)** — A ordem das obras seguintes foi atualizada por x_3 e x_2. A pergunta de lei da PIRAMIDE e o caso RED do isolamento do runner seguem nos seus limites. `x_4_aval.txt:8`, `x_3_aval.txt:7-9,19`, `x_2_aval.txt:2-3`.
-
-## 2. Divergência de LEI
-
-**BLOQUEIO — opus final anterior à prova da junção.**
-
-O item (2) e o PRONTO de x_1 colocam o opus final durante o recálculo, reservando a bateria para depois do PODE-EMITIR. A SUITE-ANTES-DO-OPUS exige a inteira verde da árvore da obra antes do opus final. O rito pre-opus inclui a bateria de host. `x_1_aval.txt:3,5-7`, `.claude/skills/cura-e-selos/SKILL.md:50-57`, `.claude/skills/suite-e-pistas/SKILL.md:20-23`, `bin/volta_intermediaria.sh:74-81`.
-
-A ordem compatível com a lei viva é
-
-1. Depois do pouso da REV1, preparar a junção em cópia, quando cumprida a conferência da borda1. `x_1_aval.txt:2-3`, `.claude/skills/raias-e-pouso/SKILL.md:36-45`.
-2. Depois do PODE-EMITIR, obter uma bateria verde e inteira verde da junção candidata. `x_1_aval.txt:5-6`, `.claude/skills/suite-e-pistas/SKILL.md:20-23`.
-3. Opus finais completos, com APROVA-DIFF da mesma junção, seguidos pelo pouso. `CLAUDE.md:301-303`, `app/docs/BACKLOG.md:3366-3367`.
-
-### O selo borda é pétrea?
-
-**Sim.** O selo nomeia `hook_stop_fila1.py` e `disjuntor.py`, integrantes da JUIZ-FECHADA. Basta a referência no texto da base ou da candidata para classificá-lo como pétrea e mão única. `bin/tests/test_hook_stop_borda.sh:35,639,661`, `bin/codex_pergunta.sh:338-358`, `bin/mao_unica.py:254-290`.
-
-O Codex construtor cabe no rito vigente desta fatia. É obrigatória a aprovação final completa pelo opus. `app/docs/BACKLOG.md:1536`, `CLAUDE.md:297-305`, `app/docs/CORTES.md:749-750`.
-
-Pode haver uma rodada de verificação do comboio na mesma árvore, com **um recibo por obra declarada**. Um recibo único em nome de uma obra não satisfaz as demais. `bin/disjuntor.py:2654-2694`, `app/docs/BACKLOG.md:3367`.
-
-A correção anterior de x_5(2) é mencionada em x_3, mas o literal dessa conferência está [nao verificado]. O rito vigente exige o opus completo para pétrea e o digest do diff inteiro coberto. `x_3_aval.txt:6`, `CLAUDE.md:301-303`, `bin/disjuntor.py:2587-2605`.
-
-## 3. Encaixe técnico
-
-| Conferência de x_1(1) | Resultado |
-|---|---|
-| 18 casos | Confirmados na versão serial disponível. `bin/tests/test_hook_stop_borda.sh:609`. |
-| 46 mutantes | Confirmadas 46 chamadas, além dos 18 controles. `bin/tests/test_hook_stop_borda.sh:638-734`. |
-| Esperas | A referência inclui o prazo de 5 s da trava, o timeout de 20 s, o FIFO de 30 s e o prazo de 1 s da coleta. `bin/hook_stop_fila1.py:1081-1091`, `bin/tests/test_hook_stop_borda.sh:234,275,579`. |
-| Filhos mortos ou sem resultado | A candidata precisa distinguir falha de execução da morte esperada do mutante. Na versão serial, o mutante é julgado pelo retorno do caso. `bin/tests/test_hook_stop_borda.sh:622-635`. |
-| Isolamento concorrente | A versão serial reutiliza raízes por caso dentro de `_tmp`. A candidata precisa garantir uma raiz independente para cada execução concorrente, inclusive controles e mutantes. `bin/tests/test_hook_stop_borda.sh:37,53-54,271-275,623`. |
-
-A equivalência dessas quatro propriedades na candidata `59bbe3153`, seu diff contra o cb1 e o tempo resultante estão [nao verificado]. A cópia disponível apresenta os laços seriais em `bin/tests/test_hook_stop_borda.sh:616-638`.
-
-A meta de 200 s continua sendo critério de encerramento da obra. O teto do selo borda permanece em 300 s. Segunda queda por teto com VM vazia estaciona somente o cb1. `x_3_aval.txt:9-14`, `bin/suite_impacto_host.sh:18-27`, `x_1_aval.txt:5`.
-
-## 4. Validade do APROVA-DIFF durante mudanças de docs
-
-**Sim, condicionada à igualdade do digest coberto.**
-
-O digest é calculado sobre os registros em bytes do diff entre a base e a árvore candidata. Mudanças ordinárias em `app/docs/` são excluídas, preservando o recibo enquanto o restante do diff permanecer idêntico. Caminhos pétreos continuam cobertos. `bin/disjuntor.py:2576-2605`.
-
-A validade concreta depende do digest recalculado no merge, dos recibos de todas as obras e dos demais portões do pouso. `bin/disjuntor.py:2490-2500,2654-2694`. Os recibos reais estão [nao verificado].
-
-## Parecer
-
-**LEI:** devolver ao chat a antecipação do opus final prevista em x_1(2) e no PRONTO. `.claude/skills/cura-e-selos/SKILL.md:50-57`.
-
-**TÉCNICA:** colher o diff da borda1 para completar a conferência. Se bloquear, aplicar x_1(3) e seguir com o cb1 no horário previsto, sem a borda1. `x_1_aval.txt:4`.
-
-_6311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6312 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
