@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 02:03** · publicado em **22/12/2026 02:04** (UTC-3)
+> Ultima resposta processada: **22/12/2026 02:05** · publicado em **22/12/2026 02:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 02:05 · sessao d202e2a51cf2 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: verde | proximo: substituir o lançador atual por x_6 | onde: x_6_lancador_novo.sh.txt:7,13,18,36 [nao verificado]
+
+- **Carga — resolvido.** A autorização e o registro usam a mesma leitura de `CARGA`, feita depois da aquisição da trava. `x_4_vm_so_minha.sh.txt:11-15; x_6_lancador_novo.sh.txt:13,18`
+- **Encerramento — resolvido.** O trap antecede a remoção do `r.rc`. Somente a gravação bem-sucedida do novo veredito ativa `FEITO=1`. Saídas interceptadas sem veredito gravam rc 9. `x_6_lancador_novo.sh.txt:7,36`
+- **Regressões — nenhuma identificada.** Identidade da árvore, classificação dos retornos, terceira queda por selo, espera e exigência do marcador verde continuam corretas. `x_6_lancador_novo.sh.txt:18-36` [nao verificado]
+
+Execução em produção, exclusividade entre relances, RELATO, PAREI ! e pouso [nao verificado]. [nao verificado]
 
 ## 22/12 02:03 · sessao 3a80615854de · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -2537,25 +2547,4 @@ M = `app/ponto/motor_calculo_v2.py`. A comparação comportamental exata com os 
 
 Os REDs, casos pela regra, leitores, detalhes das interferências e informações para instrumentação da sonda foram encaminhados ao agente principal. Contagens financeiras por lugar e execução dinâmica permanecem [nao verificado]. Nenhum arquivo alterado.
 
-## 22/12 01:11 · sessao 678a56378d62 · - · - · origem=Ronald (tmux)
-
-Conferidos os três lugares:
-
-| Lugar | Veredito |
-|---|---|
-| `app/escala/utils.py:1969` | Trocar leitura pelo dia julgado por PK, incluindo sobras alinhadas em `:1904`, reconciliação em `:2127` e vigia. |
-| `app/ponto/propositor.py:364` | Esperar a conclusão das fatias do motor. D7 é expressamente o último sítio, com contrato novo, conforme `app/docs/CORTES.md:934`. |
-| `app/ponto/services/cartorio.py:1437` | Trocar leitura pela primeira PK do mapa histórico. Esperar a resolução do conflito textual com O121. |
-
-Achados adjacentes:
-
-- `app/ponto/services/adesao.py:39-45` responde pela data civil. Referências textuais exclusivamente em testes. Cabe retirada pela L-111, após confirmação de leitores dinâmicos.
-- `app/escala/utils.py:843` mantém destino civil no builder legacy, registrado como E em `app/ponto/tests/test_contract_no_batida_date.py:233`. A flag ainda permite sua utilização (`app/escala/utils.py:2249-2255`). Estado da flag em produção [nao verificado].
-- `app/ponto/services/vigia_pareador_celula.py:84-89,111` ainda procura a órfã na linha civil. Deve acompanhar a cura da grade.
-- `app/escala/utils.py:1664,1685-1719` usa indexação civil para selecionar a abertura intermitente. O corte autoriza primeira marca livre com protesto sem âncora (`app/docs/CORTES.md:747`). A equivalência da montagem com o mapa por PK permanece [nao verificado].
-
-O laudo x9 não corresponde integralmente à cópia. As provas PK72/83 mencionadas nele não estão nas linhas indicadas de `app/escala/tests/test_razao_sobra_fonte.py:101-162`. Permanecem as expectativas antigas de localização em `app/escala/tests/test_sobra_na_borda_nao_vira_intervalo.py:233-246` e `app/ponto/tests/test_parcial_borda_v2_direcao.py:263-278`.
-
-Sonda, referências dos leitores e especificações dos REDs encaminhadas ao agente principal. Nenhum arquivo alterado. Nenhuma execução de sonda ou teste. Houve truncamento de uma saída de leitura, exigindo recuperação de trechos não apresentados, e uma janela inicial de 133 linhas. [nao verificado]
-
-_6360 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6361 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
