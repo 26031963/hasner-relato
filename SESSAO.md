@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 10:20:27.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (6.6 MB). Acoes na janela: **194**.
+**Medido em 22/12/2026 10:25:56.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (6.6 MB). Acoes na janela: **196**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 10:23:41 | Bash | Espera única: acorda no próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 10:23:39 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/11cd8aa9-99f6-418d-800f-2bd9c8db1dfb/tasks/btm72s8b6.output; python3 bin/rc_sem_colher.py; echo rc=$?; D=logs/DIA-DA-BATIDA-JUIZ-UNICO; for f in $D/recorte_ud5 $D/diff_ud5 logs/O121/inteira_j3 logs/ESMERIL-DA-FABRICA/volta_p2; do [ -f $f/r.rc ] && echo "$f: $(cut -c1-500 $f/r.rc)"; cat $f/verme ...` |
 | 10:18:39 | Bash |  | `cd /home/ronald/saas-hasner; for x in recorte_mut_j2 recorte_mut_j3; do echo "== $x"; cat logs/O121/$x/M8[1267].v \| cut -c1-700; done; grep -a -A22 -m1 "^FAIL: test_chat_publica" logs/O121/recorte_mut_j3/M82.log \| cut -c1-200; head -30 logs/O121/recorte_mut_j3/mut/M82.patch \| cut -c1-160; date` |
 | 10:18:35 | Bash | Espera única: acorda no próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 10:18:32 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/11cd8aa9-99f6-418d-800f-2bd9c8db1dfb/tasks/bj0ljrnbh.output; python3 bin/rc_sem_colher.py; echo rc=$?; D=logs/DIA-DA-BATIDA-JUIZ-UNICO; for f in $D/recorte_ud5 $D/diff_ud5 logs/O121/inteira_j3; do [ -f $f/r.rc ] && echo "$f: $(cut -c1-400 $f/r.rc)"; cat $f/vermelhos.txt 2>/dev/null \| head -12  ...` |
