@@ -1,7 +1,142 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 11:39** · publicado em **22/12/2026 11:40** (UTC-3)
+> Ultima resposta processada: **22/12/2026 11:41** · publicado em **22/12/2026 11:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 11:41 · sessao 39df3dbee04e · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: LACO para fechar a validade da prova reutilizada | onde: bin/tests/test_censo_antes_da_vaga.sh:167
+
+## 1. Chave da prova por entrada
+
+**B1 — BLOQUEIA. A chave permite dispensar mutantes cuja execução teria falhado.**
+
+A chave compara 17 arquivos:
+
+- 11 arquivos de `bin/`, incluindo os imports tardios.
+- Cinco arquivos de `app/core/`.
+- O próprio selo.
+
+Compara os bytes com os blobs do commit certificado, exige arquivos regulares e procura módulos concorrentes em cinco diretórios. `bin/tests/test_censo_antes_da_vaga.sh:133-219`
+
+**Contraprova pela permissão.** Retirar a permissão de escrita de `hook_stop_fila1.py`, preservando leitura e conteúdo, satisfaz a comparação. Entretanto, o executor copia os arquivos preservando permissões e a mão precisa abrir o arquivo para escrita ao aplicar o mutante `faixa-some`. A dispensa pula justamente essa operação. Para um usuário comum, a execução integral pode cair enquanto a prova permanece elegível. Contraprova estática, execução [nao verificado]. `bin/tests/test_censo_antes_da_vaga.sh:204-219`, `:1125-1155`, `:3041-3066`, `:3152`
+
+Também ficam fora da comparação as versões das ferramentas, a biblioteca padrão instalada, o `PATH` e as demais variáveis de ambiente além das quatro expressamente verificadas. O selo efetivamente executa Python, Git e ferramentas do sistema. `bin/tests/test_censo_antes_da_vaga.sh:145-150`, `:167-219`, `:1322`, `:1394-1398`
+
+A busca ampla por `confere.rc` continua sendo executada, assim como as famílias de origem e controle. Existe proteção contra mudanças nessa entrada indireta. `bin/tests/test_censo_antes_da_vaga.sh:115-120`, `:945-946`, `:2276-2280`, `:3029-3052`
+
+**Produtor e consumidor do defeito:** `entradas_iguais()` autoriza o SHA e `_mutante()` o consome antes de tentar a mutação. `bin/tests/test_censo_antes_da_vaga.sh:336-347`, `:3055-3065`
+
+## 2. Origem e autoridade da prova
+
+| Recibo | Produtor identificado |
+|---|---|
+| Resumo integral do censo | `bin/tests/test_censo_antes_da_vaga.sh:396-399` |
+| Fecho verde da bateria | `bin/suite_impacto_host.sh:83-84` |
+| Certificação Django | `bin/pista_certifica.sh:113-115` |
+| Publicação da colheita no RELATO | `bin/colher_rc.py:155-167` |
+| `r.rc` dos lançadores de host, inteira e pouso | [nao verificado] | [nao verificado]
+
+O pai consulta os recibos, decide o SHA, publica-o na fila temporária e os quatro lotes o recebem. `bin/tests/test_censo_antes_da_vaga.sh:930-954`
+
+**B2 — BLOQUEIA. O leitor aceita recibos editados ou desvinculados da execução que os produziu.**
+
+Há três defeitos na validação:
+
+- `rc_verde()` verifica somente o primeiro token. O SHA eventualmente presente no `r.rc` de host ou inteira fica sem conferência contra o SHA do log. `bin/tests/test_censo_antes_da_vaga.sh:222-249`
+- `recibos()` aceita qualquer `.log` ou `.out` das etapas com prefixos `host`, `inteira` ou `pouso`. O certificado pode reunir as duas provas de etapas diferentes sem estabelecer o vínculo com a execução colhida. `bin/tests/test_censo_antes_da_vaga.sh:238-249`, `:323-333`
+- A expressão que reconhece `CERTIFICA` aceita quaisquer três contagens decimais. O produtor verdadeiro exige a relação entre encontrados, podados e executados. `bin/tests/test_censo_antes_da_vaga.sh:327-331`, `bin/pista_certifica.sh:106-115`
+
+**Contraprova já presente no instrumento:** a fixture escreve diretamente os recibos verdes, sem executar a bateria ou o certificador, e espera obter a dispensa. Isso demonstra que a coerência textual basta para o leitor. A edição efetiva de recibos reais está [nao verificado]. `bin/tests/test_censo_antes_da_vaga.sh:488-505`, `:507-562`, `:748`
+
+Há ainda uma segunda interpretação da colheita. O produtor existente confere caminho, mtime e marca pelo juiz de colheita. O porteiro introduz sua própria expressão regular e ignora o mtime da marca. `bin/colher_rc.py:94-113`, `bin/rc_sem_colher.py:162`, `:190-198`, `bin/tests/test_censo_antes_da_vaga.sh:285-311`
+
+As demais recusas funcionam assim:
+
+| Situação | Resultado pela leitura |
+|---|---|
+| Prova antiga com entradas iguais | Aceita, conforme o aval. `:315-344` |
+| Primeiro token do recibo vermelho | Recusa. `:222-226` |
+| Ausência de uma das duas provas | Recusa. `:323-334` |
+| Commit de pouso fora da main | Recusa. `:315-319` | [nao verificado]
+| Árvores certificada e pousada divergentes fora de `app/docs` | Recusa. `:230-235`, `:261-263` |
+| Erro de leitura ou Git | Volta integral. `:336-347`, `:948-954` |
+
+Referências da tabela em `bin/tests/test_censo_antes_da_vaga.sh`.
+
+**F1 — FILA.** Um commit histórico podado pode interromper a busca de um certificado aproveitável. O formato estrito do recibo de pouso também pode perder certificados legítimos. Ambos provocam execução integral. O formato concreto de `pouso_dl` mencionado em x₂ está [nao verificado]. `bin/tests/test_censo_antes_da_vaga.sh:295-347`, `x_2_laudo_p4.md:7`
+
+## 3. Primeira volta e testemunhas RED
+
+Os 168 executados e zero por prova de x₅ são compatíveis com a primeira volta. O porteiro exige que a versão do selo já esteja no histórico da main. A causa exata da ausência de dispensa em x₅ está [nao verificado]. `bin/tests/test_censo_antes_da_vaga.sh:280-284`, `x_5_volta_p2.txt:8`
+
+Existe testemunha pela cadeia real de guarda, pai, lotes, `_vez`, `_mutante` e julgamento, com corpos leves de família e mão:
+
+- Com `--volta-intermediaria`, exige 16 passagens e 168 dispensados.
+- Sem argumento, exige 168 mutações e zero dispensados. `bin/tests/test_censo_antes_da_vaga.sh:865-902`
+
+**F2 — FILA.** A cadeia completa ainda merece o RED intermediário com um byte alterado e, separadamente, comparação indisponível. Essas recusas são testadas diretamente em `decidir()`, enquanto a testemunha da cadeia integral usa ausência do argumento de ocasião. O encadeamento está implementado. `bin/tests/test_censo_antes_da_vaga.sh:728-755`, `:889-902`, `:948-954`
+
+## 4. Contrato dos chamadores e cura do LAÇO
+
+A regressão B2 de x₃ está fechada. O resumo fica retido até o último selo verde. Um selo posterior vermelho conserva o diagnóstico inicial que `_roda_host()` classifica como rc 1. `bin/suite_impacto_host.sh:54-84`, `bin/volta_intermediaria.sh:18-28`
+
+O teste pela porta real exige precisamente rc 1, diagnóstico vermelho no início e ausência do resumo verde. `bin/tests/test_suite_impacto.py:743-761`
+
+| Chamador | Contrato |
+|---|---|
+| `suite_impacto.py` | Passa a ocasião positiva e propaga rc. `bin/suite_impacto.py:301-306` |
+| `volta_intermediaria.sh` | Preserva classificação dos retornos e contagem de labels. `bin/volta_intermediaria.sh:18-33`, `:87-106` |
+| Pre-opus e pouso | Chamam a bateria sem a ocasião de dispensa. `bin/volta_intermediaria.sh:75-85`, `bin/suite.sh:266-269` |
+| Régua | Executa cada selo sem argumento. `bin/regua.sh:138-145` |
+| Pre-push | Mantém seus próprios portões e suite do commit. `bin/pre-push.sh:13-40`, `:184-200` |
+
+A saída verde ganha o resumo do censo previsto no aval. O fecho `SELOS HOST: N verde(s)` permanece. `bin/suite_impacto_host.sh:83-84`, `x_4_aval.txt:2`
+
+## 5. Inventário e teto
+
+| Medida | Resultado |
+|---|---:|
+| Selos verdes em x₅ | 143 |
+| Mutantes históricos executados | 168 |
+| Origens | 8 |
+| Controles | 8 |
+| Teto do censo | 420 s |
+
+`x_5_volta_p2.txt:8-9`, `bin/tests/test_censo_antes_da_vaga.sh:34`, `bin/suite_impacto_host.sh:27-28`
+
+A leitura da lista confirma 168 declarações históricas. Entraram adicionalmente 29 mutantes do porteiro, executados em toda bateria do censo. Esses têm julgamento próprio e ficam fora do contador dos 168. `bin/tests/test_censo_antes_da_vaga.sh:760-862`, `:912`, `:947`, `:3075-3382`
+
+O x₅ comprova uma passagem integral verde dentro do teto aplicado pelo runner. Tempo individual do selo, carga comparável e economia efetiva após o pouso estão [nao verificado]. [nao verificado]
+
+## 6. Classes de reprovação
+
+| Classe | Juízo |
+|---|---|
+| Segundo juiz | **BLOQUEIA — B2.** Leitura paralela da colheita. `bin/colher_rc.py:94-113`, `bin/tests/test_censo_antes_da_vaga.sh:285-311` |
+| Segundo escritor | A tomada por `mkdir` continua exclusiva por unidade. `bin/tests/test_censo_antes_da_vaga.sh:1025-1027` |
+| Selo sem mordida | Os mutantes novos exigem falha da testemunha. `bin/tests/test_censo_antes_da_vaga.sh:709-719` |
+| Ordem de trava | A prova lê recibos sem a proteção de consistência empregada pela colheita. Incluído em B2. `bin/colher_rc.py:155-167`, `bin/tests/test_censo_antes_da_vaga.sh:238-249` |
+| Instrumento sem leitor | O resumo integral tem consumidor em `host_integral()`. `bin/tests/test_censo_antes_da_vaga.sh:252-267` |
+| Rc novo sem leitor | Pai mantém rc 0/2 e lotes rc 3. `bin/tests/test_censo_antes_da_vaga.sh:954-974` |
+| Fallback | Execução integral autorizada pelo aval quando falta prova. `x_4_aval.txt:3`, `bin/tests/test_censo_antes_da_vaga.sh:948-954` |
+
+**Veredito:** x₅ demonstra a execução integral verde. Os dois bloqueios afetam precisamente a dispensa futura, cuja validade ainda precisa ser fechada. `x_5_volta_p2.txt:8-10`, `bin/tests/test_censo_antes_da_vaga.sh:336-347`
+
+Laudo em leitura estática, sem alterações. Comparação independente dos objetos Git da base e do hash informado [nao verificado].
+
+## 22/12 11:41 · sessao 23fce7d68834 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e opus | onde: bin/tests/test_juiz_novo_tem_corte.sh:86
+
+- **Cura:** `rmdir "${_tmp:?}"` — única linha alterada.
+- **RED → verde:** x_1 passou de 1 para 0 (`bin/tests/test_rm_com_guarda.sh:67`).
+- **Mutante:** retirar `:?` reproduz o RED medido antes da cura.
+- **Juiz novo:** OK, 90 autoridades (`bin/tests/test_juiz_novo_tem_corte.sh:117`).
+
+Selo integral `test_rm_com_guarda.sh` [nao verificado], pois o trecho 176–184 acessa a árvore viva.
+
+LEI-AKITA: origem=bin/tests/test_juiz_novo_tem_corte.sh:86, testemunha=bin/tests/test_rm_com_guarda.sh:65, RED=x_1, quem-mais-le=bin/tests/test_rm_com_guarda.sh:65, juizes novos=0, padrao=n/a (instrumento).
 
 ## 22/12 11:39 · sessao 07a6468526e8 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -2417,20 +2552,4 @@ RESUMO: vermelho | proximo: PAREI ! ajustar o Pronto | onde: app/ponto/services/
 
 **Ressalva de leitura:** uma janela paralela excedeu a dieta (`CLAUDE.md:156-299`).
 
-## 22/12 08:05 · sessao 1e7fda331a8b · - · - · origem=Ronald (tmux)
-
-2. O V2 comporta a declaração do atributo. `getattr` e `MEMOS_DO_MOTOR` satisfazem o contrato de leitura, mas o vocabulário do dono também exige a declaração. Uma anotação de classe sem valor atende ao selo e permite manter `sob_demanda`. Declarar em `__init__` exige classificá-lo como `de_init` e atualizar a grade do teste. `app/ponto/tests/test_s5b_porta_unica.py:988-991,1133-1146,1218-1224,1640-1673,1746-1764`.
-
-3. O auxiliar também é usado no cálculo mensal e pode afetar minutos. O teto da pausa exclui feriados. Pelos marcos fornecidos, col43 fica fora da L-084 e col924 tem ambas as pontas afastadas mais de 180 minutos. O efeito efetivo depende da resposta do vínculo, da janela e da ata [nao verificado]. `app/ponto/motor_calculo_v2.py:1179-1180,1781-1784,1835-1853,2183-2196,2316-2335,2732-2735,2789`. O ganho sem alterar o auxiliar consta no anexo 3, cuja reprodução permanece [nao verificado].
-
-## 22/12 08:05 · sessao c885e46b8f38 · - · - · origem=Ronald (tmux)
-
-- V2 resolve os dois bloqueios anteriores. A entrega externa passa por `app/ponto/services/fechamento.py:167,342,991` e `app/ponto/services/espelho.py:1224`. O recálculo por evento das comps 10/11 está conforme `app/docs/LEIS.md:160-161` e `app/docs/CORTES.md:781`.
-- O construtor Codex pode tocar o motor com o V2 literal no brief. A emenda da própria L-126 permite (`app/docs/LEIS.md:149`, `bin/codex_pergunta.sh:963`, `CLAUDE.md:123`).
-- DINHEIRO, ENTRADA-DE-OBRA e MÃO ÚNICA permanecem respeitados, condicionados à prova do DIFF e ao rito completo (`.claude/skills/dinheiro-e-exportacao/SKILL.md:25-39`, `CLAUDE.md:163-178,263-283`, `app/docs/BACKLOG.md:1936`). Dinheiro exportado a menos na 09 consta do aval anterior (`app/docs/CORTES.md:1039-1041`), mas sua confirmação independente é [nao verificado].
-- O Pronto literal exige novo aval caso apareçam pessoas adicionais ou mudanças na comp 12 (`CLAUDE.md:195-196,238-242`). A ordem entre fatias é decisão técnica (`.claude/skills/paradas-e-avais/SKILL.md:40-46`).
-- Atualizar o brief para a pergunta já respondida e obter o recibo da conferência antes do construtor (`bin/disjuntor.py:3204-3229,3686-3696,3910-3929`). Recibo efetivo [nao verificado].
-
-A leitura de `CLAUDE.md:156-299` excedeu a janela prescrita, sem releitura. Nenhum arquivo foi alterado.
-
-_6475 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6477 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
