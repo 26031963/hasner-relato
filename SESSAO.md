@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 19:25:01.** Transcript: `ca56af74-7049-4f32-b34f-44abe5cf9b90.jsonl` (14.7 MB). Acoes na janela: **440**.
+**Medido em 22/12/2026 19:26:29.** Transcript: `ca56af74-7049-4f32-b34f-44abe5cf9b90.jsonl` (14.8 MB). Acoes na janela: **443**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 19:26:05 | Bash |  | `cd /home/ronald/saas-hasner; echo "skill: $(cut -c1-200 logs/POUSO-REGRAVA-NA-SKILL/inteira_2/r.rc)"; echo "gd laudo: $(head -1 logs/DIA-DA-BATIDA-JUIZ-UNICO/final/laudo_gd.md 2>&1 \| cut -c1-140)"; echo "gd suite: $(S=$(grep -oE ' S=[^ ;]+' logs/DIA-DA-BATIDA-JUIZ-UNICO/pouso_gd/lanca.sh \| head -1 \| cut -d= -f2); eval echo "$(sed -n 's/^O=\([^;]*\);.*/\1/p' logs/DIA-DA-BATIDA-JUIZ-UNICO/pouso_g ...` |
+| 19:24:50 | Bash |  | `cd /home/ronald/saas-hasner; echo "== gd e tela"; for d in logs/DIA-DA-BATIDA-JUIZ-UNICO/pouso_gd logs/TELA-DO-COLAB-NAVEGADOR-V2/pouso_t; do echo "-- $d: $(ls $d \| tr '\n' ' ')"; grep -nE 'until\|VAI\|head -1\|NUMEROS\|TEMPO' $d/lanca.sh \| cut -c1-200; grep -c '@NUMEROS@' $d/msg.txt; done; echo "== leitura final da gd"; ls -t logs/DIA-DA-BATIDA-JUIZ-UNICO/final/ \| head -3; python3 bin/rc_sem_c ...` |
+| 19:24:48 | Bash | Completa a mensagem e larga o pouso da O121, que espera o fim das portas | `cd /home/ronald/saas-hasner; D=logs/O121/pouso_j3; timeout 60 bash bin/sonda_leitura.sh logs/O121/medida_pronto/ensaio6/fora.py > logs/O121/medida_pronto/ensaio6/fora.out 2>&1; grep -cE '^(CELULA\|MENSAL)' logs/O121/medida_pronto/ensaio6/fora.out; python3 - <<'FIM' import subprocess hm=subprocess.run(['date','+%H:%M'],capture_output=True,text=True).stdout.strip() D='logs/O121/pouso_j3/' t=open(D+' ...` |
 | 19:24:29 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-330 logs/O121/pouso_j3/lanca.sh; ls -la logs/O121/pouso_j3/ \| awk '{print $5,$8,$9}'; ls logs/ESMERIL-DA-FABRICA/vm_reservada 2>&1 \| head -2; date +%H:%M` |
 | 19:24:28 | Bash |  | `cd /home/ronald/saas-hasner; head -3 logs/O121/final/laudo_tela.md \| cut -c1-260; echo ...; tail -45 logs/O121/final/laudo_tela.md \| cut -c1-900; echo "== msg atual"; cat logs/O121/pouso_j3/msg.txt \| cut -c1-700; date +%H:%M` |
 | 19:22:31 | Bash | Espera única da sessão pelo próximo resultado | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
