@@ -1,7 +1,751 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 22:18** · publicado em **21/12/2026 22:19** (UTC-3)
+> Ultima resposta processada: **21/12/2026 22:23** · publicado em **21/12/2026 22:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 22:23 · sessao b0fa13af9c0e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: certificação RED-CERTO pela sessão | onde: app/ponto/tests/test_contract_no_batida_date.py:234
+
+## 1. Entrega ga5
+
+- **D1–D3:** `app/escala/utils.py`, `app/ponto/turnos.py`, `app/escala/tests/test_razao_sobra_fonte.py` e `app/escala/tests/test_dia_batida_c1.py` restaurados byte a byte à ORIGEM. Comparação binária executada com sucesso.
+- **D4:** disputa, vigia e respectivos testes conferidos byte a byte contra `bdb8e02bb`, integralmente preservados.
+- **D5:** dívida J da grade restaurada, registro E introduzido pela ga4 retirado e composição do medidor restaurada. `app/ponto/tests/test_contract_no_batida_date.py:234,365`, `app/core/tests/test_medida_turno_do_par.py:31,136,269`.
+
+**Resposta à pergunta D2:** o grep da BASE encontrou os consumidores dos parâmetros acrescentados exclusivamente em `app/escala/utils.py:1607,1972-1973`. Outros usos de `dias_por_pk` pertencem a interfaces independentes, como `app/chamados/services/desvio_escala.py:45,130`.
+
+## 2. Diff final ORIGEM..entrega
+
+| Arquivo | Adições | Remoções |
+|---|---:|---:|
+| app/chamados/services/disputa_emissao.py:786 | 24 | 15 |
+| app/chamados/tests/test_cross_meianoite_nucleo.py:58 | 69 | 1 |
+| app/core/tests/test_medida_turno_do_par.py:31 | 5 | 4 |
+| app/ponto/services/vigia_pareador_celula.py:37 | 10 | 24 |
+| app/ponto/tests/test_contract_no_batida_date.py:234 | 0 | 4 |
+| app/ponto/tests/test_vigia_pareador_celula.py:17 | 36 | 6 |
+| **Total** | **144** | **54** |
+
+`git diff --check` executado sem ocorrências.
+
+## 3. Catracas medidas
+
+Medição pelas funções reais `_sitios`, `_diferencas`, `censo_fontes` e `censo`, com as fontes das respectivas árvores. `app/ponto/tests/test_contract_no_batida_date.py:110,413,427`, `app/core/medida_turno_do_par.py:335,447`.
+
+| Medida | ORIGEM | ga4 | ga5 |
+|---|---:|---:|---:|
+| **J** | **30** | 27 | **28** |
+| P | 83 | 83 | 83 |
+| E | 55 | 56 | 55 |
+| A1 | 6 | 6 | 6 |
+| B1 | 44 | 43 | 43 |
+| Pareadores | 9 | 9 | 9 |
+| Derivações de dia | 47 | 46 | 46 |
+| Ocorrências de derivação | 99 | 96 | 97 |
+| Ocorrências B1 da grade por turno | 5 | 4 | 5 |
+
+A medição final da árvore efetiva confirmou igualdade dos registros, contagens, composição e `CLASSIFICAR`. A composição coincide integralmente com a ORIGEM. `app/core/tests/test_medida_turno_do_par.py:134,493,519,549,617`.
+
+## 4. RED-CERTO
+
+Executei localmente as classes de memória existentes, utilizando a alimentação real dos respectivos selos e substituindo as fontes exclusivamente em memória. [nao verificado]
+
+| Testemunha | Entrega | Produção da ORIGEM | Mutante |
+|---|---|---|---|
+| Entrada atrasada e saída na madrugada — `app/chamados/tests/test_cross_meianoite_nucleo.py:98` | PASS | FAIL | FAIL |
+| Saída legada e órfã genuína — `app/chamados/tests/test_cross_meianoite_nucleo.py:85` | PASS | FAIL | FAIL |
+| Plantão fechado e dia seguinte — `app/chamados/tests/test_cross_meianoite_nucleo.py:111` | PASS | FAIL | FAIL |
+| Vigia da borda na madrugada — `app/ponto/tests/test_vigia_pareador_celula.py:40` | PASS | FAIL | FAIL |
+
+Quatro testes passaram na entrega. As quatro testemunhas falharam por asserção tanto com a produção correspondente da ORIGEM quanto com os mutantes isolados, sem erros de execução. [nao verificado]
+
+### M_disputa
+
+Reintroduz a decisão por datas civis e retira a proteção da saída genuinamente órfã. Preserva a assinatura para produzir RED comportamental.
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -801,23 +801,17 @@
+     # o par E22:00 -> S00:30(almoco) como "cross-meia-noite resolvido" num
+     # noturno SEM saida real ⇒ chamado_orfao_e_regularizavel devolvia False e
+     # o orfao legitimo nunca virava pergunta de regularizacao.
+-    from ponto.turnos import _limites_civis_do_turno_aberto, turnos_do_colab
++    from django.utils import timezone as _tz
++    from ponto.turnos import turnos_do_colab
+     turnos = turnos_do_colab(colaborador, dref - _d.timedelta(days=2), dref + _d.timedelta(days=3))
+-    if saida_sem_entrada:
+-        # S148: o chamado antigo podia nascer no instante da S da madrugada.
+-        # Uma saída realmente órfã no dia julgado ou na janela desse fato
+-        # conserva a cobrança, mesmo havendo outro plantão fechado na virada.
+-        _, inicio, fim = _limites_civis_do_turno_aberto(dref, dref)
+-        if any(t.entrada is None and t.saida is not None
+-               and (t.data_turno == dref or inicio <= t.saida.timestamp < fim) for t in turnos):
+-            return False
+     for t in turnos:
+         if t.aberto or t.entrada is None or t.saida is None:
+             continue
+         if (t.saida.timestamp - t.entrada.timestamp) > _d.timedelta(hours=26):
+             continue
+-        if t.cross_meianoite and (t.data_turno == dref
+-                                 or (saida_sem_entrada and inicio <= t.saida.timestamp < fim)):
++        de = _tz.localtime(t.entrada.timestamp).date()
++        ds = _tz.localtime(t.saida.timestamp).date()
++        if de != ds and dref in (de, ds):
+             return True
+     return False
+ 
+```
+
+Motivos dos REDs observados:
+
+- Plantão fechado com ambas as marcas na madrugada deixou de ser reconhecido (`:98`).
+- Saída genuinamente órfã recebeu `turno_fechado_na_virada` indevidamente (`:85`).
+- Dia seguinte foi absolvido indevidamente (`:111`).
+
+### M_vigia
+
+Reintroduz a procura da órfã na ata da data civil da borda.
+
+```diff
+--- a/app/ponto/services/vigia_pareador_celula.py
++++ b/app/ponto/services/vigia_pareador_celula.py
+@@ -96,7 +96,8 @@
+                 if b is None or lamp.get('tipo') != tipo or estado_da_lampada(lamp) is not False:
+                     continue
+                 hh = timezone.localtime(b.timestamp).strftime('%H:%M')
+-                if hh in orfas:
++                orfas_civil = dias.get(timezone.localtime(b.timestamp).date(), (set(), []))[0]
++                if hh in orfas_civil:
+                     out.append((colab.pk, t.data_turno, borda, hh))
+     cego = int(not (uni['celulas_com_orfa'] and uni['turnos_fechados'] and uni['turnos_posicionados']))
+     return {'casos': out, 'universo': uni, 'cego': cego}
+```
+
+RED observado por retorno de lista vazia diante da discordância esperada `(7, DIA, 'saida', '07:00')`. `app/ponto/tests/test_vigia_pareador_celula.py:40`.
+
+## 5. Dívida nomeada — grade por turno
+
+Registro J preservado em `app/ponto/tests/test_contract_no_batida_date.py:234`, correspondente a `app/escala/utils.py:1969`.
+
+Os selos da grade retirados ficam identificados em `bdb8e02bb`, nos arquivos `app/escala/tests/test_razao_sobra_fonte.py:85` e `app/escala/tests/test_dia_batida_c1.py:128` dessa revisão.
+
+Testemunhas de tela a inverter na futura fatia autorizada:
+
+- **E 06:54:** linha 26/09 → 27/09, preservadas a identidade, a ausência de intervalo fabricado e a saída real 06:55. `app/escala/tests/test_sobra_na_borda_nao_vira_intervalo.py:233-246`, `x_2:secao 1`.
+- **S 23:45:** linha 24/11 → 23/11 no caminho por turno, preservada uma testemunha eficaz da direção da ausência parcial e considerada a fixture legacy. `app/ponto/tests/test_parcial_borda_v2_direcao.py:263-278`, `x_2:secao 1`.
+
+A restauração de D1 elimina o delta da grade responsável pelas falhas apresentadas em x_4. A aprovação efetiva dos selos de tela permanece **[nao verificado]**, pois exige a sessão com Django e banco.
+
+## 6. Mensagem de commit pronta [nao verificado]
+
+```text
+DIA-DA-BATIDA-JUIZ-UNICO ga5: conservar disputa e vigia pelo dia julgado
+
+Reduzir o grupo (a) conforme o aval DIA-GA-GB-ULTIMA-VOLTA-2112-1135.
+Restaurar grade e interfaces exclusivas à origem.
+Registrar J 30 -> 28 e manter a grade por turno como dívida nomeada.
+
+LEI-AKITA: origem=app/chamados/services/disputa_emissao.py:786 e app/ponto/services/vigia_pareador_celula.py:37, testemunha=app/ponto/turnos.py:1864 e Turno.data_turno, RED=app/chamados/tests/test_cross_meianoite_nucleo.py:58 e app/ponto/tests/test_vigia_pareador_celula.py:17, quem-mais-le=app/chamados/services/pergunta_no_app.py:176 e app/ponto/management/commands/vigia_pareador_celula.py:38, juizes novos=0, padrao=juiz unico
+```
+
+Padrão conforme `app/docs/GLOSSARIO.md:12`.
+
+**Pendências da sessão:** certificação RED-CERTO, suite integral, selos de tela, verificador, DIFF das competências 10–12 e opus final **[nao verificado]**. Nenhuma pergunta de lei aberta. [nao verificado]
+
+## 21/12 22:22 · sessao cb618f158fdb · - · - · origem=Ronald (tmux)
+
+RESUMO: achado | proximo: rodar sonda e conferencia na sombra | onde: app/ponto/motor_calculo_v2.py:2147
+
+O x_4 demonstra diferenças nas rubricas do motor, porém faltam as batidas, as réguas e a classificação dos períodos necessárias para concluir o item (3). A cobertura também registra 26 erros na b1. `x_4_diff_b1.txt:1-2`.
+
+Os dois scripts abaixo foram preparados pela leitura da cópia. Execução e contagem dos dias em produção [nao verificado].
+
+## Script 1 — Sonda
+
+Mantém a porta, a frota, o instante e a transação do x_1. Captura a régua de cada período na sua fatia de vigência, inclusive quando duas fatias contribuem para o mesmo dia. `app/ponto/services/fechamento.py:332-348,413-443,961-995`.
+
+```python
+import json
+import sys
+import traceback
+from collections import defaultdict
+from contextlib import ExitStack
+from datetime import datetime
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from core import regua_cct
+from escala.models import CelulaDia
+from ponto.models import DiaPago, FechamentoMensal
+from ponto.services import dia_pago, fechamento
+from ponto.calculador.alimentacao import (
+    insumos_do_calculador, rubricas_por_dia,
+)
+from ponto.juiz_batida import intervalo_cadastrado
+from ponto.management.commands.gerar_celulas import montar_lampadas
+from ponto.motor_calculo_v2 import (
+    TZ_LOCAL, localizar, minutos_noturnos,
+    minutos_noturnos_dos_intervalos,
+)
+from ponto.turnos import pausas_abaixo_do_piso
+
+
+ANO = 2026
+MESES = (11, 12)
+AGORA = datetime.fromisoformat("2026-12-21T16:52:00-03:00")
+
+CAMPOS = tuple(
+    c for c in dia_pago.CAMPOS_DIA if c.startswith("horas_")
+)
+
+CAMPOS_PERIODO = {
+    "trabalhadas": "minutos_trabalhados",
+    "noturnas_relogio": "minutos_noturnos_relogio",
+    "noturnas": "minutos_noturnos_legais",
+    "atraso": "minutos_atraso",
+    "antecipada": "minutos_saida_antecipada",
+    "intra_indenizada": "minutos_intrajornada_indenizada",
+    "intra_descontada": "intra_descontada",
+    "extras": "minutos_extra",
+    "extras_50": "minutos_extra_50",
+    "extras_100": "minutos_extra_100",
+    "extras_100_feriado": "minutos_extra_100_feriado",
+    "extras_50_noturna": "minutos_extra_50_noturna",
+    "extras_100_noturna": "minutos_extra_100_noturna",
+}
+
+
+class ErroSonda(RuntimeError):
+    pass
+
+
+def serializar(**registro):
+    return "JSONDUMP " + json.dumps(
+        registro, allow_nan=False, sort_keys=True
+    )
+
+
+def emitir(**registro):
+    print(serializar(**registro), flush=True)
+
+
+def erro_seguro(exc):
+    # Evita reproduzir nomes, CPF e mensagens SQL.
+    quadros = traceback.extract_tb(exc.__traceback__)
+    return {
+        "tipo": type(exc).__name__,
+        "motivo": str(exc) if isinstance(exc, ErroSonda) else None,
+        "onde": [
+            f"{q.filename}:{q.lineno}" for q in quadros[-6:]
+        ],
+        "causa": erro_seguro(exc.__cause__) if exc.__cause__ else None,
+    }
+
+
+def local(dt):
+    return timezone.localtime(dt, TZ_LOCAL).isoformat() if dt else None
+
+
+def pares_iso(pares):
+    return [[local(a), local(z)] for a, z in pares]
+
+
+def numero(valor):
+    return float(valor) if valor is not None else None
+
+
+def apurar(mes, cid):
+    recalcular = fechamento.recalcular_fechamento_mes
+    forma_original = fechamento._forma_da_leitura
+    fatia_original = fechamento.apurar_por_fatia
+    aplicacao_original = regua_cct._aplicacao_vigente
+
+    captura = {}
+    contextos = {}
+
+    # app/ponto/services/fechamento.py:167,332-348,413-443
+    def acompanhar_fatias(
+        colab, ini, fim, batidas, escalas, celulas,
+        montar_motor, **kwargs
+    ):
+        with ExitStack() as stack:
+
+            def montar(esc, fatia_ini, fatia_fim):
+                convencao = {}
+
+                # Captura a CCT selecionada durante a chamada real.
+                # app/core/regua_cct.py:364-379,458-488
+                def colher_aplicacao(*args, **kw):
+                    sind, motivo = aplicacao_original(*args, **kw)
+                    if sind is not None:
+                        convencao.update(
+                            registro=sind.cct_registro_mte,
+                            tolerancia_marcacao_min=(
+                                sind.tolerancia_marcacao_min
+                            ),
+                            tolerancia_dia_min=sind.tolerancia_dia_min,
+                            intra_minima_min=sind.intrajornada_minima_min,
+                        )
+                    return sind, motivo
+
+                with patch.object(
+                    regua_cct, "_aplicacao_vigente",
+                    new=colher_aplicacao,
+                ):
+                    motor = montar_motor(esc, fatia_ini, fatia_fim)
+
+                original = motor.calcular_periodo
+
+                # Colhe os intervalos BATIDOS antes de qualquer
+                # substituicao pela pausa fixa.
+                # app/ponto/motor_calculo_v2.py:2808-2809,3126-3130
+                def calcular_periodo(
+                    entrada, saida, intervalos=(), *, dia_jornada=None
+                ):
+                    p = original(
+                        entrada, saida, intervalos,
+                        dia_jornada=dia_jornada,
+                    )
+                    contextos[id(p)] = {
+                        "periodo": p,
+                        "motor": motor,
+                        "esc": esc,
+                        "intervalos_batidos": tuple(intervalos),
+                        "convencao": dict(convencao),
+                        "fatia": [
+                            fatia_ini.isoformat(),
+                            fatia_fim.isoformat(),
+                        ],
+                    }
+                    return p
+
+                stack.enter_context(patch.object(
+                    motor, "calcular_periodo", new=calcular_periodo,
+                ))
+                return motor
+
+            return fatia_original(
+                colab, ini, fim, batidas, escalas, celulas,
+                montar, **kwargs,
+            )
+
+    # Mesmo ponto de captura do x_1.
+    # app/ponto/services/fechamento.py:1377,2159
+    def colher(objeto, retornar_objeto):
+        frame = sys._getframe(1)
+        if frame.f_code is recalcular.__code__:
+            dados = frame.f_locals
+            if dados.get("fechamento") is objeto:
+                captura.update(dados)
+
+        return forma_original(objeto, retornar_objeto)
+
+    with (
+        patch.object(
+            fechamento, "apurar_por_fatia", new=acompanhar_fatias
+        ),
+        patch.object(fechamento, "_forma_da_leitura", new=colher),
+    ):
+        leitura = recalcular(
+            mes, ANO,
+            colaborador_ids=[cid],
+            somente_leitura=True,
+            lavrar_dias_pagos=False,
+            retornar_objeto=True,
+            propagar_falha=True,
+            agora=AGORA,
+        )
+
+    if cid not in leitura:
+        raise ErroSonda("fechamento ausente")
+    if not captura or captura["colab"].pk != cid:
+        raise ErroSonda("sem captura da apuracao corrente")
+    if captura["fechamento"] is not leitura[cid]:
+        raise ErroSonda("objeto capturado diferente da leitura")
+
+    return captura, contextos
+
+
+def materializar(mes, c):
+    linhas = []
+    destino = SimpleNamespace(
+        filter=lambda **kw: SimpleNamespace(delete=lambda: None),
+        bulk_create=linhas.extend,
+    )
+
+    # Mesmos insumos da lavra de producao.
+    # app/ponto/services/fechamento.py:1452-1479
+    with patch.object(DiaPago, "objects", new=destino):
+        total = dia_pago.lavrar(
+            c["colab"], mes, ANO,
+            periodos=c["resultado"].periodos,
+            ft_certa=c["_ft_certa"],
+            ft_feriado=c["_ft_feriado"],
+            ft_sem_escala=c["_ft_sem_escala"],
+            orfaos_por_dia=c["_orfaos_por_dia"],
+            faltas_por_dia=c["_faltas_por_dia"],
+            atraso_por_dia=c["_atrasos_dia"],
+            credito_por_dia=c["_creditos_dia"],
+            reflexo_dsr=c["fechamento"].horas_reflexo_dsr,
+            banco=c["fechamento"].saldo_banco_horas,
+            abono_por_dia=c["_abono_dia"],
+            previsto_por_dia=c["_prev_dia_m"],
+            realizado_por_dia=c["_real_dia_m"],
+            dia_da_jornada=c["resultado"].dia_da_jornada,
+            furos_do_motor=c["_furos_afirmaveis"],
+            versao="motor",
+            versao_motor=c["_carimbo_regua"],
+            regua_por_dia=c["_regua_por_dia"],
+        )
+
+    dias = {
+        p.data: p for p in linhas if p.tipo == DiaPago.TIPO_DIA
+    }
+    ajustes = [
+        p for p in linhas if p.tipo == DiaPago.TIPO_AJUSTE
+    ]
+
+    if len(ajustes) != 1 or len(dias) + 1 != total != 0:
+        raise ErroSonda("materializacao inconsistente")
+    if total != len(linhas) or len(dias) + 1 != len(linhas):
+        raise ErroSonda("materializacao incompleta ou duplicada")
+
+    return dias
+
+
+def valores_min(valores):
+    # DiaPago e Rubricas.valores guardam horas.
+    # app/ponto/services/dia_pago.py:201-210
+    # app/ponto/calculador/regras.py:665-669
+    out = {
+        campo: float(valores[campo]) * 60
+        if campo in valores and valores[campo] is not None else None
+        for campo in CAMPOS
+    }
+
+    e50 = out.get("horas_extras_50")
+    e100 = out.get("horas_extras_100")
+    out["horas_extras"] = (
+        e50 + e100 if e50 is not None and e100 is not None else None
+    )
+    return out
+
+
+def colher_periodo(p, dia, classe, ctx, c):
+    motor, esc = ctx["motor"], ctx["esc"]
+    te = esc.tipo_escala
+    cels = motor.celulas_alimentadas
+
+    cel = (cels or {}).get((c["colab"].pk, dia))
+    dna = (cel.dna or {}) if cel is not None else {}
+
+    # Leitores reais do DNA, inclusive segunda pausa.
+    # app/escala/models.py:1245-1273,1313-1355
+    hi, hf, _, _ = esc.marcos_do_dia(dia, celulas=cels)
+    pausas = esc.pausas_do_dia(dia, celulas=cels)
+
+    lampadas = montar_lampadas(
+        dia, hi, hf, pausas=pausas
+    ) or []
+
+    instantes = {
+        luz["chave"]: localizar(
+            datetime.fromisoformat(luz["instante"])
+        )
+        for luz in lampadas
+    }
+
+    janelas = tuple(
+        (instantes[a], instantes[z])
+        for a, z in CelulaDia.PARES_PAUSA_DNA
+        if a in instantes and z in instantes
+    )
+
+    curtas = []
+    if p.saida:
+        for turno in motor._turnos_juiz_calc:
+            for a, z in pausas_abaixo_do_piso(turno):
+                if p.entrada <= a < z <= p.saida:
+                    curtas.append((a, z))
+
+    declarado, fonte = intervalo_cadastrado(te, dia)
+
+    # app/ponto/motor_calculo_v2.py:1376-1433
+    previsto = motor._previsto_do_dia(dia)
+
+    carimbo = p.pausa_pre_assinalada_min
+    batidas = ctx["intervalos_batidos"]
+
+    # Somente selecao da classe (a), pelos medidores reais.
+    # As contas esperadas ficam inteiramente no segundo script.
+    # app/ponto/motor_calculo_v2.py:82-118,121-204
+    prorroga = False
+
+    if p.saida is not None:
+        pausas_para_selecao = (
+            janelas if carimbo is not None else batidas
+        )
+
+        def noturno(e, s, intervalos, prorrogacao):
+            return minutos_noturnos(e, s, prorrogacao=prorrogacao) - (
+                minutos_noturnos_dos_intervalos(
+                    e, s, intervalos, prorrogacao=prorrogacao
+                )
+            )
+
+        estrito = noturno(
+            p.entrada, p.saida, pausas_para_selecao, False
+        )
+        estendido = noturno(
+            p.entrada, p.saida, pausas_para_selecao, True
+        )
+
+        if motor.prorrogacao_noturna_pos5h:
+            prorroga = estendido > estrito + 1e-8
+
+        if p.efetivo_entrada and p.efetivo_saida:
+            estrito_efetivo = noturno(
+                p.efetivo_entrada, p.efetivo_saida,
+                p.intervalos_do_motor, False,
+            )
+
+            # Inclui prorrogacao publicada mesmo diante de regua [nao verificado]
+            # desligada, desde que exista cauda apos as 05h.
+            if estendido > estrito + 1e-8:
+                prorroga |= (
+                    p.minutos_noturnos_relogio
+                    > estrito_efetivo + 1e-8
+                )
+
+    return {
+        "classe": classe,
+        "vinculo": esc.pk,
+        "tipo_escala": te.pk,
+        "tipo_base": te.tipo_base,
+        "tipo_ciclo": te.tipo_ciclo,
+        "motor_classe": type(motor).__name__,
+        "fatia": ctx["fatia"],
+        "entrada": local(p.entrada),
+        "saida": local(p.saida),
+        "efetivo_entrada": local(p.efetivo_entrada),
+        "efetivo_saida": local(p.efetivo_saida),
+        "saida_da_base_da_he": local(p.saida_da_base_da_he),
+        "regua": {
+            "impressao": regua_cct.impressao_da_regua(motor),
+            "prorrogacao": motor.prorrogacao_noturna_pos5h,
+            "fator": motor.fator_hora_noturna,
+            "feriado_em_dobra": motor.feriado_em_dobra,
+            "regime": c["colab"].empresa.regime_trabalhista,
+            "convencao": ctx["convencao"],
+        },
+        "dna_marcos": dna.get("marcos"),
+        "dna_intervalo_livre": dna.get("intervalo_livre"),
+        "marcos": {
+            chave: local(dt) for chave, dt in instantes.items()
+        },
+        "pausas_cadastradas": pares_iso(janelas),
+        "pausas_batidas": pares_iso(batidas),
+        "pausas_abaixo_piso": pares_iso(curtas),
+        "pausas_do_motor": pares_iso(p.intervalos_do_motor),
+        "intervalo_indenizavel": te.intervalo_indenizavel,
+        "intervalo_cadastrado_min": numero(declarado),
+        "fonte_intervalo": fonte,
+        "previsto_min": numero(previsto),
+        "pausa_pre_assinalada_min": numero(carimbo),
+        "noturno_prorroga": bool(prorroga),
+        "ausencia_inteira": dia in motor.dias_com_ausencia_inteira,
+        "parcial_com_ponta": bool(motor._parciais_do_dia(dia)),
+        "publicado_min": { [nao verificado]
+            chave: numero(getattr(p, campo))
+            for chave, campo in CAMPOS_PERIODO.items()
+        },
+    }
+
+
+def montar_dias(mes, c, contextos, diario):
+    resultado = c["resultado"]
+    grupos = defaultdict(list)
+    vistos = set()
+
+    # A classificacao vem das listas definitivas do resultado.
+    # app/ponto/motor_calculo_v2.py:2808-2843
+    for classe, ps in (
+        ("normal", resultado.periodos),
+        ("ft", resultado.periodos_ft),
+    ):
+        for p in ps:
+            if id(p) in vistos:
+                raise ErroSonda("periodo duplicado no resultado")
+            vistos.add(id(p))
+
+            if id(p) not in resultado.dia_da_jornada:
+                raise ErroSonda("periodo sem dia da jornada")
+            grupos[resultado.dia_da_jornada[id(p)]].append(
+                (classe, p)
+            )
+
+    registros = {}
+
+    for dia, ps in sorted(grupos.items()):
+        if not any(p.pausa_pre_assinalada_min is not None
+                   for _, p in ps):
+            continue
+
+        if dia not in diario:
+            raise ErroSonda("dia carimbado ausente do DiaPago")
+
+        periodos = []
+        for classe, p in ps:
+            ctx = contextos.get(id(p))
+            if ctx is None or ctx["periodo"] is not p:
+                raise ErroSonda("periodo sem contexto da fatia")
+            periodos.append(colher_periodo(p, dia, classe, ctx, c))
+
+        periodos.sort(key=lambda p: p["entrada"])
+        linha = diario[dia]
+
+        registros[dia] = {
+            "tipo": "dia",
+            "colab": c["colab"].pk,
+            "ano": ANO,
+            "mes": mes,
+            "dia": dia.isoformat(),
+            "periodos": periodos,
+            "misto": {p["classe"] for p in periodos} == {
+                "normal", "ft"
+            },
+            "noturno_prorroga": any(
+                p["noturno_prorroga"] for p in periodos
+            ),
+            "previsto_grade_min": numero(c["_prev_dia_m"].get(dia)),
+            "credito_parcial_min": numero(
+                c["_creditos_dia"].get(dia, 0)
+            ),
+            "abono_grade_min": numero(c["_abono_dia"].get(dia, 0)),
+            "orfaos_min": numero(c["_orfaos_por_dia"].get(dia, 0)),
+            "carimbo_regua_dia": linha.versao_motor,
+            "motor_min": valores_min({
+                campo: getattr(linha, campo) for campo in CAMPOS
+            }),
+            "rubricas_por_dia_min": None,
+        }
+
+    return registros
+
+
+def colher_oraculo(c):
+    # Exatamente a chamada do ramo que lavra 'oraculo'.
+    # app/ponto/services/fechamento.py:1502-1513
+    insumos = insumos_do_calculador(
+        c["colab"], c["resultado"],
+        c["_data_ini"], c["_data_fim"],
+        celulas=c["_cels_lote"],
+    )
+
+    return rubricas_por_dia(
+        c["colab"], c["resultado"],
+        c["_data_ini"], c["_data_fim"],
+        insumos=insumos,
+        celulas=c["_cels_lote"],
+        certa_cache=c["_certa_cache"],
+        tipo_escala=c["tipo_escala"],
+        escala_colaborador=c["esc"],
+        feriados=c["feriados"],
+        particao_ft=(
+            c["_particao_ft"] if c["feriado_classificado"] else None
+        ),
+        feriado_classificado=c["feriado_classificado"],
+        batidas_locais=[
+            timezone.localtime(b.timestamp) for b in c["batidas"]
+        ],
+        dias_com_ausencia_inteira=c["_dias_aus_inteira"],
+    )
+
+
+def main():
+    if (
+        connection.settings_dict["HOST"] != "sombra_db"
+        or not connection.get_autocommit()
+    ):
+        raise ErroSonda("sessao fora da sombra")
+
+    erros = ok = carimbados = 0
+
+    with transaction.atomic(durable=True):
+        with connection.cursor() as cur:
+            cur.execute(
+                "SET TRANSACTION ISOLATION LEVEL "
+                "REPEATABLE READ, READ ONLY"
+            )
+            cur.execute("SELECT current_database(), current_schema()")
+            banco, schema = cur.fetchone()
+
+        if (banco, schema) != ("sombra", "juliani"):
+            raise ErroSonda("banco ou schema fora do alvo")
+
+        # Frota do x_1.
+        frota = list(
+            FechamentoMensal.objects.filter(
+                ano=ANO, mes__in=MESES
+            ).order_by("colaborador_id", "mes").values_list(
+                "colaborador_id", "mes"
+            )
+        )
+
+        if len(frota) != len(set(frota)):
+            raise ErroSonda("pares duplicados na frota")
+
+        colabs = len({cid for cid, _ in frota})
+
+        emitir(
+            tipo="inicio", ano=ANO, meses=MESES,
+            agora=AGORA.isoformat(), banco=banco, schema=schema,
+            colabs=colabs, esperados=len(frota),
+        )
+
+        for cid, mes in frota:
+            etapa = "fechamento"
+            registros = {}
+            falha = None
+            saida = []
+
+            try:
+                with transaction.atomic():
+                    c, contextos = apurar(mes, cid)
+
+                    etapa = "DiaPago"
+                    diario = materializar(mes, c)
+
+                    etapa = "dias_carimbados"
+                    registros = montar_dias(mes, c, contextos, diario)
+
+                    # Falha informativa do calculador conserva
+                    # os dias ja colhidos pela porta do motor.
+                    if registros:
+                        etapa = "rubricas_por_dia"
+                        try:
+                            with transaction.atomic():
+                                rubricas = colher_oraculo(c)
+                                for dia, registro in registros.items():
+                                    rub = rubricas.get(dia)
+                                    if rub is None:
+                                        raise ErroSonda(
+                                            "calculador sem dia carimbado"
+                                        )
+                                    registro["rubricas_por_dia_min"] = (
+                                        valores_min(rub.valores)
+                                    )
+                                    registro["rubricas_nao_decide"] = (
+                                        sorted(rub.nao_decide)
+                                    )
+                        except Exception as e
+
+[truncado em 20000 de 42684 caracteres]
 
 ## 21/12 22:18 · sessao b7fcd6862573 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -1708,29 +2452,4 @@ O snapshot imprime contagens da própria foto, mas permite FM e DiaPago vazios q
 
 A reversão com foto vazia está proibida pelo aval. O teste existente exercita DRY nesse caso (`bin/tests/test_reversao_o263.sh:351-365`). Nenhum comando de produção foi executado.
 
-## 21/12 21:41 · sessao f198035f0acd · - · - · origem=Ronald (tmux)
-
-- A exportação recebe empresa, mês e ano, sem opção de exclusão individual. O juiz determina quem entra, enquanto a aprovação funciona como carimbo. `app/folha/views.py:125-150,203-260`.
-- O mapa de portas encaminha retenções existentes para tratamento de suas causas. `app/folha/portas_retencao.py:42-78,112-126`.
-- Resolver dia registra trabalho, falta ou ausência justificada, com possíveis alterações de batidas e encerramento de perguntas. `app/ponto/services/veredito_celula.py:388-537`.
-- Cobrar este dia rejulga a célula e cobra somente quando identifica fundamento. `app/chamados/services/cobrar_dia.py:27-70`.
-- Gestão de HE autoriza ou recusa minutos por data, grava decisão e autoria e solicita recálculo. `app/ponto/portas/he.py:44-99,194-250`.
-- A reabertura individual altera somente o carimbo de aprovação. `app/ponto/services/fechamento.py:1669-1675`. A reabertura do período abrange toda a empresa. `app/ponto/services/fechamento.py:1791-1811`.
-- O recálculo deriva novamente os motivos do espelho. `app/ponto/services/fechamento.py:1325-1328,1405-1435`.
-
-Nenhuma dessas portas oferece retenção declaratória de pessoa por competência. O estado efetivo dos onze IDs permanece [nao verificado].
-
-## 21/12 21:41 · sessao ad59204816b9 · - · - · origem=Ronald (tmux)
-
-**Bloqueia 11.** Não existe exclusão declarada de colaborador por competência entre os motivos consumidos pelo exportador. O juiz contempla rescisão, código Domínio, férias com batida, cadastro zero, furo de espelho, homologação e HE sem decisão. `app/folha/export.py:879-895,983-1151`.
-
-- `cobranca_indevida` existe, mas representa chamado vivo sem lastro, conforme os códigos `COBRANCA_EM_DIA_SEM_TRABALHO` e `COBRANCA_SEM_FURO`. Cobrança excessiva de minutos de atraso/antecipada não é esse critério. `app/escala/models.py:1769-1778`, `app/ponto/supra_juiz.py:544-552,575-580`.
-- A retenção pelo classificador exclui a pessoa inteira antes de gerar eventos e faltas. A rubrica 8069 soma atraso e antecipada. `app/folha/export.py:400-416,828-857`.
-- `fora_da_folha` deriva a lista do mesmo juiz e apresenta motivos, datas, grupos e ações. `app/folha/fora_da_folha.py:150-178,247-300,318-375`.
-- `regerar_txt_dominio` gera novamente o TXT integral por empresa e competência. Com `--aplicar`, exige usuário existente e motivo, registra novo TXT e invalida o anterior, mantendo hash e conteúdo. Não verifica perfil do usuário informado nem oferece seletor de pessoa. `app/folha/management/commands/regerar_txt_dominio.py:35-60,90-129`, `app/folha/models.py:143-188`.
-- Existe comando de passivo validado com seletor de pessoas, mas seus TXT parciais destinam-se exclusivamente aos casos de passivo materializado e alterado em competência exportada, sem registro como vigente ou entrega ao DP. `app/chamados/management/commands/materializar_passivo_validado.py:49-65,276-302`.
-- A competência 11/2026 não está na guarda especial de recálculo, restrita à 09/2026. A retenção decorre dos fatos e vereditos vivos, sem persistência de decisão declarada. `app/ponto/services/fechamento.py:39-53,698-728,1920-1932`, `app/folha/export.py:1096-1151,1467-1484`.
-
-Estados, protestos e pendências efetivos dos 11 IDs em produção são [não verificado].
-
-_6303 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6305 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
