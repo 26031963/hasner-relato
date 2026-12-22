@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 04:02** · publicado em **22/12/2026 04:01** (UTC-3)
+> Ultima resposta processada: **22/12/2026 04:09** · publicado em **22/12/2026 04:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 04:09 · sessao 65026331c06a · - · - · origem=Ronald (tmux)
+
+**Oito vermelhos novos da t10**, classificados pelo sítio de origem.
+
+| Selo | Decisão |
+|---|---|
+| `test_a_classificar_publicado_sem_entrar_como_criterio_amplo` | Registro informativo. Conferir `CLASSIFICAR` após eliminar a nova derivação B1. `app/core/tests/test_medida_turno_do_par.py:425,616` |
+| `test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit` | Defeito do produto. `app/core/tests/test_medida_turno_do_par.py:518` |
+| `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` | Defeito do produto. `app/core/tests/test_medida_turno_do_par.py:548` |
+| `test_MORDE_candidato_amplo_novo_e_publicado_sem_travar_a_catraca` | Defeito do produto refletido na catraca. `app/core/tests/test_medida_turno_do_par.py:768` |
+| `test_MORDE_chamada_morta_no_juiz_exige_registro_da_composicao` | Defeito do produto refletido na catraca. `app/core/tests/test_medida_turno_do_par.py:625` |
+| `test_MORDE_numero_curado_pede_registro_no_mesmo_commit` | Defeito do produto refletido na catraca. `app/core/tests/test_medida_turno_do_par.py:907` |
+| `test_registro_por_sitio` | Eliminar as derivações novas. Registro J/P/E residual somente com fundamento. `app/ponto/tests/test_contract_no_batida_date.py:143-148,431-437` |
+| `test_selo_turno_sem_derivacao_nova` | Defeito do produto refletido na mesma catraca. `app/chamados/tests/test_e3_c8c_sem_banco.py:153-164` |
+
+**Cura da classe.**
+
+- `flip_batida.py:76,90-91` deve ler `turnos.py::dia_do_turno_da_batida` (:3070) e os dias afetados de `dias_do_salvamento` (:3288). O próprio escritor já consome essa autoridade em `registro_batida.py:267-277,379-388`.
+- `veredito_celula.py:529,538` deve distinguir dia julgado pela célula/turno e instante civil que toca outra competência. A conversão da competência já existe em `fechamento.py::competencia_do_fato` (:1979), mediante `_so_a_data` (:1935). `recalcular_por_evento` (:2256) aceita data ou instante.
+- Preservar F6 de cada competência na virada `fechamento.py:2038-2053`. L-085 rege o dia do turno (`app/docs/LEIS.md:119`), com a resposta para marca sem reclamante no corte `app/docs/CORTES.md:741`.
+- Certificar com os RED existentes `test_resolver_f1a.py:786,810,828,843,871`, ORM `test_o121_gerar_txt_nao_fecha.py:501,518,544`, acrescentando o caso em que uma alteração modifica o pareamento de outra PK. O juiz já calcula essas mudanças em `turnos.py:3270-3278`.
+
+A catraca exige igualdade dos números registrados e veto à alta em `app/core/tests/test_medida_turno_do_par.py:480-486`. Após a cura, atualizar no próprio commit os registros efetivamente alterados. Valores resultantes [nao verificado].
+
+**Outra recusa a propagar.** A relavra síncrona pode levantar `RuntimeError` (`fechamento.py:2288-2289`). Trabalhou e flip chegam a ela (`veredito_celula.py:595-598`, `flip_batida.py:96-100`), mas seus POSTs só tratam retornos (`views.py:3495-3497,3621-3631`). Preservar o rollback e devolver a recusa pelo envelope atual.
+
+Nenhum teste executado. Nenhum arquivo criado, editado ou apagado. Uma janela de leitura de 141 linhas excedeu a dieta, sem justificativa prévia, em `app/core/tests/test_medida_turno_do_par.py:506-646`.
 
 ## 22/12 04:02 · sessao 87ee9fdf78a3 · LOTE-CONHECE-A-IRMA · verificador · origem=Code
 
@@ -2306,64 +2334,4 @@ Execução dos testes, tempo antes/depois do clique e prova em sombra [nao verif
 
 **Parecer final:** cabe na obra de origem. A abertura técnica fica pendente da confirmação do corredor e da resolução da equivalência temporal do item (2). O item (1) tem autoridades suficientes para um brief próprio, sujeito ao custo medido antes da construção. `app/docs/BACKLOG.md:2541`, `app/docs/CORTES.md:1012-1016`.
 
-## 22/12 02:12 · sessao 35127ec9d5c7 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: resolver a geradora nula pelo vínculo do dia | onde: app/ponto/motor_calculo_v2.py:1188
-
-### 1. Bloqueios anteriores
-
-- **Segunda releitura — curado.** O trabalhado original é guardado antes da primeira reescrita e reutilizado nas seguintes. `app/ponto/calculador/periodo.py:635-639,833`.
-- **Cauda — curado.** A exclusão foi retirada. O dia medido do col255, com dedução de 60, passa a ter teto `max(0, 720 − 60 − 683,62) = 0`. `x_4_correcao.md:4`, `app/ponto/motor_calculo_v2.py:1400`.
-- **Geradora nula — parcialmente curado.** A célula é aceita, mas ainda falta garantir a identidade do vínculo usado na dedução. `app/ponto/motor_calculo_v2.py:1181-1196`.
-
-### 2. Cauda e janela
-
-Todas as exclusões do aval continuam protegidas.
-
-| Exclusão | Guarda |
-|---|---|
-| Pausa fixa | `app/ponto/motor_calculo_v2.py:1187,1193` |
-| Sem batida descontada | `app/ponto/motor_calculo_v2.py:1164,1168,1176` |
-| Aberto | `app/ponto/motor_calculo_v2.py:1165,1174` |
-| Dois turnos | `app/ponto/motor_calculo_v2.py:1161,1171` |
-| Previsto até 240 min | `app/ponto/motor_calculo_v2.py:1161` |
-| Folga ou feriado | `app/ponto/motor_calculo_v2.py:1165,1179,1189` |
-
-**Exemplo diurno**, calculado estaticamente. Comercial 08–17, duração cadastrada de 60 minutos, janela de saída ativa sem autorização. Batidas 08:40 / 12:00 / 13:00 / 17:20.
-
-- Saída efetiva às 17:00, com 20 minutos fora da janela. `app/ponto/motor_calculo_v2.py:2017`.
-- Trabalhado = 500 − 60 = 440 minutos. `app/ponto/motor_calculo_v2.py:3650,3675,3689`.
-- Teto = 540 − 60 − (440 + 20) = **20 minutos de 8069**. `app/ponto/motor_calculo_v2.py:3692,1398-1400`.
-
-A conta segue correta. Os campos da base de HE ficam nulos nesse recorte diurno. `app/ponto/motor_calculo_v2.py:2056-2061`.
-
-### 3. Bloqueio — identidade do vínculo
-
-`self._ec` recebe diretamente o vínculo da fatia. O fechamento só preenche `_dono_do_dia` para células com geradora identificada. Na ausência de dias julgados, a fatia pode abranger toda a vigência, inclusive uma sobreposição. `app/ponto/motor_calculo_v2.py:2695`, `app/ponto/services/fechamento.py:237-241,330-332,413-418`.
-
-**Contraexemplo estático:**
-
-- Vínculo A, encerrado em 12/12, duração 90.
-- Vínculo B, ativo desde 10/12, duração 60.
-- Célula de 11/12 com geradora nula e DNA livre. O juiz escolhe B. `app/escala/alimentacao.py:297-298`.
-- Se A apurar esse dia, com cadastro 08–17 e batidas 08:30 / 12:00 / 12:40 / 17:00, o teto usará a duração de A. Resultado **0**, quando deveria ser **10**. `app/ponto/motor_calculo_v2.py:1196,1400`.
-
-O erro alcança a soma financeira do fechamento. `app/ponto/motor_calculo_v2.py:376-377`, `app/ponto/services/fechamento.py:1268`. Ocorrência nas competências medidas [nao verificado].
-
-### 4. Fila — vida útil do atributo
-
-`_trabalhado_teto_motor` sobrevive ao `deepcopy`. O `dataclasses.replace` aplicado ao próprio período perde o atributo dinâmico. Se o mesmo objeto receber novo trabalhado, o `hasattr` conserva o valor antigo. `app/ponto/motor_calculo_v2.py:207-274`, `app/ponto/calculador/periodo.py:637-639`.
-
-O recálculo mensal normal cria períodos novos. `app/ponto/motor_calculo_v2.py:2655,3178,3637`. Reaproveitamento de período relido no motor [nao verificado].
-
-### 5. Testes novos [nao verificado]
-
-Os esperados são independentes do resultado calculado.
-
-- Cauda batida, molde medido e cauda sem pausa esperam respectivamente 20, 0 e 20. `app/ponto/tests/test_teto_pausa_batida.py:355-375`.
-- Segunda releitura exige 330 nas duas passagens. `app/ponto/tests/test_teto_pausa_batida.py:189-194,264-269`.
-- Geradora nula exige 10 e geradora diferente exige 30. O primeiro teste entrega ao juiz somente um candidato, deixando o bloqueio acima descoberto. `app/ponto/tests/test_teto_pausa_batida.py:449-467`.
-
-Confirmação integrada do PRONTO de 9 pessoas e 58 dias [nao verificado].
-
-_6382 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6383 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
