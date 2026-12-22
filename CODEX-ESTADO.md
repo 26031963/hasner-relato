@@ -1,7 +1,191 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 01:55** · publicado em **22/12/2026 01:56** (UTC-3)
+> Ultima resposta processada: **22/12/2026 01:57** · publicado em **22/12/2026 01:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 01:57 · sessao 9556e6933e65 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 3 | proximo: restringir a releitura e corrigir as guardas excedentes do predicado | onde: app/ponto/calculador/periodo.py:633
+
+## 1. Bloqueios
+
+**B1 — O predicado exclui dias elegíveis por exigir condições cadastrais adicionais.**
+
+O exemplo mais forte é a exigência de `cel.escala_geradora_id == ec.pk`. A célula admite geradora nula, e o juiz do vínculo expressamente resolve essa situação pelo vínculo vigente. Portanto, pode existir célula, vínculo válido, cadastro conhecido e pausa batida descontada, mesmo com geradora nula. A cura devolveria zero de dedução. `app/ponto/motor_calculo_v2.py:1188-1190`, `app/escala/models.py:1850-1854`, `app/escala/alimentacao.py:282-299`.
+
+Contraexemplo sintético — comercial 08–17, duração 60, batidas 08:30 / 12:00 / 12:40 / 17:00, célula com DNA livre e vínculo vigente, geradora nula. A regra manda 10 minutos de 8069. A guarda adicional conserva 30. `app/ponto/tests/test_teto_pausa_batida.py:212-214`, `app/ponto/motor_calculo_v2.py:1188-1190`. Ocorrência em produção [nao verificado].
+
+**B2 — A mudança em `reler` alcança indiscriminadamente períodos julgados pelo motor.**
+
+O cálculo captura o trabalhado original de qualquer período com `_pontas_parcial`. Esse carimbo é escrito pelo teto para todos os períodos normais que ele percorreu, inclusive os excluídos desta cura. `app/ponto/calculador/periodo.py:633-634`, `app/ponto/motor_calculo_v2.py:1419-1422`.
+
+Contraexemplo fora dos 33 casos:
+
+- Cadastro 12x36, 07–19, pausa fixa 12–13.
+- Batidas 09:20 / 12:00 / 13:00 / 15:00.
+- Previsto 660, trabalhado original 340, pausa descontada pelo motor zero, pois o turno durou menos de 360 minutos.
+- Releitura desconta 60 e obtém 280 trabalhados. Teto anterior da releitura = 380. Teto novo = 320. A diferença é de 60 minutos, em dia excluído da BATIDA.
+
+Conta estática pela geometria correspondente ao caso 14. `app/ponto/motor_calculo_v2.py:3210-3235`, `app/ponto/calculador/periodo.py:756-784`, `app/ponto/calculador/periodo.py:828`. Execução [nao verificado].
+
+A paridade literal dos 33 casos fundamenta levar os 330 do motor ao leitor no caso 14. O aval contém autorização específica para o O73 no caso 22. A substituição geral da base de trabalhado excede esse alcance, considerando x_3 itens 1 e 3 e x_7 D4. `app/ponto/calculador/periodo.py:633-634`, `app/docs/CORTES.md:955-957`.
+
+Há ainda uma consequência na segunda releitura do próprio caso 14. A primeira usa os 330 originais e reescreve o trabalhado para 270. A segunda captura esses 270 como se fossem o trabalhado original, podendo voltar aos 390 de pontualidade. `app/ponto/calculador/periodo.py:633-634`, `:779-784`, `:828`. Execução [nao verificado].
+
+## 2. Matriz A — casos 1 a 33
+
+**T** = `app/ponto/tests/test_teto_pausa_batida.py`. Todos os valores abaixo são minutos de 8069, conforme x_6 A e a correção x_3 item 1.
+
+| Caso | Cadastro | Batidas E/S | Regra corrigida / teste | Prova | [nao verificado]
+|---:|---|---|---:|---|
+| 1 | Comercial 08–17, duração 60 | 08:30, 12, 12:40, 17 | 10 / 10 | T:212 |
+| 2 | Comercial 08–17, duração 60 | 07:40, 12, 13, 16:40 | 0 / 0 | T:216 |
+| 3 | Comercial 08–17, fixa 12–13 | 07:40, 12, 13, 16:40 | 0 / 0 | T:220 |
+| 4 | Comercial 08–17, duração 60 | 08:30, 12, 12:50, 17 | 20 / 20 | T:224 |
+| 5 | Comercial 08–17, duração 60 | 08, 12, 13:30, 17 | 0 / 0 | T:228 |
+| 6 | Comercial 08–17, duração 60 | 08:30, 11, 11:30, 14, 14:30, 17:30 | 0 / 0 | T:232 |
+| 7 | Comercial 08–19, duas fixas | 08, 12, 13, 16, 16:15, 19 | 0 / 0 | T:236 |
+| 8 | 12x36 07–19, duração 60 | 07:30, 11:30, 12:30, 19:30 | 0 / 0 | T:240 |
+| 9 | 12x36 07–19, duração 60 | 07:20, 12, 13, 19 | 20 / 20 | T:244 |
+| 10 | 12x36 19–07, fixa 01–02 | 19:20, 01, 02, 07 | 20 / 20 | T:247 |
+| 11 | 12x36 19–07, duração 60, CCT | 19:30, 23:30, 00:30, 07:30 | 0 / 0 | T:250 |
+| 12 | 12x36 07–19, duração 60 | 07, 11, 11:49, 19 | 0 / 0 | T:254 |
+| 13 | 6x1 07–13, duração 15 | 07:20, 10, 10:15, 13 | 20 / 20 | T:257 |
+| 14 | 12x36 07–19, fixa 12–13 | 09:30, 12, 13, 15 | 330 / 330 | T:261 |
+| 15 | 12x36 07–19, fixa pré-assinalada 11–12 | 07:30, 19 | 30 / 30 | T:267 |
+| 16 | 12x36 07–19, fixa 11–12, indenizável | 07, 19 | 0 / 0 | T:270 |
+| 17 | 12x36 07–19, duração 60, marcada | 07:30, 19 | 30 / 30 | T:273 |
+| 18 | 6x1 sábado 07–11, duração padrão 60 | 07, 10:40 | 20 / 20 | T:277 |
+| 19 | 12x36 07–19, duração 60 | 07, 11 | 480 / 480 | T:281 |
+| 20 | 6x1 07–13, duração 15 | 07, 13 | 0 / 0 | T:285 |
+| 21 | 12x36 07–19, duração 60, aberto | 07, 11, 12 | 0 / 0 | T:290 |
+| 22 | 12x36 07–19, duração 60, dois turnos | 07, 08, 18, 19 | 0 / 0 | T:293 |
+| 23 | 12x36 07–19, duração 60 | 07, 12, 12:02, 19 | 0 / 0 | T:297 |
+| 24 | 12x36, fixa 11–12, parcial 07–07:15 | 07:30, 19 | 15 / 15 | T:300 |
+| 25 | 12x36 19–07, duração marcada, cauda | 19, 08 | 0 / 0 | T:304 |
+| 26 | Comercial 08–17, fixa 12–13, FT | 08, 12, 13, 17 | 0 / 0 | T:307 |
+| 27 | Comercial 08–17, fixa 12–13, feriado em FT | 08, 12, 13, 17 | 0 / 0 | T:311 |
+| 28 | 12x36 07–19, fixa 12–13, feriado previsto | 07, 12, 13, 19 | 0 / 0 | T:315 |
+| 29 | Comercial, fixa, CLT | 08:05, 12, 13, 16:55 | 0 / 0 | T:318 |
+| 30 | Comercial, fixa, CCT | 08:10, 12, 13, 16:50 | 0 / 0 | T:321 |
+| 31 | Comercial, fixa, CLT | 08:06, 12, 13, 16:55 | 0 / 0 | T:325 |
+| 32 | 12x36 07–19, fixa, HE permitida | 07, 12, 13, 19:10 | 0 / 0 | T:329 |
+| 33 | 12x36 07–19, fixa, HE permitida | 07, 12, 13, 19:11 | 0 / 0 | T:332 |
+
+**Os 33 esperados coincidem com o gabarito corrigido.** As caracterizações de 14, 17, 19, 20 e 31 foram expressamente autorizadas por x_3 item 1. Nenhum esperado da tabela depende de calcular dinamicamente o resultado pelo código sob teste. T:152-209, T:212-334. [nao verificado]
+
+Os seis REDs também exigem os valores corretos das outras rubricas.
+
+| Caso | 0243 | 0025 | HE | Prova |
+|---:|---:|---:|---:|---|
+| 1 | 20 | 0 | 0 | T:213-214 |
+| 2 | 0 | 0 | 0 | T:217-218 |
+| 4 | 0 | 0 | 0 | T:225-226 |
+| 6 | 0 | 0 | 0 | T:233-234 |
+| 8 | 0 | 0 | 0 | T:241-242 |
+| 11 | 0 | 360 | 0 | T:251-252 |
+
+### Geometria
+
+Nenhum horário de batida foi trocado em relação à tabela A. O teste 18 usa corretamente o override de sábado. O 11 cadastra a CCT e desativa a janela. T:54-100, T:250-252, T:277-279. [nao verificado]
+
+A ata, entretanto, é montada manualmente por posição em todos os casos. Isso merece atenção especial no 14, que acende as pontas externas apesar das distâncias de 150 e 240 minutos dos marcos. A ata pode determinar o período quando todas as batidas estão explicadas. A equivalência com a ata produzida normalmente está [nao verificado]. T:111-134, `app/ponto/motor_calculo_v2.py:690-737`.
+
+Nos casos 21, 26 e 27, o teste trata expressamente a ausência de rubrica do calculador e exige zero na pontualidade do motor e de `reler`. T:166-192. [nao verificado]
+
+## 3. Predicado contra x_5 seção 3 e x_3 item 2
+
+**M** = `app/ponto/motor_calculo_v2.py`.
+
+| Condição autorizada | Implementação | Parecer |
+|---|---|---|
+| Previsto conhecido | M:1376-1378 | Confere |
+| Previsto > 240 | M:1159 | Confere |
+| Dia de trabalho | M:1189-1190 | Confere |
+| Sem FT no dia | M:1159,1163,1242 | Confere |
+| Sem feriado | M:1179 | Confere, com guarda adicional |
+| Cadastro por duração | M:1188-1189 | Confere pelo DNA |
+| Sem pausa fixa efetiva, inclusive override | M:1192 | Confere |
+| Duração cadastrada pelo juiz | M:1195 | Confere |
+| 0 < D < previsto | M:1200 | Confere |
+| Exatamente um turno e um período correspondente | M:1159,1170-1176 | Confere |
+| Período completo e encerrado | M:1163-1165,1174 | Confere |
+| Sem pré-assinalação | M:1166 | Confere |
+| Pausa reconhecida e desconto positivo correspondente | M:1162,1167,1176 | Confere |
+| Ausência dos dois campos de cauda | M:1168-1169 | Confere |
+| Independência da marca indenizável | M:1159-1200 | Confere |
+| Dedução única, cadastrada | M:1379-1383,1399 | Confere |
+
+**Nenhuma condição expressa do predicado está ausente.** Há três restrições adicionais de interesse material.
+
+Todas as hipóteses abaixo usam o cadastro e as batidas do caso 1, cuja cura vale 30 → 10. T:212-214.
+
+| Restrição adicional | Dia plausível excluído | Prova |
+|---|---|---|
+| Calendário precisa ser injetado | Motor com célula e vínculo alimentados, dia comum confirmado pelo juiz de feriado via fallback | M:903-906,1080-1091,1179 |
+| `dna.marcos` precisa ser preenchido | Célula de trabalho com modo duração conhecido, marcos ausentes no DNA e horário disponível no vínculo | M:1188-1189, `app/escala/models.py:1245-1279` |
+| Geradora precisa coincidir com `_ec.pk` | Célula com geradora nula e vínculo vigente resolvido pela autoridade existente | M:1189-1190, `app/escala/alimentacao.py:282-299` |
+
+A restrição do calendário poupa consultas, conforme exigido pelo brief. O fechamento e o espelho normalmente alimentam os feriados. A disponibilidade desse insumo em todas as portas reais está [nao verificado]. `app/ponto/services/fechamento.py:973-987`, `app/ponto/services/espelho.py:1173-1191`.
+
+A exigência de um modo de intervalo conhecido é legítima. O juiz já identifica DNA sem essa informação como cadastro de modo indeterminado. `app/ponto/juiz_batida.py:420-428`.
+
+## 4. Escopo do `!` e mudanças no calculador
+
+**Motor — confere o escopo textual do diff x_1.** Os sítios modificados estão no campo novo, no ajudante e no teto autorizado. M:270,1153-1200,1242-1243,1379-1383,1399-1412. Correspondência do histórico Git com a main [nao verificado].
+
+**O73 — autorizado por x_3 item 3.** O calculador recebe o par final gravado pelo motor e evita reaplicar a parcial e o teto. `app/ponto/calculador/alimentacao.py:332-337`, `app/ponto/calculador/regras.py:235-237,290-302`.
+
+A alteração alcança outros dias da mesma classe O73. Exemplo sintético: 12x36 07–19, duração 60, batidas 07 / 08 / 18 / 18:30, dois turnos fechados. Trabalhado 90. A conta anterior do calculador pode resultar em 630 de pontualidade. O O73 conserva somente os 30 da antecipada externa. M:3120-3144, `app/ponto/calculador/regras.py:289-302`. Execução [nao verificado].
+
+Essa extensão é coerente com a autorização para consumir a decisão do O73. Seu impacto na lavratura do oráculo precisa integrar a comparação por dia, pois o fechamento escreve essa versão separadamente. `app/ponto/services/fechamento.py:1492-1532`. Impacto efetivo nos 95 dias excluídos [nao verificado].
+
+**Trabalhado em `reler` — bloqueio B2.** A abrangência da modificação é maior que a necessária para transportar a dedução ou atender à exceção O73. O próprio módulo identifica `reler` como porta de ensaio. A extensão ainda compromete a capacidade de detectar divergências de releitura. `app/ponto/calculador/periodo.py:541-546,633-634,828`.
+
+## 5. Censo dos campos e das tuplas
+
+### Campos
+
+| Campo | Leitores e escritores diretos localizados |
+|---|---|
+| `pausa_duracao_teto_min` | M:270,1380-1383; `app/ponto/calculador/alimentacao.py:337`; `app/ponto/calculador/regras.py:168,171,182,299`; T:204,381,424,483; `app/ponto/tests/test_fronteira_pontualidade_completa.py:85` |
+| `_pontas_parcial` | M:1346,1422; `app/ponto/calculador/alimentacao.py:332`; `app/ponto/calculador/periodo.py:634`; `app/ponto/calculador/regras.py:167` |
+| `minutos_trabalhados` para o novo teto da releitura | `app/ponto/calculador/periodo.py:633,779,828` |
+
+### Tuplas de seis para oito posições
+
+| Local | Operação |
+|---|---|
+| `app/ponto/calculador/alimentacao.py:335-337` | Constrói oito posições |
+| `app/ponto/calculador/alimentacao.py:352` | Transporta o mapa |
+| `app/ponto/calculador/alimentacao.py:619-620` | Preserva a cauda `*_p0[6:]` |
+| `app/ponto/calculador/periodo.py:470` | Preserva a cauda `*_p0[6:]` |
+| `app/ponto/calculador/periodo.py:610` | Recebe o mapa na releitura |
+| `app/ponto/calculador/regras.py:237` | Desempacota seis posições e `*_decisao` |
+| `app/ponto/calculador/regras.py:235-236,293` | Consulta a oitava posição e desempacota o par financeiro |
+| `app/ponto/calculador/regras.py:299` | Consulta a sétima posição |
+| `app/ponto/calculador/regras.py:988` | Encaminha a sequência ao juiz comum |
+| `app/ponto/management/commands/diff_calculador.py:476-477` | Reconstrói a primeira tupla com seis posições |
+| `app/ponto/management/commands/diff_calculador.py:488-499` | Lê por índices de 0 a 5 |
+| `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:670-677` | Encaminha as tuplas ao calculador |
+| `app/ponto/tests/test_o280_bateria_da_lei.py:3107` | Conta tuplas |
+| T:181 | Encaminha as tuplas do turno aberto |
+
+O único desempacotamento posicional integral localizado na busca foi o de `regras.py:237`, já adaptado para receber ambas as aridades. Cobertura de acessos indiretos por reflexão [nao verificado].
+
+O crédito parcial continua consumindo o atraso efetivamente julgado e limita o abatimento ao próprio dia. `app/ponto/services/credito_parcial.py:80-101`. A composição preserva os objetos `PeriodoCalculo` por concatenação. `app/ponto/services/fechamento.py:120-123`.
+
+## 6. Fila
+
+1. **Diagnóstico perde o carimbo.** O `diff_calculador` remove as duas posições novas da primeira tupla. O número efetivamente comparado vem de `_rub_do_dia`. Atualizar a testemunha e a descrição de `do_dia`, ainda documentada com seis posições. `app/ponto/management/commands/diff_calculador.py:476-514`, `app/ponto/calculador/regras.py:716-718`.
+
+2. **Prova da geometria.** A matriz usa atas construídas manualmente e exige geometria numérica explicitamente nos seis REDs. Nos demais casos, a certificação da geometria pela porta real e da declaração de supressão dos casos 16 e 20 permanece [nao verificado]. T:111-134, T:207-209, T:270, T:285.
+
+3. **Duração histórica.** O DNA congela o modo e os marcos, enquanto a duração é lida do tipo de escala vivo. Uma divergência histórica permanece [nao verificado]. `app/ponto/management/commands/gerar_celulas.py:105-112`, `app/ponto/juiz_batida.py:153-156`.
+
+**Veredito:** os gabaritos e o sítio da cura conferem. Os dois bloqueios decorrem das exclusões adicionais do predicado e da ampliação do cálculo de pontualidade em `reler`. M:1179-1190, `app/ponto/calculador/periodo.py:633-634,828`.
+
+RED, mutantes, execução Django, DIFF nas competências 11/12 e inclusão efetiva dos 58 dias [nao verificado].
 
 ## 22/12 01:55 · sessao bb557f703779 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -2411,186 +2595,4 @@ LEI-AKITA: origem=app/ponto/services/fechamento.py:2007, testemunha=app/folha/ex
 
 Nenhum commit, operação de banco ou deploy executado. [nao verificado]
 
-## 22/12 00:44 · sessao c1ed1a881ad8 · TETO-PAUSA-POR-DURACAO · leitura · origem=Code
-
-RESUMO: achado | proximo: conferir bases equivalentes na sonda e decidir o ! da BATIDA | onde: app/ponto/motor_calculo_v2.py:1334
-
-A comp. 12 tem **9 pessoas, 58 dias e 1.469,94 minutos de excesso aritmético na 8069**, na geometria informada pelos anexos. A confirmação do valor final de folha exige conferir a pausa efetivamente descontada, os minutos fora da janela e os créditos parciais. Fonte: `x_1_teto_classes.md:20`, `x_2_dias.txt:178-334`, `app/ponto/services/fechamento.py:1264-1269`.
-
-O sítio do teto foi confirmado na cópia. A correspondência do hash com a main de produção, a execução dos testes e a execução da sonda estão [nao verificado]. [nao verificado]
-
-# A. TABELA COMPLETA DE CASOS
-
-## Convenções
-
-Para reduzir a extensão das referências nesta tabela:
-
-- **M** = `app/ponto/motor_calculo_v2.py`
-- **L** = `app/docs/LEIS.md`
-- **C** = `app/docs/CORTES.md`
-- **T** = `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py`
-- **B** = `app/ponto/tests/test_o280_bateria_da_lei.py`
-
-A pausa tem duas dimensões independentes no cadastro:
-
-- **Fixa ou duração** determina se existem horários declarados para o intervalo. `app/escala/models.py:241-259,335-354`.
-- **Marca indenizável S/N** determina a intenção de indenizar a pausa não batida, sujeita à declaração com trilha. `L:79-80`, `C:828`, `T:60`.
-
-A coluna MARCADA do anexo precisa ser conferida nessas duas dimensões. O próprio teste vivo contém escala por duração com marca indenizável verdadeira. `T:251-275`. [nao verificado]
-
-## Regra da conta
-
-Para dia previsto, com jornada bruta \(B\), pausa contratual devida \(D\), pausa efetivamente gozada \(G\), trabalho \(T_r\) e pontualidade apurada nas pontas \(R\):
-
-- Previsto contratual = \(B-D\).
-- Trabalhado = tempo efetivo do turno menos a pausa reconhecida e descontada.
-- 8069 = \(\min(R,\max(0,B-D-T_r))\), considerando também a presença fora da janela prevista pela L-093.
-- 0243 = suprimido integral quando \(D-G>10\), observadas as condições específicas do regime.
-- HE respeita a jornada contratual, a autorização, o intervalo indenizado e a tolerância aplicável.
-
-Fundamento: CLT arts. 58, 71 e 74, `L:79-82,113,117`, `M:1330-1345,2019-2057`, `C:938`.
-
-Os horários abaixo são casos sintéticos de certificação, salvo aqueles expressamente identificados como medidos. A coluna main representa leitura estática e asserções dos testes existentes. A execução dos casos novos está [nao verificado]. Nos exemplos com compensação nas pontas, considera-se janela de HE autorizada ou desativada. [nao verificado]
-
-### A.1. Pausa batida em jornada contínua
-
-Todos os valores estão em minutos. A sequência numérica é **previsto / trabalhado / pausa / 8069 / HE / 0025 / 0243**.
-
-| n | Cadastro | Batidas | Regra | Quanto o dia vale, com a conta | Main da cópia | Veredito e teste vivo | [nao verificado]
-|---:|---|---|---|---|---|---|
-| 1 | Comercial 08–17, CLT, duração 60, pré N | 08:30 E, 12 S, 12:40 E, 17 S | Art. 71 §4, L:80,82,113 | **480/470/40/10/0/0/20**. P=540−60; T=510−40; 8069=min(30,480−470); 0243=60−40 | 540/470/40/30/0/0/20. M:1334-1345,3599-3622 | **Muda −20 na 8069.** Teste análogo de intra: `app/ponto/tests/test_intervalo_universal.py:79`. Sem teste integrado exato |
-| 2 | Comercial 08–17, CLT, duração 60, pré N | 07:40 E, 12 S, 13 E, 16:40 S | L:82,113,117 | **480/480/60/0/0/0/0**. T=540−60; min(20,0)=0 | 540/480/60/20/0/0/0. M:1334-1345 | **Muda −20.** `test_intervalo_universal.py:43` protege o gozo. Sem teste exato do teto | [nao verificado]
-| 3 | Mesmo horário do caso 2, fixa 12–13, pré N | Mesmas batidas | L:82,113 | **480/480/60/0/0/0/0** | Igual. `app/escala/utils.py:2469-2485` | **NÃO PODE MUDAR.** T:292,524 |
-| 4 | Comercial 08–17, CLT, duração 60, pré N | 08:30 E, 12 S, 12:50 E, 17 S | L:80,113 e C:938 | **480/460/50/20/0/0/0**. T=510−50; déficit=20; suprimido=10, tolerado | 540/460/50/30/0/0/0. M:1334,3612 | **Muda −10 na 8069.** T:517 protege 0243=0. Sem teste exato do teto | [nao verificado]
-| 5 | Comercial 08–17, CLT, duração 60, pré N | 08 E, 12 S, 13:30 E, 17 S | L:80,82,113 | **480/450/90/0/0/0/0**. T=540−90; R=0 | 540/450/90/0/0/0/0. M:1334-1339 | **NÃO PODE MUDAR o dinheiro do dia.** Sem teste exato | [nao verificado]
-| 6 | Comercial 08–17, CLT, duração 60, pré N | 08:30 E, 11 S, 11:30 E, 14 S, 14:30 E, 17:30 S | L:82,113 | **480/480/60/0/0/0/0**. T=540−30−30; min(30,0)=0 | 540/480/60/30/0/0/0, se ambas reconhecidas. M:1334 | **Muda −30.** `app/ponto/tests/test_r1_pausa_de_autoridade_mista.py:116` protege o trabalho entre as pausas. Sem teste exato |
-| 7 | Comercial 08–19, duas fixas 12–13 e 16–16:15, pré N | E/S nos seis marcos | L:82,113 | **585/585/75/0/0/0/0**. 660−60−15 | Igual. `app/escala/utils.py:2469-2485` | **NÃO PODE MUDAR.** B:2039 |
-| 8 | 12x36 diurno 07–19, CLT, duração 60, pré N | 07:30 E, 11:30 S, 12:30 E, 19:30 S | Art. 59-A, L:82,113 | **660/660/60/0/0/0/0**. 720−60; min(30,0)=0 | 720/660/60/30/0/0/0. M:3137-3162,1334 | **Muda −30.** T:292 protege a pausa fixa. Sem teste exato da duração | [nao verificado]
-| 9 | 12x36 dia 07–19, duração 60, pré N | 07:20 E, 12 S, 13 E, 19 S | L:82,113 | **660/640/60/20/0/0/0**. T=700−60; min(20,20)=20 | 720/640/60/20/0/0/0 | **NÃO PODE MUDAR a cobrança legítima.** `app/ponto/tests/test_l093_teto_pontualidade.py:115` protege caso análogo fixo |
-| 10 | 12x36 noturno 19–07, fixa 01–02, CLT, pré N | 19:20 E, 01 S, 02 E, 07 S | Arts. 59-A e 73, L:85,113,119 | **660/640/60/20/0/411,43/0**. Noturno=(420−60)×60/52,5 | Igual. M:1090-1126 | **NÃO PODE MUDAR.** `test_l093_teto_pontualidade.py:115` |
-| 11 | 12x36 noturno 19–07, duração 60, CCT PR000251/2026, pré N, sem prorrogação cadastrada | 19:30 E, 23:30 S, 00:30 E, 07:30 S | CCT cl.38-d, L:86,113,119 | **660/660/60/0/0/360/0**. Noturno=420−60 | 720/660/60/30/0/360/0, se o pareador reconhece a pausa na mesma jornada. M:1334-1345,1090-1126 | **Muda −30.** `app/ponto/tests/test_cl38d_hora_reduzida_12x36.py:55` protege o fator. Interação com cura irmã em E |
-| 12 | 12x36 07–19, duração 60, CLT, pré N | 07 E, 11 S, 11:49 E, 19 S | Art.71 §4, L:80 | **660/671/49/0/0/0/11**. 720−49; suprimido=11 | 720/671/49/0/0/0/11. M:3141-3162 | **NÃO PODE MUDAR a 0243.** T:517 protege fronteira de 10. Sem teste exato de 11 | [nao verificado]
-| 13 | 6x1 07–13, duração 15, CLT, pré N | 07:20 E, 10 S, 10:15 E, 13 S | Art.71 §1, L:82,113 | **345/325/15/20/0/0/0**. 360−15; 340−15 | 360/325/15/20/0/0/0. M:3599-3622 | **NÃO PODE MUDAR a cobrança legítima.** Sem teste exato | [nao verificado]
-| 14 | 12x36 07–19, fixa 12–13, CLT, turno interrompido, pré N | 09:30 E, 12 S, 13 E, 15 S | L:82,113 | **660/270/60/330/0/0/0**. T=330−60; min(150+240,390)=390, sujeito à régua de pontas; 8069 exata [nao verificado] | T=330, desconto intra=0 pelo gatilho de duração. M:3141-3155 | Defeito vizinho de valoração. Fora da BATIDA com pausa já retirada. B:2087 (`expectedFailure`) |
-
-No caso 14, o valor de referência da pontualidade pelas pontas externas, se ambas forem julgadas integralmente, é 390 minutos. A geometria e o valor efetivamente emitido pelas pontas precisam ser confirmados. `L:113,118`, `M:2330-2535`.
-
-### A.2. Pausa sem batida, jornada curta e partes abertas
-
-| n | Cadastro | Batidas | Regra | Quanto o dia vale | Main da cópia | Veredito e teste vivo | [nao verificado]
-|---:|---|---|---|---|---|---|
-| 15 | 12x36 07–19, fixa 11–12, CLT, pré S | 07:30 E, 19 S | Art.74 §2, L:79,82,113 | **660/630/60/30/0/0/0**. 690−60; déficit=30 | Igual | **NÃO PODE MUDAR.** T:632-641 |
-| 16 | 12x36 07–19, fixa 11–12, indenização declarada, pré N, supressão integral comprovada | 07 E, 19 S | Art.71 §4, L:79-82 | **660/720/0/0/0/0/60**. Presença integral; suprimido=60; limite HE=660+60 | Igual. M:2019-2057,3141-3162 | **NÃO PODE MUDAR.** T:321,466 |
-| 17 | 12x36 07–19, duração 60, pré S, marca indenizável sem trilha | 07:30 E, 19 S | L:79,82,113, C:828 | **660/630/60/30/0/0/0**. 690−60 | 720/690/0/30/0/0/60 | Defeito conhecido de duração não batida. **8069 permanece 30 nesta cura.** T:251-275,617-631 |
-| 18 | 6x1 sábado 07–11, duração padrão 60, pré N | 07 E, 10:40 S | Art.71, L:113, C:764 | **240/220/0/20/0/0/0**. Piso da jornada curta=0 | Igual | **NÃO PODE MUDAR.** `app/escala/models.py:6-19`; B:6058, caso análogo |
-| 19 | 12x36 07–19, duração 60, interrompido, pré N | 07 E, 11 S | L:82,113,138, C:764 | **660/240/0/420/0/0/0** pela obrigação contratual e teto líquido. T integral=240 | 720/240/0/480/0/0/0 | Fora da BATIDA. Tensão com caracterização antiga do teto. B:6058-6098, T:380-401 |
-| 20 | 6x1 07–13, duração 15, CLT, supressão comprovada, pré N | 07 E, 13 S | Art.71 §§1 e 4, L:80,82; `app/docs/BACKLOG.md:1761` | **345/360/0/0/0/0/15**. Suprimido de 15 | 360/360/0/0/0/0/0. M:3610 | Defeito O270. Fora do teto BATIDA. T:543 |
-| 21 | 12x36 07–19, duração 60, pré N | 07 E, 11 S, 12 E, sem saída final | L:88,113, C:825 | **660/240/0/0/0/0/0** para a parte fechada. Pontualidade aguarda encerramento | Guarda zera 8069; crédito do trecho fechado. M:1233-1271,2841-2876 | **NÃO PODE MUDAR.** `app/ponto/tests/test_pontualidade_em_turno_aberto.py:78,143` |
-| 22 | 12x36 07–19, duração 60, pré N, duas jornadas verdadeiras | 07 E, 08 S, 18 E, 19 S | L:82,113,118 | **660/120/0/0/0/0/0**. 60+60, vão=600 entre turnos; pontas externas cumpridas | 720/120/0/0/0/0/0, pela O73 em geometria confirmada. M:3023-3077 | **NÃO PODE MUDAR.** B:3796 e `app/ponto/tests/test_pausa_deslocada.py:46` |
-| 23 | 12x36 07–19, duração 60, pré N, pausa interna de 2 min | 07 E, 12 S, 12:02 E, 19 S | Art.71, L:80,82 | **660/720/0/0/0/0/60**, pela valoração vigente da pausa abaixo do piso | 720/720/0/0/0/0/60 | **NÃO PODE MUDAR por esta cura.** `app/ponto/turnos.py:485-547`; `app/ponto/tests/test_bug100_intra_da_autoridade.py:87` |
-| 24 | 12x36 07–19, fixa 11–12, pré S, parcial aprovada 07–07:15 | 07:30 E, 19 S | Lei 605/49 art.6, L:113 | **660/630/60/15/0/0/0**. Pontualidade 30−15 | Igual. M:1272-1311 | **NÃO PODE MUDAR.** T:687-733 |
-| 25 | 12x36 19–07, duração 60, pré S, sem batida de pausa, cauda até 08 | 19 E, 08 S | L:82,85,117; C:825,828 | Com desconto primeiro na base e no trecho diurno, **660/720/60/0/0/480/0**, assumindo CLT, pré-assinalação e base encerrada às 07 | Previsto=720, trabalhado=780, intra=60, HE=0, noturno=480. T:456; M:1090-1126 | **NÃO PODE MUDAR o teto deste dia, que já é zero.** Valoração da duração sem batida é outra fatia |
-
-### A.3. Folga, feriado e tolerâncias
-
-| n | Cadastro | Batidas | Regra | Quanto o dia vale | Main da cópia | Veredito e teste vivo | [nao verificado]
-|---:|---|---|---|---|---|---|
-| 26 | 6x1/comercial 08–17, fixa 12–13, CLT, folga comum trabalhada | 08 E, 12 S, 13 E, 17 S | L:113,118,120 | **0/480/60/0/0/0/0**, mais 480 de FT | Igual. M:373-386,2818-2839 | **NÃO PODE MUDAR.** B:4624 |
-| 27 | Comercial 08–17, fixa 12–13, CLT, feriado sujeito à dobra | 08 E, 12 S, 13 E, 17 S | Súmula 146, L:119-120 e M:1018-1040 | **0/480/60/0/480/0/0**, supondo dia fora da escala | Igual | **NÃO PODE MUDAR.** `app/ponto/tests/test_feriado_sumula146.py:74,81`; B:6285 |
-| 28 | 12x36 07–19, fixa 12–13, CLT, feriado previsto | 07 E, 12 S, 13 E, 19 S | Art.59-A, L:119-120 | **660/660/60/0/0/0/0** | Igual | **NÃO PODE MUDAR.** T:588 |
-| 29 | Comercial 08–17, fixa 12–13, CLT, pré N | 08:05 E, 12 S, 13 E, 16:55 S | Art.58 §1, tolerância legal 5/10; L:113 | **480/470/60/0/0/0/0** | Igual. M:2324-2328 | **NÃO PODE MUDAR.** B:5689,5770 |
-| 30 | Comercial 08–17, fixa 12–13, CCT PR000251/2026, pré N | 08:10 E, 12 S, 13 E, 16:50 S | CCT cl.37, L:692 | **480/460/60/0/0/0/0**. Tolerância 10 por marca e 20 por dia | Igual. M:60-61,2324-2328 | **NÃO PODE MUDAR.** B:5689,5770 |
-| 31 | Comercial 08–17, fixa 12–13, CLT, pré N | 08:06 E, 12 S, 13 E, 16:55 S | Art.58 §1 | **480/469/60/11/0/0/0**. 6+5=11 | 480/469/60/0/0/0/0. M:60-61,2324-2328 | Divergência conhecida de tolerância por regime. Fora desta cura. `app/docs/BACKLOG.md:1857` |
-| 32 | 12x36 07–19, fixa 12–13, CLT, pré N, HE autorizada | 07 E, 12 S, 13 E, 19:10 S | Art.58 §1, L:117 | **660/670/60/0/0/0/0**. Excedente de 10 tolerado | Igual. M:3218-3228 | **NÃO PODE MUDAR.** B:3906 |
-| 33 | Mesmo cadastro do caso 32 | 07 E, 12 S, 13 E, 19:11 S | Art.58 §1, Súmula 366, L:117 | **660/671/60/0/11/0/0**. Excedeu 10, conta integral | Igual. M:3218-3228 | **NÃO PODE MUDAR.** B:3906 |
-
-A tolerância de pontualidade, a tolerância diária de HE e a tolerância sobre intervalo suprimido são grandezas distintas. A main mantém 10/20 na conformidade, 10 na HE diária e 10 no suprimido. `M:47-69`. A confirmação de 21/12 trata especificamente da última. `C:938`.
-
-### A.4. Cadastros impossíveis ou excepcionais
-
-| Cadastro/caso | Resposta pela regra e pelo cadastro | Teste vivo | [nao verificado]
-|---|---|---|
-| Comercial novo cruzando a meia-noite | Cadastro recusado. A geometria deve receber base compatível. `app/escala/models.py:364-378`, L:126 | Legado caracterizado em T:47-66,575 |
-| Ciclo 12x36 novo com base Comercial | Cadastro recusado. `app/escala/models.py:364-378` | T:47-66 caracteriza legado |
-| Modo duração com horários fixos de intervalo simultaneamente declarados | O modo derivado passa a fixo. `app/escala/models.py:241-250` | `app/escala/tests/test_intervalo_piso_art71_cadastro.py:105` |
-| Duas pausas fixas sobrepostas | Cadastro inválido pela geometria das pausas. `app/escala/models.py:730-756` | `test_intervalo_piso_art71_cadastro.py:439` |
-| Pausa de 30 em jornada superior a 6h com ajuste CCT cl.35 | A L-031 admite o ajuste. A validação vigente impõe o piso de 60, configurando problema cadastral separado. L:80; `app/escala/models.py:6-19,598-607` | `test_intervalo_piso_art71_cadastro.py:45`; cobertura do ajuste CCT sem teste exato |
-| SDF com pausa batida ou não batida | 0243=0 pela parcela fixa. A identificação cadastral necessária à regra ainda consta sem leitor. L:81 | Sem teste | [nao verificado]
-
-### A.5. Propriedades obrigatórias
-
-| Propriedade | Critério de aceite |
-|---|---|
-| Partes somam o total | Atraso + antecipada precisam somar exatamente o teto rateado. Cada pausa é retirada uma vez. L:113,154; M:1340-1345 |
-| Idempotência | Segunda chamada deve produzir os mesmos minutos e alertas. O teto atual arredonda cada ponta separadamente, exigindo caso específico para resíduos de centésimo. M:1342-1354; T:687-733 |
-| Previsto independente do realizado | Os casos com cadastro idêntico mantêm a mesma obrigação contratual. O reconhecimento da pausa determina a aplicabilidade da cura. L:82,113,138 |
-| Mesmo número para todos os leitores | Motor, oráculo, lavratura, fechamento, espelho, cartão e TXT devem concordar após a cura. L:60,115,124 |
-
-# B. SÍTIO ÚNICO DA CURA
-
-**`app/ponto/motor_calculo_v2.py:1334-1345`, `_aplicar_teto_pontualidade`.**
-
-A mudança é fazer o teto consumir a obrigação contratual líquida quando o cadastro é por duração e a autoridade já reconheceu e retirou a pausa batida do trabalhado.
-
-A cadeia causal é verificável:
-
-1. O modo duração deliberadamente deixa de emitir os marcos de intervalo. `app/escala/models.py:335-354`.
-2. O juiz do previsto subtrai as janelas fixas e deixa o span bruto nos demais casos. `app/escala/utils.py:2395-2485`.
-3. O motor efetivamente desconta a intrajornada batida e registra `intra_descontada`. `M:3137-3162,3599-3622`.
-4. O teto compara esse trabalhado com o previsto que recebeu. `M:1330-1345`.
-
-Portanto, o defeito nasce na incompatibilidade entre as bases entregues ao teto. Para a BATIDA reconhecida, o pareador já realizou o julgamento necessário. `app/ponto/turnos.py:485-530`.
-
-A autoridade de cadastro existente é `intervalo_cadastrado`, em `app/ponto/juiz_batida.py:136-188`. A prova do desconto está em `PeriodoCalculo.intra_descontada` e no carimbo de pré-assinalação. `M:250-267`.
-
-Há uma ressalva estrutural importante. **Trocar globalmente `minutos_previstos_do_dia` pelo líquido alcança também HE, piso da intrajornada, faltas, abonos e indicadores.** `M:1376-1468,2059-2085`. Além disso, o leitor do intervalo já descontado atualmente conhece apenas o primeiro par fixo. `app/escala/utils.py:2362-2393`.
-
-O ajuste aritmético pode ter um único sítio. Seus insumos precisam atravessar a fronteira do calculador. A certificação global do previsto permanece [nao verificado] se a obra se limitar à 8069.
-
-# C. QUEM MAIS LÊ
-
-## Leitores localizados
-
-| Leitor | Efeito da cura estrita |
-|---|---|
-| `app/ponto/motor_calculo_v2.py:3077,3548,3882` | Os três caminhos do motor passam pelo mesmo teto |
-| `app/ponto/calculador/regras.py:115,281,968-972` | O calculador importa e chama o teto. Recebe o novo número |
-| `app/ponto/calculador/alimentacao.py:249-325,607-625` | Precisa transportar os insumos da pausa reconhecida |
-| `app/ponto/calculador/periodo.py:821-849` | Releitura e distribuição das pontas precisam concordar |
-| `app/ponto/services/credito_parcial.py:80-101` | Pode consumir menos crédito parcial quando diminuir o atraso |
-| `app/ponto/services/fechamento.py:1264-1269` | Altera o fechamento após recomposição |
-| `app/ponto/services/dia_pago.py:200-210,292-298,1023-1024` | Altera a lavratura diária das pontas |
-| `app/folha/export.py:400-416,461-466` | Altera a 8069 com composição e arredondamento vigentes |
-| `app/ponto/services/espelho.py:117-118,479,854` | Altera totais e linhas do espelho |
-| `app/templates/ponto/espelho.html:53-54,310-324` | Altera minutos e, quando zerados, alertas apresentados |
-| `app/relatorios/cartao_pela_celula.py:96-97,175-176,264-267` | Altera cartão e conferência com TXT |
-| `app/relatorios/pdf_espelho.py:468-469,547-560` | Altera a apresentação das pontas |
-| `app/colaboradores/services/calendario.py:775,806-807` | Pode diminuir ou eliminar o badge diário de atraso |
-| `app/relatorios/views.py:559-606` | Altera extrato |
-| `app/ponto/services/autorizacao_he_periodo.py:49-50,174-175` | Recebe os valores corrigidos nas comparações |
-| `app/inteligencia/management/commands/calcular_scores.py:20-27` | Pode melhorar o indicador de pontualidade |
-| `app/ponto/services/esmeril_espelho.py:215-222` | Pode retirar ocorrência que deixa de satisfazer o limiar da assinatura |
-| `app/api/views.py:1636-1657` | Pode alterar inconsistência visual. O resumo dessa porta não contém 8069 |
-| `app/colaboradores/services/ficha.py:201-213` | Trabalhadas, extras e turnos independem das pontas |
-| `app/ponto/management/commands/diff_calculador.py:292-293` | Mede a divergência ou a redução entre autoridades |
-
-O censo completo de leitores indiretos e o impacto numérico de cada apresentação permanecem [nao verificado].
-
-## Selos e catracas
-
-| Selo | Consequência esperada |
-|---|---|
-| `app/ponto/tests/test_fronteira_pontualidade_completa.py:69-78` | Acusa imediatamente campo novo lido pelo teto e ausente na fronteira do calculador. Sua queda indica integração incompleta |
-| T:617-641,647-733 | Caracteriza duração sem batida, fixa, aberto, parcial, previsto zero/None e idempotência. Deve permanecer verde no escopo BATIDA | [nao verificado]
-| T:657 | Caracteriza dois períodos com previsto bruto de 720 e 30 de atraso. Pode cair se a cura passar a abranger o vão contratual. Exige confirmação dessa classe |
-| `app/ponto/tests/test_l093_teto_pontualidade.py:90-115` | Protege teto, trabalhado intacto e atraso legítimo de 20. Pode permanecer verde com o defeito atual porque utiliza o previsto devolvido pelo juiz |
-| `app/ponto/tests/test_l093_trabalhado_real.py:73-110` | Protege presença fora da janela, rateio e compartilhamento da função |
-| B:5663,6058-6098 | Caracteriza previstos brutos e cobrança de turno curto. Uma alteração global do previsto alcançaria esses casos |
-| `app/relatorios/tests/test_cartao_pela_celula.py:211,221,234` | Protege a composição da 8069 |
-| `app/folha/tests/test_porta_do_export.py:425` | Protege linha × badge |
-| `app/folha/porta_export.py:691-698,713-737,779-780` | Protege divergências de cartão, TXT e badge após recálculo |
-| `app/core/tests/test_medida_leitor_do_dia.py:63` e `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:214` | Protegem a lavratura
-
-[truncado em 20000 de 42078 caracteres]
-
-_6356 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6357 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
