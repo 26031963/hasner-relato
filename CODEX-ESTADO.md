@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 15:03** · publicado em **22/12/2026 15:03** (UTC-3)
+> Ultima resposta processada: **22/12/2026 16:31** · publicado em **22/12/2026 16:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 16:31 · sessao 9ae57f5b3729 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · verificador · origem=Code
+
+RESUMO: verde | proximo: despachar a ultima volta curta | onde: app/docs/RELATO.md:4
+
+1. **Recorte autorizado.** Os cinco itens restringem o aceite e reutilizam os juízes existentes. Permanecem obrigatórias as recusas de competência entregue, POST direto e demais respostas inválidas. `app/docs/BACKLOG.md:2949`; `app/chamados/juizes.py:936`.
+
+2. **Teto e ordem conferem.** A exceção tem precedente literal na DIA ga/gb. O TUDO-ANDA autoriza construção antecipada em cópia própria. A restrição posterior da DIA-POR-CAUSA-V3 é específica da DIA. `app/docs/PROMPTS.md:4178`, `:3677`; `app/docs/CORTES.md:1191`.
+
+3. **TELA-DO-COLAB:** a emenda é coerente com a ordem original e preserva seu escopo. `app/docs/PROMPTS.md:4185`.
+
+4. **Pronto e opção (b) alcançáveis.** A terceira verificação procedente ou a primeira reprovação final dispara B3. Encerrar sem pouso respeita esse bloqueio. Eventual rejunção exige certificar a árvore resultante. `bin/disjuntor.py:151-152`; `.claude/skills/paradas-e-avais/SKILL.md:20-28`; `.claude/skills/raias-e-pouso/SKILL.md:40-43`.
+
+5. **Nenhum novo `!` necessário para o recorte.** A guarda de competência entregue continua sendo condição de pouso. B3 e B4 estão registrados na fatia 2/3 da O121. A eficácia das guardas na futura árvore permanece [nao verificado]. `CLAUDE.md:193-196`; `app/docs/BACKLOG.md:1414`.
+
+6. **Volta ao chat:** nenhuma divergência de fundo demonstrada. **Correção de referência:** os quatro avais citados constam em `app/docs/PROMPTS.md:3677`, `:4178`, `:4184-4185`. As linhas do `fio.py` do laudo pertencem a outra árvore. Na cópia atual, a validação está em `app/chamados/services/fio.py:943-981`. O diff exato da árvore citada permanece [nao verificado].
 
 ## 22/12 15:03 · sessao 9fd4d56dd69b · O199-DEVOLVE-O-BOTAO-DA-FOLGA · verificador · origem=Code
 
@@ -3606,63 +3622,4 @@ def executar():
 
 [truncado em 20000 de 46989 caracteres]
 
-## 22/12 12:48 · sessao 546568248d44 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | proximo: conferir REDs e certificar as inteiras no host | onde: bin/tests/test_rc_sem_colher.sh:1531
-
-## 1. Correções solicitadas
-
-- **B1 — FECHADO.** O RC usa `python3 -B` somente no guarda. As unidades voltam a herdar a política de bytecode do chamador. O pouso mantém a exportação existente na base. `bin/tests/test_rc_sem_colher.sh:1548,1599`; `bin/tests/test_suite_pouso_na_pista.sh:106`.
-- **B2 — FECHADO por leitura estática.** Os dois handlers substituíram a sinalização por PID numérico pela sinalização do job identificado na tabela do Bash. `bin/tests/test_rc_sem_colher.sh:1531-1543`; `bin/tests/test_suite_pouso_na_pista.sh:82-92`.
-- **F1 — FECHADO.** Os nove casos acrescentados à série levam consigo controles e mutantes, pois a classificação usa o nome do caso exercitado. A contagem estática resulta em 148 unidades em série e 349 em paralelo. `bin/tests/test_rc_sem_colher.sh:1262,1272-1489,1615-1627,1678-1684`.
-
-A política de bytecode corresponde à base nos dois selos. O ambiente completo difere em `HOME` e `TMPDIR` privados, além do cwd e stdin das unidades do RC. `bin/tests/test_rc_sem_colher.sh:1595-1606`; `bin/tests/test_suite_pouso_na_pista.sh:113-118`.
-
-A régua herda o ambiente chamador. O executor de host já fornece `PYTHONDONTWRITEBYTECODE=1`. `bin/regua.sh:140`; `bin/suite_impacto_host.sh:47`.
-
-## 2. Regressões do delta
-
-| Situação | Resultado da leitura |
-|---|---|
-| Sinal antes de guardar o PID | O fallback por `$!` cobre essa janela. RC:1532; pouso:84. | [nao verificado]
-| Guarda com job diferente de `%1` | Nenhum produtor desse cenário encontrado no fluxo externo normal. RC:1529-1548; pouso:81-98. | [nao verificado]
-| `wait` dentro do handler | Os sinais tratáveis são ignorados durante a espera pela limpeza. RC:1533-1542; pouso:83-92. | [nao verificado]
-| Alteração do rc normal | Ambos capturam e preservam o rc do guarda. RC:1731-1735; pouso:99-103. | [nao verificado]
-| Processo residual | Os guardas mantêm o recolhimento dos descendentes. RC:1578-1592,1716-1721; pouso:59-72. | [nao verificado]
-
-Referências RC correspondem a `bin/tests/test_rc_sem_colher.sh` e pouso a `bin/tests/test_suite_pouso_na_pista.sh`.
-
-Comportamento efetivo nas janelas de sinal, reciclagem de PID e limpeza sob KILL [nao verificado].
-
-## 3. Outros prazos reais
-
-- **RC:** `caso_proxima_espera` e `caso_ociosa_espera` continuam em paralelo, mas verificam a testemunha `LACO.entrou`. O teto de quatro segundos existe na forma da espera. O veredito depende da entrada no laço, da saída e do rc. `bin/tests/test_rc_sem_colher.sh:183-189,867-871,913`.
-- **Pouso:** existem timeouts reais dos comandos e pausas de três segundos nas releituras. Os casos conferem quantidade, ordem, conteúdo e rc das chamadas. `bin/suite.sh:148-152,501-523,733,764`; `bin/tests/test_suite_pouso_na_pista.sh:498-549`.
-
-Nenhum outro caso com comparação de duração em segundos, equivalente aos corrigidos em F1, foi identificado.
-
-## 4. Fila remanescente
-
-- **B3 — FILA.** O produtor normal cria a pasta e fornece os argumentos internos. O caminho forjado exigiria outro chamador, não identificado na cópia. O escritor potencial continua sendo o mutador Python. `bin/tests/test_rc_sem_colher.sh:89-93,1499-1506,1595-1606,1637-1638,1655-1656`.
-- **F2 — FILA.** Sustenta-se. O produtor real do sinal de prazo é o executor de host, cujo `timeout --foreground` captura a saída do selo. Os guardas continuam com limpeza sem teto próprio. Travamento efetivo da limpeza [nao verificado]. `bin/suite_impacto_host.sh:47-48`; `bin/tests/test_rc_sem_colher.sh:1578-1592`; `bin/tests/test_suite_pouso_na_pista.sh:59-69`.
-- **F3 — FILA.** Permanece o `mkdtemp` implícito do RC. O host fornece `/tmp` explicitamente. Produtor real de `TMPDIR` inválido [nao verificado]. `bin/tests/test_rc_sem_colher.sh:1710`; `bin/suite_impacto_host.sh:219`.
-- **F4 — FILA.** Certificação dinâmica e resultados dos REDs narrados em x_4 [nao verificado].
-
-Mantidos F3 e F4 do laudo anterior, pois continuam pendentes.
-
-## 5. Preservação da cobertura
-
-| Selo | Casos | Controles | Mutantes | Total |
-|---|---:|---:|---:|---:|
-| RC | 156 | 156 | 185 | 497 |
-| Pouso | 53 | 0 separados | 65 | 118 | [nao verificado]
-
-`bin/tests/test_rc_sem_colher.sh:1262-1489,1670`; `bin/tests/test_suite_pouso_na_pista.sh:982-991,1180,1187-1206,1410`.
-
-Pelo x_1 e x_2 fornecidos, os inventários e as mutações foram preservados, inclusive os dois mutantes de bytecode e a mutação do certificador na cópia própria. `bin/tests/test_rc_sem_colher.sh:1398-1399`; `bin/tests/test_suite_pouso_na_pista.sh:1210-1223,1356-1357`.
-
-Identidade independente do hash e da base, mordida integral e tempos efetivos abaixo de 300 segundos [nao verificado].
-
-**Conclusão:** nenhum bloqueante adicional identificado na leitura da correção. Laudo entregue em texto, sem gravação de `r.md`.
-
-_6509 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6510 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
