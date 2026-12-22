@@ -1,7 +1,507 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 21:05** · publicado em **21/12/2026 21:05** (UTC-3)
+> Ultima resposta processada: **21/12/2026 21:06** · publicado em **21/12/2026 21:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 21:06 · sessao f9a4522ed3cf · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | fila 0 | proximo: opcao (b) | onde: CLAUDE.md:162-167
+
+## Achado 1 — BLOQUEIA
+
+**Lei que decide:** a L-093 limita a soma dos descontos ao déficit real. O PRONTO obrigatório descumprido bloqueia o pouso. `app/docs/LEIS.md:113`, `CLAUDE.md:162-165`.
+
+- **Máximo diário:** 0,01 minuto (0,6 segundo) no caso das duas pontas da jornada contínua. Cada arredondamento acrescenta até 0,005 minuto. No exemplo do verificador, o excesso real é de 0,006667 minuto. O limite geral do rateio é 0,005 minuto por parcela arredondada. `app/ponto/motor_calculo_v2.py:1354-1359,2592-2604,3121-3129`.
+- **Main:** o lado anterior do patch x_7 contém o mesmo arredondamento. Também no caso por duração, o déficit permanece aritmeticamente igual, pois a tr6 deduz 60 minutos tanto do previsto quanto do trabalhado. Main: 720 − 659,966667 = 60,033333. Tr6: 660 − 599,966667 = 60,033333. `app/ponto/motor_calculo_v2.py:1350-1359,3191-3219,3656-3679`. Identidade independente com a main atual [nao verificado].
+- **TXT:** o motor converte minutos em horas, o fechamento arredonda separadamente as duas rubricas mensais a duas casas, e o exportador soma ambas na 8069. O TXT grava `int(round(valor * 100))`, em centésimos de hora, equivalentes a 0,6 minuto. `app/ponto/motor_calculo_v2.py:382-395`, `app/ponto/services/fechamento.py:1261-1269`, `app/folha/export.py:34-45,400-416,465-466,843-850`.
+- **Efeito financeiro possível:** no dia isolado do exemplo, ambas as pontas continuam resultando em 0,50 h cada. Entretanto, sete dias com pontas de 30m01s e um com pontas de 30m10s acumulam, por rubrica, 240,283333 minutos reais contra 240,31 arredondados. O fechamento produz respectivamente 4,00 h e 4,01 h. A rubrica 8069 passaria de 8,00 h para 8,02 h. `app/ponto/services/fechamento.py:1268-1269`, `app/folha/export.py:416`. Alteração efetiva no TXT dos colaboradores medidos [nao verificado].
+
+**PRONTO — descumprido.** A função `classificar` da sonda x_5 considera classe A todo excesso positivo por duração, após a eliminação do ruído de ponto flutuante a nove casas. O aval exige zero colaboradores nessa mesma sonda. `x_3_aval_1920.txt:6`.
+
+| Competência | Colabs classe A informados por x_2 | Exigido |
+|---|---:|---:|
+| 11/2026 | 4 | 0 |
+| 12/2026 | 3 | 0 |
+
+Fonte fornecida: `x_2_laudo_opus.md:49-50`. Saídas brutas [nao verificado].
+
+O arredondamento herdado poderia integrar a fila por si só. Nesta volta, o PRONTO explícito determina o bloqueio. O destino autorizado é a opção (b), conforme `CLAUDE.md:164`, `app/docs/CORTES.md:927` e `x_3_aval_1920.txt:7`.
+
+## Achado 2 — DUVIDA
+
+**Lei que decide:** uma reprodução em memória somente pode seguir para a fila quando demonstrada a ausência de produtor nas portas pertinentes. `CLAUDE.md:165-167`.
+
+### Caminho do carimbo
+
+- `_pausa_pre_assinalada` exige vínculo, célula da geradora, ata, ausência de pausa batida, `_folga_do_par` falso, exatamente um turno naquele dia e pontas coincidentes com as da ata, desprezados os segundos. `app/ponto/motor_calculo_v2.py:2118-2153`.
+- A modalidade por duração exige também base integral e intervalo livre. Só então o carimbo é escrito. `app/ponto/motor_calculo_v2.py:2175-2204`.
+- O motor registra o dia da jornada antes de separar `resultado.periodos` e `resultado.periodos_ft`, usando a mesma classificação que alimenta `_folga_do_par`. `app/ponto/motor_calculo_v2.py:2850-2898`.
+- Numa única fatia de vínculo comum, a classificação vem da mesma célula do dia. Isso exclui o contraexemplo simples apresentado. `app/escala/models.py:1236-1243,1994`.
+
+A prova de impossibilidade global fica incompleta. O fechamento recorta batidas por fatia com margem civil e concatena períodos e mapas. O motor pode atribuir uma batida à jornada anterior. Existe ainda uma classificação específica de folga semanal para o ciclo intermitente, com supressão de datas previstas pelo fechamento. `app/ponto/services/fechamento.py:394-439,930-938,967-970`, `app/ponto/motor_calculo_v2.py:1066-1084,2781-2820,2850-2858`.
+
+**Produção de um dia misto que satisfaça simultaneamente todas essas guardas:** [nao verificado]. O registro anterior de 18 dias mistos em `app/docs/CORTES.md:925` também não identifica a presença do carimbo por duração.
+
+### Divergência e dinheiro
+
+O motor usa somente os períodos normais. A releitura soma `_trabalho + _folga`. A divergência aritmética do exemplo é verdadeira. `app/ponto/motor_calculo_v2.py:1193-1203,1348-1351`, `app/ponto/calculador/periodo.py:822-830`.
+
+| Mesmo dia físico | Motor | Releitura |
+|---|---:|---:|
+| Main, sem dedução pré-assinalada | 720 − 690 = 30 | 720 − 720 = 0 |
+| Tr6, com dedução de 60 | 660 − 630 = 30 | 660 − 660 = 0 |
+
+A assimetria já existia no lado anterior do patch x_7. Os dois tetos acima pressupõem as mesmas condições de janela e de jornada. `app/ponto/motor_calculo_v2.py:1348-1351`, `app/ponto/calculador/periodo.py:822-830`. Incidência na main atual [nao verificado].
+
+`periodo.reler` declara-se porta de ensaio. O fechamento financeiro usa o resultado do motor e lavra separadamente uma versão `oraculo`, alimentada por `rubricas_por_dia`. O exportador recebe as rubricas do fechamento. `app/ponto/calculador/periodo.py:543-550`, `app/ponto/services/fechamento.py:1268-1269,1450-1531`, `app/folha/export.py:843-850`.
+
+**Medida que falta:** percorrer a frota das competências 11 e 12 pela porta real, incluindo as trocas de vínculo, identificar os dias mistos pelo mapa da jornada e comparar os tetos. Até essa prova, duvida bloqueia. `CLAUDE.md:167`, `app/docs/CORTES.md:757`.
+
+## Sonda para a sombra
+
+A sonda abaixo chama o fechamento, a lavratura em memória e `reler` reais. Observa os tetos geométricos, registra os descontos efetivos e identifica dias com múltiplas fatias. Todos os valores são em minutos. `app/ponto/services/fechamento.py:991-994,1377`, `app/ponto/services/dia_pago.py:377-396`, `app/ponto/calculador/periodo.py:543,822-853`. Execução [nao verificado].
+
+```python
+import json
+import logging
+import sys
+from collections import Counter, defaultdict
+from datetime import datetime
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.db import connection, transaction
+
+from escala.utils import (
+    intervalo_declarado_do_dia,
+    minutos_previstos_do_dia,
+)
+from ponto.calculador import alimentacao, periodo, regras
+from ponto.calculador.nucleo import cct_do_motor
+from ponto.juiz_batida import intervalo_cadastrado
+from ponto.models import DiaPago, FechamentoMensal
+from ponto.motor_calculo_v2 import MotorBase
+from ponto.services import dia_pago, fechamento
+from ponto.services.credito_parcial import parciais_com_ponta_por_dia
+
+ANO = 2026
+MESES = (11, 12)
+AGORA = datetime.fromisoformat("2026-12-21T16:52:00-03:00")
+NV = "[nao verificado]"
+
+
+def emitir(**dados):
+    print("JSONDUMP " + json.dumps(dados, allow_nan=False),
+          flush=True)
+
+
+def real(ps):
+    return sum(float(p.minutos_trabalhados or 0)
+               + float(p.minutos_fora_janela or 0) for p in ps)
+
+
+def desconto(ps):
+    return sum(float(p.minutos_atraso or 0)
+               + float(p.minutos_saida_antecipada or 0) for p in ps)
+
+
+def excesso(cobrado, deficit):
+    return round(max(0.0, cobrado - deficit), 9)
+
+
+def teto(previsto, duracao, trabalhado):
+    return max(0.0, max(0.0, previsto - duracao) - trabalhado)
+
+
+def apurar(cid, mes):
+    # fechamento.py:991-994,1377,2159
+    recalcular = fechamento.recalcular_fechamento_mes
+    forma = fechamento._forma_da_leitura
+    teto_original = MotorBase._aplicar_teto_pontualidade
+    captura = {}
+    motores = {}
+
+    def observar_motor(self, resultado, mapa):
+        retorno = teto_original(self, resultado, mapa)
+        for p in resultado.periodos + resultado.periodos_ft:
+            motores[id(p)] = self
+        return retorno
+
+    def colher(objeto, retornar_objeto):
+        frame = sys._getframe(1)
+        if frame.f_code is recalcular.__code__:
+            d = frame.f_locals
+            if d.get("fechamento") is objeto:
+                r = d["resultado"]
+                captura.update(
+                    colab=d["colab"],
+                    janela=(d["_data_ini"], d["_data_fim"]),
+                    celulas=d["_cels_lote"],
+                    resultado=r,
+                    insumos=dict(
+                        periodos=r.periodos,
+                        ft_certa=d["_ft_certa"],
+                        ft_feriado=d["_ft_feriado"],
+                        ft_sem_escala=d["_ft_sem_escala"],
+                        orfaos_por_dia=d["_orfaos_por_dia"],
+                        faltas_por_dia=d["_faltas_por_dia"],
+                        atraso_por_dia=d["_atrasos_dia"],
+                        credito_por_dia=d["_creditos_dia"],
+                        reflexo_dsr=objeto.horas_reflexo_dsr,
+                        banco=objeto.saldo_banco_horas,
+                        abono_por_dia=d["_abono_dia"],
+                        previsto_por_dia=d["_prev_dia_m"],
+                        realizado_por_dia=d["_real_dia_m"],
+                        dia_da_jornada=r.dia_da_jornada,
+                        furos_do_motor=d["_furos_afirmaveis"],
+                    ),
+                )
+        return forma(objeto, retornar_objeto)
+
+    with (
+        patch.object(MotorBase, "_aplicar_teto_pontualidade",
+                     new=observar_motor),
+        patch.object(fechamento, "_forma_da_leitura", new=colher),
+    ):
+        leitura = recalcular(
+            mes, ANO, colaborador_ids=[cid],
+            somente_leitura=True,
+            lavrar_dias_pagos=False,
+            retornar_objeto=True,
+            propagar_falha=True,
+            agora=AGORA,
+        )
+
+    if cid not in leitura or not captura:
+        raise RuntimeError("apuracao ausente")
+    if captura["colab"].pk != cid:
+        raise RuntimeError("captura divergente")
+
+    return captura, motores
+
+
+def diario_em_memoria(mes, captura):
+    # dia_pago.py:377-396
+    linhas = []
+    destino = SimpleNamespace(
+        filter=lambda **kw: SimpleNamespace(delete=lambda: None),
+        bulk_create=linhas.extend,
+    )
+    with patch.object(DiaPago, "objects", new=destino):
+        total = dia_pago.lavrar(
+            captura["colab"], mes, ANO,
+            versao="motor", **captura["insumos"],
+        )
+
+    diario = {p.data: p for p in linhas if p.tipo == DiaPago.TIPO_DIA}
+    ajustes = sum(p.tipo == DiaPago.TIPO_AJUSTE for p in linhas)
+    if ajustes != 1 or len(diario) + 1 != total or total != len(linhas):
+        raise RuntimeError("lavratura incompleta")
+    return diario
+
+
+def agrupar(resultado):
+    # motor_calculo_v2.py:2864,2896-2898,3131
+    dias = defaultdict(lambda: ([], []))
+    for indice, ps in enumerate(
+        (resultado.periodos, resultado.periodos_ft)
+    ):
+        for p in ps:
+            dia = resultado.dia_da_jornada[id(p)]
+            dias[dia][indice].append(p)
+    return dias
+
+
+def medir_dia(registro, captura, motores, dia, ps, ft,
+              diario, marcos, parciais):
+    colab = captura["colab"]
+    cels = captura["celulas"]
+    duracao = MotorBase._pausa_por_duracao_do_dia(ps)
+    trabalhado = real(ps)
+
+    # Mesmo deficit e classificacao da x_5.
+    previsto = float(minutos_previstos_do_dia(colab, dia, celulas=cels))
+    deficit = max(0.0, previsto - duracao - trabalhado)
+    linha = diario.get(dia)
+    atraso = round(float(getattr(linha, "horas_atraso", 0)) * 60, 9)
+    antecipada = round(
+        float(getattr(linha, "horas_saida_antecipada", 0)) * 60, 9
+    )
+    cobranca = atraso + antecipada
+    excesso_dp = excesso(cobranca, deficit)
+
+    marcados = [p for p in ps if p.pausa_pre_assinalada_min is not None]
+    somente_duracao = bool(marcados) and all(
+        p.pausa_pre_assinalada_duracao > 0 for p in marcados
+    )
+
+    registro.update(
+        deficit_real=deficit,
+        desconto_motor=desconto(ps),
+        desconto_dia_pago=cobranca,
+        excesso_motor=excesso(desconto(ps), deficit),
+        excesso_dia_pago=excesso_dp,
+        classe_A=somente_duracao and excesso_dp > 0,
+    )
+
+    if not ps:
+        registro["estado"] = "sem_periodo_normal"
+        return
+
+    # Cada motor aplicou o teto na propria fatia.
+    por_motor = defaultdict(list)
+    for p in ps:
+        por_motor[motores[id(p)]].append(p)
+
+    tetos = []
+    previstos = []
+    causas = []
+
+    for motor, pares in por_motor.items():
+        prev = motor._previsto_do_dia(dia)
+        if prev is None:
+            registro["estado"] = "sem_juiz"
+            return
+        previstos.append(float(prev))
+        causas.append(regras.motivo_nao_julga_pontualidade(motor))
+        tetos.append(teto(
+            float(prev),
+            MotorBase._pausa_por_duracao_do_dia(pares),
+            real(pares),
+        ))
+
+    registro.update(
+        tetos_por_fatia=tetos,
+        teto_motor=sum(tetos),
+        fatias_normais=len(por_motor),
+    )
+
+    if len(set(previstos)) != 1 or len(set(causas)) != 1:
+        registro["estado"] = "fatias_com_reguas_distintas"
+        return
+
+    motor = next(iter(por_motor))
+    ec = getattr(motor, "_ec", None)
+    te = getattr(ec, "tipo_escala", None)
+
+    regua = periodo.Regua(
+        previsto_min=previstos[0],
+        intervalo_declarado_min=intervalo_declarado_do_dia(
+            colab, dia, celulas=cels,
+            folgas=motor.folgas_alimentadas,
+        ),
+        intra_cadastrada_min=intervalo_cadastrado(te, dia)[0],
+        intra_do_perfil=getattr(motor, "_intra_do_perfil", None),
+    )
+
+    # Observa os argumentos REAIS recebidos pela releitura.
+    pt_original = periodo.pontualidade_no_dia
+    observado = {}
+
+    def observar_releitura(
+        dia, tuplas, trab_dia_min, fora_dia_min,
+        regua, marcos_do_dia, fora_por_lei=None, *,
+        parciais, pausa_pre_assinalada_duracao_min=0
+    ):
+        observado["teto"] = teto(
+            regua.previsto_min,
+            pausa_pre_assinalada_duracao_min,
+            trab_dia_min + fora_dia_min,
+        )
+        return pt_original(
+            dia, tuplas, trab_dia_min, fora_dia_min,
+            regua, marcos_do_dia, fora_por_lei=fora_por_lei,
+            parciais=parciais,
+            pausa_pre_assinalada_duracao_min=(
+                pausa_pre_assinalada_duracao_min
+            ),
+        )
+
+    # reler altera os periodos em memoria.
+    # O desconto do motor e DiaPago ja foram capturados.
+    vista = SimpleNamespace(
+        periodos=ps, periodos_ft=ft,
+        dia_da_jornada={id(p): dia for p in ps + ft},
+    )
+
+    with patch.object(periodo, "pontualidade_no_dia",
+                      new=observar_releitura):
+        relido, censo = periodo.reler(
+            vista, lambda d: regua,
+            marcos={dia: marcos[dia]},
+            fora_por_lei=causas[0],
+            cct=cct_do_motor(motor),
+            parciais_por_dia=parciais,
+        )
+
+    registro.update(
+        teto_releitura=observado.get("teto"),
+        desconto_releitura=desconto(relido.periodos),
+    )
+
+    if censo.sem_dia or censo.dias_sem_pontualidade_por_par_nao_lido:
+        registro["estado"] = "releitura_incompleta"
+    elif causas[0]:
+        registro["estado"] = "fora_por_lei"
+    elif "teto" not in observado:
+        registro["estado"] = "teto_nao_observado"
+    else:
+        registro["estado"] = "medido"
+        registro["tetos_diferentes"] = (
+            abs(registro["teto_motor"] - observado["teto"]) > 1e-9
+        )
+
+
+def medir_colab(cid, mes):
+    captura, motores = apurar(cid, mes)
+    diario = diario_em_memoria(mes, captura)
+    resultado = captura["resultado"]
+    dias = agrupar(resultado)
+    ini, fim = captura["janela"]
+
+    marcos = alimentacao.marcos_por_dia(
+        captura["colab"], resultado, ini, fim,
+        celulas=captura["celulas"],
+    )
+    datas = sorted(set(dias) | set(diario))
+    if datas:
+        parciais = parciais_com_ponta_por_dia(
+            captura["colab"], min(ini, datas[0]), max(fim, datas[-1])
+        )
+    else:
+        parciais = {}
+
+    registros = []
+    for dia in datas:
+        ps, ft = dias[dia]
+        duracao = MotorBase._pausa_por_duracao_do_dia(ps)
+        registro = dict(
+            colab=cid, mes=mes, dia=dia.isoformat(),
+            duracao_min=duracao,
+            ft_min=real(ft),
+            misto=duracao > 0 and real(ft) > 0,
+        )
+        try:
+            with transaction.atomic():
+                medir_dia(
+                    registro, captura, motores, dia, ps, ft,
+                    diario, marcos, parciais,
+                )
+        except Exception as exc:
+            registro.update(estado="erro", erro=type(exc).__name__)
+
+        registros.append(registro)
+
+    return registros
+
+
+def resumir(mes, registros, erros_pares):
+    contagem = Counter(r["estado"] for r in registros)
+    conhecidos = [r for r in registros if "excesso_motor" in r]
+    positivos_a = [r for r in conhecidos if r["classe_A"]]
+    mistos = [r for r in registros if r["misto"]]
+    divergentes = [r for r in registros if r.get("tetos_diferentes")]
+
+    por_colab = defaultdict(list)
+    for r in conhecidos:
+        por_colab[r["colab"]].append(r)
+
+    for cid, rs in sorted(por_colab.items()):
+        emitir(
+            tipo="COLAB", mes=mes, colab=cid,
+            maior_excesso_motor_dia=max(r["excesso_motor"] for r in rs),
+            maior_excesso_dia_pago=max(r["excesso_dia_pago"] for r in rs),
+            soma_excesso_motor=round(sum(r["excesso_motor"] for r in rs), 9),
+            soma_excesso_dia_pago=round(
+                sum(r["excesso_dia_pago"] for r in rs), 9
+            ),
+        )
+
+    maior = max(conhecidos, key=lambda r: r["excesso_motor"],
+                default=None)
+    emitir(
+        tipo="RESUMO", mes=mes,
+        dias=len(registros),
+        dias_mistos=len(mistos),
+        colabs_mistos=len({r["colab"] for r in mistos}),
+        dias_tetos_diferentes=len(divergentes),
+        colabs_tetos_diferentes=len({r["colab"] for r in divergentes}),
+        colabs_classe_A=len({r["colab"] for r in positivos_a}),
+        dias_classe_A=len(positivos_a),
+        maior_excesso_motor=maior if maior is not None else NV,
+        estados=dict(contagem),
+        erros_pares=erros_pares,
+        erros_dias=contagem["erro"],
+    )
+
+
+def main():
+    registros = defaultdict(list)
+    erros_pares = Counter()
+    erros = 0
+    ok = 0
+    esperados = 0
+    nivel_log = logging.root.manager.disable
+    logging.disable(logging.CRITICAL)
+
+    try:
+        if (connection.settings_dict["HOST"] != "sombra_db"
+                or not connection.get_autocommit()):
+            raise RuntimeError("sessao fora da sombra")
+
+        with transaction.atomic(durable=True):
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "SET TRANSACTION ISOLATION LEVEL "
+                    "REPEATABLE READ, READ ONLY"
+                )
+                cursor.execute("SELECT current_database(), current_schema()")
+                if cursor.fetchone() != ("sombra", "juliani"):
+                    raise RuntimeError("banco ou schema incorreto")
+
+            # Mesmo universo da frota de x_6.
+            frota = list(
+                FechamentoMensal.objects.filter(ano=ANO, mes__in=MESES)
+                .order_by("colaborador_id", "mes")
+                .values_list("colaborador_id", "mes").distinct()
+            )
+            esperados = len(frota)
+            emitir(tipo="INICIO", agora=AGORA.isoformat(),
+                   ano=ANO, meses=MESES, esperados=esperados,
+                   unidade="minutos")
+
+            for cid, mes in frota:
+                try:
+                    with transaction.atomic():
+                        lote = medir_colab(cid, mes)
+                        if transaction.get_rollback():
+                            raise RuntimeError("rollback inesperado")
+                        transaction.set_rollback(True)
+                except Exception as exc:
+                    erros += 1
+                    erros_pares[mes] += 1
+                    emitir(tipo="ERRO", colab=cid, mes=mes,
+                           erro=type(exc)
+
+[truncado em 20000 de 21216 caracteres]
+
+## 21/12 21:06 · sessao 4ccef66320de · - · - · origem=Ronald (tmux)
+
+**REGIME_EXCLUIDO — 6 pessoas, 38 dias, 2.280 minutos** (x_1, motor:2120).
+
+- A guarda exclui expressamente `MotorIntermitente`. Esse regime não possui jornada ordinária prevista, e herda a indenização do `Motor12x36`. `app/ponto/motor_calculo_v2.py:2119`, `:4004`, `:3199`.
+- Sem intervalo declarado, a indenização por supressão é devida pelo Art. 71. Com pausa declarada e não marcada, L-031/L-032 mandam descontar. `app/docs/LEIS.md:79-82`.
+- O cadastro admite duração mesmo no intermitente. O campo tem default de 60 minutos, portanto esse valor isoladamente não prova pré-assinalação. `app/escala/models.py:94-109`, `:241-259`, `app/escala/services/cadastro_tipo.py:240-248`. A ata pode interpretar duração em DNA sem marcos. `app/ponto/juiz_batida.py:407-419`.
+- **Destino pendente de comprovação.** Medir declaração de pausa, DNA, convocação e par efetivo dos 38 dias. Se inexistir pausa declarada, CERTO. Se houver pausa contratada válida, a exclusão contradiz o aval x_2. Regressão contra main [nao verificado].
+- Cinco dias de dois colaboradores apresentam FT=True (348 e 830). O aval S5b afirma que intermitente nunca é folga trabalhada. A fábrica verifica ciclo **ou** base, enquanto o julgamento da folga verifica somente ciclo e admite fallback pelos dias semanais. `app/docs/PROMPTS.md:15`, `app/ponto/motor_calculo_v2.py:4087`, `:2738`, `:2851-2862`. Medir ambos os campos e calendário. Possível defeito anterior [nao verificado].
+
+**FOLGA — 11 pessoas, 18 dias, 1.080 minutos** (x_1, motor:2122).
+
+- O motor consulta a folga antes de calcular o período. `app/ponto/motor_calculo_v2.py:2851-2873`.
+- A regra expressa manda indenizar intervalo suprimido em folga trabalhada. `app/docs/PROMPTS.md:299`, `app/ponto/services/dia_pago.py:216-240`. O teste exige indenização em folga de 10h sem pausa. `app/ponto/tests/test_s5b_regra_pontualidade.py:426-442`.
+- **CERTO**, considerando a folga indicada pelo dado. Se o DP identificar calendário incorreto, o destino será CADASTRO pela L-099. `app/docs/LEIS.md:124`.
+
+O registro do aval posterior preserva os dias sem pausa pré-assinalada como na main. `app/docs/RELATO.md:11161`. A comparação efetiva com a main está [nao verificado], pois a cópia não contém histórico Git.
 
 ## 21/12 21:05 · sessao 5f38398d30e1 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1185,211 +1685,4 @@ RESUMO: verde | proximo: colher recibo e abrir construtor_borda1 no Codex | onde
 
 **AVAL VERDE.** Segue pelo construtor Codex encadeado ao recibo verde, conforme `app/docs/RELATO.md:11215`. Nenhum arquivo alterado.
 
-## 21/12 20:07 · sessao 2d26a073aa80 · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
-
-RESUMO: achado de montagem repetida, economia temporal [nao verificado] | proximo: b3_solta ?% nao | onde: bin/tests/test_b3_solta_sozinho.sh:263-289
-
-**Decisão:** ainda não há prova de economia superior a um terço. O anexo x_4 comprova quedas no teto de 300 s. O custo individual das operações permanece [nao verificado]. (`logs/EC141-JORNADA-42H-1012-1110/volta_cad7/volta.log:6`, `bin/suite_impacto_host.sh:19`)
-
-## 1. Inventário
-
-| Parte | Casos | Controles | Mutantes | Autoprovas |
-|---|---:|---:|---:|---:|
-| 0 | 27 | 27 | 35 | 7 |
-| 1 | 27 | 27 | 30 | 11 |
-| 2 | 27 | 27 | 36 | 8 |
-| **Total** | **81** | **81** | **101** | **26** |
-
-São **289 execuções de funções de caso** no percurso esperado. Os 101 mutantes compreendem 96 de `disjuntor.py` e cinco de `hook_stop_fila1.py`. (`bin/tests/test_b3_solta_sozinho.sh:1853-1887,1926-1935,2269,2279-2674`)
-
-Inventário nominal no código:
-
-- Casos de solta, desenho, independência, árvores, merge, rearme e clear, incluindo `c_achado_solta` e `c_rearma_parcial`. Lista literal completa em `bin/tests/test_b3_solta_sozinho.sh:1562-1570`.
-- Sete incrementais: `c_inc_append_lido`, `c_inc_posicao_corrompida`, `c_inc_inode_novo`, `c_inc_handback_dividido`, `c_inc_agente_novo`, `c_inc_meta_muda`, `c_inc_le_so_o_novo`. (`bin/tests/test_b3_solta_sozinho.sh:1847-1848`)
-- Mutantes declarados individualmente por `_mutante`, com nome, arquivo, substituição, caso e passo de morte. Inventário integral em `bin/tests/test_b3_solta_sozinho.sh:2279-2491,2504-2506`.
-- Autoprovas C4, C5, C6 e C7, incluindo reversões do comparador. (`bin/tests/test_b3_solta_sozinho.sh:2515-2674`)
-
-## 2. Onde vai o tempo
-
-**Espera fixa nominal de 9 s, somada entre as partes.**
-
-| Espera deliberada | Multiplicação |
-|---|---:|
-| `c_git_oserror_nao_perde_outra`, trava do estado | 3 × 1 s |
-| `c_estado_ilegivel_recusa`, trava do estado | 2 × 1 s |
-| `c_rearma_parcial`, trava do RELATO | 2 × 2 s |
-
-(`bin/tests/test_b3_solta_sozinho.sh:743,790,980,2359,2362,2443-2444`, `bin/disjuntor.py:379-386`, `app/core/esteira_vigia.py:850-863`)
-
-As partes concorrem. O pai sonda seu término a cada 0,05 s. O Git tem prazo de 10 s por consulta, cujo esgotamento normal está [nao verificado]. (`bin/tests/test_b3_solta_sozinho.sh:114-119,228-231`, `bin/disjuntor.py:1495-1516`)
-
-**Processos por operação, contagem estática:**
-
-| Operação | Python | Git | Cópia de árvore |
-|---|---:|---:|---:|
-| `_arv` | 0 | 0 | 1 |
-| `_parada` / `_armada` | 2 | 0 | 0 |
-| `_merge` com MH | 1 | 2, mais 3 se HEAD ausente | 0 |
-| `_solta` | 2 | 2, mais 3 se HEAD ausente | 0 |
-| `_tree_docs` | 0 | 5 | 0 |
-| Controle, além do caso | 0 | 0 | 1 por hardlinks |
-| Mutante, além do caso | 2 | 0 | 1 por hardlinks |
-
-(`bin/tests/test_b3_solta_sozinho.sh:261-292,335-369,2220-2244`)
-
-Contagem nominal agregada dos comandos disparados pelo selo, seguindo os passos previstos:
-
-| Parcela | Python | Git | `_arv` |
-|---|---:|---:|---:|
-| 81 casos completos | ≈690 | 433 | 117 |
-| 81 controles | ≈690 | 433 | 117 |
-| 101 mutantes até a morte esperada | ≈601 | ≈376 | ≈124 |
-| 26 autoprovas | ≈92 | ≈70 | 22 |
-
-(`bin/tests/test_b3_solta_sozinho.sh:372-1846,2279-2674`)
-
-Além disso, o executor dispara 127 Python para substituições, 127 para comparações e 208 `cp -rl`. A quantidade efetiva de Git dentro das portas julgadas permanece [nao verificado]. (`bin/tests/test_b3_solta_sozinho.sh:2220-2244`, `bin/disjuntor.py:1516`)
-
-## 3. Reuso pelo método nv1
-
-| Sítio | Reuso candidato | Economia por contagem |
-|---|---|---:|
-| `:261-285` | Obter TA–TD durante a construção do próprio esqueleto | 27 Git nas três partes |
-| `:287-292` | Molde conjunto de árvore e projeto, com cópias privadas | 2 comandos externos por `_arv` |
-| `:1576-1585` | Pré-montar os blocos determinísticos de 3, 30, 40 e 60 registros | 49 lançamentos Python nominais |
-| `:2086-2145` | Comparador persistente por parte, com rastros frescos | Até 124 lançamentos Python, estimado |
-
-Arquivo de todos os sítios: `bin/tests/test_b3_solta_sozinho.sh`.
-
-Já existem molde de código com hardlinks, cache de compilação por conteúdo, montagem dos handbacks em Bash e controle único por caso. (`bin/tests/test_b3_solta_sozinho.sh:304-328,1888-1934,2195-2269`)
-
-## 4. Fração recuperável
-
-- **Contagem:** aproximadamente 760 comandos de montagem, 27 Git e 49 Python recuperáveis mediante os três primeiros candidatos.
-- **Estimativa por quantidade de processos:** cerca de 15% das invocações contabilizadas, chegando a aproximadamente 18% com o comparador persistente. (`bin/tests/test_b3_solta_sozinho.sh:263-289,1576-1585,2086-2145,2220-2244`)
-
-Essas proporções medem invocações. O custo temporal de cada parcela e a parte crítica das três execuções concorrentes estão [nao verificado].
-
-**Passa de um terço do tempo integral? [nao verificado].**
-
-## 5. O que preservar
-
-- Estado, refs, permissões, inodes e arquivos independentes de cada cenário. (`bin/tests/test_b3_solta_sozinho.sh:569-576,686-701,1669-1711`)
-- Intercalações durante o Git, identidade da chamada, publicação do estado e rastros completos. (`bin/tests/test_b3_solta_sozinho.sh:1077-1139,1247-1291,1952-2074`)
-- A segunda chamada de `commit-tree`, cuja quebra é testemunha explícita da autoprova C4. (`bin/tests/test_b3_solta_sozinho.sh:2515-2518`)
-- Prazos deliberados, timestamps vivos, anexação e leitura incremental. (`bin/tests/test_b3_solta_sozinho.sh:777-798,1588-1606,1739-1846`)
-
-## 6. Encaminhamento
-
-**Não encaminhar ao construtor pelo corte de 1/3 nesta rodada.** A contagem identifica montagem eliminável, mas a economia no relógio permanece [nao verificado].
-
-Leitura somente. Selo não executado. Nenhum arquivo criado, editado ou apagado.
-
-## 21/12 20:04 · sessao 16aa62dd07e2 · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
-
-RESUMO: 164 s nominais de espera obrigatória | proximo: borda [nao verificado]% nao | onde: bin/tests/test_hook_stop_borda.sh:622
-
-## 1. Inventário
-
-**18 casos, 18 controles e 46 mutantes. Total de 82 execuções de casos.** A lista `CASOS`, o laço dos controles e as chamadas `_mutante` geram a bateria. (bin/tests/test_hook_stop_borda.sh:609–734)
-
-| Caso (prefixo `casos_`) | Mutantes | Onde |
-|---|---|---|
-| borda | aviso-repetido-no-mesmo-estado, sumiu-nao-zera, fila-sempre-avisa, fila-sem-linha-crua, fila-pela-linha-inteira | bin/tests/test_hook_stop_borda.sh:639–644 |
-| chaves | estado-antes-da-trilha, trava-presa-na-queda, chave-sem-obra, estado-nao-lido, chave-repetida-keyerror | bin/tests/test_hook_stop_borda.sh:673,681,689,690,722 |
-| superado | estado-pela-palavra-solta, estado-so-com-negrito, estado-sem-superada, estado-prefixo-de-palavra, estado-sublinhado-fecha, andaveis-com-veredito-proprio | bin/tests/test_hook_stop_borda.sh:645–650,691 |
-| leitura | fila-rele-o-backlog, parei-rele-o-backlog | bin/tests/test_hook_stop_borda.sh:652,655 |
-| b3 | b3-sem-n, b3-pelo-maximo, b3-trilha-sem-cauda | bin/tests/test_hook_stop_borda.sh:660–665 |
-| trava | borda-sem-trava, borda-sem-prazo, prazo-cala | bin/tests/test_hook_stop_borda.sh:666–672 |
-| limpeza | limpeza-no-finally | bin/tests/test_hook_stop_borda.sh:686 |
-| prova | borda-desvincula, borda-prova-espera | bin/tests/test_hook_stop_borda.sh:679,687 |
-| porta | borda-antes-da-prova | bin/tests/test_hook_stop_borda.sh:675 |
-| handoff | handoff-imprime-topo-parado | bin/tests/test_hook_stop_borda.sh:688 |
-| handoff_leitura | handoff-lista-rele, handoff-proximo-rele | bin/tests/test_hook_stop_borda.sh:656–659 |
-| ilegivel | ilegivel-cai-aberto, leitor-estrito, leitura-antes-do-b4, leitura-antes-do-orcamento, orc-libera-vira-bloqueio | bin/tests/test_hook_stop_borda.sh:696–705,732 |
-| trilha | trilha-sempre-confirma, diz-confirma-sem-trilha | bin/tests/test_hook_stop_borda.sh:707–712 |
-| foto | borda-grava-nao-dito, foto-fora-da-trava | bin/tests/test_hook_stop_borda.sh:713–714 |
-| foto_unica | foto-backlog-com-exists, foto-um-valor-so | bin/tests/test_hook_stop_borda.sh:718–721 |
-| zera_foto | libera-zerando-sem-foto | bin/tests/test_hook_stop_borda.sh:723 |
-| coleta | coleta-antes-da-trava, coleta-fora-do-ramo-sem-trava | bin/tests/test_hook_stop_borda.sh:724–731 |
-| backlog_estado | backlog-estado-pela-palavra | bin/tests/test_hook_stop_borda.sh:651 |
-
-## 2. Onde vai o tempo
-
-**Espera fixa nominal, seguindo os caminhos previstos até completar o selo.**
-
-| Parcela | Conta | Onde |
-|---|---:|---|
-| Trava ocupada, caso, controle e dois mutantes com prazo | 4 × 5 = 20 s | bin/tests/test_hook_stop_borda.sh:275,666–672; bin/hook_stop_fila1.py:1081 |
-| Mutante borda-sem-prazo | 20 s | bin/tests/test_hook_stop_borda.sh:275,670 |
-| Dois mutantes do FIFO | 2 × 30 = 60 s | bin/tests/test_hook_stop_borda.sh:234,656–659 |
-| Mutante trava-presa-na-queda. Primeira transição prende, outras 12 esperam | 12 × 5 = 60 s | bin/tests/test_hook_stop_borda.sh:94–120,681–685; bin/hook_stop_fila1.py:1081–1095 |
-| Coleta com prazo de 1 s, caso, controle e dois mutantes | 4 × 1 = 4 s | bin/tests/test_hook_stop_borda.sh:578,601,724–731 |
-| **Total** | **164 s** | Soma acima |
-
-Os demais `timeout` limitam execuções. Sua duração efetiva é [nao verificado].
-
-**Processos por execução de cada caso.** P = Python do roteiro e do painel. Q = Python adicional do checador de RELATO chamado pelo Stop. G = Git explícito da montagem e do painel. C = `cp` de conjunto de arquivos. Contagem nominal antes de eventuais saídas antecipadas.
-
-| Caso | Execuções | P | Q | G | C | Onde |
-|---|---:|---:|---:|---:|---:|---|
-| borda | 7 | 66 | 66 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:49–76 |
-| chaves | 7 | 3 | 0 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:79–125 |
-| superado | 8 | 1 | 0 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:128 |
-| leitura | 4 | 2 | 2 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:189–219 |
-| b3 | 5 | 3 | 3 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:249–262 |
-| trava | 5 | 2 | 2 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:275,281 |
-| limpeza | 3 | 1 | 1 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:292 |
-| prova | 4 | 2 | 1 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:304,325 |
-| porta | 3 | 1 | 1 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:344 |
-| handoff | 3 | 4 | 0 | 7 | 1 | bin/tests/test_hook_stop_borda.sh:353–361 |
-| handoff_leitura | 4 | 4 | 0 | 7 | 1 | bin/tests/test_hook_stop_borda.sh:226–234 |
-| ilegivel | 7 | 3 | 3 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:372–419 |
-| trilha | 4 | 3 | 3 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:427–432 |
-| foto | 4 | 1 | 0 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:438 |
-| foto_unica | 4 | 1 | 0 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:479 |
-| zera_foto | 3 | 2 | 2 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:527–566 |
-| coleta | 4 | 2 | 2 | 0 | 0 | bin/tests/test_hook_stop_borda.sh:595,601 |
-| backlog_estado | 3 | 4 | 0 | 0 | 1 | bin/tests/test_hook_stop_borda.sh:170–181 |
-| **Total nominal** | **82** | **633** | **552** | **49** | **10** | Soma ponderada |
-
-- Cada mutante acrescenta **1 Python de mutação e 2 cp**. Cada controle acrescenta 2 cp. Total nominal de 1.231 Python e 138 cp, incluindo as montagens internas. (bin/tests/test_hook_stop_borda.sh:623–638; bin/hook_stop_fila1.py:1830–1856)
-- O painel executa quatro Python e seis Git por geração prevista, além do `git init`. (bin/handoff_sessao.sh:36–48,235,294,305,329)
-- Cada abertura bem-sucedida da trilha acrescenta um Git `rev-parse HEAD`. Somente `borda` prevê 462 decisões de Stop. O total dinâmico de Git, incluindo ramos condicionais, é [nao verificado]. (bin/hook_stop_fila1.py:40–57,1819–1823; bin/tests/test_hook_stop_borda.sh:52–76)
-
-## 3. Reaproveitamento possível
-
-- **Molde imutável de bin/**. Os 64 controles e mutantes copiam os mesmos 77 arquivos Python, o handoff e a base do checador. Montar uma vez e clonar por links, publicando a mutação por `os.replace`. O B3 já implementa esse mecanismo. (bin/tests/test_hook_stop_borda.sh:623–635; bin/tests/test_b3_solta_sozinho.sh:2195–2207,2220–2229)
-- **Compilação por conteúdo.** O B3 já tem cache por SHA-256 e bytecode de imports com `checked-hash`. A borda oferece 494 invocações diretas do script do hook, com 15 conteúdos distintos previstos. A equivalência do lançador adaptado a `-B` é [nao verificado]. (bin/tests/test_b3_solta_sozinho.sh:1889–1921,2203–2204; bin/tests/test_hook_stop_borda.sh:49,275,281,292,325,344,639–712)
-- **Git vazio do painel.** Sete inicializações podem partir de um molde único, com uma cópia independente da `.git` para cada execução. (bin/tests/test_hook_stop_borda.sh:228,360)
-
-O método nv1 permite reaproveitar montagem identificada pelo conteúdo, conservando cada operação julgada. (anexos x_1 e x_3, bin/tests/test_codex_n_vagas.sh:185–195)
-
-## 4. Economia e decisão
-
-| Parcela | Redução de trabalho prevista por contagem | Economia temporal |
-|---|---:|---|
-| Montagem externa de bin/ | 64 cópias de conteúdo → 1 molde | [nao verificado] |
-| Processos `cp` externos | 128 → 66, incluindo clones | [nao verificado] |
-| Compilação direta do hook | Até 479 compilações evitáveis | [nao verificado] |
-| Inicialização Git | 7 → 1, acrescida da clonagem | [nao verificado] |
-| Esperas deliberadas | 164 s preservados | 0 s |
-
-Fontes das parcelas: bin/tests/test_hook_stop_borda.sh:49,228,275,281,292,325,344,360,578,623–638,681; bin/tests/test_b3_solta_sozinho.sh:1889–1921.
-
-No referencial de 300 s, restam 136 s além das esperas nominais. Para retirar mais de um terço seriam necessários mais de 100 s de economia, equivalentes a 73,5% desses 136 s. O limite teórico nesse referencial é 45,3%. (bin/suite_impacto_host.sh:19 e conta da seção 2)
-
-O dado raspado comprova o corte em 300 s, rc 124. Duração integral e custo de cada montagem são [nao verificado]. (logs/PIRAMIDE-DOS-JUIZES/volta_jp4/volta.log.infra1:2, anexo x_4)
-
-## 5. Estado que precisa ser independente
-
-- BACKLOG, RELATO, TSV e trilha entre execuções de casos. (bin/tests/test_hook_stop_borda.sh:54–75,425–432)
-- Travas, morte de processos, FIFO e prazos. (bin/tests/test_hook_stop_borda.sh:107–120,229–236,275,601)
-- Permissões, hardlinks e alterações da foto. (bin/tests/test_hook_stop_borda.sh:288–334,436–566)
-- Veredito do checador de RELATO e decisões do Stop a cada chamada. (bin/hook_stop_fila1.py:1830–1856)
-
-## 6. Encaminhamento
-
-**Não há prova de economia superior a um terço.** O brief de construção fica condicionado à medição integral das parcelas identificadas em `bin/tests/test_hook_stop_borda.sh:49,623–635`. Ganho temporal [nao verificado].
-
-_6274 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6276 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
