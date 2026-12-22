@@ -1,7 +1,230 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 05:39** · publicado em **22/12/2026 05:39** (UTC-3)
+> Ultima resposta processada: **22/12/2026 05:49** · publicado em **22/12/2026 05:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 05:49 · sessao d714befc3d79 · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar os sete apontamentos corrigidos e os mutantes | onde: app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:306
+
+# O121 — Entrega t11c
+
+## 1. Julgamento dos vermelhos
+
+| Item | Julgamento | Cura e fundamento |
+|---|---|---|
+| 1 | Produção errada — D42 | Escape `\u00ea` compatível com a declaração ASCII. Mensagem preservada. `app/escala/management/commands/lavrar_foto_folgas.py:97` |
+| 2 | Produção errada — D47, L-002 | O alcance passou a consumir a leitura existente da foto, reutilizando as candidatas carregadas. `app/escala/folgas.py:125`, `:169` |
+| 3 | Teste errado — D42 | O TXT carimbava a aprovação, invalidando a premissa necessária para distinguir a proteção automática da F6 legada. Reabertura explícita na fixture antes da tranca. `app/folha/views.py:236`, `app/ponto/services/fechamento.py:1669`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:344` |
+| 4 | Teste errado — D41 e D43 | A competência 01/2027 alcança 25/12/2026, dentro do plano inicialmente recusado. Construídos dois cenários no mesmo selo, com recusa integral do plano e extensão futura após plano permitido. `app/escala/folgas.py:162`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:368` |
+| 5 | Teste errado — D43 | Decodificação JSON do `HX-Trigger` antes das asserções de data e motivo. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:451` |
+| 6 | Produção e teste errados — D44 | A célula ainda permitia selecionar para o lote um dia com impedimento conhecido de Trabalhou. A seleção passou a ler esse impedimento. O selo distingue a oferta avulsa da barra genérica e exige ausência da seleção da data protegida. `app/templates/colaboradores/partials/_calendario_grade.html:157`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:790` |
+| 7 | Teste errado — D42 | A preparação do previsto passou para antes da geração do TXT, respeitando a proteção do model contra alteração do aprovado. `app/ponto/models.py:497`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:310` |
+
+## 2. Asserções modificadas
+
+| Decisão | Alteração |
+|---|---|
+| D42 | A expectativa de F6 vazia foi preservada. A fixture agora estabelece essa condição antes da tranca. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:344` |
+| D42 | Acrescentada a exigência de que os três mensais protegidos tenham previsto preenchido antes da invalidação. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:322` |
+| D41 | No cenário misto, respostas 400 JSON e 204 HTMX, com data, motivo e igualdade integral dos registros. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:377` |
+| D43 | No cenário de extensão futura, preservado o status 200, a recusa datada, a igualdade da célula protegida e a correção da célula livre. A competência protegida passou para 02/2027, fora do alcance inicial. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:404` |
+| D43 | Asserções sobre o texto da regeneração realizadas sobre a mensagem JSON decodificada. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:451` |
+| D44 | A asserção de ausência de `value="trabalhou"` incide sobre todos os formulários avulsos. Acrescentadas as exigências de impedimento por holerite no contexto e ausência da seleção da data para o lote. A barra genérica existente permanece no calendário. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:790`, `app/templates/colaboradores/calendario_partial.html:73` |
+
+## 3. RED e verificações locais
+
+Os sete apontamentos têm RED registrado no controle x_1 fornecido.
+
+- Reproduzido localmente o erro de compilação dos bytes do comando sobre a BASE. O módulo já possui importação direta no selo `app/escala/tests/test_foto_folga_continua.py:37`.
+- Reproduzido o achado proibido de `alcance_calendarios_de_folga` sobre a BASE. A catraca passou após a cura. `app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:177`
+- Compilação pelos bytes concluída com sucesso nos três Python alterados.
+  - `app/escala/folgas.py:169`
+  - `app/escala/management/commands/lavrar_foto_folgas.py:97`
+  - `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:306`
+- Cinco seletores estruturais passaram no ensaio em memória com `unittest.TestCase` como substituto de `SimpleTestCase`. `app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:177`, `app/core/tests/test_medida_turno_do_par.py:492`, `:518`, `:548`, `app/ponto/tests/test_contract_no_batida_date.py:431`
+- O ensaio em memória do leitor da foto preservou origem, mês, vínculo e folga manual, com zero consultas adicionais. `app/escala/folgas.py:190`
+
+Catraca de 47 e seus registros preservados no ensaio estrutural. `app/core/tests/test_medida_turno_do_par.py:131`
+
+Resultado ORM, RED-CERTO certificado, suite integral e opus final [nao verificado]. [nao verificado]
+
+## 4. Censo D44
+
+| Oferta | Escrita | Selo |
+|---|---|---|
+| Aprovação DP — `app/ponto/views.py:1678` | `app/ponto/services/justificativa.py:380` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:939` |
+| Materializar saída — `app/ponto/views.py:3351` | `app/ponto/services/justificativa.py:754` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:983` |
+| Flip no calendário — `app/colaboradores/services/calendario.py:153` | `app/ponto/services/flip_batida.py:68` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:775` |
+| Flip na fila — `app/ponto/views.py:3570` | `app/ponto/services/flip_batida.py:68` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:775` |
+| Trabalhou avulso — `app/colaboradores/services/calendario.py:165` | `app/ponto/services/veredito_celula.py:503` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:748`, `:775` |
+| Seleção da data para lote — `app/templates/colaboradores/partials/_calendario_grade.html:157` | `app/ponto/views.py:3634` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:801` |
+| Folga pelo chat — `app/core/views_ia.py:801` | `app/ponto/services/declarar_dia.py:182` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1144` |
+| Calendário — `app/colaboradores/views.py:321` | `app/colaboradores/services/vinculo.py:511` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:171`, `:430` |
+| Extensão futura — `app/colaboradores/views.py:263` | `app/escala/folgas.py:833` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:368` |
+| Resolver horário — `app/colaboradores/services/calendario.py:126` | `app/ponto/services/veredito_celula.py:271` | `app/ponto/tests/test_resolver_f1a.py:475`, `:504`, `:524` |
+| Feriado vira trabalho — `app/colaboradores/services/calendario.py:878` | `app/ponto/portas/celula.py:767` | `app/ponto/tests/test_kaua_feriado_pela_tela.py:105` |
+| Revisão C13 — `app/ponto/services/par_relampago_na_lista.py:397` | `app/ponto/services/par_relampago_na_lista.py:454` | `app/ponto/tests/test_revisar_par_relampago.py:347` |
+| Plano de Folgas — `app/escala/views_plano_folgas.py:135` | `app/escala/folgas.py:479` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:141` |
+
+As ampliações administrativas da D44/D46 permanecem retiradas, conforme x_2. `app/folha/fora_da_folha.py:67`, `app/folha/portas_retencao.py:298`, `app/chamados/services/tarefa_do_dia.py:1011`
+
+## 5. Portas e caso de origem
+
+As portas avulsas construídas na t11b permanecem candidatas à certificação. O calendário misto continua recusado integralmente. `app/escala/folgas.py:162`
+
+Os três selos do caso de origem estão preservados. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:141`, `:144`, `:149`
+
+As verificações de conteúdo e hash do primeiro TXT e igualdade dos registros da pessoa apta permanecem exigidas. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:520`, `:538`, `:545`
+
+Verde do caso de origem com banco e resultado em produção [nao verificado]. [nao verificado]
+
+## 6. Mutantes anteriores
+
+M96–M139 permanecem pertinentes. M114 e M134 recebem os contextos atualizados abaixo. Os demais diffs fornecidos em x_2 conservam suas transformações, com deslocamentos de linhas em `app/escala/folgas.py`.
+
+Os diffs originais de M99, M100, M101, M104, M107 e M109 não constam dos anexos recebidos. Correspondência exata [nao verificado].
+
+Quanto aos mutantes declarados inaplicáveis no brief:
+
+| Identificadores | Correspondência verificável |
+|---|---|
+| M77–M80 | Correspondência individual [nao verificado]. A recusa integral da D41 é coberta por M111. `app/escala/folgas.py:162` |
+| M83–M85 | Correspondência individual [nao verificado]. A ampliação administrativa saiu da fatia pela D46. `app/folha/fora_da_folha.py:67` |
+| M92 | Correspondência individual [nao verificado]. O diff original não foi fornecido. |
+
+### M114 atualizado — Retorna à F6 legada na medição automática
+
+Selo `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:329`. A fixture exige F6 vazia e conserva TXT com tranca. Certificação [nao verificado].
+
+```diff
+--- a/app/escala/management/commands/lavrar_foto_folgas.py
++++ b/app/escala/management/commands/lavrar_foto_folgas.py
+@@ -86,4 +86,3 @@
+     """A mensagem do juiz de mes fechado para o (ano, mes) deste vinculo, ou ''. -> str"""
+-    from folha.export import competencia_fechada_para_celula
+-    from ponto.services.fechamento import competencia_do_fato, motivo_que_barra_ato_humano
++    from ponto.janelas import competencia_fechada
+ 
+@@ -91,8 +90,5 @@
+     for d in (_dt.date(ano, mes, 1), _dt.date(ano, mes, ultimo)):
+-        m = motivo_que_barra_ato_humano(ec.colaborador, d, conferir_f6=True)
++        m = competencia_fechada(ec.colaborador, timezone.make_aware(_dt.datetime.combine(d, _dt.time(12))))
+         if m:
+             return m
+-        comp = competencia_do_fato(ec.colaborador, d)
+-        if competencia_fechada_para_celula(ec.colaborador.empresa_id, *comp, ec.colaborador_id):
+-            return 'Compet\u00eancia %02d/%s entregue.' % comp
+     return ''
+```
+
+### M134 atualizado — Repete a projeção do calendário
+
+Selo `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:208`. Motivo esperado do RED, repetição de consultas à fonte. Certificação [nao verificado].
+
+```diff
+--- a/app/escala/folgas.py
++++ b/app/escala/folgas.py
+@@ -124,4 +124,3 @@
+     for mes in (inicio, proximo):
+-        foto = divergencia_foto_x_calendario(ec, mes.year, mes.month,
+-                                             candidatas=candidatas, somente_foto=True)
++        foto = divergencia_foto_x_calendario(ec, mes.year, mes.month)
+         origens.update(foto['origens'])
+```
+
+## 7. Mutantes novos
+
+### M140 — Restaura a leitura paralela da origem
+
+Selo `app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:177`. Achado proibido reproduzido localmente sobre a BASE.
+
+```diff
+--- a/app/escala/folgas.py
++++ b/app/escala/folgas.py
+@@ -118,14 +118,12 @@
+     candidatas = folgas_lancadas_do_periodo(ec.colaborador, inicio, fim)
+     fotos = {d for d, fs in candidatas.items() if folga_lancada_do_dia(fs, ec) is not None}
+     manuais = {d for d, fs in candidatas.items() if folga_lancada_do_dia(fs, None) is not None}
+-    # Reusar a carga no leitor da foto, sem repetir a projeção do calendário.
+-    origens = {}
+-    manuais_do_vinculo = set()
+-    for mes in (inicio, proximo):
+-        foto = divergencia_foto_x_calendario(ec, mes.year, mes.month,
+-                                             candidatas=candidatas, somente_foto=True)
+-        origens.update(foto['origens'])
+-        manuais_do_vinculo.update(foto['manual'])
++    # A carga já contém as fotos e suas origens, sem consultar novamente
++    # a regra do calendário selecionado.
++    origens = {d: f.calendario_origem_id for d, fs in candidatas.items() for f in fs
++               if f.escala_colaborador_id == ec.pk and f.calendario_origem_id is not None}
++    manuais_do_vinculo = {d for d, fs in candidatas.items() for f in fs
++                          if f.escala_colaborador_id == ec.pk and f.calendario_origem_id is None}
+     celulas = {d: (origem, trabalha) for d, origem, trabalha in CelulaDia.objects.filter(
+         colaborador_id=ec.colaborador_id, data__range=(inicio, fim)).values_list('data', 'origem', 'trabalha')}
+     edicoes = {d for d, (origem, trabalha) in celulas.items() if origem == 'editada' and trabalha}
+```
+
+### M141 — Restaura o caractere incompatível com ASCII
+
+Selo `app/escala/tests/test_foto_folga_continua.py:37`. Falha de compilação pelos bytes reproduzida localmente sobre a BASE.
+
+```diff
+--- a/app/escala/management/commands/lavrar_foto_folgas.py
++++ b/app/escala/management/commands/lavrar_foto_folgas.py
+@@ -94,5 +94,5 @@
+             return m
+         comp = competencia_do_fato(ec.colaborador, d)
+         if competencia_fechada_para_celula(ec.colaborador.empresa_id, *comp, ec.colaborador_id):
+-            return 'Compet\u00eancia %02d/%s entregue.' % comp
++            return 'Competência %02d/%s entregue.' % comp
+     return ''
+```
+
+### M142 — Oferece a seleção da data protegida para Trabalhou em lote
+
+Selo `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:801`. Motivo esperado do RED, checkbox da data protegida presente no HTML. Certificação [nao verificado].
+
+```diff
+--- a/app/templates/colaboradores/partials/_calendario_grade.html
++++ b/app/templates/colaboradores/partials/_calendario_grade.html
+@@ -156,5 +156,3 @@
+       {% if not dia.resolver_f1a_impedimento %}
+-      {% if not dia.trabalhou_impedimento %}
+       <input type="checkbox" name="datas" value="{{ dia.data|date:'Y-m-d' }}" form="lote-veredito" title="Selecionar este dia para resolver em lote" style="margin:0;">
+-      {% endif %}
+       {% include 'ponto/partials/_veredito_dia.html' with colab_pk=colaborador.pk data=dia.data volta=volta_url opcoes_f1a=dia.resolver_f1a_opcoes trabalhou_impedimento=dia.trabalhou_impedimento %}
+```
+
+## 8. Recorte da t11c para certificação
+
+```text
+ponto.tests.test_o121_gerar_txt_nao_fecha
+ponto.tests.test_catraca_folga_lancada_um_juiz
+escala.tests.test_foto_folga_continua
+colaboradores.tests.test_ui_vinculo_mostra_calendario
+ponto.tests.test_previsto_zerado_sem_guarda
+ponto.tests.test_resolver_f1a
+ponto.tests.test_resolver_f1a_grade
+ponto.tests.test_veredito_view
+ponto.tests.test_contract_no_batida_date
+core.tests.test_medida_turno_do_par
+```
+
+Recorte integral [nao verificado]. A certificação anterior da t11b continua subordinada à suite e ao opus. [nao verificado]
+
+## 9. Arquivos entregues
+
+- `app/escala/folgas.py:125`
+- `app/escala/management/commands/lavrar_foto_folgas.py:97`
+- `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:306`
+- `app/templates/colaboradores/partials/_calendario_grade.html:157`
+
+`git diff --check` sem apontamentos. Entrega na cópia, sem commit. [nao verificado]
+
+LEI-AKITA: origem=app/escala/folgas.py:169 e app/colaboradores/services/calendario.py:165, testemunha=app/escala/folgas.py:125 e app/templates/colaboradores/partials/_calendario_grade.html:157, RED=app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:177 e app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:306, quem-mais-le=app/colaboradores/views.py:325 e app/colaboradores/services/vinculo.py:511, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11).
+
+perguntas de lei: 0
 
 ## 22/12 05:39 · sessao ce857ffb228f · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1822,93 +2045,4 @@ O mês e ano exatos do caso e o resultado posterior estão [nao verificado]. A l
 
 **Limite da conferência:** a cópia não disponibilizou metadados Git para confirmar o diff independentemente. Houve também uma janela de leitura acima do teto solicitado em `app/ponto/services/he_pendente_lavrado.py:1`, sem justificativa prévia. Nenhum arquivo foi alterado.
 
-## 22/12 04:57 · sessao 9a67c1e5431a · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | proximo: abrir construtor p2 na vaga da FABRICA, como continuacao da volta autorizada | onde: app/docs/RELATO.md:997
-
-## 1. Bloqueio da conferência de ontem
-
-**Superado.** O cb1 pousou às 03:26, merge `241107949`, com 143 selos verdes na primeira rodada, carga inicial 2,32 e duração de 2.900 s. Os três opus finais aprovaram, com zero bloqueios. `app/docs/RELATO.md:1049-1050`
-
-As colisões de ordem foram resolvidas assim:
-
-- O PODE-EMITIR da comp 11 ocorreu às 23:43. A prioridade absoluta do cb1 foi cumprida. `app/docs/RELATO.md:8,1049`
-- O corte `TEMPO-NAO-PARA-O-CB1-V2-2212-0205` autorizou, exclusivamente para a host_cb1c, relances por tempo até três quedas do mesmo selo com VM vazia. Vedou abrir o tempo 3 na segunda queda. `app/docs/CORTES.md:996-1003`
-- O tempo 3 abriu pelo pouso. Agora FABRICA e PRODUTO têm uma vaga cada, com prioridade da FABRICA na VM. `app/docs/BACKLOG.md:9-10`
-- O PAREI da ESMERIL decorrente do FOCO está expressamente respondido. `app/docs/RELATO.md:90`
-
-O fecho da SELOS-LENTOS, com todos os selos em até 200 s, continua pendente de medição individual. `app/docs/PROMPTS.md:4193`, `x_5_proximos.txt:7-9`
-
-## 2. Legalidade do brief p2
-
-**D1 a D4 cabem no aval 0845 e na letra b do tempo 2.** A p1b terminou por infra, rc 71, antes do veredito de código. A correção do defeito demonstrado no leitor cabe na continuação da volta autorizada, pela regra de curar o bug encontrado no caminho. `app/docs/RELATO.md:997`, `app/docs/PROMPTS.md:4161,4193`, `CLAUDE.md:24-25`
-
-A denominação p2 deve representar essa continuação. Uma ampliação efetiva do apetite de uma volta exigiria decisão de Ronald. `CLAUDE.md:31-32,277-280`, `app/docs/PROMPTS.md:4161`
-
-### D2 — Equivalência da árvore
-
-**A D2 respeita a lei existente.**
-
-- O 0845 exige igualdade byte a byte do fecho de entrada com a main certificada. A D2 conserva essa condição. `app/docs/PROMPTS.md:4161`
-- A casa já compara a árvore aprovada com a árvore efetivamente pousada fora de `app/docs/`, mediante `git diff-tree`. Erro de Git significa informação indisponível. `bin/disjuntor.py:1526-1538,2577`
-- Os recibos raspados mostram exatamente essa situação no cb1, com árvores diferentes e sete caminhos divergentes, todos em `app/docs/`. `x_7_recibos_reais.txt:46-56`
-
-A D2 deve aplicar a fronteira precisa `app/docs/`, conservar a comparação de caminhos, blobs, tipos e modos, e recusar prova em caso de erro ou dúvida. A ancestralidade na main e a igualdade das 17 entradas continuam obrigatórias. `bin/tests/test_censo_antes_da_vaga.sh:167-215,254-323` — cópia p1.
-
-**Perguntas de lei para a D2: zero.** A decisão de encaixe técnico cabe ao Code pela lei existente. Qualquer ampliação da fronteira da certificação requer corte de Ronald. `CLAUDE.md:197-207,214-215`
-
-## 3. Regra do teto agora
-
-A volta_p1b caiu aos 420 s, executando os 168 mutantes, com carga chegando a 10,7. `app/docs/RELATO.md:997`
-
-Pela regra geral vigente:
-
-- Registrar selo, teto, carga e processos concorrentes, e repetir **uma vez** com VM exclusiva da largada ao rc, carga inicial inferior a 5. Os responsáveis pela subida da carga da p1b ficam [nao verificado]. `app/docs/PROMPTS.md:4193`
-- Se persistir a queda com a VM vazia, `PAREI !` somente da ESMERIL, com os números. `app/docs/PROMPTS.md:4193`
-- É proibido aumentar o teto, retirar selo, dispensar mutantes sem prova válida ou transformar timeout em verde. `app/docs/PROMPTS.md:4161`, `bin/suite_impacto_host.sh:19-60`
-
-A autorização excepcional de três quedas terminou com o cb1. `app/docs/CORTES.md:996-1003`
-
-## 4. Conferência do brief x_6
-
-Conferi também a cópia `/home/ronald/wt-codex-esmeril-da-fabrica-084849`. HEAD corresponde ao `02c97484dbbf10c37c7e3a90dc8686b2e68d69e1` e o status está limpo, conforme a base declarada no brief. `x_6_brief_p2.md:4-5`, `app/docs/RELATO.md:1553`
-
-As referências ao porteiro abaixo são da **cópia p1**, onde ele já existe.
-
-| Referência | Conferência |
-|---|---|
-| `bin/tests/test_censo_antes_da_vaga.sh:216-221` | Confere. `rc_verde` aceita exclusivamente `0` após `strip()`. |
-| `bin/tests/test_censo_antes_da_vaga.sh:237-251` | Confere. Exige linha integral, contagem dos selos e árvore inteira igual. |
-| `bin/tests/test_censo_antes_da_vaga.sh:254-309` | Confere. Compara também a árvore do `CERTIFICA` integralmente. |
-| `bin/rc_sem_colher.py:314-315` | Confere. Aceita o primeiro token `rc=0` ou `0`. |
-| `bin/suite_impacto_host.sh:66` | Corrigir referência. A emissão está na linha **67** da cópia viva e nas linhas **80-81** da p1. |
-| `bin/pista_certifica.sh:114` | Confere. Emite o `CERTIFICA` no formato apresentado em x_7. |
-| `app/docs/PROMPTS.md:4193` | Confere. Registra o V2, com a regra do teto geral. |
-| `app/docs/LEIS.md:60,146` | L-002 e L-123 conferem. |
-
-### D3 — Recibos reais
-
-| Elemento | Resultado |
-|---|---|
-| `r.rc` | Diverge. Os três recibos reais começam por `rc=0`, recusados pelo leitor atual. P1 `:216-221`. |
-| Sufixo do log | Confere para `volta.out` e `suite.log`. `certifica.txt` fica fora, mas o certificado também consta de `suite.log`. P1 `:223-234`, x_7. | [nao verificado]
-| `SELOS HOST: 143 verde(s)` | Formato conforme. P1 `:240-251`. | [nao verificado]
-| `CERTIFICA` | Formato conforme. Diverge a comparação da árvore. P1 `:302-305`. |
-| RELATO | **Diverge adicionalmente.** A linha real identifica o pouso e o merge, mas `deploy ok` consta do `r.rc`, enquanto o porteiro exige essa expressão no RELATO. P1 `:269-276`, `app/docs/RELATO.md:1049`, x_7. |
-
-A D3 deve vincular o `deploy ok` do recibo verde de pouso ao mesmo commit identificado no RELATO. Também deve corrigir a remissão a x_5 para x_7. `bin/tests/test_censo_antes_da_vaga.sh:269-296` — cópia p1.
-
-### RED, mutantes e entrega
-
-- Reaproveitar a fixture Git existente, hoje construída com `r.rc` igual a `0` e árvores idênticas. P1 `:448-489`
-- Os quatro mutantes novos devem morrer pelas testemunhas correspondentes. Preservar os 15 mutantes do porteiro e os 168 históricos. `app/docs/RELATO.md:1553`, P1 `:563-625`
-- `SO_CASOS=casos_porteiro` é a entrada isolada existente e termina com rc 3. Ela permite medir o porteiro, sem certificar o selo inteiro. P1 `:703-705`
-- O padrão pode ser `Architecture Conformance Test`, conforme `app/docs/GLOSSARIO.md:15`. Aplicar mão única, opus final completo e APROVA-DIFF. `CLAUDE.md:344-354`
-
-**Limite essencial:** o primeiro pouso da própria PROVA-POR-ENTRADA ainda necessita da execução integral dos 168 mutantes. O cb1 real não contém o porteiro da p1. A fixture do brief representa um pouso futuro com recibos equivalentes aos do cb1. `app/docs/RELATO.md:1577`, P1 `:260-265,311-323`
-
-O enquadramento para construir p2 está verde. A capacidade do selo integral de terminar em 420 s com VM vazia permanece [nao verificado]. [nao verificado]
-
-Nenhum arquivo foi alterado e nenhum teste foi executado. [nao verificado]
-
-_6410 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6411 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
