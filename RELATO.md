@@ -1001,6 +1001,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 23:55 colhido O121 construtor_t6/r.rc (23:51 rc=0): nove vermelhos curados (7 cenarios, 2 catracas), nenhuma porta nova; commit 8cc12ce5a so na copia. Comp 11 x gabarito: 319 no TXT, 203 no gabarito, 142 pares iguais; divergentes 0025 75, 0200 32, 0243 71, 8069 82, 8792 22, 0284/0251/0286 10 (so no holerite); 15 linhas do gabarito sem par de nome
 - 03:23 DIA-DA-BATIDA-JUIZ-UNICO: fatos4_comp12b (sonda em prod, so leitura): nos 5 dias medidos (727 25/11; 922 15/12 e 20/12; 220 19/12; 474 17/12) a batida da hora prevista de saida, depois da meia-noite, ficou no dia seguinte: 727 26/11 00:00 (previsto 00:00), 922 16/12 07:09 e 21/12 07:05 (previsto 07:00), 220 20/12 07:00 (previsto 06:00), 474 18/12 01:00 (previsto 01:00). O turno fecha antes da hora e o dia sai furo. Hipotese, a conferir no DIFF da jgb3 (comp 12) antes de por na lista do DP: e a classe da DIA
 - 04:21 colhido INTERVALO-PRE-ASSINALADO-CONTRATO leitura_diff_teto1/r.rc (04:19 rc=0): o portao do aval passou (9 pessoas, so 8069, so para baixo); a meta de 797 nao: 813 min, por 15,86 min de col87 13/12 e col865 21/11. Quatro dos dez dias da 11 sao feriado, fora por texto do aval. Nos outros a guarda exata nao se prova lendo; sonda na sombra roda a funcao real e anota a linha (guarda_dos_dias)
+- 10:06 O121 recorte_mut_j3 relancado: cada mutante rodava 668 testes num processo so (base verde em 463 s) e os 84 passariam de 2h30. Agora 4 processos por mutante, como o controle; mesmos testes e mesmos 84 mutantes. Parado so o job do M86, meu, ainda sem veredito
 - 09:57 PORTA-MEDE-A-QUE-VAI-SAIR opus final APROVADO na arvore 09fe475a6 (final/laudo_m2.md): bloqueia 0, fila 8 (lista com destino na secao de fila do laudo). Vale so a parte (1) do aval; a obra NAO encerra no pouso: faltam a parte (2), que pede teto novo, e o custo no crons_duracao, que so o medidor escreve depois da 1a manha no ar (contestavel: o Pronto do aval lista esse custo)
 - 09:57 CORRECAO PORTA-MEDE-A-QUE-VAI-SAIR, linha das 09:11: a folga de 87 s no placar esta ERRADA. A conta usou o crons_duracao commitado, de 12/12 (vigiar_fio_morto 375 s; hoje 597 s); pelo laudo, com os numeros de hoje o orcado passa 466 s das 08:40. Nao vem desta fatia. Faltou dizer tambem: o roteiro marcou volta_chat=1 por 8 divergencias cartao x TXT na 01/2027, iguais na corrida isolada; causa e dono ainda nao apurados
 - 09:57 PORTA-MEDE-A-QUE-VAI-SAIR condicoes do pouso: RESOLVER-F1 pousar como f657fc1f3 (senao refaz juncao e inteira); mensagem do merge com LEI-AKITA e CASO-DE-ORIGEM; crons_duracao.json vivo fica fora do merge
@@ -17425,6 +17426,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**22/12 10:06:32 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:319e61f910 (1714 car., na trilha privada)
 
 **22/12 09:57:25 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:177d206020 (885 car., na trilha privada)
 
