@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 18:55** · publicado em **22/12/2026 18:55** (UTC-3)
+> Ultima resposta processada: **22/12/2026 19:09** · publicado em **22/12/2026 19:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 19:09 · sessao 8c0fa743cdb8 · - · - · origem=Ronald (tmux)
+
+**Impacto financeiro.** A diminuição isolada do previsto altera a prontidão, cujo denominador é `minutos_previstos`. HE, atraso, saída antecipada, falta decidida e banco têm fontes próprias. A montagem do TXT consome essas rubricas e datas de falta, sem emitir o previsto diretamente (`app/folha/export.py:1221-1258`, `app/ponto/services/fechamento.py:1232-1285`, `1379`, `app/ponto/motor_calculo_v2.py:3856-3899`, `app/folha/export.py:419-475`, `843-859`).
+
+`concorde` pode liberar a retenção da pessoa no TXT se esse dia era o único impedimento e as demais condições forem satisfeitas (`app/folha/export.py:1468-1494`, `1093-1098`).
+
+A consulta encaminhada conta pessoas e dias atualmente registrados como trabalho, gerados e concordes, que estão fora do mapa de previstos, estratificando por tipo de dia e efeito da ausência. O histórico da alteração exige a ata anterior. [nao verificado]
+
+## 22/12 19:09 · sessao 34b875d3c925 · - · - · origem=Ronald (tmux)
+
+- Escritor canônico é `recalcular_fechamento_mes`, que soma minutos e conta chaves do mapa previsto produzido por `por_dia_da_grade`. `app/ponto/services/fechamento.py:1300-1303,1334-1358,1419-1448`. A restauração literal também pode gravar campos fornecidos, invalidando `derivado_em` por padrão. `app/ponto/services/fechamento.py:1712-1739,1752-1763`.
+
+- `grade_do_fechamento` lê a célula pela janela da competência. O leitor prefere `ata.tipo_dia` a `trabalha` e `ata.minutos_previstos` ao cálculo cadastral. `app/folha/export.py:329-338`; `app/escala/services/leitor_celula.py:522-559`.
+
+- A perda simultânea de 720 minutos e uma chave exige que um dia deixe o universo `trabalho|ausencia` ou seja `ausencia` com efeito `SUPRIME`. Um dia de trabalho com zero minutos continua contando uma chave. `app/ponto/services/dia_pago.py:414-429`.
+
+- O builder produz folga quando o vínculo ou tipo falta, a escala responde dia sem trabalho, ou a jornada intermitente não tem convocação reconhecida. Também há overlay de `FolgaDia`, inclusive manual de outro vínculo da pessoa. `app/escala/utils.py:1767-1775,1942-1981,1243-1253`; `app/ponto/precedencia.py:254-271`. Uma geradora fora da própria vigência retorna `None`, mesmo com célula `trabalha=True`, caso classificado CADASTRO. `app/escala/alimentacao.py:281-298`.
+
+- Falta aprovada muda o tipo para `falta`, excluído do mapa, inclusive com efeito cadastral DESCONTA. Abonos e atestado comum permanecem no mapa. SUPRIME retira a chave, conforme efeito vigente. `app/escala/utils.py:1307-1316,1335-1346`; `app/ponto/services/dia_pago.py:414-429`; `app/ponto/catalogo/ausencias.py:86-104,269-283`. A própria regra declara *“suprime = dia sai do previsto; paga outro (INSS) ou nao ha jornada”*. `app/ponto/catalogo/ausencias.py:1,9-19`.
+
+- Feriado só suprime jornada dos ciclos elegíveis sem `trabalha_em_feriado`; no 12x36 previsto entra na escala. `app/escala/models.py:1517-1553`; `app/ponto/precedencia.py:437-445`; `app/docs/CORTES.md:729`.
+
+- Teto temporal recorta as lâmpadas, sem alterar tipo ou minutos previstos. Dispensa de ausência/justificativa altera lâmpadas e `n_missing`. `app/ponto/services/cartorio.py:968-992,881-894`. Há outra exclusão, cadastral, por pós-demissão e bordas de admissão/demissão, dependente dos fatos lavrados na ata. `app/escala/services/leitor_celula.py:39-72,527-528`.
+
+- Caminho do evento é `cartorio.julgar_colab` → `ata_do_dia` → `lavrar_veredito` → `carimbar` → `salvar_e_emitir` → `recalcular_por_evento` após commit → mensal individual → grade da célula. `app/ponto/services/cartorio.py:1383-1394,1628-1631,2201-2238`; `app/ponto/portas/celula.py:1500,1557-1577,1817-1837`; `app/ponto/services/fechamento.py:2256-2286,2293-2298`.
+
+- Causa concreta no colaborador 938 [nao verificado]. Faltam atas antes/depois, cadastro de vínculo, FolgaDia e cobertura de ausência. Ausência utiliza `data` e `data_fim` inclusive, podendo ser dia único ou começar antes de dezembro e permanecer aberta. `app/ponto/models.py:754-764`; `app/ponto/turnos.py:2604-2612,2631-2652,2893-2924`. A ausência de edição da célula não exclui relavra de ata pelo cartório. `app/ponto/portas/celula.py:1670-1700`.
+
+## 22/12 19:08 · sessao 6255f606c820 · - · - · origem=Ronald (tmux)
+
+- **Origem provável do julgamento às 19:00:09.** `vigia_de_hora --apply`, executado a cada dez minutos, seleciona células com `trabalha=True` e chama o cartório quando algum marco venceu há 30 minutos. Independe de batida nova. O instante é capturado no início da execução. `app/config/crons.py:400-403`, `app/ponto/services/vigia_de_hora.py:23-31`, `app/ponto/services/vigia_de_hora.py:170-186`, `app/ponto/management/commands/vigia_de_hora.py:23-30`.
+
+- **Concorde** significa ausência de contradições registradas pelo classificador. Marcos pendentes ficam indeterminados. Uma batida anterior pode satisfazer os marcos vencidos enquanto a saída das 19h continua pendente até 19h30. `app/ponto/supra_juiz.py:262-274`, `app/escala/models.py:1782-1786`, `app/ponto/services/cartorio.py:934-993`.
+
+- **Caminho da alteração do mensal.** Cartório monta a grade viva, grava `ata.tipo_dia` e `ata.minutos_previstos`, lavra e carimba. A porta emite `EventoCelula` e agenda `recalcular_por_evento` após o commit. O leitor mensal prioriza a ata sobre `trabalha` e a autoridade de minutos. `app/ponto/services/cartorio.py:1383-1394`, `app/ponto/services/cartorio.py:770-790`, `app/ponto/services/cartorio.py:2201-2237`, `app/ponto/portas/celula.py:1557-1577`, `app/ponto/services/fechamento.py:2255-2297`, `app/escala/services/leitor_celula.py:523-560`.
+
+- O decréscimo simultâneo de dias e minutos exige saída da chave do mapa de previsto. Ata `tipo_dia='folga'` ou `'falta'`, ausência `SUPRIME` ou classificação `fora_vinculo` explicam essa forma. Ata de trabalho com zero minutos conserva a chave. `app/ponto/services/dia_pago.py:399-435`, `app/escala/services/leitor_celula.py:523-530`, `app/ponto/services/fechamento.py:1357-1358`.
+
+- Causas compatíveis incluem `FolgaDia`, mesmo com célula `trabalha=True`, e ciclo intermitente, cuja exceção declara que dia sem batida é folga. O teto temporal altera marcos julgados, sem alterar previsto. Em ciclo fixo, a grade respeita `cel.trabalha` e calcula os minutos antes das batidas. `app/escala/utils.py:1228-1255`, `app/escala/utils.py:1632-1635`, `app/escala/utils.py:1767-1807`, `app/escala/models.py:1216-1245`, `app/ponto/services/cartorio.py:968-993`.
+
+**[nao verificado]** Para determinar a causa individual de 938, faltam a ata de 22/12, ciclo e vínculo, `FolgaDia`, cobertura aprovada/justificativa, batidas apuráveis do turno inteiro e registro da execução da vigia. O horário fornecido é compatível com a vigia, mas não identifica o processo.
 
 ## 22/12 18:55 · sessao 0d261a779f58 · POUSO-REGRAVA-NA-SKILL · construtor · origem=Code
 
@@ -1274,260 +1316,4 @@ RESUMO: vermelho | proximo: explicitar a emenda do TETO-PAUSA-BATIDA | onde: app
 
 Volta ao chat a omissão do corte do teto, para explicitar o alcance da regravação durante a homologação. O restante é executável pela porta existente, sob as condições acima.
 
-## 22/12 16:52 · sessao 9495773ac092 · TELA-DO-COLAB-NAVEGADOR-V2 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar os dois testes, RED e mutantes com Django e Chromium | onde: app/core/tests/test_tela_do_colab_navegador_chromium.py:39
-
-### F1 — Fixture corrigida
-
-Alterado exclusivamente o [teste Chromium](core/tests/test_tela_do_colab_navegador_chromium.py:39), preservando as seis perguntas.
-
-Inventário dos argumentos de filtro do cartão cuja ausência pode levantar `VariableDoesNotExist`:
-
-| Leitura | Referência | Tratamento |
-|---|---|---|
-| `chamado.titulo` | `_card_atendimento.html:17` | Acrescentado |
-| `fu.autor_user.username` | `_card_atendimento.html:52` | Followup do DP com autor completo |
-| `p.resposta_colab` | `_card_atendimento.html:108,145,188` | Presente nas seis perguntas |
-| `pj.resposta_colab` | `_card_atendimento.html:397` | Presente nas mesmas perguntas |
-
-Os ramos das linhas 188 e 397 ficam inativos nesta fixture de perguntas vivas.
-
-Também foram preenchidos `resposta_display`, `respondida_em`, `aguarda_resposta_do_titular`, `disputa_obj.pk`, `disputa_obj.aberta` e `cor_disputas_map`, conforme os leitores em `_card_atendimento.html:10,15,108`, `chamados_tags.py:58,73,135` e `chamados/rotulos.py:45`.
-
-Os identificadores exigidos pelas URLs estão presentes na fixture (`_card_atendimento.html:80,174,432`, `meu_atendimento.html:18,24`). O include de férias fica inativo (`_meu_atendimento_ferias.html:1`).
-
-### F2 — Conferência estática dos seletores
-
-| Pergunta | Caminho | Correspondência no cartão |
-|---|---|---|
-| 10 | Nativo | Primeiro formulário, radio — linha 115 |
-| 11 | Escape | Segundo formulário — linhas 174–178 |
-| 12 | Extenso | `input[type=datetime-local]` — linha 152 |
-| 13 | Freio | `[data-rel-h]`, `[data-rel-m]` — linhas 126,130 |
-| 14 | Extenso com `requestSubmit` | Linha 152 |
-| 15 | Freio com `requestSubmit` | Linhas 126,130 |
-
-As URLs correspondem a `app/chamados/urls.py:18,57`. Os identificadores do diálogo correspondem a `app/templates/core/_dialogo.html:119,130,134`. A regularização selecionada corresponde ao formulário Confirmar em `meu_atendimento.html:18`.
-
-A segunda sonda passou a expor explicitamente a aba Pendências antes dos cliques (`test_tela_do_colab_navegador_chromium.py:224`). Correspondência em HTML efetivamente renderizado no Chromium [nao verificado]. [nao verificado]
-
-### F3 — Ordem dos eventos
-
-A sonda começa em outra tarefa, sinalizada por `MessageChannel`, após o despacho completo do `pageshow` inicial. As confirmações e cancelamentos aguardam as microtarefas do diálogo por `Promise.resolve()` (`test_tela_do_colab_navegador_chromium.py:98–150`, `_dialogo.html:223–242`).
-
-### F4 — Achados na produção
-
-- A confirmação da regularização referencia `opt.rotulo` e `p.data_evento` fora do contexto dessas variáveis (`meu_atendimento.html:10,19`).
-- Com ausência total de JavaScript, a aba Pendências inicia escondida e seu controle de abertura depende de `trocarAba` (`meu_atendimento.html:65,116,152`). A sonda expõe o painel para exercitar o envio nativo.
-
-### RED e mutantes para o Code
-
-Aplicar individualmente em `app/templates/chamados/meu_atendimento.html`.
-
-| Mutante | Remoção exata | Morte esperada |
-|---|---|---|
-| Trava programática | Linha 531, `if(!travar()) return;` | `programatico == 1`, teste linha 202 | [nao verificado]
-| Liberação no `pageshow` | Linha 541, `if(e.persisted \|\| !enviando) liberar();` | Estado restaurado, teste linha 204 | [nao verificado]
-| Trava no evento `submit` | Bloco das linhas 527–529 | Estado enviado, teste linha 200 | [nao verificado]
-
-Na base `1069bf8a6`, a expectativa é de dois envios após os dois toques, com falha nas asserções da trava (`test_tela_do_colab_navegador_chromium.py:200–205`). RED e mortes dos mutantes [nao verificado].
-
-### Verificação local
-
-- AST Python válida. Asserções e `subTest` preservados.
-- Fixture inspecionada nos estados inicial e respondido (`test_tela_do_colab_navegador_chromium.py:39–91`).
-- `git diff --check` passou, com somente o arquivo autorizado no diff. [nao verificado]
-
-A importação de `django.template` falhou por dependência ausente. Chromium também está ausente do PATH. Execução dos testes, montagem real e certificação [nao verificado]. [nao verificado]
-
-LEI-AKITA juizes novos=0 padrao=n/a (instrumento) — `app/docs/LEIS.md:59,62,139,149`.
-
-## 22/12 16:50 · sessao a9bee5ca4c4a · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar suite e os tres mutantes da volta | onde: app/chamados/tests/test_o199_botao_da_folga.py:129
-
-- **T1:** auxiliar único exclui somente `lido_dp_em`, nome do campo nesta cópia. Preserva todos os demais campos, quantidade e ordem das notas. (`app/chamados/services/nota.py:59`, `app/chamados/tests/test_o199_botao_da_folga.py:129`)
-- **T2:** comparação integral da pergunta morta preservada. A fixture cria diretamente as perguntas, sem emitir nota de resposta. (`app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:99`, `app/chamados/tests/test_o199_botao_da_folga.py:295`)
-- **T3:** revisão integral concluída. A comparação dos POSTs tardios ocorre após o aceite e a repetição do POST. A classe usa relógio congelado, com dois casos que exercitam explicitamente instantes atrasados e adiantados. Nenhum outro ajuste identificado. (`app/chamados/tests/test_o199_botao_da_folga.py:31`, `:385`, `:457`, `:494`)
-
-**RED-CERTO:** os dois testes continuam exigindo a recusa antes da comparação das notas (`app/chamados/tests/test_o199_botao_da_folga.py:173`). RED na base anterior [nao verificado].
-
-Mutantes novos = 0. Permanecem os três da volta, relativos ao aceite pelo detalhe, à intenção enviada pelo modal e à guarda da pergunta morta (`app/chamados/views.py:534`, `app/chamados/services/fio.py:986`, `:1002`). Execução [nao verificado].
-
-Compilação em memória e verificação isolada do auxiliar passaram. Diff restrito ao arquivo autorizado. Suite Django [nao verificado]. [nao verificado]
-
-LEI-AKITA: juizes novos=0 e padrao=n/a (instrumento).
-
-## 22/12 16:43 · sessao 7f763952c72a · TELA-DO-COLAB-NAVEGADOR-V2 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar RED, VERDE e mutantes | onde: app/templates/chamados/meu_atendimento.html:505
-
-## Cura construída
-
-- **D1:** retirada de Confirmar Batidas nas duas telas iniciais, com ajuste do espaçamento. `app/templates/core/dashboard_colaborador.html:109`, `app/templates/core/dashboard_colaborador_v2.html:55`
-- **D2:** trava por formulário após as confirmações, incluindo `f.submit()`. O botão exibe Enviando e recupera seu estado no `pageshow`. A intervenção alcança `_dialogo.html` pela instância do formulário. `app/templates/chamados/meu_atendimento.html:505-543`, `app/templates/core/_dialogo.html:228-243`
-- **D3:** as duas rotas de bater ponto transportam o destino. O onboarding usa `destino_volta` para validá-lo nas duas conclusões. `app/ponto/views.py:263`, `app/core/views.py:445`, `app/templates/core/onboarding.html:127,328`
-
-LEI-AKITA: origem=app/ponto/views.py:263, testemunha=app/core/respostas.py:32-95, RED=app/core/tests/test_tela_do_colab_navegador.py:35 e app/core/tests/test_tela_do_colab_navegador_chromium.py:77, quem-mais-le=app/core/views.py:269 e app/chamados/views.py:593, juizes novos=0, padrao=Policy Enforcement Point (o gate que APLICA a decisao; o juiz e o Policy Decision Point) (app/docs/GLOSSARIO.md:33)
-
-## RED-CERTO
-
-| Decisão | Vermelho esperado na base |
-|---|---|
-| D1 | Presença do link que devolve 404. `app/core/tests/test_tela_do_colab_navegador.py:35` |
-| D2 | Segundo envio permitido e botão sem feedback. `app/core/tests/test_tela_do_colab_navegador_chromium.py:77` |
-| D3 | Origem perdida e conclusões voltando ao dashboard. `app/core/tests/test_tela_do_colab_navegador.py:57,71`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:219` |
-
-Controles escritos para cancelamento, histórico, correção após recarga, ausência de script, acesso direto e destino externo. A prova Chromium observa as cargas POST pelo evento `formdata`, conforme o molde existente, simula o evento de restauração `pageshow` e emprega documentos renderizados novamente para a recarga. `app/core/tests/test_tela_do_colab_navegador_chromium.py:77,184,219`
-
-**Verificação estática:** AST, compilação Python em memória, sintaxe JavaScript em V8 e `git diff --check` passaram nos arquivos alterados. RED executado, VERDE executado, mutantes executados e smoke [nao verificado]. [nao verificado]
-
-## Mutantes para o Code
-
-Patches independentes sobre a cura, com três linhas de contexto.
-
-### M1 — D1, recolocar o link indevido nas duas cascas
-
-Deve morrer em `app/core/tests/test_tela_do_colab_navegador.py:35`.
-
-```diff
---- a/app/templates/core/dashboard_colaborador.html
-+++ b/app/templates/core/dashboard_colaborador.html
-@@ -118,6 +118,7 @@
-       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3;flex-shrink:0;"><path d="M9 5l7 7-7 7"/></svg>
-     </a>
- 
-+    <a href="{% url 'chamados:regularizacao_painel' colaborador.id %}">Confirmar Batidas</a>
-   </div>
- 
-   <!-- Container Financeiro -->
---- a/app/templates/core/dashboard_colaborador_v2.html
-+++ b/app/templates/core/dashboard_colaborador_v2.html
-@@ -62,6 +62,7 @@
-           <p style="font-size:14px;font-weight:700;color:#1a1a2e;margin:8px 0 0;">Escala</p>
-         </a>
-       </div>
-+      <a href="{% url 'chamados:regularizacao_painel' colaborador.id %}">Confirmar Batidas</a>
-     </div>
- 
-     <!-- Container Solicitacoes -->
-```
-
-### M2 — D2, retirar a trava do envio programático
-
-Deve morrer em `app/core/tests/test_tela_do_colab_navegador_chromium.py:77`.
-
-```diff
---- a/app/templates/chamados/meu_atendimento.html
-+++ b/app/templates/chamados/meu_atendimento.html
-@@ -528,7 +528,6 @@
-       if(!e.defaultPrevented && !travar()) e.preventDefault();
-     });
-     f.submit = function(){
--      if(!travar()) return;
-       try {
-         enviar.call(f);
-       } catch(erro) {
-```
-
-### M3 — D2, retirar a liberação no histórico
-
-Deve morrer em `app/core/tests/test_tela_do_colab_navegador_chromium.py:77`.
-
-```diff
---- a/app/templates/chamados/meu_atendimento.html
-+++ b/app/templates/chamados/meu_atendimento.html
-@@ -538,7 +538,6 @@
-     };
-     window.addEventListener('pageshow', function(e){
-       // A primeira exibicao tambem emite pageshow; pode haver um envio em curso.
--      if(e.persisted || !enviando) liberar();
-     });
-   });
- })();
-```
-
-### M4 — D3, retirar o transporte e o consumo do destino
-
-Deve morrer em `app/core/tests/test_tela_do_colab_navegador.py:57,71` e `app/core/tests/test_tela_do_colab_navegador_chromium.py:219`.
-
-```diff
---- a/app/core/views.py
-+++ b/app/core/views.py
-@@ -441,10 +441,8 @@
-         colaborador = request.user.colaborador
-     except Exception:
-         return redirect('core:dashboard')
--    from core.respostas import destino_volta
--    destino = destino_volta(request)
-     if colaborador.onboarding_completo:
--        return redirect(destino)
-+        return redirect('core:dashboard')
- 
-     # verificar se precisa calibrar escala
-     precisa_ancora = False
-@@ -462,7 +460,6 @@
-         'precisa_ancora': precisa_ancora,
-         'termo_versao': TERMO_ATIVO_VERSAO,
-         'termo_texto': TERMO_ATIVO_TEXTO,
--        'destino_volta': destino,
-     })
- 
- 
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -11,8 +11,6 @@
- import datetime
- from django.views.decorators.http import require_POST
- from django import forms
--from django.urls import reverse
--from urllib.parse import urlencode
- 
- 
- # F2.1-B1 — gemeo local periodo_apuracao (corte hardcoded 21) MORTO.
-@@ -262,7 +260,7 @@
- @login_required
- def bater_ponto(request, ui_v2=False):
-     if hasattr(request.user, "colaborador") and not request.user.colaborador.onboarding_completo:
--        return redirect(f"{reverse('core:onboarding')}?{urlencode({'next': request.path})}")
-+        return redirect("core:onboarding")
-     try:
-         colaborador = request.user.colaborador
-     except Exception:
---- a/app/templates/core/onboarding.html
-+++ b/app/templates/core/onboarding.html
-@@ -114,7 +114,6 @@
- 
- <script>
- const csrfToken = '{{ csrf_token }}';
--const destinoVolta = '{{ destino_volta|escapejs }}';
- let stream = null;
- let fotoBlob = null;
- let stepAtual = 1;
-@@ -122,12 +121,7 @@
-   var b=document.createElement('button');
-   b.textContent='Configurar depois';
-   b.style.cssText='margin:14px auto 0;display:block;background:none;border:none;color:var(--hx-slate-500);text-decoration:underline;cursor:pointer';
--  b.onclick=function(){
--    fetch('/onboarding/concluir/',{method:'POST',headers:{'X-CSRFToken':csrfToken}}).then(function(r){
--      if(r.ok) window.location.href = destinoVolta;
--      else location.reload();
--    }, function(){location.reload();});
--  };
-+  b.onclick=function(){fetch('/onboarding/concluir/',{method:'POST',headers:{'X-CSRFToken':csrfToken}}).finally(function(){location.reload();});};
-   document.body.appendChild(b);
- });
- 
-@@ -325,7 +319,7 @@
-         method: 'POST', headers: { 'X-CSRFToken': csrfToken }
-       });
-       irPara(6);
--      setTimeout(() => window.location.href = destinoVolta, 1500);
-+      setTimeout(() => window.location.href = '/', 1500);
-     } else {
-       mostrarErro(5, j.erro || 'Erro ao aceitar');
-     }
-```
-
-_6531 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6534 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
