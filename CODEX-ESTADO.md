@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 16:52** · publicado em **22/12/2026 16:52** (UTC-3)
+> Ultima resposta processada: **22/12/2026 17:04** · publicado em **22/12/2026 17:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 17:04 · sessao fe7edb266042 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: vermelho | proximo: explicitar a emenda do TETO-PAUSA-BATIDA | onde: app/docs/CORTES.md:990
+
+1. **Escopo correto.** `--colabs` restringe o universo aos seis IDs na competência 11. Grava `FechamentoMensal` e substitui `DiaPago` nas versões motor e oráculo. Sem TXT vigente, não escreve célula, pauta, chamado, notificação ou exportação. `--empresa 2` é facultativo. (`app/ponto/services/fechamento.py:755-765,1200-1214,1419-1562`; `app/ponto/services/dia_pago.py:394-395`).
+
+2. **Reversão suficiente para os valores.** O snapshot aceita novembro e `--colabs`. Guarda todos os campos do mensal e as lavras diárias, exceto seus IDs. A restauração renova `atualizado_em` e recria IDs diários. Não fotografa células, pautas ou carimbos da porta. (`bin/snapshot_o263_comp10.py:23-35,97-109,124-169`; `bin/restore_o263_comp10.py:122-168`).
+
+3. **Juiz correto.** `competencia_entregue(2,11,2026)` pergunta pelo TXT vigente. Só carimbo de porta resulta em `False`, como no anexo 2. Repetir a consulta antes do apply. (`app/folha/export.py:668-704`).
+
+4. **Divergência de fundo.** A L-113 permite recalcular a 11 e somente a 09 consta da guarda. Contudo, o TETO-PAUSA-BATIDA de 22/12 restringiu o recálculo manual após seu pouso à 12, pela homologação da 11. Seu alcance está circunscrito àquela obra, mas o novo recálculo incorpora seus efeitos. Convém emendá-lo expressamente. A emenda do V3 fecha. A HOMOLOGA permanece coerente se a lista do DP for atualizada contra os holerites. (`app/docs/LEIS.md:160`; `app/ponto/services/fechamento.py:39`; `app/docs/CORTES.md:789,975,990,1101`; `app/docs/RELATO.md:1367`).
+
+5. **Medição.** Rodar `selo_leitores_no_mesmo_numero --mes 11 --ano 2026 --empresa N`, para N de 1 a 4. Grava carimbo e tentativa, sem emitir TXT. Cabe no aval. Também pode atualizar o retrato de HE e encerrar tentativas mortas do schema. `medir()` isolada apenas devolve os números. (`app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:36-99,119,253-257`; `app/folha/porta_export.py:374,784,1257-1283,1341`).
+
+6. **Pronto alcançável, condicionado à medida.** O contador atravessa todas as empresas ativas e considera elegíveis e retidos por HE. O anexo 2 apresenta também divergências em 789 e 985, fora dos seis contados naquele instante. Sua elegibilidade posterior é [nao verificado]. O zero na sombra não garante as cinco testemunhas próprias das quatro empresas em produção. (`app/relatorios/management/commands/cartao_x_txt_divergentes.py:52-76`; `app/folha/porta_export.py:713-780`).
+
+7. **Aval e correções.**
+
+   - Nenhum `!` adicional para o recálculo nominal sem TXT vigente, cumprida a prova de frota, reversão, hashes e trilha em PENDENTES. TXT vigente exige a parada mandada pelo aval. (`CLAUDE.md:193-215`; `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-24,30-39`).
+   - O mapa precisa preservar a advertência da própria função `divergencia`: trocar o gravado pela mesma leitura online pode tornar o comparador tautológico. O TXT já usa essa leitura. (`app/relatorios/cartao_pela_celula.py:207-234`; `app/folha/views.py:203-210`). Frequência histórica das recusas [nao verificado].
+   - **Erro de contagem:** os seis deltas raspados somam 917,4 minutos absolutos, sem duplicar HE 100 nas chaves agregadas. Os 932 misturam a diferença anterior de 328 minutos do col522 com a atual de 313,8 (anexo 2, `app/docs/RELATO.md:20`).
+
+Volta ao chat a omissão do corte do teto, para explicitar o alcance da regravação durante a homologação. O restante é executável pela porta existente, sob as condições acima.
 
 ## 22/12 16:52 · sessao 9495773ac092 · TELA-DO-COLAB-NAVEGADOR-V2 · construtor · origem=Code
 
@@ -2740,259 +2764,4 @@ RESUMO: verde | proximo: registrar V3, seguir dossies e reancorar a sonda | onde
 
 Hash, execução da sonda reancorada, conteúdo dos logs ausentes e declarações de PROCUREI, OMITI e ATALHO [nao verificado].
 
-## 22/12 12:59 · sessao 5a5b370f4d5c · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
-
-RESUMO: achado | proximo: construir D em uma volta após o pouso da O121, com RED histórico da cl1d e DIFF conjunto | onde: app/ponto/services/fechamento.py:396
-
-# Dossiê — causa D da DIA-DA-BATIDA-JUIZ-UNICO
-
-## 1. Mapa e diagnóstico
-
-Os três lugares da causa D continuam presentes na cópia, registrados como J na catraca. As linhas atuais são diferentes das linhas dos anexos antigos. (`app/ponto/tests/test_contract_no_batida_date.py:337-342`)
-
-| Lugar | Local atual | Decisão |
-|---|---|---|
-| 12 — Fatia | `app/ponto/services/fechamento.py:255,396-398` | Seleciona as batidas que o motor de cada vínculo recebe. Usa o dia civil local. |
-| 13 — Descoberta | `app/ponto/services/fechamento.py:1044-1048` | Descobre dias com batida que nenhuma fatia cobriu. Usa o dia civil local. |
-| 14 — Apropriação | `app/ponto/services/fechamento.py:1090-1095` | Apropria os minutos dos períodos órfãos pelo dia civil da entrada. |
-
-O lugar 12 é compartilhado pelo fechamento mensal e pela autoridade do espelho. Os lugares 13 e 14 pertencem ao escritor mensal e alimentam também a lavratura diária. (`app/ponto/services/fechamento.py:1004-1012,1262-1264,1467,1530`; `app/ponto/services/espelho.py:1224-1236`)
-
-### Alcance fornecido
-
-| Lugar | Comp. 11 — pessoas/dias/min | Comp. 12 — pessoas/dias/min |
-|---|---:|---:|
-| 12 | 0/0/0 | 0/0/0 |
-| 13 | 1/1/0 | 1/1/0 |
-| 14 | 0/0/0 | 1/1/63,07 |
-| 13 + 14 | 1/1/0 | 2/2/63,07 |
-
-Universo de 601 pessoas, sem erros nas duas competências, conforme o anexo 3 e `app/docs/RELATO.md:1059`.
-
-**Veredito.** A fatia já atende os casos medidos nas duas competências. A alternância A/B/A continua estruturalmente vulnerável. Os órfãos apresentam divergência efetivamente observada, incluindo 63,07 minutos na competência 12. O DIFF monetário depois da cura permanece [nao verificado]. (`app/ponto/services/fechamento.py:396-398,1044-1048,1090-1095`; `app/docs/RELATO.md:1059`)
-
-## 2. Censo de leitores e escritores
-
-### 2.1. Pertencimento à fatia
-
-| Valor | Escritor | Leitores |
-|---|---|---|
-| `_batidas_do_dia` | `fechamento.py:255` | Geometria e seleção, `:256,389-398` |
-| `batidas_geometria_com_dia` | `fechamento.py:256-259` | Agrupamento físico e reinclusão do envelope, `:262-263,395` |
-| `batidas_por_dia` | `fechamento.py:261-263` | Julgamento das duas bordas de troca de vínculo, `:361-383` |
-| `_dias_da_fatia` | `fechamento.py:332-334` | Cobertura, régua, bordas, seleção e filtro de anomalias, `:335,352-356,398,434` |
-| `batidas_fatia` | `fechamento.py:396-398` | `motor.calcular_mes`, `:419-424` |
-| `resultado` composto | `fechamento.py:425-445` | Mensal `:1008` e espelho `espelho.py:1234` |
-
-Os dois chamadores diretos de produção de `apurar_por_fatia` são:
-
-- `recalcular_fechamento_mes`, em `app/ponto/services/fechamento.py:1004`.
-- `autoridade_do_periodo`, pelo alias `_apurar_por_fatia`, em `app/ponto/services/espelho.py:1224,1231`.
-
-### 2.2. Descoberta e apropriação órfã
-
-| Valor | Escritor | Leitores |
-|---|---|---|
-| `_dias_cobertos` | `fechamento.py:247,335` | `_Apuracao.dias_cobertos`, `:446`, consumido em `:1012,1048` |
-| `_com_batida` | `fechamento.py:1045-1046` | Descoberta dos órfãos, `:1047` |
-| `_dias_orfaos` | `fechamento.py:1042,1047` | Guarda, alvo, consulta, construção do motor, janela da passada e log, `:1049-1081,1098` |
-| `_alvo` | `fechamento.py:1050` | Apropriação, `:1092` |
-| `_r_orfa` | `fechamento.py:1079-1081` | Períodos normais e FT, `:1090` |
-| `_d_orf` | `fechamento.py:1091` | Pertencimento e chave do agrupamento, `:1092-1094` |
-| `_orfaos_por_dia` | `fechamento.py:1043,1093-1094` | Total e duas lavraturas, `:1095,1467,1530` |
-| `_min_orfaos` | `fechamento.py:1041,1095` | Log e horas trabalhadas mensais, `:1096-1098,1262-1264` |
-
-Referências da tabela relativas a `app/ponto/services/fechamento.py`.
-
-A busca pelos símbolos das variáveis locais encontrou esses escritores e consumidores no fechamento. A chave persistida `o85_dia_sem_vinculo_min` tem escritor em `app/ponto/services/dia_pago.py:303`. O mapa também alimenta `DiaPago.horas_trabalhadas`, em horas, na linha 302.
-
-### 2.3. Escrita persistente e leitores de dinheiro
-
-- `FechamentoMensal` recebe as rubricas calculadas pela porta de fechamento, mediante `save()` ou atualização dirigida pela identidade. (`app/ponto/services/fechamento.py:1399,1420-1454`)
-- `DiaPago.lavrar` recebe os mesmos períodos, o mapa da jornada e os órfãos. Escreve as linhas em transação, por colaborador, competência e versão. (`app/ponto/services/fechamento.py:1465-1480,1528-1537`; `app/ponto/services/dia_pago.py:300-303,377-395`)
-- A versão `oraculo` também recebe os órfãos. Sua substituição posterior de rubricas precisa entrar no DIFF, pois pode substituir o valor inicialmente acumulado. (`app/ponto/services/dia_pago.py:348-361`)
-- As portas de leitura do DiaPago incluem `soma_da_competencia`, `soma_do_periodo`, `linhas_do_periodo`, `pago_do_dia` e `rubricas_do_dia`. (`app/ponto/services/dia_pago.py:634,849,930,977,1007`)
-- O retrato da exportada e o complemento de furo são escritores de escopos próprios. (`app/ponto/services/dia_pago.py:491,682,761-763`)
-
-### 2.4. Portas indiretas, aliases e rotinas
-
-| Consumidor | Referência atual |
-|---|---|
-| Recalcular frota | `app/ponto/services/fechamento.py:575-588` |
-| Fechamento lido | `app/ponto/services/fechamento.py:2259-2268` |
-| Evento, lavra no ato e revisão | `app/ponto/services/fechamento.py:2334,2375,2416,2488` |
-| Reconciliação de chamados | `app/chamados/reconciliador.py:1760` |
-| Folgas, inclusive passagem da função por argumento | `app/escala/folgas.py:998,1013,1049` |
-| Regeneração exportada | `app/ponto/portas/regen_exportada.py:286` |
-| Botão de fechamento | `app/ponto/views.py:1278` |
-| Folha, alias `_recalc` | `app/folha/views.py:203-204` |
-| DIFF da frota | `app/ponto/services/diff_frota.py:58,84-87` |
-| Espelho, autoridade e resumo | `app/ponto/services/espelho.py:396,1309-1311,1376` |
-| Gestão de HE | `app/ponto/services/autorizacao_he_periodo.py:96` |
-| Porta do export | `app/folha/porta_export.py:77,273,394,540` |
-| Classificação e exportação mensal | `app/folha/export.py:948,1030,1212` |
-| Cartão | `app/relatorios/cartao_pela_celula.py:65,105,167` |
-| PDF | `app/relatorios/pdf_espelho.py:176-180` |
-| Extrato | `app/relatorios/views.py:559-570` |
-| Calendário | `app/colaboradores/services/calendario.py:26-27` |
-| App | `app/api/views.py:1314,1430` |
-| Ranking de HE | `app/folha/services/ranking_he.py:213` |
-| Foto do chamado | `app/chamados/services/foto_e4b.py:339` |
-
-Chamadores por comando, com caminho relativo a `app/ponto/management/commands/`:
-
-- `recalcular_fechamento.py:130`
-- `lavrar_dias_pagos.py:108`
-- `apurar_furo_da_exportada.py:111`
-- `aplicar_09_corte_b.py:230`
-- `plano_b_no_dinheiro.py:110`
-- `folga_que_sumiu.py:70`
-- `celula_veredito_velho.py:176`
-- `diff_reclassificar_partido.py:194,256`
-- `medir_p95_juiz_unico.py:62`
-- `desvio_o68b.py:94`
-- `diff_calculador.py:128,150`
-- `diff_janela_he.py:59`
-- `aplicar_09_he_intra.py:87`
-- `mapa_divergencia.py:70`
-
-Simulação da folha em `app/folha/management/commands/simular_folha.py:123,130`. Instrumentos adicionais em `app/scripts/medir_custo_frota_razao.py:58` e `bin/ensaio_reversao_o263_sombra.sh:196`.
-
-O cron `pre_fechamento` está registrado às 05:35, mas seu comando declara que a atuação consiste em conferência e alerta. A periodicidade efetiva das chamadas indiretas da causa D está [nao verificado]. (`app/config/crons.py:447`; `app/folha/management/commands/pre_fechamento.py:9`)
-
-Templates que recebem os valores ou oferecem o ato:
-
-- `app/templates/ponto/_fech_linha.html:49`
-- `app/templates/ponto/partials/painel_fechamento.html:32,116`
-- `app/templates/ponto/fechamento.html:102,204`
-- `app/templates/relatorios/horas_mes.html:67`
-- `app/templates/chamados/fio_colaborador.html:52`
-
-### 2.5. Testes com dependência direta da fatia [nao verificado]
-
-Censo dos módulos que nomeiam, chamam, substituem ou fiscalizam diretamente `apurar_por_fatia` ou sua devolução, sob `app/ponto/tests/`.
-
-| Arquivo | Linhas relevantes |
-|---|---|
-| `test_composicao_de_fatias_e_total.py` | 86, 104, 127, 165, 197, 284 |
-| `test_premarcacao_sem_marcos.py` | 58, 71, 255, 271 |
-| `test_ramo2_heranca_vao.py` | 142, 160, 183, 248, 334, 392, 417, 522, 743, 758, 837, 841, 905, 937, 943, 958, 977 |
-| `test_feriado_um_juiz.py` | 109, 374, 1109, 1169, 1253 |
-| `test_feriado_um_juiz_porta.py` | 410, 421, 1084, 1092, 1185, 1193 |
-| `test_ultimo_dia_da_competencia.py` | 179, 199 |
-| `test_razao_sobra_fechamento.py` | 143-145 |
-| `test_razao_sobra_c11_sem_banco.py` | 271 |
-| `test_ramo2b_c2u_export.py` | 16 |
-| `test_he_pendente_identity_map.py` | 53, 117-129 |
-| `test_o116_lavratura_le_o_dia_do_motor.py` | 140 |
-| `test_selo_turnos_abertos_gravados.py` | 31 |
-| `feriado_um_juiz_mutantes.py` | 408-409, 507-508, 541-542, 854-857 |
-
-Catracas adicionais em `app/escala/tests/test_contract_juiz_escala.py:81,249`, `app/folha/tests/test_e4_parte5_dinheiro.py:124` e `app/core/tests/test_medida_turno_do_par.py:298-299`.
-
-O censo está fechado lexicalmente para os três locais e seus valores intermediários. A enumeração transitiva de todos os consumidores de todas as rubricas persistidas, inclusive referências dinâmicas, permanece [nao verificado].
-
-## 3. Leis herdadas
-
-| Lei | Aplicação |
-|---|---|
-| L-001, L-002 | Cura na origem e leitura da autoridade existente. (`app/docs/LEIS.md:59-60`) |
-| L-003, L-004 | Medir pela função real e respeitar o escopo literal do aval. (`app/docs/LEIS.md:61-62`) |
-| L-006, L-007 | Cadastro determina a régua, estado tem escritor declarado. (`app/docs/LEIS.md:64-65`) |
-| L-020, L-021 | DNA da célula e vigência do vínculo. (`app/docs/LEIS.md:71-72`) |
-| L-024, L-025 | Previsto pela grade e universo apurável sem retratadas. (`app/docs/LEIS.md:75-76`) |
-| L-026, L-085, L-090 | Competência pelo corte da empresa e jornada pelo dia de início. (`app/docs/LEIS.md:77,119,125`) |
-| L-030, L-031, L-032 | Preservar batida de chão, intervalo e pré-assinalação. (`app/docs/LEIS.md:78-82`) |
-| L-084, L-086, L-093, L-097 | Preservar a régua vigente de pontualidade, feriado, folga, teto e HE. (`app/docs/LEIS.md:113,117-120`) |
-| L-088, L-103 | Distinguir furo, falta e dia sem par. (`app/docs/LEIS.md:122,131`) |
-| L-099 | Cadastro e batida têm donos próprios. Estrutura deve ser determinística e idempotente. (`app/docs/LEIS.md:124`) |
-| L-092, L-094, L-113 | Respeitar gravado protegido, DIFF e rito de impacto financeiro. (`app/docs/LEIS.md:114,127,160`) |
-| L-095 | Dinheiro diário lavrado, com procedência. (`app/docs/LEIS.md:115`) |
-| L-110 | Gabarito escrito pela regra aplicada ao cadastro e às batidas. (`app/docs/LEIS.md:138`) |
-| L-132 | Jornada nova após troca de vínculo, com o alerta de descanso existente. (`app/docs/LEIS.md:155`) |
-
-Cortes aplicáveis:
-
-- `PDF-SEM-REGRA-PROPRIA`, autoridade do dia da marca. (`app/docs/CORTES.md:430`)
-- `LEIS-AGRUPA-87-0612-1900`, reconhecimento do dia sem reclamante pela própria autoridade. (`app/docs/CORTES.md:759`)
-- `DIA-DA-BATIDA-DIVIDA-A-ZERO`, proibidos de juiz novo, afrouxamento da catraca e mudança simultânea de regra. (`app/docs/CORTES.md:809-814`)
-- `MOTOR-14-VOLTA`, teto de uma volta e proibição de dia desconhecido derrubar mensal ou reter TXT. (`app/docs/CORTES.md:946`)
-- `DIA-POR-CAUSA-V2`, conforme anexo 1, reúne os três lugares em uma construção, depois da O121. Sua inscrição literal na cópia está [nao verificado].
-
-O corte O85 conserva o trabalho cru de quem possui vínculo na janela e tem um trecho descoberto. Cadastro sem vínculo nem célula na janela inteira segue para tratamento humano. (`app/ponto/services/fechamento.py:1019-1040`)
-
-## 4. Contrato de entrada
-
-### 4.1. Dia da batida
-
-A autoridade atual é `ponto/turnos.py::dia_das_batidas`, que devolve `{PK: date}`. A marca reclamada recebe `data_turno`. A marca viva apresentada e sem turno reclamante recebe, pela própria autoridade, o dia em que aconteceu. (`app/ponto/turnos.py:3041-3068,3119-3128`)
-
-**Atenção à evolução desde a cl1d.** O juiz atual carrega o histórico apurável do colaborador. A janela informada seleciona as PKs e os turnos apresentados na resposta. Reduzir a alimentação ao pad mensal pode mudar a resposta de uma PK cujo efeito vem de uma jornada anterior. (`app/ponto/turnos.py:3060-3068,3165-3207,3239-3245`)
-
-| Aspecto | Contrato |
-|---|---|
-| Identidade | PK da batida, inclusive em instantes coincidentes. (`turnos.py:3057-3059`) |
-| Universo | `batidas_apuraveis`, filtragem de `retratada_em`, com ordem temporal. (`turnos.py:2997-3028`) |
-| Janela de trabalho | Datas da competência da empresa e busca física com pad. (`ponto/janelas.py:12`; `fechamento.py:885-889`) |
-| Vínculo | `vinculo_do_dia` com geradora vigente e candidatos carregados. (`escala/alimentacao.py:240-299`) |
-| DNA | Células históricas, inclusive geradoras do pad. (`turnos.py:3209-3238`) |
-| Cobertura | Dias efetivamente visitados pela fatia. (`fechamento.py:332-335`) |
-
-Referências relativas a `app/`.
-
-### 4.2. Carga e custo
-
-A solução mínima recomendada é obter uma resposta histórica por colaborador/intervalo, compartilhada entre a seleção de fatias e a descoberta de órfãos. As duas portas de produção devem receber a mesma semântica, com uma carga por ato. (`app/ponto/turnos.py:3041-3068,3154-3246`; `app/ponto/services/fechamento.py:1004,1045`; `app/ponto/services/espelho.py:1231`)
-
-A porta singular, numa carga fria, realiza estruturalmente:
-
-- Uma consulta de marcas históricas.
-- Uma consulta de células históricas.
-- Uma consulta de vínculos, com eventual consulta complementar de geradoras.
-
-O DNA é extraído das células fornecidas, em memória. (`app/ponto/turnos.py:3165-3177,3209-3238`; `app/escala/alimentacao.py:54-80,107-163`; `app/escala/utils.py:85-108`)
-
-Existe também a `CargaDaJanela.dia_das_batidas`, compartilhando a resposta histórica com os leitores de turnos. Sua construção dispõe de vínculos e células em lote. O uso e o momento de carregamento precisam preservar o selo de fatos intercalados entre pessoas da última fatia. (`app/ponto/turnos.py:3309-3359,3366-3409`; `app/ponto/tests/test_ultimo_dia_da_competencia.py:153-209`)
-
-Quantidade total de consultas, latência e memória adicional nas 601 pessoas [nao verificado]. A sonda deve medir por pessoa, quantidade de fatias e quantidade de dias, com `CaptureQueriesContext`, exigindo ausência de consulta por PK e por dia.
-
-### 4.3. Dia do período órfão
-
-A fonte é `_r_orfa.dia_da_jornada`, consultada pelo `id()` do próprio período, incluindo FT. O motor publica o dia antes de inserir o período na lista e entrega o mapa no resultado. (`app/ponto/motor_calculo_v2.py:2876-2879,2911-2913,3146`)
-
-Essa publicação ainda contém as decisões de fallback e herança do motor, pertencentes a outras construções. (`app/ponto/motor_calculo_v2.py:2798,2800-2828`)
-
-## 5. Matriz pela regra, antes do código
-
-Considero D = 09/12/2026, salvo indicação, empresa com corte 21, cadastro sem intervalo descontado e régua que preserve os minutos de relógio indicados. Rubricas legais de noturno, HE e tolerâncias dependem da configuração explícita da fixture. (`app/docs/LEIS.md:77,117,119,125`)
-
-A coluna atual apresenta dedução pela leitura. A execução das fixtures nesta árvore está [nao verificado].
-
-| Caso | Cadastro e batidas | Regra / RED obrigatório | Resposta atual |
-|---|---|---|---|
-| D1 — madrugada | Vínculo único, plantão D 23:50–07:50. E00:02/S07:50 em D+1. | 468 min em D. L-085. | O pad e o motor permitem o par em D. Controle de igualdade. (`fechamento.py:396-424`; `motor_calculo_v2.py:2798,2847-2850`) |
-| D2 — A/B/A | A nas células D e D+2, B em D+1. Batidas de D1. | A recebe 468, B recebe 0; um par. L-020/L-085. | A exclui as duas marcas pelo dia civil interno de B. B pode receber o par e excluí-lo pelo dia da jornada. RED para a recuperação de 468 min. (`fechamento.py:240-245,332-335,396-398`; `motor_calculo_v2.py:2847-2850`) |
-| D3 — B real | Cadastro de D2, mais E09:00/S13:00 em D+1, com pausa entre jornadas suficiente na fixture. | B mantém 240 min próprios. L-085/L-132. | A seleção civil entrega as marcas de D+1 a B. O valor integral com as quatro marcas depende do julgamento de borda. [nao verificado]. (`fechamento.py:356-398`) |
-| D4 — troca | A até D, B desde D+1, plantão de A como D1. | 468 em A e zero em B. L-085/L-132. | O pad das duas fatias e o corte interno do motor existem. Controle da virada. (`fechamento.py:319-320,396-424`; `motor_calculo_v2.py:2847-2850`) |
-| D5 — L-132 | D sem marcos, A termina em D, B começa D+1. E22/S02, E06/S11. | D=240, D+1=300, alerta de descanso de 4 h. L-132. | Há dois juízos da troca e condição de confirmação pelas duas pontas. Resultado exato [nao verificado]. (`fechamento.py:356-388`; `motor_calculo_v2.py:2813-2827`) |
-| D6 — competência | Plantão de 20/12, E21/12 00:02/S07:50. | 468 na 12, zero na 01. L-085/L-090. | Motor possui guarda dos dois extremos. A descoberta órfã ainda candidata o dia civil se estiver descoberto. (`motor_calculo_v2.py:2847-2850`; `fechamento.py:1044-1048`) |
-| D7 — falso órfão | Vínculo termina D, batidas de D1. | D+1 sai dos candidatos órfãos. 468 em D. | D+1 entra em `_dias_orfaos`. O valor produzido pela segunda passada depende do seu mapa. (`fechamento.py:1045-1081`) |
-| D8 — órfãos espaçados | 06/12 descoberto E07/S11. Vínculo 07–09/12, plantão D1. Dia 10 descoberto. | 240 órfãos + 468 da fatia = 708 brutos. L-085/O85. | Alvo civil inclui 06 e 10. Se a passada devolver a noite em D, a apropriação civil admite novamente seus 468: total potencial 1176. (`fechamento.py:1045-1095`) |
-| D9 — órfão verdadeiro colado | Vínculo acaba D. E08/S12 em D+1 como jornada independente. | 240 órfãos, sem HE, faltas ou DSR novos pelo O85. | A segunda passada tem consulta própria e admite o par pelo dia civil. Controle de preservação. (`fechamento.py:1024-1033,1064-1095`) |
-| D10 — os dois consertos | Caso D8, mais jornada verdadeiramente órfã em 10/12, com separação suficiente. | D permanece coberto, 10 permanece órfão. O período de D fica fora da apropriação. | Curar somente a descoberta conserva a possibilidade de incluir o período civil de D em 10. (`fechamento.py:1047-1094`) |
-| D11 — sem cadastro | Nenhum vínculo nem célula na janela, E07/S11. | Encaminhamento pelo corte de cadastro, sem pagamento automático O85. L-006/L-099. | A guarda `escalas_periodo` impede a passada. (`fechamento.py:1034-1044`) |
-| D12 — retratada | Uma marca viva e outra retratada. | Retratada fora da apuração. L-025. | Consulta `_bap` e seleção de geometria excluem retratadas. (`fechamento.py:254-259,888,1064`; `turnos.py:3020-3028`) |
-| D13 — sem reclamante | Marca viva, apresentada, sem turno que a reclame. | O dia sai da própria resposta do juiz. Zero de par quando não existe trabalho fechado. L-103. | A seleção usa civil diretamente. O resultado esperado do dia vem de `turnos.py:3119-3128`. |
-| D14 — PK ausente | Marca apresentada cuja PK falta efetivamente no mapa. | Declarar ausência de resposta e provar que a PK não é apropriada por um dia inventado. | Os lugares 12 e 13 presumem o dia pelo instante. (`fechamento.py:255,1045`) |
-| D15 — FT | Período FT da passada órfã com dia publicado pertencente ao alvo. | Seus minutos entram crus no O85. | O laço inclui FT, porém verifica a entrada civil. (`fechamento.py:1090-1094`) | [nao verificado]
-| D16 — nada muda | Um vínculo, pares diurnos completos, dias civis e julgados iguais. | Mesmas rubricas, faltas, carimbos, pares, dias e totais nas duas portas. | As três seleções coincidem nesse cadastro. (`fechamento.py:396-398,1045-1048,1090-1095`) |
-
-Referências da matriz relativas a `app/ponto/`, salvo LEIS.
-
-### Controle adicional indispensável da cl1d
-
-Geradora da véspera encerrada em 20/10, célula do pad fora da competência, marcas E22:00/S06:00 e outra S18:00. A ata da véspera tem precedência na reivindicação disputada de 06:00. A alimentação explícita do motor mantém sua própria carga e seu teto. O RED deve observar papéis e recusas nos dois julgamentos. 
-
-[truncado em 20000 de 32138 caracteres]
-
-_6514 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6515 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
