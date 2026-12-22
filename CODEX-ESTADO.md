@@ -1,7 +1,419 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 20:05** · publicado em **22/12/2026 20:06** (UTC-3)
+> Ultima resposta processada: **22/12/2026 20:08** · publicado em **22/12/2026 20:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 20:08 · sessao fbb224ad2305 · PREVIEW-REOFERECE-RECUSADA · leitura · origem=Code
+
+RESUMO: achado | proximo: conferir as duas revisoes e rodar a sonda na sombra | onde: app/chamados/services/validacao.py:1196
+
+```python
+import collections
+import json
+import time
+
+from django.contrib.auth import get_user_model
+from django.db import connection, transaction
+from django.test import RequestFactory
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+import chamados.services.validacao as V
+from chamados.catalogo.recusa import traduzir_recusa
+from chamados.models import PerguntaDisputa
+from colaboradores.models import Empresa
+from core.models import LogAuditoria
+from escala.services.leitor_celula import grade_da_celula
+from ponto.janelas import janela_atual
+from ponto.models import Batida
+from ponto.services.dia_pago import por_dia_da_grade
+
+
+TETO = 200
+COMPETENCIAS = ('11/2026', '12/2026', '01/2027')
+MOTIVOS = ('competencia_entregue', 'data_em_disputa', 'paridade', 'outro')
+
+
+class Desfaz(Exception):
+    pass
+
+
+def contagens():
+    return (
+        PerguntaDisputa.objects.filter(validada_em__isnull=False).count(),
+        Batida.objects.count(),
+        LogAuditoria.objects.count(),
+    )
+
+
+def competencia(dia, empresa):
+    if dia is None:
+        return 'FORA_SEM_DATA'
+    fim = janela_atual(dia, empresa)[1]
+    comp = fim.strftime('%m/%Y')
+    return comp if comp in COMPETENCIAS else 'FORA_' + comp
+
+
+# Captura do retorno da porta real.
+VISTO = {}
+_val = V.validar_pergunta
+
+
+def espia(pid, *a, **k):
+    r = _val(pid, *a, **k)
+    VISTO[int(pid)] = r
+    return r
+
+
+def motivo_recusa(ref, texto_lote):
+    r = VISTO.get(ref, {})
+    estado = r.get('estado', 'nao_chamou')
+    erros = r.get('erros') or []
+    texto = erros[0] if erros else (r.get('msg') or texto_lote)
+    codigo, _, _ = traduzir_recusa(texto)
+
+    if estado == 'bloqueada_competencia_entregue':
+        motivo = 'competencia_entregue'
+    elif codigo == 'DATA_EM_DISPUTA':
+        motivo = 'data_em_disputa'
+    elif codigo in ('PARIDADE', 'PARIDADE_METADES') or estado in (
+        'bloqueada_paridade', 'recusada_paridade'
+    ):
+        motivo = 'paridade'
+    else:
+        motivo = 'outro'
+
+    return motivo, estado, codigo, texto
+
+
+# Ganchos do x_1, executados sob a transacao descartavel.
+BASE = [None]
+SOLTANDO = [False]
+FALHAS = collections.Counter()
+_sai = transaction.Atomic.__exit__
+
+
+def solta():
+    if SOLTANDO[0]:
+        return
+    SOLTANDO[0] = True
+    try:
+        while connection.run_on_commit and not connection.needs_rollback:
+            fila, connection.run_on_commit = connection.run_on_commit, []
+            for _sids, fn, robust in fila:
+                try:
+                    with transaction.atomic():
+                        fn()
+                except Exception as exc:
+                    if not robust:
+                        raise
+                    nome = getattr(fn, '__qualname__', type(fn).__name__)
+                    chave = (type(exc).__name__, nome)
+                    FALHAS[chave] += 1
+                    print('GANCHO_FALHA', *chave, 'robust=True', flush=True)
+    finally:
+        SOLTANDO[0] = False
+
+
+def sai(self, et, ev, tb):
+    r = _sai(self, et, ev, tb)
+    if (
+        et is None
+        and BASE[0] is not None
+        and connection.in_atomic_block
+        and len(connection.atomic_blocks) == BASE[0]
+    ):
+        solta()
+    return r
+
+
+def minutos_do_dia(colab, dia):
+    if dia is None:
+        return None, 'sem_data_evento'
+
+    grade = grade_da_celula(colab, dia, dia)
+    linhas = [d for d in grade['dias'] if d['data'] == dia]
+    if not linhas:
+        return None, 'grade_sem_linha'
+
+    assert len(linhas) == 1, (colab.pk, dia)
+
+    abono, previsto, realizado = por_dia_da_grade(grade)
+
+    if dia not in abono and dia not in previsto and dia not in realizado:
+        return None, linhas[0]['tipo_dia']
+
+    return (
+        (previsto.get(dia, 0), realizado.get(dia, 0)),
+        None,
+    )
+
+
+def imprime(tag, comp, empresa, motivo, numeros):
+    pessoas, respostas, dias, previsto, realizado, falta = numeros
+    print(
+        f'{tag} {comp}|{empresa}|{motivo}|'
+        f'{pessoas}|{respostas}|{dias}|'
+        f'{previsto:.2f}|{realizado:.2f}|{falta:.2f}'
+    )
+
+
+def medida(tag, comp, empresa, motivo, refs, info, minutos):
+    pares = {(info[ref][2], info[ref][3]) for ref in refs}
+    pessoas = {cid for cid, _dia in pares}
+    previsto = realizado = 0
+    sem_medida = collections.Counter()
+
+    for par in pares:
+        valor, causa = minutos[par]
+        if valor is None:
+            sem_medida[causa] += 1
+        else:
+            previsto += valor[0]
+            realizado += valor[1]
+
+    numeros = (
+        len(pessoas), len(refs), len(pares),
+        previsto, realizado, previsto - realizado,
+    )
+
+    imprime(tag, comp, empresa, motivo, numeros)
+
+    for causa, n in sorted(sem_medida.items()):
+        print(f'SEM_MEDIDA {comp}|{empresa}|{motivo}|{causa}|{n}')
+
+    assert len(pares) == sum(sem_medida.values()) + sum(
+        minutos[par][0] is not None for par in pares
+    )
+    return numeros
+
+
+def relatorio(refs, info, rec, nao, pend, colabs, empresas):
+    motivos = {}
+    minutos = {}
+
+    for ref in sorted(rec):
+        comp, emp, cid, dia = info[ref]
+        motivo, estado, codigo, texto = motivo_recusa(ref, rec[ref])
+        motivos[ref] = motivo
+
+        print(f'DET {ref}|{cid}|{dia}|{comp}|{motivo}')
+
+        if motivo == 'outro':
+            print('OUTRO', ref, estado, codigo,
+                  json.dumps(texto, ensure_ascii=False))
+
+        par = (cid, dia)
+        if par not in minutos:
+            minutos[par] = minutos_do_dia(colabs[cid], dia)
+
+    print('MEDIDA comp|empresa|motivo|pessoas|respostas|dias|'
+          'previsto_min|realizado_min|falta_min')
+    print('TOTAL_OFERTA comp|empresa|oferecidas|validadas|'
+          'recusadas|validadas_sem_gravar|reoferecidas')
+    print('SEM_MEDIDA comp|empresa|motivo|causa|dias')
+
+    por_escopo = collections.defaultdict(set)
+
+    for ref in refs:
+        comp, emp, _cid, _dia = info[ref]
+        for chave in (
+            (comp, emp), (comp, 'TODAS'),
+            ('TODAS', emp), ('TODAS', 'TODAS'),
+        ):
+            por_escopo[chave].add(ref)
+
+    extras = sorted({info[ref][0] for ref in refs} - set(COMPETENCIAS))
+
+    for comp in (*COMPETENCIAS, *extras, 'TODAS'):
+        for emp in (*sorted(empresas), 'TODAS'):
+            oferecidas = por_escopo[(comp, emp)]
+            recusadas = oferecidas & rec.keys()
+            subtotais = []
+
+            for motivo in MOTIVOS:
+                grupo = {ref for ref in recusadas if motivos[ref] == motivo}
+                subtotais.append(medida(
+                    'MEDIDA', comp, emp, motivo, grupo, info, minutos
+                ))
+
+            total = medida(
+                'TOTAL', comp, emp, 'TODOS', recusadas, info, minutos
+            )
+
+            soma = tuple(sum(v) for v in zip(*subtotais))
+            sobreposicao = tuple(a - b for a, b in zip(soma, total))
+
+            assert soma[1] == total[1]
+
+            imprime('TOTAL_SOMA_MOTIVOS', comp, emp, 'TODOS', soma)
+            imprime('TOTAL_SOBREPOSICAO', comp, emp, 'TODOS', sobreposicao)
+
+            print(
+                f'TOTAL_OFERTA {comp}|{emp}|{len(oferecidas)}|'
+                f'{len(oferecidas - recusadas)}|{len(recusadas)}|'
+                f'{len(oferecidas & nao.keys())}|{len(recusadas & pend)}'
+            )
+
+
+with schema_context('juliani'):
+    with connection.cursor() as k:
+        k.execute('select current_database()')
+        assert k.fetchone()[0] == 'sombra', 'NAO_E_SOMBRA'
+
+    assert not connection.in_atomic_block
+    assert not connection.run_on_commit
+
+    agora, antes = timezone.now(), contagens()
+    print('AGORA', agora.isoformat())
+    print('CONTAGENS_ANTES', antes)
+
+    ult = LogAuditoria.objects.filter(
+        acao='validou_lote_tela'
+    ).order_by('-pk').first()
+
+    autor = getattr(ult, 'usuario', None)
+    autor = autor or get_user_model().objects.filter(
+        is_superuser=True, is_active=True
+    ).order_by('pk').first()
+    assert autor is not None
+
+    transaction.Atomic.__exit__ = sai
+    V.validar_pergunta = espia
+
+    fora_ = transaction.atomic()
+    fora_._from_testcase = True
+
+    try:
+        with fora_:
+            t0 = time.monotonic()
+            f = V.fila_validar_classificada(agora=agora)
+            itens = f['por_classe'][V.LOTE_A]
+            refs = [x['ref'] for x in itens]
+
+            assert len(refs) == len(set(refs))
+
+            print('FILA total', f['total'], 'contagem', f['contagem'],
+                  'classe_A', len(refs),
+                  'segundos', round(time.monotonic() - t0, 1), flush=True)
+
+            empresas = Empresa.objects.in_bulk()
+            colabs = {}
+            info = {}
+
+            for x in itens:
+                p = x['pergunta']
+                c = p.disputa.colaborador
+                colabs[c.pk] = c
+                comp = competencia(p.data_evento, empresas[c.empresa_id])
+                info[x['ref']] = (comp, c.empresa_id, c.pk, p.data_evento)
+
+            BASE[0] = len(connection.atomic_blocks)
+            rec, nao, ok = {}, {}, 0
+
+            for i in range(0, len(refs), TETO):
+                t0 = time.monotonic()
+                leva = refs[i:i + TETO]
+                rq = RequestFactory().post('/chamados/lote/', {'refs': leva})
+                rq.user = autor
+
+                r = V.validar_lote_classe_a(rq, [str(x) for x in leva])
+                solta()
+
+                assert not r['erros'], r['erros']
+                assert r['validadas'] + len(r['recusados']) == len(leva)
+
+                ok += r['validadas']
+                rec.update({x['ref']: x['motivo'] for x in r['recusados']})
+                nao.update({x['ref']: x['motivo'] for x in r['nao_gravados']})
+
+                print('LEVA', i // TETO + 1,
+                      'pedidas', len(leva),
+                      'validadas', r['validadas'],
+                      'recusadas', len(r['recusados']),
+                      'validadas_sem_gravar', len(r['nao_gravados']),
+                      'segundos', round(time.monotonic() - t0, 1), flush=True)
+
+            assert ok + len(rec) == len(refs)
+            assert set(rec) <= set(refs)
+            assert set(nao) <= set(refs) - set(rec)
+
+            print('SOMA pedidas', len(refs), 'validadas', ok,
+                  'recusadas', len(rec), 'confere', True)
+
+            t0 = time.monotonic()
+            pend = {
+                x['ref']
+                for x in V.fila_validar_classificada(agora=agora)['por_classe'][V.LOTE_A]
+            }
+
+            print('REOFERECE', len(set(rec) & pend), 'de', len(rec),
+                  'classe_A_agora', len(pend),
+                  'segundos', round(time.monotonic() - t0, 1))
+
+            relatorio(refs, info, rec, nao, pend, colabs, empresas)
+
+            print('GANCHOS com falha', sum(FALHAS.values()),
+                  dict(sorted(FALHAS.items())))
+
+            raise Desfaz
+
+    except Desfaz:
+        pass
+    finally:
+        BASE[0] = None
+        transaction.Atomic.__exit__ = _sai
+        V.validar_pergunta = _val
+
+        depois = contagens()
+        igual = depois == antes
+        print('CONTAGENS_DEPOIS', depois)
+        print('DESFEITO igual', igual, antes, depois)
+
+    assert igual
+    print('FIM_OK')
+```
+
+### Funções reais utilizadas
+
+| Função | Fonte |
+|---|---|
+| `fila_validar_classificada`, `LOTE_A` | app/chamados/services/validacao.py:1442, 1292 |
+| `validar_lote_classe_a` | app/chamados/services/validacao.py:1196 |
+| `validar_pergunta` | app/chamados/services/validacao.py:708 |
+| `traduzir_recusa` | app/chamados/catalogo/recusa.py:96 |
+| `janela_atual` | app/ponto/janelas.py:72 |
+| `grade_da_celula` | app/escala/services/leitor_celula.py:494 |
+| `por_dia_da_grade` | app/ponto/services/dia_pago.py:399 |
+
+**Minutos:** exposição do dia depois do clique, medida pela mesma derivação de previsto e realizado que alimenta a prontidão da folha. Trata-se de realizado limitado ao previsto por dia. A quantidade de minutos que a cura devolveria permanece [nao verificado]. (app/folha/export.py:329, 1270; app/ponto/services/dia_pago.py:399)
+
+**Fechamento das somas:** cada grupo deduplica `(colaborador, data_evento)`. `TOTAL` deduplica também entre motivos. `TOTAL_SOBREPOSICAO` explica a diferença entre a soma dos grupos e o total distinto. (script acima, funções `medida` e `relatorio`)
+
+**Motivos:** `COMPETENCIA_APROVADA` fica em `outro`, preservando o texto, pois a tradução também abrange competência aprovada. A entrega K6 tem estado específico. (app/chamados/catalogo/recusa.py:50; app/chamados/services/materializacao.py:798)
+
+### Conferência das revisões
+
+**Pendente.** Os dois comandos `git show`, para `b678e125c` e `main`, falharam por ausência do repositório Git. O wrapper entrega uma cópia por `git archive`. (bin/codex_pergunta.sh:34)
+
+Na cópia, todos os nomes acima e as classes importadas existem. A compatibilidade dos imports com ambas as revisões e quais funções mudaram ficam [nao verificado]. As classes estão em app/chamados/models.py:3005, app/colaboradores/models.py:40, app/core/models.py:285 e app/ponto/models.py:12.
+
+A cópia contém a guarda individual `ato_humano` da competência. O lote chama a validação comum pela ação do admin. (app/ponto/services/fechamento.py:2026; app/chamados/services/acoes_disputa.py:26; app/chamados/services/validacao.py:1258)
+
+### Tempo
+
+Podem sair as três passagens de `fora_da_folha`, as comparações de entrada na folha, as consultas de trilha histórica e o `DEPOIS_JULGADO`. A medida utiliza diretamente a grade dos dias recusados, uma consulta por par distinto. (x_1, anexo fornecido; app/folha/export.py:329)
+
+Permanecem as duas prévias, as levas reais de 200 e os ganchos. O tempo economizado é [nao verificado].
+
+### Limites
+
+- O tratamento dos ganchos deixa subir as exceções não robustas. A equivalência integral com o Django 5.2.14 fica [nao verificado]. (app/requirements.txt:13)
+- Existe callback do cartório que exige estar fora de `atomic`. A simulação transacional do x_1 pode deixar esse callback sem executar seu julgamento. (app/ponto/services/cartorio.py:2462)
+- O aval consta no CORTES e é compatível com a medição pela autoridade real exigida no CLAUDE. (app/docs/CORTES.md:1289; CLAUDE.md:28)
+- Execução da sonda, números das duas rodadas e igualdade do estado integral do banco [nao verificado]. `DESFEITO` confere as três contagens herdadas do x_1.
+
+O conteúdo de `r.md` está integralmente nesta resposta. A regra de somente leitura foi respeitada.
 
 ## 22/12 20:05 · sessao cf9c75fd5c1a · PREVIEW-REOFERECE-RECUSADA · verificador · origem=Code
 
@@ -1858,15 +2270,4 @@ RESUMO: verde | proximo: executar roteiro avalizado | onde: x_5_roteiro.txt:26 [
 
 Execução em produção [nao verificado].
 
-## 22/12 17:25 · sessao f8da8bdefc02 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
-
-RESUMO: vermelho | proximo: ajustar filtro de falhas do apply | onde: x_5_roteiro.txt:26
-
-1. **Parcialmente fechado.** Ausência de leitura, mensal ou dia derruba o comparador, e o verde exige `VEREDITO dentro` (x_8_compara.txt:13, x_5_roteiro.txt:28). [nao verificado]
-2. **Fechado.** As três provas posteriores rodam mesmo com falha, e seus retornos condicionam o verde (x_5_roteiro.txt:23-28). [nao verificado]
-3. **Fechado.** Retorno ruim da sonda gera `rc=1`. A sonda informa aptos, retidos e motivos (x_6_porta.txt:9-11,25-32).
-4. **Brecha restante.** O apply pode emitir `AVISO: a foto NAO foi gravada` e continuar. O filtro atual aceita esse aviso. Incluir essa falha no bloqueio do verde (app/ponto/management/commands/recalcular_fechamento.py:148-151, x_5_roteiro.txt:26).
-
-Ocorrência em produção [nao verificado].
-
-_6539 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6540 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
