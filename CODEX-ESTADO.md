@@ -1,7 +1,89 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 08:17** · publicado em **22/12/2026 08:18** (UTC-3)
+> Ultima resposta processada: **22/12/2026 08:24** · publicado em **22/12/2026 08:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 08:24 · sessao 2972ba0adc8d · O121 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e volta completa | onde: app/colaboradores/services/calendario.py:443
+
+- Histórico apurável semeado nos dois cortes, com limite inclusivo e ordenação preservada. `app/colaboradores/services/calendario.py:440-446`.
+- D5 conferida. A carga consome a chave do corte solicitado e preserva a semente integral. `app/ponto/turnos.py:3161-3170` e `app/ponto/turnos.py:3364-3372`.
+- Consulta do vínculo ativo preservada. `app/colaboradores/services/calendario.py:531`.
+- Dublês corrigidos, com execução isolada dos dois testes em memória bem-sucedida. `app/chamados/tests/test_bug_par_projetado.py:77` e `app/chamados/tests/test_fila_validar_lote.py:149-200`.
+- AST e compilação passaram nos quatro arquivos autorizados. Asserções preexistentes conferidas por AST e preservadas.
+- Resultado esperado do selo de performance: 55 consultas. Medição e certificação RED-CERTO [nao verificado].
+
+LEI-AKITA: origem=app/colaboradores/services/calendario.py:440, testemunha=app/ponto/turnos.py:2997, RED=app/core/tests/test_selo_performance.py:436 + app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1321, quem-mais-le=app/escala/utils.py:1610 + app/ponto/status_dia.py:283 + app/colaboradores/services/calendario.py:172, juizes novos=0, padrao=Identity Map
+
+Padrão registrado em `app/docs/GLOSSARIO.md:31`.
+
+## Mutantes individuais
+
+Aplicar cada patch independentemente sobre a cura. Resultados esperados abaixo, execução [nao verificado].
+
+**(a) Retirar a semente de agora.** Deve falhar na comparação de custo (`app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1370`).
+
+```diff
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -441,7 +441,6 @@
+         historico = sorted(batidas_apuraveis(colaborador, batidas=batidas_cruas),
+                            key=lambda b: (b.timestamp, b.pk))
+         _carga._batidas_lidas[None] = {colaborador.pk: historico}
+-        _carga._batidas_lidas[agora] = {colaborador.pk: [b for b in historico if b.timestamp <= agora]}
+ 
+     turnos_calendario = _carga.turnos(colaborador, ate=agora)
+     turnos_por_dia = {}
+```
+
+**(b) Semente sem corte.** Deve falhar pela presença das batidas posteriores (`app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1351`).
+
+```diff
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -441,7 +441,7 @@
+         historico = sorted(batidas_apuraveis(colaborador, batidas=batidas_cruas),
+                            key=lambda b: (b.timestamp, b.pk))
+         _carga._batidas_lidas[None] = {colaborador.pk: historico}
+-        _carga._batidas_lidas[agora] = {colaborador.pk: [b for b in historico if b.timestamp <= agora]}
++        _carga._batidas_lidas[agora] = {colaborador.pk: historico}
+ 
+     turnos_calendario = _carga.turnos(colaborador, ate=agora)
+     turnos_por_dia = {}
+```
+
+**(c) Corte exclusivo.** Deve falhar pela ausência da batida exatamente em agora (`app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1351`).
+
+```diff
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -441,7 +441,7 @@
+         historico = sorted(batidas_apuraveis(colaborador, batidas=batidas_cruas),
+                            key=lambda b: (b.timestamp, b.pk))
+         _carga._batidas_lidas[None] = {colaborador.pk: historico}
+-        _carga._batidas_lidas[agora] = {colaborador.pk: [b for b in historico if b.timestamp <= agora]}
++        _carga._batidas_lidas[agora] = {colaborador.pk: [b for b in historico if b.timestamp < agora]}
+ 
+     turnos_calendario = _carga.turnos(colaborador, ate=agora)
+     turnos_por_dia = {}
+```
+
+**(d) Semear batidas cruas.** Deve falhar pela inclusão da retratada (`app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1351`).
+
+```diff
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -441,7 +441,7 @@
+         historico = sorted(batidas_apuraveis(colaborador, batidas=batidas_cruas),
+                            key=lambda b: (b.timestamp, b.pk))
+         _carga._batidas_lidas[None] = {colaborador.pk: historico}
+-        _carga._batidas_lidas[agora] = {colaborador.pk: [b for b in historico if b.timestamp <= agora]}
++        _carga._batidas_lidas[agora] = {colaborador.pk: [b for b in batidas_cruas if b.timestamp <= agora]}
+ 
+     turnos_calendario = _carga.turnos(colaborador, ate=agora)
+     turnos_por_dia = {}
+```
 
 ## 22/12 08:17 · sessao 90bc72a447f7 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -421,10 +503,4 @@ Ritmo de consumo e efeito em produção: [nao verificado].
 
 Produção [nao verificado].
 
-## 22/12 07:50 · sessao 5b27e0f45ea3 · - · - · origem=Ronald (tmux)
-
-Divergência material no B3. A triagem por chamada é obrigatória e o B3 mantém seus próprios termos (.claude/skills/cura-e-selos/SKILL.md:47-50). O contador de três voltas procedentes exige sidecar do wrapper e papel verificador (bin/disjuntor.py:152,1702-1708,1960-1967). O novo executor não alimenta esse contador, contrariando a preservação do portão (app/docs/CORTES.md:970). Volta ao chat.
-
-Os demais papéis podem ser substituídos pelo corte literal (app/docs/LEIS.md:140, CLAUDE.md:214), respeitando os limites do LACO, ENTRADA, decisões do Code e liberações exclusivas de Ronald (CLAUDE.md:215-242,250-289; .claude/skills/paradas-e-avais/SKILL.md:20-39). L-126 permanece atendida com opus final independente (app/docs/LEIS.md:149).
-
-_6463 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6464 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
