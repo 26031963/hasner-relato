@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 23:32** · publicado em **21/12/2026 23:32** (UTC-3)
+> Ultima resposta processada: **21/12/2026 23:33** · publicado em **21/12/2026 23:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 23:33 · sessao abeaf089785a · - · - · origem=Ronald (tmux)
+
+- A lavra diária preserva horas completas em `FloatField`, sem arredondamento diário. Mensal usa decimal de duas casas. Reconciliação `abs(soma_diaria - mensal) <= 0.005000001` horas. `app/ponto/models.py:331-342,417-433`, `app/ponto/services/dia_pago.py:23-25,635-653`.
+- O ajuste mensal contém exclusivamente DSR e banco de horas. `app/ponto/services/dia_pago.py:382-389`.
+- TXT resolve rubricas por `_rubricas_map(empresa)`, priorizando cadastro da empresa. Eventos `hora_extra_diurna`, `hora_extra_100_diurna`, `intrajornada_diurna`. Usar `codigo_fopag.zfill(4)` e conferir `tipo == 'horas'`. `app/folha/export.py:437-462,843-850,1154-1161`, `app/folha/models.py:46-49`.
+- HE ordinária é relógio, inclusive noturna. Após tolerância de 10 min, HE50 recebe até 120 min e HE100 recebe o excedente. Valores noturnos são subconjuntos sem rubrica adicional. `app/ponto/motor_calculo_v2.py:3122,3219-3233,3581,3783-3794`, `app/folha/export.py:442-456`.
+- Para 21/12, conferir `timezone.localdate(f.derivado_em)` e `timezone.localdate(d.lavrado_em)`, mais `d.evento_origem == 'recalcular_fechamento_mes'`. `app/ponto/models.py:381-385,469`, `app/ponto/services/fechamento.py:1434,1486`.
+- Banco comercial responde inversamente à alteração da HE, mas não é rubrica do TXT. `app/ponto/motor_calculo_v2.py:3797-3829`, `app/folha/export.py:455-471`.
+
+Contagens em produção [nao verificado].
 
 ## 21/12 23:32 · sessao e153eb8ab86d · - · - · origem=Ronald (tmux)
 
@@ -3590,15 +3601,4 @@ Há precedente explícito de divergência preexistente da testemunha destinada �
 
 **Sonda:** usar `dia_pago.lavrar` interceptado conforme x_2, passando a partição FT real e os mapas de crédito. Para HE, usar `rubricas_do_dia`, que soma HE50 e HE100 sem duplicar subconjuntos. Para a testemunha chamar `insumos_do_calculador` e `rubricas_por_dia` com os argumentos exatos do fechamento. `app/ponto/services/dia_pago.py:197-296,1007-1037`, `app/ponto/services/fechamento.py:1502-1515`.
 
-## 21/12 22:12 · sessao c50d23ad29cf · - · - · origem=Ronald (tmux)
-
-A adaptação deve capturar os argumentos de `rubricas_por_dia` diretamente no quadro de `recalcular_fechamento_mes`, no mesmo gancho de x_2, e reproduzir a chamada de produção em `app/ponto/services/fechamento.py:1502-1512`.
-
-- A comparação financeira diária deve usar `dia_pago.lavrar` com destino em memória, conforme x_2, incluindo a partição FT, o ajuste de feriado e o crédito parcial. `app/ponto/services/dia_pago.py:198-294,393-396`.
-- O noturno legal bruto do motor pode ser obtido por `ResultadoMes` contendo somente os períodos daquele dia, com `periodos` e `periodos_ft`. Suas propriedades incluem FT em noturno e intra. `app/ponto/motor_calculo_v2.py:319-396`.
-- HE total corresponde a `horas_extras_50 + horas_extras_100`. As variantes noturnas e de feriado já estão incluídas. `app/ponto/services/dia_pago.py:1007-1030`.
-- A ausência de carimbo combinada com `intervalos_do_motor` identifica a batida que chegou ao recorte. Para incluir pausas recortadas a zero, observar o retorno de `montar_periodos` ou os turnos reais publicados pelo motor. `app/ponto/motor_calculo_v2.py:2664-2672,2721,2808`.
-- Rubrica ausente deve ser declarada como lacuna, pois `Rubricas.nao_decide` registra causas expressas de ausência. `app/ponto/calculador/regras.py:730-765`.
-- A sonda deve agrupar pelo mapa `dia_da_jornada`, preservar a transação somente leitura e emitir erros por ID e etapa. A execução está [nao verificado].
-
-_6317 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6318 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
