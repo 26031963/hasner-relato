@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 01:52** · publicado em **22/12/2026 01:52** (UTC-3)
+> Ultima resposta processada: **22/12/2026 01:55** · publicado em **22/12/2026 01:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 01:55 · sessao bb557f703779 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: resolver a abertura do tempo 3 na segunda queda e confirmar o aceite dos tempos censurados | onde: app/docs/PROMPTS.md:4199
+
+**1. Referências do aval**
+
+- REGRA-DO-TETO-CB1B confere literalmente. `app/docs/CORTES.md:947`
+- Executor confere, incluindo os tetos de 300 e 420 s e o retorno 71 por estouro. `bin/suite_impacto_host.sh:19,26,51-52`
+- CENSO-420-JA proíbe expressamente aumentar o teto e excepcionar rc 124. `app/docs/CORTES.md:942`
+- SELOS-LENTOS-JA proíbe aumentar teto e retirar selo. A proibição específica da exceção de rc 124 consta no CENSO-420-JA. `app/docs/CORTES.md:777,942`
+
+**2. Compatibilidade com as leis**
+
+- SELOS-LENTOS-JA restringe o relance da n9. `app/docs/CORTES.md:777`
+- CENSO-420-JA restringe o relance da volta_a16c e uma quarta cura do selo. Ambas as restrições têm escopo diferente da host_cb1c. `app/docs/CORTES.md:942`
+- A alteração da repetição única pelo corte literal de Ronald é admitida. `CLAUDE.md:207-211`
+- **Divergência:** PARALELO-ABRE-NO-COMBOIO libera o tempo 3 na segunda queda com VM vazia. Abrir LOTE, RESOLVER-F1, PIRAMIDE, O199 e TELA-DO-COLAB com agentes na VM pode impedir o próximo relance. É necessário compatibilizar essa abertura com a nova condição de parada. `app/docs/PROMPTS.md:4199; app/docs/RELATO.md:73-74,77,79-80; app/docs/CORTES.md:947,976`
+
+**3. Classificação dos retornos 71**
+
+| Caso | Relançar por tempo? |
+|---|---|
+| Selo atingiu o teto | Sim. `bin/suite_impacto_host.sh:49-52` |
+| Leitura do MUNDO esgotou o teto | Sim, integra o orçamento temporal do selo. `bin/suite_impacto_host.sh:28-39` |
+| mktemp falhou | Não. É falha de infraestrutura anterior à execução do selo. `bin/suite_impacto_host.sh:41-48` |
+
+O lançador atual reconhece somente o primeiro caso. `x_3_lancador_atual.sh.txt:19`
+
+**4. Encaixe**
+
+É o lançador existente com a repetição emendada, dentro do escopo autorizado. `x_1_aval.txt:1-6; x_3_lancador_atual.sh.txt:13-21`
+
+Há uma ressalva técnica. A carga abaixo de 5 é conferida antes do porteiro, que pode esperar pela trava. A condição precisa ser confirmada na largada efetiva de cada rodada. `x_3_lancador_atual.sh.txt:10,14-16; x_4_vm_so_minha.sh.txt:9-15`
+
+**5. Três tempos medidos**
+
+O executor prova o atingimento do teto, fornecendo um limite inferior (`>= teto`). O lançador mede a duração da rodada inteira. O tempo exato individual do selo morto permanece **[nao verificado]**. `bin/suite_impacto_host.sh:47-52; x_3_lancador_atual.sh.txt:15-17`
+
+O aceite dos três limites inferiores como cumprimento literal do item 3 precisa ser confirmado. `x_1_aval.txt:5`
 
 ## 22/12 01:52 · sessao dc96c6cb8439 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -2553,152 +2593,4 @@ O censo completo de leitores indiretos e o impacto numérico de cada apresentaç
 
 [truncado em 20000 de 42078 caracteres]
 
-## 22/12 00:44 · sessao ae23993944da · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: achado | proximo: RED dos dois dias provados e conferencia dos quatro dias restantes da comp 12 | onde: app/ponto/motor_calculo_v2.py:2114-2128
-
-## A. Tabela de casos
-
-A referência é a regra aplicada ao cadastro e às batidas, conforme L-110. Os números da main estão em coluna própria. A identificação do commit da cópia e a execução dos testes estão [nao verificado]. [nao verificado]
-
-### Convenções da tabela
-
-- **P** = previsto líquido. O previsto vem do cadastro do dia, conforme L-020 e L-024. `app/docs/LEIS.md:71,75`
-- **T** = trabalhado, **G** = pausa gozada ou descontada, **A** = 8069, **H** = HE, **N** = 0025, **I** = 0243. Todos em minutos.
-- **F** = pausa com horário fixo. **D** = pausa por duração. **Pre=S** significa `intervalo_indenizavel=False`. **Pre=N** significa `intervalo_indenizavel=True`. `app/docs/LEIS.md:79-82`
-- **NV** = [nao verificado].
-- **M** = `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py`.
-- **O280** = `app/ponto/tests/test_o280_bateria_da_lei.py`.
-
-### A.1. Dias dos anexos
-
-As horas apresentadas nos anexos estão truncadas ao minuto. Os resultados exatos dependem dos segundos, dos marcos efetivos e da régua aplicável.
-
-| n | Cadastro | Batidas | Regra | Quanto o dia vale | Main após recálculo | Decisão / teste | [nao verificado]
-|---:|---|---|---|---|---|---|
-| 1 | col474, 17/12. F, desconto de 60, Pre=S. Escala, horário e regime NV. | E19:35 S00:00 E01:00 S05:00 | L-031 complemento, L-032, L-085. CLT art. 71 e 74 §2. `LEIS.md:80,82,119` | T = 265 + 240 ≈ 505. Valor do laudo 504,9439. G≈60. A=0, N=411,3958, I=0. P,H absolutos NV. | T=444,9439, N=411,3958, A=I=0. `x_5_contagem_comp12.txt:2` | **MUDA — defeito provado.** +60 T, nenhuma rubrica TXT. Sem teste específico. `x_2_laudo_b1.md:23,35`, `BACKLOG.md:2940` | [nao verificado]
-| 2 | col174, 14/11. 6x1, F, desconto de 60, Pre=S. Marcos exatos e regime NV. `BACKLOG.md:2945` | E18:31 S04:30 E05:30 S06:33 | L-031, L-032, L-035, L-085. `LEIS.md:80,82,85,119` | T bruto≈599+63=662, T efetivo do laudo=512,9277. G≈60,59, N≈390×60/52,5=445,71, A=I=0. P,H NV. | T452,9277, N377,4319, A=I=0. `x_6_contagem_comp11.txt:1` | **MUDA — defeito provado.** +60 T, +68,5714 N. I continua zero. Sem teste específico. `x_2_laudo_b1.md:24,33-36`, `BACKLOG.md:2940` | [nao verificado]
-| 3 | col727, 25/11. F, Pre=S, demais dados NV. | E20:00 S21:00, E00:00 sem S apresentada | L-084, L-087, L-088, L-099. `LEIS.md:118,121-124` | Primeiro trecho ≈60. Vão=180,20445, acima do teto de 180. A segunda E está sem fechamento no dado. P,T efetivo,G,A,H,N,I finais NV. | T0,1911, A240,12, N=I=0. Desconto cadastrado 59,8795. `x_5_contagem_comp12.txt:11` | **CADASTRO provável.** A classificação definitiva precisa do DNA. A cura não pode somar a segunda entrada como trabalho por inferência. Sem teste específico. | [nao verificado]
-| 4 | col922, 15/12. F, Pre=S, demais dados NV. | E23:11 S05:12, E07:09. Falta a S posterior e possivelmente outro turno. | L-087, L-088, L-099, L-115. `LEIS.md:121,122,124,158` | Primeiro par≈361. Vão=116,4948. O E07:09 sozinho não fecha outro trecho. P,T,G,A,H,N,I finais NV. | T1291,2278, N443,1116, A=0, I=60. `x_5_contagem_comp12.txt:12` | **BATIDA possivelmente trocada ou incompleta.** O total de 1291,23 demonstra que os três instantes apresentados são insuficientes para reconstruir o dia. Sem teste específico. | [nao verificado]
-| 5 | col220, 19/12. F, Pre=S, demais dados NV. | E21:30 S03:08 S04:30 E07:00 | L-087 e L-115, papel pela ata e saída posicional depois de pausa fechada. `LEIS.md:121,158` | Se os papéis forem E/S/E/S, G≈82, T bruto≈338+150=488. Com fator reduzido e sem prorrogação, N bruto≈(308+30)×60/52,5=386,29. P,T efetivo,A,H,N definitivo,I NV. | T340,1445, N377,3080, A=I=0. `x_5_contagem_comp12.txt:9` | **TIPO POSSIVELMENTE TROCADO.** O vão de 150,1151 da sonda vai da saída da ata às 07:00, e não mede os 82 minutos da hipótese de descanso. Sem teste específico. | [nao verificado]
-| 6 | col922, 20/12. F, Pre=S, demais dados NV. | E23:36 S06:05 E07:05 S09:21 | L-031, L-085, L-132. `LEIS.md:80,119,155` | T bruto≈389+136=525, G=59,5335. Se forem dois trechos da mesma jornada, T efetivo=525,2060. I=0 se devido=60, pois 60−59,5335=0,4665. P,A,H,N definitivos NV. | T465,2060, N301,3699, A=I=0. `x_5_contagem_comp12.txt:13` | **DEFEITO candidato forte.** Os tipos são coerentes com uma pausa batida. Conferir vínculo, DNA e jornada de D+1 antes de confirmar +60. Sem teste específico. | [nao verificado]
-| 7 | col220, 10/11. F, Pre=S, demais dados NV. | E21:54 S03:35 S04:31 E06:00 | L-031, L-087, L-115. `LEIS.md:80,121,158` | Se E/S/E/S, T bruto≈341+89=430, G≈56, N=(420−56)×60/52,5=416, I=0. P,A,H,T efetivo NV. | T336,9572, N378,6438, A=I=0. `x_6_contagem_comp11.txt:6` | **TIPO POSSIVELMENTE TROCADO.** N condicional +37,4. `x_3_laudo_b1_lista.md:29-32`. Sem teste específico. | [nao verificado]
-| 8 | col220, 12/11. F, Pre=S, demais dados NV. | E21:59 S04:01 S05:00 E06:00 | L-031, L-087, L-093, L-115. `LEIS.md:80,113,121,158` | Se E/S/E/S, T bruto≈362+60=422, G≈59, N≈(420−59)×60/52,5=412,57, I=0, A=0 conforme hipótese do laudo. P,H,T efetivo NV. | T361,6090, N411,4286, A58,39, I=0. `x_6_contagem_comp11.txt:7` | **TIPO POSSIVELMENTE TROCADO.** Tirar 58,39 de A se confirmado. N já próximo do devido. `x_3_laudo_b1_lista.md:29-32`. Sem teste específico. | [nao verificado]
-| 9 | col820, 03/11. F, Pre=S, demais dados NV. | E16:53 S21:20, E00:32 | L-084, L-088, L-099. `LEIS.md:118,122,124` | Primeiro trecho≈267. Vão=192,1666, acima de 180. E posterior sem fechamento apresentado. P,T,G,A,H,N,I finais NV. | T207,0943, N=A=I=0. `x_6_contagem_comp11.txt:9` | **CADASTRO/BATIDA a conferir.** Sem prova de pausa batida pertencente à mesma jornada. Sem teste específico. | [nao verificado]
-
-**Distinção essencial para os dias 4 e 5.** O laudo anterior mede uma queda de 68,6 minutos na 0025 e 60 na intrajornada para cada dia. Esses deltas históricos ainda dependem da interpretação das batidas. A última contagem apresenta I=60 para col922 e I=0 para col220. `x_3_laudo_b1_lista.md:34-36,48`, `x_5_contagem_comp12.txt:9,12`
-
-### A.2. Vizinhos que a cura deve preservar
-
-Os seguintes são cenários da bateria ou exemplos derivados da regra. As asserções identificadas são vivas no código da cópia. Sua execução nesta leitura está NV.
-
-Para os exemplos diurnos sem variações de pontas, A=0 e N=0. Para as HE indicadas, considera-se janela desligada ou autorização aplicável, conforme L-097. `app/docs/LEIS.md:113,117`
-
-| n | Cadastro | Batidas | Regra | Quanto o dia vale (P/T/G/A/H/N/I) | Main / teste vivo | Decisão | [nao verificado]
-|---:|---|---|---|---|---|---|
-| 10 | Comercial 6x1, CLT, 07–15:50, F13–14:30, 90, Pre=S | E06:56 S13:15 S15:57 | L-031/032/033, `LEIS.md:79-83` | 440 / 530−90=440 / 90 / 0 / 0 / 0 / 0 | T440, I0, H0. M:232 | **NAO PODE MUDAR** |
-| 11 | Mesmo cadastro anterior | E06:52 S13:30 S15:50 | L-031/032/033, `LEIS.md:79-83` | 440 / 440 / 90 / 0 / 0 / 0 / 0 | M:241 | **NAO PODE MUDAR** |
-| 12 | 12x36 diurno, CLT, 07–19, F11–12, 60, Pre=S | E07 S19 | L-031/032, `LEIS.md:79,82` | 660 / 720−60=660 / 60 / 0 / 0 / 0 / 0 | M:334 | **NAO PODE MUDAR** |
-| 13 | Mesmo, Pre=N | E07 S19 | CLT art.71 §4, L-031, `LEIS.md:79-80` | 660 / 720 / 0 / 0 / 720−660−60=0 / 0 / 60 | M:466,588 | **NAO PODE MUDAR** |
-| 14 | Mesmo, Pre=S | E07 S11 E11:20 S19 | L-031 complemento, `LEIS.md:80` | 660 / 720−20=700 / 20 / 0 / 0 / 0 / 60−20=40 | M:276 | **NAO PODE MUDAR** |
-| 15 | Mesmo, Pre=N | E07 S11 E11:20 S19 | L-031 complemento, `LEIS.md:80` | 660 / 700 / 20 / 0 / 0 / 0 / 40 | M:284 | **NAO PODE MUDAR** |
-| 16 | Mesmo, Pre=S | E07 S12 E13 S19 | L-032, CLT art.74 §2, `LEIS.md:82` | 660 / 660 / 60 / 0 / 0 / 0 / 0 | M:292 | **NAO PODE MUDAR** |
-| 17 | Mesmo, Pre=N | E07 S12 E13 S19 | L-031/032, `LEIS.md:80,82` | 660 / 660 / 60 / 0 / 0 / 0 / 0 | M:524 | **NAO PODE MUDAR** |
-| 18 | Mesmo, Pre=N ou S | E07 S11 E11:50 S19 | L-031 complemento, tolerância intra10, `LEIS.md:80` | 660 / 670 / 50 / 0 / 0 / 0 / 0, suprimido10 | M:515 | **NAO PODE MUDAR** |
-| 19 | Mesmo, Pre=S | E07 S11 E11:49 S19 | L-031 complemento, `LEIS.md:80` | 660 / 671 / 49 / 0 / 0 / 0 / 11 | Regra explícita. Teste exato NV. `app/ponto/tests/test_intra_tolerancia.py:39` protege suprimido integral acima de 10 | **NAO PODE MUDAR** |
-| 20 | Mesmo, Pre=S | E07 S11 E12:30 S19 | L-031/032, L-093, `LEIS.md:80,82,113` | 660 / 720−90=630 / 90 / 0 / 0 / 0 / 0 | `app/ponto/tests/test_motor.py:796` protege outro vão longo. Número exato NV | **NAO PODE MUDAR** |
-| 21 | 12x36 noturno, CLT, 19–07, F01–02, 60, Pre=S | E19 S07 | CLT art.59-A, L-031/032/035/085, `LEIS.md:79,82,85,119` | 660 / 660 / 60 / 0 / 0 / (420−60)×60/52,5=411,4286 / 0 | M:302 | **NAO PODE MUDAR** |
-| 22 | Mesmo, Pre=N | E19 S07 | L-031/035, `LEIS.md:79-80,85` | 660 / 720 / 0 / 0 / 0 / 420×60/52,5=480 / 60 | M:321 | **NAO PODE MUDAR** |
-| 23 | Mesmo horário noturno, CCT vigilantes, Pre=S | E19 S07 | CCT PR000251 cl.38-d, L-036, `LEIS.md:86,693` | 660 / 660 / 60 / 0 / 0 / 420−60=360 / 0 | Teste exato NV | **NAO PODE MUDAR** | [nao verificado]
-| 24 | 12x36 CLT, 19–07, F00–01, 60, Pre=S | E19 S00 E01 S07 | L-031/032/035/085 e aval x_1 item 1, `LEIS.md:80,82,85,119` | 660 / 300+360=660 / 60 / 0 / 0 / 411,4286 / 0 | Sem teste específico da volta separada em dois turnos | **MUDA se houver subtração duplicada** | [nao verificado]
-| 25 | 12x36 diurno, 07–19, F11–12, 60, Pre=S | E07 S20 | L-031/032, CLT art.59, `LEIS.md:79,82,117` | 660 / 780−60=720 / 60 / 0 / 60 / 0 / 0 | M:328 | **NAO PODE MUDAR** |
-| 26 | Comercial, 5x2, CLT, 08–19, F12–13 e 16–16:15, 75, Pre=S | E08 S12 E13 S16 E16:15 S19 | L-031/032/131, `LEIS.md:80,82,154` | 585 / 240+180+165=585 / 75 / 0 / 0 / 0 / 0 | O280:2039,3709 | **NAO PODE MUDAR** |
-| 27 | 12x36/Comercial, 07–19, duas F10–11:25 e 14–15:25, 170, Pre=S | E07 S19 | L-031/032, `LEIS.md:79,82` | 550 / 720−170=550 / 170 / 0 / 0 / 0 / 0 | M:471 | **NAO PODE MUDAR** |
-| 28 | Mesmo, Pre=S | E07 S20 | L-031/032, `LEIS.md:79,82` | 550 / 780−170=610 / 170 / 0 / 60 / 0 / 0 | M:476 | **NAO PODE MUDAR** |
-| 29 | Mesmo, Pre=N | E07 S20 | L-031, `LEIS.md:79-80` | 550 / 780 / 0 / 0 / 780−550−170=60 / 0 / 170 | M:481. Comercial H60, 12x36 H145, saldo anterior | **NAO PODE MUDAR nesta cura** |
-| 30 | 12x36, 07–19, F17–18, 60, Pre=S | E07 S16 | L-031/032/093, `LEIS.md:79,82,113` | 660 / 540 / 0 / min(180,120)=120 / 0 / 0 / 0 | M:434 assegura T/G/H/I. A NV | **NAO PODE MUDAR** |
-| 31 | 12x36, 07–19, F08–09, 60, Pre=S | E07 S12 | L-031/032/093, `LEIS.md:79,82,113` | 660 / 300−60=240 / 60 / min(420,420)=420 / 0 / 0 / 0 | M:549. A NV | **NAO PODE MUDAR** |
-| 32 | 12x36, 07–19, F11–12, 60, Pre=S | E11:15 S11:45 | L-032/084, `LEIS.md:82,118` | 660 / 30−30=0 / 30 / 0 pela L-084 / 0 / 0 / 0 | M:555. A NV | **NAO PODE MUDAR** |
-| 33 | Comercial, 08–17, F12–13, 60, Pre=S | E09:30 S12 E13 S15 | L-031/032/093, `LEIS.md:80,82,113` | 480 / 330−60=270 / 60 / 90+120=210 / 0 / 0 / 0 | O280:2055,3718. A NV | **NAO PODE MUDAR** |
-| 34 | 12x36, 07–19, F12–13, 60, Pre=S | E09:30 S12 E13 S15 | Mesmas leis, CLT art.71 | 660 / 270 / 60 / min(390,660−270)=390 / 0 / 0 / 0 | Main T330, G0. `motor_calculo_v2.py:3137-3152`; O280:2087, `expectedFailure` | **Saldo anterior, fora da cura** |
-| 35 | 12x36, 07–19, F12–13, 60, Pre=S | E07 S08 E18 S19 | CLT arts.4 e 71, L-085/099, `LEIS.md:119,124` | 660 / 60+60=120 / 0, vão externo600 / A NV / 0 / 0 / 0 | O280:3796, dois turnos | **NAO PODE MUDAR** |
-| 36 | Comercial, 08–17, F12–13, 60, Pre=S | E09:30, sem S | L-073/088, `LEIS.md:102,122` | 480 / 0 / 0 / A NV / 0 / 0 / 0, aberto | O280:3771 | **NAO PODE MUDAR** |
-| 37 | Comercial, 08–17, F12–13, 60, Pre=S | E08:13 S12:06 E12:56, sem S final | L-073/088, `LEIS.md:102,122` | P480, T fechado233, G50 entre marcas, A/H/N/I do dia aberto NV | `app/ponto/tests/test_realizado_do_dia_autoridade.py:61` | **NAO PODE MUDAR** |
-| 38 | 12x36 CLT, D60, Pre=N | E07 S19 | L-031/032, `LEIS.md:79,82` | P contratual660 / T720 / 0 / 0 / 0 / 0 / 60 | Main mantém limite legado720, T720/I60. M:251,260 | **NAO PODE MUDAR nesta cura** |
-| 39 | 12x36 CLT, D60, Pre=S | E07 S19 | L-031/032, `LEIS.md:79,82` | P contratual660, T líquido660 pelo intervalo pré-assinalado, G60 sem posição conhecida, A/H/I=0, N=0 | Main T720, G0, I60. M:260 | **Saldo da duração, fora desta cura** |
-| 40 | 12x36 CLT, D60, Pre=N | E07 S12:10 E13:10 S19 | L-031/032, `LEIS.md:80,82` | 660 / 660 / 60 / 0 / 0 / 0 / 0 | `app/ponto/tests/test_intervalo_universal.py:43` assegura I0. Demais NV | **NAO PODE MUDAR** |
-| 41 | 12x36 CLT, D60, Pre=S | E07 S12 E12:40 S19:20 | L-031 complemento, `LEIS.md:80` | 660 / 740−40=700 / 40 / 0 / 700−660−20=20 / 0 / 20 | `app/ponto/tests/test_intervalo_universal.py:79` protege I20 | **NAO PODE MUDAR** |
-| 42 | Comercial/12x36 legado, D60, Pre=N ou S, jornada realizada150/240 | Par único fechado | CLT art.71 §1, piso para a duração da jornada, `app/escala/models.py:593-606` | T150/240, G=I=H=0, P/A dependem do horário cadastrado | M:366,373,380,394 | **NAO PODE MUDAR** |
-| 43 | Mesmo, realizado241 | Par único fechado | CLT art.71 §1, `app/escala/models.py:593-606` | Jornada acima de 4h requer observar o piso de intervalo. T bruto241, G0. P/A/I definitivos NV | Main T241, I0. M:387,401 | **NAO PODE MUDAR nesta cura** |
-| 44 | Jornada prevista de 6h, 07–13, D15, Pre=N ou S | E07 S13 | CLT art.71 §1, L-031, `LEIS.md:79-80` | P contratual345. T bruto360; desconto ou indenização conforme marca. Posição da duração NV | Main T360, I0. M:537,543 | **Saldo da duração** |
-| 45 | 12x36, 19–07, D60, Pre=N | E19 S07 | L-031/035, `LEIS.md:79,85` | 660 / 720 / 0 / 0 / 0 / 480 / 60, CLT | Main T720/I60/H0. M:575 | **NAO PODE MUDAR** |
-| 46 | Comercial noturno legado, D60, Pre=N | E19 S07 | L-031/091, `LEIS.md:79,126` | P=720−60=660 se esse horário for a jornada declarada; excesso depende do regime de compensação. N depende da prorrogação | Main T720, I60, H240 pelo limite legado480. M:575 | **Saldo legado, fora da cura** |
-| 47 | Comercial 6x1, feriado, 07–19, F11–12, Pre=S | E07 S19 | L-097, trabalho no feriado, `LEIS.md:117` | T660, G60, A0, H100=660, N=I=0. P da grade de feriado NV | M:588 | **NAO PODE MUDAR** |
-| 48 | Mesmo, Pre=N | E07 S19 | L-031/097, `LEIS.md:79,117` | T720, G0, A0, H100=660, N0, I60 | M:588 | **NAO PODE MUDAR** |
-| 49 | 12x36 CLT, feriado de plantão previsto, 07–19, F11–12, Pre=S | E07 S19 | Art.59-A e L-086, `LEIS.md:85,120` | 660 / 660 / 60 / 0 / 0 / 0 / 0 | M:588 | **NAO PODE MUDAR** |
-| 50 | Mesmo, Pre=N | E07 S19 | L-031/086, `LEIS.md:79,120` | 660 / 720 / 0 / 0 / 0 / 0 / 60 | M:588 | **NAO PODE MUDAR** |
-| 51 | 12x36, folga comum, P0, janela HE ativa, sem decisão | E06:30 S12 | L-093/097, `LEIS.md:113,117` | T real330, pago0, HE/FT pendente330, G=A=N=0, I NV | `app/ponto/tests/test_he100_dia_sem_previsto.py:69,76` | **NAO PODE MUDAR** |
-| 52 | Mesma folga, autorizada | E06:30 S12 | L-097, `LEIS.md:117` | P0, T real/pago330, FT330, A=N=0, I NV | `app/ponto/tests/test_he100_dia_sem_previsto.py:83` | **NAO PODE MUDAR** |
-| 53 | Comercial, 08–17, F12–13, Pre=S | E08 S12 E13 S17:08 | Tolerância diária de HE da casa, art.58 §1 e Súmula366. `motor_calculo_v2.py:48-60` | 480 / 488 / 60 / 0 / HE0 pela régua vigente / 0 / 0 | O280:3906 | **NAO PODE MUDAR** |
-| 54 | Mesmo | E08 S12 E13 S17:15 | Art.58 §1, Súmula366, `motor_calculo_v2.py:48-60` | 480 / 495 / 60 / 0 / 15 integral / 0 / 0 | O280:3906 | **NAO PODE MUDAR** |
-| 55 | 12x36, mudança de vínculo entre D e D+1 | E22 S02, E06 S11 | L-132, CLT art.66, `LEIS.md:155` | T240 em D e 300 em D+1. Vão240 é interjornada. P e rubricas conforme cada vínculo, NV | `app/ponto/tests/test_ramo2_heranca_vao.py:424-436` | **NAO PODE MUDAR** |
-| 56 | Dia previsto, F60, Pre=S ou N | Nenhuma batida | L-088, `LEIS.md:122` | T=G=H=N=I=0. Falta/furo conforme encerramento e justificativa; A NV | M:602 | **NAO PODE MUDAR** |
-
-### A.3. Cadastros impossíveis ou legados
-
-| Caso | Regra e consequência |
-|---|---|
-| Horário comercial padrão atravessando meia-noite | O cadastro padrão tem validação impeditiva. Existem horários por dia e dados legados noturnos. `app/escala/models.py:366-379`, `app/ponto/tests/test_noturno_desconta_intervalo.py:133` |
-| F18–19 em escala 10–18 | Cadastro novo recusado porque a pausa termina fora do turno. O legado é exercitado em M:408,421. `app/escala/models.py:624-676` |
-| Duração de 30 minutos, jornada acima de 6h, Pre=S | A guarda atual pode recusar pelo piso60. A CCT permite 30 mediante ajuste individual. `app/escala/models.py:593-606`, `app/docs/LEIS.md:80,690`. Legado M:491 |
-| Duração sem horário | Cadastro possível. A posição da pausa no relógio depende de evidência adicional. A ausência de horário impede recortar a pausa fixa por interseção. `app/escala/models.py:93-109`, `app/ponto/motor_calculo_v2.py:2133-2148` |
-
-### A.4. Propriedades fixas
-
-| Propriedade | Exigência para a cura | Teste existente | [nao verificado]
-|---|---|---|
-| Partes somam o total | Col474: dois trechos somam o trabalhado do dia, sem tirar a pausa duas vezes | O280:3709,3978; `app/ponto/tests/test_dia_pago_soma.py:79` |
-| Idempotência | Reapurar e reler o mesmo fato entrega o mesmo valor | O280:3718; `app/ponto/tests/test_dia_pago_soma.py:160` |
-| Previsto independente do realizado | O descanso batido modifica o realizado, preservando o previsto do DNA | L-024 `app/docs/LEIS.md:75`; O280:1339 |
-| Todo leitor lê o mesmo número | Motor, período relido, DiaPago, fechamento e TXT precisam concordar dentro da mesma versão | L-095/114 `app/docs/LEIS.md:115,159`; M:133-210 |
-
-A tolerância legal do art.58 §1 é de cinco minutos por marcação e dez no dia. O código documenta expressamente a régua empresarial de conformidade de dez por marcação e vinte no dia, a tolerância HE de dez por dia e a tolerância intrajornada de dez como decisões distintas. `app/ponto/motor_calculo_v2.py:48-69`
-
----
-
-## B. Sítio único da cura
-
-**Fonte financeira:** `app/ponto/motor_calculo_v2.py:2114-2128`, em `_pausa_pre_assinalada`.
-
-**Mudança:** a decisão sobre descanso já batido deve consumir a evidência da jornada completa, incluindo os trechos posteriores à meia-noite que lhe pertencem, antes de descontar a pausa cadastrada.
-
-O percurso atual explica o defeito:
-
-1. A guarda procura turnos com `data_turno` igual ao dia em julgamento. `app/ponto/motor_calculo_v2.py:2114-2116`
-2. A ata e as órfãs consultadas também se restringem àquele dia. `app/ponto/motor_calculo_v2.py:2121-2128`
-3. O cálculo mensal junta trechos pela herança entre a saída anterior e a entrada seguinte de até seis horas, com exceções. `app/ponto/motor_calculo_v2.py:2725-2756,2772`
-4. O cálculo do período acontece depois dessa atribuição. `app/ponto/motor_calculo_v2.py:2807-2809`
-
-Há uma divergência adicional de alimentação. `_turnos_do_juiz` usa o pareamento sem o mapa de papéis da ata, enquanto `_periodos_via_autoridade` utiliza a autoridade que conhece esses papéis. `app/ponto/motor_calculo_v2.py:547-584,971-986`, `app/ponto/turnos.py:1526-1544`
-
-**A causa financeira está na guarda. A causa geométrica que a alimenta precisa ser respeitada.** O separador de jornada não pode ser substituído pela mera presença de outro período em até seis horas. A regra vigente distingue Base, Partido, Plantão, pausa explícita da ata e mudança de vínculo. `app/docs/PROMPTS.md:2852`, `app/docs/LEIS.md:155`, `app/ponto/turnos.py:389,1464-1487,1798-1801,1830-1832`
-
-O escritor único continua em `app/ponto/motor_calculo_v2.py:2147-2148`. Isso permite que os leitores recebam a mesma geometria e o mesmo valor.
-
-A suficiência de uma alteração exclusivamente no motor depende de a autoridade existente disponibilizar a decisão necessária antes do primeiro período. [nao verificado]
-
----
-
-## C. Quem mais lê
-
-### C.1. Leitores diretos
-
-| Sítio | Efeito |
-|---|---|
-| `app/ponto/motor_calculo_v2.py:3128-3169` | Ramo 12x36. Trabalho, intra e noturno |
-| `app/ponto/motor_calculo_v2.py:3595-3626` | Ramo Comercial, incluindo 6x1. Trabalho, intra e noturno |
-| `app/ponto/motor_
-
-[truncado em 20000 de 43370 caracteres]
-
-_6355 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6356 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
