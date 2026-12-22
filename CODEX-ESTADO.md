@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 10:49** · publicado em **22/12/2026 10:50** (UTC-3)
+> Ultima resposta processada: **22/12/2026 11:39** · publicado em **22/12/2026 11:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 11:39 · sessao 07a6468526e8 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: verde | proximo: concluir p5 e refazer a volta da P3 | onde: app/docs/RELATO.md:1004
+
+1. **Referências conferem.** O aval corresponde a `PROMPTS.md:4186`. O FOCO consta em `PROMPTS.md:4180`, a volta_p3 em `RELATO.md:1878` e o cumprimento da parada em `RELATO.md:1881`. Texto literal do chat e ausência de processos após cinco minutos [nao verificado].
+
+2. O aval manda parar exclusivamente o laço e os processos da `wt-piramide-jp4`. A suspensão era temporária, originalmente até o PODE-EMITIR da comp 11. Trabalho posterior na obra é permitido (`PROMPTS.md:4180,4186`).
+
+3. **Construtor p5 permitido.** As condições vigentes foram cumpridas.
+
+   - PODE-EMITIR registrado às 23:43 (`RELATO.md:17-19`).
+   - Tempo 3 liberado pelo pouso do cb1 às 03:26 (`CORTES.md:1022`, `RELATO.md:1230`). [nao verificado]
+   - Parada da PIRAMIDE respondida às 03:38 (`RELATO.md:100`).
+   - p5 despachado às 11:37 (`RELATO.md:1004`). A P4 continua condicionada ao fechamento da P3 e ao censo (`CORTES.md:937-939`).
+
+4. Nenhuma divergência demonstrada que exija retorno ao chat. A retomada respeita o escopo literal (L-004, `LEIS.md:62`) e a ordem vigente (`BACKLOG.md:8-10`, `CLAUDE.md:211-215`).
 
 ## 22/12 10:49 · sessao e2421d59e269 · O121 · censo · origem=Code
 
@@ -2416,11 +2433,4 @@ RESUMO: vermelho | proximo: PAREI ! ajustar o Pronto | onde: app/ponto/services/
 
 A leitura de `CLAUDE.md:156-299` excedeu a janela prescrita, sem releitura. Nenhum arquivo foi alterado.
 
-## 22/12 08:05 · sessao 6b298d17a93b · - · - · origem=Ronald (tmux)
-
-- **V2 cura a entrega externa.** Folha e espelho passam pela função que monta cada motor da fatia. A fonte `batidas_apuraveis` suporta histórico completo, e o pareador aceita callable preguiçoso. `app/ponto/services/fechamento.py:167-169,341-342,991-993`, `app/ponto/services/espelho.py:1222-1226`, `app/ponto/turnos.py:1131-1148,2992-3024`.
-- **Pronto é mensurável, mas o DIFF literal não comporta as duas exceções.** O contador de abertos independe dos minutos. Os col362/369 informados no anexo 3 extrapolam as quatro pessoas. A comp 12 pode ganhar caso legítimo com batida posterior, cuja ocorrência é [nao verificado]. Ambos exigem `PAREI !` com números. `app/ponto/juiz_dia_aberto.py:12-23`, `app/ponto/services/fechamento.py:1272-1278`, `app/ponto/turnos.py:1143-1173`, `CLAUDE.md:31-32,239-243`.
-- **Precisão:** 236/256 são os minutos arredondados dos dados fornecidos. O TXT utiliza horas centesimais. Convém explicitar a unidade e o arredondamento no aceite. `app/folha/export.py:34-43`, `app/ponto/services/fechamento.py:1216-1220`.
-- O DIFF das três competências continua obrigatório antes do pouso desta fatia. `app/docs/BACKLOG.md:1936`.
-
-_6474 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6475 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
