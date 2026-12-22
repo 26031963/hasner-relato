@@ -600,6 +600,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `HOMOLOGA-COMP11-2112-2352` (aval de 21/12, homologacao da comp 11 contra os holerites; sem lei nova)
 - `CURAS-DA-12-PREPARO-2212-0000` (aval de 22/12, so leitura das duas curas do motor para a comp 12; sem lei nova)
 - `REGRA-DO-TETO-CB1B-2212-0001` (aval de 22/12, VM exclusiva para a bateria do cb1; sem lei nova)
+- `MEDIR-LOTE-CLASSE-A-2212-0029` (aval de 22/12, medicao do lote da classe A so na sombra; sem lei nova)
 
 ## CORTES que viraram lei
 
