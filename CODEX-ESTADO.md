@@ -1,7 +1,476 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 22:58** · publicado em **21/12/2026 22:58** (UTC-3)
+> Ultima resposta processada: **21/12/2026 23:14** · publicado em **21/12/2026 23:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 23:14 · sessao f17a0bb14b35 · O121 · construtor · origem=Code
+
+RESUMO: vermelho | proximo: Code roda recorte e mutantes; resolver D14 | onde: app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:142
+
+## D11 — Recorte vermelho
+
+- A duplicação da pergunta decorre do `post_save` do chamado, que aciona o julgamento e a fábrica de perguntas. O teste passou a buscar a pergunta efetivamente emitida pelo sistema. `app/chamados/signals.py:203`, `app/ponto/services/cartorio.py:1177`, `app/chamados/services/fabrica_da_celula.py:165`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:53`.
+- Materialização passou a consultar `competencia_do_fato` para conferir a competência civil do instante, preservando a proteção da virada overnight. `app/chamados/services/materializacao.py:938`.
+- Os dois selos estruturais do recorte passaram localmente com `SimpleTestCase` dublado por `unittest.TestCase`. Seus registros continuam válidos. `app/ponto/tests/test_contract_no_batida_date.py:431`, `app/core/tests/test_medida_turno_do_par.py:616`.
+
+## D12 — Calendário
+
+Construção da porta inteira, da oferta ao efeito mensal.
+
+- A oferta calcula os dias afetados pela escolha, incluindo a opção padrão do template. `app/escala/folgas.py:102`, `app/colaboradores/views.py:315`, `app/templates/colaboradores/partials/painel_vinculo.html:207`.
+- A confirmação repete a leitura sob as travas da empresa e do colaborador. A foto e a relavra participam do mesmo atomic. `app/colaboradores/services/vinculo.py:478`.
+- Os dias afetados passam pela porta existente da célula. O efeito mensal é agrupado por competência da pessoa. `app/colaboradores/services/vinculo.py:528`.
+- A extensão futura conserva a proteção da lavra. `app/escala/folgas.py:732`.
+- O caso de origem ganhou a variante pelo calendário e controles dos três fechos, inclusive no POST da opção padrão e na gravação de foto sem necessidade de reescrever a célula. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:142`, `:164`.
+
+A execução integrada com banco permanece [nao verificado].
+
+## D14 — Chamadores e impedimento
+
+| Chamador | Contexto |
+|---|---|
+| `app/core/views_ia.py:741` | Prévia humana do chat |
+| `app/core/views_ia.py:787` | Confirmação humana do chat |
+| `app/chamados/services/validacao.py:582` | Prévia do aceite de pergunta, com parâmetro explícito |
+| `app/chamados/services/validacao.py:598` | Escrita do aceite, com parâmetro explícito |
+| `app/ponto/services/declarar_dia.py:174` | Rechecagem pelo escritor, com parâmetro explícito |
+
+A localização dos serviços utilizados pelo chat está em `app/core/intake.py:78` e `:92`.
+
+**D14 permanece pendente.** Os defaults continuam `True` em `app/ponto/services/declarar_dia.py:135` e `:163`. Para torná-los `False` preservando a confirmação humana da t2, é necessário declarar explicitamente o ato nas duas chamadas de `app/core/views_ia.py`, arquivo fora de ARQUIVOS. Solicitei autorização para esse alcance.
+
+## Verificação local
+
+- 110 testes sem banco passaram no recorte de Resolver, tarefa, cadastro futuro, BUG-PAR e saída noturna. `app/ponto/tests/test_resolver_f1a.py:463`, `app/chamados/tests/test_e3_c8b_sem_banco.py:479`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:461`, `app/chamados/tests/test_bug_par_sem_banco.py:41`, `app/ponto/tests/test_saida_noturna_c48_sem_banco.py:132`.
+- 54 testes estruturais passaram com `SimpleTestCase` dublado. `app/ponto/tests/test_contract_no_batida_date.py:430`, `app/core/tests/test_medida_turno_do_par.py:473`.
+- O ensaio local do mutante M23 em memória produziu a falha de asserção esperada, `aplicavel != bloqueada_competencia`. `app/ponto/tests/test_resolver_f1a.py:492`.
+- O ensaio em memória do calendário conferiu a seleção de dias, os três vetos, a sequência foto, célula, mensal e trilha. `app/escala/folgas.py:102`, `app/colaboradores/services/vinculo.py:478`.
+
+Recorte integrado, mutantes completos, certificação RED-CERTO, manifesto dos 959 dias e zero escrita automática na sombra permanecem [nao verificado].
+
+## Portas restantes
+
+- Demais ações do Resolver. `app/ponto/services/veredito_celula.py:263`.
+- Central, inclusive aceite avulso de folga. `app/chamados/services/acoes_disputa.py:19`.
+- Vínculo. `app/colaboradores/services/vinculo.py:199`.
+- Revisão de par relâmpago. `app/ponto/services/par_relampago_na_lista.py:323`.
+- Cobrança humana. `app/chamados/services/cobrar_dia.py:16`.
+
+D9 e D10 conservam o alcance anterior de troca, permuta e Plano de Folgas. `app/ponto/portas/celula.py:862`, `:1157`, `app/escala/folgas.py:465`.
+
+## Recorte para o Code
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python manage.py test \
+  ponto.tests.test_o121_gerar_txt_nao_fecha \
+  ponto.tests.test_contract_no_batida_date \
+  core.tests.test_medida_turno_do_par \
+  ponto.tests.test_declarar_dia \
+  core.tests.test_ia_declarar_dia \
+  chamados.tests.test_o199_aceite_de_folga_decide_o_dia \
+  escala.tests.test_f3_beco1_cadastro_entrou \
+  escala.tests.test_folga_alcanca_o_dia \
+  escala.tests.test_foto_folga_continua \
+  escala.tests.test_escala_nao_descreve_c5_sem_banco \
+  escala.tests.test_porta_escala \
+  colaboradores.tests.test_vincular_folga_view \
+  colaboradores.tests.test_ui_vinculo_mostra_calendario \
+  colaboradores.tests.test_trilha_do_vinculo \
+  ponto.tests.test_cadastro_futuro_sem_banco \
+  ponto.tests.test_hx_regen_nao_toca_exportado \
+  ponto.tests.test_kaua_feriado_pela_tela \
+  ponto.tests.test_resolver_f1a \
+  chamados.tests.test_e3_c8b_sem_banco \
+  chamados.tests.test_bug_par_sem_banco \
+  chamados.tests.test_bug_par_volta \
+  chamados.tests.test_bug_par_projetado \
+  chamados.tests.test_e4c_f5_c4_red \
+  ponto.tests.test_saida_noturna_c48_sem_banco
+```
+
+LEI-AKITA: origem=app/colaboradores/views.py:220, testemunha=app/ponto/services/fechamento.py:2007, RED=app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:142, quem-mais-le=app/escala/folgas.py:102 e app/colaboradores/views.py:315, juizes novos=0, padrao=Single Writer Principle
+
+## Mutantes isolados sobre a cópia entregue
+
+A mordida indicada é a esperada para o Code, com execução integral [nao verificado].
+
+### M1 — Recolocar K6 no Resolver
+
+Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:463`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -274,5 +274,5 @@
+             if motivo:
+                 return False, motivo
+-        elif colaborador.empresa_id is not None:
++        if colaborador.empresa_id is not None:
+             _, fim = janela_atual(data, colaborador.empresa)
+             if competencia_entregue(colaborador.empresa_id, fim.month, fim.year):
+```
+
+### M2 — Conservar K6 na validação avulsa
+
+Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:463`.
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -815,5 +815,5 @@
+             return _aceitar_a_folga(perg, autor, request, ato_humano=ato_humano)
+         # A guarda K6 das metades de intervalo usa o dia da principal.
+-        _entregue = entrega_que_barra_a_validacao(perg, ato_humano=ato_humano)
++        _entregue = entrega_que_barra_a_validacao(perg)
+         if _entregue:
+             return _recusa_da_entrega(_entregue, perg, autor)
+```
+
+### M3 — Conservar K6 na materialização
+
+Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:463`.
+
+```diff
+--- a/app/chamados/services/materializacao.py
++++ b/app/chamados/services/materializacao.py
+@@ -2155,5 +2155,5 @@
+
+     # A metade de intervalo em competência entregue fica como estava antes de qualquer carimbo.
+-    _entregue = _competencia_que_barra(disputa.colaborador, perguntas=(p,), somente_entregue=True, ato_humano=ato_humano)
++    _entregue = _competencia_que_barra(disputa.colaborador, perguntas=(p,), somente_entregue=True)
+     if _entregue:
+         erros.append('Pergunta #%s: %s' % (p.pk, _entregue))
+```
+
+### M4 — Ocultar Validar após o TXT
+
+Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:463`.
+
+```diff
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -124,5 +124,5 @@
+             opcao['motivo'] = 'Aguardando resposta do colaborador.'
+         else:
+-            aplicacao = estado_aplicacao_pergunta(p.disputa, p, ato_humano=True) or {}
++            aplicacao = estado_aplicacao_pergunta(p.disputa, p) or {}
+             valida = any(a['acao'] == VALIDAR and a['de'] == ADMIN for a in marco['acoes'])
+             aplicavel = aplicacao.get('estado') in ('aplicavel', 'ja_satisfeita')
+```
+
+### M5 — Conservar K6 na carga humana da tarefa
+
+Mordida esperada em `app/chamados/tests/test_e3_c8b_sem_banco.py:479`.
+
+```diff
+--- a/app/chamados/services/tarefa_do_dia.py
++++ b/app/chamados/services/tarefa_do_dia.py
+@@ -610,5 +610,5 @@
+
+         def _ler_exportadas(self, pares):
+-            if self._ato_humano:
++            if False:
+                 from ponto.services.fechamento import motivo_que_barra_ato_humano
+                 return {(c.pk, dia) for c, dia in pares if motivo_que_barra_ato_humano(c, dia)}
+```
+
+### M6 — Conservar F6 no escritor da batida humana
+
+Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:463`.
+
+```diff
+--- a/app/chamados/services/materializacao.py
++++ b/app/chamados/services/materializacao.py
+@@ -1717,5 +1717,5 @@
+             # A opção controla exclusivamente F6 no escritor da batida. O ato
+             # individual já conferiu os três fechos também no dia civil acima.
+-            fato_de_chao=ato_humano,
++            fato_de_chao=False,
+             data_turno=_dia_de_turno_da_pergunta(p),
+             aprovada=True,
+```
+
+### M7 — Suprimir julgamento da célula após validar
+
+Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:463`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -328,5 +328,4 @@
+             if ato_humano and resultado['ok']:
+                 from ponto.services.cartorio import julgar_celula
+-                julgar_celula(colaborador, data, apply_=True, forcar=True, ato_humano=True)
+                 _, fim = janela_atual(data, colaborador.empresa)
+                 if competencia_entregue(colaborador.empresa_id, fim.month, fim.year):
+```
+
+### M8 — Suprimir efeito mensal da validação
+
+Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:463`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -332,6 +332,5 @@
+                 if competencia_entregue(colaborador.empresa_id, fim.month, fim.year):
+                     from ponto.services.fechamento import recalcular_por_evento
+-                    recalcular_por_evento(colaborador, data, motivo='resposta validada #%s' % p.pk,
+-                                          ato_humano=True)
++                    pass
+             return resultado['ok'], ' '.join(resultado['erros']) or resultado['msg']
+         if acao not in ('aprovar_justificativa', 'materializar_saida'):
+```
+
+### M9 — Suprimir retrato de DiaPago
+
+Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:463`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2253,5 +2253,4 @@
+             from ponto.services.dia_pago import retratar_exportada
+             no_atomic_do_ato = True
+-            apos_lavra = retratar_exportada
+
+     if no_atomic_do_ato:
+```
+
+### M10 — Dispensar tranca
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:291`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2015,5 +2015,5 @@
+     empresa_id = colaborador.empresa_id
+     if competencia_trancada(empresa_id, mes, ano):
+-        return 'Competência %02d/%s trancada.' % (mes, ano)
++        return ''
+     if 'holerite' in competencia_fechada_para_celula(empresa_id, mes, ano, colaborador.pk, fontes=True):
+         return 'Competência %02d/%s com holerite publicado do colaborador.' % (mes, ano) [nao verificado]
+```
+
+### M11 — Dispensar holerite próprio
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:297`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2017,5 +2017,5 @@
+         return 'Competência %02d/%s trancada.' % (mes, ano)
+     if 'holerite' in competencia_fechada_para_celula(empresa_id, mes, ano, colaborador.pk, fontes=True):
+-        return 'Competência %02d/%s com holerite publicado do colaborador.' % (mes, ano) [nao verificado]
++        return ''
+     if empresa_id and empresas_com_competencia_guardada(mes, ano, empresa_id=empresa_id):
+         return 'Competência %02d/%s protegida pela GUARDA_COMPETENCIA.' % (mes, ano)
+```
+
+### M12 — Dispensar GUARDA_COMPETENCIA
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:307`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2019,5 +2019,5 @@
+         return 'Competência %02d/%s com holerite publicado do colaborador.' % (mes, ano) [nao verificado]
+     if empresa_id and empresas_com_competencia_guardada(mes, ano, empresa_id=empresa_id):
+-        return 'Competência %02d/%s protegida pela GUARDA_COMPETENCIA.' % (mes, ano)
++        return ''
+     return ''
+
+```
+
+### M13 — Recolocar guarda antiga na edição do feriado
+
+Mordida esperada em `app/ponto/tests/test_kaua_feriado_pela_tela.py:224`.
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -3702,5 +3702,5 @@
+     barrados = []
+     r = editar_dia(colab, data, True, autor=request.user, motivo='feriado vira dia de trabalho: %s' % motivo,
+-                   barrados=barrados, agora=agora, so_se_folga=True, ato_humano=True)
++                   barrados=barrados, agora=agora, so_se_folga=True)
+     if r == 'editada':
+         return resposta_acao(request, tipo='sucesso', volta_padrao=volta_padrao,
+```
+
+### M14 — Oferecer feriado barrado
+
+Mordida esperada em `app/ponto/tests/test_kaua_feriado_pela_tela.py:322`.
+
+```diff
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -843,5 +843,5 @@
+         if feriado_em_folga:
+             from ponto.services.fechamento import motivo_que_barra_ato_humano
+-            veto_feriado = motivo_que_barra_ato_humano(colaborador, data)
++            veto_feriado = ''
+         dias.append({
+             'data': data,
+```
+
+### M15 — Conservar célula antiga após declaração avulsa de folga
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:137`.
+
+```diff
+--- a/app/escala/folgas.py
++++ b/app/escala/folgas.py
+@@ -364,5 +364,5 @@
+             n = regenerar_celulas_vinculo(
+                 ec, desde, desde, autor=autor, motivo=_motivo, hoje=hoje,
+-                barrados=barrados, rejulgar=(desde,), estender_horizonte=False, ato_humano=True)
++                barrados=barrados, rejulgar=(desde,), estender_horizonte=False)
+             if barrados:
+                 raise ValueError('; '.join(b['texto'] for b in barrados))
+```
+
+### M16 — Suprimir efeito mensal da folga avulsa
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:239`.
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -485,5 +485,5 @@
+     # (`editar_dia`), num sitio so (`_o_chao_do_dia_mudou`, logo abaixo desta funcao).
+     _o_chao_do_dia_mudou(ec.colaborador, _tocadas, hoje=hoje,
+-                         recalculo=recalculo and not recalculo_no_outbox, julgados=julgados,
++                         recalculo=recalculo and not recalculo_no_outbox and not ato_humano, julgados=julgados,
+                          apos_julgar=apos_julgar, ja_julgados=_dias_julgados,
+                          recalculo_no_outbox=recalculo_no_outbox,
+```
+
+### M17 — Liberar lote de declarações
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:334`.
+
+```diff
+--- a/app/ponto/services/declarar_dia.py
++++ b/app/ponto/services/declarar_dia.py
+@@ -112,5 +112,5 @@
+         if veto:
+             return veto
+-        if not ato_humano:
++        if False:
+             mes, ano = competencia_do_fato(colaborador, data)
+             if competencia_entregue(colaborador.empresa_id, mes, ano):
+```
+
+### M18 — Liberar K6 no lote e passivo do intervalo
+
+Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:463` e `app/chamados/tests/test_bug_par_volta.py:582`.
+
+```diff
+--- a/app/chamados/services/materializacao.py
++++ b/app/chamados/services/materializacao.py
+@@ -883,5 +883,5 @@
+     # CORTE-BUG-PAR-FORA163: K6 usa o DIA DO FATO, nunca o instante overnight (`competencia_do_fato`).
+     for p in perguntas:
+-        if ato_humano and p is not None:
++        if p is not None:
+             if p.data_evento is None:
+                 return BLOQUEADA_SEM_DIA_DO_FATO, 'Pergunta #%s sem dia do fato; nada gravado' % p.pk
+```
+
+### M19 — Autor basta para regenerar exportada
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:334`.
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -249,5 +249,5 @@
+     # trilha de cada celula reescrita -- quem for ler o passado daqui a um ano
+     # encontra a razao junto com o ato, nao num chat.
+-    if apesar_da_lavra or ato_humano:
++    if apesar_da_lavra or ato_humano or autor is not None:
+         _exp = []
+     else:
+```
+
+### M20 — Estender o ato ao dia seguinte
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:314`.
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -178,4 +178,6 @@
+                        or not transaction.get_connection().in_atomic_block):
+         raise ValueError('A relavra avulsa exige o único dia do ato, no atomic do escritor.')
++    if ato_humano:
++        ate += datetime.timedelta(days=1)
+     # VINCULO SEM VIGENCIA DECLARADA NAO SE REGENERA (E4-REGENERAR-VINCULO-SEM-VIGENCIA = (b), aval Ronald
+     # 25/10 17:2x). Desativado SEM `data_fim` nao diz ate quando valeu; regenera-lo pela vigencia da juiza
+```
+
+### M21 — Sobrescrever primeiro TXT
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:246`.
+
+```diff
+--- a/app/folha/models.py
++++ b/app/folha/models.py
+@@ -180,4 +180,5 @@
+         # do TXT (consulta futura / regerar copia identica). reexportacao=True
+         # marca as geradas apos a primeira da competencia.
++        cls.objects.filter(empresa=empresa, mes=mes, ano=ano).update(conteudo=conteudo, hash_sha256=hash_novo)
+         obj = cls.objects.create(
+             empresa=empresa, mes=mes, ano=ano,
+```
+
+### M22 — Estender autorização avulsa ao aceite compartilhado
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:351`.
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -813,5 +813,5 @@
+         # O199: o aceite de folga decide o dia pela porta própria.
+         if _e_aceite_de_folga(perg):
+-            return _aceitar_a_folga(perg, autor, request, ato_humano=ato_humano)
++            return _aceitar_a_folga(perg, autor, request, ato_humano=True)
+         # A guarda K6 das metades de intervalo usa o dia da principal.
+         _entregue = entrega_que_barra_a_validacao(perg, ato_humano=ato_humano)
+```
+
+### M23 — Dispensar competência civil do plantio overnight
+
+Falha de asserção reproduzida em memória em `app/ponto/tests/test_resolver_f1a.py:492`.
+
+```diff
+--- a/app/chamados/services/materializacao.py
++++ b/app/chamados/services/materializacao.py
+@@ -940,6 +940,4 @@
+             # por competencia_do_fato, inclusive na virada da janela.
+             _msg = motivo_que_barra_ato_humano(colaborador, dia_turno)
+-            if not _msg and competencia_do_instante(colaborador, t) != competencia_do_instante(colaborador, dia_turno):
+-                _msg = motivo_que_barra_ato_humano(colaborador, t)
+         else:
+             _msg = competencia_fechada(colaborador, t, data_turno=_dia_de_turno_da_pergunta(p))
+```
+
+### M24 — Oferecer calendário barrado
+
+Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:164`.
+
+```diff
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -315,5 +315,5 @@
+         planos = alcance_calendarios_de_folga(escala_ativa,
+
+[truncado em 20000 de 23359 caracteres]
 
 ## 21/12 22:58 · sessao 8261d0153212 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -3268,143 +3737,4 @@ O teto da bateria envia TERM e concede 5 s antes de KILL. A limpeza dentro dessa
 
 Bateria, duração real, RED-CERTO dinâmico e limpeza observada permanecem [nao verificado], conforme o corte de somente leitura. Nenhum selo ou bateria foi executado.
 
-## 21/12 21:52 · sessao adf50b7526ec · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: vermelho | proximo: recortar os sitios independentes do gb2 e medir a trava antes do pouso | onde: app/ponto/services/fechamento.py:1490
-
-## 1. O fato procede?
-
-**Sim. A leitura do código confirma o rollback do mensal por ausência do dia julgado.** O caminho é o seguinte.
-
-| Etapa | Código |
-|---|---|
-| Motor publica o mapa dos períodos | `app/ponto/motor_calculo_v2.py:3011` |
-| Fechamento compõe e recebe o resultado | `app/ponto/services/fechamento.py:124,991-994` |
-| Abre a transação que abrange mensal e lavraturas | `app/ponto/services/fechamento.py:1103-1105` |
-| Grava o mensal | `app/ponto/services/fechamento.py:1405` |
-| Entrega o resultado à lavratura motor | `app/ponto/services/fechamento.py:1449-1466` |
-| A lavratura pede o dia do período | `app/ponto/services/dia_pago.py:180-181` |
-| Mapa sem resposta levanta `RecusaDeProcedencia` | `app/ponto/services/dia_pago.py:112-119` |
-| O `except` captura a recusa e manda reverter a transação | `app/ponto/services/fechamento.py:1487-1491` |
-
-A lavratura anterior sobrevive porque a recusa antecede o `delete` e o `bulk_create`. O mensal novo é desfeito pela transação externa. (`app/ponto/services/dia_pago.py:180-181,376-378`)
-
-O RED acrescentado pelo gb2 exige mensal de quatro horas, um colaborador processado, motivo publicado e lavratura anterior preservada. O estado inicial do ensaio é de duas horas. A execução formal permanece [nao verificado]. (`app/ponto/tests/test_feriado_um_juiz.py:278-279,615-631`)
-
-### O que o rollback protege
-
-- Falha técnica na primeira lavratura, inclusive falha durante o `bulk_create`. O RED C5 exige a reversão do mensal e a preservação das duas lavraturas. (`app/ponto/tests/test_feriado_um_juiz.py:151-152,327-359`)
-- Atomicidade da revisão administrativa. Com `propagar_falha=True`, uma falha técnica pode desfazer também a revisão da batida e sua trilha. (`app/ponto/services/fechamento.py:1559-1566,2334-2357`; `app/ponto/tests/test_feriado_um_juiz.py:154-160,266-271`)
-- Isolamento do oráculo. Ele já possui savepoint próprio, contagem de recusas de procedência e tratamento distinto para falhas técnicas. (`app/ponto/services/fechamento.py:1493-1546`)
-
-**Há ainda um caminho anterior ao `except` examinado.** A partição da folga trabalhada consulta diretamente `resultado.dia_da_jornada[id(p)]`, e a dobra do feriado chama `_dia_de` durante a composição do mensal. A ausência do dia pode impedir a própria apuração mensal. (`app/ponto/calculador/regras.py:398-427`; `app/ponto/services/fechamento.py:1223-1238`; `app/ponto/services/dia_pago.py:134`)
-
-Esse segundo caminho precisa entrar na medida da trava.
-
-## 2. Cabe curar agora?
-
-**Minha leitura do aval é que o gb2 esgotou sua volta de construção.** O item (4) determina a redução aos sítios sustentáveis ou o encerramento com dívida nomeada diante de novo vermelho. O handback declara vermelho e o próprio brief determina que a falha encontrada em `fechamento.py` seja entregue à junção. (`x_1_construtor_gb2.md`, RESUMO; `x_2_aval_1135.txt`, item 4; `x_3_brief_gb2.md`, D4)
-
-| Caminho | Lei aplicável |
-|---|---|
-| Curar a recusa sem rollback do mensal | Obrigação funcional expressa no aval x_2 item (3) e em `app/docs/CORTES.md:928`. |
-| Abrir outra volta do gb2 | O teto já recebeu sua exceção expressa. O item (4) manda reduzir ou encerrar. `app/docs/CORTES.md:927` também limita a decisão após o teto. |
-| Pousar o subconjunto independente | Expressamente permitido pelo item (4), sujeito à certificação do recorte. |
-| Encerrar os sítios dependentes com dívida nomeada | Expressamente permitido pelo item (4), preservando a proibição de derrubar mensal ou reter TXT de `app/docs/CORTES.md:928`. |
-
-A LEI-AKITA 6 manda curar o bug provado no caminho. A LEI-AKITA 9 exige o escopo literal do aval. Neste caso, o corte específico do teto resolve o conflito operacional. (`CLAUDE.md:23-31`; `app/docs/CORTES.md:927`)
-
-**DECIDIDO PELA LEI — aplicar o item (4), recortar os sítios independentes e conservar a dívida dos demais.** O item (3) continua sendo a condição de pouso de qualquer solução que introduza a recusa na lavratura motor. A eventual incorporação da cura à junção exige demonstrar autorização naquele escopo. (`app/docs/CORTES.md:927-928,931`; aval x_2, itens 3 e 4)
-
-Existe uma questão de desenho adicional para a folga com dia desconhecido, cuja classificação interfere no próprio dinheiro mensal. O código exige o dia para decidir a rubrica e a dobra. A lei fornecida manda preservar o mensal, mas a resposta financeira dessa situação específica permanece [nao verificado]. (`app/ponto/calculador/regras.py:398-427`; `app/ponto/services/fechamento.py:1223-1238`)
-
-## 3. Sítios do grupo (b) que se sustentam
-
-| Sítio | Parecer |
-|---|---|
-| `cartorio.py::_julgar_colab_corpo` | **Independente.** Lê a primeira PK apurável pelo juiz. Preserva a ordem cronológica, inclusive quando o primeiro dia atribuído supera o menor dia do mapa. (`app/ponto/services/cartorio.py:1427-1430`; `app/ponto/turnos.py:3158-3160`; `app/ponto/tests/test_pisos_adesao_f5.py:134-148`) |
-| `nucleo.py::minutos_do_oraculo`, ramo dos pares | **Independente da cura do mensal.** Exige o terceiro elemento e usa o dia recebido. Deve conservar o teste do turno ímpar. (`app/ponto/calculador/nucleo.py:115-141`; `app/ponto/tests/test_e6_oraculo_julga_impar.py:151-185,207`) |
-| Guarda de `alimentacao.py::rubricas_por_dia` | Sustenta o sítio do núcleo, porque impede rubricas parciais. O fechamento já isola a recusa do oráculo. É necessário conferir também o consumidor `diff_calculador`, cuja chamada está fora do `try` da alimentação. (`app/ponto/calculador/alimentacao.py:95,441-442`; `app/ponto/services/fechamento.py:1500-1546`; `app/ponto/management/commands/diff_calculador.py:348,448-461`) |
-| `dia_pago.py::_dia_de` | **Dependente.** A recusa alcança o escritor do mensal e a composição do feriado. (`app/ponto/services/fechamento.py:1231,1449-1491`) |
-| `porta_export.py` | Complemento da recusa de `_dia_de`. O C2U depende dessa recusa para obter cobertura incompleta declarada. (`app/folha/porta_export.py:108-115,593-603`; `app/ponto/tests/test_ramo2b_c2u_export.py:24-56`) |
-| `credito_parcial.py` | Já estava diferido para depois do fechamento, pelo corte das 07:45. (`app/docs/CORTES.md:931`; `app/ponto/tests/test_contract_no_batida_date.py:322`) |
-
-Assim, há **dois sítios J candidatos ao pouso independente**, cartório e núcleo no ramo dos pares, com seus insumos, testes e registros correspondentes. A baixa certificada permanece [nao verificado]. O segundo sítio do núcleo, relativo ao ramo por sequência, continua registrado como J. (`app/docs/RELATO.md:6,1172`; `app/ponto/tests/test_contract_no_batida_date.py:249-254,318-324`)
-
-## 4. Rascunho condicional do brief da cura
-
-Este recorte só ganha execução se couber em autorização vigente de junção. A seguinte é a proposta técnica para cumprir o item (3).
-
-### ARQUIVOS
-
-- `app/ponto/services/fechamento.py:1449-1566` — fronteira transacional, resultado e contadores.
-- `app/ponto/services/dia_pago.py:108-119,376-378` — contrato da recusa e preservação da lavratura.
-- `app/folha/porta_export.py:593-637,732-737,823-826` — cobertura incompleta publicada.
-- `app/ponto/tests/test_feriado_um_juiz.py:151-160,615-631` — RED mensal e proteção das falhas técnicas.
-- `app/ponto/tests/test_dia_pago_soma.py:327-345` — preservação das linhas anteriores.
-- `app/ponto/tests/test_ramo2b_c2u_export.py:24-56` — cobertura e carimbo.
-- `app/folha/tests/test_porta_do_export.py:504` — regressões da porta.
-
-**O escopo acima resolve a recusa na lavratura de um mensal já apurado.** O tratamento da falta de dia durante a partição do feriado exige resolução própria, pela regra financeira vigente. (`app/ponto/calculador/regras.py:398-427`)
-
-### Decisões
-
-1. Usar savepoint para a lavratura motor. Capturar especificamente `RecusaDeProcedencia` na fronteira apropriada e preservar a transação do mensal. (`app/ponto/services/fechamento.py:1449-1500`)
-2. Preservar a reversão e a propagação das falhas técnicas, inclusive `ValueError` genérico. (`app/ponto/tests/test_feriado_um_juiz.py:151-160,672-700`)
-3. Contar mensal gravado com lavratura recusada, identificando competência, colaborador, versão e motivo. Impedir que entre em `lavras_completas`. (`app/ponto/services/fechamento.py:682-683,1550-1557`)
-4. Conferir os chamadores que interpretam `processados` como lavratura efetiva, especialmente `apos_lavra`, e os que reutilizam a prova da REGEN. (`app/ponto/services/fechamento.py:2230-2235,2258-2269`; `app/ponto/portas/regen_exportada.py:300-305`)
-5. Preservar a guarda de competência exportada e a autoridade do dia já existente. (`app/docs/LEIS.md:119,127`; `app/ponto/services/fechamento.py:1105-1125`)
-
-### O que impede mensal novo com diário velho de sair como número certo?
-
-**Hoje, a proteção é insuficiente para essa combinação.**
-
-- A porta compara a soma lavrada com o mensal e publica divergências, fora do escalar que governa o TXT. (`app/folha/porta_export.py:521-538,725-737`)
-- C2U exige `falhas=0` juntamente com os motivos de cobertura incompleta. O ensaio substitui a classificação de exportação e a medição cartão x TXT por respostas controladas. Portanto, a preservação efetiva da pessoa no TXT ainda carece de prova. (`app/ponto/tests/test_ramo2b_c2u_export.py:34-48`; `app/ponto/tests/test_ramo2b_porta_7a_testemunha.py:23-38`)
-- Calendário, espelho e app leem as linhas existentes. `rubricas_do_dia` declara `lavrada=True` pela presença da linha. Uma linha anterior preservada pode continuar sendo apresentada como lavrada. (`app/colaboradores/services/calendario.py:774-775,869-870`; `app/ponto/services/espelho.py:464-468`; `app/api/views.py:1420-1424`; `app/ponto/services/dia_pago.py:990-1013`)
-- Uma redistribuição entre dias pode conservar a soma mensal. Pela L-085 e pela L-095, a correção da atribuição diária também é obrigatória. (`app/docs/LEIS.md:119,115`)
-
-O brief completo precisa de uma **declaração de cobertura da lavratura associada ao ato mensal**, lida pelos consumidores do diário e publicada pela porta. O carimbo diário `lavrado_em` e o mensal `derivado_em` existem, mas a leitura atual do diário carece dessa conferência. (`app/ponto/models.py:385,469`; `app/ponto/services/dia_pago.py:913-936`)
-
-O mecanismo persistente apropriado para declarar essa recusa ainda está [nao verificado]. Se exigir campo novo e migração, o escopo precisará incluir `app/ponto/models.py:403`, a migração correspondente [nao verificado] e os consumidores atingidos. A LEI-AKITA 7 exige um escritor para esse estado. (`app/docs/LEIS.md:65`)
-
-### Escritores e leitores a conferir
-
-| Papel | Sítio |
-|---|---|
-| Escritor do dia julgado | `app/ponto/motor_calculo_v2.py:3011` |
-| Escritor mensal | `app/ponto/services/fechamento.py:1405` |
-| Escritor das linhas diárias | `app/ponto/services/dia_pago.py:376-378` |
-| Escritor do carimbo da porta | `app/folha/porta_export.py:798-836` |
-| TXT, classificação e montagem | `app/folha/export.py:826-850,903-907` |
-| Leitores diários e agregados | `app/ponto/services/dia_pago.py:617-638,832-936` |
-| Extrato, gestão de HE, cartão | `app/relatorios/views.py:559`; `app/ponto/services/gestao_he.py:278`; `app/relatorios/cartao_pela_celula.py:135` |
-
-### RED e mutantes
-
-| RED exigido | Mutante que deve morrer |
-|---|---|
-| Mensal 2 → 4 h, diário anterior preservado, motivo contado, inclusive em revisão | Restaurar `set_rollback(True)` na recusa ou propagá-la ao ato externo. (`app/ponto/tests/test_feriado_um_juiz.py:615-631`) |
-| Falha técnica reverte a primeira lavratura e o mensal | Tratar `Exception` ou `ValueError` como recusa de procedência. (`app/ponto/tests/test_feriado_um_juiz.py:151-160,672-700`) |
-| Período normal e cada classe de folga sem dia preservam a lavratura anterior | Publicar linha parcial ou derivar dia civil. (`app/ponto/tests/test_dia_pago_soma.py:327-345`) |
-| Cobertura incompleta com motivo no carimbo | Suprimir a contagem ou convertê-la em divergência que retenha TXT. (`app/ponto/tests/test_ramo2b_c2u_export.py:34-56`) |
-| Mensal novo e diário antigo, inclusive com somas iguais, apresentam cobertura incompleta | Considerar a presença de linha anterior prova de atualidade. (`app/ponto/services/dia_pago.py:935,1003`) |
-| Nova tentativa com mapa completo recupera a cobertura | Conservar indefinidamente o estado de recusa. (`app/ponto/services/dia_pago.py:376-378`) |
-
-Os dois últimos REDs são propostas de casos a construir. Sua execução está [nao verificado].
-
-### Perguntas de lei
-
-- **Recusa na lavratura com mensal validamente apurado:** respondida pelo item (3) do aval x_2 e por `app/docs/CORTES.md:928`.
-- **Dia desconhecido necessário à própria classificação financeira da folga:** lacuna concreta até demonstrar qual resposta financeira autorizada subsiste sem esse dia. (`app/ponto/calculador/regras.py:398-427`)
-- **Declaração de cobertura e encaixe dos leitores:** questão técnica subordinada à L-007 e à L-095. (`app/docs/LEIS.md:65,115`)
-
-## Conclusão
-
-Aplicaria o item (4) ao gb2, com dívida nomeada de `dia_pago._dia_de` e sua fronteira mensal. A cura descrita pelo item (3) permanece devida, sujeita ao escopo autorizado e à prova completa de cobertura. (`app/docs/CORTES.md:927-928`; aval x_2, itens 3 e 4)
-
-As três contagens exigidas na sombra das competências 11 e 12, empresas 2, 3 e 4, permanecem **[nao verificado]**. A certificação formal, os mutantes completos e a baixa efetiva de J também permanecem **[nao verificado]**.
-
-Nenhum arquivo foi alterado. O vínculo Git entre a cópia disponibilizada e o hash declarado está [nao verificado].
-
-_6312 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6313 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
