@@ -1004,6 +1004,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 03:23 DIA-DA-BATIDA-JUIZ-UNICO: fatos4_comp12b (sonda em prod, so leitura): nos 5 dias medidos (727 25/11; 922 15/12 e 20/12; 220 19/12; 474 17/12) a batida da hora prevista de saida, depois da meia-noite, ficou no dia seguinte: 727 26/11 00:00 (previsto 00:00), 922 16/12 07:09 e 21/12 07:05 (previsto 07:00), 220 20/12 07:00 (previsto 06:00), 474 18/12 01:00 (previsto 01:00). O turno fecha antes da hora e o dia sai furo. Hipotese, a conferir no DIFF da jgb3 (comp 12) antes de por na lista do DP: e a classe da DIA
 - 04:21 colhido INTERVALO-PRE-ASSINALADO-CONTRATO leitura_diff_teto1/r.rc (04:19 rc=0): o portao do aval passou (9 pessoas, so 8069, so para baixo); a meta de 797 nao: 813 min, por 15,86 min de col87 13/12 e col865 21/11. Quatro dos dez dias da 11 sao feriado, fora por texto do aval. Nos outros a guarda exata nao se prova lendo; sonda na sombra roda a funcao real e anota a linha (guarda_dos_dias)
 - 14:58 colhido O199-DEVOLVE-O-BOTAO-DA-FOLGA recorte_v2c/r.rc (14:53 rc=0): controle 293 testes verdes; verificador v2 aberto
+- 15:25 colhido PREVIEW-REOFERECE-RECUSADA medir_lote/r.rc (15:24 rc=0): ensaio do lote da classe A na sombra, tudo desfeito no fim: 600 respostas, 549 validadas e 51 recusadas (28 de competencia entregue, 13 com data em disputa, 10 de paridade); em 17 das validadas ficou ponto sem gravar; 17 pessoas passariam a entrar no TXT da comp 12 (13 na empresa 2, 4 na 3), nenhuma sai. DESPACHO PREVIEW-REOFERECE-RECUSADA: leitura do ensaio -> opus verificador
 - 15:14 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_gd2/r.rc (15:14 rc=0): inteira da gd rejuntada (d883b3081) verde, 21.460 testes, 0 vermelhos; o pouso dela espera o da O121
 - 15:08 O199-DEVOLVE-O-BOTAO-DA-FOLGA: leitura do opus (laco_v2) recomenda reduzir com 6 a 8 linhas novas; a sessao nao estica o teto sozinha, pergunta no topo. Dois achados anteriores a obra vao ao BACKLOG O121-GERAR-TXT-F2
 - 15:04 colhido O199-DEVOLVE-O-BOTAO-DA-FOLGA verif_v2/r.rc (15:03 rc=0): bloqueia 5, fila 4, e o teto de 2 voltas do contrato acabou: nao abre volta nova, so reduzir ao que cabe ou encerrar. DESPACHO O199-DEVOLVE-O-BOTAO-DA-FOLGA: comparar os dois laudos por classe, medir cada bloqueio contra a base e dizer o que a reducao tira -> opus verificador (corte CODEX-SO-CONSTROI-V2); a decisao volta a sessao
@@ -17538,6 +17539,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**22/12 15:24:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:54a2ac2576 (550 car., na trilha privada)
 
 **22/12 14:04:11 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:c819bed441 (451 car., na trilha privada)
 
