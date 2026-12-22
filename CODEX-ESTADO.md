@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 11:41** · publicado em **22/12/2026 11:41** (UTC-3)
+> Ultima resposta processada: **22/12/2026 11:49** · publicado em **22/12/2026 11:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 11:49 · sessao e1c49743aae5 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: vermelho | proximo: voltar ao chat para corrigir os itens (2) e (3) | onde: app/ponto/services/fechamento.py:2083
+
+**1. Referências.** RELATO.md:1029, CORTES.md:1030, porta_export.py:693 e LEIS.md:124 conferem. O anexo 2, linhas 11–16, confirma 8 na 01 e 0 na 12, por competência. A referência ao O292 está deslocada para BACKLOG.md:1788. O arquivo original da medida e as declarações do ATALHO estão [nao verificado].
+
+**2. `--ids`.** Existe e imprime `colID {rubrica: (cartão, TXT)}`. São chaves internas e valores mensais arredondados, calculados sobre o fechamento gravado. Faltam os códigos numéricos das rubricas caso sejam exigidos, e a leitura do TXT efetivamente emitido. Usar `--mes 1 --ano 2027` explicitamente. (app/relatorios/management/commands/cartao_x_txt_divergentes.py:20–43,73–76; app/relatorios/cartao_pela_celula.py:240–269).
+
+**3. Frescor.** `FechamentoMensal.derivado_em` carimba a derivação inteira, `atualizado_em` o último toque e `previsto_em` somente o previsto (app/ponto/models.py:458–484). Os fatos relevantes incluem:
+
+- Batida, sincronização, aprovação e retratação (app/ponto/models.py:28,72–84).
+- Ausência, justificativa e decisão de HE (app/ponto/models.py:169–185,825–829,1368–1387).
+- Disputa e validação (app/chamados/models.py:3051–3052,4854).
+- Vínculo, escala, folga e célula (app/colaboradores/models.py:568–584; app/escala/models.py:1705–1756,1860–1903).
+
+Já existe `projecoes_vencidas_qs`, que responde pelo carimbo `derivado_em` nulo. A prova cronológica do último fato exige investigação adicional, inclusive porque uma invalidação pode atualizar `atualizado_em` (app/ponto/services/fechamento.py:2069,2083–2114).
+
+**4. Dono.** O juiz recebe insumos de um **dia-colaborador divergente**. O comando aceita competência aberta, porém compara minutos diários do espelho com o oráculo de batidas. A divergência mensal de rubricas precisa primeiro ser localizada por dia (app/ponto/management/commands/e6_oraculo.py:54–56,294–348,349–390).
+
+**5. Terceira resposta possível.** INDETERMINADO. Um carimbo nulo pode significar projeção nunca derivada, invalidada ou restaurada. Também pode haver mudança de regra ou vencimento de prazo sem nova batida (app/ponto/services/fechamento.py:2094–2096; app/escala/models.py:2015–2017). Quantos dos oito estão nessa situação: [nao verificado].
+
+**6. Volta ao chat.** Corrigir a classificação obrigatoriamente binária e a atribuição mensal de dono. A L-099 permanece aplicável aos dias com divergência demonstrada. O antecedente FOLHA-ESTRATIFICA também é pertinente (app/docs/LEIS.md:124; app/docs/CORTES.md:783; .claude/skills/estrutural/SKILL.md:14; CLAUDE.md:29–32).
 
 ## 22/12 11:41 · sessao 39df3dbee04e · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -2534,22 +2557,4 @@ Os itens (1)–(5) permanecem compatíveis com `CORTES.md:782,1064-1068`, `LEIS.
 
 A conferência verde, o censo e o rito de mão única continuam exigidos (`CLAUDE.md:163-178`, `bin/disjuntor.py:3910-3929`).
 
-## 22/12 08:06 · sessao da9161838de6 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: vermelho | proximo: PAREI ! ajustar o Pronto | onde: app/ponto/services/fechamento.py:1273
-
-1. **Sim.** O V2 autoriza a alimentação externa pela função comum à folha e ao espelho e resolve o recálculo por evento conforme a L-113. A guarda da 09 permanece. `x_1_aval.txt:2-3`, `fechamento.py:39-53,342,991`, `espelho.py:1224`, `CORTES.md:781`.
-
-2. **Cabe no `!`.** `getattr` e `MEMOS_DO_MOTOR` precisam também da declaração pelo dono. Uma anotação de classe sem valor satisfaz o selo e preserva `sob_demanda`. O `__init__` é dispensável. `test_s5b_porta_unica.py:1218-1224,1640-1673,1746-1764`, `x_1_aval.txt:4`.
-
-3. **Existe risco residual.** O teto exclui feriados. Pelos horários fornecidos, col43 fica fora da L-084, enquanto col924 alcança potencialmente as duas pontas acima de 180 minutos. A incidência efetiva depende da célula, do vínculo e da ata [nao verificado]. `motor_calculo_v2.py:1179-1180,1835-1853,2183-2196,2316-2335,2732-2735`. O ganho relatado sem alterar o auxiliar consta do anexo 3.
-
-4. **Pronto mensurável, porém vermelho literal.** Os col362/369 extrapolam as quatro pessoas autorizadas, mesmo com delta zero de minutos. `turnos_abertos` é campo independente. Caso novo na comp 12 também exige `PAREI !` se confirmado. `x_1_aval.txt:10`, `motor_calculo_v2.py:402-403`, `fechamento.py:1272-1278`, `CLAUDE.md:239-243`.
-
-5. **Nenhuma divergência adicional identificada.** L-113, DINHEIRO e ENTRADA-DE-OBRA comportam o V2. A prova independente do dinheiro exportado na 09 permanece [nao verificado]. A emenda da L-126 permite o motor com o aval literal no brief. Mão única, censo, conferência verde e DIFF pré-pouso continuam exigidos. `LEIS.md:149,160-161`, `CLAUDE.md:163-178,263-283`, `CORTES.md:1039-1041`, `BACKLOG.md:1936`, `bin/codex_pergunta.sh:963`, `bin/disjuntor.py:3910-3929`.
-
-6. **Volta ao chat somente o Pronto.** Autorizar expressamente os deltas de `turnos_abertos` e definir o tratamento dos casos posteriores à data-base da sonda. `x_1_aval.txt:10-11`, `CLAUDE.md:193-196`.
-
-**Ressalva de leitura:** uma janela paralela excedeu a dieta (`CLAUDE.md:156-299`).
-
-_6477 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6478 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
