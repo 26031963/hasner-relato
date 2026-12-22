@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 04:19** · publicado em **22/12/2026 04:19** (UTC-3)
+> Ultima resposta processada: **22/12/2026 04:44** · publicado em **22/12/2026 04:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 04:44 · sessao f49b7e397336 · RESOLVER-F1 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: conferir colisão da ponta sintética com batida retratada pela porta existente | onde: app/ponto/services/veredito_celula.py:499-504
+
+**1. Cura na origem — verde.** [nao verificado]
+
+- As duas passagens de `_parear` recebem `historico_ensaio`, pela alimentação existente até `_turnos_do_colab_puro`. Nenhum juiz ou escritor novo. (`app/escala/utils.py:1602-1607,1622,2074`, `app/ponto/turnos.py:1864-1883,3156-3159,3229`)
+- O histórico apurável exterior a `[j0, j1)` é conservado. As marcas interiores são substituídas pelas ensaiadas, excluindo retratadas. (`app/escala/utils.py:1458-1468`, `app/ponto/turnos.py:3019-3029`)
+
+**2. Ponta faltante — verde.** [nao verificado]
+
+- Usa o ocupante casado pela grade e a duração cadastrada. Duas pontas ausentes usam os marcos cadastrados. A busca por proximidade foi eliminada. (`app/escala/utils.py:1877-1880`, `app/ponto/services/veredito_celula.py:428-460`)
+- O `KeyError` apontado não tem produtor identificado. `_idx_por_data` cobre todas as linhas devolvidas, inclusive folgas e dias com seis marcos. Cada linha recebe `_ocupantes_ensaio`, mesmo vazio. (`app/escala/utils.py:1941-1986,2255-2261`)
+- Órfã, tipo incompatível e candidato fora da janela impedem a escolha daquele candidato. Sem vencedor, a recusa antecede os escritores. (`app/ponto/services/simular_dia.py:12-24`, `app/ponto/services/veredito_celula.py:452-499`)
+- A recusa específica por alvo fora da janela tem cobertura pela porta [nao verificado].
+
+**3. Outros leitores — verde pela leitura.** [nao verificado]
+
+Somente o Resolver fornece uma janela de ensaio efetiva. O automático fornece `None`, conservando a seleção anterior do builder e a alimentação do pareador. (`app/ponto/services/veredito_celula.py:399`, `app/ponto/services/flip_auto.py:312-314`, `app/escala/utils.py:1602-1607,2274-2282`)
+
+Calendário, PDF, fechamento, espelho e mapa de divergências continuam pelo contrato anterior. (`app/colaboradores/services/calendario.py:447`, `app/relatorios/pdf_espelho.py:280`, `app/ponto/services/fechamento.py:600`, `app/ponto/services/espelho.py:512`, `app/ponto/management/commands/mapa_divergencia.py:104-105`)
+
+A equivalência na sombra permanece [nao verificado], conforme o corte desta volta.
+
+**4. REDs e regressões — verde no recorte apresentado.** [nao verificado]
+
+| Mutante | Testemunha que o matou, segundo x_6 |
+|---|---|
+| M1 e M2 | Casos de origem e conferência do turno ensaiado (`app/ponto/tests/test_veredito_view.py:366-389`) |
+| M3 | Volta às 14:01 e caso espelhado (`app/ponto/tests/test_veredito_view.py:384-397`) |
+| M4 | Caso espelhado (`app/ponto/tests/test_veredito_view.py:391-397`) |
+| M5 | `test_perfeito`, testemunha unitária da órfã (`app/ponto/tests/test_flip_auto.py:24-30`) |
+| M6 | Recusa pela porta e testes de tipo (`app/ponto/tests/test_veredito_view.py:436`, `app/ponto/tests/test_veredito_celula.py:64`) |
+
+Os positivos passam pelo POST real, conferem batidas gravadas, julgamento anterior à escrita e idempotência. (`app/ponto/tests/test_veredito_view.py:317-377`)
+
+A f3 adapta os dublês ao contrato sem afrouxar asserções. (`app/ponto/tests/test_resolver_passa_na_frente.py:79-80,197,438,472`, `app/escala/tests/test_dia_batida_c1.py:129`, diff x_1)
+
+O único vermelho da inteira, conforme x_9, é o selo de vocabulário. A atribuição à base e as inteiras posteriores verdes são informações do anexo, sem confirmação independente [nao verificado].
+
+**5. BLOQUEIO 1 — possível materialização fictícia sobre batida retratada.**
+
+Há uma dúvida concreta no caminho corrigido.
+
+Considere a fixture de 09/12, acrescentando uma batida retratada exatamente às **14:00**, em vez das 12:00 utilizadas pelo teste existente. (`app/ponto/tests/test_veredito_view.py:379-382,410-412`)
+
+- O ensaio exclui a retratada e pode aprovar uma nova saída sintética às 14:00. (`app/escala/utils.py:1462-1464`, `app/ponto/services/veredito_celula.py:444-474`)
+- O escritor existente devolve a batida retratada quando encontra a mesma chave de colaborador e instante. (`app/ponto/registro_batida.py:195-201`)
+- O Resolver verifica somente se o retorno é `None`, contabiliza a materialização e prossegue para lavrar o veredito. (`app/ponto/services/veredito_celula.py:499-507,533-537,235-236`)
+
+A execução desse cenário pelo POST está [nao verificado]. **Bloqueia por dúvida concreta de gravação silenciosa na própria fatia**, conforme `CLAUDE.md:166-171`. A sessão deve conferir se o ato pode declarar resolvido um dia cuja pausa continua faltando.
+
+As guardas de competência permanecem presentes. Escala, vínculo e motor estão fora dos arquivos modificados do diff. Impacto monetário efetivo [nao verificado]. (`app/ponto/services/veredito_celula.py:375-376,479-503`, `app/ponto/registro_batida.py:206-210`)
+
+**6. FILA 1 — M7 sobrevivente.**
+
+O RED existente já introduz uma retratada, mas ela é excluída na consulta inicial do Resolver. Os flips preservam os metadados e as sintéticas nascem com `retratada_em=None`. (`app/ponto/tests/test_veredito_view.py:410-422`, `app/ponto/services/veredito_celula.py:396,458-460`, `app/ponto/services/simular_dia.py:33-35`)
+
+Falta uma prova do contrato de `grade_dia`, fornecendo diretamente um lote ensaiado com uma retratada e verificando sua ausência nas duas passagens do juiz. (`app/ponto/services/simular_dia.py:5-9`, `app/escala/utils.py:1462,1622,2074`)
+
+Esse lote cru não tem produtor na porta de produção atualmente identificada. **M7 isoladamente vai à fila**, pelo critério expresso do PRINCIPIO para reprodução somente em memória. (`CLAUDE.md:169-173`)
+
+**7. ENTRADA-DE-OBRA.**
+
+- **(1)** Defeito de produção registrado no aval. Alcance declarado de 373 dias e 123 pessoas. (`app/docs/PROMPTS.md:4169`, `app/docs/BACKLOG.md:2577`)
+- **(3)** Cabe na porta existente, Resolver dia → Trabalhou. (`app/ponto/views.py:3611-3625`)
+- **(4)** Vira fatia da **DIA-DA-BATIDA-JUIZ-UNICO**, pois altera a alimentação do juiz de turnos que a dona ainda unifica. (`CLAUDE.md:273-276`, `app/docs/BACKLOG.md:1936`, `app/ponto/turnos.py:1864-1883`)
+- **(5)** Teto escrito de três voltas, nesta terceira. Esgotado o teto, aplica-se redução ou encerramento pela saída existente, sujeito ao bloqueio acima. (`app/docs/BACKLOG.md:2577`, `CLAUDE.md:277-282`)
+
+`CASO-DE-ORIGEM: col502, 09/12 e 13/12, comp 12 -> 09/12 materializa 14:00 S e 15:00 E; 13/12 materializa 14:01 E; reais preservadas e segundo ato idempotente.` (`app/ponto/tests/test_veredito_view.py:355-389`, `CLAUDE.md:46-47`)
+
+Medida na sombra reservada à sessão posterior. Nenhum arquivo alterado.
 
 ## 22/12 04:19 · sessao 8f82df674484 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -2393,23 +2466,4 @@ O caso da correção após recarga funciona como controle de regressão do novo 
 
 RED executado, VERDE executado, recibo formal, deploy e smoke [nao verificado]. Hash confirmado independentemente por Git [nao verificado]. [nao verificado]
 
-## 22/12 03:40 · sessao 6c9dd2bdb0eb · O121 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir D28–D30 e D32 | onde: app/escala/folgas.py:155
-
-[**r.md completo**](/tmp/tmp.UyCruRCAsi/r.md), com as tabelas D22, o comando do recorte, LEI-AKITA e os 17 mutantes M77–M93 em diffs isolados.
-
-**Entregue parcialmente**
-
-- D28 — calendário preserva os dias fechados e devolve as recusas por data. `app/escala/folgas.py:155`
-- D29 — rejulgamento dos dias cujo mês saiu do defeito. `app/escala/folgas.py:383`
-- D30 — listas administrativas consultam os fechos por pessoa e competência. `app/chamados/services/tarefa_do_dia.py:611`
-- D32 — corrigida a dispensa da F6 nas portas anteriormente migradas. `app/ponto/services/fechamento.py:2038`
-
-**Verificação local:** 25 testes do Resolver passaram. Os mutantes M87–M91 produziram falhas de asserção. `app/ponto/tests/test_resolver_f1a.py:754`
-
-**Pendentes:** D31 aguarda autorização para ajustar a fixture fora de ARQUIVOS. As três portas D22 permanecem pendentes. `app/ponto/tests/test_resolver_passa_na_frente.py:204`, `app/chamados/services/acoes_disputa.py:19`, `app/colaboradores/services/vinculo.py:358`, `app/chamados/services/cobrar_dia.py:41`.
-
-Suite ORM, certificação RED-CERTO e Opus [nao verificado]. [nao verificado]
-
-_6387 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6388 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
