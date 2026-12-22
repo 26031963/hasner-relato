@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 16:04:34.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (24.4 MB). Acoes na janela: **807**.
+**Medido em 22/12/2026 16:10:04.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (24.5 MB). Acoes na janela: **809**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 16:08:10 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import time q='logs/SELOS-LENTOS-CENSO-300/PROXIMO.md'; x=open(q).read(); open(q,'w').write(f"- 22/12 {time.strftime('%H:%M')}: ESMERIL ainda fora do ar -- travada por: pouso da ESMERIL-DA-FABRICA\n"+x) EOF date; python3 bin/rc_sem_colher.py; [ -s logs/O121/medida_pronto/ensaio3/ensaio.rc ] && cat logs/O121/medida_pronto/ensaio3/ensaio.rc; exit 0` |
+| 16:08:08 | Bash | Espera única: acorda no próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 16:03:04 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py; [ -s logs/O121/medida_pronto/ensaio3/ensaio.rc ] && cat logs/O121/medida_pronto/ensaio3/ensaio.rc; exit 0` |
 | 16:03:04 | Bash | Espera única: acorda no próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 15:59:24 | Bash |  | `cd /home/ronald/saas-hasner; cat > logs/O121/pouso_j3/msg.txt <<'EOF' O121: gerar o TXT nao fecha mais o mes para a correcao avulsa do admin (fatia 1/3) Para o admin: em mes com TXT gerado e nao trancado voltam a valer, um dia e uma pessoa por vez, Trabalhou, Trocar tipo, a hora respondida (validar, corrigir, devolver e encerrar), aprovar justificativa e saida informada, revisar par relampago, fer ...` |
