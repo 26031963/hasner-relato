@@ -1,7 +1,93 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 00:10** · publicado em **22/12/2026 00:13** (UTC-3)
+> Ultima resposta processada: **22/12/2026 00:27** · publicado em **22/12/2026 00:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 00:27 · sessao 2ae9fcf6af8d · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: aplicar o encerramento previsto pelo LACO | onde: app/ponto/services/vigia_pareador_celula.py:99
+
+## 1. Cumprimento da decisão
+
+O diff fornecido cumpre o recorte literal de x_6. Conserva disputa e vigia, retira a grade e recompõe suas catracas. `app/chamados/services/disputa_emissao.py:786`, `app/ponto/services/vigia_pareador_celula.py:37`, `app/ponto/tests/test_contract_no_batida_date.py:234`.
+
+| Bloqueio da ga2 | Destino |
+|---|---|
+| B1 — autoridade da sobra | Retirado por decisão escrita. Dívida da grade preservada em `app/escala/utils.py:1969`. |
+| B2 — mutantes | M_disputa executado. M_sobra e M_reconc saíram junto com a grade. `x_4_placar.txt:5`, `x_6_decisao_laco.md`, seção 3. |
+| B3 — impacto da grade | O caminho de alteração foi retirado. DIFF efetivo das competências 10–12 [nao verificado]. |
+
+A redução, entretanto, deixou uma incompatibilidade entre o vigia e a grade restaurada.
+
+## 2. Disputa — confere
+
+- O fechamento, as bordas, a virada e o dia vêm de `turnos_do_colab`. O limite legado de 26 horas permanece como condição da cobrança. `app/chamados/services/disputa_emissao.py:804-824`.
+- A saída genuinamente órfã conserva a cobrança, mesmo diante de outro plantão fechado na virada. `app/chamados/services/disputa_emissao.py:806-813`.
+- Deixa de ser elegível o falso órfão do plantão fechado com ambas as marcas na madrugada. Volta a ser elegível o órfão do dia seguinte anteriormente absolvido pelo plantão da véspera. `app/chamados/tests/test_cross_meianoite_nucleo.py:94-112`.
+
+O efeito direto é sobre a elegibilidade para perguntas e repasses de chamados. Identidades e quantidades de colaboradores afetados em produção [nao verificado]. `app/chamados/services/disputa_emissao.py:1228-1256`.
+
+## 3. Vigia — bloqueante
+
+O mapa julgado continua com um escritor, `_dia_das_batidas_puro`. O vigia recebe corretamente `t.data_turno`. `app/ponto/turnos.py:3105-3114`, `app/ponto/services/vigia_pareador_celula.py:86-90`.
+
+**A ata ainda pode guardar a órfã na data civil.** A grade restaurada publica marcas não consumidas nessa data, e o cartório transcreve suas órfãs para a ata. `app/escala/utils.py:1965-1985`, `app/ponto/services/cartorio.py:778-787`.
+
+O caso anteriormente coberto pelo teste de banco demonstra a regressão: [nao verificado]
+
+- Turno fechado em D, E 22:00 e S 06:10 de D+1.
+- Marco final apagado na ata de D, saída órfã na ata de D+1.
+- Com ambos os dias na competência, a ga5 deixa de contabilizar a discordância e pode devolver `cego=0`. `app/ponto/services/vigia_pareador_celula.py:75-101`.
+
+A testemunha anterior foi modificada para guardar a órfã diretamente em D. O novo teste de memória chega a exigir lista vazia quando ela permanece em D+1. `app/ponto/tests/test_vigia_pareador_celula.py:41-44,108-116`.
+
+É regressão no caminho da própria fatia, bloqueante pelo PRINCÍPIO. `CLAUDE.md:162-167`. Quantidade de alarmes efetivamente perdidos em produção [nao verificado].
+
+## 4. Catracas e testes [nao verificado]
+
+As baixas estruturais da disputa são honestas. O registro J da grade e suas cinco ocorrências B1 foram preservados. `app/ponto/tests/test_contract_no_batida_date.py:234,427`, `app/core/tests/test_medida_turno_do_par.py:134-135,269`.
+
+| Medida | Origem | ga5 |
+|---|---:|---:|
+| J | 30 | 28 |
+| B1 | 44 | 43 |
+| Derivações | 47 | 46 |
+| Ocorrências | 99 | 97 |
+| Pareadores | 9 | 9 |
+
+Medições reportadas em x_2, compatíveis com os registros da cópia. `app/core/tests/test_medida_turno_do_par.py:134-135`.
+
+- **M_disputa** morreu pelos motivos corretos, nas três testemunhas de cobrança. `app/chamados/tests/test_cross_meianoite_nucleo.py:85,98,111`.
+- **M_vigia** morreu pela mudança de localização da órfã, mas suas testemunhas certificam uma ata cuja localização a grade restaurada ainda não garante. `app/ponto/tests/test_vigia_pareador_celula.py:40,116`.
+
+O afrouxamento encontrado é semântico, na inversão da testemunha anterior do vigia. Nenhuma outra asserção antiga foi removida no diff fornecido. `app/ponto/tests/test_vigia_pareador_celula.py:108-116`.
+
+A inteira fornecida registra 21.161 testes e zero vermelhos. `x_5_volta.txt:1`. [nao verificado]
+
+## 5. Dinheiro e contraexemplo
+
+A restauração byte a byte de `escala/utils.py` é declarada em x_2 e compatível com x_1. A comparação binária independente com a origem fica [nao verificado], pois a cópia disponível não contém o histórico Git.
+
+O diff não apresenta alteração direta de cálculo ou exportação. A disputa altera intencionalmente o conjunto de pendências elegíveis à gravação de perguntas. `app/chamados/services/disputa_emissao.py:1228-1289`.
+
+**Contraexemplo adicional por inspeção** — 12x36, previsão 19:00–07:00, entrada em D às 15:00 e saída em D+1 às 10:30. O par pode fechar dentro do teto de 26 horas pela exceção L-084, enquanto ambas as pontas ficam fora do envelope da grade. A saída pode permanecer órfã em D+1, pois a reconciliação também preserva a guarda das duas pontas distantes. O vigia novo perde essa borda. `app/ponto/turnos.py:1439-1452`, `app/escala/utils.py:665-670,1969,2144`, `app/ponto/services/vigia_pareador_celula.py:99`. Execução desse cenário [nao verificado].
+
+Impacto efetivo em dinheiro, competência exportada e registros de produção [nao verificado].
+
+## 6. Junção com gb3
+
+As baixas precisam ser acumuladas nos dois registros compartilhados. `app/ponto/tests/test_contract_no_batida_date.py:427`, `app/core/tests/test_medida_turno_do_par.py:134-135`.
+
+O saldo J esperado, considerando as três baixas autorizadas do grupo (b), é **30 − 2 − 3 = 25**. `app/docs/RELATO.md:6`, `app/docs/CORTES.md:931`.
+
+O diff de `e703104b3` não está disponível no material fornecido. Conflito textual efetivo e números combinados de B1, derivações e ocorrências [nao verificado].
+
+## Destino
+
+- **Bloqueio 1** — regressão do vigia sobre atas publicadas pela grade ainda vigente. `app/ponto/services/vigia_pareador_celula.py:99`.
+- **Fila 1** — dívida já nomeada da grade por turno, incluindo as duas testemunhas de tela. `app/ponto/tests/test_contract_no_batida_date.py:234`.
+
+Aplica-se o encerramento determinado em x_6, seção 3, diante do bloqueio do saldo reduzido.
 
 ## 22/12 00:10 · sessao f8d68256c4a3 · O121 · construtor · origem=Code
 
@@ -3037,414 +3123,4 @@ A sequência é compatível com a lei viva, observadas as seguintes condições:
 
 Os 26 pares colaborador-mês sem fechamento, a certificação efetiva da inteira, o resultado do novo opus e a contagem pós-recálculo permanecem [nao verificado].
 
-## 21/12 22:53 · sessao dd255037cc20 · O121 · construtor · origem=Code
-
-RESUMO: vermelho | proximo: Code executa RED, recorte e mutantes | onde: app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:135
-
-## Entrega t2
-
-**Folga genérica avulsa pelo chat construída**, da oferta à confirmação, com relavra da célula e do mensal no ato. A autorização alcança somente o dia declarado e utiliza a composição existente dos três fechos. `app/ponto/services/declarar_dia.py:98`, `app/escala/folgas.py:300`, `app/ponto/portas/celula.py:271`
-
-O caso de origem possui agora duas variantes pelas views existentes, Plano de Folgas e declaração genérica. Ambas exigem a inclusão das pessoas no segundo TXT e a integridade do primeiro. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:132`, `:135`, `:167`
-
-### RED e controles
-
-- A folga genérica deve relavrar célula, mensal e DiaPago antes dos callbacks. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:149`
-- Tranca, holerite publicado e guarda, inclusive quando surgem entre prévia e confirmação. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:212`, `:218`, `:228`
-- Proteção do horizonte automático, lote e aceite sem autorização avulsa. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:235`, `:255`, `:272`
-
-Os 65 testes locais sem banco passaram. O ensaio adicional das funções extraídas da BASE e da cópia, com I/O dublado, reproduziu a diferença na relavra e nas recusas. `app/ponto/tests/test_resolver_f1a.py:460`, `app/chamados/tests/test_e3_c8b_sem_banco.py:480`, `app/escala/folgas.py:300`
-
-A execução dos REDs com banco, dos mutantes, a identidade dos 959 dias e a certificação do Code permanecem [nao verificado].
-
-### Portas pendentes
-
-Pare na primeira porta concluída, conforme D12.
-
-- Calendário. A opção padrão e o botão de confirmação estão incondicionais em template fora de ARQUIVOS. Completar oferta e escrita exige resolver esse alcance. `app/templates/colaboradores/partials/painel_vinculo.html:200`, `app/colaboradores/views.py:220`
-- Demais ações do Resolver. `app/ponto/services/veredito_celula.py:263`
-- Central, inclusive aceite avulso de folga. A entrada compartilhada precisa declarar explicitamente o ato. `app/chamados/services/acoes_disputa.py:19`
-- Vínculo, revisão de par relâmpago e cobrança humana. `app/colaboradores/services/vinculo.py:199`, `app/ponto/services/par_relampago_na_lista.py:323`, `app/ponto/services/cartorio.py:1430`
-
-Troca, permuta e a autorização histórica do Plano de Folgas seguem o recorte D9/D10. `app/ponto/portas/celula.py:862`, `app/escala/folgas.py:409`
-
-## Comando do recorte para o Code
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python manage.py test \
-  ponto.tests.test_o121_gerar_txt_nao_fecha \
-  ponto.tests.test_declarar_dia \
-  core.tests.test_ia_declarar_dia \
-  chamados.tests.test_o199_aceite_de_folga_decide_o_dia \
-  escala.tests.test_f3_beco1_cadastro_entrou \
-  escala.tests.test_folga_alcanca_o_dia \
-  ponto.tests.test_hx_regen_nao_toca_exportado \
-  ponto.tests.test_kaua_feriado_pela_tela \
-  ponto.tests.test_resolver_f1a \
-  chamados.tests.test_e3_c8b_sem_banco \
-  chamados.tests.test_bug_par_sem_banco \
-  chamados.tests.test_bug_par_volta \
-  chamados.tests.test_bug_par_projetado \
-  chamados.tests.test_e4c_f5_c4_red \
-  ponto.tests.test_saida_noturna_c48_sem_banco
-```
-
-LEI-AKITA: origem=app/ponto/services/declarar_dia.py:195, testemunha=app/ponto/services/fechamento.py:2007, RED=app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:135, quem-mais-le=app/escala/folgas.py:263 e app/chamados/services/validacao.py:516, juizes novos=0, padrao=Single Writer Principle
-
-## Mutantes isolados — t1 e t2
-
-Cada bloco é um diff independente sobre a cópia entregue. A mordida indicada é a esperada, pendente da execução pelo Code.
-
-### M1 — Recolocar K6 no Resolver
-
-Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:460`.
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -274,5 +274,5 @@
-             if motivo:
-                 return False, motivo
--        elif colaborador.empresa_id is not None:
-+        if colaborador.empresa_id is not None:
-             _, fim = janela_atual(data, colaborador.empresa)
-             if competencia_entregue(colaborador.empresa_id, fim.month, fim.year):
-```
-
-### M2 — Conservar veto K6 na validação
-
-Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:460`.
-
-```diff
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -815,5 +815,5 @@
-             return _aceitar_a_folga(perg, autor, request, ato_humano=ato_humano)
-         # A guarda K6 das metades de intervalo usa o dia da principal.
--        _entregue = entrega_que_barra_a_validacao(perg, ato_humano=ato_humano)
-+        _entregue = entrega_que_barra_a_validacao(perg)
-         if _entregue:
-             return _recusa_da_entrega(_entregue, perg, autor)
-```
-
-### M3 — Liberar validação e barrar materialização
-
-Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:460`.
-
-```diff
---- a/app/chamados/services/materializacao.py
-+++ b/app/chamados/services/materializacao.py
-@@ -2155,5 +2155,5 @@
- 
-     # A metade de intervalo em competência entregue fica como estava antes de qualquer carimbo.
--    _entregue = _competencia_que_barra(disputa.colaborador, perguntas=(p,), somente_entregue=True, ato_humano=ato_humano)
-+    _entregue = _competencia_que_barra(disputa.colaborador, perguntas=(p,), somente_entregue=True)
-     if _entregue:
-         erros.append('Pergunta #%s: %s' % (p.pk, _entregue))
-```
-
-### M4 — Ocultar Validar depois do TXT
-
-Mordida esperada na oferta em `app/ponto/tests/test_resolver_f1a.py:460`.
-
-```diff
---- a/app/colaboradores/services/calendario.py
-+++ b/app/colaboradores/services/calendario.py
-@@ -124,5 +124,5 @@
-             opcao['motivo'] = 'Aguardando resposta do colaborador.'
-         else:
--            aplicacao = estado_aplicacao_pergunta(p.disputa, p, ato_humano=True) or {}
-+            aplicacao = estado_aplicacao_pergunta(p.disputa, p) or {}
-             valida = any(a['acao'] == VALIDAR and a['de'] == ADMIN for a in marco['acoes'])
-             aplicavel = aplicacao.get('estado') in ('aplicavel', 'ja_satisfeita')
-```
-
-### M5 — Conservar K6 na carga da tarefa humana
-
-Mordida esperada em `app/chamados/tests/test_e3_c8b_sem_banco.py:480`.
-
-```diff
---- a/app/chamados/services/tarefa_do_dia.py
-+++ b/app/chamados/services/tarefa_do_dia.py
-@@ -610,5 +610,5 @@
- 
-         def _ler_exportadas(self, pares):
--            if self._ato_humano:
-+            if False:
-                 from ponto.services.fechamento import motivo_que_barra_ato_humano
-                 return {(c.pk, dia) for c, dia in pares if motivo_que_barra_ato_humano(c, dia)}
-```
-
-### M6 — Conservar F6 no escritor de batida
-
-Mordida esperada no contrato da chamada do escritor em `app/ponto/tests/test_resolver_f1a.py:460`.
-
-```diff
---- a/app/chamados/services/materializacao.py
-+++ b/app/chamados/services/materializacao.py
-@@ -1717,5 +1717,5 @@
-             # A opção controla exclusivamente F6 no escritor da batida. O ato
-             # individual já conferiu os três fechos também no dia civil acima.
--            fato_de_chao=ato_humano,
-+            fato_de_chao=False,
-             data_turno=_dia_de_turno_da_pergunta(p),
-             aprovada=True,
-```
-
-### M7 — Suprimir julgamento da célula após validar
-
-Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:460`.
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -328,5 +328,4 @@
-             if ato_humano and resultado['ok']:
-                 from ponto.services.cartorio import julgar_celula
--                julgar_celula(colaborador, data, apply_=True, forcar=True, ato_humano=True)
-                 _, fim = janela_atual(data, colaborador.empresa)
-                 if competencia_entregue(colaborador.empresa_id, fim.month, fim.year):
-```
-
-### M8 — Suprimir mensal após validar
-
-Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:460`.
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -332,6 +332,5 @@
-                 if competencia_entregue(colaborador.empresa_id, fim.month, fim.year):
-                     from ponto.services.fechamento import recalcular_por_evento
--                    recalcular_por_evento(colaborador, data, motivo='resposta validada #%s' % p.pk,
--                                          ato_humano=True)
-+                    pass
-             return resultado['ok'], ' '.join(resultado['erros']) or resultado['msg']
-         if acao not in ('aprovar_justificativa', 'materializar_saida'):
-```
-
-### M9 — Suprimir retrato do DiaPago
-
-Mordida esperada em `app/ponto/tests/test_resolver_f1a.py:460`.
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2253,5 +2253,4 @@
-             from ponto.services.dia_pago import retratar_exportada
-             no_atomic_do_ato = True
--            apos_lavra = retratar_exportada
- 
-     if no_atomic_do_ato:
-```
-
-### M10 — Dispensar tranca
-
-Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:212`.
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2015,5 +2015,5 @@
-     empresa_id = colaborador.empresa_id
-     if competencia_trancada(empresa_id, mes, ano):
--        return 'Competência %02d/%s trancada.' % (mes, ano)
-+        return ''
-     if 'holerite' in competencia_fechada_para_celula(empresa_id, mes, ano, colaborador.pk, fontes=True):
-         return 'Competência %02d/%s com holerite publicado do colaborador.' % (mes, ano) [nao verificado]
-```
-
-### M11 — Dispensar holerite próprio
-
-Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:218`.
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2017,5 +2017,5 @@
-         return 'Competência %02d/%s trancada.' % (mes, ano)
-     if 'holerite' in competencia_fechada_para_celula(empresa_id, mes, ano, colaborador.pk, fontes=True):
--        return 'Competência %02d/%s com holerite publicado do colaborador.' % (mes, ano) [nao verificado]
-+        return ''
-     if empresa_id and empresas_com_competencia_guardada(mes, ano, empresa_id=empresa_id):
-         return 'Competência %02d/%s protegida pela GUARDA_COMPETENCIA.' % (mes, ano)
-```
-
-### M12 — Dispensar GUARDA_COMPETENCIA
-
-Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:228`.
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2019,5 +2019,5 @@
-         return 'Competência %02d/%s com holerite publicado do colaborador.' % (mes, ano) [nao verificado]
-     if empresa_id and empresas_com_competencia_guardada(mes, ano, empresa_id=empresa_id):
--        return 'Competência %02d/%s protegida pela GUARDA_COMPETENCIA.' % (mes, ano)
-+        return ''
-     return ''
- 
-```
-
-### M13 — Recolocar a guarda antiga na escrita do feriado
-
-Mordida esperada em `app/ponto/tests/test_kaua_feriado_pela_tela.py:224`.
-
-```diff
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -3702,5 +3702,5 @@
-     barrados = []
-     r = editar_dia(colab, data, True, autor=request.user, motivo='feriado vira dia de trabalho: %s' % motivo,
--                   barrados=barrados, agora=agora, so_se_folga=True, ato_humano=True)
-+                   barrados=barrados, agora=agora, so_se_folga=True)
-     if r == 'editada':
-         return resposta_acao(request, tipo='sucesso', volta_padrao=volta_padrao,
-```
-
-### M14 — Oferecer o feriado quando barrado
-
-Mordida esperada em `app/ponto/tests/test_kaua_feriado_pela_tela.py:322`.
-
-```diff
---- a/app/colaboradores/services/calendario.py
-+++ b/app/colaboradores/services/calendario.py
-@@ -843,5 +843,5 @@
-         if feriado_em_folga:
-             from ponto.services.fechamento import motivo_que_barra_ato_humano
--            veto_feriado = motivo_que_barra_ato_humano(colaborador, data)
-+            veto_feriado = ""
-         dias.append({
-             'data': data,
-```
-
-### M15 — Conservar a barreira da célula após declarar folga
-
-Mordida esperada no caso de origem em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:135`.
-
-```diff
---- a/app/escala/folgas.py
-+++ b/app/escala/folgas.py
-@@ -308,5 +308,5 @@
-             n = regenerar_celulas_vinculo(
-                 ec, desde, desde, autor=autor, motivo=_motivo, hoje=hoje,
--                barrados=barrados, rejulgar=(desde,), estender_horizonte=False, ato_humano=True)
-+                barrados=barrados, rejulgar=(desde,), estender_horizonte=False)
-             if barrados:
-                 raise ValueError('; '.join(b['texto'] for b in barrados))
-```
-
-### M16 — Suprimir efeito mensal da relavra da folga
-
-Mordida esperada nas asserções anteriores aos callbacks em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:149`.
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -485,5 +485,5 @@
-     # (`editar_dia`), num sitio so (`_o_chao_do_dia_mudou`, logo abaixo desta funcao).
-     _o_chao_do_dia_mudou(ec.colaborador, _tocadas, hoje=hoje,
--                         recalculo=recalculo and not recalculo_no_outbox, julgados=julgados,
-+                         recalculo=recalculo and not recalculo_no_outbox and not ato_humano, julgados=julgados,
-                          apos_julgar=apos_julgar, ja_julgados=_dias_julgados,
-                          recalculo_no_outbox=recalculo_no_outbox,
-```
-
-### M17 — Liberar lote de declarações
-
-Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:255`.
-
-```diff
---- a/app/ponto/services/declarar_dia.py
-+++ b/app/ponto/services/declarar_dia.py
-@@ -112,5 +112,5 @@
-         if veto:
-             return veto
--        if not ato_humano:
-+        if False:
-             mes, ano = competencia_do_fato(colaborador, data)
-             if competencia_entregue(colaborador.empresa_id, mes, ano):
-```
-
-### M18 — Liberar K6 no lote e passivo do intervalo
-
-Mordida esperada no controle do lote em `app/ponto/tests/test_resolver_f1a.py:460` e no passivo em `app/chamados/tests/test_bug_par_volta.py:582`.
-
-```diff
---- a/app/chamados/services/materializacao.py
-+++ b/app/chamados/services/materializacao.py
-@@ -883,5 +883,5 @@
-     # CORTE-BUG-PAR-FORA163: K6 usa o DIA DO FATO, nunca o instante overnight (`competencia_do_fato`).
-     for p in perguntas:
--        if ato_humano and p is not None:
-+        if p is not None:
-             if p.data_evento is None:
-                 return BLOQUEADA_SEM_DIA_DO_FATO, 'Pergunta #%s sem dia do fato; nada gravado' % p.pk
-```
-
-### M19 — Admitir autor como autorização para regenerar exportada
-
-Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:255` e `app/ponto/tests/test_hx_regen_nao_toca_exportado.py:68`.
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -249,5 +249,5 @@
-     # trilha de cada celula reescrita -- quem for ler o passado daqui a um ano
-     # encontra a razao junto com o ato, nao num chat.
--    if apesar_da_lavra or ato_humano:
-+    if apesar_da_lavra or ato_humano or autor is not None:
-         _exp = []
-     else:
-```
-
-### M20 — Estender autorização ao dia seguinte
-
-Mordida esperada na comparação da célula vizinha em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:235`.
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -178,4 +178,6 @@
-                        or not transaction.get_connection().in_atomic_block):
-         raise ValueError('A relavra avulsa exige o único dia do ato, no atomic do escritor.')
-+    if ato_humano:
-+        ate += datetime.timedelta(days=1)
-     # VINCULO SEM VIGENCIA DECLARADA NAO SE REGENERA (E4-REGENERAR-VINCULO-SEM-VIGENCIA = (b), aval Ronald
-     # 25/10 17:2x). Desativado SEM `data_fim` nao diz ate quando valeu; regenera-lo pela vigencia da juiza
-```
-
-### M21 — Sobrescrever a fotografia anterior
-
-Mordida esperada na comparação do PK, conteúdo e hash em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:167`.
-
-```diff
---- a/app/folha/models.py
-+++ b/app/folha/models.py
-@@ -180,4 +180,5 @@
-         # do TXT (consulta futura / regerar copia identica). reexportacao=True
-         # marca as geradas apos a primeira da competencia.
-+        cls.objects.filter(empresa=empresa, mes=mes, ano=ano).update(conteudo=conteudo, hash_sha256=hash_novo)
-         obj = cls.objects.create(
-             empresa=empresa, mes=mes, ano=ano,
-```
-
-### M22 — Estender a autorização avulsa ao aceite compartilhado
-
-Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:272`.
-
-```diff
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -813,5 +813,5 @@
-         # O199: o aceite de folga decide o dia pela porta própria.
-         if _e_aceite_de_folga(perg):
--            return _aceitar_a_folga(perg, autor, request, ato_humano=ato_humano)
-+            return _aceitar_a_folga(perg, autor, request, ato_humano=True)
-         # A guarda K6 das metades de intervalo usa o dia da principal.
-         _entregue = entrega_que_barra_a_validacao(perg, ato_humano=ato_humano)
-```
-
-A mutação dos integrantes nominais das listas fechadas 163, 75 e 84 depende dos manifestos de produção, ausentes do dado fornecido. [nao verificado]
-
-_6328 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6329 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
