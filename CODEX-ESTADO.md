@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 02:02** · publicado em **22/12/2026 02:02** (UTC-3)
+> Ultima resposta processada: **22/12/2026 02:03** · publicado em **22/12/2026 02:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 02:03 · sessao 3a80615854de · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: usar a mesma leitura de carga para autorizar e registrar a largada, e fechar a abertura do r.rc | onde: x_6_lancador_novo.sh.txt:6-7,13,18
+
+**1. Desvios de x_8, seção 2**
+
+- **Carga na largada — pendente.** `vazia` lê `/proc/loadavg` pelo `awk`; `bateria` faz outra leitura pelo `cut`. A primeira pode autorizar carga abaixo de 5 e a segunda registrar carga igual ou superior a 5. `x_6_lancador_novo.sh.txt:13,18`
+- **Identidade da árvore — resolvido.** `igual` é chamado antes de cada rodada e retorna 70 se a conferência falhar. `x_6_lancador_novo.sh.txt:9,18,35`
+- **RELATO e PAREI ! — conduta.** Os registros necessários são produzidos pelo lançador. Cumprimento pela sessão [nao verificado]. `x_6_lancador_novo.sh.txt:31-36`
+- **Exclusividade entre relances — conduta.** Cumprimento pela sessão [nao verificado]. `x_4_vm_so_minha.sh.txt:19; x_1_aval.txt:6`
+- **Demais itens — verdes.** Classificação dos tempos, parada por mktemp, rc 1 e terceira queda do mesmo selo preservadas. `x_6_lancador_novo.sh.txt:28-32; bin/suite_impacto_host.sh:37-60`
+
+**2. Segurança do encerramento**
+
+- **Verde falso dos selos:** nenhum caminho novo identificado. O marcador verde e a identidade final continuam exigidos. `x_6_lancador_novo.sh.txt:35-36` [nao verificado]
+- **Laço sem espera:** nenhum identificado. As esperas de 10 s permanecem. A espera indefinida pela VM é autorizada. `x_6_lancador_novo.sh.txt:21-23; x_1_aval.txt:3`
+- **Saída sem r.rc:** o `cd` agora está protegido. Ainda existe uma janela entre mover o veredito antigo e instalar o trap. Se o `mv` falhar, o trap também pode aceitar o veredito antigo. `x_6_lancador_novo.sh.txt:6-8`
+
+Execução efetiva e pouso [nao verificado]. [nao verificado]
 
 ## 22/12 02:02 · sessao 5cd3aa89631a · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -2538,24 +2558,4 @@ O laudo x9 não corresponde integralmente à cópia. As provas PK72/83 mencionad
 
 Sonda, referências dos leitores e especificações dos REDs encaminhadas ao agente principal. Nenhum arquivo alterado. Nenhuma execução de sonda ou teste. Houve truncamento de uma saída de leitura, exigindo recuperação de trechos não apresentados, e uma janela inicial de 133 linhas. [nao verificado]
 
-## 22/12 01:10 · sessao 3f3b21834a53 · - · - · origem=Ronald (tmux)
-
-Cinco lugares confirmados, com as mesmas expressões civis dos anexos.
-
-| Lugar | Veredito |
-|---|---|
-| `credito_parcial.py:77` | Trocar pela leitura do mapa, após fechamento e contrato de ausência de dia. |
-| `dia_pago.py:132` | Trocar fallback, preservando mensal já apurado e declarando cobertura diária incompleta. |
-| `fechamento.py:253` | Trocar pertencimento à fatia, preservando a geometria física de `:255`, expressamente P no registro. |
-| `fechamento.py:1031` | Descobrir dias órfãos pelo mapa do juiz. |
-| `fechamento.py:1077` | Apropriar somente períodos pertencentes ao alvo órfão, usando o mapa do resultado dessa passada. |
-
-O mapa do motor agora está em `app/ponto/motor_calculo_v2.py:318,3076`. O fechamento adquiriu contexto por período de FT e dois julgamentos de borda para troca de vínculo. São mudanças relevantes nos contratos antigos de `app/ponto/services/fechamento.py:350-446,1224-1242`.
-
-O corte vigente impede que dia desconhecido derrube mensal ou retenha TXT (`app/docs/CORTES.md:934`). A quantia financeira quando falta o próprio insumo de dia para classificar FT, usar crédito ou decidir inclusão de período órfão permanece sem resposta escrita identificada. A contagem sai da sonda.
-
-O121 compartilha `fechamento.py`, com conflito de significado pela guarda e pelo ciclo mensal, conforme x_2. Sobreposição textual direta nos cinco lugares [nao verificado].
-
-As âncoras, leitores, casos discriminantes e contratos para instrumentação de leitura foram enviados ao agente principal. Nenhum arquivo alterado. Sonda e testes não executados. [nao verificado]
-
-_6359 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6360 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
