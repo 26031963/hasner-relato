@@ -1,7 +1,293 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 21:42** · publicado em **21/12/2026 21:42** (UTC-3)
+> Ultima resposta processada: **21/12/2026 21:44** · publicado em **21/12/2026 21:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 21:44 · sessao 1a9696160814 · REV1-REVERSAO-11-12 · leitura · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: conferir as duas fotos antes do primeiro apply | onde: bin/snapshot_o263_comp10.py:124-154
+
+Roteiro para execução pela sessão. Os comandos abaixo ficam como texto. O estado de produção, os pousos e os resultados das sondas estão [nao verificado].
+
+## 0. Condições de entrada
+
+INTERVALO pousa primeiro, REV1 em pouso próprio depois. Antes do pouso da REV1, conferir a condição para aproveitar a bateria de host anterior. (`x_1_aval_2050.txt:4-5`, anexo fornecido.) [nao verificado]
+
+```bash
+git diff --exit-code 2bd2ef330 main -- bin/ .claude/ CLAUDE.md
+```
+
+Registrar o resultado no RELATO. Diferença encontrada exige retorno ao Ronald antes de outra bateria. (`x_1_aval_2050.txt:4`.)
+
+## 1. Foto das competências 11 e 12
+
+No host de produção, preparar os instrumentos no container Django. (`bin/snapshot_o263_comp10.py:4-6`, `bin/gerar_mapa_juizes.py:5-6`.)
+
+```bash
+docker cp bin/snapshot_o263_comp10.py saas_core:/tmp/snapshot_o263_comp10.py
+docker cp bin/restore_o263_comp10.py saas_core:/tmp/restore_o263_comp10.py
+
+docker exec -e PYTHONPATH=/app -e DJANGO_SETTINGS_MODULE=config.settings.saas \
+  saas_core python /tmp/snapshot_o263_comp10.py --schema juliani --mes 11 --ano 2026
+
+docker exec -e PYTHONPATH=/app -e DJANGO_SETTINGS_MODULE=config.settings.saas \
+  saas_core python /tmp/snapshot_o263_comp10.py --schema juliani --mes 12 --ano 2026
+```
+
+- Grava `/app/logs/reversao_o263_juliani_comp11_2026.json` e `/app/logs/reversao_o263_juliani_comp12_2026.json`. (`bin/snapshot_o263_comp10.py:19,70-73`)
+- Recusa competência inválida, banco diferente de `saas_hasner`, schema inválido, competência na guarda, empresa inválida, alvo sem colaboradores e sobrescrita de foto existente. (`bin/snapshot_o263_comp10.py:29-67,111-139,150-154`)
+- Imprime SHA256, bytes, alvo por empresa, marcos de exportação/tranca, comando do recálculo com IDs congelados, quantidade de mensais, colaboradores sem mensal e diários motor+oráculo. (`bin/snapshot_o263_comp10.py:173-202`)
+
+**Achado:** a foto pode ter colaboradores e zero mensais ou diários. A impressão existente contabiliza o conteúdo da própria foto. Falta a conferência independente exigida pelo aval. (`bin/snapshot_o263_comp10.py:137-149,201-202`, `x_1_aval_2050.txt:3`.)
+
+## 2. Conferência obrigatória das duas fotos
+
+A sonda monta `/app/logs` em tmpfs próprio e recebe um único arquivo Python. A foto do container vivo precisa chegar como conteúdo desse arquivo. (`bin/sonda_leitura.sh:203,214-240`.)
+
+Comandos futuros no host, usando diretório privado e o corpo Python apresentado abaixo. (`bin/sonda_leitura.sh:71-88,214-240`.)
+
+```bash
+umask 077
+dir=logs/REV1-REVERSAO-11-12
+mkdir -p "$dir"
+
+for m in 11 12; do
+  docker cp "saas_core:/app/logs/reversao_o263_juliani_comp${m}_2026.json" \
+    "$dir/foto${m}.json"
+  sha256sum "$dir/foto${m}.json"
+done
+```
+
+Conferir cada SHA256 com a respectiva linha `SNAPSHOT`. (`bin/snapshot_o263_comp10.py:199`.)
+
+**Texto de `corpo_confere.py`**. Reutiliza a serialização da REV1, o universo oficial e as duas versões de DiaPago. Compara contagens, identidades e conteúdo das linhas numa transação consistente de leitura. (`bin/snapshot_o263_comp10.py:76-108,124-149`.)
+
+```python
+import base64
+import json
+import types
+from collections import Counter
+from django.db import connection, transaction
+from ponto.services.fechamento import universo_da_competencia
+
+n = (0, 0, 0)
+iguais = False
+
+try:
+    foto = json.loads(base64.b64decode(FOTO_B64, validate=True))
+    snap = types.ModuleType("snapshot_o263_comp10")
+    exec(compile(base64.b64decode(SNAPSHOT_B64, validate=True),
+                 "snapshot_o263_comp10.py", "exec"), snap.__dict__)
+
+    alvo = foto["alvo"]
+    ids = [r["colaborador_id"] for r in alvo]
+    esperado = (len(alvo), len(foto["fechamento_mensal"]),
+                len(foto["dia_pago"]))
+
+    with transaction.atomic():
+        with connection.cursor() as cur:
+            cur.execute(
+                "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+            )
+            cur.execute("SELECT current_database(), current_schema()")
+            ambiente = tuple(cur.fetchone())
+
+        universo = universo_da_competencia(MES, 2026, foto["empresa"])
+        atual = list(universo.order_by("pk").values_list("pk", "empresa_id"))
+        fm, dp = snap.estado(MES, 2026, ids)
+        n = (len(atual), len(fm), len(dp))
+
+    def linhas(registros):
+        return Counter(json.dumps(r, sort_keys=True) for r in registros)
+
+    iguais = (
+        foto["formato"] == 2
+        and foto["competencia"] == f"{MES:02d}/2026"
+        and ambiente == ("saas_hasner", "juliani")
+        and ambiente == (foto["banco"], foto["tenant"])
+        and atual == [(r["colaborador_id"], r["empresa_id"]) for r in alvo]
+        and all(x > 0 for x in n)
+        and n == esperado
+        and linhas(fm) == linhas(foto["fechamento_mensal"])
+        and linhas(dp) == linhas(foto["dia_pago"])
+    )
+    print("FOTO", esperado, "BANCO", n)
+
+except Exception as exc:
+    print("FOTO-ERRO", type(exc).__name__)
+
+print(f'FOTO-CONFERE comp={MES} colabs={n[0]} mensais={n[1]} '
+      f'diarios={n[2]} iguais={"sim" if iguais else "nao"}')
+
+if not iguais:
+    raise SystemExit(1)
+```
+
+Montagem e execução pela porta existente, sem `--sombra`. A inclusão do código do snapshot permite reutilizar `estado()` dentro do container da sonda. (`bin/snapshot_o263_comp10.py:97-108,205-206`, `bin/sonda_leitura.sh:56-59,235-240`.)
+
+```bash
+for m in 11 12; do
+  {
+    printf 'MES = %s\nFOTO_B64 = "' "$m"
+    base64 -w0 "$dir/foto${m}.json"
+    printf '"\nSNAPSHOT_B64 = "'
+    base64 -w0 bin/snapshot_o263_comp10.py
+    printf '"\n'
+    cat "$dir/corpo_confere.py"
+  } > "$dir/confere${m}.py"
+
+  bin/sonda_leitura.sh "$dir/confere${m}.py" || break
+done
+```
+
+**Portão do Ronald `!`**. Exigir as duas linhas `FOTO-CONFERE`, cada uma com três contagens positivas e `iguais=sim`. Qualquer falha significa `PAREI ! REV1-REVERSAO-11-12` antes de recalcular qualquer uma das competências. (`x_1_aval_2050.txt:3`.) Script ainda sem ensaio de execução [nao verificado].
+
+## 3. Recálculo oficial
+
+Usar exatamente os IDs impressos em `Escopo do recálculo` de cada foto. (`bin/snapshot_o263_comp10.py:180-188`.)
+
+```bash
+docker exec saas_core python manage.py tenant_command recalcular_fechamento \
+  --schema juliani --mes 11 --ano 2026 --colabs '<CSV da foto 11>' --apply
+
+docker exec saas_core python manage.py tenant_command recalcular_fechamento \
+  --schema juliani --mes 12 --ano 2026 --colabs '<CSV da foto 12>' --apply
+```
+
+A porta CLI chama o escritor oficial. Sem `--apply`, lê os totais existentes. (`app/ponto/management/commands/recalcular_fechamento.py:77-98,110-133`.)
+
+| Trava ou insumo | Comportamento |
+|---|---|
+| `GUARDA_COMPETENCIA` | Contém 09/2026. Barra o caminho genérico na competência guardada e exportada. Alteração exige `!`. (`app/ponto/services/fechamento.py:39-55,774-775,850-854`) |
+| Exportada | Fora da guarda, o serviço permite recálculo e publica a diferença ao DP. Exige DIFF prévio publicado para ato de frota. (`app/ponto/services/fechamento.py:698-717,754-765,1547-1548`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`) |
+| Aprovações de HE | Decisões vigentes e recusas do sistema alimentam o motor. (`app/ponto/motor_calculo_v2.py:1570-1592`) |
+| Edição do DP | Célula editada é insumo. O mensal oficial preserva status, aprovação e observação, atualizando os campos calculados. (`app/ponto/portas/celula.py:53-55`, `app/ponto/services/fechamento.py:828-831,1387-1435`) |
+
+O recálculo cria mensal ausente, atualiza o existente e substitui os DiaPago do colaborador, competência e versão por `delete` e `bulk_create`. Falha na lavra do motor desfaz o mensal daquele colaborador. O oráculo usa savepoint separado. (`app/ponto/services/fechamento.py:1192-1200,1385-1566`, `app/ponto/services/dia_pago.py:394-395`.)
+
+O comando imprime processados e deltas e grava o antes/depois em `/app/logs/recalculo/recalculo_MM-YYYY_<timestamp>.json`. Esse arquivo nasce após o apply. (`app/ponto/management/commands/recalcular_fechamento.py:42,133-167`.)
+
+### Concorrência
+
+Há caminhos automáticos capazes de recalcular no meio da operação.
+
+- `consumir_eventos_celula`, a cada minuto, atende regenerações pendentes na competência do evento. (`app/config/crons.py:429`, `app/chamados/reconciliador.py:1744-1769`)
+- `gerar_celulas`, às 05:50, recalcula os colaboradores das células tocadas. (`app/config/crons.py:467`, `app/ponto/portas/celula.py:1400-1411,1469-1494`)
+- `lavrar_he_pendente --apply` considera a corrente e a anterior ainda não exportada. Uma revogação de recusa do sistema aciona recálculo. (`app/config/crons.py:1696`, `app/ponto/services/he_pendente_lavrado.py:186-215,330-347`, `app/ponto/portas/he.py:549-550`)
+
+Conferir a execução desses elos e a fila de eventos na hora do ato. A disponibilidade de uma janela estável em produção está [nao verificado].
+
+## 4. Provar o recálculo contra `diff_b1`
+
+O anexo informa impacto de 129 colaboradores e aproximadamente −26.345 minutos de intra na 11, atribuído a `classifica_tr5b`. (`x_1_aval_2050.txt:7`.) A saída detalhada de `diff_b1`, seus comandos e a correspondência com a árvore efetivamente pousada estão [nao verificado].
+
+A prova deve seguir esta ordem.
+
+1. Recuperar da sessão o resultado esperado do DIFF aprovado, por competência, empresa, colaborador, dia e rubrica. A medida de efeito entre motores e a diferença do gravado são grandezas distintas. (`app/ponto/services/diff_frota.py:3-25,101-126`)
+2. Reler o pós-apply pela mesma função `snapshot.estado(mes, ano, ids_da_foto)`, usando a sonda do item 2. (`bin/snapshot_o263_comp10.py:97-108`)
+3. Comparar o gravado posterior com o resultado NOVO esperado. Conferir também o delta pós − pré contra NOVO − GRAVADO, na mesma precisão dos campos. (`app/ponto/services/diff_frota.py:101-126`, `app/ponto/services/fechamento.py:1216-1221,1247-1251`)
+4. Registrar ausentes, recusados, diferenças e totais por empresa. A quantidade `processados` sozinha é insuficiente para provar a lavra do oráculo. (`app/ponto/services/fechamento.py:1530-1566`)
+
+Se os insumos da sombra diferirem da produção, a igualdade fica [nao verificado] até uma medida sobre a mesma base. Quem recusar deve ficar identificado com competência, colaborador e motivo. DIFF que surpreende vai a `PAROU: <motivo>` nos PENDENTES. Violação do critério autorizado exige `!`. (`.claude/skills/dinheiro-e-exportacao/SKILL.md:20-39`.)
+
+Antes do recálculo, cumprir ainda a lista dos não marcados que continuam com rubrica 243 e os avisos de col255, col282 e col504 ao DP. A entrega destas listas está [nao verificado]. (`x_1_aval_2050.txt:6`.)
+
+## 5. Selo dos leitores
+
+Rodar após ambos os recálculos e suas provas, deixando a competência 11 por último.
+
+```bash
+docker exec saas_core python manage.py tenant_command selo_leitores_no_mesmo_numero \
+  --schema=juliani --mes 12 --ano 2026 --origem manual
+
+docker exec saas_core python manage.py tenant_command selo_leitores_no_mesmo_numero \
+  --schema=juliani --mes 11 --ano 2026 --origem manual
+```
+
+Também aceita `--empresa <pk>`. (`app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:66-91`.)
+
+Compara tela × PDF, topo × coluna, presença no builder, calendário × espelho, minuto em duas rubricas e cartão × TXT. O último contador pertence à competência inteira e é contado uma vez. Publica também as testemunhas de DiaPago, badge, HE e dias em aberto. (`app/folha/porta_export.py:713-780`.)
+
+O selo grava carimbo e atualiza o retrato de HE. Exigir `SELO VERDE` literal, pois existe também saída `SEM VEREDITO`. (`app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:29-60,250-257,360-388`.)
+
+## 6. PODE-EMITIR, competência 11
+
+O juiz existente é `estado_da_porta(empresa, 11, 2026)`. `PRONTA` exige tentativa concluída, carimbo de hoje correspondente à tentativa e zero falhas. (`app/folha/porta_export.py:1367-1407`.)
+
+Texto de sonda para levantar o estado e a lista por empresa, sem nomes nem CPF. (`app/folha/fora_da_folha.py:129-178`, `app/folha/export.py:1136-1151`.)
+
+```python
+from django.utils import timezone
+from colaboradores.models import Empresa
+from folha.porta_export import estado_da_porta
+from folha.fora_da_folha import dias_que_seguram
+
+for e in Empresa.objects.filter(ativa=True).order_by("pk"):
+    estado = estado_da_porta(e, 11, 2026)
+    u = dias_que_seguram(e, 11, 2026, hoje=timezone.localdate())
+    retidos = [i for i in u["itens"] if i["status"] == "fora"]
+    carimbo = estado["carimbo"]
+
+    print(e.pk, estado["codigo"],
+          carimbo.valor if carimbo else None,
+          "aptos", u["entram"], "retidos", len(retidos))
+
+    for i in retidos:
+        print("RETIDO", e.pk, f"col{i['colaborador_id']}",
+              i["motivo"], i.get("dias_he_sem_decisao", []),
+              u["dias"].get(i["colaborador_id"]))
+```
+
+Executar pela porta `bin/sonda_leitura.sh <arquivo.py>`. A lista dos retidos por HE tem motivo, dias e minutos próprios. (`app/folha/export.py:1140-1151`, `bin/sonda_leitura.sh:56-59`.)
+
+Escrever no `app/docs/RELATO.md`, no mesmo marco da prova de frota, uma linha por empresa. (`app/docs/PROMPTS.md:4180`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-24`.)
+
+Modelo proposto, com campos a preencher pelas provas reais.
+
+```text
+PODE-EMITIR comp=11/2026 empresa=<id> estado=PRONTA
+falhas=0 tentativa=<id> aptos=<n> retidos=<n>
+fotos_conferidas=11,12 diff_b1=<prova> recusas=0
+selo=<prova> lista_retidos=<arquivo:linha>
+```
+
+Empresa sem `PRONTA` ou sem elegíveis deve ter seu impedimento registrado. A geração ainda possui guardas de integração, ausência de eventos e layout. (`app/folha/views.py:163-190,263-277`.)
+
+**Lista dos 11 retidos:** citar a lista nominal por `colNN`, empresa, motivo e dias/minutos quando aplicáveis. O número 11 e suas identidades estão [nao verificado] no dado fornecido. A HE sem decisão retém individualmente pelo juiz do export. (`app/folha/export.py:1136-1151`.)
+
+## 7. Reversão
+
+Primeiro ensaiar a volta com a foto conferida.
+
+```bash
+docker exec -e PYTHONPATH=/app -e DJANGO_SETTINGS_MODULE=config.settings.saas \
+  saas_core python /tmp/restore_o263_comp10.py --schema juliani --mes 11 --ano 2026 --dry
+
+docker exec -e PYTHONPATH=/app -e DJANGO_SETTINGS_MODULE=config.settings.saas \
+  saas_core python /tmp/restore_o263_comp10.py --schema juliani --mes 12 --ano 2026 --dry
+```
+
+O DRY escreve dentro de transação revertida. Confere o resultado restaurado e o retorno ao estado anterior. (`bin/restore_o263_comp10.py:140-176,179-205`.)
+
+Para efetivar a reversão da competência afetada, usar o mesmo comando com `--apply`.
+
+```bash
+docker exec -e PYTHONPATH=/app -e DJANGO_SETTINGS_MODULE=config.settings.saas \
+  saas_core python /tmp/restore_o263_comp10.py --schema juliani --mes 11 --ano 2026 --apply
+
+docker exec -e PYTHONPATH=/app -e DJANGO_SETTINGS_MODULE=config.settings.saas \
+  saas_core python /tmp/restore_o263_comp10.py --schema juliani --mes 12 --ano 2026 --apply
+```
+
+A reversão restaura os derivados mensais pela porta oficial, apaga mensais nascidos após a foto e recompõe os diários motor/oráculo. Divergência aborta a transação inteira. (`bin/restore_o263_comp10.py:122-176`.)
+
+**Proibições e `!` do Ronald**
+
+- Foto vazia ou divergente da conferência. **Restore proibido**, inclusive como alternativa para contornar o teste faltante. (`x_1_aval_2050.txt:2-3`) [nao verificado]
+- Alteração incompatível da identidade do alvo ou dos campos administrativos. O restore valida e recusa. (`bin/restore_o263_comp10.py:44-119`)
+- Competência guardada, mudança retroativa de escala/vínculo, ampliação do escopo ou atalho nas guardas. Exigem `!`. (`CLAUDE.md:189-192`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`.)
+
+O saldo do teste de APPLY da foto vazia permanece para o BACKLOG após o PODE-EMITIR, conforme o aval de 20:50. (`x_1_aval_2050.txt:2`, `bin/tests/test_reversao_o263.sh:351-365`.)
 
 ## 21/12 21:42 · sessao 0b7ddd3dc6b1 · - · - · origem=Ronald (tmux)
 
@@ -1259,14 +1545,4 @@ A menor cura é deduzir uma única vez a duração cadastrada do previsto bruto 
 
 O49 e O54 determinam desconto cadastrado sem adicional ou indenização na escala não marcada (`app/docs/BACKLOG.md:1515`, `:1524`, `app/docs/LEIS.md:79-82`). O aval x_3 limita a intervenção da tr6 ao teto da pontualidade. O bloqueio da cauda precisa ser resolvido antes do pouso mediante o aval vigente, observando a opção autorizada de recuar a duração ao comportamento da main em caso de reprovação (`app/docs/BACKLOG.md:2940`, x_3 anexado).
 
-## 21/12 21:04 · sessao 9294547fc289 · - · - · origem=Ronald (tmux)
-
-A medida de B é coerente com L-093 e L-TETO-USA-O-TRABALHADO-REAL. O previsto de duração é bruto, pois o juiz desconta somente as janelas fixas, enquanto o trabalho real já desconta a pausa batida. O líquido é bruto menos duração cadastrada, uma única vez. `app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:14`, `app/escala/utils.py:2470-2485`, `app/ponto/motor_calculo_v2.py:2058-2062,3195-3219,3659-3679`.
-
-O teto atual lê o carimbo de pré-assinalação. A pausa batida retorna antes de produzir esse carimbo, consequentemente o teto permanece bruto. `app/ponto/motor_calculo_v2.py:1348-1359,2033-2036,2121-2122,2140-2147,2202`.
-
-A menor cura deve atuar exclusivamente no teto de pontualidade, lendo a duração cadastrada do dia pela autoridade existente quando a pausa foi batida. Alterar o carimbo consumido pela HE afetaria outro cálculo. `app/ponto/motor_calculo_v2.py:1350,2058-2062`, `app/ponto/juiz_batida.py:153-160`.
-
-A cobertura integral da sonda e a reprodução independente das batidas em produção ficam [nao verificado].
-
-_6289 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6290 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
