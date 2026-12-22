@@ -1,7 +1,101 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 21:41** · publicado em **21/12/2026 21:41** (UTC-3)
+> Ultima resposta processada: **21/12/2026 21:42** · publicado em **21/12/2026 21:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 21:42 · sessao 0b7ddd3dc6b1 · - · - · origem=Ronald (tmux)
+
+### Item 3 — recálculo
+
+Após as duas fotos conferidas, executar o comando de escopo congelado que cada snapshot imprime, acrescentando `--apply` (`bin/snapshot_o263_comp10.py:173-188`).
+
+```bash
+docker exec saas_core python manage.py tenant_command recalcular_fechamento --schema juliani --mes 11 --ano 2026 --colabs '<IDs da foto 11>' --apply
+docker exec saas_core python manage.py tenant_command recalcular_fechamento --schema juliani --mes 12 --ano 2026 --colabs '<IDs da foto 12>' --apply
+```
+
+Preservar também `--empresa` se a foto tiver esse filtro. A porta CLI chama o mesmo escritor do botão. A lista restringe o universo vigente, de modo que saídas do universo precisam ser detectadas antes do apply (`app/ponto/management/commands/recalcular_fechamento.py:77-98,110-133`, `app/ponto/views.py:1252-1279`, `app/ponto/services/fechamento.py:750-753`).
+
+- **Guarda:** apenas 09/2026 consta de `GUARDA_COMPETENCIA`. A guarda barra escrita em empresas exportadas da competência registrada. Alterá-la exige `!` (`app/ponto/services/fechamento.py:39-55,774-775,850-854`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`).
+- **Exportada:** fora da guarda, o serviço recalcula e publica a diferença ao DP. `--motivo-exportada` alimenta a trilha. A ajuda dessa flag conserva a descrição antiga de recusa (`app/ponto/services/fechamento.py:698-717,754-765,1547-1548`, `app/ponto/management/commands/recalcular_fechamento.py:87-88,127-132`).
+- **HE:** as decisões são insumos do cálculo. O motor lê decisões vigentes e recusas do sistema. Decisão humana de HE aciona recálculo por evento (`app/ponto/motor_calculo_v2.py:1570-1592`, `app/ponto/portas/he.py:249-250`).
+- **DP:** a aprovação do fechamento preserva status, autor, data e observação durante o recálculo oficial. O modelo impede edição via `save()` de mensal aprovado. A edição humana da célula é insumo identificado por `origem='editada'` (`app/ponto/services/fechamento.py:1387-1435`, `app/ponto/models.py:497-506`, `app/ponto/portas/celula.py:14-16,53-55`).
+- **Escrita:** cria mensal ausente com status aberto, atualiza campos derivados dos existentes e substitui os `DiaPago` da competência, colaborador e versão, por `delete` e `bulk_create`. Uma falha na lavratura motor desfaz o mensal daquele colaborador. O oráculo usa savepoint separado (`app/ponto/services/fechamento.py:1192-1200,1405-1440,1444-1566`, `app/ponto/services/dia_pago.py:394-395`).
+- **Prova:** o comando imprime processados e deltas e grava JSON antes/depois em `/app/logs/recalculo/`. Esse arquivo é escrito após a aplicação. `processados` sozinho não prova sucesso da lavra do oráculo (`app/ponto/management/commands/recalcular_fechamento.py:42,133-167`, `app/ponto/services/fechamento.py:1530-1566`).
+
+### Concorrência
+
+O comando de frota não tem cron próprio (`app/config/crons.py:1239-1249`). Há três concorrentes confirmados no código.
+
+- `consumir_eventos_celula`, a cada minuto, pode processar regeneração pendente e recalcular seu colaborador na competência do evento (`app/config/crons.py:429`, `app/chamados/reconciliador.py:1701,1744-1769`).
+- `gerar_celulas`, às 05:50, usa as janelas correntes das empresas e recalcula colaboradores com células tocadas (`app/config/crons.py:467`, `app/ponto/management/commands/gerar_celulas.py:290-301`, `app/ponto/portas/celula.py:1400-1411,1469-1494`).
+- `lavrar_he_pendente --apply` considera a competência corrente e a anterior quando ainda não exportada. Se revogar uma recusa do sistema, aciona recálculo financeiro (`app/config/crons.py:1696`, `app/ponto/services/he_pendente_lavrado.py:186-215,330-347`, `app/ponto/portas/he.py:549-550`).
+
+O `pre_fechamento` das 05:35 produz a pauta do DP (`app/config/crons.py:447`, `app/folha/management/commands/pre_fechamento.py:9-14`). Execução real dos crons, eventos pendentes, marcos e cortes de cada empresa em produção [nao verificado].
+
+## 21/12 21:42 · sessao fd757ac08659 · - · - · origem=Ronald (tmux)
+
+**4. Prova do recálculo.** O `diff_b1` e a saída detalhada dele estão [nao verificado]. Usar a foto prévia e reler `snapshot.estado(mes, ano, ids_da_foto)` após o apply, comparando cada colaborador, campo mensal, rubrica diária e universo com o resultado esperado da sombra (`bin/snapshot_o263_comp10.py:97-108`). A identidade é pós = NOVO ou pós − pré = NOVO − GRAVADO. O efeito motor × motor não inclui deriva (`app/ponto/services/diff_frota.py:3-25,101-126`). A igualdade dos totais isoladamente não prova igualdade da frota. Documentar recusas e desvios por empresa, competência e colaborador no RELATO/PENDENTES, com `!` quando houver violação de critério autorizado (`.claude/skills/dinheiro-e-exportacao/SKILL.md:20-39`).
+
+**5. Selo.**
+
+```bash
+docker exec saas_core python manage.py tenant_command selo_leitores_no_mesmo_numero --schema=juliani --mes 12 --ano 2026
+docker exec saas_core python manage.py tenant_command selo_leitores_no_mesmo_numero --schema=juliani --mes 11 --ano 2026
+```
+
+Pode acrescentar `--empresa <pk> --origem manual` (`app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:66-91`). Mede e grava carimbo por empresa e competência, inclusive retrato HE (`:29-60,250-257`). Compara tela/PDF, topo/coluna, builder, calendário/espelho, dupla rubrica e cartão/TXT (`app/folha/porta_export.py:713-780`). Os contadores de DiaPago, HE e dias em aberto são publicados. O cartão/TXT conta uma vez por competência. Exigir saída literal `SELO VERDE`, pois pode haver `SEM VEREDITO` com sucesso de processo (`selo_leitores_no_mesmo_numero.py:360-388`).
+
+**6. PODE-EMITIR.** A porta é `estado_da_porta(empresa,11,2026)` e exige PRONTA, carimbo de hoje, tentativa coincidente e zero falhas (`app/folha/porta_export.py:1367-1407`). O `classificar_export` é a leitura existente que identifica cada pessoa apta ou retida (`app/folha/export.py:879-906,954-966`). HE retida traz `he_sem_decisao` e dias/minutos (`:1109-1151`). A linha por empresa é requerida pelo `app/docs/PROMPTS.md:4180`. Registrar no RELATO a prova da frota (`.claude/skills/dinheiro-e-exportacao/SKILL.md:20-24`). Os IDs dos 11 retidos estão [nao verificado].
+
+## 21/12 21:42 · sessao 53b760eb9338 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 11 | proximo: devolver ao Ronald a falta da porta antes do PODE-EMITIR | onde: app/folha/export.py:1087
+
+**Universo:** IDs 87, 255, 282, 327, 522, 819, 865, 885, 932, 933 e 934. São 57 dias e 1.140,7 minutos cobrados a mais, conforme `x_1_lista.md:7,11-78` (anexo fornecido). A retenção efetiva dessas pessoas em produção é [nao verificado].
+
+### 1. Existe retenção individual por decisão declarada?
+
+**Não.** O classificador contempla motivos de rescisão, cadastro, código Domínio, férias com batida, espelho, homologação e HE sem decisão. A tela de emissão recebe apenas empresa, mês e ano. (`app/folha/export.py:983-1151`, `app/folha/views.py:125-150`).
+
+Falta um ato persistido de retenção por pessoa e competência, com motivo declarado, autoria, trilha e possibilidade de liberação, reconhecido pelo classificador do export. (`app/folha/export.py:1087-1151`, `app/docs/LEIS.md:65`).
+
+### 2. Quais retenções existem?
+
+| Porta existente | O que grava ou produz | Serve para x_1? |
+|---|---|---|
+| Por dia — **Cobrar este dia** | Rejulga o dia, emite pergunta/chamado quando existe fundamento e registra `cobrar_dia_manual`. | Fundamento acusador nos 57 dias [nao verificado]. (`app/chamados/services/cobrar_dia.py:27-70`) |
+| Por célula | O veredito acusador ou a ausência de célula/veredito pode produzir `furo_espelho`. O recálculo materializa `motivos_espelho`. | Depende do estado real da célula. (`app/folha/export.py:1404-1484`, `app/ponto/services/fechamento.py:1325-1328`) |
+| Por pausa | A L-033 isenta a retenção quando faltam exclusivamente marcos de intervalo, satisfeitas as demais condições. | Não oferece retenção pela cobrança excessiva medida no anexo. (`app/folha/export.py:1322-1347`, `app/docs/LEIS.md:83`) |
+| HE sem decisão | Retém a pessoa enquanto houver dia enquadrado na pendência. Autorizar ou recusar grava `DecisaoHE`, minutos, motivo e autor, liberando a pendência. | HE pendente nos 11 IDs [nao verificado]. (`app/folha/export.py:1109-1151`, `app/ponto/portas/he.py:44-99,194-250`) |
+
+A tela **Resolver dia**, acessível com `regularizar_batida`, permite declarar trabalho, falta ou ausência justificada. Pode alterar batidas, registrar ausência e encerrar perguntas, com trilha `veredito_celula`. Nenhuma dessas declarações representa a decisão x_1. (`app/ponto/views.py:3559-3578`, `app/ponto/services/veredito_celula.py:388-537`).
+
+O veredito `cobranca_indevida` também existe, mas sua condição é uma cobrança de chamado sem lastro. O excesso aritmético de atraso ou saída antecipada pertence à L-093. (`app/ponto/supra_juiz.py:544-580`, `app/docs/LEIS.md:113`).
+
+### 3. O que sai do TXT e o que o DP vê?
+
+A retenção existente **exclui a pessoa inteira**, antes da montagem de rubricas e faltas. A rubrica 8069 corresponde à soma de atraso e saída antecipada. (`app/folha/export.py:400-416,828-857`).
+
+O DP dispõe da prévia, PDF de retidos e retrato, com motivo, dias, detalhes e encaminhamento para resolução. A lista deriva do classificador. (`app/folha/views.py:339-451,903-929`, `app/folha/fora_da_folha.py:247-375`).
+
+A lista x_1, por si só, não alimenta esses leitores. (`app/folha/previa.py:31-45`, `app/folha/export.py:1087-1151`).
+
+### 4. Depois do pouso da cura [nao verificado]
+
+- **Segundo TXT:** existe reemissão integral por empresa e competência. O comando `regerar_txt_dominio --aplicar` exige usuário e motivo, registra a nova versão e invalida a anterior, preservando seu conteúdo e hash. (`app/folha/management/commands/regerar_txt_dominio.py:35-60,90-129`, `app/folha/models.py:143-188`).
+- **Complementar:** existe TXT parcial no comando de materialização de passivo validado, restrito aos casos materializados que mudaram em competência exportada. Falta uma emissão complementar genérica para pessoas retidas por decisão declarada. (`app/chamados/management/commands/materializar_passivo_validado.py:49-65,276-302`).
+- **Reabertura:** reabrir uma pessoa altera sua aprovação para `aberto`. Ambos os estados, aberto e aprovado, são elegíveis ao export. (`app/ponto/services/fechamento.py:1669-1675`, `app/folha/export.py:799-840`).
+
+O corte de 03/12 determina que o pouso de cura gere a lista das diferenças ao DP, sem TXT de reposição como consequência do pouso. (`app/docs/CORTES.md:739`).
+
+### 5. O recálculo da competência 11 desfaz a retenção?
+
+A competência 11 está fora da `GUARDA_COMPETENCIA`, restrita à 09/2026. Pode recalcular inclusive depois da emissão. (`app/ponto/services/fechamento.py:39-53,748-775`, `app/docs/LEIS.md:161`, `app/docs/CORTES.md:765`).
+
+Os motivos de retenção do espelho são derivados novamente e a elegibilidade depende dos fatos e vereditos vigentes. Uma retenção existente pode desaparecer quando sua causa for resolvida. (`app/ponto/services/fechamento.py:1325-1328,1405-1435`, `app/folha/export.py:1404-1484`).
+
+**Conclusão:** a decisão x_1 está documentada no anexo, mas falta a porta de produto capaz de garantir sua execução e persistência durante os recálculos da competência 11. (`app/folha/export.py:1087-1151`).
 
 ## 21/12 21:41 · sessao 45e8f258efe7 · - · - · origem=Ronald (tmux)
 
@@ -1175,34 +1269,4 @@ A menor cura deve atuar exclusivamente no teto de pontualidade, lendo a duraçã
 
 A cobertura integral da sonda e a reprodução independente das batidas em produção ficam [nao verificado].
 
-## 21/12 21:04 · sessao 63be38a28206 · - · - · origem=Ronald (tmux)
-
-**Questão 2 — defeito preexistente, sem regressão identificada.**
-
-A pausa batida sai pelas guardas de `app/ponto/motor_calculo_v2.py:2121-2122`, `2140-2141` e `2146-2147`. Portanto, conserva `pausa_pre_assinalada_duracao = 0` (`:273`, `:2202`). O teto da tr6 desconta exclusivamente esse carimbo (`:2034-2036`, `:1350-1351`). Nos 57 dias B, permanece o teto calculado sobre o previsto bruto.
-
-Os leitores também recebem carimbo zero (`app/ponto/calculador/alimentacao.py:609-621`, `app/ponto/calculador/periodo.py:823-830`, `app/ponto/calculador/regras.py:285-290`). Os testes preservam expressamente a pausa batida (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:277-301`, `507-521`).
-
-O DIFF registrado em `app/docs/RELATO.md:11212` mostra alterações da tr6 sobre a tr5b restritas à pontualidade em 21 dias das competências 11 e 12. A igualdade numérica individual dos 57 dias contra a main permanece [nao verificado], pois a cópia não contém o histórico Git nem o DIFF individual.
-
-Conclusão estática: **bloqueia 0**.
-
-## 21/12 21:02 · sessao e19c5ff88126 · - · - · origem=Ronald (tmux)
-
-**DUVIDA — bloqueia pela ausência de prova de impossibilidade**, CLAUDE.md:162-167.
-
-- O carimbo exige uma célula da geradora, um único turno sem pausa batida, pontas coincidentes com a ata e classificação diferente de folga. O mesmo resultado da classificação separa `periodos` de `periodos_ft`. `app/ponto/motor_calculo_v2.py:2118-2153,2175-2183,2202-2204,2850-2898`.
-- Numa fatia comum, os dois períodos do mesmo dia recebem a mesma classificação pela célula única. `app/escala/models.py:1236-1243,1994`.
-- A composição de fatias, entretanto, filtra as batidas pela data civil com margem e concatena os resultados pelo dia de jornada. O ciclo intermitente pode usar folga semanal quando a ausência suprime o previsto. Não demonstrei que essa combinação seja impossível. `app/ponto/services/fechamento.py:394-439,930-938,967-970`, `app/ponto/motor_calculo_v2.py:1066-1084,2781-2820,2850-2858`, `app/ponto/turnos.py:1283-1289,2812-2824`.
-- `periodo.reler` é uma leitura de ensaio. O oráculo lavrado pela produção usa `rubricas_por_dia`, sob `versao='oraculo'`. A versão `motor` alimenta os consumidores financeiros. `app/ponto/calculador/periodo.py:543-548`, `app/ponto/services/fechamento.py:1492-1531`.
-- A assimetria dos universos já existia na main, conforme patch x7. No exemplo físico sem desconto de 60 minutos, o motor teria teto `720−690=30`, e o leitor `720−720=0`. Com a dedução nova, os respectivos tetos continuam `720−60−630=30` e `720−60−660=0`. `app/ponto/motor_calculo_v2.py:1193-1203,1348-1351`, `app/ponto/calculador/periodo.py:822-830`. Incidência efetiva [nao verificado].
-
-Falta medir a frota das duas competências pela porta real, agrupando ambos os conjuntos pelo mapa `resultado.dia_da_jornada`, que inclui os períodos de folga, e comparando os tetos e descontos do motor e da releitura. `app/ponto/motor_calculo_v2.py:2864,2896-2898,3131-3132`.
-
-## 21/12 21:01 · sessao 26606a78edae · - · - · origem=Ronald (tmux)
-
-`reler` é uma porta real de ensaio, documentada em `app/ponto/calculador/periodo.py:543-550`, que modifica os períodos recebidos. A sonda deve preservar as rubricas originais, medir o teto geométrico do motor em `app/ponto/motor_calculo_v2.py:1348-1351` e observar os argumentos efetivamente recebidos pela releitura em `app/ponto/calculador/periodo.py:822-830`, delegando à função original.
-
-Encaminhei ao agente principal a implementação dessa instrumentação, incluindo associação dos motores às fatias, réguas diárias, marcos, abonos parciais, lavratura em memória e tratamento dos casos sem comparação válida. A execução na sombra permanece [nao verificado].
-
-_6286 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6289 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
