@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 19:53** · publicado em **22/12/2026 19:53** (UTC-3)
+> Ultima resposta processada: **22/12/2026 20:05** · publicado em **22/12/2026 20:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 20:05 · sessao cf9c75fd5c1a · PREVIEW-REOFERECE-RECUSADA · verificador · origem=Code
+
+RESUMO: verde | proximo: medir antes e depois da O121 na sombra, com reversao integral | onde: app/docs/CORTES.md:1289
+
+### 1. ENTRADA-DE-OBRA, FOLHA-ESTRATIFICA e LACO-MEDE-IMPACTO
+
+**Cumpre como autorização para medir.** A decisão sobre a construção continua pendente, conforme o literal «nem (a) nem (b) ainda, primeiro a medida». `app/docs/CORTES.md:1289`
+
+A medida exigida pela lei é mais completa que o PRONTO do aval.
+
+| Exigência literal da lei | Situação no aval |
+|---|---|
+| «Colabs e dias medidos pela funcao real, e minutos por comp.» `CLAUDE.md:263` | Pede pessoas, respostas e minutos. Falta contar dias distintos. |
+| «afetados pelo rotulo do juiz real» `CLAUDE.md:265` | Pede agrupamento por motivo. |
+| «filtro so com atributo de causa (nunca id de colab)» `CLAUDE.md:265-266` | Não explicitado. |
+| «filtro testado no universo inteiro da comp ate falso positivo e falso negativo zerados» `CLAUDE.md:266-267` | Não pedido. |
+| «conferido na comp anterior sem ajuste» `CLAUDE.md:268` | Não pedido expressamente. |
+
+O LACO ainda exige considerar o limite de impacto: «Abaixo de 10 colabs e sem dinheiro errado ja exportado, reduz o escopo a lista ao DP ou aviso». `CLAUDE.md:250-253`
+
+**Fila:** completar essas exigências antes da decisão de abertura. A existência de dinheiro errado já exportado está [nao verificado]. A insuficiência atual da medida não impede realizá-la. `CLAUDE.md:258-269`
+
+### 2. Cortes vivos
+
+Nenhum impedimento à medida foi encontrado nos cortes pertinentes.
+
+- MEDIR-LOTE-CLASSE-A autoriza expressamente «so sombra, com tudo desfeito no fim». `app/docs/CORTES.md:985`
+- GERAR-TXT-NAO-FECHA proíbe «cron ou lote passar a escrever em mes antigo». A execução da sonda deve respeitar essa guarda. `app/docs/CORTES.md:972`
+- POUSO-REGRAVA determina «em producao, sem usar a sombra» para a regravação específica do seu item (2). O novo aval autoriza expressamente a medida das competências 11, 12 e 01/2027 na sombra. `app/docs/CORTES.md:1264,1289-1291`
+
+### 3. Antes e depois da O121
+
+**Cumpre.** O BACKLOG registra «22/12 19:57 fatia 1/3 no ar a2a2fc9e8». O código anterior consta como «no ar b678e125c». `app/docs/BACKLOG.md:1413`, `app/docs/CORTES.md:1107`
+
+A PARADA 5 autoriza o encaixe técnico: «desenho de encaixe, caminho de codigo». `.claude/skills/paradas-e-avais/SKILL.md:40`
+
+O mecanismo existente suporta a comparação: «`SOMBRA_ARVORE` e a unica coisa que muda -- settings, banco, proxy morto, cpuset de teste, app read-only e a guarda `E_SOMBRA` continuam sendo os mesmos». `bin/sombra.sh:176-178`
+
+A identidade efetiva das duas árvores e do estado inicial dos dados está [nao verificado]. O `--rodar` atualiza a lavra da sombra antes da execução, detalhe relevante para garantir a mesma fotografia nas duas medidas. `bin/sombra.sh:622-626`
+
+### 4. Executar a gravação e desfazer
+
+**Cabe no aval de medida**, mediante reversão integral na sombra. O precedente manda literalmente «Rodar a funcao real validar_lote_classe_a» e «so sombra, com tudo desfeito no fim». `app/docs/CORTES.md:985`
+
+A função é efetivamente escritora: «Valida em MASSA e SO a classe A. Escritor unico das DUAS portas». Seu `atomic` interno tem «Fronteira de rollback: so este item». Portanto, o ensaio necessita da transação exterior desfeita ao final. `app/chamados/services/validacao.py:1196-1202,1245-1248`
+
+A separação de produção está prevista pela guarda que exige `current_database()=="sombra"`. `bin/sombra.sh:67-80`
+
+A execução e a reversão efetivas das próximas duas sondas estão [nao verificado].
+
+### 5. Minutos do dia da resposta
+
+A função adequada para dimensionar a jornada afetada é `minutos_previstos_do_dia(colab, data)`, cujo contrato literal é «Jornada LIQUIDA prevista (minutos) de um colaborador em uma data». `app/escala/utils.py:2427-2430`
+
+O dia vem de `data_do_fato_de`, que devolve «`(data_evento, divergencia: bool, data_turno)`». A competência vem de `janela_atual`, que responde pelo período que contém a data. `app/chamados/services/fio.py:40-54`, `app/ponto/janelas.py:72-75`
+
+**Rótulo honesto:** minutos de jornada prevista dos dias afetados pelas recusas, contando cada pessoa-dia uma vez. `app/escala/utils.py:2427-2430`
+
+Existe também `realizado_do_dia`, autoridade dos minutos realizados. `app/ponto/turnos.py:757-758`
+
+Minutos efetivamente perdidos na folha por causa da recusa estão [nao verificado]. A LEI-AKITA exige «Rotulo diz o que a conta faz». `CLAUDE.md:30`
+
+### 6. Contradições
+
+Nenhuma contradição impeditiva encontrada. Ambos os avais reservam a decisão ao Ronald e mantêm a construção fechada. O anterior diz «sem construtor: eu decido de manha» e o atual «O contrato do censo_1 fica guardado como esta». `app/docs/CORTES.md:985,1292-1293`
+
+A O121 distingue o ato humano individual do lote. `_k6_que_barra` mantém `ato_humano=False` como padrão, e a casca usada pelo lote chama a validação ordinária. As duas medidas podem legitimamente produzir números iguais. `app/chamados/services/materializacao.py:890-915`, `app/chamados/services/acoes_disputa.py:27-31`
+
+**Fila:**
+
+- O aval anterior menciona 551 perguntas. O recorte fornecido registra 600. A causa da diferença está [nao verificado]. `app/docs/CORTES.md:985`, `app/docs/RELATO.md:8` (anexo x_2).
+- A referência do censo ao corte anterior em `CORTES.md:977` está deslocada. O literal vive na linha 985. `app/docs/CORTES.md:985`
+- O horário de 14:53 indicado na pergunta difere das 15:24 registradas no recorte. O horário efetivo está [nao verificado]. `app/docs/RELATO.md:8` (anexo x_2).
+
+**Veredito verde para a medida**, com a construção subordinada à resposta do Ronald. `app/docs/CORTES.md:1292-1294`
 
 ## 22/12 19:53 · sessao ba40d89241d4 · PREVIEW-REOFERECE-RECUSADA · censo · origem=Code
 
@@ -1793,18 +1869,4 @@ RESUMO: vermelho | proximo: ajustar filtro de falhas do apply | onde: x_5_roteir
 
 Ocorrência em produção [nao verificado].
 
-## 22/12 17:22 · sessao b3157516c191 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
-
-RESUMO: vermelho | proximo: fechar as brechas de falso verde antes do apply | onde: x_8_compara.txt:34 [nao verificado]
-
-1. **Reconferência:** encadeamento das quatro empresas e trava de largada dupla fechados. Apply parcial ainda pode passar verde: uma leitura `None` é comparada com `{}`, e a expressão de erro ignora `falha tecnica` do oráculo, que pode manter `processados=6`. (`x_5_roteiro.txt:4,26-30`; `x_8_compara.txt:34`; `app/ponto/services/fechamento.py:1555-1565`).
-
-2. **Escopo:** as seis pessoas, competência 11, foto conferida, juiz de entrega e hash da 09 estão corretos. O selo por empresa cabe no aval. A condição de sucesso aceita, porém, `VEREDITO CONFERIR` mesmo quando o comparador acusa mudanças fora do alvo. (`x_5_roteiro.txt:13-28`; `x_8_compara.txt:29-36`; `app/ponto/services/fechamento.py:755-765`; `x_1_aval.txt:2`).
-
-3. **Prova e reversão:** falha no apply permite a prova posterior, mas falha no estado ou comparador interrompe as provas restantes. A sonda final da porta também tem seu retorno ignorado. A foto permite restaurar mensal e lavras diárias. (`x_5_roteiro.txt:22-26`; `x_6_porta.txt:9-11`; `bin/restore_o263_comp10.py:140-168`).
-
-4. **Pronto:** há dados para minutos, turnos, hash e lista de divergentes. Falta confirmar se `porta11.py` fornece quantidades de emissão e retenção por motivo, exigidas pelo formato do PODE-EMITIR. Seu conteúdo está [nao verificado]. (`x_7_estado.txt:19-30`; `x_9_ids_e_confere.txt:10-13`; `app/docs/RELATO.md:21-24`).
-
-O aval em si segue verde. Os bloqueios estão na detecção de falha do roteiro. (`x_1_aval.txt:2-4`). [nao verificado]
-
-_6538 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6539 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
