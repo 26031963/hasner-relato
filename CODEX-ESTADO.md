@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 07:58** · publicado em **22/12/2026 07:58** (UTC-3)
+> Ultima resposta processada: **22/12/2026 08:06** · publicado em **22/12/2026 08:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 08:06 · sessao da9161838de6 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: PAREI ! ajustar o Pronto | onde: app/ponto/services/fechamento.py:1273
+
+1. **Sim.** O V2 autoriza a alimentação externa pela função comum à folha e ao espelho e resolve o recálculo por evento conforme a L-113. A guarda da 09 permanece. `x_1_aval.txt:2-3`, `fechamento.py:39-53,342,991`, `espelho.py:1224`, `CORTES.md:781`.
+
+2. **Cabe no `!`.** `getattr` e `MEMOS_DO_MOTOR` precisam também da declaração pelo dono. Uma anotação de classe sem valor satisfaz o selo e preserva `sob_demanda`. O `__init__` é dispensável. `test_s5b_porta_unica.py:1218-1224,1640-1673,1746-1764`, `x_1_aval.txt:4`.
+
+3. **Existe risco residual.** O teto exclui feriados. Pelos horários fornecidos, col43 fica fora da L-084, enquanto col924 alcança potencialmente as duas pontas acima de 180 minutos. A incidência efetiva depende da célula, do vínculo e da ata [nao verificado]. `motor_calculo_v2.py:1179-1180,1835-1853,2183-2196,2316-2335,2732-2735`. O ganho relatado sem alterar o auxiliar consta do anexo 3.
+
+4. **Pronto mensurável, porém vermelho literal.** Os col362/369 extrapolam as quatro pessoas autorizadas, mesmo com delta zero de minutos. `turnos_abertos` é campo independente. Caso novo na comp 12 também exige `PAREI !` se confirmado. `x_1_aval.txt:10`, `motor_calculo_v2.py:402-403`, `fechamento.py:1272-1278`, `CLAUDE.md:239-243`.
+
+5. **Nenhuma divergência adicional identificada.** L-113, DINHEIRO e ENTRADA-DE-OBRA comportam o V2. A prova independente do dinheiro exportado na 09 permanece [nao verificado]. A emenda da L-126 permite o motor com o aval literal no brief. Mão única, censo, conferência verde e DIFF pré-pouso continuam exigidos. `LEIS.md:149,160-161`, `CLAUDE.md:163-178,263-283`, `CORTES.md:1039-1041`, `BACKLOG.md:1936`, `bin/codex_pergunta.sh:963`, `bin/disjuntor.py:3910-3929`.
+
+6. **Volta ao chat somente o Pronto.** Autorizar expressamente os deltas de `turnos_abertos` e definir o tratamento dos casos posteriores à data-base da sonda. `x_1_aval.txt:10-11`, `CLAUDE.md:193-196`.
+
+**Ressalva de leitura:** uma janela paralela excedeu a dieta (`CLAUDE.md:156-299`).
+
+## 22/12 08:05 · sessao 1e7fda331a8b · - · - · origem=Ronald (tmux)
+
+2. O V2 comporta a declaração do atributo. `getattr` e `MEMOS_DO_MOTOR` satisfazem o contrato de leitura, mas o vocabulário do dono também exige a declaração. Uma anotação de classe sem valor atende ao selo e permite manter `sob_demanda`. Declarar em `__init__` exige classificá-lo como `de_init` e atualizar a grade do teste. `app/ponto/tests/test_s5b_porta_unica.py:988-991,1133-1146,1218-1224,1640-1673,1746-1764`.
+
+3. O auxiliar também é usado no cálculo mensal e pode afetar minutos. O teto da pausa exclui feriados. Pelos marcos fornecidos, col43 fica fora da L-084 e col924 tem ambas as pontas afastadas mais de 180 minutos. O efeito efetivo depende da resposta do vínculo, da janela e da ata [nao verificado]. `app/ponto/motor_calculo_v2.py:1179-1180,1781-1784,1835-1853,2183-2196,2316-2335,2732-2735,2789`. O ganho sem alterar o auxiliar consta no anexo 3, cuja reprodução permanece [nao verificado].
+
+## 22/12 08:05 · sessao c885e46b8f38 · - · - · origem=Ronald (tmux)
+
+- V2 resolve os dois bloqueios anteriores. A entrega externa passa por `app/ponto/services/fechamento.py:167,342,991` e `app/ponto/services/espelho.py:1224`. O recálculo por evento das comps 10/11 está conforme `app/docs/LEIS.md:160-161` e `app/docs/CORTES.md:781`.
+- O construtor Codex pode tocar o motor com o V2 literal no brief. A emenda da própria L-126 permite (`app/docs/LEIS.md:149`, `bin/codex_pergunta.sh:963`, `CLAUDE.md:123`).
+- DINHEIRO, ENTRADA-DE-OBRA e MÃO ÚNICA permanecem respeitados, condicionados à prova do DIFF e ao rito completo (`.claude/skills/dinheiro-e-exportacao/SKILL.md:25-39`, `CLAUDE.md:163-178,263-283`, `app/docs/BACKLOG.md:1936`). Dinheiro exportado a menos na 09 consta do aval anterior (`app/docs/CORTES.md:1039-1041`), mas sua confirmação independente é [nao verificado].
+- O Pronto literal exige novo aval caso apareçam pessoas adicionais ou mudanças na comp 12 (`CLAUDE.md:195-196,238-242`). A ordem entre fatias é decisão técnica (`.claude/skills/paradas-e-avais/SKILL.md:40-46`).
+- Atualizar o brief para a pergunta já respondida e obter o recibo da conferência antes do construtor (`bin/disjuntor.py:3204-3229,3686-3696,3910-3929`). Recibo efetivo [nao verificado].
+
+A leitura de `CLAUDE.md:156-299` excedeu a janela prescrita, sem releitura. Nenhum arquivo foi alterado.
+
+## 22/12 08:05 · sessao 6b298d17a93b · - · - · origem=Ronald (tmux)
+
+- **V2 cura a entrega externa.** Folha e espelho passam pela função que monta cada motor da fatia. A fonte `batidas_apuraveis` suporta histórico completo, e o pareador aceita callable preguiçoso. `app/ponto/services/fechamento.py:167-169,341-342,991-993`, `app/ponto/services/espelho.py:1222-1226`, `app/ponto/turnos.py:1131-1148,2992-3024`.
+- **Pronto é mensurável, mas o DIFF literal não comporta as duas exceções.** O contador de abertos independe dos minutos. Os col362/369 informados no anexo 3 extrapolam as quatro pessoas. A comp 12 pode ganhar caso legítimo com batida posterior, cuja ocorrência é [nao verificado]. Ambos exigem `PAREI !` com números. `app/ponto/juiz_dia_aberto.py:12-23`, `app/ponto/services/fechamento.py:1272-1278`, `app/ponto/turnos.py:1143-1173`, `CLAUDE.md:31-32,239-243`.
+- **Precisão:** 236/256 são os minutos arredondados dos dados fornecidos. O TXT utiliza horas centesimais. Convém explicitar a unidade e o arredondamento no aceite. `app/folha/export.py:34-43`, `app/ponto/services/fechamento.py:1216-1220`.
+- O DIFF das três competências continua obrigatório antes do pouso desta fatia. `app/docs/BACKLOG.md:1936`.
 
 ## 22/12 07:58 · sessao 3724600b518f · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · leitura · origem=Code
 
@@ -430,74 +471,4 @@ Nenhuma outra omissão concreta das duas mais novas de obra em voo foi identific
 
 Laudo entregue em texto, conforme a restrição de somente leitura. Nenhum arquivo alterado.
 
-## 22/12 07:35 · sessao fbd971b0e337 · O121 · construtor · origem=Code
-
-RESUMO: vermelho | proximo: autorizar dois arquivos adicionais e certificar RED e mutantes | onde: app/colaboradores/services/calendario.py:525
-
-**D1 — implementado.** A carga inclui as geradoras dos dias anteriores e de outros colaboradores. `_marcos_do_dia` entrega o índice completo à juíza. (`app/ponto/turnos.py:3313`, `app/ponto/services/veredito_celula.py:50`)
-
-**D2 — escape comprovado por AST.** A expressão `(vinculo for vinculo in _esc_cal if vinculo.ativa)` escapou da guarda, que procura filtros ORM e laços `ast.For`. A lista foi preservada. A cura requer autorização para editar `app/colaboradores/services/calendario.py:525`.
-
-**D3 — achado adicional.** `app/colaboradores/services/vinculo.py:504` verifica `ec.ativa` para validar um vínculo administrativo já identificado. Nenhum outro sítio novo encontrado na comparação com `a74bd3f12`.
-
-**RED e mutantes.** O novo teste exige paridade com a leitura avulsa, zero consultas durante a leitura carregada e custo igual para um e cinco colaboradores. (`app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1240`)
-
-- Mutante A — restaurar o corte `d >= self.pad_ini` na carga.
-- Mutante B — excluir do índice as geradoras pertencentes a outros colaboradores.
-
-Execução do RED, mutantes e suíte pelo Code [não verificado]. [nao verificado]
-
-A dublê existente em `app/ponto/tests/test_resolver_f1a.py:883` também precisa receber o método novo. Sua alteração depende de autorização de escopo.
-
-`vinculos_de` conserva o retorno usado pelos seis chamadores em `app/escala/utils.py:1080`, `:1442`, `app/escala/services/cadastro_realidade.py:1358`, `app/escala/services/previsto_cego.py:162` e `app/colaboradores/services/calendario.py:170`, `:523`.
-
-AST sem nomes globais indefinidos nos quatro arquivos autorizados. Diff conferido com três linhas de contexto.
-
-LEI-AKITA: origem=app/ponto/turnos.py:3313, testemunha=app/escala/alimentacao.py:240, RED=app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1240, quem-mais-le=app/ponto/turnos.py:3345, juizes novos=0, padrao=Single Writer Principle
-
-## 22/12 07:35 · sessao d38a048cbfbd · - · - · origem=Ronald (tmux)
-
-A retenção dos seis casos do laudo v2 foi corrigida. Não encontrei outra omissão comprovada nas obras em voo examinadas.
-
-Há uma ressalva em `wt-bo-rotulo-juncao-rd5b`, ausente da retenção e mais recente que as duas selecionadas da J1. Seu pertencimento à obra está confirmado pelo HEAD `474396f85`. A etapa pousou em 20/12 às 23:21, sem bloqueios. A J1 ainda consta aberta no BACKLOG, mas sua continuidade em voo está [nao verificado]. Portanto, a omissão demonstra uma limitação do agrupamento de 96 horas, sem comprovar bloqueio pelo critério estrito da terceira volta. (x_6_seco.txt:57-58,76; x_4_ficam.txt:30-31,39; app/docs/BACKLOG.md:2746; app/docs/RELATO.md:8,1433,1441-1442)
-
-## 22/12 07:34 · sessao eb3b7278b9b8 · - · - · origem=Ronald (tmux)
-
-- Aval compatível, com `!` expresso e escopo literal. O prazo de 23/12 às 18h permanece aplicável ao pouso da regra permanente. (x_1_aval.txt:1-5, CLAUDE.md:193-196, app/docs/LEIS.md:62, app/docs/CORTES.md:857, app/docs/BACKLOG.md:3010)
-- `wt-bo-rotulo-juncao-rd5b` pertence à BO-ROTULO-FILA-DO-LAUDO-J1, mas a obra pousou em 20/12 às 23:21. Sua ausência da retenção não bloqueia. (x_6_seco.txt:58, app/docs/RELATO.md:1441-1442)
-- Nenhuma nova pergunta de lei identificada. Respeitar a bateria de host inclusive entre relances, a volta das 09:20 e o retorno ao chat se o disco permanecer em 75% ou acima. (app/docs/CORTES.md:996-1001, x_1_aval.txt:4-7)
-- Execução efetiva e consumo de `lote_aval.txt` em produção [nao verificado].
-
-## 22/12 07:32 · sessao 83d1ef9eec6f · LIMPEZA-3-ORIGEM-1212-2010 · leitura · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o vinculo das copias com as obras e reconferir o lote | onde: x_3_separa.py:31
-
-**1. Aval — verde.** O ato7 tem o `!` do Ronald e amplia expressamente a proteção das cópias citadas no PROXIMO. O ato avulso está autorizado. O pouso da regra permanente continua previsto para depois de 23/12 às 18h. (CLAUDE.md:193-196, app/docs/LEIS.md:62, app/docs/CORTES.md:857, app/docs/BACKLOG.md:3010, x_1_aval.txt:1-5, x_5_aval_ato6.txt:1)
-
-**2. Guarda — verde.** O diff mostra somente três alterações, título, data das refs e caminho do seco. A identidade dos arquivos efetivamente executados em produção permanece [nao verificado]. (x_2_diff_ato6_ato7.txt:1-12) [nao verificado]
-
-**3. Seleção — vermelho.** Situação dos bloqueios da primeira volta:
-
-- **24 horas:** ampliadas para 96 horas, incluindo o PROXIMO. A cobertura de todas as obras efetivamente em voo permanece [nao verificado]. (x_3_separa.py:14-20)
-- **Sem data:** ordenação corrigida. A retenção incondicional ainda depende de a obra pertencer a `viva`. Sem efeito no seco apresentado, cujas entradas têm data. (x_3_separa.py:39-41, x_6_seco.txt:1-909)
-- **Seco:** fornecido nesta volta, permitindo conferir nominalmente as exclusões. (x_6_seco.txt:1-909)
-
-### Bloqueio encontrado
-
-O agrupamento ainda perde cópias classificadas como `SEM-OBRA` quando o prefixo abreviado está ausente de `AL`. Também aceita diretamente uma classificação de obra incorreta. (x_3_separa.py:28-36)
-
-| Obra | Cópias ausentes da retenção | Evidência |
-|---|---|---|
-| SELOS-LENTOS-CENSO-300 | `wt-selos-lentos-cb1c` | Marcada NOVA2, de 22/12 às 00:24, vinculada à antiga SELOS-LENTOS. O corte vigente situa cb1c na CENSO-300. (x_6_seco.txt:810, app/docs/CORTES.md:996) |
-| O50 | `wt-o50-rec-c21-e` e `wt-o50-rec-c21-f` | Mesmo HEAD da candidata preservada, porém mais recentes. A junção `wt-o50-juncao-c21`, ainda mais nova, também está ausente. (x_6_seco.txt:212,561,603-604, x_4_ficam.txt:48-49) |
-| AVISO-ABONO | `wt-aviso-rec-g4-a` e `wt-aviso-rec-g4-b` | Mesmo HEAD da candidata das 11:53:08, com data posterior de 11:58:36. (x_6_seco.txt:49-50,69, x_4_ficam.txt:15-16) |
-
-O pertencimento dessas cópias aos respectivos recortes é sustentado pelos nomes e pelos HEADs registrados no seco. A confirmação pelos arquivos originais de cada etapa permanece [nao verificado].
-
-A proteção por PROXIMO está abrangente. A expansão de prefixos cobre, por exemplo, `wt-o121-rec-t6a` até `t6d`, todos preservados. Ainda há limitação quando o próprio prefixo corresponde a uma cópia existente ou recebe sufixo maior que dois caracteres sem hífen final. (x_3_separa.py:8-13,21-22, x_4_ficam.txt:114-117)
-
-A retenção das duas mais novas de DIA e INTERVALO está correta pelas datas fornecidas. (x_6_seco.txt:341-344,441-442, x_4_ficam.txt:79-82,101-102)
-
-**4. Volta ao chat.** Nenhuma nova pergunta de lei ou novo `!` é necessária para corrigir tecnicamente o lote. A seleção precisa de reconferência verde antes do ato7. Respeitar a bateria de host, inclusive entre relances, e a volta das 09:20. Se o `/` permanecer em 75% ou acima, voltar com os cinco maiores medidos novamente. (app/docs/LEIS.md:62, CLAUDE.md:239-242, app/docs/CORTES.md:1001, x_1_aval.txt:4-7)
-
-_6454 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6458 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
