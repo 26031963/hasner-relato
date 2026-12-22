@@ -1,7 +1,165 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 20:41** · publicado em **22/12/2026 20:41** (UTC-3)
+> Ultima resposta processada: **22/12/2026 20:42** · publicado em **22/12/2026 20:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 20:42 · sessao 52d0a5154950 · CRON-NAO-CABE-SOMBRA-155-MIN · leitura · origem=Code
+
+RESUMO: achado | proximo: colher a medicao de 25/12 | onde: bin/crons_duracao.py:78
+
+## 1. Já faz ou é produção?
+
+É um achado operacional real. A recusa da agenda é intencional quando a duração medida ultrapassa o corredor. O ensaio instalado continua funcionando, conforme o dado fornecido. `app/config/crons.py:284-304`, `app/docs/RELATO.md:1083`.
+
+| Componente | Efeito da recusa | Evidência |
+|---|---|---|
+| `crons.sh check` | RC 1 antes de comparar a agenda | `bin/crons.sh:18` |
+| `crons.sh install`, inclusive `--seco` | Impedido | `bin/crons.sh:18-40` |
+| Medição das 04:05 | Continua usando os horários instalados | `bin/crons_duracao.py:43-66` |
+| Régua na árvore viva | Selo fabricante vermelho quando executado | `bin/tests/test_fabricante_seco.sh:233-255`, `bin/regua.sh:138-145` |
+| Push pelo hook | Pode passar usando a cópia do SHA | `bin/pre-push.sh:27-42,65-74,144` |
+| Deploy | Portão E2 consulta carimbo de hoje, status OK e existência do banco de ensaio | `bin/deploy.sh:126-150`, `bin/sombra.sh:546-569` |
+| Placar A5 das 08:40 | A derivação dos esperados levanta antes de produzir o placar e seus alarmes | `app/core/management/commands/pipeline_placar.py:40-53,112-149` |
+| Placar Code | Contadores de crons faltantes e excedentes podem apresentar falso zero | `bin/placar_code.sh:33-40` |
+| Vigia de cron quebrado | Continua recebendo o RC 1 pelo envelope | `bin/cron_run.sh:22-35`, `bin/placar_code.sh:472-473` |
+
+O efeito sobre a observação é relevante. O A5 perde também os alarmes consolidados de fio mudo e nunca bateu sem adesão. `app/core/management/commands/pipeline_placar.py:148-174`. A ocorrência efetiva dessa perda em produção é [nao verificado].
+
+**Censo dos leitores**
+
+- `render()` é consumido pelo comando Django, por `crons.sh`, pelo selo fabricante e pelos testes de documentação e derivação. `app/core/management/commands/crons.py:41-55`, `bin/crons.sh:18`, `bin/tests/test_fabricante_seco.sh:234`, `app/core/tests/test_crons_na_documentacao.py:7,43`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:81`.
+- `crons_duracao.json` é lido por `_dur_medida()` e pelo próprio medidor para conservar valores anteriores quando faltam amostras. `app/config/crons.py:154-168`, `bin/crons_duracao.py:102-125`.
+- `DUR_MAX_S` alimenta `inicio_derivado()` e `duracao_s()`. Este último serve aos prazos dos encadeados, disparos diários e contrato de sobreposição. `app/config/crons.py:284-295`, `app/config/orcamento_cron.py:17-81,98-112`.
+- Os demais leitores diretos em selos estão em `app/chamados/tests/test_contract_crons.py:264-459`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:79-195`, `app/chamados/tests/test_jv4a_elo_encadeado_tem_log.py:34-38`, `app/core/tests/test_orcamento_cron.py:3-18`, `app/core/tests/test_crons_marca_cobre_install.py:12-14`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:47-51` e `bin/tests/test_medicao_de_cron_nao_expira.sh:118-127`.
+
+A derivação preguiçosa preserva a consulta das correntes e do próprio bloco da sombra. O bloco exclui os RAW antes de perguntar o horário. `app/config/crons.py:97-114,1962-2008,2062-2068`.
+
+## 2. Quanto afeta?
+
+**A noite de 17/12 sai da janela em 25/12.** O corte é inclusivo pela data de início da corrida. Em 24/12, o corte ainda é 17/12. `bin/crons_duracao.py:78,92`.
+
+A fórmula real é:
+
+```text
+corte = hoje - 7 dias
+p95 = sorted(vs)[int(round(0.95 * (len(vs) - 1)))]
+dur_s = max(30, int(round(p95 * 1.5)))
+dur_min = ceil(dur_s / 60)
+```
+
+Entram corridas com duração inteira, exit 0 ou 2 e horário compatível com o crontab instalado. O `round` é o do Python. `bin/crons_duracao.py:31-36,43-101`, `app/config/crons.py:291-292`.
+
+| Conta | 22/12 | 25/12, considerando somente amostras conhecidas que permanecerão |
+|---|---:|---:|
+| P95 bruto | 9.289 s | 8.906 s |
+| Com folga | 13.934 s | 13.359 s |
+| Minutos arredondados para cima | 233 | 223 |
+| Corredor disponível | 225 | 225 |
+| Sobra | **−8 min** | **+2 min** |
+
+Fontes da conta: anexo `x_1_tempos.txt:8-15`, `bin/crons_duracao.py:69-101`, `app/config/crons.py:191,241-242,291-304`.
+
+As noites de 23, 24 e 25/12 ainda são [nao verificado]. Para caber, o P95 bruto precisa ficar em até 9.000 segundos. `app/config/crons.py:291-295`.
+
+O registro de `app/docs/BACKLOG.md:3527` indica 24/12 e três minutos de sobra. A função real e as amostras fornecidas dão 25/12 e dois minutos de sobra.
+
+Colaboradores, dias de folha e dinheiro afetados são [nao verificado].
+
+## 3. Cabe em saída existente?
+
+**(a) Esperar a janela virar.**
+
+Preserva o ensaio completo, o backup e a agenda instalada. Custo de três dias com instalação de crons impedida, régua viva potencialmente vermelha e A5 comprometido. A própria medição das 04:05 pode recuperar a agenda. `bin/crons_duracao.py:43-101`, `bin/crons.sh:14-18`, `app/core/management/commands/pipeline_placar.py:40-53`.
+
+**(b) Mover o vizinho.**
+
+O primeiro horário matematicamente possível para o backup seria **04:08**. É necessário acomodar também a sequência existente.
+
+- Medição às 04:05, métricas às 04:07, scores às 04:09, reload às 04:16 e piso do eval às 04:06. `app/config/crons.py:351-359,435-438,635-639`.
+- O backup percorre os tenants serialmente, produz dumps, verifica sua leitura e conserva 14 dias. `scripts/backup_all.sh:5-8`, `scripts/backup_tenant.sh:4-17`.
+- A variante convencional da sombra consome esses backups. A sombra da virada produz seus próprios dumps. `bin/sombra.sh:330-344`.
+- A proteção das raias impede concorrência com o backup entre 03:40 e 04:45. `bin/trava.sh:22-50`, `app/core/esteira_vigia.py:382-390,572`.
+
+A duração viva dos demais crons e a viabilidade de uma nova grade inteira são [nao verificado].
+
+**(c) Encurtar o ensaio.**
+
+| Etapa serial existente | Local |
+|---|---|
+| Garantir banco e extrair dumps de juliani e public | `bin/sombra.sh:327-342` |
+| Recriar banco, restaurar public e juliani, verificar restauração | `bin/sombra.sh:346-389` |
+| Capturar classificação, mascarar dados e validar selo | `bin/sombra.sh:391-402` |
+| Comparar catálogo, migrations e completude, carimbar | `bin/sombra.sh:411-452` |
+| Importar lavra e derivar bloco da agenda | `bin/sombra.sh:454-475` |
+| Repor lavra e executar cada comando em sequência | `bin/sombra.sh:476-513` |
+| Consolidar resultados, carimbar e publicar captura | `bin/sombra.sh:514-542` |
+
+As consultas independentes de completude e catálogo são candidatas a paralelismo. Os dois dumps também podem ser estudados, sujeito à consistência requerida e à carga em produção. O SHA-256 já corre simultaneamente à restauração. `bin/sombra.sh:330-368,411-451`.
+
+O bloco compartilha banco e lavra, além de preservar a ordem dos encadeados. A independência entre seus comandos é [nao verificado]. `bin/sombra.sh:490-512`, `app/config/crons.py:2049-2093`.
+
+Já há medição suficiente para investigar a origem:
+
+- Duração total pelo envelope. `bin/cron_run.sh:7-13`.
+- Espera da trava. `bin/sombra_trava.sh:17-31`.
+- Segundos por comando em `resultado.tsv` e `resultado_hist/`, excluindo a reposição anterior da lavra. `bin/sombra.sh:504-524`.
+
+A distribuição dos 9.289 segundos pelas etapas é [nao verificado]. Mesmo encurtando as próximas corridas, a amostra de 17/12 permanece no P95 até sair da janela. `bin/crons_duracao.py:69-101`.
+
+**(d) Usar outra saída existente.**
+
+O incremental exige base completa do dia, mede sua duração e declara a cobertura da janela. Conserva o status anterior do ensaio. `bin/sombra.sh:194-231`.
+
+O portão por comando tocado já está registrado como alternativa, condicionado à cura de escala. Exigiria alterar a cobertura E2. `app/docs/BACKLOG.md:920`. Sua implementação em produção é [nao verificado].
+
+## 4. Depende de juiz ou arquivo em obra?
+
+| Saída | Arquivos envolvidos |
+|---|---|
+| Esperar | `app/config/crons_duracao.json`, pelo escritor existente `bin/crons_duracao.py:124-125` |
+| Mover agenda | `app/config/crons.py`, `app/docs/CRONS.md`, selo `app/core/tests/test_cron_mede_as_0405.py:16-20` |
+| Encurtar | `bin/sombra.sh` ou código dos comandos identificados pelo histórico. Arquivos específicos [nao verificado] |
+| Portão por comando | `bin/deploy.sh`, lógica de cobertura da sombra e respectivos selos |
+
+`app/config/crons.py` permanece exclusivo do Opus, conforme `CLAUDE.md:331-335` e `bin/codex_pergunta.sh:328`. `bin/deploy.sh` também permanece no residual exclusivo, conforme `bin/codex_pergunta.sh:351-358`.
+
+Há ainda a trilha B já registrada, `CRON-15-FIM-B-0512-1102`, que pretende disparar os dependentes pelo fim da sombra e exige um escritor por vez em `crons.py`. `app/docs/BACKLOG.md:888`. Seu estado atual é [nao verificado]. Se ainda estiver viva, a alteração de agenda pertence à obra dona, conforme `CLAUDE.md:273-276`.
+
+## 5. Apetite
+
+Tetos propostos, sujeitos à decisão de abertura prevista em `CLAUDE.md:277-282`.
+
+| Saída | Voltas |
+|---|---:|
+| Esperar e colher a medição | 0 de construção, 1 de conferência |
+| Mover a agenda | 2 |
+| Investigar histórico e executar uma cura de escala comprovada | 2 |
+| Portão por comando | 3, dentro da obra já registrada |
+
+Os custos efetivos dessas voltas são [nao verificado].
+
+## Decisão
+
+**Não abrir obra independente agora. Recomendo esperar a medição de 25/12 e conferir o `crons.sh check` existente.** A saída tem custo de construção zero, preserva a cobertura do ensaio e pode recuperar a agenda pela própria renovação da janela. `CLAUDE.md:270-283`, `bin/crons_duracao.py:78-101`.
+
+Ficam [nao verificado] as próximas durações, a ocorrência dos alarmes em produção, o custo de cada etapa, eventuais crons aguardando instalação e o estado atual da trilha B.
+
+## 22/12 20:42 · sessao 48bbd4a85a4c · - · - · origem=Ronald (tmux)
+
+**P1 — problema de produção, com raio delimitado.**
+
+- Instalação e comparação de toda a agenda impedidas, inclusive instalação seca. O render falha antes de ler ou alterar o crontab instalado. `bin/crons.sh:14-40`.
+- `crons_duracao.py` continua medindo pelo crontab realmente instalado e escreve antes do render. `bin/crons_duracao.py:43-66`, `bin/crons.sh:14-18`.
+- Vigia A5 das 08:40 perde a comparação inteira e os alarmes de fio mudo e nunca bateu sem adesão, pois pergunta o horário da sombra antes de ler medições. `app/config/crons.py:803`, `app/core/management/commands/pipeline_placar.py:40-53`, `:112-114`, `:148-149`.
+- Placar Code engole falha e conta somente linhas do diff, portanto falsa ausência de divergência. `bin/placar_code.sh:33-39`, `:460-461`. Vigia independente de cron quebrado continua lendo rc do envelope. `bin/cron_run.sh:11-35`, `app/core/services/crons_quebrados.py:24-48`, `:57-73`.
+- Sombra e cadeia de cartório preservadas pelo agendamento preguiçoso. `app/config/crons.py:97-114`, `:1962-2006`, `:2062-2068`, `app/config/orcamento_cron.py:32-50`.
+- Deploy lê carimbo de hoje, status OK e existência do banco de ensaio, além do reload instalado. `bin/deploy.sh:126-150`, `:284`, `:404`, `bin/sombra.sh:545-568`, `bin/selo_reciclagem.sh:70-79`.
+- Régua viva efetivamente executada cai no selo fabricante. O atalho de régua ainda compara somente `.py` e `.html`, podendo pular o selo quando só JSON mudou. `bin/tests/test_fabricante_seco.sh:233-255`, `bin/regua.sh:25-45`, `:84-94`, `:138-145`.
+- Push testa o commit materializado, não a árvore viva, e não roda todos os selos de host. JSON sujo impede equivalência para reaproveitar carimbo, mas sozinho não barra push. `bin/pre-push.sh:12-16`, `:27-42`, `:65-74`, `:144`. O pre-commit só barra divergência dos próprios arquivos staged. `bin/index_vs_arvore.sh:61-77`.
+- Vigia da árvore pode pegar JSON vivo via rsync ou ficar cego via fallback HEAD. `bin/vigia_arvore.sh:36-59`, `:75-88`. Resultado real [nao verificado].
+- Gerador de diagrama atualmente exclui RAW antes de consultar horário, logo a sombra não o derruba por essa via. `app/core/management/commands/gerar_diagrama.py:166-172`.
+
+O leitor do JSON é `_dur_medida`, além da leitura do próprio valor anterior pelo medidor. `app/config/crons.py:154-168`, `bin/crons_duracao.py:102-118`. Os consumidores diretos de `DUR_MAX_S` em produção são `inicio_derivado` e `orcamento_cron.duracao_s`, este último alimentando prazos de corrente e orçamento/colisões da grade. `app/config/crons.py:284-296`, `app/config/orcamento_cron.py:17-50`, `:61-112`. Os leitores diretos de `render` são o management command, selo fabricante e testes de documentação/cron longo. `app/core/management/commands/crons.py:21,55`, `bin/tests/test_fabricante_seco.sh:234`, `app/core/tests/test_crons_na_documentacao.py:7,43`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:81,401`.
 
 ## 22/12 20:41 · sessao 456fab45326d · - · - · origem=Ronald (tmux)
 
@@ -1892,160 +2050,4 @@ A consulta encaminhada conta pessoas e dias atualmente registrados como trabalho
 
 **[nao verificado]** Para determinar a causa individual de 938, faltam a ata de 22/12, ciclo e vínculo, `FolgaDia`, cobertura aprovada/justificativa, batidas apuráveis do turno inteiro e registro da execução da vigia. O horário fornecido é compatível com a vigia, mas não identifica o processo.
 
-## 22/12 18:55 · sessao 0d261a779f58 · POUSO-REGRAVA-NA-SKILL · construtor · origem=Code
-
-RESUMO: verde | proximo: Code confere a prova e encaminha ao opus final | onde: .claude/skills/dinheiro-e-exportacao/SKILL.md:30
-
-**Prova executada:** selo retornou rc 1 com apenas a referência atualizada, acusando a falta dos três nomes novos. Com o parágrafo inserido, retornou rc 0, com 205 nomes preservados e 8 MORDE vermelhos (`bin/tests/test_claude_md_regras_preservadas.sh:68-72,223-224`).
-
-**Mutante:** apagar integralmente o parágrafo POUSO-REGRAVA, mantendo a referência atualizada. [nao verificado]
-
-**Nomes extraídos** (`bin/tests/test_claude_md_regras_preservadas.sh:54-56`):
-
-- `ESPELHO-ONLINE` — existente.
-- `L-121` — acrescentado.
-- `POUSO-REGRAVA` — acrescentado. [nao verificado]
-- `POUSO-REGRAVA-2212-1900` — acrescentado. [nao verificado]
-
-**Diff**
-
-```diff
---- a/.claude/skills/dinheiro-e-exportacao/SKILL.md
-+++ b/.claude/skills/dinheiro-e-exportacao/SKILL.md
-@@ -27,6 +27,12 @@
-      portao (nem o (a) reversao previa nem DIFF antecipado seguram o apply); a lista do que mudou, gerada NO ATO, e o efeito e
-      vai ao DP como Pauta DP, sem TXT de reposicao; a volta e o `git revert`. Vale tambem para a exportada SEM linha na
-      `GUARDA_COMPETENCIA` (item 2, L-113: a comp 10 pela GUARDA-10-B). A GUARDADA (linha na GUARDA_COMPETENCIA) segue o item 2.
-+     POUSO-REGRAVA (corte Ronald POUSO-REGRAVA-2212-1900; e o passo de pouso da L-121, que alcanca a competencia anterior [nao verificado]
-+     tambem): todo pouso que muda conta de folha regrava no mesmo marco, por este item 1 e pelo ESPELHO-ONLINE, toda [nao verificado]
-+     competencia sem TXT vigente, sem tranca, fora da `GUARDA_COMPETENCIA` e sem holerite publicado em que a conta mudou, [nao verificado]
-+     com a lista do que mudou gerada NO ATO, e depois mede a porta dessas competencias. Aval de pouso so deixa competencia [nao verificado]
-+     de fora dizendo `corte Ronald` e o custo. Custo escrito: cada pouso de conta carrega a regravacao e a medida da porta, [nao verificado]
-+     cerca de 21 min por competencia nas quatro empresas.
-   2. COMPETENCIA EXPORTADA (L-092), SO A COM LINHA NA `GUARDA_COMPETENCIA` (`ponto/services/fechamento.py`, cadastrada a
-      mao; hoje 09 de 2026 -- aval DINHEIRO-2-x-L113-2511, 25/11; a 10 saiu na GUARDA-10-B): exportada SEM linha recalcula pela L-113 (caminho
-      generico, TXT novo substitui e o anterior fica guardado), com DIFF de impacto publicado ANTES de ato de frota e aviso [nao verificado]
---- a/bin/tests/claude_md_regras.ref
-+++ b/bin/tests/claude_md_regras.ref
-@@ -113,6 +113,7 @@
- L-114
- L-116
- L-117
- L-118
-+L-121
- L-123
- L-126
- L-NNN
-@@ -159,6 +160,8 @@
- PONTUALIDADE-SO-CONTRA-O-DIA-DECLARADO
- PORTA-EXTRA-E-CONTADOR
- POUSO-EM-COMBOIO [nao verificado]
-+POUSO-REGRAVA [nao verificado]
-+POUSO-REGRAVA-2212-1900 [nao verificado]
- PRE-APROVADO
- PRE-APROVADO-AMPLIA
- PRE-APROVADOS
-```
-
-Conferência byte a byte contra a base confirmou exclusivamente as adições acima. Certificação pelo Code e opus final pendente.
-
-## 22/12 18:51 · sessao c53016a1c744 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
-
-RESUMO: verde | proximo: conferir as guardas por empresa e competencia, gerar reversao e executar o item (2) | onde: app/ponto/services/fechamento.py:1894
-
-O aval é executável pelo escritor existente, desde que as guardas do próprio aval sejam conferidas antes da escrita. O comando isolado não as garante integralmente. `app/ponto/services/fechamento.py:704-710,754-763`.
-
-## 1. Cortes e leis vigentes
-
-**As emendas nomeadas conferem.**
-
-| Corte | Trecho literal decisivo |
-|---|---|
-| TETO-PAUSA-BATIDA | “A comp 11 NAO se recalcula: ela esta em homologacao com o Gabriel.” `app/docs/CORTES.md:994` |
-| GRAVADO-DA-11-OPCAO-A | “para o resto da comp 11 o item (6) segue.” `app/docs/CORTES.md:1225` |
-| ULTIMO-DIA V3, item (1) | “Esta obra nao manda recalcular nada; evento recalcula sozinho pela L-113”. `app/docs/CORTES.md:1105` |
-| ULTIMO-DIA V3, Proibido | “recalcular competencia por ordem desta obra”. `app/docs/CORTES.md:1112` |
-| HOMOLOGA-COMP11 | “diferenca ja conhecida, nao corrigir”, mantendo a lista do DP. `app/docs/CORTES.md:979` |
-
-**Demais disposições examinadas:**
-
-- **PORTA-MEDE-O-MES:** “Proibido: juiz novo, mudar valor, carimbo ou veredito da porta”. Recalcular pelo escritor existente e medir novamente respeita o contrato da medição. `app/docs/CORTES.md:1041-1044`.
-- **COMP11-SEM-TRAVA:** “a regra nova vale para todos os meses abertos”. O evento continua autorizado e o novo aval acrescenta o pouso como ocasião de regravação. `app/docs/CORTES.md:793`.
-- **GERAR-TXT-NAO-FECHA:** “mudar competencia trancada, holerite publicado do proprio colaborador ou competencia na GUARDA_COMPETENCIA; cron ou lote passar a escrever em mes antigo”. As guardas permanecem obrigatórias. O recálculo manual expressamente autorizado utiliza um comando existente. `app/docs/CORTES.md:969`, `app/ponto/management/commands/recalcular_fechamento.py:6-12`.
-- **FOLHA-ESTRATIFICA:** “Proibido: tocar gravado de competencia exportada; reabrir a FOLHA-ONLINE com outro nome.” A regravação operacional cabe na L-121. `app/docs/CORTES.md:792`, `app/docs/LEIS.md:144`.
-- **L-092 e L-113:** “A L-113 VENCE FORA DA GUARDA”. A guarda atual contém somente a 09/2026. `app/docs/LEIS.md:127,160-161`, `app/ponto/services/fechamento.py:39-53`.
-- **L-121:** “reconstruir pela PORTA as projecoes da competencia NAO exportada”. Sustenta a regravação. `app/docs/LEIS.md:144`.
-- **L-124:** “o passado fica FOTO ate fato novo”. O horizonte e o julgamento das células continuam preservados. `app/docs/LEIS.md:147`.
-- **OITO-DA-01 V2:** “Proibido: construir ou curar; gravar em banco ou em arquivo de producao”. A proibição pertence àquela leitura. O item (2) constitui autorização específica de produção. `app/docs/CORTES.md:1135`.
-- **HE-RETEM-SO-O-COLAB:** “RETEM SO O COLAB, nunca a empresa” refere-se à HE pendente. O degrau seguinte ainda depende de contrato e aval para construção. `app/docs/CORTES.md:782`, `app/docs/LEIS.md:140`.
-
-Os proibidos nominais dos avais 1705 e 1720 pertencem às respectivas ordens já cumpridas. `app/docs/CORTES.md:1214-1216,1224-1227`.
-
-Nenhuma disposição adicional impeditiva foi identificada nos cortes examinados.
-
-## 2. DINHEIRO e cláusula pétrea
-
-**Confere.**
-
-- DINHEIRO 1 autoriza “apply de dinheiro (recalculo, relavratura, cura do motor)” com reversão, exportada intacta e prova de frota. `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-24`.
-- ESPELHO-ONLINE determina “mudou o calculo, o numero muda” e “a lista do que mudou, gerada NO ATO”. A lista também deve chegar ao DP. `.claude/skills/dinheiro-e-exportacao/SKILL.md:25-29`.
-- DINHEIRO 2 e 3 preservam a guarda e o contrato do TXT vigente. `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-44`.
-- A skill integra a pétrea. O rito exige “MAO UNICA, com opus final completo e `APROVA-DIFF` antes do merge”. O Codex pode construir a alteração em obra nova. `CLAUDE.md:345-356`.
-
-A alteração textual posterior é compatível com a vigência imediata expressamente determinada pelo corte.
-
-## 3. Comportamento do comando
-
-**Atende à regravação da competência inteira pelo universo do escritor.**
-
-“Vazio = a competencia inteira.” `app/ponto/management/commands/recalcular_fechamento.py:96-97,113,130-132`.
-
-| Caso | Comportamento |
-|---|---|
-| Pessoa aprovada | Regrava os valores e preserva o carimbo. “`status='aprovado'` NAO barra”. `app/ponto/services/fechamento.py:725-728` |
-| Holerite publicado | Pode regravar. A guarda do holerite é consultável separadamente. `app/ponto/services/fechamento.py:704-710`, `app/folha/export.py:732-737` |
-| Competência trancada | Pode regravar. “nem `exportada`, nem `trancada`, nem `paga`”. `app/ponto/services/fechamento.py:710` |
-| Pessoa de outra empresa | Excluída pelo `filter(empresa_id=empresa_id)`. `app/ponto/services/fechamento.py:569-572` |
-| Pessoa da empresa sem vínculo de escala na janela | Integra o universo conforme situação e desligamento. A ausência de escala limita a apuração, sem excluir automaticamente o mensal. `app/ponto/services/fechamento.py:569-572,1033-1044` |
-
-**Escritas efetivas:**
-
-- Mensal, inclusive carimbos de atualização, mesmo sem diferença monetária. `app/ponto/services/fechamento.py:1419-1449`.
-- DiaPago motor e oráculo. A lavratura executa `delete()` e `bulk_create()`. `app/ponto/services/fechamento.py:1463-1500,1511-1546`, `app/ponto/services/dia_pago.py:394-395`.
-- Célula, aprovação e pergunta permanecem sem escrita direta nesse caminho. `app/ponto/services/fechamento.py:846,1401-1406,1419-1500`, anexo 3, seção 2.
-
-A leitura coerente de “onde a conta lida ja mudou” é por empresa × competência, conforme o item (1) e o recálculo integral do item (2). O escritor relavra também o DiaPago, projeção financeira abrangida pela L-121. `app/docs/LEIS.md:144`, `app/ponto/services/fechamento.py:1459-1461`.
-
-**Condições de execução:** consultar entrega, tranca, guarda e holerites, garantindo essas condições durante a escrita. O registro das 18:21 informa “nenhuma na 11, 12 ou 01/2027” quanto a holerites publicados. Estado atual [nao verificado]. `app/docs/RELATO.md:1022`, `app/ponto/services/fechamento.py:1894-1917`.
-
-A reversão precisa ser anterior e incluir mensal e DiaPago. A fotografia JSON do próprio comando é gravada depois do recálculo. Existe instrumento anterior apropriado. `app/ponto/management/commands/recalcular_fechamento.py:130-151`, `bin/snapshot_o263_comp10.py:132-154`.
-
-## 4. Competências 12 e 01/2027
-
-A regra financeira alcança igualmente as três competências abertas. `app/docs/CORTES.md:793`, `app/docs/LEIS.md:144`.
-
-A distinção existente é de alcance automático da medição. “A anterior primeiro”, enquanto estiver sem TXT vigente. Em 22/12, a corrente é 01/2027 e a anterior é 12/2026. A 11 exige medição explícita. `app/docs/CORTES.md:978,1041`, `app/ponto/services/he_pendente_lavrado.py:341-346`.
-
-## 5. Números e citações
-
-| Referência do aval | Conferência |
-|---|---|
-| Conferência vermelha do 1830 | Confere. `app/docs/RELATO.md:1022`. |
-| Censo com 7 bloqueios | Confere, B1–B7 do anexo 3. `app/docs/RELATO.md:1020`. |
-| RELATO:4 | Confere, PAREI das 18:26. `app/docs/RELATO.md:4`. |
-| DECISAO 1 | Confere com a pergunta sobre alcance da L-121 às competências anteriores, no anexo 4. `app/docs/LEIS.md:144`. |
-| 1 pessoa, 92 min | Confere. `app/docs/CORTES.md:1110`. |
-| 161 pessoas em 17/12 | Confere. `app/docs/CORTES.md:792`. |
-| Atualização da lista às 17:32 | Confere. `app/docs/RELATO.md:1039`. |
-| Cerca de 21 min por competência | Confere como custo medido da porta: 21,1 min somando as quatro empresas. Custo conjunto de regravação e medição [nao verificado]. `app/docs/RELATO.md:26`. |
-
-## 6. Fila de redação e execução
-
-- Explicitar na regra do pouso que a competência inteira pode ser regravada quando a conta mudar, incluindo a relavratura de DiaPago. O escritor atual atualiza também linhas cujos minutos permaneceram iguais. `app/ponto/services/fechamento.py:1419-1500`.
-- Precisar “sem medir o passado”, pois a ordem exige medir a própria comp 11 depois do apply. `app/docs/CORTES.md:1041,1215`.
-- Distinguir o custo da medição do custo adicional da regravação. `app/docs/CORTES.md:1040,1045`.
-- No degrau seguinte, considerar que o contador atual pertence à competência inteira. A proposta pode ser elaborada em somente leitura, com teto, preservando a decisão de construção para outro aval. `app/docs/CORTES.md:1042,1236`, `CLAUDE.md:277-281`.
-
-**Verde para a ordem**, com conferência das guardas exigidas e reversão anterior à execução. O resultado efetivo de produção permanece [nao verificado]. [nao verificado]
-
-_6549 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6551 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
