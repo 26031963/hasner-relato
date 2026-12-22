@@ -1,7 +1,320 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 11:59** · publicado em **22/12/2026 11:59** (UTC-3)
+> Ultima resposta processada: **22/12/2026 12:03** · publicado em **22/12/2026 12:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 12:03 · sessao f0c6985df0c5 · PORTA-MEDE-A-QUE-VAI-SAIR · leitura · origem=Code
+
+RESUMO: verde | proximo: rodar na vez da sombra | onde: bin/sombra.sh:618
+
+```python
+# OITO-DA-01-TEM-DONO-V2-2212-1155 — somente leitura, rollback.
+#
+# Comando real: app/relatorios/management/commands/cartao_x_txt_divergentes.py:20
+# Comparador real: app/relatorios/cartao_pela_celula.py:207
+# Juiz real: app/ponto/services/fechamento.py:2083
+# Unicidade por pessoa e competencia: app/ponto/models.py:490
+# Carimbos: app/ponto/models.py:458,469,484
+# Horario local: app/config/settings/base.py:94
+# Banco e servidor: app/config/settings/sombra.py:49
+# Tenant e porta: bin/sombra.sh:625
+#
+# A porta repoe a lavra na sombra antes deste roteiro (bin/sombra.sh:624).
+# A prova de rollback cobre a transacao deste roteiro.
+# A porta imprime um echo depois do Python (bin/sombra.sh:628).
+# O sinal verde da leitura e CONTAGEM status=verde seguido de FIM_OK. [nao verificado]
+#
+# [nao verificado] Execucao, total desta rodada, IDs, classificacoes,
+# carimbos, igualdade efetiva dos fechamentos e mascara da sombra.
+# [nao verificado] Excecoes internas engolidas sem propagacao ou log.
+
+import io
+import logging
+import re
+import sys
+from collections import Counter
+from contextlib import redirect_stdout, redirect_stderr
+from unittest.mock import patch
+from zoneinfo import ZoneInfo
+
+fora = sys.stdout
+MES, ANO = 1, 2027
+
+erros = []
+erros_log = set()
+ids = []
+respostas = []
+total = None
+antes = depois = None
+rollback_ok = False
+
+# Bloqueia inclusive os handlers com streams previamente abertos.
+# O logger de fechamento recebe nome e excecao:
+# app/ponto/services/fechamento.py:1561-1568.
+# Handlers de console e arquivo: app/config/settings/saas.py:133-181.
+def log_mudo(self, record):
+    if record.levelno >= logging.ERROR:
+        tipo = (record.exc_info or sys.exc_info())[0]
+        erros_log.add(tipo.__name__ if tipo else "ERROR")
+
+
+# Formato publicado pelo comando: [nao verificado]
+# app/relatorios/management/commands/cartao_x_txt_divergentes.py:40-41,71-78.
+# Chaves e pares numericos: app/relatorios/cartao_pela_celula.py:240-268.
+NUMERO = r"-?(?:[0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?|inf|nan)"
+CHAVE = (
+    r"(?:total_extras_50|total_extras_100|total_extras_100_feriado|"
+    r"total_noturnas|total_intra_indenizada|dias_falta|"
+    r"total_extras|atraso_diurno)"
+)
+PAR = rf"'{CHAVE}': \({NUMERO}, {NUMERO}\)"
+LINHA_COL = re.compile(
+    r"  col([0-9]+) \{" + PAR + r"(?:, " + PAR + r")*\}"
+)
+LINHA_TOTAL = re.compile(r"cartao_x_txt_divergentes=([0-9]+|\?)")
+LINHAS_GERAIS = (
+    re.compile(
+        r"competencia 01/2027: [0-9]+ colaborador\(es\) "
+        r"elegiveis ao TXT, [0-9]+ divergente\(s\)"
+    ),
+    re.compile(
+        r"dias em aberto \(furo sem decisao\): "
+        r"[0-9]+ dia\(s\) em [0-9]+ colaborador\(es\)"
+    ),
+    re.compile(r"dias_em_aberto=[0-9]+"),
+    re.compile(r"sem lavra da certificacao: sem competencia de referencia"),
+)
+
+
+def publicar_saida(texto):
+    encontrados = []
+    numeros = []
+
+    for linha in texto.splitlines():
+        col = LINHA_COL.fullmatch(linha)
+        numero = LINHA_TOTAL.fullmatch(linha)
+
+        if col:
+            encontrados.append(int(col.group(1)))
+        elif numero:
+            numeros.append(numero.group(1))
+        elif not any(p.fullmatch(linha) for p in LINHAS_GERAIS):
+            erros.append("saida_do_comando_fora_do_formato")
+            continue
+
+        print(linha, file=fora, flush=True)
+
+    if len(numeros) != 1:
+        erros.append("numero_do_comando_ausente_ou_repetido")
+        return None, encontrados
+
+    if numeros[0] == "?":
+        erros.append("comando_devolveu_?")
+        return None, encontrados
+
+    return int(numeros[0]), encontrados
+
+
+def carimbo_local(valor):
+    if valor is None:
+        return "NULL"
+    return timezone.localtime(valor, ZoneInfo("America/Sao_Paulo")).isoformat()
+
+
+def classificar(cid):
+    classe = "INDETERMINADO"
+    carimbos = "? ? ?"
+
+    try:
+        # Savepoint para preservar a leitura das demais pessoas.
+        with transaction.atomic():
+            linhas = list(
+                fechamentos.filter(colaborador_id=cid)
+                .order_by("pk")
+                .values_list("derivado_em", "previsto_em", "atualizado_em")[:2]
+            )
+
+            if not linhas:
+                motivo = "fechamento_ausente"
+            elif len(linhas) != 1:
+                motivo = "fechamento_multiplo"
+            else:
+                carimbos = " ".join(carimbo_local(v) for v in linhas[0])
+
+                # A classificacao consulta exclusivamente o juiz real.
+                # app/ponto/services/fechamento.py:2111-2114.
+                vencido = projecoes_vencidas_qs(
+                    mes=MES, ano=ANO
+                ).filter(colaborador_id=cid).exists()
+
+                if vencido:
+                    classe = "GRAVADO VENCIDO"
+                    motivo = "presente_no_juiz"
+                else:
+                    classe = "CONTA DIFERENTE"
+                    motivo = "ausente_do_juiz_e_divergente_no_comando"
+
+    except Exception as exc:
+        classe = "INDETERMINADO"
+        motivo = type(exc).__name__
+
+    derivado, previsto, atualizado = carimbos.split()
+
+    print(
+        f"col{cid} {classe} motivo={motivo} "
+        f"derivado_em={derivado} previsto_em={previsto} "
+        f"atualizado_em={atualizado}",
+        file=fora,
+        flush=True,
+    )
+    return cid, classe
+
+
+etapa = "inicializacao"
+
+with (
+    redirect_stdout(io.StringIO()),
+    redirect_stderr(io.StringIO()),
+    patch.object(logging.Logger, "callHandlers", log_mudo),
+):
+    try:
+        from django.conf import settings
+        from django.core.management import call_command
+        from django.db import connection, transaction
+        from django.utils import timezone
+        from ponto.models import FechamentoMensal
+        from ponto.services.fechamento import projecoes_vencidas_qs
+
+        etapa = "guarda_sombra"
+        banco = settings.DATABASES["default"]
+
+        if banco["HOST"] != "sombra_db" or banco["NAME"] != "sombra":
+            raise RuntimeError
+
+        if connection.in_atomic_block or not connection.get_autocommit():
+            raise RuntimeError
+
+        fechamentos = FechamentoMensal.objects.filter(mes=MES, ano=ANO)
+
+        def foto():
+            # Todas as colunas concretas, inclusive textos e carimbos,
+            # mantidas em memoria e jamais publicadas. [nao verificado]
+            return list(fechamentos.order_by("pk").values())
+
+        with transaction.atomic():
+            try:
+                # Barreira adicional de leitura, como bin/sombra.sh:257.
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+                    )
+                    cursor.execute("SELECT current_database(), current_schema()")
+
+                    if cursor.fetchone() != ("sombra", "juliani"):
+                        raise RuntimeError
+
+                    cursor.execute("SHOW transaction_read_only")
+
+                    if cursor.fetchone() != ("on",):
+                        raise RuntimeError
+
+                etapa = "foto_antes"
+                antes = foto()
+
+                etapa = "comando"
+                buf = io.StringIO()
+                comando_ok = True
+
+                try:
+                    call_command(
+                        "cartao_x_txt_divergentes",
+                        mes=MES,
+                        ano=ANO,
+                        ids=True,
+                        stdout=buf,
+                        stderr=io.StringIO(),
+                    )
+                except BaseException as exc:
+                    erros.append(f"comando_excecao={type(exc).__name__}")
+                    comando_ok = False
+
+                total, ids = publicar_saida(buf.getvalue())
+
+                etapa = "classificacao"
+                if comando_ok and total is not None:
+                    for cid in sorted(set(ids)):
+                        respostas.append(classificar(cid))
+
+            finally:
+                etapa = "rollback"
+                transaction.set_rollback(True)
+
+        rollback_ok = True
+
+    except BaseException as exc:
+        erros.append(f"{etapa}_excecao={type(exc).__name__}")
+
+    finally:
+        if antes is not None:
+            try:
+                # Consulta nova, depois da saida do atomic e do rollback.
+                depois = foto()
+            except BaseException as exc:
+                erros.append(f"foto_depois_excecao={type(exc).__name__}")
+
+for tipo in sorted(erros_log):
+    erros.append(f"logger_erro={tipo}")
+
+iguais = antes is not None and depois is not None and antes == depois
+
+print(
+    f"FECHAMENTOS fonte=sombra competencia=01/2027 "
+    f"antes={len(antes) if antes is not None else '?'} "
+    f"depois={len(depois) if depois is not None else '?'} "
+    f"iguais={'sim' if iguais else 'nao'} "
+    f"rollback={'sim' if rollback_ok else 'nao'}",
+    file=fora,
+    flush=True,
+)
+
+if not iguais or not rollback_ok:
+    erros.append("prova_de_leitura_falhou")
+
+contagens = Counter(classe for _, classe in respostas)
+vencidos = contagens["GRAVADO VENCIDO"]
+diferentes = contagens["CONTA DIFERENTE"]
+indeterminados = contagens["INDETERMINADO"]
+soma = vencidos + diferentes + indeterminados
+
+if len(ids) != len(set(ids)):
+    erros.append("id_repetido_no_comando")
+
+if Counter(cid for cid, _ in respostas) != Counter(ids):
+    erros.append("respostas_por_pessoa_inconsistentes")
+
+if total is None or len(ids) != total or soma != total:
+    erros.append("contagem_inconsistente")
+
+for erro in erros:
+    print(f"ERRO {erro}", file=fora, flush=True)
+
+verde = not erros [nao verificado]
+
+print(
+    f"CONTAGEM status={'verde' if verde else 'vermelho'} " [nao verificado]
+    f"comando={total if total is not None else '?'} "
+    f"gravado_vencido={vencidos} "
+    f"conta_diferente={diferentes} "
+    f"indeterminado={indeterminados} soma={soma}",
+    file=fora,
+    flush=True,
+)
+
+if verde: [nao verificado]
+    print("FIM_OK", file=fora, flush=True)
+else:
+    raise SystemExit(1)
+```
 
 ## 22/12 11:59 · sessao 7abd936e7737 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
 
@@ -2676,18 +2989,4 @@ A guarda vigente contempla apenas 09/2026. O caminho de leitura guardada devolve
 
 [truncado em 20000 de 24467 caracteres]
 
-## 22/12 08:15 · sessao b244977029a3 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: verde | proximo: censo e construtor na vez do motor | onde: app/docs/BACKLOG.md:1936
-
-1. **Sim.** O V3 autoriza expressamente as mudanças no contador com zero minuto e os casos novos da comp 12 confirmados pela regra. Cura os dois vermelhos. `x_1_aval.txt:10`, `fechamento.py:1273-1278`, `turnos.py:1153-1173`.
-
-2. **Mensurável.** O DIFF pode comparar pessoa, dia e rubrica, em minutos, com cálculo em memória e sem gravar. `fechamento.py:649-671`, `dia_pago.py:190-210`, `BACKLOG.md:1936`.
-
-3. **Números coerentes.** 236,30 → 236 e 255,89 → 256 (`x_3_desenho.md:4`). Os 939 e 92 minutos coincidem com `CORTES.md:1069,1072`, mas sua decomposição independente permanece [nao verificado]. A 0200 é coerente com HE100 de feriado (`export.py:439-457`, `test_export_59a.py:67-68`); configuração efetiva em produção [nao verificado].
-
-4. **Nada precisa voltar ao chat agora.** Os itens (1)–(5) permanecem compatíveis com `LEIS.md:149,160-161`, `CORTES.md:782,1064-1068`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:25-39`, `bin/codex_pergunta.sh:963` e `bin/disjuntor.py:3910-3929`. Segue o rito de mão única (`CLAUDE.md:163-178`). Prova independente do dinheiro exportado na 09 [nao verificado].
-
-**Ressalva de leitura:** um explorer excedeu a dieta em `fechamento.py:1360-1529`.
-
-_6480 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6481 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
