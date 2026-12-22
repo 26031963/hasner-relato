@@ -1,7 +1,725 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 10:40** · publicado em **22/12/2026 10:40** (UTC-3)
+> Ultima resposta processada: **22/12/2026 10:49** · publicado em **22/12/2026 10:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 10:49 · sessao e2421d59e269 · O121 · censo · origem=Code
+
+RESUMO: achado | proximo: executar a_ensaio.py na sombra [nao verificado] | onde: bin/sombra.sh:618
+
+```python
+# a_ensaio.py
+import hashlib
+import inspect
+import json
+import logging
+import os
+import sys
+import threading
+import traceback
+from collections import Counter
+from contextlib import ExitStack, redirect_stdout, redirect_stderr
+from unittest.mock import patch
+
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core.management import call_command
+from django.db import connections, transaction
+from django.db.backends.base.base import BaseDatabaseWrapper
+from django.test import RequestFactory
+from django.utils import timezone
+
+from chamados.models import DecisaoPergunta, PerguntaDisputa
+from chamados.services.trava_do_colaborador import _TravaDoColaborador
+from colaboradores.models import Colaborador, Empresa
+from colaboradores.services.calendario import contexto_calendario
+from escala.alimentacao import vinculos_dos_dias
+from escala.models import CelulaDia, EscalaColaborador, FolgaDia
+from folha import porta_export
+from folha.export import (
+    _TravaDaEntrega,
+    classificar_export,
+    competencia_entregue,
+    conteudo_do_txt,
+    hash_do_txt,
+    montar_linhas_export,
+    motivos_retencao_celula,
+    validar_layout_dominio,
+)
+from folha.fora_da_folha import dias_que_seguram
+from folha.models import ExportacaoDominio
+from folha.views import gerar_dominio_txt
+from ponto.janelas import janela_fechamento
+from ponto.models import DiaPago, FechamentoMensal
+from ponto.services.cartorio import julgar_celula
+from ponto.services.declarar_dia import checar_declaracao, declarar_dia
+from ponto.services.fechamento import (
+    competencia_do_fato,
+    competencia_trancada,
+    motivo_que_barra_ato_humano,
+    recalcular_fechamento_mes,
+)
+from ponto.services.veredito_celula import resolver_horario
+
+MES, ANO, EMPRESA = 11, 2026, 2
+CONN = connections["default"]
+SAIDA = sys.stdout
+
+[nome] = {
+    "ambiente": "app/config/settings/sombra.py:47",
+    "candidatos": "app/folha/fora_da_folha.py:129",
+    "primeiro": "app/folha/views.py:298",
+    "hora": "app/ponto/services/veredito_celula.py:343",
+    "folga": "app/ponto/services/declarar_dia.py:221",
+    "callbacks": "app/chamados/services/foto_e4b.py:70",
+    "celula": "app/escala/models.py:1903",
+    "dia_pago": "app/ponto/services/dia_pago.py:391",
+    "mensal": "app/ponto/services/fechamento.py:1434",
+    "fora_primeiro": "app/folha/export.py:34",
+    "dentro_segundo": "app/folha/views.py:260",
+    "primeiro_preservado": "app/folha/models.py:174",
+    "segundo_vigente": "app/folha/export.py:668",
+    "alcance_atos": "app/ponto/services/fechamento.py:2320",
+    "alcance_segundo": "app/folha/views.py:237",
+    "rollback": "app/chamados/services/foto_e4b.py:18",
+    "rede": "app/config/settings/sombra.py:53",
+}
+
+RESULTADO = {
+    k: "[nao verificado]" for k in [nome]
+}
+
+
+class Achado(Exception):
+    pass
+
+
+class Recusa(Exception):
+    pass
+
+
+class FalhaRegistrada(BaseException):
+    pass
+
+
+class SaidaProibida(BaseException):
+    pass
+
+
+class Descartar:
+    def write(self, s):
+        return len(s)
+
+    def flush(self):
+        pass
+
+
+def imprimir(chave, dados, onde):
+    print(
+        chave,
+        json.dumps(dados, default=str, ensure_ascii=False),
+        onde,
+        file=SAIDA,
+        flush=True,
+    )
+
+
+def marcar(chave, ok, **dados):
+    RESULTADO[chave] = bool(ok)
+    imprimir(
+        chave,
+        {"ok": bool(ok), **dados},
+        [nome][chave],
+    )
+
+
+def exigir(condicao, codigo):
+    if not condicao:
+        raise Achado(codigo)
+
+
+def impedir_log(logger, registro):
+    # Inclusive os erros engolidos pelas bordas best-effort.
+    # app/core/observ.py:73
+    if registro.exc_info or registro.levelno >= logging.WARNING:
+        raise FalhaRegistrada()
+
+
+def proibir(*args, **kwargs):
+    raise SaidaProibida()
+
+
+def cerca_rede(evento, argumentos):
+    # A conexao PostgreSQL ja aberta permanece disponivel.
+    # Guarda adicional do ensaio. Cobertura de extensoes nativas
+    # fora do Django [nao verificado].
+    if evento.startswith("socket.") or evento in {
+        "subprocess.Popen",
+        "os.system",
+        "os.exec",
+        "os.posix_spawn",
+        "os.fork",
+        "os.forkpty",
+        "pty.spawn",
+    }:
+        raise SaidaProibida()
+
+
+def conferir_ambiente():
+    # bin/sombra.sh:80,182,618
+    # app/config/settings/sombra.py:29,47,49,60,65
+    cfg = CONN.settings_dict
+    exigir(
+        os.environ.get("DJANGO_SETTINGS_MODULE")
+        == "config.settings.sombra"
+        and settings.SETTINGS_MODULE == "config.settings.sombra"
+        and settings.HASNER_SOMBRA is True
+        and settings.BANCO_DE_ENSAIO is True
+        and cfg["NAME"] == "sombra"
+        and cfg["HOST"] == "sombra_db"
+        and str(cfg["PORT"]) == "5432",
+        "settings_ou_destino_incorretos",
+    )
+    exigir(
+        not CONN.in_atomic_block and CONN.get_autocommit(),
+        "transacao_preexistente",
+    )
+
+    with CONN.cursor() as cur:
+        cur.execute(
+            "SELECT current_database(), current_schema(), current_user"
+        )
+        banco, schema, usuario = cur.fetchone()
+
+        cur.execute("SHOW transaction_read_only")
+        leitura = cur.fetchone()[0]
+
+    exigir(
+        (banco, schema) == ("sombra", "juliani")
+        and CONN.schema_name == "juliani"
+        and usuario == cfg["USER"]
+        and usuario != "leitor"
+        and leitura == "off",
+        "banco_schema_ou_role_incorretos",
+    )
+    marcar("ambiente", True, empresa=EMPRESA, mes=MES, ano=ANO)
+
+
+def fotografia_banco():
+    # Fotografa todas as tabelas de dados de juliani e public.
+    # Somente contagem e SHA256 saem desta funcao.
+    # Prova adicional de rollback proposta para o ensaio.
+    fotos = {}
+
+    with CONN.cursor() as cur:
+        cur.execute("""
+            SELECT schemaname, tablename
+            FROM pg_catalog.pg_tables
+            WHERE schemaname IN ('juliani', 'public')
+            ORDER BY schemaname, tablename
+        """)
+        tabelas = cur.fetchall()
+
+        exigir(
+            any(schema == "juliani" for schema, _ in tabelas),
+            "schema_sem_tabelas",
+        )
+
+        for schema, tabela in tabelas:
+            q = CONN.ops.quote_name
+            alvo = f"{q(schema)}.{q(tabela)}"
+
+            cur.execute(
+                f"SELECT to_jsonb(t)::text FROM {alvo} AS t "
+                'ORDER BY (to_jsonb(t)::text) COLLATE "C"'
+            )
+
+            h = hashlib.sha256()
+            n = 0
+
+            while True:
+                lote = cur.fetchmany(2000)
+                if not lote:
+                    break
+
+                for (linha,) in lote:
+                    b = linha.encode("utf-8")
+                    h.update(len(b).to_bytes(8, "big"))
+                    h.update(b)
+                    n += 1
+
+            fotos[(schema, tabela)] = (n, h.hexdigest())
+
+    return fotos
+
+
+def callbacks_pendentes():
+    # Mantem as sentinelas que registram as travas fisicas.
+    # app/folha/export.py:582,617
+    # app/chamados/services/trava_do_colaborador.py:32,84
+    # Consome tambem os callbacks nascidos durante outros callbacks,
+    # conforme o molde de app/chamados/services/foto_e4b.py:70.
+    sentinelas = (_TravaDaEntrega, _TravaDoColaborador)
+    pos = 0
+    executados = 0
+
+    while pos < len(CONN.run_on_commit):
+        entrada = CONN.run_on_commit[pos]
+        fn = entrada[1]
+        pos += 1
+
+        if isinstance(fn, sentinelas):
+            continue
+
+        # Este callback possui uma guarda explicita contra a execucao
+        # em atomic. Reproduzimos a sua chamada real ao escritor,
+        # com os argumentos capturados pelo proprio callback.
+        # app/ponto/services/cartorio.py:2461-2469
+        if (
+            getattr(fn, "__module__", "") == "ponto.services.cartorio"
+            and getattr(fn, "__qualname__", "")
+            == (
+                "julgar_celula.<locals>.adiar_lavra"
+                ".<locals>.julgar_apos_commit"
+            )
+        ):
+            args = inspect.getclosurevars(fn).nonlocals
+            julgar_celula(
+                args["colaborador"],
+                args["data"],
+                agora=args["agora"],
+                write=args["write"],
+                forcar=args["forcar"],
+                teto_de_hoje=args["teto_de_hoje"],
+                toque=args["toque"],
+                ato_humano=args["ato_humano"],
+            )
+        else:
+            fn()
+
+        executados += 1
+        exigir(CONN.in_atomic_block, "callback_saiu_do_atomic")
+        exigir(not CONN.needs_rollback, "callback_quebrou_transacao")
+
+    CONN.run_on_commit[:] = [
+        e for e in CONN.run_on_commit
+        if isinstance(e[1], sentinelas)
+    ]
+    return executados
+
+
+def request_post(admin, dados):
+    request = RequestFactory().post("/", dados)
+    request.user = admin
+    request.tenant = CONN.tenant
+    return request
+
+
+def vigente():
+    return competencia_entregue(
+        EMPRESA, MES, ANO, registro=True,
+    )
+
+
+def foto_txt(registro):
+    return registro.pk, registro.conteudo, registro.hash_sha256
+
+
+def esta_no_txt(c, conteudo):
+    # app/folha/export.py:34,841
+    codigo = (c.codigo_dominio or "").strip()
+    if not codigo:
+        return False
+
+    prefixo = (
+        "10" + codigo.zfill(10) + f"{ANO:04d}{MES:02d}"
+    )
+    return any(
+        linha.startswith(prefixo)
+        for linha in conteudo.splitlines()
+    )
+
+
+def conferir_porta_txt(empresa):
+    # A view exige o carimbo real da tentativa vigente.
+    # app/folha/views.py:161,164
+    # app/folha/porta_export.py:1367,1448
+    estado = porta_export.estado_da_porta(empresa, MES, ANO)
+
+    if estado["codigo"] != porta_export.PRONTA:
+        imprimir(
+            "MEDICAO_REAL",
+            {"empresa": EMPRESA, "estado": estado["codigo"]},
+            "app/relatorios/management/commands/"
+            "selo_leitores_no_mesmo_numero.py:114",
+        )
+
+        # O comando real, executado nesta conexao e no mesmo atomic.
+        # Evita disparar o processo externo da medicao.
+        call_command(
+            "selo_leitores_no_mesmo_numero",
+            empresa=EMPRESA,
+            mes=MES,
+            ano=ANO,
+            origem="manual",
+            stdout=Descartar(),
+            stderr=Descartar(),
+        )
+        callbacks_pendentes()
+
+    estado = porta_export.estado_da_porta(empresa, MES, ANO)
+    carimbo = estado["carimbo"]
+
+    imprimir(
+        "PORTA_TXT",
+        {
+            "estado": estado["codigo"],
+            "carimbo_id": carimbo.pk if carimbo else None,
+            "falhas": carimbo.valor if carimbo else None,
+        },
+        "app/folha/porta_export.py:1367",
+    )
+    exigir(
+        estado["codigo"] == porta_export.PRONTA
+        and carimbo is not None
+        and carimbo.valor == 0,
+        "porta_real_do_txt_recusou",
+    )
+
+
+def gerar_txt(empresa, admin):
+    conferir_porta_txt(empresa)
+    anterior = vigente()
+
+    # app/folha/views.py:125,127,285,298
+    resposta = gerar_dominio_txt(
+        request_post(admin, {
+            "empresa": EMPRESA,
+            "mes": MES,
+            "ano": ANO,
+        })
+    )
+    exigir(
+        resposta.status_code == 200
+        and resposta.has_header("Content-Disposition")
+        and resposta["Content-Type"].startswith("text/plain"),
+        "view_nao_entregou_txt",
+    )
+
+    callbacks_pendentes()
+
+    novo = vigente()
+    exigir(novo is not None, "txt_sem_registro_vigente")
+    exigir(
+        anterior is None or novo.pk != anterior.pk,
+        "view_nao_criou_nova_exportacao",
+    )
+    exigir(
+        novo.conteudo == resposta.content.decode("utf-8")
+        and hash_do_txt(novo.conteudo) == novo.hash_sha256,
+        "txt_http_diverge_do_registro",
+    )
+    return novo
+
+
+def previa_txt(empresa, agora):
+    # Mesma alimentacao da view do cliente.
+    # app/folha/views.py:203,209,260,277,281
+    fechamentos = list(recalcular_fechamento_mes(
+        MES, ANO,
+        empresa_id=empresa.pk,
+        somente_leitura=True,
+        retornar_objeto=True,
+        propagar_falha=True,
+        agora=agora,
+    ).values())
+
+    abertos = dict(FechamentoMensal.objects.filter(
+        colaborador__empresa_id=EMPRESA,
+        mes=MES,
+        ano=ANO,
+        status__in=("aberto", "aprovado"),
+    ).values_list("colaborador_id", "turnos_abertos"))
+
+    itens = classificar_export(
+        empresa, MES, ANO,
+        fechamentos=fechamentos,
+        abertos_gravados=abertos,
+    )
+    linhas, entram = montar_linhas_export(
+        empresa, MES, ANO,
+        itens=itens, fechamentos=fechamentos,
+    )
+    exigir(
+        not validar_layout_dominio(linhas),
+        "previa_txt_layout_invalido",
+    )
+    return conteudo_do_txt(linhas), set(entram)
+
+
+def retencoes(c, agora):
+    ini, fim = janela_fechamento(MES, ANO, c.empresa)
+    return motivos_retencao_celula(
+        c, ini, fim,
+        hoje=timezone.localdate(agora),
+        com_dias=True,
+    )
+
+
+def ofertas(c, tipo, dias, agora):
+    # Reaproveita a selecao funcional de x_2.
+    # app/colaboradores/services/calendario.py:107,365
+    # app/escala/alimentacao.py:346
+    # app/escala/models.py:1388
+    # app/ponto/services/declarar_dia.py:135
+    datas = {
+        d["data"] for d in dias
+        if competencia_do_fato(c, d["data"]) == (MES, ANO)
+    }
+
+    if tipo == "hora":
+        contexto = contexto_calendario(
+            c,
+            {
+                "modo": "competencia",
+                "mes": str(MES),
+                "ano": str(ANO),
+            },
+            agora=agora,
+            com_resolver_f1a=True,
+        )
+
+        return sorted({
+            (
+                d["data"],
+                int(o["alvo"]),
+                bool(o.get("aviso")),
+            )
+            for d in contexto["dias"]
+            if d["data"] in datas
+            for o in d.get("resolver_f1a_opcoes", ())
+            if o.get("acao") == "validar_hora"
+        }, key=lambda x: (x[2], x[0], x[1]))
+
+    pares = {(c.pk, d) for d in datas}
+    vinculos = vinculos_dos_dias(pares)
+    candidatos = []
+
+    for d in sorted(datas):
+        ec = vinculos[c.pk, d]
+
+        if ec is None or not ec.defeito_folga_nao_definida(d):
+            continue
+
+        previa = checar_declaracao(
+            colaborador=c, dias=[d], tipo="folga",
+            ato_humano=True,
+        )
+        exigir(not previa["erros"], "erro_na_previa_folga")
+
+        if previa["ok"] and not previa["recusados"]:
+            candidatos.append((d, ec.pk, False))
+
+    return candidatos
+
+
+def fotos_ato(c, dia):
+    celula = CelulaDia.objects.filter(
+        colaborador_id=c.pk, data=dia,
+    ).values().first()
+
+    dp = {
+        r["id"]: r
+        for r in DiaPago.objects.filter(
+            colaborador_id=c.pk,
+            mes=MES, ano=ANO, versao="motor",
+        ).values()
+    }
+
+    mensal = FechamentoMensal.objects.filter(
+        colaborador_id=c.pk, mes=MES, ano=ANO,
+    ).values().first()
+
+    return celula, dp, mensal
+
+
+def aplicar_ato(c, tipo, oferta, admin, publicar=False):
+    dia, alvo, aviso = oferta
+    exigir(
+        competencia_do_fato(c, dia) == (MES, ANO),
+        "ato_fora_da_competencia",
+    )
+    exigir(vigente() is not None, "ato_sem_primeiro_txt")
+
+    if motivo_que_barra_ato_humano(c, dia):
+        raise Recusa("veto_ato_humano")
+
+    antes_c, antes_dp, antes_m = fotos_ato(c, dia)
+    inicio = timezone.now()
+
+    if tipo == "hora":
+        # app/ponto/views.py:3598-3615
+        # app/ponto/services/veredito_celula.py:343
+        dados = {
+            "acao_f1a": "validar_hora",
+            "alvo_f1a": str(alvo),
+        }
+
+        if aviso:
+            # Simulacao explicita da confirmacao do admin no ensaio.
+            # Usa a resposta ja registrada e a porta original.
+            # app/chamados/services/validacao.py:801
+            dados.update({
+                "confirmar_implausivel": "1",
+                "motivo_implausivel": (
+                    "Ensaio transacional O121 da resposta registrada"
+                ),
+            })
+
+        ok, _ = resolver_horario(
+            c, dia, "validar_hora", alvo,
+            request_post(admin, dados),
+        )
+        if not ok:
+            raise Recusa("resolver_recusou")
+
+    else:
+        # Porta humana avulsa, que chama o escritor unico da folga.
+        # app/ponto/services/declarar_dia.py:163,221
+        # app/escala/folgas.py:491,527
+        r = declarar_dia(
+            colaborador=c,
+            dias=[dia],
+            tipo="folga",
+            autor=admin,
+            request=request_post(admin, {}),
+            ato_humano=True,
+        )
+
+        exigir(not r["erros"], "declarar_dia_erros")
+        if (
+            not r["ok"]
+            or r["recusados"]
+            or set(r["feitos"]) != {dia}
+        ):
+            raise Recusa("declarar_folga_recusou")
+
+    n_callbacks = callbacks_pendentes()
+
+    depois_c, depois_dp, depois_m = fotos_ato(c, dia)
+
+    celula_ok = bool(
+        depois_c
+        and depois_c != antes_c
+        and depois_c["julgada_em"]
+        and depois_c["julgada_em"] >= inicio
+    )
+
+    dp_novos = [
+        r for pk, r in depois_dp.items()
+        if r != antes_dp.get(pk)
+        and r["lavrado_em"] >= inicio
+    ]
+    dp_ok = bool(dp_novos and any(
+        r["tipo"] == DiaPago.TIPO_AJUSTE
+        for r in depois_dp.values()
+    ))
+
+    mensal_ok = bool(
+        depois_m
+        and depois_m != antes_m
+        and depois_m["derivado_em"]
+        and depois_m["derivado_em"] >= inicio
+    )
+
+    if tipo == "hora":
+        p = PerguntaDisputa.objects.get(
+            pk=alvo,
+            disputa__colaborador_id=c.pk,
+            data_evento=dia,
+        )
+        materializado = bool(
+            p.materializada_em
+            and DecisaoPergunta.composta(p).validada_em
+        )
+    else:
+        ec = EscalaColaborador.objects.get(pk=alvo)
+        materializado = (
+            FolgaDia.objects.filter(
+                escala_colaborador_id=alvo,
+                data=dia,
+                tipo="FD",
+            ).exists()
+            and not ec.defeito_folga_nao_definida(dia)
+            and bool(depois_c)
+            and depois_c["trabalha"] is False
+        )
+
+    prova = {
+        "tipo": tipo,
+        "id": c.pk,
+        "dia": dia,
+        "alvo_id": alvo,
+        "aviso": aviso,
+        "materializado": materializado,
+        "celula_id": depois_c["id"] if depois_c else None,
+        "celula_relavrada": celula_ok,
+        "dia_pago_relavrado": dp_ok,
+        "dia_pago_linhas_relavradas": len(dp_novos),
+        "dia_pago_no_dia_antes": sum(
+            r["data"] == dia for r in antes_dp.values()
+        ),
+        "dia_pago_no_dia_depois": sum(
+            r["data"] == dia for r in depois_dp.values()
+        ),
+        "mensal_id": depois_m["id"] if depois_m else None,
+        "mensal_relavrado": mensal_ok,
+        "callbacks": n_callbacks,
+    }
+
+    if publicar or not all((
+        materializado, celula_ok, dp_ok, mensal_ok,
+    )):
+        imprimir(
+            "LAVRA",
+            prova,
+            "app/ponto/services/veredito_celula.py:287; "
+            "app/escala/folgas.py:422; "
+            "app/ponto/services/fechamento.py:2320",
+        )
+
+    if not all((materializado, celula_ok, dp_ok, mensal_ok)):
+        raise Recusa("materializacao_ou_relavratura_incompleta")
+
+    return prova
+
+
+def procurar_plano(c, tipo, semente, empresa, admin, agora, contas):
+    plano = []
+    tentadas = set()
+    disponiveis = [semente]
+
+    while disponiveis:
+        oferta = disponiveis.pop(0)
+        if oferta in tentadas:
+            continue
+        tentadas.add(oferta)
+
+        try:
+            # Uma recusa ou prova incompleta desfaz este ato.
+            with transaction.atomic():
+                aplicar_ato(c, tipo, oferta, admin)
+        except Recusa as e:
+            contas[e.args[0]] += 1
+            if not plano:
+                return None
+            continue
+
+        plano.append(oferta)
+        _, dias = retencoes(c, agora)
+        disponiveis 
+
+[truncado em 20000 de 36100 caracteres]
 
 ## 22/12 10:40 · sessao 61da7a477ca7 · O121 · censo · origem=Code
 
@@ -1705,18 +2423,4 @@ A leitura de `CLAUDE.md:156-299` excedeu a janela prescrita, sem releitura. Nenh
 - **Precisão:** 236/256 são os minutos arredondados dos dados fornecidos. O TXT utiliza horas centesimais. Convém explicitar a unidade e o arredondamento no aceite. `app/folha/export.py:34-43`, `app/ponto/services/fechamento.py:1216-1220`.
 - O DIFF das três competências continua obrigatório antes do pouso desta fatia. `app/docs/BACKLOG.md:1936`.
 
-## 22/12 07:58 · sessao 3724600b518f · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · leitura · origem=Code
-
-RESUMO: verde | proximo: aplicar V2 com registro das respostas pela sessao | onde: app/docs/CORTES.md:980
-
-1. **Cura os dois vermelhos.** B3 conserva o recibo Codex e o censo conserva a prova de processo. Nenhum outro portão exige recibo Codex das leituras enumeradas no item (2). `bin/disjuntor.py:1701-1708,3883-3941,2654-2694`; `bin/hook_stop_fila1.py:867-907`
-
-2. **Leis preservadas.** Continuam obrigatórios os gatilhos do LAÇO por arquivo, suíte e classe, a medição de impacto e o teto de apetite. Sondas continuam no Codex. A PARADA 4, a L-126 e o verificador final Codex de mão dupla permanecem vigentes. `CLAUDE.md:208-289`; `app/docs/CORTES.md:973`; `app/docs/LEIS.md:149`; `.claude/skills/cura-e-selos/SKILL.md:55-57`; `.claude/skills/paradas-e-avais/SKILL.md:20-38`
-
-3. **Escrita direta recusada.** O hook aceita abrir o agente verificador, mas restringe sua escrita ao laudo final. A sessão grava a resposta recebida, conforme o próprio QUEIMA-OPUS. A decisão em si dispensa recibo do wrapper. `bin/disjuntor.py:4167-4195,2748-2787,3203-3229`; `app/docs/CORTES.md:980`
-
-4. **Sem necessidade de voltar ao chat**, seguindo esse rito de registro pela sessão. `app/docs/CORTES.md:980`; `CLAUDE.md:228-248`
-
-Economia efetiva de Codex e carga da VM: [nao verificado].
-
-_6473 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6474 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
