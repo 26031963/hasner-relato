@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 03:08:49.** Transcript: `eb33fc5f-2a2f-4c7b-a531-a632e96df820.jsonl` (6.6 MB). Acoes na janela: **169**.
+**Medido em 22/12/2026 03:13:51.** Transcript: `eb33fc5f-2a2f-4c7b-a531-a632e96df820.jsonl` (6.6 MB). Acoes na janela: **171**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:12:09 | Bash | Espera única pelo próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 03:12:06 | Bash |  | `grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/870cb527-b91a-4851-bf75-58f79745b6a8/tasks/ba4fe6id2.output; date '+%H:%M:%S'; cut -d' ' -f1-3 /proc/loadavg; pgrep -af 'wt-selos-lentos-cb1c/bin/tests/test_' \| grep -oE 'test_[a-z0-9_]+\.sh' \| sort \| uniq -c` |
 | 03:07:03 | Bash | Espera única pelo próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 03:07:01 | Bash |  | `grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/870cb527-b91a-4851-bf75-58f79745b6a8/tasks/by6jaxqeg.output; date '+%H:%M:%S'; cut -d' ' -f1-3 /proc/loadavg; pgrep -af 'wt-selos-lentos-cb1c/bin/tests/test_' \| grep -oE 'test_[a-z0-9_]+\.sh' \| sort \| uniq -c` |
 | 03:01:56 | Bash | Espera única pelo próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
