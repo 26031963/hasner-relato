@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 20:58** · publicado em **21/12/2026 20:58** (UTC-3)
+> Ultima resposta processada: **21/12/2026 21:01** · publicado em **21/12/2026 21:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 21:01 · sessao 26606a78edae · - · - · origem=Ronald (tmux)
+
+`reler` é uma porta real de ensaio, documentada em `app/ponto/calculador/periodo.py:543-550`, que modifica os períodos recebidos. A sonda deve preservar as rubricas originais, medir o teto geométrico do motor em `app/ponto/motor_calculo_v2.py:1348-1351` e observar os argumentos efetivamente recebidos pela releitura em `app/ponto/calculador/periodo.py:822-830`, delegando à função original.
+
+Encaminhei ao agente principal a implementação dessa instrumentação, incluindo associação dos motores às fatias, réguas diárias, marcos, abonos parciais, lavratura em memória e tratamento dos casos sem comparação válida. A execução na sombra permanece [nao verificado].
+
+## 21/12 21:01 · sessao 661412fb021d · - · - · origem=Ronald (tmux)
+
+**Achado 1 — BLOQUEIA pelo PRONTO descumprido.** A exigência de zero colaboradores nas duas competências consta do aval x_3 fornecido. A sonda x_5 classifica como A qualquer excesso positivo por duração, após arredondamento a nove casas. O próprio x_2 informa quatro colaboradores na competência 11 e três na 12. Os registros brutos estão [nao verificado]. O PRONTO obrigatório bloqueia pelo `CLAUDE.md:162-165`.
+
+- **Limite.** Até 0,01 minuto por dia com duas pontas, pois cada arredondamento pode acrescentar 0,005 minuto. No contraexemplo, o excesso real é 0,006667 minuto, equivalente a 0,4 segundo. `app/ponto/motor_calculo_v2.py:1354-1359,2592-2599,3121-3129`.
+- **Main.** A mesma deficiência aritmética está presente no código anterior fornecido no diff x_7. No caso concreto, `720 − 659,966667 = 660 − 599,966667`. A nova duração sai igualmente do previsto e do trabalhado. `app/ponto/motor_calculo_v2.py:1350-1359,3195-3219,3659-3679`. Verificação independente da main por hash [nao verificado].
+- **TXT.** O fechamento arredonda separadamente as somas mensais em horas a duas casas, soma as duas rubricas na 8069 e exporta `int(round(valor * 100))`. Um centésimo exportado equivale a 0,6 minuto. O caso isolado produz `0,50 + 0,50 = 1,00 h` com ambos os cálculos. Contudo, oito dias com sete pontas de 30m01s e uma de 30m10s somam 240,283333 minutos reais contra 240,31 arredondados, resultando em 4,00 versus 4,01 horas por rubrica. Portanto, o excesso pode mudar o TXT na fronteira de arredondamento. Alteração efetiva dos TXT fornecidos [nao verificado]. `app/ponto/services/fechamento.py:1261-1269`, `app/ponto/models.py:430-431`, `app/folha/export.py:34-45,400-416,465-466,843-850`, `app/folha/views.py:260,280-285`.
+
+O erro herdado é uma questão de fila por si só. O PRONTO literal descumprido determina a reprovação desta volta, pelo `CLAUDE.md:164` e pelo aval x_3. O destino é a opção (b), nos termos do próprio aval e do limite de apetite de `app/docs/CORTES.md:927`.
 
 ## 21/12 20:58 · sessao 3d5bcc54b234 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1341,102 +1357,4 @@ Todos produziram falhas de asserção na sondagem isolada.
 
 [Relatório r.md](/tmp/tmp.0Zk20xHdcb/r.md)
 
-## 21/12 19:41 · sessao b12f140030ba · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: verde | proximo: leitura Codex dos dois selos; construtor condicionado ao rc da volta_rev4b e ao corte estimado de 1/3 | onde: app/docs/RELATO.md:11199
-
-## 1. Fatos e números
-
-- **`test_hook_stop_borda.sh`: confere.** Derrubou a volta_jp4 da PIRAMIDE às 09:03, rc 71, teto de 300 s, com a VM carregada. Também atingiu o teto na host_cj4. Ausência de obra dona específica [nao verificado]. `app/docs/RELATO.md:1354,2054`.
-- **`test_b3_solta_sozinho.sh`: confere.** B3-SOLTA-INSTAVEL fechada em 20/12 às 01:28, após 142 selos verdes. Nova queda colhida em 21/12 às 02:08, teto de 300 s, carga 7–10 na largada e 12 no fim. `app/docs/BACKLOG.md:1201`, `app/docs/RELATO.md:1246,1592`.
-- **Correção de redação dos 375 → 243 s.** Foram duas rodadas individuais, com 57 casos, 88 mutantes e M1/M2 mortos pelo motivo esperado. A redução observada foi de 35,2%, mas a mesma base também deu 257 s, cuja comparação com 243 s representa 5,4%. Ganho confirmado após pouso [nao verificado]. `app/docs/RELATO.md:2391,2590`.
-- O método nv1 atacou o custo da sondagem de descritores dos processos git e python3, consumida pelo caso `lease_fds`, mediante leitura agregada. Aplicabilidade aos dois novos selos [nao verificado]. `app/docs/RELATO.md:1871,2448`.
-
-## 2. Comboio e ordem
-
-- **cb1 `1cb984406`: confere.** A cadeia documental registra nv1 em `e90303660`, sua inclusão na in1 e as recomposições até cb1. Integridade dos respectivos blobs [nao verificado]. `app/docs/RELATO.md:1883,2261,2269,861,1269,1276,1383`.
-- O FOCO-NO-TXT-2112-1145 e o V2 preservam a precedência do TXT. O novo aval autoriza expressamente antecipar a construção da letra d, condicionada à disponibilidade de uma vaga e à liberação da VM pela REV1. `app/docs/PROMPTS.md:4180,4190-4193`; anexo x_1.
-- A volta_rev4b foi relançada às 19:20 sobre `cba5e88bc` e seguia nos selos de host às 19:29. Seu rc posterior [nao verificado]. A REV1 toca `bin/ensaio_reversao_o263_sombra.sh`, justificando a bateria do cb1 após a junção com a main nova. `app/docs/RELATO.md:11194-11199`.
-- Ajustar a redação da espera da SELOS-LENTOS para refletir a exceção de construção no tempo 1. Bateria e pouso continuam subordinados ao tempo 2. `app/docs/RELATO.md:19`, `app/docs/PROMPTS.md:4191-4193`; anexo x_1.
-
-## 3. Leis
-
-**CLÁUSULA PÉTREA — Codex construtor, opus confere.** Ambos os selos nomeiam integrantes da JUIZ-FECHADA entregues ao Codex. A SELOS-LENTOS-CENSO-300 foi aberta em 13/12, após o corte 0950. A autorização excepcional CURAS-PELO-OPUS de 18/12 atendia às curas anteriores ao pouso da PÉTREA. O rito vigente exige MÃO ÚNICA, opus final completo e APROVA-DIFF antes do merge. `CLAUDE.md:293-307`, `bin/codex_pergunta.sh:338-359`, `bin/tests/test_hook_stop_borda.sh:35,661`, `bin/tests/test_b3_solta_sozinho.sh:25`, `app/docs/RELATO.md:213`, `app/docs/PROMPTS.md:3983`.
-
-**REGRA DO TETO — confere.** Desde o tempo 2, VM exclusiva da largada ao rc, carga de 1 min inferior a 5, registro da queda e uma repetição exclusiva, seguida de PAREI ! da obra se reincidir. A conferência do V2 já registrou o bloqueio específico do pouso do cb1. `app/docs/PROMPTS.md:4193`, `app/docs/RELATO.md:11190`, anexo x_5.
-
-**PROIBIDO — confere.**
-
-- Aumentar teto ou retirar selo da bateria. `app/docs/CORTES.md:767`.
-- Pular ou amostrar mutantes, preservando casos e razões das mortes. `app/docs/BACKLOG.md:1535`, `app/docs/PROMPTS.md:3983`.
-- Tocar os dois juízes, antecipar pouso ao cb1, disputar recursos do TXT ou alterar o dial. Anexos x_1 e x_5, `app/docs/PROMPTS.md:4191-4193`.
-
-## 4. Correções e conclusão
-
-O objetivo de até 200 s por selo está correto. No tempo 1, o corte de pelo menos um terço será uma **estimativa da leitura**, cuja confirmação medida pertence ao tempo 2. `app/docs/PROMPTS.md:4193`; anexo x_1.
-
-As omissões do TETO-HOST vencido, da ordem anterior da n9 e do defeito de máscara são justificadas. `app/docs/CORTES.md:742`, `app/docs/PROMPTS.md:3982-3983`, `app/docs/RELATO.md:201`, `app/docs/BACKLOG.md:1204`. A irrelevância integral das demais obras omitidas [nao verificado].
-
-**Divergências de LEI identificadas: zero.** Segue a conferência verde, com as precisões acima. `CLAUDE.md:293-307`, `app/docs/PROMPTS.md:4191-4193`.
-
-Validação independente do hash HEAD e dos logs brutos [nao verificado].
-
-## 21/12 19:34 · sessao 4e78ba234f5e · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | proximo: construtor_tr6b dentro da tr6 | onde: app/docs/PROMPTS.md:4194
-
-**O aval confere e o brief x_a cabe integralmente no seu escopo literal.** Nenhuma divergência de lei ou de corte vigente. (`app/docs/PROMPTS.md:4194`, `app/docs/RELATO.md:11199-11200`).
-
-### 1. Conferência do aval
-
-- **Autorização:** o INTERVALO-FECHA-2112-1652 autorizava a tr5. O corte 1920 autoriza expressamente mais uma volta, restrita ao teto da pontualidade, com o mesmo `!` do motor. Confere com a zona inviolável e a L-117. (`app/docs/PROMPTS.md:4190,4194`, `CLAUDE.md:119,189-198`, `app/docs/LEIS.md:140`).
-- **L-093:** confere. A soma diária de atraso e saída antecipada está limitada ao déficit efetivo, preservando previsto zero, `None` e rateio proporcional. (`app/docs/LEIS.md:113`).
-- **L-TETO-USA-O-TRABALHADO-REAL:** confere. O teto soma `minutos_trabalhados` e `minutos_fora_janela`, conforme a lei de 01/10. (`app/docs/PROMPTS.md:14`, `app/ponto/motor_calculo_v2.py:1334-1336`).
-- **Autoridade do previsto:** `_jornada_do_dia` consulta `_previsto_do_dia`, cuja fonte é `minutos_previstos_do_dia`. A precisão necessária é consumir o previsto líquido **antes da recomposição do suprimido** no limite de HE. O juiz do previsto desconta pausas com horário e expressamente ignora `intervalo_duracao_min`. (`app/ponto/motor_calculo_v2.py:1375-1449,2018-2056`, `app/escala/utils.py:2395-2399,2470-2483`, x_7, hunk `@@ -2047`).
-- **ENTRADA-IGUAL-SAIDA-V2-1712-1915:** confere. O alcance da entrada antecipada permanece restrito ao turno que cruza a meia-noite, no 12x36 e Comercial, com pontualidade regida pelo trabalhado real. (`app/docs/CORTES.md:766`).
-- **Proibições:** preservar as rubricas aprovadas, inclusive o noturno pela L-036, e respeitar a competência exportada é compatível com os cortes vigentes. (`app/docs/LEIS.md:86`, `app/docs/RELATO.md:11192`, `app/docs/PROMPTS.md:3700`, `CLAUDE.md:189-192`).
-
-### 2. Números e casos pela regra
-
-| Competência | Colabs | Dias | Excesso indevido |
-|---|---:|---:|---:|
-| 11 | 4 | 11 | 180,7393 min |
-| 12 | 3 | 10 | 143,1359 min |
-
-Os arredondamentos de **181 e 143 minutos** conferem. Sonda encerrada às 19:10:25, com 141 dias, zero erros e rc=0. (`x_8_sonda_rc.txt:2`, `app/docs/RELATO.md:11194`).
-
-| Caso do aval | Previsto líquido | Trabalhado real | Teto |
-|---|---:|---:|---:|
-| Duração, 07:30–19:30 | 660 | 660 | 0 |
-| Duração, 07:30–19:00 | 660 | 630 | 30 |
-| Fixa, 07:30–19:00 | 660 | 630 | 30 |
-
-Os três casos conferem aritmeticamente pela L-093 e pela L-032. (`app/docs/LEIS.md:82,113`, `app/docs/PROMPTS.md:14`).
-
-Dia aberto e abono parcial têm suas guardas definidas no teto existente. Igualdade dos resultados com a main [nao verificado]. (`app/ponto/motor_calculo_v2.py:1257-1307`).
-
-### 3. Escopo do brief tr6b
-
-**Cabe no aval, sem novo `!`.**
-
-- O calculador empresta o próprio teto do motor. Transportar a duração carimbada atende à LEI-AKITA 2. (`app/ponto/calculador/regras.py:115,160,278-281`, `CLAUDE.md:14-16`).
-- A duração em um único portador diário segue o desenho existente do trabalhado real. (`app/ponto/calculador/periodo.py:428-470,811-816`).
-- Os RED nos dois caminhos, a prova do turno partido e os mutantes da fronteira atendem à LEI-AKITA 5 e 6. (`app/ponto/tests/test_fronteira_pontualidade_completa.py:68-97`, `CLAUDE.md:22-25`).
-- O complemento tr6b está registrado dentro da mesma volta, com motor intocado. (`app/docs/RELATO.md:11199-11200`).
-
-### 4. Correções de referência e limites da evidência
-
-- O PAREI citado como `RELATO:1` está em `app/docs/RELATO.md:4`, também na linha 4 do recorte x_4.
-- A sonda concluída está em `app/docs/RELATO.md:11194`.
-- No censo do brief, a chamada de `do_dia` está em `app/ponto/calculador/regras.py:959` e a de `pontualidade_no_dia` em `app/ponto/calculador/periodo.py:468`.
-- As referências específicas ao escritor do carimbo, ao parâmetro de alimentação e à fixture `_matriz` na candidata tr6 ficam [nao verificado]. O helper compartilhado consta no x_7 e no registro `app/docs/RELATO.md:11199`.
-
-### 5. Encaminhamento
-
-Seguir tr6b, mantendo como condições de pronto a sonda zerada nas duas competências, o DIFF das demais rubricas e a lista ao DP. Em caso de reprovação, opção (b) diretamente, conforme o corte 1920. (`x_1_aval.txt:6-7`, `app/docs/PROMPTS.md:4194`, `x_5_proximo.txt:2`).
-
-Cumprimento futuro dessas condições e hash Git da cópia [nao verificado].
-
-Conferência realizada em leitura somente.
-
-_6265 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6267 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
