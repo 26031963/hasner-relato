@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 22:38** · publicado em **21/12/2026 22:39** (UTC-3)
+> Ultima resposta processada: **21/12/2026 22:47** · publicado em **21/12/2026 22:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 22:47 · sessao 7af6507e5243 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: verde | proximo: abrir a cura isolada da borda1 nas condições do aval | onde: x_1_aval.txt:4-8 [nao verificado]
+
+## 1. LEI — entrada na junção já montada
+
+**Verde.** A regra SUITE-UMA-VEZ-POR-ARVORE exige identidade entre a árvore certificada e a árvore que pousa. A inclusão da borda1 antes da largada da bateria respeita essa regra, desde que bateria, inteira e opus final incidam sobre a junção resultante. `.claude/skills/raias-e-pouso/SKILL.md:41-45`, `x_1_aval.txt:6`, `x_2_aval_v2155.txt:5`.
+
+- **Bateria:** o corte autoriza expressamente a prova isolada antes do PODE-EMITIR e concentra a bateria do comboio depois dele. `x_1_aval.txt:5-6`, `app/docs/BACKLOG.md:3005`.
+- **Inteira e opus final:** a sequência aprovada na conferência anterior continua válida para a junção resultante. `x_2_aval_v2155.txt:5`, `.claude/skills/cura-e-selos/SKILL.md:50-57`.
+- **Prazo:** a saída do cb1 sem a borda1, caso esta atrase ou reprove, respeita a regra do comboio. `x_1_aval.txt:6-7`, `.claude/skills/raias-e-pouso/SKILL.md:44-45`.
+
+## 2. Encaixe técnico — fidelidade ao laudo
+
+| Achado | Conferência |
+|---|---|
+| Bloqueio 1 | **Confere integralmente.** Os dois mutantes, o timeout por causa alheia e a presença de outra falha estão contemplados. `x_3_verif_borda1.md:3`, `x_1_aval.txt:2-3` |
+| Fila 1 | **Confere.** São os 58 Stops intermediários com retorno ignorado, destinados ao BACKLOG. `bin/tests/test_hook_stop_borda.sh:60-61`, `x_1_aval.txt:8` |
+
+A cura precisa comprovar a tentativa da segunda abertura do FIFO e distinguir suas consequências de falhas independentes. O painel só publica o arquivo após concluir os blocos, circunstância relevante para interpretar os diagnósticos subsequentes. É questão de implementação. `bin/tests/test_hook_stop_borda.sh:222-241`, `bin/handoff_sessao.sh:325-345`.
+
+A verificação restrita à mudança é admitida nas voltas intermediárias. `.claude/skills/cura-e-selos/SKILL.md:33-35`.
+
+## 3. Divergência residual de LEI
+
+**Nenhuma encontrada.** O corte autoriza a cura do bloqueio confirmado e o registro da fila, conforme o PRINCIPIO e o rito de verificação. `CLAUDE.md:167-171`, `.claude/skills/cura-e-selos/SKILL.md:42-50`.
+
+O aval está verde. A borda1 continua tecnicamente bloqueada até a prova da cura e o novo laudo com zero bloqueios. `x_1_aval.txt:8`. [nao verificado]
+
+Cura executada, disponibilidade da vaga e entrada efetiva no cb1: [nao verificado].
 
 ## 21/12 22:38 · sessao ad9d9a460228 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -2654,53 +2685,4 @@ Pode acrescentar `--empresa <pk> --origem manual` (`app/relatorios/management/co
 
 **6. PODE-EMITIR.** A porta é `estado_da_porta(empresa,11,2026)` e exige PRONTA, carimbo de hoje, tentativa coincidente e zero falhas (`app/folha/porta_export.py:1367-1407`). O `classificar_export` é a leitura existente que identifica cada pessoa apta ou retida (`app/folha/export.py:879-906,954-966`). HE retida traz `he_sem_decisao` e dias/minutos (`:1109-1151`). A linha por empresa é requerida pelo `app/docs/PROMPTS.md:4180`. Registrar no RELATO a prova da frota (`.claude/skills/dinheiro-e-exportacao/SKILL.md:20-24`). Os IDs dos 11 retidos estão [nao verificado].
 
-## 21/12 21:42 · sessao 53b760eb9338 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: bloqueia 11 | proximo: devolver ao Ronald a falta da porta antes do PODE-EMITIR | onde: app/folha/export.py:1087
-
-**Universo:** IDs 87, 255, 282, 327, 522, 819, 865, 885, 932, 933 e 934. São 57 dias e 1.140,7 minutos cobrados a mais, conforme `x_1_lista.md:7,11-78` (anexo fornecido). A retenção efetiva dessas pessoas em produção é [nao verificado].
-
-### 1. Existe retenção individual por decisão declarada?
-
-**Não.** O classificador contempla motivos de rescisão, cadastro, código Domínio, férias com batida, espelho, homologação e HE sem decisão. A tela de emissão recebe apenas empresa, mês e ano. (`app/folha/export.py:983-1151`, `app/folha/views.py:125-150`).
-
-Falta um ato persistido de retenção por pessoa e competência, com motivo declarado, autoria, trilha e possibilidade de liberação, reconhecido pelo classificador do export. (`app/folha/export.py:1087-1151`, `app/docs/LEIS.md:65`).
-
-### 2. Quais retenções existem?
-
-| Porta existente | O que grava ou produz | Serve para x_1? |
-|---|---|---|
-| Por dia — **Cobrar este dia** | Rejulga o dia, emite pergunta/chamado quando existe fundamento e registra `cobrar_dia_manual`. | Fundamento acusador nos 57 dias [nao verificado]. (`app/chamados/services/cobrar_dia.py:27-70`) |
-| Por célula | O veredito acusador ou a ausência de célula/veredito pode produzir `furo_espelho`. O recálculo materializa `motivos_espelho`. | Depende do estado real da célula. (`app/folha/export.py:1404-1484`, `app/ponto/services/fechamento.py:1325-1328`) |
-| Por pausa | A L-033 isenta a retenção quando faltam exclusivamente marcos de intervalo, satisfeitas as demais condições. | Não oferece retenção pela cobrança excessiva medida no anexo. (`app/folha/export.py:1322-1347`, `app/docs/LEIS.md:83`) |
-| HE sem decisão | Retém a pessoa enquanto houver dia enquadrado na pendência. Autorizar ou recusar grava `DecisaoHE`, minutos, motivo e autor, liberando a pendência. | HE pendente nos 11 IDs [nao verificado]. (`app/folha/export.py:1109-1151`, `app/ponto/portas/he.py:44-99,194-250`) |
-
-A tela **Resolver dia**, acessível com `regularizar_batida`, permite declarar trabalho, falta ou ausência justificada. Pode alterar batidas, registrar ausência e encerrar perguntas, com trilha `veredito_celula`. Nenhuma dessas declarações representa a decisão x_1. (`app/ponto/views.py:3559-3578`, `app/ponto/services/veredito_celula.py:388-537`).
-
-O veredito `cobranca_indevida` também existe, mas sua condição é uma cobrança de chamado sem lastro. O excesso aritmético de atraso ou saída antecipada pertence à L-093. (`app/ponto/supra_juiz.py:544-580`, `app/docs/LEIS.md:113`).
-
-### 3. O que sai do TXT e o que o DP vê?
-
-A retenção existente **exclui a pessoa inteira**, antes da montagem de rubricas e faltas. A rubrica 8069 corresponde à soma de atraso e saída antecipada. (`app/folha/export.py:400-416,828-857`).
-
-O DP dispõe da prévia, PDF de retidos e retrato, com motivo, dias, detalhes e encaminhamento para resolução. A lista deriva do classificador. (`app/folha/views.py:339-451,903-929`, `app/folha/fora_da_folha.py:247-375`).
-
-A lista x_1, por si só, não alimenta esses leitores. (`app/folha/previa.py:31-45`, `app/folha/export.py:1087-1151`).
-
-### 4. Depois do pouso da cura [nao verificado]
-
-- **Segundo TXT:** existe reemissão integral por empresa e competência. O comando `regerar_txt_dominio --aplicar` exige usuário e motivo, registra a nova versão e invalida a anterior, preservando seu conteúdo e hash. (`app/folha/management/commands/regerar_txt_dominio.py:35-60,90-129`, `app/folha/models.py:143-188`).
-- **Complementar:** existe TXT parcial no comando de materialização de passivo validado, restrito aos casos materializados que mudaram em competência exportada. Falta uma emissão complementar genérica para pessoas retidas por decisão declarada. (`app/chamados/management/commands/materializar_passivo_validado.py:49-65,276-302`).
-- **Reabertura:** reabrir uma pessoa altera sua aprovação para `aberto`. Ambos os estados, aberto e aprovado, são elegíveis ao export. (`app/ponto/services/fechamento.py:1669-1675`, `app/folha/export.py:799-840`).
-
-O corte de 03/12 determina que o pouso de cura gere a lista das diferenças ao DP, sem TXT de reposição como consequência do pouso. (`app/docs/CORTES.md:739`).
-
-### 5. O recálculo da competência 11 desfaz a retenção?
-
-A competência 11 está fora da `GUARDA_COMPETENCIA`, restrita à 09/2026. Pode recalcular inclusive depois da emissão. (`app/ponto/services/fechamento.py:39-53,748-775`, `app/docs/LEIS.md:161`, `app/docs/CORTES.md:765`).
-
-Os motivos de retenção do espelho são derivados novamente e a elegibilidade depende dos fatos e vereditos vigentes. Uma retenção existente pode desaparecer quando sua causa for resolvida. (`app/ponto/services/fechamento.py:1325-1328,1405-1435`, `app/folha/export.py:1404-1484`).
-
-**Conclusão:** a decisão x_1 está documentada no anexo, mas falta a porta de produto capaz de garantir sua execução e persistência durante os recálculos da competência 11. (`app/folha/export.py:1087-1151`).
-
-_6306 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6307 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
