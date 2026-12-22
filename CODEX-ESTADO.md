@@ -1,7 +1,197 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 20:08** · publicado em **22/12/2026 20:09** (UTC-3)
+> Ultima resposta processada: **22/12/2026 20:10** · publicado em **22/12/2026 20:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 20:10 · sessao 2a7d7f96b3e8 · GESTAO-DE-CAMPO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suite, seguido de opus final | onde: app/core/views_gestao_campo.py:9
+
+## Entrega
+
+- Endereço e quadro consultam a mesma condição de acesso. Recusa por HTTP 404 e resposta autorizada com `no-store`. `app/core/views_gestao_campo.py:9`, `app/chamados/views.py:681`.
+- Quadro SUPERVISÃO conforme o padrão visual do painel. `app/templates/chamados/partials/_quadro_supervisao.html:1`.
+- O exemplo contém **8 postos, 150 pessoas e 14 pessoas com problema**, calculados pela função real do exemplo. `app/core/gestao_campo_exemplo.py:31`.
+- Migration reversível e sem semeadura de setores. `app/colaboradores/migrations/0058_acao_gestao_campo.py:5`.
+- Comparação byte a byte do template anterior após retirar a inserção confirmou sua igualdade. Inclusores preservados nas linhas 127 e 144. `app/templates/chamados/meu_atendimento.html:50`.
+
+AST e compilação dos seis arquivos Python conferidos. Os nove arquivos alterados pertencem à lista autorizada.
+
+A tentativa de renderização isolada encontrou `ModuleNotFoundError: django.conf`. RED, execução dos mutantes, suite, ergonomia em 360 px e smoke do col677 permanecem [nao verificado]. [nao verificado]
+
+**except/fallback novos no diff: 0, esperado 0**
+
+LEI-AKITA: origem=app/core/views_gestao_campo.py:9, testemunha=app/core/utils.py:45 + app/colaboradores/mixins.py:322, RED=app/core/tests/test_gestao_campo.py:73, quem-mais-le=app/chamados/views.py:681, juizes novos=0, padrao=Single Source of Truth / Aggregate Root
+
+## RED-CERTO
+
+Classificação esperada na base, por leitura do código. Execução [nao verificado].
+
+| Casos | Esperado na base | Teste | [nao verificado]
+|---|---|---|
+| App autorizado em Android e iOS, cookie após novo login, superusuário no app | RED, endereço ausente | `app/core/tests/test_gestao_campo.py:73,81,114` |
+| Recusas por plataforma, permissão, anonimato e `?app=1` | Controle, 404 | `app/core/tests/test_gestao_campo.py:73,93,98,102,107,114` |
+| Quadro presente para autorizado | RED, quadro ausente | `app/core/tests/test_gestao_campo.py:118` |
+| Quadro ausente nas duas cascas sem autorização | Controle | `app/core/tests/test_gestao_campo.py:127` |
+| Universo, somas, ordem e HTML | RED, funcionalidade ausente | `app/core/tests/test_gestao_campo.py:141,178,193,218` |
+| Permission criada pela migration | RED, Permission ausente | `app/core/tests/test_gestao_campo.py:233` |
+
+O teste da migration exercita sua criação com setores existentes, incluindo TI, para alcançar efetivamente M7. `app/core/tests/test_gestao_campo.py:240`.
+
+## Mutantes
+
+Patches independentes sobre a árvore construída, gerados com três linhas de contexto. Resultado dos testes contra os mutantes [nao verificado]. [nao verificado]
+
+### M1 — Retirar carimbo
+
+Teste que deve matar: navegador com permissão recebe 404, `app/core/tests/test_gestao_campo.py:93`.
+
+```diff
+--- a/app/core/views_gestao_campo.py
++++ b/app/core/views_gestao_campo.py
+@@ -3,11 +3,10 @@
+ 
+ from colaboradores.mixins import tem_acao
+ from core.gestao_campo_exemplo import PESSOAS, resumir_pessoas
+-from core.utils import carimbo_app
+ 
+ 
+ def gestao_campo_liberada(request):
+-    return carimbo_app(request) is not None and tem_acao(request.user, 'gestao_campo')
++    return tem_acao(request.user, 'gestao_campo')
+ 
+ 
+ def gestao_campo(request):
+```
+
+### M2 — Retirar permissão
+
+Teste que deve matar: app sem permissão recebe 404, `app/core/tests/test_gestao_campo.py:73`.
+
+```diff
+--- a/app/core/views_gestao_campo.py
++++ b/app/core/views_gestao_campo.py
+@@ -1,13 +1,12 @@
+ from django.http import Http404
+ from django.shortcuts import render
+ 
+-from colaboradores.mixins import tem_acao
+ from core.gestao_campo_exemplo import PESSOAS, resumir_pessoas
+ from core.utils import carimbo_app
+ 
+ 
+ def gestao_campo_liberada(request):
+-    return carimbo_app(request) is not None and tem_acao(request.user, 'gestao_campo')
++    return carimbo_app(request) is not None
+ 
+ 
+ def gestao_campo(request):
+```
+
+### M3 — Usar modo_app
+
+Teste que deve matar: navegador autorizado com `?app=1` recebe 404, `app/core/tests/test_gestao_campo.py:98`.
+
+```diff
+--- a/app/core/views_gestao_campo.py
++++ b/app/core/views_gestao_campo.py
+@@ -3,11 +3,11 @@
+ 
+ from colaboradores.mixins import tem_acao
+ from core.gestao_campo_exemplo import PESSOAS, resumir_pessoas
+-from core.utils import carimbo_app
++from core.utils import modo_app
+ 
+ 
+ def gestao_campo_liberada(request):
+-    return carimbo_app(request) is not None and tem_acao(request.user, 'gestao_campo')
++    return modo_app(request) and tem_acao(request.user, 'gestao_campo')
+ 
+ 
+ def gestao_campo(request):
+```
+
+### M4 — Quadro incondicional
+
+Teste que deve matar: quadro ausente sem as duas condições, `app/core/tests/test_gestao_campo.py:127`.
+
+```diff
+--- a/app/templates/chamados/meu_atendimento.html
++++ b/app/templates/chamados/meu_atendimento.html
+@@ -47,7 +47,7 @@
+       Arquivados</button>
+     {% if nova_solicitacao_no_app %}<a href="{% url 'chamados:abrir' %}" class="hx-btn hx-btn-primary" style="font-size:12px;padding:6px 14px;">+ Nova solicitação</a>{% endif %}
+   </div>
+-</div>{% if gestao_campo_liberada %}{% include 'chamados/partials/_quadro_supervisao.html' %}{% endif %}
++</div>{% include 'chamados/partials/_quadro_supervisao.html' %}
+ 
+ {% if messages %}
+ {% for message in messages %}
+```
+
+### M5 — Cravar total
+
+O mutante conserva o número correto do exemplo original. Os testes com universo alterado devem matá-lo na função e no HTML. `app/core/tests/test_gestao_campo.py:178,218`.
+
+```diff
+--- a/app/core/gestao_campo_exemplo.py
++++ b/app/core/gestao_campo_exemplo.py
+@@ -44,7 +44,7 @@
+         })
+     postos.sort(key=lambda posto: (-posto['problemas'], posto['nome']))
+     return {
+-        'total_problemas': sum(posto['problemas'] for posto in postos),
++        'total_problemas': 14,
+         'total_pessoas': sum(posto['pessoas'] for posto in postos),
+         'postos': postos,
+     }
+```
+
+### M6 — Inverter ordem
+
+Testes que devem matar: ordem dos postos na lista e no HTML, `app/core/tests/test_gestao_campo.py:173,193`.
+
+```diff
+--- a/app/core/gestao_campo_exemplo.py
++++ b/app/core/gestao_campo_exemplo.py
+@@ -42,7 +42,7 @@
+             'problemas': sum(quebra.values()),
+             'quebra': quebra,
+         })
+-    postos.sort(key=lambda posto: (-posto['problemas'], posto['nome']))
++    postos.sort(key=lambda posto: (-posto['problemas'], posto['nome']), reverse=True)
+     return {
+         'total_problemas': sum(posto['problemas'] for posto in postos),
+         'total_pessoas': sum(posto['pessoas'] for posto in postos),
+```
+
+### M7 — Semear TI
+
+Teste que deve matar: migration executada com setores existentes e verificação de ausência da permissão em todos os grupos, `app/core/tests/test_gestao_campo.py:233`.
+
+```diff
+--- a/app/colaboradores/migrations/0058_acao_gestao_campo.py
++++ b/app/colaboradores/migrations/0058_acao_gestao_campo.py
+@@ -5,9 +5,12 @@
+ def forward(apps, schema_editor):
+     Permission = apps.get_model('auth', 'Permission')
+     ContentType = apps.get_model('contenttypes', 'ContentType')
++    Setor = apps.get_model('colaboradores', 'Setor')
+     ct, _ = ContentType.objects.get_or_create(app_label='colaboradores', model='setor')
+-    Permission.objects.get_or_create(codename='rbac_gestao_campo', content_type=ct,
+-                                     defaults={'name': 'Gestao de campo no app'})
++    permissao, _ = Permission.objects.get_or_create(
++        codename='rbac_gestao_campo', content_type=ct, defaults={'name': 'Gestao de campo no app'})
++    for setor in Setor.objects.filter(competencia='ti', group__isnull=False):
++        setor.group.permissions.add(permissao)
+ 
+ 
+ def backward(apps, schema_editor):
+```
+
+**Mão única.** A migration determina o rito de verificação final. `CLAUDE.md:163-178`.
+
+Perguntas de lei = 0.
 
 ## 22/12 20:08 · sessao fbb224ad2305 · PREVIEW-REOFERECE-RECUSADA · leitura · origem=Code
 
@@ -2262,12 +2452,4 @@ O dossiê deverá considerar também o TETO-PAUSA item (6), cuja exceção alcan
 
 O conteúdo literal das DECISÕES 1 e 2 do mapa anterior permanece [nao verificado]. O registro de sua devolução consta em `app/docs/RELATO.md:1023`.
 
-## 22/12 17:26 · sessao 7ab140aab463 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
-
-RESUMO: verde | proximo: executar roteiro avalizado | onde: x_5_roteiro.txt:26 [nao verificado]
-
-**Brecha fechada.** A linha 26 exige a foto e recusa qualquer `AVISO`. Sem isso, a linha 28 encerra com `rc=12`, impedindo o verde da linha 29 (x_5_roteiro.txt:26-29; app/ponto/management/commands/recalcular_fechamento.py:141-151).
-
-Execução em produção [nao verificado].
-
-_6540 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6541 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
