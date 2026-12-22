@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 14:10** · publicado em **22/12/2026 14:12** (UTC-3)
+> Ultima resposta processada: **22/12/2026 14:44** · publicado em **22/12/2026 14:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 14:44 · sessao 35345c43f164 · O121 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: garantir a estabilidade dos insumos entre os ensaios | onde: app/ponto/services/veredito_celula.py:477
+
+## 1. BLOQUEIA — a grade reaproveitada pode ficar desatualizada
+
+O histórico de batidas é carregado uma vez, mas cada grade consulta novamente outros insumos, inclusive células, escalas, DNA, folgas e justificativas. A condição `not flips` garante igualdade dos tipos candidatos, sem garantir igualdade desses insumos. (`app/ponto/services/veredito_celula.py:403-409`, `app/escala/utils.py:1439-1444`, `app/escala/utils.py:1566-1586`, `app/escala/utils.py:1322-1324`)
+
+**Contraexemplo pelo código, com produtor real.**
+
+1. Dia de trabalho com todos os marcos preenchidos, uma batida órfã adicional e batidas manuais. A primeira grade é imperfeita, sem faltantes e sem flips. (`app/escala/utils.py:1990-2015`, `app/ponto/services/simular_dia.py:12-24`, `app/ponto/services/veredito_celula.py:428-434`)
+2. Entre os ensaios, o DP aprova uma justificativa pendente. Existe produtor real que aprova mesmo sem materializar saída. (`app/ponto/services/justificativa.py:385-445`)
+3. Antes do diff, a segunda grade encontraria a justificativa aprovada, limparia as órfãs e devolveria sucesso sem novas batidas. (`app/escala/utils.py:1322-1324`, `app/escala/utils.py:1386-1391`, `app/ponto/services/veredito_celula.py:478-479`, conforme o fluxo anterior fornecido)
+4. Depois do diff, a grade inicial é reaproveitada. Como não há faltantes, nenhuma batida candidata nasce, não há terceiro ensaio e o resultado é `dia ambiguo`. (`app/ponto/services/veredito_celula.py:477-489`)
+5. O GET publica essa recusa e esconde Trabalhou. O produtor pode intercalar com a leitura do calendário, que chama o ensaio sem adquirir a trava do colaborador. (`app/colaboradores/views.py:2131-2146`, `app/colaboradores/services/calendario.py:203-227`, `app/templates/ponto/partials/_veredito_dia.html:54-58`)
+
+**Classificação:** regressão de resultado demonstrável pelo fluxo do código. Ocorrência dessa intercalação em produção [nao verificado].
+
+## 2. Produtores, leitores e significado
+
+| Valor | Produtor | Leitor e significado |
+|---|---|---|
+| `marcos`, `pausas` | `montar_dna` congela o cadastro. `_marcos_do_dia` extrai o DNA ou consulta a escala vigente. | O decisor de flip recebe quatro posições. O preenchimento recebe todas as pausas. `app/ponto/management/commands/gerar_celulas.py:88-109`, `app/ponto/services/veredito_celula.py:27-54` |
+| `marcos0` e `m1` | Construtor da régua da grade. | `dia_perfeito` verifica os tipos e `_faltantes_e_ocupantes` identifica os marcos pelos pares tipo/hora. `app/escala/utils.py:1944`, `app/ponto/services/simular_dia.py:12-24`, `app/ponto/services/veredito_celula.py:437-449` |
+| `dd0` e `dd1` | Alinhamento, conservação das órfãs e aplicação das coberturas. | O ensaio lê `tipo_dia`, `celulas`, `orfas`, `missing`, `tipo_real` e ocupantes. `app/escala/utils.py:1939-2030`, `app/ponto/services/veredito_celula.py:411-415`, `app/ponto/services/simular_dia.py:12-24` |
+| `_ocupantes_ensaio` | A grade registra as instâncias efetivamente casadas aos marcos. | `_novas` utiliza o horário e tipo do ocupante para completar a pausa. `app/escala/utils.py:1881-1884`, `app/escala/utils.py:2227-2228`, `app/ponto/services/veredito_celula.py:447-463` |
+| `flips`, `base` e `novas` | `decidir_tipo_estrito`, `com_flips` e `_novas`. | O próprio juiz julga os candidatos. Tela e POST consomem o vencedor. `app/ponto/services/veredito_celula.py:427-491`, `app/ponto/services/simular_dia.py:27-36` |
+| Batidas reais | `registrar_batida` cria. `anotar` altera campos. `flip_tipo` encaminha a inversão a essa porta. | `batidas_apuraveis` exclui retratadas. O ensaio ordena e recorta o histórico. `app/ponto/registro_batida.py:223-225`, `app/ponto/registro_batida.py:343-380`, `app/ponto/services/flip_batida.py:75-83`, `app/ponto/turnos.py:3019-3029` |
+
+Os significados da régua publicada e da cadeia de marcos cadastrados são distintos e continuam explícitos no consumidor. (`app/ponto/services/veredito_celula.py:419-449`)
+
+## 3. Equivalência entre os ensaios
+
+| Situação | Resultado da verificação |
+|---|---|
+| Sem flips, insumos estáveis | Equivalente. A lista candidata preserva as mesmas instâncias e ordem. `app/ponto/services/simular_dia.py:27-36` |
+| Dia inicialmente perfeito | Equivalente. O retorno antecipado acontece antes da alteração. `app/ponto/services/veredito_celula.py:414-415` |
+| Eco de flush | Equivalente com histórico estável. O produtor recalcula `_eco_flush` a cada pareamento. Havendo flips, inclusive o candidato vazio continua sendo julgado. `app/ponto/turnos.py:362-382`, `app/ponto/turnos.py:1906-1907`, `app/ponto/services/veredito_celula.py:472-477` |
+| Carimbos de intrajornada e papel da ata | O pareador escreve esses atributos nas cópias utilizadas por segmento. `app/ponto/turnos.py:1304-1314`, `app/ponto/turnos.py:1950-1965` |
+| Relógio | O mesmo `agora` chega às grades. O dia civil deriva desse instante. `app/ponto/services/veredito_celula.py:407-409`, `app/escala/utils.py:2535-2544`, `app/chamados/veredito_lavrado.py:95-104` |
+| Memo | O memo dos fechamentos pertence à oferta. O ensaio não o recebe. O cache das razões das órfãs é local à montagem e essas razões não participam de `dia_perfeito`. `app/colaboradores/services/calendario.py:201-216`, `app/escala/utils.py:1036-1058`, `app/ponto/services/simular_dia.py:12-24` |
+| Lavra intercalada | A grade produz uma ata em cópia da célula e consulta novamente as atas gravadas. O escritor real da ata é `lavrar_veredito`. Divergência adicional causada especificamente por uma lavra concorrente [nao verificado]. `app/escala/utils.py:2060-2078`, `app/ponto/portas/celula.py:1743-1752` |
+
+## 4. Tela, POST e isolamento dos resultados
+
+Há dois chamadores de produção de `simular_trabalhou` encontrados.
+
+- Calendário, com histórico previamente carregado pela tela. (`app/colaboradores/services/calendario.py:205-211`, `app/colaboradores/services/calendario.py:440-444`)
+- `veredito_celula`, que lê sob a trava e recebe o POST avulso ou em lote. (`app/ponto/services/veredito_celula.py:514-547`, `app/ponto/views.py:3630-3633`)
+
+A decisão geométrica continua compartilhada. A equivalência com insumos estáveis permanece coberta pelo teste de integração que compara os candidatos da oferta e da escrita. (`app/ponto/tests/test_veredito_view.py:391-427`)
+
+Os retornos contêm listas mutáveis, referências às batidas reais nos flips e objetos sintéticos nas novas marcas. O GET consulta esses valores, enquanto o POST pode modificar a instância real por `flip_tipo`. Cada chamada produz seu próprio resultado. Contaminação do outro resultado pelos consumidores atuais [nao verificado]. (`app/ponto/services/veredito_celula.py:467-491`, `app/colaboradores/services/calendario.py:212-227`, `app/ponto/services/flip_batida.py:32-35`, `app/ponto/registro_batida.py:363-380`)
+
+## 5. Selo de custo
+
+**O selo morde.**
+
+- Mede o GET autenticado da rota real, envolvendo `simular_trabalhou` com `wraps`. (`app/core/tests/test_selo_performance.py:343-349`, `app/core/tests/test_selo_performance.py:467-481`)
+- Confere exatamente quais dias foram ensaiados. Se a oferta parar de ensaiar, a comparação falha. (`app/core/tests/test_selo_performance.py:479-480`)
+- Cobra os dois acessos e a inclinação entre eles. Com os números declarados, o cálculo é `max(0, 5, 15, 20) = 20`. (`app/core/tests/test_selo_performance.py:260`, `app/core/tests/test_selo_performance.py:483-493`)
+- A retirada de uma grade redundante confere com o fluxo alterado. As contagens efetivas de 60 e 100 consultas permanecem [nao verificado]. (`app/ponto/services/veredito_celula.py:477`, `app/core/tests/test_selo_performance.py:283-288`, `PLANO_PISCADA.md:145`)
+
+Os novos testes de contagem e eco mordem alterações no controle dos ensaios, mas utilizam uma grade substituta. A equivalência sob alteração concorrente do banco permanece descoberta. (`app/ponto/tests/test_resolver_passa_na_frente.py:442-454`, `app/ponto/tests/test_resolver_f1a.py:865-952`)
+
+## 6. FILA — derivação paralela preexistente
+
+`_abs_marcos` encadeia os instantes e resolve a virada da meia-noite por conta própria. Já existe uma autoridade para esse encadeamento, `encadear_marcos`, consumida por `cadeia_do_dia`. As duas implementações estão no caminho real do ensaio. Divergência de resultado entre elas [nao verificado]. (`app/ponto/services/veredito_celula.py:57-80`, `app/ponto/services/veredito_celula.py:419`, `app/escala/utils.py:331-364`, `app/escala/utils.py:1791-1792`)
+
+A duplicação é anterior ao corte apresentado, portanto fica em FILA.
+
+## 7. Demais classes de reprovação
+
+- **Segundo juiz:** nenhum introduzido. O ensaio continua consultando `grade_dia` e `dia_perfeito`. (`app/ponto/services/veredito_celula.py:406-415`)
+- **Segundo escritor:** nenhum introduzido. A materialização continua pelas portas existentes. (`app/ponto/services/veredito_celula.py:572-594`)
+- **Ordem de trava:** preservada no ato humano, entrega antes do colaborador. (`app/ponto/services/veredito_celula.py:514-524`)
+- **Campo com dois significados:** nenhuma alteração de contrato introduzida no retorno da grade. (`app/ponto/services/simular_dia.py:5-24`)
+- **Dinheiro errado, alteração indevida de competência exportada ou corrupção persistida:** [nao verificado].
+
+A prioridade é fechar a regressão de releitura demonstrada no item 1 e selá-la pelo produtor real. (`app/ponto/services/veredito_celula.py:477`, `app/ponto/services/justificativa.py:442-445`)
+
+Autenticação do hash contra o Git, execução dos testes e dados de produção [nao verificado]. A revisão foi exclusivamente por leitura da cópia e do diff fornecido. [nao verificado]
 
 ## 22/12 14:10 · sessao cbf1865b3367 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
 
@@ -3533,37 +3616,4 @@ A contagem fecha, e a dependência circular permanece como decisão do chat.
 
 Pessoas, dias, minutos publicados e impacto financeiro de cada lugar [nao verificado]. Nenhum arquivo criado, editado ou apagado. [nao verificado]
 
-## 22/12 12:43 · sessao ef91bb355f44 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir REDs e opus verificar o diff | onde: bin/tests/test_rc_sem_colher.sh:1531
-
-**D1–D3 implementadas nos dois selos.**
-
-- **D1:** guarda do RC usa `python3 -B`. O pouso conserva a exportação de bytecode nas unidades, conforme sua base. (`bin/tests/test_rc_sem_colher.sh:1548`, `bin/tests/test_suite_pouso_na_pista.sh:106`)
-- **D2:** handlers consultam os jobs vivos do Bash, sinalizam pelo jobspec e limpam o PID após o `wait`. (`bin/tests/test_rc_sem_colher.sh:1537,1733`, `bin/tests/test_suite_pouso_na_pista.sh:87,101`)
-- **D3:** além dos cinco casos pedidos, passaram à série `caso_espera_encadeado`, `caso_espera_pendente`, `caso_quebrado_laco` e `caso_vinculo_lease_acorda`, com seus controles e mutantes. (`bin/tests/test_rc_sem_colher.sh:1621`)
-
-### REDs executados
-
-| Decisão | Mutante | Resultado observado |
-|---|---|---|
-| D1 | Importar `codex_admissao` antes de desligar bytecode | Delta anterior rc 0, cura rc 2, cura intacta rc 0. O juiz retornou 3 nos três cenários, mas produziu bytecode com o mutante após a cura. (`bin/tests/test_rc_sem_colher.sh:873`) |
-| D2 | Restaurar sinalização incondicional pelo PID armazenado | Ambos os handlers antigos chamaram `kill` após o recolhimento. Os corrigidos registraram zero chamadas. O controle com filho vivo sinalizou e saiu com rc 143. (`bin/tests/test_rc_sem_colher.sh:1537`, `bin/tests/test_suite_pouso_na_pista.sh:87`) |
-| D3 | Remover a inclusão dos nove casos na série | As 33 unidades correspondentes voltaram ao paralelo. (`bin/tests/test_rc_sem_colher.sh:1621`) |
-
-A sonda D1 utilizou cópias descartáveis, inventário reduzido ao caso e controle de bytecode, e ambiente chamador sem `PYTHONDONTWRITEBYTECODE`. (`/tmp/tmp.ZBhk0K4wJo/red-62555oqa/cura-antecipada.prova:1`)
-
-### Inteiras observadas
-
-| Selo | Série | Paralelo | Tempo | Carga de 1 min, início → fim | RC |
-|---|---:|---:|---:|---:|---:|
-| RC | 148 | 349 | 221,13 s | 5,59 → 8,25 | 0 |
-| Pouso | 0 | 118 | 89,07 s | 7,43 → 6,13 | 0 | [nao verificado]
-
-Quatro CPUs disponíveis. O RC também passou na primeira execução em 190,59 s e foi repetido após os REDs. Evidências em `/tmp/tmp.ZBhk0K4wJo/selos-execucao/rc-pos-red.err:1`, `rc-pos-red.carga:1`, `pouso.err:1` e `rc.err:1`. [nao verificado]
-
-Inventários preservados em 497 e 118 unidades. (`bin/tests/test_rc_sem_colher.sh:1670`, `bin/tests/test_suite_pouso_na_pista.sh:1180,1410`)
-
-Certificação pelo Code e verificação opus pendentes. [nao verificado]
-
-_6507 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6508 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
