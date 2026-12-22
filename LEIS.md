@@ -603,6 +603,8 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `MEDIR-LOTE-CLASSE-A-2212-0029` (aval de 22/12, medicao do lote da classe A so na sombra; sem lei nova)
 - `PRE-AUDITORIA-20-20-2212-0038` (aval de 22/12, leitura dos lugares que faltam para o 20/20; sem lei nova)
 - `HOMOLOGA-11-CAUSAS-2212-0102` (aval de 22/12, causa das diferencas entre o holerite e o TXT da comp 11; sem lei nova)
+- `CODEX-LEITURA-ATE-0215-2212-0106` (aval de 22/12, excecao com hora marcada a REGRA-DO-TETO-CB1B-2212-0001: leitura no Codex ate 02:15; sem lei nova)
+- `TETO-PAUSA-BATIDA-2212-0110` (corte de 22/12 com ! do motor so para o teto da pontualidade na pausa por duracao batida; aplica L-093 e L-032, sem lei nova)
 
 ## CORTES que viraram lei
 

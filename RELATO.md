@@ -9,7 +9,9 @@ HOMOLOGACAO comp 11 x holerites (22/12 00:37, aval HOMOLOGA-COMP11-2112-2352): 3
   por empresa e rubrica (pessoas) -- EMP 2: 0025 aberta 63; 0200 aberta 32; 0243 aberta 64; 8069 conhecida 23, aberta 54; 8792 DP 7, erro nosso 1, aberta 13; 0284 DP 1 | EMP 3: 0025 aberta 10; 0243 aberta 5; 8069 aberta 3; 8792 DP 1; 0251 DP 3; 0284 DP 3; 0286 DP 3 | EMP 4: 0025 aberta 2; 0243 aberta 2; 8069 conhecida 1, aberta 1 | nomes do gabarito sem par no cadastro 15
   erro nosso: falta aprovada em dia que a celula diz folga sai como 1 falta na 8792 (L-089: em folga nao tem efeito; app/folha/export.py::datas_falta_janela nao pergunta a celula). col474 01/11, gravado 1, devido 0. Na frota: comp 11, 3 pessoas e 3 dias (97 30/10, 474 01/11, 866 30/10); comp 12, 2 pessoas e 3 dias (991 03/12; 1052 07/12 e 11/12). Abaixo de 10 pessoas: lista ao DP, sem obra (ENTRADA-DE-OBRA item 2); os 3 dias da 12 se conferem antes do TXT da 12
 AVISO: CLEAR devido desde 00:10 -- vivos: recorte_t8 da O121 e volta_jga6 da DIA nas pistas; host_cb1c na VM; encadeados atras de host_cb1c: construtor_t9 da O121, fatos4_comp12 da INTERVALO, medir_lote e leitura da PREVIEW-REOFERECE-RECUSADA, pre2020_fora, pre2020_motor e verif_jga6 da DIA
-CURAS DA 12 PRONTAS PARA O ! (00:46, aval CURAS-DA-12-PREPARO-2212-0000): (1) descanso batido que volta depois da meia-noite: logs/INTERVALO-PRE-ASSINALADO-CONTRATO/cura12_descanso/r.md -- sitio app/ponto/motor_calculo_v2.py:2114-2128; certo na comp 12: 1 pessoa, 1 dia, +60 min trabalhados, 0 no TXT; 4 dias de 3 pessoas a conferir. (2) pausa por duracao batida que cobra atraso a mais: logs/TETO-PAUSA-POR-DURACAO/cura12_teto/r.md -- sitio app/ponto/motor_calculo_v2.py:1334-1345; na comp 12: 9 pessoas, 58 dias, menos 1.470 min na 8069 (de 2.267 para 797), conta sobre a lista, o DIFF sai na sombra. Cabem em 1 volta cada, andam separadas, descanso primeiro. Lei que falta: 1, com 0 casos em 950 dias (folga trabalhada no mesmo dia entra no trabalhado do teto?)
+CURAS DA 12 PRONTAS PARA O ! (00:46, aval CURAS-DA-12-PREPARO-2212-0000): (1) descanso batido que volta depois da meia-noite: logs/INTERVALO-PRE-ASSINALADO-CONTRATO/cura12_descanso/r.md -- sitio app/ponto/motor_calculo_v2.py:2114-2128; certo na comp 12: 1 pessoa, 1 dia, +60 min trabalhados, 0 no TXT; 4 dias de 3 pessoas a conferir. (2) pausa por duracao batida que cobra atraso a mais: logs/TETO-PAUSA-POR-DURACAO/cura12_teto/r.md -- sitio app/ponto/motor_calculo_v2.py:1334-1345; na comp 12: 9 pessoas, 58 dias, menos 1.470 min na 8069 (de 2.267 para 797), conta sobre a lista, o DIFF sai na sombra. Cabem em 1 volta cada, andam separadas, descanso primeiro. Lei que falta: 1, com 0 casos em 950 dias (folga trabalhada no mesmo dia entra no trabalhado do teto?) | RESPONDIDA por Ronald (01:10, aval TETO-PAUSA-BATIDA-2212-0110): teto recebe o !; descanso nao recebe, vai a lista do DP e a leitura pre2020_motor
+DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO (01:10, aval TETO-PAUSA-BATIDA-2212-0110): conferencia do texto -> Codex verificador | cura do teto -> Codex construtor, assim que a conferencia der verde e antes de 02:15 | testes -> pistas | DIFF 11 e 12 na sombra -> sessao | opus final -> opus
+DESPACHO DIA-DA-BATIDA-JUIZ-UNICO (01:07, aval CODEX-LEITURA-ATE-0215-2212-0106): pre2020_fora e pre2020_motor -> Codex leitura | verif_jga6 -> Codex verificador, aberto antes do fim da volta_jga6 por ordem do aval: so vale com a volta verde | os tres terminam ate 02:40
 DESPACHO INVENTARIO-PELA-REGRA (01:05, aval HOMOLOGA-11-CAUSAS-2212-0102): tabela por classe, um a um, os 3 atos, as 4 da pausa, comp 12 e lista do DP -> sessao (o aval veda o Codex enquanto a host_cb1c roda, e o holerite nao sai da VM)
 DESPACHO O121 (01:01): t9 com Central, vinculo e cobranca humana -> Codex construtor, encadeado atras de recorte_t8 e host_cb1c | mutantes da t8 -> pistas | conferencia -> sessao
 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO (00:41, aval PRE-AUDITORIA-20-20-2212-0038): lugares fora do motor -> Codex leitura (pre2020_fora) | os 14 do motor e o cruzamento com as curas da 12 -> Codex leitura (pre2020_motor) | lista viva do registro e conferencia -> sessao; as sondas saem so escritas. Contagem na main de hoje: 30 = 14 do motor + 16 de fora; destes, 4 ja em copia (3 na juncao jga6, 1 na gd), entao faltam 26 e nao 23
@@ -17150,6 +17152,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**22/12 01:13:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f94ec18f43 (670 car., na trilha privada)
+
 **22/12 00:44:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ec131cbb2c (352 car., na trilha privada)
 
 **21/12 23:56:00 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:97e9cf46b4 (1062 car., na trilha privada)
@@ -19377,7 +19381,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 
 ## PATCH 3 -- o LIMITE DE DECISAO e cadastro da empresa (default 10 min, SO DE TELA)
 <!-- SEUS-CORTES:INICIO -->
-### SEUS CORTES -- o que voce mandou e ainda nao esta no ar (388)
+### SEUS CORTES -- o que voce mandou e ainda nao esta no ar (390)
 
 > **ALARME: 12 corte(s) com mais de 24 h em "recebido"** -- TROCA-DE-PLANTAO (2142 h), FECHAMENTO-UI-PORTAS (2124 h), CATALOGO-SAIDA-ANTECIPADA-DESCONTA (2121 h), ESTEIRA-RETA-FINAL (2120 h), ZUMBIDO (2117 h), CARTAO-TOTAL-IGUAL-SOMA (2114 h), CERT-VIGIA (2103 h), CHAMADO-GANHA-CADASTRO (2102 h), JUIZ-BATIDA-NASCE (2102 h), JUIZ-ESCALA-NASCE (2102 h), PERTO-DO-MOTOR-ESPERA-O-EXPORT (2102 h), E3-CHAMADO-APOS-ARQUIVO-SIMPLES (2102 h). Cada um vira Pauta de sistema para o DP ate sair de "recebido".
 
@@ -19659,7 +19663,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **SUSPENSA-B3-SEGURA-O-TURNO** | 2026-11-22 10:40 | 710 h | registrado; em copia ~/wt-simplifica-104405, pousa DEPOIS do FERIADO-P4-MINIMO-V2 | SIMPLIFICA-2211-1040 |
 | **SUSPENSA-REVISAO-OPUS-MUTANTE-CENSO-FORA-DE-MAO-UNICA** | 2026-11-22 10:40 | 710 h | registrado; em copia ~/wt-simplifica-104405, pousa DEPOIS do FERIADO-P4-MINIMO-V2 | SIMPLIFICA-2211-1040 |
 | **SIMPLIFICA-V3-2211-1726** | 2026-11-22 17:26 | 703 h | registrado; em copia ~/wt-simplifica-104405, POUSA AGORA (o FERIADO ja pousou) | SIMPLIFICA-V3-2211-1726 |
-| **LEI-RESOLVER-COM-PERGUNTA-ABERTA-2311-1306** | 2026-11-23 13:06 | 683 h | registrado; construcao (obra RESOLVER-PASSA-NA-FRENTE) so DEPOIS do pouso da E4C-F5 | RESOLVER-PASSA-NA-FRENTE |
+| **LEI-RESOLVER-COM-PERGUNTA-ABERTA-2311-1306** | 2026-11-23 13:06 | 684 h | registrado; construcao (obra RESOLVER-PASSA-NA-FRENTE) so DEPOIS do pouso da E4C-F5 | RESOLVER-PASSA-NA-FRENTE |
 | **VIGIA-DO-TMUX-2311-1315** | 2026-11-23 13:15 | 683 h | registrado; CONTRATO-DE-INSTRUMENTO no RELATO, ao Codex uma vez; construir em copia propria (vaga livre), pouso proprio de instrumento | VIGIA-DO-TMUX |
 | **PAR-PELO-TURNO-2311-1320** | 2026-11-23 13:20 | 683 h | SUBSTITUIDO INTEIRO por PAR-PELO-TURNO-V2-2311-1350 (23/11 13:50) | PAR-PELO-TURNO |
 | **RESPOSTA-LEI-PAR-PELO-TURNO-2311-1350** | 2026-11-23 13:50 | 683 h | SUBSTITUIDO INTEIRO por PAR-PELO-TURNO-V2-2311-1350 (23/11 13:50) | PAR-PELO-TURNO |
@@ -19702,7 +19706,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **PAR-ENCERRA-ITEM3-1712-1510** | 2026-12-17 15:10 | 105 h | registrado: tres linhas no BACKLOG; conferencia e dossie da B7 no Codex | PAUTA-09-TERCEIRO-LADO |
 | **LACO-MEDE-IMPACTO-1712-1530** | 2026-12-17 15:30 | 105 h | registrado: conferencia no Codex; a frase espera o pouso da PETREA-CODEX-1212-0945 | ENTRADA-DE-OBRA-1112-1620 |
 | **HJ026-DOMINGO-1712-1705** | 2026-12-17 17:05 | 104 h | construindo: conferencia, sonda do sitio e casos RED no Codex | MOTOR-LE-O-TURNO |
-| **INTERVALO-TURNO-CURTO-1712-1710** | 2026-12-17 17:07 | 103 h | construindo: conferencia no Codex; a regra entra no contrato e na volta seguinte da c55 | INTERVALO-PRE-ASSINALADO-CONTRATO |
+| **INTERVALO-TURNO-CURTO-1712-1710** | 2026-12-17 17:07 | 104 h | construindo: conferencia no Codex; a regra entra no contrato e na volta seguinte da c55 | INTERVALO-PRE-ASSINALADO-CONTRATO |
 | **MUTANTE-SO-NO-FIM-1712-1745** | 2026-12-17 17:45 | 103 h | construindo: ja vale nas cadeias novas; conferencia no Codex; a frase entra onde mora o rito do recorte | ESMERIL-DA-FABRICA |
 | **TETO-VIRA-AVISO-1712-1805** | 2026-12-17 18:05 | 103 h | construindo: conferencia e dossie no Codex; cura em app/ponto/turnos.py, fora do motor | MOTOR-LE-O-TURNO |
 | **FOLHA-ONLINE-MEDE-ANTES-1712-1815** | 2026-12-17 18:15 | 102 h | substituido por FOLHA-ESTRATIFICA-1712-1845 | FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO |
@@ -19727,7 +19731,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **DIAL-CODEX-2-1812-1805** | 2026-12-18 18:05 | 79 h | cumprido: vagas_codex=2 na main (bc09075b7); volta a 4 so por corte depois do orquestrador da ESMERIL-DA-FABRICA | DIAL-CODEX-2-1812-1805 |
 | **REGISTRO-LIMPO-1812-1825** | 2026-12-18 18:25 | 78 h | substituido inteiro pelo REGISTRO-LIMPO-1812-1830 (18/12 18:31) | REGISTRO-LIMPO |
 | **REGISTRO-LIMPO-1812-1830** | 2026-12-18 18:31 | 78 h | registrado: conferencia no Codex | REGISTRO-LIMPO |
-| **PISTA-PESO-1812-1905** | 2026-12-18 19:06 | 77 h | construindo: base da medida e censo do servidor da pista | PISTA-PESO |
+| **PISTA-PESO-1812-1905** | 2026-12-18 19:06 | 78 h | construindo: base da medida e censo do servidor da pista | PISTA-PESO |
 | **PREVISTO-DOIS-INVALIDADORES-1812-2316** | 2026-12-18 23:18 | 73 h | construindo: c16, so os dois invalidadores | PREVISTO-ZERADO-SEM-GUARDA |
 | **MOTOR-879-AO-DP-1812-2320** | 2026-12-18 23:20 | 73 h | construindo: desenho da 1/N sem motor, linha do DP e caso da v3 no Codex | MOTOR-LE-O-TURNO |
 | **B3-SOLTA-ESPERA-COM-PRAZO-1812-2335** | 2026-12-18 23:33 | 73 h | superado 00:50 de 19/12 pelo B3-SOLTA-PRAZO-CUMPRIDO-1912-0050 | B3-SOLTA-INSTAVEL |
@@ -19746,7 +19750,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **ENTRADA-E-LACO-POR-CLASSE-1912-1600** | 2026-12-19 15:57 | 57 h | construindo: conferencia no Codex, construtor encadeado; regra (2) ja em uso | ENTRADA-DE-OBRA-1112-1620 |
 | **CONSTRUTOR-COM-RECORTE-1912-1620** | 2026-12-19 16:15 | 56 h | em uso: proximo brief de construtor ja leva os trechos; medida em 20/12 16:20 | ESMERIL-DA-FABRICA |
 | **ESMERIL-VOLTA-SOZINHA-1912-1625** | 2026-12-19 16:25 | 56 h | substituido inteiro pelo ESMERIL-VOLTA-SOZINHA-V2-1912-1810; item 2 cumprido (a11 e a12) | ESMERIL-DA-FABRICA |
-| **ESMERIL-VOLTA-SOZINHA-V2-1912-1810** | 2026-12-19 18:08 | 54 h | cumprido 18:09: bateria de host da a11 verde (143 selos), trava solta, fila da VM andando | ESMERIL-DA-FABRICA |
+| **ESMERIL-VOLTA-SOZINHA-V2-1912-1810** | 2026-12-19 18:08 | 55 h | cumprido 18:09: bateria de host da a11 verde (143 selos), trava solta, fila da VM andando | ESMERIL-DA-FABRICA |
 | **PIRAMIDE-P1-OPCAO-B-1912-1945** | 2026-12-19 19:45 | 53 h | cumprido: P1 fechada pela opcao (B); o item do 1o lote foi substituido pelo PIRAMIDE-LOTE-POR-CAMADA-V3-2012-1525 | PIRAMIDE-DOS-JUIZES |
 | **LEITURA-LONGA-V2-1912-1945** | 2026-12-19 19:45 | 53 h | cumprido: dossies da DIA e contratos da ESMERIL gravados | DIA-DA-BATIDA-JUIZ-UNICO, ESMERIL-DA-FABRICA, PIRAMIDE-DOS-JUIZES |
 | **O50-DIA-POS-DEMISSAO-V2-1912-2320** | 2026-12-19 23:20 | 49 h | em construcao: construtor_c7 | O50-CELULA-APOS-DESLIGAMENTO |
@@ -19771,6 +19775,8 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **MEDIR-LOTE-CLASSE-A-2212-0029** | 2026-12-22 00:29 | 0 h | sonda da sombra encadeada atras de host_cb1c, selo_11_dia22 e causa_txt11; sem construtor | PREVIEW-REOFERECE-RECUSADA |
 | **PRE-AUDITORIA-20-20-2212-0038** | 2026-12-22 00:38 | 0 h | duas leituras encadeadas atras de host_cb1c e das leituras das curas da 12; sem construtor | DIA-DA-BATIDA-JUIZ-UNICO |
 | **HOMOLOGA-11-CAUSAS-2212-0102** | 2026-12-22 01:02 | 0 h | em curso; so leitura, sem Codex | INVENTARIO-PELA-REGRA |
+| **CODEX-LEITURA-ATE-0215-2212-0106** | 2026-12-22 01:06 | 0 h | cumprido na abertura (01:07); leituras no ar, fim forcado 02:40 | DIA-DA-BATIDA-JUIZ-UNICO |
+| **TETO-PAUSA-BATIDA-2212-0110** | 2026-12-22 01:10 | 0 h | em obra: conferencia do Codex aberta 01:1x | INTERVALO-PRE-ASSINALADO-CONTRATO |
 <!-- SEUS-CORTES:FIM -->
 ## REG33-COMP08-PELA-L113 -- DIFF de impacto ANTES (25/11 13:58, aval LEI-EXPORTADA-B-2511, sombra, nada em prod)
 - 06:43 colhido RAMO2-B-EM-TURNO-QUE-CRUZA DIFF-FROTA/cls.rc (06:42 rc=0): classe por motor. CORRIGE a expectativa "Partido 0": o Partido tem UNIVERSO 0 na frota 11/12 (nenhum colab chama MotorTurnoPartido); a medida NAO responde pelo Partido. Movem: 12x36ComEscala 143, mistos 6, Comercial 2, Intermitente 1 (colab 85, comp 11 noturnas +0,35 h) -- FORA do aval RAMO2-PARTIDO-2611-1812 (a), que nomeia 12x36 e Comercial. Atraso NASCE de 0 com trabalhado quase parado (218 +5,29/+5,36; 296 +4,24; 200 +3,01; 601 +1,41; 841 troca antecipada por atraso). Ganhos grandes: 923 +38,4 h, 129 +17,1, 155 +18,3, 297 +7,8. Testes preexistentes modificados (5) so de 12x36/selo AST; nenhum de Partido. POUSO SEGURO: drill por dia na sombra (ramo2dia, 11 colabs), logs/RAMO2-CRUZA/DIFF-FROTA/dia.log.
