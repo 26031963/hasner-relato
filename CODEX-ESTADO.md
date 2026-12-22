@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 21:22** · publicado em **21/12/2026 21:25** (UTC-3)
+> Ultima resposta processada: **21/12/2026 21:33** · publicado em **21/12/2026 21:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 21:33 · sessao 98592b886278 · - · - · origem=Ronald (tmux)
+
+**Teto:** `app/ponto/motor_calculo_v2.py:1318-1344` usa o previsto do juiz, soma trabalhado e fora da janela, limita a soma dos descontos. O previsto por duração fica bruto porque os marcos de intervalo são omitidos (`app/escala/models.py:335-354`), e o juiz desconta somente janelas (`app/escala/utils.py:2434-2439`, `2470-2485`).
+
+- **BATIDA — ERRADA:** o trabalhado já desconta a pausa real nos motores 12x36 e comercial (`app/ponto/motor_calculo_v2.py:3061-3096`, `3525-3553`). O previsto correspondente deve ser líquido.
+- **MARCADA:** pela L-032 e pelo corte de 19/12, a obrigação contratual é líquida. Retirar a mesma pausa do previsto e do trabalhado conserva o déficit bruto menos trabalhado original. A pontualidade pode estar certa mesmo com indenização e trabalhado errados. A trilha da marca, a indenização efetiva e a base da HE são [nao verificado]. `app/docs/LEIS.md:79`, `82`, `app/docs/CORTES.md:823`, `app/ponto/motor_calculo_v2.py:925-930`.
+- **MULTIPLOS_TURNOS:** o vão já ficou fora do trabalhado, pois o adaptador fornece um par independente por turno (`app/ponto/adaptador_motor.py:61-82`). Se a pausa pertence à jornada declarada, o previsto deve ser líquido. O juiz distingue intervalo interno e vão entre turnos (`app/ponto/motor_calculo_v2.py:3264-3279`). A associação do vão à pausa contratual exige marcos, DNA e pares do dia [nao verificado].
+- **DURACAO_ATE_4H:** nas jornadas previstas de 240 minutos, o déficit é bruto menos trabalhado. Para os dias previstos de 360 minutos e realizados em até 240, há dúvida sobre o teto, pois a dispensa de descontar a pausa do realizado precisa conviver com a independência do previsto. `app/docs/CORTES.md:759`, `app/docs/LEIS.md:138`.
+- **EM_ABERTO:** desconto zero quando o turno está efetivamente aberto para o motor (`app/ponto/motor_calculo_v2.py:1233`, `1258-1271`). A coincidência da classificação da ata com a flag do período é [nao verificado].
+- **CAUDA_FORA_DA_BASE:** precisa medir a duração da base, pois nela incide a indenização, enquanto o trabalhado inclui a cauda (`app/ponto/motor_calculo_v2.py:3053-3096`, `app/docs/CORTES.md:820`).
+
+Col885 21/11 e 12/12 e col1107 18/12 estão em MARCADA apesar de previsto e realizado de até quatro horas. Também são realizados curtos col558 21/11, col1066 19/12 e col933 13/12. Fonte: anexo fornecido, aplicação de `app/docs/CORTES.md:759`.
+
+A cura restrita deve comparar bases equivalentes de previsto e trabalhado pela autoridade existente, respeitando as exceções temporais e de geometria, conforme `app/docs/CORTES.md:807` e `app/docs/LEIS.md:113`.
+
+## 21/12 21:33 · sessao dd5cdcdd7ecf · - · - · origem=Ronald (tmux)
+
+- **BATIDA**: previsto líquido, trabalhado já desconta o intervalo efetivo. L-032 e L-093 (`app/docs/LEIS.md:82,113`).
+- **MARCADA**: DÚVIDA. Indenizar a supressão não demonstra obrigação de trabalhar a jornada bruta. O selo de intervalo com horário confirma que a pausa trabalhada permanece no trabalhado para o teto (`app/ponto/tests/test_o280_bateria_da_lei.py:3400-3412`). A fatia vigente trata explicitamente de escalas não marcadas (`app/docs/PROMPTS.md:4175,4194`). Medir gozo real, cadastro, trilha e base de remuneração antes de modificar a cobrança.
+- **MULTIPLOS_TURNOS**: verificar se o vão representa pausa contratual ou jornada partida. O déficit será calculado sobre a jornada líquida quando o vão contratual já estiver excluído do trabalhado (`app/docs/LEIS.md:82,113`).
+- **DURACAO_ATE_4H**: previsto bruto, dia interrompido sem pausa conta integralmente (`app/docs/CORTES.md:759`). Col504 tem cadastro de 60 minutos pendente de confirmação (`app/docs/BACKLOG.md:1761`).
+- **EM_ABERTO**: pontualidade deve ser zero quando o turno está efetivamente aberto (`app/docs/BACKLOG.md:1459`, `app/ponto/motor_calculo_v2.py:1233,1258-1271`). Conferir se o motivo da ata caracteriza a mesma condição da guarda do motor.
+- **CAUDA_FORA_DA_BASE**: medir base, cauda e parte alcançada da pausa. O intervalo por duração sai primeiro da base e dos minutos diurnos (`app/docs/CORTES.md:820`).
+
+A cura deve consumir a decisão de pausa do juiz vigente e limitar somente a soma da pontualidade onde se demonstrou excesso, conforme `app/docs/CORTES.md:807` e `app/docs/LEIS.md:113`.
+
+## 21/12 21:32 · sessao 545534ba9aab · - · - · origem=Ronald (tmux)
+
+**DURACAO_ATE_4H — CERTA.** Jornada efetivamente interrompida em até 240 minutos sem pausa batida é computada integralmente. O déficit é o previsto bruto menos o trabalhado, limitado a zero. CORTES.md:759, escala/models.py:6-19, ponto/motor_calculo_v2.py:3512-3549.
+
+| Competência | Pessoas | Dias | Cobrança | Déficit bruto |
+|---|---:|---:|---:|---:|
+| 11 | 3 | 12 | 502,10 | 511,91 |
+| 12, classificação original | 1 | 1 | 120,00 | 120,00 |
+| 12, classificação corrigida | 3 | 4 | 201,04 | 207,28 |
+
+Dados calculados do anexo fornecido. Reclassificar col885 em 21/11 e 12/12 e col1107 em 18/12, todos previstos de 240 minutos, atualmente MARCADA. CORTES.md:759.
+
+- Col504 24/10: 360 − 238,7622 = 121,2378. Cobrança 119,51.
+- Col655 31/10: 240 − 232,7494 = 7,2506. Cobrança 7,25.
+
+**EM_ABERTO — DÚVIDA.** A lei temporal exige fato encerrado. A guarda do teto zera pontualidade em turno aberto ou par nulo. Partes encerradas podem receber crédito de trabalho sem pontualidade. LEIS.md:102, CORTES.md:820, motor_calculo_v2.py:1211-1271 e :2780-2857.
+
+Comp. 11: duas pessoas, três dias, 927,59 minutos cobrados. Comp. 12: zero. Se realmente aberto, cobrança errada, devida zero. Falta medir ata, períodos efetivos, flags de abertura e crédito de pares encerrados.
+
+- Col655 26/10: 540 − 196,1866 = 343,8134. Cobrança 343,81.
+- Col865 23/10: 480 − 196,56345 = 283,43655. Cobrança 283,44.
+
+**CAUDA_FORA_DA_BASE — DÚVIDA.** O trabalhado integral inclui a cauda, e a base de HE é segregada. A pausa por duração sem horário deve sair primeiro da base e do trecho diurno. LEIS.md:117, CORTES.md:820, motor_calculo_v2.py:1950-1993 e :3054-3094.
+
+Comp. 12: duas pessoas, quatro dias, 209,31 minutos cobrados. Déficit contra bruto 209,31, contra líquido 79,71. Comp. 11: zero. Falta medir base efetiva de HE, extensão da cauda, autorização, recorte e pausa devida.
+
+- Col442 21/11: 720 − 703,1117 = 16,8883. Cobrança 16,89. Contra líquido, déficit zero.
+- Col442 05/12: 720 − 580,2901 = 139,7099. Cobrança 139,71. Contra líquido, déficit 79,71.
+
+O teto deve comparar previsto e trabalhado com a mesma semântica de pausa, usando o juiz declarado. BACKLOG.md:2940, CORTES.md:807, motor_calculo_v2.py:1334-1342. Se uma pausa pré-assinalada precisa ser retirada de ambos, a diferença permanece a mesma. A marca sem trilha exige desconto e pergunta ao colaborador, sem indenização. CORTES.md:823.
 
 ## 21/12 21:22 · sessao f417e6a69c25 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1755,101 +1812,4 @@ Estado efetivo dos dados em produção e identidade Git independente da cópia [
 
 **Conclusão:** os dois defeitos centrais da rev2 foram corrigidos e a guarda da rev4 está conforme. Permanece o bloqueio de cobertura do APPLY da foto vazia, pelo requisito explícito de preservar toda a cobertura da rev1. `bin/ensaio_reversao_o263_sombra.sh:140-222`, `bin/tests/test_reversao_o263.sh:98-111,351-366`
 
-## 21/12 20:40 · sessao f0445024c99c · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code confere RED-CERTO, opus final e medida no tempo 2 | onde: bin/tests/test_hook_stop_borda.sh:664
-
-Entrega: [diff](</tmp/tmp.bhYbtRwSNY/borda1.diff>) · [r.md](</tmp/tmp.bhYbtRwSNY/r.md>) · [arnês RED](</tmp/tmp.bhYbtRwSNY/arnes_borda.py>) · [log](</tmp/tmp.bhYbtRwSNY/arnes_borda.log>)
-
-## Censo
-
-| Universo | Antes | Depois |
-|---|---:|---:|
-| Casos | 18 | 18 |
-| Controles | 18 | 18 |
-| Mutantes | 46 | 46 |
-| **Execuções** | **82** | **82** |
-
-O diff das listas de nomes ficou vazio. Os corpos dos 18 casos e as 46 mutações foram conferidos integralmente. (`confere_listas.log:1-3`)
-
-## Esperas nominais
-
-| Parcela | Antes | Depois |
-|---|---:|---:|
-| Trava ocupada | 20 s | 5 s |
-| Borda sem prazo | 20 s | 20 s |
-| FIFO | 60 s | 30 s |
-| Trava presa na queda | 60 s | 60 s |
-| Coleta | 4 s | 1 s |
-| **Total** | **164 s** | **60 s** |
-
-A parcela simultânea corresponde a `max(5, 20, 30, 60, 1) = 60 s`. São 12 execuções simultâneas e 70 em fila. (`bin/tests/test_hook_stop_borda.sh:664-666,922-934`)
-
-O isolamento caminho por caminho está documentado em `r.md:30-46`.
-
-## RED-CERTO
-
-O arnês confirmou:
-
-- Filho morto, resultado ausente ou ilegível contabilizados como falha.
-- Caso, controle e mutante com pastas próprias e saídas inteiras.
-- Motivo inesperado do mutante e âncora ausente contabilizados como falha.
-- TERM, INT e teto simulado com limpeza dos processos e pastas.
-- `SO_CASOS` com rc 3.
-
-(`arnes_borda.log:1-20`)
-
-**M1** — filho sem resultado contado como verde (`bin/tests/test_hook_stop_borda.sh:893`).
-
-```diff
-+    except FileNotFoundError:
-+        return 0
-     except (OSError, ValueError) as erro:
-```
-
-O arnês acusou falso verde e falhou. (`arnes_borda.log:21`) [nao verificado]
-
-**M2** — execuções com pasta compartilhada (`bin/tests/test_hook_stop_borda.sh:646`).
-
-```diff
--  local pasta="$1" _tmp="$1" R="$2"
-+  local pasta="$1" _tmp="${1%/*}" R="$2"
-```
-
-O arnês acusou pasta compartilhada e falhou. (`arnes_borda.log:22`)
-
-**Bateria real, duração e confirmação dinâmica dos 46 motivos de falha:** [nao verificado]. A certificação fica com o Code e o opus verificador, e a medida com o tempo 2.
-
-LEI-AKITA: origem=bin/tests/test_hook_stop_borda.sh, testemunha=veredito do proprio selo (18 casos, 46 mutantes), RED=M1 e M2, quem-mais-le=bin/suite_impacto_host.sh, juizes novos=0, padrao=n/a (instrumento)
-
-## 21/12 20:36 · sessao efc122889533 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | proximo: tr6c, recorte com mutante, volta e opus em paralelo, inteira apos verificador verde | onde: app/ponto/tests/test_contract_juiz_batida.py:355
-
-**CONFERÊNCIA DO BRIEF**
-
-- **Fato confere.** Uma falha em 21.235 testes, por 13 != 14. O ajudante adicional é `_pausa_por_duracao_do_dia`. (app/docs/RELATO.md:11219).
-- **Item (1) — verde.** O brief exige a releitura. O ajudante é privado, soma a duração carimbada nos períodos recebidos e atende ao teto da pontualidade e ao limite de HE. Responde uma PARTE do dia, com autoridade do PAR. (x_7_brief_tr6c.md:8, x_5_motor_tr6.patch:31, app/docs/CORTES.md:479).
-- **Item (2) — verde.** As quatro atualizações anteriores, 8→10→11→12→13, têm comentário RELIDO. O brief segue esse molde, atualizando também a mensagem da assertiva. (app/ponto/tests/test_contract_juiz_batida.py:338-356).
-- **PROIBIDOS — verde.** O brief restringe a escrita ao teste, preserva a igualdade exata, o varredor e as demais assertivas, dentro da própria tr6. (x_7_brief_tr6c.md:1-2, :12, :24). [nao verificado]
-- **Item (3) — pendente do recorte.** O mutante com ajudante adicional não declarado deverá ficar vermelho. (x_1_aval.txt:3, app/ponto/tests/test_contract_juiz_batida.py:355).
-
-**Correção de redação:** o 14º ajudante está demonstrado em x_3 e x_5. O x_4 contém o censo anterior. No RELIDO, convém citar também o aval específico TR6-SELO-DO-CENSO-2112-2036. (x_7_brief_tr6c.md:5, :9, x_1_aval.txt:1).
-
-**RITMO — verde.** O corte literal de Ronald autoriza a mudança pontual da ordem de SUITE-ANTES-DO-OPUS. Abrir o opus em paralelo à volta e largar a inteira após o verificador verde está expressamente autorizado. (x_1_aval.txt:5, CLAUDE.md:209-211, .claude/skills/cura-e-selos/SKILL.md:50-51).
-
-O pouso exige inteira verde e aprovação final da árvore correspondente, inclusive para a liberação do B3. (CLAUDE.md:171-173, .claude/skills/paradas-e-avais/SKILL.md:29-30).
-
-**Pendências:** diff do tr6c, mutante, hashes do motor e calculador, nova volta, verificador, inteira e opus final [nao verificado].
-
-## 21/12 20:34 · sessao 4a3d84cc49c2 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar a suite e opus verificar | onde: app/ponto/tests/test_contract_juiz_batida.py:360
-
-- Censo atualizado de 13 para 14, com comentário de releitura, data de 21/12 e igualdade exata preservada (`app/ponto/tests/test_contract_juiz_batida.py:355–361`).
-- Helper privado que soma os carimbos dos pares recebidos, sem autoridade nova (`app/ponto/motor_calculo_v2.py:2034–2036`).
-- RED isolado: `13 != 14`. Após o ajuste, 14 encontrados. Mutante removendo o helper somente na AST em memória falhou com `14 != 13` (`app/ponto/tests/test_contract_juiz_batida.py:360`).
-
-Diff restrito ao arquivo solicitado. Suite inteira e certificação pelo Code e opus [nao verificado]. [nao verificado]
-
-_6278 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6281 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
