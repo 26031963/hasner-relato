@@ -1,7 +1,198 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 19:11** · publicado em **22/12/2026 19:11** (UTC-3)
+> Ultima resposta processada: **22/12/2026 19:19** · publicado em **22/12/2026 19:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 19:19 · sessao 0dc225916a11 · PORTA-MEDE-A-QUE-VAI-SAIR · censo · origem=Code
+
+RESUMO: achado | proximo: concluir a leitura da col171 e decidir a ENTRADA-DE-OBRA; sem construtor | onde: CLAUDE.md:263-278
+
+# CONTRATO PROPOSTO — PORTA-MEDE-A-QUE-VAI-SAIR
+
+**Parecer do censo: não abrir a construção agora.** A regravação deixou zero divergentes nas competências 11 e 12 e uma pessoa divergente na 01/2027. Ainda falta determinar a causa desse resíduo e provar quantas pessoas a porta efetivamente impede de emitir. A exceção à ENTRADA-DE-OBRA concedida ao desenho C caiu com seu encerramento. (Anexo x_3; `app/docs/CORTES.md:1246,1259-1264`; `CLAUDE.md:263-268`.)
+
+## 1. Objetivo e contrato da porta
+
+Se Ronald aprovar a obra, uma divergência comprovada e atribuída a uma pessoa retém somente essa pessoa. O admin recebe o TXT dos demais elegíveis e encontra, nas listas existentes, o nome completo, a rubrica, os valores discordantes e o responsável pela solução. A autoridade continua sendo `classificar_export`, pelo precedente da retenção de HE. (`app/folha/export.py:879-889,1145-1151`; `app/docs/CORTES.md:783`.)
+
+### As testemunhas
+
+| Testemunha | Alcance atual | Prova que já retorna | Retenção proposta |
+|---|---|---|---|
+| `tela_x_pdf` | Pessoa, somada por empresa | ID, campo, tela e PDF | Sim, com os dois valores. (`app/folha/porta_export.py:546-554`) |
+| `topo_x_coluna` | Pessoa, somada por empresa | ID, total do relógio e soma das linhas | Sim, identificando o campo como trabalhado. (`app/folha/porta_export.py:560-564`) |
+| `colabs_no_builder` | Pessoa, somada por empresa | Somente ID. A origem da grade é conhecida | Sim, mediante prova de que a grade veio do builder. O motivo apresenta a fonte usada e a esperada. Dois valores monetários estão [nao verificado]. (`app/folha/porta_export.py:565-566`; `app/ponto/services/espelho.py:590-598`) |
+| `calendario_x_espelho` | Antigamente pessoa, somada por empresa | Lista atualmente sempre vazia, preservada por compatibilidade | Nenhuma retenção nova por essa chave. (`app/folha/porta_export.py:415,634-650`) |
+| `minuto_em_duas_rubricas` | Pessoa e dia, somada por empresa | ID, dia, HE, intrajornada, trabalhado, previsto e teto | Sim, mostrando HE apurada e teto permitido, com os demais valores da prova. (`app/folha/porta_export.py:366-371,584-590`) |
+| `cartao_x_txt` | Pessoa identificável na origem, mas contador da competência inteira | `divergencia` retorna rubrica e par cartão/gravado. O comando com `--ids` imprime ID e diferenças. A porta conserva somente o contador | Sim, depois de conservar a prova por pessoa e empresa. (`app/relatorios/cartao_pela_celula.py:207-269`; `app/relatorios/management/commands/cartao_x_txt_divergentes.py:51-74`; `app/folha/porta_export.py:693-698,770-780`) |
+
+**Continuam impedindo a empresa:** medida ausente, vencida, em curso, falha técnica, prova incompleta, inconsistência do próprio resultado, configuração inválida do Domínio, layout inválido e ausência de eventos emitíveis. A proposta exige cobertura completa do universo candidato. Hoje o contador pode pular empresa com `ValueError`, pessoa desaparecida ou gravado ausente e terminar com um número aparentemente válido. (`app/folha/porta_export.py:1237-1255,1367-1406`; `app/relatorios/management/commands/cartao_x_txt_divergentes.py:51-61`; `app/relatorios/cartao_pela_celula.py:241-246`; `app/folha/views.py:167-192,262-279`.)
+
+As testemunhas de DiaPago, lavratura e linha × badge já possuem linhas diagnósticas próprias, fora da soma impeditiva. Conservam sua visibilidade e seus contratos. (`app/folha/porta_export.py:720-742`.)
+
+## 2. Quando se sabe quem sai
+
+**Fonte única proposta: a comparação feita no próprio clique.** O carimbo comprova a conclusão da medição antecipada. A divergência que retém alguém precisa corresponder aos objetos da conta que o clique entregará ao montador.
+
+Hoje `medir` classifica pelo gravado, enquanto o clique injeta a conta ao vivo. Portanto, um ID ausente do carimbo pode tornar-se elegível depois dele. A classificação final deve receber a evidência das mesmas testemunhas sobre o universo candidato e produzir o motivo individual. O montador e a aprovação recebem essa classificação. (`app/folha/porta_export.py:532-545`; `app/folha/export.py:901-906,826-856`; `app/folha/views.py:203-243,257-260`.)
+
+A comparação deve aproveitar o mapeamento de rubricas existente e confrontar o gravado com a conta efetivamente usada no TXT. A testemunha cartão × gravado permanece visível, inclusive se também houver diferença entre cartão e conta. Uma comparação do mesmo objeto consigo próprio perderia a prova. (`app/relatorios/cartao_pela_celula.py:73-118,207-269`.)
+
+Quem deixou de divergir volta a entrar automaticamente. Quem passou a divergir é retido pelo mesmo juiz. Se faltarem evidências atuais sobre algum candidato, a emissão aguarda medida completa. [nao verificado]
+
+**Limite do desenho:** hoje a medição antecipada das quatro empresas custa aproximadamente 21 minutos. O corte exige que o clique acima de 20 segundos volte ao chat. A viabilidade de conferir todas as testemunhas sobre a conta do clique dentro desse limite está [nao verificado]. (`app/docs/CORTES.md:1041-1049`.)
+
+## 3. Vigia e segundo TXT
+
+O precedente da HE já consulta o arquivo vigente para distinguir pessoas entregues de pessoas retidas. (`app/folha/export.py:1119-1151`.)
+
+Proposta:
+
+- Registrar as retenções efetivas, com provas e ID do TXT, na trilha de auditoria existente, no mesmo ato da emissão. O escritor atual admite dados JSON e gravação estrita. (`app/core/models.py:298-301`; `app/core/observ.py:94-152`.)
+- O vigia recompõe a entrega respeitando as exclusões comprovadas daquele arquivo. A pessoa retida que continua nessa condição não produz uma divergência artificial. Uma pessoa posteriormente liberada aparece como mudança de elegibilidade. Diferenças de valores nas pessoas entregues continuam visíveis. (`app/folha/services/vigia_txt.py:107-192,231-265`.)
+- O segundo clique usa a comparação atual e pode incluir quem foi corrigido. O primeiro TXT permanece guardado, com seu conteúdo e suas retenções. (`app/folha/models.py:134-137,174-188`; `app/docs/CORTES.md:963,966`.)
+
+A trilha atual da geração registra apenas quantidade de retidos e usa objeto ID zero. Ela ainda não oferece a prova individual vinculada ao arquivo. (`app/folha/views.py:285-300`.)
+
+## 4. ENTRADA-DE-OBRA
+
+| Pergunta da PARADA 3 | Resposta |
+|---|---|
+| (1) Já faz ou é produção? | A retenção individual já existe para HE. A defasagem causada pelo pouso agora possui solução operacional. A retenção por divergência estrutural ainda exige emenda. (`app/folha/export.py:1145-1151`; `app/docs/CORTES.md:1261`) |
+| (2) Quanto afeta? | Uma pessoa continua divergente pelo contador após a regravação fornecida. A causa e o impacto de emissão permanecem [nao verificado]. O limite vigente é inferior a dez pessoas, sem dinheiro errado exportado, para encaminhamento à lista do DP. (`CLAUDE.md:263-268`; anexo x_3) |
+| (3) Cabe em saída existente? | Sim. Lista nominal ao DP e leitura da causa pelo procedimento OITO-DA-01-TEM-DONO-V2-2212-1155. (`app/docs/CORTES.md:1131-1139`) |
+| (4) Depende de juiz em obra? | O grupo (b) da DIA consta como pousado. A fatia 4/4 da O121 foi encerrada. A obra depende da apuração que essas obras entregam. Alterações no julgamento do turno devem ir à dona existente. (`app/docs/BACKLOG.md:1940`; `app/docs/CORTES.md:1044,1259`; `CLAUDE.md:272-275`) |
+| (5) Apetite | Proposta condicional de duas voltas, somente após aval expresso e demonstração de necessidade. (`CLAUDE.md:277-285`) |
+
+### Impacto fornecido
+
+| Competência | Comparados na regravação | Mudaram | Elegíveis no contador | Divergentes depois |
+|---|---:|---:|---:|---:|
+| 11/2026 | 625 | 10 | 369 | 0 |
+| 12/2026 | 610 | 6 | 195 | 0 |
+| 01/2027 | 590 | 65 | 389 | 1 |
+
+Fonte: anexo `x_3_lista_regravacao.md`, respectivas competências. Execução e cobertura integral em produção [nao verificado].
+
+Histórico documentado:
+
+| Marco | Resultado registrado |
+|---|---|
+| 17/12 | Comp. 10: 161 divergentes. Comp. 11: zero. Comp. 12: quatro. (`app/docs/CORTES.md:793`) |
+| 22/12, antes da regravação geral | Seis na comp. 11 e seis na comp. 01/2027 no dossiê. (`app/docs/CORTES.md:1246`) |
+| Medição anterior da sombra | Oito na comp. 01/2027. (`app/docs/CORTES.md:1132`) |
+| Comp. 10 excluída do pouso | Uma pessoa, 92 minutos na medida do último dia. Competência paga à mão, com holerite publicado. (`app/docs/CORTES.md:1265`) |
+
+**CASO-DE-ORIGEM:** emp3, col171, 01/2027. O contador aponta `atraso_diurno` com cartão de 0,00 h e gravado de 3,88 h, diferença de 232,8 minutos. A regravação registra saída antecipada de 292,8 para 232,8 minutos. A rubrica soma atraso e saída antecipada. (Anexo x_3, competência 01/2027; `app/folha/export.py:400-417`; `app/relatorios/cartao_pela_celula.py:265-269`.)
+
+Cadastro da col171, conta efetiva do clique, causa da divergência e quantidade de empresas realmente impedidas [nao verificado].
+
+## 5. Censo dos leitores da retenção
+
+O motivo novo nasce no item individual do juiz, com `status='fora'`, nome, ID e detalhe. O precedente `he_sem_decisao` acrescenta os dias e minutos ao próprio item. (`app/folha/export.py:957-969,1145-1151`.)
+
+| Leitor | O que deve apresentar ou consumir |
+|---|---|
+| `folha/views.py:252-312,432-447,637-642,730,783-804` | Aviso da emissão, prévia, Raio-X e CSV com nome completo, rubrica e valores. |
+| `folha/porta_export.py:1420-1446` | Estado da porta e lista nominal das retenções. |
+| `folha/portas_retencao.py:67-78,106,444-466` | Motivo mensal e destino existente conforme o dono. Divergência estrutural segue ao responsável técnico, sem link fictício de decisão de HE. |
+| `folha/retrato_folha.py:78-101,253-260,394-434,1366-1404` | Pessoa bloqueada, rubrica e valores lavrados, inclusive sem dia identificável. O mapa atual atribui os motivos agregados ao admin e precisa contemplar o dono estrutural. |
+| `folha/previa.py:97-119` | Pessoa continua fora, com os dois números, mesmo sem proposta de batida ou dia específico. |
+| `folha/retidos_pdf.py:87-105` | Nome completo e todas as diferenças no detalhe, sem truncar a prova. |
+| `relatorios/views.py:1725-1746` | Motivo na coluna Folha, com rubrica e valores, inclusive no PDF. |
+| `folha/fora_da_folha.py:151-187,249-270,335-337` | Contagem por motivo, pessoa e evidência mensal, sem inventar dias retidos. |
+| `chamados/services/tarefa_do_dia.py:1231-1256` | Publicação dos destinos existentes conforme a causa comprovada. |
+| `ponto/services/fechamento_lista.py:29-49`; `templates/ponto/_fech_linha.html:16-29` | Pessoa fora da folha com detalhe legível da divergência. |
+| `folha/views_retrato.py:292-293,449-450,538-539`; `colaboradores/views.py:1082-1101` | Retrato, PDF, Raio-X e gaveta com a mesma evidência publicada. |
+| `api/views_mensageria.py:292-315`; `inteligencia/calculadores.py:208-224,269-286` | Contagens pelo motivo novo e exemplos pelos limites existentes. Lista completa na saída autorizada do admin. |
+| `relatorios/views_pend.py:55-69` | Continua a publicar pendências de cadastro. A divergência estrutural segue ao dono correto. |
+| `folha/management/commands/simular_folha.py:64-90,133-146` | Inclusão do motivo e sua prova no retrato de conferência. |
+| `folha/services/vigia_txt.py:107-192,231-265` | Retenção efetiva do arquivo, rubrica e valores, com a distinção entre dinheiro movido e elegibilidade movida. |
+| `folha/validacao_pdf.py:65`; `folha/export.py:826-856`; `ponto/services/dias_em_aberto.py:107` | Leem o universo final do juiz. |
+| `relatorios/management/commands/cartao_x_txt_divergentes.py:53-74`; `pdf_x_espelho_divergentes.py:58`; `folha/porta_export.py:532-545` | Conservam a medição das pessoas retidas pela nova divergência, para que o contador diagnóstico possa acusar o problema até sua solução. |
+
+O gate de cobrança e o placar continuam acusando a divergência pelo contador original. Liberar a emissão parcial não certifica a coerência estrutural. (`app/core/gate_cobranca.py:77`; `bin/placar_code.sh:330-332`; `app/docs/LEIS.md:143`.)
+
+## 6. Emendas que Ronald precisaria avalizar
+
+| Corte | Frase literal vigente | Emenda proposta |
+|---|---|---|
+| O1 COERENCIA-PORTAO | “TXT RECUSA com a lista se `pdf_x_espelho` ou `cartao_x_txt` > 0” (`app/docs/BACKLOG.md:1443`) | Divergência individual comprovada retém a pessoa. Falha da conferência impede a emissão. |
+| PORTA-MEDE-O-MES-QUE-FECHA-2212-0230 | “com veredito identico ao de hoje”; “Proibido: juiz novo, mudar valor, carimbo ou veredito da porta” (`app/docs/CORTES.md:1043-1045`) | Composição e veredito das medidas novas passam a distinguir retenção individual e impedimento da empresa. Carimbos antigos guardam seu significado. |
+| L-097 item (2) e HE-RETEM-SO-O-COLAB-1712-1445 | “RETEM SO O COLAB, nunca a empresa” (`app/docs/LEIS.md:117`; `app/docs/CORTES.md:783`) | Reutilizar o precedente de retenção individual. A regra de HE continua regida pela L-097. |
+| FOLHA-ESTRATIFICA-1712-1845 | “A porta do export segue como rede.”; “So vira obra a causa que passar na ENTRADA-DE-OBRA.” (`app/docs/CORTES.md:793`) | A rede pode ter alcance individual. Qualquer exceção ao limite de abertura precisa de decisão explícita. |
+| O292 — FALHAS-SOMA-NUMERO-DA-COMPETENCIA | “o mesmo numero para cada empresa” (`app/folha/porta_export.py:770-780`; `app/docs/BACKLOG.md:1790`) | Preservar o total diagnóstico da competência e atribuir a retenção exclusivamente à empresa da pessoa. |
+
+L-117 proíbe propor lei nova. A FOLHA-ESTRATIFICA também proíbe reabrir a FOLHA-ONLINE com outro nome. A proposta fica condicionada aos cortes acima, sem autorização de construção neste censo. (`app/docs/LEIS.md:140`; `app/docs/CORTES.md:793,1263-1266`.)
+
+## 7. Recorte e casos de aceite
+
+**Arquivos de produção candidatos — 21, estimativa pelo censo.** A lista final depende da reutilização dos leitores comuns.
+
+| Grupo | Arquivos |
+|---|---|
+| Medida e emissão — 6 | `folha/porta_export.py`, `folha/export.py`, `folha/views.py`, `relatorios/cartao_pela_celula.py` e os comandos `cartao_x_txt_divergentes.py`, `selo_leitores_no_mesmo_numero.py`. |
+| Leitores — 13 | `folha/portas_retencao.py`, `retrato_folha.py`, `previa.py`, `retidos_pdf.py`, `fora_da_folha.py`, `views_retrato.py`, `relatorios/views.py`, `chamados/services/tarefa_do_dia.py`, `ponto/services/fechamento_lista.py`, `templates/ponto/_fech_linha.html`, `api/views_mensageria.py`, `inteligencia/calculadores.py`, `folha/management/commands/simular_folha.py`. |
+| Conferência posterior — 2 | `folha/services/vigia_txt.py`, `relatorios/management/commands/pdf_x_espelho_divergentes.py`. |
+
+Censo dos sítios e linhas na tabela anterior. Quantidade efetiva de arquivos alterados [nao verificado].
+
+**Testes candidatos — 9 módulos existentes**, com casos adicionais pela regra. [nao verificado]
+
+| Teste | Prova | [nao verificado]
+|---|---|
+| `folha/tests/test_porta_do_export.py:50-144` | Retenção individual, falha técnica e carimbo. |
+| `folha/tests/test_he_retem_so_o_colab.py:203-219,371-400,592` | Mudança após a medida, segundo TXT e leitores. |
+| `folha/tests/test_retrato_folha_quadros.py:443-458` | Motivo com destino declarado. |
+| `folha/tests/test_previa_proposta.py:86-156` | Retido sem proposta de alteração de batida. |
+| `folha/tests/test_txt_le_a_celula_e_o_juiz.py:204-308` | Conta do clique e gravado preservado. |
+| `folha/tests/test_l113_a0b_vigia_do_txt.py:99-143,317-325` | Retenção efetiva e diferença monetária. |
+| `relatorios/tests/test_cartao_pela_celula.py:191-234` | Comparação pela rubrica real. |
+| `relatorios/tests/test_selo_leitores_no_mesmo_numero.py:46-75,176-204` | Cobertura e soma da competência. |
+| `ponto/tests/test_fech_tique_pelo_juiz.py:88-104` | Lista do fechamento lê o mesmo juiz. |
+
+### Casos de aceite propostos
+
+Valores abaixo são dados de teste propostos, sem atribuição a pessoas reais. [nao verificado]
+
+| Cadastro | Gravado | Conta / testemunha | Resposta |
+|---|---|---|---|
+| Duas pessoas aptas | Uma com 3,88 h de atraso parcial | Essa pessoa com zero | Retém essa pessoa. A outra sai. |
+| Pessoa apta, antes divergente | 2 h | 2 h no clique | Entra automaticamente. |
+| Pessoa apta, carimbo antes limpo | 2 h | 3 h no clique | Retém automaticamente. |
+| Pessoa antes fora por `cadastro_zero`, cadastro corrigido | Zero trabalhado | Conta emitível | Precisa de prova atual antes de entrar. |
+| Pessoa apta | Mensal responde | Builder comprovado na grade dessa pessoa | Retenção com fonte esperada e fonte usada. |
+| Pessoas aptas | Mensais disponíveis | Testemunha falhou ou ficou incompleta | Empresa aguarda conferência. |
+| Todas as pessoas retidas | Mensais disponíveis | Divergências individuais comprovadas | Lista nominal. Sem TXT vazio. |
+| Retido na primeira emissão | Mensal corrigido posteriormente | Conta agora confere | Segundo TXT inclui a pessoa. Primeiro permanece guardado. |
+
+Base dos casos: `app/folha/export.py:1028-1098,1119-1151`; `app/folha/porta_export.py:548-590,1237-1255`; `app/folha/views.py:262-300`.
+
+**Proibidos:** escrita financeira no clique, juiz, tela, cron, cadastro ou motor novo, diminuir a tolerância para esconder divergências, tocar a 09 ou 10, alterar TXT anterior ou reabrir o desenho C. (`app/docs/CORTES.md:1261-1266`; `app/relatorios/cartao_pela_celula.py:226-230`.)
+
+**Teto proposto de duas voltas, se autorizada a obra.**
+
+- Volta 1 — prova individual completa, comparação no clique, cobertura dos candidatos e veredito da porta.
+- Volta 2 — leitores, trilha da entrega, vigia, segundo TXT e medição do tempo.
+
+Estourado o teto ou inviável o tempo do clique, encerrar pela lista ao DP. (`CLAUDE.md:277-285`; `app/docs/CORTES.md:1049`.)
+
+## PERGUNTAS QUE SÓ O RONALD RESPONDE
+
+| Pergunta | Opção A | Opção B |
+|---|---|---|
+| Abrir agora? | **Recomendada.** Encaminhar col171 à lista existente e concluir a leitura da causa. Custo: permanece possível uma recusa de empresa enquanto houver divergência. | Autorizar expressamente a exceção à ENTRADA-DE-OBRA. Custo: até duas voltas, alcance estimado acima e tempo do clique ainda sem prova. |
+| Se uma pessoa já constava do primeiro TXT e divergir no segundo? | Retê-la no segundo e mostrar expressamente sua exclusão ao DP. Custo: conferir a substituição antes da importação. | Preservar sua entrega anterior até resolução da divergência. Custo: limitação à regra proposta de retenção individual. |
+
+## O que ficou [nao verificado]
+
+- Causa da col171, sua conta efetiva do clique e a classificação por dono.
+- Medição integral das demais testemunhas após a regravação, inclusive a conclusão da empresa 4 na competência 11.
+- Estratificação com falsos positivos e negativos zerados, exigida pela ENTRADA-DE-OBRA.
+- Tempo da conferência no clique e viabilidade do recorte em duas voltas.
+- Execução dos testes e identidade Git da cópia, que não contém repositório Git acessível. [nao verificado]
+
+**Entrega em chat, conforme a regra de somente leitura.** Nenhum arquivo foi criado ou modificado.
 
 ## 22/12 19:11 · sessao 3d1157fb6171 · POUSO-REGRAVA · leitura · origem=Code
 
@@ -1240,171 +1431,4 @@ RESUMO: verde | proximo: Code confirmar zero falhas na suite | onde: app/templat
 
 LEI-AKITA: origem=_card_atendimento.html:80,174, testemunha=meu_atendimento.html:505, RED=test_rotulo_do_estado_um_nome.py:337, quem-mais-le=test_tela_do_colab_navegador_chromium.py:127,225, juizes novos=0, padrao=Policy Enforcement Point (app/docs/GLOSSARIO.md:33).
 
-## 22/12 17:10 · sessao a7550758abbd · PORTA-MEDE-A-QUE-VAI-SAIR · censo · origem=Code
-
-RESUMO: a comp 11 tem gravado atrasado por alcance dos recálculos e cortes explícitos de pouso | proximo: medir a comp 11 após o apply já avalizado | onde: app/docs/RELATO.md:14
-
-## DOSSIE — PORTA-MEDE-A-QUE-VAI-SAIR
-
-**Motivos distintos: 4**, pelos critérios de `gerar_celulas`, `recalcular_por_evento`, `invalidar_fechamento` e pelos cortes específicos de pouso, detalhados abaixo. [nao verificado]
-
-### Leis lidas
-
-- **L-121:** “o pouso de cura de juiz inclui reconstruir pela PORTA as projecoes da competencia NAO exportada”. O ADR registra a armadilha de reconstruir sem conhecer a versão refletida pela projeção. `app/docs/LEIS.md:144`, `app/docs/PLANO-PADROES.md:28-34`.
-- **L-124:** “horizonte para frente, backfill unico no fim”. O passado conserva a foto até fato novo, que rejulga pela regra daquela competência. `app/docs/LEIS.md:147`, `app/docs/PLANO-PADROES.md:70-77`.
-- **Morte do comparador:** “Quando o passo 5 virar, os dois lados voltam a ser um e esta funcao morre pela L-111”. A condição escrita já ocorreu na emissão do TXT. `app/relatorios/cartao_pela_celula.py:225-233`, `app/folha/views.py:203-208`, `app/docs/LEIS.md:139`.
-
-## (a) Por que a 12 acompanha a conta
-
-| Motivo | Regra e alcance |
-|---|---|
-| 1. Geração corrente | O cron `gerar_celulas` das 05:50 alcança a competência corrente e agenda o mensal dos colaboradores cujas células escreveu. `app/config/crons.py:467`, `app/ponto/management/commands/gerar_celulas.py:290-354`, `app/ponto/portas/celula.py:1493`. |
-| 2. Regravação por evento | Recalcula a pessoa na competência do fato. Depende de evento efetivo, inclusive lavra de célula. `app/ponto/services/fechamento.py:2221-2301`. |
-| 3. Invalidação sem recálculo | Certas alterações de autoridade invalidam `derivado_em`, aguardando rederivação posterior. É uma escolha documentada de custo. `app/ponto/services/fechamento.py:2036-2083`. |
-| 4. Alcance do apply de pouso | Em 22/12 houve ordem expressa de recalcular somente a 12 na cura do teto. Na cura do último dia, a ordem foi aguardar evento nas competências 10 e 11. `app/docs/CORTES.md:991`, `app/docs/CORTES.md:1102`. |
-
-**Fato.** A distinção decisiva de 22/12 está escrita nos cortes. O pouso do teto regravou nove pessoas da 12, com redução de 1.454,08 minutos na 8069. O pouso do último dia, às 12:14, deixou a regravação para os eventos individuais. `app/docs/RELATO.md:1204`, `app/docs/RELATO.md:1092`.
-
-**Horizonte.** A declaração efetiva `REGRA_VERSOES` tem versões 5 e 6 a partir de 11/2026. `versao_para` escolhe a maior versão aplicável pela competência do dia. Portanto, 11 e 12 estão ambas na versão 6 do cartório. A versão participa da impressão dos insumos da célula e pode provocar rejulgamento quando a impressão muda. `app/ponto/services/cartorio.py:162-166`, `:288-307`, `:1413`, `:1495-1507`.
-
-**Lacuna de cobertura.** Uma cura exclusiva da conta mensal pode alterar a leitura sem provocar mudança na impressão da célula. O cartório tem caminhos que pulam impressões iguais. A ordem de pouso pode ainda dispensar o apply da competência anterior. Essa combinação permite que uma competência sem TXT vigente conserve valores anteriores à cura. `app/ponto/services/cartorio.py:1665-1681`, `app/docs/CORTES.md:1102`.
-
-O corte COMP11-SEM-TRAVA autoriza o recálculo da 11 por evento. A ausência de TXT vigente permite a regravação, mas não constitui por si um disparo. `app/docs/CORTES.md:790`, `app/ponto/services/fechamento.py:2221-2301`.
-
-### SITIOS — escritores e disparos
-
-| Caminho | Competência alcançada e critério |
-|---|---|
-| Escritor central | `app/ponto/services/fechamento.py:654`, `:1398-1448`. Grava os campos calculados e `derivado_em`, no universo da competência e empresa. |
-| Botão Recalcular | `app/ponto/views.py:1252-1278`. Competência pedida, default corrente da empresa. |
-| Comando `recalcular_fechamento` | `app/ponto/management/commands/recalcular_fechamento.py:77-132`. Mês/ano obrigatórios, empresa e pessoas opcionais, escrita mediante `--apply`. Sem cron próprio (`app/config/crons.py:1239`). |
-| Batida, edição e exclusão | `app/ponto/registro_batida.py:267-276`, `:387`, `:419`, `:446`. Competências dos dias afetados. |
-| Decisões humanas | HE e revogação em `app/ponto/portas/he.py:250`, `:549`. Folga aceita e disputa em `app/chamados/services/validacao.py:636`, `:853`. |
-| Célula, regeneração, cartório | `app/ponto/portas/celula.py:572`, `:1400-1411`, `:1557-1577`. O cartório diário percorre células passadas, inclusive de competências anteriores, segundo os insumos e o horizonte. `app/config/crons.py:671`, `app/ponto/management/commands/processar_cartorio.py:51-70`. |
-| Consumidor de pedidos de regeneração | Cron de minuto em `app/config/crons.py:429`. Competência do evento, por pessoa, em `app/chamados/reconciliador.py:1743-1768`. |
-| Atos especiais | E4B e revisão de batida em `app/ponto/services/fechamento.py:2304-2320`, `:2348-2371`. Correção de folgas em `app/escala/folgas.py:828-848`. REGEN em `app/ponto/portas/regen_exportada.py:286`. |
-| Comandos de frota e correções | `recalcular_fechamento_frota` em `app/ponto/services/fechamento.py:575`. Chamadores especiais em `app/ponto/management/commands/celula_veredito_velho.py:176`, `aplicar_09_corte_b.py:230`, `diff_reclassificar_partido.py:256`, `aplicar_janela_he_total.py:145`. |
-| Deploy | `bin/deploy.sh:295-318` executa migration quando necessária e reload. O recálculo financeiro é um ato de pouso comandado à parte, como documentado em `app/docs/RELATO.md:1402`. |
-
-Os comandos de ensaio `folga_que_sumiu`, `desvio_o68b`, `plano_b_no_dinheiro` e `medir_p95_juiz_unico` executam o escritor com rollback. `app/ponto/management/commands/folga_que_sumiu.py:70`, `desvio_o68b.py:94`, `plano_b_no_dinheiro.py:110`, `medir_p95_juiz_unico.py:62`. O `simular_folha --recalcular` também chama o escritor na competência corrente. `app/folha/management/commands/simular_folha.py:118-130`.
-
-Outras escritas do mensal incluem aprovação, reabertura, restauração e invalidação de carimbos. Estas operações explicam por que uma data de atualização, isoladamente, é insuficiente como prova de frescor financeiro. `app/ponto/services/fechamento.py:1635-1688`, `:1712-1764`, `:1822-1825`, `:2021-2083`.
-
-### O que `projecoes_vencidas` cobre
-
-Conta linhas com `derivado_em IS NULL`. Por default, examina a competência corrente de cada empresa. Aceita competência explícita e somente alarma. O comentário declara a exclusão das competências passadas do default como escolha deliberada. `app/ponto/services/fechamento.py:2097-2150`, `bin/placar_code.sh:253-255`.
-
-O contador acusa invalidações conhecidas. Um mensal com carimbo preenchido que ficou atrás por mudança de código pode escapar dele. `app/ponto/services/fechamento.py:2121-2129`.
-
-## (b) O que muda comparando com a leitura do TXT
-
-**O TXT já sai da leitura atual.** `gerar_dominio_txt` chama `recalcular_fechamento_mes(somente_leitura=True, retornar_objeto=True)`, entrega os objetos à classificação e à montagem das linhas. A existência do mensal e os turnos abertos gravados ainda participam do ato. `app/folha/views.py:179-208`, `:260`, `app/folha/export.py:830-853`.
-
-O cartão também recebe essa conta por `folha_manda → _ler_folha → fechamento_lido`. Já `divergencia` busca explicitamente o `FechamentoMensal` gravado e aplica o mesmo mapeamento de rubricas. `app/relatorios/cartao_pela_celula.py:55-92`, `:244-268`, `:355-381`, `app/ponto/services/fechamento.py:2180-2188`.
-
-**No ramo normal da competência aberta, trocar o segundo lado pela leitura tornaria o comparador tautológico.** É precisamente o comportamento histórico registrado no seu próprio docstring, com 221 colaboradores e zero divergentes em 11/10. `app/relatorios/cartao_pela_celula.py:210-233`.
-
-Também há ramos de ausência de mensal e lavratura diária. O universo do comando continua vindo de `classificar_export` sem injetar os fechamentos lidos, portanto sua equivalência integral com o universo da emissão merece distinção. `app/relatorios/cartao_pela_celula.py:61-69`, `:371-381`, `app/relatorios/management/commands/cartao_x_txt_divergentes.py:50-70`, `app/folha/export.py:904-908`.
-
-A troca retiraria a detecção de diferenças monetárias entre conta e mensal dentro das rubricas comparadas. As seis pessoas da medida de 15:44 são testemunhas desse efeito. `app/docs/RELATO.md:14`, `app/relatorios/cartao_pela_celula.py:244-268`.
-
-### SITIOS — leitores do número
-
-| Leitor | Efeito |
-|---|---|
-| Comando | Conta pessoas distintas, em todas as empresas ativas, incluindo elegíveis retidos somente por HE. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:20-76`. |
-| Porta | Lê o escalar e soma às cinco testemunhas próprias da empresa. `app/folha/porta_export.py:693-718`, `:779-780`. |
-| Carimbo | Guarda o escalar no detalhe. `app/folha/porta_export.py:793-806`. |
-| Veredito e recusa | Positivo gera divergência. A tela e o POST consomem o estado do carimbo. `app/folha/porta_export.py:1243-1254`, `:1379-1407`, `:1420-1462`, `app/folha/views.py:161-165`, `:323`, `:395`. |
-| Selo e cron | `selo_leitores_no_mesmo_numero` conta o número por competência, sem multiplicá-lo por empresa. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:141-148`, `:336-355`, `app/config/crons.py:1933`. |
-| Placar | `bin/placar_code.sh:330-332`. O default do comando é a última competência lavrada pela certificação. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:36-43`. |
-| Estruturais | Item 3 do gate de cobrança, esperado zero, em `app/core/gate_cobranca.py:76-77`. Registro do R4 em `app/core/placar_estrutural.py:215-222`. |
-| Recusa crítica | Uma linha por tentativa ruim, consumida no ESTADO. `app/folha/porta_export.py:1073-1084`, `app/core/recusa_critica.py:133-139`, `bin/recusa_estado.py:60-75`. |
-
-Os sinais e eventos examinados alimentam a regravação do mensal. Consumidor direto adicional de `cartao_x_txt_divergentes` em signals [nao verificado].
-
-**Testes que sustentam o significado atual:** [nao verificado]
-
-- `app/relatorios/tests/test_cartao_pela_celula.py:193-231` — divergência por rubrica, incluindo a 8069.
-- `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:176-186`, `:315-327` — contagem por competência.
-- `app/folha/tests/test_porta_sem_beco_item2.py:129-138`, `:191` — falha de medição e consistência do resultado.
-- `app/core/tests/test_gate_cobranca.py:72` — gate com contador positivo.
-
-**Custo medido.** O recálculo de um colaborador teve p50 de 122 ms e p95 de 243 ms em 12 amostras de setembro. Uma derivação de frota em outubro custou 117 s, ante 0,039–0,066 s de leitura gravada. `app/ponto/services/fechamento.py:2214`, `:2049-2051`. A medida de 22/12 na comp 11 levou 9,6 min na empresa 2 e aproximadamente 21 min somadas as quatro empresas. `app/docs/RELATO.md:19`. Custo incremental da troca específica [nao verificado].
-
-## (c) CASOS — carimbos e eventos
-
-**sem medida possivel** — o carimbo guarda a quantidade `cartao_x_txt` e a recusa crítica registra `colab=None`. Falta a identidade histórica de quem divergiu para relacionar cada divergência com seu evento posterior. `app/folha/porta_export.py:803`, `:1081-1084`.
-
-O que se consegue contar na sonda fornecida é **65 carimbos, 47 positivos e 18 zero**. As 65 tentativas concluídas distribuem-se em 48 de cron, cinco de clique e 12 manuais. Os dados individuais estão [nao verificado] fora da sonda fornecida.
-
-### Carimbos positivos
-
-Cada célula mostra `falhas / cartao_x_txt`. Fonte de toda a tabela: sonda fornecida, confirmação no banco [nao verificado].
-
-| Dia | Comp. | Emp. 2 | Emp. 3 | Emp. 4 |
-|---|---|---:|---:|---:|
-| 01/12 | 12 | 93/1 | 29/1 | 3/1 |
-| 02/12 | 12 | 114/1 | 29/1 | 3/1 |
-| 03/12 | 12 | 124/1 | 30/1 | 4/1 |
-| 04/12 | 12 | 134/2 | 24/1 | 4/1 |
-| 05/12 | 12 | 143/2 | 25/2 | 5/2 |
-| 12/12 | 12 | 133/0 | 34/0 | 4/0 |
-| 13/12 | 12 | 127/0 | 34/0 | 2/0 |
-| 14/12 | 12 | 123/0 | 37/0 | 2/0 |
-| 14/12 | 11 | 4/0 | 6/0 | 8/0 |
-| 15/12 | 12 | 127/0 | 39/0 | 2/0 |
-| 15/12 | 11 | 4/0 | — | — |
-| 16/12 | 12 | 126/0 | 43/0 | 2/0 |
-| 16/12 | 11 | 4/0 | — | — |
-| 17/12 | 12 | 125/0 | 45/0 | 2/0 |
-| 18/12 | 12 | 135/0 | 16/0 | 4/0 |
-| 21/12 | 01/27 | 292/0 | 44/0 | 12/0 |
-| 22/12 | 01/27 | 6/6 | 5/5 | 5/5 |
-
-São **18 carimbos com `cartao_x_txt > 0`**, sendo 15 da comp 12 e três da comp 01/2027. A unidade é empresa × dia × competência. A quantidade de pessoas distintas é [nao verificado], pois o mesmo contador de competência alimenta empresas diferentes.
-
-- De 01 a 04/12, o dia seguinte conservou contador positivo nas três empresas. Em 05/12 faltam os carimbos do dia seguinte. O primeiro zero subsequente documentado é 12/12. Para 22/12 falta o dia seguinte. Quantidade de casos atribuíveis a evento [nao verificado].
-- Os carimbos totalizando falhas positivas com todas as parcelas exibidas em zero apresentam uma diferença histórica de composição. O código reconhece carimbos anteriores que incluíam HE na soma. A confirmação dessa causa para cada carimbo raspado é [nao verificado]. `app/folha/porta_export.py:1357-1364`.
-
-### Casos de regravação e mudança de regra
-
-| Dia | Empresa | Comp. | Número |
-|---|---|---|---|
-| 21/12 | Frota | 11 | 614 regravados, 131 modificados. |
-| 21/12 | Frota | 12 | 594 regravados, 145 modificados. |
-| 21/12 23:43 | 1–4 | 11 e 12 | Selo verde, porta pronta. | [nao verificado]
-| 22/12 00:34 | 1–4 | 11 | Porta pronta, zero. |
-| 22/12 07:26 | Frota atingida | 12 | 9 pessoas regravadas pela cura do teto. |
-| 22/12 15:44 | 2 | 11 | 6/326 divergentes na medida atual. |
-| 22/12 15:56 | 2, sombra | 11 | 6 → 0 após evento real. |
-
-Fontes da tabela: `app/docs/RELATO.md:1402`, `:1397`, `:19`, `:1204`, `:14`, `:1023`.
-
-As seis pessoas são col43, col282, col522, col924, col932 e col934. O ensaio documentado prova uma ocorrência na sombra, envolvendo seis pessoas. Sua frequência histórica em produção é [nao verificado]. `app/docs/CORTES.md:1211`, `app/docs/RELATO.md:1023`.
-
-## INVARIANTE
-
-Hoje o código garante que o escritor mensal usa a mesma derivação disponibilizada na leitura, respeitado o escopo e a guarda. A escrita bem-sucedida carimba a derivação. A leitura pode avançar antes da próxima escrita, e as falhas de eventos são registradas sem desfazer o fato original. `app/ponto/services/fechamento.py:654-680`, `:1419-1448`, `:2287-2301`.
-
-A igualdade permanente entre gravado e conta aberta é [nao verificado] e possui contraexemplo documentado em `app/docs/RELATO.md:14`.
-
-## CONTRA-EXEMPLOS
-
-- A 11 pode acompanhar a conta. Em 21/12, houve regravação de frota das duas competências e ambas ficaram verdes. `app/docs/RELATO.md:1402`, `:1397`.
-- A 12 também pode atrasar. Teve divergências nos cinco primeiros dias de dezembro. A sonda ainda mostra 16 registros com última gravação anterior a 21/12, contra 11 da comp 11. Identidade e elegibilidade desses resíduos [nao verificado].
-- A 11 recebeu cinco gravações em 22/12, conforme a sonda. O cartório também alcança competências passadas quando há insumos mudados. `app/ponto/management/commands/processar_cartorio.py:51-70`.
-- Na cópia, o selo `--rollout` já seleciona a anterior imediata sem TXT vigente, antes da corrente. Em 22/12, sendo 01/2027 a corrente, a anterior imediata é 12. A 11 fica fora desse recorte. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:84-94`, `app/ponto/services/he_pendente_lavrado.py:330-346`. Vigência desse código em produção [nao verificado].
-
-## ACEITE
-
-Na comp 11 sem TXT vigente, universo elegível declarado, medir **zero pessoas com diferenças entre gravado e conta atual**, após o pouso e nas medições seguintes, inclusive antes de novo evento individual. Medir também ausência de divergência nos turnos abertos gravados. `app/relatorios/cartao_pela_celula.py:244-268`, `app/relatorios/cartao_pela_celula.py:48-69`.
-
-## DECISOES
-
-1. O alcance geral da L-121 deve abranger toda competência anterior ainda sem TXT vigente? O caso concreto é a 11, com seis divergentes de 326 após pouso. `app/docs/LEIS.md:144`, `app/docs/RELATO.md:14`.
-2. Com o passo 5 já efetivado, a condição de morte do comparador foi atingida. Qual o significado desejado para a contagem de seis divergentes que continua impedindo a porta? `app/relatorios/cartao_pela_celula.py:225-233`, `app/folha/views.py:203-208`, `app/docs/RELATO.md:14`.
-
-
-
-_6535 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6536 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
