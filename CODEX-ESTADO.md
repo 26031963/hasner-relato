@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 07:50** · publicado em **22/12/2026 07:49** (UTC-3)
+> Ultima resposta processada: **22/12/2026 07:50** · publicado em **22/12/2026 07:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 07:50 · sessao 97dd1f1a391b · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · leitura · origem=Code
+
+RESUMO: vermelho | proximo: voltar ao chat sobre a triagem do B3 | onde: bin/disjuntor.py:1701
+
+1. **Lei:** o corte literal autoriza a troca temporária no CODEX item 2, LAÇO, LEI-PELO-CODEX e ENTRADA-DE-OBRA. Preserva a L-126 e a aprovação exclusiva de Ronald nas decisões de desenho. Continuam valendo as restrições de carga e bateria do QUEIMA-OPUS. `app/docs/LEIS.md:140,149`, `CLAUDE.md:208-259,327-335`, `app/docs/CORTES.md:979-984`.
+
+2. **Hook:** aceita `subagent_type: verificador`, `PAPEL: verificar`, obra identificada e modelo herdado da sessão Opus. Recusa `general-purpose` com esse papel ou modelo divergente da sessão. `bin/disjuntor.py:4167-4195`.
+
+3. **Portões:** o CENSO exige conteúdo do brief e conferência real do aval pelo Codex. O merge cobra B3 e, quando aplicável, APROVA-DIFF do opus final. `bin/disjuntor.py:3883-3941,2490-2559,2654-2694`.
+
+4. **Volta ao chat:** a triagem obrigatória exige recibo do wrapper Codex verificador. Com Opus, o B3 perde o contador de três voltas procedentes, contrariando a preservação do portão. O PAREI por censo também perde a prova de espera. `.claude/skills/cura-e-selos/SKILL.md:47-50`, `bin/disjuntor.py:1701-1708,1952-1969`, `bin/hook_stop_fila1.py:863-905,1904-1931`.
+
+Ritmo de consumo e efeito em produção: [nao verificado].
+
+## 22/12 07:50 · sessao 15b3aefd02d8 · - · - · origem=Ronald (tmux)
+
+- **Vaga:** o CENSO verifica conteúdo do brief, independentemente da autoria. Exige, separadamente, conferência real do aval pelo Codex verificador, preservada no item 1 do aval. `bin/disjuntor.py:3203–3229`, `:3883–3941`, `:3630–3634`.
+- **Merge:** exige identificação da obra, estado B3 e, quando guardado, recibo do opus final. `bin/disjuntor.py:2490–2559`, `:2654–2694`.
+- **Divergência B3:** a triagem obrigatória exige sidecar Codex verificador. O Opus de recorte/volta deixa de alimentar o contador da terceira volta procedente. `.claude/skills/cura-e-selos/SKILL.md:39–49`, `bin/disjuntor.py:1701–1708`, `:1952–1969`.
+- O PAREI censo só prova espera mediante wrapper Codex vivo em papel leitura/censo. Isso deixa de liberar antecipadamente o Stop, mas fila pendente permite encerrar. `bin/hook_stop_fila1.py:863–905`, `:1904–1931`. Fechar previamente o brief permite abrir o construtor. `bin/disjuntor.py:3902–3935`.
+
+Produção [nao verificado].
 
 ## 22/12 07:50 · sessao 5b27e0f45ea3 · - · - · origem=Ronald (tmux)
 
@@ -795,234 +818,4 @@ Zero na sonda atual não excluiria a classe. Os números da coorte original e os
 
 A parte cron usa a mesma janela do comando quando há empresas ativas, mas mede propostas. Escritas efetivas passam ainda pelas guardas do flip. (`app/ponto/management/commands/flip_automatico.py:24-33,64-85`) O antes/depois requer as duas versões sobre as mesmas chaves da mesma sombra [nao verificado].
 
-## 22/12 06:50 · sessao 6383fcaa5558 · O121 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code reproduzir os dois REDs ORM e conferir o teto de consultas | onde: app/colaboradores/services/calendario.py:444
-
-## D1 — Recusa da relavra
-
-A captura agora alcança a lavra do veredito na célula. A recusa chega ao envelope com o motivo original e o rollback do ato inteiro. `app/ponto/services/veredito_celula.py:250`, `:633`.
-
-Outras exceções dentro de `fechar_o_fio_do_dia`:
-
-| Exceção | Comportamento |
-|---|---|
-| `UniversoMudouSobATrava` | Propaga e desfaz o ato. `app/chamados/models.py:3273` |
-| `ColaboradorNaoTravado` | Propaga e desfaz o ato. `app/chamados/models.py:5330` |
-| Religação de pergunta sem trilha | Caso alcance o reconciliador, a exceção conserva sua propagação. `app/chamados/services/fio.py:1196` |
-| Falha nas consultas do fio ou do aviso | Propaga através do atomic do dia. `app/ponto/services/veredito_celula.py:187`, `:664` |
-
-A execução ORM dos dois selos de falha da consulta do aviso permanece [nao verificado].
-
-## D2 — Oferta compartilhada
-
-Encontrei uma diferença concreta na alimentação dos marcos. Quando falta o DNA, a leitura avulsa de `escala_vigente` pode receber a geradora nomeada pela célula, inclusive se pertencer a outro colaborador. O índice da carga omitia essa geradora. Completei o índice e mantive a consulta à mesma autoridade. `app/escala/servico_jornada.py:44`, `app/ponto/turnos.py:3385`, `app/ponto/services/veredito_celula.py:50`.
-
-Também restaurei a leitura própria do pareador no corte de `agora` e completei a carga do Resolver com as marcas cruas, inclusive as retratadas. `app/colaboradores/services/calendario.py:428`, `:444`.
-
-**A causa específica do `False` em x_1 permanece [nao verificado].** O predicado depende do status D4, da precedência e da disponibilidade do último recurso, antes da apresentação dos impedimentos do Trabalhou. `app/colaboradores/services/calendario.py:95`, `:812`, `:996`.
-
-### Conta de consultas
-
-| Leitura | Base | Cura |
-|---|---:|---:|
-| Histórico apurável até agora | Compartilhada | 1 |
-| Histórico completo | 1 | 1, incluindo as marcas cruas |
-| Existência de retratadas | 1 | 0 |
-| Marcas candidatas ao simulador | 0 ou 1 | 0 |
-
-A conta estática dessas leituras passa de 2–3 para 2 consultas. Na fixture com vínculo próprio, o complemento da geradora utiliza os vínculos já carregados. `app/core/tests/test_selo_performance.py:301`, `app/colaboradores/services/calendario.py:444`, `app/ponto/services/veredito_celula.py:50`.
-
-Teto de 55 consultas e contagem SQL efetiva [nao verificado].
-
-## D3 — Conferência das leituras
-
-| Leitura | Paridade conferida |
-|---|---|
-| Célula | Mesmo colaborador, mesma data e mesma célula gravada. `app/ponto/services/veredito_celula.py:35`, `app/ponto/turnos.py:3333` |
-| Vínculo do dia | Mesma geradora e mesma autoridade de vigência, com o complemento acima. `app/escala/servico_jornada.py:44`, `app/ponto/services/veredito_celula.py:50` |
-| Vínculo ativo | Filtro `ativa=True` sobre os vínculos do colaborador, ordenados por `-data_inicio`. `app/colaboradores/services/calendario.py:525`, `app/escala/models.py:1150` |
-| Batidas da grade | Histórico apurável, corte inclusivo em `agora`, ordenação do carregador. `app/ponto/turnos.py:3157`, `:3341` |
-| Batidas do flip | Histórico vivo completo, ordenado por instante e PK. `app/colaboradores/services/calendario.py:445`, `app/ponto/turnos.py:3246` |
-| Batidas do Trabalhou | Marcas cruas, recortadas pelo próprio simulador em `[j0, j1)`, ordenadas por timestamp. `app/ponto/services/veredito_celula.py:397` |
-| Retratadas | Projeção da mesma autoridade de exibição. `app/colaboradores/services/calendario.py:448`, `app/ponto/turnos.py:3117` |
-| Fechos | Fontes por pessoa e competência, tranca e guarda por empresa e competência, F6 por pessoa e competência. `app/ponto/services/fechamento.py:2038`, `:2048`, `:2073` |
-
-## D4 — RED-CERTO
-
-As asserções dos dois testes de x_1 foram preservadas. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:775`, `:870`.
-
-Acrescentei dois ensaios sem banco:
-
-| Ensaio | Base | Cópia | Mutante |
-|---|---|---|---|
-| Recusa na lavra da célula, `app/ponto/tests/test_resolver_f1a.py:927` | RuntimeError escapa | Passou | M150 produz o mesmo RuntimeError |
-| Marcos alimentados pela geradora nomeada, `app/ponto/tests/test_resolver_f1a.py:865` | Marcos divergem | Passou | M151 produz a divergência |
-
-**62 testes sem banco passaram** no recorte Resolver, C8C e RelogioEDesconhecimentoLU3. `app/ponto/tests/test_resolver_f1a.py:62`, `app/chamados/tests/test_e3_c8c_sem_banco.py:15`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:689`.
-
-AST, compilação dos quatro arquivos alterados e conferência de nomes globais sem definição concluídas sem apontamentos. Certificação pelo Code, suite integral e caso de origem [nao verificado]. [nao verificado]
-
-## Mutantes
-
-### M150 — Deixa escapar a recusa da primeira lavra
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -246,10 +246,7 @@
-         _nota.anexar_ocorrencia(chamado_id, trilha, tipo='dia_decidido_pelo_admin', autor_user=autor)
-     # O ato da pergunta lê o fio anterior. A premissa do chamado lê a lavra deste ato.
-     if cel is not None and veredito is not None:
--        try:
--            cel.lavrar_veredito(via='admin', veredito=veredito, ator=autor)
--        except RuntimeError as erro:
--            raise _RecusaDaRelavra(str(erro)) from erro
-+        cel.lavrar_veredito(via='admin', veredito=veredito, ator=autor)
-     # SELO-FECHAR3-INSTAVEL (aval 28/10 08:3x, (a)): dia ainda furado para a folha -> o gate deixa fechar so com OUTRA
-     # cobranca viva (dedup); quem sobrevive e o que o C8 responde (a mais nova), e quem pergunta a ele e o gate
-     # (O261-E-F1-CLASSE-4 item 2) -- a ordem da lista nao decide.
-```
-
-### M151 — Retira o complemento da geradora
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -44,15 +44,7 @@
-         return cel, (_t(mk.get('hi')), _t(mk.get('hf')), _t(mk.get('hii')), _t(mk.get('hfi'))), _ps
-     # S127: vinculo do dia = autoridade unica escala_vigente (janela data_inicio..data_fim).
-     from escala.servico_jornada import escala_vigente
--    if carga is None:
--        ec = escala_vigente(colaborador, data)
--    else:
--        vinculos = {v.pk: v for v in carga.vinculos_de(colaborador.pk)}
--        # A leitura avulsa leva a geradora nomeada pela célula, inclusive
--        # quando ela pertence a outro colaborador. Complete o mesmo índice.
--        if cel is not None and cel.escala_geradora_id and cel.escala_geradora_id not in vinculos:
--            vinculos[cel.escala_geradora_id] = cel.escala_geradora
--        ec = escala_vigente(colaborador, data, celulas={(colaborador.pk, data): cel}, escalas_por_id=vinculos)
-+    ec = escala_vigente(colaborador, data) if carga is None else carga.vinculo(colaborador, data)
-     if ec and ec.tipo_escala and ec.tipo_escala.hora_inicio:
-         return cel, tuple(ec.tipo_escala.marcos_do_dia(data)), ec.tipo_escala.pausas_do_dia(data)
-     return cel, None, ()
-```
-
-Esse mutante derruba o novo ensaio de paridade dos marcos. A mordida específica do vermelho ORM de holerite permanece [nao verificado].
-
-### M143 — Contexto atualizado
-
-```diff
---- a/app/colaboradores/services/calendario.py
-+++ b/app/colaboradores/services/calendario.py
-@@ -997,8 +997,7 @@
-                                          if _oferta_conhecida else None)
-     # C19 também consome TT11. Só as duas telas carregam a apresentação depois de ler TT11.
-     if com_resolver_f1a and _oferta_conhecida:
--        _ligar_resolver_f1a(colaborador, dias, hoje, agora, _perguntas_f1a, carga=_carga, memo_fechos=memo_fechos,
--                            batidas_cruas=batidas_cruas)
-+        _ligar_resolver_f1a(colaborador, dias, hoje, agora, _perguntas_f1a, memo_fechos=memo_fechos)
-
-     # Resumo real do período
-     resumo = {
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2034,8 +2034,7 @@
-             competencias.setdefault(competencia_do_fato(colaborador, fato), fato)
-     # Memo apenas da leitura corrente. Guardar as fontes por competência,
-     # e não a resposta composta: outro fato do mesmo ato pode ter TXT.
--    if memo is None:
--        memo = {}
-+    memo = {}
-     fontes = {}
-     for comp in competencias:
-         chave = ('fontes', empresa_id, colaborador.pk, *comp)
-```
-
-Dos diffs fornecidos, M143 teve alteração de contexto. M144–M148 conservam seus sítios, conforme x_2. Os contextos originais de M96–M142 e M149 estão ausentes dos anexos [nao verificado].
-
-**Entrega parcial.** D1 possui reprodução local da recusa. D2 possui a correção comprovada da divergência dos marcos, mas falta demonstrar a resolução do vermelho original de holerite. `app/ponto/tests/test_resolver_f1a.py:865`, `:927`.
-
-LEI-AKITA: origem=app/ponto/services/veredito_celula.py:250 e :50, testemunha=app/colaboradores/services/calendario.py:444, RED=app/ponto/tests/test_resolver_f1a.py:865 e :927, quem-mais-le=app/ponto/services/declarar_dia.py:236 e app/chamados/services/validacao.py:573, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11).
-
-perguntas de lei: 0
-
-## 22/12 06:48 · sessao d408003e8b27 · RESOLVER-F1 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: RED pela porta para devolução de batida ativa | onde: app/ponto/services/veredito_celula.py:499-509
-
-### 1. Bloqueio de x_3 — curado
-
-O `set_rollback(True)` seguido de `return` desfaz as escritas anteriores do ato e impede a recomposição, o fechamento do fio e a auditoria posterior. (`app/ponto/services/veredito_celula.py:367,504-512,538-546`)
-
-Com uma transação externa saudável, o `atomic()` interno usa seu próprio savepoint. O rollback fica contido nele. A fotografia consultada após a recusa, dentro de um `TestCase`, reforça essa conclusão. (`app/ponto/tests/test_veredito_view.py:281,497`)
-
-O teste comprova a criação efetiva da primeira ponta e a restituição da fotografia anterior. A fotografia não inclui explicitamente `Justificativa` nem todas as categorias de auditoria. A cobertura específica dessas escritas permanece [nao verificado]. (`app/ponto/tests/test_veredito_view.py:447-461,487-498`)
-
-### 2. Chamadores — recusa tratada
-
-| Porta | Comportamento |
-|---|---|
-| Tela avulsa | Toast de erro com o motivo. `app/ponto/views.py:3613-3638` |
-| Lote | Contabiliza a recusa e apresenta erro ou aviso. `app/ponto/views.py:3619-3650` |
-| Chat | A declaração de falta transforma `ok=False` em recusa. `app/ponto/services/declarar_dia.py:214-219,243-248` |
-| Fila de flip e cron | Consomem `avaliar_fila`, sem chamar o despachante do Resolver. `app/ponto/views.py:3552`, `app/ponto/management/commands/flip_automatico.py:23-33` |
-
-No lote misto, a reconciliação posterior ainda percorre o intervalo inteiro. O registro HTTP da própria recusa também permanece devido. (`app/ponto/views.py:3623-3627`, `app/core/respostas.py:164-166`)
-
-### 3. BLOQUEIO 1 — materialização fictícia de batida ativa
-
-O escritor possui três retornos relevantes.
-
-| Retorno | Escrita efetiva |
-|---|---|
-| Mesmo tipo em ±60 segundos | Reutiliza a existente. `app/ponto/registro_batida.py:185-194` |
-| Mesma chave, inclusive outro tipo | Reutiliza a existente. `app/ponto/registro_batida.py:195-201` |
-| Nova batida | Cria e marca `criada_neste_toque=True`. `app/ponto/registro_batida.py:222-226` |
-
-O Resolver verifica `None` e `retratada_em`, mas contabiliza qualquer retorno ativo como `materializou`. Também não confirma o tipo, o instante ou o turno efetivamente atendido. (`app/ponto/services/veredito_celula.py:499-509`)
-
-**Contraprova proposta pela porta.** Jornada começando às 00:00, com uma entrada ativa às 23:59:30 da véspera. Essa entrada fica fora do lote local ensaiado, mas dentro da deduplicação do escritor. O candidato sintético das 00:00 pode ser substituído pela entrada anterior. (`app/ponto/services/veredito_celula.py:393-399`, `app/escala/utils.py:1462-1471`, `app/ponto/registro_batida.py:185-194`)
-
-Reprodução completa pelo POST [nao verificado]. É uma dúvida concreta de materialização silenciosamente divergente, bloqueante pelo PRINCIPIO. (`CLAUDE.md:166-171`)
-
-### 4. REDs e mutantes
-
-| Mutante | Testemunha correta segundo x_7 |
-|---|---|
-| M7 | Identidades apuráveis nas duas passagens. `app/ponto/tests/test_veredito_view.py:506-537` |
-| M8 | Recusa da retratada. `app/ponto/tests/test_veredito_view.py:492-496` |
-| M9 | Restituição da fotografia após criar a primeira ponta. `app/ponto/tests/test_veredito_view.py:487-497` |
-| M10 | Fechamento do fio não chamado. `app/ponto/tests/test_veredito_view.py:498` |
-
-Os nomes das falhas em x_7 correspondem às testemunhas esperadas. As linhas exatas das falhas durante a execução estão [nao verificado].
-
-O acerto f5 completa o dublê com `retratada_em=None`, preservando as asserções do c5b. (`app/ponto/tests/test_resolver_passa_na_frente.py:458,478-484`)
-
-Placar fornecido de 21.256 testes, controle verde e zero mutantes vivos. Execução independente [nao verificado]. Nenhum afrouxamento de asserção identificado no diff x_1. [nao verificado]
-
-### 5. Mesma classe?
-
-**mesma classe? sim.** A aceitação de uma linha devolvida pelo escritor como prova de materialização continua presente para batidas ativas. (`app/ponto/services/veredito_celula.py:504-509`, `app/ponto/registro_batida.py:193-201`)
-
-### 6. Dinheiro e zonas protegidas
-
-Na recusa por retratada, o rollback também elimina o agendamento transacional do mensal. (`app/ponto/registro_batida.py:228-229,267-280`, `app/ponto/services/fechamento.py:2282-2284`)
-
-As guardas de competência permanecem presentes. Contudo, os retornos idempotentes antecedem a guarda do escritor, reforçando a dúvida do bloqueio acima. (`app/ponto/registro_batida.py:193-210`, `app/ponto/janelas.py:87-105`)
-
-Alteração monetária efetiva, de competência exportada, escala ou vínculo [nao verificado]. O diff x_1 não altera diretamente seus escritores.
-
-### 7. ENTRADA-DE-OBRA (4) — FILA 1
-
-Há compatibilização semântica obrigatória no merge com a O121. A guarda atual do Resolver consulta a tranca, enquanto a O121 altera a autoridade que determina quando o ato humano pode entrar. (`app/ponto/services/veredito_celula.py:374-376`, `app/docs/PROMPTS.md:4179`, `app/docs/RELATO.md:995`)
-
-O merge deve preservar a guarda da O121 antes de qualquer escrita vencedora, inclusive nas jornadas que atravessam competências, junto com a atomicidade da RESOLVER-F1. (`app/ponto/services/veredito_celula.py:479-508`, `CLAUDE.md:273-276`)
-
-Conflito concreto entre os dois diffs [nao verificado]. A integração fica na fila do merge.
-
-**Decisão desta volta.** Um bloqueio pela mesma classe de materialização fictícia, agora envolvendo retornos ativos. A medida na sombra permanece para a sessão posterior, conforme o corte solicitado.
-
-Nenhum arquivo criado, editado ou apagado.
-
-_6444 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6446 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
