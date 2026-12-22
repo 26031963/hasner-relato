@@ -1,7 +1,120 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 04:44** · publicado em **22/12/2026 04:46** (UTC-3)
+> Ultima resposta processada: **22/12/2026 04:49** · publicado em **22/12/2026 04:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 04:49 · sessao 369ad4048d37 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: achado | proximo: repetir a volta p1 com VM exclusiva e teto de 420 s intacto | onde: app/docs/PROMPTS.md:4193
+
+## 1. Quando a p1 dispensa os mutantes
+
+Somente na volta intermediária, quando existe uma prova certificada na história da `main` e os 17 arquivos de entrada, incluindo o próprio selo, coincidem byte a byte. As oito famílias de origem e as oito de controle continuam rodando. (`bin/tests/test_censo_antes_da_vaga.sh:28-34,132-140,167-215,311-323`)
+
+Qualquer diferença ou ausência de prova faz executar os 168 mutantes. Pre-opus e pouso sempre executam todos. (`bin/tests/test_censo_antes_da_vaga.sh:311-323,712-717,2819-2837`)
+
+**A primeira volta da p1 precisa executar os 168 mutantes.** O porteiro exige que o blob do próprio selo já exista na história da `main`. O cb1 foi montado sem a PROVA-POR-ENTRADA. (`bin/tests/test_censo_antes_da_vaga.sh:254-265`, `app/docs/RELATO.md:1522`)
+
+A prova tem três componentes.
+
+| Quem publica | Recibo exigido |
+|---|---|
+| Selo e executor de host | `mutantes_executados=168 mutantes_por_prova=0 mutantes_mortos=168 sha=<SHA>` e `SELOS HOST: N verde(s)` | [nao verificado]
+| Certificador da pista | `CERTIFICA sha=<SHA> ... rc=0 oom=0` |
+| Sessão, na colheita do pouso | Registro de pouso verde com `deploy ok` e commit identificável no RELATO da `main` | [nao verificado]
+
+Fontes: `bin/tests/test_censo_antes_da_vaga.sh:223-309,325-371`, `bin/suite_impacto_host.sh:66-81`, `bin/pista_certifica.sh:114`, `bin/colher_rc.py:128-169`.
+
+O leitor procura os recibos em `logs/<OBRA>/{host*,inteira*,pouso*}`. A chave da prova é o commit pousado, ancestral da `main`, com a mesma árvore Git certificada pelo host e pela pista. O reaproveitamento depende da igualdade dos bytes das entradas. (`bin/tests/test_censo_antes_da_vaga.sh:199-323`)
+
+**Lacuna adicional:** `rc_verde()` aceita exclusivamente o conteúdo `0`. O lançador real de x_6 grava `rc=0 <sha> ...`, formato que o juiz geral de colheita aceita. A p1 rejeitaria esse recibo. (`bin/tests/test_censo_antes_da_vaga.sh:216-221`, `bin/rc_sem_colher.py:314-315`, `x_6_host_cb1c.txt:36-38`)
+
+## 2. Tempo integral
+
+| Registro | Tempo observado |
+|---|---:|
+| p1b, amostras de presença do selo | 418 s até a última amostra (`x_4_amostras.txt:123` e seguintes) |
+| p1b, corte efetivo | 420 s (`x_2_volta_p1b.log:5`) |
+| p1b, volta até o encerramento | 674 s (`x_2_volta_p1b.log:47`) |
+| cb1c, bateria completa de 143 selos | 2.900 s, carga inicial 2,32 (`app/docs/RELATO.md:995`) |
+| Censo anterior na main | 323,5 s, 168 mutantes mortos (`app/docs/RELATO.md:1975`) |
+| Censo anterior na candidata o10 | 362,8 s (`app/docs/RELATO.md:7834`) |
+| Tentativa c420 | 601,84 s e 389,67 s, cargas 16 e 8,5 (`app/docs/RELATO.md:1479`) |
+
+**A p1 inteira cabe em 420 s com a VM vazia?** [nao verificado]. O cb1c demonstra que a versão anterior passou dentro do teto. O construtor da p1 registrou dois estouros de 420 s. (`app/docs/RELATO.md:995,1498`)
+
+## 3. Caminho aceito hoje
+
+- **(a) Rodar integralmente fora da volta e reaproveitar a prova antes do pouso:** recusado pelo requisito de ancestralidade e certificação na `main`. (`bin/tests/test_censo_antes_da_vaga.sh:254-323`)
+- **(b) Dispensar esse selo da bateria da volta:** recusado. O executor percorre os selos de host e mantém o teto de 420 s também nas ocasiões finais. (`bin/suite_impacto_host.sh:20-59`, `bin/volta_intermediaria.sh:72-81`)
+- **(c) Repetir a volta com VM exclusiva:** caminho escrito e disponível. Carga de um minuto abaixo de 5, exclusividade da largada ao rc, uma repetição com VM vazia e, persistindo o teto, `PAREI !` com números. (`app/docs/PROMPTS.md:4193`)
+
+O antigo aval que permitia prova integral separada, TETO-HOST-1212-0715, tinha prazo de 72 horas. A PROVA-POR-ENTRADA proíbe expressamente prova fora da main e retirada do selo. (`app/docs/CORTES.md:755`, `app/docs/PROMPTS.md:4161`)
+
+## 4. PIRÂMIDE jp4
+
+A jp4 anterior executou a bateria de host e caiu no selo da borda. (`app/docs/RELATO.md:1493`)
+
+Para a cópia `8ab6a1f38`, a entrada na bateria depende do diff contra `d54524b946c2cc2f518de3ae792ca382bd900115` e dos arquivos ignorados nos escopos `bin/`, `.claude/`, `app/docs/` e `CLAUDE.md`. O diff específico dessa cópia está [nao verificado]. (`x_8_lancador.txt:3,12`, `bin/suite_impacto.py:199-217`)
+
+Se entrar na bateria e alcançar o censo, estará sujeita ao mesmo teto de 420 s. Se terminar dentro dele, [nao verificado]. (`bin/suite_impacto_host.sh:20-59`)
+
+## 5. Comandos na ordem
+
+Comandos para a sessão executora. Nenhum foi executado nesta leitura.
+
+**I — Conferir identidade e escopo.** (`x_8_lancador.txt:3,11-12`, `bin/suite_impacto.py:187-217`)
+
+```bash
+W=/home/ronald/wt-esmeril-juncao-p1
+J=/home/ronald/wt-piramide-juncao-jp4
+B=d54524b946c2cc2f518de3ae792ca382bd900115
+
+git -C "$W" rev-parse HEAD
+git -C "$W" status --porcelain
+git -C "$J" rev-parse HEAD
+git -C "$J" diff --name-status --find-renames "$B" HEAD
+git -C "$J" ls-files --others --ignored --exclude-standard -- bin/ .claude/ app/docs/ CLAUDE.md
+```
+
+Conferir os hashes indicados no enunciado, p1 limpa e o gatilho de host da jp4.
+
+**II — Medir o selo integral isoladamente, caso se queira conhecer sua duração real.** Essa execução produz uma medida diagnóstica. A certificação continua exigindo a bateria e o pouso. (`bin/tests/test_censo_antes_da_vaga.sh:688-717,325-371`)
+
+```bash
+cd "$W"
+env -u SO_CASOS -u SO_BIN PYTHONDONTWRITEBYTECODE=1 \
+  /usr/bin/time -f 'tempo_s=%e rc=%x' \
+  bash bin/tests/test_censo_antes_da_vaga.sh
+```
+
+Conferir `rc=0`, `mutantes_executados=168`, `mutantes_mortos=168` e o SHA integral de p1.
+
+**III — Relançar a volta oficial em uma etapa nova**, preservando o recibo da p1b. Usar a mesma porta e os mesmos tetos do lançador fornecido. (`x_8_lancador.txt:7-11`, `app/docs/PROMPTS.md:4193`)
+
+```bash
+cd /home/ronald/saas-hasner
+. logs/ESMERIL-DA-FABRICA/vm_so_minha.sh
+E=$PWD/logs/ESMERIL-DA-FABRICA/volta_p1c
+```
+
+Nome de etapa proposto, existência [nao verificado]. Com a VM reservada exclusivamente:
+
+```bash
+awk '{exit !($1<5)}' /proc/loadavg
+pgrep -af 'bin/codex_pergunta\.sh|bin/sombra\.sh|bin/sonda_leitura\.sh'
+
+na_vez "$E" timeout -k 60 14400 \
+  bash "$W/bin/volta_intermediaria.sh" "$W" "$B" "$E/volta"
+```
+
+Conferir carga inferior a 5 inclusive após adquirir a vez, ausência dos processos concorrentes durante a bateria e `VOLTA_VERDE`, `rc=0` no log. (`x_6_host_cb1c.txt:13-22`, `bin/volta_intermediaria.sh:88-110`)
+
+**IV — Com a volta verde**, seguir verificador, junção, inteira, opus final com APROVA-DIFF e pouso. Os comandos específicos desses lançadores estão [nao verificado]. A sequência está registrada em `app/docs/RELATO.md:1498`.
+
+Antes de considerar a prova reutilizável, conferir também a compatibilidade do formato dos `r.rc` com o leitor da p1. (`bin/tests/test_censo_antes_da_vaga.sh:216-235`)
+
+A cópia disponibilizada permitiu a leitura do código, mas não contém os metadados Git necessários para consultar os dois commits diretamente. [nao verificado] [nao verificado]
 
 ## 22/12 04:44 · sessao f49b7e397336 · RESOLVER-F1 · verificador · origem=Code
 
@@ -2344,126 +2457,4 @@ Alvos em `app/chamados/services/fio.py:476`, `app/chamados/services/materializac
 
 **Destino:** incorporar o contrato corrigido à O121, respeitando o teto proposto e a entrada do juiz da DIA. A lei vigente determina esse encaixe quando existe dependência de autoridade em unificação. `CLAUDE.md:273-282`.
 
-## 22/12 03:40 · sessao da89fba5fcdc · TELA-DO-COLAB-NAVEGADOR-V2 · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o teto e aguardar o pouso da O199 | onde: app/docs/BACKLOG.md:2722
-
-## A. Reconferência do aval
-
-Os três defeitos continuam presentes na cópia. A cura cabe no escopo autorizado e na lei vigente. (`x_1_aval.txt:3-7`, `CLAUDE.md:10-28`)
-
-- **Confirmar Batidas:** os dois dashboards apontam para a tela da supervisão, cuja guarda devolve 404 ao colaborador sem permissão. (`app/templates/core/dashboard_colaborador_v2.html:66`, `app/templates/core/dashboard_colaborador.html:121`, `app/chamados/views_regularizacao.py:19-30`)
-- **Resposta repetida:** o formulário continua aceitando submissões sucessivas. O escritor atual renova o instante da resposta e grava outro ato. A decisão de negócio sobre repetição permanece aberta, portanto a cura autorizada é pela tela. (`app/templates/chamados/partials/_card_atendimento.html:165-179`, `app/chamados/services/disputa_emissao.py:1700-1741`, `app/core/contratos_estruturais.py:566-570`)
-- **Primeiro acesso:** o redirecionamento perde a origem e ambos os caminhos de conclusão devolvem ao dashboard. (`app/ponto/views.py:262-263`, `app/core/views.py:444-445`, `app/templates/core/onboarding.html:124,318-323`)
-
-**Ordem confirmada.** PODE-EMITIR registrado, comboio cb1 no ar e O199 à frente desta obra. Pouso da O199 [nao verificado]. (`app/docs/RELATO.md:6-8,994`, `app/docs/BACKLOG.md:2946`)
-
-A conferência anterior tem registro no RELATO. O recibo formal, quando exigível, requer chamada pelo papel verificador e pelo escritor existente. (`app/docs/RELATO.md:1644`, `CLAUDE.md:239-241`, `bin/disjuntor.py:3595-3633`)
-
-## B. ENTRADA-DE-OBRA
-
-| Pergunta vigente | Resposta |
-|---|---|
-| **1. Já faz ou é produção?** | Defeito estrutural de navegação e interação nos três casos. (`app/ponto/views.py:263`, `app/templates/core/dashboard_colaborador_v2.html:66`, `app/templates/chamados/partials/_card_atendimento.html:165`) |
-| **2. Quanto afeta?** | 11 pessoas/43 toques, 77 pessoas/163 perguntas com três ou mais respostas iguais, 2 pessoas no primeiro acesso. Período de 14 a 21/12. (`x_1_aval.txt:2`) |
-| **3. Cabe em saída que já existe?** | A confirmação já dispõe de porta própria. A retirada do atalho, a trava da resposta e o retorno do onboarding exigem correções nas próprias telas. (`app/chamados/views_regularizacao.py:192-225`, `app/templates/chamados/partials/_card_atendimento.html:165`, `app/core/views.py:444-445`) |
-| **4. Depende de juiz em obra?** | O destino tem juiz existente, `destino_volta`, e sua obra consta como fechada. A fatia pertence à APP-MENSAGENS e deve suceder a O199. (`app/core/juizes.py:763-764`, `app/docs/BACKLOG.md:2921,2722,2946`) |
-| **5. Apetite** | **Proposta: uma fatia, teto de duas voltas de construção.** Uma entrega dos três itens e uma volta para eventual correção. Esgotado o teto, aplica-se a decisão de redução ou encerramento prevista na lei. (`CLAUDE.md:277-282`) |
-
-O item (3) do aval afeta duas pessoas e cabe dentro da fatia já registrada. Isoladamente, fica abaixo do limiar de dez colaboradores. (`CLAUDE.md:263-275`, `app/docs/BACKLOG.md:2722`, `x_1_aval.txt:2`)
-
-Sobreposição das populações, colab-dias, minutos por competência, estratificação no universo completo e dinheiro exportado [nao verificado].
-
-**CASO-DE-ORIGEM: col1076, 14/12 às 13:11, comp [nao verificado] → concluir primeiro acesso e chegar à tela de bater ponto, inclusive pelo Configurar depois.** (`x_1_aval.txt:2,5`, `CLAUDE.md:46-48`)
-
-## C. CENSO para o brief
-
-### 1. Confirmar Batidas
-
-**Arquivos de intervenção**
-
-- `app/templates/core/dashboard_colaborador_v2.html:66-72`
-- `app/templates/core/dashboard_colaborador.html:121-131`
-
-**Leitores e escritores**
-
-- Dashboard ativo renderizado pelo `core.dashboard`. (`app/core/views.py:269-270`)
-- Rota indevida e guarda da supervisão. (`app/chamados/urls.py:51`, `app/chamados/views_regularizacao.py:19-30`)
-- Confirmação legítima lida pelo Meu Atendimento. (`app/chamados/views.py:656-659`, `app/templates/chamados/meu_atendimento.html:7-29`)
-- Escritores existentes `confirmar_e_materializar` e `recusar_regularizacao_externa`. (`app/chamados/services/regularizacao_ext.py:265,359`)
-- Outros consumidores da rota de supervisão no fio e na edição dos lotes. (`app/templates/chamados/fio_colaborador.html:19`, `app/templates/chamados/regularizacao_editar.html:74`)
-
-### 2. Trava da resposta
-
-**Arquivos de intervenção**
-
-- `app/templates/chamados/partials/_card_atendimento.html:79-179`
-- `app/templates/chamados/meu_atendimento.html:254-271,390-406,477-497`
-
-**Leitores**
-
-- `meu_atendimento` chama `montar_chamados_fio`, que prepara `resposta_enviada`. (`app/chamados/views.py:593-602`, `app/chamados/services/fio.py:673-691`)
-- As abas Pendências e Solicitações incluem o mesmo cartão. (`app/templates/chamados/meu_atendimento.html:127,144`)
-
-**Escritores**
-
-- POST web → `responder_pergunta_disputa` → entrada canônica → escritor da resposta e trilha. (`app/chamados/views.py:1268-1322`, `app/chamados/models.py:5601`, `app/chamados/services/disputa_emissao.py:1791-1798,1733-1761`)
-- A API também consome essa entrada. (`app/api/views.py:2593-2594`)
-
-**Quem chama `f.submit()`**
-
-| Chamador | Caminho |
-|---|---|
-| `app/templates/core/_dialogo.html:228-243` | Confirmação das opções de escape após o usuário aceitar. |
-| `app/templates/chamados/meu_atendimento.html:254-271` | Confirmação da hora por extenso, alternativa a `requestSubmit()`. |
-| `app/templates/chamados/meu_atendimento.html:477-497` | Dupla confirmação de hora implausível, alternativa a `requestSubmit()`. |
-
-A trava proposta precisa alcançar os três caminhos de envio efetivo, inclusive o programático, e atuar depois das confirmações. No histórico, restaurar botão, texto e marcadores de confirmação. O cartão deve nascer habilitado. (`app/templates/core/_dialogo.html:241`, `app/templates/chamados/meu_atendimento.html:260-269,406,494`, `app/templates/chamados/partials/_card_atendimento.html:165-179`)
-
-O diálogo é compartilhado pelas duas cascas. Proponho manter a intervenção limitada aos formulários de resposta. (`app/templates/base.html:405`, `app/templates/base_app.html:145`)
-
-### 3. Destino do primeiro acesso
-
-**Arquivos de intervenção**
-
-- `app/ponto/views.py:261-263`
-- `app/core/views.py:439-485`
-- `app/templates/core/onboarding.html:120-125,309-323`
-
-**Percurso atual do destino**
-
-| Etapa | Código |
-|---|---|
-| Bater ponto nas duas cascas | `app/templates/core/dashboard_colaborador.html:39`, `app/templates/core/dashboard_colaborador_v2.html:31` |
-| Rotas clássica e v2 | `app/ponto/urls.py:11-12` |
-| Redirecionamento perde o destino | `app/ponto/views.py:262-263` |
-| Render sem contexto de retorno | `app/core/views.py:458-463` |
-| Conclusão normal fixa `/` | `app/templates/core/onboarding.html:318-323` |
-| Configurar depois recarrega a página | `app/templates/core/onboarding.html:124` |
-| Onboarding completo retorna ao dashboard | `app/core/views.py:444-445` |
-
-**Percurso proposto:** origem no GET do onboarding, resolução pelo `destino_volta`, destino validado entregue ao template e consumido nas duas conclusões. Aceitar as duas rotas de bater ponto, com dashboard como padrão. (`app/core/respostas.py:32-95`, `app/docs/CORTES.md:753`, `app/ponto/urls.py:11-12`)
-
-**Escritor existente:** `concluir_onboarding` grava os indicadores de conclusão pela porta de colaborador. (`app/core/views.py:468-485`, `app/colaboradores/services/colaborador.py:126-136`)
-
-### RED do item (4)
-
-| Caso | Prova proposta | Teste existente mais próximo | [nao verificado]
-|---|---|---|
-| Ícone que leva ao 404 | Renderizar ambas as cascas como colaborador e exigir ausência da rota indevida. | `app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:37-57` |
-| Dois toques, um envio | Exercitar clique repetido no navegador, inclusive confirmação de escape e envio programático. Contar um POST. | `app/core/tests/test_volta_ao_contexto_chromium.py:13-83` e `app/chamados/tests/test_porta_resposta_pergunta.py:196-223` |
-| Correção após recarga | Enviar, recarregar, corrigir e confirmar a segunda resposta válida. Controle adicional de cancelamento, histórico e script ausente. | `app/chamados/tests/test_hx_simetria_toque.py:72-84`, `app/chamados/tests/test_porta_resposta_pergunta.py:225-238` |
-| Primeiro acesso volta a bater ponto | Testar as duas rotas, ambas as conclusões, acesso direto ao onboarding e destino externo recusado. | `app/ponto/tests/test_bater_nao_bloqueia.py:18-25`, `app/core/tests/test_volta_ao_contexto.py:37-89` |
-
-O caso da correção após recarga funciona como controle de regressão do novo bloqueio. (`app/templates/chamados/partials/_card_atendimento.html:102-109,165-168`)
-
-### Arquivos em comum com a O199
-
-- **Interseção dos arquivos de intervenção propostos: zero.** A O199 trata a guarda do fio, a testemunha de materialização, a validação e o botão da gestão. (`app/docs/BACKLOG.md:2946`, `app/templates/chamados/partials/modal_fio.html:285-302`)
-- **Dependência de leitura compartilhada:** `app/chamados/services/fio.py:458-486,673-691` e, indiretamente, `app/chamados/services/materializacao.py:948,987-999`. Reconferir esses leitores sobre a árvore posterior ao pouso da O199.
-
-**Classificação: mão única**, pela intervenção em `ponto/views.py`. Aplicam-se o rito proporcional e o PRONTO literal de deploy com smoke no iPhone/Safari e computador. (`CLAUDE.md:163-178`, `x_1_aval.txt:8`)
-
-RED executado, VERDE executado, recibo formal, deploy e smoke [nao verificado]. Hash confirmado independentemente por Git [nao verificado]. [nao verificado]
-
-_6388 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6389 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
