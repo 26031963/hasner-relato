@@ -1,7 +1,110 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 07:36** · publicado em **22/12/2026 07:36** (UTC-3)
+> Ultima resposta processada: **22/12/2026 07:38** · publicado em **22/12/2026 07:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 07:38 · sessao 908ec49530c3 · RESOLVER-F1 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: opus final | onde: app/ponto/services/veredito_celula.py:505
+
+**Aval favorável à f6 nesta terceira volta.** O bloqueio de x_3 está curado. Os três achados remanescentes seguem para a fila, conforme o PRINCIPIO. (`app/ponto/services/veredito_celula.py:505-511`, `CLAUDE.md:166-178`)
+
+## 1. Materialização fictícia — curada
+
+O escritor tem três retornos relevantes.
+
+| Retorno | Marca de criação | Resultado na f6 |
+|---|---|---|
+| Ativa do mesmo tipo em ±60 segundos | Ausente | Recusa |
+| Mesma chave, inclusive retratada ou de outro tipo | Ausente | Recusa |
+| Nova batida efetivamente criada | `True` | Aceita |
+
+(`app/ponto/registro_batida.py:185-230`, `app/ponto/services/veredito_celula.py:505-511`)
+
+**Nenhum retorno normal de criação sai sem a marca.** Ela é atribuída imediatamente após o `create`. Nos reaproveitamentos, o rollback desfaz as escritas anteriores do ato e o retorno imediato impede o fechamento do fio. (`app/ponto/registro_batida.py:222-230`, `app/ponto/services/veredito_celula.py:367,505-510`)
+
+## 2. RED e mutantes
+
+O RED da ativa atravessa o POST verdadeiro, delega ao escritor original e exige exatamente duas chamadas.
+
+- 06:05 S criada, com PK novo e existência confirmada no banco do teste. [nao verificado]
+- 06:10 E solicitada, devolvendo o PK da ativa das 06:11.
+
+(`app/ponto/tests/test_veredito_view.py:319-328,491-532,549-560`)
+
+Na f5, a ativa passa pela condição `gravada.retratada_em is not None`, permitindo a materialização fictícia. O M11 isola precisamente essa regressão. (`x_8_delta_f6.patch`, `app/ponto/services/veredito_celula.py:505-511`)
+
+| Mutante | Testemunha correspondente à falha de x_7 |
+|---|---|
+| M7 | Universo apurável nas duas passagens, inclusive exclusão da retratada. `app/ponto/tests/test_veredito_view.py:586-593` |
+| M8 | Recusa das três materializações reaproveitadas. `app/ponto/tests/test_veredito_view.py:535-539` |
+| M9 | Restituição da fotografia após criação da primeira ponta. `app/ponto/tests/test_veredito_view.py:540` |
+| M10 | Fechamento do fio proibido durante a recusa. `app/ponto/tests/test_veredito_view.py:541` |
+| M11 | Exclusivamente o RED da ativa. `app/ponto/tests/test_veredito_view.py:549-560` |
+
+A distribuição das falhas corresponde às testemunhas esperadas. O placar fornecido registra **21.257 testes OK, controle verde e zero mutantes vivos**. (`x_7_recorte.txt:1-7`) [nao verificado]
+
+A asserção exata que derrubou cada execução e a identidade da árvore usada no RED geral permanecem [nao verificado]. O recorte contém os nomes dos testes, sem os tracebacks. [nao verificado]
+
+## 3. Refatoração das testemunhas
+
+| Método | Comparação f5 → f6 |
+|---|---|
+| `_preparar` | DNA passa a acompanhar a escala da fixture. Preserva a exigência de turno fechado e identidade das bordas. `app/ponto/tests/test_veredito_view.py:304-317` |
+| `_conferir_resolucao` | Preserva todas as asserções anteriores e acrescenta a contagem de um único dia resolvido no lote repetido. `app/ponto/tests/test_veredito_view.py:359-384` |
+| `_conferir_recusa_materializacao` | Fortalece ordem e quantidade das chamadas, existência da primeira criação, PK novo, identidade da reaproveitada e fotografia com `Justificativa`. `app/ponto/tests/test_veredito_view.py:469-541` |
+
+A exigência textual da palavra `retratada` foi substituída pela mensagem integral comum aos dois casos. Nenhuma asserção de integridade ou rollback foi perdida ou afrouxada. (`x_8_delta_f6.patch`, `app/ponto/tests/test_veredito_view.py:518-541`)
+
+## 4. Fluxos legítimos
+
+| Caso | Resultado coberto pelo controle verde de x_7 | [nao verificado]
+|---|---|
+| Duplo clique | Segundo POST bem-sucedido, com batidas idênticas. `app/ponto/tests/test_veredito_view.py:381-384` |
+| Lote repetido | Um dia resolvido, com saída de pausa às 13:40. `app/ponto/tests/test_veredito_view.py:362-363,398-404` |
+| Vizinho resolvido antes | Veredito humano preservado e histórico incluído nas duas passagens do ensaio seguinte. `app/ponto/tests/test_veredito_view.py:406-440` |
+| Origem 09/12 | 14:00 S e 15:00 E. `app/ponto/tests/test_veredito_view.py:386-389` |
+| Origem 13/12 | 14:01 E, com ausência explícita de 15:00 E. `app/ponto/tests/test_veredito_view.py:391-396` |
+
+A trava do colaborador antecede a releitura das batidas. O lote deduplica as datas antes de despachar o ato. (`app/ponto/services/veredito_celula.py:367-396`, `app/ponto/views.py:3612-3614`)
+
+Concorrência simultânea de dois POSTs e conferência de col502 na tela de produção [nao verificado].
+
+## 5. Mesma classe?
+
+**Não.** A contagem de `materializou` agora exige a marca de criação efetiva. (`app/ponto/services/veredito_celula.py:502-511`)
+
+Há um problema legado de atomicidade parcial, com duas manifestações.
+
+| Caminho | Comportamento |
+|---|---|
+| `flip_tipo` devolve `False` | Acrescenta erro e continua. Nenhuma ação de flip é contabilizada. `app/ponto/services/veredito_celula.py:493-496` |
+| `registrar_batida` lança exceção | Acrescenta erro e continua. Com ações anteriores, pode conservar escritas parciais. `app/ponto/services/veredito_celula.py:497-513,527-529` |
+
+O trecho decisivo é `if erros and not acoes:`. Havendo ações, o serviço pode fechar o fio e lavrar o veredito humano, embora devolva `ok=False`, com os erros apresentados na tela. Os dois caminhos já existiam na main, conforme o diff x_1 fornecido. (`app/ponto/services/veredito_celula.py:527-550,559`, `app/ponto/views.py:3618-3620,3635-3638`)
+
+**Fila 1 — atomicidade parcial legada.** Reprodução pela porta e consequência monetária [nao verificado].
+
+## 6. Dinheiro e zonas protegidas
+
+- A recusa por reaproveitamento desfaz as escritas do ato, inclusive o agendamento transacional do mensal. (`app/ponto/services/veredito_celula.py:505-510`, `app/ponto/registro_batida.py:228-229,267-277`, `app/ponto/services/fechamento.py:2282-2284`)
+- As guardas de competência permanecem no Resolver e nos escritores, incluindo a competência civil e a do turno. (`app/ponto/services/veredito_celula.py:374-376,481-488`, `app/ponto/janelas.py:87-104`, `app/ponto/services/flip_batida.py:43-45`)
+- Escala e vínculo são consultados para obter os marcos. O diff preserva os escritores existentes. (`app/ponto/services/veredito_celula.py:23-45,489-514`)
+- O cron continua usando o julgamento anterior, com `janela_ensaio=None`. (`app/ponto/services/flip_auto.py:310-314`)
+
+Dinheiro errado ou alteração silenciosa de competência exportada causada pelo diff [nao verificado].
+
+**Fila 2 — integração com O121.** Preservar a autoridade da tranca na junção das obras. (`app/docs/PROMPTS.md:4179`, `CLAUDE.md:273-276`)
+
+## 7. Texto da recusa
+
+Serve ao admin por identificar a data, a hora pretendida e orientar a conferência das batidas. Há uma imprecisão demonstrável no caso da ativa. O escritor aceita distância de **até 60 segundos**, enquanto a mensagem diz “a menos de um minuto”. O próprio RED utiliza 06:10 e 06:11. (`app/ponto/registro_batida.py:185-194`, `app/ponto/tests/test_veredito_view.py:556-560`)
+
+**Fila 3 — precisão da mensagem.** Trocar por “até um minuto desse horário”. (`app/ponto/services/veredito_celula.py:508-510`)
+
+**Decisão:** encerrada a terceira volta com zero bloqueios e três itens de fila, pelo PRINCIPIO. A sombra dos 373 dias permanece na medida à parte. (`CLAUDE.md:166-178`, `app/docs/BACKLOG.md:2577`)
+
+Conferência somente por leitura. Identidade Git da cópia e execução independente dos testes [nao verificado]. [nao verificado]
 
 ## 22/12 07:36 · sessao 8a6b6c520018 · LIMPEZA-3-ORIGEM-1212-2010 · leitura · origem=Code
 
@@ -1152,31 +1255,4 @@ Testes que devem falhar, por inspeção: [nao verificado]
 
 Execução dos testes [nao verificado]. [nao verificado]
 
-## 22/12 06:22 · sessao 54c80114032c · O121 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar F821, teste de recusas e M146 | onde: app/colaboradores/views.py:226
-
-- **D1:** adicionada a importação local `from django.urls import reverse`. O diff contém exatamente uma linha acrescentada. `app/colaboradores/views.py:226`.
-- **D2:** análise AST e tabela de símbolos dos 13 arquivos Python tocados pela t11d encontrou zero referências globais indefinidas após a correção. A retirada da importação reproduziu exclusivamente o defeito original, em `app/colaboradores/views.py:227` da base.
-- **D3:** o teste existente acessa a view real pelo cliente Django. Foi preservado integralmente. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1262`, `:1264`, `app/colaboradores/urls.py:17`.
-
-### M146
-
-```diff
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -226,3 +226,2 @@
--    from django.urls import reverse
-     from escala.models import EscalaColaborador, FolgaCalendario
-     volta_padrao = reverse('colaboradores:vincular')
-```
-
-RED esperado é F821 e `NameError` na primeira requisição do teste existente. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1264`.
-
-Certificação pelo Code do Ruff, teste e morte do mutante [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/colaboradores/services/vinculo.py:510, testemunha=app/colaboradores/views.py:261, RED=app/colaboradores/views.py:227 (base), juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12).
-
-Entrega na cópia, sem commit. [nao verificado]
-
-_6439 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6440 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
