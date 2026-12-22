@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 17:19** · publicado em **22/12/2026 17:20** (UTC-3)
+> Ultima resposta processada: **22/12/2026 17:22** · publicado em **22/12/2026 17:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 17:22 · sessao b3157516c191 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: vermelho | proximo: fechar as brechas de falso verde antes do apply | onde: x_8_compara.txt:34 [nao verificado]
+
+1. **Reconferência:** encadeamento das quatro empresas e trava de largada dupla fechados. Apply parcial ainda pode passar verde: uma leitura `None` é comparada com `{}`, e a expressão de erro ignora `falha tecnica` do oráculo, que pode manter `processados=6`. (`x_5_roteiro.txt:4,26-30`; `x_8_compara.txt:34`; `app/ponto/services/fechamento.py:1555-1565`).
+
+2. **Escopo:** as seis pessoas, competência 11, foto conferida, juiz de entrega e hash da 09 estão corretos. O selo por empresa cabe no aval. A condição de sucesso aceita, porém, `VEREDITO CONFERIR` mesmo quando o comparador acusa mudanças fora do alvo. (`x_5_roteiro.txt:13-28`; `x_8_compara.txt:29-36`; `app/ponto/services/fechamento.py:755-765`; `x_1_aval.txt:2`).
+
+3. **Prova e reversão:** falha no apply permite a prova posterior, mas falha no estado ou comparador interrompe as provas restantes. A sonda final da porta também tem seu retorno ignorado. A foto permite restaurar mensal e lavras diárias. (`x_5_roteiro.txt:22-26`; `x_6_porta.txt:9-11`; `bin/restore_o263_comp10.py:140-168`).
+
+4. **Pronto:** há dados para minutos, turnos, hash e lista de divergentes. Falta confirmar se `porta11.py` fornece quantidades de emissão e retenção por motivo, exigidas pelo formato do PODE-EMITIR. Seu conteúdo está [nao verificado]. (`x_7_estado.txt:19-30`; `x_9_ids_e_confere.txt:10-13`; `app/docs/RELATO.md:21-24`).
+
+O aval em si segue verde. Os bloqueios estão na detecção de falha do roteiro. (`x_1_aval.txt:2-4`). [nao verificado]
 
 ## 22/12 17:19 · sessao 079342c0aee5 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
 
@@ -2321,225 +2335,4 @@ try:
 
 [truncado em 20000 de 22016 caracteres]
 
-## 22/12 13:07 · sessao 1b87386992ae · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
-
-RESUMO: achado | proximo: construir H em uma volta apos O121, com RED de identidade do turno | onde: app/chamados/services/disputa_emissao.py:810
-
-## 1. Mapa da causa H
-
-Os dois sítios J pertencem à mesma decisão, `_orfao_resolvido_cross_meianoite`. O pareamento já vem do juiz, mas a fábrica decide se deve suprimir a cobrança pelas datas civis da entrada e da saída. `app/chamados/services/disputa_emissao.py:801-814`; `app/ponto/tests/test_contract_no_batida_date.py:173-174`.
-
-A decisão alimenta `motivo_fora_da_fabrica`, que devolve `turno_fechado_na_virada`. Seu consumidor booleano, `chamado_orfao_e_regularizavel`, determina a elegibilidade para emissão de perguntas. `app/chamados/services/disputa_emissao.py:877-894`.
-
-**O sistema ainda erra para a classe**, em duas direções.
-
-- Pode calar a cobrança do turno aberto porque outro turno terminou naquele dia civil. `app/chamados/services/disputa_emissao.py:810-813`.
-- Pode deixar de reconhecer o turno que começou atrasado, depois da meia-noite, embora o juiz atribua ambas as batidas à jornada da véspera. `app/ponto/turnos.py:306-331`; `app/chamados/services/disputa_emissao.py:812`.
-
-A utilização documentada em 16/09 era de oito chamados retidos por essa causa, entre 36 fora da fábrica. Frequência atual e quantidade de colaboradores atingidos [nao verificado]. `app/chamados/services/disputa_emissao.py:845-850`.
-
-### Conferência independente do bloqueio jga6
-
-Cadastro noturno de 23:50–07:50, dia previsto 20/11. Batidas em 21/11, E 00:02, S 01:00, E 03:00.
-
-- A S das 01:00 está a 70 minutos do marco das 23:50. A condição de reconhecimento de intervalo por duração exige distância superior a 90 minutos. `app/ponto/turnos.py:393-441`.
-- O primeiro par pode receber o dia 20/11 pelo envelope da véspera. A existência desse turno fechado na madrugada permite que `_vespera` também encaminhe o segundo turno para 20/11. `app/ponto/turnos.py:306-331,1241-1290`.
-- O juiz produz um turno fechado de 58 minutos e outro aberto. O primeiro tem `cross_meianoite=True`, embora suas duas marcas tenham ocorrido fisicamente em 21/11. `app/ponto/turnos.py:319-331,1493-1507`.
-- A fábrica atual conserva a elegibilidade da cobrança de 20/11 porque `de == ds`. A troca ingênua por `t.data_turno == dref and t.cross_meianoite` a calaria. `app/chamados/services/disputa_emissao.py:810-814,877-894`.
-
-A regressão descrita no anexo 4 é procedente pela leitura do código. A reprodução executada nesta cópia [nao verificado].
-
-## 2. Censo de leitores e escritores
-
-### Decisões diretamente afetadas
-
-| Símbolo ou valor | Escritor e leitores encontrados |
-|---|---|
-| `_orfao_resolvido_cross_meianoite` | Definição em `app/chamados/services/disputa_emissao.py:786`. Um chamador de produção, na linha 881. Reexportação em `app/chamados/models.py:5595`. |
-| `motivo_fora_da_fabrica` | Define a causa nas linhas 845–886. Leitores diretos em `app/chamados/services/disputa_emissao.py:894` e `app/chamados/services/pergunta_no_app.py:186`. Autoridade registrada em `app/core/juizes.py:306`. |
-| `turno_fechado_na_virada` | Produzido em `app/chamados/services/disputa_emissao.py:882`. Nome e dono `sistema` em `app/chamados/services/pergunta_no_app.py:39`. |
-| `chamado_orfao_e_regularizavel` | Projeta a causa para booleano em `app/chamados/services/disputa_emissao.py:888-894`. Reexportado em `app/chamados/models.py:5595`. |
-
-### Consumidores do booleano
-
-| Porta | Local |
-|---|---|
-| Repasse, complemento e filtro sob trava | `app/chamados/services/disputa_emissao.py:1192,1219` |
-| Ação do admin de iniciar disputa | `app/chamados/services/acoes_disputa.py:240-252` |
-| Modal, por alias `_orf_chk` | `app/chamados/views.py:925-928,975` |
-| Desenlace do chamado, por alias `_orf` | `app/chamados/services/fio.py:744-761` |
-| Contador do contexto parcial, por alias `_orf_chk` | `app/chamados/services/fio.py:799-832` |
-| Alerta de turno | `app/ponto/management/commands/processar_alertas_turno.py:375-385` |
-| Alerta avançado | `app/ponto/management/commands/processar_alertas_avancados.py:182-192` |
-| Detector de ausência | `app/ponto/management/commands/detectar_ausencias.py:808-818` |
-
-Os três comandos estão declarados no cron, respectivamente a cada 5, 30 e 5 minutos. Execuções efetivas em produção [nao verificado]. `app/config/crons.py:397-399`.
-
-O detector também entra diretamente pelo repasse na linha 830, alcançando a guarda interna. `app/ponto/management/commands/detectar_ausencias.py:825-830`.
-
-### Consumidores da causa
-
-- `retencao` alimenta `medir` e `do_dia`. Estes publicam causa, dono, contagens e diagnóstico por chamado. `app/chamados/services/pergunta_no_app.py:174-206,226-281`.
-- Os comandos `chamados_vivos_sem_pergunta_no_app` e `perguntar_chamados_sem_pergunta` consomem a medição. O segundo seleciona `fabrica_nao_rodou` para repasse. `app/chamados/management/commands/chamados_vivos_sem_pergunta_no_app.py:13-23`; `app/chamados/management/commands/perguntar_chamados_sem_pergunta.py:20-32`.
-- O placar lê a distribuição por causa. `bin/placar_code.sh:319-322`.
-- A cobrança manual lê `do_dia` e pode chamar o repasse. `app/chamados/services/cobrar_dia.py:45-70`; `app/chamados/views_cobrar.py:332-347`.
-- O diagnóstico do colaborador lê `do_dia`, inclusive pela API de mensageria e pela ficha. `app/ponto/services/dia_do_colab.py:105-113`; `app/api/views_mensageria.py:1992-1993`; `app/colaboradores/services/ficha.py:281-282`.
-- O template consome `chamados_orfaos_count` e o desenlace para exibir a ação de cobrança. `app/templates/chamados/partials/modal_fio.html:118-121,663-676`; `app/chamados/services/desenlace.py:98`.
-
-### Escritores do efeito
-
-A guarda atual é somente leitura. O efeito gravado ocorre quando seu consumidor admite o chamado no repasse.
-
-| Efeito | Escritor existente |
-|---|---|
-| Chamado pai | `ChamadoColaborador.abrir`, chamado em `app/chamados/services/disputa_emissao.py:1254` |
-| Disputa e motivos | `app/chamados/services/disputa_emissao.py:1273-1283,1417-1420` |
-| Pergunta, destino e dia do evento | `PerguntaDisputa.abrir`, chamado em `app/chamados/services/disputa_emissao.py:936-951` |
-| Estado do chamado admitido | `ch.analisar()` em `app/chamados/services/disputa_emissao.py:1215,1323,1385-1415` |
-
-### Campos de entrada
-
-- `Turno.data_turno`, `entrada`, `saida`, `aberto`, `cross_meianoite` e `batidas` são publicados por `_mk`. Os fechamentos complementares também atualizam a saída, o estado e a virada por `_replace`. `app/ponto/turnos.py:319-331,1081-1085,1171-1173`.
-- `contexto_json.data_turno` e `entrada_timestamp` são gravados pelos emissores de turno aberto. `app/ponto/management/commands/processar_alertas_turno.py:335-352`; `app/ponto/management/commands/processar_alertas_avancados.py:129-137`; `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:89-105,128,151-156`.
-- A triagem da saída órfã já pede o dia ao `_T1` antes da emissão. `app/ponto/services/triagem_batida.py:739-754`.
-
-A cura proposta altera a decisão de elegibilidade e seus valores derivados. Os campos acima são insumos de leitura. `app/chamados/services/disputa_emissao.py:786-814,877-894`.
-
-### Testemunhas localizadas
-
-Testes diretos da função e da guarda: [nao verificado]
-
-- `app/chamados/tests/test_cross_meianoite_nucleo.py:30-52`.
-- `app/chamados/tests/test_guard_cross_meianoite.py:30-48`.
-- `app/chamados/tests/test_c5_fabrica.py:34-41`.
-- `app/chamados/tests/test_pergunta_no_app_causas.py:33-55,65,102-116`.
-- `app/chamados/tests/test_chamados_models.py:64-97`.
-- `app/chamados/tests/test_o261_fabrica_le_a_lampada.py:60-105`.
-- `app/chamados/tests/test_desligado_porta_do_chamado.py:317,386,522,561`.
-- `app/chamados/tests/test_cobparc_rotulo_retencao.py:46`.
-- `app/chamados/tests/test_e4a2_c5_memoria.py:206`; `app/chamados/tests/test_e4a2_nunca_bateu.py:202`.
-- `app/ponto/tests/test_intervalo_fio_escopo.py:60`.
-
-Dublês e consumidores em teste: [nao verificado]
-
-- `app/chamados/tests/test_e1_fila_v2_2_recusa.py:94`; `app/chamados/tests/test_e1_fila_v2_2_consumidores.py:116`; `app/chamados/tests/test_e1_v9.py:439`.
-- `app/ponto/tests/test_atela_pergunta_sem_par.py:642`; `app/ponto/tests/test_os6_turno_aberto_saida.py:476`.
-- `app/folha/tests/test_os6_botao_do_dia_c2.py:175`; `app/folha/tests/test_os6_botao_do_dia_c5.py:119`.
-
-Selos:
-
-- `app/ponto/tests/test_contract_no_batida_date.py:173-174,423-432`.
-- `app/core/tests/test_medida_turno_do_par.py:206,264,522-547`.
-- `app/ponto/tests/test_contract_no_inline_turno_pairing.py:30,58`.
-- `app/chamados/tests/test_contract_leitores_vitalidade.py:68`.
-
-Censo estático dos símbolos, aliases e valores acima. Chamadas construídas dinamicamente em execução [nao verificado].
-
-## 3. Leis herdadas e cortes
-
-| Lei | Aplicação à H |
-|---|---|
-| L-001 e L-002 | Cura na origem da decisão. Fábrica lê a autoridade existente. `app/docs/LEIS.md:59-60`. |
-| L-003 | Medida pela função real. `app/docs/LEIS.md:61`. |
-| L-004, L-005 e L-007 | Escopo literal, construção em cópia e preservação dos escritores canônicos. `app/docs/LEIS.md:62-65`. |
-| L-025 | Universo apurável exclui retratadas. `app/docs/LEIS.md:76`. |
-| L-085 | A jornada pertence ao dia de início julgado. `app/docs/LEIS.md:119`. |
-| L-087 | Papel da marca vem da autoridade do turno e da ata. `app/docs/LEIS.md:121`. |
-| L-088 | Furo permanece pergunta em aberto. `app/docs/LEIS.md:122`. |
-| L-090 | Competência pelo corte cadastrado. `app/docs/LEIS.md:125`. |
-| L-099 | Divergência tem dono. `app/docs/LEIS.md:124`. |
-| L-102 e L-103 | Preservar a distinção entre turno sem par e valor apurado. `app/docs/LEIS.md:130-131`. |
-| L-110 | Casos pela regra antes do código. DIFF mede impacto. `app/docs/LEIS.md:138`. |
-| L-117 | Lei nova depende de corte literal do Ronald. `app/docs/LEIS.md:140`. |
-| L-121 e L-123 | Projeções pela porta e padrão declarado. `app/docs/LEIS.md:144,146`. |
-| L-129 | Pergunta devida pelo colaborador pertence ao seu fio. `app/docs/LEIS.md:151`. |
-| L-132 | Par posterior à troca de vínculo constitui nova jornada. `app/docs/LEIS.md:155`. |
-| L-092 e L-113 | Proteções do gravado, TXT, trilha e DIFF conforme cortes vigentes. `app/docs/LEIS.md:127,160-161`. |
-
-Valem o PROIBIDO do DIVIDA-A-ZERO, o limite de uma volta e a proibição de mudança de cálculo junto com a leitura. `app/docs/CORTES.md:809-815,946`.
-
-O aval anterior de volta adicional foi consumido e a disputa retirada da junção pelo bloqueio de dois turnos. A causa H recebe sua construção própria pelo novo aval fornecido. `app/docs/RELATO.md:108,1181`; anexo `x_1_aval.txt`, item (2), H.
-
-## 4. Contrato de entrada e custo
-
-**Unidade da decisão** — chamado, colaborador e fato cobrado. A identidade do turno pode ser mais específica que o dia. `app/chamados/juizes.py:2457-2464,2493-2504`.
-
-O dia da cobrança vem de `chamados.juizes.dia_do_fato`, com precedência de célula, contexto declarado, batida, disputa e contexto fraco. `app/chamados/juizes.py:90-141,144-174`.
-
-O dia das marcas vem de `_T1`, registrado como `ponto.turnos.turnos_do_colab`. `app/core/juizes.py:215-216`.
-
-### Carga
-
-- Janela apresentada atualmente: D−2 até D+3, seis datas inclusivas. `app/chamados/services/disputa_emissao.py:803-805`.
-- A carga real julga o histórico apurável do colaborador e recorta a apresentação pelo dia julgado. `app/ponto/turnos.py:1864-1883,3154-3249`.
-- Batidas ordenadas por colaborador, instante e PK. Retratadas excluídas, pendentes de DP incluídas. `app/ponto/turnos.py:2997-3030,3172-3182`.
-- Vínculos candidatos, células gravadas, geradoras e DNA alimentam o mesmo pareador. `app/ponto/turnos.py:3205-3243`.
-- A geometria por segmento consulta o vínculo que responde pelo dia. `app/ponto/turnos.py:1925-1967`.
-- Uma marca apurável sem reclamante conserva o dia publicado pelo mapa do juiz. Uma marca ausente do universo devolve `None` na consulta por PK. `app/ponto/turnos.py:3084-3111,3119-3128`.
-
-### Custo
-
-Pelo código, a carga básica compreende:
-
-- Uma consulta de histórico de batidas. `app/ponto/turnos.py:3172-3182`.
-- Uma consulta de células. `app/escala/alimentacao.py:54-82`.
-- Uma consulta de vínculos, mais uma condicional para geradoras faltantes. `app/escala/alimentacao.py:150-162`.
-- DNA extraído das células já carregadas. `app/escala/utils.py:85-109`.
-
-A proposta usa a mesma lista de turnos para localizar o fechado e verificar a existência do aberto. Acréscimo pretendido de consultas nessa decisão: zero. Total efetivo, inclusive consultas indiretas de `dia_do_fato`, [nao verificado]. Medir com `CaptureQueriesContext`, incluindo os dois passes do repasse. `app/chamados/services/disputa_emissao.py:1192,1219`; `app/ponto/tests/test_colabs_em_turno_stored.py:54-56`.
-
-## 5. Matriz pela regra
-
-Nos casos abaixo, `R` significa regularizável pela guarda H e `V` significa retirada pela causa `turno_fechado_na_virada`. As demais condições da fábrica devem ser satisfeitas pela fixture. A emissão efetiva ainda passa pela ata, cobertura, base, deduplicação e portas de nascimento. `app/chamados/services/disputa_emissao.py:845-894,921-951,1192-1233,1360-1415`.
-
-**Resposta da regra antes da leitura comparativa do código:**
-
-| Caso | Cadastro e batidas | Regra e RED exigido | Código atual, por inspeção |
-|---|---|---|---|
-| H1 | Noturno D, E D 19:00, S D+1 07:00. Cobrança da saída de D. | V. Controle de turno efetivamente fechado. L-085, L-088. | V. `disputa_emissao.py:810-813`. |
-| H2 | Previsto D 23:50–07:50. E D+1 00:02, S 07:50. Cobrança de D. | V. Os 468 minutos pertencem a D. RED exige retirada do falso órfão. L-085. | R pela guarda H, pois as duas datas civis coincidem. `turnos.py:306-331`; `disputa_emissao.py:810-814`. |
-| H3 | Mesmo cadastro, somente E D+1 00:02. | R. Turno aberto, zero minuto pareado. RED preserva a pergunta. L-088, L-103. | R. `disputa_emissao.py:806-807`. |
-| H4 | Mesmo cadastro, somente S D+1 07:50. | R. Falta entrada. RED preserva a saída órfã. L-085, L-088. | R. `disputa_emissao.py:806-807`. |
-| H5 | E D 19:00, S D+1 07:00, E D+1 19:00 aberta. Cobrança da última E. | R. O fechado anterior pertence a D. RED exige cobrança de D+1. L-085, L-088. | V pela saída física do primeiro turno. `disputa_emissao.py:810-813`. |
-| **H6 — jga6** | Previsto 20/11 23:50–07:50. E 21/11 00:02, S 01:00, E 03:00. Cobrança da terceira marca em 20/11. | **R.** Dois turnos do mesmo dia julgado, primeiro fechado, segundo aberto. RED obrigatório pela fábrica real. L-088. | R. A cura ingênua usando apenas dia julgado e virada devolveria V. `turnos.py:319-331,1241-1290`; `disputa_emissao.py:810-814`. |
-| H7 | Mesmo H6, cobrança sem identidade de entrada. | R. A premissa pode pertencer ao aberto. Controle da proteção conservadora existente. L-088. | R. `disputa_emissao.py:810-814`; regra irmã `triagem_batida.py:562-583`. |
-| H8 | Mesmo H6, carimbo identifica precisamente a entrada do fechado. | V quando a identidade e a jornada confirmarem o mesmo fato. O chamado da terceira marca continua R. RED distingue os dois chamados. L-085, L-088. | R pela guarda civil atual. `disputa_emissao.py:810-814`; identidade em `chamados/juizes.py:2457-2464`. |
-| H9 | Chamado legado `saida_sem_entrada` de D+1, E D 19:00, S D+1 07:00; única fonte compatível. | V. Preservar o contrato do legado. | V. Testemunha existente `app/chamados/tests/test_guard_cross_meianoite.py:37-42`. |
-| H10 | Mesmo H9, mais saída realmente órfã de D+1, por exemplo S 15:00 sem entrada, fora do envelope anterior. | R para a saída órfã real. RED exige que o par vizinho não a absolva. L-088. | V se a guarda alcançar o par anterior. `disputa_emissao.py:803-813`; `turnos.py:302-305,1501-1502`. |
-| H11 | Corte 21. Previsto 20/12 23:50–07:50; E 21/12 00:02, S 07:50. | V para o fato de 20/12, competência 12. Os 468 minutos da jornada pertencem à 12. L-085, L-090. | R pela guarda H. `disputa_emissao.py:810-814`; `ponto/janelas.py:22-48`. |
-| H12 | Vínculo A até D, noturno; B desde D+1, diurno. E D 22:00, S D+1 02:00; nova E D+1 06:00 aberta. | R para o novo turno B. Os 240 minutos do fechado pertencem a A. L-132, L-088. | V se T1 devolver o par fechado anterior, pela inclusão civil de D+1. `turnos.py:1925-1967`; `disputa_emissao.py:810-813`. |
-| H13 | Marca identificada na cobrança foi retratada, ou nenhuma borda julgada corresponde à marca. Outro par fechado existe na janela. | A guarda H deve conservar a cobrança para as demais autoridades. RED exige ausência de absolvição por terceiro fato. L-025, L-088. | Pode devolver V pelo outro par. `disputa_emissao.py:803-813`; `turnos.py:3084-3111`. |
-| H14 | Noturno E D 22:00, intervalo S D+1 00:30/E 01:30, saída final ausente. | R. Controle do intervalo que cruza a meia-noite. L-087, L-088. | R. `app/chamados/tests/test_cross_meianoite_nucleo.py:30-37`. |
-| H15 | Comercial E D 08:00, S D 12:00, sem cruzamento. | R pela guarda H. Controle de mesma data, sujeito às demais guardas. | R. `app/chamados/tests/test_cross_meianoite_nucleo.py:46-52`. |
-| H16 | Chamado de furo com marco nomeado pela ata, chamado encerrado ou dia nunca bateu. | Preservar a precedência já existente. | Retorno anterior à guarda H. `disputa_emissao.py:851-873`. |
-| H17 | Turno fechado acima de 26 horas, fornecido como teste de contrato da guarda. | Preservar a exclusão de duração existente. | R. `disputa_emissao.py:808-809`. | [nao verificado]
-
-Os caminhos abreviados `disputa_emissao.py`, `turnos.py` e `triagem_batida.py` referem-se, respectivamente, a `app/chamados/services/disputa_emissao.py`, `app/ponto/turnos.py` e `app/ponto/services/triagem_batida.py`.
-
-Há uma correção necessária à tabela do Opus. A afirmação de que H2 já absolve a cobrança de D contraria a condição efetiva `de != ds`. Também um fechamento ocorrido dentro do mesmo dia civil permanece fora desta guarda. `app/chamados/services/disputa_emissao.py:810-814`.
-
-Os resultados são deduções estáticas. RED executado, resultado da fixture completa sob a O121 e minutos efetivamente lavrados [nao verificado].
-
-## 6. Desenho mínimo
-
-**Uma construção, na fábrica existente.**
-
-1. Entregar à guarda o chamado, o motivo canônico e o dia já resolvido por `dia_do_fato`. O único chamador de produção dispõe desses três insumos. `app/chamados/services/disputa_emissao.py:877-882`.
-2. Conservar uma única carga de `turnos_do_colab` e o limite de 26 horas. Selecionar o fechado por `data_turno`, `cross_meianoite` e suas bordas julgadas. `app/chamados/services/disputa_emissao.py:803-809`; `app/ponto/turnos.py:319-331`.
-3. Quando houver identidade de entrada, usar `chave_do_turno` para localizar o fato. A casa já distingue turnos do mesmo dia dessa forma. `app/chamados/juizes.py:2457-2464,2493-2504`; `app/chamados/reconciliador.py:145-156`.
-4. Sem identidade conclusiva, proteger a cobrança diante de outro turno aberto do dia julgado. É a proteção existente no fechamento automático de chamados. `app/ponto/services/triagem_batida.py:562-583`.
-5. Para `saida_sem_entrada` legado, conservar a comparação com a data física da saída exclusivamente para identificar a fonte histórica, exigindo ausência de saída órfã concorrente. Há precedente de identificação única da fonte histórica e controle funcional desse legado. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:17-23,95-109`; `app/chamados/tests/test_guard_cross_meianoite.py:37-42`.
-6. Manter `turno_fechado_na_virada`, sua tradução, a autoridade C12 e as portas existentes de gravação. `app/chamados/services/disputa_emissao.py:882-894`; `app/chamados/services/pergunta_no_app.py:39`; `app/core/juizes.py:306`.
-
-### Arquivos propostos
-
-| Arquivo | Trabalho |
-|---|---|
-| `app/chamados/services/disputa_emissao.py` | Cura conjunta dos sítios 810–811 e passagem dos insumos no chamador 881. |
-| `app/chamados/tests/test_guard_cross_meianoite.py` | RED pela fábrica, incluindo H5, H6, H8, H9 e H10. |
-| `app/chamados/tests/test_cross_meianoite_nucleo.py` | Controles do núcleo e adequação das chamadas diretas ao contrato da guarda. |
-| `app/ponto/tests/test_contract_no_batida_date.py` | Baixa das duas entradas J, com eventual registro P da ident
-
-[truncado em 20000 de 27794 caracteres]
-
-_6518 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6519 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
