@@ -1006,6 +1006,8 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 03:23 DIA-DA-BATIDA-JUIZ-UNICO: fatos4_comp12b (sonda em prod, so leitura): nos 5 dias medidos (727 25/11; 922 15/12 e 20/12; 220 19/12; 474 17/12) a batida da hora prevista de saida, depois da meia-noite, ficou no dia seguinte: 727 26/11 00:00 (previsto 00:00), 922 16/12 07:09 e 21/12 07:05 (previsto 07:00), 220 20/12 07:00 (previsto 06:00), 474 18/12 01:00 (previsto 01:00). O turno fecha antes da hora e o dia sai furo. Hipotese, a conferir no DIFF da jgb3 (comp 12) antes de por na lista do DP: e a classe da DIA
 - 04:21 colhido INTERVALO-PRE-ASSINALADO-CONTRATO leitura_diff_teto1/r.rc (04:19 rc=0): o portao do aval passou (9 pessoas, so 8069, so para baixo); a meta de 797 nao: 813 min, por 15,86 min de col87 13/12 e col865 21/11. Quatro dos dez dias da 11 sao feriado, fora por texto do aval. Nos outros a guarda exata nao se prova lendo; sonda na sombra roda a funcao real e anota a linha (guarda_dos_dias)
 - 14:58 colhido O199-DEVOLVE-O-BOTAO-DA-FOLGA recorte_v2c/r.rc (14:53 rc=0): controle 293 testes verdes; verificador v2 aberto
+- 17:26 colhido GRAVADO-DA-11-OPCAO-A-2212-1720 r.rc (17:26 rc=0): verde; regravacao das 6 pessoas largada em producao (logs/PORTA-MEDE-A-QUE-VAI-SAIR/grava_6/lanca.sh, foto antes, prova e porta depois)
+- 17:25 colhido GRAVADO-DA-11-OPCAO-A-2212-1720 r.rc (17:25 rc=0): brechas da 2a fechadas; restou uma linha (o comando pode avisar que nao gravou a propria foto e seguir), corrigida; visto so dela no Codex. Nada aplicado
 - 17:23 colhido GRAVADO-DA-11-OPCAO-A-2212-1720 r.rc (17:22 rc=0): aval segue verde; no roteiro, tres brechas de falso verde fechadas (pessoa sem leitura, falha tecnica no apply, mudanca fora do alvo) e o comparador provado em 1 caso bom e 4 ruins fabricados; 3a conferencia so dessas brechas. Nada aplicado
 - 17:20 colhido GRAVADO-DA-11-OPCAO-A-2212-1720 r.rc (17:19 rc=0): o aval fecha (emenda do teto, 917,4 min, homologacao, nenhum ! a mais); vermelho so no roteiro da sessao, tres pontos procedem e foram corrigidos (porta das 4 empresas no mesmo encadeamento, apply parcial acusado, trava de largada unica). Reconferencia no Codex com os auxiliares; nada aplicado
 - 17:19 colhido TELA-DO-COLAB-NAVEGADOR-V2 recorte_v1d/recorte.rc (17:18 rc=0): controle verde no hash baa97cd00, base e os 4 mutantes mortos por assercao; suite inteira na pista, o verificador abre sozinho se ela der verde
@@ -17573,6 +17575,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**22/12 17:26:18 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:5fa6215be1 (613 car., na trilha privada)
 
 **22/12 17:23:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a031a930d4 (558 car., na trilha privada)
 
