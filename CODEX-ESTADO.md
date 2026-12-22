@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 07:50** · publicado em **22/12/2026 07:51** (UTC-3)
+> Ultima resposta processada: **22/12/2026 07:52** · publicado em **22/12/2026 07:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 07:52 · sessao e568c5f44804 · - · - · origem=Ronald (tmux)
+
+**Q2 — vermelho.** A chamada autorizada está agora em `app/ponto/motor_calculo_v2.py:559-562`. A linha 556 alimenta o papel da ata.
+
+A última batida histórica não chega ao motor. O fechamento carrega a janela ampliada e recorta as fatias (`app/ponto/services/fechamento.py:858-870,393-418`). O provedor precisa nascer fora do motor. O pareador já aceita instante ou callable (`app/ponto/turnos.py:1131-1149,1177-1184`).
+
+A alimentação por atributo exige contrato I7 (`app/ponto/calculador/nucleo.py:403-410,434-454`). Por assinatura, exige propagação nos chamadores (`app/ponto/motor_calculo_v2.py:509,586,2651,3347,3741`).
+
+O segundo pareamento também omite a última batida e responde pela virada de vínculo e geometria dos pares (`app/ponto/motor_calculo_v2.py:974-989,2762-2769`, `app/ponto/turnos.py:1526-1544`, `app/ponto/services/fechamento.py:362-381`). A coerência desse sítio exige novo `!`. Seu impacto financeiro específico [nao verificado].
+
+## 22/12 07:52 · sessao 9ed80dbb8e13 · - · - · origem=Ronald (tmux)
+
+**Q3 — vermelho.** A guarda protege somente a comp 09 nas empresas com exportação vigente. Não há guarda para 10 ou 11 (`app/ponto/services/fechamento.py:39-53,1920-1932`). A homologação proíbe o recálculo deliberado (`app/docs/CORTES.md:964`), enquanto eventos continuam autorizados pela lei viva (`app/docs/CORTES.md:779`).
+
+- Cartório diário → nova lavra de ata/veredito → `recalcular_por_evento` → recálculo após commit (`app/config/crons.py:671`, `app/ponto/portas/celula.py:1557-1577`, `app/ponto/services/fechamento.py:2242-2285`).
+- Cron de minuto consome pedidos pendentes de regeneração e recalcula a competência do evento (`app/config/crons.py:429`, `app/chamados/reconciliador.py:1699-1701,1744-1768`).
+- O escritor atualiza mensal e DiaPago (`app/ponto/services/fechamento.py:1371-1453`).
+
+O pouso isolado pode conservar os valores, mas eventos posteriores podem regravá-los. Ocorrência efetiva e pedidos pendentes [nao verificado]. Voltar ao chat para resolver a proibição absoluta de tocar o gravado frente aos caminhos automáticos vigentes. [nao verificado]
+
+## 22/12 07:52 · sessao 6e1265f1204b · - · - · origem=Ronald (tmux)
+
+- O `!` literal autoriza a linha 556. Fatia, ordem e apetite são compatíveis com a obra. `CLAUDE.md:123,193-196,273-283`, `app/docs/BACKLOG.md:1936`.
+- Divergência de portão. Continua exigido DIFF das comps 10, 11 e 12 antes de cada pouso que toque o motor. O novo aval menciona apenas 12. `app/docs/CORTES.md:942`.
+- A L-113 prevalece fora da guarda. Somente 09 está guardada, nas empresas efetivamente exportadas. 10 recalcula pela L-113. O congelamento da 11 está escrito, porém sem guarda no fechamento. `app/docs/LEIS.md:127,160-161`, `app/docs/BACKLOG.md:2180`, `app/docs/CORTES.md:964`, `app/ponto/services/fechamento.py:39-53,744-793`.
+- Volta ao chat a garantia de preservação das comps 10/11 diante da reapuração automática e o portão de DIFF. Inclusão dos afetados da 09 no TXT efetivamente exportado [nao verificado].
 
 ## 22/12 07:50 · sessao 97dd1f1a391b · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · leitura · origem=Code
 
@@ -743,79 +770,4 @@ Exigir pelo POST real a identidade da reutilizada, ausência da marca, erro com 
 
 **Fluxos legítimos:** duplo clique relê as apuráveis sob trava e, estando completo, nunca chega ao escritor (`app/ponto/services/veredito_celula.py:367-399,404-406`). Há testemunhas em `app/ponto/tests/test_veredito_celula.py:51-62` e `app/ponto/tests/test_veredito_view.py:375-377`. Lote elimina datas repetidas e invoca o ato individualmente (`app/ponto/views.py:3612-3614`). Dia vizinho previamente resolvido entra no histórico apurável, inclusive nas partes exteriores à janela (`app/escala/utils.py:1462-1468`). Dependência legítima de retorno reutilizado nesses fluxos [nao verificado].
 
-## 22/12 06:55 · sessao 17c78a85f18a · - · - · origem=Ronald (tmux)
-
-**Alcançável pela porta, inclusive com batida ativa dentro de `reais`.** Três contraprovas por leitura:
-
-1. **Fora de `reais`.** Dia 09/12, escala 00:00–04:00, E ativa em 08/12 às 23:59:30, S em 09/12 às 04:00. A E fica fora da janela do Resolver e dentro dos 60 segundos do escritor. A grade recebe a S, falta E00:00, ensaia essa E e aprova. O escritor devolve E23:59:30. (`app/ponto/services/veredito_celula.py:393-399,442-474`, `app/escala/utils.py:1462-1471,660-704,1870-1872`, `app/ponto/registro_batida.py:185-194`)
-
-2. **Dentro de `reais`, mesmo tipo.** Escala 14:00–18:00, pausa 17:52–17:56, reais manuais E14:00, S17:52, S18:01, célula sem ata anterior. O cadastro permite pausa curta numa jornada de 4h. O dedup da grade esconde S18:01, situada 9 minutos após S17:52. Faltam E17:56 e S18:00. O ensaio cria ambas e o dedup passa a esconder S18:01 atrás da sintética S18:00. O escritor cria E17:56 e reaproveita S18:01. Há diferença de um minuto entre saída ensaiada e real. Se o realizado seguir o turno simples, 236 contra 237 minutos, descontando a mesma pausa cadastrada. (`app/escala/models.py:6-20,594-600,645-663`, `app/escala/utils.py:1471-1484,450-466,660-704`, `app/ponto/turnos.py:1363-1383,1497-1504,723-754`, `app/ponto/registro_batida.py:185-194`)
-
-3. **Dentro de `reais`, outro tipo e instante exato.** Escala noturna 22:00–06:00, pausa 03:00–05:51. Reais manuais E22:00, S03:00, E05:51, E06:00; célula sem ata anterior. A E06:00 desaparece da grade por dedup. Falta S06:00. No ensaio, S sintética precede E real pelo PK negativo. O juiz fecha o turno de D com S06:00, abre outro no D+1 com E06:00. A grade casa os quatro papéis de D e a E restante fica em D+1, sem linha na grade de um dia. O escritor devolve E06:00 pela identidade exata. A saída continua ausente. (`app/escala/utils.py:1462-1484,1757-1765,450-466,524-585,628-659,1986-1993`, `app/ponto/turnos.py:306-316,1363-1383,1424-1427,1497-1504,3156-3159,3225-3235`, `app/ponto/services/simular_dia.py:5-24`, `app/ponto/registro_batida.py:195-201`)
-
-No último exemplo, estima-se por leitura realizado de 309 minutos no ensaio fechado e 300 no turno aberto real, pois `_fim_fechado` encontra a S03:00. A pausa marcada termina depois desse último par fechado. (`app/ponto/turnos.py:592-605,658-663,723-754`). Execuções dos POSTs e efeitos monetários [nao verificado].
-
-A variação do segundo exemplo com S17:59:30 conserva essa S real à frente da sintética S18:00 após o preenchimento da volta. A grade pode ficar perfeita materializando apenas E17:56. A recusa por ausência de criação também recusaria esse caso, cuja legitimidade pela porta precisa ser decidida à luz da lei e do RED. (`app/escala/utils.py:1471-1484`, `app/ponto/services/veredito_celula.py:442-474,499-509`).
-
-Todos os casos foram examinados por leitura. Nenhum arquivo alterado.
-
-## 22/12 06:55 · sessao ae1ce79dfe31 · O121 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED, M152 e suíte | onde: app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:805
-
-**D1–D3.** Dividi o teste em dois casos independentes. [nao verificado]
-
-| Asserções preservadas | Local |
-|---|---|
-| Flip nas duas telas, POST recusado, motivo e foto igual | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:775-803` |
-| Dia completo com status `ok` e Resolver False | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:792-793` |
-| Resolver True, impedimento F1a vazio e veto do Trabalhou | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:819-822` |
-| Botão avulso e seleção de lote ausentes, texto, POST recusado e foto igual | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:825-835` |
-
-**D4.** Pela leitura, a saída faltante gera `FURO_PARCIAL`, cujo veredito `furo` resulta em status `irregular`. O relógio congelado em 30/11 já ultrapassou o fim previsto de 20/11 e sua margem. A competência corrente começa em 21/11, e a fixture não fornece resposta viva, satisfazendo `pode_ultimo_recurso`. Acrescentei a asserção desse campo.
-
-Referências `app/ponto/supra_juiz.py:498-508`, `app/escala/models.py:1770`, `app/ponto/status_dia.py:159-160`, `app/ponto/turnos.py:1966-1998`, `app/ponto/janelas.py:22-45`, `app/colaboradores/services/calendario.py:254,701-702`.
-
-**D5.** Nenhum outro positivo sobre dia completo foi encontrado no diff acumulado t11–t11f. Os outros casos afirmativos usam turno com saída faltante ou fixtures sem marcas. (`app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:751-766`, `app/ponto/tests/test_resolver_f1a.py:835-857`.)
-
-**M152.** Substituir hipoteticamente, em `app/colaboradores/services/calendario.py:226`:
-
-```diff
-                         if veto:
-                             break
--            d['trabalhou_impedimento'] = veto
-+            d['trabalhou_impedimento'] = '' if veto and 'holerite publicado' in veto else veto [nao verificado]
-             if perguntas_por_dia.get(d['data']):
-                 ofertados.append(d)
-     if not ofertados:
-```
-
-A asserção da linha 822 deverá cair. Execução do mutante [nao verificado].
-
-**Verificação estática.** AST e tabela de símbolos conferidos, sem referências globais indefinidas ou nomes locais indefinidos nos dois testes. `git diff --check` passou. Diff com três linhas de contexto conferido, restrito ao arquivo autorizado, com 29 inserções e 9 remoções. [nao verificado]
-
-O segundo vermelho de x_2 corresponde ao tratamento já presente na BASE em `app/ponto/services/veredito_celula.py:248-252,627-635`. Seu resultado com banco permanece [nao verificado].
-
-Suite, RED-CERTO, mutantes e caso de origem [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:775, testemunha=app/colaboradores/services/calendario.py:95, RED=app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:822, quem-mais-le=app/templates/colaboradores/partials/_calendario_grade.html:154-160, juizes novos=0, padrao=Single Source of Truth / Aggregate Root
-
-## 22/12 06:51 · sessao 999dd7b41121 · - · - · origem=Ronald (tmux)
-
-**Sonda x_6 parcialmente correta.** Executa o ensaio real do Resolver e reproduz a precedência dos retornos do escritor sobre o histórico inicial. (`app/ponto/services/veredito_celula.py:393-474`, `app/ponto/registro_batida.py:185-201`)
-
-Há cinco limitações:
-
-- O flip simulado não altera o histórico que a consulta seguinte lê. Pode produzir falsos positivos ou negativos em `reusos`. (`app/ponto/services/veredito_celula.py:489-501`, `app/ponto/services/flip_batida.py:43-54`)
-- Novas batidas simuladas não entram no histórico consultado pelas próximas materializações. (`app/ponto/registro_batida.py:222-226`)
-- `autor=None` seria recusado pelo flip real, e as guardas de competência do escritor são omitidas pela sonda. (`app/ponto/services/flip_batida.py:18-19`, `app/ponto/registro_batida.py:202-210`)
-- `resolve_ensaio=True` significa chegada à recomposição interceptada. A resolução completa e o impacto financeiro permanecem [nao verificado]. (`app/ponto/services/veredito_celula.py:512,525-548`)
-- `ALVO=None` restringe a amostra a ES/ESS/EES, com pausa e botão conhecido. A tela pode retornar oferta desconhecida (`None`) devido a falha de leitura, sem que a sonda a conte entre as exceções. (`app/colaboradores/services/calendario.py:437-439,615-617,696-704,900-901`)
-
-Para medir corretamente, atualizar em memória as batidas após cada flip e criação fictícia, respeitar a ordem por timestamp da consulta e contar pares distintos colaborador/dia por retorno ativo ou retratado. (`app/ponto/models.py:110-111`, `app/ponto/registro_batida.py:185-226`) Se executar sobre a futura guarda, a nova fictícia precisa de `criada_neste_toque=True`. (`app/ponto/registro_batida.py:226`)
-
-Zero na sonda atual não excluiria a classe. Os números da coorte original e os reusos ativos ainda estão [nao verificado]. O limite superior de retratadas fornecido em x_7 não equivale a reusos efetivamente alcançados.
-
-A parte cron usa a mesma janela do comando quando há empresas ativas, mas mede propostas. Escritas efetivas passam ainda pelas guardas do flip. (`app/ponto/management/commands/flip_automatico.py:24-33,64-85`) O antes/depois requer as duas versões sobre as mesmas chaves da mesma sombra [nao verificado].
-
-_6446 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6449 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
