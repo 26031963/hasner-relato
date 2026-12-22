@@ -1,7 +1,450 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 06:01** · publicado em **22/12/2026 06:01** (UTC-3)
+> Ultima resposta processada: **22/12/2026 06:08** · publicado em **22/12/2026 06:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 06:08 · sessao 7afddd574da7 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda na sombra do dia e conferir o aval | onde: app/ponto/services/declarar_dia.py:126
+
+```python
+import io
+import logging
+import re
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from unittest.mock import patch
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from chamados.juizes import pergunta_viva, pergunta_respondida
+from chamados.models import PerguntaDisputa, DecisaoPergunta
+from chamados.services.validacao import (
+    _e_aceite_de_folga,
+    _resposta_de_hora,
+)
+from colaboradores.models import Empresa
+from core.observ import engolidos
+from escala.servico_jornada import escala_vigente
+from ponto.janelas import janela_fechamento
+from ponto.models import Ausencia
+from ponto.precedencia import ROTULOS
+from ponto.services.declarar_dia import (
+    checar_declaracao,
+    o_dia_ja_e_folga,
+)
+from ponto.services.veredito_celula import _perguntas_do_dia
+
+ANO = 2026
+MESES = (11, 12)
+EMPRESAS_AVAL = {2, 3, 4}
+FALHA = object()
+erros = []
+
+
+def erro(etapa, pk, dia, classe):
+    erros.append(classe)
+    print('ERRO', etapa, pk, dia or '-', classe)
+
+
+def caso(etapa, pk, dia, fn):
+    internas = []
+    saida = io.StringIO()
+    antes = engolidos()['total']
+
+    # Preserva a classe da excecao interna sem expor mensagem ou traceback.
+    def capturar(logger, registro):
+        if registro.exc_info and registro.exc_info[0]:
+            internas.append(registro.exc_info[0].__name__)
+        elif registro.levelno >= logging.ERROR:
+            internas.append('RegistroErroSemExcecao')
+
+    resultado = FALHA
+    try:
+        with redirect_stdout(saida), redirect_stderr(saida), \
+                patch.object(logging.Logger, 'handle', capturar), \
+                transaction.atomic():
+            resultado = fn()
+    except Exception as exc:
+        erro(etapa, pk, dia, type(exc).__name__)
+
+    faltantes = engolidos()['total'] - antes - len(internas)
+    internas.extend(['EngolidoSemClasse'] * max(0, faltantes))
+
+    if saida.getvalue():
+        internas.append('SaidaInternaSuprimida')
+
+    for classe in internas:
+        erro(etapa, pk, dia, classe)
+
+    return FALHA if internas else resultado
+
+
+def respondida(p):
+    return pergunta_respondida(DecisaoPergunta.composta(p))
+
+
+def medidas(linhas):
+    # Linha: (id pergunta, id pessoa, data).
+    return (
+        len(linhas),
+        len({cid for _, cid, _ in linhas}),
+        len({(cid, dia) for _, cid, dia in linhas}),
+    )
+
+
+def placar(rotulo, escopo, linhas):
+    n, pessoas, dias = medidas(linhas)
+    print(rotulo, *escopo, 'perg', n, 'pessoas', pessoas, 'dias', dias)
+
+
+def normalizar(texto, nome=''):
+    if nome and texto.startswith(nome):
+        texto = '<pessoa>' + texto[len(nome):]
+    texto = re.sub(
+        r'\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}(?:/\d{2,4})?',
+        '<data>', texto,
+    )
+    texto = re.sub(r'\d+', '#', texto)
+    return ' '.join(texto.casefold().split())
+
+
+def rotulo_motivo(texto):
+    fixos = {
+        'sem vinculo de escala nesse dia': 'SEM_VINCULO',
+        'ja e folga': 'JA_FOLGA',
+        'dia gerido por calendario; edite o calendario': 'CALENDARIO',
+        'o dia ainda nao aconteceu': 'DIA_FUTURO',
+    }
+    if texto in fixos:
+        return fixos[texto]
+    if texto.startswith('dia de <data> -- mais de # dias atras'):
+        return 'ANTIGUIDADE'
+    if 'viola o minimo legal' in texto:
+        return 'PISO_INTERVALO'
+    if texto.startswith('<pessoa> ja tem folga lancada em '):
+        return 'PRECEDENCIA_FOLGA'
+
+    for codigo, titulo in (*Ausencia.TIPO_CHOICES, *ROTULOS.items()):
+        prefixo = '<pessoa> ja tem ' + normalizar(titulo) + ' lancado em '
+        if texto.startswith(prefixo):
+            return 'PRECEDENCIA_' + codigo
+
+    return 'OUTRO'
+
+
+def classe_irma(p, hoje):
+    if not pergunta_viva(p, hoje=hoje):
+        return None
+    if not respondida(p):
+        return 'sem'
+    if _e_aceite_de_folga(p):
+        return 'folga'
+    if _resposta_de_hora(p):
+        return 'hora'
+    return 'outra'
+
+
+def previa(colab, dia):
+    r = checar_declaracao(
+        colaborador=colab, dias=[dia], tipo='folga',
+    )
+    if r['erros']:
+        raise ValueError('ChecarDeclaracaoErros')
+
+    if r['aceitos'] == [dia] and not r['recusados'] and r['ok']:
+        return 'ACEITA', None
+
+    if not r['aceitos'] and len(r['recusados']) == 1:
+        data, motivo = r['recusados'][0]
+        if data == dia and motivo and not r['ok']:
+            return 'RECUSA', normalizar(motivo, colab.nome)
+
+    raise ValueError('RetornoChecarInconsistente')
+
+
+def escala_infratora(colab, dia):
+    ec = escala_vigente(colab, dia)
+    if ec is None:
+        return None
+
+    violacoes = list(ec.tipo_escala.violacoes_intervalo_piso_legal())
+    if violacoes:
+        return ec.tipo_escala_id
+    return None
+
+
+def medir():
+    hoje = timezone.localdate()
+    empresas = list(
+        Empresa.objects.filter(ativa=True, em_rollout=True).order_by('pk')
+    )
+    print('DATA', hoje)
+    print('EMPRESAS', len(empresas))
+
+    a = defaultdict(list)
+    d = defaultdict(list)
+    dias_a = defaultdict(list)
+    a_sem_respondida = 0
+
+    for empresa in empresas:
+        for mes in MESES:
+            eid = empresa.pk
+            janela = caso(
+                'JANELA', eid, None,
+                lambda: janela_fechamento(mes, ANO, empresa),
+            )
+            if janela is FALHA:
+                continue
+
+            ini, fim = janela
+            print('JANELA', eid, mes, ini, fim)
+
+            perguntas = caso(
+                'UNIVERSO', eid, ini,
+                lambda: list(
+                    PerguntaDisputa.objects.filter(
+                        disputa__colaborador__empresa_id=eid,
+                        conversa=False,
+                        data_evento__range=(ini, fim),
+                    ).select_related(
+                        'disputa__colaborador__empresa',
+                        'disputa__chamado',
+                        'celula',
+                        'chamado_destino',
+                    ).prefetch_related('decisoes').order_by('pk')
+                ),
+            )
+            if perguntas is FALHA:
+                continue
+
+            for p in perguntas:
+                dia = p.data_evento
+                cid = p.disputa.colaborador_id
+
+                try:
+                    folga = _e_aceite_de_folga(p)
+                    carimbo = (
+                        p.via_resolucao == PerguntaDisputa.VIA_ADMIN_DECIDIU
+                        and p.materializada_em is not None
+                    )
+                except Exception as exc:
+                    erro('CANDIDATA', p.pk, dia, type(exc).__name__)
+                    continue
+
+                if not (folga or carimbo):
+                    continue
+
+                viva = caso(
+                    'VIVA', p.pk, dia,
+                    lambda: pergunta_viva(p, hoje=hoje),
+                )
+                if viva is FALHA or not viva:
+                    continue
+
+                respondeu = caso(
+                    'RESPONDIDA', p.pk, dia, lambda: respondida(p),
+                )
+                linha = (p.pk, cid, dia)
+
+                if folga:
+                    a[eid, mes].append(linha)
+                    dias_a[eid, mes, cid, dia].append((p, respondeu))
+                    if respondeu is False:
+                        a_sem_respondida += 1
+
+                if carimbo and respondeu is True:
+                    d[eid, mes].append(linha)
+
+            placar('A_EMP', (eid, mes), a[eid, mes])
+
+    a_total = []
+    d_total = []
+
+    for mes in MESES:
+        am = [r for (_, m), ls in a.items() if m == mes for r in ls]
+        dm = [r for (_, m), ls in d.items() if m == mes for r in ls]
+        placar('A_COMP', (mes,), am)
+        placar('D_COMP', (mes,), dm)
+        a_total.extend(am)
+        d_total.extend(dm)
+
+    placar('A_TOTAL', (), a_total)
+    placar('D_TOTAL', (), d_total)
+    print('A_SEM_RESPONDIDA', a_sem_respondida)
+
+    # Aval fornecido: x_2_aval.txt:2. Recontagem [nao verificado].
+    aval = [
+        r for (eid, mes), ls in a.items()
+        if mes == 12 and eid in EMPRESAS_AVAL
+        for r in ls
+    ]
+    n, pessoas, dias = medidas(aval)
+    print('AVAL_BASE', 12, 'perg', 291, 'pessoas', 51)
+    print('AVAL_SOMBRA', 12, 'perg', n, 'pessoas', pessoas, 'dias', dias)
+    print('AVAL_DELTA', 'perg', n - 291, 'pessoas', pessoas - 51)
+    print('AVAL_EMPRESAS_PRESENTES',
+          len(EMPRESAS_AVAL & {e.pk for e in empresas}))
+
+    hist = Counter()
+    pessoas_com_irma = set()
+    c = Counter()
+    motivos = Counter()
+    motivos_perg = Counter()
+    escala_linhas = []
+    escala_aval = []
+    piso_recusado = []
+
+    for (eid, mes, cid, dia), alvos in sorted(dias_a.items()):
+        colab = alvos[0][0].disputa.colaborador
+        linhas_dia = [(p.pk, cid, dia) for p, _ in alvos]
+        n_a = len(alvos)
+
+        # Um aceite representativo por dia. As demais respostas de A
+        # continuam no universo de irmas.
+        principal = min(
+            alvos,
+            key=lambda item: (item[1] is not True, item[0].pk),
+        )[0]
+
+        irmas = caso(
+            'B_GRUPO', cid, dia,
+            lambda: list(_perguntas_do_dia(colab, dia).order_by('pk')),
+        )
+        if irmas is not FALHA:
+            ids_grupo = {p.pk for p in irmas}
+            for p, _ in alvos:
+                if p.pk not in ids_grupo:
+                    erro('B_GRUPO', p.pk, dia, 'PerguntaAusente')
+
+            cont = Counter()
+            for p in irmas:
+                if p.pk == principal.pk:
+                    continue
+                classe = caso(
+                    'B_IRMA', p.pk, dia,
+                    lambda: classe_irma(p, hoje),
+                )
+                if classe is not FALHA and classe is not None:
+                    cont[classe] += 1
+
+            n_resp = cont['folga'] + cont['hora'] + cont['outra']
+            hist[n_resp] += 1
+            if n_resp:
+                pessoas_com_irma.add(cid)
+
+            print('B_DIA', eid, mes, cid, dia,
+                  'folga', cont['folga'], 'hora', cont['hora'],
+                  'outra', cont['outra'], 'sem', cont['sem'])
+
+        pre = caso('C_CHECAR', cid, dia, lambda: previa(colab, dia))
+        estado = 'ERRO'
+
+        if pre is not FALHA:
+            estado, motivo = pre
+            c[estado] += 1
+            c[estado + '_PERG'] += n_a
+
+            if motivo is not None:
+                rotulo = rotulo_motivo(motivo)
+                motivos[rotulo, motivo] += 1
+                motivos_perg[rotulo, motivo] += n_a
+
+                if rotulo == 'OUTRO':
+                    erro('C_MOTIVO', cid, dia, 'MotivoNaoMapeado')
+                if rotulo == 'PISO_INTERVALO':
+                    piso_recusado.extend(linhas_dia)
+                    print('C_RECUSA_PISO', eid, mes, cid, dia, n_a)
+
+        ja = caso(
+            'C_JA_FOLGA', cid, dia,
+            lambda: o_dia_ja_e_folga(colab, dia),
+        )
+        if ja is True:
+            c['JA_FOLGA'] += 1
+            c['JA_FOLGA_PERG'] += n_a
+
+        tipo = caso(
+            'C_ESCALA', cid, dia,
+            lambda: escala_infratora(colab, dia),
+        )
+        if tipo is not FALHA and tipo is not None:
+            escala_linhas.extend(linhas_dia)
+            if mes == 12 and eid in EMPRESAS_AVAL:
+                escala_aval.extend(linhas_dia)
+
+            print('C_ESCALA_VIOLADA', eid, mes, cid, dia,
+                  'tipo', tipo, 'checar', estado, 'perg', n_a)
+
+    print('B_RESPONDIDAS',
+          'dias', sum(n for k, n in hist.items() if k),
+          'pessoas', len(pessoas_com_irma))
+
+    for n_irmas, n_dias in sorted(hist.items()):
+        print('B_DIST', n_irmas, n_dias)
+
+    for chave in ('ACEITA', 'RECUSA', 'JA_FOLGA'):
+        print('C', chave, 'dias', c[chave],
+              'perg', c[chave + '_PERG'])
+
+    # Agrupa pela mensagem normalizada em memoria.
+    # Exporta somente rotulo controlado, id do grupo e contagens.
+    for grupo, chave in enumerate(sorted(motivos), 1):
+        rotulo, _ = chave
+        print('C_MOTIVO', grupo, rotulo,
+              'dias', motivos[chave],
+              'perg', motivos_perg[chave])
+
+    placar('C_RECUSA_PISO_TOTAL', (), piso_recusado)
+    placar('C_ESCALA_TOTAL', (), escala_linhas)
+    placar('C_ESCALA_AVAL', (12,), escala_aval)
+
+    if timezone.localdate() != hoje:
+        erro('HORIZONTE', 0, hoje, 'MudancaDeDia')
+
+
+try:
+    if (
+        not getattr(settings, 'HASNER_SOMBRA', False)
+        or connection.settings_dict['NAME'] != 'sombra'
+        or connection.settings_dict['HOST'] != 'sombra_db'
+        or connection.in_atomic_block
+    ):
+        raise RuntimeError('GuardaSombra')
+
+    with schema_context('juliani'), transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute(
+                'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY'
+            )
+            cursor.execute('SELECT current_database(), current_schema()')
+            if cursor.fetchone() != ('sombra', 'juliani'):
+                raise RuntimeError('GuardaBancoSchema')
+
+        medir()
+        transaction.set_rollback(True)
+
+except Exception as exc:
+    erro('UNIVERSO', 0, None, type(exc).__name__)
+
+print('ERROS', len(erros))
+if not erros:
+    print('FIM_OK')
+```
+
+- Universo e janela — `app/colaboradores/models.py:40`, `app/ponto/janelas.py:66`.
+- Vida, resposta e leitura composta — `app/chamados/juizes.py:936`, `app/chamados/juizes.py:1745`, `app/chamados/models.py:5150`.
+- Folga e hora — `app/chamados/services/validacao.py:509`, `app/chamados/services/validacao.py:196`.
+- Agrupador das irmãs — `app/ponto/services/veredito_celula.py:161`.
+- Dry-run e folga preexistente — `app/ponto/services/declarar_dia.py:126`, `app/ponto/services/declarar_dia.py:78`.
+- Escala vigente e violações — `app/escala/servico_jornada.py:15`, `app/escala/models.py:830`.
+- **Achado C:** a recusa por intervalo irregular citada no backlog pertence à edição do template. `C_ESCALA_AVAL` mede o passivo de cadastro. A recusa efetiva pelo aceite O199 permanece [nao verificado]. `app/chamados/services/limbo_folgas.py:66-91`, `app/docs/BACKLOG.md:2993`.
+- Motivos e exceções internas — `app/ponto/precedencia.py:514`, `app/core/observ.py:60-83`.
+- Travas de sombra — `app/config/settings/sombra.py:47-60`, `bin/sombra.sh:257`.
+- Conteúdo de `r.md` entregue aqui conforme a restrição de somente leitura. Execução e contagens [nao verificado].
 
 ## 22/12 06:01 · sessao fa8113f33d17 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · leitura · origem=Code
 
@@ -1986,32 +2429,4 @@ for caso, valor in (
 
 [truncado em 20000 de 22933 caracteres]
 
-## 22/12 05:06 · sessao 8c75b576f556 · PORTA-MEDE-A-QUE-VAI-SAIR · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar BASE, K4 e K9 | onde: app/folha/tests/test_porta_sem_beco.py:402
-
-### Entrega
-
-- **K4:** teste acrescentado para exigir anterior PRONTA, corrente FALHA, rc 2 e resumo exclusivamente em 12/2026. `app/folha/tests/test_porta_sem_beco.py:402`
-- **K9:** teste acrescentado para exigir universos 12 em novembro (7+5) e 9 em dezembro (3+6). `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:299`
-
-Os hashes originais dos dois arquivos conferem após retirar exclusivamente os testes acrescentados. As asserções existentes foram preservadas. [nao verificado]
-
-### RED esperado
-
-- **K4:** substituir `falharam.append(tripla)` por `falharam.append((emp.pk, *competencias[0]))`. Falha esperada na asserção da linha 423, pois o resumo publica `empN 11/2026` quando exige `empN 12/2026`. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:285`
-- **K9:** substituir `+= v` por `= v`. Falha esperada na asserção da linha 312, com totais publicados 5 e 6 diante dos esperados 12 e 9. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:297`
-
-Mensagens efetivas dos dois REDs [nao verificado].
-
-### Execução
-
-- Sintaxe e conferência de alterações exclusivamente aditivas passaram.
-- K9 bloqueado no import com `ModuleNotFoundError: No module named 'django.test'`. `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:19`
-- Ruff indisponível. BASE dinâmica, K4, mutantes e suíte inteira [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:285, testemunha=app/folha/porta_export.py:1243, RED=K4/K9 [nao verificado], quem-mais-le=app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:380, juizes novos=0, padrao=selo (app/docs/GLOSSARIO.md:15)
-
-Nenhum commit realizado. Certificação pendente pelo Code. [nao verificado]
-
-_6416 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6417 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
