@@ -609,6 +609,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `TEMPO-NAO-PARA-O-CB1-2212-0200` (substituido inteiro pelo `TEMPO-NAO-PARA-O-CB1-V2-2212-0205`)
 - `TEMPO-NAO-PARA-O-CB1-V2-2212-0205` (corte de 22/12, conduta: na bateria host_cb1c, queda por tempo relanca sozinha com a VM vazia, conferida depois da trava; selo vermelho para; 3 quedas do mesmo selo = PAREI !; a 2a queda do cb1 deixa de abrir o tempo 3; sem lei nova)
 - `PORTA-MEDE-O-MES-QUE-FECHA-2212-0230` (corte de 22/12, obra PORTA-MEDE-A-QUE-VAI-SAIR: o cron da manha mede tambem a competencia anterior ate a empresa ter TXT vigente dela; cartao x TXT uma vez por competencia; sem lei nova)
+- `PROVA-POR-ENTRADA-2112-0845` (corte de 21/12, obra ESMERIL-DA-FABRICA: na volta do meio, com as entradas do selo do censo iguais as da main certificada, os 168 mutantes valem pela prova dela; pre-opus e pouso rodam tudo; substitui o `CENSO-420-JA-2112-0750`; sem lei nova)
 - `GERAR-TXT-NAO-FECHA-2112-1140` (corte de 21/12 com ! so do gravado da pessoa que o ato do admin tocar em mes com TXT gerado e nao trancado, fatia da O121: gerar TXT nao fecha nada para o admin; aplica O100, O44 grupo C e L-113, sem lei nova)
 - `CODEX-SO-CONSTROI-2212-0750` (substituido inteiro pelo `CODEX-SO-CONSTROI-V2-2212-0800`)
 - `CODEX-SO-CONSTROI-V2-2212-0800` (corte de 22/12, conduta com prazo ate 26/12 18:58: o Codex fica com o que alimenta portao; leitura que nao alimenta portao vai ao opus verificador, ate 5 de uma vez; emenda o `QUEIMA-OPUS-2212-0140`; sem lei nova)
