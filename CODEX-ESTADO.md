@@ -1,7 +1,458 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 23:33** · publicado em **21/12/2026 23:33** (UTC-3)
+> Ultima resposta processada: **21/12/2026 23:35** · publicado em **21/12/2026 23:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 23:35 · sessao 8255596a55ec · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado 4 | proximo: executar sonda na comp 11/2026 | onde: app/ponto/motor_calculo_v2.py:2019-2055
+
+A sonda compara a contribuição diária gravada ao TXT, confere sua soma contra o mensal e resolve os códigos das rubricas pelo cadastro de cada empresa. (`app/ponto/services/dia_pago.py:635-653`; `app/folha/export.py:437-462,1154-1161`)
+
+A diferença é **lançado − devido**. Quantidades em produção [nao verificado].
+
+```python
+import logging
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+from unittest.mock import patch
+from django.db import connection, transaction
+from django.utils import timezone
+from core.constants import isento_ponto
+from core.feriados import feriados_do_colab
+from escala.alimentacao import folgas_do_periodo
+from escala.utils import minutos_previstos_do_dia, intervalo_declarado_do_dia
+from folha.export import _rubricas_map
+from ponto.janelas import janela_fechamento
+from ponto.juiz_batida import intervalo_cadastrado, periodos_do_dia
+from ponto.calculador.periodo import Regua
+from ponto.models import DiaPago, FechamentoMensal
+from ponto.motor_calculo_v2 import (get_motor, MotorComercial, Motor12x36,
+    Motor12x36ComEscala, TOLERANCIA_INTRA_MIN, TOLERANCIA_HE_MIN_DIA)
+from ponto.turnos import CargaDaJanela, intervalos_do_turno, pausas_abaixo_do_piso, _pks_do_turno
+PARTE, PARTES = 1, 1
+DATA_LAVRA, EPS = date(2026, 12, 21), 0.000001
+DEFEITOS = ("F06", "G03", "G04", "Q06")
+EVENTOS = ("hora_extra_diurna", "hora_extra_100_diurna", "intrajornada_diurna")
+CAMPOS = ("horas_extras_50", "horas_extras_100", "horas_intra_indenizada")
+avaliados, candidatos, duvidas = Counter(), Counter(), Counter()
+pessoas, dias, saldos = defaultdict(set), Counter(), Counter()
+class Duvida(Exception): pass
+def minentre(a, b): return (b - a).total_seconds() / 60
+def minuto(t): return timezone.localtime(t).replace(second=0, microsecond=0)
+def igual(a, b): return abs(a-b) < EPS
+def carimbo(t): return t is not None and timezone.localdate(t) == DATA_LAVRA
+def he(t, limite):
+    h = max(0, t-limite)
+    h = h if h > TOLERANCIA_HE_MIN_DIA else 0
+    return min(h, 120), max(0, h-120)
+def log_seguro(logger, registro):
+    if registro.levelno >= logging.ERROR: raise RuntimeError("log_interno")
+def avaliar(c, d, carga, cels, ecs, folgas, feriados, ts, pks, dp):
+    if not ts and not pks: return []
+    if not ts or any(t.entrada is None for t in ts): raise Duvida("sem_par")
+    if any(t.aberto or t.saida is None for t in ts): raise Duvida("aberto")
+    if len(ts) != 1: raise Duvida("partido")
+    t = ts[0]
+    # Autoridade das batidas: ponto/turnos.py:485-548,2160,3342-3390.
+    its = intervalos_do_turno(t)
+    if set(pks) != set(_pks_do_turno(t)) or len(pks) != 2+2*len(its):
+        raise Duvida("sem_par")
+    if pausas_abaixo_do_piso(t): raise Duvida("pausa_abaixo_piso")
+    cel, ec = carga.celula(c.pk, d), carga.vinculo(c, d)
+    if not cel or not ec or not (cel.dna or {}).get("marcos"): raise Duvida("cadastro")
+    te = ec.tipo_escala
+    # Ata e DNA: ponto/juiz_batida.py:225,344-442; escala/models.py:1245-1355.
+    ata = periodos_do_dia(cel, te)
+    e, s = t.entrada.timestamp, t.saida.timestamp
+    if not ata["desalinhado"]:
+        if ata["em_aberto"]: raise Duvida("aberto")
+        if (minuto(e), minuto(s)) != (minuto(ata["entrada"]), minuto(ata["saida"])):
+            raise Duvida("ata_divergente")
+        if {(minuto(a), minuto(b)) for a,b in its} != set(ata["intervalo"]["pausas"]):
+            raise Duvida("ata_divergente")
+    fixas = ec.pausas_do_dia(d, celulas=cels)
+    modo = cel.dna.get("intervalo_livre")
+    if not fixas and modo is None: raise Duvida("modo_indeterminado")
+    duracao = modo is True and not fixas
+    cad, _ = intervalo_cadastrado(te, d, cadastro=True, pausas=None if duracao else fixas)
+    # Previsto e pausa devida: escala/utils.py:2395-2485;
+    # ponto/calculador/periodo.py:185-208; juiz_batida.py:136-157.
+    prev = minutos_previstos_do_dia(c, d, celulas=cels, folgas=folgas, escalas=ecs)
+    if not prev: raise Duvida("folga_ou_sem_previsto")
+    bruto = minentre(e, s)
+    gozo = sum(minentre(a,b) for a,b in its)
+    trab = bruto-gozo
+    devido = Regua(previsto_min=prev, intra_cadastrada_min=cad).minimo_de_intervalo(bruto)
+    supr = max(0, devido-gozo)
+    marca = bool(te.intervalo_indenizavel)  # escala/models.py:107
+    if marca and len(fixas) == 2 and not its and bruto > 360: defeito = "F06"
+    elif its and 0 < supr <= TOLERANCIA_INTRA_MIN: defeito = "G04" if marca else "G03"
+    elif marca and duracao and cad == 15 and not its and 240 < bruto <= 360 and 240 < prev <= 360:
+        defeito = "Q06"
+    else: return []
+    motor = type(get_motor(te))  # motor_calculo_v2.py:4008-4088
+    emp = c.empresa
+    if (motor not in (Motor12x36, Motor12x36ComEscala, MotorComercial) or d in feriados
+        or (emp.janela_he_ativa and emp.janela_he_desde and d >= emp.janela_he_desde)):
+        raise Duvida("fora_matriz_ordinaria")
+    if dp is None or not igual(dp.horas_trabalhadas*60, trab):
+        raise Duvida("lavra_ou_geometria_divergente")
+    lanc = [getattr(dp, campo)*60 for campo in CAMPOS]
+    if dp.horas_extras_100_feriado: raise Duvida("feriado_gravado")
+    fixo = cad if fixas else 0
+    primeira = intervalo_declarado_do_dia(c, d, celulas=cels, folgas=folgas, escalas=ecs)
+    # Matriz F06: devolver TODAS as pausas retiradas do previsto.
+    # G03/G04/Q06: indenizar devido-gozo, sem tolerancia (LEIS.md:79-82).
+    corretas = he(trab, prev + min(supr, fixo))
+    if defeito == "F06":
+        if not igual(lanc[2], supr): raise Duvida("intra_divergente")
+        hi, hf, _, _ = ec.marcos_do_dia(d, celulas=cels)
+        if minuto(e).date() != d or (motor is MotorComercial and hf <= hi):
+            raise Duvida("limite_fora_matriz")
+        base = prev + fixo-primeira if motor is MotorComercial else prev
+        antigas = he(trab, base + min(supr, primeira))
+        if not any(all(igual(a,b) for a,b in zip(lanc[:2], v)) for v in (antigas, corretas)):
+            raise Duvida("he_sem_assinatura")
+        valores = list(zip(EVENTOS[:2], lanc[:2], corretas))
+    else:
+        if defeito != "Q06" and (bruto <= 360 or motor is MotorComercial and trab <= 360):
+            raise Duvida("outra_porta_intra")
+        if not (igual(lanc[2], 0) or igual(lanc[2], supr)):
+            raise Duvida("intra_sem_assinatura")
+        valores = [(EVENTOS[2], lanc[2], supr)]
+    candidatos[defeito] += 1
+    return [(defeito, ev, a, b) for ev,a,b in valores if not igual(a,b)]
+
+with patch.object(logging.Logger, "callHandlers", log_seguro), transaction.atomic(durable=True):
+    with connection.cursor() as cur:
+        cur.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+    frota = [(f, *janela_fechamento(11, 2026, f.colaborador.empresa))
+             for f in FechamentoMensal.objects.filter(ano=2026, mes=11)
+             .select_related("colaborador__empresa").order_by("colaborador_id")]
+    parte = frota[PARTE-1::PARTES]
+    print("UNIVERSO", len(frota), sum((z-a).days+1 for _,a,z in frota),
+          "PARTE", PARTE, PARTES, len(parte), sum((z-a).days+1 for _,a,z in parte))
+    for f, ini, fim in parte:
+        c, feitos, erros = f.colaborador, 0, 0
+        try:
+            with transaction.atomic():
+                rows = list(DiaPago.objects.filter(colaborador=c, ano=2026, mes=11, versao="motor"))
+                if not rows or not carimbo(f.derivado_em) or any(not carimbo(r.lavrado_em) or r.evento_origem!="recalcular_fechamento_mes" for r in rows):
+                    raise Duvida("lavra_21_12")
+                if any(abs(sum(getattr(r,k) for r in rows)-float(getattr(f,k))) > .005000001 for k in CAMPOS):
+                    raise Duvida("mensal_diverge")
+                if isento_ponto(c): raise Duvida("isento")
+                dp = {r.data:r for r in rows if r.tipo == DiaPago.TIPO_DIA}
+                carga = CargaDaJanela([c], ini, fim)
+                ecs, cels = carga.vinculos_de(c.pk), carga.celulas_de(c.pk, ini, fim)
+                folgas = folgas_do_periodo([ec.pk for ec in ecs], ini, fim)
+                feriados = feriados_do_colab(c, ini, fim, vinculos=ecs, celulas=cels)
+                turnos, marcas = defaultdict(list), defaultdict(list)
+                for t in carga.turnos(c): turnos[t.data_turno].append(t)
+                for pk,d in carga.dia_das_batidas(c).items(): marcas[d].append(pk)
+                rubricas = _rubricas_map(c.empresa)
+                for i in range((fim-ini).days+1):
+                    d = ini + timedelta(days=i)
+                    try:
+                        ach = avaliar(c,d,carga,cels,ecs,folgas,feriados,turnos[d],marcas[d],dp.get(d))
+                        if any(ev not in rubricas or rubricas[ev].tipo!="horas" for _,ev,_,_ in ach): raise Duvida("rubrica")
+                        avaliados.update(DEFEITOS)
+                        for def_,ev,a,b in ach:
+                            cod = rubricas[ev].codigo_fopag.zfill(4)
+                            print(c.pk,d,def_,cod,round(a,4),round(b,4),f"{a-b:+.4f}")
+                            pessoas[def_].add(c.pk)
+                            saldos[def_,cod,"mais" if a>b else "menos"] += a-b
+                        dias.update({x[0] for x in ach})
+                    except Duvida as exc: duvidas[str(exc)] += 1
+                    feitos += 1
+        except Duvida as exc: duvidas[str(exc)] += (fim-ini).days+1-feitos
+        except Exception:
+            erros += 1
+            duvidas["erro"] += (fim-ini).days+1-feitos
+        print("ERROS", c.pk, erros)
+for def_ in DEFEITOS:
+    print("RESULTADO", def_, "avaliados", avaliados[def_], "candidatos", candidatos[def_],
+          "pessoas", len(pessoas[def_]), "dias", dias[def_],
+          "minutos", {f"{cod}/{s}":round(v,4) for (dd,cod,s),v in saldos.items() if dd==def_})
+print("DUVIDAS", dict(duvidas))
+print("RESULTADO UNIAO", len(set().union(*pessoas.values())))
+```
+
+**Alcance.** F06 mede HE50 e HE100. G03, G04 e Q06 medem a intrajornada indenizada. Eventuais repercussões adicionais de G03/G04 sobre HE, efeitos no banco de horas e a elegibilidade final ao TXT ficam [nao verificado].
+
+Dias abertos, sem par, partidos, com geometria divergente ou fora das condições ordinárias da matriz entram em `DUVIDAS`. (`app/ponto/turnos.py:43,485-548`; `app/ponto/motor_calculo_v2.py:3122-3225,3581-3612`)
+
+Execução, duração e disponibilidade histórica dos cadastros [nao verificado]. Se necessário, usar `PARTES=10`, variando `PARTE` de 1 a 10. As pessoas são distribuídas em partes disjuntas.
+
+## 21/12 23:35 · sessao 806ccffb0429 · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir o Resolver e ampliar ARQUIVOS para a Central | onde: app/chamados/services/fio.py:463
+
+## D12 — Resolver
+
+Migrados os cinco atos avulsos restantes.
+
+- Corrigir horário — `app/chamados/services/acoes_disputa.py:464`.
+- Devolver horário — `app/ponto/services/veredito_celula.py:323`.
+- Encerrar silêncio — `app/ponto/services/veredito_celula.py:315`.
+- Aprovar justificativa — `app/ponto/services/justificativa.py:377`.
+- Materializar saída retroativa — `app/ponto/services/justificativa.py:714`.
+
+Os atos consultam a composição dos três fechos e utilizam a relavra existente da célula e do mensal. A saída overnight também consulta a competência do instante físico. `app/ponto/services/veredito_celula.py:269`, `:275`, `app/ponto/services/justificativa.py:379`, `:716`.
+
+## RED e contraexemplos
+
+Cinco testes novos executados em memória contra a base. Todos falharam por asserção, inclusive pela recusa indevida **Competência do dia do turno entregue**. `app/ponto/tests/test_resolver_f1a.py:420`, `:423`, `:426`, `:455`, `:475`.
+
+- Recorte final sem banco: 134 testes passaram. [nao verificado]
+- Doze mutantes novos executados em memória, todos com falhas de asserção.
+- Certificação RED-CERTO pelo Code, suíte integrada, gravado real e sombra dos 959 dias permanecem [nao verificado]. [nao verificado]
+
+O selo de origem permanece em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:134`.
+
+## Portas pendentes
+
+Parei na fronteira da Central. A oferta do fio consulta a testemunha sem declarar o contexto humano, em arquivo fora de ARQUIVOS. `app/chamados/services/fio.py:463`.
+
+- Central, inclusive aceite avulso de folga. `app/chamados/services/acoes_disputa.py:19`.
+- Vínculo. `app/colaboradores/services/vinculo.py:199`.
+- Revisão de par relâmpago. `app/ponto/services/par_relampago_na_lista.py:323`.
+- Cobrança humana. `app/chamados/services/cobrar_dia.py:16`.
+
+A oferta existente do Resolver continua sendo a validação de horário. As outras cinco ações possuem entrada POST no despachante. `app/templates/ponto/partials/_veredito_dia.html:14`, `app/ponto/views.py:3596`.
+
+As entradas próprias de aprovação de justificativa e saída retroativa ainda precisam de migração integral, incluindo sua oferta. `app/ponto/views.py:1918`, `:3367`, `app/templates/ponto/partials/painel_justificativa.html:51`.
+
+D9 e D10 conservados. `app/ponto/portas/celula.py:862`, `:1157`, `app/escala/folgas.py:473`.
+
+## Recorte para o Code
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python manage.py test \
+  ponto.tests.test_o121_gerar_txt_nao_fecha \
+  ponto.tests.test_resolver_f1a \
+  ponto.tests.test_resolver_f1a_grade \
+  ponto.tests.test_resolver_passa_na_frente \
+  ponto.tests.test_justificativa_caracterizacao \
+  ponto.tests.test_justificativa_encerra_origem \
+  ponto.tests.test_materializar_saida_caracterizacao \
+  ponto.tests.test_site_saida_retroativa_chokepoint \
+  ponto.tests.test_f9a2_erro_pos_escrita \
+  ponto.tests.test_declarar_dia \
+  core.tests.test_ia_declarar_dia \
+  ponto.tests.test_o198_falta_em_dia_sem_jornada \
+  chamados.tests.test_o199_aceite_de_folga_decide_o_dia \
+  ponto.tests.test_kaua_feriado_pela_tela \
+  ponto.tests.test_contract_no_batida_date \
+  core.tests.test_medida_turno_do_par \
+  chamados.tests.test_e3_c8b_sem_banco \
+  ponto.tests.test_cadastro_futuro_sem_banco \
+  chamados.tests.test_bug_par_sem_banco \
+  ponto.tests.test_saida_noturna_c48_sem_banco \
+  chamados.tests.test_fio_k6_sem_banco
+```
+
+LEI-AKITA: origem=app/ponto/services/veredito_celula.py:269, testemunha=app/ponto/services/fechamento.py:2007, RED=app/ponto/tests/test_resolver_f1a.py:420, quem-mais-le=app/chamados/services/acoes_disputa.py:367 e app/ponto/views.py:1918 e :3367, juizes novos=0, padrao=Single Writer Principle
+
+## Mutantes novos
+
+### M34 — Restaurar a recusa por TXT nas cinco ações
+
+Mordida em `app/ponto/tests/test_resolver_f1a.py:420`, `:423`, `:426`, `:455`, `:475`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -272,4 +272,7 @@
+         if motivo:
+             return False, motivo
++
++        if acao != 'validar_hora' and competencia_entregue(empresa_id, janela_atual(data, colaborador.empresa)[1].month, janela_atual(data, colaborador.empresa)[1].year):
++            return False, 'Competência do dia do turno entregue.'
+
+         def concluir_ato(ok, msg, motivo):
+```
+
+### M35 — Perder a autorização na correção de horário
+
+Mordida em `app/ponto/tests/test_resolver_f1a.py:426`.
+
+```diff
+--- a/app/chamados/services/acoes_disputa.py
++++ b/app/chamados/services/acoes_disputa.py
+@@ -462,5 +462,5 @@
+         escopo = {'somente_pergunta': True} if pergunta_id is not None else {}
+         if ato_humano:
+-            escopo['ato_humano'] = True
++            escopo['ato_humano'] = False
+         r = validar_pergunta(perg.pk, request.user, disputa=perg.disputa,
+                              request=request, resposta_esperada=hora, cartao_esperado=cartao_esperado, **escopo)
+```
+
+### M36 — Devolver a resposta sem relavrar
+
+Mordida em `app/ponto/tests/test_resolver_f1a.py:455`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -321,5 +321,5 @@
+                     resultado = recusar_pergunta(p.pk, request.user, request.POST.get('recusa_motivo'),
+                                                  disputa=p.disputa, request=request, cartao_esperado=cartao)
+-                    return concluir_ato(resultado['ok'], resultado['msg'], 'resposta devolvida #%s' % p.pk)
++                    return resultado['ok'], resultado['msg']
+                 from chamados.services.acoes_disputa import acao_corrigir_resposta
+
+```
+
+### M37 — Encerrar silêncio sem relavrar
+
+Mordida em `app/ponto/tests/test_resolver_f1a.py:475`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -313,5 +313,5 @@
+                 if chamado_id:
+                     nota.anexar_ocorrencia(chamado_id, trilha, tipo='dia_decidido_pelo_admin', autor_user=request.user)
+-                return concluir_ato(True, 'Pergunta encerrada pelo supervisor.', 'silêncio encerrado #%s' % p.pk)
++                return True, 'Pergunta encerrada pelo supervisor.'
+             if acao in ('corrigir_hora', 'devolver_hora'):
+                 cartao = chamado_que_lista(p)
+```
+
+### M38 — Retirar a autorização da aprovação
+
+Mordida em `app/ponto/tests/test_resolver_f1a.py:420`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -354,5 +354,5 @@
+             if j.saida_informada is None:
+                 return False, 'A justificativa não contém saída informada.'
+-            ok, _, msg = aprovar_justificativa_dp(request, j.pk, ato_humano=True)
++            ok, _, msg = aprovar_justificativa_dp(request, j.pk, ato_humano=False)
+             if not ok:
+                 transaction.set_rollback(True)
+```
+
+### M39 — Retirar a autorização da saída retroativa
+
+Mordida em `app/ponto/tests/test_resolver_f1a.py:423`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -368,5 +368,5 @@
+         instante = timezone.make_aware(datetime.datetime.combine(data, datetime.time.fromisoformat(hora)))
+         instante = _ajustar_saida_overnight(colaborador, data, instante, 'S')
+-        ok, _, msg, _ = materializar_saida_dp(request, j.pk, instante, motivo, ato_humano=True)
++        ok, _, msg, _ = materializar_saida_dp(request, j.pk, instante, motivo, ato_humano=False)
+         if not ok:
+             transaction.set_rollback(True)
+```
+
+### M40 — Aprovar saída sem consultar a competência civil
+
+Mordida em `app/ponto/tests/test_resolver_f1a.py:420`.
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -378,6 +378,5 @@
+                 if ato_humano:
+                     from ponto.services.fechamento import motivo_que_barra_ato_humano
+-                    veto = (motivo_que_barra_ato_humano(j.colaborador, j.data_turno)
+-                            or motivo_que_barra_ato_humano(j.colaborador, ts_saida))
++                    veto = motivo_que_barra_ato_humano(j.colaborador, j.data_turno)
+                     if veto:
+                         return (False, None, veto)
+```
+
+### M41 — Materializar saída sem consultar a competência civil
+
+Mordida em `app/ponto/tests/test_resolver_f1a.py:423`.
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -715,6 +715,5 @@
+         if ato_humano:
+             from ponto.services.fechamento import motivo_que_barra_ato_humano
+-            veto = (motivo_que_barra_ato_humano(j.colaborador, j.data_turno)
+-                    or motivo_que_barra_ato_humano(j.colaborador, ts_saida))
++            veto = motivo_que_barra_ato_humano(j.colaborador, j.data_turno)
+             if veto:
+                 return (False, None, veto, 'form')
+```
+
+### M42 — Autorizar aprovação por default
+
+Mordida em `app/ponto/tests/test_resolver_f1a.py:420`.
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -321,5 +321,5 @@
+
+
+-def aprovar_justificativa_dp(request, jid, *, ato_humano=False):
++def aprovar_justificativa_dp(request, jid, *, ato_humano=True):
+     """DP aprova justificativa e cria batida de saida (chokepoint S148)."""
+     from django.utils import timezone as tz
+```
+
+### M43 — Autorizar saída retroativa por default
+
+Mordida em `app/ponto/tests/test_resolver_f1a.py:423`.
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -686,5 +686,5 @@
+
+
+-def materializar_saida_dp(request, jid, ts_saida, motivo, *, ato_humano=False):
++def materializar_saida_dp(request, jid, ts_saida, motivo, *, ato_humano=True):
+     """F8-3B: juiz+executor de materializar_saida_retroativa (move literal).
+     Contrato selado: test_materializar_saida_caracterizacao (9) +
+```
+
+### M44 — Conservar a célula anterior ao ato
+
+Mordida nos cinco testes novos. `app/ponto/tests/test_resolver_f1a.py:335`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -279,5 +279,5 @@
+             _, fim = janela_atual(data, colaborador.empresa)
+             entregue = competencia_entregue(colaborador.empresa_id, fim.month, fim.year)
+-            if entregue or acao == 'validar_hora':
++            if acao == 'validar_hora':
+                 from ponto.services.cartorio import julgar_celula
+                 julgar_celula(colaborador, data, apply_=True, forcar=True, ato_humano=True)
+```
+
+### M45 — Conservar o mensal anterior ao ato
+
+Mordida nos cinco testes novos. `app/ponto/tests/test_resolver_f1a.py:338`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -282,5 +282,5 @@
+                 from ponto.services.cartorio import julgar_celula
+                 julgar_celula(colaborador, data, apply_=True, forcar=True, ato_humano=True)
+-            if entregue:
++            if entregue and acao == 'validar_hora':
+                 from ponto.services.fechamento import recalcular_por_evento
+                 recalcular_por_evento(colaborador, data, motivo=motivo, ato_humano=True)
+```
+
+Certificação dos mutantes pelo Code e aprovação do opus [nao verificado].
 
 ## 21/12 23:33 · sessao abeaf089785a · - · - · origem=Ronald (tmux)
 
@@ -3575,30 +4026,4 @@ def main():
 
 [truncado em 20000 de 26390 caracteres]
 
-## 21/12 22:12 · sessao 302ae554f615 · - · - · origem=Ronald (tmux)
-
-**B1 — bloqueio pendente de prova da regressão em produção.** A b1 acrescenta à testemunha uma classe de divergência anteriormente possível com pausa batida. A incidência nas competências 11 e 12 permanece [nao verificado]. `CLAUDE.md:162-167`, `app/ponto/calculador/periodo.py:501-511`.
-
-- O cálculo mensal de noturno vem do motor. O TXT lê o mensal, o espelho lê `DiaPago` versão `motor`, e o holerite entrega o PDF importado. `app/ponto/services/fechamento.py:1215`, `app/folha/export.py:461`, `app/ponto/services/dia_pago.py:930-953`, `app/holerite/views.py:1391-1405`.
-- A rubrica divergente é gravada na versão `oraculo`. A lavratura registra erros de execução, mas não compara numericamente as versões. `app/ponto/services/fechamento.py:1493-1546`, `app/ponto/services/dia_pago.py:354-379,393-395`.
-- O `diff_calculador` publica divergências superiores a 0,02 h, com CSV opcional. O delta não determina código de saída de erro. O comando roda por ato. `app/ponto/management/commands/diff_calculador.py:563-592,688-695`, `app/config/crons.py:1126-1133`.
-- A trava do TXT consulta a versão `motor`. Os testes existentes comparam noturno do calculador e motor, mas nos cenários com pausas 02–03 e 01–02. `app/folha/porta_export.py:451,615,676-721`, `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:96-105,120-136`.
-- A main já comporta o mecanismo com pausa batida. O teste F7f distingue o cenário em dois pares, ambos com 390 minutos, da perda por segmentação de um único par, que mede 480 contra 390. A b1 introduz essa geometria também com duas batidas e pausa fixa carimbada. `app/ponto/tests/test_o280_bateria_da_lei.py:4463-4500`, `app/ponto/turnos.py:393-399,436-442`, `app/ponto/motor_calculo_v2.py:3126-3129,3593-3596`.
-
-Há precedente explícito de divergência preexistente da testemunha destinada à fila. `app/ponto/tests/test_abono_parcial_abate_a_ponta.py:242-249`. Uma regressão nova da testemunha comprovada pela porta de produção exige decisão pela emenda vigente. `CLAUDE.md:162-167`.
-
-## 21/12 22:12 · sessao b8cce928a118 · - · - · origem=Ronald (tmux)
-
-**B2 — bloqueio pendente de medição pela porta real.**
-
-- O dinheiro sai do motor. Intra soma períodos normais e FT. Pontualidade soma normais, com crédito parcial abatido no próprio dia. `app/ponto/motor_calculo_v2.py:373-396`, `app/ponto/services/fechamento.py:1264-1271`.
-
-- O calculador inclui os segmentos da FT no trabalhado fornecido ao teto. A classe dessa divergência antecede a b1. A pausa nova pode, contudo, transformar um dia anteriormente sem desconto em dia com déficit normal e divergência entre testemunhas. `app/ponto/calculador/nucleo.py:367-372`, `app/ponto/calculador/alimentacao.py:88-106,599-608`, `app/ponto/motor_calculo_v2.py:1193-1203,1334-1351`.
-
-- A b1 acrescenta o uso da intra decidida no período carimbado como decisão do dia inteiro. A intra da FT não é restituída pela partição. A divergência alcança `DiaPago` versão `oraculo`. `app/ponto/calculador/alimentacao.py:378-421,609-621`, `app/ponto/calculador/regras.py:865-874,986-990`, `app/ponto/services/fechamento.py:1493-1532`.
-
-- A célula compartilhada exclui a mistura no caminho ordinário contínuo. A composição entre fatias e a classificação alternativa do intermitente deixam a ausência de produtor sem prova. `app/escala/models.py:1236-1243`, `app/ponto/services/fechamento.py:279-332,419-439`, `app/ponto/motor_calculo_v2.py:2642-2657,2679-2686,2794-2806`. Os 18 mistos históricos abrangem comp 10 integral e comp 11 parcial. Simultaneidade com carimbo b1 [nao verificado]. `app/docs/RELATO.md:83`. Dúvida bloqueia. `CLAUDE.md:162-167`.
-
-**Sonda:** usar `dia_pago.lavrar` interceptado conforme x_2, passando a partição FT real e os mapas de crédito. Para HE, usar `rubricas_do_dia`, que soma HE50 e HE100 sem duplicar subconjuntos. Para a testemunha chamar `insumos_do_calculador` e `rubricas_por_dia` com os argumentos exatos do fechamento. `app/ponto/services/dia_pago.py:197-296,1007-1037`, `app/ponto/services/fechamento.py:1502-1515`.
-
-_6318 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6320 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
