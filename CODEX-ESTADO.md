@@ -1,7 +1,74 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 03:32** · publicado em **22/12/2026 03:33** (UTC-3)
+> Ultima resposta processada: **22/12/2026 03:34** · publicado em **22/12/2026 03:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 03:34 · sessao 5335550a965c · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: verde | proximo: completar o brief e abrir construtor da parte (1) | onde: app/docs/CORTES.md:1010
+
+**A parte (1) pode abrir.** Separar a parte (2) respeita expressamente o item (3) do aval. `app/docs/CORTES.md:1012`
+
+## Conferência de x_4
+
+| Item | Parecer |
+|---|---|
+| 1. Ordem | **Confere.** O comando percorre os alvos serialmente. Todas as anteriores pendentes devem preceder a primeira corrente. `selo_leitores_no_mesmo_numero.py:176` |
+| 2. Seleção | **Confere.** K6 é o juiz de TXT vigente e também responde pelo indicador `exportada`. `folha/export.py:668`, `ponto/services/fechamento.py:1899`. O molde de seleção já existe em `he_pendente_lavrado.py:330-348`. |
+| 3. Diagnóstico | **Confere, com complemento.** Além das falhas, compartilhadas e declarações, identificar por tripla as flags, os textos de diagnóstico e o universo publicado. Hoje há valores sobrescritos pela última medição. `selo_leitores_no_mesmo_numero.py:167-174,280-282,314-356` | [nao verificado]
+| 4. Custo | **Confere quanto ao encadeamento.** O selo é o último elo. A contenda efetiva precisa entrar na medição de sombra. `app/config/crons.py:1933-1936` |
+| 5. Carimbo | **Confere.** Vale o dia de início da tentativa. A invalidação por mudanças no mesmo dia tem registro próprio. `folha/porta_export.py:1378-1407`, `app/docs/CORTES.md:947`, `app/docs/BACKLOG.md:2539`. |
+| 6. Alcance | **Confere.** A anterior imediata vem de `janela_anterior`. Competências mais antigas continuam acessíveis pelo clique com competência explícita. `ponto/janelas.py:78`, `folha/porta_export.py:1480-1482` |
+
+A ampliação é compatível com L-003 e L-007, empregando as autoridades e os escritores existentes. Deve preservar também L-097 e o regime das exportadas da L-092/L-113. `app/docs/LEIS.md:61,65,117,127,160-161`
+
+## Ressalva sobre o corredor
+
+Os 1.170 s de x_5 são aceitos como dado fornecido. A cópia contém 934 s. A origem produtiva do anexo está [nao verificado]. `app/config/crons_duracao.json:87`
+
+Recalculando o orçamento com **todas as durações de x_5**, pela fórmula existente:
+
+| Marco | Horário orçado |
+|---|---:|
+| Fim do `vigiar_fio_morto` | 08:47:25 |
+| Início do selo | 09:17:25 |
+| Fim do selo atual | 09:36:55 |
+| Fim com acréscimo nominal de 21 min | 09:57:55 |
+
+Base do cálculo: `app/config/crons.py:671,1650-1936`, `app/config/orcamento_cron.py:32-50` e x_5 fornecido.
+
+**Achado adicional:** com x_5, o orçamento do `vigiar_fio_morto` já ultrapassa em 445 s o placar das 08:40. O contrato correspondente ficaria vermelho com esses valores, independentemente da ampliação do selo final. `app/chamados/tests/test_contract_crons.py:324-338`
+
+Isso deve constar no brief e na prova do corredor antes do pouso. O acréscimo de 21 minutos é uma projeção nominal. O orçamento definitivo vem do medidor, que aplica p95 × 1,5. `bin/crons_duracao.py:94-101`
+
+## O que falta ao brief
+
+**Leitores e escritores**
+
+- Fixar uma data de referência para selecionar as janelas, respeitando o corte de cada empresa. Preservar os caminhos manual e clique, inclusive `--tentativa`. `selo_leitores_no_mesmo_numero.py:65-91`, `ponto/services/gestao_he.py:451-456`.
+- Preservar `medir`, `assumir`, `concluir`, `lavrar`, a trava por tripla e o vigia de tentativas. `folha/porta_export.py:374,784,949,1206,1257,1341`.
+- Incluir a relavratura de HE no censo de escritores, especialmente sua proteção K6 sob trava de entrega. `selo_leitores_no_mesmo_numero.py:29-61`.
+- Incluir os consumidores da tela, da recusa crítica, do placar e da duração. `folha/views.py:161,323,395`, `core/recusa_critica.py:133`, `bin/recusa_estado.py:60`, `core/management/commands/pipeline_placar.py:112`, `bin/cron_run.sh:13,25`.
+- Preservar a soma das falhas próprias e o máximo por competência, somado entre competências. Rotular corretamente o universo agregado de colaboradores por competência. `selo_leitores_no_mesmo_numero.py:277-293,332-333`.
+
+**RED**
+
+- Seleção real com vários rollouts, cortes distintos, virada de ano, TXT vigente, TXT invalidado e anterior mais antiga fora do recorte. Provar a ordem global anterior → corrente, inclusive quando a mesma competência é anterior para uma empresa e corrente para outra. Partir de `app/folha/tests/test_porta_sem_beco.py:292` e `app/ponto/tests/test_tela_gestao_he_filtros.py:318`.
+- Agregação com dois alvos da mesma empresa, falha num alvo, compartilhamento no outro, declarações distintas e preservação dos vereditos. Adaptar o dublê atualmente indexado somente por empresa. `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:121-144,171-274`.
+- Coexistência dos dois carimbos, concorrência com o clique, interrupção e isolamento de falhas entre alvos. `app/folha/tests/test_porta_sem_beco.py:233-289,378`, `app/folha/tests/test_porta_do_export.py:581-627`.
+- Preservar o contrato de saída do comando, inclusive o teste que cobra literalmente `SELO SEM VEREDITO`. `app/folha/tests/test_porta_estado_na_tela.py:250-259`.
+- Preservar a retenção individual por HE e a corrida com entrega concorrente. `app/folha/tests/test_he_retem_so_o_colab.py:172,426`.
+- Medir o corredor e confrontar os contratos existentes. `app/folha/tests/test_porta_sem_beco_cron.py:24-35`, `app/chamados/tests/test_contract_crons.py:324-374`.
+
+## `app/config/crons.py` muda?
+
+**A declaração executável dispensa alteração.** O mesmo `--rollout --origem cron` já chega ao seletor que será ampliado. `app/config/crons.py:1933`, `selo_leitores_no_mesmo_numero.py:77-91`.
+
+Há um comentário que passará a descrever um recorte antigo em `app/config/crons.py:1928-1929`. Sua atualização textual cabe ao Opus, conforme `CLAUDE.md:331`. A duração é atualizada pelo escritor existente em `bin/crons_duracao.py:121-126`.
+
+**Pronto para abrir construtor, com apetite de duas voltas.** Pouso depois do cb1, condicionado à prova em sombra, duração registrada e tempo do clique antes/depois. Acima de 20 s, volta ao chat. `app/docs/CORTES.md:1016`
+
+Execução dos RED, custo efetivo em sombra, quantidade de colaboradores e dias atingidos, e conclusão do cb1 estão [nao verificado].
 
 ## 22/12 03:32 · sessao 07d1bf7cdafc · RESOLVER-F1 · verificador · origem=Code
 
@@ -2352,286 +2419,4 @@ As tabelas seguintes expressam minutos de trabalho ou desconto, conforme a pergu
 
 [truncado em 20000 de 67711 caracteres]
 
-## 22/12 01:16 · sessao f7ae140f5fb5 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir os itens (3) e (6) do aval antes do construtor | onde: app/ponto/services/fechamento.py:39-54
-
-A cura aritmética está fundamentada. Há dois impedimentos ao cumprimento literal do aval. A competência 11 continua alcançável por recálculo automático e o caso 22 já apresenta uma divergência entre motor e calculador que a alteração exclusiva do teto não resolve. `app/ponto/services/fechamento.py:2256-2264`, `app/ponto/motor_calculo_v2.py:3055-3077`, `app/ponto/calculador/regras.py:224-284`.
-
-A identidade do HEAD está [nao verificado]. A cópia disponibilizada não permite consultar o histórico Git.
-
-## 1. Conferência das premissas
-
-| Premissa | Resultado | Prova |
-|---|---|---|
-| Sítio da cura | Confere. A função começa na linha 1150. A operação a corrigir está na linha 1337 | `app/ponto/motor_calculo_v2.py:1150,1335-1337` |
-| Previsto bruto na duração | Confere | `app/escala/models.py:335-354`, `app/escala/utils.py:2434-2485` |
-| Pausa batida retirada do trabalhado | Confere, quando passa pelo gatilho do respectivo motor | `app/ponto/motor_calculo_v2.py:3137-3162,3599-3622` |
-| Teto compartilhado | Confere | `app/ponto/calculador/regras.py:115,281` |
-| Apenas 8069 muda | Possível pelo isolamento da operação aritmética. Resultado efetivo [nao verificado] | `app/ponto/motor_calculo_v2.py:1335-1355` |
-| Impacto de 9 pessoas, 58 dias, 1.470 min | Informado em x₂ D.1 e registrado no BACKLOG. Confirmação independente [nao verificado] | `app/docs/BACKLOG.md:1774` |
-| Ordem e autorização do motor | Conferem com o corte mais recente | `app/docs/CORTES.md:951-963` |
-
-### Chamadores e leitores
-
-Os três chamadores internos estão corretos.
-
-- `MotorBase.calcular_mes` — `app/ponto/motor_calculo_v2.py:3077`.
-- `MotorTurnoPartido.calcular_mes` — `app/ponto/motor_calculo_v2.py:3548`.
-- `MotorComercial.calcular_mes` — `app/ponto/motor_calculo_v2.py:3882`.
-
-Os quatro arquivos do item (3) também conferem.
-
-| Arquivo | Papel |
-|---|---|
-| `app/ponto/calculador/regras.py:115-176,281` | Empresta o método e constrói sua fronteira |
-| `app/ponto/calculador/alimentacao.py:249-341,599-649` | Alimenta `do_dia` |
-| `app/ponto/calculador/periodo.py:432-475,821-849` | Alimenta `reler` |
-| `app/ponto/services/credito_parcial.py:80-101` | Consome o atraso depois do teto |
-
-**Faltam no item (3)** as seguintes autoridades e leitores que precisam ser conferidos pelo DIFF ou pela prova de integridade.
-
-- Cadastro efetivo e julgamento da pausa — `app/ponto/juiz_batida.py:136-188`, `app/escala/models.py:1313-1359`, `app/ponto/turnos.py:485-530`.
-- Composição das fatias e fechamento — `app/ponto/services/fechamento.py:120-130,422-435,1261-1269`.
-- Lavratura, espelho, exportação e cartão — `app/ponto/services/dia_pago.py:200-210`, `app/ponto/services/espelho.py:117-118`, `app/folha/export.py:400-417`, `app/relatorios/cartao_pela_celula.py:264-265`.
-- Medição do calculador — `app/ponto/management/commands/diff_calculador.py:292-293`.
-
-### Testes [nao verificado]
-
-Os sete módulos nomeados no aval existem.
-
-| Módulo | Referência de teste | [nao verificado]
-|---|---|
-| `test_l093_trabalhado_real.py` | `app/ponto/tests/test_l093_trabalhado_real.py:92,110` |
-| `test_abono_parcial_abate_a_ponta.py` | `app/ponto/tests/test_abono_parcial_abate_a_ponta.py:188,281` |
-| `test_fronteira_pontualidade_completa.py` | `app/ponto/tests/test_fronteira_pontualidade_completa.py:68,92` |
-| `test_o271_pontualidade_no_comercial.py` | `app/ponto/tests/test_o271_pontualidade_no_comercial.py:65,89` |
-| `test_o280_bateria_da_lei.py` | `app/ponto/tests/test_o280_bateria_da_lei.py:4070,6058` |
-| `test_pontualidade_em_turno_aberto.py` | `app/ponto/tests/test_pontualidade_em_turno_aberto.py:78,143` |
-| `test_s5b_regra_pontualidade.py` | `app/ponto/tests/test_s5b_regra_pontualidade.py:174,185` |
-
-Acrescentar expressamente aos testes do aval: [nao verificado]
-
-- `test_l093_teto_pontualidade.py` — `app/ponto/tests/test_l093_teto_pontualidade.py:90-115`.
-- `test_intervalo_pre_assinalado_contrato.py` — `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:617-733`.
-- `test_par_relampago_nao_se_julga.py` — `app/ponto/tests/test_par_relampago_nao_se_julga.py:54-96`.
-- `test_s5b_porta_unica.py` — `app/ponto/tests/test_s5b_porta_unica.py:49,73,103`.
-- `test_intervalo_piso_art71_cadastro.py` — `app/escala/tests/test_intervalo_piso_art71_cadastro.py:105,227`.
-
-Execução dos testes [nao verificado]. [nao verificado]
-
-## 2. Lei viva e divergências da tabela
-
-**DECIDIDO PELA LEI L-032 e L-093: regra (1) correta | contestável.** A obrigação contratual usada pelo teto deve considerar a pausa cadastrada. A pausa efetivamente descontada determina a aplicação desta fatia. `app/docs/LEIS.md:82,113,138`.
-
-A lista de preservação do item (2) é compatível com o corte específico para jornada curta e com a tolerância vigente da intrajornada. `app/docs/CORTES.md:768,942,956`.
-
-Há correções necessárias na leitura do gabarito.
-
-| Caso | Correção do texto |
-|---|---|
-| 14 | A conta contratual hipotética resulta em 390 min. O comportamento preservado nesta cura é 330 min, considerando o trabalhado atual integral de 330 e previsto 660. Execução [nao verificado]. `app/ponto/motor_calculo_v2.py:3137-3155,1335-1337` |
-| 17, 20, 25 | A valoração da pausa por duração sem batida pertence à outra fatia. Preservar as pontas atuais. `app/docs/CORTES.md:955-956`, `app/ponto/motor_calculo_v2.py:2133-2149,3599-3622` |
-| 19 | Preservar 480 min. O caso G5 da bateria fixa expressamente esse resultado para 240 min realizados, sem pausa batida. `app/ponto/tests/test_o280_bateria_da_lei.py:6058-6098` |
-| 22 | O motor zera as pontas internas pelo O73. O calculador ainda pode julgá-las. Há divergência concreta, detalhada abaixo. `app/ponto/motor_calculo_v2.py:3055-3077`, `app/ponto/calculador/regras.py:224-284` |
-| 31 | Preservar os atuais 0 min. A alteração para 11 min alcançaria a tolerância, expressamente excluída. `app/ponto/motor_calculo_v2.py:60-61,2324-2328`, `app/docs/CORTES.md:956` |
-
-**Texto corrigido para o item (1)**
-
-> Vale o gabarito da 8069 dos casos BATIDA. Nos demais casos, preservam-se os números atuais do motor nesta fatia, incluindo as caracterizações antigas cujo defeito pertence a outra obra.
-
-Fundamento em `app/docs/CORTES.md:955-957` e `CLAUDE.md:31,39-44`.
-
-O novo `!` permite a operação aritmética no teto. A decisão sobre cadastro e reconhecimento da pausa continua pertencendo às autoridades existentes. `app/docs/CORTES.md:816,951`.
-
-A cura irmã perde a prioridade indicada anteriormente no BACKLOG pelo corte mais recente das 01:10. `app/docs/BACKLOG.md:2940`, `app/docs/CORTES.md:960`.
-
-## 3. Predicado exato
-
-Convenções nesta seção e na tabela abaixo:
-
-- **M** = `app/ponto/motor_calculo_v2.py`.
-- **J** = `app/ponto/juiz_batida.py`.
-- **T** = `app/ponto/turnos.py`.
-- **E** = `app/escala/models.py`.
-- **U** = `app/escala/utils.py`.
-
-`intra_descontada > 0` isoladamente é insuficiente. O campo também recebe descontos pré-assinalados. `M:250-267,3141-3151`.
-
-O predicado conservador para o corte autorizado deve exigir a conjunção destas condições.
-
-| Condição | Origem |
-|---|---|
-| Previsto conhecido, superior a 240 min | `M:1376-1433`, `app/docs/CORTES.md:768` |
-| Dia contratual de trabalho, sem FT e sem feriado | `M:1077-1086,2796-2839`, `U:2395-2434` |
-| Cadastro efetivo por duração, sem janela fixa no dia | `E:241-259,1313-1359` |
-| Duração cadastrada `D`, com `0 < D < previsto` | `J:136-188` |
-| Exatamente um turno fechado reconhecido pelo juiz e um período normal correspondente | `M:2721,2807-2809`, `app/ponto/adaptador_motor.py:61-82` |
-| `p.turno_aberto == False`, entrada e saída completas | `M:1233-1271` |
-| `p.pausa_pre_assinalada_min is None` | `M:265-267` |
-| `p.intervalos_do_motor` contém a pausa reconhecida | `M:2160`, `T:485-530` |
-| `p.intra_descontada > 0` e corresponde à soma dessas janelas efetivamente descontadas | `M:3130-3151,3595-3608` |
-| `p.saida_da_base_da_he is None` e `p.minutos_base_da_he is None` | `M:1977-1994` |
-
-A última condição preserva a classe de cauda fora da base, cuja inclusão permanece pendente de conferência, conforme x₂ D.2 [nao verificado].
-
-A conta, exclusivamente para o teto, fica:
-
-```text
-P_teto = P - D, quando o predicado responde verdadeiro
-P_teto = P, nos demais casos
-
-T_real = soma(trabalhado + minutos_fora_janela)
-teto   = max(0, P_teto - T_real)
-8069   = min(pontas após abatimento da parcial, teto)
-```
-
-Preservam-se a ordem das guardas, o abatimento da parcial e o rateio proporcional. `M:1188-1319,1320-1355`, `app/docs/LEIS.md:113`.
-
-### Cadastro, override e duração batida
-
-- Template com duração e horário fixo simultaneamente declarados deriva modo fixo. O predicado responde falso. `E:241-250,928`.
-- Override semanal manda nos horários daquele dia. Se declara pausa fixa, ela fica fora desta cura. Override que suprime a pausa de um template fixo também fica fora. `E:290-317,344-354`.
-- Há um cuidado adicional. O ramo comum de `intervalo_cadastrado` pode retornar o primeiro par escalar do template quando existe apenas uma pausa no override. Deve-se consumir a pausa efetiva do dia pela autoridade `EscalaColaborador.pausas_do_dia`, usando o ramo `cadastro=True` do juiz. `J:153-188`, `E:1313-1359`.
-- O DNA congela marcos e modo livre, mas o escritor atual não congela `intervalo_duracao_min` nesse registro. Duração histórica divergente do template atual permanece [nao verificado]. `app/ponto/management/commands/gerar_celulas.py:89-112`.
-- Quando a pausa batida difere da cadastrada, subtrai-se **D** do previsto. A pausa efetivamente gozada já está em `T_real`. `app/docs/LEIS.md:80,82,113`, `M:3141-3151`.
-
-### Os 33 casos
-
-Valores em minutos de 8069, antes e depois da cura estreita. São os valores sintéticos de x₂ submetidos à leitura estática. A execução integrada de cada caso está [nao verificado].
-
-| Caso | Predicado | 8069 antes → depois | Prova |
-|---:|:---:|---:|---|
-| 1 | Sim | 30 → 10 | `M:1335-1345,3605-3608` |
-| 2 | Sim | 20 → 0 | `M:1335-1345,3605-3608` |
-| 3 | Não | 0 → 0 | `U:2469-2485` |
-| 4 | Sim | 30 → 20 | `M:1335-1345,3605-3615` |
-| 5 | Sim | 0 → 0 | `M:1320-1324,3605-3608` |
-| 6 | Sim, se ambas reconhecidas no mesmo turno | 30 → 0 | `T:393-440,527-530`, `M:3605-3608` |
-| 7 | Não | 0 → 0 | `U:2469-2485` |
-| 8 | Sim | 30 → 0 | `M:3137-3162,1335-1345` |
-| 9 | Sim | 20 → 20 | `M:1335-1340` |
-| 10 | Não | 20 → 20 | `U:2469-2485` |
-| 11 | Sim, com a janela autorizada/desativada da hipótese de x₂ | 30 → 0 | `M:1927-1949,3137-3162` |
-| 12 | Sim | 0 → 0 | `M:1320-1324,3141-3155` |
-| 13 | Sim, no ramo Comercial | 20 → 20 | `M:3602-3608,1335-1340` |
-| 14 | Não | 330 → 330, condicionado à geometria | `M:3137-3151,1335-1337` |
-| 15 | Não | 30 → 30 | `M:2147,3137-3151` |
-| 16 | Não | 0 → 0 | `M:3137-3162` |
-| 17 | Não | 30 → 30 | `M:1320-1337,3141-3151` |
-| 18 | Não | 20 → 20 | `app/docs/CORTES.md:768` |
-| 19 | Não | 480 → 480 | `app/ponto/tests/test_o280_bateria_da_lei.py:6058-6098` |
-| 20 | Não | 0 → 0 | `M:3599-3622` |
-| 21 | Não | 0 → 0 | `M:1233-1271` |
-| 22 | Não | Motor 0 → 0 | `M:3055-3077` |
-| 23 | Não | 0 → 0 | `T:482,527-530`, `M:3141-3151` |
-| 24 | Não | 15 → 15 | `M:1272-1319` |
-| 25 | Não | 0 → 0 | `M:1946-1949,3137-3162` |
-| 26 | Não | 0 → 0 | `M:2796-2839` |
-| 27 | Não | 0 → 0 | `M:1018-1040` |
-| 28 | Não | 0 → 0 | `M:3189` |
-| 29 | Não | 0 → 0 | `M:60-61,2324-2328` |
-| 30 | Não | 0 → 0 | `M:60-61,2324-2328` |
-| 31 | Não | 0 → 0 | `M:60-61,2324-2328` |
-| 32 | Não | 0 → 0 | `M:3218-3228` |
-| 33 | Não | 0 → 0 | `M:3218-3228` |
-
-No caso 11, se a janela produzir uma cauda registrada separadamente, o predicado conservador responde falso. A condição da autorização de HE deve estar explícita no teste desse caso. `M:1927-1949,1988-1994`. [nao verificado]
-
-### Bloqueio concreto no caso 22
-
-Com os dois períodos verdadeiros do gabarito, 07–08 e 18–19:
-
-- O motor elimina a antecipada do primeiro bloco e o atraso do segundo pelo O73. Resultado esperado de 8069 igual a zero. `M:3055-3077`.
-- O calculador entrega ambos os períodos contra os marcos externos 07–19. A primeira saída pode produzir 660 min de antecipada, limitada pelo teto a `720 − 120 = 600 min`. `app/ponto/calculador/alimentacao.py:315-327`, `app/ponto/calculador/regras.py:224-284`, `M:2290-2328,1335-1340`.
-
-Resultado da execução integrada [nao verificado].
-
-Para exigir igualdade literal nos 33 casos, o item (3) precisa autorizar o calculador a consumir também a decisão existente do O73. A alternativa é certificar, nos casos exteriores à BATIDA, a preservação de cada caminho e registrar a divergência anterior. `app/docs/LEIS.md:138`, `app/docs/CORTES.md:956-957`.
-
-## 4. Os 95 dias em dúvida
-
-O dado fornecido permite conferir a aritmética da seleção. A identificação dos fatos de cada período permanece [nao verificado].
-
-| Classe de x₂ D.2 | Dias | Resposta do predicado |
-|---|---:|---|
-| MARCADA residual | 73 | Falso se ausência de pausa batida descontada. Classificação individual [nao verificado] |
-| MULTIPLOS_TURNOS | 15 | Falso se confirmados os múltiplos turnos pelo juiz. [nao verificado] |
-| CAUDA_FORA_DA_BASE | 4 | Falso se confirmado o carimbo de cauda. [nao verificado] |
-| Realizado curto, sem o cadastro 504 | 3 | Falso se confirmado que nenhuma pausa foi retirada. [nao verificado] |
-| **Total** | **95** | **Exclusão individual [nao verificado]** |
-
-As condições correspondem a `M:263-267,1977-1994,2721,3137-3151,3599-3608`.
-
-Os outros quatro dias residuais são os três de previsto até 240 min e o cadastro 504, conforme x₂ D.2 [nao verificado].
-
-O DIFF na sombra precisa conferir a elegibilidade por **pessoa e dia**, inclusive quando uma mesma pessoa tiver dias BATIDA e dias de outra classe. O portão por pessoa sozinho é insuficiente para demonstrar o item (2). `app/docs/CORTES.md:956,958`.
-
-Os 797,02 minutos são a estimativa aritmética fornecida. O valor efetivo da rubrica após crédito parcial, rateio e arredondamento permanece [nao verificado]. `app/ponto/services/fechamento.py:1261-1269`, `M:1342-1345`.
-
-## 5. Transporte do mesmo dado ao calculador
-
-O caminho existente comporta a cura, desde que o motor grave a decisão uma vez e os dois leitores a transportem. `app/ponto/calculador/alimentacao.py:330-341`, `app/ponto/calculador/periodo.py:603-610`.
-
-Proposta de contrato mínimo, usando nomes de campos novos apenas para especificar a interface.
-
-| Campo proposto | Escritor | Leitor |
-|---|---|---|
-| `_pausa_duracao_teto_min` | `_aplicar_teto_pontualidade`, no período normal elegível | `alimentacao.pontualidade_por_dia` |
-| `previsto_teto_min` | Alimentação do `_ContextoPontualidade`, com a decisão do motor | Teto compartilhado |
-| `_pausa_duracao_teto_min` em `_PeriodoPontualidade` | Construtor alimentado pelo carimbo original | Teto e selo da fronteira |
-
-Fundamento da interface existente em `M:1150-1355`, `app/ponto/calculador/regras.py:117-176,278-281`.
-
-É suficiente transportar a duração elegível, com `None` para os casos excluídos, e aplicar a subtração uma única vez. A decisão deve sobreviver às chamadas sucessivas do teto. `M:1181-1184,3077,3548,3882`.
-
-Os caminhos são:
-
-- **do_dia** — período do motor → `pontualidade_por_dia` → `rubricas_por_dia` → `regras.do_dia` → `pontualidade_do_dia` → contexto e período mínimo. `app/ponto/calculador/alimentacao.py:249-341,599-649`, `app/ponto/calculador/regras.py:968-972`.
-- **reler** — período do motor → `pontualidade_por_dia` → `pontualidade_no_dia` → `pontualidade_do_dia` → contexto e período mínimo. `app/ponto/calculador/periodo.py:472-475,603-610,821-826`.
-
-A alimentação precisa preservar o carimbo quando substitui os valores da primeira tupla pelos totais do dia. `app/ponto/calculador/alimentacao.py:605-607`, `app/ponto/calculador/periodo.py:467-474`.
-
-Preferível carregar o dado no período, pois a composição das fatias já concatena esses objetos. Um campo adicional em `ResultadoMes` exigiria ampliar o contrato de composição. `app/ponto/services/fechamento.py:120-130,422-435`.
-
-O selo AST da fronteira deve conferir todos os campos novos lidos pelo teto. O caso de rateio também deve conferir a soma dos centésimos após o arredondamento individual. `app/ponto/tests/test_fronteira_pontualidade_completa.py:68-95`, `M:1342-1345`, `app/docs/LEIS.md:138`.
-
-Implementação e paridade efetiva [nao verificado].
-
-## 6. A competência 11 pode recalcular sozinha?
-
-**Sim.** Existem caminhos automáticos capazes de alcançar a competência 11.
-
-| Caminho | Prova |
-|---|---|
-| Cron `processar_cartorio --apply` | `app/config/crons.py:671` |
-| O cartório percorre células passadas sem limite de competência | `app/ponto/management/commands/processar_cartorio.py:48-70` |
-| Lavra do cartório aciona o recálculo mensal pela porta da célula | `app/ponto/services/cartorio.py:2206-2239`, `app/ponto/portas/celula.py:1837,1567-1577` |
-| Cron `consumir_eventos_celula`, a cada minuto | `app/config/crons.py:429` |
-| Pedido financeiro de regeneração pendente recalcula a competência do próprio evento | `app/chamados/reconciliador.py:1700-1701,1744-1765` |
-| Sinais de batida, ausência e justificativa acordam o julgamento | `app/ponto/signals.py:97-114,167-208` |
-| Recálculo por evento chega ao escritor mensal | `app/ponto/services/fechamento.py:2256-2264,2279-2286` |
-
-A ocorrência efetiva de eventos pendentes da competência 11 em produção está [nao verificado].
-
-`gerar_celulas` utiliza por padrão a competência corrente. Para 22/12, o recorte normal informado alcança a competência 12. Os cortes efetivos de todas as empresas estão [nao verificado]. `app/ponto/management/commands/gerar_celulas.py:291-300,337-350`.
-
-### A guarda existente não protege novembro
-
-`GUARDA_COMPETENCIA` contém somente setembro de 2026. A proteção depende também de exportação efetiva. `app/ponto/services/fechamento.py:39-54,1920-1931`.
-
-A L-113 permite o recálculo por evento fora dessa guarda e determina a preservação do TXT anterior. `app/docs/LEIS.md:160-161`.
-
-**Para cumprir literalmente o item (6)**, o aval precisa determinar uma proteção temporária da escrita da competência 11, abrangendo inclusive eventos e pedidos financeiros pendentes, antes do pouso. A proteção deve ser aplicada no escritor existente e comprovada contra `FechamentoMensal` e `DiaPago`. Acrescentar novembro à lista atual depende da condição de exportação, que permanece [nao verificado]. `app/ponto/services/fechamento.py:745-795,855-857,1920-1931`.
-
-A outra redação possível, pela L-113 vigente, é restringir a proibição ao recálculo de frota do pouso, admitindo relavraturas decorrentes de fatos novos. Isso exige aceitar expressamente esse alcance. `app/docs/LEIS.md:147,160-161`.
-
-## Fecho
-
-Os itens (1) e (2) admitem uma cura estreita. Os itens (3) e (6) precisam das correções indicadas para garantir igualdade nos 33 casos e preservar a homologação da competência 11. `app/docs/CORTES.md:955-959`.
-
-O construtor deve aguardar essa resolução. `CLAUDE.md:31-32,224-226`.
-
-Leitura encerrada sem criar, editar ou apagar arquivos.
-
-_6365 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6366 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
