@@ -1,7 +1,366 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 03:49** · publicado em **22/12/2026 03:50** (UTC-3)
+> Ultima resposta processada: **22/12/2026 03:57** · publicado em **22/12/2026 03:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 03:57 · sessao 8814f298da82 · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar D31 e concluir D22 | onde: app/ponto/services/veredito_celula.py:521
+
+## Entrega O121 — t10
+
+**D31 construída. D22 permanece pendente.**
+
+- Trabalhou avulso consulta os três fechos e a F6 das competências atingidas antes de plantar as marcas. `app/ponto/services/veredito_celula.py:521`.
+- A abertura autorizada pelo TXT usa `fato_de_chao=True` e conserva `data_turno`. `app/ponto/services/veredito_celula.py:545`.
+- O flip interno e o botão utilizam o escritor existente e a mesma composição de fechos. Célula e mensal são refeitos no atomic do ato. `app/ponto/services/flip_batida.py:53`, `:78`, `app/ponto/services/veredito_celula.py:588`.
+- O lote do Resolver conserva a entrada legada. O flip automático conserva o parâmetro `ato_humano=False`. `app/ponto/views.py:3623`, `app/ponto/services/flip_batida.py:11`.
+- A fixture autorizada recebeu exclusivamente dublês adicionais. `app/ponto/tests/test_resolver_passa_na_frente.py:204`.
+
+A aprovação individual de exceção permanece pendente em `app/chamados/services/acoes_chamado.py:46`. A aprovação de justificativas em lote conserva a chamada anterior em `app/ponto/views.py:1813`.
+
+## RED-CERTO
+
+| Selo | Falha observada na base |
+|---|---|
+| `test_trabalhou_avulso_refaz_competencia_com_txt` | F6 recusa o plantio após TXT. `app/ponto/tests/test_resolver_f1a.py:786` |
+| `test_trabalhou_recusa_f6_civil_sem_txt_antes_da_primeira_batida` | A primeira marca é escrita antes da recusa da segunda. `app/ponto/tests/test_resolver_f1a.py:810` |
+| `test_trabalhou_recusa_fechos_com_txt_antes_de_gravar` | O ato passa apesar do holerite próprio ou da guarda. `app/ponto/tests/test_resolver_f1a.py:828` |
+| `test_trabalhou_flipa_marca_do_txt_pelo_escritor_unico` | F6 recusa o flip interno. `app/ponto/tests/test_resolver_f1a.py:843` |
+| `test_flip_avulso_consulta_fechos_e_f6_e_relavra` | O botão devolve a recusa F6 em lugar da tranca viva. `app/ponto/tests/test_resolver_f1a.py:871` |
+
+Ensaio local em memória com **62 testes OK**. M96–M110 produziram falhas de asserção isoladamente. Certificação do Code e do opus [nao verificado]. [nao verificado]
+
+Os três selos ORM foram acrescentados em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:501`, `:518` e `:544`. Execução ORM, RED ORM e efeito financeiro efetivo [nao verificado].
+
+## D22 — tabelas das portas pendentes
+
+A coluna da base 7051de2c0 segue a leitura fornecida em x_4. O comportamento atual foi conferido pelos sítios indicados.
+
+### 1. Central
+
+| Condição | Base 7051de2c0 | t10 |
+|---|---|---|
+| Trancado sem TXT | Toque O44 | Toque legado. `app/chamados/tests/test_validacao_respeita_tranca.py:57`, `:68` |
+| Trancado com TXT | K6 nas metades, F6 no plantio | Mesmas recusas. `app/chamados/services/materializacao.py:877`, `:921` |
+| TXT sem tranca | K6 nas metades, F6 se aprovado | Central ainda chama a validação legada. `app/chamados/services/acoes_disputa.py:27` |
+| Holerite próprio | K9 da célula | K9 e proteção na declaração de folga. `app/folha/export.py:709`, `app/ponto/services/declarar_dia.py:109` |
+| Guarda | Proteção do mensal | Proteção do mensal. `app/ponto/services/fechamento.py:1920` |
+
+A ação também é utilizada pela validação coletiva em `app/chamados/views_cobrar.py:205`, `:226`. A migração inteira exige resolver essa origem, a oferta do fio, o plantio e o aceite de folga. `app/chamados/services/fio.py:458`, `:981`, `app/chamados/services/validacao.py:516`.
+
+### 2. Vínculo
+
+| Condição | Base 7051de2c0 | t10 |
+|---|---|---|
+| Trancado sem TXT | Regenera | Regenera. `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:252` |
+| Trancado com TXT | K9 conserva células | K9 conserva células. `app/ponto/portas/celula.py:254` |
+| TXT sem tranca | K9 conserva células | K9 conserva células e devolve barrados. `app/colaboradores/services/vinculo.py:358`, `app/ponto/portas/celula.py:493` |
+| Holerite próprio | K9 conserva células | Mesma proteção. `app/folha/export.py:709` |
+| Guarda | Protege gravado mensal | Mesma proteção. `app/ponto/services/fechamento.py:1920` |
+
+D23 ainda precisa alcançar a regeneração passada, as futuras e a reconciliação. O pós-vínculo reapura `FuroDiario` pelo intervalo recebido. Para a migração parcial, será necessário excluir os dias barrados dessa reapuração e devolver suas datas e motivos. `app/colaboradores/services/vinculo.py:358`, `:364`, `:373`, `app/colaboradores/services/pos_vinculo.py:86`.
+
+### 3. Cobrança humana
+
+| Condição | Base 7051de2c0 | t10 |
+|---|---|---|
+| Trancado sem TXT | Toque O44 | Toque existente. `app/chamados/tests/test_cobrar_dia.py:45` |
+| Trancado com TXT | Conservação da ata sem-par pelo K6 | Mesma guarda. `app/ponto/services/cartorio.py:1511`, `:1683` |
+| TXT sem tranca | Conservação da ata sem-par pelo K6 | Cobrança ainda chama o cartório pelo contexto legado. `app/chamados/services/cobrar_dia.py:41` |
+| Holerite próprio | K9 da lavra fora do vínculo | Mesma guarda. `app/ponto/services/cartorio.py:1314` |
+| Guarda | Proteção do mensal | Mesma proteção. `app/ponto/services/fechamento.py:1920` |
+
+D24 permanece pendente. A cobrança chega efetivamente à guarda K6 do cartório nos ramos de sem-par. `app/chamados/services/cobrar_dia.py:41`, `app/ponto/services/cartorio.py:1427`, `:1683`. O ensaio da cobrança com TXT sem tranca [nao verificado].
+
+Os selos O44 de D25 foram preservados sem edição. Execução ORM [nao verificado].
+
+## Recorte
+
+Ensaio local:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest \
+  ponto.tests.test_resolver_f1a \
+  ponto.tests.test_resolver_passa_na_frente \
+  ponto.tests.test_dia_batida_leitores_c10
+```
+
+Recorte para certificação pelo Code no ambiente isolado:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python manage.py test \
+  ponto.tests.test_o121_gerar_txt_nao_fecha \
+  ponto.tests.test_flip_batida \
+  ponto.tests.test_flip_auto \
+  ponto.tests.test_veredito_celula \
+  ponto.tests.test_resolver_f1a \
+  ponto.tests.test_resolver_passa_na_frente \
+  ponto.tests.test_resolver_f1a_grade \
+  ponto.tests.test_dia_batida_leitores_c10 \
+  ponto.tests.test_contract_no_batida_date \
+  ponto.tests.test_contract_competencia_lavrada \
+  core.tests.test_medida_turno_do_par \
+  chamados.tests.test_porta_confere_trava_entrega \
+  chamados.tests.test_validacao_respeita_tranca \
+  chamados.tests.test_o44_tranca_nao_barra_o_toque \
+  colaboradores.tests.test_o207_vinculo_inicio_declarado \
+  chamados.tests.test_cobrar_dia
+```
+
+LEI-AKITA: origem=app/ponto/services/veredito_celula.py:521, testemunha=app/ponto/services/fechamento.py:2007, RED=app/ponto/tests/test_resolver_f1a.py:786 e :810, quem-mais-le=app/ponto/services/flip_batida.py:56, juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12).
+
+## Mutantes novos
+
+Cada diff abaixo é isolado contra a entrega t10. Os ensaios locais produziram falha de asserção nos selos indicados. Certificação pelo Code [nao verificado].
+
+Os diffs M77–M93 fornecidos em x_4 não atingem os sítios alterados nesta volta. Aplicabilidade integral de M1–M76 e M94–M95 [nao verificado], pois seus diffs completos não constam do material recebido. Nenhum equivalente necessário foi identificado.
+
+### M96 — Recoloca a F6 no plantio autorizado pelo TXT
+
+Selo `app/ponto/tests/test_resolver_f1a.py:786`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -545,5 +545,5 @@
+                         if ato_humano and any(competencia_entregue(empresa_id, *competencia_do_fato(colaborador, d))
+                                                for d in (data, nb.timestamp)):
+-                            opcoes_ato['fato_de_chao'] = True
++                            opcoes_ato['fato_de_chao'] = False
+                         gravada, err = registrar_batida(colaborador, nb.timestamp, nb.tipo, 'manual', autoridade_humana=True,
+                                                         aprovada_por=autor, is_intervalo=nb.is_intervalo,
+```
+
+### M97 — Dispensa F6 na outra competência sem TXT
+
+Selo `app/ponto/tests/test_resolver_f1a.py:810`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -523,5 +523,5 @@
+                     # da outra competência sem TXT continua valendo na virada.
+                     for marca in [b for b, _ in fl] + novas:
+-                        veto = motivo_que_barra_ato_humano(colaborador, data, outro_dia=marca.timestamp, conferir_f6=True)
++                        veto = motivo_que_barra_ato_humano(colaborador, data, outro_dia=marca.timestamp, conferir_f6=False)
+                         if veto:
+                             return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': [veto]}
+```
+
+### M98 — Ignora os fechos consultados antes do plantio
+
+Selo `app/ponto/tests/test_resolver_f1a.py:828`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -524,5 +524,5 @@
+                     for marca in [b for b, _ in fl] + novas:
+                         veto = motivo_que_barra_ato_humano(colaborador, data, outro_dia=marca.timestamp, conferir_f6=True)
+-                        if veto:
++                        if False:
+                             return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': [veto]}
+                     dias_afetados.add(data)
+```
+
+### M99 — Apaga a relavra da célula de Trabalhou
+
+Selo `app/ponto/tests/test_resolver_f1a.py:786`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -594,5 +594,5 @@
+             if any(competencia_entregue(empresa_id, *comp) for comp in competencias):
+                 for dia_turno in sorted(dias_de_turno):
+-                    julgar_celula(colaborador, dia_turno, apply_=True, forcar=True, ato_humano=True)
++                    pass
+                 for dia in competencias.values():
+                     recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
+```
+
+### M100 — Apaga a relavra mensal de Trabalhou
+
+Selo `app/ponto/tests/test_resolver_f1a.py:786`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -596,6 +596,5 @@
+                     julgar_celula(colaborador, dia_turno, apply_=True, forcar=True, ato_humano=True)
+                 for dia in competencias.values():
+-                    recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
+-                                          ato_humano=True, no_atomic_do_ato=True)
++                    pass
+         # BUG 120: `objeto_id` e INTEIRO. Dia sem celula nao tem id, e a
+         # identidade vai no texto -- passar 'colab:data' aqui derrubava a
+```
+
+### M101 — Retira a autorização avulsa do flip interno
+
+Selo `app/ponto/tests/test_resolver_f1a.py:843`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -532,5 +532,5 @@
+                     # HX-FLIP: escritor unico do tipo (ponto/services/flip_batida)
+                     from ponto.services.flip_batida import flip_tipo
+-                    opcoes_flip = {'ato_humano': True, 'dias_de_turno': dias_de_turno} if ato_humano else {}
++                    opcoes_flip = {}
+                     okf, msgf = flip_tipo(b, request=request, autor=autor, motivo='veredito_celula trabalhou',
+                                          acao_log='veredito_flip', **opcoes_flip)
+```
+
+### M102 — Retira a autorização da entrada do botão
+
+Selo `app/ponto/tests/test_resolver_f1a.py:871`.
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -3493,5 +3493,5 @@
+         return _ra(request, ok=False, msg='Sem permissao para inverter batida.', volta_padrao='/ponto/espelho/')
+     b = get_object_or_404(Batida, pk=batida_id)
+-    ok, msg = flip_tipo(b, request=request, motivo=(request.POST.get('motivo') or '').strip(), ato_humano=True)
++    ok, msg = flip_tipo(b, request=request, motivo=(request.POST.get('motivo') or '').strip(), ato_humano=False)
+     return _ra(request, ok=ok, msg=msg, volta_padrao='/ponto/espelho/',
+                parametros_volta={'colab': b.colaborador_id})
+```
+
+### M103 — Recoloca a guarda anterior no flip humano
+
+Selo `app/ponto/tests/test_resolver_f1a.py:871`.
+
+```diff
+--- a/app/ponto/services/flip_batida.py
++++ b/app/ponto/services/flip_batida.py
+@@ -54,5 +54,5 @@
+         from ponto.services.fechamento import motivo_que_barra_ato_humano
+ 
+-        _msg = motivo_que_barra_ato_humano(colab, data_turno, outro_dia=batida.timestamp, conferir_f6=True)
++        _msg = competencia_fechada(colab, batida.timestamp, data_turno=data_turno)
+     else:
+         _msg = competencia_fechada(colab, batida.timestamp, data_turno=data_turno)
+```
+
+### M104 — Apaga a relavra da célula após flip avulso
+
+Selo `app/ponto/tests/test_resolver_f1a.py:871`.
+
+```diff
+--- a/app/ponto/services/flip_batida.py
++++ b/app/ponto/services/flip_batida.py
+@@ -96,5 +96,5 @@
+             if any(competencia_entregue(colab.empresa_id, *comp) for comp in competencias):
+                 for dia in sorted(dias):
+-                    julgar_celula(colab, dia, apply_=True, forcar=True, ato_humano=True)
++                    pass
+                 for dia in competencias.values():
+                     recalcular_por_evento(colab, dia, motivo=motivo or acao_log,
+```
+
+### M105 — Apaga o efeito mensal do flip
+
+Selo `app/ponto/tests/test_resolver_f1a.py:871`.
+
+```diff
+--- a/app/ponto/services/flip_batida.py
++++ b/app/ponto/services/flip_batida.py
+@@ -98,6 +98,5 @@
+                     julgar_celula(colab, dia, apply_=True, forcar=True, ato_humano=True)
+                 for dia in competencias.values():
+-                    recalcular_por_evento(colab, dia, motivo=motivo or acao_log,
+-                                          ato_humano=True, no_atomic_do_ato=True)
++                    pass
+     return True, 'Batida %s invertida %s->%s.' % (hora, antes, novo)
+ 
+```
+
+### M106 — Abre a autorização do TXT para o lote de Trabalhou
+
+Selo `app/ponto/tests/test_resolver_f1a.py:786`.
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -3621,5 +3621,5 @@
+         r = _vc(colaborador=colab, data=data, veredito=veredito, autor=request.user,
+                 tipo_ausencia=(request.POST.get('tipo_ausencia') or None), request=request, motivo=motivo,
+-                ato_humano=veredito == 'trabalhou' and len(datas) == 1)
++                ato_humano=veredito == 'trabalhou')
+         if r['ok']:
+             oks.append('%s: %s' % (data.strftime('%d/%m'), '; '.join(r['acoes']) or 'nada a escrever'))
+```
+
+### M107 — Abre automaticamente o flip legado
+
+Selo `app/ponto/tests/test_resolver_f1a.py:871`.
+
+```diff
+--- a/app/ponto/services/flip_batida.py
++++ b/app/ponto/services/flip_batida.py
+@@ -9,5 +9,5 @@
+ 
+ def flip_tipo(batida, request=None, autor=None, motivo='', acao_log='flip_tipo_batida', causa='humano', *,
+-              ato_humano=False, dias_de_turno=None):
++              ato_humano=True, dias_de_turno=None):
+     """Inverte E<->S. Devolve (ok, msg). Batida retratada nao flipa.
+ 
+```
+
+### M108 — Perde o dia do turno no chokepoint
+
+Selo `app/ponto/tests/test_resolver_f1a.py:786`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -548,5 +548,5 @@
+                         gravada, err = registrar_batida(colaborador, nb.timestamp, nb.tipo, 'manual', autoridade_humana=True,
+                                                         aprovada_por=autor, is_intervalo=nb.is_intervalo,
+-                                                        data_turno=data if motivo is not None or ato_humano else None,
++                                                        data_turno=None,
+                                                         **opcoes_ato)
+                         if gravada is None:
+```
+
+### M109 — Retira a exigência de mensal síncrono em Trabalhou
+
+Selo `app/ponto/tests/test_resolver_f1a.py:786`.
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -597,5 +597,5 @@
+                 for dia in competencias.values():
+                     recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
+-                                          ato_humano=True, no_atomic_do_ato=True)
++                                          ato_humano=True, no_atomic_do_ato=False)
+         # BUG 120: `objeto_id` e INTEIRO. Dia sem celula nao tem id, e a
+         # identidade vai no texto -- passar 'colab:data' aqui derrubava a
+```
+
+### M110 — Retira a exigência de mensal síncrono no flip
+
+Selo `app/ponto/tests/test_resolver_f1a.py:871`.
+
+```diff
+--- a/app/ponto/services/flip_batida.py
++++ b/app/ponto/services/flip_batida.py
+@@ -99,5 +99,5 @@
+                 for dia in competencias.values():
+                     recalcular_por_evento(colab, dia, motivo=motivo or acao_log,
+-                                          ato_humano=True, no_atomic_do_ato=True)
++                                          ato_humano=True, no_atomic_do_ato=False)
+     return True, 'Batida %s invertida %s->%s.' % (hora, antes, novo)
+ 
+```
+
+## Estado da entrega
+
+D31 segue para certificação. Central, vínculo geral e cobrança humana ainda precisam da construção de D22. A fatia permanece aberta. Certificação ORM, sombra, contagem dos 959 dias e pouso [nao verificado]. [nao verificado]
 
 ## 22/12 03:49 · sessao 9655bcb4bede · INVENTARIO-PELA-REGRA · leitura · origem=Code
 
@@ -1873,24 +2232,4 @@ RESUMO: verde | proximo: substituir o lançador atual por x_6 | onde: x_6_lancad
 
 Execução em produção, exclusividade entre relances, RELATO, PAREI ! e pouso [nao verificado]. [nao verificado]
 
-## 22/12 02:03 · sessao 3a80615854de · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: usar a mesma leitura de carga para autorizar e registrar a largada, e fechar a abertura do r.rc | onde: x_6_lancador_novo.sh.txt:6-7,13,18
-
-**1. Desvios de x_8, seção 2**
-
-- **Carga na largada — pendente.** `vazia` lê `/proc/loadavg` pelo `awk`; `bateria` faz outra leitura pelo `cut`. A primeira pode autorizar carga abaixo de 5 e a segunda registrar carga igual ou superior a 5. `x_6_lancador_novo.sh.txt:13,18`
-- **Identidade da árvore — resolvido.** `igual` é chamado antes de cada rodada e retorna 70 se a conferência falhar. `x_6_lancador_novo.sh.txt:9,18,35`
-- **RELATO e PAREI ! — conduta.** Os registros necessários são produzidos pelo lançador. Cumprimento pela sessão [nao verificado]. `x_6_lancador_novo.sh.txt:31-36`
-- **Exclusividade entre relances — conduta.** Cumprimento pela sessão [nao verificado]. `x_4_vm_so_minha.sh.txt:19; x_1_aval.txt:6`
-- **Demais itens — verdes.** Classificação dos tempos, parada por mktemp, rc 1 e terceira queda do mesmo selo preservadas. `x_6_lancador_novo.sh.txt:28-32; bin/suite_impacto_host.sh:37-60`
-
-**2. Segurança do encerramento**
-
-- **Verde falso dos selos:** nenhum caminho novo identificado. O marcador verde e a identidade final continuam exigidos. `x_6_lancador_novo.sh.txt:35-36` [nao verificado]
-- **Laço sem espera:** nenhum identificado. As esperas de 10 s permanecem. A espera indefinida pela VM é autorizada. `x_6_lancador_novo.sh.txt:21-23; x_1_aval.txt:3`
-- **Saída sem r.rc:** o `cd` agora está protegido. Ainda existe uma janela entre mover o veredito antigo e instalar o trap. Se o `mv` falhar, o trap também pode aceitar o veredito antigo. `x_6_lancador_novo.sh.txt:6-8`
-
-Execução efetiva e pouso [nao verificado]. [nao verificado]
-
-_6379 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6380 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
