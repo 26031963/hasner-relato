@@ -992,6 +992,13 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 23:55 colhido O121 construtor_t6/r.rc (23:51 rc=0): nove vermelhos curados (7 cenarios, 2 catracas), nenhuma porta nova; commit 8cc12ce5a so na copia. Comp 11 x gabarito: 319 no TXT, 203 no gabarito, 142 pares iguais; divergentes 0025 75, 0200 32, 0243 71, 8069 82, 8792 22, 0284/0251/0286 10 (so no holerite); 15 linhas do gabarito sem par de nome
 - 03:23 DIA-DA-BATIDA-JUIZ-UNICO: fatos4_comp12b (sonda em prod, so leitura): nos 5 dias medidos (727 25/11; 922 15/12 e 20/12; 220 19/12; 474 17/12) a batida da hora prevista de saida, depois da meia-noite, ficou no dia seguinte: 727 26/11 00:00 (previsto 00:00), 922 16/12 07:09 e 21/12 07:05 (previsto 07:00), 220 20/12 07:00 (previsto 06:00), 474 18/12 01:00 (previsto 01:00). O turno fecha antes da hora e o dia sai furo. Hipotese, a conferir no DIFF da jgb3 (comp 12) antes de por na lista do DP: e a classe da DIA
 - 04:21 colhido INTERVALO-PRE-ASSINALADO-CONTRATO leitura_diff_teto1/r.rc (04:19 rc=0): o portao do aval passou (9 pessoas, so 8069, so para baixo); a meta de 797 nao: 813 min, por 15,86 min de col87 13/12 e col865 21/11. Quatro dos dez dias da 11 sao feriado, fora por texto do aval. Nos outros a guarda exata nao se prova lendo; sonda na sombra roda a funcao real e anota a linha (guarda_dos_dias)
+- 04:53 colhido RESOLVER-F1 laco_f3/r.rc (04:52 rc=0): encerrar se o teto estiver gasto, mas a contagem ficou [nao verificado] la. CORRECAO da linha de 04:45: o teto NAO esta gasto. O aval diz 3 voltas de verificador (x_1_aval.txt:18) e so o verif_f3 abriu; volta_f2 caiu por infra e o verif_f2 nao abriu (rc 3, sem laudo)
+- 04:53 DECISAO TECNICA (PARADA 5) RESOLVER-F1: cura na 2a volta. DESPACHO RESOLVER-F1: recusar a batida retratada desfazendo o ato inteiro -> Codex construtor (construtor_f4), atras da t11b da O121, que mexe no mesmo arquivo; quantos dias tem o caso nas comps 11 e 12 -> sonda na sombra (retratada_no_instante)
+- 04:53 colhido PORTA-MEDE-A-QUE-VAI-SAIR recorte_m1/r.rc (04:50 rc=1): 21256 testes, 1 vermelho, a palavra vedada da base, ja corrigida na main; controle verde, RED com 11 falhas, 7 de 9 mutantes mortos, vivos K4 e K9
+- 04:53 colhido PORTA-MEDE-A-QUE-VAI-SAIR verif_m1/v1/r.rc (04:50 rc=3): nao abriu por causa desse vermelho. DESPACHO PORTA-MEDE-A-QUE-VAI-SAIR: verificador com a nota e os dois mutantes vivos -> Codex verificador
+- 04:52 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_cb3/r.rc (04:50 rc=0): DIA + LOTE sem o teto, a541ba611, 21262 testes, 0 vermelho. Falta so a palavra do Ronald no B3
+- 04:52 colhido ESMERIL-DA-FABRICA teto_do_selo/r.rc (04:49 rc=0): a 1a volta da p1 tem de rodar os 168 mutantes; o caminho escrito e repetir UMA vez com a VM so dela, e nova queda = PAREI ! com os numeros. Achado provado: a prova nunca seria aceita, porque rc_verde so le "0" (test_censo_antes_da_vaga.sh:216) e os recibos reais dizem "rc=0 ...", e porque ela compara a arvore com app/docs, que sempre anda (cb1: 55ca14235 x 241107949)
+- 04:52 DESPACHO ESMERIL-DA-FABRICA: reconferir o aval 1858 com o cb1 no ar -> Codex verificador; no verde, a correcao p2 da PROVA-POR-ENTRADA -> Codex construtor (construtor_p2). A 1a tentativa do construtor foi recusada pelo censo (04:51 rc=2) por falta desse recibo
 - 04:48 colhido O121 construtor_t11/r.rc (04:47 rc=124): parou no limite de tempo do papel, sem entrega; 25 arquivos na copia, sem erro de sintaxe, nenhum proibido, nenhum teste com banco rodado. Commit parcial 39ea52425, so na copia
 - 04:48 DECISAO TECNICA (PARADA 5) O121: a t11b continua a MESMA volta, porque a t11 nao chegou a entrega nem a verificador; o teto de 11 fica. DESPACHO O121: terminar D41 a D48, justificar cada assercao retirada e entregar os mutantes -> Codex construtor (construtor_t11b)
 - 04:46 colhido ESMERIL-DA-FABRICA volta_p1b/r.rc (04:45 rc=71): infra, nao teste; test_censo_antes_da_vaga.sh bateu o teto de 420 s com os 168 mutantes, carga ate 10,7. DESPACHO ESMERIL-DA-FABRICA: como certificar sem subir o teto -> Codex leitura (teto_do_selo); repetir igual daria igual
@@ -17264,6 +17271,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**22/12 04:51:30 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6019e7e2ed (44 car., na trilha privada)
+
+**22/12 04:51:21 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6019e7e2ed (44 car., na trilha privada)
 
 **22/12 04:05:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cb4c99ee66 (1675 car., na trilha privada)
 
