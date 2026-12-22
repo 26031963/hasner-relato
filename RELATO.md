@@ -989,7 +989,13 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 20:59 DESPACHO P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO: corte_mi7 (particao mi7a/mi7b hunk a hunk, prova das misturas, testes e REDs por pouso) -> Codex leitura
 - 23:55 colhido O121 construtor_t6/r.rc (23:51 rc=0): nove vermelhos curados (7 cenarios, 2 catracas), nenhuma porta nova; commit 8cc12ce5a so na copia. Comp 11 x gabarito: 319 no TXT, 203 no gabarito, 142 pares iguais; divergentes 0025 75, 0200 32, 0243 71, 8069 82, 8792 22, 0284/0251/0286 10 (so no holerite); 15 linhas do gabarito sem par de nome
 - 03:23 DIA-DA-BATIDA-JUIZ-UNICO: fatos4_comp12b (sonda em prod, so leitura): nos 5 dias medidos (727 25/11; 922 15/12 e 20/12; 220 19/12; 474 17/12) a batida da hora prevista de saida, depois da meia-noite, ficou no dia seguinte: 727 26/11 00:00 (previsto 00:00), 922 16/12 07:09 e 21/12 07:05 (previsto 07:00), 220 20/12 07:00 (previsto 06:00), 474 18/12 01:00 (previsto 01:00). O turno fecha antes da hora e o dia sai furo. Hipotese, a conferir no DIFF da jgb3 (comp 12) antes de por na lista do DP: e a classe da DIA
-- 04:01 colhido INTERVALO-PRE-ASSINALADO-CONTRATO inteira_teto1c/v1/r.rc (04:00 rc=71): nao rodou nenhum teste; a sessao deixou a pasta de estaticos vazia na copia e a pista recusou. Preenchida e largada de novo
+- 04:06 colhido DIA-DA-BATIDA-JUIZ-UNICO diff_jgb3/r.rc (04:01 rc=1): folha das comps 10, 11 e 12 igual antes e depois (1935 pares sem mudanca, coletas identicas, oraculo 700, 656 e 604 sem mudanca). O rc 1 sao 125 campos vazios nos dois lados, em 25 pares pessoa e competencia. Opus final aberto; raia cb48c6c91
+- 04:06 colhido LOTE-CONHECE-A-IRMA verif_l3b/r.rc (04:02 rc=0): bloqueia 0, fila 2; pousa depois da DIA, por ser fatia dela. Opus final aberto
+- 04:06 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO e LOTE-CONHECE-A-IRMA: suite inteira do comboio teto + DIA + LOTE (66104b575, copia de medida) -> pista; leitura final das duas -> opus. Duas tentativas anteriores do comboio sem a DIA foram paradas pela sessao
+- 04:06 colhido O121 verif_t9/r.rc (04:01 rc=0): vermelho, bloqueia 4 (D33 carimbo de mes fechado, D37 cron da foto, D38 recusa que some da resposta, D39 oferta diferente da escrita), fila 4
+- 04:06 colhido O121 controle_t10/r.rc (04:01 rc=1): 16 falhas e 4 erros; os 12 da t9 e, novos, os selos do dia do turno (derivacao nova em flip_batida.py e veredito_celula.py)
+- 04:06 LACO O121 por classe (D38 e D39, mesma classe da t8): DESPACHO O121: decidir continuar, reduzir ou redesenhar pela lei viva -> Codex leitura (laco_t9); sem construtor novo ate a resposta
+- 04:01 colhido INTERVALO-PRE-ASSINALADO-CONTRATO inteira_teto1c/v1/r.rc (04:00 rc=71): nao rodou nenhum teste; a sessao deixou a pasta de estaticos vazia na copia e a pista recusou. Pasta retirada e largada de novo
 - 03:58 colhido LOTE-CONHECE-A-IRMA volta_l3b/r.rc (03:58 rc=1): 21261 testes, ruff limpo, 1 vermelho que nao e da obra: a palavra vedada do meu RELATO, ja corrigida na main (a4c3b2749). A inteira de pouso prova sobre a main corrigida
 - 03:58 colhido LOTE-CONHECE-A-IRMA verif_l3b/v1/r.rc (03:58 rc=3): nao abriu por esse vermelho; reaberto com a nota
 - 03:58 colhido O121 construtor_t10/r.rc (03:57 rc=0): Trabalhou avulso e botao de flip prontos em copia, commit 274ac29df, 15 mutantes novos a rodar; Central, vinculo e cobranca nao entraram. Controle da t10 na pista; t11 = vermelhos da t9 pelo laudo do verif_t9, que tambem propoe o teto e diz se o pronto pousa sem as tres portas
@@ -17232,6 +17238,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**22/12 04:05:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cb4c99ee66 (1675 car., na trilha privada)
 
 **22/12 03:40:25 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e5aa18f27a (527 car., na trilha privada)
 
