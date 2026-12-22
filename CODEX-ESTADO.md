@@ -1,7 +1,127 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 09:14** · publicado em **22/12/2026 09:15** (UTC-3)
+> Ultima resposta processada: **22/12/2026 09:16** · publicado em **22/12/2026 09:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 09:16 · sessao 04ba58084f38 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar REDs, mutantes e suite | onde: app/ponto/services/fechamento.py:867
+
+### Entrega ud4
+
+- D1 — provedor preguiçoso com cache por colaborador, compartilhado entre suas fatias. `app/ponto/services/fechamento.py:865-869`.
+- D2 — duas pessoas, duas consultas, com os minutos preservados. `app/ponto/tests/test_ultimo_dia_da_competencia.py:153-163`.
+- D3 — gravação e retratação intercaladas com o escritor real do mensal. Os testes conferem a ordem efetiva da apuração e simulam a relavra individual do evento. `app/ponto/tests/test_ultimo_dia_da_competencia.py:165-224`.
+- D4 — duas fatias do mesmo colaborador, uma consulta e 472,60 minutos. `app/ponto/tests/test_ultimo_dia_da_competencia.py:241-257`.
+- D5 — selo de zero consultas preservado. `app/ponto/tests/test_ultimo_dia_da_competencia.py:276-285`.
+
+Sintaxe AST e `git diff --check` aprovados nos dois arquivos autorizados.
+
+### RED-CERTO
+
+Resultados esperados na BASE, pendentes de execução pelo Code:
+
+| RED | Falha esperada |
+|---|---|
+| D3 gravação, teste linha 210 | Mensal regravado com 0 h em vez de 3,94 h | [nao verificado]
+| D3 retratação, teste linha 215 | Mensal regravado com 3,94 h em vez de 0 h | [nao verificado]
+| D2, teste linha 153 | Uma consulta em vez de duas | [nao verificado]
+
+As falhas monetárias de D3 devem ocorrer na asserção de `app/ponto/tests/test_ultimo_dia_da_competencia.py:117`. REDs, mutantes e suíte [nao verificado].
+
+### Mutantes
+
+**(f) Restaurar o lote preguiçoso.** Devem cair os dois D3 e D2.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -11,7 +11,6 @@
+ import typing
+ from collections import ChainMap
+ from contextlib import contextmanager, nullcontext
+-from functools import cache
+ 
+ from django.utils import timezone
+ 
+@@ -858,16 +857,20 @@
+     processados = 0
+     # Recusas da lavra do oráculo por colaborador/competência. Um dia BUG-144 basta para recusar a lavra (R1).
+     tentativas_oraculo = recusas_oraculo = falhas_tecnicas_oraculo = 0
++    # A primeira pergunta do pareador carrega o lote; o laco ja avaliou o queryset.
++    _ultimas_batidas_lote = None
++
++    def _ultima_batida_do_colab(colaborador_id):
++        nonlocal _ultimas_batidas_lote
++        if _ultimas_batidas_lote is None:
++            from ponto.turnos import ultimas_batidas_apuraveis
++            _ultimas_batidas_lote = ultimas_batidas_apuraveis([c.pk for c in colabs_do_laco])
++        return _ultimas_batidas_lote.get(colaborador_id)
++
+     for colab in colabs_do_laco:
+         if colab.empresa_id in empresas_guardadas_na_escrita:
+             barrados_na_escrita[colab.pk] = (colab.empresa_id, 'competencia_entregue')
+             continue
+-        # A primeira pergunta desta pessoa le o fato atual, partilhado pelas suas fatias.
+-        @cache
+-        def _ultima_batida(pk=colab.pk):
+-            from ponto.turnos import ultimas_batidas_apuraveis
+-            return ultimas_batidas_apuraveis([pk]).get(pk)
+-
+         # F2.1-B1 — janela da competencia respeitando o corte da empresa
+         _data_ini, _data_fim = janela_fechamento(mes, ano, colab.empresa if colab.empresa_id else None)
+         inicio = timezone.make_aware(datetime.datetime(_data_ini.year, _data_ini.month, _data_ini.day))
+@@ -1004,7 +1007,7 @@
+         _ap = apurar_por_fatia(colab, inicio.date(), fim.date(), batidas,
+                                escalas_periodo, _cels_lote, _montar_motor, competencia=(ano, mes),
+                                carregar_bordas_da_geometria=True,
+-                               ultima_batida=_ultima_batida)
++                               ultima_batida=lambda cid=colab.pk: _ultima_batida_do_colab(cid))
+         resultado = _ap.resultado
+         # O85 BURACO DE VINCULO: quais dias alguma fatia REALMENTE visitou. Sem este conjunto nao ha
+         # como saber que um dia com batida ficou de fora -- e era assim que 159,25 h em 5 colabs
+```
+
+**(g) Devolver o maior instante do lote.** Deve cair `test_posterior_de_outro_colaborador_do_lote`, linha 270.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -866,7 +866,7 @@
+         @cache
+         def _ultima_batida(pk=colab.pk):
+             from ponto.turnos import ultimas_batidas_apuraveis
+-            return ultimas_batidas_apuraveis([pk]).get(pk)
++            return max(ultimas_batidas_apuraveis([c.pk for c in colabs_do_laco]).values(), default=None)
+ 
+         # F2.1-B1 — janela da competencia respeitando o corte da empresa
+         _data_ini, _data_fim = janela_fechamento(mes, ano, colab.empresa if colab.empresa_id else None)
+```
+
+**(i) Remover o cache por pessoa.** Deve cair D4 na contagem de consultas, linha 257.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -11,7 +11,6 @@
+ import typing
+ from collections import ChainMap
+ from contextlib import contextmanager, nullcontext
+-from functools import cache
+ 
+ from django.utils import timezone
+ 
+@@ -863,7 +862,6 @@
+             barrados_na_escrita[colab.pk] = (colab.empresa_id, 'competencia_entregue')
+             continue
+         # A primeira pergunta desta pessoa le o fato atual, partilhado pelas suas fatias.
+-        @cache
+         def _ultima_batida(pk=colab.pk):
+             from ponto.turnos import ultimas_batidas_apuraveis
+             return ultimas_batidas_apuraveis([pk]).get(pk)
+```
+
+Mutantes descritos para aplicação pelo Code. Certificação pendente do rito RED-CERTO e opus final [nao verificado].
 
 ## 22/12 09:14 · sessao f473ef9b2096 · O121 · construtor · origem=Code
 
@@ -1033,14 +1153,4 @@ Economia efetiva de Codex e carga da VM: [nao verificado].
 - Permanecem válidos os limites de paralelismo, carga e prioridade da bateria. `app/docs/CORTES.md:972-986`
 - A obra CUSTO-DE-COORDENACAO permanece aberta para o primeiro efeito real do item 2. `app/docs/BACKLOG.md:3001`. Efeito em produção [nao verificado].
 
-## 22/12 07:56 · sessao dcc48e5ee2a3 · - · - · origem=Ronald (tmux)
-
-O item (1) cura a espera do censo, que exige processo vivo de `codex_pergunta.sh` com a obra exata e papel `censo` ou `leitura`. `bin/hook_stop_fila1.py:863-922`.
-
-O Stop não exige recibo Codex para decisões do LAÇO ou da ENTRADA-DE-OBRA. A espera geral usa PID ou arquivo, e as travas de lei usam a declaração vigente no RELATO. `bin/hook_stop_fila1.py:925-947,998-1016,1732-1802`.
-
-O B3 bloqueia exclusivamente o merge. A fila pendente não impede encerrar o turno. `bin/hook_stop_fila1.py:1926-1931`.
-
-A execução em produção permanece [nao verificado].
-
-_6470 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6471 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
