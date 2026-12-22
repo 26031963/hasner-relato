@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 10:51:39.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (7.5 MB). Acoes na janela: **230**.
+**Medido em 22/12/2026 10:56:31.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (7.5 MB). Acoes na janela: **232**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 10:55:50 | Bash | Espera única: acorda no próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 10:55:48 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/11cd8aa9-99f6-418d-800f-2bd9c8db1dfb/tasks/b3l5e1t08.output; python3 bin/rc_sem_colher.py; echo rc=$?; for h in pista pista3; do echo "== $h"; ssh -o BatchMode=yes $h estado 2>&1 \| grep -E "rodando\|na fila" \| cut -c1-120; done; ls logs/O121/recorte_mut_j3/*.v \| wc -l; grep -L " FAILED (" lo ...` |
 | 10:50:44 | Bash | Espera única: acorda no próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 10:50:42 | Bash |  | `cd /home/ronald/saas-hasner; E=$PWD/logs/O121/medida_pronto/ensaio; cat > $E/roda.sh <<'EOF' #!/bin/bash # O121: caso de origem do aval, ensaio com escrita SO na sombra, rollback obrigatorio dentro do script cd /home/ronald/saas-hasner; E=/home/ronald/saas-hasner/logs/O121/medida_pronto/ensaio; O=/home/ronald/wt-o121-pouso-j3 trap '[ -s $E/ensaio.rc ] \|\| echo "rc=9 lancador saiu sem veredito $(d ...` |
 | 10:50:21 | Bash |  | `cd /home/ronald/saas-hasner; F=logs/O121/medida_pronto/ensaio/a_ensaio.py; sed -n '770,1125p' $F \| cut -c1-140; date; python3 bin/rc_sem_colher.py; exit 0` |
