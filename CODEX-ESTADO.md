@@ -1,7 +1,132 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 06:22** · publicado em **22/12/2026 06:22** (UTC-3)
+> Ultima resposta processada: **22/12/2026 06:28** · publicado em **22/12/2026 06:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 06:28 · sessao 7caf39f41c21 · - · - · origem=Ronald (tmux)
+
+M123, M125, M126, M136 e M145 permanecem vivos. Os cinco diffs enviados passaram em `git apply --check --recount`. Compilação integral e execução dos testes [nao verificado]. [nao verificado]
+
+- M123 — `app/ponto/tests/test_resolver_f1a.py:1071`
+- M125 — `app/ponto/tests/test_resolver_f1a.py:844`
+- M126 — `app/ponto/tests/test_resolver_f1a.py:861`
+- M136 — `app/ponto/tests/test_resolver_f1a.py:1071`
+- M145 — `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1263`
+
+## 22/12 06:28 · sessao e9d13c13facc · - · - · origem=Ronald (tmux)
+
+### M99
+
+Deve falhar `test_trabalhou_avulso_refaz_competencia_com_txt`, que exige o rejulgamento da célula (`app/ponto/tests/test_resolver_f1a.py:790`, asserção em `:346`).
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -624,7 +624,7 @@
+                 competencias.setdefault(competencia_do_fato(colaborador, instante), _so_a_data(instante))
+             if any(competencia_entregue(empresa_id, *comp) for comp in competencias):
+                 for dia_turno in sorted(dias_de_turno):
+-                    julgar_celula(colaborador, dia_turno, apply_=True, forcar=True, ato_humano=True)
++                    pass
+                 for dia in competencias.values():
+                     try:
+                         recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
+```
+
+### M100
+
+Deve falhar `test_trabalhou_avulso_refaz_competencia_com_txt`, que exige a relavra mensal (`app/ponto/tests/test_resolver_f1a.py:790`, asserção em `:348`).
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -626,13 +626,7 @@
+                 for dia_turno in sorted(dias_de_turno):
+                     julgar_celula(colaborador, dia_turno, apply_=True, forcar=True, ato_humano=True)
+                 for dia in competencias.values():
+-                    try:
+-                        recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
+-                                              ato_humano=True, no_atomic_do_ato=True)
+-                    except RuntimeError as erro:
+-                        # D45: a recusa da relavra desfaz o ato e chega ao envelope.
+-                        transaction.set_rollback(True)
+-                        return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': [str(erro)]}
++                    pass
+         # BUG 120: `objeto_id` e INTEIRO. Dia sem celula nao tem id, e a
+         # identidade vai no texto -- passar 'colab:data' aqui derrubava a
+         # escrita inteira pelo savepoint (ver core/observ.py::evento).
+```
+
+### M106
+
+Deve falhar `test_trabalhou_avulso_refaz_competencia_com_txt`, que exige a recusa do lote sobre competência exportada (`app/ponto/tests/test_resolver_f1a.py:801`).
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -3630,7 +3630,7 @@
+     for data in sorted(set(datas)):
+         r = _vc(colaborador=colab, data=data, veredito=veredito, autor=request.user,
+                 tipo_ausencia=(request.POST.get('tipo_ausencia') or None), request=request, motivo=motivo,
+-                ato_humano=veredito == 'trabalhou' and len(datas) == 1)
++                ato_humano=veredito == 'trabalhou')
+         if r['ok']:
+             oks.append('%s: %s' % (data.strftime('%d/%m'), '; '.join(r['acoes']) or 'nada a escrever'))
+             datas_aviso.update(r['datas_aviso_abono'])
+```
+
+### M109
+
+Deve falhar `test_trabalhou_avulso_refaz_competencia_com_txt`, que exige a relavra no atomic do ato (`app/ponto/tests/test_resolver_f1a.py:815`).
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -628,7 +628,7 @@
+                 for dia in competencias.values():
+                     try:
+                         recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
+-                                              ato_humano=True, no_atomic_do_ato=True)
++                                              ato_humano=True, no_atomic_do_ato=False)
+                     except RuntimeError as erro:
+                         # D45: a recusa da relavra desfaz o ato e chega ao envelope.
+                         transaction.set_rollback(True)
+```
+
+### M131
+
+Deve falhar `test_trabalhou_e_flip_devolvem_recusa_da_relavra_sem_gravar`, que exige a tradução da exceção em recusa (`app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:872`).
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -630,9 +630,7 @@
+                         recalcular_por_evento(colaborador, dia, motivo='veredito trabalhou',
+                                               ato_humano=True, no_atomic_do_ato=True)
+                     except RuntimeError as erro:
+-                        # D45: a recusa da relavra desfaz o ato e chega ao envelope.
+-                        transaction.set_rollback(True)
+-                        return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': [str(erro)]}
++                        raise
+         # BUG 120: `objeto_id` e INTEIRO. Dia sem celula nao tem id, e a
+         # identidade vai no texto -- passar 'colab:data' aqui derrubava a
+         # escrita inteira pelo savepoint (ver core/observ.py::evento).
+```
+
+Aplicação e compilação aguardam validação consolidada pelo agente principal. [nao verificado]
+
+## 22/12 06:28 · sessao 6c63d35c9b27 · - · - · origem=Ronald (tmux)
+
+M86, M87, M94 e M143 permanecem aplicáveis e distintos. Diffs enviados ao agente principal e validados com `git apply --check --recount` e compilação em memória.
+
+Testes que devem falhar, por inspeção: [nao verificado]
+
+- M86 — `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1183`
+- M87 — `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:817`
+- M94 — `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:983`
+- M143 — `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1220`
+
+Execução dos testes [nao verificado]. [nao verificado]
 
 ## 22/12 06:22 · sessao 54c80114032c · O121 · construtor · origem=Code
 
@@ -1567,164 +1692,4 @@ Nenhum arquivo foi escrito e nenhum teste executado. [nao verificado]
 - **Decisão:** retirar D3, menor superfície e menor complexidade, preservando o compromisso literal do aval x_4. A cura mais restritiva decorre da L-081 (`app/docs/LEIS.md:110`), com redução autorizada por `CLAUDE.md:231-234,278-281`. A saída de falha recupera o prefixo original. O resumo verde do censo ainda difere da main por causa do recibo obrigatório de prova (x_5, `bin/suite_impacto_host.sh:67-84`).
 - **Perguntas de lei:** 0. A falta de medida específica permanece [nao verificado], e não exige lei nova (`CLAUDE.md:203-207`).
 
-## 22/12 05:27 · sessao 50648b8ca6b0 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o contexto do ato humano e os arquivos do brief, depois abrir como fatia da O121 | onde: app/chamados/services/validacao.py:758
-
-## 1. Os bloqueios anteriores
-
-**ENTRADA-DE-OBRA (4) e (5): atendidos.** Construir sobre a t11 como fatia dependente da O121, com teto de uma fatia e duas voltas, respeita a lei. A junção indicada está registrada e o FOCO foi cumprido. `CLAUDE.md:273-282`, `app/docs/RELATO.md:93,996`.
-
-**Bloqueio de x_3: atendido no desenho.** D2 e D3 exigem a consulta antes da invalidez, do aceite e do carimbo, inclusive quando o dia já é folga. Correspondem à correção registrada. `app/docs/BACKLOG.md:2946`.
-
-Há, porém, um impedimento de implementação no contexto herdado da t11. `app/chamados/services/validacao.py:708-815`.
-
-## 2. Competência entregue
-
-**DECIDIDO PELA LEI L-113, L-002 e GERAR-TXT-NAO-FECHA-2112-1140:** deve-se consultar a autoridade da O121 para o ato humano individual. O corte autoriza expressamente o gravado da pessoa atingida pelo ato do admin quando existe TXT gerado e a competência permite o ato. `app/docs/LEIS.md:60,160-161`, `app/docs/PROMPTS.md:4179`.
-
-A base distingue dois contextos.
-
-- K6 continua identificando a existência de TXT vigente. `app/folha/export.py:668-706`.
-- O ato humano consulta os impedimentos reais, inclusive tranca, holerite próprio e `GUARDA_COMPETENCIA`. `app/ponto/services/fechamento.py:2007-2046`.
-
-O veto do aval deve acompanhar a autoridade vigente nesse contexto. O caminho genérico continua sujeito ao K6, expressamente protegido por teste da O121. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1212-1240`.
-
-**Problema do brief:** hoje o fio e o cartão chamam a porta sem `ato_humano=True`. A entrada existente com esse argumento exige `somente_pergunta=True`, que recusa respostas de folga. D2 e D3, como escritos, deixam essa incompatibilidade aberta. `app/chamados/services/acoes_disputa.py:27-32`, `app/chamados/services/fio.py:463`, `app/chamados/services/validacao.py:758,795`.
-
-## 3. Dependência da DIA
-
-**Ordena o pouso.** A O199 consome o dia já estabelecido em `data_evento`. A DIA é dona da unificação dessa origem, e seu B3 segura somente o merge. A construção pode avançar sobre a O121, respeitando a ordem de integração e a certificação da árvore final. `app/chamados/juizes.py:346-350`, `app/chamados/services/disputa_emissao.py:478`, `app/docs/RELATO.md:2`, `app/docs/BACKLOG.md:9`.
-
-## 4. Conferência do brief contra a BASE
-
-| Decisão | Veredito |
-|---|---|
-| D1 | Corrigir somente a exceção da folga. `bloqueada_competencia` também representa a F6 antiga, portanto o veto desse estado precisa preservar os demais caminhos. `materializacao.py:997-1005,1067` |
-| D2 | Reutilizar `entrega_que_barra_a_validacao`, garantindo o contexto correto da folga. `validacao.py:214-229` |
-| D3 | Incompleta. Falta explicitar a entrada humana avulsa e tomar a trava da entrega antes da trava do colaborador. `validacao.py:758-815`, `declarar_dia.py:197-219` |
-| D4 | Correta. Os dois cartões consomem o rótulo compartilhado. `chamados_tags.py:194-219`, `modal_fio.html:325`, `_pergunta_card.html:114` |
-| D5 | Correta como requisito. O C6 ainda pode conservar uma irmã respondida viva apesar do carimbo de encerramento. `juizes.py:1615-1640`, `veredito_celula.py:209-218` |
-| D6 | Correta. Provar também a repetição após o primeiro encerramento. `validacao.py:557-579,785-789` |
-
-Referências da tabela relativas aos respectivos módulos em `app/`.
-
-### Leitores e escritores
-
-Os quatro leitores diretos da guarda permanecem os mesmos na BASE.
-
-- `app/chamados/templatetags/chamados_tags.py:294,301`
-- `app/chamados/services/fio.py:537`
-- `app/colaboradores/services/calendario.py:129`
-
-Nenhum quinto leitor direto encontrado. O Resolver conserva seu filtro de aplicabilidade de horário. `app/colaboradores/services/calendario.py:126-134`.
-
-Dois consumidores merecem prova explícita.
-
-- A Central publica o destino após consultar a disponibilidade do fio e possui sua própria carga de competência. `app/chamados/services/tarefa_do_dia.py:289,611-638,1049-1059`.
-- Existe uma validação inline que percorre várias respostas. Ela deve permanecer fora da autorização avulsa da O121. `app/chamados/views_cobrar.py:172,205-226`.
-
-Censo dos escritores reconferido.
-
-- Carimbo de validação permanece em `app/chamados/services/validacao.py:165`.
-- Declaração passou para `app/ponto/services/declarar_dia.py:221`, chamando o escritor em `app/escala/folgas.py:478-527`.
-- Encerramento permanece em `app/ponto/services/veredito_celula.py:218`, pela porta de `app/chamados/models.py:3724`.
-
-### Texto exato a acrescentar ao brief
-
-**D2/D3 — substituir o trecho relativo ao `ato_humano`:**
-
-> O clique individual de Aceitar folga do dia, autorizado ao supervisor, usa o contexto avulso da O121 na testemunha e na porta. Adequar a entrada existente para aceitar essa classe sem ampliar a validação de horário, inline, lote ou automática. Consultar a mesma autoridade antes do aceite e de qualquer carimbo, inclusive folga já declarada. Preservar a ordem de travas Empresa → Colaborador, a releitura sob trava e os efeitos da declaração individual existentes.
-
-Fundamento em `app/chamados/services/validacao.py:758-815`, `app/chamados/services/fio.py:970-981`, `app/ponto/services/veredito_celula.py:260-286`.
-
-**ARQUIVOS — acrescentar:**
-
-> app/chamados/services/acoes_disputa.py app/chamados/views.py
-
-São as entradas compartilhada e de detalhe que precisam distinguir o clique avulso do caminho genérico. `app/chamados/services/acoes_disputa.py:19-32,65-70`, `app/chamados/views.py:514-534`.
-
-**RED — acrescentar:**
-
-> TXT vigente sem impedimento permite o aceite individual pela regra da O121; tranca com TXT, holerite próprio e GUARDA_COMPETENCIA recusam, inclusive dia já declarado. Validação genérica com TXT continua recusada. Provar os dois POSTs reais, a disponibilidade publicada pela Central e a preservação da F6 nos demais casos. Resposta isolada do colaborador não declara folga. [nao verificado]
-
-Fundamento em `app/ponto/services/fechamento.py:2007-2046`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1212-1240`, `app/chamados/services/materializacao.py:997-1005`.
-
-**PRONTO — acrescentar o que falta do aval:**
-
-> Pouso depois da O121 e da entrada correspondente da DIA, deploy, smoke de um aceite real pelo supervisor, recontagem das 291 respostas pela função real e lista das recusas por escala antiga infratora para a obra dona. Preservar Cadastro x Realidade e O246. CASO-DE-ORIGEM: col951, 24/09, competência [nao verificado]. [nao verificado]
-
-`CLAUDE.md:29-32,46-49`, `app/docs/BACKLOG.md:1659,1683,1726,2993`, `app/chamados/services/vigia_fio.py:259-274`.
-
-## 5. Perguntas de lei
-
-**Zero perguntas de lei novas.** As divergências identificadas são de contrato técnico e migração para a autoridade existente. `CLAUDE.md:197-215`, `app/docs/LEIS.md:59-62`.
-
-Com as correções textuais acima, a abertura pode seguir como fatia dependente. A execução dos RED, o fechamento efetivo das quatro irmãs, a contagem atualizada e a incidência da escala infratora permanecem [nao verificado].
-
-## 22/12 05:27 · sessao 0c7cbfd870cc · - · - · origem=Ronald (tmux)
-
-- **Impacto medido:** bateria verde de 143 selos em 2.900 s (48 min 20 s), carga 2,32, em `app/docs/RELATO.md:989`. Outra bateria verde de 142 selos em 5.670 s (94,5 min), em `app/docs/RELATO.md:1899`.
-- Censo anterior em 389,67 s (6,49 min), tentativa c420 em 601,84 s (10,03 min), cargas diferentes e tentativa encerrada. `app/docs/RELATO.md:1473`. Ganho efetivo da PROVA antes/depois e número diário de voltas que acionam host [nao verificado].
-- Três tentativas da pr7 entre 18:06 e 01:29, pela alteração de `app/docs/MAPA.md`, todas cortadas pelo teto de 420 s. `app/docs/RELATO.md:1362`. A n9 perdeu 39 min 37 s em quatro quedas, duas no censo. `app/docs/RELATO.md:284`.
-- Teto de **uma volta**, 420 s por censo, `app/docs/PROMPTS.md:4161`, aval x_4(5). A meta de 200 s da SELOS-LENTOS é distinta, `app/docs/BACKLOG.md:3008`, `app/docs/PROMPTS.md:4193`.
-- Uma volta em curso, nenhuma rodada concluída demonstrada. A primeira ficou na fila sem começar, `app/docs/RELATO.md:1496-1499`. As duas leituras antecipadas integram essa mesma volta, conforme x_3 e a definição da volta do meio em `CLAUDE.md:150-154`. Elas acionam o LACO independentemente da execução da bateria, `CLAUDE.md:216-228`.
-
-## 22/12 05:22 · sessao 4922e774b8e5 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED e mutantes e completar a prova de montagem do mundo | onde: bin/tests/test_suite_impacto_host_mundo.sh:33
-
-## Cura
-
-- **D1** — O runner confere o ramo de argumentos do selo da candidata antes de passar `--volta-intermediaria`. Há uma única execução. (`bin/suite_impacto_host.sh:49`)
-- **D2** — O SHA completo vem do `r.rc` da etapa colhida no RELATO da main. A referência ao commit, quando presente na prosa, precisa concordar com o recibo. (`bin/tests/test_censo_antes_da_vaga.sh:280`)
-- **D3** — O motivo da execução integral aparece no log com o prefixo `PROVA-POR-ENTRADA`, distinto do prefixo dos recibos. (`bin/tests/test_censo_antes_da_vaga.sh:167`, `bin/suite_impacto_host.sh:72`)
-- **D4** — Mantidos 168 mutantes, oito origens, oito controles e teto de 420 s. (`bin/tests/test_censo_antes_da_vaga.sh:34`, `bin/suite_impacto_host.sh:28`)
-
-## RED antes e depois
-
-| Testemunha | Antes da cura | Depois da cura |
-|---|---|---|
-| Candidata antiga | Exit 2 do selo | Verde | [nao verificado]
-| Pouso com prosa fora da regex antiga | rc 2, SHA devolvido vazio | Verde | [nao verificado]
-| Motivo da execução integral | Ausente do log | Verde | [nao verificado]
-
-Testemunhas em `bin/tests/test_suite_impacto_host_mundo.sh:458` e `:490`, `bin/tests/test_censo_antes_da_vaga.sh:737`.
-
-O porteiro terminou com `SO_CASOS falhas=0`, rc 3.
-
-- Antes — **10,90 s** (`/tmp/tmp.w2UR0l2LnA/porteiro-base.out:41`).
-- Depois — **12,79 s** (`/tmp/tmp.w2UR0l2LnA/porteiro-depois.out:55`).
-
-A diferença de 1,89 s representa 0,45% do teto de 420 s. O custo em produção permanece [nao verificado].
-
-## Mutantes
-
-Todos abaixo produziram VERMELHO pelas respectivas testemunhas locais.
-
-| Mutante | Regra retirada |
-|---|---|
-| `mundo-candidata-antiga` | Conferência do ramo que aceita o argumento |
-| `sha-so-relato` | Aceitação do pouso pela autoridade do recibo | [nao verificado]
-| `sha-curto` | Exigência do SHA completo |
-| `sha-ausente` | Exigência do SHA presente no recibo |
-| `relato-diverge` | Concordância entre RELATO e recibo |
-| `sem-colheita` | Vínculo obrigatório com a etapa colhida |
-| `sem-motivo` | Emissão do diagnóstico |
-| `mundo-motivo` | Encaminhamento do diagnóstico pelo runner |
-
-(`bin/tests/test_censo_antes_da_vaga.sh:798`, `bin/tests/test_suite_impacto_host_mundo.sh:471`, `:506`)
-
-## Limite da execução
-
-O `bash -n` passou nos três arquivos autorizados. O caso do mundo chegou a `contrato do executor OK`, mas terminou com rc 1 porque o sandbox impediu a criação da worktree descartável em `/tmp`. (`/tmp/tmp.w2UR0l2LnA/mundo-depois.out:3`, `bin/tests/test_suite_impacto_host_mundo.sh:33`)
-
-Selo integral, pre-opus e bateria de pouso [nao verificado]. Certificação pendente pelo Code e pelo opus verificador. [nao verificado]
-
-LEI-AKITA: origem=bin/suite_impacto_host.sh:50, testemunha=bin/tests/test_censo_antes_da_vaga.sh:588, RED=bin/tests/test_censo_antes_da_vaga.sh:737, quem-mais-le=bin/tests/test_censo_antes_da_vaga.sh:351, juizes novos=0, padrao=Architecture Conformance Test (armadilha: selar a FORMA e nao o SIGNIFICADO)
-
-(`app/docs/GLOSSARIO.md:15`)
-
-Perguntas de lei: 0.
-
-_6420 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6423 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
