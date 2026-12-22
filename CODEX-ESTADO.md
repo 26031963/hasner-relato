@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 12:45** · publicado em **22/12/2026 12:45** (UTC-3)
+> Ultima resposta processada: **22/12/2026 12:48** · publicado em **22/12/2026 12:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 12:48 · sessao 546568248d44 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: conferir REDs e certificar as inteiras no host | onde: bin/tests/test_rc_sem_colher.sh:1531
+
+## 1. Correções solicitadas
+
+- **B1 — FECHADO.** O RC usa `python3 -B` somente no guarda. As unidades voltam a herdar a política de bytecode do chamador. O pouso mantém a exportação existente na base. `bin/tests/test_rc_sem_colher.sh:1548,1599`; `bin/tests/test_suite_pouso_na_pista.sh:106`.
+- **B2 — FECHADO por leitura estática.** Os dois handlers substituíram a sinalização por PID numérico pela sinalização do job identificado na tabela do Bash. `bin/tests/test_rc_sem_colher.sh:1531-1543`; `bin/tests/test_suite_pouso_na_pista.sh:82-92`.
+- **F1 — FECHADO.** Os nove casos acrescentados à série levam consigo controles e mutantes, pois a classificação usa o nome do caso exercitado. A contagem estática resulta em 148 unidades em série e 349 em paralelo. `bin/tests/test_rc_sem_colher.sh:1262,1272-1489,1615-1627,1678-1684`.
+
+A política de bytecode corresponde à base nos dois selos. O ambiente completo difere em `HOME` e `TMPDIR` privados, além do cwd e stdin das unidades do RC. `bin/tests/test_rc_sem_colher.sh:1595-1606`; `bin/tests/test_suite_pouso_na_pista.sh:113-118`.
+
+A régua herda o ambiente chamador. O executor de host já fornece `PYTHONDONTWRITEBYTECODE=1`. `bin/regua.sh:140`; `bin/suite_impacto_host.sh:47`.
+
+## 2. Regressões do delta
+
+| Situação | Resultado da leitura |
+|---|---|
+| Sinal antes de guardar o PID | O fallback por `$!` cobre essa janela. RC:1532; pouso:84. | [nao verificado]
+| Guarda com job diferente de `%1` | Nenhum produtor desse cenário encontrado no fluxo externo normal. RC:1529-1548; pouso:81-98. | [nao verificado]
+| `wait` dentro do handler | Os sinais tratáveis são ignorados durante a espera pela limpeza. RC:1533-1542; pouso:83-92. | [nao verificado]
+| Alteração do rc normal | Ambos capturam e preservam o rc do guarda. RC:1731-1735; pouso:99-103. | [nao verificado]
+| Processo residual | Os guardas mantêm o recolhimento dos descendentes. RC:1578-1592,1716-1721; pouso:59-72. | [nao verificado]
+
+Referências RC correspondem a `bin/tests/test_rc_sem_colher.sh` e pouso a `bin/tests/test_suite_pouso_na_pista.sh`.
+
+Comportamento efetivo nas janelas de sinal, reciclagem de PID e limpeza sob KILL [nao verificado].
+
+## 3. Outros prazos reais
+
+- **RC:** `caso_proxima_espera` e `caso_ociosa_espera` continuam em paralelo, mas verificam a testemunha `LACO.entrou`. O teto de quatro segundos existe na forma da espera. O veredito depende da entrada no laço, da saída e do rc. `bin/tests/test_rc_sem_colher.sh:183-189,867-871,913`.
+- **Pouso:** existem timeouts reais dos comandos e pausas de três segundos nas releituras. Os casos conferem quantidade, ordem, conteúdo e rc das chamadas. `bin/suite.sh:148-152,501-523,733,764`; `bin/tests/test_suite_pouso_na_pista.sh:498-549`.
+
+Nenhum outro caso com comparação de duração em segundos, equivalente aos corrigidos em F1, foi identificado.
+
+## 4. Fila remanescente
+
+- **B3 — FILA.** O produtor normal cria a pasta e fornece os argumentos internos. O caminho forjado exigiria outro chamador, não identificado na cópia. O escritor potencial continua sendo o mutador Python. `bin/tests/test_rc_sem_colher.sh:89-93,1499-1506,1595-1606,1637-1638,1655-1656`.
+- **F2 — FILA.** Sustenta-se. O produtor real do sinal de prazo é o executor de host, cujo `timeout --foreground` captura a saída do selo. Os guardas continuam com limpeza sem teto próprio. Travamento efetivo da limpeza [nao verificado]. `bin/suite_impacto_host.sh:47-48`; `bin/tests/test_rc_sem_colher.sh:1578-1592`; `bin/tests/test_suite_pouso_na_pista.sh:59-69`.
+- **F3 — FILA.** Permanece o `mkdtemp` implícito do RC. O host fornece `/tmp` explicitamente. Produtor real de `TMPDIR` inválido [nao verificado]. `bin/tests/test_rc_sem_colher.sh:1710`; `bin/suite_impacto_host.sh:219`.
+- **F4 — FILA.** Certificação dinâmica e resultados dos REDs narrados em x_4 [nao verificado].
+
+Mantidos F3 e F4 do laudo anterior, pois continuam pendentes.
+
+## 5. Preservação da cobertura
+
+| Selo | Casos | Controles | Mutantes | Total |
+|---|---:|---:|---:|---:|
+| RC | 156 | 156 | 185 | 497 |
+| Pouso | 53 | 0 separados | 65 | 118 | [nao verificado]
+
+`bin/tests/test_rc_sem_colher.sh:1262-1489,1670`; `bin/tests/test_suite_pouso_na_pista.sh:982-991,1180,1187-1206,1410`.
+
+Pelo x_1 e x_2 fornecidos, os inventários e as mutações foram preservados, inclusive os dois mutantes de bytecode e a mutação do certificador na cópia própria. `bin/tests/test_rc_sem_colher.sh:1398-1399`; `bin/tests/test_suite_pouso_na_pista.sh:1210-1223,1356-1357`.
+
+Identidade independente do hash e da base, mordida integral e tempos efetivos abaixo de 300 segundos [nao verificado].
+
+**Conclusão:** nenhum bloqueante adicional identificado na leitura da correção. Laudo entregue em texto, sem gravação de `r.md`.
 
 ## 22/12 12:45 · sessao ed938a863efb · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
 
@@ -2844,126 +2903,4 @@ As falhas monetárias de D3 devem ocorrer na asserção de `app/ponto/tests/test
 
 Mutantes descritos para aplicação pelo Code. Certificação pendente do rito RED-CERTO e opus final [nao verificado].
 
-## 22/12 09:14 · sessao f473ef9b2096 · O121 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/ponto/services/fechamento.py:2323
-
-O121 j3 implementada nos quatro arquivos autorizados.
-
-- D1 — Caixa de seleção disponível para o lote, preservando o veto avulso de Trabalhou. `_calendario_grade.html:157`.
-- D2 — Consulta ao universo somente quando o ato humano produz zero lavras. `fechamento.py:2323`.
-- D3 — `RuntimeError` e `ValueError` da relavra retornam recusa com rollback integral. `justificativa.py:818`.
-- D4 — Oito testes novos e a inversão da asserção existente. `test_o121_gerar_txt_nao_fecha.py:829,837,1145,1160,1169,1178,1220,1223,1226`. [nao verificado]
-
-AST, compilação em memória dos três arquivos Python e `git diff --check` passaram. RED, execução dos mutantes e suíte [nao verificado]. [nao verificado]
-
-**Observação D4(iii)** — A aprovação com somente TXT da competência 11 relavra exclusivamente a competência 11. Esse caso é de preservação em j2 pela leitura de `justificativa.py:332-354`. Sua execução e possíveis recusas anteriores estão [nao verificado].
-
-LEI-AKITA: origem=fechamento.py:2323 e justificativa.py:818 e _calendario_grade.html:157, testemunha=fechamento.py:505, RED=test_o121_gerar_txt_nao_fecha.py:837,1145,1169,1178,1220,1223, quem-mais-le=justificativa.py:344,457; flip_batida.py:107; veredito_celula.py:382,661; views.py:3376,3632; calendario.py:227; fechamento.py:752, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11)
-
-## Mutantes independentes
-
-Patches sobre a cura, com três linhas de contexto. Compilação em memória dos mutantes Python conferida. Resultado de execução [nao verificado].
-
-**(a)** Reintroduzir o veto na caixa. RED esperado em `test_o121_gerar_txt_nao_fecha.py:829,872`.
-
-```diff
---- a/app/templates/colaboradores/partials/_calendario_grade.html
-+++ b/app/templates/colaboradores/partials/_calendario_grade.html
-@@ -154,7 +154,9 @@
-     {% if pode_veredito and dia.resolver_dia_oferecido %}{# VEREDITO-CELULA #}
-     <div style="margin-top:3px;text-align:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;">
-       {% if not dia.resolver_f1a_impedimento %}
-+      {% if not dia.trabalhou_impedimento %}
-       <input type="checkbox" name="datas" value="{{ dia.data|date:'Y-m-d' }}" form="lote-veredito" title="Selecionar este dia para resolver em lote" style="margin:0;">
-+      {% endif %}
-       {% include 'ponto/partials/_veredito_dia.html' with colab_pk=colaborador.pk data=dia.data volta=volta_url opcoes_f1a=dia.resolver_f1a_opcoes trabalhou_impedimento=dia.trabalhou_impedimento %}
-       {% endif %}
-       <button type="button" title="Abrir Pauta DP sobre este dia (leva colaborador e data)" onclick="hxPautasAbrir('dp', {colab: {{ colaborador.pk }}, data: '{{ dia.data|date:'Y-m-d' }}'})" style="cursor:pointer;font-size:9px;padding:1px 3px;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;font-weight:700;line-height:1.2;white-space:nowrap;">DP</button>
-```
-
-**(b)** Retirar a consulta ao universo e sua saída autorizada. RED esperado em `test_o121_gerar_txt_nao_fecha.py:1145,1169,1178`.
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2320,12 +2320,6 @@
-         lavrados, barrados = recalcular_fechamento_mes(
-             _m, _a, colaborador_ids=[colaborador.pk], motivo_exportada=motivo,
-             propagar_falha=True, retornar_barrados=True)
--        if (not lavrados and ato_humano
--                and not universo_da_competencia(_m, _a, colaborador.empresa_id).filter(pk=colaborador.pk).exists()):
--            _log.getLogger(__name__).info(
--                'fechamento por evento: colab=%s fora do universo da competencia=%02d/%s motivo=%s',
--                colaborador.pk, _m, _a, motivo)
--            return
-         if not lavrados and (ato_humano or barrados.get(colaborador.pk) != 'competencia_entregue'):
-             raise RuntimeError('evento %s sem lavra: colab=%s competencia=%02d/%s veto=%s'
-                                % (motivo, colaborador.pk, _m, _a, barrados.get(colaborador.pk)))
-```
-
-**(c)** Aceitar qualquer zero lavras no ato humano. RED esperado em `test_o121_gerar_txt_nao_fecha.py:1226`.
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2320,8 +2320,7 @@
-         lavrados, barrados = recalcular_fechamento_mes(
-             _m, _a, colaborador_ids=[colaborador.pk], motivo_exportada=motivo,
-             propagar_falha=True, retornar_barrados=True)
--        if (not lavrados and ato_humano
--                and not universo_da_competencia(_m, _a, colaborador.empresa_id).filter(pk=colaborador.pk).exists()):
-+        if not lavrados and ato_humano:
-             _log.getLogger(__name__).info(
-                 'fechamento por evento: colab=%s fora do universo da competencia=%02d/%s motivo=%s',
-                 colaborador.pk, _m, _a, motivo)
-```
-
-**(d)** Deixar escapar `RuntimeError`. RED esperado nas duas rotas em `test_o121_gerar_txt_nao_fecha.py:1220`.
-
-```diff
---- a/app/ponto/services/justificativa.py
-+++ b/app/ponto/services/justificativa.py
-@@ -817,7 +817,7 @@
-             valor_depois={'batida_id': batida_s.pk, 'chamados_fechados': n_fechados})
-         try:
-             _relavrar_justificativa_avulsa(j, entregues, motivo='saída materializada #%s' % j.pk)
--        except (RuntimeError, ValueError) as erro:
-+        except ValueError as erro:
-             _tx.set_rollback(True)
-             return (False, None, str(erro), 'form')
- 
-```
-
-**(e)** Deixar escapar `ValueError`. RED esperado nas duas rotas em `test_o121_gerar_txt_nao_fecha.py:1223`.
-
-```diff
---- a/app/ponto/services/justificativa.py
-+++ b/app/ponto/services/justificativa.py
-@@ -817,7 +817,7 @@
-             valor_depois={'batida_id': batida_s.pk, 'chamados_fechados': n_fechados})
-         try:
-             _relavrar_justificativa_avulsa(j, entregues, motivo='saída materializada #%s' % j.pk)
--        except (RuntimeError, ValueError) as erro:
-+        except RuntimeError as erro:
-             _tx.set_rollback(True)
-             return (False, None, str(erro), 'form')
- 
-```
-
-**(f)** Retornar a recusa permitindo a gravação parcial. RED esperado na comparação da foto após o POST avulso em `test_o121_gerar_txt_nao_fecha.py:1216`.
-
-```diff
---- a/app/ponto/services/justificativa.py
-+++ b/app/ponto/services/justificativa.py
-@@ -818,7 +818,6 @@
-         try:
-             _relavrar_justificativa_avulsa(j, entregues, motivo='saída materializada #%s' % j.pk)
-         except (RuntimeError, ValueError) as erro:
--            _tx.set_rollback(True)
-             return (False, None, str(erro), 'form')
- 
-     return (True, None, f'Saida materializada para {j.colaborador.nome} em {hora_local(ts_saida, "%d/%m/%Y %H:%M")}. {n_fechados} chamado(s) fechado(s).', 'fila')
-```
-
-_6489 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6490 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
