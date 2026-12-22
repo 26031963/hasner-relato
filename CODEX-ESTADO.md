@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 17:10** · publicado em **22/12/2026 17:10** (UTC-3)
+> Ultima resposta processada: **22/12/2026 17:14** · publicado em **22/12/2026 17:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 17:14 · sessao ddf19431e26b · TELA-DO-COLAB-NAVEGADOR-V2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code confirmar zero falhas na suite | onde: app/templates/chamados/partials/_card_atendimento.html:80
+
+- **P1:** atributo `data-resposta-pergunta` movido para depois de `action`, exclusivamente nas linhas 80 e 174 do template.
+- **P2:** a busca encontrou dependência da ordem somente em `app/chamados/tests/test_rotulo_do_estado_um_nome.py:337`. Os seletores de `meu_atendimento.html:505` e `test_tela_do_colab_navegador_chromium.py:127,225` independem da ordem.
+- **P3:** o diff contra `1069bf8a` apresentou somente esses dois formulários com atributo inserido antes de `method`. Ambos corrigidos.
+
+**RED:** conferência isolada da regex existente encontrou 0 formulários antes e 2 depois, preservando os atributos. Resultado da suite completa [nao verificado]. [nao verificado]
+
+**Mutantes:** nenhum novo, conforme o brief.
+
+LEI-AKITA: origem=_card_atendimento.html:80,174, testemunha=meu_atendimento.html:505, RED=test_rotulo_do_estado_um_nome.py:337, quem-mais-le=test_tela_do_colab_navegador_chromium.py:127,225, juizes novos=0, padrao=Policy Enforcement Point (app/docs/GLOSSARIO.md:33).
 
 ## 22/12 17:10 · sessao a7550758abbd · PORTA-MEDE-A-QUE-VAI-SAIR · censo · origem=Code
 
@@ -2712,203 +2726,4 @@ Casos construídos abaixo. D representa o dia previsto do turno. Minutos brutos 
 
 [truncado em 20000 de 34610 caracteres]
 
-## 22/12 13:06 · sessao 07293f669612 · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
-
-RESUMO: achado | proximo: construcao unica da causa C apos O121 e causas D, E, G e F | onde: app/ponto/services/fechamento.py:1279
-
-# Dossiê — causa C
-
-## 1. Mapa curto
-
-| Lugar | Decisão atual | Veredito |
-|---|---|---|
-| `credito_parcial.py:73` | Atribui o atraso ao dia civil da entrada. | Dívida real. Ignora o dia já apurado pelo motor. |
-| `dia_pago.py:109` | Consulta o mapa do motor, com retorno ao dia civil quando falta a identidade do período. | Acerta quando o mapa responde. Conserva um segundo juiz para a ausência de resposta. |
-
-O crédito tem **um chamador produtivo indireto**, pelo agrupador `atraso_por_dia`, utilizado pelo fechamento. O helper do DiaPago tem **dez chamadas produtivas**, distribuídas entre lavratura, calculador e testemunhas da folha. `app/ponto/services/credito_parcial.py:84`, `app/ponto/services/fechamento.py:1279`, `app/ponto/services/dia_pago.py:151`, `app/ponto/calculador/alimentacao.py:399`, `app/folha/porta_export.py:108`.
-
-A causa C não está curada pelo fato de sua exposição medida ser zero. Os dois lugares permanecem J na catraca. `app/ponto/tests/test_contract_no_batida_date.py:323`, `:326`.
-
-**Achado adicional para o desenho:** a dobra da folga em feriado utiliza `_dia_de` durante a composição do próprio mensal, antes da lavratura diária. Portanto, a recusa por cobertura incompleta precisa respeitar também essa fronteira. `app/ponto/services/fechamento.py:1237`, `:1245`.
-
-## 2. Censo de leitores e escritores
-
-### 2.1 Crédito parcial
-
-| Valor ou função | Escritor/decisor | Leitores produtivos |
-|---|---|---|
-| Dia do período | `credito_parcial.py:73` | `atraso_por_dia`, `credito_parcial.py:84` |
-| Minutos de atraso por dia | `credito_parcial.py:80` | `fechamento.py:1279` |
-| Créditos por dia | `credito_parcial.py:35` | `fechamento.py:1280` |
-| Crédito efetivamente usado | `credito_parcial.py:91` | `fechamento.py:1281` |
-| `_atrasos_dia`, `_creditos_dia` | `fechamento.py:1279` | `abater_no_proprio_dia` em `:1281`, lavraturas motor e oráculo em `:1468` e `:1531` |
-| `FechamentoMensal.horas_atraso` | `fechamento.py:1282`, persistência em `:1430` | Exportação, consultas do fechamento, relatórios e comparadores |
-| `DiaPago.horas_atraso`, `detalhe.credito_parcial_min` | `dia_pago.py:293` | Leitores da lavratura e teste específico em `relatorios/tests/test_s3_cartao_le_dia_pago.py:159` |
-
-Os caminhos nesta tabela são relativos a `app/ponto/services/`, exceto o teste de relatórios. [nao verificado]
-
-As funções irmãs `parciais_pagas_por_dia`, `tem_ponta` e `parciais_com_ponta_por_dia` determinam o universo dos créditos e alimentam também o teto. Seus leitores incluem o motor e o calculador. Devem conservar o contrato atual. `app/ponto/services/credito_parcial.py:16`, `:50`, `:62`, `app/ponto/motor_calculo_v2.py:1442`, `app/ponto/calculador/alimentacao.py:620`.
-
-### 2.2 Todas as chamadas produtivas de `_dia_de`
-
-| Arquivo | Linha | Finalidade |
-|---|---:|---|
-| `app/ponto/services/dia_pago.py` | 151 | Agrupar dobra de folga-feriado |
-| Mesmo | 198 | Períodos normais |
-| Mesmo | 250 | FT com escala certa |
-| Mesmo | 262 | FT promovida a feriado |
-| Mesmo | 276 | FT sem escala certa |
-| `app/ponto/calculador/alimentacao.py` | 399 | Dias com promoção a feriado |
-| Mesmo | 413 | Distribuição das rubricas da partição FT |
-| Mesmo | 424 | Demais períodos em dias com FT |
-| `app/folha/porta_export.py` | 108 | Testemunha espelho × DiaPago |
-| Mesmo | 346 | Testemunha do teto de HE |
-
-`dobra_da_folga_feriado` possui três chamadas produtivas: mensal, lavratura diária e calculador. `app/ponto/services/fechamento.py:1245`, `app/ponto/services/dia_pago.py:261`, `app/ponto/calculador/alimentacao.py:402`.
-
-### 2.3 Escritores e consumidores da lavratura
-
-- **Mapa de identidade:** o motor escreve `id(periodo) → data_jornada` antes de inserir o período nas listas. O fechamento concatena as listas e mescla os mapas das fatias, mantendo as identidades. `app/ponto/motor_calculo_v2.py:2879`, `:2911`, `:2913`, `:3146`, `app/ponto/services/fechamento.py:427`, `:441`.
-- **Lavratura:** `_lavrar_dia_pago` é alias da mesma função, chamado para as versões motor e oráculo. A substituição das linhas é atômica, mediante `delete` e `bulk_create`. `app/ponto/services/fechamento.py:1463`, `:1527`, `app/ponto/services/dia_pago.py:393`.
-- **Retrato:** `retratar_exportada` lê o mensal gravado, a grade e as linhas existentes. Escreve os três campos de grade, podendo criar linhas. Não chama `_dia_de`. A justificativa antiga do fallback na docstring desse helper ficou obsoleta. `app/ponto/services/dia_pago.py:123`, `:546`, `:550`, `:622`.
-- **Outras portas de escrita:** `apurar_furo_da_exportada` atualiza o furo e seu carimbo. `restaurar_fechamento` é a porta de restauração do mensal. `app/ponto/services/dia_pago.py:761`, `:763`, `app/ponto/services/fechamento.py:1712`.
-
-### 2.4 Leitores dos valores publicados [nao verificado]
-
-| Família | Leitores encontrados |
-|---|---|
-| TXT | `app/folha/export.py:400`, `:466`. A rubrica de atraso combina atraso com saída antecipada. |
-| Testemunhas da folha | `app/folha/porta_export.py:108`, `:274`, `:346`, `:451`, `:623`, `:721` |
-| Espelho | `app/ponto/services/espelho.py:117`, `:468`, `:854` |
-| PDF e template | `app/relatorios/pdf_espelho.py:298`, `:468`, `:540`, `app/templates/ponto/espelho.html:53`, `:282` |
-| Calendário | `app/colaboradores/services/calendario.py:26`, `:872` |
-| API | `app/api/views.py:1430`, `:1455` |
-| Cartão e extrato | `app/relatorios/cartao_pela_celula.py:134`, `:175`, `:336`, `:422`, `app/relatorios/views.py:554`, `:588` |
-| Gestão de HE | `app/ponto/services/gestao_he.py:256`, `app/ponto/services/autorizacao_he_periodo.py:172` |
-| Foto e auditoria | `app/chamados/services/foto_e4b.py:300`, `app/ponto/portas/regen_exportada.py:77`, `app/inteligencia/management/commands/calcular_scores.py:74` |
-| Leitores internos da entidade | `app/ponto/services/dia_pago.py:634`, `:656`, `:777`, `:849`, `:930`, `:977`, `:1007` |
-
-A identidade do dia afeta todas as rubricas transportadas pelos períodos, os detalhes de FT e crédito e a existência da linha diária. DSR reflexo e banco continuam na linha de ajuste. `app/ponto/services/dia_pago.py:198`, `:250`, `:262`, `:276`, `:293`, `:377`, `:381`.
-
-### 2.5 Comandos, eventos e cron
-
-- `recalcular_fechamento` e a tela entram pelo mesmo escritor. `app/ponto/management/commands/recalcular_fechamento.py:83`, `app/ponto/views.py:1265`.
-- `lavrar_dias_pagos` utiliza fechamento e retrato. Sua modalidade de backfill escreve DiaPago, embora preserve o mensal. `app/ponto/management/commands/lavrar_dias_pagos.py:85`, `:108`, `app/ponto/services/fechamento.py:752`.
-- `diff_calculador` intercepta `lavrar` pelo alias `_dpm`, captura resultado e partição FT e posteriormente chama `_rubricas_da_particao_ft`. É consumidor adicional do contrato da medição. `app/ponto/management/commands/diff_calculador.py:127`, `:140`, `:299`, `:300`.
-- A revisão, os eventos e a regeneração também alcançam a lavratura. `app/ponto/services/fechamento.py:2334`, `:2375`, `:2416`, `:2488`, `app/ponto/portas/regen_exportada.py:286`.
-- Os comandos de recálculo, backfill e DIFF são classificados como execução por ato. O cron `gerar_celulas` alcança indiretamente o mensal dos colaboradores tocados pelo evento. `app/config/crons.py:1126`, `:1139`, `:1239`.
-- Frequência efetivamente executada e chamadas externas à cópia: [nao verificado].
-
-### 2.6 Testes e aliases [nao verificado]
-
-| Contrato | Testes localizados | [nao verificado]
-|---|---|
-| Crédito no dia próprio | `app/ponto/tests/test_credito_no_proprio_dia.py:66`, `:73`, `:80`, `:89` |
-| Universo das parciais | `app/ponto/tests/test_h12h06b_parcial_pelo_juiz.py:109`, `:114` |
-| Mapa e fallback | `app/ponto/tests/test_o116_lavratura_le_o_dia_do_motor.py:55`, `:68`, `:77`, `:84`, `:104`, `:122` |
-| Soma, idempotência, FT | `app/ponto/tests/test_dia_pago_soma.py:79`, `:160`, `:229`, `:254`, `:269` |
-| Oráculo e recusa | `app/ponto/tests/test_s5b_troca_ligada.py:36`, `:98`, `app/ponto/tests/test_e6_oraculo_julga_impar.py:204` |
-| Falha técnica transacional | `app/ponto/tests/test_feriado_um_juiz_porta.py:991` |
-| Feriado e testemunhas | `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:471`, `app/ponto/tests/test_feriado_um_juiz.py:1020`, `app/folha/tests/test_porta_do_export.py:347`, `:420` |
-| Crédito lido pelo cartão | `app/relatorios/tests/test_s3_cartao_le_dia_pago.py:159` |
-| Medida estrutural | `app/core/tests/test_medida_turno_do_par.py:236`, `:294` |
-| Mutantes existentes | `app/ponto/tests/ramo2b_c2n_mutantes.py:35`, `app/ponto/tests/ramo2b_c2u_mutantes.py:38`, `app/ponto/tests/feriado_um_juiz_mutantes.py:319` |
-
-Há fixtures de `lavrar` que entregam períodos sintéticos sem mapa, por exemplo `app/ponto/tests/test_dia_pago_soma.py:234` e `:260`. A migração da assinatura tem de alcançar esses testes com uma identidade explicitamente declarada.
-
-O censo nominal fecha as chamadas diretas dos dois helpers e seus aliases produtivos encontrados na cópia. A cobertura integral dos acessos dinâmicos aos campos da entidade e da execução de todos os testes dependentes permanece [nao verificado]. [nao verificado]
-
-## 3. Leis herdadas
-
-| Lei | Aplicação à causa C |
-|---|---|
-| L-002 | Todas as testemunhas leem a mesma autoridade. `app/docs/LEIS.md:60` |
-| L-007 | Escritor único e ausência de resposta declarada. `app/docs/LEIS.md:65` |
-| L-025 | Universo de batidas apuráveis, excluídas as retratadas. `app/docs/LEIS.md:76` |
-| L-084 | Pontualidade depende do cadastro do dia. `app/docs/LEIS.md:118` |
-| L-085 | Jornada atribuída ao dia de início. `app/docs/LEIS.md:119` |
-| L-086 | Folga, domingo e feriado pelo dia da jornada, respeitando a emenda do feriado pelo ciclo. `app/docs/LEIS.md:120` |
-| L-088 e L-103 | Furo em aberto e zero declarado de dia sem par. `app/docs/LEIS.md:122`, `:131` |
-| L-090 | Competência conforme corte da empresa. `app/docs/LEIS.md:125` |
-| L-093 | Teto de pontualidade anterior ao crédito. `app/docs/LEIS.md:113` |
-| L-095 | Dinheiro diário lavrado uma vez, com testemunhas leitoras. `app/docs/LEIS.md:115` |
-| L-099 | Coerência, determinismo, idempotência e dono da divergência. `app/docs/LEIS.md:124` |
-| L-110 | Casos pela regra antes do código. DIFF como impacto. `app/docs/LEIS.md:138` |
-| L-111 | Retirada de segundo juiz que perde sua finalidade. `app/docs/LEIS.md:139` |
-| L-132 | Jornada e pares envolvidos na troca de vínculo segundo o vínculo julgado. `app/docs/LEIS.md:155` |
-| L-009, L-094, L-092 e L-113 | Limites do apply, impacto prévio, trilha e proteção do exportado conforme o aval vigente. `app/docs/LEIS.md:67`, `:114`, `:127`, `:160` |
-
-O corte **CREDITO-NO-PROPRIO-DIA**, de 17/09, já estabelece a proibição de transferir crédito entre dias. `app/docs/TICKETS.md:1108`, `app/ponto/services/credito_parcial.py:91`.
-
-O **MOTOR-14-VOLTA-2112-0145** proíbe expressamente dia desconhecido que retenha TXT ou derrube mensal. Essa obrigação alcança a recusa do DiaPago. `app/docs/CORTES.md:946`.
-
-O **DIVIDA-A-ZERO-1812-1410** proíbe juiz novo, mudança conjunta de cálculo e afrouxamento da catraca. `app/docs/CORTES.md:809`.
-
-## 4. Contrato de entrada
-
-### Autoridade, identidade e carga
-
-1. O juiz geométrico é `_data_do_turno`, alcançado por `parear_turnos` e `turnos_de_batidas`. `app/ponto/turnos.py:255`, `:325`, `:1177`, `:1526`.
-2. O motor consome as marcas já carregadas e os marcos do DNA. `_dia_do_turno` traduz os turnos em um mapa de instantes de entradas. `app/ponto/motor_calculo_v2.py:976`, `:993`.
-3. `calcular_mes` atribui e publica o dia para cada objeto de período que conserva. `app/ponto/motor_calculo_v2.py:2798`, `:2879`, `:3146`.
-4. O fechamento entrega o resultado composto, preservando a identidade dos períodos de cada fatia. É esse mapa que a causa C deve consumir. `app/ponto/services/fechamento.py:441`, `:1004`, `:1480`.
-
-**Limite importante:** o mapa publicado pelo motor ainda possui dívida a montante. O índice interno guarda marcas gravadas como E e `calcular_mes` pode preencher o dia civil ou aplicar herança. A causa C passa a ler a resposta publicada. A correção dessa origem pertence às causas B e à obra dona da herança. `app/ponto/motor_calculo_v2.py:999`, `:1003`, `:2798`, `:2826`, `app/ponto/tests/test_contract_no_batida_date.py:306`, `:309`.
-
-### Universo, unidades e custo
-
-| Entrada | Contrato |
-|---|---|
-| Batidas | Apuráveis do colaborador, ordenadas por timestamp, com um dia de margem em cada lado. Exclui retratadas. `app/ponto/turnos.py:2997`, `app/ponto/janelas.py:12`, `app/ponto/services/fechamento.py:883` |
-| Períodos | Objetos pertencentes ao resultado da mesma apuração. Dia dentro da janela julgada pelo motor. `app/ponto/motor_calculo_v2.py:2845`, `:2879` |
-| Crédito | Ausência aprovada para folha, tipo pago, parcial, sem período declarado, dentro do recorte. `app/ponto/turnos.py:2609`, `app/ponto/services/credito_parcial.py:29`, `:45`, `:49` |
-| Atraso | Minutos de `resultado.periodos`, após o teto. FT fica fora desse agrupamento. `app/ponto/motor_calculo_v2.py:376`, `:3147`, `app/ponto/services/fechamento.py:1279` |
-| Conversão | Minutos nos mapas. Horas no mensal e na lavratura, com arredondamento do mensal. `app/ponto/services/fechamento.py:1282`, `app/ponto/services/dia_pago.py:296` |
-| Escala | Vínculo e régua da fatia que produziu o período. A partição FT recebe contexto por identidade. `app/ponto/services/fechamento.py:426`, `:1239` |
-
-**Custo da cura proposto: zero consultas adicionais.** A consulta do dia deve ser uma leitura em memória, O(1) por período, sem nova carga do juiz. O fechamento já carrega células em lote e injeta o mapa no motor. `app/ponto/services/fechamento.py:846`, `:1000`, `app/escala/utils.py:85`.
-
-Contagem de queries e duração efetivas da construção: [nao verificado].
-
-## 5. Matriz de casos pela regra
-
-D = 09/12/2026, salvo indicação. Para isolar a causa C, os valores abaixo representam minutos de relógio e atraso já entregue pelo motor, em fixture cujo cadastro sustente esses valores. Resultados executados: [nao verificado].
-
-| Caso | Cadastro e batidas | Resposta da regra e RED exigido | Código atual, por leitura |
-|---|---|---|---|
-| C1 | Turno 23:50–07:50 em D. E00:20/S07:50 em D+1. Crédito de 30 em D. | Atraso líquido **0**. Linha em D. L-085, L-093 e corte 17/09. | Agrupa 30 em D+1 e conserva os 30 de desconto. `credito_parcial.py:77`, `fechamento.py:1282` |
-| C2 | Mesmo turno, crédito de 30 somente em D+1. | Atraso líquido **30** em D. L-085 e corte 17/09. | Usa indevidamente o crédito de D+1 e zera o atraso. Mesmas linhas de C1. |
-| C3 | Mesmo turno, crédito de 60 em D, atraso de 30, outro atraso de 20 em outro dia. | Usa 30. Conserva os outros 20. RED do excedente. `credito_parcial.py:91` | Perde o abatimento de D quando a entrada civil cai em D+1. `credito_parcial.py:77` |
-| C4 | Turno noturno com crédito em D, porém atraso zero. | Nenhuma alteração de minuto. L-093. | O agrupador não insere atraso zero. `credito_parcial.py:85` |
-| C5 | 12x36, plantão em D, folga D+1. E00:02/S07:50 em D+1. | 468 minutos brutos pertencem a D. Não nasce FT em D+1. L-085/L-086. | DiaPago acerta se o mapa publica D. Crédito atribui eventual atraso à entrada civil. `dia_pago.py:128`, `credito_parcial.py:77` |
-| C6 | Jornada partida em D, 18:00–22:00 e 03:00–07:00 em D+1 feriado. | Ambos os períodos pertencem a D quando assim julgados. 480 minutos brutos na jornada. L-085/L-086. | Com mapa completo, `_dia_de` agrupa corretamente. `dia_pago.py:128`, `:151` |
-| C7 | Corte 21. Turno em 20/12, E21/12 00:20/S07:50. Crédito de 30 em 20/12. | Competência 12, abatimento de 30. Competência 01 sem esse período. L-085/L-090. | Atribuição civil põe o atraso em 21/12, fora do recorte dos créditos da 12. `credito_parcial.py:30`, `:77` |
-| C8 | A noturno até D, B diurno desde D+1. Batidas de C1 pertencentes ao plantão de A. | Dia D, crédito de D, vínculo A. L-132. | Com período recebido corretamente da fatia, DiaPago acerta. Crédito erra a chave. `fechamento.py:426`, `:441`, `:1279` |
-| C9 | Troca A/B. Par 22:00–02:00 de A em D e novo par 06:00–11:00 de B em D+1, conforme fixture da L-132. | 240 minutos em A/D e 300 em B/D+1. RED contra transferência de crédito ou rubrica entre vínculos. `app/docs/LEIS.md:155` | C conserva o mapa que recebe. Apuração integral após a causa D: [nao verificado]. |
-| C10 | Entrada aberta ou saída órfã, sem par fechado. | Zero de trabalho fechado, furo declarado quando aplicável. L-088/L-103. | Não se pode assumir ausência de objeto de período: o motor admite período aberto. `app/ponto/motor_calculo_v2.py:3181`, `app/ponto/calculador/alimentacao.py:42` |
-| C11 | Marca que o juiz não conhece, de zero minuto. | Declarar ausência de resposta, sem fabricar dia ou dinheiro. `app/docs/CORTES.md:946` | O motor pode publicar dia civil. `_dia_de` não consegue distinguir a origem desse dia. `motor_calculo_v2.py:2798`, `dia_pago.py:128` |
-| C12 | Resultado mensal válido, mas período da projeção diária ausente do mapa. Fixture construída. | Preservar mensal e lavra anterior, declarar cobertura incompleta, impedir marcação de lavra completa. `app/docs/CORTES.md:946`, `app/docs/LEIS.md:115` | `_dia_de` retorna o dia civil. Uma recusa ingênua derrubaria o mensal. `dia_pago.py:132`, `fechamento.py:1502` |
-| C13 | Mesma fixture de C12, testemunhas da folha. | Declarar não medido por cobertura incompleta, sem retenção do TXT por esse motivo. `app/docs/CORTES.md:946` | As duas testemunhas recorrem ao dia civil. `app/folha/porta_export.py:108`, `:346` |
-| C14 | Ausência real de períodos, com falta, abono ou ajuste já conhecido. | Preservar a rubrica e a linha do fato conhecido. L-088/L-095. | As respectivas linhas nascem independentemente do laço de períodos. `dia_pago.py:300`, `:305`, `:312`, `:381` |
-| C15 | Falha técnica genuína durante lavratura motor. | Atomicidade preservada. RED contra captura ampla de exceção. L-007/L-095. | Reverte transação mensal. `fechamento.py:1502` |
-| C16 | Competência exportada protegida, chamada de leitura/retrato. | Preservar o gravado nos limites deste aval. | O retrato verifica a guarda e lê a grade do gravado. `dia_pago.py:536`, `:546` |
-| C17 | Turno diurno, chave julgada igual à civil, créditos corretamente datados. | Identidade de todos os valores anteriores. L-099/L-110. | Os dois agrupadores concordam. `credito_parcial.py:77`, `dia_pago.py:128` |
-
-Nos casos C1–C8, o RED deve cobrar mensal, dia lavrado e testemunha que lê a lavra. O número financeiro real depende de execução da fixture com a régua e o teto atuais. [nao verificado]
-
-## 6. Desenho mínimo da cura
-
-**Proposta: uma construção dos dois lugares, com a cobertura tratada nas fronteiras consumidoras.**
-
-### Código
-
-1. Fazer `atraso_por_dia` receber obrigatoriamente o mapa correspondente aos períodos. Retirar `dia_do_periodo` pela L-111, usando a leitura do dia já existente. `app/ponto/services/credito_parcial.py:73`, `:80`, `app/docs/LEIS.md:139`.
-2. Tornar `_dia_de` uma leitura estrita da identidade publicada, eliminando o retorno civil e a omissão silenciosa de períodos com contribuição financeira. `app/ponto/services/dia_pago.py:109`.
-3. Entregar `resultado.dia_da_jornada` ao agrupador de atraso no fechamento. Preservar as fórmulas de crédito, teto, conversão e arredondamento. `app/ponto/services/fechamento.py:1279`, `:1282`.
-4. Isolar a recusa específica de cobertura diária após o cálculo mensal válido. Reutilizar o mecanismo de recusa declarada, distinguindo-o de falha técnica. A substituição de lin­has deve ser integral e protegida por savepoint. `app/ponto/services/dia_pago.py:135`, `:393`, `app/ponto/services/fechamento.py:1463`, `:1502`, `:1514`.
-5. Excluir a recusa da marca de `lavras_completas`. Conferir também a sinalização de sucesso consumida pelo retrato, pela regeneração e pelo evento. `app/ponto/services/fechamento.py:1565`, `:2345`, `:2379`, `app/ponto/portas/regen_exportada.py:300`.
-6. Tratar cobertura incompleta nas duas testemunhas de `po
-
-[truncado em 20000 de 28986 caracteres]
-
-_6516 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6517 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
