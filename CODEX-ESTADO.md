@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 04:58** · publicado em **22/12/2026 04:57** (UTC-3)
+> Ultima resposta processada: **22/12/2026 05:01** · publicado em **22/12/2026 05:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 05:01 · sessao 5f7414e5bcf7 · - · - · origem=Ronald (tmux)
+
+**Cópia contém m1.** O `--rollout` seleciona empresas ativas em rollout, fixa o dia uma vez e mede todas as anteriores sem TXT vigente, depois todas as correntes. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:72-100`
+
+- Em 22/12, corte até 22 implica anterior 12/2026 e corrente 01/2027. Corte posterior implica anterior 11/2026 e corrente 12/2026. `app/ponto/janelas.py:34-83`. Recorte real, IDs e quantidade [nao verificado].
+- A rodada tem N+A alvos, sendo N empresas ativas em rollout e A anteriores sem TXT vigente. `app/ponto/services/he_pendente_lavrado.py:330-346`; `app/folha/export.py:668-708`.
+- O comando real é `python manage.py tenant_command selo_leitores_no_mesmo_numero --schema=juliani --rollout --origem cron`. Em `--rodar`, basta `call_command('selo_leitores_no_mesmo_numero', rollout=True, origem='cron')`, pois o shell já está no tenant. `bin/sombra.sh:625-627`.
+- Usar `SOMBRA_ARVORE=<copia>/app` na chamada do `bin/sombra.sh` da árvore viva, com script em `logs/sombra/`. Mount somente leitura, `app/logs` e `app/media` em tmpfs, guarda pelo nome do banco, servidor dedicado e settings fixos. `bin/sombra.sh:80,170-192,618-628`; `app/config/settings/sombra.py:30-51`.
+- O bloco da sombra usa relógio real. `bin/sombra.sh:471-509`. Para fixar o dia do ensaio, aplicar `freezegun.freeze_time` com instante de 22/12/2026 no fuso de São Paulo, `tick=True`, seguindo a receita de `bin/regua_calendario.sh:29-34`. Usar relógio monotônico para duração. Dependência em `app/requirements.txt:43`.
+- Para duração por alvo, instrumentar o context manager real `pe.trava_da_medicao`, mantendo o `yield` original e cronometrando sua duração, inclusive assunção e conclusão. `app/folha/porta_export.py:970-1004`; `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:214-276`. Instrumentar também `pe.medir` para contar as chamadas e duração da medição real.
+- Provar `estado_da_porta(... )['codigo'] == PRONTA` e `conferir(...) == ''`, registrando os estados anteriores e posteriores, por alvo. O juiz exige carimbo do mesmo dia, tentativa concluída e correspondente, valor zero. `app/folha/porta_export.py:824-837,1367-1407`.
+- Escreve pedido e carimbo em `MetricaSnapshot`, retrato de HE quando aplicável e ainda sem TXT vigente, além do fechamento de tentativas mortas e possíveis recusas críticas no log. `app/folha/porta_export.py:784-821,1257-1283,1333-1354`; `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:30-61,121-122,265-269`; `app/core/recusa_critica.py:70-86`.
+- A própria porta `--rodar` importa a lavra de prod, gravando dois snapshots na sombra. `bin/sombra.sh:136-166,624`. O próximo `--refazer` completo elimina os efeitos da sonda mediante nova restauração do dump. `bin/sombra.sh:348-358,391-402,427-431`. A recuperação exata do instante anterior [nao verificado].
+- Capturar stdout/stderr do selo em memória e publicar apenas contagens, IDs e duração. Exigir `FIM_OK` da sonda, pois `--rodar` executa um `echo` após a pipeline do container. `bin/sombra.sh:625-628`. Há handlers de logging ligados ao console, que também devem ser filtrados. `app/config/settings/saas.py:119-190`.
+
+Leitura exclusivamente local. Uma janela de leitura, `app/folha/porta_export.py:1356-1489`, excedeu o limite em 14 linhas. Nenhum arquivo foi alterado.
+
+## 22/12 05:01 · sessao 2ee4fe68c548 · - · - · origem=Ronald (tmux)
+
+O corredor projetado na cópia termina às 09:13:52. O selo é o último elo do cartório. Acrescentar 21 minutos resulta em 09:34:52. Aplicando também a folga de 50% ao acréscimo bruto, o cenário de estresse termina às 09:45:22, sem sucessor encadeado. A concorrência efetiva com outros crons está [nao verificado]. `app/config/crons.py:1933-1936`, `app/config/orcamento_cron.py:32-50`, `app/config/crons_duracao.json:87`.
+
+O medidor existente recebe a duração integral das rodadas, agrupadas pela chave global `selo_leitores_no_mesmo_numero`, aplica o p95 de sete dias × 1,5 e piso de 30 segundos. O script de projeção enviado ao agente principal reutiliza essa função sem escrever arquivos. `bin/crons_duracao.py:29-40,69-101,118-129`.
+
+Há ainda um possível bloqueio na sombra da virada. O orçamento atual de 200 minutos tem teto de 225 minutos. Se os 21 minutos brutos também se reproduzirem integralmente no bloco da sombra, com folga de 50%, o novo orçamento ultrapassará o teto. O acréscimo efetivo está [nao verificado]. `app/config/crons_duracao.json:91`, `app/config/crons.py:235-243,291-304`.
+
+Nenhum arquivo foi alterado.
+
+## 22/12 05:01 · sessao 008a0f22ce4c · - · - · origem=Ronald (tmux)
+
+- O clique real chega a `folha:gerar_txt` pelo formulário (`app/templates/folha/index.html:87,134`), pela rota `app/folha/urls.py:21` e pela view `gerar_dominio_txt`, que abre transação, valida empresa e competência, chama `travar_entrega` e `abrir_a_porta` (`app/folha/views.py:125-165`).
+- Cronometrar `folha.porta_export.abrir_a_porta` antes e depois. O serviço verifica o estado, registra o pedido quando necessário e agenda o subprocesso no commit (`app/folha/porta_export.py:1448-1493`). A chamada retorna imediatamente enquanto o job mede.
+- Para medir a espera anterior, executar também o comando real `selo_leitores_no_mesmo_numero` com empresa, mês, ano, origem `clique` e tentativa do pedido. Usar transação com rollback para preservar o estado necessário ao ensaio de rollout. A duração do boot, do `nice` e da atualização visual permanece [nao verificado]. `app/folha/porta_export.py:1197-1235,1479-1493`.
+- Após o rollout, exigir `estado_da_porta()['codigo'] == PRONTA`, resposta vazia de `abrir_a_porta` e duração inferior ou igual a 20 segundos. O retorno vazio libera a montagem do TXT, cujo tempo completo permanece [nao verificado]. `app/folha/porta_export.py:824-837,1367-1407`, `app/folha/views.py:165-311`.
+
+A rota da sombra usa `SOMBRA_ARVORE` e `--rodar`, e a técnica encontrada para congelamento com relógio avançando usa `freeze_time(..., tick=True)` (`bin/sombra.sh:179-191,618-628`, `bin/regua_calendario.sh:32-34`). O bloco de crons da sombra não configura congelamento explícito (`bin/sombra.sh:477-518`). Cronometrar com `time.clock_gettime(time.CLOCK_MONOTONIC)`.
+
+Nenhum arquivo foi alterado. Uma janela de leitura, `app/folha/porta_export.py:1366-1505`, excedeu o limite solicitado.
 
 ## 22/12 04:58 · sessao 22e5ea61c93b · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
 
@@ -2754,59 +2792,4 @@ Para passagem explícita pelo parâmetro existente, o ponto indispensável sob a
 
 **Exportadas.** O modo `somente_leitura=True, lavrar_dias_pagos=False, calcular_devido=True` deriva em memória inclusive na 09 guardada. Em futura escrita, o código permite recálculo em exportadas e publica Pauta DP quando os campos mudam, preservando o TXT anterior. A guarda temporária da 09 veta escrita nas empresas que efetivamente exportaram. `app/ponto/services/fechamento.py:22-46,613-624,648-672,699-717,744-810,1371-1443,1547-1549`. A efetiva situação de exportação por empresa está [nao verificado].
 
-## 22/12 03:45 · sessao f93397a49561 · - · - · origem=Ronald (tmux)
-
-- **Mensal** soma rubricas dos períodos comuns e de folga. Também conta abertos nos dois grupos, exceto quando há sobra vinculada à entrada. `app/ponto/services/fechamento.py:1215-1251,1272-1278`, `app/ponto/juiz_dia_aberto.py:12-23`.
-- **DiaPago** agrega os mesmos períodos, inclusive criando linha zerada. `app/ponto/services/dia_pago.py:191-210,249-283`.
-- **Oráculo** recebe a geometria do motor e conserva o par aberto sem saída. A concordância monetária pode reproduzir a perda. `app/ponto/services/fechamento.py:1493-1532`, `app/ponto/calculador/alimentacao.py:89-108,129-133`.
-- **Prontidão** usa a ata da célula, com realizado limitado ao previsto de cada dia de trabalho ou ausência. A perda monetária em folga pode passar despercebida. `app/folha/export.py:329-338,1248-1283`, `app/ponto/services/dia_pago.py:414-434`.
-- **Aprovação** acusa `turno_aberto` pelo contador mensal. O gerador do TXT lê esse contador gravado para impedir o carimbo de aprovação. O colaborador continua elegível ao TXT quando passa pelos demais critérios. `app/folha/export.py:945-965`, `app/folha/views.py:198-219,235-239`.
-- **Retenção do TXT** consulta a célula soberana e seus vereditos. Os argumentos `turnos_abertos` e `inconsistencias` são ignorados. `app/folha/export.py:1467-1493`, `app/escala/models.py:1927-1928`.
-- **Porta dos leitores** publica `dias_em_aberto`, `espelho_x_dia_pago` e `fechamento_x_soma_dias_pagos`, excluídos do contador de falhas bloqueantes. Divergências monetárias entre as testemunhas efetivamente bloqueantes podem impedir emissão. `app/folha/porta_export.py:713-727,762-780`, `app/folha/views.py:161-166`.
-- **Espelho** publica os períodos abertos nos dois grupos, o realizado do juiz dos turnos e o pago da lavratura. A contagem mensal gravada em zero veta os candidatos abertos. `app/ponto/services/espelho.py:362-386,632-637,830-854,1373-1380`, `app/relatorios/cartao_pela_celula.py:397-399`.
-- **Pauta do DP** lê `datas_em_aberto` do cartão dos elegíveis ao TXT. A lista inclui turnos abertos, excluindo dias decididos, jornada em curso e candidatos vetados pelo mensal zerado. O comando emite pauta se houver passivo, respeitando a idempotência. `app/ponto/services/dias_em_aberto.py:104-131`, `app/ponto/services/dia_decidido.py:346-355`, `app/relatorios/cartao_pela_celula.py:472-476`, `app/pautas/management/commands/pauta_dia_em_aberto.py:96-108,137-145`.
-
-**Conclusão:** há acusação possível no mensal, aprovação, espelho e pauta. O aberto por si só pode passar pelo TXT. Os estados reais desses portões para col43 e col924 são [nao verificado].
-
-## 22/12 03:45 · sessao cd3eaea176b8 · - · - · origem=Ronald (tmux)
-
-### Pergunta 2 — consumidores e portões
-
-| Consumidor | Efeito |
-|---|---|
-| Mensal | Soma os minutos apurados nas respectivas rubricas e contabiliza períodos abertos comuns e de folga. `app/ponto/services/fechamento.py:1215-1251,1272-1278` |
-| DiaPago | Cria a linha diária e soma os valores dos períodos, incluindo os zerados. `app/ponto/services/dia_pago.py:191-211,249-283` |
-| Oráculo | Recebe a geometria do mesmo resultado, registra o par sem saída como ímpar e deixa de somar seus minutos. `app/ponto/services/fechamento.py:1500-1532`, `app/ponto/calculador/alimentacao.py:93-106,130-133`, `app/ponto/calculador/nucleo.py:142-148` |
-| Prontidão | Usa realizado e abono da grade soberana divididos pelo previsto. Pode ficar satisfeita independentemente da perda de pagamento. `app/folha/export.py:329-339,1249-1258`, `app/ponto/services/dia_pago.py:399-434` |
-| Espelho/PDF | Publica os períodos abertos elegíveis, mas apresenta o dinheiro lavrado e os totais mensais. `app/ponto/services/espelho.py:371-385,634-637,841-847,1364-1380`, `app/relatorios/cartao_pela_celula.py:48-70,98-107` |
-| Pauta do DP | Consome as datas em aberto publicadas pelo cartão dos elegíveis ao TXT. Pode acusar a ocorrência como passivo do DP. `app/ponto/services/dias_em_aberto.py:77-85,109-129`, `app/pautas/management/commands/pauta_dia_em_aberto.py:89-103,137-144` |
-
-**O período aberto tem trava de aprovação, mas pode trafegar no TXT.** `classificar_export` publica `turno_aberto` em `travas_aprovacao`, enquanto o portão individual `furo_espelho` depende dos vereditos acusadores da célula. `app/folha/export.py:945-972,1096-1102,1487-1493`, `app/escala/models.py:1927-1928`
-
-A testemunha `espelho_x_dia_pago` pode detectar o dinheiro faltante ao recompor a autoridade com `fim+1`, mas permanece fora da soma de falhas bloqueantes. Também fica fora dessa soma o contador `dias_em_aberto`. `app/folha/porta_export.py:75,101-125,623-627,713-724,763-780`
-
-A comparação tela/PDF inclui `turnos_abertos` e pode bloquear uma divergência. Entretanto, ambos leem o mesmo contador mensal gravado. `app/folha/porta_export.py:540-553,713-715`, `app/relatorios/cartao_pela_celula.py:48-70`, `app/relatorios/pdf_espelho.py:248`
-
-A Pauta DP de correção de competência exportada publica pago × devido quando o recálculo modifica o gravado autorizado. `app/ponto/services/fechamento.py:613-624,1547-1548`, `app/chamados/services/passivo_validado.py:168-210`
-
-A situação efetiva dos portões para col43 e col924 está [nao verificado]. O código permite que o erro passe com mensal, DiaPago, oráculo e TXT concordando sobre valores deficitários. `app/folha/export.py:1487-1493`, `app/folha/porta_export.py:713-780`.
-
-## 22/12 03:45 · sessao 235b9129edc9 · - · - · origem=Ronald (tmux)
-
-**4. x_4 não altera os dois casos de origem.** Ele torna obrigatória a atribuição do dia da jornada, enquanto os períodos abertos dos anexos já possuem esse dia. A saída ausente continua marcando o dia como ímpar, sem somar minutos. `app/ponto/calculador/alimentacao.py:95-106,129-133`, `app/ponto/calculador/nucleo.py:119-145`.
-
-Nos demais casos com dia desconhecido, a nova recusa é capturada na lavratura do oráculo, isolada da lavratura do motor. `app/ponto/services/fechamento.py:1493-1496,1533-1545`.
-
-A cura pertence à DIA-DA-BATIDA-JUIZ-UNICO. Sua entrada única já contempla a divergência entre os recortes das portas do juiz, inclusive borda de competência. O aval dos 14 sítios do motor é literal e limitado à substituição das derivações de dia existentes. `app/docs/CORTES.md:804-809,868-873,941`.
-
-**5. ENTRADA-DE-OBRA**
-
-1. Defeito de cálculo reproduzido no anexo x_1, compatível com `app/ponto/motor_calculo_v2.py:556-559` e `app/ponto/turnos.py:1155-1173`. `CLAUDE.md:260-262`.
-2. Há quatro dias da classe causal no censo restrito da competência 11. Pessoas distintas, abrangência das competências 09–12 e dinheiro errado efetivamente exportado estão [nao verificado]. É necessária a sonda pela função real, estratificada por causa, com verificação de falsos positivos e negativos e conferência na competência anterior. `CLAUDE.md:263-269`.
-3. Lista ao DP se abaixo de dez colaboradores e sem dinheiro errado exportado. Os casos entram na bateria do motor v3. `CLAUDE.md:268-272`.
-4. Destino em fatia k/N da DIA-DA-BATIDA-JUIZ-UNICO. `CLAUDE.md:273-276`, `app/docs/CORTES.md:868-873`.
-5. Teto proposto de uma fatia e uma volta. Estourado o teto, reduzir o escopo ou encerrar pela lista ao DP. `CLAUDE.md:277-283`, `app/docs/CORTES.md:941`.
-
-`CASO-DE-ORIGEM: col43, 20/11/2026, comp 11 -> 3,9383475 h HE100 feriado; col924, 20/11/2026, comp 11 -> 7,380639444444445 h HE100 feriado.` Valores derivados de x_1, pela dobra aplicável da L-086 e exceção da L-097, com decisões vazias. `CLAUDE.md:46-49`, `app/docs/LEIS.md:117,120`. Replay após a cura [nao verificado].
-
-_6392 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6395 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
