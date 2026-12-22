@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 08:15** · publicado em **22/12/2026 08:15** (UTC-3)
+> Ultima resposta processada: **22/12/2026 08:17** · publicado em **22/12/2026 08:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 08:17 · sessao 90bc72a447f7 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: verde | proximo: gravar conferencia e seguir o censo | onde: app/docs/CORTES.md:1087
+
+1. **Sim.** O V3 autoriza expressamente os dois casos que reprovaram o V2, incluindo mudanças no contador com zero minuto de diferença e novos casos da comp 12 confirmados pela regra. `CORTES.md:1087`, `fechamento.py:1273`, `turnos.py:1150-1173`.
+
+2. **Sim.** O DIFF é mensurável por pessoa, dia e rubrica, em minutos, nas três competências. `CORTES.md:1087`, `calculador/alimentacao.py:436-439`, `fechamento.py:648-671`, `BACKLOG.md:1936`.
+
+3. **Números coerentes.** 236,30 e 255,89 arredondam para 236 e 256 minutos. Os totais 939 e 92 coincidem com o impacto registrado, cuja decomposição independente permanece [nao verificado]. A 0200 corresponde ao evento de feriado, com cadastro efetivo da empresa [nao verificado]. `x_3_desenho.md:4`, `CORTES.md:1043,1084,1087`, `folha/export.py:437-457,1154-1161`.
+
+4. **Nada precisa voltar ao chat agora.** Os itens (1) a (5) continuam compatíveis com as regras vigentes. Qualquer delta fora do Pronto exige `PAREI !`. `LEIS.md:160-161`, `CORTES.md:783,1079-1087`, `CLAUDE.md:193-196`, `bin/codex_pergunta.sh:963`, `bin/disjuntor.py:3686-3696`.
 
 ## 22/12 08:15 · sessao 854072ad06e7 · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
 
@@ -415,15 +427,4 @@ Divergência material no B3. A triagem por chamada é obrigatória e o B3 manté
 
 Os demais papéis podem ser substituídos pelo corte literal (app/docs/LEIS.md:140, CLAUDE.md:214), respeitando os limites do LACO, ENTRADA, decisões do Code e liberações exclusivas de Ronald (CLAUDE.md:215-242,250-289; .claude/skills/paradas-e-avais/SKILL.md:20-39). L-126 permanece atendida com opus final independente (app/docs/LEIS.md:149).
 
-## 22/12 07:49 · sessao e99376590b1c · - · - · origem=Ronald (tmux)
-
-**Q2 — Sim, pela leitura estática.** `subagent_type: verificador`, `PAPEL: verificar`, obra identificada e modelo Opus herdado de sessão Opus passam pelo juiz, que não distingue o assunto da leitura. `bin/disjuntor.py:4167-4195,4224`; `.claude/agents/verificador.md:5`.
-
-- Recusa `general-purpose` com papel verificar, `PAPEL: leitura|censo|sonda` sem despacho excepcional e modelo divergente da sessão. `bin/disjuntor.py:4175-4195`.
-- Verificador não final pode ler e devolver resultado, mas a escrita de laudo é exclusiva do final da própria obra. `bin/disjuntor.py:2748-2789`.
-- A abertura de verificador não exige censo de construtor. `bin/disjuntor.py:167,4385-4397`.
-- Perguntas de lei do brief vivo exigem corte Ronald. `bin/disjuntor.py:3203-3229`. A conferência de aval continua exigindo Codex verificador. `bin/disjuntor.py:3914-3929`.
-
-Execução efetiva em produção [nao verificado].
-
-_6462 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6463 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
