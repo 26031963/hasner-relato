@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 21:08** · publicado em **21/12/2026 21:09** (UTC-3)
+> Ultima resposta processada: **21/12/2026 21:22** · publicado em **21/12/2026 21:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 21:22 · sessao f417e6a69c25 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes, suite inteira e opus verificador | onde: app/ponto/motor_calculo_v2.py:2087
+
+**b1 construída conforme a opção (b) do aval INTERVALO-TR6-2112-1920.** A decisão de pré-assinalação ficou restrita à pausa fixa. (`app/ponto/motor_calculo_v2.py:2130-2149`)
+
+O [r.md completo](/tmp/tmp.BAyBenfefI/r.md) contém o diff literal contra `7309cd823` e a justificativa de cada alteração nos quatro arquivos de produção.
+
+## 1. Prova estática contra a main
+
+| Arquivo:linha final | Motivo da diferença |
+|---|---|
+| `motor_calculo_v2.py:251-267` | Documentação e carimbo da fixa, com valor inicial `None`. |
+| `motor_calculo_v2.py:930-931` | Documentação do leitor da marca. |
+| `motor_calculo_v2.py:2087-2128` | Guardas de contexto, turno, batida e ata preservadas. |
+| `motor_calculo_v2.py:2130-2149` | Único escritor do carimbo, condicionado às janelas fixas. Sem horários, retorna `()`. |
+| `motor_calculo_v2.py:3126-3143` | Com carimbo `None`, recorte e condições originais do 12x36. |
+| `motor_calculo_v2.py:3593-3609` | Com carimbo `None`, recorte e condições originais do Comercial. |
+| `motor_calculo_v2.py:3747-3781` | Limite pela autoridade para a fixa. O `else` contém o caminho anterior da main, inclusive o limite legado de 480 minutos. |
+| `calculador/alimentacao.py:48-81,148-153` | Mapa de cadastro e intra decidida, preenchido exclusivamente pelo carimbo da fixa. |
+| `calculador/alimentacao.py:540,609-619` | Consumidor do mapa. Dia ausente conserva o cadastro anterior e intra opcional `None`. |
+| `calculador/periodo.py:334-360` | Com a opção `None`, executa a expressão original de intra. |
+| `calculador/periodo.py:759-772` | Transporte da decisão para o par integral e a base da HE. |
+| `calculador/regras.py:690-713,865-873` | Leitura da intra decidida pela fixa. Com `None`, executa as expressões da main. |
+
+Conferidos byte a byte contra `7309cd823`:
+
+- Noturno, teto da pontualidade e limite com suprimido. `app/ponto/motor_calculo_v2.py:82,121,1150,2019`.
+- Fronteira e pontualidade do calculador. `app/ponto/calculador/regras.py:139,177`.
+- Excesso e pontualidade do período. `app/ponto/calculador/periodo.py:389,432`.
+
+O grep dos identificadores retirados encontrou zero ocorrências em código e testes. Permanecem três registros históricos das voltas anteriores em `app/docs/RELATO.md:11197,11203,11221`.
+
+O censo voltou a 13 ajudantes, e os três selos estruturais pertinentes ficaram iguais aos da main. `app/ponto/tests/test_contract_juiz_batida.py:355`, `app/ponto/tests/test_fronteira_pontualidade_completa.py:68`, `app/core/tests/test_medida_turno_do_par.py:306`.
+
+## 2. Caracterizações da duração
+
+Valores em minutos, conforme as funções da main executadas com alimentação isolada.
+
+| Caso | Trabalho | Intra | Limite | HE | Teste | [nao verificado]
+|---|---:|---:|---:|---:|---|
+| 07–19, ambas as marcas | 720 | 60 | 720 | 0 | `:251-275` |
+| 07–20, duração 60 | 780 | 60 | 720 | 60 | `:341` |
+| Duração legada 30 | 780 | 60 | 720 | 60 | `:491` |
+| Duração 90 | 780 | 90 | 720 | 60 | `:497` |
+| Jornada de 241 minutos | 241 | 0 | 720 | 0 | `:387,401` |
+| Previsto de seis horas | 360 | 0 | 360 | 0 | `:537,543` |
+| Meia-noite, 12x36 | 720 | 60 | 720 | 0 | `:575` |
+| Meia-noite, Comercial | 720 | 60 | 480 | 240 | `:575` |
+| 07:30–19:30 | 720 | 60 | 720 | 0 | `:617` |
+| 07:30–19:00 | 690 | 60 | 720 | 0 | `:617` |
+
+Referências da tabela em `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py`.
+
+Nos dois últimos casos, a main cobra respectivamente 0 e 30 minutos de atraso. Os testes por duração são caracterizações `test_MAIN_*`, com a cura remetida a obra própria. (`:617-629,647-732`) [nao verificado]
+
+## 3. Mutantes para o rito RED-CERTO
+
+| Mutante | Teste que deve matá-lo e motivo | [nao verificado]
+|---|---|
+| Reintroduzir o ramo de duração na pré-assinalação | `test_MAIN_duracao_nao_marcada` (`:260`). Trabalho 660 contra 720 esperado. |
+| Deduzir duração no teto | `test_MAIN_teto_e_guardas_da_pontualidade` (`:687`) e `test_MAIN_calculador_teto_duracao` (`:647`). Atraso 0 contra 30 esperado. |
+| Deduzir duração no limite do motor ou do calculador | `test_MAIN_excedente_real_nao_marcada_por_duracao` (`:341`). Limite 660 e HE 120 contra 720 e 60 esperados. |
+| Ignorar a intra decidida pelo motor | `test_RED_pausa_fixa_fora_do_par_comercial` (`:421`) e `test_RED_pausa_fixa_fora_do_par_12x36` (`:434`). Intra 60 contra zero esperado. |
+| Devolver a pausa fixa inteira em vez do recorte | `test_RED_pausa_fixa_parcialmente_alcancada` (`:408`). Desconto 60 contra 20 esperado. |
+| Suprimir a decisão da fixa | `test_RED_invariante_he_intra_dobrada` (`:334`). Trabalho 720 e intra 60 contra 660 e zero esperados. |
+| Usar o limite legado para duas pausas fixas no Comercial | `test_RED_duas_pausas_fixas_excedente_real` (`:476`). HE zero contra 60 esperados. |
+
+Referências dos testes em `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py`.
+
+## 4. Execução
+
+- **60/60** testes estruturais dos três selos, com adaptador de `SimpleTestCase` para `unittest`. O primeiro ensaio identificou a entrada órfã em `CLASSIFICAR`, retirada na volta. (`app/core/tests/test_medida_turno_do_par.py:618`)
+- **2/2** selos estruturais E3. (`app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:158,184`)
+- **2/2** caracterizações unitárias de pontualidade em ensaio isolado. A caracterização do calculador também passou com as fontes da main. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:647,687`)
+- **Mutante do teto executado em memória.** Deduzir 60 do previsto de 720 produziu oito falhas de asserção nos casos R2, partido e abono parcial. (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:678,684,722`)
+
+Os nove arquivos modificados compilam e `git diff --check` passou. [nao verificado]
+
+**Suite Django inteira, demais mutantes e DIFF de frota [nao verificado].** O ambiente carece de `django.test`, `django.conf` e `freezegun`. A certificação permanece com o Code e o opus verificador. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2087, testemunha=DNA/ata e app/escala/models.py:1313, RED=app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:334,355,408,421,434,471,476, quem-mais-le=motor:3128,3595,3747 e calculador/alimentacao.py:148,540,609, periodo.py:759, regras.py:865, juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12).
 
 ## 21/12 21:08 · sessao 7e013984fa75 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1769,36 +1852,4 @@ RESUMO: verde | proximo: Code rodar a suite e opus verificar | onde: app/ponto/t
 
 Diff restrito ao arquivo solicitado. Suite inteira e certificação pelo Code e opus [nao verificado]. [nao verificado]
 
-## 21/12 20:33 · sessao 3f77dcb47c0e · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | proximo: complemento tr6c somente no teste, volta e verificador | onde: app/ponto/tests/test_contract_juiz_batida.py:355
-COMPLEMENTO-TR6C: cabe
-
-## Parte A — Aval confere
-
-- **Indenização zero até quatro horas.** O corte INTERVALO-TURNO-CURTO cita expressamente a pausa sem horário. A extensão à pausa com horário e flag True é coerente com a L-031, que indeniza somente o suprimido, e com o piso legal zero até 240 minutos. (app/docs/CORTES.md:759, app/docs/LEIS.md:79, app/escala/models.py:16).
-- **Desconto somente do pedaço alcançado.** É precisamente a opção (A) do DOIS-DAS-OITO, item 2. A L-032 estabelece a regra geral e o corte determina seu alcance. (app/docs/PROMPTS.md:3990, app/docs/LEIS.md:82).
-- **Impacto confere com a pergunta.** 2 colaboradores, 6 dias, 360 minutos na primeira questão. 18 colaboradores, 23 dias na segunda. (app/docs/RELATO.md:3). Medição independente em produção [nao verificado].
-- **B3.** A linha DESENHO e a marca RESPONDIDA estão registradas conforme a PARADA 4. A autorização exige o novo opus final aprovado. (app/docs/RELATO.md:1, app/docs/RELATO.md:3, .claude/skills/paradas-e-avais/SKILL.md:29).
-
-Ajuste de redação: explicitar que a inteira verde precede o opus final, sobre a árvore que será aprovada. (.claude/skills/cura-e-selos/SKILL.md:50).
-
-## Parte B — Escopo do complemento
-
-**Argumento contrário:** o aval 1920 determina a opção (b) se a tr6 reprovar. O teto de apetite e a literalidade do corte impedem outra volta de cura. (app/docs/PROMPTS.md:4194, app/docs/CORTES.md:927, CLAUDE.md:31).
-
-**Argumento decisivo:** o precedente tr5b ocorreu sob o mesmo apetite de uma volta. O controle vermelho por uma assertiva de teste foi corrigido exclusivamente no teste, seguido de volta e verificador verdes. A reprovação material veio posteriormente, na classificação da pontualidade. (app/docs/RELATO.md:11172, :11173, :11174, :11188, :11189, :11195).
-
-O caso atual tem fundamento ainda mais direto:
-
-- O próprio censo manda reler a lista quando sua contagem mudar. As revisões de 10 para 11, 11 para 12 e 12 para 13 documentam essa operação. (app/ponto/tests/test_contract_juiz_batida.py:343-356).
-- O novo auxiliar privado soma a duração já carimbada nos períodos. Responde uma **PARTE** do dia, compartilhada pelo teto da pontualidade e pelo limite de HE. (x_6, app/ponto/motor_calculo_v2.py:2034, :1350, :2060).
-- A autoridade declarada do PAR continua sendo `MotorBase.calcular_periodo`. As guardas das portas públicas e da ausência de `calcular_dia` devem permanecer integrais. (app/core/juizes.py:1221, app/ponto/tests/test_contract_juiz_batida.py:332-375).
-
-**DECIDIDO PELA LEI:** cabe o tr6c exclusivamente para atualizar o censo de 13 para 14, incluindo a mensagem da assertiva e o comentário da releitura, seguindo o precedente tr5b e o rito da volta intermediária. (CLAUDE.md:149, app/ponto/tests/test_contract_juiz_batida.py:351-356).
-
-Seguem volta e verificador. A opção (b) permanece obrigatória caso a tr6 reprove materialmente. (app/docs/PROMPTS.md:4194).
-
-A aprovação da tr6c, os resultados posteriores e o inteiro teor da árvore 460820fc9 estão [nao verificado].
-
-_6277 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6278 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
