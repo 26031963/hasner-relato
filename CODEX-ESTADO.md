@@ -1,7 +1,355 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 01:20** · publicado em **22/12/2026 01:20** (UTC-3)
+> Ultima resposta processada: **22/12/2026 01:23** · publicado em **22/12/2026 01:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 01:23 · sessao 998a43bcae10 · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO: achado 2 | proximo: executar sonda SELECT para distinguir bloqueio de HE de perda de pareamento | onde: app/ponto/motor_calculo_v2.py:1653, app/ponto/turnos.py:1155
+
+## 1. Caminhos que produzem os três resultados
+
+**Existe uma hipótese no pareador capaz de explicar simultaneamente os três valores**, inclusive a perda exclusiva do segundo período do colaborador 924. Sua ocorrência em produção depende dos marcos de intervalo e das batidas posteriores ao dia 20. `app/ponto/turnos.py:1091-1174`
+
+### Caminho comum do fechamento
+
+1. O fechamento escolhe o vínculo responsável por cada dia, respeitando a escala geradora da célula dentro da sua vigência. `app/escala/alimentacao.py:281-298`
+2. Apura as batidas por fatia de vínculo, com margem nas extremidades da competência. `app/ponto/services/fechamento.py:278-333,393-418`
+3. O motor monta os períodos, atribui o dia da jornada, julga a folga, calcula o período e aplica a L-097. `app/ponto/motor_calculo_v2.py:2657-2815`
+4. Os períodos de folga entram em `periodos_ft`. O fechamento separa feriado, folga comum e horas normais. `app/ponto/motor_calculo_v2.py:2817-2843`, `app/ponto/calculador/regras.py:398-455`
+5. A parcela de feriado alimenta `DiaPago` e o mensal. O oráculo recebe a geometria produzida pelo mesmo cálculo. A concordância entre motor e oráculo também pode reproduzir uma perda anterior à lavratura. `app/ponto/services/fechamento.py:1222-1242,1441-1532`
+
+### A — 43, dia 02/11, 4,08838 h
+
+| Caminho possível | Dado discriminante | Código |
+|---|---|---|
+| Feriado em folga certa, consulta HE bem-sucedida e sem recusa | Decisões vazias ou ausência de recusa efetiva | `app/ponto/motor_calculo_v2.py:1649-1655` |
+| HE autorizada | `estado='autorizado'` vigente | `app/ponto/motor_calculo_v2.py:1629-1630` |
+| Empresa fora da vigência da janela HE | Janela ativa e data inicial | `app/ponto/motor_calculo_v2.py:1621-1625` |
+| Previsto diferente de zero ou desconhecido | Resultado de `_previsto_do_dia` | `app/ponto/motor_calculo_v2.py:1626-1627` |
+| Folga com escala considerada incerta | LIMBO, A2 ou A8 | `app/ponto/motor_calculo_v2.py:1641-1643`, `app/ponto/calculador/regras.py:370-376` |
+| Período comum em feriado com dobra, caso o motor tenha julgado trabalho previsto | Dia e classificação efetivamente publicados | `app/ponto/motor_calculo_v2.py:1018-1038,2794-2843` |
+
+Em todos esses caminhos, o período precisa chegar ao cálculo com duração positiva e ser classificado como feriado em dobra. O fechamento promove a folga-feriado e soma sua parcela. `app/ponto/services/fechamento.py:1222-1242`
+
+O valor informado é compatível com a duração integral do par 06:57–11:02. Os segundos exatos das batidas estão [nao verificado].
+
+### A — 43, dia 20/11, zero
+
+Há quatro famílias de causas.
+
+| Causa | Condição necessária | Código |
+|---|---|---|
+| Recusa de HE | Janela vigente, previsto zero, escala certa e recusa administrativa vigente ou recusa de sistema, inclusive revogada | `app/ponto/motor_calculo_v2.py:1570-1593,1621-1676` |
+| Falha da consulta de HE | Mesmas condições, porém `_he_decisoes is None` | `app/ponto/motor_calculo_v2.py:1592-1593,1649-1676` |
+| Período aberto | Saída absorvida como intervalo ou pareamento incapaz de fechar o turno | `app/ponto/turnos.py:1363-1383`, `app/ponto/motor_calculo_v2.py:3568-3573` |
+| Perda ou deslocamento anterior ao cálculo | Batidas eliminadas da geometria, atribuídas a outra jornada ou fora da fatia válida | `app/ponto/motor_calculo_v2.py:2663-2779`, `app/ponto/services/fechamento.py:393-418` |
+
+O quarto caminho exige explicar também a existência da linha DiaPago vazia. Um período de folga com duração zero já basta para produzir essa linha. `app/ponto/services/dia_pago.py:191-195,249-283`
+
+Uma simples mudança da classificação de feriado para folga comum, mantendo o período positivo, produziria `horas_folga_trabalhada` ou `horas_trabalhadas`. Isso é incompatível com a linha integralmente zerada informada no anexo. `app/ponto/calculador/regras.py:370-376`
+
+### B — 924, dia 20/11, 3,11577 h
+
+| Caminho possível | Dado discriminante | Código |
+|---|---|---|
+| Primeiro par fechado e segundo aberto | Saída ausente no segundo período do motor | `app/ponto/motor_calculo_v2.py:3568-3573` |
+| Segundo par eliminado no pareamento | Turnos retornados e marcas efetivamente consumidas | `app/ponto/motor_calculo_v2.py:506-559,2663-2669` |
+| Segundo par atribuído a outro dia ou excluído da fatia | `dia_da_jornada` e resultado de cada fatia | `app/ponto/motor_calculo_v2.py:2730-2779`, `app/ponto/services/fechamento.py:393-418` |
+| Segundo par submetido a outra condição de janela ou classificação | Dia, vínculo, previsto e decisão efetivos daquele par | `app/ponto/motor_calculo_v2.py:1595-1676` |
+| Duração reduzida por intervalo ou base da dobra | Intervalos julgados, minutos trabalhados e intrajornada indenizada | `app/ponto/motor_calculo_v2.py:779-817`, `app/ponto/services/dia_pago.py:139-157` |
+
+Uma única decisão de HE do dia 20, aplicada aos dois períodos com o mesmo vínculo e condições de folga, bloqueia ambos ou libera ambos. `app/ponto/models.py:1339-1342`, `app/ponto/motor_calculo_v2.py:1629-1676`
+
+A sobreposição 1415/1416 também é insuficiente para explicar a perda seletiva. Pelas datas informadas, a célula aponta para 1416, que cobre 20/11. A seleção do vínculo é por dia. `app/escala/alimentacao.py:281-298`, `app/ponto/services/fechamento.py:393-418`
+
+## 2. O achado que une A e B
+
+O pareador possui um caminho particularmente compatível com os resultados.
+
+- Uma saída próxima do marco cadastrado de intervalo pode ser absorvida como pausa, inclusive com `is_intervalo=False`. `app/ponto/turnos.py:1363-1383`
+- A recuperação dessa saída exige uma batida posterior, capaz de demonstrar que a pausa terminou sem retorno. `app/ponto/turnos.py:1155-1173`
+- O motor entrega ao pareador as batidas do seu recorte. O juiz de turnos também dispõe do conhecimento da última batida apurável do histórico. `app/ponto/motor_calculo_v2.py:556-559`, `app/ponto/turnos.py:1958-1961`
+- Com corte 21, a competência 11 termina em 20/11 e a carga alcança 21/11. O corte efetivo das empresas dos dois colaboradores está [nao verificado]. `app/ponto/janelas.py:9-33,48-69`
+- O motor possui recuperação de pares fechados dentro de turnos abertos, mas percorre exclusivamente `resultado.periodos`. Os períodos de folga estão em `resultado.periodos_ft`. `app/ponto/motor_calculo_v2.py:2841-2865`
+
+Isso produz a seguinte hipótese testável.
+
+| Dia | Hipótese [nao verificado] |
+|---|---|
+| 43 — 02/11 | Saída 11:02 recuperada porque existe batida posterior dentro do recorte. |
+| 43 — 20/11 | Saída 11:01 absorvida como pausa, sem batida posterior dentro do recorte. Período aberto, zero. |
+| 924 — 20/11 | Primeiro período fecha. Saída 18:27 absorvida como pausa, deixando o segundo período aberto. |
+
+O fato de a ata registrar `folga_trabalhada` é compatível com essa hipótese. O juiz do realizado consegue encontrar uma saída que encerra um par mesmo dentro de um turno aberto. `app/ponto/turnos.py:592-605,717-754`
+
+**Este é o primeiro caminho que eu investigaria.** Ele explica inclusive por que o primeiro período de B permanece pago. `app/ponto/motor_calculo_v2.py:2841-2865`
+
+## 3. Quanto deveria entrar na rubrica 200
+
+A L-086 foi corrigida para que o feriado siga a regra do ciclo. A L-097 recebeu a exceção de 27/11 para pagamento direto do feriado elegível e, em 29/11, a preservação das recusas de sistema. `app/docs/LEIS.md:117,120`
+
+O ciclo 6x1 conserva a dobra. O cadastro CCT pode conceder dobra ao 12x36, sem suprimi-la do 6x1. `app/core/regua_cct.py:473-479`
+
+Considerando feriado aplicável, períodos efetivamente fechados e ausência de recusa que bloqueie o pagamento:
+
+| Colaborador | Dia | Trabalhado informado | HE100 feriado devida | Gravado informado |
+|---|---|---:|---:|---:|
+| 43 | 02/11 | 4h05 aproximadamente | **4,09 h** | 4,09 h |
+| 43 | 20/11 | 3h56 aproximadamente | **3,93 h** | 0 |
+| 924 | 20/11 | 3h07 + 4h16 = 7h23 aproximadamente | **7,38 h** | 3,12 h |
+
+Os valores são calculados sobre as batidas fornecidas. Os centésimos exatos dos períodos ausentes dependem dos segundos [nao verificado]. A pausa pré-assinalada de cadastro fica excluída da folga sem previsão. A dobra desconta eventual intervalo suprimido pago na rubrica própria. `app/ponto/motor_calculo_v2.py:779-817,2094-2107`
+
+**Diferença potencial aproximada de 8,20 horas nos dois dias 20/11.** [nao verificado] quanto à existência de recusa e aos segundos.
+
+A recusa efetiva muda a resposta. O código atual preserva o bloqueio inclusive após a revogação da recusa automática, comportamento expressamente cobrado pelos testes da L-097. `app/ponto/tests/test_feriado_l097_c11.py:166-221`
+
+A emissão da parcela depende também do cadastro de rubricas da empresa. `app/folha/export.py:437-460,1154-1161`
+
+O corte de 17/12 sobre HE pendente trata da elegibilidade do colaborador para o TXT. `app/docs/CORTES.md:763`
+
+## 4. É defeito do código atual?
+
+| Resultado | Conclusão |
+|---|---|
+| 43 — 02/11 | Compatível com a regra e com o período integral. `app/docs/LEIS.md:117,120` |
+| 43 — 20/11 | Pode ser bloqueio previsto pelo código ou perda de período fechado. Causa individual [nao verificado]. `app/ponto/motor_calculo_v2.py:1653-1676,2841-2865` |
+| 924 — 20/11 | Forte candidato a perda de pareamento ou atribuição. A causa individual permanece [nao verificado]. `app/ponto/turnos.py:1155-1173`, `app/ponto/motor_calculo_v2.py:2841-2865` |
+
+**O defeito estrutural potencial localizado é a exclusão de `periodos_ft` da recuperação de pares fechados em turno aberto**, combinada com a diferença de conhecimento da última batida entre motor e juiz. `app/ponto/motor_calculo_v2.py:556-559,2841-2865`, `app/ponto/turnos.py:1958-1961`
+
+### Dados que fecham o diagnóstico
+
+| Tabela/modelo | Campo e filtro | Interpretação |
+|---|---|---|
+| `ponto.DecisaoHE` | IDs 43/924, datas 02/11 e 20/11. `estado`, `origem`, `revogada_em`, `minutos_na_decisao`, `atualizada_em` | `nao` vigente bloqueia. `nao` de sistema revogada também bloqueia. Recusa administrativa revogada fica fora. `app/ponto/motor_calculo_v2.py:1570-1593` |
+| `colaboradores.Empresa` | Empresa dos IDs. `janela_he_ativa`, `janela_he_desde`, `dia_inicio_competencia` | Determina incidência da janela e recorte de competência. `app/colaboradores/models.py:46-121` |
+| `escala.TipoEscala` | Tipos dos EC 1411, 1415, 1416. `tipo_base`, horários de intervalo 1 e 2, duração | Permite provar absorção da saída como pausa. `app/escala/models.py:51-54,109` |
+| `escala.CelulaDia` | IDs e dias vizinhos. `dna`, `trabalha`, `escala_geradora_id`, `ata`, `regenerada_em` | Determina marcos congelados, dono e possível reivindicação das marcas pela jornada vizinha. `app/escala/models.py:1843-1888,1930-1938` |
+| `ponto.Batida` | IDs, janela da competência com margem e primeira batida posterior. `timestamp`, `tipo`, `sequencia`, `is_intervalo`, `retratada_em` | Confirma o universo do pareador e a condição de recuperação O95. `app/ponto/turnos.py:1091-1174,2992-3024` |
+| `escala.EscalaColaborador` | Vínculos que cobrem o dia. `regua_classe`, `tipo_escala_id`, `posto_id` | Distingue certeza de escala, ciclo e alcance do feriado. `app/escala/services/escala_certa.py:19-51` |
+| `core.Feriado` | Datas 02/11 e 20/11. `abrangencia`, `uf`, `municipio` | Confirma feriado aplicável ao posto do vínculo daquele dia. `app/core/feriados.py:57-83,124-167` |
+| `ponto.DiaPago` | IDs, competências 11/12, ambas as versões, dias examinados e vizinhos. `versao_motor`, `detalhe`, `evento_origem`, `lavrado_em` | Distingue promoção FT, deslocamento e divergência temporal da lavra. `app/ponto/models.py:320-394` |
+
+Uma consulta bem-sucedida hoje não demonstra que a consulta original também teve sucesso. Essa condição histórica permanece [nao verificado].
+
+## 5. Sonda de leitura
+
+A sonda abaixo usa o próprio fechamento em modo de derivação em memória, captura a partição dos períodos e instrumenta o pareador e o bloqueio L-097. Nenhuma lavratura é solicitada. `app/ponto/services/fechamento.py:648-672,744-746,1441-1442`
+
+O denominador do censo é o tempo trabalhado reconhecido pelo juiz de turnos, medido com os timestamps completos. `DiaPago.minutos_realizados` não serve para esse denominador em folga, pois o mapa de realizado da lavratura é restrito pela grade. `app/ponto/turnos.py:690-778`, `app/ponto/services/dia_pago.py:399-434`
+
+A contagem agrupa combinações de causas, de maneira que cada dia-colaborador deficitário conte uma vez. A ausência de DiaPago e as falhas de apuração recebem contadores próprios. A sonda foi preparada por leitura estática e sua execução está [nao verificado].
+
+```python
+from collections import Counter, defaultdict
+from contextlib import ExitStack
+from datetime import date, timedelta
+from unittest.mock import patch
+import logging
+import re
+
+from django.db import connections
+from django.db.models import Q
+from django.utils import timezone
+
+from core.feriados import feriados_do_colab
+from core.models import Feriado
+from escala.models import CelulaDia, EscalaColaborador
+from escala.servico_jornada import escala_vigente
+from escala.services.escala_certa import motivo_escala_errada
+from ponto import motor_calculo_v2 as m
+from ponto import turnos as t
+from ponto.calculador import regras
+from ponto.janelas import (
+    janela_fechamento, limites_das_batidas_da_apuracao,
+)
+from ponto.models import Batida, DecisaoHE, DiaPago
+from ponto.services import fechamento as f
+from ponto.services.dia_pago import dobra_da_folga_feriado
+
+
+ANO = 2026
+ALVOS = {43, 924}
+DATAS_ALVO = {date(2026, 11, 2), date(2026, 11, 20)}
+EPS = 0.01  # segundos, apenas tolerância numérica
+
+
+class EscritaProibida(BaseException):
+    pass
+
+
+def somente_select(execute, sql, params, many, context):
+    texto = sql.lstrip().upper()
+    if not texto.startswith("SELECT ") or re.search(
+        r"\bFOR\s+(UPDATE|SHARE|NO KEY UPDATE|KEY SHARE)\b",
+        texto,
+    ):
+        raise EscritaProibida("SQL fora da sonda SELECT")
+    return execute(sql, params, many, context)
+
+
+def instante(ts):
+    return timezone.localtime(ts).isoformat() if ts else None
+
+
+def segundos(a, b):
+    return max(0, (b - a).total_seconds())
+
+
+def realizado_exato(c, d, turnos, ec):
+    # Mesma geometria de realizado_dos_turnos,
+    # preservando segundos para comparar com DiaPago.
+    # ponto/turnos.py:690-754
+    do_dia = [x for x in turnos if x.data_turno == d]
+    pos = t._borda_posicional(do_dia)
+
+    if pos:
+        x, fim, (a, z) = pos
+        return segundos(x.entrada.timestamp, fim.timestamp) - segundos(
+            a.timestamp, z.timestamp
+        )
+
+    intervalo = ec.intervalo_do_dia(d) if ec else None
+    livre = bool(ec and ec.tipo_escala._intervalo_livre())
+    total = 0.0
+
+    for x in do_dia:
+        fim = t._fim_fechado(x)
+        if x.entrada is None or fim is None:
+            continue
+
+        a, z = x.entrada.timestamp, fim.timestamp
+        pausas = t.intervalos_do_turno(x)
+
+        if pausas:
+            desconto = sum(
+                segundos(i, j) for i, j in pausas if j <= z
+            )
+        elif not livre and intervalo:
+            marco = timezone.localtime(a).replace(second=0, microsecond=0)
+            janela = t._janela_declarada(marco, intervalo)
+            desconto = (
+                segundos(max(a, janela[0]), min(z, janela[1]))
+                if janela else 0
+            )
+        else:
+            desconto = 0
+
+        total += max(0, segundos(a, z) - desconto)
+
+    return total
+
+
+def main():
+    contagem = defaultdict(Counter)
+    grupos = defaultdict(list)
+
+    nivel_log = logging.root.manager.disable
+    logging.disable(logging.CRITICAL)  # evita saída nominal dos serviços
+
+    try:
+        with ExitStack() as guardas:
+            for alias in connections:
+                guardas.enter_context(
+                    connections[alias].execute_wrapper(somente_select)
+                )
+
+            # Envelope possível dos cortes 2..28, comps 11 e 12.
+            feriados = Feriado.objects.filter(
+                data__range=(date(ANO, 10, 2), date(ANO, 12, 27))
+            ).values_list("data", flat=True)
+
+            celulas = CelulaDia.objects.filter(
+                Q(trabalha=False, data__in=feriados)
+                | Q(colaborador_id__in=ALVOS, data__in=DATAS_ALVO)
+            ).select_related("colaborador__empresa").order_by(
+                "colaborador_id", "data"
+            )
+
+            for cel in celulas.iterator():
+                c = cel.colaborador
+                for mes in (11, 12):
+                    ini, fim = janela_fechamento(mes, ANO, c.empresa)
+                    if ini <= cel.data <= fim:
+                        grupos[c.pk, mes].append(cel)
+
+            for (cid, mes), dias in grupos.items():
+                c = dias[0].colaborador
+                ini, fim = janela_fechamento(mes, ANO, c.empresa)
+                lo, hi = limites_das_batidas_da_apuracao(ini, fim)
+                fer = feriados_do_colab(c, ini, fim)
+                ts = t.turnos_do_colab(c, ini, fim)
+                ultima = t.batidas_apuraveis(c).order_by(
+                    "-timestamp"
+                ).values_list("timestamp", flat=True).first()
+
+                apuracoes = {}
+                particoes = {}
+                bloqueios = []
+                geometria = []
+
+                ap_real = f.apurar_por_fatia
+                part_real = regras.particionar_ft
+                gate_real = m.MotorBase._dia_sem_previsto_fora_da_janela
+                turn_real = m.turnos_via_autoridade
+
+                def ap(colab, *args, **kw):
+                    a = ap_real(colab, *args, **kw)
+                    apuracoes[colab.pk] = a
+                    return a
+
+                def part(colab, resultado, *args, **kw):
+                    p = part_real(colab, resultado, *args, **kw)
+                    particoes[colab.pk] = p
+                    return p
+
+                def gate(self, d, entrada, p):
+                    antes = p.minutos_trabalhados
+                    gate_real(self, d, entrada, p)
+                    mapa = getattr(self, "_he_decisoes", None)
+                    bloqueios.append({
+                        "dia": d,
+                        "entrada": p.entrada,
+                        "saida": p.saida,
+                        "antes": antes,
+                        "depois": p.minutos_trabalhados,
+                        "fora": p.minutos_fora_janela,
+                        "consultada": getattr(
+                            self, "_he_decisoes_lidas", False
+                        ),
+                        "falha_consulta": mapa is None,
+                        "estado": (mapa or {}).get(d),
+                        "previsto": self._previsto_min.get(d),
+                        "ec": getattr(getattr(self, "_ec", None), "pk", None),
+                    })
+
+                def turn(motor, batidas):
+                    saida = turn_real(motor, batidas)
+                    limite = max(
+                        (b.timestamp for b in batidas), default=None
+                    )
+
+                    for x in saida:
+                        last = x.batidas[-1] if x.batidas else None
+                        geometria.append({
+                            "dia": x.data_turno,
+                            "ec": getattr(
+                                getattr(motor, "_ec", None), "pk", None
+                            ),
+                            "entrada": (
+                                x.entrada.timestamp if x.entrada else None
+                            ),
+                            "saida": (
+                                x.saida.timestamp if x.saida else None
+                            ),
+                            "ultima_no_turno": last.timestamp if last else None,
+                            "ultima_tipo": last.tipo if last else None,
+                            "absorvida": bool(
+                                last and getattr(last, "_intra_dur",
+
+[truncado em 20000 de 34219 caracteres]
 
 ## 22/12 01:20 · sessao 9bc59ec1222a · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1738,12 +2086,4 @@ A outra cura trabalha em `_pausa_pre_assinalada`, `app/ponto/motor_calculo_v2.py
 
 Nenhum teste foi executado [nao verificado]. [nao verificado]
 
-## 22/12 00:38 · sessao d619a86cebb9 · - · - · origem=Ronald (tmux)
-
-C e a sonda D foram enviados ao agente principal. O censo confirma o escritor único e os sete sítios leitores do carimbo, além dos consumidores das rubricas gravadas.
-
-A sonda usa a apuração real do fechamento em lotes de 100 IDs, transação somente leitura, captura em memória e comparação com o `DiaPago`. O tempo de execução e os resultados adicionais permanecem [nao verificado].
-
-Nenhum arquivo foi criado ou alterado. Não houve execução de testes nem acesso à produção. [nao verificado]
-
-_6352 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6353 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
