@@ -43,6 +43,10 @@ IDIOMA (aval IDIOMA-2611, 26/11 11:4x): painel e respostas ao Ronald em portugue
     realizado, todo leitor le o mesmo numero). O caminho velho se le UMA vez, na troca, so para dizer
     quem muda de valor e quanto (L-094, L-092): medida de IMPACTO, nunca validacao -- certificar o
     novo por DIFF contra o velho e PROIBIDO, e amostra nao e prova. **L-110**.
+    CASO-DE-ORIGEM (corte Ronald CASO-DE-ORIGEM-1812-0825). Toda obra nascida de BO, laudo ou caso concreto
+    tem no PRONTO a linha `CASO-DE-ORIGEM: <pessoa, dia, comp> -> <resultado pela regra>`, portao ate o pouso.
+    O LACO (c), toda PERGUNTA DE DESENHO e todo opus final comecam pela sonda do caso de origem na sombra:
+    melhorou? Se nao melhorou, a obra se afastou do problema e, antes de mais uma volta, volta-se ao caso.
     **L-110 LITERAL PARA A TROCA DE MOTOR** (palavras dele: *"v3: portao =
     bateria de casos pela REGRA (CLT/CCT/L-NNN) verde + propriedades fixas; 'sombra no hash de hoje' e
     DIFF v2 x v3 como validacao saem do portao; o v2 e lido UMA vez na troca, para impacto por rubrica,
@@ -212,10 +216,22 @@ PARADA E AUTONOMIA (funde PAREI-DE-LEI-NAO-DEVOLVE-TURNO, PAREI-SO-LEI, AUTONOMI
      na colheita de todo verificador, se o arquivo do `onde:` da primeira linha `RESUMO` for o mesmo do verificador
      anterior da mesma obra e a contagem de bloqueios nao tiver caido, ou se os mesmos testes falharem na suite inteira
      em duas voltas seguidas da mesma obra (LACO-SUITE-1112-0820, `corte Ronald`), o Code despacha ali mesmo Codex leitura pelo
-     mesmo rito para decidir pela lei viva e pelos laudos entre continuar, reduzir escopo ou redesenhar, e a obra fica
+     mesmo rito para decidir pela lei viva e pelos laudos, nos limites da ENTRADA-DE-OBRA item (5), e a obra fica
      sem construtor novo ate o Code conferir e aplicar a decisao e registrar uma linha no RELATO por disparo; arquivo ou
-     contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara; a condicao usa a colheita
-     existente, sem script, instrumento ou juiz novo. Registro: lei escrita que responde = `DECIDIDO PELA LEI <L-NNN ou
+     contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara o gatilho por arquivo.
+     Dispara tambem por CLASSE (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600): na colheita de verificador
+     com bloqueio, se o anterior da mesma obra tambem bloqueou, o Code despacha Codex leitura para comparar
+     os dois laudos e responder "mesma classe? sim/nao",
+     com o trecho de cada laudo; sim = mesmo rito antes de qualquer construtor novo, mesmo com arquivo diferente.
+     Uma linha no RELATO por disparo; os gatilhos por arquivo e o da suite seguem como estao.
+     O gatilho por CLASSE vale ja para toda obra viva, na proxima colheita de verificador dela.
+     Toda decisao do LACO responde antes a pergunta (2) da ENTRADA-DE-OBRA.
+     Abaixo do limite ali escrito, reduz a lista ao DP ou aviso. Vale tambem para obra aberta antes de 11/12
+     que nunca passou pela ENTRADA-DE-OBRA, na proxima colheita dela.
+     Dentro do teto escrito no contrato, o LACO decide pela lei viva e pelos laudos entre continuar, reduzir
+     escopo ou redesenhar. Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar pela
+     saida do item (3) da ENTRADA-DE-OBRA. A condicao usa a colheita existente, sem script, instrumento
+     ou juiz novo. Registro: lei escrita que responde = `DECIDIDO PELA LEI <L-NNN ou
      secao>: <opcao> | contestavel` (PARADA 3); decisao tecnica = PARADA 5; pergunta de lei so sobe ao Ronald em lacuna
      real (PARADA 3: `lei:` no topo do RELATO com numeros, cada candidata lida e citada com o motivo de nao responder,
      duas opcoes e o custo de cada); pergunta de desenho e liberacoes do B3 seguem a PARADA 4. O Codex confere os avais
@@ -230,12 +246,47 @@ PARADA E AUTONOMIA (funde PAREI-DE-LEI-NAO-DEVOLVE-TURNO, PAREI-SO-LEI, AUTONOMI
      `test_oraculo_r1_c33.py`, 2 e 2), e a primeira vaga de opus vai ao nucleo AVAL-CONFERIDO pelo 0120. Pronto do
      registro inicial = esta linha no CLAUDE.md em commit e uma linha de conclusao no RELATO. A fila independente segue;
      PAREI so em lei ou `!`.
-     ENTRADA-DE-OBRA (corte Ronald ENTRADA-DE-OBRA-1112-1620, complemento da MENOS-E-MAIS do PRINCIPIO): nenhuma obra nova
-     abre -- inclusive a que nasce de aval do chat, BO ou LACO -- sem o Codex responder, com arquivo:linha: (1) JA FAZ? se o
-     sistema ja calcula certo, nao e obra: vira aviso ou cadastro; (2) QUANTO AFETA? colabs e dias medidos; abaixo de 10
-     colabs e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra; (3) CABE NA ORIGEM? se
-     validacao de cadastro ou aviso simples resolvem, e isso, nunca mecanismo. Passou nas tres = obra; senao, registra a
-     saida simples no RELATO e no BACKLOG e fecha.
+
+     LACO-MEDE-IMPACTO (corte Ronald LACO-MEDE-IMPACTO-1712-1530): antes de decidir o LACO e na proxima colheita de obra
+     aberta antes de 11/12 que nunca passou pela ENTRADA-DE-OBRA, o Codex responde a pergunta (2) pela funcao real, em
+     colabs e minutos por competencia. Abaixo de 10 colabs e sem dinheiro errado ja exportado, reduz o escopo a lista ao
+     DP ou aviso, respeitados a MENOS-E-MAIS, os bloqueios e portoes vigentes; nos demais casos, segue o rito atual.
+
+     ENTRADA-DE-OBRA (corte Ronald ENTRADA-DE-OBRA-1112-1620, complemento da MENOS-E-MAIS do PRINCIPIO,
+     emendado por LACO-MEDE-IMPACTO-1712-1530, FOLHA-ESTRATIFICA-1712-1845,
+     ENTRADA-E-LACO-POR-CLASSE-1912-1600 e ENTRADA-COM-APETITE-V2-2012-1905):
+     nenhuma obra nova abre -- inclusive a que nasce de aval do chat, BO ou LACO --
+     sem o Codex responder, com arquivo:linha:
+     (1) JA FAZ OU E PRODUCAO? Se o caso e cadastro, decisao do admin ou pendencia
+     do DP, e o sistema nao erra para a classe, nao e obra.
+     Se o sistema ja calcula certo, nao e obra: vira aviso ou cadastro.
+     (2) QUANTO AFETA? Colabs e dias medidos pela funcao real, e minutos por comp.
+     FOLHA-ESTRATIFICA (corte Ronald FOLHA-ESTRATIFICA-1712-1845).
+     A resposta e por estratificacao: afetados pelo rotulo do juiz real; filtro so
+     com atributo de causa (nunca id de colab); filtro testado no universo inteiro
+     da comp ate falso positivo e falso negativo zerados, e conferido na comp
+     anterior sem ajuste. Vale para toda abertura, LACO e BO. Abaixo de 10 colabs
+     e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra.
+     (3) CABE EM SAIDA QUE JA EXISTE? Lista ao DP, porta do admin, validacao de
+     cadastro, aviso simples ou caso na bateria do motor v3; cabendo, e isso.
+     Se validacao de cadastro ou aviso simples resolvem, e isso, nunca mecanismo.
+     (4) DEPENDE DE JUIZ EM OBRA? A obra muda ou consome juiz, celula ou entrada
+     de juiz que outra obra viva ainda esta unificando? Se sim, nao abre:
+     vira fatia k/N da dona.
+     A pergunta (4) vale ja tambem para toda obra viva, na proxima colheita de verificador dela.
+     (5) APETITE: toda obra nasce com o teto escrito no contrato (quantas fatias
+     ou voltas ela vale); sem teto escrito, nao abre. Dentro do teto, o LACO
+     decide pela lei viva entre continuar, reduzir escopo ou redesenhar.
+     Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar
+     pela saida do item (3), sujeitos ao PRINCIPIO e a PARADA 2.
+     Passou pelas perguntas = obra; senao, registra a saida no RELATO e no
+     BACKLOG e fecha a entrada como obra independente.
+     (6) Vale ja: toda obra de produto com passo na esteira (construtor, recorte,
+     volta ou verificador) nas ultimas 24 h, esteja ou nao na raia PRODUTO,
+     passa uma vez pelos itens (1), (3) e (5) na proxima colheita de verificador
+     dela, a comecar pela O50-CELULA-APOS-DESLIGAMENTO. Obra aberta sem passo
+     nas 24 h passa pelas perguntas quando ganhar vaga. Uma linha no RELATO
+     por obra revista, com o teto e o destino. (historia: LAPIDES.md#lap-83)
   (itens 4 a 8 da PARADA: `paradas-e-avais`, `fila-e-dossie` e `raias-e-pouso`)
 
 RAIAS E POUSO, item 3 (cabecalho e demais itens em `raias-e-pouso` e `paradas-e-avais`):
