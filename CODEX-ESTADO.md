@@ -1,7 +1,132 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 08:51** · publicado em **22/12/2026 08:51** (UTC-3)
+> Ultima resposta processada: **22/12/2026 08:59** · publicado em **22/12/2026 08:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 08:59 · sessao acf63207f093 · O121 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 4 | proximo: decidir os achados pelo PRINCIPIO e colher os 78 mutantes | onde: app/ponto/views.py:3632
+
+**Limite do laudo.** O material recebido termina durante x_2. Os anexos x_3 a x_6 estão ausentes, assim como os metadados Git da cópia. A conferência literal dos laudos, dos commits e dos resultados da pista fica [nao verificado]. [nao verificado]
+
+### 1. Os quatro bloqueios da t9
+
+A identificação dos quatro está registrada em `app/docs/RELATO.md:1097`.
+
+| Achado | Destino nesta árvore | Contraexemplo examinado |
+|---|---|---|
+| D33 | Corrigido para execução sequencial | Invalidar o previsto de competência com TXT e tranca preserva o carimbo. `app/ponto/services/fechamento.py:2081`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:306` |
+| D37 | Corrigido | Cron encontra foto faltante em competência entregue e preserva inclusive a origem das fotos existentes. `app/escala/folgas.py:295`, `app/escala/folgas.py:328`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:329` |
+| D38 | Correção parcial | A recusa da relavra de Trabalhou e Flip chega ao envelope. A saída retroativa ainda tem uma exceção que escapa. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:892`, `app/ponto/views.py:3376` |
+| D39 | Correção parcial | O calendário consulta os fechos do ato avulso para habilitar a seleção em lote. São autorizações diferentes. `app/colaboradores/services/calendario.py:201`, `app/ponto/views.py:3632` |
+
+D34, D35, D36 e D40, individualmente, ficam [nao verificado]. O registro disponível confirma o adiamento de Central, vínculo e cobrança para a fatia 2/3 e do calendário parcial para a 3/3. `app/docs/RELATO.md:1088`
+
+### 2. Bloqueios encontrados
+
+**B1 — D39 permanece na seleção em lote.**
+
+A grade habilita o checkbox pela previsão de Trabalhou avulso. O formulário coletivo oferece Trabalhou, Faltas e Justificados. `app/templates/colaboradores/partials/_calendario_grade.html:156`, `app/templates/ponto/partials/_veredito_lote_barra.html:3`
+
+Contraexemplo pela porta HTTP:
+
+- Dois dias furados da mesma pessoa, competência com TXT, mensal aprovado e sem os três fechos. A previsão avulsa pode habilitar ambos.
+- O admin seleciona os dois. O POST desliga `ato_humano` pela quantidade de datas.
+- A criação de uma marca faltante encontra a F6 do mensal aprovado e recusa.
+
+`app/ponto/services/fechamento.py:2065`, `app/ponto/views.py:3632`, `app/ponto/services/veredito_celula.py:588`, `app/ponto/registro_batida.py:205`
+
+O inverso também existe. Um veto exclusivo de Trabalhou retira o checkbox que servia ao lote de Faltas e Justificados. `app/templates/colaboradores/partials/_calendario_grade.html:157`
+
+A execução do contraexemplo está [nao verificado].
+
+**B2 — D38 permanece na saída retroativa.**
+
+`materializar_saida_dp` agora exige relavra síncrona quando há TXT. O escritor mensal pode devolver zero pessoas processadas, situação convertida em `RuntimeError`. A view chama o serviço diretamente, sem converter essa exceção em resposta de recusa. `app/ponto/services/justificativa.py:344`, `app/ponto/services/justificativa.py:818`, `app/ponto/services/fechamento.py:2323`, `app/ponto/views.py:3376`
+
+Contraexemplo pela porta real. Com corte 21, colaborador desligado em 20/11, justificativa do turno de 20/11, saída em 21/11 e TXT de dezembro vigente. A pessoa está fora do universo mensal de dezembro. A tentativa pode chegar à relavra sem pessoa processada, desfazer o atomic e escapar do envelope. `app/ponto/urls.py:44`, `app/ponto/services/fechamento.py:554`, `app/ponto/services/fechamento.py:752`
+
+Execução e existência desse caso no acervo [nao verificado].
+
+**B3 — A publicação do holerite pode atravessar a guarda do ato.**
+
+A abertura avulsa trava a Empresa e consulta o holerite publicado. A publicação efetiva trava a linha de `LoteHolerite`. O mensal subsequente reconfirma a GUARDA_COMPETENCIA, enquanto a publicação usa outro caminho de trava. `app/folha/export.py:599`, `app/ponto/services/fechamento.py:2039`, `app/holerite/management/commands/processar_lote_holerite.py:124`, `app/ponto/services/fechamento.py:1106`
+
+Contraexemplo concorrente. Publicação termina entre a última consulta do holerite e a gravação mensal do Flip avulso. O mensal pode ser alterado depois da publicação. `app/ponto/services/flip_batida.py:96`
+
+A corrida em banco está [nao verificado]. A dúvida sobre escrita em competência protegida entra no PRINCIPIO de `CLAUDE.md:166`.
+
+### 3. Portas abertas, fechadas e alcance do ato
+
+O TXT vigente deixa de impedir os atos avulsos alcançados pela nova composição. Ela preserva holerite próprio e, havendo TXT no ato, tranca e GUARDA_COMPETENCIA. `app/ponto/services/fechamento.py:2012`
+
+- **Ainda fecha pelo TXT:** Central dos retidos, validação legada de intervalo e regeneração automática. `app/folha/fora_da_folha.py:61`, `app/chamados/services/materializacao.py:890`, `app/ponto/portas/celula.py:248`.
+- **Ainda escreve sob autorização histórica:** Plano de Folgas usa `apesar_da_lavra`, inclusive para relavra da célula guardada. O dinheiro guardado recebe cálculo somente em leitura e Pauta DP. `app/escala/folgas.py:574`, `app/escala/folgas.py:1045`, `app/escala/tests/test_folga_alcanca_o_dia.py:267`.
+- **Tranca sem TXT:** folga genérica e feriado continuam admitindo certos atos O44. O Resolver consulta adicionalmente a tranca do acervo. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:567`, `app/ponto/tests/test_kaua_feriado_pela_tela.py:224`, `app/ponto/services/veredito_celula.py:281`.
+
+A relavra mensal explícita utiliza `colaborador_ids=[colaborador.pk]`. Pode alcançar outras competências da mesma pessoa na virada do turno, além dos dias afetados pelo pareamento. `app/ponto/services/fechamento.py:2321`, `app/ponto/services/veredito_celula.py:650`, `app/ponto/services/flip_batida.py:100`
+
+A troca de calendário também alcança o mês civil corrente, o próximo e células futuras existentes, com tratamento próprio dos períodos preservados. `app/escala/folgas.py:102`, `app/escala/folgas.py:833`
+
+### 4. Escritores e leitores dos campos
+
+| Campo ou significado | Autoridade e consumidores |
+|---|---|
+| TXT vigente | `ExportacaoDominio.registrar`, konsumido por K6 e pela classificação de entrega. `app/folha/models.py:174`, `app/folha/export.py:668` |
+| Tranca | `PeriodoFechado.reaberto_em` pela porta de trancar/reabrir, lido por K7 e pela composição avulsa. `app/ponto/services/fechamento.py:1759`, `:1823`, `:2050` |
+| Holerite publicado | Carimbo do lote, consultado por pessoa e competência. `app/holerite/management/commands/processar_lote_holerite.py:131`, `app/folha/export.py:734` |
+| Status mensal | `aprovado` e `exportado` são valores consumidos por F6. `app/ponto/services/fechamento.py:1621`, `app/ponto/janelas.py:102` |
+| Batida e seu tipo | Escritores `registrar_batida` e `anotar`. Pareador, cartório e mensal consomem o universo apurável. `app/ponto/registro_batida.py:171`, `:330`, `app/ponto/turnos.py:2997` |
+| Folga, DNA e lavra | `FolgaDia`, portas de célula e cartório. Os leitores usam vínculo, precedência e ata. `app/escala/folgas.py:491`, `app/ponto/portas/celula.py:689`, `:1697`, `app/docs/JUIZES.md:129` |
+| Previsto e gravado | `invalidar_previsto`, `recalcular_fechamento_mes` e `retratar_exportada`. `app/ponto/services/fechamento.py:2081`, `:648`, `app/ponto/services/dia_pago.py:491` |
+
+Os significados de F6, K6, K7 e K9 continuam distintos. O dia do turno vem da pergunta ou do pareador. O instante vira dia civil local antes de determinar a competência. `app/ponto/janelas.py:87`, `app/folha/export.py:709`, `app/chamados/juizes.py:346`, `app/ponto/services/fechamento.py:1935`
+
+### 5. Semente da carga do calendário
+
+**Equivalência em fotografia estável, confirmada pelo código.**
+
+- Universo: todas as batidas apuráveis da própria pessoa.
+- Corte: `timestamp <= agora`.
+- Ordem: `(timestamp, pk)`.
+- Histórico integral: guardado separadamente do histórico cortado.
+
+`app/colaboradores/services/calendario.py:439`, `app/ponto/turnos.py:2997`, `:3163`
+
+O teste compara a carga semeada com a consulta original, inclusive marca posterior, retratada, marca no limite e economia de uma consulta. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1321`
+
+A resposta pode divergir se uma batida nascer, mudar ou for retratada entre as leituras. É uma janela de concorrência cuja ocorrência está [nao verificado].
+
+A geradora alheia do dia anterior ao pad ganhou índice próprio e teste comparativo com o avulso. `app/ponto/turnos.py:3329`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1240`
+
+### 6. Junção e portões
+
+O código contém a simulação da RESOLVER-F1, a recusa de reuso indevido e a relavra avulsa da O121. `app/ponto/services/veredito_celula.py:388`, `:598`, `:650`
+
+O teto do calendário permanece 55 consultas. A catraca dos escritores de foto passou a conferir também os chamadores internos. `app/core/tests/test_selo_performance.py:260`, `app/escala/tests/test_foto_folga_continua.py:267`
+
+A comparação integral de asserções com os dois pais da junção e a confirmação dos portões ficam [nao verificado].
+
+### 7. Fila identificável nesta leitura
+
+1. Central, vínculo e cobrança humana, fatia 2/3. `app/docs/RELATO.md:1088`
+2. Calendário parcial, fatia 3/3. `app/docs/RELATO.md:1088`
+3. Divergência singular/plural da geradora alheia na alimentação histórica do Flip. O estoque atual desse caso está [nao verificado]. `app/docs/BACKLOG.md:1096`, `app/colaboradores/services/calendario.py:167`
+4. Conferir a relavra das duas competências na validação de horário overnight. A conclusão explícita relavra a competência do turno, enquanto o escritor da batida agenda os demais dias julgados. `app/ponto/services/veredito_celula.py:287`, `app/ponto/registro_batida.py:267`
+
+### 8. Dinheiro e escrita silenciosa
+
+O positivo principal conserva a pessoa alheia e o conteúdo/hash do TXT anterior, enquanto modifica mensal e DiaPago da pessoa corrigida. O teste exige uma segunda exportação com os novos elegíveis. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:497`
+
+O risco material encontrado é B3. Sua manifestação em dinheiro real está [nao verificado].
+
+### 9. MESMA CLASSE?
+
+- **B1, sim.** D39, «oferta diferente da escrita». `app/docs/RELATO.md:1097`
+- **B2, sim.** D38, «recusa que some da resposta». `app/docs/RELATO.md:1097`
+- **B3, comparação literal [nao verificado].** É uma questão de serialização da escrita com o fecho, abrangida pelo PRINCIPIO. `CLAUDE.md:166`
+
+Os trechos integrais do laudo anterior e o resultado dos 78 mutantes permanecem [nao verificado].
 
 ## 22/12 08:51 · sessao c98ee9760a2c · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -721,14 +846,4 @@ A alimentação por atributo exige contrato I7 (`app/ponto/calculador/nucleo.py:
 
 O segundo pareamento também omite a última batida e responde pela virada de vínculo e geometria dos pares (`app/ponto/motor_calculo_v2.py:974-989,2762-2769`, `app/ponto/turnos.py:1526-1544`, `app/ponto/services/fechamento.py:362-381`). A coerência desse sítio exige novo `!`. Seu impacto financeiro específico [nao verificado].
 
-## 22/12 07:52 · sessao 9ed80dbb8e13 · - · - · origem=Ronald (tmux)
-
-**Q3 — vermelho.** A guarda protege somente a comp 09 nas empresas com exportação vigente. Não há guarda para 10 ou 11 (`app/ponto/services/fechamento.py:39-53,1920-1932`). A homologação proíbe o recálculo deliberado (`app/docs/CORTES.md:964`), enquanto eventos continuam autorizados pela lei viva (`app/docs/CORTES.md:779`).
-
-- Cartório diário → nova lavra de ata/veredito → `recalcular_por_evento` → recálculo após commit (`app/config/crons.py:671`, `app/ponto/portas/celula.py:1557-1577`, `app/ponto/services/fechamento.py:2242-2285`).
-- Cron de minuto consome pedidos pendentes de regeneração e recalcula a competência do evento (`app/config/crons.py:429`, `app/chamados/reconciliador.py:1699-1701,1744-1768`).
-- O escritor atualiza mensal e DiaPago (`app/ponto/services/fechamento.py:1371-1453`).
-
-O pouso isolado pode conservar os valores, mas eventos posteriores podem regravá-los. Ocorrência efetiva e pedidos pendentes [nao verificado]. Voltar ao chat para resolver a proibição absoluta de tocar o gravado frente aos caminhos automáticos vigentes. [nao verificado]
-
-_6467 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6468 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
