@@ -1,7 +1,280 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 00:05** · publicado em **22/12/2026 00:07** (UTC-3)
+> Ultima resposta processada: **22/12/2026 00:10** · publicado em **22/12/2026 00:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 00:10 · sessao f8d68256c4a3 · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar a revisao C13 | onde: app/ponto/services/par_relampago_na_lista.py:305
+
+## Porta migrada
+
+Revisão de par relâmpago, incluindo oferta, POST, trilha e relavra da restauração.
+
+- Manter, ratificar e restaurar continuam disponíveis após o TXT. Os três fechos são consultados pela composição existente, inclusive nas empresas de origem e atual. `app/ponto/services/par_relampago_na_lista.py:327`
+- A restauração relavra a célula e o mensal da pessoa dentro do atomic. Uma recusa posterior ao save desfaz o ato. `app/ponto/services/fechamento.py:2394`, `app/ponto/services/par_relampago_na_lista.py:529`
+- O controle do detector automático permanece por K6. `app/ponto/services/par_relampago_na_lista.py:251`
+
+## Portas pendentes por D15
+
+| Porta | Selo que exige passagem em período trancado |
+|---|---|
+| Central, inclusive aceite avulso de folga | `app/chamados/tests/test_validacao_respeita_tranca.py:57`, `:68` |
+| Vínculo | `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:252` |
+| Cobrança humana | `app/chamados/tests/test_cobrar_dia.py:45` |
+| Aprovação de justificativa | `app/ponto/tests/test_justificativa_caracterizacao.py:90` |
+| Saída retroativa | `app/ponto/tests/test_materializar_saida_caracterizacao.py:120` |
+
+D9 e D10 preservados. `app/ponto/portas/celula.py:862`, `:1157`, `app/escala/folgas.py:479`
+
+## RED e verificação
+
+- Caso de origem e controles da t6 preservados. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:139`, `:368`, `:453`
+- Em memória, o recálculo contra a base retornou somente agosto, falhando na asserção que exige julho e agosto. A versão alterada passou. `app/ponto/tests/test_revisar_par_relampago.py:989`
+- 120 testes sem banco passaram nos dois recortes executados. [nao verificado]
+- A execução ampliada encontrou ausência de `django.db` em `app/ponto/tests/test_juiz_unico_eventos.py:468`.
+- Os 13 mutantes abaixo produziram falhas de asserção em ensaios locais em memória. Certificação RED-CERTO pelo Code, suíte integrada e aprovação do opus [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/par_relampago_na_lista.py:305, testemunha=app/ponto/services/fechamento.py:2007, RED=app/ponto/tests/test_revisar_par_relampago.py:338, quem-mais-le=app/escala/services/cadastro_realidade.py:416 e app/ponto/registro_batida.py:419, juizes novos=0, padrao=Single Writer Principle
+
+## Recorte para o Code
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python manage.py test \
+  ponto.tests.test_o121_gerar_txt_nao_fecha \
+  ponto.tests.test_contract_competencia_lavrada \
+  escala.tests.test_foto_folga_continua \
+  ponto.tests.test_resolver_f1a \
+  ponto.tests.test_resolver_f1a_grade \
+  ponto.tests.test_resolver_passa_na_frente \
+  chamados.tests.test_e3_c8b_sem_banco \
+  ponto.tests.test_cadastro_futuro_sem_banco \
+  chamados.tests.test_bug_par_sem_banco \
+  ponto.tests.test_saida_noturna_c48_sem_banco \
+  chamados.tests.test_fio_k6_sem_banco \
+  ponto.tests.test_revisar_par_relampago \
+  ponto.tests.test_juiz_unico_eventos \
+  ponto.tests.test_feriado_um_juiz \
+  ponto.tests.test_lavrar_estoque_par_relampago \
+  ponto.tests.test_par_relampago_v3
+```
+
+## Mutantes novos
+
+### M46 — Retirar a autorização da oferta
+
+Mordida esperada em `app/ponto/tests/test_revisar_par_relampago.py:338`.
+
+```diff
+--- a/app/ponto/services/par_relampago_na_lista.py
++++ b/app/ponto/services/par_relampago_na_lista.py
+@@ -396,5 +396,5 @@
+         trilha = trilhas.get(sinal.get('trilha_pk'))
+         verbos, rotulo, dia = verbos_do_sinal(colab, empresa_fato, sinal, marcas, sinal['data_ref'], trilha,
+-                                              agora=agora, ato_humano=True)
++                                              agora=agora, ato_humano=False)
+         if verbos is not None:
+             # PAR-C7-RESPOSTAS-2611: (1) o fecho publica o destino Pauta DP; (2) sem dia vivo, o dia mostrado e o
+```
+
+### M47 — Retirar a autorização do POST
+
+Mordida esperada em `app/ponto/tests/test_revisar_par_relampago.py:338`.
+
+```diff
+--- a/app/ponto/services/par_relampago_na_lista.py
++++ b/app/ponto/services/par_relampago_na_lista.py
+@@ -453,5 +453,5 @@
+         trilha = trilhas_do_cron().filter(pk=item['trilha_pk'], objeto_id=item['batida_pks'][0]).first()
+     verbos, rotulo, dia = verbos_do_sinal(colab, empresa_fato, item, batidas, dia_lavrado, trilha,
+-                                          agora=agora, ato_humano=True)
++                                          agora=agora, ato_humano=False)
+     if not verbos or verbo not in verbos:
+         return rotulo or ENTREGUE, None
+```
+
+### M48 — Ignorar os três fechos
+
+Mordida esperada em `app/ponto/tests/test_revisar_par_relampago.py:360`.
+
+```diff
+--- a/app/ponto/services/par_relampago_na_lista.py
++++ b/app/ponto/services/par_relampago_na_lista.py
+@@ -338,5 +338,5 @@
+         for comp in dict.fromkeys(competencias):
+             motivo = motivo_que_barra_ato_humano(colab, dia, lavrada=comp)
+-            if motivo:
++            if False:
+                 return motivo
+         return ''
+```
+
+### M49 — Retirar a proteção da empresa de origem
+
+Mordida esperada em `app/ponto/tests/test_revisar_par_relampago.py:509`.
+
+```diff
+--- a/app/ponto/services/par_relampago_na_lista.py
++++ b/app/ponto/services/par_relampago_na_lista.py
+@@ -323,5 +323,5 @@
+         return None, erro, None
+     eh_historico = item['ramo'] == 'historica'
+-    empresas = (colab.empresa,) if colab.empresa_id == empresa_fato.pk else (empresa_fato, colab.empresa)
++    empresas = (colab.empresa,)
+
+     def impedimento(dia, *, ate=None, lavrada=None):
+@@ -334,5 +334,5 @@
+         competencias = [(empresa.pk, comp) for empresa in empresas
+                         for comp in competencias_do_intervalo(dia, ate if ate is not None else dia, empresa)]
+-        if lavrada is not None:
++        if False:
+             competencias.insert(0, (lavrada[0], tuple(lavrada[1])))
+         for comp in dict.fromkeys(competencias):
+```
+
+### M50 — Ignorar o fecho no recorte da restauração
+
+Mordida esperada em `app/ponto/tests/test_revisar_par_relampago.py:407`.
+
+```diff
+--- a/app/ponto/services/par_relampago_na_lista.py
++++ b/app/ponto/services/par_relampago_na_lista.py
+@@ -362,5 +362,5 @@
+     ini, fim = janela_recompute_batida(min(dias), max(dias))
+     veto = impedimento(ini, ate=fim)
+-    if veto:
++    if False:
+         return [VERBO_RATIFICAR], veto, dia
+     return [VERBO_RATIFICAR, VERBO_RESTAURAR], '', dia
+```
+
+### M51 — Perder o encaminhamento à Pauta DP
+
+Mordida esperada em `app/ponto/tests/test_revisar_par_relampago.py:915`.
+
+```diff
+--- a/app/ponto/services/par_relampago_na_lista.py
++++ b/app/ponto/services/par_relampago_na_lista.py
+@@ -402,3 +402,3 @@
+             yield dict(sinal, verbos=verbos, rotulo=rotulo, dia=dia if dia is not None else sinal['data_ref'],
+                        dia_lavrado=dia is None,
+-                       encaminhamento=DESTINO_PAUTA_DP if not verbos and rotulo != COMPETENCIA_MUDOU else None)
++                       encaminhamento=DESTINO_PAUTA_DP if rotulo == ENTREGUE else None)
+```
+
+### M52 — Pular o mensal da competência entregue
+
+Mordida esperada em `app/ponto/tests/test_revisar_par_relampago.py:989`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2403,5 +2403,5 @@
+     for dia in dias:
+         competencia = competencia_do_fato(atual, dia)
+-        if competencia in feitas:
++        if competencia in feitas or competencia_exportada(empresas, dia):
+             continue
+         feitas.add(competencia)
+```
+
+### M53 — Conservar a célula anterior à restauração
+
+Mordida esperada em `app/ponto/tests/test_revisar_par_relampago.py:257`, `:989`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2399,5 +2399,5 @@
+         if competencia_exportada(empresas, dia):
+             from ponto.services.cartorio import julgar_celula
+-            julgar_celula(atual, dia, apply_=True, forcar=True, ato_humano=True)
++            pass
+     feitas = set()
+     for dia in dias:
+```
+
+### M54 — Retirar o retrato da competência entregue
+
+Mordida esperada em `app/ponto/tests/test_revisar_par_relampago.py:989`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2407,6 +2407,5 @@
+         feitas.add(competencia)
+         if competencia_exportada(empresas, dia):
+-            recalcular_por_evento(atual, dia, motivo='Batida restaurada após revisão da retratação do cron.',
+-                                  ato_humano=True, no_atomic_do_ato=True)
++            recalcular_fechamento_mes(*competencia, colaborador_ids=[atual.pk], propagar_falha=True)
+         else:
+             recalcular_fechamento_mes(*competencia, colaborador_ids=[atual.pk], propagar_falha=True)
+```
+
+### M55 — Retirar a reconferência do recorte efetivo
+
+Mordida esperada em `app/ponto/tests/test_revisar_par_relampago.py:211`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2393,5 +2393,5 @@
+             comp = competencias_do_intervalo(dia, dia, empresa)[0]
+             veto = motivo_que_barra_ato_humano(atual, dia, lavrada=(empresa.pk, comp))
+-            if veto:
++            if False:
+                 from ponto.services.par_relampago_na_lista import RevisaoBarrada
+                 raise RevisaoBarrada(veto)
+```
+
+### M56 — Retirar o rollback da restauração recusada
+
+Mordida esperada em `app/ponto/tests/test_revisar_par_relampago.py:211`.
+
+```diff
+--- a/app/ponto/services/par_relampago_na_lista.py
++++ b/app/ponto/services/par_relampago_na_lista.py
+@@ -528,5 +528,4 @@
+                          empresas_da_revisao={empresa_fato.pk, colab.empresa_id}, dias_do_fato=(dia_turno,))
+     except RevisaoBarrada as erro:
+-        transaction.set_rollback(True)
+         return False, str(erro)
+     if not _decisoes().filter(modelo='Batida', acao=RESTAURAR, objeto_id=batida.pk,
+```
+
+### M57 — Ignorar a competência lavrada na composição
+
+Mordida esperada em `app/ponto/tests/test_revisar_par_relampago.py:509`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2014,5 +2014,5 @@
+     from folha.export import competencia_fechada_para_celula
+
+-    if lavrada is None:
++    if True:
+         mes, ano = competencia_do_fato(colaborador, dia)
+         empresa_id = colaborador.empresa_id
+```
+
+### M58 — Retirar a proteção da empresa atual
+
+Mordida esperada em `app/ponto/tests/test_revisar_par_relampago.py:509`.
+
+```diff
+--- a/app/ponto/services/par_relampago_na_lista.py
++++ b/app/ponto/services/par_relampago_na_lista.py
+@@ -323,5 +323,5 @@
+         return None, erro, None
+     eh_historico = item['ramo'] == 'historica'
+-    empresas = (colab.empresa,) if colab.empresa_id == empresa_fato.pk else (empresa_fato, colab.empresa)
++    empresas = (empresa_fato,)
+
+     def impedimento(dia, *, ate=None, lavrada=None):
+```
+
+**Pendências de certificação:** suíte integrada, caso de origem, sombra dos 959 dias, mutantes pelo Code e opus final [nao verificado]. [nao verificado]
 
 ## 22/12 00:05 · sessao 003d2dfc81fb · INVENTARIO-PELA-REGRA · leitura · origem=Code
 
@@ -3174,36 +3447,4 @@ Mordida esperada em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:272`.
 
 A mutação dos integrantes nominais das listas fechadas 163, 75 e 84 depende dos manifestos de produção, ausentes do dado fornecido. [nao verificado]
 
-## 21/12 22:52 · sessao b168033c80dd · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-RESUMO: verde | proximo: verificador Codex da fatia | onde: bin/tests/test_hook_stop_borda.sh:608
-
-[Diff da cura](/tmp/tmp.yFmqwb2Qze/borda2.diff) · [r.md com as saídas integrais](/tmp/tmp.yFmqwb2Qze/r.md) · [Arnes adaptado](/tmp/tmp.yFmqwb2Qze/arnes-borda2.sh)
-
-A cura exige duas aberturas registradas pelo evento Python `open` do BACKLOG e a correspondência exata das três FALHAs. (`bin/tests/test_hook_stop_borda.sh:627-668`)
-
-| Prova isolada | Lista | Próximo | RC |
-|---|---|---|---:|
-| (a) Sem atraso, controle verde | Morto | Morto | 0 | [nao verificado]
-| (b) Atraso de 45 s antes da leitura | FALHA | FALHA | 2 |
-| (c) Primeira leitura presa | FALHA | FALHA | 2 |
-| (d) Segunda abertura com falha extra | FALHA | FALHA | 2 |
-| Mutante da cura repetindo (b) | Morto indevidamente | Morto indevidamente | 0 |
-
-Evidências registradas no `r.md` e nos logs `01-verde.log:17`, `02-antes.log:15`, `03-primeira-presa.log:15`, `04-extra.log:17` e `05-mutante-cura.log:15`. [nao verificado]
-
-**Mutante da própria cura**, exercitado na árvore descartável.
-
-```diff
--  elif [ "$handoff" = 1 ] && ! { [ -f "$recibo" ] && [ ! -L "$recibo" ] &&
--                                cmp -s "$recibo" <(printf 'BACKLOG\nBACKLOG\n'); }; then
--    _falha "mutante-$1" "sem recibo de duas aberturas do BACKLOG"
-```
-
-Sua aplicação fez os dois mutantes voltarem a passar com recibo ausente. (`05-mutante-cura.log:6-15`)
-
-O diff está restrito a `_executa_mutante`. `bash -n` e `git diff --check` passaram. (`bin/tests/test_hook_stop_borda.sh:608-673`)
-
-Bateria inteira, prova dinâmica de recibo ilegível e certificação independente [nao verificado].
-
-_6327 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6328 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
