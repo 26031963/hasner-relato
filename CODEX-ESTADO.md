@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 01:23** · publicado em **22/12/2026 01:23** (UTC-3)
+> Ultima resposta processada: **22/12/2026 01:50** · publicado em **22/12/2026 01:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 01:50 · sessao ec424375c4c7 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+**Cura construída na cópia.** Relatório completo em [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-220112/app/r.md:1).
+
+- Os seis REDs reproduziram as reduções previstas. A matriz de 33 casos concordou em memória entre motor e calculador. `r.md:17`
+- Caso 22, o calculador passou de 600 para 0 minutos, consumindo a decisão O73 do motor. `r.md:12` [nao verificado]
+- Caso 14, preservei os 330 minutos do motor e corrigi exclusivamente a alimentação do teto em `reler`. `r.md:61`
+
+**Evidência local:** 52 testes novos e 71 anteriores verdes em memória. Escrevi também o teste de zero consultas adicionais, cuja execução depende do Django. `r.md:129` [nao verificado]
+
+**Mutantes exercitados em memória**
+
+| Mutante | Teste | [nao verificado]
+|---|---|
+| Deduzir a pausa batida | T:224 |
+| Deduzir sem batida | T:430 |
+| Deduzir na pausa fixa | T:347 |
+| Deduzir com dois turnos | T:452 |
+| Deduzir em folga | T:464 |
+| Deduzir com cauda | T:351 |
+| Deduzir em dobro na segunda passagem | T:364 |
+| Calculador ignorar a dedução | T:212 |
+| Ignorar o override | T:475 |
+
+T = [test_teto_pausa_batida.py](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-220112/app/ponto/tests/test_teto_pausa_batida.py). Os 20 mutantes estão detalhados em `r.md:100`.
+
+**Portão pendente:** o runner Django falhou na importação de `django.core` (`app/manage.py:11`). Suíte oficial, certificação RED-CERTO e DIFF das competências 11 e 12 permanecem **[nao verificado]**, para o Code e o opus.
 
 ## 22/12 01:23 · sessao 998a43bcae10 · INVENTARIO-PELA-REGRA · leitura · origem=Code
 
@@ -2035,55 +2063,4 @@ A suficiência de uma alteração exclusivamente no motor depende de a autoridad
 
 Nenhum arquivo foi criado, alterado ou removido.
 
-## 22/12 00:39 · sessao df6101752987 · - · - · origem=Ronald (tmux)
-
-### C. Leitores e proteções
-
-| Leitor | Efeito da cura seletiva |
-|---|---|
-| `app/ponto/motor_calculo_v2.py:373-386` | Reduz atraso e/ou antecipada. HE, noturno, intra e trabalhado são propriedades independentes, linhas 320–396. |
-| `app/ponto/calculador/regras.py:115,281,968-972` | Usa o mesmo teto por importação direta. A fronteira precisa receber os dados necessários à decisão. |
-| `app/ponto/calculador/periodo.py:821-849` | V3 redistribui a pontualidade pelo período portador. |
-| `app/ponto/services/credito_parcial.py:80-101` | Menor atraso pode reduzir o crédito parcial consumido. |
-| `app/ponto/services/fechamento.py:1264-1269,1416-1417` | Fechamento e fotografia mensal passam a registrar as pontas corrigidas. |
-| `app/ponto/services/dia_pago.py:209,292-298,1023-1024` | Lavratura diária e seus leitores recebem as pontas corrigidas. |
-| `app/folha/export.py:400-416,461-466` | Redução da 8069, sujeita ao crédito parcial e arredondamento do fechamento. As demais rubricas permanecem independentes. |
-| `app/ponto/services/espelho.py:117-118,479,854` | Resumo e linhas da tela recebem os números corrigidos. |
-| `app/templates/ponto/espelho.html:53-54,310-314` | Badges mensais e diários passam a exibir a redução. |
-| `app/relatorios/cartao_pela_celula.py:96-97,175-176,264-267` | Cartão e verificação do TXT recebem a rubrica corrigida. |
-| `app/relatorios/pdf_espelho.py:468-469,547-560` | Alteram-se as colunas e os totais das pontas. |
-| `app/colaboradores/services/calendario.py:775,806-807` | Badge diário de atraso pode cair ou desaparecer. |
-| `app/relatorios/views.py:559-606` | Extrato recebe o atraso corrigido. |
-| `app/ponto/services/autorizacao_he_periodo.py:49-50,174-175` | Leitura das rubricas corrigidas na comparação. |
-| `app/inteligencia/management/commands/calcular_scores.py:20-27` | Pontualidade pode melhorar se reduzir atraso mensal. |
-| `app/ponto/services/esmeril_espelho.py:215-222` | Assinatura A1 pode desaparecer se deixar de haver três dias acima de 180 min. |
-| `app/api/views.py:1636-1657` | Payload de resumo não contém 8069. Pode mudar a inconsistência visual proveniente dos alertas. |
-| `app/colaboradores/services/ficha.py:201-213` | Sua seleção de trabalhadas, extras e turnos é independente das pontas. |
-| `app/ponto/management/commands/diff_calculador.py:292-293` | DIFF mede a redução. |
-
-A quantificação dos efeitos desses leitores depende dos créditos, do recálculo e da fotografia existente [nao verificado].
-
-**Catracas e selos**
-
-- `app/ponto/tests/test_fronteira_pontualidade_completa.py:69-78,92-100` acusa imediatamente novos campos lidos pelo teto e ausentes da fronteira. É proteção contra regressão.
-- `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:617-641,647-733` caracteriza a main, incluindo teto bruto, pausa fixa, dia aberto, abono, previsto zero/None e repetição do teto. O partido caracterizado na linha 657 pode mudar se comprovado que seu vão é pausa contratual. Os controles sem pausa batida precisam ser preservados na cura BATIDA.
-- `app/ponto/tests/test_l093_teto_pontualidade.py:90-104` limita a cobrança contra o previsto retornado pelo juiz. Esse teste pode continuar verde com o defeito atual. As linhas 106 e 115 protegem trabalhado intacto e atraso legítimo de 20 minutos.
-- `app/ponto/tests/test_l093_trabalhado_real.py:73,82,92,101,110` protege o minuto bloqueado pela janela, o rateio e o compartilhamento da função.
-- `app/relatorios/tests/test_cartao_pela_celula.py:211,221,234` protege a 8069 composta.
-- `app/folha/tests/test_porta_do_export.py:425` protege a comparação linha × badge.
-- `app/folha/porta_export.py:691-698,713-737,779-780` agrega divergências cartão/TXT e linha/badge. Divergência após recálculo conjunto significa regressão.
-- `app/core/tests/test_medida_leitor_do_dia.py:63` e `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:214` protegem a lavratura única, L-095, `app/docs/LEIS.md:115`.
-
-### Observações para B e E
-
-A correção aritmética pertence a `_aplicar_teto_pontualidade`, `app/ponto/motor_calculo_v2.py:1334-1345`. A mesma função serve v2 e v3. A decisão necessita transportar o intervalo contratual e a prova de que o trabalhado perdeu a pausa batida.
-
-O previsto público alimenta faltas, abonos, HE e piso legal, `app/ponto/motor_calculo_v2.py:1376-1468,2059-2085`. Mudá-lo globalmente amplia o alcance além da obra.
-
-O leitor `_intervalo_descontado_no_dia`, `app/ponto/motor_calculo_v2.py:1480-1510`, consulta `app/escala/utils.py:2362-2393`, que conhece somente o primeiro par de marcos. Ele não representa o total das duas pausas. A autoridade cadastral está em `app/ponto/juiz_batida.py:136-188`.
-
-A outra cura trabalha em `_pausa_pre_assinalada`, `app/ponto/motor_calculo_v2.py:2087-2149`. A correção chega ao teto por meio dos minutos trabalhados. O teste de interseção na competência 12 exige batidas, cadastro e carimbos completos [nao verificado].
-
-Nenhum teste foi executado [nao verificado]. [nao verificado]
-
-_6353 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6354 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
