@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 06:14** · publicado em **22/12/2026 06:15** (UTC-3)
+> Ultima resposta processada: **22/12/2026 06:17** · publicado em **22/12/2026 06:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 06:17 · sessao 2cd11528527d · RESOLVER-F1 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO e opus verificar | onde: app/ponto/tests/test_resolver_passa_na_frente.py:458
+
+**Cura:** dublê `gravar()` declara `retratada_em=None`, conforme o model real. Diff de uma linha, com produção e asserções intactas. (app/ponto/tests/test_resolver_passa_na_frente.py:458, app/ponto/models.py:72)
+
+**Execução local:**
+
+- BASE: c5b vermelho por ausência de `retratada_em`.
+- Após a cura: c5b verde. [nao verificado]
+- Matriz Resolver: 16/16 testes passaram. [nao verificado]
+- `git diff --check` passou. Nenhum commit. [nao verificado]
+
+**Mutante:** retirar `retratada_em=None` reproduz o RED observado na BASE, na asserção da linha 478. M7 a M10 permanecem conforme x_1.
+
+LEI-AKITA: origem=app/ponto/services/veredito_celula.py:499, testemunha=app/ponto/tests/test_resolver_passa_na_frente.py:458, RED=app/ponto/tests/test_resolver_passa_na_frente.py:478, juizes novos=0, padrao=escritor unico (app/docs/GLOSSARIO.md:12)
+
+Não rodaram M7–M10, caso col502, suíte inteira, sombra e tela. [nao verificado] [nao verificado]
+
+Certificação pendente do Code e do opus.
 
 ## 22/12 06:14 · sessao 396680ec7d3f · O121 · construtor · origem=Code
 
@@ -1805,283 +1826,4 @@ Resultados de execução [nao verificado].
 
 REDs, execução dos mutantes, regressões, suíte inteira, sombra e conferência pela tela [nao verificado]. Certificação pendente do Code e do opus verificador. [nao verificado]
 
-## 22/12 05:14 · sessao 5e608c34a039 · O121 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar as portas construídas e o caso de origem | onde: app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:452
-
-# O121 — Entrega t11b, fatia 1/3
-
-## 1. Conferência de x_8 contra as decisões
-
-| Decisão | Estado encontrado e conclusão da t11b |
-|---|---|
-| D41 | A recusa integral estava construída. Reintroduzi as asserções positivas da troca integralmente permitida, pelas opções explícita e padrão. `app/escala/folgas.py:160`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:169` |
-| D42 | A invalidação delimitada e a proteção do escritor automático estavam construídas. Completei o selo de conservação da foto, célula, mensal e DiaPago. `app/ponto/services/fechamento.py:2058`, `app/escala/folgas.py:274`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:326` |
-| D43 | A propagação das recusas estava construída. Completei os selos da regeneração direta e dos extras em JSON e HTMX. `app/colaboradores/services/vinculo.py:544`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:394`, `:1097` |
-| D44 | Completei os selos das ofertas avulsas e a publicação da recusa conhecida pelo simulador. Retirei a ampliação administrativa das listas. `app/colaboradores/services/calendario.py:170`, `app/ponto/tests/test_resolver_f1a.py:850`, `:1037` |
-| D45 | A composição dos dias julgados estava construída. Completei os selos do juiz da célula, da outra PK, das três competências e do envelope. Catraca medida em 47. `app/ponto/tests/test_resolver_f1a.py:790`, `:910`, `:995`, `app/core/tests/test_medida_turno_do_par.py:131` |
-| D46 | Ampliação inteira retirada, conforme a condição do brief. `app/folha/fora_da_folha.py:67`, `app/folha/portas_retencao.py:298` |
-| D47 | Leitura única construída em x_8. Selo original preservado. `app/escala/folgas.py:123`, `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:208` |
-| D48 | `is_naive` estava acrescentado. Completei o dublê necessário à chamada do simulador extraído. As asserções da grade ficaram intactas nesta volta. `app/chamados/tests/e3_lu3_apoio.py:47`, `:144`, `app/ponto/tests/test_resolver_f1a_grade.py:208` |
-
-**Certificação integral pelo Code e pelo opus: [nao verificado].**
-
-## 2. Retirada integral das listas administrativas
-
-A ampliação exigia alcançar também os consumidores legados da carga, incluindo os dublês fora de ARQUIVOS. `app/chamados/tests/e3_v8_apoio.py:54`, `app/chamados/tests/test_e3_r3_c6_sem_banco.py:152`
-
-Restabeleci o comportamento do ancestral `7051de2c0` nestes sítios.
-
-- Carga das listas e da retenção. `app/folha/fora_da_folha.py:67`, `app/folha/portas_retencao.py:298`
-- Publicação direta da retenção. `app/folha/portas_retencao.py:367`
-- Destinos da Central. `app/chamados/services/tarefa_do_dia.py:1011`
-- Selos da retenção e das pautas. `app/folha/tests/test_os6_fio_unico_sem_banco.py:243`, `app/ponto/tests/test_o320_pauta_dos_discordantes.py:73`
-
-A autorização da carga usada especificamente pelo Resolver avulso permanece necessária à porta do calendário. `app/colaboradores/services/calendario.py:195`
-
-O caso administrativo real da D46 e sua migração ponta a ponta ficam retirados desta fatia. Certificação dessa ampliação [nao verificado].
-
-## 3. Asserções retiradas ou modificadas
-
-| Asserção anterior | Decisão e substituição |
-|---|---|
-| Opção mista habilitada no GET | D41. Opção mista desabilitada e opção integral habilitada. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:203`, `:229` |
-| POST misto com status 200 | D41. Status 400 no misto, 200 no integral. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:208`, `:232` |
-| `dados['ok']` verdadeiro no misto | D41. Falso no misto, verdadeiro no integral. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:210`, `:233` |
-| Folga aberta materializada no misto | D41. Asserção recolocada no positivo integral. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:234` |
-| Célula aberta virava folga no misto | D41. Asserção recolocada no positivo integral. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:236` |
-| Previsto mensal aberto diminuía no misto | D41. Asserção recolocada no positivo integral. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:237` |
-| Igualdade da fotografia fechada | D41/D42. Igualdade ampliada à pessoa, às fotos e ao vínculo inteiro na recusa. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:193` |
-| HTMX misto com status 200 | D41. Status 204 com motivo e data. Positivo HTMX preservado na extensão permitida. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:219`, `:362` |
-| Lista administrativa com `fio='admin'` na fixture antiga | D46, retirada integral das listas. Permanecem os selos administrativos legados em `app/folha/tests/test_os6_fio_unico_sem_banco.py:243`, `:249` |
-| `_carga` chamada com `ato_humano=True` | D44/D46, retirada integral. Chamada legada restabelecida em `app/folha/fora_da_folha.py:67` |
-| Carga da gaveta chamada com `ato_humano=True` | D44/D46, retirada integral. Chamada legada restabelecida em `app/folha/portas_retencao.py:298` |
-| Porta passada a `destinos_das_datas` igual à da lista | D44/D46, retirada integral. Cobertura legada da rota vigente preservada em `app/folha/tests/test_os6_fio_unico_sem_banco.py:315` |
-| Fixture substituta com `fato_em_ausencia`, nenhuma pergunta viva e `fio='admin'` antes/depois do TXT | D46, retirada integral. Caso real pós-TXT fica na porta retirada, com execução [nao verificado]. |
-| Contexto administrativo explícito nas duas chamadas da fixture substituta | D46, retirada integral. Chamadas legadas em `app/folha/fora_da_folha.py:67`, `app/folha/portas_retencao.py:298` |
-| Destino sem Central na fixture substituta e na publicação direta | D44/D46, retirada integral. Projeção legada em `app/chamados/services/tarefa_do_dia.py:1011`, `app/folha/portas_retencao.py:367` |
-| Contexto `ato_humano=False` explícito nas pautas e avisos | D46, retirada integral. Seleção legada e seus selos em `app/ponto/services/pautas_dos_discordantes.py:85`, `app/ponto/tests/test_o320_pauta_dos_discordantes.py:73` |
-
-As substituições relativas às listas são cobertura do contrato legado. O RED administrativo da ampliação retirada fica pendente para sua própria fatia.
-
-## 4. Censo D44 — oferta, escrita e selo
-
-| Sítio | Oferta | Escrita | Selo |
-|---|---|---|---|
-| Aprovar DP | `app/ponto/views.py:1678` | `app/ponto/services/justificativa.py:380` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:908` |
-| Materializar saída DP | `app/ponto/views.py:3351` | `app/ponto/services/justificativa.py:754` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:908`, `:936` |
-| Flip no calendário | `app/colaboradores/services/calendario.py:153`, `app/templates/colaboradores/partials/_calendario_grade.html:141` | `app/ponto/services/flip_batida.py:68`, `:89` | `app/ponto/tests/test_resolver_f1a.py:1037`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:770` |
-| Flip na fila humana | `app/ponto/views.py:3570`, `app/templates/ponto/flip_fila.html:17` | `app/ponto/services/flip_batida.py:68` | Mesmos selos das duas ofertas acima |
-| Trabalhou | `app/colaboradores/services/calendario.py:165`, `:173`, `app/templates/ponto/partials/_veredito_dia.html:54` | `app/ponto/services/veredito_celula.py:503`, `:538`, `:575` | `app/ponto/tests/test_resolver_f1a.py:835`, `:850`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:712` |
-| Chat de folga | `app/core/views_ia.py:801` | `app/ponto/services/declarar_dia.py:182`, `app/escala/folgas.py:436` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1097` |
-| Calendário, plano e regeneração | `app/colaboradores/views.py:321`, `app/templates/colaboradores/partials/painel_vinculo.html:207` | `app/colaboradores/services/vinculo.py:511`, `:537`, `:544` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:169`, `:394`, `:1097` |
-| Extensão futura | Resposta em `app/colaboradores/views.py:263` | `app/escala/folgas.py:820`, `:854`, `:882` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:362` |
-| Destinos VALIDAR/DECIDIR | Retirada. `app/chamados/services/tarefa_do_dia.py:932`, `:1011` | Central legada. `app/chamados/services/fio.py:458` | Legado: `app/folha/tests/test_os6_fio_unico_sem_banco.py:243` |
-| Retenção vigente | Retirada. `app/folha/portas_retencao.py:281` | Central legada. `app/chamados/services/fio.py:534` | Legado: `app/folha/tests/test_os6_fio_unico_sem_banco.py:315` |
-| Publicação dos dias | Retirada. `app/folha/portas_retencao.py:326` | Destinos legados. `app/chamados/services/tarefa_do_dia.py:1011` | Legado: `app/folha/tests/test_os6_fio_unico_sem_banco.py:243`, `:249` |
-| Publicação direta | Retirada. `app/folha/portas_retencao.py:367` | Destinos legados. `app/chamados/services/tarefa_do_dia.py:974` | Legado: `app/folha/tests/test_os6_fio_unico_sem_banco.py:295` |
-| Resolver horário | `app/colaboradores/services/calendario.py:126` | `app/ponto/services/veredito_celula.py:271`, `app/chamados/services/materializacao.py:1043` | `app/ponto/tests/test_resolver_f1a.py:352`, `:475`, `:504`, `:524` |
-| Feriado vira trabalho | `app/colaboradores/services/calendario.py:918` | `app/ponto/views.py:3730`, `app/ponto/portas/celula.py:767` | `app/ponto/tests/test_kaua_feriado_pela_tela.py:105`, `:149` |
-| Revisão C13 | `app/ponto/services/par_relampago_na_lista.py:397` | `app/ponto/services/par_relampago_na_lista.py:454` | `app/ponto/tests/test_revisar_par_relampago.py:347`, `:369`, `:416` |
-| Plano de Folgas | `app/escala/views_plano_folgas.py:172`, `:245` | `app/escala/folgas.py:479` | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:139` |
-
-## 5. RED e execução local
-
-### RED observado sobre 274ac29df
-
-| Selo | Falha observada |
-|---|---|
-| `app/ponto/tests/test_resolver_f1a.py:835` | Ausência do impedimento F6 da marca simulada |
-| `app/ponto/tests/test_resolver_f1a.py:850` | Ausência do motivo da recusa do simulador |
-| `app/ponto/tests/test_resolver_f1a.py:880` | Dia perfeito protegido declarado resolvido |
-| `app/ponto/tests/test_resolver_f1a.py:890` | RuntimeError da relavra escapou do envelope |
-| `app/ponto/tests/test_resolver_f1a.py:900` | Plantio aceitou outra competência trancada |
-| `app/ponto/tests/test_resolver_f1a.py:910` | Plantio aceitou o ato que alcançava três competências |
-| `app/ponto/tests/test_resolver_f1a.py:995` | Flip aceitou o dia reassociado |
-| `app/ponto/tests/test_resolver_f1a.py:1037` | Oferta de flip sem o impedimento |
-| `app/chamados/tests/test_e3_c8c_sem_banco.py:153` | Dublê sem `is_naive` |
-| `app/ponto/tests/test_resolver_f1a.py:790` | Nenhuma chamada ao juiz do dia da célula |
-
-Os nove primeiros seletores apresentaram nove falhas de asserção sobre a t10 e nove sucessos na construção. O décimo apresentou a falha de asserção da chamada ausente, com sucesso após restauração da construção. Certificação pelo Code [nao verificado].
-
-### RED encaminhado ao Code
-
-| Decisão | Selo e motivo esperado |
-|---|---|
-| D41 | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:169`. Oferta mista habilitada e aplicação indevida |
-| D42 | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:285`, `:304`. Invalidação dos mensais alheios ou protegidos |
-| D42 | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:326`, `app/escala/tests/test_foto_folga_continua.py:136`. Falta protegida selecionada ou escrita e origem da foto substituída |
-| D43 | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:362`, `:394`, `:1097`. Recusa, data ou motivo ausente da resposta |
-| D44 | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:712`, `:739`, `:770`, `:908`, `:936`. Oferta conhecida diverge da confirmação |
-| D45 | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:804`, `:825`. FuroDiario protegido alterado ou relavra sem envelope e rollback |
-| D46 | Retirada integral, conforme seção 2 |
-| D47 | `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:208`, `:229`. Repetição de perguntas à fonte |
-| D48 | `app/ponto/tests/test_resolver_f1a_grade.py:208`, `:223`, `:248`, `:273`. Quatro erros registrados em x_3 |
-
-Execução ORM dos RED acima [nao verificado]. A máquina desta chamada carece de Django. Consegui exercitar a leitura da grade em memória, incluindo a oferta de entrada respondida. Renderização dos templates e resultado dos quatro selos da grade [nao verificado].
-
-### Catraca
-
-Medição local pelo censo existente e pelos registros de `app/core/tests/test_medida_turno_do_par.py:131`, `:492`, `:518`, `:548`, `:616`.
-
-| Medida | Resultado |
-|---|---:|
-| Pareadores | 9 |
-| Derivações de dia | 47 |
-| A1 | 6 |
-| B1 | 44 |
-| A2 | 15 |
-| B2 | 165 |
-
-Os quatro seletores de registro e `app/ponto/tests/test_contract_no_batida_date.py:431` passaram no ensaio em memória. Nenhum registro residual novo exigido pelo censo.
-
-Os 21 testes de `app/chamados/tests/test_e3_r3_c6_sem_banco.py` passaram no ensaio local. Os três seletores de retenção legada e os testes de `app/chamados/tests/test_e3_r3_c11_sem_banco.py` também passaram no recorte dirigido.
-
-## 6. Portas da entrega
-
-**Construídas para certificação**
-
-- Resolver horário, inclusive corrigir, devolver e encerrar silêncio. `app/ponto/tests/test_resolver_f1a.py:475`, `:504`, `:524`
-- Aprovação DP e materialização de saída. `app/ponto/services/justificativa.py:380`, `:754`
-- Trabalhou avulso e flip. `app/ponto/services/veredito_celula.py:503`, `:625`, `app/ponto/services/flip_batida.py:68`, `:105`
-- Folga pelo chat. `app/ponto/services/declarar_dia.py:182`
-- Troca integralmente permitida de calendário. `app/colaboradores/services/vinculo.py:511`, `:552`
-- Feriado vira trabalho e revisão C13. `app/ponto/views.py:3730`, `app/ponto/services/par_relampago_na_lista.py:454`
-
-**Retiradas**
-
-- Listas administrativas e gaveta da retenção, D44/D46. `app/folha/fora_da_folha.py:67`, `app/folha/portas_retencao.py:298`
-- Central, vínculo geral, cobrança e aprovação individual de exceção, fatia 2/3. `app/chamados/services/acoes_disputa.py:27`, `app/colaboradores/services/vinculo.py:358`, `app/chamados/services/cobrar_dia.py:41`, `app/chamados/services/acoes_chamado.py:46`
-- Calendário parcialmente permitido, fatia 3/3. `app/escala/folgas.py:160`
-
-### Caso de origem
-
-Os três testes de origem foram preservados em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:139`, `:142`, `:147`. A reprodução confere classificação, refazimento da hora, refazimento da folga, segundo TXT, conteúdo e hash do primeiro e igualdade do gravado da pessoa apta em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:452`, `:484`, `:509`.
-
-**Verde do caso de origem na suite com banco, sombra dos 959 dias e resultado em produção: [nao verificado].** [nao verificado]
-
-D25. Os selos O44 indicados permanecem iguais ao ancestral 7051de2c0. `app/chamados/tests/test_validacao_respeita_tranca.py:57`, `:68`, `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:252`, `app/chamados/tests/test_cobrar_dia.py:45`. Resultado ORM [nao verificado].
-
-D27. A fixture possui superusuário ativo para o sistema. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:29`. Ruff [nao verificado].
-
-## 7. Recorte para certificação
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python manage.py test \
-  ponto.tests.test_o121_gerar_txt_nao_fecha \
-  ponto.tests.test_resolver_f1a \
-  ponto.tests.test_resolver_f1a_grade \
-  ponto.tests.test_resolver_passa_na_frente \
-  ponto.tests.test_flip_batida \
-  ponto.tests.test_flip_auto \
-  ponto.tests.test_veredito_celula \
-  ponto.tests.test_contract_no_batida_date \
-  ponto.tests.test_contract_competencia_lavrada \
-  ponto.tests.test_previsto_zerado_sem_guarda \
-  ponto.tests.test_declarar_dia \
-  ponto.tests.test_o320_pauta_dos_discordantes \
-  ponto.tests.test_kaua_feriado_pela_tela \
-  ponto.tests.test_revisar_par_relampago \
-  core.tests.test_ia_declarar_dia \
-  core.tests.test_medida_turno_do_par \
-  escala.tests.test_foto_folga_continua \
-  colaboradores.tests.test_ui_vinculo_mostra_calendario \
-  colaboradores.tests.test_o207_vinculo_inicio_declarado \
-  chamados.tests.test_e3_c8c_sem_banco \
-  chamados.tests.test_e3_r3_c6_sem_banco \
-  chamados.tests.test_e3_r3_c11_sem_banco \
-  chamados.tests.test_validacao_respeita_tranca \
-  chamados.tests.test_o44_tranca_nao_barra_o_toque \
-  chamados.tests.test_cobrar_dia \
-  folha.tests.test_os6_fio_unico_sem_banco
-```
-
-Recorte integral [nao verificado]. A inspeção sintática dos 12 arquivos Python modificados e `git diff --check` terminaram sem erro. Alterações entregues na cópia, sem commit. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/services/fechamento.py:2058 e app/escala/folgas.py:160, testemunha=app/ponto/services/fechamento.py:2007 e app/ponto/turnos.py:3246, RED=app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:169 e app/ponto/tests/test_resolver_f1a.py:835, quem-mais-le=app/colaboradores/services/calendario.py:142 e censo D44, juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12).
-
-perguntas de lei: 0
-
-## 8. Mutantes anteriores
-
-**M77–M95:** os diffs respectivos não vieram no material desta chamada. Os identificadores atingidos pela inversão do calendário parcial e pela retirada das listas estão [nao verificado]. M111 substitui a regra da aplicação parcial pela recusa integral da D41. Os mutantes exclusivos da ampliação administrativa retirada deixam de integrar esta fatia.
-
-**M96–M110:** os quinze mutantes foram ensaiados isoladamente na construção atual e apresentaram falhas de asserção.
-
-M99, M100, M101, M104, M107 e M109 conservam a transformação original de x_4. Os equivalentes dos demais, com os contextos atuais, seguem abaixo. Certificação pelo Code [nao verificado].
-
-### M96 equivalente — Recoloca F6 no plantio
-
-Selo `app/ponto/tests/test_resolver_f1a.py:790`.
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -560,3 +560,3 @@
-                             dia_turno = dia_do_turno_da_celula(data)
--                            opcoes_ato['fato_de_chao'] = True
-+                            opcoes_ato['fato_de_chao'] = False
-                         gravada, err = registrar_batida(colaborador, nb.timestamp, nb.tipo, 'manual', autoridade_humana=True,
-```
-
-### M97 equivalente — Dispensa F6 da outra competência antes do plantio
-
-Selo `app/ponto/tests/test_resolver_f1a.py:817`.
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -538,3 +538,3 @@
-                     veto = motivo_que_barra_ato_humano(colaborador, data, outros_dias=sorted(instantes_afetados),
--                                                       conferir_f6=True)
-+                                                       conferir_f6=False)
-                     if veto:
-```
-
-### M98 equivalente — Retira as duas guardas anteriores ao plantio
-
-Selo `app/ponto/tests/test_resolver_f1a.py:865`.
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -503,3 +503,3 @@
-             veto = motivo_que_barra_ato_humano(colaborador, data, conferir_f6=True)
--            if veto:
-+            if False:
-                 return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': [veto]}
-@@ -539,3 +539,3 @@
-                                                        conferir_f6=True)
--                    if veto:
-+                    if False:
-                         return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': [veto]}
-```
-
-### M102 equivalente — Retira autorização do botão
-
-Selo `app/ponto/tests/test_resolver_f1a.py:949`.
-
-```diff
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -3496,3 +3496,3 @@
-     try:
--        ok, msg = flip_tipo(b, request=request, motivo=(request.POST.get('motivo') or '').strip(), ato_humano=True)
-+        ok, msg = flip_tipo(b, request=request, motivo=(request.POST.get('motivo') or '').strip(), ato_humano=False)
-     except RuntimeError as erro:
-```
-
-### M103 equivalente — Recoloca a guarda legada no flip humano
-
-Selo `app/ponto/tests/test_resolver_f1a.py:949`.
-
-```diff
---- a/app/ponto/services/flip_batida.py
-+++ b/app/ponto/services/flip_batida.py
-@@ -67,3 +67,3 @@
- 
--        
-
-[truncado em 20000 de 38070 caracteres]
-
-_6418 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6419 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
