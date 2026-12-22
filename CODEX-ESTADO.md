@@ -1,7 +1,84 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 00:44** · publicado em **22/12/2026 00:44** (UTC-3)
+> Ultima resposta processada: **22/12/2026 00:48** · publicado em **22/12/2026 00:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 00:48 · sessao 3b55f9205e82 · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar o recorte, RED e mutantes da t8 | onde: app/ponto/services/fechamento.py:2007
+
+[**r.md completo**](</tmp/tmp.Uc0GtaaoCu/r.md>), com a tabela D17, o comando do recorte e os 18 mutantes M59–M76 em diffs isolados.
+
+## Entrega
+
+- A composição existente conserva a passagem da O44 em competência trancada sem TXT. A F6 anterior permanece aplicável. `app/ponto/services/fechamento.py:2007`, `app/chamados/services/materializacao.py:921`.
+- Migradas as portas de aprovação avulsa de justificativa e materialização de saída retroativa, incluindo oferta, escrita, célula e mensal. `app/ponto/views.py:1678`, `app/ponto/views.py:3375`, `app/ponto/services/justificativa.py:344`.
+- Corrigidos os dublês da D19, a leitura em lote das folgas e a fixture C13. `app/ponto/tests/test_resolver_f1a_grade.py:171`, `app/chamados/tests/test_e4_backfill_porta_c3.py:561`, `app/escala/folgas.py:118`, `app/ponto/tests/test_revisar_par_relampago.py:40`.
+
+O recorte local sem banco passou **188 testes**. O RED da validação em competência trancada sem TXT foi observado antes da cura. `app/ponto/tests/test_resolver_f1a.py:348`.
+
+Suite ORM, certificação RED-CERTO e Opus [nao verificado]. [nao verificado]
+
+## D17 — comparação com a base 7051de2c0
+
+| Porta | Trancada sem TXT, base → t8 | Trancada com TXT, base → t8 | TXT sem tranca, base → t8 |
+|---|---|---|---|
+| Validação/materialização | Toque permitido → permitido, preservada F6 | K6/F6 nos ramos guardados → recusa humana com motivo | K6/F6 nos ramos guardados → ato avulso autorizado. `app/chamados/services/materializacao.py:921` |
+| Declaração de folga | Declara e relavra → permitido | Foto escrita, célula protegida → recusa | Foto escrita, célula protegida → relavra avulsa. `app/ponto/services/declarar_dia.py:109` |
+| Calendário de folga | Escolha e relavra → permitido | Foto escrita, célula protegida → recusa | Foto escrita, célula protegida → relavra. `app/escala/folgas.py:143` |
+| Feriado vira trabalho | Edição permitida → permitida | K9 recusa → recusa com motivo | K9 recusa → edição e relavra. `app/ponto/portas/celula.py:767` |
+| Cartório | Toque permitido → permitido | Guardas K6/K9 → recusa humana | Guardas K6/K9 → relavra humana. `app/ponto/services/cartorio.py:1107` |
+| Regeneração | Permitida → permitida | K9 conserva → recusa humana | K9 conserva → relavra avulsa. `app/ponto/portas/celula.py:283` |
+| Evento mensal | Evento L113 → evento legado | L113 fora da guarda → recusa da autorização nova | L113 fora da guarda → relavra e retrato no atomic. `app/ponto/services/fechamento.py:2257` |
+
+Os selos O44 permaneceram sem edição. A execução integrada deles está [nao verificado].
+
+## D19 e D21
+
+O trace do backfill revelou primeiro a importação de `NAO_FECHADOS` no módulo dublado e, depois, o `TypeError` pelo argumento `ato_humano` ausente no lambda. Ambos corrigidos na fixture. `app/chamados/tests/test_e4_backfill_porta_c3.py:561`, `app/chamados/tests/test_e4_backfill_porta_c3.py:638`.
+
+A catraca de folga passou na execução estrutural local. `app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:177`.
+
+A restauração C13 ganhou o superusuário ativo e a asserção do nascimento da pauta DP. Os quatro testes ORM de x_9 após essa correção estão [nao verificado]. `app/ponto/tests/test_revisar_par_relampago.py:40`, `app/ponto/tests/test_revisar_par_relampago.py:299`.
+
+## Mutantes
+
+| Mutante | Regra retirada ou adulterada |
+|---|---|
+| M59 | Voltar a trancar sem TXT |
+| M60 | Dispensar F6 sem TXT |
+| M61 | Retirar a recusa da tranca com TXT |
+| M62 | Apagar a recusa F6 anterior |
+| M63 | Retirar o leitor de folgas da pessoa |
+| M64 | Consultar folgas por opção de calendário |
+| M65 | Apagar o veto da oferta de aprovação |
+| M66 | Retirar a autorização do POST de aprovação |
+| M67 | Oferecer saída retroativa mesmo com veto |
+| M68 | Retirar a autorização do POST de saída |
+| M69 | Pular a relavra das decisões DP |
+| M70 | Pular a relavra da célula |
+| M71 | Pular o recálculo mensal |
+| M72 | Retirar a trava de Empresa anterior à do colaborador |
+| M73 | Recolocar F6 na abertura autorizada pelo TXT |
+| M74 | Retirar a proteção do holerite |
+| M75 | Retirar GUARDA_COMPETENCIA |
+| M76 | Confundir F6 anterior com veto prévio à validação |
+
+Os diffs e as respectivas mordidas constam integralmente no [r.md](</tmp/tmp.Uc0GtaaoCu/r.md:107>).
+
+M59–M62, M69–M71 e M73–M76 produziram falhas de asserção nos ensaios locais em memória. M63–M68 e M72 aguardam execução pelo Code [nao verificado].
+
+M46–M58 conservam os sítios de aplicação. A execução deles e a correspondência exata dos diffs M1–M45 estão [nao verificado], pois os diffs numerados M1–M45 não vieram no brief.
+
+## Portas pendentes
+
+- Central, inclusive aceite avulso de folga. `app/chamados/services/acoes_disputa.py:19`.
+- Correção do vínculo. `app/colaboradores/services/vinculo.py:358`.
+- Cobrança humana. `app/chamados/services/cobrar_dia.py:41`.
+
+LEI-AKITA: origem=app/ponto/services/fechamento.py:2007, testemunha=app/folha/export.py:709, RED=app/ponto/tests/test_resolver_f1a.py:348, quem-mais-le=app/escala/folgas.py:143 e app/ponto/portas/celula.py:283, juizes novos=0, padrao=Single Writer Principle
+
+Nenhum commit, operação de banco ou deploy executado. [nao verificado]
 
 ## 22/12 00:44 · sessao c1ed1a881ad8 · TETO-PAUSA-POR-DURACAO · leitura · origem=Code
 
@@ -2090,15 +2167,4 @@ Mordida nos cinco testes novos. `app/ponto/tests/test_resolver_f1a.py:338`.
 
 Certificação dos mutantes pelo Code e aprovação do opus [nao verificado].
 
-## 21/12 23:33 · sessao abeaf089785a · - · - · origem=Ronald (tmux)
-
-- A lavra diária preserva horas completas em `FloatField`, sem arredondamento diário. Mensal usa decimal de duas casas. Reconciliação `abs(soma_diaria - mensal) <= 0.005000001` horas. `app/ponto/models.py:331-342,417-433`, `app/ponto/services/dia_pago.py:23-25,635-653`.
-- O ajuste mensal contém exclusivamente DSR e banco de horas. `app/ponto/services/dia_pago.py:382-389`.
-- TXT resolve rubricas por `_rubricas_map(empresa)`, priorizando cadastro da empresa. Eventos `hora_extra_diurna`, `hora_extra_100_diurna`, `intrajornada_diurna`. Usar `codigo_fopag.zfill(4)` e conferir `tipo == 'horas'`. `app/folha/export.py:437-462,843-850,1154-1161`, `app/folha/models.py:46-49`.
-- HE ordinária é relógio, inclusive noturna. Após tolerância de 10 min, HE50 recebe até 120 min e HE100 recebe o excedente. Valores noturnos são subconjuntos sem rubrica adicional. `app/ponto/motor_calculo_v2.py:3122,3219-3233,3581,3783-3794`, `app/folha/export.py:442-456`.
-- Para 21/12, conferir `timezone.localdate(f.derivado_em)` e `timezone.localdate(d.lavrado_em)`, mais `d.evento_origem == 'recalcular_fechamento_mes'`. `app/ponto/models.py:381-385,469`, `app/ponto/services/fechamento.py:1434,1486`.
-- Banco comercial responde inversamente à alteração da HE, mas não é rubrica do TXT. `app/ponto/motor_calculo_v2.py:3797-3829`, `app/folha/export.py:455-471`.
-
-Contagens em produção [nao verificado].
-
-_6337 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6338 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
