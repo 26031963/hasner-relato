@@ -1,7 +1,237 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 14:03** · publicado em **22/12/2026 14:03** (UTC-3)
+> Ultima resposta processada: **22/12/2026 14:10** · publicado em **22/12/2026 14:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 14:10 · sessao cbf1865b3367 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
+
+RESUMO: achado | proximo: sessao executar RED-CERTO, suite inteira e verificacao final | onde: app/chamados/services/validacao.py:818
+
+## Construção
+
+| Decisão | Alteração |
+|---|---|
+| D1 | Folga exige aceite individual, com recusa anterior às travas da porta. A Central reconta as respostas ainda vivas. `app/chamados/services/validacao.py:818`, `app/chamados/views_cobrar.py:231` |
+| D2 | Pendência administrativa e data em disputa impedem o aceite antes do carimbo. `app/chamados/services/validacao.py:603`, `app/chamados/services/fio.py:488` |
+| D3 | Folga preexistente com célula de trabalho aciona a relavra compartilhada com `lancar_folga`. Recusa ou falha desfaz o ato. `app/chamados/services/validacao.py:630`, `app/escala/folgas.py:491` |
+| D4 | Alvo `u163_pula_k6` atualizado. Outros dois alvos já quebrados na base foram corrigidos. `app/chamados/tests/bug_par_mutantes.py:116`, `:153`, `:158` |
+| D5 | Ocultação da mensagem de escape no modal de folga. `app/templates/chamados/partials/modal_fio.html:241`, `:265` |
+| D6 | Memo de competência compartilhado durante cada leitura do fio e da lista. `app/chamados/services/fio.py:533`, `:586`, `app/chamados/services/materializacao.py:906` |
+
+## Chamadores
+
+| Chamador | Tratamento |
+|---|---|
+| `app/chamados/services/fio.py:1008` | Clique individual, já informa `ato_humano=True` para folga. |
+| `app/chamados/views.py:537` | Clique individual, já informa `ato_humano=True` para folga. |
+| `app/chamados/services/acoes_disputa.py:27` | Encaminha a opção e traduz a recusa em aviso. |
+| `app/chamados/services/acoes_disputa.py:466` | Correção de horário. |
+| `app/ponto/services/veredito_celula.py:343` | Ato restrito à pergunta de horário. |
+| `app/api/foto_recebida.py:96` | Validação automática sujeita à recusa. |
+| `app/chamados/views_cobrar.py:226` | Lote sujeito à recusa. |
+| `app/chamados/management/commands/validar_classe_a.py:132` | Comando sujeito à recusa. |
+| `app/chamados/services/declaracao_texto.py:747` | Aplicação de declaração sujeita à recusa. |
+| `app/chamados/services/validacao.py:1353` | Lote classe A sujeito à recusa. |
+| `app/chamados/services/vigia_fio.py:271` | Leitor do estado da pergunta. |
+
+## RED-CERTO
+
+Foram acrescentados 13 testes. A tabela indica o motivo esperado do RED. Execução com banco e morte dos mutantes [nao verificado]. [nao verificado]
+
+| Decisão | RED em `app/chamados/tests/test_o199_botao_da_folga.py` |
+|---|---|
+| D1 | `:576` aceite sem autorização chega à escrita; `:594` lote aceita folgas indevidamente; `:625` contagem inclui resposta encerrada. |
+| D2 | `:648` pendência principal ignorada; `:661` pendência da irmã ignorada; `:674` divergência de data permite clique. |
+| D3 | `:700` célula continua trabalho e folha antiga; `:718` relavra barrada permite aceite; `:731` falha mensal não impede aceite; `:740` célula editada permanece trabalho. |
+| D4 | `:800` alvo literal ausente ou ambíguo. |
+| D5 | `:745` modal exibe mensagem de escape. |
+| D6 | `:754` quatro perguntas repetem consultas das fontes de competência. |
+
+### D7
+
+Testes antigos ajustados para declarar o ato humano, com suas asserções preservadas em `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py`.
+
+- Aceite decide o dia — `:149`.
+- Aceite fecha o chamado — `:164`.
+- Quatro irmãs e repetição dos aceites — `:192`, `:201`.
+- Recusa do juiz — `:224`.
+- Casca apresenta recusa e sucesso — `:301`, `:312`.
+
+Os dois testes de recusa genérica com TXT passam a exigir o novo estado e a mensagem de aceite individual. A asserção do K6 da testemunha foi preservada. `app/chamados/tests/test_o199_botao_da_folga.py:211`, `:449`.
+
+**Pendências fora de ARQUIVOS:**
+
+- `app/chamados/tests/test_implausivel_exige_motivo.py:216` precisa informar `ato_humano=True` para conservar o cenário de aceite.
+- `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1647` exige a antiga mensagem de recusa por competência entregue. A nova recusa anterior ao K6 exige adequação da expectativa em `:1649`.
+
+Esses arquivos permanecem sem edição por determinação expressa do brief. A consequência prevista é falha desses testes na inteira [nao verificado]. [nao verificado]
+
+## Dia que ainda acusa
+
+A relavra corrige a célula de trabalho e encaminha o efeito mensal pela rotina existente. Em competência com TXT, a lavra mensal ocorre dentro do ato e propaga falhas. `app/escala/folgas.py:438`, `app/ponto/services/fechamento.py:2318`.
+
+Ainda pode haver acusação por fato independente, como trabalho em dia coberto por ausência aprovada. `app/ponto/supra_juiz.py:486`.
+
+A classificação especial de folga contestada do vigia exige `VALIDADA`. A pergunta aceita e materializada fica `RESOLVIDA`. Assim, eventual acusação restante depende dos destinos existentes de Cadastro x Realidade e Pauta DP. Sem destino reconhecido, pode alcançar o contador `fio_morto`. `app/chamados/models.py:3714`, `app/chamados/services/vigia_fio.py:271`, `:273`, `:438`. Ocorrência em produção [nao verificado].
+
+## Conferência estática
+
+- AST e compilação dos nove arquivos Python alterados concluídas.
+- Os 44 alvos de `bug_par_mutantes.py` ocorrem exatamente uma vez, dentro das funções indicadas, e suas fontes mutadas compilam. `app/chamados/tests/test_o199_botao_da_folga.py:800`.
+- Os seis patches abaixo compilam em memória nos respectivos arquivos Python.
+- `git diff --check` concluído. RED, verde, teto de consultas e inteira [nao verificado]. [nao verificado]
+
+LEI-AKITA origem=app/chamados/services/validacao.py:818, testemunha=app/chamados/services/fio.py:478, RED=app/chamados/tests/test_o199_botao_da_folga.py:576, quem-mais-le=app/chamados/services/acoes_disputa.py:27, juizes novos=0, padrao=Single Writer Principle
+
+## Mutantes
+
+Patches da cura para a versão mutada, com três linhas de contexto. Execução pela sessão [nao verificado].
+
+### D1 — Retirar a exigência individual e restaurar a contagem antiga
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -816,10 +816,6 @@
+     par = None
+     folga_avulsa = ato_humano and not somente_pergunta
+     resposta_de_folga = _e_aceite_de_folga(perg)
+-    if resposta_de_folga and not ato_humano:
+-        return {'ok': False, 'estado': 'folga_exige_aceite_individual',
+-                'msg': 'Aceite a folga do dia no chamado, com um clique por dia.',
+-                'erros': []}
+     if folga_avulsa and not resposta_de_folga:
+         return {'ok': False, 'estado': 'resposta_mudou',
+                 'msg': 'A resposta de folga mudou. Recarregue a pergunta.', 'erros': []}
+--- a/app/chamados/views_cobrar.py
++++ b/app/chamados/views_cobrar.py
+@@ -228,11 +228,8 @@
+             validadas += 1
+         elif resultado.get('tipo') == 'aviso':
+             avisos.append(resultado['msg'])
+-    ids_pendentes = {p.pk for p in pendentes}
+-    ainda_pendentes = sum(p.pk in ids_pendentes and _pergunta_respondida(DecisaoPergunta.composta(p))
+-                          for p in _vivas_de(d))
+     return JsonResponse({'ok': validadas > 0, 'validadas': validadas,
+-                         'avisos': avisos, 'pendentes': ainda_pendentes})
++                         'avisos': avisos, 'pendentes': len(pendentes) - validadas})
+ 
+ 
+ # A SEGUNDA COPIA DO MOTIVO SAIU DAQUI (02/10). Havia DUAS strings `MOTIVO_FORA_DE_A` com textos
+```
+
+### D2 — Retirar as guardas administrativa e de divergência de data
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -601,16 +601,6 @@
+                 p.disputa.chamado_id, p.chamado_destino_id, *(p.chamados_relacionados_ids or ()))],
+             abertas_do_colaborador=True, perguntas=[p.pk for p in perguntas])
+         vivas = [p for p in candidatas if pergunta_viva(p)]
+-        for p in [perg, *vivas]:
+-            if p.pendencia_admin:
+-                return {'ok': False, 'estado': 'folga_recusada',
+-                        'msg': ('Nao aceitei a folga em %s: resolva a pendencia do admin da pergunta #%s (%s) '
+-                                'no chamado.' % (dia_br, p.pk, p.recusa_motivo or p.get_pendencia_admin_display())),
+-                        'erros': []}
+-            motivo = _data_em_disputa(p)
+-            if motivo:
+-                return {'ok': False, 'estado': 'folga_recusada',
+-                        'msg': 'Nao aceitei a folga em %s: %s.' % (dia_br, motivo), 'erros': []}
+         if not ja_folga:
+             pre = checar_declaracao(colaborador=colab, dias=[dia], tipo='folga', ato_humano=ato_humano)
+             if not pre['aceitos']:
+--- a/app/chamados/services/fio.py
++++ b/app/chamados/services/fio.py
+@@ -485,7 +485,7 @@
+     if estado in {'espera_declarado_x_gravado', 'indisponivel',
+                   'bloqueada_competencia_entregue', 'bloqueada_sem_dia_do_fato'}:
+         return False
+-    if estado in ('invalida', 'bloqueada_competencia', 'bloqueada_data'):
++    if estado in ('invalida', 'bloqueada_competencia'):
+         from chamados.services.validacao import _e_aceite_de_folga
+ 
+         # F6 continua permitindo o toque de horário. Para a folga, o estado
+```
+
+### D3 — Pular a relavra da folga preexistente
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -633,7 +633,7 @@
+             from escala.servico_jornada import escala_vigente
+ 
+             trabalho = CelulaDia.objects.filter(colaborador=colab, data=dia, trabalha=True)
+-            relavrada = trabalho.exists()
++            relavrada = False
+             if relavrada:
+                 try:
+                     ec = escala_vigente(colab, dia)
+```
+
+### D4 — Restaurar o alvo inexistente
+
+```diff
+--- a/app/chamados/tests/bug_par_mutantes.py
++++ b/app/chamados/tests/bug_par_mutantes.py
+@@ -113,8 +113,8 @@
+                              V + 'test_matriz_linha1_entregue_fora163_recusa_estado_proprio_esconde_validar'),
+     # E4C-F4 (CORTE-U163-NO-K6): o antigo `f1_testemunha_sem_irma` virou mutante EQUIVALENTE (a guarda consulta toda
+     # metade; a irma nao e mais procurada) e saiu (L-111). Em seu lugar, um mutante por sitio da cura.
+-    'u163_pula_k6': (MAT, 'k6_consulta_a_pergunta', 'if p is None or p.motivo in _PAR_DO_INTERVALO:\n        return p is not None',
+-                     'if p is None or p.motivo in _PAR_DO_INTERVALO:\n        return p is not None and not no_universo_163(p)',
++    'u163_pula_k6': (MAT, 'k6_consulta_a_pergunta', 'return p is not None and p.motivo in _PAR_DO_INTERVALO',
++                     'return p is not None and p.motivo in _PAR_DO_INTERVALO and not no_universo_163(p)',
+                      K163 + 'test_RED_u163_par_entregue_l1_nada_grava'),
+     'u163_l1_no_pendente': (MAT, 'respostas_intervalo_recusadas_paridade',
+                             "        if e['estado'] in (BLOQUEADA_COMPETENCIA_ENTREGUE, BLOQUEADA_SEM_DIA_DO_FATO):",
+```
+
+### D5 — Restaurar a mensagem de escape
+
+```diff
+--- a/app/templates/chamados/partials/modal_fio.html
++++ b/app/templates/chamados/partials/modal_fio.html
+@@ -238,7 +238,7 @@
+             <div style="border:1px solid #dc2626;background:#fef2f2;border-radius:5px;padding:6px 8px;margin-top:4px;">
+               <div style="font-size:10px;color:#991b1b;font-weight:700;">&#9888; {{ perg.estado_aplicacao.detalhe }}</div>
+             </div>
+-            {% elif perg.estado_aplicacao and perg.estado_aplicacao.estado == 'invalida' and not perg|e_aceite_de_folga %}
++            {% elif perg.estado_aplicacao and perg.estado_aplicacao.estado == 'invalida' %}
+             <div role="status" style="font-size:10px;color:#991b1b;margin-top:4px;">{{ perg.estado_aplicacao.detalhe }}</div>
+             {% elif perg.estado_aplicacao and perg.estado_aplicacao.estado == 'ja_satisfeita' %}
+             <div style="border:1px solid #0ea5e9;background:#f0f9ff;border-radius:5px;padding:6px 8px;margin-top:4px;">
+@@ -262,7 +262,7 @@
+             <div style="border:1px solid #dc2626;background:#fef2f2;border-radius:5px;padding:6px 8px;margin-top:4px;">
+               <div style="font-size:10px;color:#991b1b;font-weight:700;">&#9888; {{ perg.estado_aplicacao.detalhe }}</div>
+             </div>
+-            {% elif perg.estado_aplicacao and perg.estado_aplicacao.estado == 'invalida' and not perg|e_aceite_de_folga %}
++            {% elif perg.estado_aplicacao and perg.estado_aplicacao.estado == 'invalida' %}
+             <div role="status" style="font-size:10px;color:#991b1b;margin-top:4px;">{{ perg.estado_aplicacao.detalhe }}</div>
+             {% elif perg.estado_aplicacao and perg.estado_aplicacao.estado == 'ja_satisfeita' %}
+             <div style="border:1px solid #0ea5e9;background:#f0f9ff;border-radius:5px;padding:6px 8px;margin-top:4px;">
+```
+
+### D6 — Descartar o memo na consulta da autoridade
+
+```diff
+--- a/app/chamados/services/materializacao.py
++++ b/app/chamados/services/materializacao.py
+@@ -903,8 +903,7 @@
+             if p.data_evento is None:
+                 return BLOQUEADA_SEM_DIA_DO_FATO, 'Pergunta #%s sem dia do fato; nada gravado' % p.pk
+             from ponto.services.fechamento import motivo_que_barra_ato_humano
+-            motivo = motivo_que_barra_ato_humano(colaborador, p.data_evento,
+-                                                **({'memo': memo} if memo is not None else {}))
++            motivo = motivo_que_barra_ato_humano(colaborador, p.data_evento)
+             if motivo:
+                 return 'bloqueada_competencia', motivo
+             continue
+```
+
+A cura está na cópia de construção. Certificação RED-CERTO e APROVA-DIFF [nao verificado].
 
 ## 22/12 14:03 · sessao 5d8679ba53b2 · O121 · construtor · origem=Code
 
@@ -3336,32 +3566,4 @@ Inventários preservados em 497 e 118 unidades. (`bin/tests/test_rc_sem_colher.s
 
 Certificação pelo Code e verificação opus pendentes. [nao verificado]
 
-## 22/12 12:43 · sessao a14239c5f826 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: acertar o aval no chat e conferir as sondas | onde: app/docs/CORTES.md:813
-
-1. **Substituição:** confere a preservação do !, teto, DIFF, itens (2), (5), PROIBIDO e portão do V4 (CORTES.md:948,876). A referência correta é :948, não :944. Os avais restaurados e suspensos conferem (PROMPTS.md:3545,3609,4209; CORTES.md:951).
-
-2. **Código:** confere. O dia é entregue a `calcular_periodo` em motor_calculo_v2.py:2877-2878. A entrega da última batida existe em :563 e o pouso está registrado em RELATO.md:1006. Hash da cópia [nao verificado]. [nao verificado]
-
-3. **Contagem:** fecha **29 = 23 + 3 + 3**, sem duplicidade. Referências abaixo de `test_contract_no_batida_date.py`:
-
-   - A = 9 (:301-305).
-   - B = 4 (:298-300,306).
-   - C = 2 (:323,326).
-   - D = 3 (:337,341-342).
-   - E = 3 (:257,343-344).
-   - F = 1 (:238).
-   - G = 1 (:319).
-   - Saem 3 (:254,309,313).
-   - A situar 3 (:173-174,244), respectivamente cobrança cross-meia-noite e retenção do TXT por férias. Encaixe nas sete causas [nao verificado].
-
-4. **Medição:** a premissa de ausência de medidas precisa ser corrigida. Há medida anterior fora do motor e medida parcial do motor, além de uma execução invalidada pelo deslocamento das linhas (RELATO.md:1163,1251,1120). As duas sondas literais e suas âncoras estão [nao verificado]. A vez na sombra está clara (CORTES.md:1127; RELATO.md:1020). É possível medir exposição com os juízes existentes e o mapa publicado pelo motor (turnos.py:3041; motor_calculo_v2.py:3146), sem alterar seu código. [nao verificado]
-
-5. **! e exportada:** o aval preserva os limites vigentes (CLAUDE.md:194-196; LEIS.md:127). A entrada única e as alterações externas aos 14 sítios exigem seus avais próprios (RELATO.md:37).
-
-6. **Divergência a resolver:** o DIA-DA-BATIDA-DIVIDA-A-ZERO ainda exige um sítio por vez e catraca zerada (CORTES.md:813-815). Deve ser expressamente ajustado. Os três retirados continuam impedindo o verde, inclusive pelo círculo da VAO (BACKLOG.md:2425; contratos_estruturais.py:225-231; test_selo_contratos_estruturais.py:90-96). A solução desse círculo permanece para o chat, conforme o novo aval. [nao verificado]
-
-**Antes do item (1):** corrigir a premissa das medidas anteriores, explicitar a substituição do corte de dívida zero e conferir as sondas reancoradas.
-
-_6506 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6507 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
