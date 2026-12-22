@@ -1,7 +1,220 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 19:37** · publicado em **22/12/2026 19:37** (UTC-3)
+> Ultima resposta processada: **22/12/2026 19:53** · publicado em **22/12/2026 19:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 19:53 · sessao ba40d89241d4 · PREVIEW-REOFERECE-RECUSADA · censo · origem=Code
+
+RESUMO: achado | proximo: devolver contrato e medida ao chat para aval de construcao | onde: app/chamados/services/validacao.py:1404
+
+## 1. Autorização
+
+**A construção ainda depende de decisão do Ronald.** O item (5) do aval MEDIR-LOTE-CLASSE-A-2212-0029 diz literalmente:
+
+> Com os numeros, brief pronto da PREVIEW-REOFERECE-RECUSADA, que esta no BACKLOG sem vez, sem construtor: eu decido de manha.
+
+`app/docs/CORTES.md:977`
+
+- A autorização geral da L-008 está subordinada ao escopo literal da L-004. `app/docs/LEIS.md:62,66`
+- O corte da O121 autoriza o ato individual do admin e proíbe expressamente ampliar a escrita do lote em competência entregue. `app/docs/CORTES.md:956-966`
+- O BACKLOG ainda registra a PREVIEW sem vez. Sua antiga obra-mãe, LOTE-VALIDAR-VIRA-JOB, consta como fechada. `app/docs/BACKLOG.md:2760,2322`
+
+O resultado desta leitura é o contrato para apreciação no chat.
+
+## 2. ENTRADA-DE-OBRA
+
+**LOTE: de 600, passam 549, recusam 51, destrava 17 pessoas da 12.** (`x_1_leitura.md:3`, anexo fornecido).
+
+O aval mencionava 551 perguntas. A causa da diferença de universo é [nao verificado]. `app/docs/CORTES.md:977`
+
+| Pergunta | Resposta |
+|---|---|
+| **(1) Já faz ou é produção?** | ESTRUTURA. A classificação oferece perguntas cuja recusa já é determinável pelas guardas existentes. A classe A termina sem consultá-las. `app/chamados/services/validacao.py:1361-1404` |
+| **(2) Quanto afeta?** | 41 recusas antecipáveis, 12 colaboradores. Entre as 600 respostas, 28 recusas por entrega, 13 por data e 10 por paridade. `x_1_leitura.md:3-4` |
+| **(3) Cabe em saída existente?** | Sim. Conferir data, Resolver individual e lista ao DP são as saídas para os casos concretos. A incoerência da oferta exige corrigir o classificador existente. `app/chamados/services/validacao.py:1115-1174`, `app/ponto/services/veredito_celula.py:344`, `app/chamados/services/validacao.py:1404` |
+| **(4) Depende de juiz em obra?** | Sim. Consome a guarda de competência cuja composição mudou na O121 e a derivação do slot utilizada pela DIA. Cabe como fatia da O121 após os pousos indicados. `app/chamados/services/materializacao.py:890-915`, `app/chamados/juizes.py:415-429`, `CLAUDE.md:273-276` |
+| **(5) Apetite** | Duas voltas, conforme o anexo. Esgotado o teto, reduzir ou encerrar pela saída (3). `x_1_leitura.md:1`, `CLAUDE.md:277-281` |
+
+### Estratificação da medida
+
+| Causa | Perguntas | Colaboradores |
+|---|---:|---:|
+| Competência entregue | 28 | 8 |
+| Data em disputa | 13 | 5 |
+| União das duas guardas | 41 | 12 |
+| Paridade | 10 | 9 |
+
+Fonte das quatro linhas: `x_1_leitura.md:4`.
+
+- Na competência 12, o ensaio destravou 13 colaboradores da empresa 2 e quatro da empresa 3. `x_1_leitura.md:3`
+- Os 17 destravados são efeito da execução medida do lote. O número atribuível à futura correção da oferta é [nao verificado].
+- Colaboradores afetados por competência, dias distintos, minutos por competência, dinheiro exportado incorreto, falsos positivos e negativos no universo integral e conferência da competência anterior são [nao verificado].
+
+O conjunto estrutural medido tem 12 colaboradores. O cumprimento integral do item (2), inclusive seu recorte por competência, permanece pendente de medida. `CLAUDE.md:263-269`
+
+## 3. Conferência do x_1 na árvore
+
+### 3.1 Origem e guardas
+
+| Sítio | Conferência |
+|---|---|
+| `classe_do_lote` | Agora começa em `app/chamados/services/validacao.py:1361`. O retorno A está em `:1404`. O `:1349` do anexo ficou deslocado. |
+| `entrega_que_barra_a_validacao` | Está em `app/chamados/services/validacao.py:214-229`. Continua devolvendo `None` ou `(estado, texto)`. |
+| `_k6_que_barra` | Está em `app/chamados/services/materializacao.py:890-915`. Distingue lote de ato humano individual. |
+| `_data_em_disputa` | Está em `app/chamados/services/materializacao.py:187-195`. Consulta `data_do_fato_de` e o carimbo de conferência. |
+| `validar_lote_classe_a` | Está em `app/chamados/services/validacao.py:1196-1278`. Continua descartando o detalhe da classificação nas duas recusas fora de A. |
+| `acoes_disputa.py:57` | Continua compondo o aviso mediante o texto e a ação genérica do catálogo, inclusive quando a validação ficou registrada. `app/chamados/services/acoes_disputa.py:49-58` |
+| `_copiloto.html:241` | Continua dizendo literalmente `tolerancia legal`. `app/templates/core/_copiloto.html:241` |
+
+**A cura continua na origem.** Imediatamente antes de `return LOTE_A, d`, cabe perguntar as duas guardas reais e devolver B com o estado e o texto da recusa. `app/chamados/services/validacao.py:1400-1404`, `CLAUDE.md:11-16`
+
+### 3.2 Efeito da O121
+
+- Para o lote, `ato_humano=False` conserva o K6 das metades de intervalo. TXT vigente barra pelo dia do fato. `app/chamados/services/materializacao.py:885-915`
+- `acao_validar_pergunta` chama `validar_pergunta` sem ativar `ato_humano`. A própria assinatura da validação exige `somente_pergunta` para o ato humano especial. `app/chamados/services/acoes_disputa.py:27-31`, `app/chamados/services/validacao.py:708-710,759-761`
+- O Resolver chama a validação individual com `somente_pergunta=True, ato_humano=True`. A guarda desse caminho verifica competência trancada, holerite próprio publicado e GUARDA_COMPETENCIA. `app/ponto/services/veredito_celula.py:344`, `app/ponto/services/fechamento.py:2026-2074`
+- A guarda K6 dispensa eleger a irmã, pois ambas pertencem à mesma disputa e ao mesmo dia do fato. `app/chamados/services/validacao.py:224-229`, `app/chamados/services/materializacao.py:140-173`
+- A competência aprovada sem TXT continua fora do veto antecipado K6. A guarda de escrita F6 permanece operante. `app/chamados/services/materializacao.py:934-961`, `app/ponto/janelas.py:87-104`
+
+Portanto, a proposta do anexo precisa preservar explicitamente o contexto de **lote** da guarda, conforme o corte da O121. `app/docs/CORTES.md:964`
+
+### 3.3 Data e paridade
+
+- A guarda da data usa a autoridade do dia do chamado, que prioriza a célula ligada e considera datas declaradas no contexto. Ausência de data comparável significa ausência de divergência. `app/chamados/services/fio.py:40-95`, `app/chamados/juizes.py:90-132`
+- Conferir data grava a confirmação de que vale o dia do fato, com autor e justificativa. A próxima leitura da guarda libera a pergunta conferida. `app/chamados/services/validacao.py:1158-1174`, `app/chamados/services/materializacao.py:191-195`
+- A DIA trouxe à classificação a aceitação da irmã física única, complementar e em instante distinto. Esse controle está antes do retorno A. `app/docs/BACKLOG.md:2954`, `app/chamados/services/validacao.py:1392-1404`, `app/chamados/services/materializacao.py:140-151`
+- A recusa terminal por paridade exige lastro comprovado. A via persistida é `VIA_PARIDADE_RECUSADA`. A testemunha já possui a frase correta, orientando a corrigir a batida vizinha quando houver discordância. `app/chamados/services/materializacao.py:1689-1713,966-975`
+- A instrução genérica do catálogo termina em “depois valide novamente”. Isso explica a mensagem impossível apontada no anexo. `app/chamados/catalogo/recusa.py:45-49`, `app/chamados/services/validacao.py:788-790`
+
+### 3.4 As 17 validadas com aviso
+
+O anexo relata 11 encerradas sem gravar o próprio ponto e seis que gravaram, recebendo aviso sobre outra pergunta. `x_1_leitura.md:5`
+
+Há correspondência no código para os dois comportamentos:
+
+- O service distingue erros próprios de erros das irmãs. A casca devolve `aviso` também quando a pergunta principal gravou e outra ficou impedida. `app/chamados/services/validacao.py:924-964`, `app/chamados/services/acoes_disputa.py:74-81`
+- O executor do lote inclui toda validada cuja resposta da casca seja diferente de `sucesso` em `nao_gravados`. Isso permite contabilizar incorretamente o aviso da irmã. `app/chamados/services/validacao.py:1267-1276`
+- A hipótese de máscara da sombra para cinco casos é [nao verificado].
+
+Há ainda um leitor da instrução genérica no followup da recusa, escrito por `_carimbar_recusa`. A paridade terminal também pode chegar a esse escritor pelo `finally`. `app/chamados/services/materializacao.py:1962,1991-1997,2320-2330`
+
+### 3.5 Os 30 minutos e a apresentação
+
+- A prévia da Central já usa a expressão “tolerancia do marco do dia”. `app/templates/chamados/partials/_lote_preview.html:14`
+- O envelope lê `TOLERANCIA_CONFORMIDADE_MIN`, atualmente 10. A janela de conflito é de 60 minutos. `app/chamados/services/validacao.py:1311-1316`, `app/ponto/motor_calculo_v2.py:60`
+- A mensagem genérica de recusa já lê esses valores dinamicamente. `app/chamados/services/validacao.py:1191-1193`
+- Resta a palavra “legal” na mensagem do copiloto. `app/templates/core/_copiloto.html:241`
+
+**Achado de apresentação:** devolver o motivo no detalhe de B, sozinho, não o torna visível na prévia. A view envia somente rótulos agregados das classes excluídas. O resultado do POST já renderiza o motivo de cada recusada, mas das validadas sem gravar mostra somente os IDs. `app/chamados/views_cobrar.py:386-392`, `app/templates/chamados/partials/_lote_preview.html:7-15`
+
+### 3.6 Custo das duas guardas por pergunta
+
+A fila usa `select_related('disputa__colaborador')` e prefetch de decisões. Classifica o universo inteiro antes de cortar as primeiras 200 A. `app/chamados/juizes.py:1971-1976`, `app/chamados/services/validacao.py:1452-1467`
+
+| Guarda | Consultas incrementais pelo código |
+|---|---|
+| K6, pergunta fora do intervalo | Zero consultas próprias de K6. `app/chamados/services/materializacao.py:885-907` |
+| K6, metade de intervalo com dia | Uma eventual leitura de `colaborador.empresa`, uma consulta das exportações da tripla e outra de vigência se houver registros. Total de 1 a 3. `app/chamados/services/materializacao.py:908-914`, `app/folha/export.py:694-708`, `app/folha/models.py:203-226` |
+| Eleição da irmã para K6 | Zero. A consulta foi dispensada. `app/chamados/services/validacao.py:224-229` |
+| Data em disputa | Zero com memo. Com destino já carregado, até uma consulta da célula ligada ao chamado. Sem destino, até uma consulta do chamado-container e uma da célula dele. Total de 0 a 2. `app/chamados/services/fio.py:75-95,117-118`, `app/chamados/juizes.py:102-104` |
+
+`delta_da_resposta` já acessa `perg.chamado_destino`, aquecendo essa relação antes do ponto proposto para as novas guardas. `app/chamados/juizes.py:2152-2154`
+
+O custo incremental no caminho que chegaria a A pode atingir cinco consultas por metade de intervalo, considerando histórico de TXT revogado, relações frias e passagem pelas duas guardas. Em caso de veto K6, a guarda da data pode ser dispensada. O número efetivo depende das relações já carregadas. `app/folha/export.py:702-708`, `app/chamados/services/fio.py:75-95`
+
+Na execução, há classificação inicial por item e nova classificação sob a trava. `app/chamados/services/validacao.py:1236-1260`
+
+Cada leva de 200 levou 542 a 580 segundos na sombra, em uma requisição. Esse é o tempo da execução medida, conforme `x_1_leitura.md:14`. Tempo e consultas da prévia, antes e depois da cura, e tempo em produção são [nao verificado].
+
+## 4. Contrato do construtor
+
+**Padrão** — Single Source of Truth / fonte única. A classificação da oferta passa a consumir as guardas da escrita. `app/docs/GLOSSARIO.md:11`, `CLAUDE.md:11-16`
+
+decisoes:
+
+- **D1 — Origem.** No ponto imediatamente anterior a `return LOTE_A, d`, consumir `entrega_que_barra_a_validacao(perg)` no contexto ordinário e, se passar, `_data_em_disputa(perg)`. Cada veto retorna `LOTE_B`, preservando `d`, com `porque` igual ao estado existente e `motivo` igual ao texto da guarda. Para data, usar `bloqueada_data`, já empregado pela testemunha. `app/chamados/services/validacao.py:1404`, `app/chamados/services/materializacao.py:1017-1025`
+- **D2 — Reclassificação.** Consumir o texto de D1 nos dois pontos da recusa de `validar_lote_classe_a`. Preservar `_motivo_fora_de_a()` para os demais bloqueios de classe. Manter a releitura sob a trava, a transação por item e a passagem pela porta da validação. `app/chamados/services/validacao.py:1236-1260`
+- **D3 — Motivo visível.** A prévia existente deve transportar e renderizar referência e motivo das exclusões pelas duas guardas. A Central e o copiloto devem ler esse detalhe já calculado. Seus resultados devem exibir o texto devolvido pelo executor quando houver recusa entre a oferta e o clique. `app/chamados/views_cobrar.py:305-322,384-410`, `app/templates/chamados/partials/_lote_preview.html:7-15`, `app/templates/core/_copiloto.html:232-256`
+- **D4 — Paridade terminal.** Transportar ao resultado da validação o desfecho já conhecido pela via persistida. Na apresentação, usar o estado e a orientação existentes para `recusada_paridade`. Preservar a ação de corrigir e validar nos casos ainda pendentes. A mesma orientação terminal deve chegar ao followup gerado pela recusa. `app/chamados/services/validacao.py:913-944`, `app/chamados/services/acoes_disputa.py:49-58`, `app/chamados/services/materializacao.py:966-975,1991-1997`
+- **D5 — Aviso da irmã.** Conservar a distinção entre o desfecho da pergunta pedida e os avisos das demais. A lista `nao_gravados` deve corresponder às recusas próprias. A pergunta que gravou conserva o aviso identificando a irmã. `app/chamados/services/validacao.py:924-964,1267-1276`, `app/chamados/services/acoes_disputa.py:74-81`
+- **D6 — Texto.** Substituir “tolerancia legal” por “tolerancia do marco do dia” no copiloto. `app/templates/core/_copiloto.html:241`, `app/templates/chamados/partials/_lote_preview.html:14`
+- **D7 — Vigência.** Reavaliar as guardas a cada item, inclusive sob a trava. A consulta deve observar o estado produzido pela validação anterior do mesmo lote. `app/chamados/services/validacao.py:1228-1260`
+- **D8 — Desempenho.** Medir tempo e consultas da prévia real antes e depois, com o mesmo universo e separação do custo incremental das guardas. A medida volta pelo ambiente com banco já existente. `x_1_leitura.md:12`, `CLAUDE.md:29-30`
+
+leitores:
+
+- `app/chamados/services/validacao.py:1236,1257` — executor, recusa inicial e recusa sob trava.
+- `app/chamados/services/validacao.py:1453-1467` — classificador da fila, contagens, detalhes, idade e seleção das primeiras 200 A.
+- `app/chamados/views_cobrar.py:305-322` — proposta JSON do copiloto.
+- `app/chamados/views_cobrar.py:365-392` — contador do botão e prévia da Central.
+- `app/chamados/views_cobrar.py:279-285,405-410` — resultados das duas portas web.
+- `app/core/views_ia.py:135-151,172-203` — proposta do chat, confirmação e apresentação do resultado.
+- `app/api/views_mensageria.py:554-566` — classe da fila exposta à mensageria. Usa `classe_do_lote` para substituir a classe do laudo auxiliar.
+- `app/templates/chamados/partials/_lote_preview.html:7-27` — contagem, motivos de recusa, refs oferecidas e resultado.
+- `app/templates/core/_copiloto.html:227-256` — proposta e resultado JSON.
+- `app/chamados/services/validacao.py:192,288-337,379-400,1078` — leitura do `recusa_motivo` para foto, devolução e auditoria.
+- `app/chamados/services/materializacao.py:1980-1997` — comparação do motivo persistido e tradução para o followup.
+- `app/chamados/services/explicador.py:118` — motivo da pendência do admin.
+- `app/chamados/services/passivo_validado.py:73` — campo da foto do passivo.
+- `app/ponto/services/flip_auto.py:122-139` — extrai identificação e tipo da batida vizinha do motivo gravado.
+- `app/chamados/management/commands/bug_par_103.py:70` — exposição do motivo da recusa.
+- `app/chamados/management/commands/auditar_invariantes_chamados.py:541,1086-1091,1140-1141` — auditoria de recusas sem motivo.
+- `app/templates/chamados/partials/modal_fio.html:234` e `app/templates/chamados/partials/_card_atendimento.html:193-197` — leitura do motivo persistido.
+- `app/chamados/services/acoes_disputa.py:103`, `app/chamados/services/fio.py:874`, `app/ponto/services/veredito_celula.py:333` — consumidores do motivo digitado no POST.
+- `app/templates/chamados/partials/modal_fio.html:62,338`, `app/templates/chamados/partials/_pergunta_card.html:133` — entrada do motivo humano.
+- `app/chamados/catalogo/recusa.py:96-107`, `app/chamados/services/acoes_disputa.py:50-58`, `app/chamados/services/validacao.py:971-982` — tradução do motivo para apresentação.
+- `bin/sombra_regras_pessoais.py:86` — inclusão do campo no tratamento de dados pessoais da sombra.
+
+escritores:
+
+- Classe do lote calculada — `classe_do_lote`, único produtor da classificação específica da oferta. `app/chamados/services/validacao.py:1361-1404`
+- Projeção da classe — `fila_validar_classificada` monta o agrupamento em memória e a mensageria copia a classe retornada. `app/chamados/services/validacao.py:1453-1455`, `app/api/views_mensageria.py:559-561`
+- Motivo da recusa do executor — `validar_lote_classe_a` compõe os resultados a partir das recusas iniciais, da reclassificação e da porta de escrita. `app/chamados/services/validacao.py:1230-1238,1254-1259,1271-1276`
+- Motivo persistido, escape que exige decisão humana — `responder_pergunta_disputa_core`. `app/chamados/services/disputa_emissao.py:1636,1726-1732`
+- Motivo persistido, pendência administrativa — `_materializar_resposta_hora`. `app/chamados/services/materializacao.py:1542,1595-1598`
+- Motivo persistido, recusa da materialização — `_carimbar_recusa`. `app/chamados/services/materializacao.py:1950,1989-1997`
+- Motivo persistido, duplicata — `retratar_duplicata`, pela primitiva `carimbar_identidade`. `app/chamados/services/fio.py:1954`, `app/chamados/models.py:3950,3979-3981`
+- Motivo persistido, recusa humana — `recusar_pergunta`. `app/chamados/services/validacao.py:1079-1080`
+
+Os cinco sítios de negócio que escrevem `recusa_motivo` são dívida já declarada. `app/chamados/services/validacao.py:42-45`
+
+A fatia usa o motivo contemporâneo devolvido pelas guardas para decidir a oferta.
+
+### Comando validar_classe_a — saldo
+
+O comando possui classificação própria em `_classe_da_pendente`, baseada em `classificar_resposta_validacao`, após conferir ato e projeção. Usa-a na seleção e novamente sob a trava. `app/chamados/management/commands/validar_classe_a.py:30-42,78-82,124-132`
+
+O outro juiz admite inclusive confirmação explícita como classe A, enquanto a classe da prévia põe essa resposta em C. `app/chamados/juizes.py:2244-2262`, `app/chamados/services/validacao.py:1374-1379`
+
+**Fica de saldo.** A migração do comando alteraria seu universo de seleção e exige medida própria. A obra e o aval atuais abrangem a prévia e o botão medidos. `app/docs/CORTES.md:977`, `app/docs/BACKLOG.md:2760`
+
+### ARQUIVOS
+
+Caminhos propostos para o contrato submetido ao aval:
+
+- `app/chamados/services/validacao.py`
+- `app/chamados/services/acoes_disputa.py`
+- `app/chamados/services/materializacao.py`
+- `app/chamados/views_cobrar.py`
+- `app/core/views_ia.py`
+- `app/templates/chamados/partials/_lote_preview.html`
+- `app/templates/core/_copiloto.html`
+- `app/chamados/tests/test_fila_validar_lote.py`
+
+Os quatro caminhos adicionais aos do anexo decorrem da conferência da apresentação: transporte do motivo, resultado da confirmação no chat, renderização da prévia e orientação terminal no followup. `app/chamados/views_cobrar.py:386-410`, `app/core/views_ia.py:191-203`, `app/templates/chamados/partials/_lote_preview.html:7-15`, `app/chamados/services/materializacao.py:1991-1997`
+
+**Mão dupla pelo recorte previsto.** Os caminhos estão fora dos critérios de pasta, termos e arquivos especiais de `bin/mao_unica.py:25-37,233-251`. Reconferir pelo diff efetivo, nos termos de `bin/mao_unica.py:254-293`. Resultado sobre diff real [nao verificado].
+
+### RED
+
+| Caso | Resposta da regra | Tipo |
+|---|---|---|
+| Volta de intervalo coerente, competência com TXT vigente | B, motivo exato da guarda, ref ausente da oferta | RED 1 |
+| Hora coerente, dia do chamado diferente e sem conferência | B, `bloqueada_data`, texto indicando Conferir data | RED 2 |
+| Mesmo caso após Conferir data, com demais condições satisfeitas | A, valida e grava no dia do fato | RED 3 |
+| TX
+
+[truncado em 20000 de 25183 caracteres]
 
 ## 22/12 19:37 · sessao 4bdc2328607b · GESTAO-DE-CAMPO · verificador · origem=Code
 
@@ -1594,26 +1807,4 @@ RESUMO: vermelho | proximo: fechar as brechas de falso verde antes do apply | on
 
 O aval em si segue verde. Os bloqueios estão na detecção de falha do roteiro. (`x_1_aval.txt:2-4`). [nao verificado]
 
-## 22/12 17:19 · sessao 079342c0aee5 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
-
-RESUMO: vermelho | proximo: completar a prova e a medicao das quatro empresas antes de liberar o apply | onde: x_5_roteiro.txt:26
-
-**1. Aval de fundo — verde.** A emenda fecha a divergência do teto. O V3 também está expressamente emendado. Não encontrei outro corte vivo que proíba a regravação dessas seis pessoas, condicionada à ausência de TXT vigente. (app/docs/CORTES.md:790,991,1101-1109,1212; app/docs/LEIS.md:160-161).
-
-**2. Correções — completas no aval.** Os 917,4 min conferem. Entraram a medição por empresa e a atualização da lista do DP. (x_1_aval.txt:2; x_4_previsto.txt:1-6; app/docs/RELATO.md:1016).
-
-**3. Homologação — coerente.** Os quatro deltas da 8069 são −2,4, −313,8, −102,6 e −6,6 min. O rótulo permanece autorizado. A diferença efetiva contra cada holerite continua [nao verificado]. (app/docs/CORTES.md:976; x_1_aval.txt:2; x_4_previsto.txt:2-6).
-
-**4. Roteiro — vermelho.**
-
-- O apply restringe a escrita aos seis IDs da comp. 11. A foto tem escopo nominal e nenhuma exportação é chamada. (x_5_roteiro.txt:12-21; app/ponto/services/fechamento.py:755-763).
-- **Bloqueio principal:** o roteiro termina verde pelo contador e hash da 09, sem medir as quatro empresas com `selo_leitores_no_mesmo_numero`. Zero no contador ainda admite falhas próprias por empresa. (x_5_roteiro.txt:24-26; app/folha/porta_export.py:769-780; app/docs/CORTES.md:1214).
-- A linha 16 ignora o RC da sonda da foto. A linha 21 também pode retornar sucesso parcial, pois o serviço captura exceções por colaborador. (app/ponto/services/fechamento.py:1573-1583).
-- A trava de repetição funciona sequencialmente. Falta exclusão atômica contra duas largadas simultâneas. (x_5_roteiro.txt:4-6,21).
-- Faltam no roteiro a publicação do Pronto, a lista atualizada do DP e a trilha em PENDENTES. O conteúdo dos auxiliares `estado.py`, `compara.py` e `ids.py` está [nao verificado]. (app/docs/CORTES.md:1212-1214; .claude/skills/dinheiro-e-exportacao/SKILL.md:20-24).
-
-**5. Paradas e citações.** Nenhum `!` adicional é necessário para o escopo autorizado. TXT vigente, contador positivo ou porta divergente/em falha exigem as paradas previstas. O roteiro incompleto deve ser corrigido antes do verde. (CLAUDE.md:193-215; app/docs/CORTES.md:1212-1214).
-
-**Erros de citação:** o teto está na linha 991, HOMOLOGA na 976 e COMP11-SEM-TRAVA na 790. Os minutos anteriores estão em app/docs/RELATO.md:21 e os atuais na 1016. São erros de referência, sem divergência de fundo residual no aval.
-
-_6537 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6538 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
