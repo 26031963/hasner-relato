@@ -1,7 +1,206 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 19:19** · publicado em **22/12/2026 19:20** (UTC-3)
+> Ultima resposta processada: **22/12/2026 19:37** · publicado em **22/12/2026 19:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 19:37 · sessao 4bdc2328607b · GESTAO-DE-CAMPO · verificador · origem=Code
+
+RESUMO: verde | proximo: construtor apos a O121, sobre a arvore do x_2 | onde: CLAUDE.md:255 [nao verificado]
+
+## PARTE A — Conferência do aval
+
+### 1. ENTRADA-DE-OBRA
+
+| Pergunta | Veredito e trecho literal decisivo |
+|---|---|
+| (1) Já faz ou é produção? | **Produto novo.** A obra acrescenta uma interface de supervisão. O juiz de postos existente fornece apenas o universo de postos. `app/colaboradores/mixins.py:200`. A lei diz: “Se o sistema ja calcula certo, nao e obra: vira aviso ou cadastro.” `CLAUDE.md:260-263`. |
+| (2) Quanto afeta? | **Exceção expressa.** O Ronald dispensou essa condição para avaliar a ergonomia do produto. `x_1_aval.txt:1`, `CLAUDE.md:264-270`. |
+| (3) Cabe em saída existente? | **Não.** “Lista ao DP, porta do admin, validacao de cadastro, aviso simples ou caso na bateria do motor v3; cabendo, e isso.” Nenhuma dessas saídas entrega a interface solicitada. `CLAUDE.md:271-273`, `x_1_aval.txt:2-6`. |
+| (4) Depende de juiz em obra? | **Não nesta fatia.** “A obra muda ou consome juiz, celula ou entrada de juiz que outra obra viva ainda esta unificando?” `CLAUDE.md:274-276`. Conferência das dependências abaixo. |
+| (5) Apetite | **Cumprido.** “toda obra nasce com o teto escrito no contrato”. Está escrito o teto de uma volta, com novo aval para cada fatia seguinte. `CLAUDE.md:277-281`, `x_1_aval.txt:1`. |
+
+Dependências do item (4):
+
+- **ESCOPO-POR-BASE.** O contrato manda que os painéis “leem SO get_postos_visiveis”. A leitura de postos reais ficou expressamente para uma fatia posterior. `app/docs/BACKLOG.md:2934`, `x_1_aval.txt:4`.
+- **APP-AVISOS-E-CHAMADOS.** O corte diz “O icone ‘Chamados’ FICA”. A entrada provisória de Supervisão cabe nessa tela, com sua transferência futura já determinada pelo aval. `app/docs/CORTES.md:853-857`, `x_1_aval.txt:5`.
+- **APP-MENSAGENS.** “MSG-1 porta unica no servidor”. A casca de demonstração prescinde dessa porta. `app/docs/BACKLOG.md:2726`.
+- **TELA-DO-COLAB-NAVEGADOR-V2.** Existe dependência de arquivo, pois o x_2 altera `app/templates/chamados/meu_atendimento.html`, hunk da linha 498. A ordem de construção prevista no x_1 resolve essa dependência. `app/docs/BACKLOG.md:2727`, `x_1_aval.txt:9`.
+
+### 2. Proibições e selos
+
+| Questão | Conferência |
+|---|---|
+| Rota exclusiva do app | Admitida pelo mecanismo vigente. “O param ?app=1 NUNCA entra aqui”. `app/core/utils.py:45-51`. |
+| Retornar 404 sem permissão | Há precedente literal: “raise Http404”. `app/chamados/views.py:695-698`. O encaixe precisa considerar o middleware, conforme item 8. |
+| Dados de exemplo | A L-119 trata de “OBRA INTERROMPIDA VOLTA SOZINHA”. É uma referência imprecisa para esta questão. `app/docs/LEIS.md:142`. |
+| Nada em branco | A cláusula é “Campo de estado tem 1 escritor canonico + tripwire”. Trata de estados gravados. `CLAUDE.md:26-28`. |
+| Número sem fonte | “O numero exibido sai do MESMO queryset que produz a lista e a acao.” Nesta casca, o universo declarado de exemplo deve alimentar tanto as linhas quanto o total, com identificação visível de que são exemplos. `app/docs/LEIS-UI.md:12-15`, `CLAUDE.md:29-30`. |
+| Permissão sem setor semeado | Existe autorização individual. O teste declara “user SEM setor, com Permission direta” e prova seu acesso. `app/colaboradores/tests/test_j3_chave_acao.py:28-30,42-44`. |
+| Concessão em produção pelo Code | A L-008 permite “cadastrar com trilha”. A L-007 exige “usuario, antes/depois e motivo”. A linha de RELATO prevista pelo aval deve conter esses elementos. `app/docs/LEIS.md:65-66`, `x_1_aval.txt:4`. |
+| Quadro novo em Chamados | Compatível com “Sem acao, sem botao” e “Nenhum render imprime emoji”. O ícone tem destino efetivo, e as linhas dos postos ficam sem ação. `app/docs/LEIS-UI.md:39-42,120-123`. |
+
+**Selos com enumerações relevantes:**
+
+- O selo de rotas descobre os endereços dinamicamente, sem quantidade cravada. Exige que a nova rota consulte o usuário. `app/core/tests/test_rota_pede_sessao.py:121-147,255-270`.
+- O selo de ícones enumera templates do espelho e do calendário. Gestão de Campo fica fora desse conjunto específico. `app/ponto/tests/test_contract_espelho_sem_emoji.py:33-52`.
+- Existe uma guarda rígida dos dois inclusores do cartão de atendimento, inclusive seus números de linha. Inserir o quadro antes deles pode exigir atualização desse teste. `app/chamados/tests/test_o318_card_nao_oferece_o_que_a_porta_recusa.py:245-260`.
+- O corte PROPORCAO possui lista fechada por caminho. Uma view ou migration nova não cabe na antiga classificação B. O rito vigente também classifica migrations como mão única. `app/docs/CORTES.md:624`, `CLAUDE.md:163-165`, `bin/mao_unica.py:26`.
+
+Nenhuma dessas guardas impede a construção prevista. A inexistência absoluta de outro selo enumerativo fica [nao verificado].
+
+### 3. FRONT SEM SMOKE NAO SOBE
+
+A lei distingue duas cascas HTML dos dois serviços:
+
+| Casca | Chamados |
+|---|---|
+| `saas_ui` | Inclui `chamados.urls`. `app/config/urls.py:28`. |
+| `saas_core` | Expõe somente saúde e o conjunto central de APIs. `app/config/urls_core.py:4-7`. |
+| HTML navegador | `base.html`. `app/core/context_processors.py:210`. |
+| HTML app | `base_app.html`. `app/core/context_processors.py:210`. |
+
+**O smoke do Ronald pode ocorrer depois do pouso.** [nao verificado]
+
+O texto literal da L-072 é “fatia que toca `static/js/`, o service worker ou template BASE nao faz push sem smoke de clique do Ronald nas DUAS cascas”. Os três caminhos estão excluídos pelo aval. A L-083 determina “Smoke em prod logo apos, com o resultado no RELATO”. `app/docs/LEIS.md:101,112`, `.claude/skills/front-ui/SKILL.md:15-16`, `x_1_aval.txt:7`.
+
+A prova automatizada das duas cascas HTML continua devida pela L-071 e pelo Pronto do aval. `app/docs/LEIS.md:100`, `x_1_aval.txt:8`.
+
+### 4. Contradições internas
+
+**Nenhuma impeditiva encontrada.**
+
+- A concessão individual é uma exceção explícita à restrição de gravação da fatia. `x_1_aval.txt:4,7`.
+- A entrada provisória fica em Chamados, e a futura transferência ao painel está expressamente prevista. `x_1_aval.txt:3,5`.
+- Os 150 colaboradores fictícios constituem o universo de demonstração, independente dos postos reais. `x_1_aval.txt:6-7`.
+
+## PARTE B — Mapa para o construtor
+
+### 5. Carimbo de plataforma
+
+**A autoridade apropriada para o aval é `core.utils.carimbo_app`.**
+
+| Etapa | Fonte |
+|---|---|
+| Emissão do token | `api_webview_token`, autenticado, recebe `X-Hasner-Client`, valida a plataforma e grava `TokenAcessoWeb`. `app/api/views.py:2985-3007`. |
+| Entrada | `entrar_webview` consome o token de uso único, autentica o usuário e grava `via_app`, `plataforma_sessao` e `cliente_app`. `app/core/views.py:1231-1256`. |
+| Persistência | Cookie `hasner_app`, emitido no mesmo portão, HttpOnly e deliberadamente sem assinatura. `app/core/views.py:1257-1265`. |
+| Autoridade | `carimbo_app` consulta sessão e cookie, reconhecendo `app`, `apk` e `ios`. `app/core/utils.py:27,41-64`. |
+| Escolha visual | `modo_app` consulta o carimbo e também aceita `app=1` por GET ou POST. `app/core/utils.py:67-75`. |
+
+**Pela URL**, um navegador consegue obter a casca visual do app acrescentando `?app=1`. Esse parâmetro não produz carimbo em `carimbo_app`. A distinção é comprovada em `app/core/tests/test_carimbo_app_persistente.py:75-79`.
+
+O cookie aceita valores conhecidos e não tem assinatura. Consequentemente, o carimbo representa a classificação de plataforma vigente, com a limitação de autenticidade já existente nesse mecanismo. `app/core/utils.py:58-64`, `app/core/views.py:1257-1265`.
+
+O User-Agent participa das recusas do middleware, separadamente do carimbo. `app/core/middleware.py:272-287`.
+
+### 6. Permissão por ação
+
+- **Juiz:** `tem_acao(user, *acoes)`, que consulta a interseção com `user.get_all_permissions()`. O superusuário autenticado recebe `True` diretamente. `app/colaboradores/mixins.py:322-331`.
+- **Modelo:** `django.contrib.auth.models.Permission`, com codename `rbac_<ação>` e ContentType `colaboradores.setor`. O precedente de declaração é uma migration de dados. `app/colaboradores/migrations/0055_acao_autorizar_he.py:20-47`.
+- **Semeadura:** migrations para setores existentes e `SEMEIA_PADRAO` para setores novos, aplicado pelo signal de criação. A ação deste aval fica fora dessas duas semeaduras. `app/colaboradores/mixins.py:354-398`, `app/colaboradores/signals.py:24-30`.
+- **Concessão individual:** relação `User.user_permissions`. A tabela Django correspondente é `auth_user_user_permissions`, com `user_id` e `permission_id` por convenção. O vínculo ORM está confirmado em `app/colaboradores/tests/test_j3_chave_acao.py:28-30`. O esquema físico de produção está [nao verificado].
+- **Vínculo com o colaborador:** `Colaborador.usuario`, campo OneToOne para `auth.User`. O usuário efetivamente associado ao col677 em produção está [nao verificado]. `app/colaboradores/models.py:351`.
+
+**A ação aparece automaticamente no painel? Sim**, no Quadro geral de Configurações → Usuários AD. A API busca todas as permissões `rbac_` de colaboradores, e a UI coloca ações ausentes de `FAMILIAS_ACOES` em **Outros**. `app/core/views_quadro.py:16-20,64-67`, `app/templates/core/config/usuarios_ad.html:338-366`.
+
+As fichas individuais e de setor percorrem a lista fechada `FAMILIAS_ACOES`. Portanto, a ação só apareceria nessas fichas se fosse incluída nela. `app/core/views_usuarios.py:127-178,223-226`.
+
+### 7. Tela de Chamados e padrão visual
+
+| Elemento | Localização |
+|---|---|
+| View | `meu_atendimento`, `app/chamados/views.py:592-597`. |
+| Rota | `chamados:meu_atendimento`, `/chamados/meu-atendimento/`. `app/chamados/urls.py:17`. |
+| Template único | `app/templates/chamados/meu_atendimento.html:1`. |
+| Casca app | `base_app.html`. `app/core/context_processors.py:210`. |
+| Casca navegador | `base.html`. `app/core/context_processors.py:210`. |
+| Interseção com x_2 | Sim, hunk da linha 498 do template. `x_2_tela.patch`. |
+
+Referências visuais existentes:
+
+- **Painel V2:** quadro branco com borda de 1,5 px e raio de 16 px. Cartão de navegação flexível, quadrado de ícone de 54×54 px, raio de 15 px e SVG de 26×26 px. `app/templates/core/dashboard_colaborador_v2.html:75-81`.
+- **Painel clássico:** linha horizontal, quadrado de 36×36 px, raio de 10 px, SVG de 18×18 px e seta de 14×14 px. `app/templates/core/dashboard_colaborador.html:81-95`.
+- **Meu Atendimento:** título `hx-title`, dentro de `hx-view-md`, com SVG de 16×16 px referenciando `#icon-message`. `app/templates/chamados/meu_atendimento.html:34-42`.
+- **Biblioteca:** sprite SVG local `includes/icons.html` e SVGs inline. `app/templates/includes/icons.html:47-52`, `app/templates/base_app.html:85`.
+
+O ícone **Mensagens** aparece como desenho futuro da MSG-2. O corte posterior passou a denominá-lo Avisos. Sua implementação nativa e suas dimensões efetivas estão [nao verificado]. `app/docs/BACKLOG.md:2726`, `app/docs/CORTES.md:854-856`.
+
+### 8. Onde mora
+
+**Encaixe indicado: app Django `core`.** Já possui rotas de painel, supervisão e entrada WebView. O padrão é caminho com hífens e nome de rota com underscores, no namespace `core`. `app/core/urls.py:10-28`.
+
+Há um detalhe importante para cumprir literalmente o 404:
+
+- As telas atuais usam `@login_required`, que pode redirecionar usuários anônimos. `app/chamados/views.py:146,592`.
+- `@acao_required` também utiliza redirecionamento na recusa. `app/colaboradores/mixins.py:334-346`.
+- `PlataformaGateMiddleware` pode retornar 403 antes que uma view sob `/chamados/` seja alcançada por navegador Android. Já existe o prefixo `/webview/`, isento desse middleware. Uma rota interna nesse prefixo permite aplicar o próprio requisito de 404 do aval, usando `tem_acao` e `carimbo_app` conjuntamente. `app/core/middleware.py:247-287`, `app/core/urls.py:21`.
+
+O quadro e o endereço devem consumir a mesma condição de acesso, conforme L2 da UI. `app/docs/LEIS-UI.md:23-29`.
+
+**Navegação:**
+
+- Link interno comum, na mesma janela, como o link já existente de Chamados. `app/templates/core/dashboard_colaborador_v2.html:78`.
+- Herança de `{% extends base_tpl|default:"base.html" %}`, conforme a guarda das cascas. `app/core/tests/test_tripwire_modo_app.py:62-71`.
+- Cabeçalho de conteúdo e componente de retorno existentes em `app/templates/chamados/form_abertura.html:1-9` e `app/templates/core/_voltar.html:6-10`.
+- O comportamento do cabeçalho e do botão de voltar nativos no aparelho do Ronald está [nao verificado].
+
+### 9. Testes e selos alcançados [nao verificado]
+
+**Moldes de teste existentes** [nao verificado]
+
+| Módulo | Prova disponível |
+|---|---|
+| `app/core/tests/test_casca_telas_colab.py:35-60` | Usuário comum entra pelo app com sessão carimbada e pelo navegador. Inclui Meu Atendimento. |
+| `app/core/tests/test_base_tpl_shell.py:29-61` | Seleção das duas bases e abertura de Chamados. |
+| `app/core/tests/test_carimbo_app_persistente.py:30-79` | Portão, cookie persistente e parâmetro da URL incapaz de isentar o gate. |
+| `app/core/tests/test_webview_plataforma.py:22-34` | Plataforma gravada pelo handshake. |
+| `app/chamados/tests/test_meu_atendimento_caracterizacao.py:27-58` | View, template comum, casca e cache. |
+| `app/colaboradores/tests/test_j3_chave_acao.py:28-44` | Permissão direta e usuário comum sem permissão. |
+| `app/colaboradores/tests/test_tem_acao.py:28-41` | Decisão por ação, superusuário e anônimo. |
+
+**Selos pertinentes ao diff previsto**
+
+- Rotas autenticadas e descobertas dinamicamente — `app/core/tests/test_rota_pede_sessao.py:235-270`.
+- Autoridade de plataforma e herança de casca — `app/core/tests/test_tripwire_modo_app.py:50-71`.
+- HTML bem formado — `app/core/tests/test_contract_template_bem_formado.py:76-90,162-180`.
+- Diálogos nativos — `app/core/tests/test_contract_l8_dialogo.py:52-65`.
+- Caminhos estáticos — `app/core/tests/test_contract_static_no_manifest.py:45-57,102-111`.
+- Compatibilidade JS de Meu Atendimento — `app/chamados/tests/test_contract_js_colab_legado.py:8-14`.
+- Inclusores do cartão de atendimento — `app/chamados/tests/test_o318_card_nao_oferece_o_que_a_porta_recusa.py:245-260`.
+- Relógio congelado nos testes novos — `app/core/tests/test_selo_teste_sem_relogio.py:67-75`.
+- Semeadura de setores — `app/colaboradores/tests/test_setor_semeia_acoes.py:21-40`.
+
+A matriz nova deve usar carimbo real simulado em sessão, permissão direta e as duas bases HTML. Deve incluir o caso adversarial `?app=1` sem carimbo. `app/core/utils.py:45-75`, `x_1_aval.txt:8`.
+
+Resultado dos testes e da suite está [nao verificado]. [nao verificado]
+
+### 10. Arquivos previstos
+
+Estimativa técnica para o encaixe indicado, com nomes novos sujeitos ao construtor.
+
+| Arquivo | Situação | x_2 |
+|---|---|---|
+| `app/core/urls.py` | Alterar rota interna, molde em `:21-28` | Não |
+| `app/core/views_gestao_campo.py` | Novo, view e condição conjunta de acesso, conforme `app/core/utils.py:45` e `app/colaboradores/mixins.py:322` | Não |
+| `app/core/gestao_campo_exemplo.py` | Novo, universo fictício do `x_1_aval.txt:6` | Não |
+| `app/chamados/views.py` | Alterar contexto de `meu_atendimento`, `:666-685` | Não |
+| `app/templates/chamados/meu_atendimento.html` | Acrescentar quadro condicionado | **Sim** |
+| `app/templates/core/gestao_campo.html` | Nova casca, herança conforme `app/core/tests/test_tripwire_modo_app.py:71` | Não |
+| `app/colaboradores/migrations/0058_acao_gestao_campo.py` | Nova migration, molde `0055_acao_autorizar_he.py:27-47` | Não |
+| `app/core/tests/test_gestao_campo.py` | Novo, matriz de acesso e renderização | Não |
+| `app/chamados/tests/test_o318_card_nao_oferece_o_que_a_porta_recusa.py` | Ajuste condicionado à mudança das linhas dos dois includes, `:259-260` | Não |
+
+**Contagem prevista:** sete arquivos de produção e um módulo de teste novo. Um segundo módulo de teste pode precisar de ajuste, totalizando oito ou nove arquivos. A interseção prevista com x_2 é um arquivo, `app/templates/chamados/meu_atendimento.html`.
+
+A migration determina mão única e o correspondente rito de pouso. `CLAUDE.md:163-178`, `bin/mao_unica.py:26`.
+
+### Fila
+
+- L-119 citada como preocupação com dados inventados é imprecisa. A lei pertinente é L-003, junto à L1 da UI. `app/docs/LEIS.md:61,142`, `app/docs/LEIS-UI.md:12-15`.
+- A ação individual aparecerá automaticamente em Outros no quadro de permissões. Esse efeito deve ser conhecido pelo construtor. `app/templates/core/config/usuarios_ad.html:345-366`.
+- Estado efetivo do pouso da O121, conta associada ao col677, execução do smoke e produção estão [nao verificado]. [nao verificado]
+
+**Parecer final:** verde para o aval, com o encaixe de plataforma e o rito da migration identificados acima. `app/core/utils.py:45-75`, `CLAUDE.md:163-178,255-283`. Nenhum arquivo foi criado, editado ou apagado.
 
 ## 22/12 19:19 · sessao 0dc225916a11 · PORTA-MEDE-A-QUE-VAI-SAIR · censo · origem=Code
 
@@ -1417,18 +1616,4 @@ RESUMO: vermelho | proximo: completar a prova e a medicao das quatro empresas an
 
 **Erros de citação:** o teto está na linha 991, HOMOLOGA na 976 e COMP11-SEM-TRAVA na 790. Os minutos anteriores estão em app/docs/RELATO.md:21 e os atuais na 1016. São erros de referência, sem divergência de fundo residual no aval.
 
-## 22/12 17:14 · sessao ddf19431e26b · TELA-DO-COLAB-NAVEGADOR-V2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code confirmar zero falhas na suite | onde: app/templates/chamados/partials/_card_atendimento.html:80
-
-- **P1:** atributo `data-resposta-pergunta` movido para depois de `action`, exclusivamente nas linhas 80 e 174 do template.
-- **P2:** a busca encontrou dependência da ordem somente em `app/chamados/tests/test_rotulo_do_estado_um_nome.py:337`. Os seletores de `meu_atendimento.html:505` e `test_tela_do_colab_navegador_chromium.py:127,225` independem da ordem.
-- **P3:** o diff contra `1069bf8a` apresentou somente esses dois formulários com atributo inserido antes de `method`. Ambos corrigidos.
-
-**RED:** conferência isolada da regex existente encontrou 0 formulários antes e 2 depois, preservando os atributos. Resultado da suite completa [nao verificado]. [nao verificado]
-
-**Mutantes:** nenhum novo, conforme o brief.
-
-LEI-AKITA: origem=_card_atendimento.html:80,174, testemunha=meu_atendimento.html:505, RED=test_rotulo_do_estado_um_nome.py:337, quem-mais-le=test_tela_do_colab_navegador_chromium.py:127,225, juizes novos=0, padrao=Policy Enforcement Point (app/docs/GLOSSARIO.md:33).
-
-_6536 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6537 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
