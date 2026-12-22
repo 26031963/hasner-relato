@@ -608,6 +608,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `QUEIMA-OPUS-2212-0140` (corte de 22/12, conduta com prazo ate 23/12 18:00: ate 5 verificadores opus em paralelo, que tambem conferem laudo; sem lei nova)
 - `TEMPO-NAO-PARA-O-CB1-2212-0200` (substituido inteiro pelo `TEMPO-NAO-PARA-O-CB1-V2-2212-0205`)
 - `TEMPO-NAO-PARA-O-CB1-V2-2212-0205` (corte de 22/12, conduta: na bateria host_cb1c, queda por tempo relanca sozinha com a VM vazia, conferida depois da trava; selo vermelho para; 3 quedas do mesmo selo = PAREI !; a 2a queda do cb1 deixa de abrir o tempo 3; sem lei nova)
+- `PORTA-MEDE-O-MES-QUE-FECHA-2212-0230` (corte de 22/12, obra PORTA-MEDE-A-QUE-VAI-SAIR: o cron da manha mede tambem a competencia anterior ate a empresa ter TXT vigente dela; cartao x TXT uma vez por competencia; sem lei nova)
 
 ## CORTES que viraram lei
 
