@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 20:25** · publicado em **22/12/2026 20:28** (UTC-3)
+> Ultima resposta processada: **22/12/2026 20:40** · publicado em **22/12/2026 20:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 20:40 · sessao 4401f5ee9a47 · - · - · origem=Ronald (tmux)
+
+Mutantes M9–M13 conferidos e encaminhados ao agente principal. Os rótulos correspondem a métodos existentes em `test_o85_buraco_de_vinculo.py:409,430,455,470,484` e `test_composicao_de_fatias_e_total.py:325,336`.
+
+M11 exige o teste direto com mapa contendo a PK retratada, pois as duas portas reais já filtram as cargas (`fechamento.py:898`, `espelho.py:1082`). Morte efetiva dos mutantes [nao verificado]. [nao verificado]
+
+## 22/12 20:40 · sessao b73ddc5ed33d · - · - · origem=Ronald (tmux)
+
+M1–M4 conferidos por leitura estática. Rótulos completos, trechos únicos e asserções foram enviados ao agente principal. A morte efetiva permanece [nao verificado].
+
+## 22/12 20:39 · sessao a8a50ae636ed · - · - · origem=Ronald (tmux)
+
+M5–M8 conferidos por leitura estática. Os respectivos trechos são únicos em `app/ponto/services/fechamento.py:421,1061,1115`, e os rótulos existem nas classes de teste indicadas ao agente principal.
+
+M7 merece atenção especial. Em D15, a remoção da publicação do dia também elimina o aviso esperado por `assertLogs`, podendo causar falha antes da asserção de minutos (`app/ponto/tests/test_o85_buraco_de_vinculo.py:500,502,506`).
+
+A execução dos mutantes permanece [nao verificado].
 
 ## 22/12 20:25 · sessao 9bda00524f78 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -2249,210 +2267,4 @@ A ordem com
 
 [truncado em 20000 de 25996 caracteres]
 
-## 22/12 18:20 · sessao 0fd4e0e4ba2a · O121 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: esclarecer a guarda do holerite publicado antes do construtor | onde: app/docs/CORTES.md:968
-
-**1. Divergência de fundo**
-
-O aval manda gravar todos os elegíveis, mas a O121 preserva a guarda do holerite publicado do próprio colaborador. Existe teste demonstrando que pode haver holerite publicado sem TXT vigente. É preciso decidir expressamente o tratamento desse caso na primeira emissão. Ocorrência atual em produção [nao verificado]. `app/docs/BACKLOG.md:1413`, `app/folha/tests/test_raiz_disputa_col476.py:301`.
-
-As demais regras conferem:
-
-- L-092, L-095, L-113, L-117 e DINHEIRO 1–3 permitem o desenho pelo escritor existente, respeitada a guarda. `app/docs/LEIS.md:115,127,140,160-161`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-43`.
-- A exceção ao mínimo de 10 colaboradores é expressa. A estratificação continua exigível. `CLAUDE.md:263-269`.
-
-**2. Sete emendas conferidas**
-
-| Corte | Referência |
-|---|---|
-| O1 COERENCIA-PORTAO (4) | `app/docs/BACKLOG.md:1441` |
-| PORTA-MEDE-O-MES | `app/docs/CORTES.md:1038-1046` |
-| GERAR-TXT-NAO-FECHA | `app/docs/CORTES.md:960-968` |
-| HE-RETEM-SO-O-COLAB | `app/docs/CORTES.md:781` |
-| COMP11-SEM-TRAVA | `app/docs/CORTES.md:792` |
-| TETO-PAUSA-BATIDA | `app/docs/CORTES.md:993,1224` |
-| FOLHA-ESTRATIFICA | `app/docs/CORTES.md:791` |
-
-**7/7 existentes, com disposições vigentes.** A FOLHA-ONLINE permanece encerrada. `app/docs/BACKLOG.md:2648-2649`.
-
-- Seis colaboradores e **917,4 min** de movimentos absolutos. Corrigir os 917 min para a precisão registrada. Os valores de col43 e col924 conferem integralmente. `app/docs/RELATO.md:1027`.
-- Nove arquivos, dez módulos e duas voltas conferem como estimativa. `app/docs/RELATO.md:1019`.
-- A quarta fatia é compatível com as três registradas na O121. `app/docs/BACKLOG.md:1413-1415`.
-
-**3. Pronto e Proibido**
-
-Os oito casos de ACEITE conferem com o dossiê apresentado. Execução [nao verificado].
-
-A atomicidade é coerente com o contrato. O código atual exige cura porque aprova antes de validar o layout. `app/folha/views.py:235-278`.
-
-O teto de 20 s da espera da porta permanece, juntamente com os 30 s do servidor. O custo efetivo da nova gravação [nao verificado]. `app/docs/CORTES.md:1046`, `app/folha/porta_export.py:1452`.
-
-A exclusão da 09 e o DIFF das três competências são compatíveis com o escopo. `app/docs/LEIS.md:161`.
-
-**4. Ordem**
-
-Censo antes do construtor, cópia sobre a O121 e pouso posterior à primeira fatia cabem na ordem viva. O grupo (b) da DIA já pousou. `app/docs/BACKLOG.md:8-10,1938`, `.claude/skills/fila-e-dossie/SKILL.md:32-35`.
-
-A correção da guarda do holerite requer resposta no chat antes do construtor. `app/docs/CORTES.md:968`, `CLAUDE.md:170-171`.
-
-## 22/12 17:57 · sessao ef5086633dc7 · TELA-DO-COLAB-NAVEGADOR-V2 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e mutantes | onde: app/templates/core/onboarding.html:327
-
-**BLOQUEIA 1 — Cura aplicada.** A etapa 6 e a navegação exigem sucesso HTTP e `ok: true`. Em caso de falha, a etapa 5 apresenta “Não foi possível concluir. Tente novamente.” (`app/templates/core/onboarding.html:324-337`).
-
-O aceite repetido é operacionalmente seguro por leitura do escritor. Atualiza os campos existentes, incluindo o horário do novo aceite. A execução no servidor permanece [nao verificado]. (`app/core/views.py:1106-1108`, `app/colaboradores/services/colaborador.py:126-137`).
-
-**RED previsto**
-
-- HTTP 500, 403 e 200 com `ok: false` violam a asserção de ausência de navegação.
-- Rede fora já era tratada pelo `catch` da base. O RED previsto exige a mensagem orientando nova tentativa.
-
-Os quatro casos verificam também a etapa exibida, o botão habilitado e a segunda tentativa. (`app/core/tests/test_tela_do_colab_navegador_chromium.py:325-403`).
-
-**Mutantes**
-
-| Mutante | Patch em `app/templates/core/onboarding.html:327-329` | Asserção esperada |
-|---|---|---|
-| M5 | Remover `!conclusao.ok \|\|` | 403, teste linha 392 | [nao verificado]
-| M6 | Manter somente `!conclusao.ok` | 200 com `ok: false`, linha 392 |
-| M7 | Remover o `return` após `mostrarErro` | 403, linha 392 |
-
-**Verificação:** sintaxe Python conferida. As tentativas de execução antes e depois da cura foram interrompidas pela ausência de `django.core` (`app/manage.py:11`). RED por asserção, VERDE e mutantes executados [nao verificado].
-
-LEI-AKITA: origem=app/templates/core/onboarding.html:324, testemunha=app/core/views.py:487-488, RED=app/core/tests/test_tela_do_colab_navegador_chromium.py:307, quem-mais-le=Configurar depois (app/templates/core/onboarding.html:125-129), juizes novos=0, padrao=fonte unica (app/docs/GLOSSARIO.md:11)
-
-## 22/12 17:52 · sessao 5ad95cc77ee0 · TELA-DO-COLAB-NAVEGADOR-V2 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 7 | proximo: corrigir o retorno do primeiro acesso quando a conclusão falha | onde: app/templates/core/onboarding.html:324
-
-## 1. Cumprimento do aval
-
-| Item | Código conferido | Teste | [nao verificado]
-|---|---|---|
-| (1) Retirar Confirmar Batidas | `app/templates/core/dashboard_colaborador_v2.html:53-65`, `app/templates/core/dashboard_colaborador.html:109-121` | `app/core/tests/test_tela_do_colab_navegador.py:35-55` |
-| (2) Travar resposta e liberar no histórico | `app/templates/chamados/meu_atendimento.html:505-542` | `app/core/tests/test_tela_do_colab_navegador_chromium.py:93-206` |
-| (3) Retornar ao Bater ponto | Atendido no caminho de sucesso. Falha no caminho de erro descrita abaixo. `app/ponto/views.py:263-265`, `app/core/views.py:444-465`, `app/templates/core/onboarding.html:125-129,324-328` | `app/core/tests/test_tela_do_colab_navegador.py:57-94`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:245-305` |
-| (4) RED e VERDE | Asserções presentes para os quatro comportamentos. `app/core/tests/test_tela_do_colab_navegador.py:35-94`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:192-243,299-305` | Execução antes e depois [nao verificado]. |
-
-A confirmação legítima continua disponível no Meu Atendimento, pela consulta dos lotes pendentes e pelos formulários de confirmação e recusa. `app/chamados/views.py:656-659`, `app/templates/chamados/meu_atendimento.html:6-32`
-
-**PROIBIDOS.** O diff fornecido é compatível com a preservação das seguintes portas.
-
-- Câmera, selfie e GPS. `app/templates/core/onboarding.html:160,226,274`
-- Service worker e envio da batida. `app/static/sw.js:33-36`, `app/static/pwa.js:153`, `app/templates/ponto/bater_ponto_v2.html:366`
-- Escritor da resposta. `app/chamados/views.py:1318`, `app/chamados/services/disputa_emissao.py:1733-1740`
-- Permissão da supervisão. `app/chamados/views_regularizacao.py:19-30`
-
-A cópia não contém metadados Git. A comparação independente entre os dois hashes e a integridade integral do diff ficam [nao verificado].
-
-## 2. Outra tela com o link de 404
-
-Para o colaborador comum, a outra ocorrência no fio exige previamente perfil de gestor. A tela de edição também exige a guarda da supervisão. `app/templates/chamados/fio_colaborador.html:19`, `app/chamados/views.py:38-41,693-699`, `app/chamados/views_regularizacao.py:64-68`
-
-**FILA 1 — Defeito anterior à obra.** Um gestor com competência exclusivamente de DP consegue abrir o fio e encontra o link que pode devolver 404 por falta de competência de supervisão. Produtor real identificado no fio. Sua preservação está expressamente contemplada no aval. `app/templates/chamados/fio_colaborador.html:19`, `app/chamados/views.py:696-698`, `app/chamados/utils.py:52-65`, `app/chamados/views_regularizacao.py:19-30`
-
-## 3. Caminhos da trava
-
-| Caminho | Resultado por leitura |
-|---|---|
-| Submit nativo | Trava no listener do formulário. `app/templates/chamados/meu_atendimento.html:527-529` |
-| `requestSubmit()` | Chega ao mesmo listener após as confirmações. `app/templates/chamados/meu_atendimento.html:269,494,527-529` |
-| `f.submit()` | Passa pela função substituída, que impede a segunda chamada. `app/templates/chamados/meu_atendimento.html:530-538` |
-| Diálogo de escape | O primeiro submit é cancelado. O aceite chama `f.submit()`. `app/templates/core/_dialogo.html:240-243` |
-| Hora por extenso | Interceptação na captura, antes da trava. `app/templates/chamados/meu_atendimento.html:254-271` |
-| Hora implausível | Duas confirmações antes da submissão definitiva. `app/templates/chamados/meu_atendimento.html:477-497` |
-
-A validação nativa anterior ao evento submit e o cancelamento das confirmações deixam o botão habilitado. O caminho programático que lança exceção libera a trava pelo `catch`. `app/templates/chamados/meu_atendimento.html:266-271,487-497,527-538`
-
-**FILA 2 — Recuperação incompleta da trava.** Se o navegador interromper a navegação mantendo o documento atual, ou um listener posterior cancelar o evento, a trava permanece. O código libera apenas por exceção síncrona de `f.submit()` ou pelo tratamento de `pageshow`. O formulário nativo é o produtor real. Uma ocorrência concreta desses cancelamentos no aparelho está [nao verificado]. `app/templates/chamados/meu_atendimento.html:511-542`
-
-Uma resposta CSRF 403 possui página de erro própria para navegação, com saída para a tela inicial. O comportamento após erro de rede e retorno pelo histórico depende do navegador. `app/core/views.py:1220-1230`, `app/templates/core/csrf_failure.html:22`
-
-**FILA 3 — Limite anterior à obra.** A trava é individual por formulário. Uma pergunta de hora pode oferecer o formulário principal e vários formulários de escape, todos com o mesmo destino. Enviar por formulários diferentes continua possível enquanto o documento permanece aberto. A mesma resposta repetida pelo mesmo botão fica protegida. `app/templates/chamados/partials/_card_atendimento.html:80,169-179`, `app/templates/chamados/meu_atendimento.html:505-516`
-
-## 4. Conteúdo do POST e Safari
-
-Os botões afetados não possuem `name` nem `value`. Os campos `resposta`, `resposta_tocou` e CSRF são elementos separados. A trava altera somente `disabled` e o texto do botão. Por leitura, o escritor continua recebendo os campos que consome. `app/templates/chamados/partials/_card_atendimento.html:80-85,115,140-165,174-178`, `app/templates/chamados/meu_atendimento.html:511-516`, `app/chamados/views.py:1299-1318`
-
-A sonda Chromium verifica a serialização de `resposta` durante `formdata`, incluindo o caminho programático. `app/core/tests/test_tela_do_colab_navegador_chromium.py:127-133,192-205`
-
-O envio efetivo no Safari do iPhone, com o botão desabilitado durante o submit, somente fica comprovado pelo smoke no aparelho. [nao verificado]
-
-## 5. Histórico e recarga
-
-- **BFCache.** Com `persisted=true`, a trava é liberada, o texto original retorna e os dois marcadores são removidos. As próximas confirmações voltam a ser exigidas. `app/templates/chamados/meu_atendimento.html:260,479,519-542`
-- **Página recarregada.** O HTML nasce com botão habilitado, inclusive para corrigir resposta anterior. `app/templates/chamados/partials/_card_atendimento.html:165-178`
-- **Primeiro `pageshow`.** Durante um envio em curso, `persisted=false` preserva a trava. `app/templates/chamados/meu_atendimento.html:539-542`
-
-**FILA 4 — Limitação anterior à obra sem JavaScript.** As abas Pendências e Solicitações nascem ocultas e dependem do script para aparecer. Além disso, a resposta de hora exige o marcador de interação produzido pelo JavaScript. A ausência total de script continua impedindo o uso normal dessas portas. `app/templates/chamados/meu_atendimento.html:65-72,116,133,340-346`, `app/chamados/views.py:1308-1313`
-
-## 6. Destino do primeiro acesso
-
-Considerando o valor já recebido em `request.GET`:
-
-| Destino | Resultado |
-|---|---|
-| Ausente | `/`. `app/core/respostas.py:80-95` |
-| Externo | Recusado pela validação de host. `app/core/respostas.py:64-70,89-92` |
-| `//externo.invalid/` | Recusado. `app/core/respostas.py:54-61` |
-| `/%2fexterno.invalid/` | Recusado após decodificação. `app/core/respostas.py:54-61` |
-| Duplamente codificado | A função decodifica uma vez. Pode aceitar o caminho ainda codificado. Interpretação final pelo navegador [nao verificado]. `app/core/respostas.py:54-63` |
-| `javascript:` | Recusado. `app/core/respostas.py:62-70` |
-| Muito longo | A função não estabelece limite de comprimento. Limites do proxy e navegador [nao verificado]. `app/core/respostas.py:51-70,80-95` |
-
-**BLOQUEIA 1 — Regresso ao primeiro acesso após falha na conclusão normal.**
-
-Produtor real e sequência demonstrada pelo código:
-
-1. Bater ponto encaminha o colaborador incompleto ao onboarding com `next`. `app/ponto/views.py:263-265`
-2. Após o aceite dos termos, a conclusão faz outro `fetch` e ignora seu status HTTP. `app/templates/core/onboarding.html:318-326`
-3. Se esse POST receber 403 ou 500 antes da gravação, o JavaScript ainda apresenta a última etapa e navega para Bater ponto. `app/templates/core/onboarding.html:327-328`
-4. Como `onboarding_completo` continua falso, Bater ponto encaminha novamente ao primeiro acesso. `app/core/views.py:487-488`, `app/ponto/views.py:264-265`
-
-A falsa indicação de sucesso já existia na base. O retorno imediato ao primeiro acesso é introduzido pelo diff fornecido. Trata-se de um ciclo repetível pelo colaborador, cujo caminho real exige corrigir a conclusão normal antes do próximo envio. `app/templates/core/onboarding.html:324-328`, `app/ponto/views.py:264-265`
-
-**FILA 5 — Destino local mais amplo que o necessário.** O juiz existente admite outros caminhos internos e URLs absolutas do próprio host. Por exemplo, `next=/logout/` pode terminar na porta que encerra a sessão. Os produtores de tela encontrados encaminham exclusivamente as rotas de bater ponto ou abrem o onboarding sem `next`. Um produtor de tela que forneça outro destino está [nao verificado]. `app/core/respostas.py:62-70`, `app/core/views.py:79-84,444-447`, `app/ponto/views.py:265`, `app/templates/core/dashboard_colaborador_v2.html:120`
-
-## 7. Configurar depois
-
-| Resultado da requisição | Comportamento |
-|---|---|
-| HTTP 2xx | Navega para o destino validado. |
-| HTTP de erro | Recarrega o onboarding. |
-| Erro de rede | Recarrega o onboarding. |
-
-`app/templates/core/onboarding.html:125-129`
-
-Se a gravação ocorreu antes da perda da resposta, a recarga encontra o onboarding completo e redireciona ao destino. Se continua incompleto, renderiza novamente o cadastro. `app/core/views.py:446-465,487-488`
-
-## 8. Outros leitores e produtores
-
-- As duas rotas compartilham a mesma view. `app/ponto/urls.py:11-12`
-- A regularização de retorno possui duas saídas para Bater ponto, que passam pela nova regra. `app/ponto/views.py:3416-3419,3458-3460`
-- O comunicado de ciência continua podendo interceptar a chegada ao ponto depois do onboarding. `app/ponto/views.py:272-276`
-- O middleware de plataforma pode devolver 403 antes da view. O perfil de configuração `prod` retira esse middleware. `app/core/middleware.py:253-288`, `app/config/settings/prod.py:40-46`
-- O app instalado usa o dashboard como endereço inicial. A API de batida possui porta própria. `app/static/manifest.json:5-6`, `app/api/urls.py:67`
-- A WebView carimbada preserva seu modo pela sessão ou cookie. O fallback exclusivamente por `?app=1` perde o parâmetro porque o novo redirecionamento guarda `request.path`. A perda do parâmetro já acontecia no redirecionamento da base. `app/core/utils.py:45-75`, `app/ponto/views.py:265`
-
-## 9. Formulário sem botão
-
-**FILA 6 — Fragilidade da inicialização.** Um formulário marcado sem botão produz `null` na consulta e lança exceção ao ler `textContent`, interrompendo a instalação nos formulários seguintes. Um formulário inserido após a inicialização também fica sem trava. `app/templates/chamados/meu_atendimento.html:505-509`
-
-Os dois produtores atuais do atributo possuem botão incondicional. Um produtor real de formulário marcado sem botão ou inserido dinamicamente está [nao verificado]. `app/templates/chamados/partials/_card_atendimento.html:80,165-178`
-
-## 10. Qualidade dos testes [nao verificado]
-
-**FILA 7 — Limites das provas automatizadas.**
-
-- O teste Django congela o relógio na data do caso de origem e realiza requisições às views. A casca clássica é renderizada diretamente. `app/core/tests/test_tela_do_colab_navegador.py:13,35-69`
-- A sonda Chromium usa os templates reais do cartão e diálogo, mas substitui a casca por HTML mínimo, altera o destino para `about:blank` e conta serializações. A chegada ao escritor real e a gravação de uma única resposta permanecem [nao verificado]. `app/core/tests/test_tela_do_colab_navegador_chromium.py:77-91,127-133`
-- O teste de histórico dispara `pageshow` sintético. O teste de recarga e script ausente troca documentos em um iframe e abre artificialmente a aba oculta. `app/core/tests/test_tela_do_colab_navegador_chromium.py:161-168,208-243`
-- O teste das duas conclusões simula exclusivamente respostas de sucesso. A regressão do BLOQUEIA 1 passa despercebida. `app/core/tests/test_tela_do_colab_navegador_chromium.py:269-305`
-
-RED executado, VERDE executado, mutantes executados, deploy e smoke Safari/computador [nao verificado]. [nao verificado]
-
-**Próxima volta:** corrigir a conclusão normal para respeitar a resposta do servidor antes de declarar sucesso e navegar. Acrescentar a prova de erro HTTP com onboarding ainda incompleto. `app/templates/core/onboarding.html:324-328`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:282-305`
-
-_6544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6547 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
