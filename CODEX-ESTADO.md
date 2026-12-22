@@ -1,7 +1,107 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 20:23** · publicado em **22/12/2026 20:23** (UTC-3)
+> Ultima resposta processada: **22/12/2026 20:25** · publicado em **22/12/2026 20:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 20:25 · sessao 9bda00524f78 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED-CERTO, resolver dublês fora do recorte e rodar suite | onde: app/ponto/tests/test_ramo2_heranca_vao.py:25
+
+**LEI-AKITA:** origem=fechamento.py:404,1060,1114, testemunha=turnos.py:3041 e ResultadoMes.dia_da_jornada, RED=D2/D7/D10/D14/D15/cl1d, quem-mais-le=mensal/espelho/DiaPago, juizes novos=0, padrao=Single Source of Truth
+
+**CASO-DE-ORIGEM:** D2, células A/B/A, plantão de 23:50–07:50 batido às 00:02–07:50. Gabarito pela L-020 e L-085: A recebe 468 minutos, B recebe zero, um par. Teste pelas duas portas em `app/ponto/tests/test_o85_buraco_de_vinculo.py:282`. Execução [nao verificado].
+
+## Entrega
+
+A cura dos três sítios foi construída na cópia sobre a BASE indicada.
+
+- **D1/D2.** Mapa histórico por PK entregue pelo mensal e pelo espelho. Busca física, geometria e juízos de virada preservados. (`app/ponto/services/fechamento.py:255,404,898,1019`, `app/ponto/services/espelho.py:1231`)
+- **D3/D4.** Descoberta O85 pelo mesmo mapa, descontada a cobertura. Apropriação pelo dia publicado pela própria passada órfã, inclusive FT. (`app/ponto/services/fechamento.py:1060,1113`)
+- **D5.** Ausências de resposta excluídas e contabilizadas em log. Consulta fresca O85 também respeita o mapa do ato. (`app/ponto/services/fechamento.py:263,1085,1115`)
+- **D6.** Carga histórica independente dos candidatos explícitos do motor. Reutilização dos papéis do motor condicionada à identidade, ordem e teto da carga. (`app/ponto/services/fechamento.py:420`, `app/ponto/turnos.py:3236`)
+- **D7.** Registro da projeção física como P e retirada das duas derivações civis O85. (`app/ponto/tests/test_contract_no_batida_date.py:337`)
+
+**ARQUIVOS:** os sete autorizados, conforme `git status` da cópia.
+
+## Contadores medidos
+
+| Contador | BASE | Cópia |
+|---|---:|---:|
+| Dívida J | 28 | 25 |
+| B1 — fatia | 2 | 1 |
+| B1 — fechamento mensal | 14 | 12 |
+| Ocorrências de derivação | 98 | 95 |
+| Contador agregado de derivações | 47 | 47 |
+
+Os quatro testes lexicais das catracas passaram localmente. A BASE efetiva tinha 28 sítios J. (`app/ponto/tests/test_contract_no_batida_date.py:406`, `app/core/tests/test_medida_turno_do_par.py:39,303`)
+
+## RED-CERTO
+
+Casos escritos antes da alteração produtiva, com relógio congelado. A tabela contém o resultado esperado pela regra e o motivo do RED na BASE. A execução comportamental permanece [nao verificado].
+
+Referências abreviadas relativas a `app/ponto/tests/`.
+
+| Caso | Gabarito e comportamento esperado na BASE | Teste | [nao verificado]
+|---|---|---|
+| D1 | Controle, 468 min em D | `test_o85_buraco_de_vinculo.py:278` |
+| D2 | A=468, B=0. BASE exclui as marcas de A | `test_o85_buraco_de_vinculo.py:282` |
+| D3 | A=468, B=240 | `test_o85_buraco_de_vinculo.py:323` |
+| D4 | Controle da troca definitiva, 468 min | `test_o85_buraco_de_vinculo.py:333` |
+| D5 | 240/300 min, descanso de 4 h, geometria física preservada | `test_premarcacao_sem_marcos.py:295,417` |
+| D6 | 468 na competência 12, zero na 01 | `test_o85_buraco_de_vinculo.py:336` |
+| D7 | BASE dispara indevidamente a passada O85 | `test_o85_buraco_de_vinculo.py:361` |
+| D8 | 708 min. BASE candidata também o dia civil 10/12 | `test_o85_buraco_de_vinculo.py:383` |
+| D9 | 240 min órfãos adicionais, preservação das rubricas | `test_o85_buraco_de_vinculo.py:394` |
+| D10 | 948 min. BASE pode apropriar novamente os 468 cobertos | `test_o85_buraco_de_vinculo.py:409` |
+| D11 | Controle, zero de pagamento automático sem cadastro | `test_o85_buraco_de_vinculo.py:430` |
+| D12 | Retratada excluída de ambas as cargas | `test_composicao_de_fatias_e_total.py:336`, `test_premarcacao_sem_marcos.py:386` |
+| D13 | Marca sem reclamante recebe o dia do juiz, zero de par | `test_o85_buraco_de_vinculo.py:443` |
+| D14 | PK ausente excluída e contada. BASE admite pelo dia civil | `test_composicao_de_fatias_e_total.py:325`, `test_o85_buraco_de_vinculo.py:455,470` |
+| D15 | FT publicado de 240 min. Período sem publicação excluído | `test_o85_buraco_de_vinculo.py:484` | [nao verificado]
+| D16 | Controle diurno, 240 min, cobertura e carimbos iguais | `test_o85_buraco_de_vinculo.py:509` |
+
+**Cl1d.** Geradora histórica encerrada em 20/10 reivindica 06:00 e recusa a ata seguinte. O motor conserva a resposta da sua carga explícita. Selo adicional exige uma avaliação para cargas equivalentes e avaliações distintas quando muda o teto. (`test_premarcacao_sem_marcos.py:241,326`)
+
+## Treze mutantes para a sessão
+
+Referências relativas a `app/ponto/services/fechamento.py`. Morte efetiva dos mutantes [nao verificado].
+
+| # | Alteração a aplicar temporariamente | Teste que deve morder | [nao verificado]
+|---|---|---|
+| 1 | Em `:404`, substituir o dia julgado por `dia_fisico` | D2, ambas as portas |
+| 2 | Em `:270`, agrupar a geometria pelo dia do mapa | D5, geometria física |
+| 3 | Em `:404`, converter o mapa para chave `timestamp` e consultar pelo instante | Duas PKs coincidentes, `test_composicao_de_fatias_e_total.py:314` |
+| 4 | Em `:262`, chamar `_carregar_dias_das_batidas` restringindo `escalas_ata` aos candidatos da fatia | Cl1d, geradora de 20/10 |
+| 5 | Em `:420`, retirar `motor.AUT_INTRA_MAX_S` da chave do memo | Cl1d, cargas com tetos distintos |
+| 6 | Em `:1060`, restaurar `timezone.localtime(b.timestamp).date()` | D7/D8 |
+| 7 | Em `:1114`, restaurar `timezone.localtime(_p_orf.entrada).date()` | D10/D15 |
+| 8 | Em `:1114`, trocar `_r_orfa.dia_da_jornada` por `resultado.dia_da_jornada` | D9/D10/D15 |
+| 9 | Em `:1119`, retirar a condição `_d_orf in _alvo` | D10 |
+| 10 | Em `:1113`, iterar somente `_r_orfa.periodos` | D15 |
+| 11 | Em `:256`, retirar a filtragem `batidas_apuraveis` das cargas | D12 |
+| 12 | Em `:404` e `:1060`, usar o dia civil quando faltar a PK no mapa | D14 |
+| 13 | Em `:1059`, retirar `and escalas_periodo` da guarda O85 | D11 |
+
+## Recorte e pendências
+
+**leitores:** mensal e espelho, total O85, lavras motor e oráculo. (`fechamento.py:1019,1290,1496,1559`, `espelho.py:1231`)
+
+**escritores:** composição das fatias, mapa O85, mensal e DiaPago. (`fechamento.py:436,459,1119,1428`, `dia_pago.py:303,395`)
+
+**leis lidas:** L-001, L-002, L-020, L-025, L-085, L-090, L-103, L-110, L-113 e L-132 (`app/docs/LEIS.md:59,60,71,76,119,125,131,138,155,160`). Perguntas de lei novas: zero.
+
+**Bloqueios fora dos ARQUIVOS autorizados:**
+
+- `app/ponto/tests/test_ramo2_heranca_vao.py:24,142` precisa fornecer PKs e respostas julgadas nas chamadas em memória.
+- `app/ponto/tests/test_feriado_um_juiz.py:1091,1145` precisa alimentar o mapa para as PKs fictícias.
+- `app/ponto/tests/feriado_um_juiz_mutantes.py:857` precisa conferir o novo argumento no dublê da porta.
+- O alerta de interjornada solicitado em D5 consta como obra registrada, ainda sem construção. O teste cobre as jornadas e as quatro horas de descanso. O alerta permanece pendente da obra INTERJORNADA-ALERTA. (`app/docs/BACKLOG.md:2195`)
+
+Os sete arquivos passaram na análise sintática e no `git diff --check`. Sete testes existentes do escritor e de turnos abertos passaram em execução sem banco. A tentativa de executar `test_razao_sobra_c11_sem_banco` encontrou ausência de `django.db` no ambiente. [nao verificado]
+
+**Impacto:** a medida fornecida permanece 1 pessoa/dia na competência 11 e 2 pessoas/dias na 12, com 63,07 minutos de exposição, em 601 pessoas (`app/docs/RELATO.md:1362` e anexo x₂). DIFF financeiro posterior à cura, REDs comportamentais, mutantes, suite inteira e certificação pelo Code e opus [nao verificado].
+
+Volta de construção encerrada com os sete arquivos modificados e HEAD na BASE. Sem commit. [nao verificado]
 
 ## 22/12 20:23 · sessao bcd797d1de13 · GESTAO-DE-CAMPO · construtor · origem=Code
 
@@ -2355,226 +2455,4 @@ RED executado, VERDE executado, mutantes executados, deploy e smoke Safari/compu
 
 **Próxima volta:** corrigir a conclusão normal para respeitar a resposta do servidor antes de declarar sucesso e navegar. Acrescentar a prova de erro HTTP com onboarding ainda incompleto. `app/templates/core/onboarding.html:324-328`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:282-305`
 
-## 22/12 17:49 · sessao 1e973024d1f8 · PORTA-MEDE-A-QUE-VAI-SAIR · censo · origem=Code
-
-RESUMO: recomendo C, gravar pela autoridade existente a conta que o TXT efetivamente leva, com retenção individual pelas testemunhas reais | proximo: conferir o desenho e avalizar a fatia | onde: app/folha/views.py:203-260, app/ponto/services/fechamento.py:654
-
-O aval confere com a ordem de leitura registrada em `app/docs/CORTES.md:1232-1240` e `app/docs/RELATO.md:16`. Entrego o dossiê no chat, conforme a instrução expressa de somente leitura.
-
-## CASOS:
-
-Dados das sondas fornecidas. As previsões dos candidatos decorrem dos caminhos de leitura e escrita em `app/folha/porta_export.py:693-780` e `app/folha/views.py:179-260`. Confirmação independente em produção [nao verificado].
-
-| Competência | Empresa | Último valor / contador | A — regravar na medida | B — alarme | C — gravar na emissão |
-|---|---|---|---|---|---|
-| 09/2026 | 1 | Sem TXT, sem carimbo | Excluir do alcance desta obra | Sem efeito sobre o histórico | Excluir do alcance desta obra |
-| 09/2026 | 2, 3, 4 | TXT vigente, sem carimbo | Respeitar guarda | Respeitar guarda | Respeitar guarda |
-| 10/2026 | 1, 2, 3 | Sem TXT, sem carimbo | Pode regravar mensal antigo ao medir | Medição sem escrita financeira | Escrita se houver emissão expressa |
-| 10/2026 | 4 | 12 / 6, de 22/11 | Regrava os nomes encontrados numa medida nova | Retira a defasagem da recusa | Atualiza os elegíveis da emissão |
-| 11/2026 | 1–4 | 0 / 0, de 22/12 | Nenhuma cura pelo contador | Nenhuma defasagem a alarmar | Consolida a conta da emissão |
-| 12/2026 | 1–4 | 0 / 0, de 21/12 | Nova medida necessária | Nova medida necessária | Nova medida necessária |
-| 01/2027 | 1 | Sem carimbo | Medição pendente | Medição pendente | Medição pendente |
-| 01/2027 | 2 | 6 / 6 | Regrava e mede novamente | Libera a parcela referente à defasagem | Emite com a conta atual e consolida o gravado |
-| 01/2027 | 3, 4 | 5 / 5 cada | Idem | Idem | Idem |
-
-**O caso vivo é janeiro.** Os números 6, 5 e 5 são resultados de um contador de competência executado em momentos distintos. Somá-los como 16 pessoas seria incorreto. O selo conserva o maior resultado de cada competência. `app/folha/porta_export.py:770-780`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:292-304`.
-
-**Novembro já tem a cura pontual.** Seis pessoas regravadas às 17:30, zero divergentes entre 326 elegíveis. Ainda existem 163 dias em aberto, em 56 pessoas, segundo o anexo 4. A confirmação está em `app/docs/CORTES.md:421`. A identidade dos divergentes de janeiro [nao verificado].
-
-**Outubro merece atenção específica.** O carimbo de 12 falhas contém somente seis na parcela `cartao_x_txt`, com as cinco outras parcelas informadas como zero. Existe tratamento para carimbo antigo que incluía HE na soma, porém essa causa no carimbo em questão está [nao verificado]. `app/folha/porta_export.py:1356-1364`.
-
-## INVARIANTE:
-
-1. A conta emitida, a classificação dos elegíveis e as linhas montadas devem usar a mesma derivação. `app/folha/views.py:203-260`.
-2. O primeiro TXT estabelece uma fotografia que precisa ser recuperável. A correção posterior pode mudar a conta da pessoa, preservando o arquivo anterior e produzindo aviso ao DP. `app/docs/LEIS.md:160-161`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-43`.
-3. O gravado mensal e a lavratura diária precisam ter procedência coerente. A L-095 exige autoridade única do dinheiro. `app/docs/LEIS.md:115`.
-4. Carimbo, resultado da tentativa e veredito do selo devem concordar. Medição ausente ou incompleta continua sendo falha. `app/folha/porta_export.py:1237-1284`.
-5. A guarda de setembro deve ser respeitada. A existência de TXT é avaliada por empresa e competência. `app/ponto/services/fechamento.py:779-814`, `app/docs/LEIS.md:161`.
-
-## SITIOS:
-
-### O achado decisivo
-
-Já existem três números com significados distintos.
-
-| Número | Autoridade |
-|---|---|
-| Conta atual entregue ao montador do TXT | `app/folha/views.py:203-208` |
-| Mensal persistido | `app/ponto/services/fechamento.py:1398-1448` |
-| Conteúdo efetivamente entregue e seu hash | `app/folha/models.py:174-185` |
-
-A aprovação em lote altera `status`, `aprovado_por` e `aprovado_em`. Os valores financeiros da linha permanecem aqueles da última lavratura. Portanto, retirar somente o bloqueio permite aprovar um gravado anterior ao número enviado no arquivo. `app/folha/views.py:235-243`, `app/ponto/services/fechamento.py:1635-1646`.
-
-### A — regravar durante a medida
-
-- `app/relatorios/management/commands/cartao_x_txt_divergentes.py:50-76` fornece a lista de IDs e diferenças.
-- `app/folha/porta_export.py:693-718` seria o ponto de chamada da cura e da nova medição.
-- `app/ponto/services/fechamento.py:654-684` é o escritor a reutilizar.
-- `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:292-304` exige cuidado com a execução compartilhada por competência.
-
-A trava atual da medição é advisory lock por empresa e competência. O contador percorre empresas ativas da competência inteira. A trava existente, isoladamente, permite que duas medições de empresas diferentes tentem regravar a mesma pessoa. `app/folha/porta_export.py:949-1005`, `app/relatorios/management/commands/cartao_x_txt_divergentes.py:50-70`.
-
-### B — contador como alarme
-
-- `app/folha/porta_export.py:713-780`, `:793-806`, `:1237-1255` concentram a composição da falha, o carimbo e o resultado.
-- `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:336-399` precisa acompanhar a mudança do significado da parcela impeditiva.
-- `app/folha/porta_export.py:1367-1462` é a autoridade da liberação consumida pela tela e pelo POST.
-
-O contador pode continuar publicando diferenças úteis para Code. O defeito restante é financeiro e documental no momento da emissão, conforme o achado sobre `aprovar_lote`.
-
-### C — gravar a conta da emissão
-
-- `app/folha/views.py:162-317` concentra a entrega, classificação, aprovação, montagem, validação e registro do arquivo.
-- `app/ponto/services/fechamento.py:654-684`, `:1385-1576` contém a derivação e persistência que precisam compartilhar o resultado do mesmo ato.
-- `app/folha/export.py:802-853`, `:879-967` concentra montagem e classificação.
-- `app/folha/fora_da_folha.py:129-151` e `app/folha/views.py:395-447` alimentam a lista visível.
-- `app/folha/services/vigia_txt.py:207-244` confere posteriormente a fotografia contra o gravado.
-
-O objeto destacado retornado pela leitura contém o mensal calculado. A persistência completa exige também os insumos da lavratura diária presentes no escritor. `app/ponto/services/fechamento.py:662-684`, `:1463-1546`.
-
-## CONTRA-EXEMPLOS:
-
-**A.** A empresa 4 pede a conferência de janeiro. O contador atravessa outras empresas e encontra pessoas pertencentes à empresa 2. Regravar a lista inteira transforma uma medição da empresa 4 em escrita financeira sobre outras empresas. Restringir a escrita à empresa 4 deixa as divergências externas continuarem recusando sua porta. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:50-76`, `app/folha/porta_export.py:770-780`.
-
-**B.** Considere o estado de novembro às 15:44, antes da cura das seis pessoas. A conta atual de col43 e col924 excedia o gravado em HE100. Com B, o arquivo pode sair com a conta atual enquanto a aprovação carimba o número anterior. Uma correção posterior pode então produzir uma Pauta DP cujo lado chamado pago parte desse gravado anterior. `app/docs/RELATO.md:14`, `app/folha/views.py:235-260`, `app/chamados/services/passivo_validado.py:189-215`.
-
-**C.** Uma implementação direta que grave antes da validação do layout pode atualizar o dinheiro e depois retornar a resposta de erro sem gerar arquivo. Hoje a aprovação antecede essa validação, e os retornos de recusa são normais dentro do `atomic`. A escrita financeira precisa ser subordinada ao sucesso integral da entrega. `app/folha/views.py:235-278`.
-
-Outro caso concreto de C é a falha do oráculo. O escritor admite sua falha como aditiva no caminho habitual. A emissão que promete consolidar toda a lavratura precisa tratar essa condição explicitamente. `app/ponto/services/fechamento.py:1547-1565`.
-
-## ACEITE:
-
-Proposta de prova para a construção futura, fundamentada nos testes existentes. [nao verificado]
-
-| Prova | Resultado exigido | Teste de partida | [nao verificado]
-|---|---|---|
-| Gravado atrasado em janeiro | TXT sai com os elegíveis, apesar do alarme | `app/folha/tests/test_porta_do_export.py:59` |
-| Primeira entrega | Rubricas emitidas conferem com o gravado da pessoa | `app/ponto/tests/test_o48_fechamento_lido.py:129` |
-| Divergência real em uma pessoa | Pessoa aparece pelo nome e os demais elegíveis saem | `app/folha/tests/test_he_retem_so_o_colab.py:172-221` |
-| Aprovação | Carimbo sobre a conta consolidada, respeitando as travas vigentes | `app/folha/tests/test_o48_passo3_ranking_le_online.py:132` |
-| Falha no meio da emissão | Zero arquivo novo e zero alteração financeira parcial | `app/ponto/tests/test_dia_pago_soma.py`, `app/folha/views.py:257-300` |
-| Correção depois do TXT | Pauta DP contém os dois números corretos | `app/ponto/tests/test_razao_sobra_fechamento.py:162-183` |
-| Carimbo antigo ou medida incompleta | Veredito coerente e justificativa preservada | `app/folha/tests/test_porta_sem_beco_item2.py:101-138` |
-| Setembro protegido | Hash do acervo anterior e registros financeiros iguais | `app/ponto/services/fechamento.py:779-814` |
-
-**Medida de tempo.** A porta inteira levou 373 segundos na empresa 3 e 210 segundos na empresa 4, segundo o dado fornecido. A repetição integral em A acrescentaria aproximadamente outra duração dessa ordem, caso se repetisse o custo observado. O custo incremental efetivo [nao verificado].
-
-O clique tem uma restrição já documentada de 30 segundos. C precisa aproveitar a derivação que já realiza e medir separadamente a persistência, a espera das travas e o tempo total. `app/folha/porta_export.py:1448-1454`.
-
-## TABELA:
-
-### Candidato × consumidor
-
-As células descrevem o efeito previsto de cada desenho. Nenhum candidato foi executado.
-
-| Consumidor | A | B | C |
-|---|---|---|---|
-| **Pauta DP**, DINHEIRO item 2 | Usa o gravado da última medida. Pode atrasar entre medida e emissão. | Pode usar número anterior ao TXT. | Primeira correção parte da conta consolidada na emissão. |
-| **Aprovar em lote** | Carimba o mensal regravado pelo job, sujeito a alterações posteriores. | Carimba o mensal que já existia. | Carimba a conta consolidada, respeitando `travas_aprovacao`. |
-| **Vigia do TXT vigente** | Pode detectar diferença ocorrida após a medida. | Pode alarmar logo após a geração. | Deve conferir a fotografia recém-entregue com o mesmo universo consolidado. |
-| **Veredito do selo** | Conserva a soma atual após nova medição. | Exige revisão da composição impeditiva. | Exige revisão da composição impeditiva e prova da escrita. |
-| **PODE-EMITIR** | Espera regravação e medida verde. | Pode liberar com gravado atrasado. | Libera a emissão cuja conta pode ser consolidada integralmente. | [nao verificado]
-| **Recusa crítica do ESTADO** | Continua registrando tentativas divergentes. | Defasagem isolada deixa de provocar recusa crítica. | Registra falha efetiva de medida ou entrega, preservando a evidência das retenções. |
-| **Carimbo** | Conserva o contador atual após a cura. | Separa alarme de falha impeditiva. | Registra a evidência da emissão e a defasagem encontrada. |
-| **Placar** | Continua indicando a diferença residual. | Continua indicando a defasagem. | Mostra a diferença antes da emissão e o resultado posterior. |
-| **Gate de cobrança** | Item 3 continua exigindo zero. | Continua vermelho enquanto houver defasagem. | Pode continuar vermelho por pessoas fora da emissão ou por outra empresa. |
-| **Alcance** | Competência inteira, salvo recorte explícito. | Leitura da competência inteira. | Escrita circunscrita à empresa e competência do clique. |
-| **Escritor** | Executado durante o job de medição. | Sem escrita financeira adicional. | Executado como parte da entrega humana. |
-
-Autoridades da tabela:
-
-- Aviso DP e aprovação, `app/ponto/services/fechamento.py:619-629`, `:1635-1646`, `app/chamados/services/passivo_validado.py:168-215`.
-- Vigia, `app/folha/export.py:743-795`, `app/folha/services/vigia_txt.py:231-244`. O coletor está encadeado em `app/config/crons.py:1734-1776`.
-- Selo e PODE-EMITIR, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:373-399`, `app/docs/RELATO.md:21-24`, `app/docs/CORTES.md:1216`.
-- Recusa crítica, `app/folha/porta_export.py:1073-1084`, `:1257-1284`, `bin/recusa_estado.py:60-75`.
-- Placar e cobrança, `bin/placar_code.sh:330-332`, `app/core/gate_cobranca.py:76-77`.
-
-**O gate de cobrança ainda tem a função e os testes.** A busca na cópia encontrou o comentário que remete a `bin/gate_cobranca.sh`, porém nenhum coletor correspondente vivo. Execução atual do gate [nao verificado]. `app/core/gate_cobranca.py:95-96`, `app/core/tests/test_gate_cobranca.py:69-75`.
-
-### O que o escritor leva junto
-
-| Componente | Evidência |
-|---|---|
-| Mensal, campos derivados e carimbo `derivado_em` | `app/ponto/services/fechamento.py:1398-1448` |
-| `DiaPago` versão motor, régua por dia e evento de origem | `app/ponto/services/fechamento.py:1463-1500` |
-| `DiaPago` versão oráculo | `app/ponto/services/fechamento.py:1527-1546` |
-| Substituição das linhas diárias da versão lavrada | `app/ponto/services/dia_pago.py:367-395` |
-| Pauta DP automática quando o escopo já tem TXT e sofre movimento | `app/ponto/services/fechamento.py:1200-1208`, `:1561-1572` |
-
-Na competência aberta, a projeção recebe `derivado_em` e o dia pago registra a origem da lavratura. A pauta automática do caminho exportado depende de `_exportadas`. A trilha adicional da emissão já existe sob `export_txt`, ligada ao arquivo registrado. `app/ponto/services/fechamento.py:1398-1448`, `:1493-1500`, `app/folha/views.py:282-301`.
-
-O escritor usa tanto `save()` quanto `update()`. A lista completa dos efeitos indiretos por sinais e respectivos consumidores [nao verificado]. `app/ponto/services/fechamento.py:1399-1419`.
-
-### Travas e falha parcial
-
-- **A:** a medição pode falhar depois que colaboradores anteriores já foram regravados, pois o escritor usa transação por colaborador. `app/ponto/services/fechamento.py:1114-1120`, `:1573-1580`.
-- **B:** conserva o fluxo de medição em segundo plano, com a composição do resultado alterada. `app/folha/porta_export.py:1257-1284`, `:1448-1462`.
-- **C:** deve aproveitar a trava Empresa → Colaborador já existente, envolver mensal, dia pago, aprovação e registro do TXT no mesmo compromisso transacional e propagar as falhas. A trava de entrega está no clique, mas a sua cobertura sobre todos os escritores concorrentes em competências abertas ainda precisa ser provada. `app/folha/export.py:599-620`, `app/folha/views.py:162-175`, `app/ponto/services/fechamento.py:682`, `:1573-1578`.
-
-## RECOMENDADO:
-
-**C. Consolidar a conta da primeira emissão pelo escritor existente.**
-
-A sustentação está na L-113, na L-095 e no DINHEIRO item 3. A folha é online, o TXT é fotografia e o dinheiro possui autoridade de lavratura. `app/docs/LEIS.md:115`, `:160-161`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:25-43`.
-
-O desenho tem cinco condições.
-
-1. A comparação atual entre conta e gravado continua servindo como alarme de projeção atrasada.
-2. A classificação recebe a conta atual e as testemunhas reais referentes à empresa e competência que serão emitidas.
-3. O escritor persiste a derivação usada pelos elegíveis, incluindo sua lavratura diária. O montador usa o mesmo resultado.
-4. A aprovação segue os critérios existentes, com os turnos abertos da lavratura consolidada.
-5. A validação do arquivo, a escrita financeira, a aprovação e o registro da entrega têm sucesso conjunto.
-
-Essas condições decorrem de `app/relatorios/cartao_pela_celula.py:244-268`, `app/folha/export.py:879-967`, `app/folha/views.py:203-301` e `app/ponto/services/fechamento.py:1385-1576`.
-
-### O nome de quem diverge
-
-A lista já existe em dois lugares.
-
-- O comando guarda `fora[colab.pk] = dif`. A opção `--ids` imprime o colaborador, a rubrica e os dois números. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:23`, `:68-76`.
-- As testemunhas próprias guardam listas com ID, campo, valores e, quando aplicável, dia. `app/folha/porta_export.py:554-591`.
-
-A porta atualmente extrai apenas o escalar do comando. A apresentação pode aproveitar os IDs das evidências e os nomes que `classificar_export` já retorna para a prévia. `app/folha/porta_export.py:693-698`, `app/folha/export.py:953-967`, `app/folha/views.py:432-447`.
-
-### O que passa a ser divergência real
-
-Para o TXT, a divergência real é a contradição entre a conta destinada à emissão e uma testemunha pertinente àquela pessoa.
-
-- Tela × PDF.
-- Topo × soma da coluna.
-- Colaborador ainda dependente do builder.
-- Minuto ocupado em duas rubricas.
-- Diferença efetiva entre a rubrica do cartão e a rubrica destinada ao arquivo.
-
-Essas perguntas já possuem implementação em `app/folha/porta_export.py:532-591` e `app/relatorios/cartao_pela_celula.py:244-268`. A chave histórica `calendario_x_espelho` permanece vazia por migração do leitor para a lavratura. `app/folha/porta_export.py:635-648`.
-
-A comparação monetária preserva as tolerâncias existentes e a composição da rubrica 8069. O segundo lado precisa corresponder à conta destinada à emissão. Comparar duas vezes o mesmo objeto, sem preservar as testemunhas independentes, produziria zero por construção. `app/relatorios/cartao_pela_celula.py:210-268`.
-
-A classificação continua sendo a autoridade que decide a entrada e publica os motivos. Já existe o precedente de HE retida individualmente. O mesmo mecanismo de lista deve receber a evidência estrutural individual, mediante emenda do corte. `app/folha/export.py:879-894`, `:1100-1153`.
-
-### Carimbo e selo no desenho C
-
-Proponho conservar duas informações no próprio resultado da medição.
-
-- `cartao_x_txt`, com o significado diagnóstico atual de diferença entre conta e projeção.
-- `falhas`, com significado impeditivo referente ao universo que efetivamente será publicado. [nao verificado]
-
-A identidade `falhas = proprias + competencia` continua obrigatória. A igualdade atual entre `falhas_da_competencia` e o contador diagnóstico precisa ser emendada, porque a diferença de projeção de outra empresa deixa de ser impeditiva. O selo e a porta precisam ler a mesma composição nova. `app/folha/porta_export.py:713-780`, `:1237-1255`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:373-399`.
-
-Os carimbos antigos conservam seu significado original. Uma medição nova, identificada inequivocamente como tal, publica o resultado com a nova composição. Existe precedente de reconhecimento de composição antiga em `app/folha/porta_export.py:1356-1405`.
-
-### Limite da garantia ao DP
-
-C resolve a igualdade no instante da primeira entrega. Depois dela, uma correção autorizada pode alterar o gravado. A Pauta DP automática compara o gravado imediatamente anterior com o posterior, enquanto o vigia continua comparando contra o arquivo vigente. A segunda correção, antes de uma reexportação, já pode ter como lado anterior o gravado da primeira correção. Essa distinção existe hoje. `app/ponto/services/fechamento.py:619-629`, `app/chamados/services/passivo_validado.py:189-215`, `app/folha/export.py:743-795`.
-
-**A** compromete a medição com escrita de competência inteira e ainda deixa uma distância temporal até o clique. **B** preserva a possibilidade de aprovação de número atrasado. C enfrenta diretamente o defeito no momento em que ele se torna relevante para os consumidores. `app/folha/porta_export.py:693-780`, `app/folha/views.py:235-260`.
-
-## EMENDA:
-
-| Corte | A | B | C recomendado |
-|---|---|---|---|
-| **O1 COERENCIA-PORTAO, item 4** | Conserva a recusa global após tentar curar. | Altera o significado de `cartao_x_txt > 0`. | A recusa estrutural passa a reter a pessoa identificada; falha de medição continua impedindo em
-
-[truncado em 20000 de 26277 caracteres]
-
-_6543 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
