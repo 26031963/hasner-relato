@@ -1,7 +1,68 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 23:51** · publicado em **21/12/2026 23:51** (UTC-3)
+> Ultima resposta processada: **21/12/2026 23:51** · publicado em **21/12/2026 23:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 23:51 · sessao 91dc8d2b0dab · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: registrar a ressalva de cobertura do DIFF e seguir ao opus final | onde: app/ponto/management/commands/diff_calculador.py:273
+
+**1. Núcleo e catracas — aprovado.**
+
+O ramo dos pares exige o terceiro elemento preenchido e usa exclusivamente `str(_dia_do_par)` para agrupar a jornada. A data civil permanece no contador `brutas` e no ramo por sequência. (`app/ponto/calculador/nucleo.py:112-120`, `:220`)
+
+A baixa das catracas é honesta. Sai uma ocorrência J e uma ocorrência B1, permanecendo a função no B1. Os mecanismos de comparação exata continuam intactos. (`app/ponto/tests/test_contract_no_batida_date.py:254`, `:430`; `app/core/tests/test_medida_turno_do_par.py:273`, `:547-553`)
+
+**2. Chamadores e destino da recusa — aprovado, com ressalva.**
+
+| Chamador | Comportamento |
+|---|---|
+| `fechamento.py:1500-1546` | Recusa registrada com colaborador, competência e motivo. Incrementa contador próprio. O savepoint preserva o mensal e a lavratura motor. |
+| `diff_calculador.py:448-460` | A exceção, quando levantada, escapa do comando. A chamada está fora do `try` encerrado na linha 348. |
+| `alimentacao.py:524,528` | Soma os pares integrais e a base da HE após a guarda de cobertura. |
+| `e6_oraculo.py:163` | Usa o ramo por sequência. |
+| `periodo.py:350` | Usa segmentos com dia explícito, no caminho de ensaio documentado em `periodo.py:537-542`. |
+
+**Fila 1 — alcance da guarda no DIFF.** Existe um caminho anterior à guarda que exclui períodos normais sem dia recuperável e constrói `_resultado_medida` com os períodos restantes. Assim, a guarda pode receber cobertura aparentemente completa enquanto a comparação é parcial. A perda é declarada pelos contadores `periodos_motor_sem_dia` e `minutos_trabalhados_motor_sem_dia`, impressos no resumo. Trata-se de comportamento preexistente, inclusive coberto por teste. (`app/ponto/management/commands/diff_calculador.py:267-299`, `:586`; `app/ponto/tests/test_instrumentos_dia_do_turno.py:150-167`)
+
+**3. Restaurações e dívida — aprovado.**
+
+Os três arquivos estão ausentes do diff ORIGEM..entrega fornecido em x_1. A identidade byte a byte foi declarada em x_2. A comparação independente dos blobs está [nao verificado], pois a cópia disponível não contém o repositório Git.
+
+A dívida nomeada corresponde aos sítios existentes:
+
+- Lavratura com atribuição civil residual (`app/ponto/services/dia_pago.py:132`).
+- Testemunhas de soma diária e teto de HE dependentes dessa atribuição (`app/folha/porta_export.py:108`, `:346`).
+- Adesão pela primeira batida apurável em data civil (`app/ponto/services/cartorio.py:1435-1437`).
+- Ramo por sequência e crédito parcial (`app/ponto/calculador/nucleo.py:220`; `app/ponto/services/credito_parcial.py:73`).
+
+**4. Testes e mutantes — aprovado.** [nao verificado]
+
+- `test_calculador_regras.py:171-190` — acrescenta o dia às fixtures, preservando as asserções.
+- `test_feriado_um_juiz.py:917-938` — acrescenta o contador vazio à fixture, preservando as três combinações e respectivas asserções.
+- `test_e6_oraculo_julga_impar.py:151-214` — substitui a antiga aceitação de entrada incompleta pela recusa exigida em D3. Preserva os controles de 667 minutos, 60 de pausa e jornada aberta.
+
+O placar x_4 coincide com as falhas esperadas:
+
+| Mutante | Falhas | Motivo |
+|---|---:|---|
+| Civil | 2 | Dia do plantão e dia ímpar incorretos (`test_e6_oraculo_julga_impar.py:151`, `:207`) |
+| Sem dia | 2 | Ausência da recusa esperada (`:172`, `:182`) |
+| Alimentação | 1 | Ausência de `RecusaDeProcedencia` (`:188`) |
+
+Os nomes das falhas conferem. Tracebacks individuais [nao verificado]. Os anexos registram 1.026 testes verdes no recorte e 21.158 na volta inteira. [nao verificado]
+
+**5. Dinheiro, exportada e silêncio — nenhum bloqueador demonstrado.**
+
+O motor atribui o dia antes de inserir o período nas listas normal e FT. A composição das fatias preserva as identidades e mescla os mapas. Não localizei produtor real de período sem dia nesse caminho. (`app/ponto/motor_calculo_v2.py:2744-2778`, `:3011`; `app/ponto/services/fechamento.py:421-438`)
+
+Um contraexemplo condicional adicional seria o DIFF receber dois períodos, perder o dia de um deles e comparar somente o outro. A limitação é contabilizada, conforme o achado da fila 1. Ocorrência real [nao verificado]. (`app/ponto/management/commands/diff_calculador.py:267-299`, `:586`)
+
+A recusa do oráculo deixa de certificar a lavra completa e registra o motivo. Havendo lavra anterior do oráculo, ela pode permanecer desatualizada com a falha declarada. (`app/ponto/services/fechamento.py:1505-1555`; `app/ponto/services/dia_pago.py:394`)
+
+Impacto efetivo em dinheiro, competência exportada ou dados de produção [nao verificado].
+
+**Juízo final:** nenhum achado satisfaz o critério de bloqueio demonstrado pelo PRINCÍPIO. A ressalva fica na fila, conforme o tratamento do saldo previsto em `CLAUDE.md:163-171`.
 
 ## 21/12 23:51 · sessao c8d2a8c9dede · O121 · construtor · origem=Code
 
@@ -3569,21 +3630,4 @@ O corte x_1 pode substituir a parada anterior do x_3 dentro de seu escopo. Perma
 
 A íntegra do commit `220d058f6` e os números de impacto informados no x_1 não puderam ser confirmados independentemente nesta cópia [nao verificado].
 
-## 21/12 22:17 · sessao 24267f8c0328 · O121 · construtor · origem=Code
-
-RESUMO: vermelho | proximo: Code executa RED de origem, selos de banco e mutantes | onde: app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:121
-
-**Entrega parcial construída.** [r.md com o recorte e 17 diffs isolados](/tmp/tmp.afQVPCHsKI/r.md).
-
-- Validação avulsa de horário pelo Resolver, incluindo oferta, materialização, célula e mensal. `app/ponto/services/veredito_celula.py:249`
-- Feriado vira dia de trabalho, com oferta e escrita submetidas aos três fechos. `app/ponto/portas/celula.py:663`
-- RED local reproduziu a recusa antiga. Após a cura, 65 testes sem banco passaram, além de 16 testes adicionais. `app/ponto/tests/test_resolver_f1a.py:460`
-- Os mutantes locais de K6, oferta, fechos, lote, julgamento, mensal e retrato falharam pelas asserções esperadas. `r.md:49`
-
-**Pendências.** Central, demais ações do Resolver, folga genérica, calendário, vínculo, revisão de par relâmpago e cobrança humana. A execução do caso de origem com banco, os mutantes restantes e a conferência dos 959 dias permanecem [nao verificado].
-
-Troca e permuta, assim como a autorização histórica do Plano de Folgas, seguem fora da migração desta entrega. `app/ponto/portas/celula.py:840`, `app/ponto/portas/celula.py:1135`, `app/escala/folgas.py:393`
-
-LEI-AKITA: juizes novos=0, padrao=Single Writer Principle. `app/ponto/services/fechamento.py:2007`
-
-_6321 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6322 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

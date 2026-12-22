@@ -596,6 +596,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `RESPOSTAS-DA-MANHA-2112-0745` (aval de obra de 21/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `CENSO-420-JA-2112-0750` (aval de obra de 21/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `TOLERANCIA-INTRA-10-2112-2345` (aval de 21/12, emenda a L-031 (complemento); sem L-NNN nova pela L-117)
+- `PORTA-11-REPETE-EM-22-2112-2349` (aval de 21/12, ordem operacional da porta da comp 11; sem lei nova)
 
 ## CORTES que viraram lei
 
