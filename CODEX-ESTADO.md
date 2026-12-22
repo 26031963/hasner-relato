@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 01:57** · publicado em **22/12/2026 01:58** (UTC-3)
+> Ultima resposta processada: **22/12/2026 01:59** · publicado em **22/12/2026 01:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 01:59 · sessao 9bcf9a0a8ace · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: verde | proximo: retirar as duas guardas de cauda e ajustar o teste antes do portao (4) | onde: app/ponto/motor_calculo_v2.py:1167-1168
+
+1. **Sim, contradiz x_1.** O item (1) autoriza toda pausa por duração batida e descontada. O item (2) não exclui cauda. Pelo dado de x_7, a exclusão deixaria col255 com 29,28 minutos indevidos, reduzindo o alcance para 8 pessoas e 57 dias, descumprindo o PRONTO. Retirá-la restaura o alcance original do `!`. `app/docs/CORTES.md:951-955,962`, `x_7_correcao_da_cauda.md:4`.
+
+2. **Sim, a conta é 20 minutos.** A saída efetiva inclui a cauda, `_liq` mede o par integral e `intra_real` é subtraída antes de gravar `minutos_trabalhados`. `app/ponto/motor_calculo_v2.py:2013-2015,3187-3231`.
+
+   - Previsto líquido = 720 − 60 = 660.
+   - Trabalhado líquido = 700 − 60 = 640.
+   - Teto = 660 − 640 = **20 minutos**. `app/docs/LEIS.md:82,113,117`.
+
+   Nenhuma geometria elegível produz perdão indevido por causa da cauda. O déficit legal é a obrigação contratual líquida menos o trabalho real líquido, inclusive a cauda. A lei de 01/10 determina expressamente essa base. `app/docs/PROMPTS.md:14`, `app/ponto/motor_calculo_v2.py:1388-1406`.
+
+   O teste existente dessa geometria exige 40 minutos e dedução zero. Deve passar a exigir 20 minutos e dedução 60. `app/ponto/tests/test_teto_pausa_batida.py:351-356`.
+
+3. **Sim, basta a guarda `intra_descontada > 0`**, considerando os quatro dias com pausa batida zero informados em x_7. O campo nasce zerado e recebe a soma da pausa descontada. A pré-assinalação também possui guarda própria de exclusão. `app/ponto/motor_calculo_v2.py:263-267,1162-1166,3217-3218,3674-3675`. Os carimbos individuais dos quatro dias estão [nao verificado].
+
+4. **Cabe na mesma volta, sem texto novo do Ronald.** A LEI-AKITA 6 manda curar o bug provado no caminho. A LEI-AKITA 9 exige o alcance literal do aval, e o PRINCIPIO bloqueia PRONTO descumprido. `CLAUDE.md:24-25,31-32,162-165`. A correção antecede o portão (4), cuja execução está [nao verificado]. Se o DIFF ultrapassar o universo autorizado, vale a parada sem segunda volta. `app/docs/CORTES.md:957,961`.
 
 ## 22/12 01:57 · sessao 9556e6933e65 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -2518,81 +2538,4 @@ A guarda dupla está selada em `app/ponto/tests/test_dia_batida_leitores_c4.py:1
 
 Conflitos, leitores atuais, casos e sugestões para a sonda foram encaminhados ao agente principal. Impacto produtivo e registro histórico de tentativas administrativas [nao verificado]. Nenhum arquivo alterado.
 
-## 22/12 00:48 · sessao 3b55f9205e82 · O121 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar o recorte, RED e mutantes da t8 | onde: app/ponto/services/fechamento.py:2007
-
-[**r.md completo**](</tmp/tmp.Uc0GtaaoCu/r.md>), com a tabela D17, o comando do recorte e os 18 mutantes M59–M76 em diffs isolados.
-
-## Entrega
-
-- A composição existente conserva a passagem da O44 em competência trancada sem TXT. A F6 anterior permanece aplicável. `app/ponto/services/fechamento.py:2007`, `app/chamados/services/materializacao.py:921`.
-- Migradas as portas de aprovação avulsa de justificativa e materialização de saída retroativa, incluindo oferta, escrita, célula e mensal. `app/ponto/views.py:1678`, `app/ponto/views.py:3375`, `app/ponto/services/justificativa.py:344`.
-- Corrigidos os dublês da D19, a leitura em lote das folgas e a fixture C13. `app/ponto/tests/test_resolver_f1a_grade.py:171`, `app/chamados/tests/test_e4_backfill_porta_c3.py:561`, `app/escala/folgas.py:118`, `app/ponto/tests/test_revisar_par_relampago.py:40`.
-
-O recorte local sem banco passou **188 testes**. O RED da validação em competência trancada sem TXT foi observado antes da cura. `app/ponto/tests/test_resolver_f1a.py:348`.
-
-Suite ORM, certificação RED-CERTO e Opus [nao verificado]. [nao verificado]
-
-## D17 — comparação com a base 7051de2c0
-
-| Porta | Trancada sem TXT, base → t8 | Trancada com TXT, base → t8 | TXT sem tranca, base → t8 |
-|---|---|---|---|
-| Validação/materialização | Toque permitido → permitido, preservada F6 | K6/F6 nos ramos guardados → recusa humana com motivo | K6/F6 nos ramos guardados → ato avulso autorizado. `app/chamados/services/materializacao.py:921` |
-| Declaração de folga | Declara e relavra → permitido | Foto escrita, célula protegida → recusa | Foto escrita, célula protegida → relavra avulsa. `app/ponto/services/declarar_dia.py:109` |
-| Calendário de folga | Escolha e relavra → permitido | Foto escrita, célula protegida → recusa | Foto escrita, célula protegida → relavra. `app/escala/folgas.py:143` |
-| Feriado vira trabalho | Edição permitida → permitida | K9 recusa → recusa com motivo | K9 recusa → edição e relavra. `app/ponto/portas/celula.py:767` |
-| Cartório | Toque permitido → permitido | Guardas K6/K9 → recusa humana | Guardas K6/K9 → relavra humana. `app/ponto/services/cartorio.py:1107` |
-| Regeneração | Permitida → permitida | K9 conserva → recusa humana | K9 conserva → relavra avulsa. `app/ponto/portas/celula.py:283` |
-| Evento mensal | Evento L113 → evento legado | L113 fora da guarda → recusa da autorização nova | L113 fora da guarda → relavra e retrato no atomic. `app/ponto/services/fechamento.py:2257` |
-
-Os selos O44 permaneceram sem edição. A execução integrada deles está [nao verificado].
-
-## D19 e D21
-
-O trace do backfill revelou primeiro a importação de `NAO_FECHADOS` no módulo dublado e, depois, o `TypeError` pelo argumento `ato_humano` ausente no lambda. Ambos corrigidos na fixture. `app/chamados/tests/test_e4_backfill_porta_c3.py:561`, `app/chamados/tests/test_e4_backfill_porta_c3.py:638`.
-
-A catraca de folga passou na execução estrutural local. `app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:177`.
-
-A restauração C13 ganhou o superusuário ativo e a asserção do nascimento da pauta DP. Os quatro testes ORM de x_9 após essa correção estão [nao verificado]. `app/ponto/tests/test_revisar_par_relampago.py:40`, `app/ponto/tests/test_revisar_par_relampago.py:299`.
-
-## Mutantes
-
-| Mutante | Regra retirada ou adulterada |
-|---|---|
-| M59 | Voltar a trancar sem TXT |
-| M60 | Dispensar F6 sem TXT |
-| M61 | Retirar a recusa da tranca com TXT |
-| M62 | Apagar a recusa F6 anterior |
-| M63 | Retirar o leitor de folgas da pessoa |
-| M64 | Consultar folgas por opção de calendário |
-| M65 | Apagar o veto da oferta de aprovação |
-| M66 | Retirar a autorização do POST de aprovação |
-| M67 | Oferecer saída retroativa mesmo com veto |
-| M68 | Retirar a autorização do POST de saída |
-| M69 | Pular a relavra das decisões DP |
-| M70 | Pular a relavra da célula |
-| M71 | Pular o recálculo mensal |
-| M72 | Retirar a trava de Empresa anterior à do colaborador |
-| M73 | Recolocar F6 na abertura autorizada pelo TXT |
-| M74 | Retirar a proteção do holerite |
-| M75 | Retirar GUARDA_COMPETENCIA |
-| M76 | Confundir F6 anterior com veto prévio à validação |
-
-Os diffs e as respectivas mordidas constam integralmente no [r.md](</tmp/tmp.Uc0GtaaoCu/r.md:107>).
-
-M59–M62, M69–M71 e M73–M76 produziram falhas de asserção nos ensaios locais em memória. M63–M68 e M72 aguardam execução pelo Code [nao verificado].
-
-M46–M58 conservam os sítios de aplicação. A execução deles e a correspondência exata dos diffs M1–M45 estão [nao verificado], pois os diffs numerados M1–M45 não vieram no brief.
-
-## Portas pendentes
-
-- Central, inclusive aceite avulso de folga. `app/chamados/services/acoes_disputa.py:19`.
-- Correção do vínculo. `app/colaboradores/services/vinculo.py:358`.
-- Cobrança humana. `app/chamados/services/cobrar_dia.py:41`.
-
-LEI-AKITA: origem=app/ponto/services/fechamento.py:2007, testemunha=app/folha/export.py:709, RED=app/ponto/tests/test_resolver_f1a.py:348, quem-mais-le=app/escala/folgas.py:143 e app/ponto/portas/celula.py:283, juizes novos=0, padrao=Single Writer Principle
-
-Nenhum commit, operação de banco ou deploy executado. [nao verificado]
-
-_6357 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6358 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
