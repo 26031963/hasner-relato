@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 02:07** · publicado em **22/12/2026 02:08** (UTC-3)
+> Ultima resposta processada: **22/12/2026 02:12** · publicado em **22/12/2026 02:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 02:12 · sessao 35127ec9d5c7 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: resolver a geradora nula pelo vínculo do dia | onde: app/ponto/motor_calculo_v2.py:1188
+
+### 1. Bloqueios anteriores
+
+- **Segunda releitura — curado.** O trabalhado original é guardado antes da primeira reescrita e reutilizado nas seguintes. `app/ponto/calculador/periodo.py:635-639,833`.
+- **Cauda — curado.** A exclusão foi retirada. O dia medido do col255, com dedução de 60, passa a ter teto `max(0, 720 − 60 − 683,62) = 0`. `x_4_correcao.md:4`, `app/ponto/motor_calculo_v2.py:1400`.
+- **Geradora nula — parcialmente curado.** A célula é aceita, mas ainda falta garantir a identidade do vínculo usado na dedução. `app/ponto/motor_calculo_v2.py:1181-1196`.
+
+### 2. Cauda e janela
+
+Todas as exclusões do aval continuam protegidas.
+
+| Exclusão | Guarda |
+|---|---|
+| Pausa fixa | `app/ponto/motor_calculo_v2.py:1187,1193` |
+| Sem batida descontada | `app/ponto/motor_calculo_v2.py:1164,1168,1176` |
+| Aberto | `app/ponto/motor_calculo_v2.py:1165,1174` |
+| Dois turnos | `app/ponto/motor_calculo_v2.py:1161,1171` |
+| Previsto até 240 min | `app/ponto/motor_calculo_v2.py:1161` |
+| Folga ou feriado | `app/ponto/motor_calculo_v2.py:1165,1179,1189` |
+
+**Exemplo diurno**, calculado estaticamente. Comercial 08–17, duração cadastrada de 60 minutos, janela de saída ativa sem autorização. Batidas 08:40 / 12:00 / 13:00 / 17:20.
+
+- Saída efetiva às 17:00, com 20 minutos fora da janela. `app/ponto/motor_calculo_v2.py:2017`.
+- Trabalhado = 500 − 60 = 440 minutos. `app/ponto/motor_calculo_v2.py:3650,3675,3689`.
+- Teto = 540 − 60 − (440 + 20) = **20 minutos de 8069**. `app/ponto/motor_calculo_v2.py:3692,1398-1400`.
+
+A conta segue correta. Os campos da base de HE ficam nulos nesse recorte diurno. `app/ponto/motor_calculo_v2.py:2056-2061`.
+
+### 3. Bloqueio — identidade do vínculo
+
+`self._ec` recebe diretamente o vínculo da fatia. O fechamento só preenche `_dono_do_dia` para células com geradora identificada. Na ausência de dias julgados, a fatia pode abranger toda a vigência, inclusive uma sobreposição. `app/ponto/motor_calculo_v2.py:2695`, `app/ponto/services/fechamento.py:237-241,330-332,413-418`.
+
+**Contraexemplo estático:**
+
+- Vínculo A, encerrado em 12/12, duração 90.
+- Vínculo B, ativo desde 10/12, duração 60.
+- Célula de 11/12 com geradora nula e DNA livre. O juiz escolhe B. `app/escala/alimentacao.py:297-298`.
+- Se A apurar esse dia, com cadastro 08–17 e batidas 08:30 / 12:00 / 12:40 / 17:00, o teto usará a duração de A. Resultado **0**, quando deveria ser **10**. `app/ponto/motor_calculo_v2.py:1196,1400`.
+
+O erro alcança a soma financeira do fechamento. `app/ponto/motor_calculo_v2.py:376-377`, `app/ponto/services/fechamento.py:1268`. Ocorrência nas competências medidas [nao verificado].
+
+### 4. Fila — vida útil do atributo
+
+`_trabalhado_teto_motor` sobrevive ao `deepcopy`. O `dataclasses.replace` aplicado ao próprio período perde o atributo dinâmico. Se o mesmo objeto receber novo trabalhado, o `hasattr` conserva o valor antigo. `app/ponto/motor_calculo_v2.py:207-274`, `app/ponto/calculador/periodo.py:637-639`.
+
+O recálculo mensal normal cria períodos novos. `app/ponto/motor_calculo_v2.py:2655,3178,3637`. Reaproveitamento de período relido no motor [nao verificado].
+
+### 5. Testes novos [nao verificado]
+
+Os esperados são independentes do resultado calculado.
+
+- Cauda batida, molde medido e cauda sem pausa esperam respectivamente 20, 0 e 20. `app/ponto/tests/test_teto_pausa_batida.py:355-375`.
+- Segunda releitura exige 330 nas duas passagens. `app/ponto/tests/test_teto_pausa_batida.py:189-194,264-269`.
+- Geradora nula exige 10 e geradora diferente exige 30. O primeiro teste entrega ao juiz somente um candidato, deixando o bloqueio acima descoberto. `app/ponto/tests/test_teto_pausa_batida.py:449-467`.
+
+Confirmação integrada do PRONTO de 9 pessoas e 58 dias [nao verificado].
 
 ## 22/12 02:07 · sessao f81608269de5 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2529,74 +2589,4 @@ Perguntas de lei novas nas seis ocorrências **0**. A questão distinta sobre FT
 
 Nenhum arquivo escrito ou modificado. Banco, logs e execução de testes [nao verificado]. [nao verificado]
 
-## 22/12 01:12 · sessao 1ea16a86ab24 · - · - · origem=Ronald (tmux)
-
-**Motor, lugares 13 e 14.** Ambos continuam inscritos como J em `app/ponto/tests/test_contract_no_batida_date.py:307-310`. A segunda ocorrência de `entrada_local.date()`, em `motor_calculo_v2.py:2736`, está classificada P, assim como `_prev_fim.date()` em `:2737`.
-
-### Lugar 13 — fallback de `calcular_mes`, :2728
-
-- Hoje determina o dia da jornada quando a entrada falta no mapa. Atribui por data civil. Alimenta corte da competência, FT, apuração do período, faltas, DSR, pontualidade e mapa final. `app/ponto/motor_calculo_v2.py:2728,2778-2810,2935-2969,3076-3077`.
-- O mapa nasce antes da montagem dos períodos e guarda somente batidas gravadas E, por instante. A ata pode reconhecer outros papéis, conforme L-087. `app/ponto/motor_calculo_v2.py:988-999,2664-2674`, `app/docs/LEIS.md:121`.
-- O juiz público fornece todas as PKs vivas do recorte, inclusive marcas sem turno reclamante, às quais ele próprio atribui o dia físico. Usa histórico, papéis da ata e segmentos por dono. `app/ponto/turnos.py:1905,1923-1961,3027-3054,3105-3114,3187,3220-3232`. Isso distingue os dois casos col277, sem turno reclamante no dado antigo, de uma efetiva ausência de resposta em `dia_das_batidas`, ainda [nao verificado].
-- Período sintético ou marca cuja identidade se perdeu exige declaração de desconhecimento, preservação da integridade da apuração e lista nominal, conforme o corte. `app/docs/CORTES.md:934`, `app/docs/LEIS.md:124`.
-
-| Cadastro e batidas | Resultado pela regra |
-|---|---|
-| D 23:50–03:50, E00:02/S03:50 em D+1, inclusive E de papel gravada S | D, 228 min trabalhados, atraso 12, HE/intra zero. Noturno conforme regime. L-085/087/093, `LEIS.md:113,119,121`, corte `CORTES.md:764`. |
-| Diurno D 08–17, pausa 12–13, quatro marcas com papéis reconhecidos | D, trabalhado480, HE/atraso/antecipada/intra zero. L-031/032/087, `LEIS.md:80,82,121`. |
-| Col999 10 e 11/11, se confirmada jornada diurna independente pela ata | 10 e 11/11 respectivamente. Spans líquidos físicos aproximados 483 e 480 min pelas marcas truncadas, medida anterior 479 e 467 min. Valor final dependente de segundos, DNA e janela [nao verificado]. L-085, `LEIS.md:119`, anexo x_3. |
-| Col1105, 17/12 17:50E, 18/12 02S 02:35E 02:59S, se confirmada jornada única | D=17/12, 514 min físicos, gozo35 e suprimido25 se devido60. Demais rubricas [nao verificado]. `LEIS.md:80,119`, anexo x_3. |
-| Col277, marca suplementar sem turno reclamante | Dia da marca respondido pelo próprio juiz. Zero trabalhado sem par fechado. `turnos.py:3030-3032`, `LEIS.md:122`, anexo x_3. |
-
-**Veredito:** trocar a leitura, transportar PK e dia julgados pela entrada comum. Construção isolada, depois do portão MOTOR. Os 15 casos de dias divergentes exigem gabarito pela regra, inclusive os quatro controles col354/999. `CORTES.md:934`.
-
-### Lugar 14 — herança de `calcular_mes`, :2756
-
-- Hoje herda `_prev_dj` quando o intervalo está entre zero e seis horas, inclusive. O entorno atual exige correspondência por ambas as pontas para a cobertura do Partido e concordância dos dois juízos para reconhecer a virada de vínculo. Há exclusão do período anterior aberto. `motor_calculo_v2.py:2694-2704,2730-2772`.
-- O fechamento alimenta os dois juízos com donos e marcas da borda, oferece os papéis da ata ao ato e mescla os mapas de cada fatia. `app/ponto/services/fechamento.py:349-383,406-417,439-444`.
-- Continua confirmado o defeito estrutural descrito em x_3. O dia pode ser substituído depois da resposta do juiz. O juiz ainda tem a guarda de véspera que recusa quando existe turno anterior aberto ou encerrado na data civil anterior e os ramos de identificação de pausa descritos no laudo. `turnos.py:1283-1290,1472-1499`. O ramo efetivamente percorrido em cada caso raspado permanece [nao verificado].
-
-| Cadastro e batidas | Resultado pela regra |
-|---|---|
-| Cinco jornadas novas x_3 B.1, col922 26/10, 28/10, 16/12, col627 18/12 e col220 20/12, confirmada a independência das jornadas | Dia de cada começo, respectivamente spans medidos 970, 964, 990, 653 e 913 min. Total anterior 4.490 min. Rubricas definitivas [nao verificado]. L-085, `LEIS.md:119`. |
-| Plantão CLT 12x36 D19–07, com pausa 04:30–05:30, E19 S04:30 E05:30 S07 | D, T660, pausa60, 0025=445,71; pela CCT de vigilantes que afasta hora reduzida, 390 min noturnos. `LEIS.md:80,82,85-86,119`. |
-| Plantão CLT 12x36 D19–07, pausa 00–01, E19 S00 E01 S07 | D, T660, pausa60, 0025=411,43, sem nova jornada em D+1. `LEIS.md:80,82,85,119`. |
-| Troca efetiva de vínculo, E22 S02, E06 S11 | D=240, D+1=300, alerta de descanso de 4h. CLT art. 66, L-132, `LEIS.md:155`. |
-| Mesmo cadastro sem troca, hipótese específica do feriado regulada por RAMO2-LEI-A | D=540 min, conforme corte literal `CORTES.md:740`. |
-| E22 aberta em D, nova E03 S11 em D+1 reconhecida pela autoridade | D aberto com pergunta, D+1=480 min. L-088, `LEIS.md:122`. |
-| Plantão previsto termina no dia seguinte, que é feriado | O plantão continua no dia inicial. L-085/086, `LEIS.md:119-120`. |
-
-A borda exata de seis horas já tem destino escrito. `app/docs/PROMPTS.md:3497`, `app/docs/TICKETS.md:1206`. A medida histórica foi de zero vãos exatamente iguais a seis horas em 44.935 pares. A colisão eventual do caso particular do feriado de `CORTES.md:740` com jornada inequivocamente nova dentro de seis horas exige conferir a classe e a decisão do corte mais recente, incluindo o separador por classe escrito em `PROMPTS.md:2852` e confirmado em `CORTES.md:767`.
-
-**Veredito:** esperar o juiz corrigido e certificado. Retirar a atribuição por distância em construção própria. Os oito retornos positivos do x_3, somando 1.760 min na medida anterior, integram o RED da autoridade antes dessa retirada. `CORTES.md:934`.
-
-### Leitores e conflitos dos dois sítios
-
-- `app/ponto/services/espelho.py:54-119,367` agrupa apuração por jornada; `app/ponto/services/dia_pago.py:198-210,250-276` apropria rubricas; `app/ponto/calculador/alimentacao.py:89-97,264,560` alimenta o calculador com esse mapa.
-- O121, significado em `app/ponto/services/fechamento.py:2207-2228,2242-2263,2334-2357`, recalcula competências alcançadas pelo fato. O arquivo do motor está ausente da relação em voo do x_2.
-- LOTE e O121, significado em `app/chamados/services/materializacao.py:1503,1684-1685,1794,1808-1809`, produzem marcas usadas pelo julgamento. Sobreposição específica de hunks [nao verificado].
-- DIA jga6, texto na catraca `app/ponto/tests/test_contract_no_batida_date.py:307-310` e significado na alimentação do calculador. A coincidência efetiva de hunks está [nao verificado].
-- SELOS, dependência da fila e instrumentos. Sobreposição de código do motor pela lista x_2 inexistente.
-
-### Relação com as curas da competência 12
-
-| Sítio | Descanso após meia-noite | Pausa por duração |
-|---|---|---|
-| `:2728` | Dia atribuído alimenta `calcular_periodo` em `:2807-2809`, que chega a `_pausa_pre_assinalada:2114-2128`. Mapa por papel incompleto pode impedir reconhecimento da jornada. | Alimenta a jornada que será agrupada em `:3076-3077`, consumida pelo teto `:1334-1345`. |
-| `:2756` | É o dissenso direto entre o dia herdado no dinheiro e os turnos consultados na guarda `:2114-2128`. Ocorre nos dois RED nominados col174/474 do anexo x_7. | A atribuição muda os grupos de períodos aos quais o teto aplica previsto, trabalho e pontas. `:1150,1334-1345,3076-3077,3548,3882`. |
-
-Curas independentes, em sequência descanso → teto → motor 14, observada a precedência da entrada única e dos casos MOTOR estabelecida pelo corte. Se o descanso exigir corrigir a geometria do juiz, essa correção precisa anteceder a guarda do descanso e conservar os controles de jornadas efetivamente separadas. `CORTES.md:934,942`.
-
-RED de descanso, D19–07 com pausa batida 00–01, T660 e N411,43. RED do teto, jornada comercial por duração60, E08:30 S12 E12:40 S17, P480/T470/atraso10/intra20. O segundo preserva os valores de trabalho e noturno corrigidos pelo primeiro. `LEIS.md:80,82,85,113`. Execução [nao verificado].
-
-### Sonda
-
-A porta real mensal admite `somente_leitura=True, lavrar_dias_pagos=False, calcular_devido=True, propagar_falha=True`, com universo de `universo_da_competencia`. `app/ponto/services/fechamento.py:505-565,648-676,746-754`.
-
-`autoridade_do_periodo` e `somar_periodos(resultado, dentro=(dia,dia))` entregam a apuração diária real pelo mapa de jornada. `app/ponto/services/espelho.py:54-119,1031,1080-1081`. É necessário distinguir essa medida dos créditos, faltas e classificação FT do mensal, em `fechamento.py:1231-1269`.
-
-Uma sonda sobre a cópia atual pode medir divergências de atribuição e minutos expostos, porém os deltas financeiros atribuíveis a cada construção exigem execução posterior da respectiva versão isolada. O script pode comparar as mesmas funções reais e universos em versões sucessivas, sem reproduzir a regra. `dia_pago.lavrar` escreve e não deve ser chamada nesta sonda. `app/ponto/services/dia_pago.py:396-398`.
-
-As 31 ocorrências indecidíveis do anexo x_3 são pendências de fato documentadas, com cadastro e ata ausentes. As regras candidatas L-085, L-087, L-088, L-099, L-115 e L-132 respondem às classes após a conferência factual. `app/docs/LEIS.md:119,121-124,155,158`. Contagem contemporânea e resultado da sonda [nao verificado].
-
-_6362 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6363 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
