@@ -1,4 +1,4 @@
-# AVAIS NA MESA — 10
+# AVAIS NA MESA — 11
 
 > Gerado por `bin/gerar_avais.py` a partir de `app/docs/PENDENTES_RONALD.json`.
 > **So itens ABERTOS.** Item respondido SOME daqui na proxima geracao -- a historia dele fica
@@ -16,10 +16,11 @@
 | 8 | `SMOKE-RESOLVER-F1-COL502` | **smoke** | 2026-12-22T12:18 | Medida na sombra com a funcao real: 09/12 cria S 14:00 e E 15:00; 13/12 cria so E 14:01 (nunca 15:00). Universo da comp 12: 885 -> 1.078 dias resolvem, 0 regressao. | `smoke do Resolver OK -- 09/12 ficou com 14:00 e 15:00, 13/12 com 14:01   OU   AINDA FALHA: <o que a tela disse>` |
 | 9 | `REGRAVA-11-SEIS-PESSOAS-APLICADO-REVISE` | **!** | 2026-12-22T17:32 | **APLICADO, revise** -- GRAVADO-DA-11-OPCAO-A-2212-1720 (opcao (a)): fechamento da comp 11/2026 regravado em producao em 22/12 so para os ids 43, 282, 522, 924, 932 e 934 da empresa 2 (recalcular_fechamento, processados= | `revisado, fica   OU   volta a foto (bin/restore_o263_comp10.py com a foto da comp 11, primeiro em --dry, depois --apply)` |
 | 10 | `POUSO-REGRAVA-11-12-01-APLICADO-REVISE` | **!** | 2026-12-22T19:45 | APLICADO, revise (aval POUSO-REGRAVA-2212-1900). Regravadas em producao as comps 11, 12 e 01/2027, quatro empresas, nenhuma com TXT vigente. Comp 11: mudam 10 pessoas; HE 100 de feriado +446,4 min em 2 pessoas, atraso -3 | `` |
+| 11 | `SMOKE-TELA-DO-COLAB-NAVEGADOR-V2` | **smoke** | 2026-12-22T20:02 | Suite inteira 21.468 testes, 0 vermelhos. O passo 10 (modo aviao) e o unico com defeito provavel conhecido: o botao pode ficar preso sem rede. | `smoke da tela do colaborador OK   OU   FALHOU no passo <n>: <o que apareceu>` |
 
 ---
 
-Total no JSON: **276** · aberto **10** · respondido **106** · sem-motivo **160**.
+Total no JSON: **277** · aberto **11** · respondido **106** · sem-motivo **160**.
 
 > `sem-motivo` nao e "resolvido": e *"ninguem julgou este item"*. A ordem de 18:4x proibe
 > triar os 163 antigos, entao eles ficam ai, nomeados, em vez de serem chutados para um lado.
