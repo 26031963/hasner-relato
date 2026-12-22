@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 09:16** · publicado em **22/12/2026 09:16** (UTC-3)
+> Ultima resposta processada: **22/12/2026 09:34** · publicado em **22/12/2026 09:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 09:34 · sessao 721cafbae4fe · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar os quatro casos com Django e encaminhar ao opus | onde: app/ponto/services/fechamento.py:860
+
+- **Cura D1** aplicada. Import de `cache` deslocado para imediatamente antes do laço. Provedor preservado. `app/ponto/services/fechamento.py:860–869`.
+- Conferido o diff da obra. `cache` era a única nova dependência global da função extraída.
+- **Verde local:** quatro casos passaram, com isolamento em memória de `_hoje` devido à ausência de Django. `app/chamados/veredito_lavrado.py:90–104`.
+- **Mutante:** removido em memória o import local. Os quatro casos voltaram a falhar por `NameError` em `@cache`. `app/ponto/services/fechamento.py:866`.
+
+Diff restrito ao arquivo autorizado, uma linha removida e uma inserida. `git diff --check` passou. [nao verificado]
+
+Suite inteira e impacto em produção [nao verificado]. Certificação a cargo do Code e do opus. [nao verificado]
 
 ## 22/12 09:16 · sessao 04ba58084f38 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1145,12 +1158,4 @@ Economia efetiva de Codex e carga da VM: [nao verificado].
 - **Vermelho adicional:** o hook aceita abrir o agente, mas impede que o verificador grave decisões em `logs/<OBRA>/`. Só o verificador final pode gravar seu laudo. Bash não é julgado nessa porta, porém a definição do agente proíbe essa escrita. A sessão pode registrar a decisão recebida no handback. `bin/disjuntor.py:2697-2711,2748-2787,4167-4195`, `.claude/agents/verificador.md:2-8`, `CLAUDE.md:213-239`.
 - Preservar também a verificação final Codex nas obras de mão dupla, conforme CODEX-ASSUME. `.claude/skills/cura-e-selos/SKILL.md:54-57`.
 
-## 22/12 07:57 · sessao 692b76510824 · - · - · origem=Ronald (tmux)
-
-- A L-126 permanece atendida, com opus final independente, pouso pelo Code e APROVA-DIFF quando exigível. `app/docs/LEIS.md:149`
-- O LAÇO mantém os gatilhos por arquivo, suíte e classe, a medição de impacto e o teto de apetite. A comparação por classe cabe na leitura de laudos autorizada pelo V2. `CLAUDE.md:214-234`, `app/docs/CORTES.md:772,882-887,942`
-- A revisão das obras vivas, as sondas e demais atividades Codex fora da lista expressa do V2 continuam sujeitas às regras existentes. `app/docs/CORTES.md:942,973`, `CLAUDE.md:327-330`
-- Permanecem válidos os limites de paralelismo, carga e prioridade da bateria. `app/docs/CORTES.md:972-986`
-- A obra CUSTO-DE-COORDENACAO permanece aberta para o primeiro efeito real do item 2. `app/docs/BACKLOG.md:3001`. Efeito em produção [nao verificado].
-
-_6471 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6472 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
