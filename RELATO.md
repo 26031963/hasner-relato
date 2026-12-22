@@ -984,6 +984,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 20:59 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO dossie_import_tardio/r.rc (20:58 rc=0): pronto -- PUXA P14 -> EXCECAO-DE-IMPORT-TARDIO-VIRA-INSTRUMENTO (BACKLOG:1840, pousa em ato proprio L-105; selo com deploy.sh e do opus); menor saida pela MENOS-E-MAIS = mi7 em dois pousos pelo deploy existente (fornecedores compativeis, depois consumidores); mi7 inteira segue segurada
 - 20:59 DESPACHO P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO: corte_mi7 (particao mi7a/mi7b hunk a hunk, prova das misturas, testes e REDs por pouso) -> Codex leitura
 - 23:55 colhido O121 construtor_t6/r.rc (23:51 rc=0): nove vermelhos curados (7 cenarios, 2 catracas), nenhuma porta nova; commit 8cc12ce5a so na copia. Comp 11 x gabarito: 319 no TXT, 203 no gabarito, 142 pares iguais; divergentes 0025 75, 0200 32, 0243 71, 8069 82, 8792 22, 0284/0251/0286 10 (so no holerite); 15 linhas do gabarito sem par de nome
+- 03:23 DIA-DA-BATIDA-JUIZ-UNICO: fatos4_comp12b (sonda em prod, so leitura): nos 5 dias medidos (727 25/11; 922 15/12 e 20/12; 220 19/12; 474 17/12) a batida da hora prevista de saida, depois da meia-noite, ficou no dia seguinte: 727 26/11 00:00 (previsto 00:00), 922 16/12 07:09 e 21/12 07:05 (previsto 07:00), 220 20/12 07:00 (previsto 06:00), 474 18/12 01:00 (previsto 01:00). O turno fecha antes da hora e o dia sai furo. Hipotese, a conferir no DIFF da jgb3 (comp 12) antes de por na lista do DP: e a classe da DIA
+- 03:23 colhido SELOS-LENTOS-CENSO-300 host_cb1c/r.rc (03:22 rc=0): bateria do cb1 VERDE, 143 selos, rodada 1 sem queda, largou 02:34 com carga 2,32 e durou 2900 s; opus final das tres obras aberto sobre o digest 5e4fa4e4 (linhagem a8e245e73)
+- 03:23 colhido INTERVALO-PRE-ASSINALADO-CONTRATO fatos4_comp12/r.rc (03:22 rc=2): defeito da minha sonda (hora sem fuso do juiz lida como UTC), sem dado gravado; refeita em fatos4_comp12b
+- 03:20 colhido O121 recorte_t8/r.rc (03:20 rc=0): controle verde, RED vermelho (12 falhas e 1 erro sem a cura), 72 de 72 mutantes mortos; a t8 nao pousa sem a t9 (4 bloqueios da leitura opus, D28 a D32 no brief), que larga sozinha depois da host_cb1c
 - 03:01 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_teto1b/r.rc (03:01 rc=0): nas pistas, controle verde, RED vermelho (58 falhas e 1 erro sem a cura) e 25 de 25 mutantes mortos sobre 95890f99f; volta inteira em marcha na pista (volta_teto1b)
 - 02:13 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_teto1b/r.rc (02:12 rc=0): cauda e releitura curadas; bloqueia 1, fila 1. O bloqueio: celula sem geradora com dois vinculos sobrepostos (app/ponto/services/fechamento.py:237 nao da dono a esse dia). Medido nas comps 11 e 12, frota: 343 dias de pausa por duracao com excesso, 0 sem geradora e 0 de outro vinculo (logs/intervalo_duracao_11_0.out, 11_1, 12_0, 12_1)
 - 02:08 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_teto1b/r.rc (02:07 rc=0): cauda, geradora nula e segunda releitura curadas, commit 95890f99f na copia; no motor so o ajudante do teto (app/ponto/motor_calculo_v2.py::_pausa_duracao_para_teto). Nas pistas: controle, RED, 25 mutantes e volta (recorte_teto1b); verificador Codex do ajuste no ar; diff_teto1 reaberto sobre 95890f99f
@@ -17198,6 +17202,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**22/12 03:22:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:19bb5b3999 (484 car., na trilha privada)
 
 **22/12 03:01:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9bfa1a365a (889 car., na trilha privada)
 
