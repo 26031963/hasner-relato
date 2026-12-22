@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 05:19** · publicado em **22/12/2026 05:19** (UTC-3)
+> Ultima resposta processada: **22/12/2026 05:22** · publicado em **22/12/2026 05:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 05:22 · sessao 4922e774b8e5 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED e mutantes e completar a prova de montagem do mundo | onde: bin/tests/test_suite_impacto_host_mundo.sh:33
+
+## Cura
+
+- **D1** — O runner confere o ramo de argumentos do selo da candidata antes de passar `--volta-intermediaria`. Há uma única execução. (`bin/suite_impacto_host.sh:49`)
+- **D2** — O SHA completo vem do `r.rc` da etapa colhida no RELATO da main. A referência ao commit, quando presente na prosa, precisa concordar com o recibo. (`bin/tests/test_censo_antes_da_vaga.sh:280`)
+- **D3** — O motivo da execução integral aparece no log com o prefixo `PROVA-POR-ENTRADA`, distinto do prefixo dos recibos. (`bin/tests/test_censo_antes_da_vaga.sh:167`, `bin/suite_impacto_host.sh:72`)
+- **D4** — Mantidos 168 mutantes, oito origens, oito controles e teto de 420 s. (`bin/tests/test_censo_antes_da_vaga.sh:34`, `bin/suite_impacto_host.sh:28`)
+
+## RED antes e depois
+
+| Testemunha | Antes da cura | Depois da cura |
+|---|---|---|
+| Candidata antiga | Exit 2 do selo | Verde | [nao verificado]
+| Pouso com prosa fora da regex antiga | rc 2, SHA devolvido vazio | Verde | [nao verificado]
+| Motivo da execução integral | Ausente do log | Verde | [nao verificado]
+
+Testemunhas em `bin/tests/test_suite_impacto_host_mundo.sh:458` e `:490`, `bin/tests/test_censo_antes_da_vaga.sh:737`.
+
+O porteiro terminou com `SO_CASOS falhas=0`, rc 3.
+
+- Antes — **10,90 s** (`/tmp/tmp.w2UR0l2LnA/porteiro-base.out:41`).
+- Depois — **12,79 s** (`/tmp/tmp.w2UR0l2LnA/porteiro-depois.out:55`).
+
+A diferença de 1,89 s representa 0,45% do teto de 420 s. O custo em produção permanece [nao verificado].
+
+## Mutantes
+
+Todos abaixo produziram VERMELHO pelas respectivas testemunhas locais.
+
+| Mutante | Regra retirada |
+|---|---|
+| `mundo-candidata-antiga` | Conferência do ramo que aceita o argumento |
+| `sha-so-relato` | Aceitação do pouso pela autoridade do recibo | [nao verificado]
+| `sha-curto` | Exigência do SHA completo |
+| `sha-ausente` | Exigência do SHA presente no recibo |
+| `relato-diverge` | Concordância entre RELATO e recibo |
+| `sem-colheita` | Vínculo obrigatório com a etapa colhida |
+| `sem-motivo` | Emissão do diagnóstico |
+| `mundo-motivo` | Encaminhamento do diagnóstico pelo runner |
+
+(`bin/tests/test_censo_antes_da_vaga.sh:798`, `bin/tests/test_suite_impacto_host_mundo.sh:471`, `:506`)
+
+## Limite da execução
+
+O `bash -n` passou nos três arquivos autorizados. O caso do mundo chegou a `contrato do executor OK`, mas terminou com rc 1 porque o sandbox impediu a criação da worktree descartável em `/tmp`. (`/tmp/tmp.w2UR0l2LnA/mundo-depois.out:3`, `bin/tests/test_suite_impacto_host_mundo.sh:33`)
+
+Selo integral, pre-opus e bateria de pouso [nao verificado]. Certificação pendente pelo Code e pelo opus verificador. [nao verificado]
+
+LEI-AKITA: origem=bin/suite_impacto_host.sh:50, testemunha=bin/tests/test_censo_antes_da_vaga.sh:588, RED=bin/tests/test_censo_antes_da_vaga.sh:737, quem-mais-le=bin/tests/test_censo_antes_da_vaga.sh:351, juizes novos=0, padrao=Architecture Conformance Test (armadilha: selar a FORMA e nao o SIGNIFICADO)
+
+(`app/docs/GLOSSARIO.md:15`)
+
+Perguntas de lei: 0.
 
 ## 22/12 05:19 · sessao 203cb9fa1e21 · RESOLVER-F1 · construtor · origem=Code
 
@@ -2341,170 +2398,4 @@ O contador de irmãs ambíguas exigido pelo BACKLOG permanece com comprovação 
 
 **LAÇO por classe — não.** O bloqueio anterior era transferência indevida do elo por reúso no mesmo instante. Está fechado pela regra compartilhada e pelo RED HTTP. O vermelho observado na junção pertence à classe de vocabulário. (`app/chamados/services/materializacao.py:151`, `app/chamados/tests/test_fila_validar_lote.py:577–594`, `app/docs/RELATO.md:988`)
 
-## 22/12 04:01 · sessao e691143bdb4a · O121 · verificador · origem=Code
-
-RESUMO: vermelho | bloqueia 4 | fila 4 | proximo: t11 corrigir D33-D40 após a t10 e repetir o controle | onde: app/ponto/services/fechamento.py:2068
-
-## 6. Os 12 vermelhos do controle, primeiro
-
-O x_7 registra seis falhas de conservação do calendário, uma das listas administrativas, uma do painel do vínculo e quatro erros da grade. A execução dos 19 mutantes permanece [nao verificado].
-
-### D33 — BLOQUEIO 1. Calendário reescreve carimbo de competência fechada
-
-**Defeito do produto.**
-
-O elemento divergente é o terceiro de `foto_fechada()`, precisamente o `FechamentoMensal`. O traceback mostra uma data antes do POST e `None` depois. A origem dessa alteração está identificada.
-
-- `app/colaboradores/services/vinculo.py:516` salva o calendário do vínculo.
-- `app/escala/signals.py:138-146` dispara a invalidação do previsto.
-- `app/ponto/services/fechamento.py:2064-2068` seleciona os mensais da pessoa, protege somente a `GUARDA_COMPETENCIA` e grava `previsto_em=None`, além de `atualizado_em`.
-
-As seis falhas correspondem à tranca, ao holerite publicado e à tranca com célula editada, cada qual pelas duas opções de calendário. O x_7 não apresenta falha específica da guarda. Outros campos eventualmente alterados estão [nao verificado]. [nao verificado]
-
-**Cura para t11:** corrigir o escritor existente `invalidar_previsto` para que a invalidação decorrente desse ato respeite a composição dos três fechos e as competências efetivamente alcançadas. Conservar as linhas fechadas integralmente. Manter o teste de igualdade da fotografia em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:216`.
-
-### D34 — FILA 1. Lista administrativa esperava `admin` e recebeu `colab`
-
-**Defeito do teste.** [nao verificado]
-
-A fixture tem três marcos faltantes e responde somente ao de entrada. A tarefa dá precedência ao colaborador quando ainda há perguntas para ele responder (`app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:47-61`, `app/chamados/services/tarefa_do_dia.py:827-852`).
-
-**Cura:** construir o caso administrativo da B1 do x_3, com ausência aprovada, fato incompatível e pendência exclusivamente administrativa. Conferir a ação antes do TXT e depois dele, comparando calendário, lista e gaveta. Preservar as asserções que verificam `ato_humano=True` em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:724-734`.
-
-Trocar simplesmente a expectativa para `colab` deixaria de selar a B1, pois a autorização administrativa não transforma uma pergunta sem resposta em validação (`app/chamados/services/tarefa_do_dia.py:287-291`).
-
-### D35 — FILA 2. Painel do vínculo pergunta duas vezes à fonte
-
-**Defeito do produto.** O teste continua pertinente. [nao verificado]
-
-O vermelho mede chamadas repetidas ao calendário selecionado por mês civil. A duplicação ocorre nesta sequência.
-
-- `app/colaboradores/views.py:317-318` calcula a projeção de cada calendário.
-- `app/escala/folgas.py:127-130` chama `divergencia_foto_x_calendario`.
-- `app/escala/folgas.py:194-195` pergunta novamente ao calendário selecionado, embora o plano precise apenas das origens e das folgas manuais.
-
-**Cura:** reutilizar a leitura da foto gravada e das suas origens, sem recalcular o calendário anterior para obter esses campos. Preservar a derivação única em `datas_que_o_calendario_manda` e o selo original de uma chamada por calendário/mês (`app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:208-226`).
-
-O x_1 situa a alteração da t9 depois dessa leitura redundante. Classifico como saldo de produto da obra, com correção obrigatória para tornar a suíte verde, sem atribuir uma regressão adicional à t9. `CLAUDE.md:162-172`. [nao verificado]
-
-### D36 — FILA 3. Quatro erros da grade do Resolver
-
-**Defeito do dublê.**
-
-A fixture substitui `django.utils.timezone` por um objeto que fornece `localtime` e `make_aware`, mas omite `is_naive`. A composição agora consulta esse método (`app/chamados/tests/e3_lu3_apoio.py:45-47`, `app/ponto/services/fechamento.py:2047-2049`).
-
-**Cura:** completar o dublê de relógio com `is_naive=lambda t: t.utcoffset() is None`, seguindo o molde existente em `app/ponto/tests/test_resolver_f1a.py:75`. Manter as quatro asserções da grade e autorizar o arquivo de apoio em ARQUIVOS. O percurso real da grade está em `app/ponto/tests/test_resolver_f1a_grade.py:179-202`.
-
-## 1. Os achados da t8
-
-| Achado | Decisão sobre a origem | Contra-exemplo |
-|---|---|---|
-| B1 | **Curado na seleção da tarefa.** Ambas as listas passam `ato_humano=True` e consultam a composição por pessoa/competência. `app/folha/fora_da_folha.py:67`, `app/folha/portas_retencao.py:298`, `app/chamados/services/tarefa_do_dia.py:613-623`. | Ausência aprovada com fato em 10/11, TXT vigente e sem fechos. O TXT sozinho deixa de suprimir a extensão administrativa. `app/chamados/services/tarefa_do_dia.py:376-383`. Selo adequado pendente em D34. |
-| B2 | **Curado no rejulgamento.** A folga avulsa e o calendário alcançam os dias do mês que saiu do defeito. `app/escala/folgas.py:403-415`, `app/colaboradores/services/vinculo.py:534-538`. | Primeira folga em 08/11, com células existentes em 01 e 15/11. As duas passam pela relavra de julgamento, preservando o DNA. O controle contém os selos correspondentes em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:607-647`. |
-| B3 | **Curado no plano, ainda bloqueado na escrita.** Um dia fechado deixa de recusar todo o plano. `app/escala/folgas.py:158-172`. | Calendário alterando 10/12 fechado e janeiro aberto. Janeiro passa, mas a gravação do vínculo permite invalidar o mensal fechado. `app/colaboradores/services/vinculo.py:516`, `app/ponto/services/fechamento.py:2068`. |
-| F1 | **Curado no plantio e nas duas escritas DP.** A dispensa da F6 pertence à competência com TXT. `app/ponto/services/fechamento.py:2038-2053`. | Turno 20–21/11, comp. 11 entregue e comp. 12 aprovada sem TXT. A F6 da comp. 12 recusa. Selos em `app/ponto/tests/test_resolver_f1a.py:754-795`. A oferta DP ainda diverge, conforme D39. |
-
-As portas D31 e D22 permanecem no escopo da t10 conforme o brief informado. O resultado dessa volta está [nao verificado].
-
-## 2. Calendário dia a dia
-
-**A foto conservada participa corretamente do cálculo da fase.** A t9 reúne a foto anterior dos dias fechados com a nova dos dias abertos e pergunta novamente à juíza do vínculo (`app/escala/folgas.py:163-169`).
-
-Exemplo deduzido do código, em 12x36, com folga conservada no dia 20 e nova folga no dia 25. No dia aberto 21, a referência mais próxima é o dia 20, distância ímpar, dando trabalho. Considerando apenas a nova foto, a referência seria o dia 25, distância par, dando folga. É a própria regra de fase em `app/escala/models.py:1502-1516`.
-
-A escrita imediata da `FolgaDia` respeita `datas_foto`, e as células fechadas ficam fora de `dias`. `app/escala/folgas.py:170-172,283-298`, `app/colaboradores/services/vinculo.py:526-533`. A conservação do mensal falha pela D33.
-
-### D37 — BLOQUEIO 2. O calendário parcial deixa a foto fechada ao alcance do cron
-
-Há um caminho posterior concreto cuja execução precisa ser selada.
-
-1. Um calendário anterior contém o dia 20. O novo contém 19, 20 e 25. A competência 11 tem TXT e tranca, enquanto o dia 25 está aberto. A t9 salva o novo calendário e conserva a foto fechada (`app/escala/folgas.py:158-172`, `app/colaboradores/services/vinculo.py:515-527`).
-2. A divergência passa a registrar o dia 19 como `falta`, sem `sobra` (`app/escala/folgas.py:194-207`).
-3. O cron `lavrar_foto_folgas` seleciona essa falta consultando apenas F6. Para pessoa retida, com mensal aberto, a F6 pode passar apesar do TXT e da tranca da empresa (`app/config/crons.py:466`, `app/escala/management/commands/lavrar_foto_folgas.py:91-125`, `app/ponto/janelas.py:100-105`). O TXT carimba somente quem entra, conforme `app/folha/views.py:211-245`.
-4. O apply chama o escritor mensal sem recorte. Ele pode criar a foto recusada no dia 19 e substituir a origem da foto preservada no dia 20 (`app/escala/management/commands/lavrar_foto_folgas.py:164-170`, `app/escala/folgas.py:261,283-298`).
-
-**Cura:** levar a proteção ao escritor existente da foto automática, mantendo a guarda K9 e a natureza aditiva do cron. Selar POST parcial seguido do comando real, com igualdade integral de fotos, células e mensais fechados. O resultado dessa reprodução está [nao verificado]. A dúvida concreta sobre escrita em competência protegida bloqueia pelo `CLAUDE.md:162-167`.
-
-### D38 — BLOQUEIO 3. Dias recusados desaparecem da resposta
-
-- A troca de calendário publica recusas do plano e dos extras em JSON e HTMX (`app/colaboradores/services/vinculo.py:540-542`, `app/colaboradores/views.py:250-273`).
-- A declaração avulsa recebe os vetos dos extras, mas os incorpora apenas a `acoes`. A frase do chat lê `feitos` e `recusados`, omitindo `acoes`. O dia fechado desaparece da mensagem que o administrador recebe (`app/ponto/services/declarar_dia.py:219-225,263-277`, `app/core/views_ia.py:801`).
-- A extensão futura do calendário também filtra os dias protegidos sem devolver suas recusas ao chamador (`app/escala/folgas.py:819-826,841-846`, `app/colaboradores/services/vinculo.py:549-551`).
-
-**Cura:** propagar os `barrados` dos efeitos recusados até a resposta existente, conservando o sucesso do dia efetivamente declarado. Estender o selo de `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:669-694` ao POST real do chat, exigindo data e motivo na frase recebida. Selar igualmente a extensão futura do calendário.
-
-## 3. Alcance do rejulgamento
-
-Outra pessoa, **não**. A busca usa `colaborador_id=ec.colaborador_id`, células existentes, datas até hoje e cobertura do vínculo (`app/escala/folgas.py:403-415`).
-
-Outra competência, **sim, deliberadamente**, quando pertence ao mesmo mês civil que saiu do defeito. Novembro civil pode alcançar as competências 11 e 12. Cada dia passa pela composição e os dias tocados são agrupados para o mensal da mesma pessoa (`app/escala/folgas.py:336-345,409-430`, `app/ponto/portas/celula.py:1449-1462`).
-
-O vínculo sobreposto merece distinção: o filtro exige cobertura da data, mas não exige que a célula tenha aquele vínculo como gerador. Ocorrência concreta de rejulgamento indevido por sobreposição [nao verificado]. `app/escala/alimentacao.py:213-224,240-264`.
-
-Cron e lote não ganham a autorização dos extras pelo ramo novo. A autorização permanece no ramo `ato_humano`, enquanto a extensão automática chama a porta com seus parâmetros ordinários (`app/escala/folgas.py:382-449,585-605`, `app/ponto/portas/celula.py:251-254`). O caminho distinto do cron da foto é o bloqueio D37.
-
-## 4. Quem mais chama a composição F6
-
-A mudança de resposta concentra-se nas chamadas que pedem `conferir_f6`.
-
-- Testemunha e escritor de materialização de hora, inclusive pares (`app/chamados/services/materializacao.py:942-947,1044-1069,1714-1746`).
-- Aprovação DP com saída informada e materialização explícita da saída (`app/ponto/services/justificativa.py:380-384,754-760`).
-
-Os demais leitores continuam usando o default `False`, preservando a pergunta aos três fechos. São a tarefa, calendário e folgas, porta da célula, veredito, cartório, revisão de par e recálculo. `app/chamados/services/tarefa_do_dia.py:620`, `app/escala/folgas.py:143,409,491,823`, `app/ponto/portas/celula.py:283,767`, `app/ponto/services/veredito_celula.py:271`, `app/ponto/services/cartorio.py:1111`, `app/ponto/services/par_relampago_na_lista.py:339`, `app/ponto/services/fechamento.py:2279,2420`.
-
-A composição ainda aplica tranca e guarda considerando a presença de entrega no ato inteiro, enquanto a F6 passa a decidir por competência própria. `app/ponto/services/fechamento.py:2030-2053`.
-
-### D39 — BLOQUEIO 4. Oferta de aprovação DP diverge da escrita
-
-`painel_justificativa` chama a composição sem `conferir_f6`. O template oferece Aprovar se o resultado vier vazio. A escrita agora consulta também a F6 da competência sem TXT (`app/ponto/views.py:1678`, `app/templates/ponto/partials/painel_justificativa.html:51-62`, `app/ponto/services/justificativa.py:380-384`).
-
-Contra-exemplo: saída informada em 21/11, turno de 20/11, comp. 11 com TXT, comp. 12 aprovada sem TXT. O painel oferece Aprovar e o POST recusa.
-
-**Cura:** fazer a oferta consultar a mesma composição com a mesma condição de F6 da aprovação. Selar GET do painel e POST pela porta real. Para materialização de saída ainda desconhecida, a competência civil definitiva será conferida quando o horário for informado (`app/ponto/views.py:3350-3375`).
-
-## 5. Listas administrativas e calendário
-
-- A fonte C19 está alinhada quanto à abertura introduzida pelo TXT (`app/folha/fora_da_folha.py:67`, `app/folha/portas_retencao.py:298`, `app/colaboradores/services/calendario.py:162`).
-- O calendário só oferece `validar_hora` após consultar a testemunha com `ato_humano=True` e constatar aplicação possível (`app/colaboradores/services/calendario.py:126-132`).
-- A gaveta ainda verifica o formulário da Central pela testemunha legada, que não recebe essa autorização. A migração completa dessa oferta pertence à D22 da t10 (`app/chamados/services/tarefa_do_dia.py:1053-1069`, `app/chamados/services/fio.py:463,534-539`).
-- A oferta de calendário de folgas usa o mesmo alcance que o POST, inclusive a opção padrão. `app/colaboradores/views.py:242-248,321-327`, `app/colaboradores/services/vinculo.py:510-514`.
-- O leitor da gaveta destinado ao colaborador continua verificando especificamente `porta_app`. `app/folha/retrato_folha.py:1151-1160`.
-
-### D40 — FILA 4. Consumidor adicional da carga administrativa
-
-`fora_da_folha._carga` também é utilizada pelo comando de pautas de discordantes. A mudança de contexto chega à seleção de dias sem fio, capaz de alterar o conjunto de pautas (`app/ponto/services/pautas_dos_discordantes.py:70-95`). Esse comando é manual, conforme `app/config/crons.py:1577-1592`.
-
-Explicitar o contexto administrativo nos consumidores das listas, preservando o contrato dos consumidores de aviso conforme D30. O lavrador do retrato administrativo também consome a lista e precisa refletir a nova oferta (`app/folha/retrato_folha.py:1348-1366`). Quantas pautas efetivamente mudariam [nao verificado].
-
-## 7. Mesma classe dos bloqueios da t8?
-
-| Bloqueio atual | Mesma classe? | Comparação com o x_3 |
-|---|---|---|
-| D33 — carimbo fechado | **Não.** | B3 dizia «um dia fechado recusa o plano inteiro». Agora o plano permite a parte aberta, mas uma escrita indireta alcança a fechada. `app/ponto/services/fechamento.py:2068`. |
-| D37 — foto pelo cron | **Não.** | B3 tratava da abrangência da recusa. O novo caminho deixa a foto recusada disponível para reconciliação automática. `app/escala/management/commands/lavrar_foto_folgas.py:164-170`. |
-| D38 — recusa invisível | **Sim, quanto à classe de informação omitida.** | F3 já dizia «não diz [...] que dias extras ficaram de fora». A recusa agora nasce no escritor e perde-se na resposta do chat. `app/ponto/services/declarar_dia.py:222,263-277`. |
-| D39 — oferta versus escrita | **Sim.** | B1 dizia «dois juízes para a mesma porta». Agora a mesma composição recebe condições diferentes na oferta e na confirmação. `app/ponto/views.py:1678`, `app/ponto/services/justificativa.py:381`. |
-
-A duplicação de leitura da D35 pertence à classe de custo e reaproveitamento da fonte. A composição permanece única (`app/escala/folgas.py:43-56,127-130,195`).
-
-## 8. ENTRADA-DE-OBRA
-
-A cópia contém o texto anterior da ENTRADA-DE-OBRA em `CLAUDE.md:233-239`. As emendas referentes à dependência, ao caso de origem e ao apetite constam de `app/docs/CORTES.md:768,867,927`.
-
-**(1) Já faz ou é produção?** Existe defeito de produto. O TXT interferia na correção individual necessária ao segundo TXT, caso previsto expressamente na O121 (`app/docs/BACKLOG.md:1413`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:325-354`). O aval informa 239 colaboradores e 959 dias. Distribuição individual e impacto atual em produção [nao verificado].
-
-**(3) Cabe em saída que já existe?** Sim. A implementação cabe nas portas existentes de validação, folga, relavra e fechamento, com a composição já criada (`app/ponto/services/fechamento.py:2007`, `app/escala/folgas.py:453-503`). Uma lista ao DP pode identificar o passivo, mas a cura exige que a ação existente produza o resultado correto.
-
-**(4) Dependência de outra obra viva?** A DIA-DA-BATIDA-JUIZ-UNICO e a RESOLVER-F1 atuam nas entradas de turno e de resolução utilizadas pela O121 (`app/docs/BACKLOG.md:1936,2577`). A O199 também compartilha a entrada de aceite avulso de folga (`app/docs/BACKLOG.md:2943`). A dependência impeditiva do pouso dessas outras obras está [nao verificado]. A composição atual já permite concluir as portas delimitadas da O121 (`app/chamados/services/materializacao.py:942`, `app/ponto/services/fechamento.py:2007`).
-
-**(5) Teto proposto:** 11 voltas totais, contando a t10 como décima. O aval x_5 já indica apetite de três verificações, cuja contagem efetiva está [nao verificado]. T11 concentra as correções deste laudo, controle e RED correspondentes. Atingido o teto, aplicar a redução prevista em `app/docs/CORTES.md:927`.
-
-**Pouso parcial:** possível para portas completas e certificadas, conforme `CLAUDE.md:168-172`. O calendário parcial, no estado atual, precisa das curas D33, D37 e D38. A aprovação DP precisa da D39. O restante exige os selos verdes e a prova do caso de origem, antes do pouso. [nao verificado]
-
-**CASO-DE-ORIGEM:** empresa 2, comp. 11/2026, duas pessoas retidas no primeiro TXT, uma por hora pendente e outra por folga 6x1 indefinida → validar a hora, declarar a folga, refazer célula e mensal das duas, gerar segundo TXT com ambas, conservar o primeiro e o gravado das demais pessoas. Molde de reprodução com os códigos fictícios 102 e 103, em 20/11, em `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:299-354`. Identidades e datas individuais da sonda de produção [nao verificado].
-
----
-
-Leitura exclusivamente da cópia e dos anexos. Nenhum arquivo criado, editado ou apagado. Nenhum teste executado. A cópia não contém metadados Git acessíveis para conferir o hash, portanto a identidade do commit está [nao verificado]. [nao verificado]
-
-_6400 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6401 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
