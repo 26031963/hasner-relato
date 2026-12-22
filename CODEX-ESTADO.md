@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 12:59** · publicado em **22/12/2026 12:59** (UTC-3)
+> Ultima resposta processada: **22/12/2026 13:02** · publicado em **22/12/2026 13:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 13:02 · sessao e9db9a23c0ea · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar V3, seguir dossies e reancorar a sonda | onde: app/docs/RELATO.md:1005
+
+1. **Correções de fundo resolvidas.** O diário permite que D–H prossigam enquanto A e B esperam. A causa E condiciona corretamente a baixa à prova pela regra. As substituições, preservações e restituições dos donos anteriores são coerentes. (CLAUDE.md:191, app/docs/LEIS.md:138, app/docs/CORTES.md:813-819,878,950, app/docs/PROMPTS.md:3545,3609)
+
+2. **Números conferem.** Inclusive os 26/39 sem resposta do oráculo, a parcialidade da medida do motor e a repetição inválida das 07:32. A correção financeira dos normalizadores permanece [nao verificado]. (x_3_medida_fora.txt:1-26, app/docs/RELATO.md:1136,1179,1267)
+
+3. **Ordem viável.** D, E e C compartilham `fechamento.py`. G consulta a grade de F, mas seu piso é independente. C depende do mapa publicado pelo motor e do tratamento dos casos sem resposta. Na O121, E tem interferência direta nas guardas, D/C são candidatos pela passagem do fechamento e G/H possuem leitores das guardas abrangidas pelo censo. F não apresenta conflito direto identificado. A interseção definitiva dos arquivos da O121 está [nao verificado]. Todas compartilham a catraca. (app/ponto/services/fechamento.py:255,1279,1480, app/ponto/services/cartorio.py:1388,1437, app/chamados/services/disputa_emissao.py:1231, app/docs/CORTES.md:960, app/docs/RELATO.md:1297,11723)
+
+4. **Pronto alcançável condicionalmente.** **29 = 23 + 2 + 1 + 3.** A gd `9a3d7bc21` está documentada como aprovada em cópia, pendente de pouso e responsável pela baixa de um J. `data_de_adesao` está fora do contador. O saldo final será 3 mais eventuais J sem cura ou prova. O círculo do 20/20 continua corretamente remetido ao chat. (app/ponto/tests/test_contract_no_batida_date.py:173-344,390-409, app/docs/RELATO.md:1012,1818,1879, app/core/contratos_estruturais.py:225-231, app/docs/BACKLOG.md:2425)
+
+5. **Motor e exportada.** Nenhuma ampliação do `!`. Permanecem o portão V4, os 15 casos RED, as quatro invariantes e a proibição de tocar o gravado exportado. (app/docs/CORTES.md:878-879,950, app/docs/PROMPTS.md:3700, app/docs/LEIS.md:160-161)
+
+6. **Divergências novas de fundo: zero.** Voltam ao chat a medida e os avais específicos de A/B, a solução do círculo da VAO e eventual lei ainda necessária sobre o período sem dia conhecido. H deve preservar o contraexemplo que barrou jga6. (app/docs/RELATO.md:38,1297,1301, app/docs/BACKLOG.md:2425)
+
+**Citações:** nesta cópia, MOTOR-14-VOLTA está em `app/docs/CORTES.md:950`, a chamada em `app/ponto/motor_calculo_v2.py:2877-2878` e o pouso do último dia em `app/docs/RELATO.md:1022`.
+
+Hash, execução da sonda reancorada, conteúdo dos logs ausentes e declarações de PROCUREI, OMITI e ATALHO [nao verificado].
 
 ## 22/12 12:59 · sessao 5a5b370f4d5c · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
 
@@ -2717,17 +2737,4 @@ O x₅ comprova uma passagem integral verde dentro do teto aplicado pelo runner.
 
 Laudo em leitura estática, sem alterações. Comparação independente dos objetos Git da base e do hash informado [nao verificado].
 
-## 22/12 11:41 · sessao 23fce7d68834 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e opus | onde: bin/tests/test_juiz_novo_tem_corte.sh:86
-
-- **Cura:** `rmdir "${_tmp:?}"` — única linha alterada.
-- **RED → verde:** x_1 passou de 1 para 0 (`bin/tests/test_rm_com_guarda.sh:67`).
-- **Mutante:** retirar `:?` reproduz o RED medido antes da cura.
-- **Juiz novo:** OK, 90 autoridades (`bin/tests/test_juiz_novo_tem_corte.sh:117`).
-
-Selo integral `test_rm_com_guarda.sh` [nao verificado], pois o trecho 176–184 acessa a árvore viva.
-
-LEI-AKITA: origem=bin/tests/test_juiz_novo_tem_corte.sh:86, testemunha=bin/tests/test_rm_com_guarda.sh:65, RED=x_1, quem-mais-le=bin/tests/test_rm_com_guarda.sh:65, juizes novos=0, padrao=n/a (instrumento).
-
-_6495 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6496 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
