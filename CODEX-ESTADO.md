@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 11:54** · publicado em **22/12/2026 11:55** (UTC-3)
+> Ultima resposta processada: **22/12/2026 11:59** · publicado em **22/12/2026 11:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 11:59 · sessao 7abd936e7737 · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
+
+RESUMO: verde | proximo: roteiro Codex e sonda na vez da sombra | onde: app/ponto/services/fechamento.py:2111
+
+1. **Sim.** A V2 acrescenta INDETERMINADO e adia corretamente a atribuição de dono por dia. `app/docs/CORTES.md:1112`, `app/ponto/management/commands/e6_oraculo.py:54–57`.
+
+2. **Sim.** O juiz seleciona fechamentos com `derivado_em` nulo. A ligação é `FechamentoMensal.colaborador_id = Colaborador.pk`. A restrição de unicidade permite zero ou um fechamento por pessoa e competência. `app/ponto/services/fechamento.py:2111–2114`, `app/ponto/models.py:410–414,490`.
+
+3. **Sim.** Os argumentos selecionam janeiro de 2027 e imprimem cada ID divergente com as chaves e os valores mensais do cartão e do gravado. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:20–76`, `app/relatorios/cartao_pela_celula.py:240–268`.
+
+4. **Sim**, para cada pessoa devolvida pelo comando.
+
+   - GRAVADO VENCIDO: carimbo nulo.
+   - CONTA DIFERENTE: carimbo preenchido e divergência constatada.
+   - INDETERMINADO: fechamento indisponível ou leitura inconclusiva, com motivo registrado.
+
+   O carimbo preenchido, isoladamente, não prova frescor cronológico. `app/ponto/models.py:459–469`, `app/ponto/services/fechamento.py:2094–2114`.
+
+5. **Leitura somente.** O recálculo usa `somente_leitura=True` e o juiz apenas filtra. A saída normal contém IDs, rubricas e valores. Há uma ressalva: o caminho de erro registra `colab.nome`, mascarado na sombra pelo mecanismo existente. A máscara efetiva dessa rodada está [nao verificado]. `app/ponto/services/fechamento.py:1371–1377,1567,2172–2174`, `app/relatorios/management/commands/cartao_x_txt_divergentes.py:73–78`, `bin/sombra_mascara.py:65–67`.
+
+6. **Sem divergência de lei para esta leitura.** A lista deve voltar ao chat antes da atribuição de dono ou construção, conforme L-099 e FOLHA-ESTRATIFICA. `app/docs/LEIS.md:124`, `.claude/skills/estrutural/SKILL.md:14`, `CLAUDE.md:263–269`, `app/docs/CORTES.md:784`.
+
+O anexo 3 confirma os oito divergentes na 01 e zero na 12, por competência (`x_3_medida_sombra.txt:11–16`, `app/docs/RELATO.md:1037`, `app/docs/BACKLOG.md:1788`). Identidades, classificação efetiva e declarações do ATALHO [nao verificado].
 
 ## 22/12 11:54 · sessao e4354f0b2687 · SELOS-LENTOS-CENSO-300 · censo · origem=Code
 
@@ -2666,13 +2690,4 @@ RESUMO: verde | proximo: censo e construtor na vez do motor | onde: app/docs/BAC
 
 **Ressalva de leitura:** um explorer excedeu a dieta em `fechamento.py:1360-1529`.
 
-## 22/12 08:14 · sessao 49cb6883a875 · - · - · origem=Ronald (tmux)
-
-- **Pronto corrigido.** O contador `turnos_abertos` admite mudança sem impacto financeiro. O caso novo da comp 12 pode ser confirmado pelas guardas existentes do pareador. `x_1_aval.txt:10`, `app/ponto/services/fechamento.py:1273-1278`, `app/ponto/turnos.py:1153-1173`.
-- **Mensurável.** Comparar pessoa, dia e rubrica em memória, convertendo horas em minutos e usando o mesmo marco temporal. `app/ponto/services/fechamento.py:649-671`, `app/ponto/services/dia_pago.py:196-210`, `.claude/skills/validacao-do-calculo/SKILL.md:11-12`.
-- O DIFF mensal sozinho não demonstra o dia da mudança. A medição diária precisa capturar as rubricas sem persistir `DiaPago`. `app/ponto/services/dia_pago.py:367-397`.
-- Nenhuma divergência adicional para o chat. O resultado efetivo da comp 12 permanece [nao verificado].
-
-Ressalva de leitura. Uma janela excedeu a dieta, `app/ponto/services/fechamento.py:1360-1529`.
-
-_6479 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6480 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
