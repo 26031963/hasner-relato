@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 12:50** · publicado em **22/12/2026 12:51** (UTC-3)
+> Ultima resposta processada: **22/12/2026 12:54** · publicado em **22/12/2026 12:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 12:54 · sessao 274cc6be2af5 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: acertar o alcance do PAREI e a condicao de baixa da causa E no chat | onde: bin/hook_stop_fila1.py:1774
+
+1. **Conferência anterior.** Resolvidos os dois bloqueios originais. A substituição do OBJETIVO e do PRONTO da DIVIDA-A-ZERO agora é expressa. As preservações do MOTOR-14-VOLTA, o portão V4 e a restauração dos donos anteriores conferem. A execução da sonda reancorada permanece [nao verificado]. (CORTES.md:814-817,877-878,949; PROMPTS.md:3545,3609)
+
+2. **Números.** Conferem integralmente com o anexo 3 e o RELATO. Ressalva: o oráculo teve 26 e 39 pessoas sem resposta, respectivamente. A medida externa antecede os pousos de hoje. (RELATO.md:1173,1261,1130,1007; x_3_medida_fora.txt:2,15)
+
+3. **Ordem.** D–E–G–F–C é tecnicamente viável. D, E e C compartilham `fechamento.py`. G lê a grade de F, mas seu piso de adesão é independente. C deve consumir o mapa publicado pelo motor, respeitando os casos sem resposta. (fechamento.py:255,1960,1279,1480; cartorio.py:1388,1437) [nao verificado]
+
+   A O121 interfere diretamente nas guardas relacionadas a E. Há também conflito potencial de todas as construções na catraca, cujo teste de registro por sítio já falhou na O121. A interseção definitiva dos arquivos de produção da O121 está [nao verificado]. (RELATO.md:1242,11717,1291; test_contract_no_batida_date.py:430) [nao verificado]
+
+4. **Pronto.** A conta fecha em **29 = 23 + 3 + 3**. Alvo 6 se os três a situar ficarem fora; 5 se a gd baixar seu J. Os dois de disputa constituem causa própria. A gd está aprovada em cópia, pendente de pouso. O círculo da VAO permanece corretamente remetido ao chat. (RELATO.md:1006,1009,1873; BACKLOG.md:2425; contratos_estruturais.py:225-231) [nao verificado]
+
+5. **Motor e exportada.** Nenhum `!` novo. A, B e a entrada única exigem autorização própria. O proibido de tocar o gravado permanece, observada a L-113 para recálculo por evento já autorizado. (RELATO.md:38; CLAUDE.md:194-196; CORTES.md:786,949; LEIS.md:160)
+
+6. **Divergências de fundo:**
+
+   - O `PAREI` prescrito estaciona **toda a DIA**, inclusive D–E–G–F–C ainda pendentes. O hook reconhece o ID da obra inteira. Isso contraria a suspensão restrita a A e B. (CLAUDE.md:191; bin/hook_stop_fila1.py:1767-1784)
+   - E precisa condicionar J→P à prova de que a normalização civil preserva a decisão correta. `_so_a_data` participa da escolha da competência efetivamente recalculada. Zero diferença observada na guarda não prova ausência de efeito financeiro. (fechamento.py:2241-2277,2366-2369; CLAUDE.md:15-16,30-32)
+
+**Erros de citação:** MOTOR-14-VOLTA está em CORTES.md:949 nesta cópia. A chamada de `calcular_periodo` está em motor_calculo_v2.py:2877-2878. O último dia já consta pousado às 12:15 (RELATO.md:1016).
+
+Hash da cópia, sondas literais, PROCUREI, OMITI e ATALHO [nao verificado].
 
 ## 22/12 12:50 · sessao e7cbba78d7a8 · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
 
@@ -3299,17 +3324,4 @@ def motivo_publicavel(texto):
 
 [truncado em 20000 de 56479 caracteres]
 
-## 22/12 09:34 · sessao 721cafbae4fe · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar os quatro casos com Django e encaminhar ao opus | onde: app/ponto/services/fechamento.py:860
-
-- **Cura D1** aplicada. Import de `cache` deslocado para imediatamente antes do laço. Provedor preservado. `app/ponto/services/fechamento.py:860–869`.
-- Conferido o diff da obra. `cache` era a única nova dependência global da função extraída.
-- **Verde local:** quatro casos passaram, com isolamento em memória de `_hoje` devido à ausência de Django. `app/chamados/veredito_lavrado.py:90–104`.
-- **Mutante:** removido em memória o import local. Os quatro casos voltaram a falhar por `NameError` em `@cache`. `app/ponto/services/fechamento.py:866`.
-
-Diff restrito ao arquivo autorizado, uma linha removida e uma inserida. `git diff --check` passou. [nao verificado]
-
-Suite inteira e impacto em produção [nao verificado]. Certificação a cargo do Code e do opus. [nao verificado]
-
-_6491 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6492 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
