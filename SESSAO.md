@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 10:41:56.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (7.3 MB). Acoes na janela: **219**.
+**Medido em 22/12/2026 10:46:39.** Transcript: `315781b7-7e5c-4926-8845-89fb96cf57a6.jsonl` (7.3 MB). Acoes na janela: **222**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 10:45:50 | Bash |  | `cd /home/ronald/saas-hasner; D=DIA-DA-BATIDA-JUIZ-UNICO; U=d6cfad6169c13dd394dd8312083393c4060d7f9e; B0=56c31581f3051fb422ea11ff289fdfeb2b92692a; B=c0350d31ec817834e5c9fe1cbeb1ee1d29c82519; J=/home/ronald/wt-dia-pouso-ud5b; I=$PWD/logs/$D/inteira_ud5b; mkdir -p $I; git worktree add -q --detach $J $B && git -C $J merge --no-ff --no-commit $U > $I/merge.out 2>&1; tail -1 $I/merge.out; git -C $J stat ...` |
+| 10:45:31 | Bash | Espera única: acorda no próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 10:45:29 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/11cd8aa9-99f6-418d-800f-2bd9c8db1dfb/tasks/b42sqv4ix.output; python3 bin/rc_sem_colher.py; echo rc=$?; D=logs/DIA-DA-BATIDA-JUIZ-UNICO; for f in $D/recorte_ud5 logs/O121/medida_pronto/ensaio; do [ -f $f/r.rc ] && echo "$f: $(cut -c1-400 $f/r.rc)"; cat $f/vermelhos.txt 2>/dev/null \| head -12 \| ...` |
 | 10:41:19 | Bash |  | `cd /home/ronald/saas-hasner; C=$PWD/logs/O121/medida_pronto; E=$C/ensaio; mkdir -p $E python3 - <<'EOF' p='logs/O121/medida_pronto/'; t=open(p+'c_antigos.py').read() for a in ('aditiva=True','fechamento.motivo_que_barra_ato_humano(c, dia)'): assert t.count(a)==1,a b=t.replace('ec, a, m, aditiva=True','ec, a, m').replace('fechamento.motivo_que_barra_ato_humano(c, dia)','fechamento.competencia_tranc ...` |
 | 10:40:44 | Bash |  | `cd /home/ronald/saas-hasner; for t in c0350d31e 0b1d2ae67; do echo "$t: $(git show $t:app/ponto/services/fechamento.py \| grep -c 'def motivo_que_barra_ato_humano')"; for f in "regenerar_celulas_vinculo:app/ponto/portas/celula.py" "declarar_dia:app/ponto/services/declarar_dia.py" "gerar_foto_folgas:app/escala/folgas.py" "julgar_celula:app/ponto/services/cartorio.py" "recalcular_por_evento:app/pont ...` |
 | 10:40:32 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 25,530p logs/O121/medida_pronto/b_portas.py \| cut -c1-150` |
