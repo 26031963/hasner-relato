@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 00:27** · publicado em **22/12/2026 00:27** (UTC-3)
+> Ultima resposta processada: **22/12/2026 00:37** · publicado em **22/12/2026 00:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 00:37 · sessao 47ec2cd6f057 · - · - · origem=Ronald (tmux)
+
+Seção A enviada ao agente principal, com regras, contas, testes vivos e saldos anteriores identificados. [nao verificado]
+
+A cura tem dois RED previstos no `app/docs/BACKLOG.md:2940`. Os principais vizinhos estão protegidos pela matriz `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:232-643`, complementada pelos casos de pausa dividida, jornada curta, dois turnos, tolerância e invariantes de `app/ponto/tests/test_o280_bateria_da_lei.py`.
+
+Nenhum arquivo foi criado ou alterado. Execução dos testes [nao verificado]. [nao verificado]
+
+## 22/12 00:37 · sessao 85594e9b30fa · - · - · origem=Ronald (tmux)
+
+**B. Sítio da cura** — `app/ponto/motor_calculo_v2.py:2114-2128`. A decisão sobre a pausa pre-assinalada precisa receber a evidência do descanso batido na jornada completa antes de descontar a janela cadastrada. O escritor único permanece em `:2147-2148`.
+
+A divergência nasce porque o pareador atribui trechos distintos a dias diferentes, enquanto o motor reúne os trechos pela herança entre saída e entrada de até seis horas (`motor_calculo_v2.py:2725-2756,2772,2807-2809`). O limite de descanso inferido é três horas no motor contínuo, com exceção da pausa declarada pela ata (`turnos.py:389,1798-1801,1830-1832`; `PROMPTS.md:2852`). Troca de vínculo determina jornada nova pela L-132 (`LEIS.md:155`).
+
+**E. Uma volta e independência** — Dois arquivos são suficientes se a autoridade existente entregar a jornada completa ao escritor. Se a classificação do pareador precisar mudar, serão pelo menos três arquivos [nao verificado]. Dois RED obrigatórios, conforme `BACKLOG.md:2940`, referentes aos dias provados de col174 e col474.
+
+A cura irmã modifica o teto em `motor_calculo_v2.py:1335-1344`, em linhas distintas. Existe dependência aritmética, pois o teto lê o trabalhado. Recomenda-se curar primeiro o desconto duplicado. Nos dois casos provados a 8069 atual é zero (`x_5_contagem_comp12.txt:2`, `x_6_contagem_comp11.txt:1`). A interseção efetiva de casos das duas curas está [nao verificado].
+
+O teste noturno existente cobre a pausa fixa sem marcações (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:302-319`), e o teste de virada de vínculo protege jornadas distintas (`app/ponto/tests/test_ramo2_heranca_vao.py:424-436`). A pausa deslocada que separa dois trechos continua sem o RED específico exigido pelo aval.
 
 ## 22/12 00:27 · sessao 2ae9fcf6af8d · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -3015,112 +3035,4 @@ if erros:
 
 Sonda entregue como texto para `r.md`, respeitando a restrição de somente leitura.
 
-## 21/12 22:56 · sessao 9dd04fc0a5dc · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: verde | fila 0 | proximo: liberar borda1 para a juncao cb1 conforme o aval | onde: bin/tests/test_hook_stop_borda.sh:659-670
-
-**Bloqueia 0.** O bloqueio 1 do laudo anterior foi sanado dentro do escopo autorizado. (`CLAUDE.md:166-173`, `bin/tests/test_hook_stop_borda.sh:657-670`)
-
-**1. Morte indevida dos dois mutantes**
-
-- Atraso antes da primeira abertura deixa zero registros. Durante a primeira leitura, deixa apenas um. Ambos reprovam. (`bin/tests/test_hook_stop_borda.sh:634-639,659-661`)
-- Recibo ausente, irregular ou com conteúdo diferente das duas linhas exatas reprova. (`bin/tests/test_hook_stop_borda.sh:659-661`)
-- Recibo de outra execução ou rodada fica isolado pela pasta individual dentro de uma raiz temporária nova. (`bin/tests/test_hook_stop_borda.sh:609,675,888-896,947-956`)
-- O escritor do FIFO roda em Bash. A sonda está nos três interpretadores Python do painel. (`bin/tests/test_hook_stop_borda.sh:229-233,630-641`)
-- Cada chamada ao leitor realiza uma única abertura do BACKLOG. (`bin/hook_stop_fila1.py:203-229`)
-
-**2. Fidelidade da sonda**
-
-O evento de auditoria corresponde à chamada real de `open` sobre o caminho do BACKLOG. O recibo é gravado e fechado antes da abertura bloqueante. Isso permite registrar a segunda tentativa mesmo quando o FIFO prende o painel. (`bin/tests/test_hook_stop_borda.sh:627-641`)
-
-As duas costuras continuam retirando exclusivamente o argumento `_back`, provocando a releitura pelo juiz original. (`bin/tests/test_hook_stop_borda.sh:722-725`, `bin/hook_stop_fila1.py:370-380`)
-
-**3. Falhas concomitantes e vermelho falso**
-
-Qualquer FALHA adicional na saída do caso reprova pela comparação integral. Na execução correta do mutante preso no FIFO, as três mensagens são determinísticas, pois o painel só publica o arquivo ao terminar seus blocos. (`bin/tests/test_hook_stop_borda.sh:233-240,662-668`, `bin/handoff_sessao.sh:345-355`)
-
-O conteúdo interno de `$A/out` está [nao verificado].
-
-**4. Preservação do escopo**
-
-- 18 casos, 18 controles e 46 mutantes preservados. (`bin/tests/test_hook_stop_borda.sh:691-800`, `x_1_delta.patch:1-4`)
-- Esperas e teto de 300 segundos preservados. (`bin/tests/test_hook_stop_borda.sh:233,693-695`, `bin/suite_impacto_host.sh:18-48`)
-- O delta fornecido toca exclusivamente o executor em `test_hook_stop_borda.sh`. Os três arquivos protegidos estão fora do delta. (`x_1_delta.patch:1-4`)
-
-A comparação independente dos commits completos está [nao verificado], pois a cópia está sem metadados Git. [nao verificado]
-
-**5. Outros 44 mutantes**
-
-Os argumentos originais continuam individualmente entre aspas. Os dois novos argumentos são consumidos separadamente pelo Python. Com `handoff=0`, permanecem a substituição única, a compilação e a gravação anteriores. (`bin/tests/test_hook_stop_borda.sh:609-644,659-670`)
-
-**Provas fornecidas**
-
-| Execução | Resultado |
-|---|---|
-| Antes, com atraso | rc 0 |
-| Depois, com atraso | rc 2 |
-| Depois, sem atraso e com controle | rc 0 |
-
-(`x_4_provas.txt:1-40`, `x_5_arnes.txt:11-18`)
-
-A fila anterior dos 58 Stops com retorno ignorado segue destinada ao BACKLOG pelo aval, fora desta cura. (`bin/tests/test_hook_stop_borda.sh:60-61`, `x_3_aval.txt:8`)
-
-Entrada efetiva no cb1 e registro no RELATO [nao verificado].
-
-## 21/12 22:53 · sessao f381924f32d5 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar DESENHO e chamar opus final novo da b1 | onde: CLAUDE.md:208-210 [nao verificado]
-
-## 1. LEI — alcance do corte
-
-**O corte literal do Ronald basta.** O PRINCIPIO bloqueia dinheiro errado e regressão da volta. Ronald reconhece expressamente ambos e autoriza a exceção para a b1 `220d058f6`. A autoridade dessa decisão está na PARADA 3 e na L-117. (CLAUDE.md:162-167, CLAUDE.md:208-210, app/docs/LEIS.md:140, x_1_aval.txt:1-2)
-
-O corte tem limites:
-
-- Aceita exclusivamente o bloqueio 1 do laudo. Outro bloqueio continua sujeito ao PRINCIPIO. (x_1_aval.txt:4)
-- Substitui o item (3) de x_2 e de x_3 neste caso. A pergunta da L-093 sobre o dia misto permanece aberta no BACKLOG. (x_1_aval.txt:1, app/docs/BACKLOG.md:2943)
-- A cura exige novo `!`, RED nos dois dias provados e pouso antes do TXT da comp 12. (x_1_aval.txt:7, CLAUDE.md:189-192) [nao verificado]
-- A resposta de desenho é coerente com a L-085, que atribui a jornada ao dia de início, e com a L-031/L-032 sobre o intervalo. (app/docs/LEIS.md:80, app/docs/LEIS.md:82, app/docs/LEIS.md:119)
-
-## 2. Lista do DP — conferência dos números
-
-Os oito dias do laudo estão contemplados no item (3). (x_1_aval.txt:5, x_4_laudo_b1.md:23-24, x_4_laudo_b1.md:38-42)
-
-| Comp. | Colab | Dia | Conferência |
-|---|---|---|---|
-| 11 | col174 | 14/11 | 68,6 min de AN a menos, além de 60 min de trabalho |
-| 11 | col220 | 10/11 | Conferir |
-| 11 | col220 | 12/11 | 58,4 min de saída antecipada |
-| 11 | col820 | 03/11 | Conferir |
-| 12 | col474 | 17/12 | 60 min de trabalho a menos |
-| 12 | col727 | 25/11 | Conferir |
-| 12 | col922 | 15/12 | Conferir |
-| 12 | col220 | 19/12 | Conferir |
-
-Fontes: x_4_laudo_b1.md:23-42 e x_1_aval.txt:5.
-
-**Dois ajustes de precisão no registro:**
-
-- Os 58,4 min pertencem especificamente a 12/11. O valor de 10/11 está [nao verificado]. (x_4_laudo_b1.md:40-41)
-- A competência 12 para 25/11 é compatível com a janela de apuração de 21 a 20. O corte efetivo de cada empresa está [nao verificado]. (app/ponto/janelas.py:22-33, app/ponto/janelas.py:48-69)
-
-**Rubrica 0025 confirmada.** O export associa `adicional_noturno` a `fech.horas_noturnas`, identifica a rubrica 25 e completa o código com quatro dígitos. O cadastro efetivo da empresa em produção está [nao verificado]. (app/folha/export.py:447, app/folha/export.py:461, app/folha/export.py:849, app/folha/export.py:1154-1160)
-
-## 3. Ordem de execução
-
-A sequência é compatível com a lei viva, observadas as seguintes condições:
-
-- Registrar o DESENHO e marcar a pergunta RESPONDIDA. A linha proposta tem o formato aceito pelo B3. (.claude/skills/paradas-e-avais/SKILL.md:20-39, bin/disjuntor.py:1122-1145)
-- Inteira certificada da b1, opus final novo aprovando a árvore, pouso da b1 e REV1 pelos seus respectivos portões. (.claude/skills/cura-e-selos/SKILL.md:50-57)
-- Recálculo pelas condições vigentes de DINHEIRO. (.claude/skills/dinheiro-e-exportacao/SKILL.md:20-39)
-- Repetir a contagem pela regra, incluir dias novos na lista da comp 11, parar acima de dez pessoas e citar as duas listas no PODE-EMITIR. (x_1_aval.txt:6, x_1_aval.txt:10, app/docs/BACKLOG.md:1774)
-
-## 4. Divergência de LEI restante
-
-**Nenhuma no texto do aval.** A exceção é literal, delimitada e acompanhada de destino obrigatório para a cura. (CLAUDE.md:31-32, CLAUDE.md:208-210, x_1_aval.txt:1-10)
-
-**Encaixe técnico pendente:** atualizar o BACKLOG com a cura do motor, preservando o saldo do calculador e a pergunta da L-093. (app/docs/BACKLOG.md:2943, x_1_aval.txt:7)
-
-Os 26 pares colaborador-mês sem fechamento, a certificação efetiva da inteira, o resultado do novo opus e a contagem pós-recálculo permanecem [nao verificado].
-
-_6329 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6331 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
