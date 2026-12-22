@@ -1,7 +1,268 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 22:23** · publicado em **21/12/2026 22:27** (UTC-3)
+> Ultima resposta processada: **21/12/2026 22:38** · publicado em **21/12/2026 22:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 22:38 · sessao ad9d9a460228 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: sessao roda RED, mutantes e suite do recorte gb3 | onde: app/ponto/calculador/nucleo.py:115
+
+## 1. Entrega gb3
+
+Recorte construído sobre a BASE `779a7853c02c07c7301ed6fe1b1daab64db1a41c`, conforme o item 4 do aval DIA-GA-GB-ULTIMA-VOLTA-2112-1135.
+
+Dos 22 arquivos do gb2, **7 conservam alterações contra a ORIGEM e 15 voltaram byte a byte à ORIGEM**. A cura conservada exige o dia atribuído no ramo dos pares do núcleo e recusa a cobertura incompleta na alimentação. (`app/ponto/calculador/nucleo.py:115-120`, `app/ponto/calculador/alimentacao.py:439-442`)
+
+### D1 — Lavratura e exportação
+
+`dia_pago.py` e `porta_export.py` restaurados integralmente. A recusa na lavratura motor alcançaria o rollback do mensal, conforme a falha registrada em x_4 e a fronteira transacional existente. (`app/ponto/services/fechamento.py:1104,1449-1491`)
+
+### D4 — Cartório
+
+Aplicado o retorno à ORIGEM previsto no brief. [nao verificado]
+
+O corpo do cartório dispõe das batidas de uma janela delimitada e da grade correspondente. A grade devolve `marcos` e `dias`. A consulta de encerramento devolve motivos por data. Nenhuma dessas respostas fornece o mapa histórico por PK necessário para identificar o dia julgado da primeira batida apurável. (`app/ponto/services/cartorio.py:1339-1347,1370-1388`, `app/escala/utils.py:1144,2236`)
+
+A chamada introduzida no gb2 a `dia_das_batidas(c, None, None)` percorre o histórico apurável. O resultado fornecido em x_4 registra 225 queries diante do teto de 224. (`app/ponto/turnos.py:3052,3158-3160`, `app/ponto/tests/test_selo_chokepoint_escrita.py:291,531-534`)
+
+O cartório voltou à consulta da ORIGEM, incluindo sua dependência `Batida`. A medição de queries da entrega fica para a sessão. (`app/ponto/services/cartorio.py:1280,1435-1437`)
+
+## 2. Classificação arquivo por arquivo
+
+A identidade dos arquivos restaurados foi conferida por comparação de bytes com os blobs da ORIGEM.
+
+| Arquivo | Decisão aplicada | [nao verificado]
+|---|---|
+| `app/chamados/tests/test_e3_pos_suite_sem_banco.py:143` | ORIGEM. Fixture do cartório, D4. |
+| `app/chamados/tests/test_o66_classe_c_memoria.py:177` | ORIGEM. Fixture do cartório, D4. |
+| `app/core/tests/test_medida_turno_do_par.py:273` | D5. Conservada somente a baixa de uma ocorrência B1 do núcleo, com a prosa atualizada. |
+| `app/folha/porta_export.py:108` | ORIGEM. D1. |
+| `app/folha/tests/test_porta_do_export.py:502` | ORIGEM. Fixture da lavratura, D1. |
+| `app/ponto/calculador/alimentacao.py:441` | Conservada a guarda de cobertura, D3. |
+| `app/ponto/calculador/nucleo.py:115` | Conservada a exigência do dia atribuído, D3. |
+| `app/ponto/services/cartorio.py:1435` | ORIGEM. D4. |
+| `app/ponto/services/dia_pago.py:109` | ORIGEM. D1. |
+| `app/ponto/tests/test_ausencia_ata_dispensa.py:162` | ORIGEM. Fixture do cartório, D4. |
+| `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:141` | ORIGEM. Fixture do cartório, D4. |
+| `app/ponto/tests/test_calculador_regras.py:171` | Conservadas as duas adequações de fixture dos pares. As asserções originais foram preservadas. |
+| `app/ponto/tests/test_contract_no_batida_date.py:254` | D5. Baixa exclusiva do J do ramo dos pares e descrição precisa do J restante por sequência. |
+| `app/ponto/tests/test_dia_pago_soma.py:233` | ORIGEM. D1. |
+| `app/ponto/tests/test_e3_nb_impressao_memoria.py:201` | ORIGEM. Fixture do cartório, D4. |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:1246` | ORIGEM. Fixture do cartório, D4. |
+| `app/ponto/tests/test_e6_oraculo_julga_impar.py:172` | Conservados os REDs do núcleo e da alimentação, D3. |
+| `app/ponto/tests/test_feriado_um_juiz.py:917` | Misto. Restaurado o trecho da lavratura. Conservado exclusivamente `contadores={}` na fixture da alimentação. |
+| `app/ponto/tests/test_o116_lavratura_le_o_dia_do_motor.py:68` | ORIGEM. D1. |
+| `app/ponto/tests/test_o140_furo_lavrado.py:81` | ORIGEM. D1. |
+| `app/ponto/tests/test_pisos_adesao_f5.py:121` | ORIGEM. D4. |
+| `app/ponto/tests/test_ramo2b_c2u_export.py:22` | ORIGEM. D1. |
+
+## 3. Catracas pela função real
+
+Executadas as funções `_sitios`, `_registro`, `_diferencas` e `censo_fontes` sobre as fontes da ORIGEM, da BASE e da entrega. Conferido também `censo` diretamente na árvore entregue. (`app/ponto/tests/test_contract_no_batida_date.py:110,390,416`, `app/core/medida_turno_do_par.py:335,447`)
+
+| Medida | ORIGEM | BASE gb2 | Entrega gb3 |
+|---|---:|---:|---:|
+| J | 30 | 27 | **29** |
+| P | 83 | 83 | 83 |
+| E | 55 | 55 | 55 |
+| Pareadores | 9 | 9 | 9 |
+| Derivações de dia | 47 | 46 | 47 |
+| A1 | 6 | 6 | 6 |
+| A2 | 15 | 15 | 15 |
+| B1 | 44 | 43 | 44 |
+| B2 | 165 | 164 | 165 |
+| Ocorrências de derivação | 99 | 96 | **98** |
+| Funções na composição do juiz | 54 | 54 | 54 |
+| Arquivos no universo | 804 | 804 | 804 |
+
+Fonte dos números e critérios — `app/core/medida_turno_do_par.py:335-445`; classificação J/P/E — `app/ponto/tests/test_contract_no_batida_date.py:390-407`.
+
+A baixa J exclusiva da entrega é `_e.date()` no ramo dos pares de `minutos_do_oraculo`. O ramo por sequência conserva `tu[0].date()` como J. (`app/ponto/calculador/nucleo.py:120,220`, `app/ponto/tests/test_contract_no_batida_date.py:254`)
+
+A ocorrência B1 do núcleo passa de três para duas. A função continua compondo o contador B1, portanto o contador de derivações permanece em 47. (`app/core/tests/test_medida_turno_do_par.py:134-135,273`)
+
+Conferência estática da entrega:
+
+- Sítios sem registro e registros obsoletos: ambos vazios. (`app/ponto/tests/test_contract_no_batida_date.py:416-436`)
+- Números, critérios, identidades, ocorrências, composição e candidatos coincidem com a medição real. (`app/core/tests/test_medida_turno_do_par.py:495,521-551,619`)
+- Nenhuma medida supera a ORIGEM.
+
+## 4. Escritor e leitores
+
+| Sítio | Efeito |
+|---|---|
+| `app/ponto/motor_calculo_v2.py:3011` | Autoridade existente que publica `resultado.dia_da_jornada`. |
+| `app/ponto/calculador/alimentacao.py:95,441-442` | Detecta a ausência do dia e recusa a cobertura incompleta antes de produzir rubricas. |
+| `app/ponto/calculador/nucleo.py:115-120` | Exige e consome o dia atribuído ao par. |
+| `app/ponto/calculador/alimentacao.py:524-528` | Consome o núcleo para os pares integrais e para a base de HE. |
+| `app/ponto/services/fechamento.py:1500-1546` | A recusa do oráculo encontra o savepoint existente, contador próprio e registro do motivo. |
+| `app/ponto/management/commands/diff_calculador.py:343-350,448-461` | A chamada de `rubricas_por_dia` ocorre fora do `try` da alimentação. |
+
+**Resposta ao leitor `diff_calculador`.** A inspeção do fluxo de `handle` confirma que a exceção da guarda chega para fora do comando, com a mensagem `cobertura incompleta: sem_dia_da_jornada nos períodos do motor`. O comando interrompe a medição. A apresentação efetiva no terminal permanece [nao verificado]. (`app/ponto/management/commands/diff_calculador.py:62,343-350,439-461`, `app/ponto/calculador/alimentacao.py:442`)
+
+## 5. RED-CERTO
+
+Casos conservados do gb2:
+
+| Teste em `app/ponto/tests/test_e6_oraculo_julga_impar.py` | Resultado exigido pela regra | Motivo do RED com a produção da ORIGEM |
+|---|---|---|
+| `test_RED_sem_o_dia_de_um_segmento_declara_cobertura_incompleta` (172) | Recusar o plantão cujo segundo segmento perdeu o dia atribuído. | A ORIGEM aceita o segmento e deriva a data civil. |
+| `test_RED_a_forma_de_dois_elementos_declara_cobertura_incompleta` (182) | Recusar o par sem terceiro elemento. | A ORIGEM aceita a forma de dois elementos. |
+| `test_RED_periodo_sem_dia_impede_rubricas_parciais` (188) | O contador de cobertura incompleta impede a apuração de rubricas. | A ORIGEM permite continuar após descartar o período desconhecido. |
+| `test_RED_o_12x36_cross_meia_noite_cai_no_dia_do_TURNO` (151) | 667 minutos e 60 minutos de pausa no dia atribuído. | Caso de controle existente na ORIGEM, que mata o mutante civil. |
+| `test_MORDE_o_turno_ABERTO_tambem_respeita_o_dia_do_juiz` (207) | Marcar a jornada aberta como ímpar no dia atribuído. | Caso de controle existente na ORIGEM, que mata o mutante civil. |
+
+Os dois casos de ausência do dia substituem as antigas expectativas de aceitação das mesmas formas de entrada pela recusa exigida em D3. Os controles de jornada válida e aberta permanecem. (`app/ponto/tests/test_e6_oraculo_julga_impar.py:151-214`)
+
+Os motivos correspondem aos resultados anteriores fornecidos em x_4. RED, GREEN e mutantes desta entrega aguardam execução pela sessão **[nao verificado]**.
+
+## 6. Mutantes isolados
+
+Aplicar cada diff separadamente sobre a entrega gb3 e restaurar a entrega entre execuções.
+
+### M_nucleo_civil
+
+Troca exclusivamente a chave do par pela data civil. Devem morrer os testes das linhas 151 e 207 de `app/ponto/tests/test_e6_oraculo_julga_impar.py`.
+
+```diff
+--- a/app/ponto/calculador/nucleo.py
++++ b/app/ponto/calculador/nucleo.py
+@@ -117,7 +117,7 @@
+             _e, _s, _dia_do_par = _par[:3]
+             if _e is None:
+                 continue
+-            k = str(_dia_do_par)
++            k = str(_e.date())
+             horas[k].append(_e.strftime('%H:%M'))
+             if _s is None:
+                 impar.add(k)
+```
+
+### M_nucleo_sem_dia
+
+Retira exclusivamente a obrigatoriedade do dia. Aceita a ausência de chave, inclusive a forma de dois elementos, preservando o agrupamento pelo dia atribuído quando presente. Devem morrer os REDs das linhas 172 e 182 de `app/ponto/tests/test_e6_oraculo_julga_impar.py`, por ausência da exceção esperada.
+
+```diff
+--- a/app/ponto/calculador/nucleo.py
++++ b/app/ponto/calculador/nucleo.py
+@@ -112,9 +112,8 @@
+         brutas = collections.Counter(str(t.date()) for t in (ts or ()))
+         _ant_por_dia = {}
+         for _par in pares:
+-            if len(_par) < 3 or _par[2] is None:
+-                raise ValueError('cobertura incompleta: par sem dia_da_jornada')
+-            _e, _s, _dia_do_par = _par[:3]
++            _e, _s = _par[:2]
++            _dia_do_par = _par[2] if len(_par) >= 3 else None
+             if _e is None:
+                 continue
+             k = str(_dia_do_par)
+```
+
+### M_alimentacao
+
+Suprime a guarda de cobertura. Deve morrer `test_RED_periodo_sem_dia_impede_rubricas_parciais`, por ausência de `RecusaDeProcedencia`. (`app/ponto/tests/test_e6_oraculo_julga_impar.py:188-205`)
+
+```diff
+--- a/app/ponto/calculador/alimentacao.py
++++ b/app/ponto/calculador/alimentacao.py
+@@ -435,11 +435,6 @@
+       3. `regras.do_dia` com os dezoito insumos, cada um na sua autoridade.
+     """
+     import datetime as _d
+-
+-    from ponto.services.dia_pago import RecusaDeProcedencia
+-
+-    if insumos['contadores'].get('sem_dia_da_jornada'):
+-        raise RecusaDeProcedencia('cobertura incompleta: sem_dia_da_jornada nos períodos do motor')
+ 
+     from core.regua_cct import get_motor_cct
+     from escala.models import EscalaColaborador
+```
+
+Os três diffs foram conferidos quanto à aplicação e à sintaxe em memória. Execução dos testes mutantes **[nao verificado]**. [nao verificado]
+
+D4 retirou o sítio do cartório do recorte. (`app/ponto/services/cartorio.py:1435-1437`)
+
+## 7. Módulos do recorte para a sessão
+
+Módulos alterados contra a ORIGEM:
+
+```text
+core.tests.test_medida_turno_do_par
+ponto.tests.test_calculador_regras
+ponto.tests.test_contract_no_batida_date
+ponto.tests.test_e6_oraculo_julga_impar
+ponto.tests.test_feriado_um_juiz
+```
+
+Módulos restaurados que integram o controle do gb2, conforme a lista ARQUIVOS, mais o selo do teto de escrita:
+
+```text
+chamados.tests.test_e3_pos_suite_sem_banco
+chamados.tests.test_o66_classe_c_memoria
+folha.tests.test_porta_do_export
+ponto.tests.test_ausencia_ata_dispensa
+ponto.tests.test_c7_razao_sobra_sem_banco
+ponto.tests.test_dia_pago_soma
+ponto.tests.test_e3_nb_impressao_memoria
+ponto.tests.test_e4b_c5_sem_banco
+ponto.tests.test_o116_lavratura_le_o_dia_do_motor
+ponto.tests.test_o140_furo_lavrado
+ponto.tests.test_pisos_adesao_f5
+ponto.tests.test_ramo2b_c2u_export
+ponto.tests.test_selo_chokepoint_escrita
+```
+
+Teto do teste `test_registrar_batida_com_3_furos_vivos_que_ficam` permanece 224. (`app/ponto/tests/test_selo_chokepoint_escrita.py:291,531-534`)
+
+## 8. Dívida nomeada
+
+| Sítio | Dívida conservada |
+|---|---|
+| `app/ponto/services/dia_pago.py:132` | J — atribuição civil quando falta resposta do mapa. Dependência da fronteira transacional do mensal. |
+| `app/folha/porta_export.py:108,346` | Cobertura incompleta das testemunhas de soma diária e teto de HE, dependente da cura de `_dia_de`. |
+| `app/ponto/services/cartorio.py:1437` | J — piso de adesão pela primeira marca civil. A cura pelo dia julgado depende de alimentação que sustente o teto de escrita. |
+| `app/ponto/calculador/nucleo.py:220` | J — atribuição civil no ramo por sequência. |
+| `app/ponto/services/credito_parcial.py:73` | J — crédito parcial, já diferido pelo corte registrado em `app/docs/CORTES.md:931`. |
+
+A fronteira mensal e a classificação da folga com dia desconhecido continuam pendentes conforme x_2. (`app/ponto/services/fechamento.py:1231,1490`, `app/ponto/calculador/regras.py:406`)
+
+As contagens de impacto nas competências 11 e 12 para as empresas 2, 3 e 4, assim como o DIFF individual das competências 10, 11 e 12 na junção, permanecem **[nao verificado]**.
+
+## 9. Stat ORIGEM..entrega
+
+ORIGEM `5a7e7f6c67165aa3a22b6d55a1c6550c042a6632`.
+
+```text
+ app/core/tests/test_medida_turno_do_par.py      |  5 ++-
+ app/ponto/calculador/alimentacao.py             |  8 ++++-
+ app/ponto/calculador/nucleo.py                  | 35 ++++---------------
+ app/ponto/tests/test_calculador_regras.py       |  4 +--
+ app/ponto/tests/test_contract_no_batida_date.py |  3 +-
+ app/ponto/tests/test_e6_oraculo_julga_impar.py  | 45 ++++++++++++++++---------
+ app/ponto/tests/test_feriado_um_juiz.py         |  2 +-
+ 7 files changed, 51 insertions(+), 51 deletions(-)
+```
+
+`git diff --check` retornou limpo. Alterações restritas aos ARQUIVOS autorizados. Perguntas de lei: 0, conforme item 4 do aval e `app/docs/CORTES.md:927-928`.
+
+## 10. Mensagem de commit pronta [nao verificado]
+
+```text
+DIA-DA-BATIDA-JUIZ-UNICO gb3: exige dia julgado nos pares do oraculo
+
+Recorta o gb2 ao ramo dos pares do nucleo e a guarda de cobertura
+da alimentacao. Conserva a baixa de um sitio J, de 30 para 29.
+Atribuicao da adesao do cartorio e recusa na lavra motor ficam
+como divida nomeada, conforme o corte DIA-GA-GB-ULTIMA-VOLTA-2112-1135.
+
+LEI-AKITA: origem=ponto/calculador/nucleo.py::minutos_do_oraculo, testemunha=ResultadoMes.dia_da_jornada, RED=DiaDoParVemDoJuizTest, quem-mais-le=rubricas_por_dia+fechamento.recalcular_fechamento_mes+diff_calculador, juizes novos=0, padrao=juiz unico
+```
+
+Referências da mensagem — `app/ponto/calculador/nucleo.py:115-120`, `app/ponto/motor_calculo_v2.py:3011`, `app/ponto/calculador/alimentacao.py:441-442,524`, `app/ponto/services/fechamento.py:1500-1546`, `app/ponto/management/commands/diff_calculador.py:451`.
+
+**Estado da entrega:** construção concluída e medição estática conferida. Certificação por RED, mutantes, suite, teto de queries e opus final permanece **[nao verificado]**, a cargo da sessão. [nao verificado]
 
 ## 21/12 22:23 · sessao b0fa13af9c0e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -2442,14 +2703,4 @@ Os motivos de retenção do espelho são derivados novamente e a elegibilidade d
 
 **Conclusão:** a decisão x_1 está documentada no anexo, mas falta a porta de produto capaz de garantir sua execução e persistência durante os recálculos da competência 11. (`app/folha/export.py:1087-1151`).
 
-## 21/12 21:41 · sessao 45e8f258efe7 · - · - · origem=Ronald (tmux)
-
-**RESUMO: achado 1 | proximo: conferir ambas as fotos pela sonda antes do recalculo | onde: bin/snapshot_o263_comp10.py:137-149**
-
-Itens 1, 2 e 7 enviados ao agente principal, incluindo comandos, transporte da foto para a sonda e script textual de conferência.
-
-O snapshot imprime contagens da própria foto, mas permite FM e DiaPago vazios quando o alvo contém colaboradores. A conferência independente exigida pelo aval precisa ocorrer antes de qualquer recálculo (`bin/snapshot_o263_comp10.py:137-149,199-202`; x_1 item 2).
-
-A reversão com foto vazia está proibida pelo aval. O teste existente exercita DRY nesse caso (`bin/tests/test_reversao_o263.sh:351-365`). Nenhum comando de produção foi executado.
-
-_6305 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6306 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
