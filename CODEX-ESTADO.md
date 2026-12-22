@@ -1,7 +1,536 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 12:48** · publicado em **22/12/2026 12:49** (UTC-3)
+> Ultima resposta processada: **22/12/2026 12:50** · publicado em **22/12/2026 12:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 12:50 · sessao e7cbba78d7a8 · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
+
+RESUMO: achado | proximo: rodar as duas sondas na sombra depois da O121 | onde: app/ponto/tests/test_contract_no_batida_date.py:173
+
+## 1. Censo das âncoras
+
+Os 14 lugares do motor continuam registrados. A numeração das linhas mudou desde o laudo.
+
+| Lugar | Causa | Âncora no motor desta cópia |
+|---|---|---|
+| M01 | B | `localizar(b.timestamp).date()` — app/ponto/motor_calculo_v2.py:631 |
+| M02 | B | `_dmap.get(localizar(e), localizar(e).date())` — app/ponto/motor_calculo_v2.py:743 |
+| M03 | B | `_dmap.get(localizar(k), localizar(k).date())` — app/ponto/motor_calculo_v2.py:744 |
+| M04 | A | `_dia_t or _ent.date()` — app/ponto/motor_calculo_v2.py:1060 |
+| M05 | A | `quando.date()` — app/ponto/motor_calculo_v2.py:1470 |
+| M06 | A | `quando.date()` — app/ponto/motor_calculo_v2.py:1556 |
+| M07 | A | `_md(e.date())` — app/ponto/motor_calculo_v2.py:2441 |
+| M08 | A | `datetime.datetime.combine(e.date(), hora_prev)` — app/ponto/motor_calculo_v2.py:2481 |
+| M09 | A | `e.date()` em `cumpriu_a_volta_do_intervalo` — app/ponto/motor_calculo_v2.py:2506 |
+| M10 | A | `data_inicio_previsto = e.date() - datetime.timedelta(days=1)` — app/ponto/motor_calculo_v2.py:2586 |
+| M11 | A | `data_inicio_previsto = e.date()` — app/ponto/motor_calculo_v2.py:2588 |
+| M12 | A | `data_ref = localizar(entrada).date()` — app/ponto/motor_calculo_v2.py:2598 |
+| M13 | B | `data_jornada = _dia_turno_juiz.get(entrada_local, entrada_local.date())` — app/ponto/motor_calculo_v2.py:2798 |
+| M14 | Sai da obra | `data_jornada = _prev_dj` — app/ponto/motor_calculo_v2.py:2826 |
+
+Os lugares externos ficam assim, conservando os números do segundo laudo e acrescentando F17–F19.
+
+| Lugar | Causa | Arquivo e linha |
+|---|---|---|
+| F03 | F | app/escala/utils.py:1990 |
+| F06 | Sai da obra | app/ponto/calculador/nucleo.py:220 |
+| F07 | E | app/ponto/janelas.py:96 |
+| F08 | Sai da obra | app/ponto/propositor.py:365 |
+| F09 | G | app/ponto/services/cartorio.py:1437 |
+| F10 | C | app/ponto/services/credito_parcial.py:77 |
+| F11 | C | app/ponto/services/dia_pago.py:130 |
+| F12 | D | app/ponto/services/fechamento.py:255 |
+| F13 | D | app/ponto/services/fechamento.py:1045 |
+| F14 | D | app/ponto/services/fechamento.py:1091 |
+| F15/F16 | E | app/ponto/services/fechamento.py:1960 |
+| F17/F18 | A situar | app/chamados/services/disputa_emissao.py:807,808 |
+| F19 | A situar | app/folha/export.py:514 |
+
+**Fecham 29 lugares**, sendo 14 do motor, 12 externos dos laudos e três externos acrescentados. O registro desdobra as cinco ocorrências de `e.date()` em cinco lugares distintos. (app/ponto/tests/test_contract_no_batida_date.py:173,174,238,244,254,257,298-344,390-409)
+
+### Três correções importantes
+
+- **F09** passa a observar o piso efetivamente lido pelo cartório. A sondagem anterior chamava `data_de_adesao`, cujo único resultado no censo textual de chamadas Python desta cópia foi a própria definição. (app/ponto/services/adesao.py:39; app/ponto/services/cartorio.py:1437)
+- **F17/F18** entram pela guarda real de emissão dos chamados. **F19** entra pelo gate real de férias do TXT. São os três lugares ausentes das duas sondas originais. (app/chamados/services/disputa_emissao.py:786-812,845-884; app/folha/export.py:478-530)
+- A comparação usa o dia respondido por PK pela autoridade já existente. Instantes iguais com múltiplas PKs ficam sem identidade inequívoca. (app/ponto/turnos.py:3041-3076,3154-3238)
+
+## 2. Sondas
+
+As duas sondas são independentes. Conferem as expressões por AST dentro da função real antes da primeira apuração. A linha informada na saída é descoberta durante essa conferência. A instrumentação em memória devolve o próprio valor produzido pela expressão original. Compatibilidade da instrumentação com o interpretador da sombra [nao verificado].
+
+A exposição diária inclui o dia usado e o dia respondido pelo juiz que estiverem dentro da competência. Os minutos publicados são consultados em `DiaPago`, pela função `pago_do_dia`. A ausência de número publicado aparece como `null`. (app/ponto/services/dia_pago.py:930-954,977-1004)
+
+### sonda_motor.py
+
+```python
+import sys
+sys.dont_write_bytecode = True
+
+import ast
+import inspect
+import io
+import json
+import logging
+import os
+import textwrap
+import time
+
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import datetime
+from unittest.mock import patch
+
+ANO = 2026
+MESES = (11, 12)
+LUGARES = tuple("M%02d" % n for n in range(1, 15))
+
+# Configuração da cópia entregue ao container.
+os.environ.setdefault("SONDA_EMPRESAS", "")
+
+SAIDA = sys.stdout
+
+
+class Falha(BaseException):
+    pass
+
+
+class Silencio(io.TextIOBase):
+    def write(self, s):
+        return len(s)
+
+
+def emitir(**dados):
+    print(json.dumps(dados, ensure_ascii=False, allow_nan=False),
+          file=SAIDA, flush=True)
+
+
+def col(cid):
+    return "col%03d" % cid
+
+
+def forma(n):
+    return ast.dump(n, include_attributes=False)
+
+
+def analisar(s):
+    n = ast.parse(s).body[0]
+    return n.value if isinstance(n, ast.Expr) else n
+
+
+def unico(arvore, expr, lugar):
+    candidatos = [
+        n for n in ast.walk(arvore)
+        if forma(n) == forma(analisar(expr))
+    ]
+    if len(candidatos) != 1:
+        raise Falha("ancora %s ocorrencias=%d" %
+                    (lugar, len(candidatos)))
+    return candidatos[0]
+
+
+def instalar(fn, especificacoes, observar, contagens=()):
+    linhas, inicio = inspect.getsourcelines(fn)
+    arvore = ast.parse(textwrap.dedent("".join(linhas)))
+    raiz = arvore.body[0]
+    trocas = {}
+
+    for expr, esperado in contagens:
+        n = sum(forma(x) == forma(analisar(expr))
+                for x in ast.walk(raiz))
+        if n != esperado:
+            raise Falha("ancora %s %s ocorrencias=%d" %
+                        (fn.__qualname__, expr, n))
+
+    for lugar, ancora, alvo, identidade in especificacoes:
+        contexto = unico(raiz, ancora, lugar)
+        no = unico(contexto, alvo, lugar)
+
+        if id(no) in trocas:
+            raise Falha("ancora sobreposta " + lugar)
+
+        emitir(tipo="ANCORA", lugar=lugar,
+               arquivo=inspect.getsourcefile(fn).split("/app/")[-1],
+               funcao=fn.__qualname__,
+               linha=inicio + no.lineno - 1)
+
+        chamada = ast.Call(
+            func=ast.Name(id="_sonda_evento", ctx=ast.Load()),
+            args=[ast.Constant(lugar), no,
+                  ast.parse(identidade, mode="eval").body],
+            keywords=[],
+        )
+        trocas[id(no)] = ast.copy_location(chamada, no)
+
+    class Instrumentar(ast.NodeTransformer):
+        def visit(self, no):
+            if id(no) in trocas:
+                return trocas[id(no)]
+            return super().visit(no)
+
+    arvore = Instrumentar().visit(arvore)
+
+    # Os defaults, as anotações e o objeto função original são
+    # preservados. Compila-se somente para obter seu corpo.
+    raiz.decorator_list = []
+    raiz.returns = None
+    raiz.args.defaults = []
+    raiz.args.kw_defaults = [None] * len(raiz.args.kwonlyargs)
+    for arg in ast.walk(raiz.args):
+        if isinstance(arg, ast.arg):
+            arg.annotation = None
+
+    ast.fix_missing_locations(arvore)
+    ast.increment_lineno(arvore, inicio - 1)
+
+    ns = {}
+    gs = fn.__globals__
+    gs["_sonda_evento"] = observar
+    exec(compile(arvore, inspect.getsourcefile(fn), "exec"), gs, ns)
+
+    codigo = ns[fn.__name__].__code__
+    if codigo.co_freevars != fn.__code__.co_freevars:
+        raise Falha("closure " + fn.__qualname__)
+    fn.__code__ = codigo
+
+
+def log_seguro(logger, registro):
+    if registro.levelno < logging.ERROR:
+        return
+
+    if (registro.msg == "best-effort falhou: operacao=%s %s causa=%r"
+            and registro.args
+            and registro.args[0] == "tipo_marco_divergente"):
+        return
+
+    raise Falha("log " + registro.name + "." + registro.funcName)
+
+
+def executar():
+    from django.db import connection, transaction
+    from django.utils import timezone
+
+    from core import observ
+    from ponto import motor_calculo_v2 as motor
+    from ponto import turnos
+    from ponto.janelas import janela_fechamento
+    from ponto.models import DiaPago
+    from ponto.services import fechamento as fech
+    from ponto.services.dia_pago import pago_do_dia
+    from ponto.services.espelho import somar_periodos
+
+    agora = timezone.now()
+    if os.environ.get("SONDA_AGORA"):
+        agora = datetime.fromisoformat(os.environ["SONDA_AGORA"])
+    if timezone.is_naive(agora):
+        raise Falha("SONDA_AGORA sem fuso")
+
+    ctx = {}
+    cont = defaultdict(Counter)
+    dias = defaultdict(set)
+    sem = defaultdict(set)
+    minutos = {}
+    tempos = Counter()
+    antigos = Counter()
+
+    # Contador real: app/core/observ.py:60-84.
+    def chamar(op, func):
+        antes = observ.engolidos()["por_operacao"]
+        t0 = time.monotonic()
+        try:
+            return func()
+        except Falha:
+            raise
+        except Exception as exc:
+            raise Falha(op + " " + type(exc).__name__) from None
+        finally:
+            tempos[op] += time.monotonic() - t0
+            depois = observ.engolidos()["por_operacao"]
+            for chave, total in depois.items():
+                delta = total - antes.get(chave, 0)
+                if not delta:
+                    continue
+                if chave.endswith(".tipo_marco_divergente"):
+                    antigos[op] += delta
+                else:
+                    raise Falha(op + " engolido " + chave)
+
+    def cid_da_apuracao(frame):
+        while frame:
+            if frame.f_code is fech.recalcular_fechamento_mes.__code__:
+                return frame.f_locals["colab"].pk
+            frame = frame.f_back
+        raise Falha("identidade colaborador motor")
+
+    def entrada_original(frame, quando):
+        while frame:
+            x = frame.f_locals
+            p = x.get("p_atual")
+            if p is not None and p.saida is not None:
+                if motor.localizar(p.saida) == motor.localizar(quando):
+                    return p.entrada
+
+            if (frame.f_code.co_name == "calcular_periodo"
+                    and frame.f_code.co_filename.endswith(
+                        "/ponto/motor_calculo_v2.py")):
+                return x.get("entrada")
+            frame = frame.f_back
+        return None
+
+    def observar(s, usado, bruto):
+        if s == "RESULTADO":
+            cid, resultado, orfaos = bruto
+            ctx["resultados"][cid] = (resultado, dict(orfaos))
+            return usado
+
+        frame = sys._getframe(1)
+        cid = cid_da_apuracao(frame)
+        chave = (ctx["mes"], s)
+        cr = cont[chave]
+        cr["passagens"] += 1
+
+        if s == "M04" and not frame.f_locals["_dia_t"]:
+            cr["passagens_ramo_civil"] += 1
+
+        if s in ("M05", "M06"):
+            bruto = entrada_original(frame.f_back, bruto)
+
+        pk = getattr(bruto, "pk", None)
+
+        if pk is None:
+            candidatos = ctx["instantes"].get(
+                (cid, motor.localizar(bruto)), set()
+            ) if isinstance(bruto, datetime) else set()
+
+            if len(candidatos) != 1:
+                cr["sem_identidade"] += 1
+                cr["sem_resposta"] += 1
+                sem[chave].add(cid)
+                return usado
+
+            pk = next(iter(candidatos))
+
+        julgado = ctx["mapas"].get(cid, {}).get(pk)
+        if julgado is None or usado is None:
+            cr["juiz_sem_resposta"] += 1
+            cr["sem_resposta"] += 1
+            sem[chave].add(cid)
+            return usado
+
+        cr["comparaveis"] += 1
+
+        if usado != julgado:
+            cr["passagens_divergentes"] += 1
+            ds = {d for d in (usado, julgado)
+                  if ctx["ini"] <= d <= ctx["fim"]}
+            dias[chave].update((cid, d) for d in ds)
+            if not ds:
+                cr["divergencias_fora_da_janela"] += 1
+
+        return usado
+
+    # app/ponto/motor_calculo_v2.py:631,743-744
+    instalar(motor._periodos_pelo_marco, [
+        ("M01", "localizar(b.timestamp).date()",
+         "localizar(b.timestamp).date()", "b"),
+        ("M02", "_dmap.get(localizar(e), localizar(e).date())",
+         "_dmap.get(localizar(e), localizar(e).date())", "e"),
+        ("M03", "_dmap.get(localizar(k), localizar(k).date())",
+         "_dmap.get(localizar(k), localizar(k).date())", "k"),
+    ], observar)
+
+    M = motor.MotorBase
+
+    # app/ponto/motor_calculo_v2.py:1060,1470,1556
+    instalar(M._dia_do_turno_do_par, [
+        ("M04", "_dia_t or _ent.date()",
+         "_dia_t or _ent.date()", "_ent"),
+    ], observar)
+
+    instalar(M._previsto_do_dia, [
+        ("M05", "quando.date()", "quando.date()", "quando"),
+    ], observar)
+
+    instalar(M._intervalo_descontado_no_dia, [
+        ("M06", "quando.date()", "quando.date()", "quando"),
+    ], observar)
+
+    # app/ponto/motor_calculo_v2.py:2441,2481,2506,2586-2598
+    instalar(M._julgar_pontualidade, [
+        ("M07", "_md(e.date())", "e.date()", "entrada"),
+        ("M08", "datetime.datetime.combine(e.date(), hora_prev)",
+         "e.date()", "entrada"),
+        ("M09",
+         "cumpriu_a_volta_do_intervalo("
+         "e.date(), (_hi_d, _hf_d, _hii_d, _hfi_d), "
+         "localizar(entrada), localizar(saida) if saida else None)",
+         "e.date()", "entrada"),
+        ("M10",
+         "data_inicio_previsto = e.date() - datetime.timedelta(days=1)",
+         "e.date() - datetime.timedelta(days=1)", "entrada"),
+        ("M11", "data_inicio_previsto = e.date()",
+         "e.date()", "entrada"),
+        ("M12", "data_ref = localizar(entrada).date()",
+         "localizar(entrada).date()", "entrada"),
+    ], observar, contagens=[("e.date()", 5)])
+
+    # app/ponto/motor_calculo_v2.py:2798,2826
+    inicial = "_dia_turno_juiz.get(entrada_local, entrada_local.date())"
+    instalar(M.calcular_mes, [
+        ("M13", "data_jornada = " + inicial, inicial, "entrada_local"),
+        ("M14", "data_jornada = _prev_dj", "_prev_dj", "entrada_local"),
+    ], observar, contagens=[("entrada_local.date()", 2)])
+
+    # Resultado produzido pelo fechamento real, sem segunda apuração.
+    # app/ponto/services/fechamento.py:1391
+    retorno = "_forma_da_leitura(fechamento, retornar_objeto)"
+    instalar(fech.recalcular_fechamento_mes, [
+        ("RESULTADO", "leitura[colab.pk] = " + retorno,
+         retorno, "(colab.pk, resultado, _orfaos_por_dia)"),
+    ], observar)
+
+    def carregar(ids):
+        historicos = defaultdict(list)
+        instantes = defaultdict(set)
+
+        qs = turnos.batidas_apuraveis(None).filter(
+            colaborador_id__in=ids
+        ).order_by("colaborador_id", "timestamp", "pk")
+
+        for b in qs.iterator(chunk_size=5000):
+            historicos[b.colaborador_id].append(b)
+            instantes[(b.colaborador_id,
+                       motor.localizar(b.timestamp))].add(b.pk)
+
+        julgados = turnos._carregar_dias_das_batidas(
+            list(ids), batidas_lidas={None: historicos}
+        )
+        return instantes, {cid: par[1] for cid, par in julgados.items()}
+
+    def medir_publicacao(mes, ids):
+        publicados = { [nao verificado]
+            (linha.colaborador_id, linha.data): pago_do_dia(linha)
+            for linha in DiaPago.objects.filter(
+                colaborador_id__in=ids, ano=ANO, mes=mes,
+                versao="motor", tipo=DiaPago.TIPO_DIA
+            )
+        }
+
+        expostos = set().union(*(dias[(mes, s)] for s in LUGARES))
+        for cid, dia in expostos:
+            if cid not in ids:
+                continue
+
+            r, orfaos = ctx["resultados"][cid]
+            publico = publicados.get((cid, dia)) [nao verificado]
+            apurado = somar_periodos(r, dentro=(dia, dia))
+            minutos[(mes, cid, dia)] = (
+                None if publico is None else round(publico * 60, 6),
+                round(apurado["total_trabalhadas"] * 60
+                      + orfaos.get(dia, 0), 6)
+            )
+
+    with transaction.atomic(durable=True):
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SET TRANSACTION ISOLATION LEVEL "
+                "REPEATABLE READ, READ ONLY"
+            )
+            cursor.execute(
+                "SELECT current_database(), current_user, "
+                "current_schema(), current_setting('transaction_read_only')"
+            )
+            if tuple(cursor.fetchone()) != ("sombra", "leitor", "juliani", "on"):
+                raise Falha("guarda sombra leitura")
+
+        empresas = chamar("universo_empresas", lambda: sorted(set().union(*[
+            set(fech.universo_da_competencia(m, ANO)
+                .order_by().values_list("empresa_id", flat=True))
+            for m in MESES
+        ])))
+
+        filtro = os.environ["SONDA_EMPRESAS"].strip()
+        if filtro:
+            escolhidas = {int(x) for x in filtro.split(",")}
+            if not escolhidas.issubset(empresas):
+                raise Falha("SONDA_EMPRESAS desconhecida")
+            empresas = [e for e in empresas if e in escolhidas]
+
+        emitir(tipo="INICIO", sonda="motor", agora=agora.isoformat())
+
+        for emp in empresas:
+            emitir(tipo="PROGRESSO", empresa=emp, etapa="carga")
+
+            pessoas = chamar("universo", lambda: {
+                m: list(fech.universo_da_competencia(m, ANO, emp)
+                        .select_related("empresa").order_by("pk"))
+                for m in MESES
+            })
+            ids = {c.pk for ps in pessoas.values() for c in ps}
+            instantes, mapas = chamar("juiz_lote", lambda: carregar(ids))
+
+            for mes in MESES:
+                ps = pessoas[mes]
+                cids = {c.pk for c in ps}
+                if not cids:
+                    continue
+
+                ini, fim = janela_fechamento(mes, ANO, ps[0].empresa)
+                ctx.update(mes=mes, ini=ini, fim=fim,
+                           instantes=instantes, mapas=mapas,
+                           resultados={})
+
+                emitir(tipo="PROGRESSO", empresa=emp, comp=mes,
+                       etapa="apuracao", pessoas=len(cids))
+
+                objs = chamar("recalcular_fechamento_mes", lambda:
+                    fech.recalcular_fechamento_mes(
+                        mes, ANO, empresa_id=emp,
+                        colaborador_ids=sorted(cids),
+                        somente_leitura=True,
+                        lavrar_dias_pagos=False,
+                        calcular_devido=True,
+                        retornar_objeto=True,
+                        propagar_falha=True,
+                        agora=agora,
+                    )
+                )
+                if set(objs) != cids or set(ctx["resultados"]) != cids:
+                    raise Falha("recalcular_fechamento_mes retorno incompleto")
+
+                chamar("publicacao", lambda: medir_publicacao(mes, cids))
+
+                emitir(tipo="PROGRESSO", empresa=emp, comp=mes,
+                       etapa="concluida")
+
+        transaction.set_rollback(True)
+
+    for mes in MESES:
+        for s in LUGARES:
+            k = (mes, s)
+            cr = cont[k]
+            ds = sorted(dias[k])
+            linhas = []
+            for cid, d in ds:
+                pub, ap = minutos[(mes, cid, d)]
+                linhas.append(dict(pessoa=col(cid), dia=d.isoformat(),
+                                   minutos_publicados=pub,
+                                   minutos_apurados=ap))
+
+            conhecidos = [x["minutos_publicados"] for x in linhas
+                          if x["minutos_publicados"] is not None]
+            hits = cr["passagens"]
+            emitir(
+                tipo="EXPOSICAO", comp=mes, lugar=s,
+                estado="EXERCIDO" if hits else "NAO EXERCIDO",
+                passagens=hits,
+                comparaveis=cr["comparaveis"],
+                passagens_divergentes=cr["passagens_divergentes"],
+                passagens_ramo_civil=cr["passagens_ramo_civil"]
+                    if s == "M04" else None,
+                sem_resposta=cr["sem_resposta"],
+                juiz_sem_resposta=cr["juiz_sem_re
+
+[truncado em 20000 de 46989 caracteres]
 
 ## 22/12 12:48 · sessao 546568248d44 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -2783,124 +3312,4 @@ Diff restrito ao arquivo autorizado, uma linha removida e uma inserida. `git dif
 
 Suite inteira e impacto em produção [nao verificado]. Certificação a cargo do Code e do opus. [nao verificado]
 
-## 22/12 09:16 · sessao 04ba58084f38 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar REDs, mutantes e suite | onde: app/ponto/services/fechamento.py:867
-
-### Entrega ud4
-
-- D1 — provedor preguiçoso com cache por colaborador, compartilhado entre suas fatias. `app/ponto/services/fechamento.py:865-869`.
-- D2 — duas pessoas, duas consultas, com os minutos preservados. `app/ponto/tests/test_ultimo_dia_da_competencia.py:153-163`.
-- D3 — gravação e retratação intercaladas com o escritor real do mensal. Os testes conferem a ordem efetiva da apuração e simulam a relavra individual do evento. `app/ponto/tests/test_ultimo_dia_da_competencia.py:165-224`.
-- D4 — duas fatias do mesmo colaborador, uma consulta e 472,60 minutos. `app/ponto/tests/test_ultimo_dia_da_competencia.py:241-257`.
-- D5 — selo de zero consultas preservado. `app/ponto/tests/test_ultimo_dia_da_competencia.py:276-285`.
-
-Sintaxe AST e `git diff --check` aprovados nos dois arquivos autorizados.
-
-### RED-CERTO
-
-Resultados esperados na BASE, pendentes de execução pelo Code:
-
-| RED | Falha esperada |
-|---|---|
-| D3 gravação, teste linha 210 | Mensal regravado com 0 h em vez de 3,94 h | [nao verificado]
-| D3 retratação, teste linha 215 | Mensal regravado com 3,94 h em vez de 0 h | [nao verificado]
-| D2, teste linha 153 | Uma consulta em vez de duas | [nao verificado]
-
-As falhas monetárias de D3 devem ocorrer na asserção de `app/ponto/tests/test_ultimo_dia_da_competencia.py:117`. REDs, mutantes e suíte [nao verificado].
-
-### Mutantes
-
-**(f) Restaurar o lote preguiçoso.** Devem cair os dois D3 e D2.
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -11,7 +11,6 @@
- import typing
- from collections import ChainMap
- from contextlib import contextmanager, nullcontext
--from functools import cache
- 
- from django.utils import timezone
- 
-@@ -858,16 +857,20 @@
-     processados = 0
-     # Recusas da lavra do oráculo por colaborador/competência. Um dia BUG-144 basta para recusar a lavra (R1).
-     tentativas_oraculo = recusas_oraculo = falhas_tecnicas_oraculo = 0
-+    # A primeira pergunta do pareador carrega o lote; o laco ja avaliou o queryset.
-+    _ultimas_batidas_lote = None
-+
-+    def _ultima_batida_do_colab(colaborador_id):
-+        nonlocal _ultimas_batidas_lote
-+        if _ultimas_batidas_lote is None:
-+            from ponto.turnos import ultimas_batidas_apuraveis
-+            _ultimas_batidas_lote = ultimas_batidas_apuraveis([c.pk for c in colabs_do_laco])
-+        return _ultimas_batidas_lote.get(colaborador_id)
-+
-     for colab in colabs_do_laco:
-         if colab.empresa_id in empresas_guardadas_na_escrita:
-             barrados_na_escrita[colab.pk] = (colab.empresa_id, 'competencia_entregue')
-             continue
--        # A primeira pergunta desta pessoa le o fato atual, partilhado pelas suas fatias.
--        @cache
--        def _ultima_batida(pk=colab.pk):
--            from ponto.turnos import ultimas_batidas_apuraveis
--            return ultimas_batidas_apuraveis([pk]).get(pk)
--
-         # F2.1-B1 — janela da competencia respeitando o corte da empresa
-         _data_ini, _data_fim = janela_fechamento(mes, ano, colab.empresa if colab.empresa_id else None)
-         inicio = timezone.make_aware(datetime.datetime(_data_ini.year, _data_ini.month, _data_ini.day))
-@@ -1004,7 +1007,7 @@
-         _ap = apurar_por_fatia(colab, inicio.date(), fim.date(), batidas,
-                                escalas_periodo, _cels_lote, _montar_motor, competencia=(ano, mes),
-                                carregar_bordas_da_geometria=True,
--                               ultima_batida=_ultima_batida)
-+                               ultima_batida=lambda cid=colab.pk: _ultima_batida_do_colab(cid))
-         resultado = _ap.resultado
-         # O85 BURACO DE VINCULO: quais dias alguma fatia REALMENTE visitou. Sem este conjunto nao ha
-         # como saber que um dia com batida ficou de fora -- e era assim que 159,25 h em 5 colabs
-```
-
-**(g) Devolver o maior instante do lote.** Deve cair `test_posterior_de_outro_colaborador_do_lote`, linha 270.
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -866,7 +866,7 @@
-         @cache
-         def _ultima_batida(pk=colab.pk):
-             from ponto.turnos import ultimas_batidas_apuraveis
--            return ultimas_batidas_apuraveis([pk]).get(pk)
-+            return max(ultimas_batidas_apuraveis([c.pk for c in colabs_do_laco]).values(), default=None)
- 
-         # F2.1-B1 — janela da competencia respeitando o corte da empresa
-         _data_ini, _data_fim = janela_fechamento(mes, ano, colab.empresa if colab.empresa_id else None)
-```
-
-**(i) Remover o cache por pessoa.** Deve cair D4 na contagem de consultas, linha 257.
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -11,7 +11,6 @@
- import typing
- from collections import ChainMap
- from contextlib import contextmanager, nullcontext
--from functools import cache
- 
- from django.utils import timezone
- 
-@@ -863,7 +862,6 @@
-             barrados_na_escrita[colab.pk] = (colab.empresa_id, 'competencia_entregue')
-             continue
-         # A primeira pergunta desta pessoa le o fato atual, partilhado pelas suas fatias.
--        @cache
-         def _ultima_batida(pk=colab.pk):
-             from ponto.turnos import ultimas_batidas_apuraveis
-             return ultimas_batidas_apuraveis([pk]).get(pk)
-```
-
-Mutantes descritos para aplicação pelo Code. Certificação pendente do rito RED-CERTO e opus final [nao verificado].
-
-_6490 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6491 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
