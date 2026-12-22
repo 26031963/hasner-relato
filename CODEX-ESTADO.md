@@ -1,7 +1,111 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 12:23** · publicado em **22/12/2026 12:23** (UTC-3)
+> Ultima resposta processada: **22/12/2026 12:31** · publicado em **22/12/2026 12:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 12:31 · sessao 85b7cd0a40fe · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 4 | proximo: corrigir a cobertura e a guarda dos dois selos | onde: bin/tests/test_rc_sem_colher.sh:1544
+
+## Achados bloqueantes
+
+**B1 — BLOQUEIA — Cobertura de bytecode enfraquecida.**
+
+O produtor novo exporta `PYTHONDONTWRITEBYTECODE=1` para o guarda, que transmite esse ambiente às unidades. Assim, `caso_bytecode` pode passar mesmo se o juiz começar a importar módulos antes de desabilitar a gravação de bytecode. A âncora dos mutantes pode continuar presente e os mutantes continuarem mordendo. A execução direta pela régua perde essa cobertura da base. `bin/tests/test_rc_sem_colher.sh:873-876,1398-1399,1544,1595-1602`; `bin/rc_sem_colher.py:150-153`; `bin/regua.sh:140`.
+
+**B2 — BLOQUEIA — Sinalização por PID potencialmente reciclado nos dois selos.**
+
+Os handlers externos sinalizam o PID armazenado do guarda sem verificar sua identidade. Existe uma janela entre o recolhimento do guarda pelo Bash e a desativação dos handlers ou saída do selo. Se houver reciclagem nesse intervalo, o sinal pode alcançar outro processo. Ocorrência efetiva [nao verificado]. `bin/tests/test_rc_sem_colher.sh:1531-1538,1721-1724`; `bin/tests/test_suite_pouso_na_pista.sh:83-98`.
+
+**B3 — BLOQUEIA — A propriedade da pasta das unidades do RC não é comprovada.**
+
+O modo interno aceita uma pasta preexistente que satisfaça o padrão textual e as variáveis de ambiente. Uma chamada direta pode executar `_arvore`, que apaga a subpasta `arvore`, ou entregar ao mutador um caminho com componentes `..`. O produtor da escrita é o Python que abre `"$M/$arquivo"` para gravação. O fluxo normal entrega caminhos próprios, mas o despacho interno não comprova essa propriedade. `bin/tests/test_rc_sem_colher.sh:87-93,108-109,1493-1506,1514-1522`.
+
+## Inventário e raiz
+
+Contagem estática independente sobre as declarações da cópia e o diff fornecido.
+
+| Selo | Base pelo x_1 | Cópia | Onde |
+|---|---:|---:|---|
+| RC — casos | 156 | 156 | `test_rc_sem_colher.sh:1262,1272` |
+| RC — controles | 156 | 156 | `test_rc_sem_colher.sh:1273` |
+| RC — mutantes | 185 | 185 | `test_rc_sem_colher.sh:1274-1489` |
+| Pouso — casos | 53 | 53 | `test_suite_pouso_na_pista.sh:976-985` | [nao verificado]
+| Pouso — controles separados | 0 | 0 | `test_suite_pouso_na_pista.sh:1171-1181` | [nao verificado]
+| Pouso — mutantes | 65 | 65 | `test_suite_pouso_na_pista.sh:1220-1401` | [nao verificado]
+
+As chamadas, corpos, âncoras e trocas foram preservados segundo o x_1. Há uma alteração no argumento de destino de `sha_do_log_ignorado`, correspondente ao novo caminho relativo dentro da fixture própria. `bin/tests/test_suite_pouso_na_pista.sh:1204,1350-1351`.
+
+- **RC.** Os casos primários recebem `$R`. Controles e mutantes recebem uma cópia dos mesmos seis instrumentos. `bin/tests/test_rc_sem_colher.sh:96-97,1492-1511`.
+- **Pouso.** Cada unidade recebe sua própria cópia de `suite.sh` e do certificador. O caso de outra raiz preserva a criação e execução da segunda árvore. `bin/tests/test_suite_pouso_na_pista.sh:109-144,441,896-906,1133-1134`.
+
+A execução efetiva das 497 e 118 unidades e a identidade independente do commit-base permanecem [nao verificado]. [nao verificado]
+
+## Veredito
+
+| Condição | RC | Pouso | [nao verificado]
+|---|---|---|
+| Unidade vermelha | Reprova pelo conteúdo do veredito | Reprova pelo conteúdo do veredito |
+| Unidade ausente | SEM VEREDITO | Veredito ausente |
+| Trabalhador morto após publicar verde | Reprova pelo rc do trabalhador | Reprova pelo `wait` | [nao verificado]
+| Inventário vazio ou truncado | Reprova por formato ou cardinalidade | Reprova por cardinalidade ou divergência |
+
+Produtores e leitores dessas decisões em `bin/tests/test_rc_sem_colher.sh:1518-1522,1630-1637,1651-1663,1677-1697`; `bin/tests/test_suite_pouso_na_pista.sh:1117-1124,1135-1168`.
+
+Uma unidade travada impede o fechamento verde. Os leitores externos e a duração da limpeza têm a pendência F2 abaixo. `bin/tests/test_rc_sem_colher.sh:1624-1640`; `bin/tests/test_suite_pouso_na_pista.sh:1119,1149`.
+
+## Paralelismo
+
+**RC.** São 115 unidades em série e 382 elegíveis ao paralelo. Os produtores explícitos de censo, ESPERANDO, PID, jobs e classes entram na série, incluindo seus controles e mutantes. `bin/tests/test_rc_sem_colher.sh:483-507,800-857,985-1013,1611-1617,1668-1674`.
+
+O juiz também consulta `ps` e `pwdx` nas demais passagens, filtrando pela raiz da fixture. Os casos de lease usam travas sobre arquivos das respectivas árvores privadas. `bin/rc_sem_colher.py:465-484,900`; `bin/tests/test_rc_sem_colher.sh:397-405,618-635`.
+
+**Pouso.** Os arquivos de eventos, pedidos, recibos e provas são próprios de cada unidade. Git, SSH, Docker e trava são exercitados pelos dublês já existentes. `bin/tests/test_suite_pouso_na_pista.sh:109-175,178-242,406-441`.
+
+Compartilhamento concreto de porta de rede ou escrita concorrente em `logs/` da raiz julgada [nao verificado]. O executor de host também estabelece isolamento de PID e rede. `bin/suite_impacto_host.sh:218-220`.
+
+**F1 — FILA — Casos dependentes de tempo de parede ficaram em paralelo.** `caso_espera`, `caso_rename`, `caso_espera_pendente_vence`, `caso_espera_rc1` e `caso_dois_rc` conservam limites absolutos de segundos. O mutador do RC considera qualquer falha do caso uma morte do mutante. A contenção concorrente pode contribuir para essa falha. Ocorrência efetiva [nao verificado]. `bin/tests/test_rc_sem_colher.sh:902-922,1085-1098,1109-1116,1508,1611-1617`.
+
+## Limpeza e sinais
+
+Os guardas recolhem filhos diretos e descendentes adotados, sinalizando-os com SIGKILL quando necessário. Apagam a raiz temporária criada por cada guarda. O RC também aplica `chmod -R u+rwX` nessa raiz. `bin/tests/test_rc_sem_colher.sh:1574-1588,1700-1714`; `bin/tests/test_suite_pouso_na_pista.sh:19-22,59-72`.
+
+Os escapes encontrados estão em B2 e B3. A limpeza efetiva sob TERM e KILL narrada pelos construtores permanece [nao verificado].
+
+**F2 — FILA — Limpeza sem prazo próprio.** Os guardas podem permanecer recolhendo descendentes indefinidamente. O executor usa `timeout --foreground` e captura a saída por substituição de comando. A régua chama diretamente o selo. Travamento da própria limpeza e fechamento dentro do teto nessas condições [nao verificado]. `bin/tests/test_rc_sem_colher.sh:1579-1588`; `bin/tests/test_suite_pouso_na_pista.sh:61-69`; `bin/suite_impacto_host.sh:47-48`; `bin/regua.sh:138-144`.
+
+## Escritores e leitores do novo estado
+
+| Arquivo | Escritor | Leitor |
+|---|---|---|
+| RC `declaracao/inventario` | `_declara`, `:1265-1273` | Guarda, `:1651-1663` |
+| RC `declaracao/confere` | `_inventario`, `:1268-1269` | Guarda e unidade, `:1664,1628,1517` |
+| RC `declaracao/saida` | Redirecionamento de `_lanca`, `:1598-1602` | Guarda, `:1648-1650` |
+| RC `itens/N/saida` | Redirecionamento de `_lanca`, `:1598-1602` | Guarda, `:1688-1690` |
+| RC `itens/N/veredito` | Bash da unidade, `:1519-1522` | Guarda, `:1677-1697` |
+| Pouso `V/N.novo` | Trabalhador, `:1141` | `ln` e `rm`, `:1142` |
+| Pouso `V/N.ver` | `ln` do trabalhador, `:1142` | `_confere`, `:1156-1167` |
+| Pouso `V/N.out` | Redirecionamento do trabalhador, `:1143` | `_confere`, `:1163` |
+
+As referências RC pertencem a `bin/tests/test_rc_sem_colher.sh` e as referências Pouso a `bin/tests/test_suite_pouso_na_pista.sh`.
+
+O nome do recibo CONTINUA vindo do escritor real `disjuntor.py`, que grava `confere.rc` e cujo resultado é descoberto pelo selo. `bin/disjuntor.py:3727-3741`; `bin/tests/test_rc_sem_colher.sh:1166-1171,1194-1200`.
+
+## Leitores e classes de reprovação
+
+- **RC novo sem leitor.** Os retornos normais são compatíveis com os três leitores. O executor de host normaliza vermelhos para 1 e reconhece o disparo do timeout como 71. A volta lê essa classificação e a régua testa o rc. `bin/suite_impacto_host.sh:45-67`; `bin/volta_intermediaria.sh:16-32`; `bin/regua.sh:138-145`.
+- **Texto.** O RC acrescenta a linha de inventário e diagnósticos de trabalhadores. O pouso reapresenta a saída das unidades em ordem declarada. Nenhum dos três leitores conta mutantes ou casos pelo texto antigo. `bin/tests/test_rc_sem_colher.sh:1636,1695-1696`; `bin/tests/test_suite_pouso_na_pista.sh:1161-1167`; `bin/suite_impacto_host.sh:49-67`; `bin/volta_intermediaria.sh:20-28`; `bin/regua.sh:140-144`.
+- **Segundo juiz.** A certificação continua delegada ao instrumento original. O wrapper de fixture já existia na base fornecida. `bin/tests/test_suite_pouso_na_pista.sh:144-160`.
+- **Selo sem mordida.** Achado B1.
+- **Teto subido.** O teto nominal dos dois selos continua em 300 s. `bin/suite_impacto_host.sh:19-27`.
+
+**F3 — FILA — Seleção implícita do diretório temporário no RC.** O RC usa `tempfile.mkdtemp` sem `dir` explícito. O pouso fornece o diretório resolvido ao guarda. O comportamento diante de TMPDIR indisponível e eventual fallback permanece [nao verificado]. `bin/tests/test_rc_sem_colher.sh:1700`; `bin/tests/test_suite_pouso_na_pista.sh:6-7,22,95`.
+
+**F4 — FILA — Certificação dinâmica pendente.** Tempos abaixo de 300 s, mordida integral, RED de omissão e morte de trabalhador, limpeza real e execução na VM vazia constam como alegações nos anexos x_2 a x_4. [nao verificado].
+
+**Conclusão.** O inventário estático foi preservado. Os três bloqueios impedem avançar ao APROVA-DIFF. `bin/tests/test_rc_sem_colher.sh:87-93,1544,1721-1724`; `bin/tests/test_suite_pouso_na_pista.sh:83-98`.
+
+Laudo entregue em texto, respeitando a restrição de escrita. Uma consulta solicitou a janela 785–938 acima do limite da dieta, com saída recortada. `bin/tests/test_rc_sem_colher.sh:785`.
 
 ## 22/12 12:23 · sessao a2bea4d50955 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
 
@@ -2890,44 +2994,4 @@ RESUMO: achado | proximo: Code rodar teste e mutante | onde: app/ponto/tests/tes
 - Mutante: remover o bloco `if dur_s > teto_s` em `app/ponto/turnos.py:1168-1170`. Pelo anexo x_2, a asserção deve falhar com 570 minutos.
 - RED informado da BASE: `0 != 630.0`. Execução do teste e do mutante [nao verificado]. A máquina não possui banco. [nao verificado]
 
-## 22/12 08:41 · sessao 2903bc0c6b59 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar os seis testes e os mutantes | onde: app/ponto/tests/test_ultimo_dia_da_competencia.py:208
-
-**Ud2 construída.**
-
-- D1 — imports movidos para dentro dos provedores. `app/ponto/services/fechamento.py:866` e `app/ponto/services/espelho.py:1228`.
-- D2 — montagem corrigida com duração de 630 minutos, teto de 600 e saída absorvida como pausa. As asserções foram preservadas. `app/ponto/tests/test_ultimo_dia_da_competencia.py:208`.
-
-**Conferência local**
-
-- Quatro testes passaram após reproduzirem o ImportError da base. `app/ponto/tests/test_razao_sobra_fechamento.py:161`.
-- Sonda isolada do pareador confirmou turno aberto e saída absorvida. `app/ponto/turnos.py:1168`.
-- Quinto teste bloqueado pela ausência de `django.db`. `app/chamados/veredito_lavrado.py:90`.
-- Teste integrado do teto e certificação dos mutantes [nao verificado]. [nao verificado]
-
-**Mutante (h)**
-
-Diff conferido com `git apply --check`. A remoção da guarda deve fechar o turno e derrubar `test_acima_do_teto_da_jornada`, em `app/ponto/tests/test_ultimo_dia_da_competencia.py:219`.
-
-```diff
-diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1165,9 +1165,6 @@
-             _declara_degenerado(t.entrada, _last)
-             out.append(t)
-             continue
--        if dur_s > teto_s:
--            out.append(t)
--            continue
-         out.append(t._replace(
-             saida=_last, aberto=False,
-             cross_meianoite=data_local(_last.timestamp) != t.data_turno))
-```
-
-Os diffs dos mutantes (a)–(g) não vieram nos anexos. Sua aplicabilidade permanece [nao verificado].
-
-Diff da ud2 restrito aos três arquivos autorizados.
-
-_6485 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6486 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
