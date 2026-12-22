@@ -1,7 +1,178 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 16:40** · publicado em **22/12/2026 16:40** (UTC-3)
+> Ultima resposta processada: **22/12/2026 16:43** · publicado em **22/12/2026 16:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 16:43 · sessao 7f763952c72a · TELA-DO-COLAB-NAVEGADOR-V2 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar RED, VERDE e mutantes | onde: app/templates/chamados/meu_atendimento.html:505
+
+## Cura construída
+
+- **D1:** retirada de Confirmar Batidas nas duas telas iniciais, com ajuste do espaçamento. `app/templates/core/dashboard_colaborador.html:109`, `app/templates/core/dashboard_colaborador_v2.html:55`
+- **D2:** trava por formulário após as confirmações, incluindo `f.submit()`. O botão exibe Enviando e recupera seu estado no `pageshow`. A intervenção alcança `_dialogo.html` pela instância do formulário. `app/templates/chamados/meu_atendimento.html:505-543`, `app/templates/core/_dialogo.html:228-243`
+- **D3:** as duas rotas de bater ponto transportam o destino. O onboarding usa `destino_volta` para validá-lo nas duas conclusões. `app/ponto/views.py:263`, `app/core/views.py:445`, `app/templates/core/onboarding.html:127,328`
+
+LEI-AKITA: origem=app/ponto/views.py:263, testemunha=app/core/respostas.py:32-95, RED=app/core/tests/test_tela_do_colab_navegador.py:35 e app/core/tests/test_tela_do_colab_navegador_chromium.py:77, quem-mais-le=app/core/views.py:269 e app/chamados/views.py:593, juizes novos=0, padrao=Policy Enforcement Point (o gate que APLICA a decisao; o juiz e o Policy Decision Point) (app/docs/GLOSSARIO.md:33)
+
+## RED-CERTO
+
+| Decisão | Vermelho esperado na base |
+|---|---|
+| D1 | Presença do link que devolve 404. `app/core/tests/test_tela_do_colab_navegador.py:35` |
+| D2 | Segundo envio permitido e botão sem feedback. `app/core/tests/test_tela_do_colab_navegador_chromium.py:77` |
+| D3 | Origem perdida e conclusões voltando ao dashboard. `app/core/tests/test_tela_do_colab_navegador.py:57,71`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:219` |
+
+Controles escritos para cancelamento, histórico, correção após recarga, ausência de script, acesso direto e destino externo. A prova Chromium observa as cargas POST pelo evento `formdata`, conforme o molde existente, simula o evento de restauração `pageshow` e emprega documentos renderizados novamente para a recarga. `app/core/tests/test_tela_do_colab_navegador_chromium.py:77,184,219`
+
+**Verificação estática:** AST, compilação Python em memória, sintaxe JavaScript em V8 e `git diff --check` passaram nos arquivos alterados. RED executado, VERDE executado, mutantes executados e smoke [nao verificado]. [nao verificado]
+
+## Mutantes para o Code
+
+Patches independentes sobre a cura, com três linhas de contexto.
+
+### M1 — D1, recolocar o link indevido nas duas cascas
+
+Deve morrer em `app/core/tests/test_tela_do_colab_navegador.py:35`.
+
+```diff
+--- a/app/templates/core/dashboard_colaborador.html
++++ b/app/templates/core/dashboard_colaborador.html
+@@ -118,6 +118,7 @@
+       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3;flex-shrink:0;"><path d="M9 5l7 7-7 7"/></svg>
+     </a>
+ 
++    <a href="{% url 'chamados:regularizacao_painel' colaborador.id %}">Confirmar Batidas</a>
+   </div>
+ 
+   <!-- Container Financeiro -->
+--- a/app/templates/core/dashboard_colaborador_v2.html
++++ b/app/templates/core/dashboard_colaborador_v2.html
+@@ -62,6 +62,7 @@
+           <p style="font-size:14px;font-weight:700;color:#1a1a2e;margin:8px 0 0;">Escala</p>
+         </a>
+       </div>
++      <a href="{% url 'chamados:regularizacao_painel' colaborador.id %}">Confirmar Batidas</a>
+     </div>
+ 
+     <!-- Container Solicitacoes -->
+```
+
+### M2 — D2, retirar a trava do envio programático
+
+Deve morrer em `app/core/tests/test_tela_do_colab_navegador_chromium.py:77`.
+
+```diff
+--- a/app/templates/chamados/meu_atendimento.html
++++ b/app/templates/chamados/meu_atendimento.html
+@@ -528,7 +528,6 @@
+       if(!e.defaultPrevented && !travar()) e.preventDefault();
+     });
+     f.submit = function(){
+-      if(!travar()) return;
+       try {
+         enviar.call(f);
+       } catch(erro) {
+```
+
+### M3 — D2, retirar a liberação no histórico
+
+Deve morrer em `app/core/tests/test_tela_do_colab_navegador_chromium.py:77`.
+
+```diff
+--- a/app/templates/chamados/meu_atendimento.html
++++ b/app/templates/chamados/meu_atendimento.html
+@@ -538,7 +538,6 @@
+     };
+     window.addEventListener('pageshow', function(e){
+       // A primeira exibicao tambem emite pageshow; pode haver um envio em curso.
+-      if(e.persisted || !enviando) liberar();
+     });
+   });
+ })();
+```
+
+### M4 — D3, retirar o transporte e o consumo do destino
+
+Deve morrer em `app/core/tests/test_tela_do_colab_navegador.py:57,71` e `app/core/tests/test_tela_do_colab_navegador_chromium.py:219`.
+
+```diff
+--- a/app/core/views.py
++++ b/app/core/views.py
+@@ -441,10 +441,8 @@
+         colaborador = request.user.colaborador
+     except Exception:
+         return redirect('core:dashboard')
+-    from core.respostas import destino_volta
+-    destino = destino_volta(request)
+     if colaborador.onboarding_completo:
+-        return redirect(destino)
++        return redirect('core:dashboard')
+ 
+     # verificar se precisa calibrar escala
+     precisa_ancora = False
+@@ -462,7 +460,6 @@
+         'precisa_ancora': precisa_ancora,
+         'termo_versao': TERMO_ATIVO_VERSAO,
+         'termo_texto': TERMO_ATIVO_TEXTO,
+-        'destino_volta': destino,
+     })
+ 
+ 
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -11,8 +11,6 @@
+ import datetime
+ from django.views.decorators.http import require_POST
+ from django import forms
+-from django.urls import reverse
+-from urllib.parse import urlencode
+ 
+ 
+ # F2.1-B1 — gemeo local periodo_apuracao (corte hardcoded 21) MORTO.
+@@ -262,7 +260,7 @@
+ @login_required
+ def bater_ponto(request, ui_v2=False):
+     if hasattr(request.user, "colaborador") and not request.user.colaborador.onboarding_completo:
+-        return redirect(f"{reverse('core:onboarding')}?{urlencode({'next': request.path})}")
++        return redirect("core:onboarding")
+     try:
+         colaborador = request.user.colaborador
+     except Exception:
+--- a/app/templates/core/onboarding.html
++++ b/app/templates/core/onboarding.html
+@@ -114,7 +114,6 @@
+ 
+ <script>
+ const csrfToken = '{{ csrf_token }}';
+-const destinoVolta = '{{ destino_volta|escapejs }}';
+ let stream = null;
+ let fotoBlob = null;
+ let stepAtual = 1;
+@@ -122,12 +121,7 @@
+   var b=document.createElement('button');
+   b.textContent='Configurar depois';
+   b.style.cssText='margin:14px auto 0;display:block;background:none;border:none;color:var(--hx-slate-500);text-decoration:underline;cursor:pointer';
+-  b.onclick=function(){
+-    fetch('/onboarding/concluir/',{method:'POST',headers:{'X-CSRFToken':csrfToken}}).then(function(r){
+-      if(r.ok) window.location.href = destinoVolta;
+-      else location.reload();
+-    }, function(){location.reload();});
+-  };
++  b.onclick=function(){fetch('/onboarding/concluir/',{method:'POST',headers:{'X-CSRFToken':csrfToken}}).finally(function(){location.reload();});};
+   document.body.appendChild(b);
+ });
+ 
+@@ -325,7 +319,7 @@
+         method: 'POST', headers: { 'X-CSRFToken': csrfToken }
+       });
+       irPara(6);
+-      setTimeout(() => window.location.href = destinoVolta, 1500);
++      setTimeout(() => window.location.href = '/', 1500);
+     } else {
+       mostrarErro(5, j.erro || 'Erro ao aceitar');
+     }
+```
 
 ## 22/12 16:40 · sessao fdbaccf542ce · O199-DEVOLVE-O-BOTAO-DA-FOLGA · construtor · origem=Code
 
@@ -3193,29 +3364,4 @@ Nenhuma baixa de teto de consultas pode ser numericamente proposta com a evidên
 
 [truncado em 20000 de 24972 caracteres]
 
-## 22/12 12:54 · sessao 274cc6be2af5 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: acertar o alcance do PAREI e a condicao de baixa da causa E no chat | onde: bin/hook_stop_fila1.py:1774
-
-1. **Conferência anterior.** Resolvidos os dois bloqueios originais. A substituição do OBJETIVO e do PRONTO da DIVIDA-A-ZERO agora é expressa. As preservações do MOTOR-14-VOLTA, o portão V4 e a restauração dos donos anteriores conferem. A execução da sonda reancorada permanece [nao verificado]. (CORTES.md:814-817,877-878,949; PROMPTS.md:3545,3609)
-
-2. **Números.** Conferem integralmente com o anexo 3 e o RELATO. Ressalva: o oráculo teve 26 e 39 pessoas sem resposta, respectivamente. A medida externa antecede os pousos de hoje. (RELATO.md:1173,1261,1130,1007; x_3_medida_fora.txt:2,15)
-
-3. **Ordem.** D–E–G–F–C é tecnicamente viável. D, E e C compartilham `fechamento.py`. G lê a grade de F, mas seu piso de adesão é independente. C deve consumir o mapa publicado pelo motor, respeitando os casos sem resposta. (fechamento.py:255,1960,1279,1480; cartorio.py:1388,1437) [nao verificado]
-
-   A O121 interfere diretamente nas guardas relacionadas a E. Há também conflito potencial de todas as construções na catraca, cujo teste de registro por sítio já falhou na O121. A interseção definitiva dos arquivos de produção da O121 está [nao verificado]. (RELATO.md:1242,11717,1291; test_contract_no_batida_date.py:430) [nao verificado]
-
-4. **Pronto.** A conta fecha em **29 = 23 + 3 + 3**. Alvo 6 se os três a situar ficarem fora; 5 se a gd baixar seu J. Os dois de disputa constituem causa própria. A gd está aprovada em cópia, pendente de pouso. O círculo da VAO permanece corretamente remetido ao chat. (RELATO.md:1006,1009,1873; BACKLOG.md:2425; contratos_estruturais.py:225-231) [nao verificado]
-
-5. **Motor e exportada.** Nenhum `!` novo. A, B e a entrada única exigem autorização própria. O proibido de tocar o gravado permanece, observada a L-113 para recálculo por evento já autorizado. (RELATO.md:38; CLAUDE.md:194-196; CORTES.md:786,949; LEIS.md:160)
-
-6. **Divergências de fundo:**
-
-   - O `PAREI` prescrito estaciona **toda a DIA**, inclusive D–E–G–F–C ainda pendentes. O hook reconhece o ID da obra inteira. Isso contraria a suspensão restrita a A e B. (CLAUDE.md:191; bin/hook_stop_fila1.py:1767-1784)
-   - E precisa condicionar J→P à prova de que a normalização civil preserva a decisão correta. `_so_a_data` participa da escolha da competência efetivamente recalculada. Zero diferença observada na guarda não prova ausência de efeito financeiro. (fechamento.py:2241-2277,2366-2369; CLAUDE.md:15-16,30-32)
-
-**Erros de citação:** MOTOR-14-VOLTA está em CORTES.md:949 nesta cópia. A chamada de `calcular_periodo` está em motor_calculo_v2.py:2877-2878. O último dia já consta pousado às 12:15 (RELATO.md:1016).
-
-Hash da cópia, sondas literais, PROCUREI, OMITI e ATALHO [nao verificado].
-
-_6511 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6512 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
