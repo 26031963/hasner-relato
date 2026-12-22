@@ -1,7 +1,155 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 17:45** · publicado em **22/12/2026 17:45** (UTC-3)
+> Ultima resposta processada: **22/12/2026 17:47** · publicado em **22/12/2026 17:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 17:47 · sessao 10ab76f170e4 · O199-DEVOLVE-O-BOTAO-DA-FOLGA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 6 | proximo: confirmar o bloqueio pela sessao conforme x_3 | onde: app/chamados/services/fio.py:480
+
+## 1. Bloqueios da volta anterior
+
+| Achado | Veredito nesta volta |
+|---|---|
+| B1 — Troca entre hora e folga | **Corrigido.** A intenção do formulário é comparada com a resposta relida sob trava. `app/chamados/services/fio.py:986,997-1009` |
+| B2 — Pergunta morta decide o dia | **Corrigido na escrita pelo modal.** Permanece uma divergência entre oferta e execução, descrita abaixo. `app/chamados/services/fio.py:433-443,480-494,1002-1003` |
+| B3 — Publicação ou tranca concorrente | **FILA.** A última volta restringe a entrada e conserva a fronteira de escrita. `app/chamados/services/fio.py:986-1009` |
+| B4 — Folga preexistente sob férias | **FILA.** Continua o desvio de `checar_declaracao` quando `ja_folga=True`. `app/chamados/services/validacao.py:591,615,631` |
+| B5 — Cartões vizinhos desatualizados | **Corrigido.** O detalhe perde o aceite coletivo e o modal atualiza o fio completo. `app/chamados/templatetags/chamados_tags.py:314`, `app/chamados/views.py:534`, `app/chamados/services/fio.py:866-870` |
+
+### B6 — BLOQUEIA. O modal pode oferecer aceite de folga que o próprio POST recusa
+
+**Produtor real:** a aprovação do fechamento pode criar uma tranca sem exigir TXT. O encerramento das disputas pode ocorrer posteriormente, em processo próprio, ou conservar uma disputa com outras perguntas vivas. `app/ponto/views.py:1300-1393`, `app/ponto/services/fechamento.py:1773-1802`, `app/chamados/services/competencia_trancada.py:165-184,305-334`.
+
+Caminho demonstrado pelo código:
+
+1. O colaborador responde `FOLGA_CONTESTA` enquanto a pergunta está viva. `app/chamados/services/disputa_emissao.py:1688-1740`.
+2. A competência é trancada, sem TXT nem holerite publicado. O C6 passa a considerar morta a pergunta cujo dia não recebeu toque administrativo posterior. `app/chamados/juizes.py:1092-1115,1603-1606`.
+3. Enquanto a disputa permanece aberta, o modal continua carregando essa pergunta. A filtragem pelo C6 ocorre somente nas disputas fechadas. `app/chamados/services/fio.py:433-443`.
+4. A guarda da O121 consulta a tranca somente quando há entrega no ato. Sem TXT e sem holerite, a testemunha chega ao estado `invalida` por ser resposta de escape. `app/ponto/services/fechamento.py:2059-2074`, `app/chamados/services/materializacao.py:707-715,1035-1040`.
+5. A guarda visual permite a folga inválida e renderiza **Aceitar folga do dia**. `app/chamados/services/fio.py:488-493`, `app/templates/chamados/partials/modal_fio.html:285-326`.
+6. O POST recém-alterado pergunta ao C6 e responde **Pergunta invalida.** `app/chamados/services/fio.py:1002-1003`.
+
+O botão pode continuar aparecendo após a recusa, pois a resposta renderiza novamente o mesmo universo do modal. `app/chamados/services/fio.py:866-870,433-443`.
+
+A regressão é da oferta de folga introduzida pela obra, combinada com a nova guarda da última volta. O caso sem TXT tem relevância própria, pois a base O121 possui testes que exigem a possibilidade de declaração e validação avulsas nessa condição. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:567-581,663-676`.
+
+Ocorrência efetiva em produção [nao verificado].
+
+## 2. Recorte autorizado
+
+| Item de x_4 | Conferência |
+|---|---|
+| 1. Retorno de `views.py` à chamada da base | O trecho chama `acao_validar_pergunta` sem `ato_humano`. `app/chamados/views.py:534` |
+| 2. Guarda do cartão exclui folga | Construído conforme pedido. `app/chamados/templatetags/chamados_tags.py:310-314` |
+| 3. Formulário envia a intenção | Construído conforme pedido. `app/templates/chamados/partials/modal_fio.html:325` |
+| 4. Leitura e conferência da intenção sob trava | Construído conforme pedido. `app/chamados/services/fio.py:986-1006` |
+| 5. Consulta ao C6 também na disputa aberta | Construído conforme pedido, com a divergência visual B6. `app/chamados/services/fio.py:976,1002-1003` |
+
+Os cinco pontos estão presentes. A identidade integral de `views.py` com a base, a contagem exata do delta e a ausência de outras alterações nesta volta estão [nao verificado]. A cópia não disponibiliza metadados Git.
+
+## 3. Matriz do formulário
+
+Considerando pergunta pertencente ao cartão, disputa no mesmo estado e demais guardas satisfeitas:
+
+| Campo enviado | Resposta relida | Resultado |
+|---|---|---|
+| Ausente | Hora | Validação ordinária de horário. |
+| `1` | Hora | Recusa por mudança da resposta. |
+| Ausente | Folga | Recusa por mudança da resposta. |
+| `1` | Folga viva | Entra no aceite individual. |
+| `1` | Folga morta | Pergunta inválida. |
+| Valor diferente de `1` | Hora | Validação ordinária de horário. |
+| Valor diferente de `1` | Folga | Recusa por mudança da resposta. |
+
+A matriz decorre da comparação literal do campo, da consulta ao C6 e da conferência anterior à chamada da validação. `app/chamados/services/fio.py:986-1009`.
+
+Uma tela anterior ao deploy, cujo formulário omita o campo, segue a primeira ou a terceira linha da matriz conforme a resposta encontrada. `app/chamados/services/fio.py:986,1004-1006`.
+
+O detalhe ignora esse campo e entra pela validação genérica, que recusa folga antes dos carimbos. `app/chamados/views.py:534`, `app/chamados/services/validacao.py:818-823`.
+
+## 4. Escrita antes da recusa e ordem das travas
+
+Com campo ausente e resposta transformada em folga, a porta toma a trava do colaborador, relê a pergunta e recusa antes de chamar `acao_validar_pergunta`. Portanto, preserva a validação, as decisões das irmãs e a declaração do dia. `app/chamados/services/fio.py:986-1009`.
+
+Existe uma escrita anterior ao processamento do POST. A entrada do modal marca as notas do colaborador como lidas pelo DP. Esse comportamento já pertence à casca. `app/chamados/views.py:914-916`, `app/chamados/services/nota.py:126-133`.
+
+Para a folga autorizada, a ordem observada é Empresa → Colaborador → Disputas → Chamados → Perguntas. As chamadas posteriores retomam as travas da mesma Empresa e do mesmo colaborador. `app/chamados/services/fio.py:992-1009`, `app/chamados/services/validacao.py:831-845,599-603`, `app/chamados/models.py:3239-3256`, `app/folha/export.py:599-618`.
+
+## 5. Vitalidade da pergunta
+
+Uma resposta ordinária de folga, respondida e ainda pendente, conserva a vitalidade pelo C6 enquanto estiver fora dos vetos de identidade, validação, tranca e decisão humana. A comparação com a luz do marco também conserva a resposta sem horário comparável. `app/chamados/juizes.py:1595-1639,1546-1557`.
+
+O problema demonstrado em B6 é justamente a diferença entre essa autoridade e a guarda que desenha o botão das perguntas de disputa aberta.
+
+O RED da pergunta retratada constrói diretamente a identidade terminal. Ele comprova o comportamento pretendido do POST sobre esse acervo. A produção específica da mesma retratação pelos chamadores de `remover_motivo` citados no laudo anterior permanece [nao verificado]. `app/chamados/tests/test_o199_botao_da_folga.py:268-297`.
+
+## 6. Telas
+
+| Tela | O supervisor encontra | Comportamento |
+|---|---|---|
+| Modal do fio | Resposta, frase sobre decisão do dia e botão **Aceitar folga do dia** quando permitido. | Aceite individual, com re-render do fio inteiro. Ressalva B6. `app/chamados/templatetags/chamados_tags.py:212-214`, `app/templates/chamados/partials/modal_fio.html:285-326`, `app/chamados/services/fio.py:866-870` |
+| Detalhe | Resposta com indicação de validação pendente e possibilidade de rejeição. | O aceite foi retirado conforme o recorte. POST direto recebe recusa. `app/templates/chamados/partials/_pergunta_card.html:27-54,126-139`, `app/chamados/templatetags/chamados_tags.py:314`, `app/chamados/services/validacao.py:821-823` |
+| Central | Destino para o cartão quando a pergunta está viva e possui formulário. | Abre o modal e posiciona a pergunta. O lote genérico recusa folga e conserva os pendentes. `app/chamados/services/fio.py:539-553`, `app/chamados/services/tarefa_do_dia.py:1054-1073`, `app/templates/chamados/painel_gestao.html:474-484,555-569`, `app/chamados/views_cobrar.py:226-235` |
+| Drawer do calendário, Resolver dia | A resposta pode aparecer sob o rótulo de hora declarada, acompanhada do motivo da impossibilidade de validação. | O estado `invalida` impede a ação `validar_hora`. O aceite de folga fica no fio. `app/colaboradores/services/calendario.py:119-135`, `app/templates/ponto/partials/_veredito_dia.html:9-32` |
+
+O detalhe fica sem instrução específica para abrir o aceite no fio. Isso decorre do recorte autorizado que retirou o botão daquele cartão. `app/templates/chamados/partials/_pergunta_card.html:27-55,126-139`.
+
+## 7. Quem mais lê as guardas
+
+- `pode_validar_no_cartao` é lida pelo partial do detalhe, tanto na carga da página quanto na devolução HTMX do cartão. `app/templates/chamados/partials/_pergunta_card.html:54`, `app/templates/chamados/detalhe_local.html:290`, `app/chamados/views.py:439`.
+- `pode_validar_pergunta_no_fio` alimenta o filtro do modal, a guarda do cartão, a consulta de destinos da Central e o Resolver dia. `app/chamados/templatetags/chamados_tags.py:296-314`, `app/chamados/services/fio.py:550-552`, `app/colaboradores/services/calendario.py:110,129`.
+- Central e Resolver dia filtram vitalidade antes de oferecer suas ações. O modal conserva o universo histórico das disputas abertas, origem da divergência B6. `app/chamados/services/fio.py:433-443,539-542`, `app/colaboradores/services/calendario.py:700-704`.
+
+## 8. Testes [nao verificado]
+
+- Os dois REDs de troca de resposta exercitam o escritor da resposta do colaborador, conferem a tela inicialmente apresentada e comparam as fotografias após a recusa. São capazes de detectar a volta da autorização pelo conteúdo encontrado no POST. `app/chamados/tests/test_o199_botao_da_folga.py:226-266`.
+- O RED da pergunta morta comprova a recusa e preservação das decisões, porém verifica a oferta visual somente **antes** da retratação. Por isso não detecta o botão que continua aparecendo depois da morte. `app/chamados/tests/test_o199_botao_da_folga.py:268-297`.
+- Os testes de tranca sempre semeiam TXT. Falta cobertura da divergência B6, que depende justamente da ausência de TXT. `app/chamados/tests/test_o199_botao_da_folga.py:584-614`.
+- A inversão dos casos do detalhe é coerente com o corte. Os testes continuam exigindo o aceite, o encerramento das irmãs e o rollback pelo modal, acrescidos da recusa no detalhe. `app/chamados/tests/test_o199_botao_da_folga.py:179-224,305-330,362-373,414-438`.
+- A exclusão de `lido_dp_em` da fotografia das notas corresponde à escrita real da entrada do modal. `app/chamados/tests/test_o199_botao_da_folga.py:129-134`, `app/chamados/views.py:914-916`.
+
+Os três mutantes pedidos nos itens 2, 4 e 5 têm testes candidatos para matá-los. A execução vermelha dos mutantes, o RED contra a implementação anterior e os resultados da suíte inteira estão [nao verificado]. [nao verificado]
+
+## 9. Classes de reprovação
+
+| Classe | Resultado |
+|---|---|
+| Segundo juiz | O reconhecimento da folga, C6 e guarda da competência continuam reutilizando suas autoridades. `app/chamados/services/validacao.py:518-520,585,604`, `app/chamados/services/fio.py:1002` |
+| Segundo escritor | A validação, reabertura, silêncio e declaração continuam pelas portas existentes. `app/chamados/services/validacao.py:523-548,625-669` |
+| Relógio fora da borda | Os instantes dos carimbos e do silêncio são obtidos dentro do ato travado. `app/chamados/services/validacao.py:172,542,593-626` |
+| Derivação paralela | **B6.** A oferta visual deixa de reconhecer uma parte da recusa da escrita. `app/chamados/services/fio.py:480-494,1002-1003` |
+| Ordem das travas | A ordem individual permanece preservada, com a concorrência externa de B3 em fila. `app/chamados/services/validacao.py:831-845,599-603` |
+| Campo com dois significados | `aceite_de_folga` expressa a intenção do formulário. O código persistido comprova a natureza da resposta. `app/chamados/services/fio.py:986,1004-1006` |
+
+A seleção das irmãs exclui conversas. As portas examinadas de emissão de conversa usam escolhas próprias ou data e hora, e a emissão de perguntas de horário sem dia do turno é recusada. `app/ponto/services/veredito_celula.py:170-180`, `app/chamados/services/acoes_disputa.py:302-308`, `app/chamados/services/disputa_emissao.py:453-469,1547-1553`.
+
+## 10. Fila consolidada
+
+- **FILA 1 — B3.** Publicação concorrente do holerite e tranca concorrente. Produtores reais nas portas de publicação e aprovação. A última volta restringe o aceite, sem ampliar o intercalamento anterior. `app/holerite/management/commands/processar_lote_holerite.py:124-145`, `app/ponto/views.py:1393`, `app/chamados/services/validacao.py:585-667`. Dona indicada em `app/docs/BACKLOG.md:1414`.
+- **FILA 2 — B4.** Folga suprimida por férias. O produtor real é o agendamento de férias, que preserva a folga anteriormente lançada. O aceite de folga preexistente continua pulando a conferência da declaração. Defeito da base conforme o recorte, sem agravamento identificado pela última volta. `app/ferias/models.py:432-449`, `app/ponto/precedencia.py:558-580`, `app/chamados/services/validacao.py:591,615-667`.
+- **FILA 3 — Oferta da principal com impedimento de irmã.** A materialização produz pendência administrativa, e o clique de folga consulta todas as irmãs vivas. A Central consulta a pergunta selecionada. A recusa preserva o ato inteiro. `app/chamados/services/materializacao.py:1609-1610`, `app/chamados/services/validacao.py:604-614`, `app/chamados/services/fio.py:539-553`.
+- **FILA 4 — Recálculo ordinário após commit.** O aceite utiliza a porta de declaração que agenda o efeito mensal. Falha efetiva em produção [nao verificado]. `app/escala/folgas.py:466-467`, `app/ponto/portas/celula.py:1449-1462`, `app/ponto/services/fechamento.py:2385-2399`.
+- **FILA 5 — Consultas do detalhe por cartão.** Cada cartão chama a testemunha sem compartilhar o memo usado pelo modal e pela Central. `app/templates/chamados/partials/_pergunta_card.html:47`, `app/chamados/templatetags/chamados_tags.py:161-166`, `app/chamados/services/fio.py:533,583,710-711`.
+- **FILA 6 — Aviso do lote misto.** A porta retorna os avisos, porém a interface prioriza a contagem quando houve algum sucesso. `app/chamados/views_cobrar.py:226-235`, `app/templates/chamados/partials/_lista_chamados.html:156-167`.
+
+## 11. Aval x_3
+
+| Exigência | Resultado |
+|---|---|
+| (1) Última volta limitada ao recorte | Cinco alterações presentes. B6 permanece. `app/chamados/services/fio.py:480-494,986-1009`, `app/chamados/views.py:534`, `app/chamados/templatetags/chamados_tags.py:314`, `app/templates/chamados/partials/modal_fio.html:325` |
+| (2) Construção sobre a árvore da O121 e pouso posterior | Compatível com a dependência técnica da O121 e com a regra de ordem de pouso. Ancestralidade e pouso efetivo [nao verificado]. `app/docs/PROMPTS.md:3677,4179` |
+| (3) TELA-DO-COLAB-NAVEGADOR-V2 pode construir em paralelo | Despacho efetivo [nao verificado]. |
+| RED e mutantes | Cobertura estática dos três novos casos conferida. Execução [nao verificado]. |
+| Um verificador, inteira e Opus final | Este é o laudo desta volta. Demais execuções [nao verificado]. |
+| Preservação da competência entregue | O código distingue ato individual autorizado pela O121 de validação genérica e consulta os vetos existentes. Preservação efetiva do TXT e dos valores de produção [nao verificado]. `app/chamados/services/validacao.py:818-834`, `app/ponto/services/fechamento.py:2059-2074` |
+| Job do construtor, DESPACHO no RELATO e ausência de cancelamentos | [nao verificado]. |
+
+A lei de bloqueio e a regra de encerramento por teto constam em `CLAUDE.md:169-177,222-237`. O aval original resumido consta em `app/docs/PROMPTS.md:4184`. A conferência integral do novo aval contra seu registro em CORTES permanece [nao verificado].
+
+**Conclusão:** B1, o caminho de escrita de B2 e B5 foram corrigidos. B6 requer confirmação pela sessão, conforme a condição de encerramento prevista em x_3. `app/chamados/services/fio.py:433-443,480-494,986-1009`, `app/chamados/views.py:534`.
+
+Verificação exclusivamente estática. Hash, resultados dos ensaios, contagens de produção e recontagem após o aceite [nao verificado]. Nenhum arquivo foi criado, editado ou apagado.
 
 ## 22/12 17:45 · sessao 4d013d38bcca · PORTA-MEDE-A-QUE-VAI-SAIR · verificador · origem=Code
 
@@ -1473,131 +1621,4 @@ Central e modal executam a testemunha dentro de laços. O número efetivo de con
 
 A cópia contém a implementação examinada. O hash Git, a comparação de ancestralidade e os números de produção citados nos anexos estão [nao verificado]. O parecer é de leitura estática, sem execução de testes e sem criação ou alteração de arquivos. [nao verificado]
 
-## 22/12 13:47 · sessao e77f2c55abc9 · O121 · censo · origem=Code
-
-RESUMO: a oferta de Trabalhou repete a grade e o julgamento do histórico por candidato, e a validação de hora perde o memo dos fechos | proximo: alimentar os mesmos juízes com uma carga por abertura | onde: app/colaboradores/services/calendario.py:197-237
-
-## 1. Consultas repetidas
-
-A sonda mede somente `contexto_calendario`. A seleção das pessoas e a contagem dos dias retidos acontecem anteriormente. `x_3_sonda.py:14-26`
-
-### A. Simulação de Trabalhou
-
-Cada dia oferecido, sem veto inicial, chama `simular_trabalhou`. A função pode montar a grade de uma a cinco vezes, conforme os candidatos de preenchimento e flip. `app/colaboradores/services/calendario.py:201-211`, `app/ponto/services/veredito_celula.py:388-489`
-
-| Função | Tabela lida | Frequência por ensaio da grade |
-|---|---|---|
-| `montar_grade_prevista_periodo_por_turno` | EscalaColaborador, TipoEscala, CelulaDia | Duas consultas. Recarrega os vínculos da pessoa e as células da janela. `app/escala/utils.py:1437-1445` |
-| `marcos_dna_periodo`, `pausas_dna_periodo` | CelulaDia | Duas consultas do DNA já disponível. `app/escala/utils.py:1566-1567` |
-| `folgas_do_periodo` | FolgaDia | Uma consulta, abrangendo meses inteiros. `app/escala/utils.py:1586`, `app/escala/alimentacao.py:83-104` |
-| `_parear` → `_carregar_dias_das_batidas` | CelulaDia, EscalaColaborador, TipoEscala | Duas chamadas por ensaio. Cada chamada, quando há contexto histórico, faz uma consulta de células e uma ou duas de vínculos. `app/escala/utils.py:1625,2078`, `app/ponto/turnos.py:3196-3222`, `app/escala/alimentacao.py:145-158` |
-| `_aplicar_folgas_foto` | FolgaDia | Uma consulta das folgas lançadas da pessoa. `app/escala/utils.py:1244-1248`, `app/ponto/precedencia.py:226-245` |
-| `_marcar_ausencias` | Ausencia, Justificativa, TipoAusencia | Duas consultas mais uma condicional, quando existe cobertura de ausência. `app/escala/utils.py:1305-1325`, `app/ponto/catalogo/ausencias.py:240-280` |
-| `_dar_razao_as_sobras` → `cxr_lavrado` | MetricaSnapshot | Até uma consulta por ensaio que precise dessa classificação. `app/escala/utils.py:1028-1053`, `app/ponto/services/cxr_na_lista.py:152-179` |
-
-Ainda existe leitura adicional de células no ramo intermitente, para ampliar a janela da reserva. `app/escala/utils.py:1615-1623`
-
-**A multiplicação importante é dias × ensaios × leituras da grade.** O número efetivo de ensaios e consultas de cada pessoa da sonda permanece [nao verificado].
-
-### B. Validação da pergunta de horário
-
-`_opcoes_resolver_f1a` consulta `estado_aplicacao_pergunta` para cada resposta de horário apresentada pela tarefa. `app/colaboradores/services/calendario.py:116-133`
-
-- `_k6_que_barra` e `_competencia_que_barra` chamam `motivo_que_barra_ato_humano` sem memo compartilhado. Uma aplicação simples pode passar três vezes pela composição, e o caminho de aplicação do par pode passar nove vezes, com retornos antecipados dependendo do resultado. `app/chamados/services/materializacao.py:890-955,1017-1083`
-- Cada consulta nova das fontes custa uma ou duas consultas a `ExportacaoDominio` e uma a `Holerite`, com o lote publicado. Quando necessário, consulta também `PeriodoFechado` ou a F6, que lê `Empresa` e `FechamentoMensal`. Repetem-se as fontes da mesma pessoa e competência. `app/folha/export.py:696-742`, `app/folha/models.py:203-222`, `app/ponto/services/fechamento.py:2040-2077`, `app/ponto/janelas.py:49-60,87-105`
-- `_ts_tipo_do_plantio` chama `_tipo_pelo_marco`, `_marcos_da_regua` condicionalmente e `_ajustar_saida_overnight`. Reconsulta células e vínculos para cada derivação da hora. Essas consultas também se repetem ao derivar a irmã. `app/chamados/services/materializacao.py:522-606,721-780`, `app/chamados/juizes.py:308-344`
-- `_batidas_na_janela_do_plantio` faz uma ou duas consultas a `Batida`. `_vizinha_mesmo_tipo` faz duas por chamada. `_plantio_preenche_furo_na_data` consulta uma `CelulaDia` da pergunta. `app/chamados/services/materializacao.py:96-130,435-486,1091-1100`
-- `par_do_intervalo` pode consultar a pergunta irmã e suas decisões, derivar novamente o horário, consultar sua batida existente e repetir quatro consultas de vizinhança para as duas metades. A colisão acrescenta leitura de `Batida` e pode consultar a escala. `app/chamados/services/materializacao.py:154-176,198-270`, `app/ponto/registro_batida.py:124-154`
-- `motivo_implausivel_validacao` pode recorrer à escala ativa e ao tipo de escala para encontrar o marco esperado. `app/chamados/juizes.py:2090-2158,2265`, `app/colaboradores/services/calendario.py:131`
-
-### C. Outras consultas recorrentes do calendário
-
-| Função | Custo |
-|---|---|
-| `flips_de` | Uma consulta a LogAuditoria por dia com batidas. `app/colaboradores/services/calendario.py:825`, `app/ponto/services/flip_batida.py:132-142` |
-| `procedencia` | Uma consulta a PerguntaDisputa, com decisões e autor, por dia com marca originada de pergunta. `app/colaboradores/services/calendario.py:831`, `app/ponto/services/procedencia_batida.py:34-53`, `app/chamados/models.py:4205-4224` |
-| `classificar_presenca_turno` | Uma a quatro consultas a PingGeo por entrada. `app/colaboradores/services/calendario.py:910`, `app/ponto/presenca.py:29-80` |
-| `agrupado_sob_pai_vivo` | Uma consulta ao ChamadoColaborador por filho examinado. Pode repetir o mesmo pai. `app/colaboradores/services/calendario.py:658-663`, `app/chamados/models.py:904-925` |
-| `pergunta_viva` | Chamada avulsa por pergunta. Condicionalmente consulta ausência, célula, escala, turnos e lastro da materialização. `app/colaboradores/services/calendario.py:700`, `app/chamados/juizes.py:1595-1691,751-893`, `app/escala/servico_jornada.py:280-405` |
-| `dias_trancados` dentro de C6 | A tranca possui memo por competência. A procura de toque humano pode repetir até cinco consultas de trilha, células e chamados, quando o toque continua ausente. `app/chamados/juizes.py:1199-1219,1380-1509` |
-
-## 2. Trabalho caro em memória
-
-O custo mais evidente é o julgamento de **todo o histórico da pessoa por ensaio**.
-
-- `simular_trabalhou` filtra o histórico apurável inteiro a cada dia candidato. `app/ponto/services/veredito_celula.py:402-405`
-- A grade reconstrói e ordena esse histórico, substituindo a janela pelas marcas reais ou simuladas. `app/escala/utils.py:1459-1473`
-- Cada um dos dois pareamentos percorre o histórico, recompõe as células e os papéis da ata, segmenta os vínculos, copia marcas e executa o pareador antes de recortar o resultado pedido. `app/ponto/turnos.py:3185-3236,1886-1972`
-- A carga da tarefa também monta todas as tarefas da janela na primeira solicitação de um dia. Esse trabalho já é memoizado. `app/chamados/services/tarefa_do_dia.py:767-773`
-- A composição de decisões da pergunta e o julgamento C6 são repetidos sobre as perguntas da janela. O prefetch economiza consultas, mas permanece a redução das decisões. `app/colaboradores/services/calendario.py:688-702`, `app/chamados/models.py:5150-5162`
-
-A sonda não permite distinguir tempo de SQL, montagem de objetos ORM e CPU dos juízes. [nao verificado]
-
-## 3. O que pertence à O121
-
-Os caminhos da O121 identificáveis nesta cópia são:
-
-- Composição dos fechos para o ato humano e sua aplicação às ofertas de feriado, flip, Trabalhou e validação de horário. `app/ponto/services/fechamento.py:2012-2020`, `app/colaboradores/services/calendario.py:126,162-234,942`
-- Ensaio antecipado de Trabalhou para publicar impedimentos antes do POST, inclusive os da virada de competência. `app/colaboradores/services/calendario.py:201-227`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:748-773`
-- Guarda ampliada da testemunha de aplicação da pergunta, mediante `ato_humano=True`. `app/chamados/services/materializacao.py:895-904,1031-1041`
-- Alimentação do histórico cru e apurável na entrada do calendário. `app/colaboradores/services/calendario.py:432-444`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1498-1548`
-
-O pareador, o simulador, a derivação da hora e as consultas ordinárias de apresentação já possuem consumidores ou antecedentes no código. A comparação exata, função por função, contra a árvore sem a obra está [nao verificado].
-
-## 4. Alimentação existente e passagem que falta
-
-| Alimentação existente | Situação |
-|---|---|
-| `memo_fechos` | Já chega ao flip, à oferta de Trabalhou e à carga da tarefa. `_opcoes_resolver_f1a` não o entrega a `estado_aplicacao_pergunta`. `app/colaboradores/services/calendario.py:126,184,201,216,234-237` |
-| `CargaDaJanela` | Já chega a `_marcos_do_dia`. `simular_trabalhou` recebe apenas `batidas`, e `grade_dia` deixa de transmitir a carga ao construtor da grade. `app/colaboradores/services/calendario.py:209-211`, `app/ponto/services/simular_dia.py:5-9` |
-| `celulas=` para DNA | Já existe em `marcos_dna_periodo` e `pausas_dna_periodo`. O construtor chama ambos sem repassar `_cels_gr`. `app/escala/utils.py:28-47,85-102,1566-1567` |
-| `batidas_lidas`, `celulas_lidas`, `escalas_ata` | Existem no carregador histórico e são utilizados pela carga e pelo flip. O `_parear` dos ensaios usa `turnos_do_colab` sem essas alimentações. `app/ponto/turnos.py:3145-3222,3380-3389`, `app/escala/utils.py:1606-1611` |
-| `carga_da_vida` | Já alimenta C6 em lote, inclusive ausências, testemunhas, trilha, vínculos e grades. O calendário inicial chama `_pv` avulso. A tarefa utiliza a carga. `app/chamados/services/carga_pergunta_viva.py:67-162`, `app/colaboradores/services/calendario.py:700`, `app/chamados/services/tarefa_do_dia.py:690-699` |
-| `carga=` no plantio | `_ts_tipo_do_plantio`, `_tipo_pelo_marco` e `_ajustar_saida_overnight` já aceitam alimentação. `_estado_pelo_derivador` chama a derivação avulsa. `app/chamados/services/materializacao.py:689,739,778,1026` |
-| `pings_por_batida` | Já existe carga plural de PingGeo. O calendário omite `pings=`. `app/ponto/presenca.py:19-29`, `app/colaboradores/services/calendario.py:910` |
-
-## 5. Menor desenho
-
-Proponho três intervenções de alimentação, mantendo as funções decisoras existentes.
-
-**Primeira — aproveitar o memo dos fechos.** Propagar `memo_fechos` desde `_opcoes_resolver_f1a` por `estado_aplicacao_pergunta`, `entrega_que_barra_a_validacao`, `_k6_que_barra` e `_competencia_que_barra`. Conservar as chaves atuais e a composição completa de todos os dias atingidos pelo ato. `app/colaboradores/services/calendario.py:107-139`, `app/chamados/services/validacao.py:214-229`, `app/chamados/services/materializacao.py:890-955`, `app/ponto/services/fechamento.py:2035-2077`
-
-**Segunda — aproveitar a carga da simulação.** Fazer a carga chegar de `simular_trabalhou` a `grade_dia`, aproveitar os mapas de DNA e alimentar os pareamentos com células históricas e vínculos já lidos. Introduzir alimentação das folgas lançadas, cobertura de ausência, catálogo e justificativas. Cada ensaio continua reconstruindo as marcas e atas específicas do seu candidato, com o mesmo universo histórico. `app/ponto/services/veredito_celula.py:388-489`, `app/ponto/services/simular_dia.py:5-9`, `app/escala/utils.py:1437-1473,1566-1625,2022-2078`
-
-**Terceira — aproveitar as cargas das perguntas.** Alimentar C6 e o derivador de hora pelas interfaces existentes. Completar a alimentação das buscas de marcas e irmãs preservando seus filtros, ordenação, desempates e distinção entre marca crua e apurável. `app/chamados/services/carga_pergunta_viva.py:67-162`, `app/chamados/services/materializacao.py:96-176,689-780,1091-1100`
-
-### Provas de igualdade
-
-Estender os testes existentes para comparar o contexto integral, as ofertas e os resultados do POST, com consultas capturadas para 1, 5 e 31 dias candidatos. [nao verificado]
-
-- `test_memo_da_oferta_preserva_a_composicao_e_custa_por_competencia` e `test_leitura_dos_fechos_da_tarefa_custa_por_pessoa_e_competencia`. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1380,1460`
-- `test_calendario_reusa_historico_no_corte_inclusivo_sem_mudar_turnos` e `test_alimentada_e_igual_a_do_banco_e_nao_consulta_celula`. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1498`, `app/escala/tests/test_grade_alimentada.py:45`
-- Casos de virada, holerite, tranca, relavra e preservação dos fatos na recusa. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:690-837,879,934,1656-1672`
-- Igualdade das opções C19 e chegada do formulário ao escritor. `app/ponto/tests/test_resolver_f1a_grade.py:208-273`
-
-### Risco de memo velho
-
-O POST relê a empresa sob as travas e consulta novamente fechos e marcas. O lote pode escrever um dia antes de julgar o seguinte. Portanto, proponho cargas locais à abertura e cargas novas sob a trava de cada ato de escrita. `app/ponto/services/veredito_celula.py:274-304,512-548`, `app/ponto/views.py:3630-3643`
-
-Há precedente explícito para esse risco. C20 conserva somente o resultado positivo de toque humano, pois uma resposta negativa pode deixar de valer dentro do próprio pedido. Também há memo associado à aquisição da trava. `app/chamados/juizes.py:1285-1292,1382-1414`
-
-A igualdade após qualquer alteração proposta precisa ser demonstrada pelos testes. [nao verificado] [nao verificado]
-
-## 6. Por que algumas pessoas quase não pagam
-
-Medianas dos três tempos e contagens fornecidos:
-
-| Pessoa | Dias retidos | Sem obra | Com obra | Diferença |
-|---|---:|---:|---:|---:|
-| col534 | 31 | 104 consultas / 1.206 ms | 975 / 2.642 ms | +871 consultas |
-| col717 | 31 | 43 / 130 ms | 42 / 139 ms | −1 consulta |
-| col926 | 25 | 138 / 1.391 ms | 1.180 / 7.994 ms | +1.042 consultas |
-| col82 | 9 | 231 / 1.531 ms | 587 / 5.839 ms | +356 consultas |
-
-`x_1_com_a_obra.txt:4-7,16`, `x_2_sem_a_obra.txt:4-7,16`
-
-Os dias retidos pela folha e os dias que efetivamente passam pela simulação do calendário têm predicados diferentes. A folha seleciona por motivo de retenção. O calendário exige oferta do Resolver, status admitido, dia passado e ausência dos vetos iniciais. A testemunha de horário depende ainda das perguntas e respostas presentes. `app/folha/fora_da_folha.py:129-168`, `app/colaboradores/services/calendario.py:93-104,191-237`
-
-Isso permite 31 dias retidos com pouquíssimos ensaios caros. A condição concreta de col717, inclusive seu histórico, suas perguntas, seus fechos e quantos candidatos foram simulados, está [nao verificado].
-
-_6522 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6523 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
