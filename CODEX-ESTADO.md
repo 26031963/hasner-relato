@@ -1,7 +1,506 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 22:12** · publicado em **21/12/2026 22:13** (UTC-3)
+> Ultima resposta processada: **21/12/2026 22:16** · publicado em **21/12/2026 22:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 22:16 · sessao a6ec7093919a · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: medir B1 e B2 na sombra | onde: CLAUDE.md:162-167
+
+## A. Juízo pela lei
+
+O PRINCÍPIO distingue o achado comprovado da hipótese em memória. Também bloqueia expressamente a regressão criada pela volta. A dúvida permanece bloqueante até sua resolução. `CLAUDE.md:162-167`
+
+### B1 — Bloqueia por dúvida de regressão na testemunha
+
+**O dinheiro sai do motor.** O censo dos consumidores de `rubricas_por_dia` encontrou estes caminhos de produção.
+
+| Leitor | Efeito | Fonte |
+|---|---|---|
+| Fechamento | Lavra `DiaPago`, versão `oraculo` | `app/ponto/services/fechamento.py:1493-1532` |
+| `diff_calculador` | Publica divergências acima de 0,02 h e CSV opcional | `app/ponto/management/commands/diff_calculador.py:574-592,688-695` |
+| Mensal e TXT | Usam o noturno apurado pelo motor | `app/ponto/services/fechamento.py:1215,1239-1240`, `app/folha/export.py:461` |
+| Espelho e PDF | Leem a lavratura `motor` | `app/ponto/services/dia_pago.py:930-953`, `app/ponto/services/espelho.py:464-466` |
+| Holerite | Entrega o PDF importado | `app/holerite/views.py:1391-1405` |
+| Selo e trava do TXT | Conferem a lavratura `motor` | `app/folha/porta_export.py:451,615,676-721` |
+
+A lavratura registra eventual falha de execução do oráculo. A diferença numérica entre as duas versões, por si, fica fora dessa condição. O `diff_calculador` é diagnóstico executado por ato. `app/ponto/services/fechamento.py:1533-1546`, `app/config/crons.py:1126-1133`
+
+**A classe da divergência já existe na main.** A pausa batida pode dividir um par cujo noturno integral alcança a prorrogação depois das 5h. A própria releitura documenta a diferença entre 480 minutos no par integral e 390 nos segmentos. `app/ponto/calculador/periodo.py:501-511`, `app/ponto/tests/test_o280_bateria_da_lei.py:4463-4501`
+
+A b1 acrescenta uma nova geometria de entrada nessa classe. Duas batidas e uma pausa fixa carimbada passam a produzir segmentos separados. O segmento iniciado às 5h perde a prorrogação que o par integral reconhecia. `app/ponto/motor_calculo_v2.py:105-118,3126-3129,3593-3596`, `app/ponto/calculador/alimentacao.py:150-176`, `app/ponto/calculador/regras.py:82-89`
+
+No exemplo do x_1, a dedução estática é de 420 contra 240 minutos de relógio. A sonda deve medir os minutos legais, já com o fator da CCT. `app/ponto/motor_calculo_v2.py:1090-1118`, `app/ponto/calculador/regras.py:82-89`
+
+**Juízo:** há uma classe herdada e uma nova forma de alcançá-la pela b1. A reprodução do caso novo pela porta de produção e sua incidência nas competências 11 e 12 estão [nao verificado]. O bloqueio atual decorre da dúvida sobre regressão, conforme `CLAUDE.md:162-167`.
+
+### B2 — Bloqueia por dúvida de produtor do dia misto
+
+O motor e a lavratura financeira somam as rubricas assim.
+
+| Rubrica | Fonte financeira |
+|---|---|
+| Noturno e intra indenizada | Normal + FT |
+| Atraso e antecipada | Normal, com o crédito parcial aplicável ao atraso |
+| HE e trabalhadas | Normal + tratamento da partição FT pelo fechamento |
+
+`app/ponto/motor_calculo_v2.py:321-396`, `app/ponto/services/fechamento.py:1215-1271`, `app/ponto/services/dia_pago.py:198-299`
+
+**Pontualidade na main.** A classe de divergência é anterior à b1. O motor limita a cobrança pelo trabalhado normal, enquanto a testemunha entrega ao teto o trabalhado dos segmentos do dia, incluindo FT. `app/ponto/motor_calculo_v2.py:1193-1203,1348-1359`, `app/ponto/calculador/alimentacao.py:599-608`, `app/ponto/calculador/periodo.py:820-831`
+
+A pausa fixa pode criar uma divergência em um dia que anteriormente tinha desconto zero. No exemplo estático com previsto 660, a passagem de 690 para 630 minutos normais produz déficit de 30 minutos. A FT adicional ainda pode zerar o teto da testemunha. `app/ponto/motor_calculo_v2.py:1348-1359,3593-3608`, `app/ponto/calculador/alimentacao.py:599-608`
+
+**Intra na b1.** O novo mapa entrega a intra do período carimbado como decisão do dia inteiro. A partição FT deixa essa rubrica fora dos campos que recompõe. Assim, os 60 minutos de intra de uma FT podem permanecer no mensal e no `DiaPago` motor, enquanto passam a zero no oráculo. `app/ponto/calculador/alimentacao.py:378-421,609-619`, `app/ponto/calculador/regras.py:865-874,986-990`
+
+A célula compartilhada e a guarda da pré-assinalação restringem o produtor ordinário. A composição entre fatias e a classificação alternativa do intermitente deixam a possibilidade em aberto. `app/escala/models.py:1236-1243`, `app/ponto/motor_calculo_v2.py:2095-2106,2679-2686,2794-2843`, `app/ponto/services/fechamento.py:279-332,413-439`
+
+Existem 18 dias mistos históricos registrados. A presença simultânea do carimbo b1 permanece [nao verificado]. `app/docs/CORTES.md:925`, `app/docs/RELATO.md:83`
+
+**Juízo:** a divergência numérica específica depende de um produtor cuja ausência ainda precisa ser demonstrada. Mantém-se o bloqueio por dúvida. `CLAUDE.md:165-167`
+
+### B3 — Retira o bloqueio
+
+O corte admite expressamente conflito no motor resolvido pela regra desta fatia e proíbe trazer linhas da NOTURNO. `app/docs/PROMPTS.md:4183`
+
+Comparação das adições dos hunks fornecidos em x_5 e x_6, sobre os quatro sítios comuns da main.
+
+| Operação | Adição da NOTURNO | Adição da b1 |
+|---|---|---|
+| Recorte 12x36 | Recorta por `_e_he, s` | Escolhe a janela pré-assinalada ou o recorte original |
+| Gatilho 12x36 | Usa duração desde `_e_he` | `if pre_assinalada or _liq > 360` |
+| Recorte Comercial | Recorta por `_e_he, s` | Escolhe a janela pré-assinalada ou o recorte original |
+| Gatilho Comercial | Usa duração desde `_e_he` | `if pre_assinalada or _liq > 240` |
+
+Hunks de x_5 com início em `app/ponto/motor_calculo_v2.py:3081,3551`. Sítios correspondentes da b1 em `app/ponto/motor_calculo_v2.py:3126-3136,3593-3602`.
+
+A importação comum de `turno_cruza_meia_noite` já pertencia à main. A b1 a reindenta no ramo legado do limite Comercial. As assinaturas da base da HE conservam a forma anterior. `app/ponto/motor_calculo_v2.py:1951,1977-1995,3162,3622,3773`
+
+As quatro remoções comuns representam edição dos mesmos sítios. As adições implementam decisões distintas. Pelo sentido literal do corte, retiro B3. `app/docs/PROMPTS.md:4183`
+
+A comparação foi feita pelos patches fornecidos. A confirmação independente dos SHAs por Git está [nao verificado].
+
+## B. Sonda
+
+A sonda conserva a porta, frota e instante do x_2. A leitura diária chama as propriedades reais de `ResultadoMes`, a lavratura em memória e `rubricas_por_dia` com os argumentos usados pelo fechamento. Isso permite identificar também as diferenças normais entre o motor bruto e a projeção financeira da FT. `app/ponto/services/fechamento.py:1377,1452-1512`, `app/ponto/motor_calculo_v2.py:321-396`
+
+O delta é **motor menos calculador**, em minutos. A soma absoluta evita cancelamento entre divergências de sinais opostos. A detecção de pausa batida usa as respostas dos juízes, inclusive antes do recorte financeiro. `app/ponto/motor_calculo_v2.py:2097-2128,2664-2722`, `app/ponto/turnos.py:485-548`
+
+```python
+import json
+import math
+import sys
+import traceback
+from collections import defaultdict
+from datetime import datetime
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from ponto import juiz_batida
+from ponto.calculador.alimentacao import (
+    insumos_do_calculador,
+    rubricas_por_dia,
+)
+from ponto.models import DiaPago, FechamentoMensal
+from ponto.motor_calculo_v2 import MotorBase, ResultadoMes
+from ponto.services import dia_pago, fechamento
+from ponto.turnos import intervalos_do_turno, pausas_abaixo_do_piso
+
+
+ANO = 2026
+MESES = (11, 12)
+AGORA = datetime.fromisoformat("2026-12-21T16:52:00-03:00")
+TOL = 0.05
+
+CAMPOS_HORAS = tuple(
+    campo for campo in dia_pago.CAMPOS_DIA
+    if campo.startswith("horas_")
+)
+CAMPOS_DIA = (*CAMPOS_HORAS, "horas_extras", "horas_reflexo_dsr")
+CAMPOS_MES = sorted(
+    campo.name
+    for campo in FechamentoMensal._meta.fields
+    if campo.get_internal_type() in {
+        "FloatField", "DecimalField", "IntegerField",
+        "PositiveIntegerField", "SmallIntegerField",
+        "PositiveSmallIntegerField",
+    }
+    and campo.name not in {"id", "mes", "ano"}
+)
+
+RUBRICAS = {
+    "noturno": ("horas_noturnas",),
+    "trabalhadas": ("horas_trabalhadas",),
+    "he": ("horas_extras_50", "horas_extras_100"),
+    "intra": ("horas_intra_indenizada",),
+    "atraso": ("horas_atraso",),
+    "antecipada": ("horas_saida_antecipada",),
+}
+
+
+class ErroSonda(RuntimeError):
+    pass
+
+
+def serializar(**registro):
+    return "JSONDUMP " + json.dumps(
+        registro, allow_nan=False, sort_keys=True
+    )
+
+
+def emitir(**registro):
+    print(serializar(**registro), flush=True)
+
+
+def detalhe_erro(exc):
+    # Somente mensagens controladas pela sonda.
+    quadros = traceback.extract_tb(exc.__traceback__)
+    origem = quadros[-1] if quadros else None
+    return {
+        "tipo": type(exc).__name__,
+        "mensagem": str(exc) if isinstance(exc, ErroSonda) else None,
+        "funcao": origem.name if origem else None,
+        "linha": origem.lineno if origem else None,
+        "causa": type(exc.__cause__).__name__ if exc.__cause__ else None,
+    }
+
+
+def apurar(mes, cid):
+    recalcular = fechamento.recalcular_fechamento_mes
+    forma_original = fechamento._forma_da_leitura
+    calcular_original = MotorBase.calcular_mes
+    ata_original = juiz_batida.periodos_do_dia
+
+    captura = {}
+    batidos = set()
+
+    def observar_motor(motor, *args, **kwargs):
+        resultado = calcular_original(motor, *args, **kwargs)
+
+        # Respostas reais anteriores ao recorte financeiro.
+        # motor_calculo_v2.py:2664-2672,2721
+        for turno in getattr(motor, "_turnos_juiz_calc", ()):
+            if intervalos_do_turno(turno) or pausas_abaixo_do_piso(turno):
+                batidos.add(turno.data_turno)
+
+        return resultado
+
+    def observar_ata(celula, *args, **kwargs):
+        resposta = ata_original(celula, *args, **kwargs)
+        # juiz_batida.py:387-397
+        if (
+            getattr(celula, "colaborador_id", None) == cid
+            and (resposta.get("intervalo") or {}).get("fonte") == "batido"
+        ):
+            batidos.add(celula.data)
+        return resposta
+
+    def colher(objeto, retornar_objeto):
+        # Mesma captura de x_2.
+        # fechamento.py:1377,2159
+        chamador = sys._getframe(1)
+        if chamador.f_code is recalcular.__code__:
+            dados = chamador.f_locals
+            if dados.get("fechamento") is objeto:
+                resultado = dados["resultado"]
+                captura.update(
+                    colab=dados["colab"],
+                    resultado=resultado,
+                    janela=(dados["_data_ini"], dados["_data_fim"]),
+
+                    # fechamento.py:1452-1475
+                    insumos_lavra=dict(
+                        periodos=resultado.periodos,
+                        ft_certa=dados["_ft_certa"],
+                        ft_feriado=dados["_ft_feriado"],
+                        ft_sem_escala=dados["_ft_sem_escala"],
+                        orfaos_por_dia=dados["_orfaos_por_dia"],
+                        faltas_por_dia=dados["_faltas_por_dia"],
+                        atraso_por_dia=dados["_atrasos_dia"],
+                        credito_por_dia=dados["_creditos_dia"],
+                        reflexo_dsr=objeto.horas_reflexo_dsr,
+                        banco=objeto.saldo_banco_horas,
+                        abono_por_dia=dados["_abono_dia"],
+                        previsto_por_dia=dados["_prev_dia_m"],
+                        realizado_por_dia=dados["_real_dia_m"],
+                        dia_da_jornada=resultado.dia_da_jornada,
+                        furos_do_motor=dados["_furos_afirmaveis"],
+                    ),
+
+                    # Chamada real de fechamento.py:1502-1512
+                    insumos_rubricas=dict(
+                        celulas=dados["_cels_lote"],
+                        certa_cache=dados["_certa_cache"],
+                        tipo_escala=dados["tipo_escala"],
+                        escala_colaborador=dados["esc"],
+                        feriados=dados["feriados"],
+                        particao_ft=(
+                            dados["_particao_ft"]
+                            if dados["feriado_classificado"]
+                            else None
+                        ),
+                        feriado_classificado=dados["feriado_classificado"],
+                        batidas_locais=[
+                            timezone.localtime(b.timestamp)
+                            for b in dados["batidas"]
+                        ],
+                        dias_com_ausencia_inteira=dados["_dias_aus_inteira"],
+                    ),
+                )
+        return forma_original(objeto, retornar_objeto)
+
+    with (
+        patch.object(fechamento, "_forma_da_leitura", new=colher),
+        patch.object(MotorBase, "calcular_mes", new=observar_motor),
+        patch.object(juiz_batida, "periodos_do_dia", new=observar_ata),
+    ):
+        leitura = recalcular(
+            mes, ANO,
+            colaborador_ids=[cid],
+            somente_leitura=True,
+            lavrar_dias_pagos=False,
+            retornar_objeto=True,
+            propagar_falha=True,
+            agora=AGORA,
+        )
+
+    if cid not in leitura:
+        raise ErroSonda("fechamento ausente no retorno")
+    if not captura or captura["colab"].pk != cid:
+        raise ErroSonda("apuracao corrente sem captura")
+
+    captura["batidos"] = batidos
+    return captura
+
+
+def lavrar_em_memoria(mes, captura):
+    linhas = []
+
+    # Mesmo destino de x_2. dia_pago.py:393-396
+    destino = SimpleNamespace(
+        filter=lambda **_: SimpleNamespace(delete=lambda: None),
+        bulk_create=linhas.extend,
+    )
+
+    with patch.object(DiaPago, "objects", new=destino):
+        total = dia_pago.lavrar(
+            captura["colab"], mes, ANO,
+            versao="motor",
+            **captura["insumos_lavra"],
+        )
+
+    por_dia = {
+        linha.data: linha for linha in linhas
+        if linha.tipo == DiaPago.TIPO_DIA
+    }
+    ajustes = [
+        linha for linha in linhas
+        if linha.tipo == DiaPago.TIPO_AJUSTE
+    ]
+
+    if (
+        len(ajustes) != 1
+        or len(por_dia) + 1 != total
+        or total != len(linhas)
+    ):
+        raise ErroSonda("materializacao incompleta ou duplicada")
+
+    return por_dia
+
+
+def minuto(valor):
+    valor = float(valor)
+    if not math.isfinite(valor):
+        raise ErroSonda("valor numerico nao finito")
+    return valor
+
+
+def comparar(motor, calculador):
+    return {
+        "motor": motor,
+        "calculador": calculador,
+        "dif": None if calculador is None else motor - calculador,
+    }
+
+
+def divergente(comparacao):
+    dif = comparacao["dif"]
+    return dif is not None and abs(dif) > TOL
+
+
+def medir(mes, cid, captura):
+    resultado = captura["resultado"]
+    ini, fim = captura["janela"]
+    colab = captura["colab"]
+
+    lavrados = lavrar_em_memoria(mes, captura)
+
+    kwargs = captura["insumos_rubricas"]
+    insumos = insumos_do_calculador(
+        colab, resultado, ini, fim,
+        celulas=kwargs["celulas"],
+    )
+    rubricas = rubricas_por_dia(
+        colab, resultado, ini, fim,
+        insumos=insumos,
+        **kwargs,
+    )
+
+    # Agrupa pela jornada publicada pelo motor. [nao verificado]
+    # motor_calculo_v2.py:319
+    grupos = defaultdict(lambda: ([], []))
+
+    for indice, periodos in enumerate(
+        (resultado.periodos, resultado.periodos_ft)
+    ):
+        for p in periodos:
+            dia = resultado.dia_da_jornada[id(p)]
+            grupos[dia][indice].append(p)
+
+            if (
+                getattr(p, "pausa_pre_assinalada_min", None) is None
+                and p.intervalos_do_motor
+            ):
+                captura["batidos"].add(dia)
+
+    medidas = []
+    lacunas = []
+
+    for dia, (normais, ft) in sorted(grupos.items()):
+        carimbado = any(
+            getattr(p, "pausa_pre_assinalada_min", None) is not None
+            for p in normais + ft
+        )
+        batido = not carimbado and dia in captura["batidos"]
+
+        if not (carimbado or batido):
+            continue
+        if not ini <= dia <= fim:
+            raise ErroSonda("dia de interesse fora da janela")
+
+        # Propriedades reais, aplicadas aos períodos do dia. [nao verificado]
+        # motor_calculo_v2.py:321-396
+        bruto = ResultadoMes(periodos=normais, periodos_ft=ft)
+        motor = {
+            "noturno": minuto(bruto.horas_noturnas * 60),
+            "trabalhadas": minuto(bruto.horas_trabalhadas * 60),
+            "he": minuto(
+                (bruto.horas_extra_50 + bruto.horas_extra_100) * 60
+            ),
+            "intra": minuto(bruto.horas_intrajornada_indenizada * 60),
+            "atraso": minuto(bruto.horas_atraso * 60),
+            "antecipada": minuto(bruto.horas_saida_antecipada * 60),
+        }
+
+        rubrica = rubricas.get(dia)
+        valores = rubrica.valores if rubrica is not None else {}
+        nomes = RUBRICAS if carimbado else ("noturno",)
+
+        pares = {}
+        for nome in nomes:
+            campos = RUBRICAS[nome]
+
+            if any(valores.get(campo) is None for campo in campos):
+                calculador = None
+                lacunas.append({"dia": dia.isoformat(), "rubrica": nome})
+            else:
+                calculador = minuto(
+                    sum(float(valores[campo]) for campo in campos) * 60
+                )
+
+            pares[nome] = comparar(motor[nome], calculador)
+
+        registro = {
+            "tipo": "dia",
+            "colab": cid,
+            "mes": mes,
+            "dia": dia.isoformat(),
+            "carimbado": carimbado,
+            "batido": batido,
+            "misto": bool(normais and ft),
+            "periodos_ft": len(ft),
+            "noturno": pares["noturno"],
+        }
+
+        if carimbado:
+            registro["divergencias"] = {
+                nome: pares[nome]
+                for nome in RUBRICAS
+                if nome != "noturno" and divergente(pares[nome])
+            }
+
+            if ft:
+                registro["misto_rubricas"] = {
+                    nome: pares[nome]
+                    for nome in ("intra", "atraso", "antecipada")
+                }
+
+            # Projeção financeira real do motor, com a partição FT.
+            # dia_pago.py:198-299,1007-1037
+            if dia not in lavrados:
+                raise ErroSonda("dia carimbado ausente da lavra motor")
+
+            pago = dia_pago.rubricas_do_dia(lavrados[dia])
+            pago_min = {
+                "noturno": minuto(pago["noturnas"] * 60),
+                "trabalhadas": minuto(pago["trabalhadas"] * 60),
+                "he": minuto(pago["minutos_extra"]),
+                "intra": minuto(pago["intra"] * 60),
+                "atraso": minuto(pago["atraso"] * 60),
+                "antecipada": minuto(pago["antecipada"] * 60),
+            }
+
+            comparacoes_lavra = {
+                nome: comparar(pago_min[nome], pares[nome]["calculador"])
+                for nome in RUBRICAS
+            }
+
+            registro["divergencias_lavra_motor"] = {
+                nome: par for nome, par in comparacoes_lavra.items()
+                if divergente(par)
+            }
+
+            registro["lacunas"] = [
+                nome for nome, par in pares.items()
+                if par["calculador"] is None
+            ]
+
+        medidas.append(registro)
+
+    return medidas, lacunas
+
+
+def contador():
+    return {
+        "dias": 0,
+        "colabs": set(),
+        "minutos": 0.0,
+        "minutos_assinados": 0.0,
+    }
+
+
+def contabilizar(contagem, cid, par):
+    if divergente(par):
+        contagem["dias"] += 1
+        contagem["colabs"].add(cid)
+        contagem["minutos"] += abs(par["dif"])
+        contagem["minutos_assinados"] += par["dif"]
+
+
+def publicar_contagem(contagem):
+    return {
+        **contagem,
+        "colabs": len(contagem["colabs"]),
+    }
+
+
+def main():
+    if (
+       
+
+[truncado em 20000 de 26390 caracteres]
 
 ## 21/12 22:12 · sessao 302ae554f615 · - · - · origem=Ronald (tmux)
 
@@ -1361,19 +1860,4 @@ O rateio entre atraso e antecipada segue a proporção prevista na L-093. O DIFF
 
 Relatório entregue somente por leitura. Hash da cópia [nao verificado].
 
-## 21/12 21:33 · sessao 98592b886278 · - · - · origem=Ronald (tmux)
-
-**Teto:** `app/ponto/motor_calculo_v2.py:1318-1344` usa o previsto do juiz, soma trabalhado e fora da janela, limita a soma dos descontos. O previsto por duração fica bruto porque os marcos de intervalo são omitidos (`app/escala/models.py:335-354`), e o juiz desconta somente janelas (`app/escala/utils.py:2434-2439`, `2470-2485`).
-
-- **BATIDA — ERRADA:** o trabalhado já desconta a pausa real nos motores 12x36 e comercial (`app/ponto/motor_calculo_v2.py:3061-3096`, `3525-3553`). O previsto correspondente deve ser líquido.
-- **MARCADA:** pela L-032 e pelo corte de 19/12, a obrigação contratual é líquida. Retirar a mesma pausa do previsto e do trabalhado conserva o déficit bruto menos trabalhado original. A pontualidade pode estar certa mesmo com indenização e trabalhado errados. A trilha da marca, a indenização efetiva e a base da HE são [nao verificado]. `app/docs/LEIS.md:79`, `82`, `app/docs/CORTES.md:823`, `app/ponto/motor_calculo_v2.py:925-930`.
-- **MULTIPLOS_TURNOS:** o vão já ficou fora do trabalhado, pois o adaptador fornece um par independente por turno (`app/ponto/adaptador_motor.py:61-82`). Se a pausa pertence à jornada declarada, o previsto deve ser líquido. O juiz distingue intervalo interno e vão entre turnos (`app/ponto/motor_calculo_v2.py:3264-3279`). A associação do vão à pausa contratual exige marcos, DNA e pares do dia [nao verificado].
-- **DURACAO_ATE_4H:** nas jornadas previstas de 240 minutos, o déficit é bruto menos trabalhado. Para os dias previstos de 360 minutos e realizados em até 240, há dúvida sobre o teto, pois a dispensa de descontar a pausa do realizado precisa conviver com a independência do previsto. `app/docs/CORTES.md:759`, `app/docs/LEIS.md:138`.
-- **EM_ABERTO:** desconto zero quando o turno está efetivamente aberto para o motor (`app/ponto/motor_calculo_v2.py:1233`, `1258-1271`). A coincidência da classificação da ata com a flag do período é [nao verificado].
-- **CAUDA_FORA_DA_BASE:** precisa medir a duração da base, pois nela incide a indenização, enquanto o trabalhado inclui a cauda (`app/ponto/motor_calculo_v2.py:3053-3096`, `app/docs/CORTES.md:820`).
-
-Col885 21/11 e 12/12 e col1107 18/12 estão em MARCADA apesar de previsto e realizado de até quatro horas. Também são realizados curtos col558 21/11, col1066 19/12 e col933 13/12. Fonte: anexo fornecido, aplicação de `app/docs/CORTES.md:759`.
-
-A cura restrita deve comparar bases equivalentes de previsto e trabalhado pela autoridade existente, respeitando as exceções temporais e de geometria, conforme `app/docs/CORTES.md:807` e `app/docs/LEIS.md:113`.
-
-_6300 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6301 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
