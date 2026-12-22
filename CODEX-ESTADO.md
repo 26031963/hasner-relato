@@ -1,7 +1,610 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 23:58** · publicado em **21/12/2026 23:59** (UTC-3)
+> Ultima resposta processada: **22/12/2026 00:05** · publicado em **22/12/2026 00:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 00:05 · sessao 003d2dfc81fb · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO: achado | proximo: injetar DIV e ENTRA e executar a sonda | onde: app/folha/export.py:845
+
+## 1. Rubrica 8792
+
+A 8792 sai efetivamente no TXT quando configurada como `falta_diurna`. O registro 10 contém a quantidade de dias e os registros 11 discriminam as datas. A autoridade é a ausência aprovada cujo tipo desconta, conforme o catálogo vigente. `app/folha/export.py:169`, `app/folha/export.py:215`, `app/folha/export.py:845`.
+
+Há uma diferença de universo importante. A x_1 percorre os fechamentos mensais, enquanto o emissor aplica também `ENTRA` e o filtro de status. `x_1_sonda_contraste.py:79`, `app/folha/export.py:799`, `app/folha/export.py:824`.
+
+## 2. Unidades
+
+| Rubrica | TXT | Holerite |
+|---|---|---|
+| 0025 | Horas decimais, com redução noturna ou hora cheia conforme a régua | [nao verificado] |
+| 0150 | Horas decimais, HE 50% | [nao verificado] |
+| 0200 | Horas decimais, HE 100%, feriado e folga trabalhada conforme mapeamento | [nao verificado] |
+| 0243 | Horas decimais de intervalo indenizado | [nao verificado] |
+| 8069 | Horas decimais de atraso e saída antecipada | [nao verificado] |
+| 8792 | Dias | [nao verificado] |
+| 0284, 0251, 0286 | Dependente do cadastro da rubrica | [nao verificado] |
+
+Fontes das unidades e eventos: `app/folha/export.py:34`, `app/folha/export.py:400`, `app/folha/export.py:451`, `app/folha/pdf_export.py:34`, `app/ponto/motor_calculo_v2.py:1111`.
+
+O formato de x_8 contém somente a referência numérica mensal. A unidade e o período efetivamente utilizados pelo DP estão [nao verificado].
+
+## 3. Causas a investigar
+
+| Rubrica | Regra e evidência disponível |
+|---|---|
+| 25 | Pausa descontada do noturno, redução e prorrogação conforme L-035 e L-036. O caso 868 tem excesso localizado de 1,0781 h em 16/11, sujeito à confirmação da lavratura atual. `app/docs/LEIS.md:85`, `app/docs/LEIS.md:86`, `x_saida_sonda.jsonl:29` |
+| 150 | Excedente de jornada e autorização de HE. Zero divergências no agregado fornecido. `app/docs/LEIS.md:117`, `x_2_agregado.txt:3` |
+| 200 | Folga trabalhada, feriado, segunda faixa de HE e decisão administrativa. A composição individual está [nao verificado]. `app/folha/export.py:455`, `app/docs/LEIS.md:120`, `app/ponto/calculador/regras.py:888` |
+| 243 | Pausa efetivamente batida, cadastro do intervalo e tolerância de 10 min. Os candidatos G03 de x_7 perderam a condição de defeito pelo aval posterior. `app/docs/LEIS.md:80`, `app/docs/CORTES.md:934`, `app/docs/RELATO.md:949` |
+| 8069 | Cobrança indevida da pausa nos dias confirmados de x_5. Atrasos reais exigem confronto dos marcos externos com as batidas e aplicação do teto de pontualidade. `app/docs/BACKLOG.md:1774`, `app/docs/LEIS.md:113`, `app/ponto/calculador/regras.py:177` |
+| 8792 | Falta decidida pelo DP. Há também uma condição verificável pela L-089, quando a data descontada pertence a uma folga efetivamente cadastrada. `app/folha/export.py:169`, `app/docs/LEIS.md:89`, `app/docs/LEIS.md:123` |
+| 284, 251, 286 | Dez pares exclusivamente no Domínio. O lançamento avulso é a causa informada no enunciado. `x_2_agregado.txt:8`, `x_2_agregado.txt:9`, `x_2_agregado.txt:10` |
+
+O universo esperado de x_2 é **292 DIV**, **142 iguais** e **15 registros sem correspondência**, considerando todas as rubricas. Os registros `SEM_PAR` carecem de identificador individual. `x_2_agregado.txt:2` a `x_2_agregado.txt:14`.
+
+## 4. Conteúdo de `r.md`
+
+Entrego o conteúdo abaixo para preservar a restrição de somente leitura. A fatia usa índice de zero a `n-1`. O resíduo é calculado sempre como Hasner menos Domínio. A sonda conserva todos os pares recebidos, inclusive os que estiverem fora de `ENTRA`.
+
+A execução em PROD, o tempo de 60 segundos e a cobertura da lavratura atual estão [nao verificado]. A carga histórica do pareador pode exigir a divisão em fatias. `app/ponto/turnos.py:3140`.
+
+```python
+DIV_TXT = """__DIV__"""
+ENTRA = set()
+FATIA = (0, 1)
+
+import json
+import re
+from collections import Counter, defaultdict
+from datetime import date, datetime, time
+from decimal import Decimal
+
+from django.utils import timezone
+
+from colaboradores.models import Colaborador
+from escala.models import CelulaDia
+from escala.services.leitor_celula import grade_da_celula
+from folha.export import (
+    _feriado_no_mensal,
+    _rubricas_map,
+    datas_no_periodo,
+    eventos_do_fechamento_da_competencia,
+    janela_competencia,
+    montar_linha_10,
+    partes_da_linha,
+)
+from folha.pdf_export import _fmt
+from ponto.calculador.regras import (
+    do_dia,
+    noturnas_do_dia,
+    pontualidade_do_dia,
+)
+from ponto.catalogo.ausencias import descontam_vigentes
+from ponto.janela_he import marco_de_saida, marco_no_dia
+from ponto.juiz_batida import intervalo_cadastrado, periodos_do_dia
+from ponto.models import DecisaoHE, DiaPago, FechamentoMensal
+from ponto.motor_calculo_v2 import TOLERANCIA_INTRA_MIN
+from ponto.services.cxr_na_lista import cxr_lavrado
+from ponto.turnos import (
+    CargaDaJanela,
+    ausencias_vigentes,
+    batidas_apuraveis,
+    intervalos_do_turno,
+    janela_com_pad,
+    pausas_abaixo_do_piso,
+)
+
+ANO, MES, COMP = 2026, 11, "202611"
+RUBRICAS = {25, 150, 200, 243, 8069, 8792, 284, 251, 286}
+AVULSAS = {284, 251, 286}
+TIPOS = {"dif", "so_dominio", "so_hasner"}
+
+ZERO = Decimal("0")
+EPS = Decimal("0.01")
+N60 = Decimal("60")
+NV = "[nao verificado]"
+
+LEIS = {
+    25: "L-035,L-036,L-087 app/docs/LEIS.md:85,86,121",
+    150: "L-097 app/docs/LEIS.md:117",
+    200: "L-086,L-097 app/docs/LEIS.md:120,117",
+    243: "L-031 app/docs/LEIS.md:79,80",
+    8069: "L-084,L-093 app/docs/LEIS.md:118,113",
+    8792: "L-039,L-088,L-089 app/docs/LEIS.md:89,122,123",
+}
+
+EVENTOS_TXT = {
+    "hora_extra_diurna",
+    "hora_extra_100_diurna",
+    "hora_extra_feriado_diurna",
+    "folga_trabalhada_diurna",
+    "adicional_noturno",
+    "intrajornada_diurna",
+    "atraso_diurno",
+    "falta_diurna",
+}
+
+# Somente parte 1 do x_5, dias confirmados.
+# id, data, atraso lancado, antecipada lancada, excesso em minutos.
+# x_5_diferencas_conhecidas_8069.md:28-84
+# app/docs/BACKLOG.md:1774
+X5_TXT = """
+87 25/10 23.94 0 4.66
+87 27/10 0 68.71 58.33
+87 30/10 0 60.62 60.62
+87 31/10 0 63.85 63.85
+87 09/11 0 33.31 33.31
+87 15/11 0 12.82 4.74
+255 25/10 28.02 0 0.19
+255 31/10 40.58 0 10.05
+282 18/11 14.71 0 2.37
+327 10/11 0 55.01 6.58
+327 15/11 50.40 0 50.40
+522 21/10 0 14.91 13.96
+522 22/10 0 14.94 14.94
+522 24/10 0 14.89 14.89
+522 25/10 0 14.93 7.71
+522 26/10 0 14.93 14.93
+522 27/10 0 14.93 14.93
+522 28/10 0 14.93 14.93
+522 29/10 0 14.93 14.93
+522 31/10 0 14.94 14.94
+522 01/11 0 14.93 14.93
+522 02/11 0 14.93 14.93
+522 03/11 0 14.93 14.70
+522 05/11 0 14.87 14.87
+522 07/11 0 14.84 14.84
+522 08/11 0 14.89 12.93
+522 09/11 0 14.93 10.02
+522 10/11 0 8.98 8.98
+522 11/11 0 14.93 14.93
+522 12/11 0 14.90 11.53
+522 14/11 0 14.31 14.31
+522 16/11 0 14.94 14.71
+522 17/11 0 14.91 12.69
+522 18/11 0 14.94 12.87
+522 19/11 0 14.92 14.92
+819 23/10 66.41 0 0.93
+865 22/10 17.24 0 15.91
+865 19/11 14.76 0 14.76
+885 28/10 139.60 0 4.49
+885 29/10 24.13 0 1.62
+885 06/11 22.89 0 1.97
+885 16/11 28.32 0 5.62
+885 17/11 23.70 0 4.32
+885 18/11 21.59 49.39 0.67
+932 23/10 42.69 0 42.69
+932 25/10 79.14 0 60.00
+933 21/10 54.31 0 54.31
+933 22/10 59.53 0 58.06
+933 04/11 58.45 0 58.45
+933 06/11 96.46 0 11.64
+933 08/11 44.07 0 0.81
+933 11/11 57.51 0 57.51
+933 12/11 48.67 0 48.67
+933 17/11 51.69 0 4.97
+933 19/11 60.05 0 60.00
+933 20/11 53.53 0 3.18
+934 03/11 17.16 0 6.74
+"""
+
+
+def D(valor):
+    return Decimal(str(valor or 0))
+
+
+def numero(valor):
+    if valor is None:
+        return NV
+    return format(D(valor), ".6f").rstrip("0").rstrip(".") or "0"
+
+
+def q(valor):
+    return json.dumps(valor, ensure_ascii=False, separators=(",", ":"))
+
+
+def seguro(valor):
+    # Somente campos enumerados/codigos; nunca texto livre de cadastro.
+    texto = str(valor or "")
+    return texto if re.fullmatch(r"[a-zA-Z0-9_?.|=-]{1,64}", texto) else NV
+
+
+def emitir(tipo, **campos):
+    print(tipo, " ".join(
+        f"{chave}={valor}" for chave, valor in campos.items()
+    ))
+
+
+def ler_x5():
+    dados = {}
+    for linha in X5_TXT.strip().splitlines():
+        cid, dia_mes, atraso, antecipada, excesso = linha.split()
+        dia, mes = map(int, dia_mes.split("/"))
+        dados[int(cid), date(ANO, mes, dia)] = (
+            D(atraso), D(antecipada), D(excesso),
+        )
+    return dados
+
+
+X5 = ler_x5()
+
+
+def ler_entrada():
+    if DIV_TXT.strip() == "__DIV__":
+        raise SystemExit("ERRO DIV nao injetado")
+
+    div, iguais, sem_par = {}, set(), Counter()
+    for n, linha in enumerate(DIV_TXT.splitlines(), 1):
+        partes = linha.split()
+        if not partes:
+            continue
+        tag = partes[0]
+        if tag not in {"DIV", "IGUAL", "SEM_PAR"}:
+            continue
+
+        try:
+            campos = dict(p.split("=", 1) for p in partes[1:])
+            if len(campos) != len(partes) - 1:
+                raise ValueError()
+
+            if tag == "SEM_PAR":
+                emp = campos["empresa"]
+                if emp not in {"ja", "jsp", "g3"}:
+                    raise ValueError()
+                sem_par[emp] += int(campos["n"])
+                continue
+
+            r, cid = int(campos["rubrica"]), int(campos["colab_id"])
+            par = (r, cid)
+            if r not in RUBRICAS or cid <= 0:
+                raise ValueError()
+            if par in div or par in iguais:
+                raise ValueError()
+
+            if tag == "IGUAL":
+                if not Decimal(campos["valor"]).is_finite():
+                    raise ValueError()
+                iguais.add(par)
+                continue
+
+            dom = Decimal(campos["dom"])
+            has = Decimal(campos["has"])
+            tipo = campos["tipo"]
+            if (
+                tipo not in TIPOS
+                or not dom.is_finite()
+                or not has.is_finite()
+                or (tipo == "so_hasner" and dom != 0)
+                or (tipo == "so_dominio" and has != 0)
+            ):
+                raise ValueError()
+
+            div[par] = (dom, has, tipo)
+
+        except (KeyError, ValueError, ArithmeticError):
+            raise SystemExit(f"ERRO entrada_invalida linha={n}") from None
+
+    if not div and not iguais:
+        raise SystemExit("ERRO nenhuma linha DIV ou IGUAL")
+
+    k, n = FATIA
+    if not 0 <= k < n:
+        raise SystemExit("ERRO FATIA invalida")
+
+    return div, iguais, sem_par
+
+
+# app/folha/export.py:34,224; app/folha/pdf_export.py:34
+# Representacao em memoria, com identificadores ficticios.
+def referencia_txt(rubrica, valor):
+    linha = montar_linha_10(
+        "0", COMP, rubrica.codigo_fopag, rubrica.tipo,
+        float(valor), "0",
+    )
+    partes = partes_da_linha(linha)
+    return D(_fmt(partes["valor"], rubrica.tipo).split()[0].replace(",", "."))
+
+
+# app/folha/export.py:388,419,1154
+def eventos(obj, feriado):
+    if obj is None:
+        return {}
+    return {
+        ev: D(v) for ev, v in eventos_do_fechamento_da_competencia(
+            obj, feriado_no_mensal=feriado,
+        ) if v
+    }
+
+
+def eventos_da_rubrica(ev, rubrica, mapa):
+    return {
+        nome: valor for nome, valor in ev.items()
+        if nome in mapa and int(mapa[nome].codigo_fopag) == rubrica
+    }
+
+
+def total_txt(ev, rubrica, mapa):
+    return sum((
+        referencia_txt(mapa[nome], valor)
+        for nome, valor in eventos_da_rubrica(ev, rubrica, mapa).items()
+    ), ZERO)
+
+
+def segundos_min(inicio, fim):
+    return D((fim - inicio).total_seconds()) / N60
+
+
+def local(instante):
+    return timezone.localtime(instante)
+
+
+def minuto_local(instante):
+    return local(instante).replace(second=0, microsecond=0, tzinfo=None)
+
+
+# app/ponto/turnos.py:3295,2992,1848
+# app/escala/services/leitor_celula.py:494
+# app/ponto/models.py:286
+# app/folha/export.py:63,146,169
+def carregar(ids):
+    colabs = Colaborador._base_manager.select_related("empresa").in_bulk(ids)
+
+    mensais = {}
+    for f in FechamentoMensal.objects.filter(
+        colaborador_id__in=colabs, ano=ANO, mes=MES,
+    ).order_by():
+        f.colaborador = colabs[f.colaborador_id]
+        mensais[f.colaborador_id] = f
+
+    lavras = defaultdict(dict)
+    for l in DiaPago.objects.filter(
+        colaborador_id__in=colabs, ano=ANO, mes=MES, versao="motor",
+    ).order_by():
+        l.colaborador = colabs[l.colaborador_id]
+        if l.tipo == DiaPago.TIPO_DIA:
+            lavras[l.colaborador_id][l.data] = l
+
+    config = {}
+    janelas = defaultdict(list)
+    for c in colabs.values():
+        emp = c.empresa_id
+        if emp not in config:
+            config[emp] = (
+                _rubricas_map(c.empresa),
+                _feriado_no_mensal(MES, ANO, emp),
+                janela_competencia(c.empresa, MES, ANO),
+            )
+        janelas[config[emp][2]].append(c)
+
+    descontam = set(descontam_vigentes())
+    lista_cxr = cxr_lavrado()
+    contextos = {}
+
+    for (ini, fim), membros in janelas.items():
+        cids = [c.pk for c in membros]
+        carga = CargaDaJanela(membros, ini, fim)
+
+        pad_ini, pad_fim = janela_com_pad(ini, fim)
+        lo = timezone.make_aware(datetime.combine(pad_ini, time.min))
+        hi = timezone.make_aware(datetime.combine(pad_fim, time.max))
+
+        batidas = defaultdict(list)
+        for b in batidas_apuraveis(None, lo, hi).filter(
+            colaborador_id__in=cids,
+        ).order_by("colaborador_id", "timestamp", "pk"):
+            batidas[b.colaborador_id].append(b)
+
+        ausencias = defaultdict(lambda: defaultdict(list))
+        for a in ausencias_vigentes(ini, fim).filter(
+            colaborador_id__in=cids, status="aprovada",
+        ).order_by("data", "pk"):
+            for dia in datas_no_periodo(a, ini, fim):
+                ausencias[a.colaborador_id][dia].append(a)
+
+        # app/ponto/models.py:1301,1322
+        decisoes = {
+            (h.colaborador_id, h.data): h
+            for h in DecisaoHE.objects.vigentes().filter(
+                colaborador_id__in=cids, data__range=(ini, fim),
+            )
+        }
+
+        for c in membros:
+            cid = c.pk
+            mapa, feriado, _ = config[c.empresa_id]
+            cels = carga.celulas_de(cid, ini, fim)
+            vinculos = carga.vinculos_de(cid)
+            grade = grade_da_celula(
+                c, ini, fim,
+                celulas={d: cel for (_, d), cel in cels.items()},
+                escalas=vinculos,
+            )
+
+            turnos_dia = defaultdict(list)
+            todas = {b.pk: b for b in batidas[cid]}
+            for t in carga.turnos(c):
+                if ini <= t.data_turno <= fim:
+                    turnos_dia[t.data_turno].append(t)
+                    todas.update((b.pk, b) for b in t.batidas)
+
+            dias_batidas = carga.dia_das_batidas(c)
+            batidas_dia = defaultdict(list)
+            for pk, b in todas.items():
+                d = dias_batidas.get(pk)
+                if d is not None and ini <= d <= fim:
+                    batidas_dia[d].append(b)
+
+            cxr = lista_cxr(cid, ini)
+            dias = {}
+            ev_mes = eventos(mensais.get(cid), feriado)
+
+            for g in grade["dias"]:
+                d = g["data"]
+                linha = lavras[cid].get(d)
+                cel = cels.get((cid, d))
+                ec = carga.vinculo(c, d)
+                aus = ausencias[cid][d]
+                faltas = [a for a in aus if a.tipo in descontam]
+
+                # Reutiliza o mesmo projetor do export.
+                # Na comp 11 o feriado ja esta classificado no gravado.
+                ev = eventos(linha, True) if feriado else {}
+                if faltas:
+                    ev["falta_diurna"] = D(len(faltas))
+                    if cid in mensais:
+                        ev_mes["falta_diurna"] = (
+                            ev_mes.get("falta_diurna", ZERO)
+                            + D(len(faltas))
+                        )
+
+                dias[d] = {
+                    "c": c,
+                    "d": d,
+                    "g": g,
+                    "cel": cel,
+                    "ec": ec,
+                    "linha": linha,
+                    "aus": aus,
+                    "faltas": faltas,
+                    "he": decisoes.get((cid, d)),
+                    "cxr": None if cxr is None else d.isoformat() in cxr,
+                    "batidas": sorted(
+                        batidas_dia[d],
+                        key=lambda b: (b.timestamp, b.pk),
+                    ),
+                    "turnos": turnos_dia[d],
+                    "vinculos": {e.pk: e for e in vinculos},
+                    "ev": ev,
+                }
+
+            contextos[cid] = {
+                "dias": dias,
+                "mensal": mensais.get(cid),
+                "mapa": mapa,
+                "ev_mes": ev_mes,
+                "janela": (ini, fim),
+                "feriado": feriado,
+            }
+
+    return colabs, contextos
+
+
+# app/escala/models.py:1831
+# app/ponto/juiz_batida.py:136,225
+# app/ponto/turnos.py:485,532
+def geometria(x):
+    if "geo" in x:
+        return x["geo"]
+
+    geo = None
+    x["geo"] = None
+
+    cel, ec, g = x["cel"], x["ec"], x["g"]
+    linha, bs, ts = x["linha"], x["batidas"], x["turnos"]
+
+    if (
+        not cel or not ec or not linha
+        or cel.trabalha is not True
+        or g["tipo_dia"] != "trabalho"
+        or g.get("veredito") != "concorde"
+        or g.get("orfas") or g.get("sem_ancora")
+        or x["aus"] or x["he"]
+        or len(ts) != 1
+        or ec.tipo_escala.tipo_ciclo == "intermitente"
+        or x["c"].isento_ponto
+    ):
+        return None
+
+    t = ts[0]
+    if t.aberto or not t.entrada or not t.saida:
+        return None
+
+    if {b.pk for b in bs} != {b.pk for b in t.batidas}:
+        return None
+
+    j = periodos_do_dia(
+        cel, ec.tipo_escala, vinculos_por_id=x["vinculos"],
+    )
+    if j["em_aberto"] or j["desalinhado"] or j["orfas"] or j["nao_sei"]:
+        return None
+
+    e, s = local(t.entrada.timestamp), local(t.saida.timestamp)
+    if (
+        minuto_local(t.entrada.timestamp) != j["entrada"]
+        or minuto_local(t.saida.timestamp) != j["saida"]
+    ):
+        return None
+
+    pausas = [(local(a), local(z)) for a, z in intervalos_do_turno(t)]
+    if pausas_abaixo_do_piso(t):
+        return None
+
+    # Confere a concordancia entre a ata e os instantes apuraveis.
+    pausas_ata = (j["intervalo"] or {}).get("pausas", [])
+    if [
+        (minuto_local(a), minuto_local(z)) for a, z in pausas
+    ] != list(pausas_ata):
+        return None
+
+    if len(bs) != 2 + 2 * len(pausas):
+        return None
+
+    dna = cel.dna or {}
+    m = dna.get("marcos") or {}
+    if not m.get("hi") or not m.get("hf"):
+        return None
+
+    hi, hf = time.fromisoformat(m["hi"]), time.fromisoformat(m["hf"])
+    ps = tuple(
+        (time.fromisoformat(m[a]), time.fromisoformat(m[z]))
+        for a, z in CelulaDia.PARES_PAUSA_DNA
+        if m.get(a) and m.get(z)
+    )
+    if not ps and dna.get("intervalo_livre") is None:
+        return None
+
+    cad, fonte = intervalo_cadastrado(
+        ec.tipo_escala, x["d"], cadastro=True,
+        pausas=ps if ps else (None if dna.get("intervalo_livre") else ()),
+    )
+
+    gozado = sum((segundos_min(a, z) for a, z in pausas), ZERO)
+    trabalhado = segundos_min(e, s) - gozado
+
+    # app/ponto/janela_he.py:20,42
+    me = marco_no_dia(e, hi, dia=x["d"])
+    ms = marco_de_saida(s, hi, hf, e, dia=x["d"])
+
+    geo = {
+        "e": e, "s": s, "me": me, "ms": ms,
+        "pausas": pausas, "gozado": gozado,
+        "cad": D(cad), "fonte_cad": fonte,
+        "prev": g["minutos_previstos"],
+        "trabalhado": trabalhado,
+        "marcos_pausa": ps,
+    }
+    x["geo"] = geo
+    return geo
+
+
+def fato(classe, causa, devido, impacto, regra):
+    return {
+        "classe": classe, "causa": causa,
+        "devido": devido, "impacto": impacto, "regra": regra,
+    }
+
+
+# app/ponto/calculador/regras.py:66
+# app/core/regua_cct.py:396
+# x_saida_sonda.jsonl:27-34
+def contraprova_868(x, v):
+    if (
+        x["c"].pk != 868
+        or x["d"] != date(2026, 11, 16)
+        or abs(v - D(8)) > E
+
+[truncado em 20000 de 37293 caracteres]
 
 ## 21/12 23:58 · sessao c00fac51a82a · - · - · origem=Ronald (tmux)
 
@@ -2603,35 +3206,4 @@ O diff está restrito a `_executa_mutante`. `bash -n` e `git diff --check` passa
 
 Bateria inteira, prova dinâmica de recibo ilegível e certificação independente [nao verificado].
 
-## 21/12 22:47 · sessao 7af6507e5243 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: verde | proximo: abrir a cura isolada da borda1 nas condições do aval | onde: x_1_aval.txt:4-8 [nao verificado]
-
-## 1. LEI — entrada na junção já montada
-
-**Verde.** A regra SUITE-UMA-VEZ-POR-ARVORE exige identidade entre a árvore certificada e a árvore que pousa. A inclusão da borda1 antes da largada da bateria respeita essa regra, desde que bateria, inteira e opus final incidam sobre a junção resultante. `.claude/skills/raias-e-pouso/SKILL.md:41-45`, `x_1_aval.txt:6`, `x_2_aval_v2155.txt:5`.
-
-- **Bateria:** o corte autoriza expressamente a prova isolada antes do PODE-EMITIR e concentra a bateria do comboio depois dele. `x_1_aval.txt:5-6`, `app/docs/BACKLOG.md:3005`.
-- **Inteira e opus final:** a sequência aprovada na conferência anterior continua válida para a junção resultante. `x_2_aval_v2155.txt:5`, `.claude/skills/cura-e-selos/SKILL.md:50-57`.
-- **Prazo:** a saída do cb1 sem a borda1, caso esta atrase ou reprove, respeita a regra do comboio. `x_1_aval.txt:6-7`, `.claude/skills/raias-e-pouso/SKILL.md:44-45`.
-
-## 2. Encaixe técnico — fidelidade ao laudo
-
-| Achado | Conferência |
-|---|---|
-| Bloqueio 1 | **Confere integralmente.** Os dois mutantes, o timeout por causa alheia e a presença de outra falha estão contemplados. `x_3_verif_borda1.md:3`, `x_1_aval.txt:2-3` |
-| Fila 1 | **Confere.** São os 58 Stops intermediários com retorno ignorado, destinados ao BACKLOG. `bin/tests/test_hook_stop_borda.sh:60-61`, `x_1_aval.txt:8` |
-
-A cura precisa comprovar a tentativa da segunda abertura do FIFO e distinguir suas consequências de falhas independentes. O painel só publica o arquivo após concluir os blocos, circunstância relevante para interpretar os diagnósticos subsequentes. É questão de implementação. `bin/tests/test_hook_stop_borda.sh:222-241`, `bin/handoff_sessao.sh:325-345`.
-
-A verificação restrita à mudança é admitida nas voltas intermediárias. `.claude/skills/cura-e-selos/SKILL.md:33-35`.
-
-## 3. Divergência residual de LEI
-
-**Nenhuma encontrada.** O corte autoriza a cura do bloqueio confirmado e o registro da fila, conforme o PRINCIPIO e o rito de verificação. `CLAUDE.md:167-171`, `.claude/skills/cura-e-selos/SKILL.md:42-50`.
-
-O aval está verde. A borda1 continua tecnicamente bloqueada até a prova da cura e o novo laudo com zero bloqueios. `x_1_aval.txt:8`. [nao verificado]
-
-Cura executada, disponibilidade da vaga e entrada efetiva no cb1: [nao verificado].
-
-_6326 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6327 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

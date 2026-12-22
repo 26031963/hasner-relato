@@ -598,6 +598,8 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `TOLERANCIA-INTRA-10-2112-2345` (aval de 21/12, emenda a L-031 (complemento); sem L-NNN nova pela L-117)
 - `PORTA-11-REPETE-EM-22-2112-2349` (aval de 21/12, ordem operacional da porta da comp 11; sem lei nova)
 - `HOMOLOGA-COMP11-2112-2352` (aval de 21/12, homologacao da comp 11 contra os holerites; sem lei nova)
+- `CURAS-DA-12-PREPARO-2212-0000` (aval de 22/12, so leitura das duas curas do motor para a comp 12; sem lei nova)
+- `REGRA-DO-TETO-CB1B-2212-0001` (aval de 22/12, VM exclusiva para a bateria do cb1; sem lei nova)
 
 ## CORTES que viraram lei
 
