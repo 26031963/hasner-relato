@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **21/12/2026 22:53** · publicado em **21/12/2026 22:53** (UTC-3)
+> Ultima resposta processada: **21/12/2026 22:56** · publicado em **21/12/2026 22:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 21/12 22:56 · sessao 9dd04fc0a5dc · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: verde | fila 0 | proximo: liberar borda1 para a juncao cb1 conforme o aval | onde: bin/tests/test_hook_stop_borda.sh:659-670
+
+**Bloqueia 0.** O bloqueio 1 do laudo anterior foi sanado dentro do escopo autorizado. (`CLAUDE.md:166-173`, `bin/tests/test_hook_stop_borda.sh:657-670`)
+
+**1. Morte indevida dos dois mutantes**
+
+- Atraso antes da primeira abertura deixa zero registros. Durante a primeira leitura, deixa apenas um. Ambos reprovam. (`bin/tests/test_hook_stop_borda.sh:634-639,659-661`)
+- Recibo ausente, irregular ou com conteúdo diferente das duas linhas exatas reprova. (`bin/tests/test_hook_stop_borda.sh:659-661`)
+- Recibo de outra execução ou rodada fica isolado pela pasta individual dentro de uma raiz temporária nova. (`bin/tests/test_hook_stop_borda.sh:609,675,888-896,947-956`)
+- O escritor do FIFO roda em Bash. A sonda está nos três interpretadores Python do painel. (`bin/tests/test_hook_stop_borda.sh:229-233,630-641`)
+- Cada chamada ao leitor realiza uma única abertura do BACKLOG. (`bin/hook_stop_fila1.py:203-229`)
+
+**2. Fidelidade da sonda**
+
+O evento de auditoria corresponde à chamada real de `open` sobre o caminho do BACKLOG. O recibo é gravado e fechado antes da abertura bloqueante. Isso permite registrar a segunda tentativa mesmo quando o FIFO prende o painel. (`bin/tests/test_hook_stop_borda.sh:627-641`)
+
+As duas costuras continuam retirando exclusivamente o argumento `_back`, provocando a releitura pelo juiz original. (`bin/tests/test_hook_stop_borda.sh:722-725`, `bin/hook_stop_fila1.py:370-380`)
+
+**3. Falhas concomitantes e vermelho falso**
+
+Qualquer FALHA adicional na saída do caso reprova pela comparação integral. Na execução correta do mutante preso no FIFO, as três mensagens são determinísticas, pois o painel só publica o arquivo ao terminar seus blocos. (`bin/tests/test_hook_stop_borda.sh:233-240,662-668`, `bin/handoff_sessao.sh:345-355`)
+
+O conteúdo interno de `$A/out` está [nao verificado].
+
+**4. Preservação do escopo**
+
+- 18 casos, 18 controles e 46 mutantes preservados. (`bin/tests/test_hook_stop_borda.sh:691-800`, `x_1_delta.patch:1-4`)
+- Esperas e teto de 300 segundos preservados. (`bin/tests/test_hook_stop_borda.sh:233,693-695`, `bin/suite_impacto_host.sh:18-48`)
+- O delta fornecido toca exclusivamente o executor em `test_hook_stop_borda.sh`. Os três arquivos protegidos estão fora do delta. (`x_1_delta.patch:1-4`)
+
+A comparação independente dos commits completos está [nao verificado], pois a cópia está sem metadados Git. [nao verificado]
+
+**5. Outros 44 mutantes**
+
+Os argumentos originais continuam individualmente entre aspas. Os dois novos argumentos são consumidos separadamente pelo Python. Com `handoff=0`, permanecem a substituição única, a compilação e a gravação anteriores. (`bin/tests/test_hook_stop_borda.sh:609-644,659-670`)
+
+**Provas fornecidas**
+
+| Execução | Resultado |
+|---|---|
+| Antes, com atraso | rc 0 |
+| Depois, com atraso | rc 2 |
+| Depois, sem atraso e com controle | rc 0 |
+
+(`x_4_provas.txt:1-40`, `x_5_arnes.txt:11-18`)
+
+A fila anterior dos 58 Stops com retorno ignorado segue destinada ao BACKLOG pelo aval, fora desta cura. (`bin/tests/test_hook_stop_borda.sh:60-61`, `x_3_aval.txt:8`)
+
+Entrada efetiva no cb1 e registro no RELATO [nao verificado].
 
 ## 21/12 22:53 · sessao f381924f32d5 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -2768,88 +2820,4 @@ A validade concreta depende do digest recalculado no merge, dos recibos de todas
 
 **TÉCNICA:** colher o diff da borda1 para completar a conferência. Se bloquear, aplicar x_1(3) e seguir com o cb1 no horário previsto, sem a borda1. `x_1_aval.txt:4`.
 
-## 21/12 21:49 · sessao 0a6894a4f71d · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | proximo: apos CLEAR, colher DIA e O121, garantir rota exclusiva na pista 2 | onde: bin/suite.sh:551-606
-
-**Aval de ORDEM conferido.** Nenhuma divergência de lei identificada. Há um desencaixe técnico na seleção automática da pista que a sessão precisa resolver antes de lançar os testes. (`x_1_aval.txt:1-8`; `bin/suite.sh:551-653`)
-
-## 1. Alcance da emenda
-
-As referências `x_1` a `x_4` abaixo correspondem aos anexos fornecidos, contando as linhas desde o cabeçalho de cada aval.
-
-### x_2 — PARALELO-ABRE-NO-COMBOIO
-
-| Item | Veredito |
-|---|---|
-| 1 | DIA e O121 ganham abertura antecipada para construção e teste. Para as demais, permanece a abertura no pouso do cb1 ou na segunda queda com VM vazia. (`x_1_aval.txt:1-3`; `app/docs/BACKLOG.md:10`) |
-| 2 | Após o cb1, permanece o paralelo entre FÁBRICA e PRODUTO. Durante o TXT, aplica-se a reserva específica do x_1, uma vaga construtora para cada lado, com precedência do TXT. (`x_2_aval_2020.txt:3`; `x_1_aval.txt:4`) |
-| 3 | Permanece integral a exclusividade da VM durante bateria de host, inclusive a proibição de lançar Codex e pousar produto durante a bateria. A restrição antecipada do produto à pista 2 é mais específica. (`x_2_aval_2020.txt:4`; `x_1_aval.txt:4-7`) |
-| 4 | Permanece o trabalho da SELOS-LENTOS. O RELATO registra borda1 com 18 casos, 46 mutantes e esperas nominais de 164 para 60 segundos. Medição real ainda pendente. (`app/docs/RELATO.md:11228`) |
-
-### x_3 — FOCO-NO-TXT
-
-- **Item 1:** prioridade do TXT preservada, atualmente concentrada em INTERVALO e REV1. (`x_4_aval_1858.txt:2`; `app/docs/RELATO.md:19`)
-- **Item 2:** emenda exclusiva para DIA e O121. LOTE, RESOLVER-F1, PIRÂMIDE e demais continuam na espera registrada. (`x_1_aval.txt:3`; `app/docs/RELATO.md:20-30`)
-- **Itens 3 e 4:** a ordem atual de pouso segue os cortes posteriores do TXT. A frase do item 4 que adiava a entrada da fatia O121 precisa receber a mesma ressalva de abertura antecipada para construção e teste. O próprio x_1 resolve esse ponto expressamente. É ajuste de redação do alcance da emenda. (`x_3_aval_1145.txt:5-6`; `x_1_aval.txt:1-5`; `app/docs/RELATO.md:11250-11259`)
-- **Item 5:** permanece o mensal das competências 11 e 12, reversão e linha PODE-EMITIR. Permanecem os portões RED, DIFF, verificador, opus final e inteira aplicáveis. (`x_3_aval_1145.txt:7-9`; `CLAUDE.md:162-172`)
-
-### x_4 — TXT-ECONOMIA-PRODUTO-V2
-
-- **Tempo 1:** ganha a exceção das duas obras. TXT permanece prioritário em todos os recursos. (`x_1_aval.txt:3-4`; `x_4_aval_1858.txt:2-4`)
-- **Tempo 2:** continua após PODE-EMITIR, com cb1 primeiro, PROVA-POR-ENTRADA, registro do runner e demais trabalhos da FÁBRICA. A regra do teto permanece integral. (`app/docs/BACKLOG.md:3005`; `x_4_aval_1858.txt:5-14`)
-- **Tempo 3:** DIA e O121 antecipam sua construção. A ordem das demais obras e a abertura modificada pelo x_2 permanecem. A sequência de gd aprovada continua sujeita aos portões de integração e pouso. (`x_4_aval_1858.txt:15-20`; `app/docs/BACKLOG.md:9-10`)
-
-**PODE-EMITIR é condição necessária para pousar o produto.** A prioridade do cb1 e os demais portões de pouso também continuam valendo. (`x_1_aval.txt:5-8`; `app/docs/BACKLOG.md:3005`)
-
-O ! da DIA permanece limitado aos 14 sítios autorizados, sob as quatro invariantes. A O121 conserva o envelope do GERAR-TXT-NAO-FECHA, restrito ao gravado da pessoa tocada pelo ato autorizado. (`app/docs/CORTES.md:928`; `app/docs/BACKLOG.md:1413`; `CLAUDE.md:119`)
-
-## 2. Vaga, pista e lei viva
-
-### Lei — confere
-
-- O dial da cópia é de duas vagas construtoras. Reservar uma ao TXT é decisão de ordem compatível com o corte vigente. (`bin/codex_vagas.conf:1`; `app/docs/CORTES.md:811`; `.claude/skills/fila-e-dossie/SKILL.md:16-27`)
-- O adiamento do pouso cabe na janela expressamente prevista pela L-105. A razão deve constar no RELATO. (`app/docs/LEIS.md:133`; `.claude/skills/raias-e-pouso/SKILL.md:47-51`)
-- A árvore certificada deve corresponder à árvore que pousará. Os pousos permitidos de INTERVALO e REV1 podem exigir nova integração e certificação das cópias do produto. (`.claude/skills/raias-e-pouso/SKILL.md:43-46`)
-
-### Encaixe técnico
-
-| Componente | Comportamento da cópia |
-|---|---|
-| Wrapper Codex | Guarda o teto global de dois construtores, sem distinguir TXT de produto. (`bin/codex_pergunta.sh:616-623,752-770`) |
-| `suite.sh` | Prefere pista3, depois pista 2, admitindo fila estimada. (`bin/suite.sh:553,589-606`) |
-| Falha antes do aceite | Pode tentar a outra pista e transbordar para a VM. (`bin/suite.sh:636-653,824-835`) |
-| `ACORDA_GERACAO` | Impede o fallback para a VM no fluxo ACORDA, porém mantém a seleção das duas pistas. (`bin/suite.sh:399-408,553,829-832`) |
-
-**A chamada normal de `suite.sh` não garante a restrição do aval.** A sessão precisa: [nao verificado]
-
-1. Conferir as leases existentes e admitir no máximo um construtor de produto, contando DIA e O121 juntas. Preservar os processos já em voo. (`bin/codex_pergunta.sh:752-770`; `app/docs/CORTES.md:811`)
-2. Conferir a disponibilidade real da pista 2 e a precedência do TXT antes de cada bateria, inclusive dos mutantes. (`bin/suite.sh:497-525`; `x_1_aval.txt:4`)
-3. Usar um lançamento com destino explícito `pista`, pelo protocolo existente de SHA, `pede`, `espera` e `log`. Se a sessão não dispuser de lançamento que assegure esse destino, o teste espera. A disponibilidade atual desse caminho e a reserva de vaga sem corrida estão [nao verificado]. (`bin/suite.sh:374-385,417-429,665-678`)
-4. Conferir os encadeamentos da volta. Ela contém Ruff local e pode executar selos de host conforme o diff, antes da rota Django. Etapa que exigir VM deve aguardar autorização de uso, preservando a prova exigida. (`bin/volta_intermediaria.sh:44-83`; `bin/suite_impacto.py:289-306`)
-5. Manter jobs destacados, rc em arquivo e colheita pela espera única. (`.claude/skills/raias-e-pouso/SKILL.md:59-66`; `CLAUDE.md:256-267`)
-
-## 3. Leitura e verificador contam na vaga?
-
-**Não contam na vaga construtora.** Leitura, censo, sonda e verificador usam os slots gerais do wrapper, cujo teto default é seis. Somente o construtor passa pela admissão das duas vagas. (`bin/codex_pergunta.sh:147,541,608-623,1008-1040`)
-
-Todos continuam sujeitos à prioridade do TXT e à exclusividade durante bateria de host. (`x_1_aval.txt:4`; `x_4_aval_1858.txt:11-14`)
-
-## 4. PRONTO
-
-**O critério é verificável. Seu cumprimento está [nao verificado].**
-
-A cópia ainda contém:
-
-- CLEAR devido e parada registrada. (`app/docs/RELATO.md:1,5`)
-- DIA e O121 com as esperas antigas. (`app/docs/RELATO.md:20,26`)
-- ga4, gb2 e censo_c1 com rc 0 registrados, pendentes de colheita efetiva. (`app/docs/RELATO.md:1483-1484,1491`)
-
-Para comprovar o PRONTO, a sessão deve mostrar um job próprio efetivamente rodando por obra e as duas linhas de espera atualizadas, respeitando a única vaga construtora de produto. É possível uma obra estar em teste enquanto a outra ocupa a vaga construtora. O rc antigo, sozinho, não comprova job vivo. (`x_1_aval.txt:9`; `bin/codex_vagas_estado.py:5-9`)
-
-## Fecho
-
-- **LEI:** nenhuma divergência identificada no corte de ordem. A parada relativa à retenção da competência 11 conserva seu alcance sobre PODE-EMITIR. (`app/docs/RELATO.md:3`)
-- **ENCAIXE TÉCNICO:** adequar a seleção da pista e os lançamentos antes de testar, mantendo a fila e os limites do corte. (`bin/suite.sh:551-653`)
-
-_6310 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
