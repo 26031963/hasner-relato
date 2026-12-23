@@ -659,6 +659,9 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `O121-TROCA-DE-NOME-2312-1730` (resposta de 23/12, obra O121: reabre a cura da lentidao do calendario so para trocar o nome da variavel; depois volta, verificador, inteira, opus final e pouso; sem lei nova)
 - `IA-LEITURAS-LENTAS-2312-1730` (resposta de 23/12, obra IA-LEITURAS-LENTAS: abre a obra das leituras do assistente, teto de 2 voltas, mesma resposta, atras da K1; sem lei nova)
 - `K1-LIBERA-B3-2312-1730` (resposta de 23/12, obra ORDEM-CADASTRO-CELULA: libera a trava B3 da K1 para os pousos A e B; bateria de host do pouso A na frente da O196; sem lei nova)
+- `K1-POUSO-A-LIBERA-2312-2049` (resposta de 23/12, obra ORDEM-CADASTRO-CELULA: libera a largada do pouso A e, com o A no ar, a do pouso B; se a permissao da ferramenta recusar, o comando exato vai ao topo do RELATO; sem lei nova)
+- `O196-NOME-DO-ARQUIVO-2312-2049` (resposta de 23/12, obra O196: uma volta extra so para a empresa e o sufixo unico no nome do arquivo da foto; se cair, encerra; sem lei nova)
+- `O121-JANELA-DAS-FOLGAS-2312-2049` (resposta de 23/12, obra O121: uma volta extra so para as duas leituras usarem a mesma janela de folgas; se cair, encerra e nao reabre; sem lei nova)
 
 ## CORTES que viraram lei
 

@@ -88,7 +88,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
 | ausencia/ferias | 17/0 | 0 | 0 | 0 | 0 | 6 | 4 |
 | chamado | 24/0 | 0 | 0 | 0 | 0 | 3 | 13 |
 | feriado/prazo | 6/2 | 11 | 8 | 2 | 1 | 4 | 1 |
-| fechamento | 9/0 | 0 | 0 | 0 | 0 | 5 | 1 |
+| fechamento | 10/0 | 0 | 0 | 0 | 0 | 5 | 1 |
 | tela | 12/1 | 108 + sitio novo: nao sei (sem varredor) | 66 | 5 | 37 + sitio novo: nao sei (sem varredor) | 0 | 2 |
 | portas | 1/0 | 123 + sitio novo: nao sei (sem varredor) | 0 | 0 | 123 + sitio novo: nao sei (sem varredor) | 0 | 25 |
 | batida | 5/2 | 0 + sitio novo: nao sei (sem varredor) | 0 | 0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 2 |
@@ -213,6 +213,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
   - o periodo foi reaberto? -> `ponto/services/fechamento.py::periodo_trancado` · registro 0
   - que FechamentoMensal e o da competencia de hoje? -> `ponto/janelas.py::janela_atual` · registro 0
   - a competencia esta fechada para a celula deste colaborador (TXT vigente ou holerite publicado)? -> `folha/export.py::competencia_fechada_para_celula` · registro 0
+  - a competencia ja foi paga (TXT vigente ou marca externa ativa)? -> `folha/services/competencia_paga.py::competencia_ja_paga` · registro 0
 
 ### tela -- fora_de_autoridade('tela') = 108
 - pendentes: sem chamar 66 · chama e deriva 5 · nao sei 37 + sitio novo: nao sei (sem varredor) · [nao e python (template/js): 36] · [pergunta sem juiz declarado (nao ha quem chamar): 1]

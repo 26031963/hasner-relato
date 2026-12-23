@@ -127,6 +127,7 @@ esperam migrar -- a lista so encolhe).
 |---|---|
 | a competencia esta fechada para a celula deste colaborador (TXT vigente ou holerite publicado)? | `folha/export.py::competencia_fechada_para_celula` |
 | a competencia ja foi entregue (lavrada)? | `folha/export.py::competencia_entregue` |
+| a competencia ja foi paga (TXT vigente ou marca externa ativa)? | `folha/services/competencia_paga.py::competencia_ja_paga` |
 | a competencia pode ser aprovada/trancada (o que bloqueia)? | `folha/export.py::classificar_export` |
 | o periodo foi reaberto? | `ponto/services/fechamento.py::periodo_trancado` |
 | o que "fechado" quer dizer (qual fronteira barra a escrita)? | `ponto/services/fechamento.py::competencia_trancada` |
@@ -194,8 +195,8 @@ esperam migrar -- a lista so encolhe).
 | `escala` | 3 | 0 | 0 |
 | `ausencia/ferias` | 17 | 0 | 0 |
 | `chamado` | 24 | 0 | 0 |
-| `fechamento` | 9 | 0 | 0 |
+| `fechamento` | 10 | 0 | 0 |
 | `feriado/prazo` | 6 | 2 | 11 |
 | `tela` | 12 | 1 | 108 |
 | `portas` | 1 | 0 | 123 |
-| **total** | **103** | **5** | **242** |
+| **total** | **104** | **5** | **242** |
