@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 05:51** · publicado em **23/12/2026 05:52** (UTC-3)
+> Ultima resposta processada: **23/12/2026 06:03** · publicado em **23/12/2026 06:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 06:03 · sessao 6eebe3e3897c · REABERTURA-QUE-A-PORTA-RECUSA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes, suite inteira e opus verificador | onde: app/chamados/services/fio.py:599
+
+## Construção
+
+- `fio.py::montar_chamados_fio` agora deriva a visibilidade e o contador exclusivamente da disputa eleita para reabertura. Removido `_do_limite` e seu recurso ao cabeçalho. `app/chamados/services/fio.py:596-604`
+- O teste antigo do R1 inverso passa a exigir a ausência do formulário. `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:297`
+- Novo arquivo de testes com modal e POST reais, relógio congelado e verificação por cartão. `app/chamados/tests/test_reabertura_que_a_porta_recusa.py:22`
+
+## RED-CERTO
+
+Todas as referências abaixo são do novo arquivo de testes. [nao verificado]
+
+| Caso | Asserção | Linha |
+|---|---|---:|
+| C1 — RED | POST recusado com a mensagem original e formulário ausente | 131, 136 |
+| C2 — Controle | Formulário nomeia a própria fechada e POST reabre exatamente ela | 142-149 |
+| C3 — Controle | Formulário nomeia a fechada própria com cabeçalho aberto de outro chamado | 160 |
+| C4 — Controle | Aberta do próprio chamado suprime o formulário | 167 |
+| C5 — Controle | Fechada própria no limite apresenta aviso | 174-175 |
+| C6 — RED | Fechada externa no limite não apresenta formulário nem aviso | 183-184 |
+| C7 — Equivalência | Alvo, visibilidade, contador e HTML conferidos em todos os cartões de cada GET e POST | 101-116 |
+
+Na base, C1 deve falhar pela presença indevida do formulário e C6 pelo aviso de limite indevido. Execução do RED [nao verificado].
+
+## Mutantes para o Code
+
+Aplicar em `app/chamados/services/fio.py:599-604`.
+
+| Mutante proposto | Caso que deve matá-lo |
+|---|---|
+| Restaurar `_do_limite = ch.disputa_da_reabertura_admin or (d if d is not None and not d.aberta and not _cab_propria_aberta else None)` e derivar dele os dois campos | C1, C6, C7 |
+| `ch.reabertura_admin_visivel = False` | C2, C3, C5 |
+| Derivar o contador de `d.reaberturas_admin`, com zero sem cabeçalho | C3, C7 |
+| `ch.disputa_da_reabertura_admin = _reabrivel` | C4, C7 |
+| `ch.reaberturas_admin_do_formulario = 0` | C5, C7 |
+
+Morte dos mutantes [nao verificado].
+
+## Escopo e conferência
+
+- `test_views.py:243` já cobre fechada própria e dispensou alteração.
+- O template e a porta foram preservados. `app/templates/chamados/partials/modal_fio.html:428-430`, `app/chamados/services/acoes_disputa.py:286-288`
+- Nenhuma consulta nova no código de produção. `app/chamados/services/fio.py:596-604`
+- Sintaxe AST conferida nos três arquivos alterados. Nenhuma outra alteração identificada na cópia.
+- Suite, RED executado e certificação pelo opus verificador [nao verificado]. [nao verificado]
 
 ## 23/12 05:51 · sessao ee9aa69f241b · ORDEM-CADASTRO-CELULA · construtor · origem=Code
 
@@ -1725,31 +1773,4 @@ A tela, o espelho e a pauta usam outras autoridades para os furos. `app/relatori
 
 Não identifiquei número faltante que determine uma decisão negocial e justifique sonda. `app/folha/porta_export.py:735-737`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:373,396-409`.
 
-## 23/12 05:19 · sessao 705ff1932c32 · - · - · origem=Ronald (tmux)
-
-**Decisão (c), encerrar a fatia 1 sem pouso.** O teto de uma construção e uma volta de verificador foi consumido. A lei admite reduzir ou encerrar, mantendo os bloqueios do pouso. `CLAUDE.md:166-174,231-233,277-283`, `app/docs/CORTES.md:972`.
-
-A redução exigiria retirar ou restaurar à base:
-
-- Aquisição e conferências novas de Empresa em `editar_dia`, preservando a guarda anterior e a trava original do ato humano. `app/ponto/portas/celula.py:738-779`.
-- Aquisições em troca e permuta, com conferências dependentes. `app/ponto/portas/celula.py:928-935,949-950,1225-1231,1254-1255`.
-- Aquisição antecipada no aceite avulso e recusas associadas. `app/chamados/services/validacao.py:763-778,826-829`.
-- Nova aquisição no Resolver ordinário. `app/ponto/services/veredito_celula.py:514-532`.
-
-Manter a aquisição nova apenas na edição avulsa ainda permite o cruzamento com a declaração C → E. A releitura isolada também não serializa a consulta da competência com o TXT. Nenhum recorte autônomo certificado foi demonstrado. Diff integral contra a base [nao verificado].
-
-**B2 permanece saldo estrutural da ORDEM-CADASTRO-CELULA**, na fatia 3 enquanto integrar obrigatoriamente os escritores com a autoridade de entrega. Caso a integração ultrapasse o contrato ou teto da f3, fica como pendência explícita e aviso ao DP, sujeito à reabertura medida. A origem da cura continua sendo o aceite/declaração, usando a autoridade existente. `app/docs/BACKLOG.md:2231`, `app/docs/RELATO.md:191,2133`, `app/docs/LEIS.md:59,65,95,124`, `CLAUDE.md:166-174,228-235,270-283`.
-
-| Opção | FOLGA | Fatia 3 |
-|---|---|---|
-| Corrigir | Poderia obter B1 do ft6 certificado, ainda sujeita à DIA, à guarda de entrega e ao pagamento externo. | Receberia portas humanas coordenadas, faltando certificar suas próprias origens. |
-| Reduzir | Perde a garantia comum declaração/Resolver. | Perde a premissa de serialização dessas portas. |
-| Encerrar | Continua dependendo da resolução da classe, da DIA e da autoridade de competência. Os cinco casos medidos permanecem na lista DP. | Segue seu contrato de fechamento, publicador, K1 e LU2-06, incluindo prova concorrente de integração com os escritores. | [nao verificado]
-
-Fundamentos `app/docs/BACKLOG.md:12,1165,2231`, `app/docs/RELATO.md:2186,2725,2871`, `app/ponto/services/fechamento.py:1635-1661,1773-1798`, `app/holerite/management/commands/processar_lote_holerite.py:124-147`, `app/docs/CORTES.md:702`, anexo x5 §5.
-
-O corte de ato humano da O121 possui autorização literal restrita ao ato do admin em competência com TXT gerado e aberta. Ele não cobre a corrida ordinária do aceite. `app/docs/CORTES.md:989`, `CLAUDE.md:193-197`.
-
-**Perguntas de lei: 0.** `CLAUDE.md:198-207,228-235,250-283`, `app/docs/LEIS.md:140`.
-
-_6686 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6687 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
