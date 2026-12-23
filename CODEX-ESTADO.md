@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 19:00** · publicado em **23/12/2026 19:00** (UTC-3)
+> Ultima resposta processada: **23/12/2026 19:02** · publicado em **23/12/2026 19:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 19:02 · sessao 38f4554ae6b7 · O196 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: encerrar pelo teto | onde: app/ponto/management/commands/recalcular_fechamento.py:233
+
+1. **Mesma classe? Não.** X_2 bloqueou por “perda silenciosa de linhas” na contagem e interrupção do laço. X_1 bloqueou por “sobrescrever silenciosamente o JSON da primeira”. (`x_2_laudo_v1.md:5-6`, `x_1_laudo_v2.md:3`).
+
+2. **Comparação:**
+   - **Com o ar:** a colisão já era possível pelo nome com segundos e abertura em `w`. A cópia conserva esse risco, perde informação diária adicional quando colide e melhora a cobertura da auditoria quando os nomes diferem. (`x_4_evidencia.txt:2-29`).
+   - **Com a volta 1:** melhora a continuidade do apply, mas piora a preservação da primeira fotografia quando a leitura posterior falha e a segunda empresa grava no mesmo segundo. (`x_2_laudo_v1.md:6`, `recalcular_fechamento.py:224-239`).
+
+3. **Dado real:** há dois arquivos às 18:54:47 de 22/12, porém de competências diferentes. Há também empresas separadas por quatro segundos. A lista não demonstra ausência de sobrescritas. (`x_4_evidencia.txt:39-40,89-90,101`). Entre duas gravações há saída da primeira empresa, fotografias, recálculo por colaborador e lavratura da segunda. Escopo vazio ou guardado pode abreviar o trabalho. Duração mínima [nao verificado]. (`recalcular_fechamento.py:200-268`, `fechamento.py:757-786,864-867,1459-1476`).
+
+4. **Bloqueia.** O PRINCIPIO inclui “corrompe ou mistura dado em silencio” e “o bug provado no caminho da fatia”. A prova admitida é “reproducao por porta de producao ou por dado real”. (`CLAUDE.md:166-171`, `CLAUDE.md:24-25`). O teste usa a porta real de gravação, diretório compartilhado e relógio congelado, embora simule o serviço de recálculo. A colisão decorre diretamente do escritor. Inspeção independente do arquivo resultante e ocorrência em produção [nao verificado]. (`test_o208_contador_do_recalculo.py:50,387-408`, `recalcular_fechamento.py:233-239`). [nao verificado]
+
+5. **DECIDIDO PELA LEI CLAUDE.md:231-235,277-283: encerrar | contestavel.** O teto permite reduzir ao que cabe ou encerrar pela saída do item (3). Uma redução ao DRY deixaria incompleta a entrega obrigatória da fotografia do apply. Redução válida demonstrada [nao verificado]. Achados fora do marco seguem ao ESMERIL (`CLAUDE.md:172-174`).
+
+6. **Outro bloqueio? Não identificado.** O emparelhamento ordenado está contratado. Falhas anteriores ao apply também. Ocorrência de valores não finitos e problemas efetivos de acesso aos arquivos [nao verificado]. (`x_3_contrato_volta2.md:13-16`, `recalcular_fechamento.py:94-104,200-201`).
+
+## 23/12 19:01 · sessao a82c85b648c0 · O121 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: encerrar a cura da lentidao sem pouso | onde: app/escala/utils.py:1594
+
+**1. Mesma classe? Sim.** Divergência de paridade causada pelo alargamento da leitura na carga.
+
+- Anterior: “A carga consulta inclusive vínculos antigos fora da janela” (`x_2_laudo_anterior.md:5`).
+- Novo: “A carga entrega até o fim da janela inteira e pode incluir meses adicionais” (`x_1_laudo_novo.md:16`).
+
+**2. O caso exige simultaneamente:**
+
+- Vínculo vigente no dia, 12x36 ou 24x48.
+- Folga cadastrada naquele mês, em data diferente da candidata.
+- Candidata sem `CelulaDia`.
+- Folga mais próxima em outro mês, alcançada somente pela carga, alterando a paridade.
+- Dia passado com oferta de Resolver dia.
+
+`app/escala/models.py:960,1237,1430,1502-1513`, `app/colaboradores/services/calendario.py:96-104`.
+
+**3. Medida x_4.** Dos 14.025 dias lidos, 1.331 pertencem aos dois ciclos pertinentes. Todos esses 1.331 têm célula. Os únicos 20 dias sem célula pertencem a outros ciclos (`x_4_medida.md:58-70`).
+
+A sonda usa o carregador e o cálculo reais, com os respectivos intervalos de foto. Examina diretamente cada vínculo, sem executar a seleção do vínculo, a precedência da célula ou a oferta. A leitura sem janela somente seria executada diante de divergência (`x_4_medida.md:28-45`, `app/escala/utils.py:1442-1453,1593-1594,1791`). Impacto em ofertas e minutos por competência [nao verificado].
+
+**4. Portas de produção.**
+
+| Porta | Quando cria a célula |
+|---|---|
+| Admissão e reativação da pessoa | Nunca nesse ato. Vínculo separado. `app/colaboradores/views.py:1347-1393`, `app/colaboradores/services/desligamento.py:315-337` |
+| Troca ou reativação do vínculo | No mesmo ato até hoje. Futuras ausentes aguardam geração. `app/colaboradores/services/vinculo.py:287-366` |
+| Reabertura de vigência e restauração de snapshot | Podem ampliar cobertura passada sem preencher ausentes. `app/colaboradores/services/vinculo.py:821-843,1124-1136` |
+| Alteração de vigência por signal | Tenta regenerar, mas tolera falha. `app/escala/signals.py:70-83` |
+| Plano de Folgas | Grava ou apaga foto. Relavra o passado pertinente e somente células futuras existentes. `app/escala/folgas.py:543-563,585-598` |
+| Cron | Foto às 05:47, células às 05:50, estas na competência corrente. `app/config/crons.py:466-467`, `app/ponto/management/commands/gerar_celulas.py:290-302` |
+| Importação | AEJ desabilitada. Efeito da sincronização externa Nexti [nao verificado]. `app/ponto/views.py:58-74` |
+| Exclusão | Apagar vínculo elimina suas folgas e preserva células. Apagar colaborador elimina ambas. `app/escala/models.py:1743-1749,1839-1854` |
+
+**A reabertura de vigência é uma porta relevante inclusive para dias passados.** A falta de célula também admite status `sem_certidao`, elegível à oferta conforme as demais condições (`app/ponto/status_dia.py:299-330`, `app/colaboradores/services/calendario.py:96-104`). Reprodução integral do caso [nao verificado].
+
+**5. A carga obedece à regra no contraexemplo.** Em 02/12, a folga de 30/11 dista dois dias e determina folga. A avulsa encontra 09/12, sete dias, e determina trabalho. A regra manda escolher a foto mais próxima em qualquer direção (`app/escala/models.py:1493-1513`).
+
+**6. O bloqueio fica.** “Reproducao so em memoria, com ausencia de produtor nas portas de producao pertinentes demonstrada, segue o destino do saldo. Duvida bloqueia.” (`CLAUDE.md:170-171`). A ausência de produtor permanece sem demonstração.
+
+**7. Encerrar.** O aval das 17:30 limita a reabertura à troca nominal. A troca foi realizada (`app/docs/PROMPTS.md:4326`, conforme x_5, `app/ponto/turnos.py:3457-3460`). O teto esgotado permite reduzir ao que cabe ou encerrar. Como a paridade da própria cura segue bloqueada, cabe encerrar a cura da lentidão sem pouso. A lei escrita responde (`CLAUDE.md:229-236,273-277`, `app/docs/BACKLOG.md:1415`).
 
 ## 23/12 19:00 · sessao 8ec5f85a0e7a · - · - · origem=Ronald (tmux)
 
@@ -1099,98 +1161,4 @@ Acrescentar `bin/suite_impacto_host.sh` e seu teste cabe no literal “a bateria
 
 A implementação do PEDIDO 2, seu RED/GREEN, os mutantes e a prova efetiva dos 15 casos na VM [nao verificado].
 
-## 23/12 18:23 · sessao f5237722f5a5 · IA-RESPONDE-INDISPONIVEL · verificador · origem=Code
-
-RESUMO: verde | proximo: colher construtor_enter e cumprir os portoes do pouso | onde: app/templates/core/_copiloto.html:170
-
-**1. Cortes e leis vivas — sem bloqueio.**
-
-- `app/docs/CORTES.md:1384-1387` — “Proibido: abrir outra volta na tela depois desta”. A restrição pertence à obra TELA-DO-COLAB-NAVEGADOR-V2. Outra moratória geral de tela [nao verificado].
-- `app/docs/LEIS.md:116` — “a fila 2 de UI foi descongelada em raia propria, com nucleo intocado”.
-- `app/docs/LEIS-UI.md:56-59` — “Toda acao que passa de um segundo trava o proprio botao e diz o que esta fazendo”. A trava do Enter atende à parte que impede a repetição.
-
-**2. Escopo do aval — confere.**
-
-- `app/docs/CORTES.md:1564` (x_4) — “a trava do Enter vai no pouso seguinte, junto da frase de demora”.
-- `CLAUDE.md:31` — “ESCOPO DO AVAL E' LITERAL.”
-- O brief limita a construção à trava e aos seus testes, sobre a base que contém a frase. Cabe no aval (x_3, D-1 a D-4). [nao verificado]
-- Prazo e processos conferidos no código: `docker-compose.mensageria.yml:24` contém `--workers 3 --max-requests 0 --timeout 75`. A entrada em produção consta de `app/docs/BACKLOG.md:2770` (x_4).
-
-**3. Conferência dos sítios — confere.**
-
-| Sítio | Trecho literal |
-|---|---|
-| `app/templates/core/_copiloto.html:170-172` | `function enviar(){` … `txt.value=''; env.disabled=true;` |
-| `app/templates/core/_copiloto.html:189` | `.then(function(){env.disabled=false;txt.focus();});` |
-| `app/templates/core/_copiloto.html:271` | `env.addEventListener('click',enviar);` |
-| `app/templates/core/_copiloto.html:272` | `if(e.key==='Enter'){e.preventDefault();enviar();}` |
-
-O diff entre os dois hashes confirma que o template, o smoke e os demais leitores citados no brief são idênticos. Em `app/core/views_ia.py`, a BASE contém a frase `DEMOROU` (:31) e a resposta com motivo `demorou` (:939). O HEAD contém apenas o tratamento `servico_fora` (:928-930). A BASE também contém `app/core/tests/test_ia_demora_nao_e_indisponivel.py:40-65`.
-
-Portanto, o pouso conjunto depende de preservar a BASE da frase, conforme x_3, D-4 e `app/docs/CORTES.md:1564` (x_4).
-
-**4. Entrada de obra e rito — mão dupla.**
-
-- Teto desta construção escrito no x_3 — “1 volta, mais 1 de acerto”. `CLAUDE.md:277-281` exige teto escrito e determina reduzir ou encerrar quando estourado. Consumo acumulado das voltas da obra [nao verificado].
-- `bin/mao_unica.py:234-250,292` classifica pelos caminhos e autoridades atingidos. Os dois arquivos declarados no brief enquadram-se em mão dupla.
-- `.claude/skills/cura-e-selos/SKILL.md:54-57` — “a verificacao FINAL pelo Codex verificador [...] no lugar do opus final; o Code confere o laudo [...] e pousa”. RED-CERTO e inteira verde continuam devidos (`CLAUDE.md:175-178`).
-
-**5. Smoke — obrigatório, do Ronald.**
-
-- `.claude/skills/front-ui/SKILL.md:15` — “template base (base.html/base_app.html e o que eles incluem) so com smoke de clique do Ronald nas DUAS cascas”.
-- O include está em `app/templates/base.html:418`. O selo de ambas as cascas existe em `app/core/tests/test_selo_copiloto_so_na_casca_admin.py:35-45`, conforme a alternativa de prova pelo grafo da skill (:16).
-- O smoke automatizado e o clique do Ronald permanecem portões distintos. Execução e resultado [nao verificado].
-
-**Fila**
-
-- O feedback explícito durante a espera previsto pela L5 continua pendente. O botão exibe “Enviar” e apenas muda `disabled` (`app/templates/core/_copiloto.html:124-125,172,189`).
-- O comentário sobre o terceiro processo livre (`docker-compose.mensageria.yml:23`) diverge do pico de três perguntas informado em x_2. A correção do comentário consta do PROXIMO fornecido em x_4, fora dos arquivos do brief.
-
-Nenhuma divergência impeditiva identificada nos trechos conferidos.
-
-## 23/12 18:22 · sessao 0eec6e335557 · IA-LEITURAS-LENTAS · verificador · origem=Code
-
-RESUMO: verde | proximo: dossie depois do pouso B da K1 | onde: app/docs/BACKLOG.md:1418
-
-**1. Conferência do aval — VERDE** [nao verificado]
-
-Nenhum conflito identificado com as leis lidas. O aval resolve expressamente a restrição anterior de escopo e mantém os limites de construção.
-
-- `app/docs/PROMPTS.md:4327` (x_4) — “abre a obra com teto de 2 voltas, mesma resposta, atras da K1.”
-- `app/docs/LEIS.md:660` (x_4) — “sem lei nova”.
-- `.claude/skills/fila-e-dossie/SKILL.md:34-35` — “construtor [...] so abre com `logs/<OBRA>/DOSSIE/`”. O brief respeita essa precedência (`x_3_brief.md:1`).
-
-**2. ENTRADA-DE-OBRA**
-
-| Pergunta | Resposta |
-|---|---|
-| (1) Já faz ou é produção? | Defeito de desempenho de uma leitura do sistema. `app/docs/BACKLOG.md:1418` (x_4). |
-| (2) Quanto afeta? | 6.881 chamados vivos na sombra, leitura de 23,6 s, sendo 15,6 s em 5.967 consultas. `x_2_pergunta.txt:1`. Colaboradores, dias e minutos por competência exigidos por `CLAUDE.md:263-269` — [nao verificado]. |
-| (3) Cabe em saída existente? | Lista ao DP, cadastro e aviso não eliminam o custo da leitura executada pelo sistema. `CLAUDE.md:270-272`, `app/chamados/services/juizes_do_dia.py:92-98`. |
-| (4) Depende de juiz em obra? | A precedência da K1 está expressa. A dependência de autoridade ainda em unificação deve ser conferida pelo dossiê. `CLAUDE.md:273-276`, `app/docs/BACKLOG.md:1418` (x_4). |
-| (5) Apetite? | **Teto escrito de duas voltas**, conforme exigido por `CLAUDE.md:277-282`. Confirmado em `x_1_aval.txt:1` e `app/docs/CORTES.md:1567` (x_4). |
-
-**3. Escopo literal e ordem**
-
-`CLAUDE.md:31` — “Aval condicional que nao fecha na condicao = **PAROU** com o numero.”
-
-“Mesma resposta” proíbe alterar predicados, universos, classificação e números entregues ao assistente. A autoridade permanece a existente, conforme `CLAUDE.md:14-16` — “leem a mesma autoridade”.
-
-“Atras da K1” impõe concluir primeiro seus pousos, conforme `app/docs/BACKLOG.md:1418` (x_4) — “atras dos pousos da K1”. A conclusão efetiva do pouso B está [nao verificado].
-
-**4. Leitura e contador no código**
-
-- **Fila-idade:** `mensageria/nucleo/ferramentas.py:1156` — `idade = core_client.fila_idade(cliente)`. A frase “toda pergunta” tem uma exceção: `mensageria/nucleo/ferramentas.py:384-386` condiciona essa leitura a `if not _estrategia`.
-- **Contador:** `app/chamados/services/fila.py:134` — `'sem_dia_do_fato': _sem_dia()`. A função está em `app/chamados/services/juizes_do_dia.py:75`.
-- **Origem das consultas:** `app/chamados/services/juizes_do_dia.py:93-94` carrega os chamados com `celula_id` e chama `dias_do_fato(vivos)`. O laço em `app/chamados/juizes.py:190-191` alcança `return chamado.celula.data` na linha 103, sem a célula previamente carregada.
-- **Leitores:** o contador integra o JSON da API (`app/api/views_mensageria.py:686`). O assistente não utiliza esse campo (`mensageria/nucleo/ferramentas.py:1161-1192`). Há consumidores diretos nos testes (`app/chamados/tests/test_e0_juizes_contador.py:124-148`). Consumidores externos da API estão [nao verificado].
-
-**5. Sobreposição com obras vivas**
-
-O recorte x_4 registra a dependência da ORDEM-CADASTRO-CELULA, mas não contém o conjunto de arquivos das obras em voo. Sobreposição efetiva de arquivos — [nao verificado].
-
-Vale `app/docs/CORTES.md:920` — “Se sim, nao abre: vira fatia k/N da dona.”
-
-**Fila de conferência:** a exceção à leitura de fila-idade, a medida de impacto da pergunta (2) e o censo de sobreposição permanecem pendentes nos limites acima. Nenhuma divergência impeditiva demonstrada pelos anexos e pelo código lido.
-
-_6898 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6900 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
