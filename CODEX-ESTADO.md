@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 07:14** · publicado em **23/12/2026 07:14** (UTC-3)
+> Ultima resposta processada: **23/12/2026 07:17** · publicado em **23/12/2026 07:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 07:17 · sessao 9cf9b96e2ce2 · - · - · origem=Ronald (tmux)
+
+- `oferecido=1` comprova que o juiz ofereceu **Resolver dia**. A disponibilidade de **Trabalhou** depende do ensaio adicional, ausente da chamada de x₁. [app/colaboradores/services/calendario.py:365], [app/colaboradores/services/calendario.py:999], [app/templates/ponto/partials/_veredito_dia.html:51].
+- `simular_trabalhou` retorna vazio quando o dia já está perfeito, ensaia inversões autorizadas pelos marcos e eventuais preenchimentos, ou recusa se nenhum candidato produzir dia perfeito. A alternância E/S por posição não é seu algoritmo. [app/ponto/services/veredito_celula.py:388], [app/ponto/turnos.py:2490].
+- O resultado concreto para col502 depende dos horários, marcos e grade resultante. [nao verificado].
+- O contrato propõe alternância por ordem em folga e preserva o comportamento dos dias de trabalho. Col502, pelo resultado fornecido, é dia de trabalho. O critério de aceite precisa ser reconferido. [app/docs/BACKLOG.md:1165], [app/docs/PROMPTS.md:1666], [x_2_resultado.txt:7].
+- Para os minutos diários, a grade publica `minutos_realizados` pela autoridade `realizado_do_dia`, inclusive em folga. [app/escala/utils.py:2233], [app/ponto/turnos.py:757].
+
+## 23/12 07:17 · sessao 8960b4777414 · - · - · origem=Ronald (tmux)
+
+**Conclusão da lei:** destinar os meses entregues ao DP e medir novamente o alcance da cura antes de abrir o construtor. [app/docs/CORTES.md:809] [app/docs/PROMPTS.md:4160]
+
+- **ENTRADA, item 1:** cadastro ou decisão humana com cálculo correto dispensa obra. O erro financeiro da classe precisa ser demonstrado. `CLAUDE.md:260-263`
+- **Item 2:** exige pessoas, dias e minutos pela função real. A redução exige simultaneamente menos de 10 colaboradores e ausência de dinheiro errado já exportado. `CLAUDE.md:263-269`
+- **Item 3:** se a lista ao DP ou a porta existente resolver o problema, esse é o destino. `CLAUDE.md:270-272`
+- **FOLHA-ESTRATIFICA:** exige filtro causal, FP=FN=0 no universo da competência, controle anterior sem ajuste. O que foi ao TXT vai ao DP, cadastro ao admin e motor à sua obra dona. `app/docs/CORTES.md:809`
+- **NOTURNO-CONTADOR:** exige remedição no dia de abrir o construtor e manda fechar com lista ao DP abaixo do limite, satisfeita a condição financeira. `app/docs/PROMPTS.md:4160`
+
+No anexo x₂, 11 e 12 somam 16 dias, em 7 a 13 pessoas distintas. Janeiro e a união exata estão [nao verificado]. As diferenças em horas trabalhadas das competências entregues não comprovam, isoladamente, dinheiro incorreto no TXT, cujas rubricas não foram apresentadas para 08 e 09. [nao verificado]
+
+As três regras deixam em aberto se dinheiro errado já exportado exclusivamente fora do alcance contratual impede o fechamento de uma obra com menos de 10 pessoas curáveis. Se essa condição for confirmada, cabe pergunta ao Ronald, com duas opções e custos:
+
+- Contar o alcance curável, encaminhar o histórico ao DP e fechar abaixo do limite.
+- Considerar também o erro financeiro histórico para manter a obra, arcando com construção sem recuperação desse histórico.
+
+O rito de lacuna está em `CLAUDE.md:197-206,233-236`. O corte de outubro comprova o pagamento externo das empresas 2, 3 e 4, mas os IDs de empresa dos 16 dias-alvo de outubro e a efetivação do cadastro estão [nao verificado]. `app/docs/CORTES.md:702`
 
 ## 23/12 07:14 · sessao d6307a42f5cb · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
 
@@ -2155,21 +2182,4 @@ print("FIM")
 
 Execução da sonda, alcance em produção e dinheiro exportado [nao verificado]. Nenhuma abertura se justifica antes da medida exigida em `CLAUDE.md:263-269`.
 
-## 23/12 05:40 · sessao 0471f41f2939 · - · - · origem=Ronald (tmux)
-
-**ENCERRAR.** A hora aninhada está errada na saída e na entrada espelho (`app/api/views.py:630-650`, `app/api/views_core.py:619-639`). A resposta da API já mostra a hora efetiva (`app/api/views.py:792-808`).
-
-O cartão lê `hora_tentativa` no nível superior (`app/chamados/services/acoes_chamado.py:381-385`, `app/templates/chamados/partials/_pergunta_card.html:39-42`). O painel genérico exibiria o JSON aninhado, porém seus links normais selecionam outros módulos (`app/ponto/views.py:394-396`, `app/chamados/catalogo/furo_modulos.py:15-16`, `app/folha/portas_retencao.py:55-57`). Nenhum consumidor normal do erro foi identificado. Não é obra. Acesso direto ao painel [nao verificado].
-
-Para diagnóstico, consultar `DisputaSupervisao.contexto` (`app/chamados/models.py:1970-1982`), comparar `ultima_batida.id` com a batida gravada e os horários ISO de recepção e efetivo (`app/api/views.py:750-759`). A associação entre a última batida e a hora aninhada pode ter sido perdida pelas agregações (`app/chamados/services/disputa_emissao.py:593-619`). O resultado mede indícios de divergência, com alcance de tela [nao verificado]. Teto proposto zero.
-
-## 23/12 05:38 · sessao 81ccfa7cba75 · - · - · origem=Ronald (tmux)
-
-- **Defeito confirmado.** O desvio pelo PK de chamado interno antecede a consulta GLPI e a autorização. O fio e a tabela publicam links para essa rota. `app/chamados/views.py:245-250,252-269`, `app/templates/chamados/fio_colaborador.html:289-292`, `app/templates/chamados/partials/tabela_chamados.html:46`.
-- **Cura existente parcialmente.** A rota interna específica já existe e é utilizada. O desvio permanece no detalhe GLPI. `app/chamados/urls.py:12,15`, `app/chamados/views.py:143,215,245-250`.
-- **Alcance mensurável.** Links locais com ticket GLPI positivo, contando os redirecionamentos pela rota real. O próprio registro com PK igual ao ticket GLPI não colide, pois a procura exige ticket nulo. Todo desvio aponta a outro registro local. `app/chamados/models.py:52-53`, `app/chamados/views.py:245-250`, `app/chamados/services/fio.py:544-564,773-776`. Cliques efetivos e impacto financeiro [nao verificado].
-- **MEDIR** — corrigir a ambiguidade do roteamento existente, teto proposto de uma fatia e uma volta. `app/chamados/views.py:245-250`, `app/chamados/urls.py:12,15`. Sem dependência de juiz ou célula no trecho proposto. Cura de links legados externos [nao verificado].
-
-O parent recebeu a estratégia da sonda com sentinela na autorização, interrompendo a execução antes de qualquer chamada GLPI. `app/chamados/views.py:38-41,252,271-275`.
-
-_6702 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6704 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
