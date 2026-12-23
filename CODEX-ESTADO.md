@@ -1,7 +1,175 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 07:31** · publicado em **23/12/2026 07:31** (UTC-3)
+> Ultima resposta processada: **23/12/2026 07:32** · publicado em **23/12/2026 07:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 07:32 · sessao e97642c0c7af · ORDEM-CADASTRO-CELULA · leitura · origem=Code
+
+RESUMO: vermelho | proximo: pergunta ao Ronald | onde: CLAUDE.md:280
+
+## 1. MESMA CLASSE? SIM.
+
+- **x_1, B1/B3:** “cadastro e encerrar o fio sem corrigir a célula” e “regeneração usa a resposta antiga”. `app/ponto/services/declarar_dia.py:217-240`, `app/ponto/portas/celula.py:251-375`.
+- **x_3, §6:** “Mesmo quando a regeneração encontra a entrega e barra a célula, a declaração contabiliza o dia como feito”. `app/ponto/services/declarar_dia.py:182-194`.
+- **x_4, bloqueio 1:** “A inversão do aceite é herdada.” `app/ponto/portas/celula.py:285-297`.
+
+A classe reincidente é a integração entre cadastro, proteção da célula e escritores concorrentes. `CLAUDE.md:221-225`.
+
+## 2. Julgamento dos bloqueios
+
+| Bloqueio | Origem, contrato e consequência | Ordem operacional |
+|---|---|---|
+| **B1 — bloqueia** | Nasce na K1 mesmo sem concorrência. K6 recusaria pelo literal `Declare a folga avulsa`. Com marca, o aceite comum chega a `feitos.append(dia)`, grava folga e fecha pergunta com célula divergente. Fora do saldo K1-6. `app/ponto/services/declarar_dia.py:114-117,191,223-240`, `app/chamados/services/validacao.py:597-612`. | Gestor valida pelo cartão. Fila vazia é insuficiente. Evitar o aceite comum durante toda a marca evita esse caminho. `app/chamados/views.py:515-534`. |
+| **B2 — bloqueia** | Nasce na K1. O TXT tinha `LOCK TABLE ... IN SHARE MODE`. A marca escreve outra tabela. O consumidor pode gravar `DecisaoHE.NAO` depois da marca. A própria porta declara `nao move dinheiro`. HE está fora da enumeração K1-6. `app/ponto/portas/he.py:336-340,389-410`, `app/folha/services/competencia_paga.py:128-140`. | Esvaziar a fila e garantir ausência de novos consumidores durante os três POSTs elimina a corrida. `app/chamados/reconciliador.py:1713-1718`. Garantia operacional [nao verificado]. |
+| **B3 — herdado, saldo K1-6** | Mesma janela do TXT descrita em x_3 §6. `_exp` antecede a transação. Pode mudar `trabalha`, DNA e geradora. A nova marca amplia o alcance dessa corrida. `app/ponto/portas/celula.py:251-300,354-375`. | Marcar sem regeneração, edição ou reversão concorrente. Alteração de vigência também dispara regeneração. `app/escala/signals.py:57-75`. Sem comprovar essa ordem, a dúvida bloqueia o pouso integral. `CLAUDE.md:171`. |
+| **B4 — bloqueia** | Seria possível com TXT invalidado sem substituto, mas o produtor localizado fornece substituto. A K1 introduz o desfazimento ordinário pela tela. Perde-se a oportunidade de decisão automática de HE. `app/folha/management/commands/regerar_txt_dominio.py:127`, `app/folha/services/competencia_paga.py:149-164`, `app/chamados/reconciliador.py:1732`. Fora de K1-6. | Só dispara ao desfazer. Outubro já está fora do vigia de hoje/ontem. A decisão manual pela Gestão HE pode recuperar o caso, havendo retrato. `app/ponto/services/vigia_de_hora.py:23-32`, `app/ponto/views.py:556-623`. |
+
+O contrato é literal: “As travas do publicador, do fechamento, da reata e da regeneracao ficam de fora”. `x_6_contrato_k1.md`, K1-6. [nao verificado]
+
+Ocorrência efetiva de B1–B4 e dinheiro errado atribuível a eles [nao verificado].
+
+## 3. QUANTO AFETA
+
+O dado fornecido registra 965 chamados vivos, 499 em cobrança e 116 pessoas. Esses totais medem o caso de origem da K1. Colabs, dias e minutos específicos de B1/B4 [nao verificado].
+
+Sonda para `bin/sonda_leitura.sh`, comparando 09 e 10, com minutos previstos para B1 e minutos efetivamente fora da janela para B4. `app/escala/utils.py:2427-2478`, `app/ponto/services/ponta_pequena.py:39-85`, `bin/sonda_leitura.sh:4-5`.
+
+```python
+from collections import defaultdict
+from datetime import timedelta
+from django.apps import apps
+from django.db import connection, transaction
+from django.utils import timezone
+from colaboradores.models import Empresa, Colaborador
+from chamados.models import PerguntaDisputa, DecisaoPergunta
+from chamados.juizes import pergunta_respondida
+from chamados.services.fio import chamado_que_lista
+from chamados.services.validacao import _e_aceite_de_folga
+from chamados.reconciliador import eventos_pendentes, filtro_evento_morto
+from escala.models import CelulaDia, EventoCelula
+from escala.utils import minutos_previstos_do_dia
+from folha.export import janela_competencia, competencia_entregue
+from holerite.models import Holerite
+from ponto.services.declarar_dia import checar_declaracao
+from ponto.services.ponta_pequena import motivo_de_nao_decidir, minutos_do_dia
+from ponto.portas.he import acima_do_limite
+from ponto.turnos import dia_encerrado
+
+def imprimir(rotulo, pares):
+    ids = {cid for cid, d in pares}
+    print(rotulo, len(ids), len(pares), sum(pares.values()),
+          ",".join(f"col{cid:03d}" for cid in sorted(ids)))
+
+with transaction.atomic():
+    with connection.cursor() as cur:
+        cur.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+    agora = timezone.now()
+    hoje = timezone.localdate()
+    Marca = apps.all_models["folha"].get("competenciapagaforadosistema")
+    tem_marca = Marca and Marca._meta.db_table in connection.introspection.table_names()
+
+    for e in Empresa.objects.filter(pk__in=(2, 3, 4)):
+        for mes in (9, 10):
+            tri = (e.pk, mes, 2026)
+            ini, fim = janela_competencia(e, mes, 2026)
+            txt = bool(competencia_entregue(*tri))
+            qs = PerguntaDisputa.objects.filter(
+                disputa__colaborador__empresa=e,
+                disputa__fechada_em__isnull=True,
+                data_evento__range=(ini, fim))
+            cols = Colaborador.objects.filter(empresa=e).select_related("empresa")
+            marcas = list(Marca.objects.filter(
+                empresa=e, mes=mes, ano=2026)) if tem_marca else []
+            print("UNIVERSO", tri, ini, fim, "perguntas", qs.count(),
+                  "colabs", cols.count(), "TXT", txt,
+                  "marcas", len(marcas) if tem_marca else "sem_tabela")
+
+            g, cache = defaultdict(dict), {}
+            for p in qs.iterator():
+                c, d = p.disputa.colaborador, p.data_evento
+                l = DecisaoPergunta.composta(p)
+                if (l.validada_em or p.encerrada_no_desligamento()
+                    or not chamado_que_lista(p) or not pergunta_respondida(l)
+                    or not _e_aceite_de_folga(p)):
+                    continue
+                if not checar_declaracao(
+                    colaborador=c, dias=[d], tipo="folga")["aceitos"]:
+                    continue
+                if txt or Holerite.objects.filter(
+                    colaborador=c, competencia_mes=mes,
+                    competencia_ano=2026, lote__publicado_em__isnull=False).exists():
+                    continue
+                cel = CelulaDia.objects.filter(colaborador=c, data=d).first()
+                if cel is None or (cel.origem == "gerada" and cel.trabalha):
+                    g["B1_candidato"][c.pk, d] = minutos_previstos_do_dia(c, d)
+
+            for c in cols.iterator():
+                for d in CelulaDia.objects.filter(
+                    colaborador=c, data__range=(ini, fim),
+                    veredito__isnull=False).values_list("data", flat=True):
+                    if motivo_de_nao_decidir(c, d, agora, memo={tri: txt}):
+                        continue
+                    m = minutos_do_dia(c, d, agora, cache=cache)
+                    if m <= 0 or acima_do_limite(m, e.limite_decisao_he_min):
+                        continue
+                    k = (c.pk, d)
+                    g["B4_elegivel"][k] = m
+                    if eventos_pendentes().filter(colaborador=c, data=d).exists():
+                        continue
+                    g["B4_sem_pendente"][k] = m
+                    if d < hoje - timedelta(days=1):
+                        g["B4_fora_horizonte"][k] = m
+                    u = EventoCelula.objects.filter(
+                        colaborador=c, data=d).exclude(
+                            filtro_evento_morto()).order_by("-criado_em").first()
+                    if u and u.processado_em and dia_encerrado(c, d, agora=u.criado_em):
+                        g["B4_vigia_dispensa"][k] = m
+                        if any(x.marcado_em <= u.processado_em and
+                               (not x.desfeito_em or u.processado_em < x.desfeito_em)
+                               for x in marcas):
+                            g["B4_baixa_na_marca"][k] = m
+            for rotulo in ("B1_candidato", "B4_elegivel", "B4_sem_pendente",
+                           "B4_fora_horizonte", "B4_vigia_dispensa",
+                           "B4_baixa_na_marca"):
+                imprimir(rotulo, g[rotulo])
+```
+
+São candidatos contrafactuais. A retenção de eventos é de sete dias. Causalidade histórica, falsos positivos e negativos e execução da sonda [nao verificado]. `app/chamados/reconciliador.py:1543,1740`.
+
+## 4. DECISÃO — PERGUNTA AO RONALD
+
+O teto acabou. `x_6_contrato_k1.md`, APETITE. Encerrar com lista ao DP deixa sem cumprimento o literal “cadastro pela tela [...] desfazivel pela mesma tela”. `app/docs/CORTES.md:702`. Reduzir exige dispensar parte das decisões K1-2 e K1-5.
+
+**Ronald, qual das duas opções vale?**
+
+- **A — reduzir ao cadastro e à cobrança.** Ficam modelo, admin, K10, espinha de cobrança e marco pago. Saem a marca da proteção K9, do enumerador de células e da recusa automática de HE. Benefício esperado de 499 chamados e 116 pessoas, com três marcas. Exige certificar o recorte e autorizar a redução do contrato. `app/folha/export.py:733-744`, `app/ponto/management/commands/gerar_celulas.py:170-190`, `app/ponto/services/ponta_pequena.py:58-64`, `app/ponto/portas/he.py:396`.
+- **B — autorizar uma segunda construção e um verificador**, para cumprir a K1 integral. Mesmo benefício de cobrança, mais as quatro correções abaixo. Impacto adicional [nao verificado].
+
+| Correção mínima | RED | Mutante |
+|---|---|---|
+| B1 — `_recusa_do_dia` consultar K10 na declaração comum. `declarar_dia.py:114-117`. | POST recusado integralmente, folga/célula/pergunta intactas. | Restituir K6. |
+| B2 — `recusar_ponta_pequena` estender a serialização existente à tabela da marca. `he.py:389-396`. | Marca e recusa concorrentes, em duas conexões. | Retirar a proteção da marca. |
+| B3 — serializar antes de consultar K9 nas três portas. `celula.py:251-300,738-760,1393-1416`. | Marca vence, célula intacta. | Reutilizar a resposta anterior. |
+| B4 — `desfazer` restaurar o sinal elegível pela porta existente. `competencia_paga.py:149-164`, `celula.py:1554`. | Evento baixado durante marca, desfazimento e decisão única. | Suprimir a reemissão. |
+
+Todas essas curas exigem autorização para outra construção. `CLAUDE.md:231-233,277-283`. Certificação concorrente das soluções [nao verificado].
+
+## 5. Órfãos próprios da K1
+
+Confirmadas as seis sobras de x_2 §6, com os respectivos literais:
+
+- `empresas_exportadas_no_escopo` — `app/chamados/views_cobrar.py:96`.
+- `competencia_entregue, K6` — `app/chamados/services/fio.py:1733-1734`.
+- `K6 ate 2 leituras` — `app/chamados/services/tarefa_do_dia.py:549`.
+- `anterior enquanto nao exportada` e `juiz K6` — `app/ponto/management/commands/recusar_ponta_pequena.py:34,55`.
+- `JUIZ (K6` — `app/ponto/management/commands/gerar_celulas.py:155,209`.
+- `esta competencia foi exportada?` — `app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py:11-12`.
+
+Outras referências antigas a corrigir em `app/chamados/management/commands/backfill_fio_morto_e4b.py:27`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:12` e `app/chamados/tests/test_o261_c_viva_sem_chamado_do_dia.py:388`.
+
+São sobras de prosa. Outros órfãos efetivos pela L-111 [nao verificado]. `app/docs/LEIS.md:139`.
+
+Nenhum arquivo alterado. Houve um desvio da dieta na leitura delegada de `app/chamados/services/validacao.py:511-644`.
 
 ## 23/12 07:31 · sessao c6e88a0b2c48 · - · - · origem=Ronald (tmux)
 
@@ -1994,102 +2162,4 @@ O cartório possui `houve_fato_novo`, mas responde apenas booleano e considera u
 
 Exclusões físicas, intervalos anteriores de ausências editadas e atribuição histórica exata de batidas após múltiplas alterações ficam [nao verificado] pelo conjunto da foto e registros atuais.
 
-## 23/12 06:45 · sessao 1b847e44120e · ORDEM-CADASTRO-CELULA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO e conferir os três tetos | onde: app/folha/services/competencia_paga.py:23
-
-## K1c — função construída
-
-`app/folha/services/competencia_paga.py:23`
-
-```python
-def competencia_ja_paga(empresa_id, mes, ano, *, fonte=False):
-    """K10 individual: o Exists de TXT só pergunta se há o que julgar, junto à leitura da marca ativa.
-    Havendo TXT, só o K6 julga a vigência; quando ele nega ou não há TXT, decide a marca ativa."""
-    from django.db.models import Exists
-    from colaboradores.models import Empresa
-    from folha import export
-
-    tripla = _tripla(empresa_id, mes, ano)
-    filtro = dict(empresa_id=tripla[0], mes=tripla[1], ano=tripla[2])
-    perguntas = Empresa.objects.filter(pk=tripla[0]).annotate(
-        tem_txt=Exists(ExportacaoDominio.objects.filter(**filtro)),
-        marca_ativa=Exists(CompetenciaPagaForaDoSistema.objects.filter(**filtro, ativo=True)),
-    ).values_list('tem_txt', 'marca_ativa').first()
-    if perguntas is None:
-        return None if fonte else False
-    tem_txt, marca_ativa = perguntas
-    origem = None
-    if tem_txt and export.competencia_entregue(*tripla):
-        origem = 'exportacao'
-    elif marca_ativa:
-        origem = 'paga_fora_do_sistema'
-    return origem if fonte else origem is not None
-```
-
-## Testes alterados [nao verificado]
-
-K6 designa `folha.export.competencia_entregue` e K10 designa `folha.services.competencia_paga.competencia_ja_paga`.
-
-| Arquivo de teste | Leitor exercitado | Simulação anterior → atual | [nao verificado]
-|---|---|---|
-| `app/chamados/tests/test_atalho_he_na_central.py:298` | `app/ponto/services/gestao_he.py:479` | K6 e K10 já simulados. Contagem SQL adaptada aos dois Exists na mesma consulta. |
-| `app/chamados/tests/test_bug_par_projetado.py:118` | `app/chamados/services/materializacao.py:885,1512` | K6 → K6 e K10. |
-| `app/chamados/tests/test_bug_par_volta.py:30` | `app/chamados/services/materializacao.py:885,1512` | K6 → K6 e K10. Autoridades reais no controle U163 (`:506`). |
-| `app/chamados/tests/test_e1_c2_grupo_vetado_inteiro.py:61` | `app/chamados/services/vigia_fio.py:857` | K6 → K10. |
-| `app/chamados/tests/test_e1_entradas.py:275` | `app/chamados/management/commands/backfill_decisoes_pergunta.py:286,505` | K6 → K6 e K10. |
-| `app/chamados/tests/test_e1_v13d_exportada_fora.py:57,216,326` | `app/chamados/services/fio.py:1740` e `app/chamados/management/commands/backfill_decisoes_pergunta.py:532` | K6 → ambos no helper do CLI; K10 no veto e na migração. |
-| `app/chamados/tests/test_e1_v15d.py:126` | `app/chamados/services/vigia_fio.py:857` | K6 → K10. |
-| `app/chamados/tests/test_e1_v5_portas_backfill.py:282,294` | `app/chamados/management/commands/backfill_decisoes_pergunta.py:286,532` | K6 → K6 e K10. |
-| `app/chamados/tests/test_e1_v6_horizonte.py:344` | `app/chamados/services/fio.py:1740` | K6 → K10. |
-| `app/chamados/tests/test_e4_backfill.py:216,223,254` | `app/ponto/services/fechamento.py:1920` e `app/chamados/services/foto_e4b.py:256` | K6 → K6 e K10, com a mesma visibilidade da entrega concorrente. |
-| `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:338` | `app/chamados/services/materializacao.py:885` e `app/chamados/models.py:416` | K6 → K6 e K10. |
-| `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:201` | `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:326` | K6 → K10. |
-| `app/chamados/tests/test_o261e_f1_porta_encerramento.py:116` | `app/chamados/models.py:416` | K6 → K10. |
-| `app/chamados/tests/test_s139.py:28` | `app/chamados/services/materializacao.py:885,1512` | K6 → K6 e K10. |
-| `app/folha/tests/test_competencia_ja_paga.py:112,125` | `app/folha/services/competencia_paga.py:23` | TXT real como precondição do teste da assinatura pública de K6. Prova nova de custo e paridade individual/lote. |
-| `app/folha/tests/test_porta_sem_beco.py:355` | `app/ponto/services/he_pendente_lavrado.py:344` | K6 → K10. Conservadas as duas chamadas esperadas e a mudança do relógio dentro da primeira leitura. |
-
-O teste de custo da Central passa a exigir exatamente 6, 5 e 6 consultas por empresa nos respectivos cenários, contando as duas subconsultas Exists dentro da consulta do K10. `app/chamados/tests/test_atalho_he_na_central.py:303,307,310,313,317`.
-
-## RED novo e mutantes para o Code
-
-`app/folha/tests/test_competencia_ja_paga.py:125,135,148,152`
-
-| Caso | Fonte esperada | Consultas esperadas |
-|---|---|---:|
-| Sem TXT e sem marca | `None` | 1 |
-| Sem TXT, marca ativa | `paga_fora_do_sistema` | 1 |
-| TXT vigente | `exportacao` | 2 |
-| TXT revogado | `None` | 2 |
-| TXT revogado, marca ativa | `paga_fora_do_sistema` | 2 |
-| Marca inativa | `None` | 1 |
-| Empresa inexistente | `None` | 1 |
-
-Todos os casos comparam também a resposta booleana e a fonte com o lote. O RED na BASE deve aparecer pela contagem individual nos casos sem TXT e no caso com TXT vigente. `app/folha/tests/test_competencia_ja_paga.py:146-155`. Execução do RED [nao verificado].
-
-| Mutante | Motivo esperado da morte |
-|---|---|
-| Trocar `if tem_txt and export.competencia_entregue(*tripla)` por `if tem_txt` | TXT revogado passa a entregar a competência. `app/folha/tests/test_competencia_ja_paga.py:139` |
-| Eliminar `elif marca_ativa` | Marca ativa perde o efeito. `app/folha/tests/test_competencia_ja_paga.py:137,140` |
-| Eliminar `tem_txt and` | K6 faz consulta adicional nos casos sem TXT. `app/folha/tests/test_competencia_ja_paga.py:136,137,148` |
-| Retirar `ativo=True` do Exists da marca | Marca desfeita passa a pagar a competência. `app/folha/tests/test_competencia_ja_paga.py:141` |
-
-Morte efetiva dos mutantes [nao verificado].
-
-## Arquivos preservados
-
-- Leitores diretos de K6 em `app/chamados/tests/test_e4c_f5_instante_c1.py:153,221`, `app/chamados/tests/test_f1nova_b2_leitores.py:508`, `app/folha/tests/test_he_retem_so_o_colab.py:449`, `app/folha/tests/test_raiox_dias_deriva.py:67` e `app/ponto/tests/test_feriado_um_juiz.py:68`.
-- TXT real em `app/ponto/tests/test_e3_status_lavrado.py:299`.
-- Simulações já direcionadas ao K10 em `app/ponto/tests/test_feriado_guarda_c11n.py:227` e `app/folha/tests/test_consumidores_competencia_paga.py:79`.
-- Lote e escritores permanecem conforme a BASE. `app/folha/services/competencia_paga.py:55,121,144`.
-- Diagrama reservado à sessão, conforme x_2. `app/core/tests/test_selo_diagrama_do_codigo.py:46`.
-
-## Conferência local
-
-- 71 testes sem banco passaram em `app/chamados/tests/test_e3_c8b_sem_banco.py:482` e `app/chamados/tests/test_e4_backfill_porta_c3.py:42`.
-- Sintaxe dos 17 arquivos alterados e `git diff --check` conferidos.
-- Tetos 148, 225 e 55 [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:526,531`, `app/core/tests/test_selo_performance.py:439`.
-- Certificação RED-CERTO, suíte integral e verificador único pendentes do Code e do Opus [nao verificado]. [nao verificado]
-
-_6713 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6714 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
