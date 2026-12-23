@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 09:14** · publicado em **23/12/2026 09:14** (UTC-3)
+> Ultima resposta processada: **23/12/2026 09:29** · publicado em **23/12/2026 09:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 09:29 · sessao 3653a650bf76 · O121 · verificador · origem=Code
+
+RESUMO: vermelho | bloqueia 1 | fila 2 | proximo: esclarecer D-2, concluir suite completa, medir frota e conferir Ruff | onde: app/colaboradores/services/calendario.py:733
+
+1. **B1 fechado.** Ambas as leituras convertem a exceção em conjunto vazio. O comportamento sem carga permanece igual ao da base. `app/escala/utils.py:1323-1331`.
+
+2. **D-2 bloqueia por dúvida.** Quando a base consulta a foto histórica, ambas propagam a falha e a diferença é o aviso. Porém, sem vínculo elegível, a base dispensava a consulta. A carga consulta inclusive vínculos antigos fora da janela. Uma falha específica nessa leitura pode derrubar uma abertura anteriormente válida. Incidência real [nao verificado]. `app/ponto/precedencia.py:397`, `app/ponto/turnos.py:3392-3424`, `CLAUDE.md:166-171`.
+
+3. Nenhum outro deslocamento de tratamento introduzido pela volta 2. `app/escala/utils.py:1323-1331`.
+
+4. **M11 morto pelo motivo certo.** O teste compara grades integrais, verifica o abono sem falha e a preservação dos furos com falha. M11 falha pela propagação indevida da exceção. `app/ponto/tests/test_resolver_f1a.py:93-113`, `x_6_placar.txt:2`.
+
+5. O restante do veredito anterior permanece. Controle de 409 testes verde. `x_6_placar.txt:1`. Permanecem as duas filas anteriores, custo e qualidade de M2/M10. `app/ponto/turnos.py:3336-3386`, `app/ponto/tests/test_resolver_f1a.py:941-1027`.
+
+Suite integral, paridade da frota, teto de 3 segundos e Ruff [nao verificado]. [nao verificado]
 
 ## 23/12 09:14 · sessao c97d7d4057bd · ORDEM-CADASTRO-CELULA · construtor · origem=Code
 
@@ -1452,40 +1468,4 @@ A comparação das rubricas finais entregues por dia, incluindo a partição da 
 
 Nenhum roteiro executado em produção. [nao verificado]
 
-## 23/12 08:41 · sessao 6537f1070fcc · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: achado | decisao: b | proximo: corrigir a leitura quando não houver trava do colaborador | onde: app/chamados/services/disputa_emissao.py:235
-
-**1. Travas**
-
-- **Batida pelo app:** nenhuma obrigatória. As transações anteriores do cartório terminam antes do reconciliador, salvo transação externa. `app/ponto/registro_batida.py:229–232` · `app/ponto/signals.py:245–254` · `app/ponto/services/cartorio.py:2507–2532`
-- **Emissão:** Colaborador, adquirido antes da derivação. `app/chamados/services/disputa_emissao.py:712–779`
-- **Fecho:** o reatamento disparado por `on_commit` já perdeu as travas do encerramento. `app/chamados/signals.py:383–403`
-- PostgreSQL, sem isolamento explicitamente configurado. READ COMMITTED por padrão. Isolamento efetivo em produção [nao verificado]. `app/config/settings/prod.py:9–18`
-
-**2. Entrelaçamentos**
-
-- **Batida × emissão:** piora. A batida lê a ocupação em lote. Enquanto examina o primeiro candidato, de outro dia, a emissão pendura Q no segundo, sem dia, e confirma. A cópia ainda escolhe o segundo para P. A base já o encontraria ocupado. P e Q podem ter dias distintos, evitando colisão de identidade. A costura aceita destino sem dia e não reconfere ocupação. `app/chamados/services/disputa_emissao.py:235–247,474–487` · `app/chamados/models.py:4434–4447` · `app/chamados/juizes.py:2582–2597` · `app/chamados/services/fio.py:1270–1314`
-- **Batida × batida:** podem correr juntas. A ordem concreta em que duas perguntas distintas alcançam essa mesma brecha, considerando o laço de órfãs, [nao verificado]. `app/chamados/reconciliador.py:1987–2023`
-- **Batida × fecho:** piora possível. O fecho automático pode transferir uma pergunta para outro chamado vivo durante a derivação. A base consultaria novamente sua ocupação ao chegar ao candidato. A cópia conserva a leitura anterior. A duplicação pode alcançar identidades preexistentes do legado, fora da restrição parcial. `app/chamados/models.py:426–497,2996–3002,4434–4447`
-
-A janela adicional vai da consulta do primeiro candidato compatível até o ponto em que a base consultaria o candidato posterior, incluindo os `dia_do_fato` intermediários. Duração em segundos [nao verificado]. `app/chamados/services/disputa_emissao.py:235–247`
-
-**3. Efeito**
-
-Duas perguntas ainda vivas podem aparecer no mesmo cartão. Fecho errado, perda de minutos ou dinheiro [nao verificado]. `app/api/views.py:1133–1155` · `app/chamados/services/materializacao.py:1473–1515,1592–1637`
-
-**4. Decisão b**
-
-Menor correção que preserva a leitura da base nos caminhos concorrentes: usar o lote quando o colaborador constar em `colaboradores_travados()` e manter o `exists()` original nos demais casos. Reconferir somente o escolhido deixaria passar a divergência inversa, de ocupado para livre. `app/chamados/services/trava_do_colaborador.py:55–62` · `app/chamados/services/disputa_emissao.py:235–249`
-
-Pelo dado fornecido, a economia de 7.041 corresponde a 7.851 − 810. A consulta individual nas derivações sem trava consome parte dessa economia. O PRONTO de consultas permanece [nao verificado].
-
-- **RED:** durante `dia_do_fato` do primeiro candidato, ocupar o segundo e exigir que seja excluído. Repetir liberando o segundo. Exercitar o teto de uma consulta com a trava existente adquirida.
-- **Mutante:** tornar novamente incondicional a leitura em lote. `app/chamados/services/disputa_emissao.py:235–243`
-
-**5. Caso faltante**
-
-Dois chamados compatíveis do mesmo dia D. A, mais recente, livre. B, ocupado por pergunta pendente de `intervalo_saida` em outra disputa. Derivar `intervalo_saida` para D deve devolver **`(A, D)`**. `app/chamados/models.py:120` · `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:131–165`
-
-_6770 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6771 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
