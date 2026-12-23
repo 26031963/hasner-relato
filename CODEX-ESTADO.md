@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:24** · publicado em **23/12/2026 08:24** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:25** · publicado em **23/12/2026 08:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:25 · sessao 707590ba2eab · - · - · origem=Ronald (tmux)
+
+A porta correta do campo `minutos_realizados` da folha é `grade_do_fechamento` seguida de `por_dia_da_grade`. O fechamento soma esse mapa e o entrega à lavra do DiaPago. `app/folha/export.py:329-338`, `app/ponto/services/fechamento.py:1310-1342,1482`.
+
+```python
+from types import SimpleNamespace
+from folha.export import grade_do_fechamento
+from ponto.services.dia_pago import por_dia_da_grade
+
+grade = grade_do_fechamento(
+    SimpleNamespace(colaborador=colab, mes=mes, ano=ano)
+)
+_, previstos, realizados = por_dia_da_grade(grade)
+min_hoje = realizados.get(dia)
+```
+
+Para medir o cenário de novo julgamento pelo código atual, a porta pura utilizada pelo cartório é:
+
+```python
+from datetime import datetime, time, timedelta
+from django.utils import timezone
+from escala.utils import montar_grade_prevista_periodo
+from ponto.turnos import batidas_apuraveis
+
+lo = timezone.make_aware(datetime.combine(ini - timedelta(days=1), time.min))
+hi = timezone.make_aware(datetime.combine(fim + timedelta(days=3), time.min))
+bs = list(batidas_apuraveis(colab, lo, hi - timedelta(microseconds=1)))
+ref = fim + timedelta(days=1)
+g = montar_grade_prevista_periodo(
+    colab, bs, dias=(fim - ini).days + 2, ref=ref, agora=agora
+)
+g["dias"] = [
+    dict(d, data=ref - timedelta(days=i))
+    for i, d in enumerate(g["dias"])
+    if ini <= ref - timedelta(days=i) <= fim
+]
+_, _, realizado_reapurado = por_dia_da_grade(g)
+```
+
+Essa montagem reproduz a entrada do cartório, sem chamar a lavra. `app/ponto/services/cartorio.py:1376-1397`, `app/escala/utils.py:1949-1986,2230-2246,2278`.
+
+O teto do previsto é aplicado por `por_dia_da_grade`. Convém reaplicar essa função à grade em memória com os minutos da regra. O campo `DiaPago.minutos_realizados` é desse mesmo mapa, enquanto `resultado.periodos[].minutos_trabalhados` responde à conta do motor. `app/ponto/services/dia_pago.py:305-310,386-421`, `app/ponto/motor_calculo_v2.py:213,324-329`.
+
+O marcador de exportação usa `competencia_entregue(empresa_id, mes, ano)`. `app/folha/export.py:670-705`.
+
+## 23/12 08:25 · sessao bffa26ecd784 · - · - · origem=Ronald (tmux)
+
+- `realizado_do_dia(colab, dia, turnos=turnos_da_carga).minutos` usa o julgamento já obtido pelo censo, sem novo pareamento. `app/ponto/turnos.py:757-779`.
+- Para aninhados, absorver os intervalos internos numa avaliação em memória, conforme `app/docs/PROMPTS.md:2003`. O somatório atual admite desconto duplicado. `app/ponto/turnos.py:735-742`.
+- A grade monta uma ata em memória, reaplica o juiz e calcula o realizado. `app/escala/utils.py:2059-2078`, `app/escala/utils.py:2233-2246`.
+- A folha lê a ata lavrada e aplica o limite diário pelo previsto. Portanto, usar `por_dia_da_grade` para obter minutos comparáveis ao DiaPago. `app/folha/export.py:329-339`, `app/ponto/services/fechamento.py:1339-1342`, `app/ponto/services/dia_pago.py:386-420`.
+- O montador real pode ser chamado diretamente, uma vez por pessoa afetada, reproduzindo o envelope do cartório. `app/ponto/services/cartorio.py:1374-1396`.
+
+Tempo de execução e resultados em produção [nao verificado].
 
 ## 23/12 08:24 · sessao f97da43f9755 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -745,211 +800,4 @@ A quantidade de avisos perdidos quando escritor e canal falham simultaneamente f
 
 Certificação independente, efeito em produção e IO físico ininterruptível [nao verificado].
 
-## 23/12 07:47 · sessao 87888f8bab16 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: verificador executar REDs, mutantes e conferir sobreposicao | onde: app/ponto/services/fechamento.py:284
-
-### Entrega
-
-- Recorte da apuração aplicado nas duas lavras. `app/ponto/services/espelho.py:1319`, `app/ponto/services/he_pendente_lavrado.py:87`, `app/ponto/services/cxr_na_lista.py:79`.
-- R1, R2 e os seis controles escritos em [test_lavra_da_noite_so_a_competencia.py](ponto/tests/test_lavra_da_noite_so_a_competencia.py:144).
-- Sintaxe dos quatro arquivos e aplicabilidade dos sete patches conferidas localmente. Execução dos testes [nao verificado]. [nao verificado]
-
-**LEI-AKITA:** origem=espelho.py:1319, testemunha=autoridade_do_periodo:1034, RED=R1/R2, quem-mais-le=admin, app, PDF, folha e relavra individual, juizes novos=0, padrao=Single Source of Truth.
-
-### D-3, D-4 e D-5
-
-**D-3.** A carga histórica conserva vínculos, células, batidas, feriados, efeitos de ausência e folgas. O builder também conserva seu início de carga. O contexto da FT continua associado ao motor da respectiva fatia. `app/ponto/services/espelho.py:509,1086-1138,1199-1226`, `app/ponto/services/fechamento.py:425-426`.
-
-**Achado pendente:** `_julgados` depende do intervalo da fatia. Uma sobreposição com célula apenas antes da competência pode mudar a cobertura dos dias internos sem célula quando a janela encolhe. A confirmação executada desse caso e sua ocorrência na frota estão [nao verificado]. A resolução reside em arquivo fora do escopo desta construção. `app/ponto/services/fechamento.py:284-335`.
-
-O diff reutiliza as consultas existentes. A contagem efetiva por pessoa, inclusive a recuperação do vínculo na nova borda, está [nao verificado]. `app/ponto/services/fechamento.py:268-278`.
-
-**D-4.** A leitura indica que a régua CCT alcança as rubricas de excedente, noturno e dobra. A pendência integral lê minutos trabalhados, enquanto CXR lê as pontas e marcos. `app/core/regua_cct.py:459-478`, `app/ponto/motor_calculo_v2.py:1726-1746,1810-1883,3231-3239,3543-3569`. Prova executada [nao verificado].
-
-**D-5.** A publicação sem dia continua entrando em `sem_dia`. O contador `fora_da_competencia` pode diminuir pela redução das publicações históricas recebidas, conforme esperado. `app/ponto/services/cxr_na_lista.py:85-111,128-129`.
-
-### Mutantes
-
-| Mutante | Asserção que deve matá-lo |
-|---|---|
-| M1 — opção ignorada | R1, início das lavras, teste:157 | [nao verificado]
-| M2 — default verdadeiro | R1, piso da tela, teste:157 | [nao verificado]
-| M3 — perda da foto anterior | R2, 240 minutos e sentido `dia`, teste:172 | [nao verificado]
-| M4 — início em D+1 | R1, início da competência, teste:157 | [nao verificado]
-| M5 — `periodo_exato` | C5, presença do último dia, teste:244 | [nao verificado]
-| M6 — encolhimento dos vínculos | C3, carga do vínculo encerrado, teste:220-221 | [nao verificado]
-| M7 — descarte sem dia | C8, total e `sem_dia`, teste:260-262 | [nao verificado]
-
-Morte de cada mutante por execução [nao verificado]. Os patches abaixo passaram em `git apply --check` sobre a cópia construída.
-
-**M1**
-
-```diff
---- a/app/ponto/services/espelho.py
-+++ b/app/ponto/services/espelho.py
-@@ -1316,9 +1316,6 @@
-         vis_ini, vis_fim = apur_ini, ate_ontem(apur_fim, hoje=hoje)
-     else:
-         vis_ini, vis_fim = min(piso_visual(colaborador, hoje), apur_ini), hoje
--        if inicio_na_competencia:
--            carga['inicio_carga'] = vis_ini
--            vis_ini = apur_ini
-     # A AUTORIDADE E UMA SO (E4-CALENDARIO): esta tela nao monta mais o motor, ela o pede.
-     _aut = autoridade_do_periodo(colaborador, vis_ini, vis_fim, **carga)
-     batidas, feriados, esc = _aut.batidas, _aut.feriados, _aut.esc
-```
-
-**M2**
-
-```diff
---- a/app/ponto/services/espelho.py
-+++ b/app/ponto/services/espelho.py
-@@ -1273,7 +1273,7 @@
-
- def espelho_do_colab(colaborador, hoje: 'datetime.date', apur_ini, apur_fim, *, ano=None,
-                      modo_gestor=False, agora, periodo_exato=False, lavratura_parcial: bool = False,
--                     inicio_na_competencia=False):
-+                     inicio_na_competencia=True):
-     """BUG 139 (14/09): FONTE UNICA do espelho -- a tela do admin e o app do colaborador leem daqui.
-
-     Antes o app montava o proprio motor sobre o MES CIVIL inteiro com a escala do vinculo ATIVO, e contava
-```
-
-**M3**
-
-```diff
---- a/app/ponto/services/espelho.py
-+++ b/app/ponto/services/espelho.py
-@@ -1131,7 +1131,7 @@
-     # recebia -- `regua_para` julgava pelo ciclo DESCONHECIDO. Nenhum deles perde resposta.
-     esc = vinculo_do_dia(colaborador.pk, fim, _escalas, celulas=_celulas)
-     tipo_escala = esc.tipo_escala if esc else None
--    _folgas = _folgas_per([_e.pk for _e in _escalas], inicio_carga, fim)
-+    _folgas = _folgas_per([_e.pk for _e in _escalas], ini, fim)
-     _ef_aus = _efeitos_aus(colaborador, inicio_carga, fim)
-     inicio_previsto = max(inicio_carga, ini - _dt.timedelta(days=1))
-     _previstas = _prev_per(_escalas, inicio_previsto, fim, celulas=_celulas, folgas=_folgas,
-```
-
-**M4**
-
-```diff
---- a/app/ponto/services/espelho.py
-+++ b/app/ponto/services/espelho.py
-@@ -1318,7 +1318,7 @@
-         vis_ini, vis_fim = min(piso_visual(colaborador, hoje), apur_ini), hoje
-         if inicio_na_competencia:
-             carga['inicio_carga'] = vis_ini
--            vis_ini = apur_ini
-+            vis_ini = apur_ini + datetime.timedelta(days=1)
-     # A AUTORIDADE E UMA SO (E4-CALENDARIO): esta tela nao monta mais o motor, ela o pede.
-     _aut = autoridade_do_periodo(colaborador, vis_ini, vis_fim, **carga)
-     batidas, feriados, esc = _aut.batidas, _aut.feriados, _aut.esc
-```
-
-**M5**
-
-```diff
---- a/app/ponto/services/he_pendente_lavrado.py
-+++ b/app/ponto/services/he_pendente_lavrado.py
-@@ -84,5 +84,5 @@
-     no evento (`minutos_fora_por_dia`). Dois filtros da mesma janela divergem no dia em que um deles mudar."""
-     from ponto.services.espelho import espelho_do_colab
-     esp = espelho_do_colab(colaborador, fim, ini, fim, ano=ano, agora=agora,
--                           inicio_na_competencia=True)
-+                           periodo_exato=True)
-     return [(dd, d) for d in (esp.get('dias') or []) for dd in (data_do_dia(d),) if dd is not None and ini <= dd <= fim]
---- a/app/ponto/services/cxr_na_lista.py
-+++ b/app/ponto/services/cxr_na_lista.py
-@@ -76,7 +76,7 @@
-                 try:
-                     c = Colaborador._base_manager.select_related('empresa').get(pk=pk)
-                     esp = espelho_do_colab(c, hoje, ini, fim, agora=agora,
--                                           inicio_na_competencia=True)
-+                                           periodo_exato=True)
-                     publicados = getattr(esp.get('resultado'), 'dias_cadastro_x_realidade', None) or [] [nao verificado]
-                     ins = None
-                     for x in publicados: [nao verificado]
-```
-
-**M6**
-
-```diff
---- a/app/ponto/services/espelho.py
-+++ b/app/ponto/services/espelho.py
-@@ -1117,7 +1117,7 @@
-     # O VINCULO DO DIA PODE ESTAR FORA DA JANELA e a celula o nomeia (O69, 26/09): aqui as celulas ja
-     # estao carregadas ANTES, entao a geradora entra pela PORTA (`mais=`) -- e nao pelo remendo que o
-     # PDF ainda carrega por ter a ordem invertida (lapide em `pdf_espelho.py:304-318`).
--    _escalas = sorted(_esc_per(colaborador.pk, inicio_carga, fim,
-+    _escalas = sorted(_esc_per(colaborador.pk, ini, fim,
-                                mais={g for g in (getattr(c, 'escala_geradora_id', None)
-                                                  for c in _celulas.values()) if g}),
-                       key=lambda _e: _e.data_inicio)
-```
-
-**M7**
-
-```diff
---- a/app/ponto/services/cxr_na_lista.py
-+++ b/app/ponto/services/cxr_na_lista.py
-@@ -85,6 +85,8 @@
-                         it = {'colab': pk, 'empresa': emp.pk, 'competencia': comp, 'data': None, 'ec': None,
-                               'template_id': None, 'dono': None}
-                         it.update({k: _txt(x.get(k)) for k in _CAMPOS_DO_MOTOR if x.get(k) is not None})
-+                        if x.get('dia') is None:
-+                            continue
-                         if x.get('dia') is not None:
-                             d = x['dia'] if isinstance(x['dia'], datetime.date) else \
-                                 datetime.date.fromisoformat(str(x['dia'])[:10])
-```
-
-### Portão pendente
-
-RED na BASE, controles, suíte inteira, mutantes executados, censo, igualdade integral das duas lavras, ganho de tempo e opus final [nao verificado]. [nao verificado]
-
-**Pouso depende da conferência do achado D-3 pelo verificador.** `app/ponto/services/fechamento.py:284-335`.
-
-## 23/12 07:34 · sessao b1d977c16f6c · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: vermelho | proximo: resolver D-5 | onde: app/ponto/services/cxr_na_lista.py:84
-
-### D-5 — condição de parada
-
-O recorte elimina publicações históricas sem dia exigidas pelo brief.
-
-- O motor pode publicar `dia=None` quando a entrada não consta do mapa do juiz. `app/ponto/motor_calculo_v2.py:2385`
-- A janela menor impede a apuração dos períodos anteriores, antes mesmo de calcular sua pontualidade. `app/ponto/motor_calculo_v2.py:2848`
-- A lavra atual conserva itens sem dia, inclusive na contagem. O selo exige essa publicação. `app/ponto/services/cxr_na_lista.py:84-110,127` e `app/ponto/tests/test_cxr_tela_le_o_motor.py:208-218`
-
-Preservar as folgas e os vínculos é insuficiente para recuperar essa publicação histórica. A existência de ocorrências concretas na frota está [nao verificado].
-
-O contador `fora_da_competencia` pode diminuir, conforme esperado. `app/ponto/services/cxr_na_lista.py:95-97`
-
-### D-3 — alimentação
-
-- **Vínculos e folgas.** Exigem a carga histórica, inclusive as células que nomeiam vínculos geradores. `app/ponto/services/espelho.py:1108-1131,1223-1253`
-- **Células.** Podem afetar a atribuição na borda pela alimentação da geometria. `app/ponto/services/fechamento.py:355-389`
-- **Ausências e feriados.** A cobertura é resolvida por data. `app/ponto/turnos.py:2872-2926` e `app/core/feriados.py:135-169`
-- **Contexto da folga trabalhada.** Associado ao período e ao motor da respectiva fatia. `app/ponto/services/fechamento.py:425-426`
-
-Equivalência integral [nao verificado].
-
-### D-4 — régua CCT
-
-Nenhuma dependência direta dos parâmetros convencionais foi encontrada nos campos-alvo. Os minutos trabalhados são registrados antes da conversão noturna. `app/core/regua_cct.py:459-478` e `app/ponto/motor_calculo_v2.py:3231-3239,3691-3696`
-
-Resultado executado [nao verificado].
-
-### Encerramento
-
-**LEI-AKITA** — juízes novos=0, padrão=Single Source of Truth. `app/ponto/services/cxr_na_lista.py:8-20`
-
-Quem mais lê — espelho admin, app, PDF, folha e relavra individual. `app/ponto/views.py:164`, `app/api/views.py:1314`, `app/relatorios/pdf_espelho.py:240`, `app/folha/porta_export.py:545`, `app/ponto/services/he_pendente_lavrado.py:300`
-
-Construção interrompida pelo portão D-5. Cópia limpa conforme `git status --short`.
-
-Pendentes cura, REDs, controles, patches dos sete mutantes, suíte, censo, igualdade da frota e verificação final [nao verificado]. [nao verificado]
-
-_6734 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6736 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

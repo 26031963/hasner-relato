@@ -1,7 +1,10 @@
 
 
-PAREI: censo-PILHA-DA-BATIDA-RECALCULO-INLINE | espera Codex
+RESPONDIDA pela sessao (08:26, brief completado e aceito pela guarda): antes: PAREI: censo-O121 | espera Codex
 
+RESPONDIDA pela sessao (08:26, brief completado e aceito pela guarda): antes: PAREI: censo-PILHA-DA-BATIDA-RECALCULO-INLINE | espera Codex
+
+PAREI: ! CLEAR | espera Ronald -- (08:22) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco 26ea91f50: ATA-X-TURNO-PAUSA fechada com lista ao DP. Seguem sozinhos com rc em arquivo: PILHA construtor_p1 e O121 construtor_f2t1b (Codex), O121 recorte_f2t1 (pistas), PAR-NAO-ADJACENTE sonda_min (Codex), e depois das 09:20 ESMERIL volta_ultima, PISTA-PESO volta_c12f, SELOS-LENTOS volta_prova e PIRAMIDE volta_jp6; o passo seguinte de cada um esta no PROXIMO.md da obra
 RESPONDIDA por clear_auto (08:14 23/12, retomada pelo HANDOFF-SESSAO.md): antes: clear pedido (08:13) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco 28a8fad2e: INTERVALO fechada, ensaio da madrugada encerrado sem pouso. Seguem sozinhos com rc em arquivo: O121 construtor_f2t1 (Codex), ESMERIL volta_ultima (roda sozinha a partir de 09:20, depois verif_u1 a u3), DIA volta_ens3 (so colher), PISTA-PESO volta_c12f, SELOS-LENTOS volta_prova e PIRAMIDE volta_jp6 depois das 09:20; o passo seguinte de cada um esta no PROXIMO.md da obra
 AVISO: aval CODEX-COM-BATERIA-V2-2312-0100 vale desde 02:42 de 23/12, com o pouso da SELOS-LENTOS no ar. 3 baterias contam; a tabela vai ao chat no fim da terceira
 PAREI: ! CAUSA-F-SAIDA-VIRA-FALTA uma volta a mais ou encerrar | RESPONDIDA por Ronald (07:23, aval DIA-CAUSAS-F-H-B-2312-0725: opcao (b), encerra; a volta da (a) e saldo sem vaga ate 26/12 18:58) | (02:57) a causa F da DIA, como construida, mostra como falta a saida batida no fim da noite: 16 pessoas em 28 dias nas comps 11 e 12. Em troca poe a sobra no dia certo para 18 pessoas na 11 e 25 na 12, e acerta o minuto de 2 pessoas (col841 e col992). (a) mais uma volta: a saida que fecha a ponta do dia continua no dia, e o resto da cura fica; (b) encerra com a divida, o lugar segue J e o aviso de hoje fica como esta. Recomendo (b): so 2 pessoas mudam de minuto, e a suite inteira (03:18) deu 15 vermelhos. Causas E, G e H seguem
@@ -1504,6 +1507,9 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 08:17 PUXA PILHA-DA-BATIDA-RECALCULO-INLINE -> vaga 1: esperava so a INTERVALO, que fechou 08:00. PUXADA PILHA-DA-BATIDA-RECALCULO-INLINE -> vaga 1 (construtor_p1, teto 2 voltas): a pergunta orfa le de uma vez quais chamados estao ocupados, menos 7.041 de 43.170 consultas em 68 batidas
 - 08:17 DESPACHO RETOMA-VAGA, ordem viva obra por obra: O121 colhida e em prova | PILHA -> Codex construtor | ATA-X-TURNO-PAUSA medida de hoje na sombra e entrada -> Codex leitura (entrada_2312) | ESMERIL, PISTA-PESO, SELOS-LENTOS e PIRAMIDE: bateria a partir de 09:20 | K1 e, atras dela, FOLGA, A-TELA-PARTE-2 e SAIDA-NOTURNA: resposta do Ronald | DIA: resta a causa A, medida desde 22/12 19:46, espera aval novo | LIMPEZA-3 e REGISTRO-LIMPO: 18:00 | EC141: 05/01 | PAR-NAO-ADJACENTE: solta pela INTERVALO, 3, 3 e 0 pessoas nas comps 10, 11 e 12; entrada de novo depois da ATA
 - 08:19 DESPACHO O121: gravada na copia bdaeabb91; recorte_f2t1 nas pistas (31 modulos no controle, vermelho na base, M1 a M6); acerto de lint do teste novo -> Codex construtor na vaga 2 (construtor_f2t1b), nao e volta nova | PAR-NAO-ADJACENTE: entrada de novo -> Codex leitura (entrada_2312)
+- 08:22 colhido ATA-X-TURNO-PAUSA entrada_2312/r.rc (08:19 rc=0) -- medida de hoje: 19 pessoas e 56 dias fora da lista cadastro x realidade, 41 dias de 15 pessoas em competencia aberta; falta o aviso, minuto errado nao verificado. DECIDIDO PELA LEI ENTRADA-DE-OBRA (3) e MENOS-E-MAIS: lista ao DP e fecha, sem o acusador no motor | contestavel (o `!` ATA-PAUSA-NO-MOTOR de 27/10 fica sem uso)
+- 08:22 colhido ATA-X-TURNO-PAUSA lista_dp_2312/r.rc (08:21 rc=0) -- lista ao DP pronta, dia a dia, so com numero da pessoa: logs/ATA-X-TURNO-PAUSA/lista_dp_2312/lista_dp.md. Obra FECHADA
+- 08:22 colhido PAR-NAO-ADJACENTE entrada_2312/r.rc (08:21 rc=0) -- o defeito segue na main (escala/utils.py:480), 3, 3 e 0 pessoas nas comps 10, 11 e 12; falta medir minuto e se a 08 ou a 09 sairam erradas. DESPACHO PAR-NAO-ADJACENTE: a sonda de minutos -> Codex leitura (sonda_min); a sessao roda na sombra
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_G1/r.rc (02:08 rc=3): suite da causa G nao largou, porque o controle do recorte estourou o teto de consulta por batida: 225 contra 224 no cenario de 3 chamados que ficam; os outros 3 cenarios cabem. O teto nao sobe (G-4); medida da base e da cura nas pistas, sem Codex
@@ -18135,6 +18141,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 08:25:45 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:777a19ba3c (30 car., na trilha privada)
+
+**23/12 08:25:44 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:777a19ba3c (30 car., na trilha privada)
 
 **23/12 08:17:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:606fa8a7ea (1675 car., na trilha privada)
 
