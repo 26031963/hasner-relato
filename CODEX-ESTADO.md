@@ -1,7 +1,107 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 13:34** · publicado em **23/12/2026 13:34** (UTC-3)
+> Ultima resposta processada: **23/12/2026 13:38** · publicado em **23/12/2026 13:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 13:38 · sessao d234bb87fa9a · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 2 | proximo: corrigir os casos S2, col1023 e col879, repetir recorte e mutantes, colher suite inteira a parte | onde: app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:738
+
+## 1. Conferência dos sete casos pela regra
+
+| Caso | Conta pela regra | Veredito |
+|---|---|---|
+| S1 | 240 + 180 = 420 minutos noturnos. 420 × 60 ÷ 52,5 = **480** legais. | Correto. `app/docs/LEIS.md:85`, `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:223` |
+| S2 | Pausa integral: 0 + 60 = **60**. Pausa de 20: 40 + 60 = **100**. | A aritmética fecha. A vigência e a classificação da fixture precisam de correção. `app/docs/LEIS.md:80`, `app/docs/PROMPTS.md:299` |
+| S4 | 12x36: 22–05 = **420** legais. 6x1: 420 − 60 = 360; 360 × 60 ÷ 52,5 = **411,428571** legais. | Correto. `app/docs/LEIS.md:86`, `app/ponto/tests/test_inventario_escala.py:530` |
+| Sábado | 08–12, sem pausa declarada = **240** minutos. | Correto. `app/docs/LEIS.md:71`, `app/docs/CORTES.md:811`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:279` |
+| col1023 | 10–18:20 = **500** minutos. As duas pontas distam 280 minutos dos marcos. Aplica-se L-084. | **BLOQUEIA 2.** `app/docs/PROMPTS.md:3996` |
+| col211 | 19–07 = 720; pausa 21–22 = 60; líquido **660**. | Correto, com ressalva sobre a lei citada. `app/docs/CORTES.md:737`, `app/ponto/tests/test_bateria_lavratura.py:1619` |
+| col879 | Jornada prevista de 480 minutos. Cauda de 08:00 do dia 17 até 05:27 do dia 18 = **1.287** minutos. | **BLOQUEIA 3 e 4.** `app/ponto/tests/test_o280_bateria_da_lei.py:6333`, `:6344` |
+
+### BLOQUEIA 1 — S2 usa uma competência fora da vigência citada
+
+O aval da folga trabalhada estabelece vigência a partir da competência 10. A fixture usa 01/09, pertencente à competência 09 pelo corte 21. `app/docs/PROMPTS.md:299`, `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:253`, `app/ponto/tests/test_o280_bateria_da_lei.py:1155`, `app/ponto/janelas.py:22`.
+
+**Contraexemplo:** uma implementação que aplique corretamente a regra a partir da competência 10 pode continuar falhando nesse teste. [nao verificado]
+
+Além disso, a fixture injeta manualmente os períodos normal e FT no mesmo dia. Para aquele único vínculo, o motor consulta o mesmo dia da jornada para classificar ambos os períodos. O teste exercita a composição de rubricas depois da classificação. A origem dessa combinação pelas batidas apresentadas permanece [nao verificado]. `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:257`, `app/ponto/motor_calculo_v2.py:2864`.
+
+### BLOQUEIA 2 — col1023 afirma o número contrário ao corte nominal
+
+O teste utiliza o aval das 10:13 de 18/12, que manda descontar somente o trecho alcançado da pausa. Às 11:42 houve resposta específica determinando que, em dia L-084, a pausa pré-assinalada não seja descontada pelo cadastro. O texto nomeia expressamente col1023 em 06/11. `app/docs/PROMPTS.md:3990`, `:3996`.
+
+**Contraexemplo:** entrada 10:00 contra 14:40 e saída 18:20 contra 23:00. Ambas as distâncias são 280 minutos, superiores ao limite de 180 da L-084. Pela exceção nominal, são 500 minutos trabalhados. `app/docs/LEIS.md:118`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:745`.
+
+Os avais gerais posteriores reafirmam o desconto parcial e intra zero. Uma revogação expressa da exceção nominal [nao verificado]. `app/docs/PROMPTS.md:4175`, `:4201`.
+
+O MB demonstra sensibilidade ao desconto duplicado, com 460 contra 480. Esse resultado ainda carece do gabarito correto pela L-110. `x_6_provas.txt:6`, `app/docs/LEIS.md:138`.
+
+### BLOQUEIA 3 — col879 tem geometria e decisão incompatíveis com o gabarito
+
+O corte determina HE zero e 747 minutos pendentes. A fixture descreve uma cauda de 1.287 minutos e fornece 747 como argumento da autorização. A porta guarda esse argumento como fotografia da decisão. `app/docs/CORTES.md:869`, `app/ponto/tests/test_o280_bateria_da_lei.py:6344`, `:6361`, `app/ponto/portas/he.py:183`.
+
+**Contraexemplo:** os próprios 120 + 1.167 minutos do gêmeo totalizam 1.287, diferença de 540 minutos perante o corte. `app/ponto/tests/test_o280_bateria_da_lei.py:6391`.
+
+Há ainda uma recusa administrativa vigente no dia 16. Mesmo corrigindo a herança da jornada, o retrato consulta essa recusa pela data e publica `nao`. A revogação automática existente alcança recusas do sistema. O fundamento para transformar essa recusa administrativa em `sem_decisao` permanece [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:6359`, `app/ponto/services/he_pendente_lavrado.py:103`, `app/ponto/portas/he.py:520`.
+
+### BLOQUEIA 4 — col879, a montagem e o controle
+
+A ata é produzida manualmente com as primeiras quatro batidas. Ficam ausentes os minutos realizados e o registro das sobras. O escritor de produção grava esses campos, inclusive quando vazios. O leitor aceita a ata incompleta e assume realizado zero na ausência do campo. `app/ponto/tests/test_o280_bateria_da_lei.py:6351`, `app/ponto/services/cartorio.py:778`, `app/escala/services/leitor_celula.py:553`.
+
+A produção gerar essa ata para as seis batidas apresentadas está [nao verificado].
+
+**Contraexemplo:** um calculador que continuasse pagando 1.287 minutos mesmo sem a autorização do dia 17 poderia deixar o controle verde. O controle descarta justamente as quatro rubricas de HE e cobra apenas `(5, 'nao')`, decorrente da ponta de entrada. `app/ponto/tests/test_o280_bateria_da_lei.py:6393`, `app/ponto/janela_he.py:282`.
+
+### FILA 1 — col211, referência incompleta
+
+O número 660 encontra fundamento adicional no corte que dá preferência à batida mais próxima do marco. A saída de 21:00 coincide com o marco e a de 21:02 está dentro do mesmo grupo de 15 minutos. `app/docs/CORTES.md:737`, `app/escala/orfa_classe.py:16`.
+
+A LEI-PAR-ANINHADO trata de uma **pausa inteira** contida em outra. O teste apresenta somente uma saída interior repetida. `app/docs/PROMPTS.md:2003`, `app/ponto/tests/test_bateria_lavratura.py:1614`.
+
+**Contraexemplo para ampliar a cobertura:** acrescentar S21:15/E21:35 dentro da pausa externa 21–22. Isso exercitaria o par interno completo.
+
+### FILA 2 — sábado, contrato histórico concorrente
+
+O teste antigo já exige 60 minutos do leitor datado diante de um override vazio. Quando o leitor passar a responder zero pela regra, esse teste antigo também precisará ser revisto na obra de correção. `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:189`, `:203`, `:306`.
+
+## 2. Expected failures e gêmeos
+
+O recorte fornecido terminou com 326 testes, 15 skips e 18 expected failures. Os cinco pinos novos possuem gêmeos que chamam os mesmos auxiliares. `x_6_provas.txt:2`. [nao verificado]
+
+| Pino | Falha esperada pela leitura | Gêmeo de hoje |
+|---|---|---|
+| S1 | Primeira asserção, 420 contra 240. | 240 e 274,285714. `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:238` |
+| S2 | Asserção da tupla 60/100 contra 0/0. | 0 e 0. `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:281` |
+| S4 | Segunda asserção, 420 contra 480. | 411,428571 e 480. `app/ponto/tests/test_inventario_escala.py:535` |
+| Sábado | Segunda posição da tupla, zero contra 60. | `(0, 60, 0, 240)`. `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:302` |
+| col879 | Asserção final da tupla divergente. | `(120, 1167, 0, 0, 5, 'nao')`. `app/ponto/tests/test_o280_bateria_da_lei.py:6388` |
+
+Nenhuma exceção de montagem compartilhada foi identificada nesses cinco auxiliares após a v2. Os gêmeos também executam as importações, consultas e asserções intermediárias. Os tracebacks individuais dos expected failures permanecem [nao verificado].
+
+Os relógios estão congelados. O S4 associa resultados por data e usa `assertAlmostEqual`. O S2 usa `id()` somente para associar os objetos da própria execução. As tuplas de minutos dos demais gêmeos utilizam valores inteiros esperados. `app/ponto/tests/test_inventario_escala.py:494`, `:524`, `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:182`, `:269`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:260`, `app/ponto/tests/test_o280_bateria_da_lei.py:6307`.
+
+Uma correção que satisfaça integralmente a asserção normativa torna o gêmeo incompatível e produz `unexpectedSuccess`. No S2 e col879, os bloqueios acima podem impedir que uma implementação correta da regra satisfaça a fixture problemática. `app/ponto/tests/test_o280_bateria_da_lei.py:50`.
+
+## 3. col211 e MA
+
+A batida interior efetivamente influencia o caminho exercitado. MA altera a deduplicação para conservar a segunda saída, às 21:02, e o teste cai por **662 != 660**. `app/escala/utils.py:1483`, `x_6_provas.txt:3`, `:6`.
+
+A retirada do expectedFailure do col211 é justificada para esse caso específico. A cobertura do aninhamento integral permanece conforme a FILA 1. `app/ponto/tests/test_bateria_lavratura.py:1619`.
+
+## 4. Integridade do diff e dados pessoais
+
+- O diff fornecido é aditivo nos seis arquivos autorizados. Não há alteração de teste antigo identificada nele. Comparação independente contra a base [nao verificado]. [nao verificado]
+- Os novos nomes são nomes de fixture. Existem CPF literais na cópia, com padrão numérico aparentemente construído. A origem fictícia dos números e sua eventual correspondência com pessoas reais permanecem [nao verificado]. `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:195`, `app/ponto/tests/test_inventario_escala.py:503`, `app/ponto/tests/test_o280_bateria_da_lei.py:6338`.
+- Nenhum relógio solto identificado nos casos novos, incluindo o congelamento local do col211. `app/ponto/tests/test_bateria_lavratura.py:1604`.
+
+## 5. S3
+
+A exclusão está expressa no contrato v1, decisão D-8. A falta de resposta normativa também está registrada em `app/docs/PROMPTS.md:4215`, que retira o número proposto para o dia misto e encaminha a pergunta da L-093 ao BACKLOG.
+
+A exclusão está correta.
+
+**Conclusão:** o recorte e os dois mutantes têm as provas fornecidas em `x_6_provas.txt:2`. Os quatro bloqueios são de conteúdo e montagem dos testes. A suíte inteira fica em `proximo:`, pendente de resultado [nao verificado]. [nao verificado]
 
 ## 23/12 13:34 · sessao 2afa463642ee · ORDEM-CADASTRO-CELULA · construtor · origem=Code
 
@@ -1776,57 +1876,4 @@ A janela das duas leituras do K6 na main segue aberta. O selo exclusivo dessa ja
 
 Pendente de certificação pelo Code e opus verificador. Suíte, RED por execução e morte dos 12 mutantes [nao verificado]. [nao verificado]
 
-## 23/12 11:54 · sessao 359b1b01594a · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 8 | fila 1 | proximo: encerrar a tentativa pelo teto do aval | onde: bin/registro_job.py:458
-
-## 1. Os nove bloqueios
-
-| Nº | Julgamento | Fundamentação |
-|---|---|---|
-| 1 | Fecha a classe | A raiz é exportada antes das chamadas filhas e respeitada pelo escritor. `bin/suite.sh:39`, `bin/volta_intermediaria.sh:17,124`, `bin/suite_impacto_host.sh:18`, `bin/acorda.py:276`, `bin/registro_job.py:90,488`. |
-| 6 | **BLOQUEIA B1** | Fecha a espera bloqueante ordinária, mas perde contagens de avisos entre processos. `bin/registro_job.py:35-60,458-470,548-586`. |
-| 7 | **BLOQUEIA B2** | Corrige o redirecionamento externo da volta e limpa a decisão antes da segunda pista. Permanece decisão atribuída a etapa que não executou. `bin/volta_intermediaria.sh:117-175`, `bin/suite.sh:708-722`. |
-| 8 | Fecha a classe | A declaração da bateria inclui a opção que seleciona o comportamento especial do selo. `bin/suite_impacto_host.sh:46,92-94`. |
-| 9 | **BLOQUEIA B3** | Os fatos auxiliares passaram para pipe, porém o registro durável continua disputando recursos do canal original. `bin/suite.sh:282,993-1006`, `bin/registro_job.py:206-224,302-319`. |
-| 10 | **BLOQUEIA B4** | Corrige caminhos absolutos e relativos convencionais. Caminhos válidos rejeitados pelo filtro continuam descobertos. `bin/registro_job.py:268-280,436-446,627-632`. |
-| 11 | **BLOQUEIA B5** | Conta os rastros disponíveis, mas pode atribuí-los à porta errada. `bin/registro_job.py:663-686`. |
-| 12 | Fecha a classe do prazo | Recuperação e varredura têm orçamentos independentes. O vencimento produz situação indeterminada e progresso. R10 conserva o prazo ativo. `bin/registro_job.py:690-714`, `bin/tests/test_registro_job.sh:388-403,441-462`. |
-| 13 | **BLOQUEIA B6** | O parser e os chamadores instrumentados sanitizam seus erros. A entrada CLI direta permanece exposta à falha anterior ao carregamento do módulo. `bin/registro_job.py:1,766-823`, `bin/suite.sh:44-56`, `bin/volta_intermediaria.sh:20-32`, `bin/suite_impacto_host.sh:21-33`, `bin/acorda.py:249-289`. |
-
-### Contraexemplos
-
-**B1 — BLOQUEIA, nº 6.** Executar pela CLI um comando inexistente com `REGISTRO_JOB_AVISO_FD=-1`. O filho incrementa `_avisos_perdidos` ao falhar o aviso e termina com `os._exit`. O pai recebe apenas `E`, publica o resultado AMBIENTE e conserva contagem zero. O escritor conseguiu concluir o registro, embora a perda conhecida tenha desaparecido. R19 verifica a recusa do executável, mas omite a contagem. `bin/registro_job.py:54-60,257,458-470,548-586`, `bin/tests/test_registro_job.sh:929-943`.
-
-**B2 — BLOQUEIA, nº 7.** Volta com árvore válida, sem Python tocado, `OUT.log` gravável e `OUT.porque` indisponível para escrita. A suite não é chamada, `testes_rc` conserva 71 e o registro recebe `decisao=suite` com evidência. A proteção `etapa_decidida` confirma somente que o grupo externo chegou ao final. R20 cobre a falha do redirecionamento externo. `bin/volta_intermediaria.sh:92-118,119-135,154-175`, `bin/tests/test_registro_job.sh:978-982`.
-
-**B3 — BLOQUEIA, nº 9.** Suite com `TMPDIR` no mesmo filesystem do acervo e disponibilidade de inodes suficiente apenas para a execução original. A abertura pode consumir os últimos inodes com o JSON e o lock permanente, inclusive quando `rodando` falha. O `mktemp` original passa a falhar por interferência do registro, produzindo rc 3. O pipe elimina os dois auxiliares específicos, enquanto a precedência contratual de `_RCF` continua ausente. `bin/suite.sh:282,993`, `bin/registro_job.py:115-122,206-224,302-338`. Disponibilidade real do filesystem [nao verificado].
-
-**B4 — BLOQUEIA, nº 10.** Chamar a volta com `OUT="$RAIZ/logs/OBRA/volta com espaco"`. A porta aceita o caminho, produz o log e entrega sua referência absoluta. O filtro rejeita o espaço e substitui a evidência por `bin/volta_intermediaria.sh#decisao`. A própria medida classifica o log válido como descoberto. R16 prova apenas caminhos aceitos pelo filtro. `bin/volta_intermediaria.sh:87,155-175`, `bin/registro_job.py:268-280,443-445,627-632`, `bin/tests/test_registro_job.sh:812-823`.
-
-**B5 — BLOQUEIA, nº 11.** A chamada válida `sombra.sh --com-a-sombra 'simular_folha foto teste' -- true` produz um rastro atribuído a `simular_folha.sh`. O total global permanece correto, mas o total por porta exigido em F8 fica errado. A ressalva publicada reconhece a ambiguidade. `bin/sombra.sh:587-591`, `bin/sombra_trava.sh:22-31`, `bin/registro_job.py:676-684,759`.
-
-**B6 — BLOQUEIA, nº 13.** A invocação direta do escritor para `medida`, diante de módulo indisponível ou falha de inicialização do interpretador, carece da proteção externa usada pelas três portas Bash. A sanitização depende de Python alcançar o parser. O diagnóstico bruto nessa condição é justamente o comportamento exercitado por R18/M8b no dado fornecido. `bin/registro_job.py:1,766-823,867-868`, `bin/tests/test_registro_job.sh:887-897`. Incidência efetiva dessa falha pela CLI direta [nao verificado].
-
-## 2. Resto do transporte
-
-A busca na árvore não encontrou chamadas produtivas a `abre-adiado`, `fecha-adiado` ou `_recolhe_adiados`. As transições comuns e a CLI permanecem em `bin/registro_job.py:302-457,771-868`. As referências a `abre-adiado` nos selos são as guardas negativas substitutivas autorizadas. `bin/tests/test_registro_job.sh:989,1039,1054`.
-
-As três portas apresentam o protocolo original de aquisição e herança da sombra, sem dependência do escritor de registro. `bin/sombra.sh:571-629`, `bin/simular_folha.sh:61-104`, `bin/diff_janela_he_total.sh:12-42`.
-
-**F1 — FILA.** R23 ainda desativa o prazo para a ação `anota`, que inexiste na CLI atual. O ramo é órfão no selo. Sua origem específica no transporte adiado [nao verificado]. `bin/tests/test_registro_job.sh:1110-1112`, `bin/registro_job.py:771-818`.
-
-**B7 — BLOQUEIA a certificação de F2.** A cópia disponível não contém metadados Git utilizáveis. A comparação independente das três portas com a main está [nao verificado]. A ausência delas no diff fornecido é compatível com a restauração, mas não comprova a identidade exigida.
-
-## 3. Travas do registro
-
-- **Mesmo ID.** A reserva exclusiva usa lock estável e publicação por link exclusivo. A segunda reserva recebe recusa. `bin/registro_job.py:110-122,206-224,302-319`.
-- **Pai e filhos.** A abertura libera sua trava antes da execução das filhas. O vínculo pelo `id_pai` é declarativo e dispensa adquirir a trava do pai. `bin/registro_job.py:289-319,413-427`.
-- **Recuperador e titular.** A recuperação relê o estado e testa novamente a morte do titular sob a mesma trava do ID. Uma conclusão já publicada impede recuperação posterior. `bin/registro_job.py:363-411`.
-- **Ordem operacional.** A suite recolhe o processo da vez antes do fechamento durável. ACORDA fecha o registro após sair de `_passagem`. Nessas ordens não encontrei ciclo de aquisição. `bin/suite.sh:1036-1055`, `bin/acorda.py:218-246,297-313`.
-
-**B8 — BLOQUEIA por perda de registro na transição.** Dois processos usam o mesmo ID. A reserva de A conclui, B toma a trava desse ID e demora na publicação temporária anterior à recusa por colisão. O prazo de A pode vencer em `rodando`. A libera o filho com `S`, que executa sem ID, deixando no acervo a reserva com `nascimento=nao_nascido`. Depois da morte do titular, o recuperador encerra essa reserva como SEM CAUSA, embora o comando tenha executado. R16 verifica a remoção do ID diante da falha, sem verificar a verdade da reserva sobrevivente. `bin/registro_job.py:206-224,302-319,385-411,482,541-569`, `bin/tests/test_registro_job.sh:797-804`.
-
-O dado x_5 informa 35/35 resultados esperados. Esses ensaios foram considerados na leitura. Reexecução independente, equivalência com a main e ocorrência efetiva dos contraexemplos em produção [nao verificado].
-
-_6802 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6803 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
