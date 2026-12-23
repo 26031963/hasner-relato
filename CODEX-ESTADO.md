@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:34** · publicado em **23/12/2026 08:35** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:36** · publicado em **23/12/2026 08:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:36 · sessao ea8ba8bea74d · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 2 | fila 1 | proximo: verificar concorrencia e concluir sombra/volta | onde: app/chamados/services/disputa_emissao.py:235
+
+1. **Mesma resposta — verde com dados estáveis.** Os filtros permanecem equivalentes. Destinos nulos não entram, destinos repetidos são absorvidos pelo conjunto e o dicionário preserva a ordem de inserção. A consulta dos chamados não tem junção multiplicadora. O desempate, o aviso e o dia devolvido permanecem iguais. `app/chamados/services/disputa_emissao.py:195–266` · `app/chamados/models.py:120`
+
+2. **Instante da leitura — verde sequencialmente.** O juiz do dia percorre caminhos de leitura. Nenhuma gravação de pergunta foi encontrada dentro da derivação. A ocupação renasce a cada chamada, e a emissão grava a primeira pergunta antes da próxima iteração. `app/chamados/juizes.py:51–174` · `app/chamados/services/disputa_emissao.py:208–243,341,479–506`
+
+3. **Concorrência — BLOQUEIA.** A janela de desatualização cresceu para os candidatos posteriores ao primeiro compatível. A emissão principal trava o colaborador antes de derivar. Já o reatamento pela batida deriva antes da trava da costura. Os índices únicos protegem identidades de marco e episódio, sem garantir unicidade por destino e motivo pendente. A costura relê a pergunta e o estado do chamado, sem reconferir essa ocupação. `app/chamados/services/disputa_emissao.py:712–779` · `app/chamados/reconciliador.py:1987–2023,2133` · `app/chamados/services/fio.py:1262–1273,1308–1314` · `app/chamados/models.py:4434–4447`. Duplicação efetiva em produção [nao verificado].
+
+4. **Quem mais lê — verde.** Reatamento e emissão continuam recebendo o par. Dependência externa da quantidade antiga de consultas [nao verificado]. `app/chamados/reconciliador.py:2022` · `app/chamados/services/disputa_emissao.py:442–445`
+
+5. **Testes — fila 1.** M6 morre pelo motivo certo, pois antecipa uma exceção que a guarda evitava. P5 também falha pelo destino indevido, independentemente do dublê. O contraexemplo faltante combina dois chamados compatíveis, primeiro livre e segundo ocupado, exigindo o par exato. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:69–88,110–119,213–230` · `x_5_placar.txt:8,14`
+
+6. **Dinheiro.** O diff introduz somente leitura. A costura existente grava a pergunta e acorda células. Divergência financeira ou em competência exportada decorrente da concorrência [nao verificado]. `app/chamados/services/disputa_emissao.py:235–241` · `app/chamados/services/fio.py:1342–1354`
+
+7. **Pouso — BLOQUEIA pelo PRONTO pendente.** RED correto, 273 testes de controle verdes e 12 mutantes mortos (`x_5_placar.txt:1–14`). Falta confirmar a volta, resolver a dúvida concorrente e comprovar na sombra resultados idênticos com pelo menos 7.041 consultas a menos [nao verificado]. `CLAUDE.md:166–177` [nao verificado]
 
 ## 23/12 08:34 · sessao dd7a3f1407a0 · INTERVALO-FILA-DO-OPUS · leitura · origem=Code
 
@@ -1329,39 +1347,4 @@ RESUMO: achado | decisao: bloqueia | proximo: encerrar a fatia sem pouso | onde:
 
 O recorte aproxima a lista da folha e expõe uma ambiguidade preexistente, expressamente posta em fila. `app/ponto/services/fechamento.py:295-298`. A igualdade efetiva dos minutos e valores pagos permanece [nao verificado].
 
-## 23/12 08:04 · sessao 8593c76ad67e · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 2 | fila 1 | proximo: colher ensaio integral e encerrar a volta com o contraexemplo | onde: app/ponto/services/fechamento.py:284-335
-
-**1. Achado do construtor — procedente, bloqueia.** Existe produtor de sobreposição. `corrigir_escala_retroativa --novo-trecho` cria vínculo inativo com vigência declarada e permite pular a regeneração. A porta `editar_dia` permite criar uma célula isolada. `app/colaboradores/services/vinculo.py:1065-1072`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:194-245`, `app/ponto/portas/celula.py:772-793`.
-
-Contraexemplo mínimo deduzido:
-
-- Dois vínculos 12x36, iniciados em 01/11 e 02/11, ambos encerrados em 20/12, mesma âncora em 01/11. Única célula em 03/11. Corte em 02/12.
-- Antes, `_julgados` restringe ambas as fatias e exclui os dias sobrepostos sem célula. Depois, `_julgados` fica vazio e ambas apuram esses dias. `app/ponto/services/fechamento.py:280-335`.
-- Em 02/12, E05:30–S09:30, a previsão é de duas pendências de 240 minutos na folga. Em variante com trabalho em 03/12, a chegada 90 minutos antes do marco gera CXR e repetição. `app/escala/models.py:1439-1442`, `app/ponto/motor_calculo_v2.py:1691-1746,1956-1969`, `app/ponto/services/espelho.py:445-450`, `app/ponto/services/cxr_na_lista.py:105-111`.
-
-Execução desse contraexemplo e ocorrência atual na frota [nao verificado]. A dúvida bloqueia pelo `CLAUDE.md:166-171`.
-
-**2. Alimentação**
-
-| Insumo | Verificação |
-|---|---|
-| Batidas | Carga igual, seleção por fatia diferente. `espelho.py:1086-1088`, `fechamento.py:399-402`. |
-| Feriados | Conjunto do motor preservado. `espelho.py:1095-1096`. |
-| Células, geradoras, vínculos | Carga histórica preservada, cobertura sujeita ao achado. `espelho.py:1114-1123`. |
-| Folgas, ausências | Alimentação histórica preservada. `espelho.py:1134-1138`. |
-| Previstas | Mesmo cálculo diário em D−1 até o fim. `_d_prev` conserva ambos os memos nesse intervalo. Dias anteriores perdem a alimentação antecipada. `espelho.py:1136-1138,1219-1227`. |
-| CCT | Fonte e carimbo podem mudar. Os parâmetros atingem rubricas, sem alteração direta identificada nas duas listas. `core/regua_cct.py:459-478`, `ponto/motor_calculo_v2.py:3231-3239,3543-3567`. |
-| Contexto FT | Continua associado ao motor da fatia, cuja cobertura pode mudar. `fechamento.py:425-426`. |
-| Sobras | Builder preserva a janela histórica e a associação diária. Igualdade nas bordas complexas [nao verificado]. `espelho.py:485-490,509-526`, `escala/services/leitor_celula.py:321-334`. |
-
-**3. Outros leitores.** Com a opção desligada, os argumentos efetivos permanecem iguais para tela, app, PDF e folha. Evento, lote e relavra compartilham a conta alterada. O export também consome o retrato HE publicado. `espelho.py:1274-1276,1312-1323`, `he_pendente_lavrado.py:91-96,148-151,298-311`, `app/folha/export.py:1129-1139`.
-
-**4. Selos.** R1 prova forma. R2 prova regra, mas o vermelho na BASE morreu pela última asserção de forma. M3 morreu semanticamente. M6 morreu pela chamada mockada, antes das asserções de resultado — fila 1. M4 também teve erros de chave ausente, além das falhas legítimas. C1/C2/C4/C5 verificam comportamento, C8 verifica o consumidor simulado. `app/ponto/tests/test_lavra_da_noite_so_a_competencia.py:144-267`, `x_5_placar.txt:1-9` (anexo).
-
-**5. Dinheiro.** O diff muda os minutos que alimentam portas existentes de recusa e revogação. A revogação grava decisão, trilha e dispara fechamento e relavra. A igualdade financeira permanece [nao verificado]. `ponta_pequena.py:98-105`, `he_pendente_lavrado.py:165-173`, `app/ponto/portas/he.py:438-453,542-550`.
-
-**6. Pouso.** Segundo bloqueio: falta comprovar a entrega obrigatória — igualdade integral dos dois comandos reais, decisões, gravados, exportadas, ganho efetivo, consultas, suíte inteira, censo e opus final [nao verificado]. O placar fornecido comprova 179 testes e sete mutantes abatidos (`x_5_placar.txt:1-9`, anexo). Portão obrigatório em `CLAUDE.md:166-178`. [nao verificado]
-
-_6743 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6744 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
