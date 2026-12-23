@@ -1,4 +1,4 @@
-# AVAIS NA MESA — 12
+# AVAIS NA MESA — 11
 
 > Gerado por `bin/gerar_avais.py` a partir de `app/docs/PENDENTES_RONALD.json`.
 > **So itens ABERTOS.** Item respondido SOME daqui na proxima geracao -- a historia dele fica
@@ -17,11 +17,10 @@
 | 9 | `REGRAVA-11-SEIS-PESSOAS-APLICADO-REVISE` | **!** | 2026-12-22T17:32 | **APLICADO, revise** -- GRAVADO-DA-11-OPCAO-A-2212-1720 (opcao (a)): fechamento da comp 11/2026 regravado em producao em 22/12 so para os ids 43, 282, 522, 924, 932 e 934 da empresa 2 (recalcular_fechamento, processados= | `revisado, fica   OU   volta a foto (bin/restore_o263_comp10.py com a foto da comp 11, primeiro em --dry, depois --apply)` |
 | 10 | `POUSO-REGRAVA-11-12-01-APLICADO-REVISE` | **!** | 2026-12-22T19:45 | APLICADO, revise (aval POUSO-REGRAVA-2212-1900). Regravadas em producao as comps 11, 12 e 01/2027, quatro empresas, nenhuma com TXT vigente. Comp 11: mudam 10 pessoas; HE 100 de feriado +446,4 min em 2 pessoas, atraso -3 | `revisado, fica   OU   volta a foto (bin/restore_o263_comp10.py com a foto da competencia, logs/POUSO-REGRAVA/regrava/c11, c12 ou c1/foto.json, primeiro em --dry, depois --apply)` |
 | 11 | `SMOKE-TELA-DO-COLAB-NAVEGADOR-V2` | **smoke** | 2026-12-22T20:02 | Suite inteira 21.468 testes, 0 vermelhos. O passo 10 (modo aviao) e o unico com defeito provavel conhecido: o botao pode ficar preso sem rede. | `smoke da tela do colaborador OK   OU   FALHOU no passo <n>: <o que apareceu>` |
-| 12 | `SMOKE-GESTAO-DE-CAMPO` | **smoke** | 2026-12-22T22:58 | Suite completa 21.481 testes, 0 vermelhos. 1 usuario com a permissao, 0 setores. | `smoke da gestao de campo OK   OU   FALHOU no passo <n>: <o que apareceu>` |
 
 ---
 
-Total no JSON: **278** · aberto **12** · respondido **106** · sem-motivo **160**.
+Total no JSON: **278** · aberto **11** · respondido **107** · sem-motivo **160**.
 
 > `sem-motivo` nao e "resolvido": e *"ninguem julgou este item"*. A ordem de 18:4x proibe
 > triar os 163 antigos, entao eles ficam ai, nomeados, em vez de serem chutados para um lado.
