@@ -1,7 +1,278 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 07:09** · publicado em **23/12/2026 07:09** (UTC-3)
+> Ultima resposta processada: **23/12/2026 07:14** · publicado em **23/12/2026 07:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 07:14 · sessao d6307a42f5cb · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
+
+RESUMO: achado | proximo: fechar a serializacao na dona do fechamento e abrir o construtor da folga trabalhada | onde: app/ponto/services/fechamento.py:1646
+
+**DECIDIDO PELA LEI L-001/L-002/L-007 e ENTRADA-DE-OBRA item (4): conservar a ação avulsa, aproveitar as entregas das donas e resolver o saldo de serialização na origem | contestavel.** `CLAUDE.md:274-281`.
+
+## 1. Conferência das entradas das donas
+
+| Entrada | O que x_1 supôs | O que existe nesta cópia |
+|---|---|---|
+| `competencia_ja_paga` | Autoridade comum ainda contratada. | **Mudou.** K10 existe e responde por TXT vigente ou marca ativa de pagamento externo, distinguindo as fontes. `app/folha/services/competencia_paga.py:23-44`. |
+| `tripla_da_competencia` | Competência pela janela da empresa. | **Existe.** Obtém mês e ano pelo fim da janela que contém o dia informado. `app/folha/services/competencia_paga.py:47-52`. |
+| K9 | Entrega ou holerite publicado. | **Mudou.** Consome K10 e holerite publicado da própria pessoa. `app/folha/export.py:711-742`. |
+| Trava de Empresa | Entrada comum para serializar os atos. | **Igual na origem, ampliada nos consumidores.** `travar_entrega` usa atomicidade e `no_key`; marcar e desfazer pagamento externo tomam essa trava. `app/folha/export.py:601-666`, `app/folha/services/competencia_paga.py:120-163`. |
+| Aprovação individual | Compartilharia a serialização do Resolver. | **Ainda falta.** Consulta K6 antes do atomic e atualiza o mensal sem tomar Empresa e Colaborador. `app/ponto/services/fechamento.py:1658-1685`. |
+| Aprovação coletiva | Compartilharia a mesma serialização. | **Ainda falta.** Atualização direta do queryset. `app/ponto/services/fechamento.py:1646-1655`. |
+| Trancar período | Compartilharia a serialização. | **Ainda falta.** `get_or_create` e gravação sem a trava comum. `app/ponto/services/fechamento.py:1784-1818`. |
+| `resolver_dia_oferecido` | Juiz existente receberia a oferta nova. | **Mudou parcialmente.** A preparação do Resolver passou a consultar guardas, simulador e impedimentos. O predicado continua booleano e exclui o status `folga_trabalhada`. `app/colaboradores/services/calendario.py:94-104,142-229`. |
+| `veredito_celula` | Entrada atômica resultante da DIA. | **Mudou.** Recebe `ato_humano`, trava Empresa → Colaborador, relê empresa, simula sob trava e desfaz o ato humano diante das falhas previstas. `app/ponto/services/veredito_celula.py:514-558,610-634,642-673`. |
+| `simular_trabalhou` | Receberia a nova ação de folga. | **Ainda falta.** Continua recusando natureza diferente de trabalho. Já utiliza a grade efetiva. `app/ponto/services/veredito_celula.py:388-414`. |
+| `flip_tipo` | Escritor único com autor e motivo. | **Mudou.** Recebe `ato_humano` e `dias_de_turno`, trava Empresa → Colaborador → Batida, verifica atribuição, proteção e empresa relida. O veto de manual/aprovada continua sendo responsabilidade do chamador. `app/ponto/services/flip_batida.py:10-108`, `app/ponto/services/veredito_celula.py:431-436`. |
+| Dia da batida | Mapa de PKs pelo juiz, incluindo órfãs. | **Existe.** `dia_das_batidas` incorpora órfãs pelo dia civil; `batidas_apuraveis` exclui retratadas. `app/ponto/turnos.py:2997-3068`. |
+| Geometria dos vizinhos | Autoridade para comparar antes/depois. | **Existe parcialmente.** `julgar_evento_da_batida` compara reclamantes, atribuições e assinaturas para o evento de uma PK. O histórico e o simulador em memória permitem conferir a ordenação inteira. `app/ponto/turnos.py:3154-3246,3260-3307`, `app/ponto/services/simular_dia.py:27-35`. |
+| `pautas.services.escrever` | Escritor existente com encaminhamento reaproveitável. | **Igual.** Escritor atômico. A deduplicação pertence ao chamador, com precedente de cabeça por âncora e marcador. `app/pautas/services.py:175-212`, `app/chamados/services/fabrica_da_celula.py:253-287`. |
+
+### Destino dos cinco bloqueios de x_1
+
+| Bloqueio | Situação depois das donas |
+|---|---|
+| **B1 — ordem das travas** | **Parcialmente resolvido.** Resolver e declaração avulsa tomam Empresa antes do Colaborador. A validação legada já chega com Colaborador travado, e a declaração dispõe de ramo que dispensa Empresa nessa condição. A inversão residual efetivamente alcançável está [nao verificado]. `app/ponto/services/veredito_celula.py:515-528`, `app/ponto/services/declarar_dia.py:197-219`, `app/chamados/services/validacao.py:589-597`. |
+| **B2 — aprovação e tranca concorrentes** | **Aberto.** K10 serializa a marca de pagamento externo, mas aprovação individual, coletiva e tranca ainda apresentam as lacunas acima. A concorrência da tranca e da publicação de holerite já consta como saldo da O121-F2. `app/ponto/services/fechamento.py:1646-1685,1784-1818`, `app/docs/BACKLOG.md:1415`. |
+| **B3 — FolgaDia × célula editada** | **Autoridade pronta.** A grade efetiva já respeita o calendário do vínculo e a folga da pessoa. Falta oferecer e executar a ação nova nessa mesma natureza. `app/escala/utils.py:1228-1253`, `app/escala/tests/test_grade_folga_de_calendario_e_do_vinculo.py:52-94`. |
+| **B4 — universos de paridade** | **Entrada pronta, consumo pendente.** O mapa por PK existe e inclui órfãs. A lista de batidas exibidas e `batidas_do_dia_turno` ainda têm universo insuficiente para essa paridade. `app/ponto/turnos.py:3041-3068,3442-3469`, `app/colaboradores/services/calendario.py:533-536`. |
+| **B5 — promessa do lote** | **Aberto.** A view recebe `datas` ou `data` e identifica ato humano por quantidade igual a um. Um lote de uma data satisfaz essa condição. `app/ponto/views.py:3590,3634-3636`. |
+
+**Achado adicional:** a REABERTURA passou a permitir determinados atos humanos em competência com TXT vigente. `motivo_que_barra_ato_humano` inclusive dispensa F6 em determinadas condições e não veta expressamente a fonte `paga_fora_do_sistema`. A folga trabalhada precisa da recusa específica de K10 prevista no contrato e no escopo desta solicitação. `app/ponto/services/fechamento.py:2043-2110`, `app/docs/CORTES.md:989-998`.
+
+## 2. Algo já foi feito?
+
+| Entrega | O que aproveita a FOLGA-TRABALHADA |
+|---|---|
+| **D** | Identificação de vínculo e dia de órfãs. Ainda há três lugares residuais na catraca; a saída registrada foi lista ao DP. `app/ponto/tests/test_contract_no_batida_date.py:332-337`, `app/docs/BACKLOG.md:1943`. |
+| **E** | Guarda F6 pelo dia julgado e pelo civil, incluindo as duas pontas da jornada. `app/ponto/janelas.py:87-111`, `app/ponto/tests/test_dia_causa_e_guarda.py:58-116`. |
+| **G** | Piso de adesão obtido pelo primeiro dia julgado das PKs apuráveis. `app/ponto/services/cartorio.py:1436-1446`. |
+| **C** | Crédito parcial e DiaPago passam a consumir o dia publicado pelo motor. Já cobre jornada noturna que termina na folga, jornada partida e virada de competência. `app/ponto/services/credito_parcial.py:72-83`, `app/ponto/services/dia_pago.py:108-123`, `app/ponto/tests/test_dia_causa_c.py:164-212`. |
+| **K1** | Identifica competência paga fora do sistema com fonte, tripla e escritor próprio. `app/folha/services/competencia_paga.py:23-52,120-163`. |
+| **REABERTURA** | Resolve parte importante da atomicidade e das guardas do Resolver humano. `app/ponto/services/veredito_celula.py:514-673`, `app/ponto/tests/test_resolver_f1a.py:1008-1047`. |
+
+### Casos do contrato cuja implementação muda
+
+- **Virada da meia-noite ou da competência:** usar as respostas já entregues por C e E. Sai a necessidade de construir outra atribuição de jornada. `app/ponto/tests/test_dia_causa_c.py:164-212`, `app/ponto/janelas.py:87-111`.
+- **FolgaDia válida sobre célula editada:** reutilizar a natureza efetiva já certificada. `app/escala/tests/test_grade_folga_de_calendario_e_do_vinculo.py:70-94`.
+- **Competência paga fora:** passa a ter resposta concreta pelo K10, condicionada à existência da marca ativa. `app/folha/services/competencia_paga.py:23-52`.
+- **Segundo flip ou lavratura falha:** aproveitar a infraestrutura transacional do ato humano. Continua necessário um RED específico da ordenação em folga. `app/ponto/services/veredito_celula.py:632-653`.
+- **Par já ordenado:** o fio existente suporta lavratura sem alterações de batida no trabalho. A extensão para folga continua pendente. `app/ponto/services/veredito_celula.py:412-415,642-653`.
+
+**A regra central permanece pendente:** alternar tipos das marcas de folga pelo ato humano explícito, inclusive o caso E,S,S,E. `app/ponto/services/veredito_celula.py:388-414`, `app/docs/BACKLOG.md:1165`.
+
+### Medida de 23/12
+
+O universo informado é de **73 dias e 42 pessoas**. A parte A da sonda não consta no trecho de x_3 fornecido, portanto sua recontagem e estratificação individual estão [nao verificado].
+
+O efeito incremental da ordenação continua presente na parte B:
+
+| Competência | Delta trabalhado (min) | Delta absoluto (min) | Pessoas com delta | Entregues com delta |
+|---|---:|---:|---:|---:|
+| 08/2026 | +6.867,0 | 6.987,0 | 10 | 8 |
+| 09/2026 | +3.798,6 | 3.798,6 | 7 | 7 |
+| 10/2026 | +2.351,4 | 3.637,8 | 7 | 0 |
+| 11/2026 | +481,8 | 601,8 | 2 | 0 |
+| 12/2026 | +1.117,8 | 1.217,4 | 3 | 0 |
+
+Fonte: `x_3_medida_2312.txt:8-12`, numeração do trecho fornecido.
+
+Há três `FechamentoSemResposta`, que permanecem indeterminados. `x_3_medida_2312.txt:13`.
+
+Quais dos 73 dias foram beneficiados individualmente pelas entregas das donas, a situação atual de col502 e a quantidade de pessoas ainda elegíveis depois de excluir competências protegidas estão [nao verificado].
+
+## 3. Arquivos em comum
+
+Os dois comandos Git retornaram `Not a git repository`.
+
+- `7a1db4bf6..HEAD` — arquivos em comum com K1 [nao verificado].
+- `de250d410..HEAD` — arquivos em comum com a causa C [nao verificado].
+
+A dependência comum comprovada pelo código atual é `app/ponto/services/fechamento.py`, que contém o caminho de lavratura utilizado pela causa C e as consultas de proteção consumidas pelo Resolver. `app/ponto/services/fechamento.py:1249,1283,1486,2069-2074`.
+
+## 4. MENOS-E-MAIS e ENTRADA-DE-OBRA
+
+**Conservar a obra, enxugar o desenho e fechar a entrada pendente.** A medida informada supera o piso de dez pessoas e apresenta diferenças em competências entregues. O ato necessário continua ausente do Resolver. `x_3_medida_2312.txt:8-12`, `CLAUDE.md:259-281`, `app/ponto/services/veredito_celula.py:388-414`.
+
+O registro da obra ainda determina que ela espere as donas. A serialização encontrada na cópia justifica manter essa condição de entrada. `app/docs/BACKLOG.md:1165,1415`.
+
+**O que sai do desenho de x_1:**
+
+- Uma nova infraestrutura de atomicidade. Consumir a entrada existente do Resolver humano. `app/ponto/services/veredito_celula.py:514-673`.
+- Um novo pareador ou juiz de geometria. Consumir o histórico, simulador e atribuição das batidas existentes. `app/ponto/turnos.py:3154-3307`, `app/ponto/services/simular_dia.py:27-35`.
+- Uma nova composição genérica de competência protegida. Consultar K10 e as guardas existentes no ato específico. `app/folha/services/competencia_paga.py:23-52`, `app/ponto/services/fechamento.py:2043-2110`.
+- Uma nova fila de Pautas ou cálculo hipotético de folha para a recusa. Usar a Pauta existente, com deduplicação e números disponíveis pelas autoridades existentes. `CLAUDE.md:179-183`, `app/pautas/services.py:113-123,175-212`.
+- A reconciliação ampla de cadastro depois do novo ato. Aproveitar o fio do próprio dia e o recálculo das competências afetadas. `app/ponto/services/veredito_celula.py:183-260`, `app/ponto/services/fechamento.py:2318-2381`.
+
+**O que permanece indispensável:** oferta explícita, paridade pelo universo apurável, ordenação pelo escritor existente, proteção dos vizinhos, lavratura humana e recusa avulsa em competência protegida. `app/docs/PROMPTS.md:1666`, `app/docs/BACKLOG.md:1165`.
+
+**Teto escolhido:** uma volta da FOLGA-TRABALHADA-RESOLVE, composta de uma construção e um verificador. A correção da serialização pertence à dona já identificada. Esgotado o teto, reduzir ao que puder ser certificado ou encerrar com a lista ao DP, indicando o saldo do golden. `CLAUDE.md:278-281`, `app/docs/BACKLOG.md:1415`.
+
+## 5. Brief do construtor
+
+```markdown
+PAPEL: construir
+OBRA: FOLGA-TRABALHADA-RESOLVE, fatia 1/1, ação humana exclusivamente avulsa.
+APETITE: 1 volta (1 construção e 1 verificador). Estourou, encerra com a lista do que falta, conforme CLAUDE.md:278-281.
+BASE: @BASE@
+COPIA: @COPIA@
+
+ENTRADA: consumir a base resultante da DIA, REABERTURA e K1.
+Antes de abrir este construtor, conferir a serialização da aprovação individual,
+coletiva e tranca na dona do fechamento (app/ponto/services/fechamento.py:1646-1685,1784-1818).
+Concorrência de tranca/holerite já é saldo O121-F2 (app/docs/BACKLOG.md:1415).
+Sem prova dessa entrada, devolver o bloqueio à dona, pela ENTRADA-DE-OBRA (4).
+Não curar genericamente o fechamento nesta fatia.
+
+CASO-DE-ORIGEM: col502, 10/10/2026, chamado #35892 -> em um clique
+humano, ordenar as batidas apuráveis E,S,E,S e lavrar trabalhou,
+obedecidas as guardas de jurisdição.
+Fonte: app/docs/BACKLOG.md:1165.
+Estado individual atual, empresa e proteção pelo K10 [nao verificado].
+Se estiver protegido, a resposta do clique é recusa com destino DP.
+Não desproteger a competência para produzir um smoke verde. [nao verificado]
+
+ARQUIVOS: app/ponto/services/veredito_celula.py
+app/colaboradores/services/calendario.py
+app/ponto/views.py
+app/templates/ponto/partials/_veredito_dia.html
+app/templates/colaboradores/partials/_calendario_grade.html
+app/ponto/tests/test_folga_trabalhada_resolve.py
+
+O último arquivo nasce. Arquivo que não precisar mudar, não mude.
+Precisou de outro, liste no r.md com arquivo:linha e o motivo.
+
+A REGRA, antes do código: Resolver dia em folga efetiva com quantidade par
+positiva de batidas apuráveis oferece "Trabalhou — as batidas valem na ordem".
+As marcas são ordenadas cronologicamente e recebem E,S,E,S...
+pelo escritor flip_tipo. Impossibilidade de completar o ato implica recusa
+integral. A lavratura usa o veredito trabalhou já existente.
+Fonte: app/docs/PROMPTS.md:1666; app/docs/BACKLOG.md:1165.
+
+ORDEM DE ENTREGA
+
+1. REDs do novo comportamento, pelas portas reais.
+2. Ato avulso no Resolver, consumindo as entradas das donas.
+3. Oferta comum ao calendário e consulta plural, texto e exclusão do lote.
+4. Encaminhamento DP pelo escritor existente.
+5. Certificação, mutantes, censo e caso de origem.
+
+decisoes:
+
+- FT-1. Natureza pela grade efetiva, inclusive FolgaDia válida sobre
+  célula editada. Reutilizar simular_dia.grade_dia, a precedência A2 e D4.
+  Fonte: app/ponto/services/veredito_celula.py:406-414;
+  app/escala/utils.py:1228-1253; app/ponto/status_dia.py:113-158.
+
+- FT-2. Oferta e POST usam o mesmo universo de PKs apuráveis atribuído
+  ao dia por dia_das_batidas. Inclui órfãs do juiz, exclui retratadas,
+  preserva o universo cru de exibição. Quantidade zero ou ímpar recusa.
+  Fonte: app/ponto/turnos.py:2997-3068;
+  app/docs/LEIS.md:76.
+
+- FT-3. Usar identificador explícito da ação avulsa, mantendo
+  veredito='trabalhou' na lavratura. Recusar a ação nova se o POST contiver
+  datas de lote, inclusive uma única data e a combinação data + datas.
+  Fonte: app/ponto/views.py:3590,3634-3636;
+  app/templates/ponto/partials/_veredito_lote_barra.html:3-13.
+
+- FT-4. Consumir a atomicidade do Resolver humano, ordem Empresa →
+  Colaborador → Batida, releitura da empresa, vínculo, natureza e competência.
+  Tripla pela janela da empresa e pelo dia julgado.
+  Fonte: app/ponto/services/veredito_celula.py:514-558;
+  app/ponto/services/flip_batida.py:10-50;
+  app/folha/services/competencia_paga.py:47-52.
+
+- FT-5. Para a ação nova, competência entregue, paga externamente,
+  mensal aprovado/exportado, tranca ou holerite pessoal publicado [nao verificado]
+  impedem a correção. Consumir K10, F6, C20, K9 e a guarda existente.
+  Conferir todas as competências afetadas. Esse recorte preserva
+  a exportada e a política geral da REABERTURA.
+  Fonte: app/folha/services/competencia_paga.py:23-52;
+  app/folha/export.py:711-742; app/ponto/janelas.py:87-111;
+  app/chamados/juizes.py:1092-1107;
+  app/ponto/services/fechamento.py:2043-2110.
+
+- FT-6. Para cada marca divergente, consumir flip_tipo com autor admin
+  e motivo literal "folga trabalhada: tipos pela ordem, decisao do admin".
+  Marca manual, disputa_s84_retro ou aprovada que precisaria inverter
+  implica recusa integral. Preservar PK, horário e marca retratada.
+  Fonte: app/docs/BACKLOG.md:1165;
+  app/ponto/services/veredito_celula.py:431-436;
+  app/ponto/services/flip_batida.py:10-108.
+
+- FT-7. Simular o conjunto completo pelo histórico e juiz existentes.
+  Conferir a atribuição por PK, reclamantes e assinaturas dos turnos
+  estranhos ao dia. Revalidar depois dos flips sob trava.
+  Mudança alheia implica rollback. Os minutos dos vizinhos são controle
+  pelo realizado existente. Fazer o ensaio completo no ato.
+  Fonte: app/ponto/services/simular_dia.py:27-35;
+  app/ponto/turnos.py:690-755,3154-3307.
+
+- FT-8. Flips, fechamento do fio, lavratura e efeitos financeiros
+  autorizados devem completar a mesma unidade atômica. Consumir o rabo
+  síncrono recalcular_por_evento, no_atomic_do_ato=True, propagando
+  falha e respeitando barrados. O evento posterior sozinho não certifica
+  a atomicidade financeira da ação.
+  Fonte: app/ponto/services/veredito_celula.py:632-673;
+  app/ponto/services/fechamento.py:2318-2434.
+
+- FT-9. Se o par já estiver em ordem e faltar decisão humana, lavrar
+  sem flip. Se a decisão já existir e o fato estiver resolvido,
+  repetição não duplica flips, ata, trilha do ato ou efeito financeiro.
+  Fonte: app/ponto/portas/celula.py:1753-1788.
+
+- FT-10. Recusa financeira explica empresa, competência e proteção.
+  Encaminhar ao DP por pautas.services.escrever, com âncora pessoa/dia,
+  motivo e tripla. Reutilizar o padrão de deduplicação existente sob
+  trava do Colaborador. Incluir gravado/devido quando disponíveis,
+  identificando números indeterminados. Nada de cifra inventada.
+  A recusa anterior às alterações retorna normalmente para confirmar
+  a Pauta. Se constatada durante o ato, desfazer primeiro o savepoint
+  das alterações, depois escrever a Pauta sob as mesmas travas.
+  Fonte: app/pautas/services.py:113-123,175-212;
+  app/chamados/services/fabrica_da_celula.py:253-287.
+
+- FT-11. A oferta da folga deve alcançar a grade, o atalho corrente
+  e a consulta plural pelo juiz existente. Impedimento explica a recusa
+  e o encaminhamento, sem reabilitar as outras opções protegidas.
+  Retirar a nova ação da seleção coletiva.
+  Fonte: app/colaboradores/services/calendario.py:94-104,142-229,258-333;
+  app/templates/colaboradores/partials/_calendario_grade.html:151-160;
+  app/templates/ponto/partials/_veredito_dia.html:54-59.
+
+- FT-12. Preservar os comportamentos do Resolver de trabalho, faltou,
+  justificado e F1A. A ação nova resolve o dia julgado e seus efeitos
+  autorizados, sem disparar reconciliação ampla de vínculo fora do ato.
+  Fonte: app/ponto/views.py:3604-3659;
+  app/ponto/services/veredito_celula.py:183-260,388-491.
+
+leitores:
+app/colaboradores/services/calendario.py:94-104,142-229,258-333,999-1002;
+app/chamados/services/tarefa_do_dia.py:767-773;
+app/templates/colaboradores/partials/_calendario_grade.html:151-160;
+app/templates/ponto/partials/_veredito_dia.html:47-59;
+app/templates/ponto/partials/_veredito_lote_barra.html:3-13;
+app/ponto/views.py:3590,3634-3636;
+app/ponto/services/declarar_dia.py:244-245;
+app/ponto/turnos.py:2997-3068,3154-3307;
+app/folha/services/competencia_paga.py:23-52;
+app/folha/export.py:711-742;
+app/ponto/services/fechamento.py:2043-2110.
+
+escritores:
+app/ponto/services/veredito_celula.py:514-673 (ato e fio);
+app/ponto/services/flip_batida.py:10-108 (tipo da batida);
+app/ponto/portas/celula.py:1697-1792 (lavratura);
+app/ponto/services/fechamento.py:2318-2381 (efeitos financeiros);
+app/pautas/services.py:175-212 (encaminhamento);
+app/folha/services/competencia_paga.py:120-163 (marca paga, consumida);
+app/ponto/services/fechamento.py:1646-1685,1784-1818
+(aprovação e tranca, entradas da dona a certificar).
+
+RED — respos
+
+[truncado em 20000 de 26878 caracteres]
 
 ## 23/12 07:09 · sessao 4bf78c9c7a89 · - · - · origem=Ronald (tmux)
 
@@ -1901,13 +2172,4 @@ Para diagnóstico, consultar `DisputaSupervisao.contexto` (`app/chamados/models.
 
 O parent recebeu a estratégia da sonda com sentinela na autorização, interrompendo a execução antes de qualquer chamada GLPI. `app/chamados/views.py:38-41,252,271-275`.
 
-## 23/12 05:37 · sessao a422a1478e20 · - · - · origem=Ronald (tmux)
-
-**Painel — MEDIR.**
-
-- Defeito presente. O `replaceChild` substitui a linha sem reaplicar filtros. O fragmento perde `data-filtered` e `display:none`, expondo novamente a linha. `app/static/js/live-cell.js:50–51`, `app/templates/colaboradores/partials/_ps_linha.html:1–2`, `app/templates/colaboradores/partials/painel_situacional.html:129–144`.
-- Há cura equivalente para lotes HTMX, preservando a página atual. Reaproveitar `__painelFiltroApply` após o refresh da linha. `app/templates/colaboradores/partials/painel_situacional.html:114–122`.
-- Universo potencial atual mensurável por `colaboradores_em_operacao().select_related('empresa')`, mesma consulta da tela, agrupando pela competência de `janela_atual(hoje, c.empresa)[1]`. Casos reais, pessoas atingidas e dias dependem do filtro local, visibilidade e momento do refresh [nao verificado]. `app/colaboradores/views.py:2806,2992`, `app/colaboradores/queries.py:50–65`, `app/ponto/janelas.py:72–75`, `app/static/js/live-cell.js:29–32,58–63`.
-- Saída na lista existente, saldo registrado na ESMERIL. Correção proposta restrita à apresentação e teto de uma volta UI. `app/docs/BACKLOG.md:1066`, `app/templates/colaboradores/partials/painel_situacional.html:114–122`.
-
-_6701 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6702 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
