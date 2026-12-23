@@ -1,6 +1,6 @@
 # PLACAR da GRADE-MESTRA
 
-medido em 22/12/2026 21:22 @5b38d8e73
+medido em 22/12/2026 21:31 @4d2cf4295
 
 | balde | obras | no ar hoje | em voo | parada+interrompida | registrada | media % |
 |---|---|---|---|---|---|---|
