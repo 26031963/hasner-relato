@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 23:01** · publicado em **22/12/2026 23:01** (UTC-3)
+> Ultima resposta processada: **22/12/2026 23:03** · publicado em **22/12/2026 23:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 23:03 · sessao 82f68e08093d · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: cura do E1 na mesma volta da a16c, observados os portoes vigentes | onde: app/docs/CORTES.md:1316
+
+### 1. Divergência anterior — SANADA
+
+- `app/docs/CORTES.md:973`: “Verde: verificador, inteira, opus final, pouso e etapa 2 do runner.”
+- `app/docs/RELATO.md:1114`: “A conferencia so reprovou a outra ordem, que a leitura descartou; o ponto fica sem efeito”.
+- `app/docs/CORTES.md:1333`: “A ordem de pouso segue: a16c, fatia b, orquestrador”.
+
+**VERDE.** A ordem fixada coincide integralmente com o corte posterior. [nao verificado]
+
+### 2. Cura do E1 — AUTORIZADA
+
+- `app/docs/CORTES.md:1316`: “Se nao, a cura entra na mesma volta da a16c, antes do verificador.”
+- `CLAUDE.md:153`: “vermelho volta ao construtor sem gastar verificador”.
+- `app/docs/CORTES.md:803`: “excecao a moratoria de ferramenta so para esta fatia”.
+- `app/docs/RELATO.md:1140`: “merge db9691d81, 7 arquivos, deploy ok 22:55:16”.
+
+A condição de pouso da PROVA-POR-ENTRADA foi cumprida. A cura cabe no aval vigente. [nao verificado]
+
+**A abertura imediata permanece sujeita a dois portões:**
+
+- `app/docs/CORTES.md:1334`: “abrir Codex na VM com bateria de host rodando ou na fila” está proibido. O RELATO registra às 22:58 a `host_dois` armada (`app/docs/RELATO.md:1144`). Seu estado atual está [nao verificado].
+- `CLAUDE.md:239-241` exige, quando aplicável o AVAL-CONFERIDO, “reconferencia verde com prova da chamada real do Codex pelo wrapper e recibo valido pelo escritor existente”. O recibo exigível para a abertura está [nao verificado]. O código cobra o aval mais recente aplicável à obra (`bin/disjuntor.py:3775-3783`).
+
+### 3. Demais itens — VERDES
+
+- Codex leitura autorizado especificamente pelo corte Ronald (`CLAUDE.md:214`, `app/docs/CORTES.md:1316-1317`).
+- Reescrita do RUNNER cumprida conforme registro literal “RUNNER.md reescrito” (`app/docs/RELATO.md:1115`), atendendo ao item (7) (`app/docs/CORTES.md:974`).
+- Precedência preservada por “tirar a vez dos pousos encadeados de hoje; mudar a ordem viva” constarem expressamente do proibido (`app/docs/CORTES.md:1319`).
+
+**Fila:** corrigir a referência do item (6) da PROVA-POR-ENTRADA para `app/docs/CORTES.md:973`. Identidade da árvore a16c, teto específico, recibos e implementação da dispensa do leitor v12.2 [nao verificado].
+
+**Conclusão:** nenhuma divergência normativa remanescente no aval. A largada efetiva depende dos portões acima.
 
 ## 22/12 23:01 · sessao 6a9170b300dd · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1238,8 +1274,4 @@ Mutantes M9–M13 conferidos e encaminhados ao agente principal. Os rótulos cor
 
 M11 exige o teste direto com mapa contendo a PK retratada, pois as duas portas reais já filtram as cargas (`fechamento.py:898`, `espelho.py:1082`). Morte efetiva dos mutantes [nao verificado]. [nao verificado]
 
-## 22/12 20:40 · sessao b73ddc5ed33d · - · - · origem=Ronald (tmux)
-
-M1–M4 conferidos por leitura estática. Rótulos completos, trechos únicos e asserções foram enviados ao agente principal. A morte efetiva permanece [nao verificado].
-
-_6565 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6566 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
