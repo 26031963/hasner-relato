@@ -1,5 +1,5 @@
 
-PAREI: ! CLEAR | espera Ronald | (15:25 23/12) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco: bug do assistente confirmado e item (2) em prova. Nenhum agente vivo, tudo colhido. PRIMEIRO na retomada: logs/IA-RESPONDE-INDISPONIVEL/PROXIMO.md (producao). Seguem sozinhos, com rc em arquivo: IA-RESPONDE-INDISPONIVEL conferencia, construtor_f1, causa e verif_i2 no Codex, inteira_i2 nas pistas, pouso esperando o vai; ORDEM-CADASTRO-CELULA host_k1A na VM e inteira_k1A; O121 recorte_f2t1e e volta_f2t1e. ESMERIL-DA-FABRICA: rodar o selo novo na VM depois da bateria. Espera o Ronald: libera B3 da ORDEM-CADASTRO-CELULA
+RESPONDIDA pela sessao (15:26 23/12, clear nao dado, seguiu): antes: clear pedido (15:25) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco: bug do assistente confirmado e item (2) em prova. Nenhum agente vivo, tudo colhido. PRIMEIRO na retomada: logs/IA-RESPONDE-INDISPONIVEL/PROXIMO.md (producao). Seguem sozinhos, com rc em arquivo: IA-RESPONDE-INDISPONIVEL conferencia, construtor_f1, causa e verif_i2 no Codex, inteira_i2 nas pistas, pouso esperando o vai; ORDEM-CADASTRO-CELULA host_k1A na VM e inteira_k1A; O121 recorte_f2t1e e volta_f2t1e. ESMERIL-DA-FABRICA: rodar o selo novo na VM depois da bateria. Espera o Ronald: libera B3 da ORDEM-CADASTRO-CELULA
 
 RESPONDIDA por Ronald (15:22 23/12, aval IA-RESPONDE-INDISPONIVEL-2312-1520, sem clear): antes: clear pedido (15:08) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco: dois avais registrados (ESMERIL-REGISTRO-NOVO-2312-1458 e PISTA-PESO-INSTALA-DEPOIS-2312-1501), ACORDA solta, frota da O121 verde. Nenhum agente vivo, tudo colhido. Seguem sozinhos, com rc em arquivo: ESMERIL-DA-FABRICA construtor_r1 e ENTRADA-LOTE3-2312 no Codex; O121 recorte_f2t1e e volta_f2t1e, e ORDEM-CADASTRO-CELULA inteira_k1A, nas pistas; host_k1A na VM, depois do Codex. Esperam pouso_k1A/r.rc: PIRAMIDE volta_jp7 e FOLGA-TRABALHADA construtor_ft. O passo seguinte de cada uma esta na 1a linha do PROXIMO.md dela. Espera o Ronald: libera B3 da ORDEM-CADASTRO-CELULA
 
@@ -7,7 +7,7 @@ RESPONDIDA por clear_auto (14:57 23/12, retomada pelo HANDOFF-SESSAO.md): antes:
 
 RESPONDIDA por Ronald (15:01 23/12, aval PISTA-PESO-INSTALA-DEPOIS-2312-1501: nao instala agora; a ACORDA foi solta e os pedidos voltaram; ele avisa antes de instalar): antes: PISTA-PESO instalar nas duas pistas (14:42 23/12) AS DUAS PISTAS ESTAO VAZIAS desde 14:41, pode instalar. A ACORDA esta pausada e nenhum pedido novo sai daqui ate o aviso de que as duas terminaram. Um bloco por pista, pronto para colar: logs/PISTA-PESO/instalacao/comandos.md
 
-PAREI: ! ORDEM-CADASTRO-CELULA libera B3 | espera Ronald | (14:55 23/12) o pouso A da K1 (so o cadastro da competencia paga fora do sistema) foi aprovado no opus final, 0 bloqueios, e nao muda cobranca, folha nem fechamento. A trava B3 disparou nas duas reprovacoes de hoje e nao solta sozinha, porque as juncoes reprovadas foram gravadas sem a linha OBRA. Falta tambem a suite inteira (espera as pistas) e os selos de host. (a) libera B3 ORDEM-CADASTRO-CELULA para os pousos A e B; (b) nao libera, a K1 fica parada
+PAREI: ! ORDEM-CADASTRO-CELULA libera B3 | espera Ronald | (14:55 23/12) o pouso A da K1 (so o cadastro da competencia paga fora do sistema) foi aprovado no opus final, 0 bloqueios, e nao muda cobranca, folha nem fechamento. A trava B3 disparou nas duas reprovacoes de hoje e nao solta sozinha, porque as juncoes reprovadas foram gravadas sem a linha OBRA. A suite inteira deu verde as 15:25 (21.578 testes, 0 vermelhos); faltam os selos de host, em curso. (a) libera B3 ORDEM-CADASTRO-CELULA para os pousos A e B; (b) nao libera, a K1 fica parada
 
 RESPONDIDA por Ronald (14:59 23/12, aval ESMERIL-REGISTRO-NOVO-2312-1458: opcao (a), com o teto, os casos vermelhos e o pronto do desenho; o orquestrador segue no plano): antes: ESMERIL-DA-FABRICA desenho novo do registro (14:40 23/12) dos 60 bloqueios dos oito laudos, 27 somem pelo desenho, 17 ficam e 16 saem por escopo (na ultima volta: 4, 10 e 8 de 22). (a) redesenhar com teto escrito, 2 voltas e ate 200 linhas, sem mudar os lancadores; (b) redesenhar sem o systemd; (c) parar. O desenho recomenda (a) so se o orquestrador vier depois; sem ele, (c). Texto: logs/ESMERIL-DA-FABRICA/redesenho/r.md
 
@@ -1748,6 +1748,8 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 15:25 IA-RESPONDE-INDISPONIVEL: o Codex espera a bateria de host do pouso A soltar a VM (largou 15:18); a suite inteira do item (2) (d55757119) ja roda nas pistas. Armados: verificador do item (2) e pouso, que recria so o mensageria e volta sozinho se ele nao subir; o pouso espera a liberacao da sessao
 - 15:25 colhido ESMERIL-DA-FABRICA construtor_r1/r.rc (15:18 rc=0) -- 200 linhas de codigo e 248 de teste, no teto; so os dois arquivos do contrato. O Codex nao alcanca o systemd de usuario: rodou 4 casos dos 15 (C10 em parte); os outros, o ruff e os 9 mutantes rodam na VM depois da bateria
 - 15:25 colhido ENTRADA-LOTE3-2312 r.rc (15:10 rc=0) -- 12 linhas, nenhuma obra nova: 4 viram fatia da PIRAMIDE (uma dividida com a FOLGA-TRABALHADA), 3 de outras donas, 1 lista ao DP, 1 cadastro e 3 o sistema ja faz. Estado no BACKLOG
+- 15:26 clear nao dado, seguiu
+- 15:26 colhido ORDEM-CADASTRO-CELULA inteira_k1A/r.rc (15:25 rc=0) -- 21.578 testes, 0 vermelhos, na arvore do pouso A. Faltam os selos de host (em curso) e a resposta do Ronald sobre a trava B3
 - 14:07 RETOMA-VAGA e COLHE-AUTO (titulos repetidos): construtor livre porque a bateria de host da PIRAMIDE ocupa a VM desde 13:52 e a REGRA DO TETO DE HOST nao deixa Codex junto; construtor_k1r6 e a medida da JUSTIFICATIVA abrem sozinhos quando ela acabar. Nas raias nada mais tem passo de construtor: O121 e DIA esperam resposta, PISTA-PESO a instalacao, FOLGA-TRABALHADA e V3-BATERIA a K1 no ar, LIMPEZA-3 e REGISTRO-LIMPO as 18:00
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
@@ -18380,6 +18382,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 15:26:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bab99a2a88 (1396 car., na trilha privada)
+
+**23/12 15:25:40 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:05cd168165 (444 car., na trilha privada)
 
 **23/12 15:02:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:42bc72daa9 (631 car., na trilha privada)
 
