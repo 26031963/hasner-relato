@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 09:01** · publicado em **23/12/2026 09:01** (UTC-3)
+> Ultima resposta processada: **23/12/2026 09:05** · publicado em **23/12/2026 09:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 09:05 · sessao a43e874fe5dd · O121 · leitura · origem=Code
+
+RESUMO: achado | proximo: encerrar pela saída (3) | onde: CLAUDE.md:282
+
+1. **Alcance de leitura.** A linha 3341 determina os extremos da carga de células e vínculos. Nenhum dia de turno, hora ou soma é decidido diretamente nela. Diapuração ocorre no julgamento posterior. `app/ponto/turnos.py:3341-3355`, `:3247-3255`.
+
+2. **Reuso indisponível.** `_carregar_dias_das_batidas` calcula os extremos internamente, mas devolve turnos e dias julgados. `app/ponto/turnos.py:3202-3216`, `:3243-3256`.
+
+   - Marca anterior ou posterior à janela pode ficar sem contexto. `:3205-3210`.
+   - Histórico vazio ainda exige reserva na carga. `:3342-3346`.
+   - Plantio em D+1 exige extensão mesmo sem marca existente. `:3343`.
+
+3. **Subir para 46 é proibido.** A catraca registra 45 e exige igualdade. A lei veda seu afrouxamento. `app/core/tests/test_medida_turno_do_par.py:140`, `:485-493`; `CLAUDE.md:11-23`, `:163-178`; `app/docs/CORTES.md:840-845`.
+
+4. **Decisão (b).** Executar novo recorte, volta e verificador após 2/2 exige autorização expressa do Ronald. Há precedente dessa exceção em `app/docs/CORTES.md:1368`. O rito vigente determina encerramento pelo teto gasto. `CLAUDE.md:277-283`.
+
+5. A troca exata por leitura de função existente permanece [nao verificado]. O teste curto que cobra a catraca é `test_selo_turno_sem_derivacao_nova`. `app/chamados/tests/test_e3_c8c_sem_banco.py:164-175`.
+
+## 23/12 09:05 · sessao 12c237218e3e · - · - · origem=Ronald (tmux)
+
+- A catraca deve permanecer em 45. O afrouxamento é expressamente proibido. `CLAUDE.md:11-23`, `app/docs/CORTES.md:845`, `app/core/tests/test_medida_turno_do_par.py:140`.
+- Com duas voltas consumidas, uma terceira exige autorização expressa de Ronald. O precedente está em `app/docs/CORTES.md:1368`. O teto da O121 consta em `app/docs/BACKLOG.md:1415`.
+- A saída (3) encerra a obra independente, registra o saldo e utiliza uma saída existente quando aplicável, sem publicar a regressão. `CLAUDE.md:166-178`, `CLAUDE.md:270-283`.
 
 ## 23/12 09:01 · sessao b5569c977e42 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1743,272 +1767,4 @@ O anexo x_2 compara duas simulações. A existência de TXT vigente, a alteraç�
 
 Roteiro entregue em texto, conforme a restrição de somente leitura. Execução na sombra [nao verificado].
 
-## 23/12 08:37 · sessao fb2de3d5ddd5 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: verde | proximo: rodar | onde: app/chamados/services/disputa_emissao.py:170
-
-```python
-import datetime as dt
-import io
-import logging
-import signal
-import sys
-from contextlib import redirect_stdout, redirect_stderr
-from itertools import zip_longest
-
-from django.db import connection
-
-from chamados.models import DisputaSupervisao, PerguntaDisputa
-from chamados.catalogo.query import pergunta_para_motivo, texto_pergunta_com_data
-from chamados.services.disputa_emissao import (
-    _derivar_chamado_destino,
-    _data_furo_da_grade,
-    MOTIVOS_DATADOS_SET,
-    MOTIVOS_DO_DIA_SEM_FECHAR,
-    MOTIVOS_QUE_PRECISAM_CHAMADO_DESTINO_SET,
-)
-from ponto.models import Batida
-from ponto.turnos import dia_do_turno_da_batida
-
-necessarios = MOTIVOS_QUE_PRECISAM_CHAMADO_DESTINO_SET
-motivos = sorted(
-    necessarios
-    | ((MOTIVOS_DATADOS_SET - necessarios) & set(MOTIVOS_DO_DIA_SEM_FECHAR))
-)
-vias_excluidas = (
-    *PerguntaDisputa.VIAS_FORA_DO_FATO,
-    PerguntaDisputa.VIA_DESLIGAMENTO,
-)
-
-saida = sys.stdout
-cont = dict(derivacoes=0, com_destino=0, consultas=0, erros=0)
-grupos = dict(orfas=0, vivas=0, encerradas=0)
-encerradas = [0, 0]
-erros_preparo = 0
-
-
-class Teto(BaseException):
-    pass
-
-
-def alarme(*args):
-    raise Teto()
-
-
-def emitir(linha):
-    print(linha, file=saida, flush=True)
-
-
-def data_iso(valor):
-    return valor.isoformat() if valor is not None else "-"
-
-
-def registrar_erro(disputa, motivo, exc):
-    cont["erros"] += 1
-    emitir(f"ERRO p{disputa.pk} {motivo} {type(exc).__name__}")
-
-
-def parse_data(valor):
-    try:
-        return dt.date.fromisoformat(str(valor)[:10]) if valor else None
-    except Exception:
-        return None
-
-
-def preparar_emissao(disputa, motivo):
-    # disputa_emissao.py:333-437
-    if pergunta_para_motivo(motivo) is None:
-        return False, None
-
-    ctx = disputa.contexto or {}
-    dia = None
-    texto = texto_pergunta_com_data(motivo, ctx)
-    if texto is None:
-        grade = _data_furo_da_grade(disputa)
-        if grade:
-            temporario = dict(ctx)
-            temporario[motivo] = {
-                **(ctx.get(motivo) or {}),
-                "data": grade,
-            }
-            texto = texto_pergunta_com_data(motivo, temporario)
-            dia = parse_data(grade)
-        if texto is None:
-            return False, None
-
-    if dia is None:
-        dia = parse_data((ctx.get(motivo) or {}).get("data"))
-
-    if dia is None:
-        bid = (ctx.get("ultima_batida") or {}).get("id")
-        if bid:
-            batida = Batida.objects.filter(
-                pk=bid, colaborador=disputa.colaborador
-            ).first()
-            dia = dia_do_turno_da_batida(disputa.colaborador, batida)
-
-    # Deduplicacao anterior a chamada do ramo de intervalo.
-    if motivo in MOTIVOS_DATADOS_SET and motivo not in necessarios:
-        if dia is None:
-            return False, None
-        if PerguntaDisputa.objects.filter(
-            disputa=disputa, motivo=motivo,
-            data_evento=dia, conversa=False,
-        ).exclude(via_resolucao__in=vias_excluidas).exists():
-            return False, None
-
-    return True, dia
-
-
-def derivar(disputa, motivo, dia, grupo):
-    consultas = 0
-
-    def contar(execute, sql, params, many, context):
-        nonlocal consultas
-        consultas += 1
-        return execute(sql, params, many, context)
-
-    cont["derivacoes"] += 1
-    grupos[grupo] += 1
-
-    try:
-        with connection.execute_wrapper(contar):
-            chamado, data_devolvida = _derivar_chamado_destino(
-                disputa, motivo, data_pergunta=dia
-            )
-
-        destino = chamado.pk if chamado is not None else "-"
-        cont["com_destino"] += int(chamado is not None)
-        emitir(
-            f"DEST p{disputa.pk} {motivo} {data_iso(dia)} "
-            f"-> {destino} {data_iso(data_devolvida)} "
-            f"consultas={consultas}"
-        )
-    except (Exception, Teto) as exc:
-        registrar_erro(disputa, motivo, exc)
-        if isinstance(exc, Teto):
-            raise
-    finally:
-        cont["consultas"] += consultas
-
-
-def sondar_emissao(disputa, grupo):
-    global erros_preparo
-
-    for motivo in motivos:
-        try:
-            passa, dia = preparar_emissao(disputa, motivo)
-        except (Exception, Teto) as exc:
-            erros_preparo += 1
-            registrar_erro(disputa, motivo, exc)
-            if isinstance(exc, Teto):
-                raise
-            continue
-
-        if passa:
-            derivar(disputa, motivo, dia, grupo)
-
-
-def rodar():
-    # Limite por comando SQL, exclusivamente nesta sessao.
-    with connection.cursor() as cursor:
-        cursor.execute("SET statement_timeout = '20s'")
-
-    orfas = PerguntaDisputa.objects.filter(
-        chamado_destino__isnull=True,
-        materializada_em__isnull=True,
-    ).select_related(
-        "disputa__colaborador", "disputa__chamado"
-    ).order_by("pk")
-
-    for p in orfas.iterator(chunk_size=100):
-        derivar(p.disputa, p.motivo, p.data_evento, "orfas")
-
-    disputas = DisputaSupervisao.objects.select_related(
-        "colaborador", "chamado"
-    ).order_by("pk")
-
-    vivas = disputas.filter(fechada_em__isnull=True)
-    for d in vivas.iterator(chunk_size=100):
-        sondar_emissao(d, "vivas")
-
-    if cont["derivacoes"] < 300:
-        novembro = disputas.filter(
-            fechada_em__date__gte=dt.date(2026, 11, 1),
-            fechada_em__date__lt=dt.date(2026, 12, 1),
-        )
-        dezembro = disputas.filter(
-            fechada_em__date__gte=dt.date(2026, 12, 1),
-            fechada_em__date__lt=dt.date(2027, 1, 1),
-        )
-        for par in zip_longest(
-            novembro.iterator(chunk_size=100),
-            dezembro.iterator(chunk_size=100),
-        ):
-            for mes, disputa in enumerate(par):
-                if disputa is not None:
-                    encerradas[mes] += 1
-                    sondar_emissao(disputa, "encerradas")
-            if cont["derivacoes"] >= 300:
-                break
-
-
-logging.disable(logging.CRITICAL)
-signal.signal(signal.SIGALRM, alarme)
-signal.alarm(870)
-
-try:
-    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-        rodar()
-except (Exception, Teto) as exc:
-    emitir(f"INCOMPLETO {type(exc).__name__}")
-finally:
-    signal.alarm(0)
-    emitir(
-        f"UNIVERSO orfas={grupos['orfas']} "
-        f"emissao_vivas={grupos['vivas']} "
-        f"encerradas_11={encerradas[0]} "
-        f"encerradas_12={encerradas[1]} "
-        f"derivacoes_encerradas={grupos['encerradas']} "
-        f"erros_preparo={erros_preparo}"
-    )
-    emitir(
-        f"RESUMO derivacoes={cont['derivacoes']} "
-        f"com_destino={cont['com_destino']} "
-        f"consultas={cont['consultas']} erros={cont['erros']}"
-    )
-    emitir("FIM")
-```
-
-**Fundamento no código**
-
-- Órfãs selecionadas pelos dois campos nulos solicitados. A data passada é `p.data_evento`, exatamente como no reatamento. `app/chamados/models.py:4303` e `app/chamados/reconciliador.py:2022`.
-- Disputa viva significa `fechada_em IS NULL`. `app/chamados/models.py:2079`.
-- Os cinco motivos possíveis da emissão são `orfao_14h`, `saida_sem_entrada`, `ancora_ausente`, `intervalo_saida` e `intervalo_volta`. O roteiro considera os cinco por disputa, aplicando as guardas anteriores às duas chamadas. `app/chamados/models.py:4617`, `app/chamados/models.py:4660` e `app/chamados/services/disputa_emissao.py:416-437`.
-- A data reproduz `_data_fallback`, incluindo a consulta à grade, o contexto do motivo e o dia do turno da última batida. Usa o contexto persistido disponível na disputa. O envelope de uma futura emissão é [nao verificado]. `app/chamados/services/disputa_emissao.py:323-326` e `app/chamados/services/disputa_emissao.py:365-413`.
-- A medição usa `execute_wrapper`, abrangendo exclusivamente as consultas executadas dentro do derivador real. `app/pautas/tests/test_atomicidade_contador.py:33`.
-- O complemento histórico alterna novembro e dezembro, por PK, até atingir 300 derivações ou esgotar o período. Critério adotado para a sonda. Campo de encerramento em `app/chamados/models.py:1991`.
-
-**Aceite:** comparar todas as linhas `DEST` das duas execuções, desconsiderando apenas `consultas=`, exigindo universos iguais, zero erros e ausência de `INCOMPLETO`. Equivalência, volumes efetivos e duração real [nao verificado].
-
-Conteúdo de `r.md` entregue nesta resposta, sob a regra de leitura exclusiva.
-
-## 23/12 08:36 · sessao ea8ba8bea74d · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 2 | fila 1 | proximo: verificar concorrencia e concluir sombra/volta | onde: app/chamados/services/disputa_emissao.py:235
-
-1. **Mesma resposta — verde com dados estáveis.** Os filtros permanecem equivalentes. Destinos nulos não entram, destinos repetidos são absorvidos pelo conjunto e o dicionário preserva a ordem de inserção. A consulta dos chamados não tem junção multiplicadora. O desempate, o aviso e o dia devolvido permanecem iguais. `app/chamados/services/disputa_emissao.py:195–266` · `app/chamados/models.py:120`
-
-2. **Instante da leitura — verde sequencialmente.** O juiz do dia percorre caminhos de leitura. Nenhuma gravação de pergunta foi encontrada dentro da derivação. A ocupação renasce a cada chamada, e a emissão grava a primeira pergunta antes da próxima iteração. `app/chamados/juizes.py:51–174` · `app/chamados/services/disputa_emissao.py:208–243,341,479–506`
-
-3. **Concorrência — BLOQUEIA.** A janela de desatualização cresceu para os candidatos posteriores ao primeiro compatível. A emissão principal trava o colaborador antes de derivar. Já o reatamento pela batida deriva antes da trava da costura. Os índices únicos protegem identidades de marco e episódio, sem garantir unicidade por destino e motivo pendente. A costura relê a pergunta e o estado do chamado, sem reconferir essa ocupação. `app/chamados/services/disputa_emissao.py:712–779` · `app/chamados/reconciliador.py:1987–2023,2133` · `app/chamados/services/fio.py:1262–1273,1308–1314` · `app/chamados/models.py:4434–4447`. Duplicação efetiva em produção [nao verificado].
-
-4. **Quem mais lê — verde.** Reatamento e emissão continuam recebendo o par. Dependência externa da quantidade antiga de consultas [nao verificado]. `app/chamados/reconciliador.py:2022` · `app/chamados/services/disputa_emissao.py:442–445`
-
-5. **Testes — fila 1.** M6 morre pelo motivo certo, pois antecipa uma exceção que a guarda evitava. P5 também falha pelo destino indevido, independentemente do dublê. O contraexemplo faltante combina dois chamados compatíveis, primeiro livre e segundo ocupado, exigindo o par exato. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:69–88,110–119,213–230` · `x_5_placar.txt:8,14`
-
-6. **Dinheiro.** O diff introduz somente leitura. A costura existente grava a pergunta e acorda células. Divergência financeira ou em competência exportada decorrente da concorrência [nao verificado]. `app/chamados/services/disputa_emissao.py:235–241` · `app/chamados/services/fio.py:1342–1354`
-
-7. **Pouso — BLOQUEIA pelo PRONTO pendente.** RED correto, 273 testes de controle verdes e 12 mutantes mortos (`x_5_placar.txt:1–14`). Falta confirmar a volta, resolver a dúvida concorrente e comprovar na sombra resultados idênticos com pelo menos 7.041 consultas a menos [nao verificado]. `CLAUDE.md:166–177` [nao verificado]
-
-_6763 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6765 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
