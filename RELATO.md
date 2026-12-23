@@ -1636,6 +1636,13 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 13:18 colhido V3-BATERIA-DE-CASOS-PELA-REGRA recorte_v1/r.rc (13:16 rc=1) -- 326 testes, 3 desvios: col211 ja da os 660 da lei (deixa de ser pendencia); col879 caia por erro da fixture, nao pela regra. DESPACHO V3-BATERIA-DE-CASOS-PELA-REGRA: acerto e 2 mutantes -> Codex construtor_v2, vaga 1
 - 13:23 colhido ORDEM-CADASTRO-CELULA recorte_k1r4/r.rc (13:23 rc=0) -- controle 113 verdes, RED com 9 falhas, 12 de 12 mutantes mortos por assercao no commit final 0b53c3ebd
 - 13:25 ORDEM-CADASTRO-CELULA: suite inteira de pouso largada na pista3 as 13:24 sobre a juncao 3fdb241b2, adiantada ao verificador (se ele bloquear, a obra encerra com a lista e a suite so gastou pista). Corte do juiz competencia_ja_paga conferido no CORTES.json e no CORTES.md
+- 13:26 ORDEM-CADASTRO-CELULA: a K1 toca app/docs, entao o pouso pede a bateria de selos de host; host_k1r4 armada em copia propria, so larga com o verif_k1r4 limpo (para nao prender o verificador nem gastar a VM a toa). pouso_k1r4 montado, com migrate, sem o vai
+- 13:26 vaga 2 de construtor livre, sem obra pronta nas raias: PUXA FOLGA-TRABALHADA-RESOLVE -> ORDEM-CADASTRO-CELULA (K1): contrato, brief e alcance prontos, abre com a K1 no ar. O121 e DIA-DA-BATIDA-JUIZ-UNICO esperam resposta do Ronald; PISTA-PESO espera a instalacao; RESOLVER-F1 o smoke; LIMPEZA-3-ORIGEM e REGISTRO-LIMPO a data (18:00); PIRAMIDE a VM vazia; as demais fechadas
+- 13:28 colhido V3-BATERIA-DE-CASOS-PELA-REGRA construtor_v2/r.rc (13:27 rc=0) -- col879: faltava a celula lavrada do dia 16, o retrato vinha vazio; montagem acertada, assercao da lei igual, controle novo; col211 vira caso verde. Diff lido, so 2 arquivos de teste, gravado na copia em 1082df651. recorte_v2 (controle, MA, MB) largado
+- 13:30 colhido ORDEM-CADASTRO-CELULA volta_k1r4/r.rc (13:28 rc=1) -- 21.627 testes, 22 vermelhos, todos em test_e4_backfill_porta_c3 e test_e4_backfill_guarda_competencia: a retirada trocou o corpo de empresas_exportadas_no_escopo, que o contrato manda ficar como na main. O verificador nao abriu, a bateria nao largou. DESPACHO ORDEM-CADASTRO-CELULA: hipotese na pista e construtor_k1r5 (so essa funcao) -> Codex construtor, vaga 2, se a hipotese der verde. Mesma volta do teto: o verificador unico ainda nao foi gasto
+- 13:30 colhido ORDEM-CADASTRO-CELULA verif_k1r4/r.rc (13:28 rc=3) -- nao abriu, volta vermelha
+- 13:30 colhido ORDEM-CADASTRO-CELULA host_k1r4/r.rc (13:28 rc=3) -- nao largou, volta vermelha
+- 13:30 colhido ORDEM-CADASTRO-CELULA inteira_k1r4/r.rc (13:29 rc=9) -- cancelada por mim na pista3 (job 1223132419_3fdb241b): cairia nos mesmos 22
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_G1/r.rc (02:08 rc=3): suite da causa G nao largou, porque o controle do recorte estourou o teto de consulta por batida: 225 contra 224 no cenario de 3 chamados que ficam; os outros 3 cenarios cabem. O teto nao sobe (G-4); medida da base e da cura nas pistas, sem Codex
@@ -18267,6 +18274,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 13:30:27 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:5bb29218d2 (2927 car., na trilha privada)
+
+**23/12 13:30:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7722439fb4 (2944 car., na trilha privada)
 
 **23/12 12:57:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2b2eadc2ba (433 car., na trilha privada)
 
