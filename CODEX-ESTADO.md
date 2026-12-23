@@ -1,7 +1,11 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 00:56** · publicado em **23/12/2026 00:57** (UTC-3)
+> Ultima resposta processada: **23/12/2026 00:59** · publicado em **23/12/2026 00:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 00:59 · sessao 9289fa32fd42 · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
 ## 23/12 00:56 · sessao fb5de74ec234 · - · - · origem=Ronald (tmux)
 
@@ -1439,44 +1443,4 @@ O anexo x_3 afirma retirada do registro da passagem ACORDA em outro diff, mas o 
 
 Nenhum arquivo alterado. Nenhum teste executado. [nao verificado]
 
-## 22/12 22:58 · sessao a0d99a963675 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | proximo: seguir o aval, respeitada a precedencia vigente | onde: app/docs/CORTES.md:1328
-
-1. **PROVA-POR-ENTRADA — confere.** O item (6) determinava “Verde: verificador, inteira, opus final, pouso e etapa 2 do runner” (`app/docs/CORTES.md:973`). O novo aval emenda expressamente o início da etapa 2 e preserva a ordem de pouso (`:1328`). A exigência geral de “pre-requisito pousado” (`.claude/skills/fila-e-dossie/SKILL.md:17`) fica excepcionada nesse ponto. Os demais itens do PROVA-POR-ENTRADA permanecem compatíveis (`app/docs/CORTES.md:968-977`).
-
-2. **ESMERIL-ANDA — confere.** O corte diz “segura-se so o pouso” e, no item (3), “proibido tocar o wrapper, o disjuntor ou o bin/ vivo; a troca so com aval meu” (`app/docs/CORTES.md:785`). A construção em cópia própria, a autorização posterior para gravar no registro e o pouso separado são compatíveis com esses limites (`:803`, `:1330-1334`).
-
-3. **RUNNER-REGISTRO-DO-JOB — confere.**
-
-   - Autorização literal: “Os lancadores de hoje (wrapper do Codex, suite, volta, ACORDA) passam a gravar nele” (`app/docs/CORTES.md:803`).
-   - A ampliação da exceção à moratória é expressa no item (4) do novo corte Ronald (`:1332`). A autoridade do texto decorre do `CLAUDE.md:214-216`, “`corte Ronald` (decisao do proprio Ronald) ou `!` dele, que valem como ordem nos seus limites”.
-   - “O nucleo e burro: nao sabe o que e petrea, cota, vaga, obra, ordem nem B3” (`app/docs/CORTES.md:803`). Registrar o motivo textual já decidido pelo wrapper preserva essa regra.
-   - Os proibidos relativos à política, fluxo, ordem dos jobs, peça velha e rito da pétrea permanecem aplicáveis (`:803`, `:1334`). A conformidade da implementação futura é [nao verificado].
-
-4. **Os três cortes do runner convivem com o aval.**
-
-   - ORQUESTRADOR: “comecar antes do registro do job pousar” é proibido (`app/docs/CORTES.md:812`). O item (5) preserva isso (`:1333`).
-   - QUADRO-VIVO: “reescrito inteiro a cada colheita de job da propria obra OU da obra que a trava”, pela sessão, sem instrumento (`:897`). A obrigação continua durante a fatia b.
-   - FECHA-CONTRATO: “E1 nao curado por inteiro, cura entra na volta da a16c; ordem a16c, fatia b, orquestrador” (`:1315`). Os itens (2), (3) e (5) reproduzem essa dependência (`:1330-1333`).
-
-5. **CLÁUSULA PÉTREA — confere.** O wrapper e o hook pertencem à `FECHADA`; os selos que nomeiam seus integrantes também (`bin/codex_pergunta.sh:345-358`). O `CLAUDE.md:348-354` determina “em obra de petrea ABERTA DEPOIS do 0950, o Codex constroi” e “todo diff que toca a petrea e MAO UNICA, com opus final completo e `APROVA-DIFF` antes do merge”. O item (2) descreve corretamente o rito. A ressalva dos selos exclusivamente residuais continua valendo.
-
-   A ESMERIL-DA-FABRICA aparece como programa em 13/12 (`app/docs/PROMPTS.md:3906`), e a fatia do registro consta explicitamente como “ABERTA 18/12” (`app/docs/BACKLOG.md:3015`). Portanto, a fatia b está sob o rito posterior ao 0950. O instante exato da abertura do programa é [nao verificado].
-
-6. **Dossiê, entrada, suíte e contagem — confere, observadas as condições cumulativas.** [nao verificado]
-
-   - Dossiê, censo e contrato prévios são obrigatórios: “PROIBIDO [...] construir sem dossie” e “CONTRATO de 5 linhas no RELATO” (`.claude/skills/fila-e-dossie/SKILL.md:20-36`).
-   - O teto de duas voltas atende ao APETITE: “toda obra nasce com o teto escrito no contrato” (`CLAUDE.md:277-282`).
-   - A inteira verde antes do opus final permanece obrigatória (`.claude/skills/cura-e-selos/SKILL.md:50-51`). “UM run por vez no juliani_db_test” permanece vigente (`CLAUDE.md:146-148`).
-   - B3 conta chamadas de verificador julgadas procedentes (`.claude/skills/cura-e-selos/SKILL.md:47-48`; `bin/disjuntor.py:151-152,1701-1709`). LACO-SUITE dispara quando “os mesmos testes falharem na suite inteira em duas voltas seguidas” (`CLAUDE.md:217-220`). O código distingue teto de selo comprovado, `rc=71`, de vermelho, `rc=1` (`bin/suite_impacto_host.sh:57-62`). Excluir infra do teto de voltas de código é compatível com essas contagens. Os limites operacionais de repetição da bateria continuam aplicáveis (`app/docs/PROMPTS.md:4193`).
-
-7. **CODEX-SO-CONSTROI-V2 — confere.** O corte preserva no Codex “tudo o que alimenta portao”, inclusive “o censo, cuja espera o hook prova pelo processo do wrapper” (`app/docs/CORTES.md:1095`). A skill estabelece “Dossie = Codex leitura/censo” (`.claude/skills/fila-e-dossie/SKILL.md:34`). O hook aceita expressamente `CODEX_PAPEL=censo` e `CODEX_PAPEL=leitura` (`bin/hook_stop_fila1.py:863`), e o disjuntor julga o censo pelo conteúdo dos briefs (`bin/disjuntor.py:3203-3228`). O dossiê e contrato pedidos no item (1) alimentam esse rito. Cabe no corte vigente sem precisar de exceção adicional.
-
-8. **Ordem viva — confere.** A ORDEM-VIVA-1912-1012 estabelece a cadeia SELOS-LENTOS → B3-SOLTA → ESMERIL (`app/docs/CORTES.md:877`). B3-SOLTA consta encerrada (`app/docs/BACKLOG.md:1203`). O TXT-ECONOMIA-V2 preserva “prioridade absoluta no tempo 2” da SELOS-LENTOS (`app/docs/PROMPTS.md:4193`), posteriormente emendado para FABRICA e PRODUTO juntas, uma vaga cada (`:4199`). O novo aval mantém a precedência e exige terminar os pousos encadeados (`app/docs/CORTES.md:1329`). Disponibilidade efetiva de vagas e baterias [nao verificado].
-
-9. **Consistência interna e referências.** O anexo corresponde ao corte registrado (`app/docs/CORTES.md:1327-1340`), também indexado em `app/docs/LEIS.md:633`. A numeração das etapas confere: “1 registro do job (fatia a); 2 registro na petrea (fatia b); 3 orquestrador” (`app/docs/CORTES.md:833`). O hash `1dd5b7446` coincide com o registrado em `:1316` e `app/docs/RELATO.md:1112-1113`. Seu conteúdo integral, os recibos de produção e a execução do leitor independente v12.2 são [nao verificado].
-
-**Bloqueios de lei ou corte encontrados: 0.** A liberação textual do aval está fundamentada em `app/docs/CORTES.md:1328-1335`, condicionada aos portões vigentes acima.
-
-_6582 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6583 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
