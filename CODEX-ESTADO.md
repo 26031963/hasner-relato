@@ -1,7 +1,60 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 09:05** · publicado em **23/12/2026 09:05** (UTC-3)
+> Ultima resposta processada: **23/12/2026 09:09** · publicado em **23/12/2026 09:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 09:09 · sessao 1810e1ce0eac · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: verde | proximo: executar leitura do aval V3 | onde: app/docs/LEIS.md:124
+
+**1. Bloqueio anterior fechado.** O item (3) exige julgamento por dono, «sem veredito automatico». Respeita a L-085, «hora depois da meia-noite herda o dia em que o plantao COMECOU», e a L-099, «Divergencia tem DONO» (app/docs/LEIS.md:119, :124).
+
+**2. Nenhuma divergência bloqueante.**
+
+- Os cortes permanecem respeitados. «juiz novo; afrouxar a catraca» são proibidos, F e H estão encerradas e B fechada sem abrir (app/docs/CORTES.md:846, :1231, :1482).
+- O item (6) autoriza somente leitura preparatória. A eventual construção depende de decisão posterior do Ronald, observadas a ENTRADA-DE-OBRA, a MENOS-E-MAIS, a TRAVA JUIZ-NOVO e a L-117 (CLAUDE.md:255-283, :179-184, :74-76, app/docs/LEIS.md:140).
+- Opus verificador autorizado para «so a leitura que nao alimenta portao», com `PAPEL: verificar` e sem contagem inline pela sessão (app/docs/CORTES.md:1112, CLAUDE.md:295, :338).
+
+**3. Referências conferem.**
+
+- MAPA-JUIZES.md existe e declara «cada pergunta tem UM dono» (app/docs/MAPA-JUIZES.md:7-11).
+- L-085 e L-099 estão nas linhas citadas.
+- Os 23 lugares correspondem ao agrupamento original, «23 em sete causas, 2 numa oitava» (app/docs/CORTES.md:1220).
+- Retenção tem regras específicas, incluindo «isencao L-033» e «desligado = conjunto vazio» (app/docs/CORTES.md:725, :650).
+
+**Fila:** as formas do item (3) são indícios. O juiz de dono admite dia sem batidas como ESTRUTURA quando o fato foi atribuído a outro dia (app/ponto/management/commands/e6_oraculo.py:74-77). Emissor aplicável, situação atual dos dias, totais, impacto e causa do col922 [nao verificado].
+
+## 23/12 09:09 · sessao 297aa70fd049 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: achado | proximo: encerrar sem pouso, saida (3) | onde: app/chamados/services/disputa_emissao.py:261
+
+**1. Mesma classe? Sim.** Ocupação desatualizada durante a derivação.
+
+- Volta 1: “a cópia conserva a leitura anterior”. `x_3_concorrencia_volta1.md:14`
+- Volta 2: “C permanece elegível pelo dia memorizado”. `x_1_bloqueio.md:6`
+
+**2. Quanto afeta?** As 68 batidas economizaram 7.490 consultas. As 7.653 derivações produziram os mesmos 224 destinos. Quantidade de candidatos compatíveis por derivação, colaboradores afetados e minutos por competência [nao verificado]. `x_4_provas.txt:77–81`
+
+Há portas concorrentes para o mesmo colaborador. Uma batida deriva sem trava, outra pode materializar B e uma emissão pode ocupar C. A emissão trava o colaborador antes de derivar, mas o reatamento da batida deriva antes de adquirir essa trava. A unicidade da batida por colaborador/timestamp também não serializa essas operações. `app/chamados/reconciliador.py:726–788,2022–2137`, `app/chamados/services/disputa_emissao.py:731–798`, `app/ponto/models.py:111`. Ocorrência concreta do entrelaçamento A/B/C [nao verificado].
+
+**3. Efeito.** A costura confere o destino, mas não reconfere sua ocupação. Duas perguntas do mesmo motivo podem permanecer no mesmo chamado, pois a unicidade é por identidade do fato. A pergunta reatada sai da seleção de órfãs. Existe reversão pelo reapontamento. `app/chamados/services/fio.py:1270–1354`, `app/chamados/models.py:4434–4447`, `app/chamados/reconciliador.py:1966–1983`. Dinheiro errado e mistura efetiva de dados em produção [nao verificado].
+
+**4. Main.** Também tem a janela após consultar A, enquanto pergunta o dia de B. A cópia deixa a janela **maior para C na ordem apresentada**, embora a releitura reduza outras janelas. A divergência em relação à main permanece. Sua reprodução por porta de produção [nao verificado]. A exceção de saldo exige ausência demonstrada de produtor, condição que a leitura não estabeleceu. `x_1_bloqueio.md:5–10`, `app/chamados/services/disputa_emissao.py:212–266`, `CLAUDE.md:166–171`.
+
+**5. DECIDIDO PELA LEI CLAUDE.md:166–171,277–283: (c) | contestavel.** Encerrar sem pouso, com aviso simples e registro do saldo. O teto acabou e o PRONTO exige bloqueia 0. O recorte de lote somente sob trava foi rejeitado pelo contrato, e sua economia mínima permanece [nao verificado]. `x_5_contrato.md:6,13–14`, `CLAUDE.md:270–283`. A lei escrita resolve a decisão. [nao verificado]
+
+## 23/12 09:08 · sessao cd460d02f6ef · - · - · origem=Ronald (tmux)
+
+- Reatamento deriva antes da trava e depois grava o destino. A costura relê a pergunta, recusa desligamento, colisão ao datar, dia incompatível e destino terminal. Pergunta já datada passa sem dedup da ocupação. `app/chamados/reconciliador.py:2022–23,2133–37`; `app/chamados/services/fio.py:1270–1314,1342–54`.
+- Identidades diferentes podem compartilhar destino e motivo. Os índices únicos são parciais e por fato, e a seleção de órfãs exclui perguntas já reatadas. `app/chamados/models.py:4434–47`; `app/chamados/reconciliador.py:1966–72`.
+- É possível persistir duas perguntas no cartão. A materialização tem guardas de anuência, paridade e reuso, mas utiliza o marco do destino. Dinheiro errado efetivo [nao verificado]. `app/api/views.py:1013–20,1133–55`; `app/chamados/services/materializacao.py:742–72,1592–1637`.
+- O ponteiro é reversível pela costura existente, inclusive com destino nulo. Cura automática da dupla ocupação [nao verificado]. `app/chamados/juizes.py:2555–56`; `app/chamados/services/fio.py:1336–54`.
+
+## 23/12 09:08 · sessao 2f5c09c371d8 · - · - · origem=Ronald (tmux)
+
+- O caminho API da batida deriva antes de adquirir a trava da costura. Não há mutex abrangendo a batida. A chave única limita duplicatas de timestamp, não eventos do mesmo colaborador. `app/api/views.py:657–673`; `app/ponto/models.py:111`; `app/chamados/reconciliador.py:2022–2023,2132–2137`.
+- Outra batida pode liberar B carimbando uma pergunta absolvida pela célula. Outra emissão pode ocupar C pelo nascimento de pergunta. Ambas adquirem a trava do colaborador, que o primeiro derivador não detém. `app/chamados/reconciliador.py:726–753,788`; `app/chamados/services/disputa_emissao.py:731–745,769–798,498–506`.
+- A sequência completa A/B/C, distribuição de candidatos compatíveis, colabs atingidos e minutos por competência são [nao verificado]. Ausência de produtor nas portas reais também [nao verificado].
 
 ## 23/12 09:05 · sessao a43e874fe5dd · O121 · leitura · origem=Code
 
@@ -1390,381 +1443,4 @@ Dois chamados compatíveis do mesmo dia D. A, mais recente, livre. B, ocupado po
 - Contraexemplo proposto: primeiro candidato compatível ocupado, segundo sem dia livre, duas perguntas do mesmo motivo em dias distintos. A emissão ocupa o segundo entre a primeira e a segunda leitura da base. A cópia conserva a fotografia livre. A identidade por dia admite perguntas distintas. `app/chamados/models.py:3424–3439,3674–3685,4434–4446`. Viabilidade final depende da validação do candidato sem dia na costura, [nao verificado] neste recorte.
 - Ante a concorrência comprovada, manter consultas individuais quando o Colaborador não estiver travado preserva o comportamento original. O custo agregado desse ramo não consta do dado fornecido [nao verificado].
 
-## 23/12 08:40 · sessao 0b1ab274e755 · - · - · origem=Ronald (tmux)
-
-- Duas perguntas pendentes do mesmo motivo em dias diferentes têm identidades distintas e podem apontar ao mesmo chamado sem dia. A restrição inclui `data_evento`, e `resolvedora_valida` admite destino sem data declarada. `app/chamados/models.py:4434–4447`, `app/chamados/juizes.py:2582–2597`, `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:201–211`.
-- Se ambas permanecerem vivas, aparecem individualmente no mesmo cartão, por PK. O fecho e o plantio têm guardas próprias. Dano em minutos ou dinheiro [nao verificado]. `app/api/views.py:1013–1020,1133–1155`, `app/chamados/models.py:462–497`, `app/chamados/services/materializacao.py:1592–1637`.
-- Teste faltante. Dois chamados compatíveis do mesmo dia D, A mais recente e livre, B ocupado por pergunta pendente de `intervalo_saida` em outra disputa. O par esperado é `(A, D)`. `app/chamados/models.py:120`, `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:131–165`.
-
-## 23/12 08:39 · sessao c780f03ab5a8 · - · - · origem=Ronald (tmux)
-
-Cadastro verificado na cópia, com roteiro e referências encaminhados ao agente principal. A origem e a data de criação de tipos copiados permanecem [nao verificado]. `app/escala/services/cadastro_tipo.py:391-413`
-
-## 23/12 08:39 · sessao c91af789d9d2 · - · - · origem=Ronald (tmux)
-
-- **Batida pelo app:** nenhuma trava de Empresa ou Colaborador é obrigatória na derivação. `registrar_batida` usa apenas um contexto local, e o reconciliador roda sincronamente no `post_save`. `app/api/views.py:392-394,659-673`; `app/ponto/registro_batida.py:29-38,229-232`; `app/ponto/signals.py:245-254`.
-- O cartório anterior pode travar Empresa → Colaborador, mas libera ambas ao sair da transação da lavra em autocommit. Com transação externa, permanecem até seu commit. `app/ponto/services/cartorio.py:1072-1100,2442-2447,2507-2532`.
-- **Fecho:** o callback de reatamento roda após o commit que encerrou o filho, portanto sem as travas desse encerramento. `app/chamados/signals.py:383-403`.
-- **Isolamento:** PostgreSQL conforme configuração, sem isolamento explicitamente configurado. READ COMMITTED é o padrão esperado. Isolamento efetivo em produção [nao verificado]. `app/config/settings/prod.py:9-18`; `app/config/settings/saas.py:83-92`.
-
-## 23/12 08:38 · sessao e7836f1f88ca · REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar | onde: app/folha/export.py:388
-
-### Roteiro
-
-A geração atual utiliza o fechamento em memória, passa pela classificação e monta o TXT. Outubro ainda aplica a regra de feriado pelo vínculo do fim da janela. Novembro introduz a classificação mensal por fatia. `app/folha/views.py:203-210,254-260`; `app/folha/export.py:383-397,1192-1197`.
-
-```python
-import logging
-from datetime import timedelta
-from decimal import Decimal
-from collections import defaultdict
-
-from django.db import connection
-from django.utils import timezone
-from colaboradores.models import Colaborador
-from colaboradores.services.cadastro import codigo_dominio_e_numerico
-from escala.alimentacao import (
-    celulas_do_periodo, escalas_do_periodo,
-    vinculo_cobre_a_data, vinculo_do_dia,
-)
-from ponto.models import FechamentoMensal
-from ponto.janelas import janela_fechamento
-from ponto.services.fechamento import recalcular_fechamento_mes
-from folha.export import (
-    competencia_entregue, hash_do_txt, partes_da_linha,
-    validar_layout_dominio, montar_linhas_export, classificar_export,
-    eventos_do_fechamento, montar_linha_10, montar_bloco_falta,
-    datas_falta, codigo_no_sistema_dominio, STATUS_NO_TXT,
-    _rubricas_map,
-)
-from folha.services.vigia_txt import _desmontar
-from folha.porta_export import estado_da_porta
-
-
-def codigo_interno(codigo):
-    # app/folha/export.py:843; app/colaboradores/services/cadastro.py:53
-    codigo = (codigo or "").strip()
-    if not codigo_dominio_e_numerico(codigo) or len(codigo) > 10:
-        return None
-    return codigo.zfill(10)
-
-
-def perfil(linhas, codigo, mes):
-    # app/folha/export.py:224-255,266-307
-    # app/folha/services/vigia_txt.py:53-95
-    if validar_layout_dominio(linhas):
-        raise ValueError("layout")
-    for linha in linhas:
-        p = partes_da_linha(linha)
-        if p is None:
-            raise ValueError("registro")
-        if p["reg"] == "10" and p["competencia"] != f"2026{mes:02d}":
-            raise ValueError("competencia")
-
-    valores, datas, desconhecidas, sem_dono = _desmontar(linhas)
-    if desconhecidas or sem_dono:
-        raise ValueError("desmontagem")
-
-    return {
-        rub: (valor, tuple(sorted(datas.get((mat, rub), ()))))
-        for (mat, rub), valor in valores.items()
-        if mat == codigo
-    }
-
-
-def vinculos(c, ini, fim):
-    # app/escala/alimentacao.py:165-188,213-224,281-298
-    celulas = celulas_do_periodo([c.pk], ini, fim)
-    escalas = escalas_do_periodo(
-        c.pk, ini, fim,
-        mais=[cel.escala_geradora_id for cel in celulas.values()],
-    )
-    cobertos = set()
-    sobrepostos = []
-
-    dia = ini
-    while dia <= fim:
-        candidatos = [e for e in escalas if vinculo_cobre_a_data(e, dia)]
-        cobertos.update(e.pk for e in candidatos)
-        if len(candidatos) > 1:
-            dono = vinculo_do_dia(c.pk, dia, escalas, celulas)
-            sobrepostos.append((
-                dia, sorted(e.pk for e in candidatos),
-                dono.pk if dono else None,
-            ))
-        dia += timedelta(days=1)
-
-    for e in sorted(escalas, key=lambda e: e.pk):
-        print(
-            "VINCULO", e.pk, e.data_inicio, e.data_fim,
-            "ativa=", e.ativa,
-            "ciclo=", e.tipo_escala.tipo_ciclo,
-            "cobre_janela=", e.pk in cobertos,
-        )
-
-    for dia, candidatos, dono in sobrepostos:
-        print("SOBREPOSICAO", dia, candidatos, "vale=", dono)
-
-    print("DIAS_SOBREPOSTOS", len(sobrepostos))
-
-
-def potencial(mensal, codigo, mapa, incluir_faltas):
-    # Leitura dos campos mensais antes da supressao do emissor.
-    # app/folha/export.py:34-45,419-475,1156-1163
-    empresa = mensal.colaborador.empresa
-    sistema = codigo_no_sistema_dominio(empresa)
-    comp = f"{mensal.ano:04d}{mensal.mes:02d}"
-    linhas = []
-
-    for evento, valor in eventos_do_fechamento(mensal):
-        if not valor:
-            continue
-        rub = mapa.get(evento)
-        if rub is None:
-            raise LookupError("rubrica sem cadastro")
-        linhas.append(montar_linha_10(
-            codigo, comp, rub.codigo_fopag.zfill(4),
-            rub.tipo, valor, sistema,
-        ))
-
-    # As datas de falta sao lidas das decisoes da janela.
-    # app/folha/export.py:169-185,215-221
-    if incluir_faltas:
-        faltas = datas_falta(
-            mensal.colaborador, empresa, mensal.mes, mensal.ano,
-        )
-        if faltas:
-            rub = mapa["falta_diurna"]
-            linhas.extend(montar_bloco_falta(
-                codigo, comp, faltas, sistema,
-                rub.codigo_fopag, rub.tipo,
-            ))
-
-    return perfil(linhas, codigo, mensal.mes)
-
-
-def diferente(a, b):
-    return {
-        rub for rub in a.keys() | b.keys()
-        if a.get(rub) != b.get(rub)
-    }
-
-
-def lista(rubricas):
-    return ",".join(sorted(rubricas)) or "0"
-
-
-def formato(dados, rub, tipo):
-    if dados is None:
-        return "[nao verificado]"
-    if rub not in dados:
-        return "0 (sem linha)"
-    valor, datas = dados[rub]
-    if tipo == "horas":
-        return f"{Decimal(valor) / 100:.2f}h"
-    if tipo == "dias":
-        return f"{valor}d datas={','.join(datas) or '-'}"
-    raise ValueError("unidade")
-
-
-def rodar(mes):
-    comp = f"{mes:02d}/2026"
-    entregue = "[nao verificado]"
-
-    try:
-        c = Colaborador.objects.select_related("empresa").get(pk=859)
-        empresa = c.empresa
-        agora = timezone.now()
-
-        # app/folha/export.py:670-708; app/folha/models.py:75-86
-        reg = competencia_entregue(empresa.pk, mes, 2026, registro=True)
-        entregue = "sim" if reg is not None else "nao"
-        print("COMP", comp, "empresa=", empresa.pk,
-              "regime=", empresa.regime_trabalhista,
-              "entregue=", entregue,
-              "data=", reg.gerado_em.isoformat() if reg else "-")
-
-        ini, fim = janela_fechamento(mes, 2026, empresa)
-        print("JANELA", ini, fim)
-        vinculos(c, ini, fim)
-
-        codigo = codigo_interno(c.codigo_dominio)
-        codigos = Colaborador.objects.filter(
-            empresa_id=empresa.pk,
-        ).values_list("codigo_dominio", flat=True)
-
-        if codigo is None or sum(
-            codigo_interno(x) == codigo for x in codigos
-        ) != 1:
-            raise ValueError("identificacao ambigua")
-
-        vigente = None
-        if reg is not None:
-            if hash_do_txt(reg.conteudo) != reg.hash_sha256:
-                raise ValueError("hash")
-            linhas = reg.conteudo.splitlines()
-            if len(linhas) != reg.total_linhas:
-                raise ValueError("quantidade de linhas")
-            vigente = perfil(linhas, codigo, mes)
-            print("LINHAS_COL859_ENTREGUE", bool(vigente))
-
-        mapa = _rubricas_map(empresa)
-        tipos = defaultdict(set)
-        for r in mapa.values():
-            tipos[r.codigo_fopag.zfill(4)].add(r.tipo)
-
-        # app/ponto/models.py:403-432,490
-        gravado = FechamentoMensal.objects.filter(
-            colaborador=c, mes=mes, ano=2026,
-        ).first()
-        pg = None
-        if gravado is None:
-            print("GRAVADO ERRO DoesNotExist")
-        else:
-            pg = potencial(gravado, codigo, mapa, False)
-            print("GRAVADO", "status=", gravado.status,
-                  "falta_h=", gravado.horas_falta,
-                  "dsr_h=", gravado.horas_reflexo_dsr)
-
-        # Caminho real da geracao, incluindo o universo da empresa.
-        # app/folha/views.py:179-210,254-260
-        # app/folha/porta_export.py:1377-1417
-        abertos = dict(FechamentoMensal.objects.filter(
-            colaborador__empresa=empresa, mes=mes, ano=2026,
-            status__in=STATUS_NO_TXT,
-        ).values_list("colaborador_id", "turnos_abertos"))
-
-        print("PORTA_EMPRESA",
-              estado_da_porta(empresa, mes, 2026)["codigo"],
-              "tem_mensais_para_gerar=", bool(abertos))
-
-        fechs = list(recalcular_fechamento_mes(
-            mes, 2026, empresa_id=empresa.pk,
-            somente_leitura=True, retornar_objeto=True,
-            lavrar_dias_pagos=False, propagar_falha=True,
-            agora=agora,
-        ).values())
-
-        itens = classificar_export(
-            empresa, mes, 2026, fechamentos=fechs,
-            abertos_gravados=abertos,
-        )
-        item = next(
-            (i for i in itens if i["colaborador_id"] == c.pk), None,
-        )
-        print("CLASSIFICACAO_HOJE",
-              item["status"] if item else "fora_universo",
-              item["motivo"] if item else "-")
-
-        linhas, _ = montar_linhas_export(
-            empresa, mes, 2026, itens=itens, fechamentos=fechs,
-        )
-        hoje = perfil(linhas, codigo, mes)
-
-        # Escritor canonico em leitura, passando por apurar_por_fatia.
-        # app/ponto/services/fechamento.py:654-679,1007-1011,1389-1395
-        devido = recalcular_fechamento_mes(
-            mes, 2026, empresa_id=empresa.pk,
-            colaborador_ids=[c.pk], somente_leitura=True,
-            retornar_objeto=True, calcular_devido=True,
-            lavrar_dias_pagos=False, propagar_falha=True,
-            agora=agora,
-        ).get(c.pk)
-
-        if devido is None:
-            raise LookupError("sem apuracao por fatia")
-
-        pf = potencial(devido, codigo, mapa, True)
-        print("FATIA", "falta_h=", devido.horas_falta,
-              "dsr_h=", devido.horas_reflexo_dsr)
-
-        # Braco B do roteiro de 17/12, pela porta real do TXT.
-        # app/folha/export.py:804-859
-        linhas_b, _ = montar_linhas_export(
-            empresa, mes, 2026, fechamentos=[devido],
-        )
-        txt_b = perfil(linhas_b, codigo, mes)
-
-        rubricas = (
-            set(vigente or {}) | set(pg or {}) |
-            set(hoje) | set(pf) | set(txt_b)
-        )
-
-        rub_falta = mapa.get("falta_diurna")
-        cod_falta = rub_falta.codigo_fopag.zfill(4) if rub_falta else None
-
-        print("RUBRICA | ENTREGUE | GRAVADO | HOJE | FATIA(apurado / TXT_B)")
-        for rub in sorted(rubricas):
-            if len(tipos[rub]) != 1:
-                raise ValueError("unidade desconhecida ou ambigua")
-            tipo = next(iter(tipos[rub]))
-
-            g = formato(pg, rub, tipo)
-            if rub == cod_falta and gravado is not None:
-                g = f"{gravado.horas_falta}h (datas [nao verificado])"
-
-            print(
-                rub, "|", formato(vigente, rub, tipo),
-                "|", g,
-                "|", formato(hoje, rub, tipo),
-                "|", formato(pf, rub, tipo),
-                "/", formato(txt_b, rub, tipo),
-            )
-
-        referencia = vigente if reg is not None else hoje
-        print("REFERENCIA", "entregue" if reg is not None else "hoje")
-        print("DIF_X_FATIA_APURADA", lista(diferente(referencia, pf)))
-        print("DIF_X_TXT_B", lista(diferente(referencia, txt_b)))
-
-        dif = diferente(referencia, pf) | diferente(referencia, txt_b)
-        print(f"RESUMO col859 comp={comp} entregue={entregue} "
-              f"rubricas_diferentes={lista(dif)}")
-
-    except Exception as exc:
-        classe = type(exc).__name__
-        print("ERRO", classe)
-        print(f"RESUMO col859 comp={comp} entregue={entregue} "
-              f"rubricas_diferentes=ERRO {classe}")
-
-
-# bin/sonda_leitura.sh:225-241
-# Evita mensagens internas com identificacao nominal.
-logging.disable(logging.CRITICAL)
-try:
-    if connection.schema_name != "juliani":
-        raise RuntimeError("tenant")
-    for mes in (10, 11):
-        rodar(mes)
-except Exception as exc:
-    print("ERRO", type(exc).__name__)
-finally:
-    print("FIM")
-```
-
-### Competência paga fora do sistema
-
-O CORTE-LU2-06-PAGA declara que **outubro de 2026 das empresas 2, 3 e 4 foi pago fora do sistema**. A pertinência de col859 depende do `empresa` impresso pela sonda. `app/docs/CORTES.md:706`.
-
-### Qual coluna vale pela regra
-
-A referência de cálculo é a **apuração por fatia**, aplicando o regime CLT/CCT cadastrado e o vínculo que responde por cada dia, conforme L-034, L-035 e L-110. Na sobreposição, vale a geradora da célula dentro da sua vigência. Sem geradora, aplica-se a precedência existente dos vínculos elegíveis. `app/docs/LEIS.md:84-85,138`; `app/escala/alimentacao.py:281-298`; `app/ponto/services/fechamento.py:977-1011`.
-
-A coluna FATIA mostra também o TXT B para expor eventual diferença introduzida pelo emissor histórico. Em outubro, até esse TXT pode suprimir feriado pelo ciclo do fim da janela. A rubrica juridicamente devida no caso concreto depende dos fatos e da régua aplicável. `app/folha/export.py:388-397,419-440`; `app/ponto/tests/test_feriado_um_juiz.py:757-776`. Resultado concreto de col859 [nao verificado].
-
-### Desfechos
-
-| Resultado | Decisão |
-|---|---|
-| Sem TXT entregue | Se confirmado abaixo de dez afetados, lista ao DP e encerra. `CLAUDE.md:263-271`. |
-| Empresa 2, 3 ou 4, outubro | Conferir com o pagamento externo pelo DP. `app/docs/CORTES.md:706`; `app/ponto/services/fechamento.py:46-49`. |
-| TXT entregue e concordante com o devido | Sem dinheiro exportado errado e abaixo de dez afetados, lista ao DP e encerra. `CLAUDE.md:268-271`. |
-| TXT entregue com rubrica comprovadamente indevida | A exceção monetária exige prosseguir pelo rito da entrada. Pauta DP com os valores e `!` antes de tocar o gravado exportado ou o vínculo. `CLAUDE.md:193-196,250-253`; `app/docs/LEIS.md:127,160`. |
-| Erro ou comparação inconclusiva | Completar a medida da pergunta (2). `CLAUDE.md:263-269`. |
-
-O anexo x_2 compara duas simulações. A existência de TXT vigente, a alteração efetivamente entregue, a eventual quitação incorreta e os valores de outubro e novembro permanecem [nao verificado].
-
-Roteiro entregue em texto, conforme a restrição de somente leitura. Execução na sombra [nao verificado].
-
-_6765 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6769 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
