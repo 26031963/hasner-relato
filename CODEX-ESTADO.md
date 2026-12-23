@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:15** · publicado em **23/12/2026 08:15** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:19** · publicado em **23/12/2026 08:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:19 · sessao d6f430d0ad49 · ATA-X-TURNO-PAUSA · leitura · origem=Code
+
+RESUMO: achado | decisao: lista | proximo: lista ao DP e encerra | onde: CLAUDE.md:270-273
+
+**1. TRAVA.** A entrada única ainda não pousou. `turnos_de_batidas` e `turnos_do_colab` continuam alimentando diferentemente o pareador. O acusador independe da correção da causa A, mas a equivalência entre os pares da sonda e os recebidos pelo motor segue [nao verificado]. (`app/ponto/turnos.py:1526-1544`, `:1963`, `app/docs/CORTES.md:1216`)
+
+**2. AVAL.** O `!` da ATA continua válido para o acusador, condicionado a 10/10 explicados e dinheiro igual no DIFF. O V3 preserva esse aval específico. (`app/docs/CORTES.md:579`, `:1228`)
+
+O contrato permanece tecnicamente aplicável, com âncoras atualizadas:
+
+- Turnos do juiz: `app/ponto/motor_calculo_v2.py:2791`.
+- Predicado das duas pontas: `app/ponto/motor_calculo_v2.py:2321-2337`.
+- Publicação: `app/ponto/motor_calculo_v2.py:3148`.
+- Transporte e apresentação: `app/ponto/services/cxr_na_lista.py:30-31`, `app/escala/services/cadastro_realidade.py:447-466`.
+
+**3. ENTRADA-DE-OBRA.** A medida de hoje dá:
+
+| Competência aberta | Pessoas | Dias |
+|---|---:|---:|
+| 10/2026 | 5 | 5 |
+| 11/2026 | 7 | 14 |
+| 12/2026 | 5 | 20 |
+| 01/2027 | 2 | 2 |
+
+41 dias abertos, envolvendo entre 15 e 19 pessoas distintas. Número exato de pessoas distintas nas abertas [nao verificado]. Total geral: 19 pessoas, 56 dias ausentes de 94. (`x_4_medida_de_hoje.txt:72-83`)
+
+A sonda demonstra ausência do aviso. Dinheiro ou minutos errados [nao verificado]. O limite de dez pessoas foi superado, mas a pergunta (3) permite resolver pela lista existente. **Lista ao DP e fecha**, pela MENOS-E-MAIS. (`app/docs/PROMPTS.md:4160`, `CLAUDE.md:259-273`, `:179-183`)
+
+**4. LISTA.** ID numérico do colaborador, empresa, competência, dia do turno, pausa real, pausa cadastrada, delta de ida, delta de volta. Destino: DP da empresa, com encaminhamento ao administrador responsável pelo cadastro. (`app/ponto/services/cxr_na_lista.py:84-101`, `app/docs/LEIS.md:124`)
+
+Relação individual completa dos 56 dias [nao verificado].
+
+## 23/12 08:19 · sessao c8117327a1b0 · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar Ruff e teste | onde: app/core/tests/test_selo_performance.py:555
+
+LEI-AKITA: n/a (instrumento)
+
+- Alterada somente a assinatura para `def abertura(params=params):`.
+- Asserções e tetos preservados (linhas 549–579).
+- Sintaxe e `git diff --check` verdes.
+- Mutante: restaurar `def abertura():` reintroduz B023 (linha 555). [nao verificado]
+- Ruff indisponível na cópia. Teste pendente por depender de banco (`app/config/settings/ci.py:8`). [nao verificado]
 
 ## 23/12 08:15 · sessao 15e693f4af2f · O121 · construtor · origem=Code
 
@@ -769,196 +813,4 @@ Sonda B1 entregue ao agente principal, utilizando a janela real, resposta compos
 
 Nenhum arquivo criado, editado ou apagado. Uma janela de leitura excedeu a dieta sem justificativa prévia, `app/chamados/services/validacao.py:511-644`.
 
-## 23/12 07:31 · sessao e2eae5117295 · - · - · origem=Ronald (tmux)
-
-**B1 — bloqueia.** A mesma classe de meia-escrita de x_3 §6, agora possível sem corrida. O TXT vigente é recusado em `app/ponto/services/declarar_dia.py:114-117`, mas a marca ativa bloqueia a célula pelo K9 (`app/ponto/portas/celula.py:354-358`). A declaração aceita os impedimentos e conta `feitos.append(dia)` (`app/ponto/services/declarar_dia.py:182-194`), fechando fio e pergunta (`:235-240`, `app/chamados/services/validacao.py:597-612`). A porta contratava literalmente “As tres partes sao UM ato” (`app/escala/folgas.py:503-509`). A produção alcança essa sequência pelo POST do gestor (`app/chamados/views.py:515-534`). Desfazer a marca não restaura a pergunta nem a célula, e repetir o aceite encontra uma folga pronta (`app/folha/services/competencia_paga.py:155-164`, `app/chamados/services/validacao.py:557-581`). Incidência [nao verificado].
-
-Menor cura em `_recusa_do_dia`, `app/ponto/services/declarar_dia.py:114-117`, consultar K10 na declaração comum, preservando ato humano. RED marca sem TXT e aceite pelo POST recusado integralmente. Mutante restitui K6. Arquivo fora do contrato x_6, portanto exige outra construção autorizada.
-
-**B3 — corrida herdada, ampliada pela K1.** x_3 §6 já documentava leitura anterior à entrega e escrita posterior com a resposta antiga. `_exp` antecede o atomic, e a aquisição condicional de Empresa não o reconfirma (`app/ponto/portas/celula.py:251-300`). Alterar vigência dispara regeneração (`app/escala/signals.py:57-75`), podendo reescrever trabalha, DNA e geradora (`app/ponto/portas/celula.py:354-375`). Edição e reversão têm janelas equivalentes (`:738-760`, `:1393-1416`). Está no saldo expresso K1-6. Marcar sem escritores concorrentes elimina esse intercalamento específico. Fila vazia isoladamente não garante isso. Ocorrências e efeitos financeiros [nao verificado].
-
-Se exigida a cura, antecipar a serialização Empresa → Colaborador à consulta K9 nas três portas e conservar a trava até a escrita. RED concorrente em que marca vence e célula permanece intacta. Mutante mantém `_exp` anterior. Trabalho fora do teto e do escopo escrito, sujeito ao PRINCIPIO (`CLAUDE.md:166-178`).
-
-## 23/12 07:26 · sessao 872ead200c10 · ORDEM-CADASTRO-CELULA · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 5 | proximo: corrigir os quatro bloqueios, medir na sombra e rodar a suite certificada | onde: app/ponto/services/declarar_dia.py:217
-
-## 1. Regra e confronto dos leitores
-
-Pelo CORTE-LU2-06-PAGA, a marca representa pagamento por empresa e competência. Pela GUARDA-10-B, a 10 continua recalculável e a 09 conserva sua proteção. `app/docs/CORTES.md:702`, `app/docs/PROMPTS.md:2967`.
-
-| Leitor | Regra exigida | Resultado encontrado |
-|---|---|---|
-| Cobrança em massa | Excluir paga, identificar motivo e destino DP. | Conforme. `app/chamados/views_cobrar.py:100-128` |
-| Cobrança individual | Mesma exclusão, preservando autorização e throttle. | Conforme. `app/chamados/views_cobrar.py:24-65` |
-| Vigia do fio | Passivo pago pertence ao DP. | Destino correto, rótulo incorreto. `app/chamados/services/vigia_fio.py:827-835` |
-| Tarefa do dia | Veto na extensão automática, preservando as tarefas do colaborador. | Conforme. `app/chamados/services/tarefa_do_dia.py:612-686` |
-| Cartório | Respeitar as fronteiras existentes, agora alimentadas pelo K10/K9. | Conforme no caminho ordinário travado. `app/ponto/services/cartorio.py:1083-1099,1313-1330,1426-1434` |
-| Célula | K9 protege a competência paga ou com holerite próprio publicado. | Proteção incompleta nas escritas e corridas descritas abaixo. `app/ponto/portas/celula.py:251-254,738-760` |
-| Gerador | Incluir marca ativa nas janelas protegidas. | Enumerador conforme, aplicação incompleta. `app/ponto/management/commands/gerar_celulas.py:170-190` |
-| HE | Excluir anterior paga, corrente paga da Central e vetar recusa automática. | Leitura conforme, escrita e desfazimento incompletos. `app/ponto/services/he_pendente_lavrado.py:330-346`, `app/ponto/services/gestao_he.py:477-480`, `app/ponto/portas/he.py:370-410` |
-| Abandono | Vetar somente o alcance adicional. | Conforme, sob trava de Empresa. `app/ponto/management/commands/marcar_abandono_provisorio.py:77-105` |
-| Pautas | Encaminhar ao DP, identificando a fonte verdadeira. | Parcial. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101-151`, `app/chamados/services/fabrica_da_celula.py:270-286` |
-| Marcos | `paga` pelo K10, `exportada` pelo K6, holerite como evidência independente. | Conforme. `app/ponto/services/fechamento.py:1920-1937` |
-
-## 2. BLOQUEIOS
-
-### B1 — Aceite de folga pode gravar cadastro e encerrar o fio sem corrigir a célula
-
-**Produtor real:** validação pelo cartão do chamado. `app/chamados/views.py:515-534`.
-
-A sequência possível, com marca ativa e sem TXT, é a seguinte.
-
-1. A validação comum chama `validar_pergunta` sem `ato_humano=True`. `app/chamados/services/acoes_disputa.py:27-31`.
-2. A guarda de declaração da folga consulta exclusivamente K6 e permite a operação. `app/ponto/services/declarar_dia.py:108-127`.
-3. A porta grava `FolgaDia`. `app/escala/folgas.py:526-536`.
-4. A regeneração consulta K9 e pula a célula paga. `app/ponto/portas/celula.py:251-254,354-358`.
-5. A declaração aceita os impedimentos como informação, fecha o fio e pode retornar sucesso. A validação fecha também a pergunta. `app/ponto/services/declarar_dia.py:179-194,221-240`, `app/chamados/services/validacao.py:597-612`.
-
-**BLOQUEIA.** A marca introduz uma combinação nova de foto cadastrada, célula preservada e pergunta encerrada. A mesma operação precisa decidir integralmente o dia ou recusar integralmente o ato. Valor monetário afetado e quantidade de casos em produção [nao verificado].
-
-### B2 — A recusa automática de HE pode atravessar a marcação
-
-**Produtor real:** consumidor de eventos de célula, executado a cada minuto. `app/config/crons.py:429`, `app/chamados/reconciliador.py:1713-1718`.
-
-A porta automática toma a trava de Empresa somente nas competências integrantes da `GUARDA_COMPETENCIA`. A 10 está fora dessa guarda. `app/ponto/portas/he.py:151-167`, `app/ponto/services/fechamento.py:39-53`.
-
-Na 10, portanto:
-
-- A HE trava o colaborador, consulta K10 e encontra competência aberta. `app/ponto/portas/he.py:370-396`.
-- O admin pode adquirir a trava de Empresa e concluir a marcação. `app/folha/services/competencia_paga.py:128-140`.
-- A HE prossegue e grava `DecisaoHE.NAO`. A trava SHARE utilizada protege `ExportacaoDominio`, enquanto a marca é escrita em outra tabela. `app/ponto/portas/he.py:389-410`.
-
-**BLOQUEIA.** Existe uma ordem de execução em que a decisão automática é gravada depois da marcação concluída. O consumidor já possui a trava de colaborador, portanto a correção deve respeitar a ordem Empresa → Colaborador. Ocorrência efetiva e diferença monetária [nao verificado].
-
-### B3 — A proteção K9 da regeneração pode vencer antes da escrita
-
-**Produtor real:** regeneração disparada pela alteração da vigência do vínculo. `app/escala/signals.py:57-75`.
-
-A porta calcula `_exp` antes do seu bloco transacional. A aquisição posterior de Empresa, quando necessária por cobrança, não reconfirma esse conjunto. `app/ponto/portas/celula.py:251-254,270-300`.
-
-Se a marca for concluída nesse intervalo, a regeneração usa a resposta antiga e pode alterar `trabalha`, DNA e geradora de uma célula agora protegida por K9. `app/ponto/portas/celula.py:354-375`.
-
-A edição e a reversão têm a mesma janela entre consultar a proteção e escrever. `app/ponto/portas/celula.py:738-760,1393-1416`.
-
-**BLOQUEIA.** A nova proteção da competência paga admite escrita posterior à conclusão do cadastro. Colaboradores atingidos em produção [nao verificado].
-
-### B4 — Desfazer a marca pode deixar HE elegível sem evento para decidir
-
-**Produtores reais:** consumidor de eventos e vigia de hora. `app/config/crons.py:402,429`.
-
-Com a marca ativa, o consumidor encontra `MOTIVO_PAGA`, pula a decisão e posteriormente baixa o evento como processado. `app/ponto/services/ponta_pequena.py:58-64,99-102`, `app/chamados/reconciliador.py:1717-1718,1731-1732`.
-
-Ao desfazer, o K10 volta a responder aberta, porém a porta de desfazimento apenas inativa a marca e grava auditoria. `app/folha/services/competencia_paga.py:149-164`.
-
-O vigia considera também eventos já processados como eventos que não morreram. Se o evento anterior nasceu depois do encerramento do dia, dispensa nova emissão. `app/chamados/reconciliador.py:1585-1588`, `app/ponto/services/vigia_de_hora.py:108-125`.
-
-**BLOQUEIA.** O desfazimento pode reabrir a competência sem restaurar a oportunidade de decisão automática já consumida. A recuperação depende de outro evento ou da evolução do horizonte do vigia. Casos reais [nao verificado].
-
-## 3. FILA
-
-1. **F1 — Pagamento externo identificado como exportação.** A fábrica de perguntas passou a encaminhar limbo pago ao DP, mas escreve a pauta com o título `LIMBO EM COMPETENCIA EXPORTADA` e afirma que a competência foi entregue. O vigia também soma a marca em `exportada`. Produtores reais em `app/chamados/services/fabrica_da_celula.py:216-218,250,281-286`, `app/chamados/management/commands/vigiar_fio_morto.py:234-235`.
-
-2. **F2 — Leitores residuais de competência aberta.** A11, previsto cego e esmeril continuam tratando a marca externa como competência aberta. A foto E4B usa K10 no alcance diário e K6 no mensal. São respostas divergentes na medida, sem efeito financeiro incorreto demonstrado. `app/escala/services/cadastro_realidade.py:679-688`, `app/escala/services/previsto_cego.py:141-149`, `app/ponto/services/esmeril_espelho.py:38-54`, `app/chamados/services/foto_e4b.py:240-256`.
-
-3. **F3 — Diferença devido × pago externo da 10 sem demonstração de destino.** O comando existente de comparação exclui precisamente a competência marcada sem TXT. O corte exige a lista ao DP. A existência de outro produtor dessa lista e dos valores efetivamente pagos fora [nao verificado]. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:114-137`, `app/docs/PROMPTS.md:2967`.
-
-4. **F4 — Autorização do K10 pendente de registro literal em CORTES.** O juiz está registrado e autorizado em PROMPTS. A frase literal está ausente de CORTES na cópia consultada, enquanto o selo a procura naquele arquivo. `app/core/juizes.py:364-365`, `app/docs/PROMPTS.md:2328`, `bin/tests/test_juiz_novo_tem_corte.sh:37-44`.
-
-5. **F5 — Cobrança concorrente com marcação.** A seleção consulta K10, mas o push posterior utiliza o conjunto anteriormente calculado, sem reconferência. Uma marca concluída nesse intervalo pode deixar passar cobrança. `app/chamados/views_cobrar.py:36-63,98-146`. Ocorrência em produção [nao verificado].
-
-## 4. Competência sem marca
-
-Encontrei as seguintes diferenças deliberadas na volta, mesmo sem marca ativa.
-
-| Caso | Antes → depois | Avaliação |
-|---|---|---|
-| TXT vigente, cobrança individual | Podia cobrar → exclui. | Exigido pelo portão comum. `app/chamados/views_cobrar.py:34-41` |
-| TXT vigente sem holerite | `paga=False` → `paga=True`. | Exigido pelo novo marco. `app/ponto/services/fechamento.py:1926-1937` |
-| Holerite publicado sem TXT | `paga=True` → `paga=False`, K9 continua protegido. | Exigido pela distinção das autoridades. `app/folha/export.py:733-744` |
-| Corrente exportada, C11 | Reata passa a excluir, lista administrativa permanece incluindo. | Conforme. `app/escala/services/cadastro_realidade.py:644-650,1122-1123` |
-| Pauta de folga exportada | Identificação por nome passa a conter PK. | Conforme. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:121-127` |
-
-No estado estável, o K6 conserva a eleição pelo maior `(gerado_em, pk)` e exclui o último TXT invalidado. K10 individual e em lote delegam a mesma resposta ao K6. `app/folha/models.py:233-265`, `app/folha/export.py:694-708`, `app/folha/services/competencia_paga.py:30-44,65-90`.
-
-Equivalência integral de respostas na frota sem marca [nao verificado].
-
-## 5. Competência marcada sem TXT — escritores e batida de chão
-
-- A marca e seu desfazimento escrevem o cadastro e a auditoria estrita. `app/folha/services/competencia_paga.py:128-163`.
-- A tela e o histórico de exportação continuam dependendo do registro real do TXT. O gerador de TXT usa a própria porta de registro de exportação. `app/folha/views.py:298-302,382-383`.
-- A batida de chão segue pelo chokepoint com `autoridade_humana=False`, ficando fora da guarda F6 e chegando ao `create`. `app/ponto/services/triagem_batida.py:713-727`, `app/ponto/registro_batida.py:204-237`.
-- O gerador geral ainda admite criar célula ausente ou enriquecer DNA nulo no passado. Esses ramos preexistentes não consultam K9. A existência de dias nesses estados nas competências a cadastrar [nao verificado]. `app/ponto/portas/celula.py:1518-1534`.
-
-A afirmação falsa de entrega encontrada na Pauta DP e os escritores problemáticos estão enumerados em F1 e B1–B4.
-
-## 6. Censo dos leitores diretos que permanecem no K6
-
-Considerando marca ativa e ausência de TXT:
-
-| Sítio | Consequência |
-|---|---|
-| `app/folha/export.py:771,1123` | Sem TXT vigente para comparação ou matrículas efetivamente entregues. Correto. |
-| `app/folha/views.py:383` | Sem registro de exportação. Correto. |
-| `app/folha/services/ranking_he.py:89-91` | Ranking permanece parcial. Leitura de lavra. |
-| `app/ponto/services/fechamento.py:1664,1770,2349,2446` | Mantém os caminhos de aprovação, restauração, recálculo e efeito mensal aplicáveis à competência sem TXT. |
-| `app/ponto/services/veredito_celula.py:292,586,661` | Conserva tratamento específico dos atos humanos que atingem TXT. |
-| `app/ponto/services/justificativa.py:341` | Sem relavra especial vinculada ao TXT na saída. |
-| `app/ponto/services/flip_batida.py:103-108` | Sem relavra especial por entrega. |
-| `app/ponto/services/declarar_dia.py:116` | Permite declaração comum de folga. **B1.** |
-| `app/escala/folgas.py:460` | Permite alcance automático posterior, sujeito à guarda K9 da regeneração. |
-| `app/escala/folgas.py:863,890-900` | Foto futura pode ser sincronizada; regeneração continua sujeita a K9. Efeito em competências autorizadas [nao verificado]. |
-| `app/escala/folgas.py:957,1044-1063` | DIFF sem TXT e recálculo on-line. |
-| `app/ponto/services/par_relampago_na_lista.py:202-208` | Marca não configura entrega. Preserva a fronteira específica do TXT. |
-| `app/chamados/services/materializacao.py:885,1746` | Preserva BUG-PAR e condição específica de dispensa de F6. |
-| `app/chamados/services/passivo_validado.py:144,443-449` | Usa caminho de plantio sem exportação. |
-| `app/chamados/management/commands/backfill_decisoes_pergunta.py:505,532` | Marca não entra na classificação de exportação. |
-| `app/chamados/management/commands/medir_passivo_slot_celula.py:130` | Sem registro TXT para medir seu hash. |
-| `app/chamados/services/foto_e4b.py:256` | Alcance mensal continua K6, embora o alcance diário tenha migrado. **F2.** |
-| `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:35-45` | Mantém a fronteira TXT do selo. |
-| `app/escala/services/cadastro_realidade.py:681`, `app/escala/services/previsto_cego.py:143`, `app/ponto/services/esmeril_espelho.py:50` | Continuam incluindo a marcada no universo aberto. **F2.** |
-| `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:114-119` | Exclui a marcada da pauta comparativa. **F3.** |
-
-A migração indiscriminada desses K6 quebraria a distinção exigida pela GUARDA-10-B e pelo BUG-PAR. `app/docs/PROMPTS.md:2967`, `app/chamados/services/materializacao.py:872-885`.
-
-## 7. Corrida e guarda financeira
-
-| Operação | Resultado |
-|---|---|
-| Marcar × desfazer | Ambas serializam pela mesma Empresa. Desfazimento relê o registro indicado. `app/folha/services/competencia_paga.py:128-133,149-159` |
-| Marcar × cartório | Caminho ordinário do cartório toma Empresa antes do colaborador. O ramo de ordem inversa admite lavra ordinária sob trava do colaborador. `app/ponto/services/cartorio.py:1063-1099,2453-2475` |
-| Marcar × HE automática | Falta serialização na 10. **B2.** `app/ponto/portas/he.py:151-167,370-410` |
-| Marcar × nascimento de TXT pela tela | Ambos tomam a trava de Empresa antes da escrita. `app/folha/views.py:125-127,162-164,298-301`, `app/folha/services/competencia_paga.py:128` |
-| Desfazer durante consumo de evento | Retorno do predicado é reversível. O efeito da baixa do evento exige correção. **B4.** `app/folha/services/competencia_paga.py:149-164`, `app/chamados/reconciliador.py:1731-1732` |
-
-**09:** a guarda ainda exige exportação vigente. Uma marca isolada não satisfaz `marcos['exportada']`. A escrita do mensal reconfirma a guarda. `app/ponto/services/fechamento.py:39-53,1902,1926,1959-1963,1124-1148`.
-
-**10:** permanece fora da guarda, inclusive quando marcada. O recálculo continua permitido. `app/ponto/services/fechamento.py:46-53,1959-1963`.
-
-Integridade efetiva do gravado e hashes da 09 [nao verificado].
-
-## 8. Migration 0014 e admin
-
-**Migration**
-
-- A volta para 0013 preserva fisicamente a tabela e o histórico. A reaplicação confere colunas, índice único parcial e três chaves estrangeiras. `app/folha/migrations/0014_competenciapagaforadosistema.py:10-49`.
-- A unicidade ativa é garantida no banco por `(empresa, mes, ano)` condicionado a `ativo=True`. `app/folha/migrations/0014_competenciapagaforadosistema.py:88-92`.
-- A operação cria tabela nova, com referências à Empresa e ao usuário. Bloqueios efetivos das tabelas referenciadas e duração em produção [nao verificado]. `app/folha/migrations/0014_competenciapagaforadosistema.py:59-83`.
-
-**Admin**
-
-- Inclusão e alteração ficam sob as permissões do ModelAdmin. A alteração exige marca ativa. `app/folha/admin.py:12-14,34-35`.
-- O motivo é obrigatório no formulário e validado novamente pelo serviço. `app/folha/admin.py:8-9,49-54`, `app/folha/services/competencia_paga.py:124-127,146-148`.
-- Exclusão pela tela é recusada. Empresa, mês, ano, autoria e demais campos históricos ficam somente para leitura na alteração. `app/folha/admin.py:19-38`.
-- Um admin com permissão global de alteração pode desfazer marca criada por outro responsável. A autorização específica por empresa ou autoria [nao verificado]. `app/folha/admin.py:27-35,49-56`.
-- Ambos os atos efetivos têm autoria, motivo, antes/depois e auditoria estrita no mesmo atomic. `app/folha/services/competencia_paga.py:128-164`.
-
-## 9. Próximo
-
-Corrigir B1–B4. Na medida da sombra, verificar os conjuntos antes, depois e após desfazer, incluindo a diferença contra os 1.134 chamados e 620 colaboradores e a integridade da 09. `app/docs/CORTES.md:702`.
-
-A sombra e a suíte certificada permanecem pendentes, conforme o dado fornecido. Ocorrências e magnitudes dos quatro bloqueios em produção [nao verificado]. [nao verificado]
-
-Revisão exclusivamente por leitura. O hash Git da cópia [nao verificado], pois o diretório fornecido não contém metadados Git acessíveis. Nenhum arquivo criado, alterado ou apagado.
-
-_6729 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6731 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
