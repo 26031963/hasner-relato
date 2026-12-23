@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 07:08** · publicado em **23/12/2026 07:08** (UTC-3)
+> Ultima resposta processada: **23/12/2026 07:09** · publicado em **23/12/2026 07:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 07:09 · sessao 4bf78c9c7a89 · - · - · origem=Ronald (tmux)
+
+**DIA/REABERTURA — conferência concluída.**
+
+- **B3:** a natureza efetiva já vem da grade compartilhada. A folga válida prevalece sobre `CelulaDia.trabalha=True`, conforme `app/escala/utils.py:1228-1253` e `app/escala/tests/test_grade_folga_de_calendario_e_do_vinculo.py:52-94`. Falta incorporar essa resposta à oferta e à execução da nova ação.
+- **B4:** existe mapa por PK com as órfãs e exclusão das retratadas. A lista atualmente exibida ainda deriva dos turnos. `app/ponto/turnos.py:2997-3068`, `app/colaboradores/services/calendario.py:533-536`.
+- **Atomicidade:** o Resolver humano já dispõe de trava da Empresa, releitura do colaborador, guardas e rollback. Deve-se aproveitar essa entrada. `app/ponto/services/veredito_celula.py:514-532,610-673`.
+- **Geometria:** o juiz já recebe histórico em memória, e o julgamento de salvamento identifica outras PKs reassociadas e assinaturas alteradas. Falta provar a preservação dos dias vizinhos pelo conjunto de flips. `app/ponto/turnos.py:3154-3246,3260-3307`.
+- **B5:** um lote com apenas uma data atualmente recebe `ato_humano=True`. A ação nova precisa distinguir explicitamente POST avulso de coletivo. `app/ponto/views.py:3590,3634-3636`.
+- **Causas D/E/G/C:** C corrige os consumidores do mapa financeiro, E corrige guardas e normalizações, G adota o dia publicado pelo juiz no piso de adesão e D mantém três lugares J. Nenhuma implementa a alternância de tipos em folga. `app/ponto/services/credito_parcial.py:72-83`, `app/ponto/services/dia_pago.py:108-145`, `app/ponto/services/cartorio.py:1436-1440`, `app/ponto/tests/test_contract_no_batida_date.py:321-341`.
+
+A quantidade de ocorrências da medida que essas entregas efetivamente resolveriam está [nao verificado]. A ação de folga permanece necessária, conforme `app/ponto/services/veredito_celula.py:388-414` e `app/docs/BACKLOG.md:1165`.
+
+Encaminhei ao agente principal as referências completas, escritores, leitores e ajustes dos casos RED.
+
+## 23/12 07:09 · sessao a73dae0f70fd · - · - · origem=Ronald (tmux)
+
+- K10 e tripla da competência existem. K10 responde TXT vigente ou marca externa ativa, com fonte distinta. A tripla vem do fim da janela da empresa. Marcar e desfazer adquirem a trava Empresa e fazem auditoria estrita. `app/folha/services/competencia_paga.py:23-52,120-163`.
+- K9 mudou para K10 mais holerite publicado da própria pessoa. A composição da REABERTURA permite TXT vigente fora das guardas e não possui veto explícito para pagamento externo. `app/folha/export.py:711-742`, `app/ponto/services/fechamento.py:2043-2110`.
+- B1 parcialmente resolvido. Resolver avulso e declaração avulsa adquirem Empresa antes do Colaborador e releem a empresa. A declaração legada pode receber Colaborador já travado e pular Empresa. `app/ponto/services/veredito_celula.py:515-528`, `app/ponto/services/declarar_dia.py:197-219`, `app/chamados/services/validacao.py:589-597`.
+- B2 permanece aberto. Aprovação coletiva atualiza diretamente, aprovação individual usa K6 antes do atomic e atualização condicional, tranca usa `get_or_create` sem trava Empresa. `app/ponto/services/fechamento.py:1646-1685,1784-1818`. Trancar/publicar holerite durante ato administrativo já é saldo da O121-F2. `app/docs/BACKLOG.md:1415`.
+- `pautas.services.escrever` permanece escritor único e atômico, sem deduplicação própria. Reutilizar o padrão de cabeça por âncora e marcador sob trava do Colaborador. Recusa encaminhada deve retornar normalmente para preservar o commit da Pauta. `app/pautas/services.py:175-212`, `app/chamados/services/fabrica_da_celula.py:253-287`.
+- Rabo financeiro síncrono existe, mas o Resolver atual só o aciona explicitamente para TXT entregue. Na competência aberta, a correção deve consumir a entrada síncrona existente para cumprir a atomicidade contratada. `app/ponto/services/veredito_celula.py:636-677`, `app/ponto/services/fechamento.py:2318-2381`.
+- O corte posterior de 21/12 autoriza o ato individual em competência com TXT vigente não trancada, fora da guarda e sem holerite pessoal publicado. A recusa absoluta de exportada do contrato antigo não representa a regra geral atual. O recorte específico solicitado pelo usuário preserva a exportada. `app/docs/CORTES.md:989-998`, `app/docs/LEIS.md:160-161`.
 
 ## 23/12 07:08 · sessao c4a26e2e73c0 · - · - · origem=Ronald (tmux)
 
@@ -1885,281 +1910,4 @@ O parent recebeu a estratégia da sonda com sentinela na autorização, interrom
 - Universo potencial atual mensurável por `colaboradores_em_operacao().select_related('empresa')`, mesma consulta da tela, agrupando pela competência de `janela_atual(hoje, c.empresa)[1]`. Casos reais, pessoas atingidas e dias dependem do filtro local, visibilidade e momento do refresh [nao verificado]. `app/colaboradores/views.py:2806,2992`, `app/colaboradores/queries.py:50–65`, `app/ponto/janelas.py:72–75`, `app/static/js/live-cell.js:29–32,58–63`.
 - Saída na lista existente, saldo registrado na ESMERIL. Correção proposta restrita à apresentação e teto de uma volta UI. `app/docs/BACKLOG.md:1066`, `app/templates/colaboradores/partials/painel_situacional.html:114–122`.
 
-## 23/12 05:32 · sessao 4b6a01add1bf · ORDEM-CADASTRO-CELULA · leitura · origem=Code
-
-RESUMO: achado | proximo: construtor | onde: app/chamados/models.py:416
-
-# BRIEF FINAL — ORDEM-CADASTRO-CELULA, fatia 3, K1
-
-**DECIDIDO PELA LEI L-001, L-007 e pelo CORTE-LU2-06-PAGA: reduzir a m11 ao cadastro da competência paga fora do sistema, completar seus consumidores e certificar o resultado.** `app/docs/LEIS.md:59,65`, `app/docs/CORTES.md:702`.
-
-**Teto: uma construção e um verificador.** A m11 encerrou sem pouso, e K1 recebeu as três pendências do verificador. `app/docs/RELATO.md:2115`, `app/docs/BACKLOG.md:2231`.
-
-## 1. Reaproveitamento da m11 — MENOS-E-MAIS
-
-**Reaproveitar a m11 inteira seria incorreto.** A cópia contém trabalho aproveitável, mas também mecanismos dispensáveis para o corte atual. `CLAUDE.md:179-184,255-283`.
-
-### Aproveitar
-
-| Componente | Onde |
-|---|---|
-| Cadastro por empresa, mês e ano, com unicidade da marca ativa | `app/folha/models.py:77-104` |
-| Tela administrativa de marcação e desfazimento | `app/folha/admin.py:8-56` |
-| Escritor único, transação por empresa e auditoria estrita | `app/folha/services/competencia_paga.py:101-145` |
-| K10 individual e em lote, delegando a entrega ao K6 | `app/folha/services/competencia_paga.py:23-70` |
-| K9 reconhecendo pagamento externo | `app/folha/export.py:711-742` |
-| Cadastro declarado na família de escritores | `app/core/portas.py:78,512` |
-| Migration com unicidade e preservação do histórico | `app/folha/migrations/0014_competenciapagaforadosistema.py:7-95` |
-
-### Retirar do recorte
-
-- `carregar_competencias_pagas.py`, manifesto JSON, `--apply`, `--reverter`, UUID `carga_id` e testes exclusivos da carga. O corte manda cadastrar e desfazer pela tela, **nada por shell**. `app/docs/CORTES.md:702`, `app/folha/management/commands/carregar_competencias_pagas.py:59-159`, `app/folha/models.py:90`.
-- A inscrição desse comando em `FORA_DE_PIPELINE`. A retirada pertence à sessão. `app/config/crons.py:825-831`, `CLAUDE.md:331-333`.
-- A normalização geral de `apesar_da_lavra` e as alterações nos comandos de retificação que tratam desse outro problema. `app/ponto/portas/celula.py:140,175,735,956,1395`, `app/ponto/portas/regen_exportada.py:95`, `app/ponto/management/commands/aplicar_col900.py:149`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:62`.
-- A releitura instrumental da empresa na geração do TXT e a ampliação de otimizações de vigência para leitores alheios ao K1. Conservar somente a alimentação necessária ao K10 em lote, com a eleição já estabelecida pelo K6. `app/folha/views.py:164`, `app/folha/haiku_export.py:69`, `app/folha/services/vigia_txt.py:215,300`, `app/folha/models.py:234-264`.
-- A ampliação das travas do publicador, fechamento, reata e regeneração. A ocorrência efetiva que justificaria essa construção permanece [nao verificado]. `app/docs/BACKLOG.md:2231`, `app/docs/RELATO.md:187`.
-
-A cobertura histórica continua devida para competências anteriores a 09/2026 de todas as empresas, além da 10/2026 das empresas 2, 3 e 4. O ato de cadastro será pela tela. A primeira competência histórica existente no acervo [nao verificado]. `app/docs/PROMPTS.md:2416`, `app/docs/BACKLOG.md:2566`, `app/docs/CORTES.md:702`.
-
-### Falta
-
-- Completar o portão da espinha e da cobrança, inclusive o destino dos chamados.
-- Ligar o marco `paga` ao K10.
-- Eliminar as consultas duplicadas do C11 e do F1.
-- Registrar formalmente o K10.
-- Refazer o RED comportamental e a medida exigida pelo corte.
-
-`app/chamados/models.py:416`, `app/chamados/services/fio.py:1143,1740`, `app/chamados/views_cobrar.py:109-115`, `app/ponto/services/fechamento.py:1926-1928`, `app/escala/services/cadastro_realidade.py:647`, `app/ponto/management/commands/materializar_turnos.py:38-44`, `app/docs/RELATO.md:2115`.
-
-## 2. Portão LU2-06 — censo da cobrança
-
-| Sítio | Estado da cópia e construção exigida |
-|---|---|
-| `app/chamados/models.py:401-424` | `_vivas_entre` ainda consulta K6. Deve reconhecer K10 ao decidir se uma pergunta viva segura o fechamento do chamado. |
-| `app/chamados/services/fio.py:1141-1154` | A costura ainda distingue competência aberta pelo K6. Migrar a fronteira para K10. |
-| `app/chamados/services/fio.py:1730-1740` | O veto de competência ainda compõe janela + K6. Migrar a pergunta de pagamento, preservando o retorno `None` por data desconhecida. |
-| `app/chamados/services/vigia_fio.py:839-861` | A composição compartilhada ainda chama exclusivamente `competencia_entregue`. É a origem comum da lacuna da espinha. |
-| `app/chamados/services/cobranca_folha.py:39-72` | **Já lê K10.** Distingue `exportada`, `paga_fora` e `sem_data`, com cache por tripla. |
-| `app/chamados/views_cobrar.py:24-57` | A cobrança individual envia push e grava ocorrência sem consultar a competência paga. Deve consumir a regra comum. |
-| `app/chamados/views_cobrar.py:61-139` | Prévia e envio em massa já usam `muda_a_folha`. Falta expor `paga_fora` nos retornos e informar o destino. |
-| `app/chamados/services/verbos.py:30-62` | A partição dos verbos independe do pagamento. A seleção efetivamente cobrável deve consultar a regra comum, preservando os demais verbos. |
-| `app/templates/chamados/painel_gestao.html:64-74` | Exibir na prévia o motivo e o destino das exclusões. |
-| `app/chamados/services/tarefa_do_dia.py:612-639` | O ramo automático ainda alimenta as competências exportadas pelo K6. Deve reconhecer a marca externa. |
-| `app/chamados/reconciliador.py:920-943` | A fronteira de encaminhamento ao DP ainda lê a composição de entrega. |
-| `app/chamados/services/fabrica_da_celula.py:225-233,245-246` | O limbo que vai à Pauta DP consulta a mesma composição. |
-| `app/chamados/services/disputa_emissao.py:1224-1231,2150-2151` | As fronteiras automáticas de emissão ainda leem a entrega. Preservar o ramo específico da guarda em `:2138-2147`. |
-| `app/chamados/services/vigia_fio.py:811-835` | A medida do dono precisa distinguir pagamento externo e entrega por TXT. |
-
-### Destino do chamado
-
-O chamado excluído da cobrança deve continuar identificável por PK, colaborador, empresa, competência, dia, origem e motivo da exclusão, com encaminhamento ao DP pela saída que a regra já determina. Para a pergunta ressuscitada, observar o corte posterior RESPOSTAS-1711-1120, inclusive a tarefa de responder que já pertence ao colaborador. `app/chamados/models.py:372-374`, `app/chamados/reconciliador.py:920-924`, `app/docs/PROMPTS.md:2472`, `app/docs/RELATO.md:17335`.
-
-A lista textual ao DP serve ao passivo da competência paga. Preservar os registros e as portas existentes de encaminhamento. A marca não autoriza encerramento indiscriminado, arquivamento ou criação de uma pauta individual por chamado. `app/docs/CORTES.md:719`, `app/docs/LEIS.md:124,127`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:131-144`.
-
-Preservar também a distinção entre sem data, aberta e paga. O vigia e as fronteiras da espinha já possuem tratamentos particulares para `None`. `app/chamados/services/vigia_fio.py:839-861`, `app/chamados/models.py:416`, `app/chamados/services/fio.py:1738-1740`.
-
-## 3. Invariantes financeiras
-
-| Invariante | Prova por leitura |
-|---|---|
-| A marca preserva o gravado | `marcar` e `desfazer` escrevem o cadastro e sua auditoria. `app/folha/services/competencia_paga.py:101-145`. |
-| Guarda da 09 | `GUARDA_COMPETENCIA` contém a 09/2026 e a proteção depende da exportação vigente. `app/ponto/services/fechamento.py:39-55,1945-1957`. |
-| Recálculo protegido | A guarda é consultada e reconfirmada sob as travas existentes. `app/ponto/services/fechamento.py:782-810,1122-1156`. |
-| Hash do TXT | O hash deriva do conteúdo. A invalidação altera os campos de invalidação e substituição. `app/folha/export.py:553-581`, `app/folha/models.py:174-220`. |
-| Vigência do TXT | K6 elege o registro vigente e recusa o último revogado sem substituto. `app/folha/export.py:670-708`, `app/folha/models.py:152-169`. |
-| Recálculo permitido da 10 | GUARDA-10-B autoriza o recálculo, com diferença entregue ao DP. `app/docs/PROMPTS.md:2967,2970`, `app/ponto/tests/test_guarda_10_b.py:152-167`. |
-
-### Decisão sobre os três predicados
-
-- **K6:** TXT vigente e válido. `app/folha/export.py:670-708`.
-- **K10:** K6 ou marca externa ativa da tripla. `app/folha/services/competencia_paga.py:37-70`.
-- **K9:** K10 ou holerite publicado do próprio colaborador. `app/folha/export.py:711-742`.
-
-O marco visual `marcos['paga']` deve consultar **K10**, conforme P3. A m11 ainda o calcula pela existência de holerite publicado. A evidência de holerite da empresa deve continuar disponível ao F1, separadamente, utilizando a consulta existente. `app/docs/RELATO-ARQUIVO.md:45711`, `app/ponto/services/fechamento.py:1905-1931`, `app/ponto/management/commands/materializar_turnos.py:37-48`.
-
-A preservação efetiva dos hashes e do gravado de produção permanece [nao verificado].
-
-## 4. Registro do juiz
-
-**Juiz novo = 1, K10, `competencia_ja_paga`.**
-
-O registro da família fechamento termina hoje no K9. `app/core/juizes.py:328-363`.
-
-A autorização literal existe em `app/docs/PROMPTS.md:2328`.
-
-> corte Ronald: juiz competencia_ja_paga nasce
-
-A busca pela frase literal em `app/docs/CORTES.md` não a encontrou. O selo consulta especificamente CORTES e exige esse registro. `CLAUDE.md:74-76`, `bin/tests/test_juiz_novo_tem_corte.sh:27-44`.
-
-O BACKLOG já determina registrar essa autorização literal no pouso. Cabe efetuá-lo pelo rito existente. `app/docs/BACKLOG.md:2566`.
-
-## 5. RED por comportamento
-
-O RED anterior é inválido. Os três módulos falharam ao importar o modelo introduzido pela própria construção, em vez de executar a regra. `app/folha/tests/test_competencia_ja_paga.py:23-24`, `app/folha/tests/test_competencia_paga_lote2.py:16-18`, `app/folha/tests/test_consumidores_competencia_paga.py:22`, `app/docs/RELATO.md:2107,2115`. O traceback é confirmado pelo anexo x_5.
-
-### Forma obrigatória
-
-Os módulos de teste devem carregar na base anterior à m11. Usar a porta administrativa existente, o cliente HTTP, as fixtures antigas e `LogAuditoria`. A ausência do cadastro deve produzir uma asserção de comportamento, sem `ImportError`, `NoReverseMatch` ou erro de tabela. `app/config/urls.py:24`, `CLAUDE.md:22-23`.
-
-Nos REDs isolados de consumidores, oferecer a resposta externa por dublê da fonte nova em memória, conservando a execução real do consumidor antigo e do K6. Na integração, repetir os casos com cadastro físico pela tela. `app/chamados/tests/test_e3_c8b_sem_banco.py:477-555`.
-
-### Casos
-
-Cada operação indicada constitui um caso independente.
-
-| RED | Cadastro e chamada de porta existente | Resposta exigida pela regra |
-|---|---|---|
-| R1 | Admin autorizado consulta `admin:index` | Cadastro acessível pela tela. `app/config/urls.py:24`, `app/docs/CORTES.md:702`. |
-| R2 | E2, 10/2026, sem TXT ou holerite. POST pelo admin | K9 devolve `paga_fora_do_sistema`; auditoria identifica ator, tripla, motivo e antes/depois. `app/folha/export.py:711-742`, `app/folha/services/competencia_paga.py:101-121`. |
-| R3 | Marca ativa. Segundo ato pela tela de cadastro e posterior desfazimento | Uma marca ativa, uma trilha de cada ato efetivo, registro histórico preservado e K9 volta a aberta. `app/folha/admin.py:24-56`, `app/folha/services/competencia_paga.py:110-145`. |
-| R4 | Marca externa sem TXT. Chamar `_competencias_exportadas` | Janela da competência aparece entre as protegidas. `app/ponto/management/commands/gerar_celulas.py:154-191`. |
-| R5a–c | Célula alterável, marca ativa. Chamar separadamente `regenerar_celulas_dia`, `editar_dia` e `reverter_regeneracao_dia` | Retornos `0`, `barrada`, `False`, respectivamente, com foto integral preservada. `app/ponto/portas/celula.py:267-357,732-788,1392-1448`. |
-| R6 | Chamado com dia conhecido em competência marcada. Chamar `muda_a_folha` | `False`, fonte `paga_fora`, chamada única por tripla no lote. `app/chamados/services/cobranca_folha.py:39-72`. |
-| R7a–c | Chamado elegível à cobrança, competência marcada. Chamar prévia, envio em massa e cobrança individual | Exclusão informada com destino identificável, zero push e zero ocorrência de cobrança desse chamado. `app/chamados/views_cobrar.py:24-139`. |
-| R8 | Pergunta viva ancorada, competência marcada. Chamar `ch.reconciliar()` | A viva paga não segura o fechamento quando satisfeitas as demais condições, com destino DP. `app/chamados/tests/test_o261e_f1_porta_encerramento.py:47-119`. |
-| R9a–b | Âncora e destino terminal em competência marcada. Chamar costura e veto de competência | Resposta correspondente à competência paga, mantendo as demais condições da costura. `app/chamados/services/fio.py:1141-1154,1730-1740`. |
-| R10 | Dia em competência marcada. Chamar a carga da tarefa | O conjunto automático reconhece a competência paga. `app/chamados/services/tarefa_do_dia.py:612-639`. |
-| R11a–b | Anterior marcada. Chamar seleção de competências e contador da Central HE | Anterior paga sai da seleção. Corrente paga sai dos atalhos de cobrança de HE. `app/ponto/services/he_pendente_lavrado.py:330-346`, `app/ponto/services/gestao_he.py:459-524`. |
-| R12a–c | Ponta pequena elegível, competência marcada. Chamar leitura, dry-run e porta de escrita | Veto pela competência paga, zero decisão automática. `app/ponto/services/ponta_pequena.py:44-66`, `app/ponto/portas/he.py:317-398`. |
-| R13 | Evento de célula elegível com marca externa. Chamar consumidor do outbox | Evento processado sem decisão automática indevida. `app/folha/tests/test_consumidores_competencia_paga.py:179-233`. |
-| R14 | Abandono cuja falta adicional cai na competência marcada. Chamar command existente | Apenas o alcance adicional é vetado. `app/ponto/management/commands/marcar_abandono_provisorio.py:92-105`. |
-| R15a–b | Beco C11 em competência paga. Chamar seleção da reata e encaminhamento existente à Pauta DP | Reata exclui a paga; DP recebe o caso pela competência paga, com fonte correta. `app/escala/services/cadastro_realidade.py:621-650`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:98-144`. |
-| R16a–b | TXT vigente sozinho; holerite publicado sozinho. Chamar `marcos_da_competencia` | Respectivamente `paga=True` e `paga=False`. K9 individual continua verdadeiro quando há holerite próprio. `app/docs/RELATO-ARQUIVO.md:45711`, `app/ponto/services/fechamento.py:1905-1931`. |
-| R17 | Marca externa sem TXT ou holerite. Chamar `materializar_turnos` | Recusa declarada por pagamento externo, zero chamada a `recompute_turnos`. `app/ponto/management/commands/materializar_turnos.py:27-48`. |
-
-Para R2–R17, a preparação pela tela deve tolerar a ausência da marca na BASE e prosseguir até a asserção da resposta da porta antiga, quando aplicável. Testes específicos das entidades novas complementam a certificação no VERDE. A execução desses REDs permanece [nao verificado]. [nao verificado]
-
-### Controles
-
-- TXT vigente, revogado, substituto e empate de vigência. `app/folha/tests/test_k6_competencia_entregue.py:60-85`.
-- Outra empresa, outro mês, outro ano, marca desfeita e janela de empresa diferente de 21. `app/folha/tests/test_competencia_ja_paga.py:158-231`.
-- Holerite próprio publicado, holerite de outra pessoa e lote sem publicação. `app/ponto/tests/test_contract_competencia_lavrada.py:35-96`.
-- Cobrança legítima, um push por pessoa, filtro de área e throttle diário. `app/chamados/views_cobrar.py:78-139`.
-- Decisão humana de HE permitida nas condições existentes. `app/folha/tests/test_consumidores_competencia_paga.py:166-175`.
-- Idempotência da Pauta existente e identificação por PK, preservando o comportamento do vivo. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:125-144`, `app/docs/RELATO.md:187`.
-- Falha da auditoria reverte o ato; marcação e desfazimento travam somente a empresa da marca. `app/folha/tests/test_competencia_ja_paga.py:269-315,541-558`.
-- Guarda da 09, hash íntegro, recálculo da 10 e preservação do gravado ao cadastrar. `app/ponto/tests/test_guarda_10_b.py:152-167`, `app/folha/tests/test_txt_invalidado_com_trilha.py:56-68`.
-
-### Mutantes
-
-| Mutante | Caso que o mata |
-|---|---|
-| K10 ignora a marca externa | R2, R6, R16–R17 |
-| Marca inativa continua valendo | R3 |
-| Chave perde empresa, mês ou ano | R2 com os controles de isolamento |
-| Desfazimento apaga o histórico ou duplica trilha | R3 |
-| Escrita direta pelo admin ou auditoria fora da transação | Controles do escritor e auditoria |
-| K9 consulta só K6; enumerador esquece a marca | R4, R5a–c |
-| Prévia ou envio individual ignora K10 | R7a–c |
-| Exclusão sem destino ou sem contador | R7a–c, R8 |
-| Costura, reconciliação ou veto continuam exclusivos do K6 | R8, R9a–b |
-| Tarefa automática continua exclusiva do K6 | R10 |
-| Anterior paga entra no retrato HE | R11a–b |
-| Leitura veta, mas porta de escrita permite recusa automática | R12a–c, R13 |
-| Abandono ignora K10 no alcance adicional | R14 |
-| Reata ignora competência paga ou Pauta imputa por nome | R15a–b e controle de identificação |
-| Marco `paga` continua derivado de holerite | R16a–b |
-| Backfill ignora pagamento externo | R17 |
-| Marca externa vira veto do recálculo da 10 | Controle GUARDA-10-B |
-
-Referências das autoridades e respostas são as dos respectivos casos acima. Resultado dos mutantes nesta nova fatia [nao verificado].
-
-## 6. Contrato do construtor
-
-**ARQUIVOS:**
-
-```text
-app/folha/models.py
-app/folha/migrations/0014_competenciapagaforadosistema.py
-app/folha/admin.py
-app/folha/services/competencia_paga.py
-app/folha/management/commands/carregar_competencias_pagas.py
-app/core/portas.py
-app/core/censo_escritas.py
-app/core/juizes.py
-app/folha/export.py
-app/chamados/models.py
-app/chamados/services/fio.py
-app/chamados/services/vigia_fio.py
-app/chamados/services/cobranca_folha.py
-app/chamados/services/tarefa_do_dia.py
-app/chamados/reconciliador.py
-app/chamados/services/fabrica_da_celula.py
-app/chamados/services/disputa_emissao.py
-app/chamados/views_cobrar.py
-app/templates/chamados/painel_gestao.html
-app/ponto/services/fechamento.py
-app/ponto/services/he_pendente_lavrado.py
-app/ponto/services/gestao_he.py
-app/ponto/services/ponta_pequena.py
-app/ponto/portas/he.py
-app/ponto/management/commands/gerar_celulas.py
-app/ponto/management/commands/materializar_turnos.py
-app/ponto/management/commands/marcar_abandono_provisorio.py
-app/escala/services/cadastro_realidade.py
-app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
-app/templates/relatorios/index.html
-app/folha/tests/test_competencia_ja_paga.py
-app/folha/tests/test_consumidores_competencia_paga.py
-app/folha/tests/test_competencia_paga_lote2.py
-app/folha/tests/test_chokepoint_folha_gate.py
-app/chamados/tests/test_atalho_he_na_central.py
-app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py
-app/ponto/tests/test_marco_da_competencia.py
-app/docs/CORTES.md
-```
-
-A lista delimita o núcleo de K1. A retirada dos deltas excedentes identificados na seção 1 integra o recorte da m11, juntamente com seus respectivos ajustes de testes. `CLAUDE.md:29,179-184`. [nao verificado]
-
-**leitores:**
-
-```text
-app/folha/services/competencia_paga.py:23-70
-app/folha/export.py:670-742
-app/ponto/services/fechamento.py:1880-1957
-app/ponto/management/commands/gerar_celulas.py:154-218
-app/ponto/management/commands/materializar_turnos.py:27-48
-app/ponto/services/he_pendente_lavrado.py:330-346
-app/ponto/services/gestao_he.py:459-524
-app/ponto/services/ponta_pequena.py:44-66
-app/ponto/portas/he.py:385-398
-app/ponto/management/commands/marcar_abandono_provisorio.py:92-105
-app/escala/services/cadastro_realidade.py:621-650
-app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:98-144
-```
-
-Acrescentam-se os leitores de cobrança e espinha enumerados integralmente na seção 2.
-
-**escritores:**
-
-```text
-app/folha/admin.py:48-56
-app/folha/services/competencia_paga.py:101-121
-app/folha/services/competencia_paga.py:124-145
-app/core/observ.py:138-154
-app/core/portas.py:512
-app/chamados/services/fecho_runtime.py:95-143
-app/chamados/services/nota.py:75
-app/pautas/management/commands/pauta_folga_nao_definida_ex
-
-[truncado em 20000 de 24806 caracteres]
-
-## 23/12 05:30 · sessao 6144036a7b88 · - · - · origem=Ronald (tmux)
-
-**Lei e recorte conferidos.**
-
-- K10 é autoridade nova para o registro, que termina em K9. A frase literal de nascimento existe em `app/docs/PROMPTS.md:2328`, mas está ausente do CORTES.md. O selo consulta exclusivamente CORTES.md. O registro da autorização já recebida é pendência expressamente prevista para a integração, sem necessidade de nova autorização. `app/core/juizes.py:180-188,328-363`, `bin/tests/test_juiz_novo_tem_corte.sh:27-44`, `app/docs/BACKLOG.md:2566`, `app/docs/RELATO.md:6268`.
-
-- O cadastro histórico abrange todas as empresas até 08/2026, mais outubro das empresas 2, 3 e 4. Os atos de cadastrar e desfazer devem ocorrer pela tela, conforme o corte literal. O comando, manifesto, carga_id e testes exclusivos de carga são excedentes. A retirada da entrada do comando em crons.py cabe à sessão. `app/docs/PROMPTS.md:2416`, `app/docs/CORTES.md:702`, `app/config/crons.py:825-831`, `CLAUDE.md:331-333`. Primeiro mês do acervo efetivo [nao verificado].
-
-- O corte reduzido anterior preservava os dez consumidores, F1 e B4, sem introduzir as demais travas. O cadastro só pode pousar acompanhado da migração dos consumidores. As redundâncias de C11/F1 e o portão LU2-06 continuam pendentes. `app/docs/RELATO.md:187,2083,2115,2607,2618`, `app/docs/PROMPTS.md:4149`.
-
-- A saída para o DP pode ser textual, identificada por PK e colNNN, sem escrita. Para ressuscitadas vale a lei posterior, distinguindo a tarefa existente do colaborador, silêncio decidido em aberta para o admin, e entregue ou paga fora para o DP. A pauta individual nova saiu expressamente do escopo anterior. `app/docs/CORTES.md:719`, `app/docs/RELATO.md:17335-17338,6735`, `app/docs/PROMPTS.md:2472`.
-
-- O marco `paga` precisa consumir K10, com preservação da evidência independente de holerite publicado. A falta dessa ligação já foi bloqueio em verificação anterior. `app/docs/RELATO.md:6258,6485`, `app/ponto/services/fechamento.py:1905-1931`, `app/ponto/tests/test_marco_da_competencia.py:53-83`.
-
-- MENOS-E-MAIS, teto e proteção do dinheiro impõem escopo mínimo, RED válido, prova e verificador. `CLAUDE.md:165-184,255-283`, `app/docs/LEIS.md:59-69,110,124,140,160-161`. O padrão registrado é `juiz unico`. `app/docs/GLOSSARIO.md:12`, `app/docs/BACKLOG.md:2566`.
-
-**Perguntas de lei — 0.** O registro literal do K10 e a medida de sombra são portões pendentes, ambos com instrução existente. `app/docs/BACKLOG.md:2566`, `app/docs/CORTES.md:702`.
-
-_6699 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6701 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
