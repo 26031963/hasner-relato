@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 23/12/2026 12:33:28.** Transcript: `8431ece4-0746-4ae8-86a9-ec3a6c2dd78a.jsonl` (10.6 MB). Acoes na janela: **333**.
+**Medido em 23/12/2026 12:38:57.** Transcript: `8431ece4-0746-4ae8-86a9-ec3a6c2dd78a.jsonl` (10.6 MB). Acoes na janela: **335**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:36:02 | Bash | Espera única pelo próximo resultado | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 12:36:01 | Bash |  | `cd /home/ronald/saas-hasner; grep -hv 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/ca56af74-7049-4f32-b34f-44abe5cf9b90/tasks/b6lvayc0t.output; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; [ -s logs/PISTA-PESO/host_pouso/r.rc ] && head -1 logs/PISTA-PESO/host_pouso/r.rc; pgrep -f 'pouso_a/lanca.sh' >/dev/null && echo "pouso_a vivo"; date` |
 | 12:30:54 | Bash | Espera única pelo próximo resultado | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 12:30:52 | Bash |  | `cd /home/ronald/saas-hasner; grep -hv 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/ca56af74-7049-4f32-b34f-44abe5cf9b90/tasks/by1p0b1c8.output; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; [ -s logs/PISTA-PESO/host_pouso/r.rc ] && head -1 logs/PISTA-PESO/host_pouso/r.rc; date` |
 | 12:25:48 | Bash | Espera única pelo próximo resultado | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
