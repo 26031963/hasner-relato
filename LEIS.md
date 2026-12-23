@@ -631,6 +631,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `PREVIEW-MEDE-ANTES-2212-2005` (corte de 22/12, so leitura, obra PREVIEW-REOFERECE-RECUSADA: a medida antes e depois da O121 vem antes de decidir se constroi; sem lei nova)
 - `RUNNER-FECHA-CONTRATO-2212-2120` (corte de 22/12, so leitura, obra ESMERIL-DA-FABRICA: fecha as duas lacunas do contrato do orquestrador e cobra o RUNNER.md; sem lei nova)
 - `FATIA-B-CONSTROI-JA-2212-2140` (corte de 22/12, obra ESMERIL-DA-FABRICA: a fatia b do registro do job comeca sem esperar o pouso da a16c; emenda so o inicio da etapa 2 no item (6) do PROVA-POR-ENTRADA-2112-0845; a ordem de pouso nao muda; teto 2 voltas; sem lei nova)
+- `CANARIO-DUAS-BATERIAS-2212-2355` (corte de 22/12, obra SELOS-LENTOS-CENSO-300: so medida, duas baterias de selos de host juntas em copias da main, 3 rodadas; so para elas nao valem o item (5) do UMA-BATERIA-2112-0930 nem a frase "na bateria de host nada larga na VM" do PARALELO-ABRE-NO-COMBOIO-2112-2020; nao vale como bateria de obra; sem lei nova)
 
 ## CORTES que viraram lei
 
