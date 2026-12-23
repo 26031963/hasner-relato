@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 02:08** · publicado em **23/12/2026 02:08** (UTC-3)
+> Ultima resposta processada: **23/12/2026 02:10** · publicado em **23/12/2026 02:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 02:10 · sessao 3983c70de905 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver divergencia ao chat | onde: app/docs/CORTES.md:877
+
+**1. Compatibilidade com a lei viva**
+
+- **FATIA-B e RUNNER-FECHA:** preservados os portões e a sequência de pouso: “a16c, fatia b, orquestrador” (CORTES.md:1330-1334). [nao verificado]
+- **CODEX-SO-CONSTROI-V2:** compatível. “O Codex fica com tudo o que alimenta portao” (CORTES.md:1095).
+- **VAGA-NUNCA-OCIOSA, ORDEM-VIVA-E-SO-O-TOPO e DEPENDENCIA-PUXA:** continuam exigíveis “NA HORA”, “foco e prioridade que o aval escreve” e “o pre-requisito herda o lugar dela” (`.claude/skills/fila-e-dossie/SKILL.md:16-35`). A precedência específica diverge conforme item 3.
+- **Comboio:** preservado pelo item (1) do aval. “Ninguem espera mais de 30 min” e “INSTRUMENTO [...] nao pousa com PRODUTO” (`.claude/skills/raias-e-pouso/SKILL.md:45-48`).
+
+**2. Conferência dos registros**
+
+- Ordem confirmada: “ordem a16c, fatia b, orquestrador” (CORTES.md:1315).
+- **Fila:** o RELATO das 01:22 lista SELOS, ESMERIL, PISTA-PESO, PIRAMIDE, causas D e E, tela do colaborador e frota O121 (x_2_registros_citados.txt:33). A medida B e as demais leituras mencionadas estão [nao verificado].
+- Reset registrado: “vale ate o reset do Codex, 26/12 18:58” (CORTES.md:1094). Cota atual de 80% [nao verificado].
+
+**3. Cortes omitidos que impedem o verde** [nao verificado]
+
+- **ORDEM-VIVA-1912-1012:** “a cadeia SELOS-LENTOS-CENSO-300 -> B3-SOLTA-INSTAVEL -> ESMERIL-DA-FABRICA e a PISTA-PESO pegam a primeira vaga (Codex, volta, pista)” (CORTES.md:877). Marcador ainda vigente (BACKLOG.md:8).
+- **PARALELO-ABRE-NO-COMBOIO-2112-2020:** “FABRICA e PRODUTO juntas, uma vaga cada” (PROMPTS.md:4199), mantido no BACKLOG.md:10.
+
+Ambos exigem emenda nominal para cumprir a preferência irrestrita do item (2) de x_1_aval.txt:4.
 
 ## 23/12 02:08 · sessao 2f59f7386b0e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -3154,37 +3178,4 @@ A espera dessa bateria tem fundamento em corte registrado. Uma guarda mecânica 
 
 **Verde para a leitura, observada a vez da VM estabelecida em `app/docs/CORTES.md:1046-1049`.**
 
-## 23/12 01:24 · sessao 14cd3fd21489 · - · - · origem=Ronald (tmux)
-
-(5) Foram mensuráveis **9 pousos, 781min08s de espera acumulada, mediana de 95min21s**. Há outros dois casos com espera registrada, mas duração completa indisponível. Fontes: `app/logs/placar.jsonl` (x_1) e lançadores e provas de x_4.
-
-| Noite | Obra | Pronto | Fim do ensaio | Espera |
-|---|---|---|---|---:|
-| 10 | VERMELHO-DE-BASE | 06:03:43 | 06:17:54 | 14min11s |
-| 14 | ESPURIA-TELA-RETRATADA-UM-JEITO | [nao verificado] | 02:21:53 | [nao verificado] |
-| 14 | O143, via fila | 01:46:15 | 02:21:53 | 35min38s |
-| 17 | TESTE-RETRATADA-INTERMITENTE | 00:45:23 | 02:47:50 | 122min27s | [nao verificado]
-| 17 | ORFAOS-DOS-CENSOS-DE-HOST | 00:45:23 | 02:47:50 | 122min27s |
-| 18 | BO-[nome]-DESTRAVA | 00:55:10 | 02:29:12 | 94min02s |
-| 19 | PREVISTO-ZERADO-SEM-GUARDA | 00:23:52 | 02:31:51 | 127min59s |
-| 19 | AVISO-ABONO-EM-DIA-TRABALHADO, via fila | 00:37:21 | 02:31:51 | 114min30s |
-| 19 | ORFAS-VOLTOU, via fila | 01:37:18 | 02:31:51 | 54min33s |
-| 21 | P14 mi7a2c | 01:06:06 | 02:41:27 | 95min21s |
-| 23 | SELOS-LENTOS-CENSO-300 | 00:40:03 | [nao verificado] | Em curso, ≥41min44s |
-
-Subtotal até 12/12 de 14min11s. Subtotal de 13 a 22/12 de 766min57s. As recusas estão separadas conforme abaixo.
-
-| Noite | Recusa | Hora | Re-pouso | Intervalo | [nao verificado]
-|---|---|---|---|---:|
-| 04 | FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c17 | 00:39:56 | 03:42:17 | 182min21s |
-| 06 | RAZAO-DA-SOBRA c39, revert | 00:15:12 | [nao verificado] | [nao verificado] |
-| 06 | RAZAO-DA-SOBRA c40 | 01:23:40 | [nao verificado] | [nao verificado] |
-| 07 | BECO-FIO-FECHADO-CELULA-ABERTA | 00:39:33 | 05:31:14 | 291min41s |
-| 10 | VERMELHO-DE-BASE c8 | 06:02:22 | 06:18:59 | 16min37s |
-| 14 | ESPURIA-TELA-RETRATADA-UM-JEITO j1 | 00:06:11 | 02:23:10 | 136min59s |
-
-São seis tentativas recusadas, quatro intervalos até re-pouso mensuráveis, totalizando 627min38s. Fontes: `logs/deploy/historico.log` e os `deploy.log`/`deploy_revert.log` de x_4.
-
-Em dez das vinte noites não consta espera ou recusa (05, 08, 09, 11, 12, 13, 15, 16, 20 e 22/12). Ausência absoluta de espera nessas noites [nao verificado].
-
-_6608 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6609 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
