@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:41** · publicado em **23/12/2026 08:41** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:43** · publicado em **23/12/2026 08:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:43 · sessao 29b726ee3be1 · - · - · origem=Ronald (tmux)
+
+Todos os argumentos da projeção diária estão disponíveis antes da captura em `_forma_da_leitura`. `app/ponto/services/fechamento.py:1019,1046,1108,1113,1159,1182,1245,1283,1284,1339,1395`
+
+A opção `lavrar_dias_pagos` deve permanecer `False`, pois ativa o caminho de escrita quando verdadeira. `app/ponto/services/fechamento.py:755`
+
+A função `rubricas_do_dia` lê os campos da linha diária projetada, com horas e `minutos_extra` em minutos. `app/ponto/services/dia_pago.py:994-1021`
 
 ## 23/12 08:41 · sessao 29b726ee3be1 · - · - · origem=Ronald (tmux)
 
@@ -1818,12 +1826,4 @@ Deve morrer em `test_selo_mapa_motivos_do_dia.py:110`.
 
 A construção está entregue nos dois arquivos autorizados. A certificação permanece com o Code e o opus verificador, conforme `bin/codex_pergunta.sh:965`.
 
-## 23/12 08:24 · sessao 2542e294c960 · - · - · origem=Ronald (tmux)
-
-- `DiaPago.objects.filter(mes=mes, ano=ano, colaborador_id__in=ids, tipo=DiaPago.TIPO_DIA, versao='motor').values_list('colaborador_id', 'data', 'minutos_realizados')`. Campo em minutos, unicidade por colaborador, competência, dia e versão. Ausência de linha deve sair como `NA`. `app/ponto/models.py:316-329,356,391-392`.
-- `competencia_entregue(empresa_id, mes, ano)` responde se existe TXT vigente entregue para a empresa. `app/folha/export.py:670-706`.
-- `por_dia_da_grade(grade)[2]` devolve o realizado diário que o fechamento lavra, com limite pelo previsto e efeito da ausência. `app/ponto/services/dia_pago.py:386-421`, `app/ponto/services/fechamento.py:1339-1342`.
-- `grade_da_celula(colab, ini, fim, *, celulas=None, escalas=None)` é a porta usada pela folha, lendo o realizado da ata existente. `app/escala/services/leitor_celula.py:494-559`, `app/folha/export.py:329-338`.
-- Divergência do DiaPago atual em competência exportada não comprova divergência histórica do TXT. Existe porta de retrato posterior à exportação. `app/ponto/services/dia_pago.py:478-510`.
-
-_6752 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6753 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
