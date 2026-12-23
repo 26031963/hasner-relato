@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 18:50** · publicado em **23/12/2026 18:50** (UTC-3)
+> Ultima resposta processada: **23/12/2026 18:55** · publicado em **23/12/2026 18:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 18:55 · sessao 58780d24304d · O121 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 2 | proximo: verificar paridade da oferta na virada do mês | onde: app/escala/utils.py:1594
+
+**1. Contrato — quatro pontos curados no recorte solicitado.**
+
+- P1. A carga recebe o envelope calculado pelo carregador. Catraca mantida em 45. `app/ponto/turnos.py:3210`, `:3336`, `app/core/tests/test_medida_turno_do_par.py:140`.
+- P2. Recorte delegado à juíza, com tratamento das vigências invertidas pelo carregador original. `app/ponto/turnos.py:3428-3446`.
+- P3. Asserção corrigida para `historico_ensaio=None`. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:117`.
+- P4. Consulta indevida da foto antiga eliminada da abertura. `app/colaboradores/services/calendario.py:731-753`.
+
+**2. Alargamento.** Preserva o universo solicitado e reaproveita envelopes repetidos. `_vinculos` já contém todos os vínculos. Os mapas entregues permanecem suficientes para seus respectivos recortes. `_geradoras` conserva o conteúdo inicial, consumido somente no construtor. `app/ponto/turnos.py:3217-3240`, `:3345-3409`, `app/ponto/tests/test_resolver_f1a.py:210-237`.
+
+**3. Foto mensal — BLOQUEIO de paridade do ensaio.**
+
+Os três chamadores são `calendario.py:733`, `:752` e `escala/utils.py:1594`. Os dois primeiros usam `data_ini`, o terceiro usa `data_ini−1`. Quando pertencem ao mesmo mês, o carregador arredonda ambos ao primeiro dia, preservando a foto. `app/escala/alimentacao.py:83-104`.
+
+Entretanto, a grade avulsa consulta até o mês do candidato. A carga entrega até o fim da janela inteira e pode incluir meses adicionais. O cálculo da fase procura a folga mais próxima **em toda a foto**. `app/ponto/turnos.py:3454-3461`, `app/escala/models.py:1502-1513`.
+
+Contraexemplo estático admissível: calendário de 01–20/12, candidato 02/12 sem célula, ciclo 12x36, folgas em 30/11 e 09/12. A avulsa encontra distância de sete dias (trabalho). A carga encontra distância de dois dias (folga), podendo vetar Trabalhou. `app/escala/models.py:1237-1243`, `:1502-1513`, `app/escala/utils.py:1593-1594`, `:1791`, `app/ponto/services/veredito_celula.py:413-414`.
+
+Execução pela porta e ocorrência na frota [nao verificado]. A dúvida de paridade bloqueia pelo `CLAUDE.md:166-171`.
+
+**4. Vigências.** Equivalência demonstrada para interseção inclusiva, fim vazio, desativado com ou sem fim, vigência invertida e geradora exterior. A ordenação das nomeadas acompanha a ordenação do modelo. `app/escala/alimentacao.py:151-161`, `:197-225`, `app/escala/models.py:1150`, `app/ponto/turnos.py:3424-3448`.
+
+**5. Escritores e leitores da carga.**
+
+| Campo | Escritor | Leitor |
+|---|---|---|
+| `_ensaio`, `_limites_ensaio` | construtor, alargamento | `celulas_de`, grade |
+| `_colabs`, `ini`, `fim` | construtor | carregadores e fotos |
+| `_cels`, `_cand`, `_vinculos_por_id` | construtor, alargamento | respectivos acessores e recorte histórico |
+| `_vinculos` | construtor | `vinculos_de`, turnos, foto |
+| `_vinculos_historicos_lidos` | `vinculos_historicos` | próprio método |
+| `_folgas_foto` | `folgas_foto` | próprio método |
+
+`app/ponto/turnos.py:3327-3461`, `app/escala/utils.py:1450`.
+
+A carga de ensaio nasce no calendário. Materialização, cartório e fechamento continuam chamando o simulador ou a grade sem essa carga. `app/colaboradores/services/calendario.py:442`, `app/ponto/services/veredito_celula.py:548`, `app/ponto/services/cartorio.py:1396`, `app/ponto/services/fechamento.py:606`.
+
+**6. Bloqueio anterior fechado.** Falha na consulta necessária continua propagada. O cache dispensa consultas repetidas após leitura bem-sucedida. Falha transitória numa consulta dispensada [nao verificado]. `app/ponto/turnos.py:3458-3461`, `app/colaboradores/services/calendario.py:733-763`.
+
+**7. Mutantes e RED.** MA, MB e MC morrem pelas asserções pretendidas. Os 14 erros do RED correspondem à API ausente na base original. As oito falhas por asserção dão mordida aos selos, mas não cobrem a divergência entre meses. `x_6_placar.txt:2-5`, `app/ponto/tests/test_resolver_f1a.py:202-206`, `:231`, `:250-251`, `app/ponto/tests/test_veredito_view.py:556-602`.
+
+**8. X7.** Troca nominal confirmada. As quatro referências usam `ids_faltantes`. O `faltam` restante pertence ao recorte histórico, em outra função. `app/ponto/turnos.py:3443`, `:3457-3460`.
+
+**Fila 2:** permanecem custo da janela sem candidatos e qualidade de M2/M10. `x_5_verificador_anterior.md:11`.
+
+Frota fornecida: 419 pessoas, zero diferenças, 16 acima de 3s. Tempo específico de col926 e Ruff [nao verificado]. `x_6_placar.txt:89`.
 
 ## 23/12 18:50 · sessao 131143c12def · O196 · construtor · origem=Code
 
@@ -1466,26 +1516,4 @@ Escopo fundamentado em `app/ponto/management/commands/recalcular_fechamento.py:5
 
 [truncado em 20000 de 24606 caracteres]
 
-## 23/12 16:27 · sessao cb96fd68a29c · - · - · origem=Ronald (tmux)
-
-**Censo da porta O196**
-
-- Comando chamado por `aplicar_janela_he_total.py:137-146`, por empresa. `aplicar_col900.py:252` instrui sua execução pelo operador. `bin/snapshot_o263_comp10.py:173-189` imprime o comando com escopo congelado.
-- Tela chama diretamente o serviço por POST, com permissão `editar_folha`, e apresenta quantidade de colaboradores processados. `app/ponto/views.py:1254-1281`, `app/templates/ponto/fechamento.html:102-111,204-211`.
-- Comando sem cron próprio. Relavratura automática ocorre por evento, inclusive pelas células produzidas pelo cron das 05:50. `app/config/crons.py:1239-1248`.
-- Frequência comprovada no RELATO de dezembro: quatro aplicações em 05/12 e uma em 22/12. `app/docs/RELATO.md:11619-11620,1675`. Frequência total [nao verificado]. O censo histórico da tela apresentou zero uso em 18/09. `app/docs/CENSO_PORTAS.md:1-5,100`.
-
-**Consumidores da saída**
-
-- Operadores comparam o resultado com o DIFF autorizado e decidem manter ou reverter. `app/docs/PENDENTES_RONALD.json:3043-3050`.
-- Fotos mensais serviram como referência para reversão manual por colaborador. `app/docs/PENDENTES_RONALD.json:2726`, `app/docs/RELATO-ARQUIVO.md:19000`.
-- Nenhum parser de produção da `FOTO_DIR` localizado, coerente com censo histórico. `app/docs/RELATO-ARQUIVO.md:191`. Existe leitor automatizado em teste que consome a chave `processados` do JSON e compara FM e DP antes/depois. `app/ponto/tests/test_feriado_guarda_c11n.py:207-214`.
-
-**Script avulso**
-
-- `bin/snapshot_relavratura_10_2026.py:17-70` captura antes do apply, com competência fixa, mensal e exclusivamente DP motor.
-- Seu arquivo possui leitor executável em `bin/restore_relavratura_10_2026.py:31-87`, comprovado em DRY com 10.684 linhas. `app/docs/RELATO-ARQUIVO.md:24761-24770`.
-- O instrumento O263 mais recente fotografa ambas as versões e aplica filtros pelo universo da competência. `bin/snapshot_o263_comp10.py:97-109,124-155`. Tem formato e restaurador próprios. `bin/restore_o263_comp10.py:179-205`.
-- A eliminação pela L-111 exige fechar o uso do snapshot prévio e o consumidor legado. Ausência de uso contemporâneo ou substituição integral pelo O263 [nao verificado]. A foto da CLI gravada depois do ato não satisfaz sozinha a condição de reversão prévia. `app/docs/RELATO-ARQUIVO.md:635`.
-
-_6893 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6894 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
