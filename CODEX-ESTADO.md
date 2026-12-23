@@ -1,7 +1,215 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 11:50** · publicado em **23/12/2026 11:50** (UTC-3)
+> Ultima resposta processada: **23/12/2026 11:53** · publicado em **23/12/2026 11:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 11:53 · sessao 763c481f861d · - · - · origem=Ronald (tmux)
+
+- Universo e janela: `universo_da_competencia(mes, ano, emp.pk)` e `janela_fechamento(mes, ano, emp)`. O corte é específico da empresa. `app/ponto/services/fechamento.py:511-568`, `app/ponto/janelas.py:22-33,49-75`.
+- Retenção: `_, dias = motivos_retencao_celula(p, ini, fim, hoje=timezone.localdate(agora), com_dias=True)`. Indexar os motivos por `x["data"]`. A função devolve somente dias retidos e usa consultas de leitura. `app/folha/export.py:1352-1388,1428-1486`.
+- Horas pagas: carregar `DiaPago` em lote com `versao="motor"`, `tipo=DiaPago.TIPO_DIA`, mês/ano e janela. Indexar por `(colaborador_id, mes, ano, data)` e chamar `pago_do_dia(linha)`. `None` indica ausência de número sustentado pelas rubricas. A função pode devolver zero numérico. `app/ponto/models.py:387-395`, `app/folha/porta_export.py:74-75,120-123`, `app/ponto/services/dia_pago.py:964-989`.
+- CONFERE deve apurar competências dos oito casos pela janela real da empresa, incluindo ausência do universo como divergência. `app/ponto/janelas.py:66-75`.
+- Tempo de execução e pagamento efetivamente exportado [nao verificado].
+
+## 23/12 11:52 · sessao 64381c29402c · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 9 | fila 3 | proximo: encerrar a tentativa sem pouso | onde: bin/registro_job.py:654
+
+## 6. MEDIDA
+
+**B1 — BLOQUEIA. O universo mistura tentativas, estados e linhas de trilha.**
+
+- Uma admissão Codex gera `abriu` e `fechou` com o mesmo PID. A medida conta ambas como DESCOBERTO quando falta registro correspondente. Uma tentativa vira duas. `bin/codex_pergunta.sh:574,809` · `bin/registro_job.py:654-660`.
+- Uma etapa preparada, ainda aguardando lançamento, também vira DESCOBERTO pela existência de `lanca.sh`. A preparação antecipada é parte explícita da cadeia. `bin/codex_pergunta.sh:1122-1134` · `bin/registro_job.py:624-625`.
+- DONO MORTO integra simultaneamente `sem_final` e DESCOBERTO. Os descobertos da sombra também integram DESCOBERTO global. Portanto, essas parcelas não constituem uma soma de tentativas distintas. `bin/registro_job.py:683-684,737-757`.
+
+**B2 — BLOQUEIA. O denominador dos vermelhos inclui recusa de vez.**
+
+Uma suite que recebe rc 75 da trava termina com SEM CAUSA e entra em `vermelhos`. A própria porta estabelece que rc 75 significa vez indisponível. Na volta, o mesmo rc recebe AMBIENTE e aumenta também `com_causa`. Isso altera o indicador dos 42%. `bin/suite.sh:35,993-1055` · `bin/trava_teste.sh:291` · `bin/volta_intermediaria.sh:143-144,169-170` · `bin/registro_job.py:429-433,745-752`.
+
+**B3 — BLOQUEIA. A cobertura da volta ainda perde evidência válida.**
+
+Contraexemplo pela porta real, com `OUT="logs/OBRA/volta recente"`. O shell produz o log normalmente. `_referencia` recusa o espaço, o escritor substitui a evidência pela referência ao código e a medida contabiliza o log como descoberto. R16 ensaia caminhos absoluto e relativo, ambos sem esse problema. `bin/volta_intermediaria.sh:87,155,172-175` · `bin/registro_job.py:277-280,443-446,626-630` · `bin/tests/test_registro_job.sh:812-821`.
+
+**B4 — BLOQUEIA. A atribuição por porta da sombra pode ser falsa.**
+
+`bin/sombra.sh --com-a-sombra "simular_folha exemplo" -- true` aceita o rótulo e produz a trilha que a medida atribui a `simular_folha.sh`. A ambiguidade é declarada, porém a contagem continua sendo incrementada na porta errada. `bin/sombra.sh:587-596` · `bin/sombra_trava.sh:24-31` · `bin/registro_job.py:676-684,759`.
+
+**B5 — BLOQUEIA. Perda conhecida de aviso pode desaparecer da contagem.**
+
+Se o fechamento de uma suite exceder seu prazo aguardando a trava do registro, com o canal de aviso indisponível, a CLI incrementa `_avisos_perdidos` e termina. O shell ignora a falha. Existe registro aberto, mas a perda conhecida permanece exclusivamente na memória do processo encerrado. `bin/registro_job.py:59-60,437-438,861-864` · `bin/suite.sh:46-54,80-83`.
+
+**Prazo da medida.** A cura de F9 está presente. Recuperação e varredura têm orçamentos independentes. O vencimento produz INDETERMINADA, progresso e contagens nulas de cobertura. `bin/registro_job.py:394-398,690-713`.
+
+Recibos efetivos de hoje classificados incorretamente e dimensão real das divergências [nao verificado]. Os anexos fornecidos contêm ensaios e mutantes, sem o censo de recibos de produção. [nao verificado]
+
+## 7. SEGREDO
+
+**B6 — BLOQUEIA. Caminho livre chega ao JSON pela porta normal.**
+
+`bin/suite.sh --dir "/tmp/nome ficticio"` encaminha o valor para `--arvore` antes da validação da candidata. `_arvore_pedida` transforma o caminho em relativo e conserva seus componentes, espaços e texto livre. O resultado entra em `declaracao.arvore`. A mesma passagem existe na volta e na bateria de host. `bin/suite.sh:61-68,265-266,282` · `bin/registro_job.py:283-299` · `bin/volta_intermediaria.sh:45-52` · `bin/suite_impacto_host.sh:45-47`.
+
+O aviso do módulo usa a classe da exceção. Os avisos substitutivos das portas usam mensagem fixa. R8 e R19 mordem a exposição nos argumentos inválidos, mas deixam de ensaiar o caminho declarado acima. `bin/registro_job.py:63-65,766-768` · `bin/suite.sh:49-54` · `bin/tests/test_registro_job.sh:353-373,961-963`.
+
+Exposição efetiva de dado pessoal [nao verificado].
+
+## 8. CUSTO
+
+- Cada tentativa concluída acrescenta **dois arquivos persistentes**, JSON e lock. São três publicações, com três sincronizações de arquivo e três de diretório, além das leituras e travas. `bin/registro_job.py:106-122,206-223,253-259,327-337,363-369` · `bin/colher_rc.py:66-83`.
+- A abertura percorre o acervo inteiro para recuperação, dentro do orçamento de 1,8 s. O fechamento dispõe de outro orçamento de 1,8 s. Tempo adicional efetivamente medido [nao verificado]. `bin/registro_job.py:69,394-398,413-423,436-446`.
+- Apenas a ACORDA representa 1.440 chamadas previstas por dia e, se todas registradas, **2.880 arquivos persistentes/dia**. `app/config/crons.py:346-347` · `bin/acorda.py:283,312` · `bin/registro_job.py:106-122`.
+
+**F1 — FILA. Retenção e custo crescente.** A lista de produtores da retenção não contempla `registro_jobs`. Após 30 dias, apenas a ACORDA pode acumular 86.400 arquivos persistentes. O custo e a eventual saturação reais estão [nao verificado]. `bin/retencao_disco.py:529-541` · `bin/registro_job.py:394-398`.
+
+## 9. PÉTREA
+
+Nenhum dos arquivos alterados integra diretamente a lista fechada. O novo selo tampouco nomeia os integrantes que fariam incidir a regra de fechamento por conteúdo. `bin/codex_pergunta.sh:345-358` · `bin/tests/test_registro_job.sh:1-1196`.
+
+Mudança direta de asserção de selo existente ausente do diff fornecido. Equivalência comportamental da bateria inteira [nao verificado].
+
+## 10. SELO
+
+Leitura das propriedades efetivamente cobradas:
+
+| Caso | Mordida encontrada |
+|---|---|
+| R1 | RC bruto/final e sinal. `bin/tests/test_registro_job.sh:61-73` |
+| R2 | Reserva concorrente exclusiva. `:76-83` |
+| R3 | Declaração imutável e término idempotente. `:86-105` |
+| R4 | Falha de escrita, trava ocupada e pipe cheio. `:108-143` |
+| R5 | Recuperação condicionada à vida do executor. Ressalva B7. `:149-188` |
+| R6 | Paternidade e subporta sem duplicação. `:195-208` |
+| R7 | RC, argv, ordem e competição dos auxiliares. `:244-279` |
+| R8 | Comando opaco e argumento inválido sanitizado. `:353-373` |
+| R9 | Varredura textual do escritor. Ressalva F2. `:376-385` |
+| R10 | Contagens, sombra e prazo ativo. Ressalva B7. `:388-461` |
+| R11 | Interrupção anterior à decisão. `:534-546` |
+| R12 | Decisão explícita no retorno verde. `:549-596` | [nao verificado]
+| R13 | Fato bruto, trava real e canal original de RC. `:606-651` |
+| R14 | Lançamento preservado sem escritor. `:658-700` |
+| R15 | Prazo e transporte da perda de aviso. `:703-749` |
+| R16 | Vínculo do recibo e evidência da volta. `:752-821` |
+| R17 | Paternidade entre raízes diferentes. `:824-873` |
+| R18 | Ausência do escritor e indisponibilidade do aviso. `:876-923` |
+| R19 | Distinção entre falha de exec e retorno do comando. `:929-963` |
+| R20 | RC bruto do host e decisão sem redirecionamento. `:966-982` |
+| R21 | Ausência de registro automático da sombra. `:985-1039` |
+| R22 | Posse do descritor pelo descendente. `:1051-1089` |
+| R23 | Entrega ordenada dos três sinais. `:1092-1129` |
+| R24 | Limpeza da decisão entre tentativas. `:1135-1176` |
+| C4 | Opção declarada pela bateria de host. `:1179-1189` |
+
+**B7 — BLOQUEIA. R5 e R10 dependem da velocidade da máquina.**
+
+R5 mantém o executor vivo por apenas 30 segundos e pressupõe que a primeira recuperação acontece dentro desse intervalo. R10 exige varredura completa de 200 registros dentro do prazo real. Contenção suficientemente longa reprova código correto. Ambos entram na bateria de host. `bin/tests/test_registro_job.sh:152,164,175-184,388-401` · `bin/suite_impacto_host.sh:58-59,92-105`.
+
+**B8 — BLOQUEIA. A certificação da morte pelo motivo correto está incompleta.**
+
+O M1a deve atingir a comparação de IDs em R21. Existe uma asserção imediatamente anterior, também sem texto, cobrando o RC. O extrato de x_5 não identifica qual morreu. O mesmo problema documental ocorre no M7b. O julgador de x_6 aceita qualquer `AssertionError`. `bin/tests/test_registro_job.sh:1022-1023,451,459` · `x_6_mutantes.txt:11-15`.
+
+Morte pelo motivo errado de M1a ou M7b [nao verificado]. As demais mensagens de x_5 são compatíveis com as propriedades pretendidas.
+
+## 11. CLASSES RECORRENTES
+
+**B9 — BLOQUEIA. Derivação paralela da decisão da volta.**
+
+Contraexemplo com `OUT.log` gravável e `OUT.porque` sendo um diretório. A condição de preparação falha, a suite não é chamada, a volta decide INFRA e o instrumento declara decisão `suite`. A guarda nova comprova que o grupo chegou ao fim, mas a derivação posterior atribui a decisão a uma etapa que não executou. `bin/volta_intermediaria.sh:117-135,151-165`.
+
+- **F2 — FILA. Segundo escritor.** R9 é uma busca textual. Um escritor que importe `pasta()` e publique diretamente no caminho retornado escaparia sem mencionar `registro_jobs`. Produtor desse tipo na cópia [nao verificado]. `bin/tests/test_registro_job.sh:376-385` · `bin/registro_job.py:96-97`.
+- **F3 — FILA. Validação do recibo.** Um `r.rc` reescrito com RC divergente e o mesmo ID continua coberto, pois o vínculo exige somente ID, estado terminado e caminho. Produtor real dessa divergência [nao verificado]. `bin/registro_job.py:615-623` · `bin/tests/test_registro_job.sh:764-778`.
+
+O escritor continua centralizado e reutiliza a publicação existente. Há leitor pela CLI `medida`. Efeito em produção [nao verificado]. `bin/registro_job.py:253-259,859-860`.
+
+A ausência de instrumentação automática das três portas da sombra está autorizada. O encerramento decorre do teto desta última volta. `app/docs/CORTES.md:1482`.
+
+## 23/12 11:52 · sessao a186e74979fa · PISTA-PESO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: registrar F10 e seguir o rito do pouso A | onde: bin/tests/test_pista_admissao.sh:46
+
+## 1. Bloqueios da c11
+
+| Bloqueio | Julgamento | Evidência |
+|---|---|---|
+| B1 — falhas anteriores ao lançamento | **Fechado** | `roda.out` é aberto antes do `Popen`. O NUL passa a produzir rc 71, seguido de limpeza e liberação da reserva. `bin/pista.sh:166-174`, `bin/pista_roda.sh:95-98,135-140`. |
+| B2 — reutilização de ID na volta | **Fechado** | O `mkdir` exclusivo impede reutilizar o diretório e lançar outro executor sobre o recibo existente. `bin/pista_retorno.sh:24-27`. |
+| B3 — `fim` truncado impede a volta | **Fechado** | A restauração confere colisões entre as raízes e realiza os renames sem interpretar datas. `bin/pista.sh:290-302`. |
+
+Nenhuma regressão de produção identificada nas alterações da c12 sobre a c11. Há uma fragilidade nova na repetição da prova de calendário, registrada em F10. `bin/tests/test_pista_admissao.sh:46-50,1053-1076`.
+
+## 2. Decisões do brief
+
+| Decisão | Julgamento | Evidência |
+|---|---|---|
+| D1 | **Cumprida** | Abertura anterior ao lançamento, descritor entregue ao executor e retirada da abertura posterior. `bin/pista.sh:166-174`, `bin/pista_roda.sh:119-133`. |
+| D2 | **Cumprida** | Captura estreita de `ValueError`, com limpeza antes do rc terminal. `bin/pista_roda.sh:95-104,135-145`. |
+| D3 | **Cumprida** | Guarda exclusiva, instalação do arquivo versionado no selo e comparação byte a byte descontando a guarda. `bin/pista_retorno.sh:25`, `bin/tests/test_pista_admissao.sh:723-727,822-842`. |
+| D4 | **Cumprida** | Retirada da inferência de calendário. `timedelta` continua necessário para a geração de IDs. `bin/pista.sh:151-159,295-302`. |
+| D5 | **Cumprida** | Quatro casos com as testemunhas requeridas. F9 corrigido pela espera do conteúdo `1` de `rc`. `bin/tests/test_pista_admissao.sh:410-422,829-842,895-916,1053-1076`. |
+| D6 | **Cumprida** | O censo literal solicitado consta da entrega. Os enumeradores genéricos também alcançam o arquivo novo, por exemplo `bin/tests/test_trava_teste.sh:41-64` e `bin/tests/test_recursos_sourced.sh:38-43`, sem identificar infração no servidor de retorno. `bin/pista_retorno.sh:1-56`, `x_a_entrega_c12.md:44`. |
+| D7 | **Cumprida** | As quatro mutações estão especificadas na entrega e suas mortes constam do placar. `x_a_entrega_c12.md:37-40`, `x_b_placar.txt:7-11`. |
+
+Existência física de `r.md` e instalação efetiva nas pistas [nao verificado].
+
+## 3. Segurança de `roda.out`
+
+- **Escrita antes da publicação:** possível e correta. O executor recebe stdout e stderr apontando para o arquivo já aberto no temporário. O rename conserva o inode e os descritores continuam válidos. `bin/pista.sh:162-174`.
+- **Perda de saída em publicação bem-sucedida:** o caminho examinado preserva os bytes escritos antes e depois do rename. O arquivo é aberto em append e stderr compartilha stdout. `bin/pista.sh:166-174`.
+- **Retenção do SSH ou da exclusão:** stdin aponta para `DEVNULL`, stdout e stderr para o arquivo, e o `Popen` usa o fechamento padrão dos demais descritores. A trava de admissão fica com o processo publicador. `bin/pista.sh:34-37,166-175`.
+- **Falha na abertura:** ocorre antes do `Popen`, portanto deixa zero executor lançado e zero pedido publicado. `bin/pista.sh:162-174`.
+
+**Falha depois do `Popen`.** Pode deixar transitoriamente um executor vivo sem pedido. A implementação não faz `kill` ou `wait` nesse caminho. Entretanto, antes de reservar peso ou executar Docker, o filho precisa adquirir a exclusão e conferir diretório, identidade e ausência de rc. Sem publicação válida, termina na guarda de autorização. `bin/pista.sh:167-174`, `bin/pista_roda.sh:27-28,119-132`.
+
+Essa janela já existia na c11. Na c12, um executor suspenso pode adicionalmente conservar aberto o inode do `roda.out` removido com o temporário até sua saída. A consequência demonstrada é retenção temporária do arquivo, sem nova autorização para executar a suite. `bin/pista.sh:162-174`, `bin/pista_roda.sh:121-123`.
+
+## 4. Servidor de retorno
+
+A guarda cobre ID corrente, adiantado, aniversário, retrocesso de relógio e dois pedidos simultâneos que produzam o mesmo nome. A exclusividade é aplicada à criação do diretório efetivamente solicitado. `bin/pista_retorno.sh:24-27`.
+
+O cliente trata corretamente rc 71 sem ID. Marca `_RP_SEM_ID`, tenta a outra pista elegível e, esgotadas as possibilidades, segue a política existente de rota. Pouso e ACORDA terminam com infraestrutura rc 71. `bin/suite.sh:638-656,669-677,399-410,825-831`.
+
+Ainda impedem a volta:
+
+- Pedido em `runs` sem `rc`, inclusive órfão legítimo produzido pelo predecessor que morreu entre a publicação e o lançamento. `x_5_servidor_atual.sh:24-27`, `bin/pista.sh:69-74,290-293`.
+- Colisão efetiva de nomes entre `runs` e `runs_antigos`. A conferência precede todos os renames. `bin/pista.sh:295-302`.
+
+Recibos terminais com `fim` vazio, truncado ou ausente podem ser restaurados pelo caminho atual. A ocorrência desses históricos nas pistas está [nao verificado]. `bin/pista.sh:295-302`.
+
+## 5. Captura de `ValueError`
+
+Para o NUL, a falha ocorre na validação local dos argumentos do `Popen`, antes de executar Docker. O caso18 exige ausência de lançamento, rc 71, peso zerado, remoção da cópia e conclusão do pedido seguinte. `bin/tests/test_pista_admissao.sh:64-65,895-916`.
+
+O `wait`, o `inspect` e a confirmação de término continuam fora da captura estreita. Uma exceção nesses pontos conserva a reserva. Nenhum produtor de `ValueError` posterior ao lançamento foi identificado no código examinado. `bin/pista_roda.sh:95-104,135-145`. Comportamento de exceções internas de outras implementações do Python [nao verificado].
+
+## 6. Selos e placar
+
+Os quatro casos executam os scripts versionados pela porta de produção, usando `SSH_ORIGINAL_COMMAND` e dublês de infraestrutura. A instrumentação do caso07 delega ao código original por `runpy`. `bin/tests/test_pista_admissao.sh:145-152,176-201`.
+
+| Caso | Testemunha conferida | RED e mutante no placar |
+|---|---|---|
+| 07 | Recusa sem ID, ausência de publicação e de tentativa de `Popen`, pedido seguinte concluído e stdout/stderr preservados. `bin/tests/test_pista_admissao.sh:410-422`. | RED07 e m1 morrem em `roda.out recusado publicou pedido`. `x_b_placar.txt:5,7`. |
+| 16 | Drenagem do predecessor, migração, volta, colisão recusada com arquivos preservados e pedido seguinte concluído. `bin/tests/test_pista_admissao.sh:730-842`. | m3 morre em `colisao aceitou id na volta`. `x_b_placar.txt:11`. |
+| 18 | NUL obtido da régua pelo pedido sem `--only`. Exige conclusão terminal e liberação do peso. `bin/tests/test_pista_admissao.sh:895-916`. | RED18 e m2 morrem em `labels_nul: falha anterior ao run prendeu pedido`. `x_b_placar.txt:8,10`. |
+| 23 | Restauração do histórico truncado, preservação dos bytes e recusa posterior da colisão. `bin/tests/test_pista_admissao.sh:1053-1076`. | RED23 e m4 morrem em `fim truncado impediu a volta`, com erro de interpretação de data. `x_b_placar.txt:6,9`. |
+
+Os quatro controles passaram e as sete execuções negativas atingiram as asserções esperadas no placar fornecido. `x_b_placar.txt:1-11`.
+
+**Sob carga:** as esperas são orientadas por eventos, com prazos de 15 segundos. Uma máquina suficientemente carregada ainda pode provocar timeout. Oscilação efetivamente observada nesses quatro casos [nao verificado]. `bin/tests/test_pista_admissao.sh:128-132,196-204,743-745,837-839`.
+
+As asserções retiradas também conferiam a integridade dos recibos durante as recusas temporais. Essa propriedade foi reancorada na recusa da publicação e na conferência dos arquivos restaurados. `bin/tests/test_pista_admissao.sh:730-749,813-842,1065-1076`.
+
+## FILA — 1
+
+**F10. A repetição do mutante D4 depende parcialmente do relógio real.**
+
+A retirada do formato de `date` com ano é correta para a c12. Quando o mutante restaura o código da c11, entretanto, esse formato volta a ser chamado e passa para `/bin/date` real. Dependendo do instante, a guarda temporal pode recusar o primeiro recibo válido antes de alcançar o `fim` truncado. A asserção continuará vermelha por outra causa. `bin/tests/test_pista_admissao.sh:46-50,1055-1070`.
+
+**Correção mínima:** fixar também o relógio com ano na preparação exclusiva do RED23/m4 e conferir o diagnóstico de `fromisoformat`. Na prova entregue, a causa correta está registrada. `x_b_placar.txt:6,9`.
+
+## BLOQUEIO — 0
+
+No diff inteiro, nenhum bloqueio adicional identificado. A decisão FIFO e a gravação da reserva continuam sob a mesma exclusão. O lançamento inconclusivo conserva o peso, e as consultas por ID preservam o acesso ao histórico. `bin/pista.sh:77-82,178-186`, `bin/pista_roda.sh:100-104,121-145`.
+
+A barreira operacional nas duas pistas, as medições posteriores, a identidade Git da cópia e a execução independente dos selos permanecem [nao verificado]. Conferência realizada exclusivamente por leitura.
 
 ## 23/12 11:50 · sessao 9c9284800182 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -510,386 +718,4 @@ diff --git a/app/escala/utils.py b/app/escala/utils.py
 
 Certificação pelo Code e opus verificador pendente [nao verificado].
 
-## 23/12 08:55 · sessao 17f5f54ae580 · ORDEM-CADASTRO-CELULA · verificador · origem=Code
-
-RESUMO: verde | proximo: volta de retirada autorizada, respeitada a vaga | onde: app/docs/RELATO.md:14
-
-## 1. Compatibilidade com a lei viva — verde [nao verificado]
-
-- **CORTE-LU2-06-PAGA:** “CADASTRO pela tela [...] com trilha e desfazivel pela mesma tela”. A redução preserva essas exigências. `app/docs/CORTES.md:707`.
-- **GUARDA-10-B:** “comp 10 paga a mao sem TXT nao e exportada, recalcula pela L-113”. Preservar o comportamento do dia e da HE respeita expressamente esse corte. `app/docs/PROMPTS.md:2967`.
-- **L-113:** “o sistema calcula o que tem”. A retirada das travas introduzidas pela marca preserva essa autorização. `app/docs/LEIS.md:160`.
-- **K9:** “predicado = competencia_entregue OU holerite publicado”. R1 restitui precisamente o predicado autorizado. `app/docs/CORTES.md:551`.
-- **L-001 e L-002:** “a cura vai no sitio que e a FONTE” e “TESTEMUNHA LE, NAO RECALCULA”. O recorte conserva as autoridades existentes para cada pergunta. `app/docs/LEIS.md:59-60`.
-
-O próprio registro do aval delimita expressamente a redução: “dia e hora extra seguem como na main”. `app/docs/LEIS.md:647`.
-
-## 2. Fidelidade do brief — verde [nao verificado]
-
-As quatro divergências anteriores estão fechadas no texto do brief.
-
-| Divergência | Trecho decisivo |
-|---|---|
-| x_5 — cartório e HE | R2: “volta a perguntar ao K6”. Restitui a composição consultada por ambos. `app/ponto/services/cartorio.py:1431`, `app/ponto/portas/he.py:397`. |
-| x_5 — materialização | R3: “recusa por exportada e por holerite publicado”. Retira o veto decorrente da marca. `app/ponto/management/commands/materializar_turnos.py:37-48`. |
-| x_5 — abandono | R3 restitui o arquivo inteiro. A guarda original consulta `competencia_entregue`. `app/ponto/management/commands/marcar_abandono_provisorio.py:99-104`. |
-| x_6 — tarefa administrativa | R2: “tarefa_do_dia.py volta inteiro ao 9298e0799”. Preserva as ações condicionadas por `exportada`. `app/chamados/services/tarefa_do_dia.py:285-290,376-383,626-639`. |
-
-### Consumidores do marco
-
-- `marcos_da_competencia` mantém campos distintos para `exportada` e `paga`. Os consumidores de `empresas_exportadas_no_escopo` recebem exclusivamente `['exportada']`, cuja autoridade é K6. `app/ponto/services/fechamento.py:1902,1923-1927`.
-- `materializar_turnos` apresenta o veto efetivo pelo campo `paga`. A exceção R3/R4 cobre esse consumidor. `app/ponto/management/commands/materializar_turnos.py:38-48`.
-- `pre_fechamento` consome `marco` e `violacoes` para relatório e contador. A escrita da pauta antecede essa leitura. `app/folha/management/commands/pre_fechamento.py:58-77`.
-- A cobrança em massa filtra os destinatários antes do envio. A escrita subsequente registra a ocorrência de cobrança. `app/chamados/views_cobrar.py:95-97,124-130`.
-
-A lista fechada e a restituição integral dos demais arquivos eliminam, no desenho do brief, os caminhos introduzidos pela marca que originaram B1–B4. `x_3_brief.md:9,19-22`.
-
-### Fila
-
-- O custo excede os quatro arquivos anunciados. A ampliação quantitativa decorre da retirada das integrações anteriores. `app/docs/RELATO.md:14`, `x_3_brief.md:11`.
-- Os controles por holerite precisam respeitar o alcance original de cada consumidor. A recusa automática de HE e a lavratura do retrato anterior consultam K6. `app/ponto/portas/he.py:397`, `app/ponto/services/he_pendente_lavrado.py:339-346`.
-- Permanece a obrigação específica do **CORTE-RESSUSCITAR-TEM-DONO** de lista textual ao DP para perguntas ressuscitadas de competência paga. O próprio corte atribui sua construção às fatias F5/F6. A redução da K1 não quita essa obrigação. `app/docs/CORTES.md:724`, `app/docs/BACKLOG.md:2250`.
-
-## 3. Teto e vagas — verde [nao verificado]
-
-- **Apetite:** “Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar”. A opção escolhida autoriza literalmente uma volta de retirada e uma leitura. `CLAUDE.md:280-281`, `app/docs/RELATO.md:14`.
-- **CODEX-SO-CONSTROI-V2:** “construir; conferir aval; o verificador de volta”. O opus final continua exigível no rito de pouso. `app/docs/CORTES.md:1111-1116`.
-- **PARALELO-ABRE-NO-COMBOIO:** “FABRICA e PRODUTO juntas, uma vaga cada”. A emenda posterior permite abrir Codex durante a primeira rodada de bateria de host. `app/docs/PROMPTS.md:4199`, `app/docs/CORTES.md:1411`.
-- **ORDEM-VIVA:** permanece a precedência da cadeia de instrumentos quando houver passo andável. `app/docs/CORTES.md:893`. Disponibilidade efetiva da vaga [nao verificado].
-
-**Limite da conferência:** a cópia disponível contém os predicados anteriores à K1. `app/folha/export.py:733-744`, `app/chamados/services/vigia_fio.py:853-861`. A equivalência byte a byte com os commits citados, os leitores efetivos do K10 na BASE, a execução dos REDs e a eliminação efetiva dos quatro defeitos ficam [nao verificado].
-
-Nenhum arquivo alterado.
-
-## 23/12 08:50 · sessao b9c7181bd013 · O121 · verificador · origem=Code
-
-RESUMO: vermelho | bloqueia 1 | fila 2 | proximo: preservar tratamento de excecao e medir frota | onde: app/escala/utils.py:1323
-
-1. **Sem carga — conferido.** O escritor, flip humano, cartório, espelho, PDF e flip automático conservam seus caminhos anteriores. `app/ponto/services/veredito_celula.py:548`, `app/ponto/services/flip_batida.py:31`, `app/ponto/services/cartorio.py:1396`, `app/ponto/services/espelho.py:512`, `app/relatorios/pdf_espelho.py:280`, `app/ponto/services/flip_auto.py:312`. Só o calendário ativa `_ensaio`. Os demais construtores usam o argumento padrão, inclusive app, D4, suprajuiz, painel, furos, cadastro, previsto, fábrica, tarefa e carga da vida. `app/ponto/turnos.py:3327`, `app/colaboradores/services/calendario.py:442`, `app/chamados/services/tarefa_do_dia.py:566`, `app/chamados/services/carga_pergunta_viva.py:82`.
-
-2. **Com carga — B1 bloqueia.**
-   - Vínculos e geradoras conservam vigência, precedência e ordenação. A unicidade de `(colaborador, data_inicio)` elimina empate nessa ordenação. `app/ponto/turnos.py:3400-3417`, `app/escala/alimentacao.py:145-158`, `app/escala/models.py:1150-1151`.
-   - Células, DNA e reserva de 60 dias conservam os recortes. Foto de folgas inclui a véspera e meses inteiros. Folgas lançadas mantêm o carregador da pessoa, ordenado por PK. Cobertura mantém `para='folha'`, recorte inclusivo e catálogo fresco. `app/ponto/turnos.py:3337-3348,3419-3441`, `app/escala/utils.py:1308-1315,1574-1576,1630-1637`.
-   - **Regressão:** falha na consulta de justificativas antes resultava em conjunto vazio. Com carga, a exceção propaga até a abertura do calendário. Incidência real [nao verificado]. Bloqueia pela mudança de comportamento introduzida nesta volta. `app/escala/utils.py:1323-1333`, `app/ponto/turnos.py:3443-3449`, `CLAUDE.md:167-171`.
-
-3. **Mistura — nenhum vazamento identificado.** Cada recorte cria um dicionário, a célula ensaiada recebe cópia e ata própria, a foto usa `frozenset` e os overlays modificam as linhas da grade. Os ecos são reinicializados em cada julgamento. `app/ponto/turnos.py:3386,365`, `app/escala/utils.py:1247-1257,1340-1390,2075-2093`, `app/escala/alimentacao.py:104`.
-
-4. **Instante — preservado.** Histórico apurável integral no ensaio, substituição em `[D,D+2)`, corte inclusivo na apresentação e retratada excluída da apuração. `app/colaboradores/services/calendario.py:439-446`, `app/ponto/services/veredito_celula.py:403-410`, `app/escala/utils.py:1466-1481`.
-
-5. **Custo — F1, fila de medida.** A janela histórica é carregada mesmo sem candidato. Cada `celulas_de` percorre o mapa inteiro em memória. Pode pesar para vínculos antigos apesar da redução de SQL. Custo de col278, quantidade efetiva de grades e economia líquida [nao verificado]. `app/ponto/turnos.py:3336-3355,3386`, `app/colaboradores/services/calendario.py:442,191-195`.
-
-6. **L-111 — conferido.** `fatos_do_periodo` conserva seu carregador interno. A grade usa o mesmo carregador pela carga. As duas fotos e as duas leituras de folgas lançadas são constantes no percurso testado. M7 e M8 demonstram crescimento quando se retira o reúso. `app/ponto/precedencia.py:333-353`, `app/ponto/turnos.py:3419-3430`, `app/ponto/services/espelho.py:396,1128`, `x_5_placar.txt:9-10`.
-
-7. **Testes — F2, fila de qualidade.** Há provas de comportamento e de forma. M2 produz três `KeyError` por deficiência dos dublês, mas também falha corretamente pela perda da batida posterior. M10 verifica assinatura. As duas telas comparam o contexto por igualdade Python, na própria cópia, retirando somente a carga do simulador. A igualdade contra a base e dos atributos transitórios permanece [nao verificado]. `app/ponto/tests/test_resolver_f1a.py:890,949`, `app/core/tests/test_selo_performance.py:529-582`, `x_5_placar.txt:4,12,51-63`.
-
-8. **Dinheiro — nenhum novo caminho de gravação identificado.** O ensaio permanece em memória e o POST reconfere sob trava. O teste da virada compara Batida, CelulaDia, FechamentoMensal e DiaPago antes e depois da recusa. `app/ponto/services/veredito_celula.py:466-470,514-617`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:118-122,789-795`.
-
-9. **Pouso.** Sanar B1. Controle de 408 testes verde conforme `x_5_placar.txt:1`. Suite integral, paridade base–cópia na sombra e cumprimento do teto de 3 segundos [nao verificado]. Esses portões seguem obrigatórios. `CLAUDE.md:167-179`. [nao verificado]
-
-Revisão exclusivamente de leitura. Nenhum arquivo alterado.
-
-## 23/12 08:49 · sessao eebc11b5795d · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED, suite, mutantes e sombra, seguido do opus verificador | onde: app/chamados/services/disputa_emissao.py:258
-
-## Entrega
-
-- Releitura única da ocupação quando há mais de um chamado compatível. A segunda leitura reutiliza a mesma consulta. `app/chamados/services/disputa_emissao.py:248–261`
-- Reconstrução dos candidatos na ordem original, reutilizando os dias já perguntados. O desempate recebe os candidatos finais. `app/chamados/services/disputa_emissao.py:212–268`
-- Tetos de duas, uma e zero consultas de ocupação cobertos pelos selos. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:90,180,199`
-
-LEI-AKITA: origem=app/chamados/services/disputa_emissao.py:258, testemunha=app/chamados/juizes.py:90 e :2443, RED=app/chamados/tests/test_selo_mapa_motivos_do_dia.py:108 e :128, quem-mais-le=app/chamados/reconciliador.py:2022 e app/chamados/services/disputa_emissao.py:461 e :463, juizes novos=0, padrao=Identity Map
-
-## REDs
-
-Escritos antes da alteração do derivador, com datas fixas e chamada ao juiz real.
-
-| Caso | Asserção | Falha esperada na BASE |
-|---|---|---|
-| R1 — segundo ocupado durante a leitura | `(None, None)` | `(segundo, dia)` |
-| R2 — segundo liberado durante a leitura | `(segundo, dia)` | `(None, None)` |
-| Mesmo dia, primeiro livre e segundo ocupado | `(primeiro, dia)` | Verde | [nao verificado]
-
-Respectivamente, `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:126,149,153–161`. Execução na BASE [nao verificado].
-
-R2 também exige uma única chamada ao juiz de dia para cada chamado. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:150`
-
-## Mutantes
-
-Os onze patches passaram individualmente por `git apply --check` e análise sintática. A morte pela suíte permanece [nao verificado]. Cada patch parte da cópia corrigida. [nao verificado]
-
-### M1 — Voltar ao `exists()` por candidato
-
-Selo que deve matar — `test_MORDE_oito_chamados_duas_consultas_de_ocupacao`, asserção do teto de duas consultas em `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:90`.
-
-```diff
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -200,25 +200,9 @@
-         or ctx.get('data')
-     cands = []
--    vivos = {
--        ch.pk: ch for ch in ChamadoColaborador.objects.filter(
--            colaborador=disputa.colaborador,
--            status_local__in=VIVOS,
--        ).exclude(categoria='disputa_supervisao')
--    }
--    ocupados = None
--    compativeis = []
--    dias = {}
--
--    def considerar(ch):
--        # C5-FABRICA (16/09): o dia do chamado e o do juiz (chamados/juizes.py::dia_do_fato), nao o data_turno cru
--        if ch.pk not in dias:
--            _dia_ch = dia_do_fato(ch)
--            dias[ch.pk] = _dia_ch.isoformat() if _dia_ch else None
--        dt_ch = dias[ch.pk]
--        if data_ctx and dt_ch and str(dt_ch) != str(data_ctx):
--            return
--        cands.append((ch, dt_ch))
--
--    for ch in vivos.values():
-+    vivos = ChamadoColaborador.objects.filter(
-+        colaborador=disputa.colaborador,
-+        status_local__in=VIVOS,
-+    ).exclude(categoria='disputa_supervisao')
-+    for ch in vivos:
-         cat = (ch.categoria or '').lower().strip()
-         sub = (ch.subcategoria or '').lower().strip()
-@@ -244,25 +228,14 @@
-         # desta funcao, e trocar por `pergunta_viva` custaria o juiz inteiro
-         # por candidato num caminho que roda por emissao.
--        # So na primeira passagem que casa com o motivo, usando os IDs ja
--        # carregados. A ocupacao e local a esta derivacao.
--        compativeis.append(ch)
--        if ocupados is None:
--            consulta_ocupacao = PerguntaDisputa.objects.filter(
--                chamado_destino_id__in=vivos.keys(), motivo=motivo,
--                materializada_em__isnull=True,
--            ).order_by().values_list('chamado_destino_id', flat=True)
--            ocupados = set(consulta_ocupacao)
--        if ch.pk in ocupados:
-+        if PerguntaDisputa.objects.filter(
-+                chamado_destino=ch, motivo=motivo,
-+                materializada_em__isnull=True).exists():
-             continue
--        considerar(ch)
--    if len(compativeis) > 1:
--        # A emissao pode ocupar ou liberar outro chamado durante a leitura dos
--        # dias. Reexecute a consulta uma vez (.all() descarta o cache do QS).
--        ocupados_agora = set(consulta_ocupacao.all())
--        if ocupados_agora != ocupados:
--            cands.clear()
--            for ch in compativeis:
--                if ch.pk not in ocupados_agora:
--                    considerar(ch)
-+        # C5-FABRICA (16/09): o dia do chamado e o do juiz (chamados/juizes.py::dia_do_fato), nao o data_turno cru
-+        _dia_ch = dia_do_fato(ch)
-+        dt_ch = _dia_ch.isoformat() if _dia_ch else None
-+        if data_ctx and dt_ch and str(dt_ch) != str(data_ctx):
-+            continue
-+        cands.append((ch, dt_ch))
-     if len(cands) > 1:
-         cands = _desempatar_pelo_turno(disputa.colaborador, data_ctx, motivo, cands)
-```
-
-### M2 — Retirar o filtro de motivo
-
-Selo que deve matar — `test_MORDE_pendente_de_OUTRO_motivo_nao_tranca_a_porta`, asserção do destino em `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:234`.
-
-```diff
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -249,5 +249,5 @@
-         if ocupados is None:
-             consulta_ocupacao = PerguntaDisputa.objects.filter(
--                chamado_destino_id__in=vivos.keys(), motivo=motivo,
-+                chamado_destino_id__in=vivos.keys(),
-                 materializada_em__isnull=True,
-             ).order_by().values_list('chamado_destino_id', flat=True)
-```
-
-### M3 — Retirar o filtro de carimbo nulo
-
-Selo que deve matar — `test_MORDE_pendente_MATERIALIZADA_do_mesmo_motivo_nao_barra`, asserção do destino em `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:258`.
-
-```diff
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -250,5 +250,4 @@
-             consulta_ocupacao = PerguntaDisputa.objects.filter(
-                 chamado_destino_id__in=vivos.keys(), motivo=motivo,
--                materializada_em__isnull=True,
-             ).order_by().values_list('chamado_destino_id', flat=True)
-             ocupados = set(consulta_ocupacao)
-```
-
-### M4 — Filtrar também pela disputa
-
-Selo que deve matar — `test_MORDE_pendente_do_MESMO_motivo_SEGUE_barrando`, `assertIsNone` em `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:245`.
-
-```diff
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -250,5 +250,5 @@
-             consulta_ocupacao = PerguntaDisputa.objects.filter(
-                 chamado_destino_id__in=vivos.keys(), motivo=motivo,
--                materializada_em__isnull=True,
-+                materializada_em__isnull=True, disputa=disputa,
-             ).order_by().values_list('chamado_destino_id', flat=True)
-             ocupados = set(consulta_ocupacao)
-```
-
-### M5 — Ler a ocupação antes do motivo
-
-Selo que deve matar — `test_MORDE_batida_espuria_NAO_responde_por_orfao_14h`, asserção de zero consultas em `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:199`.
-
-```diff
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -206,5 +206,9 @@
-         ).exclude(categoria='disputa_supervisao')
-     }
--    ocupados = None
-+    consulta_ocupacao = PerguntaDisputa.objects.filter(
-+        chamado_destino_id__in=vivos.keys(), motivo=motivo,
-+        materializada_em__isnull=True,
-+    ).order_by().values_list('chamado_destino_id', flat=True)
-+    ocupados = set(consulta_ocupacao)
-     compativeis = []
-     dias = {}
-@@ -247,10 +251,4 @@
-         # carregados. A ocupacao e local a esta derivacao.
-         compativeis.append(ch)
--        if ocupados is None:
--            consulta_ocupacao = PerguntaDisputa.objects.filter(
--                chamado_destino_id__in=vivos.keys(), motivo=motivo,
--                materializada_em__isnull=True,
--            ).order_by().values_list('chamado_destino_id', flat=True)
--            ocupados = set(consulta_ocupacao)
-         if ch.pk in ocupados:
-             continue
-```
-
-### M6 — Perguntar o dia antes da ocupação
-
-Selo que deve matar — `test_MORDE_dia_so_depois_do_motivo_e_da_ocupacao`, `assert_not_called` em `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:304`.
-
-O selo agora envolve o juiz real na primeira derivação, para que o mutante falhe pela asserção. Na segunda derivação continua exigindo a propagação da exceção. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:300–312`
-
-```diff
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -247,4 +247,6 @@
-         # carregados. A ocupacao e local a esta derivacao.
-         compativeis.append(ch)
-+        _dia_ch = dia_do_fato(ch)
-+        dias[ch.pk] = _dia_ch.isoformat() if _dia_ch else None
-         if ocupados is None:
-             consulta_ocupacao = PerguntaDisputa.objects.filter(
-```
-
-### M7 — Escolher o primeiro candidato
-
-Selo que deve matar — `test_MORDE_sem_turno_aberto_segue_None`, `assertIsNone` em `app/chamados/tests/test_selo_desempate_destino.py:116`.
-
-```diff
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -266,5 +266,5 @@
-                     considerar(ch)
-     if len(cands) > 1:
--        cands = _desempatar_pelo_turno(disputa.colaborador, data_ctx, motivo, cands)
-+        cands = cands[:1]
-     if len(cands) != 1:
-         if len(cands) > 1:
-```
-
-### M8 — Tirar a releitura
-
-Selos que devem matar — R1 e R2, asserções dos pares em `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:126,149`.
-
-```diff
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -256,13 +256,4 @@
-             continue
-         considerar(ch)
--    if len(compativeis) > 1:
--        # A emissao pode ocupar ou liberar outro chamado durante a leitura dos
--        # dias. Reexecute a consulta uma vez (.all() descarta o cache do QS).
--        ocupados_agora = set(consulta_ocupacao.all())
--        if ocupados_agora != ocupados:
--            cands.clear()
--            for ch in compativeis:
--                if ch.pk not in ocupados_agora:
--                    considerar(ch)
-     if len(cands) > 1:
-         cands = _desempatar_pelo_turno(disputa.colaborador, data_ctx, motivo, cands)
-```
-
-### M9 — Reler sem refazer os candidatos
-
-Selos que devem matar — R1 e R2, asserções dos pares em `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:126,149`.
-
-```diff
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -259,10 +259,5 @@
-         # A emissao pode ocupar ou liberar outro chamado durante a leitura dos
-         # dias. Reexecute a consulta uma vez (.all() descarta o cache do QS).
--        ocupados_agora = set(consulta_ocupacao.all())
--        if ocupados_agora != ocupados:
--            cands.clear()
--            for ch in compativeis:
--                if ch.pk not in ocupados_agora:
--                    considerar(ch)
-+        set(consulta_ocupacao.all())
-     if len(cands) > 1:
-         cands = _desempatar_pelo_turno(disputa.colaborador, data_ctx, motivo, cands)
-```
-
-### M10 — Retirar os ocupados sem recuperar os liberados
-
-Selo que deve matar — R2, asserção do par `(segundo, dia)` em `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:149`.
-
-```diff
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -261,8 +261,5 @@
-         ocupados_agora = set(consulta_ocupacao.all())
-         if ocupados_agora != ocupados:
--            cands.clear()
--            for ch in compativeis:
--                if ch.pk not in ocupados_agora:
--                    considerar(ch)
-+            cands[:] = [(ch, dt_ch) for ch, dt_ch in cands if ch.pk not in ocupados_agora]
-     if len(cands) > 1:
-         cands = _desempatar_pelo_turno(disputa.colaborador, data_ctx, motivo, cands)
-```
-
-### M11 — Reler com um único chamado compatível
-
-Selo que deve matar — `test_MORDE_chamado_de_turno_responde_pelo_intervalo_do_mesmo_dia`, asserção de exatamente uma consulta em `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:180`.
-
-```diff
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -256,5 +256,5 @@
-             continue
-         considerar(ch)
--    if len(compativeis) > 1:
-+    if compativeis:
-         # A emissao pode ocupar ou liberar outro chamado durante a leitura dos
-         # dias. Reexecute a consulta uma vez (.all() descarta o cache do QS).
-```
-
-## Estado do PRONTO
-
-- Sintaxe Python e `git diff --check` conferidos nos dois arquivos autorizados.
-- Pelo dado fornecido, com ocupação estável, o custo adicional máximo previsto é de 810 consultas, preservando uma economia de 7.173 consultas. A economia efetiva na sombra e a identidade dos resultados estão [nao verificado].
-- RED executado, suíte verde, morte dos onze mutantes, volta e verificador com bloqueia 0 [nao verificado]. [nao verificado]
-
-A construção está entregue para certificação pelo Code e pelo opus verificador.
-
-_6776 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6779 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
