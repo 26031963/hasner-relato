@@ -1,7 +1,335 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 04:33** · publicado em **23/12/2026 04:34** (UTC-3)
+> Ultima resposta processada: **23/12/2026 04:37** · publicado em **23/12/2026 04:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 04:37 · sessao b0cbb84ab0a2 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 7 | fila 5 | proximo: corrigir cobertura, prazo, canal de aviso, ordem de trava e selo | onde: bin/registro_job.py:733
+
+## 6. MEDIDA
+
+As contagens fecham somente sobre os registros legíveis selecionados pela janela:
+
+`verde + CODIGO + AMBIENTE + SUPERADO + SEM CAUSA + sem_final` [nao verificado]
+
+DONO MORTO integra `sem_final` e também DESCOBERTO. Os ilegíveis são contados antes do filtro temporal. Os rastros de uma mesma tentativa podem aparecer várias vezes em DESCOBERTO. Portanto, a soma geral não representa um universo de tentativas distintas. `bin/registro_job.py:795-838`
+
+**B1 — BLOQUEIA — Registro dividido entre raízes.** Na chamada direta da volta com motivo `pouso OBRA`, a volta abre o registro na árvore instalada e executa a suite da candidata. Exporta ID e obra, mas omite `REGISTRO_JOB_RAIZ`. Sem essa variável previamente definida, a suite filha registra na candidata. A medida da árvore instalada perde essa tentativa. `bin/volta_intermediaria.sh:43-45,112-116`, `bin/registro_job.py:68-71,737`
+
+**B2 — BLOQUEIA — Evidência de saída classificada incorretamente.** Uma volta executada numa cópia, com saída absoluta dentro dos próprios `logs/OBRA/` e sem `REGISTRO_JOB_RAIZ`, produz seu `.log` normalmente. O fechamento guarda a referência fixa `bin/volta_intermediaria.sh#decisao`. A medida considera aquela saída descoberta, embora a volta esteja registrada. `bin/volta_intermediaria.sh:143-162`, `bin/registro_job.py:758-762`
+
+**B3 — BLOQUEIA — Perda com rastro independente ignorado.** O cron chama `sombra.sh --refazer`. Se a abertura do registro falhar por contenção da trava local, a operação prossegue e `trancar_sombra` escreve `logs/sombra_espera.jsonl`. A medida ignora essa trilha, apesar de existir um produtor real de tentativas descobertas. `app/config/crons.py:385-386`, `bin/sombra.sh:589-606`, `bin/sombra_trava.sh:26-32`, `bin/registro_job.py:733-793`
+
+**B4 — BLOQUEIA — Medida sem resultado sob crescimento do acervo.** Recuperação, leitura integral dos JSONs, varredura dos logs e cruzamento das trilhas compartilham 1,8 segundo. Ao vencer, a CLI devolve 1 sem publicar medida parcial. O cron da ACORDA gera continuamente registros para esse acervo. R10 desativa precisamente o prazo na prova com 200 tentativas. O volume em que a medida deixa de caber no prazo está [nao verificado]. `bin/registro_job.py:47-65,367-385,795-838,931-935`, `app/config/crons.py:346`, `bin/tests/test_registro_job.sh:338-352`
+
+| Recibo dentro da janela | Classificação |
+|---|---|
+| Sem `job=` ou vazio | DESCOBERTO |
+| ID aberto, ilegível, inexistente ou com evidência de outro caminho | INDETERMINADO |
+| ID terminado com evidência do mesmo caminho | Coberto |
+
+`bin/registro_job.py:744-755`
+
+**F1 — FILA — Recibo reescrito com conteúdo divergente.** Um recibo que conserve o ID e o caminho, mas troque `rc=0` por `rc=1`, continua coberto. Também falta conferir o tipo da tentativa associada. R16 prova a reescrita idêntica e o ID de outro caminho. Produtor real dessa reescrita divergente [nao verificado]. `bin/registro_job.py:750-755`, `bin/tests/test_registro_job.sh:616-648`
+
+Os anexos fornecidos não apresentam os recibos reais de hoje necessários para classificá-los individualmente. Quantidades efetivas e incidência dos contraexemplos em produção [nao verificado].
+
+## 7. SEGREDO
+
+**B5 — BLOQUEIA — Diagnóstico anterior à sanitização.** A CLI executa `parse_args()` fora do tratamento que reduz os erros à classe da exceção. Contraexemplo pela entrada de produção `executa`, com `--paralelo=TOKEN-PRIVADO`: o argumento inválido chega ao diagnóstico do parser. As portas também encaminham diretamente ao descritor de aviso o diagnóstico do interpretador quando o módulo está ausente. R18 exige somente que esse aviso tenha conteúdo. `bin/registro_job.py:41-43,851-854,892-893`, `bin/suite_impacto_host.sh:18-24`, `bin/tests/test_registro_job.sh:720-731`
+
+**F2 — FILA — Campos de metadados permissivos.** A árvore pedida entra como caminho relativo, inclusive com componentes livres. O titular adiado guarda o caminho absoluto da trava e o caminho temporário. Esses metadados chegam ao JSON ou fato local por portas reais. A presença efetiva de nome pessoal ou segredo nesses campos está [nao verificado]. `bin/volta_intermediaria.sh:36-44`, `bin/registro_job.py:233-270,450-482`
+
+O comando opaco, no caminho normal de `executa`, vira rótulo fechado e contagem de argumentos. `bin/registro_job.py:610-619`
+
+## 8. CUSTO
+
+| Operação | Acréscimo estrutural |
+|---|---|
+| Job comum | 2 arquivos persistentes, 3 publicações, 6 `fsync` |
+| Titular da sombra | Publicações duráveis e fatos temporários de abertura e fechamento |
+| Filho adiado | 2 fatos locais, mais publicação durável na recolha |
+| Suite VM | Até 2 arquivos temporários adicionais | [nao verificado]
+
+`bin/registro_job.py:88-100,184-199,273-310,336-342,450-504,559-587`, `bin/colher_rc.py:66-83`, `bin/suite.sh:977-979,1018-1020`
+
+A ACORDA está configurada para uma passagem por minuto. Isso representa até **1.440 jobs e 2.880 arquivos persistentes por dia**, pela ACORDA sozinha. `app/config/crons.py:346-347`
+
+**F3 — FILA — Retenção.** O coletor remove os fatos locais publicados. Os JSONs duráveis e suas travas permanecem. A retenção examinada seleciona arquivos `.log`, deixando esses dois tipos fora. Retenção externa, bytes por dia e tempo efetivo adicional [nao verificado]. `bin/registro_job.py:583-587`, `bin/retencao_disco.py:385-405`
+
+## 9. PÉTREA
+
+O diff apresentado não toca diretamente nenhum dos 12 itens fechados. O selo novo também não contém os nomes pelos quais o juiz reconhece esses itens. `bin/codex_pergunta.sh:345-358`, `bin/tests/test_registro_job.sh:1`
+
+Os três selos restaurados mantêm as seguintes provas na cópia:
+
+| Selo | Prova preservada pela leitura |
+|---|---|
+| `test_suite_impacto_host_mundo.sh` | Entrega da montagem, RC e SHA da porta candidata. `bin/tests/test_suite_impacto_host_mundo.sh:135-162,651-675` |
+| `test_suite_impacto.py` | Seleção da volta e propagação do RC da bateria. `bin/tests/test_suite_impacto.py:668-714` |
+| `test_volta_intermediaria_rc.sh` | Precedência do veredito, tradução dos RCs e mutantes do Ruff. `bin/tests/test_volta_intermediaria_rc.sh:115-175` |
+
+Igualdade byte a byte com a main e execução dos três selos nesta recomposição [nao verificado]. A cópia não disponibiliza o histórico Git para comparação independente.
+
+## 10. SELO
+
+O anexo x_5 informa controle verde e mutantes derrubados nas linhagens anteriores. A execução desses resultados no hash desta leitura está [nao verificado]. [nao verificado]
+
+| Caso | Mordida conferida pela leitura |
+|---|---|
+| R1 | RC bruto e devolvido, inclusive 124 e morte por sinal. `bin/tests/test_registro_job.sh:61` |
+| R2 | Exclusividade do ID entre concorrentes. `bin/tests/test_registro_job.sh:76` |
+| R3 | Declaração imutável e fechamento divergente. `bin/tests/test_registro_job.sh:86` |
+| R4 | Pasta indisponível e flock ocupado. `bin/tests/test_registro_job.sh:108` |
+| R5 | Morte comprovada, executor vivo e recuperação pela medida. `bin/tests/test_registro_job.sh:125` |
+| R6 | Vínculo parental e ausência de nova tentativa na subporta. `bin/tests/test_registro_job.sh:171` |
+| R7 | Ordem, argv, tradução de RC e portas com dublês. `bin/tests/test_registro_job.sh:211` |
+| R8 | Segredo sintético no executável e argumento. `bin/tests/test_registro_job.sh:309` |
+| R9 | Tripwire textual, insuficiente como prova de escritor único. F4 abaixo. `bin/tests/test_registro_job.sh:326` |
+| R10 | Denominador e cobertura. Prazo retirado na prova de volume, B4. `bin/tests/test_registro_job.sh:338` |
+| R11 | TERM anterior à decisão. `bin/tests/test_registro_job.sh:444` |
+| R12 | Decisão explícita nas saídas verdes. `bin/tests/test_registro_job.sh:456` |
+| R13 | Bruto separado do RC final e segunda suite entrando antes da publicação. `bin/tests/test_registro_job.sh:509` |
+| R14 | ACORDA com escritor indisponível, com passagem substituída por dublê. `bin/tests/test_registro_job.sh:556` |
+| R15 | Ausência de escrita após prazo simulado. `bin/tests/test_registro_job.sh:601` |
+| R16 | ID correto, aberto, ilegível, ausente e relance com falha. `bin/tests/test_registro_job.sh:616` |
+| R17 | Obra, árvore e cadeia de IDs. A fixture fornece explicitamente a raiz, deixando escapar B1. `bin/tests/test_registro_job.sh:671,694-705` |
+| R18 | Igualdade da decisão com escritor ausente e canal separado. `bin/tests/test_registro_job.sh:709` |
+| R19 | Exec recusado versus retorno legítimo e causa sem decisão. `bin/tests/test_registro_job.sh:734` |
+| R20 | Bruto anterior à tradução e ausência de nascimento. `bin/tests/test_registro_job.sh:768` |
+| R21 | Identidades, quantidade de filhos e publicação da sombra. Falta a disputa descrita em B7. `bin/tests/test_registro_job.sh:780` |
+| R22 | Descendente com posse retida ou devolvida. Possui corrida, B6. `bin/tests/test_registro_job.sh:845` |
+| R23 | Repasse de TERM, INT e HUP mediante marcadores observados. `bin/tests/test_registro_job.sh:897` |
+| R24 | Reinício do bruto entre pedidos e conservação dos IDs. `bin/tests/test_registro_job.sh:940` |
+| C1 | Abertura tardia após remoção da pasta. `bin/tests/test_registro_job.sh:967` |
+| C2 | Filho morto sem fato final. `bin/tests/test_registro_job.sh:1012` |
+| C3 | Titular inexistente, pasta alheia e symlink. `bin/tests/test_registro_job.sh:1049` |
+| C4 | Variante com três argumentos da volta. `bin/tests/test_registro_job.sh:1082` |
+| C5 | Contenção observada dos dois lados e vencimento do prazo. Ainda compartilha a trava global de `/tmp`. `bin/tests/test_registro_job.sh:1093-1209` |
+| C6 | Vida incerta preservada. `bin/tests/test_registro_job.sh:1211` |
+| C7 | Modo inseguro e UID divergente. `bin/tests/test_registro_job.sh:1242` |
+
+**B6 — BLOQUEIA — R22 pode reprovar código correto.** Na variante `retendo=False`, o filho abre `filho.rc` para escrita depois de já soltar o FD 8. O teste pode observar a existência do arquivo entre a abertura e o `echo`, passar pela condição de espera e encontrar conteúdo vazio na asserção seguinte. C1 utiliza também a condição de conteúdo não vazio. O vermelho desse selo derruba a bateria de host. `bin/tests/test_registro_job.sh:862-884,996-997`, `bin/suite_impacto_host.sh:80-94`
+
+## 12. CLASSES
+
+**B7 — BLOQUEIA — Ordem de trava operacional ainda vulnerável.** `_trava_local` é o flock do próprio `/tmp`. O novo titular conserva essa trava durante reserva e publicação durável. Enquanto isso, outro titular pode estar com a sombra presa e chamar `--conferir`, que precisa da mesma trava local.
+
+Contraexemplo concreto: uma foto já detém a sombra. Outra chamada inicia a reserva de um titular e segura `_trava_local` durante a escrita durável. O `--conferir` da primeira foto espera pela escrita da segunda, prolongando a posse operacional e podendo consumir o prazo de uma terceira chamada. `bin/registro_job.py:428-435,462-482`, `bin/simular_folha.sh:125-128`, `bin/sombra_trava.sh:17-34`
+
+R21 intercepta a aquisição de `_trava` e verifica a posse naquele instante. Seu comentário promete cobrar qualquer publicação durante a posse, mas a prova não cobre essa contenção entre titulares. `bin/tests/test_registro_job.sh:783-787`
+
+C5 também utiliza o inode global de `/tmp`. Duas execuções literais concorrentes podem disputar a trava que C5c deliberadamente conserva até o prazo vencer. A bateria isolada monta seu próprio `/tmp`, mas a entrada avulsa continua sujeita à disputa. `bin/tests/test_registro_job.sh:1197-1209`, `bin/suite_impacto_host.sh:261-263`
+
+**F4 — FILA — Tripwire de segundo escritor insuficiente.** R9 procura a palavra `registro_jobs`. Seu mutante acrescenta um comentário. Um segundo escritor que obtivesse o caminho por `registro_job.pasta()` escaparia dessa busca. Segundo escritor de produção identificado [nao verificado]. `bin/tests/test_registro_job.sh:326-336`, `bin/registro_job.py:74-75`
+
+**F5 — FILA — Derivação paralela.** Sim, o protocolo shell está repetido integralmente nos três scripts. Uma futura correção do fechamento, da pasta adiada ou do descritor 8 precisaria ser replicada. Divergência atual entre essas três implementações [nao verificado]. `bin/sombra.sh:571-625`, `bin/simular_folha.sh:61-115`, `bin/diff_janela_he_total.sh:18-72`
+
+O escritor durável permanece centralizado no módulo, que reutiliza a publicação de `colher_rc`. Os demais juízos de cobertura apresentam B1–B4. `bin/registro_job.py:184-199,227-230,733-838`
+
+Há leitores efetivos no código, `recupera` e `medida`. O primeiro efeito real, a cobertura efetiva em produção e o cumprimento do percentual esperado estão [nao verificado]. `bin/registro_job.py:367,795`
+
+## 23/12 04:37 · sessao 2cf77d209859 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão rodar RED, mutantes, suíte e DIFF 10/11/12 | onde: app/ponto/tests/test_dia_causa_c.py:140
+
+### Cura
+
+- Crédito parcial e DiaPago passam a consumir o mapa publicado pelo motor. `app/ponto/services/credito_parcial.py:72`, `app/ponto/services/dia_pago.py:113`.
+- A recusa `sem_dia_da_jornada` preserva o mensal válido e a lavra anterior, utilizando o savepoint existente. A falha técnica mantém o rollback. `app/ponto/services/fechamento.py:1508`, `app/ponto/services/dia_pago.py:380`.
+- A sinalização de recusa alcança o evento e a REGEN, preservando a lavra anterior inclusive na passagem pelo retrato. `app/ponto/services/fechamento.py:2370`, `app/ponto/portas/regen_exportada.py:298`.
+- Ambas as testemunhas declaram cobertura incompleta. O contador de divergências efetivamente medidas continua sendo cobrado. `app/folha/porta_export.py:108`, `app/folha/porta_export.py:596`, `app/folha/porta_export.py:728`.
+
+**LEI-AKITA** — juízes novos=0, padrão=Single Source of Truth. `app/ponto/services/dia_pago.py:113`.
+
+**Except/fallback novos no diff: 0, esperado no máximo 1.** Reutilizado o bloco de tratamento existente em `app/ponto/services/fechamento.py:1508`.
+
+### RED
+
+Testes escritos antes da cura. A execução Django ficou bloqueada por `ModuleNotFoundError: django.core`, em `app/manage.py:11`.
+
+| Caso | BASE e asserção que deve cair |
+|---|---|
+| C1 | Líquido 30, esperado 0. `test_dia_causa_c.py:140` |
+| C2 | Líquido 0, esperado 30. `test_dia_causa_c.py:145` |
+| C3 | Líquido 50, esperado 20. `test_dia_causa_c.py:150` |
+| C7 | Líquido 30, esperado 0. `test_dia_causa_c.py:189` [nao verificado] |
+| C8 | Líquido 30, esperado 0 na composição A/B. `test_dia_causa_c.py:198` [nao verificado] |
+| C12 | Ausência da recusa declarada, cobrada por `assertLogs`, e substituição indevida da lavra anterior. `test_dia_causa_c.py:218` [nao verificado] |
+| C13 | Motivo de não medição ausente, cobrado por `assertEqual`. `test_dia_causa_c.py:301` [nao verificado] |
+
+C1–C3 foram observados na execução isolada das funções da BASE e da cura, em memória. A execução integrada permanece [nao verificado].
+
+Controles C4, C5, C6, C9, C14, C15, C16 e C17 escritos em `app/ponto/tests/test_dia_causa_c.py:158`, `:164`, `:177`, `:208`, `:244`, `:253`, `:269`, `:281`. [nao verificado]
+
+### Mutantes para a sessão
+
+| Mutante | Patch | Asserção que deve matar |
+|---|---|---|
+| M1 | Trocar `_dia_de(p, dia_da_jornada)` por `timezone.localtime(p.entrada).date()` em `credito_parcial.py:79`. | C1/C2, líquido mensal. |
+| M2 | Somar `creditos.get(d + timedelta(days=1), 0)` ao crédito de D em `credito_parcial.py:93`. | C2, 30 minutos líquidos. |
+| M3 | Acumular o excedente em saldo para o dia seguinte em `credito_parcial.py:91`. | C3, conservação dos 20 minutos. |
+| M4 | Trocar `.update(...)` pela atribuição do último mapa em `fechamento.py:441`. | C8, processamento da composição. |
+| M5 | Trocar a recusa por `return timezone.localtime(p.entrada).date()` em `dia_pago.py:118`. | C12, recusa e lavra anterior. |
+| M6 | Remover o tratamento específico, executando sempre o rollback em `fechamento.py:1510`. | C12, mensal processado. |
+| M7 | Substituir a condição da recusa por `True` em `fechamento.py:1510`. | C15, `assertRaises(RuntimeError)`. |
+| M8 | Retirar `not recusou_motor` em `fechamento.py:1576`. | C12, `assertNotIn(chave, completas)`. |
+| M9 | Retornar `([], None)` ou `[]` na ausência de cobertura em `porta_export.py:109`, `:349`. | C13, contadores de não medição. |
+
+Execução dos nove mutantes pela sessão [nao verificado].
+
+### C-4 e quem mais lê
+
+O motor publica a chave antes de incluir o período. A composição mescla os mapas. Não encontrei produtor atual de período sem chave. `app/ponto/motor_calculo_v2.py:2879`, `:2911`, `:2913`, `:3146`, `app/ponto/services/fechamento.py:441`.
+
+A partição FT exige a chave antes da dobra mensal. A fixture dessa pré-condição está em `app/ponto/tests/test_dia_causa_c.py:292`. Sua execução permanece [nao verificado].
+
+O calculador já consome o mapa e declara ausência de resposta. O retrato lê o gravado e a grade. `app/ponto/calculador/alimentacao.py:399`, `:460`, `app/ponto/services/dia_pago.py:478`.
+
+### Catracas
+
+- Dívida J medida **25 → 23**. `app/ponto/tests/test_contract_no_batida_date.py:406`.
+- Censo efetivo A1=6, A2=15, B1=42, B2=163, pareadores=9, derivações=45, ocorrências=95. `app/core/tests/test_medida_turno_do_par.py:38`, `:140`.
+- Seis testes estruturais executados em memória com `unittest` passaram, segundo os selos em `app/core/tests/test_medida_turno_do_par.py:523`, `:553` e `app/ponto/tests/test_contract_no_batida_date.py:427`.
+
+### Expectativas invertidas
+
+- `test_o116_lavratura_le_o_dia_do_motor.py:61` — pela C-2, fornecer o mapa é obrigatório.
+- `test_o116_lavratura_le_o_dia_do_motor.py:65` — pela L-007/L-085, mapa sem a chave exige recusa declarada.
+- Fixtures em `test_dia_pago_soma.py:235`, `:262`, `:280` receberam a identidade publicada. [nao verificado]
+
+### Dublês pendentes fora da lista autorizada
+
+- `app/ponto/tests/test_o140_furo_lavrado.py:81`, `:97`, `:107`, `:157`, `:160`, `:171`, `:175` — fornecer mapa aos períodos sintéticos.
+- `app/folha/tests/test_porta_do_export.py:502` — fornecer mapa aos dois períodos.
+- `app/ponto/tests/test_ramo2b_c2u_export.py:22` — expectativa civil desmentida pela C-5. Deve exigir cobertura incompleta.
+- `app/ponto/tests/test_juiz_unico_eventos.py:653` — atualizar a expectativa da chamada com a saída `lavras_sem_dia`.
+
+### Pendências
+
+Suíte Django, RED integrados, mutantes, contagem efetiva de consultas e DIFF das competências 10, 11 e 12 [nao verificado]. [nao verificado]
+
+A construção está na cópia indicada, aguardando a sessão de certificação. Nenhum commit realizado. [nao verificado]
+
+## 23/12 04:36 · sessao 0e26a87d7f69 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 6 | fila 3 | proximo: corrigir contenção, prazo, verdade e declaração do registro | onde: bin/registro_job.py:535
+
+## 1. Os dez bloqueios anteriores
+
+| Nº | Resultado da leitura |
+|---|---|
+| 1 | **FECHADO pelo corte E2.** A medida conta somente `LANCADO`, uma linha por disparo. O registro dos lançadores ficou para a fatia b. `bin/acorda.py:244-248`, `bin/registro_job.py:779-781`. |
+| 2 | **FECHADO para recibos identificados.** O vínculo exige ID, registro terminado e evidência correspondente. Existe ressalva F1 para insumos reutilizados. `bin/registro_job.py:736-758`. |
+| 3 | **BLOQUEIA B3.** O arquivo de perdas saiu. O limite temporal continua vulnerável pelo canal de aviso. `bin/registro_job.py:33-65,387-401`. |
+| 4 | **BLOQUEIA B4.** A suite retirou a publicação durável de dentro da vez. A sombra ainda pode prolongar sua posse esperando operações duráveis do registro. `bin/suite.sh:219-238,1018-1023`, `bin/registro_job.py:464-470,492,535`. |
+| 5 | **FECHADO pelo corte E2.** O titular recebe diretamente o argv do Bash. O intermediário Python do disparo saiu. `bin/acorda.py:196-213`. |
+| 6 | **FECHADO para a regressão anterior.** Descritor ausente ou fechado leva os avisos a `/dev/null`. A volta continua julgando a saída combinada da bateria. `bin/suite_impacto_host.sh:18-25`, `bin/volta_intermediaria.sh:47-60`. |
+| 7 | **BLOQUEIA B7.** O bruto da tradução do host e a reinicialização do bruto da pista foram corrigidos. Permanecem decisões publicadas prematuramente. `bin/volta_intermediaria.sh:50,66,149-162`, `bin/suite.sh:724,787-788`. |
+| 8 | **BLOQUEIA B8.** A suite passou a transmitir obra e árvore observada. Existem caminhos reais com declaração incompleta e registros distribuídos entre raízes. `bin/suite.sh:54-72`, `bin/suite_impacto_host.sh:35-38`, `bin/volta_intermediaria.sh:115-117`. |
+| 9 | **FECHADO no texto.** O leitor de montagem voltou a exigir saída, RC e SHA da porta. R18 deixou de exigir a linha adicional do executor anterior. `bin/tests/test_suite_impacto_host_mundo.sh:135-154`, `bin/tests/test_registro_job.sh:709-731`. Igualdade byte a byte com a base [nao verificado]. |
+| 10 | **BLOQUEIA B10.** `medida` voltou a recuperar órfãos, mas a recuperação de adiados abandona titulares sem pasta temporária. `bin/registro_job.py:526-531,795-797`. |
+
+### Contraexemplos restantes
+
+**B3 — BLOQUEIA — Aviso pode ultrapassar o prazo.**
+
+Execute uma porta com descritor de aviso válido, ligado a um pipe cheio cujo leitor esteja temporariamente parado, e com a pasta do registro indisponível. `_aviso` executa `print(..., flush=True)` depois de sair do orçamento de abertura. O shell espera a conclusão do Python antes de prosseguir. O mesmo caminho existe nas seis portas Bash e na ACORDA. `bin/registro_job.py:33-44,387-401,931-934`, `bin/suite.sh:42-60`, `bin/acorda.py:274-283`.
+
+**B4 — BLOQUEIA — A trava local transmite a contenção durável à posse da sombra.**
+
+Um titular novo pode adquirir `_trava_local` e executar reserva e publicação durável enquanto outro titular ainda ocupa a sombra. Este último, ao fechar seu fato local, espera a mesma trava antes de fechar o FD 8. Uma terceira operação que já espera a sombra pode receber recusa por timeout quando, na base, teria recebido a posse. `bin/registro_job.py:464-470,492`, `bin/sombra.sh:608-623`, `bin/sombra_trava.sh:26-36`.
+
+A mesma classe alcança foto, par e diff. A recolha também mantém `_trava_local` enquanto espera a trava durável do registro e publica os fatos. `bin/simular_folha.sh:98-115`, `bin/diff_janela_he_total.sh:55-72`, `bin/registro_job.py:535-580`.
+
+**B7 — BLOQUEIA — AMBIENTE publicado com decisão e evidência inexistentes.** [nao verificado]
+
+Chame a volta com um `OUT` sob `logs/OBRA/ausente/out`, cuja pasta intermediária inexista. A abertura do registro pode funcionar. O redirecionamento do grupo para `OUT.log` falha antes de executar ruff ou suite. O RC permanece 71 por inicialização. O instrumento escolhe `decisao=suite`, `causa=AMBIENTE` e aponta para o log inexistente. `_referencia` aceita sua sintaxe sem conferir a existência da evidência. `bin/volta_intermediaria.sh:79-83,144-162`, `bin/registro_job.py:239-251,313-326`.
+
+Permanece também uma janela de classificação por decisão anterior na repetição da pista, examinada no item 5.
+
+**B8 — BLOQUEIA — Declaração incompleta e raiz do filho divergente.**
+
+- A chamada real de impacto entrega `--volta-intermediaria` à bateria. A opção altera os argumentos do selo de censo, mas a bateria declara somente a árvore e o nome da porta. `bin/suite_impacto.py:302-304`, `bin/suite_impacto_host.sh:36-37,75-77`.
+- Na volta de pouso direta, sem `REGISTRO_JOB_RAIZ`, a suite é executada pelo `bin/` da candidata. A volta exporta o ID e a obra, mas omite a raiz do registro. O filho grava na candidata e a medida da raiz do pai procura somente seu próprio acervo. `bin/volta_intermediaria.sh:45,115-117`, `bin/registro_job.py:68-75,798-805`.
+- R17 fornece explicitamente a raiz comum pela fixture. Esse caso não exercita a abertura entre duas raízes sem a variável. `bin/tests/test_registro_job.sh:205,671-708`.
+
+**B10 — BLOQUEIA — Titular órfão fica aberto permanentemente quando perde a pasta local.**
+
+Contraexemplo de ENOSPC em `/tmp`, com o registro durável disponível. `abre_adiado` consegue reservar e publicar `rodando`, mas falha ao criar o fato local. A porta tolera a falha e tenta remover a pasta vazia. Depois da morte do dono, toda recuperação retorna ao encontrar a pasta ausente, antes de verificar sua identidade ou a devolução da posse. `bin/registro_job.py:467-481,526-531`, `bin/sombra.sh:589-598`.
+
+A cura C1–C7 permite a abertura tardia e recupera o filho morto cujo fato ainda existe. Essa variante continua fora da recuperação. `bin/registro_job.py:438-447,472-481,566-569`, `bin/tests/test_registro_job.sh:967,1012,1137,1211,1242`.
+
+**B11 — BLOQUEIA — Os arquivos auxiliares da suite podem mudar sua saída sob ENOSPC.** [nao verificado]
+
+A suite cria os irmãos `.bruto` e `.arvore` mesmo quando a abertura do registro falhou. Em um `TMPDIR` com espaço para apenas uma escrita adicional, esses arquivos podem consumir o espaço que permitiria à base gravar `_RCF`. A versão modificada passa pelo diagnóstico de falha da escrita e pelo aviso de fallback. O RC pode ser recuperado pelo `wait`, mas a saída mudou. `bin/suite.sh:219-230,978-980,1014-1023`.
+
+### Fila
+
+- **F1 — FILA.** `insumos` reúne caminhos de todas as tentativas. Um `lanca.sh` preparado novamente no mesmo caminho, sem recibo, pode ser dispensado por declaração antiga. Produtor efetivo desse relance [nao verificado]. `bin/registro_job.py:738,756-762`.
+- **F2 — FILA.** `simular_folha.sh comparar` direto executa o container sem abertura própria. A modalidade herdada abre registro. A chamada avulsa pela sessão fora de `executa` [nao verificado]. `bin/simular_folha.sh:15-17,139-151`.
+- **F3 — FILA.** `_le` aceita JSON terminado sem validar coerência entre RC, veredito e decisão. Produtor normal de JSON inconsistente por essa validação permissiva [nao verificado]. `bin/registro_job.py:207-224`.
+
+## 2. Não muda o job
+
+| Porta | Conferência estática |
+|---|---|
+| Suite | Mantém imagem, trava, argv Docker, tradução 3→1 e repasse dos três sinais. A reexecução normal com FD 9 evita outro registro. Reprovada por B11. `bin/suite.sh:76-84,225-238,944-1023`, `bin/trava_teste.sh:328-339`. |
+| Volta | Mantém ordem ruff → testes, tradução do host e decisão composta. Conserva o RC inicial 71 se o log não abrir. `bin/volta_intermediaria.sh:47-69,79-146,162`. |
+| ACORDA | Mantém GO, Bash e leitor do RC. Acrescenta abertura antes da passagem e retira o ID do ambiente do disparo, conforme E2. `bin/acorda.py:196-213,239-248,274-297`. |
+| Sombra | Mantém os comandos e retornos normais, inclusive `--com-a-sombra`. Reprovada por B4. `bin/sombra.sh:643-706`. |
+| Simular folha | Mantém fotos, conferências, comparação e RC composto do par. Reprovada por B4. `bin/simular_folha.sh:118-166`. |
+| Diff janela | Mantém Docker, filtro, `pipefail` e guarda de cobertura. Acrescenta captura do bruto no ERR. Reprovada por B4. `bin/diff_janela_he_total.sh:12,75-103`. |
+| Selos de host | Mantém a bateria, os tetos e RC 1 para bwrap ausente. `bin/suite_impacto_host.sh:42-77,337,469-486`. |
+
+**Situações solicitadas**
+
+- **Pasta sem escrita ou disco cheio.** As falhas de publicação são toleradas nos chamadores. Permanecem B3, B10 e B11. `bin/registro_job.py:184-200,387-401,418-425`, `bin/suite.sh:70-72`.
+- **Trava do registro presa.** Existe alarme de 1,8 s. A contenção da sombra continua alcançando uma trava operacional por B4. `bin/registro_job.py:47-65,93-100,492,535`.
+- **Python ausente.** As invocações adicionais das portas Bash toleram a falha do instrumento. A ACORDA já depende de Python. `bin/suite.sh:59-60`, `bin/volta_intermediaria.sh:43-44`, `bin/sombra.sh:587-604`, `app/config/crons.py:346`.
+- **RC 75.** A suite mantém o retorno da espera. A volta mantém `VOLTA_SEM_VEZ` e RC 75. `bin/trava_teste.sh:173-175`, `bin/suite.sh:1014-1023`, `bin/volta_intermediaria.sh:132-134`.
+- **Ambiente.** `CODEX_OBRA` permanece intacta. Há acréscimo das variáveis de registro e transporte dos fatos. Os comandos arbitrários de `--na-vez` e `--com-a-sombra` recebem essas variáveis. `bin/suite.sh:61-62,955`, `bin/sombra.sh:605,668`.
+
+Equivalência integral da saída e dos sinais TERM e INT sob ENOSPC real, contenção concorrente e falha de Python [nao verificado].
+
+## 5. Verdade
+
+### Verde, CODIGO e AMBIENTE [nao verificado]
+
+A API e a CLI exigem uma decisão para causas classificadas. Zero sem decisão vira `SEM CAUSA`, com `rc_job=null`. `bin/registro_job.py:313-326,403-408,916-926`.
+
+A guarda confere a presença da palavra da decisão. A correspondência dessa palavra com a conclusão final depende de cada produtor. Além de B7, existem duas janelas relevantes.
+
+- A suite marca `infra-pista` na primeira recusa, podendo iniciar a estimativa da segunda pista antes de limpar essa marca. TERM durante uma estimativa que termina com sucesso pode entregar zero ao EXIT com a decisão anterior ainda presente. `bin/suite.sh:469,696-706,724`, `bin/registro_job.py:403-408`.
+- Foto e diff marcam sua decisão antes da gravação do carimbo e do encerramento da porta. Uma interrupção nesse intervalo encontra uma decisão já declarada. `bin/simular_folha.sh:134-137`, `bin/diff_janela_he_total.sh:100-103`.
+
+A reprodução dessas duas janelas de TERM nesta cópia [nao verificado]. B7 já possui contraexemplo independente de sinal.
+
+### RC bruto
+
+- Suite VM captura o RC antes da tradução 3→1. `bin/suite.sh:225-233`.
+- Volta somente-host conserva o RC anterior à tradução para 71. `bin/volta_intermediaria.sh:49-60,66-69`.
+- Pista limpa o bruto a cada pedido e lê o RC do recibo identificado. `bin/suite.sh:723-724,787-788`.
+- `executa` distingue falha comprovada de exec e retorno legítimo 126/127. Morte por sinal sem prova de nascimento deixa bruto nulo. `bin/registro_job.py:596-607,719-726`.
+- Sombra `--rodar` pode registrar verde com bruto diferente de zero porque o RC final da porta continua sendo o do `echo`. É comportamento preservado da base fornecida. `bin/sombra.sh:697-706`.
+
+### Vida e recuperação
+
+| Situação | Estado resultante |
+|---|---|
+| Dono morto, executor local vivo | Aberto, contado como DONO MORTO. |
+| PID reciclado | Identidade anterior considerada morta pela divergência de starttime. |
+| Máquina reiniciada | Identidades anteriores consideradas mortas pela divergência de boot. |
+| Dono, executor e grupo locais comprovadamente mortos | Terminado, SEM CAUSA, RC final nulo. |
+| Executor externo ou identidade incerta | Permanece aberto. |
+| Reserva órfã comprovadamente não nascida | Recuperável como SEM CAUSA. |
+
+`bin/registro_job.py:128-177,354-382,812-824`.
+
+Na sombra adiada, a recolha exige devolução da posse, conserva filhos vivos ou incertos e termina os filhos comprovadamente mortos sem fato final com ambos os RCs nulos. Se faltar a pasta local, permanece o bloqueio B10, inclusive após reinício. `bin/registro_job.py:526-587`.
+
+**Veredito:** os caminhos examinados ainda contêm seis classes bloqueantes. A execução dos selos nesta cópia, a incidência dos contraexemplos em produção e o efeito real do registro estão [nao verificado].
 
 ## 23/12 04:33 · sessao fe3b1ec2a397 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1300,276 +1628,4 @@ LEI-AKITA: origem=app/ponto/services/cartorio.py:1439, juizes novos=0, padrao=Si
 
 except/fallback novos no diff: 0, esperado 0 (app/ponto/tests/test_selo_chokepoint_escrita.py:291).
 
-## 23/12 02:35 · sessao 5e07d814a04a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: vermelho | proximo: Code conferir os bloqueios F6, F9 e legacy | onde: app/escala/tests/test_dia_batida_c1.py:464
-
-**Uma volta encerrada, com cura parcial.** O [r.md](/tmp/tmp.0FmLWqpfzJ/r.md) contém os REDs, patches dos mutantes, inversões de expectativas e censo de dublês.
-
-### Resultado observado
-
-- Caso de origem F2: **380 minutos em D**, nenhuma sobra em D+1. Nasceu verde na BASE, pois o raio limita o envelope inteiro do turno (`app/escala/utils.py:217-223,661-665`).
-- A bateria sem banco registrou 21 testes passando e uma falha, F6 (`app/escala/tests/test_dia_batida_c1.py:464`).
-- A catraca por sítio passou (`app/ponto/tests/test_contract_no_batida_date.py:430-438`).
-
-### Bloqueios
-
-- **F6:** o juiz atribuiu os dois pares a D, produzindo 590/0 minutos, contra os 420/170 exigidos (`app/ponto/turnos.py:73-90,306-316`).
-- **F9:** o deslocamento 1560 foi preservado. O juiz atual ainda responde `fora` para E02:00 no período 02:00–03:00 da madrugada seguinte (`app/ponto/turnos.py:2730-2737`).
-- **Legacy:** antecipar o julgamento acrescentaria pelo menos um SELECT no caminho sem carga e sem sobra anterior. O sítio civil permanece explícito (`app/escala/utils.py:843,1139-1144`).
-- **Convergência com ata real, tetos de consultas, suite inteira e DIFF de minutos:** [nao verificado]. [nao verificado]
-
-### Mutantes
-
-| Mutante | Alteração ensaiada | Resultado local |
-|---|---|---|
-| M1 | Data civil na sobra livre | F14 falhou |
-| M2 | Linha produtora na sobra alinhada | F3 falhou |
-| M3 | Saída procurada em D+1 | F2 simétrico falhou |
-| M4 | Vigia pela data civil | Sonda perdeu a ocorrência |
-| M5 | Identidade por HH:MM | F8 removeu a PK errada |
-| M6 | Minuto civil da órfã | F9 recebeu 120 |
-| M7 | Direção descartada | F9 recebeu `None` |
-| M8 | Dia desconhecido preenchido | F11 fabricou sobra na vizinha |
-| M9 | Madrugada inteira na véspera | F3 falhou |
-| M10 | Data civil no legacy | Equivalente ao código ainda vigente |
-
-Patches e asserções individualizados no [r.md](/tmp/tmp.0FmLWqpfzJ/r.md). Certificação pelo Code e opus [nao verificado].
-
-LEI-AKITA: origem=app/escala/utils.py:1965,2031; testemunha=app/ponto/turnos.py:3119; RED=app/escala/tests/test_dia_batida_c1.py:375-484; quem-mais-le=censo no r.md; juizes novos=0; padrao=Single Source of Truth.
-
-except/fallback novos no diff: **0, esperado 0**.
-
-## 23/12 02:26 · sessao e39f86697f12 · TELA-DO-COLAB-NAVEGADOR-V2 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | proximo: encerrar pela opção (b) do aval | onde: app/templates/chamados/meu_atendimento.html:567
-
-## Bloqueios
-
-**1. BLOQUEIA — a atualização pode descartar outra resposta em andamento.**
-
-O controle de concorrência considera apenas POSTs iniciados. Preencher outra pergunta ou abrir sua confirmação não altera `revisao`. O sucesso da primeira pergunta pode, portanto, substituir todos os cartões enquanto a segunda está sendo respondida. `app/templates/chamados/meu_atendimento.html:557-568,575-579,622-623`
-
-Há dois efeitos comprováveis pelo código:
-
-- Uma hora preenchida em outra pergunta desaparece quando o novo relógio é montado com os campos vazios. Perder rascunhos durante uma recarga completa já era possível na base. `app/templates/chamados/partials/_card_atendimento.html:124-142` e `app/templates/chamados/meu_atendimento.html:304-329`.
-- **Regressão nova:** uma confirmação aberta pode sobreviver à substituição do formulário. Ao confirmar, o callback usa o formulário removido e `enviar()` retorna silenciosamente por `!f.isConnected`. A pessoa confirmou, mas nenhum POST acontece. Os produtores reais são os formulários de escape e a confirmação de horário. `app/templates/chamados/partials/_card_atendimento.html:174-179`, `app/templates/core/_dialogo.html:228-243` e `app/templates/chamados/meu_atendimento.html:267-270,499-501,575`.
-
-O mesmo alcance afeta o campo livre, cuja resposta assíncrona pode chegar depois da remoção do cartão que deveria exibir a mensagem. Isso alcança formulários protegidos por T8. `app/templates/chamados/meu_atendimento.html:221-236,567` e `app/chamados/views.py:1143-1166`.
-
-**2. BLOQUEIA — regressão de compatibilidade com JavaScript legado.**
-
-A tela tem contrato explícito de funcionamento em iPhone/WebView antigo. A nova interceptação introduz dependências sem verificar sua disponibilidade. `app/chamados/tests/test_contract_js_colab_legado.py:1-22` e `app/templates/chamados/meu_atendimento.html:513-517,575-594,638-649`.
-
-- Sem `async` ou `Map`, a montagem do transporte falha e permanece o envio nativo, reproduzindo o mecanismo do passo 10.
-- Com a interceptação montada, mas sem `AbortController`, até um envio online termina em aviso de falta de confirmação, sem POST. `app/templates/chamados/meu_atendimento.html:589-594,631-635`.
-- Sem `isConnected`, o envio retorna silenciosamente antes de qualquer aviso. `app/templates/chamados/meu_atendimento.html:575`.
-
-Essas consequências são determinísticas nas respectivas condições. A versão e as capacidades do Safari utilizado no smoke estão [nao verificado].
-
-## 1. Passo 10
-
-| Situação | Resultado pelo código |
-|---|---|
-| Sem rede antes do toque | Permanece na tela original, conserva a resposta e libera os botões. Aviso de falta de confirmação. `meu_atendimento.html:511,590-594,631-635` |
-| Rede cai durante o POST | Mesmo tratamento. O resultado da gravação permanece desconhecido. `meu_atendimento.html:590-594,631-635` |
-| POST gravado, resposta perdida | Valor preenchido, botão livre e pedido de conferência antes de reenviar. `meu_atendimento.html:511,526-535,631-635` |
-| POST confirmado, GET falha | Exibe a mensagem de sucesso do servidor, informa que a atualização falhou e oferece **Atualizar atendimento**. `meu_atendimento.html:538-543,623-629` |
-
-Nos quatro casos, o segundo toque no botão de resposta pode iniciar novo POST depois da liberação. O botão **Atualizar atendimento** executa apenas GET. `app/templates/chamados/meu_atendimento.html:573-594,651-665`.
-
-A cura do transporte contempla o caso de origem em navegador compatível. Smoke no iPhone [nao verificado].
-
-## 2. Gravação, trava e Voltar
-
-Os dois caminhos chegam a `enviar(f)`. Os formulários irmãos compartilham a mesma URL e a mesma trava. Durante a requisição, os dois botões ficam desabilitados. `app/templates/chamados/meu_atendimento.html:573-587,638-649`.
-
-**FILA 1 — duplicidade após resultado incerto.** Aos 15 segundos, o navegador aborta sua espera e libera a trava. O código do servidor pode continuar executando. Um segundo toque pode produzir outro ato `RESPOSTA` para a mesma pergunta viva. `app/templates/chamados/meu_atendimento.html:510-524,631-635` e `app/chamados/services/disputa_emissao.py:1654-1691,1700-1740`.
-
-A ausência de idempotência já existe na base. Há inclusive teste de caracterização que exige dois registros de auditoria para duas submissões da mesma resposta. `app/chamados/tests/test_porta_resposta_pergunta.py:196-223`. O timeout introduz uma janela adicional para esse risco, e T3 expressamente determina a liberação após resultado incerto.
-
-No Voltar por bfcache, os controladores são abortados e as travas liberadas. A situação do POST anterior no servidor continua desconhecida. `app/templates/chamados/meu_atendimento.html:668-687`.
-
-Reenvio automático: nenhum no transporte implementado. `app/templates/chamados/meu_atendimento.html:588-635`.
-
-## 3. Contrato do servidor
-
-As saídas explícitas da view autenticada conferem.
-
-| Caminho | Produtor real |
-|---|---|
-| Sem vínculo | `app/chamados/views.py:1275-1278` |
-| Pergunta inexistente ou que deixou de estar viva | `app/chamados/views.py:1281-1288` |
-| Hora sem interação | `app/chamados/views.py:1310-1315` |
-| Recusa do escritor | `app/chamados/views.py:1320-1323` |
-| Sucesso, inclusive correção de resposta anterior | `app/chamados/views.py:1316-1324` |
-
-Todas essas saídas usam `resposta_acao`, que devolve 204 com `HX-Trigger` contendo `showToast.msg` e `showToast.tipo` quando recebe `HX-Request: true`. O navegador exibe o texto original da recusa. `app/core/respostas.py:160-181` e `app/templates/chamados/meu_atendimento.html:609-617`.
-
-**FILA 2 — falha posterior à gravação.** Existe trabalho executado depois do bloco transacional da resposta, incluindo resgate do chamado e materialização de ausência. Uma exceção propagada nessa etapa pode impedir o 204 mesmo depois da gravação. É uma possibilidade existente na base, tratada pelo novo aviso de resultado incerto. `app/chamados/services/disputa_emissao.py:1736-1742,1765-1770` e `app/templates/chamados/meu_atendimento.html:605-606`. Ocorrência efetiva [nao verificado].
-
-Autenticação e CSRF também podem produzir respostas externas ao envelope normal, tratadas pelo transporte. `app/chamados/views.py:1269`, `app/config/settings/base.py:54-60` e `app/templates/chamados/meu_atendimento.html:596-607`.
-
-## 4. GET, cache e ouvintes
-
-O service worker procura pela requisição exata. O parâmetro exclusivo impede o reaproveitamento da entrada antiga da URL comum. Essas consultas ao Meu Atendimento também ficam fora dos dois ramos que gravam no Cache Storage. `app/static/sw.js:29-30,53-85` e `app/templates/chamados/meu_atendimento.html:546-551`.
-
-A checagem de fechamento do HTML corresponde às duas cascas reais, e os elementos exigidos pertencem ao template compartilhado. `app/templates/base.html:427-428`, `app/templates/base_app.html:164-165` e `app/templates/chamados/meu_atendimento.html:34,57,80,116,558-561`.
-
-| Componente | Após a troca |
-|---|---|
-| Anexo | Conserva o `onchange` no novo elemento. `app/templates/chamados/partials/_card_atendimento.html:72` |
-| Campo livre | Ouvinte delegado no documento. `meu_atendimento.html:221-236` |
-| Declaração de hora e escape | Delegação preservada e sincronização na atualização. `meu_atendimento.html:360-411` |
-| Relógio | Remontado nos elementos novos. `meu_atendimento.html:291-333` |
-| Confirmações | Ouvintes delegados e atributos HTML conservados, com a falha de confirmação pendente do bloqueio 1. `meu_atendimento.html:254-271,482-502,638-649` |
-| `meuAtendPos` | Continua ativo nos outros formulários. As perguntas passaram a ser excluídas e a troca restaura apenas a aba. `meu_atendimento.html:188-220,563-570` |
-
-A montagem dos relógios e do transporte é executada sobre os nós novos, sem acumular ouvintes nesses elementos. `app/templates/chamados/meu_atendimento.html:333,568,649`.
-
-## 5. Outros formulários e T8
-
-As portas e os tratamentos próprios de anexo, campo livre, declaração e escape foram preservados. Férias e regularizações ficam fora do elemento substituído. `app/templates/chamados/partials/_card_atendimento.html:72`, `app/templates/chamados/meu_atendimento.html:5-34,221-236,412-468`.
-
-O efeito indireto da troca sobre os formulários dentro dos cartões viola T8 pelo bloqueio 1. `app/templates/chamados/meu_atendimento.html:567`.
-
-## 6. Sem script e Safari antigo
-
-**FILA 3 — limitação preexistente do funcionamento sem JavaScript.** O formulário conserva `method="post"`, URL e CSRF. Contudo, a abertura da aba Pendências depende de JavaScript, assim como o preenchimento de `resposta_tocou` exigido para hora. O teste força a exibição da aba. `app/templates/chamados/partials/_card_atendimento.html:80-85`, `app/templates/chamados/meu_atendimento.html:65,116,344-350`, `app/chamados/views.py:1310-1315` e `app/core/tests/test_tela_do_colab_navegador_chromium.py:264,341-342`.
-
-No Safari legado incidem as falhas do bloqueio 2. Caso `fetch` ignore o sinal de abortamento, o prazo também deixa de garantir o desfecho. O comportamento de `redirect:manual` na versão efetivamente utilizada está [nao verificado]. `app/templates/chamados/meu_atendimento.html:517-524,591-599`.
-
-## 7. Proibidos
-
-O diff fornecido delimita mudanças ao template Meu Atendimento e ao teste Chromium. As portas e o escritor observados permanecem com o contrato anterior. `app/chamados/views.py:1270-1324` e `app/chamados/services/disputa_emissao.py:1636-1798`.
-
-A integridade de todos os demais arquivos em comparação independente com a base, inclusive das zonas proibidas, está [nao verificado]. A cópia não oferece histórico Git para essa comparação.
-
-Dinheiro errado, competência exportada alterada ou corrupção de dados em produção [nao verificado].
-
-## 8. Testes [nao verificado]
-
-**FILA 4 — limites da cobertura e da evidência entregue.**
-
-- O teste usa os templates reais do cartão e diálogo, mas monta uma casca artificial e substitui o produtor HTTP por listas em memória. `app/core/tests/test_tela_do_colab_navegador_chromium.py:51-105,191-246`.
-- A demora usa espera real de 25 segundos no servidor e tolerância aproximada de 20 segundos na sonda. Não mede precisamente os 15 segundos nem simula gravação posterior ao abortamento. `app/core/tests/test_tela_do_colab_navegador_chromium.py:225-227,257-259,433-437`.
-- O Voltar real pode passar por recarga convencional. A asserção verifica botão livre, sem exigir documento restaurado por bfcache. `app/core/tests/test_tela_do_colab_navegador_chromium.py:319-328,491-492`.
-- Os casos HTTP exercitam perguntas sucessivas. Faltam a resposta vizinha preenchida, a confirmação pendente durante GET e os outros formulários em curso, precisamente os caminhos do bloqueio 1. `app/core/tests/test_tela_do_colab_navegador_chromium.py:302-328,480-494`.
-- Pelo diff apresentado, as asserções existentes conservaram os valores esperados. A observação passou de `formdata` para a entrada de `fetch` em dois testes, e o cenário sem script ganhou prova HTTP. `app/core/tests/test_tela_do_colab_navegador_chromium.py:534-537,602-612,635-662`.
-
-O x_6 declara controle verde, RED e oito mutantes mortos, além de 21.489 testes na suíte. Não contém os detalhes das asserções que mataram cada mutante. Execução independente e certificação caso a caso [nao verificado]. [nao verificado]
-
-**Parecer:** reprovação pelos dois bloqueios acima. O aval determina o encerramento pela opção (b) diante de bloqueio nesta última volta. `x_2_aval.txt:2` e `CLAUDE.md:166-172`.
-
-## 23/12 02:24 · sessao 401ab7071998 · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
-
-RESUMO: achado | proximo: rodar a sonda | onde: app/chamados/services/materializacao.py:1874
-
-Quantidade atingida em produção [nao verificado].
-
-A associação da marca segue a janela de reuso de 60 segundos e a chave exata do escritor. `app/ponto/registro_batida.py:185-201`. O vínculo histórico individual permanece [nao verificado].
-
-```python
-from collections import defaultdict
-from datetime import timedelta
-from django.utils import timezone
-from chamados.models import PerguntaDisputa, MOTIVOS_DATA_EVENTO_NA_RESPOSTA
-from chamados.juizes import q_respondida_com_texto  # app/chamados/juizes.py:1777
-from chamados.services.materializacao import (
-    instante_da_resposta_data_hora,  # app/chamados/services/materializacao.py:1847
-    _dia_do_plantio,                 # app/chamados/services/materializacao.py:636
-)
-from ponto.turnos import (
-    batidas_apuraveis,               # app/ponto/turnos.py:2997
-    dia_do_turno_da_batida,          # app/ponto/turnos.py:3084
-)
-from ponto.janelas import (
-    periodo_apuracao_atual,         # app/ponto/janelas.py:36
-    corte_da_empresa,               # app/ponto/janelas.py:47
-)
-from ponto.models import FechamentoMensal  # app/ponto/models.py:403
-
-class ErrosParser(list):
-    def append(self, mensagem):
-        raise  # Propaga a excecao original capturada pelo parser:1859.
-
-def competencia(dia, corte):
-    fim = periodo_apuracao_atual(dia, corte)[1]
-    return fim.year, fim.month
-
-def status(c, comp):
-    return FechamentoMensal.objects.filter(
-        colaborador=c, ano=comp[0], mes=comp[1]
-    ).values_list("status", flat=True).first() or "sem_fechamento"
-
-def rotulo(comp):
-    return f"{comp[1]:02d}/{comp[0]}" if comp != (0, 0) else "anteriores"
-
-ps = list(PerguntaDisputa.objects.filter(
-    q_respondida_com_texto(), tipo_resposta="data_hora",
-    motivo__in=MOTIVOS_DATA_EVENTO_NA_RESPOSTA,
-).select_related("disputa__colaborador").order_by("pk"))
-
-nm = batidas_apuraveis(None).filter(origem="disputa_ancora").count()
-print("UNIVERSO respostas", len(ps), "vazio" if not ps else "")
-print("UNIVERSO marcas vivas", nm, "vazio" if not nm else "")
-
-grupos = defaultdict(list)
-grupos[(0, 0)] = []
-divergentes = []
-erros = 0
-tol = timedelta(seconds=60)
-
-for p in ps:
-    col = f"col{p.disputa.colaborador_id:03d}"
-    try:
-        c = p.disputa.colaborador
-        ts = instante_da_resposta_data_hora(p, ErrosParser())
-        dp = _dia_do_plantio(p, ts)
-        vivas = batidas_apuraveis(c)
-        b = vivas.filter(tipo="E", timestamp__range=(ts-tol, ts+tol)).first()
-        if b is None:
-            b = vivas.filter(timestamp=ts).first()
-        dj = (dia_do_turno_da_batida(c, b) if b is not None
-              else dia_do_turno_da_batida(c, tentativa=(ts, "E")))
-        if dp is None or dj is None:
-            raise ValueError("dia indisponivel")
-
-        # Mesma conta da guarda: app/ponto/janelas.py:101-114.
-        corte = corte_da_empresa(c.empresa_id)
-        cp, cj = competencia(dp, corte), competencia(dj, corte)
-        divergiu = dp != dj
-        cruzou = cp != cj
-        fechado = False
-        if divergiu:
-            sp, sj = status(c, cp), status(c, cj)
-            fechado = cruzou and sj in ("aprovado", "exportado")
-            divergentes.append((
-                col, dp, dj, timezone.localtime(ts).strftime("%H:%M"),
-                "com_marca" if b else "sem_marca",
-                rotulo(cp), sp, rotulo(cj), sj,
-            ))
-        chave = cj if cj >= (2026, 9) else (0, 0)
-        grupos[chave].append((col, divergiu, cruzou, fechado))
-    except Exception as e:
-        erros += 1
-        print("ERRO", col, type(e).__name__)
-
-print("COMP respostas pessoas divergentes cruzam juiz_fechado_destas")
-for comp, linhas in sorted(grupos.items()):
-    print(rotulo(comp), len(linhas), len({r[0] for r in linhas}),
-          sum(r[1] for r in linhas), sum(r[2] for r in linhas),
-          sum(r[3] for r in linhas))
-
-print("PESSOAS_ATINGIDAS", len({r[0] for r in divergentes}))
-print("COL PLANTIO JUIZ HORA MARCA COMP_PLANTIO STATUS COMP_JUIZ STATUS")
-for linha in sorted(divergentes):
-    print(*linha)
-
-contadas = sum(map(len, grupos.values())) + erros
-rc = int(contadas != len(ps) or erros != 0)
-print(f"FIM rc={rc} erros={erros}")
-raise SystemExit(rc)
-```
-
-_6632 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6635 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
