@@ -1,5 +1,7 @@
 
-PAREI: ! CLEAR | espera Ronald | (13:55 23/12) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Nenhum agente vivo, tudo colhido. Seguem sozinhos, com rc em arquivo: ORDEM-CADASTRO-CELULA inteira_k1r5 -> verif_k1r5 (unico) -> host_k1r5, e pouso_k1r5 montado sem o vai; JUSTIFICATIVA-PAGA-O-PERIODO medida_2312 no Codex; PIRAMIDE volta_jp6 espera a VM vazia. Depois da K1 no ar: V3-BATERIA (juncao, inteira, leitura final) e FOLGA-TRABALHADA-RESOLVE (construtor). O passo seguinte de cada uma esta na 1a linha do PROXIMO.md dela. Esperam o Ronald: a pergunta da entrada esquecida (a ou b), O121 (a ou b), instalar a PISTA-PESO
+ESPERANDO: suite inteira da ORDEM-CADASTRO-CELULA na pista3, juncao f806ff689 | pid=2932729 | arquivo=logs/ORDEM-CADASTRO-CELULA/inteira_k1r6/r.rc
+
+RESPONDIDA por Ronald (14:05 23/12, RETOMA-VAGA e COLHE-AUTO, sem clear): antes: clear pedido (13:55) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Nenhum agente vivo, tudo colhido. Seguem sozinhos, com rc em arquivo: ORDEM-CADASTRO-CELULA inteira_k1r5 -> verif_k1r5 (unico) -> host_k1r5, e pouso_k1r5 montado sem o vai; JUSTIFICATIVA-PAGA-O-PERIODO medida_2312 no Codex; PIRAMIDE volta_jp6 espera a VM vazia. Depois da K1 no ar: V3-BATERIA (juncao, inteira, leitura final) e FOLGA-TRABALHADA-RESOLVE (construtor). O passo seguinte de cada uma esta na 1a linha do PROXIMO.md dela. Esperam o Ronald: a pergunta da entrada esquecida (a ou b), O121 (a ou b), instalar a PISTA-PESO
 
 RESPONDIDA por clear_auto (13:50 23/12, retomada pelo HANDOFF-SESSAO.md): antes: clear pedido (13:48) contexto acima do gatilho; tudo colhido. Seguem soltos, com rc em arquivo: ORDEM-CADASTRO-CELULA inteira_k1r5 -> verif_k1r5 (unico) -> host_k1r5, e pouso_k1r5 montado sem o vai; ENTRADA-LOTE-2312 no Codex. Proximo passo de cada uma na 1a linha do PROXIMO.md dela
 
@@ -1666,6 +1668,15 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 13:51 retomada depois do clear: juiz rc=0, nada por colher. Vivos: inteira_k1r5 da ORDEM-CADASTRO-CELULA na pista3 desde 13:39, com o verificador unico e a bateria de host em cadeia; ENTRADA-LOTE-2312 no Codex desde 13:46; volta_jp6 da PIRAMIDE espera a VM vazia. Vaga de construtor livre sem obra pronta: FOLGA-TRABALHADA-RESOLVE abre com a K1 no ar; O121 e DIA-DA-BATIDA esperam resposta do Ronald; PISTA-PESO espera a instalacao dele
 - 13:53 colhido ENTRADA-LOTE-2312 r.rc (13:52 rc=0) -- 12 linhas do BACKLOG pelas perguntas da ENTRADA-DE-OBRA: nenhuma abre construtor. Oito ja pousadas, absorvidas ou fechadas; duas sao aviso ao DP; RC1-6 falta medir; HJ-093 e da JUSTIFICATIVA-PAGA-O-PERIODO, 22 pessoas e 24 dias na comp 10, minutos por medir. Proximo passo: a medida dela
 - 13:54 DESPACHO JUSTIFICATIVA-PAGA-O-PERIODO: o que a justificativa aprovada paga hoje contra a regra de 14/11, por pessoa, dia e minuto, e a sonda -> Codex leitura (medida_2312) | rodar na sombra -> sessao. O codigo da obra nunca foi ao ar
+- 14:07 colhido ORDEM-CADASTRO-CELULA inteira_k1r5/r.rc (13:55 rc=1) -- 21.608 testes, 2 erros, os dois de duble de teste: competencia_entregue trocado por funcao de 3 argumentos (test_e4_backfill.py, test_feriado_guarda_c11n.py) e o K10 passa exportacoes=, que a main ja aceita. Producao sem mudanca. Mesma volta do teto: o verificador unico ainda nao foi gasto
+- 14:07 colhido ORDEM-CADASTRO-CELULA verif_k1r5/r.rc (13:55 rc=3) -- nao abriu, suite vermelha
+- 14:07 colhido ORDEM-CADASTRO-CELULA host_k1r5/r.rc (13:55 rc=3) -- nao largou, suite vermelha
+- 14:07 DESPACHO ORDEM-CADASTRO-CELULA: os dois dubles -> Codex construtor_k1r6, texto exato da hipotese | hipotese_k1r6 e inteira_k1r6 na pista, juncao f806ff689 (arvore fdf6b103e), ja rodando | verif_k1r6 (unico) e host_k1r6 em cadeia
+- 14:08 DESPACHO ORDEM-CADASTRO-CELULA: leitura final da arvore fdf6b103e -> opus verificador (final/laudo_k1r6.md), em paralelo com a suite e antes do verificador do Codex, que espera a VM; pouso_k1r6 montado, falta o commit do construtor e o vai
+- 14:08 colhido ORDEM-CADASTRO-CELULA hipotese_k1r6/r.rc (14:07 rc=0) -- 87 testes, 0 vermelhos: com a assinatura real nos dois dubles somem os 2 erros e os vizinhos seguem verdes. Falta a inteira_k1r6
+- 14:09 DESPACHO FOLGA-TRABALHADA-RESOLVE: construtor_ft armado, abre sozinho com a K1 no ar -> Codex construtor; caso de origem trocado pelos dias medidos hoje (col444 20/12, 217 para 569 min; col899 01/11, 122 para 542), col502 10/10 virou caso de recusa
+- 14:09 DESPACHO ENTRADA-LOTE2-2312: as 5 perguntas da ENTRADA-DE-OBRA para mais 12 linhas de produto do BACKLOG -> Codex leitura, atras da bateria de host
+- 14:07 RETOMA-VAGA e COLHE-AUTO (titulos repetidos): construtor livre porque a bateria de host da PIRAMIDE ocupa a VM desde 13:52 e a REGRA DO TETO DE HOST nao deixa Codex junto; construtor_k1r6 e a medida da JUSTIFICATIVA abrem sozinhos quando ela acabar. Nas raias nada mais tem passo de construtor: O121 e DIA esperam resposta, PISTA-PESO a instalacao, FOLGA-TRABALHADA e V3-BATERIA a K1 no ar, LIMPEZA-3 e REGISTRO-LIMPO as 18:00
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_G1/r.rc (02:08 rc=3): suite da causa G nao largou, porque o controle do recorte estourou o teto de consulta por batida: 225 contra 224 no cenario de 3 chamados que ficam; os outros 3 cenarios cabem. O teto nao sobe (G-4); medida da base e da cura nas pistas, sem Codex
@@ -18297,6 +18308,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 14:07:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e8d7c23d62 (808 car., na trilha privada)
 
 **23/12 13:30:27 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:5bb29218d2 (2927 car., na trilha privada)
 
