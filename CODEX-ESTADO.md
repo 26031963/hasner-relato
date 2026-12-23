@@ -1,7 +1,151 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 18:37** · publicado em **23/12/2026 18:37** (UTC-3)
+> Ultima resposta processada: **23/12/2026 18:38** · publicado em **23/12/2026 18:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 18:38 · sessao 551f9e8eb9e9 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 6 | proximo: encerrar pelo teto do desenho avalizado | onde: bin/tests/test_tentativa.sh:254
+
+## Bloqueios
+
+**B1 — Teto excedido.** A cópia tem 200 linhas em `bin/tentativa.py` e 254 em `bin/tests/test_tentativa.sh`. Mesmo contando apenas os dois arquivos novos, ultrapassa o teto. O primeiro aval aceita expressamente o teto e a condição de encerramento. O segundo autoriza a dispensa na bateria, sem alterar expressamente o tamanho permitido. Prevalece a condição de encerramento do desenho. `x_2_desenho.md:231-235`, `x_3_avais.txt:1-2`, `CLAUDE.md:196`.
+
+**B2 — Verde sem prova da identidade do escritor.** O verbo público `fechou` aceita uma tentativa e grava os quatro valores recebidos do ambiente. Nada vincula o `INVOCATION_ID` à unidade daquela tentativa. Uma tentativa que tenha somente `abriu` pode receber um fechamento originado de outra invocação bem-sucedida. `estado` aceitará esse par como verde, inclusive com a unidade inexistente. A sequência decorre das portas expostas pelo próprio código. Execução dessa sequência na VM [nao verificado]. `bin/tentativa.py:72-87,98-106,180-190`.
+
+**B3 — Dúvida de verde após interrupção com descendente vivo.** C2 e C3 interrompem o processo principal enquanto está vivo. C9 deixa o principal sair com zero e espera o teto atingir o descendente. Falta a combinação em que o principal já saiu com zero e alguém interrompe o descendente antes do teto. Se o systemd entregar `success/exited/0`, a tentativa será verde. O comportamento dessa combinação na VM é [nao verificado]. O desenho exige que a interrupção seja distinguida do término bem-sucedido. `bin/tests/test_tentativa.sh:165-178,208-212`, `bin/tentativa.py:72-74,141-142`, `CLAUDE.md:172`.
+
+**B4 — Campo com dois significados.** Para a volta, código 71 significa infraestrutura, 3 significa suíte não executada e 2 significa uso. Para `estado`, os três fechamentos são `vermelho`. O próprio `lanca` preserva esses códigos, enquanto `estado` devolve 1. Há duas interpretações do mesmo encerramento, inclusive para uma chamada da volta com argumentos inválidos. `bin/volta_intermediaria.sh:10-14,35-38,90-104`, `bin/tentativa.py:90-120,147-152`.
+
+**B5 — Pronto pendente.** As provas fornecidas cobrem os ensaios do registro. Falta a semana de utilização de uma porta exigida pelo desenho e pelo primeiro aval. A inteira da árvore também está [nao verificado]. O PRINCÍPIO exige o pronto da fatia e a suíte verde antes do pouso. `x_4_provas.txt:1`, `x_2_desenho.md:235`, `x_3_avais.txt:1`, `CLAUDE.md:165-177`. [nao verificado]
+
+## 1. Escritores, leitores e significados
+
+| Campo | Escritor e significado | Leitor e suposição |
+|---|---|---|
+| `evento` | `grava`, com tipo escolhido por `lanca` ou `fechou`. | `le` exige esquema correspondente e ordem abertura–fechamento. `bin/tentativa.py:19-21,31-33,50-70`. |
+| `tentativa` | `lanca`, passo, hora local e oito caracteres aleatórios. O gancho recebe o mesmo identificador. | `le` agrupa por igualdade e `estado` consulta a unidade derivada dele. `bin/tentativa.py:66-79,99-104,126-136`. |
+| `obra`, `passo`, `tipo` | Declarações do chamador, com validação de rótulos e tipo fechado. | `le` verifica campos textuais. `estado` apresenta as declarações. `bin/tentativa.py:55-57,119,129-130,174-176`. |
+| `arvore`, `recurso` | Declarações do chamador ou `nao declarado`. | Nenhuma conferência da árvore executada ou do recurso efetivamente utilizado. `bin/tentativa.py:129-130,178-179,188-189`. |
+| `evidencia` | Caminho construído pelo supervisor. | `estado` apresenta o caminho. A saída da unidade é direcionada a ele. `bin/tentativa.py:119,127-130,143`. |
+| `teto` | Inteiro positivo declarado em segundos. | Aplicado em `RuntimeMaxSec` e validado como inteiro positivo na leitura. `bin/tentativa.py:58-59,142,163-167`. |
+| `hora` | Relógio civil do escritor antes da gravação. | Texto não vazio. Nenhuma comparação cronológica ou cálculo de duração. `bin/tentativa.py:31-39,55-57`. |
+| `invocacao` | Ambiente `INVOCATION_ID` do fechamento. | Texto não vazio, apresentado ao leitor. Nenhuma vinculação à unidade. `bin/tentativa.py:55-57,82-87,119`. |
+| `resultado`, `forma`, `codigo` | Ambiente `SERVICE_RESULT`, `EXIT_CODE`, `EXIT_STATUS`. | `verde` exige simultaneamente sucesso, saída normal e zero inteiro. `codigo_saida` preserva códigos normais de 1 a 255. `bin/tentativa.py:72-95`. |
+
+Os testes são leitores adicionais do par de eventos, da evidência e dos três campos crus. `bin/tests/test_tentativa.sh:44-80,150-164`.
+
+| Estado | Condição adotada por `estado` |
+|---|---|
+| `verde` | Um fechamento íntegro com `success/exited/0`. | [nao verificado]
+| `sem fim` | Registro considerado não íntegro, ou abertura sem fechamento e sem unidade considerada viva. |
+| `sem vez` | Fechamento cujo código recuperado é 75. |
+| `vermelho` | Outro fechamento existente. |
+| `desconhecida` | Ausência de abertura e fechamento. |
+| `rodando` | Abertura sem fechamento e unidade carregada em um dos cinco estados ativos admitidos. |
+
+Fonte de todos os estados e de seu retorno, zero exclusivamente para `verde`, em `bin/tentativa.py:98-120`.
+
+## 2. Verde indevido nas sequências adversariais [nao verificado]
+
+| Sequência | Resultado da leitura |
+|---|---|
+| Supervisor morre antes de gravar | Nenhuma tentativa registrada. |
+| Morre após `abriu`, antes do lançamento | Sem fechamento, portanto `sem fim` se a unidade estiver ausente. |
+| Supervisor morre durante a porta | A espera acontece em sessão própria. C8 comprova o caso KILL do supervisor seguido de término verde. | [nao verificado]
+| Supervisor morre depois do fechamento | A consulta continua baseada no arquivo. |
+| TERM ou stop do principal vivo | C2/C3 exigem vermelho mesmo quando o resultado cru é `success`. |
+| Dois lançamentos simultâneos | Identificadores distintos e quatro linhas no ensaio C13. Colisão aleatória não está excluída matematicamente. |
+| Linha cortada, abertura duplicada ou fechamento órfão | A integridade impede verde. | [nao verificado]
+| Fechamento duplicado | Impede verde, mas pode aparecer como `vermelho` mesmo sem fechamento único confiável. | [nao verificado]
+| Edição deliberada | Um par sintaticamente válido pode produzir verde. | [nao verificado]
+| Disco cheio e reboot | Pode perder o fechamento. Persistência após reinício [nao verificado]. |
+| Relógio retrocede | Pode inverter as horas declaradas. O verde depende da ordem das linhas e do fechamento, sem comparação de horários. | [nao verificado]
+
+Fontes dessas sequências em `bin/tentativa.py:31-74,98-152`, `bin/tests/test_tentativa.sh:116-126,165-212,228-243`. As exceções deliberadas de disco, reboot e edição estão em `x_2_desenho.md:214-224`.
+
+Os casos B2 e B3 são os caminhos relevantes de verde indevido que permanecem abertos. [nao verificado]
+
+## 3. Tentativa terminada sem resultado e descendentes
+
+Sim. A abertura antecede a criação da pasta de evidência e o lançamento. Uma falha posterior deixa somente `abriu`. C6 demonstra essa situação com pasta inexistente. Uma falha de escrita do gancho também deixa a tentativa sem fechamento. `bin/tentativa.py:31-40,82-87,128-146`, `bin/tests/test_tentativa.sh:191-195`.
+
+O teto configurado admite ainda uma fase de parada de 60 segundos. C9 comprova o resultado `timeout/exited/0`, mas não inspeciona diretamente a sobrevivência do descendente durante a parada. O dado informa `sobras=0` ao final. `bin/tentativa.py:141-143`, `bin/tests/test_tentativa.sh:208-212`, `x_4_provas.txt:1`.
+
+## 4. Segredos
+
+- **Registro.** Argumentos e valores das variáveis de ambiente não são serializados diretamente. `bin/tentativa.py:19-21,82-87,129-130`.
+- **Diário.** A descrição contém obra, passo e tipo. C11 procura o segredo do argumento no diário e no registro, e o ensaio fornecido ficou verde. `bin/tentativa.py:140`, `bin/tests/test_tentativa.sh:213-227`, `x_4_provas.txt:1,16`.
+- **Tela.** A chamada de `systemd-run` herda os descritores do supervisor. A saída da porta vai para a evidência. Diagnósticos de erro do systemd e exposição de valores do ambiente nessas condições estão [nao verificado]. `bin/tentativa.py:138-151`.
+
+C11 verifica um argumento numa execução bem-sucedida. A mesma cobertura para um segredo passado pelo ambiente está [nao verificado]. `bin/tests/test_tentativa.sh:150-164,213-227`.
+
+## 5. Dispensa
+
+A dispensa exige simultaneamente falha em `systemctl --user show`, execução sem argumento de seleção e sucesso anterior dos quatro casos C10, C12, C14 e C15. Com barramento acessível, o alvo padrão executa os quinze. `bin/tests/test_tentativa.sh:244-254`.
+
+A bateria pode dispensar os onze na própria VM com systemd funcionando no host, pois seu isolamento monta `/run` vazio e separa a rede. A disponibilidade medida é a do barramento dentro desse isolamento. `bin/suite_impacto_host.sh:241-243,456-462`.
+
+A linha fica retida quando um selo posterior cai. Em uma bateria integralmente verde, o coletor aceita qualquer linha iniciada por `DISPENSADOS ` proveniente de `test_tentativa.sh`. Portanto, a autenticidade da frase depende do selo. O ramo normal que executa os quinze não emite a dispensa. `bin/suite_impacto_host.sh:56-90`, `bin/tests/test_tentativa.sh:245-254`.
+
+**O alvo `vm` exige os quinze.** Tem argumento de seleção, não entra na dispensa e falha quando falta barramento. O controle fornecido confirma esse comportamento. `bin/tests/test_tentativa.sh:244-254`, `x_4_provas.txt:1-2,20`.
+
+## 6. Consumidores da bateria
+
+| Consumidor | Efeito da linha nova |
+|---|---|
+| Volta, `_roda_host` | Repassa a saída para stderr. Aceita rc 0 diretamente. Para rc 1, usa o prefixo do diagnóstico. `bin/volta_intermediaria.sh:16-28`. |
+| Impacto | Encaminha stderr e decide pelo retorno do processo. `bin/suite_impacto.py:300-306`. |
+| Suíte | Guarda diagnóstico no `.porque`; a seleção de testes vem por stdout separado. `bin/suite.sh:260-281`. |
+| Volta completa | Copia `.porque` para o log e conta labels pelo padrão ` <- `. A linha nova não corresponde a esse padrão. `bin/volta_intermediaria.sh:85-87`. |
+| Selo do censo | Filtra prefixos conhecidos e exige as linhas próprias da certificação. A dispensa fica fora desse filtro. `bin/tests/test_censo_antes_da_vaga.sh:238-260`. |
+| Selos da integração | Conferem ordem, origem da dispensa e preservação do diagnóstico vermelho. `bin/tests/test_suite_impacto.py:761-789`. |
+
+A saída vermelha continua antecedendo e impedindo a publicação dos resumos acumulados. A alteração preserva essa classificação. `bin/suite_impacto_host.sh:56-90`.
+
+Os lançadores externos à cópia e seus eventuais analisadores de log estão [nao verificado].
+
+## 7. Teto e segundo aval
+
+O primeiro aval aceita o teto e o encerramento quando ultrapassado. O segundo aceita uma mudança específica na bateria. Mesmo interpretando essa integração como adicional autorizada, permanecem as 254 linhas do selo novo perante o limite de 250. B1 independe da contagem das linhas de integração. `x_3_avais.txt:1-2`, `x_2_desenho.md:231-235`, `bin/tests/test_tentativa.sh:254`.
+
+## 8. Pronto
+
+O anexo relata os quinze casos verdes na VM, os quinze no alvo padrão, os controles sem barramento, impacto, mundo, ruff, dezoito mutantes mortos e nenhuma sobra. `x_4_provas.txt:1-20`.
+
+A prova dos quinze deverá acompanhar cada pouso que toque o registro, conforme o segundo aval. A semana de uso real da volta continua pendente. É a utilização efetiva do supervisor com a porta real que permitirá verificar a completude das tentativas nessa semana. O desenho condiciona o orquestrador a esse pronto. `x_3_avais.txt:1-2`, `x_2_desenho.md:235-244`. [nao verificado]
+
+## 9. Leitores antecipados
+
+Não identifiquei consumidor operacional do registro no diff fornecido. Existem os leitores internos de `lanca`, `estado` e o selo. A bateria lê uma frase do selo, não o JSONL. `bin/tentativa.py:104,147`, `bin/tests/test_tentativa.sh:44-80`, `bin/suite_impacto_host.sh:75-79`.
+
+C15 pesquisa ocorrências literais de `registro.jsonl` nos arquivos Python e shell de `bin` e `app`. Essa pesquisa tem mordida demonstrada, embora sua cobertura seja limitada à forma literal procurada. `bin/tests/test_tentativa.sh:127-149`.
+
+## 10. Mordida dos dezoito defeitos
+
+| Grupo | Mordida relatada |
+|---|---|
+| T1–T3 | VM indevidamente verde, dispensa incompleta, falha de C10 aceita. | [nao verificado]
+| I1–I3 | Origem incorreta da linha e ordem incorreta dos diagnósticos. |
+| M1–M3 | Verde aceitando resultado, forma ou código incompatível. | [nao verificado]
+| M4–M6 | Ausência confundida com sucesso, lançamento sem abertura, TERM verde. | [nao verificado]
+| M7–M9 | Perda do significado do 75, perda do fechamento após KILL, segredo no diário. |
+| N1–N3 | Fechamento órfão, campo duplicado e abertura duplicada. |
+
+O dado apresenta as dezoito mortes com diagnóstico. `x_4_provas.txt:2-19`. Os diffs individuais dos mutantes e a reprodução independente de cada morte estão [nao verificado].
+
+A lacuna mais grave é a interrupção depois de o principal sair zero, com descendente ainda vivo. C2/C3 e C9 exercitam partes distintas dessa sequência. Nenhum deles exige vermelho na combinação de B3. Também falta exercitar a associação do fechamento à invocação correta, objeto de B2. `bin/tests/test_tentativa.sh:165-178,208-212,116-126`.
+
+## Fila
+
+1. **F1 — Durabilidade, disco e edição do arquivo.** Destino ESMERIL, conforme os buracos expressos do desenho. `bin/tentativa.py:31-40`, `x_2_desenho.md:214-224`.
+2. **F2 — Consulta de vida e leitura em instantes distintos.** Pode apresentar estado transitório durante nascimento ou término. Destino etapa dos leitores. `bin/tentativa.py:98-117`.
+3. **F3 — Duração da parada e descendentes externos.** Destino isolamento da volta e da inteira. `bin/tentativa.py:141-143`, `x_2_desenho.md:219,243`.
+4. **F4 — Segredos em ambiente e diagnósticos de falha.** Destino esmeril da exposição da porta. `bin/tests/test_tentativa.sh:213-227`.
+5. **F5 — Executor anterior ao pouso.** Uma volta lançada pela versão antiga da porta utiliza seu próprio coletor, que ainda não repete a dispensa. Destino conferência do pouso. `bin/volta_intermediaria.sh:15-18`, `bin/suite_impacto_host.sh:75-89`.
+6. **F6 — Limite do censo literal de leitores.** Destino etapa dos leitores autorizados. `bin/tests/test_tentativa.sh:127-149`.
+
+A conclusão decorre do teto literal, das divergências identificadas e da regra de que dúvida bloqueia. `CLAUDE.md:165-172`, `x_3_avais.txt:1-2`.
 
 ## 23/12 18:37 · sessao d96e752dc366 · O196 · construtor · origem=Code
 
@@ -1385,12 +1529,4 @@ Os tetos abaixo são propostas de escopo. Nenhuma execução em banco foi realiz
 - O vigia de projeções vencidas pode identificar o resíduo quando `derivado_em` é nulo. Lista até 40 IDs (`app/ponto/services/fechamento.py:2188-2241`, `app/ponto/management/commands/projecoes_vencidas.py:39-68`). Presença dos IDs do anexo nessa lista [nao verificado].
 - A lista DP de homologação da 11 e a lista da O50 são ações específicas (`app/docs/CORTES.md:1014,1298,1386`). Cobertura de x_1 e execução anterior ao TXT [nao verificado].
 
-## 23/12 16:21 · sessao 3a00afc95293 · - · - · origem=Ronald (tmux)
-
-- Fora do universo global significa `situacao='desligado'` e demissão anterior ao início da janela atual da empresa ou nula. Demissão dentro ou depois da janela continua no universo. A exclusão anterior à janela é explicitamente testada como legítima. A data nula preserva comportamento legado. `app/ponto/services/fechamento.py:530-573`, `app/colaboradores/services/desligamento.py:27-48`, `app/ponto/tests/test_fechamento_tela_escopo.py:135-148`.
-- Encerramento isolado de vínculo altera `ativa` e `data_fim`, sem excluir pelo predicado. `app/colaboradores/services/vinculo.py:917-942`.
-- Empresa trocada ou mudança do corte pode excluir desligado antes incluído, pela janela atual. Cadastro com mensal existente tem proteção de exclusão. `app/colaboradores/views.py:1481,623-628`, `app/ponto/services/fechamento.py:561-572`, `app/ponto/models.py:410-412`.
-- A leitura do devido também passa pelo universo. Para excluído, devolve ausência de resultado. `app/ponto/services/fechamento.py:754-762,2271-2279`.
-- `valores_do_gravado != None` comprova existência do mensal. Rubricas não zeradas e causas históricas individuais permanecem [nao verificado]. `app/ponto/portas/regen_exportada.py:77-84`.
-
-_6886 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6887 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
