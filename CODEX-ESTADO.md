@@ -1,7 +1,140 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 14:42** · publicado em **23/12/2026 14:43** (UTC-3)
+> Ultima resposta processada: **23/12/2026 14:44** · publicado em **23/12/2026 14:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 14:44 · sessao 341d1adc3277 · V3-BATERIA-DE-CASOS-PELA-REGRA · leitura · origem=Code
+
+RESUMO: achado | proximo: reduzir a S1, sabado e S4, mover S4 e devolver col211 ao BACKLOG | onde: app/ponto/tests/test_bateria_lavratura.py:1619
+MESMA CLASSE: sim | SAIDA: b
+
+## 1. Mesma classe de reprovação
+
+**Sim.** O col211 repete a classe do BLOQUEIA 4 do col879, uma prova que permite o verde enquanto o defeito permanece. [nao verificado]
+
+- **x_1, BLOQUEIA 2:** “A exigencia de adjacencia nunca e exercitada.” (`app/escala/utils.py:480`)
+- **x_2, BLOQUEIA 4:** “O controle descarta justamente as quatro rubricas de HE”. (`app/ponto/tests/test_o280_bateria_da_lei.py:6393`, linha da versão anterior citada no anexo.)
+
+O x_2 já apontava, na FILA 1, a insuficiência da geometria do col211. O x_3 manteve a ressalva, mas liberou o caso. O bloqueio do gerador do INVENTARIO é uma regressão adicional. (`app/ponto/tests/test_bateria_lavratura.py:1614`, `bin/gerar_inventario.py:232-256`)
+
+## 2. Teto
+
+O registro das 11:56 estabelece **uma volta de construtor só de teste**. Foram consumidas três: [nao verificado]
+
+| Volta | Registro |
+|---|---|
+| construtor_v1 | 12:51 |
+| construtor_v2 | 13:18 |
+| construtor_v3 | 13:40 |
+
+(`x_5_registro.md:7-13`)
+
+A inscrição formal do teto no contrato está [nao verificado]. A linha da obra no BACKLOG também não especifica quantidade de voltas. (`app/docs/BACKLOG.md:1779`)
+
+**Não cabe uma quarta volta de construtor.** O registro operacional já foi excedido, e o item (5) da ENTRADA-DE-OBRA determina redução ou encerramento quando o teto se esgota. (`CLAUDE.md:277-283`)
+
+## 3. Decisão pela lei viva
+
+### ENTRADA-DE-OBRA (2) — quanto afeta
+
+A sonda fornecida apresenta:
+
+| Competência | Pessoas/dias examinados | Dias divergentes | Diferença |
+|---|---:|---:|---:|
+| 08/2026 | 13/14 | 0 | 0 min |
+| 09/2026 | 3/4 | 1 | −61 min |
+| 10/2026 | 3/4 | 0 | 0 min |
+| 11/2026 | 3/3 | 0 | 0 min |
+| 12/2026 | 0/0 | 0 | 0 min |
+| 01/2027 | 0/0 | 0 | 0 min |
+
+(`x_6_col211_sonda.txt:28-33`)
+
+Na competência 09, o col211 tem 660 minutos pela regra, 599 no recálculo e 660 gravados. Na competência 08, há 13 dias exportados sem comparação com valor diário gravado. (`x_6_col211_sonda.txt:6`, `:28-29`)
+
+A medida sustenta o encerramento pela saída existente, lista ao DP e caso pendente na bateria, conforme o limite de dez pessoas. (`CLAUDE.md:250-253`, `:263-272`, `app/docs/BACKLOG.md:1378`)
+
+### CASO-DE-ORIGEM
+
+**CASO-DE-ORIGEM: col211, 03/09/2026, comp 09 → 660 minutos pela regra.** (`app/docs/BACKLOG.md:1378`)
+
+A sonda registra a marca das 20:00:20 e o par interior 21:01:59–21:02:07. A fixture omite a primeira marca e coloca duas saídas consecutivas, separadas por dois minutos. A deduplicação elimina a segunda saída antes do alinhamento. (`x_6_col211_sonda.txt:6`, `app/ponto/tests/test_bateria_lavratura.py:1614-1615`, `app/escala/utils.py:1478-1486`, `:1554`)
+
+O defeito de adjacência permanece. Consequentemente, o teste verde não satisfaz o portão do caso de origem. O mutante MA demonstrou sensibilidade à deduplicação, conforme x_1 e x_2. (`app/escala/utils.py:480`, `CLAUDE.md:39-49`)
+
+### Saída escolhida
+
+**DECIDIDO PELA LEI ENTRADA-DE-OBRA (2), (3) e (5): opção (b) | contestavel.**
+
+- Preservar S1 e seu gêmeo, com 420 minutos de relógio e 480 legais como gabarito. (`app/docs/LEIS.md:85`, `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:230-241`)
+- Preservar sábado e seu gêmeo, com a ressalva de alcance indicada abaixo. (`app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:296-310`)
+- Preservar S4 e seu gêmeo mediante mudança de arquivo. (`app/docs/LEIS.md:86`, `app/ponto/tests/test_inventario_escala.py:530-542`)
+- Retirar o col211 deste diff e devolvê-lo ao BACKLOG com seu gabarito e a medida original. (`CLAUDE.md:39-49`, `app/docs/BACKLOG.md:1378`)
+
+O PRINCIPIO exige resolver a regressão criada pela volta. MENOS-E-MAIS e a ENTRADA-DE-OBRA autorizam aproveitar os casos válidos e reduzir o restante à saída existente. (`CLAUDE.md:162-184`, `:271-281`)
+
+**É retirada e mudança de lugar**, sem nova volta de produto. A opção (c) exigiria reconstruir a fixture do col211, demonstrar seu RED e repetir a construção. (`CLAUDE.md:231-234`, `:277-281`)
+
+## 4. Destino do S4 e selos de host
+
+Mover integralmente `FatorNoturnoNaTrocaDeVinculoTest` para:
+
+`app/ponto/tests/test_v3_fator_noturno_vinculo.py`
+
+A regra do gerador seleciona os módulos explícitos e os arquivos `test_inventario_*.py`. O novo nome fica fora dessa seleção. (`bin/gerar_inventario.py:232-256`, `app/folha/tests/_inventario_bateria.py:8-12`)
+
+Imports necessários, conforme as dependências da classe atual. (`app/ponto/tests/test_inventario_escala.py:3-35`, `:494-542`)
+
+```python
+import unittest
+from datetime import time
+
+from freezegun import freeze_time
+
+from colaboradores.models import Colaborador, Posto
+from escala.models import TipoEscala
+from ponto.models import DiaPago
+from ponto.tests.test_inventario_escala import (
+    AGORA, ANO, NOTURNO, UM_DIA, _Inventario, dia,
+)
+```
+
+**Selos exigidos:**
+
+- `bin/tests/test_inventario_gerador.sh`, especificamente a geração sobre a árvore candidata. (`bin/tests/test_inventario_gerador.sh:6-9`, `bin/tests/test_grade_fonte_em_dados.py:1096-1111`)
+- A bateria inteira `bin/tests/test_*.sh` no pre-opus e no pouso. A dispensa por impacto vale para a volta intermediária. (`.claude/skills/suite-e-pistas/SKILL.md:21-24`, `bin/volta_intermediaria.sh:75-80`, `bin/suite_impacto_host.sh:16-23`)
+
+O leitor real do INVENTARIO é chamado também pelo RELATO. Portanto, o censo da mensagem de pouso precisa reconhecer esse leitor. (`bin/relato.sh:175`, `:209`)
+
+## 5. Destino dos registros anteriores
+
+Manter os registros históricos e corrigir seus ponteiros:
+
+- **PAR-NAO-ADJACENTE:** manter o encerramento sem pouso, a lista ao DP e apontar para o col211 **pendente de reconstrução** na V3-BATERIA-DE-CASOS-PELA-REGRA. (`app/docs/BACKLOG.md:1378`, `app/docs/RELATO.md:1529`)
+- **ATA-DEFASADA-COMP09:** preservar a história da medição e apontar para a mesma pendência, com o registro dos 660 gravados e 599 recalculados. (`app/docs/BACKLOG.md:932`, `x_6_col211_sonda.txt:6`)
+- **V3-BATERIA-DE-CASOS-PELA-REGRA:** acrescentar col211 à lista de casos a refazer, junto de S2, col1023 e col879. (`x_5_registro.md:15`)
+
+O encerramento atualizado da ATA-DEFASADA-COMP09 na cópia está [nao verificado].
+
+## 6. Outros verdes indevidos
+
+Nenhum outro falso verde integral foi demonstrado entre os testes acrescentados. Há três ressalvas: [nao verificado]
+
+| Caso | Alcance demonstrado |
+|---|---|
+| S1 | Pino e gêmeo exercitam a mesma porta e as rubricas noturnas. (`test_v3_dobra_split_noturno_porta.py:212-241`) |
+| S4 | Exercita a troca 12x36 → 6x1. O caso de origem do col174 na direção inversa continua pendente. (`test_inventario_escala.py:496-542`, `app/docs/BACKLOG.md:1779`) |
+| Sábado | O RED está na leitura histórica auxiliar. O DNA e o realizado já respondem corretamente. Uma cura no consumidor pode deixar esse RED intacto. (`test_o62_pausa_sem_marco_no_dia.py:296-310`, `app/ponto/juiz_batida.py:175-184`) |
+
+O sábado possui ainda um contrato histórico concorrente que exige 60 minutos para override fixo vazio. Deve entrar no registro da futura cura. (`app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:189-205`)
+
+## Pendências
+
+- Bateria de host, recorte e inteira da futura árvore reduzida: [nao verificado].
+- Conjunto completo de batidas reais do col211, com tipos gravados: [nao verificado].
+- Contrato original com teto formal: [nao verificado].
+
+Leitura encerrada. Nenhum arquivo criado, editado ou apagado.
 
 ## 23/12 14:42 · sessao b22130fbb1fb · O121 · construtor · origem=Code
 
@@ -2028,14 +2161,4 @@ Cobertura dinâmica dos demais caminhos [nao verificado].
 
 Suíte e execução dos mutantes nesta cópia [nao verificado], conforme proibição expressa. [nao verificado]
 
-## 23/12 14:26 · sessao a03a116c307f · - · - · origem=Ronald (tmux)
-
-- A justificativa aprovada dispensa a cobrança de marcos em dia de trabalho, preservando o `tipo_dia`. A ata grava a dispensa e o leitor transporta o fato. `app/escala/utils.py:1317-1324,1386-1391`, `app/ponto/services/cartorio.py:881-894`, `app/escala/services/leitor_celula.py:134-145,577-578`.
-- O fechamento chama `por_dia_da_grade`, que só abona dias classificados como ausência abonada. Assim, uma justificativa sem ausência coexistente produz abono zero nos três casos de realizado. Uma ausência abonada coexistente paga `previsto - min(realizado, previsto)`. `app/ponto/services/dia_pago.py:386-421`, `app/ponto/services/fechamento.py:1304-1305,1338-1342`.
-- A sonda pode aproveitar `aut.celulas` de `autoridade_do_periodo` e chamar `grade_da_celula(col, ini, fim, celulas={d: c for (_, d), c in aut.celulas.items()})`. A grade fornece realizado bruto, inclusive turnos anteriores do mesmo dia. Não fornecer `aut.escalas` ao leitor porque a lista é janelada e o contrato exige lista completa. `app/ponto/services/espelho.py:1108-1117,1151-1158,1262-1264`, `app/escala/services/leitor_celula.py:494-508,541-559`, `app/ponto/turnos.py:690-754`.
-- O desconto por falta vem de `folha.export.minutos_de_falta_por_dia`. Atraso vem de `credito_parcial.atraso_por_dia` com `abater_no_proprio_dia` aplicado ao próprio dia. Saída antecipada é a soma dos períodos normais do dia, mediante `resultado.dia_da_jornada`. `app/ponto/services/fechamento.py:1181-1183,1279-1288`, `app/ponto/services/dia_pago.py:184-197,280-310`.
-- O espelho inicialmente usa abono do motor e parcial, depois recebe os totais da folha ou lavratura. `app/ponto/services/espelho.py:1353-1359,1372-1379`, `app/relatorios/cartao_pela_celula.py:354-386,111,179`.
-- `competencia_entregue(empresa_id, mes, ano)` decide se há TXT vigente. O abono integra o mensal e a prontidão, enquanto o TXT emite desconto de atraso e saída antecipada em 8069 e falta decidida em 8792. Diferença efetivamente entregue depende do gravado e dos eventos publicados. `app/folha/export.py:670-708,400-416,845-857,1254-1258`.
-- A saída existente para exportada é `pauta_pago_x_devido_exportada`, com lista fechada, gravado versus devido e hash preservado. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:1-32`.
-
-_6835 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6836 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
