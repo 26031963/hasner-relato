@@ -650,6 +650,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `DIA-LISTA-UNICA-AO-DP-V3-2312-0935` (corte de 23/12, so leitura, obra DIA-DA-BATIDA-JUIZ-UNICO: lista unica ao DP com o dono de cada dia pela L-099, o valor em minutos dos dias de dono ESTRUTURA e o desenho no papel da regra fixa para os de dono BATIDA; construir e decisao do Ronald depois; sem lei nova)
 - `O121-MAIS-UMA-VOLTA-2312-1416` (resposta de 23/12, opcao (a), obra O121, fatia 2/3: mais uma volta so dos 4 pontos da lentidao do calendario; se cair, encerra; sem lei nova)
 - `ENTRADA-ESQUECIDA-OPCAO-B-2312-1416` (resposta de 23/12, opcao (b), obra DIA-DA-BATIDA-JUIZ-UNICO: na sequencia de tres batidas em cima da saida da pausa, da volta e da saida final, a primeira vale como saida da pausa, a entrada aparece faltando, o chamado pede a entrada e a folha segura; so depois de o DP limpar a lista entrada_esquecida.md)
+- `RUNNER-REDESENHO-NO-PAPEL-2312-1435` (corte de 23/12, so leitura, obra ESMERIL-DA-FABRICA: desenho novo do registro de tentativas no papel, o que o systemd de usuario ja entrega, os bloqueios dos oito laudos por classe e a recomendacao; nada se constroi; sem lei nova)
 
 ## CORTES que viraram lei
 
