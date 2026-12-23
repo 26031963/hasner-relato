@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 02:26** · publicado em **23/12/2026 02:26** (UTC-3)
+> Ultima resposta processada: **23/12/2026 02:36** · publicado em **23/12/2026 02:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 02:36 · sessao 2bdedc2a2600 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: suite pela sessao | onde: app/ponto/tests/test_selo_chokepoint_escrita.py:291
+
+Diff conferido. Uma linha alterada, teto 224→225, justificativa C8 acrescentada e histórico preservado.
+
+Mutante 224 reprova com 225 consultas segundo a medição fornecida. Execução da suite [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/cartorio.py:1439, juizes novos=0, padrao=Single Source of Truth (app/ponto/turnos.py:3041).
+
+except/fallback novos no diff: 0, esperado 0 (app/ponto/tests/test_selo_chokepoint_escrita.py:291).
+
+## 23/12 02:35 · sessao 5e07d814a04a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: vermelho | proximo: Code conferir os bloqueios F6, F9 e legacy | onde: app/escala/tests/test_dia_batida_c1.py:464
+
+**Uma volta encerrada, com cura parcial.** O [r.md](/tmp/tmp.0FmLWqpfzJ/r.md) contém os REDs, patches dos mutantes, inversões de expectativas e censo de dublês.
+
+### Resultado observado
+
+- Caso de origem F2: **380 minutos em D**, nenhuma sobra em D+1. Nasceu verde na BASE, pois o raio limita o envelope inteiro do turno (`app/escala/utils.py:217-223,661-665`).
+- A bateria sem banco registrou 21 testes passando e uma falha, F6 (`app/escala/tests/test_dia_batida_c1.py:464`).
+- A catraca por sítio passou (`app/ponto/tests/test_contract_no_batida_date.py:430-438`).
+
+### Bloqueios
+
+- **F6:** o juiz atribuiu os dois pares a D, produzindo 590/0 minutos, contra os 420/170 exigidos (`app/ponto/turnos.py:73-90,306-316`).
+- **F9:** o deslocamento 1560 foi preservado. O juiz atual ainda responde `fora` para E02:00 no período 02:00–03:00 da madrugada seguinte (`app/ponto/turnos.py:2730-2737`).
+- **Legacy:** antecipar o julgamento acrescentaria pelo menos um SELECT no caminho sem carga e sem sobra anterior. O sítio civil permanece explícito (`app/escala/utils.py:843,1139-1144`).
+- **Convergência com ata real, tetos de consultas, suite inteira e DIFF de minutos:** [nao verificado]. [nao verificado]
+
+### Mutantes
+
+| Mutante | Alteração ensaiada | Resultado local |
+|---|---|---|
+| M1 | Data civil na sobra livre | F14 falhou |
+| M2 | Linha produtora na sobra alinhada | F3 falhou |
+| M3 | Saída procurada em D+1 | F2 simétrico falhou |
+| M4 | Vigia pela data civil | Sonda perdeu a ocorrência |
+| M5 | Identidade por HH:MM | F8 removeu a PK errada |
+| M6 | Minuto civil da órfã | F9 recebeu 120 |
+| M7 | Direção descartada | F9 recebeu `None` |
+| M8 | Dia desconhecido preenchido | F11 fabricou sobra na vizinha |
+| M9 | Madrugada inteira na véspera | F3 falhou |
+| M10 | Data civil no legacy | Equivalente ao código ainda vigente |
+
+Patches e asserções individualizados no [r.md](/tmp/tmp.0FmLWqpfzJ/r.md). Certificação pelo Code e opus [nao verificado].
+
+LEI-AKITA: origem=app/escala/utils.py:1965,2031; testemunha=app/ponto/turnos.py:3119; RED=app/escala/tests/test_dia_batida_c1.py:375-484; quem-mais-le=censo no r.md; juizes novos=0; padrao=Single Source of Truth.
+
+except/fallback novos no diff: **0, esperado 0**.
 
 ## 23/12 02:26 · sessao e39f86697f12 · TELA-DO-COLAB-NAVEGADOR-V2 · verificador · origem=Code
 
@@ -3421,71 +3473,4 @@ Em bancos clonados da sombra mascarada inicial, o segundo trecho perderia os seg
 
 [truncado em 20000 de 31164 caracteres]
 
-## 23/12 01:27 · sessao 53cee844f079 · - · - · origem=Ronald (tmux)
-
-Dados das perguntas (1) e (2) calculados e encaminhados ao agente principal, incluindo os 68 executáveis, suas variantes, medianas, comparação das noites críticas, participação no bloco e crescimento diário.
-
-O bloco cresce 116,84 s/dia por regressão linear, considerando 17 noites completas de 05 a 22/12. Excluindo as noites de 17 e 21/12, cresce 108,28 s/dia. Fonte `app/logs/placar.jsonl` e `logs/sombra/resultado_hist`, anexos x₁ e x₂.
-
-Nenhum arquivo criado, alterado ou apagado.
-
-## 23/12 01:26 · sessao a9207f708167 · LIMPEZA-3-ORIGEM-1212-2010 · leitura · origem=Code
-
-RESUMO: verde | proximo: registrar LACO e recompor s6 | onde: CLAUDE.md:228 [nao verificado]
-
-## 1. LAÇO — QUANTO AFETA?
-
-Medida de 23/12, 01:25:
-
-| Impacto | Medida | Fonte |
-|---|---:|---|
-| Colaboradores | 0 | x_4_medida.txt:5 |
-| Dias de folha | 0 | x_4_medida.txt:5 |
-| Minutos afetados | 0 | x_4_medida.txt:5 |
-| Cópias de trabalho | 403 | x_4_medida.txt:2 |
-| Ocupação do disco | 67% | x_4_medida.txt:3 |
-
-Os cinco atos registrados liberaram, somados, 159,85 GiB. A recorrência demonstra a dimensão operacional do problema de disco. `x_4_medida.txt:4`, `app/docs/BACKLOG.md:3021`
-
-A exigência de medir alcança todo LAÇO. Com zero colaboradores afetados, a lista ao DP é vazia. A saída simples aplicável é o aviso operacional no RELATO, pela máquina existente. A obra pertence expressamente à raia INSTRUMENTO e conserva a entrega obrigatória do aval. `CLAUDE.md:228-233,250-272`, `app/docs/CORTES.md:842,876`, `x_3_aval.txt:1`
-
-Estratificação independente por competência e situação das exportadas [nao verificado].
-
-**DECIDIDO PELA LEI CLAUDE.md:179-184,231-235: REDUZIR ESCOPO | contestavel**
-
-Mantém-se a redução da promessa do selo à sua garantia textual efetiva. A medição responde à condição que bloqueava o LAÇO, e o aval continua integralmente atendido pela linha normativa com selo. `app/docs/CORTES.md:791`, `x_3_aval.txt:1`, `bin/tests/test_copias_por_obra.sh:4-7,41-61` (anexo x_1).
-
-## 2. Cabe em saída que já existe?
-
-| Saída | Decisão |
-|---|---|
-| Linha na skill com selo reduzido | Atende ao aval e aproveita o rito existente de criação e pouso. `.claude/skills/raias-e-pouso/SKILL.md:36-50`, `x_3_aval.txt:1` |
-| Linha sem selo | Descumpre o PRONTO literal do aval. `x_3_aval.txt:1`, `CLAUDE.md:166-171` |
-| Retenção existente | Limpa cópias `codex_ws` por hash e idade superior a 48 horas, protegendo worktrees registradas. Seu alcance difere da limpeza por obra na criação e no pouso. `bin/retencao_disco.py:6-17,193-231,529-532` |
-
-**MENOS-E-MAIS:** a linha com o selo textual já construído é a menor entrega que satisfaz o aval. A alteração da retenção está expressamente proibida. `CLAUDE.md:179-184`, `x_3_aval.txt:1`
-
-## 3. O que falta para a s6 seguir
-
-A main incorporou três commits desde a base `8ee507697`, alterando o universo textual protegido pelos `.ref`. `x_4_medida.txt:6-9`
-
-| Arquivo | Recomposição | Conflito informado |
-|---|---|---|
-| `.claude/skills/raias-e-pouso/SKILL.md` | Reaplicar a seção da s6 sobre a main atual. | Nenhum relatado. |
-| `bin/tests/claude_md_linhas.ref` | Regenerar sobre o texto composto atualizado. | **Sim, conflito de conteúdo.** |
-| `bin/tests/claude_md_regras.ref` | Recompor os nomes preservando as regras incorporadas pela main. | Merge automático. |
-
-Fontes: `x_4_medida.txt:10-15`, `bin/tests/test_claude_md_regras_preservadas.sh:93-96,118-150`.
-
-O BACKLOG atual já atribui a construção ao Codex, corrigindo a divergência de autoria registrada em x_1. `app/docs/BACKLOG.md:3021`, `CLAUDE.md:348-353`
-
-Portões restantes:
-
-- Registro da decisão do LAÇO pelo Code. `CLAUDE.md:219-220`
-- Recomposição e reconferência dos 20 MORDE, selos de host e suite integral. `bin/regua.sh:138-145`, anexo x_1. Execução [nao verificado].
-- Opus final com `APROVA-DIFF`. `CLAUDE.md:352-358`
-- Primeiro efeito real e teto efetivo de duas cópias por obra viva [nao verificado]. `.claude/skills/raias-e-pouso/SKILL.md:67-72`, `app/docs/BACKLOG.md:3021`
-
-**Construção e verificação somente em vaga ociosa. Pouso somente a partir de 23/12 às 18:00.** `app/docs/CORTES.md:878`
-
-_6614 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6616 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
