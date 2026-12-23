@@ -1,7 +1,237 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 18:18** · publicado em **23/12/2026 18:19** (UTC-3)
+> Ultima resposta processada: **23/12/2026 18:23** · publicado em **23/12/2026 18:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 18:23 · sessao f5237722f5a5 · IA-RESPONDE-INDISPONIVEL · verificador · origem=Code
+
+RESUMO: verde | proximo: colher construtor_enter e cumprir os portoes do pouso | onde: app/templates/core/_copiloto.html:170
+
+**1. Cortes e leis vivas — sem bloqueio.**
+
+- `app/docs/CORTES.md:1384-1387` — “Proibido: abrir outra volta na tela depois desta”. A restrição pertence à obra TELA-DO-COLAB-NAVEGADOR-V2. Outra moratória geral de tela [nao verificado].
+- `app/docs/LEIS.md:116` — “a fila 2 de UI foi descongelada em raia propria, com nucleo intocado”.
+- `app/docs/LEIS-UI.md:56-59` — “Toda acao que passa de um segundo trava o proprio botao e diz o que esta fazendo”. A trava do Enter atende à parte que impede a repetição.
+
+**2. Escopo do aval — confere.**
+
+- `app/docs/CORTES.md:1564` (x_4) — “a trava do Enter vai no pouso seguinte, junto da frase de demora”.
+- `CLAUDE.md:31` — “ESCOPO DO AVAL E' LITERAL.”
+- O brief limita a construção à trava e aos seus testes, sobre a base que contém a frase. Cabe no aval (x_3, D-1 a D-4). [nao verificado]
+- Prazo e processos conferidos no código: `docker-compose.mensageria.yml:24` contém `--workers 3 --max-requests 0 --timeout 75`. A entrada em produção consta de `app/docs/BACKLOG.md:2770` (x_4).
+
+**3. Conferência dos sítios — confere.**
+
+| Sítio | Trecho literal |
+|---|---|
+| `app/templates/core/_copiloto.html:170-172` | `function enviar(){` … `txt.value=''; env.disabled=true;` |
+| `app/templates/core/_copiloto.html:189` | `.then(function(){env.disabled=false;txt.focus();});` |
+| `app/templates/core/_copiloto.html:271` | `env.addEventListener('click',enviar);` |
+| `app/templates/core/_copiloto.html:272` | `if(e.key==='Enter'){e.preventDefault();enviar();}` |
+
+O diff entre os dois hashes confirma que o template, o smoke e os demais leitores citados no brief são idênticos. Em `app/core/views_ia.py`, a BASE contém a frase `DEMOROU` (:31) e a resposta com motivo `demorou` (:939). O HEAD contém apenas o tratamento `servico_fora` (:928-930). A BASE também contém `app/core/tests/test_ia_demora_nao_e_indisponivel.py:40-65`.
+
+Portanto, o pouso conjunto depende de preservar a BASE da frase, conforme x_3, D-4 e `app/docs/CORTES.md:1564` (x_4).
+
+**4. Entrada de obra e rito — mão dupla.**
+
+- Teto desta construção escrito no x_3 — “1 volta, mais 1 de acerto”. `CLAUDE.md:277-281` exige teto escrito e determina reduzir ou encerrar quando estourado. Consumo acumulado das voltas da obra [nao verificado].
+- `bin/mao_unica.py:234-250,292` classifica pelos caminhos e autoridades atingidos. Os dois arquivos declarados no brief enquadram-se em mão dupla.
+- `.claude/skills/cura-e-selos/SKILL.md:54-57` — “a verificacao FINAL pelo Codex verificador [...] no lugar do opus final; o Code confere o laudo [...] e pousa”. RED-CERTO e inteira verde continuam devidos (`CLAUDE.md:175-178`).
+
+**5. Smoke — obrigatório, do Ronald.**
+
+- `.claude/skills/front-ui/SKILL.md:15` — “template base (base.html/base_app.html e o que eles incluem) so com smoke de clique do Ronald nas DUAS cascas”.
+- O include está em `app/templates/base.html:418`. O selo de ambas as cascas existe em `app/core/tests/test_selo_copiloto_so_na_casca_admin.py:35-45`, conforme a alternativa de prova pelo grafo da skill (:16).
+- O smoke automatizado e o clique do Ronald permanecem portões distintos. Execução e resultado [nao verificado].
+
+**Fila**
+
+- O feedback explícito durante a espera previsto pela L5 continua pendente. O botão exibe “Enviar” e apenas muda `disabled` (`app/templates/core/_copiloto.html:124-125,172,189`).
+- O comentário sobre o terceiro processo livre (`docker-compose.mensageria.yml:23`) diverge do pico de três perguntas informado em x_2. A correção do comentário consta do PROXIMO fornecido em x_4, fora dos arquivos do brief.
+
+Nenhuma divergência impeditiva identificada nos trechos conferidos.
+
+## 23/12 18:22 · sessao 0eec6e335557 · IA-LEITURAS-LENTAS · verificador · origem=Code
+
+RESUMO: verde | proximo: dossie depois do pouso B da K1 | onde: app/docs/BACKLOG.md:1418
+
+**1. Conferência do aval — VERDE** [nao verificado]
+
+Nenhum conflito identificado com as leis lidas. O aval resolve expressamente a restrição anterior de escopo e mantém os limites de construção.
+
+- `app/docs/PROMPTS.md:4327` (x_4) — “abre a obra com teto de 2 voltas, mesma resposta, atras da K1.”
+- `app/docs/LEIS.md:660` (x_4) — “sem lei nova”.
+- `.claude/skills/fila-e-dossie/SKILL.md:34-35` — “construtor [...] so abre com `logs/<OBRA>/DOSSIE/`”. O brief respeita essa precedência (`x_3_brief.md:1`).
+
+**2. ENTRADA-DE-OBRA**
+
+| Pergunta | Resposta |
+|---|---|
+| (1) Já faz ou é produção? | Defeito de desempenho de uma leitura do sistema. `app/docs/BACKLOG.md:1418` (x_4). |
+| (2) Quanto afeta? | 6.881 chamados vivos na sombra, leitura de 23,6 s, sendo 15,6 s em 5.967 consultas. `x_2_pergunta.txt:1`. Colaboradores, dias e minutos por competência exigidos por `CLAUDE.md:263-269` — [nao verificado]. |
+| (3) Cabe em saída existente? | Lista ao DP, cadastro e aviso não eliminam o custo da leitura executada pelo sistema. `CLAUDE.md:270-272`, `app/chamados/services/juizes_do_dia.py:92-98`. |
+| (4) Depende de juiz em obra? | A precedência da K1 está expressa. A dependência de autoridade ainda em unificação deve ser conferida pelo dossiê. `CLAUDE.md:273-276`, `app/docs/BACKLOG.md:1418` (x_4). |
+| (5) Apetite? | **Teto escrito de duas voltas**, conforme exigido por `CLAUDE.md:277-282`. Confirmado em `x_1_aval.txt:1` e `app/docs/CORTES.md:1567` (x_4). |
+
+**3. Escopo literal e ordem**
+
+`CLAUDE.md:31` — “Aval condicional que nao fecha na condicao = **PAROU** com o numero.”
+
+“Mesma resposta” proíbe alterar predicados, universos, classificação e números entregues ao assistente. A autoridade permanece a existente, conforme `CLAUDE.md:14-16` — “leem a mesma autoridade”.
+
+“Atras da K1” impõe concluir primeiro seus pousos, conforme `app/docs/BACKLOG.md:1418` (x_4) — “atras dos pousos da K1”. A conclusão efetiva do pouso B está [nao verificado].
+
+**4. Leitura e contador no código**
+
+- **Fila-idade:** `mensageria/nucleo/ferramentas.py:1156` — `idade = core_client.fila_idade(cliente)`. A frase “toda pergunta” tem uma exceção: `mensageria/nucleo/ferramentas.py:384-386` condiciona essa leitura a `if not _estrategia`.
+- **Contador:** `app/chamados/services/fila.py:134` — `'sem_dia_do_fato': _sem_dia()`. A função está em `app/chamados/services/juizes_do_dia.py:75`.
+- **Origem das consultas:** `app/chamados/services/juizes_do_dia.py:93-94` carrega os chamados com `celula_id` e chama `dias_do_fato(vivos)`. O laço em `app/chamados/juizes.py:190-191` alcança `return chamado.celula.data` na linha 103, sem a célula previamente carregada.
+- **Leitores:** o contador integra o JSON da API (`app/api/views_mensageria.py:686`). O assistente não utiliza esse campo (`mensageria/nucleo/ferramentas.py:1161-1192`). Há consumidores diretos nos testes (`app/chamados/tests/test_e0_juizes_contador.py:124-148`). Consumidores externos da API estão [nao verificado].
+
+**5. Sobreposição com obras vivas**
+
+O recorte x_4 registra a dependência da ORDEM-CADASTRO-CELULA, mas não contém o conjunto de arquivos das obras em voo. Sobreposição efetiva de arquivos — [nao verificado].
+
+Vale `app/docs/CORTES.md:920` — “Se sim, nao abre: vira fatia k/N da dona.”
+
+**Fila de conferência:** a exceção à leitura de fila-idade, a medida de impacto da pergunta (2) e o censo de sobreposição permanecem pendentes nos limites acima. Nenhuma divergência impeditiva demonstrada pelos anexos e pelo código lido.
+
+## 23/12 18:22 · sessao ff36f561dda2 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar controles na VM e matar mutantes | onde: bin/tests/test_tentativa.sh:247
+
+### Diff
+
+- `bin/tests/test_tentativa.sh:13,244` admite `vm` para executar os 15 casos.
+- `bin/tests/test_tentativa.sh:245-250` dispensa explicitamente os 11 casos somente na chamada sem argumento e sem barramento.
+- `bin/tests/test_tentativa.sh:251-254` preserva a exigência de barramento nas demais chamadas.
+- Diff restrito ao arquivo autorizado. Corpos dos casos, prazo de 53 segundos e limpeza preservados (`bin/tests/test_tentativa.sh:5,18-30,102-243`).
+
+### RED e controles
+
+Executados com `XDG_RUNTIME_DIR` apontando para uma pasta vazia e `DBUS_SESSION_BUS_ADDRESS` removido do ambiente.
+
+| Ensaio | Resultado observado |
+|---|---|
+| BASE, sem argumento | Quatro verdes, VERMELHO BARRAMENTO, rc 1 (`:246-248` da base) |
+| Cópia, sem argumento | Quatro verdes, linha DISPENSADOS, rc 0 (`:246-250`) |
+| Cópia, `vm` | VERMELHO BARRAMENTO, rc 1 (`:252`) |
+| Cópia, `C1` | VERMELHO BARRAMENTO, rc 1 (`:252`) |
+| Cópia, `todos` explícito | VERMELHO BARRAMENTO, rc 1 (`:252`) |
+| Com barramento, sem argumento ou `vm` | Esperados 15 verdes (`:244-254`) [nao verificado] |
+
+`bash -n` e `git diff --check` passaram.
+
+### Mutantes
+
+Os três patches passaram em `git apply --check` contra a cura. Execução dos mutantes pendente de certificação pelo Code.
+
+**M1 — dispensa indevida no alvo `vm`.** O controle `vm` sem barramento deve matar o mutante pelo rc.
+
+```diff
+--- a/bin/tests/test_tentativa.sh
++++ b/bin/tests/test_tentativa.sh
+@@ -244,7 +244,7 @@
+ roda() { if [[ $alvo == todos || $alvo == vm || $alvo == "$1" ]]; then "$1"; echo "VERDE $1"; fi; } [nao verificado]
+ if systemctl --user show -p Version --value > "$base/bus" 2>&1; then barramento=1; fi
+ for c in C10 C12 C14 C15; do roda "$c"; done
+-if (( ! barramento && $# == 1 )); then
++if (( ! barramento )) && { (( $# == 1 )) || [[ $alvo == vm ]]; }; then
+     echo 'DISPENSADOS C1 C2 C3 C4 C5 C6 C7 C8 C9 C11 C13 por falta do systemd do usuario (rodam na prova da VM)'
+     exit 0
+ fi
+```
+
+**M2 — dispensa calada.** A exigência da linha completa com os 11 nomes deve matar o mutante.
+
+```diff
+--- a/bin/tests/test_tentativa.sh
++++ b/bin/tests/test_tentativa.sh
+@@ -244,9 +244,8 @@
+ roda() { if [[ $alvo == todos || $alvo == vm || $alvo == "$1" ]]; then "$1"; echo "VERDE $1"; fi; } [nao verificado]
+ if systemctl --user show -p Version --value > "$base/bus" 2>&1; then barramento=1; fi
+ for c in C10 C12 C14 C15; do roda "$c"; done
+ if (( ! barramento && $# == 1 )); then
+-    echo 'DISPENSADOS C1 C2 C3 C4 C5 C6 C7 C8 C9 C11 C13 por falta do systemd do usuario (rodam na prova da VM)'
+     exit 0
+ fi
+ caso=BARRAMENTO
+ (( barramento )) || falha "sem barramento de usuario: $(cat "$base/bus")"
+```
+
+**M3 — C10 falho produz verde.** Na prova, trocar temporariamente o rc esperado de C10 de 90 para 91 (`:105`). A cura deve falhar e o mutante deve produzir verde indevido. Restaurar a sonda após a prova. [nao verificado]
+
+```diff
+--- a/bin/tests/test_tentativa.sh
++++ b/bin/tests/test_tentativa.sh
+@@ -241,7 +241,10 @@
+ assert len(por_id) == 2 and all(v == ['abriu', 'fechou'] for v in por_id.values()), por_id
+ PY
+ }
+-roda() { if [[ $alvo == todos || $alvo == vm || $alvo == "$1" ]]; then "$1"; echo "VERDE $1"; fi; } [nao verificado]
++roda() { if [[ $alvo == todos || $alvo == vm || $alvo == "$1" ]]; then
++    if [[ $1 == C10 ]]; then ( "$1" ) || :; else "$1"; fi
++    echo "VERDE $1" [nao verificado]
++fi; }
+ if systemctl --user show -p Version --value > "$base/bus" 2>&1; then barramento=1; fi
+ for c in C10 C12 C14 C15; do roda "$c"; done
+ if (( ! barramento && $# == 1 )); then
+```
+
+### Leitores e pendências
+
+- `bin/suite_impacto_host.sh:20,48-55` chama o selo sem argumento.
+- `bin/tests/test_tentativa.sh:4-5` repassa os argumentos pela chamada `--limitado`.
+- **Achado:** o selo emite a linha DISPENSADOS, mas a bateria captura a saída dos selos verdes e imprime seu resumo agregado (`bin/suite_impacto_host.sh:54-84`). A exibição da dispensa no log agregado permanece pendente.
+- Execução com barramento real, chamada pelo pouso e certificação dos mutantes [nao verificado]. [nao verificado]
+- Aval identificado no anexo `x_1_x_1_aval.txt`. Registro pelo identificador informado em `app/docs/LEIS.md` [nao verificado].
+
+LEI-AKITA: origem=bin/tests/test_tentativa.sh:245-254, testemunha=systemctl --user:245, RED=sem argumento sem barramento:247, quem-mais-le=bin/suite_impacto_host.sh:55 e bin/tests/test_tentativa.sh:5, juizes novos=0, padrao=n/a (instrumento)
+
+## 23/12 18:21 · sessao d246d4044589 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | proximo: conferir a preservacao da dispensa escrita na BASE | onde: bin/suite_impacto_host.sh:54-84
+
+### 1. Cortes e leis vivas
+
+- **Moratória:** a construção está autorizada pela exceção do registro. `app/docs/CORTES.md:821`: “excecao a moratoria de ferramenta so para esta fatia”. O aval novo restringe a intervenção ao teste (`app/docs/CORTES.md:1565`, recorte x_4).
+- **Duas voltas gastas:** Ronald respondeu à pergunta que explicitava “as 2 voltas acabaram”. A opção (a) autoriza a intervenção adicional de escopo reduzido (`x_2_pergunta.txt:1`, `x_1_aval.txt:1`).
+- **Dispensa de testes:** `CLAUDE.md:194-196` exige aval para “qualquer atalho (fallback, pular teste, SKIP_TESTS)”. O aval recebido autoriza precisamente os 11 casos, condicionado à dispensa escrita e à prova na VM (`app/docs/LEIS.md:658`, recorte x_4).
+
+### 2. Escopo literal do brief
+
+D-1 a D-6 cabem no aval. O alvo `vm`, os controles e os mutantes servem às condições autorizadas (`x_3_brief.md:11-20`).
+
+**Bloqueio:** a bateria da cópia captura a saída dos selos em `saida="$(...)”`. Quando o rc é zero, conserva apenas o resumo específico de `test_censo_antes_da_vaga.sh` e imprime `SELOS HOST: %d verde(s)` (`bin/suite_impacto_host.sh:54-84`).
+
+Assim, a linha de dispensa exigida por D-1 desapareceria do log da bateria pelo caminho normal de execução. Isso impede cumprir a condição literal “a bateria roda os 4 casos e escreve que dispensou os 11” (`x_1_aval.txt:1`). O comportamento desse consumidor na BASE a847cfa5 [nao verificado].
+
+### 3. JUIZ-FECHADA e autores
+
+O juiz considera o conteúdo do selo na base e na candidata. Trecho decisivo:
+
+> `return p.startswith("bin/tests/") and any(_NOME_RE.search(t) for t in ler(p))`
+
+`bin/codex_pergunta.sh:345-356,406-409`.
+
+O conteúdo de `bin/tests/test_tentativa.sh` está ausente da cópia disponível. Se nomeia algum dos 12 itens [nao verificado].
+
+O brief atribui a construção ao Codex. O rito registrado da obra prevê Opus final com APROVA-DIFF (`x_3_brief.md:1-8`, `x_4_vivo.md:9-11`). A classificação definitiva do selo depende da leitura de seu conteúdo (`CLAUDE.md:348-358`).
+
+### 4. Garantia dos 11 casos na VM
+
+É **conduta escrita** no material disponível. D-3 declara “E o que o pouso chama” (`x_3_brief.md:13`). [nao verificado]
+
+A porta de pouso examinada chama `_roda_host "$WT"` e a suite inteira (`bin/volta_intermediaria.sh:75-82`). A bateria chama os selos sem argumento por padrão (`bin/suite_impacto_host.sh:48-55`). Essas portas não exigem o alvo `vm`.
+
+**Fila:** o brief deixa em aberto quem chama `vm` em cada futuro pouso que tocar o registro, onde fica a prova e quem confere seu resultado. A existência dessa garantia mecânica na BASE [nao verificado]. [nao verificado]
+
+### 5. Teto
+
+Escrito expressamente: “APETITE: 1 volta. So o arquivo de teste.” (`x_3_brief.md:3`), atendendo ao requisito de `CLAUDE.md:277-280`. [nao verificado]
+
+**Veredito:** vermelho exclusivamente pela perda da dispensa escrita no caminho da bateria examinada (`bin/suite_impacto_host.sh:54-84`).
 
 ## 23/12 18:18 · sessao 875514f6708d · O121 · construtor · origem=Code
 
@@ -776,78 +1006,4 @@ O precedente `bin/tests/test_codex_estado_evento.sh:101-113` declara expressamen
 
 Minha decisão é **(c)**, pedir `!` para reduzir a bateria a C10/C12/C14/C15 (`bin/tests/test_tentativa.sh:102-149,244-250`), mantendo os 11 casos reais em ensaio fora da caixa, com indicação explícita. Custo: perde-se a prova automática desses 11 nas próximas baterias. Alternativa: encerrar, conservar cópia e provas raspadas, sem pouso nem adoção pelo orquestrador.
 
-## 23/12 16:05 · sessao 75306881633a · IA-RESPONDE-INDISPONIVEL · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | proximo: provar a excecao do corte real | onde: app/core/views_ia.py:935
-
-1. **BLOQUEIO — duvida no caso de origem.** `ReadTimeout` e `RemoteProtocolError` recebem a frase nova se ativo. Erros de conexao, escrita, pool, HTTP 503/504 e JSON invalido seguem na antiga. Um corte com reset pode produzir `ReadError`, fora da guarda. A excecao efetivamente recebida pelo core permanece [nao verificado]. O teste injeta a classe, sem reproduzir o corte. `app/core/views_ia.py:935`, `app/core/tests/test_ia_demora_nao_e_indisponivel.py:44`.
-
-2. **Espera.** 60 + 5 = 65 s nominais. O HTTPX aplica prazos por operacao, sem teto absoluto demonstrado. O envio fica desabilitado durante a consulta. O `saas_ui` tem 20 threads e timeout de trabalhador de 30 s. `app/core/views_ia.py:26`, `app/core/views_ia.py:938`, `app/templates/core/_copiloto.html:172`, `app/gunicorn.conf.py:18`.
-
-3. **Chamadores.** `_chamar_servico`: pergunta e estado. `estado_do_modulo`: navbar e tratamento novo. O default permanece 60 s. Nenhum duble com assinatura incompatível encontrado. `app/core/views_ia.py:37`, `app/core/views_ia.py:57`, `app/core/views_ia.py:931`, `app/core/context_processors_ia.py:26`, `app/core/tests/test_ia_painel.py:62`.
-
-4. **Leitores.** A tela exibe e guarda o texto no historico. O motivo novo retorna antes das guardas de proposta e da trilha. Nenhum consumidor decisorio encontrado. `app/templates/core/_copiloto.html:145`, `app/templates/core/_copiloto.html:187`, `app/core/views_ia.py:136`, `app/core/views_ia.py:899`.
-
-5. **Frase e log.** Um corte imediato tambem pode ser chamado de demora. O estado confirma disponibilidade declarada. O warning grava somente classe e segundos. `mensageria/nucleo/views.py:175`, `app/core/views_ia.py:935`.
-
-**Fila**
-
-- Status com JSON valido nao objeto escaparia com erro 500. O produtor atual devolve objeto. `app/core/views_ia.py:60`, `mensageria/nucleo/views.py:174`.
-- Timeout interno do modelo continua podendo retornar `erro_transitorio`, fora do tratamento novo. `mensageria/nucleo/ia.py:20`, `mensageria/nucleo/copiloto.py:664`.
-
-Verde final, ruff e comportamento em producao [nao verificado]. [nao verificado]
-
-## 23/12 16:05 · sessao dd477a411d9e · - · - · origem=Ronald (tmux)
-
-- `test_codex_estado_evento.sh:99-113` pula o bloco 7 sem barramento, anuncia expressamente o caso pulado e permite verde pelos demais. A bateria descarta essa mensagem dos selos verdes (`bin/suite_impacto_host.sh:54-84`).
-- `test_smoke_lancadores.sh:30-48` usa mocks de subprocesso e cgroup, sem pular casos.
-- `bin/suite_impacto_host.sh:392-448` coleta fatos externos e monta `/run/selos-mundo` somente para leitura. Medição ausente ou falha fica a cargo do selo (`:4-13`). Há selos que exigem medição para passar (`bin/tests/test_inventario_pessoal_no_commit.sh:32-39`).
-- O precedente do bloco 7 admite execução parcial naquele selo. O contrato x_3 exige expressamente os 15 casos e proíbe pulá-los. Aplicar a mesma dispensa nesta obra exige a palavra de Ronald (`CLAUDE.md:193-196`).
-
-## 23/12 16:01 · sessao 067b85df4a33 · IA-RESPONDE-INDISPONIVEL · leitura · origem=Code
-
-RESUMO: vermelho | proximo: encerrar a volta sem pouso | onde: docker-compose.mensageria.yml:24 [nao verificado]
-
-1. **Mesma classe? Sim.** Laudo 1: “regressão de disponibilidade” (`x_2_laudo_1.md:22`). Laudo 2: “B1 permanece parcialmente aberto” (`x_3_laudo_2.md:3`).
-
-2. **Quanto afeta?** 101 mortes em 30 dias, sete diurnas, cinco perguntas de duas pessoas pela tela. Pico reconstruído de duas perguntas simultâneas. PostgreSQL com 6/100 conexões e 12 GB livres na VM (`x_5_medidas.txt:2-10`). Colabs e minutos por competência [nao verificado].
-
-3. **B1 residual.** A saturação por três perguntas permanece hipótese. A frase decisiva exige “ausencia de produtor nas portas de producao pertinentes demonstrada” (`CLAUDE.md:170`). O diário registra o momento da gravação (`mensageria/nucleo/models.py:217`). Subtrair 30 segundos de todos os términos pode distorcer os intervalos entre chegadas (`x_5_medidas.txt:8`). Portanto, **“Duvida bloqueia” ainda se aplica** (`CLAUDE.md:171`).
-
-4. **DECIDIDO PELA LEI 7b — (c), encerrar esta volta sem pouso**, deixando a cura pendente. A opção (a) perderia a garantia exigida pelo PRINCIPIO. A opção (b) exigiria uma alteração cuja suficiência permanece [nao verificado]. O custo de (c) é manter o bug confirmado (`x_4_aval.txt:2,4`). [nao verificado]
-
-5. **Não.** A frase sustentada é “pico estimado de duas perguntas simultâneas nos 30 dias analisados” (`x_5_medidas.txt:7-11`). O máximo efetivamente observado nas chegadas está [nao verificado].
-
-Nota de leitura: uma janela excedeu a dieta solicitada, com 141 linhas (`CLAUDE.md:150`).
-
-## 23/12 16:01 · sessao aa83907f0b79 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: achado | proximo: VM rodar selo e mutantes | onde: bin/tests/test_tentativa.sh:127
-
-- **C15:** usa `/usr/bin/grep`, com extensões e exclusões exatas. Erro 2 é vermelho (`bin/tests/test_tentativa.sh:131-148`).
-- **C14:** corrigidos três verdes indevidos, fechamento órfão, abertura tardia e chave JSON duplicada (`bin/tentativa.py:25-29,52,68`).
-
-### Classes da D-2
-
-| Classe | Prova |
-|---|---|
-| Verde sem prova | C14, `bin/tentativa.py:68` |
-| Concorrência | C13, `bin/tentativa.py:35-40` |
-| Linha cortada | C14, `bin/tentativa.py:52-66` |
-| Tentativa repetida | C14, `bin/tentativa.py:70-74` |
-| Segundo juiz | `bin/tentativa.py:72,105,148` |
-| Relógio | `bin/tentativa.py:31-33` |
-| Campo ambíguo | C14, `bin/tentativa.py:25-29` |
-| Segredos | C1/C11, `bin/tentativa.py:82-86,140-145`. Diário do ambiente [nao verificado]. |
-
-### Mutantes
-
-M2 e M3 produziram os vermelhos esperados. Os novos mutantes retiram a guarda da ordem, das chaves únicas, da duplicidade, das extensões, das exclusões exatas ou do erro do grep. Todos produziram o RED correspondente (`bin/tests/test_tentativa.sh:116-149`).
-
-**C10, C12, C14 e C15 imprimiram VERDE.** AST, `bash -n` e `git diff --check` passaram. C1–C9, C11, C13, os demais mutantes e Ruff nesta volta [nao verificado]. [nao verificado]
-
-Teto respeitado, `bin/tentativa.py:200` e `bin/tests/test_tentativa.sh:250`.
-
-[Relatório completo, RED e patches dos mutantes](</tmp/tmp.BiLEdlTNAv/r.md>).
-
-_6876 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6880 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
