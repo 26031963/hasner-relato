@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 18:43** · publicado em **23/12/2026 18:44** (UTC-3)
+> Ultima resposta processada: **23/12/2026 18:45** · publicado em **23/12/2026 18:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 18:45 · sessao 87a85db1e57e · O196 · sonda · origem=Code
+
+RESUMO: verde | 0 repetidos | proximo: encerrar sonda | onde: app/ponto/models.py:390-393
+
+**1. Resultado:** 5.613 linhas com data nula, todas de ajuste, em 5.613 grupos. Zero repetidos em qualquer competência ou versão, zero com valores diferentes e zero ajustes com data preenchida. Dado fornecido em `sonda/anexos`, conferência independente [nao verificado].
+
+**2. Leitores diante de duas linhas de ajuste:**
+
+- `soma_da_competencia` soma ambas, inclusive DSR e banco. `app/ponto/services/dia_pago.py:631-640`.
+- Contador do fechamento e totais do cartão sem fechamento herdam essa soma. `app/folha/porta_export.py:456`, `app/relatorios/cartao_pela_celula.py:135`.
+- `retratar_exportada` pega a primeira. `app/ponto/services/dia_pago.py:575-576`.
+- `soma_do_periodo` exclui ambas. `app/ponto/services/dia_pago.py:869-874`.
+- O teste que usa `.get()` estouraria `MultipleObjectsReturned`. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:175-176`.
+- A foto de idempotência sobrescreve a anterior pela última encontrada. `bin/r5_idempotencia_frota.py:64-69`.
+
+**3. Alcance:** zero repetidos no universo lido. A cobertura integral da tabela, os ajustes ausentes, duplicidades de dias datados, correção dos valores e duplicidades históricas ou transitórias permanecem [nao verificado].
 
 ## 23/12 18:43 · sessao e9553f0f6cc5 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -1270,12 +1287,4 @@ O teste existente `app/ponto/tests/test_o208_contador_do_recalculo.py:25,60,71,8
 
 **Perguntas de lei: 0.** As leis vigentes respondem ao recorte de fotografia, sem criação de autoridade. Qualquer apply protegido conserva a exigência de aval literal (`app/docs/LEIS.md:59-62,69,140,160-161`).
 
-## 23/12 16:25 · sessao ca89abd577cc · - · - · origem=Ronald (tmux)
-
-Leitura concluída. O contrato deve reaproveitar `CAMPOS_DIA` e `CAMPOS_AJUSTE`, comparar as chaves naturais de ambas as versões e manter as unidades originais. `rubricas_do_dia` oferece um recorte de apresentação e deixa campos lavrados de fora. (`app/ponto/services/dia_pago.py:33-46,354-382,994-1021`).
-
-A fotografia precisa distinguir colaboradores processados, linhas mensais e linhas diárias, inclusive as recusas da lavra e os vetos da guarda. (`app/ponto/services/fechamento.py:1124-1156,1507-1594,1631-1634`).
-
-As citações e o contrato detalhado foram enviados ao agente principal. Nenhuma alteração de arquivo foi realizada.
-
-_6891 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6892 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
