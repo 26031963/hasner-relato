@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 05:38** · publicado em **23/12/2026 05:38** (UTC-3)
+> Ultima resposta processada: **23/12/2026 05:40** · publicado em **23/12/2026 05:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 05:40 · sessao 0471f41f2939 · - · - · origem=Ronald (tmux)
+
+**ENCERRAR.** A hora aninhada está errada na saída e na entrada espelho (`app/api/views.py:630-650`, `app/api/views_core.py:619-639`). A resposta da API já mostra a hora efetiva (`app/api/views.py:792-808`).
+
+O cartão lê `hora_tentativa` no nível superior (`app/chamados/services/acoes_chamado.py:381-385`, `app/templates/chamados/partials/_pergunta_card.html:39-42`). O painel genérico exibiria o JSON aninhado, porém seus links normais selecionam outros módulos (`app/ponto/views.py:394-396`, `app/chamados/catalogo/furo_modulos.py:15-16`, `app/folha/portas_retencao.py:55-57`). Nenhum consumidor normal do erro foi identificado. Não é obra. Acesso direto ao painel [nao verificado].
+
+Para diagnóstico, consultar `DisputaSupervisao.contexto` (`app/chamados/models.py:1970-1982`), comparar `ultima_batida.id` com a batida gravada e os horários ISO de recepção e efetivo (`app/api/views.py:750-759`). A associação entre a última batida e a hora aninhada pode ter sido perdida pelas agregações (`app/chamados/services/disputa_emissao.py:593-619`). O resultado mede indícios de divergência, com alcance de tela [nao verificado]. Teto proposto zero.
 
 ## 23/12 05:38 · sessao 81ccfa7cba75 · - · - · origem=Ronald (tmux)
 
@@ -1469,16 +1477,4 @@ Ocorrência real das corridas, colabs, dias, minutos e dinheiro afetado [nao ver
 
 Nenhum arquivo alterado.
 
-## 23/12 05:18 · sessao fdcdbda6e446 · - · - · origem=Ronald (tmux)
-
-**O defeito pode ser tratado consumindo as autoridades existentes, sem modificar os juízes que a DIA ainda está unificando.**
-
-- `dias_encerrados` é o carregador em lote de `dia_encerrado`, com aplicação do mesmo predicado por data. `app/ponto/turnos.py:2079-2148`.
-- **B** pode mudar o conteúdo de `datas_falta`, pois a lista depende dos dias atribuídos aos períodos pelo motor. A representação de `None` pode consumir o resultado atual. `app/ponto/motor_calculo_v2.py:635-636,2794-2799,3005-3039`.
-- **F** trata a destinação das sobras na grade. Uma mudança na ata pode repercutir nos insumos do motor e do encerramento, mas não exige alterar seus contratos para representar `None`. `app/escala/utils.py:1994-2012`, `app/ponto/juiz_batida.py:240-247`, `app/ponto/turnos.py:1907-1909`.
-- **H** trata a exclusão de chamadas da fábrica pela virada da jornada. `app/chamados/services/disputa_emissao.py:786-813,874-882`. Não integra o predicado de encerramento nem a formação de `datas_falta`. `app/ponto/turnos.py:2079-2096`, `app/ponto/motor_calculo_v2.py:3005-3039`.
-- A causa C está documentada como alteração dos leitores do mapa do motor em `app/docs/RELATO.md:1374`. A confirmação do efeito atual no escritor pertence à leitura do root em `dia_pago.py` e `fechamento.py`.
-
-A decisão de entrada deve depender do efeito real nos leitores da lavratura. Eventual alteração das contagens fornecidas após os pousos está [nao verificado].
-
-_6683 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6684 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
