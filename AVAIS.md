@@ -1,4 +1,4 @@
-# AVAIS NA MESA — 11
+# AVAIS NA MESA — 14
 
 > Gerado por `bin/gerar_avais.py` a partir de `app/docs/PENDENTES_RONALD.json`.
 > **So itens ABERTOS.** Item respondido SOME daqui na proxima geracao -- a historia dele fica
@@ -17,10 +17,13 @@
 | 9 | `REGRAVA-11-SEIS-PESSOAS-APLICADO-REVISE` | **!** | 2026-12-22T17:32 | **APLICADO, revise** -- GRAVADO-DA-11-OPCAO-A-2212-1720 (opcao (a)): fechamento da comp 11/2026 regravado em producao em 22/12 so para os ids 43, 282, 522, 924, 932 e 934 da empresa 2 (recalcular_fechamento, processados= | `revisado, fica   OU   volta a foto (bin/restore_o263_comp10.py com a foto da comp 11, primeiro em --dry, depois --apply)` |
 | 10 | `POUSO-REGRAVA-11-12-01-APLICADO-REVISE` | **!** | 2026-12-22T19:45 | APLICADO, revise (aval POUSO-REGRAVA-2212-1900). Regravadas em producao as comps 11, 12 e 01/2027, quatro empresas, nenhuma com TXT vigente. Comp 11: mudam 10 pessoas; HE 100 de feriado +446,4 min em 2 pessoas, atraso -3 | `revisado, fica   OU   volta a foto (bin/restore_o263_comp10.py com a foto da competencia, logs/POUSO-REGRAVA/regrava/c11, c12 ou c1/foto.json, primeiro em --dry, depois --apply)` |
 | 11 | `SMOKE-TELA-DO-COLAB-NAVEGADOR-V2` | **smoke** | 2026-12-22T20:02 | 7 envios do testador, 7 gravacoes, um por envio; nenhum reenvio sozinho (confirmado por ele 23:54). Suite inteira do pouso: 21.468 testes, 0 vermelhos. | `passos 1 a 3 da tela do colaborador OK   OU   FALHOU no passo <n>: <o que apareceu>` |
+| 12 | `CAUSA-F-SAIDA-VIRA-FALTA` | **ok-desenho** | 2026-12-23T04:37 | 16 pessoas em 28 dias com falta falsa nas comps 11 e 12; so 2 pessoas mudam de minuto (col841 e col992); suite inteira com 15 vermelhos. A volta unica do aval acabou. | `aval Ronald: CAUSA-F-SAIDA-VIRA-FALTA: opcao (a)   OU   opcao (b)` |
+| 13 | `CAUSA-H-COBRANCA-NA-VIRADA` | **ok-desenho** | 2026-12-23T04:37 | 17 cobrancas de 16 pessoas mudariam (2 na comp 9, 6 na 11, 8 na 12, 1 na 01); em 15 falta mesmo a saida. 0 minuto muda. 1 bloqueio do verificador; a volta unica do aval acabou. | `aval Ronald: CAUSA-H-COBRANCA-NA-VIRADA: opcao (a)   OU   opcao (b)` |
+| 14 | `CAUSA-B-ABRIR-OU-NAO` | **ok-desenho** | 2026-12-23T04:37 | Dias que faltam na lista: 9 pessoas e 10 dias na comp 11, 16 e 17 na 12. Minuto mudado: 1 pessoa (col200, comp 11), e a cura tiraria 240 min que ela bateu e poria 1 falta. Comp 12: 0 minuto. | `aval Ronald: CAUSA-B-ABRIR-OU-NAO: opcao (a)   OU   opcao (b)` |
 
 ---
 
-Total no JSON: **282** · aberto **11** · respondido **111** · sem-motivo **160**.
+Total no JSON: **285** · aberto **14** · respondido **111** · sem-motivo **160**.
 
 > `sem-motivo` nao e "resolvido": e *"ninguem julgou este item"*. A ordem de 18:4x proibe
 > triar os 163 antigos, entao eles ficam ai, nomeados, em vez de serem chutados para um lado.
