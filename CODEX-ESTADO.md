@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 01:12** · publicado em **23/12/2026 01:12** (UTC-3)
+> Ultima resposta processada: **23/12/2026 01:14** · publicado em **23/12/2026 01:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 01:14 · sessao d7337af139aa · TELA-DO-COLAB-NAVEGADOR-V2 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, suite e M1–M7; opus verificar | onde: app/templates/chamados/meu_atendimento.html:573
+
+## Cura entregue
+
+- Transporte único por `fetch`, com `FormData`, CSRF e `HX-Request`, pelos dois caminhos de submissão. `app/templates/chamados/meu_atendimento.html:573,638`
+- Trava compartilhada pelos formulários da mesma pergunta. `app/templates/chamados/meu_atendimento.html:575-585`
+- Limite de 15 segundos, tratamento de resposta incerta, recusa, 403, sessão expirada e resposta inesperada. `app/templates/chamados/meu_atendimento.html:510-524,596-633`
+- GET protegido com URL exclusiva por consulta, validação do HTML completo e atualização voluntária em caso de falha. `app/templates/chamados/meu_atendimento.html:545-570,651-665`
+- Remontagem do relógio e das submissões nos cartões novos, com liberação pelo Voltar. `app/templates/chamados/meu_atendimento.html:291-333,638-687`
+
+A identidade da pergunta já está disponível pelo destino comum dos formulários irmãos. `app/templates/chamados/partials/_card_atendimento.html:80,174`
+
+Quando envios de perguntas diferentes se sobrepõem, a atualização do conteúdo fica disponível por toque voluntário, preservando respostas ainda em curso. `app/templates/chamados/meu_atendimento.html:622-630`
+
+## RED-CERTO
+
+Os testes HTTP foram escritos antes da cura. O servidor de teste distingue chegada do POST, gravação e corte da conexão TCP. `app/core/tests/test_tela_do_colab_navegador_chromium.py:107-243`
+
+A tentativa de RED terminou em `ModuleNotFoundError: No module named 'django.http'`. A execução após a cura encontrou o mesmo impedimento. Chromium também está ausente do PATH. **RED por asserção, verde e mutantes permanecem [nao verificado].** `app/core/tests/test_tela_do_colab_navegador_chromium.py:18,35`
+
+Falhas esperadas na BASE, sujeitas à confirmação pelo Code:
+
+| Caso | Asserção que deve reprovar | Onde |
+|---|---|---|
+| `offline_antes` | Documento preservado, aviso e botão livre | `app/core/tests/test_tela_do_colab_navegador_chromium.py:411` |
+| `rede_cai_durante` | Documento preservado após corte durante POST | `app/core/tests/test_tela_do_colab_navegador_chromium.py:418` |
+| `commit_sem_resposta` | Tela preservada, aviso de incerteza e uma gravação | `app/core/tests/test_tela_do_colab_navegador_chromium.py:424` |
+| `demora_sem_resposta` | Botão livre após o prazo | `app/core/tests/test_tela_do_colab_navegador_chromium.py:433` |
+| `commit_sem_get` | Documento preservado e atualização disponível, inclusive com cache antigo e HTML incompleto | `app/core/tests/test_tela_do_colab_navegador_chromium.py:439` |
+| `recusa_csrf_sessao` | Documento preservado, botão livre e aviso correspondente | `app/core/tests/test_tela_do_colab_navegador_chromium.py:457` |
+| `duplo_toque_irmaos` | `travados == [True, True]` | `app/core/tests/test_tela_do_colab_navegador_chromium.py:471` |
+| `dois_caminhos` | Documento original preservado após confirmação e atualização | `app/core/tests/test_tela_do_colab_navegador_chromium.py:480` |
+
+### Asserções existentes
+
+Todas foram preservadas. A observação dos POSTs com script passou de `formdata` à entrada de `fetch`, incluindo o valor efetivamente serializado. O cenário sem script mantém a observação nativa e ganhou a conferência HTTP. `app/core/tests/test_tela_do_colab_navegador_chromium.py:534,602-612,636-662`
+
+## Mutantes a executar pelo Code
+
+Todos com resultado [nao verificado].
+
+| Mutante | Patch para apagar a regra | Teste que deve matá-lo | [nao verificado]
+|---|---|---|
+| M1 | Substituir o transporte por `HTMLFormElement.prototype.submit.call(f)`. | `test_offline_antes`, linha 411 |
+| M2 | Consultar `navigator.onLine` e efetuar submissão nativa quando online. | `test_rede_cai_durante`, linha 418 |
+| M3 | Repetir uma vez o mesmo POST após rejeição do primeiro `fetch`. | `test_commit_sem_resposta`, linha 424 |
+| M4 | Usar o formulário como chave da trava e desabilitar somente seu botão. | `test_duplo_toque_irmaos`, linha 471 |
+| M5 | Aceitar `r.ok` como confirmação de registro e prosseguir à atualização. | `test_recusa_csrf_sessao`, linha 457 |
+| M6 | Substituir `atualizarTela` por `location.reload()`. | `test_commit_sem_get`, linha 439 |
+| M7 | Remover a atribuição de `f.submit` em `montarEnvios`. | `test_dois_caminhos`, linha 480 |
+
+Locais dos patches em `app/templates/chamados/meu_atendimento.html:545,573,609,645`. As linhas dos testes correspondem a `app/core/tests/test_tela_do_colab_navegador_chromium.py`.
+
+## Censo dos leitores
+
+Pela leitura, somente os dois testes Chromium existentes precisaram adaptar a observação. Os demais leitores identificados têm previsão de resultado preservado [nao verificado]. [nao verificado]
+
+- Formulários, vitalidade, toque e estado da resposta — `app/chamados/tests/test_contract_pergunta_viva.py:171`, `test_e3_item1b.py:147`, `test_f7_validada_conservada.py:61`, `test_hx_simetria_toque.py:94`, `test_exibicao_so_viva.py:83`, `test_e3_catraca_respondedores.py:479`.
+- Cartões, abas e rótulos — `app/chamados/tests/test_abas_a_tela_separa.py:39`, `test_rotulo_do_estado_um_nome.py:78`, `test_item21_a_tela_rotula_por_chamado.py:23`, `test_o318_dia_misto_projecao_por_marco.py:276`, `test_o318_card_nao_oferece_o_que_a_porta_recusa.py:259`, `test_solicitacoes_no_app.py:29`.
+- Renderização e cascas — `app/chamados/tests/test_meu_atendimento_caracterizacao.py:41`, `test_reabrir_recusado_nao_mostra_o_fio.py:128`, `test_e4c_f5_82c3c_cartao_misto.py:723`, `app/core/tests/test_casca_telas_colab.py:42`, `test_gestao_campo.py:118`.
+- Anexo — `app/ponto/tests/test_anexar_ui_colab.py:42`.
+- Contratos gerais de templates e JavaScript — `app/chamados/tests/test_contract_js_colab_legado.py:8`, `app/core/tests/test_hx_nao_se_captura_no_load.py:67`, `test_selo_volta_ao_contexto.py:412`, `test_contract_template_bem_formado.py:162`, `test_todo_template_compila.py:44`, `test_contract_static_no_manifest.py:45`.
+
+A análise estática confirmou a sintaxe Python e JavaScript dos trechos alterados, além das posições dos includes exigidas pelo teste O318, nas linhas 127 e 144 do template. A execução da suíte permanece [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=app/templates/chamados/meu_atendimento.html:573, testemunha=app/core/respostas.py:176-181, RED=app/core/tests/test_tela_do_colab_navegador_chromium.py:411-490 [nao verificado], quem-mais-le=censo acima, juizes novos=0, padrao=Timeout/Deadline Event (app/docs/GLOSSARIO.md:18).
+
+Perguntas de lei = 0. Certificação pelo Code, verificação final pelo opus e smoke do iPhone pelo Ronald pendentes [nao verificado].
 
 ## 23/12 01:12 · sessao 049c1a2f2de6 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1404,40 +1475,4 @@ Diferenças geradas sobre o código final, com sintaxe conferida. Execução dos
 
 LEI-AKITA: origem=app/ponto/services/espelho.py:1231, testemunha=app/colaboradores/services/calendario.py:789, RED=app/ponto/tests/test_razao_sobra_c11_sem_banco.py:104, quem-mais-le=app/ponto/services/espelho.py:396, juizes novos=0, padrao=Single Source of Truth.
 
-## 22/12 23:03 · sessao 82f68e08093d · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | proximo: cura do E1 na mesma volta da a16c, observados os portoes vigentes | onde: app/docs/CORTES.md:1316
-
-### 1. Divergência anterior — SANADA
-
-- `app/docs/CORTES.md:973`: “Verde: verificador, inteira, opus final, pouso e etapa 2 do runner.”
-- `app/docs/RELATO.md:1114`: “A conferencia so reprovou a outra ordem, que a leitura descartou; o ponto fica sem efeito”.
-- `app/docs/CORTES.md:1333`: “A ordem de pouso segue: a16c, fatia b, orquestrador”.
-
-**VERDE.** A ordem fixada coincide integralmente com o corte posterior. [nao verificado]
-
-### 2. Cura do E1 — AUTORIZADA
-
-- `app/docs/CORTES.md:1316`: “Se nao, a cura entra na mesma volta da a16c, antes do verificador.”
-- `CLAUDE.md:153`: “vermelho volta ao construtor sem gastar verificador”.
-- `app/docs/CORTES.md:803`: “excecao a moratoria de ferramenta so para esta fatia”.
-- `app/docs/RELATO.md:1140`: “merge db9691d81, 7 arquivos, deploy ok 22:55:16”.
-
-A condição de pouso da PROVA-POR-ENTRADA foi cumprida. A cura cabe no aval vigente. [nao verificado]
-
-**A abertura imediata permanece sujeita a dois portões:**
-
-- `app/docs/CORTES.md:1334`: “abrir Codex na VM com bateria de host rodando ou na fila” está proibido. O RELATO registra às 22:58 a `host_dois` armada (`app/docs/RELATO.md:1144`). Seu estado atual está [nao verificado].
-- `CLAUDE.md:239-241` exige, quando aplicável o AVAL-CONFERIDO, “reconferencia verde com prova da chamada real do Codex pelo wrapper e recibo valido pelo escritor existente”. O recibo exigível para a abertura está [nao verificado]. O código cobra o aval mais recente aplicável à obra (`bin/disjuntor.py:3775-3783`).
-
-### 3. Demais itens — VERDES
-
-- Codex leitura autorizado especificamente pelo corte Ronald (`CLAUDE.md:214`, `app/docs/CORTES.md:1316-1317`).
-- Reescrita do RUNNER cumprida conforme registro literal “RUNNER.md reescrito” (`app/docs/RELATO.md:1115`), atendendo ao item (7) (`app/docs/CORTES.md:974`).
-- Precedência preservada por “tirar a vez dos pousos encadeados de hoje; mudar a ordem viva” constarem expressamente do proibido (`app/docs/CORTES.md:1319`).
-
-**Fila:** corrigir a referência do item (6) da PROVA-POR-ENTRADA para `app/docs/CORTES.md:973`. Identidade da árvore a16c, teto específico, recibos e implementação da dispensa do leitor v12.2 [nao verificado].
-
-**Conclusão:** nenhuma divergência normativa remanescente no aval. A largada efetiva depende dos portões acima.
-
-_6585 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6586 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
