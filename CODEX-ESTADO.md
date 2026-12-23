@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 00:55** · publicado em **23/12/2026 00:55** (UTC-3)
+> Ultima resposta processada: **23/12/2026 00:56** · publicado em **23/12/2026 00:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 00:56 · sessao fb5de74ec234 · - · - · origem=Ronald (tmux)
+
+B — 30 selos identificados incluindo leituras do próprio processo, PID, descritor e namespace, com a lista e as respectivas referências já encaminhadas.
+
+Principais interferências comprovadas:
+
+- `test_disjuntor.sh:405-415,2096-2104` — processos opacos de outra rodada podem alterar seu resultado. A jaula existente separa os PIDs (`bin/suite_impacto_host.sh:235`).
+- `test_cpuset_de_teste.sh:50-75` — desaparecimento de contêiner entre `docker ps` e `docker inspect` pode causar vermelho (`bin/suite_impacto_host.sh:108-120,125,293`).
+- `test_codex_estado_evento.sh:99-109` — consulta systemd e cria unidade transitória com sufixo PID. Disponibilidade do socket real dentro da jaula [nao verificado].
+- `test_fabricante_seco.sh:237-263,350` — lê crontab real. Alteração da agenda pela outra bateria [nao verificado].
+- `test_recusa_estado.sh:230-236` — consulta tmux indiretamente, sem conferir o conteúdo do painel (`bin/gerar_estado.py:185-194`).
+
+A exaustão das chamadas indiretas restantes e o comportamento observado sob concorrência permanecem [nao verificado].
 
 ## 23/12 00:55 · sessao 78de0f0fa997 · - · - · origem=Ronald (tmux)
 
@@ -1465,19 +1479,4 @@ RESUMO: verde | proximo: seguir o aval, respeitada a precedencia vigente | onde:
 
 **Bloqueios de lei ou corte encontrados: 0.** A liberação textual do aval está fundamentada em `app/docs/CORTES.md:1328-1335`, condicionada aos portões vigentes acima.
 
-## 22/12 22:58 · sessao 4eee85e81959 · - · - · origem=Ronald (tmux)
-
-D e E conferidos e encaminhados ao agente principal.
-
-Achados decisivos:
-
-- A prova atual aceita o wrapper vivo inclusive durante espera de trava, antes de qualquer execução do Codex. (`bin/hook_stop_fila1.py:867-908`)
-- `vida()` já distingue PID reciclado, boot anterior, zumbi e identidade incerta. O leitor precisa consumir a declaração do registro e exigir identidade comprovadamente viva. (`bin/registro_job.py:102-142`)
-- O selo do censo contém um mutante cuja âncora precisa acompanhar a migração da lista de papéis. (`bin/tests/test_censo_antes_da_vaga.sh:2460`)
-- A entrada de prova certificada descrita no x6 precisa incluir o novo import de `registro_job.py`.
-- Existe leitor adicional de `vagas.log` na medida da própria a16c. Atualmente até seus casamentos aproximados são considerados indeterminados. (`bin/registro_job.py:742-767`)
-- A pasta do registro precisa ingressar na proteção existente das saídas do wrapper, pois hoje uma resposta JSON pode ocupar esse destino. (`bin/codex_pergunta.sh:232-256`)
-
-Nenhum teste foi executado, nenhum arquivo foi alterado. Duas janelas de leitura excederam o limite solicitado, circunstância comunicada ao agente principal. [nao verificado]
-
-_6581 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6582 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
