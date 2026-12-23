@@ -1,7 +1,121 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:57** · publicado em **23/12/2026 08:56** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:58** · publicado em **23/12/2026 08:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:58 · sessao 2a22c1549ad7 · INTERVALO-FILA-DO-OPUS · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar | onde: app/escala/models.py:370
+
+### 1. Obrigação real
+
+A validação recusa `comercial` em duas situações:
+
+- Qualquer ciclo com início posterior ao fim.
+- Ciclos `12x36` e `24x48`, independentemente do horário.
+
+O modelo admite outras bases, inclusive `12x36` para ciclos 5x2/6x1. O wizard permite escolhê-las na criação sem pai. Na edição e criação sob pai, o canônico fica travado. `app/escala/models.py:158-174,370-381` · `app/templates/escala/wizard_tipo_escala.html:25-61`
+
+### 2. Sonda
+
+A candidata segue o mapeamento geométrico já existente: contínuo noturno → `12x36`, contínuo diurno → `comercial`, partido → `turno_partido`. `app/ponto/management/commands/diff_reclassificar_partido.py:12-18` · `app/ponto/motor_calculo_v2.py:4139-4144`
+
+OBRIGADO significa candidata recusada com base original válida. As pessoas são as do anexo x₁ (54 tipos, 36 pessoas). A validação é o `full_clean()` usado pelo modelo. `app/escala/models.py:934-935`. Execução [nao verificado].
+
+```python
+from collections import Counter, defaultdict
+from django.core.exceptions import ValidationError
+from escala.models import TipoEscala
+from escala.servico_jornada import (
+    eh_turno_partido_do_tipo, turno_cruza_meia_noite,
+)
+
+ids = [
+    189,194,198,226,259,272,292,318,328,398,401,409,413,426,
+    428,440,446,467,468,473,475,479,482,495,499,500,510,513,
+    514,515,522,523,524,533,534,535,536,538,539,549,552,557,
+    558,563,570,571,576,579,591,592,598,600,613,614,
+]
+pessoas = {
+    189:[81,522,819], 194:[118], 198:[129,155], 328:[857],
+    398:[922,992], 401:[879], 409:[245,988], 482:[235],
+    499:[256,257,266,493,1042], 500:[131], 510:[598],
+    513:[648], 515:[218], 522:[382], 523:[474], 524:[491],
+    536:[923], 552:[369], 558:[212], 563:[1105], 576:[297],
+    591:[220,489], 592:[200], 598:[217], 614:[415,788],
+}
+P = "BASE_PARTIDA_DESENHO_CONTINUO"
+N = "BASE_NAO_PARTIDA_DESENHO_PARTIDO"
+cont = Counter()
+afetados = defaultdict(set)
+erros = Counter()
+
+for pk in ids:
+    sentido = N if pk in (194, 539) else P
+    cols = {f"col{n:03d}" for n in pessoas.get(pk, [])}
+    try:
+        t = TipoEscala.objects.get(pk=pk)
+        base, ciclo = t.tipo_base, t.tipo_ciclo
+        hi, hf = t.hora_inicio, t.hora_fim
+        partido = eh_turno_partido_do_tipo(t)
+        if (base.startswith("turno_partido") != (sentido == P)
+                or partido != (sentido == N)):
+            raise ValueError("Divergencia com x_1")
+
+        a, b = t.hora_inicio_intervalo, t.hora_fim_intervalo
+        vao = ((b.hour*60+b.minute)-(a.hour*60+a.minute)) % 1440 \
+            if a and b else "-"
+        candidata = "turno_partido" if partido else (
+            "12x36" if turno_cruza_meia_noite(hi, hf) else "comercial"
+        )
+        t.tipo_base = candidata
+        try:
+            t.full_clean()
+        except ValidationError:
+            t.tipo_base = base
+            t.full_clean()
+            classe = "OBRIGADO"
+        else:
+            classe = "EVITAVEL"
+        finally:
+            t.tipo_base = base
+
+        print("TIPO", pk, classe, base, ciclo, hi or "-", hf or "-",
+              vao, "pessoas", ",".join(sorted(cols)) or "-")
+    except Exception as exc:
+        classe = "ERRO"
+        nome = type(exc).__name__
+        erros[nome] += 1
+        print("ERRO", nome, "tipo", pk, "contagem", erros[nome])
+
+    for s in (sentido, "TOTAL"):
+        cont[classe, s] += 1
+        afetados[classe, s].update(cols)
+
+for classe in ("OBRIGADO", "EVITAVEL", "ERRO"):
+    for s in (P, N, "TOTAL"):
+        print("RESUMO", classe, s, "tipos", cont[classe, s],
+              "pessoas", len(afetados[classe, s]))
+for nome, quantidade in sorted(erros.items()):
+    print("RESUMO ERRO", nome, quantidade)
+print("FIM")
+```
+
+### 3. Minutos da folha
+
+- **Partido gravado, contínuo desenhado:** com início e fim declarados, o motor já corrige o roteamento pela geometria. `app/ponto/motor_calculo_v2.py:4111-4143`
+- **Contínuo gravado, partido desenhado:** pode alterar minutos. A fábrica mantém a classe indicada pela base, mudando o tratamento das pausas e o acesso ao juiz da ata. `app/ponto/motor_calculo_v2.py:4144,835-837,3310-3311,616-629`
+
+A base também influencia a jornada na criação e o padrão de feriado de novos vínculos. `app/escala/services/cadastro_tipo.py:285-301` · `app/escala/models.py:1041-1064`
+
+Minutos efetivamente afetados nos 54 tipos [nao verificado].
+
+### 4. Corte da obra
+
+- **Abaixo de 10 pessoas**, sem dinheiro errado já exportado, lista ao DP, correção cadastral ou aviso.
+- **A partir de 10**, segue o rito vigente. Aviso simples cabe quando resolve.
+
+O corte numérico determina a redução de escopo. A escolha entre aviso e lista depende de qual saída resolve o caso. `CLAUDE.md:179-183,250-272`
 
 ## 23/12 08:57 · sessao 745bb6fcf838 · O121 · construtor · origem=Code
 
@@ -1913,46 +2027,4 @@ O aviso x2 deve permitir salvar, conforme decisão expressa em `app/docs/RELATO.
 
 L-032 já resolve a autoridade do cadastro e o aval registrado determina que, com dia, sejam lidas as pausas daquele dia. Nenhuma pergunta de lei necessária para esses quatro itens. `app/docs/LEIS.md:82`, `app/docs/RELATO.md:8015`.
 
-## 23/12 08:33 · sessao 701756efc076 · REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE · leitura · origem=Code
-
-RESUMO: achado | decisao: medida | proximo: completar o DIFF do Esmeril na main de 23/12 | onde: app/ponto/services/esmeril_espelho.py:186
-
-**1. Medida de 17/12**
-
-| Competência | Pessoas A1/A6 | Colab-dias | Minutos |
-|---|---:|---:|---|
-| 10 | 0 | 0 | [nao verificado] |
-| 11 | 1 | 1 | [nao verificado] |
-| 12 | 0 | 0 | [nao verificado] |
-| Lavra efetiva | 3 | 33 | [nao verificado] |
-
-Fonte: `x_3_medida_da_sombra.txt:2-6`. Leitor: `assinaturas_do_colab`, A1/A6, `app/ponto/services/esmeril_espelho.py:186-225`.
-
-Na folha, a geradora vencida atinge 44/57/20 pessoas. Há mudanças de DSR em 38/52/57 pessoas conforme o BACKLOG. O anexo apresenta `exportada None` e registra mudança de rubricas TXT em uma pessoa na comp 10. Dinheiro efetivamente exportado errado [nao verificado]. `app/docs/BACKLOG.md:1830`; `x_3_medida_da_sombra.txt:18,29,35-37`.
-
-**2. Leitores restantes**
-
-- Esmeril e export resolvem pelo **fim da janela**. `app/ponto/services/esmeril_espelho.py:186`; `app/folha/export.py:359`.
-- Vigia resolve por **hoje**. `app/ponto/management/commands/vigiar_motor_autoridade.py:51`.
-- Diff conserva `ativa=True` deliberadamente como comparador histórico. `app/ponto/management/commands/diff_espelho_alimentacao.py:95`; `app/ponto/tests/test_regua_do_periodo_vem_da_janela.py:187-194`.
-- Espelho e PDF migraram. Triagem e reconciliação consultam o dia pertinente. `app/ponto/services/espelho.py:1231`; `app/relatorios/pdf_espelho.py:243`; `app/ponto/services/triagem_batida.py:147,414-415`; `app/ponto/management/commands/reconciliar_grade.py:195`.
-
-**3. ENTRADA-DE-OBRA**
-
-1. **Já faz?** O escritor apura por fatia. O Esmeril ainda usa um motor para toda a janela. `app/ponto/services/fechamento.py:1007`; `app/ponto/services/esmeril_espelho.py:193-198`.
-2. **Quanto?** A1/A6 abaixo de dez pessoas na medida antiga. Minutos, cobertura integral da classe e impacto atual [nao verificado].
-3. **Saída existente?** Lista ao DP para A1/A6, admin para geradora vencida, O69 para DSR. Troca de vínculo entra como caso do v3. `CLAUDE.md:265-273`; `app/docs/BACKLOG.md:1830`.
-4. **Dependência?** A causa A da DIA ainda altera os cálculos consumidos pelo Esmeril. Espera medida e `!`. O121 tem as fatias 2/3 e 3/3 pendentes sobre atos de cadastro. Sobreposição direta com uma cura exclusiva do Esmeril [nao verificado]. `app/docs/CORTES.md:1220,1228`; `app/docs/BACKLOG.md:1943,1414-1416`.
-5. **Teto?** Obra encerrada após c6. Teto contratual disponível [nao verificado]. Nova abertura exige teto escrito. `app/docs/BACKLOG.md:1830`; `CLAUDE.md:277-280`.
-
-**4. Decisão — medida**
-
-Manter o encerramento enquanto se completa a pergunta (2) da entrada. `CLAUDE.md:251-271`.
-
-Medir, somente em leitura, nas comps 10/11/12 e lavra efetiva, todo o universo do Esmeril. Comparar `assinaturas_do_colab` atual com a apuração pela porta existente `apurar_por_fatia`, contando pessoas, jornadas, datas publicadas e minutos de atraso, antecipada e HE, com diferenças positivas e negativas separadas. Estratificar por vínculo divergente, testar o filtro no universo inteiro e na competência anterior. Conferir TXT vigente contra devido e identificar casos sem resposta. `app/ponto/services/esmeril_espelho.py:186-225`; `app/ponto/services/fechamento.py:167`; `CLAUDE.md:265-271`.
-
-Abaixo de dez pessoas e sem dinheiro exportado errado, lista ao DP e fecha. `CLAUDE.md:252-253`.
-
-Identidade Git da cópia [nao verificado].
-
-_6760 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6761 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
