@@ -1,7 +1,244 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 02:52** · publicado em **23/12/2026 02:53** (UTC-3)
+> Ultima resposta processada: **23/12/2026 03:09** · publicado em **23/12/2026 03:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 03:09 · sessao 3de17a18d8b8 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: sessao rodar RED, mutantes, suite e sonda na sombra | onde: app/chamados/services/disputa_emissao.py:786
+
+## 1. Cura construída
+
+A fábrica lê `data_turno` e `cross_meianoite` do juiz, confronta o carimbo pela `chave_do_turno`, conserva a cobrança diante de aberto concorrente e reconhece a fonte histórica única de `saida_sem_entrada`. Uma carga de turnos e teto de 26 horas. `app/chamados/services/disputa_emissao.py:786-824,890`.
+
+LEI-AKITA juizes novos=0 | padrao=Single Source of Truth | autoridade C12: `app/core/juizes.py:306`.
+
+except/fallback novos no diff: 0, esperado 0. `app/chamados/services/disputa_emissao.py:786-824`.
+
+**Catracas medidas na cópia**
+
+| Medida | BASE | Cópia |
+|---|---:|---:|
+| Dívida J | 28 | 26 |
+| Funções B1 | 44 | 44 |
+| Derivações de dia, incluindo nomeadas | 98 | 97 |
+
+A projeção civil remanescente recebeu registro P pela identificação da fonte legada. Quatro verificações puras das catracas executadas com sucesso. `app/ponto/tests/test_contract_no_batida_date.py:173,408,429`; `app/core/tests/test_medida_turno_do_par.py:209,267,499,525,555`.
+
+## 2. RED-CERTO
+
+V = `turno_fechado_na_virada`. R = `None`, cobrança regularizável.
+
+Resultados abaixo conferidos em memória com as funções reais de BASE e cura, alimentadas por turnos de teste. Execução das fixtures com banco [nao verificado]. [nao verificado]
+
+| Caso | BASE | Regra | Asserção no teste | [nao verificado]
+|---|---|---|---|
+| H1 | V | V | `test_guard_cross_meianoite.py:114` |
+| H2 | R | V — 468 min em D | `test_guard_cross_meianoite.py:118` |
+| H3 | R | R | `test_guard_cross_meianoite.py:123` |
+| H4 | R | R | `test_guard_cross_meianoite.py:128` |
+| H5 | V | R | `test_guard_cross_meianoite.py:134` |
+| H5 sem carimbo | V | R | `test_guard_cross_meianoite.py:139` |
+| H6 | R | R — mata M2 | `test_guard_cross_meianoite.py:143` |
+| H7 | R | R | `test_guard_cross_meianoite.py:147` |
+| H8 | R | V para o fechado, R para o aberto | `test_guard_cross_meianoite.py:151-152` |
+| H9 | V | V | `test_guard_cross_meianoite.py:157-158` |
+| H10 | V | R | `test_guard_cross_meianoite.py:166` |
+| H10 duas fontes | V | R | `test_guard_cross_meianoite.py:176` |
+| H11 | R | V, competência 12 | `test_guard_cross_meianoite.py:185-186` |
+| H12 | V | R | `test_guard_cross_meianoite.py:196-198` |
+| H13 | V | R | `test_guard_cross_meianoite.py:204` |
+| H14 | False | False | `test_cross_meianoite_nucleo.py:36` |
+| H15 | False | False | `test_cross_meianoite_nucleo.py:52` |
+| H16 | Precedência preservada por inspeção | Idem | `test_guard_cross_meianoite.py:206-221` |
+| H17 | R acima de 26h | R acima de 26h, V no limite | `test_guard_cross_meianoite.py:229-233` |
+
+H2, H5, H6, H8, H10, H11, H12 e H13 entram pela fábrica real. As fixtures gravam batidas e chamados sem disparar a relavra por pós-save. `app/chamados/tests/test_guard_cross_meianoite.py:28-48,116-204`.
+
+As asserções antigas foram preservadas. As chamadas diretas do núcleo foram adaptadas à nova assinatura. Na reconstrução do RED sobre a BASE, os controles diretos usam a assinatura da BASE. `app/chamados/tests/test_cross_meianoite_nucleo.py:31-61`.
+
+## 3. Mutantes
+
+Patches independentes sobre a função da cópia em `app/chamados/services/disputa_emissao.py`. Todos os patches foram conferidos sintaticamente. Morte por asserção na suíte [nao verificado].
+
+**M1 — voltar às datas civis.** H2 e H11 esperam V e receberão R.
+
+```diff
+@@ -821,3 +821,5 @@
+             continue
+-        if t.data_turno == dref or (len(fontes_legadas) == 1 and t is fontes_legadas[0]):
++        de = _tz.localtime(t.entrada.timestamp).date()
++        ds = _tz.localtime(t.saida.timestamp).date()
++        if (de != ds and dref in (de, ds)) or (len(fontes_legadas) == 1 and t is fontes_legadas[0]):
+             return True
+```
+
+**M2 — apenas dia julgado e virada.** H6, linha 143, espera R e receberá V.
+
+```diff
+@@ -791,3 +791,2 @@
+     import datetime as _d
+-    from django.utils import timezone as _tz
+     try:
+@@ -804,12 +803,2 @@
+                              dref - _d.timedelta(days=2), dref + _d.timedelta(days=3))
+-    chave = chave_do_turno(chamado)
+-    if chave is None and any(t.data_turno == dref and (
+-            t.aberto or (motivo == 'saida_sem_entrada' and t.entrada is None)) for t in turnos):
+-        return False
+-    # O acervo legado de saida_sem_entrada pode ter guardado o dia fisico da
+-    # saida. A fonte historica precisa ser unica, inclusive entre saidas orfas.
+-    fontes_legadas = []
+-    if motivo == 'saida_sem_entrada':
+-        fontes_legadas = [t for t in turnos if t.saida is not None
+-                          and _tz.localtime(t.saida.timestamp).date() == dref]
+     for t in turnos:
+@@ -819,5 +808,3 @@
+             continue
+-        if chave is not None and chave_do_turno(entrada_timestamp=t.entrada.timestamp) != chave:
+-            continue
+-        if t.data_turno == dref or (len(fontes_legadas) == 1 and t is fontes_legadas[0]):
++        if t.data_turno == dref:
+             return True
+```
+
+**M3 — retirar proteção do aberto sem carimbo.** H7, linha 147, espera R e receberá V.
+
+```diff
+@@ -806,3 +806,3 @@
+     if chave is None and any(t.data_turno == dref and (
+-            t.aberto or (motivo == 'saida_sem_entrada' and t.entrada is None)) for t in turnos):
++            motivo == 'saida_sem_entrada' and t.entrada is None) for t in turnos):
+         return False
+```
+
+**M4 — qualquer fechado responde pelo carimbo.** H6, linha 143, e H8, linha 152, esperam R e receberão V.
+
+```diff
+@@ -818,4 +818,2 @@
+         if (t.saida.timestamp - t.entrada.timestamp) > _d.timedelta(hours=26):
+-            continue
+-        if chave is not None and chave_do_turno(entrada_timestamp=t.entrada.timestamp) != chave:
+             continue
+```
+
+**M5 — legado para qualquer motivo.** H5 sem carimbo, linha 139, espera R e receberá V.
+
+```diff
+@@ -811,3 +811,3 @@
+     fontes_legadas = []
+-    if motivo == 'saida_sem_entrada':
++    if True:
+         fontes_legadas = [t for t in turnos if t.saida is not None
+```
+
+**M6 — eliminar legado.** H9, linha 157, espera V e receberá R.
+
+```diff
+@@ -791,3 +791,2 @@
+     import datetime as _d
+-    from django.utils import timezone as _tz
+     try:
+@@ -808,8 +807,2 @@
+         return False
+-    # O acervo legado de saida_sem_entrada pode ter guardado o dia fisico da
+-    # saida. A fonte historica precisa ser unica, inclusive entre saidas orfas.
+-    fontes_legadas = []
+-    if motivo == 'saida_sem_entrada':
+-        fontes_legadas = [t for t in turnos if t.saida is not None
+-                          and _tz.localtime(t.saida.timestamp).date() == dref]
+     for t in turnos:
+@@ -821,3 +814,3 @@
+             continue
+-        if t.data_turno == dref or (len(fontes_legadas) == 1 and t is fontes_legadas[0]):
++        if t.data_turno == dref:
+             return True
+```
+
+**M7 — marca desconhecida absolve.** H13, linha 204, espera R e receberá V.
+
+```diff
+@@ -805,2 +805,5 @@
+     chave = chave_do_turno(chamado)
++    if chave is not None and not any(t.entrada is not None and
++            chave_do_turno(entrada_timestamp=t.entrada.timestamp) == chave for t in turnos):
++        chave = None
+     if chave is None and any(t.data_turno == dref and (
+```
+
+**M8 — retirar teto.** H17, linha 229, espera R e receberá V.
+
+```diff
+@@ -816,4 +816,2 @@
+         if t.aberto or t.entrada is None or t.saida is None or not t.cross_meianoite:
+-            continue
+-        if (t.saida.timestamp - t.entrada.timestamp) > _d.timedelta(hours=26):
+             continue
+```
+
+## 4. Quem-mais-lê
+
+- Repasse e suas guardas — `app/chamados/services/disputa_emissao.py:1201,1228`.
+- Causa e dono — `app/chamados/services/pergunta_no_app.py:39,186`.
+- Admin, modal e fio — `app/chamados/services/acoes_disputa.py:249`; `app/chamados/views.py:927`; `app/chamados/services/fio.py:744,799`.
+- Alertas e ausências — `app/ponto/management/commands/processar_alertas_turno.py:382`; `app/ponto/management/commands/processar_alertas_avancados.py:189`; `app/ponto/management/commands/detectar_ausencias.py:815`.
+- Escritores existentes — `app/chamados/services/disputa_emissao.py:947,1224,1263`.
+
+Varredura dos dublês realizada. Nenhuma incompatibilidade externa identificada estaticamente. Os dublês da fábrica conservam sua assinatura pública, inclusive `app/chamados/tests/test_e1_v9.py:439` e `app/ponto/tests/test_atela_pergunta_sem_par.py:642`. Compatibilidade na suíte [nao verificado].
+
+## 5. Sonda somente leitura
+
+Para executar nas duas árvores da sombra. Universo e classificação pelas fontes existentes em `app/chamados/catalogo/motor.py:24`, `app/chamados/models.py:4624-4643` e `app/chamados/juizes.py:90,2651`.
+
+```python
+import json
+import logging
+
+from django_tenants.utils import schema_context
+from chamados.catalogo.motor import VIVOS
+from chamados.juizes import dia_do_fato, competencia_do_chamado
+from chamados.models import (
+    ChamadoColaborador,
+    MAPA_CATEGORIA_PARA_MOTIVO_DISPUTA,
+    MAPA_SUBCATEGORIA_PARA_MOTIVO_DISPUTA,
+)
+from chamados.services.disputa_emissao import motivo_fora_da_fabrica
+
+logging.disable(logging.CRITICAL)
+
+with schema_context('juliani'):
+    chamados = (
+        ChamadoColaborador.objects.filter(status_local__in=VIVOS)
+        .select_related('colaborador__empresa', 'celula')
+        .order_by('pk')
+    )
+    for ch in chamados.iterator(chunk_size=200):
+        cat = (ch.categoria or '').lower().strip()
+        sub = (ch.subcategoria or '').lower().strip()
+        motivo = (
+            MAPA_CATEGORIA_PARA_MOTIVO_DISPUTA.get(cat)
+            or MAPA_SUBCATEGORIA_PARA_MOTIVO_DISPUTA.get(sub)
+        )
+        if motivo not in ('orfao_14h', 'saida_sem_entrada'):
+            continue
+        dia = dia_do_fato(ch)
+        comp = competencia_do_chamado(ch)
+        print(json.dumps({
+            'colab': f'col{ch.colaborador_id:03d}',
+            'chamado': ch.pk,
+            'dia_do_fato': dia.isoformat() if dia else None,
+            'competencia': f'{comp.ano:04d}-{comp.mes:02d}' if comp else None,
+            'retorno': motivo_fora_da_fabrica(ch),
+        }))
+
+print('FIM')
+```
+
+## 6. Pendências da sessão
+
+RED com banco, morte dos oito mutantes, Ruff, suíte inteira, repercussão da O121 e quantidade de colaboradores afetados [nao verificado]. [nao verificado]
+
+Construção entregue para certificação pelo Code e opus verificador, conforme L-126. `app/docs/LEIS.md:148`.
 
 ## 23/12 02:52 · sessao 7b7d03d0bfb4 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -3208,61 +3445,4 @@ O aval fornecido em x_3 encerra a última volta em caso de novo bloqueio. A opç
 
 Nenhum arquivo foi criado, editado ou apagado.
 
-## 23/12 01:50 · sessao 66a6be8bd71d · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
-
-RESUMO: verde | proximo: volta 1, medir a economia de HE e CXR | onde: app/docs/CORTES.md:604
-
-**Verde para abrir e medir.** A construção permanece condicionada ao resultado da primeira volta e à ENTRADA-DE-OBRA item (4). `app/docs/CORTES.md:604`, `CLAUDE.md:273-282`, anexo x_2.
-
-## 1. Cortes e leis vivas
-
-- **SOMBRA-NAO-CABE-ENCURTAR-O-BLOCO:** compatível. O corte manda identificar o crescimento e fazer a *“cura na origem, nao na agenda”*. A ordem (2), referente ao incremental e ao portão do deploy, continua pendente conforme `bin/deploy.sh:144`. `app/docs/CORTES.md:604`.
-- **ENSAIO-MEDE-ANTES-2312-0145:** a tabela fornecida responde às cinco perguntas e declara a economia recuperável ainda desconhecida. O texto integral desse corte na cópia permanece [nao verificado]. Anexo x_2, linhas 1244-1252.
-- **Moratória de ferramenta:** respeitada pelo recorte nos dois serviços existentes. *“Instrumento novo so por bug provado travando a fila.”* `app/docs/PROMPTS.md:3502`. A moratória segue vigente em `.claude/skills/fila-e-dossie/SKILL.md:29`.
-- **Moratória de lei:** a cura de desempenho cabe no corte existente. *“Lei nova so nasce de corte LITERAL do Ronald.”* `app/docs/LEIS.md:140`.
-
-## 2. ENTRADA-DE-OBRA
-
-| Pergunta | Resposta e trecho decisivo |
-|---|---|
-| **1. Já faz?** | Já lavra os resultados pedidos, mas calcula trabalho excedente. HE comenta *“89 dias para uma competencia de 31”*. CXR registra e descarta itens fora da competência. `app/ponto/services/he_pendente_lavrado.py:76-87`, `app/ponto/services/cxr_na_lista.py:85-97`. |
-| **2. Quanto afeta?** | 41,4 min/noite de custo dos comandos, economia recuperável [nao verificado]. O anexo x_2:1252 declara *“0 colab e 0 minuto de folha”*. FOLHA-ESTRATIFICA diz *“Vale para toda abertura, LACO e BO”*, mas sua estratificação por competência não mede duração de cron. A abertura excepcional deste recorte decorre do aval literal de Ronald em x_1. `app/docs/CORTES.md:798`, `CLAUDE.md:263-269`. |
-| **3. Cabe em saída existente?** | A medição cabe na sonda e no histórico existentes. *“medir QUEM cresce exige a duracao POR COMANDO”*. O defeito de desempenho permanece nas lavras. `bin/sombra.sh:504-524`. |
-| **4. Depende de juiz em obra?** | Existe dependência concreta, tratada abaixo. *“A obra muda ou consome juiz, celula ou entrada de juiz que outra obra viva ainda esta unificando? Se sim, nao abre: vira fatia k/N da dona.”* `CLAUDE.md:273-276`. |
-| **5. Teto escrito?** | Sim. Duas voltas, primeira somente de medida, encerra abaixo de 15 min/noite. Anexo x_2:1252. *“toda obra nasce com o teto escrito no contrato”*. `CLAUDE.md:278-282`. |
-
-**Colisão com a DIA:** as duas lavras chamam `espelho_do_colab`, que chama `autoridade_do_periodo`, que por sua vez consome `apurar_por_fatia` do fechamento. `app/ponto/services/he_pendente_lavrado.py:85-87`, `app/ponto/services/cxr_na_lista.py:76-77`, `app/ponto/services/espelho.py:1307-1309,1224-1233`.
-
-A medida pode observar esse caminho existente. Uma volta 2 que altere a autoridade compartilhada ou sua entrada colide com a DIA e cai no item (4). A causa D da DIA já está em construção conforme `app/docs/BACKLOG.md:1943`. A existência de uma cura disjunta e equivalente permanece [nao verificado].
-
-## 3. Volta 2 e invariantes
-
-**Mão única. Construtor Codex.** O classificador contém `_PASTAS = ('ponto', 'folha', 'migrations')` e retorna mão única pelo segmento do caminho. `bin/mao_unica.py:26,233-241,280-284`. A atribuição ao Codex decorre de `CLAUDE.md:329-335` e `bin/codex_pergunta.sh:317-338`.
-
-O rito exige dossiê, censo, mutantes, revisão e opus final. `CLAUDE.md:177-178`, `.claude/skills/fila-e-dossie/SKILL.md:34-35`.
-
-Atos a preservar:
-
-| Ato | Trecho literal decisivo |
-|---|---|
-| Revogação da recusa HE | `dry_run=not aplicar` e nova medição após revogação. `app/ponto/services/he_pendente_lavrado.py:164-177,195-209`. |
-| Recálculo e atomicidade | *“As três escritas têm o mesmo commit”*, seguido de `recalcular_por_evento(... apos_lavra=relavrar_colaborador, no_atomic_do_ato=True)`. `app/ponto/portas/he.py:542-550`. |
-| MetricaSnapshot HE | *“A atualização parcial conserva o carimbo do lote.”* `app/ponto/services/he_pendente_lavrado.py:238-257`. |
-| MetricaSnapshot CXR | *“UM MetricaSnapshot por dia, idempotente”*, escopo frota, numerador, denominador e detalhe integral. `app/ponto/services/cxr_na_lista.py:142-148`. |
-| Contadores CXR | *“fora_da_competencia, nunca some sem numero”*. `app/ponto/services/cxr_na_lista.py:85-118,125-135`. |
-| Frescor HE | *“o cron lavra a de hoje PRIMEIRO e a anterior logo depois”*. A foto anterior ausente ou mais antiga é contada pelo vigia. `app/ponto/services/he_pendente_lavrado.py:349-373`, `bin/placar_code.sh:187-193`. |
-
-O recorte existente `periodo_exato` também limita a apuração ao último dia encerrado. Sua equivalência para essas duas lavras permanece [nao verificado]. `app/ponto/services/espelho.py:1277-1278,1302-1307`.
-
-## 4. `fora_da_competencia`
-
-- **O que conta:** itens publicados pelo motor fora da competência solicitada. Chegada e saída do mesmo dia podem contar separadamente. Os itens são descartados da lista daquela competência. `app/ponto/services/cxr_na_lista.py:11-15,85-97`.
-- **Quem lê diretamente:** o comando imprime `d['fora_da_competencia']`, o snapshot guarda o detalhe integral e o teste exige `self.assertEqual(lav['fora_da_competencia'], 4)`. `app/ponto/management/commands/lavrar_cxr_do_motor.py:35-36`, `app/ponto/services/cxr_na_lista.py:145-148`, `app/ponto/tests/test_cxr_tela_le_o_motor.py:227-237`.
-- **Leitores funcionais:** a lista C12 lê `itens`. O leitor do dono usa `cobertos` e `itens`, devolvendo `None` quando a competência não está coberta. `app/escala/services/cadastro_realidade.py:446-465`, `app/ponto/services/cxr_na_lista.py:165-184`.
-- **Se cair a zero:** muda a saída do comando, o detalhe lavrado e a resposta do teste citado. Se `itens` e `cobertos` permanecerem iguais, os leitores funcionais identificados mantêm suas respostas. Outros consumidores indiretos permanecem [nao verificado]. `app/ponto/management/commands/lavrar_cxr_do_motor.py:35-36`, `app/ponto/services/cxr_na_lista.py:145-184`, `app/ponto/tests/test_cxr_tela_le_o_motor.py:237`.
-
-**Fila para eventual volta 2:** provar ausência de colisão com a DIA, igualdade integral das duas lavras e dos atos de HE, incluindo o contador de itens descartados e a prova de frescor. `CLAUDE.md:273-282`, `app/ponto/services/cxr_na_lista.py:85-135`, `app/ponto/services/he_pendente_lavrado.py:164-257,349-373`.
-
-Ganho efetivamente recuperável e equivalência da futura cura [nao verificado].
-
-_6621 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6622 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

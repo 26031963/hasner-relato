@@ -1,4 +1,5 @@
 
+AVISO: CLEAR devido desde 03:05 -- (23/12 03:08) janela sem operador, a fila segue. Marco: causa E medida, 0 minuto nas 3 comps; causa F parada com pergunta ao Ronald (linha CAUSA-F-SAIDA-VIRA-FALTA); ab4 reprovada na leitura final, sem pouso. Seguem sozinhos com rc em arquivo: DIA construtor_H1, inteira_eg1 (E e G juntas, 682dab85f), verif_G, diff_G1, diff_D4_porque, causa_B_caso/roda e volta_F1; DIA-FILA-ABANDONO-COMPETENCIA laco_ab4; ESMERIL volta_a16d (2a rodada da bateria, com a VM so dela), atras dela PISTA-PESO volta_c12f e PIRAMIDE volta_jp6; SELOS-LENTOS fecho_a16d; CRON-NAO-CABE-SOMBRA volta_1/roda; BECO roda_2312; O121 f2_t1/frota. Nenhum Codex novo abre ate a bateria soltar a VM. O passo seguinte de cada uma esta no PROXIMO.md dela
 AVISO: aval CODEX-COM-BATERIA-V2-2312-0100 vale desde 02:42 de 23/12, com o pouso da SELOS-LENTOS no ar. 3 baterias contam; a tabela vai ao chat no fim da terceira
 PAREI: ! CAUSA-F-SAIDA-VIRA-FALTA uma volta a mais ou encerrar | espera Ronald | (02:57) a causa F da DIA, como construida, mostra como falta a saida batida no fim da noite: 16 pessoas em 28 dias nas comps 11 e 12. Em troca poe a sobra no dia certo para 18 pessoas na 11 e 25 na 12, e acerta o minuto de 2 pessoas (col841 e col992). (a) mais uma volta: a saida que fecha a ponta do dia continua no dia, e o resto da cura fica; (b) encerra com a divida, o lugar segue J e o aviso de hoje fica como esta. Recomendo (b): so 2 pessoas mudam de minuto. Causas E, G e H seguem
 ESPERANDO: /home/ronald/saas-hasner/logs/SELOS-LENTOS-CENSO-300/fecho_a16d/lanca.sh | pid=517660 | arquivo=/home/ronald/saas-hasner/logs/SELOS-LENTOS-CENSO-300/fecho_a16d/r.rc -- SELOS-LENTOS-CENSO-300: tempo de cada selo na rodada com a VM vazia; todos em ate 200 s = obra fecha
@@ -1320,6 +1321,9 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 02:57 colhido ESMERIL-DA-FABRICA volta_a16d/dividida.rc (02:54 rc=71): e a queda acima; a volta segue viva para a 2a rodada
 - 03:01 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_G3/r.rc (03:00 rc=0): causa G em 71dad2359, 100 testes verdes; com o piso de volta a data civil, 11 vermelhos, entre eles a catraca. verif_G abre quando a bateria exclusiva acabar. Juncao de E com G em copia (wt-dia-eg1), para uma suite inteira so
 - 03:02 colhido DIA-FILA-ABANDONO-COMPETENCIA inteira_ab4/r.rc (03:01 rc=0): 21498 testes verdes na juncao 1ccb80915. DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: leitura final -> opus verificador; pouso -> lancador, depois do APROVADO e fora da bateria exclusiva
+- 03:06 DIA-FILA-ABANDONO-COMPETENCIA: leitura final REPROVADA, 1 bloqueio, conferido no codigo: o comando trava o tipo falta e depois empresa e colaborador; a porta de ausencia faz o contrario, e os dois podem travar um ao outro. A trava da porta entrou na main depois da ab4. Pouso cancelado, nada no ar. DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: uma volta ou encerrar, pela lei -> Codex leitura (laco_ab4), abre depois da bateria
+- 03:06 colhido DIA-DA-BATIDA-JUIZ-UNICO diff_E1/r.rc (03:05 rc=0): causa E, comps 10, 11 e 12: 701, 657 e 605 pessoas, mudam 0, 0 minuto. O diff mediu ea7e6303c; a 4909fb2fb so muda a linha 257 de um teste
+- 03:07 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: suite inteira das causas E e G juntas (682dab85f) -> pista (inteira_eg1)
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_G1/r.rc (02:08 rc=3): suite da causa G nao largou, porque o controle do recorte estourou o teto de consulta por batida: 225 contra 224 no cenario de 3 chamados que ficam; os outros 3 cenarios cabem. O teto nao sobe (G-4); medida da base e da cura nas pistas, sem Codex
@@ -17951,6 +17955,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 03:08:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f01c92c5bb (882 car., na trilha privada)
 
 **23/12 02:11:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:65b4b07dfe (743 car., na trilha privada)
 
