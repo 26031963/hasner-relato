@@ -1,7 +1,68 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 04:51** · publicado em **23/12/2026 04:51** (UTC-3)
+> Ultima resposta processada: **23/12/2026 04:53** · publicado em **23/12/2026 04:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 04:53 · sessao e09ba6db4e71 · - · - · origem=Ronald (tmux)
+
+**Crons e sinais — achados da BASE**
+
+- `gerar_celulas` abre atomic de frota, percorre colaboradores por PK e pode adquirir Empresas em ordem inversa. Ciclo com o plano de folgas, que adquire todas as Empresas por PK antes dos colaboradores. Antecipar as travas no atomic do command. `app/ponto/management/commands/gerar_celulas.py:316-325,345-353`, `app/ponto/portas/celula.py:286-298`, `app/escala/views_plano_folgas.py:119-124`.
+- `lavrar_foto_folgas` **já faz**. Chama `gerar_foto_folgas(aditiva=True)` por vínculo/mês, com Empresa → Colaborador → vínculo e releitura da empresa e divergência. Excluir o cron da fatia. `app/escala/management/commands/lavrar_foto_folgas.py:163-167`, `app/escala/folgas.py:251-306`.
+- Os dois crons são de frota, às 05:47 e 05:50, com dependência declarada. `app/config/crons.py:21,29-38,466-467,2024-2033`.
+- `termometro_regua` grava exclusivamente os campos da régua por vínculo, com `update()` sem signals, e a fotografia da lista. Sem regeneração. `app/escala/management/commands/termometro_regua.py:35-48,92-95`, `app/escala/regua_defesa.py:728-765`, `app/colaboradores/services/vinculo.py:1167-1182`, `app/escala/services/regua_na_lista.py:42-54`.
+- Abandono e sincronização de feriados são comandos sob ordem, fora do pipeline. Abandono já trava Empresas por PK, percorre colaboradores por PK, mas não relê todo o universo sob trava. Par de ciclo específico [nao verificado]. `app/config/crons.py:825,1519-1521`, `app/ponto/management/commands/marcar_abandono_provisorio.py:41-79,104-112`.
+
+**Três caminhos**
+
+- Feriado do posto → `aplicar_marca`, por vínculo num atomic → `marcar_trabalha_em_feriado`, que escreve vínculo antes da regeneração de passado/hoje, podendo pedir Empresa e Colaborador. Ciclo V → E/C contra plano E → C → V. Também alcançado por `sincronizar_feriado_admin`, cujo service abre o atomic por vínculo. `app/colaboradores/services/feriado_do_posto.py:364-372`, `app/colaboradores/services/vinculo.py:959-1015`, `app/colaboradores/management/commands/sincronizar_feriado_admin.py:40-47,70-74`, `app/escala/views_plano_folgas.py:119-124`.
+- Município → formulário do posto ou backfill → atomic `atualizar_posto`/`definir_municipio_posto` → grava Posto → regenera sucessivos vínculos pelo PK do colaborador. Possível E2 → E1 contra plano E1 → E2 se houver vínculos de empresas diferentes no mesmo posto. Ocorrência desse universo em produção [nao verificado]. `app/colaboradores/views.py:978`, `app/colaboradores/management/commands/backfill_municipio_posto.py:87-93`, `app/colaboradores/services/estrutura.py:66-107`, `app/colaboradores/services/vinculo.py:1052-1061`.
+- Signal de feriado → `form_feriado` atomic, importação atomic por lote, exclusão pela view → post-save/delete → futuras de todas as empresas. `app/core/views_config.py:39-44,65-95,126-152,184-204`, `app/core/signals.py:28-43`, `app/ponto/services/cadastro_futuro.py:70-97`. Futuras normalmente não pedem trava E/C da lavra (`app/ponto/portas/celula.py:286-298`), mas cobrança órfã pode adquirir C após célula. `app/ponto/portas/celula.py:367-391`, `app/ponto/management/commands/gerar_celulas.py:250-265`, `app/chamados/services/contexto.py:101-104`, `app/chamados/models.py:529-540`. Par inverso `editar_dia` C → célula. `app/ponto/portas/celula.py:754-780`. Existência de cobrança futura viva em produção [nao verificado].
+
+**Outras entradas**
+
+- Signals de vigência e âncora regeneram passado/hoje e futuro após save; o da âncora também revalida Disputa, e o de vigência/nascimento reparenta folgas. A cura sobe ao escritor do vínculo. `app/escala/signals.py:18-83,86-134,158-211`. Admin de vínculo somente leitura; admin de template delega ao service. `app/escala/admin.py:24-49`, `app/core/admin.py:53-65`.
+- `gerar_celulas_periodo` é atomic e chamado pelo cron, Resolver e cura avulsa de BUG115. Resolver pertence à fatia 1. Cura avulsa gera antes de julgar em outro ato, sem ciclo comprovado. `app/ponto/portas/celula.py:1465-1545`, `app/ponto/services/veredito_celula.py:514-522,634-637`, `app/ponto/management/commands/curar_residuo_bug115.py:133-146`, `app/config/crons.py:1571-1572`.
+- `regenerar_em_exportada` difere de `restaurar_previsto_exato`, que já trava E → C → mensal. O único chamador de produto localizado é o comando avulso `materializar_passivo_validado`, cujo atomic por par começa C → Disputa → Chamado → Pergunta, planta e regenera, podendo então pedir E. Par inverso plano E → C. A cura pode ficar na raiz `passivo_validado.py:431`, evitando os arquivos da DIA causa C. `app/ponto/portas/regen_exportada.py:146-159,271-287`, `app/chamados/services/passivo_validado.py:431-449,541-551`, `app/chamados/services/materializacao.py:2421-2428`, `app/config/crons.py:950-955`.
+- `aplicar_col900` usa a porta de regeneração/reversão por dia, sem atomic externo. `diff_col900` usa o ensaio com rollback, num atomic de múltiplas empresas na ordem recebida, sujeito ao mesmo ciclo condicional multiempresa do cron. Comandos avulsos, saldo de instrumento. `app/ponto/management/commands/aplicar_col900.py:173-203,227-241`, `app/ponto/management/commands/diff_col900.py:59-79`, `app/ponto/services/diff_frota.py:72-96`, `app/config/crons.py:1004-1013,1062-1068`.
+
+**Afeta.** Histórico de produção registra zero deadlocks nos 30 dias até 05/11. Existe RED de deadlock do Posto em teste, cuja correção já usa `no_key=True`. Há medida de espera de trava em sombra para batidas (0,2% em 68 batidas sem concorrência), e registro de `log_lock_waits` desligado no estudo das batidas lentas de 15/16 dezembro. Incidência efetiva dos ciclos desta fatia [nao verificado]. `app/docs/RELATO-ARQUIVO.md:55435`, `app/docs/RELATO.md:16408,2712,13995`, `app/colaboradores/services/feriado_do_posto.py:321-326,365-372`.
+
+Leitura exclusivamente em cópia. Uma solicitação de janela `celula.py:1314-1448` excedeu 120 linhas, com saída truncada antes do limite. Nenhum arquivo gravado.
+
+## 23/12 04:52 · sessao 5a4ba96d3be6 · - · - · origem=Ronald (tmux)
+
+**Recorte recomendado da família vínculo**
+
+- `executar_vinculo`, `encerrar_vinculo`, `marcar_trabalha_em_feriado` e a recusa do aceite possuem ciclos estruturais demonstráveis com a troca individual de calendário ou o Plano de Folgas. Antecipar Empresa e Colaborador nas respectivas transações externas. `app/colaboradores/services/vinculo.py:198-367,489-503,933-936,959-1018,1116-1137`, `app/chamados/services/acoes_chamado.py:144-157`, `app/escala/views_plano_folgas.py:115-124`.
+- A troca individual de calendário já segue Empresa → Colaborador → vínculo, com releitura. O lote continua escrevendo vínculo antes da regeneração. `app/colaboradores/views.py:261-262`, `app/colaboradores/services/vinculo.py:489-525`, `app/escala/views.py:625-655`.
+- O suplemento futuro ordinário seleciona estritamente datas posteriores a hoje. A aquisição Empresa → Colaborador condicionada à cobrança histórica não alcança automaticamente esses dias. `app/ponto/services/cadastro_futuro.py:24,52-67`, `app/ponto/portas/celula.py:267-297`.
+- A transferência de empresa permanece saldo de serialização e releitura. Trava Colaborador e grava cadastro. O signal examinado agenda seu efeito após commit. Empresa utiliza `FOR NO KEY UPDATE`, compatível com a trava de referência da FK. Ciclo Empresa × Colaborador efetivamente produzido pela transferência [nao verificado]. `app/colaboradores/views.py:1481,1509-1514,1556-1578`, `app/colaboradores/services/colaborador.py:72-91,152-162`, `app/chamados/signals.py:302-314`, `app/colaboradores/models.py:321`, `app/folha/export.py:614-615`.
+- A correção retroativa pelo comando escreve em autocommit, sem transação externa demonstrada que retenha o vínculo durante toda a regeneração. Saldo de atomicidade. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:53-164,195-245`.
+- Nenhuma alteração realizada. Execução concorrente e ocorrência em produção [nao verificado].
+
+O censo completo dos chamadores, sinais, comandos, administração, pares de portas e saldos foi encaminhado ao agente principal.
+
+## 23/12 04:52 · sessao ba1659065955 · - · - · origem=Ronald (tmux)
+
+**Achados para a fatia 2**
+
+- Fotos mensais não aditivas: vínculo → Empresa/Colaborador em relavra passada com cobrança viva. O Plano confirma Empresa → Colaborador → vínculo, fechando o ciclo. `app/escala/folgas.py:262-284,330-356,480-487`, `app/ponto/portas/celula.py:285-298`, `app/escala/views_plano_folgas.py:115-124`.
+- Propagação histórica de template: Empresas adquiridas sucessivamente na ordem dos colaboradores, potencialmente inversa à ordem do Plano em lote. `app/escala/services/cadastro_tipo.py:142,310-359`, `app/escala/views_plano_folgas.py:115-124`.
+- Lotes futuros de feriado e template: células agrupadas em ordens diferentes do Plano. Dois colaboradores com ordenações inversas permitem a espera D1 → D2 versus D2 → D1. `app/ponto/services/cadastro_futuro.py:53-67,82-96`, `app/escala/models.py:1147-1150,1991-1995`, `app/escala/services/cadastro_tipo.py:369-384`, `app/escala/views_plano_folgas.py:214-252`, `app/escala/folgas.py:595-598`.
+- Calendário editado: vínculo `FOR UPDATE` → célula versus edição da célula → FK do novo vínculo. O RED precisa de célula cuja geradora anterior seja outra ou nula. `app/escala/folgas.py:806-851`, `app/ponto/portas/celula.py:780,796-801`, `app/escala/models.py:1850-1854`, `app/escala/migrations/0030_celuladia.py:28`. O mecanismo FK `KEY SHARE` versus `FOR UPDATE` tem precedente em `app/docs/RELATO.md:16387-16388`. A execução concorrente desta variante está [nao verificado].
+- Reparentamento: atualização da FolgaDia → Empresa durante relavra passada. O Plano pode segurar Empresa e esperar pela chave única da folga migrada ao tentar criá-la. `app/escala/folgas.py:741-753,480-487,548-562`, `app/escala/models.py:1761`, `app/escala/views_plano_folgas.py:115-124`.
+
+**Já fazem**
+
+- Plano individual e lote. `app/escala/views_plano_folgas.py:115-124,134-175,181-252`.
+- Cron de fotografia aditiva, uma empresa por unidade atômica. `app/escala/management/commands/lavrar_foto_folgas.py:161-167`, `app/escala/folgas.py:262-285`.
+- Alteração individual do calendário por ato humano. `app/colaboradores/views.py:261-262`, `app/colaboradores/services/vinculo.py:489-556`.
+- Declaração avulsa de folga, quando abre sua transação. A declaração pela pergunta pertence à fatia 1. `app/ponto/services/declarar_dia.py:203-221`, `app/chamados/services/validacao.py:589-599`.
+
+O cadastro exclusivamente futuro não aciona por si o ramo `tem_cobranca`. O marcador de cobrança órfã pode adquirir Colaborador posteriormente, mas a existência de cobrança viva futura apta a esse caminho está [nao verificado]. `app/ponto/services/cadastro_futuro.py:23,53-67`, `app/ponto/portas/celula.py:285-298,391`, `app/ponto/management/commands/gerar_celulas.py:232-266`, `app/chamados/services/contexto.py:82-105`, `app/chamados/models.py:529-539`.
+
+Nenhum arquivo alterado. Os RED concorrentes descritos estão [nao verificado].
 
 ## 23/12 04:51 · sessao ca4865210af3 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1396,129 +1457,4 @@ Para atingir o teto de 200 s, são necessários pelo menos 51 s de economia líq
 
 Com os dados atuais, uma cura de código ainda carece de caso vermelho demonstrado. [nao verificado]
 
-## 23/12 04:19 · sessao f6cde92b6a4b · DIA-DA-BATIDA-JUIZ-UNICO · sonda · origem=Code
-
-RESUMO: achado | proximo: conferir marcas e lavratura diária com DP | onde: app/ponto/motor_calculo_v2.py:2798-2849
-
-**1. col297 — 21/09, comp 10.** Os 1.040,11 minutos juntam dois turnos que a própria sonda distingue:
-
-- `turno dia 2026-09-21 E 06:56:07 S 23:15:33` — 979,43 min.
-- `turno dia 2026-09-22 E 01:56:08 S 02:56:49` — 60,68 min.
-
-Pela L-085, pertencem a dias distintos. As marcas das 06:56 e 23:15 sugerem papéis invertidos perante o horário cadastrado 23h–07h. O devido real permanece [nao verificado]. `app/docs/LEIS.md:119,121,138`
-
-**2. col1109 — 19/12, comp 12.** Há **373,42 minutos brutos** sustentados pelo turno da sonda `E 00:55:22 S 07:08:47`. É uma jornada distinta da anterior, que terminou às 19:16 de 18/12. A marca intermediária `186145 S 01:58:26` deixa a pausa indefinida. O líquido devido depende dessa confirmação. `app/docs/LEIS.md:79,119,155`
-
-**3. col369 — 07/12, comp 12.** São **291,28 minutos confirmados** pelo turno `E 22:07:00 S 02:58:17`. A cópia estende a contagem até 04:55:04, incluindo 116,78 minutos. A sonda apresenta essa última marca como saída órfã. Se 04:10:06–04:55:04 for trabalho confirmado pelo DP, o dia alcança 336,25 minutos, descontada a pausa. Os 408,10 minutos integrais permanecem [nao verificado]. `app/docs/LEIS.md:121,138,158`
-
-**4. col155 — comp 10.** Confirmado, diferença de **zero minuto**. O `x_1 COMP 10 col155` informa `inconsistencias 5->4 | dias igual`. O gravado da sonda registra oito inconsistências.
-
-**5. Causa comum.** As três ocorrências são no primeiro dia de uma vigência:
-
-| Pessoa | Vínculo iniciado | Véspera |
-|---|---|---|
-| col297 | 1457, 21/09 | Folga, marcos nulos |
-| col1109 | 1766, 19/12 | Sem vínculo ou célula apresentados |
-| col369 | 1723, 07/12 | Folga, marcos nulos |
-
-Fonte: linhas `vinculo` e `celula` da sonda.
-
-O fechamento inclui a véspera na fatia. O motor pode herdar o dia anterior quando o intervalo entre períodos é de até seis horas e descarta jornadas atribuídas fora da vigência. O O85 considera o dia já coberto. Isso explica o mecanismo de perda. O percurso exato de cada par permanece [nao verificado]. `app/ponto/services/fechamento.py:319-335,400-424,1044-1048` · `app/ponto/motor_calculo_v2.py:2798-2851`
-
-**Gravado já paga?** Nos três casos, [nao verificado]. A sonda fornece totais mensais, sem a lavratura financeira individual desses dias. Em col297, inclusive, o gravado é 200,15 h contra 198,31 h do HOJE no DIFF. `app/ponto/services/diff_frota.py:111-118` · `app/ponto/services/dia_pago.py:977-1004`
-
-**6. Saída existente sem obra.**
-
-- **Batida errada:** regularização E/S pelo Flip, com trilha e reapuração. `app/ponto/views.py:3492-3503` · `app/ponto/registro_batida.py:373-388`
-- **Vigência errada:** correção pelo cadastro do vínculo, com regeneração das células. Especialmente pertinente ao col1109, cuja sonda mostra trabalho anterior ao início cadastrado. `app/colaboradores/services/vinculo.py:347-374`
-- **Diferença residual:** Pauta DP ancorada no dia para acerto financeiro. `app/pautas/services.py:176-212`
-
-O abono cobre ausência justificada pelo previsto. O pagamento dos minutos residuais pelo sistema atual, após essas regularizações, permanece [nao verificado]. `app/ponto/motor_calculo_v2.py:3034-3050`
-
-## 23/12 04:19 · sessao c131af2da705 · DIA-FILA-ABANDONO-COMPETENCIA · leitura · origem=Code
-
-RESUMO: achado | proximo: encerrar | onde: app/ponto/management/commands/marcar_abandono_provisorio.py:95
-
-## (1) O sistema erra para a classe?
-
-**Sim.** O comando vigente pula a consulta de competência entregue para os dias que já alcançava anteriormente, permitindo criar ou reabrir faltas nesses dias. `app/ponto/management/commands/marcar_abandono_provisorio.py:95-112`.
-
-- **Cron:** fora do pipeline, classificado como ação de RH sob ordem. `app/config/crons.py:825,1520`.
-- **Tela e outros comandos:** nenhum chamador identificado no censo do código. Chamadores indiretos em produção [nao verificado].
-- **Trilha:** a criação registra o ator `sistema_bot` e a descrição `[ABANDONO_PROVISORIO]`. A trilha é consequência da execução. `app/ponto/management/commands/marcar_abandono_provisorio.py:34-39,104-112`; `app/ponto/services/ausencia.py:753-767`.
-- **Execuções efetivas em produção:** [nao verificado].
-
-## (2) Quanto afeta?
-
-| Medição | Resultado | Fonte |
-|---|---|---|
-| Fronteira do apply, 16/12 | 152 linhas, 9 colabs | `app/docs/BACKLOG.md:3389` |
-| Varredura | 543 colabs, 259 candidatos, 21,7 segundos | `app/docs/BACKLOG.md:3389` |
-| Simulação do comando | **2.045 dias em competências entregues, 60 colabs**, sem gravação | `app/docs/RELATO.md:2585,2663` |
-
-A classe ampla ultrapassa o limite de 10 colabs previsto no LACO-MEDE-IMPACTO. A redução automática por baixo impacto não se aplica. `CLAUDE.md:250-253`.
-
-Faltam medir dias e minutos por competência, estratificação pela causa, sobreposição das populações, dinheiro errado efetivamente exportado e contenção atual das transações. [nao verificado]. `CLAUDE.md:263-269`.
-
-## (3) Cabe na saída existente?
-
-**Sim.** Manter o comando sob ordem, exigir conferência das competências antes de qualquer `--apply`, evitar sua execução durante a geração do TXT e encaminhar a lista ao DP. Essa saída já está registrada. `app/docs/BACKLOG.md:1946,3389`.
-
-O tratamento individual pela porta do admin permanece disponível, conforme decisão já registrada para esta obra. `app/docs/RELATO.md:2668`.
-
-## (4) Menor cura, caso autorizada
-
-**Sim.** Adquirir o tipo em `FOR SHARE` depois de `trava_na_ordem`, invalidar o cache e consultar `em_aberto_permitido('falta')` sob essa trava, antes inclusive de derivar os fins das rejeitadas e consultar K6. `app/ponto/services/ausencia.py:91-103,2041`; `app/ponto/management/commands/marcar_abandono_provisorio.py:101,130-141` (ab4, anexos fornecidos).
-
-### Ordem das travas explícitas
-
-| Caminho | Ordem |
-|---|---|
-| Porta de ausência | Empresa (`FOR NO KEY UPDATE`) → Colaborador (`FOR NO KEY UPDATE`) → Ausência existente (`FOR UPDATE`) → Tipo (`FOR SHARE`). `app/folha/export.py:601-619`; `app/chamados/models.py:3283-3306`; `app/ponto/services/ausencia.py:503,540-564` |
-| Comando ab4 | Tipo (`FOR UPDATE`) → todas as Empresas em ordem crescente → todos os Colaboradores em ordem crescente → porta de ausência. `app/ponto/management/commands/marcar_abandono_provisorio.py:44-45,97-101,141` (ab4) |
-| Cura condicional | Todas as Empresas → todos os Colaboradores → Tipo (`FOR SHARE`) → releitura do catálogo → K6 → porta de ausência, com retomada das travas já adquiridas. Mesmas referências acima. |
-
-Quando a porta recebe o Colaborador já travado, evita pedir Empresa posteriormente. `app/ponto/services/ausencia.py:115-125`.
-
-### Outros ciclos
-
-- **Fechamento:** Empresa → Colaborador → FechamentoMensal. `app/ponto/services/fechamento.py:786-797,1129-1146,1204-1208`.
-- **TXT:** Empresa antes das consultas e processamento do lote. `app/folha/views.py:198-206,237-243`.
-- **Justificativa:** Empresa → Colaborador → Disputa → Chamado → Justificativa. Há riscos concorrentes preexistentes documentados na própria porta. `app/ponto/services/justificativa.py:291-326,367-369`; `app/chamados/models.py:3243-3256`.
-- **Batida:** revisão humana segue Empresa → Colaborador → Batida. Anotação e exclusão seguem Colaborador → Batida. `app/ponto/services/flip_batida.py:21-33`; `app/ponto/registro_batida.py:346-348,433-435`.
-- **Cartório:** respeita Empresa → Colaborador e adia a lavra quando a aquisição de Empresa inverteria a ordem. `app/ponto/services/cartorio.py:1064-1102,2454-2481`.
-
-Nenhum ciclo adicional relacionado à trava corrigida do tipo foi identificado nesses caminhos. A comprovação concorrente permanece [nao verificado].
-
-O RED devido, caso a cura prossiga, seria o de duas conexões descrito em x_1, acompanhado da inversão do teste que hoje sela a ordem errada e da asserção de releitura do catálogo após a trava. `app/ponto/tests/test_lost_update_ausencia_c5.py:140-189`; `app/ponto/tests/test_abandono_nucleo.py:424-449` (ab4). Execução [nao verificado].
-
-## (5) Teto e decisão
-
-**DECIDIDO PELA LEI ENTRADA-DE-OBRA (3)(5): encerrar sem pouso | contestavel.** [nao verificado]
-
-O item (3) determina a adoção da saída existente quando suficiente. O item (5) exige teto escrito, e o item (6) estende essa revisão às obras vivas. Criar agora uma volta adicional sem teto contratual carece de autorização. `CLAUDE.md:270-289`; `app/docs/CORTES.md:972`.
-
-Há precedente de encerramento sem pouso pela mesma combinação dos itens (3) e (5), na REABRIR-QUESTIONARIO-DESTRUTIVO. `app/docs/RELATO.md:992`.
-
-**Destino:** lista ao DP, restrição operacional do comando e encerramento da obra sem pousar a ab4. A regressão concorrente impede seu pouso pelo PRINCÍPIO. `app/docs/BACKLOG.md:1946,3389`; `CLAUDE.md:166-174,270-283`.
-
-## 23/12 04:19 · sessao b338211bb294 · - · - · origem=Ronald (tmux)
-
-A cura condicional é coerente com a ordem existente.
-
-- **Porta de ausência:** Empresa → Colaborador (`FOR NO KEY UPDATE`) → Ausência existente (`FOR UPDATE`) → TipoAusencia (`FOR SHARE`). `app/folha/export.py:601-619`, `app/chamados/models.py:3301-3306`, `app/ponto/services/ausencia.py:115-125,503,540-564,91-103`.
-- **Comando ab4:** tipo (`FOR UPDATE`) → empresas por PK → colaboradores por PK → porta. `x_1_laudo_final.md`, comando nas linhas 44-45,97-101,141.
-- **Cura:** empresas por PK → colaboradores por PK → tipo em `FOR SHARE` → invalidar cache e consultar `em_aberto_permitido` → calcular os fins e consultar K6 → porta. A edição cadastral toma `FOR UPDATE` e apenas lê as referências de ausência. `app/ponto/services/ausencia.py:2041-2054`.
-- A reabertura retoma as travas já adquiridas sobre os donos e a própria ausência. `app/ponto/services/ausencia.py:604-605,1549-1554,369-379,128-142`.
-
-Nenhum ciclo adicional envolvendo a trava corrigida foi identificado nos caminhos examinados:
-
-- Fechamento: Empresa → Colaborador → FechamentoMensal. `app/ponto/services/fechamento.py:1129-1146,1204-1208`.
-- TXT: Empresa antes da leitura e aprovação do mensal. `app/folha/views.py:163,203-206,237-243`.
-- Justificativa humana: Empresa → Colaborador → Disputa → Chamado → Justificativa. A documentação registra possíveis ciclos preexistentes em outros caminhos da justificativa. `app/ponto/services/justificativa.py:291-297,306-326,367-369`.
-- Revisão humana de batida: Empresa → Colaborador → Batida. `app/ponto/services/flip_batida.py:21-33`. Fechamento por evento após commit. `app/ponto/services/fechamento.py:2393-2396`.
-- Cartório adia a lavra que exige Empresa quando o Colaborador já está travado sem ela. `app/ponto/services/cartorio.py:2454-2481,2539-2543`.
-
-Execução concorrente, contenção efetiva e exaustividade dos caminhos indiretos [nao verificado].
-
-_6644 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6647 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
