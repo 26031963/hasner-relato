@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 02:10** · publicado em **23/12/2026 02:11** (UTC-3)
+> Ultima resposta processada: **23/12/2026 02:15** · publicado em **23/12/2026 02:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 02:15 · sessao 8775881e8e66 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar retirada no RELATO | onde: app/docs/CORTES.md:877
+
+1. **Retirada válida.** As regras de vaga continuam escritas. `CLAUDE.md:366`: “regra viva nunca se apaga”.
+
+2. **Motivo confere quanto às vagas.** `app/docs/CORTES.md:877`: “pegam a primeira vaga (Codex, volta, pista) em que tiverem passo andavel”. `app/docs/BACKLOG.md:10`: “uma vaga de construtor cada, FABRICA com a VM e a bateria primeiro”.
+
+3. **Item (2) compatível.** `app/docs/LEIS.md:157`: “teto de 25 linhas”. Permanecem obrigatórios os portões do `app/docs/CORTES.md:1095-1100`.
+
+**Fila:** a afirmação de passo único é imprecisa. `app/docs/CORTES.md:1330` permite construir a fatia b “sem esperar a inteira, a leitura final nem o pouso dela”. Preferência aplicada às 02:08 e cota atual [nao verificado].
 
 ## 23/12 02:10 · sessao 3983c70de905 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -3103,79 +3115,4 @@ A otimização mais promissora para investigar é reduzir o custo de obtenção 
 
 A máquina e a lista no RELATO atendem ao ato pontual condicionado ao `!`. A linha com selo atende à prevenção na origem. `app/docs/CORTES.md:842`, `app/docs/BACKLOG.md:3021`
 
-## 23/12 01:25 · sessao d06ea175a0c0 · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
-
-RESUMO: verde | proximo: executar a leitura das cinco perguntas pela fila vigente | onde: CLAUDE.md:208-214 [nao verificado]
-
-## 1. Conferência contra a lei viva
-
-**Nenhum bloqueio à leitura solicitado pelo aval.**
-
-| Lei ou corte | Conferência | Trecho decisivo |
-|---|---|---|
-| ENTRADA-DE-OBRA | Verde. O aval pede medida anterior à decisão de abertura. | `CLAUDE.md:258-259` — “nenhuma obra nova abre [...] sem o Codex responder, com arquivo:linha”. | [nao verificado]
-| LEI-PELO-CODEX | Verde. O aval contém expressamente `corte Ronald`. | `CLAUDE.md:214` — “valem como ordem nos seus limites”. | [nao verificado]
-| CODEX item 2 | Verde. A conferência e a investigação pertencem ao escopo autorizado. | `CLAUDE.md:327-329` — “leitura de codigo [...] leitura de LOG”. | [nao verificado]
-| SOMBRA-NAO-CABE-ENCURTAR-O-BLOCO | Verde. A medida deve preservar a cobertura e investigar a origem do crescimento. | `app/docs/CORTES.md:604` — “medir por comando” e “cura na origem, nao na agenda”. |
-| BANCO SOMBRA | Verde. A leitura dos registros é compatível com a conduta. | `CLAUDE.md:159` — “so `bin/sombra.sh --refazer`, nunca scripts/restore_tenant.sh”. |
-
-O item (3) pode identificar quem construiria futuramente. `bin/sombra.sh` pertence ao Codex construtor, enquanto `bin/deploy.sh` e `app/config/crons.py` pertencem ao opus. A lista vigente está em `bin/codex_pergunta.sh:338-359` e `CLAUDE.md:330-335`.
-
-A alteração do selo v12.2 e a dispensa efetiva do leitor independente estão [nao verificado].
-
-## 2. Registros citados
-
-Todos os registros nomeados no aval existem na cópia.
-
-| Registro | Linha atual na cópia | Trecho literal |
-|---|---|---|
-| CRON-NAO-CABE-SOMBRA-155-MIN | `app/docs/BACKLOG.md:890` | “NAO ABRE AGORA (entrada do Codex 22/12, entrada/r.md)” |
-| SOMBRA-NAO-CABE-ENCURTAR-O-BLOCO | `app/docs/CORTES.md:604` | “(c) com medida antes” |
-| SOMBRA-NAO-CABE-ANTES-DO-VIZINHO | `app/docs/BACKLOG.md:885` | “instrumento POUSADO 28/10” |
-| CRON-NAO-CABE-SOMBRA-87-MIN | `app/docs/BACKLOG.md:886` | “NO AR SEM EFEITO 12/12 17:53” |
-| SOMBRA-DA-VIRADA-0412-0610 | `app/docs/BACKLOG.md:889` | “ensaio do dia logo apos 00:00” |
-| SOMBRA-PORTAO-POR-COMANDO | `app/docs/BACKLOG.md:920` | “registrada -- instrumento” |
-| PAR-RELAMPAGO-RETROATIVO-27-11-A-10-12 | `app/docs/BACKLOG.md:891` | “registrada, NAO roda” |
-
-No anexo x_2, o corte de outubro aparece na linha viva 609. Na cópia, permanece na 604, como citado pelo aval.
-
-O instrumento de medição por comando está implementado. `bin/sombra.sh:511` grava a duração e `bin/sombra.sh:524` conserva o histórico diário em `resultado_hist`. A existência dos resultados de cada noite está [nao verificado].
-
-## 3. Omissões — fila
-
-| Registro omitido | Relevância para a leitura |
-|---|---|
-| `app/docs/BACKLOG.md:885` | A SOMBRA-NAO-CABE-ANTES-DO-VIZINHO consta expressamente como “ACONTECE -> VIVA”. Continua pertinente. |
-| `app/docs/BACKLOG.md:2114` | SOMBRA-NAO-CABE-2 registra “motor NO AR [...] (~139 s/dia)” e etapas restantes da cura de outubro. |
-| `app/docs/BACKLOG.md:2483` | CUSTO-DE-COORDENACAO-SOMBRA-PORTAO-X-MEDIDA registra que “refazer a sombra de medida” pode apagar o verde do portão. Importa para contar esperas de pouso. |
-| `app/docs/BACKLOG.md:2892` | SOMBRA-LEITURA-V3 trata de “sondas de leitura concorrentes na sombra”, com pendências de isolamento. Importa para examinar paralelismo. |
-| `app/docs/BACKLOG.md:3016` | CRON-FILA-DO-LAUDO-C26 registra “carimbo da sombra que falha ao gravar devolve 0” e “trava da sombra presa as 00:13”. |
-| `app/docs/CORTES.md:1094-1096` | CODEX-SO-CONSTROI-V2 atribui a leitura comum ao opus até 26/12. A conferência de aval permanece com o Codex. A ordem específica do novo corte autoriza esta leitura pelo Codex, conforme `CLAUDE.md:214`. |
-
-Há ainda uma divergência de data entre `app/docs/BACKLOG.md:3529`, que menciona 24/12, e a linha 890, que menciona 25/12. O código inclui o próprio dia do limite na janela de sete dias (`bin/crons_duracao.py:78-91`). Portanto, a amostra de 17/12 sai em 25/12. O resultado efetivo do check está [nao verificado].
-
-Essas omissões complementam a investigação sem impedir sua execução.
-
-## 4. O ensaio segura pouso e bateria de host? [nao verificado]
-
-**Pouso — confirmado pelo código.** [nao verificado]
-
-- `bin/deploy.sh:144-145` — `elif ! bash "$RAIZ/bin/sombra.sh" --conferir; then` seguido de `falhou "sem ensaio verde de hoje"`.
-- `bin/sombra.sh:546` — recusa se faltar carimbo.
-- `bin/sombra.sh:563-567` — verifica a existência do banco de ensaio pelas migrations e exige `[ "$dia" = "$HOJE" ] && [ "$st" = "OK" ]`.
-- `bin/deploy.sh:230-238` — prevê as exceções `--reload-agendado` e `--sem-sombra "motivo"`.
-
-O portão por comando previsto em outubro permanece registrado, enquanto o deploy examinado exige o carimbo geral do dia. `app/docs/BACKLOG.md:920` e `bin/deploy.sh:144`.
-
-**Bateria de host — existe regra escrita específica.**
-
-- `app/docs/CORTES.md:1002` — “a host_cb1c so larga perto de 02:45, depois do ensaio da sombra”.
-- `app/docs/CORTES.md:1044-1046` — corte TEMPO-NAO-PARA-O-CB1-V2, vigente até o pouso do cb1: “Cada rodada so larga com a VM sem Codex, sem sombra e carga abaixo de 5”.
-
-A espera dessa bateria tem fundamento em corte registrado. Uma guarda mecânica universal que obrigue toda bateria de host a esperar o ensaio está [nao verificado]. A função de execução dos selos, em `bin/suite_impacto_host.sh:16-55`, aplica os tetos individuais.
-
-**Limite da evidência:** a espera específica do `pouso_dois`, as durações noturnas desde 04/12, a frequência das esperas e os respectivos minutos estão [nao verificado]. Esses números dependem dos registros de produção ausentes do anexo.
-
-**Verde para a leitura, observada a vez da VM estabelecida em `app/docs/CORTES.md:1046-1049`.**
-
-_6609 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6610 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
