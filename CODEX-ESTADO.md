@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:38** · publicado em **23/12/2026 08:38** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:40** · publicado em **23/12/2026 08:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:40 · sessao 652aafc6406b · - · - · origem=Ronald (tmux)
+
+- Emissão segura o Colaborador antes de derivar e escrever a pergunta, no mesmo `atomic`. A trava é `SELECT FOR NO KEY UPDATE`. `app/chamados/services/disputa_emissao.py:712–779`, `app/chamados/models.py:3301–3306`.
+- Fecho automático também pode aumentar a ocupação de outro chamado vivo por reatamento. `app/chamados/models.py:426–447,462–497`. O fecho humano recusa perguntas vivas. `app/chamados/models.py:180–203`.
+- As cascatas do cartório sob trava de Colaborador adiam lavras que exigem Empresa até depois do commit. `app/ponto/services/cartorio.py:2448–2475,2533–2537`.
+- Contraexemplo proposto: primeiro candidato compatível ocupado, segundo sem dia livre, duas perguntas do mesmo motivo em dias distintos. A emissão ocupa o segundo entre a primeira e a segunda leitura da base. A cópia conserva a fotografia livre. A identidade por dia admite perguntas distintas. `app/chamados/models.py:3424–3439,3674–3685,4434–4446`. Viabilidade final depende da validação do candidato sem dia na costura, [nao verificado] neste recorte.
+- Ante a concorrência comprovada, manter consultas individuais quando o Colaborador não estiver travado preserva o comportamento original. O custo agregado desse ramo não consta do dado fornecido [nao verificado].
+
+## 23/12 08:40 · sessao 0b1ab274e755 · - · - · origem=Ronald (tmux)
+
+- Duas perguntas pendentes do mesmo motivo em dias diferentes têm identidades distintas e podem apontar ao mesmo chamado sem dia. A restrição inclui `data_evento`, e `resolvedora_valida` admite destino sem data declarada. `app/chamados/models.py:4434–4447`, `app/chamados/juizes.py:2582–2597`, `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:201–211`.
+- Se ambas permanecerem vivas, aparecem individualmente no mesmo cartão, por PK. O fecho e o plantio têm guardas próprias. Dano em minutos ou dinheiro [nao verificado]. `app/api/views.py:1013–1020,1133–1155`, `app/chamados/models.py:462–497`, `app/chamados/services/materializacao.py:1592–1637`.
+- Teste faltante. Dois chamados compatíveis do mesmo dia D, A mais recente e livre, B ocupado por pergunta pendente de `intervalo_saida` em outra disputa. O par esperado é `(A, D)`. `app/chamados/models.py:120`, `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:131–165`.
+
+## 23/12 08:39 · sessao c780f03ab5a8 · - · - · origem=Ronald (tmux)
+
+Cadastro verificado na cópia, com roteiro e referências encaminhados ao agente principal. A origem e a data de criação de tipos copiados permanecem [nao verificado]. `app/escala/services/cadastro_tipo.py:391-413`
+
+## 23/12 08:39 · sessao c91af789d9d2 · - · - · origem=Ronald (tmux)
+
+- **Batida pelo app:** nenhuma trava de Empresa ou Colaborador é obrigatória na derivação. `registrar_batida` usa apenas um contexto local, e o reconciliador roda sincronamente no `post_save`. `app/api/views.py:392-394,659-673`; `app/ponto/registro_batida.py:29-38,229-232`; `app/ponto/signals.py:245-254`.
+- O cartório anterior pode travar Empresa → Colaborador, mas libera ambas ao sair da transação da lavra em autocommit. Com transação externa, permanecem até seu commit. `app/ponto/services/cartorio.py:1072-1100,2442-2447,2507-2532`.
+- **Fecho:** o callback de reatamento roda após o commit que encerrou o filho, portanto sem as travas desse encerramento. `app/chamados/signals.py:383-403`.
+- **Isolamento:** PostgreSQL conforme configuração, sem isolamento explicitamente configurado. READ COMMITTED é o padrão esperado. Isolamento efetivo em produção [nao verificado]. `app/config/settings/prod.py:9-18`; `app/config/settings/saas.py:83-92`.
 
 ## 23/12 08:38 · sessao e7836f1f88ca · REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE · leitura · origem=Code
 
@@ -1814,134 +1839,4 @@ A sonda demonstra ausência do aviso. Dinheiro ou minutos errados [nao verificad
 
 Relação individual completa dos 56 dias [nao verificado].
 
-## 23/12 08:19 · sessao c8117327a1b0 · O121 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar Ruff e teste | onde: app/core/tests/test_selo_performance.py:555
-
-LEI-AKITA: n/a (instrumento)
-
-- Alterada somente a assinatura para `def abertura(params=params):`.
-- Asserções e tetos preservados (linhas 549–579).
-- Sintaxe e `git diff --check` verdes.
-- Mutante: restaurar `def abertura():` reintroduz B023 (linha 555). [nao verificado]
-- Ruff indisponível na cópia. Teste pendente por depender de banco (`app/config/settings/ci.py:8`). [nao verificado]
-
-## 23/12 08:15 · sessao 15e693f4af2f · O121 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO e medir T1 na sombra | onde: app/colaboradores/services/calendario.py:211
-
-## O121-GERAR-TXT-F2 — T1
-
-Construção entregue na cópia. A carga da abertura chega ao simulador, com histórico integral, células, vínculos e overlays compartilhados. Cada candidato conserva seus dois pareamentos e suas próprias atas. `app/ponto/services/veredito_celula.py:388`, `app/ponto/turnos.py:3451`, `app/escala/utils.py:2093`.
-
-Acrescentei `app/ponto/precedencia.py:333` aos arquivos inicialmente previstos para permitir que a precedência e a grade consumam o mesmo mapa integral de folgas lançadas.
-
-**Relatório completo, incluindo os seis patches independentes:** [r.md](/tmp/tmp.8yLX7YQUYg/r.md).
-
-## Consultas por fonte
-
-Contagem estrutural do percurso T1. Medição efetiva depois da cura [nao verificado].
-
-| Fonte | Antes/grade | Depois/abertura | Onde |
-|---|---:|---:|---|
-| Vínculos próprios | 1 | 1 | `app/ponto/turnos.py:3355` |
-| Células, histórico e reserva | 1 | 1 compartilhada | `app/ponto/turnos.py:3345` |
-| Marcos DNA | 1 | 0 adicional | `app/escala/utils.py:1575` |
-| Pausas DNA | 1 | 0 adicional | `app/escala/utils.py:1576` |
-| Foto mensal | 1 | 1 | `app/ponto/turnos.py:3419` |
-| Células históricas, primeiro par | 1 | 0 adicional | `app/ponto/turnos.py:3218` |
-| Vínculos históricos, primeiro par | 1–2 | 1–2 compartilhadas | `app/ponto/turnos.py:3400` |
-| Folgas lançadas | 1 | 1 | `app/ponto/turnos.py:3426` |
-| Ausência de folha | 1 | 1 | `app/ponto/turnos.py:3432` |
-| Catálogo | 0–1 | 0–1 | `app/ponto/turnos.py:3437` |
-| Justificativas | 1 | 1 | `app/ponto/turnos.py:3443` |
-| Células históricas, segundo par | 1 | 0 adicional | `app/escala/utils.py:2093` |
-| Vínculos históricos, segundo par | 1–2 | 0 adicional | `app/ponto/turnos.py:3451` |
-
-O percurso mapeado passa de 12–15 consultas por grade para 7–9 consultas compartilhadas por abertura, quando todas essas fontes são necessárias. Atendimento efetivo ao teto de 3 segundos [nao verificado].
-
-## col278
-
-A sonda informa 969 consultas, 9.575 ms e um dia pendente. `x_3_frota_2312.txt:4`.
-
-Se esse dia corresponde a uma chamada de Trabalhou, existem até dois ramos de candidato e cinco montagens de grade. A parcela bruta removível pelo T1 nesse percurso é de até 75 consultas. `app/ponto/services/veredito_celula.py:412-490`.
-
-As quantidades efetivas de candidatos, grades e consultas removidas de col278 permanecem [nao verificado].
-
-Há custo potencial fora do T1 na testemunha das perguntas, na composição de fechos e na derivação dos pares. A atribuição específica das consultas de col278 a esses caminhos está [nao verificado].
-
-- `app/colaboradores/services/calendario.py:107-141`
-- `app/chamados/services/materializacao.py:893-1100`
-- `app/chamados/services/validacao.py:214-229`
-
-## RED e mutantes
-
-| Caso | Prova | Mutante |
-|---|---|---|
-| 1, 5 e 31 dias, igualdade das duas telas | `app/core/tests/test_selo_performance.py:495` | M1, M4 |
-| Histórico integral, retratada e marca posterior | `app/ponto/tests/test_veredito_view.py:485` | M1, M2, M3, M4 |
-| Dia perfeito e flip com eco | `app/ponto/tests/test_resolver_f1a.py:880`, `:909` | M4 |
-| Noturno na virada e veto da competência seguinte | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:748` | M1, M4 |
-| Foto mensal, ausência parcial e justificativa | `app/ponto/tests/test_veredito_view.py:556` | M5, M6 |
-| Duas pausas | `app/ponto/tests/test_veredito_view.py:604` | M4 |
-| Reserva intermitente | `app/ponto/tests/test_veredito_view.py:644` | M4 |
-
-Os patches estão também disponíveis individualmente:
-
-- [M1.patch](/tmp/tmp.8yLX7YQUYg/M1.patch) — retira a propagação da carga.
-- [M2.patch](/tmp/tmp.8yLX7YQUYg/M2.patch) — usa o histórico cortado por agora.
-- [M3.patch](/tmp/tmp.8yLX7YQUYg/M3.patch) — introduz o lote cru no histórico.
-- [M4.patch](/tmp/tmp.8yLX7YQUYg/M4.patch) — reutiliza os turnos de um candidato nos demais.
-- [M5.patch](/tmp/tmp.8yLX7YQUYg/M5.patch) — trunca a foto mensal à janela.
-- [M6.patch](/tmp/tmp.8yLX7YQUYg/M6.patch) — troca cobertura de folha por cobrança.
-
-Os seis passaram em `git apply --check`. A morte de cada mutante na execução dos selos permanece [nao verificado].
-
-## LEI-AKITA
-
-LEI-AKITA: origem=`app/colaboradores/services/calendario.py:201`, testemunha=`app/ponto/services/veredito_celula.py:388`, RED=`app/core/tests/test_selo_performance.py:495`, quem-mais-le=calendário, gaveta, cartório, espelho, flip automático, fio, explicador e validação, juizes novos=0, padrao=Identity Map (`app/docs/GLOSSARIO.md:31`).
-
-## Execução
-
-- 83 testes sem banco passaram, incluindo os casos de flip e dia perfeito. `app/ponto/tests/test_resolver_f1a.py:880-955`
-- AST dos dez arquivos modificados e `git diff --check` passaram.
-- Seis testes de formulário ficaram bloqueados pela indisponibilidade de `django.template`. `app/ponto/tests/test_resolver_f1a_grade.py:24`
-- Teto anterior de 20 consultas por dia preservado. `app/core/tests/test_selo_performance.py:288`
-- RED em banco, suite integral, paridade com a base e desempenho da frota [nao verificado]. [nao verificado]
-
-**Próximo passo da obra:** certificação do Code e medida de T1 isoladamente, conforme o apetite informado.
-
-## 23/12 08:12 · sessao 5e0834978234 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | decisao: bloqueia | proximo: encerrar a fatia sem pouso | onde: app/ponto/services/fechamento.py:281-335
-
-**1. Mesmo defeito de origem.** A1 e x_2 compartilham a admissão do mesmo par em duas fatias sobrepostas quando `_julgados` está vazio. A diferença está no efeito: A1 identifica crédito duplicado na folha; x_2 deduz duas pendências de 240 minutos na HE. A execução do contraexemplo permanece [nao verificado]. (`app/docs/CORTES.md:801`, `app/ponto/services/fechamento.py:281-335`, `app/ponto/services/espelho.py:771-773`).
-
-**2. Alcance do corte.**
-
-- **A favor da fila:** a volta aproxima a janela da lavra daquela utilizada pela folha. A causa é preexistente e tem destino expresso na O69. A nova sonda encontrou 98 dias sobrepostos, todos com célula, e zero casos. (`app/ponto/services/fechamento.py:1007-1009`, `app/ponto/services/espelho.py:1315-1323`, `app/docs/BACKLOG.md:1568`, `x_4_sonda_frota.txt:3-14`).
-- **A favor do bloqueio:** o recorte passa a expor à Gestão de HE uma duplicação que a janela anterior excluía. É alinhamento da janela de apuração, com regressão deduzida na publicação. (`app/ponto/services/fechamento.py:281-335`, `app/ponto/services/espelho.py:1315-1323`, `CLAUDE.md:166-171`).
-
-**3. Consequência persistente.**
-
-- CXR elimina itens idênticos e contabiliza a repetição. (`app/ponto/services/cxr_na_lista.py:105-111`).
-- HE soma as pontas. O admin pode gravar os 480 minutos como `minutos_na_decisao`, com trilha e recálculo. A recusa automática exige célula julgada, mas a revogação de recusa existente também consome o total apurado. (`app/ponto/services/he_pendente_lavrado.py:60-74,165-173`, `app/ponto/services/ponta_pequena.py:55-60`, `app/ponto/portas/he.py:66-85,228-250,542-550`).
-- O retrato pode ser atualizado e a decisão pode ser trocada com trilha. A próxima lavra, por si só, não desfaz a decisão. Dinheiro efetivamente errado ou alteração de exportada [nao verificado]. (`app/ponto/services/he_pendente_lavrado.py:288-311`, `app/ponto/portas/he.py:72-95`).
-
-**4. Decisão: mantenho x_1.** O corte preserva A1 como fatia latente da O69. A exposição nova de um número duplicado a uma porta de decisão continua sujeita ao PRINCIPIO, inclusive à cláusula «Dúvida bloqueia». Encerrar esta fatia sem pouso é compatível com manter A1 na fila, sem construtor. (`app/docs/CORTES.md:797,801`, `CLAUDE.md:166-171`).
-
-## 23/12 08:08 · sessao 0bf9995d6fbe · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | decisao: bloqueia | proximo: encerrar a fatia sem pouso | onde: app/ponto/services/fechamento.py:286-335
-
-1. **Produtor.** Nas portas rotineiras examinadas, nenhum produtor foi identificado. A manutenção sob ordem permite criar o vínculo inativo e pular a regeneração. No uso padrão, regenera os dias, salvo competência protegida. O cron não recupera dias passados de vínculos inativos. (`app/colaboradores/services/vinculo.py:244-287,1065-1072`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:223-245`, `app/config/crons.py:1521`, `app/ponto/portas/celula.py:354-366,1511-1524`).
-
-2. **Folha: DEPOIS.** O recorte aproxima a lavra do fechamento, expondo uma ambiguidade preexistente, expressamente registrada em fila. A igualdade financeira efetiva permanece [nao verificado]. (`app/ponto/services/fechamento.py:281-335,875-885,1007-1009`).
-
-3. **Bloqueia pela cláusula “Dúvida bloqueia”.** Existe uma porta de manutenção capaz de produzir o estado. A exceção que permite enfileirar reprodução exclusivamente em memória exige ausência demonstrada de produtor. Dinheiro errado, alteração de exportada e corrupção efetiva [nao verificado]. (`CLAUDE.md:166-171`).
-
-4. **Teto esgotado.** Encerrar a fatia sem pouso. Redução que preserve D-1 e D-2 e elimine o achado [nao verificado]. (`x_5_contrato.md:3,14-15`, `CLAUDE.md:277-283`). [nao verificado]
-
-5. **Impacto atual.** 98 dias sobrepostos, zero pessoas no contraexemplo e zero minutos atribuíveis aos casos encontrados. A sonda não apura minutos trabalhados, dinheiro, exportadas nem validade da geradora. (`x_3_sonda_frota.txt:3-14`, `x_4_codigo_da_sonda.txt:8-29`, anexos).
-
-_6746 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6750 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
