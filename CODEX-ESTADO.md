@@ -1,7 +1,100 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 05:42** · publicado em **23/12/2026 05:42** (UTC-3)
+> Ultima resposta processada: **23/12/2026 05:51** · publicado em **23/12/2026 05:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 05:51 · sessao ee9aa69f241b · ORDEM-CADASTRO-CELULA · construtor · origem=Code
+
+RESUMO: bloqueia 3 | proximo: sessão adequar os selos fora do escopo, registrar o corte e executar RED-CERTO | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:562
+
+## Construção entregue
+
+- Cadastro sem `carga_id`, com histórico e auditoria estrita. `app/folha/models.py:77`, `app/folha/migrations/0014_competenciapagaforadosistema.py:73`, `app/folha/admin.py:21`, `app/folha/services/competencia_paga.py:101`.
+- Espinha consulta K10 pela composição compartilhada. `app/chamados/services/vigia_fio.py:847`.
+- Cobrança individual, prévia e envio em massa consultam a mesma regra, com identificação dos excluídos e destino DP. `app/chamados/services/cobranca_folha.py:39`, `app/chamados/views_cobrar.py:36`, `app/templates/chamados/painel_gestao.html:69`.
+- Carga automática consulta K10 em lote. `app/chamados/services/tarefa_do_dia.py:625`.
+- Marco visual `paga` consulta K10, com evidência independente de holerite publicado para F1. `app/ponto/services/fechamento.py:1905`, `app/ponto/management/commands/materializar_turnos.py:43`.
+- C11 reutiliza o julgamento da competência anterior. `app/escala/services/cadastro_realidade.py:648`.
+- K10 registrado como `competencia_ja_paga`. `app/core/juizes.py:365`.
+- Testes exclusivos da carga retirados. Os dois testes de normalização foram restaurados byte a byte para `9298e0799`. `app/folha/tests/test_competencia_ja_paga.py:408`, `app/folha/tests/test_chokepoint_folha_gate.py:91`, `app/ponto/tests/test_cadastro_futuro_c5.py:71`, `app/ponto/tests/test_reverter_exportada_sem_banco.py:1`.
+
+## RED caso a caso
+
+Bases indicadas correspondem ao RED esperado por leitura. A execução e o motivo efetivo de cada RED permanecem **[nao verificado]**.
+
+| Caso | Base esperada | Linha da asserção |
+|---|---|---|
+| R1 | 9298 | `app/folha/tests/test_competencia_ja_paga.py:151` |
+| R2 | 9298 | `app/folha/tests/test_competencia_ja_paga.py:159` |
+| R3 | 9298 | `app/folha/tests/test_competencia_ja_paga.py:174` |
+| R4 | 9298 | `app/folha/tests/test_competencia_ja_paga.py:190` |
+| R5a, R5b, R5c | 9298 | `app/folha/tests/test_competencia_paga_lote2.py:63`, casos independentes em 73, 76 e 79 |
+| R6 | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:136`, isolado em 646 |
+| R7a | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:657` |
+| R7b | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:670` |
+| R7c | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:685` |
+| R8 | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:698`, 707 e 757 |
+| R9a | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:717` |
+| R9b | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:726` |
+| R10 | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:741` |
+| R11a | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:154` |
+| R11b | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:170` |
+| R12a | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:193` |
+| R12b | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:203` |
+| R12c | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:213` |
+| R13 | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:279` |
+| R14 | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:312` |
+| R15a | 9298; BASE pela consulta duplicada | `app/folha/tests/test_consumidores_competencia_paga.py:389`, 393 |
+| R15b | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:353` |
+| R16a | 9298 e BASE | `app/ponto/tests/test_marco_da_competencia.py:76` |
+| R16b | 9298 e BASE | `app/ponto/tests/test_marco_da_competencia.py:105` |
+| R17 | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:600` |
+
+A preparação usa POST pela tela e tolera sua ausência no RED. `app/folha/tests/test_competencia_ja_paga.py:28`. Os casos isolados da espinha usam dublê do K10 com K6 real. `app/folha/tests/test_consumidores_competencia_paga.py:63`.
+
+## Mutantes para o Code
+
+| Arquivo e trecho a mutar | Caso que deve matar |
+|---|---|
+| `app/folha/admin.py:12`, retirar registro no admin | R1 |
+| `app/folha/services/competencia_paga.py:67`, ignorar marca ativa | R2, R6, R16, R17 |
+| `app/folha/services/competencia_paga.py:53`, aceitar marca inativa ou perder dimensão da tripla | R2, R3 |
+| `app/folha/services/competencia_paga.py:114`, duplicar marca ativa; `:139`, apagar histórico | R3 |
+| `app/folha/services/competencia_paga.py:100`, retirar atomicidade; `:119`, retirar auditoria estrita | Controle em `app/folha/tests/test_competencia_ja_paga.py:391` |
+| `app/folha/export.py:732`, retornar apenas K6 | R5a–c |
+| `app/ponto/management/commands/gerar_celulas.py:174`, retirar marcas da enumeração | R4 |
+| `app/chamados/views_cobrar.py:36`, retirar filtro individual; `:104`, retirar filtro comum | R7a–c |
+| `app/chamados/services/cobranca_folha.py:56`, retirar identificação ou destino | R7a–c |
+| `app/chamados/services/vigia_fio.py:865`, voltar ao K6 exclusivo | R8, R9a–b |
+| `app/chamados/services/tarefa_do_dia.py:628`, voltar ao lote exclusivo de TXT | R10 |
+| `app/ponto/services/he_pendente_lavrado.py:344`, aceitar anterior paga; `app/ponto/services/gestao_he.py:479`, aceitar corrente paga | R11a–b |
+| `app/ponto/services/ponta_pequena.py:62`, ignorar pagamento; `app/ponto/portas/he.py:396`, retirar veto automático | R12a–c, R13 |
+| `app/ponto/management/commands/marcar_abandono_provisorio.py:100`, retirar veto adicional | R14 |
+| `app/escala/services/cadastro_realidade.py:648`, ignorar paga ou consultar novamente a anterior | R15a |
+| `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101`, substituir K10 por K6 | R15b |
+| `app/ponto/services/fechamento.py:1928`, derivar `paga` do holerite | R16a–b |
+| `app/ponto/management/commands/materializar_turnos.py:43`, retirar motivo de pagamento externo | R17 |
+| `app/ponto/services/fechamento.py:1949`, incluir marca externa na guarda | Controle da 10 em `app/folha/tests/test_competencia_paga_lote2.py:113` |
+
+Morte efetiva dos mutantes **[nao verificado]**.
+
+## Bloqueios fora dos arquivos autorizados
+
+1. Registro literal em `app/docs/CORTES.md` pela sessão, conforme autorização em `app/docs/PROMPTS.md:2328`. O selo exige essa inscrição. `bin/tests/test_juiz_novo_tem_corte.sh:41`.
+2. Adequação dos dublês antigos à origem K10, incluindo o selo de contagem de consultas em `app/chamados/tests/test_e3_c8b_sem_banco.py:562`. Também requerem conferência `app/chamados/tests/test_e4_backfill_porta_c3.py:198`, `app/chamados/tests/test_e1_v15d.py:126`, `app/chamados/tests/test_e1_v13d_exportada_fora.py:57` e `app/chamados/tests/test_o261e_f1_porta_encerramento.py:116`.
+3. Fixtures de cobrança individual sem data que esperam envio. Precisam receber dia conhecido em competência aberta. `app/chamados/tests/test_e5_cobrar.py:19`, `app/chamados/tests/test_aceite_cobranca.py:23`, `app/chamados/tests/test_cobranca_persiste_na_lista.py:38`.
+
+Os demais dublês de K6 encontrados em testes de fronteira também precisam ser conferidos pela sessão. `app/chamados/tests/test_e1_entradas.py:275`, `app/chamados/tests/test_e1_c2_grupo_vetado_inteiro.py:61`, `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:201`, `app/chamados/tests/test_e4c_f5_instante_c1.py:153`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:332`.
+
+## Verificação e saldo
+
+- Sintaxe Python compilada em memória e `git diff --check` concluídos. Os dois arquivos restaurados tiveram igualdade de bytes conferida.
+- Suite, RED efetivo, mutantes e sombra **[nao verificado]**. [nao verificado]
+- **CASO-DE-ORIGEM:** E2, E3 e E4, 10/2026. Dos 499 chamados em cobrança fornecidos, resultado exigido após as três marcas é zero em cobrança, com destino identificável e gravado preservado. Medida real e desfazimento na sombra **[nao verificado]**.
+
+LEI-AKITA: origem=app/folha/services/competencia_paga.py:23 + app/chamados/services/vigia_fio.py:847, testemunha=marca ativa ou TXT vigente, RED=app/folha/tests/test_consumidores_competencia_paga.py:646, quem-mais-le=seção 2 de x_1, juizes novos=competencia_ja_paga (app/docs/PROMPTS.md:2328), padrao=Single Source of Truth.
+
+Perguntas de lei: 0.
 
 ## 23/12 05:42 · sessao ab34623ea3cd · FILA-LIVRE · leitura · origem=Code
 
@@ -1659,15 +1752,4 @@ O corte de ato humano da O121 possui autorização literal restrita ao ato do ad
 
 **Perguntas de lei: 0.** `CLAUDE.md:198-207,228-235,250-283`, `app/docs/LEIS.md:140`.
 
-## 23/12 05:19 · sessao df17731bcbfe · - · - · origem=Ronald (tmux)
-
-B1 e B2 confirmados por leitura das portas produtivas.
-
-- **B1:** aceite inline/fio adquire C, pula E na validação e procura E posteriormente, quando a regeneração encontra cobrança viva. O Resolver ordinário e o aceite avulso agora adquirem E antes de C. Forma-se o ciclo E → C → E. `app/chamados/views_cobrar.py:211-226`, `app/chamados/services/fio.py:969-981`, `app/chamados/services/validacao.py:763-774`, `app/ponto/services/declarar_dia.py:208-223`, `app/ponto/portas/celula.py:285-297`, `app/ponto/services/veredito_celula.py:514-526`. O ciclo específico nasce na volta, conforme x_1 §8 e x_2 BLOQUEIA 1. Comparação independente com a BASE [nao verificado].
-- **B2:** depois da última consulta K6, o TXT pode tomar E e registrar a entrega. A declaração ordinária grava `FolgaDia` mantendo C, sem E. Mesmo que a regeneração barre a célula, a declaração contabiliza o dia como feito. `app/ponto/services/declarar_dia.py:108-119,182-194,208-240`, `app/folha/views.py:126,163,298-301`, `app/escala/folgas.py:526-540`. Se a regeneração consultou `_exp` anteriormente, pode escrever sob uma resposta desatualizada mesmo após adquirir E. `app/ponto/portas/celula.py:252-297,349-375`. Defeito herdado conforme x_1 §6. Comparação independente com a BASE [nao verificado].
-
-O histórico oferece marcadores para sondar B2: auditoria `val_perg_folga`, carimbo `validada_em`, `FolgaDia.gerado_em`, `ExportacaoDominio.gerado_em`, K6 e competência do fato. A ordem dos respectivos timestamps identifica candidatos, mas a ordem dos commits e a causalidade histórica permanecem [nao verificado]. `app/chamados/services/validacao.py:165-177,598-612`, `app/core/models.py:285-307`, `app/escala/models.py:1740-1765`, `app/folha/models.py:75-96,174-188`, `app/folha/export.py:670-707`, `app/ponto/services/fechamento.py:1993-2000`.
-
-Ocorrência real das corridas, colabs, dias, minutos e dinheiro afetado [nao verificado]. Nenhum arquivo alterado.
-
-_6685 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6686 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
