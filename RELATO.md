@@ -1,5 +1,9 @@
 
-ESPERANDO: suite inteira da V3-BATERIA-DE-CASOS-PELA-REGRA, juncao 616a83af9 | pid=3121638 | arquivo=logs/V3-BATERIA-DE-CASOS-PELA-REGRA/inteira_v4/r.rc
+ESPERANDO: construtor da ultima volta da O121 (4 pontos) | pid=3061143 | arquivo=logs/O121/construtor_f2t1e/r.rc
+
+PAREI: ! PISTA-PESO instalar nas duas pistas | espera Ronald | (14:42 23/12) AS DUAS PISTAS ESTAO VAZIAS desde 14:41, pode instalar. A ACORDA esta pausada e nenhum pedido novo sai daqui ate o aviso de que as duas terminaram. Um bloco por pista, pronto para colar: logs/PISTA-PESO/instalacao/comandos.md
+
+PAREI: ! ESMERIL-DA-FABRICA desenho novo do registro | espera Ronald | (14:40 23/12) dos 60 bloqueios dos oito laudos, 27 somem pelo desenho, 17 ficam e 16 saem por escopo (na ultima volta: 4, 10 e 8 de 22). (a) redesenhar com teto escrito, 2 voltas e ate 200 linhas, sem mudar os lancadores; (b) redesenhar sem o systemd; (c) parar. O desenho recomenda (a) so se o orquestrador vier depois; sem ele, (c). Texto: logs/ESMERIL-DA-FABRICA/redesenho/r.md
 
 RESPONDIDA por Ronald (14:05 23/12, RETOMA-VAGA e COLHE-AUTO, sem clear): antes: clear pedido (13:55) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Nenhum agente vivo, tudo colhido. Seguem sozinhos, com rc em arquivo: ORDEM-CADASTRO-CELULA inteira_k1r5 -> verif_k1r5 (unico) -> host_k1r5, e pouso_k1r5 montado sem o vai; JUSTIFICATIVA-PAGA-O-PERIODO medida_2312 no Codex; PIRAMIDE volta_jp6 espera a VM vazia. Depois da K1 no ar: V3-BATERIA (juncao, inteira, leitura final) e FOLGA-TRABALHADA-RESOLVE (construtor). O passo seguinte de cada uma esta na 1a linha do PROXIMO.md dela. Esperam o Ronald: a pergunta da entrada esquecida (a ou b), O121 (a ou b), instalar a PISTA-PESO
 
@@ -1702,6 +1706,13 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 14:32 colhido ENTRADA-LOTE2-2312 r.rc (14:29 rc=0) -- 12 linhas, nenhuma obra nova: 5 fechadas (FECHO-NAO-PROTESTA, AUSENCIA-EFEITO, ATA-DEFASADA, CXR-BECO, LAUDO-COL94), 5 viram fatia ou medida da dona, 1 so mensagem, e REJULGAR-61-COBPARC vai medir. Estado no BACKLOG
 - 14:32 colhido JUSTIFICATIVA-PAGA-O-PERIODO medida_2312/r.rc (14:30 rc=0) -- pela leitura, o fechamento e o dia pago dao zero de abono para justificativa aprovada, contra max(0, previsto - trabalhado) do corte de 14/11. DESPACHO: sonda em 4 partes na sombra, atras da frota da O121, que mede tempo e nao pode dividir a trava
 - 14:32 DESPACHO REJULGAR-61-COBPARC: sonda das 61 atas, so leitura -> Codex (medida_2312)
+- 14:42 aval Ronald PISTA-PESO-INSTALAR-2312-1433 (14:33) -- ACORDA pausada 14:33 (logs/acorda/pausada, com dono e saida). Blocos prontos: logs/PISTA-PESO/instalacao/comandos.md, ensaiados na VM 14:39 (instala, volta, e tres recusas com a porta intacta). Pistas vazias 14:41. Nada mudou em bin/
+- 14:42 colhido ORDEM-CADASTRO-CELULA verif_k1r7/r.rc (14:32 rc=0) -- 0 bloqueios, fila 5
+- 14:42 colhido ORDEM-CADASTRO-CELULA laco_k1r7/r.rc (14:37 rc=0) -- mesma classe do primeiro laudo; dois pousos cabem como decisao tecnica. DECIDIDO PELA LEI PARADA 5 e precedente P14: A (cadastro) e depois B (consumidores), sem linha nova de produto | contestavel
+- 14:42 colhido ORDEM-CADASTRO-CELULA inteira_k1r7/r.rc (14:39 rc=0) -- 21.608 testes, 0 vermelhos, na arvore final
+- 14:42 colhido V3-BATERIA-DE-CASOS-PELA-REGRA verif_v4/r.rc (14:35 rc=0) -- 0 bloqueios, fila 3
+- 14:42 colhido V3-BATERIA-DE-CASOS-PELA-REGRA inteira_v4/r.rc (14:41 rc=9) -- cancelada por mim: a leitura final reprovou a arvore com 2 bloqueios (S4 sem etiqueta derruba o gerador do INVENTARIO; col211 passa sem tocar o defeito). DESPACHO: laco_v4 no Codex
+- 14:42 ESMERIL-DA-FABRICA, desenho novo do registro (redesenho/r.md): 60 bloqueios = 27 somem, 17 ficam, 16 por escopo; na ultima volta, 4, 10 e 8 de 22. Recomenda redesenhar com teto escrito (2 voltas, 200 linhas) se o orquestrador vier depois, senao parar. A decisao e do Ronald, no topo
 - 14:07 RETOMA-VAGA e COLHE-AUTO (titulos repetidos): construtor livre porque a bateria de host da PIRAMIDE ocupa a VM desde 13:52 e a REGRA DO TETO DE HOST nao deixa Codex junto; construtor_k1r6 e a medida da JUSTIFICATIVA abrem sozinhos quando ela acabar. Nas raias nada mais tem passo de construtor: O121 e DIA esperam resposta, PISTA-PESO a instalacao, FOLGA-TRABALHADA e V3-BATERIA a K1 no ar, LIMPEZA-3 e REGISTRO-LIMPO as 18:00
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
@@ -18334,6 +18345,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 14:43:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b3b597cc2a (1893 car., na trilha privada)
 
 **23/12 14:07:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e8d7c23d62 (808 car., na trilha privada)
 
