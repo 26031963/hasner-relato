@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:30** · publicado em **23/12/2026 08:30** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:33** · publicado em **23/12/2026 08:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:33 · sessao c2d617b9da6c · - · - · origem=Ronald (tmux)
+
+| Item | Estado e efeito | Saída e cruzamento |
+|---|---|---|
+| 0/00 | Existe. Aceita chaves não canônicas. Medida de 0/407 tipos com duplicidade, POST artesanal, sem dinheiro errado. `app/escala/models.py:676–711`, `app/docs/RELATO.md:8988`. | Validação na origem, dispensável como obra isolada. |
+| Personalizada | Existe. Menor entrada e maior saída produzem jornada escalar fictícia e recusa indevida. Pessoas [nao verificado]. `app/escala/services/cadastro_tipo.py:63–71,208–221`, `app/escala/models.py:781–789,998–1003`. | Validação pelo HPD real. A mesma cura beneficia a lista DP (`models.py:830–835`). |
+| Minutos divergentes | Existe. Uma pausa HPD cai indevidamente no escalar/duração. Pode alterar indenização. Pessoas e dinheiro exportado [nao verificado]. `app/ponto/juiz_batida.py:153–185`, `app/ponto/motor_calculo_v2.py:940–956,2155,3214–3232`. | Caso na bateria v3 e medida. Eventual fatia da DIA, que recebeu os sítios do motor (`BACKLOG.md:1943`). |
+| Legado recusando edição | Existe. `full_clean` barra save, aceite devolve recusa ao DP. Dois colaboradores com tipo irregular anteriormente medidos, quantidade de edições impedidas [nao verificado]. `app/escala/models.py:356–360,934–935`, `app/chamados/services/limbo_folgas.py:76–87`, `app/docs/RELATO.md:6466,8268`. | Lista DP e correção do cadastro. O121 F2 também trata aceite de folga (`BACKLOG.md:1415`). |
+
+**RED sugerido para personalizada:** HPD segunda 06–10, terça 15–19, duração zero deve salvar. Dia realmente superior a seis horas, pausa 59, deve recusar. Padrão regular e plantão integral conservam validação. Mutante restaura piso sobre envelope fictício. `cadastro_tipo.py:63–71,208–221`, `models.py:758–835`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:282–321`.
+
+O aviso x2 deve permitir salvar, conforme decisão expressa em `app/docs/RELATO.md:15305`.
+
+**Sonda:** universo completo de tipos com vínculos, competências 12 e 11 via `universo_da_competencia` e `janela_fechamento`, comparar pausas do vínculo com `intervalo_cadastrado`; derivar rubricas por `recalcular_fechamento_mes(..., somente_leitura=True, calcular_devido=True, lavrar_dias_pagos=False)`. `app/ponto/services/fechamento.py:511,654–684`, `app/ponto/janelas.py:66`, `app/escala/alimentacao.py:240`.
+
+L-032 já resolve a autoridade do cadastro e o aval registrado determina que, com dia, sejam lidas as pausas daquele dia. Nenhuma pergunta de lei necessária para esses quatro itens. `app/docs/LEIS.md:82`, `app/docs/RELATO.md:8015`.
+
+## 23/12 08:33 · sessao 701756efc076 · REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE · leitura · origem=Code
+
+RESUMO: achado | decisao: medida | proximo: completar o DIFF do Esmeril na main de 23/12 | onde: app/ponto/services/esmeril_espelho.py:186
+
+**1. Medida de 17/12**
+
+| Competência | Pessoas A1/A6 | Colab-dias | Minutos |
+|---|---:|---:|---|
+| 10 | 0 | 0 | [nao verificado] |
+| 11 | 1 | 1 | [nao verificado] |
+| 12 | 0 | 0 | [nao verificado] |
+| Lavra efetiva | 3 | 33 | [nao verificado] |
+
+Fonte: `x_3_medida_da_sombra.txt:2-6`. Leitor: `assinaturas_do_colab`, A1/A6, `app/ponto/services/esmeril_espelho.py:186-225`.
+
+Na folha, a geradora vencida atinge 44/57/20 pessoas. Há mudanças de DSR em 38/52/57 pessoas conforme o BACKLOG. O anexo apresenta `exportada None` e registra mudança de rubricas TXT em uma pessoa na comp 10. Dinheiro efetivamente exportado errado [nao verificado]. `app/docs/BACKLOG.md:1830`; `x_3_medida_da_sombra.txt:18,29,35-37`.
+
+**2. Leitores restantes**
+
+- Esmeril e export resolvem pelo **fim da janela**. `app/ponto/services/esmeril_espelho.py:186`; `app/folha/export.py:359`.
+- Vigia resolve por **hoje**. `app/ponto/management/commands/vigiar_motor_autoridade.py:51`.
+- Diff conserva `ativa=True` deliberadamente como comparador histórico. `app/ponto/management/commands/diff_espelho_alimentacao.py:95`; `app/ponto/tests/test_regua_do_periodo_vem_da_janela.py:187-194`.
+- Espelho e PDF migraram. Triagem e reconciliação consultam o dia pertinente. `app/ponto/services/espelho.py:1231`; `app/relatorios/pdf_espelho.py:243`; `app/ponto/services/triagem_batida.py:147,414-415`; `app/ponto/management/commands/reconciliar_grade.py:195`.
+
+**3. ENTRADA-DE-OBRA**
+
+1. **Já faz?** O escritor apura por fatia. O Esmeril ainda usa um motor para toda a janela. `app/ponto/services/fechamento.py:1007`; `app/ponto/services/esmeril_espelho.py:193-198`.
+2. **Quanto?** A1/A6 abaixo de dez pessoas na medida antiga. Minutos, cobertura integral da classe e impacto atual [nao verificado].
+3. **Saída existente?** Lista ao DP para A1/A6, admin para geradora vencida, O69 para DSR. Troca de vínculo entra como caso do v3. `CLAUDE.md:265-273`; `app/docs/BACKLOG.md:1830`.
+4. **Dependência?** A causa A da DIA ainda altera os cálculos consumidos pelo Esmeril. Espera medida e `!`. O121 tem as fatias 2/3 e 3/3 pendentes sobre atos de cadastro. Sobreposição direta com uma cura exclusiva do Esmeril [nao verificado]. `app/docs/CORTES.md:1220,1228`; `app/docs/BACKLOG.md:1943,1414-1416`.
+5. **Teto?** Obra encerrada após c6. Teto contratual disponível [nao verificado]. Nova abertura exige teto escrito. `app/docs/BACKLOG.md:1830`; `CLAUDE.md:277-280`.
+
+**4. Decisão — medida**
+
+Manter o encerramento enquanto se completa a pergunta (2) da entrada. `CLAUDE.md:251-271`.
+
+Medir, somente em leitura, nas comps 10/11/12 e lavra efetiva, todo o universo do Esmeril. Comparar `assinaturas_do_colab` atual com a apuração pela porta existente `apurar_por_fatia`, contando pessoas, jornadas, datas publicadas e minutos de atraso, antecipada e HE, com diferenças positivas e negativas separadas. Estratificar por vínculo divergente, testar o filtro no universo inteiro e na competência anterior. Conferir TXT vigente contra devido e identificar casos sem resposta. `app/ponto/services/esmeril_espelho.py:186-225`; `app/ponto/services/fechamento.py:167`; `CLAUDE.md:265-271`.
+
+Abaixo de dez pessoas e sem dinheiro exportado errado, lista ao DP e fecha. `CLAUDE.md:252-253`.
+
+Identidade Git da cópia [nao verificado].
+
+## 23/12 08:32 · sessao ec692ca15c48 · - · - · origem=Ronald (tmux)
+
+| Item | Existe e efeito | Saída e dependência |
+|---|---|---|
+| Piso 60 na lista | Sim. DP/tela, sem escrita financeira direta. `relatorios/pendencias.py:138–168` | Lista ao DP, conforme escopo deliberado em `RELATO.md:9400`. |
+| Recusa no ajuste automático | Sim. Interrompe comando manual após ajustes anteriores; atomicidade por vínculo. `ajustar_escalas_auto.py:93–100`, `escala_auto_executor.py:101–114` | Lista DRY ao DP. Derivação e regeneração de células. |
+| Cópia perde flag | Sim. Pode alterar dinheiro futuro. `cadastro_tipo.py:391–413`, `models.py:107`, `LEIS.md:79–80` | Preservar flag na origem; entrada do juiz `juiz_batida.py:438`. |
+| ERROR como prova | Causas específicas [nao verificado]. | RED pela regra, `CLAUDE.md:169–176`. |
+| Smoke com teto de 1 s | Sim, somente teste. `test_smoke_feriado_chromium_encerramento.py:78,145` | Nada. Risco já registrado e aceito em `RELATO.md:8623–8627`. | [nao verificado]
+
+Pessoas efetivamente atingidas pelos cinco itens [nao verificado].
+
+A cópia pode ser corrigida na mesma porta do aviso x₂. RED preserva `True` e `False`, incluindo intervalo inferior a 60 com flag `True`. Mutante omite a flag e restaura o defeito. A decisão registrada para x₂ é **aviso sem impedir salvar** (`RELATO.md:15305`).
+
+Nenhuma pergunta de lei demonstrada. O piso está em `models.py:6–20`, a flag em `LEIS.md:79–80`.
+
+## 23/12 08:32 · sessao 22f747bd2f7c · - · - · origem=Ronald (tmux)
+
+**x2 — aviso do tipo de escala:** permanece ausente. São 36 de 242 tipos em uso, ligados a 41 colaboradores (BACKLOG.md:841). A ausência do aviso incomoda o DP e a tela, com efeito financeiro dos tipos divergentes [nao verificado]. O motor ainda consulta a base no sentido inverso da divergência (motor_calculo_v2.py:4089-4150).
+
+**Saída:** aviso simples na origem, conforme decisão explícita de RELATO.md:15305. A recusa impediria cadastro legítimo de noturno contínuo (test_jm_derivado.py:77-85). L-091 (LEIS.md:126) responde à geometria existente.
+
+Fatia de uma volta em cadastro_tipo.py:302-309 e views_wizard.py:110-126, reaproveitando `eh_turno_partido_do_tipo` (servico_jornada.py:159-164), sem cruzar os arquivos da O121. RED nos dois sentidos da divergência, acordo sem aviso, noturno e legado salvos com aviso e base preservada. Mutantes de supressão, inversão da comparação e recusa indevida. A base personalizada sob pai vem de `tipo_base_ref` (cadastro_tipo.py:166-173). Nenhuma pergunta adicional de lei.
 
 ## 23/12 08:30 · sessao 08fc0562432b · O121 · construtor · origem=Code
 
@@ -1294,101 +1377,4 @@ Impacto observado de zero dias mistos carimbados. Impacto nos demais dias mistos
 
 **Teto de construção: zero voltas.** A bateria existente admite caso com dúvida de lei como `skip` acompanhado da pergunta. `app/docs/BACKLOG.md:1779`. Encerrar a fatia como obra independente, conforme `CLAUDE.md:268-283`.
 
-## 23/12 07:59 · sessao 37db3204be3b · - · - · origem=Ronald (tmux)
-
-RESUMO: achado | proximo: encerrar fatia 2/2 como obra e destinar os saldos à v3 | onde: CLAUDE.md:259-285
-
-**Apetite: zero voltas novas.** O oráculo já tem retirada determinada pelo corte APOSENTA-ORACULO-1112-1645. Sua lavratura é sombra, e a folha consome a versão motor. `app/docs/PROMPTS.md:3766`, `app/ponto/services/fechamento.py:1517-1553`.
-
-### S1 — Noturno prorrogado
-
-O defeito permanece no calculador. O motor mede o par integral descontando a pausa (420 min). `segmentos_do_motor` divide o par e perde a prorrogação no segmento 05h–08h (240 min no total). `periodo.reler` conserva a medição integral. `app/ponto/motor_calculo_v2.py:1110-1113`, `app/ponto/calculador/alimentacao.py:154-176`, `app/ponto/calculador/regras.py:82-89`, `app/ponto/calculador/periodo.py:508-511`.
-
-L-035 e L-032 respondem o caso. Saída: bateria v3. `app/docs/LEIS.md:82,85,138`.
-
-### S2 — Intrajornada da FT no dia misto
-
-Defeito permanece no calculador. O carimbo do período normal fornece zero de intra ao dia inteiro. A partição FT omite essa rubrica, enquanto o motor e o DiaPago somam os 60 minutos do contraexemplo. `app/ponto/calculador/alimentacao.py:150-153,390-433,626-636`, `app/ponto/calculador/regras.py:885-894`, `app/ponto/motor_calculo_v2.py:399`, `app/ponto/services/dia_pago.py:225-242`.
-
-A regra está expressa na L-031 e no corte FOLGA-TRABALHADA-NAO-APAGA-RUBRICA. Saída: bateria v3. `app/docs/LEIS.md:79`, `app/docs/PROMPTS.md:299`.
-
-### S3 — Teto da pontualidade no misto
-
-Motor continua com teto 30, pois agrega somente `resultado.periodos`. A releitura agrega normal e FT, chegando a zero. A cura da pausa batida exclui o misto. `app/ponto/motor_calculo_v2.py:1163-1169,1240-1245,1400-1402`, `app/ponto/calculador/periodo.py:830-836`.
-
-Candidatas à resposta da lei:
-
-- **L-093** — estabelece previsto menos trabalhado do dia. A composição desse trabalhado permanece indeterminada. `app/docs/LEIS.md:113`.
-- **L-084 e corte FOLGA-TRABALHADA-NAO-APAGA-RUBRICA** — definem pontualidade contra marcos e rubricas próprias da FT. O corte trata a antecipada da própria FT. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:299`.
-- **L-085 e L-086** — definem dia da jornada e dobra, respectivamente. `app/docs/LEIS.md:119-120`.
-- **L-097 e L-TETO-USA-O-TRABALHADO-REAL** — tratam minutos fora da janela de HE. `app/docs/LEIS.md:117`, `app/docs/PROMPTS.md:14`.
-- **TETO-PAUSA-BATIDA-2212-0110** — restringe a cura à pausa por duração elegível. `app/docs/CORTES.md:1021-1022`.
-- **Resposta de 21/12, 22:26** — retira expressamente o gabarito de 30 e mantém o comportamento do motor naquele pouso. `app/docs/PROMPTS.md:4215`.
-
-**Lacuna confirmada.** Saída: caso pendente de resposta na bateria v3, conforme L-110. `app/docs/LEIS.md:138`.
-
-### S4 — Fator da col174
-
-Motor aplica corretamente o fator 60/52,5 no 6x1. O calculador obtém uma única régua para o recorte inteiro, embora resolva o vínculo por dia. Essa divergência de alimentação permanece possível. A causa específica na col174 está [nao verificado]. `app/core/regua_cct.py:467-472`, `app/ponto/calculador/alimentacao.py:478-495,596-605`, `app/ponto/services/fechamento.py:987-994,1103-1107`.
-
-L-036 restringe a hora de 60 minutos ao 12x36. Saída: bateria v3. `app/docs/LEIS.md:86,138`.
-
-### Quanto afeta
-
-- **Cobertura:** 950 dias carimbados, 483 na comp 11 e 467 na 12. Zero mistos nesse recorte. São 665 colaboradores somados nas quatro partes, 987 pares colaborador-competência OK e 248 erros. `x_3_universo_b1.txt:5,12,19,26`.
-- **S1 e S4:** comp 11 apresenta dois dias carimbados com noturno divergente, de uma pessoa. Minutos e atribuição causal [nao verificado]. O RELATO registra zero prorrogações em 341 dias noturnos e col174 em 07 e 14/11 com fator divergente. A confirmação pelos trechos raspados está [nao verificado]. `app/docs/RELATO.md:12323-12325`.
-- **S2 e S3:** zero incidências entre os carimbados mistos observados. Dias mistos sem carimbo, erros da sonda e minutos fora desse recorte [nao verificado]. `x_3_universo_b1.txt:5,12,19,26`.
-
-**Contagem que decide**, pela função real:
-
-- Usar os períodos de `apurar_por_fatia`, agrupados pelo dia da jornada. `app/ponto/services/fechamento.py:167`, `app/ponto/calculador/alimentacao.py:89-94`.
-- S1: medir divergência de noturno prorrogado entre par integral e segmentos. `app/ponto/calculador/periodo.py:486-511`, `app/ponto/calculador/regras.py:82-89`.
-- S2: comparar a intra somada dos períodos normais e FT com `rubricas_por_dia`. `app/ponto/motor_calculo_v2.py:399`, `app/ponto/calculador/alimentacao.py:436`.
-- S3: contar todos os mistos cujo desconto efetivo difere entre os dois tetos. `app/ponto/motor_calculo_v2.py:1387-1415`, `app/ponto/calculador/periodo.py:830-836`.
-- S4: comparar minutos noturnos legais pela régua da fatia e pela régua do calculador. `app/ponto/services/fechamento.py:987-994`, `app/ponto/calculador/regras.py:88-89`.
-- Consolidar pessoas, dias e minutos absolutos por competência, registrando lacunas. O x₄ agrega resultados já produzidos. `x_4_sonda_universo.txt:14-27`.
-
-### Saída consolidada
-
-| Saldo | Afeta | Dono | Saída | O que falta |
-|---|---|---|---|---|
-| S1 | 180 min no caso teórico | Calculador (`regras.py:82-89`) | v3 | Incidência real [nao verificado] |
-| S2 | 0 mistos carimbados | Calculador (`alimentacao.py:150-153`) | v3 | Cobertura dos erros [nao verificado] |
-| S3 | 0 mistos carimbados | Lei (`PROMPTS.md:4215`) | v3, pergunta pendente | Gabarito 0 ou 30 |
-| S4 | 2 dias divergentes na comp 11, causa [nao verificado] | Calculador (`alimentacao.py:478-495`) | v3 | Minutos e causa da col174 [nao verificado] |
-
-**Encerra a fatia como obra independente.** A lista do DP existente permanece a indicada no BACKLOG, sem novo caso financeiro comprovado por estes saldos. `app/docs/BACKLOG.md:2955`, `CLAUDE.md:265-285`.
-
-## 23/12 07:58 · sessao 9d9b66cb8d4c · - · - · origem=Ronald (tmux)
-
-**S4 — calculador, caso na bateria v3.**
-
-- Motor correto pela L-036, cuja cláusula 38-d afasta a hora reduzida somente no 12x36. O 6x1 mantém o fator 60/52,5. `app/docs/LEIS.md:86`, `app/core/regua_cct.py:470-472`, `app/ponto/motor_calculo_v2.py:1110-1118`, `app/ponto/tests/test_cl38d_hora_reduzida_12x36.py:140-148`.
-- O calculador ainda lê a CCT uma vez pela escala do chamador e propaga o fator mensal mesmo após resolver o vínculo diário. `app/ponto/calculador/alimentacao.py:479-495,597-608,653`. A fórmula está correta em `app/ponto/calculador/regras.py:88-89`.
-- X3 registra 1 pessoa, 2 dias, 69,06 minutos divergentes na comp 11 e zero na 12 entre carimbados. A identificação de col174 em 07 e 14/11 consta de `app/docs/RELATO.md:12321,12325`. Os 76 dias 6x1 da conta x5 têm fator correto no motor. Causalidade individual do fator mensal e incidência fora dos carimbados [nao verificado].
-- Contagem faltante: por fatia real, comparar `cct_do_motor` com a CCT usada por `rubricas_por_dia`; com relógio igual, somar diferenças de minutos legais, agrupar por pessoa/dia/competência, incluir não carimbados e lacunas. `app/ponto/services/fechamento.py:981-1010`, `app/ponto/calculador/nucleo.py:328-335`, `app/ponto/calculador/alimentacao.py:653`.
-- Saída pela bateria v3, conforme `CLAUDE.md:268-272`. Exportação lê a lavra do motor e o calculador lavra a versão oráculo. `app/ponto/services/fechamento.py:1519-1551`.
-
-## 23/12 07:58 · sessao a12e48f21a22 · - · - · origem=Ronald (tmux)
-
-**S2 — Caso na bateria do motor v3.** O defeito permanece no oráculo: o mapa conserva a intra do período pré-assinalado, e a partição FT não restitui a intra da folga. Motor e DiaPago somam ambos os períodos. `app/ponto/calculador/alimentacao.py:150-153,390-433,626-638`, `app/ponto/calculador/regras.py:885-896,1006-1010`, `app/ponto/motor_calculo_v2.py:399`, `app/ponto/services/dia_pago.py:197,227`.
-
-A regra está decidida pelo aval FOLGA-TRABALHADA-NAO-APAGA-RUBRICA, item 2, `app/docs/PROMPTS.md:299`.
-
-Dos 483 dias carimbados na comp 11 e 467 na comp 12, nenhum misto comprovado no x3. A medida histórica de 13 pessoas e 18 dias mistos não identifica pré-assinalação nem intra FT. `app/docs/CORTES.md:974`. Incidência fora da amostra [nao verificado].
-
-Contagem necessária: agrupar períodos normais e FT por `resultado.dia_da_jornada`, selecionar dias com ambas as parcelas e carimbo pré-assinalado, comparar intra de `rubricas_por_dia` à soma dos períodos, contar pessoas, dias e minutos absolutos e assinados por competência. `app/ponto/motor_calculo_v2.py:2877-2879,2911-2913,399`, `app/ponto/services/fechamento.py:1528-1535`.
-
-Cabe na saída existente da entrada de obra, sem abrir construtor. `CLAUDE.md:263-283`.
-
-## 23/12 07:58 · sessao 687176e58922 · - · - · origem=Ronald (tmux)
-
-**S1 — calculador/oráculo, defeito ainda presente.** O motor e `reler` preservam o par integral, resultando em 420 minutos. O oráculo recebe segmentos partidos pela pausa e perde 180 minutos de prorrogação. `motor_calculo_v2.py:105-118,1109-1112`; `calculador/periodo.py:501-511`; `calculador/alimentacao.py:154-176,650-653`; `calculador/regras.py:82-89,976-983`.
-
-A sonda mostra 1 pessoa, 2 dias e 69,0595 minutos divergentes entre carimbados da comp11. Comp12 zero. Nos 341 dias com noturno positivo examinados pela regra, todos têm prorrogação desativada. Incidência específica de S1 e valores exportados [nao verificado]. Anexos x_3 e x_5.
-
-**Saída:** caso na bateria V3, pela L-035 e L-110. A lavratura do oráculo é sombra isolada do motor que paga. `app/docs/LEIS.md:85,138`; `app/docs/BACKLOG.md:1779`; `app/ponto/services/fechamento.py:1514-1555`.
-
-Para decidir a incidência, chamar `rubricas_por_dia` e `MotorBase.calcular_noturnas` nas duas competências, por par efetivo com carimbo, pausa descontada e flag de prorrogação ativa. Comparar relógio separadamente do fator legal e somar divergências por dia, colaborador e competência, declarando erros e lacunas. `calculador/alimentacao.py:436-653`; `motor_calculo_v2.py:1109-1112`.
-
-_6738 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6742 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
