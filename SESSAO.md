@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 23/12/2026 17:58:37.** Transcript: `0971902e-6913-4db2-9417-da3139c0b1c0.jsonl` (1.0 MB). Acoes na janela: **20**.
+**Medido em 23/12/2026 18:04:12.** Transcript: `0971902e-6913-4db2-9417-da3139c0b1c0.jsonl` (1.1 MB). Acoes na janela: **22**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 18:00:21 | Bash | Espera o próximo resultado das obras, até 5 min | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 18:00:17 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/ca56af74-7049-4f32-b34f-44abe5cf9b90/tasks/bcte3d842.output \| cut -c1-1500; O=logs/ORDEM-CADASTRO-CELULA; for d in host_k1A2 inteira_k1B2 pouso_k1A2; do echo "== $d"; cat $O/$d/r.rc 2>/dev/null \|\| echo "sem rc"; done; T=$(ps -eo args \| grep -oE "wt-k1r-host/bin/tests/test_[A-Za-z0-9_]+\.sh" ...` |
 | 17:57:42 | Bash | Espera o próximo resultado das obras, até 5 min | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 17:57:40 | Bash | Registra a suíte verde do pouso A no RELATO e no PROXIMO | `cd /home/ronald/saas-hasner; python3 - <<'E' import datetime h=datetime.datetime.now().strftime('%H:%M') p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read() b='retomada pelo "segue" do Ronald; CLEAR do topo marcado RESPONDIDA; juiz rc_sem_colher rc=0, nada a colher; vivas: host_k1A2' assert s.count(b)==1 j=s.index('\n',s.index(b))+1 s=s[:j]+f'- {h} colhido ORDEM-CADASTRO-CELULA inteira_k1A2/ ...` |
 | 17:57:28 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/ca56af74-7049-4f32-b34f-44abe5cf9b90/tasks/bbdgs3v4r.output \| cut -c1-1500; O=logs/ORDEM-CADASTRO-CELULA; for d in host_k1A2 inteira_k1A2 inteira_k1B2 pouso_k1A2; do echo "== $d"; cat $O/$d/r.rc 2>/dev/null \|\| echo "sem rc"; done; echo "== bateria"; ls -la $O/host_k1A2/volta.out; ps -eo etim ...` |
