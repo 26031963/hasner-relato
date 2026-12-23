@@ -1859,6 +1859,11 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 18:46 colhido O196 sonda_ajuste/r.rc (18:45 rc=0) -- producao, so contagem: 5.613 linhas de ajuste, 0 repetidas em qualquer competencia ou versao. O bloqueio 1 era possivel pelo banco, nao existe no gravado; a cura segue por ser pequena. Vai como anexo ao verificador final
 - 18:51 colhido O196 construtor_5/r.rc (18:50 rc=0) -- volta 2 em 9d6f89793 (refs/guardado/o196-v2), mesmos dois arquivos; diff lido por mim: conta e soma pela lista de linhas, falha de depois dita sem derrubar o laco
 - 18:51 DESPACHO O196: recorte_v2 (controle, 2 vermelhos, M1 a M8) -> pistas | verif_v2 (leitura final) atras do recorte verde -> Codex
+- 18:54 colhido O196 recorte_v2/r.rc (18:53 rc=1) -- 8 de 8 mutantes mortos; o rc=1 e do meu contador, que so aceita FAIL: M8 cai com ERROR, a RuntimeError da leitura de depois escapando do comando, que e o que ele planta. Controle 52 verdes; vermelho contra a volta 1 nos 4 testes novos ou mudados e contra a base em 17
+- 18:54 colhido O196 verif_v2/r.rc (18:53 rc=3) -- nao abriu, por causa do rc acima; refeito em verif_v2b
+- 18:54 DESPACHO O196: recorte_v2b (M9 mistura ajuste com dia, M10 nao conta apagada: os dois da volta 1 que a renumeracao deixou de fora) -> pistas | verif_v2b atras -> Codex
+- 18:55 colhido O196 recorte_v2b/r.rc (18:55 rc=0) -- controle 52 verdes, M9 e M10 mortos: 10 de 10 na volta 2
+- 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
 - 17:45 DESPACHO IA-LEITURAS-LENTAS: dossie -> Codex leitura, armado atras da bateria do pouso B da K1 (logs/IA-LEITURAS-LENTAS/dossie)
