@@ -1,7 +1,624 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 01:50** · publicado em **23/12/2026 01:51** (UTC-3)
+> Ultima resposta processada: **23/12/2026 01:58** · publicado em **23/12/2026 01:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 01:58 · sessao b8a56ede170e · CRON-NAO-CABE-SOMBRA-155-MIN · censo · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda na sombra | onde: app/ponto/services/espelho.py:1307
+
+### O que a sonda mede
+
+- **A** conserva a chamada atual. **B1** fixa o início em `apur_ini`. **B2** também limita o fim a `min(hoje, apur_fim)`, conservando a avaliação de `piso_visual`, as alimentações e os demais argumentos. `app/ponto/services/espelho.py:1307-1335`.
+- No HE, `hoje` já é o fim da competência. B1 e B2 têm, portanto, os mesmos limites. No CXR, `hoje` é a data civil do ato. `app/ponto/services/he_pendente_lavrado.py:86`, `app/ponto/services/cxr_na_lista.py:60-78`.
+- `periodo_exato=True` introduziria outras alterações, inclusive o corte em ontem e mudanças nos argumentos de `montar_dias` e `folha_manda`. `app/ponto/services/espelho.py:1302-1335,1344-1379`, `app/relatorios/cartao_pela_celula.py:37-39`.
+- O carregamento histórico será cronometrado separadamente, incluindo a materialização das batidas. Os tempos das funções instrumentadas são inclusivos e as consultas têm contagem própria. A CPU medida é a do processo Python. A CPU do PostgreSQL fica [nao verificado]. `app/ponto/turnos.py:3154-3245`.
+- O HE mede a linha construída com as decisões vigentes, pela mesma função utilizada na publicação final. Ficam de fora a revisão dos candidatos, a revogação, os recálculos decorrentes, as reapurações após revogação, a conferência final das decisões e a gravação do snapshot. A igualdade da lavra após esses atos fica [nao verificado]. `app/ponto/services/he_pendente_lavrado.py:164-183,186-257`, `app/ponto/portas/he.py:511-550`.
+- O CXR executa o laço real de `medir`, inclusive a atribuição do dono e a eliminação de repetidos. `app/ponto/services/cxr_na_lista.py:71-138`.
+- A projeção usa a economia medida sobre o tempo A integral, incluindo a preparação comum. O ganho das pessoas iguais usa esse mesmo denominador. A projeção de uma fatia por empresa precisa ser consolidada pelas somas de tempo antes de aplicar as medianas da frota. O ganho efetivo permanece [nao verificado].
+
+**Duração de referência:** aproximadamente 124 minutos para três passagens ao custo das medianas fornecidas, mais o controle e a instrumentação. Se B1 e B2 economizarem cada um 15 minutos, a referência cai para 94 minutos mais o controle. Duração efetiva [nao verificado].
+
+O wrapper utiliza Python 3.13 e monta a árvore de código em leitura. A sonda admite `SONDA_EMPRESAS` e `SONDA_AGORA` no ambiente interno. Como o wrapper não encaminha expressamente essas duas variáveis, a sessão também pode preencher os respectivos `setdefault` na cópia da sonda de cada processo. `app/Dockerfile:1`, `bin/sonda_leitura.sh:232-240`.
+
+Script entregue para execução pela sessão. Execução, tempos, equivalência e cobertura de exceções tratadas por manipuladores específicos ainda [nao verificado].
+
+```python
+import sys
+sys.dont_write_bytecode = True
+
+import ast
+import copy
+import inspect
+import io
+import json
+import logging
+import os
+import textwrap
+import time
+import tokenize
+
+from collections import Counter
+from contextlib import contextmanager, redirect_stdout, redirect_stderr
+from datetime import datetime
+from functools import cache
+from unittest.mock import patch
+
+os.environ.setdefault("SONDA_EMPRESAS", "")
+os.environ.setdefault("SONDA_AGORA", "")
+
+HE = "lavrar_he_pendente"
+CXR = "lavrar_cxr_do_motor"
+
+MEDIANAS = {HE: 1588, CXR: 896}
+VARIANTES = ("A", "B1", "B2")
+ORDENS = (
+    ("A", "B1", "B2"),
+    ("B1", "A", "B2"),
+    ("B2", "B1", "A"),
+    ("A", "B2", "B1"),
+    ("B2", "A", "B1"),
+    ("B1", "B2", "A"),
+)
+
+SAIDA = sys.stdout
+AUSENTE = object()
+CTX = {"medida": None, "grupo": None}
+GRUPOS = {HE: [], CXR: []}
+CONTROLES = {HE: set(), CXR: set()}
+ORDINAL = Counter()
+REPETICAO = {HE: {}, CXR: {}}
+
+
+class Falha(BaseException):
+    pass
+
+
+class Silencio(io.TextIOBase):
+    def write(self, s):
+        return len(s)
+
+
+def emitir(**dados):
+    print(json.dumps(dados, ensure_ascii=False, allow_nan=False),
+          file=SAIDA, flush=True)
+
+
+def col(cid):
+    return "col%03d" % cid
+
+
+def relogios():
+    return time.perf_counter(), time.process_time()
+
+
+def adicionar_tempo(c, prefixo, antes):
+    parede, cpu = relogios()
+    c[prefixo + "relogio_s"] += parede - antes[0]
+    c[prefixo + "cpu_s"] += cpu - antes[1]
+
+
+class Medida:
+    def __init__(self):
+        self.d = Counter(relogio_s=0.0, cpu_s=0.0,
+                         consultas=0, sql_relogio_s=0.0,
+                         sql_cpu_s=0.0)
+        self.pilha = []
+        self.inicio = None
+        self.janela = None
+        self.espelhos = 0
+
+    def retomar(self):
+        self.inicio = relogios()
+
+    def pausar(self):
+        adicionar_tempo(self.d, "", self.inicio)
+        self.inicio = None
+
+
+@contextmanager
+def usar(m):
+    anterior = CTX["medida"]
+    if anterior is not None:
+        anterior.pausar()
+
+    CTX["medida"] = m
+    if m is not None:
+        m.retomar()
+
+    try:
+        yield
+    finally:
+        if m is not None:
+            m.pausar()
+        CTX["medida"] = anterior
+        if anterior is not None:
+            anterior.retomar()
+
+
+@contextmanager
+def fase(nome):
+    m = CTX["medida"]
+    if m is None:
+        yield
+        return
+
+    antes = relogios()
+    m.pilha.append(nome)
+    m.d[nome + ".chamadas"] += 1
+    try:
+        yield
+    finally:
+        m.pilha.pop()
+        adicionar_tempo(m.d, nome + ".", antes)
+
+
+def consulta(execute, sql, params, many, context):
+    m = CTX["medida"]
+    if m is None:
+        return execute(sql, params, many, context)
+
+    antes = relogios()
+    try:
+        return execute(sql, params, many, context)
+    finally:
+        parede, cpu = relogios()
+        for prefixo in ("", *(x + "." for x in m.pilha)):
+            m.d[prefixo + "consultas"] += 1
+            m.d[prefixo + "sql_relogio_s"] += parede - antes[0]
+            m.d[prefixo + "sql_cpu_s"] += cpu - antes[1]
+
+
+def log_seguro(logger, registro):
+    # Molde x_3. Nesta volta todo ERROR ou WARNING com excecao
+    # invalida a medida. Nunca emitir mensagem ou argumentos brutos.
+    if (registro.levelno >= logging.ERROR
+            or (registro.levelno >= logging.WARNING
+                and registro.exc_info)):
+        raise Falha("log " + registro.name + "." + registro.funcName)
+
+
+@contextmanager
+def vigiar_except_amplo(raiz_app):
+    # Complementa app/core/observ.py:60-91 nos except amplos
+    # silenciosos, inclusive app/ponto/services/espelho.py:469
+    # e app/ponto/motor_calculo_v2.py:1928.
+    # Python 3.13, app/Dockerfile:1.
+    mon = sys.monitoring
+    ev = mon.events
+    ferramenta = next((n for n in (4, 3, 5, 2, 1, 0)
+                       if mon.get_tool(n) is None), None)
+    if ferramenta is None:
+        raise Falha("monitoramento de excecoes indisponivel")
+
+    @cache
+    def mapa(arquivo):
+        caminho = os.path.realpath(arquivo)
+        if not caminho.startswith(raiz_app + os.sep):
+            return {}
+
+        try:
+            with tokenize.open(caminho) as f:
+                arvore = ast.parse(f.read(), filename=caminho)
+        except Exception:
+            raise Falha("monitoramento fonte da aplicacao") from None
+
+        linhas = {}
+        for no in ast.walk(arvore):
+            if not isinstance(no, ast.ExceptHandler):
+                continue
+            tipos = (no.type.elts if isinstance(no.type, ast.Tuple)
+                     else [no.type])
+            amplo = any(
+                t is None
+                or (isinstance(t, ast.Name)
+                    and t.id in ("Exception", "BaseException"))
+                or (isinstance(t, ast.Attribute)
+                    and t.attr in ("Exception", "BaseException"))
+                for t in tipos
+            )
+            if amplo:
+                linhas[no.body[0].lineno] = no.lineno
+        return linhas
+
+    def iniciar(code, offset):
+        linhas = mapa(code.co_filename)
+        if linhas and any(n in linhas for _, _, n in code.co_lines()):
+            mon.set_local_events(ferramenta, code, ev.LINE)
+        return mon.DISABLE
+
+    def linha(code, numero):
+        linhas = mapa(code.co_filename)
+        if numero not in linhas:
+            return mon.DISABLE
+        arquivo = os.path.relpath(code.co_filename, raiz_app)
+        raise Falha("except amplo app/%s:%s %s" %
+                    (arquivo, linhas[numero], code.co_qualname))
+
+    mon.use_tool_id(ferramenta, "sonda_leitura")
+    try:
+        mon.register_callback(ferramenta, ev.PY_START, iniciar)
+        mon.register_callback(ferramenta, ev.LINE, linha)
+        mon.set_events(ferramenta, ev.PY_START)
+        yield
+    finally:
+        mon.set_events(ferramenta, 0)
+        mon.register_callback(ferramenta, ev.PY_START, None)
+        mon.register_callback(ferramenta, ev.LINE, None)
+        mon.free_tool_id(ferramenta)
+
+
+# Instrumentacao por expressoes, no molde x_3.
+# Toda troca de corpo permanece no processo Python.
+
+def forma(no):
+    return ast.dump(no, include_attributes=False)
+
+
+def stmt(s):
+    return ast.parse(s).body[0]
+
+
+def expr(s):
+    return ast.parse(s, mode="eval").body
+
+
+def unico(candidatos, lugar):
+    if len(candidatos) != 1:
+        raise Falha("ancora %s ocorrencias=%d" %
+                    (lugar, len(candidatos)))
+    return candidatos[0]
+
+
+def achar_stmt(raiz, s):
+    return unico([n for n in ast.walk(raiz)
+                  if forma(n) == forma(stmt(s))], s)
+
+
+def achar_laco(raiz, s):
+    return unico([n for n in ast.walk(raiz)
+                  if isinstance(n, ast.For)
+                  and forma(n.iter) == forma(expr(s))], s)
+
+
+def novo_stmt(s, ref):
+    no = stmt(s)
+    ast.increment_lineno(no, ref.lineno - 1)
+    return no
+
+
+def chamada(nome, args, ref):
+    return ast.copy_location(
+        ast.Call(func=ast.Name(id=nome, ctx=ast.Load()),
+                 args=args, keywords=[]), ref)
+
+
+def com_contexto(s, corpo):
+    no = novo_stmt("with " + s + ":\n    pass", corpo[0])
+    no.body = corpo
+    return no
+
+
+def fase_inteira(raiz, nome):
+    i = 1 if ast.get_docstring(raiz) is not None else 0
+    raiz.body[i:] = [
+        com_contexto("_sonda_fase(%r)" % nome, raiz.body[i:])
+    ]
+
+
+def editar(fn, alterar, simbolos):
+    linhas, inicio = inspect.getsourcelines(fn)
+    arvore = ast.parse(textwrap.dedent("".join(linhas)))
+    raiz = arvore.body[0]
+    arquivo = inspect.getsourcefile(fn)
+
+    def ancora(no, lugar):
+        emitir(tipo="ANCORA", lugar=lugar,
+               arquivo="app/" + arquivo.split("/app/")[-1],
+               linha=inicio + no.lineno - 1,
+               funcao=fn.__qualname__)
+
+    alterar(raiz, ancora)
+
+    # Preserva o objeto funcao, defaults e anotacoes originais.
+    raiz.decorator_list = []
+    raiz.returns = None
+    raiz.args.defaults = []
+    raiz.args.kw_defaults = [None] * len(raiz.args.kwonlyargs)
+
+    for arg in ast.walk(raiz.args):
+        if isinstance(arg, ast.arg):
+            arg.annotation = None
+
+    ast.fix_missing_locations(arvore)
+    ast.increment_lineno(arvore, inicio - 1)
+    gs = fn.__globals__
+    gs.update(simbolos)
+    ns = {}
+    exec(compile(arvore, arquivo, "exec"), gs, ns)
+
+    codigo = ns[fn.__name__].__code__
+    if codigo.co_freevars != fn.__code__.co_freevars:
+        raise Falha("closure " + fn.__qualname__)
+    fn.__code__ = codigo
+
+
+def limitar(original, colaborador, hoje, ini, fim, agora, periodo_exato):
+    g = CTX["grupo"]
+    m = CTX["medida"]
+    v = CTX["variante"]
+
+    esperado_hoje = g["fim"] if g["comando"] == HE else CTX["hoje"]
+
+    if (m is None or m.janela is not None or periodo_exato
+            or colaborador.pk != CTX["cid"]
+            or (ini, fim) != (g["ini"], g["fim"])
+            or hoje != esperado_hoje or agora != CTX["agora"]):
+        raise Falha("espelho_do_colab argumentos ou ocorrencias")
+
+    if v in ("A", "A2"):
+        limites = original
+    elif v == "B1":
+        limites = (ini, original[1])
+    elif v == "B2":
+        limites = (ini, min(original[1], fim))
+    else:
+        raise Falha("variante desconhecida")
+
+    m.janela = (limites[0], limites[1], hoje)
+    return limites
+
+
+def verificar_espelho(esp):
+    m = CTX["medida"]
+    if m is None or m.janela is None:
+        raise Falha("espelho_do_colab sem ancora de janela")
+
+    if (not isinstance(esp, dict)
+            or esp.get("resultado") is None
+            or not isinstance(esp.get("dias"), list)
+            or (esp.get("data_ini"), esp.get("data_fim"))
+                != m.janela[:2]):
+        raise Falha("espelho_do_colab sem resultado")
+
+    if not hasattr(esp["resultado"], "dias_cadastro_x_realidade"):
+        raise Falha("resultado.dias_cadastro_x_realidade ausente")
+
+    m.espelhos += 1
+    return esp
+
+
+def alterar_espelho(raiz, ancora):
+    # app/ponto/services/espelho.py:1307
+    no = achar_stmt(
+        raiz,
+        "vis_ini, vis_fim = min(piso_visual(colaborador, hoje), apur_ini), hoje"
+    )
+    ancora(no, "limites_visuais")
+
+    argumentos = [no.value]
+    for s in ("colaborador", "hoje", "apur_ini", "apur_fim",
+              "agora", "periodo_exato"):
+        arg = expr(s)
+        ast.increment_lineno(arg, no.lineno - 1)
+        argumentos.append(arg)
+
+    # Avalia a expressao A inclusive em B.
+    no.value = chamada("_sonda_limitar", argumentos, no.value)
+
+    retorno = unico([n for n in raiz.body
+                     if isinstance(n, ast.Return)], "retorno espelho")
+    ancora(retorno, "resultado_espelho")
+    retorno.value = chamada("_sonda_verificar_espelho",
+                            [retorno.value], retorno.value)
+
+    # app/ponto/services/espelho.py:1376-1379
+    folha = achar_stmt(raiz, """
+_folha_manda(
+    colaborador, apur_ini, apur_fim, resumo, agora=agora,
+    hoje=hoje if periodo_exato or lavratura_parcial else None,
+    lavratura_parcial=lavratura_parcial,
+    totais_aplicados=totais_da_folha)
+""")
+    ancora(folha, "folha_manda")
+    raiz.body[raiz.body.index(folha)] = com_contexto(
+        "_sonda_fase('folha_manda')", [folha])
+    fase_inteira(raiz, "espelho")
+
+
+def alterar_autoridade(raiz, ancora):
+    # app/ponto/services/espelho.py:1081-1082
+    no = achar_stmt(
+        raiz, "batidas = list(batidas_apuraveis(colaborador, _lo, _hi))")
+    ancora(no, "carga_batidas_janela")
+    raiz.body[raiz.body.index(no)] = com_contexto(
+        "_sonda_fase('carga_batidas_janela')", [no])
+    fase_inteira(raiz, "autoridade")
+
+
+def alterar_juiz(raiz, ancora):
+    # app/ponto/turnos.py:3171-3179
+    no = unico([n for n in ast.walk(raiz)
+                if isinstance(n, ast.If)
+                and forma(n.test) == forma(expr("historicos is None"))],
+               "carga do historico")
+    laco = achar_laco(
+        no, "apuraveis.order_by('colaborador_id', 'timestamp', 'pk')")
+    ancora(laco, "carga_batidas_historico")
+    no.body = [com_contexto(
+        "_sonda_fase('carga_batidas_historico')", no.body)]
+    fase_inteira(raiz, "juiz_historico")
+
+
+def identificar(pessoa):
+    return pessoa if isinstance(pessoa, int) else pessoa.pk
+
+
+def universo_real(pessoas):
+    g = CTX["grupo"]
+    if g is None or g["universo"] is not None:
+        raise Falha("universo real ocorrencias")
+
+    ids = [identificar(p) for p in pessoas]
+    if len(ids) != len(set(ids)):
+        raise Falha("universo real duplicado")
+
+    g["universo"] = ids
+    with usar(None):
+        emitir(tipo="PROGRESSO", comando=g["comando"],
+               empresa=g["empresa"], inicio=str(g["ini"]),
+               fim=str(g["fim"]), universo=len(ids))
+
+    return pessoas
+
+
+def entregar(resultado):
+    if CTX["resultado"] is not AUSENTE:
+        raise Falha("resultado duplicado")
+    CTX["resultado"] = resultado
+
+
+def recuperar_A():
+    r = CTX.pop("A_pronto", AUSENTE)
+    if r is AUSENTE:
+        raise Falha("resultado A ausente")
+    return r
+
+
+def comparavel(comando, r, controle=False):
+    if comando == HE:
+        # None e a resposta legitima de _linha_do_colaborador
+        # quando nao existem pontas, HE:111-117.
+        return {"linha": AUSENTE if r is None else r}
+
+    itens, rep, fora = r
+    # Contador de cxr_na_lista.py:127, sobre os itens reais.
+    d = {"itens": itens,
+         "sem_dia": sum(1 for x in itens if x["data"] is None),
+         "repetidos_do_motor": rep}
+
+    if controle:
+        d["fora_da_competencia"] = fora
+    return d
+
+
+CAMPOS_TEXTO = {
+    "data", "competencia", "estado", "hora", "marco", "sentido",
+    "causa", "real", "cadastrado", "entrada_real",
+    "entrada_cadastrada", "saida_real", "saida_cadastrada", "dono",
+    "minutos", "minutos_fora", "delta_entrada_min", "delta_saida_min",
+}
+
+
+def valor_seguro(campo, valor):
+    if valor is AUSENTE:
+        return {"ausente": True}
+    if campo in ("nome", "cpf"):
+        return "[suprimido]"
+    if campo == "colab" and isinstance(valor, int):
+        return col(valor)
+    if valor is None or isinstance(valor, (int, float, bool)):
+        return valor
+    if isinstance(valor, str) and campo in CAMPOS_TEXTO:
+        return valor
+    if isinstance(valor, (dict, list)) and not valor:
+        return valor
+    return {"tipo": type(valor).__name__, "valor": "[suprimido]"}
+
+
+def diferencas(a, b, caminho=(), dia_a=None, dia_b=None):
+    # Preserva ordem e multiplicidade das listas reais.
+    if isinstance(a, dict):
+        dia_a = a.get("data", dia_a)
+    if isinstance(b, dict):
+        dia_b = b.get("data", dia_b)
+
+    if (a is AUSENTE or isinstance(a, dict)) and (
+            b is AUSENTE or isinstance(b, dict)):
+        da = {} if a is AUSENTE else a
+        db = {} if b is AUSENTE else b
+        chaves = sorted(set(da) | set(db))
+        if chaves:
+            for k in chaves:
+                yield from diferencas(
+                    da.get(k, AUSENTE), db.get(k, AUSENTE),
+                    caminho + (k,), dia_a, dia_b)
+            return
+
+    if (a is AUSENTE or isinstance(a, list)) and (
+            b is AUSENTE or isinstance(b, list)):
+        la = [] if a is AUSENTE else a
+        lb = [] if b is AUSENTE else b
+        if la or lb:
+            for i in range(max(len(la), len(lb))):
+                yield from diferencas(
+                    la[i] if i < len(la) else AUSENTE,
+                    lb[i] if i < len(lb) else AUSENTE,
+                    caminho + (str(i),), dia_a, dia_b)
+            return
+
+    if a is b or (type(a) is type(b) and a == b):
+        return
+
+    campo = caminho[-1] if caminho else ""
+    yield dict(campo=".".join(caminho),
+               dia_A=dia_a, dia_B=dia_b,
+               A=valor_seguro(campo, a),
+               B=valor_seguro(campo, b))
+
+
+def comparar(g, cid, variante, a, b):
+    controle = variante == "A2"
+    iguais = True
+    for diff in diferencas(
+            comparavel(g["comando"], a, controle),
+            comparavel(g["comando"], b, controle)):
+        iguais = False
+        emitir(tipo="DIFERENCA", comando=g["comando"],
+               empresa=g["empresa"], inicio=str(g["ini"]),
+               fim=str(g["fim"]), pessoa=col(cid),
+               variante=variante, **diff)
+    return iguais
+
+
+def variantes(pessoa):
+    from core import observ
+
+    g = CTX["grupo"]
+    comando = g["comando"]
+    cid = identificar(pessoa)
+    resultados, medidas = {}, {}
+
+    # Suspende a preparacao comum durante a instrumentacao,
+    # comparacoes, copias e saida da sonda.
+    with usar(None):
+        if cid in g["vistos"]:
+            raise Falha(comando + " pessoa repetida")
+
+        ordem = list(ORDENS[ORDINAL[comando] % len(ORDENS)])
+        ORDINAL[comando] += 1
+
+        controle = (cid not in CONTROLES[comando]
+                    and len(CONTROLES[comando]) < 40)
+        if controle:
+            ordem.append("A2")
+
+        for v in ordem:
+            # HE recebe um objeto novo a cada variante, com o mesmo
+            # estado inicial entregue pela consulta real.
+            objeto = (copy.deepcopy(pessoa)
+                      if comando == HE else pessoa)
+
+            m = Medida()
+            CTX.update(variante=v, cid=cid, resultado=AUSENTE)
+            antes = observ.engolidos()["por_operacao"]
+
+            try:
+                with usar(m):
+                    yield objeto
+            except Falha
+
+[truncado em 20000 de 38151 caracteres]
 
 ## 23/12 01:50 · sessao fdda6c56c2bb · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1267,99 +1884,4 @@ Morte dos seis mutantes [nao verificado].
 
 Construção entregue para certificação pelo Code e pelo opus verificador. O limite U3 de 300 minutos permanece declarado. Nenhuma operação sobre competência entregue foi executada.
 
-## 23/12 01:01 · sessao 85dd9a5d96a3 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o aval com vigencia apos o pouso_dois | onde: x_1_aval.txt:3 [nao verificado]
-
-As referências aos anexos usam a numeração das linhas dos textos transcritos, excluídos os cabeçalhos. Os arquivos originais em `logs/` estão [nao verificado].
-
-## 1. Vermelhos da conferência anterior
-
-Os quatro pontos foram respondidos.
-
-| Ponto | Trecho literal decisivo | Resultado |
-|---|---|---|
-| PARALELO, item (3) | “o passo de Codex do PRODUTO larga quando estiver pronto” (`x_1_aval.txt:3`) | Resolvido |
-| FATIA-B, item (1) e Proibido | “com bateria de host rodando ou na fila, nao larga” e “abrir Codex na VM com bateria de host rodando ou na fila”, ambas expressamente emendadas (`x_1_aval.txt:3`, `app/docs/CORTES.md:1329,1334`) | Resolvido |
-| Volta do meio | “a segunda rodada repete a volta inteira, nao so a bateria” (`x_1_aval.txt:4`) | Resolvido |
-| APROVA-DIFF por obra | “um recibo APROVA-DIFF por obra, do diff que entra no ar” (`x_1_aval.txt:5`, `bin/disjuntor.py:2655–2656`) | Resolvido |
-
-**Fila de citação.** A frase “na bateria de host nada larga na VM” coincide com o resumo de `app/docs/PROMPTS.md:4199`. O literal do PARALELO é “DURANTE UMA BATERIA DE HOST vale a REGRA DO TETO inteira: nada novo larga na VM, nem Codex”. A segunda determinação está corretamente identificada pelo V2: “O passo de Codex do PRODUTO fica escrito e pronto durante a bateria e larga no mesmo turno em que ela gravar o rc” (`x_2`, PARALELO, linha 4). A diferença de redação permite identificar inequivocamente a emenda (`x_1_aval.txt:3`).
-
-## 2. Filas do item (6)
-
-As três ambiguidades apontadas anteriormente foram resolvidas (`x_1_aval.txt:8`).
-
-- **Três primeiras baterias:** “as 3 primeiras baterias que TERMINAREM sob esta regra, pela hora do fim”.
-- **Três quedas recuperadas:** “Se 2 ou 3 delas cairam”. A definição de queda exige reprovação na primeira rodada e aprovação na segunda.
-- **Bateria já iniciada:** “a que ja estiver rodando termina pela regra com que largou”.
-
-As baterias que largarem depois do disparo voltam à REGRA DO TETO DE HOST desde a primeira rodada (`x_1_aval.txt:8`).
-
-## 3. Restrições remanescentes
-
-Na leitura da lei viva, não encontrei outra vedação geral à coexistência de Codex e bateria na primeira rodada, além das expressamente emendadas. Os seguintes cortes merecem distinção pelo alcance literal.
-
-- **ESMERIL-VOLTA-SOZINHA-V2:** “A VM fica so da ESMERIL enquanto a bateria de selos de host dela roda”. O registro específico está marcado “cumprido 18:09: bateria de host da a11 verde (143 selos), trava solta” (`app/docs/CORTES.md:909`).
-- **REGRA-DO-TETO-CB1B:** “Ate a bateria terminar: nao abrir nada novo na VM”. A restrição pertence à host_cb1b (`app/docs/CORTES.md:998`).
-- **TEMPO-NAO-PARA-O-CB1-V2:** “vale ate o pouso do cb1”. A cópia registra “cb1 no ar 03:26, condicao cumprida” (`app/docs/CORTES.md:1044`, `app/docs/RELATO.md:136`).
-- **FATIA-B:** permanece a condição específica “Larga so depois que as duas baterias de host de hoje (skill e ESMERIL p4) e os pousos encadeados delas terminarem”. A cópia registra p4 no ar às 22:55 e o contrato da fatia b já escrito. Essa condição particular está satisfeita no registro (`app/docs/CORTES.md:1329`, `app/docs/BACKLOG.md:3017`).
-- **QUEIMA-OPUS:** “ate 5 de uma vez, carga acima de 8 cai para 3”. Continua sendo limite aplicável ao despacho Opus (`app/docs/CORTES.md:1098`).
-
-**Fila de precisão.** O OMITI do V2 atribui ao REGRA-DO-TETO-CB1B vigência até o pouso do cb1. O seu prazo literal é o término da bateria (`x_1_aval.txt:14`, `app/docs/CORTES.md:998`).
-
-## 4. Compatibilidade das mudanças com a lei viva
-
-- **VOLTA DO MEIO.** O CLAUDE.md exige “vermelho volta ao construtor sem gastar verificador”. O V2 declara expressamente que “a primeira rodada que caiu dividindo a VM nao conta como volta da obra, mesmo quando o vermelho e comum” e exige repetir a volta inteira. O resultado definitivo continua sujeito ao rito da volta. A exceção é determinada por corte Ronald (`CLAUDE.md:150–155,213–215`, `x_1_aval.txt:4`).
-
-- **LACO-SUITE-1112-0820.** O gatilho exige “os mesmos testes falharem na suite inteira em duas voltas seguidas da mesma obra”. A reprovação da bateria encerra a volta antes do teste de impacto. A repetição autorizada preserva o gatilho para duas reprovações efetivas da suite inteira (`CLAUDE.md:217–221`, `bin/suite_impacto.py:302–306`, `bin/suite.sh:277`, `x_1_aval.txt:4`).
-
-- **UM RUN POR BANCO.** “UM run por vez no juliani_db_test - push conta como run”. O item (4) condiciona duas baterias simultâneas à demonstração de ausência de disputa por esse banco (`CLAUDE.md:146–149`, `app/docs/LEIS.md:103`, `x_1_aval.txt:6`).
-
-- **RAIAS E POUSO, item 4.** “UMA copia main + as duas, UMA suite, pousos em sequencia com o hash certificado”. A preferência do V2 cabe nesse rito. Permanecem o limite de 30 minutos, a separação por vermelho ou conflito e o pouso próprio de instrumento. A ordem específica a16c, fatia b, orquestrador está preservada expressamente (`.claude/skills/raias-e-pouso/SKILL.md:41–49`, `app/docs/LEIS.md:133`, `app/docs/CORTES.md:1331–1333`, `x_1_aval.txt:5`).
-
-- **CANARIO, item (1).** “LEITURA primeiro, no Codex” dos selos que usam banco, container, porta ou estado vivo da máquina. O V2 preserva expressamente essa leitura e elimina as três rodadas experimentais e sua tabela. A demonstração necessária para liberar duas baterias está [nao verificado] (`x_2`, CANARIO, linhas 2–4, `x_1_aval.txt:6–7`).
-
-- **Fecho da SELOS-LENTOS.** “todo selo de host em ate 200 s na VM vazia” continua sendo a meta de fechamento, com medição própria pela regra do teto (`x_1_aval.txt:9`, `x_2`, TXT, linha 9).
-
-Não identifiquei choque novo que impeça executar os itens (1), (2), (3) e (6). O texto integral do 0040 está [nao verificado]. A comparação anterior foi feita pelos achados de x_3.
-
-## LANCADOR
-
-**Executa parcialmente os itens (1), (2) e (6).**
-
-### Item (1)
-
-- **Confere o caminho principal.** `na_vez_dividida` retira a espera por carga e por sombra, preserva a trava e consulta `vigente` novamente antes da execução. `codex_pode` permite Codex durante a vigência, respeitando a reserva exclusiva (`x_4`, `bateria.sh:7–9,23,29–31,39`, `vm_so_minha.sh:10–11`).
-
-- **Defeito na espera pela regra antiga.** O retorno final de `codex_pode` verifica `pgrep` dos processos de bateria. Uma bateria apenas enfileirada pode passar despercebida, contrariando a vedação de fila onde ela ainda se aplica (`x_4`, `bateria.sh:39`, `app/docs/CORTES.md:1334`).
-
-### Item (2)
-
-- **Confere a repetição integral.** `rodada_exclusiva $V $W "$@"` recebe o mesmo comando de volta. O exemplo passa `bin/volta_intermediaria.sh` completo e só abre o verificador depois do resultado definitivo verde (`x_4`, `bateria.sh:34–37`, `volta_a16d/lanca.sh:22,28–31`).
-
-- **Defeito na identificação de compartilhamento.** `dividiu` aceita carga inicial igual ou superior a 5 mesmo quando a amostra informa ausência de compartilhamento. Pode classificar vermelho comum como queda compartilhada apenas pela carga (`x_4`, `bateria.sh:19,33`).
-
-- **Defeito na cobertura de vermelhos.** `vermelha` reconhece somente `SELOS HOST: test_...sh vermelho`. Existe, por exemplo, o retorno 1 com “SELOS HOST: zero selos executados”. Esse vermelho fica fora da repetição, mesmo havendo compartilhamento (`x_4`, `bateria.sh:18,32`, `bin/suite_impacto_host.sh:78–79`).
-
-- **Exclusividade incompleta.** `vazia` verifica Codex, sombra, sonda e deploy, além da carga. A reserva depende de os despachos consultarem `codex_pode`. A garantia de exclusividade contra todos os demais lançadores da VM está [nao verificado] (`x_4`, `bateria.sh:10,12,22,36,39`). [nao verificado]
-
-- **Segundo vermelho.** O lançador devolve o rc e o exemplo encerra a volta sem abrir verificador. O registro de `PAREI !` com os números exigidos pelo item (2) está [nao verificado] (`x_4`, `bateria.sh:37`, `volta_a16d/lanca.sh:10,28`).
-
-### Item (6)
-
-- **Confere o limiar.** `linhas.sort(key=lambda x: x[0]); tres = linhas[:3]` e `sum(x[2] == 'caiu' for x in tres) >= 2` implementam a seleção de três registros e o limiar de duas ou três quedas recuperadas (`x_4`, `conta.py:17–21`).
-
-- **Defeito na ordenação pelo fim real da bateria.** A amostra é fechada depois do retorno do comando completo da volta. Uma bateria já terminada pode ficar fora da contagem enquanto o restante da volta corre. Além disso, `fim` pode usar o mtime de `r.rc` ou de `medida_1.txt`. A seleção das três primeiras pela hora efetiva de término da bateria fica comprometida (`x_4`, `bateria.sh:30`, `conta.py:9–16`).
-
-- **Defeito na preservação das baterias em curso.** A repetição de uma bateria já iniciada segue o caminho autorizado. Entretanto, `codex_pode` consulta a vigência global a cada despacho. Após o disparo do item (6), pode impedir novas chamadas Codex durante a primeira rodada compartilhada de uma bateria que já havia largado pelo V2 (`x_4`, `bateria.sh:30–37,39`, `x_1_aval.txt:8`).
-
-- **Relato e aviso.** `conta.py` imprime a tabela no stdout e `vigente` descarta essa saída. A publicação da tabela no chat, a linha por bateria no RELATO e o aviso da reversão estão [nao verificado] (`x_4`, `conta.py:19–21`, `bateria.sh:9`). O conteúdo de `amostra.py`, inclusive a correção da medida do selo mais lento contra o teto, também está [nao verificado].
-
-## Veredito
-
-**VERDE para o aval CODEX-COM-BATERIA-V2-2312-0100.** Os quatro vermelhos anteriores e as três ambiguidades do item (6) foram respondidos. Os defeitos encontrados no lançador ficam na seção própria (`x_1_aval.txt:3–8`). [nao verificado]
-
-A efetiva entrada no ar do pouso_dois está [nao verificado]. O registro disponível informa sua montagem condicionada à aprovação do laudo, à bateria verde e à autorização da sessão (`app/docs/RELATO.md:1174`).
-
-_6603 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6604 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

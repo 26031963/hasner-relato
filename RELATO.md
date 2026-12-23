@@ -1264,6 +1264,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 01:51 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D4b/r.rc (01:50 rc=0): causa D REPROVADA, bloqueia 4, fila 5. (1) na troca de noturno para diurno, o par de 300 min do vinculo novo some, e a perda tem caminho pelas portas de producao (pessoas: o diff_D4 conta); (2) marcas e juiz ainda lidos em momentos diferentes na folha e no espelho; (3) a passada O85 passou a ver uma janela menor; (4) suite vermelha. A cura de poucas linhas (celula da vespera so do mesmo vinculo) devolve os 300 min nesse sentido e perde 300 no outro: dois testes existentes provam
 - 01:51 DECIDIDO PELO AVAL DIA-CAUSA-D-ULTIMA-VOLTA-2312-0020 item (3): a causa D ENCERRA com a divida registrada, sem outra volta; nenhum pedaco esta limpo para entrar. Divida J segue em 28 lugares, 3 deles da D; em producao nada mudou. O diff_D4 roda na sombra depois do ensaio e da o numero de pessoas e minutos que volta ao Ronald. A causa E segue sobre a main
 - 01:51 colhido CRON-NAO-CABE-SOMBRA-155-MIN logs/avais/ENSAIO-DA-SOMBRA-ABRIR-OU-NAO-2312-0146/r.rc (01:50 rc=2): conferencia VERDE para abrir e medir; o rc=2 foi so do recibo, e ele segue SEM recibo: a minha pergunta nao citava o nome do aval na 1a linha. A volta 1 nao abre construtor e nao precisa dele; a volta 2, se houver, comeca por reconferencia com o nome na pergunta. Para a volta 2, se houver: as duas lavras passam por espelho.py, que a DIA esta mudando; cura que mexa nele e fatia da DIA, pela ENTRADA-DE-OBRA (4)
+- 01:56 (23/12) DESPACHO RETOMA-VAGA (aval das 01:52, o 4o de 23/12) e retomada do clear_auto (nenhum PAREI ! CLEAR sem resposta no topo). O ultimo construtor Codex tinha fechado 01:49, 3 min antes. DIA-DA-BATIDA-JUIZ-UNICO causa G construtor_G1 -> Codex construtor, vaga 1, desde 01:53:40 | DIA-FILA-ABANDONO-COMPETENCIA ab4 juncao e inteira -> pistas, armadas atras do pouso_dois | BECO-FATIA-3-EXPORT-FORA sonda das comps 11 e 12 -> Codex censo | sondas da causa B e do ensaio -> Codex censo, em voo | comboio: SELOS-LENTOS espera o ensaio da sombra; ESMERIL, PISTA-PESO e PIRAMIDE em cadeia atras
+PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa G -> vaga 1
+- 01:56 (23/12) DECISAO TECNICA (PARADA 5): a causa G abre agora, sem esperar o pouso da E. A ordem do aval e um construtor por vez e o construtor da E fechou 01:49; as duas so dividem a catraca e um duble de teste, que a juncao resolve
+PUXA ORDEM-CADASTRO-CELULA -> DIA-DA-BATIDA-JUIZ-UNICO causa E e DIA-FILA-ABANDONO-COMPETENCIA: dividem fechamento.py e marcar_abandono_provisorio.py. Brief oc1 pronto
+PUXA ABSOLVIDA-PELA-FOLGA -> DIA-DA-BATIDA-JUIZ-UNICO causa H: dividem disputa_emissao.py, e o aval DIA-POR-CAUSA-V3 manda um construtor por vez (G, F, H, C)
+PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: dividem fechamento.py. A-TELA-PARTE-2, FOLGA-TRABALHADA-RESOLVE, ATA-X-TURNO-PAUSA e BUG-ORFAO-COM-PAR medem de novo no dia em que a DIA soltar cada uma (NOTURNO-CONTADOR item 5). Vaga 2 de construtor fica livre sem obra pronta
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
@@ -17892,6 +17898,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 01:54:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9b272f4594 (1054 car., na trilha privada)
 
 **23/12 01:38:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9cb91e10f4 (4797 car., na trilha privada)
 
