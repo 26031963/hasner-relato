@@ -1,4 +1,4 @@
-# AVAIS NA MESA — 13
+# AVAIS NA MESA — 14
 
 > Gerado por `bin/gerar_avais.py` a partir de `app/docs/PENDENTES_RONALD.json`.
 > **So itens ABERTOS.** Item respondido SOME daqui na proxima geracao -- a historia dele fica
@@ -19,10 +19,11 @@
 | 11 | `SMOKE-TELA-DO-COLAB-NAVEGADOR-V2` | **smoke** | 2026-12-22T20:02 | 7 envios do testador, 7 gravacoes, um por envio; nenhum reenvio sozinho (confirmado por ele 23:54). Suite inteira do pouso: 21.468 testes, 0 vermelhos. | `passos 1 a 3 da tela do colaborador OK   OU   FALHOU no passo <n>: <o que apareceu>` |
 | 12 | `TELA-DO-COLAB-V2-ULTIMA-VOLTA` | **ok-desenho** | 2026-12-22T23:44 | Em 8 dias (15 a 22/12), 914 envios de 140 pessoas; 0 com rastro de recarregar a pagina de erro. Quem fecha e desiste nao deixa rastro. | `aval Ronald: TELA-DO-COLAB-V2-ULTIMA-VOLTA: opcao (a)   OU   opcao (b)` |
 | 13 | `PREVIEW-CONSTROI-OU-NAO` | **ok-desenho** | 2026-12-22T23:53 | 600 oferecidas, 51 recusadas, igual antes e depois da O121. Nas comps 11, 12 e 01 a cura evitaria 12 recusas de 4 pessoas (2.507 min); na 09, ja entregue, 28 de 8 pessoas. | `aval Ronald: PREVIEW-CONSTROI-OU-NAO: opcao (b)   OU   opcao (a)` |
+| 14 | `DIA-CAUSA-D-ULTIMA-VOLTA` | **ok-desenho** | 2026-12-23T00:01 | O defeito do espelho ja existe em producao: 468 min mostrados duas vezes no caso de teste; a folha mensal conta uma vez so. A correcao ensaiada e de uma linha, com 261 testes verdes. Quantas pessoas: ainda nao medido. | `aval Ronald: DIA-CAUSA-D-ULTIMA-VOLTA: opcao (a)   OU   opcao (b)` |
 
 ---
 
-Total no JSON: **280** · aberto **13** · respondido **107** · sem-motivo **160**.
+Total no JSON: **281** · aberto **14** · respondido **107** · sem-motivo **160**.
 
 > `sem-motivo` nao e "resolvido": e *"ninguem julgou este item"*. A ordem de 18:4x proibe
 > triar os 163 antigos, entao eles ficam ai, nomeados, em vez de serem chutados para um lado.
