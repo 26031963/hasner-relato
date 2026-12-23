@@ -1,7 +1,651 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:25** · publicado em **23/12/2026 08:25** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:30** · publicado em **23/12/2026 08:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:30 · sessao 08fc0562432b · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code roda o controle de 31 módulos, Ruff e mutantes | onde: app/core/tests/test_selo_performance.py:568
+
+### Acertos
+
+- **D-1:** `precedencia.py` está byte a byte igual a `8c1318dc6`. O calendário deixou de fornecer `folgas_lancadas`. (`app/ponto/precedencia.py:333`, `app/colaboradores/services/calendario.py:754`)
+- **D-2:** a segunda foto mensal é lida pela autoridade do espelho, chamada uma vez por abertura, fora dos candidatos. Sua assinatura não recebe a carga. O teste exige `(2, 2)` para 1, 5 e 31 candidatos, preservando os tetos de consultas dentro dos ensaios. (`app/ponto/services/espelho.py:396`, `app/ponto/services/espelho.py:1031`, `app/ponto/services/espelho.py:1128`, `app/core/tests/test_selo_performance.py:568`)
+- **D-3:** o dublê ganhou os três métodos consumidos pelo calendário. As asserções permanecem intactas. (`app/ponto/tests/test_resolver_f1a_grade.py:176`)
+- **D-4:** a inserção atualiza as células existentes em caso de conflito. A asserção de 420 minutos permanece. (`app/ponto/tests/test_veredito_view.py:669`, `app/ponto/tests/test_veredito_view.py:687`)
+
+### Verificação
+
+- 44 testes sem banco passaram em `app/ponto/tests/test_resolver_f1a.py:62`.
+- Sintaxe dos cinco arquivos alterados e `git diff --check` passaram.
+- Os seis testes de apresentação encontraram `ModuleNotFoundError: django.template`. (`app/ponto/tests/test_resolver_f1a_grade.py:25`)
+- Controle de 408 testes, Ruff, mutantes e abertura de col926 abaixo de 3 s: [nao verificado]. [nao verificado]
+
+### Mutantes
+
+As definições de M1 a M6 da entrega anterior não constam dos anexos. Aplicabilidade individual: [nao verificado].
+
+Seguem patches independentes para os pontos alcançados pelo acerto.
+
+**Retorno do parâmetro proibido.** RED esperado no selo de assinatura (`app/ponto/tests/test_grade_folga_juiz_sitios.py:182`).
+
+```diff
+--- a/app/ponto/precedencia.py
++++ b/app/ponto/precedencia.py
+@@ -331,7 +331,7 @@
+ 
+ 
+ def fatos_do_periodo(colab, data_ini, data_fim, *, feriados=None, vinculos=None, folgas_foto=None,
+-                     celulas_geradoras=None, diagnosticar=False):
++                     celulas_geradoras=None, diagnosticar=False, folgas_lancadas=None):
+     """A MESMA lei de `fatos_do_dia`, para a janela inteira. -> {data: fatos}
+ 
+     `diagnosticar=True` conserva a janela para apresentacao: um dia recusado
+```
+
+**Remoção do reúso da foto mensal.** RED esperado por crescimento das leituras (`app/core/tests/test_selo_performance.py:568`).
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -3418,10 +3418,8 @@
+ 
+     def folgas_foto(self, colab):
+         from escala.alimentacao import folgas_do_periodo
+-        if colab.pk not in self._folgas_foto:
+-            self._folgas_foto[colab.pk] = folgas_do_periodo(
+-                [e.pk for e in self.vinculos_de(colab.pk)], self.ini - datetime.timedelta(days=1), self.fim)
+-        return self._folgas_foto[colab.pk]
++        return folgas_do_periodo(
++            [e.pk for e in self.vinculos_de(colab.pk)], self.ini - datetime.timedelta(days=1), self.fim)
+ 
+     def folgas_lancadas(self, colab):
+         from ponto.precedencia import folgas_lancadas_do_periodo
+```
+
+**Remoção do reúso das folgas lançadas.** RED esperado pelo mesmo controle de custo constante (`app/core/tests/test_selo_performance.py:568`).
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -3425,9 +3425,7 @@
+ 
+     def folgas_lancadas(self, colab):
+         from ponto.precedencia import folgas_lancadas_do_periodo
+-        if colab.pk not in self._folgas_lancadas:
+-            self._folgas_lancadas[colab.pk] = folgas_lancadas_do_periodo(colab, self.ini, self.fim)
+-        return self._folgas_lancadas[colab.pk]
++        return folgas_lancadas_do_periodo(colab, self.ini, self.fim)
+ 
+     def cobertura_folha(self, colab):
+         if colab.pk not in self._ausencias_folha:
+```
+
+**Retorno da consulta da reserva intermitente por candidato.** RED esperado pela consulta de `CelulaDia` (`app/ponto/tests/test_veredito_view.py:688`).
+
+```diff
+--- a/app/escala/utils.py
++++ b/app/escala/utils.py
+@@ -1632,9 +1632,7 @@
+         _inicio_reserva = min(_pre_ini, _d_min_locs) - datetime.timedelta(days=1)
+         _pad_reserva, _ = _janela_com_pad(_inicio_reserva, ref)
+         _fim_reserva = _pad_ini - datetime.timedelta(days=1)
+-        _cels_gr.update(celulas_do_periodo([colab.id], _pad_reserva, _fim_reserva)
+-                        if not getattr(carga, '_ensaio', False)
+-                        else carga.celulas_de(colab.id, _pad_reserva, _fim_reserva))
++        _cels_gr.update(celulas_do_periodo([colab.id], _pad_reserva, _fim_reserva))
+ 
+     _turnos_pre = {}
+     for _t_pre in _parear({_dk: _c for (_cc, _dk), _c in _cels_gr.items()}, inicio=_inicio_reserva,
+```
+
+Motivo efetivo dos REDs e morte dos mutantes: [nao verificado].
+
+LEI-AKITA: origem=app/colaboradores/services/calendario.py:733, testemunha=app/ponto/turnos.py:3419, RED=app/core/tests/test_selo_performance.py:495, juizes novos=0, padrao=Identity Map.
+
+## 23/12 08:29 · sessao 315752cdcff8 · PAR-NAO-ADJACENTE · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda | onde: app/escala/utils.py:480
+
+```python
+from collections import Counter, defaultdict
+from contextlib import contextmanager
+from datetime import datetime, time, timedelta
+from types import SimpleNamespace
+from unittest.mock import patch
+import signal
+
+from django.db import transaction  # app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:16
+from django.utils import timezone  # app/ponto/turnos.py:39
+
+from escala.alimentacao import vinculo_do_dia  # app/escala/alimentacao.py:240
+from escala.utils import (
+    _papeis_do_turno,                 # app/escala/utils.py:450
+    montar_grade_prevista_periodo,   # app/escala/utils.py:2278
+)
+from folha.export import (
+    competencia_entregue,           # app/folha/export.py:670
+    grade_do_fechamento,            # app/folha/export.py:329
+)
+from ponto import turnos as pt
+from ponto.janelas import janela_fechamento  # app/ponto/janelas.py:66
+from ponto.models import DiaPago             # app/ponto/models.py:286
+from ponto.services.dia_pago import por_dia_da_grade  # app/ponto/services/dia_pago.py:386
+from ponto.services.fechamento import universo_da_competencia  # app/ponto/services/fechamento.py:511
+
+COMPS = [(m, 2026) for m in range(8, 13)] + [(1, 2027)]
+EMPRESAS = (1, 2, 3, 4)
+LOTE = 80
+UM_DIA = timedelta(days=1)
+AGORA = timezone.now()
+
+contas = {comp: Counter() for comp in COMPS}
+erros = Counter()
+realizado_original = pt.realizado_do_dia       # app/ponto/turnos.py:757
+intervalos_original = pt.intervalos_do_turno   # app/ponto/turnos.py:485
+
+
+class PrazoSonda(BaseException):
+    pass
+
+
+class SemObservacaoDoJuiz(Exception):
+    pass
+
+
+class ConvocacaoIndeterminada(Exception):
+    pass
+
+
+def prazo(signum, frame):
+    raise PrazoSonda()
+
+
+def comp_txt(comp):
+    return f"{comp[0]:02d}/{comp[1]}"
+
+
+def numero(valor):
+    return "NA" if valor is None else f"{valor:g}"
+
+
+def erro(comp, empresa, cid, etapa, exc):
+    tipo = type(exc).__name__
+    erros[etapa, tipo] += 1
+    contas[comp]["erros"] += 1
+    print("ERRO", comp_txt(comp), empresa,
+          f"col{cid:03d}" if cid is not None else "-",
+          etapa, tipo, flush=True)
+
+
+@contextmanager
+def leitura():
+    # Defesa adicional ao role leitor do envelope.
+    # bin/sonda_leitura.sh:10-16
+    # app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:205-229
+    with transaction.atomic():
+        try:
+            yield
+        finally:
+            transaction.set_rollback(True)
+
+
+def pares(turno):
+    # Leitores complementares das marcas do mesmo juiz.
+    # app/ponto/turnos.py:485-549
+    return set(intervalos_original(turno)) | set(pt.pausas_abaixo_do_piso(turno))
+
+
+def conflitos(conjunto):
+    return {
+        (s, e) for s, e in conjunto
+        if any(s < a < e < z or a < s < z < e
+               for a, z in conjunto)
+    }
+
+
+def aninhados(conjunto):
+    # LEI-PAR-ANINHADO: a externa absorve a interna.
+    # Preserva os conflitos segundo app/docs/PROMPTS.md:2003.
+    cruzados = conflitos(conjunto)
+    return {
+        (s, e) for s, e in conjunto - cruzados
+        if any(a <= s < e <= z and (a, z) != (s, e)
+               for a, z in conjunto - cruzados)
+    }
+
+
+def intervalos_regra(turno):
+    # O somatorio real desconta cada intervalo devolvido pelo leitor.
+    # Absorcao somente na avaliacao da regra, em memoria.
+    # app/ponto/turnos.py:739-742; app/docs/PROMPTS.md:2003
+    return [p for p in intervalos_original(turno)
+            if p not in aninhados(pares(turno))]
+
+
+def par_txt(turnos):
+    conjunto = {p for turno in turnos for p in pares(turno)}
+    return ",".join(
+        f"{timezone.localtime(s).isoformat()}>{timezone.localtime(e).isoformat()}"
+        for s, e in sorted(conjunto)
+    ) or "-"
+
+
+def peneira(turno, obs):
+    # Reproduz o criterio de x_3 sobre o consumidor REAL.
+    # app/escala/utils.py:450-487
+    locais = sorted(
+        (timezone.localtime(b.timestamp), b.tipo)
+        for b in turno.batidas
+    )
+    pos = {instante: i for i, (instante, _) in enumerate(locais)}
+
+    internos = {
+        (s, e) for s, e in pares(turno)
+        if s in pos and e in pos
+        and 0 < pos[s] < pos[e] < len(locais) - 1
+    }
+    if not internos:
+        return False
+
+    cruzados = conflitos(internos)
+    obs["pares_conflitantes"] += len(cruzados)
+    internos -= cruzados
+
+    papeis = _papeis_do_turno(turno, locais, [False] * len(locais))
+    if papeis is None:
+        obs["turnos_sem_papeis"] += 1
+        return False
+
+    publicados = defaultdict(dict) [nao verificado]
+    for indice, papel in papeis:
+        if isinstance(papel, tuple) and papel[0] == "par":
+            publicados[papel[1]][papel[2]] = locais[indice][0] [nao verificado]
+
+    pares_publicados = {
+        (p["S"], p["E"]) for p in publicados.values() [nao verificado]
+        if "S" in p and "E" in p
+    }
+
+    filtro = {(s, e) for s, e in internos if pos[e] - pos[s] > 1}
+    omitidos = internos - pares_publicados
+    obs["fp"] += len(filtro - omitidos)
+    obs["fn"] += len(omitidos - filtro)
+    obs["pares_omitidos"] += len(filtro & omitidos)
+    return bool(filtro & omitidos)
+
+
+def minuto_folha(linha):
+    # Exatamente a derivacao do realizado que alimenta FechamentoMensal
+    # e DiaPago, incluindo teto diario e SUPRIME.
+    # app/ponto/services/fechamento.py:1338-1342
+    # app/ponto/services/dia_pago.py:386-421
+    if linha is None or linha.get("tipo_dia") in (
+        "sem_celula", "indefinido"
+    ):
+        return None
+
+    _, _, real = por_dia_da_grade({"dias": [linha]})
+    return real.get(linha["data"], 0)
+
+
+def montar_hoje(colab, ini, fim, dias_achados):
+    observacoes = {}
+
+    def observar(colaborador, data, *args, **kwargs):
+        # Observador da chamada REAL posterior a realimentacao da ata.
+        # Os parametros de janela, intervalo livre e previsto sao os
+        # mesmos que a grade passou ao juiz. [nao verificado]
+        # app/escala/utils.py:2059-2078,2233-2246
+        resultado = realizado_original(colaborador, data, *args, **kwargs)
+        if data in dias_achados:
+            observacoes[data] = (
+                dict(kwargs),
+                [t for t in kwargs["turnos"] if t.data_turno == data],
+            )
+        return resultado
+
+    # Mesmo envelope do julgamento do cartorio. Chamamos somente
+    # o montador em memoria, uma vez por pessoa e competencia.
+    # app/ponto/services/cartorio.py:1378-1396
+    inicio = timezone.make_aware(datetime.combine(ini - UM_DIA, time.min))
+    limite = timezone.make_aware(
+        datetime.combine(fim + timedelta(days=3), time.min)
+    )
+    batidas = list(pt.batidas_apuraveis(
+        colab, inicio, limite - timedelta(microseconds=1)
+    ))  # app/ponto/turnos.py:2997
+
+    ref = fim + UM_DIA
+    with patch.object(pt, "realizado_do_dia", observar):
+        grade = montar_grade_prevista_periodo(
+            colab, batidas, dias=(fim - ini).days + 2,
+            ref=ref, agora=AGORA,
+        )
+
+    # O montador devolve dias em ordem decrescente, sem chave data.
+    # app/escala/utils.py:1949-1990; app/ponto/services/cartorio.py:1404-1406
+    linhas = {
+        ref - timedelta(days=i): dict(linha, data=ref - timedelta(days=i))
+        for i, linha in enumerate(grade["dias"])
+        if ini <= ref - timedelta(days=i) <= fim
+    }
+    return linhas, observacoes
+
+
+def regra_do_dia(colab, dia, turnos_dia, observacao, linha, carga):
+    argumentos, turnos_ata = observacao
+
+    # Conserva os turnos JA julgados na primeira passagem do censo.
+    # Assim realizado_do_dia nao consulta novamente a ata para parear.
+    # app/ponto/turnos.py:757-779
+    argumentos = dict(argumentos, turnos=turnos_dia)
+    with patch.object(pt, "intervalos_do_turno", intervalos_regra):
+        regra = realizado_original(colab, dia, **argumentos)
+
+    bruto_regra = regra.minutos
+    bruto_hoje = linha["minutos_realizados"]
+    if bruto_regra is None:
+        return None, bruto_hoje, None
+
+    referencia = dict(linha, minutos_realizados=bruto_regra)
+
+    # No intermitente convocado, o previsto deriva do realizado.
+    # Conservar um previsto produzido pelo minuto errado mascararia
+    # o efeito da omissao. app/escala/utils.py:2250-2258
+    esc = vinculo_do_dia(
+        colab.pk, dia, carga.vinculos_de(colab.pk),
+        celulas=carga.celulas_de(colab.pk, dia, dia),
+    )
+    if (esc and esc.tipo_escala
+            and esc.tipo_escala.tipo_ciclo == "intermitente"):
+        if linha["tipo_dia"] == "trabalho":
+            referencia["minutos_previstos"] = bruto_regra
+        elif linha["tipo_dia"] == "ausencia":
+            if bruto_hoje > 0 and linha["minutos_previstos"] == bruto_hoje:
+                referencia["minutos_previstos"] = bruto_regra
+            elif bruto_regra != bruto_hoje:
+                raise ConvocacaoIndeterminada()
+
+    return bruto_regra, bruto_hoje, minuto_folha(referencia)
+
+
+def medir_pessoa(comp, empresa, exportada, colab, ini, fim, achados, carga):
+    obs = contas[comp]
+    cid = colab.pk
+    mes, ano = comp
+    gravados = {}
+    vigentes = {}
+    linhas = {}
+    observacoes = {}
+
+    try:
+        with leitura():
+            # Campo diario gravado em MINUTOS, somente versao motor.
+            # app/ponto/models.py:316-329,345-356,391-392
+            gravados = dict(DiaPago.objects.filter(
+                colaborador_id=cid, mes=mes, ano=ano,
+                tipo=DiaPago.TIPO_DIA, versao="motor",
+                data__in=list(achados),
+            ).values_list("data", "minutos_realizados"))
+    except Exception as exc:
+        erro(comp, empresa, cid, "gravado", exc)
+
+    try:
+        with leitura():
+            linhas, observacoes = montar_hoje(colab, ini, fim, achados)
+            obs["apuracoes"] += 1
+    except Exception as exc:
+        erro(comp, empresa, cid, "apuracao", exc)
+
+    try:
+        with leitura():
+            # Leitura adicional do insumo que a folha tem HOJE no banco.
+            # Nao remonta a grade nem chama motor.
+            # app/folha/export.py:329-338
+            # app/escala/services/leitor_celula.py:494-559
+            g = grade_do_fechamento(SimpleNamespace(
+                colaborador=colab, mes=mes, ano=ano
+            ))
+            vigentes = {linha["data"]: linha for linha in g["dias"]}
+    except Exception as exc:
+        erro(comp, empresa, cid, "ata_vigente", exc)
+
+    for dia, turnos_dia in sorted(achados.items()):
+        min_regra = min_hoje = min_vigente = None
+        par_juiz = par_ata = "NA"
+        n_aninhado = None
+        min_gravado = gravados.get(dia)
+
+        try:
+            with leitura():
+                par_juiz = par_txt(turnos_dia)
+                n_aninhado = sum(len(aninhados(pares(t))) for t in turnos_dia)
+                obs["aninhados"] += n_aninhado
+
+                if dia not in observacoes or dia not in linhas:
+                    raise SemObservacaoDoJuiz()
+
+                par_ata = par_txt(observacoes[dia][1])
+                min_hoje = minuto_folha(linhas[dia])
+
+                bruto_regra, bruto_hoje, min_regra = regra_do_dia(
+                    colab, dia, turnos_dia, observacoes[dia],
+                    linhas[dia], carga,
+                )
+                if bruto_regra is not None:
+                    delta_bruto = bruto_hoje - bruto_regra
+                    obs["bruto_div_dias"] += int(delta_bruto != 0)
+                    obs["bruto_dif_min"] += delta_bruto
+                    obs["bruto_abs_min"] += abs(delta_bruto)
+
+                min_vigente = minuto_folha(vigentes.get(dia))
+
+        except Exception as exc:
+            erro(comp, empresa, cid, "dia", exc)
+
+        dif = None
+        if min_regra is not None and min_hoje is not None:
+            dif = min_hoje - min_regra
+            obs["comparados"] += 1
+            obs["div_dias"] += int(dif != 0)
+            obs["dif_min"] += dif
+            obs["abs_min"] += abs(dif)
+
+        if min_gravado is None:
+            obs["sem_gravado"] += 1
+
+        if min_regra is not None and min_vigente is not None:
+            delta = min_vigente - min_regra
+            obs["vigente_comparados"] += 1
+            obs["vigente_div_dias"] += int(delta != 0)
+            obs["vigente_dif_min"] += delta
+
+        if exportada is True:
+            obs["exportados_dias"] += 1
+            if min_regra is None or min_gravado is None:
+                obs["exportados_inconclusivos"] += 1
+            else:
+                delta = min_gravado - min_regra
+                obs["exportados_comparados"] += 1
+                obs["exportados_gravado_div"] += int(delta != 0)
+                obs["exportados_gravado_dif_min"] += delta
+                obs["exportados_gravado_abs_min"] += abs(delta)
+
+        print(
+            "DIA", comp_txt(comp),
+            "NA" if exportada is None else int(exportada),
+            empresa, f"col{cid:03d}", dia.isoformat(),
+            par_juiz, par_ata, numero(n_aninhado),
+            numero(min_regra), numero(min_hoje),
+            numero(min_gravado), numero(dif),
+            flush=True,
+        )
+        obs["emitidos"] += 1
+
+
+def medir_empresa(empresa):
+    contextos = {}
+    pessoas = {}
+
+    for comp in COMPS:
+        mes, ano = comp
+        try:
+            with leitura():
+                # Mesmo universo e corte da competencia que o escritor usa.
+                # app/ponto/services/fechamento.py:511-572
+                # app/ponto/janelas.py:66-69
+                ini, fim = janela_fechamento(mes, ano, empresa)
+                colabs = list(
+                    universo_da_competencia(mes, ano, empresa)
+                    .select_related("empresa").order_by("pk")
+                )
+            ids = {c.pk for c in colabs}
+            for colab in colabs:
+                pessoas[colab.pk] = colab
+            contas[comp]["universo"] += len(ids)
+            contas[comp]["empresas_lidas"] += 1
+        except Exception as exc:
+            erro(comp, empresa, None, "universo", exc)
+            continue
+
+        try:
+            with leitura():
+                # Juiz de existencia de TXT vigente entregue.
+                # app/folha/export.py:670-708
+                exportada = competencia_entregue(empresa, mes, ano)
+        except Exception as exc:
+            erro(comp, empresa, None, "exportada", exc)
+            exportada = None
+
+        contextos[comp] = (ini, fim, ids, exportada)
+
+    if not contextos or not pessoas:
+        return
+
+    # A carga julga o historico e depois recorta pela data_turno.
+    # Usar um envelope para as seis competencias evita repetir
+    # seis vezes a leitura da vida das mesmas pessoas.
+    # app/ponto/turnos.py:3154-3247,3318-3387
+    primeira = min(ctx[0] for ctx in contextos.values())
+    ultima = max(ctx[1] for ctx in contextos.values())
+    cids = sorted(pessoas)
+
+    for offset in range(0, len(cids), LOTE):
+        lote = cids[offset:offset + LOTE]
+        try:
+            with leitura():
+                carga = pt.CargaDaJanela(
+                    [pessoas[cid] for cid in lote], primeira, ultima
+                )  # app/ponto/turnos.py:3318
+                turnos_lote = {
+                    cid: carga.turnos(cid) for cid in lote
+                }  # app/ponto/turnos.py:3384
+        except Exception as exc:
+            for comp, (_, _, ids, _) in contextos.items():
+                faltaram = len(ids.intersection(lote))
+                if faltaram:
+                    contas[comp]["universo_sem_varrer"] += faltaram
+                    erro(comp, empresa, None, "carga_lote", exc)
+            continue
+
+        for cid in lote:
+            por_dia = defaultdict(list)
+            for turno in turnos_lote[cid]:
+                por_dia[turno.data_turno].append(turno)
+
+            for comp, (ini, fim, ids, exportada) in contextos.items():
+                if cid not in ids:
+                    continue
+
+                obs = contas[comp]
+                achados = {}
+                for dia, turnos_dia in por_dia.items():
+                    if not ini <= dia <= fim:
+                        continue
+
+                    for turno in turnos_dia:
+                        try:
+                            if peneira(turno, obs):
+                                achados[dia] = turnos_dia
+                        except Exception as exc:
+                            erro(comp, empresa, cid, "peneira", exc)
+                            obs["turnos_erro"] += 1
+
+                obs["varridos"] += 1
+                if achados:
+                    obs["colabs"] += 1
+                    obs["dias"] += len(achados)
+                    medir_pessoa(
+                        comp, empresa, exportada, pessoas[cid],
+                        ini, fim, achados, carga,
+                    )
+
+
+def main():
+    # Limite de seguranca de 19 minutos. Tempo integral da VM
+    # e comportamento do temporizador sob I/O [nao verificado].
+    anterior = signal.signal(signal.SIGALRM, prazo)
+    signal.alarm(19 * 60)
+
+    try:
+        for empresa in EMPRESAS:
+            medir_empresa(empresa)
+    except PrazoSonda as exc:
+        erros["prazo", type(exc).__name__] += 1
+        print("ERRO", "PRAZO", type(exc).__name__, flush=True)
+    except Exception as exc:
+        erros["geral", type(exc).__name__] += 1
+        print("ERRO", "GERAL", type(exc).__name__, flush=True)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, anterior)
+
+        campos = (
+            "empresas_lidas", "universo", "varridos",
+            "universo_sem_varrer", "colabs", "dias", "emitidos",
+            "pares_omitidos", "pares_conflitantes", "aninhados",
+            "turnos_sem_papeis", "turnos_erro", "fp", "fn",
+            "apuracoes", "comparados", "div_dias", "dif_min", "abs_min",
+            "bruto_div_dias", "bruto_dif_min", "bruto_abs_min",
+            "vigente_comparados", "vigente_div_dias", "vigente_dif_min",
+            "sem_gravado", "exportados_dias", "exportados_comparados",
+            "exportados_inconclusivos", "exportados_gravado_div",
+            "exportados_gravado_dif_min", "exportados_gravado_abs_min",
+            "erros",
+        )
+        for comp in COMPS:
+            obs = contas[comp]
+            print("COMP", comp_txt(comp),
+                  *(f"{k}={numero(obs[k])}" for k in campos),
+                  flush=True)
+
+        for (etapa, tipo), quantidade in sorted(erros.items()):
+            print("EXCECAO", etapa, tipo, quantidade, flush=True)
+
+        completo = not erros and all(
+            o["empresas_lidas"] == len(EMPRESAS)
+            and o["varridos"] == o["universo"]
+            and o["emitidos"] == o["dias"]
+            and o["comparados"] == o["dias"]
+            for o in contas.values()
+        )
+        print("ESTADO", "COMPLETO" if completo else "PARCIAL", flush=True)
+        print("FIM", flush=True)
+
+
+# O envelope executa o texto pelo shell Django.
+# bin/sonda_leitura.sh:239-240
+main()
+```
+
+- `par_juiz` vem da primeira passagem de x_3. `par_ata` vem do juiz após a realimentação da ata montada em memória. `app/escala/utils.py:2059-2078`
+- `min_regra` e `min_hoje` recebem o mesmo tratamento de minutos exigíveis da folha. `dif` negativo significa perda de minutos. `app/ponto/services/dia_pago.py:386-421`
+- `bruto_*` mede também a divergência anterior ao teto diário. `vigente_*` confronta a regra com a ata atualmente disponível à folha. `app/folha/export.py:329-338`
+- `exportados_gravado_div` conta divergências encontradas no DiaPago das competências entregues. `NA` indica medida indisponível. `app/ponto/models.py:356`
+- A regra conserva o julgamento inicial alimentado pela ata existente, sem repetir seu pareamento. Defeitos anteriores a essa primeira passagem ficam fora da medida. `app/ponto/turnos.py:1908-1910`
+- Rubricas, valores monetários e conteúdo histórico do TXT efetivamente entregue ficam [nao verificado].
+- Execução, duração integral e resultados da sonda na sombra [nao verificado].
 
 ## 23/12 08:25 · sessao 707590ba2eab · - · - · origem=Ronald (tmux)
 
@@ -747,57 +1391,4 @@ A sonda mostra 1 pessoa, 2 dias e 69,0595 minutos divergentes entre carimbados d
 
 Para decidir a incidência, chamar `rubricas_por_dia` e `MotorBase.calcular_noturnas` nas duas competências, por par efetivo com carimbo, pausa descontada e flag de prorrogação ativa. Comparar relógio separadamente do fator legal e somar divergências por dia, colaborador e competência, declarando erros e lacunas. `calculador/alimentacao.py:436-653`; `motor_calculo_v2.py:1109-1112`.
 
-## 23/12 07:54 · sessao 4b9b5536f09a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar C2 e suíte | onde: app/ponto/tests/test_lavra_da_noite_so_a_competencia.py:210
-
-**Diff** (`app/ponto/tests/test_lavra_da_noite_so_a_competencia.py:193-211`)
-
-```diff
--        """L-085: o plantão anterior e o par do novo vínculo têm seus próprios dias."""
-+        """Pela L-085, cada jornada pertence ao seu dia de início.
-+
-+        Pela L-032, em 20/11 são 720 menos 60 min de pausa batida (660).
-+        Em 21/11 são 300 menos 15 min de pausa cadastrada (285).
-+        """
--        self.assertEqual(300, self._minutos_por_jornada(atual).get(INI_12))
-+        self.assertEqual(285, self._minutos_por_jornada(atual).get(INI_12))
-```
-
-**Contas pela regra** (L-032 e L-085, `app/docs/LEIS.md:82,119`)
-
-- **20/11:** 19h às 07h = 720 − 60 de pausa batida (04h30 às 05h30) = **660 min**. `app/ponto/tests/test_lavra_da_noite_so_a_competencia.py:55-58,88-94`.
-- **21/11:** 15h às 20h = 300 − 15 de pausa cadastrada (17h às 17h15) = **285 min**. `app/ponto/tests/test_lavra_da_noite_so_a_competencia.py:61-65`.
-
-O diff se limita ao C2 e preserva as três asserções exatas, inclusive a do novo vínculo. `app/ponto/tests/test_lavra_da_noite_so_a_competencia.py:209-211`.
-
-**Mutante proposto:** retornar `()` imediatamente em `_pausa_pre_assinalada`, suprimindo o desconto da pausa pré-assinalada. O C2 deverá reprovar com 300 contra 285. `app/ponto/motor_calculo_v2.py:2157,3663-3677`. [nao verificado]
-
-**Verificação:** sintaxe AST e `git diff --check` aprovados. Execução do C2, suíte e mutante [nao verificado]. [nao verificado]
-
-## 23/12 07:48 · sessao f344fac16a91 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certifica suite, RED e mutantes; opus verifica | onde: bin/tests/test_registro_job.sh:1192
-
-Entrega completa em [r.md](/tmp/tmp.vKJVkTwtCn/r.md), com os nove bloqueios, as asserções vermelhas na BASE, os trechos antes e depois de cada mutante e o diff.
-
-**Resultados locais**
-
-- 25 casos verdes no controle.
-- 16 casos vermelhos por asserção na BASE.
-- 18 execuções de mutantes vermelhas por asserção.
-- `bash -n`, `py_compile` e `git diff --check` passaram.
-
-`bin/tests/test_registro_job.sh:1192`.
-
-O diff contra a main ficou vazio nos três scripts da sombra. Foram alterados exclusivamente os nove arquivos autorizados.
-
-```text
-9 files changed, 604 insertions(+), 892 deletions(-)
-```
-
-A quantidade de avisos perdidos quando escritor e canal falham simultaneamente fica declarada como desconhecida na medida. `bin/registro_job.py:761`.
-
-Certificação independente, efeito em produção e IO físico ininterruptível [nao verificado].
-
-_6736 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6738 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
