@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 12:55** · publicado em **23/12/2026 12:55** (UTC-3)
+> Ultima resposta processada: **23/12/2026 12:58** · publicado em **23/12/2026 12:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 12:58 · sessao 0513ed644b20 · ORDEM-CADASTRO-CELULA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar recorte e mutantes | onde: app/folha/services/competencia_paga.py:30
+
+### Retiradas
+
+- T-1/T-2 — Retirada de `tripla_da_competencia`, de seu import local e da prosa obsoleta. `_tripla` preservada. `app/folha/services/competencia_paga.py:30,66`
+- T-3 — Retirada exclusiva de `test_RED_tripla_respeita_janela_da_empresa`. `app/folha/tests/test_competencia_ja_paga.py:342`
+- T-4 — Retirada da projeção no dublê e da menção ao K10 no comentário. `app/folha/tests/test_consumidores_competencia_paga.py:76,281`
+- T-5 — Apenas os três arquivos modificados. Busca na cópia encontrou zero referências restantes à função retirada.
+
+Leitores preservados em `app/chamados/services/cobranca_folha.py:78` e `app/ponto/services/fechamento.py:1920`.
+
+### M3
+
+Reintroduz a leitura do K10 na ponta pequena. `test_RED_c_ponta_pequena_leitura_igual_antes_durante_e_depois` deve falhar ao receber `'competencia entregue'` em vez de `None`. `app/folha/tests/test_consumidores_competencia_paga.py:217` [não verificado em execução]
+
+```diff
+diff --git a/app/ponto/services/ponta_pequena.py b/app/ponto/services/ponta_pequena.py
+--- a/app/ponto/services/ponta_pequena.py
++++ b/app/ponto/services/ponta_pequena.py
+@@ -43,3 +43,4 @@
+     `competencia_do_dia_entregue` para quem pergunta varios dias da mesma competencia."""
+-    from chamados.services.vigia_fio import competencia_do_dia_entregue
++    from folha.services.competencia_paga import competencia_ja_paga
++    from ponto.janelas import janela_atual
+     from escala.models import CelulaDia
+@@ -57,3 +58,9 @@
+         return MOTIVO_SEM_CELULA
+-    if competencia_do_dia_entregue(data, colaborador.empresa, memo):
++    _, fim = janela_atual(data, colaborador.empresa)
++    tripla = (colaborador.empresa_id, fim.month, fim.year)
++    if memo is None:
++        memo = {}
++    if tripla not in memo:
++        memo[tripla] = competencia_ja_paga(*tripla)
++    if memo[tripla]:
+         return MOTIVO_ENTREGUE
+```
+
+### M4
+
+Reintroduz a leitura do K10 na porta de HE. `test_RED_c_porta_he_dry_run_com_marca` deve falhar ao receber `recusada=False` na competência A. `app/folha/tests/test_consumidores_competencia_paga.py:229` [não verificado em execução]
+
+```diff
+diff --git a/app/ponto/portas/he.py b/app/ponto/portas/he.py
+--- a/app/ponto/portas/he.py
++++ b/app/ponto/portas/he.py
+@@ -385,3 +385,4 @@
+ 
+-    from chamados.services.vigia_fio import competencia_do_dia_entregue
++    from folha.services.competencia_paga import competencia_ja_paga
++    from ponto.janelas import janela_atual
+     if not dry_run:
+@@ -396,3 +397,4 @@
+             cursor.execute(f'LOCK TABLE {tabela} IN SHARE MODE')
+-    if competencia_do_dia_entregue(data, colaborador.empresa):
++    _, fim = janela_atual(data, colaborador.empresa)
++    if competencia_ja_paga(colaborador.empresa_id, fim.month, fim.year):
+         return {'recusada': False, 'ja_decidido': None, 'minutos': _min, 'entregue': True}
+```
+
+### Conferência
+
+- `git diff --check` passou, assim como a análise sintática dos três arquivos. [nao verificado]
+- Ambos os mutantes passaram em `git apply --check` e ficaram somente neste relatório.
+- Suite e morte dos mutantes por FAIL pendentes de certificação pelo Code. [não verificado] [nao verificado]
 
 ## 23/12 12:55 · sessao 8722612aa078 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1618,12 +1686,4 @@ Tempo efetivo e cobertura dos oito casos [nao verificado].
 
 [resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
-## 23/12 11:53 · sessao 763c481f861d · - · - · origem=Ronald (tmux)
-
-- Universo e janela: `universo_da_competencia(mes, ano, emp.pk)` e `janela_fechamento(mes, ano, emp)`. O corte é específico da empresa. `app/ponto/services/fechamento.py:511-568`, `app/ponto/janelas.py:22-33,49-75`.
-- Retenção: `_, dias = motivos_retencao_celula(p, ini, fim, hoje=timezone.localdate(agora), com_dias=True)`. Indexar os motivos por `x["data"]`. A função devolve somente dias retidos e usa consultas de leitura. `app/folha/export.py:1352-1388,1428-1486`.
-- Horas pagas: carregar `DiaPago` em lote com `versao="motor"`, `tipo=DiaPago.TIPO_DIA`, mês/ano e janela. Indexar por `(colaborador_id, mes, ano, data)` e chamar `pago_do_dia(linha)`. `None` indica ausência de número sustentado pelas rubricas. A função pode devolver zero numérico. `app/ponto/models.py:387-395`, `app/folha/porta_export.py:74-75,120-123`, `app/ponto/services/dia_pago.py:964-989`.
-- CONFERE deve apurar competências dos oito casos pela janela real da empresa, incluindo ausência do universo como divergência. `app/ponto/janelas.py:66-75`.
-- Tempo de execução e pagamento efetivamente exportado [nao verificado].
-
-_6798 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6799 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
