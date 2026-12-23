@@ -639,7 +639,9 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `ENSAIO-MEDE-ANTES-2312-0145` (corte de 23/12, so leitura, obra CRON-NAO-CABE-SOMBRA-155-MIN: medir as partes do ensaio da sombra, o crescimento, o que roda lado a lado e o custo da espera, antes de o Ronald decidir obra; nada se constroi; sem lei nova)
 - `DIA-CAUSA-B-MEDE-O-CASO-2312-0155` (corte de 23/12, so medida na sombra, obra DIA-DA-BATIDA-JUIZ-UNICO: quantas pessoas, dias e minutos a causa B muda de verdade, quantas vezes a data civil entra por falta de resposta do juiz do turno, e o que os 4.713 dias de 22/12 contavam; nada se constroi; sem lei nova)
 - `ENSAIO-DA-SOMBRA-ABRIR-OU-NAO` (resposta de 23/12, opcao (a), obra CRON-NAO-CABE-SOMBRA-155-MIN: abre com teto de 2 voltas, so na lavra de HE pendente e na de cadastro x realidade; a 1a volta so mede e encerra se o ganho for menor que 15 min por noite; sem lei nova)
-- `CODEX-RESTO-NO-RUNNER-2312-0215` (corte de 23/12, conduta, conferencia vermelha 02:10 e de volta ao chat por falta de emenda nominal, valeria ate 26/12 18:58, obra ESMERIL-DA-FABRICA: vaga nova do Codex vai primeiro ao passo pronto do runner, na ordem a16c, fatia b, orquestrador; o que estava em voo termina e o resto so cede a vez; ao zerar a cota, uma linha no RELATO; sem lei nova)
+- `CODEX-RESTO-NO-RUNNER-2312-0215` (corte de 23/12, conduta: retirado inteiro pelo CODEX-RESTO-NO-RUNNER-RETIRADO-2312-0225, sem ter emendado regra de vaga nenhuma)
+- `CODEX-RESTO-NO-RUNNER-RETIRADO-2312-0225` (corte de 23/12, conduta, obra ESMERIL-DA-FABRICA: retira o CODEX-RESTO-NO-RUNNER-2312-0215; vale a regra de vaga de antes; fica so a linha no RELATO quando a cota do Codex zerar, ate 26/12 18:58; sem lei nova)
+- `CAUSA-G-PISO-DE-ADESAO-2312-0217` (resposta de 23/12, opcao (a), obra DIA-DA-BATIDA-JUIZ-UNICO, causa G: o teto de consulta do cenario de 3 chamados que ficam vai de 224 a 225 com justificativa no selo; aproveitar as marcas que o juiz ja le vira saldo, sem vaga agora; sem lei nova)
 
 ## CORTES que viraram lei
 
