@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 06:59** · publicado em **23/12/2026 06:59** (UTC-3)
+> Ultima resposta processada: **23/12/2026 07:08** · publicado em **23/12/2026 07:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 07:08 · sessao c4a26e2e73c0 · - · - · origem=Ronald (tmux)
+
+- Git, ambos os intervalos solicitados retornaram `Not a git repository`. Arquivos em comum por diff [nao verificado].
+- Causa D conserva três lugares J na catraca. O uso civil ainda aparece em `app/ponto/services/fechamento.py:255-257,1094`. Encerramento com lista ao DP registrado em `app/docs/BACKLOG.md:1943`.
+- Causa E separa dia julgado e civil para a proteção F6, com testes próprios das duas pontas. `app/ponto/janelas.py:87-111`, `app/ponto/tests/test_dia_causa_e_guarda.py:58-116`. Permanecem saldos registrados em `app/docs/BACKLOG.md:1945`.
+- Causa G obtém adesão pela primeira PK apurável julgada. `app/ponto/services/cartorio.py:1436-1446`.
+- Causa C transporta o dia publicado pelo motor ao crédito e à lavratura, incluindo jornadas noturnas que terminam na folga, jornadas partidas e virada de competência. `app/ponto/services/credito_parcial.py:72-83`, `app/ponto/services/dia_pago.py:108-123`, `app/ponto/tests/test_dia_causa_c.py:164-212`.
+- Nenhuma dessas causas implementa o ato avulso de ordenação de tipos requerido pelo caso golden. `app/docs/CORTES.md:1203-1214`, `app/docs/BACKLOG.md:1165`. Correção individual dos 73 dias [nao verificado].
+- A referência atual do golden, do motivo literal e da ordem do ato é `app/docs/BACKLOG.md:1165`, corroborada por `app/docs/PROMPTS.md:1666`.
 
 ## 23/12 06:59 · sessao e21848efc77b · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -2152,17 +2162,4 @@ app/pautas/management/commands/pauta_folga_nao_definida_ex
 
 **Perguntas de lei — 0.** O registro literal do K10 e a medida de sombra são portões pendentes, ambos com instrução existente. `app/docs/BACKLOG.md:2566`, `app/docs/CORTES.md:702`.
 
-## 23/12 05:29 · sessao 2702424931f4 · - · - · origem=Ronald (tmux)
-
-**Portão LU2-06 incompleto.**
-
-- A espinha ainda consulta K6 em `app/chamados/models.py:416`, `app/chamados/services/fio.py:1143,1740`, pela composição de `app/chamados/services/vigia_fio.py:839-861`.
-- `muda_a_folha` já consulta K10 e conta `paga_fora` por tripla. `app/chamados/services/cobranca_folha.py:39-72`.
-- A cobrança individual carece da guarda, e a cobrança em massa omite `paga_fora` dos retornos. `app/chamados/views_cobrar.py:24-57,82-115,137-139`.
-- O destino declarado é Pauta DP sem cobrança, preservando os registros. `app/chamados/models.py:372-374`, `app/chamados/reconciliador.py:920-924`, `app/chamados/services/vigia_fio.py:811-815`. A porta existente que oferece precedente de escrita idempotente por competência é `app/chamados/services/fecho_runtime.py:95-143`.
-
-**RED pela regra.** Reutilizar a fixture anterior à m11, com K6 real falso e marca externa oferecida por dublê da fonte K10. Chamar `ch.reconciliar()` e exigir sucesso, status resolvido e destino registrado, além da variante de `reapontar_resolvedora` com controle de aberta. `app/chamados/tests/test_o261e_f1_porta_encerramento.py:47-119,354-363`. A base ignora a fonte externa e a asserção de comportamento deve falhar. Execução [nao verificado].
-
-Demais consumidores e controles foram encaminhados ao agente principal com os respectivos arquivos e linhas.
-
-_6698 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6699 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
