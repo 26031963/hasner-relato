@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 02:36** · publicado em **23/12/2026 02:36** (UTC-3)
+> Ultima resposta processada: **23/12/2026 02:37** · publicado em **23/12/2026 02:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 02:37 · sessao 7e9842aa1f83 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: verificador e suite pela sessao | onde: app/ponto/tests/test_contract_no_batida_date.py:257
+
+- Alterada exatamente uma linha de P para J. `_so_a_data` permanece P (:343–344).
+- Contagem pela função `_registro`: 25 → **26 lugares J** (:390–409).
+- Sem teto fixo de J (:620).
+- Mutante: restaurar P na linha 257 devolve 25 lugares J. Suite e RED [nao verificado]. [nao verificado]
+
+LEI-AKITA: juizes novos=0, padrao=Policy Enforcement Point (:257).
+
+except/fallback novos no diff: 0, esperado 0 (:257).
 
 ## 23/12 02:36 · sessao 2bdedc2a2600 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -3350,127 +3363,4 @@ Um caminho comum merece atenção. `turnos_do_colab` e `dia_das_batidas` apresen
 
 [truncado em 20000 de 36156 caracteres]
 
-## 23/12 01:29 · sessao c81427160fef · CRON-NAO-CABE-SOMBRA-155-MIN · leitura · origem=Code
-
-RESUMO: achado | proximo: medir a cura de escala na origem de HE e CXR | onde: app/ponto/services/espelho.py:1302-1335
-
-# CRON-NAO-CABE-SOMBRA-155-MIN — resposta (3)
-
-A melhor oportunidade encontrada está **dentro dos comandos**, especialmente no cálculo de espelho consumido por `lavrar_he_pendente` e `lavrar_cxr_do_motor`. Juntos, eles consomem 41,4 minutos por noite pela mediana. Ambos calculam dados de fora da competência solicitada e depois filtram o resultado. A parcela recuperável permanece [nao verificado]. `app/ponto/services/he_pendente_lavrado.py:76-87`, `app/ponto/services/cxr_na_lista.py:71-99`, x_2.
-
-A execução simultânea de comandos inteiros esbarra na reposição da lavra global e na obrigação expressa de ensaiar a mesma ordem do cron. `bin/sombra.sh:490-512`, `app/config/crons.py:2077-2092`.
-
-## A. Etapas anteriores ao bloco
-
-Tempos observados em 23/12 conforme x_3. Onde uma diferença de horários compreende várias operações, o tempo individual permanece [nao verificado].
-
-| Etapa | Tempo observado | Dependência | O que poderia andar junto e risco |
-|---|---:|---|---|
-| Dump | 11 s, incluindo preparação | Servidor de produção disponível | As extrações de `juliani` e `public` têm arquivos distintos. Paralelismo candidato, condicionado à consistência do momento da extração entre schemas. Risco de dados pessoais nos dois dumps. Ganho [nao verificado]. `bin/sombra.sh:327-336` |
-| Restauração | 28 s junto com captura pré-máscara e máscara 1 | Dumps completos, banco criado | O SHA já é calculado simultaneamente ao restore. Restauração paralela dos schemas depende de verificar referências entre eles. Banco ainda contém dados pessoais. `bin/sombra.sh:348-391` |
-| Máscara 1 | Individual [nao verificado] | Restore e captura de classificação de teste pelo nome original | A captura precisa terminar antes da troca dos nomes. Máscara 1 e máscara 2 escrevem modelos em comum, incluindo Colaborador e RegistroPDFAuditavel. **DEPENDE DE ORDEM.** `bin/sombra.sh:236-272,375-398`, `bin/sombra_mascara.py:51-98`, `bin/sombra_regras_pessoais.py:50-92` |
-| Máscara 2 | 319 s | Máscara 1 concluída | Candidata à divisão interna por tabelas disjuntas. Hoje uma transação percorre todas as regras, inclusive texto, JSON e campos cifrados. Exige barreira de conclusão de todas as fatias. Risco alto se houver cobertura parcial ou publicação prematura. `bin/sombra_mascara_pessoal.py:16-65` |
-| Selo pessoal | 83 s | Todas as máscaras concluídas | Verificações independentes por tabela/coluna podem ser divididas, reunindo integralmente os resultados antes de aceitar o selo. Consultas de divergência podem concorrer com ele. `bin/sombra_selo_pessoal.py:23-90`, `bin/sombra.sh:400-432` |
-| Divergência | 4 s junto com captura da lavra | Restore íntegro, catálogos dos dois bancos disponíveis | As quatro consultas de colunas/migrations e as duas contagens de completude podem ser sobrepostas. Equivalência diante de alteração simultânea em prod [nao verificado]. `bin/sombra.sh:411-450` |
-| Lavra de prod | Individual [nao verificado], importação inicial e render juntos em 3 s | Sombra refeita e captura da lavra disponível | Preservar o instante da captura e concluir a importação antes do primeiro comando. A lavra vem de prod após o selo. Ausência de informações pessoais no conteúdo efetivamente importado [nao verificado]. `bin/sombra.sh:136-168,455-474` |
-
-A máscara 2 tem mediana de 319 s, ou 5,32 min, entre 13 e 22/12. Em 23/12, máscara 2 e selo somaram 402 s. Dois trabalhadores perfeitamente equilibrados economizariam, em cenário ideal, `(319 + 83) / 2 / 60 = 3,35 min`. Ganho real [nao verificado], requer medição por regra, tabela, trabalho em CPU e espera do banco. x_1, x_3, `bin/sombra_mascara_pessoal.py:16-65`, `bin/sombra_selo_pessoal.py:23-90`.
-
-## B. Dependências do bloco
-
-### Seleção dos comandos
-
-Usei a mediana dos segundos de cada comando entre 13 e 22/12 e, como denominador, a mediana do total diário do bloco.
-
-| Medida | Segundos | Minutos |
-|---|---:|---:|
-| Bloco completo, mediana diária | 7.677 | 127,95 |
-| 90% do bloco | 6.909,3 | 115,16 |
-| Seis maiores, soma das medianas | 4.854,5 | 80,91 |
-| Doze maiores, soma das medianas | 6.060 | 101,00 |
-| 26 maiores, soma das medianas | 6.938,5 | 115,64 |
-
-Fonte e cálculo: x_1, x_2, noites de 13 a 22/12. O recorte de 26 comandos cobre 90,38% usando esse denominador.
-
-### Restrição comum
-
-Antes de cada comando, `repor_lavra.py`, gerado pelo próprio `sombra.sh`, restaura duas chaves de MetricaSnapshot com escopo de frota. Existe uma única lavra para o banco inteiro. A concorrência entre essa reposição e um comando que a lê ou escreve pode alterar seu resultado. `bin/sombra.sh:151-163,490-511`.
-
-Além disso, o bloco é derivado da agenda, expandido por empresa e ordenado pelo minuto e pelos encadeamentos. A ordem constitui parte expressa do ensaio. `app/config/crons.py:2050-2092`.
-
-Na tabela, L indica leitura e G indica gravação. Os produtores identificados são os anteriores relevantes encontrados na cópia. A exaustividade das dependências transitivas permanece [nao verificado].
-
-### Os 12 maiores
-
-| Comando, mediana em segundos (x_2) | Lê e grava | Produtores anteriores e veredito |
-|---|---|---|
-| `lavrar_he_pendente` **1.588** | L Empresa, Colaborador, DecisaoHE, Batida, CelulaDia, escala, folha e exportação. G MetricaSnapshot, revogação de DecisaoHE e eventual recálculo de FechamentoMensal/DiaPago. `app/ponto/services/he_pendente_lavrado.py:125-257`, `app/ponto/portas/he.py:511-550`, `app/ponto/services/fechamento.py:1419-1464` | **DEPENDE DE ORDEM** de `gerar_celulas`, cartório, `apurar_furos_diarios` e `lavrar_deslogados`. O cron declara essa espera. `app/config/crons.py:1684-1698` |
-| `lavrar_cxr_do_motor` **896** | L Empresa, Batida, Colaborador, espelho, vínculo e insumos do dono da divergência. G MetricaSnapshot da frota. `app/ponto/services/cxr_na_lista.py:53-148` | **DEPENDE DE ORDEM** de cartório e do vigia do fio, que deve ler a lavra anterior. Concorre também na tabela de snapshots com HE. `app/config/crons.py:1916-1925` |
-| `processar_cartorio`, empresa 2 **759** | L Colaborador, CelulaDia, EscalaColaborador, Batida, ausência e chamados. G CelulaDia, ChamadoColaborador, Justificativa e perguntas pela fábrica. `app/ponto/management/commands/processar_cartorio.py:51-71`, `app/ponto/services/cartorio.py:1028-1049,1138-1189,1301-1397` | **DEPENDE DE ORDEM** de `gerar_celulas`, alterações cadastrais e `reconciliar_grade`. Este último é vigia anterior ao julgamento. `app/config/crons.py:503,671` |
-| `selo_leitores_no_mesmo_numero` **624** | L Colaborador, CelulaDia, DiaPago, FechamentoMensal, decisões HE, exportação. G MetricaSnapshot e eventualmente nova lavra HE. `app/folha/porta_export.py:385-405,532-548,673-712,795-806`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:30-61,265-269` | **DEPENDE DE ORDEM** de cartório e HE. O encadeamento exige CXR antes do selo. Leitura direta da lavra CXR pelo selo [nao verificado]. `app/config/crons.py:1933-1935` |
-| `esmeril_espelho` **500** | L células, atas, Batida, turnos, vínculos, ausências, ChamadoColaborador e exportação. G MetricaSnapshot da frota e JSON. `app/ponto/services/esmeril_espelho.py:38-78,109-233,269-301,367-401` | **DEPENDE DE ORDEM** de cartório, `supra_juiz --executar`, `flip_automatico` e escritores de cadastro/célula. A própria lavra global é substituída. `app/config/crons.py:694`, `app/ponto/services/esmeril_espelho.py:143-164,227-233` |
-| `auditar_invariantes_chamados` **487,5** | L chamados, disputas, perguntas, decisões, turnos, células, folgas, FuroDiario, LogAuditoria e placares. G relatório HTML. `app/chamados/management/commands/auditar_invariantes_chamados.py:124,266,560-612,1234,1276,1337-1338,1557,1880-1892` | **DEPENDE DE ORDEM** dos produtores anteriores dessas linhas, especialmente cartório, apuração de furos, supra e flip. É uma auditoria do estado resultante. `app/chamados/management/commands/auditar_invariantes_chamados.py:560-635,1661-1685` |
-| `vigiar_fio_morto` **338,5** | L ChamadoColaborador, CelulaDia, PerguntaDisputa, decisões, Pauta, lista administrativa, ausências e alcance da folha. G carimbo em arquivo. `app/chamados/services/vigia_fio.py:322-452,599-622,763-879`, `app/chamados/management/commands/vigiar_fio_morto.py:121-155,199-206,267-309` | **DEPENDE DE ORDEM** de cartório, apuração de furos, HE, retrato e supra empresa 2. O encadeamento exige os vigias anteriores. `app/config/crons.py:1861-1863` |
-| `calcular_scores` **215** | L Ausencia, FechamentoMensal, Colaborador, fila de chamados e perguntas. G ScoreColaborador. `app/inteligencia/management/commands/calcular_scores.py:12,61-104`, `app/chamados/services/na_fila.py:10-22` | Candidato lógico a andar junto com `pre_fechamento`, cujas escritas principais são Pauta. Independência transitiva [nao verificado]. **DEPENDE DE ORDEM** pelo ensaio e pela reposição compartilhada. |
-| `reconciliar_grade` **200,5** | L Batida, Colaborador, Chamado, CelulaDia, escala, ausência e PerguntaDisputa. G zero no modo utilizado, sem `--apply`. `app/ponto/management/commands/reconciliar_grade.py:73-100,309-345,390-460` | **DEPENDE DE ORDEM** de `gerar_celulas`, termômetro e atualizações cadastrais. Tem de observar o estado anterior ao cartório. `app/config/crons.py:503,671` |
-| `mapa_divergencia` **188** | L Batida, Colaborador, CelulaDia, escala, folha, Chamado e PerguntaDisputa. G stdout. `app/ponto/management/commands/mapa_divergencia.py:62-108,237-304,321-383` | **DEPENDE DE ORDEM** da apuração dos furos, cartório e supra executores. `app/config/crons.py:699` |
-| `processar_cartorio`, empresa 3 **152** | Mesmos modelos do cartório empresa 2, recortados pela empresa. `app/ponto/management/commands/processar_cartorio.py:51-71` | **DEPENDE DE ORDEM** pelo critério de escrita nas mesmas tabelas. Recorte de linhas distinto é candidato a paralelismo, mas a equivalência integral permanece [nao verificado]. |
-| `pre_fechamento` **111,5** | L chamados, perguntas, Batida, CelulaDia, vínculo, feriados, censo de fase e fechamento/exportação. G Pauta, ContadorPauta e trilha. `app/folha/management/commands/pre_fechamento.py:41-113`, `app/chamados/services/fila_por_causa.py:139-212,349-388`, `app/pautas/services.py:203-211,400-433` | Dependência direta de `calcular_scores` [nao verificado]. **DEPENDE DE ORDEM** pela execução ensaiada. A escrita do contador global exige coordenação entre fatias. |
-
-### Demais comandos até o limiar de 90%
-
-| Comando, mediana em segundos (x_2) | Lê e grava | Produtores anteriores e veredito |
-|---|---|---|
-| `termometro_regua` **103,5** | L EscalaColaborador, TipoEscala, Colaborador e Batida. G EscalaColaborador, trilha e MetricaSnapshot. `app/escala/management/commands/termometro_regua.py:22-74`, `app/escala/regua_defesa.py:728-773`, `app/escala/services/regua_na_lista.py:42-55` | **DEPENDE DE ORDEM** de `gerar_celulas` e da sequência de lavras. `app/config/crons.py:469,503` |
-| `lavrar_retrato_folha` **94** | L folha, escala, ausência, Batida, CelulaDia, HE e chamados. G RetratoFolha. `app/folha/management/commands/lavrar_retrato_folha.py:43-79`, `app/folha/export.py:1111-1140` | **DEPENDE DE ORDEM** de HE, cartório e `vigiar_txt_dominio`. `app/config/crons.py:1774-1776` |
-| `recusar_ponta_pequena --alarme` **76** | L retrato HE, Colaborador, DecisaoHE, CelulaDia e exportação. G zero, usa `dry_run=True`, inclusive com travas de leitura. `app/ponto/management/commands/recusar_ponta_pequena.py:59-108`, `app/ponto/portas/he.py:371-402` | **DEPENDE DE ORDEM** diretamente de `lavrar_he_pendente`. `app/config/crons.py:1706-1711` |
-| `supra_juiz`, empresa 2, `--alarme` **68,5** | L Batida, Colaborador, células, escala, ausência, chamados, perguntas e decisões. G zero no modo alarme, stdout/rc2. `app/ponto/management/commands/supra_juiz.py:67-202,239-258` | **DEPENDE DE ORDEM** de cartório, apuração de furos, execução anterior do supra e flip. `app/config/crons.py:651-655` |
-| `supra_juiz`, empresa 2, `--executar` **67** | Mesmas leituras. G chamados, perguntas/disputas, justificativa, trilha e possíveis retratações. `app/ponto/management/commands/supra_juiz.py:209-226`, `app/chamados/reconciliador.py:562-672` | **DEPENDE DE ORDEM** de cartório. `app/config/crons.py:648` |
-| `supra_juiz`, empresa 2, `--encerrada --alarme` **66** | Mesmos modelos, recorte de competências encerradas. G stdout/rc2. `app/ponto/management/commands/supra_juiz.py:67-202,239-258` | **DEPENDE DE ORDEM** do estado posterior aos escritores e à apuração de furos. `app/config/crons.py:649-655` |
-| `tripwire_tipo_batida` **62,5** | L Batida, vínculo, tipo de escala e dias de turno. G stdout e tentativa de alerta. `app/ponto/services/flip_auto.py:31-74`, `app/ponto/management/commands/tripwire_tipo_batida.py:39-85` | **DEPENDE DE ORDEM** expressamente de `flip_automatico`, que altera o tipo das batidas. `app/config/crons.py:723` |
-| `flip_automatico` **59,5** | L Batida, Empresa, PerguntaDisputa e CelulaDia. G Batida, LogAuditoria, TurnoMaterializado e notas em chamados. `app/ponto/services/flip_auto.py:122-142,221-298`, `app/ponto/services/flip_batida.py:73-120`, `app/ponto/management/commands/flip_automatico.py:64-89` | **DEPENDE DE ORDEM** de cartório e detector de par-relâmpago. `app/config/crons.py:756` |
-| `vigia_plantio_overnight` **54,5** | L Batida, Colaborador, escala, turno e PerguntaDisputa de origem. G stdout. `app/ponto/management/commands/vigia_plantio_overnight.py:19-94` | **DEPENDE DE ORDEM** de `flip_automatico`. `app/config/crons.py:701` |
-| `vigiar_carimbo_sem_registro` **53** | L PerguntaDisputa, decisões, células e chamados de destino. G stdout/rc2. `app/chamados/services/vigia_carimbo.py:82-146`, `app/chamados/management/commands/vigiar_carimbo_sem_registro.py:56-78` | **DEPENDE DE ORDEM** de cartório, vigia do fio e reconciliação de perguntas órfãs. `app/config/crons.py:1899-1901` |
-| `disparar_perguntas_competencia` **53** | L CelulaDia, Colaborador, ChamadoColaborador, PerguntaDisputa, decisões e Pauta. G stdout/rc2. `app/chamados/management/commands/disparar_perguntas_competencia.py:77-128,179-226`, `app/chamados/services/fabrica_da_celula.py:148-155,236-269` | **DEPENDE DE ORDEM** de cartório e apuração dos furos. `app/config/crons.py:1662-1664` |
-| `censo_fase_12x36` **44** | L Colaborador, escala, células, folgas, turnos e histórico de lavras. G MetricaSnapshot de frota. `app/ponto/management/commands/censo_fase_12x36.py:109-180,273-318`, `app/escala/services/fase_12x36.py:85-105` | **DEPENDE DE ORDEM** das alterações anteriores de escala, célula e batida, inclusive flip. `--lavrar` exige universo integral. `app/ponto/management/commands/censo_fase_12x36.py:80-85` |
-| `detectar_par_relampago` **42,5** | L EscalaColaborador, Batida, turno e snapshots de sinais. G MetricaSnapshot. `app/ponto/management/commands/detectar_par_relampago.py:220-275`, `app/ponto/services/par_relampago_na_lista.py:121-190` | **DEPENDE DE ORDEM** de cadastro e geração das células anteriores. Escreve tabela compartilhada por outros lavradores. |
-| `apurar_furos_diarios` **34,5** | L Empresa, Colaborador, célula, previsto e Batida. G FuroDiario e alterações nos chamados de adesão/limbo. `app/escala/services/furos_diarios.py:18-107`, `app/ponto/portas/celula.py:1928-1953`, `app/escala/management/commands/apurar_furos_diarios.py:6-19` | **DEPENDE DE ORDEM** dos três cartórios. `app/config/crons.py:1650-1664` |
-
-### Travas que impedem considerar os escritores independentes
-
-- O cartório trava Empresa antes de Colaborador. Dois trabalhadores da mesma empresa podem ficar serializados nessa trava. `app/ponto/services/cartorio.py:1064-1102`, `app/folha/export.py:601-614`.
-- HE usa `pg_advisory_xact_lock` por empresa e competência. A porta de decisão também usa `select_for_update`. `app/ponto/services/he_pendente_lavrado.py:268-282`, `app/ponto/portas/he.py:371-372`.
-- O selo usa trava consultiva por alvo e trava para relavar HE. `app/folha/porta_export.py:950-1002`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:43-61`.
-- Cartório, supra e flip compartilham a ordem de travamento envolvendo colaborador, disputa, chamado, pergunta e batida. `app/chamados/models.py:3239-3340`, `app/ponto/services/flip_batida.py:10-37`.
-
-**Veredito B:** nenhum par de comandos inteiros teve independência comprovada sob todas as condições do ensaio atual. A divisão interna de trabalho é a oportunidade compatível com a ordem externa. `bin/sombra.sh:490-512`, `app/config/crons.py:2077-2092`.
-
-## C. Paralelismo dentro dos seis maiores
-
-| Comando | Laço serial | Independência entre fatias |
-|---|---|---|
-| HE | Empresa × competência e colaboradores. `app/ponto/management/commands/lavrar_he_pendente.py:31-38`, `app/ponto/services/he_pendente_lavrado.py:156-183` | Candidato por empresa. A corrente deve preceder a anterior da mesma empresa, inclusive pela prova de frescor. Revogações e recálculo exigem preservar os atos. `app/ponto/services/he_pendente_lavrado.py:186-235,362-371` |
-| CXR | Empresa × competência × colaborador. `app/ponto/services/cxr_na_lista.py:53-118` | **Melhor candidato à divisão interna.** As contas por colaborador podem ser reunidas antes de publicar uma única lavra, preservando erros, totais e itens fora da competência. Equivalência [nao verificado]. `app/ponto/services/cxr_na_lista.py:119-148` |
-| Cartório empresa 2 | Colaborador e suas células. `app/ponto/management/commands/processar_cartorio.py:51-71` | A trava da Empresa limita a concorrência dos atos dentro da empresa. Possível estudar preparação de insumos, preservando revalidação na seção travada. Ganho [nao verificado]. `app/ponto/services/cartorio.py:1064-1102` |
-| Selo dos leitores | Empresa × competência × leitores. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:91-95,187-213` | Parcial. Competências anteriores precedem correntes e há contador global por competência. Publicações e medições em instantes distintos fazem parte da prova. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:298-303` |
-| Esmeril | Colaborador, seguido da consolidação da frota. `app/ponto/services/esmeril_espelho.py:269-302` | Bom candidato a calcular por colaborador e reunir resultados. Precisa preservar ordenação dos empates do top 5 e a única lavra final. `app/ponto/services/esmeril_espelho.py:292-302,388-401` |
-| Auditoria HTML | Sequência de invariantes. `app/chamados/management/commands/auditar_invariantes_chamados.py:566-575,1871-1897` | Candidata a dividir invariantes de leitura. Junção deve preservar universo, amostras, HTML e código de saída. Independência integral [nao verificado]. |
-
-Com dois trabalhadores igualmente ocupados, sem contenção e com divisão perfeita do trabalho, o teto aritmético dos seis seria `4.854,5 / 2 / 60 = 40,45 min`. Essas hipóteses permanecem [nao verificado]. O teto de uma CPU e as travas tornam esse valor inadequado como previsão.
-
-## D. Duas sombras
-
-Um corte aproximadamente equilibrado seria depois de `vigiar_retido_calado`, às 07:32 na lista do cron, imediatamente antes de `vigiar_fio_morto`. A soma aproximada das medianas de x_2 nesse corte fica em 3.690 s de um lado e 3.770 s do outro. x_2, x_5.
-
-Em bancos clonados da sombra mascarada inicial, o segundo trecho perderia os seguintes efeitos do primeiro.
-
-| Comando do segundo trecho | Estado produzido no primeiro trecho que perderia |
-|---|---|
-| `vigiar_fio_morto` e `vigiar_carimbo_sem_registro` | Células, perguntas, chamados e apuração resultantes do cartório e do supra. `app/chamados/services/vigia_fio.py:322-452`, `app/chamados/services/vigia_carimbo.py:114-146` |
-| `lavrar_cxr_do_motor` | Células e decisões resultantes do julgamento anterior. `app/ponto/services/cxr_na_lista.py:71-118` |
-| `selo_leitores_no_mesmo_numero` | Revogações HE, FechamentoMensal e DiaPago recalculados no primeiro trecho. `app/ponto/portas/he.py:542-550`, `app/folha/porta_export.py:385-405,673-712` |
-| 
-
-[truncado em 20000 de 31164 caracteres]
-
-_6616 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6617 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
