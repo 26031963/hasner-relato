@@ -1,7 +1,198 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 15:52** · publicado em **23/12/2026 15:51** (UTC-3)
+> Ultima resposta processada: **23/12/2026 15:53** · publicado em **23/12/2026 15:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 15:53 · sessao 0fc6acc51fdf · IA-RESPONDE-INDISPONIVEL · leitura · origem=Code
+
+RESUMO: achado | proximo: sonda SQL x cálculo nas duas rotas | onde: app/chamados/services/fila.py:134 e app/chamados/services/fila_por_causa.py:208
+
+## 1. Onde o tempo é gasto
+
+### `/api/mensageria/fila-idade/`
+
+A rota executa `idade_e_vazao()` integralmente a cada chamada. Calcula:
+
+- Estoque por cinco faixas de idade.
+- Chamados criados e resolvidos em 7 e 30 dias.
+- Abertos, arquivados, registrados, categorias e partição por verbo.
+- Chamados sem dia do fato.
+
+`app/api/views_mensageria.py:669-686`, `app/chamados/services/fila.py:88-142`.
+
+**Achado principal:** a descrição da rota promete um COUNT barato, mas `_sem_dia()` percorre todos os chamados vivos e executa `dias_do_fato()`. A consulta inicial carrega somente quatro campos. O juiz acessa `chamado.celula.data` individualmente e pode carregar o histórico de batidas quando precisa recuperar o dia. `app/chamados/services/juizes_do_dia.py:92-96`, `app/chamados/juizes.py:104-105,177-232`.
+
+Além disso, `por_verbo()` percorre novamente os vivos e as perguntas associadas. Essa parte já utiliza o veredito lavrado e consultas em lote. `app/chamados/services/fila.py:53-67`, `app/chamados/services/raiox.py:65-172`.
+
+**Hipótese de maior custo:** `_sem_dia()`, pelas consultas individuais e pelo julgamento do histórico. A participação de cada trecho nos segundos medidos está [nao verificado].
+
+O contexto do copiloto sequer aproveita o campo `sem_dia_do_fato` devolvido pela rota. `mensageria/nucleo/ferramentas.py:1166-1195`.
+
+### `/api/mensageria/fila-por-causa/`
+
+Calcula 14 gavetas de diagnóstico, respectivos donos, ações, colaboradores, chamados, toques humanos e chamados resolvíveis por toque. `app/chamados/services/fila_por_causa.py:68-112,278-333`, `app/api/views_mensageria.py:1612-1632`.
+
+O custo cresce em três dimensões:
+
+- **Por chamado:** resolve o dia do fato e classifica a causa.
+- **Por colaborador da fila:** carrega batidas e células desde o chamado mais antigo, recuando 60 dias, e executa o pareador.
+- **Por disputa:** consulta perguntas, decisões e tranca da competência.
+
+`app/chamados/services/fila_por_causa.py:60,160-209,214-275`.
+
+Dois pontos concretos de repetição:
+
+1. `_gaveta_de()` chama `_disputa_do_chamado()` individualmente. Este chama um carregador em lote com apenas um chamado, fazendo até duas consultas por item. Havendo disputa, `respostas_sem_veredito()` acrescenta leituras e julgamento das perguntas. `app/chamados/services/fila_por_causa.py:221-226`, `app/chamados/services/fio.py:121-193`, `app/chamados/models.py:2082-2133`.
+2. `particionar()` já devolve o mapa `dias`. `toques()` recebe essa mesma partição e executa `dias_do_fato()` novamente sobre todos os chamados. `app/chamados/services/fila_por_causa.py:208-209,318-319`.
+
+**Hipótese de maior custo:** a soma das consultas por disputa, da recuperação repetida dos dias e do pareamento por colaborador. A divisão do tempo está [nao verificado].
+
+### Universo percorrido
+
+| Rota | Universo |
+|---|---|
+| Idade | Todos os vivos na partição por verbo e no contador sem dia. Referência histórica de 2.346 chamados em 08/09. `app/chamados/services/painel.py:135-155` |
+| Causa | Todos os chamados em cobrança e seus colaboradores distintos. Referência histórica de 1.400 chamados, com 10 segundos de processamento. `app/chamados/services/fila_por_causa.py:160-209`, `mensageria/nucleo/ferramentas.py:1460-1463` |
+
+Quantidade atual de chamados, pessoas, perguntas, batidas e células percorridas em 23/12: [nao verificado].
+
+O código chama `fila-idade` no contexto padrão e `fila-por-causa` quando reconhece pergunta de estratégia. Os limites respectivos são 30 e 45 segundos. `mensageria/nucleo/ferramentas.py:372-390,1558-1566`, `mensageria/nucleo/core_client.py:249,397`.
+
+## 2. Conta pronta e outros consumidores
+
+**Já existe uma lavra parcial das duas contas**, a cada cinco minutos, em `PlacarNavbar.payload_placar`. `app/config/crons.py:411-412`, `app/core/management/commands/lavrar_badge_navbar.py:39-93`.
+
+| Conta gravada | Consumidor |
+|---|---|
+| Verbo, cobrança e arquivados | Placar da Central sem filtros. `app/chamados/views.py:865-900` |
+| Validar + Decidir e total da fila | Navbar. `app/core/context_processors.py:70-112,140-150` |
+| Fila aberta por empresa | Inteligência. `app/inteligencia/views.py:101-105` |
+| Total de toques e bloqueios de fechamento | `app/core/management/commands/lavrar_badge_navbar.py:63-78` |
+
+A resposta completa de causa tem também cache de 300 segundos por cliente na mensageria. `mensageria/nucleo/ferramentas.py:1459-1469`.
+
+A existência de lavra integral das faixas de idade, vazão e gavetas detalhadas por causa está [nao verificado].
+
+**Quem repete o custo hoje pelo código:**
+
+- A abertura da Central e seu placar filtrado repetem a partição por verbo. `app/chamados/views.py:757-775,891-900`, `app/chamados/services/painel.py:229-232`.
+- A revisão semanal da supervisão repete a partição por causa, inclusive pela rota `/api/mensageria/revisao-semanal/`. `app/api/views_mensageria.py:2231-2237`, `app/escala/services/fase_12x36.py:267-278`.
+- O cron da navbar também paga uma partição por causa a cada ciclo. `app/core/management/commands/lavrar_badge_navbar.py:58-65`.
+
+Tempo atual desses consumidores: [nao verificado].
+
+## 3. Obras vivas relacionadas
+
+| Obra | Relação encontrada |
+|---|---|
+| O121 | Fatia 2/3 trata da lentidão do calendário e da gaveta, com teto de duas voltas. O mesmo gargalo das rotas está [nao verificado]. `app/docs/BACKLOG.md:1414-1415` |
+| PIRAMIDE-DOS-JUIZES | Programa de unificação por camada, com migração de violações comprovadas após P3. A repetição de juízes nestas rotas é candidata à conferência do censo. `app/docs/BACKLOG.md:2421`, `app/docs/CORTES.md:970` |
+| ORDEM-CADASTRO-CELULA | Trabalha na origem do vínculo e da célula. A K1 está reduzida à cobrança e ao marco. Sobreposição direta com a lentidão [nao verificado]. `app/docs/BACKLOG.md:2232` |
+| DIA-DA-BATIDA-JUIZ-UNICO | Trabalha na entrada única do juiz de turno e marcos, autoridade consumida na recuperação dos dias do fato. É a dependência mais direta a conferir. `app/docs/CORTES.md:907`, `app/ponto/turnos.py:3071-3110` |
+
+O item específico **FILA-POR-CAUSA-AS-OF** foi encerrado em 11/12 por falta de movimentação e dono. Tratava da data de referência da fase. `app/docs/BACKLOG.md:1081`.
+
+As ocorrências de copiloto nos CORTES tratam também de RBAC e contadores estruturais. Corte específico que autorize a cura desta lentidão [nao verificado]. `app/docs/CORTES.md:511,570`.
+
+## 4. Sonda mínima — até 55 segundos
+
+Proposta de sonda, ainda [nao verificado] em produção.
+
+Executar duas leituras em paralelo, na sessão que possui acesso ao banco, em transações somente leitura, com teto externo de 50 segundos.
+
+| Leitura | Trechos instrumentados |
+|---|---|
+| Idade | `idade_e_vazao()`, `_sem_dia()`, `por_verbo()`. `app/chamados/services/fila.py:78-142` |
+| Causa | `quadro(top=3)`, `particionar()`, `_gaveta_de()`, `dias_do_fato()` e `toques(p=q.pop('_particao'))`. `app/api/views_mensageria.py:1612-1616`, `app/chamados/services/fila_por_causa.py:139-333` |
+
+Usar `connection.execute_wrapper` e relógio monotônico, em memória, emitindo por etapa:
+
+- Número de consultas SQL e tempo acumulado.
+- Tempo total e tempo restante fora da execução SQL.
+- Consultas repetidas por formato, sem valores pessoais.
+- Quantidade de chamados e colaboradores distintos.
+
+O tempo restante inclui cálculo Python, transferência de resultados e materialização ORM. O perfil por função permite distinguir esses componentes. Se o teto chegar antes da conclusão, recolher etapa corrente e contadores parciais.
+
+Nenhum resultado dessa sonda foi medido nesta leitura. [nao verificado].
+
+## 5. ENTRADA-DE-OBRA
+
+Conforme `CLAUDE.md:255-281`:
+
+1. **Já faz ou é produção?** As contas existem. A indisponibilidade das rotas está medida, com 75 dos 100 timeouts ocorrendo durante leituras do sistema. `x_1_fatos.txt:2-6` (anexo fornecido).
+2. **Quanto afeta?** Há medida da indisponibilidade. Pessoas distintas, dias e eventual efeito por competência ainda estão [nao verificado].
+3. **Cabe em saída que já existe?** Existe lavra parcial utilizável para conferir o reaproveitamento na origem. `app/core/management/commands/lavrar_badge_navbar.py:39-93`.
+4. **Depende de juiz em obra?** Conferir primeiro a dependência da DIA-DA-BATIDA-JUIZ-UNICO e da PIRAMIDE-DOS-JUIZES. O enquadramento como fatia depende da sonda. `CLAUDE.md:273-276`.
+5. **Apetite.** Proposta de teto de duas voltas, uma de medição e outra de validação do enquadramento na origem existente. Esgotado o teto, reduzir ou encerrar conforme `CLAUDE.md:277-281`.
+
+**Próximo passo:** executar a sonda do item 4 antes de decidir a abertura ou absorção da obra.
+
+Leitura concluída sem alterações de arquivos. O hash por Git está [nao verificado], pois a cópia disponibilizada não contém histórico Git acessível.
+
+## 23/12 15:53 · sessao 3bbe3e49d2ee · IA-RESPONDE-INDISPONIVEL · verificador · origem=Code
+
+RESUMO: verde | proximo: devolver o aval conferido ao Code, com a origem da lentidao registrada em fila | onde: docker-compose.mensageria.yml:20 [nao verificado]
+
+### 1. Conformidade com os cortes e leis vivas
+
+**Itens (2) e (3) válidos.**
+
+- A LEI-AKITA 1 determina literalmente: `Cura vai no sitio que e' a FONTE.` O comando do compose é a fonte da configuração que encerra prematuramente o trabalhador. A confirmação exigida pelo item (1) consta de `x_2_fatos.txt:2`. (`CLAUDE.md:11-13`, `app/docs/LEIS.md:59`, `docker-compose.mensageria.yml:20`)
+- A lentidão das rotas do sistema fica como saldo de origem, respeitando o escopo literal do aval. A regra vigente estabelece `Achado fora do marco segue o ESMERIL.` (`x_1_aval.txt:7`, `x_2_fatos.txt:3-6`, `CLAUDE.md:31`, `CLAUDE.md:172`)
+- O item (3) é compatível com o contrato existente. O caso de indisponibilidade real continua cobrado por `self.assertIn('indispon', r.json()['resposta'].lower())`. (`app/core/tests/test_ia_painel.py:48-52`)
+- O corte HAIKU-OPERADOR permanece respeitado: `REGISTRAR, nao construir`. (`app/docs/CORTES.md:862`)
+
+### 2. Publicação sem reiniciar o saas_core
+
+**Cabe pelo HUP gracioso.** O comando literal é:
+
+```sh
+docker kill -s HUP saas_core saas_ui mensageria
+```
+
+`bin/deploy.sh:338`.
+
+O próprio deploy declara `o master nao cai, cada worker termina a requisicao em voo e e' substituido por um novo`. O restart está restrito ao ramo `--restart`, que seria proibido pelo aval. (`bin/deploy.sh:303-321`)
+
+O modo `--sem-migrate` recusa migrations pendentes do core. A situação desse portão no momento da publicação é [nao verificado]. (`bin/deploy.sh:197-200`)
+
+Alteração do `command:` do mensageria exige recriação pelo compose, conforme `bin/deploy.sh:20-22`.
+
+### 3. Leitores do compose e de `--max-requests 0`
+
+| Leitor | Expressão literal | Efeito de acrescentar `--timeout N` |
+|---|---|---|
+| Selo de host | `*gunicorn*--max-requests\ 0*)` (`bin/selo_reciclagem.sh:55`) | Compatível |
+| Selo do compose | `grep -q -- '--max-requests 0' docker-compose.mensageria.yml` (`bin/selo_reciclagem.sh:64`) | Compatível |
+| Deploy | `bash "$RAIZ/bin/selo_reciclagem.sh"` (`bin/deploy.sh:284`, `bin/deploy.sh:404`) | Compatível |
+| Teste de contrato | `CONFS = ('gunicorn.conf.py', 'gunicorn.core.conf.py')` e `valor_de(fonte, 'max_requests')` (`app/core/tests/test_contract_reciclagem.py:26`, `app/core/tests/test_contract_reciclagem.py:49-55`) | Compatível |
+
+Outros consumidores externos à cópia: [nao verificado].
+
+### 4. Construtor e classificação
+
+- **`docker-compose.mensageria.yml` — Code, sessão principal**, como ato de infra. O wrapper proíbe expressamente `(r"(^|/)docker-compose", "docker-compose*")`. O subagente opus construtor também está restrito às hipóteses de `bin/disjuntor.py:4219-4223`. (`bin/codex_pergunta.sh:333`, `bin/deploy.sh:22`)
+- **`app/core/views_ia.py` — Codex construtor.** A regra diz `PADRAO para todo app/ e bin/ que bin/codex_pergunta.sh permite`. (`CLAUDE.md:329-332`)
+
+**Mão dupla**, considerando exclusivamente a alteração dos dois arquivos nomeados. Ambos passam pelos critérios de caminho e da pétrea, chegando ao retorno `return False, ('mao dupla: ...')`. (`bin/mao_unica.py:233-251`, `bin/mao_unica.py:280-293`, `bin/codex_pergunta.sh:345-358`)
+
+### 5. Chamadores e prazos
+
+- Admin: `TIMEOUT = 60.0`. (`app/core/views_ia.py:24`, `app/core/views_ia.py:39-40`)
+- Exame noturno: `urllib.request.urlopen(req, timeout=90)`, com subprocesso de 120 s. (`eval/harness.py:24`, `eval/harness.py:53-56`)
+- O cron chama `noturno.py`, às 05:02 segundo a documentação, que executa `harness.py`. (`app/config/crons.py:639-640`, `app/docs/CRONS.md:40`, `eval/noturno.py:36-37`)
+- `gerar_haiku_dentes.py` lê fontes por `ast.parse(caminho.read_text(...))`. A ocorrência de `/api/perguntar/` é texto da tabela gerada. (`bin/gerar_haiku_dentes.py:27-28`, `bin/gerar_haiku_dentes.py:187-191`)
+
+**75 s pode encerrar o trabalhador enquanto o exame ainda aguarda**, pois este espera 90 s. A existência de perguntas que efetivamente completariam entre 75 e 90 s é [nao verificado]. (`eval/harness.py:24`)
+
+### Fila
+
+- Corrigir no relato a origem do incidente. O trabalhador morreu lendo rotas do sistema. O modelo sequer foi chamado naquela pergunta. (`x_2_fatos.txt:3-4`)
+- Registrar os 100 timeouts dos últimos 30 dias, sendo 75 nas leituras do sistema e 25 nas do modelo. Dos 100, 94 pertenciam ao exame noturno. (`x_2_fatos.txt:5`, `x_2_fatos.txt:8`)
+- Considerar na conta do prazo os 57,8 s medidos de contexto e os 20 s configurados para o modelo. A soma ilustrativa chega a 77,8 s. (`x_2_fatos.txt:6`, `mensageria/nucleo/ia.py:20`)
+
+O aceite da pergunta longa após a alteração permanece [nao verificado].
 
 ## 23/12 15:52 · sessao a6dc10f9b13f · IA-RESPONDE-INDISPONIVEL · verificador · origem=Code
 
@@ -2120,24 +2311,4 @@ O recorte fornecido terminou com 320 testes, 15 skips, 16 expected failures e `r
 
 **Veredito:** liberado pelo conteúdo dos quatro casos. Resultado da suíte inteira [nao verificado]. [nao verificado]
 
-## 23/12 14:35 · sessao 31fa66840ae5 · - · - · origem=Ronald (tmux)
-
-- Acervo histórico de 61 atas, 55 entregues e 6 trancadas, com `!` próprio. Quantidade atual [nao verificado]. `app/docs/BACKLOG.md:947`.
-- K6 verifica TXT vigente e não invalidado. K4 verifica tranca ainda viva. Conservar os dois indicadores, inclusive quando ambos forem verdadeiros. `app/folha/export.py:670-708`, `app/ponto/services/fechamento.py:1857-1864`.
-- Entregue vai à Pauta DP por lista fechada, com gravado e devido. A porta de retificação individual exige staff, motivo, trilha e material para TXT retificador. A guarda da 09 permanece. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:5-32`, `app/ponto/portas/regen_exportada.py:2-27,93-104`, `app/ponto/services/fechamento.py:30-53`.
-- Trancada tem porta de reabertura com autorização, motivo e trilha, devolvendo aprovados a aberto. `app/ponto/views.py:1547-1576`, `app/ponto/services/fechamento.py:1816-1836`.
-- Diferença positiva devido menos gravado em HE, adicional noturno, intra, folga trabalhada ou abono indica crédito a menos no gravado. Em falta e atraso/saída antecipada, indica desconto a menos. Diferença negativa inverte o sentido. Abono é hora paga sem trabalho. Falta no TXT é em dias, e 8069 soma atraso e antecipada. DSR reflexo é calculado pelo Domínio. `app/folha/export.py:400-475,215-221,853-857`, `app/ponto/models.py:330-356`. Pagamento efetivo [nao verificado].
-- Separar deriva anterior comparando gravado, devido atual sem intervenção e devido com apenas a ata contrafactual. O comando de pauta documenta que diferença gravado/devido pode conter deriva anterior. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:20-21`, `app/ponto/management/commands/celula_veredito_velho.py:53-57`.
-- Usar `veredito_que_a_lavra_escreve` e `celula_como_o_julgamento_deixa`, funções puras que respeitam decisão humana e produzem cópia em memória. `lavrar_veredito(save=False)` pode escrever auditoria. `app/ponto/portas/celula.py:1633-1670,1730-1742,1779-1790`, `app/core/observ.py:137-152`.
-- Ronald decide com `!`. `CLAUDE.md:193-196`, `app/docs/BACKLOG.md:947`.
-
-## 23/12 14:35 · sessao bf031801ff60 · - · - · origem=Ronald (tmux)
-
-- A cobertura vencedora deve ser consultada duas vezes, para folha e para cobrança. A primeira exige aprovação, a segunda aceita ausência não rejeitada. O desempate é pelo lançamento mais recente. `app/ponto/turnos.py:2604-2613,2631-2653`
-- O juiz `ausencia_explica_o_dia_inteiro` responde sobre cobertura integral. `_coberto_por_ausencia` também silencia cobrança de parcial sem período, encaminhando o cadastro ao DP. `app/ponto/turnos.py:2807-2814`, `app/chamados/services/materializacao.py:60-87`
-- O veredito atual pode ser obtido pelo cartório com `apply_=False, forcar=True`, capturando em memória a ata e o par produzido por `veredito_que_a_lavra_escreve`. A execução deve abranger toda a janela do colaborador para preservar a geometria dos turnos. `app/ponto/services/cartorio.py:69-89,1015-1039,1811-1816`
-- A projeção da ata pode usar `celula_como_o_julgamento_deixa`, cuja implementação copia a célula em memória e preserva a decisão humana. `app/ponto/portas/celula.py:1633-1669`
-- O ramo sem adesão só calcula o veredito dentro de `apply_`. A ausência de captura nesse ramo requer `NAO_SEI`. `app/ponto/services/cartorio.py:1513-1570`
-- A quantidade atual de atas atingidas permanece [nao verificado]. O ponto de partida documentado é 61. `app/docs/BACKLOG.md:947`
-
-_6848 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6850 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
