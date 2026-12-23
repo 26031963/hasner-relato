@@ -632,6 +632,8 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `RUNNER-FECHA-CONTRATO-2212-2120` (corte de 22/12, so leitura, obra ESMERIL-DA-FABRICA: fecha as duas lacunas do contrato do orquestrador e cobra o RUNNER.md; sem lei nova)
 - `FATIA-B-CONSTROI-JA-2212-2140` (corte de 22/12, obra ESMERIL-DA-FABRICA: a fatia b do registro do job comeca sem esperar o pouso da a16c; emenda so o inicio da etapa 2 no item (6) do PROVA-POR-ENTRADA-2112-0845; a ordem de pouso nao muda; teto 2 voltas; sem lei nova)
 - `CANARIO-DUAS-BATERIAS-2212-2355` (corte de 22/12, obra SELOS-LENTOS-CENSO-300: so medida, duas baterias de selos de host juntas em copias da main, 3 rodadas; so para elas nao valem o item (5) do UMA-BATERIA-2112-0930 nem a frase "na bateria de host nada larga na VM" do PARALELO-ABRE-NO-COMBOIO-2112-2020; nao vale como bateria de obra; sem lei nova)
+- `DIA-CAUSA-D-ULTIMA-VOLTA-2312-0020` (corte de 23/12, obra DIA-DA-BATIDA-JUIZ-UNICO: uma ultima volta da causa D para os 3 bloqueios do verificador; excecao ao teto de 1 volta do DIA-POR-CAUSA-V3-2212-1300 so para ela; motor fora; sem lei nova)
+- `TRES-RESPOSTAS-2312-0025` (corte de 23/12: ultima volta do passo 10 da TELA-DO-COLAB-NAVEGADOR-V2, excecao ao teto de 2 voltas so para ela; PREVIEW-REOFERECE-RECUSADA encerra sem construir; O50-CELULA-APOS-DESLIGAMENTO fecha com lista ao DP; sem lei nova)
 
 ## CORTES que viraram lei
 
