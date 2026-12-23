@@ -1526,6 +1526,11 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 08:37 colhido PILHA-DA-BATIDA-RECALCULO-INLINE sonda_destino/r.rc (08:37 rc=0) -- roteiro conferido, so le; roda_destino compara o destino de cada pergunta, base x copia, na sombra
 - 08:38 colhido PILHA-DA-BATIDA-RECALCULO-INLINE roda_destino/r.rc (08:37 rc=1) -- nao rodou: faltava app/staticfiles na copia e o conteiner nao subiu; pasta criada, relancada; mesmo ponto corrigido no frota_f2t1 da O121
 - 08:39 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE sonda_859/r.rc (08:38 rc=0) -- roteiro conferido, so le (calculo em memoria, papel leitor); roda_859 na sombra: col859, comps 10 e 11, arquivo entregue x gravado x exportacao de hoje x por fatia
+- 08:40 aval do Ronald COMPETENCIA-PAGA-REDUZIR-OU-COMPLETAR-2312-0840: opcao (a), a marca de competencia paga para a cobranca e mostra a competencia como paga; dia e hora extra seguem como hoje. DESPACHO ORDEM-CADASTRO-CELULA: conferencia do aval -> Codex verificador (logs/avais/COMPETENCIA-PAGA-REDUZIR-OU-COMPLETAR-2312-0840) | volta de retirada, teto 1 volta e 1 leitura -> Codex construtor (construtor_k1r, base 844af4df6), abre sozinho com a conferencia verde. O mesmo aval chegou de novo as 08:43: ja recebido, nada refeito
+- 08:42 colhido PILHA-DA-BATIDA-RECALCULO-INLINE roda_destino/r.rc (08:41 rc=0) -- 7.653 derivacoes na sombra, base x copia: 0 destino diferente, 79.680 consultas viram 30.840
+- 08:42 colhido PILHA-DA-BATIDA-RECALCULO-INLINE concorrencia_p1/r.rc (08:41 rc=0) -- o ponto 3 e real: enquanto a copia pergunta o dia de um candidato, outra pergunta pode ocupar o seguinte, e ela o escolhe; duas perguntas vivas no mesmo cartao. Minuto ou dinheiro errado [nao verificado]. DECIDIDO (PARADA 5): a ocupacao e relida uma vez depois dos dias e a escolha se refaz se mudou, ate 810 consultas dentro da folga de 942. A sugestao do Codex, lote so com a trava, nao entra: a batida pelo app nao trava o colaborador e perderia o ganho | contestavel
+- 08:43 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: volta 2 de 2 -> Codex construtor (construtor_p2, base b01752e05), com os dois casos vermelhos da corrida, o caso que faltava e 11 mutantes. A volta_p1 segue e so serve de comparacao
+- 08:45 aval do Ronald: largar o pouso da REABERTURA-QUE-A-PORTA-RECUSA. Conferido antes: fora de docs, a main difere da arvore certificada 7a1db4bf6 so nos 3 arquivos da obra; inteira 21.548 testes, 0 vermelhos; verificador bloqueia 0; ensaio de hoje OK. DESPACHO REABERTURA-QUE-A-PORTA-RECUSA: pouso_r1, merge e deploy num ato so, com volta automatica se o deploy recusar
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_G1/r.rc (02:08 rc=3): suite da causa G nao largou, porque o controle do recorte estourou o teto de consulta por batida: 225 contra 224 no cenario de 3 chamados que ficam; os outros 3 cenarios cabem. O teto nao sobe (G-4); medida da base e da cura nas pistas, sem Codex
@@ -18157,6 +18162,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 08:46:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:eeaad48463 (8110 car., na trilha privada)
 
 **23/12 08:25:45 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:777a19ba3c (30 car., na trilha privada)
 
