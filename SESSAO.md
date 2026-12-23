@@ -6,10 +6,18 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 23/12/2026 00:46:29.** Transcript: `ac123147-ab20-4823-ba85-f53a4aeb736d.jsonl` (1.4 MB). Acoes na janela: **33**.
+**Medido em 23/12/2026 00:51:59.** Transcript: `ac123147-ab20-4823-ba85-f53a4aeb736d.jsonl` (1.6 MB). Acoes na janela: **41**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:51:58 | Bash |  | `cd /home/ronald/saas-hasner; date; echo "== topo"; sed -n 1,5p app/docs/RELATO.md \| cut -c1-330; grep -n "^PAREI: ! CLEAR" app/docs/RELATO.md \| head -2 \| cut -c1-140; echo "== handoff"; sed -n 1,6p app/docs/HANDOFF-SESSAO.md; echo "== codex vivos"; pgrep -af '^bash bin/codex_pergunta' \| grep -oE 'logs/[^ ]+/r\.md' \| sort \| uniq -c; echo "== lancadores"; ps -eo pid,etimes,args \| grep -E 'bas ...` |
+| 00:51:56 | Read |  | `/tmp/claude-1001/-home-ronald-saas-hasner/ca56af74-7049-4f32-b34f-44abe5cf9b90/tasks/bi1f9dyn9.output` |
+| 00:51:44 | Bash |  | `cd /home/ronald/saas-hasner; date; HM=$(date +%H%M) para(){ local p=$1 alvo=$2; if tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null \| grep -qF "$alvo"; then pkill -TERM -P $p 2>/dev/null; kill -TERM $p; for _ in $(seq 20); do [ -e /proc/$p ] \|\| break; /usr/bin/sleep 0.5; done; [ -e /proc/$p ] && echo "VIVO $p $alvo" \|\| echo "parou $p $alvo"; else echo "pid $p nao e $alvo"; fi; } para 3258778 PIRAMI ...` |
+| 00:50:59 | Bash |  | `cd /home/ronald/saas-hasner; A=logs/avais/CODEX-COM-BATERIA-2312-0040; B=/tmp/claude-1001/s/614114263763/scratchpad/prova_bateria; python3 - <<'E' import os R='/home/ronald/saas-hasner/' def troca(p,pares,destino=None): t=open(R+p).read() for a,b in pares: assert t.count(a)==1,(p,a[:60],t.count(a)); t=t.replace(a,b) d=R+(destino or p); open(d+'.novo','w').write(t); os.replace(d+'.novo',d) # vigenc ...` |
+| 00:49:42 | Bash |  | `B=/tmp/claude-1001/s/614114263763/scratchpad/prova_bateria; ps -eo pid,args \| grep "$B/" \| grep -v grep \| cut -c1-130; for p in $(ps -eo pid,args \| grep "$B/" \| grep -v grep \| awk '{print $1}'); do kill $p 2>/dev/null; done; sleep 3; echo "restam: $(ps -eo args \| grep "$B/" \| grep -v grep \| wc -l)" # a rodada exclusiva esperou a sombra de verdade, que roda agora: na prova o nome da sombra ...` |
+| 00:49:39 | Bash |  | `cd /home/ronald/saas-hasner; A=logs/avais/CODEX-COM-BATERIA-2312-0040; cat $A/r.md; echo "== grava"; cat $A/grava.out $A/confere.rc; tail -3 $A/codex.out` |
+| 00:48:34 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py 2>/dev/null; echo "== aval"; A=logs/avais/CODEX-COM-BATERIA-2312-0040; ls $A; head -1 $A/r.md 2>/dev/null; cat $A/r.rc 2>/dev/null; echo "== pouso"; tail -4 logs/SELOS-LENTOS-CENSO-300/pouso_dois/pouso.log; cat logs/SELOS-LENTOS-CENSO-300/pouso_dois/r.rc 2>/dev/null; git log --oneline -2; pgrep -af 'bin/(sombra\|codex_pergunta\|deploy ...` |
+| 00:48:32 | Bash |  | `B=/tmp/claude-1001/s/614114263763/scratchpad/prova_bateria; python3 - <<'E' p='/tmp/claude-1001/s/614114263763/scratchpad/prova_bateria/prova.sh'; t=open(p).read() t=t.replace('''cp "$AV_REAL/amostra.py" "$S/av/";''','''sed "s#bash (?:.*)?bin/(codex_pergunta#bash $S/vivo/bin/(codex_pergunta#" "$AV_REAL/amostra.py" > "$S/av/amostra.py"; grep -q "$S/vivo" "$S/av/amostra.py" \|\| echo "AMOSTRA SEM IS ...` |
 | 00:43:34 | Bash |  | `timeout 280 bash /tmp/claude-1001/s/614114263763/scratchpad/prova_bateria/prova.sh 2>&1 \| cut -c1-600` |
 | 00:43:33 | Write |  | `/tmp/claude-1001/s/614114263763/scratchpad/prova_bateria/falsa.sh` |
 | 00:43:30 | Write |  | `/tmp/claude-1001/s/614114263763/scratchpad/prova_bateria/dentro.sh` |
