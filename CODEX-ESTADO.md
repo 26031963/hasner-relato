@@ -1,7 +1,375 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 12:50** · publicado em **23/12/2026 12:50** (UTC-3)
+> Ultima resposta processada: **23/12/2026 12:55** · publicado em **23/12/2026 12:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 12:55 · sessao 8722612aa078 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | proximo: medir as portas reais dos 55 dias na sombra | onde: app/ponto/supra_juiz.py:290
+
+Há duas lacunas na explicação de x_1.
+
+- O `sem_ancora` que o juiz utiliza inclui `folga_nao_definida`. A ata guarda somente o indicador da grade. Portanto, a sonda anterior pode encontrar `sem_ancora=False` na ata e o juiz ter recebido `sem_ancora=True`. `app/ponto/supra_juiz.py:290`, `app/ponto/services/cartorio.py:784`.
+- O cartório pode avançar `julgada_em` conservando `veredito_em`. Conferir o encerramento no maior dos dois instantes deixa escapar uma possível lavra prematura original. `app/ponto/portas/celula.py:1761-1781`, `app/ponto/portas/celula.py:1877-1889`.
+
+Qual dessas portas atingiu cada um dos 55 dias permanece **[nao verificado]**.
+
+## 1. Portas do silêncio
+
+A cura BUG-CONCORDE-SEM-ENTRADA existe e continua alcançável. Seu portão literal é este.
+
+> `elif ((batidas_no_dia or protesto_da_ponta) and not real and dia_encerrado and dia_de_cobranca and prev`
+>
+> `      and not coberto_o_dia_inteiro and (protesto_da_ponta or (_n_missing and _cels_j and not sem_ancora))):`
+
+`app/ponto/supra_juiz.py:519-520`
+
+Ao passar pelos portões e pelas precedências de cobertura e vínculo, ela acrescenta `FURO_PARCIAL`, que deriva `furo`. A lista vazia deriva `concorde`. `app/ponto/supra_juiz.py:521-531`, `app/escala/models.py:1769-1790`.
+
+| Porta | Trecho literal e efeito | Escritor, campo e prova |
+|---|---|---|
+| `sem_ancora` | `sem_ancora = bool(dia.get('sem_ancora')) or bool(folga_nao_definida)` — `app/ponto/supra_juiz.py:290` | A grade escreve `sem_ancora`. O carregador `cadastro_do_dia` acrescenta o defeito do vínculo. Conferir ambos os valores recebidos pelo classificador. `app/escala/utils.py:1930-1931`, `app/ponto/supra_juiz.py:248-252`. |
+| `dia_encerrado` | `dia_encerrado = bool(turno_encerrado)` — `app/ponto/supra_juiz.py:334` | O cartório pergunta a `dias_encerrados`. O resultado depende do turno vivo e do fim previsto. A impressão recebe `enc` ou `teto` quando aplicável. Conferir os dois instantes de lavra separadamente. `app/ponto/services/cartorio.py:1345-1356`, `:1656-1660`, `app/ponto/turnos.py:2066-2096`. |
+| `dia_de_cobranca` | `dia_de_cobranca = tipo_dia == 'trabalho' or (tipo_dia == 'ausencia' and cobertura_parcial)` — `app/ponto/supra_juiz.py:360` | A grade escreve `tipo_dia` e `cobertura_parcial`. O cartório guarda esses insumos na ata. Conferir grade atual, ata e decisão de ausência. `app/escala/utils.py:1340-1385`, `app/ponto/services/cartorio.py:780-815`. |
+| `coberto_o_dia_inteiro` | `coberto_o_dia_inteiro = coberto_aprovado and not cobertura_parcial` — `app/ponto/supra_juiz.py:324` | A ausência tem status, autor e instante de aprovação. O cartório grava `CelulaDia.ausencia` e os indicadores na ata. Conferir a cobertura para cobrança e sua parcialidade. `app/ponto/services/ausencia.py:1309-1331`, `app/ponto/models.py:814-829`, `app/ponto/portas/celula.py:1883`. |
+| `cobrancas_vivas` | `and not cobrancas_vivas and not coberto_o_dia_inteiro` — `app/ponto/supra_juiz.py:396` | Este portão pertence ao furo **sem batida**. O cartório conta chamados com pergunta viva, por `fio_vivo`. O estado do chamado é gravado em `status_local`, e a resolução da pergunta em `via_resolucao`. `app/ponto/services/cartorio.py:1642-1648`, `app/chamados/models.py:261`, `:3171`, `app/chamados/juizes.py:1707-1720`. |
+| `pre_adocao` | `pre_adocao = bool(data and em_operacao_desde and data < em_operacao_desde)` — `app/ponto/supra_juiz.py:344` | Derivado do dia da primeira batida apurável pelo cartório. Quando a falta de batida é exigível, produz `FURO_PRE_ADOCAO`. Conferir `em_operacao_desde` recebido pelo juiz. `app/ponto/services/cartorio.py:1438-1446`, `app/ponto/supra_juiz.py:415-418`. |
+| Veredito administrativo | `if cel.veredito_via == VIA_HUMANA: return cel.veredito, cel.veredito_via` — `app/ponto/portas/celula.py:1643-1644` | A porta humana grava `veredito_via`, `veredito_em` e trilha `veredito_celula`. Conferir `LogAuditoria.usuario_id`, `ator`, `criado_em` e `valor_depois`. `app/ponto/services/veredito_celula.py:246`, `app/ponto/portas/celula.py:1777-1789`. |
+| Célula editada | `cel.save(update_fields=['trabalha', 'dna', 'escala_geradora', 'origem', 'editada_em', 'editada_por'])` — `app/ponto/portas/celula.py:801` | A edição altera os insumos do dia e deixa trilha `editar_dia`. Conferir os campos, a ata e os códigos do novo julgamento. `app/ponto/portas/celula.py:792-815`. |
+| Dia decidido no Calendário | `ESTA FUNCAO NAO DECIDE NADA -- ela TRADUZ.` — `app/ponto/services/dia_decidido.py:365` | O Calendário lê a decisão administrativa da célula e o cartão da ausência. A autoria da ausência vem de `aprovado_por` ou `registrado_por`, com `aprovada_em` ou `criado_em`. `app/colaboradores/services/calendario.py:621-627`, `:765-768`, `app/ponto/services/dia_decidido.py:559-622`. |
+
+### Outras portas encontradas
+
+**Folga 6x1 indefinida.** O defeito oculto na sonda merece destaque.
+
+> `return not FolgaDia.objects.filter(escala_colaborador=self, data__year=data.year, data__month=data.month).exists()`
+
+`app/escala/models.py:1388-1397`
+
+A existência da folga cadastrada no mês pode determinar a entrada no ramo de `FURO_PARCIAL`.
+
+**Batida existente no pareador, mas ausente do insumo da classificação.**
+
+> `n_bat = (sum(1 for x in (dia.get('celulas') or [])`
+>
+> `             if isinstance(x, dict) and not x.get('missing') and not x.get('dispensada'))`
+>
+> `         + len(dia.get('orfas') or []))`
+
+`app/ponto/services/cartorio.py:1699-1702`
+
+O número recebido pelo supra-juiz vem da grade. A sonda deve conferir `batidas_no_dia` mesmo quando x_1 apresenta uma batida no turno.
+
+**Outras condições verificáveis:**
+
+- Isenção. `if isento_ponto: return out`. Campo de cadastro `Colaborador.isento_ponto`. `app/ponto/supra_juiz.py:273-274`, `app/colaboradores/models.py:294`.
+- Justificativa aprovada. `if dia.get('justificado'):` remove os `FURO_*` do ramo sem batida. A grade também limpa marcos dispensados. `app/ponto/supra_juiz.py:453-454`, `app/escala/utils.py:1386-1391`.
+- Falta de batida inexigível. `elif falta_batida_exigivel:` condiciona os códigos de furo total. A dispensa vem da classificação do vínculo na borda. `app/ponto/supra_juiz.py:443-452`, `app/escala/services/leitor_celula.py:27-28`.
+- Dia sem marcos faltantes. O ramo com realizado exige `_n_missing and _cels_j`. Isso importa também para os integrantes de x_1 com minutos realizados e zero marcos faltantes. `app/ponto/supra_juiz.py:498-508`, `x_1_dias.jsonl:17`, `:25`.
+- Pulo por impressão igual. `if (_em_dia and not forcar ...): ... continue`. O cartório conserva o julgamento gravado. `app/ponto/services/cartorio.py:1667-1685`.
+- Conservação da foto de sobras antigas, sem fato novo, pela L-124. `app/ponto/services/cartorio.py:1686-1694`.
+- Guardas de competência fechada sem vínculo e de competência entregue com batida sem par. `app/ponto/services/cartorio.py:1305-1325`, `:1677-1681`.
+
+**Duas distinções importantes para o caso dos 55 dias.**
+
+`cobrancas_vivas`, `pre_adocao` e `falta_batida_exigivel` estão fora do portão específico da batida sem par com previsto. O dia pode chegar a esses portões caso o insumo real `batidas_no_dia` seja zero. `app/ponto/supra_juiz.py:394-454`, `:519-531`.
+
+Além disso, a proteção HX-ADMIN-DECIDE-O-DIA existe, mas os valores administrativos permitidos hoje são:
+
+> `VEREDITOS_ADMIN = ('trabalhou', 'faltou', 'justificado')`
+
+`app/escala/models.py:1919`
+
+Um `concorde` gravado com `veredito_via='admin'` exigiria explicação histórica própria [nao verificado].
+
+## 2. O que acontece quando `julgada_em` anda?
+
+**O cartório pode reclassificar o dia e conservar o veredito.** Há três casos demonstráveis.
+
+| Caso | Trecho literal |
+|---|---|
+| Julgamento pulado | `_em_dia and not forcar` seguido de `continue`. `app/ponto/services/cartorio.py:1683-1685`. |
+| Julgamento repetido com mesmo veredito, protestos e ata | `return []  # a mesma lavra de novo: nenhum save, nenhum evento`. `app/ponto/portas/celula.py:1761-1764`. |
+| Decisão humana protegida | `return _ata + _st`. A ata e o status podem mudar enquanto permanece o veredito humano. `app/ponto/portas/celula.py:1745-1754`. |
+
+Depois da lavra, o cartório chama `carimbar`. Esta é a porta que pode avançar a data com a mesma palavra.
+
+> `cel.julgada_em = agora`
+>
+> `cel.impressao = impressao`
+>
+> `cel.insumos_em = agora`
+
+`app/ponto/portas/celula.py:1881-1885`
+
+Há ainda uma limitação relevante na impressão. Ela registra batidas, cobertura, chamados, DNA, teto, versão e outros insumos, mas `folga_nao_definida` não figura na assinatura nem nas partes do hash. `app/ponto/services/cartorio.py:504-595`. Se isso produziu um pulo indevido nos 55 dias [nao verificado].
+
+Exemplo do dado raspado, col204 em 18/11, com `veredito_em=18/11 15:40` e `julgada_em=21/12 06:27`. O encerramento no segundo instante não demonstra encerramento no primeiro. `x_1_dias.jsonl:1`, `app/ponto/turnos.py:2066-2096`.
+
+## 3. Há chamado para esses dias?
+
+Existência, quantidade, status e autoria dos chamados nos 55 dias **[nao verificado]**.
+
+Os leitores que respondem são:
+
+- `dias_do_fato(chamados)` para associar todos os chamados ao dia correto. `app/chamados/juizes.py:177-183`.
+- `chamados_que_falam_de_batida(colab)` para o universo específico do cartório, por `dia_do_fato(ch, fortes=True)`. `app/ponto/services/cartorio.py:133-159`.
+- `fio_vivo(perguntas)` para distinguir chamado existente de cobrança efetivamente viva. `app/chamados/juizes.py:1707-1720`.
+
+O `concorde` sem protestos tem consequências concretas.
+
+**Impede a emissão de furo parcial**, porque o emissor exige:
+
+> `_cobraria_parcial = ('FURO_PARCIAL' in cods and not esta_desligado(c) and not _fora_do_piso)`
+
+`app/ponto/services/cartorio.py:2158`
+
+**Impede a pergunta da fábrica:**
+
+> `if cel.veredito and cel.veredito not in CelulaDia.VEREDITOS_ACUSAM:`
+>
+> `    return []   # nasceria muda`
+
+`app/chamados/services/fabrica_da_celula.py:120-121`
+
+**Pode absolver chamado existente**, conforme os predicados de lastro, marcos pendentes e conversa. O reconciliador dos chamados de turno lê `_absolvido_pela_celula`; a guarda `perguntas_que_seguram_csf` preserva determinadas conversas. `app/chamados/reconciliador.py:1297-1343`.
+
+Um chamado vivo também pode coexistir com `concorde` quando ficou sem fio ou deixou de protestar. `app/ponto/services/cartorio.py:1783-1807`.
+
+A folha lê a mesma lavra:
+
+> `elif c.veredito in CelulaDia.VEREDITOS_ACUSAM:`
+
+`app/folha/export.py:1478`
+
+`concorde` está fora dessa tupla. Isso é compatível com o `segura=null` de x_1. `app/escala/models.py:1927-1928`, `x_1_dias.jsonl:1-55`.
+
+## 4. Lei, corte e obra dona
+
+| Referência | Texto literal |
+|---|---|
+| L-073 — `app/docs/LEIS.md:102` | `so valem comparar INSTANTE ou exigir FATO ENCERRADO` |
+| L-061 — `app/docs/LEIS.md:97` | `O CONSUMIDOR LE A LAMPADA, nunca re-julga: chamado, pergunta, tela e folha leem a celula/ata` |
+| L-099 — `app/docs/LEIS.md:124` | `se aparece errado no espelho, esta errado em todo lugar do sistema; se aparece certo, esta certo em todo lugar.` |
+| L-124 — `app/docs/LEIS.md:147` | `o passado fica FOTO ate fato novo; o alcance do corte 07/10 acontece UMA vez, no BACKFILL UNICO no fim, nao a cada pouso.` |
+| Corte atual — `app/docs/CORTES.md:1503` | `quero uma regra fixa que, quando o dia cair nessas condicoes, chama o DP para resolver e decidir.` |
+| Corte atual — `app/docs/CORTES.md:1506` | `O DONO DE CADA DIA, pela L-099 (app/docs/LEIS.md:124), sem veredito automatico.` |
+
+Há precedentes registrados para classes vizinhas.
+
+- **CELULA-CONCORDE-NO-MEIO-DO-TURNO**, fechada em 26/10. A cura acrescentou `enc` à impressão para rejulgar depois do fim do turno. `app/docs/BACKLOG.md:1918`.
+- **CONCORDE-CLASSE-B**, fechada em 24/10, com dono CADASTRO por `folga_nao_definida`, no universo com realizado positivo. `app/docs/BACKLOG.md:1729`.
+- **LAVRA-PREMATURA-CONCORDE**, fechada em 11/12, com a indicação literal `MORTA, sem mexida e sem dono`. `app/docs/BACKLOG.md:2770`.
+- **BACKFILL-UNICO**, `SO REGISTRADA, sem construir`. `app/docs/BACKLOG.md:1110`.
+- **DIA-DA-BATIDA-JUIZ-UNICO**, com lista única ao DP e desenho em leitura. `app/docs/BACKLOG.md:1943`.
+
+A obra atual abrange a investigação e o desenho da lista. A causa demonstrada e o dono específico de cada um destes 55 dias continuam **[nao verificado]**.
+
+## 5. Sonda somente leitura
+
+A sonda abaixo fixa os 55 registros de x_1, executa o julgamento normal e o forçado em sombra, seguindo a seleção histórica do cartório. Instrumenta os insumos e retornos das funções reais em memória. `app/ponto/management/commands/processar_cartorio.py:64-70`, `app/ponto/services/cartorio.py:1015-1037`, `:1237`.
+
+Os totais saem por competência, porta e universo, com pessoas distintas dentro de cada parte. As portas simultâneas podem sobrepor-se. A apuração histórica usa os campos e a trilha sobreviventes, por isso conserva `[nao verificado]` quando falta a fotografia do ato original. Execução em produção [nao verificado].
+
+```python
+import sys
+sys.dont_write_bytecode = True
+
+import json
+import logging
+import traceback
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+
+logging.disable(logging.CRITICAL)
+
+from django.db import connection, transaction
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from chamados.catalogo.motor import VIVOS
+from chamados.juizes import dias_do_fato, fio_vivo
+from chamados.models import ChamadoColaborador
+from chamados.services.fabrica_da_celula import motivos_a_perguntar
+from colaboradores.models import Colaborador, Empresa
+from colaboradores.services.desligamento import esta_desligado
+from core.constants import isento_ponto
+from core.models import LogAuditoria
+from escala.models import CelulaDia
+from folha.export import competencia_entregue, motivos_retencao_celula
+from ponto import supra_juiz
+from ponto.janelas import janela_fechamento
+from ponto.models import Ausencia, Batida, DiaPago
+from ponto.services import cartorio
+from ponto.services.dia_decidido import decididos_do_periodo
+from ponto.services.dia_pago import pago_do_dia
+from ponto.services.fechamento import universo_da_competencia
+from ponto.turnos import CargaDaJanela, dia_das_batidas, dia_encerrado_motivo
+
+PARTE = "0/4"
+COMPS = ((10, 2026), (11, 2026), (12, 2026))
+EMPRESAS = (1, 2, 3, 4)
+NV = "[nao verificado]"
+UM = timedelta(days=1)
+
+# x_1_dias.jsonl:1-55. Lista fixa, independente do resultado atual.
+X1 = {
+    10: {
+        924: "09-27 10-04", 964: "10-09 10-11 10-16",
+        988: "10-14", 473: "09-21", 945: "10-18",
+        362: "09-21", 446: "09-25", 618: "10-17",
+        622: "10-18", 822: "09-21", 243: "09-26",
+        583: "10-04", 787: "10-03",
+    },
+    11: {
+        204: "11-18", 564: "11-03 11-20", 964: "10-23",
+        945: "10-24", 1005: "11-10 11-17",
+        174: "10-24 10-26 11-01 11-15", 346: "11-14",
+        618: "10-21", 826: "11-07",
+        919: "11-05 11-08 11-12 11-15 11-17",
+    },
+    12: {
+        564: "11-26", 836: "12-20", 1104: "12-20",
+        1060: "12-05 12-07", 469: "12-04",
+        1057: "11-23 11-28 12-12", 1105: "12-17",
+        1061: "11-28", 346: "11-29", 618: "12-14",
+        990: "11-23", 1046: "11-22", 735: "12-17",
+        819: "11-25", 903: "11-29", 919: "11-26 11-30",
+    },
+}
+
+ALVOS = {
+    (cid, (mes, 2026), date.fromisoformat("2026-" + texto))
+    for mes, pessoas in X1.items()
+    for cid, dias in pessoas.items()
+    for texto in dias.split()
+}
+assert len(ALVOS) == 55
+
+# app/ponto/services/cartorio.py, linhas desta copia.
+PULOS = {
+    1491: "competencia_fechada_sem_vinculo",
+    1507: "competencia_entregue_sem_par",
+    1510: "impressao_igual",
+    1638: "competencia_fechada_sem_vinculo",
+    1641: "cedo_no_teto",
+    1673: "dia_ausente_na_grade",
+    1681: "competencia_entregue_sem_par",
+    1685: "impressao_igual",
+    1694: "L124_foto_sobras_sem_fato_novo",
+    1777: "impressao_igual_apos_comparar_sem_par",
+}
+ERROS = []
+CONTAS = defaultdict(Counter)
+GENTE = defaultdict(set)
+
+
+def col(cid):
+    return "col%03d" % cid
+
+
+def local(ts):
+    return timezone.localtime(ts).isoformat() if ts else None
+
+
+def dias(ini, fim):
+    return (ini + i * UM for i in range((fim - ini).days + 1))
+
+
+def sai(tipo, **dados):
+    print(tipo, json.dumps(dados, ensure_ascii=False,
+                           default=str, sort_keys=True), flush=True)
+
+
+def tentar(quem, etapa, fn, padrao=NV):
+    try:
+        with transaction.atomic():
+            return fn()
+    except Exception:
+        tipo, _, tb = sys.exc_info()
+        ERROS.append(quem)
+        sai("ERRO", quem=quem, etapa=etapa, tipo=tipo.__name__,
+            onde=["%s:%d:%s" % (f.filename.rsplit("/", 1)[-1],
+                                 f.lineno, f.name)
+                  for f in traceback.extract_tb(tb)[-4:]])
+        return padrao
+
+
+def sombra(p, cels, datas, agora, forcar):
+    # Le os locais do juiz real no retorno e os continues do cartorio.
+    # Nao chama lavrar_veredito, nem com save=False:
+    # aquela porta tambem pode escrever LogAuditoria.
+    reg = defaultdict(dict)
+    codigo_juiz = supra_juiz.classificar_dia.__code__
+    codigo_cartorio = cartorio._julgar_colab_corpo.__code__
+    campos_juiz = (
+        "tipo_dia", "prev", "real", "n_ok", "_n_missing",
+        "sem_ancora", "folga_nao_definida", "sem_fase",
+        "regua_degenerada", "sem_vinculo_no_dia",
+        "sem_vinculo_em_dia_de_trabalho", "dia_encerrado",
+        "turno_encerrado", "dia_de_cobranca",
+        "coberto_o_dia_inteiro", "cobertura_status",
+        "cobertura_parcial", "periodo_parcial",
+        "chamados_vivos", "chamados_total", "cobrancas_vivas",
+        "pre_adocao", "em_operacao_desde", "isento_ponto",
+        "batidas_no_dia", "falta_batida_exigivel",
+        "_tem_fato_dia", "_parcial_sem_resto", "ponta_sem_par",
+    )
+
+    def trace(frame, evento, arg):
+        codigo = frame.f_code
+        if codigo == codigo_juiz:
+            if evento == "return" and isinstance(arg, list):
+                f = frame.f_locals
+                d = f.get("data")
+                if d in datas:
+                    ins = {x: f[x] for x in campos_juiz if x in f}
+                    dia = f.get("dia") or {}
+                    ins.update(
+                        sem_ancora_grade=bool(dia.get("sem_ancora")),
+                        justificado=bool(dia.get("justificado")),
+                        celulas_grade=len(dia.get("celulas") or []),
+                        orfas=len(dia.get("orfas") or []),
+                        protesto_da_ponta=bool(f.get("protesto_da_ponta")),
+                    )
+                    reg[d]["insumos"] = ins
+                    reg[d]["retorno_juiz"] = [x[0] for x in arg]
+            return trace
+
+        if codigo != codigo_cartorio:
+            return None
+
+        if evento == "line":
+            f = frame.f_locals
+            cel = f.get("cel")
+            d = getattr(cel, "data", None)
+            if d not in datas:
+                return trace
+
+            linha = frame.f_lineno
+            r = reg[d]
+            if linha in PULOS:
+                r["pulo"] = PULOS[linha]
+                r["linha_pulo"] = linha
+                r["impressao_igual"] = f.get(
+                    "_em_dia", f.get("_em_dia_nb", NV))
+            elif linha == 1511:
+                r["pulo"] = "sem_adesao_ramo_especial"
+                r["linha_pulo"] = linha
+            elif linha == 1815:
+                r["lavra_prevista"] = f["_par_da_lavra"]
+                r["impressao_igual"] = f["_em_dia"]
+                r["impressao_atual"] = f["imp"]
+                r["veredito_explicito"] = f["_vd"]
+                r["ausencia_cobranca"] = getattr(f.get("cob"), "pk", None)
+                r["versao_regra"] = f["_regra_cache"].get(d)
+                r["motivo_encerramento"] = f["_enc"].get("m", {}).get(d, NV)
+            elif linha == 2159:
+                r["emissao"] = {
+                    "cobraria_parcial": f["_cobraria_parcial"],
+ 
+
+[truncado em 20000 de 36534 caracteres]
 
 ## 23/12 12:50 · sessao 3cb094b3a9cb · - · - · origem=Ronald (tmux)
 
@@ -1258,115 +1626,4 @@ Tempo efetivo e cobertura dos oito casos [nao verificado].
 - CONFERE deve apurar competências dos oito casos pela janela real da empresa, incluindo ausência do universo como divergência. `app/ponto/janelas.py:66-75`.
 - Tempo de execução e pagamento efetivamente exportado [nao verificado].
 
-## 23/12 11:52 · sessao 64381c29402c · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 9 | fila 3 | proximo: encerrar a tentativa sem pouso | onde: bin/registro_job.py:654
-
-## 6. MEDIDA
-
-**B1 — BLOQUEIA. O universo mistura tentativas, estados e linhas de trilha.**
-
-- Uma admissão Codex gera `abriu` e `fechou` com o mesmo PID. A medida conta ambas como DESCOBERTO quando falta registro correspondente. Uma tentativa vira duas. `bin/codex_pergunta.sh:574,809` · `bin/registro_job.py:654-660`.
-- Uma etapa preparada, ainda aguardando lançamento, também vira DESCOBERTO pela existência de `lanca.sh`. A preparação antecipada é parte explícita da cadeia. `bin/codex_pergunta.sh:1122-1134` · `bin/registro_job.py:624-625`.
-- DONO MORTO integra simultaneamente `sem_final` e DESCOBERTO. Os descobertos da sombra também integram DESCOBERTO global. Portanto, essas parcelas não constituem uma soma de tentativas distintas. `bin/registro_job.py:683-684,737-757`.
-
-**B2 — BLOQUEIA. O denominador dos vermelhos inclui recusa de vez.**
-
-Uma suite que recebe rc 75 da trava termina com SEM CAUSA e entra em `vermelhos`. A própria porta estabelece que rc 75 significa vez indisponível. Na volta, o mesmo rc recebe AMBIENTE e aumenta também `com_causa`. Isso altera o indicador dos 42%. `bin/suite.sh:35,993-1055` · `bin/trava_teste.sh:291` · `bin/volta_intermediaria.sh:143-144,169-170` · `bin/registro_job.py:429-433,745-752`.
-
-**B3 — BLOQUEIA. A cobertura da volta ainda perde evidência válida.**
-
-Contraexemplo pela porta real, com `OUT="logs/OBRA/volta recente"`. O shell produz o log normalmente. `_referencia` recusa o espaço, o escritor substitui a evidência pela referência ao código e a medida contabiliza o log como descoberto. R16 ensaia caminhos absoluto e relativo, ambos sem esse problema. `bin/volta_intermediaria.sh:87,155,172-175` · `bin/registro_job.py:277-280,443-446,626-630` · `bin/tests/test_registro_job.sh:812-821`.
-
-**B4 — BLOQUEIA. A atribuição por porta da sombra pode ser falsa.**
-
-`bin/sombra.sh --com-a-sombra "simular_folha exemplo" -- true` aceita o rótulo e produz a trilha que a medida atribui a `simular_folha.sh`. A ambiguidade é declarada, porém a contagem continua sendo incrementada na porta errada. `bin/sombra.sh:587-596` · `bin/sombra_trava.sh:24-31` · `bin/registro_job.py:676-684,759`.
-
-**B5 — BLOQUEIA. Perda conhecida de aviso pode desaparecer da contagem.**
-
-Se o fechamento de uma suite exceder seu prazo aguardando a trava do registro, com o canal de aviso indisponível, a CLI incrementa `_avisos_perdidos` e termina. O shell ignora a falha. Existe registro aberto, mas a perda conhecida permanece exclusivamente na memória do processo encerrado. `bin/registro_job.py:59-60,437-438,861-864` · `bin/suite.sh:46-54,80-83`.
-
-**Prazo da medida.** A cura de F9 está presente. Recuperação e varredura têm orçamentos independentes. O vencimento produz INDETERMINADA, progresso e contagens nulas de cobertura. `bin/registro_job.py:394-398,690-713`.
-
-Recibos efetivos de hoje classificados incorretamente e dimensão real das divergências [nao verificado]. Os anexos fornecidos contêm ensaios e mutantes, sem o censo de recibos de produção. [nao verificado]
-
-## 7. SEGREDO
-
-**B6 — BLOQUEIA. Caminho livre chega ao JSON pela porta normal.**
-
-`bin/suite.sh --dir "/tmp/nome ficticio"` encaminha o valor para `--arvore` antes da validação da candidata. `_arvore_pedida` transforma o caminho em relativo e conserva seus componentes, espaços e texto livre. O resultado entra em `declaracao.arvore`. A mesma passagem existe na volta e na bateria de host. `bin/suite.sh:61-68,265-266,282` · `bin/registro_job.py:283-299` · `bin/volta_intermediaria.sh:45-52` · `bin/suite_impacto_host.sh:45-47`.
-
-O aviso do módulo usa a classe da exceção. Os avisos substitutivos das portas usam mensagem fixa. R8 e R19 mordem a exposição nos argumentos inválidos, mas deixam de ensaiar o caminho declarado acima. `bin/registro_job.py:63-65,766-768` · `bin/suite.sh:49-54` · `bin/tests/test_registro_job.sh:353-373,961-963`.
-
-Exposição efetiva de dado pessoal [nao verificado].
-
-## 8. CUSTO
-
-- Cada tentativa concluída acrescenta **dois arquivos persistentes**, JSON e lock. São três publicações, com três sincronizações de arquivo e três de diretório, além das leituras e travas. `bin/registro_job.py:106-122,206-223,253-259,327-337,363-369` · `bin/colher_rc.py:66-83`.
-- A abertura percorre o acervo inteiro para recuperação, dentro do orçamento de 1,8 s. O fechamento dispõe de outro orçamento de 1,8 s. Tempo adicional efetivamente medido [nao verificado]. `bin/registro_job.py:69,394-398,413-423,436-446`.
-- Apenas a ACORDA representa 1.440 chamadas previstas por dia e, se todas registradas, **2.880 arquivos persistentes/dia**. `app/config/crons.py:346-347` · `bin/acorda.py:283,312` · `bin/registro_job.py:106-122`.
-
-**F1 — FILA. Retenção e custo crescente.** A lista de produtores da retenção não contempla `registro_jobs`. Após 30 dias, apenas a ACORDA pode acumular 86.400 arquivos persistentes. O custo e a eventual saturação reais estão [nao verificado]. `bin/retencao_disco.py:529-541` · `bin/registro_job.py:394-398`.
-
-## 9. PÉTREA
-
-Nenhum dos arquivos alterados integra diretamente a lista fechada. O novo selo tampouco nomeia os integrantes que fariam incidir a regra de fechamento por conteúdo. `bin/codex_pergunta.sh:345-358` · `bin/tests/test_registro_job.sh:1-1196`.
-
-Mudança direta de asserção de selo existente ausente do diff fornecido. Equivalência comportamental da bateria inteira [nao verificado].
-
-## 10. SELO
-
-Leitura das propriedades efetivamente cobradas:
-
-| Caso | Mordida encontrada |
-|---|---|
-| R1 | RC bruto/final e sinal. `bin/tests/test_registro_job.sh:61-73` |
-| R2 | Reserva concorrente exclusiva. `:76-83` |
-| R3 | Declaração imutável e término idempotente. `:86-105` |
-| R4 | Falha de escrita, trava ocupada e pipe cheio. `:108-143` |
-| R5 | Recuperação condicionada à vida do executor. Ressalva B7. `:149-188` |
-| R6 | Paternidade e subporta sem duplicação. `:195-208` |
-| R7 | RC, argv, ordem e competição dos auxiliares. `:244-279` |
-| R8 | Comando opaco e argumento inválido sanitizado. `:353-373` |
-| R9 | Varredura textual do escritor. Ressalva F2. `:376-385` |
-| R10 | Contagens, sombra e prazo ativo. Ressalva B7. `:388-461` |
-| R11 | Interrupção anterior à decisão. `:534-546` |
-| R12 | Decisão explícita no retorno verde. `:549-596` | [nao verificado]
-| R13 | Fato bruto, trava real e canal original de RC. `:606-651` |
-| R14 | Lançamento preservado sem escritor. `:658-700` |
-| R15 | Prazo e transporte da perda de aviso. `:703-749` |
-| R16 | Vínculo do recibo e evidência da volta. `:752-821` |
-| R17 | Paternidade entre raízes diferentes. `:824-873` |
-| R18 | Ausência do escritor e indisponibilidade do aviso. `:876-923` |
-| R19 | Distinção entre falha de exec e retorno do comando. `:929-963` |
-| R20 | RC bruto do host e decisão sem redirecionamento. `:966-982` |
-| R21 | Ausência de registro automático da sombra. `:985-1039` |
-| R22 | Posse do descritor pelo descendente. `:1051-1089` |
-| R23 | Entrega ordenada dos três sinais. `:1092-1129` |
-| R24 | Limpeza da decisão entre tentativas. `:1135-1176` |
-| C4 | Opção declarada pela bateria de host. `:1179-1189` |
-
-**B7 — BLOQUEIA. R5 e R10 dependem da velocidade da máquina.**
-
-R5 mantém o executor vivo por apenas 30 segundos e pressupõe que a primeira recuperação acontece dentro desse intervalo. R10 exige varredura completa de 200 registros dentro do prazo real. Contenção suficientemente longa reprova código correto. Ambos entram na bateria de host. `bin/tests/test_registro_job.sh:152,164,175-184,388-401` · `bin/suite_impacto_host.sh:58-59,92-105`.
-
-**B8 — BLOQUEIA. A certificação da morte pelo motivo correto está incompleta.**
-
-O M1a deve atingir a comparação de IDs em R21. Existe uma asserção imediatamente anterior, também sem texto, cobrando o RC. O extrato de x_5 não identifica qual morreu. O mesmo problema documental ocorre no M7b. O julgador de x_6 aceita qualquer `AssertionError`. `bin/tests/test_registro_job.sh:1022-1023,451,459` · `x_6_mutantes.txt:11-15`.
-
-Morte pelo motivo errado de M1a ou M7b [nao verificado]. As demais mensagens de x_5 são compatíveis com as propriedades pretendidas.
-
-## 11. CLASSES RECORRENTES
-
-**B9 — BLOQUEIA. Derivação paralela da decisão da volta.**
-
-Contraexemplo com `OUT.log` gravável e `OUT.porque` sendo um diretório. A condição de preparação falha, a suite não é chamada, a volta decide INFRA e o instrumento declara decisão `suite`. A guarda nova comprova que o grupo chegou ao fim, mas a derivação posterior atribui a decisão a uma etapa que não executou. `bin/volta_intermediaria.sh:117-135,151-165`.
-
-- **F2 — FILA. Segundo escritor.** R9 é uma busca textual. Um escritor que importe `pasta()` e publique diretamente no caminho retornado escaparia sem mencionar `registro_jobs`. Produtor desse tipo na cópia [nao verificado]. `bin/tests/test_registro_job.sh:376-385` · `bin/registro_job.py:96-97`.
-- **F3 — FILA. Validação do recibo.** Um `r.rc` reescrito com RC divergente e o mesmo ID continua coberto, pois o vínculo exige somente ID, estado terminado e caminho. Produtor real dessa divergência [nao verificado]. `bin/registro_job.py:615-623` · `bin/tests/test_registro_job.sh:764-778`.
-
-O escritor continua centralizado e reutiliza a publicação existente. Há leitor pela CLI `medida`. Efeito em produção [nao verificado]. `bin/registro_job.py:253-259,859-860`.
-
-A ausência de instrumentação automática das três portas da sombra está autorizada. O encerramento decorre do teto desta última volta. `app/docs/CORTES.md:1482`.
-
-_6797 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6798 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
