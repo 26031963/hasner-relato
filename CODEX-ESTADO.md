@@ -1,7 +1,123 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 23:00** · publicado em **22/12/2026 22:59** (UTC-3)
+> Ultima resposta processada: **22/12/2026 23:01** · publicado em **22/12/2026 23:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 23:01 · sessao 6a9170b300dd · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: vermelho | proximo: conferir e autorizar ajuste das asserções fora de ARQUIVOS | onde: app/ponto/tests/test_razao_sobra_c11_sem_banco.py:79
+
+**OBRA DIA-DA-BATIDA-JUIZ-UNICO — causa D**
+
+### CURA
+
+Implementada nos três arquivos autorizados.
+
+- P1: as duas portas recebem `dias_das_batidas=None` por nome, preservando a consulta ao juiz quando o mapa é omitido (`app/ponto/services/espelho.py:390`, `:1032`, `:1232`).
+- P2: o calendário entrega `_carga.dia_das_batidas(colaborador)` sem corte temporal (`app/colaboradores/services/calendario.py:789`).
+- P4: teto 55 preservado (`app/core/tests/test_selo_performance.py:260`). Medição após a cura [não verificado].
+
+### P3 — Prova da equivalência
+
+Para o mesmo estado das marcas e do cadastro:
+
+1. A carga cobre `[data_ini, data_fim]`, enquanto a apuração termina em `min(fim, hoje)` (`app/colaboradores/services/calendario.py:429`, `app/ponto/services/espelho.py:394`).
+2. A apuração carrega marcas com margem de um dia de cada lado. O juiz apresenta PKs com margem de dois dias à esquerda e um à direita. Portanto, toda PK carregada pela apuração está contida na janela de apresentação da carga (`app/ponto/janelas.py:12-19`, `app/ponto/turnos.py:1848-1861`, `app/ponto/services/espelho.py:1082-1083`).
+3. Ambos recebem o histórico apurável inteiro, na ordem de instante e PK. A janela solicitada apenas recorta a apresentação depois do julgamento (`app/colaboradores/services/calendario.py:440-444`, `app/ponto/turnos.py:3170-3180`, `:3200-3247`).
+4. A carga contém todos os vínculos do colaborador. O juiz singular carrega os candidatos da extensão histórica e as geradoras das células. Ambos chegam à mesma autoridade de vigência e às mesmas geradoras. O desempate possui unicidade por colaborador e data de início (`app/ponto/turnos.py:3333-3345`, `:3228-3239`, `app/escala/alimentacao.py:150-162`, `:283-298`, `app/escala/models.py:1151`).
+
+Assim, sob essas condições, o recorte maior conserva a resposta de cada PK da apuração.
+
+### RED-CERTO
+
+Teste escrito antes da cura em `app/colaboradores/tests/test_calendario_le_dia_pago.py:255`.
+
+O caso congela o relógio às 22h, com entrada às 19h e saída às 07h do dia seguinte, pela rota real do calendário.
+
+| Cobrança | BASE esperada |
+|---|---|
+| Uma carga histórica efetiva | Vermelho: 2 cargas |
+| Igualdade do mapa por PK, inclusive saída futura | Verde | [nao verificado]
+| Porta chamada sem mapa consulta o juiz | Verde | [nao verificado]
+
+Resultados ORM na BASE e após a cura [não verificado]. As cobranças estão nas linhas `314-327` do teste. [nao verificado]
+
+### MUTANTES
+
+**M1 — Calendário omite o mapa.** Deve morrer na contagem de cargas.
+
+```diff
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -786,6 +786,4 @@
+                 sobras_por_data=sobras_por_data, turnos=turnos_calendario,
+                 medir_abertos=_medir_abertos, com_recortes_he=bool(fora_map),
+-                # A apuração considera o histórico inteiro, inclusive as marcas depois de agora.
+-                dias_das_batidas=_carga.dia_das_batidas(colaborador),
+             )
+             if _medir_abertos:
+```
+
+**M2 — Calendário corta em agora.** Deve morrer pela ausência da PK da saída futura.
+
+```diff
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -787,5 +787,5 @@
+                 medir_abertos=_medir_abertos, com_recortes_he=bool(fora_map),
+                 # A apuração considera o histórico inteiro, inclusive as marcas depois de agora.
+-                dias_das_batidas=_carga.dia_das_batidas(colaborador),
++                dias_das_batidas=_carga.dia_das_batidas(colaborador, ate=agora),
+             )
+             if _medir_abertos:
+```
+
+**M3 — Autoridade ignora mapa recebido.** Deve morrer na contagem de cargas.
+
+```diff
+--- a/app/ponto/services/espelho.py
++++ b/app/ponto/services/espelho.py
+@@ -1230,6 +1230,5 @@
+             return ultimas_batidas_apuraveis([colaborador.pk]).get(colaborador.pk)
+
+-        if dias_das_batidas is None:
+-            dias_das_batidas = _dia_das_batidas(colaborador, ini, fim) if batidas else {}
++        dias_das_batidas = _dia_das_batidas(colaborador, ini, fim) if batidas else {}
+         _ap = _apurar_por_fatia(colaborador, ini, fim, batidas, _escalas, _celulas, _montar_motor,
+                                 competencia=competencia, celulas_da_geometria=_celulas_da_geometria,
+```
+
+**M4 — Autoridade usa mapa vazio quando omitido.** Deve morrer na cobrança da consulta ao juiz.
+
+```diff
+--- a/app/ponto/services/espelho.py
++++ b/app/ponto/services/espelho.py
+@@ -1231,5 +1231,5 @@
+
+         if dias_das_batidas is None:
+-            dias_das_batidas = _dia_das_batidas(colaborador, ini, fim) if batidas else {}
++            dias_das_batidas = {}
+         _ap = _apurar_por_fatia(colaborador, ini, fim, batidas, _escalas, _celulas, _montar_motor,
+                                 competencia=competencia, celulas_da_geometria=_celulas_da_geometria,
+```
+
+Execução dos quatro mutantes pela sessão [não verificado].
+
+### BLOQUEIO FORA DE ARQUIVOS
+
+Confirmei uma incompatibilidade executando o selo sem banco. A asserção em `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:79` passa na BASE e falha após a cura porque exige a chamada sem `dias_das_batidas`. A asserção da linha 412 exige igualmente a assinatura anterior. Sua execução ficou bloqueada pela ausência de Django.
+
+Ambas permanecem fora do escopo autorizado.
+
+### P5 — Espelho
+
+Confirmada a duplicidade existente. A tela chama `autoridade_do_periodo` e depois `montar_dias`, que consulta novamente o juiz (`app/ponto/services/espelho.py:1313`, `:1334`, `:486`).
+
+### ENTREGA
+
+Seis testes existentes sem banco passaram. A sintaxe dos três arquivos alterados e `git diff --check` passaram. Suite ORM, teto 55 e caso de origem após a cura [não verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/espelho.py:1232, testemunha=app/colaboradores/services/calendario.py:789, RED=app/colaboradores/tests/test_calendario_le_dia_pago.py:255, quem-mais-le=app/ponto/services/espelho.py:486, juizes novos=0, padrao=Single Source of Truth.
 
 ## 22/12 23:00 · sessao f1776c23bed2 · - · - · origem=Ronald (tmux)
 
@@ -1126,12 +1242,4 @@ M11 exige o teste direto com mapa contendo a PK retratada, pois as duas portas r
 
 M1–M4 conferidos por leitura estática. Rótulos completos, trechos únicos e asserções foram enviados ao agente principal. A morte efetiva permanece [nao verificado].
 
-## 22/12 20:39 · sessao a8a50ae636ed · - · - · origem=Ronald (tmux)
-
-M5–M8 conferidos por leitura estática. Os respectivos trechos são únicos em `app/ponto/services/fechamento.py:421,1061,1115`, e os rótulos existem nas classes de teste indicadas ao agente principal.
-
-M7 merece atenção especial. Em D15, a remoção da publicação do dia também elimina o aviso esperado por `assertLogs`, podendo causar falha antes da asserção de minutos (`app/ponto/tests/test_o85_buraco_de_vinculo.py:500,502,506`).
-
-A execução dos mutantes permanece [nao verificado].
-
-_6564 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6565 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
