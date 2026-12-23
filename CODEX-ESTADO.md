@@ -1,7 +1,631 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 01:58** · publicado em **23/12/2026 01:58** (UTC-3)
+> Ultima resposta processada: **23/12/2026 01:59** · publicado em **23/12/2026 01:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 01:59 · sessao 9821056e4020 · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
+
+RESUMO: achado | proximo: sessao roda a sonda na sombra | onde: app/ponto/motor_calculo_v2.py:635
+
+### O que a sonda responde
+
+| Item | Medida | Código real |
+|---|---|---|
+| 1 | Dias julgados ausentes do conjunto civil da pessoa e do conjunto civil de cada chamada, incluindo as guardas anteriores ao laço | `app/ponto/motor_calculo_v2.py:617-636,993-1004,2734-2744` |
+| 2 | Célula existente, resposta do juiz, guarda efetivamente percorrida e diferença financeira em memória | `app/ponto/motor_calculo_v2.py:668-777`, `app/ponto/services/fechamento.py:1229-1391` |
+| 3 | Reservas efetivamente utilizadas, deduplicadas por pessoa, instante de entrada e lugar | `app/ponto/motor_calculo_v2.py:743-744,2798` |
+| 4 | Decomposição das divergências M01 pela presença do dia julgado no conjunto original | `app/ponto/motor_calculo_v2.py:635` |
+
+A intervenção adiciona exclusivamente os dias fornecidos por `_dia_juiz_para_marco` que estão dentro da janela da competência. Assim, uma pessoa sem nenhum dia ausente do conjunto da chamada conserva exatamente o mesmo conjunto percorrido pelo laço. Os turnos julgados cujo dia não chegou ao mapa também são explicitados, pois o mapa guarda somente batidas gravadas como E. `app/ponto/motor_calculo_v2.py:635,668,993-1004`
+
+O número antigo de 4.713 dias da competência 11 veio da união dos dias civis e julgados de 4.969 passagens divergentes, com deduplicação por pessoa e data e corte pela janela. Cada passagem podia contribuir com dois dias, um dia ou nenhum. A distribuição efetiva ainda é [nao verificado] (anexos `x_2_sonda_2212.py.txt`, expressão `ds = {d for d in (usado, julgado) ...}`, e `x_3_medida_2212.md`).
+
+Para o col382, hoje `calcular_mes` já recebe o dia do turno e o utiliza na atribuição da jornada e no DSR. A intervenção examinada pode mudar a leitura da ata de 20/09, a substituição dos períodos e os respectivos intervalos. O efeito em minutos permanece [nao verificado]. `app/ponto/motor_calculo_v2.py:2734-2744,2798,3010-3016,668-777`
+
+A competência 09 permite derivação em memória com `calcular_devido=True`. A guarda da leitura do gravado está condicionada a `not calcular_devido`. `app/ponto/services/fechamento.py:39-53,798-814`
+
+**Tempo estimado.** Usando os 338 segundos informados para a empresa 2, a estimativa é `338 × (1 + 2f)` segundos, onde `f` é a fração do custo da apuração correspondente às pessoas selecionadas pelo item 1. Com 5% do custo, aproximadamente 372 segundos. Com todas as pessoas, aproximadamente 1.014 segundos. Há ainda o custo da instrumentação, da carga histórica e do caso de origem. Tempos reais e proporção de pessoas afetadas [nao verificado].
+
+**Limites da verificação.** A sonda foi escrita pela leitura da cópia. Execução, resultados da sombra, identidade do retrato atual com o de 22/12 e cobertura de exceções silenciosas fora das funções instrumentadas e do contador `observ.engolidos` [nao verificado]. O controle sintético percorre o `calcular_mes` real com insumos em memória. O caso real percorre também o fechamento completo.
+
+Comando da sessão [nao verificado em execução]:
+
+`bin/sonda_leitura.sh --sombra <arquivo.py>`
+
+### Sonda única
+
+```python
+import sys
+sys.dont_write_bytecode = True
+
+import ast
+import inspect
+import io
+import json
+import logging
+import os
+import textwrap
+import time
+
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from copy import copy, deepcopy
+from dataclasses import fields, asdict
+from datetime import date, datetime, time as hora, timedelta
+from decimal import Decimal
+from types import SimpleNamespace
+from unittest.mock import patch
+
+ANO = 2026
+MESES = (11, 12)
+LUGARES = ("M02", "M03", "M13")
+UM = timedelta(days=1)
+SAIDA = sys.stdout
+
+os.environ.setdefault("SONDA_EMPRESAS", "")
+
+
+class Falha(BaseException):
+    pass
+
+
+class Silencio(io.TextIOBase):
+    def write(self, s):
+        return len(s)
+
+
+def exigir(condicao, operacao):
+    if not condicao:
+        raise Falha(operacao)
+
+
+def col(cid):
+    if cid == -382:
+        return "col382"
+    return "col%03d" % cid
+
+
+def json_valor(v):
+    if isinstance(v, datetime):
+        from ponto.motor_calculo_v2 import localizar
+        return localizar(v).isoformat()
+    if isinstance(v, (date, hora)):
+        return v.isoformat()
+    if isinstance(v, Decimal):
+        return float(v)
+    raise Falha("serializacao " + type(v).__name__)
+
+
+def emitir(**dados):
+    print(
+        json.dumps(
+            dados, ensure_ascii=False, allow_nan=False,
+            default=json_valor
+        ),
+        file=SAIDA, flush=True
+    )
+
+
+def forma(n):
+    return ast.dump(n, include_attributes=False)
+
+
+def analisar(s):
+    n = ast.parse(s).body[0]
+    return n.value if isinstance(n, ast.Expr) else n
+
+
+def unico(arvore, expr, lugar):
+    encontrados = [
+        n for n in ast.walk(arvore)
+        if forma(n) == forma(analisar(expr))
+    ]
+    exigir(
+        len(encontrados) == 1,
+        "ancora %s ocorrencias=%d" % (lugar, len(encontrados))
+    )
+    return encontrados[0]
+
+
+def instalar(fn, especificacoes, observar, *,
+             antes=(), contagens=(), vigiar_excecoes=False):
+    linhas, inicio = inspect.getsourcelines(fn)
+    arquivo = inspect.getsourcefile(fn)
+    arvore = ast.parse(textwrap.dedent("".join(linhas)))
+    raiz = arvore.body[0]
+    trocas = {}
+    insercoes = {}
+
+    for expr, esperado in contagens:
+        n = sum(
+            forma(x) == forma(analisar(expr))
+            for x in ast.walk(raiz)
+        )
+        exigir(
+            n == esperado,
+            "ancora %s %s ocorrencias=%d"
+            % (fn.__qualname__, expr, n)
+        )
+
+    for lugar, ancora, alvo, identidade in especificacoes:
+        contexto = unico(raiz, ancora, lugar)
+        no = unico(contexto, alvo, lugar)
+
+        exigir(id(no) not in trocas, "ancora sobreposta " + lugar)
+        trocas[id(no)] = (lugar, identidade)
+
+        emitir(
+            tipo="ANCORA", lugar=lugar,
+            arquivo=arquivo.split("/app/")[-1],
+            funcao=fn.__qualname__,
+            linha=inicio + no.lineno - 1
+        )
+
+    for lugar, ancora, instrucao in antes:
+        no = unico(raiz, ancora, lugar)
+        exigir(isinstance(no, ast.stmt), "ancora instrucao " + lugar)
+        exigir(id(no) not in insercoes, "ancora sobreposta " + lugar)
+
+        insercoes[id(no)] = [
+            ast.copy_location(n, no)
+            for n in ast.parse(instrucao).body
+        ]
+
+        emitir(
+            tipo="ANCORA", lugar=lugar,
+            arquivo=arquivo.split("/app/")[-1],
+            funcao=fn.__qualname__,
+            linha=inicio + no.lineno - 1
+        )
+
+    class Instrumentar(ast.NodeTransformer):
+        def visit(self, n):
+            chave = id(n)
+            # Visita primeiro os filhos, pois M01 está dentro
+            # da expressão usada pela âncora DIAS.
+            n = super().visit(n)
+
+            if chave in trocas:
+                lugar, identidade = trocas[chave]
+                n = ast.copy_location(
+                    ast.Call(
+                        func=ast.Name(
+                            id="_sonda_evento", ctx=ast.Load()
+                        ),
+                        args=[
+                            ast.Constant(lugar),
+                            n,
+                            ast.parse(identidade, mode="eval").body,
+                        ],
+                        keywords=[]
+                    ),
+                    n
+                )
+
+            if chave in insercoes:
+                return insercoes[chave] + [n]
+
+            return n
+
+        def visit_ExceptHandler(self, n):
+            n = self.generic_visit(n)
+
+            if (
+                vigiar_excecoes
+                and isinstance(n.type, ast.Name)
+                and n.type.id == "Exception"
+            ):
+                chamada = ast.Expr(
+                    value=ast.Call(
+                        func=ast.Name(
+                            id="_sonda_excecao", ctx=ast.Load()
+                        ),
+                        args=[
+                            ast.Constant(
+                                arquivo.split("/app/")[-1]
+                                + ":" + str(inicio + n.lineno - 1)
+                                + ":" + fn.__qualname__
+                            )
+                        ],
+                        keywords=[]
+                    )
+                )
+                n.body.insert(0, ast.copy_location(chamada, n))
+
+            return n
+
+    arvore = Instrumentar().visit(arvore)
+
+    # Preserva o objeto função, defaults e anotações originais.
+    raiz.decorator_list = []
+    raiz.returns = None
+    raiz.args.defaults = []
+    raiz.args.kw_defaults = [None] * len(raiz.args.kwonlyargs)
+
+    for arg in ast.walk(raiz.args):
+        if isinstance(arg, ast.arg):
+            arg.annotation = None
+
+    ast.fix_missing_locations(arvore)
+    ast.increment_lineno(arvore, inicio - 1)
+
+    ns = {}
+    gs = fn.__globals__
+    gs["_sonda_evento"] = observar
+    gs["_sonda_excecao"] = observar_excecao
+
+    exec(compile(arvore, arquivo, "exec"), gs, ns)
+
+    codigo = ns[fn.__name__].__code__
+    exigir(
+        codigo.co_freevars == fn.__code__.co_freevars,
+        "closure " + fn.__qualname__
+    )
+    fn.__code__ = codigo
+
+
+def log_seguro(logger, registro):
+    if registro.levelno < logging.ERROR:
+        return
+
+    if (
+        registro.msg == "best-effort falhou: operacao=%s %s causa=%r"
+        and registro.args
+        and registro.args[0] == "tipo_marco_divergente"
+    ):
+        return
+
+    raise Falha("log " + registro.name + "." + registro.funcName)
+
+
+ATIVO = None
+
+
+def observar_excecao(operacao):
+    exc = sys.exc_info()[1]
+
+    # Sentinela explícita do fechamento para ausência de grade.
+    # O resultado dessa guarda é None e será preservado no DIFF.
+    if type(exc).__name__ == "_GradeSemCelula":
+        if ATIVO is not None:
+            ATIVO.grade_sem_celula += 1
+        return
+
+    raise Falha(
+        "excecao capturada " + operacao + " "
+        + type(exc).__name__
+    )
+
+
+def executar():
+    global ATIVO
+
+    from django.db import connection, transaction
+    from django.utils import timezone
+
+    from core import observ
+    from colaboradores.models import Colaborador
+    from escala.models import TipoEscala, CelulaDia
+
+    from ponto import motor_calculo_v2 as motor
+    from ponto import turnos, juiz_batida
+    from ponto.janelas import janela_fechamento
+    from ponto.services import fechamento as fech
+
+    localizar = motor.localizar
+    M = motor.MotorBase
+
+    agora = timezone.now()
+    if os.environ.get("SONDA_AGORA"):
+        agora = datetime.fromisoformat(os.environ["SONDA_AGORA"])
+
+    exigir(timezone.is_aware(agora), "SONDA_AGORA sem fuso")
+
+    tempos = Counter()
+    antigos = Counter()
+    filtros = []
+    totais = defaultdict(list)
+    diffs = defaultdict(list)
+
+    def chamar(op, func):
+        antes = observ.engolidos()["por_operacao"]
+        t0 = time.monotonic()
+
+        try:
+            return func()
+        except Falha:
+            raise
+        except Exception as exc:
+            raise Falha(op + " " + type(exc).__name__) from None
+        finally:
+            tempos[op] += time.monotonic() - t0
+            depois = observ.engolidos()["por_operacao"]
+
+            for chave, total in depois.items():
+                delta = total - antes.get(chave, 0)
+                if not delta:
+                    continue
+                if chave.endswith(".tipo_marco_divergente"):
+                    antigos[op] += delta
+                else:
+                    raise Falha(op + " engolido " + chave)
+
+    def novo_lote(ids):
+        historicos = defaultdict(list)
+        instantes = defaultdict(set)
+
+        qs = turnos.batidas_apuraveis(None).filter(
+            colaborador_id__in=ids
+        ).order_by("colaborador_id", "timestamp", "pk")
+
+        for b in qs.iterator(chunk_size=5000):
+            historicos[b.colaborador_id].append(b)
+            instantes[
+                (b.colaborador_id, localizar(b.timestamp))
+            ].add(b.pk)
+
+        julgados = turnos._carregar_dias_das_batidas(
+            sorted(ids), batidas_lidas={None: historicos}
+        )
+
+        # A projeção por PK reproduz a referência de x_2.
+        # A pertença efetiva a um turno é conservada à parte.
+        mapas = {}
+        reclamados = defaultdict(set)
+
+        for cid, (ts, mapa) in julgados.items():
+            mapas[cid] = mapa
+            for t in ts:
+                if t.data_turno is not None:
+                    for b in t.batidas:
+                        reclamados[(cid, b.pk)].add(t.data_turno)
+
+        return SimpleNamespace(
+            historicos=historicos,
+            instantes=instantes,
+            mapas=mapas,
+            reclamados=reclamados
+        )
+
+    class Passada:
+        def __init__(self, mes, emp, ids, ini, fim, lote,
+                     modo, rotulo="FROTA"):
+            self.mes = mes
+            self.emp = emp
+            self.ids = set(ids)
+            self.ini = ini
+            self.fim = fim
+            self.lote = lote
+            self.modo = modo
+            self.rotulo = rotulo
+
+            self.civis = {
+                cid: {
+                    localizar(b.timestamp).date()
+                    for b in lote.historicos.get(cid, ())
+                    if ini <= localizar(b.timestamp).date() <= fim
+                }
+                for cid in ids
+            }
+
+            self.resultados = {}
+            self.nchamadas = Counter()
+            self.chamadas_externas = Counter()
+            self.pessoas_motor = set()
+            self.turnos = set()
+            self.turnos_julgados = set()
+            self.turnos_julgados_na_janela = set()
+            self.turnos_sem_dia = set()
+            self.turnos_sem_entrada = set()
+            self.turnos_sem_chave = set()
+
+            self.cont = Counter()
+            self.a = set()
+            self.b = set()
+            self.fora_a = set()
+            self.fora_b = set()
+            self.a_sem_mapa = set()
+            self.b_sem_mapa = set()
+
+            self.com_celula = set()
+            self.guardas = Counter()
+            self.dias_por_guarda = defaultdict(set)
+
+            self.adicionados = set()
+            self.visitados_adicionados = set()
+
+            self.m01 = Counter()
+            self.m01_dias = set()
+
+            self.reservas = defaultdict(dict)
+            self.consultadas = defaultdict(set)
+            self.grade_sem_celula = 0
+
+        def dentro(self, dia):
+            return dia is not None and self.ini <= dia <= self.fim
+
+        def linha(self, tipo, **dados):
+            emitir(
+                tipo=tipo, rotulo=self.rotulo,
+                comp=self.mes, empresa=self.emp,
+                modo=self.modo, **dados
+            )
+
+    def frame_fechamento():
+        f = sys._getframe(1)
+        while f:
+            if f.f_code is fech.recalcular_fechamento_mes.__code__:
+                return f
+            f = f.f_back
+        return None
+
+    def pessoa_atual():
+        if ATIVO.rotulo == "CONTROLE-SINTETICO":
+            return -382
+
+        f = frame_fechamento()
+        exigir(
+            f is not None and "colab" in f.f_locals,
+            "identidade colaborador motor"
+        )
+        cid = f.f_locals["colab"].pk
+        exigir(cid in ATIVO.ids, "colaborador fora do escopo")
+        return cid
+
+    def por_instante(bs):
+        out = defaultdict(list)
+        for b in bs:
+            if getattr(b, "timestamp", None) is not None:
+                out[localizar(b.timestamp)].append(b)
+        return out
+
+    def instante(b):
+        return localizar(b.timestamp) if b is not None else None
+
+    def ficha_turno(t):
+        return {
+            "dia": t.data_turno,
+            "entrada": instante(t.entrada),
+            "saida": instante(t.saida),
+            "aberto": bool(t.aberto),
+            "batidas": [
+                {
+                    "instante": instante(b),
+                    "tipo_gravado": b.tipo
+                }
+                for b in t.batidas
+            ],
+        }
+
+    def assinatura_turno(cid, t):
+        return (
+            cid, t.data_turno, instante(t.entrada), instante(t.saida),
+            tuple((instante(b), b.tipo) for b in t.batidas)
+        )
+
+    def origem_do_motor(obj):
+        f = sys._getframe(1)
+
+        while f:
+            if f.f_code is fech.apurar_por_fatia.__code__:
+                return "fatia"
+
+            if (
+                f.f_code is fech.recalcular_fechamento_mes.__code__
+                and f.f_locals.get("_motor_orfa") is obj
+            ):
+                return "orfa"
+
+            f = f.f_back
+
+        if ATIVO.rotulo == "CONTROLE-SINTETICO":
+            return "sintetico"
+
+        return "outro_chamador"
+
+    def nova_chamada(obj, brutas, limpas, ts, mapa, externa=False):
+        p = ATIVO
+        cid = pessoa_atual()
+        p.nchamadas[cid] += 1
+        p.pessoas_motor.add(cid)
+
+        origem = origem_do_motor(obj)
+        if externa:
+            origem = "fora_de_calcular_mes"
+            p.chamadas_externas[
+                (type(obj).__name__, bool(mapa))
+            ] += 1
+
+        membros = defaultdict(list)
+        entradas_turnos = set()
+        por_dia = defaultdict(list)
+        turnos_validos = []
+
+        # Conserva a resposta efetivamente utilizada nesta chamada.
+        for t in ts:
+            chave = assinatura_turno(cid, t)
+            p.turnos.add(chave)
+
+            if t.data_turno is None:
+                p.turnos_sem_dia.add(chave)
+
+            if t.entrada is None:
+                p.turnos_sem_entrada.add(chave)
+
+            for b in t.batidas:
+                membros[instante(b)].append((t, b))
+
+            if t.data_turno is None or t.entrada is None:
+                if p.modo == "hoje":
+                    p.linha(
+                        "ITEM1_TURNO_INVALIDO",
+                        pessoa=col(cid),
+                        chamada=p.nchamadas[cid],
+                        motor=type(obj).__name__,
+                        origem=origem,
+                        sem_dia=t.data_turno is None,
+                        sem_entrada=t.entrada is None,
+                        turno=ficha_turno(t)
+                    )
+                continue
+
+            turnos_validos.append(t)
+            entradas_turnos.add(instante(t.entrada))
+            por_dia[t.data_turno].append(t)
+            p.turnos_julgados.add(chave)
+
+            if p.dentro(t.data_turno):
+                p.turnos_julgados_na_janela.add(chave)
+
+        entregues = {
+            d for d in mapa.values() if d is not None
+        }
+
+        if not externa:
+            exigir(
+                entregues.issubset(por_dia),
+                "mapa de turno sem turno correspondente " + col(cid)
+            )
+
+        civis_chamada = {
+            localizar(b.timestamp).date()
+            for b in limpas
+            if getattr(b, "timestamp", None) is not None
+        }
+
+        # Turnos que responderam dia, mas cuja resposta
+        # não chegou ao mapa consumido pelo filtro.
+        for t in turnos_validos:
+            tem_chave = any(
+                mapa.get(instante(b)) == t.data_turno
+                and b.tipo.upper()[:1] == "E"
+                for b in t.batidas
+            )
+
+            if tem_chave:
+                continue
+
+            p.turnos_sem_chave.add(assinatura_turno(cid, t))
+            d = t.data_turno
+
+            if p.dentro(d):
+                if d not in p.civis[cid]:
+                    p.a_sem_mapa.add((cid, d))
+                if d not in civis_chamada:
+                    p.b_sem_mapa.add((cid, d))
+
+            if p.modo == "hoje":
+                p.linha(
+                    "ITEM1_TURNO_SEM_CHAVE",
+                    pessoa=col(cid),
+                    chamada=p.nchamadas[cid],
+                    motor=type(obj).__name__,
+                    origem=origem,
+                    turno=ficha_turno(t),
+                    dia_entregue_por_outra_chave=d in entregues,
+           
+
+[truncado em 20000 de 74250 caracteres]
 
 ## 23/12 01:58 · sessao b8a56ede170e · CRON-NAO-CABE-SOMBRA-155-MIN · censo · origem=Code
 
@@ -1788,100 +2412,4 @@ A análise estática confirmou a sintaxe Python e JavaScript dos trechos alterad
 
 Perguntas de lei = 0. Certificação pelo Code, verificação final pelo opus e smoke do iPhone pelo Ronald pendentes [nao verificado].
 
-## 23/12 01:12 · sessao 049c1a2f2de6 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão rodar RED-CERTO, mutantes e DIFF na sombra | onde: app/ponto/services/fechamento.py:327
-
-## Entrega
-
-Cura construída nos 11 arquivos autorizados.
-
-**LEI-AKITA — juizes novos=0; padrao=Single Source of Truth.** Catraca medida na cópia: J=25, B1=44, 47 derivações, 95 ocorrências, zero registros novos ou obsoletos. `app/ponto/tests/test_contract_no_batida_date.py:427`, `app/core/tests/test_medida_turno_do_par.py:140`.
-
-### U1–U5
-
-- **U1:** a seleção da borda exige o dono do dia julgado. Consulta a célula carregada ou a vigência. `app/ponto/services/fechamento.py:218`, `:327`.
-- **U2:** espelho entrega o DNA da geometria ao motor. Folha amplia em dois dias a consulta existente de células. A apresentação conserva o recorte solicitado. `app/ponto/services/espelho.py:1120`, `:1204`, `:1277`, `app/ponto/services/fechamento.py:794`.
-- **U4:** retirados os dois juízos da virada e a carga adicional de suas bordas. Os pares de vínculos distintos agora chegam a chamadas diferentes do motor. A herança de seis horas continua no cálculo dentro de cada vínculo. `app/ponto/services/fechamento.py:327`, `:358`, `app/ponto/motor_calculo_v2.py:2800`. Equivalência integral em produção [nao verificado].
-- **U5:** calendário entrega mapa e marcas da mesma carga, com cópias para apuração. As duas portas recusam o fornecimento isolado de um dos argumentos. `app/ponto/turnos.py:3411`, `app/colaboradores/services/calendario.py:789`, `app/ponto/services/espelho.py:393`, `:1084`.
-- **O85:** as cópias são tiradas antes das fatias e recortadas para a janela órfã. A leitura principal antecede o mapa, portanto uma inserção posterior não aumenta o universo de PKs da apuração. A consulta fresca e `_novas_sem_resposta` saíram. `app/ponto/services/fechamento.py:831`, `:1002`.
-
-## U3 — limite declarado
-
-Sem DNA em ambos os dias da troca, o motor pode atribuir os 300 minutos ao dia anterior e descartá-los pela guarda da fatia. O trecho responsável está em `app/ponto/motor_calculo_v2.py:976`, `:2798`, `:2847`.
-
-| Caso sem células | Vínculo anterior | Vínculo novo |
-|---|---:|---:|
-| Resposta antiga congelada | 540 min | 0 min |
-| Resultado esperado com U1 isoladamente | 240 min | 0 min |
-| L-132 | 240 min | 300 min |
-
-O caso ganhou declaração em log, com `etapa=motor`, e teste próprio. O saldo de 300 minutos continua dependente de aval para o motor. `app/ponto/services/fechamento.py:365`, `app/ponto/tests/test_ramo2_heranca_vao.py:946`. Execução do caso final [nao verificado].
-
-## RED-CERTO e U7
-
-Os testes foram escritos antes da cura, com ajustes posteriores nas fixtures. Os dois primeiros REDs têm resultado da BASE fornecido em x_3. Os restantes têm falha esperada pela leitura estática. [nao verificado]
-
-| Caso | Asserção que cobra a regra |
-|---|---|
-| Vizinho das 09h | Janeiro vazio no espelho. BASE publica 468 min indevidos — `app/ponto/tests/test_o85_buraco_de_vinculo.py:558` |
-| Vizinho das 00h02 | Janeiro vazio no espelho. BASE publica 468 min indevidos — `app/ponto/tests/test_o85_buraco_de_vinculo.py:562` |
-| Mesma competência | Controle de 468 min, verde na BASE conforme x_3 — `app/ponto/tests/test_o85_buraco_de_vinculo.py:567` |
-| Corte 2 | Dezembro 468, janeiro zero — `app/ponto/tests/test_o85_buraco_de_vinculo.py:576` |
-| Dois pares no mesmo dia físico | 468 e 240 min em competências distintas — `app/ponto/tests/test_o85_buraco_de_vinculo.py:582` |
-| B antes, A depois | 240 + 300 = 540 min — `app/ponto/tests/test_o85_buraco_de_vinculo.py:620` |
-| DNA da véspera no espelho | Par isolado de 300 min recuperado caso falte o DNA na carga — `app/ponto/tests/test_o85_buraco_de_vinculo.py:628` |
-| DNA da véspera na folha | Janeiro recebe 300 min no corte 2 — `app/ponto/tests/test_o85_buraco_de_vinculo.py:635` |
-| Registro intercalado no O85 | Fotografia conserva 240 min e próximo ato soma 480. Aviso indevido derruba a asserção — `app/ponto/tests/test_o85_buraco_de_vinculo.py:640` |
-| Registro intercalado no calendário | Somente a PK da entrada chega à apuração. Grade e Flip conservam a marca original — `app/colaboradores/tests/test_calendario_le_dia_pago.py:329` |
-
-Valores efetivos da BASE dos novos casos, além da PROVA_B1 fornecida, [nao verificado].
-
-## U6 — asserções alteradas
-
-| Caso | Antes | Depois e conta |
-|---|---|---|
-| Noturno/diurno, diurno/noturno, comercial e partido | 540/0 min | 240/300 min, 22–02 e 06–11. `app/ponto/tests/test_ramo2_heranca_vao.py:483`, `:502` |
-| Banco comercial | 9 − 4 − 44×2/7 | 4 − 0 − 44×2/7 = −8,57 h na fatia antiga. `app/ponto/tests/test_ramo2_heranca_vao.py:588` |
-| Reflexo comercial | 4 h | 0 h, pela ausência de extras nos 240 min da fatia antiga. `app/ponto/tests/test_ramo2_heranca_vao.py:593` |
-| Resumo | 9/0 h, dois/zero turnos | 4/5 h, um turno por dia. `app/ponto/tests/test_ramo2_heranca_vao.py:797` |
-| Feriado da virada | 540 min no dia 20 como folga trabalhada | 240 min no dia 20 e 300 min no feriado do dia 21, classificados em suas respectivas rubricas. `app/ponto/tests/test_ramo2_heranca_vao.py:888` |
-| Geometria com retratada | Mesmo lote nas duas fatias | 180 e 240 min, com as PKs próprias de cada fatia. `app/ponto/tests/test_premarcacao_sem_marcos.py:412` |
-| Geometria D5 | Mesmo lote nas duas fatias | Único par positivo de 300 min, pertencente ao vínculo seguinte. `app/ponto/tests/test_premarcacao_sem_marcos.py:433` |
-
-Os dublês de troca receberam DNA da véspera e do dia seguinte. `app/ponto/tests/test_ramo2_heranca_vao.py:411`.
-
-## Mutantes para a sessão
-
-| Mutante | Patch a aplicar | Asserção que deve matá-lo |
-|---|---|---|
-| M1 | Restaurar admissão incondicional do dia julgado na borda | 240/300 nas fatias — `app/ponto/tests/test_ramo2_heranca_vao.py:483` |
-| M2 | Restaurar `motor.celulas_alimentadas = _celulas` no espelho | 300 min na competência seguinte — `app/ponto/tests/test_o85_buraco_de_vinculo.py:628` |
-| M3 | Restaurar `_env_ini, _env_fim` na consulta de células da folha | 300 min no corte 2 — `app/ponto/tests/test_o85_buraco_de_vinculo.py:635` |
-| M4 | Restaurar consulta fresca do O85, incluindo tratamento de PK desconhecida | Ausência do aviso — `app/ponto/tests/test_o85_buraco_de_vinculo.py:666` |
-| M5 | Remover `batidas_da_carga` da chamada do calendário | `apurar.assert_called_once()` — `app/colaboradores/tests/test_calendario_le_dia_pago.py:387` |
-| M6 | Retirar `copy(b)` das marcas fornecidas pela carga | Preservação do tipo e dos atributos das instâncias originais — `app/colaboradores/tests/test_calendario_le_dia_pago.py:394` |
-
-Morte dos seis mutantes [nao verificado].
-
-## Quem mais lê
-
-| Leitor | Efeito |
-|---|---|
-| Espelho | Apuração pelo dono do dia e DNA das bordas. `app/ponto/services/espelho.py:1324` |
-| Porta de exportação | Comparação dos períodos apurados com DiaPago recebe a cura. `app/folha/porta_export.py:77` |
-| Autorização HE | A medição anterior e posterior recebe a nova apuração. `app/ponto/services/autorizacao_he_periodo.py:96` |
-| diff_calculador | Recebe a composição corrigida, inclusive no percurso que seleciona resultados do fechamento. `app/ponto/management/commands/diff_calculador.py:150` |
-| diff_janela_he | Recebe as rubricas recompostas pelas fatias. `app/ponto/management/commands/diff_janela_he.py:59` |
-| aplicar_09_he_intra | A função de medição recebe os mesmos resultados corrigidos. `app/ponto/management/commands/aplicar_09_he_intra.py:87` |
-
-## Verificação e pendências
-
-- Sintaxe dos 11 arquivos conferida.
-- Cinco selos sem banco executados com sucesso, incluindo `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:55`, `:81`, `:108`, `:119` e `app/chamados/tests/test_e3_degrau_dono_e_porta.py:785`.
-- Tentativa ampliada de 109 testes interrompida por 38 erros de importação de Django. [nao verificado]
-- REDs com banco, suíte inteira, teto medido de consultas e DIFF por pessoa das competências 10, 11 e 12 nas quatro empresas [nao verificado]. [nao verificado]
-
-Construção entregue para certificação pelo Code e pelo opus verificador. O limite U3 de 300 minutos permanece declarado. Nenhuma operação sobre competência entregue foi executada.
-
-_6604 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6605 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
