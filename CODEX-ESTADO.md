@@ -1,7 +1,102 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 00:59** · publicado em **23/12/2026 00:59** (UTC-3)
+> Ultima resposta processada: **23/12/2026 01:01** · publicado em **23/12/2026 01:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 01:01 · sessao 85dd9a5d96a3 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar o aval com vigencia apos o pouso_dois | onde: x_1_aval.txt:3 [nao verificado]
+
+As referências aos anexos usam a numeração das linhas dos textos transcritos, excluídos os cabeçalhos. Os arquivos originais em `logs/` estão [nao verificado].
+
+## 1. Vermelhos da conferência anterior
+
+Os quatro pontos foram respondidos.
+
+| Ponto | Trecho literal decisivo | Resultado |
+|---|---|---|
+| PARALELO, item (3) | “o passo de Codex do PRODUTO larga quando estiver pronto” (`x_1_aval.txt:3`) | Resolvido |
+| FATIA-B, item (1) e Proibido | “com bateria de host rodando ou na fila, nao larga” e “abrir Codex na VM com bateria de host rodando ou na fila”, ambas expressamente emendadas (`x_1_aval.txt:3`, `app/docs/CORTES.md:1329,1334`) | Resolvido |
+| Volta do meio | “a segunda rodada repete a volta inteira, nao so a bateria” (`x_1_aval.txt:4`) | Resolvido |
+| APROVA-DIFF por obra | “um recibo APROVA-DIFF por obra, do diff que entra no ar” (`x_1_aval.txt:5`, `bin/disjuntor.py:2655–2656`) | Resolvido |
+
+**Fila de citação.** A frase “na bateria de host nada larga na VM” coincide com o resumo de `app/docs/PROMPTS.md:4199`. O literal do PARALELO é “DURANTE UMA BATERIA DE HOST vale a REGRA DO TETO inteira: nada novo larga na VM, nem Codex”. A segunda determinação está corretamente identificada pelo V2: “O passo de Codex do PRODUTO fica escrito e pronto durante a bateria e larga no mesmo turno em que ela gravar o rc” (`x_2`, PARALELO, linha 4). A diferença de redação permite identificar inequivocamente a emenda (`x_1_aval.txt:3`).
+
+## 2. Filas do item (6)
+
+As três ambiguidades apontadas anteriormente foram resolvidas (`x_1_aval.txt:8`).
+
+- **Três primeiras baterias:** “as 3 primeiras baterias que TERMINAREM sob esta regra, pela hora do fim”.
+- **Três quedas recuperadas:** “Se 2 ou 3 delas cairam”. A definição de queda exige reprovação na primeira rodada e aprovação na segunda.
+- **Bateria já iniciada:** “a que ja estiver rodando termina pela regra com que largou”.
+
+As baterias que largarem depois do disparo voltam à REGRA DO TETO DE HOST desde a primeira rodada (`x_1_aval.txt:8`).
+
+## 3. Restrições remanescentes
+
+Na leitura da lei viva, não encontrei outra vedação geral à coexistência de Codex e bateria na primeira rodada, além das expressamente emendadas. Os seguintes cortes merecem distinção pelo alcance literal.
+
+- **ESMERIL-VOLTA-SOZINHA-V2:** “A VM fica so da ESMERIL enquanto a bateria de selos de host dela roda”. O registro específico está marcado “cumprido 18:09: bateria de host da a11 verde (143 selos), trava solta” (`app/docs/CORTES.md:909`).
+- **REGRA-DO-TETO-CB1B:** “Ate a bateria terminar: nao abrir nada novo na VM”. A restrição pertence à host_cb1b (`app/docs/CORTES.md:998`).
+- **TEMPO-NAO-PARA-O-CB1-V2:** “vale ate o pouso do cb1”. A cópia registra “cb1 no ar 03:26, condicao cumprida” (`app/docs/CORTES.md:1044`, `app/docs/RELATO.md:136`).
+- **FATIA-B:** permanece a condição específica “Larga so depois que as duas baterias de host de hoje (skill e ESMERIL p4) e os pousos encadeados delas terminarem”. A cópia registra p4 no ar às 22:55 e o contrato da fatia b já escrito. Essa condição particular está satisfeita no registro (`app/docs/CORTES.md:1329`, `app/docs/BACKLOG.md:3017`).
+- **QUEIMA-OPUS:** “ate 5 de uma vez, carga acima de 8 cai para 3”. Continua sendo limite aplicável ao despacho Opus (`app/docs/CORTES.md:1098`).
+
+**Fila de precisão.** O OMITI do V2 atribui ao REGRA-DO-TETO-CB1B vigência até o pouso do cb1. O seu prazo literal é o término da bateria (`x_1_aval.txt:14`, `app/docs/CORTES.md:998`).
+
+## 4. Compatibilidade das mudanças com a lei viva
+
+- **VOLTA DO MEIO.** O CLAUDE.md exige “vermelho volta ao construtor sem gastar verificador”. O V2 declara expressamente que “a primeira rodada que caiu dividindo a VM nao conta como volta da obra, mesmo quando o vermelho e comum” e exige repetir a volta inteira. O resultado definitivo continua sujeito ao rito da volta. A exceção é determinada por corte Ronald (`CLAUDE.md:150–155,213–215`, `x_1_aval.txt:4`).
+
+- **LACO-SUITE-1112-0820.** O gatilho exige “os mesmos testes falharem na suite inteira em duas voltas seguidas da mesma obra”. A reprovação da bateria encerra a volta antes do teste de impacto. A repetição autorizada preserva o gatilho para duas reprovações efetivas da suite inteira (`CLAUDE.md:217–221`, `bin/suite_impacto.py:302–306`, `bin/suite.sh:277`, `x_1_aval.txt:4`).
+
+- **UM RUN POR BANCO.** “UM run por vez no juliani_db_test - push conta como run”. O item (4) condiciona duas baterias simultâneas à demonstração de ausência de disputa por esse banco (`CLAUDE.md:146–149`, `app/docs/LEIS.md:103`, `x_1_aval.txt:6`).
+
+- **RAIAS E POUSO, item 4.** “UMA copia main + as duas, UMA suite, pousos em sequencia com o hash certificado”. A preferência do V2 cabe nesse rito. Permanecem o limite de 30 minutos, a separação por vermelho ou conflito e o pouso próprio de instrumento. A ordem específica a16c, fatia b, orquestrador está preservada expressamente (`.claude/skills/raias-e-pouso/SKILL.md:41–49`, `app/docs/LEIS.md:133`, `app/docs/CORTES.md:1331–1333`, `x_1_aval.txt:5`).
+
+- **CANARIO, item (1).** “LEITURA primeiro, no Codex” dos selos que usam banco, container, porta ou estado vivo da máquina. O V2 preserva expressamente essa leitura e elimina as três rodadas experimentais e sua tabela. A demonstração necessária para liberar duas baterias está [nao verificado] (`x_2`, CANARIO, linhas 2–4, `x_1_aval.txt:6–7`).
+
+- **Fecho da SELOS-LENTOS.** “todo selo de host em ate 200 s na VM vazia” continua sendo a meta de fechamento, com medição própria pela regra do teto (`x_1_aval.txt:9`, `x_2`, TXT, linha 9).
+
+Não identifiquei choque novo que impeça executar os itens (1), (2), (3) e (6). O texto integral do 0040 está [nao verificado]. A comparação anterior foi feita pelos achados de x_3.
+
+## LANCADOR
+
+**Executa parcialmente os itens (1), (2) e (6).**
+
+### Item (1)
+
+- **Confere o caminho principal.** `na_vez_dividida` retira a espera por carga e por sombra, preserva a trava e consulta `vigente` novamente antes da execução. `codex_pode` permite Codex durante a vigência, respeitando a reserva exclusiva (`x_4`, `bateria.sh:7–9,23,29–31,39`, `vm_so_minha.sh:10–11`).
+
+- **Defeito na espera pela regra antiga.** O retorno final de `codex_pode` verifica `pgrep` dos processos de bateria. Uma bateria apenas enfileirada pode passar despercebida, contrariando a vedação de fila onde ela ainda se aplica (`x_4`, `bateria.sh:39`, `app/docs/CORTES.md:1334`).
+
+### Item (2)
+
+- **Confere a repetição integral.** `rodada_exclusiva $V $W "$@"` recebe o mesmo comando de volta. O exemplo passa `bin/volta_intermediaria.sh` completo e só abre o verificador depois do resultado definitivo verde (`x_4`, `bateria.sh:34–37`, `volta_a16d/lanca.sh:22,28–31`).
+
+- **Defeito na identificação de compartilhamento.** `dividiu` aceita carga inicial igual ou superior a 5 mesmo quando a amostra informa ausência de compartilhamento. Pode classificar vermelho comum como queda compartilhada apenas pela carga (`x_4`, `bateria.sh:19,33`).
+
+- **Defeito na cobertura de vermelhos.** `vermelha` reconhece somente `SELOS HOST: test_...sh vermelho`. Existe, por exemplo, o retorno 1 com “SELOS HOST: zero selos executados”. Esse vermelho fica fora da repetição, mesmo havendo compartilhamento (`x_4`, `bateria.sh:18,32`, `bin/suite_impacto_host.sh:78–79`).
+
+- **Exclusividade incompleta.** `vazia` verifica Codex, sombra, sonda e deploy, além da carga. A reserva depende de os despachos consultarem `codex_pode`. A garantia de exclusividade contra todos os demais lançadores da VM está [nao verificado] (`x_4`, `bateria.sh:10,12,22,36,39`). [nao verificado]
+
+- **Segundo vermelho.** O lançador devolve o rc e o exemplo encerra a volta sem abrir verificador. O registro de `PAREI !` com os números exigidos pelo item (2) está [nao verificado] (`x_4`, `bateria.sh:37`, `volta_a16d/lanca.sh:10,28`).
+
+### Item (6)
+
+- **Confere o limiar.** `linhas.sort(key=lambda x: x[0]); tres = linhas[:3]` e `sum(x[2] == 'caiu' for x in tres) >= 2` implementam a seleção de três registros e o limiar de duas ou três quedas recuperadas (`x_4`, `conta.py:17–21`).
+
+- **Defeito na ordenação pelo fim real da bateria.** A amostra é fechada depois do retorno do comando completo da volta. Uma bateria já terminada pode ficar fora da contagem enquanto o restante da volta corre. Além disso, `fim` pode usar o mtime de `r.rc` ou de `medida_1.txt`. A seleção das três primeiras pela hora efetiva de término da bateria fica comprometida (`x_4`, `bateria.sh:30`, `conta.py:9–16`).
+
+- **Defeito na preservação das baterias em curso.** A repetição de uma bateria já iniciada segue o caminho autorizado. Entretanto, `codex_pode` consulta a vigência global a cada despacho. Após o disparo do item (6), pode impedir novas chamadas Codex durante a primeira rodada compartilhada de uma bateria que já havia largado pelo V2 (`x_4`, `bateria.sh:30–37,39`, `x_1_aval.txt:8`).
+
+- **Relato e aviso.** `conta.py` imprime a tabela no stdout e `vigente` descarta essa saída. A publicação da tabela no chat, a linha por bateria no RELATO e o aviso da reversão estão [nao verificado] (`x_4`, `conta.py:19–21`, `bateria.sh:9`). O conteúdo de `amostra.py`, inclusive a correção da medida do selo mais lento contra o teto, também está [nao verificado].
+
+## Veredito
+
+**VERDE para o aval CODEX-COM-BATERIA-V2-2312-0100.** Os quatro vermelhos anteriores e as três ambiguidades do item (6) foram respondidos. Os defeitos encontrados no lançador ficam na seção própria (`x_1_aval.txt:3–8`). [nao verificado]
+
+A efetiva entrada no ar do pouso_dois está [nao verificado]. O registro disponível informa sua montagem condicionada à aprovação do laudo, à bateria verde e à autorização da sessão (`app/docs/RELATO.md:1174`).
 
 ## 23/12 00:59 · sessao 9289fa32fd42 · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
 
@@ -1365,82 +1460,4 @@ Seis testes existentes sem banco passaram. A sintaxe dos três arquivos alterado
 
 LEI-AKITA: origem=app/ponto/services/espelho.py:1232, testemunha=app/colaboradores/services/calendario.py:789, RED=app/colaboradores/tests/test_calendario_le_dia_pago.py:255, quem-mais-le=app/ponto/services/espelho.py:486, juizes novos=0, padrao=Single Source of Truth.
 
-## 22/12 23:00 · sessao f1776c23bed2 · - · - · origem=Ronald (tmux)
-
-### B. Saídas do wrapper
-
-Referências de linha desta tabela: `bin/codex_pergunta.sh`. C = construtor. L = leitura, censo, verificador e sonda. O bruto é ausente até existir retorno observável do executor.
-
-| Saída | Linhas | Bruto → entregue | Motivo atual | Fase |
-|---|---|---|---|---|
-| Argumentos, pergunta, repo, nomes reservados, hash, obra e papel inválidos | 118–148 | — → 2 | nenhum | Antes da validação |
-| Encadeamento, teto, timeout, sonda, anexos ou fronteira final inválidos | 150–191 | — → 2 | nenhum | Antes da vaga, antes dos traps |
-| Saídas fora da raiz, pasta ou sidecar inválidos em L | 234–257 | — → 2 | nenhum marcador | Antes da vaga |
-| Flags incompatíveis, obra, configuração, cadeia, worktree, censo, provisão ou titular inválidos | 608–624,628–644,700–768 | — → 2 | `PRE_CHECK` | Antes da vaga |
-| Pausa | 626,747,749 | — → 75 | `PAUSADO` | Antes da vaga |
-| Meta ocupada | 747 | — → 75 | `META_OCUPADA` | Antes da vaga |
-| WT já admitida | 761 | — → 2 | `MESMA_WT` | Antes da vaga |
-| Vaga indisponível | 762 | — → 75 | `SEM_VAGA` | Antes da vaga |
-| N+1, após concessão kernel | 770 | — → 75 | `SEM_VAGA` | Após vaga |
-| Portão de janela/health/legado | 771–795 | — → 2 | `PORTAO` | Após vaga |
-| Base velha/inventário inicial sujo | 796–801 | — → 2 | `PRE_CHECK` | Após vaga |
-| Projeção da vaga ou `vagas.log` não publicado | 808,810 | — → 3 | `FALHA_TRILHA` | Após vaga | [nao verificado]
-| Diretório e trilha do LOGD inválidos | 834–854 | — → 2 | C `PRE_CHECK`, L nenhum | C após vaga |
-| Temporários, cópia e cabeçalho não produzidos | 917,931–936,956 | — → 3 | C `FALHA_OPERACIONAL`, L nenhum | Antes do executor |
-| Pasta CLAUDE.md/linha ini | 922,926 | — → 3 | C `FALHA_TRILHA`, L nenhum | Antes do executor |
-| Lista de nomes, envelope ou raspagem recusados | 942,946,951 | — → 4 | C `FALHA_EXECUCAO`, L diagnóstico humano literal | Antes do executor |
-| Trava gate/slot quebrada ou CPUSET inválido | 987–1000,1008,1018,1025,1029,1033,1091 | — → C 2/L 3 | C `PRE_CHECK`, L nenhum | Antes do executor |
-| Espera gate/slot vencida | 1006 | — → 75 | `ESPERA_SLOT` | Após vaga |
-| Pausa esperando gate/slot/resposta | 1010,1026,1055 | — → 75 | `PAUSADO` | Após vaga |
-| Trava resposta não abre/ocupada | 1047–1059 | — → 3 | C `FALHA_OPERACIONAL`, L nenhum | Antes do executor |
-| JSONL inválido/não abre | 1067–1073 | — → 2 | C `PRE_CHECK`, L nenhum | Antes do executor |
-| Sinais velhos/ID antigo não removidos | 1077,1082 | — → 3 | C `FALHA_TRILHA`/`FALHA_OPERACIONAL`, L nenhum | Antes do executor |
-| Meta na autorização | 1097–1101 | — → 2/75 | `PRE_CHECK`, `PAUSADO`, `META_OCUPADA` | Após vaga |
-| N, titular, lease, WT ou insumo mudaram | 1103–1118 | — → 2 | `REVALIDACAO` | Após vaga |
-| Publicação do iniciou falhou | 1119 | — → 3 | `FALHA_TRILHA` | Após vaga |
-| Cadeia não pronta | 1128,1132,1134 | — → 2 | `PRE_CHECK` | Após vaga |
-| CLAUDE.md/argv temporário | 1138,1142 | — → 3 | `FALHA_OPERACIONAL` | Após vaga |
-| Pipe GO quebrado | 1152 | — → 3 | `LEASE_PERDIDA` | Partida não comprovada |
-| Titular não devolve RC | 1153–1155 | — → 1 sintético, sujeito aos demais juízos | `FALHA_EXECUCAO` se chegar à normalização | Executor |
-| Promoção/inventário/recusa não gravados | 1164–1176,1187–1194,1201,1222 | Qualquer → 3 | C `FALHA_TRILHA`, L nenhum | Após executor |
-| Lease perdida | 1205–1207,1221 | Qualquer → 3 | `LEASE_PERDIDA` | Após executor |
-| Inventário recusado | 1208–1214,1221 | Qualquer → 3 | `INVENTARIO` | Após executor |
-| Limite reconhecido | 1223–1232 | ≠0,≠124 → 75 | `LIMITE` também explícito em stderr dos quatro outros papéis | Após executor |
-| Escrita de `limite.log` falha | 1228–1229 | ≠0,≠124 → 3 | C `FALHA_TRILHA`, L nenhum | Após executor |
-| RC bruto 2/75 sem limite | 1237–1239 | 2/75 → 1 C, inalterado L | C `FALHA_EXECUCAO`, L nenhum | Após executor |
-| Timeout | 1240,1158–1160 | 124 → 124 | C `TIMEOUT`, L nenhum | Executor |
-| Outros RCs vermelhos | 1241 | bruto → bruto | C `FALHA_EXECUCAO`, L nenhum | Após executor |
-| RC zero sem resposta/ID de chamada | 1250–1257 | 0 → 3 | C `FALHA_TRILHA`, L nenhum | Após executor |
-| Encadeia não armou | 1262–1266 | 0 → 0 | Aviso `--encadeia NAO armou`, C `OK` | Após executor |
-| Sucesso | 1268–1269 | 0 → 0 | C `OK`, L nenhum | Após executor |
-| TERM/INT/HUP C | 548–552,561–567 | observado se disponível → 143/130/129 | `SINAL` | Desde trap C |
-| Sinal anterior ao trap C ou papel L | 111,548–552,892,1158 | [nao verificado] | nenhum marcador próprio | Qualquer fase |
-| KILL wrapper | 548–552,607,892 | RC bruto ausente ou desconhecido, observador externo pode colher 137 | nenhum | Qualquer fase |
-| Fecho da vaga falha | 574,584,602,605 | anterior 0 → 3 | `FALHA_TRILHA` | EXIT C |
-| Vida titular perdida no fecho | 582–583 | GO=1 e anterior <128 → 3 | `LEASE_PERDIDA` | EXIT C |
-| .rc não abre, linha fim ou .rc não gravados | 868–883 | qualquer anterior → 3 | C `FALHA_TRILHA`, L nenhum | EXIT |
-
-A linha 534 é o emissor de `CODEX_RESULTADO`, invocado pelos traps 606 e 889. A exceção é opção `--construtor` passada a outro papel, que entra no trap inicial por 541 e recusa em 608. O décimo campo de `chamadas.log` é opcional e exclusivo do construtor. O motivo pode mudar depois de escrevê-lo, se a publicação do `.rc` falhar. (`bin/codex_pergunta.sh:528–535,541,606–608,873–883,889`)
-
-### C. Escrita e recuperação
-
-- Instalar fecho antes de qualquer recusa. Abrir o registro ordinário após obter identidade e declaração seguras, antes de qualquer espera. A mesma rotina de abertura/fecho deve alcançar as recusas iniciais, inclusive quando obra/papel são ausentes ou inválidos, declarando ausência explícita com valores seguros. O RC bruto permanece ausente. (`bin/codex_pergunta.sh:118–191,257,607,745–749`; `bin/registro_job.py:259–269,386–399`)
-- O campo `decisao` já aceita os motivos literais do wrapper. Sua validação é rótulo alfanumérico com `_`, `.`, `-`, de 1 a 160 caracteres. Não introduzir conceitos de política no núcleo. A causa é escolhida pela porta, com referência de evidência. (`bin/registro_job.py:232–250,312–323,402–406,853–857`)
-- `verde` quando RC entregue zero. Indisponibilidade, limite reconhecido, lease perdida, pausa preservando vez, portão, trava e falha operacional comprovada são `AMBIENTE`. Recusa de inventário por alteração proibida comprovada é `CODIGO`. Inventário quebrado e `PRE_CHECK`/`REVALIDACAO` exigem a subcausa comprovada. Sinal sem origem, morte sem testemunha e falha genérica são `SEM CAUSA`. `SUPERADO` exige decisão de substituição comprovada. Nenhum ramo atual declara essa decisão. (`bin/codex_pergunta.sh:523–531,626,771–801,1103–1119,1205–1242`)
-- RC 124 sozinho permite preservar o motivo literal emitido hoje, mas não demonstra se timeout venceu ou se o comando devolveu aquele inteiro. (`bin/codex_pergunta.sh:1145,1158,1240`)
-- Capturar o bruto em 1153–1160. Nunca interpretar o 1 sintético de 1155 como RC observado. Fechar depois dos juízos, das mutações de RC nos traps, da limpeza de `.id` e da devolução dos recursos. Usar o mesmo RC/motivo final de `CODEX_RESULTADO`. (`bin/codex_pergunta.sh:605–607,860–890,1153–1160`)
-- Reusar prazo e falha tolerada existentes, sem contaminar saída legada. A reserva+fecho síncronos podem somar tempo mesmo com o teto existente de 1,8 s por operação. Nenhuma espera do registro deve consumir prazo de gate, slot, resposta ou executor, nem prolongar posse de recurso. Falha total de armazenamento implica cobertura incompleta. (`bin/registro_job.py:46–64,386–423,907–910`; `bin/codex_pergunta.sh:151–160,1001–1006`)
-- A raiz deve ser a origem canônica do script, fornecida explicitamente ao registro. O Stop exige o wrapper da própria raiz. `REGISTRO_JOB_RAIZ` herdado, repo de vaga e WT de trabalho não podem deslocar a testemunha. (`bin/codex_pergunta.sh:113–114,134–139,232–257,731–732,914,1149,1159`; `bin/registro_job.py:67–74,817,867`; `bin/hook_stop_fila1.py:881`)
-- Proteger o namespace `logs/registro_jobs`, incluindo resposta, LOGD e aliases, para impedir colisão com o escritor do registro. A reserva atual cria pais ausentes, portanto deve preservar a recusa por `logs/` ausente do wrapper. (`bin/registro_job.py:73–74,276–278`; `bin/codex_pergunta.sh:234,238–254,834–854`)
-- O Python isolado precisa importar `colher_rc` pelo bin canônico do próprio módulo. A publicação depende desse import tardio e de módulos locais transitivos. (`bin/registro_job.py:226–229`; `bin/colher_rc.py:15–16`)
-- A cópia admite `R==WT`, pois confere WT contra VIVOR. O registrador tem de fixar seu código e dependências antes de autorizar o executor, evitando recarregar um módulo que o construtor acabou de poder editar. (`bin/codex_pergunta.sh:700–722,1139–1149`)
-- Filhos recebem ambiente através da execução direta ou do titular. Construção passa somente descritores da lease pelo titular. Outros papéis fecham descritores das trilhas na chamada, mantendo os locks. Isolar ID de escrita, raiz, descritores, canal e aviso do registro. A autoridade por ancestralidade não constitui isolamento contra um descendente. (`bin/codex_admissao.py:294–296`; `bin/codex_pergunta.sh:1145–1159`; `bin/registro_job.py:111–119,294–296`)
-- `abre_porta` marca `rodando` com PID da própria porta antes das esperas. O padrão `externo=True` impede recuperar um rodando morto. Mesmo `externo=False` exige grupo morto e o wrapper pode pertencer ao grupo do shell. A menor extensão é declarar objetivamente o processo local supervisionado para permitir recuperar seu término pela identidade, independentemente da vida de recursos ou grupo alheio. Ausência de testemunha do RC gera `SEM CAUSA`, com RCs desconhecidos. (`bin/registro_job.py:122–142,353–399`)
-- `executa` preserva ID de pai em env quando reserva funciona. O filho deve ter seu ID nativo próprio e validar o vínculo na mesma raiz. A unidade da medida é uma tentativa, sem dupla contagem de supervisor e tentativa nativa idêntica. A passagem de ACORDA existe na cópia e remove o ID antes do `lanca.sh`, portanto o vínculo automático não existe. Não inventar elo. (`bin/registro_job.py:259–269,584–700,789–808`; `bin/acorda.py:239–247,266–307`)
-- A cobertura atual marca todo `LANCADO` da ACORDA como descoberto e até uma correspondência de `vagas.log` como indeterminada. A medida tem de deixar explícitos esses estados e distinguir os tipos. (`bin/registro_job.py:742–766,789–809`)
-
-O anexo x_3 afirma retirada do registro da passagem ACORDA em outro diff, mas o x_5 fornecido nesta conversa trata apenas de E1 da sombra. Retirada dessa passagem [nao verificado].
-
-Nenhum arquivo alterado. Nenhum teste executado. [nao verificado]
-
-_6583 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6584 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
