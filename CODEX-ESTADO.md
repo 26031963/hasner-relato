@@ -1,7 +1,92 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:12** · publicado em **23/12/2026 08:12** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:15** · publicado em **23/12/2026 08:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:15 · sessao 15e693f4af2f · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO e medir T1 na sombra | onde: app/colaboradores/services/calendario.py:211
+
+## O121-GERAR-TXT-F2 — T1
+
+Construção entregue na cópia. A carga da abertura chega ao simulador, com histórico integral, células, vínculos e overlays compartilhados. Cada candidato conserva seus dois pareamentos e suas próprias atas. `app/ponto/services/veredito_celula.py:388`, `app/ponto/turnos.py:3451`, `app/escala/utils.py:2093`.
+
+Acrescentei `app/ponto/precedencia.py:333` aos arquivos inicialmente previstos para permitir que a precedência e a grade consumam o mesmo mapa integral de folgas lançadas.
+
+**Relatório completo, incluindo os seis patches independentes:** [r.md](/tmp/tmp.8yLX7YQUYg/r.md).
+
+## Consultas por fonte
+
+Contagem estrutural do percurso T1. Medição efetiva depois da cura [nao verificado].
+
+| Fonte | Antes/grade | Depois/abertura | Onde |
+|---|---:|---:|---|
+| Vínculos próprios | 1 | 1 | `app/ponto/turnos.py:3355` |
+| Células, histórico e reserva | 1 | 1 compartilhada | `app/ponto/turnos.py:3345` |
+| Marcos DNA | 1 | 0 adicional | `app/escala/utils.py:1575` |
+| Pausas DNA | 1 | 0 adicional | `app/escala/utils.py:1576` |
+| Foto mensal | 1 | 1 | `app/ponto/turnos.py:3419` |
+| Células históricas, primeiro par | 1 | 0 adicional | `app/ponto/turnos.py:3218` |
+| Vínculos históricos, primeiro par | 1–2 | 1–2 compartilhadas | `app/ponto/turnos.py:3400` |
+| Folgas lançadas | 1 | 1 | `app/ponto/turnos.py:3426` |
+| Ausência de folha | 1 | 1 | `app/ponto/turnos.py:3432` |
+| Catálogo | 0–1 | 0–1 | `app/ponto/turnos.py:3437` |
+| Justificativas | 1 | 1 | `app/ponto/turnos.py:3443` |
+| Células históricas, segundo par | 1 | 0 adicional | `app/escala/utils.py:2093` |
+| Vínculos históricos, segundo par | 1–2 | 0 adicional | `app/ponto/turnos.py:3451` |
+
+O percurso mapeado passa de 12–15 consultas por grade para 7–9 consultas compartilhadas por abertura, quando todas essas fontes são necessárias. Atendimento efetivo ao teto de 3 segundos [nao verificado].
+
+## col278
+
+A sonda informa 969 consultas, 9.575 ms e um dia pendente. `x_3_frota_2312.txt:4`.
+
+Se esse dia corresponde a uma chamada de Trabalhou, existem até dois ramos de candidato e cinco montagens de grade. A parcela bruta removível pelo T1 nesse percurso é de até 75 consultas. `app/ponto/services/veredito_celula.py:412-490`.
+
+As quantidades efetivas de candidatos, grades e consultas removidas de col278 permanecem [nao verificado].
+
+Há custo potencial fora do T1 na testemunha das perguntas, na composição de fechos e na derivação dos pares. A atribuição específica das consultas de col278 a esses caminhos está [nao verificado].
+
+- `app/colaboradores/services/calendario.py:107-141`
+- `app/chamados/services/materializacao.py:893-1100`
+- `app/chamados/services/validacao.py:214-229`
+
+## RED e mutantes
+
+| Caso | Prova | Mutante |
+|---|---|---|
+| 1, 5 e 31 dias, igualdade das duas telas | `app/core/tests/test_selo_performance.py:495` | M1, M4 |
+| Histórico integral, retratada e marca posterior | `app/ponto/tests/test_veredito_view.py:485` | M1, M2, M3, M4 |
+| Dia perfeito e flip com eco | `app/ponto/tests/test_resolver_f1a.py:880`, `:909` | M4 |
+| Noturno na virada e veto da competência seguinte | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:748` | M1, M4 |
+| Foto mensal, ausência parcial e justificativa | `app/ponto/tests/test_veredito_view.py:556` | M5, M6 |
+| Duas pausas | `app/ponto/tests/test_veredito_view.py:604` | M4 |
+| Reserva intermitente | `app/ponto/tests/test_veredito_view.py:644` | M4 |
+
+Os patches estão também disponíveis individualmente:
+
+- [M1.patch](/tmp/tmp.8yLX7YQUYg/M1.patch) — retira a propagação da carga.
+- [M2.patch](/tmp/tmp.8yLX7YQUYg/M2.patch) — usa o histórico cortado por agora.
+- [M3.patch](/tmp/tmp.8yLX7YQUYg/M3.patch) — introduz o lote cru no histórico.
+- [M4.patch](/tmp/tmp.8yLX7YQUYg/M4.patch) — reutiliza os turnos de um candidato nos demais.
+- [M5.patch](/tmp/tmp.8yLX7YQUYg/M5.patch) — trunca a foto mensal à janela.
+- [M6.patch](/tmp/tmp.8yLX7YQUYg/M6.patch) — troca cobertura de folha por cobrança.
+
+Os seis passaram em `git apply --check`. A morte de cada mutante na execução dos selos permanece [nao verificado].
+
+## LEI-AKITA
+
+LEI-AKITA: origem=`app/colaboradores/services/calendario.py:201`, testemunha=`app/ponto/services/veredito_celula.py:388`, RED=`app/core/tests/test_selo_performance.py:495`, quem-mais-le=calendário, gaveta, cartório, espelho, flip automático, fio, explicador e validação, juizes novos=0, padrao=Identity Map (`app/docs/GLOSSARIO.md:31`).
+
+## Execução
+
+- 83 testes sem banco passaram, incluindo os casos de flip e dia perfeito. `app/ponto/tests/test_resolver_f1a.py:880-955`
+- AST dos dez arquivos modificados e `git diff --check` passaram.
+- Seis testes de formulário ficaram bloqueados pela indisponibilidade de `django.template`. `app/ponto/tests/test_resolver_f1a_grade.py:24`
+- Teto anterior de 20 consultas por dia preservado. `app/core/tests/test_selo_performance.py:288`
+- RED em banco, suite integral, paridade com a base e desempenho da frota [nao verificado]. [nao verificado]
+
+**Próximo passo da obra:** certificação do Code e medida de T1 isoladamente, conforme o apetite informado.
 
 ## 23/12 08:12 · sessao 5e0834978234 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -876,53 +961,4 @@ A sombra e a suíte certificada permanecem pendentes, conforme o dado fornecido.
 
 Revisão exclusivamente por leitura. O hash Git da cópia [nao verificado], pois o diretório fornecido não contém metadados Git acessíveis. Nenhum arquivo criado, alterado ou apagado.
 
-## 23/12 07:26 · sessao 15909582aad5 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o aval F-H-B, manter os 7 sitios J e conferir a medida do ensaio | onde: app/docs/CORTES.md:1212
-
-## 1. Encerramento das causas F, H e B
-
-**Verde.** O DIA-POR-CAUSA-V3 substituiu expressamente o OBJETIVO e o PRONTO do DIVIDA-A-ZERO e preservou o «teto de 1 volta (construcao que estourar encerra com lista e volta ao chat, sem segunda volta)». (app/docs/CORTES.md:1212)
-
-- **F:** encerrar sem pouso é compatível com o PRINCIPIO, que determina «suite verde antes de todo pouso». A proposta apresentou 15 vermelhos na inteira. (CLAUDE.md:175, x_2_perguntas_do_topo.txt:1) [nao verificado]
-- **H:** encerrar com lista ao DP e registrar a volta adicional dos dois lugares como saldo respeita o teto. (CLAUDE.md:277-284, x_1_aval.txt:2)
-- **B:** a decisão de não abrir está expressamente reservada ao Ronald: «A decisao de abrir a B e o alcance do ! sao meus, depois de ler». (app/docs/CORTES.md:1442)
-
-O saldo sem vaga até 26/12 18:58 respeita as respostas literais. Há precedente na própria DIA de saldo registrado «sem vaga agora». (x_1_aval.txt:1-2, app/docs/CORTES.md:1476)
-
-### Catraca
-
-Os sete lugares permanecem **J**, conforme o proibido literal «baixar J sem a cura no ar; afrouxar a catraca». (app/docs/CORTES.md:1226)
-
-| Causa | Lugares preservados | Registro na catraca |
-|---|---:|---|
-| B | 4 | app/ponto/tests/test_contract_no_batida_date.py:298-300,306 |
-| F | 1 | app/ponto/tests/test_contract_no_batida_date.py:238 |
-| H | 2 | app/ponto/tests/test_contract_no_batida_date.py:173-174 |
-
-**Fila:** a redação do PRONTO do V3 ainda menciona «de 29 ate os 3 que saem». Os sete lugares agora encerrados continuam como dívida estrutural, com a célula turno/marcos vermelha. (app/docs/CORTES.md:1228, app/core/contratos_estruturais.py:225-231)
-
-## 2. Volta 2 do ensaio
-
-**Pode abrir, condicionada à medida da volta 1.** O aval registrado estabelece «a 1a volta so mede e encerra se o ganho for menor que 15 min por noite». (app/docs/LEIS.md:641)
-
-A origem do desperdício está identificada nos seguintes pontos:
-
-- HE: `dias_na_janela` chama o espelho e depois conserva somente `ini <= dd <= fim`. (app/ponto/services/he_pendente_lavrado.py:76-87)
-- CXR: `medir` chama o mesmo espelho, lê `dias_cadastro_x_realidade` e descarta os itens fora da competência. (app/ponto/services/cxr_na_lista.py:75-95)
-- Espelho: a janela padrão é `vis_ini, vis_fim = min(piso_visual(colaborador, hoje), apur_ini), hoje`. (app/ponto/services/espelho.py:1307)
-
-**Relação com F e B**
-
-| Causa | Código | Dependência encontrada |
-|---|---|---|
-| F | app/escala/utils.py:1994 | Destino da sobra na grade. O espelho consome essa grade pelo caminho de app/ponto/services/espelho.py:509-512. |
-| B | app/ponto/motor_calculo_v2.py:993-1003,635,743-744,2798 | Mapa do dia e reservas civis. O espelho consome a apuração do motor por app/ponto/services/espelho.py:1231-1250. |
-
-As lavras já executam sobre esses leitores existentes. A cura de F ou B não é pré-requisito expresso do aval do ensaio, cujo resultado exigido é preservar as duas lavras «iguais linha a linha». (app/docs/PENDENTES_RONALD.json:3285, x_3_ensaio.txt:1252)
-
-O ganho efetivo da volta 1, o diff pretendido para a volta 2 e a identidade das lavras antes e depois estão **[nao verificado]**.
-
-**BLOQUEIA: 0 divergências identificadas.** Permanecem os portões de verificação e a condição de ganho mínimo do aval. (CLAUDE.md:166-177, app/docs/LEIS.md:641)
-
-_6728 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6729 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
